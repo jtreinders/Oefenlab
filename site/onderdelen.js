@@ -1118,9 +1118,9 @@ window.ONDERDELEN = [
   {
     vak: "scheikunde", onderwerp: "rekenen",
     titel: "Chemisch rekenen",
-    schooltype: "vmbo", bouw: "bovenbouw", kwaliteitsstatus: "beta",
+    schooltype: "beide", bouw: "bovenbouw", kwaliteitsstatus: "beta",
     soort: "Lab",
-    tekst: "Chemisch rekenen stap voor stap met de verhoudingstabel: molecuulmassa met Binas, massa- en volumepercentage, massa's bij een reactie en overmaat en ondermaat.",
+    tekst: "Chemisch rekenen stap voor stap: vmbo met de verhoudingstabel, havo/vwo met de mol, het rekenschema, molariteit, significante cijfers en overmaat.",
     plaatje: "img/chemisch-rekenlab.jpg",
     bestand: "scheikunde/chemisch-rekenlab/"
   },
@@ -1154,9 +1154,9 @@ window.ONDERDELEN = [
   {
     vak: "scheikunde", onderwerp: "zuren-basen",
     titel: "Zuren en basen",
-    schooltype: "vmbo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    schooltype: "beide", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
     soort: "Lab",
-    tekst: "Onderzoek zure en basische oplossingen met indicatoren, de pH-meter, een lampje en magnesium. Oefen met formules, zuur-basereacties, toepassingen en titreren.",
+    tekst: "Onderzoek zure en basische oplossingen met indicatoren, de pH-meter, een lampje en magnesium. Op havo/vwo: pH en pOH, Kz en Kb, en zuur-basereacties met de tabel.",
     plaatje: "img/zuren-basenlab.jpg",
     bestand: "scheikunde/zuren-basen/"
   },
@@ -1168,6 +1168,15 @@ window.ONDERDELEN = [
     tekst: "Bouw alkanen en alkenen, scheid aardolie in de destillatiekolom, kraak lange ketens en maak polymeren. Met kunststoffen, kelvin en de gevolgen voor het milieu.",
     plaatje: "img/koolstoflab.jpg",
     bestand: "scheikunde/koolstof/"
+  },
+  {
+    vak: "scheikunde", onderwerp: "koolstof",
+    titel: "Organische naamgeving",
+    schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Bouw zelf een molecuul en zie de systematische naam ontstaan: hoofdketen, nummering en voorvoegsels. Oefen met alkanen, alkenen, alkanolen, zuren, esters en isomeren; vwo ook cis-trans en spiegelbeeld.",
+    plaatje: "img/naamgeving.jpg",
+    bestand: "scheikunde/naamgeving/"
   },
   {
     vak: "techniek", onderwerp: "motoren",

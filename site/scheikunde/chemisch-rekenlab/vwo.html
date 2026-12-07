@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chemisch rekenen (havo/vwo)</title>
+<meta name="description" content="Rekenen met de mol: molaire massa, dichtheid, aantal deeltjes, gehaltes, molariteit, significante cijfers en rekenen aan reacties met overmaat.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<style>
+/* Alleen opmaak die bij dit lab hoort; de rest staat in gedeeld/lab.css. */
+.nivwrap a.nivlink{display:inline-flex;align-items:center;min-height:44px;padding:.2em 1em;font-weight:700;color:var(--ink);text-decoration:none}
+.stage{background:#fbfaf6}
+.stage-msg[hidden]{display:none}
+.rs-beeld{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:6px}
+.rs-beeld[hidden]{display:none}
+.rs-svg{width:100%;height:100%;color:#5b6558}
+.rs-svg text{font-family:"Atkinson Hyperlegible",sans-serif;fill:var(--ol-ink,#1b1b1b)}
+.rs-vak rect{fill:#fff;stroke:var(--ol-line,#cfd5df);stroke-width:2}
+.rs-vak.actief rect{fill:var(--vak-soft,#ede9fe);stroke:var(--vak,#6d28d9);stroke-width:3}
+.rs-vak.doel rect{stroke-dasharray:7 5}
+.rs-kop{font-size:16px}.rs-sym{font-size:26px;font-weight:700}.rs-w{font-size:18px;font-weight:700;fill:var(--vak,#6d28d9)!important}
+.rs-pijl line{stroke:currentColor;stroke-width:2}.rs-pijl text{font-size:16px;fill:#4b5563!important}
+.rs-pijl.actief{color:var(--vak,#6d28d9)}.rs-pijl.actief line{stroke-width:4}.rs-pijl.actief text{fill:var(--vak,#6d28d9)!important;font-weight:700}
+.rs-titel{font-size:22px;font-weight:700}.rs-noot{font-size:17px;fill:#4b5563!important}
+.rs-formule{font-size:22px;font-weight:700}.rs-plus,.rs-pijltje{font-size:26px;font-weight:700}
+.rs-as{stroke:#5b6558;stroke-width:2}
+.rs-staaf{stroke:#1b1b1b;stroke-width:1.5}.rs-staaf.links{fill:#c4b5fd}.rs-staaf.rechts{fill:#a7f3d0}
+.rs-staaf.gegeven{fill:var(--vak,#6d28d9)}.rs-staaf.gevraagd{stroke:var(--vak,#6d28d9);stroke-width:3}
+.rs-staaf.over{fill:#fff;stroke:#8a5a00;stroke-dasharray:5 4;stroke-width:2.5}
+.rs-rol{font-size:14px;font-weight:700}.rs-rol.over{fill:#8a5a00!important}
+.prompt .mid{font-size:clamp(1.1rem,3vw,1.4rem);font-weight:700;line-height:1.35;overflow-wrap:anywhere}
+.prompt .gegeven{margin-top:8px;display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:center;font-variant-numeric:tabular-nums}
+.prompt .gegeven span{white-space:nowrap}
+.uitwerking{font-variant-numeric:tabular-nums;line-height:1.6;overflow-wrap:anywhere}
+.uitwerking li{margin:.2em 0}
+.vrijform{display:grid;gap:10px}
+.vrijform .rij{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.vrijform label{font-weight:700;font-size:.95rem}
+.vrijform input:not([type=checkbox]),.vrijform select{width:100%;min-height:44px}
+.vrijform .vink{display:flex;gap:10px;align-items:flex-start;font-weight:400}.vrijform .vink input{width:22px;height:22px;margin-top:2px;flex:none}
+.stappen td,.stappen th{vertical-align:top}
+@media (max-width:520px){.vrijform .rij{grid-template-columns:1fr}}
+</style>
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="scheikunde">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Chemisch rekenen <small>rekenen met de mol</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite"></span>
+    <div class="nivwrap"><span>niveau</span><div class="seg" id="niv" role="group" aria-label="Niveau"><a class="nivlink" href="index.html">vmbo</a><button type="button" data-n="havo" aria-pressed="true">havo/vwo</button><button type="button" data-n="hbo" aria-pressed="false">hbo/wo</button></div></div>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+    </nav>
+    <a class="leren-link" href="../../leren/index.html?lab=chemisch-rekenen-vwo">Zo leer je dit</a>
+  </header>
+
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="Rekenschema">
+      <div class="stage" id="stage"><div class="rs-beeld" id="beeld"></div><div class="stage-msg" id="leeg" hidden><div><b>?</b><span id="leegtekst">Bij deze vraag hoort geen schema.</span></div></div></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: model, aansluiting en bronnen</summary>
+    <p><b>Aansluiting.</b> Chemisch rekenen voor havo/vwo (bovenbouw): grootheid en eenheid, chemische hoeveelheid (mol) en het getal van Avogadro, molaire massa, dichtheid, het rekenschema volume ⇄ massa ⇄ chemische hoeveelheid ⇄ aantal deeltjes, molariteit, massa- en volumepercentage, ppm en ppb, significante cijfers en wetenschappelijke notatie, wet van behoud van massa, molverhouding, het stappenplan voor rekenen aan reacties en overmaat/ondermaat. Het niveau hbo/wo voegt de ideale gaswet, verdunnen en rendement toe. Methodeonafhankelijk; eigen teksten en opgaven. Het vmbo-lab met de verhoudingstabel staat ernaast (niveauknop).</p>
+    <p><b>Waarden.</b> Atoommassa's met vier significante cijfers (H 1,008; C 12,01; O 16,00), zoals in tabellenboeken. Getal van Avogadro 6,02·10²³ mol⁻¹. Dichtheden bij kamertemperatuur; gassen bij 273 K en standaarddruk (bijvoorbeeld O₂ 1,43 g L⁻¹). Opgaven geven de dichtheid en de molaire massa altijd zelf.</p>
+    <p><b>Nakijken.</b> Een getal is goed als het binnen 1 % van de uitkomst ligt, of precies de juiste uitkomst is afgerond op het aantal cijfers dat de leerling geeft (dus 1,2·10² bij 115,2). Klopt de waarde maar niet het aantal significante cijfers, dan krijgt de leerling een opmerking; alleen bij het onderdeel <i>Significante cijfers</i> telt dat als fout. Het verwachte aantal is het kleinste aantal significante cijfers van de gegeven meetwaarden (bij optellen en aftrekken: het kleinste aantal decimalen). Komma en wetenschappelijke notatie (4,8·10²⁴, 4,8e24, 4,8 x 10^24) zijn allemaal goed.</p>
+    <p><b>Links.</b> <code>#oefen</code>, <code>#vrij</code> en <code>#uitleg</code> openen dat tabblad; <code>?niveau=hbo</code> kiest hbo/wo. Voortgang staat alleen in deze browser (<code>chemrekenvwo-…</code>).</p>
+  </details>
+</div>
+<script type="module" src="vwo-app.js"></script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>

@@ -3,16 +3,20 @@
    Leerstof: broeikasgassen, hoe het (versterkte) broeikaseffect ontstaat, gevolgen,
    maatregelen en de CO₂-uitstoot bij het verbranden van een brandstof berekenen. */
 
+import {MOLECULEN} from './straling.js';
+
 export const BROEIKASGASSEN=[
   {id:'co2',naam:'koolstofdioxide',f:'CO₂',bron:'het verbranden van fossiele brandstoffen (aardgas, aardolie, steenkool, benzine)'},
   {id:'ch4',naam:'methaan',f:'CH₄',bron:'de landbouw: verteringsprocessen, vooral bij koeien'},
   {id:'n2o',naam:'lachgas',f:'N₂O',bron:'de landbouw, onder andere door kunstmest'},
 ];
+/* waterdamp is ook een broeikasgas, maar komt vooral uit de natuur (verdamping); de methode noemt de drie gassen hierboven */
+export const WATERDAMP={id:'h2o',naam:'waterdamp',f:'H₂O',bron:'verdamping van water uit zee, meren en planten (natuurlijk)'};
 export const GEEN_BROEIKASGAS=['zuurstof','stikstof','argon','waterstof'];
 export const WERKING=[
   {t:'Straling van de zon',p:'De zon straalt energie naar de aarde. Die warmt het aardoppervlak op.'},
   {t:'De aarde straalt warmte uit',p:'Het warme aardoppervlak straalt warmte (infrarode straling) uit naar de ruimte.'},
-  {t:'Broeikasgassen houden warmte vast',p:'Broeikasgassen in de dampkring absorberen een deel van die warmte. Daardoor is het op aarde gemiddeld 15 °C. Dat is het (natuurlijke) broeikaseffect.'},
+  {t:'Broeikasgassen houden warmte vast',p:'Broeikasgassen in de dampkring absorberen een deel van die warmte en zenden die in alle richtingen weer uit, ook terug naar de aarde. Daardoor is het op aarde gemiddeld 15 °C. Dat is het (natuurlijke) broeikaseffect.'},
   {t:'Meer broeikasgassen',p:'Door het verbranden van fossiele brandstoffen en de landbouw komen er meer broeikasgassen in de lucht. Het CO₂-gehalte steeg van 0,028 vol.% naar ruim 0,04 vol.%.'},
   {t:'Het versterkte broeikaseffect',p:'Er wordt meer warmte vastgehouden: de temperatuur op aarde stijgt. Het deel dat door de mens komt, heet het versterkte broeikaseffect.'},
 ];
@@ -37,7 +41,8 @@ export const GEEN_MAATREGEL=['vaker met de auto naar school gaan','meer aardgas 
 
 /* ---------- model voor het beeld (geen voorspelling, alleen ‘meer of minder’) ---------- */
 export const CO2_NIVEAUS=[
-  {id:0,naam:'vóór de industriële revolutie',vol:'0,028 vol.%'},
+  {id:-1,naam:'ijstijd, 20 000 jaar geleden',vol:'0,019 vol.%'},
+  {id:0,naam:'rond 1750, vóór de industriële revolutie',vol:'0,028 vol.%'},
   {id:1,naam:'nu',vol:'ruim 0,04 vol.%'},
   {id:2,naam:'nog veel meer uitstoot',vol:'meer dan nu'},
 ];
@@ -72,7 +77,8 @@ export const LEVELS=[
   {id:3,title:'Gevolgen',ex:'warmer · ijs smelt · zeespiegel stijgt',desc:'Noem gevolgen van het versterkte broeikaseffect.'},
   {id:4,title:'Maatregelen',ex:'isoleren · fietsen · minder rundvlees',desc:'Kies maatregelen die de uitstoot van broeikasgassen verkleinen.'},
   {id:5,title:'CO₂-uitstoot berekenen',ex:'28 kg benzine → ? kg CO₂',desc:'Reken met een massaverhouding uit hoeveel CO₂ er ontstaat.'},
-  {id:6,title:'Alles door elkaar',ex:'broeikaseffect',desc:'Vragen uit alle onderdelen.'},
+  {id:6,title:'Straling en moleculen',ex:'infrarood · CO₂ trilt · N₂ laat door',desc:'Leg uit welke moleculen infrarood opnemen en wat ze daarna doen.'},
+  {id:7,title:'Alles door elkaar',ex:'broeikaseffect',desc:'Vragen uit alle onderdelen.'},
 ];
 
 function l1(){
@@ -118,6 +124,24 @@ function l5(){
     stappen:[keuze('Wat is de massaverhouding brandstof : CO₂?',`${fmt(v.links,0)} : ${fmt(v.rechts,0)}`,[`${fmt(v.links,0)} : ${fmt(v.rechts,0)}`,`${fmt(b.mb,0)} : ${fmt(MCO2,0)}`,`${b.kb} : ${b.kc}`,`${fmt(v.rechts,0)} : ${fmt(v.links,0)}`],{hint:`Coëfficiënt × molecuulmassa: ${b.kb} × ${fmt(b.mb)} u en ${b.kc} × 44,0 u.`,na:{toon:1}}),
       keuze('Bereken de massa CO₂.',`${fmt(uit)} kg`,fout.map(x=>x+' kg'),{kern:true,hint:`massa CO₂ = ${kg} × ${fmt(v.rechts,0)} : ${fmt(v.links,0)}.`,na:{toon:2}})]};
 }
+function l6(){
+  const BK=['co2','h2o','ch4','n2o'],nm=m=>`${MOLECULEN[m].naam} (${MOLECULEN[m].f})`,v=kies(['welk','welk','zichtbaar','richting','uv','n2o2','microgolf']);
+  if(v==='welk'){const g=kies(BK),niet=kies(['n2','o2']);
+    return {tag:'infrarood',ask:'Infrarood is de warmte die de aarde uitstraalt.',big:'Welk molecuul neemt infrarood op?',beeld:{modus:'mol',straling:'ir',mol:niet},
+      stappen:[keuze('Kies het molecuul.',nm(g),[nm('n2'),nm('o2'),'argon (Ar)'],{kern:true,hint:'Moleculen van drie of meer atomen nemen infrarood op. Stikstof en zuurstof bestaan uit twee gelijke atomen.',fb:{[nm(niet)]:'Kijk naar het beeld: dit molecuul laat het infrarood door.'},na:{mol:g}}),
+        keuze('Wat doet het molecuul met die energie?','Het trilt even en zendt dan een nieuw golfje infrarood uit.',['Het trilt even en zendt dan een nieuw golfje infrarood uit.','Het houdt de energie voor altijd vast.','Het valt uit elkaar.'],{hint:'Kijk naar het beeld: het molecuul gloeit even en zendt dan weer uit.'})]};}
+  if(v==='zichtbaar')return {tag:'zonlicht',ask:'Zonlicht (zichtbaar licht) schijnt door de dampkring, langs koolstofdioxide en waterdamp.',big:'Wat gebeurt er met het zonlicht?',beeld:{modus:'mol',straling:'zichtbaar',mol:kies(['co2','h2o'])},
+    stappen:[keuze('Kies het antwoord.','Het gaat erdoorheen, dus het komt bij het aardoppervlak.',['Het gaat erdoorheen, dus het komt bij het aardoppervlak.','Het wordt opgenomen door de broeikasgassen.','Het wordt teruggekaatst naar de zon.'],{kern:true,hint:'Broeikasgassen nemen infrarood op, geen zichtbaar licht.'})]};
+  if(v==='richting')return {tag:'uitzenden',ask:'Een CO₂-molecuul heeft een golfje infrarood opgenomen.',big:'Wat gebeurt er daarna?',beeld:{modus:'mol',straling:'ir',mol:'co2'},
+    stappen:[keuze('Kies wat er gebeurt.','Het zendt een nieuw golfje uit, in een willekeurige richting.',['Het zendt een nieuw golfje uit, in een willekeurige richting.','Het stuurt het golfje altijd terug naar de aarde.','Het kaatst het golfje terug, zoals een bal.','Het houdt de warmte voor altijd vast.'],{kern:true,hint:'Kijk waar de nieuwe golfjes heen gaan: steeds een andere kant op.'}),
+      keuze('Hoeveel van die nieuwe golfjes gaan ongeveer terug naar de aarde?','ongeveer de helft',['ongeveer de helft','allemaal','geen enkele'],{hint:'Een willekeurige richting: even vaak omhoog als omlaag.'})]};
+  if(v==='uv')return {tag:'uv en ozon',ask:'Hoog in de dampkring zit de ozonlaag. Ozon is O₃.',big:'Wat gebeurt er als uv-straling een ozonmolecuul raakt?',beeld:{modus:'mol',straling:'zichtbaar',mol:'o3'},
+    stappen:[keuze('Kies het antwoord.','Het ozonmolecuul neemt de uv op en valt uit elkaar in O₂ en O.',['Het ozonmolecuul neemt de uv op en valt uit elkaar in O₂ en O.','Het ozonmolecuul gaat trillen en zendt warmte uit.','Er gebeurt niets: uv gaat erdoorheen.'],{kern:true,hint:'Uv heeft veel energie: genoeg om een binding te breken.',na:{straling:'uv'}})]};
+  if(v==='n2o2')return {tag:'geen broeikasgas',ask:'De lucht bestaat voor 99 % uit stikstof en zuurstof.',big:'Waarom zijn stikstof en zuurstof geen broeikasgassen?',beeld:{modus:'mol',straling:'ir',mol:kies(['n2','o2'])},
+    stappen:[keuze('Kies de uitleg.','Ze nemen geen infrarood op: de warmte gaat erdoorheen.',['Ze nemen geen infrarood op: de warmte gaat erdoorheen.','Er zit te weinig van in de lucht.','Ze nemen al het zonlicht op.','Ze zijn te zwaar om te bewegen.'],{kern:true,hint:'Kijk naar het beeld: wat doet het golfje infrarood?'})]};
+  return {tag:'microgolven',ask:'In een magnetron gaan watermoleculen sneller draaien. Daardoor wordt je eten warm.',big:'Welke straling gebruikt een magnetron?',beeld:{modus:'mol',straling:'zichtbaar',mol:'h2o'},
+    stappen:[keuze('Kies de straling.','microgolven',['microgolven','infrarood','zichtbaar licht','uv-straling'],{kern:true,hint:'De naam zit al in het woord magnetron (in het Engels: microwave).',na:{straling:'microgolf'}})]};
+}
 /* ---------- reacties die je met deeltjes kunt bekijken (gedeeld/reactie-animatie.js) ---------- */
 const FASE={octaan:'(l)',methaan:'(g)',propaan:'(g)'};
 export const REACTIES=[
@@ -125,7 +149,7 @@ export const REACTIES=[
   {id:'brand-steenkool',naam:'steenkool (koolstof) verbranden',vgl:'C(s) + O₂(g) → CO₂(g)',groep:'Fossiele brandstoffen'},
 ];
 export const reactie=id=>REACTIES.find(r=>r.id===id);
-const GEN={1:l1,2:l2,3:l3,4:l4,5:l5};
-export function maakVraag(level){const id=level===6?kies([1,2,3,4,5]):level;const q=GEN[id]();q.level=id;
+const GEN={1:l1,2:l2,3:l3,4:l4,5:l5,6:l6};
+export function maakVraag(level){const id=level===7?kies([1,2,3,4,5,6]):level;const q=GEN[id]();q.level=id;
   if(q.beeld?.modus==='reken')q.reactie='brand-'+q.beeld.b;else if(q.tag==='CO₂-gehalte'||q.tag==='bron'&&q.ask.startsWith('Koolstofdioxide'))q.reactie='brand-methaan';return q;}
 export function stappenBijHulp(q,hulp){return hulp==='none'?q.stappen.filter(s=>s.kern):q.stappen;}

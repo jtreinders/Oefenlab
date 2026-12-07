@@ -3673,6 +3673,155 @@
     ]
   },
   {
+    "id": "chemisch-rekenen-vwo",
+    "publicatiedatum": null,
+    "titel": "Chemisch rekenen nu ook voor havo/vwo",
+    "omschrijving": "Reken met de mol: molaire massa, dichtheid, aantal deeltjes, molariteit, significante cijfers en rekenen aan reacties met overmaat. Het rekenschema laat bij elke stap zien welke weg je neemt.",
+    "vak": "scheikunde",
+    "lab": null,
+    "onderdeel": "Chemisch rekenen (havo/vwo)",
+    "url": "scheikunde/chemisch-rekenlab/vwo.html",
+    "type": "nieuw",
+    "prs": [
+      1124
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/chemisch-rekenlab/vwo.html",
+      "scheikunde/chemisch-rekenlab/vwo-app.js",
+      "toetslab/banken/chemisch-rekenen-vwo.vragen.js"
+    ]
+  },
+  {
+    "id": "rekenhuis-landgoed-aanwinsten",
+    "publicatiedatum": null,
+    "titel": "Bouw verder aan je Rekenhuis",
+    "omschrijving": "Richt je huis en tuin in met nieuwe spullen, van een glazen kas tot een complete badkamer. Kies een auto en parkeer hem in je eigen garage, of bouw een rood combiveld en een groot stadion in stappen.",
+    "vak": "rekenen",
+    "lab": "wiskunde/rekenhuis/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1131
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/rekenhuis/index.html",
+      "wiskunde/rekenhuis/browser/landgoed-aanwinsten.js",
+      "wiskunde/rekenhuis/browser/parkeren.js",
+      "wiskunde/rekenhuis/browser/landgoed-projectaanwinsten.js",
+      "wiskunde/rekenhuis/assets/landgoed-projecten/sport-arena-fase-3-0.webp"
+    ]
+  },
+  {
+    "id": "proefjes-slingerdemper",
+    "publicatiedatum": null,
+    "titel": "Nieuw proefje: wolkenkrabber met een slingerdemper",
+    "omschrijving": "Bouw een wiebelende toren van een liniaal en hang er een slinger in. Ontdek waarom de toren sneller stilstaat als de slinger de goede lengte heeft.",
+    "vak": "proefjes",
+    "lab": "proefjes/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1127
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "proefjes/proefjes.js"
+    ]
+  },
+  {
+    "id": "zuren-basen-vwo",
+    "publicatiedatum": null,
+    "titel": "Zuren en basen nu ook voor havo en vwo",
+    "omschrijving": "Reken met pH, pOH, Kz en Kb, en stel zuur-basereacties op met de zuur-basetabel. Je kunt zelf oplossingen mengen en zien wat er reageert.",
+    "vak": "scheikunde",
+    "lab": null,
+    "onderdeel": "Zuren en basen (havo/vwo)",
+    "url": "scheikunde/zuren-basen/vwo.html",
+    "type": "nieuw",
+    "prs": [
+      1136
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/zuren-basen/vwo.html",
+      "scheikunde/zuren-basen/vwo-app.js"
+    ]
+  },
+  {
+    "id": "broeikaseffect-straling",
+    "publicatiedatum": null,
+    "titel": "Broeikaseffect: zie hoe broeikasgassen warmte terugsturen",
+    "omschrijving": "Het beeld van de dampkring is vernieuwd, met de echte zon en aarde. Een broeikasgas neemt warmte op en zendt die in een willekeurige richting weer uit; een teller en een energiebalans laten zien waarom de aarde opwarmt. Nieuw: onderzoek zelf welke moleculen microgolven, infrarood, zichtbaar licht en uv opnemen, met een oefenniveau en toetsvragen.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/broeikaseffect/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1134,
+      1135
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/broeikaseffect/index.html",
+      "scheikunde/broeikaseffect/straling.js",
+      "scheikunde/broeikaseffect/zon.webp",
+      "scheikunde/broeikaseffect/aarde-dampkring.webp",
+      "scheikunde/broeikaseffect/kern.js",
+      "toetslab/banken/broeikaseffect.vragen.js",
+      "leren/labs.js"
+    ]
+  },
+  {
+    "id": "organische-naamgeving",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Organische naamgeving voor havo en vwo",
+    "omschrijving": "Bouw zelf een molecuul en zie de systematische naam ontstaan. Oefen met alkanen, alkenen, alkanolen, zuren, esters en isomeren; typ de naam en krijg uitleg als het nog niet klopt.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/naamgeving/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1137
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/naamgeving/index.html",
+      "scheikunde/naamgeving/model.js"
+    ]
+  },
+  {
+    "id": "naamgeving-stereo",
+    "publicatiedatum": null,
+    "titel": "Organische naamgeving: nu ook stereo-isomerie (vwo)",
+    "omschrijving": "Ontdek of een stof cis-trans-isomerie of een asymmetrisch C-atoom heeft. Bekijk het molecuul en zijn spiegelbeeld, en oefen met het aantal stereo-isomeren.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/naamgeving/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1140
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/naamgeving/stereo.js",
+      "scheikunde/naamgeving/app.js"
+    ]
+  },
+  {
     "id": "toegankelijkheid-pagina",
     "publicatiedatum": null,
     "titel": "Nieuwe pagina: Toegankelijkheid",

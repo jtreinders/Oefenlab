@@ -2,6 +2,7 @@
 import {product} from './config.js';
 import {estateRules,areaTypes,projectType} from './estate-config.js';
 import {footprint} from './world.js';
+import {placementLocked,validateParking} from './parkeren.js';
 export const OUTSIDE='outdoors';
 export const newEstate=()=>({parcels:[{id:'garden-1',x:-4,y:-4,width:24,depth:24,kind:'garden',name:'Tuin bij het huis'}],projects:[],receipts:[]});
 export const estateDesign=()=>({view:'house',zoneId:'garden-1',focus:'zone',camera:{x:0,y:0,zoom:1}});
@@ -20,9 +21,16 @@ export function fitsOutdoor(s,instance,x,y,rotation=0){
  return !outdoorItems(s).some(other=>{if(other.id===instance.id||!other.placement)return false;const op=product(other.catalogId);if(item.kind!=='project'&&op.kind!=='project'&&item.layer!==op.layer)return false;return intersects(candidate,rect(op,other.placement));});
 }
 export function placeOutdoor(s,id,x,y,rotation=0){
+ if(placementLocked(s,id))throw Error('Rijd eerst uit de garage voordat je de garage of auto verplaatst.');
  const instance=outdoorItems(s).find(i=>i.id===id);
  if(!instance||!fitsOutdoor(s,instance,x,y,rotation))throw Error('Hier past het buitenobject niet. Blijf binnen geschikte kavels en maak de plek vrij.');
  const target=instance.projectId?s.estate.projects.find(p=>p.id===instance.projectId):s.inventory.find(i=>i.id===id);target.placement={roomId:OUTSIDE,x,y,rotation};
+}
+export function storeOutdoor(s,id){
+ const item=s.inventory.find(i=>i.id===id);
+ if(!item||!product(item.catalogId)?.locations.includes('outdoor'))throw Error('Onbekend buitenobject.');
+ if(placementLocked(s,id))throw Error('Rijd eerst uit de garage voordat je de garage of auto opbergt.');
+ item.placement=null;
 }
 const validId=id=>typeof id==='string'&&id.length>0&&id.length<=180;
 function canPay(s,amount,actionId){if(!validId(actionId)||s.estate.receipts.some(r=>r.actionId===actionId))throw Error('Deze bouwbetaling is al verwerkt of ongeldig.');if(s.coins<amount)throw Error('Je hebt nog niet genoeg munten voor deze bouwfase.');if(!Number.isSafeInteger(s.spentCoins+amount))throw Error('Muntlimiet bereikt.');}
@@ -68,5 +76,6 @@ export function validateEstate(s){
  if(e.receipts.length!==e.parcels.length-1+e.projects.reduce((n,p)=>n+p.phase,0)||e.receipts.some(r=>r.kind==='parcel'?!e.parcels.some(p=>p.id===r.targetId&&p.id!=='garden-1'):!e.projects.some(p=>p.id===r.targetId&&Number.isInteger(r.phase)&&r.phase>=1&&r.phase<=p.phase)))throw Error('Losse bouwbetalingen.');
  if(e.receipts.reduce((n,r)=>n+r.amount,0)+s.construction.receipts.reduce((n,r)=>n+r.price,0)>s.spentCoins)throw Error('Buitenbetalingen passen niet bij de uitgaven.');
  if(!e.parcels.some(p=>p.id===d.zoneId))throw Error('Onbekende gekozen kavel.');const c=d.camera;if(!c||![c.x,c.y,c.zoom].every(Number.isFinite)||c.zoom<estateRules.minZoom||c.zoom>estateRules.maxZoom)throw Error('Ongeldige buitencamera.');const limits=estateCameraLimits(s,c.zoom);if(Math.abs(c.x)>limits.x||Math.abs(c.y)>limits.y)throw Error('Buitencamera staat te ver weg.');
+ validateParking(s);
  return s;
 }

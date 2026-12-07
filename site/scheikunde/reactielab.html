@@ -31,6 +31,7 @@ header.top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-b
   background:linear-gradient(transparent 62%,var(--wash) 62%);padding:0 .15em}
 .logo small{font-weight:400;font-size:.5em;color:var(--green);margin-left:.4em}
 nav.tabs{display:flex;gap:4px;background:var(--wash);padding:4px;border-radius:999px;margin-left:auto}
+@media (max-width:360px){nav.tabs{flex-wrap:wrap;border-radius:22px}} /* 320 px, #1118 */
 nav.tabs button{border:0;background:transparent;padding:.35em 1em;border-radius:999px;cursor:pointer;font-weight:700}
 nav.tabs button[aria-selected="true"]{background:var(--card);box-shadow:0 1px 0 var(--line)}
 .score{font-weight:700;color:var(--green);font-variant-numeric:tabular-nums}
@@ -340,6 +341,7 @@ button.see{min-height:44px;display:inline-flex;align-items:center;text-align:lef
 .pred{display:grid;gap:8px;border:2px solid var(--red);border-radius:12px;padding:12px 14px;background:var(--card)}
 .pred .choices{gap:8px}
 .pred .choice{flex:0 0 auto;min-width:4.5em;text-align:center}
+@media (max-width:400px){.logo{font-size:1.5rem;overflow-wrap:anywhere}.logo small{white-space:normal}} /* 320 px, #1118 */
 </style>
 
 <script src="../gedeeld/animatie-bediening.js" data-animatie-anchor="#stage" data-animatie-restart="#play"></script><style>/* knop naar Zo leer je dit */.leren-link{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:2px solid var(--line,#c9d4e5);border-radius:999px;background:var(--card,#fff);color:var(--ink,#16233b);font-weight:700;text-decoration:none;white-space:nowrap}.leren-link:hover{border-color:currentColor}</style><script src="../gedeeld/onderwijsvisie.js" defer></script>
@@ -368,7 +370,7 @@ button.see{min-height:44px;display:inline-flex;align-items:center;text-align:lef
         <button class="chipbtn" id="vSpin" aria-pressed="true" hidden>Draaien</button>
       </div>
       <div class="shelf" id="shelf" hidden></div>
-      <div class="caption" id="caption"></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
     </aside>
   </div>
 </div>
@@ -632,7 +634,9 @@ class View2D{
     this.sc=sc; this.stopPlay();
     const pad=0.8, x0=-sc.w/2-pad, y0=-sc.h/2-pad, W=sc.w+2*pad, Hh=sc.h+2*pad;
     const keys=new Set(sc.mols.map(m=>m.slot+':'+m.k));
-    let s=`<svg viewBox="${x0} ${y0} ${W} ${Hh}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Moleculen van de reactie">`;
+    // Voorlezen (LABSTIJL §10): de naam zegt hoeveel moleculen van elke stof er links en rechts staan.
+    const telAf=side=>{const n={};sc.mols.filter(m=>m.side===side).forEach(m=>{n[m.f]=(n[m.f]||0)+1;});return Object.entries(n).map(([f,k])=>k+' × '+f).join(' en ')||'nog niets';};
+    let s=`<svg viewBox="${x0} ${y0} ${W} ${Hh}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${esc('Moleculen van de reactie. Links: '+telAf('L')+'. Rechts: '+telAf('R')+'.')}">`;
     const [a1,a2]=sc.arrow;
     s+=`<g class="arrowg"><line x1="${a1}" y1="0" x2="${a2-.35}" y2="0" stroke-width=".16" stroke-linecap="round"/><path d="M${a2} 0 L${a2-.55} -.32 L${a2-.55} .32 Z"/></g>`;
     sc.plus.forEach(p=>s+=`<text class="plus" x="${p}" y=".32" font-size="1" text-anchor="middle" font-weight="700">+</text>`);

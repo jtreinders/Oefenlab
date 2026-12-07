@@ -7,6 +7,7 @@ import {roomShell} from '../../../site/wiskunde/rekenhuis/room-shell.mjs';
 test('Cozy-proef behoudt originele SVG-geometrie en laat andere proefbeelden intact',async()=>{
  for(const item of catalog.filter(i=>i.assetVersion!==7))for(let r=0;r<4;r++){
   const fallback=resolveVisual(item,r,'fallback'),trial=resolveVisual(item,r,'cozy-trial');
+  if(item.visual.exact){assert.deepEqual(trial,fallback);assert.equal(trial,item.visual.exact[r]??item.visual.exact[0]);continue;}
   assert.equal(fallback.href,item.visual.views[r]);
   assert.deepEqual(trial.size,item.visual.size);assert.deepEqual(trial.anchor,item.visual.anchor);
   if(item.id==='garden-path'){
