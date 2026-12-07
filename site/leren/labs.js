@@ -69,6 +69,8 @@ window.LEREN_LABS = [
     banken: [{ bank: 'biochemie', ld: ['vet', 'suiker', 'eiwit', 'dna'] }] },
   { id: 'polymeren', titel: 'Polymeren', vak: 'scheikunde', bestand: '../scheikunde/polymeren/index.html', oefen: 'hash',
     banken: [{ bank: 'polymeren', ld: ['ester', 'additie', 'condensatie', 'netwerk', 'eiwit'] }] },
+  { id: 'organische-reacties', titel: 'Organische reacties', vak: 'scheikunde', bestand: '../scheikunde/organische-reacties/index.html', oefen: 'hash',
+    banken: [{ bank: 'organische-reacties', ld: ['type', 'add', 'krak', 'ox'] }] },
   { id: 'naamgeving', titel: 'Organische naamgeving', vak: 'scheikunde', bestand: '../scheikunde/naamgeving/index.html', oefen: 'hash',
     banken: [{ bank: 'naamgeving', ld: ['klassen', 'alkanen', 'alkenen', 'halogeen', 'olamine', 'zuurester', 'alon', 'twee', 'isomeren', 'stereo'] }] },
   { id: 'zuren-basen-vwo', titel: 'Zuren en basen (havo/vwo)', vak: 'scheikunde', bestand: '../scheikunde/zuren-basen/vwo.html', oefen: 'hash',
