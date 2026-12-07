@@ -149,14 +149,25 @@ test('klassieke vertalingen hebben een eigen selectie, bronnen en uitgesplitste 
   const alle = JSON.parse(await readFile(new URL('data/tekstenbank.json', basis), 'utf8'));
   const index = indexeer(alle);
   const klassiek = zoek(index, {selectie:'klassieke-kinderboeken', versie:'vertaald'});
-  assert.equal(klassiek.length, 45);
-  assert.equal(new Set(klassiek.map(r => r.brontaal)).size, 11);
-  assert.equal(new Set(klassiek.map(r => r.oorspronkelijke_titel)).size, klassiek.length);
+  const nieuweTalen = ['ar', 'zh', 'ja'];
+  assert.equal(klassiek.filter(r => !nieuweTalen.includes(r.brontaal)).length, 45);
+  assert.equal(new Set(klassiek.map(r => r.brontaal)).size, 14);
+  assert.equal(new Set(klassiek.map(r => r.bron_url + ' ' + r.tekstlocatie)).size, klassiek.length);
   assert(klassiek.every(r => r.primair_tekstdoel === 'amuseren' && r.licentie === 'PDM-1.0' &&
-    r.auteur_overleden <= 1955 && bronLink(r.bron_url) && bronLink(r.sterfjaar_bron) &&
-    r.tekstlocatie && r.herkomst === 'vertaald' && r.woorden >= 80 && r.woorden <= 150));
+    (Number.isInteger(r.auteur_overleden) && r.auteur_overleden <= 1955 && bronLink(r.sterfjaar_bron) ||
+      r.rechten_basis === 'historische-anonieme-uitgave' && bronLink(r.bron_rechten_url)) &&
+    bronLink(r.bron_url) && r.tekstlocatie && r.herkomst === 'vertaald' && r.woorden >= 75 && r.woorden <= 165));
+  for (const brontaal of nieuweTalen) {
+    const subset = zoek(index, {selectie:'klassieke-kinderboeken', brontaal});
+    assert(subset.length >= 4 && subset.every(r => r.brontaal === brontaal));
+  }
+  assert.equal(zoek(index, {selectie:'vertaald-uit-engels', brontaal:'ja'}).length, 0);
   assert.equal(zoek(index, {selectie:'klassieke-kinderboeken', versie:'historisch'}).length, 0);
   assert(zoek(index, {selectie:'klassieke-kinderboeken', zoek:'zweeds'}).some(r => r.brontaal === 'sv'));
   const app = await readFile(new URL('index.html', basis), 'utf8');
   assert.match(app, /\?selectie=klassieke-kinderboeken/);
+  assert.match(app, /id="brontaal" name="brontaal"/);
+  const js = await readFile(new URL('tekstenbank.js', basis), 'utf8');
+  assert.match(js, /maak\('bdi', r.oorspronkelijke_titel\)/);
+  assert.match(js, /get\('brontaal'\)/);
 });

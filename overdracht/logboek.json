@@ -4264,5 +4264,26 @@
       "nederlands/tekstenbank/index.html",
       "nederlands/tekstenbank/data/tekstenbank.json"
     ]
+  },
+  {
+    "id": "nederlands-tekstenbank-arabisch-chinees-japans",
+    "publicatiedatum": null,
+    "titel": "Tekstenbank: vertaald uit het Arabisch, Chinees en Japans",
+    "omschrijving": "Lees zeventien korte vertaalde verhalen en fabels. Gebruik de nieuwe keuze Brontaal om vertalingen uit een bepaalde taal te vinden.",
+    "vak": "nederlands",
+    "lab": "nederlands/tekstenbank/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1172
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/tekstenbank/index.html",
+      "nederlands/tekstenbank/tekstenbank.js",
+      "nederlands/tekstenbank/data/tekstenbank.json"
+    ]
   }
 ]
