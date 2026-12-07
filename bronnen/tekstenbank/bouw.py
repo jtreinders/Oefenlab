@@ -19,7 +19,8 @@ SITEVELDEN = ('id', 'titel', 'tekst', 'primair_tekstdoel', 'secundair_tekstdoel'
               'lengteklasse', 'auteur', 'publicatiejaar', 'onderwijsstatus', 'bewerkingen',
               'doel_motivering', 'herkomst', 'variant_van', 'tijdvak', 'tekstsoort',
               'tekstvorm', 'onderwerp', 'tekstlocatie', 'referentieniveau_inschatting', 'leesselectie', 'woordsteun', 'tussenkopjes',
-              'oorspronkelijke_titel', 'brontaal', 'oorspronkelijke_taal')
+              'oorspronkelijke_titel', 'brontaal', 'oorspronkelijke_taal', 'auteur_overleden', 'sterfjaar_bron',
+              'brondatering', 'rechten_basis', 'bron_rechten_url')
 
 
 def eisen(ok, msg):
@@ -70,7 +71,20 @@ def bouw():
             eisen(re.fullmatch(r'beelden/[a-z0-9-]+\.webp', r['afbeelding']) and
                   (APP / r['afbeelding']).is_file() and r['licentie'] == 'PDM-1.0',
                   f'{id_}: beeld ontbreekt of heeft ongeldige toestemming')
-        if r['tijdvak'] == 'historisch' and r['primair_tekstdoel'] == 'amuseren':
+        if r.get('leesselectie') == 'klassieke-kinderboeken':
+            eisen(r['herkomst'] == 'vertaald' and r['tijdvak'] == 'historisch' and r['primair_tekstdoel'] == 'amuseren'
+                  and r['licentie'] == 'PDM-1.0' and r['fragment'] and r['publiceren_op_site']
+                  and r.get('oorspronkelijke_titel') and r.get('brontaal') in {'en','de','fr','it','es','sv','da','no','ru','cs','pl','ar','zh','ja'}
+                  and r.get('oorspronkelijke_taal') and r.get('tekstlocatie') and r.get('bewerkingen')
+                  and ((type(r.get('auteur_overleden')) is int and r['auteur_overleden'] <= 1955
+                        and https(r.get('sterfjaar_bron')))
+                       or (r.get('rechten_basis') == 'historische-anonieme-uitgave'
+                           and not r.get('auteur_overleden') and https(r.get('bron_rechten_url'))))
+                  and type(r.get('publicatiejaar')) is int
+                  and r['publicatiejaar'] <= 1955
+                  and r['referentieniveau_inschatting'] in ('1F','1F–2F','2F'),
+                  f'{id_}: klassieke vertaling mist niveau, bron, sterfjaar of hergebruikbewijs')
+        elif r['tijdvak'] == 'historisch' and r['primair_tekstdoel'] == 'amuseren':
             eisen(bool(r['variant_van']) == r['publiceren_op_site'], f'{id_}: oude fictie alleen als taalbewerking')
         if r.get('leesselectie') == 'op-weg-1f':
             eisen(r['referentieniveau_inschatting'] is None and r.get('woordsteun'),

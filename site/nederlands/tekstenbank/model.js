@@ -1,17 +1,23 @@
 export const doelen = ['informeren', 'overtuigen', 'instrueren', 'amuseren', 'activeren', 'beschouwen'];
 export const lengtes = ['zeer kort', 'kort', 'middellang', 'lang', 'uitgebreid'];
-export const versies = ['bewerkt', 'historisch', 'hedendaags'];
-export const filtervelden = ['zoek', 'doel', 'lengte', 'versie', 'bron', 'licentie', 'niveau', 'selectie'];
+export const versies = ['bewerkt', 'historisch', 'hedendaags', 'vertaald'];
+export const brontalen = Object.freeze({
+  ar:'Arabisch', zh:'Chinees', da:'Deens', de:'Duits', en:'Engels', fr:'Frans',
+  it:'Italiaans', ja:'Japans', no:'Noors', pl:'Pools', ru:'Russisch', es:'Spaans',
+  cs:'Tsjechisch', sv:'Zweeds'
+});
+export const filtervelden = ['zoek', 'doel', 'lengte', 'versie', 'bron', 'brontaal', 'licentie', 'niveau', 'selectie'];
 
 export const sleutel = waarde => String(waarde ?? '').toLocaleLowerCase('nl').normalize('NFD').replace(/\p{M}/gu, '');
 
 export function versie(tekst) {
+  if (tekst.herkomst === 'vertaald') return 'vertaald';
   if (tekst.origineel || tekst.variant_van || /^bewerkt(?:\b|_)/i.test(tekst.herkomst ?? '')) return 'bewerkt';
   return tekst.tijdvak === 'historisch' ? 'historisch' : 'hedendaags';
 }
 
 export function versieLabel(tekst) {
-  return ({ bewerkt: 'Bewerkt naar nu', historisch: 'Historische tekst', hedendaags: 'Hedendaagse tekst' })[versie(tekst)];
+  return ({ bewerkt: 'Bewerkt naar nu', historisch: 'Historische tekst', hedendaags: 'Hedendaagse tekst', vertaald: 'Nederlandse vertaling' })[versie(tekst)];
 }
 
 export function indexeer(data) {
@@ -23,7 +29,7 @@ export function indexeer(data) {
         typeof tekst.titel !== 'string' || !tekst.titel.trim() ||
         typeof tekst.tekst !== 'string' || !tekst.tekst.trim()) throw new TypeError('Ongeldig tekstrecord');
     ids.add(tekst.id);
-    return { tekst, index: sleutel([tekst.id, tekst.titel, tekst.tekst, tekst.bron, tekst.auteur, tekst.onderwerp, tekst.tekstsoort, tekst.oorspronkelijke_titel].join(' ')) };
+    return { tekst, index: sleutel([tekst.id, tekst.titel, tekst.tekst, tekst.bron, tekst.auteur, tekst.onderwerp, tekst.tekstsoort, tekst.oorspronkelijke_titel, tekst.oorspronkelijke_taal].join(' ')) };
   }).sort((a, b) => Number(versie(b.tekst) === 'bewerkt') - Number(versie(a.tekst) === 'bewerkt') ||
     a.tekst.titel.localeCompare(b.tekst.titel, 'nl'));
 }
@@ -35,6 +41,7 @@ export function zoek(teksten, filters) {
     (!filters.lengte || t.lengteklasse === filters.lengte) &&
     (!filters.versie || versie(t) === filters.versie) &&
     (!filters.bron || t.bron === filters.bron) &&
+    (!filters.brontaal || t.brontaal === filters.brontaal) &&
     (!filters.licentie || t.licentie === filters.licentie) &&
     (!filters.niveau || String(t.referentieniveau_inschatting || '').split(/[^1-4F]+/).includes(filters.niveau)) &&
     (!filters.selectie || t.leesselectie === filters.selectie) &&
