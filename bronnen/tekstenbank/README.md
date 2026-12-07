@@ -33,3 +33,8 @@ Begin met authentieke, open reclame, oproepen en betogen. Selecteer losse Delphe
 ### Tweede selectie
 
 De extra publieksoproepen komen van Kom veilig Thuis, Denk vooruit en Zet ook de knop om. Hun eigen redactionele teksten vallen onder de CC0-verklaring van elke site. Die verklaring is per record gelinkt; campagnelogo's, foto's, citaten van geïnterviewden en externe bijlagen zijn niet meegeleverd. Bij de historische Rijksmuseum-advertenties staat de afzonderlijke objectpagina als rechtenbewijs. Een uitsnede hoort bij de bijbehorende advertentie op het drukvel, niet bij de andere advertenties op dezelfde pagina.
+
+
+### Verhalen en betogen in hedendaags Nederlands
+
+Naast gemoderniseerde fragmenten uit het publieke domein bevat de derde selectie Nederlandse vertalingen uit het [Global African Storybook Project](https://global-asp.github.io/stories/). Alleen verhalen met **CC BY 3.0** zijn opgenomen; de auteursvermelding noemt ook de vertaler. De illustraties zijn weggelaten, de dia’s samengevoegd en enkele taal- of tikfouten gecorrigeerd. Er zijn tevens nieuwe originele hedendaagse betogen van publieke afzenders (CC0). Alle teksten staan centraal; er zijn geen extra kopieën in een lab.
