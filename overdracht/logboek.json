@@ -4123,6 +4123,47 @@
     ]
   },
   {
+    "id": "nederlands-tekstenbank-leerjaar-1",
+    "publicatiedatum": null,
+    "titel": "Tekstenbank: leesselectie voor leerjaar 1",
+    "omschrijving": "Lees dertig korte informatieve teksten op 1F–2F. Filter op ingeschat niveau en vind oefenmateriaal voor woordraden, tekstdoelen en taal herkennen.",
+    "vak": "nederlands",
+    "lab": "nederlands/tekstenbank/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1161
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/tekstenbank/index.html",
+      "nederlands/tekstenbank/data/tekstenbank.json",
+      "nederlands/tekstenbank/data/leerjaar-1.json"
+    ]
+  },
+  {
+    "id": "nederlands-tekstenbank-korte-opstapteksten",
+    "publicatiedatum": null,
+    "titel": "Tekstenbank: korte 1F-teksten en opstapteksten",
+    "omschrijving": "Lees korte echte teksten over bekende onderwerpen. Kies uit twaalf korte 1F-teksten en tien opstapteksten met extra leeshulp.",
+    "vak": "nederlands",
+    "lab": "nederlands/tekstenbank/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1164
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/tekstenbank/index.html",
+      "nederlands/tekstenbank/data/tekstenbank.json"
+    ]
+  },
+  {
     "id": "toetslab-geluid-aromaten-logica",
     "publicatiedatum": null,
     "titel": "Toetslab: Geluid, Aromatische substitutie en Logische schakelingen",

@@ -1,6 +1,6 @@
 # Oefenlab Tekstenbank Nederlands · voorselectie v1
 
-Dit is een zelfstandige tekstenbank voor meerdere labs. De teksten komen uit authentieke bronnen. Twaalf fragmenten uit oudere boeken zijn redactioneel gemoderniseerd, met het bijbehorende origineel. Er staan geen verzonnen bronteksten in. Titels van fragmenten, onderwijslabels, motivatie en metadata zijn redactioneel toegevoegd. Onderzoekssuggesties staan los van de database.
+Dit is een zelfstandige tekstenbank voor meerdere labs. De bank combineert authentieke bronnen, duidelijk gemarkeerde moderniseringen en aparte, originele oefenteksten. Bij een modernisering is de bijbehorende oorspronkelijke passage bewaard. Originele oefenteksten worden niet als brontekst gepresenteerd. Titels van fragmenten, onderwijslabels, motivatie en metadata zijn redactioneel toegevoegd. Onderzoekssuggesties staan los van de database.
 
 ## Werken in de repository
 
@@ -38,3 +38,15 @@ De extra publieksoproepen komen van Kom veilig Thuis, Denk vooruit en Zet ook de
 ### Verhalen en betogen in hedendaags Nederlands
 
 Naast gemoderniseerde fragmenten uit het publieke domein bevat de derde selectie Nederlandse vertalingen uit het [Global African Storybook Project](https://global-asp.github.io/stories/). Alleen verhalen met **CC BY 3.0** zijn opgenomen; de auteursvermelding noemt ook de vertaler. De illustraties zijn weggelaten, de dia’s samengevoegd en enkele taal- of tikfouten gecorrigeerd. Er zijn tevens nieuwe originele hedendaagse betogen van publieke afzenders (CC0). Alle teksten staan centraal; er zijn geen extra kopieën in een lab.
+
+### Leesvoer en oefenmateriaal voor leerjaar 1
+
+De 30 informerende instapteksten staan in de centrale tekstenbank. Ze zijn speciaal voor Oefenlab geschreven in 4–6 alinea’s met een begin en een slot. De websites die bij deze teksten staan zijn **feitenbronnen**, geen leveranciers van de bewoording. De originele oefenteksten worden door Oefenlab aangeboden onder [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/); die verklaring geldt niet voor de geraadpleegde sites of hun andere materiaal. In de webbank is de groep te openen via `?selectie=leerjaar-1-informatief`.
+
+De andere 97 informerende webteksten zijn ingeschaald op de gepubliceerde fragmenten: 9 × 1F, 50 × 2F, 38 × 3F. De indicatie gaat over de tekst, niet over een leerling of een toets. Gelet is op woordenschat, zinsbouw, tekstopbouw, informatiedichtheid en voorkennis; lengte alleen bepaalt het niveau niet. De [SLO-kijkwijzer zakelijke teksten](https://www.slo.nl/publish/pages/2930/kijkwijzers-beter-zicht-op-referentiekader-taal.pdf#page=12) is als kader gebruikt. Dit is geen officiële niveaumeting. De afzonderlijke leerjaar-1-selectie sorteert niet automatisch alle 1F–2F-teksten uit de algemene bank naar het lab.
+
+`leerjaar-1/` bevat alleen herbruikbare oefendata, geen kopie van de informerende leesteksten. Bouw eerst `bronnen/tekstenbank/bouw.py` en vervolgens `bronnen/tekstenbank/leerjaar-1/bouw.py`. Met `--check` controleer je de reproduceerbaarheid van beide exports. Lezen en Taal herkennen kunnen `site/nederlands/tekstenbank/data/leerjaar-1.json` inlezen. `leestekst_ids` verwijst naar de canonieke teksten in `tekstenbank.json`. Toon antwoorden, aanwijzingen en uitleg pas nadat een leerling geantwoord heeft. Houd de vijf leerjaar-1-tekstdoelen aan: informeren, overtuigen, instrueren, amuseren en activeren. Geen beschouwing als antwoordoptie. De bestaande, bredere archiefbank verandert niet van reikwijdte. Er zijn geen recepten, toespraken of beschouwingen aan deze lesselectie toegevoegd.
+
+### Korte 1F-teksten en op weg naar 1F
+
+Gebruik `?selectie=korte-1f` voor twaalf korte, authentieke WikiKids-fragmenten op voorlopig 1F. Gebruik `?selectie=op-weg-1f` voor tien bronpassages met herkenbare onderwerpen en, waar nodig, uitklapbare woordsteun. Deze laatste selectie is een **leesroute, geen officieel referentieniveau**. Per passage horen bronlocatie, hergebruik, auteursvermelding en zo nodig de vaste WikiKids-revisie en bewerkersgeschiedenis erbij. WikiKids deelt tekst onder CC BY-SA **3.0**, apart van de 4.0-licentie die voor andere Wiki-bronnen kan gelden. Beelden zijn niet uit deze bronnen overgenomen. Deze 22 korte fragmenten staan naast, niet in de plaats van, de dertig langere informatieve 1F–2F-teksten.

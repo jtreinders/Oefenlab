@@ -12,13 +12,13 @@ ROOT = Path(__file__).resolve().parents[2]
 BRON = Path(__file__).with_name('teksten.jsonl')
 APP = ROOT / 'site/nederlands/tekstenbank'
 DOEL = {'informeren', 'overtuigen', 'instrueren', 'amuseren', 'activeren', 'beschouwen'}
-LICENTIES = {'CC0-1.0', 'CC-BY-SA-4.0', 'CC-BY-3.0', 'PDM-1.0'}
+LICENTIES = {'CC0-1.0', 'CC-BY-SA-4.0', 'CC-BY-SA-3.0', 'CC-BY-3.0', 'PDM-1.0'}
 SITEVELDEN = ('id', 'titel', 'tekst', 'primair_tekstdoel', 'secundair_tekstdoel',
               'licentie', 'licentie_url', 'licentie_bewijs_url', 'bron', 'bron_url',
               'versie_url', 'bewerkers_url', 'auteursvermelding', 'afbeelding', 'woorden',
               'lengteklasse', 'auteur', 'publicatiejaar', 'onderwijsstatus', 'bewerkingen',
               'doel_motivering', 'herkomst', 'variant_van', 'tijdvak', 'tekstsoort',
-              'tekstvorm', 'onderwerp', 'tekstlocatie')
+              'tekstvorm', 'onderwerp', 'tekstlocatie', 'referentieniveau_inschatting', 'leesselectie', 'woordsteun')
 
 
 def eisen(ok, msg):
@@ -52,10 +52,13 @@ def bouw():
         eisen(r['licentie'] in LICENTIES and r['rechten_gecontroleerd'] is True and
               all(https(r[k]) for k in ('bron_url', 'licentie_url', 'licentie_bewijs_url')),
               f'{id_}: rechten of bronvermelding ontbreekt')
-        if r['licentie'] == 'CC-BY-SA-4.0':
+        if r['licentie'] in {'CC-BY-SA-4.0','CC-BY-SA-3.0'}:
             eisen(r['attributie_verplicht'] and r['auteursvermelding'] and
                   https(r['versie_url']) and 'oldid=' in r['versie_url'] and https(r['bewerkers_url']),
                   f'{id_}: onvolledige CC BY-SA-attributie')
+            versie_nr = r['licentie'].rsplit('-',1)[-1]
+            eisen(r['licentie_url'] == f'https://creativecommons.org/licenses/by-sa/{versie_nr}/',
+                  f'{id_}: onjuiste BY-SA-licentieversie')
         if r['licentie'] == 'CC-BY-3.0':
             eisen(r['attributie_verplicht'] and r['auteursvermelding'] and
                   'CC BY 3.0' in r['auteursvermelding'] and
@@ -67,9 +70,12 @@ def bouw():
                   f'{id_}: beeld ontbreekt of heeft ongeldige toestemming')
         if r['tijdvak'] == 'historisch' and r['primair_tekstdoel'] == 'amuseren':
             eisen(bool(r['variant_van']) == r['publiceren_op_site'], f'{id_}: oude fictie alleen als taalbewerking')
+        if r.get('leesselectie') == 'op-weg-1f':
+            eisen(r['referentieniveau_inschatting'] is None and r.get('woordsteun'),
+                  f'{id_}: op weg naar 1F is een leesroute, geen niveau')
         if not r['publiceren_op_site']:
             continue
-        x = {k: r[k] for k in SITEVELDEN if r[k] is not None}
+        x = {k: r[k] for k in SITEVELDEN if r.get(k) is not None}
         if r['variant_van']:
             origineel = ids.get(r['variant_van'])
             t = r['origineel_tekst']
