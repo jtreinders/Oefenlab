@@ -1378,6 +1378,15 @@ window.ONDERDELEN = [
     plaatje: "img/elektrochemielab.jpg",
     bestand: "scheikunde/elektrochemielab/"
   },
+  {
+    vak: "scheikunde", onderwerp: "elektrochemie",
+    titel: "Redoxreacties",
+    schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Zie de elektronen van de reductor naar de oxidator gaan. Zoek met de redoxtabel de sterkste oxidator en reductor en stel totaalreacties op, ook in zuur milieu.",
+    plaatje: "img/redox.jpg",
+    bestand: "scheikunde/redox/"
+  },
 
   {
     vak: "scheikunde", onderwerp: "biochemie",

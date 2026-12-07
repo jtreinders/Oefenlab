@@ -1,0 +1,44 @@
+/* Vragenbank: Redoxreacties (scheikunde, havo/vwo bovenbouw)
+   Eigen vragen bij het lab Redoxreacties: oxidator en reductor, halfreacties,
+   de redoxtabel, totaalreacties en bronspanning. V₀-waarden zoals in de tabel van het lab.
+   Velden: zie banken/LEESMIJ.txt. Geen tekst uit een methode. */
+(function(){
+const L=['../scheikunde/redox/','Oefen dit bij Redoxreacties'];
+
+TOETSLAB.add({
+ foutsoorten:{
+  kant:{t:'Je zet de elektronen aan de verkeerde kant',tip:'Oxidator: e⁻ links (neemt op). Reductor: e⁻ rechts (staat af).'},
+  gelijk:{t:'Je maakt de elektronen niet gelijk',tip:'Vermenigvuldig de halfreacties tot het aantal e⁻ gelijk is.'},
+  tabel:{t:'Je leest de redoxtabel verkeerd af',tip:'Sterkste oxidator: hoogst links. Sterkste reductor: laagst rechts.'},
+ },
+ id:'redox', vak:'scheikunde', titel:'Redoxreacties', jaren:[4,5], niveaus:['havo'], niveauNamen:{'havo':'havo/vwo'},
+ omschrijving:'Redoxreacties met de redoxtabel: oxidator en reductor, halfreacties, totaalreacties in zuur milieu en bronspanning.',
+ leerdoelen:[
+  {id:'begrip',t:'Je kunt uitleggen wat een oxidator en een reductor is.',lab:L},
+  {id:'half',t:'Je kunt halfreacties opschrijven en kloppend maken.',lab:L},
+  {id:'tabel',t:'Je kunt met de redoxtabel de sterkste oxidator en reductor vinden en voorspellen of een reactie verloopt.',lab:L},
+  {id:'totaal',t:'Je kunt de totaalreactie van een redoxreactie opstellen, ook in zuur milieu.',lab:L},
+  {id:'bron',t:'Je kunt de bronspanning berekenen (vwo).',lab:L},
+ ],
+ vragen:[
+ {id:'rx01',rtti:'R',ld:'begrip',type:'mc',q:'Wat doet een reductor bij een redoxreactie?',opts:['Elektronen afstaan','Elektronen opnemen','Protonen afstaan','Protonen opnemen'],a:0,uitleg:'Een reductor staat elektronen af; een oxidator neemt ze op.'},
+ {id:'rx02',rtti:'R',ld:'begrip',type:'koppel',q:'Koppel elk deeltje aan zijn rol.',paren:[['Cl₂','oxidator'],['Zn','reductor'],['Fe²⁺','oxidator én reductor']],uitleg:'Fe²⁺ staat links (Fe²⁺ → Fe) en rechts (Fe³⁺/Fe²⁺) in de tabel.'},
+ {id:'rx03',rtti:'T1',ld:'begrip',type:'mc',q:'Zink wordt in een kopersulfaatoplossing gezet. Wat is de oxidator?',opts:['Cu²⁺','Zn','SO₄²⁻','H₂O'],a:0,uitleg:'Cu²⁺ neemt de elektronen van Zn op en wordt Cu.'},
+ {id:'rx04',rtti:'R',ld:'half',type:'mc',q:'Welke halfreactie is juist voor Al als reductor?',opts:['Al → Al³⁺ + 3 e⁻','Al + 3 e⁻ → Al³⁺','Al → Al³⁺ + e⁻','Al³⁺ + 3 e⁻ → Al'],a:0,ftag:{1:'kant'},uitleg:'Een reductor staat elektronen af: de e⁻ staan rechts. Lading: 0 = +3 − 3.'},
+ {id:'rx05',rtti:'T1',ld:'half',type:'mc',q:'Welke halfreactie is juist voor I⁻ als reductor?',opts:['2 I⁻ → I₂ + 2 e⁻','I⁻ → I₂ + e⁻','2 I⁻ + 2 e⁻ → I₂','I₂ + 2 e⁻ → 2 I⁻'],a:0,ftag:{2:'kant'},uitleg:'Twee I⁻ vormen één I₂ en staan samen 2 e⁻ af.'},
+ {id:'rx06',rtti:'T2',ld:'half',type:'getal',q:'Hoeveel H⁺ staan er in de kloppende halfreactie van Cr₂O₇²⁻ → Cr³⁺ (zuur milieu)?',a:14,tol:0,uitleg:'Cr₂O₇²⁻ + 14 H⁺ + 6 e⁻ → 2 Cr³⁺ + 7 H₂O: 7 O geeft 7 H₂O, dus 14 H.'},
+ {id:'rx07',rtti:'T2',ld:'half',type:'getal',q:'Hoeveel elektronen staan er in de halfreactie MnO₄⁻ + 8 H⁺ + … e⁻ → Mn²⁺ + 4 H₂O?',a:5,tol:0,uitleg:'Lading links −1 + 8 = +7; rechts +2. Er zijn 5 e⁻ nodig.'},
+ {id:'rx08',rtti:'T1',ld:'tabel',type:'mc',q:'Welke stof is de sterkste oxidator?',opts:['F₂','Cl₂','Br₂','I₂'],a:0,ftag:{1:'tabel',2:'tabel',3:'tabel'},uitleg:'F₂ staat het hoogst in de tabel (+2,87 V).'},
+ {id:'rx09',rtti:'T1',ld:'tabel',type:'mc',q:'Reageert koper met zoutzuur?',opts:['Nee, H⁺ staat lager dan Cu in de tabel','Ja, er ontstaat waterstof','Ja, er ontstaat chloor','Nee, Cl⁻ is een te sterke reductor'],a:0,ftag:{1:'tabel'},uitleg:'V₀(H⁺/H₂) = 0,00 V is lager dan V₀(Cu²⁺/Cu) = +0,34 V: geen reactie.'},
+ {id:'rx10',rtti:'T2',ld:'tabel',type:'mc',q:'Je voegt broomwater toe aan een kaliumjodide-oplossing. Wat gebeurt er?',opts:['Br₂ oxideert I⁻ tot I₂','I₂ oxideert Br⁻','Er gebeurt niets','K⁺ wordt gereduceerd'],a:0,uitleg:'Br₂ (+1,07 V) staat hoger dan I⁻ (+0,54 V): de oplossing kleurt bruin door I₂.'},
+ {id:'rx11',rtti:'I',ld:'tabel',type:'mc',q:'Waarom bewaar je natrium onder olie?',opts:['Natrium is een zeer sterke reductor en reageert met water en zuurstof','Natrium verdampt snel','Natrium is een sterke oxidator','Natrium lost op in olie'],a:0,uitleg:'Na staat helemaal onder in de tabel: het reageert zelfs met water (H₂O als oxidator).'},
+ {id:'rx12',rtti:'T1',ld:'totaal',type:'mc',q:'Wat is de totaalreactie van zilvernitraat met koper?',opts:['2 Ag⁺ + Cu → 2 Ag + Cu²⁺','Ag⁺ + Cu → Ag + Cu²⁺','2 Ag + Cu²⁺ → 2 Ag⁺ + Cu','Ag⁺ + NO₃⁻ + Cu → AgNO₃ + Cu'],a:0,ftag:{1:'gelijk'},uitleg:'Ag⁺ neemt 1 e⁻ op, Cu staat er 2 af: Ag⁺ × 2.'},
+ {id:'rx13',rtti:'T2',ld:'totaal',type:'mc',q:'Aangezuurde kaliumpermanganaat reageert met ijzer(II)sulfaat. Welke totaalreactie klopt?',opts:['MnO₄⁻ + 8 H⁺ + 5 Fe²⁺ → Mn²⁺ + 4 H₂O + 5 Fe³⁺','MnO₄⁻ + 8 H⁺ + Fe²⁺ → Mn²⁺ + 4 H₂O + Fe³⁺','MnO₄⁻ + 5 Fe²⁺ → Mn²⁺ + 5 Fe³⁺','5 MnO₄⁻ + Fe²⁺ → 5 Mn²⁺ + Fe³⁺'],a:0,ftag:{1:'gelijk'},uitleg:'MnO₄⁻ neemt 5 e⁻ op; Fe²⁺ staat er 1 af: Fe²⁺ × 5.'},
+ {id:'rx14',rtti:'T2',ld:'totaal',type:'getal',q:'Hoeveel I⁻-ionen reageren per Cr₂O₇²⁻-ion in zuur milieu?',a:6,tol:0,ftag:'gelijk',uitleg:'Cr₂O₇²⁻ neemt 6 e⁻ op; 2 I⁻ geven 2 e⁻ af. Dus 3 × 2 = 6 I⁻.'},
+ {id:'rx15',rtti:'T1',ld:'totaal',type:'mc',q:'Wat ontstaat er als magnesium met zoutzuur reageert?',opts:['Mg²⁺ en H₂','MgCl₂ en O₂','Mg en Cl₂','Mg²⁺ en Cl₂'],a:0,uitleg:'Mg + 2 H⁺ → Mg²⁺ + H₂. Cl⁻ doet niet mee.'},
+ {id:'rx16',rtti:'T1',ld:'bron',type:'getal',q:'Bereken de bronspanning van de Daniellcel (Cu²⁺/Cu +0,34 V en Zn²⁺/Zn −0,76 V), in V.',a:1.10,tol:0.005,fouten:[[-0.42,'Trek V₀(reductor) af van V₀(oxidator).']],uitleg:'ΔV₀ = 0,34 − (−0,76) = 1,10 V.'},
+ {id:'rx17',rtti:'T2',ld:'bron',type:'getal',q:'Bereken de bronspanning van een cel met Ag⁺/Ag (+0,80 V) en Fe²⁺/Fe (−0,44 V), in V.',a:1.24,tol:0.005,uitleg:'ΔV₀ = 0,80 − (−0,44) = 1,24 V.'},
+ {id:'rx18',rtti:'R',ld:'bron',type:'mc',q:'Wanneer verloopt een redoxreactie volgens de tabel?',opts:['Als V₀ van de oxidator groter is dan V₀ van de reductor','Als V₀ van de reductor groter is','Als beide V₀ positief zijn','Altijd'],a:0,uitleg:'De oxidator moet hoger in de tabel staan dan de reductor: ΔV₀ > 0.'},
+ ]
+});
+})();

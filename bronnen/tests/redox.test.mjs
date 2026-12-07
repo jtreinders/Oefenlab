@@ -1,0 +1,60 @@
+// Tests voor het model van Redoxreacties (site/scheikunde/redox/model.js)
+// Draaien: node --test bronnen/tests/redox.test.mjs
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import * as M from '../../site/scheikunde/redox/model.js';
+
+const zaad = x => () => (x = (x * 16807) % 2147483647) / 2147483647;
+/* atomen en lading tellen in een reactievergelijking */
+function balans(links, rechts) {
+  const som = l => { const a = {}; let q = 0; for (const [n, s] of l) { const p = M.lees(s); for (const [el, k] of Object.entries(p.atomen)) a[el] = (a[el] || 0) + n * k; q += n * p.lading; } return {a, q}; };
+  const L = som(links), R = som(rechts);
+  return [...new Set([...Object.keys(L.a), ...Object.keys(R.a)])].every(el => (L.a[el] || 0) === (R.a[el] || 0)) && L.q === R.q;
+}
+
+test('formules lezen', () => {
+  assert.deepEqual(M.lees('Cr₂O₇²⁻'), {atomen: {Cr: 2, O: 7}, lading: -2});
+  assert.deepEqual(M.lees('H⁺'), {atomen: {H: 1}, lading: 1});
+  assert.deepEqual(M.lees('H₂O'), {atomen: {H: 2, O: 1}, lading: 0});
+  assert.deepEqual(M.lees('Fe³⁺'), {atomen: {Fe: 1}, lading: 3});
+});
+
+test('alle halfreacties kloppen en de tabel is gesorteerd', () => {
+  for (const h of M.TABEL) assert.ok(M.klopt(h), M.alsReductie(h));
+  for (let i = 1; i < M.TABEL.length; i++) assert.ok(M.TABEL[i].E0 <= M.TABEL[i - 1].E0);
+});
+
+test('bekende reacties', () => {
+  const b = ids => M.beoordeel(M.deeltjesVan(ids));
+  assert.equal(b(['kmno4z', 'fe2']).tot.vgl, 'MnO₄⁻ + 8 H⁺ + 5 Fe²⁺ → Mn²⁺ + 4 H₂O + 5 Fe³⁺');
+  assert.equal(b(['agno3', 'cu']).tot.vgl, '2 Ag⁺ + Cu → 2 Ag + Cu²⁺');
+  assert.equal(b(['hcl', 'zn']).tot.vgl, '2 H⁺ + Zn → H₂ + Zn²⁺');
+  assert.equal(b(['dichromaat', 'ki']).tot.vgl, 'Cr₂O₇²⁻ + 14 H⁺ + 6 I⁻ → 2 Cr³⁺ + 7 H₂O + 3 I₂');
+  assert.equal(b(['hno3', 'cu']).tot.vgl, '2 NO₃⁻ + 8 H⁺ + 3 Cu → 2 NO + 4 H₂O + 3 Cu²⁺');
+  assert.equal(b(['hcl', 'cu']).verloopt, false);
+  assert.equal(b(['naoh', 'cu']).verloopt, false);
+  assert.equal(b(['water', 'na']).ox.ox, 'H₂O');
+  assert.ok(Math.abs(b(['cuso4', 'zn']).dV - 1.10) < 1e-9);
+});
+
+test('elke totaalreactie uit elk paar stoffen klopt in atomen en lading', () => {
+  let n = 0;
+  for (const a of M.OPLOSSINGEN) for (const c of M.OPLOSSINGEN) {
+    const x = M.beoordeel(M.deeltjesVan([a.id, c.id]));
+    if (!x.verloopt) continue;
+    n++; assert.ok(balans(x.tot.links, x.tot.rechts), `${a.naam} + ${c.naam}: ${x.tot.vgl}`);
+    assert.ok(x.ox.E0 > x.red.E0);
+    const o = M.totaalOpties(x); assert.ok(o.opties.includes(o.goed)); assert.equal(new Set(o.opties).size, o.opties.length);
+  }
+  assert.ok(n > 100);
+});
+
+test('generatoren', () => {
+  M.zetRandom(zaad(9));
+  for (let i = 0; i < 200; i++) {
+    const h = M.genHalf(); assert.ok(h.opties.includes(h.goed)); assert.equal(new Set(h.opties).size, h.opties.length);
+    const o = M.genOpstellen(); assert.ok(o.h2o > 0 && o.hplus > 0 && o.e > 0);
+    const r = M.genRol(); assert.ok(['oxidator', 'reductor', 'beide'].includes(r.rol));
+  }
+  M.zetRandom(Math.random);
+});
