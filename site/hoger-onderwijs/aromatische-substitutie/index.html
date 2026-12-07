@@ -45,6 +45,7 @@
       <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
       <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
     </nav>
+    <a class="leren-link" href="../../leren/index.html?lab=aromatische-substitutie">Zo leer je dit</a>
   </header>
   <div class="layout">
     <main class="left" id="left"></main>
@@ -75,6 +76,8 @@
 <summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
 <p>Bromeren, nitreren en Friedel-Crafts aan benzeen. Bekijk het σ-complex als animatie en ontdek waarom een groep naar ortho/para of naar meta stuurt. Voor het eerste jaar hbo/wo.</p>
 <p>Hoger onderwijs · Organische chemie · geen</p>
+<p>Wat je hier leert:</p>
+<ul><li>Je kunt bij bromeren, nitreren, sulfoneren en Friedel-Crafts het elektrofiel geven en uitleggen hoe het ontstaat.</li><li>Je kunt een substituent indelen: activerend of deactiverend, ortho/para- of meta-sturend.</li><li>Je kunt voorspellen op welke plaats een nieuwe groep aan een gesubstitueerde ring komt.</li><li>Je kunt voorspellen of een gesubstitueerde ring sneller of langzamer reageert dan benzeen.</li><li>Je kunt uitleggen wanneer een Friedel-Crafts-reactie wel en niet lukt.</li></ul>
 <p>Verwante onderdelen:</p>
 <ul><li><a href="../../hoger-onderwijs/stereolab/index.html">Stereochemie</a></li><li><a href="../../hoger-onderwijs/conformaties/index.html">Conformaties</a></li><li><a href="../../hoger-onderwijs/reactiemechanismen/index.html">Reactiemechanismen</a></li><li><a href="../../hoger-onderwijs/spectroscopie/index.html">Spectroscopie</a></li><li><a href="../../hoger-onderwijs/additie/index.html">Additie aan alkenen</a></li></ul>
 </details>
@@ -243,6 +246,8 @@ function renderResultaat(){
 
 /* ---------- start ---------- */
 render();
+// Een link met #oefen of #uitleg (bijvoorbeeld vanuit Zo leer je dit of het Toetslab) opent dat tabblad.
+{const h=location.hash.slice(1);if(h==='oefen'||h==='uitleg')document.querySelector('nav.tabs [data-tab="'+h+'"]').click();}
 </script>
 <script src="../../terug.js" defer></script>
 </body>
