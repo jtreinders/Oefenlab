@@ -362,7 +362,7 @@ function stereoVraag(wat) {
   if (wat === 'ct') {
     const x = stereoStof(a => (a.ct.length > 0) === ja && a.r.d.een.length > 0 && a.ct.length <= 1); if (!x) return null;
     const {spec, r, a} = x;
-    return {sleutel: 'ct' + r.naam, label: 'cis-trans', resTekst: `${a.naam}: ${a.ct.length ? 'wel' : 'geen'} cis-trans`, beeld: na => na ? tekenMetStereo(spec, r, a) : tekenStof(spec, r, false), extra: stereoTekst(a),
+    return {sleutel: 'ct' + r.naam, label: 'cis-trans', resTekst: `${a.naam}: ${a.ct.length ? 'wel' : 'geen'} cis-trans`, beeld: na => na ? tekenMetStereo(spec, r, a) : tekenStof(spec, r, false), extra: stereoTekst(a), cap: 'Kijk naar elk C-atoom: welke groepen zitten eraan? En kan het molecuul om de dubbele binding draaien?',
       prompt: `<div class="ask">Heeft deze stof cis-trans-isomerie?</div><div class="mid">${esc(r.naam)}</div>`,
       stappen: [keuze('Cis-trans-isomerie?', 'Kijk naar beide C-atomen van de dubbele binding. Heeft elk van die C-atomen twee verschillende groepen?', 'altijd', ['ja', 'nee'], a.ct.length ? 0 : 1,
         [a.ct.length ? '' : 'Eén C-atoom van de dubbele binding heeft twee dezelfde groepen (bijvoorbeeld twee H-atomen).', a.ct.length ? 'Beide C-atomen van de dubbele binding hebben twee verschillende groepen.' : ''])]};
@@ -370,14 +370,14 @@ function stereoVraag(wat) {
   if (wat === 'ch') {
     const x = stereoStof(a => (a.ch.length > 0) === ja && !a.ct.length); if (!x) return null;
     const {spec, r, a} = x;
-    return {sleutel: 'ch' + r.naam, label: 'asymmetrisch C', resTekst: `${r.naam}: ${a.ch.length} asymmetrisch`, beeld: na => na ? tekenMetStereo(spec, r, a) : tekenStof(spec, r, false), extra: stereoTekst(a),
+    return {sleutel: 'ch' + r.naam, label: 'asymmetrisch C', resTekst: `${r.naam}: ${a.ch.length} asymmetrisch`, beeld: na => na ? tekenMetStereo(spec, r, a) : tekenStof(spec, r, false), extra: stereoTekst(a), cap: 'Kijk naar elk C-atoom: welke groepen zitten eraan? En kan het molecuul om de dubbele binding draaien?',
       prompt: `<div class="ask">Hoeveel asymmetrische C-atomen heeft een molecuul van deze stof?</div><div class="mid">${esc(r.naam)}</div>`,
       stappen: [{titel: 'Aantal asymmetrische C-atomen', hint: 'Zoek C-atomen met vier verschillende groepen. Een C-atoom met twee H-atomen of een dubbele binding valt meteen af.', toon: 'altijd', soort: 'getal', juist: a.ch.length, label: 'Aantal', goedTekst0: a.ch.length ? `${a.chNummers.join(' en ')}.` : 'Geen enkel C-atoom heeft vier verschillende groepen.'}]};
   }
   if (wat === 'max') {
     const x = stereoStof(a => a.ct.length + a.ch.length >= 1 && a.ct.length + a.ch.length <= 3); if (!x) return null;
     const {spec, r, a} = x;
-    return {sleutel: 'mx' + r.naam, label: 'stereo-isomeren', resTekst: `${r.naam}: maximaal ${a.max}`, beeld: na => na ? tekenMetStereo(spec, r, a) : tekenStof(spec, r, false), extra: stereoTekst(a),
+    return {sleutel: 'mx' + r.naam, label: 'stereo-isomeren', resTekst: `${r.naam}: maximaal ${a.max}`, beeld: na => na ? tekenMetStereo(spec, r, a) : tekenStof(spec, r, false), extra: stereoTekst(a), cap: 'Kijk naar elk C-atoom: welke groepen zitten eraan? En kan het molecuul om de dubbele binding draaien?',
       prompt: `<div class="ask">Hoeveel stereo-isomeren zijn er maximaal van deze stof?</div><div class="mid">${esc(r.naam)}</div>`,
       stappen: [
         {titel: 'Aantal asymmetrische C-atomen', hint: 'Vier verschillende groepen aan één C-atoom.', toon: 'full', soort: 'getal', juist: a.ch.length, label: 'Aantal'},
