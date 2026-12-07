@@ -115,8 +115,32 @@ const ionF=(id)=>K.pos(id)?K.ionF(K.pos(id),true):K.ionF(K.neg(id),false);
 // scene: 'oplossing' | 'mengsel' | 'filter' | 'indamp' | 'vlam' | 'schema'
 const B={scene:'oplossing',ionen:[],vast:null,neerslag:null,vlam:'',vlamZout:'',schema:null,schemaStap:-1,weergave:lees('weergave','glas'),gepauzeerd:false,label:'',hard:false};
 const box=new Box($('#vat'),{w:360,h:230});
-let roosterNr=0;
-function roosterPlek(){const per=16,i=roosterNr++,rij=Math.floor(i/per),kol=i%per;return {x:box.W/2-(per-1)*19/2+kol*19+(rij%2?9:0),y:box.H-15-rij*17};}
+/* Ionrooster: elk vast zout is een eigen blok op de bodem. Positieve en negatieve ionen staan
+   om en om (dambordpatroon), in de verhouding van de formule. Het ion dat het minst voorkomt,
+   staat verspreid tussen de andere ionen. */
+const RS=26;
+function inRooster(q,zout){q.zout=zout;q.ring=1;q.va=0;q.doel={x:q.x,y:q.y};}
+function uitRooster(q){q.zout=null;q.doel=null;q.ring=1;q.va=(Math.random()-.5)*1.2;}
+function roosterBlok(ps){
+  const N=ps.length,pos=ps.filter(p=>K.pos(p.type)),neg=ps.filter(p=>!K.pos(p.type)),[klein,groot]=pos.length<=neg.length?[pos,neg]:[neg,pos];
+  const leg=cols=>{const rows=Math.ceil(N/cols),cel=[];for(let r=0;r<rows;r++){const k=r<rows-1?cols:N-(rows-1)*cols,c0=Math.floor((cols-k)/2);for(let c=c0;c<c0+k;c++)cel.push({r,c,even:(r+c)%2===0});}return cel;};
+  // kies de breedte: ongeveer twee keer zo breed als hoog, liefst volle rijen; bij 1 : 1 een zuiver dambord
+  let cols=2,best=1e9;
+  for(let c=2;c<=Math.max(2,Math.floor((box.W-24)/RS));c++){const cel=leg(c),ev=cel.filter(x=>x.even).length;
+    const score=Math.abs(c-Math.sqrt(N*2.2))+(N%c?1.5:0)+(klein.length===groot.length&&ev!==klein.length?4:0);if(score<best){best=score;cols=c;}}
+  const cellen=leg(cols);
+  const even=cellen.filter(c=>c.even),oneven=cellen.filter(c=>!c.even),kies=new Set();
+  if(klein.length<=even.length){for(let i=0;i<klein.length;i++)kies.add(even[Math.floor((i+.5)*even.length/klein.length)]);}
+  else{even.forEach(c=>kies.add(c));const rest=klein.length-even.length;for(let i=0;i<rest;i++)kies.add(oneven[Math.floor((i+.5)*oneven.length/rest)]);}
+  let ki=0,gi=0;for(const c of cellen)c.p=kies.has(c)?klein[ki++]:groot[gi++];
+  return {cellen,breed:(cols-1)*RS};
+}
+function herschik(){
+  const groepen=new Map();for(const p of box.P)if(p.zout){if(!groepen.has(p.zout))groepen.set(p.zout,[]);groepen.get(p.zout).push(p);}
+  const blokken=[...groepen.values()].map(roosterBlok),tussen=RS*1.5,totaal=blokken.reduce((s,b)=>s+b.breed,0)+tussen*Math.max(0,blokken.length-1);
+  let x=Math.max(16,(box.W-totaal)/2);
+  for(const b of blokken){for(const c of b.cellen)if(c.p){c.p.doel={x:x+c.c*RS,y:box.H-17-c.r*RS};c.p.a=0;}x+=b.breed+tussen;}
+}
 const tekenVat=box.draw.bind(box);
 box.draw=()=>{for(const p of box.P){if(p.doel){if(minder()||B.gepauzeerd){p.x=p.doel.x;p.y=p.doel.y;}else{p.x+=(p.doel.x-p.x)*.06;p.y+=(p.doel.y-p.y)*.06;}p.vx=p.vy=0;}}
   tekenVat();
@@ -127,24 +151,24 @@ requestAnimationFrame(frame);
 const telling=()=>{const t={};for(const p of box.P){if(p.type==='h2o')continue;t[p.type]=(t[p.type]||0)+1;}return t;};
 // ionen van een zout in de verhouding van de formule (ongeveer 8–10 getekend)
 function ionenVan(p,n){const [a,b]=K.verhouding(p,n),k=Math.max(1,Math.round(9/(a+b)));return [[p,a*k],[n,b*k]];}
-function vulVat({water=true}={}){box.P=[];roosterNr=0;if(water)for(let i=0;i<10;i++)box.add('h2o');}
+function vulVat({water=true}={}){box.P=[];if(water)for(let i=0;i<10;i++)box.add('h2o');}
 function voegIonen(lijst,boven=false){for(const [t,n] of lijst)for(let i=0;i<n;i++){const q=box.add(t,boven?box.W/2+(i-2)*14:undefined,boven?14:undefined);if(boven)q.vy=40;}}
-function maakRooster(types){for(const p of box.P)if(types.includes(p.type)&&!p.doel){p.doel=roosterPlek();p.ring=1;}}
+function maakRooster(types){for(const p of box.P)if(types.includes(p.type)&&!p.zout)inRooster(p,types.join('-'));herschik();}
 // laat ionen in de juiste verhouding neerslaan
 function slaNeer(p,n){const [a,b]=K.verhouding(p,n),P=box.P.filter(x=>x.type===p&&!x.doel),N=box.P.filter(x=>x.type===n&&!x.doel);
   const k=Math.min(Math.floor(P.length/a),Math.floor(N.length/b));let pi=0,ni=0;
-  for(let e=0;e<k;e++){for(let i=0;i<a;i++){const q=P[pi++];q.doel=roosterPlek();q.ring=1;}for(let i=0;i<b;i++){const q=N[ni++];q.doel=roosterPlek();q.ring=1;}}}
+  for(let e=0;e<k;e++){for(let i=0;i<a;i++)inRooster(P[pi++],p+'-'+n);for(let i=0;i<b;i++)inRooster(N[ni++],p+'-'+n);}herschik();}
 
 /* ---------- toestanden ---------- */
 function toonZout(p,n,{vast=false}={}){B.scene='oplossing';B.ionen=[[p,n]];B.vast=vast?[p,n]:null;B.neerslag=null;vulVat();voegIonen(ionenVan(p,n));if(vast)maakRooster([p,n]);B.label=vast?`vast ${K.zoutNaam(p,n)}`:K.oplossingNaam(p,n);}
 function losOp(){if(!B.vast)return;const [p,n]=B.vast,o=K.oplosbaarheid(p,n);
-  if(o==='g'){for(const q of box.P)if(q.doel){q.doel=null;q.ring=1;}B.vast=null;B.label=K.oplossingNaam(p,n);}
-  else if(o==='m'){let i=0;for(const q of box.P)if(q.doel&&i++%3===0){q.doel=null;q.ring=1;}B.label=`${K.zoutNaam(p,n)}: lost een beetje op`;}
+  if(o==='g'){for(const q of box.P)if(q.doel)uitRooster(q);B.vast=null;B.label=K.oplossingNaam(p,n);}
+  else if(o==='m'){let i=0;for(const q of box.P)if(q.doel&&i++%3===0)uitRooster(q);herschik();B.label=`${K.zoutNaam(p,n)}: lost een beetje op`;}
   else B.label=`${K.zoutNaam(p,n)}: lost (bijna) niet op`;}
 function toonOplossing(id){const o=K.oplossing(id);toonZout(o.p,o.n);B.ionen=[[o.p,o.n]];B.label=o.naam;B.oplossingen=[id];}
 function voegOplossingToe(id){const o=K.oplossing(id),r=K.samenvoegen(B.oplossingen[0],id);B.oplossingen.push(id);
   voegIonen(ionenVan(o.p,o.n),true);B.ionen.push([o.p,o.n]);B.mengsel=r;B.scene='mengsel';
-  const doe=()=>{for(const ns of r.neerslagen)slaNeer(ns.p,ns.n);if(r.matig.length){for(const m of r.matig){const P=box.P.filter(x=>x.type===m.p&&!x.doel).slice(0,1),N=box.P.filter(x=>x.type===m.n&&!x.doel).slice(0,1);[...P,...N].forEach(q=>{q.doel=roosterPlek();q.ring=1;});}}vernieuw();};
+  const doe=()=>{for(const ns of r.neerslagen)slaNeer(ns.p,ns.n);if(r.matig.length){for(const m of r.matig){const P=box.P.filter(x=>x.type===m.p&&!x.doel).slice(0,1),N=box.P.filter(x=>x.type===m.n&&!x.doel).slice(0,1);[...P,...N].forEach(q=>inRooster(q,'m-'+m.p+'-'+m.n));}herschik();}vernieuw();};
   minder()?doe():setTimeout(doe,900);
   B.neerslag=r.neerslagen[0]||null;B.label=r.neerslagen.length?`mengsel met neerslag van ${r.neerslagen.map(x=>x.naam).join(' en ')}`:r.matig.length?'mengsel: een beetje troebel':'mengsel: helder';}
 function neerslagIonen(p,n){B.scene='mengsel';if(!box.P.some(x=>x.type===p))voegIonen([[p,K.verhouding(p,n)[0]*3]],true);if(!box.P.some(x=>x.type===n))voegIonen([[n,K.verhouding(p,n)[1]*3]],true);
@@ -152,7 +176,7 @@ function neerslagIonen(p,n){B.scene='mengsel';if(!box.P.some(x=>x.type===p))voeg
   const doe=()=>{slaNeer(p,n);vernieuw();};minder()?doe():setTimeout(doe,900);
   B.neerslag={p,n,f:K.formule(p,n),naam:K.zoutNaam(p,n),kleur:K.neerslagKleur(p,n)};B.label=`neerslag van ${K.zoutNaam(p,n)}`;}
 function filtreer(){if(!B.neerslag&&!box.P.some(p=>p.doel))return false;B.scene='filter';
-  for(const p of [...box.P])if(p.doel)box.remove(p);roosterNr=0;return true;}
+  for(const p of [...box.P])if(p.doel)box.remove(p);return true;}
 function dampIn(){B.scene='indamp';for(const p of [...box.P])if(p.type==='h2o')box.remove(p);maakRooster(Object.keys(telling()));}
 
 /* ---------- bekerglas (SVG) ---------- */
