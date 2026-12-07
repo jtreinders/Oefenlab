@@ -11,7 +11,7 @@
 
 window.SITE = {
   titel: "Oefenlab",
-  ondertitel: "Oefenen met rekenen, wiskunde, natuurkunde, scheikunde, biologie, aardrijkskunde, Engels en Nederlands. Alles werkt direct in je browser.",
+  ondertitel: "Oefenen en ontdekken voor alle vakken in het voortgezet onderwijs. Alles werkt direct in je browser.",
   voettekst: "Reflections is oorspronkelijk gemaakt door www.input-entertainment.de en bewerkt door Jan Tiemen Reinders. Boer in de Sahel is geïnspireerd op 3rd World Farmer (3rd World Farmer Team)."
 };
 

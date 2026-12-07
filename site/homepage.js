@@ -13,7 +13,8 @@ const UITGELICHT=[
  "biologie/spijsvertering/spijsverteringslab.html",
  "maatschappijleer/verkiezingen/",
  {titel:"Rekenen: alle onderwerpen",bestand:"wiskunde/rekenlab/index.html"},
- {titel:"Grammatica Nederlands",bestand:"nederlands/grammaticalab/index.html"}
+ /* Grammatica Nederlands komt terug zodra het uit "In ontwikkeling" is (besluit JT 07-12-2026, #1080). */
+ "nederlands/tekstenbank/index.html"
 ];
 /* NIEUW: zoveel nieuwe onderdelen uit het logboek (wat-is-er-nieuw/berichten.json) toont de voorpagina. */
 const AANTAL_NIEUW=4;
