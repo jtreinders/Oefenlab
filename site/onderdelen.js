@@ -116,7 +116,8 @@ window.VAKKEN = [
     { id: "woordsoorten", naam: "Woordsoorten", icoon: "boek" },
     { id: "zinsdelen", naam: "Zinsdelen", icoon: "boek" },
     { id: "werkwoordspelling", naam: "Werkwoordspelling", icoon: "boek" },
-    { id: "spelling", naam: "Spelling", icoon: "boek" }
+    { id: "spelling", naam: "Spelling", icoon: "boek" },
+    { id: "formuleren", naam: "Formuleren", icoon: "boek" }
   ]},
   { id: "engels", naam: "Engels", kleur: "#be185d", onderwerpen: [
     { id: "grammatica", naam: "Grammatica", icoon: "boek" },
@@ -275,8 +276,8 @@ window.ONDERDELEN = [
 
   {
     vak: "nederlands", onderwerp: "spelling",
-    titel: "Spelling: alles", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
-    tekst: "Alle onderdelen van spelling en werkwoordspelling in één lab: kies een onderdeel, loop het schema door en oefen in drie stappen.",
+    titel: "Spelling en formuleren: alles", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Alle onderdelen van spelling, werkwoordspelling en formuleren in één lab: kies een onderdeel, bekijk de uitleg en oefen in drie stappen.",
     plaatje: "img/nederlands-spelling.jpg",
     bestand: "nederlands/spelling/index.html"
   },
@@ -367,6 +368,38 @@ window.ONDERDELEN = [
     tekst: "Namen, ’s Morgens en mevrouw Van der Vlis: oefen hoofdletters, punt, vraagteken en uitroepteken.",
     plaatje: "img/nederlands-hoofdletters-leestekens.jpg",
     bestand: "nederlands/spelling/hoofdletters-leestekens.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "formuleren",
+    titel: "De- en het-woorden", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "De fiets of het fiets? Oefen de- en het-woorden, ook in het meervoud en bij verkleinwoorden.",
+    plaatje: "img/nederlands-de-het.jpg",
+    bestand: "nederlands/spelling/de-het.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "formuleren",
+    titel: "Verwijswoorden", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Die of dat, deze of dit? Kijk waar het woord naar terugwijst.",
+    plaatje: "img/nederlands-verwijswoorden.jpg",
+    bestand: "nederlands/spelling/verwijswoorden.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "formuleren",
+    titel: "Trappen van vergelijking", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Groter dan, even groot als: oefen de trappen van vergelijking met als en dan.",
+    plaatje: "img/nederlands-trappen-van-vergelijking.jpg",
+    bestand: "nederlands/spelling/trappen-van-vergelijking.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "formuleren",
+    titel: "Volledige zinnen", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Van kort antwoord naar volledige zin: met een onderwerp en een persoonsvorm.",
+    plaatje: "img/nederlands-volledige-zinnen.jpg",
+    bestand: "nederlands/spelling/volledige-zinnen.html"
   },
 
   {

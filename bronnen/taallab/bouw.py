@@ -30,8 +30,8 @@ TALEN = {
     'frans': _taal('fr', 'Franse', 'Frans'),
     'duits': _taal('de', 'Duitse', 'Duits'),
     # Nederlands: spelling en werkwoordspelling, in een eigen map (de grammatica van Nederlands is het Grammaticalab).
-    'nederlands': {'taal': 'nl', 'bijv': 'Nederlandse', 'naam': 'Nederlands', 'map': 'spelling', 'sub': 'Spelling', 'van': 'de spelling',
-                   'alles': 'Spelling: alles', 'alles_van': 'de spelling en werkwoordspelling', 'andere': 'de spelling en werkwoordspelling',
+    'nederlands': {'taal': 'nl', 'bijv': 'Nederlandse', 'naam': 'Nederlands', 'map': 'spelling', 'sub': 'Spelling en formuleren', 'van': 'spelling en formuleren',
+                   'alles': 'Spelling en formuleren: alles', 'alles_van': 'spelling, werkwoordspelling en formuleren', 'andere': 'spelling, werkwoordspelling en formuleren',
                    'invullen': 'Extra spaties tellen niet mee. Hoofdletters tellen niet mee, behalve bij het onderdeel Hoofdletters en leestekens. Een spelfout telt als fout; de feedback laat het goede antwoord en de regel zien.'},
 }
 
@@ -100,8 +100,12 @@ LABS = [
     ('nederlands', 'verkleinwoorden', 'Woorden en zinnen', 'Verkleinwoorden', '-je, -tje, -pje, -etje', 'Oefen de spelling van verkleinwoorden: stoeltje, raampje, zonnetje, kettinkje, fotootje. Met uitleg en drie stappen.'),
     ('nederlands', 'bijvoeglijk-naamwoord', 'Woorden en zinnen', 'Bijvoeglijk naamwoord', 'lief → lieve, grijs → grijze', 'Oefen de spelling van het bijvoeglijk naamwoord: korte en lange vorm, en stoffelijke bijvoeglijke naamwoorden. Met uitleg en drie stappen.'),
     ('nederlands', 'hoofdletters-leestekens', 'Woorden en zinnen', 'Hoofdletters en leestekens', 'namen, ’s Morgens, . ? !', 'Oefen hoofdletters bij het begin van de zin, namen en tussenvoegsels, en de leestekens punt, vraagteken en uitroepteken. Met uitleg en drie stappen.'),
+    ('nederlands', 'de-het', 'Formuleren', 'De- en het-woorden', 'mannelijk, vrouwelijk of onzijdig', 'Oefen de- en het-woorden: woordgeslacht, meervoud, verkleinwoorden en woorden op -ing en -heid. Met uitleg en drie stappen.'),
+    ('nederlands', 'verwijswoorden', 'Formuleren', 'Verwijswoorden', 'die, dat, deze, dit', 'Oefen de verwijswoorden die, dat, deze en dit: waar wijst het woord naar terug? Met uitleg en drie stappen.'),
+    ('nederlands', 'trappen-van-vergelijking', 'Formuleren', 'Trappen van vergelijking', 'groter dan, even groot als', 'Oefen de trappen van vergelijking en het gebruik van als en dan. Met uitleg en drie stappen.'),
+    ('nederlands', 'volledige-zinnen', 'Formuleren', 'Volledige zinnen', 'onderwerp en persoonsvorm', 'Oefen het schrijven van volledige zinnen met een onderwerp en een persoonsvorm. Met uitleg en drie stappen.'),
 ]
-GROEPEN = ['Werkwoorden', 'Woordsoorten', 'Zinsbouw', 'Werkwoordspelling', 'Woorden en zinnen']
+GROEPEN = ['Werkwoorden', 'Woordsoorten', 'Zinsbouw', 'Werkwoordspelling', 'Woorden en zinnen', 'Formuleren']
 
 
 def heeft_tatoeba(vak, lab):
@@ -186,7 +190,7 @@ ALLES_TEKST = {
     'engels': 'Oefen alle onderdelen van de Engelse grammatica in één lab: to be, present simple, past simple, voornaamwoorden en meer. Met uitleg en drie stappen.',
     'frans': 'Oefen alle onderdelen van de Franse grammatica in één lab: être, avoir, werkwoorden op -er, lidwoorden en meer. Met uitleg en drie stappen.',
     'duits': 'Oefen alle onderdelen van de Duitse grammatica in één lab: sein en haben, Präsens, naamvallen, woordvolgorde en meer. Met uitleg en drie stappen.',
-    'nederlands': 'Oefen werkwoordspelling en spelling in één lab: persoonsvorm, verleden tijd, voltooid deelwoord, d of t, meervouden, hoofdletters en meer. Met uitleg en drie stappen.',
+    'nederlands': 'Oefen werkwoordspelling, spelling en formuleren in één lab: persoonsvorm, verleden tijd, d of t, meervouden, de of het, die of dat, als of dan en meer. Met uitleg en drie stappen.',
 }
 
 
