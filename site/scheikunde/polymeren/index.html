@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Polymeren</title>
+<link rel="canonical" href="https://jtreinders.nl/scheikunde/polymeren/index.html">
+<meta name="description" content="Verestering en hydrolyse, additie- en condensatiepolymerisatie, polyesters, polyamiden, thermoplasten en thermoharders en de peptidebinding in eiwitten.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<style>
+/* Alleen opmaak die bij dit lab hoort; de rest staat in gedeeld/lab.css. */
+.nivwrap a.nivlink{display:inline-flex;align-items:center;min-height:44px;padding:.2em 1em;font-weight:700;color:var(--ink);text-decoration:none}
+.stage{background:#fbfaf6}
+.stage-msg[hidden]{display:none}
+.pg-beeld{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:10px}
+.pg-beeld[hidden]{display:none}
+.pg-svg{width:100%;height:100%}
+.pg-svg text{font-family:"Atkinson Hyperlegible",sans-serif}
+.pg-b{stroke:#1b1b1b;stroke-width:1.8}
+.pg-c,.pg-x{font-size:17px;font-weight:700;fill:#1b1b1b}.pg-h{font-size:16px;fill:#4b5563}
+.pg-sub{font-size:.72em;baseline-shift:sub}
+.pg-groep{fill:var(--vak,#6d28d9);fill-opacity:.13;stroke:var(--vak,#6d28d9);stroke-opacity:.5}
+.pg-weg{fill:#8a5a00;fill-opacity:.1;stroke:#8a5a00;stroke-dasharray:5 4}
+.pg-haak{fill:none;stroke:#1b1b1b;stroke-width:2}.pg-n{font-size:16px;font-weight:700;fill:#1b1b1b}
+.pg-tekst{font-size:22px;font-weight:700;fill:#1b1b1b}
+.choices.svgkeuze{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.choices.svgkeuze .choice{padding:6px;min-height:100px;background:#fff}
+.optsvg{display:block;width:100%}.optsvg svg{width:100%;height:auto;max-height:150px}
+.prompt .mid{font-size:clamp(1.1rem,3vw,1.35rem);font-weight:700;line-height:1.35;overflow-wrap:anywhere}
+.uitwerking{line-height:1.55;overflow-wrap:anywhere}
+.uitwerking li{margin:.25em 0}
+.naamgroot{font-size:1.3rem;font-weight:700;color:var(--vak,#6d28d9);overflow-wrap:anywhere;margin:.2em 0}
+.vgl{font-weight:700;overflow-wrap:anywhere}
+.vrijform{display:grid;gap:10px}
+.vrijform .rij{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.vrijform .rij.drie{grid-template-columns:1fr 1fr 1fr}
+.vrijform label{font-weight:700;font-size:.95rem}
+.vrijform select{width:100%;min-height:44px}
+.seg.vier{flex-wrap:wrap}
+@media (max-width:880px){body.vraag-actief .stage{height:240px}}
+@media (max-width:520px){.vrijform .rij,.vrijform .rij.drie{grid-template-columns:1fr}.choices.svgkeuze{grid-template-columns:1fr}}
+</style>
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="scheikunde">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Polymeren <small>esters, kunststoffen en eiwitten</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite"></span>
+    <div class="nivwrap"><span>niveau</span><div class="seg" role="group" aria-label="Niveau"><a class="nivlink" href="../koolstof/">vmbo</a><button type="button" aria-pressed="true">havo/vwo</button></div></div>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+    </nav>
+    <a class="leren-link" href="../../leren/index.html?lab=polymeren">Zo leer je dit</a>
+  </header>
+
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="Structuurformules">
+      <div class="stage" id="stage"><div class="pg-beeld" id="beeld"></div><div class="stage-msg" id="leeg" hidden><div><b>?</b><span id="leegtekst">Bij deze vraag hoort geen beeld.</span></div></div></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: inhoud, model en keuzes</summary>
+    <p><b>Aansluiting.</b> Havo en vwo bovenbouw: verestering en hydrolyse (met naamgeving van esters), additiepolymerisatie (van monomeer naar herhalingseenheid en terug), condensatiepolymerisatie (polyesters uit diol en dizuur, polyamiden uit diamine en dizuur, of één monomeer met twee verschillende groepen), thermoplasten en thermoharders (monomeer met drie reactieve groepen geeft een netwerk) en eiwitten (peptidebinding, hydrolyse). Methodeonafhankelijk; eigen teksten en opgaven.</p>
+    <p><b>Het model.</b> Namen van alkanolen, zuren, esters en monomeren komen uit de naamgevingsmotor van het lab <a href="../naamgeving/">Organische naamgeving</a>; een getypte esternaam wordt daar ook mee nagekeken. De tekeningen zijn volledige structuurformules; lange stukken CH₂ staan verkort als (CH₂)ₙ en de benzeenring als C₆H₄. De paarse vlakken zijn ester- of amidegroepen; gestippelde vlakken zijn de atomen die samen water vormen.</p>
+    <p><b>Keuzes.</b> De herhalingseenheid van een polymeer uit twee monomeren bevat beide monomeren; per eenheid ontstaan dan twee bindingen en twee H₂O (precies: 2n − 1 voor de hele keten). Zijgroepen van aminozuren staan verkort (CH₂OH, CH₂SH, C₃H₇).</p>
+    <p><b>Links.</b> <code>#oefen</code>, <code>#vrij</code> en <code>#uitleg</code> openen dat tabblad. Voortgang staat alleen in deze browser (<code>polymeren-…</code>).</p>
+  </details>
+</div>
+
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>Maak esters en splits ze weer met water. Bouw additie- en condensatiepolymeren, ontdek waarom een thermoharder niet smelt en koppel aminozuren tot een eiwit.</p>
+<p>Scheikunde · Koolstofchemie · havo/vwo</p>
+<p>Wat je hier leert:</p>
+<ul><li>Je kunt de vorming en hydrolyse van een ester beschrijven en de ester benoemen.</li><li>Je kunt bij een monomeer met een C=C de herhalingseenheid van het additiepolymeer geven, en andersom.</li><li>Je kunt polyesters en polyamiden herkennen en de monomeren afleiden.</li><li>Je kunt uitleggen wanneer een thermoplast of een thermoharder ontstaat.</li><li>Je kunt de vorming van peptidebindingen en de hydrolyse van eiwitten beschrijven.</li></ul>
+<p>Verwante onderdelen:</p>
+<ul><li><a href="../../scheikunde/koolstof/index.html">Aardolie en kunststoffen</a></li><li><a href="../../scheikunde/naamgeving/index.html">Organische naamgeving</a></li></ul>
+</details>
+<!-- /over-dit-onderdeel -->
+<script type="module" src="app.js"></script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>

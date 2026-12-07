@@ -1179,6 +1179,15 @@ window.ONDERDELEN = [
     bestand: "scheikunde/naamgeving/"
   },
   {
+    vak: "scheikunde", onderwerp: "koolstof",
+    titel: "Polymeren",
+    schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Maak esters en splits ze weer met water. Bouw additie- en condensatiepolymeren, ontdek waarom een thermoharder niet smelt en koppel aminozuren tot een eiwit.",
+    plaatje: "img/polymeren.jpg",
+    bestand: "scheikunde/polymeren/"
+  },
+  {
     vak: "techniek", onderwerp: "motoren",
     titel: "Verbrandingsmotoren",
     schooltype: "geen", bouw: "geen", kwaliteitsstatus: "ontwikkeling",

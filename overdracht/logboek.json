@@ -3880,5 +3880,25 @@
     "bewijsbestanden": [
       "scheikunde/zouten/index.html"
     ]
+  },
+  {
+    "id": "polymeren",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Polymeren voor havo en vwo",
+    "omschrijving": "Maak esters en splits ze weer met water. Bouw additie- en condensatiepolymeren met hun herhalingseenheid, ontdek waarom een thermoharder niet smelt en koppel aminozuren tot een eiwit.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/polymeren/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1142
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/polymeren/index.html",
+      "scheikunde/polymeren/model.js"
+    ]
   }
 ]
