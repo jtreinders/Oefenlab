@@ -232,6 +232,22 @@ window.ONDERDELEN = [
   },
 
   {
+    vak: "nederlands", onderwerp: "woordsoorten",
+    titel: "Werkwoord", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Klik alle werkwoorden aan in echte zinnen, ook de werkwoorden achteraan.",
+    plaatje: "img/grammatica-werkwoord.jpg",
+    bestand: "nederlands/grammaticalab/werkwoord.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "woordsoorten",
+    titel: "Voorzetsel", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "In, op, naar, met: klik de voorzetsels aan in echte zinnen.",
+    plaatje: "img/grammatica-voorzetsel.jpg",
+    bestand: "nederlands/grammaticalab/voorzetsel.html"
+  },
+
+  {
     vak: "nederlands", onderwerp: "zinsdelen",
     titel: "Persoonsvorm", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
     tekst: "Zoek de persoonsvorm in echte zinnen met de tijdproef. Met uitleg, hints en drie niveaus.",

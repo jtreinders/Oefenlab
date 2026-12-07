@@ -193,6 +193,132 @@ export const UITLEG_NIVEAUS = {
    }
   }
  },
+ "ww": {
+  "fouten": "Te en het woord na een lidwoord (het zwemmen) horen niet bij de werkwoorden. Vergeet de werkwoorden achteraan in de zin niet.",
+  "let_op": "Hulpwerkwoorden als hebben, zijn, worden, zullen, kunnen, willen en moeten zijn ook werkwoorden. Zijn en haar kunnen ook voornaamwoorden zijn: zijn fiets.",
+  "niveaus": {
+   "1F": {
+    "voorbeelden": [
+     "Mijn zus [[fietst]] naar school.",
+     "De hond [[blaft]] naar de postbode."
+    ],
+    "reden": "Fietst en blaft zeggen wat iemand doet. Je kunt ze vervoegen: fietste, blafte.",
+    "vraag": "Welk woord is een werkwoord in: De kinderen spelen buiten?",
+    "opties": [
+     "kinderen",
+     "spelen",
+     "buiten"
+    ],
+    "goed": 1,
+    "feedback": [
+     "Kinderen is een zelfstandig naamwoord: de kinderen. Spelen is het werkwoord: zij speelden.",
+     "Spelen kun je vervoegen: ik speel, zij speelden. Het is een werkwoord.",
+     "Buiten zegt waar het gebeurt. Spelen is het werkwoord: zij speelden."
+    ]
+   },
+   "2F": {
+    "voorbeelden": [
+     "Wij [[hebben]] de hele middag [[gezwommen]].",
+     "[[Wil]] jij morgen [[komen]]?"
+    ],
+    "reden": "Een zin kan meer werkwoorden hebben: een persoonsvorm en daarnaast een hele werkwoord of voltooid deelwoord achteraan.",
+    "vraag": "Welke selectie past bij de werkwoorden in: Ik ga morgen tennissen.",
+    "opties": [
+     "ga · tennissen",
+     "ga",
+     "Ik ga morgen tennissen"
+    ],
+    "goed": 0,
+    "feedback": [
+     "Ga is de persoonsvorm en tennissen staat achteraan. Je kunt beide vervoegen.",
+     "Je mist het werkwoord achteraan: tennissen.",
+     "Je koos de hele zin. Ik en morgen zijn geen werkwoorden."
+    ]
+   },
+   "3F": {
+    "voorbeelden": [
+     "Het zwemmen in zee [[is]] gezond.",
+     "Zij [[zou]] haar fiets [[moeten]] [[laten]] [[maken]]."
+    ],
+    "reden": "Na het of dat is een werkwoord zelfstandig gebruikt: het zwemmen is een zelfstandig naamwoord. Haar is hier een bezittelijk voornaamwoord. Een zin kan vier werkwoorden hebben.",
+    "vraag": "Wat is zwemmen in: Het zwemmen in zee is gezond?",
+    "opties": [
+     "een voorzetsel",
+     "een werkwoord",
+     "een zelfstandig naamwoord"
+    ],
+    "goed": 2,
+    "feedback": [
+     "Een voorzetsel staat vóór een woordgroep. Zwemmen staat na het: het is hier een zelfstandig naamwoord.",
+     "Zwemmen is meestal een werkwoord, maar na het is het zelfstandig gebruikt. Hier is het een zelfstandig naamwoord.",
+     "Na het is zwemmen zelfstandig gebruikt. Het is hier een zelfstandig naamwoord."
+    ]
+   }
+  }
+ },
+ "vz": {
+  "fouten": "Het woord dat bij het werkwoord hoort (belt … op) is geen voorzetsel. Klik alleen het voorzetsel aan, niet de woordgroep erachter.",
+  "let_op": "Niet elk voorzetsel gaat over plaats: van, met, over, tijdens, zonder en sinds zijn ook voorzetsels. Te voor een werkwoord oefen je hier niet.",
+  "niveaus": {
+   "1F": {
+    "voorbeelden": [
+     "De kat slaapt [[op]] de bank.",
+     "Wij fietsen [[naar]] het strand."
+    ],
+    "reden": "Op en naar staan vóór een woordgroep (de bank, het strand) en zeggen iets over plaats of richting.",
+    "vraag": "Welk woord is een voorzetsel in: Het boek ligt in de kast?",
+    "opties": [
+     "in",
+     "ligt",
+     "kast"
+    ],
+    "goed": 0,
+    "feedback": [
+     "In staat vóór de woordgroep de kast en zegt waar het boek ligt.",
+     "Ligt is een werkwoord. In is het voorzetsel: in de kast.",
+     "Kast is een zelfstandig naamwoord. In is het voorzetsel: in de kast."
+    ]
+   },
+   "2F": {
+    "voorbeelden": [
+     "[[Na]] de les gaat Noor [[met]] haar vriendin [[naar]] huis.",
+     "Ik praat [[over]] de film [[van]] gisteren."
+    ],
+    "reden": "Een voorzetsel kan ook over tijd (na) of over met wie of waarover gaan (met, over, van). Er kunnen meer voorzetsels in één zin staan.",
+    "vraag": "Welke selectie past bij de voorzetsels in: Tijdens de pauze eet ik met Sem.",
+    "opties": [
+     "de pauze · Sem",
+     "Tijdens · met",
+     "Tijdens de pauze eet ik met Sem"
+    ],
+    "goed": 1,
+    "feedback": [
+     "Je koos de woordgroepen achter de voorzetsels. Klik alleen het voorzetsel zelf aan: tijdens en met.",
+     "Tijdens zegt iets over tijd en met over met wie. Het zijn allebei voorzetsels.",
+     "Je koos de hele zin. Alleen tijdens en met zijn voorzetsels."
+    ]
+   },
+   "3F": {
+    "voorbeelden": [
+     "Hij belt zijn oma op [[voor]] haar verjaardag.",
+     "Ze keek [[door]] het raam en liep daarna de trap op."
+    ],
+    "reden": "Op in opbellen hoort bij het werkwoord. Op achteraan in de trap op staat niet vóór een woordgroep. Alleen voor en door staan hier vóór een woordgroep.",
+    "vraag": "Is op een voorzetsel in: Hij belt zijn oma op?",
+    "opties": [
+     "Ja, want op is altijd een voorzetsel.",
+     "Ja, want het staat achteraan.",
+     "Nee, want op hoort bij het werkwoord opbellen."
+    ],
+    "goed": 2,
+    "feedback": [
+     "Op kan een voorzetsel zijn (op de tafel), maar hier hoort het bij het werkwoord opbellen.",
+     "Achteraan staan is juist een teken dat het geen voorzetsel is. Hier hoort op bij opbellen.",
+     "Op hoort hier bij het werkwoord opbellen: belt … op. Er staat geen woordgroep achter."
+    ]
+   }
+  }
+ },
  "vn": {
   "fouten": "Zijn is in “zijn boek” bezittelijk voornaamwoord, maar in “wij zijn thuis” een werkwoord. Het zelfstandig naamwoord na mijn hoort niet bij het antwoord.",
   "let_op": "Er zijn ook aanwijzende (dit), vragende (wie), betrekkelijke (die), wederkerende (zich), wederkerige (elkaar) en onbepaalde (iemand) voornaamwoorden. Bij elk antwoord in de oefening zie je welke soort het is.",
