@@ -12,6 +12,7 @@ const lees=bestand=>fs.readFileSync(path.join(site,bestand),'utf8');
 const html=lees('toetslab/toetslab.html');
 const BANKEN={'nederlands-grammatica':'nederlands','engels-grammatica':'engels','frans-grammatica':'frans','duits-grammatica':'duits',
   'geluid':'natuurkunde','ecosystemen':'biologie','hoeken-meten':'wiskunde','bevolking':'aardrijkskunde','motoren':'techniek','atoombouw':'hoger-onderwijs','stereochemie':'hoger-onderwijs','quantummechanica':'natuurkunde','titreren':'scheikunde','schakelingen':'natuurkunde','evenwicht':'scheikunde','metalen':'scheikunde','ontleden':'scheikunde','broeikaseffect':'scheikunde','energie-bij-reacties':'scheikunde','reactiesnelheid-vwo':'scheikunde','spectrum':'natuurkunde','isotopen':'scheikunde','elektromotoren':'techniek','constructies':'natuurkunde','stoom-en-warmte':'techniek','voortplanting':'biologie','hydrauliek':'techniek','overbrengingen':'techniek','warmtepomp':'techniek','plc':'techniek','lassen':'techniek','conformaties':'hoger-onderwijs','reactiemechanismen':'hoger-onderwijs','spectroscopie':'hoger-onderwijs','additie':'hoger-onderwijs','construeren':'wiskunde','gassen':'natuurkunde','materiaaleigenschappen':'natuurkunde','rekenen-met-letters':'wiskunde','bindingen':'scheikunde','chemisch-rekenen-vwo':'scheikunde','zuren-basen-vwo':'scheikunde','naamgeving':'scheikunde','organische-reacties':'scheikunde','industriele-chemie':'scheikunde','polymeren':'scheikunde','biochemie':'scheikunde','redox':'scheikunde','rekenen-getallen':'wiskunde','rekenen-toepassen':'wiskunde'};
+const TAAL=['nederlands','engels','frans','duits'];
 const aanwezig=Object.keys(BANKEN).filter(id=>fs.existsSync(path.join(site,'toetslab/banken',id+'.vragen.js')));
 
 function laad(id){
@@ -41,6 +42,7 @@ function goed(q){
     case 'koppel': return Object.fromEntries(Array.from(q.paren,([,antwoord],i)=>[i,antwoord]));
     case 'woord': return q.a[0];
     case 'getal': return String(q.a);
+    case 'volgorde': return q.items.map((_,i)=>i);
     default: throw new Error(q.type);
   }
 }
@@ -52,7 +54,7 @@ for(const id of aanwezig){
     const {bank,run}=laad(id);
     assert.ok(bank,'bank geladen');
     assert.equal(bank.vak,BANKEN[id]);
-    const sleutel=q=>(String(q.q)+(q.rij?JSON.stringify(q.rij):'')+(q.paren?JSON.stringify(q.paren):'')+(q.opts?JSON.stringify(q.opts):'')).toLowerCase();
+    const sleutel=q=>(String(q.q)+(q.rij?JSON.stringify(q.rij):'')+(q.paren?JSON.stringify(q.paren):'')+(q.opts?JSON.stringify(q.opts):'')+(q.type==='woord'?JSON.stringify(q.a):'')+(q.items?JSON.stringify(q.items):'')).toLowerCase();
     const anderen=run(`TOETSLAB.banken.filter(b=>b.id!=="${id}")`).flatMap(b=>b.vragen).map(sleutel);
     const ids=new Set(),gebruikt=new Set(),zelf=new Set();
     for(const q of bank.vragen){
@@ -61,12 +63,15 @@ for(const id of aanwezig){
       assert(bank.leerdoelen.some(l=>l.id===q.ld),q.id);gebruikt.add(q.ld);
       assert(['R','T1','T2','I'].includes(q.rtti),q.id);
       assert(q.uitleg,q.id);
-      assert(['mc','mm','jo','koppel','woord','getal'].includes(q.type),q.id+' type '+q.type);
+      assert(['mc','mm','jo','koppel','woord','getal','volgorde'].includes(q.type),q.id+' type '+q.type);
+      if(q.type==='volgorde')assert(q.items.length>1&&new Set(q.items).size===q.items.length,q.id+': volgorde');
       if(q.opts)assert.equal(new Set(q.opts).size,q.opts.length,q.id);
       if(q.type==='mm')assert(q.a.length>1&&q.a.every(i=>i>=0&&i<q.opts.length),q.id);
       if(q.type==='mc')assert(q.a>=0&&q.a<q.opts.length,q.id);
       if(q.type==='koppel')assert.equal(new Set(q.paren.map(p=>p[1])).size,q.paren.length,q.id+': rechterkant dubbel');
-      if(q.type==='woord')assert(['taal','formule','naam'].includes(q.exact),q.id+': woordvraag zonder exact');
+      // Taalbanken spellen exact; bij andere vakken mag de Toetslab kleine typfouten goedrekenen (bijv. orgaannamen).
+      if(q.type==='woord'&&TAAL.includes(BANKEN[id]))assert.equal(q.exact,'taal',q.id+': taalvraag zonder exact');
+      if(q.type==='woord'&&q.exact!==undefined)assert(['taal','formule','naam'].includes(q.exact),q.id+': onbekende exact');
       assert(!anderen.includes(sleutel(q)),'vraag staat al in een andere bank: '+q.id);
     }
     for(const l of bank.leerdoelen){
@@ -84,7 +89,7 @@ for(const id of aanwezig){
       assert.equal(score(q,null).pt,0,q.id);
       // Accenten en umlauts tellen mee: zonder accent is het antwoord fout.
       const kaal=q.type==='woord'?q.a[0].normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ß/g,'ss'):null;
-      if(kaal&&kaal!==q.a[0]&&!q.a.includes(kaal))assert.equal(score(q,kaal).pt,0,q.id+' zonder accent');
+      if(q.exact&&kaal&&kaal!==q.a[0]&&!q.a.includes(kaal))assert.equal(score(q,kaal).pt,0,q.id+' zonder accent');
     }
   });
 
