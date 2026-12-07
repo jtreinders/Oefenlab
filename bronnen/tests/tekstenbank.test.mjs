@@ -1,0 +1,69 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { runInNewContext } from 'node:vm';
+import { beeldLink, bronLink, indexeer, zoek, versie } from '../../site/nederlands/tekstenbank/model.js';
+
+const maak = (id, titel, tekst, extra = {}) => ({
+  id: 'NL-' + id, titel, tekst, primair_tekstdoel: 'informeren',
+  lengteklasse: 'kort', bron: 'Bron', licentie: 'CC0-1.0', ...extra
+});
+const voorbeeld = { schema_versie: 1, teksten: [
+  maak('hist', 'Alfabet', 'Oud fragment.', { tijdvak: 'historisch' }),
+  maak('nieuw', 'Dollars', 'Nieuws over één munt.', { bron: 'Krant', primair_tekstdoel: 'overtuigen' }),
+  maak('mod', 'Zuid’, nu', 'Afke gaat naar huis.', {
+    bron: 'DBNL', variant_van: 'NL-ouder', herkomst: 'bewerkt',
+    origineel: { tekst: 'Afke gaat naar den huize.', bron_url: 'https://www.dbnl.org/' },
+    tijdvak: 'historisch', licentie: 'PDM-1.0', primair_tekstdoel: 'amuseren', lengteklasse: 'lang'
+  })
+] };
+const ids = items => items.map(r => r.id);
+
+test('bewerking staat vooraan; origineel blijft bij de bewerking', () => {
+  const geïndexeerd = indexeer(voorbeeld);
+  assert.deepEqual(ids(zoek(geïndexeerd, {})), ['NL-mod', 'NL-hist', 'NL-nieuw']);
+  assert.equal(versie(geïndexeerd[0].tekst), 'bewerkt');
+  assert.match(geïndexeerd[0].tekst.origineel.tekst, /den huize/);
+  assert.deepEqual(ids(zoek(geïndexeerd, {versie: 'historisch'})), ['NL-hist']);
+});
+
+test('zoek op meerdere woorden en combineer tekstdoel, lengte, bron en licentie', () => {
+  const geïndexeerd = indexeer(voorbeeld);
+  assert.deepEqual(ids(zoek(geïndexeerd, {zoek: '  Een MUNT   '})), ['NL-nieuw']);
+  assert.deepEqual(ids(zoek(geïndexeerd, {zoek: 'Afke huis', doel: 'amuseren', lengte: 'lang', versie: 'bewerkt', licentie: 'PDM-1.0', bron: 'DBNL'})), ['NL-mod']);
+  assert.deepEqual(zoek(geïndexeerd, {doel: 'informeren', bron: 'DBNL'}), []);
+});
+
+test('weiger onbekende schema’s, dubbele sleutels en teksten zonder hoofdtekst', () => {
+  assert.throws(() => indexeer({schema_versie: 5, teksten: []}));
+  assert.throws(() => indexeer({...voorbeeld, teksten: [voorbeeld.teksten[0], voorbeeld.teksten[0]]}));
+  assert.throws(() => indexeer({...voorbeeld, teksten: [maak('leeg','Leeg','')]}));
+});
+
+test('alleen HTTPS-bronlinks en lokale beeldpaden', () => {
+  assert.equal(bronLink('https://www.dbnl.org/'), 'https://www.dbnl.org/');
+  assert.equal(bronLink('javascript:alert(1)'), null);
+  assert.equal(bronLink('https://www.dbnl.org@elsewhere.example/'), null);
+  assert.equal(beeldLink('beelden/reclame-11.webp'), 'beelden/reclame-11.webp');
+  assert.equal(beeldLink('beelden/../../site.js'), null);
+  assert.equal(beeldLink('https://extern.example/beelden/reclame-11.webp'), null);
+});
+
+test('Nederlands-catalogus verwijst naar de app en gebruikt relatieve assets', async () => {
+  const base = new URL('../../site/', import.meta.url);
+  const win = {};
+  runInNewContext(await readFile(new URL('onderdelen.js', base), 'utf8'), {window: win});
+  const ingang = win.ONDERDELEN.find(item => item.titel === 'Tekstenbank');
+  assert.equal(ingang.vak, 'nederlands');
+  assert.equal(ingang.onderwerp, 'lezen');
+  assert.equal(ingang.kwaliteitsstatus, 'proefversie');
+  const app = new URL(ingang.bestand, base);
+  const html = await readFile(app, 'utf8');
+  assert.match(html, /data-vak="nederlands"/);
+  assert.match(html, /<form[^>]+role="search"/);
+  for (const match of html.matchAll(/(?:src|href)="([^"]+\.(?:css|js))"/g)) {
+    assert(!match[1].startsWith('http') && !match[1].startsWith('/'));
+    assert((await readFile(new URL(match[1], app))).length);
+  }
+  assert((await readFile(new URL(ingang.plaatje, base))).length);
+});

@@ -111,6 +111,7 @@ window.VAKKEN = [
     { id: "media", naam: "Media", icoon: "wereldbol" }
   ]},
   { id: "nederlands", naam: "Nederlands", kleur: "#9f1239", onderwerpen: [
+    { id: "lezen", naam: "Lezen", icoon: "boek" },
     { id: "grammatica", naam: "Grammatica", icoon: "boek" },
     { id: "woordsoorten", naam: "Woordsoorten", icoon: "boek" },
     { id: "zinsdelen", naam: "Zinsdelen", icoon: "boek" }
@@ -180,6 +181,14 @@ window.ONDERDELEN = [
     tekst: "Trillingen, je oor, toonhoogte, echo en decibel: onderzoek geluid met een toongenerator en oscilloscoop, en oefen stap voor stap.",
     plaatje: "img/geluidlab.jpg",
     bestand: "natuurkunde/geluidlab.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "lezen",
+    titel: "Tekstenbank", soort: "Hulpmiddel", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "proefversie",
+    tekst: "Vind echte teksten, van reclameaffiches tot verhalen en recepten. Zoek op tekstdoel en vergelijk oude kinderboekfragmenten met een versie in modern Nederlands.",
+    plaatje: "img/tekstenbank.jpg",
+    bestand: "nederlands/tekstenbank/index.html"
   },
 
   {
