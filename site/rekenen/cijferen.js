@@ -210,7 +210,7 @@ function tekenStaart(el, o){
 }
 
 // ---------- blok ----------
-export function startCijferen(root, soorten, routeId){
+export function startCijferen(root, soorten, routeId, motor = null){
  const kaart = document.createElement('section');
  kaart.className = 'ol-card cf';
  kaart.setAttribute('aria-labelledby', 'cf-kop');
@@ -227,7 +227,7 @@ export function startCijferen(root, soorten, routeId){
  const reeks = routeId ? rekenreeks(kaart, routeId) : null;
  const werk = kaart.querySelector('.cf-werk'), fb = kaart.querySelector('.cf-fb'), schatVak = kaart.querySelector('.cf-schat');
  let soort = soorten[0], som, schat = null, schatten = soorten.some(x => x !== 'staartdeling');
- let actief, foutGemaakt = false, afgerond = false;
+ let actief, huidig, foutGemaakt = false, afgerond = false;
  const fouten = {};
  const CAT = {onthouden:['optellen', 'het onthouden'], lenen:['aftrekken', 'het lenen'], aftrekken:['aftrekken', 'aftrekken'], optellen:['optellen', 'optellen per kolom'], tafels:['vermenigvuldigen', 'de tafels'], plaats:['vermenigvuldigen', 'de nul bij de tientallen'], past:['staartdeling', 'hoe vaak het past']};
  function kiesSoort(){
@@ -244,7 +244,7 @@ export function startCijferen(root, soorten, routeId){
  }
  function nieuw(){
   const o = maakOpgave(kiesSoort()); fb.innerHTML = '';
-  actief = o.soort; foutGemaakt = false; afgerond = false;
+  actief = o.soort; huidig = o; foutGemaakt = false; afgerond = false;
   som = o.soort === 'staartdeling' ? tekenStaart(werk, o) : o.soort === 'vermenigvuldigen' && o.b >= 10 ? tekenDeelproducten(werk, o) : tekenKolom(werk, o);
   schat = null; schatVak.innerHTML = '';
   if(schatten && o.soort !== 'staartdeling'){
@@ -275,6 +275,17 @@ export function startCijferen(root, soorten, routeId){
   fb.innerHTML = `<div class="ol-feedback ${r.goed ? 'is-goed' : 'is-fout'}"><span class="ol-fb-icon" aria-hidden="true">${r.goed ? '✓' : '✗'}</span><p><strong>${r.goed ? 'Goed.' : 'Nog niet.'}</strong> ${esc(r.tekst)} ${esc(r.uitleg)}${r.goed ? ' Kies Nieuwe som om verder te oefenen.' : ' Verbeter en controleer opnieuw.'}</p></div>`;
   r.veld?.focus();
  }
+ // De Rekenlab-motor rekent zelf na en bepaalt of de som als bewijs telt (#927).
+ function bewijs(o, eersteKeerGoed){
+  if(!motor?.extern) return;
+  const antwoord = o.soort === 'staartdeling' ? o.quotient : o.uitkomst;
+  const a = o.soort === 'staartdeling' && o.rest ? null : o.a;
+  if(a === null) return;
+  const opgaveId = `cf-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
+  motor.extern({skillId:VAARDIGHEID[o.soort], a, b:o.b, antwoord, eersteKeerGoed, opgaveId, deelproducten:o.soort === 'vermenigvuldigen' && o.b >= 10})
+   .then(r => { if(r?.counted && huidig === o) fb.querySelector('p')?.append(eersteKeerGoed ? ' Deze som telt mee voor je voortgang.' : ' Deze som telt mee als oefening; in één keer goed telt als bewijs.'); })
+   .catch(() => {});
+ }
  function nakijken(){
   if(afgerond) return;
   const resultaat = controleerAlles();
@@ -284,6 +295,7 @@ export function startCijferen(root, soorten, routeId){
   if(resultaat.goed === true){
    afgerond = true;
    reeks?.voltooid(VAARDIGHEID[actief], !foutGemaakt);
+   bewijs(huidig, !foutGemaakt);
   }
  }
  kaart.addEventListener('click', e => {

@@ -4,6 +4,7 @@ import {check,patterns} from './check.mjs';
 import {newLearner,skillState,record,relation,due,focusedTable,beginReview} from './adaptive.mjs';
 import {calibratedVersion} from './versions.mjs';
 import {signalEvidence} from './evidence.mjs';
+import {externOpgave} from './extern.mjs';
 import {reviewDefaults} from './review.mjs';
 const validId=id=>typeof id==='string'&&id.length>0&&id.length<=80;
 export function validScope(scope, skillIds){
@@ -201,6 +202,19 @@ export class Practice {
   return result;
  }
  abort(){if(this.session?.status==='active'){this.session.status='aborted';this.session.pending=null;this.internal=null;}return this.summary();}
+ // Een afgeronde som uit Onder elkaar oefenen (#927). Telt als één eerste antwoord, los van de reeks.
+ extern(payload,now=Date.now()){
+  if(!Number.isFinite(now))throw Error('Ongeldig tijdstip');
+  const {q,correct,reden}=externOpgave(payload);
+  if(!q)return {counted:false,reden};
+  const ids=this.learner.externIds??=[];
+  if(ids.includes(q.questionId)||skillState(this.learner,q.skillId).history.some(h=>h.questionId===q.questionId))return {counted:false,reden:'al-geteld'};
+  ids.push(q.questionId);this.learner.externIds=ids.slice(-300);
+  const config={...this.config,coveragePolicies:this.versionedCoverage?defaults.coveragePolicies:this.config.coveragePolicies};
+  const r=record(this.learner,q,{correct,candidate:null},payload.helped===true,now,config);
+  const s=skillState(this.learner,q.skillId);
+  return {counted:true,correct,tier:s.tier,mastered:s.mastered,firstMastery:r.firstMastery};
+ }
  summary(){const s=this.session;if(!s)return null;return {contractVersion:'1.0',sessionId:s.sessionId,eventId:s.status==='active'?`${s.sessionId}:result:active:${s.results.length}`:`${s.sessionId}:${s.identityVersion===2?'result:':''}${s.status}`,status:s.status,completedTen:s.status==='completed'&&s.results.length===10,allTenCorrect:s.status==='completed'&&s.results.length===10&&s.results.every(r=>r.correct),results:structuredClone(s.results),firstMasteredSkills:structuredClone(s.events.filter(e=>e.skillId)),events:structuredClone(s.events)};}
  snapshot(){return structuredClone({schema:1,learner:this.learner,session:this.session});}
 }
