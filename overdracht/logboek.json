@@ -4101,5 +4101,25 @@
       "scheikunde/zouten/vwo.html",
       "scheikunde/zouten/vwo-model.js"
     ]
+  },
+  {
+    "id": "2026-12-materialen",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Materialen",
+    "omschrijving": "Waarom breekt keramiek en buigt een metaal? Verklaar eigenschappen uit de opbouw, lees een materiaalkaart en ontwerp een composiet dat stijf én licht is.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/materialen/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1158
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/materialen/index.html",
+      "scheikunde/materialen/model.js"
+    ]
   }
 ]
