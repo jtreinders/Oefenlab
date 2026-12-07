@@ -4048,7 +4048,7 @@
     "titel": "Zouten nu ook voor havo en vwo",
     "omschrijving": "Het Zoutenlab heeft een havo/vwo-deel: hydraten en kristalwater, de concentratie van ionen, een oplossing maken en (vwo) rekenen aan neerslagen.",
     "vak": "scheikunde",
-    "lab": "scheikunde/zouten/",
+    "lab": null,
     "onderdeel": null,
     "url": "scheikunde/zouten/vwo.html",
     "type": "verbeterd",
