@@ -1027,6 +1027,15 @@ window.ONDERDELEN = [
   },
   {
     vak: "scheikunde", onderwerp: "stoffen",
+    titel: "Materialen",
+    schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Waarom breekt keramiek en buigt een metaal? Verklaar eigenschappen uit de opbouw, lees een materiaalkaart en ontwerp een composiet dat stijf én licht is.",
+    plaatje: "img/materialen.jpg",
+    bestand: "scheikunde/materialen/"
+  },
+  {
+    vak: "scheikunde", onderwerp: "stoffen",
     titel: "Atomen en ionen",
     schooltype: "vmbo", bouw: "bovenbouw",
     soort: "Lab",

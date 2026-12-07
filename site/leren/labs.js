@@ -75,6 +75,8 @@ window.LEREN_LABS = [
     banken: [{ bank: 'industriele-chemie', ld: ['blok', 'rend', 'ae', 'groen'] }] },
   { id: 'analyse', titel: 'Analysetechnieken', vak: 'scheikunde', bestand: '../scheikunde/analyse/index.html', oefen: 'hash',
     banken: [{ bank: 'analyse', ld: ['ms', 'ir', 'ijk', 'tit'] }] },
+  { id: 'materialen', titel: 'Materialen', vak: 'scheikunde', bestand: '../scheikunde/materialen/index.html', oefen: 'hash',
+    banken: [{ bank: 'materialen', ld: ['klasse', 'opbouw', 'keuze', 'composiet'] }] },
   { id: 'naamgeving', titel: 'Organische naamgeving', vak: 'scheikunde', bestand: '../scheikunde/naamgeving/index.html', oefen: 'hash',
     banken: [{ bank: 'naamgeving', ld: ['klassen', 'alkanen', 'alkenen', 'halogeen', 'olamine', 'zuurester', 'alon', 'twee', 'isomeren', 'stereo'] }] },
   { id: 'zuren-basen-vwo', titel: 'Zuren en basen (havo/vwo)', vak: 'scheikunde', bestand: '../scheikunde/zuren-basen/vwo.html', oefen: 'hash',
