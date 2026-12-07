@@ -10,7 +10,8 @@ const licentieLabel = code => ({
   'CC0-1.0': 'CC0 1.0',
   'CC-BY-3.0': 'CC BY 3.0',
   'PDM-1.0': 'Publiek domein',
-  'CC-BY-SA-4.0': 'CC BY-SA 4.0'
+  'CC-BY-SA-4.0': 'CC BY-SA 4.0',
+  'CC-BY-SA-3.0': 'CC BY-SA 3.0'
 })[code] ?? code;
 let index = [];
 let gevonden = [];
@@ -59,6 +60,7 @@ function bouwKaart(r, openen) {
   const sub = maak('span', '', 'tb-item-bijschrift');
   if (versie(r) === 'bewerkt') sub.append(maak('span', versieLabel(r), 'tb-badge'));
   sub.append(document.createTextNode(genre + tel));
+  if (r.leesselectie === 'op-weg-1f') sub.append(document.createTextNode(' · Op weg naar 1F'));
   if (r.referentieniveau_inschatting) sub.append(document.createTextNode(' · ' + r.referentieniveau_inschatting + ' (inschatting)'));
   if (r.afbeelding) sub.append(document.createTextNode(' · Met afbeelding'));
   sam.append(sub);
@@ -82,6 +84,11 @@ function bouwKaart(r, openen) {
       lezer.append(figuur);
     }
     lezer.append(inhoud(r.tekst));
+    if (r.woordsteun) {
+      const hulp = maak('details', '', 'tb-origineel');
+      hulp.append(maak('summary', 'Extra leeshulp'), maak('p', r.woordsteun, 'tb-details'));
+      lezer.append(hulp);
+    }
     const oud = r.origineel;
     if (typeof oud?.tekst === 'string' && oud.tekst.trim()) {
       const origineel = maak('details', '', 'tb-origineel');
@@ -190,8 +197,9 @@ async function laad() {
     const hoofd = s => s[0].toLocaleUpperCase('nl') + s.slice(1);
     opties('doel', doelen, hoofd);
     opties('lengte', lengtes, hoofd);
-    if (new URLSearchParams(location.search).get('selectie') === 'leerjaar-1-informatief') {
-      el('selectie').value = 'leerjaar-1-informatief';
+    const gewensteSelectie = new URLSearchParams(location.search).get('selectie');
+    if (['leerjaar-1-informatief', 'korte-1f', 'op-weg-1f'].includes(gewensteSelectie)) {
+      el('selectie').value = gewensteSelectie;
       el('meer-filters').open = true;
     }
     opties('bron', velden('bron'));
