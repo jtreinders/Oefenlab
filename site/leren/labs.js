@@ -79,6 +79,8 @@ window.LEREN_LABS = [
     banken: [{ bank: 'materialen', ld: ['klasse', 'opbouw', 'keuze', 'composiet'] }] },
   { id: 'naamgeving', titel: 'Organische naamgeving', vak: 'scheikunde', bestand: '../scheikunde/naamgeving/index.html', oefen: 'hash',
     banken: [{ bank: 'naamgeving', ld: ['klassen', 'alkanen', 'alkenen', 'halogeen', 'olamine', 'zuurester', 'alon', 'twee', 'isomeren', 'stereo'] }] },
+  { id: 'zouten-vwo', titel: 'Zouten (havo/vwo)', vak: 'scheikunde', bestand: '../scheikunde/zouten/vwo.html', oefen: 'hash',
+    banken: [{ bank: 'zouten-vwo', ld: ['hydraat', 'kristal', 'conc', 'neerslag'] }] },
   { id: 'zuren-basen-vwo', titel: 'Zuren en basen (havo/vwo)', vak: 'scheikunde', bestand: '../scheikunde/zuren-basen/vwo.html', oefen: 'hash',
     banken: [{ bank: 'zuren-basen-vwo', ld: ['bronsted', 'ph', 'sterkzwak', 'zouten', 'reactie', 'rekenen', 'zwak'] }] },
   { id: 'reactiesnelheid-vwo', titel: 'Reactiesnelheid (havo/vwo)', vak: 'scheikunde', bestand: '../scheikunde/reactiesnelheid/vwo.html', oefen: 'hash',
