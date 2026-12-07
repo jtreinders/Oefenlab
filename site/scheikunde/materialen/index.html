@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Materialen</title>
+<link rel="canonical" href="https://jtreinders.nl/scheikunde/materialen/index.html">
+<meta name="description" content="Materialen: metalen, keramiek, kunststoffen en composieten. Verklaar eigenschappen uit de opbouw, lees een materiaalkaart en reken aan composieten.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<style>
+/* Alleen opmaak die bij dit lab hoort; de rest staat in gedeeld/lab.css. */
+.nivwrap a.nivlink{display:inline-flex;align-items:center;min-height:44px;padding:.2em 1em;font-weight:700;color:var(--ink);text-decoration:none}
+.stage{background:#fbfaf6}
+.stage-msg[hidden]{display:none}
+.ma-beeld{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:10px}
+.ma-beeld[hidden]{display:none}
+.ma-svg{width:100%;height:100%}
+.ma-svg text{font-family:"Atkinson Hyperlegible",sans-serif}
+.ma-raster{stroke:#e5e7eb;stroke-width:1}.ma-ax{stroke:#1b1b1b;stroke-width:2}
+.ma-as{font-size:15px;fill:#374151}.ma-at{font-size:17px;font-weight:700;fill:#1b1b1b}.ma-leg{font-size:14px;fill:#1b1b1b}
+.ma-punt{stroke:#1b1b1b;stroke-width:1.5}.ma-punt.zwak{opacity:.25}.ma-punt.on{stroke-width:3}
+.ma-lab{font-size:14px;font-weight:700;fill:#1b1b1b}.ma-lab.on{fill:var(--vak,#0f766e);font-size:15px}
+.ma-extra{fill:var(--vak,#0f766e);stroke:#1b1b1b;stroke-width:1.5}
+.ma-kader{fill:#fff;stroke:#1b1b1b;stroke-width:2}.ma-titel{font-size:20px;font-weight:700;fill:#1b1b1b}.ma-noot{font-size:16px;fill:#374151}
+.ma-kern{fill:#94a3b8;stroke:#1b1b1b;stroke-width:1.5}.ma-elek{fill:var(--vak,#0f766e)}.ma-q{font-size:16px;font-weight:700;fill:#1b1b1b}
+.ma-pos{fill:#fde68a;stroke:#1b1b1b;stroke-width:1.5}.ma-neg{fill:#bfdbfe;stroke:#1b1b1b;stroke-width:1.5}
+.ma-keten{fill:none;stroke:#1b1b1b;stroke-width:3;stroke-linejoin:round}.ma-dwars{stroke:#b91c1c;stroke-width:4}
+.ma-matrix{fill:#fef3c7;stroke:#1b1b1b;stroke-width:2}.ma-vezel{fill:#334155}.ma-staaf{fill:var(--vak,#0f766e)}
+.prompt .mid{font-size:clamp(1.05rem,3vw,1.3rem);font-weight:700;line-height:1.45;overflow-wrap:anywhere}
+.uitwerking{line-height:1.55;overflow-wrap:anywhere}
+.uitwerking li{margin:.25em 0}
+.vrijform{display:grid;gap:10px}
+.vrijform .rij{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:end}
+.vrijform label{font-weight:700;font-size:.95rem}
+.vrijform select,.vrijform input:not([type=checkbox]){width:100%;min-height:44px}
+@media (max-width:880px){body.vraag-actief .stage{height:260px}}
+@media (max-width:520px){.vrijform .rij{grid-template-columns:1fr}}
+</style>
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="scheikunde">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Materialen <small>keramiek, metalen, kunststoffen en composieten</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite"></span>
+    <div class="nivwrap"><span>niveau</span><div class="seg" id="niv" role="group" aria-label="Niveau"><button type="button" data-n="havo" aria-pressed="true">havo</button><button type="button" data-n="vwo" aria-pressed="false">vwo</button></div></div>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+    </nav>
+    <a class="leren-link" href="../../leren/index.html?lab=materialen">Zo leer je dit</a>
+  </header>
+
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="Beeld">
+      <div class="stage" id="stage"><div class="ma-beeld" id="beeld"></div><div class="stage-msg" id="leeg" hidden><div><b>?</b><span id="leegtekst">Bij deze vraag hoort geen beeld.</span></div></div></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: model, aansluiting en keuzes</summary>
+    <p><b>Aansluiting.</b> Materialen voor havo en vwo bovenbouw: metalen, keramiek, thermoplasten, thermoharders, elastomeren en composieten. Eigenschappen verklaren uit de opbouw (bros of vervormbaar, geleiding, smeltpunt), een materiaalkaart lezen, een materiaal kiezen bij eisen en de mengregel voor composieten. Vwo: stijfheid per gram en de vezelfractie terugrekenen. Methodeonafhankelijk; eigen teksten en opgaven.</p>
+    <p><b>De waarden.</b> Dichtheid, elasticiteitsmodulus en temperaturen zijn typische waarden, afgerond. Echte materialen variëren per soort en bewerking; de waarde van koolstofvezel-epoxy geldt voor een plaat met vezels in meer richtingen. De mengregel langs de vezels (Voigt) en dwars erop (Reuss) zijn de gebruikelijke vereenvoudigingen. Rekenen aan rek en spanning staat in het Materialenlab bij natuurkunde.</p>
+    <p><b>Links.</b> <code>#oefen</code>, <code>#vrij</code> en <code>#uitleg</code> openen dat tabblad; <code>?niveau=vwo</code> kiest vwo. Voortgang staat alleen in deze browser (<code>materialen-…</code>).</p>
+  </details>
+</div>
+
+
+
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>Waarom breekt keramiek en buigt een metaal? Verklaar eigenschappen uit de opbouw, lees een materiaalkaart en ontwerp een composiet dat stijf én licht is.</p>
+<p>Scheikunde · Stoffen en mengsels · havo/vwo</p>
+<p>Wat je hier leert:</p>
+<ul><li>Je kunt metalen, keramiek, kunststoffen en composieten herkennen aan hun eigenschappen.</li><li>Je kunt eigenschappen van een materiaal verklaren uit de opbouw.</li><li>Je kunt een materiaal kiezen dat bij de eisen past.</li><li>Je kunt rekenen aan een composiet met de mengregel.</li></ul>
+<p>Verwante onderdelen:</p>
+<ul><li><a href="../../scheikunde/stoffenlab.html">Stoffen (onderbouw)</a></li><li><a href="../../scheikunde/scheidingslab.html">Scheidingsmethoden</a></li><li><a href="../../scheikunde/analyse/index.html">Analysetechnieken</a></li><li><a href="../../scheikunde/deeltjeslab.html">Atomen en ionen</a></li><li><a href="../../scheikunde/bindingen/index.html">Bindingen en roosters</a></li><li><a href="../../scheikunde/schoonmaak/index.html">Zeep en schoonmaken</a></li></ul>
+</details>
+<!-- /over-dit-onderdeel -->
+<script type="module" src="app.js"></script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>
