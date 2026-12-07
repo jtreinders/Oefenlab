@@ -234,6 +234,9 @@ test('4L: inhoudelijke review hoort bij definitieve policies en alle 40 aansluit
    .replace(/^ if\(a\.notation===.*\n/gm,'')
    .replace("['sequence','composite'].includes(a.kind)?String(raw)","a.kind==='sequence'?String(raw)")
    .replace("!r.components[f.id]&&f.kind!=='blank'","!r.components[f.id]");
+  // #927 voegt alleen Practice.extern toe (bewijs uit Onder elkaar oefenen); de beoordeelde rest blijft gelijk.
+  if(file.endsWith('/session.mjs'))source=source.replace("\nimport {externOpgave} from './extern.mjs';",'').replace(/ \/\/ Een afgeronde som uit Onder elkaar oefenen \(#927\)[^]*?\n }\n/,'');
+  if(file.endsWith('/worker.mjs'))source=source.replace(",'summary','extern']",",'summary']");
   // Projecteer de 4M-uitbreidingen terug naar de beoordeelde 4L-versie.
   if(file.endsWith('/session.mjs'))source=source.replace(',v210Variants','').replace(":s.generatorVersion==='2.10.0'?v210Variants[id]",'').replaceAll(",'2.11.0'",'');
   if(file.endsWith('/check.mjs'))source=source.replace(

@@ -648,4 +648,6 @@ try {
  initializing=false;
  updatePanels();
 }
+// Voor Onder elkaar oefenen (#927): de motor rekent zelf na en slaat op.
+return {extern:payload=>rpc('extern',payload).then(r=>{updatePanels();return r;})};
 }

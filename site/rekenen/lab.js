@@ -38,7 +38,7 @@ export async function startRekenLab(labId){
    import(`${REKENLAB}browser/skills.js`)
   ]);
   const {voorkennis, vervolg} = leerlijn(labId, skills);
-  await mountRekenlab(root, {titel:`Rekenen, ${lab.titel}`, vaardigheden:lab.vaardigheden});
+  const motor = await mountRekenlab(root, {titel:`Rekenen, ${lab.titel}`, vaardigheden:lab.vaardigheden});
 
   const blok = document.createElement('nav');
   blok.className = 'ol-card rk-leerlijn';
@@ -52,7 +52,7 @@ export async function startRekenLab(labId){
   if(titel) titel.after(blok); else root.prepend(blok);
   // Onder elkaar rekenen met feedback per stap (los van de motor, #927).
   const cijferen = {'optellen-aftrekken':['optellen', 'aftrekken', 'door elkaar'], tafels:['vermenigvuldigen'], delen:['staartdeling', 'optellen', 'aftrekken', 'vermenigvuldigen', 'door elkaar']}[labId];
-  if(cijferen) import('./cijferen.js').then(m => m.startCijferen(root, cijferen, labId)).catch(() => {});
+  if(cijferen) import('./cijferen.js').then(m => m.startCijferen(root, cijferen, labId, motor)).catch(() => {});
   const zelfKiezen = {meten:'grootheid', grafieken:'assen'}[labId];
   if(zelfKiezen) import('./keuzes.js').then(m => m.startKeuzes(root, zelfKiezen, labId)).catch(() => {});
   // "Zo leer je dit" staat in de html (ook zonder JavaScript); zet hem naast de tabbladen.

@@ -29,5 +29,5 @@ export async function mountRekenlab(el, {titel, vaardigheden}){
  }
  el.classList.add(...main.classList);
  el.replaceChildren(...main.childNodes);
- await startRekenlab(el, {scope:[...new Set(vaardigheden)], defaultTab:'free'});
+ return startRekenlab(el, {scope:[...new Set(vaardigheden)], defaultTab:'free'});
 }
