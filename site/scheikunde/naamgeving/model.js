@@ -323,6 +323,8 @@ export function controleerNaam(invoer, r) {
   const t = normaal(invoer);
   if (!t) return {goed: false, melding: 'Typ een naam.'};
   if (r.varianten.map(normaal).includes(t)) return {goed: true};
+  // Besluit JT (#1138): 2-propanol telt goed, net als in het correctievoorschrift havo 2023-I. Alleen voor deze stof.
+  if (t === normaal('2-propanol') && normaal(r.volledig) === normaal('propaan-2-ol')) return {goed: true};
   // dezelfde naam met verkeerde nummers?
   for (const o of r.opties) {
     if (o.p === r.keten) continue;
