@@ -4244,5 +4244,25 @@
       "nederlands/tekstenbank/index.html",
       "nederlands/tekstenbank/data/tekstenbank.json"
     ]
+  },
+  {
+    "id": "zuren-basen-presentatie",
+    "publicatiedatum": null,
+    "titel": "Nieuw: presentatie Zuren en basen",
+    "omschrijving": "Alle leerdoelen van Zuren en basen dia voor dia voor het digibord: pH en indicatoren, zuren en basen met formules, zuur-basereacties, toepassingen en titreren. Met klassikale vragen en het lab live op het bord.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/zuren-basen/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1171
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "presentatielab/dias/zuren-basen.dias.js",
+      "presentatielab/index.html"
+    ]
   }
 ]
