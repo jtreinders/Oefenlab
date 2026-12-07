@@ -65,6 +65,8 @@ window.LEREN_LABS = [
     banken: [{ bank: 'chemisch-rekenen-vwo', ld: ['mol', 'dichtheid', 'significant', 'gehalte', 'reactie', 'overmaat'] }] },
   { id: 'redox', titel: 'Redoxreacties', vak: 'scheikunde', bestand: '../scheikunde/redox/index.html', oefen: 'hash',
     banken: [{ bank: 'redox', ld: ['begrip', 'half', 'tabel', 'totaal', 'bron'] }] },
+  { id: 'biochemie', titel: 'Chemie van het leven', vak: 'scheikunde', bestand: '../scheikunde/biochemie/index.html', oefen: 'hash',
+    banken: [{ bank: 'biochemie', ld: ['vet', 'suiker', 'eiwit', 'dna'] }] },
   { id: 'polymeren', titel: 'Polymeren', vak: 'scheikunde', bestand: '../scheikunde/polymeren/index.html', oefen: 'hash',
     banken: [{ bank: 'polymeren', ld: ['ester', 'additie', 'condensatie', 'netwerk', 'eiwit'] }] },
   { id: 'naamgeving', titel: 'Organische naamgeving', vak: 'scheikunde', bestand: '../scheikunde/naamgeving/index.html', oefen: 'hash',

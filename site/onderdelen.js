@@ -1188,6 +1188,15 @@ window.ONDERDELEN = [
     bestand: "scheikunde/polymeren/"
   },
   {
+    vak: "scheikunde", onderwerp: "koolstof",
+    titel: "Chemie van het leven",
+    schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Bouw een vet uit drie vetzuren, koppel suikers tot zetmeel, bekijk hoe een eiwit vouwt en maak de tweede streng van een stukje DNA.",
+    plaatje: "img/biochemie.jpg",
+    bestand: "scheikunde/biochemie/"
+  },
+  {
     vak: "techniek", onderwerp: "motoren",
     titel: "Verbrandingsmotoren",
     schooltype: "geen", bouw: "geen", kwaliteitsstatus: "ontwikkeling",

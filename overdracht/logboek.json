@@ -3920,5 +3920,25 @@
       "scheikunde/redox/index.html",
       "scheikunde/redox/animatie.js"
     ]
+  },
+  {
+    "id": "biochemie",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Chemie van het leven voor havo en vwo",
+    "omschrijving": "Bouw een vet uit drie vetzuren, koppel suikers tot zetmeel, bekijk hoe een eiwit vouwt en maak de tweede streng van een stukje DNA.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/biochemie/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1144
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/biochemie/index.html",
+      "scheikunde/biochemie/model.js"
+    ]
   }
 ]
