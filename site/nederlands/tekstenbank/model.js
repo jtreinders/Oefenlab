@@ -1,7 +1,7 @@
 export const doelen = ['informeren', 'overtuigen', 'instrueren', 'amuseren', 'activeren', 'beschouwen'];
 export const lengtes = ['zeer kort', 'kort', 'middellang', 'lang', 'uitgebreid'];
 export const versies = ['bewerkt', 'historisch', 'hedendaags'];
-export const filtervelden = ['zoek', 'doel', 'lengte', 'versie', 'bron', 'licentie'];
+export const filtervelden = ['zoek', 'doel', 'lengte', 'versie', 'bron', 'licentie', 'niveau', 'selectie'];
 
 export const sleutel = waarde => String(waarde ?? '').toLocaleLowerCase('nl').normalize('NFD').replace(/\p{M}/gu, '');
 
@@ -36,6 +36,8 @@ export function zoek(teksten, filters) {
     (!filters.versie || versie(t) === filters.versie) &&
     (!filters.bron || t.bron === filters.bron) &&
     (!filters.licentie || t.licentie === filters.licentie) &&
+    (!filters.niveau || String(t.referentieniveau_inschatting || '').split(/[^1-4F]+/).includes(filters.niveau)) &&
+    (!filters.selectie || t.leesselectie === filters.selectie) &&
     tokens.every(token => index.includes(token))
   )).map(item => item.tekst);
 }
