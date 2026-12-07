@@ -1018,6 +1018,15 @@ window.ONDERDELEN = [
   },
   {
     vak: "scheikunde", onderwerp: "stoffen",
+    titel: "Analysetechnieken",
+    schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Welke stof is het, en hoeveel zit erin? Lees massaspectra en IR-spectra, gebruik een ijklijn en bereken een gehalte uit een titratie.",
+    plaatje: "img/analyse.jpg",
+    bestand: "scheikunde/analyse/"
+  },
+  {
+    vak: "scheikunde", onderwerp: "stoffen",
     titel: "Atomen en ionen",
     schooltype: "vmbo", bouw: "bovenbouw",
     soort: "Lab",
