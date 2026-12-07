@@ -71,6 +71,8 @@ window.LEREN_LABS = [
     banken: [{ bank: 'polymeren', ld: ['ester', 'additie', 'condensatie', 'netwerk', 'eiwit'] }] },
   { id: 'organische-reacties', titel: 'Organische reacties', vak: 'scheikunde', bestand: '../scheikunde/organische-reacties/index.html', oefen: 'hash',
     banken: [{ bank: 'organische-reacties', ld: ['type', 'add', 'krak', 'ox'] }] },
+  { id: 'industriele-chemie', titel: 'Industriële chemie', vak: 'scheikunde', bestand: '../scheikunde/industriele-chemie/index.html', oefen: 'hash',
+    banken: [{ bank: 'industriele-chemie', ld: ['blok', 'rend', 'ae', 'groen'] }] },
   { id: 'naamgeving', titel: 'Organische naamgeving', vak: 'scheikunde', bestand: '../scheikunde/naamgeving/index.html', oefen: 'hash',
     banken: [{ bank: 'naamgeving', ld: ['klassen', 'alkanen', 'alkenen', 'halogeen', 'olamine', 'zuurester', 'alon', 'twee', 'isomeren', 'stereo'] }] },
   { id: 'zuren-basen-vwo', titel: 'Zuren en basen (havo/vwo)', vak: 'scheikunde', bestand: '../scheikunde/zuren-basen/vwo.html', oefen: 'hash',
