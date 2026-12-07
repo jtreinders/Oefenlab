@@ -1,0 +1,11 @@
+{
+  "schema_versie": 1,
+  "id": "Stabiele NL- sleutel op bron locatiemarker; behoud bij migratie; wijziging herkennen aan tekst_sha256.",
+  "rechten_gecontroleerd": "Brontoets, geen vervanging van docentcontrole of rechtencontrole van toekomstige bewerkingen.",
+  "publicatiejaar": "Oorspronkelijke publicatie of de genoemde oude editie; leeg als onbekend of periode niet in één jaar te vatten.",
+  "niveau": "Optioneel en voorlopig; geen gevalideerde niveaubepaling.",
+  "tekstdoel": "Voorgesteld dominant doel op fragmentniveau. Leerlingen kunnen meer dan één verdedigbaar doel noemen; bevestig eerst liniaal bij automatisch nakijken.",
+  "tekst_sha256": "UTF-8 van tekst zoals in JSON/SQLite; Excel en CSV zijn presentatieformaten.",
+  "variant_van": "Sleutel van authentieke bronrij voor taalbewerking; origineel_tekst bevat exact de corresponderende passage.",
+  "publiceren_op_site": "Waar: in de openbare leesselectie. Onwaar: oorspronkelijke historische fictie voor archief en verdere redactie."
+}

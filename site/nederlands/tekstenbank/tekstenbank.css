@@ -1,0 +1,43 @@
+.tb-kop,.tb-resultaten-kop{display:flex;justify-content:space-between;align-items:flex-start;gap:.45rem 1rem;flex-wrap:wrap}
+.tb-kop{background:var(--vak-soft);border-radius:10px;padding:clamp(1rem,3vw,2rem);border-top:4px solid var(--vak)}
+.tb-kop h1{font-family:"Bricolage Grotesque",var(--ol-font);font-weight:800;font-size:clamp(2rem,4vw,3rem)}
+.tb-vak,.tb-proef{margin:0 0 .45rem;font-weight:700;color:var(--vak)}
+.tb-proef,.tb-badge{align-self:flex-start;border-radius:20px;padding:.2rem .65rem;background:var(--ol-surface);border:1px solid var(--ol-line);font-size:.86rem}
+.tb-badge{display:inline-block;background:var(--vak-soft);border-color:transparent;color:var(--vak);margin-inline-end:.4rem;line-height:1.35}
+.tb-zoeken{gap:.65rem}
+.tb-zoeken-rij,.tb-extra{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.15fr) minmax(0,1.1fr) max-content;gap:.6rem;align-items:end}
+.tb-extra{grid-template-columns:repeat(3,minmax(0,1fr)) max-content}
+.tb-zoeken label{min-width:0;display:grid;gap:.2rem}
+.tb-zoeken :is(input,select){width:100%;min-width:0;min-height:44px;border:1px solid var(--ol-veldrand);padding:.42rem .5rem;border-radius:8px;font:inherit;color:var(--ol-ink);background:var(--ol-surface)}
+.tb-meer{border-top:1px solid var(--ol-line)}
+.tb-meer summary,.tb-docent summary,.tb-metadata summary,.tb-origineel summary{padding:.5rem 0;min-height:44px;cursor:pointer;font-weight:700}
+.tb-resultaten-kop{align-items:baseline;margin-bottom:.6rem}
+.tb-resultaten-kop p{margin:0}
+#resultaten{display:grid;gap:.6rem;min-width:0}
+.tb-item{border:1px solid var(--ol-line);border-radius:10px;background:var(--ol-surface)}
+.tb-item>summary{padding:.58rem 1rem;cursor:pointer;min-height:44px;overflow-wrap:anywhere;line-height:1.35}
+.tb-item>summary:hover,.tb-item[open]>summary{background:var(--vak-soft);border-radius:9px}
+.tb-item>summary strong{font-size:1.07rem}
+.tb-item-bijschrift{display:block;color:var(--ol-soft);font-size:.88rem;margin:.25rem 0 0 1.1rem}
+.tb-lezen{padding:1rem;min-width:0}
+.tb-inhoud{max-width:68ch;overflow-wrap:anywhere}
+.tb-inhoud p{white-space:pre-line;margin:0 0 .85rem}
+.tb-art{display:table;max-width:100%;margin:1rem 0}
+.tb-art img{height:auto;max-height:490px;object-fit:contain;display:block;margin:auto}
+.tb-art figcaption{font-size:.85rem;color:var(--ol-soft)}
+.tb-origineel,.tb-metadata{margin-top:.7rem;border-top:1px solid var(--ol-line)}
+.tb-origineel .tb-inhoud{padding:.65rem .85rem .1rem;background:var(--ol-bg);border-radius:8px}
+.tb-details{margin:.15rem 0 .65rem;overflow-wrap:anywhere}
+.tb-docent{gap:.3rem}
+.tb-docent summary{padding-block:.12rem}
+.tb-bronnen{padding:0;margin:.35rem 0 0;list-style:none;display:flex;flex-wrap:wrap;gap:.2rem 1rem}
+.tb-bronnen a,.tb-deellink{display:inline-flex;align-items:center;min-height:44px;color:var(--vak);text-underline-offset:.2em}
+.tb-pagina{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem;margin-top:.7rem}
+.tb-lege,.tb-fout{margin:0}
+@media(max-width:850px){
+  .tb-zoeken-rij,.tb-extra{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tb-zoeken-rij .tb-zoekvak{grid-column:1/-1}
+}
+@media(max-width:360px){
+  .tb-zoeken-rij,.tb-extra{grid-template-columns:minmax(0,1fr)}
+}
