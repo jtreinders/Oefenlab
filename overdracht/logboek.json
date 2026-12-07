@@ -3900,5 +3900,25 @@
       "scheikunde/polymeren/index.html",
       "scheikunde/polymeren/model.js"
     ]
+  },
+  {
+    "id": "redox",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Redoxreacties voor havo en vwo",
+    "omschrijving": "Zie de elektronen van de reductor naar de oxidator vliegen. Zoek met de redoxtabel de sterkste oxidator en reductor en stel totaalreacties op, ook in zuur milieu.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/redox/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1143
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/redox/index.html",
+      "scheikunde/redox/animatie.js"
+    ]
   }
 ]
