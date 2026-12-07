@@ -143,3 +143,20 @@ test('vertaalroute maakt Engelse herkomst en voorlopige leesniveaus expliciet', 
     r.oorspronkelijke_titel && r.oorspronkelijke_taal && r.bron_url &&
     r.licentie_url && r.auteursvermelding && r.referentieniveau_inschatting === '1F'));
 });
+
+test('klassieke vertalingen hebben een eigen selectie, bronnen en uitgesplitste brontalen', async () => {
+  const basis = new URL('../../site/nederlands/tekstenbank/', import.meta.url);
+  const alle = JSON.parse(await readFile(new URL('data/tekstenbank.json', basis), 'utf8'));
+  const index = indexeer(alle);
+  const klassiek = zoek(index, {selectie:'klassieke-kinderboeken', versie:'vertaald'});
+  assert.equal(klassiek.length, 45);
+  assert.equal(new Set(klassiek.map(r => r.brontaal)).size, 11);
+  assert.equal(new Set(klassiek.map(r => r.oorspronkelijke_titel)).size, klassiek.length);
+  assert(klassiek.every(r => r.primair_tekstdoel === 'amuseren' && r.licentie === 'PDM-1.0' &&
+    r.auteur_overleden <= 1955 && bronLink(r.bron_url) && bronLink(r.sterfjaar_bron) &&
+    r.tekstlocatie && r.herkomst === 'vertaald' && r.woorden >= 80 && r.woorden <= 150));
+  assert.equal(zoek(index, {selectie:'klassieke-kinderboeken', versie:'historisch'}).length, 0);
+  assert(zoek(index, {selectie:'klassieke-kinderboeken', zoek:'zweeds'}).some(r => r.brontaal === 'sv'));
+  const app = await readFile(new URL('index.html', basis), 'utf8');
+  assert.match(app, /\?selectie=klassieke-kinderboeken/);
+});
