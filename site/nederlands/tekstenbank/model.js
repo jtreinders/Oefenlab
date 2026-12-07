@@ -1,7 +1,12 @@
 export const doelen = ['informeren', 'overtuigen', 'instrueren', 'amuseren', 'activeren', 'beschouwen'];
 export const lengtes = ['zeer kort', 'kort', 'middellang', 'lang', 'uitgebreid'];
 export const versies = ['bewerkt', 'historisch', 'hedendaags', 'vertaald'];
-export const filtervelden = ['zoek', 'doel', 'lengte', 'versie', 'bron', 'licentie', 'niveau', 'selectie'];
+export const brontalen = Object.freeze({
+  ar:'Arabisch', zh:'Chinees', da:'Deens', de:'Duits', en:'Engels', fr:'Frans',
+  it:'Italiaans', ja:'Japans', no:'Noors', pl:'Pools', ru:'Russisch', es:'Spaans',
+  cs:'Tsjechisch', sv:'Zweeds'
+});
+export const filtervelden = ['zoek', 'doel', 'lengte', 'versie', 'bron', 'brontaal', 'licentie', 'niveau', 'selectie'];
 
 export const sleutel = waarde => String(waarde ?? '').toLocaleLowerCase('nl').normalize('NFD').replace(/\p{M}/gu, '');
 
@@ -36,6 +41,7 @@ export function zoek(teksten, filters) {
     (!filters.lengte || t.lengteklasse === filters.lengte) &&
     (!filters.versie || versie(t) === filters.versie) &&
     (!filters.bron || t.bron === filters.bron) &&
+    (!filters.brontaal || t.brontaal === filters.brontaal) &&
     (!filters.licentie || t.licentie === filters.licentie) &&
     (!filters.niveau || String(t.referentieniveau_inschatting || '').split(/[^1-4F]+/).includes(filters.niveau)) &&
     (!filters.selectie || t.leesselectie === filters.selectie) &&
