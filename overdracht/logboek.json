@@ -3980,5 +3980,25 @@
       "scheikunde/industriele-chemie/index.html",
       "scheikunde/industriele-chemie/model.js"
     ]
+  },
+  {
+    "id": "rekenen-onder-elkaar-telt-mee",
+    "publicatiedatum": null,
+    "titel": "Rekenen: Onder elkaar oefenen telt mee",
+    "omschrijving": "Sommen die je onder elkaar maakt bij Optellen en aftrekken, Tafels en Delen tellen nu mee voor je voortgang in het Rekenlab. In één keer goed telt als bewijs.",
+    "vak": "rekenen",
+    "lab": "rekenen/optellen-aftrekken.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1148
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "rekenen/cijferen.js",
+      "wiskunde/rekenlab/extern.mjs"
+    ]
   }
 ]
