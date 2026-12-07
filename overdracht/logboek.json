@@ -4244,5 +4244,25 @@
       "nederlands/tekstenbank/index.html",
       "nederlands/tekstenbank/data/tekstenbank.json"
     ]
+  },
+  {
+    "id": "nederlands-tekstenbank-klassieke-kinderboeken",
+    "publicatiedatum": null,
+    "titel": "Tekstenbank: klassieke kinderboeken uit elf talen",
+    "omschrijving": "Lees 45 korte fragmenten uit klassieke kinderboeken in Nederlands van nu. Zoek op een oorspronkelijke taal of klik door naar de historische editie.",
+    "vak": "nederlands",
+    "lab": "nederlands/tekstenbank/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1170
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/tekstenbank/index.html",
+      "nederlands/tekstenbank/data/tekstenbank.json"
+    ]
   }
 ]
