@@ -12,13 +12,14 @@ ROOT = Path(__file__).resolve().parents[2]
 BRON = Path(__file__).with_name('teksten.jsonl')
 APP = ROOT / 'site/nederlands/tekstenbank'
 DOEL = {'informeren', 'overtuigen', 'instrueren', 'amuseren', 'activeren', 'beschouwen'}
-LICENTIES = {'CC0-1.0', 'CC-BY-SA-4.0', 'CC-BY-SA-3.0', 'CC-BY-3.0', 'PDM-1.0'}
+LICENTIES = {'CC0-1.0', 'CC-BY-SA-4.0', 'CC-BY-SA-3.0', 'CC-BY-3.0', 'CC-BY-4.0', 'PDM-1.0'}
 SITEVELDEN = ('id', 'titel', 'tekst', 'primair_tekstdoel', 'secundair_tekstdoel',
               'licentie', 'licentie_url', 'licentie_bewijs_url', 'bron', 'bron_url',
               'versie_url', 'bewerkers_url', 'auteursvermelding', 'afbeelding', 'woorden',
               'lengteklasse', 'auteur', 'publicatiejaar', 'onderwijsstatus', 'bewerkingen',
               'doel_motivering', 'herkomst', 'variant_van', 'tijdvak', 'tekstsoort',
-              'tekstvorm', 'onderwerp', 'tekstlocatie', 'referentieniveau_inschatting', 'leesselectie', 'woordsteun', 'tussenkopjes')
+              'tekstvorm', 'onderwerp', 'tekstlocatie', 'referentieniveau_inschatting', 'leesselectie', 'woordsteun', 'tussenkopjes',
+              'oorspronkelijke_titel', 'brontaal', 'oorspronkelijke_taal')
 
 
 def eisen(ok, msg):
@@ -59,10 +60,11 @@ def bouw():
             versie_nr = r['licentie'].rsplit('-',1)[-1]
             eisen(r['licentie_url'] == f'https://creativecommons.org/licenses/by-sa/{versie_nr}/',
                   f'{id_}: onjuiste BY-SA-licentieversie')
-        if r['licentie'] == 'CC-BY-3.0':
+        if r['licentie'] in {'CC-BY-3.0', 'CC-BY-4.0'}:
+            versie_nr = r['licentie'].rsplit('-',1)[-1]
             eisen(r['attributie_verplicht'] and r['auteursvermelding'] and
-                  'CC BY 3.0' in r['auteursvermelding'] and
-                  r['licentie_url'] == 'https://creativecommons.org/licenses/by/3.0/',
+                  f'CC BY {versie_nr}' in r['auteursvermelding'] and
+                  r['licentie_url'] == f'https://creativecommons.org/licenses/by/{versie_nr}/',
                   f'{id_}: onvolledige CC BY-attributie')
         if r['afbeelding']:
             eisen(re.fullmatch(r'beelden/[a-z0-9-]+\.webp', r['afbeelding']) and
@@ -79,6 +81,12 @@ def bouw():
                   and all(k is None or isinstance(k, str) and k.strip() for k in kopjes)
                   and sum(bool(k) for k in kopjes) >= 2,
                   f'{id_}: tussenkopjes ontbreken of sluiten niet aan op de alinea’s')
+        if r.get('leesselectie') == 'vertaald-uit-engels':
+            eisen(r['herkomst'] == 'vertaald' and r.get('brontaal') == 'en'
+                  and r.get('oorspronkelijke_taal') and r.get('oorspronkelijke_titel')
+                  and r.get('bewerkingen') and r['attributie_verplicht'] and r['auteursvermelding']
+                  and r['referentieniveau_inschatting'] in ('1F', '1F–2F', '2F'),
+                  f'{id_}: vertaalherkomst of lesniveau ontbreekt')
         if not r['publiceren_op_site']:
             continue
         x = {k: r[k] for k in SITEVELDEN if r.get(k) is not None}

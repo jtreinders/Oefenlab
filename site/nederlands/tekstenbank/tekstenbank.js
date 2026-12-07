@@ -9,6 +9,7 @@ const limit = 18;
 const licentieLabel = code => ({
   'CC0-1.0': 'CC0 1.0',
   'CC-BY-3.0': 'CC BY 3.0',
+  'CC-BY-4.0': 'CC BY 4.0',
   'PDM-1.0': 'Publiek domein',
   'CC-BY-SA-4.0': 'CC BY-SA 4.0',
   'CC-BY-SA-3.0': 'CC BY-SA 3.0'
@@ -61,6 +62,7 @@ function bouwKaart(r, openen) {
   const sub = maak('span', '', 'tb-item-bijschrift');
   if (versie(r) === 'bewerkt') sub.append(maak('span', versieLabel(r), 'tb-badge'));
   if (r.herkomst === 'originele oefentekst') sub.append(maak('span', 'Oefentekst', 'tb-badge'));
+  if (r.brontaal === 'en') sub.append(maak('span', 'Vertaald uit het Engels', 'tb-badge'));
   sub.append(document.createTextNode(genre + tel));
   if (r.leesselectie === 'op-weg-1f') sub.append(document.createTextNode(' · Op weg naar 1F'));
   if (r.referentieniveau_inschatting) sub.append(document.createTextNode(' · ' + r.referentieniveau_inschatting + ' (inschatting)'));
@@ -113,11 +115,12 @@ function bouwKaart(r, openen) {
     if (makers) metadata.append(maak('p', makers, 'tb-details'));
     if (versie(r) !== 'hedendaags') metadata.append(maak('p', versieLabel(r), 'tb-details'));
     if (r.herkomst === 'originele oefentekst') metadata.append(maak('p', 'Zelfstandig geschreven voor Oefenlab. De feitenbron is niet de auteur van deze tekst.', 'tb-details'));
+    if (r.oorspronkelijke_titel) metadata.append(maak('p', 'Titel van de Engelstalige bron: ' + r.oorspronkelijke_titel, 'tb-details'));
     if (r.bewerkingen) metadata.append(maak('p', r.bewerkingen, 'tb-details'));
     if (r.auteursvermelding) metadata.append(maak('p', 'Naamsvermelding: ' + r.auteursvermelding, 'tb-details'));
     const bronnen = maak('ul', '', 'tb-bronnen');
     for (const [url, label] of [
-      [r.versie_url || r.bron_url, r.herkomst === 'originele oefentekst' ? 'Open de feitenbron' : 'Open de brontekst'],
+      [r.versie_url || r.bron_url, r.herkomst === 'originele oefentekst' ? 'Open de feitenbron' : r.brontaal === 'en' ? 'Open de Engelstalige brontekst' : 'Open de brontekst'],
       [r.licentie_url, licentieLabel(r.licentie) || 'Licentie'],
       [r.bewerkers_url, 'Bekijk de bijdragers']
     ]) {
@@ -200,7 +203,7 @@ async function laad() {
     opties('doel', doelen, hoofd);
     opties('lengte', lengtes, hoofd);
     const gewensteSelectie = new URLSearchParams(location.search).get('selectie');
-    if (['leerjaar-1-informatief', 'korte-1f', 'op-weg-1f'].includes(gewensteSelectie)) {
+    if (['leerjaar-1-informatief', 'korte-1f', 'op-weg-1f', 'vertaald-uit-engels'].includes(gewensteSelectie)) {
       el('selectie').value = gewensteSelectie;
       el('meer-filters').open = true;
     }

@@ -4224,5 +4224,25 @@
       "nederlands/tekstenbank/data/tekstenbank.json",
       "nederlands/tekstenbank/data/leerjaar-1.json"
     ]
+  },
+  {
+    "id": "nederlands-tekstenbank-vertalingen-engels",
+    "publicatiedatum": null,
+    "titel": "Tekstenbank: tien korte vertalingen uit het Engels",
+    "omschrijving": "Lees zes uitlegteksten en vier korte verhalen op ingeschat niveau 1F. Bij elke vertaling kun je doorklikken naar de Engelstalige bron.",
+    "vak": "nederlands",
+    "lab": "nederlands/tekstenbank/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1169
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/tekstenbank/index.html",
+      "nederlands/tekstenbank/data/tekstenbank.json"
+    ]
   }
 ]
