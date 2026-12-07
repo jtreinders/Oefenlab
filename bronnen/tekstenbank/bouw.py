@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[2]
 BRON = Path(__file__).with_name('teksten.jsonl')
 APP = ROOT / 'site/nederlands/tekstenbank'
 DOEL = {'informeren', 'overtuigen', 'instrueren', 'amuseren', 'activeren', 'beschouwen'}
-LICENTIES = {'CC0-1.0', 'CC-BY-SA-4.0', 'PDM-1.0'}
+LICENTIES = {'CC0-1.0', 'CC-BY-SA-4.0', 'CC-BY-3.0', 'PDM-1.0'}
 SITEVELDEN = ('id', 'titel', 'tekst', 'primair_tekstdoel', 'secundair_tekstdoel',
               'licentie', 'licentie_url', 'licentie_bewijs_url', 'bron', 'bron_url',
               'versie_url', 'bewerkers_url', 'auteursvermelding', 'afbeelding', 'woorden',
@@ -56,6 +56,11 @@ def bouw():
             eisen(r['attributie_verplicht'] and r['auteursvermelding'] and
                   https(r['versie_url']) and 'oldid=' in r['versie_url'] and https(r['bewerkers_url']),
                   f'{id_}: onvolledige CC BY-SA-attributie')
+        if r['licentie'] == 'CC-BY-3.0':
+            eisen(r['attributie_verplicht'] and r['auteursvermelding'] and
+                  'CC BY 3.0' in r['auteursvermelding'] and
+                  r['licentie_url'] == 'https://creativecommons.org/licenses/by/3.0/',
+                  f'{id_}: onvolledige CC BY-attributie')
         if r['afbeelding']:
             eisen(re.fullmatch(r'beelden/[a-z0-9-]+\.webp', r['afbeelding']) and
                   (APP / r['afbeelding']).is_file() and r['licentie'] == 'PDM-1.0',
