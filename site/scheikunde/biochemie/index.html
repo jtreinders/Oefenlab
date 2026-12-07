@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chemie van het leven</title>
+<link rel="canonical" href="https://jtreinders.nl/scheikunde/biochemie/index.html">
+<meta name="description" content="Chemie van het leven: vetten (verzadigd, onverzadigd, harden, verzepen), koolhydraten, de structuur van eiwitten en DNA met basenparing.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<style>
+/* Alleen opmaak die bij dit lab hoort; de rest staat in gedeeld/lab.css. */
+.nivwrap a.nivlink{display:inline-flex;align-items:center;min-height:44px;padding:.2em 1em;font-weight:700;color:var(--ink);text-decoration:none}
+.stage{background:#fbfaf6}
+.stage-msg[hidden]{display:none}
+.bc-beeld{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:10px}
+.bc-beeld[hidden]{display:none}
+.bc-svg{width:100%;height:100%}
+.bc-svg text{font-family:"Atkinson Hyperlegible",sans-serif}
+.bc-b{stroke:#1b1b1b;stroke-width:2.2;stroke-linecap:round}.bc-cc{stroke:var(--vak,#6d28d9)}
+.bc-c,.bc-x{font-size:18px;font-weight:700;fill:#1b1b1b}.bc-xk{font-size:16px;font-weight:700;fill:#1b1b1b;paint-order:stroke;stroke:#fbfaf6;stroke-width:5px}
+.bc-sub{font-size:.72em;baseline-shift:sub}
+.bc-lbl{font-size:16px;fill:#374151}.bc-noot{font-size:15px;fill:#4b5563}.bc-plus{font-size:28px;font-weight:700;fill:#1b1b1b}
+.bc-glyc{fill:#f3f0e8;stroke:#9ca3af}.bc-ester{fill:var(--vak,#6d28d9);fill-opacity:.12;stroke:var(--vak,#6d28d9);stroke-opacity:.5}
+.bc-ring{stroke:#1b1b1b;stroke-width:2.2}.bc-ring.a{fill:#e0ecff}.bc-ring.b{fill:#fde8c8}.bc-ring.c{fill:#e3f3df}
+.bc-ruggen{stroke:#6b7280;stroke-width:6;stroke-linecap:round}.bc-fosfaat{fill:#fbbf24;stroke:#1b1b1b}
+.bc-base{stroke:#1b1b1b;stroke-width:1.5}.bc-base.bA{fill:#e0ecff}.bc-base.bT{fill:#fde8c8}.bc-base.bG{fill:#e3f3df}.bc-base.bC{fill:#f6e0ef}.bc-base.bU{fill:#fff3c4}.bc-base.bq{fill:#fff}
+.bc-bt{font-size:16px;font-weight:700;fill:#1b1b1b}
+.bc-hb{stroke:var(--vak,#6d28d9);stroke-width:2;stroke-dasharray:4 4}
+.bc-aa{fill:#e0ecff;stroke:#1b1b1b;stroke-width:1.5}.bc-helix{fill:none;stroke:#1b1b1b;stroke-width:4;stroke-linecap:round}.bc-helix.b2{stroke:var(--vak,#6d28d9)}
+.prompt .mid{font-size:clamp(1.05rem,3vw,1.3rem);font-weight:700;line-height:1.45;overflow-wrap:anywhere}
+.uitwerking{line-height:1.55;overflow-wrap:anywhere}
+.uitwerking li{margin:.25em 0}
+.naamgroot{font-size:1.25rem;font-weight:700;color:var(--vak,#6d28d9);overflow-wrap:anywhere;margin:.2em 0}
+.vrijform{display:grid;gap:10px}
+.vrijform .rij{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:end}
+.vrijform label{font-weight:700;font-size:.95rem}
+.vrijform select,.vrijform input:not([type=checkbox]){width:100%;min-height:44px}
+.vrijform .check{display:flex;gap:8px;align-items:center;font-weight:400;min-height:44px}
+.vrijform .check input{width:22px;height:22px}
+.seg.vier{flex-wrap:wrap}
+input.naamin{flex:1 1 12em;min-width:0;letter-spacing:.08em}
+@media (max-width:880px){body.vraag-actief .stage{height:240px}}
+@media (max-width:520px){.vrijform .rij{grid-template-columns:1fr}}
+</style>
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="scheikunde">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Chemie van het leven <small>vetten, suikers, eiwitten en DNA</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite"></span>
+    <div class="nivwrap"><span>niveau</span><div class="seg" role="group" aria-label="Niveau"><button type="button" aria-pressed="true">havo/vwo</button></div></div>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+    </nav>
+    <a class="leren-link" href="../../leren/index.html?lab=biochemie">Zo leer je dit</a>
+  </header>
+
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="Beeld">
+      <div class="stage" id="stage"><div class="bc-beeld" id="beeld"></div><div class="stage-msg" id="leeg" hidden><div><b>?</b><span id="leegtekst">Bij deze vraag hoort geen beeld.</span></div></div></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: inhoud, model en keuzes</summary>
+    <p><b>Aansluiting.</b> Chemie van het leven voor havo en vwo bovenbouw: vetten als esters van glycerol (verzadigd en onverzadigd, cis-knik, harden, verzepen), koolhydraten (mono-, di- en polysachariden, condensatie en hydrolyse), de structuurniveaus van eiwitten en denatureren, en DNA (nucleotiden, basenparing A–T en G–C met 2 en 3 waterstofbruggen, transcriptie naar RNA, de regel A = T en G = C). Methodeonafhankelijk; eigen teksten en opgaven.</p>
+    <p><b>Het model.</b> Molecuulformules van vetten worden berekend: glycerol + drie vetzuren − 3 H₂O. Vetzuren: laurine-, palmitine-, stearine-, olie-, linol- en linoleenzuur, met de dubbele bindingen op de natuurlijke plaatsen (cis). De suikerringen en eiwitstructuren zijn schematisch; esters, condensatie en de peptidebinding staan uitgebreid in <a href="../polymeren/">Polymeren</a>, enzymen in <a href="../enzymen/">Enzymen</a>.</p>
+    <p><b>Links.</b> <code>#oefen</code>, <code>#vrij</code> en <code>#uitleg</code> openen dat tabblad. Voortgang staat alleen in deze browser (<code>biochemie-…</code>).</p>
+  </details>
+</div>
+
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>Bouw een vet uit drie vetzuren, koppel suikers tot zetmeel, bekijk hoe een eiwit vouwt en maak de tweede streng van een stukje DNA.</p>
+<p>Scheikunde · Koolstofchemie · havo/vwo</p>
+<p>Wat je hier leert:</p>
+<ul><li>Je kunt de bouw van een vet beschrijven en rekenen aan harden en verzepen.</li><li>Je kunt mono-, di- en polysachariden herkennen en hun vorming en hydrolyse beschrijven.</li><li>Je kunt de structuurniveaus van eiwitten en denatureren beschrijven.</li><li>Je kunt de bouw van DNA en de basenparing beschrijven.</li></ul>
+<p>Verwante onderdelen:</p>
+<ul><li><a href="../../scheikunde/koolstof/index.html">Aardolie en kunststoffen</a></li><li><a href="../../scheikunde/naamgeving/index.html">Organische naamgeving</a></li><li><a href="../../scheikunde/polymeren/index.html">Polymeren</a></li></ul>
+</details>
+<!-- /over-dit-onderdeel -->
+<script type="module" src="app.js"></script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>
