@@ -3800,5 +3800,23 @@
       "scheikunde/naamgeving/index.html",
       "scheikunde/naamgeving/model.js"
     ]
+  },
+  {
+    "id": "zouten-presentatie",
+    "publicatiedatum": null,
+    "titel": "Nieuw: presentatie Zouten",
+    "omschrijving": "Alle leerdoelen van Zouten dia voor dia voor het digibord: oplosbaarheid, neerslagreacties, een zout maken, drinkwater, ontharden en vlamkleuren. Met klassikale vragen en het lab Zouten live op het bord.",
+    "vak": "scheikunde",
+    "lab": "presentatielab/index.html",
+    "onderdeel": "zouten",
+    "url": null,
+    "type": "nieuw",
+    "prs": [],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "presentatielab/dias/zouten.dias.js",
+      "presentatielab/index.html"
+    ]
   }
 ]
