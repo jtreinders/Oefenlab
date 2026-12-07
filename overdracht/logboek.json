@@ -3840,5 +3840,26 @@
       "presentatielab/dias/zouten.dias.js",
       "presentatielab/index.html"
     ]
+  },
+  {
+    "id": "toegankelijkheid-pagina",
+    "publicatiedatum": null,
+    "titel": "Nieuwe pagina: Toegankelijkheid",
+    "omschrijving": "Onderaan elke pagina staat nu een link naar Toegankelijkheid. Daar lees je wat goed werkt met een schermlezer of toetsenbord, wat nog niet, en hoe je een probleem meldt.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Hele site",
+    "url": "toegankelijkheid.html",
+    "type": "nieuw",
+    "prs": [
+      1122
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "toegankelijkheid.html",
+      "index.html",
+      "gedeeld/onderwijsvisie.js"
+    ]
   }
 ]
