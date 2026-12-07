@@ -1,0 +1,228 @@
+import { doelen, lengtes, filtervelden, indexeer, zoek, versie, versieLabel, bronLink, beeldLink } from './model.js';
+
+const el = id => document.getElementById(id);
+const form = el('zoeken');
+const lijst = el('resultaten');
+const telling = el('telling');
+const nav = el('paginering');
+const limit = 18;
+const licentieLabel = code => ({
+  'CC0-1.0': 'CC0 1.0',
+  'PDM-1.0': 'Publiek domein',
+  'CC-BY-SA-4.0': 'CC BY-SA 4.0'
+})[code] ?? code;
+let index = [];
+let gevonden = [];
+let blad = 0;
+let laden = false;
+
+function maak(tag, tekst = '', klasse = '') {
+  const element = document.createElement(tag);
+  if (tekst) element.textContent = tekst;
+  if (klasse) element.className = klasse;
+  return element;
+}
+
+function verwijzing(url, label, klasse = '') {
+  const href = bronLink(url);
+  if (!href) return null;
+  const a = maak('a', label, klasse);
+  a.href = href;
+  a.target = '_blank';
+  a.rel = 'noopener noreferrer';
+  a.setAttribute('aria-label', label + ' (nieuw tabblad)');
+  return a;
+}
+
+function inhoud(tekst) {
+  const div = maak('div', '', 'tb-inhoud');
+  for (const alinea of tekst.trim().split(/\n(?:\s*\n)+/u)) {
+    if (alinea) div.append(maak('p', alinea));
+  }
+  return div;
+}
+
+function tekstId() {
+  const id = new URLSearchParams(location.hash.slice(1)).get('tekst');
+  return id && /^NL-[\w-]{1,60}$/i.test(id) ? id : '';
+}
+
+function bouwKaart(r, openen) {
+  const kaart = maak('details', '', 'tb-item');
+  kaart.id = r.id;
+  kaart.open = openen;
+  const sam = maak('summary');
+  sam.append(maak('strong', r.titel));
+  const genre = r.tekstsoort ? r.tekstsoort + ' · ' : '';
+  const tel = Number.isFinite(r.woorden) ? r.woorden + ' woorden' : '';
+  const sub = maak('span', '', 'tb-item-bijschrift');
+  if (versie(r) === 'bewerkt') sub.append(maak('span', versieLabel(r), 'tb-badge'));
+  sub.append(document.createTextNode(genre + tel));
+  if (r.afbeelding) sub.append(document.createTextNode(' · Met afbeelding'));
+  sam.append(sub);
+  kaart.append(sam);
+
+  function uitvouwen() {
+    if (kaart.querySelector('.tb-lezen')) return;
+    const lezer = maak('div', '', 'tb-lezen');
+    if (versie(r) === 'bewerkt') {
+      lezer.append(maak('p', 'Je leest een bewerking naar modern Nederlands. Dit is niet de oorspronkelijke tekst.', 'tb-details ol-muted'));
+    }
+    const pad = beeldLink(r.afbeelding);
+    if (pad) {
+      const figuur = maak('figure', '', 'tb-art');
+      const img = maak('img');
+      img.alt = r.afbeelding_alt || 'Historische reclame: ' + r.titel;
+      img.src = pad;
+      img.loading = 'lazy';
+      const kunstenaar = [r.auteur, r.bron, licentieLabel(r.licentie)].filter(Boolean).join(' · ');
+      figuur.append(img, maak('figcaption', kunstenaar));
+      lezer.append(figuur);
+    }
+    lezer.append(inhoud(r.tekst));
+    const oud = r.origineel;
+    if (typeof oud?.tekst === 'string' && oud.tekst.trim()) {
+      const origineel = maak('details', '', 'tb-origineel');
+      origineel.append(maak('summary', 'Lees het oorspronkelijke fragment'), inhoud(oud.tekst));
+      const link = verwijzing(oud.bron_url || r.bron_url, 'Bron van het oorspronkelijke fragment');
+      if (link) {
+        const links = maak('p', '', 'tb-bronnen');
+        links.append(link);
+        origineel.append(links);
+      }
+      lezer.append(origineel);
+    }
+
+    const metadata = maak('details', '', 'tb-metadata');
+    metadata.append(maak('summary', 'Tekstdoel en bron'));
+    const doelen = r.primair_tekstdoel + (r.secundair_tekstdoel ? '; ook ' + r.secundair_tekstdoel : '');
+    metadata.append(maak('p', 'Voorgesteld tekstdoel: ' + doelen, 'tb-details'));
+    if (r.doel_motivering) metadata.append(maak('p', r.doel_motivering, 'tb-details'));
+    const makers = [r.auteur, r.bron, r.publicatiejaar].filter(Boolean).join(' · ');
+    if (makers) metadata.append(maak('p', makers, 'tb-details'));
+    if (versie(r) !== 'hedendaags') metadata.append(maak('p', versieLabel(r), 'tb-details'));
+    if (r.bewerkingen) metadata.append(maak('p', r.bewerkingen, 'tb-details'));
+    if (r.auteursvermelding) metadata.append(maak('p', 'Naamsvermelding: ' + r.auteursvermelding, 'tb-details'));
+    const bronnen = maak('ul', '', 'tb-bronnen');
+    for (const [url, label] of [
+      [r.versie_url || r.bron_url, 'Open de brontekst'],
+      [r.licentie_url, licentieLabel(r.licentie) || 'Licentie'],
+      [r.bewerkers_url, 'Bekijk de bijdragers']
+    ]) {
+      const link = verwijzing(url, label);
+      if (link) {
+        const li = maak('li');
+        li.append(link);
+        bronnen.append(li);
+      }
+    }
+    if (bronnen.childElementCount) metadata.append(bronnen);
+    const deel = maak('a', 'Link naar deze tekst', 'tb-deellink');
+    deel.href = '#tekst=' + encodeURIComponent(r.id);
+    lezer.append(metadata, deel);
+    kaart.append(lezer);
+  }
+
+  kaart.addEventListener('toggle', () => { if (kaart.open) uitvouwen(); });
+  if (openen) uitvouwen();
+  return kaart;
+}
+
+function renders(gekozen = '') {
+  const paginaAantal = Math.ceil(gevonden.length / limit);
+  telling.textContent = gevonden.length === 1 ? '1 tekst' : gevonden.length + ' teksten';
+  if (!gevonden.length) {
+    lijst.replaceChildren(maak('p', 'Geen teksten gevonden. Probeer een ander zoekwoord of wis een filter.', 'ol-card tb-lege'));
+  } else {
+    lijst.replaceChildren(...gevonden.slice(blad * limit, (blad + 1) * limit).map(r => bouwKaart(r, r.id === gekozen)));
+  }
+  nav.hidden = paginaAantal < 2;
+  el('vorige').disabled = blad <= 0;
+  el('volgende').disabled = blad + 1 >= paginaAantal;
+  el('paginastatus').textContent = 'Pagina ' + (blad + 1) + ' van ' + paginaAantal;
+}
+
+function uitvoeren({ deep = false } = {}) {
+  if (laden || !index.length) return;
+  const filters = Object.fromEntries(filtervelden.map(id => [id, el(id).value]));
+  gevonden = zoek(index, filters);
+  blad = 0;
+  const gekozen = deep ? tekstId() : '';
+  if (gekozen) {
+    // Deellinks naar een tekst blijven werken, ook wanneer een filter die tekst uitsluit.
+    const alle = zoek(index, {});
+    if (alle.some(r => r.id === gekozen) && !gevonden.some(r => r.id === gekozen)) {
+      for (const id of filtervelden) el(id).value = '';
+      gevonden = alle;
+    }
+    const positie = gevonden.findIndex(r => r.id === gekozen);
+    if (positie >= 0) {
+      blad = Math.floor(positie / limit);
+      renders(gekozen);
+      requestAnimationFrame(() => el(gekozen)?.scrollIntoView());
+      return;
+    }
+  }
+  renders();
+}
+
+function opties(id, waarden, label = x => x) {
+  const select = el(id);
+  if (select.options.length > 1) return;
+  for (const waarde of waarden) select.add(new Option(label(waarde), waarde));
+}
+
+async function laad() {
+  if (laden) return;
+  laden = true;
+  form.setAttribute('aria-busy', 'true');
+  telling.textContent = 'Teksten laden…';
+  lijst.replaceChildren();
+  try {
+    const reactie = await fetch('./data/tekstenbank.json');
+    if (!reactie.ok) throw new Error('Bestand ontbreekt: ' + reactie.status);
+    index = indexeer(await reactie.json());
+    if (!index.length) throw new Error('De tekstenbank is leeg');
+    const velden = veld => [...new Set(index.map(r => r.tekst[veld]).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'nl'));
+    const hoofd = s => s[0].toLocaleUpperCase('nl') + s.slice(1);
+    opties('doel', doelen, hoofd);
+    opties('lengte', lengtes, hoofd);
+    opties('bron', velden('bron'));
+    opties('licentie', velden('licentie'), licentieLabel);
+  } catch {
+    index = [];
+    nav.hidden = true;
+    telling.textContent = 'De teksten konden niet worden geladen.';
+    const melding = maak('div', '', 'ol-card tb-fout');
+    const opnieuw = maak('button', 'Opnieuw laden', 'ol-btn-ghost');
+    opnieuw.type = 'button';
+    opnieuw.addEventListener('click', laad);
+    melding.append(maak('p', 'Probeer het opnieuw. Lukt het nog niet? Open de tekstenbank later opnieuw.', 'tb-fout'), opnieuw);
+    lijst.replaceChildren(melding);
+  } finally {
+    laden = false;
+    form.removeAttribute('aria-busy');
+  }
+  uitvoeren({ deep: true });
+}
+
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  uitvoeren();
+});
+form.addEventListener('change', event => {
+  if (event.target instanceof HTMLSelectElement) uitvoeren();
+});
+form.addEventListener('reset', () => requestAnimationFrame(() => uitvoeren()));
+el('zoek').addEventListener('search', () => { if (!el('zoek').value) uitvoeren(); });
+window.addEventListener('hashchange', () => { if (tekstId()) uitvoeren({ deep: true }); });
+for (const [id, delta] of [['vorige', -1], ['volgende', 1]]) {
+  el(id).addEventListener('click', () => {
+    blad += delta;
+    renders();
+    el('resultaattitel').focus();
+  });
+}
+
+el('resultaattitel').tabIndex = -1;
+laad();
