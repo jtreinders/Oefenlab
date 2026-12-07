@@ -4121,5 +4121,26 @@
       "scheikunde/materialen/index.html",
       "scheikunde/materialen/model.js"
     ]
+  },
+  {
+    "id": "toetslab-geluid-aromaten-logica",
+    "publicatiedatum": null,
+    "titel": "Toetslab: Geluid, Aromatische substitutie en Logische schakelingen",
+    "omschrijving": "Nieuwe oefentoetsen en Zo leer je dit voor Aromatische substitutie en Logische schakelingen. De toets Geluid gaat nu ook over het oor, echo, de oscilloscoop, decibel en gehoorschade.",
+    "vak": "toetslab",
+    "lab": "toetslab/toetslab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1165
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "toetslab/banken/geluid.vragen.js",
+      "toetslab/banken/aromatische-substitutie.vragen.js",
+      "toetslab/banken/logische-schakelingen.vragen.js"
+    ]
   }
 ]
