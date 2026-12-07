@@ -62,7 +62,8 @@ function bouwKaart(r, openen) {
   const sub = maak('span', '', 'tb-item-bijschrift');
   if (versie(r) === 'bewerkt') sub.append(maak('span', versieLabel(r), 'tb-badge'));
   if (r.herkomst === 'originele oefentekst') sub.append(maak('span', 'Oefentekst', 'tb-badge'));
-  if (r.brontaal === 'en') sub.append(maak('span', 'Vertaald uit het Engels', 'tb-badge'));
+  if (r.leesselectie === 'klassieke-kinderboeken') sub.append(maak('span', 'Klassieker · uit het ' + r.oorspronkelijke_taal, 'tb-badge'));
+  else if (r.brontaal === 'en') sub.append(maak('span', 'Vertaald uit het Engels', 'tb-badge'));
   sub.append(document.createTextNode(genre + tel));
   if (r.leesselectie === 'op-weg-1f') sub.append(document.createTextNode(' · Op weg naar 1F'));
   if (r.referentieniveau_inschatting) sub.append(document.createTextNode(' · ' + r.referentieniveau_inschatting + ' (inschatting)'));
@@ -115,14 +116,16 @@ function bouwKaart(r, openen) {
     if (makers) metadata.append(maak('p', makers, 'tb-details'));
     if (versie(r) !== 'hedendaags') metadata.append(maak('p', versieLabel(r), 'tb-details'));
     if (r.herkomst === 'originele oefentekst') metadata.append(maak('p', 'Zelfstandig geschreven voor Oefenlab. De feitenbron is niet de auteur van deze tekst.', 'tb-details'));
-    if (r.oorspronkelijke_titel) metadata.append(maak('p', 'Titel van de Engelstalige bron: ' + r.oorspronkelijke_titel, 'tb-details'));
+    if (r.oorspronkelijke_titel) metadata.append(maak('p', 'Titel van de brontekst: ' + r.oorspronkelijke_titel, 'tb-details'));
+    if (r.leesselectie === 'klassieke-kinderboeken') metadata.append(maak('p', 'Oorspronkelijke taal: ' + r.oorspronkelijke_taal + '. Fragment: ' + r.tekstlocatie, 'tb-details'));
     if (r.bewerkingen) metadata.append(maak('p', r.bewerkingen, 'tb-details'));
     if (r.auteursvermelding) metadata.append(maak('p', 'Naamsvermelding: ' + r.auteursvermelding, 'tb-details'));
     const bronnen = maak('ul', '', 'tb-bronnen');
     for (const [url, label] of [
       [r.versie_url || r.bron_url, r.herkomst === 'originele oefentekst' ? 'Open de feitenbron' : r.brontaal === 'en' ? 'Open de Engelstalige brontekst' : 'Open de brontekst'],
-      [r.licentie_url, licentieLabel(r.licentie) || 'Licentie'],
-      [r.bewerkers_url, 'Bekijk de bijdragers']
+      [r.licentie_url, r.leesselectie === 'klassieke-kinderboeken' ? 'Publiek domein: oorspronkelijk werk' : licentieLabel(r.licentie) || 'Licentie'],
+      [r.bewerkers_url, 'Bekijk de bijdragers'],
+      [r.sterfjaar_bron, 'Bron van het sterfjaar van de auteur']
     ]) {
       const link = verwijzing(url, label);
       if (link) {
@@ -203,7 +206,7 @@ async function laad() {
     opties('doel', doelen, hoofd);
     opties('lengte', lengtes, hoofd);
     const gewensteSelectie = new URLSearchParams(location.search).get('selectie');
-    if (['leerjaar-1-informatief', 'korte-1f', 'op-weg-1f', 'vertaald-uit-engels'].includes(gewensteSelectie)) {
+    if (['leerjaar-1-informatief', 'korte-1f', 'op-weg-1f', 'vertaald-uit-engels', 'klassieke-kinderboeken'].includes(gewensteSelectie)) {
       el('selectie').value = gewensteSelectie;
       el('meer-filters').open = true;
     }
