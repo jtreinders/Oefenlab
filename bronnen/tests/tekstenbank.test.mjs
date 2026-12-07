@@ -67,3 +67,20 @@ test('Nederlands-catalogus verwijst naar de app en gebruikt relatieve assets', a
   }
   assert((await readFile(new URL(ingang.plaatje, base))).length);
 });
+
+test('leerjaar 1 heeft een eigen, passende leesselectie en sluit beschouwen uit', async () => {
+  const basis = new URL('../../site/nederlands/tekstenbank/data/', import.meta.url);
+  const alle = JSON.parse(await readFile(new URL('tekstenbank.json', basis), 'utf8'));
+  const oefeningen = JSON.parse(await readFile(new URL('leerjaar-1.json', basis), 'utf8'));
+  const index = indexeer(alle);
+  const selectie = zoek(index, {selectie:'leerjaar-1-informatief'});
+  assert.equal(selectie.length, 30);
+  assert.deepEqual(new Set(selectie.map(x => x.id)), new Set(oefeningen.leestekst_ids));
+  assert.equal(zoek(index, {doel:'informeren'}).filter(x => !x.referentieniveau_inschatting).length, 0);
+  assert(selectie.every(x => x.primair_tekstdoel === 'informeren' && x.woorden >= 150 && x.woorden <= 350));
+  assert(zoek(index, {selectie:'leerjaar-1-informatief', niveau:'1F'}).some(x => x.referentieniveau_inschatting === '1F–2F'));
+  assert.equal(zoek(index, {selectie:'leerjaar-1-informatief', niveau:'3F'}).length, 0);
+  assert.equal(oefeningen.woordraden.length, 40);
+  assert.equal(oefeningen.tekstdoel.length, 40);
+  assert(oefeningen.tekstdoel.every(x => !x.opties.includes('beschouwen')));
+});

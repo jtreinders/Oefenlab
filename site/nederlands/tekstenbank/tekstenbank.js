@@ -59,6 +59,7 @@ function bouwKaart(r, openen) {
   const sub = maak('span', '', 'tb-item-bijschrift');
   if (versie(r) === 'bewerkt') sub.append(maak('span', versieLabel(r), 'tb-badge'));
   sub.append(document.createTextNode(genre + tel));
+  if (r.referentieniveau_inschatting) sub.append(document.createTextNode(' · ' + r.referentieniveau_inschatting + ' (inschatting)'));
   if (r.afbeelding) sub.append(document.createTextNode(' · Met afbeelding'));
   sam.append(sub);
   kaart.append(sam);
@@ -102,11 +103,12 @@ function bouwKaart(r, openen) {
     const makers = [r.auteur, r.bron, r.publicatiejaar].filter(Boolean).join(' · ');
     if (makers) metadata.append(maak('p', makers, 'tb-details'));
     if (versie(r) !== 'hedendaags') metadata.append(maak('p', versieLabel(r), 'tb-details'));
+    if (r.herkomst === 'originele oefentekst') metadata.append(maak('p', 'Zelfstandig geschreven voor Oefenlab. De feitenbron is niet de auteur van deze tekst.', 'tb-details'));
     if (r.bewerkingen) metadata.append(maak('p', r.bewerkingen, 'tb-details'));
     if (r.auteursvermelding) metadata.append(maak('p', 'Naamsvermelding: ' + r.auteursvermelding, 'tb-details'));
     const bronnen = maak('ul', '', 'tb-bronnen');
     for (const [url, label] of [
-      [r.versie_url || r.bron_url, 'Open de brontekst'],
+      [r.versie_url || r.bron_url, r.herkomst === 'originele oefentekst' ? 'Open de feitenbron' : 'Open de brontekst'],
       [r.licentie_url, licentieLabel(r.licentie) || 'Licentie'],
       [r.bewerkers_url, 'Bekijk de bijdragers']
     ]) {
@@ -188,6 +190,10 @@ async function laad() {
     const hoofd = s => s[0].toLocaleUpperCase('nl') + s.slice(1);
     opties('doel', doelen, hoofd);
     opties('lengte', lengtes, hoofd);
+    if (new URLSearchParams(location.search).get('selectie') === 'leerjaar-1-informatief') {
+      el('selectie').value = 'leerjaar-1-informatief';
+      el('meer-filters').open = true;
+    }
     opties('bron', velden('bron'));
     opties('licentie', velden('licentie'), licentieLabel);
   } catch {

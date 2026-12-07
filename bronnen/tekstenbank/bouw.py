@@ -18,7 +18,7 @@ SITEVELDEN = ('id', 'titel', 'tekst', 'primair_tekstdoel', 'secundair_tekstdoel'
               'versie_url', 'bewerkers_url', 'auteursvermelding', 'afbeelding', 'woorden',
               'lengteklasse', 'auteur', 'publicatiejaar', 'onderwijsstatus', 'bewerkingen',
               'doel_motivering', 'herkomst', 'variant_van', 'tijdvak', 'tekstsoort',
-              'tekstvorm', 'onderwerp', 'tekstlocatie')
+              'tekstvorm', 'onderwerp', 'tekstlocatie', 'referentieniveau_inschatting', 'leesselectie')
 
 
 def eisen(ok, msg):
@@ -69,7 +69,7 @@ def bouw():
             eisen(bool(r['variant_van']) == r['publiceren_op_site'], f'{id_}: oude fictie alleen als taalbewerking')
         if not r['publiceren_op_site']:
             continue
-        x = {k: r[k] for k in SITEVELDEN if r[k] is not None}
+        x = {k: r[k] for k in SITEVELDEN if r.get(k) is not None}
         if r['variant_van']:
             origineel = ids.get(r['variant_van'])
             t = r['origineel_tekst']
