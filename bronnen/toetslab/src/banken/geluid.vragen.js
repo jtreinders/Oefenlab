@@ -9,6 +9,7 @@ TOETSLAB.add({
  id:'geluid', vak:'natuurkunde', titel:'Geluid', jaren:[2,3], niveaus:['vmbo-bk','vmbo-gt','havo'],
  omschrijving:'Trillingen en geluid: frequentie en toonhoogte, amplitude en geluidssterkte, klankkleur, trillingstijd, golflengte en het gehoor.',
  foutsoorten:{
+  heenterug:{t:'Je vergeet dat een echo heen en terug gaat',tip:'Bij een echo legt het geluid de afstand twee keer af. Deel de totale weg door 2.'},
   hoogsterk:{t:'Je haalt toonhoogte en geluidssterkte door elkaar',tip:'Frequentie bepaalt hoe hoog een toon klinkt. Amplitude bepaalt hoe hard hij klinkt.'},
   eenheid:{t:'Je vergeet om te rekenen tussen s en ms',tip:'1 s = 1000 ms. Reken eerst om naar seconden, dan pas de formule gebruiken.'},
   meebewegen:{t:'Je denkt dat de lucht met het geluid meereist',tip:'De luchtdeeltjes trillen heen en weer rond hun plek. Alleen de trilling (de golf) verplaatst zich.'},
@@ -21,6 +22,11 @@ TOETSLAB.add({
   {id:'trillingstijd',t:'Je kunt rekenen met de trillingstijd: T = 1/f en f = 1/T, ook in milliseconden.',lab:LAB},
   {id:'golflengte',t:'Je kunt de golflengte berekenen met λ = v/f, met v = 340 m/s in lucht.',lab:LAB},
   {id:'gehoor',t:'Je weet dat mensen ongeveer 20 Hz tot 20 kHz kunnen horen, en dat dit per persoon verschilt.',lab:LAB},
+  {id:'oor',t:'Je kunt de delen van het oor noemen en uitleggen hoe een trilling van het trommelvlies naar de gehoorzenuw gaat.',lab:LAB},
+  {id:'snelheid',t:'Je kunt rekenen met de geluidssnelheid (s = v · t), ook bij echo en een echolood, waar het geluid heen en terug gaat.',lab:LAB},
+  {id:'oscilloscoop',t:'Je kunt op een oscilloscoop de trillingstijd aflezen en daaruit de frequentie berekenen.',lab:LAB},
+  {id:'decibel',t:'Je kunt geluidsniveaus in dB vergelijken: gehoordrempel, pijngrens, en wat er gebeurt bij twee keer zoveel bronnen of twee keer zo ver weg.',lab:LAB},
+  {id:'schade',t:'Je kunt uitleggen hoe gehoorschade ontstaat en hoe je je gehoor beschermt tegen geluidshinder.',lab:LAB},
  ],
  vragen:[
  /* ---------- trilling ---------- */
@@ -64,6 +70,28 @@ TOETSLAB.add({
  {id:'ge26',rtti:'T1',ld:'gehoor',type:'mc',q:'Een hondenfluitje maakt een toon van 30 000 Hz. Waarom hoor jij die niet?',opts:['De frequentie is hoger dan wat mensen kunnen horen.','De toon is te zacht.','De frequentie is te laag.','Geluid van een fluitje gaat niet door lucht.'],a:0,ftag:{1:'hoogsterk'},uitleg:'30 000 Hz ligt boven de ongeveer 20 000 Hz die mensen kunnen horen. Dat heet ultrasoon geluid.'},
  {id:'ge27',rtti:'T2',ld:'gehoor',type:'mc',q:'Waarom is de gehoorcheck in het lab geen echte gehoortest?',opts:['Luidspreker en volume zijn niet gekalibreerd.','Het lab gebruikt geen geluid.','Je kunt maar één toon horen.','De computer kan geen hoge tonen maken.'],a:0,uitleg:'Zonder gekalibreerde apparatuur weet je niet hoe hard een toon echt is. Een echte gehoortest doe je bij een audioloog.'},
  {id:'ge28',rtti:'R',ld:'gehoor',type:'jo',q:'Juist of onjuist?',rij:[['Oudere mensen horen hoge tonen vaak minder goed.',true],['Lang naar hard geluid luisteren kan je gehoor beschadigen.',true],['Iedereen hoort precies van 20 Hz tot 20 000 Hz.',false]],p:3,uitleg:'Het gehoorbereik verschilt per persoon en per leeftijd. Hard geluid kan blijvende schade geven.'},
+ /* ---------- het oor ---------- */
+ {id:'ge29',rtti:'R',ld:'oor',type:'mc',q:'Welk deel van het oor gaat als eerste trillen als er geluid binnenkomt?',opts:['Het trommelvlies.','Het slakkenhuis.','De gehoorzenuw.','De oorschelp.'],a:0,uitleg:'Het geluid gaat door de gehoorgang naar het trommelvlies. Dat gaat meetrillen.'},
+ {id:'ge30',rtti:'T1',ld:'oor',type:'mc',q:'Wat doen de gehoorbeentjes (hamer, aambeeld en stijgbeugel)?',opts:['Ze geven de trilling van het trommelvlies door aan het slakkenhuis.','Ze zetten geluid om in een elektrisch signaal.','Ze vangen het geluid op.','Ze zorgen voor je evenwicht.'],a:0,uitleg:'De gehoorbeentjes geven de trilling door, en versterken hem. In het slakkenhuis zetten haarcellen de trilling om in signalen voor de gehoorzenuw.'},
+ {id:'ge31',rtti:'T1',ld:'oor',type:'mc',q:'Waar wordt de trilling omgezet in een signaal voor de hersenen?',opts:['In het slakkenhuis, door de haarcellen.','In het trommelvlies.','In de gehoorgang.','In de gehoorbeentjes.'],a:0,uitleg:'De haarcellen in het slakkenhuis zetten de trilling om. De gehoorzenuw brengt het signaal naar de hersenen.'},
+ /* ---------- geluidssnelheid en echo ---------- */
+ {id:'ge32',rtti:'T1',ld:'snelheid',type:'getal',q:'Je ziet een bliksemflits. 3 seconden later hoor je de donder. Het geluid gaat 340 m/s. Hoe ver weg was de bliksem?',a:1020,tol:5,eenheid:'m',uitleg:'Het licht komt bijna meteen aan. Het geluid doet 3 s over de afstand: s = v · t = 340 × 3 = 1020 m, ongeveer 1 km.'},
+ {id:'ge33',rtti:'T2',ld:'snelheid',type:'getal',ftag:'heenterug',q:'Een echolood stuurt een geluidspuls naar de zeebodem. Na 0,4 s komt de echo terug. Geluid gaat in zeewater 1510 m/s. Hoe diep is de zee daar?',a:302,tol:1,eenheid:'m',fouten:[[604,'Het geluid gaat heen en terug. Deel de totale weg door 2.']],uitleg:'Totale weg: 1510 × 0,4 = 604 m. Heen en terug, dus de diepte is 604 : 2 = 302 m.'},
+ {id:'ge34',rtti:'T2',ld:'snelheid',type:'getal',ftag:'heenterug',q:'Je roept tegen een rotswand. Na 1,5 s hoor je de echo. Het geluid gaat 340 m/s. Hoe ver staat de wand?',a:255,tol:1,eenheid:'m',fouten:[[510,'De echo gaat heen en terug. Deel door 2.']],uitleg:'340 × 1,5 = 510 m heen en terug. De wand staat 510 : 2 = 255 m ver.'},
+ {id:'ge35',rtti:'R',ld:'snelheid',type:'mc',q:'In welke stof gaat geluid het snelst?',opts:['In staal.','In water.','In lucht.','In vacuüm.'],a:0,uitleg:'Geluid gaat in lucht ongeveer 340 m/s, in water ongeveer 1480 m/s en in staal nog sneller. In vacuüm gaat geluid helemaal niet.'},
+ /* ---------- oscilloscoop ---------- */
+ {id:'ge36',rtti:'T1',ld:'oscilloscoop',type:'getal',q:'Op een oscilloscoop duurt één trilling 4 hokjes. De tijdbasis staat op 0,5 ms per hokje. Bereken de frequentie.',a:500,tol:1,eenheid:'Hz',fouten:[[0.5,'Reken T eerst om naar seconden: 2 ms = 0,002 s.'],[2,'Dat is de trillingstijd in ms. Bereken f = 1 / T.']],uitleg:'T = 4 × 0,5 ms = 2 ms = 0,002 s. f = 1 / 0,002 = 500 Hz.'},
+ {id:'ge37',rtti:'T1',ld:'oscilloscoop',type:'mc',q:'Op een oscilloscoop zie je twee tonen. Bij toon A passen meer trillingen in het beeld dan bij toon B. Wat weet je?',opts:['Toon A klinkt hoger.','Toon A klinkt harder.','Toon B klinkt hoger.','Ze klinken even hoog.'],a:0,ftag:{1:'hoogsterk'},uitleg:'Meer trillingen in dezelfde tijd betekent een hogere frequentie: een hogere toon. Hoe hoog de golf is (amplitude) zegt iets over hoe hard.'},
+ {id:'ge38',rtti:'R',ld:'oscilloscoop',type:'mc',q:'Wat kun je op een oscilloscoop aflezen aan de hoogte van de golf?',opts:['De amplitude: hoe hard het geluid is.','De frequentie: hoe hoog de toon is.','De golflengte.','De geluidssnelheid.'],a:0,ftag:{1:'hoogsterk'},uitleg:'Hoe hoger de golf, hoe groter de amplitude en hoe harder het geluid.'},
+ /* ---------- decibel ---------- */
+ {id:'ge39',rtti:'R',ld:'decibel',type:'mc',q:'Wat is de gehoordrempel?',opts:['Het zachtste geluid dat je net kunt horen: 0 dB.','Het hardste geluid dat je kunt verdragen.','De hoogste toon die je kunt horen.','Het geluid waarbij je gehoorschade krijgt.'],a:0,uitleg:'De gehoordrempel is 0 dB. De pijngrens ligt rond 140 dB(A).'},
+ {id:'ge40',rtti:'T1',ld:'decibel',type:'mc',q:'Eén leerling zingt met 55 dB. Een tweede leerling zingt even hard mee. Hoe hard is het samen?',opts:['58 dB','110 dB','55 dB','61 dB'],a:0,uitleg:'Twee keer zoveel geluidsbronnen geeft 3 dB erbij, niet het dubbele aantal dB.'},
+ {id:'ge41',rtti:'T2',ld:'decibel',type:'mc',q:'Je staat 2 m van een luidspreker: 90 dB. Je loopt naar 4 m. Wat meet je ongeveer?',opts:['84 dB','45 dB','87 dB','90 dB'],a:0,uitleg:'Twee keer zo ver van een bron die naar alle kanten geluid geeft: ongeveer 6 dB minder.'},
+ {id:'ge42',rtti:'R',ld:'decibel',type:'mc',q:'Waarom meet je geluid vaak in dB(A)?',opts:['De meting houdt rekening met hoe gevoelig ons oor is voor verschillende frequenties.','Dan is het getal altijd kleiner.','Dat is de eenheid voor heel hard geluid.','Dan meet je alleen lage tonen.'],a:0,uitleg:'Ons oor hoort lage en heel hoge tonen minder goed. dB(A) weegt de frequenties zoals ons oor dat doet.'},
+ /* ---------- gehoorschade en hinder ---------- */
+ {id:'ge43',rtti:'R',ld:'schade',type:'mc',q:'Hoe ontstaat blijvende gehoorschade door hard geluid?',opts:['De haarcellen in het slakkenhuis raken beschadigd en groeien niet terug.','Het trommelvlies wordt dikker.','De gehoorgang raakt verstopt.','De gehoorbeentjes groeien vast.'],a:0,uitleg:'Hard geluid beschadigt de haarcellen. Die herstellen niet: de schade blijft.'},
+ {id:'ge44',rtti:'T1',ld:'schade',type:'jo',p:2,q:'Juist of onjuist?',rij:[['Hoe harder het geluid, hoe korter je het veilig kunt horen.',true],['Oordopjes op een concert verminderen de kans op gehoorschade.',true],['Een piep in je oor na een feest is altijd onschuldig.',false],['Afstand houden van de luidspreker helpt.',true]],uitleg:'Bij 80–85 dB kun je ongeveer 8 uur veilig luisteren; bij harder geluid veel korter. Een piep (oorsuizen) is een waarschuwing.'},
+ {id:'ge45',rtti:'T2',ld:'schade',type:'mc',q:'Een buurman klaagt over een bladblazer van 75 dB. Op welke drie plekken kun je geluidshinder aanpakken?',opts:['Bij de bron, onderweg en bij de ontvanger.','Alleen bij de bron.','Alleen bij de ontvanger, met oordopjes.','Dat kan niet: geluid gaat overal doorheen.'],a:0,uitleg:'Bij de bron: een stillere machine. Onderweg: een muur of afstand. Bij de ontvanger: dubbel glas of oordopjes.'},
  ]
 });
 })();
