@@ -3940,5 +3940,25 @@
       "scheikunde/biochemie/index.html",
       "scheikunde/biochemie/model.js"
     ]
+  },
+  {
+    "id": "2026-12-organische-reacties",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Organische reacties",
+    "omschrijving": "Oefen substitutie, additie, eliminatie, kraken en verbranding. Je ziet welke producten ontstaan, met naam en structuurformule. Voor vwo ook de oxidatie van alkanolen.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/organische-reacties/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1145
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "site/scheikunde/organische-reacties/index.html",
+      "bronnen/tests/organische-reacties.test.mjs"
+    ]
   }
 ]
