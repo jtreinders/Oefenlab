@@ -4081,5 +4081,27 @@
       "nederlands/tekstenbank/data/tekstenbank.json",
       "nederlands/tekstenbank/tekstenbank.js"
     ]
+  },
+  {
+    "id": "grammatica-werkwoord-voorzetsel",
+    "publicatiedatum": null,
+    "titel": "Grammatica: werkwoord en voorzetsel",
+    "omschrijving": "In het Grammaticalab oefen je nu ook de woordsoorten werkwoord en voorzetsel, met uitleg, hints en drie niveaus. Ze staan ook als kleine labs bij Woordsoorten.",
+    "vak": "nederlands",
+    "lab": "nederlands/grammaticalab/werkwoord.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1162
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/grammaticalab/werkwoord.html",
+      "nederlands/grammaticalab/voorzetsel.html",
+      "nederlands/grammaticalab/uitleg.js",
+      "nederlands/grammaticalab/zinnen-1F.js"
+    ]
   }
 ]
