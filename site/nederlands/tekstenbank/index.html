@@ -20,6 +20,8 @@
     <p class="tb-proef">Proefversie</p>
   </header>
 
+  <p><a href="?selectie=leerjaar-1-informatief">Naar de informatieve teksten voor leerjaar 1</a></p>
+
   <form class="ol-card tb-zoeken" id="zoeken" role="search" aria-label="Zoek in de tekstenbank">
     <div class="tb-zoeken-rij">
       <label class="tb-zoekvak" for="zoek">
@@ -55,6 +57,14 @@
         <label for="licentie">
           <span class="ol-label">Hergebruik</span>
           <select id="licentie" name="licentie"><option value="">Alle licenties</option></select>
+        </label>
+        <label for="niveau">
+          <span class="ol-label">Leesniveau (inschatting)</span>
+          <select id="niveau" name="niveau"><option value="">Alle niveaus</option><option>1F</option><option>2F</option><option>3F</option><option>4F</option></select>
+        </label>
+        <label for="selectie">
+          <span class="ol-label">Selectie</span>
+          <select id="selectie" name="selectie"><option value="">Geen selectie</option><option value="leerjaar-1-informatief">Leerjaar 1: informatief</option></select>
         </label>
         <button class="ol-btn-ghost" type="reset">Wis filters</button>
       </div>
