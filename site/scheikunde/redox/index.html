@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Redoxreacties</title>
+<link rel="canonical" href="https://jtreinders.nl/scheikunde/redox/index.html">
+<meta name="description" content="Redoxreacties met de redoxtabel: oxidator en reductor, halfreacties, de sterkste oxidator en reductor, totaalreacties in zuur milieu en de bronspanning.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<style>
+/* Alleen opmaak die bij dit lab hoort; de rest staat in gedeeld/lab.css. */
+.stage{background:#fbfaf6}
+.stage-msg[hidden]{display:none}
+.rx-beeld{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:8px}
+.rx-beeld[hidden]{display:none}
+.rx-svg{width:100%;height:100%}
+.rx-svg text{font-family:"Atkinson Hyperlegible",sans-serif}
+.rx-t{font-size:19.5px;fill:#1b1b1b}.rx-aan{font-weight:700;fill:#1b1b1b}.rx-uit{fill:#6b7280}.rx-plus{fill:#6b7280}
+.rx-v{font-size:18px;font-weight:700;fill:#1b1b1b}.rx-kop{font-size:16px;font-weight:700;fill:#4b5563}.rx-noot{font-size:14px;fill:#4b5563}
+.rx-band{fill:#efece4}.rx-as{stroke:#9ca3af;stroke-width:1.5}.rx-pijlkop{fill:var(--vak,#6d28d9)}
+.rx-kader{fill:none;stroke:var(--vak,#6d28d9);stroke-width:2.5}.rx-lbl{font-size:15px;font-weight:700;fill:var(--vak,#6d28d9)}
+.rx-e{fill:none;stroke:var(--vak,#6d28d9);stroke-width:2;stroke-dasharray:5 4}.rx-elbl{font-size:18px;font-weight:700;fill:var(--vak,#6d28d9)}
+.prompt .mid{font-size:clamp(1.05rem,3vw,1.3rem);font-weight:700;line-height:1.35;overflow-wrap:anywhere}
+.choices.lang{grid-template-columns:1fr}
+.uitwerking{line-height:1.6;overflow-wrap:anywhere}
+.uitwerking li{margin:.3em 0}
+.naamgroot{font-size:1.2rem;font-weight:700;color:var(--vak,#6d28d9);overflow-wrap:anywhere;margin:.2em 0}
+.vrijform{display:grid;gap:10px}
+.vrijform .rij{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.vrijform label{font-weight:700;font-size:.95rem}
+.vrijform select{width:100%;min-height:44px}
+.vrijform .check{display:flex;gap:8px;align-items:center;font-weight:400;min-height:44px}
+.vrijform .check input{width:22px;height:22px}
+.rx-animwrap{position:relative;width:100%;height:100%;display:flex;flex-direction:column}
+.rx-animwrap .rx-svg{flex:1;min-height:0}
+.rx-anim .rx-kop{font-size:19px}.rx-anim .rx-noot{font-size:15px}
+.rx-knoppen{display:flex;gap:8px;justify-content:flex-end;padding:4px}
+.rx-pil{fill:#fff;stroke:#1b1b1b;stroke-width:2;transition:fill .4s}
+.rx-pil.klaar{fill:var(--vak-soft,#ede9fe)}
+.rx-pt{font-size:25px;font-weight:700;fill:#1b1b1b}
+.rx-el circle{fill:#f5c518;stroke:#1b1b1b;stroke-width:1.5}.rx-el text{font-size:18px;font-weight:700;fill:#1b1b1b}
+.rx-status{font-size:20px;font-weight:700;fill:var(--vak,#6d28d9)}
+@media (max-width:880px){body.vraag-actief .stage{height:260px}}
+@media (max-width:520px){.vrijform .rij{grid-template-columns:1fr}}
+</style>
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="scheikunde">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Redoxreacties <small>elektronen van reductor naar oxidator</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite"></span>
+    <div class="nivwrap"><span>niveau</span><div class="seg" id="niv" role="group" aria-label="Niveau"><button type="button" data-n="havo" aria-pressed="true">havo</button><button type="button" data-n="vwo" aria-pressed="false">vwo</button></div></div>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+    </nav>
+    <a class="leren-link" href="../../leren/index.html?lab=redox">Zo leer je dit</a>
+  </header>
+
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="Redoxtabel">
+      <div class="stage" id="stage"><div class="rx-beeld" id="beeld"></div><div class="stage-msg" id="leeg" hidden><div><b>?</b><span id="leegtekst">Bij deze vraag hoort geen beeld.</span></div></div></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: model, aansluiting en keuzes</summary>
+    <p><b>Aansluiting.</b> Redoxreacties voor havo en vwo bovenbouw: oxidator en reductor, halfreacties, de sterkste oxidator en reductor zoeken in de redoxtabel, de voorwaarde voor verloop (V₀ oxidator &gt; V₀ reductor), totaalreacties opstellen (ook in zuur milieu) en, voor vwo, halfreacties zelf opstellen en de bronspanning. Cellen, elektrolyse en accu's staan in het lab <a href="../elektrochemielab/">Elektrochemie</a>.</p>
+    <p><b>Het model.</b> Een eigen redoxtabel met 27 halfreacties en standaardelektrodepotentialen bij 298 K (afgerond, zoals in de gangbare tabellen). Halfreacties met H⁺ gelden alleen als er H⁺ aanwezig is (z); de halfreacties met OH⁻ alleen zonder H⁺ (b). Het lab kiest de sterkste oxidator en reductor, maakt de elektronen gelijk met het kleinste gemeenschappelijke veelvoud, telt op en streept weg wat aan beide kanten staat. Elke halfreactie is getest op atoom- en ladingsbalans.</p>
+    <p><b>Vereenvoudigingen.</b> Geen concentratie-effecten en geen reactiesnelheid: een reactie die volgens de tabel verloopt, kan in werkelijkheid traag zijn (aluminium heeft bijvoorbeeld een beschermende oxidelaag). Bij water als reductor gebruikt het lab de halfreactie met O₂ en H⁺.</p>
+    <p><b>Links.</b> <code>#oefen</code>, <code>#vrij</code> en <code>#uitleg</code> openen dat tabblad; <code>?niveau=vwo</code> kiest vwo. Voortgang staat alleen in deze browser (<code>redox-…</code>).</p>
+  </details>
+</div>
+
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>Zie de elektronen van de reductor naar de oxidator gaan. Zoek met de redoxtabel de sterkste oxidator en reductor en stel totaalreacties op, ook in zuur milieu.</p>
+<p>Scheikunde · Elektrochemie · havo/vwo</p>
+<p>Wat je hier leert:</p>
+<ul><li>Je kunt uitleggen wat een oxidator en een reductor is.</li><li>Je kunt halfreacties opschrijven en kloppend maken.</li><li>Je kunt met de redoxtabel de sterkste oxidator en reductor vinden en voorspellen of een reactie verloopt.</li><li>Je kunt de totaalreactie van een redoxreactie opstellen, ook in zuur milieu.</li><li>Je kunt de bronspanning berekenen (vwo).</li></ul>
+<p>Verwante onderdelen:</p>
+<ul><li><a href="../../scheikunde/elektrochemielab/index.html">Elektrochemie</a></li></ul>
+</details>
+<!-- /over-dit-onderdeel -->
+<script type="module" src="app.js"></script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>
