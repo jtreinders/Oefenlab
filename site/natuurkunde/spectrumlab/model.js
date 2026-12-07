@@ -118,9 +118,24 @@ const GEBIEDEN = ['uv', 'zichtbaar', 'ir'];
 const GEBIED_TEKST = {uv: 'ultraviolet (uv)', zichtbaar: 'zichtbaar licht', ir: 'infrarood (ir)'};
 export {GEBIED_TEKST};
 
+/* ---------- gemeten lijnspectra (#846) ----------
+   Sterkste zichtbare lijnen, golflengte in lucht (nm), met een ruwe relatieve sterkte 1–10.
+   Bron: NIST Atomic Spectra Database (lijsten met sterke lijnen). Waterstof gemeten wijkt
+   ongeveer 0,2 nm af van het model van Bohr: het model gebruikt de golflengte in vacuüm
+   en een kern die stilstaat. */
+export const GEMETEN = {
+  H:  {naam: 'waterstof', lijnen: [[410.2, 3], [434.0, 4], [486.1, 6], [656.3, 10]]},
+  He: {naam: 'helium', lijnen: [[388.9, 4], [447.1, 6], [471.3, 3], [492.2, 3], [501.6, 5], [587.6, 10], [667.8, 5], [706.5, 4]]},
+  Na: {naam: 'natrium', lijnen: [[498.3, 2], [568.8, 3], [589.0, 10], [589.6, 9], [615.4, 3], [616.1, 3]]},
+  Hg: {naam: 'kwik', lijnen: [[404.7, 6], [435.8, 9], [546.1, 10], [577.0, 6], [579.1, 6]]},
+  Ne: {naam: 'neon', lijnen: [[540.1, 3], [585.2, 8], [588.2, 5], [594.5, 6], [603.0, 4], [607.4, 5], [609.6, 6], [614.3, 7], [616.4, 4], [621.7, 4], [626.6, 5], [633.4, 6], [638.3, 6], [640.2, 10], [650.7, 6], [659.9, 4], [692.9, 5], [703.2, 6]]},
+};
+/** Zichtbare lijnen van waterstof volgens het model van Bohr (Balmer-reeks, n ≤ 6). */
+export const bohrZichtbaar = () => alleLijnen().filter(o => o.laag === 2 && o.nm >= 380 && o.nm <= 750).map(o => o.nm);
+
 /** Maakt een vraag voor een onderdeel. r = random-functie (0..1). niveau 'vwo' of 'hbo'. */
 export function maakVraag(level, r = Math.random, niveau = 'vwo') {
-  if (level === 6) level = kies(niveau === 'hbo' ? [1, 2, 3, 4, 5, 7] : [1, 2, 3, 4, 5], r);
+  if (level === 6) level = kies(niveau === 'hbo' ? [1, 2, 3, 4, 5, 7, 8] : [1, 2, 3, 4, 5, 8], r);
   if (level === 1) {
     // golf en foton: λ → f → E
     const nm = kies([405, 434, 486, 532, 589, 633, 656, 700, 254, 1064], r), lam = nm * 1e-9, f = C / lam, E = H * f;
@@ -194,6 +209,26 @@ export function maakVraag(level, r = Math.random, niveau = 'vwo') {
       stappen: [
         {label: 'Energie van één foton', eenheid: 'J', antwoord: E, hint: 'E = h · c / λ, met λ in m.', uitleg: `E = ${wet(E)} J.`},
         {label: 'Energie per mol', eenheid: 'kJ/mol', antwoord: kJ, hint: 'Vermenigvuldig met N_A = 6,022 × 10²³ en deel door 1000.', uitleg: `${wet(E)} × 6,022 × 10²³ = ${nl(kJ, 0)} kJ/mol. Vergelijk: een C–C-binding kost ongeveer 348 kJ/mol.`}]};
+  }
+  if (level === 8) {
+    const v = kies(['herken', 'herken', 'herken', 'model', 'vinger', 'natrium'], r);
+    if (v === 'herken') {
+      const sym = kies(['He', 'Na', 'Hg', 'Ne', 'H'], r);
+      const opties = [sym, ...Object.keys(GEMETEN).filter(s => s !== sym).sort(() => r() - 0.5).slice(0, 3)].sort();
+      return {level, gemeten: {onbekend: sym, opties}, onderwerp: 'onbekend gas',
+        ask: 'Een buis met een onbekend gas licht op. Bovenaan in het beeld zie je het spectrum. Daaronder staan de spectra van vier bekende gassen.',
+        big: 'Welk gas zit in de buis?',
+        stappen: [{label: 'Gas', keuze: opties.map(s => GEMETEN[s].naam), antwoord: GEMETEN[sym].naam,
+          hint: 'Vergelijk de plaats van de lijnen, niet hoe fel ze zijn. Elk element heeft zijn eigen patroon: een vingerafdruk.',
+          uitleg: `De lijnen staan op dezelfde plaatsen als bij ${GEMETEN[sym].naam}${sym === 'Na' ? ': de twee gele lijnen bij 589 nm' : sym === 'Hg' ? ': violet, blauw, groen en twee gele lijnen' : sym === 'Ne' ? ': veel oranje en rode lijnen' : sym === 'He' ? ': een felle gele lijn bij 588 nm en lijnen in het blauw' : ': vier lijnen, de rode bij 656 nm het felst'}.`}]};
+    }
+    const MC = {
+      model: ['Het model van Bohr voorspelt de lijnen van waterstof goed. Waarom lukt dat niet voor helium?', ['Helium heeft twee elektronen. Die stoten elkaar af, en daar houdt het model geen rekening mee.', 'Helium zendt geen licht uit.', 'De kern van helium is te zwaar om licht te maken.', 'Helium heeft geen vaste energieniveaus.'], 'Kijk naar het aantal elektronen in het atoom.', 'Het model van Bohr werkt voor één elektron rond een kern. Bij meer elektronen beïnvloeden ze elkaar. Helium heeft wel vaste niveaus, maar die kun je niet met −13,6 eV / n² uitrekenen.'],
+      vinger: ['Hoe kunnen sterrenkundigen weten welke elementen in een ster zitten?', ['Elk element heeft zijn eigen patroon van spectraallijnen. Dat herken je in het licht van de ster.', 'Ze nemen een monster van de ster.', 'Aan de kleur van de ster: rood is ijzer, blauw is waterstof.', 'Dat kunnen ze niet weten.'], 'Denk aan een vingerafdruk.', 'Elk element heeft eigen energieniveaus en dus eigen lijnen. In het spectrum van een ster zie je donkere lijnen (absorptie) op precies die plaatsen.'],
+      natrium: ['Een natriumlamp in een straatlantaarn geeft geel licht. Waarom bijna alleen geel?', ['Natrium heeft twee heel sterke lijnen dicht bij elkaar bij 589 nm.', 'De lamp heeft een geel glas.', 'Natrium zendt alle kleuren uit, maar we zien alleen geel.', 'Geel licht heeft de meeste energie.'], 'Kijk in Vrij proberen naar het spectrum van natrium.', 'Het licht komt bijna helemaal uit twee lijnen bij 589,0 en 589,6 nm: de natrium-D-lijnen.'],
+    }[v];
+    return {level, gemeten: {toon: v === 'natrium' ? 'Na' : v === 'model' ? 'He' : null}, onderwerp: 'gemeten spectra', ask: MC[0], big: 'Kies het goede antwoord.',
+      stappen: [{label: 'Antwoord', keuze: MC[1].slice().sort(() => r() - 0.5), antwoord: MC[1][0], hint: MC[2], uitleg: MC[3]}]};
   }
   throw new RangeError('onbekend onderdeel ' + level);
 }

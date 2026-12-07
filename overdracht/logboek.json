@@ -4142,5 +4142,45 @@
       "nederlands/tekstenbank/data/tekstenbank.json",
       "nederlands/tekstenbank/data/leerjaar-1.json"
     ]
+  },
+  {
+    "id": "nederlands-tekstenbank-korte-opstapteksten",
+    "publicatiedatum": null,
+    "titel": "Tekstenbank: korte 1F-teksten en opstapteksten",
+    "omschrijving": "Lees korte echte teksten over bekende onderwerpen. Kies uit twaalf korte 1F-teksten en tien opstapteksten met extra leeshulp.",
+    "vak": "nederlands",
+    "lab": "nederlands/tekstenbank/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1164
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/tekstenbank/index.html",
+      "nederlands/tekstenbank/data/tekstenbank.json"
+    ]
+  },
+  {
+    "id": "spectrumlab-gemeten-spectra",
+    "publicatiedatum": null,
+    "titel": "Spectrumlab: gemeten spectra van andere elementen",
+    "omschrijving": "Vergelijk het model van Bohr met echt gemeten spectra van waterstof, helium, natrium, kwik en neon. Nieuw onderdeel: herken een gas aan zijn lijnen.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/spectrumlab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1163
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/spectrumlab/model.js",
+      "natuurkunde/spectrumlab/app.js"
+    ]
   }
 ]

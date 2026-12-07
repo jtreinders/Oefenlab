@@ -57,3 +57,28 @@ test('vragen zijn intern consistent op beide niveaus', () => {
     }
   }
 });
+
+test('gemeten spectra (#846): zichtbaar, oplopend en waterstof past bij Bohr', async () => {
+  const M = await import('../../../site/natuurkunde/spectrumlab/model.js');
+  for (const [s, g] of Object.entries(M.GEMETEN)) {
+    const nm = g.lijnen.map(l => l[0]);
+    assert.ok(nm.every(x => x >= 380 && x <= 750), s);
+    assert.deepEqual(nm, [...nm].sort((a, b) => a - b), s);
+    assert.ok(g.lijnen.every(l => l[1] >= 1 && l[1] <= 10), s);
+  }
+  const bohr = M.bohrZichtbaar().sort((a, b) => a - b), gemeten = M.GEMETEN.H.lijnen.map(l => l[0]);
+  assert.equal(bohr.length, gemeten.length);
+  bohr.forEach((b, i) => assert.ok(Math.abs(b - gemeten[i]) < 0.3, `${b} tegen ${gemeten[i]}`));
+  assert.ok(M.GEMETEN.Na.lijnen.some(l => l[0] === 589.0) && M.GEMETEN.Na.lijnen.some(l => l[0] === 589.6));
+});
+
+test('onderdeel 8 (gemeten spectra): elke vraag heeft precies één goed antwoord', async () => {
+  const M = await import('../../../site/natuurkunde/spectrumlab/model.js');
+  for (let i = 0; i < 300; i++) {
+    const q = M.maakVraag(8);
+    for (const s of q.stappen) { assert.ok(s.keuze.includes(s.antwoord)); assert.equal(new Set(s.keuze).size, s.keuze.length); }
+    if (q.gemeten?.onbekend) { assert.ok(q.gemeten.opties.includes(q.gemeten.onbekend)); assert.equal(q.gemeten.opties.length, 4); }
+  }
+  const soorten = new Set(); for (let i = 0; i < 400; i++) soorten.add(M.maakVraag(6).level);
+  assert.ok(soorten.has(8));
+});
