@@ -3861,5 +3861,22 @@
       "index.html",
       "gedeeld/onderwijsvisie.js"
     ]
+  },
+  {
+    "id": "zouten-ionrooster",
+    "publicatiedatum": null,
+    "titel": "Zouten: nette ionroosters in het deeltjesbeeld",
+    "omschrijving": "Bij indampen, een vast zout en een neerslag staan de ionen nu om en om in een rooster, in de verhouding van de formule. Elk zout krijgt een eigen blokje op de bodem.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/zouten/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/zouten/index.html"
+    ]
   }
 ]
