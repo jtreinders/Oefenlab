@@ -25,6 +25,7 @@ TOETSLAB.add({
   {id:'alon',t:'Je kunt aldehyden en ketonen benoemen (vwo).',lab:L},
   {id:'twee',t:'Je kunt stoffen met twee soorten karakteristieke groepen benoemen (vwo).',lab:L},
   {id:'isomeren',t:'Je kunt isomeren herkennen en molecuulformules afleiden uit een naam.',lab:L},
+  {id:'stereo',t:'Je kunt cis-trans-isomerie en asymmetrische C-atomen herkennen en het aantal stereo-isomeren bepalen (vwo).',lab:L},
  ],
  vragen:[
  /* ---------- stofklassen ---------- */
@@ -76,6 +77,12 @@ TOETSLAB.add({
  {id:'ng30',rtti:'T1',ld:'isomeren',type:'mc',q:'Welke stof is een isomeer van butaan?',opts:['methylpropaan','propaan','but-1-een','cyclobutaan'],a:0,uitleg:'Beide C₄H₁₀. But-1-een en cyclobutaan zijn C₄H₈.'},
  {id:'ng31',rtti:'T2',ld:'isomeren',type:'mc',q:'Welke stof is een isomeer van propaanzuur (C₃H₆O₂)?',opts:['methylethanoaat','propaan-1-ol','propanal','ethylethanoaat'],a:0,uitleg:'Methylethanoaat is ook C₃H₆O₂. Ethylethanoaat is C₄H₈O₂.'},
  {id:'ng32',rtti:'T1',ld:'isomeren',type:'getal',q:'Hoeveel structuurisomeren heeft C₅H₁₂?',a:3,tol:0,uitleg:'Pentaan, 2-methylbutaan en 2,2-dimethylpropaan.'},
+ /* ---------- stereo-isomerie (vwo) ---------- */
+ {id:'ng34',rtti:'T1',ld:'stereo',type:'mc',q:'Welke stof heeft cis-trans-isomerie?',opts:['but-2-een','but-1-een','methylpropeen','etheen'],a:0,uitleg:'Bij but-2-een heeft elk C-atoom van de dubbele binding een H en een CH₃. Bij de andere stoffen heeft een C-atoom van de dubbele binding twee dezelfde groepen.'},
+ {id:'ng35',rtti:'T1',ld:'stereo',type:'mc',q:'Welke stof heeft een asymmetrisch C-atoom?',opts:['butaan-2-ol','propaan-2-ol','butaan-1-ol','methylpropaan-2-ol'],a:0,uitleg:'Op C2 van butaan-2-ol zitten H, OH, CH₃ en C₂H₅: vier verschillende groepen.'},
+ {id:'ng36',rtti:'T2',ld:'stereo',type:'getal',q:'Hoeveel stereo-isomeren heeft 3-chloorbutaan-2-ol maximaal?',a:4,tol:0,uitleg:'C2 en C3 zijn allebei asymmetrisch: maximaal 2² = 4.'},
+ {id:'ng37',rtti:'R',ld:'stereo',type:'mc',q:'Wat betekent cis bij cis-but-2-een?',opts:['De twee CH₃-groepen liggen aan dezelfde kant van de dubbele binding','De twee CH₃-groepen liggen aan weerszijden van de dubbele binding','De dubbele binding zit op C2','Het molecuul is een spiegelbeeld'],a:0,uitleg:'Cis: dezelfde kant. Trans: aan weerszijden. Om een dubbele binding kan het molecuul niet draaien.'},
+ {id:'ng38',rtti:'T2',ld:'stereo',type:'mc',q:'Alanine is 2-aminopropaanzuur. Hoeveel spiegelbeeldisomeren zijn er?',opts:['2','1','3','4'],a:0,uitleg:'C2 heeft H, NH₂, CH₃ en COOH: één asymmetrisch C-atoom, dus twee spiegelbeeldisomeren.'},
  {id:'ng33',rtti:'R',ld:'isomeren',type:'mc',q:'Wat zijn isomeren?',opts:['Stoffen met dezelfde molecuulformule en een andere structuurformule','Stoffen met dezelfde structuurformule','Atomen met een ander aantal neutronen','Stoffen met dezelfde naam'],a:0,uitleg:'Isomeren hebben een andere structuur, dus een andere naam en andere eigenschappen.'},
  ]
 });

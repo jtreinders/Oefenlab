@@ -4,6 +4,7 @@
    ===================================================================== */
 import * as M from './model.js';
 import * as T from './tekening.js';
+import * as S from './stereo.js';
 
 const $ = s => document.querySelector(s);
 const esc = t => String(t).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
@@ -66,6 +67,11 @@ const VOORBEELDEN = [
   ['2-hydroxypropaanzuur (melkzuur)', s1(3, [{p: 1, g: 'O'}, {p: 1, g: 'OH'}, {p: 2, g: 'OH'}]), true],
   ['aminoethaanzuur (glycine)', s1(2, [{p: 1, g: 'O'}, {p: 1, g: 'OH'}, {p: 2, g: 'NH2'}]), true],
   ['ethyn', s1(2, [], {1: 3}), true],
+  ['cis-but-2-een', {...s1(4, [], {2: 2}), stereo: {2: 'cis'}}, true],
+  ['trans-1,2-dichlooretheen', {...s1(2, [{p: 1, g: 'Cl'}, {p: 2, g: 'Cl'}], {1: 2}), stereo: {1: 'trans'}}, true],
+  ['butaan-2-ol (spiegelbeeld)', s1(4, [{p: 2, g: 'OH'}]), true],
+  ['2-aminopropaanzuur (alanine)', s1(3, [{p: 1, g: 'O'}, {p: 1, g: 'OH'}, {p: 2, g: 'NH2'}]), true],
+  ['3-chloorbutaan-2-ol (twee *)', s1(4, [{p: 2, g: 'OH'}, {p: 3, g: 'Cl'}]), true],
 ];
 let V = lees('vrij', null);
 if (!V || !V.spec || !(V.spec.n >= 1)) V = {modus: 'bouw', spec: structuredClone(VOORBEELDEN[1][1]), ring: 'mc6'};
@@ -88,6 +94,7 @@ function vrijBouw() {
     <div class="rij"><div><label for="vn">Aantal C-atomen in de keten</label><select id="vn">${opt(Array.from({length: 10}, (_, i) => [i + 1, String(i + 1)]), n)}</select></div>
       <div><label for="vwis">&nbsp;</label><button type="button" class="btn sec" id="vwis" style="width:100%">Alles wissen</button></div></div>
     ${n > 1 ? `<fieldset class="bindrij"><legend>Bindingen in de keten</legend>${Array.from({length: n - 1}, (_, k) => k + 1).map(i => `<label>C${i}–C${i + 1} <select data-b="${i}">${opt([[1, 'enkel'], [2, 'dubbel'], [3, 'drievoudig']], bind[i] || 1)}</select></label>`).join('')}</fieldset>` : ''}
+    ${stereoKeuze(s)}
     <fieldset class="bindrij"><legend>Groep toevoegen</legend>
       <label>groep <select id="vg">${opt(gsoorten, V.laatste || 'me')}</select></label>
       <label>op <select id="vp">${opt(Array.from({length: n}, (_, i) => [i + 1, `C${i + 1}`]), Math.min(V.plek || 1, n))}</select></label>
@@ -98,10 +105,33 @@ function vrijBouw() {
   $('#vvb').onchange = e => { if (e.target.value === '') return; V.spec = structuredClone(VOORBEELDEN[+e.target.value][1]); opslaan(); };
   $('#vn').onchange = e => { const m = +e.target.value; s.n = m; s.groepen = s.groepen.filter(x => x.p <= m); Object.keys(bind).forEach(k => { if (+k >= m) delete bind[k]; }); opslaan(); };
   $('#vwis').onclick = () => { V.spec = {n: s.n, groepen: [], bindingen: {}}; opslaan(); };
-  $('#vrijin').querySelectorAll('[data-b]').forEach(x => x.onchange = () => { const v = +x.value; if (v === 1) delete bind[x.dataset.b]; else bind[x.dataset.b] = v; opslaan(); });
+  $('#vrijin').querySelectorAll('[data-b]').forEach(x => x.onchange = () => { const v = +x.value; if (v === 1) delete bind[x.dataset.b]; else bind[x.dataset.b] = v; if (v !== 2 && s.stereo) delete s.stereo[x.dataset.b]; opslaan(); });
+  $('#vrijin').querySelectorAll('[data-st]').forEach(x => x.onchange = () => { s.stereo ||= {}; if (x.value) s.stereo[x.dataset.st] = x.value; else delete s.stereo[x.dataset.st]; opslaan(); });
   $('#vadd').onclick = () => { V.laatste = $('#vg').value; V.plek = +$('#vp').value; s.groepen.push({p: V.plek, g: V.laatste}); opslaan(); $('#vadd').focus(); };
   $('#vrijin').querySelectorAll('[data-del]').forEach(b => b.onclick = () => { s.groepen.splice(+b.dataset.del, 1); opslaan(); });
   toonBouw();
+}
+function stereoKeuze(s) {
+  if (!VWO()) return '';
+  const r = M.benoem(s); if (!r.ok) return '';
+  const a = S.analyse(s, r); if (!a.ct.length) return '';
+  return `<fieldset class="bindrij"><legend>Ruimtelijke bouw (cis-trans)</legend>${a.ct.map(c => `<label>C${c.i}=C${c.i + 1} <select data-st="${c.i}">${opt([['', 'niet gekozen'], ['cis', 'ketendelen aan dezelfde kant'], ['trans', 'ketendelen aan weerszijden']], (s.stereo || {})[c.i] || '')}</select></label>`).join('')}</fieldset>`;
+}
+/* het stereo-deel van de uitwerking, en een tweede tekening */
+function stereoTekst(a) {
+  const st = [];
+  st.push(a.ct.length ? `<b>Cis-trans:</b> ja, bij de dubbele binding ${a.ct.map(c => `C${c.i}=C${c.i + 1}`).join(' en ')} (in de getekende keten). Beide C-atomen van de dubbele binding hebben twee verschillende groepen.${a.ct.some(c => !c.wat) ? ' Kies hierboven de ruimtelijke bouw.' : a.ct.length === 1 ? ` Dit is de <b>${a.ct[0].wat}</b>-vorm.` : ''}` : '<b>Cis-trans:</b> nee. ' + (a.r.d.een.length ? 'Een van de C-atomen van de dubbele binding heeft twee dezelfde groepen.' : 'Er is geen C=C.'));
+  st.push(a.ch.length ? `<b>Asymmetrische C-atomen</b> (*): ${a.ch.length} (${a.chNummers.join(', ')}). Zo'n C-atoom heeft vier verschillende groepen: er bestaan twee spiegelbeeldisomeren.` : '<b>Asymmetrische C-atomen:</b> geen. Geen enkel C-atoom heeft vier verschillende groepen.');
+  st.push(`<b>Stereo-isomeren:</b> maximaal 2<sup>${a.ct.length + a.ch.length}</sup> = ${a.max}.${a.ch.length >= 2 ? ' Is het molecuul symmetrisch, dan kunnen het er minder zijn.' : ''}`);
+  return st;
+}
+function tekenMetStereo(spec, r, a, metKeten = true) {
+  const hoofd = T.svg(spec, {keten: metKeten ? r.keten : null, sterren: a?.ch, label: `structuurformule van ${a?.naam || r.naam}`});
+  let extra = '', lbl = '';
+  if (a?.ct.length && a.ct[0].wat) { extra = S.alkeenSvg(spec, a.ct[0], {label: `ruimtelijke bouw: ${a.ct[0].wat}`}); lbl = `Rond de dubbele binding: ${a.ct[0].wat}`; }
+  else if (a?.ch.length) { extra = S.spiegelSvg(spec, a.ch[0], {label: 'asymmetrisch C-atoom en spiegelbeeld'}); lbl = 'Asymmetrisch C-atoom en zijn spiegelbeeld (wig: naar je toe, streepjes: van je af)'; }
+  if (!extra) return toonSvg(hoofd);
+  toonSvg(`<div class="ng-twee"><div>${hoofd}</div><div style="flex-direction:column">${extra}<span class="lbl">${lbl}</span></div></div>`);
 }
 function toonBouw() {
   const s = V.spec, r = M.benoem(s), uitw = $('#uitw');
@@ -110,8 +140,9 @@ function toonBouw() {
     try { tekenStof(s, null, false); } catch (e) { geenBeeld('Deze structuur kan het lab niet tekenen.'); }
     caption('Geen naam', r.fout); return;
   }
-  uitw.innerHTML = `<p class="naamgroot">${esc(r.naam)}</p><p class="small">Molecuulformule ${r.formule} · stofklasse: ${r.klasse}${VWO() || !['al', 'on'].includes(r.hoofd) ? '' : ' (vwo-stof)'}</p><ol>${r.stappen.map(t => `<li>${t}</li>`).join('')}</ol>`;
-  tekenStof(s, r, true);
+  const a = VWO() ? S.analyse(s, r) : null;
+  uitw.innerHTML = `<p class="naamgroot">${esc(a ? a.naam : r.naam)}</p><p class="small">Molecuulformule ${r.formule} · stofklasse: ${r.klasse}${VWO() || !['al', 'on'].includes(r.hoofd) ? '' : ' (vwo-stof)'}</p><ol>${r.stappen.map(t => `<li>${t}</li>`).join('')}</ol>${a ? `<h4>Stereo-isomerie</h4><ul>${stereoTekst(a).map(t => `<li>${t}</li>`).join('')}</ul>` : ''}`;
+  if (a) tekenMetStereo(s, r, a); else tekenStof(s, r, true);
   caption(esc(r.naam), `De gekleurde band is de hoofdketen; de paarse cijfers zijn de nummers. ${r.formule}.`);
 }
 function vrijRing() {
@@ -129,7 +160,7 @@ function toonRing() {
   toonSvg(T.ringSvg(g, {label: `ringstructuur van ${g.naam}`}));
   caption(g.naam, `${g.f}. Elk hoekpunt is een C-atoom.`);
 }
-function toonVrij() { if (V.modus === 'ring') toonRing(); else if ($('#uitw')) toonBouw(); else { const r = M.benoem(V.spec); if (r.ok) tekenStof(V.spec, r, true); } }
+function toonVrij() { if (V.modus === 'ring') toonRing(); else if ($('#uitw')) toonBouw(); else { const r = M.benoem(V.spec); if (r.ok) VWO() ? tekenMetStereo(V.spec, r, S.analyse(V.spec, r)) : tekenStof(V.spec, r, true); } }
 
 /* =====================================================================
    Uitleg
@@ -150,6 +181,9 @@ const WALK = [
   {t: 'Esters', s: s1(2, [{p: 1, g: 'O'}, {p: 1, g: 'OEt'}]), p: 'Een <b>ester</b> ontstaat uit een alkanol en een alkaanzuur. De naam heeft twee delen: eerst de alkylgroep aan de O (van het alkanol), dan het zuurdeel met <b>-oaat</b>. Uit ethanol en ethaanzuur ontstaat ethylethanoaat. Het C-atoom met de =O hoort bij het zuurdeel en is C1.'},
   {t: 'Aldehyden en ketonen', vwo: true, s: s1(3, [{p: 2, g: 'O'}]), p: 'Een C=O aan het eind van de keten is een <b>aldehyde</b>: uitgang <b>-al</b>, zonder nummer (propanal). Een C=O midden in de keten is een <b>keton</b>: uitgang <b>-on</b> (propanon, pentaan-2-on). Propanon heet ook aceton.'},
   {t: 'Twee soorten groepen', vwo: true, s: s1(3, [{p: 1, g: 'O'}, {p: 1, g: 'OH'}, {p: 2, g: 'OH'}]), p: 'Heeft een molecuul twee soorten karakteristieke groepen, dan geeft alleen de <b>belangrijkste</b> de uitgang. Volgorde: zuur, ester, aldehyde, keton, alkanol, amine. De andere groep wordt een voorvoegsel: hydroxy (–OH), amino (–NH₂) of oxo (=O). Rechts: 2-hydroxypropaanzuur (melkzuur). Glycine is aminoethaanzuur.'},
+  {t: 'Cis-trans-isomerie', vwo: true, st: () => ({spec: {...s1(4, [], {2: 2}), stereo: {2: 'cis'}}, ct: true}), p: 'Om een dubbele binding kan een molecuul niet draaien. Zitten aan <b>beide</b> C-atomen van de dubbele binding twee <b>verschillende</b> groepen, dan zijn er twee vormen: <b>cis</b> (de delen van de hoofdketen aan dezelfde kant) en <b>trans</b> (aan weerszijden). Rechts: cis-but-2-een. But-1-een heeft geen cis-trans-isomerie: C1 heeft twee H-atomen.'},
+  {t: 'Spiegelbeeldisomerie', vwo: true, st: () => ({spec: s1(4, [{p: 2, g: 'OH'}]), ch: true}), p: 'Een C-atoom met vier <b>verschillende</b> groepen heet een <b>asymmetrisch C-atoom</b> (aangegeven met *). Het molecuul en zijn spiegelbeeld passen niet op elkaar, zoals je linker- en rechterhand: het zijn twee <b>spiegelbeeldisomeren</b>. Rechts: butaan-2-ol. Op C2 zitten H, OH, CH₃ en C₂H₅. Bij propaan-2-ol zitten twee CH₃-groepen op C2: geen asymmetrisch C-atoom.'},
+  {t: 'Hoeveel stereo-isomeren?', vwo: true, st: () => ({spec: s1(4, [{p: 2, g: 'OH'}, {p: 3, g: 'Cl'}]), ch: true}), p: 'Cis-trans-isomerie en spiegelbeeldisomerie heten samen <b>stereo-isomerie</b>: dezelfde structuurformule, een andere ruimtelijke bouw. Elke dubbele binding met cis-trans en elk asymmetrisch C-atoom verdubbelt het aantal mogelijkheden: <b>maximaal 2<sup>n</sup></b>. Rechts: 3-chloorbutaan-2-ol, met twee asymmetrische C-atomen: maximaal 4 stereo-isomeren. Is een molecuul symmetrisch, dan kunnen het er minder zijn.'},
   {t: 'Cycloalkanen', ring: 'mc6', p: 'Een ring van C-atomen krijgt het voorvoegsel <b>cyclo</b>: cyclohexaan, C₆H₁₂. Een cycloalkaan heeft twee H-atomen minder dan het alkaan met evenveel C. Rechts: methylcyclohexaan. Met één zijgroep is geen nummer nodig.'},
   {t: 'Isomeren', s: s1(3, [{p: 2, g: 'me'}]), p: '<b>Isomeren</b> hebben dezelfde molecuulformule maar een andere structuurformule. Butaan en methylpropaan zijn allebei C₄H₁₀. Ook propaan-1-ol en propaan-2-ol zijn isomeren, en propaanzuur en methylethanoaat (C₃H₆O₂). Isomeren hebben andere namen en andere eigenschappen.'},
 ];
@@ -158,6 +192,7 @@ let W = 0;
 function gaStap(i) {
   W = i; const w = walk()[W];
   if (w.ring) { const g = M.RINGEN.find(x => x.id === w.ring); toonSvg(T.ringSvg(g, {label: g.naam})); caption(g.naam, w.t); return; }
+  if (w.st) { const {spec} = w.st(), r = M.benoem(spec), a = S.analyse(spec, r); tekenMetStereo(spec, r, a); caption(esc(a.naam), `${w.t}. ${r.formule}`); return; }
   const r = M.benoem(w.s); tekenStof(w.s, r, true);
   caption(r.ok ? esc(r.naam) : w.t, `${w.t}. ${r.ok ? r.formule : ''}`);
 }
@@ -199,7 +234,8 @@ const LEVELS = [
   {id: 10, title: 'Alles door elkaar', ex: 'havo', desc: 'Vragen van alle onderdelen hierboven.', soort: ['klasse', 'n:alkaan', 's:alkanol', 'n:alkeen', 'n:halogeen', 'n:alkanol', 'n:amine', 'n:zuur', 'n:ester', 'ring', 'isomeer']},
   {id: 11, title: 'Aldehyden en ketonen', ex: 'propanal, propanon', desc: 'C=O aan het eind of in de keten.', soort: ['n:aldehyde', 'n:keton'], vwo: true},
   {id: 12, title: 'Twee soorten groepen', ex: '2-hydroxypropaanzuur', desc: 'De belangrijkste groep geeft de uitgang.', soort: ['n:twee'], vwo: true},
-  {id: 13, title: 'Alles door elkaar (vwo)', ex: 'vwo', desc: 'Vragen van alle onderdelen.', soort: ['n:alkaan', 'n:alkeen', 'n:halogeen', 'n:alkanol', 'n:zuur', 'n:ester', 'n:aldehyde', 'n:keton', 'n:twee', 's:twee', 'isomeer'], vwo: true},
+  {id: 14, title: 'Stereo-isomerie', ex: 'cis-trans en spiegelbeeld', desc: 'Cis of trans, asymmetrische C-atomen en het aantal stereo-isomeren.', soort: ['st:ct', 'st:ch', 'st:max', 'st:naam'], vwo: true},
+  {id: 13, title: 'Alles door elkaar (vwo)', ex: 'vwo', desc: 'Vragen van alle onderdelen.', soort: ['n:alkaan', 'n:alkeen', 'n:halogeen', 'n:alkanol', 'n:zuur', 'n:ester', 'n:aldehyde', 'n:keton', 'n:twee', 's:twee', 'isomeer', 'st:ct', 'st:ch', 'st:max', 'st:naam'], vwo: true},
 ];
 const levels = () => LEVELS.filter(l => !l.vwo || VWO());
 const ROUND_LEN = 6, MASTER = 5, SUPPORT = ['full', 'medium', 'none'], SUP_LABEL = {full: 'Met hulp', medium: 'Minder hulp', none: 'Zelfstandig'};
@@ -223,6 +259,7 @@ function nieuweVraag() {
   const L = LEVELS.find(l => l.id === R.level);
   let q, n = 0;
   do { q = bouwVraag(L.soort[Math.floor(Math.random() * L.soort.length)]); n++; } while (n < 10 && (!q || R.gehad.includes(q.sleutel)));
+  if (!q) q = bouwVraag('n:alkaan');
   R.gehad.push(q.sleutel);
   Q = q; Q.stap = 0; Q.fout = false;
   Q.stappen = Q.stappen.filter(s => s.toon === 'altijd' || (s.toon === 'medium' ? R.support !== 'none' : R.support === 'full'));
@@ -286,6 +323,7 @@ function bouwVraag(soort) {
       prompt: `<div class="ask">Hoe heet de ringverbinding in het beeld?</div>`,
       stappen: [keuze('Naam', 'Tel de C-atomen in de ring: cyclo + stam. Zijgroepen ervoor; bij twee zijgroepen zo laag mogelijk nummeren.', 'altijd', opties, opties.indexOf(g.naam), opties.map(() => `Tel de C-atomen in de ring (${g.m}) en kijk naar de zijgroepen.`), {uitleg: `${g.naam}, ${g.f}.`})]};
   }
+  if (soort.startsWith('st:')) return stereoVraag(soort.slice(3));
   if (soort === 'isomeer') {
     const gens = vwo ? ['alkaan', 'alkanol', 'zuur', 'ester', 'aldehyde', 'keton', 'alkeen'] : ['alkaan', 'alkanol', 'zuur', 'ester', 'alkeen'];
     let r, iso;
@@ -297,6 +335,64 @@ function bouwVraag(soort) {
       prompt: `<div class="ask">Welke stof is een isomeer van ${esc(r.naam)}?</div><div class="mid">${esc(r.naam)}: ${r.formule}</div>`,
       stappen: [keuze('Kies de isomeer', 'Isomeren hebben dezelfde molecuulformule. Tel C, H en O in elke naam.', 'altijd', opties.map(x => esc(x.naam)), opties.indexOf(iso), opties.map(x => `${esc(x.naam)} is ${x.formule}, niet ${r.formule}.`), {uitleg: `${iso.naam} is ook ${r.formule}.`})]};
   }
+}
+/* ---------- stereo-isomerie (vwo) ---------- */
+const STEREO_VAST = [
+  s1(4, [], {2: 2}), s1(5, [], {2: 2}), s1(2, [{p: 1, g: 'Cl'}, {p: 2, g: 'Cl'}], {1: 2}), s1(4, [{p: 1, g: 'O'}, {p: 1, g: 'OH'}, {p: 4, g: 'O'}, {p: 4, g: 'OH'}], {2: 2}),
+  s1(4, [{p: 2, g: 'me'}], {2: 2}), s1(4, [], {1: 2}), s1(3, [{p: 1, g: 'Cl'}], {1: 2}), s1(4, [{p: 1, g: 'OH'}], {2: 2}), s1(5, [{p: 3, g: 'me'}], {2: 2}),
+  s1(4, [{p: 2, g: 'OH'}]), s1(3, [{p: 2, g: 'OH'}]), s1(3, [{p: 1, g: 'O'}, {p: 1, g: 'OH'}, {p: 2, g: 'OH'}]), s1(3, [{p: 1, g: 'O'}, {p: 1, g: 'OH'}, {p: 2, g: 'NH2'}]),
+  s1(4, [{p: 2, g: 'Cl'}]), s1(4, [{p: 2, g: 'OH'}, {p: 3, g: 'Cl'}]), s1(6, [{p: 3, g: 'me'}]), s1(4, [{p: 2, g: 'me'}]), s1(5, [{p: 3, g: 'OH'}]), s1(5, [{p: 2, g: 'Br'}, {p: 3, g: 'Br'}]),
+  s1(4, [{p: 2, g: 'NH2'}]), s1(5, [{p: 2, g: 'OH'}], {3: 2}), s1(3, [{p: 2, g: 'Cl'}, {p: 1, g: 'F'}]),
+];
+function stereoStof(filter) {
+  for (let t = 0; t < 60; t++) {
+    let spec;
+    if (Math.random() < .65) spec = structuredClone(STEREO_VAST[Math.floor(Math.random() * STEREO_VAST.length)]);
+    else spec = structuredClone(M.GEN[['alkeen', 'halogeen', 'alkanol', 'zuur', 'twee', 'amine'][Math.floor(Math.random() * 6)]](true).spec);
+    const r = M.benoem(spec); if (!r.ok || r.twijfel) continue;
+    const a0 = S.analyse(spec, r);
+    if (a0.ct.length) { spec.stereo = {}; a0.ct.forEach(c => { spec.stereo[c.i] = Math.random() < .5 ? 'cis' : 'trans'; }); }
+    const a = S.analyse(spec, r);
+    if (filter(a)) return {spec, r, a};
+  }
+  return null;
+}
+function stereoVraag(wat) {
+  const ja = Math.random() < .55;
+  if (wat === 'ct') {
+    const x = stereoStof(a => (a.ct.length > 0) === ja && a.r.d.een.length > 0 && a.ct.length <= 1); if (!x) return null;
+    const {spec, r, a} = x;
+    return {sleutel: 'ct' + r.naam, label: 'cis-trans', resTekst: `${a.naam}: ${a.ct.length ? 'wel' : 'geen'} cis-trans`, beeld: na => na ? tekenMetStereo(spec, r, a) : tekenStof(spec, r, false), extra: stereoTekst(a), cap: 'Kijk naar elk C-atoom: welke groepen zitten eraan? En kan het molecuul om de dubbele binding draaien?',
+      prompt: `<div class="ask">Heeft deze stof cis-trans-isomerie?</div><div class="mid">${esc(r.naam)}</div>`,
+      stappen: [keuze('Cis-trans-isomerie?', 'Kijk naar beide C-atomen van de dubbele binding. Heeft elk van die C-atomen twee verschillende groepen?', 'altijd', ['ja', 'nee'], a.ct.length ? 0 : 1,
+        [a.ct.length ? '' : 'Eén C-atoom van de dubbele binding heeft twee dezelfde groepen (bijvoorbeeld twee H-atomen).', a.ct.length ? 'Beide C-atomen van de dubbele binding hebben twee verschillende groepen.' : ''])]};
+  }
+  if (wat === 'ch') {
+    const x = stereoStof(a => (a.ch.length > 0) === ja && !a.ct.length); if (!x) return null;
+    const {spec, r, a} = x;
+    return {sleutel: 'ch' + r.naam, label: 'asymmetrisch C', resTekst: `${r.naam}: ${a.ch.length} asymmetrisch`, beeld: na => na ? tekenMetStereo(spec, r, a) : tekenStof(spec, r, false), extra: stereoTekst(a), cap: 'Kijk naar elk C-atoom: welke groepen zitten eraan? En kan het molecuul om de dubbele binding draaien?',
+      prompt: `<div class="ask">Hoeveel asymmetrische C-atomen heeft een molecuul van deze stof?</div><div class="mid">${esc(r.naam)}</div>`,
+      stappen: [{titel: 'Aantal asymmetrische C-atomen', hint: 'Zoek C-atomen met vier verschillende groepen. Een C-atoom met twee H-atomen of een dubbele binding valt meteen af.', toon: 'altijd', soort: 'getal', juist: a.ch.length, label: 'Aantal', goedTekst0: a.ch.length ? `${a.chNummers.join(' en ')}.` : 'Geen enkel C-atoom heeft vier verschillende groepen.'}]};
+  }
+  if (wat === 'max') {
+    const x = stereoStof(a => a.ct.length + a.ch.length >= 1 && a.ct.length + a.ch.length <= 3); if (!x) return null;
+    const {spec, r, a} = x;
+    return {sleutel: 'mx' + r.naam, label: 'stereo-isomeren', resTekst: `${r.naam}: maximaal ${a.max}`, beeld: na => na ? tekenMetStereo(spec, r, a) : tekenStof(spec, r, false), extra: stereoTekst(a), cap: 'Kijk naar elk C-atoom: welke groepen zitten eraan? En kan het molecuul om de dubbele binding draaien?',
+      prompt: `<div class="ask">Hoeveel stereo-isomeren zijn er maximaal van deze stof?</div><div class="mid">${esc(r.naam)}</div>`,
+      stappen: [
+        {titel: 'Aantal asymmetrische C-atomen', hint: 'Vier verschillende groepen aan één C-atoom.', toon: 'full', soort: 'getal', juist: a.ch.length, label: 'Aantal'},
+        keuze('Is er een dubbele binding met cis-trans-isomerie?', 'Twee verschillende groepen aan beide C-atomen van de C=C.', 'medium', ['ja', 'nee'], a.ct.length ? 0 : 1, ['Kijk naar beide C-atomen van de dubbele binding.', 'Kijk naar beide C-atomen van de dubbele binding.']),
+        {titel: 'Maximaal aantal stereo-isomeren', hint: 'Elk asymmetrisch C-atoom en elke cis-trans-binding verdubbelt het aantal: 2ⁿ.', toon: 'altijd', soort: 'getal', juist: a.max, label: 'Aantal', fout: v => v === a.ct.length + a.ch.length ? 'Dat is n. Het aantal is 2ⁿ.' : v === 2 * (a.ct.length + a.ch.length) && a.max !== v ? 'Niet 2 × n, maar 2ⁿ.' : ''}]};
+  }
+  // st:naam – cis of trans in de naam
+  const x = stereoStof(a => a.ct.length === 1 && ['cis', 'trans'].includes(a.ct[0].wat) && !a.ch.length); if (!x) return null;
+  const {spec, r, a} = x;
+  return {sleutel: 'nm' + a.naam, label: 'cis of trans', resTekst: a.naam, beeld: () => toonSvg(S.alkeenSvg(spec, a.ct[0], {label: 'ruimtelijke bouw rond de dubbele binding'})), extra: stereoTekst(a), naNaam: a.naam,
+    cap: 'De ruimtelijke bouw rond de dubbele binding.',
+    prompt: `<div class="ask">Geef de volledige naam van deze stof, met cis- of trans-.</div><div class="mid">${r.formule}</div>`,
+    stappen: [
+      keuze('Cis of trans?', 'Volg de hoofdketen: liggen de twee ketendelen aan dezelfde kant van de C=C (cis) of aan weerszijden (trans)? Zonder keten: kijk naar de groepen die geen H zijn.', 'medium', ['cis', 'trans'], a.ct[0].wat === 'cis' ? 0 : 1, ['Kijk nog eens naar de ligging.', 'Kijk nog eens naar de ligging.']),
+      {titel: 'Naam', hint: 'Eerst de naam zonder cis/trans, dan cis- of trans- ervoor.', toon: 'altijd', soort: 'naam', r, antwoordNaam: a.naam, check: t => S.controleerStereoNaam(t, a)}]};
 }
 function supportDots() { const i = SUPPORT.indexOf(R.support); return `<span class="sup" title="Hoeveel hulp je krijgt">${[0, 1, 2].map(k => `<i class="${k <= 2 - i ? 'on' : ''}"></i>`).join('')} ${SUP_LABEL[R.support]}</span>`; }
 function hint(tekst) {
@@ -313,13 +409,13 @@ function renderVraag() {
     const af = i < Q.stap;
     html += `<section class="card step ${af ? 'done' : ''}"><h3><span class="num">${i + 1}</span>${s.titel}</h3>${af ? '' : hint(s.hint)}`;
     if (s.soort === 'keuze') html += `<div class="choices${s.grid ? ' svgkeuze' : ''}">${s.opties.map((o, k) => `<button type="button" class="choice ${af && k === s.goed ? 'ok' : ''} ${(s.fouteKeuzes || []).includes(k) ? 'no' : ''}" data-s="${i}" data-k="${k}" ${af || (s.fouteKeuzes || []).includes(k) ? 'disabled' : ''}${s.grid ? ` aria-label="Structuur ${k + 1}"` : ''}>${o}</button>`).join('')}</div>`;
-    else if (s.soort === 'getal') html += `<form class="inrow" data-f="${i}"><label class="small" for="in${i}" style="width:100%">Aantal C-atomen</label><input id="in${i}" inputmode="numeric" autocomplete="off" ${af ? `disabled value="${s.juist}"` : ''}><button class="btn" ${af ? 'disabled' : ''}>Controleer</button></form>`;
-    else html += `<form class="inrow" data-f="${i}"><label class="small" for="in${i}" style="width:100%">Naam van de stof</label><input id="in${i}" class="naamin" autocomplete="off" autocapitalize="off" spellcheck="false" ${af ? `disabled value="${esc(s.ingevuld || s.r.naam)}"` : ''}><button class="btn" ${af ? 'disabled' : ''}>Controleer</button></form>`;
-    html += `<div class="fb ${af ? (s.toonFout ? 'bad' : 'good') : ''}" id="fb${i}" aria-live="polite">${af ? (s.toonFout ? `<b>Het goede antwoord:</b> ${esc(s.r.naam)}.` : `<b>Goed.</b> ${s.goedTekst || ''}`) : ''}</div>`;
+    else if (s.soort === 'getal') html += `<form class="inrow" data-f="${i}"><label class="small" for="in${i}" style="width:100%">${s.label || 'Aantal C-atomen'}</label><input id="in${i}" inputmode="numeric" autocomplete="off" ${af ? `disabled value="${s.juist}"` : ''}><button class="btn" ${af ? 'disabled' : ''}>Controleer</button></form>`;
+    else html += `<form class="inrow" data-f="${i}"><label class="small" for="in${i}" style="width:100%">Naam van de stof</label><input id="in${i}" class="naamin" autocomplete="off" autocapitalize="off" spellcheck="false" ${af ? `disabled value="${esc(s.ingevuld || s.antwoordNaam || s.r.naam)}"` : ''}><button class="btn" ${af ? 'disabled' : ''}>Controleer</button></form>`;
+    html += `<div class="fb ${af ? (s.toonFout ? 'bad' : 'good') : ''}" id="fb${i}" aria-live="polite">${af ? (s.toonFout ? `<b>Het goede antwoord:</b> ${esc(s.antwoordNaam || s.r.naam)}.` : `<b>Goed.</b> ${s.goedTekst || ''}`) : ''}</div>`;
     if (i === Q.stappen.length - 1) html += `<div id="nextwrap"></div>`;
     html += `</section>`;
   });
-  if (klaar && Q.na) html += `<section class="card"><h3>Uitwerking</h3><ol class="uitwerking">${Q.na.stappen.map(t => `<li>${t}</li>`).join('')}</ol></section>`;
+  if (klaar && (Q.na || Q.extra)) html += `<section class="card"><h3>Uitwerking</h3><ol class="uitwerking">${[...(Q.na ? Q.na.stappen : []), ...(Q.extra || [])].map(t => `<li>${t}</li>`).join('')}</ol></section>`;
   $('#left').innerHTML = html;
   $('#stop').onclick = () => { R = null; Q = null; zetTab('oefen'); };
   $('#left').querySelectorAll('[data-hint]').forEach(b => b.onclick = () => { b.nextElementSibling.hidden = false; b.remove(); R.hints++; });
@@ -337,11 +433,11 @@ function controleer(i) {
   if (s.soort === 'getal') {
     const v = parseInt(tekst, 10);
     if (!Number.isFinite(v)) { fb.className = 'fb hint'; fb.innerHTML = '<b>Geen getal.</b> Typ het aantal C-atomen.'; return; }
-    if (v !== s.juist) { Q.fout = true; fb.className = 'fb bad'; fb.innerHTML = `<b>Niet goed.</b> ${v < s.juist ? 'Er is een langere keten. Probeer ook de routes door de zijtakken.' : 'Zo lang is de keten niet. Tel de C-atomen op één doorlopende route.'}${Q.na?.hoofd && v < s.juist ? '' : ''}`; return; }
+    if (v !== s.juist) { Q.fout = true; fb.className = 'fb bad'; fb.innerHTML = `<b>Niet goed.</b> ${s.fout?.(v) || (s.label ? 'Tel nog eens.' : v < s.juist ? 'Er is een langere keten. Probeer ook de routes door de zijtakken.' : 'Zo lang is de keten niet. Tel de C-atomen op één doorlopende route.')}`; return; }
     s.goedTekst = s.goedTekst0 || ''; stapGoed(i); return;
   }
-  const c = M.controleerNaam(tekst, s.r);
-  if (c.goed) { s.ingevuld = tekst; s.goedTekst = normaalGelijk(tekst, s.r.naam) ? '' : `De naam ${esc(s.r.naam)} is ook goed.`; stapGoed(i); return; }
+  const c = s.check ? s.check(tekst) : M.controleerNaam(tekst, s.r);
+  if (c.goed) { s.ingevuld = tekst; const nm = s.antwoordNaam || s.r.naam; s.goedTekst = normaalGelijk(tekst, nm) ? '' : `De naam ${esc(nm)} is ook goed.`; stapGoed(i); return; }
   if (!tekst) { fb.className = 'fb hint'; fb.innerHTML = '<b>Leeg.</b> Typ een naam.'; return; }
   Q.fout = true; s.pogingen = (s.pogingen || 0) + 1;
   if (s.pogingen >= 3) { s.toonFout = true; s.ingevuld = tekst; stapGoed(i); return; }
@@ -350,7 +446,7 @@ function controleer(i) {
 const normaalGelijk = (a, b) => M.normaal(a) === M.normaal(b);
 function stapGoed(i) {
   Q.stap = i + 1; Q.focus = true;
-  if (Q.stap >= Q.stappen.length) { const schoon = !Q.fout; R.res.push({ok: schoon, t: Q.resTekst}); schoon ? R.goed++ : R.fout++; Q.melding = adapt(schoon); Q.beeld?.(true); if (Q.na) caption(esc(Q.na.naam), `${Q.na.formule}. De gekleurde band is de hoofdketen, met de nummers.`); }
+  if (Q.stap >= Q.stappen.length) { const schoon = !Q.fout; R.res.push({ok: schoon, t: Q.resTekst}); schoon ? R.goed++ : R.fout++; Q.melding = adapt(schoon); Q.beeld?.(true); if (Q.na) caption(esc(Q.naNaam || Q.na.naam), `${Q.na.formule}. De gekleurde band is de hoofdketen, met de nummers.`); }
   renderVraag();
 }
 function eindVraag() {

@@ -97,6 +97,7 @@ export function svg(spec, o = {}) {
   const tekst = (p, cls) => `<text class="${cls}" x="${p.x}" y="${p.y}" text-anchor="middle" dominant-baseline="central">${esc(p.t).replace(/[₀-₉]/g, c => `<tspan class="ng-sub" dy="0">${SUBS.indexOf(c)}</tspan>`)}</text>`;
   atomen.forEach(p => { if (p && p.t === 'C') s += tekst(p, 'ng-c'); });
   for (const p of labels) s += tekst(p, p.t === 'H' ? 'ng-h' : p.hetero ? 'ng-x' : 'ng-c');
+  if (o.sterren) o.sterren.forEach(id => { const p = atomen[id]; if (p) s += `<text class="ng-ster" x="${p.x + (p.t === 'C' ? 10 : 22)}" y="${p.y - (p.t === 'C' ? 10 : 8)}" text-anchor="middle">*</text>`; });
   if (o.keten) o.keten.forEach((id, i) => { const p = atomen[id]; if (p) s += `<text class="ng-nr" x="${p.x + (p.t === 'C' ? 13 : 24)}" y="${p.y + (p.t === 'C' ? 17 : 4)}">${i + 1}</text>`; });
   return s + '</svg>';
 }

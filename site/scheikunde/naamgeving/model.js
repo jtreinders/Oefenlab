@@ -54,7 +54,7 @@ export function graaf(spec) {
 }
 const orde = (G, a, b) => (G.at[a].nb.find(x => x.b === b) || {}).o || 0;
 const cBuren = (G, a) => G.at[a].nb.length;
-const bezet = (G, a) => G.at[a].nb.reduce((t, x) => t + x.o, 0) + G.at[a].grp.reduce((t, g) => t + VALENTIE(g), 0);
+export const bezet = (G, a) => G.at[a].nb.reduce((t, x) => t + x.o, 0) + G.at[a].grp.reduce((t, g) => t + VALENTIE(g), 0);
 
 /* controle: kan dit molecuul bestaan, en valt het binnen de examenstof? */
 export function controleer(spec) {
@@ -169,8 +169,9 @@ function beschrijf(G, keten, hoofd, eenheden) {
 }
 
 /* de naam opbouwen uit een beschrijving; met of zonder plaatsnummers */
-function bouwNaam(n, d, hoofd, metNummers, esterAlkyl) {
-  const loc = l => metNummers ? `-${l.join(',')}-` : '';
+function bouwNaam(n, d, hoofd, metNummers, esterAlkyl, kort = true) {
+  // kort: nummers weglaten die altijd 1 zijn (ethenol-achtige korte ketens: 1,2-dichlooretheen, 2-chloorethanol)
+  const enkelMB = d.een.length + d.yn.length === 1, loc = l => metNummers && !(kort && n <= 3 && enkelMB && !hoofd) ? `-${l.join(',')}-` : '';
   // voorvoegsels
   const groepen = {};
   for (const x of d.items) (groepen[x.naam] ||= []).push(x.loc);
@@ -188,7 +189,7 @@ function bouwNaam(n, d, hoofd, metNummers, esterAlkyl) {
   let rest = stam;
   if (hoofd) {
     const h = hoofdInfo(hoofd), aantal = d.suf.length, m = MULT[aantal];
-    const zonderLoc = hoofd === 'zuur' || hoofd === 'ester' || hoofd === 'al' || !metNummers;
+    const zonderLoc = hoofd === 'zuur' || hoofd === 'ester' || hoofd === 'al' || !metNummers || (kort && n <= 2 && aantal === 1);
     const klinker = /^[aeiou]/.test(h.uitgang) && !m && hoofd !== 'amine';
     if (zonderLoc && klinker) rest = stam.replace(/aan$/, 'an').replace(/een$/, 'en') + h.uitgang;
     else if (zonderLoc) rest = stam + m + h.uitgang;
@@ -272,7 +273,7 @@ export function benoem(spec) {
   const meer = r.d.items.some((x, i, a) => a.findIndex(y => y.naam === x.naam) !== i) || r.d.suf.length > 1 || r.d.een.length > 1 || r.d.yn.length > 1;
   r.kaalMag = r.kaal !== r.volledig && kaalUniek(r);
   r.naam = r.kaalMag && (r.n === 1 || (r.n <= 4 && !meer && r.hoofd !== 'ester')) ? r.kaal : r.volledig;
-  const varianten = new Set([r.volledig, r.naam]);
+  const varianten = new Set([r.volledig, r.naam, bouwNaam(r.n, r.d, r.hoofd, true, r.esterAlkyl, false)]);
   if (r.kaalMag) varianten.add(r.kaal);
   for (const v of [...varianten]) {
     if (r.hoofd === 'amine') varianten.add(v.replace(/aanamine$/, 'anamine').replace(/aan-(\d[\d,]*)-amine$/, 'an-$1-amine'));

@@ -80,6 +80,27 @@ test('nakijken: varianten goed, typische fouten met de juiste uitleg', () => {
   mis('2,3-methylbutaan', s(4, [{p: 2, g: 'me'}, {p: 3, g: 'me'}]), /./);
 });
 
+test('stereo-isomerie: cis-trans, asymmetrische C-atomen en aantallen', async () => {
+  const S = await import('../../site/scheikunde/naamgeving/stereo.js');
+  const a = spec => S.analyse(spec);
+  assert.equal(a({...s(4, [], {2: 2}), stereo: {2: 'cis'}}).naam, 'cis-but-2-een');
+  assert.equal(a({...s(4, [], {2: 2}), stereo: {2: 'trans'}}).naam, 'trans-but-2-een');
+  assert.equal(a({...s(2, [{p: 1, g: 'Cl'}, {p: 2, g: 'Cl'}], {1: 2}), stereo: {1: 'cis'}}).naam, 'cis-1,2-dichlooretheen');
+  assert.equal(a({...s(5, [{p: 3, g: 'me'}], {2: 2}), stereo: {2: 'cis'}}).naam, 'cis-3-methylpent-2-een');
+  assert.equal(a(s(4, [], {1: 2})).ct.length, 0);
+  assert.equal(a(s(4, [{p: 2, g: 'me'}], {2: 2})).ct.length, 0);
+  assert.deepEqual(a(s(4, [{p: 2, g: 'OH'}])).chNummers, ['C2']);
+  assert.equal(a(s(3, [{p: 2, g: 'OH'}])).ch.length, 0);
+  assert.equal(a(s(3, [{p: 1, g: 'O'}, {p: 1, g: 'OH'}, {p: 2, g: 'NH2'}])).ch.length, 1);
+  assert.equal(a(s(6, [{p: 3, g: 'me'}])).ch.length, 1);
+  assert.equal(a(s(5, [{p: 3, g: 'OH'}])).ch.length, 0);
+  assert.equal(a(s(4, [{p: 2, g: 'OH'}, {p: 3, g: 'Cl'}])).max, 4);
+  const b = a({...s(4, [], {2: 2}), stereo: {2: 'cis'}});
+  assert.ok(S.controleerStereoNaam('cis-but-2-een', b).goed);
+  assert.match(S.controleerStereoNaam('but-2-een', b).melding, /cis- of trans-/);
+  assert.match(S.controleerStereoNaam('trans-but-2-een', b).melding, /dezelfde kant/);
+});
+
 test('generatoren: geldige, eenduidige stoffen waarvan de eigen naam goed wordt gekeurd', () => {
   M.zetRandom(zaad(11));
   for (const g of M.GEN_VWO) for (let i = 0; i < 40; i++) {
