@@ -23,7 +23,7 @@ export function indexeer(data) {
         typeof tekst.titel !== 'string' || !tekst.titel.trim() ||
         typeof tekst.tekst !== 'string' || !tekst.tekst.trim()) throw new TypeError('Ongeldig tekstrecord');
     ids.add(tekst.id);
-    return { tekst, index: sleutel([tekst.id, tekst.titel, tekst.tekst, tekst.bron, tekst.auteur, tekst.onderwerp, tekst.tekstsoort].join(' ')) };
+    return { tekst, index: sleutel([tekst.id, tekst.titel, tekst.tekst, tekst.bron, tekst.auteur, tekst.onderwerp, tekst.tekstsoort, tekst.oorspronkelijke_titel].join(' ')) };
   }).sort((a, b) => Number(versie(b.tekst) === 'bewerkt') - Number(versie(a.tekst) === 'bewerkt') ||
     a.tekst.titel.localeCompare(b.tekst.titel, 'nl'));
 }
