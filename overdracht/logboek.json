@@ -3780,5 +3780,25 @@
       "toetslab/banken/broeikaseffect.vragen.js",
       "leren/labs.js"
     ]
+  },
+  {
+    "id": "organische-naamgeving",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Organische naamgeving voor havo en vwo",
+    "omschrijving": "Bouw zelf een molecuul en zie de systematische naam ontstaan. Oefen met alkanen, alkenen, alkanolen, zuren, esters en isomeren; typ de naam en krijg uitleg als het nog niet klopt.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/naamgeving/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1137
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/naamgeving/index.html",
+      "scheikunde/naamgeving/model.js"
+    ]
   }
 ]

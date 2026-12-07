@@ -1,0 +1,82 @@
+/* Vragenbank: Organische naamgeving (scheikunde, havo/vwo bovenbouw)
+   Eigen vragen bij het lab Organische naamgeving: stofklassen, systematische namen van
+   alkanen, alkenen, halogeenalkanen, alkanolen, amines, alkaanzuren, esters, aldehyden en
+   ketonen, twee soorten karakteristieke groepen, cycloalkanen en isomeren.
+   Velden: zie banken/LEESMIJ.txt. Geen tekst uit een methode. */
+(function(){
+const L=['../scheikunde/naamgeving/','Oefen dit bij Organische naamgeving'];
+
+TOETSLAB.add({
+ foutsoorten:{
+  langste:{t:'Je kiest niet de langste keten als hoofdketen',tip:'Tel alle routes, ook door de zijtakken heen.'},
+  nummer:{t:'Je nummert vanaf de verkeerde kant',tip:'Laagste nummer voor de hoofdgroep, dan de dubbele binding, dan de zijgroepen.'},
+  alfabet:{t:'Je zet de voorvoegsels niet op alfabetische volgorde',tip:'Alfabetisch, en di- of tri- tellen niet mee.'},
+  uitgang:{t:'Je kiest de verkeerde uitgang',tip:'Zoek de belangrijkste karakteristieke groep: zuur, ester, aldehyde, keton, alkanol, amine.'},
+ },
+ id:'naamgeving', vak:'scheikunde', titel:'Organische naamgeving', jaren:[4,5], niveaus:['havo'], niveauNamen:{'havo':'havo/vwo'},
+ omschrijving:'Systematische namen van koolstofverbindingen: alkanen, alkenen, halogeenalkanen, alkanolen, amines, alkaanzuren, esters, aldehyden, ketonen en isomeren.',
+ leerdoelen:[
+  {id:'klassen',t:'Je kunt karakteristieke groepen en stofklassen herkennen in een structuurformule.',lab:L},
+  {id:'alkanen',t:'Je kunt vertakte alkanen benoemen: hoofdketen, zijgroepen, nummering en alfabetische volgorde.',lab:L},
+  {id:'alkenen',t:'Je kunt alkenen en alkynen benoemen met de plaats van de meervoudige binding.',lab:L},
+  {id:'halogeen',t:'Je kunt halogeenalkanen benoemen.',lab:L},
+  {id:'olamine',t:'Je kunt alkanolen en amines benoemen.',lab:L},
+  {id:'zuurester',t:'Je kunt alkaanzuren en esters benoemen.',lab:L},
+  {id:'alon',t:'Je kunt aldehyden en ketonen benoemen (vwo).',lab:L},
+  {id:'twee',t:'Je kunt stoffen met twee soorten karakteristieke groepen benoemen (vwo).',lab:L},
+  {id:'isomeren',t:'Je kunt isomeren herkennen en molecuulformules afleiden uit een naam.',lab:L},
+ ],
+ vragen:[
+ /* ---------- stofklassen ---------- */
+ {id:'ng01',rtti:'R',ld:'klassen',type:'koppel',q:'Koppel elke groep aan de uitgang van de naam.',paren:[['–OH','-ol'],['–NH₂','-amine'],['–COOH','-zuur'],['C=C','-een']],uitleg:'Een ester eindigt op -oaat, een aldehyde op -al en een keton op -on.'},
+ {id:'ng02',rtti:'R',ld:'klassen',type:'mc',q:'Tot welke stofklasse hoort CH₃–COO–CH₃?',opts:['ester','alkaanzuur','alkanol','keton'],a:0,uitleg:'Een C-atoom met =O én –O–C is een ester: methylethanoaat.'},
+ {id:'ng03',rtti:'T1',ld:'klassen',type:'mc',q:'Welke stof is een alkanol?',opts:['CH₃–CH(OH)–CH₃','CH₃–CO–CH₃','CH₃–COOH','CH₃–NH₂'],a:0,uitleg:'Een OH-groep aan een C-atoom zonder =O. CH₃COOH is een zuur: daar zit de OH aan een C=O.'},
+ {id:'ng04',rtti:'T1',ld:'klassen',type:'mc',q:'Wat is de algemene formule van een alkeen met één dubbele binding?',opts:['CₙH₂ₙ','CₙH₂ₙ₊₂','CₙH₂ₙ₋₂','CₙHₙ'],a:0,uitleg:'Elke dubbele binding kost twee H-atomen ten opzichte van het alkaan (CₙH₂ₙ₊₂).'},
+
+ /* ---------- alkanen ---------- */
+ {id:'ng05',rtti:'T1',ld:'alkanen',type:'mc',q:'Wat is de naam van CH₃–CH(CH₃)–CH₂–CH₂–CH₃?',opts:['2-methylpentaan','4-methylpentaan','2-methylbutaan','hexaan'],a:0,ftag:{1:'nummer'},uitleg:'Hoofdketen van 5 C (pent). Nummer zo dat de methylgroep een zo laag mogelijk nummer krijgt: 2.'},
+ {id:'ng06',rtti:'T2',ld:'alkanen',type:'mc',q:'Een leerling noemt een stof 2-ethylbutaan. Wat is de juiste naam?',opts:['3-methylpentaan','2-ethylbutaan','2-methylpentaan','3-ethylbutaan'],a:0,ftag:{1:'langste',3:'langste'},uitleg:'Via de ethylgroep is de keten vijf C-atomen lang. Op C3 zit dan een methylgroep.'},
+ {id:'ng07',rtti:'T1',ld:'alkanen',type:'mc',q:'Welke naam is goed geschreven?',opts:['3-ethyl-2-methylhexaan','2-methyl-3-ethylhexaan','3-ethyl-2-methyl-hexaan','2-methyl,3-ethylhexaan'],a:0,ftag:{1:'alfabet'},uitleg:'Voorvoegsels op alfabet (ethyl voor methyl). Getallen scheid je met komma\'s, getallen en letters met een streepje.'},
+ {id:'ng08',rtti:'T1',ld:'alkanen',type:'getal',q:'Hoeveel H-atomen heeft een molecuul 2,2-dimethylpropaan?',a:12,tol:0,uitleg:'Er zijn 5 C-atomen; een alkaan is CₙH₂ₙ₊₂: C₅H₁₂.'},
+
+ /* ---------- alkenen ---------- */
+ {id:'ng09',rtti:'T1',ld:'alkenen',type:'mc',q:'Wat is de naam van CH₃–CH=CH–CH₃?',opts:['but-2-een','but-1-een','buteen','butaan'],a:0,uitleg:'De dubbele binding begint bij C2. Zonder nummer is de naam niet eenduidig.'},
+ {id:'ng10',rtti:'T1',ld:'alkenen',type:'mc',q:'Wat is de naam van CH₂=CH–CH₂–CH₂–CH₃?',opts:['pent-1-een','pent-4-een','pent-2-een','penteen-1'],a:0,ftag:{1:'nummer'},uitleg:'Nummer zo dat de dubbele binding een zo laag mogelijk nummer krijgt.'},
+ {id:'ng11',rtti:'T2',ld:'alkenen',type:'mc',q:'Wat is de naam van CH₂=C(CH₃)–CH₃?',opts:['methylpropeen','2-methylprop-2-een','but-1-een','methylpropaan'],a:0,uitleg:'Hoofdketen van 3 C met de dubbele binding op C1 en een methylgroep op C2: 2-methylprop-1-een. De nummers mogen weg: methylpropeen.'},
+ {id:'ng12',rtti:'R',ld:'alkenen',type:'mc',q:'Wat is de molecuulformule van ethyn (vwo)?',opts:['C₂H₂','C₂H₄','C₂H₆','CH₂'],a:0,uitleg:'Een alkyn is CₙH₂ₙ₋₂: H–C≡C–H.'},
+
+ /* ---------- halogeen ---------- */
+ {id:'ng13',rtti:'T1',ld:'halogeen',type:'mc',q:'Wat is de naam van CH₃–CHBr–CHCl–CH₃?',opts:['2-broom-3-chloorbutaan','3-broom-2-chloorbutaan','2-chloor-3-broombutaan','broomchloorbutaan'],a:0,ftag:{1:'nummer',2:'alfabet'},uitleg:'Van beide kanten krijg je 2 en 3. Dan krijgt broom, dat alfabetisch eerst komt, het laagste nummer.'},
+ {id:'ng14',rtti:'R',ld:'halogeen',type:'mc',q:'Wat is de naam van CH₂Cl₂?',opts:['dichloormethaan','chloormethaan','dichloorethaan','methaandichloor'],a:0,uitleg:'Twee chlooratomen: dichloor. Bij methaan zijn geen nummers nodig.'},
+ {id:'ng15',rtti:'T1',ld:'halogeen',type:'mc',q:'Wat is de naam van CH₂Br–CH₂–CH₂–CH₂Cl?',opts:['1-broom-4-chloorbutaan','4-broom-1-chloorbutaan','1-chloor-4-broombutaan','broomchloorbutaan'],a:0,ftag:{1:'nummer',2:'alfabet'},uitleg:'Nummers 1 en 4 van beide kanten; broom komt alfabetisch eerst en krijgt 1.'},
+
+ /* ---------- alkanolen en amines ---------- */
+ {id:'ng16',rtti:'T1',ld:'olamine',type:'mc',q:'Wat is de naam van CH₃–CH(OH)–CH₃?',opts:['propaan-2-ol','propaan-1-ol','propanol','2-propanol'],a:0,uitleg:'De OH-groep zit op C2. Het plaatsnummer staat vlak voor de uitgang -ol.'},
+ {id:'ng17',rtti:'T1',ld:'olamine',type:'mc',q:'Wat is de naam van HO–CH₂–CH₂–OH?',opts:['ethaan-1,2-diol','ethanol','diethanol','ethaan-1,2-ol'],a:0,uitleg:'Twee OH-groepen: -diol, met beide plaatsnummers.'},
+ {id:'ng18',rtti:'T1',ld:'olamine',type:'mc',q:'Wat is de naam van CH₃–CH(NH₂)–CH₂–CH₃?',opts:['butaan-2-amine','butaan-3-amine','2-aminobutaan','butanamine'],a:0,ftag:{1:'nummer'},uitleg:'De NH₂-groep krijgt een zo laag mogelijk nummer: 2.'},
+ {id:'ng19',rtti:'T2',ld:'olamine',type:'mc',q:'Wat is de naam van CH₃–C(CH₃)(OH)–CH₂–CH₃?',opts:['2-methylbutaan-2-ol','3-methylbutaan-3-ol','2-methylbutaan-3-ol','pentaan-2-ol'],a:0,ftag:{1:'nummer'},uitleg:'Hoofdketen van 4 C met de OH op een zo laag mogelijk nummer: C2. Daar zit ook de methylgroep.'},
+
+ /* ---------- zuren en esters ---------- */
+ {id:'ng20',rtti:'R',ld:'zuurester',type:'mc',q:'Wat is de systematische naam van azijnzuur, CH₃–COOH?',opts:['ethaanzuur','methaanzuur','ethanol','ethanoaat'],a:0,uitleg:'Twee C-atomen, en het C-atoom van de COOH-groep telt mee.'},
+ {id:'ng21',rtti:'T1',ld:'zuurester',type:'mc',q:'Wat is de naam van CH₃–CH(CH₃)–CH₂–COOH?',opts:['3-methylbutaanzuur','2-methylbutaanzuur','3-methylpropaanzuur','pentaanzuur'],a:0,ftag:{1:'nummer'},uitleg:'Het C-atoom van COOH is C1. De methylgroep zit op C3.'},
+ {id:'ng22',rtti:'T1',ld:'zuurester',type:'mc',q:'Welke ester ontstaat uit methanol en butaanzuur?',opts:['methylbutanoaat','butylmethanoaat','methylbutaanzuur','butylmethylether'],a:0,uitleg:'Eerst de alkylgroep van het alkanol (methyl), dan het zuurdeel met -oaat (butanoaat).'},
+ {id:'ng23',rtti:'T2',ld:'zuurester',type:'mc',q:'Wat is de naam van CH₃–CH₂–COO–CH₂–CH₃?',opts:['ethylpropanoaat','propylethanoaat','ethylbutanoaat','pentanoaat'],a:0,uitleg:'Het zuurdeel met de C=O heeft 3 C-atomen (propanoaat); aan de O zit ethyl.'},
+
+ /* ---------- aldehyden en ketonen (vwo) ---------- */
+ {id:'ng24',rtti:'R',ld:'alon',type:'mc',q:'Wat is het verschil tussen propanal en propanon?',opts:['Bij propanal zit de C=O aan het eind, bij propanon in het midden','Propanal heeft een OH-groep, propanon niet','Propanon heeft een C-atoom meer','Er is geen verschil'],a:0,uitleg:'Aldehyde: C=O aan het eind (-al). Keton: C=O in de keten (-on).'},
+ {id:'ng25',rtti:'T1',ld:'alon',type:'mc',q:'Wat is de naam van CH₃–CO–CH₂–CH₂–CH₃?',opts:['pentaan-2-on','pentaan-4-on','pentanal','pentaan-2-ol'],a:0,ftag:{1:'nummer',2:'uitgang',3:'uitgang'},uitleg:'Een keton op C2; nummer zo dat de C=O een zo laag mogelijk nummer krijgt.'},
+ {id:'ng26',rtti:'T1',ld:'alon',type:'mc',q:'Wat is de naam van CH₃–CH(CH₃)–CHO?',opts:['methylpropanal','2-methylpropanon','butanal','methylpropanon'],a:0,ftag:{1:'uitgang',3:'uitgang'},uitleg:'CHO aan het eind: aldehyde. C1 is het C-atoom van CHO; de methylgroep zit op C2 (nummer mag weg).'},
+
+ /* ---------- twee soorten groepen (vwo) ---------- */
+ {id:'ng27',rtti:'T1',ld:'twee',type:'mc',q:'Melkzuur is CH₃–CH(OH)–COOH. Wat is de systematische naam?',opts:['2-hydroxypropaanzuur','2-carboxypropaan-2-ol','propaan-2-olzuur','3-hydroxypropaanzuur'],a:0,ftag:{1:'uitgang',2:'uitgang',3:'nummer'},uitleg:'De zuurgroep is belangrijker en geeft de uitgang. De OH wordt het voorvoegsel hydroxy, op C2.'},
+ {id:'ng28',rtti:'T1',ld:'twee',type:'mc',q:'Glycine is H₂N–CH₂–COOH. Wat is de systematische naam?',opts:['aminoethaanzuur','2-aminoethanol','ethaanaminezuur','aminomethaanzuur'],a:0,uitleg:'Zuurgroep = uitgang; NH₂ = amino. De keten heeft 2 C-atomen.'},
+ {id:'ng29',rtti:'T2',ld:'twee',type:'mc',q:'Welke groep geeft de uitgang in een molecuul met een OH-groep en een C=O in de keten?',opts:['de C=O: uitgang -on, OH wordt hydroxy','de OH: uitgang -ol, C=O wordt oxo','beide: -olon','geen van beide'],a:0,uitleg:'Volgorde: zuur, ester, aldehyde, keton, alkanol, amine. Een keton gaat voor een alkanol.'},
+
+ /* ---------- isomeren ---------- */
+ {id:'ng30',rtti:'T1',ld:'isomeren',type:'mc',q:'Welke stof is een isomeer van butaan?',opts:['methylpropaan','propaan','but-1-een','cyclobutaan'],a:0,uitleg:'Beide C₄H₁₀. But-1-een en cyclobutaan zijn C₄H₈.'},
+ {id:'ng31',rtti:'T2',ld:'isomeren',type:'mc',q:'Welke stof is een isomeer van propaanzuur (C₃H₆O₂)?',opts:['methylethanoaat','propaan-1-ol','propanal','ethylethanoaat'],a:0,uitleg:'Methylethanoaat is ook C₃H₆O₂. Ethylethanoaat is C₄H₈O₂.'},
+ {id:'ng32',rtti:'T1',ld:'isomeren',type:'getal',q:'Hoeveel structuurisomeren heeft C₅H₁₂?',a:3,tol:0,uitleg:'Pentaan, 2-methylbutaan en 2,2-dimethylpropaan.'},
+ {id:'ng33',rtti:'R',ld:'isomeren',type:'mc',q:'Wat zijn isomeren?',opts:['Stoffen met dezelfde molecuulformule en een andere structuurformule','Stoffen met dezelfde structuurformule','Atomen met een ander aantal neutronen','Stoffen met dezelfde naam'],a:0,uitleg:'Isomeren hebben een andere structuur, dus een andere naam en andere eigenschappen.'},
+ ]
+});
+})();

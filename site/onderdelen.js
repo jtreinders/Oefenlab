@@ -1170,6 +1170,15 @@ window.ONDERDELEN = [
     bestand: "scheikunde/koolstof/"
   },
   {
+    vak: "scheikunde", onderwerp: "koolstof",
+    titel: "Organische naamgeving",
+    schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Bouw zelf een molecuul en zie de systematische naam ontstaan: hoofdketen, nummering en voorvoegsels. Oefen met alkanen, alkenen, alkanolen, zuren, esters en isomeren.",
+    plaatje: "img/naamgeving.jpg",
+    bestand: "scheikunde/naamgeving/"
+  },
+  {
     vak: "techniek", onderwerp: "motoren",
     titel: "Verbrandingsmotoren",
     schooltype: "geen", bouw: "geen", kwaliteitsstatus: "ontwikkeling",
