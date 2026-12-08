@@ -4468,5 +4468,26 @@
       "natuurkunde/schakelingenlab/practicum.html",
       "natuurkunde/schakelingenlab/practicum-levels.js"
     ]
+  },
+  {
+    "id": "rekenen-priemgetallen",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Priemgetallen en ontbinden (klassiek rekenen)",
+    "omschrijving": "Deelbaarheidskenmerken, de zeef van Eratosthenes, ontbinden met een factorboom of ladder, ggd en kgv via priemfactoren en het algoritme van Euclides. Met de rijtjesmethode van nu ernaast.",
+    "vak": "rekenen",
+    "lab": "rekenen/priemgetallen.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1190
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "rekenen/priemgetallen.html",
+      "rekenen/priemgetallen-kern.js",
+      "rekenen/priemgetallen-beeld.js"
+    ]
   }
 ]
