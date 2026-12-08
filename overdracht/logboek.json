@@ -4144,5 +4144,28 @@
       "nederlands/spelling/schema-werkwoordspelling.js",
       "gedeeld/taallab.js"
     ]
+  },
+  {
+    "id": "nederlands-formuleren",
+    "publicatiedatum": null,
+    "titel": "Nieuw: formuleren voor Nederlands",
+    "omschrijving": "Vier nieuwe onderdelen bij Nederlands: de- en het-woorden, verwijswoorden (die, dat, deze, dit), trappen van vergelijking met als en dan, en volledige zinnen. Ze staan ook in Spelling en formuleren: alles.",
+    "vak": "nederlands",
+    "lab": "nederlands/spelling/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1157
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/spelling/de-het.js",
+      "nederlands/spelling/verwijswoorden.js",
+      "nederlands/spelling/trappen-van-vergelijking.js",
+      "nederlands/spelling/volledige-zinnen.js",
+      "nederlands/spelling/index.html"
+    ]
   }
 ]
