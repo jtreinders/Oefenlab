@@ -7,6 +7,8 @@ import json
 from pathlib import Path
 import re
 
+from hoofd_bijzaken import laad_hoofdzaken
+
 HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parents[2]
 PUBLIC = PROJECT / 'site/nederlands/tekstenbank/data'
@@ -201,9 +203,11 @@ def build():
                   and r.get('herkomst') == 'authentiek']
     eis(len(authentiek) == 22 and all(r.get('licentie_bewijs_url') for r in authentiek),
         'Verwacht 22 authentieke, aantoonbaar herbruikbare alternatieven')
+    hoofdzaken = laad_hoofdzaken(HERE / 'hoofd-bijzaken.json', eis=eis, markeringen=markeringen)
     return {'schema_versie': 1, 'leerjaar': 1, 'leestekst_ids': [r['id'] for r in lees],
             'authentieke_leestekst_ids': [r['id'] for r in authentiek],
-            'woordraden': w, 'tekstdoel': t, 'taal_herkennen': taal}
+            'woordraden': w, 'tekstdoel': t, 'taal_herkennen': taal,
+            'hoofd_bijzaken': hoofdzaken}
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
@@ -214,3 +218,4 @@ if __name__ == '__main__':
     if args.check: eis(f.is_file() and f.read_text(encoding='utf-8') == data, 'Oefenexport loopt achter')
     else: f.write_text(data,encoding='utf-8')
     print('Leerjaar 1: 30 leesteksten, 40 woordraden, 40 tekstdoelkaarten en materiaal voor Taal herkennen.')
+    print('Hoofd- en bijzaken: 16 teksten, 60 tekstverbanden en 20 signaalwoord-invulfragmenten.')
