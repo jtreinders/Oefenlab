@@ -22,6 +22,8 @@ TOETSLAB.add({
   {id:'lw',t:'Je kunt de lidwoorden de, het en een herkennen, en ze onderscheiden van voornaamwoorden en telwoorden.',lab:L('lidwoord','lidwoord')},
   {id:'bn',t:'Je kunt bijvoeglijke naamwoorden herkennen, en ze onderscheiden van bijwoorden.',lab:L('bijvoeglijk-naamwoord','bijvoeglijk naamwoord')},
   {id:'vn',t:'Je kunt voornaamwoorden herkennen en zeggen welke soort het is.',lab:L('voornaamwoord','voornaamwoord')},
+  {id:'ww',t:'Je kunt alle werkwoorden in een zin herkennen, ook de werkwoorden achteraan.',lab:L('werkwoord','werkwoord')},
+  {id:'vz',t:'Je kunt voorzetsels herkennen, zoals in, op, naar, met en van.',lab:L('voorzetsel','voorzetsel')},
   {id:'pv',t:'Je kunt de persoonsvorm vinden met de tijdproef, de getalproef of de vraagproef.',lab:L('persoonsvorm','persoonsvorm')},
   {id:'wg',t:'Je kunt het hele werkwoordelijk gezegde vinden.',lab:L('werkwoordelijk-gezegde','werkwoordelijk gezegde')},
   {id:'og',t:'Je kunt het hele onderwerp vinden met de vraag: wie of wat + gezegde?',lab:L('onderwerp','onderwerp')},
@@ -61,6 +63,20 @@ TOETSLAB.add({
  W('gn23','T1','vn','Typ het voornaamwoord: “Sam en Lot helpen elkaar.”','elkaar','Elkaar is een wederkerig voornaamwoord: Sam helpt Lot en Lot helpt Sam.'),
  {id:'gn24',rtti:'R',ld:'vn',type:'jo',q:'Juist of onjuist?',rij:[['Iedereen is een onbepaald voornaamwoord.',true],['De is een voornaamwoord.',false],['Wie in “Wie heeft mijn pen?” is een vragend voornaamwoord.',true]],p:3,uitleg:'De is een lidwoord. Iedereen is onbepaald; wie in een vraag is vragend.'},
 
+ /* ---------- werkwoord ---------- */
+ {id:'gn55',rtti:'T1',ld:'ww',type:'mm',q:'Welke woorden zijn werkwoorden in: “Wij hebben gisteren pannenkoeken gebakken.”? Kies alle goede antwoorden.',opts:['hebben','gebakken','pannenkoeken','gisteren','Wij'],a:[0,1],uitleg:'Hebben en gebakken kun je vervoegen: ik heb, ik bak. Pannenkoeken is een zelfstandig naamwoord.'},
+ W('gn56','T1','ww','Typ het werkwoord: “Mijn opa leest elke ochtend de krant.”','leest','Leest kun je vervoegen: ik lees, hij las. De andere woorden zijn geen werkwoorden.'),
+ {id:'gn57',rtti:'T2',ld:'ww',type:'mc',q:'Hoeveel werkwoorden staan er in: “Ik wil morgen gaan zwemmen.”?',opts:['drie','één','twee','vier'],a:0,uitleg:'Wil, gaan en zwemmen zijn alle drie werkwoorden.'},
+ {id:'gn58',rtti:'T2',ld:'ww',type:'mc',q:'Wat is “zwemmen” in: “Het zwemmen is gezond.”?',opts:['zelfstandig naamwoord','werkwoord','voorzetsel','bijvoeglijk naamwoord'],a:0,uitleg:'Na het is zwemmen zelfstandig gebruikt. Hier is het een zelfstandig naamwoord. Is is het werkwoord.'},
+ {id:'gn59',rtti:'R',ld:'ww',type:'jo',q:'Juist of onjuist?',rij:[['Hebben, zijn en worden zijn ook werkwoorden.',true],['Een werkwoord kun je vervoegen.',true],['Zijn in “zijn fiets” is een werkwoord.',false]],p:3,uitleg:'Zijn in “zijn fiets” is een bezittelijk voornaamwoord. Hebben, zijn en worden kun je vervoegen: het zijn werkwoorden.'},
+ W('gn60','T1','ww','Typ het werkwoord achteraan in de zin: “Sem heeft een doelpunt gemaakt.”','gemaakt','Gemaakt is een voltooid deelwoord. Het hoort bij het werkwoord maken.'),
+ /* ---------- voorzetsel ---------- */
+ {id:'gn61',rtti:'T1',ld:'vz',type:'mm',q:'Welke woorden zijn voorzetsels in: “Na school fiets ik met Sara naar huis.”? Kies alle goede antwoorden.',opts:['Na','met','naar','fiets','huis'],a:[0,1,2],uitleg:'Na, met en naar staan vóór een woordgroep: na school, met Sara, naar huis.'},
+ W('gn62','T1','vz','Typ het voorzetsel: “De sleutels liggen onder de mat.”','onder','Onder staat vóór de woordgroep de mat en zegt waar de sleutels liggen.'),
+ {id:'gn63',rtti:'T1',ld:'vz',type:'mc',q:'Welk woord is een voorzetsel?',opts:['tijdens','tafel','snel','lopen'],a:0,uitleg:'Tijdens zegt iets over tijd en staat vóór een woordgroep: tijdens de les.'},
+ {id:'gn64',rtti:'T2',ld:'vz',type:'mc',q:'Is “op” een voorzetsel in: “Hij belt zijn moeder op.”?',opts:['Nee, het hoort bij het werkwoord opbellen.','Ja, op is altijd een voorzetsel.','Ja, want het staat achteraan.','Nee, het is een lidwoord.'],a:0,uitleg:'Op hoort hier bij het werkwoord opbellen. Er staat geen woordgroep achter.'},
+ {id:'gn65',rtti:'R',ld:'vz',type:'jo',q:'Juist of onjuist?',rij:[['Een voorzetsel staat vóór een woordgroep.',true],['Van en met zijn ook voorzetsels.',true],['Een voorzetsel zegt altijd iets over plaats.',false]],p:3,uitleg:'Een voorzetsel kan ook iets zeggen over tijd (na), met wie (met) of waarover (over).'},
+ W('gn66','T2','vz','Typ het voorzetsel: “Ik heb een boek over dinosaurussen gelezen.”','over','Over staat vóór de woordgroep dinosaurussen.'),
  /* ---------- persoonsvorm ---------- */
  W('gn25','T1','pv','Typ de persoonsvorm: “Mijn zus speelt elke zaterdag hockey.”','speelt','Tijdproef: mijn zus speelde. Speelt verandert, dus dat is de persoonsvorm.'),
  W('gn26','T1','pv','Typ de persoonsvorm: “Morgen gaan wij naar de dierentuin.”','gaan','Tijdproef: morgen gingen wij … Gaan verandert. In deze zin staat de persoonsvorm op de tweede plaats.'),

@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""Bouwt de pagina's van de kleine grammaticalabs (Engels, Frans, Duits).
+"""Bouwt de pagina's van de kleine grammaticalabs (Engels, Frans, Duits) en de spellinglabs (Nederlands).
 
     python3 bronnen/taallab/bouw.py           # schrijft de html-bestanden
     python3 bronnen/taallab/bouw.py --check   # controleert of ze actueel zijn
 
-Een lab = <vak>/grammatica/<lab>.html (hier gebouwd) + <lab>.js (uitleg en zinnen, met de hand geschreven).
+Een lab = <vak>/<map>/<lab>.html (map: grammatica, bij Nederlands spelling) (hier gebouwd) + <lab>.js (uitleg en zinnen, met de hand geschreven).
 De motor staat in site/gedeeld/taallab.js en taallab.css. Een nieuw lab: voeg het toe aan LABS, schrijf <lab>.js,
 bouw, en zet een tegel in site/onderdelen.js.
 
-Per taal bouwt dit ook <vak>/grammatica/index.html: Grammatica: alles, met alle onderdelen en een keuzelijst.
+Per taal bouwt dit ook <vak>/<map>/index.html: Grammatica: alles (Nederlands: Spelling: alles), met alle onderdelen en een keuzelijst.
 Een nieuw lab komt daar vanzelf bij.
 """
 import sys
@@ -19,10 +19,20 @@ from pathlib import Path
 
 SITE = Path(__file__).resolve().parents[2] / 'site'
 
+INVULLEN = 'Hoofdletters en extra spaties tellen niet mee. Een spelfout telt wel als fout, ook een vergeten accent of umlaut; de feedback laat het goede antwoord zien.'
+
+def _taal(taal, bijv, naam):
+    return {'taal': taal, 'bijv': bijv, 'naam': naam, 'map': 'grammatica', 'sub': f'{bijv} grammatica', 'van': 'de grammatica',
+            'alles': 'Grammatica: alles', 'alles_van': f'de {bijv.lower()} grammatica', 'andere': f'de {bijv} grammatica', 'invullen': INVULLEN}
+
 TALEN = {
-    'engels': {'taal': 'en', 'bijv': 'Engelse', 'naam': 'Engels'},
-    'frans': {'taal': 'fr', 'bijv': 'Franse', 'naam': 'Frans'},
-    'duits': {'taal': 'de', 'bijv': 'Duitse', 'naam': 'Duits'},
+    'engels': _taal('en', 'Engelse', 'Engels'),
+    'frans': _taal('fr', 'Franse', 'Frans'),
+    'duits': _taal('de', 'Duitse', 'Duits'),
+    # Nederlands: spelling en werkwoordspelling, in een eigen map (de grammatica van Nederlands is het Grammaticalab).
+    'nederlands': {'taal': 'nl', 'bijv': 'Nederlandse', 'naam': 'Nederlands', 'map': 'spelling', 'sub': 'Spelling en formuleren', 'van': 'spelling en formuleren',
+                   'alles': 'Spelling en formuleren: alles', 'alles_van': 'spelling, werkwoordspelling en formuleren', 'andere': 'spelling, werkwoordspelling en formuleren',
+                   'invullen': 'Extra spaties tellen niet mee. Hoofdletters tellen niet mee, behalve bij het onderdeel Hoofdletters en leestekens. Een spelfout telt als fout; de feedback laat het goede antwoord en de regel zien.'},
 }
 
 # vak, bestandsnaam, groep, korte titel (kop en navigatie), ondertitel, beschrijving
@@ -78,13 +88,39 @@ LABS = [
     ('duits', 'meervoud', 'Woordsoorten', 'Meervoud', '-e, -er, -n, -s', 'Oefen het Duitse meervoud: -e, -er, -n, -s of geen uitgang. Met uitleg en drie stappen.'),
     ('duits', 'woordvolgorde', 'Zinsbouw', 'Woordvolgorde', 'werkwoord op plaats twee', 'Oefen de Duitse woordvolgorde: werkwoord op plaats twee en achteraan in de bijzin. Met uitleg en drie stappen.'),
     ('duits', 'nicht-kein', 'Zinsbouw', 'nicht of kein', 'niet of geen', 'Oefen de Duitse ontkenning: nicht of kein. Met uitleg en drie stappen.'),
+    # Nederlands: werkwoordspelling en spelling (map nederlands/spelling).
+    ('nederlands', 'pv-tegenwoordige-tijd', 'Werkwoordspelling', 'Persoonsvorm: tegenwoordige tijd', 'ik-vorm, + t of hele werkwoord', 'Oefen de spelling van de persoonsvorm in de tegenwoordige tijd: ik vind, hij vindt, vind jij? Met uitleg, het schema werkwoordspelling en drie stappen.'),
+    ('nederlands', 'sterk-zwak', 'Werkwoordspelling', 'Sterk of zwak?', 'lopen → liep, spelen → speelde', 'Oefen het verschil tussen sterke en zwakke werkwoorden: verandert de klank in de verleden tijd? Met uitleg en drie stappen.'),
+    ('nederlands', 'verleden-tijd-zwak', 'Werkwoordspelling', 'Verleden tijd: zwakke werkwoorden', '’t ex-fokschaap', 'Oefen de verleden tijd van zwakke werkwoorden: -de of -te? Gebruik ’t ex-fokschaap. Met uitleg en drie stappen.'),
+    ('nederlands', 'verleden-tijd-sterk', 'Werkwoordspelling', 'Verleden tijd: sterke werkwoorden', 'zo kort mogelijk', 'Oefen de verleden tijd van sterke werkwoorden: keek, keken, schrok, schrokken. Met uitleg en drie stappen.'),
+    ('nederlands', 'onregelmatige-werkwoorden', 'Werkwoordspelling', 'Onregelmatige werkwoorden', 'zijn, hebben, willen, kunnen, zullen', 'Oefen de vormen van zijn, hebben, willen, kunnen en zullen in de tegenwoordige en verleden tijd. Met uitleg en drie stappen.'),
+    ('nederlands', 'voltooid-deelwoord', 'Werkwoordspelling', 'Voltooid deelwoord', 'gebeld of gefietst?', 'Oefen de spelling van het voltooid deelwoord: -d, -t of -en, met de verlengproef en ’t ex-fokschaap. Met uitleg en drie stappen.'),
+    ('nederlands', 'pv-samengestelde-zin', 'Werkwoordspelling', 'Persoonsvorm in een samengestelde zin', '… dat jij het vindt', 'Oefen de persoonsvorm in de bijzin van een samengestelde zin: … omdat ik ziek ben, … dat jij het vindt. Leerjaar 2. Met uitleg en drie stappen.'),
+    ('nederlands', 'gebiedende-wijs', 'Werkwoordspelling', 'Gebiedende wijs', 'Kom! Word niet boos! Komt u binnen.', 'Oefen de gebiedende wijs: de ik-vorm, ook bij word en houd, en ik-vorm + t met u. Leerjaar 2. Met uitleg en drie stappen.'),
+    ('nederlands', 'engelse-werkwoorden', 'Werkwoordspelling', 'Engelse werkwoorden', 'updatet, downloadde, geliket', 'Oefen de spelling van Engelse werkwoorden in het Nederlands: updaten, liken, downloaden, gamen. Leerjaar 2. Met uitleg en drie stappen.'),
+    ('nederlands', 'werkwoordstijden', 'Werkwoordspelling', 'Werkwoordstijden', 'ott, ovt, vtt, vvt en meer', 'Oefen de acht werkwoordstijden: bepaal met drie vragen of een zin ott, ovt, vtt, vvt, ottt, ovtt, vttt of vvtt is. Leerjaar 2. Met uitleg en drie stappen.'),
+    ('nederlands', 'homofone-werkwoordsvormen', 'Werkwoordspelling', 'Homofone werkwoordsvormen', 'gebeurt of gebeurd?', 'Oefen werkwoordsvormen die hetzelfde klinken: gebeurt of gebeurd, verhuist of verhuisd, wachtte of wachtten. Leerjaar 2. Met uitleg en drie stappen.'),
+    ('nederlands', 'd-of-t', 'Woorden en zinnen', 'Laatste letter: d of t', 'de verlengproef', 'Oefen woorden die eindigen op een t-klank: schrijf je een d of een t? Gebruik de verlengproef. Met uitleg en drie stappen.'),
+    ('nederlands', 'meervouden', 'Woorden en zinnen', 'Meervouden', 'brieven, ganzen, jassen, muren', 'Oefen de spelling van meervouden: -en of -s, f wordt v, s wordt z, dubbele medeklinker of klinker weg. Met uitleg en drie stappen.'),
+    ('nederlands', 'verkleinwoorden', 'Woorden en zinnen', 'Verkleinwoorden', '-je, -tje, -pje, -etje', 'Oefen de spelling van verkleinwoorden: stoeltje, raampje, zonnetje, kettinkje, fotootje. Met uitleg en drie stappen.'),
+    ('nederlands', 'bijvoeglijk-naamwoord', 'Woorden en zinnen', 'Bijvoeglijk naamwoord', 'lief → lieve, grijs → grijze', 'Oefen de spelling van het bijvoeglijk naamwoord: korte en lange vorm, en stoffelijke bijvoeglijke naamwoorden. Met uitleg en drie stappen.'),
+    ('nederlands', 'hoofdletters-leestekens', 'Woorden en zinnen', 'Hoofdletters en leestekens', 'namen, ’s Morgens, . ? !', 'Oefen hoofdletters bij het begin van de zin, namen en tussenvoegsels, en de leestekens punt, vraagteken en uitroepteken. Met uitleg en drie stappen.'),
+    ('nederlands', 'leestekens', 'Woorden en zinnen', 'Komma, dubbele punt en aanhalingstekens', 'Als het regent, …', 'Oefen de komma, de dubbele punt en de aanhalingstekens: tussen twee persoonsvormen, voor maar en want, bij een opsomming en bij de directe rede. Leerjaar 2. Met uitleg en drie stappen.'),
+    ('nederlands', 'leenwoorden', 'Woorden en zinnen', 'Leenwoorden', 'back-up, babysitter, café', 'Oefen de spelling van leenwoorden: Engelse samenstellingen aan elkaar, met koppelteken of los, en Franse woorden met of zonder accent. Leerjaar 2. Met uitleg en drie stappen.'),
+    ('nederlands', 'koppelteken', 'Woorden en zinnen', 'Koppelteken en weglatingsstreepje', 'zee-egel, in- en uitgang', 'Oefen het koppelteken (zee-egel, A4-formaat, Noord-Italië, ex-voorzitter) en het weglatingsstreepje (in- en uitgang). Leerjaar 2. Met uitleg en drie stappen.'),
+    ('nederlands', 'tussenletters', 'Woorden en zinnen', 'Tussenletters in samenstellingen', 'kapperszaak, lampenkap, zonnebloem', 'Oefen de tussenletters in samenstellingen: tussen-s, -en- en -e-. Kapperszaak of kapperzaak? Pannenkoek of pannekoek? Leerjaar 2. Met uitleg en drie stappen.'),
+    ('nederlands', 'aan-elkaar-of-los', 'Woorden en zinnen', 'Aan elkaar of los?', 'één klemtoon of twee', 'Oefen wanneer je woorden aan elkaar of los schrijft: samenstellingen, hiervoor, zevenhonderd, kennismaken. Leerjaar 2. Met uitleg en drie stappen.'),
+    ('nederlands', 'de-het', 'Formuleren', 'De- en het-woorden', 'mannelijk, vrouwelijk of onzijdig', 'Oefen de- en het-woorden: woordgeslacht, meervoud, verkleinwoorden en woorden op -ing en -heid. Met uitleg en drie stappen.'),
+    ('nederlands', 'verwijswoorden', 'Formuleren', 'Verwijswoorden', 'die, dat, deze, dit', 'Oefen de verwijswoorden die, dat, deze en dit: waar wijst het woord naar terug? Met uitleg en drie stappen.'),
+    ('nederlands', 'trappen-van-vergelijking', 'Formuleren', 'Trappen van vergelijking', 'groter dan, even groot als', 'Oefen de trappen van vergelijking en het gebruik van als en dan. Met uitleg en drie stappen.'),
+    ('nederlands', 'volledige-zinnen', 'Formuleren', 'Volledige zinnen', 'onderwerp en persoonsvorm', 'Oefen het schrijven van volledige zinnen met een onderwerp en een persoonsvorm. Met uitleg en drie stappen.'),
 ]
-GROEPEN = ['Werkwoorden', 'Woordsoorten', 'Zinsbouw']
+GROEPEN = ['Werkwoorden', 'Woordsoorten', 'Zinsbouw', 'Werkwoordspelling', 'Woorden en zinnen', 'Formuleren']
 
 
 def heeft_tatoeba(vak, lab):
     # Staat er <lab>.tatoeba.js naast het lab (zie bronnen/taallab/tatoeba/)? Dan laadt de motor die zinnen erbij.
-    return (SITE / vak / 'grammatica' / f'{lab}.tatoeba.js').exists()
+    return (SITE / vak / TALEN[vak]['map'] / f'{lab}.tatoeba.js').exists()
 
 
 def per_groep(vak):
@@ -108,7 +144,7 @@ def pagina(vak, lab, kop, onder, beschrijving):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{kop} – {t['naam']}</title>
-<link rel="canonical" href="https://jtreinders.nl/{vak}/grammatica/{lab}.html">
+<link rel="canonical" href="https://jtreinders.nl/{vak}/{t['map']}/{lab}.html">
 <meta name="description" content="{beschrijving}">
 <link rel="stylesheet" href="../../gedeeld/oefenlab.css">
 <link rel="stylesheet" href="../../gedeeld/lab.css">
@@ -119,7 +155,7 @@ def pagina(vak, lab, kop, onder, beschrijving):
 <body data-vak="{vak}" data-lab="{lab}" data-taal="{t['taal']}"{extra}>
 <div class="wrap">
   <header class="top">
-    <div style="min-width:0"><h1 class="logo">{kop} <small>{t['bijv']} grammatica · {onder}</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <div style="min-width:0"><h1 class="logo">{kop} <small>{t['sub']} · {onder}</small></h1><oefenlab-visie></oefenlab-visie></div>
     <span class="score" id="score" aria-live="polite"></span>
     <nav class="tabs" role="tablist" aria-label="Werkvorm">
       <button type="button" role="tab" id="tab-oefen" data-tab="oefen" aria-selected="false">Oefenen</button>
@@ -137,17 +173,17 @@ def pagina(vak, lab, kop, onder, beschrijving):
   </div>
   <p class="sr-only" id="melding" role="status" aria-live="polite"></p>
 
-  <nav class="card andere" aria-label="Andere onderdelen van de {t['bijv']} grammatica">
+  <nav class="card andere" aria-label="Andere onderdelen van {t['andere']}">
     <h2>Ander onderdeel oefenen</h2>
     <div class="anderegrid">{''.join(delen)}</div>
-    <p><a href="index.html">Alle onderdelen in één lab: Grammatica: alles →</a></p>
+    <p><a href="index.html">Alle onderdelen in één lab: {t['alles']} →</a></p>
   </nav>
 
   <details class="card docent uitklap">
     <summary>Voor de docent: aanpak, zinnen en grenzen</summary>
-    <p><b>Opbouw.</b> Eén onderdeel van de grammatica, voor de onderbouw. Uitleg geeft de regel met voorbeelden. Oefenen heeft drie stappen: herkennen (aanklikken), kiezen en zelf invullen. Een ronde is tien zinnen; acht zonder fout is <i>gehaald</i>. Na een fout krijgt de leerling een hint en één nieuwe poging (niet bij een keuze uit twee). Vrij proberen mengt de drie vormen, zonder beoordeling.</p>
+    <p><b>Opbouw.</b> Eén onderdeel van {t['van']}, voor de onderbouw. Uitleg geeft de regel met voorbeelden. Oefenen heeft drie stappen: herkennen (aanklikken), kiezen en zelf invullen. Een ronde is tien zinnen; acht zonder fout is <i>gehaald</i>. Na een fout krijgt de leerling een hint en één nieuwe poging (niet bij een keuze uit twee). Vrij proberen mengt de drie vormen, zonder beoordeling.</p>
     <p><b>Zinnen.</b> De zinnen zijn voor Oefenlab geschreven met een AI-assistent (Claude) en nog niet door een docent {t['naam']} nagekeken. Aantal zinnen: <span id="docent-aantal"></span>. Ziet u een fout? Geef die door aan de maker van de site.</p>
-    <p><b>Invullen.</b> Hoofdletters en extra spaties tellen niet mee. Een spelfout telt wel als fout, ook een vergeten accent of umlaut; de feedback laat het goede antwoord zien.</p>
+    <p><b>Invullen.</b> {t['invullen']}</p>
     <p><b>Privacy.</b> De voortgang staat alleen in deze browser (localStorage). Er wordt niets verstuurd.</p>
     <div class="actions"><button type="button" class="btn sec" id="wis-voortgang">Wis mijn voortgang</button></div>
     <p class="small" id="docent-status" role="status"></p>
@@ -164,11 +200,12 @@ ALLES_TEKST = {
     'engels': 'Oefen alle onderdelen van de Engelse grammatica in één lab: to be, present simple, past simple, voornaamwoorden en meer. Met uitleg en drie stappen.',
     'frans': 'Oefen alle onderdelen van de Franse grammatica in één lab: être, avoir, werkwoorden op -er, lidwoorden en meer. Met uitleg en drie stappen.',
     'duits': 'Oefen alle onderdelen van de Duitse grammatica in één lab: sein en haben, Präsens, naamvallen, woordvolgorde en meer. Met uitleg en drie stappen.',
+    'nederlands': 'Oefen werkwoordspelling, spelling en formuleren in één lab: persoonsvorm, verleden tijd, d of t, meervouden, de of het, die of dat, als of dan en meer. Met uitleg en drie stappen.',
 }
 
 
 def pagina_alles(vak):
-    """Grammatica: alles voor één taal: dezelfde motor, met een keuzelijst van alle onderdelen."""
+    """Grammatica: alles (Nederlands: Spelling: alles) voor één taal: dezelfde motor, met een keuzelijst van alle onderdelen."""
     t = TALEN[vak]
     groepen = [(g, labs) for g, labs in per_groep(vak) if labs]
     labs = [x for _, ls in groepen for x in ls]
@@ -181,8 +218,8 @@ def pagina_alles(vak):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Grammatica: alles – {t['naam']}</title>
-<link rel="canonical" href="https://jtreinders.nl/{vak}/grammatica/index.html">
+<title>{t['alles']} – {t['naam']}</title>
+<link rel="canonical" href="https://jtreinders.nl/{vak}/{t['map']}/index.html">
 <meta name="description" content="{ALLES_TEKST[vak]}">
 <link rel="stylesheet" href="../../gedeeld/oefenlab.css">
 <link rel="stylesheet" href="../../gedeeld/lab.css">
@@ -193,14 +230,14 @@ def pagina_alles(vak):
 <body data-vak="{vak}" data-labs="{data_labs}" data-taal="{t['taal']}">
 <div class="wrap">
   <header class="top">
-    <div style="min-width:0"><h1 class="logo">Grammatica: alles <small>{t['bijv']} grammatica · alle onderdelen</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <div style="min-width:0"><h1 class="logo">{t['alles']} <small>{t['sub']} · alle onderdelen</small></h1><oefenlab-visie></oefenlab-visie></div>
     <span class="score" id="score" aria-live="polite"></span>
     <nav class="tabs" role="tablist" aria-label="Werkvorm">
       <button type="button" role="tab" id="tab-oefen" data-tab="oefen" aria-selected="false">Oefenen</button>
       <button type="button" role="tab" id="tab-vrij" data-tab="vrij" aria-selected="true">Vrij proberen</button>
       <button type="button" role="tab" id="tab-uitleg" data-tab="uitleg" aria-selected="false">Uitleg</button>
     </nav>
-    <a class="leren-link" href="../../leren/index.html?lab={vak}-grammatica">Zo leer je dit</a>
+    <a class="leren-link" href="../../leren/index.html?lab={vak}-{t['map']}">Zo leer je dit</a>
   </header>
 
   <div class="pick kiezer"><div class="picklabel"><label for="onderdeel">Kies een onderdeel</label> <span>({len(labs)} onderdelen)</span></div>
@@ -219,10 +256,10 @@ def pagina_alles(vak):
 
   <details class="card docent uitklap">
     <summary>Voor de docent: aanpak, zinnen en grenzen</summary>
-    <p><b>Opbouw.</b> Alle onderdelen van de {t['bijv'].lower()} grammatica voor de onderbouw in één lab. Kies bovenaan een onderdeel. Elk onderdeel bestaat ook als klein lab met een eigen tegel; de voortgang is dezelfde. Uitleg geeft de regel met voorbeelden. Oefenen heeft drie stappen: herkennen (aanklikken), kiezen en zelf invullen. Een ronde is tien zinnen; acht zonder fout is <i>gehaald</i>. Na een fout krijgt de leerling een hint en één nieuwe poging (niet bij een keuze uit twee). Vrij proberen mengt de drie vormen van het gekozen onderdeel, zonder beoordeling.</p>
+    <p><b>Opbouw.</b> Alle onderdelen van {t['alles_van']} voor de onderbouw in één lab. Kies bovenaan een onderdeel. Elk onderdeel bestaat ook als klein lab met een eigen tegel; de voortgang is dezelfde. Uitleg geeft de regel met voorbeelden. Oefenen heeft drie stappen: herkennen (aanklikken), kiezen en zelf invullen. Een ronde is tien zinnen; acht zonder fout is <i>gehaald</i>. Na een fout krijgt de leerling een hint en één nieuwe poging (niet bij een keuze uit twee). Vrij proberen mengt de drie vormen van het gekozen onderdeel, zonder beoordeling.</p>
     <p><b>Delen.</b> Een link naar één onderdeel: voeg <code>?onderdeel=</code> met de naam van het kleine lab toe, bijvoorbeeld <code>index.html?onderdeel={labs[0][1]}</code>.</p>
     <p><b>Zinnen.</b> De zinnen zijn voor Oefenlab geschreven met een AI-assistent (Claude) en nog niet door een docent {t['naam']} nagekeken. Aantal zinnen in dit onderdeel: <span id="docent-aantal"></span>. Ziet u een fout? Geef die door aan de maker van de site.</p>
-    <p><b>Invullen.</b> Hoofdletters en extra spaties tellen niet mee. Een spelfout telt wel als fout, ook een vergeten accent of umlaut; de feedback laat het goede antwoord zien.</p>
+    <p><b>Invullen.</b> {t['invullen']}</p>
     <p><b>Privacy.</b> De voortgang staat alleen in deze browser (localStorage). Er wordt niets verstuurd. <i>Wis mijn voortgang</i> wist hier de voortgang van alle onderdelen.</p>
     <div class="actions"><button type="button" class="btn sec" id="wis-voortgang">Wis mijn voortgang</button></div>
     <p class="small" id="docent-status" role="status"></p>
@@ -238,9 +275,9 @@ def pagina_alles(vak):
 def main():
     check = '--check' in sys.argv
     fout = 0
-    pagina_lijst = [(SITE / vak / 'grammatica' / f'{lab}.html', pagina(vak, lab, kop, onder, beschrijving), lab)
+    pagina_lijst = [(SITE / vak / TALEN[vak]['map'] / f'{lab}.html', pagina(vak, lab, kop, onder, beschrijving), lab)
                     for vak, lab, _, kop, onder, beschrijving in LABS]
-    pagina_lijst += [(SITE / vak / 'grammatica' / 'index.html', pagina_alles(vak), None) for vak in TALEN]
+    pagina_lijst += [(SITE / vak / TALEN[vak]['map'] / 'index.html', pagina_alles(vak), None) for vak in TALEN]
     pagina_lijst = [(pad, over_onderdeel(pad.relative_to(SITE).as_posix(), nieuw), lab) for pad, nieuw, lab in pagina_lijst]
     for pad, nieuw, lab in pagina_lijst:
         if lab and not (pad.parent / f'{lab}.js').exists():
@@ -250,7 +287,7 @@ def main():
                 print(f'niet actueel: {pad.relative_to(SITE)}'); fout += 1
         else:
             pad.write_text(nieuw, encoding='utf-8')
-    print(f'{len(LABS)} taallabs en {len(TALEN)} keer Grammatica: alles ' + ('actueel.' if check and not fout else 'gecontroleerd.' if check else 'gebouwd.'))
+    print(f'{len(LABS)} taallabs en {len(TALEN)} keer Grammatica/Spelling: alles ' + ('actueel.' if check and not fout else 'gecontroleerd.' if check else 'gebouwd.'))
     sys.exit(1 if fout else 0)
 
 

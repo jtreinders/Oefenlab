@@ -16,7 +16,7 @@ from pathlib import Path
 
 HIER = Path(__file__).resolve().parent
 SITE = HIER.parents[2] / 'site' / 'nederlands' / 'grammaticalab'
-TOPICS = ('pv', 'wg', 'og', 'lv', 'mv', 'zn', 'lw', 'bn', 'vn')
+TOPICS = ('pv', 'wg', 'og', 'lv', 'mv', 'zn', 'lw', 'bn', 'vn', 'ww', 'vz')
 POS = {'zn': 'z', 'lw': 'l', 'bn': 'b', 'vn': 'v', 'ww': 'w', 'bw': 'd', 'vz': 'p', 'vw': 'c', 'tw': 't', 'tsw': 'i', 'lt': '.', 'bn?': 'd'}
 VNSOORT = {'persoonlijk': 'p', 'bezittelijk': 'b', 'wederkerend': 'r', 'wederkerig': 'g', 'aanwijzend': 'a',
            'betrekkelijk': 't', 'vragend': 'v', 'onbepaald': 'o'}
@@ -81,6 +81,62 @@ def oordeel():
     return weg, minus
 
 
+# Woordsoorten werkwoord (ww) en voorzetsel (vz), toegevoegd in december 2026.
+# De oudere nakijkrondes keken deze woordsoorten niet na. Daarom: een nagekeken zin krijgt ww of vz alleen
+# als de zin in review/ww-vz.txt is goedgekeurd voor die woordsoort. Ongeziene zinnen (Vrij proberen) krijgen
+# ww of vz als ze door de strenge regels hieronder komen.
+BIJWOORD_VZ = set('er daar hier waar'.split())
+
+
+def ww_ok(r):
+    toks = r['tokens']
+    if not any(t[1] == 'ww' for t in toks):
+        return False
+    if any(t[1] == 'vz' and (j + 1) in (r['wg'] or []) for j, t in enumerate(toks)):
+        return False   # scheidbaar werkwoord (belt … op): is 'op' deel van het werkwoord? Twijfel: weg
+    for j, t in enumerate(toks):
+        if t[1] != 'ww':
+            continue
+        voor = toks[j - 1] if j > 0 else ('', '')
+        na = toks[j + 1] if j + 1 < len(toks) else ('', '')
+        if voor[0].lower() in NOEM or voor[1] in ('lw', 'bn'):
+            return False   # zelfstandig gebruikt (het zwemmen) of als bijvoeglijk naamwoord (de gebroken vaas)
+        if na[1] == 'zn' and voor[1] in ('vn', 'tw'):
+            return False   # waarschijnlijk bijvoeglijk gebruikt deelwoord
+        if t[0].lower() in ('zijn', 'haar') and na[1] in ('zn', 'bn'):
+            return False   # bezittelijk voornaamwoord of werkwoord? Twijfel: weg
+    return True
+
+
+def vz_ok(r):
+    toks = r['tokens']
+    if not any(t[1] == 'vz' for t in toks):
+        return False
+    for j, t in enumerate(toks):
+        if t[0].lower() == 'te' or t[0].lower() in BIJWOORD_VZ:
+            return False   # te + werkwoord, en er/daar/hier/waar … voorzetsel (voornaamwoordelijk bijwoord)
+        if t[1] != 'vz':
+            continue
+        na = toks[j + 1] if j + 1 < len(toks) else ('', 'lt')
+        if (j + 1) in (r['wg'] or []) or na[1] in ('lt', 'ww', 'vz', 'vw', 'bw'):
+            return False   # deel van een scheidbaar werkwoord (belt op), achteraan (de trap op) of zonder woordgroep erna
+    return True
+
+
+def ww_vz_review():
+    ok = {'ww': set(), 'vz': set()}
+    pad = HIER / 'review' / 'ww-vz.txt'
+    if pad.exists():
+        for regel in open(pad, encoding='utf-8'):
+            d = regel.split()
+            if len(d) >= 3 and not d[0].startswith('#') and d[2] == 'ok':
+                ok[d[1]].add(d[0])
+    return ok
+
+
+WWVZ = {'ww': set(), 'vz': set()}
+
+
 def afhankelijk(topics):
     """Een onderwerp kan alleen als de stappen ervoor ook kloppen (lv vraagt eerst gezegde en onderwerp)."""
     t = set(topics)
@@ -92,7 +148,11 @@ def afhankelijk(topics):
 
 
 def compact(r, topics, nagekeken):
-    topics = afhankelijk(topics)
+    topics = afhankelijk(topics) - {'ww', 'vz'}
+    for t, ok in (('ww', ww_ok), ('vz', vz_ok)):
+        # alleen zinnen die al in de bank stonden (voor een ander onderwerp) krijgen ww of vz erbij
+        if topics and ok(r) and (not nagekeken or r['id'] in WWVZ[t]):
+            topics = topics | {t}
     toks = r['tokens']
     soort = [naam_soort(toks, j) for j in range(len(toks))]
     rec = {'t': '|'.join(t[0] for t in toks), 'p': ''.join('e' if soort[j] == 'naam' else POS.get(t[1], 'd') for j, t in enumerate(toks))}
@@ -133,6 +193,8 @@ def compact(r, topics, nagekeken):
         rec['l'] = i0(r['lv'])
     if 'mv' in topics:
         rec['m'] = i0(r['mv'])
+    if not topics - {'ww', 'vz'}:
+        topics = set()   # alleen ww of vz over: deze zin stond niet in de bank en komt er niet bij
     rec['k'] = ' '.join(t for t in TOPICS if t in topics)
     if nagekeken:
         rec['n'] = 1
@@ -146,6 +208,7 @@ def compact(r, topics, nagekeken):
 def bouw():
     K = json.load(gzip.open(HIER / 'kandidaten.json.gz', 'rt', encoding='utf-8'))
     per_id = {r['id']: r for r in K}
+    WWVZ.update(ww_vz_review())
     vul_namen(K)
     idx = json.load(open(HIER / 'review' / 'index.json', encoding='utf-8'))
     weg, minus = oordeel()

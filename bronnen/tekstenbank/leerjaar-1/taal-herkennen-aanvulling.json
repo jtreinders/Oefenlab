@@ -1,0 +1,4062 @@
+{
+  "items": [
+    {
+      "herkomst": "gegenereerd",
+      "bron": {
+        "auteur": "Oefenlab (AI-ondersteunde redactie)",
+        "uitgever": "Oefenlab",
+        "url": null,
+        "locatie": null,
+        "datum": null
+      },
+      "rechten": {
+        "status": "oorspronkelijke-redactionele-oefentekst",
+        "bewijs_url": null,
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "Oefenlab"
+      },
+      "docentreview_nodig": true,
+      "redactiestatus": "inhoud_gecontroleerd",
+      "uitgeschreven_brontekst": false,
+      "publicatievorm": "originele-oefentekst",
+      "id": "TH-LJ1-BETOOG-009",
+      "type": "betoog",
+      "titel": "Na de laatste bel",
+      "referentieniveau_inschatting": "1F",
+      "tekst": "De schoolbibliotheek sluit nu om drie uur. Dan zitten sommige leerlingen nog in de les. Wie na de les een boek kan lenen, hoeft zijn keuze niet in de korte pauze te maken.\n\nIk vind de naam van onze schoolbibliotheek grappig. In de bibliotheek kun je op je bus wachten zonder buiten in de regen te staan. Daarom moet de schoolbibliotheek tot vier uur openblijven.",
+      "woorden": 65,
+      "primair_tekstdoel": "overtuigen",
+      "context": "Fictieve oefensituatie, nieuw geschreven en geen authentieke publicatie.",
+      "opdracht": {
+        "vraag": "Markeer het standpunt, de argumenten en de mening die geen argument is.",
+        "modelantwoord": "Standpunt: Daarom moet de schoolbibliotheek tot vier uur openblijven. Argumenten: Wie na de les een boek kan lenen, hoeft zijn keuze niet in de korte pauze te maken. In de bibliotheek kun je op je bus wachten zonder buiten in de regen te staan. Losse mening: Ik vind de naam van onze schoolbibliotheek grappig.",
+        "feedback": "Het standpunt zegt wat de schrijver wil. Elk argument legt uit waarom. De losse mening laat een voorkeur zien, maar ondersteunt het standpunt niet."
+      },
+      "onderwerp": "schoolbibliotheek",
+      "tekstvorm": "lezersbrief",
+      "standpunt": "Daarom moet de schoolbibliotheek tot vier uur openblijven.",
+      "argumenten": [
+        "Wie na de les een boek kan lenen, hoeft zijn keuze niet in de korte pauze te maken.",
+        "In de bibliotheek kun je op je bus wachten zonder buiten in de regen te staan."
+      ],
+      "feit": "De schoolbibliotheek sluit nu om drie uur.",
+      "mening_geen_argument": "Ik vind de naam van onze schoolbibliotheek grappig.",
+      "feit_context": "controleerbaar binnen de fictieve oefensituatie"
+    },
+    {
+      "herkomst": "gegenereerd",
+      "bron": {
+        "auteur": "Oefenlab (AI-ondersteunde redactie)",
+        "uitgever": "Oefenlab",
+        "url": null,
+        "locatie": null,
+        "datum": null
+      },
+      "rechten": {
+        "status": "oorspronkelijke-redactionele-oefentekst",
+        "bewijs_url": null,
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "Oefenlab"
+      },
+      "docentreview_nodig": true,
+      "redactiestatus": "inhoud_gecontroleerd",
+      "uitgeschreven_brontekst": false,
+      "publicatievorm": "originele-oefentekst",
+      "id": "TH-LJ1-BETOOG-010",
+      "type": "betoog",
+      "titel": "Een lichtje lenen",
+      "referentieniveau_inschatting": "1F–2F",
+      "tekst": "Het achterlicht met de ronde kap vind ik het mooist. De school moet bij de conciërge leenlampjes voor fietsen neerleggen. Bij de fietsenstalling staat een kast met zes vakken.\n\nMet een leenlampje ben je op de donkere terugweg beter zichtbaar als je eigen lamp kapot is. Wie pas bij vertrek merkt dat het licht niet werkt, hoeft niemand te vragen om hem op te halen. Als iedereen het lampje de volgende ochtend terugbrengt, kunnen we met een kleine voorraad veel leerlingen helpen.",
+      "woorden": 82,
+      "primair_tekstdoel": "overtuigen",
+      "context": "Fictieve oefensituatie, nieuw geschreven en geen authentieke publicatie.",
+      "opdracht": {
+        "vraag": "Markeer het standpunt, de argumenten en de mening die geen argument is.",
+        "modelantwoord": "Standpunt: De school moet bij de conciërge leenlampjes voor fietsen neerleggen. Argumenten: Met een leenlampje ben je op de donkere terugweg beter zichtbaar als je eigen lamp kapot is. Wie pas bij vertrek merkt dat het licht niet werkt, hoeft niemand te vragen om hem op te halen. Als iedereen het lampje de volgende ochtend terugbrengt, kunnen we met een kleine voorraad veel leerlingen helpen. Losse mening: Het achterlicht met de ronde kap vind ik het mooist.",
+        "feedback": "Het standpunt zegt wat de schrijver wil. Elk argument legt uit waarom. De losse mening laat een voorkeur zien, maar ondersteunt het standpunt niet."
+      },
+      "onderwerp": "fietsen naar school",
+      "tekstvorm": "voorstel leerlingenraad",
+      "standpunt": "De school moet bij de conciërge leenlampjes voor fietsen neerleggen.",
+      "argumenten": [
+        "Met een leenlampje ben je op de donkere terugweg beter zichtbaar als je eigen lamp kapot is.",
+        "Wie pas bij vertrek merkt dat het licht niet werkt, hoeft niemand te vragen om hem op te halen.",
+        "Als iedereen het lampje de volgende ochtend terugbrengt, kunnen we met een kleine voorraad veel leerlingen helpen."
+      ],
+      "feit": "Bij de fietsenstalling staat een kast met zes vakken.",
+      "mening_geen_argument": "Het achterlicht met de ronde kap vind ik het mooist.",
+      "feit_context": "controleerbaar binnen de fictieve oefensituatie"
+    },
+    {
+      "herkomst": "gegenereerd",
+      "bron": {
+        "auteur": "Oefenlab (AI-ondersteunde redactie)",
+        "uitgever": "Oefenlab",
+        "url": null,
+        "locatie": null,
+        "datum": null
+      },
+      "rechten": {
+        "status": "oorspronkelijke-redactionele-oefentekst",
+        "bewijs_url": null,
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "Oefenlab"
+      },
+      "docentreview_nodig": true,
+      "redactiestatus": "inhoud_gecontroleerd",
+      "uitgeschreven_brontekst": false,
+      "publicatievorm": "originele-oefentekst",
+      "id": "TH-LJ1-BETOOG-011",
+      "type": "betoog",
+      "titel": "Een plek naast het veld",
+      "referentieniveau_inschatting": "1F",
+      "tekst": "Op het plein staan twee voetbaldoelen, maar er staat geen bank. Onze buurt heeft een zitbank naast het voetbalveld nodig. Dan kunnen mensen die niet lang kunnen staan toch rustig naar de wedstrijd kijken.\n\nIk vind het blauwe clubshirt mooier dan het gele. Spelers kunnen aan de kant zitten als ze even niet meedoen, zodat ze niet midden in de weg staan.",
+      "woorden": 62,
+      "primair_tekstdoel": "overtuigen",
+      "context": "Fictieve oefensituatie, nieuw geschreven en geen authentieke publicatie.",
+      "opdracht": {
+        "vraag": "Markeer het standpunt, de argumenten en de mening die geen argument is.",
+        "modelantwoord": "Standpunt: Onze buurt heeft een zitbank naast het voetbalveld nodig. Argumenten: Dan kunnen mensen die niet lang kunnen staan toch rustig naar de wedstrijd kijken. Spelers kunnen aan de kant zitten als ze even niet meedoen, zodat ze niet midden in de weg staan. Losse mening: Ik vind het blauwe clubshirt mooier dan het gele.",
+        "feedback": "Het standpunt zegt wat de schrijver wil. Elk argument legt uit waarom. De losse mening laat een voorkeur zien, maar ondersteunt het standpunt niet."
+      },
+      "onderwerp": "speelplein in de buurt",
+      "tekstvorm": "wijkbrief",
+      "standpunt": "Onze buurt heeft een zitbank naast het voetbalveld nodig.",
+      "argumenten": [
+        "Dan kunnen mensen die niet lang kunnen staan toch rustig naar de wedstrijd kijken.",
+        "Spelers kunnen aan de kant zitten als ze even niet meedoen, zodat ze niet midden in de weg staan."
+      ],
+      "feit": "Op het plein staan twee voetbaldoelen, maar er staat geen bank.",
+      "mening_geen_argument": "Ik vind het blauwe clubshirt mooier dan het gele.",
+      "feit_context": "controleerbaar binnen de fictieve oefensituatie"
+    },
+    {
+      "herkomst": "gegenereerd",
+      "bron": {
+        "auteur": "Oefenlab (AI-ondersteunde redactie)",
+        "uitgever": "Oefenlab",
+        "url": null,
+        "locatie": null,
+        "datum": null
+      },
+      "rechten": {
+        "status": "oorspronkelijke-redactionele-oefentekst",
+        "bewijs_url": null,
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "Oefenlab"
+      },
+      "docentreview_nodig": true,
+      "redactiestatus": "inhoud_gecontroleerd",
+      "uitgeschreven_brontekst": false,
+      "publicatievorm": "originele-oefentekst",
+      "id": "TH-LJ1-BETOOG-012",
+      "type": "betoog",
+      "titel": "De kast in het buurthuis",
+      "referentieniveau_inschatting": "2F",
+      "tekst": "Het buurthuis heeft op woensdag een vrije spreekkamer. Voor een klus van tien minuten hoef je geen boormachine te kopen als je er een kunt lenen. Persoonlijk vind ik oude gereedschapskisten altijd prachtig.\n\nMet een uitleenlijst is te zien wie een stuk gereedschap heeft en wanneer het terugkomt. Als buren spullen delen, hoeven minder mensen hetzelfde gereedschap thuis op te bergen. Laten we in het buurthuis een kast openen waar je gereedschap kunt lenen.",
+      "woorden": 74,
+      "primair_tekstdoel": "overtuigen",
+      "context": "Fictieve oefensituatie, nieuw geschreven en geen authentieke publicatie.",
+      "opdracht": {
+        "vraag": "Markeer het standpunt, de argumenten en de mening die geen argument is.",
+        "modelantwoord": "Standpunt: Laten we in het buurthuis een kast openen waar je gereedschap kunt lenen. Argumenten: Voor een klus van tien minuten hoef je geen boormachine te kopen als je er een kunt lenen. Met een uitleenlijst is te zien wie een stuk gereedschap heeft en wanneer het terugkomt. Als buren spullen delen, hoeven minder mensen hetzelfde gereedschap thuis op te bergen. Losse mening: Persoonlijk vind ik oude gereedschapskisten altijd prachtig.",
+        "feedback": "Het standpunt zegt wat de schrijver wil. Elk argument legt uit waarom. De losse mening laat een voorkeur zien, maar ondersteunt het standpunt niet."
+      },
+      "onderwerp": "gereedschap delen",
+      "tekstvorm": "wijkkrantbijdrage",
+      "standpunt": "Laten we in het buurthuis een kast openen waar je gereedschap kunt lenen.",
+      "argumenten": [
+        "Voor een klus van tien minuten hoef je geen boormachine te kopen als je er een kunt lenen.",
+        "Met een uitleenlijst is te zien wie een stuk gereedschap heeft en wanneer het terugkomt.",
+        "Als buren spullen delen, hoeven minder mensen hetzelfde gereedschap thuis op te bergen."
+      ],
+      "feit": "Het buurthuis heeft op woensdag een vrije spreekkamer.",
+      "mening_geen_argument": "Persoonlijk vind ik oude gereedschapskisten altijd prachtig.",
+      "feit_context": "controleerbaar binnen de fictieve oefensituatie"
+    },
+    {
+      "herkomst": "gegenereerd",
+      "bron": {
+        "auteur": "Oefenlab (AI-ondersteunde redactie)",
+        "uitgever": "Oefenlab",
+        "url": null,
+        "locatie": null,
+        "datum": null
+      },
+      "rechten": {
+        "status": "oorspronkelijke-redactionele-oefentekst",
+        "bewijs_url": null,
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "Oefenlab"
+      },
+      "docentreview_nodig": true,
+      "redactiestatus": "inhoud_gecontroleerd",
+      "uitgeschreven_brontekst": false,
+      "publicatievorm": "originele-oefentekst",
+      "id": "TH-LJ1-BETOOG-013",
+      "type": "betoog",
+      "titel": "Een open podium",
+      "referentieniveau_inschatting": "1F–2F",
+      "tekst": "Op vrijdagmiddag is de aula een uur vrij. Zonder cijfer durven ook leerlingen die nog maar net met muziek zijn begonnen iets te laten horen. Van het optreden op vrijdag moet de school geen toets maken.\n\nIk luister zelf het liefst naar liedjes met een saxofoon. Als de middag geen toets is, kunnen leerlingen ook meedoen met een gedicht of een goocheltruc die niet bij het lesprogramma hoort.",
+      "woorden": 68,
+      "primair_tekstdoel": "overtuigen",
+      "context": "Fictieve oefensituatie, nieuw geschreven en geen authentieke publicatie.",
+      "opdracht": {
+        "vraag": "Markeer het standpunt, de argumenten en de mening die geen argument is.",
+        "modelantwoord": "Standpunt: Van het optreden op vrijdag moet de school geen toets maken. Argumenten: Zonder cijfer durven ook leerlingen die nog maar net met muziek zijn begonnen iets te laten horen. Als de middag geen toets is, kunnen leerlingen ook meedoen met een gedicht of een goocheltruc die niet bij het lesprogramma hoort. Losse mening: Ik luister zelf het liefst naar liedjes met een saxofoon.",
+        "feedback": "Het standpunt zegt wat de schrijver wil. Elk argument legt uit waarom. De losse mening laat een voorkeur zien, maar ondersteunt het standpunt niet."
+      },
+      "onderwerp": "optreden op school",
+      "tekstvorm": "betoog voor de schoolkrant",
+      "standpunt": "Van het optreden op vrijdag moet de school geen toets maken.",
+      "argumenten": [
+        "Zonder cijfer durven ook leerlingen die nog maar net met muziek zijn begonnen iets te laten horen.",
+        "Als de middag geen toets is, kunnen leerlingen ook meedoen met een gedicht of een goocheltruc die niet bij het lesprogramma hoort."
+      ],
+      "feit": "Op vrijdagmiddag is de aula een uur vrij.",
+      "mening_geen_argument": "Ik luister zelf het liefst naar liedjes met een saxofoon.",
+      "feit_context": "controleerbaar binnen de fictieve oefensituatie"
+    },
+    {
+      "herkomst": "gegenereerd",
+      "bron": {
+        "auteur": "Oefenlab (AI-ondersteunde redactie)",
+        "uitgever": "Oefenlab",
+        "url": null,
+        "locatie": null,
+        "datum": null
+      },
+      "rechten": {
+        "status": "oorspronkelijke-redactionele-oefentekst",
+        "bewijs_url": null,
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "Oefenlab"
+      },
+      "docentreview_nodig": true,
+      "redactiestatus": "inhoud_gecontroleerd",
+      "uitgeschreven_brontekst": false,
+      "publicatievorm": "originele-oefentekst",
+      "id": "TH-LJ1-BETOOG-014",
+      "type": "betoog",
+      "titel": "Eerst proberen",
+      "referentieniveau_inschatting": "1F–2F",
+      "tekst": "Onze sportclub moet beginners de eerste maand gratis materiaal lenen. Als ouders niet vooraf spullen hoeven te kopen, kunnen meer kinderen uitproberen of de sport bij ze past. De nieuwe clubmascotte is veel leuker dan de vorige.\n\nDe club bewaart leenmateriaal in een kast naast de ingang. Een trainer kan een passend exemplaar uitzoeken, zodat een beginner niet met spullen van de verkeerde maat speelt. Met een vaste leenperiode weet het volgende groepje wanneer de spullen weer vrij zijn.",
+      "woorden": 79,
+      "primair_tekstdoel": "overtuigen",
+      "context": "Fictieve oefensituatie, nieuw geschreven en geen authentieke publicatie.",
+      "opdracht": {
+        "vraag": "Markeer het standpunt, de argumenten en de mening die geen argument is.",
+        "modelantwoord": "Standpunt: Onze sportclub moet beginners de eerste maand gratis materiaal lenen. Argumenten: Als ouders niet vooraf spullen hoeven te kopen, kunnen meer kinderen uitproberen of de sport bij ze past. Een trainer kan een passend exemplaar uitzoeken, zodat een beginner niet met spullen van de verkeerde maat speelt. Met een vaste leenperiode weet het volgende groepje wanneer de spullen weer vrij zijn. Losse mening: De nieuwe clubmascotte is veel leuker dan de vorige.",
+        "feedback": "Het standpunt zegt wat de schrijver wil. Elk argument legt uit waarom. De losse mening laat een voorkeur zien, maar ondersteunt het standpunt niet."
+      },
+      "onderwerp": "materiaal lenen bij de sportclub",
+      "tekstvorm": "online clubbericht",
+      "standpunt": "Onze sportclub moet beginners de eerste maand gratis materiaal lenen.",
+      "argumenten": [
+        "Als ouders niet vooraf spullen hoeven te kopen, kunnen meer kinderen uitproberen of de sport bij ze past.",
+        "Een trainer kan een passend exemplaar uitzoeken, zodat een beginner niet met spullen van de verkeerde maat speelt.",
+        "Met een vaste leenperiode weet het volgende groepje wanneer de spullen weer vrij zijn."
+      ],
+      "feit": "De club bewaart leenmateriaal in een kast naast de ingang.",
+      "mening_geen_argument": "De nieuwe clubmascotte is veel leuker dan de vorige.",
+      "feit_context": "controleerbaar binnen de fictieve oefensituatie"
+    },
+    {
+      "herkomst": "gegenereerd",
+      "bron": {
+        "auteur": "Oefenlab (AI-ondersteunde redactie)",
+        "uitgever": "Oefenlab",
+        "url": null,
+        "locatie": null,
+        "datum": null
+      },
+      "rechten": {
+        "status": "oorspronkelijke-redactionele-oefentekst",
+        "bewijs_url": null,
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "Oefenlab"
+      },
+      "docentreview_nodig": true,
+      "redactiestatus": "inhoud_gecontroleerd",
+      "uitgeschreven_brontekst": false,
+      "publicatievorm": "originele-oefentekst",
+      "id": "TH-LJ1-BETOOG-015",
+      "type": "betoog",
+      "titel": "Licht waar het nodig is",
+      "referentieniveau_inschatting": "2F",
+      "tekst": "Langs het voetpad staan vijf lampen; aan de rand van het gras staan er drie. Langs het pad blijft er licht voor wie in het donker naar huis loopt. Laat na elf uur alleen de lampen langs het voetpad branden.\n\nLampjes boven het lege grasveld kosten dan geen stroom meer. Ik vind het park in de herfst het mooist. Als er bij de huizen minder lampen branden, schijnt er ook minder licht bij bewoners naar binnen.",
+      "woorden": 76,
+      "primair_tekstdoel": "overtuigen",
+      "context": "Fictieve oefensituatie, nieuw geschreven en geen authentieke publicatie.",
+      "opdracht": {
+        "vraag": "Markeer het standpunt, de argumenten en de mening die geen argument is.",
+        "modelantwoord": "Standpunt: Laat na elf uur alleen de lampen langs het voetpad branden. Argumenten: Langs het pad blijft er licht voor wie in het donker naar huis loopt. Lampjes boven het lege grasveld kosten dan geen stroom meer. Als er bij de huizen minder lampen branden, schijnt er ook minder licht bij bewoners naar binnen. Losse mening: Ik vind het park in de herfst het mooist.",
+        "feedback": "Het standpunt zegt wat de schrijver wil. Elk argument legt uit waarom. De losse mening laat een voorkeur zien, maar ondersteunt het standpunt niet."
+      },
+      "onderwerp": "verlichting in het park",
+      "tekstvorm": "zienswijze in bewonerskrant",
+      "standpunt": "Laat na elf uur alleen de lampen langs het voetpad branden.",
+      "argumenten": [
+        "Langs het pad blijft er licht voor wie in het donker naar huis loopt.",
+        "Lampjes boven het lege grasveld kosten dan geen stroom meer.",
+        "Als er bij de huizen minder lampen branden, schijnt er ook minder licht bij bewoners naar binnen."
+      ],
+      "feit": "Langs het voetpad staan vijf lampen; aan de rand van het gras staan er drie.",
+      "mening_geen_argument": "Ik vind het park in de herfst het mooist.",
+      "feit_context": "controleerbaar binnen de fictieve oefensituatie"
+    },
+    {
+      "herkomst": "gegenereerd",
+      "bron": {
+        "auteur": "Oefenlab (AI-ondersteunde redactie)",
+        "uitgever": "Oefenlab",
+        "url": null,
+        "locatie": null,
+        "datum": null
+      },
+      "rechten": {
+        "status": "oorspronkelijke-redactionele-oefentekst",
+        "bewijs_url": null,
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "Oefenlab"
+      },
+      "docentreview_nodig": true,
+      "redactiestatus": "inhoud_gecontroleerd",
+      "uitgeschreven_brontekst": false,
+      "publicatievorm": "originele-oefentekst",
+      "id": "TH-LJ1-BETOOG-016",
+      "type": "betoog",
+      "titel": "Een slok water",
+      "referentieniveau_inschatting": "1F",
+      "tekst": "De enige kraan voor leerlingen staat nu naast het gymlokaal. Wie in de kantine een fles kan vullen, hoeft halverwege de pauze niet helemaal naar de gymzaal te lopen.\n\nIk vind de tekening op mijn drinkfles leuk. Als je je fles kunt bijvullen, hoef je onderweg geen nieuw flesje te kopen. Er moet een drinkwaterkraan in de kantine komen.",
+      "woorden": 59,
+      "primair_tekstdoel": "overtuigen",
+      "context": "Fictieve oefensituatie, nieuw geschreven en geen authentieke publicatie.",
+      "opdracht": {
+        "vraag": "Markeer het standpunt, de argumenten en de mening die geen argument is.",
+        "modelantwoord": "Standpunt: Er moet een drinkwaterkraan in de kantine komen. Argumenten: Wie in de kantine een fles kan vullen, hoeft halverwege de pauze niet helemaal naar de gymzaal te lopen. Als je je fles kunt bijvullen, hoef je onderweg geen nieuw flesje te kopen. Losse mening: Ik vind de tekening op mijn drinkfles leuk.",
+        "feedback": "Het standpunt zegt wat de schrijver wil. Elk argument legt uit waarom. De losse mening laat een voorkeur zien, maar ondersteunt het standpunt niet."
+      },
+      "onderwerp": "drinkwater op school",
+      "tekstvorm": "voorstel voor de kantine",
+      "standpunt": "Er moet een drinkwaterkraan in de kantine komen.",
+      "argumenten": [
+        "Wie in de kantine een fles kan vullen, hoeft halverwege de pauze niet helemaal naar de gymzaal te lopen.",
+        "Als je je fles kunt bijvullen, hoef je onderweg geen nieuw flesje te kopen."
+      ],
+      "feit": "De enige kraan voor leerlingen staat nu naast het gymlokaal.",
+      "mening_geen_argument": "Ik vind de tekening op mijn drinkfles leuk.",
+      "feit_context": "controleerbaar binnen de fictieve oefensituatie"
+    },
+    {
+      "herkomst": "gegenereerd",
+      "bron": {
+        "auteur": "Oefenlab (AI-ondersteunde redactie)",
+        "uitgever": "Oefenlab",
+        "url": null,
+        "locatie": null,
+        "datum": null
+      },
+      "rechten": {
+        "status": "oorspronkelijke-redactionele-oefentekst",
+        "bewijs_url": null,
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "Oefenlab"
+      },
+      "docentreview_nodig": true,
+      "redactiestatus": "inhoud_gecontroleerd",
+      "uitgeschreven_brontekst": false,
+      "publicatievorm": "originele-oefentekst",
+      "id": "TH-LJ1-BETOOG-017",
+      "type": "betoog",
+      "titel": "Je weg vinden in het museum",
+      "referentieniveau_inschatting": "1F–2F",
+      "tekst": "Het museum moet naar keuze ook een papieren plattegrond aanbieden. Op dit moment hangt naast de kassa alleen een bord met een QR-code.\n\nMet een papieren kaart kan een bezoeker zonder smartphone de zalen zelf vinden. Een klas kan op één opengevouwen kaart samen bekijken waar de volgende zaal is. Mijn favoriete schilderij is dat van de twee eenden.",
+      "woorden": 59,
+      "primair_tekstdoel": "overtuigen",
+      "context": "Fictieve oefensituatie, nieuw geschreven en geen authentieke publicatie.",
+      "opdracht": {
+        "vraag": "Markeer het standpunt, de argumenten en de mening die geen argument is.",
+        "modelantwoord": "Standpunt: Het museum moet naar keuze ook een papieren plattegrond aanbieden. Argumenten: Met een papieren kaart kan een bezoeker zonder smartphone de zalen zelf vinden. Een klas kan op één opengevouwen kaart samen bekijken waar de volgende zaal is. Losse mening: Mijn favoriete schilderij is dat van de twee eenden.",
+        "feedback": "Het standpunt zegt wat de schrijver wil. Elk argument legt uit waarom. De losse mening laat een voorkeur zien, maar ondersteunt het standpunt niet."
+      },
+      "onderwerp": "papieren plattegrond",
+      "tekstvorm": "bezoekersbrief",
+      "standpunt": "Het museum moet naar keuze ook een papieren plattegrond aanbieden.",
+      "argumenten": [
+        "Met een papieren kaart kan een bezoeker zonder smartphone de zalen zelf vinden.",
+        "Een klas kan op één opengevouwen kaart samen bekijken waar de volgende zaal is."
+      ],
+      "feit": "Op dit moment hangt naast de kassa alleen een bord met een QR-code.",
+      "mening_geen_argument": "Mijn favoriete schilderij is dat van de twee eenden.",
+      "feit_context": "controleerbaar binnen de fictieve oefensituatie"
+    },
+    {
+      "herkomst": "gegenereerd",
+      "bron": {
+        "auteur": "Oefenlab (AI-ondersteunde redactie)",
+        "uitgever": "Oefenlab",
+        "url": null,
+        "locatie": null,
+        "datum": null
+      },
+      "rechten": {
+        "status": "oorspronkelijke-redactionele-oefentekst",
+        "bewijs_url": null,
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "Oefenlab"
+      },
+      "docentreview_nodig": true,
+      "redactiestatus": "inhoud_gecontroleerd",
+      "uitgeschreven_brontekst": false,
+      "publicatievorm": "originele-oefentekst",
+      "id": "TH-LJ1-BETOOG-018",
+      "type": "betoog",
+      "titel": "Een uur erbij",
+      "referentieniveau_inschatting": "1F–2F",
+      "tekst": "De ruilmarkt sluit op zaterdag om twaalf uur. Met een later sluitingsuur kunnen mensen die op zaterdagochtend werken na hun dienst nog komen. De ruilmarkt moet tot één uur openblijven.\n\nIk vind groene boodschappentassen het leukst. Met een uur extra kunnen bezoekers zich beter over de ochtend verspreiden en hoeft niet iedereen tegelijk naar binnen. Spullen die langer op tafel liggen, hebben meer kans om een nieuwe eigenaar te vinden.",
+      "woorden": 70,
+      "primair_tekstdoel": "overtuigen",
+      "context": "Fictieve oefensituatie, nieuw geschreven en geen authentieke publicatie.",
+      "opdracht": {
+        "vraag": "Markeer het standpunt, de argumenten en de mening die geen argument is.",
+        "modelantwoord": "Standpunt: De ruilmarkt moet tot één uur openblijven. Argumenten: Met een later sluitingsuur kunnen mensen die op zaterdagochtend werken na hun dienst nog komen. Met een uur extra kunnen bezoekers zich beter over de ochtend verspreiden en hoeft niet iedereen tegelijk naar binnen. Spullen die langer op tafel liggen, hebben meer kans om een nieuwe eigenaar te vinden. Losse mening: Ik vind groene boodschappentassen het leukst.",
+        "feedback": "Het standpunt zegt wat de schrijver wil. Elk argument legt uit waarom. De losse mening laat een voorkeur zien, maar ondersteunt het standpunt niet."
+      },
+      "onderwerp": "openingstijden van een ruilmarkt",
+      "tekstvorm": "oproep in de wijkkrant",
+      "standpunt": "De ruilmarkt moet tot één uur openblijven.",
+      "argumenten": [
+        "Met een later sluitingsuur kunnen mensen die op zaterdagochtend werken na hun dienst nog komen.",
+        "Met een uur extra kunnen bezoekers zich beter over de ochtend verspreiden en hoeft niet iedereen tegelijk naar binnen.",
+        "Spullen die langer op tafel liggen, hebben meer kans om een nieuwe eigenaar te vinden."
+      ],
+      "feit": "De ruilmarkt sluit op zaterdag om twaalf uur.",
+      "mening_geen_argument": "Ik vind groene boodschappentassen het leukst.",
+      "feit_context": "controleerbaar binnen de fictieve oefensituatie"
+    },
+    {
+      "herkomst": "gegenereerd",
+      "bron": {
+        "auteur": "Oefenlab (AI-ondersteunde redactie)",
+        "uitgever": "Oefenlab",
+        "url": null,
+        "locatie": null,
+        "datum": null
+      },
+      "rechten": {
+        "status": "oorspronkelijke-redactionele-oefentekst",
+        "bewijs_url": null,
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "Oefenlab"
+      },
+      "docentreview_nodig": true,
+      "redactiestatus": "inhoud_gecontroleerd",
+      "uitgeschreven_brontekst": false,
+      "publicatievorm": "originele-oefentekst",
+      "id": "TH-LJ1-BETOOG-019",
+      "type": "betoog",
+      "titel": "Samen naar de sporthal",
+      "referentieniveau_inschatting": "2F",
+      "tekst": "De tegels bij de ingang vind ik eerlijk gezegd saai. Op de kaart staan twee fietsroutes naar de sporthal. Langs het kanaal hoeven fietsers geen druk kruispunt over te steken.\n\nOp dat fietspad kunnen begeleiders de hele groep overzien doordat er weinig bochten zijn. Voor onze sportdag moet de klas via het kanaal fietsen.",
+      "woorden": 54,
+      "primair_tekstdoel": "overtuigen",
+      "context": "Fictieve oefensituatie, nieuw geschreven en geen authentieke publicatie.",
+      "opdracht": {
+        "vraag": "Markeer het standpunt, de argumenten en de mening die geen argument is.",
+        "modelantwoord": "Standpunt: Voor onze sportdag moet de klas via het kanaal fietsen. Argumenten: Langs het kanaal hoeven fietsers geen druk kruispunt over te steken. Op dat fietspad kunnen begeleiders de hele groep overzien doordat er weinig bochten zijn. Losse mening: De tegels bij de ingang vind ik eerlijk gezegd saai.",
+        "feedback": "Het standpunt zegt wat de schrijver wil. Elk argument legt uit waarom. De losse mening laat een voorkeur zien, maar ondersteunt het standpunt niet."
+      },
+      "onderwerp": "een fietsroute kiezen",
+      "tekstvorm": "spreektekst jeugdoverleg",
+      "standpunt": "Voor onze sportdag moet de klas via het kanaal fietsen.",
+      "argumenten": [
+        "Langs het kanaal hoeven fietsers geen druk kruispunt over te steken.",
+        "Op dat fietspad kunnen begeleiders de hele groep overzien doordat er weinig bochten zijn."
+      ],
+      "feit": "Op de kaart staan twee fietsroutes naar de sporthal.",
+      "mening_geen_argument": "De tegels bij de ingang vind ik eerlijk gezegd saai.",
+      "feit_context": "controleerbaar binnen de fictieve oefensituatie"
+    },
+    {
+      "herkomst": "gegenereerd",
+      "bron": {
+        "auteur": "Oefenlab (AI-ondersteunde redactie)",
+        "uitgever": "Oefenlab",
+        "url": null,
+        "locatie": null,
+        "datum": null
+      },
+      "rechten": {
+        "status": "oorspronkelijke-redactionele-oefentekst",
+        "bewijs_url": null,
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "Oefenlab"
+      },
+      "docentreview_nodig": true,
+      "redactiestatus": "inhoud_gecontroleerd",
+      "uitgeschreven_brontekst": false,
+      "publicatievorm": "originele-oefentekst",
+      "id": "TH-LJ1-BETOOG-020",
+      "type": "betoog",
+      "titel": "Eerst samen spelen",
+      "referentieniveau_inschatting": "1F–2F",
+      "tekst": "Op spelavond moeten we de eerste ronde spelen zonder teams te kiezen. Een spelavond begint bij ons om zeven uur. Wie voor het eerst komt, hoeft dan niet te wachten tot iemand hem in een team vraagt.\n\nHet doosje van het kaartspel ziet er ouderwets uit. Als iedereen samen begint, horen nieuwe spelers dezelfde uitleg over de regels. Na een ronde kennen deelnemers elkaar al een beetje en kunnen ze bewuster kiezen met wie ze verder spelen.",
+      "woorden": 77,
+      "primair_tekstdoel": "overtuigen",
+      "context": "Fictieve oefensituatie, nieuw geschreven en geen authentieke publicatie.",
+      "opdracht": {
+        "vraag": "Markeer het standpunt, de argumenten en de mening die geen argument is.",
+        "modelantwoord": "Standpunt: Op spelavond moeten we de eerste ronde spelen zonder teams te kiezen. Argumenten: Wie voor het eerst komt, hoeft dan niet te wachten tot iemand hem in een team vraagt. Als iedereen samen begint, horen nieuwe spelers dezelfde uitleg over de regels. Na een ronde kennen deelnemers elkaar al een beetje en kunnen ze bewuster kiezen met wie ze verder spelen. Losse mening: Het doosje van het kaartspel ziet er ouderwets uit.",
+        "feedback": "Het standpunt zegt wat de schrijver wil. Elk argument legt uit waarom. De losse mening laat een voorkeur zien, maar ondersteunt het standpunt niet."
+      },
+      "onderwerp": "spelavond van de jeugdclub",
+      "tekstvorm": "bericht voor jeugdclub",
+      "standpunt": "Op spelavond moeten we de eerste ronde spelen zonder teams te kiezen.",
+      "argumenten": [
+        "Wie voor het eerst komt, hoeft dan niet te wachten tot iemand hem in een team vraagt.",
+        "Als iedereen samen begint, horen nieuwe spelers dezelfde uitleg over de regels.",
+        "Na een ronde kennen deelnemers elkaar al een beetje en kunnen ze bewuster kiezen met wie ze verder spelen."
+      ],
+      "feit": "Een spelavond begint bij ons om zeven uur.",
+      "mening_geen_argument": "Het doosje van het kaartspel ziet er ouderwets uit.",
+      "feit_context": "controleerbaar binnen de fictieve oefensituatie"
+    },
+    {
+      "herkomst": "bewerkt",
+      "bron": {
+        "auteur": "CommunicatieRijk",
+        "uitgever": "CommunicatieRijk",
+        "url": "https://www.communicatierijk.nl/vakkennis/taalkompas/tekstsoorten/burgerbrief/voorbeeld-van-een-burgerbrief",
+        "locatie": "Voorbeeld van een burgerbrief; voorbeeld over onderzoek naar verkiezingen",
+        "datum": null
+      },
+      "rechten": {
+        "status": "open-bron-bewerking",
+        "licentie": "CC0-1.0",
+        "bewijs_url": "https://www.communicatierijk.nl/service/copyright",
+        "gecontroleerd": "2026-12-08",
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "CommunicatieRijk; bewerking Oefenlab"
+      },
+      "docentreview_nodig": true,
+      "redactiestatus": "inhoud_gecontroleerd",
+      "uitgeschreven_brontekst": false,
+      "publicatievorm": "bewerkt-open-bronvoorbeeld",
+      "id": "TH-LJ1-REGISTER-009-F",
+      "type": "formeel",
+      "titel": "Een verkiezingsvragenlijst op papier",
+      "referentieniveau_inschatting": "1F–2F",
+      "tekst": "Beste mevrouw Van Dijk,\n\nOns onderzoek naar de verkiezingen staat op internet. Wilt u de vragen op papier ontvangen? Bel op een werkdag tussen 9 en 17 uur. Dan kunnen wij de vragenlijst per post toesturen.\n\nMet vriendelijke groet,\nSanne",
+      "woorden": 40,
+      "primair_tekstdoel": "register herkennen",
+      "context": "Bekort en herschreven naar twee registers, met fictieve namen.",
+      "opdracht": {
+        "vraag": "Markeer de aanhef, aanspreekvorm, afsluiting en een woord of woordgroep die bij dit register past.",
+        "modelantwoord": "Beste mevrouw Van Dijk,; Wilt u; Met vriendelijke groet,; per post toesturen",
+        "feedback": "Let op hoe de schrijver de lezer begroet, aanspreekt en afscheid neemt. Ook de woordkeuze geeft een aanwijzing."
+      },
+      "paar_id": "TH-LJ1-REGISTER-009",
+      "situatie": "Een verkiezingsvragenlijst op papier",
+      "tekstvorm": "brief",
+      "markeringen": {
+        "aanhef": "Beste mevrouw Van Dijk,",
+        "aanspreekvorm": "Wilt u",
+        "afsluiting": "Met vriendelijke groet,",
+        "woordkeuze": "per post toesturen"
+      }
+    },
+    {
+      "herkomst": "bewerkt",
+      "bron": {
+        "auteur": "CommunicatieRijk",
+        "uitgever": "CommunicatieRijk",
+        "url": "https://www.communicatierijk.nl/vakkennis/taalkompas/tekstsoorten/burgerbrief/voorbeeld-van-een-burgerbrief",
+        "locatie": "Voorbeeld van een burgerbrief; voorbeeld over onderzoek naar verkiezingen",
+        "datum": null
+      },
+      "rechten": {
+        "status": "open-bron-bewerking",
+        "licentie": "CC0-1.0",
+        "bewijs_url": "https://www.communicatierijk.nl/service/copyright",
+        "gecontroleerd": "2026-12-08",
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "CommunicatieRijk; bewerking Oefenlab"
+      },
+      "docentreview_nodig": true,
+      "redactiestatus": "inhoud_gecontroleerd",
+      "uitgeschreven_brontekst": false,
+      "publicatievorm": "bewerkt-open-bronvoorbeeld",
+      "id": "TH-LJ1-REGISTER-009-I",
+      "type": "informeel",
+      "titel": "Een verkiezingsvragenlijst op papier",
+      "referentieniveau_inschatting": "1F–2F",
+      "tekst": "Hoi Eva,\n\nOns onderzoek naar de verkiezingen staat op internet. Wil je de vragen liever op papier? Bel op een werkdag tussen 9 en 17 uur. Dan doen we de vragenlijst voor je op de bus.\n\nGroetjes,\nSanne",
+      "woorden": 38,
+      "primair_tekstdoel": "register herkennen",
+      "context": "Bekort en herschreven naar twee registers, met fictieve namen.",
+      "opdracht": {
+        "vraag": "Markeer de aanhef, aanspreekvorm, afsluiting en een woord of woordgroep die bij dit register past.",
+        "modelantwoord": "Hoi Eva,; Wil je; Groetjes,; op de bus",
+        "feedback": "Let op hoe de schrijver de lezer begroet, aanspreekt en afscheid neemt. Ook de woordkeuze geeft een aanwijzing."
+      },
+      "paar_id": "TH-LJ1-REGISTER-009",
+      "situatie": "Een verkiezingsvragenlijst op papier",
+      "tekstvorm": "brief",
+      "markeringen": {
+        "aanhef": "Hoi Eva,",
+        "aanspreekvorm": "Wil je",
+        "afsluiting": "Groetjes,",
+        "woordkeuze": "op de bus"
+      }
+    },
+    {
+      "herkomst": "gegenereerd",
+      "bron": {
+        "auteur": "Oefenlab (AI-ondersteunde redactie)",
+        "uitgever": "Oefenlab",
+        "url": null,
+        "locatie": null,
+        "datum": null
+      },
+      "rechten": {
+        "status": "oorspronkelijke-redactionele-oefentekst",
+        "bewijs_url": null,
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "Oefenlab"
+      },
+      "docentreview_nodig": true,
+      "redactiestatus": "inhoud_gecontroleerd",
+      "uitgeschreven_brontekst": false,
+      "publicatievorm": "originele-oefentekst",
+      "id": "TH-LJ1-REGISTER-010-F",
+      "type": "formeel",
+      "titel": "Een plek bij een rondleiding",
+      "referentieniveau_inschatting": "1F–2F",
+      "tekst": "Geachte heer Polman,\n\nVoor de rondleiding op zaterdag om 11 uur zijn er nog drie plaatsen. Kunt u vóór vrijdag doorgeven met hoeveel personen u komt? Dan reserveer ik de plaatsen.\n\nMet vriendelijke groet,\nTess",
+      "woorden": 35,
+      "primair_tekstdoel": "register herkennen",
+      "context": "Fictieve oefensituatie, nieuw geschreven en geen authentieke publicatie.",
+      "opdracht": {
+        "vraag": "Markeer de aanhef, aanspreekvorm, afsluiting en een woord of woordgroep die bij dit register past.",
+        "modelantwoord": "Geachte heer Polman,; Kunt u; Met vriendelijke groet,; reserveer ik de plaatsen",
+        "feedback": "Let op hoe de schrijver de lezer begroet, aanspreekt en afscheid neemt. Ook de woordkeuze geeft een aanwijzing."
+      },
+      "paar_id": "TH-LJ1-REGISTER-010",
+      "situatie": "Een plek bij een rondleiding",
+      "tekstvorm": "e-mail",
+      "markeringen": {
+        "aanhef": "Geachte heer Polman,",
+        "aanspreekvorm": "Kunt u",
+        "afsluiting": "Met vriendelijke groet,",
+        "woordkeuze": "reserveer ik de plaatsen"
+      }
+    },
+    {
+      "herkomst": "gegenereerd",
+      "bron": {
+        "auteur": "Oefenlab (AI-ondersteunde redactie)",
+        "uitgever": "Oefenlab",
+        "url": null,
+        "locatie": null,
+        "datum": null
+      },
+      "rechten": {
+        "status": "oorspronkelijke-redactionele-oefentekst",
+        "bewijs_url": null,
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "Oefenlab"
+      },
+      "docentreview_nodig": true,
+      "redactiestatus": "inhoud_gecontroleerd",
+      "uitgeschreven_brontekst": false,
+      "publicatievorm": "originele-oefentekst",
+      "id": "TH-LJ1-REGISTER-010-I",
+      "type": "informeel",
+      "titel": "Een plek bij een rondleiding",
+      "referentieniveau_inschatting": "1F–2F",
+      "tekst": "Hoi Peter,\n\nVoor de rondleiding op zaterdag om 11 uur zijn er nog drie plekken. Kun je vóór vrijdag zeggen met hoeveel mensen je komt? Dan houd ik die plekken vrij.\n\nGroetjes,\nTess",
+      "woorden": 33,
+      "primair_tekstdoel": "register herkennen",
+      "context": "Fictieve oefensituatie, nieuw geschreven en geen authentieke publicatie.",
+      "opdracht": {
+        "vraag": "Markeer de aanhef, aanspreekvorm, afsluiting en een woord of woordgroep die bij dit register past.",
+        "modelantwoord": "Hoi Peter,; Kun je; Groetjes,; houd ik die plekken vrij",
+        "feedback": "Let op hoe de schrijver de lezer begroet, aanspreekt en afscheid neemt. Ook de woordkeuze geeft een aanwijzing."
+      },
+      "paar_id": "TH-LJ1-REGISTER-010",
+      "situatie": "Een plek bij een rondleiding",
+      "tekstvorm": "e-mail",
+      "markeringen": {
+        "aanhef": "Hoi Peter,",
+        "aanspreekvorm": "Kun je",
+        "afsluiting": "Groetjes,",
+        "woordkeuze": "houd ik die plekken vrij"
+      }
+    },
+    {
+      "herkomst": "gegenereerd",
+      "bron": {
+        "auteur": "Oefenlab (AI-ondersteunde redactie)",
+        "uitgever": "Oefenlab",
+        "url": null,
+        "locatie": null,
+        "datum": null
+      },
+      "rechten": {
+        "status": "oorspronkelijke-redactionele-oefentekst",
+        "bewijs_url": null,
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "Oefenlab"
+      },
+      "docentreview_nodig": true,
+      "redactiestatus": "inhoud_gecontroleerd",
+      "uitgeschreven_brontekst": false,
+      "publicatievorm": "originele-oefentekst",
+      "id": "TH-LJ1-REGISTER-011-F",
+      "type": "formeel",
+      "titel": "Een andere kleedkamer",
+      "referentieniveau_inschatting": "1F–2F",
+      "tekst": "Beste meneer Yilmaz,\n\nZondag is kleedkamer 2 gesloten. Wilt u vóór de wedstrijd gebruikmaken van kleedkamer 4? Die ruimte ligt naast de kantine.\n\nMet vriendelijke groet,\nBo",
+      "woorden": 27,
+      "primair_tekstdoel": "register herkennen",
+      "context": "Fictieve oefensituatie, nieuw geschreven en geen authentieke publicatie.",
+      "opdracht": {
+        "vraag": "Markeer de aanhef, aanspreekvorm, afsluiting en een woord of woordgroep die bij dit register past.",
+        "modelantwoord": "Beste meneer Yilmaz,; Wilt u; Met vriendelijke groet,; gebruikmaken van",
+        "feedback": "Let op hoe de schrijver de lezer begroet, aanspreekt en afscheid neemt. Ook de woordkeuze geeft een aanwijzing."
+      },
+      "paar_id": "TH-LJ1-REGISTER-011",
+      "situatie": "Een andere kleedkamer",
+      "tekstvorm": "kort bericht",
+      "markeringen": {
+        "aanhef": "Beste meneer Yilmaz,",
+        "aanspreekvorm": "Wilt u",
+        "afsluiting": "Met vriendelijke groet,",
+        "woordkeuze": "gebruikmaken van"
+      }
+    },
+    {
+      "herkomst": "gegenereerd",
+      "bron": {
+        "auteur": "Oefenlab (AI-ondersteunde redactie)",
+        "uitgever": "Oefenlab",
+        "url": null,
+        "locatie": null,
+        "datum": null
+      },
+      "rechten": {
+        "status": "oorspronkelijke-redactionele-oefentekst",
+        "bewijs_url": null,
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "Oefenlab"
+      },
+      "docentreview_nodig": true,
+      "redactiestatus": "inhoud_gecontroleerd",
+      "uitgeschreven_brontekst": false,
+      "publicatievorm": "originele-oefentekst",
+      "id": "TH-LJ1-REGISTER-011-I",
+      "type": "informeel",
+      "titel": "Een andere kleedkamer",
+      "referentieniveau_inschatting": "1F–2F",
+      "tekst": "Ha Emre,\n\nZondag is kleedkamer 2 dicht. Wil je vóór de wedstrijd naar kleedkamer 4 gaan? Die zit naast de kantine.\n\nGroet!\nBo",
+      "woorden": 23,
+      "primair_tekstdoel": "register herkennen",
+      "context": "Fictieve oefensituatie, nieuw geschreven en geen authentieke publicatie.",
+      "opdracht": {
+        "vraag": "Markeer de aanhef, aanspreekvorm, afsluiting en een woord of woordgroep die bij dit register past.",
+        "modelantwoord": "Ha Emre,; Wil je; Groet!; Die zit naast de kantine.",
+        "feedback": "Let op hoe de schrijver de lezer begroet, aanspreekt en afscheid neemt. Ook de woordkeuze geeft een aanwijzing."
+      },
+      "paar_id": "TH-LJ1-REGISTER-011",
+      "situatie": "Een andere kleedkamer",
+      "tekstvorm": "kort bericht",
+      "markeringen": {
+        "aanhef": "Ha Emre,",
+        "aanspreekvorm": "Wil je",
+        "afsluiting": "Groet!",
+        "woordkeuze": "Die zit naast de kantine."
+      }
+    },
+    {
+      "herkomst": "gegenereerd",
+      "bron": {
+        "auteur": "Oefenlab (AI-ondersteunde redactie)",
+        "uitgever": "Oefenlab",
+        "url": null,
+        "locatie": null,
+        "datum": null
+      },
+      "rechten": {
+        "status": "oorspronkelijke-redactionele-oefentekst",
+        "bewijs_url": null,
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "Oefenlab"
+      },
+      "docentreview_nodig": true,
+      "redactiestatus": "inhoud_gecontroleerd",
+      "uitgeschreven_brontekst": false,
+      "publicatievorm": "originele-oefentekst",
+      "id": "TH-LJ1-REGISTER-012-F",
+      "type": "formeel",
+      "titel": "Een gevonden jas",
+      "referentieniveau_inschatting": "1F–2F",
+      "tekst": "Geachte mevrouw Blom,\n\nDe groene jas is teruggevonden in de gymzaal. U kunt de jas woensdag vanaf 14 uur bij de receptie ophalen. Toon bij het afhalen een foto waarop de jas te zien is.\n\nMet vriendelijke groet,\nInez",
+      "woorden": 39,
+      "primair_tekstdoel": "register herkennen",
+      "context": "Fictieve oefensituatie, nieuw geschreven en geen authentieke publicatie.",
+      "opdracht": {
+        "vraag": "Markeer de aanhef, aanspreekvorm, afsluiting en een woord of woordgroep die bij dit register past.",
+        "modelantwoord": "Geachte mevrouw Blom,; U kunt; Met vriendelijke groet,; bij het afhalen",
+        "feedback": "Let op hoe de schrijver de lezer begroet, aanspreekt en afscheid neemt. Ook de woordkeuze geeft een aanwijzing."
+      },
+      "paar_id": "TH-LJ1-REGISTER-012",
+      "situatie": "Een gevonden jas",
+      "tekstvorm": "e-mail",
+      "markeringen": {
+        "aanhef": "Geachte mevrouw Blom,",
+        "aanspreekvorm": "U kunt",
+        "afsluiting": "Met vriendelijke groet,",
+        "woordkeuze": "bij het afhalen"
+      }
+    },
+    {
+      "herkomst": "gegenereerd",
+      "bron": {
+        "auteur": "Oefenlab (AI-ondersteunde redactie)",
+        "uitgever": "Oefenlab",
+        "url": null,
+        "locatie": null,
+        "datum": null
+      },
+      "rechten": {
+        "status": "oorspronkelijke-redactionele-oefentekst",
+        "bewijs_url": null,
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "Oefenlab"
+      },
+      "docentreview_nodig": true,
+      "redactiestatus": "inhoud_gecontroleerd",
+      "uitgeschreven_brontekst": false,
+      "publicatievorm": "originele-oefentekst",
+      "id": "TH-LJ1-REGISTER-012-I",
+      "type": "informeel",
+      "titel": "Een gevonden jas",
+      "referentieniveau_inschatting": "1F–2F",
+      "tekst": "Hé Naomi,\n\nDe groene jas is gevonden in de gymzaal. Je kunt hem woensdag vanaf 14 uur bij de receptie ophalen. Neem een foto mee waarop de jas staat, dan zien ze dat hij van jou is.\n\nGroetjes!\nInez",
+      "woorden": 39,
+      "primair_tekstdoel": "register herkennen",
+      "context": "Fictieve oefensituatie, nieuw geschreven en geen authentieke publicatie.",
+      "opdracht": {
+        "vraag": "Markeer de aanhef, aanspreekvorm, afsluiting en een woord of woordgroep die bij dit register past.",
+        "modelantwoord": "Hé Naomi,; Je kunt; Groetjes!; dan zien ze dat hij van jou is",
+        "feedback": "Let op hoe de schrijver de lezer begroet, aanspreekt en afscheid neemt. Ook de woordkeuze geeft een aanwijzing."
+      },
+      "paar_id": "TH-LJ1-REGISTER-012",
+      "situatie": "Een gevonden jas",
+      "tekstvorm": "e-mail",
+      "markeringen": {
+        "aanhef": "Hé Naomi,",
+        "aanspreekvorm": "Je kunt",
+        "afsluiting": "Groetjes!",
+        "woordkeuze": "dan zien ze dat hij van jou is"
+      }
+    },
+    {
+      "herkomst": "gegenereerd",
+      "bron": {
+        "auteur": "Oefenlab (AI-ondersteunde redactie)",
+        "uitgever": "Oefenlab",
+        "url": null,
+        "locatie": null,
+        "datum": null
+      },
+      "rechten": {
+        "status": "oorspronkelijke-redactionele-oefentekst",
+        "bewijs_url": null,
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "Oefenlab"
+      },
+      "docentreview_nodig": true,
+      "redactiestatus": "inhoud_gecontroleerd",
+      "uitgeschreven_brontekst": false,
+      "publicatievorm": "originele-oefentekst",
+      "id": "TH-LJ1-REGISTER-013-F",
+      "type": "formeel",
+      "titel": "Een foto voor het buurtblad",
+      "referentieniveau_inschatting": "1F–2F",
+      "tekst": "Geachte heer De Wit,\n\nIn het volgende buurtblad willen wij een foto van de zwerfafvalactie plaatsen. Geeft u toestemming voor het gebruik van de bijgevoegde foto? Wij ontvangen graag vóór dinsdag een reactie per e-mail.\n\nMet vriendelijke groet,\nOwen",
+      "woorden": 39,
+      "primair_tekstdoel": "register herkennen",
+      "context": "Fictieve oefensituatie, nieuw geschreven en geen authentieke publicatie.",
+      "opdracht": {
+        "vraag": "Markeer de aanhef, aanspreekvorm, afsluiting en een woord of woordgroep die bij dit register past.",
+        "modelantwoord": "Geachte heer De Wit,; Geeft u; Met vriendelijke groet,; bijgevoegde foto",
+        "feedback": "Let op hoe de schrijver de lezer begroet, aanspreekt en afscheid neemt. Ook de woordkeuze geeft een aanwijzing."
+      },
+      "paar_id": "TH-LJ1-REGISTER-013",
+      "situatie": "Een foto voor het buurtblad",
+      "tekstvorm": "brief",
+      "markeringen": {
+        "aanhef": "Geachte heer De Wit,",
+        "aanspreekvorm": "Geeft u",
+        "afsluiting": "Met vriendelijke groet,",
+        "woordkeuze": "bijgevoegde foto"
+      }
+    },
+    {
+      "herkomst": "gegenereerd",
+      "bron": {
+        "auteur": "Oefenlab (AI-ondersteunde redactie)",
+        "uitgever": "Oefenlab",
+        "url": null,
+        "locatie": null,
+        "datum": null
+      },
+      "rechten": {
+        "status": "oorspronkelijke-redactionele-oefentekst",
+        "bewijs_url": null,
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "Oefenlab"
+      },
+      "docentreview_nodig": true,
+      "redactiestatus": "inhoud_gecontroleerd",
+      "uitgeschreven_brontekst": false,
+      "publicatievorm": "originele-oefentekst",
+      "id": "TH-LJ1-REGISTER-013-I",
+      "type": "informeel",
+      "titel": "Een foto voor het buurtblad",
+      "referentieniveau_inschatting": "1F–2F",
+      "tekst": "Hallo Daan,\n\nWe willen een foto van de zwerfafvalactie in het volgende buurtblad zetten. Vind je het goed dat we deze foto erbij gebruiken? Hij zit bij het bericht. Mail vóór dinsdag even terug.\n\nGroetjes,\nOwen",
+      "woorden": 36,
+      "primair_tekstdoel": "register herkennen",
+      "context": "Fictieve oefensituatie, nieuw geschreven en geen authentieke publicatie.",
+      "opdracht": {
+        "vraag": "Markeer de aanhef, aanspreekvorm, afsluiting en een woord of woordgroep die bij dit register past.",
+        "modelantwoord": "Hallo Daan,; Vind je; Groetjes,; Mail vóór dinsdag even terug.",
+        "feedback": "Let op hoe de schrijver de lezer begroet, aanspreekt en afscheid neemt. Ook de woordkeuze geeft een aanwijzing."
+      },
+      "paar_id": "TH-LJ1-REGISTER-013",
+      "situatie": "Een foto voor het buurtblad",
+      "tekstvorm": "brief",
+      "markeringen": {
+        "aanhef": "Hallo Daan,",
+        "aanspreekvorm": "Vind je",
+        "afsluiting": "Groetjes,",
+        "woordkeuze": "Mail vóór dinsdag even terug."
+      }
+    },
+    {
+      "herkomst": "gegenereerd",
+      "bron": {
+        "auteur": "Oefenlab (AI-ondersteunde redactie)",
+        "uitgever": "Oefenlab",
+        "url": null,
+        "locatie": null,
+        "datum": null
+      },
+      "rechten": {
+        "status": "oorspronkelijke-redactionele-oefentekst",
+        "bewijs_url": null,
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "Oefenlab"
+      },
+      "docentreview_nodig": true,
+      "redactiestatus": "inhoud_gecontroleerd",
+      "uitgeschreven_brontekst": false,
+      "publicatievorm": "originele-oefentekst",
+      "id": "TH-LJ1-REGISTER-014-F",
+      "type": "formeel",
+      "titel": "Water geven tijdens een weekend weg",
+      "referentieniveau_inschatting": "1F–2F",
+      "tekst": "Beste mevrouw Vos,\n\nZou u zaterdag de planten op de vensterbank water willen geven? De gieter bevindt zich onder de gootsteen. Eén gieter met water is voldoende voor alle planten samen.\n\nBij voorbaat dank,\nNora",
+      "woorden": 35,
+      "primair_tekstdoel": "register herkennen",
+      "context": "Fictieve oefensituatie, nieuw geschreven en geen authentieke publicatie.",
+      "opdracht": {
+        "vraag": "Markeer de aanhef, aanspreekvorm, afsluiting en een woord of woordgroep die bij dit register past.",
+        "modelantwoord": "Beste mevrouw Vos,; Zou u; Bij voorbaat dank,; bevindt zich",
+        "feedback": "Let op hoe de schrijver de lezer begroet, aanspreekt en afscheid neemt. Ook de woordkeuze geeft een aanwijzing."
+      },
+      "paar_id": "TH-LJ1-REGISTER-014",
+      "situatie": "Water geven tijdens een weekend weg",
+      "tekstvorm": "briefje",
+      "markeringen": {
+        "aanhef": "Beste mevrouw Vos,",
+        "aanspreekvorm": "Zou u",
+        "afsluiting": "Bij voorbaat dank,",
+        "woordkeuze": "bevindt zich"
+      }
+    },
+    {
+      "herkomst": "gegenereerd",
+      "bron": {
+        "auteur": "Oefenlab (AI-ondersteunde redactie)",
+        "uitgever": "Oefenlab",
+        "url": null,
+        "locatie": null,
+        "datum": null
+      },
+      "rechten": {
+        "status": "oorspronkelijke-redactionele-oefentekst",
+        "bewijs_url": null,
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "Oefenlab"
+      },
+      "docentreview_nodig": true,
+      "redactiestatus": "inhoud_gecontroleerd",
+      "uitgeschreven_brontekst": false,
+      "publicatievorm": "originele-oefentekst",
+      "id": "TH-LJ1-REGISTER-014-I",
+      "type": "informeel",
+      "titel": "Water geven tijdens een weekend weg",
+      "referentieniveau_inschatting": "1F–2F",
+      "tekst": "Hoi Rosa,\n\nWil je zaterdag de planten op de vensterbank water geven? De gieter staat onder de gootsteen. Eén gieter is zat voor alle planten bij elkaar.\n\nAlvast bedankt, hè!\nNora",
+      "woorden": 31,
+      "primair_tekstdoel": "register herkennen",
+      "context": "Fictieve oefensituatie, nieuw geschreven en geen authentieke publicatie.",
+      "opdracht": {
+        "vraag": "Markeer de aanhef, aanspreekvorm, afsluiting en een woord of woordgroep die bij dit register past.",
+        "modelantwoord": "Hoi Rosa,; Wil je; Alvast bedankt, hè!; Eén gieter is zat",
+        "feedback": "Let op hoe de schrijver de lezer begroet, aanspreekt en afscheid neemt. Ook de woordkeuze geeft een aanwijzing."
+      },
+      "paar_id": "TH-LJ1-REGISTER-014",
+      "situatie": "Water geven tijdens een weekend weg",
+      "tekstvorm": "briefje",
+      "markeringen": {
+        "aanhef": "Hoi Rosa,",
+        "aanspreekvorm": "Wil je",
+        "afsluiting": "Alvast bedankt, hè!",
+        "woordkeuze": "Eén gieter is zat"
+      }
+    },
+    {
+      "herkomst": "gegenereerd",
+      "bron": {
+        "auteur": "Oefenlab (AI-ondersteunde redactie)",
+        "uitgever": "Oefenlab",
+        "url": null,
+        "locatie": null,
+        "datum": null
+      },
+      "rechten": {
+        "status": "oorspronkelijke-redactionele-oefentekst",
+        "bewijs_url": null,
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "Oefenlab"
+      },
+      "docentreview_nodig": true,
+      "redactiestatus": "inhoud_gecontroleerd",
+      "uitgeschreven_brontekst": false,
+      "publicatievorm": "originele-oefentekst",
+      "id": "TH-LJ1-REGISTER-015-F",
+      "type": "formeel",
+      "titel": "Een boek langer lenen voor een spreekbeurt",
+      "referentieniveau_inschatting": "1F–2F",
+      "tekst": "Geachte heer Smit,\n\nIk heb het boek over vulkanen geleend. De inleverdatum is maandag. Kunt u de uitleentermijn met één week verlengen? Ik wil het boek voor mijn spreekbeurt gebruiken.\n\nMet vriendelijke groet,\nMilo",
+      "woorden": 34,
+      "primair_tekstdoel": "register herkennen",
+      "context": "Fictieve oefensituatie, nieuw geschreven en geen authentieke publicatie.",
+      "opdracht": {
+        "vraag": "Markeer de aanhef, aanspreekvorm, afsluiting en een woord of woordgroep die bij dit register past.",
+        "modelantwoord": "Geachte heer Smit,; Kunt u; Met vriendelijke groet,; de uitleentermijn",
+        "feedback": "Let op hoe de schrijver de lezer begroet, aanspreekt en afscheid neemt. Ook de woordkeuze geeft een aanwijzing."
+      },
+      "paar_id": "TH-LJ1-REGISTER-015",
+      "situatie": "Een boek langer lenen voor een spreekbeurt",
+      "tekstvorm": "e-mail",
+      "markeringen": {
+        "aanhef": "Geachte heer Smit,",
+        "aanspreekvorm": "Kunt u",
+        "afsluiting": "Met vriendelijke groet,",
+        "woordkeuze": "de uitleentermijn"
+      }
+    },
+    {
+      "herkomst": "gegenereerd",
+      "bron": {
+        "auteur": "Oefenlab (AI-ondersteunde redactie)",
+        "uitgever": "Oefenlab",
+        "url": null,
+        "locatie": null,
+        "datum": null
+      },
+      "rechten": {
+        "status": "oorspronkelijke-redactionele-oefentekst",
+        "bewijs_url": null,
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "Oefenlab"
+      },
+      "docentreview_nodig": true,
+      "redactiestatus": "inhoud_gecontroleerd",
+      "uitgeschreven_brontekst": false,
+      "publicatievorm": "originele-oefentekst",
+      "id": "TH-LJ1-REGISTER-015-I",
+      "type": "informeel",
+      "titel": "Een boek langer lenen voor een spreekbeurt",
+      "referentieniveau_inschatting": "1F–2F",
+      "tekst": "Hoi Joost,\n\nIk heb het boek over vulkanen geleend. Het moet maandag terug. Kun je regelen dat ik het een week langer mag houden? Ik wil het boek voor mijn spreekbeurt gebruiken.\n\nGroetjes,\nMilo",
+      "woorden": 34,
+      "primair_tekstdoel": "register herkennen",
+      "context": "Fictieve oefensituatie, nieuw geschreven en geen authentieke publicatie.",
+      "opdracht": {
+        "vraag": "Markeer de aanhef, aanspreekvorm, afsluiting en een woord of woordgroep die bij dit register past.",
+        "modelantwoord": "Hoi Joost,; Kun je; Groetjes,; een week langer mag houden",
+        "feedback": "Let op hoe de schrijver de lezer begroet, aanspreekt en afscheid neemt. Ook de woordkeuze geeft een aanwijzing."
+      },
+      "paar_id": "TH-LJ1-REGISTER-015",
+      "situatie": "Een boek langer lenen voor een spreekbeurt",
+      "tekstvorm": "e-mail",
+      "markeringen": {
+        "aanhef": "Hoi Joost,",
+        "aanspreekvorm": "Kun je",
+        "afsluiting": "Groetjes,",
+        "woordkeuze": "een week langer mag houden"
+      }
+    },
+    {
+      "herkomst": "gegenereerd",
+      "bron": {
+        "auteur": "Oefenlab (AI-ondersteunde redactie)",
+        "uitgever": "Oefenlab",
+        "url": null,
+        "locatie": null,
+        "datum": null
+      },
+      "rechten": {
+        "status": "oorspronkelijke-redactionele-oefentekst",
+        "bewijs_url": null,
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "Oefenlab"
+      },
+      "docentreview_nodig": true,
+      "redactiestatus": "inhoud_gecontroleerd",
+      "uitgeschreven_brontekst": false,
+      "publicatievorm": "originele-oefentekst",
+      "id": "TH-LJ1-REGISTER-016-F",
+      "type": "formeel",
+      "titel": "Een buurtspel gaat naar binnen",
+      "referentieniveau_inschatting": "1F–2F",
+      "tekst": "Beste meneer Van Rijn,\n\nVanwege de regen vindt het buurtspel vanmiddag plaats in het buurthuis. Wilt u om 15 uur bij de hoofdingang zijn? De starttijd blijft ongewijzigd.\n\nMet vriendelijke groet,\nLou",
+      "woorden": 32,
+      "primair_tekstdoel": "register herkennen",
+      "context": "Fictieve oefensituatie, nieuw geschreven en geen authentieke publicatie.",
+      "opdracht": {
+        "vraag": "Markeer de aanhef, aanspreekvorm, afsluiting en een woord of woordgroep die bij dit register past.",
+        "modelantwoord": "Beste meneer Van Rijn,; Wilt u; Met vriendelijke groet,; blijft ongewijzigd",
+        "feedback": "Let op hoe de schrijver de lezer begroet, aanspreekt en afscheid neemt. Ook de woordkeuze geeft een aanwijzing."
+      },
+      "paar_id": "TH-LJ1-REGISTER-016",
+      "situatie": "Een buurtspel gaat naar binnen",
+      "tekstvorm": "kort bericht",
+      "markeringen": {
+        "aanhef": "Beste meneer Van Rijn,",
+        "aanspreekvorm": "Wilt u",
+        "afsluiting": "Met vriendelijke groet,",
+        "woordkeuze": "blijft ongewijzigd"
+      }
+    },
+    {
+      "herkomst": "gegenereerd",
+      "bron": {
+        "auteur": "Oefenlab (AI-ondersteunde redactie)",
+        "uitgever": "Oefenlab",
+        "url": null,
+        "locatie": null,
+        "datum": null
+      },
+      "rechten": {
+        "status": "oorspronkelijke-redactionele-oefentekst",
+        "bewijs_url": null,
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "Oefenlab"
+      },
+      "docentreview_nodig": true,
+      "redactiestatus": "inhoud_gecontroleerd",
+      "uitgeschreven_brontekst": false,
+      "publicatievorm": "originele-oefentekst",
+      "id": "TH-LJ1-REGISTER-016-I",
+      "type": "informeel",
+      "titel": "Een buurtspel gaat naar binnen",
+      "referentieniveau_inschatting": "1F–2F",
+      "tekst": "Hé Kas,\n\nDoor de regen doen we het buurtspel vanmiddag in het buurthuis. Wil je om 15 uur naar de hoofdingang komen? Hoe laat we beginnen verandert dus niet.\n\nTot straks!\nLou",
+      "woorden": 32,
+      "primair_tekstdoel": "register herkennen",
+      "context": "Fictieve oefensituatie, nieuw geschreven en geen authentieke publicatie.",
+      "opdracht": {
+        "vraag": "Markeer de aanhef, aanspreekvorm, afsluiting en een woord of woordgroep die bij dit register past.",
+        "modelantwoord": "Hé Kas,; Wil je; Tot straks!; Hoe laat we beginnen verandert dus niet.",
+        "feedback": "Let op hoe de schrijver de lezer begroet, aanspreekt en afscheid neemt. Ook de woordkeuze geeft een aanwijzing."
+      },
+      "paar_id": "TH-LJ1-REGISTER-016",
+      "situatie": "Een buurtspel gaat naar binnen",
+      "tekstvorm": "kort bericht",
+      "markeringen": {
+        "aanhef": "Hé Kas,",
+        "aanspreekvorm": "Wil je",
+        "afsluiting": "Tot straks!",
+        "woordkeuze": "Hoe laat we beginnen verandert dus niet."
+      }
+    },
+    {
+      "herkomst": "gegenereerd",
+      "bron": {
+        "auteur": "Oefenlab (AI-ondersteunde redactie)",
+        "uitgever": "Oefenlab",
+        "url": null,
+        "locatie": null,
+        "datum": null
+      },
+      "rechten": {
+        "status": "oorspronkelijke-redactionele-oefentekst",
+        "bewijs_url": null,
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "Oefenlab"
+      },
+      "docentreview_nodig": true,
+      "redactiestatus": "inhoud_gecontroleerd",
+      "uitgeschreven_brontekst": false,
+      "publicatievorm": "originele-oefentekst",
+      "id": "TH-LJ1-REGISTER-017-F",
+      "type": "formeel",
+      "titel": "Een spel met een ontbrekend onderdeel",
+      "referentieniveau_inschatting": "1F–2F",
+      "tekst": "Geachte mevrouw De Jong,\n\nIn de doos van het spel ontbreekt een dobbelsteen. Zou u een nieuw exemplaar van het spel kunnen opsturen? Het nummer van de bestelling is 305.\n\nMet vriendelijke groet,\nRavi",
+      "woorden": 34,
+      "primair_tekstdoel": "register herkennen",
+      "context": "Fictieve oefensituatie, nieuw geschreven en geen authentieke publicatie.",
+      "opdracht": {
+        "vraag": "Markeer de aanhef, aanspreekvorm, afsluiting en een woord of woordgroep die bij dit register past.",
+        "modelantwoord": "Geachte mevrouw De Jong,; Zou u; Met vriendelijke groet,; een nieuw exemplaar",
+        "feedback": "Let op hoe de schrijver de lezer begroet, aanspreekt en afscheid neemt. Ook de woordkeuze geeft een aanwijzing."
+      },
+      "paar_id": "TH-LJ1-REGISTER-017",
+      "situatie": "Een spel met een ontbrekend onderdeel",
+      "tekstvorm": "e-mail",
+      "markeringen": {
+        "aanhef": "Geachte mevrouw De Jong,",
+        "aanspreekvorm": "Zou u",
+        "afsluiting": "Met vriendelijke groet,",
+        "woordkeuze": "een nieuw exemplaar"
+      }
+    },
+    {
+      "herkomst": "gegenereerd",
+      "bron": {
+        "auteur": "Oefenlab (AI-ondersteunde redactie)",
+        "uitgever": "Oefenlab",
+        "url": null,
+        "locatie": null,
+        "datum": null
+      },
+      "rechten": {
+        "status": "oorspronkelijke-redactionele-oefentekst",
+        "bewijs_url": null,
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "Oefenlab"
+      },
+      "docentreview_nodig": true,
+      "redactiestatus": "inhoud_gecontroleerd",
+      "uitgeschreven_brontekst": false,
+      "publicatievorm": "originele-oefentekst",
+      "id": "TH-LJ1-REGISTER-017-I",
+      "type": "informeel",
+      "titel": "Een spel met een ontbrekend onderdeel",
+      "referentieniveau_inschatting": "1F–2F",
+      "tekst": "Hoi Kim,\n\nEr mist een dobbelsteen in de doos van het spel. Wil je een nieuw spel opsturen? Bestelling 305 is het.\n\nBedankt, hè!\nRavi",
+      "woorden": 25,
+      "primair_tekstdoel": "register herkennen",
+      "context": "Fictieve oefensituatie, nieuw geschreven en geen authentieke publicatie.",
+      "opdracht": {
+        "vraag": "Markeer de aanhef, aanspreekvorm, afsluiting en een woord of woordgroep die bij dit register past.",
+        "modelantwoord": "Hoi Kim,; Wil je; Bedankt, hè!; Er mist een dobbelsteen",
+        "feedback": "Let op hoe de schrijver de lezer begroet, aanspreekt en afscheid neemt. Ook de woordkeuze geeft een aanwijzing."
+      },
+      "paar_id": "TH-LJ1-REGISTER-017",
+      "situatie": "Een spel met een ontbrekend onderdeel",
+      "tekstvorm": "e-mail",
+      "markeringen": {
+        "aanhef": "Hoi Kim,",
+        "aanspreekvorm": "Wil je",
+        "afsluiting": "Bedankt, hè!",
+        "woordkeuze": "Er mist een dobbelsteen"
+      }
+    },
+    {
+      "herkomst": "gegenereerd",
+      "bron": {
+        "auteur": "Oefenlab (AI-ondersteunde redactie)",
+        "uitgever": "Oefenlab",
+        "url": null,
+        "locatie": null,
+        "datum": null
+      },
+      "rechten": {
+        "status": "oorspronkelijke-redactionele-oefentekst",
+        "bewijs_url": null,
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "Oefenlab"
+      },
+      "docentreview_nodig": true,
+      "redactiestatus": "inhoud_gecontroleerd",
+      "uitgeschreven_brontekst": false,
+      "publicatievorm": "originele-oefentekst",
+      "id": "TH-LJ1-REGISTER-018-F",
+      "type": "formeel",
+      "titel": "Een andere ingang voor de voorstelling",
+      "referentieniveau_inschatting": "1F–2F",
+      "tekst": "Geachte mevrouw Meijer,\n\nDe ingang aan het plein is donderdag gesloten. U kunt voor de voorstelling van 19 uur terecht bij de ingang aan het park. Daar controleren wij de toegangskaarten.\n\nMet vriendelijke groet,\nAyla",
+      "woorden": 35,
+      "primair_tekstdoel": "register herkennen",
+      "context": "Fictieve oefensituatie, nieuw geschreven en geen authentieke publicatie.",
+      "opdracht": {
+        "vraag": "Markeer de aanhef, aanspreekvorm, afsluiting en een woord of woordgroep die bij dit register past.",
+        "modelantwoord": "Geachte mevrouw Meijer,; U kunt; Met vriendelijke groet,; de toegangskaarten",
+        "feedback": "Let op hoe de schrijver de lezer begroet, aanspreekt en afscheid neemt. Ook de woordkeuze geeft een aanwijzing."
+      },
+      "paar_id": "TH-LJ1-REGISTER-018",
+      "situatie": "Een andere ingang voor de voorstelling",
+      "tekstvorm": "kort bericht",
+      "markeringen": {
+        "aanhef": "Geachte mevrouw Meijer,",
+        "aanspreekvorm": "U kunt",
+        "afsluiting": "Met vriendelijke groet,",
+        "woordkeuze": "de toegangskaarten"
+      }
+    },
+    {
+      "herkomst": "gegenereerd",
+      "bron": {
+        "auteur": "Oefenlab (AI-ondersteunde redactie)",
+        "uitgever": "Oefenlab",
+        "url": null,
+        "locatie": null,
+        "datum": null
+      },
+      "rechten": {
+        "status": "oorspronkelijke-redactionele-oefentekst",
+        "bewijs_url": null,
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "Oefenlab"
+      },
+      "docentreview_nodig": true,
+      "redactiestatus": "inhoud_gecontroleerd",
+      "uitgeschreven_brontekst": false,
+      "publicatievorm": "originele-oefentekst",
+      "id": "TH-LJ1-REGISTER-018-I",
+      "type": "informeel",
+      "titel": "Een andere ingang voor de voorstelling",
+      "referentieniveau_inschatting": "1F–2F",
+      "tekst": "Hoi Fleur,\n\nDe ingang bij het plein is donderdag dicht. Voor de voorstelling van 19 uur kun je via de ingang bij het park naar binnen. Daar checken we de kaartjes.\n\nTot dan!\nAyla",
+      "woorden": 34,
+      "primair_tekstdoel": "register herkennen",
+      "context": "Fictieve oefensituatie, nieuw geschreven en geen authentieke publicatie.",
+      "opdracht": {
+        "vraag": "Markeer de aanhef, aanspreekvorm, afsluiting en een woord of woordgroep die bij dit register past.",
+        "modelantwoord": "Hoi Fleur,; kun je; Tot dan!; checken we de kaartjes",
+        "feedback": "Let op hoe de schrijver de lezer begroet, aanspreekt en afscheid neemt. Ook de woordkeuze geeft een aanwijzing."
+      },
+      "paar_id": "TH-LJ1-REGISTER-018",
+      "situatie": "Een andere ingang voor de voorstelling",
+      "tekstvorm": "kort bericht",
+      "markeringen": {
+        "aanhef": "Hoi Fleur,",
+        "aanspreekvorm": "kun je",
+        "afsluiting": "Tot dan!",
+        "woordkeuze": "checken we de kaartjes"
+      }
+    },
+    {
+      "herkomst": "gegenereerd",
+      "bron": {
+        "auteur": "Oefenlab (AI-ondersteunde redactie)",
+        "uitgever": "Oefenlab",
+        "url": null,
+        "locatie": null,
+        "datum": null
+      },
+      "rechten": {
+        "status": "oorspronkelijke-redactionele-oefentekst",
+        "bewijs_url": null,
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "Oefenlab"
+      },
+      "docentreview_nodig": true,
+      "redactiestatus": "inhoud_gecontroleerd",
+      "uitgeschreven_brontekst": false,
+      "publicatievorm": "originele-oefentekst",
+      "id": "TH-LJ1-REGISTER-019-F",
+      "type": "formeel",
+      "titel": "Een taak ruilen bij een spelmiddag",
+      "referentieniveau_inschatting": "1F–2F",
+      "tekst": "Beste mevrouw Bos,\n\nZaterdag moet iemand bij de ingang de bezoekerslijst bijhouden. Zou u die taak van 13 tot 14 uur willen overnemen? Dan verzorg ik tijdens dat uur de uitleg bij het spel.\n\nHartelijk dank,\nMees",
+      "woorden": 37,
+      "primair_tekstdoel": "register herkennen",
+      "context": "Fictieve oefensituatie, nieuw geschreven en geen authentieke publicatie.",
+      "opdracht": {
+        "vraag": "Markeer de aanhef, aanspreekvorm, afsluiting en een woord of woordgroep die bij dit register past.",
+        "modelantwoord": "Beste mevrouw Bos,; Zou u; Hartelijk dank,; verzorg ik",
+        "feedback": "Let op hoe de schrijver de lezer begroet, aanspreekt en afscheid neemt. Ook de woordkeuze geeft een aanwijzing."
+      },
+      "paar_id": "TH-LJ1-REGISTER-019",
+      "situatie": "Een taak ruilen bij een spelmiddag",
+      "tekstvorm": "kort bericht",
+      "markeringen": {
+        "aanhef": "Beste mevrouw Bos,",
+        "aanspreekvorm": "Zou u",
+        "afsluiting": "Hartelijk dank,",
+        "woordkeuze": "verzorg ik"
+      }
+    },
+    {
+      "herkomst": "gegenereerd",
+      "bron": {
+        "auteur": "Oefenlab (AI-ondersteunde redactie)",
+        "uitgever": "Oefenlab",
+        "url": null,
+        "locatie": null,
+        "datum": null
+      },
+      "rechten": {
+        "status": "oorspronkelijke-redactionele-oefentekst",
+        "bewijs_url": null,
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "Oefenlab"
+      },
+      "docentreview_nodig": true,
+      "redactiestatus": "inhoud_gecontroleerd",
+      "uitgeschreven_brontekst": false,
+      "publicatievorm": "originele-oefentekst",
+      "id": "TH-LJ1-REGISTER-019-I",
+      "type": "informeel",
+      "titel": "Een taak ruilen bij een spelmiddag",
+      "referentieniveau_inschatting": "1F–2F",
+      "tekst": "Hoi Noor,\n\nZaterdag moet iemand bij de ingang opschrijven wie er komt. Wil je dat van 13 tot 14 uur van me overnemen? Dan leg ik in dat uur het spel uit.\n\nThanks!\nMees",
+      "woorden": 34,
+      "primair_tekstdoel": "register herkennen",
+      "context": "Fictieve oefensituatie, nieuw geschreven en geen authentieke publicatie.",
+      "opdracht": {
+        "vraag": "Markeer de aanhef, aanspreekvorm, afsluiting en een woord of woordgroep die bij dit register past.",
+        "modelantwoord": "Hoi Noor,; Wil je; Thanks!; Dan leg ik in dat uur het spel uit.",
+        "feedback": "Let op hoe de schrijver de lezer begroet, aanspreekt en afscheid neemt. Ook de woordkeuze geeft een aanwijzing."
+      },
+      "paar_id": "TH-LJ1-REGISTER-019",
+      "situatie": "Een taak ruilen bij een spelmiddag",
+      "tekstvorm": "kort bericht",
+      "markeringen": {
+        "aanhef": "Hoi Noor,",
+        "aanspreekvorm": "Wil je",
+        "afsluiting": "Thanks!",
+        "woordkeuze": "Dan leg ik in dat uur het spel uit."
+      }
+    },
+    {
+      "herkomst": "gegenereerd",
+      "bron": {
+        "auteur": "Oefenlab (AI-ondersteunde redactie)",
+        "uitgever": "Oefenlab",
+        "url": null,
+        "locatie": null,
+        "datum": null
+      },
+      "rechten": {
+        "status": "oorspronkelijke-redactionele-oefentekst",
+        "bewijs_url": null,
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "Oefenlab"
+      },
+      "docentreview_nodig": true,
+      "redactiestatus": "inhoud_gecontroleerd",
+      "uitgeschreven_brontekst": false,
+      "publicatievorm": "originele-oefentekst",
+      "id": "TH-LJ1-REGISTER-020-F",
+      "type": "formeel",
+      "titel": "Iemand bedanken voor een rondleiding",
+      "referentieniveau_inschatting": "1F–2F",
+      "tekst": "Beste meneer Kuiper,\n\nIk wil u bedanken voor de rondleiding door het museum op vrijdag. Vooral de uitleg over de oude kaarten waardeerde ik. Die kaarten heb ik maandag bij mijn presentatie laten zien.\n\nMet vriendelijke groet,\nFien",
+      "woorden": 38,
+      "primair_tekstdoel": "register herkennen",
+      "context": "Fictieve oefensituatie, nieuw geschreven en geen authentieke publicatie.",
+      "opdracht": {
+        "vraag": "Markeer de aanhef, aanspreekvorm, afsluiting en een woord of woordgroep die bij dit register past.",
+        "modelantwoord": "Beste meneer Kuiper,; wil u; Met vriendelijke groet,; waardeerde ik",
+        "feedback": "Let op hoe de schrijver de lezer begroet, aanspreekt en afscheid neemt. Ook de woordkeuze geeft een aanwijzing."
+      },
+      "paar_id": "TH-LJ1-REGISTER-020",
+      "situatie": "Iemand bedanken voor een rondleiding",
+      "tekstvorm": "kaart",
+      "markeringen": {
+        "aanhef": "Beste meneer Kuiper,",
+        "aanspreekvorm": "wil u",
+        "afsluiting": "Met vriendelijke groet,",
+        "woordkeuze": "waardeerde ik"
+      }
+    },
+    {
+      "herkomst": "gegenereerd",
+      "bron": {
+        "auteur": "Oefenlab (AI-ondersteunde redactie)",
+        "uitgever": "Oefenlab",
+        "url": null,
+        "locatie": null,
+        "datum": null
+      },
+      "rechten": {
+        "status": "oorspronkelijke-redactionele-oefentekst",
+        "bewijs_url": null,
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "Oefenlab"
+      },
+      "docentreview_nodig": true,
+      "redactiestatus": "inhoud_gecontroleerd",
+      "uitgeschreven_brontekst": false,
+      "publicatievorm": "originele-oefentekst",
+      "id": "TH-LJ1-REGISTER-020-I",
+      "type": "informeel",
+      "titel": "Iemand bedanken voor een rondleiding",
+      "referentieniveau_inschatting": "1F–2F",
+      "tekst": "Ha Erik,\n\nIk wil je bedanken voor de rondleiding door het museum op vrijdag. Vooral de uitleg over die oude kaarten vond ik leuk. Die kaarten heb ik maandag bij mijn presentatie laten zien.\n\nGroetjes,\nFien",
+      "woorden": 36,
+      "primair_tekstdoel": "register herkennen",
+      "context": "Fictieve oefensituatie, nieuw geschreven en geen authentieke publicatie.",
+      "opdracht": {
+        "vraag": "Markeer de aanhef, aanspreekvorm, afsluiting en een woord of woordgroep die bij dit register past.",
+        "modelantwoord": "Ha Erik,; wil je; Groetjes,; vond ik leuk",
+        "feedback": "Let op hoe de schrijver de lezer begroet, aanspreekt en afscheid neemt. Ook de woordkeuze geeft een aanwijzing."
+      },
+      "paar_id": "TH-LJ1-REGISTER-020",
+      "situatie": "Iemand bedanken voor een rondleiding",
+      "tekstvorm": "kaart",
+      "markeringen": {
+        "aanhef": "Ha Erik,",
+        "aanspreekvorm": "wil je",
+        "afsluiting": "Groetjes,",
+        "woordkeuze": "vond ik leuk"
+      }
+    }
+  ],
+  "afleiders": {
+    "TH-SPREEKWOORD-001": [
+      {
+        "tekst": "Een appel komt dicht bij de stam op de grond terecht.",
+        "soort": "letterlijk"
+      },
+      {
+        "tekst": "Kinderen moeten het werk van hun ouders overnemen.",
+        "soort": "anders"
+      },
+      {
+        "tekst": "Ouders leren hun kinderen vooral kennen als die volwassen zijn.",
+        "soort": "anders"
+      }
+    ],
+    "TH-SPREEKWOORD-002": [
+      {
+        "tekst": "De wind blaast hard tegen hoge bomen.",
+        "soort": "letterlijk"
+      },
+      {
+        "tekst": "Wie het hardst praat, krijgt altijd de leiding.",
+        "soort": "anders"
+      },
+      {
+        "tekst": "Samenwerken is alleen mogelijk als iedereen evenveel doet.",
+        "soort": "anders"
+      }
+    ],
+    "TH-SPREEKWOORD-003": [
+      {
+        "tekst": "Na één klap met een bijl staat de boom nog overeind.",
+        "soort": "letterlijk"
+      },
+      {
+        "tekst": "Wie aan het begin een fout maakt, moet een ander doel kiezen.",
+        "soort": "anders"
+      },
+      {
+        "tekst": "Een moeilijke klus kun je het best uitstellen tot iemand hulp aanbiedt.",
+        "soort": "anders"
+      }
+    ],
+    "TH-SPREEKWOORD-004": [
+      {
+        "tekst": "Door een open deur kan een dief gemakkelijk binnenkomen.",
+        "soort": "letterlijk"
+      },
+      {
+        "tekst": "Wie iets uitleent, geeft het voorgoed weg.",
+        "soort": "anders"
+      },
+      {
+        "tekst": "Wie iets kwijtraakt, krijgt het meestal meteen terug.",
+        "soort": "anders"
+      }
+    ],
+    "TH-SPREEKWOORD-005": [
+      {
+        "tekst": "Na een regenbui gaat de zon weer schijnen.",
+        "soort": "letterlijk"
+      },
+      {
+        "tekst": "Je kunt beter niets plannen als de dag slecht begint.",
+        "soort": "anders"
+      },
+      {
+        "tekst": "Een goed resultaat telt alleen als alles meteen goed ging.",
+        "soort": "anders"
+      }
+    ],
+    "TH-SPREEKWOORD-006": [
+      {
+        "tekst": "De graver valt in het gat dat die zelf heeft gemaakt.",
+        "soort": "letterlijk"
+      },
+      {
+        "tekst": "Een ander helpen levert altijd een beloning op.",
+        "soort": "anders"
+      },
+      {
+        "tekst": "Wie een afspraak vergeet, moet meteen een nieuwe maken.",
+        "soort": "anders"
+      }
+    ],
+    "TH-SPREEKWOORD-007": [
+      {
+        "tekst": "Praten levert zilver op en stil zijn levert goud op.",
+        "soort": "letterlijk"
+      },
+      {
+        "tekst": "Je moet elk gesprek beginnen met een compliment.",
+        "soort": "anders"
+      },
+      {
+        "tekst": "Je bereikt het meest door steeds als eerste te reageren.",
+        "soort": "anders"
+      }
+    ],
+    "TH-SPREEKWOORD-008": [
+      {
+        "tekst": "Een vogel die je vasthoudt, is meer waard dan tien vliegende vogels.",
+        "soort": "letterlijk"
+      },
+      {
+        "tekst": "Je moet altijd de grootste prijs kiezen, ook als je die misschien niet krijgt.",
+        "soort": "anders"
+      },
+      {
+        "tekst": "Iets dat je al hebt, kun je beter meteen ruilen.",
+        "soort": "anders"
+      }
+    ],
+    "TH-UITDRUKKING-001": [
+      {
+        "tekst": "Het bos achter de boomstammen niet kunnen zien.",
+        "soort": "letterlijk"
+      },
+      {
+        "tekst": "Alle details onthouden zonder ze te hoeven opschrijven.",
+        "soort": "anders"
+      },
+      {
+        "tekst": "De belangrijkste informatie sneller vinden dan iemand anders.",
+        "soort": "anders"
+      }
+    ],
+    "TH-UITDRUKKING-002": [
+      {
+        "tekst": "Naar een kat in een tak blijven kijken tot hij eruit komt.",
+        "soort": "letterlijk"
+      },
+      {
+        "tekst": "Als eerste aan iets nieuws beginnen zonder te kijken wat anderen doen.",
+        "soort": "anders"
+      },
+      {
+        "tekst": "Niet meer willen meedoen omdat je ruzie hebt gehad.",
+        "soort": "anders"
+      }
+    ],
+    "TH-UITDRUKKING-003": [
+      {
+        "tekst": "Met een losgeraakte deur naar binnen vallen.",
+        "soort": "letterlijk"
+      },
+      {
+        "tekst": "Eerst uitvoerig vertellen wat er eerder is gebeurd.",
+        "soort": "anders"
+      },
+      {
+        "tekst": "Van onderwerp veranderen om een ongemakkelijke vraag te vermijden.",
+        "soort": "anders"
+      }
+    ],
+    "TH-UITDRUKKING-004": [
+      {
+        "tekst": "Een koe bij haar twee horens vastpakken.",
+        "soort": "letterlijk"
+      },
+      {
+        "tekst": "Wachten tot de moeilijkheid vanzelf verdwijnt.",
+        "soort": "anders"
+      },
+      {
+        "tekst": "Alleen vertellen wie de schuld heeft zonder iets te veranderen.",
+        "soort": "anders"
+      }
+    ],
+    "TH-UITDRUKKING-005": [
+      {
+        "tekst": "Iemand op een route rondom de tuin meenemen.",
+        "soort": "letterlijk"
+      },
+      {
+        "tekst": "Iemand waarschuwen voor een fout voordat diegene hem maakt.",
+        "soort": "anders"
+      },
+      {
+        "tekst": "Iemand openlijk vertellen welke weg het kortst is.",
+        "soort": "anders"
+      }
+    ],
+    "TH-UITDRUKKING-006": [
+      {
+        "tekst": "Een kleine appel meenemen om bij dorst te eten.",
+        "soort": "letterlijk"
+      },
+      {
+        "tekst": "Al je spullen meteen uitdelen zodat er niets overblijft.",
+        "soort": "anders"
+      },
+      {
+        "tekst": "Precies genoeg inkopen voor wat je vandaag wilt doen.",
+        "soort": "anders"
+      }
+    ],
+    "TH-UITDRUKKING-007": [
+      {
+        "tekst": "Met één slag twee echte vliegen raken.",
+        "soort": "letterlijk"
+      },
+      {
+        "tekst": "Twee klussen elk met een aparte handeling afmaken.",
+        "soort": "anders"
+      },
+      {
+        "tekst": "Door één fout twee opdrachten opnieuw moeten doen.",
+        "soort": "anders"
+      }
+    ],
+    "TH-UITDRUKKING-008": [
+      {
+        "tekst": "Tussen twee plekken met echte vlammen zitten.",
+        "soort": "letterlijk"
+      },
+      {
+        "tekst": "Van beide kanten hetzelfde advies krijgen.",
+        "soort": "anders"
+      },
+      {
+        "tekst": "Je tussen twee mensen verstoppen om niet gezien te worden.",
+        "soort": "anders"
+      }
+    ],
+    "TH-UITDRUKKING-009": [
+      {
+        "tekst": "Met je tanden door het vruchtvlees van een zure appel gaan.",
+        "soort": "letterlijk"
+      },
+      {
+        "tekst": "Een taak overslaan omdat je er geen zin in hebt.",
+        "soort": "anders"
+      },
+      {
+        "tekst": "Een lastige taak aan iemand anders doorgeven.",
+        "soort": "anders"
+      }
+    ],
+    "TH-UITDRUKKING-010": [
+      {
+        "tekst": "Met een hamer precies de bovenkant van een spijker raken.",
+        "soort": "letterlijk"
+      },
+      {
+        "tekst": "Een onbelangrijk detail als het grote probleem aanwijzen.",
+        "soort": "anders"
+      },
+      {
+        "tekst": "Iets herhalen zonder te begrijpen wat het betekent.",
+        "soort": "anders"
+      }
+    ],
+    "TH-UITDRUKKING-011": [
+      {
+        "tekst": "Een knoop in een touw met een slag doorsnijden.",
+        "soort": "letterlijk"
+      },
+      {
+        "tekst": "De keuze voor onbepaalde tijd openlaten.",
+        "soort": "anders"
+      },
+      {
+        "tekst": "Zonder erover na te denken iets doen wat anderen hadden verboden.",
+        "soort": "anders"
+      }
+    ],
+    "TH-UITDRUKKING-012": [
+      {
+        "tekst": "Je echte hart en je ziel allebei bij iets inzetten.",
+        "soort": "letterlijk"
+      },
+      {
+        "tekst": "Een taak zo snel mogelijk afraffelen.",
+        "soort": "anders"
+      },
+      {
+        "tekst": "Iets alleen doen omdat je er geld voor krijgt.",
+        "soort": "anders"
+      }
+    ],
+    "TH-LJ1-LEMMA-001": [
+      {
+        "tekst": "Door te zuigen iets uit je duim halen.",
+        "soort": "letterlijk"
+      },
+      {
+        "tekst": "Iets navertellen dat je eerst hebt gecontroleerd.",
+        "soort": "anders"
+      },
+      {
+        "tekst": "Met opzet niet vertellen wat iemand je heeft gevraagd.",
+        "soort": "anders"
+      }
+    ],
+    "TH-LJ1-LEMMA-002": [
+      {
+        "tekst": "Met je handen tussen de haren op je hoofd zitten.",
+        "soort": "letterlijk"
+      },
+      {
+        "tekst": "Precies weten wat je als eerste moet doen.",
+        "soort": "anders"
+      },
+      {
+        "tekst": "Boos op iemand worden zonder een probleem te hebben.",
+        "soort": "anders"
+      }
+    ],
+    "TH-LJ1-LEMMA-003": [
+      {
+        "tekst": "Door de ruimte tussen je vingers naar iets kijken.",
+        "soort": "letterlijk"
+      },
+      {
+        "tekst": "Een klein foutje meteen streng straffen.",
+        "soort": "anders"
+      },
+      {
+        "tekst": "Iets niet merken doordat je even niet oplet.",
+        "soort": "anders"
+      }
+    ],
+    "TH-LJ1-LEMMA-004": [
+      {
+        "tekst": "Je letterlijk tussen waterdruppeltjes van een wolk bevinden.",
+        "soort": "letterlijk"
+      },
+      {
+        "tekst": "Heel moe zijn na een lange dag.",
+        "soort": "anders"
+      },
+      {
+        "tekst": "Bang zijn dat een plan alsnog mislukt.",
+        "soort": "anders"
+      }
+    ],
+    "TH-LJ1-LEMMA-005": [
+      {
+        "tekst": "Een echte handdoek in een boksring gooien.",
+        "soort": "letterlijk"
+      },
+      {
+        "tekst": "Van aanpak wisselen en verder oefenen.",
+        "soort": "anders"
+      },
+      {
+        "tekst": "Even pauze nemen en daarna doorgaan.",
+        "soort": "anders"
+      }
+    ],
+    "TH-LJ1-LEMMA-006": [
+      {
+        "tekst": "Iemand uit een plek met echte vlammen halen.",
+        "soort": "letterlijk"
+      },
+      {
+        "tekst": "Iemand duidelijk maken dat het probleem diens eigen schuld is.",
+        "soort": "anders"
+      },
+      {
+        "tekst": "Iemand prijzen die het probleem al helemaal zelf heeft opgelost.",
+        "soort": "anders"
+      }
+    ],
+    "TH-LJ1-LEMMA-007": [
+      {
+        "tekst": "Met peren zitten die net zijn gebakken.",
+        "soort": "letterlijk"
+      },
+      {
+        "tekst": "Na een fout helemaal opnieuw mogen beginnen zonder nadeel.",
+        "soort": "anders"
+      },
+      {
+        "tekst": "Een onverwacht cadeau krijgen omdat je hebt geholpen.",
+        "soort": "anders"
+      }
+    ],
+    "TH-LJ1-LEMMA-008": [
+      {
+        "tekst": "Een voorwerp vlak onder je knieschijf hebben.",
+        "soort": "letterlijk"
+      },
+      {
+        "tekst": "Iets voor het eerst proberen zonder te weten hoe het gaat.",
+        "soort": "anders"
+      },
+      {
+        "tekst": "Een taak uit het hoofd kunnen uitleggen maar niet kunnen uitvoeren.",
+        "soort": "anders"
+      }
+    ],
+    "TH-LJ1-LEMMA-009": [
+      {
+        "tekst": "Niets in je uitgestoken handen hebben.",
+        "soort": "letterlijk"
+      },
+      {
+        "tekst": "Meer krijgen dan je van tevoren had verwacht.",
+        "soort": "anders"
+      },
+      {
+        "tekst": "Alles al betaald hebben en alleen nog je spullen moeten halen.",
+        "soort": "anders"
+      }
+    ],
+    "TH-LJ1-LEMMA-010": [
+      {
+        "tekst": "Een stuk draad niet terug kunnen vinden.",
+        "soort": "letterlijk"
+      },
+      {
+        "tekst": "De uitleg zo goed begrijpen dat je hem kunt samenvatten.",
+        "soort": "anders"
+      },
+      {
+        "tekst": "Met opzet een deel van een verhaal overslaan.",
+        "soort": "anders"
+      }
+    ],
+    "TH-LJ1-LEMMA-011": [
+      {
+        "tekst": "Naar een gat in een zeil blijven kijken.",
+        "soort": "letterlijk"
+      },
+      {
+        "tekst": "Pas gaan kijken nadat iemand een probleem meldt.",
+        "soort": "anders"
+      },
+      {
+        "tekst": "Iemand laten weten dat je weggaat en niet meer terugkomt.",
+        "soort": "anders"
+      }
+    ],
+    "TH-LJ1-LEMMA-012": [
+      {
+        "tekst": "Je ogen naar je eigen neus richten.",
+        "soort": "letterlijk"
+      },
+      {
+        "tekst": "Tevreden zijn omdat je voorspelling precies uitkomt.",
+        "soort": "anders"
+      },
+      {
+        "tekst": "Je schamen omdat je met opzet iemand hebt laten wachten.",
+        "soort": "anders"
+      }
+    ],
+    "TH-LJ1-LEMMA-013": [
+      {
+        "tekst": "Zo hoog springen dat je een opening in de lucht maakt.",
+        "soort": "letterlijk"
+      },
+      {
+        "tekst": "Opschrikken omdat iemand onverwacht hard roept.",
+        "soort": "anders"
+      },
+      {
+        "tekst": "Je vervelen omdat er niets gebeurt.",
+        "soort": "anders"
+      }
+    ],
+    "TH-LJ1-LEMMA-014": [
+      {
+        "tekst": "Bij het zingen een lagere noot gebruiken.",
+        "soort": "letterlijk"
+      },
+      {
+        "tekst": "Nog stelliger praten dan eerst.",
+        "soort": "anders"
+      },
+      {
+        "tekst": "Een uitleg langzamer herhalen zodat die beter te begrijpen is.",
+        "soort": "anders"
+      }
+    ],
+    "TH-LJ1-LEMMA-015": [
+      {
+        "tekst": "Ook de resterende zeilen van een boot hijsen.",
+        "soort": "letterlijk"
+      },
+      {
+        "tekst": "Alleen de gemakkelijkste taken uitvoeren.",
+        "soort": "anders"
+      },
+      {
+        "tekst": "Een klus neerleggen zodra iemand aanbiedt mee te helpen.",
+        "soort": "anders"
+      }
+    ],
+    "TH-LJ1-LEMMA-016": [
+      {
+        "tekst": "Zorgen dat je hoofd niet warm wordt.",
+        "soort": "letterlijk"
+      },
+      {
+        "tekst": "Heel snel reageren zonder over de situatie na te denken.",
+        "soort": "anders"
+      },
+      {
+        "tekst": "Weglopen zodat je nergens meer bij betrokken bent.",
+        "soort": "anders"
+      }
+    ],
+    "TH-LJ1-LEMMA-017": [
+      {
+        "tekst": "Water in een glas wijn gieten.",
+        "soort": "letterlijk"
+      },
+      {
+        "tekst": "Eisen dat de ander helemaal toegeeft.",
+        "soort": "anders"
+      },
+      {
+        "tekst": "Afspreken dat niemand meer over het onderwerp mag praten.",
+        "soort": "anders"
+      }
+    ],
+    "TH-LJ1-LEMMA-018": [
+      {
+        "tekst": "Een voorwerp met een koord aan een grote klok vastmaken.",
+        "soort": "letterlijk"
+      },
+      {
+        "tekst": "Iets vertrouwelijks alleen aan de betrokken persoon vertellen.",
+        "soort": "anders"
+      },
+      {
+        "tekst": "Een bericht zo opschrijven dat je het zelf niet vergeet.",
+        "soort": "anders"
+      }
+    ],
+    "TH-LJ1-LEMMA-019": [
+      {
+        "tekst": "Kijken welke kant oost of west is en bepalen aan welke kant je huis ligt.",
+        "soort": "letterlijk"
+      },
+      {
+        "tekst": "Na een reis meteen weer willen vertrekken naar een onbekende plek.",
+        "soort": "anders"
+      },
+      {
+        "tekst": "Op vakantie altijd een zo klein mogelijke koffer meenemen.",
+        "soort": "anders"
+      }
+    ],
+    "TH-LJ1-LEMMA-020": [
+      {
+        "tekst": "Aan het begin van de klus precies de helft van de taken uitvoeren.",
+        "soort": "letterlijk"
+      },
+      {
+        "tekst": "Het moeilijkste stuk altijd tot het eind laten liggen.",
+        "soort": "anders"
+      },
+      {
+        "tekst": "Een taak verdelen zodat iedereen precies evenveel tijd krijgt.",
+        "soort": "anders"
+      }
+    ],
+    "TH-LJ1-LEMMA-021": [
+      {
+        "tekst": "Als je heel snel loopt, kun je minder goed om je heen kijken.",
+        "soort": "letterlijk"
+      },
+      {
+        "tekst": "Het eerste antwoord is altijd het beste.",
+        "soort": "anders"
+      },
+      {
+        "tekst": "Een taak wordt beter als je er minder tijd aan besteedt.",
+        "soort": "anders"
+      }
+    ],
+    "TH-LJ1-LEMMA-022": [
+      {
+        "tekst": "Een afgesproken tijdstip eerst verplaatsen en daarna helemaal schrappen.",
+        "soort": "letterlijk"
+      },
+      {
+        "tekst": "Een taak eerder doen dan je had afgesproken.",
+        "soort": "anders"
+      },
+      {
+        "tekst": "Een taak meteen in kleine stukken verdelen en eraan beginnen.",
+        "soort": "anders"
+      }
+    ],
+    "TH-LJ1-LEMMA-023": [
+      {
+        "tekst": "De loper die de koploper blijft volgen, komt als eerste over de finish.",
+        "soort": "letterlijk"
+      },
+      {
+        "tekst": "Wie ergens als eerste aan begint, krijgt altijd de prijs.",
+        "soort": "anders"
+      },
+      {
+        "tekst": "Je bereikt een doel het liefst door na één poging te stoppen.",
+        "soort": "anders"
+      }
+    ],
+    "TH-LJ1-LEMMA-024": [
+      {
+        "tekst": "Tijdens het tekenen leer je de kleurennamen uit je hoofd.",
+        "soort": "letterlijk"
+      },
+      {
+        "tekst": "Je kunt een handigheid het best leren zonder die zelf te proberen.",
+        "soort": "anders"
+      },
+      {
+        "tekst": "Je hoeft iets niet te oefenen als iemand het een keer heeft voorgedaan.",
+        "soort": "anders"
+      }
+    ],
+    "TH-LJ1-LEMMA-025": [
+      {
+        "tekst": "De betekenis van de woorden schade en schande leren nadat je ze allebei voor het eerst hebt gelezen.",
+        "soort": "letterlijk"
+      },
+      {
+        "tekst": "Van succes leer je alleen als je nooit een fout maakt.",
+        "soort": "anders"
+      },
+      {
+        "tekst": "Een fout die je hebt gemaakt, kun je beter direct vergeten.",
+        "soort": "anders"
+      }
+    ],
+    "TH-LJ1-LEMMA-026": [
+      {
+        "tekst": "Wie bij een spel geen inzet doet, kan de spelprijs niet krijgen.",
+        "soort": "letterlijk"
+      },
+      {
+        "tekst": "Je moet pas aan iets beginnen als succes gegarandeerd is.",
+        "soort": "anders"
+      },
+      {
+        "tekst": "Wie een kans laat liggen, heeft de prijs al verdiend.",
+        "soort": "anders"
+      }
+    ],
+    "TH-LJ1-LEMMA-027": [
+      {
+        "tekst": "Degene die als laatste begint te lachen, laat de mooiste lach horen.",
+        "soort": "letterlijk"
+      },
+      {
+        "tekst": "De persoon die als eerste een voordeel heeft, kan daarna niets meer verliezen.",
+        "soort": "anders"
+      },
+      {
+        "tekst": "Je moet bij een goede uitkomst altijd serieus blijven kijken.",
+        "soort": "anders"
+      }
+    ],
+    "TH-LJ1-LEMMA-028": [
+      {
+        "tekst": "Wie bij een afspraak te laat komt, kan nog door de deur naar binnen.",
+        "soort": "letterlijk"
+      },
+      {
+        "tekst": "Wie te laat begint, moet zijn plan meteen opgeven.",
+        "soort": "anders"
+      },
+      {
+        "tekst": "Iets uitstellen is altijd beter dan het op tijd doen.",
+        "soort": "anders"
+      }
+    ],
+    "TH-LJ1-LEMMA-029": [
+      {
+        "tekst": "De meest bedreven bestuurders van schepen staan op het vasteland.",
+        "soort": "letterlijk"
+      },
+      {
+        "tekst": "Alleen mensen die zelf meedoen, geven ongevraagd advies.",
+        "soort": "anders"
+      },
+      {
+        "tekst": "Mensen geven beter advies naarmate ze minder van de taak weten.",
+        "soort": "anders"
+      }
+    ],
+    "TH-LJ1-LEMMA-030": [
+      {
+        "tekst": "Niet in de mond van een paard kijken dat je cadeau hebt gekregen.",
+        "soort": "letterlijk"
+      },
+      {
+        "tekst": "Je moet meteen zeggen wat er aan een cadeau mankeert.",
+        "soort": "anders"
+      },
+      {
+        "tekst": "Een cadeau is pas iets waard als je het zelf hebt betaald.",
+        "soort": "anders"
+      }
+    ],
+    "TH-LJ1-LEMMA-031": [
+      {
+        "tekst": "Je kunt aan één echte zwaluw niet zien of het zomerseizoen al is begonnen.",
+        "soort": "letterlijk"
+      },
+      {
+        "tekst": "Eén klein voordeel is altijd genoeg om te weten dat een plan zal slagen.",
+        "soort": "anders"
+      },
+      {
+        "tekst": "Als veel aanwijzingen hetzelfde zeggen, hoef je ze nooit serieus te nemen.",
+        "soort": "anders"
+      }
+    ],
+    "TH-LJ1-LEMMA-032": [
+      {
+        "tekst": "Aan iets met een kleine afmeting geen eer betonen en daardoor iets groots niet waard zijn.",
+        "soort": "letterlijk"
+      },
+      {
+        "tekst": "Je hoeft alleen blij te zijn met grote, dure spullen.",
+        "soort": "anders"
+      },
+      {
+        "tekst": "Wie iets kleins krijgt, moet meteen om iets groters vragen.",
+        "soort": "anders"
+      }
+    ],
+    "TH-LJ1-LEMMA-033": [
+      {
+        "tekst": "De grassprieten op het erf hiernaast hebben een groenere kleur.",
+        "soort": "letterlijk"
+      },
+      {
+        "tekst": "Mensen vinden hun eigen spullen altijd mooier dan die van anderen.",
+        "soort": "anders"
+      },
+      {
+        "tekst": "Wat ergens anders mooier lijkt, is per definitie beter.",
+        "soort": "anders"
+      }
+    ],
+    "TH-LJ1-LEMMA-034": [
+      {
+        "tekst": "Een oud liefdesvoorwerp wordt niet aangetast door roest.",
+        "soort": "letterlijk"
+      },
+      {
+        "tekst": "Wie lang geleden iets leuk vond, kan het nu niet meer leuk vinden.",
+        "soort": "anders"
+      },
+      {
+        "tekst": "Iets blijft alleen bijzonder als je het elke dag gebruikt.",
+        "soort": "anders"
+      }
+    ],
+    "TH-LJ1-LEMMA-035": [
+      {
+        "tekst": "Een bezem met ongebruikte borstels krijgt een vloer goed schoon.",
+        "soort": "letterlijk"
+      },
+      {
+        "tekst": "Pas beginnen als een ander de belangrijkste taken al gedaan heeft.",
+        "soort": "anders"
+      },
+      {
+        "tekst": "Iemand die net start, doet per definitie niets anders dan diens voorganger.",
+        "soort": "anders"
+      }
+    ],
+    "TH-LJ1-LEMMA-036": [
+      {
+        "tekst": "Vroeg in de ochtend heeft iemand echt goud in de mond.",
+        "soort": "letterlijk"
+      },
+      {
+        "tekst": "Lang uitslapen vergroot iedere dag je kans om iets af te krijgen.",
+        "soort": "anders"
+      },
+      {
+        "tekst": "Je moet al je plannen schrappen zodra je vroeg wakker wordt.",
+        "soort": "anders"
+      }
+    ],
+    "TH-LJ1-LEMMA-037": [
+      {
+        "tekst": "Een eerlijk uitgevoerde handeling neemt meer minuten in beslag.",
+        "soort": "letterlijk"
+      },
+      {
+        "tekst": "Met liegen krijg je op de lange duur meer vertrouwen.",
+        "soort": "anders"
+      },
+      {
+        "tekst": "Je moet je mening altijd hardop zeggen, ook als niemand ernaar vraagt.",
+        "soort": "anders"
+      }
+    ],
+    "TH-LJ1-LEMMA-038": [
+      {
+        "tekst": "Elke vogel zingt op een manier die bij zijn eigen snavel past.",
+        "soort": "letterlijk"
+      },
+      {
+        "tekst": "Iedereen moet op precies dezelfde manier praten.",
+        "soort": "anders"
+      },
+      {
+        "tekst": "Wie anders praat dan jij, heeft niets te zeggen.",
+        "soort": "anders"
+      }
+    ],
+    "TH-LJ1-LEMMA-039": [
+      {
+        "tekst": "De honden die je hoort blaffen, zetten hun tanden nergens in.",
+        "soort": "letterlijk"
+      },
+      {
+        "tekst": "Wie hard dreigt, voert elke dreiging uit.",
+        "soort": "anders"
+      },
+      {
+        "tekst": "Het is onmogelijk stil te blijven als je boos bent.",
+        "soort": "anders"
+      }
+    ],
+    "TH-LJ1-LEMMA-040": [
+      {
+        "tekst": "Een waterput wordt dichtgemaakt nadat er echt een jong rund in is verdronken.",
+        "soort": "letterlijk"
+      },
+      {
+        "tekst": "Mensen nemen altijd maatregelen lang voordat er iets misgaat.",
+        "soort": "anders"
+      },
+      {
+        "tekst": "Als iets misgaat, moet je dezelfde aanpak voortaan ongewijzigd herhalen.",
+        "soort": "anders"
+      }
+    ]
+  },
+  "letterlijke_zinnen": [
+    {
+      "herkomst": "gegenereerd",
+      "bron": {
+        "auteur": "Oefenlab (AI-ondersteunde redactie)",
+        "uitgever": "Oefenlab",
+        "url": null,
+        "locatie": null,
+        "datum": null
+      },
+      "rechten": {
+        "status": "oorspronkelijke-redactionele-oefentekst",
+        "bewijs_url": null,
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "Oefenlab"
+      },
+      "docentreview_nodig": true,
+      "redactiestatus": "inhoud_gecontroleerd",
+      "uitgeschreven_brontekst": false,
+      "publicatievorm": "originele-oefentekst",
+      "id": "TH-LJ1-LETTERLIJK-001",
+      "lemma_id": "TH-SPREEKWOORD-001",
+      "tekst": "In onze boomgaard valt de appel niet ver van de boom, maar vlak naast de stam op het gras.",
+      "doelfrase_in_tekst": "valt de appel niet ver van de boom",
+      "antwoord": "letterlijk",
+      "referentieniveau_inschatting": "1F–2F",
+      "uitleg": "De woordgroep beschrijft hier wat er echt gebeurt in deze situatie."
+    },
+    {
+      "herkomst": "gegenereerd",
+      "bron": {
+        "auteur": "Oefenlab (AI-ondersteunde redactie)",
+        "uitgever": "Oefenlab",
+        "url": null,
+        "locatie": null,
+        "datum": null
+      },
+      "rechten": {
+        "status": "oorspronkelijke-redactionele-oefentekst",
+        "bewijs_url": null,
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "Oefenlab"
+      },
+      "docentreview_nodig": true,
+      "redactiestatus": "inhoud_gecontroleerd",
+      "uitgeschreven_brontekst": false,
+      "publicatievorm": "originele-oefentekst",
+      "id": "TH-LJ1-LETTERLIJK-002",
+      "lemma_id": "TH-SPREEKWOORD-002",
+      "tekst": "Op die open heuvel vangen hoge bomen veel wind, waardoor hun takken heen en weer bewegen.",
+      "doelfrase_in_tekst": "vangen hoge bomen veel wind",
+      "antwoord": "letterlijk",
+      "referentieniveau_inschatting": "1F–2F",
+      "uitleg": "De woordgroep beschrijft hier wat er echt gebeurt in deze situatie."
+    },
+    {
+      "herkomst": "gegenereerd",
+      "bron": {
+        "auteur": "Oefenlab (AI-ondersteunde redactie)",
+        "uitgever": "Oefenlab",
+        "url": null,
+        "locatie": null,
+        "datum": null
+      },
+      "rechten": {
+        "status": "oorspronkelijke-redactionele-oefentekst",
+        "bewijs_url": null,
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "Oefenlab"
+      },
+      "docentreview_nodig": true,
+      "redactiestatus": "inhoud_gecontroleerd",
+      "uitgeschreven_brontekst": false,
+      "publicatievorm": "originele-oefentekst",
+      "id": "TH-LJ1-LETTERLIJK-003",
+      "lemma_id": "TH-SPREEKWOORD-003",
+      "tekst": "Deze dikke boom valt niet met de eerste slag van de bijl, want de stam blijft na die ene klap staan.",
+      "doelfrase_in_tekst": "boom valt niet met de eerste slag",
+      "antwoord": "letterlijk",
+      "referentieniveau_inschatting": "1F–2F",
+      "uitleg": "De woordgroep beschrijft hier wat er echt gebeurt in deze situatie."
+    },
+    {
+      "herkomst": "gegenereerd",
+      "bron": {
+        "auteur": "Oefenlab (AI-ondersteunde redactie)",
+        "uitgever": "Oefenlab",
+        "url": null,
+        "locatie": null,
+        "datum": null
+      },
+      "rechten": {
+        "status": "oorspronkelijke-redactionele-oefentekst",
+        "bewijs_url": null,
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "Oefenlab"
+      },
+      "docentreview_nodig": true,
+      "redactiestatus": "inhoud_gecontroleerd",
+      "uitgeschreven_brontekst": false,
+      "publicatievorm": "originele-oefentekst",
+      "id": "TH-LJ1-LETTERLIJK-004",
+      "lemma_id": "TH-UITDRUKKING-004",
+      "tekst": "Op de foto zie je hoe de boer de koe bij de horens vat, met aan elke kant één hand.",
+      "doelfrase_in_tekst": "de koe bij de horens vat",
+      "antwoord": "letterlijk",
+      "referentieniveau_inschatting": "1F–2F",
+      "uitleg": "De woordgroep beschrijft hier wat er echt gebeurt in deze situatie."
+    },
+    {
+      "herkomst": "gegenereerd",
+      "bron": {
+        "auteur": "Oefenlab (AI-ondersteunde redactie)",
+        "uitgever": "Oefenlab",
+        "url": null,
+        "locatie": null,
+        "datum": null
+      },
+      "rechten": {
+        "status": "oorspronkelijke-redactionele-oefentekst",
+        "bewijs_url": null,
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "Oefenlab"
+      },
+      "docentreview_nodig": true,
+      "redactiestatus": "inhoud_gecontroleerd",
+      "uitgeschreven_brontekst": false,
+      "publicatievorm": "originele-oefentekst",
+      "id": "TH-LJ1-LETTERLIJK-005",
+      "lemma_id": "TH-UITDRUKKING-005",
+      "tekst": "De hovenier wil ons eerst om de tuin leiden, zodat we het nieuwe hek aan alle kanten zien.",
+      "doelfrase_in_tekst": "om de tuin leiden",
+      "antwoord": "letterlijk",
+      "referentieniveau_inschatting": "1F–2F",
+      "uitleg": "De woordgroep beschrijft hier wat er echt gebeurt in deze situatie."
+    },
+    {
+      "herkomst": "gegenereerd",
+      "bron": {
+        "auteur": "Oefenlab (AI-ondersteunde redactie)",
+        "uitgever": "Oefenlab",
+        "url": null,
+        "locatie": null,
+        "datum": null
+      },
+      "rechten": {
+        "status": "oorspronkelijke-redactionele-oefentekst",
+        "bewijs_url": null,
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "Oefenlab"
+      },
+      "docentreview_nodig": true,
+      "redactiestatus": "inhoud_gecontroleerd",
+      "uitgeschreven_brontekst": false,
+      "publicatievorm": "originele-oefentekst",
+      "id": "TH-LJ1-LETTERLIJK-006",
+      "lemma_id": "TH-UITDRUKKING-006",
+      "tekst": "Tijdens de wandeling at Mo een appeltje voor de dorst, omdat zijn drinkfles leeg was.",
+      "doelfrase_in_tekst": "een appeltje voor de dorst",
+      "antwoord": "letterlijk",
+      "referentieniveau_inschatting": "1F–2F",
+      "uitleg": "De woordgroep beschrijft hier wat er echt gebeurt in deze situatie."
+    },
+    {
+      "herkomst": "gegenereerd",
+      "bron": {
+        "auteur": "Oefenlab (AI-ondersteunde redactie)",
+        "uitgever": "Oefenlab",
+        "url": null,
+        "locatie": null,
+        "datum": null
+      },
+      "rechten": {
+        "status": "oorspronkelijke-redactionele-oefentekst",
+        "bewijs_url": null,
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "Oefenlab"
+      },
+      "docentreview_nodig": true,
+      "redactiestatus": "inhoud_gecontroleerd",
+      "uitgeschreven_brontekst": false,
+      "publicatievorm": "originele-oefentekst",
+      "id": "TH-LJ1-LETTERLIJK-007",
+      "lemma_id": "TH-UITDRUKKING-007",
+      "tekst": "Met de platte vliegenmepper zag ik mijn oma twee vliegen in één klap slaan.",
+      "doelfrase_in_tekst": "twee vliegen in één klap slaan",
+      "antwoord": "letterlijk",
+      "referentieniveau_inschatting": "1F–2F",
+      "uitleg": "De woordgroep beschrijft hier wat er echt gebeurt in deze situatie."
+    },
+    {
+      "herkomst": "gegenereerd",
+      "bron": {
+        "auteur": "Oefenlab (AI-ondersteunde redactie)",
+        "uitgever": "Oefenlab",
+        "url": null,
+        "locatie": null,
+        "datum": null
+      },
+      "rechten": {
+        "status": "oorspronkelijke-redactionele-oefentekst",
+        "bewijs_url": null,
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "Oefenlab"
+      },
+      "docentreview_nodig": true,
+      "redactiestatus": "inhoud_gecontroleerd",
+      "uitgeschreven_brontekst": false,
+      "publicatievorm": "originele-oefentekst",
+      "id": "TH-LJ1-LETTERLIJK-008",
+      "lemma_id": "TH-UITDRUKKING-008",
+      "tekst": "Op de luchtfoto is te zien hoe de boswachters tussen twee vuren zitten, met links en rechts echte vlammen.",
+      "doelfrase_in_tekst": "tussen twee vuren zitten",
+      "antwoord": "letterlijk",
+      "referentieniveau_inschatting": "1F–2F",
+      "uitleg": "De woordgroep beschrijft hier wat er echt gebeurt in deze situatie."
+    },
+    {
+      "herkomst": "gegenereerd",
+      "bron": {
+        "auteur": "Oefenlab (AI-ondersteunde redactie)",
+        "uitgever": "Oefenlab",
+        "url": null,
+        "locatie": null,
+        "datum": null
+      },
+      "rechten": {
+        "status": "oorspronkelijke-redactionele-oefentekst",
+        "bewijs_url": null,
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "Oefenlab"
+      },
+      "docentreview_nodig": true,
+      "redactiestatus": "inhoud_gecontroleerd",
+      "uitgeschreven_brontekst": false,
+      "publicatievorm": "originele-oefentekst",
+      "id": "TH-LJ1-LETTERLIJK-009",
+      "lemma_id": "TH-UITDRUKKING-009",
+      "tekst": "Bij de smaakproef moest ik door de zure appel heen bijten en een stukje van het vruchtvlees proeven.",
+      "doelfrase_in_tekst": "door de zure appel heen bijten",
+      "antwoord": "letterlijk",
+      "referentieniveau_inschatting": "1F–2F",
+      "uitleg": "De woordgroep beschrijft hier wat er echt gebeurt in deze situatie."
+    },
+    {
+      "herkomst": "gegenereerd",
+      "bron": {
+        "auteur": "Oefenlab (AI-ondersteunde redactie)",
+        "uitgever": "Oefenlab",
+        "url": null,
+        "locatie": null,
+        "datum": null
+      },
+      "rechten": {
+        "status": "oorspronkelijke-redactionele-oefentekst",
+        "bewijs_url": null,
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "Oefenlab"
+      },
+      "docentreview_nodig": true,
+      "redactiestatus": "inhoud_gecontroleerd",
+      "uitgeschreven_brontekst": false,
+      "publicatievorm": "originele-oefentekst",
+      "id": "TH-LJ1-LETTERLIJK-010",
+      "lemma_id": "TH-UITDRUKKING-010",
+      "tekst": "Als je de spijker op zijn kop wilt slaan, mik dan met je hamer op de platte bovenkant van het metaal.",
+      "doelfrase_in_tekst": "de spijker op zijn kop wilt slaan",
+      "antwoord": "letterlijk",
+      "referentieniveau_inschatting": "1F–2F",
+      "uitleg": "De woordgroep beschrijft hier wat er echt gebeurt in deze situatie."
+    },
+    {
+      "herkomst": "gegenereerd",
+      "bron": {
+        "auteur": "Oefenlab (AI-ondersteunde redactie)",
+        "uitgever": "Oefenlab",
+        "url": null,
+        "locatie": null,
+        "datum": null
+      },
+      "rechten": {
+        "status": "oorspronkelijke-redactionele-oefentekst",
+        "bewijs_url": null,
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "Oefenlab"
+      },
+      "docentreview_nodig": true,
+      "redactiestatus": "inhoud_gecontroleerd",
+      "uitgeschreven_brontekst": false,
+      "publicatievorm": "originele-oefentekst",
+      "id": "TH-LJ1-LETTERLIJK-011",
+      "lemma_id": "TH-UITDRUKKING-011",
+      "tekst": "De maker wil de knoop doorhakken met een beiteltje, want het touw is vastgelijmd.",
+      "doelfrase_in_tekst": "de knoop doorhakken",
+      "antwoord": "letterlijk",
+      "referentieniveau_inschatting": "1F–2F",
+      "uitleg": "De woordgroep beschrijft hier wat er echt gebeurt in deze situatie."
+    },
+    {
+      "herkomst": "gegenereerd",
+      "bron": {
+        "auteur": "Oefenlab (AI-ondersteunde redactie)",
+        "uitgever": "Oefenlab",
+        "url": null,
+        "locatie": null,
+        "datum": null
+      },
+      "rechten": {
+        "status": "oorspronkelijke-redactionele-oefentekst",
+        "bewijs_url": null,
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "Oefenlab"
+      },
+      "docentreview_nodig": true,
+      "redactiestatus": "inhoud_gecontroleerd",
+      "uitgeschreven_brontekst": false,
+      "publicatievorm": "originele-oefentekst",
+      "id": "TH-LJ1-LETTERLIJK-012",
+      "lemma_id": "TH-LJ1-LEMMA-002",
+      "tekst": "Tijdens het wassen zat hij met de handen in het haar om de shampoo over zijn hoofd te verdelen.",
+      "doelfrase_in_tekst": "met de handen in het haar",
+      "antwoord": "letterlijk",
+      "referentieniveau_inschatting": "1F–2F",
+      "uitleg": "De woordgroep beschrijft hier wat er echt gebeurt in deze situatie."
+    },
+    {
+      "herkomst": "gegenereerd",
+      "bron": {
+        "auteur": "Oefenlab (AI-ondersteunde redactie)",
+        "uitgever": "Oefenlab",
+        "url": null,
+        "locatie": null,
+        "datum": null
+      },
+      "rechten": {
+        "status": "oorspronkelijke-redactionele-oefentekst",
+        "bewijs_url": null,
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "Oefenlab"
+      },
+      "docentreview_nodig": true,
+      "redactiestatus": "inhoud_gecontroleerd",
+      "uitgeschreven_brontekst": false,
+      "publicatievorm": "originele-oefentekst",
+      "id": "TH-LJ1-LETTERLIJK-013",
+      "lemma_id": "TH-LJ1-LEMMA-003",
+      "tekst": "Toen Liv haar gezicht met haar handen bedekte, kon ze de film nog door de vingers zien.",
+      "doelfrase_in_tekst": "door de vingers zien",
+      "antwoord": "letterlijk",
+      "referentieniveau_inschatting": "1F–2F",
+      "uitleg": "De woordgroep beschrijft hier wat er echt gebeurt in deze situatie."
+    },
+    {
+      "herkomst": "gegenereerd",
+      "bron": {
+        "auteur": "Oefenlab (AI-ondersteunde redactie)",
+        "uitgever": "Oefenlab",
+        "url": null,
+        "locatie": null,
+        "datum": null
+      },
+      "rechten": {
+        "status": "oorspronkelijke-redactionele-oefentekst",
+        "bewijs_url": null,
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "Oefenlab"
+      },
+      "docentreview_nodig": true,
+      "redactiestatus": "inhoud_gecontroleerd",
+      "uitgeschreven_brontekst": false,
+      "publicatievorm": "originele-oefentekst",
+      "id": "TH-LJ1-LETTERLIJK-014",
+      "lemma_id": "TH-LJ1-LEMMA-004",
+      "tekst": "We waren in de wolken: buiten het vliegtuigraam zagen we alleen witte mist.",
+      "doelfrase_in_tekst": "in de wolken",
+      "antwoord": "letterlijk",
+      "referentieniveau_inschatting": "1F–2F",
+      "uitleg": "De woordgroep beschrijft hier wat er echt gebeurt in deze situatie."
+    },
+    {
+      "herkomst": "gegenereerd",
+      "bron": {
+        "auteur": "Oefenlab (AI-ondersteunde redactie)",
+        "uitgever": "Oefenlab",
+        "url": null,
+        "locatie": null,
+        "datum": null
+      },
+      "rechten": {
+        "status": "oorspronkelijke-redactionele-oefentekst",
+        "bewijs_url": null,
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "Oefenlab"
+      },
+      "docentreview_nodig": true,
+      "redactiestatus": "inhoud_gecontroleerd",
+      "uitgeschreven_brontekst": false,
+      "publicatievorm": "originele-oefentekst",
+      "id": "TH-LJ1-LETTERLIJK-015",
+      "lemma_id": "TH-LJ1-LEMMA-007",
+      "tekst": "In de kantine zag ik Aya met de gebakken peren zitten: ze had net een portie van de kok gekregen.",
+      "doelfrase_in_tekst": "met de gebakken peren zitten",
+      "antwoord": "letterlijk",
+      "referentieniveau_inschatting": "1F–2F",
+      "uitleg": "De woordgroep beschrijft hier wat er echt gebeurt in deze situatie."
+    },
+    {
+      "herkomst": "gegenereerd",
+      "bron": {
+        "auteur": "Oefenlab (AI-ondersteunde redactie)",
+        "uitgever": "Oefenlab",
+        "url": null,
+        "locatie": null,
+        "datum": null
+      },
+      "rechten": {
+        "status": "oorspronkelijke-redactionele-oefentekst",
+        "bewijs_url": null,
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "Oefenlab"
+      },
+      "docentreview_nodig": true,
+      "redactiestatus": "inhoud_gecontroleerd",
+      "uitgeschreven_brontekst": false,
+      "publicatievorm": "originele-oefentekst",
+      "id": "TH-LJ1-LETTERLIJK-016",
+      "lemma_id": "TH-LJ1-LEMMA-008",
+      "tekst": "Daan had een zacht kussentje onder de knie, zodat hij niet op de harde vloer knielde.",
+      "doelfrase_in_tekst": "onder de knie",
+      "antwoord": "letterlijk",
+      "referentieniveau_inschatting": "1F–2F",
+      "uitleg": "Het kussentje ligt echt onder zijn knie. Het gaat hier niet over iets goed kunnen."
+    },
+    {
+      "herkomst": "gegenereerd",
+      "bron": {
+        "auteur": "Oefenlab (AI-ondersteunde redactie)",
+        "uitgever": "Oefenlab",
+        "url": null,
+        "locatie": null,
+        "datum": null
+      },
+      "rechten": {
+        "status": "oorspronkelijke-redactionele-oefentekst",
+        "bewijs_url": null,
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "Oefenlab"
+      },
+      "docentreview_nodig": true,
+      "redactiestatus": "inhoud_gecontroleerd",
+      "uitgeschreven_brontekst": false,
+      "publicatievorm": "originele-oefentekst",
+      "id": "TH-LJ1-LETTERLIJK-017",
+      "lemma_id": "TH-LJ1-LEMMA-010",
+      "tekst": "Toen het garen van de spoel afgleed, raakte Amina de draad kwijt tussen de lappen stof.",
+      "doelfrase_in_tekst": "de draad kwijt",
+      "antwoord": "letterlijk",
+      "referentieniveau_inschatting": "1F–2F",
+      "uitleg": "De woordgroep beschrijft hier wat er echt gebeurt in deze situatie."
+    },
+    {
+      "herkomst": "gegenereerd",
+      "bron": {
+        "auteur": "Oefenlab (AI-ondersteunde redactie)",
+        "uitgever": "Oefenlab",
+        "url": null,
+        "locatie": null,
+        "datum": null
+      },
+      "rechten": {
+        "status": "oorspronkelijke-redactionele-oefentekst",
+        "bewijs_url": null,
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "Oefenlab"
+      },
+      "docentreview_nodig": true,
+      "redactiestatus": "inhoud_gecontroleerd",
+      "uitgeschreven_brontekst": false,
+      "publicatievorm": "originele-oefentekst",
+      "id": "TH-LJ1-LETTERLIJK-018",
+      "lemma_id": "TH-LJ1-LEMMA-014",
+      "tekst": "Omdat die noot te hoog was, vroeg de dirigent of het koor een toontje lager wilde zingen.",
+      "doelfrase_in_tekst": "een toontje lager wilde zingen",
+      "antwoord": "letterlijk",
+      "referentieniveau_inschatting": "1F–2F",
+      "uitleg": "De woordgroep beschrijft hier wat er echt gebeurt in deze situatie."
+    },
+    {
+      "herkomst": "gegenereerd",
+      "bron": {
+        "auteur": "Oefenlab (AI-ondersteunde redactie)",
+        "uitgever": "Oefenlab",
+        "url": null,
+        "locatie": null,
+        "datum": null
+      },
+      "rechten": {
+        "status": "oorspronkelijke-redactionele-oefentekst",
+        "bewijs_url": null,
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "Oefenlab"
+      },
+      "docentreview_nodig": true,
+      "redactiestatus": "inhoud_gecontroleerd",
+      "uitgeschreven_brontekst": false,
+      "publicatievorm": "originele-oefentekst",
+      "id": "TH-LJ1-LETTERLIJK-019",
+      "lemma_id": "TH-LJ1-LEMMA-016",
+      "tekst": "Tijdens het hardlopen hield Otis het hoofd koel met een natte pet.",
+      "doelfrase_in_tekst": "het hoofd koel",
+      "antwoord": "letterlijk",
+      "referentieniveau_inschatting": "1F–2F",
+      "uitleg": "De woordgroep beschrijft hier wat er echt gebeurt in deze situatie."
+    },
+    {
+      "herkomst": "gegenereerd",
+      "bron": {
+        "auteur": "Oefenlab (AI-ondersteunde redactie)",
+        "uitgever": "Oefenlab",
+        "url": null,
+        "locatie": null,
+        "datum": null
+      },
+      "rechten": {
+        "status": "oorspronkelijke-redactionele-oefentekst",
+        "bewijs_url": null,
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "Oefenlab"
+      },
+      "docentreview_nodig": true,
+      "redactiestatus": "inhoud_gecontroleerd",
+      "uitgeschreven_brontekst": false,
+      "publicatievorm": "originele-oefentekst",
+      "id": "TH-LJ1-LETTERLIJK-020",
+      "lemma_id": "TH-LJ1-LEMMA-018",
+      "tekst": "Bij de restauratie wil de maker het nieuwe naamplaatje aan de grote klok hangen.",
+      "doelfrase_in_tekst": "aan de grote klok hangen",
+      "antwoord": "letterlijk",
+      "referentieniveau_inschatting": "1F–2F",
+      "uitleg": "De woordgroep beschrijft hier wat er echt gebeurt in deze situatie."
+    }
+  ],
+  "feit_of_mening": [
+    {
+      "herkomst": "gegenereerd",
+      "bron": {
+        "auteur": "Oefenlab (AI-ondersteunde redactie)",
+        "uitgever": "Oefenlab",
+        "url": null,
+        "locatie": null,
+        "datum": null
+      },
+      "rechten": {
+        "status": "oorspronkelijke-redactionele-oefentekst",
+        "bewijs_url": null,
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "Oefenlab"
+      },
+      "docentreview_nodig": true,
+      "redactiestatus": "inhoud_gecontroleerd",
+      "uitgeschreven_brontekst": false,
+      "publicatievorm": "originele-oefentekst",
+      "id": "TH-FM-021",
+      "tekst": "Ik heb gisteren twee uur getraind.",
+      "antwoord": "feit",
+      "waar": true,
+      "uitleg": "Je kunt dit nagaan, bijvoorbeeld bij de trainer of op een sporthorloge. Het zegt niets over wat de schrijver ergens van vindt.",
+      "referentieniveau_inschatting": "1F–2F",
+      "controle": "over de schrijver zelf, na te gaan in de situatie"
+    },
+    {
+      "herkomst": "gegenereerd",
+      "bron": {
+        "auteur": "Oefenlab (AI-ondersteunde redactie)",
+        "uitgever": "Oefenlab",
+        "url": null,
+        "locatie": null,
+        "datum": null
+      },
+      "rechten": {
+        "status": "oorspronkelijke-redactionele-oefentekst",
+        "bewijs_url": null,
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "Oefenlab"
+      },
+      "docentreview_nodig": true,
+      "redactiestatus": "inhoud_gecontroleerd",
+      "uitgeschreven_brontekst": false,
+      "publicatievorm": "originele-oefentekst",
+      "id": "TH-FM-030",
+      "tekst": "Een kwartier huiswerk per dag is meer dan genoeg.",
+      "antwoord": "mening",
+      "waar": null,
+      "uitleg": "De tijd is precies, maar wat ‘genoeg’ is, beoordeel je hier zelf.",
+      "referentieniveau_inschatting": "1F–2F",
+      "signaalwoord": "meer dan genoeg"
+    },
+    {
+      "herkomst": "gegenereerd",
+      "bron": {
+        "auteur": "Oefenlab (AI-ondersteunde redactie)",
+        "uitgever": "Oefenlab",
+        "url": null,
+        "locatie": null,
+        "datum": null
+      },
+      "rechten": {
+        "status": "oorspronkelijke-redactionele-oefentekst",
+        "bewijs_url": null,
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "Oefenlab"
+      },
+      "docentreview_nodig": true,
+      "redactiestatus": "inhoud_gecontroleerd",
+      "uitgeschreven_brontekst": false,
+      "publicatievorm": "originele-oefentekst",
+      "id": "TH-FM-037",
+      "tekst": "Een minuut duurt honderd seconden.",
+      "antwoord": "feit",
+      "waar": false,
+      "uitleg": "De vaste verhouding is één minuut = zestig seconden. Het woord ‘honderd’ kun je hier dus echt weerleggen.",
+      "referentieniveau_inschatting": "1F–2F",
+      "controlebron": {
+        "titel": "BIPM • SI Brochure",
+        "url": "https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-concise-EN.pdf/2fda4656-e236-0fcb-3867-36ca74eea4e3?t=1682577856452&version=1.9#page=4"
+      }
+    },
+    {
+      "herkomst": "authentiek",
+      "bron": {
+        "titel": "Rijksoverheid • Provinciale Statenverkiezingen",
+        "auteur": "Rijksoverheid",
+        "url": "https://www.rijksoverheid.nl/themas/overheid-en-democratie/verkiezingen/vraag-en-antwoord/verkiezingen/provinciale-statenverkiezingen",
+        "brontaal": "nl",
+        "oorspronkelijk_fragment": "Nederland telt in totaal 12 provincies."
+      },
+      "rechten": {
+        "status": "open-bron",
+        "licentie": "CC0-1.0",
+        "bewijs_url": "https://www.rijksoverheid.nl/service/copyright",
+        "gecontroleerd": "2026-12-08",
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "Rijksoverheid"
+      },
+      "docentreview_nodig": true,
+      "redactiestatus": "inhoud_gecontroleerd",
+      "uitgeschreven_brontekst": true,
+      "publicatievorm": "authentiek",
+      "id": "TH-FM-001",
+      "tekst": "Nederland telt in totaal 12 provincies.",
+      "antwoord": "feit",
+      "waar": true,
+      "uitleg": "Tel de provincies op een officiële kaart of kijk bij de Rijksoverheid: het zijn er twaalf.",
+      "referentieniveau_inschatting": "1F–2F",
+      "controlebron": {
+        "titel": "Rijksoverheid • Provinciale Statenverkiezingen",
+        "url": "https://www.rijksoverheid.nl/themas/overheid-en-democratie/verkiezingen/vraag-en-antwoord/verkiezingen/provinciale-statenverkiezingen"
+      }
+    },
+    {
+      "herkomst": "gegenereerd",
+      "bron": {
+        "auteur": "Oefenlab (AI-ondersteunde redactie)",
+        "uitgever": "Oefenlab",
+        "url": null,
+        "locatie": null,
+        "datum": null
+      },
+      "rechten": {
+        "status": "oorspronkelijke-redactionele-oefentekst",
+        "bewijs_url": null,
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "Oefenlab"
+      },
+      "docentreview_nodig": true,
+      "redactiestatus": "inhoud_gecontroleerd",
+      "uitgeschreven_brontekst": false,
+      "publicatievorm": "originele-oefentekst",
+      "id": "TH-FM-020",
+      "tekst": "Een toets met open vragen is eerlijker dan een toets met meerkeuzevragen.",
+      "antwoord": "mening",
+      "waar": null,
+      "uitleg": "‘Eerlijker’ is hier een beoordeling; er staat geen afgesproken maat waarmee je het kunt controleren.",
+      "referentieniveau_inschatting": "1F–2F",
+      "signaalwoord": "eerlijker"
+    },
+    {
+      "herkomst": "gegenereerd",
+      "bron": {
+        "auteur": "Oefenlab (AI-ondersteunde redactie)",
+        "uitgever": "Oefenlab",
+        "url": null,
+        "locatie": null,
+        "datum": null
+      },
+      "rechten": {
+        "status": "oorspronkelijke-redactionele-oefentekst",
+        "bewijs_url": null,
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "Oefenlab"
+      },
+      "docentreview_nodig": true,
+      "redactiestatus": "inhoud_gecontroleerd",
+      "uitgeschreven_brontekst": false,
+      "publicatievorm": "originele-oefentekst",
+      "id": "TH-FM-026",
+      "tekst": "Saturnus verdient de titel ‘mooiste planeet’.",
+      "antwoord": "mening",
+      "waar": null,
+      "uitleg": "De ringen kun je bekijken, maar welke planeet de mooiste is, hangt af van je smaak.",
+      "referentieniveau_inschatting": "1F–2F",
+      "signaalwoord": "mooiste"
+    },
+    {
+      "herkomst": "gegenereerd",
+      "bron": {
+        "auteur": "Oefenlab (AI-ondersteunde redactie)",
+        "uitgever": "Oefenlab",
+        "url": null,
+        "locatie": null,
+        "datum": null
+      },
+      "rechten": {
+        "status": "oorspronkelijke-redactionele-oefentekst",
+        "bewijs_url": null,
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "Oefenlab"
+      },
+      "docentreview_nodig": true,
+      "redactiestatus": "inhoud_gecontroleerd",
+      "uitgeschreven_brontekst": false,
+      "publicatievorm": "originele-oefentekst",
+      "id": "TH-FM-040",
+      "tekst": "Een stoel bij het raam is de beste plek in de klas.",
+      "antwoord": "mening",
+      "waar": null,
+      "uitleg": "‘Beste’ is hier een oordeel: iemand anders zit bijvoorbeeld liever vooraan of uit de zon.",
+      "referentieniveau_inschatting": "1F–2F",
+      "signaalwoord": "beste"
+    },
+    {
+      "herkomst": "gegenereerd",
+      "bron": {
+        "auteur": "Oefenlab (AI-ondersteunde redactie)",
+        "uitgever": "Oefenlab",
+        "url": null,
+        "locatie": null,
+        "datum": null
+      },
+      "rechten": {
+        "status": "oorspronkelijke-redactionele-oefentekst",
+        "bewijs_url": null,
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "Oefenlab"
+      },
+      "docentreview_nodig": true,
+      "redactiestatus": "inhoud_gecontroleerd",
+      "uitgeschreven_brontekst": false,
+      "publicatievorm": "originele-oefentekst",
+      "id": "TH-FM-016",
+      "tekst": "Het einde van de film stelt teleur.",
+      "antwoord": "mening",
+      "waar": null,
+      "uitleg": "De zin klinkt stellig, maar het gaat om de reactie op het einde. Andere kijkers kunnen het een mooi einde vinden.",
+      "referentieniveau_inschatting": "1F–2F",
+      "signaalwoord": "stelt teleur"
+    },
+    {
+      "herkomst": "gegenereerd",
+      "bron": {
+        "auteur": "Oefenlab (AI-ondersteunde redactie)",
+        "uitgever": "Oefenlab",
+        "url": null,
+        "locatie": null,
+        "datum": null
+      },
+      "rechten": {
+        "status": "oorspronkelijke-redactionele-oefentekst",
+        "bewijs_url": null,
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "Oefenlab"
+      },
+      "docentreview_nodig": true,
+      "redactiestatus": "inhoud_gecontroleerd",
+      "uitgeschreven_brontekst": false,
+      "publicatievorm": "originele-oefentekst",
+      "id": "TH-FM-025",
+      "tekst": "Donder legt in ongeveer drie seconden één kilometer af.",
+      "antwoord": "feit",
+      "waar": true,
+      "uitleg": "Het KNMI noemt deze vuistregel. ‘Ongeveer’ laat ruimte voor een kleine afwijking, maar het gaat nog steeds om iets meetbaars.",
+      "referentieniveau_inschatting": "1F–2F",
+      "controlebron": {
+        "titel": "KNMI • Onweersbuien",
+        "url": "https://www.knmi.nl/kennis-en-datacentrum/waarschuwingen/onweersbuien"
+      }
+    },
+    {
+      "herkomst": "gegenereerd",
+      "bron": {
+        "auteur": "Oefenlab (AI-ondersteunde redactie)",
+        "uitgever": "Oefenlab",
+        "url": null,
+        "locatie": null,
+        "datum": null
+      },
+      "rechten": {
+        "status": "oorspronkelijke-redactionele-oefentekst",
+        "bewijs_url": null,
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "Oefenlab"
+      },
+      "docentreview_nodig": true,
+      "redactiestatus": "inhoud_gecontroleerd",
+      "uitgeschreven_brontekst": false,
+      "publicatievorm": "originele-oefentekst",
+      "id": "TH-FM-035",
+      "tekst": "In Nederland valt Bevrijdingsdag op 6 mei.",
+      "antwoord": "feit",
+      "waar": false,
+      "uitleg": "De dag is terug te vinden bij de Rijksoverheid: het is 5 mei. De zin is onwaar, maar wel controleerbaar.",
+      "referentieniveau_inschatting": "1F–2F",
+      "controlebron": {
+        "titel": "Rijksoverheid • Bevrijdingsdag 5 mei",
+        "url": "https://www.rijksoverheid.nl/themas/overheid-en-democratie/tweede-wereldoorlog/bevrijdingsdag-5-mei"
+      }
+    },
+    {
+      "herkomst": "gegenereerd",
+      "bron": {
+        "auteur": "Oefenlab (AI-ondersteunde redactie)",
+        "uitgever": "Oefenlab",
+        "url": null,
+        "locatie": null,
+        "datum": null
+      },
+      "rechten": {
+        "status": "oorspronkelijke-redactionele-oefentekst",
+        "bewijs_url": null,
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "Oefenlab"
+      },
+      "docentreview_nodig": true,
+      "redactiestatus": "inhoud_gecontroleerd",
+      "uitgeschreven_brontekst": false,
+      "publicatievorm": "originele-oefentekst",
+      "id": "TH-FM-036",
+      "tekst": "De route langs het water is de fijnste route naar school.",
+      "antwoord": "mening",
+      "waar": null,
+      "uitleg": "‘Fijnste’ is een voorkeur. Welke route het kortst is, zou je wel kunnen meten.",
+      "referentieniveau_inschatting": "1F–2F",
+      "signaalwoord": "fijnste"
+    },
+    {
+      "herkomst": "gegenereerd",
+      "bron": {
+        "auteur": "Oefenlab (AI-ondersteunde redactie)",
+        "uitgever": "Oefenlab",
+        "url": null,
+        "locatie": null,
+        "datum": null
+      },
+      "rechten": {
+        "status": "oorspronkelijke-redactionele-oefentekst",
+        "bewijs_url": null,
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "Oefenlab"
+      },
+      "docentreview_nodig": true,
+      "redactiestatus": "inhoud_gecontroleerd",
+      "uitgeschreven_brontekst": false,
+      "publicatievorm": "originele-oefentekst",
+      "id": "TH-FM-011",
+      "tekst": "Ik tel zestig seconden in één minuut.",
+      "antwoord": "feit",
+      "waar": true,
+      "uitleg": "‘Ik’ maakt dit geen mening: één minuut is officieel zestig seconden. Dat kun je ook met een stopwatch controleren.",
+      "referentieniveau_inschatting": "1F–2F",
+      "controlebron": {
+        "titel": "BIPM • SI Brochure",
+        "url": "https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-concise-EN.pdf/2fda4656-e236-0fcb-3867-36ca74eea4e3?t=1682577856452&version=1.9#page=4"
+      }
+    },
+    {
+      "herkomst": "gegenereerd",
+      "bron": {
+        "auteur": "Oefenlab (AI-ondersteunde redactie)",
+        "uitgever": "Oefenlab",
+        "url": null,
+        "locatie": null,
+        "datum": null
+      },
+      "rechten": {
+        "status": "oorspronkelijke-redactionele-oefentekst",
+        "bewijs_url": null,
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "Oefenlab"
+      },
+      "docentreview_nodig": true,
+      "redactiestatus": "inhoud_gecontroleerd",
+      "uitgeschreven_brontekst": false,
+      "publicatievorm": "originele-oefentekst",
+      "id": "TH-FM-006",
+      "tekst": "Een goed boek begint meteen met iets spannends.",
+      "antwoord": "mening",
+      "waar": null,
+      "uitleg": "Wat een boek goed of spannend maakt, kun je verschillend beoordelen.",
+      "referentieniveau_inschatting": "1F–2F",
+      "signaalwoord": "goed"
+    },
+    {
+      "herkomst": "gegenereerd",
+      "bron": {
+        "auteur": "Oefenlab (AI-ondersteunde redactie)",
+        "uitgever": "Oefenlab",
+        "url": null,
+        "locatie": null,
+        "datum": null
+      },
+      "rechten": {
+        "status": "oorspronkelijke-redactionele-oefentekst",
+        "bewijs_url": null,
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "Oefenlab"
+      },
+      "docentreview_nodig": true,
+      "redactiestatus": "inhoud_gecontroleerd",
+      "uitgeschreven_brontekst": false,
+      "publicatievorm": "originele-oefentekst",
+      "id": "TH-FM-028",
+      "tekst": "Eigenlijk is fietsen naar school prettiger dan met de bus gaan.",
+      "antwoord": "mening",
+      "waar": null,
+      "uitleg": "Met ‘prettiger’ vergelijkt de spreker het gevoel bij twee keuzes, zonder vaste meetlat.",
+      "referentieniveau_inschatting": "1F–2F",
+      "signaalwoord": "prettiger"
+    },
+    {
+      "herkomst": "gegenereerd",
+      "bron": {
+        "auteur": "Oefenlab (AI-ondersteunde redactie)",
+        "uitgever": "Oefenlab",
+        "url": null,
+        "locatie": null,
+        "datum": null
+      },
+      "rechten": {
+        "status": "oorspronkelijke-redactionele-oefentekst",
+        "bewijs_url": null,
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "Oefenlab"
+      },
+      "docentreview_nodig": true,
+      "redactiestatus": "inhoud_gecontroleerd",
+      "uitgeschreven_brontekst": false,
+      "publicatievorm": "originele-oefentekst",
+      "id": "TH-FM-012",
+      "tekst": "Een leerling verdient minstens tien minuten extra pauze.",
+      "antwoord": "mening",
+      "waar": null,
+      "uitleg": "Het getal klinkt precies, maar ‘verdient’ geeft een oordeel over wat eerlijk is.",
+      "referentieniveau_inschatting": "1F–2F",
+      "signaalwoord": "verdient"
+    },
+    {
+      "herkomst": "gegenereerd",
+      "bron": {
+        "auteur": "Oefenlab (AI-ondersteunde redactie)",
+        "uitgever": "Oefenlab",
+        "url": null,
+        "locatie": null,
+        "datum": null
+      },
+      "rechten": {
+        "status": "oorspronkelijke-redactionele-oefentekst",
+        "bewijs_url": null,
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "Oefenlab"
+      },
+      "docentreview_nodig": true,
+      "redactiestatus": "inhoud_gecontroleerd",
+      "uitgeschreven_brontekst": false,
+      "publicatievorm": "originele-oefentekst",
+      "id": "TH-FM-004",
+      "tekst": "Op woensdag hoort school eerder uit te zijn.",
+      "antwoord": "mening",
+      "waar": null,
+      "uitleg": "‘Hoort’ zegt hoe de schrijver wil dat het gaat, niet wanneer de school nu uit is.",
+      "referentieniveau_inschatting": "1F–2F",
+      "signaalwoord": "hoort"
+    },
+    {
+      "herkomst": "gegenereerd",
+      "bron": {
+        "auteur": "Oefenlab (AI-ondersteunde redactie)",
+        "uitgever": "Oefenlab",
+        "url": null,
+        "locatie": null,
+        "datum": null
+      },
+      "rechten": {
+        "status": "oorspronkelijke-redactionele-oefentekst",
+        "bewijs_url": null,
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "Oefenlab"
+      },
+      "docentreview_nodig": true,
+      "redactiestatus": "inhoud_gecontroleerd",
+      "uitgeschreven_brontekst": false,
+      "publicatievorm": "originele-oefentekst",
+      "id": "TH-FM-023",
+      "tekst": "In Nederland is de Nationale Dodenherdenking op 4 mei.",
+      "antwoord": "feit",
+      "waar": true,
+      "uitleg": "De datum staat bij de Rijksoverheid en in de agenda van de Nationale Dodenherdenking.",
+      "referentieniveau_inschatting": "1F–2F",
+      "controlebron": {
+        "titel": "Rijksoverheid • Nationale herdenkingen Tweede Wereldoorlog",
+        "url": "https://www.rijksoverheid.nl/themas/overheid-en-democratie/tweede-wereldoorlog/nationale-herdenkingen"
+      }
+    },
+    {
+      "herkomst": "gegenereerd",
+      "bron": {
+        "auteur": "Oefenlab (AI-ondersteunde redactie)",
+        "uitgever": "Oefenlab",
+        "url": null,
+        "locatie": null,
+        "datum": null
+      },
+      "rechten": {
+        "status": "oorspronkelijke-redactionele-oefentekst",
+        "bewijs_url": null,
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "Oefenlab"
+      },
+      "docentreview_nodig": true,
+      "redactiestatus": "inhoud_gecontroleerd",
+      "uitgeschreven_brontekst": false,
+      "publicatievorm": "originele-oefentekst",
+      "id": "TH-FM-024",
+      "tekst": "De bibliotheek moet ook op zondag open.",
+      "antwoord": "mening",
+      "waar": null,
+      "uitleg": "‘Moet’ geeft aan wat de schrijver wil. De huidige openingstijden zouden wel controleerbaar zijn.",
+      "referentieniveau_inschatting": "1F–2F",
+      "signaalwoord": "moet"
+    },
+    {
+      "herkomst": "gegenereerd",
+      "bron": {
+        "auteur": "Oefenlab (AI-ondersteunde redactie)",
+        "uitgever": "Oefenlab",
+        "url": null,
+        "locatie": null,
+        "datum": null
+      },
+      "rechten": {
+        "status": "oorspronkelijke-redactionele-oefentekst",
+        "bewijs_url": null,
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "Oefenlab"
+      },
+      "docentreview_nodig": true,
+      "redactiestatus": "inhoud_gecontroleerd",
+      "uitgeschreven_brontekst": false,
+      "publicatievorm": "originele-oefentekst",
+      "id": "TH-FM-038",
+      "tekst": "Het is zonde om de oude kast van de school weg te doen.",
+      "antwoord": "mening",
+      "waar": null,
+      "uitleg": "‘Zonde’ geeft aan dat de schrijver de kast graag wil houden, niet wat er feitelijk mee gebeurt.",
+      "referentieniveau_inschatting": "1F–2F",
+      "signaalwoord": "zonde"
+    },
+    {
+      "herkomst": "gegenereerd",
+      "bron": {
+        "auteur": "Oefenlab (AI-ondersteunde redactie)",
+        "uitgever": "Oefenlab",
+        "url": null,
+        "locatie": null,
+        "datum": null
+      },
+      "rechten": {
+        "status": "oorspronkelijke-redactionele-oefentekst",
+        "bewijs_url": null,
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "Oefenlab"
+      },
+      "docentreview_nodig": true,
+      "redactiestatus": "inhoud_gecontroleerd",
+      "uitgeschreven_brontekst": false,
+      "publicatievorm": "originele-oefentekst",
+      "id": "TH-FM-019",
+      "tekst": "De diameter van de maan is kleiner dan die van de aarde.",
+      "antwoord": "feit",
+      "waar": true,
+      "uitleg": "Vergelijk de diameters die NASA noemt: de maan meet ongeveer een kwart van de aarde in de breedte.",
+      "referentieniveau_inschatting": "1F–2F",
+      "controlebron": {
+        "titel": "NASA • Moon Facts",
+        "url": "https://science.nasa.gov/moon/facts/"
+      }
+    },
+    {
+      "herkomst": "gegenereerd",
+      "bron": {
+        "auteur": "Oefenlab (AI-ondersteunde redactie)",
+        "uitgever": "Oefenlab",
+        "url": null,
+        "locatie": null,
+        "datum": null
+      },
+      "rechten": {
+        "status": "oorspronkelijke-redactionele-oefentekst",
+        "bewijs_url": null,
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "Oefenlab"
+      },
+      "docentreview_nodig": true,
+      "redactiestatus": "inhoud_gecontroleerd",
+      "uitgeschreven_brontekst": false,
+      "publicatievorm": "originele-oefentekst",
+      "id": "TH-FM-027",
+      "tekst": "Maanlicht is zonlicht dat de maan terugkaatst.",
+      "antwoord": "feit",
+      "waar": true,
+      "uitleg": "De maan maakt dit licht niet zelf. Bij NASA kun je opzoeken waar het licht vandaan komt.",
+      "referentieniveau_inschatting": "1F–2F",
+      "controlebron": {
+        "titel": "NASA • Top Moon Questions",
+        "url": "https://science.nasa.gov/moon/top-moon-questions/"
+      }
+    },
+    {
+      "herkomst": "gegenereerd",
+      "bron": {
+        "auteur": "Oefenlab (AI-ondersteunde redactie)",
+        "uitgever": "Oefenlab",
+        "url": null,
+        "locatie": null,
+        "datum": null
+      },
+      "rechten": {
+        "status": "oorspronkelijke-redactionele-oefentekst",
+        "bewijs_url": null,
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "Oefenlab"
+      },
+      "docentreview_nodig": true,
+      "redactiestatus": "inhoud_gecontroleerd",
+      "uitgeschreven_brontekst": false,
+      "publicatievorm": "originele-oefentekst",
+      "id": "TH-FM-008",
+      "tekst": "De soep uit de kantine is veel te zout.",
+      "antwoord": "mening",
+      "waar": null,
+      "uitleg": "Het zoutgehalte is meetbaar, maar ‘veel te zout’ zegt hier hoe iemand de soep beoordeelt.",
+      "referentieniveau_inschatting": "1F–2F",
+      "signaalwoord": "veel te zout"
+    },
+    {
+      "herkomst": "gegenereerd",
+      "bron": {
+        "auteur": "Oefenlab (AI-ondersteunde redactie)",
+        "uitgever": "Oefenlab",
+        "url": null,
+        "locatie": null,
+        "datum": null
+      },
+      "rechten": {
+        "status": "oorspronkelijke-redactionele-oefentekst",
+        "bewijs_url": null,
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "Oefenlab"
+      },
+      "docentreview_nodig": true,
+      "redactiestatus": "inhoud_gecontroleerd",
+      "uitgeschreven_brontekst": false,
+      "publicatievorm": "originele-oefentekst",
+      "id": "TH-FM-013",
+      "tekst": "Ik tel twaalf sterren op de vlag van de Europese Unie.",
+      "antwoord": "feit",
+      "waar": true,
+      "uitleg": "Dat is een controleerbare telling; de officiële EU-vlag heeft twaalf sterren.",
+      "referentieniveau_inschatting": "1F–2F",
+      "controlebron": {
+        "titel": "Europese Unie • De Europese vlag",
+        "url": "https://european-union.europa.eu/principles-countries-history/symbols/european-flag_nl"
+      }
+    },
+    {
+      "herkomst": "gegenereerd",
+      "bron": {
+        "auteur": "Oefenlab (AI-ondersteunde redactie)",
+        "uitgever": "Oefenlab",
+        "url": null,
+        "locatie": null,
+        "datum": null
+      },
+      "rechten": {
+        "status": "oorspronkelijke-redactionele-oefentekst",
+        "bewijs_url": null,
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "Oefenlab"
+      },
+      "docentreview_nodig": true,
+      "redactiestatus": "inhoud_gecontroleerd",
+      "uitgeschreven_brontekst": false,
+      "publicatievorm": "originele-oefentekst",
+      "id": "TH-FM-015",
+      "tekst": "Ons zonnestelsel heeft volgens NASA acht planeten.",
+      "antwoord": "feit",
+      "waar": true,
+      "uitleg": "NASA geeft een lijst van acht planeten. ‘Volgens NASA’ verwijst hier naar een bron, niet naar een smaak.",
+      "referentieniveau_inschatting": "1F–2F",
+      "controlebron": {
+        "titel": "NASA • About the Planets",
+        "url": "https://science.nasa.gov/solar-system/planets/"
+      }
+    },
+    {
+      "herkomst": "gegenereerd",
+      "bron": {
+        "auteur": "Oefenlab (AI-ondersteunde redactie)",
+        "uitgever": "Oefenlab",
+        "url": null,
+        "locatie": null,
+        "datum": null
+      },
+      "rechten": {
+        "status": "oorspronkelijke-redactionele-oefentekst",
+        "bewijs_url": null,
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "Oefenlab"
+      },
+      "docentreview_nodig": true,
+      "redactiestatus": "inhoud_gecontroleerd",
+      "uitgeschreven_brontekst": false,
+      "publicatievorm": "originele-oefentekst",
+      "id": "TH-FM-033",
+      "tekst": "Ik ben dit schooljaar elf keer te laat gekomen.",
+      "antwoord": "feit",
+      "waar": true,
+      "uitleg": "School houdt bij wie te laat komt. Daar kun je dit controleren. Dat de zin met ik begint, maakt het nog geen mening.",
+      "referentieniveau_inschatting": "1F–2F",
+      "controle": "over de schrijver zelf, na te gaan in de situatie"
+    },
+    {
+      "herkomst": "gegenereerd",
+      "bron": {
+        "auteur": "Oefenlab (AI-ondersteunde redactie)",
+        "uitgever": "Oefenlab",
+        "url": null,
+        "locatie": null,
+        "datum": null
+      },
+      "rechten": {
+        "status": "oorspronkelijke-redactionele-oefentekst",
+        "bewijs_url": null,
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "Oefenlab"
+      },
+      "docentreview_nodig": true,
+      "redactiestatus": "inhoud_gecontroleerd",
+      "uitgeschreven_brontekst": false,
+      "publicatievorm": "originele-oefentekst",
+      "id": "TH-FM-010",
+      "tekst": "Een blauw schoolshirt staat mooier dan een rood schoolshirt.",
+      "antwoord": "mening",
+      "waar": null,
+      "uitleg": "Mooier is een oordeel over uiterlijk. Je kunt de kleuren zien, maar niet meten welke kleur mooier is.",
+      "referentieniveau_inschatting": "1F–2F",
+      "signaalwoord": "mooier"
+    },
+    {
+      "herkomst": "gegenereerd",
+      "bron": {
+        "auteur": "Oefenlab (AI-ondersteunde redactie)",
+        "uitgever": "Oefenlab",
+        "url": null,
+        "locatie": null,
+        "datum": null
+      },
+      "rechten": {
+        "status": "oorspronkelijke-redactionele-oefentekst",
+        "bewijs_url": null,
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "Oefenlab"
+      },
+      "docentreview_nodig": true,
+      "redactiestatus": "inhoud_gecontroleerd",
+      "uitgeschreven_brontekst": false,
+      "publicatievorm": "originele-oefentekst",
+      "id": "TH-FM-002",
+      "tekst": "Ik vind het fijn als de pauze buiten is.",
+      "antwoord": "mening",
+      "waar": null,
+      "uitleg": "‘Ik vind het fijn’ vertelt hoe de spreker de pauze beleeft. Een ander kan dit anders ervaren.",
+      "referentieniveau_inschatting": "1F–2F",
+      "signaalwoord": "Ik vind"
+    },
+    {
+      "herkomst": "authentiek",
+      "bron": {
+        "titel": "Rijksoverheid • Zetelverdeling Parlement",
+        "auteur": "Rijksoverheid",
+        "url": "https://www.rijksoverheid.nl/themas/overheid-en-democratie/parlement/zetelverdeling-parlement",
+        "brontaal": "nl",
+        "oorspronkelijk_fragment": "De Nederlandse bevolking kiest rechtstreeks de 150 leden van de Tweede Kamer."
+      },
+      "rechten": {
+        "status": "open-bron",
+        "licentie": "CC0-1.0",
+        "bewijs_url": "https://www.rijksoverheid.nl/service/copyright",
+        "gecontroleerd": "2026-12-08",
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "Rijksoverheid"
+      },
+      "docentreview_nodig": true,
+      "redactiestatus": "inhoud_gecontroleerd",
+      "uitgeschreven_brontekst": true,
+      "publicatievorm": "authentiek",
+      "id": "TH-FM-003",
+      "tekst": "Ik woon op vijf minuten fietsen van school.",
+      "antwoord": "feit",
+      "waar": true,
+      "uitleg": "Je kunt de fietstijd meten met een klok. Het is dus een feit, ook al gaat het over de schrijver zelf.",
+      "referentieniveau_inschatting": "1F–2F",
+      "controle": "over de schrijver zelf, na te gaan in de situatie"
+    },
+    {
+      "herkomst": "vertaald",
+      "bron": {
+        "titel": "U.S. Geological Survey • Water cycle",
+        "auteur": "U.S. Geological Survey • Water Science School",
+        "url": "https://www.usgs.gov/special-topics/water-science-school/water-cycle",
+        "brontaal": "en",
+        "oorspronkelijk_fragment": "Ocean water is saline, meaning it’s salty."
+      },
+      "rechten": {
+        "status": "open-bron",
+        "licentie": "USGS publiek domein (VS)",
+        "bewijs_url": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+        "gecontroleerd": "2026-12-08",
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "U.S. Geological Survey • Water Science School"
+      },
+      "docentreview_nodig": true,
+      "redactiestatus": "inhoud_gecontroleerd",
+      "uitgeschreven_brontekst": false,
+      "publicatievorm": "vertaald",
+      "id": "TH-FM-007",
+      "tekst": "Het water in de oceaan is zout.",
+      "antwoord": "feit",
+      "waar": true,
+      "uitleg": "Zout in oceaanwater is meetbaar. In de uitleg van de USGS staat dat oceaanwater zout is.",
+      "referentieniveau_inschatting": "1F–2F",
+      "controlebron": {
+        "titel": "U.S. Geological Survey • Water cycle",
+        "url": "https://www.usgs.gov/special-topics/water-science-school/water-cycle"
+      }
+    },
+    {
+      "herkomst": "authentiek",
+      "bron": {
+        "titel": "Rijksoverheid • Bevrijdingsdag 5 mei",
+        "auteur": "Rijksoverheid",
+        "url": "https://www.rijksoverheid.nl/themas/overheid-en-democratie/tweede-wereldoorlog/bevrijdingsdag-5-mei",
+        "brontaal": "nl",
+        "oorspronkelijk_fragment": "Bevrijdingsdag valt altijd op 5 mei, ook als 5 mei een zondag of religieuze dag is."
+      },
+      "rechten": {
+        "status": "open-bron",
+        "licentie": "CC0-1.0",
+        "bewijs_url": "https://www.rijksoverheid.nl/service/copyright",
+        "gecontroleerd": "2026-12-08",
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "Rijksoverheid"
+      },
+      "docentreview_nodig": true,
+      "redactiestatus": "inhoud_gecontroleerd",
+      "uitgeschreven_brontekst": true,
+      "publicatievorm": "authentiek",
+      "id": "TH-FM-005",
+      "tekst": "Ik heb in de zomervakantie drie boeken gelezen.",
+      "antwoord": "feit",
+      "waar": true,
+      "uitleg": "Dit kun je nagaan, bijvoorbeeld in de leeslijst of bij de bibliotheek. Er staat geen mening in.",
+      "referentieniveau_inschatting": "1F–2F",
+      "controle": "over de schrijver zelf, na te gaan in de situatie"
+    },
+    {
+      "herkomst": "gegenereerd",
+      "bron": {
+        "auteur": "Oefenlab (AI-ondersteunde redactie)",
+        "uitgever": "Oefenlab",
+        "url": null,
+        "locatie": null,
+        "datum": null
+      },
+      "rechten": {
+        "status": "oorspronkelijke-redactionele-oefentekst",
+        "bewijs_url": null,
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "Oefenlab"
+      },
+      "docentreview_nodig": true,
+      "redactiestatus": "inhoud_gecontroleerd",
+      "uitgeschreven_brontekst": false,
+      "publicatievorm": "originele-oefentekst",
+      "id": "TH-FM-014",
+      "tekst": "Van mij mag de klas vaker met muziek aan werken.",
+      "antwoord": "mening",
+      "waar": null,
+      "uitleg": "‘Van mij mag’ geeft een persoonlijke voorkeur. Het zegt niets over hoe vaak dit echt gebeurt.",
+      "referentieniveau_inschatting": "1F–2F",
+      "signaalwoord": "Van mij mag"
+    },
+    {
+      "herkomst": "gegenereerd",
+      "bron": {
+        "auteur": "Oefenlab (AI-ondersteunde redactie)",
+        "uitgever": "Oefenlab",
+        "url": null,
+        "locatie": null,
+        "datum": null
+      },
+      "rechten": {
+        "status": "oorspronkelijke-redactionele-oefentekst",
+        "bewijs_url": null,
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "Oefenlab"
+      },
+      "docentreview_nodig": true,
+      "redactiestatus": "inhoud_gecontroleerd",
+      "uitgeschreven_brontekst": false,
+      "publicatievorm": "originele-oefentekst",
+      "id": "TH-FM-031",
+      "tekst": "Saturnus is de planeet die het dichtst bij de zon staat.",
+      "antwoord": "feit",
+      "waar": false,
+      "uitleg": "Controleer de volgorde van de planeten bij NASA: Mercurius staat het dichtst bij de zon. Saturnus staat op de zesde plaats.",
+      "referentieniveau_inschatting": "1F–2F",
+      "controlebron": {
+        "titel": "NASA • About the Planets",
+        "url": "https://science.nasa.gov/solar-system/planets/"
+      }
+    },
+    {
+      "herkomst": "gegenereerd",
+      "bron": {
+        "auteur": "Oefenlab (AI-ondersteunde redactie)",
+        "uitgever": "Oefenlab",
+        "url": null,
+        "locatie": null,
+        "datum": null
+      },
+      "rechten": {
+        "status": "oorspronkelijke-redactionele-oefentekst",
+        "bewijs_url": null,
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "Oefenlab"
+      },
+      "docentreview_nodig": true,
+      "redactiestatus": "inhoud_gecontroleerd",
+      "uitgeschreven_brontekst": false,
+      "publicatievorm": "originele-oefentekst",
+      "id": "TH-FM-034",
+      "tekst": "Zonder tekeningen is een werkblad maar saai.",
+      "antwoord": "mening",
+      "waar": null,
+      "uitleg": "‘Saai’ drukt een persoonlijke beoordeling uit; een klasgenoot kan het juist rustig vinden.",
+      "referentieniveau_inschatting": "1F–2F",
+      "signaalwoord": "saai"
+    },
+    {
+      "herkomst": "vertaald",
+      "bron": {
+        "titel": "U.S. Geological Survey • Evaporation and the Water Cycle",
+        "auteur": "U.S. Geological Survey • Water Science School",
+        "url": "https://www.usgs.gov/water-science-school/science/evaporation-and-water-cycle",
+        "brontaal": "en",
+        "oorspronkelijk_fragment": "Water moves from the Earth’s surface to the atmosphere via evaporation."
+      },
+      "rechten": {
+        "status": "open-bron",
+        "licentie": "USGS publiek domein (VS)",
+        "bewijs_url": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+        "gecontroleerd": "2026-12-08",
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "U.S. Geological Survey • Water Science School"
+      },
+      "docentreview_nodig": true,
+      "redactiestatus": "inhoud_gecontroleerd",
+      "uitgeschreven_brontekst": false,
+      "publicatievorm": "vertaald",
+      "id": "TH-FM-009",
+      "tekst": "Water komt vanaf het aardoppervlak door verdamping in de atmosfeer terecht.",
+      "antwoord": "feit",
+      "waar": true,
+      "uitleg": "Je kunt verdamping waarnemen en controleren hoe ze in de waterkringloop werkt, bijvoorbeeld bij de USGS.",
+      "referentieniveau_inschatting": "1F–2F",
+      "controlebron": {
+        "titel": "U.S. Geological Survey • Evaporation and the Water Cycle",
+        "url": "https://www.usgs.gov/water-science-school/science/evaporation-and-water-cycle"
+      }
+    },
+    {
+      "herkomst": "gegenereerd",
+      "bron": {
+        "auteur": "Oefenlab (AI-ondersteunde redactie)",
+        "uitgever": "Oefenlab",
+        "url": null,
+        "locatie": null,
+        "datum": null
+      },
+      "rechten": {
+        "status": "oorspronkelijke-redactionele-oefentekst",
+        "bewijs_url": null,
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "Oefenlab"
+      },
+      "docentreview_nodig": true,
+      "redactiestatus": "inhoud_gecontroleerd",
+      "uitgeschreven_brontekst": false,
+      "publicatievorm": "originele-oefentekst",
+      "id": "TH-FM-029",
+      "tekst": "Nederland telt elf provincies.",
+      "antwoord": "feit",
+      "waar": false,
+      "uitleg": "Je kunt dit natellen. Het zijn er twaalf, dus deze controleerbare bewering is onwaar. Het is geen persoonlijke mening.",
+      "referentieniveau_inschatting": "1F–2F",
+      "controlebron": {
+        "titel": "Rijksoverheid • Provinciale Statenverkiezingen",
+        "url": "https://www.rijksoverheid.nl/themas/overheid-en-democratie/verkiezingen/vraag-en-antwoord/verkiezingen/provinciale-statenverkiezingen"
+      }
+    },
+    {
+      "herkomst": "gegenereerd",
+      "bron": {
+        "auteur": "Oefenlab (AI-ondersteunde redactie)",
+        "uitgever": "Oefenlab",
+        "url": null,
+        "locatie": null,
+        "datum": null
+      },
+      "rechten": {
+        "status": "oorspronkelijke-redactionele-oefentekst",
+        "bewijs_url": null,
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "Oefenlab"
+      },
+      "docentreview_nodig": true,
+      "redactiestatus": "inhoud_gecontroleerd",
+      "uitgeschreven_brontekst": false,
+      "publicatievorm": "originele-oefentekst",
+      "id": "TH-FM-017",
+      "tekst": "Saturnus heeft ringen.",
+      "antwoord": "feit",
+      "waar": true,
+      "uitleg": "De ringen zijn op foto's van de planeet te zien. Je kunt die foto's en de beschrijving bij NASA bekijken.",
+      "referentieniveau_inschatting": "1F–2F",
+      "controlebron": {
+        "titel": "NASA • Saturn: Facts",
+        "url": "https://science.nasa.gov/saturn/facts/"
+      }
+    },
+    {
+      "herkomst": "gegenereerd",
+      "bron": {
+        "auteur": "Oefenlab (AI-ondersteunde redactie)",
+        "uitgever": "Oefenlab",
+        "url": null,
+        "locatie": null,
+        "datum": null
+      },
+      "rechten": {
+        "status": "oorspronkelijke-redactionele-oefentekst",
+        "bewijs_url": null,
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "Oefenlab"
+      },
+      "docentreview_nodig": true,
+      "redactiestatus": "inhoud_gecontroleerd",
+      "uitgeschreven_brontekst": false,
+      "publicatievorm": "originele-oefentekst",
+      "id": "TH-FM-018",
+      "tekst": "De brug bij het station is lelijk.",
+      "antwoord": "mening",
+      "waar": null,
+      "uitleg": "Je kunt de lengte of kleur van de brug controleren; ‘lelijk’ is een oordeel.",
+      "referentieniveau_inschatting": "1F–2F",
+      "signaalwoord": "lelijk"
+    },
+    {
+      "herkomst": "gegenereerd",
+      "bron": {
+        "auteur": "Oefenlab (AI-ondersteunde redactie)",
+        "uitgever": "Oefenlab",
+        "url": null,
+        "locatie": null,
+        "datum": null
+      },
+      "rechten": {
+        "status": "oorspronkelijke-redactionele-oefentekst",
+        "bewijs_url": null,
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "Oefenlab"
+      },
+      "docentreview_nodig": true,
+      "redactiestatus": "inhoud_gecontroleerd",
+      "uitgeschreven_brontekst": false,
+      "publicatievorm": "originele-oefentekst",
+      "id": "TH-FM-022",
+      "tekst": "Tijdens een schoolfeest is stilte ongezellig.",
+      "antwoord": "mening",
+      "waar": null,
+      "uitleg": "‘Ongezellig’ beoordeelt de sfeer. Niet iedereen zal stilte hetzelfde ervaren.",
+      "referentieniveau_inschatting": "1F–2F",
+      "signaalwoord": "ongezellig"
+    },
+    {
+      "herkomst": "gegenereerd",
+      "bron": {
+        "auteur": "Oefenlab (AI-ondersteunde redactie)",
+        "uitgever": "Oefenlab",
+        "url": null,
+        "locatie": null,
+        "datum": null
+      },
+      "rechten": {
+        "status": "oorspronkelijke-redactionele-oefentekst",
+        "bewijs_url": null,
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "Oefenlab"
+      },
+      "docentreview_nodig": true,
+      "redactiestatus": "inhoud_gecontroleerd",
+      "uitgeschreven_brontekst": false,
+      "publicatievorm": "originele-oefentekst",
+      "id": "TH-FM-032",
+      "tekst": "Liever een stille leeshoek dan nog een tafelvoetbaltafel.",
+      "antwoord": "mening",
+      "waar": null,
+      "uitleg": "‘Liever’ maakt duidelijk welke keuze de schrijver de voorkeur geeft.",
+      "referentieniveau_inschatting": "1F–2F",
+      "signaalwoord": "Liever"
+    },
+    {
+      "herkomst": "gegenereerd",
+      "bron": {
+        "auteur": "Oefenlab (AI-ondersteunde redactie)",
+        "uitgever": "Oefenlab",
+        "url": null,
+        "locatie": null,
+        "datum": null
+      },
+      "rechten": {
+        "status": "oorspronkelijke-redactionele-oefentekst",
+        "bewijs_url": null,
+        "geen_beeld_overgenomen": true,
+        "naamsvermelding": "Oefenlab"
+      },
+      "docentreview_nodig": true,
+      "redactiestatus": "inhoud_gecontroleerd",
+      "uitgeschreven_brontekst": false,
+      "publicatievorm": "originele-oefentekst",
+      "id": "TH-FM-039",
+      "tekst": "De maan maakt zelf het licht dat wij maanlicht noemen.",
+      "antwoord": "feit",
+      "waar": false,
+      "uitleg": "NASA legt uit dat maanlicht zonlicht is dat door de maan wordt teruggekaatst. Dat maakt dit een onware, controleerbare bewering.",
+      "referentieniveau_inschatting": "1F–2F",
+      "controlebron": {
+        "titel": "NASA • Top Moon Questions",
+        "url": "https://science.nasa.gov/moon/top-moon-questions/"
+      }
+    }
+  ]
+}

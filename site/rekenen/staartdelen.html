@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Staartdelen, klassiek rekenen</title>
+<link rel="canonical" href="https://jtreinders.nl/rekenen/staartdelen.html">
+<meta name="description" content="Leer de klassieke staartdeling stap voor stap op ruitjespapier, met rest en met cijfers achter de komma. Met de hapmethode van nu ernaast.">
+<link rel="stylesheet" href="../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../gedeeld/lab.css">
+<link rel="icon" href="data:,">
+<style>
+/* Alleen opmaak die bij dit lab hoort. Al het andere staat in gedeeld/lab.css. */
+.stage{display:grid;place-items:center;padding:8px;overflow:auto}
+.stage>svg.sd-svg{width:100%;height:100%}
+.sd-papier{fill:#fff}
+.sd-ruit{stroke:#cddcf0;stroke-width:1}
+.sd-t{font-family:"Atkinson Hyperlegible",sans-serif;font-size:24px;fill:var(--ol-ink);font-variant-numeric:tabular-nums}
+.sd-haak{font-size:30px}
+.sd-nul{fill:var(--ol-soft)}
+.sd-uitkomst{font-weight:700}
+.sd-nieuw,.sd-bij{fill:var(--vak);font-weight:700}
+.sd-deel{fill:var(--vak-soft)}
+.sd-streep{stroke:var(--ol-ink);stroke-width:2.5}
+.sd-pijl{stroke:var(--vak);stroke-width:2;stroke-dasharray:4 4}
+.sd-kop{fill:none;stroke:var(--vak);stroke-width:1.6}
+@media (prefers-reduced-motion:no-preference){.sd-nieuw,.sd-bij{transition:opacity .3s}}
+.hap{border-collapse:collapse;font-size:1.25rem;font-variant-numeric:tabular-nums;background:#fff}
+.hap td{padding:4px 12px;border-bottom:1px solid var(--line)}
+.hap td.getal{text-align:right;font-weight:700}
+.hap td.keer{color:var(--vak);font-weight:700;text-align:right}
+.hap tr.af td.getal{color:var(--ol-ink)}
+.hap tr.min td{border-bottom:2px solid var(--ol-ink)}
+.hap caption{caption-side:bottom;padding-top:10px;font-weight:700;text-align:left}
+.stage .hap{margin:auto}
+.eigen{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.eigen label{display:grid;gap:4px;font-weight:700;font-size:.95rem}
+.eigen input,.eigen select{width:7.5em;min-height:48px;font:inherit;font-size:1.15rem;padding:6px 10px;border:2px solid var(--ol-veldrand,var(--line));border-radius:10px;background:var(--paper,#fff)}
+.eigen input:focus-visible,.eigen select:focus-visible{outline:3px solid var(--ol-ink);outline-offset:2px}
+.tafel{font-variant-numeric:tabular-nums}
+.vroegernu{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.vroegernu>div{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff}
+.vroegernu h3{font-size:1.2rem;margin:0 0 4px}
+@media (max-width:520px){.vroegernu{grid-template-columns:1fr}}
+.stand{font-variant-numeric:tabular-nums}
+#munten:empty{display:none}
+.eigen select{width:auto}
+</style>
+<script src="../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="wiskunde">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Staartdelen <small>klassiek rekenen</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite"></span>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+    </nav>
+  </header>
+
+  <div class="layout">
+    <main class="left">
+      <div id="left" style="display:grid;gap:14px"><p role="status">Het lab wordt geladen…</p></div>
+      <div id="munten" class="card" hidden></div>
+    </main>
+    <aside class="viewer-card" aria-label="De deling op ruitjespapier">
+      <div class="stage" id="stage"></div>
+      <div class="vbar">
+        <span class="seg" id="weergave" role="group" aria-label="Methode in het beeld"><button type="button" data-w="staart" aria-pressed="true">Staartdeling</button><button type="button" data-w="hap" aria-pressed="false">Hapmethode</button></span>
+        <span class="grow"></span>
+        <button type="button" class="chipbtn" id="pauze" aria-pressed="false" hidden>Pauzeren</button>
+      </div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent en voor ouders</summary>
+    <p><strong>Notatie.</strong> Dit lab gebruikt de klassieke Nederlandse notatie: deler links, dan een schuine streep, het deeltal, een tweede streep en rechts de uitkomst (7 / 1234 \ 176). Elk cijfer staat in een eigen hokje. Er bestaan varianten, bijvoorbeeld met de uitkomst boven het deeltal.</p>
+    <p><strong>Vroeger en nu.</strong> Op veel basisscholen leren kinderen nu eerst de hapmethode (kolomsgewijs delen): je haalt steeds een hap van een handig aantal keer de deler van het getal af. De staartdeling is de verkorte vorm daarvan: elk cijfer van de uitkomst is één hap. Welke methode een school gebruikt, verschilt per school en per lesmethode. Kijk daarom samen met je kind hoe het op school gaat, en gebruik dezelfde som om de twee methodes te vergelijken.</p>
+    <p><strong>Hapmethode in dit lab.</strong> Het beeld neemt per plaatswaarde de grootste hap die past (100 ×, 10 ×, 1 × …). Op school mogen kinderen vaak kleinere, handige happen nemen (bijvoorbeeld 10 × of 5 ×). Dat geeft dezelfde uitkomst.</p>
+    <p><strong>Oefenen en munten.</strong> Een ronde is 6 staartdelingen; 5 foutloos is beheerst. De hulp past zich aan (Met hulp → Minder hulp → Zelfstandig). Elke afgeronde staartdeling telt als opgave voor de munten in het Rekenhuis (vaardigheid Delen). Vrij proberen en Uitleg geven geen munten.</p>
+    <p><strong>Grenzen.</strong> Deeltal tot 9.999.999, deler tot 999, hoogstens 4 cijfers achter de komma. Bij een deling die niet uitkomt rekent het lab door tot het gekozen aantal decimalen, zonder af te ronden.</p>
+  </details>
+</div>
+
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>Delen zoals veel ouders het leerden: de staartdeling, stap voor stap op ruitjespapier. Met de hapmethode van nu ernaast. Elke afgemaakte som telt mee voor munten in je Rekenhuis.</p>
+<p>Rekenen · Klassiek rekenen · beide</p>
+</details>
+<!-- /over-dit-onderdeel -->
+<script type="module">
+import {staartdeling, hapmethode, antwoordTekst, controleerInvoer, decimalenTotExact, leesGetal} from './staartdelen-kern.js';
+import {tekenSvg} from './staartdelen-beeld.js';
+import {rekenreeks} from './rekenreeks.js';
+
+/* ---------- hulpjes ---------- */
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const APP='staartdelen';
+const lees=(k,f)=>{try{return JSON.parse(localStorage.getItem(APP+'-'+k)||'null')??f;}catch(e){return f;}};
+const bewaar=(k,v)=>{try{localStorage.setItem(APP+'-'+k,JSON.stringify(v));}catch(e){}};
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const kies=l=>l[Math.floor(Math.random()*l.length)];
+const nl=n=>String(n);   // geen duizendpunten: in een staartdeling staat elk cijfer in een eigen hokje
+const somTekst=sd=>`${nl(sd.deeltal)} : ${sd.deler}`;
+const minderBeweging=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- uitleg per stap (gedeeld door Vrij proberen, Uitleg en Oefenen) ---------- */
+function faseTekst(sd,k,fase){
+  const s=sd.stappen[k],d=sd.deler;
+  if(fase===0){
+    if(k>0)return `Het nieuwe getal is <b>${s.deel}</b>.`;
+    if(s.i>=sd.intLen)return `${sd.deeltal} is kleiner dan ${d}. Schrijf <b>0,</b> in de uitkomst en reken verder achter de komma: <b>${s.deel}</b>.`;
+    const eerste=sd.cijfers[0];
+    return String(s.deel).length>1&&Number(eerste)<d&&s.deel>=d
+      ?`Begin links. ${eerste} is kleiner dan ${d}. Neem daarom zoveel cijfers dat ${d} erin past: <b>${s.deel}</b>.`
+      :`Begin links, bij <b>${s.deel}</b>.`;
+  }
+  if(fase===1)return s.q===0
+    ?`${d} past <b>0 keer</b> in ${s.deel}. Schrijf een 0 in de uitkomst.`
+    :`Hoe vaak past ${d} in ${s.deel}? <b>${s.q} keer</b>, want ${s.q} × ${d} = ${s.product}${s.q<9?` en ${s.q+1} × ${d} = ${(s.q+1)*d} is te veel`:''}. Schrijf ${s.q} in de uitkomst.`;
+  if(fase===2)return `Reken ${s.q} × ${d} = <b>${s.product}</b>. Zet dat onder ${s.deel}.`;
+  if(fase===3)return `Trek af: ${s.deel} − ${s.product} = <b>${s.rest}</b>.`;
+  if(s.bij===null)return 'Er zijn geen cijfers meer om erbij te halen.';
+  if(s.komma)return `Alle cijfers vóór de komma zijn op. Zet een <b>komma</b> in de uitkomst. Haal een 0 erbij: dat wordt <b>${s.volgende}</b>.`;
+  return s.q===0&&k>0
+    ?`Haal meteen de ${s.bij} erbij: dat wordt <b>${s.volgende}</b>.`
+    :`Haal de ${s.bij} erbij${s.bijDecimaal?' (een 0 achter de komma)':''}: dat wordt <b>${s.volgende}</b>.`;
+}
+function stapTekst(sd,k){
+  const s=sd.stappen[k];
+  const delen=[faseTekst(sd,k,1)];
+  if(!(s.q===0&&k>0))delen.push(faseTekst(sd,k,2),faseTekst(sd,k,3));
+  delen.push(faseTekst(sd,k,4));
+  return delen.join(' ');
+}
+function slotTekst(sd){
+  if(sd.decimalen===0)return sd.rest
+    ?`Klaar: <b>${sd.quotientTekst} rest ${sd.rest}</b>. Controle: ${sd.quotientTekst} × ${sd.deler} + ${sd.rest} = ${nl(sd.deeltal)}.`
+    :`Klaar: <b>${sd.quotientTekst}</b>. Controle: ${sd.quotientTekst} × ${sd.deler} = ${nl(sd.deeltal)}.`;
+  return sd.exact
+    ?`Klaar: de rest is 0. De uitkomst is <b>${sd.quotientTekst}</b>. Controle: ${sd.quotientTekst} × ${sd.deler} = ${nl(sd.deeltal)}.`
+    :`De deling komt niet precies uit. Tot ${sd.decimalen} cijfers achter de komma is de uitkomst <b>${antwoordTekst(sd)}</b>. Met meer cijfers kom je nog dichter bij.`;
+}
+// Volgende beeldtoestand bij "Volgende stap": fase 0 alleen bij de eerste stap; een stap waar
+// de deler niet past (0) slaat het product en de rest over.
+function verder(sd,t){
+  const n=sd.stappen.length;if(t.stap>=n)return t;
+  const s=sd.stappen[t.stap];let f=t.fase+1;
+  if(f===2&&s.q===0&&t.stap>0)f=4;
+  if(f===4&&s.bij===null)return {stap:n,fase:0};
+  if(f>4)return {stap:t.stap+1,fase:1};
+  return {stap:t.stap,fase:f};
+}
+function toonTekst(sd,t){
+  if(t.stap>=sd.stappen.length)return slotTekst(sd);
+  if(t.stap===0&&t.fase===0)return `Schrijf de deler links, dan het deeltal, en laat rechts ruimte voor de uitkomst. ${faseTekst(sd,0,0)}`;
+  return faseTekst(sd,t.stap,t.fase);
+}
+
+/* ---------- het beeld ---------- */
+let WEERGAVE=lees('weergave','staart'), BEELD={sd:null,toon:{stap:0,fase:0},tekst:''};
+function hapTabel(sd){
+  const h=hapmethode(sd.deeltal,sd.deler,sd.decimalen);
+  let rows=`<tr class="af"><td class="getal">${esc(h.begin)}</td><td></td></tr>`;
+  h.happen.forEach(x=>{rows+=`<tr class="min"><td class="getal">− ${esc(x.hap)}</td><td class="keer">${esc(x.keer)} × ${sd.deler}</td></tr><tr class="af"><td class="getal">${esc(x.na)}</td><td></td></tr>`;});
+  const som=h.happen.map(x=>x.keer).join(' + ')||'0';
+  return `<table class="hap"><caption>${h.happen.length>1?`${esc(som)} = `:''}${esc(h.totaal)}${h.restGeschaald?`, rest ${esc(h.rest)}`:''}</caption><tbody>${rows}</tbody></table>`;
+}
+function teken(){
+  const {sd,toon,tekst}=BEELD;
+  const stage=$('#stage');
+  $('#weergave').hidden=TAB==='oefen';
+  if(!sd){stage.innerHTML='<div class="stage-msg"><div><b>?</b>Kies een som. Hij verschijnt hier.</div></div>';$('#caption').innerHTML='';return;}
+  if(WEERGAVE==='hap'&&TAB!=='oefen'){
+    stage.innerHTML=`<div role="group" aria-label="Hapmethode voor ${esc(somTekst(sd))}">${hapTabel(sd)}</div>`;
+    $('#caption').innerHTML=`<div class="f">${esc(somTekst(sd))} met de hapmethode</div><div class="hand">Haal steeds een hap van een aantal keer ${sd.deler} eraf. Tel daarna op hoe vaak je ${sd.deler} hebt weggehaald.</div>`;
+    return;
+  }
+  stage.innerHTML=tekenSvg(sd,toon,`Staartdeling ${somTekst(sd)} op ruitjespapier. ${tekst.replace(/<[^>]+>/g,'')}`);
+  $('#caption').innerHTML=`<div class="f">${esc(somTekst(sd))}</div><div class="hand">${tekst}</div>`;
+}
+function zetBeeld(sd,toon,tekst){BEELD={sd,toon,tekst};teken();}
+document.querySelectorAll('#weergave button').forEach(b=>b.onclick=()=>{WEERGAVE=b.dataset.w;bewaar('weergave',WEERGAVE);
+  document.querySelectorAll('#weergave button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));teken();});
+document.querySelectorAll('#weergave button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.w===WEERGAVE)));
+
+/* Afspelen met pauze (Vrij proberen en Uitleg). */
+let SPEEL=null;
+function speel(stap,klaar,ms=2200){stop();SPEEL={stap,klaar,ms,pauze:false};$('#pauze').hidden=false;zetPauzeKnop();plan();}
+function plan(){if(!SPEEL||SPEEL.pauze)return;SPEEL.t=setTimeout(()=>{if(!SPEEL)return;if(SPEEL.klaar()){stop();return;}SPEEL.stap();plan();},minderBeweging()?Math.max(SPEEL.ms,3000):SPEEL.ms);}
+function stop(){if(SPEEL)clearTimeout(SPEEL.t);SPEEL=null;$('#pauze').hidden=true;}
+function zetPauzeKnop(){const p=!!SPEEL?.pauze;$('#pauze').setAttribute('aria-pressed',String(p));$('#pauze').textContent=p?'Verder':'Pauzeren';}
+$('#pauze').onclick=()=>{if(!SPEEL)return;SPEEL.pauze=!SPEEL.pauze;clearTimeout(SPEEL.t);zetPauzeKnop();plan();};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&SPEEL&&!SPEEL.pauze){SPEEL.pauze=true;clearTimeout(SPEEL.t);zetPauzeKnop();}});
+
+/* ---------- tabbladen ---------- */
+let TAB='vrij';
+document.querySelectorAll('nav.tabs button').forEach(b=>b.onclick=()=>{stop();TAB=b.dataset.tab;
+  document.querySelectorAll('nav.tabs button').forEach(x=>x.setAttribute('aria-selected',String(x===b)));render();});
+document.querySelector('nav.tabs').addEventListener('keydown',e=>{
+  if(!['ArrowLeft','ArrowRight'].includes(e.key))return;
+  const knoppen=[...document.querySelectorAll('nav.tabs button')],i=knoppen.indexOf(document.activeElement);if(i<0)return;
+  const j=(i+(e.key==='ArrowRight'?1:-1)+knoppen.length)%knoppen.length;knoppen[j].focus();knoppen[j].click();});
+function render(){
+  document.body.classList.toggle('vraag-actief',TAB==='oefen'&&!!Q);
+  $('#score').hidden=!(TAB==='oefen'&&Q);
+  $('#munten').hidden=TAB!=='oefen';
+  ({oefen:renderOefen,vrij:renderVrij,uitleg:renderUitleg})[TAB]();
+}
+
+/* ---------- Oefenen ---------- */
+function zonderRest(d,qMin,qMax,nulKans=0){let q=rnd(qMin,qMax);if(Math.random()<nulKans){const s=String(q).split('');s[rnd(1,s.length-1)]='0';q=Number(s.join(''));}return {a:q*d,d,dec:0};}
+const LEVELS=[
+  {id:1,title:'Delen zonder rest',ex:'7 / 896 \\ 128',desc:'Delen door één cijfer. De deling komt precies uit.',
+   maak:()=>{const d=rnd(2,9);return zonderRest(d,100,999,.2);}},
+  {id:2,title:'Met een rest',ex:'7 / 1234 \\ 176 rest 2',desc:'Na de laatste stap blijft er iets over: de rest.',
+   maak:()=>{const d=rnd(3,9),q=rnd(102,1999);return {a:q*d+rnd(1,d-1),d,dec:0};}},
+  {id:3,title:'Een 0 in de uitkomst',ex:'6 / 624 \\ 104',desc:'Soms past de deler niet. Dan schrijf je een 0 in de uitkomst.',
+   maak:()=>{const d=rnd(3,9);const q=kies([rnd(1,9)*100+rnd(1,9),rnd(1,9)*1000+rnd(1,9)*10+rnd(0,9),rnd(1,9)*1000+rnd(0,9)*100+rnd(1,9)]);return {a:q*d+(Math.random()<.5?0:rnd(1,d-1)),d,dec:0};}},
+  {id:4,title:'Delen door twee cijfers',ex:'15 / 2025 \\ 135',desc:'De deler heeft twee cijfers. Schat eerst hoe vaak hij past.',
+   maak:()=>{let d;do d=rnd(11,39);while(d%10===0);const q=rnd(12,199);return {a:q*d+(Math.random()<.5?0:rnd(1,d-1)),d,dec:0};}},
+  {id:5,title:'Met cijfers achter de komma',ex:'8 / 7,000 \\ 0,875',desc:'Haal nullen erbij achter de komma tot de rest 0 is.',
+   maak:()=>{for(;;){const d=kies([2,4,5,8,16,20,25,40]),a=rnd(3,999),dec=decimalenTotExact(a,d,3);if(dec)return {a,d,dec};}}},
+  {id:6,title:'Alles door elkaar',ex:'met rest, met 0, met komma',desc:'Alle soorten staartdelingen door elkaar.',
+   maak:()=>LEVELS[rnd(1,4)].maak()},
+];
+const ROUND_LEN=6,MASTER=5,SUPPORT=['full','medium','none'],SUP_LABEL={full:'Met hulp',medium:'Minder hulp',none:'Zelfstandig'};
+let PROG=lees('voortgang',{}),R=null,Q=null,REEKS=null;
+try{REEKS=rekenreeks($('#munten'),'staartdelen');}catch(e){REEKS=null;}
+
+function renderOefen(){
+  if(R&&R.klaar)return renderResultaat();
+  if(Q)return renderVraag();
+  const next=LEVELS.find(l=>!PROG[l.id]?.mastered)||LEVELS.at(-1);
+  zetBeeld(staartdeling(1234,7),{stap:9,fase:0},'Kies een onderdeel. Hier verschijnt jouw staartdeling.');
+  $('#left').innerHTML=`<section class="card"><h2>Leerpad</h2>
+    <p class="hand">Werk van boven naar beneden. Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder. Maak je een fout, dan krijg je weer meer hulp.</p>
+    <ol class="path">${LEVELS.map(l=>{const p=PROG[l.id]||{};return `<li class="${p.mastered?'mastered':''} ${l===next?'next':''}">
+      <span class="lvnum">${p.mastered?'✓':l.id}</span>
+      <div class="lvtxt"><strong>${l.title}</strong><span class="small">${l.desc}</span><span class="ex">${esc(l.ex)}</span></div>
+      <div class="lvact"><button type="button" class="btn ${l===next?'':'sec'}" data-start="${l.id}">Start</button><span class="small">${p.mastered?'beheerst':p.best!==undefined?`beste: ${p.best} van ${ROUND_LEN}`:'nog niet gedaan'}</span></div></li>`;}).join('')}</ol>
+    <p class="small">Je voortgang blijft bewaard in deze browser. Elke staartdeling die je helemaal afmaakt, telt mee voor munten in je Rekenhuis.</p></section>`;
+  $('#left').querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>startRonde(+b.dataset.start));
+}
+function startRonde(id){R={level:id,i:0,goed:0,fout:0,hints:0,support:'full',streak:0,res:[]};nieuweVraag();}
+function nieuweVraag(){
+  const L=LEVELS.find(l=>l.id===R.level);let o,sd;
+  do{o=L.maak();sd=staartdeling(o.a,o.d,o.dec);}while(R.res.some(r=>r.som===somTekst(sd)));
+  Q={sd,k:0,sub:'q',fout:false,toon:{stap:0,fase:0},fouten:0,id:`sd-${Date.now().toString(36)}-${Math.random().toString(36).slice(2,8)}`};
+  render();
+}
+// Welke deelvragen er per stap zijn, afhankelijk van de hulp.
+function subsVoor(k){
+  const s=Q.sd.stappen[k];
+  if(s.q===0&&k>0)return ['q',...(R.support==='full'&&s.bij!==null?['bij']:[])];
+  const l=['q'];if(R.support!=='none')l.push('p');l.push('r');
+  if(R.support==='full'&&s.bij!==null)l.push('bij');
+  return l;
+}
+function supportDots(){const i=SUPPORT.indexOf(R.support);return `<span class="sup" title="Hoeveel hulp je krijgt">${[0,1,2].map(k=>`<i class="${k<=2-i?'on':''}"></i>`).join('')} ${SUP_LABEL[R.support]}</span>`;}
+function hint(tekst){
+  if(R.support==='none'||!tekst)return '';
+  if(R.support==='medium')return `<div><button class="link hintbtn" type="button" data-hint>Hint</button><p class="hand" hidden>${tekst}</p></div>`;
+  return `<p class="hand">${tekst}</p>`;
+}
+function tafelHint(d,deel){
+  if(d<=12)return `Tafel van ${d}: <span class="tafel">${Array.from({length:9},(_,i)=>`${i+1} × ${d} = ${(i+1)*d}`).join(' · ')}</span>. Kies het grootste getal dat niet boven ${deel} komt.`;
+  const r=Math.round(d/10)*10;
+  return `Rond ${d} af op ${r}. Hoe vaak past ${r} ongeveer in ${deel}? Controleer daarna met ${d}: het product mag niet boven ${deel} komen.`;
+}
+function vraagVoor(){
+  const sd=Q.sd,d=sd.deler;
+  if(Q.sub==='eind')return sd.decimalen===0
+    ?{titel:'Schrijf de uitkomst op',vraag:'Wat is de uitkomst?',hint:'De uitkomst staat rechts van het haakje. De rest is het getal dat helemaal onderaan staat.',velden:[['uit','Uitkomst'],['rest','Rest']]}
+    :{titel:'Schrijf de uitkomst op',vraag:'Wat is de uitkomst?',hint:'De uitkomst staat rechts van het haakje. Vergeet de komma niet.',velden:[['uit','Uitkomst']]};
+  const s=sd.stappen[Q.k];
+  if(Q.sub==='q')return {titel:`Hoe vaak past ${d} in ${s.deel}?`,vraag:`Hoe vaak past ${d} in ${s.deel}?`,hint:tafelHint(d,s.deel),velden:[['x','Aantal keer']]};
+  if(Q.sub==='p')return {titel:'Vermenigvuldig',vraag:`${s.q} × ${d} =`,hint:d>=10?`Splits ${d}: ${s.q} × ${Math.floor(d/10)*10} + ${s.q} × ${d%10}.`:`Gebruik de tafel van ${d}.`,velden:[['x',`${s.q} × ${d}`]]};
+  if(Q.sub==='r')return {titel:'Trek af',vraag:`${s.deel} − ${s.product} =`,hint:R.support==='none'?'':`Zet ${s.product} onder ${s.deel} en trek af. De rest moet kleiner zijn dan ${d}.`,velden:[['x',`${s.deel} − ${s.product}`]]};
+  return {titel:'Haal het volgende cijfer erbij',vraag:s.komma?'Zet een komma in de uitkomst en haal een 0 erbij. Welk getal krijg je?':`Haal de ${s.bij} erbij. Welk getal krijg je?`,
+    hint:s.komma?`Alle cijfers vóór de komma zijn op. Je mag nullen achter de komma zetten: ${sd.deeltal} = ${sd.deeltal},${'0'.repeat(sd.decimalen)}. Zet de 0 achter de rest ${s.rest}.`:`Zet de ${s.bij} achter de rest ${s.rest}.`,velden:[['x','Nieuw getal']]};
+}
+function renderVraag(){
+  const L=LEVELS.find(l=>l.id===R.level),sd=Q.sd,v=vraagVoor();
+  zetBeeld(sd,Q.toon,Q.sub==='eind'?'Lees de uitkomst rechts van het haakje af.':faseTekst(sd,Q.k,Q.toon.fase));
+  const stapNr=Q.sub==='eind'?'✓':Q.k+1;
+  $('#left').innerHTML=`<div class="qhead"><span>${L.id}. ${L.title} · som ${R.i+1} van ${ROUND_LEN}</span>${supportDots()}<span class="grow"></span><button type="button" class="link" id="stop">Stoppen</button></div>
+    <div class="prompt"><div class="ask">Maak de staartdeling${sd.decimalen?' tot de rest 0 is':''}.</div><div class="big">${esc(somTekst(sd))}</div></div>
+    <section class="card step"><h3><span class="num">${stapNr}</span>${esc(v.titel)}</h3>
+      ${hint(v.hint)}
+      <form class="inrow" id="fq">${v.velden.map(([id,lab])=>`<label class="small" for="in-${id}" style="width:100%">${id==='x'?esc(v.vraag):esc(lab)}</label><input id="in-${id}" inputmode="decimal" autocomplete="off">`).join('')}<button class="btn">Controleer</button></form>
+      <div class="fb" id="fbq" aria-live="polite"></div><div id="nextwrap"></div></section>
+    <p class="small stand">Uitkomst tot nu toe: <b>${esc(sd.uitkomst.filter((u,i)=>u.stap>=0?u.stap<Q.k||(u.stap===Q.k&&Q.toon.fase>=1):sd.uitkomst.slice(i+1).some(w=>w.stap>=0&&(w.stap<Q.k||(w.stap===Q.k&&Q.toon.fase>=1)))).map(u=>u.ch).join('')||'…')}</b></p>`;
+  $('#stop').onclick=()=>{R=null;Q=null;render();};
+  $('#left').querySelectorAll('[data-hint]').forEach(b=>b.onclick=()=>{b.nextElementSibling.hidden=false;b.remove();R.hints++;});
+  $('#fq').addEventListener('submit',e=>{e.preventDefault();controleer();});
+  $('#left').querySelector('input')?.focus({preventScroll:true});
+}
+function melding(soort,html){const fb=$('#fbq');fb.className='fb '+soort;fb.innerHTML=html;}
+function fout(html){Q.fout=true;Q.fouten++;melding('bad',`<b>Niet goed.</b> ${html}`);}
+function controleer(){
+  const sd=Q.sd,d=sd.deler;
+  if(Q.sub==='eind')return controleerEind();
+  const ruw=$('#in-x').value.trim();
+  if(ruw===''||!/^\d+$/.test(ruw.replace(/\s/g,''))){melding('hint','Vul een heel getal in.');return;}
+  const x=Number(ruw.replace(/\s/g,'')),s=sd.stappen[Q.k];
+  if(Q.sub==='q'){
+    if(x===s.q)return volgendeSub();
+    if(x*d>s.deel)return fout(`${x} × ${d} = ${x*d}. Dat is meer dan ${s.deel}. Kies een kleiner getal.`);
+    return fout(`${x} × ${d} = ${x*d}. Er blijft dan ${s.deel-x*d} over, en daar past ${d} nog in. Kies een groter getal.`);
+  }
+  if(Q.sub==='p')return x===s.product?volgendeSub():fout(`Reken ${s.q} × ${d} opnieuw.${d<=12?` Gebruik de tafel van ${d}.`:''}`);
+  if(Q.sub==='r'){
+    if(x===s.rest)return volgendeSub();
+    if(x>=d&&x<s.deel)return fout(`Een rest van ${x} kan niet: dan past ${d} er nog een keer in. Reken ${s.deel} − ${s.product} opnieuw.`);
+    return fout(`Reken ${s.deel} − ${s.product} opnieuw. Begin bij de eenheden.`);
+  }
+  if(x===s.volgende)return volgendeSub();
+  if(String(x)===String(s.bij))return fout(`Je schreef alleen het nieuwe cijfer. Zet de ${s.bij} áchter de rest ${s.rest}: dat wordt een getal met meer cijfers.`);
+  return fout(`Zet de ${s.bij} achter de rest ${s.rest}.`);
+}
+function volgendeSub(){
+  const sd=Q.sd,subs=subsVoor(Q.k),i=subs.indexOf(Q.sub),s=sd.stappen[Q.k];
+  const fase={q:1,p:2,r:3,bij:4}[Q.sub];
+  Q.toon={stap:Q.k,fase:Math.max(Q.toon.fase,fase)};
+  if(Q.sub==='q'&&R.support==='none'&&!(s.q===0&&Q.k>0))Q.toon.fase=2;   // zelfstandig: het product staat er meteen
+  if(i<subs.length-1){Q.sub=subs[i+1];return renderVraag();}
+  // stap af
+  if(Q.k<sd.stappen.length-1){Q.k++;Q.sub=subsVoor(Q.k)[0];Q.toon={stap:Q.k,fase:0};}
+  else{Q.sub='eind';Q.toon={stap:sd.stappen.length,fase:0};}
+  renderVraag();
+  melding('good','<b>Goed!</b>');
+}
+function controleerEind(){
+  const sd=Q.sd,uit=leesGetal($('#in-uit').value),juist=leesGetal(sd.quotientTekst);
+  if(uit===null){melding('hint','Vul de uitkomst in als getal, bijvoorbeeld 176 of 0,875.');return;}
+  if(uit!==juist){
+    const zonderNul=juist.replace(/0/g,''),cijfers=t=>t.replace(',','');
+    if(uit.replace(/0/g,'')===zonderNul&&uit.length<juist.length)return fout('Je bent een 0 vergeten. Bij een stap waar de deler niet past, schrijf je een 0 in de uitkomst.');
+    if(cijfers(uit)===cijfers(juist)||cijfers(uit).replace(/^0+/,'')===cijfers(juist).replace(/^0+/,''))return fout('De cijfers kloppen, maar kijk goed waar de komma staat.');
+    return fout('Lees de uitkomst rechts van het haakje af.');
+  }
+  if(sd.decimalen===0){
+    const r=$('#in-rest').value.trim()===''?0:Number($('#in-rest').value.trim());
+    if(r!==sd.rest)return fout(sd.rest?`De rest is het getal dat helemaal onderaan staat.`:'Deze deling komt precies uit. De rest is 0.');
+  }
+  rondAf();
+}
+function rondAf(){
+  const sd=Q.sd,schoon=!Q.fout;
+  R.res.push({ok:schoon,t:`${somTekst(sd)} = ${antwoordTekst(sd)}`,som:somTekst(sd)});schoon?R.goed++:R.fout++;
+  REEKS?.voltooid('rk.g.014',schoon,Q.id);
+  const melding=adapt(schoon),laatste=R.i===ROUND_LEN-1;
+  Q.sub='klaar';
+  zetBeeld(sd,{stap:sd.stappen.length,fase:0},slotTekst(sd));
+  const fb=$('#fbq');fb.className='fb good';fb.innerHTML=`<b>Goed!</b> ${esc(somTekst(sd))} = ${esc(antwoordTekst(sd))}.${schoon?'':' Je had een fout verbeterd; die som telt niet als foutloos.'}`;
+  $('#fq').querySelectorAll('input,button').forEach(x=>x.disabled=true);
+  $('#nextwrap').innerHTML=`${melding}<div class="actions" style="margin-top:10px"><button class="btn" id="verder">${laatste?'Bekijk je resultaat':'Volgende vraag →'}</button></div>`;
+  $('#score').textContent=`${R.goed} van ${R.i+1} foutloos`;
+  $('#verder').onclick=()=>{R.i++;if(R.i>=ROUND_LEN){R.klaar=true;Q=null;bewaarRonde();render();}else nieuweVraag();};$('#verder').focus();
+}
+function adapt(schoon){
+  const i=SUPPORT.indexOf(R.support);
+  if(schoon){R.streak++;const nodig=R.support==='full'?2:3;if(i<2&&R.streak>=nodig){R.support=SUPPORT[i+1];R.streak=0;return `<div class="fb good">Goed bezig! Bij de volgende som krijg je minder hulp: <b>${SUP_LABEL[R.support]}</b>.</div>`;}}
+  else{R.streak=0;if(i>0){R.support=SUPPORT[i-1];return `<div class="fb info">Bij de volgende som krijg je weer meer hulp: <b>${SUP_LABEL[R.support]}</b>.</div>`;}}
+  return '';
+}
+function bewaarRonde(){const p=PROG[R.level]||{};p.best=Math.max(p.best||0,R.goed);if(R.goed>=MASTER)p.mastered=true;PROG[R.level]=p;bewaar('voortgang',PROG);}
+function renderResultaat(){
+  $('#score').textContent='';
+  $('#left').innerHTML=`<section class="card"><h2>Resultaat</h2>
+    <div class="sumgrid"><div><b>${R.goed}</b>goed</div><div><b>${R.fout}</b>met een fout</div><div><b>${R.hints}</b>hints</div></div>
+    ${R.goed>=MASTER?`<div class="fb good"><b>Onderdeel beheerst.</b> Ga verder met het volgende onderdeel.</div>`:`<div class="fb bad"><b>Nog niet gehaald:</b> je hebt ${MASTER} van de ${ROUND_LEN} sommen foutloos nodig. Oefen dit onderdeel nog een keer.</div>`}
+    <ul class="reslist">${R.res.map(r=>`<li><span class="mk ${r.ok?'ok':'no'}">${r.ok?'✓':'✗'}</span>${esc(r.t)}</li>`).join('')}</ul>
+    <div class="actions"><button class="btn" id="terug">Naar het leerpad</button></div></section>`;
+  $('#terug').onclick=()=>{R=null;render();};$('#terug').focus();
+}
+
+/* ---------- Vrij proberen ---------- */
+const SOMMEN=[[1234,7,0],[624,6,0],[2025,15,0],[896,7,0],[10000,8,0],[7,8,3],[100,16,2],[22,7,3],[355,113,4],[98765,43,0]];
+let V=lees('vrij',null);
+if(!V||controleerInvoer(V.a,V.d,V.dec))V={a:1234,d:7,dec:0};
+V.toon={stap:0,fase:0};
+function vrijSd(){return staartdeling(V.a,V.d,V.dec);}
+function renderVrij(){
+  const sd=vrijSd(),idx=SOMMEN.findIndex(([a,d,dec])=>a===V.a&&d===V.d&&dec===V.dec);
+  $('#left').innerHTML=`<section class="card"><div class="kop"><h2>Vrij proberen</h2>
+      <details class="info"><summary aria-label="Wat doe je hier?"><span aria-hidden="true">?</span></summary><div><p>Kies een som of typ zelf een som. Klik op Volgende stap en kijk wat er op het ruitjespapier gebeurt. Met de knop Hapmethode bij het beeld zie je dezelfde som op de manier die veel kinderen nu op school leren.</p></div></details></div>
+    <p>Hier zijn geen opgaven en geen score. Kies een som en loop de staartdeling stap voor stap door.</p>
+    <div class="pick"><div class="picklabel">Kies een som <span>(${SOMMEN.length} sommen)</span></div>
+      <div class="pickrow"><button type="button" class="btn sec" id="vvor" aria-label="Vorige som">←</button>
+        <select id="vkies" aria-label="Som"><option value="-1" ${idx<0?'selected':''}>Eigen som</option>${SOMMEN.map(([a,d,dec],i)=>`<option value="${i}" ${i===idx?'selected':''}>${nl(a)} : ${d}${dec?` (tot ${dec} cijfers achter de komma)`:''}</option>`).join('')}</select>
+        <button type="button" class="btn sec" id="vvol" aria-label="Volgende som">→</button></div></div>
+    <form class="eigen" id="veigen"><label>Deeltal<input id="va" inputmode="numeric" value="${V.a}" autocomplete="off"></label>
+      <label>Deler<input id="vd" inputmode="numeric" value="${V.d}" autocomplete="off"></label>
+      <label>Achter de komma<select id="vdec">${[0,1,2,3,4].map(n=>`<option value="${n}" ${n===V.dec?'selected':''}>${n===0?'geen (met rest)':n+' cijfer'+(n>1?'s':'')}</option>`).join('')}</select></label>
+      <button class="btn sec">Maak deze som</button></form>
+    <div class="fb" id="vfb" aria-live="polite"></div>
+    <div class="actions"><button type="button" class="btn" id="vstap">Volgende stap →</button><button type="button" class="btn sec" id="vspeel">▶ Speel alles af</button><button type="button" class="btn sec" id="valles">Toon alles</button><button type="button" class="btn sec" id="vreset">Opnieuw</button></div>
+    <div class="wstep" id="vtekst" aria-live="polite"></div>
+  </section>
+  <section class="card"><h2>Vroeger en nu</h2><div class="vroegernu">
+    <div><h3>Staartdeling</h3><p class="small">Per stap één cijfer van de uitkomst. Kort op papier, maar je moet goed weten welk cijfer waar komt.</p></div>
+    <div><h3>Hapmethode</h3><p class="small">Je haalt grote happen van het getal af, bijvoorbeeld 100 keer de deler. Meer schrijfwerk, maar je ziet beter wat je doet.</p></div></div>
+    <p class="small">Beide methodes geven dezelfde uitkomst. Kies bij het beeld <b>Hapmethode</b> om dezelfde som zo te zien. Oefenen op de manier van nu? Ga naar <a href="delen.html">Delen en rest</a>.</p></section>`;
+  const toon=()=>{const t=toonTekst(sd,V.toon);$('#vtekst').innerHTML=`<p>${t}</p>`;zetBeeld(sd,V.toon,t);
+    const klaar=V.toon.stap>=sd.stappen.length;$('#vstap').disabled=klaar;$('#valles').disabled=klaar;};
+  const kiesSom=(a,d,dec)=>{stop();V={a,d,dec,toon:{stap:0,fase:0}};bewaar('vrij',{a,d,dec});renderVrij();};
+  $('#vkies').onchange=e=>{const i=+e.target.value;if(i>=0)kiesSom(...SOMMEN[i]);};
+  const blader=r=>{const i=((idx<0?0:idx+r)+SOMMEN.length)%SOMMEN.length;kiesSom(...SOMMEN[i]);};
+  $('#vvor').onclick=()=>blader(-1);$('#vvol').onclick=()=>blader(1);
+  $('#veigen').onsubmit=e=>{e.preventDefault();
+    const a=Number($('#va').value.replace(/[\s.]/g,'')),d=Number($('#vd').value.replace(/[\s.]/g,'')),dec=+$('#vdec').value;
+    const f=/^\d+$/.test($('#va').value.replace(/[\s.]/g,''))&&/^\d+$/.test($('#vd').value.replace(/[\s.]/g,''))?controleerInvoer(a,d,dec):'Vul bij deeltal en deler een heel getal in.';
+    if(f){const fb=$('#vfb');fb.className='fb hint';fb.textContent=f;return;}
+    kiesSom(a,d,dec);};
+  $('#vstap').onclick=()=>{stop();V.toon=verder(sd,V.toon);toon();};
+  $('#valles').onclick=()=>{stop();V.toon={stap:sd.stappen.length,fase:0};toon();};
+  $('#vreset').onclick=()=>{stop();V.toon={stap:0,fase:0};toon();};
+  $('#vspeel').onclick=()=>{V.toon={stap:0,fase:0};toon();speel(()=>{V.toon=verder(sd,V.toon);toon();},()=>V.toon.stap>=sd.stappen.length);};
+  toon();
+}
+
+/* ---------- Uitleg: stap voor stap ---------- */
+const VOORBEELDEN=[[1234,7,0,'met rest'],[624,6,0,'met een 0'],[2025,15,0,'deler met 2 cijfers'],[7,8,3,'met komma']];
+let U=0,W=0;
+function walkVoor(sd){
+  const w=[{t:'Zet de som klaar',p:`Schrijf de deler (${sd.deler}) links en het deeltal (${nl(sd.deeltal)}) in het midden. Zet er schuine strepen tussen: ${sd.deler} / ${sd.deeltal} \\. Rechts komt de uitkomst. Elk cijfer krijgt een eigen hokje.${sd.decimalen?` Je wilt cijfers achter de komma. Zet daarom een komma en nullen achter het deeltal: ${sd.deeltal},${'0'.repeat(sd.decimalen)}. Dat verandert de waarde niet.`:''} ${faseTekst(sd,0,0)}`,toon:{stap:0,fase:0}}];
+  sd.stappen.forEach((s,k)=>w.push({t:s.q===0&&k>0?`${sd.deler} past niet in ${s.deel}`:`${sd.deler} in ${s.deel}`,p:stapTekst(sd,k),toon:s.bij===null?{stap:sd.stappen.length,fase:0}:{stap:k,fase:4}}));
+  w.push({t:'Klaar en controleren',p:slotTekst(sd),toon:{stap:sd.stappen.length,fase:0}});
+  return w;
+}
+function renderUitleg(){
+  const [a,d,dec]=VOORBEELDEN[U],sd=staartdeling(a,d,dec),WALK=walkVoor(sd);W=Math.min(W,WALK.length-1);
+  const w=WALK[W];
+  zetBeeld(sd,w.toon,w.p);
+  $('#left').innerHTML=`<section class="card walk"><div class="kop"><h2>Stap voor stap</h2>
+      <details class="info"><summary aria-label="Waarom werkt de staartdeling?"><span aria-hidden="true">?</span></summary><div><p>Elk cijfer van het deeltal heeft een plaatswaarde. Bij 1234 : 7 begin je met 12 honderdtallen. 7 past 1 keer: dat is 100 keer 7. De 5 honderdtallen die overblijven, zijn 50 tientallen. Met de 3 erbij heb je 53 tientallen. Zo werk je van groot naar klein.</p></div></details></div>
+    <div class="wex" role="group" aria-label="Voorbeelden">${VOORBEELDEN.map(([a,d,dec,lab],i)=>`<button type="button" class="chipbtn" data-u="${i}" aria-pressed="${i===U}">${nl(a)} : ${d} <span class="small">${lab}</span></button>`).join('')}</div>
+    <div class="wprog">Stap ${W+1} van ${WALK.length}<span class="wdots">${WALK.map((_,i)=>`<button type="button" aria-label="Stap ${i+1}" class="${i<W?'done':''} ${i===W?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
+    <div class="wstep" aria-live="polite"><h3>${W+1}. ${esc(w.t)}</h3><p>${w.p}</p></div>
+    <div class="actions"><button type="button" class="btn sec" id="wvor" ${W===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W===WALK.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">▶ Speel alles af</button></div></section>
+  <section class="card"><h2>Stappenplan</h2><ol>
+    <li>Schrijf de som op: deler / deeltal \\ uitkomst.</li>
+    <li>Hoe vaak past de deler? Schrijf dat cijfer in de uitkomst.</li>
+    <li>Vermenigvuldig dat cijfer met de deler. Zet het product eronder.</li>
+    <li>Trek af. De rest moet kleiner zijn dan de deler.</li>
+    <li>Haal het volgende cijfer erbij. Op? Zet een komma en haal een 0 erbij, of stop met een rest.</li>
+    <li>Herhaal stap 2 tot en met 5.</li>
+    <li>Controleer: uitkomst × deler + rest = deeltal.</li></ol></section>
+  <section class="card"><div class="kop"><h2>Zo leert je kind het nu</h2>
+      <details class="info"><summary aria-label="Tips voor ouders"><span aria-hidden="true">?</span></summary><div><p>Op veel basisscholen leren kinderen eerst de hapmethode. Twee methodes door elkaar kan verwarrend zijn. Vraag daarom eerst hoe je kind het op school doet. Reken dezelfde som daarna samen op beide manieren: de uitkomst is gelijk.</p></div></details></div>
+    <p>Bij de <b>hapmethode</b> haal je steeds een hap van ${nl(sd.deeltal)} af: een handig aantal keer ${sd.deler}. Tel aan het eind alle happen op. Elke hap hoort bij één cijfer van de staartdeling.</p>
+    ${hapTabel(sd)}
+    <p class="small">Kies bij het beeld <b>Hapmethode</b> om dit groot te zien.</p></section>`;
+  const ga=i=>{W=i;renderUitleg();};
+  $('#wvor').onclick=()=>{stop();ga(W-1);};$('#wvol').onclick=()=>{stop();ga(W+1);};
+  $('#left').querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{stop();ga(+b.dataset.w);});
+  $('#left').querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{stop();U=+b.dataset.u;W=0;renderUitleg();});
+  $('#wspeel').onclick=()=>{ga(0);speel(()=>ga(W+1),()=>W>=WALK.length-1,3500);};
+}
+document.addEventListener('keydown',e=>{if(TAB!=='uitleg'||e.target.closest('input,select,textarea,nav.tabs'))return;
+  if(e.key==='ArrowRight'&&!$('#wvol')?.disabled)$('#wvol').click();if(e.key==='ArrowLeft'&&!$('#wvor')?.disabled)$('#wvor').click();});
+
+/* Deeplink: staartdelen.html?tab=oefen|vrij|uitleg */
+const vraagTab=new URLSearchParams(location.search).get('tab');
+if(['oefen','vrij','uitleg'].includes(vraagTab)){TAB=vraagTab;document.querySelectorAll('nav.tabs button').forEach(x=>x.setAttribute('aria-selected',String(x.dataset.tab===TAB)));}
+render();
+</script>
+<script src="../terug.js" defer></script>
+</body>
+</html>

@@ -76,6 +76,21 @@ const LEVELS = [
       'Je mag meerdere draden op dezelfde aansluiting zetten. Een hoekpunt van twee draden mag ook gewoon los op het werkblad liggen.',
     ],
   },
+  {
+    id: 'b5', niveau: 'Beginner', titel: 'Beginner 5 · Geleider of isolator?', soort: 'onderzoeken',
+    doel: 'Ik kan met een stroomkring onderzoeken of een voorwerp een geleider of een isolator is.',
+    opdracht: 'Bouw een stroomkring met een batterij en een lampje. Laat één draad open en zet een <b>voorwerp</b> in het gat. Brandt het lampje <b>fel</b>, <b>zwak</b> of <b>niet</b>? Test zo alle voorwerpen. Kies daarna bij elk voorwerp wat het is.',
+    onderdelen: ['batterij', 'lamp', 'v_munt', 'v_paperclip', 'v_folie', 'v_stift', 'v_gum', 'v_liniaal'],
+    sorteren: {
+      keuzes: ['goede geleider', 'matige geleider', 'isolator'],
+      voorwerpen: { v_munt: 'goede geleider', v_paperclip: 'goede geleider', v_folie: 'goede geleider', v_stift: 'matige geleider', v_gum: 'isolator', v_liniaal: 'isolator' },
+    },
+    hints: [
+      'Bouw eerst de kring: plus van de batterij → lampje → voorwerp → min van de batterij. Het voorwerp zit dus in serie met het lampje.',
+      'Een <b>geleider</b> laat de stroom goed door: het lampje brandt fel. Een <b>isolator</b> laat (bijna) geen stroom door: het lampje blijft uit.',
+      'Brandt het lampje wel, maar zwak? Dan geleidt het voorwerp matig. Wissel steeds alleen het voorwerp: sleep het oude terug naar de kist en zet een nieuw voorwerp in het gat.',
+    ],
+  },
   // ---------------- BASIS ----------------
   {
     id: 'ba1', niveau: 'Basis', titel: 'Basisniveau 1', soort: 'bouwen',

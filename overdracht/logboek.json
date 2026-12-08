@@ -3883,7 +3883,7 @@
   },
   {
     "id": "polymeren",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-07",
     "titel": "Nieuw: Polymeren voor havo en vwo",
     "omschrijving": "Maak esters en splits ze weer met water. Bouw additie- en condensatiepolymeren met hun herhalingseenheid, ontdek waarom een thermoharder niet smelt en koppel aminozuren tot een eiwit.",
     "vak": "scheikunde",
@@ -3894,16 +3894,13 @@
     "prs": [
       1142
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "scheikunde/polymeren/index.html",
-      "scheikunde/polymeren/model.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "SFTP en HTTP-rooktest geslaagd in GitHub Actions-run 47837560917 (65a4e1246ea4d93e06b56a5671ed212c1255a74e); actuele bewijsbestanden op beide live domeinen bytegelijk gecontroleerd tegen 4b95ab2819e6d76e2cd689df3b08ba6c7a6aa141.",
+    "bewijsbestanden": []
   },
   {
     "id": "redox",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-07",
     "titel": "Nieuw: Redoxreacties voor havo en vwo",
     "omschrijving": "Zie de elektronen van de reductor naar de oxidator vliegen. Zoek met de redoxtabel de sterkste oxidator en reductor en stel totaalreacties op, ook in zuur milieu.",
     "vak": "scheikunde",
@@ -3914,16 +3911,13 @@
     "prs": [
       1143
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "scheikunde/redox/index.html",
-      "scheikunde/redox/animatie.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "SFTP en HTTP-rooktest geslaagd in GitHub Actions-run 47867008807 (67f256873b278a87b8f56586c661ab366f93a187); actuele bewijsbestanden op beide live domeinen bytegelijk gecontroleerd tegen 4b95ab2819e6d76e2cd689df3b08ba6c7a6aa141.",
+    "bewijsbestanden": []
   },
   {
     "id": "biochemie",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-07",
     "titel": "Nieuw: Chemie van het leven voor havo en vwo",
     "omschrijving": "Bouw een vet uit drie vetzuren, koppel suikers tot zetmeel, bekijk hoe een eiwit vouwt en maak de tweede streng van een stukje DNA.",
     "vak": "scheikunde",
@@ -3934,16 +3928,13 @@
     "prs": [
       1144
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "scheikunde/biochemie/index.html",
-      "scheikunde/biochemie/model.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "SFTP en HTTP-rooktest geslaagd in GitHub Actions-run 47871742301 (e1f4275bd7127343675fa5829f480a229e499891); actuele bewijsbestanden op beide live domeinen bytegelijk gecontroleerd tegen 4b95ab2819e6d76e2cd689df3b08ba6c7a6aa141.",
+    "bewijsbestanden": []
   },
   {
     "id": "2026-12-organische-reacties",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-07",
     "titel": "Nieuw: Organische reacties",
     "omschrijving": "Oefen substitutie, additie, eliminatie, kraken en verbranding. Je ziet welke producten ontstaan, met naam en structuurformule. Voor vwo ook de oxidatie van alkanolen.",
     "vak": "scheikunde",
@@ -3954,16 +3945,13 @@
     "prs": [
       1145
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "scheikunde/organische-reacties/index.html",
-      "scheikunde/organische-reacties/model.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "SFTP en HTTP-rooktest geslaagd in GitHub Actions-run 47914657966 (2583e9f21234cd6e5a5356ca6c1cebda49d80700); actuele bewijsbestanden op beide live domeinen bytegelijk gecontroleerd tegen 4b95ab2819e6d76e2cd689df3b08ba6c7a6aa141.",
+    "bewijsbestanden": []
   },
   {
     "id": "2026-12-industriele-chemie",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-07",
     "titel": "Nieuw: Industriële chemie",
     "omschrijving": "Lees een blokschema van een echte fabriek, met recycling en massastromen. Reken aan rendement, atoomeconomie en E-factor en ontdek welk proces het groenst is.",
     "vak": "scheikunde",
@@ -3974,12 +3962,9 @@
     "prs": [
       1146
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "scheikunde/industriele-chemie/index.html",
-      "scheikunde/industriele-chemie/model.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "SFTP en HTTP-rooktest geslaagd in GitHub Actions-run 47914657966 (2583e9f21234cd6e5a5356ca6c1cebda49d80700); actuele bewijsbestanden op beide live domeinen bytegelijk gecontroleerd tegen 4b95ab2819e6d76e2cd689df3b08ba6c7a6aa141.",
+    "bewijsbestanden": []
   },
   {
     "id": "rekenen-onder-elkaar-telt-mee",
@@ -4024,7 +4009,7 @@
   },
   {
     "id": "2026-12-analyse",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-07",
     "titel": "Nieuw: Analysetechnieken",
     "omschrijving": "Welke stof is het, en hoeveel zit erin? Lees massaspectra en IR-spectra, gebruik een ijklijn en bereken een gehalte uit een titratie.",
     "vak": "scheikunde",
@@ -4035,12 +4020,9 @@
     "prs": [
       1152
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "scheikunde/analyse/index.html",
-      "scheikunde/analyse/model.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "SFTP en HTTP-rooktest geslaagd in GitHub Actions-run 47924821464 (353a2d8102a1942cc9865a7d2ddef864bf1b515c); actuele bewijsbestanden op beide live domeinen bytegelijk gecontroleerd tegen 4b95ab2819e6d76e2cd689df3b08ba6c7a6aa141.",
+    "bewijsbestanden": []
   },
   {
     "id": "nederlands-tekstenbank-ronde-2",
@@ -4084,7 +4066,7 @@
   },
   {
     "id": "2026-12-zouten-vwo",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-07",
     "titel": "Zouten nu ook voor havo en vwo",
     "omschrijving": "Het Zoutenlab heeft een havo/vwo-deel: hydraten en kristalwater, de concentratie van ionen, een oplossing maken en (vwo) rekenen aan neerslagen.",
     "vak": "scheikunde",
@@ -4095,16 +4077,13 @@
     "prs": [
       1154
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "scheikunde/zouten/vwo.html",
-      "scheikunde/zouten/vwo-model.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "SFTP en HTTP-rooktest geslaagd in GitHub Actions-run 47924821464 (353a2d8102a1942cc9865a7d2ddef864bf1b515c); actuele bewijsbestanden op beide live domeinen bytegelijk gecontroleerd tegen 4b95ab2819e6d76e2cd689df3b08ba6c7a6aa141.",
+    "bewijsbestanden": []
   },
   {
     "id": "2026-12-materialen",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-07",
     "titel": "Nieuw: Materialen",
     "omschrijving": "Waarom breekt keramiek en buigt een metaal? Verklaar eigenschappen uit de opbouw, lees een materiaalkaart en ontwerp een composiet dat stijf én licht is.",
     "vak": "scheikunde",
@@ -4115,12 +4094,9 @@
     "prs": [
       1158
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "scheikunde/materialen/index.html",
-      "scheikunde/materialen/model.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "SFTP en HTTP-rooktest geslaagd in GitHub Actions-run 47924821464 (353a2d8102a1942cc9865a7d2ddef864bf1b515c); actuele bewijsbestanden op beide live domeinen bytegelijk gecontroleerd tegen 4b95ab2819e6d76e2cd689df3b08ba6c7a6aa141.",
+    "bewijsbestanden": []
   },
   {
     "id": "nederlands-tekstenbank-leerjaar-1",
@@ -4226,6 +4202,337 @@
     ]
   },
   {
+    "id": "nederlands-tekstenbank-vertalingen-engels",
+    "publicatiedatum": null,
+    "titel": "Tekstenbank: tien korte vertalingen uit het Engels",
+    "omschrijving": "Lees zes uitlegteksten en vier korte verhalen op ingeschat niveau 1F. Bij elke vertaling kun je doorklikken naar de Engelstalige bron.",
+    "vak": "nederlands",
+    "lab": "nederlands/tekstenbank/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1169
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/tekstenbank/index.html",
+      "nederlands/tekstenbank/data/tekstenbank.json"
+    ]
+  },
+  {
+    "id": "nederlands-tekstenbank-klassieke-kinderboeken",
+    "publicatiedatum": null,
+    "titel": "Tekstenbank: klassieke kinderboeken uit elf talen",
+    "omschrijving": "Lees 45 korte fragmenten uit klassieke kinderboeken in Nederlands van nu. Zoek op een oorspronkelijke taal of klik door naar de historische editie.",
+    "vak": "nederlands",
+    "lab": "nederlands/tekstenbank/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1170
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/tekstenbank/index.html",
+      "nederlands/tekstenbank/data/tekstenbank.json"
+    ]
+  },
+  {
+    "id": "nederlands-tekstenbank-arabisch-chinees-japans",
+    "publicatiedatum": null,
+    "titel": "Tekstenbank: vertaald uit het Arabisch, Chinees en Japans",
+    "omschrijving": "Lees zeventien korte vertaalde verhalen en fabels. Gebruik de nieuwe keuze Brontaal om vertalingen uit een bepaalde taal te vinden.",
+    "vak": "nederlands",
+    "lab": "nederlands/tekstenbank/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1172
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/tekstenbank/index.html",
+      "nederlands/tekstenbank/tekstenbank.js",
+      "nederlands/tekstenbank/data/tekstenbank.json"
+    ]
+  },
+  {
+    "id": "zuren-basen-presentatie",
+    "publicatiedatum": null,
+    "titel": "Nieuw: presentatie Zuren en basen",
+    "omschrijving": "Alle leerdoelen van Zuren en basen dia voor dia voor het digibord: pH en indicatoren, zuren en basen met formules, zuur-basereacties, toepassingen en titreren. Met klassikale vragen en het lab live op het bord.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/zuren-basen/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1171
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "presentatielab/dias/zuren-basen.dias.js",
+      "presentatielab/index.html"
+    ]
+  },
+  {
+    "id": "nederlands-spelling",
+    "publicatiedatum": null,
+    "titel": "Nieuw: werkwoordspelling en spelling voor Nederlands",
+    "omschrijving": "Elf nieuwe onderdelen voor Nederlands: persoonsvorm in de tegenwoordige tijd, sterk of zwak, verleden tijd, onregelmatige werkwoorden, voltooid deelwoord, d of t, meervouden, verkleinwoorden, bijvoeglijk naamwoord en hoofdletters. Bij werkwoordspelling loop je het schema stap voor stap door.",
+    "vak": "nederlands",
+    "lab": "nederlands/spelling/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1151
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/spelling/index.html",
+      "nederlands/spelling/pv-tegenwoordige-tijd.js",
+      "nederlands/spelling/hoofdletters-leestekens.js",
+      "nederlands/spelling/schema-werkwoordspelling.js",
+      "gedeeld/taallab.js"
+    ]
+  },
+  {
+    "id": "nederlands-formuleren",
+    "publicatiedatum": null,
+    "titel": "Nieuw: formuleren voor Nederlands",
+    "omschrijving": "Vier nieuwe onderdelen bij Nederlands: de- en het-woorden, verwijswoorden (die, dat, deze, dit), trappen van vergelijking met als en dan, en volledige zinnen. Ze staan ook in Spelling en formuleren: alles.",
+    "vak": "nederlands",
+    "lab": "nederlands/spelling/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1157
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/spelling/de-het.js",
+      "nederlands/spelling/verwijswoorden.js",
+      "nederlands/spelling/trappen-van-vergelijking.js",
+      "nederlands/spelling/volledige-zinnen.js",
+      "nederlands/spelling/index.html"
+    ]
+  },
+  {
+    "id": "grammatica-werkwoord-voorzetsel",
+    "publicatiedatum": null,
+    "titel": "Grammatica: werkwoord en voorzetsel",
+    "omschrijving": "In het Grammaticalab oefen je nu ook de woordsoorten werkwoord en voorzetsel, met uitleg, hints en drie niveaus. Ze staan ook als kleine labs bij Woordsoorten.",
+    "vak": "nederlands",
+    "lab": "nederlands/grammaticalab/werkwoord.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1162
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/grammaticalab/werkwoord.html",
+      "nederlands/grammaticalab/voorzetsel.html",
+      "nederlands/grammaticalab/uitleg.js",
+      "nederlands/grammaticalab/zinnen-1F.js"
+    ]
+  },
+  {
+    "id": "nederlands-lezen",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Teksten lezen",
+    "omschrijving": "Oefen het stappenplan lezen met echte teksten: onderwerp, deelonderwerpen, kernzin en hoofdgedachte. Ook woorden raden en tekstdoelen herkennen.",
+    "vak": "nederlands",
+    "lab": "nederlands/lezen/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1173
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/lezen/index.html",
+      "nederlands/lezen/lezen.js",
+      "nederlands/lezen/leesgegevens.js"
+    ]
+  },
+  {
+    "id": "2026-12-reactiemechanismen-vwo",
+    "publicatiedatum": "2026-12-08",
+    "titel": "Nieuw: Reactiemechanismen (vwo)",
+    "omschrijving": "Volg elektronenpijlen stap voor stap: radicaalreacties, ionaire additie, 1,4-additie en nucleofiele substitutie. Met een animatie van de elektronen.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/reactiemechanismen/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1174
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "SFTP en HTTP-rooktest geslaagd in GitHub Actions-run 48058338825 (75a50fd4e40adc9499fcf35cdbc839761942c3a6); actuele bewijsbestanden op beide live domeinen bytegelijk gecontroleerd tegen 75a50fd4e40adc9499fcf35cdbc839761942c3a6.",
+    "bewijsbestanden": []
+  },
+  {
+    "id": "rekenen-staartdelen",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Staartdelen (klassiek rekenen)",
+    "omschrijving": "Delen zoals veel ouders het leerden: de staartdeling stap voor stap op ruitjespapier, met rest en met cijfers achter de komma. Met de hapmethode van nu ernaast, zodat ouders en kinderen dezelfde som op twee manieren kunnen vergelijken.",
+    "vak": "rekenen",
+    "lab": "rekenen/staartdelen.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1181
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "rekenen/staartdelen.html",
+      "rekenen/staartdelen-kern.js",
+      "rekenen/staartdelen-beeld.js"
+    ]
+  },
+  {
+    "id": "nederlands-taal-herkennen",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Taal herkennen",
+    "omschrijving": "Oefen het verschil tussen letterlijk en figuurlijk, formeel en informeel, en feit, mening en argument. Met spreekwoorden, korte berichten en betogen.",
+    "vak": "nederlands",
+    "lab": "nederlands/taal-herkennen/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1184
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/taal-herkennen/index.html",
+      "nederlands/taal-herkennen/taal.js",
+      "nederlands/tekstenbank/data/leerjaar-1.json"
+    ]
+  },
+  {
+    "id": "schakelingenlab-voorwerpen-meetpennen",
+    "publicatiedatum": null,
+    "titel": "Verbeterd: Schakelingen bouwen",
+    "omschrijving": "Test alledaagse voorwerpen zoals een munt, potloodstift of gum: geleider of isolator? Meet snel met een spanningsmeter met losse meetpennen, kies een kleine gereedschapskist met Basis, en zie een draad heet worden bij kortsluiting.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/schakelingenlab/schakelingenlab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1189
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/schakelingenlab/schakelingenlab.html"
+    ]
+  },
+  {
+    "id": "practicum-elektriciteit-geleider-isolator",
+    "publicatiedatum": null,
+    "titel": "Nieuw in Practicum elektriciteit: Geleider of isolator?",
+    "omschrijving": "Nieuwe opdracht Beginner 5: zet voorwerpen in een stroomkring met een lampje en ontdek welke goed, matig of niet geleiden.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/schakelingenlab/practicum.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1189
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/schakelingenlab/practicum.html",
+      "natuurkunde/schakelingenlab/practicum-levels.js"
+    ]
+  },
+  {
+    "id": "nederlands-toetsen",
+    "publicatiedatum": null,
+    "titel": "Oefentoetsen voor spelling en lezen",
+    "omschrijving": "Twee nieuwe oefentoetsen voor Nederlands: werkwoordspelling, spelling en formuleren, en lezen en taal herkennen. Met Zo leer je dit bij Teksten lezen en Taal herkennen.",
+    "vak": "nederlands",
+    "lab": "nederlands/spelling/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1185
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "toetslab/banken/nederlands-spelling.vragen.js",
+      "toetslab/banken/nederlands-lezen.vragen.js",
+      "leren/labs.js"
+    ]
+  },
+  {
+    "id": "nederlands-werkwoordspelling-2",
+    "publicatiedatum": null,
+    "titel": "Werkwoordspelling voor leerjaar 2",
+    "omschrijving": "Vijf nieuwe labs: persoonsvorm in een samengestelde zin, gebiedende wijs, Engelse werkwoorden, werkwoordstijden en werkwoordsvormen die hetzelfde klinken.",
+    "vak": "nederlands",
+    "lab": "nederlands/spelling/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1191
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/spelling/werkwoordstijden.html",
+      "nederlands/spelling/homofone-werkwoordsvormen.html",
+      "nederlands/spelling/engelse-werkwoorden.js"
+    ]
+  },
+  {
+    "id": "nederlands-spelling-2",
+    "publicatiedatum": null,
+    "titel": "Spelling voor leerjaar 2",
+    "omschrijving": "Vijf nieuwe labs: komma, dubbele punt en aanhalingstekens, leenwoorden, koppelteken en weglatingsstreepje, tussenletters, en aan elkaar of los. Met een eigen oefentoets voor leerjaar 2.",
+    "vak": "nederlands",
+    "lab": "nederlands/spelling/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1193
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/spelling/leestekens.html",
+      "nederlands/spelling/tussenletters.html",
+      "toetslab/banken/nederlands-spelling-2.vragen.js"
+    ]
+  },
+  {
     "id": "cellen-nieuw",
     "publicatiedatum": null,
     "titel": "Nieuw: Cellen",
@@ -4247,6 +4554,7 @@
       "biologie/cellen/cellen-uitleg.js",
       "biologie/cellen/cellen-vragen.js",
       "biologie/cellen/beelden/cellen-plant-dier.svg",
+      "biologie/cellen/beelden/microscoop-school.webp",
       "biologie/cellen/beelden/veld-rode-ui.webp",
       "img/cellenlab.jpg"
     ]

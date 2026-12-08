@@ -56,3 +56,13 @@ button.tok:disabled{cursor:default;color:var(--ink)}
 .vertaling:focus-visible{outline:3px solid var(--vak);outline-offset:2px}
 /* Grammatica: alles: keuzelijst met alle onderdelen boven het lab */
 .kiezer{margin:0 0 16px}
+/* Beslisboom in Uitleg (Nederlands: werkwoordspelling) */
+.boomlijst{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:10px}
+.boomlijst li{display:grid;grid-template-columns:32px 1fr;gap:10px;align-items:start}
+.boom-mk{width:32px;height:32px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:700;border:2px solid var(--vak);color:var(--vak);background:var(--card)}
+.boom-klaar{color:var(--muted)}
+.boom-klaar b{color:var(--ink)}
+.boom-eind .boom-mk{border-color:var(--good);color:var(--good)}
+.boom-eind .boom-nu{border:2px solid var(--good);background:var(--ol-good-bg);border-radius:8px;padding:8px 12px}
+.boom-nu{margin:0}
+.boom .opts{margin-top:8px}

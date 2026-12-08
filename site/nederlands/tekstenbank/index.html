@@ -20,7 +20,7 @@
     <p class="tb-proef">Proefversie</p>
   </header>
 
-  <p><a href="?selectie=leerjaar-1-informatief">Naar de informatieve teksten voor leerjaar 1</a> · <a href="?selectie=korte-1f">Korte teksten op 1F</a> · <a href="?selectie=op-weg-1f">Op weg naar 1F</a></p>
+  <p><a href="?selectie=leerjaar-1-informatief">Naar de informatieve teksten voor leerjaar 1</a> · <a href="?selectie=korte-1f">Korte teksten op 1F</a> · <a href="?selectie=op-weg-1f">Op weg naar 1F</a> · <a href="?selectie=vertaald-uit-engels">Vertaald uit het Engels</a> · <a href="?selectie=klassieke-kinderboeken">Klassieke kinderboeken</a></p>
 
   <form class="ol-card tb-zoeken" id="zoeken" role="search" aria-label="Zoek in de tekstenbank">
     <div class="tb-zoeken-rij">
@@ -46,6 +46,7 @@
           <select id="versie" name="versie">
             <option value="">Alle leesversies</option>
             <option value="bewerkt">Bewerkt naar nu</option>
+            <option value="vertaald">Nederlandse vertaling</option>
             <option value="historisch">Historisch, onbewerkt</option>
             <option value="hedendaags">Hedendaags, onbewerkt</option>
           </select>
@@ -53,6 +54,10 @@
         <label for="bron">
           <span class="ol-label">Bron</span>
           <select id="bron" name="bron"><option value="">Alle bronnen</option></select>
+        </label>
+        <label for="brontaal">
+          <span class="ol-label">Brontaal van vertaling</span>
+          <select id="brontaal" name="brontaal"><option value="">Alle brontalen</option></select>
         </label>
         <label for="licentie">
           <span class="ol-label">Hergebruik</span>
@@ -64,7 +69,7 @@
         </label>
         <label for="selectie">
           <span class="ol-label">Selectie</span>
-          <select id="selectie" name="selectie"><option value="">Geen selectie</option><option value="leerjaar-1-informatief">Leerjaar 1: informatief</option><option value="korte-1f">Korte teksten op 1F</option><option value="op-weg-1f">Op weg naar 1F</option></select>
+          <select id="selectie" name="selectie"><option value="">Geen selectie</option><option value="leerjaar-1-informatief">Leerjaar 1: informatief</option><option value="korte-1f">Korte teksten op 1F</option><option value="op-weg-1f">Op weg naar 1F</option><option value="vertaald-uit-engels">Vertaald uit het Engels</option><option value="klassieke-kinderboeken">Klassieke kinderboeken</option></select>
         </label>
         <button class="ol-btn-ghost" type="reset">Wis filters</button>
       </div>
@@ -101,6 +106,8 @@
 <summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
 <p>Vind echte teksten, van reclameaffiches tot verhalen en recepten. Zoek op tekstdoel en vergelijk oude kinderboekfragmenten met een versie in modern Nederlands.</p>
 <p>Nederlands · Lezen · beide</p>
+<p>Verwante onderdelen:</p>
+<ul><li><a href="../../nederlands/lezen/index.html">Teksten lezen</a></li><li><a href="../../nederlands/taal-herkennen/index.html">Taal herkennen</a></li></ul>
 </details>
 <!-- /over-dit-onderdeel -->
 <script type="module" src="tekstenbank.js"></script>

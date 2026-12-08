@@ -7,18 +7,18 @@ De app staat in `site/nederlands/grammaticalab/`:
 | `index.html`, `grammaticalab.css` | pagina en lab-eigen opmaak (verder `gedeeld/lab.css`) |
 | `app.js` | bediening: Oefenen, Vrij proberen, Uitleg, voortgang, meldingen |
 | `uitleg.js` | vakinhoud: onderwerpen, stappenplannen, eigen voorbeeldzinnen, stap-voor-stap-teksten |
-| `uitleg-niveaus.js` | uitleg per onderwerp en niveau (1F/2F/3F): twee voorbeelden met markering, veelgemaakte fouten, controlevraag. **Met de hand onderhouden**; de tests bewaken dat alle 27 cellen compleet zijn |
+| `uitleg-niveaus.js` | uitleg per onderwerp en niveau (1F/2F/3F): twee voorbeelden met markering, veelgemaakte fouten, controlevraag. **Met de hand onderhouden**; de tests bewaken dat alle cellen (11 onderwerpen × 3 niveaus) compleet zijn |
 | `zinnen-1F.js`, `zinnen-2F.js`, `zinnen-3F.js` | de zinnenbank, **gebouwd**; niet met de hand aanpassen |
 
 ## Kleine labs per onderwerp (deellabs)
 
 Naast het hele lab (`index.html`) is er per onderwerp een kleine pagina: `zelfstandig-naamwoord.html`,
-`lidwoord.html`, `bijvoeglijk-naamwoord.html`, `voornaamwoord.html`, `persoonsvorm.html`,
+`lidwoord.html`, `bijvoeglijk-naamwoord.html`, `voornaamwoord.html`, `werkwoord.html`, `voorzetsel.html`, `persoonsvorm.html`,
 `werkwoordelijk-gezegde.html`, `onderwerp.html`, `lijdend-voorwerp.html` en `meewerkend-voorwerp.html`.
 Het is dezelfde app met `<body data-onderwerp="…">`: het onderwerp staat vast en de keuzelijst is weg.
 
 ```sh
-python3 bronnen/grammaticalab/bouw/bouw_deellabs.py           # bouwt de negen pagina's uit index.html
+python3 bronnen/grammaticalab/bouw/bouw_deellabs.py           # bouwt de elf pagina's uit index.html
 python3 bronnen/grammaticalab/bouw/bouw_deellabs.py --check
 ```
 
@@ -76,3 +76,14 @@ de huidige app (zie `docs/KWALITEITSAUDIT-INTEGRATIE.md`):
 - **Niet overgenomen:** de generator-engine, de lexicons, de 10.000 historische oefenrecords en de 100 voorlopig
   goedgekeurde zinnen. Ze passen niet bij de bank van deze app (die uit het nagekeken corpus komt). Ze blijven te vinden via de
   tag `archief/grammaticalab-engine-420`.
+
+## Werkwoord en voorzetsel (december 2026)
+
+De woordsoorten **werkwoord** (`ww`, code `w`) en **voorzetsel** (`vz`, code `p`) zijn later toegevoegd. De oudere nakijkrondes
+keken ze niet na. Daarom geldt in `bouw_bank.py`:
+
+- Een zin krijgt `ww` of `vz` alleen als hij door strenge regels komt (`ww_ok`, `vz_ok`): geen zelfstandig gebruikt werkwoord
+  (*het zwemmen*), geen deelwoord als bijvoeglijk naamwoord, geen scheidbaar werkwoord (*belt … op*), geen *te*, geen
+  *er/daar/hier/waar … voorzetsel* en geen voorzetsel zonder woordgroep erachter.
+- Een **nagekeken** zin krijgt `ww` of `vz` alleen als hij in `review/ww-vz.txt` is goedgekeurd (Claude, 7-12-2026: 45 per niveau
+  per woordsoort). Ongeziene zinnen in Vrij proberen krijgen ze als ze door de regels komen.

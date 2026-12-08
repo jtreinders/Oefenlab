@@ -77,6 +77,8 @@ window.LEREN_LABS = [
     banken: [{ bank: 'analyse', ld: ['ms', 'ir', 'ijk', 'tit'] }] },
   { id: 'materialen', titel: 'Materialen', vak: 'scheikunde', bestand: '../scheikunde/materialen/index.html', oefen: 'hash',
     banken: [{ bank: 'materialen', ld: ['klasse', 'opbouw', 'keuze', 'composiet'] }] },
+  { id: 'reactiemechanismen-vwo', titel: 'Reactiemechanismen (vwo)', vak: 'scheikunde', bestand: '../scheikunde/reactiemechanismen/index.html', oefen: 'hash',
+    banken: [{ bank: 'reactiemechanismen-vwo', ld: ['radicaal', 'pijlen', 'additie', 'substitutie'] }] },
   { id: 'naamgeving', titel: 'Organische naamgeving', vak: 'scheikunde', bestand: '../scheikunde/naamgeving/index.html', oefen: 'hash',
     banken: [{ bank: 'naamgeving', ld: ['klassen', 'alkanen', 'alkenen', 'halogeen', 'olamine', 'zuurester', 'alon', 'twee', 'isomeren', 'stereo'] }] },
   { id: 'zouten-vwo', titel: 'Zouten (havo/vwo)', vak: 'scheikunde', bestand: '../scheikunde/zouten/vwo.html', oefen: 'hash',
@@ -470,7 +472,16 @@ window.LEREN_LABS = [
 
   /* ---------- talen ---------- */
   { id: 'grammaticalab', titel: 'Grammatica: alles', vak: 'nederlands', bestand: '../nederlands/grammaticalab/index.html', oefen: 'tab',
-    banken: [{ bank: 'nederlands-grammatica', ld: ['zn', 'lw', 'bn', 'vn', 'pv', 'wg', 'og', 'lv', 'mv'] }] },
+    banken: [{ bank: 'nederlands-grammatica', ld: ['zn', 'lw', 'bn', 'vn', 'ww', 'vz', 'pv', 'wg', 'og', 'lv', 'mv'] }] },
+
+  { id: 'nederlands-spelling', titel: 'Spelling en formuleren: alles', vak: 'nederlands', bestand: '../nederlands/spelling/index.html', oefen: 'tab',
+    banken: [{ bank: 'nederlands-spelling', ld: ['pv-tt', 'sterk-zwak', 'vt-zwak', 'vt-sterk', 'onregelmatig', 'vd', 'd-t', 'meervoud', 'verkleinwoord', 'bn', 'hoofdletters', 'de-het', 'verwijs', 'vergelijking', 'volledig'] }, { bank: 'nederlands-spelling-2', ld: ['pv-bijzin', 'gw', 'engels', 'tijden', 'homofoon', 'leestekens', 'leenwoorden', 'koppelteken', 'tussenletters', 'aaneen'] }] },
+
+  { id: 'nederlands-lezen', titel: 'Teksten lezen', vak: 'nederlands', bestand: '../nederlands/lezen/index.html', oefen: 'tab',
+    banken: [{ bank: 'nederlands-lezen', ld: ['woordraden', 'tekstdoel', 'stappenplan', 'kernzin'] }] },
+
+  { id: 'nederlands-taal-herkennen', titel: 'Taal herkennen', vak: 'nederlands', bestand: '../nederlands/taal-herkennen/index.html', oefen: 'tab',
+    banken: [{ bank: 'nederlands-lezen', ld: ['figuurlijk', 'register', 'feitmening'] }] },
 
   { id: 'engels-grammatica', titel: 'Grammatica: alles (Engels)', vak: 'engels', bestand: '../engels/grammatica/index.html', oefen: 'tab',
     banken: [{ bank: 'engels-grammatica', ld: ['to-be', 'present-simple-s', 'have-got', 'present-simple-vragen', 'present-continuous', 'simple-of-continuous', 'past-simple-regelmatig', 'past-simple-onregelmatig', 'present-perfect', 'toekomst', 'can-must-should', 'a-an', 'meervoud', 'some-any', 'much-many', 'voornaamwoorden', 'trappen', 'woordvolgorde'] }] },

@@ -57,3 +57,59 @@ Gebruik `?selectie=korte-1f` voor twaalf korte, authentieke WikiKids-fragmenten 
 - De 40 woordraad- en 40 tekstdoelkaarten blijven herkenbaar als geschreven oefenmateriaal. In `taal_herkennen.items` staan acht nieuwe oefenbetogen met een standpunt, controleerbaar feit in een fictieve situatie en twee à drie argumenten. Verder acht registerparen (`paar_id` verbindt formeel en informeel) en zestig vaste formuleringen, verdeeld over dertig uitdrukkingen en dertig spreekwoorden.
 - Gebruik voor leerjaar 1 uitsluitend `taal_herkennen.items`. Eerdere echte bronvoorbeelden blijven met hun originele ID’s in `taal_herkennen.verdieping`; deze zijn niet nodig voor de instaproute.
 - `redactiestatus: inhoud_gecontroleerd` betekent dat inhoud en voorbeelden redactioneel zijn nagelopen. `docentreview_nodig: true` blijft staan tot een docent de moeilijkheid, didactiek en nakijkvorm heeft beoordeeld. Dit is geen vrijgavevoorwaarde voor de proefversie.
+
+### Vertaalde klassieke kinderboeken
+
+`?selectie=klassieke-kinderboeken` biedt 45 nieuwe korte fragmenten uit elf oorspronkelijke brontalen, op ingeschat niveau 1F–2F. Het zijn nieuwe vertalingen naar Nederlands van nu, geen integrale boeken, geen hergebruik van bestaande Nederlandse vertalingen en geen losse verzonnen verhalen. De metadata scheiden eerste publicatie en gebruikte broneditie. Elke tekst heeft een vindplaats in die editie en een afzonderlijke bron voor het sterfjaar. De markering Publiek domein slaat op het oorspronkelijke werk voor Nederland, niet op eventuele moderne bewerkingen en illustraties in de gelinkte digitale bibliotheek. De vertalingen vormen een aparte selectie naast de tien recente uit het Engels vertaalde teksten.
+
+Gebruik **Meer filters → Brontaal van vertaling** om klassieke teksten per taal te kiezen, bijvoorbeeld met `?selectie=klassieke-kinderboeken&brontaal=ar` (Arabisch), `zh` (Chinees) of `ja` (Japans). De brontaal is de taal van de rechtstreeks geraadpleegde editie, niet noodzakelijk de taal waarin een overgeleverd verhaal ooit ontstond. Brontitels in andere schriften blijven behouden. Voor een aantoonbaar anonieme historische uitgave wordt een bron voor de publicatiedatering vermeld in plaats van een onbekend sterfjaar.
+
+### Taal herkennen: aanvulling voor leerjaar 1
+
+De bestaande bron `leerjaar-1/taal-herkennen.json` behoudt de oorspronkelijke IDs.
+De bouwstap voegt `leerjaar-1/taal-herkennen-aanvulling.json` samen in
+`site/nederlands/tekstenbank/data/leerjaar-1.json` onder `taal_herkennen`.
+Er is geen wijziging aan het lab of de Nederlandse leestekstencatalogus.
+
+- `items`: 20 betogen, 20 formele en 20 informele teksten, 60 vaste formuleringen.
+  De 12 nieuwe betogen hebben `mening_geen_argument` naast `standpunt`,
+  `argumenten` en `feit` (bij fictieve situaties: controleerbaar binnen
+  die situatie). De 24 nieuwe registerteksten hebben per tekst de
+  `markeringen` `aanhef`, `aanspreekvorm`, `afsluiting`, `woordkeuze`.
+  De acht oude paren hebben ook `markeringen` (3 of 4 fragmenten; niet elke
+  oude tekst heeft een aanspreekvorm of afsluiting, en een waarde mag een lijst
+  zijn, zoals twee keer `woordkeuze`). De acht oude betogen hebben geen
+  `mening_geen_argument`; hun overige zinnen zijn toelichting.
+- Vaste formuleringen: `opdracht.modelantwoord` is de juiste betekenis;
+  `afleiders` bevat drie foute betekenissen (`tekst`, `soort`), waaronder
+  de letterlijke lezing. Hussel de vier opties in het lab, want de bron
+  heeft een vaste volgorde.
+- `letterlijke_zinnen`: twintig zinnen met een letterlijke lezing en
+  `lemma_id`. Combineer ze voor een keuze-oefening met figuurlijke voorbeelden
+  uit `items`, in plaats van twintig keer hetzelfde juiste antwoord te geven.
+- `feit_of_mening`: twintig controleerbare beweringen en twintig meningen.
+  Gebruik in instructie bij voorkeur **controleerbare bewering of mening?**:
+  `antwoord: "feit"` betekent toetsbaarheid van de bewering, terwijl `waar`
+  aangeeft of die klopt; een onware bewering is niet ineens een mening.
+  `controlebron` is bewijs om te controleren, niet automatisch de tekstbron.
+  Elke mening heeft een `signaalwoord` (letterlijk, één keer in de zin). Feiten
+  over de schrijver zelf ("Ik heb gisteren twee uur getraind.") hebben geen
+  `controlebron` maar een veld `controle`.
+- Zoek markeringen hoofdlettergevoelig in de onbewerkte `tekst`, vóór
+  het toevoegen van opmaak. De bouwstap controleert exacte enkelvoudigheid
+  en wijst elkaar overlappende fragmenten af. Gebruik de exacte waarden,
+  niet het lemma of een gecorrigeerde schrijfwijze.
+- `herkomst` onderscheidt authentieke, bewerkte, vertaalde en gegenereerde
+  tekst. Een echt bronvoorbeeld als basis maakt een oefentekst geen authentiek
+  citaat. Docentreview blijft nodig; de inhoudelijke en technische controle
+  is geen vrijgave van het lab.
+
+Bronselectie: Nederlandse overheidsvoorlichting leverde drie authentieke
+zinnen; het voorbeeld van een burgerbrief van CommunicatieRijk (CC0) is
+bewerkt tot één registerpaar. Twee losse zinnen zijn uit eigen USGS-materiaal
+vertaald. Nederlandse historische betogen (DBNL), Engelstalige
+public-domainvoorbeelden (Project Gutenberg) en hedendaagse Britse
+overheidsvoorlichting zijn bekeken; hun lengte, taalniveau of inhoud paste
+niet tegelijk bij de gemarkeerde rollen. Daarom zijn de twaalf betogen,
+de overige elf registerparen en de resterende zinnen eigen oefenteksten.
+Geen beeldmateriaal of volledige bronpublicaties overgenomen.

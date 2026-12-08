@@ -44,7 +44,8 @@ window.VAKKEN = [
     { id: "getallen", naam: "Getallen", icoon: "rekenmachine" },
     { id: "verhoudingen", naam: "Verhoudingen", icoon: "procent" },
     { id: "meten", naam: "Meten en meetkunde", icoon: "hoek" },
-    { id: "verbanden", naam: "Verbanden", icoon: "grafiek" }
+    { id: "verbanden", naam: "Verbanden", icoon: "grafiek" },
+    { id: "klassiek", naam: "Klassiek rekenen", icoon: "rekenmachine" }
   ]},
   { id: "natuurkunde", naam: "Natuurkunde", kleur: "#155e75", onderwerpen: [
     { id: "basis", naam: "NaSk basis", icoon: "kolf" },
@@ -115,7 +116,10 @@ window.VAKKEN = [
     { id: "lezen", naam: "Lezen", icoon: "boek" },
     { id: "grammatica", naam: "Grammatica", icoon: "boek" },
     { id: "woordsoorten", naam: "Woordsoorten", icoon: "boek" },
-    { id: "zinsdelen", naam: "Zinsdelen", icoon: "boek" }
+    { id: "zinsdelen", naam: "Zinsdelen", icoon: "boek" },
+    { id: "werkwoordspelling", naam: "Werkwoordspelling", icoon: "boek" },
+    { id: "spelling", naam: "Spelling", icoon: "boek" },
+    { id: "formuleren", naam: "Formuleren", icoon: "boek" }
   ]},
   { id: "engels", naam: "Engels", kleur: "#be185d", onderwerpen: [
     { id: "grammatica", naam: "Grammatica", icoon: "boek" },
@@ -193,6 +197,22 @@ window.ONDERDELEN = [
   },
 
   {
+    vak: "nederlands", onderwerp: "lezen",
+    titel: "Teksten lezen", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Oefen het stappenplan lezen: onderwerp, deelonderwerpen, kernzin en hoofdgedachte. Ook woorden raden en tekstdoelen herkennen.",
+    plaatje: "img/lezen.jpg",
+    bestand: "nederlands/lezen/index.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "lezen",
+    titel: "Taal herkennen", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Is het letterlijk of figuurlijk? Formeel of informeel? Een feit, een mening of een argument? Oefen het met korte teksten.",
+    plaatje: "img/taal-herkennen.jpg",
+    bestand: "nederlands/taal-herkennen/index.html"
+  },
+
+  {
     vak: "nederlands", onderwerp: "grammatica",
     titel: "Grammatica: alles", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
     tekst: "Woordsoorten en zinsdelen in echte zinnen: klik de woorden aan, bekijk de uitleg en oefen stap voor stap op drie niveaus.",
@@ -233,6 +253,22 @@ window.ONDERDELEN = [
   },
 
   {
+    vak: "nederlands", onderwerp: "woordsoorten",
+    titel: "Werkwoord", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Klik alle werkwoorden aan in echte zinnen, ook de werkwoorden achteraan.",
+    plaatje: "img/grammatica-werkwoord.jpg",
+    bestand: "nederlands/grammaticalab/werkwoord.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "woordsoorten",
+    titel: "Voorzetsel", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "In, op, naar, met: klik de voorzetsels aan in echte zinnen.",
+    plaatje: "img/grammatica-voorzetsel.jpg",
+    bestand: "nederlands/grammaticalab/voorzetsel.html"
+  },
+
+  {
     vak: "nederlands", onderwerp: "zinsdelen",
     titel: "Persoonsvorm", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
     tekst: "Zoek de persoonsvorm in echte zinnen met de tijdproef. Met uitleg, hints en drie niveaus.",
@@ -270,6 +306,214 @@ window.ONDERDELEN = [
     tekst: "Wie krijgt iets? Zoek het meewerkend voorwerp in echte zinnen, stap voor stap.",
     plaatje: "img/grammatica-meewerkend-voorwerp.jpg",
     bestand: "nederlands/grammaticalab/meewerkend-voorwerp.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "spelling",
+    titel: "Spelling en formuleren: alles", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Alle onderdelen van spelling, werkwoordspelling en formuleren in één lab: kies een onderdeel, bekijk de uitleg en oefen in drie stappen.",
+    plaatje: "img/nederlands-spelling.jpg",
+    bestand: "nederlands/spelling/index.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "werkwoordspelling",
+    titel: "Persoonsvorm: tegenwoordige tijd", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Ik vind, hij vindt, vind jij? Oefen de persoonsvorm in de tegenwoordige tijd met het schema werkwoordspelling.",
+    plaatje: "img/nederlands-pv-tegenwoordige-tijd.jpg",
+    bestand: "nederlands/spelling/pv-tegenwoordige-tijd.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "werkwoordspelling",
+    titel: "Sterk of zwak?", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Verandert de klank in de verleden tijd? Herken sterke en zwakke werkwoorden.",
+    plaatje: "img/nederlands-sterk-zwak.jpg",
+    bestand: "nederlands/spelling/sterk-zwak.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "werkwoordspelling",
+    titel: "Verleden tijd: zwakke werkwoorden", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "-de of -te? Oefen de verleden tijd van zwakke werkwoorden met ’t ex-fokschaap.",
+    plaatje: "img/nederlands-verleden-tijd-zwak.jpg",
+    bestand: "nederlands/spelling/verleden-tijd-zwak.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "werkwoordspelling",
+    titel: "Verleden tijd: sterke werkwoorden", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Keek, keken, schrok, schrokken: schrijf de verleden tijd van sterke werkwoorden zo kort mogelijk.",
+    plaatje: "img/nederlands-verleden-tijd-sterk.jpg",
+    bestand: "nederlands/spelling/verleden-tijd-sterk.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "werkwoordspelling",
+    titel: "Onregelmatige werkwoorden", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Zijn, hebben, willen, kunnen en zullen: leer de vormen die je het vaakst gebruikt.",
+    plaatje: "img/nederlands-onregelmatige-werkwoorden.jpg",
+    bestand: "nederlands/spelling/onregelmatige-werkwoorden.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "werkwoordspelling",
+    titel: "Voltooid deelwoord", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Gebeld of gefietst? Oefen het voltooid deelwoord met de verlengproef en ’t ex-fokschaap.",
+    plaatje: "img/nederlands-voltooid-deelwoord.jpg",
+    bestand: "nederlands/spelling/voltooid-deelwoord.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "werkwoordspelling",
+    titel: "Persoonsvorm in een samengestelde zin", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "… omdat ik ziek ben, … dat jij het vindt. Oefen de persoonsvorm in de bijzin. Leerjaar 2.",
+    plaatje: "img/nederlands-pv-samengestelde-zin.jpg",
+    bestand: "nederlands/spelling/pv-samengestelde-zin.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "werkwoordspelling",
+    titel: "Gebiedende wijs", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Kom! Word niet boos! Komt u binnen. Oefen de gebiedende wijs. Leerjaar 2.",
+    plaatje: "img/nederlands-gebiedende-wijs.jpg",
+    bestand: "nederlands/spelling/gebiedende-wijs.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "werkwoordspelling",
+    titel: "Engelse werkwoorden", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Updatet, downloadde, geliket: oefen de spelling van Engelse werkwoorden. Leerjaar 2.",
+    plaatje: "img/nederlands-engelse-werkwoorden.jpg",
+    bestand: "nederlands/spelling/engelse-werkwoorden.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "werkwoordspelling",
+    titel: "Werkwoordstijden", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Ott, ovt, vtt of vvtt? Bepaal de werkwoordstijd met drie vragen. Leerjaar 2.",
+    plaatje: "img/nederlands-werkwoordstijden.jpg",
+    bestand: "nederlands/spelling/werkwoordstijden.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "werkwoordspelling",
+    titel: "Homofone werkwoordsvormen", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Gebeurt of gebeurd, wachtte of wachtten? Oefen vormen die hetzelfde klinken. Leerjaar 2.",
+    plaatje: "img/nederlands-homofone-werkwoordsvormen.jpg",
+    bestand: "nederlands/spelling/homofone-werkwoordsvormen.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "spelling",
+    titel: "Laatste letter: d of t", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Paard of olifant? Gebruik de verlengproef om te horen of je een d of een t schrijft.",
+    plaatje: "img/nederlands-d-of-t.jpg",
+    bestand: "nederlands/spelling/d-of-t.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "spelling",
+    titel: "Meervouden", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Brieven, ganzen, jassen, muren: oefen de spelling van het meervoud.",
+    plaatje: "img/nederlands-meervouden.jpg",
+    bestand: "nederlands/spelling/meervouden.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "spelling",
+    titel: "Verkleinwoorden", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Stoeltje, raampje, zonnetje of kettinkje? Oefen de spelling van verkleinwoorden.",
+    plaatje: "img/nederlands-verkleinwoorden.jpg",
+    bestand: "nederlands/spelling/verkleinwoorden.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "spelling",
+    titel: "Bijvoeglijk naamwoord", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Lieve, grijze, frisse, zure: oefen de lange vorm van het bijvoeglijk naamwoord.",
+    plaatje: "img/nederlands-bijvoeglijk-naamwoord.jpg",
+    bestand: "nederlands/spelling/bijvoeglijk-naamwoord.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "spelling",
+    titel: "Hoofdletters en leestekens", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Namen, ’s Morgens en mevrouw Van der Vlis: oefen hoofdletters, punt, vraagteken en uitroepteken.",
+    plaatje: "img/nederlands-hoofdletters-leestekens.jpg",
+    bestand: "nederlands/spelling/hoofdletters-leestekens.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "spelling",
+    titel: "Komma, dubbele punt en aanhalingstekens", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Waar komt de komma? Wanneer een dubbele punt of aanhalingstekens? Leerjaar 2.",
+    plaatje: "img/nederlands-leestekens.jpg",
+    bestand: "nederlands/spelling/leestekens.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "spelling",
+    titel: "Leenwoorden", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Back-up, babysitter, café of hotel: oefen de spelling van leenwoorden. Leerjaar 2.",
+    plaatje: "img/nederlands-leenwoorden.jpg",
+    bestand: "nederlands/spelling/leenwoorden.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "spelling",
+    titel: "Koppelteken en weglatingsstreepje", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Zee-egel, Noord-Italië, in- en uitgang: wanneer zet je een streepje? Leerjaar 2.",
+    plaatje: "img/nederlands-koppelteken.jpg",
+    bestand: "nederlands/spelling/koppelteken.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "spelling",
+    titel: "Tussenletters in samenstellingen", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Kapperszaak, lampenkap, zonnebloem: oefen de tussen-s, -en- en -e-. Leerjaar 2.",
+    plaatje: "img/nederlands-tussenletters.jpg",
+    bestand: "nederlands/spelling/tussenletters.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "spelling",
+    titel: "Aan elkaar of los?", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Eén klemtoon of twee? Oefen wanneer je woorden aan elkaar schrijft. Leerjaar 2.",
+    plaatje: "img/nederlands-aan-elkaar-of-los.jpg",
+    bestand: "nederlands/spelling/aan-elkaar-of-los.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "formuleren",
+    titel: "De- en het-woorden", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "De fiets of het fiets? Oefen de- en het-woorden, ook in het meervoud en bij verkleinwoorden.",
+    plaatje: "img/nederlands-de-het.jpg",
+    bestand: "nederlands/spelling/de-het.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "formuleren",
+    titel: "Verwijswoorden", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Die of dat, deze of dit? Kijk waar het woord naar terugwijst.",
+    plaatje: "img/nederlands-verwijswoorden.jpg",
+    bestand: "nederlands/spelling/verwijswoorden.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "formuleren",
+    titel: "Trappen van vergelijking", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Groter dan, even groot als: oefen de trappen van vergelijking met als en dan.",
+    plaatje: "img/nederlands-trappen-van-vergelijking.jpg",
+    bestand: "nederlands/spelling/trappen-van-vergelijking.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "formuleren",
+    titel: "Volledige zinnen", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Van kort antwoord naar volledige zin: met een onderwerp en een persoonsvorm.",
+    plaatje: "img/nederlands-volledige-zinnen.jpg",
+    bestand: "nederlands/spelling/volledige-zinnen.html"
   },
 
   {
@@ -550,6 +794,13 @@ window.ONDERDELEN = [
     titel: "Kans", soort: "Lab", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "proefversie",
     tekst: "Bereken kansen en verwachte uitkomsten. De uitleg laat elke stap zien met een bewegende tekening. Tien opgaven af? Dan verdien je munten voor je Rekenhuis.",
     plaatje: "img/rekenen-kans.jpg", bestand: "rekenen/kans.html"
+  },
+
+  {
+    vak: "rekenen", onderwerp: "klassiek",
+    titel: "Staartdelen", soort: "Lab", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "proefversie",
+    tekst: "Delen zoals veel ouders het leerden: de staartdeling, stap voor stap op ruitjespapier. Met de hapmethode van nu ernaast. Elke afgemaakte som telt mee voor munten in je Rekenhuis.",
+    plaatje: "img/rekenen-staartdelen.jpg", bestand: "rekenen/staartdelen.html"
   },
 
   {
@@ -1223,6 +1474,15 @@ window.ONDERDELEN = [
     tekst: "Substitutie, additie, eliminatie, kraken en verbranding: kies een stof en zie welke producten ontstaan. Vwo: oxidatie van alkanolen.",
     plaatje: "img/organische-reacties.jpg",
     bestand: "scheikunde/organische-reacties/"
+  },
+  {
+    vak: "scheikunde", onderwerp: "koolstof",
+    titel: "Reactiemechanismen",
+    schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Voor vwo: volg elektronenpijlen stap voor stap. Radicaalreacties, ionaire additie, 1,4-additie en nucleofiele substitutie, met animatie.",
+    plaatje: "img/reactiemechanismen-vwo.jpg",
+    bestand: "scheikunde/reactiemechanismen/"
   },
   {
     vak: "scheikunde", onderwerp: "koolstof",

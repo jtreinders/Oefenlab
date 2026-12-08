@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teksten lezen – Nederlands</title>
+<link rel="canonical" href="https://jtreinders.nl/nederlands/lezen/index.html">
+<meta name="description" content="Oefen het stappenplan lezen: onderwerp, deelonderwerpen, kernzinnen en hoofdgedachte. Oefen ook woorden raden en tekstdoelen herkennen.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="stylesheet" href="lezen.css">
+<link rel="icon" href="data:,">
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="nederlands">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Teksten lezen <small>stappenplan lezen · woorden raden · tekstdoel</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite"></span>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" id="tab-oefen" data-tab="oefen" aria-selected="false">Oefenen</button>
+      <button type="button" role="tab" id="tab-vrij" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" id="tab-uitleg" data-tab="uitleg" aria-selected="false">Uitleg</button>
+    </nav>
+    <a class="leren-link" href="../../leren/index.html?lab=nederlands-lezen">Zo leer je dit</a>
+  </header>
+
+  <div class="layout">
+    <main class="left" id="left"><section class="card"><p>De teksten worden geladen…</p></section></main>
+    <aside class="viewer-card" aria-label="De tekst">
+      <div class="stage leesvak" id="stage"><div class="stage-msg"><span><b>?</b>Hier verschijnt de tekst.</span></div></div>
+      <div class="caption" id="caption"></div>
+    </aside>
+  </div>
+  <p class="sr-only" id="melding" role="status" aria-live="polite"></p>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: opbouw, teksten en grenzen</summary>
+    <p><b>Opbouw.</b> Drie onderdelen voor leerjaar 1. <i>Woorden raden</i>: de betekenis van een onbekend woord uit de context halen met een synoniem, omschrijving, voorbeeld of tegenstelling. <i>Tekstdoel</i>: informeren, instrueren, overtuigen, amuseren of tot handelen aanzetten (activeren). <i>Stappenplan lezen</i>: oriënterend lezen (onderwerp), globaal lezen (deelonderwerpen), precies lezen (kernzin) en afronding (hoofdgedachte). Een ronde is tien vragen (bij tekstdoel zes); met acht (vijf) zonder fout is de stap gehaald. Na een fout krijgt de leerling één nieuwe poging met een hint.</p>
+    <p><b>Teksten.</b> Alle teksten komen uit de <a href="../tekstenbank/index.html">Tekstenbank</a> (selectie leerjaar 1). Het zijn oefenteksten die voor Oefenlab zijn geschreven met AI-ondersteuning; de feiten zijn gecontroleerd bij de genoemde bronnen. Ze vallen onder CC0 1.0. Bij elke tekst staat de bron. De leesgegevens (deelonderwerpen, kernzinnen, hoofdgedachte) zijn geschreven door een AI-assistent (Claude). De teksten en de leesgegevens zijn nog niet door een docent Nederlands nagekeken.</p>
+    <p><b>Kernzin.</b> Bij sommige alinea's zijn twee zinnen goed te verdedigen als kernzin. Dan rekent het lab beide goed.</p>
+    <p><b>Privacy.</b> De voortgang staat alleen in deze browser (localStorage). Er wordt niets verstuurd.</p>
+    <div class="actions"><button type="button" class="btn sec" id="wis-voortgang">Wis mijn voortgang</button></div>
+    <p class="small" id="docent-status" role="status"></p>
+  </details>
+</div>
+
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>Oefen het stappenplan lezen: onderwerp, deelonderwerpen, kernzin en hoofdgedachte. Ook woorden raden en tekstdoelen herkennen.</p>
+<p>Nederlands · Lezen · beide</p>
+<p>Wat je hier leert:</p>
+<ul><li>Je kunt de betekenis van een onbekend woord raden met een synoniem, omschrijving, voorbeeld of tegenstelling.</li><li>Je kunt het tekstdoel herkennen: informeren, instrueren, overtuigen, amuseren of activeren.</li><li>Je kunt het stappenplan lezen gebruiken en het onderwerp en de hoofdgedachte van een tekst vinden.</li><li>Je kunt de kernzin van een alinea vinden.</li></ul>
+<p>Verwante onderdelen:</p>
+<ul><li><a href="../../nederlands/tekstenbank/index.html">Tekstenbank</a></li><li><a href="../../nederlands/taal-herkennen/index.html">Taal herkennen</a></li></ul>
+</details>
+<!-- /over-dit-onderdeel -->
+<script src="../../terug.js" defer></script>
+<script type="module" src="lezen.js"></script>
+</body>
+</html>
