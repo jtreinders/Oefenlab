@@ -483,6 +483,9 @@ window.LEREN_LABS = [
   { id: 'nederlands-taal-herkennen', titel: 'Taal herkennen', vak: 'nederlands', bestand: '../nederlands/taal-herkennen/index.html', oefen: 'tab',
     banken: [{ bank: 'nederlands-lezen', ld: ['figuurlijk', 'register', 'feitmening'] }] },
 
+  { id: 'nederlands-tekstverbanden', titel: 'Tekstverbanden', vak: 'nederlands', bestand: '../nederlands/tekstverbanden/index.html', oefen: 'tab',
+    banken: [{ bank: 'nederlands-lezen', ld: ['tekstverband', 'hoofdbij'] }] },
+
   { id: 'engels-grammatica', titel: 'Grammatica: alles (Engels)', vak: 'engels', bestand: '../engels/grammatica/index.html', oefen: 'tab',
     banken: [{ bank: 'engels-grammatica', ld: ['to-be', 'present-simple-s', 'have-got', 'present-simple-vragen', 'present-continuous', 'simple-of-continuous', 'past-simple-regelmatig', 'past-simple-onregelmatig', 'present-perfect', 'toekomst', 'can-must-should', 'a-an', 'meervoud', 'some-any', 'much-many', 'voornaamwoorden', 'trappen', 'woordvolgorde'] }] },
 

@@ -212,6 +212,14 @@ window.ONDERDELEN = [
   },
 
   {
+    vak: "nederlands", onderwerp: "lezen",
+    titel: "Tekstverbanden", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Daardoor of want, maar of dus? Herken tekstverbanden aan signaalwoorden en zoek de hoofd- en bijzaken in een tekst.",
+    plaatje: "img/tekstverbanden.jpg",
+    bestand: "nederlands/tekstverbanden/index.html"
+  },
+
+  {
     vak: "nederlands", onderwerp: "grammatica",
     titel: "Grammatica: alles", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
     tekst: "Woordsoorten en zinsdelen in echte zinnen: klik de woorden aan, bekijk de uitleg en oefen stap voor stap op drie niveaus.",

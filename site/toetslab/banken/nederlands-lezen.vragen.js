@@ -4,6 +4,7 @@
    Velden: zie banken/LEESMIJ.txt. Geen tekst uit een methode. */
 (function(){
 const LZ=naam=>['../nederlands/lezen/index.html?tab=uitleg','Oefen dit in Teksten lezen: '+naam];
+const TV=naam=>['../nederlands/tekstverbanden/index.html?tab=uitleg','Oefen dit in Tekstverbanden: '+naam];
 const TH=naam=>['../nederlands/taal-herkennen/index.html?tab=uitleg','Oefen dit in Taal herkennen: '+naam];
 
 TOETSLAB.add({
@@ -21,6 +22,8 @@ TOETSLAB.add({
   {id:'figuurlijk',t:'Je kunt letterlijk en figuurlijk taalgebruik herkennen en de betekenis van spreekwoorden en uitdrukkingen geven.',lab:TH('letterlijk of figuurlijk')},
   {id:'register',t:'Je kunt formeel en informeel taalgebruik herkennen aan aanhef, aanspreekvorm, afsluiting en woordkeuze.',lab:TH('formeel of informeel')},
   {id:'feitmening',t:'Je kunt feiten, meningen, standpunten en argumenten herkennen.',lab:TH('feit, mening en argument')},
+  {id:'tekstverband',t:'Je kunt tekstverbanden herkennen aan signaalwoorden, en het verschil tussen oorzaak en reden uitleggen.',lab:TV('tekstverbanden')},
+  {id:'hoofdbij',t:'Je kunt hoofdzaken en bijzaken in een tekst onderscheiden.',lab:TV('hoofd- en bijzaken')},
  ],
  vragen:[
  /* ---------- woorden raden ---------- */
@@ -67,6 +70,15 @@ TOETSLAB.add({
  {id:'nl29',rtti:'T2',ld:'feitmening',type:'mc',q:'“We moeten meer fietsenrekken bij school, want nu staan de fietsen overal op de stoep.” Wat is het argument?',opts:['nu staan de fietsen overal op de stoep','we moeten meer fietsenrekken bij school','want','meer fietsenrekken'],a:0,uitleg:'Na want staat de reden. Dat is het argument. Het eerste deel is het standpunt.'},
  {id:'nl30',rtti:'R',ld:'feitmening',type:'jo',q:'Juist of onjuist?',rij:[['Het standpunt is wat de schrijver vindt of wil.',true],['Een argument geeft een reden voor het standpunt.',true],['Woorden als mooi, saai en lekker horen vaak bij een feit.',false]],p:3,ftag:{2:'feitmening'},uitleg:'Mooi, saai en lekker zijn signaalwoorden voor een mening.'},
  {id:'nl31',rtti:'T2',ld:'feitmening',type:'mc',q:'“Onze klas moet op schoolreis naar de dierentuin. Daar leer je veel over dieren. Bovendien is de entree goedkoop.” Wat is het standpunt?',opts:['Onze klas moet op schoolreis naar de dierentuin.','Daar leer je veel over dieren.','Bovendien is de entree goedkoop.'],a:0,vast:1,uitleg:'Het standpunt zegt wat de schrijver wil. De andere twee zinnen zijn argumenten: ze geven een reden.'},
+
+ /* ---------- tekstverbanden ---------- */
+ {id:'nl32',rtti:'T1',ld:'tekstverband',type:'mc',q:'“Het vroor de hele nacht. Daardoor lag er ijs op de sloot.” Welk verband laat <b>daardoor</b> zien?',opts:['oorzakelijk','redengevend','tegenstellend','opsommend'],a:0,uitleg:'Het ijs ontstaat vanzelf door de vorst. Niemand kiest het: oorzakelijk.'},
+ {id:'nl33',rtti:'T2',ld:'tekstverband',type:'mc',q:'“Ik neem een paraplu mee, want het gaat regenen.” Welk verband laat <b>want</b> zien?',opts:['redengevend','oorzakelijk','concluderend','doel-middel'],a:0,uitleg:'Iemand kiest iets (een paraplu meenemen) en geeft een reden: redengevend.'},
+ {id:'nl34',rtti:'R',ld:'tekstverband',type:'koppel',q:'Koppel elk signaalwoord aan het verband.',paren:[['maar','tegenstellend'],['bijvoorbeeld','toelichtend'],['kortom','samenvattend'],['daarna','chronologisch'],['bovendien','opsommend']],p:3,uitleg:'Maar: tegenstelling. Bijvoorbeeld: toelichting. Kortom: samenvatting. Daarna: volgorde in de tijd. Bovendien: opsomming.'},
+ /* ---------- hoofd- en bijzaken ---------- */
+ {id:'nl35',rtti:'R',ld:'hoofdbij',type:'mc',q:'Wat is een <b>bijzaak</b> in een tekst?',opts:['Een detail of voorbeeld dat je kunt weglaten zonder dat de boodschap verandert.','De belangrijkste informatie van de tekst.','De titel van de tekst.','De laatste zin van de tekst.'],a:0,uitleg:'Laat je een bijzaak weg, dan blijft de boodschap hetzelfde.'},
+ {id:'nl36',rtti:'T2',ld:'hoofdbij',type:'mc',q:'“Morgen is de gymzaal dicht, omdat de vloer wordt vervangen. De gymles is daarom in het park. De nieuwe vloer is lichtblauw.” Welke zin is een bijzaak?',opts:['De nieuwe vloer is lichtblauw.','De gymles is daarom in het park.','Morgen is de gymzaal dicht, omdat de vloer wordt vervangen.'],a:0,vast:1,uitleg:'De kleur van de vloer verandert niets aan wat je moet weten: de les is in het park.'},
+ {id:'nl37',rtti:'R',ld:'hoofdbij',type:'jo',q:'Juist of onjuist?',rij:[['In een samenvatting zet je alleen de hoofdzaken.',true],['Een voorbeeld is meestal een hoofdzaak.',false],['Je vindt de hoofdzaak door je af te vragen wat de lezer moet weten of doen.',true]],p:3,uitleg:'Een voorbeeld is meestal een bijzaak: het licht de hoofdzaak toe.'},
  ]
 });
 })();
