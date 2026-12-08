@@ -3,6 +3,7 @@
   "id": "Stabiele NL- sleutel op bron locatiemarker; behoud bij migratie; wijziging herkennen aan tekst_sha256.",
   "rechten_gecontroleerd": "Brontoets, geen vervanging van docentcontrole of rechtencontrole van toekomstige bewerkingen.",
   "publicatiejaar": "Oorspronkelijke publicatie of de genoemde oude editie; leeg als onbekend of periode niet in één jaar te vatten.",
+  "tussenkopjes": "Optionele lijst uitgelijnd met de alinea’s; null betekent geen kopje voor die alinea.",
   "niveau": "Optioneel en voorlopig; geen gevalideerde niveaubepaling.",
   "tekstdoel": "Voorgesteld dominant doel op fragmentniveau. Leerlingen kunnen meer dan één verdedigbaar doel noemen; bevestig eerst liniaal bij automatisch nakijken.",
   "tekst_sha256": "UTF-8 van tekst zoals in JSON/SQLite; Excel en CSV zijn presentatieformaten.",

@@ -20,6 +20,8 @@
     <p class="tb-proef">Proefversie</p>
   </header>
 
+  <p><a href="?selectie=leerjaar-1-informatief">Naar de informatieve teksten voor leerjaar 1</a> · <a href="?selectie=korte-1f">Korte teksten op 1F</a> · <a href="?selectie=op-weg-1f">Op weg naar 1F</a> · <a href="?selectie=vertaald-uit-engels">Vertaald uit het Engels</a> · <a href="?selectie=klassieke-kinderboeken">Klassieke kinderboeken</a></p>
+
   <form class="ol-card tb-zoeken" id="zoeken" role="search" aria-label="Zoek in de tekstenbank">
     <div class="tb-zoeken-rij">
       <label class="tb-zoekvak" for="zoek">
@@ -44,6 +46,7 @@
           <select id="versie" name="versie">
             <option value="">Alle leesversies</option>
             <option value="bewerkt">Bewerkt naar nu</option>
+            <option value="vertaald">Nederlandse vertaling</option>
             <option value="historisch">Historisch, onbewerkt</option>
             <option value="hedendaags">Hedendaags, onbewerkt</option>
           </select>
@@ -52,9 +55,21 @@
           <span class="ol-label">Bron</span>
           <select id="bron" name="bron"><option value="">Alle bronnen</option></select>
         </label>
+        <label for="brontaal">
+          <span class="ol-label">Brontaal van vertaling</span>
+          <select id="brontaal" name="brontaal"><option value="">Alle brontalen</option></select>
+        </label>
         <label for="licentie">
           <span class="ol-label">Hergebruik</span>
           <select id="licentie" name="licentie"><option value="">Alle licenties</option></select>
+        </label>
+        <label for="niveau">
+          <span class="ol-label">Leesniveau (inschatting)</span>
+          <select id="niveau" name="niveau"><option value="">Alle niveaus</option><option>1F</option><option>2F</option><option>3F</option><option>4F</option></select>
+        </label>
+        <label for="selectie">
+          <span class="ol-label">Selectie</span>
+          <select id="selectie" name="selectie"><option value="">Geen selectie</option><option value="leerjaar-1-informatief">Leerjaar 1: informatief</option><option value="korte-1f">Korte teksten op 1F</option><option value="op-weg-1f">Op weg naar 1F</option><option value="vertaald-uit-engels">Vertaald uit het Engels</option><option value="klassieke-kinderboeken">Klassieke kinderboeken</option></select>
         </label>
         <button class="ol-btn-ghost" type="reset">Wis filters</button>
       </div>
@@ -79,6 +94,7 @@
     <summary>Voor de docent</summary>
     <div class="ol-text">
       <p>Laat leerlingen het tekstdoel eerst zelf bepalen. Onder <strong>Tekstdoel en bron</strong> staat een suggestie. Soms zijn meerdere doelen goed te verdedigen.</p>
+      <p>Voor oriënterend lezen staan er <a href="?selectie=leerjaar-1-informatief">oefenteksten met tussenkopjes</a>. Liever echte bronnen? Bekijk de <a href="?selectie=korte-1f">korte 1F-teksten</a> of <a href="?selectie=op-weg-1f">Op weg naar 1F</a>.</p>
       <p>Bij oude kinderboeken lees je eerst de bewerking naar nu. Open daarna het oorspronkelijke fragment om het taalgebruik te vergelijken. Historische teksten en advertenties geven geen actueel advies.</p>
       <p>Toon bij hergebruik de bron, eventuele bewerkingen en de licentie. Bewerk je een tekst met CC BY-SA? Deel de bewerking onder dezelfde licentie.</p>
     </div>

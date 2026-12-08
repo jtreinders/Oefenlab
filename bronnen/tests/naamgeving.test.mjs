@@ -75,7 +75,11 @@ test('nakijken: varianten goed, typische fouten met de juiste uitleg', () => {
   mis('4-methylpentaan', s(5, [{p: 4, g: 'me'}]), /verkeerde kant/);
   mis('2-chloor-3-broombutaan', s(4, [{p: 2, g: 'Br'}, {p: 3, g: 'Cl'}]), /alfabetische/);
   mis('propanol', s(3, [{p: 2, g: 'OH'}]), /plaatsnummers/);
-  mis('2-propanol', s(3, [{p: 2, g: 'OH'}]), /vlak voor de uitgang/);
+  // #1138: 2-propanol telt goed voor propaan-2-ol (correctievoorschrift havo 2023-I); de rest blijft fout.
+  ok('2-propanol', s(3, [{p: 2, g: 'OH'}])); ok('propaan-2-ol', s(3, [{p: 2, g: 'OH'}]));
+  mis('propaan-1-ol', s(3, [{p: 2, g: 'OH'}]), /verkeerde kant|plaatsnummers/);
+  mis('2-propanol', s(3, [{p: 1, g: 'OH'}]), /./);
+  mis('2-butanol', s(4, [{p: 2, g: 'OH'}]), /vlak voor de uitgang/);
   mis('propaan-2-on', s(3, [{p: 2, g: 'OH'}]), /uitgang/);
   mis('2,3-methylbutaan', s(4, [{p: 2, g: 'me'}, {p: 3, g: 'me'}]), /./);
 });

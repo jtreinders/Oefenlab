@@ -11,7 +11,7 @@
 
 window.SITE = {
   titel: "Oefenlab",
-  ondertitel: "Oefenen met rekenen, wiskunde, natuurkunde, scheikunde, biologie, aardrijkskunde, Engels en Nederlands. Alles werkt direct in je browser.",
+  ondertitel: "Oefenen en ontdekken voor alle vakken in het voortgezet onderwijs. Alles werkt direct in je browser.",
   voettekst: "Reflections is oorspronkelijk gemaakt door www.input-entertainment.de en bewerkt door Jan Tiemen Reinders. Boer in de Sahel is geïnspireerd op 3rd World Farmer (3rd World Farmer Team)."
 };
 
@@ -114,7 +114,10 @@ window.VAKKEN = [
     { id: "lezen", naam: "Lezen", icoon: "boek" },
     { id: "grammatica", naam: "Grammatica", icoon: "boek" },
     { id: "woordsoorten", naam: "Woordsoorten", icoon: "boek" },
-    { id: "zinsdelen", naam: "Zinsdelen", icoon: "boek" }
+    { id: "zinsdelen", naam: "Zinsdelen", icoon: "boek" },
+    { id: "werkwoordspelling", naam: "Werkwoordspelling", icoon: "boek" },
+    { id: "spelling", naam: "Spelling", icoon: "boek" },
+    { id: "formuleren", naam: "Formuleren", icoon: "boek" }
   ]},
   { id: "engels", naam: "Engels", kleur: "#be185d", onderwerpen: [
     { id: "grammatica", naam: "Grammatica", icoon: "boek" },
@@ -285,6 +288,134 @@ window.ONDERDELEN = [
     tekst: "Wie krijgt iets? Zoek het meewerkend voorwerp in echte zinnen, stap voor stap.",
     plaatje: "img/grammatica-meewerkend-voorwerp.jpg",
     bestand: "nederlands/grammaticalab/meewerkend-voorwerp.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "spelling",
+    titel: "Spelling en formuleren: alles", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Alle onderdelen van spelling, werkwoordspelling en formuleren in één lab: kies een onderdeel, bekijk de uitleg en oefen in drie stappen.",
+    plaatje: "img/nederlands-spelling.jpg",
+    bestand: "nederlands/spelling/index.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "werkwoordspelling",
+    titel: "Persoonsvorm: tegenwoordige tijd", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Ik vind, hij vindt, vind jij? Oefen de persoonsvorm in de tegenwoordige tijd met het schema werkwoordspelling.",
+    plaatje: "img/nederlands-pv-tegenwoordige-tijd.jpg",
+    bestand: "nederlands/spelling/pv-tegenwoordige-tijd.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "werkwoordspelling",
+    titel: "Sterk of zwak?", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Verandert de klank in de verleden tijd? Herken sterke en zwakke werkwoorden.",
+    plaatje: "img/nederlands-sterk-zwak.jpg",
+    bestand: "nederlands/spelling/sterk-zwak.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "werkwoordspelling",
+    titel: "Verleden tijd: zwakke werkwoorden", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "-de of -te? Oefen de verleden tijd van zwakke werkwoorden met ’t ex-fokschaap.",
+    plaatje: "img/nederlands-verleden-tijd-zwak.jpg",
+    bestand: "nederlands/spelling/verleden-tijd-zwak.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "werkwoordspelling",
+    titel: "Verleden tijd: sterke werkwoorden", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Keek, keken, schrok, schrokken: schrijf de verleden tijd van sterke werkwoorden zo kort mogelijk.",
+    plaatje: "img/nederlands-verleden-tijd-sterk.jpg",
+    bestand: "nederlands/spelling/verleden-tijd-sterk.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "werkwoordspelling",
+    titel: "Onregelmatige werkwoorden", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Zijn, hebben, willen, kunnen en zullen: leer de vormen die je het vaakst gebruikt.",
+    plaatje: "img/nederlands-onregelmatige-werkwoorden.jpg",
+    bestand: "nederlands/spelling/onregelmatige-werkwoorden.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "werkwoordspelling",
+    titel: "Voltooid deelwoord", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Gebeld of gefietst? Oefen het voltooid deelwoord met de verlengproef en ’t ex-fokschaap.",
+    plaatje: "img/nederlands-voltooid-deelwoord.jpg",
+    bestand: "nederlands/spelling/voltooid-deelwoord.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "spelling",
+    titel: "Laatste letter: d of t", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Paard of olifant? Gebruik de verlengproef om te horen of je een d of een t schrijft.",
+    plaatje: "img/nederlands-d-of-t.jpg",
+    bestand: "nederlands/spelling/d-of-t.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "spelling",
+    titel: "Meervouden", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Brieven, ganzen, jassen, muren: oefen de spelling van het meervoud.",
+    plaatje: "img/nederlands-meervouden.jpg",
+    bestand: "nederlands/spelling/meervouden.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "spelling",
+    titel: "Verkleinwoorden", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Stoeltje, raampje, zonnetje of kettinkje? Oefen de spelling van verkleinwoorden.",
+    plaatje: "img/nederlands-verkleinwoorden.jpg",
+    bestand: "nederlands/spelling/verkleinwoorden.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "spelling",
+    titel: "Bijvoeglijk naamwoord", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Lieve, grijze, frisse, zure: oefen de lange vorm van het bijvoeglijk naamwoord.",
+    plaatje: "img/nederlands-bijvoeglijk-naamwoord.jpg",
+    bestand: "nederlands/spelling/bijvoeglijk-naamwoord.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "spelling",
+    titel: "Hoofdletters en leestekens", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Namen, ’s Morgens en mevrouw Van der Vlis: oefen hoofdletters, punt, vraagteken en uitroepteken.",
+    plaatje: "img/nederlands-hoofdletters-leestekens.jpg",
+    bestand: "nederlands/spelling/hoofdletters-leestekens.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "formuleren",
+    titel: "De- en het-woorden", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "De fiets of het fiets? Oefen de- en het-woorden, ook in het meervoud en bij verkleinwoorden.",
+    plaatje: "img/nederlands-de-het.jpg",
+    bestand: "nederlands/spelling/de-het.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "formuleren",
+    titel: "Verwijswoorden", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Die of dat, deze of dit? Kijk waar het woord naar terugwijst.",
+    plaatje: "img/nederlands-verwijswoorden.jpg",
+    bestand: "nederlands/spelling/verwijswoorden.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "formuleren",
+    titel: "Trappen van vergelijking", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Groter dan, even groot als: oefen de trappen van vergelijking met als en dan.",
+    plaatje: "img/nederlands-trappen-van-vergelijking.jpg",
+    bestand: "nederlands/spelling/trappen-van-vergelijking.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "formuleren",
+    titel: "Volledige zinnen", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Van kort antwoord naar volledige zin: met een onderwerp en een persoonsvorm.",
+    plaatje: "img/nederlands-volledige-zinnen.jpg",
+    bestand: "nederlands/spelling/volledige-zinnen.html"
   },
 
   {

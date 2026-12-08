@@ -190,7 +190,7 @@ window.LEREN_LABS = [
     banken: [{ bank: 'schakelingen', ld: ['schakelaars', 'meten', 'verdeling', 'rekenen'] }] },
 
   { id: 'geluidlab', titel: 'Geluid', vak: 'natuurkunde', bestand: '../natuurkunde/geluidlab.html', oefen: 'tab',
-    banken: [{ bank: 'geluid', ld: ['trilling', 'frequentie', 'amplitude', 'klankkleur', 'trillingstijd', 'golflengte', 'gehoor'] }] },
+    banken: [{ bank: 'geluid', ld: ['trilling', 'frequentie', 'amplitude', 'klankkleur', 'trillingstijd', 'golflengte', 'gehoor', 'oor', 'snelheid', 'oscilloscoop', 'decibel', 'schade'] }] },
 
   { id: 'gaslab', titel: 'Gassen en druk', vak: 'natuurkunde', bestand: '../natuurkunde/gaslab.html', oefen: 'tab',
     banken: [{ bank: 'gassen', ld: ['deeltjes', 'wetten', 'algemeen'] }] },
@@ -204,6 +204,8 @@ window.LEREN_LABS = [
   { id: 'elektromotorlab', titel: 'Elektromotoren', vak: 'techniek', bestand: '../techniek/elektromotorlab/', oefen: 'hash',
     banken: [{ bank: 'elektromotoren', ld: ['regel', 'draai', 'commutator', 'vermogen', 'belasting', 'borstelloos', 'draaistroom', 'storingen'] }] },
 
+  { id: 'logische-schakelingen', titel: 'Logische schakelingen', vak: 'techniek', bestand: '../techniek/logische-schakelingen/', oefen: 'tab',
+    banken: [{ bank: 'logische-schakelingen', ld: ['poorten', 'sensor', 'geheugen', 'tabel', 'algebra', 'opteller', 'talstelsel', 'karnaugh', 'flipflop'] }] },
   { id: 'stoomlab', titel: 'Stoom en warmte', vak: 'techniek', bestand: '../techniek/stoomlab/', oefen: 'hash',
     banken: [{ bank: 'stoom-en-warmte', ld: ['warmtemotor', 'stoom', 'stoommachine', 'vulling', 'arbeid', 'stirling', 'rendement', 'centrale'] }] },
 
@@ -233,6 +235,8 @@ window.LEREN_LABS = [
     banken: [{ bank: 'spectroscopie', ld: ['tellen', 'integratie', 'splitsing', 'ligging', 'ir', 'structuur'] }] },
   { id: 'additie', titel: 'Additie aan alkenen', vak: 'hoger-onderwijs', bestand: '../hoger-onderwijs/additie/', oefen: 'hash',
     banken: [{ bank: 'additie', ld: ['kation', 'product', 'regel', 'stereo', 'reagens'] }] },
+  { id: 'aromatische-substitutie', titel: 'Aromatische substitutie', vak: 'hoger-onderwijs', bestand: '../hoger-onderwijs/aromatische-substitutie/', oefen: 'hash',
+    banken: [{ bank: 'aromatische-substitutie', ld: ['elektrofiel', 'klasse', 'plaats', 'snelheid', 'fc'] }] },
 
   /* ---------- rekenen (de labs "Rekenen, …"; data-vak wiskunde) ---------- */
   { id: 'rekenen-hele-getallen', titel: 'Rekenen, Hele getallen', vak: 'wiskunde', bestand: '../rekenen/hele-getallen.html',
@@ -467,6 +471,9 @@ window.LEREN_LABS = [
   /* ---------- talen ---------- */
   { id: 'grammaticalab', titel: 'Grammatica: alles', vak: 'nederlands', bestand: '../nederlands/grammaticalab/index.html', oefen: 'tab',
     banken: [{ bank: 'nederlands-grammatica', ld: ['zn', 'lw', 'bn', 'vn', 'ww', 'vz', 'pv', 'wg', 'og', 'lv', 'mv'] }] },
+
+  { id: 'nederlands-spelling', titel: 'Spelling en formuleren: alles', vak: 'nederlands', bestand: '../nederlands/spelling/index.html', oefen: 'tab',
+    banken: [{ bank: 'nederlands-onderbouw', ld: ['tegenwoordige-tijd', 'verleden-tijd', 'deelwoorden', 'hoofdletters'] }] },
 
   { id: 'engels-grammatica', titel: 'Grammatica: alles (Engels)', vak: 'engels', bestand: '../engels/grammatica/index.html', oefen: 'tab',
     banken: [{ bank: 'engels-grammatica', ld: ['to-be', 'present-simple-s', 'have-got', 'present-simple-vragen', 'present-continuous', 'simple-of-continuous', 'past-simple-regelmatig', 'past-simple-onregelmatig', 'present-perfect', 'toekomst', 'can-must-should', 'a-an', 'meervoud', 'some-any', 'much-many', 'voornaamwoorden', 'trappen', 'woordvolgorde'] }] },

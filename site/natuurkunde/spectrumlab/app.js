@@ -1,5 +1,5 @@
 /* Spectrumlab — schermen, beeld en animatie. De natuurkunde staat in model.js. */
-import {overgang, alleLijnen, niveauEV, NMAX, css, kleurnaam, wet, nl, klopt, leesGetal, maakVraag, GEBIED_TEKST, EV} from './model.js';
+import {overgang, alleLijnen, niveauEV, NMAX, css, kleurnaam, wet, nl, klopt, leesGetal, maakVraag, GEBIED_TEKST, EV, GEMETEN, bohrZichtbaar} from './model.js';
 
 /* ---------- hulpjes ---------- */
 const $ = s => document.querySelector(s);
@@ -32,6 +32,7 @@ const B = {
   pijl: null,                          // {o, kleur} : pijl in het energieschema
   klik: true,                          // banen aanklikbaar
   verborgen: false,                    // kleur verbergen (tijdens een vraag)
+  gemeten: null,                       // #846: {rijen:[{sym|'bohr', label}], titel} toont gemeten spectra in plaats van het atoom
 };
 let gepauzeerd = false, klok = 0, laatste = performance.now();
 
@@ -165,8 +166,32 @@ function tekenSpectrum() {
   if (!B.lijnen.size) s += `<text x="${(SX0 + SX1) / 2}" y="${SY + SH / 2 + 5}" font-size="17" text-anchor="middle" fill="#cbd5e1">${em ? 'Hier verschijnen de lijnen' : 'Wit licht: alle kleuren'}</text>`;
   return s;
 }
+/* ---------- gemeten spectra (#846): stroken onder elkaar, lineaire schaal 380–750 nm ---------- */
+const GX0 = 40, GX1 = 610, gx = nm => GX0 + (GX1 - GX0) * (nm - 380) / (750 - 380);
+function tekenGemeten() {
+  const G = B.gemeten, rijen = G.rijen, h = Math.min(70, 360 / rijen.length - 30), y0 = 74;
+  let s = `<defs><filter id="gloed2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.6"/></filter></defs>
+    <text x="${GX0}" y="34" font-size="18" fill="#334155" font-weight="700">${esc(G.titel)}</text>`;
+  rijen.forEach((rij, i) => {
+    const y = y0 + i * (h + 30);
+    const lijnen = rij.sym === 'bohr' ? bohrZichtbaar().map(nm => [nm, 7]) : GEMETEN[rij.sym].lijnen;
+    s += `<text x="${GX0}" y="${y - 7}" font-size="15" fill="#334155" font-weight="${rij.vet ? 700 : 400}">${esc(rij.label)}</text>
+      <rect x="${GX0}" y="${y}" width="${GX1 - GX0}" height="${h}" rx="5" fill="#0b1020"/>`;
+    for (const [nm, sterk] of lijnen) {
+      const x = gx(nm), op = (0.35 + 0.065 * sterk).toFixed(2);
+      if (rij.sym === 'bohr') s += `<line x1="${x}" y1="${y + 3}" x2="${x}" y2="${y + h - 3}" stroke="${css(nm)}" stroke-width="2.4" stroke-dasharray="6 4"/>`;
+      else s += `<rect x="${x - 2.5}" y="${y + 3}" width="5" height="${h - 6}" fill="${css(nm)}" opacity="${op}" filter="url(#gloed2)"/><line x1="${x}" y1="${y + 3}" x2="${x}" y2="${y + h - 3}" stroke="${css(nm)}" stroke-width="${sterk >= 8 ? 2.6 : 1.6}" opacity="${op}"/>`;
+    }
+  });
+  const yas = y0 + rijen.length * (h + 30) - 18;
+  for (const nm of [400, 450, 500, 550, 600, 650, 700, 750]) s += `<line x1="${gx(nm)}" y1="${yas}" x2="${gx(nm)}" y2="${yas + 6}" stroke="#64748b"/><text x="${gx(nm)}" y="${yas + 22}" font-size="14" text-anchor="middle" fill="#64748b">${nm}</text>`;
+  s += `<text x="${GX1}" y="${yas + 40}" font-size="14" text-anchor="end" fill="#64748b">golflengte (nm), zichtbaar licht</text>`;
+  return s;
+}
 /** Vaste laag: alleen opnieuw opbouwen als er iets verandert (dan blijven klikken en focus werken). */
 function teken() {
+  if (B.gemeten) { SVG.innerHTML = `<g id="vast">${tekenGemeten()}</g><g id="beweeg"></g>`; SVG.setAttribute('aria-label', B.gemeten.alt || B.gemeten.titel); return; }
+  SVG.setAttribute('aria-label', 'Waterstofatoom met banen en een spectrum met lijnen');
   const focusN = document.activeElement?.closest?.('.baan')?.dataset.n;
   SVG.innerHTML = `<g id="vast">${(B.weergave === 'atoom' ? tekenAtoom() : tekenNiveaus()) + tekenSpectrum()}</g><g id="beweeg" style="pointer-events:none"></g>`;
   if (focusN) SVG.querySelector(`.baan[data-n="${focusN}"]`)?.focus();
@@ -174,7 +199,7 @@ function teken() {
 }
 /** Bewegende laag: elk frame. */
 function tekenBeweging() {
-  const g = SVG.querySelector('#beweeg'); if (!g) return;
+  const g = SVG.querySelector('#beweeg'); if (!g || B.gemeten) return;
   g.innerHTML = B.weergave === 'atoom' ? tekenFotonen() + tekenAtoomBeweeg() : tekenNiveausBeweeg();
 }
 
@@ -269,6 +294,7 @@ function render() {
   document.body.classList.toggle('vraag-actief', TAB === 'oefen' && !!Q);
   $('#score').hidden = !(TAB === 'oefen' && Q);
   B.klik = TAB === 'vrij';
+  if (TAB !== 'oefen' || !Q) B.gemeten = null;
   ({oefen: renderOefen, vrij: renderVrij, uitleg: renderUitleg})[TAB]();
   teken();
 }
@@ -277,7 +303,7 @@ function render() {
    VRIJ PROBEREN
    ===================================================================== */
 const OVERGANGEN = alleLijnen();                       // 15 emissielijnen (6 niveaus)
-const V = {van: 3, naar: 2, modus: 'emissie', voorspel: ''};
+const V = {van: 3, naar: 2, modus: 'emissie', voorspel: '', gemeten: ''};
 function vrijOvergang() { return overgang(V.modus === 'emissie' ? Math.max(V.van, V.naar) : Math.min(V.van, V.naar), V.modus === 'emissie' ? Math.min(V.van, V.naar) : Math.max(V.van, V.naar)); }
 function renderVrij() {
   const o = vrijOvergang();
@@ -297,7 +323,26 @@ function renderVrij() {
     <div class="actions"><button type="button" class="btn" id="vspeel">▶ Speel af</button><button type="button" class="btn sec" id="vreeks">Hele ${o.reeks}-reeks</button><button type="button" class="btn sec" id="vwis">Wis spectrum</button></div>
     <div class="fb" id="vfb" aria-live="polite"></div>
     <table class="tabel-uitkomst" id="vtabel" aria-live="polite"></table>
+  </section>
+  <section class="card"><div class="kop"><h3>Gemeten spectra</h3>
+      <details class="info"><summary aria-label="Wat zie je hier?"><span aria-hidden="true">?</span></summary><div><p>Zo zien de spectra eruit als je ze echt meet, met een spectroscoop. Elk element heeft zijn eigen lijnen: een vingerafdruk. Het model van Bohr werkt alleen voor waterstof, met één elektron. Bij andere atomen beïnvloeden de elektronen elkaar.</p></div></details></div>
+    <label class="small" for="vgem">Vergelijk met een echt gemeten spectrum</label>
+    <select id="vgem"><option value="">Uit: terug naar het atoom</option>${Object.entries(GEMETEN).map(([s, g]) => `<option value="${s}" ${V.gemeten === s ? 'selected' : ''}>${g.naam}</option>`).join('')}<option value="alle" ${V.gemeten === 'alle' ? 'selected' : ''}>alle vijf onder elkaar</option></select>
+    <p class="small" id="vgemtekst" aria-live="polite"></p>
   </section>`;
+  const gemeten = s => {
+    V.gemeten = s;
+    if (!s) { B.gemeten = null; $('#vgemtekst').textContent = ''; teken(); return; }
+    const rijen = s === 'alle' ? Object.entries(GEMETEN).map(([k, g]) => ({sym: k, label: g.naam})) : [{sym: 'bohr', label: 'waterstof volgens het model van Bohr (gestippeld)'}, {sym: s, label: `${GEMETEN[s].naam}, gemeten`, vet: true}];
+    const tekst = s === 'alle' ? 'Vijf elementen, vijf verschillende patronen. Zo herken je een element aan zijn licht.'
+      : s === 'H' ? 'Het model van Bohr klopt voor waterstof: de lijnen vallen op dezelfde plaats. Het kleine verschil (ongeveer 0,2 nm) komt doordat het model in vacuüm rekent en de kern stil laat staan.'
+      : `${GEMETEN[s].naam[0].toUpperCase() + GEMETEN[s].naam.slice(1)} heeft andere lijnen dan waterstof. Het model van Bohr kan die niet uitrekenen: ${GEMETEN[s].naam} heeft meer dan één elektron.`;
+    B.gemeten = {rijen, titel: s === 'alle' ? 'Gemeten spectra' : `${GEMETEN[s].naam[0].toUpperCase() + GEMETEN[s].naam.slice(1)}: model en meting`,
+      alt: rijen.map(r => `${r.label}: lijnen bij ${(r.sym === 'bohr' ? bohrZichtbaar() : GEMETEN[r.sym].lijnen.map(l => l[0])).map(nm => nl(nm, 0)).join(', ')} nm`).join('. ')};
+    $('#vgemtekst').textContent = tekst; caption(B.gemeten.titel, tekst); teken();
+  };
+  $('#vgem').onchange = e => gemeten(e.target.value);
+  if (V.gemeten) gemeten(V.gemeten); else B.gemeten = null;
   const kies = i => { const x = OVERGANGEN[i]; V.van = x.hoog; V.naar = x.laag; renderVrij(); };
   $('#vkies').onchange = e => kies(+e.target.value);
   $('#vvor').onclick = () => kies((idx - 1 + OVERGANGEN.length) % OVERGANGEN.length);
@@ -318,6 +363,7 @@ function renderVrij() {
   caption(`n = ${o.van} → n = ${o.naar}`, o.soort === 'emissie' ? 'Klik op ▶ Speel af of op een baan in het beeld.' : 'Er komt een foton binnen. Past de energie precies, dan springt het elektron omhoog.');
 }
 function speelVrij() {
+  V.gemeten = ''; B.gemeten = null;
   const o = vrijOvergang();
   const p = $('#vpred')?.value || ''; V.voorspel = p;
   renderVrij();
@@ -349,10 +395,11 @@ const LEVELS_VWO = [
   {id: 3, title: 'Golflengte van een lijn', ex: 'λ = h · c / E', desc: 'Van energie naar golflengte. Ligt het licht in uv, zichtbaar of ir?'},
   {id: 4, title: 'Welke overgang?', ex: '486 nm → n = 4 → 2', desc: 'Je ziet een lijn. Zoek de sprong die erbij hoort.'},
   {id: 5, title: 'Reeksen en absorptie', ex: 'Lyman · Balmer · Paschen', desc: 'Begrip: reeksen, donkere lijnen, ioniseren, lijnen tellen.'},
+  {id: 8, title: 'Gemeten spectra', ex: 'helium · natrium · kwik · neon', desc: 'Herken een gas aan zijn lijnen. Waar het model van Bohr ophoudt.'},
   {id: 6, title: 'Alles door elkaar', ex: 'kies zelf de aanpak', desc: 'Opgaven uit alle onderdelen.'},
 ];
 const LEVEL_HBO = {id: 7, title: 'Energie per mol fotonen', ex: 'E · N_A in kJ/mol', desc: 'Hoeveel energie zit er in een mol fotonen? Vergelijk met een binding.'};
-const levels = () => NIV === 'hbo' ? [...LEVELS_VWO.slice(0, 5), LEVEL_HBO, LEVELS_VWO[5]] : LEVELS_VWO;
+const levels = () => NIV === 'hbo' ? [...LEVELS_VWO.slice(0, 6), LEVEL_HBO, LEVELS_VWO[6]] : LEVELS_VWO;
 const nrVan = id => levels().findIndex(l => l.id === id) + 1;
 const ROUND_LEN = 6, MASTER = 5, SUPPORT = ['full', 'medium', 'none'], SUP_LABEL = {full: 'Met hulp', medium: 'Minder hulp', none: 'Zelfstandig'};
 let PROG = {}, R = null, Q = null;
@@ -377,6 +424,10 @@ function nieuweVraag() {
   const v = maakVraag(R.level, Math.random, NIV);
   Q = {...v, stap: 0, fout: false, invoer: []};
   B.lijnen.clear(); zetModus('emissie');
+  B.gemeten = null;
+  if (v.gemeten?.onbekend) B.gemeten = {titel: 'Welk gas is dit?', rijen: [{sym: v.gemeten.onbekend, label: 'onbekend gas', vet: true}, ...v.gemeten.opties.map(s => ({sym: s, label: GEMETEN[s].naam}))],
+    alt: [['onbekend gas', v.gemeten.onbekend], ...v.gemeten.opties.map(s => [GEMETEN[s].naam, s])].map(([n, s]) => `${n}: lijnen bij ${GEMETEN[s].lijnen.map(l => nl(l[0], 0)).join(', ')} nm`).join('. ')};
+  else if (v.gemeten?.toon) B.gemeten = {titel: 'Model en meting', rijen: [{sym: 'bohr', label: 'waterstof volgens het model van Bohr (gestippeld)'}, {sym: v.gemeten.toon, label: `${GEMETEN[v.gemeten.toon].naam}, gemeten`, vet: true}]};
   if (v.overgang) { B.n = v.overgang.van; B.pijl = {o: v.overgang, kleur: false}; }
   else { B.pijl = null; }
   caption(esc(v.onderwerp), v.overgang ? 'De kleur van het foton zie je pas na je antwoord.' : 'Werk de stappen links uit.');
@@ -486,6 +537,7 @@ const WALK = [
   {t: '5. Lijnen in reeksen', p: 'Elke sprong geeft één lijn. Sprongen die op hetzelfde niveau eindigen, vormen een <b>reeks</b>. Eindigt de sprong op n = 2 (Balmer), dan valt het licht in het zichtbare deel. Op n = 1 (Lyman) is het uv, op n = 3 (Paschen) ir.', doe: () => { B.lijnen.clear(); const l = alleLijnen().filter(x => x.laag === 2); let i = 0; const v = () => { if (i < l.length && TAB === 'uitleg' && W === 4) speel(l[i++], {klaar: v}); }; v(); }},
   {t: '6. Absorptie: donkere lijnen', p: 'Stuur je wit licht door koud waterstof, dan neemt het gas alleen fotonen op die <b>precies</b> passen bij een sprong omhoog. Die kleuren ontbreken: je ziet donkere lijnen, op dezelfde plekken als de emissielijnen.', doe: () => { B.lijnen.clear(); zetModus('absorptie'); speel(overgang(2, 3)); }},
   {t: '7. De grenzen van Bohr', p: 'Het model van Bohr werkt goed voor waterstof. Voor atomen met meer elektronen klopt het niet. Elektronen draaien ook niet echt in banen: de quantummechanica beschrijft ze met <b>orbitalen</b>. De energieniveaus blijven wel bestaan.', doe: () => { zetModus('emissie'); B.pijl = null; }},
+  {t: '8. Andere elementen', p: 'Het model van Bohr werkt alleen voor waterstof: één elektron rond een kern. Andere atomen hebben meer elektronen, die elkaar beïnvloeden. Toch heeft elk element vaste niveaus en dus <b>eigen lijnen</b>: een vingerafdruk. Zo herken je een gas aan zijn licht, en zo weten sterrenkundigen waar sterren van gemaakt zijn.', doe: () => { B.gemeten = {titel: 'Gemeten spectra', rijen: Object.entries(GEMETEN).map(([k, g]) => ({sym: k, label: g.naam}))}; }},
 ];
 let W = 0, speelUit = null;
 function renderUitleg() {
@@ -497,7 +549,7 @@ function renderUitleg() {
     <section class="card"><div class="kop"><h2>Formules</h2><details class="info"><summary aria-label="Welke constanten?"><span aria-hidden="true">?</span></summary><div><p>h = 6,626 × 10⁻³⁴ J s · c = 2,998 × 10⁸ m/s · 1 eV = 1,602 × 10⁻¹⁹ J${NIV === 'hbo' ? ' · N<sub>A</sub> = 6,022 × 10²³ mol⁻¹' : ''}</p></div></details></div>
       <div class="formules"><div><b>c = λ · f</b>golf</div><div><b>E = h · f = h · c / λ</b>foton</div><div><b>Eₙ = −13,6 eV / n²</b>${NIV === 'hbo' ? '= −2,179 × 10⁻¹⁸ J / n²' : 'waterstof'}</div><div><b>E<sub>foton</sub> = E<sub>hoog</sub> − E<sub>laag</sub></b>sprong</div></div></section>
     <section class="card"><h2>Reeksen</h2><div class="decide"><div class="a"><b>Lyman</b><br>eindigt op n = 1<br>ultraviolet</div><div class="b"><b>Balmer</b><br>eindigt op n = 2<br>zichtbaar (en een beetje uv)</div></div><p class="small">Paschen eindigt op n = 3 en ligt in het infrarood.</p></section>`;
-  const ga = i => { clearTimeout(speelUit); W = i; WALK[W].doe(); caption(WALK[W].t, WALK[W].p.replace(/<[^>]+>/g, '')); renderUitleg(); teken(); };
+  const ga = i => { clearTimeout(speelUit); W = i; B.gemeten = null; WALK[W].doe(); caption(WALK[W].t, WALK[W].p.replace(/<[^>]+>/g, '')); renderUitleg(); teken(); };
   $('#wvor').onclick = () => ga(W - 1); $('#wvol').onclick = () => ga(W + 1);
   $('#left').querySelectorAll('[data-w]').forEach(b => b.onclick = () => ga(+b.dataset.w));
   $('#wspeel').onclick = () => { ga(0); const door = () => { if (W < WALK.length - 1) speelUit = setTimeout(() => { if (TAB === 'uitleg') { ga(W + 1); door(); } }, 5200); }; door(); };
