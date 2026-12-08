@@ -41,6 +41,7 @@ test('elk niveau gebruikt de constanten en tabellen van zijn eigen Binas',()=>{
 function narekenen(q){
   const x={};
   q.data.forEach(d=>{if(d.g)x[d.g]=K.naarSI(d.w,d.e);});
+  if(q.constanten.includes('vgeluid'))x.v=K.constante('vgeluid',q.nv).w;
   const g=K.constante('g',q.nv).w;
   if(q.familie==='snelheid')return {s:x.v*x.t,v:x.s/x.t,t:x.s/x.v}[q.gevraagd.g];
   if(q.familie==='versnelling')return {a:(x.ve-x.vb)/x.t,t:(x.ve-x.vb)/x.a,ve:x.vb+x.a*x.t}[q.gevraagd.g];
@@ -137,7 +138,7 @@ test('vrij proberen: zelf ingevulde gegevens, gevraagd en formules nakijken',()=
     if(q.constanten.includes('g'))assert.ok(K.kijkGegevensNa(q,[...goed,{g:'g',w:K.nl(K.constante('g',nv).w),e:'m/s²'}]).goed);
     // een overbodig gegeven erbij is niet goed
     const los=q.data.find(d=>d.los&&d.e&&K.EENHEDEN[d.e]);
-    if(los){const r=K.kijkGegevensNa(q,[...goed,{g:los.e==='kg'?'m':los.e==='°C'?'T':los.e==='s'?'t':'s',w:K.nl(los.w),e:los.e}]);
+    if(los){const r=K.kijkGegevensNa(q,[...goed,{g:({M:'m',Temp:'T',T:'t',V:'v',L:'s'})[K.EENHEDEN[los.e].dim]||'s',w:K.nl(los.w),e:los.e}]);
       assert.equal(r.goed,false);assert.equal(r.rijen.at(-1).soort,'niet-nodig',K.vraagTekst(q));}
     // één gegeven vergeten
     assert.equal(K.kijkGegevensNa(q,goed.slice(1)).mist.length,1);
@@ -150,7 +151,7 @@ test('vrij proberen: zelf ingevulde gegevens, gevraagd en formules nakijken',()=
   const s=q.data.find(d=>d.g==='s'),t=q.data.find(d=>d.g==='t');
   let r=K.kijkGegevensNa(q,[{g:'t',w:K.nl(s.w),e:s.e},{g:'t',w:K.nl(t.w),e:t.e}]);
   assert.equal(r.rijen[0].soort,'eenheid-past-niet');
-  r=K.kijkGegevensNa(q,[{g:'s',w:'1',e:s.e},{g:'t',w:K.nl(t.w),e:t.e}]);
+  r=K.kijkGegevensNa(q,[{g:'s',w:'999,9',e:s.e},{g:'t',w:K.nl(t.w),e:t.e}]);
   assert.equal(r.rijen[0].soort,'verkeerd-getal');
   assert.equal(K.kijkGevraagdZelfNa(q,'s','m').soort,'verkeerde-grootheid');
   assert.equal(K.kijkGevraagdZelfNa(q,'v','N').soort,'eenheid-past-niet');
@@ -173,4 +174,35 @@ test('formules: symbolen herkennen, kleuren en invullen',()=>{
     assert.ok(f.startsWith('<span class="sym gevr"'),f);
     assert.ok(f.includes('class="sym geg"'),f);
   }
+});
+
+test('plan: werken vanuit het gevraagde',()=>{
+  for(const nv of NV)for(let i=0;i<200;i++){
+    const q=K.maakVraag('mix',nv),T=K.planTaken(q);
+    assert.equal(T[0].soort,'formule');
+    assert.equal(T[0].onb,q.keten.at(-1).onb);
+    // de juiste invulling is goed
+    for(const t of T){
+      const inv=t.soort==='formule'?{f:t.f,onb:t.onb}:t.soort==='onbekend'?{gekozen:t.onbekend}:t.soort==='bron'?{bron:t.juist}:{tabel:t.tabellen[0],w:K.nl(t.w),e:t.e};
+      assert.ok(K.kijkTaakNa(t,inv,nv).goed,JSON.stringify(t));
+    }
+    // elke formule uit de keten komt in het plan
+    q.keten.forEach(st=>assert.ok(T.some(t=>t.soort==='formule'&&t.f===st.f&&t.onb===st.onb),K.vraagTekst(q)));
+    // havo/vwo vraagt altijd naar onbekenden
+    if(nv==='havo'||nv==='vwo')assert.ok(T.some(t=>t.soort==='onbekend'));
+  }
+  // tillen: F uit formule, g uit Binas met het tabelnummer van het niveau
+  let q;for(let i=0;i<300;i++){q=K.maakVraag('arbeid','havo',{keten:true});if(q.keten.length>1)break;}
+  const T=K.planTaken(q);
+  assert.deepEqual(T.map(t=>t.soort),['formule','onbekend','bron','formule','onbekend','bron','binas']);
+  const b=T.at(-1);
+  assert.equal(K.kijkTaakNa(b,{tabel:'7',w:'9,81',e:'m/s²'},'havo').goed,true);
+  assert.equal(K.kijkTaakNa(b,{tabel:'1',w:'9,81',e:'m/s²'},'havo').tabelGoed,false);
+  assert.equal(K.kijkTaakNa(T[1],{gekozen:['F','s']},'havo').teVeel[0],'s');
+  // wie g zelf al bij de gegevens zette, hoeft hem niet meer op te zoeken
+  assert.ok(!K.planTaken(q,['g']).some(t=>t.soort==='binas'));
+  // geluid: v uit Binas
+  let g;for(let i=0;i<300;i++){g=K.maakVraag('snelheid','kb');if(g.constanten.includes('vgeluid'))break;}
+  assert.ok(K.planTaken(g).some(t=>t.soort==='binas'&&t.sym==='v'&&t.tabellen.includes('27')));
+  assert.ok(K.dichtbij(K.invulStappen(g)[0].delen.find(d=>d.key==='v').w,343));
 });
