@@ -73,6 +73,7 @@ window.VAKKEN = [
     { id: "biochemie", naam: "Biochemie", icoon: "blad" }
   ]},
   { id: "biologie", naam: "Biologie", kleur: "#166534", onderwerpen: [
+    { id: "cellen",         naam: "Cellen",         icoon: "blad" },
     { id: "spijsvertering", naam: "Spijsvertering", icoon: "blad" },
     { id: "bloedsomloop",   naam: "Hart en bloedsomloop", icoon: "druppel" },
     { id: "ademhaling",     naam: "Ademhaling en verbranding", icoon: "blad" },
@@ -808,6 +809,13 @@ window.ONDERDELEN = [
     titel: "Staartdelen", soort: "Lab", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "proefversie",
     tekst: "Delen zoals veel ouders het leerden: de staartdeling, stap voor stap op ruitjespapier. Met de hapmethode van nu ernaast. Elke afgemaakte som telt mee voor munten in je Rekenhuis.",
     plaatje: "img/rekenen-staartdelen.jpg", bestand: "rekenen/staartdelen.html"
+  },
+
+  {
+    vak: "rekenen", onderwerp: "klassiek",
+    titel: "Priemgetallen en ontbinden", soort: "Lab", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "proefversie",
+    tekst: "Deelbaarheidskenmerken, de zeef van Eratosthenes, factorboom en ladder, ggd en kgv via priemfactoren en het algoritme van Euclides. Met de rijtjesmethode van nu ernaast.",
+    plaatje: "img/rekenen-priemgetallen.jpg", bestand: "rekenen/priemgetallen.html"
   },
 
   {
@@ -1767,6 +1775,15 @@ window.ONDERDELEN = [
     bestand: "aardrijkskunde/wereldcijferslab/index.html"
   },
   /* ================= Biologie ================= */
+  {
+    vak: "biologie", onderwerp: "cellen",
+    titel: "Cellen",
+    schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
+    soort: "Lab",
+    tekst: "Zoom in van organisme tot cel en ontdek de delen van een cel. Stel zelf een microscoop scherp en bekijk bacteriën, schimmels en virussen.",
+    plaatje: "img/cellenlab.jpg",
+    bestand: "biologie/cellen/cellenlab.html"
+  },
   {
     vak: "biologie", onderwerp: "spijsvertering",
     titel: "Spijsvertering",
