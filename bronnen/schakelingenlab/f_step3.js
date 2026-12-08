@@ -354,7 +354,148 @@ class DigiMeter extends El {
 class DigiAmp extends DigiMeter {} DigiAmp.prototype.isA = true; DigiAmp.prototype.type = 'dstroom'; DigiAmp.prototype.naam = 'Stroommeter (digitaal)';
 class DigiVolt extends DigiMeter {} DigiVolt.prototype.isA = false; DigiVolt.prototype.type = 'dspanning'; DigiVolt.prototype.naam = 'Spanningsmeter (digitaal)';
 
+// ===== VOORWERPEN TESTEN (geleider of isolator?) =====
+// Alledaagse voorwerpen die je in een stroomkring zet. De weerstanden zijn ruwe schattingen van de orde van grootte
+// (stukje van een paar centimeter tussen twee krokodillenklemmen). Ze tonen het verschil geleider / matige geleider / isolator.
+const VOORWERPEN = {
+  v_munt:      { naam: 'Munt',           R: 0.002 },  // koper-nikkellegering
+  v_paperclip: { naam: 'Paperclip',      R: 0.03 },   // staaldraad
+  v_folie:     { naam: 'Aluminiumfolie', R: 0.01 },
+  v_stift:     { naam: 'Potloodstift',   R: 15 },     // grafiet (en klei): geleidt, maar matig; lampje brandt zwak
+  v_gum:       { naam: 'Gum',            R: 1e12 },
+  v_liniaal:   { naam: 'Plastic liniaal', R: 1e14 },
+};
+class Voorwerp extends El {
+  get T() { return [[-50, 0], [50, 0]]; }
+  get box() { return [-50, -18, 50, 18]; }
+  get R() { return VOORWERPEN[this.type].R; }
+  stamp(S, n) { S.G(n[0], n[1], 1 / this.R); }
+  post(x, n) { this.U = x[n[0]] - x[n[1]]; this.I = this.U / this.R; }
+  paths() { return [{ pts: [[-50, 0], [50, 0]], I: this.I }]; }
+  value() { return this.R >= 1e9 ? 'R heel groot' : 'R ≈ ' + fmtR(this.R); }
+  get halfW() { return { v_munt: 15, v_gum: 23 }[this.type] || 31; }   // waar de klem het voorwerp vastpakt
+  clip(ctx, s) { // krokodillenklem aan één kant
+    const x = s * this.halfW;
+    if (VIEW.mode === 'schema') { line(ctx, [[s * 50, 0], [x, 0]], SW, SCH); return; }
+    lead(ctx, [[s * 50, 0], [x + s * 4, 0]]);
+    rr(ctx, x + (s > 0 ? -2 : -8), -5, 10, 10, 2); fs(ctx, '#b9bdc2', 1.4);
+  }
+  draw(ctx) {
+    this.clip(ctx, -1); this.clip(ctx, 1);
+    const t = this.type;
+    if (t === 'v_munt') {
+      const g = ctx.createRadialGradient(-5, -5, 2, 0, 0, 17); g.addColorStop(0, '#ffe58a'); g.addColorStop(1, '#c7962a');
+      ctx.beginPath(); ctx.arc(0, 0, 16, 0, 7); fs(ctx, g, 1.8);
+      ctx.beginPath(); ctx.arc(0, 0, 11, 0, 7); ctx.lineWidth = 1.2; ctx.strokeStyle = 'rgba(120,80,10,.6)'; ctx.stroke();
+      text(ctx, '€', 0, 1, 12, '#7a5410', 'center', '700');
+    } else if (t === 'v_paperclip') {
+      ctx.beginPath();
+      ctx.moveTo(-14, 6); ctx.lineTo(24, 6); ctx.arc(24, 0, 6, Math.PI / 2, -Math.PI / 2, true); ctx.lineTo(-24, -6);
+      ctx.arc(-24, 1, 7, -Math.PI / 2, Math.PI / 2, true); ctx.lineTo(18, 8 - 0); ctx.moveTo(-28, -0.5);
+      ctx.lineWidth = 2.6; ctx.strokeStyle = '#7d8590'; ctx.lineCap = 'round'; ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(-14, 2); ctx.lineTo(16, 2); ctx.arc(16, -1, 3, Math.PI / 2, -Math.PI / 2, true); ctx.lineTo(-8, -4);
+      ctx.lineWidth = 2.6; ctx.stroke();
+    } else if (t === 'v_folie') {
+      ctx.beginPath(); ctx.moveTo(-30, -7);
+      for (let x = -30; x <= 30; x += 6) ctx.lineTo(x, -7 + (x / 6 % 2 ? 2 : -1));
+      for (let x = 30; x >= -30; x -= 6) ctx.lineTo(x, 7 + (x / 6 % 2 ? -1 : 2));
+      ctx.closePath();
+      const g = ctx.createLinearGradient(0, -9, 0, 9); g.addColorStop(0, '#f4f6f8'); g.addColorStop(.5, '#b9c0c8'); g.addColorStop(1, '#e8ebee'); fs(ctx, g, 1.4);
+      for (let x = -24; x <= 24; x += 12) line(ctx, [[x, -5], [x + 4, 5]], 1, 'rgba(255,255,255,.8)');
+    } else if (t === 'v_stift') {
+      const g = ctx.createLinearGradient(0, -4, 0, 4); g.addColorStop(0, '#8b9096'); g.addColorStop(.4, '#4a4e54'); g.addColorStop(1, '#2c2f33');
+      rr(ctx, -32, -3.5, 64, 7, 3); fs(ctx, g, 1.2);
+    } else if (t === 'v_gum') {
+      rr(ctx, -24, -12, 48, 24, 4); fs(ctx, '#f6b3c4', 1.8);
+      rr(ctx, 0, -12, 24, 24, 4); fs(ctx, '#7fa8de', 1.8);
+    } else if (t === 'v_liniaal') {
+      rr(ctx, -32, -11, 64, 22, 2); fs(ctx, 'rgba(186,220,245,.85)', 1.6);
+      for (let x = -28; x <= 28; x += 4) line(ctx, [[x, -11], [x, x % 20 === 0 ? -3 : -7]], 1, '#22364D');
+    }
+  }
+  edit() { return [{ kind: 'info', text: () => 'Zet dit voorwerp in een stroomkring met een lampje. Brandt het lampje fel, zwak of niet?' }]; }
+}
+for (const [type, v] of Object.entries(VOORWERPEN)) {
+  const Cls = class extends Voorwerp {}; Cls.prototype.type = type; Cls.prototype.naam = v.naam; VOORWERPEN[type].Cls = Cls;
+}
+
+// ===== SPANNINGSMETER MET MEETPENNEN =====
+// Ideale spanningsmeter (geen stroom). De rode en de zwarte meetpen raak je los tegen een aansluiting of een draad.
+// Er hoeft niets aangesloten te worden: handig om snel te meten. U = V(rood) − V(zwart).
+class ProbeMeter extends El {
+  constructor(x, y) { super(x, y); this.pr = { x: x - 60, y: y + 80 }; this.pk = { x: x + 60, y: y + 80 }; this.U = null; }
+  get T() { return []; }
+  get box() { return [-38, -26, 38, 26]; }
+  get canRotate() { return false; }
+  get onTop() { return true; }
+  power() { return null; }
+  probes() { return [{ key: 'pr', p: this.pr, kleur: '#d93a2b' }, { key: 'pk', p: this.pk, kleur: '#2b2f35' }]; }
+  // het kastje verschuiven: pennen die nergens tegenaan zitten gaan mee, pennen op de schakeling blijven staan
+  move(dx, dy) { this.x += dx; this.y += dy; for (const q of [this.pr, this.pk]) if (voltageAt(q) == null) { q.x += dx; q.y += dy; } }
+  update() { const a = voltageAt(this.pr), b = voltageAt(this.pk); this.U = a == null || b == null ? null : a - b; }
+  get reading() { return this.U == null ? 0 : this.U; }
+  disp() { if (this.U == null) return '—'; const a = Math.abs(this.U); return (a < 9.995 ? nlFix(this.U, 2) : nlFix(this.U, 1)) + ' V'; }
+  value() { return ''; }
+  draw(ctx) {
+    // snoertjes naar de pennen (in wereldcoördinaten, het kastje draait niet)
+    for (const [k, pen] of [[-1, this.pr], [1, this.pk]]) {
+      const sx = k * 22, sy = 26, ex = pen.x - this.x, ey = pen.y - this.y;
+      // de pen wijst schuin naar beneden-binnen op het punt dat hij aanraakt; het snoer komt van boven
+      const ang = Math.atan2(ey - sy, ex - sx), hx = ex - 52 * Math.cos(ang), hy = ey - 52 * Math.sin(ang);
+      ctx.beginPath(); ctx.moveTo(sx, sy); ctx.bezierCurveTo(sx, sy + 50, hx - 30 * Math.cos(ang), hy - 30 * Math.sin(ang), hx, hy);
+      ctx.lineWidth = 3; ctx.strokeStyle = k < 0 ? '#c0221a' : '#1d1f22'; ctx.lineCap = 'round'; ctx.stroke();
+      ctx.save(); ctx.translate(ex, ey); ctx.rotate(ang);
+      rr(ctx, -52, -6, 38, 12, 5); fs(ctx, k < 0 ? '#d93a2b' : '#2b2f35', 1.6);
+      rr(ctx, -18, -4.5, 6, 9, 2); fs(ctx, k < 0 ? '#a51c12' : '#111', 1.2);
+      ctx.beginPath(); ctx.moveTo(-12, -2.2); ctx.lineTo(0, 0); ctx.lineTo(-12, 2.2); ctx.closePath(); fs(ctx, '#c4c9ce', 1);
+      ctx.restore();
+    }
+    if (VIEW.mode === 'schema') {
+      ctx.beginPath(); ctx.arc(0, 0, 17, 0, 7); ctx.fillStyle = '#fff'; ctx.fill(); ctx.lineWidth = SW; ctx.strokeStyle = SCH; ctx.stroke();
+      text(ctx, 'V', 0, 1, 17, SCH, 'center', '700');
+      rr(ctx, -30, -44, 60, 17, 4); ctx.fillStyle = '#fff'; ctx.fill(); ctx.lineWidth = 1.4; ctx.strokeStyle = '#9aa6b2'; ctx.stroke();
+      text(ctx, this.disp(), 0, -35, 10.5, SCH, 'center', '700');
+      return;
+    }
+    rr(ctx, -38, -26, 76, 52, 8); fs(ctx, '#F3AD35', 2);
+    text(ctx, 'Spanning', 0, -15, 10, '#213B5B', 'center', '700');
+    rr(ctx, -30, -6, 60, 21, 5); fs(ctx, '#ffffff', 1.6);
+    text(ctx, this.disp(), 0, 5, 12, '#14212d', 'center', '700');
+    ctx.beginPath(); ctx.arc(-22, 21, 3.5, 0, 7); ctx.fillStyle = '#c0221a'; ctx.fill();
+    ctx.beginPath(); ctx.arc(22, 21, 3.5, 0, 7); ctx.fillStyle = '#1d1f22'; ctx.fill();
+  }
+  edit() {
+    return [{ kind: 'info', text: () => this.U == null
+      ? 'Sleep de rode en de zwarte meetpen tegen een aansluiting of een draad.'
+      : 'Rode pen = +, zwarte pen = −. De meter meet de spanning tussen de twee punten.' }];
+  }
+  props() { return { pr: { ...this.pr }, pk: { ...this.pk } }; }
+}
+ProbeMeter.prototype.type = 'meetpennen'; ProbeMeter.prototype.naam = 'Spanningsmeter met meetpennen';
+// spanning van het knooppunt op plek p: een aansluiting in de buurt, of een draad waar de pen op ligt
+function voltageAt(p) {
+  if (!Sol.x) return null;
+  const els = Circuit.elements, tol = CFG.snapPx / cam.s;
+  let best = null, bd = tol;
+  for (const e of els) (e._t || []).forEach((t, i) => { const d = Math.hypot(p.x - t.x, p.y - t.y); if (d < bd) { bd = d; best = Sol.x[e._n[i]]; } });
+  if (best != null) return best;
+  for (let i = els.length - 1; i >= 0; i--) {
+    const w = els[i]; if (!(w instanceof Wire) || !w.hit(p.x, p.y, 4 / cam.s)) continue;
+    const L = Math.hypot(w.b.x - w.a.x, w.b.y - w.a.y) || 1, f = clamp(Math.hypot(p.x - w.a.x, p.y - w.a.y) / L, 0, 1);
+    return Sol.x[w._n[0]] * (1 - f) + Sol.x[w._n[1]] * f;
+  }
+  return null;
+}
+
 // ===== GEREEDSCHAPSKIST =====
+const GROUPS_BASIS = [
+  ['', ['draad']],
+  ['Bronnen', ['batterij']],
+  ['Lampjes en weerstanden', ['lamp', 'weerstand']],
+  ['Schakelen', ['schakelaar']],
+  ['Voorwerpen testen', Object.keys(VOORWERPEN)],
+  ['Meters', ['meetpennen', 'dstroom', 'dspanning']],
+];
 const GROUPS = [
   ['', ['draad']],
   ['Bronnen', ['batterij', 'voeding', 'zonnecel']],
@@ -362,7 +503,8 @@ const GROUPS = [
   ['Schakelen en beveiligen', ['schakelaar', 'wisselschakelaar', 'drukknop', 'reedcontact', 'magneet', 'zekering']],
   ['Halfgeleiders en sensoren', ['diode', 'led', 'transistor', 'ldr', 'ntc', 'ptc', 'condensator']],
   ['Sturen en uitvoer', ['relais', 'zoemer', 'motor']],
-  ['Meters', ['ampmeter', 'voltmeter', 'dstroom', 'dspanning']],
+  ['Voorwerpen testen', Object.keys(VOORWERPEN)],
+  ['Meters', ['ampmeter', 'voltmeter', 'dstroom', 'dspanning', 'meetpennen']],
 ];
 const TYPES = [
   ['draad', Wire], ['batterij', Battery], ['voeding', Supply], ['zonnecel', Solar], ['lamp', Lamp], ['weerstand', Resistor],
@@ -370,5 +512,6 @@ const TYPES = [
   ['drukknop', PushBtn], ['reedcontact', Reed], ['magneet', Magnet], ['zekering', Fuse], ['diode', Diode], ['led', LED],
   ['transistor', Transistor], ['ldr', LDR], ['ntc', NTC], ['ptc', PTC], ['condensator', Capacitor],
   ['relais', Relay], ['zoemer', Buzzer], ['motor', Motor], ['ampmeter', AmpMeter], ['voltmeter', VoltMeter], ['dstroom', DigiAmp], ['dspanning', DigiVolt],
+  ['meetpennen', ProbeMeter], ...Object.entries(VOORWERPEN).map(([t, v]) => [t, v.Cls]),
 ];
 const TYPEMAP = Object.fromEntries(TYPES);

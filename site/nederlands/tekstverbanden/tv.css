@@ -1,0 +1,43 @@
+/* Tekstverbanden: alleen wat bij dit lab hoort. De rest staat in gedeeld/lab.css. */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.stage.leesvak{height:auto;min-height:260px;max-height:72vh;overflow:auto;touch-action:auto;display:block;padding:18px 20px;text-align:left}
+.leestitel{font-family:var(--font-hand);font-size:1.5rem;margin:0 0 10px;line-height:1.2}
+.alinea{position:relative;margin:0 0 12px;padding:6px 8px 6px 34px;border-radius:8px;line-height:1.6;font-size:1.05rem;max-width:68ch}
+.alinea .anr{position:absolute;left:6px;top:7px;width:22px;height:22px;border-radius:50%;font-size:.75rem;font-weight:700;display:flex;align-items:center;justify-content:center;border:1.5px solid var(--line);color:var(--muted);background:var(--card)}
+.alinea .zin.rand{opacity:1;color:var(--ink);background:var(--wash);border-radius:4px}
+.alinea .zin.kern{background:var(--ol-good-bg,#e3f0dd);box-shadow:inset 0 -2px 0 var(--good);border-radius:4px}
+.alinea .zin.fout{background:var(--badwash);box-shadow:inset 0 -2px 0 var(--bad);border-radius:4px}
+button.zin{all:unset;cursor:pointer;border-radius:4px;padding:1px 2px;outline-offset:2px}
+button.zin:hover{background:var(--wash)}
+button.zin:focus-visible{outline:3px solid var(--vak)}
+button.zin[aria-pressed="true"]{background:var(--wash);box-shadow:inset 0 -3px 0 var(--vak)}
+.kort{font-size:1.15rem;line-height:1.6;max-width:62ch}
+.kort mark,.alinea mark{background:#fff3bf;color:inherit;padding:0 2px;border-radius:3px}
+.kort mark.doel{background:var(--wash);box-shadow:inset 0 -3px 0 var(--vak);font-weight:700}
+.bronregel{font-size:.8rem;color:var(--muted);margin-top:10px}
+.kiezer select{max-width:100%}
+.vraagtekst{font-size:1.25rem!important;text-align:left}
+.brief{white-space:pre-wrap;font-size:1.1rem;line-height:1.6;max-width:62ch;margin:0 0 6px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--card)}
+.brieflabel{font-weight:700;font-size:.85rem;color:var(--muted);margin:10px 0 4px}
+button.woord{all:unset;cursor:pointer;border-radius:4px;padding:0 1px}
+button.woord:hover{background:var(--wash)}
+button.woord:focus-visible{outline:3px solid var(--vak)}
+button.woord[aria-pressed="true"]{background:var(--wash);box-shadow:inset 0 -3px 0 var(--vak)}
+.brief.klikbaar{border:2px dashed var(--vak)}
+mark.kenmerk{background:#fff3bf;color:inherit;border-radius:3px;padding:0 2px}
+mark.kenmerk sup{font-size:.62rem;font-weight:700;color:var(--vak);margin-left:2px;letter-spacing:.02em}
+mark.fout,.zin.fout{background:var(--badwash);box-shadow:inset 0 -2px 0 var(--bad)}
+.zin.rol-standpunt{background:var(--wash);box-shadow:inset 0 -3px 0 var(--vak);border-radius:4px}
+.zin.rol-argument{background:var(--ol-good-bg,#e3f0dd);box-shadow:inset 0 -2px 0 var(--good);border-radius:4px}
+.zin.rol-feit{background:#e3eefb;box-shadow:inset 0 -2px 0 #2f6db5;border-radius:4px}
+.zin.rol-mening{background:#fff3bf;box-shadow:inset 0 -2px 0 #a16207;border-radius:4px}
+.rollabel{font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.03em;margin-left:4px;color:var(--muted)}
+.legenda{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:.85rem;margin:8px 0 0}
+.legenda span{padding:1px 6px;border-radius:4px}
+.toggles{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.toggles button[aria-pressed="true"]{background:var(--vak);color:#fff;border-color:var(--vak)}
+.zinkaart{font-size:1.3rem;line-height:1.5;max-width:56ch;padding:14px 16px;border:1.5px solid var(--line);border-radius:10px;background:var(--card)}
+.betekenis{margin-top:12px;padding:10px 12px;border-left:4px solid var(--vak);background:var(--wash);border-radius:6px;max-width:62ch}
+.verbandtabel{border-collapse:collapse;font-size:.95rem;margin-top:8px}
+.verbandtabel th,.verbandtabel td{border-bottom:1px solid var(--line);padding:4px 8px;text-align:left;vertical-align:top}
+.gat{display:inline-block;min-width:4em;border-bottom:2px solid var(--vak);color:transparent}
