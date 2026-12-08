@@ -444,6 +444,46 @@ window.ONDERDELEN = [
   },
 
   {
+    vak: "nederlands", onderwerp: "spelling",
+    titel: "Komma, dubbele punt en aanhalingstekens", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Waar komt de komma? Wanneer een dubbele punt of aanhalingstekens? Leerjaar 2.",
+    plaatje: "img/nederlands-leestekens.jpg",
+    bestand: "nederlands/spelling/leestekens.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "spelling",
+    titel: "Leenwoorden", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Back-up, babysitter, café of hotel: oefen de spelling van leenwoorden. Leerjaar 2.",
+    plaatje: "img/nederlands-leenwoorden.jpg",
+    bestand: "nederlands/spelling/leenwoorden.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "spelling",
+    titel: "Koppelteken en weglatingsstreepje", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Zee-egel, Noord-Italië, in- en uitgang: wanneer zet je een streepje? Leerjaar 2.",
+    plaatje: "img/nederlands-koppelteken.jpg",
+    bestand: "nederlands/spelling/koppelteken.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "spelling",
+    titel: "Tussenletters in samenstellingen", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Kapperszaak, lampenkap, zonnebloem: oefen de tussen-s, -en- en -e-. Leerjaar 2.",
+    plaatje: "img/nederlands-tussenletters.jpg",
+    bestand: "nederlands/spelling/tussenletters.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "spelling",
+    titel: "Aan elkaar of los?", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Eén klemtoon of twee? Oefen wanneer je woorden aan elkaar schrijft. Leerjaar 2.",
+    plaatje: "img/nederlands-aan-elkaar-of-los.jpg",
+    bestand: "nederlands/spelling/aan-elkaar-of-los.html"
+  },
+
+  {
     vak: "nederlands", onderwerp: "formuleren",
     titel: "De- en het-woorden", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
     tekst: "De fiets of het fiets? Oefen de- en het-woorden, ook in het meervoud en bij verkleinwoorden.",
