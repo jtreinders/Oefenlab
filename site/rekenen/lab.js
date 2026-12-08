@@ -47,6 +47,9 @@ export async function startRekenLab(labId){
   const verder = vervolg.map(labLink);
   for(const [titel, pad] of lab.wiskunde || []) verder.push(link(`../${pad}`, `${titel} (Wiskunde)`));
   blok.append(rij('Hierna:', verder, 'Oefen verder in Rekenen, of kies een ander lab.'));
+  // Klassiek rekenen: dezelfde stof op de manier die veel ouders leerden.
+  const klassiek = {delen:[['staartdelen.html', 'Staartdelen']]}[labId];
+  if(klassiek) blok.append(rij('Zo leerden je ouders het:', klassiek.map(([href, t]) => link(href, t))));
   blok.append(rij('Alles door elkaar:', [link(`${REKENLAB}index.html`, 'Rekenen'), link('start/index.html', 'Rekenhuis')]));
   const titel = root.querySelector('h1');
   if(titel) titel.after(blok); else root.prepend(blok);

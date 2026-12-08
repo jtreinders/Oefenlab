@@ -44,7 +44,8 @@ window.VAKKEN = [
     { id: "getallen", naam: "Getallen", icoon: "rekenmachine" },
     { id: "verhoudingen", naam: "Verhoudingen", icoon: "procent" },
     { id: "meten", naam: "Meten en meetkunde", icoon: "hoek" },
-    { id: "verbanden", naam: "Verbanden", icoon: "grafiek" }
+    { id: "verbanden", naam: "Verbanden", icoon: "grafiek" },
+    { id: "klassiek", naam: "Klassiek rekenen", icoon: "rekenmachine" }
   ]},
   { id: "natuurkunde", naam: "Natuurkunde", kleur: "#155e75", onderwerpen: [
     { id: "basis", naam: "NaSk basis", icoon: "kolf" },
@@ -712,6 +713,13 @@ window.ONDERDELEN = [
     titel: "Kans", soort: "Lab", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "proefversie",
     tekst: "Bereken kansen en verwachte uitkomsten. De uitleg laat elke stap zien met een bewegende tekening. Tien opgaven af? Dan verdien je munten voor je Rekenhuis.",
     plaatje: "img/rekenen-kans.jpg", bestand: "rekenen/kans.html"
+  },
+
+  {
+    vak: "rekenen", onderwerp: "klassiek",
+    titel: "Staartdelen", soort: "Lab", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "proefversie",
+    tekst: "Delen zoals veel ouders het leerden: de staartdeling, stap voor stap op ruitjespapier. Met de hapmethode van nu ernaast. Elke afgemaakte som telt mee voor munten in je Rekenhuis.",
+    plaatje: "img/rekenen-staartdelen.jpg", bestand: "rekenen/staartdelen.html"
   },
 
   {
