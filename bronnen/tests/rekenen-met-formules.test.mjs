@@ -39,14 +39,13 @@ test('elk niveau gebruikt de constanten en tabellen van zijn eigen Binas',()=>{
 
 // Reken het antwoord onafhankelijk na uit de tekst van de opgave.
 function narekenen(q){
+  // onafhankelijk: alles in SI-eenheden, los van de rekeneenheden van de opgave
   const x={};
   q.data.forEach(d=>{if(d.g)x[d.g]=K.naarSI(d.w,d.e);});
-  if(q.constanten.includes('vgeluid'))x.v=K.constante('vgeluid',q.nv).w;
-  const g=K.constante('g',q.nv).w;
-  if(q.familie==='snelheid')return {s:x.v*x.t,v:x.s/x.t,t:x.s/x.v}[q.gevraagd.g];
-  if(q.familie==='versnelling')return {a:(x.ve-x.vb)/x.t,t:(x.ve-x.vb)/x.a,ve:x.vb+x.a*x.t}[q.gevraagd.g];
-  if(q.keten.length>1)return x.m*g*x.s;
-  return {W:x.F*x.s,F:x.W/x.s,s:x.W/x.F}[q.gevraagd.g];
+  K.binasWaarden(q).forEach(b=>{x[b.voor]=K.naarSI(b.w,b.e);});
+  let u;
+  q.keten.forEach(st=>{const xx={...x};if(xx.F==null&&x.Fz!=null)xx.F=x.Fz;if(st.f==='druk'&&xx.F==null)xx.F=x.Fz;u=K.FORMULES[st.f].los[st.onb](xx);x[st.onb]=u;});
+  return u;
 }
 
 test('alle opgaven op alle niveaus: antwoord klopt, gegevens passen, niets ontbreekt',()=>{
@@ -144,7 +143,7 @@ test('vrij proberen: zelf ingevulde gegevens, gevraagd en formules nakijken',()=
     assert.equal(K.kijkGegevensNa(q,goed.slice(1)).mist.length,1);
     assert.ok(K.kijkGevraagdZelfNa(q,q.gevraagd.g,q.gevraagd.e).goed);
     assert.ok(K.kijkFormulesNa(q,q.keten.map(s=>({...s}))).goed);
-    assert.equal(K.rekenDelen(q).at(-1).goed,q.antwoordSI);
+    {const d=K.rekenDelen(q).at(-1);assert.ok(K.dichtbij(K.naarSI(d.goed,d.eh),q.antwoordSI,1e-9));}
   }
   // fouten
   let q;for(let i=0;i<300;i++){q=K.maakVraag('snelheid','gt',{onb:'v'});if(!q.data.some(d=>d.los))break;}
@@ -167,12 +166,12 @@ test('formules: symbolen herkennen, kleuren en invullen',()=>{
   for(const nv of NV)for(let i=0;i<200;i++){
     const q=K.maakVraag('mix',nv),st=K.invulStappen(q);
     assert.equal(st.length,q.keten.length);
-    assert.ok(K.dichtbij(st.at(-1).uit,q.antwoordSI,1e-9),K.vraagTekst(q));
+    assert.ok(K.dichtbij(K.naarSI(st.at(-1).uit,st.at(-1).eh),q.antwoordSI,1e-9),K.vraagTekst(q));
     st.forEach(s=>s.delen.filter(d=>d.t==='sym').forEach(d=>assert.ok(Number.isFinite(d.w),`${d.key} zonder waarde: ${K.vraagTekst(q)}`)));
     // het gevraagde staat vooraan in de laatste formule en is gekleurd als gevraagd
     const f=K.kleurFormule(K.vorm(q.keten.at(-1).f,q.keten.at(-1).onb,nv),K.rollen(q,q.keten.length-1));
     assert.ok(f.startsWith('<span class="sym gevr"'),f);
-    assert.ok(f.includes('class="sym geg"'),f);
+    assert.ok(f.includes('class="sym geg"')||f.includes('class="sym tus"'),f);
   }
 });
 
