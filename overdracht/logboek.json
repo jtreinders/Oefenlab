@@ -4408,5 +4408,24 @@
       "rekenen/staartdelen-kern.js",
       "rekenen/staartdelen-beeld.js"
     ]
+  },
+  {
+    "id": "natuurkunde-rekenen-met-formules",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Rekenen met formules",
+    "omschrijving": "Oefen de vijf stappen van een natuurkundeberekening: gegeven, gevraagd, formule, berekening en antwoord. Met snelheid, versnelling en arbeid, voor vmbo-basis tot vwo, met de tabelnummers en constanten van jouw eigen Binas.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/rekenen-met-formules/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/rekenen-met-formules/index.html",
+      "natuurkunde/rekenen-met-formules/kern.js",
+      "img/rekenen-met-formules.jpg"
+    ]
   }
 ]
