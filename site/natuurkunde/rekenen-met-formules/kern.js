@@ -476,25 +476,26 @@ export const FOUTTEKST={
 /* ---------- het rekenblad (beeld rechts) ---------- */
 // Geeft de vijf regels van het rekenblad. 'tot' = hoeveel stappen al af zijn (0–5).
 export function rekenblad(q,tot,metUitkomst=true){
-  const bk=niveau(q.nv).binas;
-  const gH=k=>GROOTHEDEN[k].html;
+  const bk=niveau(q.nv).binas,last=q.keten.length-1;
+  const r0=rollen(q,last);
+  const sym=(k,rol)=>kleurSym(k,rol||r0[k]||'geg');
   const geg=q.data.filter(d=>d.g).map(d=>{
     const om=q.omreken.find(o=>q.data[o.i]===d);
-    return `${gH(d.g)} = ${gegevenTekst(d).replace('vanuit stilstand','0 m/s')}${om&&tot>=4?` = ${nl(om.w)} ${om.naar}`:''}`;
+    return `${sym(d.g)} = ${gegevenTekst(d).replace('vanuit stilstand','0 m/s')}${om&&tot>=4?` = ${nl(om.w)} ${om.naar}`:''}`;
   });
-  (q.constanten||[]).forEach(k=>{const c=constante(k,q.nv);geg.push(`${c.sym} = ${nl(c.w)} ${c.eenheid} <span class="bron">(Binas ${c.tabel})</span>`);});
-  const gevr=`${gH(q.gevraagd.g)} = ? ${q.gevraagd.vrij?'':q.gevraagd.e}`;
-  const form=q.keten.map(s=>FORMULES[s.f].vorm[bk][s.onb]);
+  (q.constanten||[]).forEach(k=>{const c=constante(k,q.nv);geg.push(`<span class="sym geg" title="gegeven">${c.sym}</span> = ${nl(c.w)} ${c.eenheid} <span class="bron">(Binas ${c.tabel})</span>`);});
+  const gevr=`${sym(q.gevraagd.g,'gevr')} = ? ${q.gevraagd.vrij?'':q.gevraagd.e}`;
+  const form=q.keten.map((s,i)=>kleurFormule(FORMULES[s.f].vorm[bk][s.onb],rollen(q,i)));
   let ber=[];
   if(tot>=4){
-    const x={};q.data.forEach(d=>{if(d.g)x[d.g]=naarSI(d.w,d.e);});(q.constanten||[]).forEach(k=>x[k]=constante(k,q.nv).w);
+    const x=waarden(q);
     q.keten.forEach((s,i)=>{
       const xx={...x};if(i>0)xx.F=x.Fz;
       const uit=FORMULES[s.f].los[s.onb](xx);x[s.onb]=uit;
-      ber.push(`${gH(s.onb)} = ${invulTekst(s,xx,bk)} = ${nl(uit)} ${SI[GROOTHEDEN[s.onb].dim]}`);
+      ber.push(`${kleurSym(s.onb,i===last?'gevr':'tus')} = ${invulTekst(s,xx,bk)} = ${nl(uit)} ${SI[GROOTHEDEN[s.onb].dim]}`);
     });
   }
-  const ant=`${gH(q.gevraagd.g)} = ${nl(q.antwoord)} ${q.gevraagd.e}`;
+  const ant=`${sym(q.gevraagd.g,'gevr')} = ${nl(q.antwoord)} ${q.gevraagd.e}`;
   return [
     {kop:'Gegeven',regels:tot>=1?geg:[]},
     {kop:'Gevraagd',regels:tot>=2?[gevr]:[]},
@@ -593,3 +594,56 @@ export const VRIJ_FOUT={
   'andere-formule':'Deze formule verbindt niet de grootheden uit de opgave.',
   'leeg':'Kies een formule en wat links staat.',
 };
+
+/* ---------- symbolen in formules: kleuren en invullen ---------- */
+const TOK={'v<sub>eind</sub>':'ve','v<sub>e</sub>':'ve','v<sub>begin</sub>':'vb','v<sub>b</sub>':'vb','F<sub>z</sub>':'Fz','Δv':'dv','Δt':'t'};
+const TOK_RE=/v<sub>(?:eind|begin|e|b)<\/sub>|F<sub>z<\/sub>|Δv|Δt|\b[svtaFWmg]\b/g;
+// Splitst een formule (html) in tekst en symbolen.
+export function tokens(html){
+  const out=[];let last=0;
+  for(const m of html.matchAll(TOK_RE)){
+    if(m.index>last)out.push({t:'txt',s:html.slice(last,m.index)});
+    out.push({t:'sym',s:m[0],key:TOK[m[0]]||m[0]});last=m.index+m[0].length;
+  }
+  if(last<html.length)out.push({t:'txt',s:html.slice(last)});
+  return out;
+}
+// Rol van elk symbool in schakel i van de keten: gegeven, gevraagd of tussenuitkomst.
+export function rollen(q,i){
+  const r={};
+  q.data.forEach(d=>{if(d.g)r[d.g]='geg';});
+  (q.constanten||[]).forEach(k=>r[k]='geg');
+  if(q.keten.length>1&&q.data.some(d=>d.g==='s'))r.h='geg';
+  r.dv='geg';
+  const st=q.keten[i];
+  if(q.keten.length>1){r.Fz='tus';r.F='tus';}
+  if(i===q.keten.length-1)r[st.onb]='gevr';
+  return r;
+}
+const ROLNAAM={geg:'gegeven',gevr:'gevraagd',tus:'tussenuitkomst'};
+export function kleurFormule(html,rol){
+  return tokens(html).map(x=>x.t==='txt'?x.s:rol[x.key]?`<span class="sym ${rol[x.key]}" title="${ROLNAAM[rol[x.key]]}">${x.s}</span>`:x.s).join('');
+}
+export const kleurSym=(k,rol)=>`<span class="sym ${rol}" title="${ROLNAAM[rol]}">${GROOTHEDEN[k]?GROOTHEDEN[k].html:k}</span>`;
+
+// Waarden in de standaardeenheid, ook tussenuitkomsten.
+export function waarden(q){
+  const x={};q.data.forEach(d=>{if(d.g)x[d.g]=naarSI(d.w,d.e);});
+  (q.constanten||[]).forEach(k=>x[k]=constante(k,q.nv).w);
+  if(x.ve!=null&&x.vb!=null)x.dv=x.ve-x.vb;
+  return x;
+}
+// Per formule in de keten: de vorm, links het gevraagde symbool, rechts invulvakken met de goede waarde.
+export function invulStappen(q){
+  const bk=niveau(q.nv).binas,x=waarden(q);
+  return q.keten.map((s,i)=>{
+    const html=FORMULES[s.f].vorm[bk][s.onb],is=html.indexOf('=');
+    const links=html.slice(0,is),rechts=html.slice(is+1);
+    const xx={...x};if(i>0)xx.F=x.Fz;
+    const delen=tokens(rechts).map(t=>t.t==='sym'?{...t,w:xx[t.key]}:t);
+    const uit=FORMULES[s.f].los[s.onb](xx);x[s.onb]=uit;if(s.onb==='Fz')x.F=uit;
+    return {i,f:s.f,onb:s.onb,links,delen,uit,eh:SI[GROOTHEDEN[s.onb].dim],rol:rollen(q,i)};
+  });
+}
+// Staan de gegevens al in de goede eenheid? (zo niet: eerst omrekenen)
+export const moetOmrekenen=q=>q.omreken.length>0;

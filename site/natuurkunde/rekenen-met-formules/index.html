@@ -68,6 +68,20 @@ table.kaart td.f{font-weight:700;white-space:nowrap;font-variant-numeric:tabular
   .geg3>select:first-child{grid-column:1/-1}.geg3>span[aria-hidden]{display:none}
   .form3{grid-template-columns:minmax(0,1fr)}.form3 .small{display:none}}
 .step .fb ul{margin:4px 0 0;padding-left:1.2em}
+.sym{font-weight:700;padding:0 .12em;border-radius:4px}
+.sym.geg{color:#1f5d8c;background:#e3eef7;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.sym.gevr{color:var(--vak);background:var(--wash);box-shadow:inset 0 0 0 2px var(--vak)}
+.sym.tus{color:#6b3fa0;background:#efe7f7;text-decoration:underline dashed;text-underline-offset:3px}
+.legenda{margin:6px 0 0;display:flex;flex-wrap:wrap;gap:4px 10px;color:var(--muted)}
+.afregels{display:grid;gap:4px;font-size:1.1rem;font-variant-numeric:tabular-nums}
+.namenkeuze{display:flex;gap:8px;align-items:center;min-height:44px;font-size:.95rem}
+.namenkeuze input{width:22px;height:22px;accent-color:var(--vak)}
+.bervraag{display:grid;gap:6px}
+.bervraag p{margin:0}
+.invulregel{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:1.15rem;font-variant-numeric:tabular-nums;margin:6px 0}
+.invak{width:6.5em;min-height:44px;font-size:1.05rem;padding:.25em .4em;border:2px solid var(--ol-veldrand,#7d8ca6);border-radius:8px;background:var(--paper);text-align:center}
+.invak.uit{width:7.5em}
+.invak.ok{border-color:var(--good)}.invak.no{border-color:var(--bad);background:var(--badwash)}
 </style>
 <script src="../../gedeeld/onderwijsvisie.js" defer></script>
 </head>
@@ -98,6 +112,8 @@ table.kaart td.f{font-weight:700;white-space:nowrap;font-variant-numeric:tabular
     <p><b>Binas per niveau.</b> vmbo-basis: Binas vmbo-basis NaSk 1. vmbo-kader en gl/tl: Binas vmbo-kgt, 2e editie. havo en vwo: Binas havo/vwo, 7e editie. Elk niveau gebruikt de tabelnummers, de schrijfwijze (× en : in de basis-Binas, · en / in de andere) en de constanten van zijn eigen boek: vmbo rekent met g = 10 m/s² (tabel 1), havo/vwo met g = 9,81 m/s² (tabel 7A). Grootheden en eenheden: tabel 6 (vmbo) en tabel 4 (havo/vwo). De tabelnummers zijn nagekeken in de boeken; de examenbladregeling bepaalt welke editie bij het examen hoort.</p>
     <p><b>Examenformules.</b> In Binas havo/vwo tabel 35 staat elke formule in de kolom havo/vwo, vwo of overige. De formulekaart toont die kolom. In deze eerste versie zitten alleen formules uit de kolom havo/vwo in de oefeningen; W = F · s · cos α (vwo) en de plaatsfunctie (overige) staan alleen op de kaart.</p>
     <p><b>Vrij proberen.</b> Geen score. De leerling kiest een onderwerp en krijgt een vraag. Hij schrijft alle vijf stappen zelf op: gegevens als grootheid, getal en eenheid (ook in een omgerekende eenheid goed), het gevraagde met eenheid, de formule (kiezen en kiezen wat links staat), de berekening en het antwoord. Met <i>Laat zien</i> vult het lab één stap in; zo kan de leerling begeleid inoefenen. Aan het eind staat hoeveel stappen hij zelf deed.</p>
+    <p><b>Symbolen en namen.</b> In de keuzelijsten staan alleen de symbolen, zoals in een formule. De namen erbij zijn extra hulp: standaard aan bij vmbo-basis, uit bij de andere niveaus (de leerling kan het aanzetten). Op het rekenblad en bij afgeronde stappen zijn de symbolen gemarkeerd: gegeven (blauw, onderstreept), gevraagd (vakkleur, omkaderd, altijd vooraan in de formule) en tussenuitkomst (paars, gestreept onderstreept).</p>
+    <p><b>Berekening.</b> Eerst de vraag of alle gegevens in de standaardeenheid staan (m, s, m/s, m/s², N, J, kg). Zo nee: eerst omrekenen. Daarna vult de leerling elke formule helemaal in, getal voor getal, en rekent hij uit. Het antwoord in de gevraagde eenheid (bijvoorbeeld km/h) volgt in stap 5.</p>
     <p><b>Hulp in Oefenen.</b> Met hulp: elke stap apart, hints zichtbaar, omrekenen als aparte tussenstap. Minder hulp: hints achter een knop, geen aparte rekenstap. Zelfstandig: alle vijf de vakken tegelijk, nakijken pas bij Controleer. Een fout geeft weer meer hulp. Bij een fout antwoord zoekt het lab de waarschijnlijke oorzaak: niet omgerekend, verkeerd omgeschreven, beginsnelheid vergeten, overbodig gegeven gebruikt, verkeerde g, tussenuitkomst als antwoord.</p>
     <p><b>Nakijken.</b> Komma en punt, spaties en 1,2·10^3 of 1,2e3 worden goed gelezen. Een antwoord binnen 1,5 % van de exacte uitkomst telt als goed; significante cijfers worden (nog) niet beoordeeld. Staat er een eenheid in de vraag, dan moet het antwoord in die eenheid. Bij havo/vwo vraagt een deel van de opgaven geen eenheid; dan is elke passende eenheid goed.</p>
     <p><b>Opgaven.</b> Alle opgaven zijn zelf geschreven en worden met toeval gemaakt: steeds andere getallen, eenheden, gevraagde grootheid en soms een gegeven dat je niet nodig hebt. Er is niets overgenomen uit Binas of een lesmethode, behalve tabelnummers, formules en constanten als feit.</p>
@@ -129,6 +145,14 @@ let NV=lees('niveau','gt');
 $('#niv').innerHTML=K.NIVEAUS.map(n=>`<option value="${n.id}" ${n.id===NV?'selected':''}>${n.naam}</option>`).join('');
 $('#niv').onchange=e=>{NV=e.target.value;bewaar('niveau',NV);R=null;Q=null;VR=null;render();};
 const BN=()=>K.binasVan(NV);
+// Namen bij de symbolen: extra hulp. Standaard aan bij vmbo-basis, uit bij de andere niveaus.
+let NAMEN=lees('namen',{});
+const toonNamen=()=>NAMEN[NV]??(NV==='bb');
+const ghLabel=k=>k==='g'?(toonNamen()?'valversnelling (g)':'g'):toonNamen()?K.grootheidTekst(k):K.GROOTHEDEN[k].sym;
+const ghSorteer=l=>toonNamen()?l:[...l].sort((a,b)=>(K.GROOTHEDEN[a]?.sym||a).localeCompare(K.GROOTHEDEN[b]?.sym||b,'nl',{sensitivity:'base'}));
+function namenSchakelaar(){return `<label class="namenkeuze"><input type="checkbox" id="namen" ${toonNamen()?'checked':''}> Toon de namen bij de symbolen (extra hulp)</label>`;}
+function koppelNamen(){const c=$('#namen');if(c)c.onchange=()=>{NAMEN[NV]=c.checked;bewaar('namen',NAMEN);render();};}
+const LEGENDA='<p class="legenda small"><span class="sym geg">s</span> gegeven · <span class="sym gevr">v</span> gevraagd · <span class="sym tus">F<sub>z</sub></span> tussenuitkomst</p>';
 
 /* ---------- het rekenblad (beeld rechts) ---------- */
 let vorigeTot=-1;
@@ -140,7 +164,7 @@ function blad(q,tot,nu,metUitkomst=true){
       <div class="inh ${nieuw?'nieuw':''}">${af?r.regels.map(x=>`<span>${x}</span>`).join(''):`<span class="leeg">${i===nu?'… nu bezig':'—'}</span>`}</div></div>`;}).join('');
   vorigeTot=tot;
 }
-function caption(f,t){$('#caption').innerHTML=`<div class="f">${f}</div><div class="hand">${t}</div>`;}
+function caption(f,t){$('#caption').innerHTML=`<div class="f">${f}</div><div class="hand">${t}</div>${LEGENDA}`;}
 
 /* ---------- tabbladen ---------- */
 let TAB='vrij';
@@ -178,13 +202,14 @@ function renderOefen(){
   $('#left').innerHTML=`<section class="card"><div class="kop"><h2>Leerpad</h2>
       <details class="info"><summary aria-label="Wat oefen je hier?"><span aria-hidden="true">?</span></summary><div><p>Je oefent steeds dezelfde vijf stappen: <b>gegeven</b>, <b>gevraagd</b>, <b>formule</b>, <b>berekening</b> en <b>antwoord</b>. Je gebruikt ${esc(BN().naam)}. Leg je eigen Binas erbij.</p></div></details></div>
     <p class="hand">Werk van boven naar beneden. Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder. Maak je een fout, dan krijg je weer meer hulp.</p>
-    <p class="small">Niveau: <b>${esc(K.niveau(NV).naam)}</b> · ${esc(BN().naam)}. Ander niveau? Kies het bovenaan.</p>
+    <p class="small">Niveau: <b>${esc(K.niveau(NV).naam)}</b> · ${esc(BN().naam)}. Ander niveau? Kies het bovenaan.</p>${namenSchakelaar()}
     <ol class="path">${LEVELS.map(l=>{const p=P[l.id]||{};return `<li class="${p.mastered?'mastered':''} ${l===next?'next':''}">
       <span class="lvnum">${p.mastered?'✓':l.nr}</span>
       <div class="lvtxt"><strong>${l.titel}</strong><span class="small">${l.desc}</span><span class="ex">${esc(voorbeeld(l))}</span></div>
       <div class="lvact"><button type="button" class="btn ${l===next?'':'sec'}" data-start="${l.id}">Start</button><span class="small">${p.mastered?'beheerst':p.best?`beste: ${p.best} van ${ROUND_LEN}`:'nog niet gedaan'}</span></div></li>`;}).join('')}</ol>
     <p class="small">Je voortgang blijft bewaard in deze browser, per niveau.</p></section>`;
   $('#left').querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>startRonde(b.dataset.start));
+  koppelNamen();
 }
 function startRonde(id){R={level:id,i:0,goed:0,fout:0,hints:0,support:'full',streak:0,res:[]};nieuweVraag();}
 function nieuweVraag(){
@@ -208,7 +233,7 @@ function opgaveHTML(q){
   return K.stukken(q).map(s=>s.t!=null?esc(s.t):`<mark class="geg">${esc(K.gegevenTekst(q.data[s.i]))}</mark>`).join('')+`<b class="slot">${esc(q.slot)}</b>`;
 }
 function grootheidOpties(q,gekozen,metNee){
-  return `<option value="">kies…</option>${K.groothedenKeuze(q).map(k=>`<option value="${k}" ${gekozen===k?'selected':''}>${esc(K.grootheidTekst(k))}</option>`).join('')}${metNee?`<option value="nee" ${gekozen==='nee'?'selected':''}>niet nodig</option>`:''}`;
+  return `<option value="">kies…</option>${ghSorteer(K.groothedenKeuze(q)).map(k=>`<option value="${k}" ${gekozen===k?'selected':''}>${esc(ghLabel(k))}</option>`).join('')}${metNee?`<option value="nee" ${gekozen==='nee'?'selected':''}>niet nodig</option>`:''}`;
 }
 const GEGFOUT={
   'leeg':(c)=>`Kies bij ${c} een grootheid of “niet nodig”.`,
@@ -275,21 +300,8 @@ function stapHTML(k,actief){
     return h+`<div class="fb" id="fb2" aria-live="polite"></div></section>`;
   }
   if(k===3){
-    const om=q.omreken,tus=q.keten.length>1;
-    const delen=[];
-    om.forEach((o,i)=>{const d=q.data[o.i];delen.push({id:'om'+i,label:`Reken ${K.gegevenTekst(d)} om naar ${o.naar}.`,goed:o.w,eh:o.naar,hint:omrekenHint()});});
-    if(tus){const c=K.constante('g',NV);delen.push({id:'tus',label:`Bereken F<sub>z</sub> = m ${K.niveau(NV).binas==='basis'?'×':'·'} g in N. Gebruik g = ${K.nl(c.w)} m/s² (Binas ${c.tabel}).`,goed:q.tussenSI,eh:'N',hint:`Vermenigvuldig de massa in kg met g.`});}
-    const s=q.keten.at(-1),si=K.SI[K.GROOTHEDEN[s.onb].dim];
-    delen.push({id:'uit',label:`Vul de getallen in de formule in en reken ${K.GROOTHEDEN[s.onb].html} uit in ${si}.`,goed:q.antwoordSI,eh:si,hint:`Gebruik de getallen in ${q.omreken.length?'de omgerekende':'de goede'} eenheid. Reken uit met je rekenmachine.`});
-    Q.delen=delen;
-    const tot=Math.min(Q.omStap,delen.length-1);
-    let h=`<section class="card step ${done?'done':''}">${kop(4,'Berekening')}<div class="invul">`;
-    delen.slice(0,done?delen.length:tot+1).forEach((d,i)=>{
-      const klaar=done||i<Q.omStap;
-      h+=`<div><label for="in_${d.id}">${d.label}</label>${!klaar?hint(d.hint):''}
-        <form class="antrij" data-deel="${i}"><input id="in_${d.id}" inputmode="decimal" autocomplete="off" ${klaar?`value="${K.nl(d.goed)}" disabled`:''}><span class="small" style="align-self:center">${d.eh}</span>${klaar?'':'<button class="btn">Controleer</button>'}</form></div>`;
-    });
-    return h+`</div><div class="fb" id="fb3" aria-live="polite"></div></section>`;
+    Q.B=Q.B||nieuweBer();if(done)berLaatZien(q,Q.B);
+    return `<section class="card step ${done?'done':''}">${kop(4,'Berekening')}${actief?hint(omrekenHint()):''}${berHTML(q,Q.B,actief)}</section>`;
   }
   if(k===4){
     const e=q.gevraagd;
@@ -362,20 +374,7 @@ function koppel(){
     fbZet('fb2','bad',`<b>Niet goed.</b> ${zelfde?`Deze vorm is goed, maar dan staat er niet ${K.GROOTHEDEN[q.keten[st].onb].html} links. Je wilt ${K.GROOTHEDEN[q.keten[st].onb].html} uitrekenen.`:(K.FORMULES[q.keten[st].f].fout[K.niveau(NV).binas].includes(v)?'Deze vorm is verkeerd omgeschreven. Kijk in Binas hoe de formule staat.':'Dat is een andere formule. Welke grootheden zijn gegeven en gevraagd?')}`);
   });
   // stap 4
-  $('#left').querySelectorAll('[data-deel]').forEach(f=>f.addEventListener('submit',e=>{
-    e.preventDefault();const i=+f.dataset.deel,d=Q.delen[i],inp=f.querySelector('input'),w=K.leesGetal(inp.value);
-    if(!Number.isFinite(w)){fbZet('fb3','hint','Vul een getal in.');return;}
-    if(K.dichtbij(w,d.goed)){
-      Q.omStap++;
-      if(Q.omStap>=Q.delen.length){stapGoed();return;}
-      render();document.querySelector(`#in_${Q.delen[Q.omStap].id}`)?.focus();return;
-    }
-    Q.fout=true;
-    let uitleg='Controleer je berekening.';
-    if(d.id.startsWith('om'))uitleg=K.dichtbij(w,d.goed/3600)||K.dichtbij(w,d.goed/60)||K.dichtbij(w,d.goed/1000)?'Je hebt gedeeld in plaats van vermenigvuldigd. Een grotere eenheid geeft meer kleine eenheden.':'Kijk welke factor erbij hoort: 1000, 60, 3600 of 3,6.';
-    else if(d.id==='uit'){const s=K.oorzaak(q,w,d.eh);uitleg=K.FOUTTEKST[s]||uitleg;}
-    fbZet('fb3','bad',`<b>Niet goed.</b> ${uitleg}`);
-  }));
+  if(stapNu()===3&&Q.B&&!Q.klaar)berKoppel(q,Q.B,{klaar:stapGoed,fout:()=>{Q.fout=true;},opnieuw:render});
   // stap 5
   $('#f4')&&stapNu()!=='alles'&&$('#f4').addEventListener('submit',e=>{
     e.preventDefault();
@@ -442,6 +441,81 @@ function renderResultaat(){
   $('#terug').onclick=()=>{R=null;render();};
 }
 
+
+/* ---------- Berekening (gedeeld door Oefenen en Vrij proberen) ----------
+   1. Ja/nee: staan de gegevens in de goede eenheid? 2. Zo nee: omrekenen. 3. Elke formule helemaal invullen en uitrekenen. */
+const nieuweBer=()=>({fase:'vraag',antw:null,om:{},inv:{},uit:{},link:0});
+const STANDAARD='m, s, m/s, m/s², N, J en kg';
+function berHTML(q,B,actief){
+  const st=K.invulStappen(q),dis=actief?'':'disabled';
+  let h='';
+  // 1. de ja/nee-vraag
+  h+=`<div class="bervraag"><p><b>Staan alle gegevens in de goede eenheid om de berekening uit te voeren?</b></p>
+    <p class="small">De goede eenheden zijn de standaardeenheden: ${STANDAARD}.</p>
+    <div class="choices" role="group" aria-label="Goede eenheid?">${['ja','nee'].map(a=>`<button type="button" class="opt ${B.antw===a?'ok':''}" data-ja="${a}" ${B.fase==='vraag'&&actief?'':'disabled'} aria-pressed="${B.antw===a}">${a==='ja'?'Ja':'Nee'}</button>`).join('')}</div></div>`;
+  // 2. omrekenen
+  if(B.antw==='nee'){
+    h+=`<div class="invul"><p><b>Reken om naar de standaardeenheid.</b></p>${q.omreken.map((o,i)=>{const d=q.data[o.i];return `<div class="antrij"><label for="bom${i}" style="flex:1 1 100%">${esc(K.gegevenTekst(d))} = … ${o.naar}</label>
+      <input id="bom${i}" data-bom="${i}" inputmode="decimal" autocomplete="off" value="${esc(B.om[i]??'')}" ${B.fase==='om'&&actief?'':'disabled'}><span class="small" style="align-self:center">${o.naar}</span><span class="mk" data-bomk="${i}"></span></div>`;}).join('')}</div>`;
+  }
+  // 3. invullen, formule voor formule
+  if(B.fase==='inv'||B.fase==='klaar'){
+    h+=`<p><b>Vul de getallen in de formule in en reken uit.</b>${q.keten.length>1?' Eerst de eerste formule, dan de tweede.':''}</p>`;
+    st.forEach((x,i)=>{
+      if(i>B.link&&B.fase!=='klaar')return;
+      const open=B.fase==='inv'&&i===B.link&&actief;
+      h+=`<div class="invulregel">${K.kleurFormule(x.links,x.rol)} = ${x.delen.map((d,j)=>d.t==='txt'?d.s:
+        `<input class="invak" data-slot="${i}_${j}" inputmode="decimal" autocomplete="off" aria-label="Getal voor ${esc(d.key==='dv'?'Δv':(K.GROOTHEDEN[d.key]?.naam||d.key))}" placeholder="${esc(d.s.replace(/<[^>]+>/g,''))}" value="${esc(B.inv[i+'_'+j]??'')}" ${open?'':'disabled'}>`).join('')}
+        = <input class="invak uit" data-uit="${i}" inputmode="decimal" autocomplete="off" aria-label="Uitkomst" value="${esc(B.uit[i]??'')}" ${open?'':'disabled'}> ${x.eh}</div>`;
+    });
+  }
+  if(actief&&B.fase!=='vraag')h+=`<div class="actions"><button type="button" class="btn" id="bcheck">Controleer</button></div>`;
+  return h+`<div class="fb" id="bfb" aria-live="polite"></div>`;
+}
+function berKoppel(q,B,{klaar,fout,opnieuw}){
+  const L=$('#left'),fb=(soort,html)=>{const f=$('#bfb');if(f){f.className='fb '+soort;f.innerHTML=html;}};
+  L.querySelectorAll('[data-ja]').forEach(b=>b.onclick=()=>{
+    const a=b.dataset.ja,goed=(a==='nee')===K.moetOmrekenen(q);
+    if(!goed){fout();b.classList.add('no');
+      fb('bad',a==='ja'?`<b>Niet goed.</b> Kijk nog eens naar de eenheden: ${q.omreken.map(o=>esc(K.gegevenTekst(q.data[o.i]))).join(', ')} ${q.omreken.length===1?'is geen standaardeenheid':'zijn geen standaardeenheden'}.`:`<b>Niet goed.</b> Alle gegevens staan al in een standaardeenheid (${STANDAARD}). Je hoeft niet om te rekenen.`);return;}
+    B.antw=a;B.fase=a==='nee'?'om':'inv';opnieuw();
+    (L.querySelector('[data-bom]:not([disabled]),.invak:not([disabled])')||{}).focus?.();});
+  L.querySelectorAll('[data-bom]').forEach(i=>i.oninput=()=>{B.om[i.dataset.bom]=i.value;});
+  L.querySelectorAll('[data-slot]').forEach(i=>i.oninput=()=>{B.inv[i.dataset.slot]=i.value;});
+  L.querySelectorAll('[data-uit]').forEach(i=>i.oninput=()=>{B.uit[i.dataset.uit]=i.value;});
+  L.querySelectorAll('[data-bom],.invak').forEach(i=>i.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#bcheck')?.click();}}));
+  const knop=$('#bcheck');if(!knop)return;
+  knop.onclick=()=>{
+    if(B.fase==='om'){
+      let ok=true;const z=[];
+      q.omreken.forEach((o,i)=>{const w=K.leesGetal(B.om[i]),g=K.dichtbij(w,o.w,0.005),m=L.querySelector(`[data-bomk="${i}"]`);m.className='mk '+(g?'ok':'no');m.textContent=g?'✓':'✗';
+        if(!g){ok=false;const d=q.data[o.i];z.push(`<li>${esc(K.gegevenTekst(d))}: ${!Number.isFinite(w)?'vul een getal in.':K.dichtbij(w,d.w/(o.w/d.w),0.01)?'je deelt in plaats van vermenigvuldigt (of andersom).':'kijk welke factor erbij hoort: 1000, 60, 3600 of 3,6.'}</li>`);}});
+      if(!ok){fout();fb('bad',`<b>Nog niet goed.</b><ul>${z.join('')}</ul>`);return;}
+      B.fase='inv';opnieuw();L.querySelector('.invak:not([disabled])')?.focus();return;
+    }
+    if(B.fase==='inv'){
+      const x=K.invulStappen(q)[B.link],z=[];let ok=true;
+      x.delen.forEach((d,j)=>{if(d.t!=='sym')return;const inp=L.querySelector(`[data-slot="${B.link}_${j}"]`),w=K.leesGetal(B.inv[B.link+'_'+j]);
+        const g=K.dichtbij(w,d.w,0.005);inp.classList.toggle('ok',g);inp.classList.toggle('no',!g);
+        if(!g){ok=false;const ruw=q.data.find(dd=>dd.g===d.key||(d.key==='s'&&dd.g==='h'));
+          const naam=d.key==='dv'?'Δv':(K.GROOTHEDEN[d.key]?.naam||d.key);
+          z.push(`<li>Bij ${esc(naam)}: ${!Number.isFinite(w)?'vul een getal in.':ruw&&K.dichtbij(w,ruw.w)&&!K.dichtbij(w,d.w)?'gebruik de omgerekende waarde.':d.key==='dv'?'Δv is de eindsnelheid min de beginsnelheid.':d.key==='g'?'gebruik g uit jouw Binas.':d.key==='F'&&q.keten.length>1?'gebruik je tussenuitkomst F<sub>z</sub>.':'dit getal hoort niet bij deze grootheid.'}</li>`);}});
+      const wu=K.leesGetal(B.uit[B.link]),gu=K.dichtbij(wu,x.uit),iu=L.querySelector(`[data-uit="${B.link}"]`);
+      iu.classList.toggle('ok',gu);iu.classList.toggle('no',!gu);
+      if(ok&&!gu){z.push(`<li>De getallen zijn goed ingevuld, maar de uitkomst klopt niet. Reken het nog eens uit.</li>`);}
+      if(!ok||!gu){fout();fb('bad',`<b>Nog niet goed.</b><ul>${z.join('')}</ul>`);return;}
+      if(B.link<q.keten.length-1){B.link++;opnieuw();L.querySelector('.invak:not([disabled])')?.focus();return;}
+      B.fase='klaar';klaar();
+    }
+  };
+}
+function berLaatZien(q,B){
+  B.antw=K.moetOmrekenen(q)?'nee':'ja';
+  q.omreken.forEach((o,i)=>{B.om[i]=K.nl(o.w,4);});
+  K.invulStappen(q).forEach((x,i)=>{x.delen.forEach((d,j)=>{if(d.t==='sym')B.inv[i+'_'+j]=K.nl(d.w,4);});B.uit[i]=K.nl(x.uit,4);});
+  B.link=q.keten.length-1;B.fase='klaar';
+}
+
 /* ---------- Vrij proberen: vrij oefenen met één vraag, alle vijf stappen zelf ---------- */
 // Geen score. De leerling kiest een onderwerp en krijgt een vraag. Per stap vult hij alles zelf in.
 // Met "Laat zien" vult het lab die stap in: zo kun je begeleid inoefenen.
@@ -450,23 +524,23 @@ let VR=null,VONDERWERP=lees('vrij-onderwerp','mix');
 const legeRij=()=>({g:'',w:'',e:''});
 function vrijNieuw(){
   const q=K.maakVraag(VONDERWERP,NV);
-  VR={q,stap:0,rijen:[legeRij(),legeRij()],gevr:{g:'',e:''},formules:[{f:'',onb:''}],ber:{},ant:{w:'',e:''},getoond:[],klaar:false};
+  VR={q,stap:0,rijen:[legeRij(),legeRij()],gevr:{g:'',e:''},formules:[{f:'',onb:''}],B:nieuweBer(),ant:{w:'',e:''},getoond:[],klaar:false};
   vorigeTot=0;
 }
 const alleEenheden=()=>Object.keys(K.EENHEDEN);
 const GROOTHEDEN_VRIJ=['s','t','v','vb','ve','a','F','Fz','W','m','h','T','g'];
 const ghNaam=k=>k==='g'?'valversnelling (g)':K.grootheidTekst(k);
-function ghOpties(gekozen,lijst=GROOTHEDEN_VRIJ){return `<option value="">grootheid…</option>${lijst.map(k=>`<option value="${k}" ${k===gekozen?'selected':''}>${esc(ghNaam(k))}</option>`).join('')}`;}
+function ghOpties(gekozen,lijst=GROOTHEDEN_VRIJ){return `<option value="">grootheid…</option>${ghSorteer(lijst).map(k=>`<option value="${k}" ${k===gekozen?'selected':''}>${esc(ghLabel(k))}</option>`).join('')}`;}
 function ehOpties(gekozen){return `<option value="">eenheid…</option>${alleEenheden().map(e=>`<option ${e===gekozen?'selected':''}>${e}</option>`).join('')}`;}
 function vrijKop(i,titel){const af=i<VR.stap||VR.klaar,get=VR.getoond[i];
   return `<h3><span class="num">${i+1}</span>${titel}${af?` <span class="small" style="font-family:var(--font-body,inherit);font-weight:400">${get?'(laten zien)':'✓ zelf gedaan'}</span>`:''}</h3>`;}
-function vrijKnoppen(i){return VR.stap===i&&!VR.klaar?`<div class="actions"><button type="button" class="btn" data-vc="${i}">Controleer</button><button type="button" class="btn sec" data-vz="${i}">Laat zien</button></div><div class="fb" id="vfb${i}" aria-live="polite"></div>`:'';}
+function vrijKnoppen(i){return VR.stap===i&&!VR.klaar&&i!==3?`<div class="actions"><button type="button" class="btn" data-vc="${i}">Controleer</button><button type="button" class="btn sec" data-vz="${i}">Laat zien</button></div><div class="fb" id="vfb${i}" aria-live="polite"></div>`:'';}
 function renderVrij(){
   if(!VR||VR.q.nv!==NV)vrijNieuw();
   const q=VR.q,b=BN(),bk=K.niveau(NV).binas,dis=i=>(i<VR.stap||VR.klaar)?'disabled':'';
   let h=`<section class="card"><div class="kop"><h2>Vrij proberen</h2>
       <details class="info"><summary aria-label="Hoe werkt dit?"><span aria-hidden="true">?</span></summary><div><p>Je krijgt een vraag. Schrijf zelf de vijf stappen op: gegeven, gevraagd, formule, berekening en antwoord. Na elke stap klik je op <b>Controleer</b>. Lukt het niet? Met <b>Laat zien</b> vult het lab die stap voor je in. Er is geen score.</p></div></details></div>
-    <p>Hier is geen score. Kies een onderwerp en werk de vraag helemaal zelf uit, stap voor stap.</p>
+    <p>Hier is geen score. Kies een onderwerp en werk de vraag helemaal zelf uit, stap voor stap.</p>${namenSchakelaar()}
     <div class="pick"><div class="picklabel">Kies een onderwerp</div>
       <div class="pickrow"><select id="vond" aria-label="Onderwerp">${[['mix','Alles door elkaar'],...K.FAMILIES.map(f=>[f.id,f.titel])].map(([v,t])=>`<option value="${v}" ${v===VONDERWERP?'selected':''}>${t}</option>`).join('')}</select>
       <button type="button" class="btn" id="vnieuw" style="min-width:auto;padding:0 16px;font-size:1rem">Nieuwe vraag</button></div></div>
@@ -474,37 +548,36 @@ function renderVrij(){
   // stap 1: gegevens
   h+=`<section class="card step ${VR.stap>0?'done':''}">${vrijKop(0,'Gegeven: schrijf op wat je weet')}
     ${VR.stap===0?`<p class="hand">Kies bij elk gegeven de grootheid, vul het getal in en kies de eenheid. Zoek de grootheid op in Binas ${b.grootheden}. Een getal dat je niet nodig hebt, schrijf je niet op.</p>`:''}
-    ${VR.rijen.map((r,i)=>`<div class="geg3" data-rij="${i}">
-      <select data-rg="${i}" aria-label="Grootheid ${i+1}" ${dis(0)}>${ghOpties(r.g)}</select>
+    ${VR.stap>0?`<div class="afregels">${VR.rijen.map(r=>`<div>${K.kleurSym(r.g,'geg')} = ${esc(r.w)} ${esc(r.e)}</div>`).join('')}</div>`:VR.rijen.map((r,i)=>`<div class="geg3" data-rij="${i}">
+      <select data-rg="${i}" aria-label="Grootheid ${i+1}">${ghOpties(r.g)}</select>
       <span aria-hidden="true">=</span>
-      <input data-rw="${i}" inputmode="decimal" autocomplete="off" aria-label="Getal ${i+1}" value="${esc(r.w)}" ${dis(0)}>
-      <select data-re="${i}" aria-label="Eenheid ${i+1}" ${dis(0)}>${ehOpties(r.e)}</select>
-      ${VR.stap===0&&!VR.klaar?`<button type="button" class="link" data-rx="${i}" aria-label="Rij ${i+1} weghalen">✕</button>`:'<span class="mk" data-rmk="'+i+'"></span>'}</div>`).join('')}
+      <input data-rw="${i}" inputmode="decimal" autocomplete="off" aria-label="Getal ${i+1}" value="${esc(r.w)}">
+      <select data-re="${i}" aria-label="Eenheid ${i+1}">${ehOpties(r.e)}</select>
+      <button type="button" class="link" data-rx="${i}" aria-label="Regel ${i+1} weghalen">✕</button></div>`).join('')}
     ${VR.stap===0&&!VR.klaar?'<p><button type="button" class="btn sec" id="vrij-rij">+ Gegeven toevoegen</button></p>':''}
     ${vrijKnoppen(0)}</section>`;
   // stap 2: gevraagd
   if(VR.stap>=1)h+=`<section class="card step ${VR.stap>1?'done':''}">${vrijKop(1,'Gevraagd: wat moet je uitrekenen?')}
     ${VR.stap===1?'<p class="hand">Kies de grootheid en de eenheid waarin je het antwoord geeft. Lees de laatste zin van de opgave.</p>':''}
-    <div class="geg3"><select id="vg-g" aria-label="Gevraagde grootheid" ${dis(1)}>${ghOpties(VR.gevr.g,GROOTHEDEN_VRIJ.filter(k=>k!=='g'))}</select><span aria-hidden="true">=</span><span class="vraagteken">?</span>
-      <select id="vg-e" aria-label="Eenheid van het antwoord" ${dis(1)}>${ehOpties(VR.gevr.e)}</select><span></span></div>
+    ${VR.stap>1?`<div class="afregels"><div>${K.kleurSym(VR.gevr.g,'gevr')} = ? ${esc(VR.gevr.e)}</div></div>`:`<div class="geg3"><select id="vg-g" aria-label="Gevraagde grootheid">${ghOpties(VR.gevr.g,GROOTHEDEN_VRIJ.filter(k=>k!=='g'))}</select><span aria-hidden="true">=</span><span class="vraagteken">?</span>
+      <select id="vg-e" aria-label="Eenheid van het antwoord">${ehOpties(VR.gevr.e)}</select><span></span></div>`}
     ${vrijKnoppen(1)}</section>`;
   // stap 3: formule
   if(VR.stap>=2)h+=`<section class="card step ${VR.stap>2?'done':''}">${vrijKop(2,'Formule: zoek hem op en schrijf hem om')}
     ${VR.stap===2?`<p class="hand">Kies de formule. Kies dan welke grootheid links van het =-teken moet staan. De formules staan in Binas ${bk==='b7'?'tabel 35':'tabel 7'}. Soms heb je twee formules nodig.</p>`:''}
-    ${VR.formules.map((x,i)=>{const F=K.FORMULES[x.f];return `<div class="geg3 form3">
+    ${VR.stap>2?`<div class="afregels">${VR.formules.map((x,i)=>`<div class="vorm uitkomst">${K.kleurFormule(K.FORMULES[x.f].vorm[bk][x.onb],K.rollen(q,i))}</div>`).join('')}</div>`:''}
+    ${VR.stap>2?'':VR.formules.map((x,i)=>{const F=K.FORMULES[x.f];return `<div class="geg3 form3">
       <select data-ff="${i}" aria-label="Formule ${i+1}" ${dis(2)}><option value="">formule…</option>${Object.entries(K.FORMULES).map(([k,f])=>`<option value="${k}" ${k===x.f?'selected':''}>${esc(f.naam)}</option>`).join('')}</select>
       <span class="small">links:</span>
-      <select data-fo="${i}" aria-label="Wat staat links in formule ${i+1}" ${dis(2)||(!F?'disabled':'')}><option value="">grootheid…</option>${F?Object.keys(F.vorm[bk]).map(k=>`<option value="${k}" ${k===x.onb?'selected':''}>${esc(K.GROOTHEDEN[k].naam)} (${K.GROOTHEDEN[k].sym})</option>`).join(''):''}</select>
+      <select data-fo="${i}" aria-label="Wat staat links in formule ${i+1}" ${dis(2)||(!F?'disabled':'')}><option value="">grootheid…</option>${F?Object.keys(F.vorm[bk]).map(k=>`<option value="${k}" ${k===x.onb?'selected':''}>${esc(ghLabel(k))}</option>`).join(''):''}</select>
       <span class="vorm uitkomst">${F&&x.onb?F.vorm[bk][x.onb]:''}</span></div>`;}).join('')}
     ${VR.stap===2&&!VR.klaar?`<p>${VR.formules.length<2?'<button type="button" class="btn sec" id="vrij-f2">+ Nog een formule</button>':'<button type="button" class="btn sec" id="vrij-f1">− Eén formule</button>'}</p>`:''}
     ${vrijKnoppen(2)}</section>`;
   // stap 4: berekening
-  if(VR.stap>=3){const D=K.rekenDelen(q);
+  if(VR.stap>=3){VR.B=VR.B||nieuweBer();
     h+=`<section class="card step ${VR.stap>3?'done':''}">${vrijKop(3,'Berekening')}
-    ${VR.stap===3?`<p class="hand">${q.omreken.length?'Reken eerst om naar de standaardeenheid (m, s, m/s, N, J). ':''}${q.keten.length>1?'Reken eerst F<sub>z</sub> uit en gebruik die als F. ':''}Vul de getallen in de formule in en reken uit.</p>`:''}
-    <div class="invul">${D.map(d=>`<div class="antrij"><label for="vb-${d.id}" style="flex:1 1 100%">${d.soort==='om'?'Omrekenen: ':d.soort==='tus'?'Tussenuitkomst: ':'Uitkomst: '}${d.tekst}</label>
-      <input id="vb-${d.id}" data-vb="${d.id}" inputmode="decimal" autocomplete="off" value="${esc(VR.ber[d.id]??'')}" ${dis(3)}><span class="small" style="align-self:center">${d.eh}</span><span class="mk" data-bmk="${d.id}"></span></div>`).join('')}</div>
-    ${vrijKnoppen(3)}</section>`;}
+    ${berHTML(q,VR.B,VR.stap===3&&!VR.klaar)}
+    ${VR.stap===3&&!VR.klaar?'<div class="actions"><button type="button" class="btn sec" data-vz="3">Laat zien</button></div>':''}</section>`;}
   // stap 5: antwoord
   if(VR.stap>=4)h+=`<section class="card step ${VR.klaar?'done':''}">${vrijKop(4,'Antwoord met eenheid')}
     ${VR.stap===4&&!VR.klaar?'<p class="hand">Schrijf het antwoord op in de eenheid die gevraagd is. Kan het kloppen?</p>':''}
@@ -521,6 +594,7 @@ function renderVrij(){
 }
 function vrijKoppel(){
   const q=VR.q;
+  koppelNamen();
   $('#vond').onchange=e=>{VONDERWERP=e.target.value;bewaar('vrij-onderwerp',VONDERWERP);vrijNieuw();renderVrij();};
   $('#vnieuw').onclick=()=>{vrijNieuw();renderVrij();$('#vnieuw').focus();};
   $('#vnieuw2')&&($('#vnieuw2').onclick=()=>{vrijNieuw();renderVrij();$('#vnieuw').focus();});
@@ -536,12 +610,12 @@ function vrijKoppel(){
   L.querySelectorAll('[data-fo]').forEach(s=>s.onchange=()=>{VR.formules[+s.dataset.fo].onb=s.value;renderVrij();L.querySelector(`[data-fo="${s.dataset.fo}"]`)?.focus();});
   $('#vrij-f2')&&($('#vrij-f2').onclick=()=>{VR.formules.push({f:'',onb:''});renderVrij();});
   $('#vrij-f1')&&($('#vrij-f1').onclick=()=>{VR.formules.pop();renderVrij();});
-  L.querySelectorAll('[data-vb]').forEach(s=>s.oninput=()=>{VR.ber[s.dataset.vb]=s.value;});
+  if(VR.stap===3&&VR.B&&!VR.klaar)berKoppel(q,VR.B,{klaar:vrijVerder,fout:()=>{},opnieuw:renderVrij});
   $('#va-w')&&($('#va-w').oninput=e=>{VR.ant.w=e.target.value;});
   $('#va-e')&&($('#va-e').onchange=e=>{VR.ant.e=e.target.value;});
   L.querySelectorAll('[data-vc]').forEach(b=>b.onclick=()=>vrijControleer(+b.dataset.vc));
   L.querySelectorAll('[data-vz]').forEach(b=>b.onclick=()=>vrijLaatZien(+b.dataset.vz));
-  L.querySelectorAll('input').forEach(i=>i.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();L.querySelector(`[data-vc="${VR.stap}"]`)?.click();}}));
+  L.querySelectorAll('[data-rw],#va-w').forEach(i=>i.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();L.querySelector(`[data-vc="${VR.stap}"]`)?.click();}}));
 }
 function vrijVerder(){VR.stap++;if(VR.stap>4){VR.stap=4;VR.klaar=true;}renderVrij();
   const s=document.querySelectorAll('#left .card.step');(VR.klaar?$('#vnieuw2'):s[s.length-1]?.querySelector('select,input'))?.focus();}
@@ -559,13 +633,6 @@ function vrijControleer(i){
   if(i===2){const r=K.kijkFormulesNa(q,VR.formules);if(r.goed)return vrijVerder();
     const z=r.res.map((x,k)=>x==='goed'?'':`<li>Formule ${k+1}: ${K.VRIJ_FOUT[x]}</li>`).join('');
     return fb('bad',`<b>Nog niet goed.</b><ul>${z}${r.teWeinig&&r.res.every(x=>x==='goed')?'<li>Je hebt nog een formule nodig. Wat moet je eerst uitrekenen?</li>':''}${r.teVeel?'<li>Je hebt hier maar één formule nodig.</li>':''}</ul>`);}
-  if(i===3){const D=K.rekenDelen(q);let alles=true;const z=[];
-    D.forEach(d=>{const w=K.leesGetal(VR.ber[d.id]),ok=K.dichtbij(w,d.goed);const m=$(`[data-bmk="${d.id}"]`);m.className='mk '+(ok?'ok':'no');m.textContent=ok?'✓':'✗';
-      if(!ok){alles=false;if(!Number.isFinite(w))z.push(`<li>${d.tekst}: vul een getal in.</li>`);
-        else if(d.soort==='om')z.push(`<li>${d.tekst}: kijk welke factor erbij hoort (1000, 60, 3600 of 3,6).</li>`);
-        else if(d.soort==='uit')z.push(`<li>${d.tekst}: ${K.FOUTTEKST[K.oorzaak(q,w,d.eh)]}</li>`);
-        else z.push(`<li>${d.tekst}: vermenigvuldig de massa met g uit jouw Binas.</li>`);}});
-    if(alles)return vrijVerder();return fb('bad',`<b>Nog niet goed.</b><ul>${z.join('')}</ul>`);}
   if(i===4){const r=K.kijkAntwoordNa(q,VR.ant.w,VR.ant.e);if(r.goed)return vrijVerder();return fb(r.soort==='geen-getal'||r.soort==='geen-eenheid'?'hint':'bad',`${K.FOUTTEKST[r.soort]}`);}
 }
 function vrijLaatZien(i){
@@ -573,7 +640,7 @@ function vrijLaatZien(i){
   if(i===0)VR.rijen=q.data.filter(d=>d.g).map(d=>({g:d.g==='s'&&q.keten.length>1?'h':d.g,w:K.nl(d.w),e:d.e})).concat((q.constanten||[]).map(k=>({g:k,w:K.nl(K.constante(k,NV).w),e:K.constante(k,NV).eenheid})));
   if(i===1)VR.gevr={g:q.gevraagd.g,e:q.gevraagd.e};
   if(i===2)VR.formules=q.keten.map(s=>({f:s.f,onb:s.onb}));
-  if(i===3)K.rekenDelen(q).forEach(d=>{VR.ber[d.id]=K.nl(d.goed,4);});
+  if(i===3)berLaatZien(q,VR.B||(VR.B=nieuweBer()));
   if(i===4)VR.ant={w:K.nl(q.antwoord),e:q.gevraagd.e};
   vrijVerder();
 }

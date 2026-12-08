@@ -157,3 +157,20 @@ test('vrij proberen: zelf ingevulde gegevens, gevraagd en formules nakijken',()=
   assert.equal(K.kijkFormulesNa(q,[{f:'snelheid',onb:'s'}]).res[0],'verkeerde-vorm');
   assert.equal(K.kijkFormulesNa(q,[{f:'arbeid',onb:'W'}]).res[0],'andere-formule');
 });
+
+test('formules: symbolen herkennen, kleuren en invullen',()=>{
+  const t=K.tokens('a = (v<sub>e</sub> − v<sub>b</sub>) / t').filter(x=>x.t==='sym').map(x=>x.key);
+  assert.deepEqual(t,['a','ve','vb','t']);
+  assert.deepEqual(K.tokens('a = Δv / Δt').filter(x=>x.t==='sym').map(x=>x.key),['a','dv','t']);
+  assert.deepEqual(K.tokens('F<sub>z</sub> = m · g').filter(x=>x.t==='sym').map(x=>x.key),['Fz','m','g']);
+  for(const nv of NV)for(let i=0;i<200;i++){
+    const q=K.maakVraag('mix',nv),st=K.invulStappen(q);
+    assert.equal(st.length,q.keten.length);
+    assert.ok(K.dichtbij(st.at(-1).uit,q.antwoordSI,1e-9),K.vraagTekst(q));
+    st.forEach(s=>s.delen.filter(d=>d.t==='sym').forEach(d=>assert.ok(Number.isFinite(d.w),`${d.key} zonder waarde: ${K.vraagTekst(q)}`)));
+    // het gevraagde staat vooraan in de laatste formule en is gekleurd als gevraagd
+    const f=K.kleurFormule(K.vorm(q.keten.at(-1).f,q.keten.at(-1).onb,nv),K.rollen(q,q.keten.length-1));
+    assert.ok(f.startsWith('<span class="sym gevr"'),f);
+    assert.ok(f.includes('class="sym geg"'),f);
+  }
+});
