@@ -11,6 +11,8 @@ import sys
 from pathlib import Path
 
 MAP = Path(__file__).resolve().parents[3] / 'site' / 'nederlands' / 'grammaticalab'
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / 'tools'))
+from over_onderdeel import voeg_toe as over_onderdeel   # blok 'Over dit onderdeel' per deellab
 
 # id, bestandsnaam, titel, groep, ondertitel, beschrijving (ook voor zoekmachines)
 DEELLABS = [
@@ -22,6 +24,10 @@ DEELLABS = [
      'Oefen het bijvoeglijk naamwoord: klik de bijvoeglijke naamwoorden aan in echte zinnen, met uitleg en hints op drie niveaus.'),
     ('vn', 'voornaamwoord', 'Voornaamwoord', 'Woordsoorten', 'woordsoort',
      'Oefen het voornaamwoord: klik de voornaamwoorden aan in echte zinnen en zie welke soort het is, met uitleg en hints op drie niveaus.'),
+    ('ww', 'werkwoord', 'Werkwoord', 'Woordsoorten', 'woordsoort',
+     'Oefen het werkwoord: klik alle werkwoorden aan in echte zinnen, ook de werkwoorden achteraan, met uitleg en hints op drie niveaus.'),
+    ('vz', 'voorzetsel', 'Voorzetsel', 'Woordsoorten', 'woordsoort',
+     'Oefen het voorzetsel: klik de voorzetsels aan in echte zinnen, zoals in, op, naar en met, met uitleg en hints op drie niveaus.'),
     ('pv', 'persoonsvorm', 'Persoonsvorm', 'Zinsdelen', 'zinsdeel',
      'Oefen de persoonsvorm: zoek de persoonsvorm in echte zinnen met de tijdproef, met uitleg en hints op drie niveaus.'),
     ('wg', 'werkwoordelijk-gezegde', 'Werkwoordelijk gezegde', 'Zinsdelen', 'zinsdeel',
@@ -45,6 +51,7 @@ def maak(basis, lab):
     oid, _, titel, _, soort, beschrijving = lab
     t = basis
     t = vervang(t, '<title>Grammatica: alles – Nederlands</title>', f'<title>{titel} – Nederlands</title>')
+    t = vervang(t, 'href="https://jtreinders.nl/nederlands/grammaticalab/index.html">', f'href="https://jtreinders.nl/nederlands/grammaticalab/{lab[1]}.html">')
     start = t.index('<meta name="description" content="')
     einde = t.index('">', start)
     t = t[:start] + f'<meta name="description" content="{beschrijving}' + t[einde:]
@@ -77,7 +84,7 @@ def main():
     fout = 0
     for lab in DEELLABS:
         pad = MAP / f'{lab[1]}.html'
-        nieuw = maak(basis, lab)
+        nieuw = over_onderdeel(f'nederlands/grammaticalab/{lab[1]}.html', maak(basis, lab))
         if check:
             if not pad.exists() or pad.read_text(encoding='utf-8') != nieuw:
                 print(f'niet actueel: {pad.name}')

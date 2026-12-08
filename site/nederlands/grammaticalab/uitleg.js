@@ -66,6 +66,35 @@ export const ONDERWERPEN = [
       '<i>De</i>, <i>het</i> en <i>een</i> voor een zelfstandig naamwoord zijn lidwoorden, geen voornaamwoorden.'
     ],
     hint: ['Zoek woorden die naar iemand of iets verwijzen zonder het te noemen: ik, hem, mijn, dit, wie, iemand.', 'Kijk ook naar woorden voor een zelfstandig naamwoord die geen lidwoord zijn: mijn, deze, elke.'] },
+  { id: 'ww', naam: 'Werkwoord', groep: 'Woordsoorten', kort: 'ww', soort: 'woordsoort',
+    vraag: 'Klik alle werkwoorden aan.',
+    def: 'Een werkwoord zegt wat iemand doet of wat er gebeurt: <i>lopen</i>, <i>denken</i>, <i>regenen</i>. Een werkwoord kun je <b>vervoegen</b>: je kunt er verschillende vormen van maken. <i>Bouwen</i>: bouw, bouwt, bouwde, gebouwd.',
+    stappen: [
+      'Zoek eerst de persoonsvorm: zet de zin in een andere tijd. Het werkwoord dat verandert, is een werkwoord.',
+      'Zoek daarna de andere werkwoorden. Ze staan vaak achteraan: een hele werkwoord (<i>gaan zwemmen</i>) of een voltooid deelwoord (<i>heeft gebakken</i>).',
+      'Twijfel je? Probeer het woord te vervoegen: ik …, hij …, gisteren … . Lukt dat? Dan is het een werkwoord.'
+    ],
+    letop: [
+      'Ook <i>hebben</i>, <i>zijn</i>, <i>worden</i>, <i>zullen</i>, <i>kunnen</i>, <i>willen</i> en <i>moeten</i> zijn werkwoorden.',
+      'Staat er <i>het</i> of <i>dat</i> voor, dan is het geen werkwoord meer maar een zelfstandig naamwoord: <i>het zwemmen</i>.',
+      '<i>Zijn</i> en <i>haar</i> kunnen ook voornaamwoorden zijn: <i>zijn fiets</i>, <i>haar tas</i>.',
+      '<i>Te</i> voor een werkwoord is zelf geen werkwoord.'
+    ],
+    hint: ['Zet de zin in een andere tijd. Welke woorden veranderen? Kijk ook achteraan in de zin.', 'Welke woorden kun je vervoegen: ik …, hij …, gisteren …?'] },
+  { id: 'vz', naam: 'Voorzetsel', groep: 'Woordsoorten', kort: 'vz', soort: 'woordsoort',
+    vraag: 'Klik alle voorzetsels aan.',
+    def: 'Een voorzetsel staat vóór een woordgroep en geeft vaak een <b>plaats</b>, <b>richting</b> of <b>tijd</b> aan: <i><b>in</b> de tas</i>, <i><b>naar</b> school</i>, <i><b>na</b> de les</i>. Andere voorzetsels: met, van, voor, op, onder, door, over, zonder, bij, tot.',
+    stappen: [
+      'Zoek woordgroepen met een zelfstandig naamwoord of voornaamwoord: <i>de tafel</i>, <i>school</i>, <i>mij</i>.',
+      'Kijk welk woord ervoor staat en iets zegt over plaats, richting, tijd of hoe: <i>op</i> de tafel, <i>naar</i> school, <i>met</i> mij.',
+      'Controleer met de doosproef: kun je het woord gebruiken in <i>De kat zit … de doos</i>? Veel voorzetsels passen daar (in, op, onder, naast, achter).'
+    ],
+    letop: [
+      'Niet elk voorzetsel past in de doosproef: <i>van</i>, <i>met</i>, <i>over</i> en <i>tijdens</i> zijn ook voorzetsels.',
+      'In <i>Hij belt zijn moeder op</i> hoort <i>op</i> bij het werkwoord opbellen. Dan is het geen voorzetsel. Zulke zinnen staan niet in de oefeningen.',
+      'Een voorzetsel staat bijna altijd vóór een woordgroep. In de oefeningen staat er altijd een woordgroep achter.'
+    ],
+    hint: ['Zoek een woord vóór een woordgroep: in, op, naar, met, van, voor, na …', 'Zegt het woord iets over waar, waarheen, wanneer of met wie?'] },
   { id: 'pv', naam: 'Persoonsvorm', groep: 'Zinsdelen', kort: 'pv', soort: 'zinsdeel',
     vraag: 'Klik de persoonsvorm aan.',
     def: 'De persoonsvorm is het werkwoord dat verandert als je de tijd of het onderwerp verandert. Elke zin heeft één persoonsvorm.',
@@ -177,6 +206,16 @@ export const VOORBEELDEN = {
     v('Mijn nieuwe fiets heeft een rode bel.', 'vbzwlbz.', { y: '0b' }),
     v('De soep is heet.', 'lzwb.')
   ],
+  ww: [
+    v('Mijn broer heeft een taart gebakken.', 'vzwlzw.', { y: '0b', v: 2 }),
+    v('Wij willen morgen gaan zwemmen.', 'vwdww.', { y: '0p', v: 1 }),
+    v('Het zwemmen kost veel tijd.', 'lzwtz.', { v: 2 })
+  ],
+  vz: [
+    v('De kat springt op de tafel.', 'lzwplz.'),
+    v('Na school fiets ik met Sara naar huis.', 'pzwvpepz.', { y: '3p' }),
+    v('Jasper belt zijn oma vanavond op.', 'zwvzdd.', { y: '2b' })
+  ],
   vn: [
     v('Hij geeft haar zijn telefoon.', 'vwvvz.', { y: '0p2p3b' }),
     v('Wie heeft dit gemaakt?', 'vwvw.', { y: '0v2a' }),
@@ -203,7 +242,7 @@ export function antwoord(s, doel) {
     case 'og': return s.o;
     case 'lv': return s.l || [];
     case 'mv': return s.m || [];
-    default: { const c = { zn: 'ze', lw: 'l', bn: 'b', vn: 'v' }[doel]; return s.p.map((x, i) => c.includes(x) ? i : -1).filter(i => i >= 0); }
+    default: { const c = { zn: 'ze', lw: 'l', bn: 'b', vn: 'v', ww: 'w', vz: 'p' }[doel]; return s.p.map((x, i) => c.includes(x) ? i : -1).filter(i => i >= 0); }
   }
 }
 export const woorden = (s, ids) => [...ids].sort((a, b) => a - b).map(i => s.t[i]).join(' ');
@@ -227,7 +266,7 @@ export function vraagMv(s) { return `Aan of voor wie ${gezegdeMet(s, [klein(s, s
 
 // Volgorde van de stappen per onderwerp (met de meeste hulp).
 export const ROUTE = { pv: ['pv'], wg: ['pv', 'wg'], og: ['wg', 'og'], lv: ['wg', 'og', 'lv'], mv: ['wg', 'og', 'lv', 'mv'],
-  zn: ['zn'], lw: ['zn', 'lw'], bn: ['zn', 'bn'], vn: ['vn'] };
+  zn: ['zn'], lw: ['zn', 'lw'], bn: ['zn', 'bn'], vn: ['vn'], ww: ['ww'], vz: ['vz'] };
 
 // Subtype van een zelfstandig naamwoord: e = eigennaam, z = soortnaam.
 export const SUBTYPE = { e: 'eigennaam', z: 'soortnaam' };
@@ -251,6 +290,8 @@ export function waarom(s, doel) {
     case 'zn': return `Zelfstandige naamwoorden: <b>${a.map(i => s.t[i]).join(', ')}</b>. ${subtypeLijst(s, a)}.`;
     case 'lw': return a.length ? `Lidwoorden: <b>${a.map(i => s.t[i]).join(', ')}</b>.` : 'Er staat geen lidwoord in deze zin.';
     case 'bn': return `Bijvoeglijke naamwoorden: <b>${a.map(i => s.t[i]).join(', ')}</b>. Ze zeggen hoe iets of iemand is.`;
+    case 'ww': return `Werkwoorden: <b>${a.map(i => s.t[i]).join(', ')}</b>. Je kunt ze vervoegen: in een andere tijd of bij een ander onderwerp zetten.`;
+    case 'vz': return !a.length ? 'In deze zin staat geen voorzetsel.' : `Voorzetsels: <b>${a.map(i => s.t[i]).join(', ')}</b>. Ze staan vóór een woordgroep en zeggen vaak iets over plaats, richting of tijd.`;
     case 'vn': return `Voornaamwoorden: ${a.map(i => `<b>${s.t[i]}</b>${s.y[i] ? ` (${VNSOORT[s.y[i]]})` : ''}`).join(', ')}.`;
   }
   return '';
@@ -298,6 +339,21 @@ export function stappen(s, doel) {
       st.push({ titel: 'Zoek de zelfstandige naamwoorden', tekst: `De zelfstandige naamwoorden zijn: <b>${antwoord(s, 'zn').map(i => s.t[i]).join(', ')}</b>.`, markeer: { zn: antwoord(s, 'zn') } });
       const b = antwoord(s, 'bn');
       st.push({ titel: 'Welk woord zegt hoe het is?', tekst: `<b>${b.map(i => s.t[i]).join(', ')}</b> ${b.length === 1 ? 'zegt' : 'zeggen'} hoe iets of iemand is. ${b.length === 1 ? 'Dat is een bijvoeglijk naamwoord' : 'Dat zijn bijvoeglijke naamwoorden'}.`, markeer: { zn: antwoord(s, 'zn'), bn: b } });
+      break; }
+    case 'ww': {
+      const a = antwoord(s, 'ww');
+      if (Number.isInteger(s.v) && a.includes(s.v)) st.push({ titel: 'Zoek de persoonsvorm', tekst: `Zet de zin in een andere tijd. Het werkwoord dat verandert, is de persoonsvorm: <b>${s.t[s.v]}</b>. Dat is altijd een werkwoord.`, markeer: { ww: [s.v] } });
+      const rest = a.filter(i => i !== s.v);
+      st.push({ titel: rest.length ? 'Zoek de andere werkwoorden' : 'Zijn er meer werkwoorden?', tekst: rest.length ? `Kijk ook achteraan in de zin. <b>${rest.map(i => s.t[i]).join(', ')}</b> ${rest.length === 1 ? 'is ook een werkwoord' : 'zijn ook werkwoorden'}: je kunt ${rest.length === 1 ? 'het' : 'ze'} vervoegen.` : 'In deze zin staat geen ander werkwoord.', markeer: { ww: a } });
+      const znWw = s.t.map((w, i) => i > 0 && s.p[i] === 'z' && /en$/.test(w) && /^(het|dat|dit)$/i.test(s.t[i - 1]) ? i : -1).filter(i => i >= 0);
+      if (znWw.length) st.push({ titel: 'Let op', tekst: `<b>${znWw.map(i => s.t[i]).join(', ')}</b> staat na <i>${s.t[znWw[0] - 1].toLowerCase()}</i>. Hier is het geen werkwoord, maar een zelfstandig naamwoord.`, markeer: { ww: a, zn: znWw } });
+      break; }
+    case 'vz': {
+      const a = antwoord(s, 'vz');
+      if (!a.length) { st.push({ titel: 'Zoek de voorzetsels', tekst: 'In deze zin staat geen voorzetsel. Geen enkel woord staat vóór een woordgroep en zegt iets over plaats, richting of tijd. Een woord achteraan dat bij het werkwoord hoort (opbellen: belt … op) is geen voorzetsel.', markeer: {} }); break; }
+      st.push({ titel: 'Zoek de voorzetsels', tekst: `Kijk welk woord vóór een woordgroep staat en iets zegt over plaats, richting, tijd of met wie: <b>${a.map(i => s.t[i]).join(', ')}</b>.`, markeer: { vz: a } });
+      const groep = i => { const w = [s.t[i]]; for (let j = i + 1; j < s.t.length && j <= i + 4 && 'lbvtzed'.includes(s.p[j]); j++) { w.push(s.t[j]); if ('zev'.includes(s.p[j])) break; } return w.join(' '); };
+      st.push({ titel: 'Controleer', tekst: `Achter elk voorzetsel staat een woordgroep: ${a.map(i => `<i>${groep(i)}</i>`).join(', ')}.`, markeer: { vz: a } });
       break; }
     case 'vn': {
       const a = antwoord(s, 'vn');
