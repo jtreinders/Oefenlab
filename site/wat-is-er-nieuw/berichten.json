@@ -1,5 +1,85 @@
 [
   {
+    "id": "2026-12-materialen",
+    "publicatiedatum": "2026-12-07",
+    "vak": "scheikunde",
+    "type": "nieuw",
+    "titel": "Nieuw: Materialen",
+    "omschrijving": "Waarom breekt keramiek en buigt een metaal? Verklaar eigenschappen uit de opbouw, lees een materiaalkaart en ontwerp een composiet dat stijf én licht is.",
+    "onderdeel": "Materialen",
+    "url": "scheikunde/materialen/"
+  },
+  {
+    "id": "2026-12-zouten-vwo",
+    "publicatiedatum": "2026-12-07",
+    "vak": "scheikunde",
+    "type": "verbeterd",
+    "titel": "Zouten nu ook voor havo en vwo",
+    "omschrijving": "Het Zoutenlab heeft een havo/vwo-deel: hydraten en kristalwater, de concentratie van ionen, een oplossing maken en (vwo) rekenen aan neerslagen.",
+    "onderdeel": "Zouten (havo/vwo)",
+    "url": "scheikunde/zouten/vwo.html"
+  },
+  {
+    "id": "2026-12-analyse",
+    "publicatiedatum": "2026-12-07",
+    "vak": "scheikunde",
+    "type": "nieuw",
+    "titel": "Nieuw: Analysetechnieken",
+    "omschrijving": "Welke stof is het, en hoeveel zit erin? Lees massaspectra en IR-spectra, gebruik een ijklijn en bereken een gehalte uit een titratie.",
+    "onderdeel": "Analysetechnieken",
+    "url": "scheikunde/analyse/"
+  },
+  {
+    "id": "2026-12-industriele-chemie",
+    "publicatiedatum": "2026-12-07",
+    "vak": "scheikunde",
+    "type": "nieuw",
+    "titel": "Nieuw: Industriële chemie",
+    "omschrijving": "Lees een blokschema van een echte fabriek, met recycling en massastromen. Reken aan rendement, atoomeconomie en E-factor en ontdek welk proces het groenst is.",
+    "onderdeel": "Industriële chemie",
+    "url": "scheikunde/industriele-chemie/"
+  },
+  {
+    "id": "2026-12-organische-reacties",
+    "publicatiedatum": "2026-12-07",
+    "vak": "scheikunde",
+    "type": "nieuw",
+    "titel": "Nieuw: Organische reacties",
+    "omschrijving": "Oefen substitutie, additie, eliminatie, kraken en verbranding. Je ziet welke producten ontstaan, met naam en structuurformule. Voor vwo ook de oxidatie van alkanolen.",
+    "onderdeel": "Organische reacties",
+    "url": "scheikunde/organische-reacties/"
+  },
+  {
+    "id": "biochemie",
+    "publicatiedatum": "2026-12-07",
+    "vak": "scheikunde",
+    "type": "nieuw",
+    "titel": "Nieuw: Chemie van het leven voor havo en vwo",
+    "omschrijving": "Bouw een vet uit drie vetzuren, koppel suikers tot zetmeel, bekijk hoe een eiwit vouwt en maak de tweede streng van een stukje DNA.",
+    "onderdeel": "Chemie van het leven",
+    "url": "scheikunde/biochemie/"
+  },
+  {
+    "id": "redox",
+    "publicatiedatum": "2026-12-07",
+    "vak": "scheikunde",
+    "type": "nieuw",
+    "titel": "Nieuw: Redoxreacties voor havo en vwo",
+    "omschrijving": "Zie de elektronen van de reductor naar de oxidator vliegen. Zoek met de redoxtabel de sterkste oxidator en reductor en stel totaalreacties op, ook in zuur milieu.",
+    "onderdeel": "Redoxreacties",
+    "url": "scheikunde/redox/"
+  },
+  {
+    "id": "polymeren",
+    "publicatiedatum": "2026-12-07",
+    "vak": "scheikunde",
+    "type": "nieuw",
+    "titel": "Nieuw: Polymeren voor havo en vwo",
+    "omschrijving": "Maak esters en splits ze weer met water. Bouw additie- en condensatiepolymeren met hun herhalingseenheid, ontdek waarom een thermoharder niet smelt en koppel aminozuren tot een eiwit.",
+    "onderdeel": "Polymeren",
+    "url": "scheikunde/polymeren/"
+  },
+  {
     "id": "reactiesnelheid-vwo",
     "publicatiedatum": "2026-12-02",
     "vak": "scheikunde",
