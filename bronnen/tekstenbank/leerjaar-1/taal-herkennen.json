@@ -2433,7 +2433,12 @@
       "uitgeschreven_brontekst": false,
       "primair_tekstdoel": "register herkennen",
       "paar_id": "TH-LJ1-REGISTER-001",
-      "situatie": "Een leesboek langer lenen"
+      "situatie": "Een leesboek langer lenen",
+      "markeringen": {
+        "aanhef": "Geachte medewerker,",
+        "afsluiting": "Met vriendelijke groet,",
+        "woordkeuze": "Ik zou graag"
+      }
     },
     {
       "id": "TH-LJ1-REGISTER-001-I",
@@ -2467,7 +2472,12 @@
       "uitgeschreven_brontekst": false,
       "primair_tekstdoel": "register herkennen",
       "paar_id": "TH-LJ1-REGISTER-001",
-      "situatie": "Een leesboek langer lenen"
+      "situatie": "Een leesboek langer lenen",
+      "markeringen": {
+        "aanhef": "Hoi,",
+        "afsluiting": "Groetjes!",
+        "woordkeuze": "Ik wil"
+      }
     },
     {
       "id": "TH-LJ1-REGISTER-002-F",
@@ -2501,7 +2511,12 @@
       "uitgeschreven_brontekst": false,
       "primair_tekstdoel": "register herkennen",
       "paar_id": "TH-LJ1-REGISTER-002",
-      "situatie": "Tien minuten later op de training"
+      "situatie": "Tien minuten later op de training",
+      "markeringen": {
+        "aanhef": "Beste trainer,",
+        "afsluiting": "Mijn excuses voor het ongemak.",
+        "woordkeuze": "is vertraagd"
+      }
     },
     {
       "id": "TH-LJ1-REGISTER-002-I",
@@ -2535,7 +2550,12 @@
       "uitgeschreven_brontekst": false,
       "primair_tekstdoel": "register herkennen",
       "paar_id": "TH-LJ1-REGISTER-002",
-      "situatie": "Tien minuten later op de training"
+      "situatie": "Tien minuten later op de training",
+      "markeringen": {
+        "aanhef": "Hoi,",
+        "afsluiting": "Sorry!",
+        "woordkeuze": "is laat"
+      }
     },
     {
       "id": "TH-LJ1-REGISTER-003-F",
@@ -2569,7 +2589,12 @@
       "uitgeschreven_brontekst": false,
       "primair_tekstdoel": "register herkennen",
       "paar_id": "TH-LJ1-REGISTER-003",
-      "situatie": "Een bidon terugvinden"
+      "situatie": "Een bidon terugvinden",
+      "markeringen": {
+        "aanhef": "Geachte conciërge,",
+        "aanspreekvorm": "Wilt u",
+        "woordkeuze": "na de gymles"
+      }
     },
     {
       "id": "TH-LJ1-REGISTER-003-I",
@@ -2603,7 +2628,12 @@
       "uitgeschreven_brontekst": false,
       "primair_tekstdoel": "register herkennen",
       "paar_id": "TH-LJ1-REGISTER-003",
-      "situatie": "Een bidon terugvinden"
+      "situatie": "Een bidon terugvinden",
+      "markeringen": {
+        "aanhef": "Hoi,",
+        "aanspreekvorm": "Laat je",
+        "woordkeuze": "na gym"
+      }
     },
     {
       "id": "TH-LJ1-REGISTER-004-F",
@@ -2637,7 +2667,12 @@
       "uitgeschreven_brontekst": false,
       "primair_tekstdoel": "register herkennen",
       "paar_id": "TH-LJ1-REGISTER-004",
-      "situatie": "De starttijd van een rondleiding"
+      "situatie": "De starttijd van een rondleiding",
+      "markeringen": {
+        "aanhef": "Geachte medewerker,",
+        "aanspreekvorm": "kunt u",
+        "afsluiting": "Bij voorbaat dank."
+      }
     },
     {
       "id": "TH-LJ1-REGISTER-004-I",
@@ -2671,7 +2706,12 @@
       "uitgeschreven_brontekst": false,
       "primair_tekstdoel": "register herkennen",
       "paar_id": "TH-LJ1-REGISTER-004",
-      "situatie": "De starttijd van een rondleiding"
+      "situatie": "De starttijd van een rondleiding",
+      "markeringen": {
+        "aanhef": "Hoi,",
+        "aanspreekvorm": "weet je",
+        "afsluiting": "Alvast bedankt!"
+      }
     },
     {
       "id": "TH-LJ1-REGISTER-005-F",
@@ -2705,7 +2745,12 @@
       "uitgeschreven_brontekst": false,
       "primair_tekstdoel": "register herkennen",
       "paar_id": "TH-LJ1-REGISTER-005",
-      "situatie": "Een bestand opnieuw sturen"
+      "situatie": "Een bestand opnieuw sturen",
+      "markeringen": {
+        "aanhef": "Beste contactpersoon,",
+        "aanspreekvorm": "Kunt u",
+        "woordkeuze": "bij voorkeur"
+      }
     },
     {
       "id": "TH-LJ1-REGISTER-005-I",
@@ -2739,7 +2784,12 @@
       "uitgeschreven_brontekst": false,
       "primair_tekstdoel": "register herkennen",
       "paar_id": "TH-LJ1-REGISTER-005",
-      "situatie": "Een bestand opnieuw sturen"
+      "situatie": "Een bestand opnieuw sturen",
+      "markeringen": {
+        "aanhef": "Hoi,",
+        "aanspreekvorm": "Stuur je",
+        "woordkeuze": "liefst"
+      }
     },
     {
       "id": "TH-LJ1-REGISTER-006-F",
@@ -2773,7 +2823,14 @@
       "uitgeschreven_brontekst": false,
       "primair_tekstdoel": "register herkennen",
       "paar_id": "TH-LJ1-REGISTER-006",
-      "situatie": "Afmelden voor de schoonmaakactie"
+      "situatie": "Afmelden voor de schoonmaakactie",
+      "markeringen": {
+        "aanhef": "Geachte organisator,",
+        "woordkeuze": [
+          "hierbij meld ik mij af",
+          "niet beschikbaar"
+        ]
+      }
     },
     {
       "id": "TH-LJ1-REGISTER-006-I",
@@ -2807,7 +2864,14 @@
       "uitgeschreven_brontekst": false,
       "primair_tekstdoel": "register herkennen",
       "paar_id": "TH-LJ1-REGISTER-006",
-      "situatie": "Afmelden voor de schoonmaakactie"
+      "situatie": "Afmelden voor de schoonmaakactie",
+      "markeringen": {
+        "aanhef": "Hoi,",
+        "woordkeuze": [
+          "niet meedoen",
+          "geen tijd"
+        ]
+      }
     },
     {
       "id": "TH-LJ1-REGISTER-007-F",
@@ -2841,7 +2905,15 @@
       "uitgeschreven_brontekst": false,
       "primair_tekstdoel": "register herkennen",
       "paar_id": "TH-LJ1-REGISTER-007",
-      "situatie": "Een afspraak verzetten"
+      "situatie": "Een afspraak verzetten",
+      "markeringen": {
+        "aanhef": "Geachte medewerker,",
+        "aanspreekvorm": "verzoek ik u",
+        "woordkeuze": [
+          "wegens",
+          "Is dat mogelijk?"
+        ]
+      }
     },
     {
       "id": "TH-LJ1-REGISTER-007-I",
@@ -2875,7 +2947,14 @@
       "uitgeschreven_brontekst": false,
       "primair_tekstdoel": "register herkennen",
       "paar_id": "TH-LJ1-REGISTER-007",
-      "situatie": "Een afspraak verzetten"
+      "situatie": "Een afspraak verzetten",
+      "markeringen": {
+        "aanhef": "Hoi,",
+        "woordkeuze": [
+          "al een andere afspraak",
+          "verzetten"
+        ]
+      }
     },
     {
       "id": "TH-LJ1-REGISTER-008-F",
@@ -2909,7 +2988,14 @@
       "uitgeschreven_brontekst": false,
       "primair_tekstdoel": "register herkennen",
       "paar_id": "TH-LJ1-REGISTER-008",
-      "situatie": "Een stoel voor een presentatie"
+      "situatie": "Een stoel voor een presentatie",
+      "markeringen": {
+        "aanhef": "Beste beheerder,",
+        "woordkeuze": [
+          "mag ik",
+          "Na afloop"
+        ]
+      }
     },
     {
       "id": "TH-LJ1-REGISTER-008-I",
@@ -2943,7 +3029,15 @@
       "uitgeschreven_brontekst": false,
       "primair_tekstdoel": "register herkennen",
       "paar_id": "TH-LJ1-REGISTER-008",
-      "situatie": "Een stoel voor een presentatie"
+      "situatie": "Een stoel voor een presentatie",
+      "markeringen": {
+        "aanhef": "Hoi,",
+        "woordkeuze": [
+          "kan ik",
+          "pakken"
+        ],
+        "leesteken": "!"
+      }
     }
   ],
   "verdieping": [

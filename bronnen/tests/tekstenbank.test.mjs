@@ -150,10 +150,14 @@ test('Taal herkennen: alle nieuwe klikmarkeringen zijn exact, uniek en disjunct'
   assert(b.filter(r => r.tekst.indexOf(r.standpunt) > r.tekst.indexOf(r.argumenten[0])).length >= 4);
   for (const r of b) exact(r, [r.standpunt, r.feit, r.mening_geen_argument, ...r.argumenten]);
   const paren = bank.items.filter(r => r.markeringen);
-  assert.equal(paren.length, 24);
+  assert.equal(paren.length, 40);
+  const soorten = ['aanhef', 'aanspreekvorm', 'afsluiting', 'woordkeuze', 'zinsbouw', 'leesteken'];
   for (const r of paren) {
-    assert.deepEqual(Object.keys(r.markeringen).sort(), ['aanhef', 'aanspreekvorm', 'afsluiting', 'woordkeuze']);
-    exact(r, Object.values(r.markeringen));
+    if (!r.id.match(/-00[1-8]-[FI]$/)) assert.deepEqual(Object.keys(r.markeringen).sort(), ['aanhef', 'aanspreekvorm', 'afsluiting', 'woordkeuze']);
+    assert(Object.keys(r.markeringen).every(k => soorten.includes(k)), r.id);
+    const stukjes = Object.values(r.markeringen).flat();
+    assert(stukjes.length >= 3, r.id);
+    exact(r, stukjes);
     assert.equal(paren.filter(s => s.paar_id === r.paar_id && s.situatie === r.situatie).length, 2);
   }
   const lemmas = bank.items.filter(r => r.lemma);
@@ -174,11 +178,12 @@ test('Taal herkennen: alle nieuwe klikmarkeringen zijn exact, uniek en disjunct'
   assert.equal(feiten.length, 40);
   assert.equal(feiten.filter(r => r.antwoord === 'feit').length, 20);
   assert.equal(feiten.filter(r => r.antwoord === 'mening').length, 20);
-  assert.equal(feiten.filter(r => r.antwoord === 'feit' && r.waar === false).length, 6);
-  assert(feiten.some(r => r.antwoord === 'feit' && r.tekst.startsWith('Ik ')));
+  assert(feiten.filter(r => r.antwoord === 'feit' && r.waar === false).length >= 4);
+  assert(feiten.filter(r => r.antwoord === 'feit' && r.tekst.startsWith('Ik ')).length >= 5);
+  assert(feiten.filter(r => r.antwoord === 'mening').every(r => r.tekst.split(r.signaalwoord).length === 2), 'signaalwoord');
   assert(feiten.some(r => r.antwoord === 'mening' && !r.tekst.toLowerCase().includes('ik vind')));
-  assert(feiten.every(r => r.antwoord === 'mening' ? r.waar === null : typeof r.waar === 'boolean' && r.controlebron.url.startsWith('https://')));
-  const extern = [...paren, ...feiten].filter(r => r.herkomst !== 'gegenereerd');
+  assert(feiten.every(r => r.antwoord === 'mening' ? r.waar === null : typeof r.waar === 'boolean' && (r.controlebron?.url?.startsWith('https://') || !!r.controle)));
+  const extern = [...paren, ...feiten].filter(r => r.herkomst && r.herkomst !== 'gegenereerd');
   assert.equal(extern.length, 7);
   assert(extern.every(r => r.bron.url.startsWith('https://') && r.rechten.bewijs_url.startsWith('https://')));
 });

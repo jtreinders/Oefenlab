@@ -2804,11 +2804,11 @@
       "publicatievorm": "originele-oefentekst",
       "id": "TH-LJ1-LETTERLIJK-016",
       "lemma_id": "TH-LJ1-LEMMA-008",
-      "tekst": "De fysiotherapeut schoof een zacht kussen onder de knie zodat het been goed lag.",
+      "tekst": "Daan had een zacht kussentje onder de knie, zodat hij niet op de harde vloer knielde.",
       "doelfrase_in_tekst": "onder de knie",
       "antwoord": "letterlijk",
       "referentieniveau_inschatting": "1F–2F",
-      "uitleg": "De woordgroep beschrijft hier wat er echt gebeurt in deze situatie."
+      "uitleg": "Het kussentje ligt echt onder zijn knie. Het gaat hier niet over iets goed kunnen."
     },
     {
       "herkomst": "gegenereerd",
@@ -2940,15 +2940,12 @@
       "uitgeschreven_brontekst": false,
       "publicatievorm": "originele-oefentekst",
       "id": "TH-FM-021",
-      "tekst": "De Eerste Kamer heeft 75 zetels.",
+      "tekst": "Ik heb gisteren twee uur getraind.",
       "antwoord": "feit",
       "waar": true,
-      "uitleg": "Het aantal zetels staat in de zetelverdeling van het parlement. Er zijn 75 zetels.",
+      "uitleg": "Je kunt dit nagaan, bijvoorbeeld bij de trainer of op een sporthorloge. Het zegt niets over wat de schrijver ergens van vindt.",
       "referentieniveau_inschatting": "1F–2F",
-      "controlebron": {
-        "titel": "Rijksoverheid • Zetelverdeling Parlement",
-        "url": "https://www.rijksoverheid.nl/themas/overheid-en-democratie/parlement/zetelverdeling-parlement"
-      }
+      "controle": "over de schrijver zelf, na te gaan in de situatie"
     },
     {
       "herkomst": "gegenereerd",
@@ -2974,7 +2971,8 @@
       "antwoord": "mening",
       "waar": null,
       "uitleg": "De tijd is precies, maar wat ‘genoeg’ is, beoordeel je hier zelf.",
-      "referentieniveau_inschatting": "1F–2F"
+      "referentieniveau_inschatting": "1F–2F",
+      "signaalwoord": "meer dan genoeg"
     },
     {
       "herkomst": "gegenereerd",
@@ -3062,7 +3060,8 @@
       "antwoord": "mening",
       "waar": null,
       "uitleg": "‘Eerlijker’ is hier een beoordeling; er staat geen afgesproken maat waarmee je het kunt controleren.",
-      "referentieniveau_inschatting": "1F–2F"
+      "referentieniveau_inschatting": "1F–2F",
+      "signaalwoord": "eerlijker"
     },
     {
       "herkomst": "gegenereerd",
@@ -3088,7 +3087,8 @@
       "antwoord": "mening",
       "waar": null,
       "uitleg": "De ringen kun je bekijken, maar welke planeet de mooiste is, hangt af van je smaak.",
-      "referentieniveau_inschatting": "1F–2F"
+      "referentieniveau_inschatting": "1F–2F",
+      "signaalwoord": "mooiste"
     },
     {
       "herkomst": "gegenereerd",
@@ -3114,7 +3114,8 @@
       "antwoord": "mening",
       "waar": null,
       "uitleg": "‘Beste’ is hier een oordeel: iemand anders zit bijvoorbeeld liever vooraan of uit de zon.",
-      "referentieniveau_inschatting": "1F–2F"
+      "referentieniveau_inschatting": "1F–2F",
+      "signaalwoord": "beste"
     },
     {
       "herkomst": "gegenereerd",
@@ -3140,7 +3141,8 @@
       "antwoord": "mening",
       "waar": null,
       "uitleg": "De zin klinkt stellig, maar het gaat om de reactie op het einde. Andere kijkers kunnen het een mooi einde vinden.",
-      "referentieniveau_inschatting": "1F–2F"
+      "referentieniveau_inschatting": "1F–2F",
+      "signaalwoord": "stelt teleur"
     },
     {
       "herkomst": "gegenereerd",
@@ -3226,7 +3228,8 @@
       "antwoord": "mening",
       "waar": null,
       "uitleg": "‘Fijnste’ is een voorkeur. Welke route het kortst is, zou je wel kunnen meten.",
-      "referentieniveau_inschatting": "1F–2F"
+      "referentieniveau_inschatting": "1F–2F",
+      "signaalwoord": "fijnste"
     },
     {
       "herkomst": "gegenereerd",
@@ -3282,7 +3285,8 @@
       "antwoord": "mening",
       "waar": null,
       "uitleg": "Wat een boek goed of spannend maakt, kun je verschillend beoordelen.",
-      "referentieniveau_inschatting": "1F–2F"
+      "referentieniveau_inschatting": "1F–2F",
+      "signaalwoord": "goed"
     },
     {
       "herkomst": "gegenereerd",
@@ -3308,7 +3312,8 @@
       "antwoord": "mening",
       "waar": null,
       "uitleg": "Met ‘prettiger’ vergelijkt de spreker het gevoel bij twee keuzes, zonder vaste meetlat.",
-      "referentieniveau_inschatting": "1F–2F"
+      "referentieniveau_inschatting": "1F–2F",
+      "signaalwoord": "prettiger"
     },
     {
       "herkomst": "gegenereerd",
@@ -3334,7 +3339,8 @@
       "antwoord": "mening",
       "waar": null,
       "uitleg": "Het getal klinkt precies, maar ‘verdient’ geeft een oordeel over wat eerlijk is.",
-      "referentieniveau_inschatting": "1F–2F"
+      "referentieniveau_inschatting": "1F–2F",
+      "signaalwoord": "verdient"
     },
     {
       "herkomst": "gegenereerd",
@@ -3360,7 +3366,8 @@
       "antwoord": "mening",
       "waar": null,
       "uitleg": "‘Hoort’ zegt hoe de schrijver wil dat het gaat, niet wanneer de school nu uit is.",
-      "referentieniveau_inschatting": "1F–2F"
+      "referentieniveau_inschatting": "1F–2F",
+      "signaalwoord": "hoort"
     },
     {
       "herkomst": "gegenereerd",
@@ -3416,7 +3423,8 @@
       "antwoord": "mening",
       "waar": null,
       "uitleg": "‘Moet’ geeft aan wat de schrijver wil. De huidige openingstijden zouden wel controleerbaar zijn.",
-      "referentieniveau_inschatting": "1F–2F"
+      "referentieniveau_inschatting": "1F–2F",
+      "signaalwoord": "moet"
     },
     {
       "herkomst": "gegenereerd",
@@ -3442,7 +3450,8 @@
       "antwoord": "mening",
       "waar": null,
       "uitleg": "‘Zonde’ geeft aan dat de schrijver de kast graag wil houden, niet wat er feitelijk mee gebeurt.",
-      "referentieniveau_inschatting": "1F–2F"
+      "referentieniveau_inschatting": "1F–2F",
+      "signaalwoord": "zonde"
     },
     {
       "herkomst": "gegenereerd",
@@ -3528,7 +3537,8 @@
       "antwoord": "mening",
       "waar": null,
       "uitleg": "Het zoutgehalte is meetbaar, maar ‘veel te zout’ zegt hier hoe iemand de soep beoordeelt.",
-      "referentieniveau_inschatting": "1F–2F"
+      "referentieniveau_inschatting": "1F–2F",
+      "signaalwoord": "veel te zout"
     },
     {
       "herkomst": "gegenereerd",
@@ -3610,15 +3620,12 @@
       "uitgeschreven_brontekst": false,
       "publicatievorm": "originele-oefentekst",
       "id": "TH-FM-033",
-      "tekst": "De Tweede Kamer heeft tweehonderd zetels.",
+      "tekst": "Ik ben dit schooljaar elf keer te laat gekomen.",
       "antwoord": "feit",
-      "waar": false,
-      "uitleg": "Kijk naar de officiële zetelverdeling: de Tweede Kamer telt 150 zetels en geen tweehonderd.",
+      "waar": true,
+      "uitleg": "School houdt bij wie te laat komt. Daar kun je dit controleren. Dat de zin met ik begint, maakt het nog geen mening.",
       "referentieniveau_inschatting": "1F–2F",
-      "controlebron": {
-        "titel": "Rijksoverheid • Zetelverdeling Parlement",
-        "url": "https://www.rijksoverheid.nl/themas/overheid-en-democratie/parlement/zetelverdeling-parlement"
-      }
+      "controle": "over de schrijver zelf, na te gaan in de situatie"
     },
     {
       "herkomst": "gegenereerd",
@@ -3644,7 +3651,8 @@
       "antwoord": "mening",
       "waar": null,
       "uitleg": "Mooier is een oordeel over uiterlijk. Je kunt de kleuren zien, maar niet meten welke kleur mooier is.",
-      "referentieniveau_inschatting": "1F–2F"
+      "referentieniveau_inschatting": "1F–2F",
+      "signaalwoord": "mooier"
     },
     {
       "herkomst": "gegenereerd",
@@ -3670,7 +3678,8 @@
       "antwoord": "mening",
       "waar": null,
       "uitleg": "‘Ik vind het fijn’ vertelt hoe de spreker de pauze beleeft. Een ander kan dit anders ervaren.",
-      "referentieniveau_inschatting": "1F–2F"
+      "referentieniveau_inschatting": "1F–2F",
+      "signaalwoord": "Ik vind"
     },
     {
       "herkomst": "authentiek",
@@ -3694,15 +3703,12 @@
       "uitgeschreven_brontekst": true,
       "publicatievorm": "authentiek",
       "id": "TH-FM-003",
-      "tekst": "De Nederlandse bevolking kiest rechtstreeks de 150 leden van de Tweede Kamer.",
+      "tekst": "Ik woon op vijf minuten fietsen van school.",
       "antwoord": "feit",
       "waar": true,
-      "uitleg": "Het aantal en de verkiezing zijn te controleren. Kiesgerechtigden stemmen rechtstreeks op de kandidaten; de Tweede Kamer heeft 150 zetels.",
+      "uitleg": "Je kunt de fietstijd meten met een klok. Het is dus een feit, ook al gaat het over de schrijver zelf.",
       "referentieniveau_inschatting": "1F–2F",
-      "controlebron": {
-        "titel": "Rijksoverheid • Zetelverdeling Parlement",
-        "url": "https://www.rijksoverheid.nl/themas/overheid-en-democratie/parlement/zetelverdeling-parlement"
-      }
+      "controle": "over de schrijver zelf, na te gaan in de situatie"
     },
     {
       "herkomst": "vertaald",
@@ -3758,15 +3764,12 @@
       "uitgeschreven_brontekst": true,
       "publicatievorm": "authentiek",
       "id": "TH-FM-005",
-      "tekst": "Bevrijdingsdag valt altijd op 5 mei, ook als 5 mei een zondag of religieuze dag is.",
+      "tekst": "Ik heb in de zomervakantie drie boeken gelezen.",
       "antwoord": "feit",
       "waar": true,
-      "uitleg": "De Rijksoverheid vermeldt de vaste datum van Bevrijdingsdag. Dit gaat niet over wat iemand van die dag vindt.",
+      "uitleg": "Dit kun je nagaan, bijvoorbeeld in de leeslijst of bij de bibliotheek. Er staat geen mening in.",
       "referentieniveau_inschatting": "1F–2F",
-      "controlebron": {
-        "titel": "Rijksoverheid • Bevrijdingsdag 5 mei",
-        "url": "https://www.rijksoverheid.nl/themas/overheid-en-democratie/tweede-wereldoorlog/bevrijdingsdag-5-mei"
-      }
+      "controle": "over de schrijver zelf, na te gaan in de situatie"
     },
     {
       "herkomst": "gegenereerd",
@@ -3792,7 +3795,8 @@
       "antwoord": "mening",
       "waar": null,
       "uitleg": "‘Van mij mag’ geeft een persoonlijke voorkeur. Het zegt niets over hoe vaak dit echt gebeurt.",
-      "referentieniveau_inschatting": "1F–2F"
+      "referentieniveau_inschatting": "1F–2F",
+      "signaalwoord": "Van mij mag"
     },
     {
       "herkomst": "gegenereerd",
@@ -3848,7 +3852,8 @@
       "antwoord": "mening",
       "waar": null,
       "uitleg": "‘Saai’ drukt een persoonlijke beoordeling uit; een klasgenoot kan het juist rustig vinden.",
-      "referentieniveau_inschatting": "1F–2F"
+      "referentieniveau_inschatting": "1F–2F",
+      "signaalwoord": "saai"
     },
     {
       "herkomst": "vertaald",
@@ -3966,7 +3971,8 @@
       "antwoord": "mening",
       "waar": null,
       "uitleg": "Je kunt de lengte of kleur van de brug controleren; ‘lelijk’ is een oordeel.",
-      "referentieniveau_inschatting": "1F–2F"
+      "referentieniveau_inschatting": "1F–2F",
+      "signaalwoord": "lelijk"
     },
     {
       "herkomst": "gegenereerd",
@@ -3992,7 +3998,8 @@
       "antwoord": "mening",
       "waar": null,
       "uitleg": "‘Ongezellig’ beoordeelt de sfeer. Niet iedereen zal stilte hetzelfde ervaren.",
-      "referentieniveau_inschatting": "1F–2F"
+      "referentieniveau_inschatting": "1F–2F",
+      "signaalwoord": "ongezellig"
     },
     {
       "herkomst": "gegenereerd",
@@ -4018,7 +4025,8 @@
       "antwoord": "mening",
       "waar": null,
       "uitleg": "‘Liever’ maakt duidelijk welke keuze de schrijver de voorkeur geeft.",
-      "referentieniveau_inschatting": "1F–2F"
+      "referentieniveau_inschatting": "1F–2F",
+      "signaalwoord": "Liever"
     },
     {
       "herkomst": "gegenereerd",

@@ -76,8 +76,10 @@ Er is geen wijziging aan het lab of de Nederlandse leestekstencatalogus.
   `argumenten` en `feit` (bij fictieve situaties: controleerbaar binnen
   die situatie). De 24 nieuwe registerteksten hebben per tekst de
   `markeringen` `aanhef`, `aanspreekvorm`, `afsluiting`, `woordkeuze`.
-  Filter voor klikopgaven op aanwezigheid van deze nieuwe velden; laat de
-  acht oude betogen en acht oude paren bruikbaar voor niet-gemarkeerde oefeningen.
+  De acht oude paren hebben ook `markeringen` (3 of 4 fragmenten; niet elke
+  oude tekst heeft een aanspreekvorm of afsluiting, en een waarde mag een lijst
+  zijn, zoals twee keer `woordkeuze`). De acht oude betogen hebben geen
+  `mening_geen_argument`; hun overige zinnen zijn toelichting.
 - Vaste formuleringen: `opdracht.modelantwoord` is de juiste betekenis;
   `afleiders` bevat drie foute betekenissen (`tekst`, `soort`), waaronder
   de letterlijke lezing. Hussel de vier opties in het lab, want de bron
@@ -90,6 +92,9 @@ Er is geen wijziging aan het lab of de Nederlandse leestekstencatalogus.
   `antwoord: "feit"` betekent toetsbaarheid van de bewering, terwijl `waar`
   aangeeft of die klopt; een onware bewering is niet ineens een mening.
   `controlebron` is bewijs om te controleren, niet automatisch de tekstbron.
+  Elke mening heeft een `signaalwoord` (letterlijk, één keer in de zin). Feiten
+  over de schrijver zelf ("Ik heb gisteren twee uur getraind.") hebben geen
+  `controlebron` maar een veld `controle`.
 - Zoek markeringen hoofdlettergevoelig in de onbewerkte `tekst`, vóór
   het toevoegen van opmaak. De bouwstap controleert exacte enkelvoudigheid
   en wijst elkaar overlappende fragmenten af. Gebruik de exacte waarden,

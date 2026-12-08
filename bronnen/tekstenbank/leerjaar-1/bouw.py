@@ -84,9 +84,26 @@ def aanvullend_taalmateriaal(taal):
         'Verwacht twintig controleerbare beweringen en twintig meningen')
     eis(sum(r['waar'] is False for r in feitzinnen) >= 4, 'Onware controleerbare beweringen ontbreken')
     for r in feitzinnen:
-        eis((type(r['waar']) is bool and r['controlebron']['url'].startswith('https://')
+        eis((type(r['waar']) is bool and (r.get('controlebron', {}).get('url', '').startswith('https://')
+                                         or bool(r.get('controle', '').strip()))
              if r['antwoord'] == 'feit' else r['waar'] is None)
             and r['uitleg'].strip(), f"Onvolledig feit of mening: {r['id']}")
+        if r['antwoord'] == 'mening':
+            eis(isinstance(r.get('signaalwoord'), str) and
+                len(re.findall(r'(?<!\w)' + re.escape(r['signaalwoord']) + r'(?!\w)', r['tekst'])) == 1,
+                f"Signaalwoord ontbreekt of staat niet precies één keer in de zin: {r['id']}")
+        else:
+            eis(r.get('signaalwoord') is None, f"Feit met signaalwoord: {r['id']}")
+    eis(sum(r['tekst'].startswith('Ik ') for r in feitzinnen if r['antwoord'] == 'feit') >= 5,
+        'Verwacht minstens vijf feiten die met ik beginnen')
+    soorten = {'aanhef', 'aanspreekvorm', 'afsluiting', 'woordkeuze', 'zinsbouw', 'leesteken'}
+    for r in taal['items']:
+        if r['type'] in ('formeel', 'informeel'):
+            m = r.get('markeringen')
+            eis(isinstance(m, dict) and set(m) <= soorten, f"Registermarkering ontbreekt: {r['id']}")
+            fragmenten = [f for v in m.values() for f in ([v] if isinstance(v, str) else v)]
+            eis(len(fragmenten) >= 3, f"Minder dan drie registermarkeringen: {r['id']}")
+            markeringen(r['tekst'], fragmenten, r['id'])
     nieuw = extra + letterlijke_zinnen + feitzinnen
     alle = taal['items'] + taal['verdieping'] + nieuw
     eis(len({r['id'] for r in alle}) == len(alle), 'Dubbele Taal-herkennen-ID')
