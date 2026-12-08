@@ -4394,5 +4394,25 @@
       "nederlands/lezen/lezen.js",
       "nederlands/lezen/leesgegevens.js"
     ]
+  },
+  {
+    "id": "2026-12-reactiemechanismen-vwo",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Reactiemechanismen (vwo)",
+    "omschrijving": "Volg elektronenpijlen stap voor stap: radicaalreacties, ionaire additie, 1,4-additie en nucleofiele substitutie. Met een animatie van de elektronen.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/reactiemechanismen/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1174
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/reactiemechanismen/index.html",
+      "scheikunde/reactiemechanismen/model.js"
+    ]
   }
 ]
