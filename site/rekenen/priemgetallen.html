@@ -280,12 +280,12 @@ function euclidesOpgave(){
     const e=K.euclides(g*x,g*y);if(e.rijen.length>=2&&e.rijen.length<=4&&g*x<=2000)return {soort:'euclides',a:g*x,b:g*y};}
 }
 const LEVELS=[
-  {id:1,title:'Deelbaarheidskenmerken',ex:'Is 4572 deelbaar door 9?',desc:'Kijk naar de cijfers, zonder te delen.',maak:deelbaarOpgave,skill:'rk.g.022'},
-  {id:2,title:'Priemgetal of niet?',ex:'Is 91 een priemgetal?',desc:'Zoek een deler. Vind je er geen, dan is het een priemgetal.',maak:priemOpgave,skill:'rk.g.022'},
-  {id:3,title:'Ontbinden in priemfactoren',ex:'360 = 2³ × 3² × 5',desc:'Deel steeds door een priemgetal tot je bij 1 bent.',maak:ontbindOpgave,skill:'rk.g.022'},
-  {id:4,title:'ggd met priemfactoren',ex:'ggd(84, 90) = 6',desc:'Neem de priemfactoren die beide getallen hebben.',maak:()=>paarOpgave('ggd'),skill:'rk.g.023'},
-  {id:5,title:'kgv met priemfactoren',ex:'kgv(84, 90) = 1260',desc:'Neem alle priemfactoren, zo vaak als ze het meest voorkomen.',maak:()=>paarOpgave('kgv'),skill:'rk.g.023'},
-  {id:6,title:'Algoritme van Euclides',ex:'ggd(1071, 462) = 21',desc:'Deel steeds de deler door de rest, tot de rest 0 is.',maak:euclidesOpgave,skill:'rk.g.023'},
+  {id:1,uitleg:0,title:'Deelbaarheidskenmerken',ex:'Is 4572 deelbaar door 9?',desc:'Kijk naar de cijfers, zonder te delen.',maak:deelbaarOpgave,skill:'rk.g.022'},
+  {id:2,uitleg:1,title:'Priemgetal of niet?',ex:'Is 91 een priemgetal?',desc:'Zoek een deler. Vind je er geen, dan is het een priemgetal.',maak:priemOpgave,skill:'rk.g.022'},
+  {id:3,uitleg:2,title:'Ontbinden in priemfactoren',ex:'360 = 2³ × 3² × 5',desc:'Deel steeds door een priemgetal tot je bij 1 bent.',maak:ontbindOpgave,skill:'rk.g.022'},
+  {id:4,uitleg:3,title:'ggd met priemfactoren',ex:'ggd(84, 90) = 6',desc:'Neem de priemfactoren die beide getallen hebben.',maak:()=>paarOpgave('ggd'),skill:'rk.g.023'},
+  {id:5,uitleg:3,title:'kgv met priemfactoren',ex:'kgv(84, 90) = 1260',desc:'Neem alle priemfactoren, zo vaak als ze het meest voorkomen.',maak:()=>paarOpgave('kgv'),skill:'rk.g.023'},
+  {id:6,uitleg:4,title:'Algoritme van Euclides',ex:'ggd(1071, 462) = 21',desc:'Deel steeds de deler door de rest, tot de rest 0 is.',maak:euclidesOpgave,skill:'rk.g.023'},
   {id:7,title:'Alles door elkaar',ex:'alle soorten',desc:'Alle soorten opgaven door elkaar.',maak:()=>LEVELS[rnd(0,5)].maak(),skill:null},
 ];
 const SKILL={deelbaar:'rk.g.022',priem:'rk.g.022',ontbind:'rk.g.022',ggd:'rk.g.023',kgv:'rk.g.023',euclides:'rk.g.023'};
@@ -303,9 +303,10 @@ function renderOefen(){
     <ol class="path">${LEVELS.map(l=>{const p=PROG[l.id]||{};return `<li class="${p.mastered?'mastered':''} ${l===next?'next':''}">
       <span class="lvnum">${p.mastered?'✓':l.id}</span>
       <div class="lvtxt"><strong>${l.title}</strong><span class="small">${l.desc}</span><span class="ex">${esc(l.ex)}</span></div>
-      <div class="lvact"><button type="button" class="btn ${l===next?'':'sec'}" data-start="${l.id}">Start</button><span class="small">${p.mastered?'beheerst':p.best!==undefined?`beste: ${p.best} van ${ROUND_LEN}`:'nog niet gedaan'}</span></div></li>`;}).join('')}</ol>
+      <div class="lvact"><button type="button" class="btn ${l===next?'':'sec'}" data-start="${l.id}">Start</button>${l.uitleg!==undefined?`<button type="button" class="link" data-uitleg="${l.uitleg}">Bekijk de uitleg</button>`:''}<span class="small">${p.mastered?'beheerst':p.best!==undefined?`beste: ${p.best} van ${ROUND_LEN}`:'nog niet gedaan'}</span></div></li>`;}).join('')}</ol>
     <p class="small">Je voortgang blijft bewaard in deze browser. Elke opgave die je helemaal afmaakt, telt mee voor munten in je Rekenhuis.</p></section>`;
   $('#left').querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>startRonde(+b.dataset.start));
+  $('#left').querySelectorAll('[data-uitleg]').forEach(b=>b.onclick=()=>naarUitleg(+b.dataset.uitleg));
 }
 function startRonde(id){R={level:id,i:0,goed:0,fout:0,hints:0,support:'full',streak:0,res:[]};nieuweVraag();}
 const opgaveSleutel=o=>JSON.stringify(o);
@@ -366,11 +367,12 @@ function renderVraag(){
   beeldVoorVraag();
   const veld=v.janee?`<div class="janee"><button type="button" class="btn" data-jn="ja">Ja</button><button type="button" class="btn" data-jn="nee">Nee</button></div>`
     :`<form class="inrow" id="fq"><label class="small" for="in-x" style="width:100%">${esc(v.label)}</label><input id="in-x" inputmode="${v.tekst?'text':'numeric'}" autocomplete="off" ${v.tekst?'placeholder="bijv. 2 × 2 × 3"':''}><button class="btn">Controleer</button></form>`;
-  $('#left').innerHTML=`<div class="qhead"><span>${L.id}. ${L.title} · opgave ${R.i+1} van ${ROUND_LEN}</span>${supportDots()}<span class="grow"></span><button type="button" class="link" id="stop">Stoppen</button></div>
+  $('#left').innerHTML=`<div class="qhead"><span>${L.id}. ${L.title} · opgave ${R.i+1} van ${ROUND_LEN}</span>${supportDots()}<span class="grow"></span>${uitlegVoor(Q.o.soort)!==undefined?`<button type="button" class="link" id="naaruitleg">Uitleg</button>`:''}<button type="button" class="link" id="stop">Stoppen</button></div>
     <div class="prompt"><div class="big" style="font-size:1.5rem">${esc(v.prompt)}</div></div>
     <section class="card step"><h3><span class="num">?</span>${esc(v.titel)}</h3>${hint(v.hint)}${veld}
       <div class="fb" id="fbq" aria-live="polite"></div><div id="nextwrap"></div></section>`;
   $('#stop').onclick=()=>{R=null;Q=null;render();};
+  $('#naaruitleg')?.addEventListener('click',()=>naarUitleg(uitlegVoor(Q.o.soort)));
   $('#left').querySelectorAll('[data-hint]').forEach(b=>b.onclick=()=>{b.nextElementSibling.hidden=false;b.remove();R.hints++;});
   $('#left').querySelectorAll('[data-jn]').forEach(b=>b.onclick=()=>controleer(b.dataset.jn));
   $('#fq')?.addEventListener('submit',e=>{e.preventDefault();controleer($('#in-x').value);});
@@ -457,6 +459,7 @@ function klaar(uitleg){
   Q.sub='klaar';
   const fb=$('#fbq');fb.className='fb good';fb.innerHTML=`<b>Goed!</b> ${uitleg}${schoon?'':' Je had een fout verbeterd; deze opgave telt niet als foutloos.'}`;
   $('#left').querySelectorAll('#fq input,#fq button,[data-jn]').forEach(x=>x.disabled=true);
+  $('#naaruitleg')?.remove();
   $('#nextwrap').innerHTML=`${melding2}<div class="actions" style="margin-top:10px"><button class="btn" id="verder">${laatste?'Bekijk je resultaat':'Volgende vraag →'}</button></div>`;
   $('#score').textContent=`${R.goed} van ${R.i+1} foutloos`;
   $('#verder').onclick=()=>{R.i++;if(R.i>=ROUND_LEN){R.klaar=true;Q=null;bewaarRonde();render();}else nieuweVraag();};$('#verder').focus();
@@ -507,6 +510,13 @@ const UITLEG=[
   {t:'De ggd',p:'Is de rest 0, dan is de laatste deler de ggd: ggd(1071, 462) = 21. Waarom werkt dit? Een getal dat 1071 en 462 allebei deelt, deelt ook de rest 147. Zo blijft de ggd bij elke stap gelijk.',beeld:()=>[euclidesTabel(K.euclides(1071,462)),'ggd = 21','']}]},
 ];
 let U=0,W=0;
+// Van een oefenonderdeel naar de passende uitleg. Een lopende opgave blijft bewaard: terug naar Oefenen gaat verder waar je was.
+const uitlegVoor=soort=>({deelbaar:0,priem:1,ontbind:2,ggd:3,kgv:3,euclides:4})[soort];
+function naarUitleg(u){
+  stop();TAB='uitleg';U=u;W=0;
+  document.querySelectorAll('nav.tabs button').forEach(x=>x.setAttribute('aria-selected',String(x.dataset.tab==='uitleg')));
+  render();$('#left').querySelector('.walk h2')?.setAttribute('tabindex','-1');$('#left').querySelector('.walk h2')?.focus();
+}
 function renderUitleg(){
   const ond=UITLEG[U];W=Math.min(W,ond.stappen.length-1);const st=ond.stappen[W],[html,titel,tekst]=st.beeld();
   zetBeeld(html,titel,tekst||st.p);
