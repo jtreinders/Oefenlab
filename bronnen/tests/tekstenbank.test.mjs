@@ -131,3 +131,43 @@ test('Taal herkennen: korte betogen, registerparen en 60 vaste formuleringen', a
   assert(paren.every(r => paren.some(s => s.paar_id === r.paar_id && s.type !== r.type)));
   assert.equal(new Set(bank.items.filter(r => r.lemma).map(r => r.lemma.toLowerCase())).size, 60);
 });
+
+test('vertaalroute maakt Engelse herkomst en voorlopige leesniveaus expliciet', async () => {
+  const basis = new URL('../../site/nederlands/tekstenbank/', import.meta.url);
+  const alle = JSON.parse(await readFile(new URL('data/tekstenbank.json', basis), 'utf8'));
+  const rijen = zoek(indexeer(alle), {selectie:'vertaald-uit-engels'});
+  assert.equal(rijen.length, 10);
+  assert.equal(rijen.filter(r => r.primair_tekstdoel === 'informeren').length, 6);
+  assert.equal(rijen.filter(r => r.primair_tekstdoel === 'amuseren').length, 4);
+  assert(rijen.every(r => r.herkomst === 'vertaald' && r.brontaal === 'en' &&
+    r.oorspronkelijke_titel && r.oorspronkelijke_taal && r.bron_url &&
+    r.licentie_url && r.auteursvermelding && r.referentieniveau_inschatting === '1F'));
+});
+
+test('klassieke vertalingen hebben een eigen selectie, bronnen en uitgesplitste brontalen', async () => {
+  const basis = new URL('../../site/nederlands/tekstenbank/', import.meta.url);
+  const alle = JSON.parse(await readFile(new URL('data/tekstenbank.json', basis), 'utf8'));
+  const index = indexeer(alle);
+  const klassiek = zoek(index, {selectie:'klassieke-kinderboeken', versie:'vertaald'});
+  const nieuweTalen = ['ar', 'zh', 'ja'];
+  assert.equal(klassiek.filter(r => !nieuweTalen.includes(r.brontaal)).length, 45);
+  assert.equal(new Set(klassiek.map(r => r.brontaal)).size, 14);
+  assert.equal(new Set(klassiek.map(r => r.bron_url + ' ' + r.tekstlocatie)).size, klassiek.length);
+  assert(klassiek.every(r => r.primair_tekstdoel === 'amuseren' && r.licentie === 'PDM-1.0' &&
+    (Number.isInteger(r.auteur_overleden) && r.auteur_overleden <= 1955 && bronLink(r.sterfjaar_bron) ||
+      r.rechten_basis === 'historische-anonieme-uitgave' && bronLink(r.bron_rechten_url)) &&
+    bronLink(r.bron_url) && r.tekstlocatie && r.herkomst === 'vertaald' && r.woorden >= 75 && r.woorden <= 165));
+  for (const brontaal of nieuweTalen) {
+    const subset = zoek(index, {selectie:'klassieke-kinderboeken', brontaal});
+    assert(subset.length >= 4 && subset.every(r => r.brontaal === brontaal));
+  }
+  assert.equal(zoek(index, {selectie:'vertaald-uit-engels', brontaal:'ja'}).length, 0);
+  assert.equal(zoek(index, {selectie:'klassieke-kinderboeken', versie:'historisch'}).length, 0);
+  assert(zoek(index, {selectie:'klassieke-kinderboeken', zoek:'zweeds'}).some(r => r.brontaal === 'sv'));
+  const app = await readFile(new URL('index.html', basis), 'utf8');
+  assert.match(app, /\?selectie=klassieke-kinderboeken/);
+  assert.match(app, /id="brontaal" name="brontaal"/);
+  const js = await readFile(new URL('tekstenbank.js', basis), 'utf8');
+  assert.match(js, /maak\('bdi', r.oorspronkelijke_titel\)/);
+  assert.match(js, /get\('brontaal'\)/);
+});

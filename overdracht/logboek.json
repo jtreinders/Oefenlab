@@ -4226,6 +4226,155 @@
     ]
   },
   {
+    "id": "nederlands-tekstenbank-vertalingen-engels",
+    "publicatiedatum": null,
+    "titel": "Tekstenbank: tien korte vertalingen uit het Engels",
+    "omschrijving": "Lees zes uitlegteksten en vier korte verhalen op ingeschat niveau 1F. Bij elke vertaling kun je doorklikken naar de Engelstalige bron.",
+    "vak": "nederlands",
+    "lab": "nederlands/tekstenbank/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1169
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/tekstenbank/index.html",
+      "nederlands/tekstenbank/data/tekstenbank.json"
+    ]
+  },
+  {
+    "id": "nederlands-tekstenbank-klassieke-kinderboeken",
+    "publicatiedatum": null,
+    "titel": "Tekstenbank: klassieke kinderboeken uit elf talen",
+    "omschrijving": "Lees 45 korte fragmenten uit klassieke kinderboeken in Nederlands van nu. Zoek op een oorspronkelijke taal of klik door naar de historische editie.",
+    "vak": "nederlands",
+    "lab": "nederlands/tekstenbank/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1170
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/tekstenbank/index.html",
+      "nederlands/tekstenbank/data/tekstenbank.json"
+    ]
+  },
+  {
+    "id": "nederlands-tekstenbank-arabisch-chinees-japans",
+    "publicatiedatum": null,
+    "titel": "Tekstenbank: vertaald uit het Arabisch, Chinees en Japans",
+    "omschrijving": "Lees zeventien korte vertaalde verhalen en fabels. Gebruik de nieuwe keuze Brontaal om vertalingen uit een bepaalde taal te vinden.",
+    "vak": "nederlands",
+    "lab": "nederlands/tekstenbank/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1172
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/tekstenbank/index.html",
+      "nederlands/tekstenbank/tekstenbank.js",
+      "nederlands/tekstenbank/data/tekstenbank.json"
+    ]
+  },
+  {
+    "id": "zuren-basen-presentatie",
+    "publicatiedatum": null,
+    "titel": "Nieuw: presentatie Zuren en basen",
+    "omschrijving": "Alle leerdoelen van Zuren en basen dia voor dia voor het digibord: pH en indicatoren, zuren en basen met formules, zuur-basereacties, toepassingen en titreren. Met klassikale vragen en het lab live op het bord.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/zuren-basen/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1171
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "presentatielab/dias/zuren-basen.dias.js",
+      "presentatielab/index.html"
+    ]
+  },
+  {
+    "id": "nederlands-spelling",
+    "publicatiedatum": null,
+    "titel": "Nieuw: werkwoordspelling en spelling voor Nederlands",
+    "omschrijving": "Elf nieuwe onderdelen voor Nederlands: persoonsvorm in de tegenwoordige tijd, sterk of zwak, verleden tijd, onregelmatige werkwoorden, voltooid deelwoord, d of t, meervouden, verkleinwoorden, bijvoeglijk naamwoord en hoofdletters. Bij werkwoordspelling loop je het schema stap voor stap door.",
+    "vak": "nederlands",
+    "lab": "nederlands/spelling/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1151
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/spelling/index.html",
+      "nederlands/spelling/pv-tegenwoordige-tijd.js",
+      "nederlands/spelling/hoofdletters-leestekens.js",
+      "nederlands/spelling/schema-werkwoordspelling.js",
+      "gedeeld/taallab.js"
+    ]
+  },
+  {
+    "id": "nederlands-formuleren",
+    "publicatiedatum": null,
+    "titel": "Nieuw: formuleren voor Nederlands",
+    "omschrijving": "Vier nieuwe onderdelen bij Nederlands: de- en het-woorden, verwijswoorden (die, dat, deze, dit), trappen van vergelijking met als en dan, en volledige zinnen. Ze staan ook in Spelling en formuleren: alles.",
+    "vak": "nederlands",
+    "lab": "nederlands/spelling/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1157
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/spelling/de-het.js",
+      "nederlands/spelling/verwijswoorden.js",
+      "nederlands/spelling/trappen-van-vergelijking.js",
+      "nederlands/spelling/volledige-zinnen.js",
+      "nederlands/spelling/index.html"
+    ]
+  },
+  {
+    "id": "grammatica-werkwoord-voorzetsel",
+    "publicatiedatum": null,
+    "titel": "Grammatica: werkwoord en voorzetsel",
+    "omschrijving": "In het Grammaticalab oefen je nu ook de woordsoorten werkwoord en voorzetsel, met uitleg, hints en drie niveaus. Ze staan ook als kleine labs bij Woordsoorten.",
+    "vak": "nederlands",
+    "lab": "nederlands/grammaticalab/werkwoord.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1162
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/grammaticalab/werkwoord.html",
+      "nederlands/grammaticalab/voorzetsel.html",
+      "nederlands/grammaticalab/uitleg.js",
+      "nederlands/grammaticalab/zinnen-1F.js"
+    ]
+  },
+  {
     "id": "nederlands-lezen",
     "publicatiedatum": null,
     "titel": "Nieuw: Teksten lezen",
