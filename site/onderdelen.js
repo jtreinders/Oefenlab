@@ -1057,6 +1057,15 @@ window.ONDERDELEN = [
     bestand: "natuurkunde/nask-startlab/index.html"
   },
   {
+    vak: "natuurkunde", onderwerp: "basis",
+    titel: "Rekenen met formules",
+    schooltype: "beide", bouw: "beide", kwaliteitsstatus: "proefversie",
+    soort: "Lab",
+    tekst: "Oefen de vijf stappen: gegeven, gevraagd, formule, berekening en antwoord. Van snelheid en arbeid tot vermogen, elektriciteit, dichtheid en druk, met de Binas van jouw niveau.",
+    plaatje: "img/rekenen-met-formules.jpg",
+    bestand: "natuurkunde/rekenen-met-formules/"
+  },
+  {
     vak: "natuurkunde", onderwerp: "elektriciteit",
     titel: "Schakelingen bouwen",
     schooltype: "beide", bouw: "beide", mobiel: false,
