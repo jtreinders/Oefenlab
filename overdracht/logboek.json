@@ -4470,6 +4470,69 @@
     ]
   },
   {
+    "id": "nederlands-toetsen",
+    "publicatiedatum": null,
+    "titel": "Oefentoetsen voor spelling en lezen",
+    "omschrijving": "Twee nieuwe oefentoetsen voor Nederlands: werkwoordspelling, spelling en formuleren, en lezen en taal herkennen. Met Zo leer je dit bij Teksten lezen en Taal herkennen.",
+    "vak": "nederlands",
+    "lab": "nederlands/spelling/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1185
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "toetslab/banken/nederlands-spelling.vragen.js",
+      "toetslab/banken/nederlands-lezen.vragen.js",
+      "leren/labs.js"
+    ]
+  },
+  {
+    "id": "nederlands-werkwoordspelling-2",
+    "publicatiedatum": null,
+    "titel": "Werkwoordspelling voor leerjaar 2",
+    "omschrijving": "Vijf nieuwe labs: persoonsvorm in een samengestelde zin, gebiedende wijs, Engelse werkwoorden, werkwoordstijden en werkwoordsvormen die hetzelfde klinken.",
+    "vak": "nederlands",
+    "lab": "nederlands/spelling/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1191
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/spelling/werkwoordstijden.html",
+      "nederlands/spelling/homofone-werkwoordsvormen.html",
+      "nederlands/spelling/engelse-werkwoorden.js"
+    ]
+  },
+  {
+    "id": "nederlands-spelling-2",
+    "publicatiedatum": null,
+    "titel": "Spelling voor leerjaar 2",
+    "omschrijving": "Vijf nieuwe labs: komma, dubbele punt en aanhalingstekens, leenwoorden, koppelteken en weglatingsstreepje, tussenletters, en aan elkaar of los. Met een eigen oefentoets voor leerjaar 2.",
+    "vak": "nederlands",
+    "lab": "nederlands/spelling/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1193
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/spelling/leestekens.html",
+      "nederlands/spelling/tussenletters.html",
+      "toetslab/banken/nederlands-spelling-2.vragen.js"
+    ]
+  },
+  {
     "id": "rekenen-priemgetallen",
     "publicatiedatum": null,
     "titel": "Nieuw: Priemgetallen en ontbinden (klassiek rekenen)",

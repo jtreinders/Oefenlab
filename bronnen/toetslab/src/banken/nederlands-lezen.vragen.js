@@ -1,0 +1,72 @@
+/* Vragenbank: Nederlands, lezen en taal herkennen (leerjaar 1)
+   Eigen vragen bij Teksten lezen en Taal herkennen. De voorbeeldzinnen zijn nieuw
+   geschreven en staan niet in de Tekstenbank. Feit = controleerbare bewering.
+   Velden: zie banken/LEESMIJ.txt. Geen tekst uit een methode. */
+(function(){
+const LZ=naam=>['../nederlands/lezen/index.html?tab=uitleg','Oefen dit in Teksten lezen: '+naam];
+const TH=naam=>['../nederlands/taal-herkennen/index.html?tab=uitleg','Oefen dit in Taal herkennen: '+naam];
+
+TOETSLAB.add({
+ id:'nederlands-lezen', vak:'nederlands', titel:'Nederlands: lezen en taal herkennen', jaren:[1,2], niveaus:['vmbo-bk','vmbo-gt','havo'],
+ omschrijving:'Woorden raden, tekstdoel, stappenplan lezen, kernzin, letterlijk en figuurlijk, formeel en informeel, feit, mening en argument.',
+ foutsoorten:{
+  letterlijk:{t:'Je neemt figuurlijke taal letterlijk',tip:'Vraag je af: gebeurt het echt zo? Is dat raar of onmogelijk, dan zijn de woorden een beeld voor iets anders.'},
+  feitmening:{t:'Je haalt feit en mening door elkaar',tip:'Een feit kun je controleren, ook als het niet klopt. Een mening is wat iemand vindt; let op woorden als mooi, beste en moet.'},
+ },
+ leerdoelen:[
+  {id:'woordraden',t:'Je kunt de betekenis van een onbekend woord raden met een synoniem, omschrijving, voorbeeld of tegenstelling.',lab:LZ('woorden raden')},
+  {id:'tekstdoel',t:'Je kunt het tekstdoel herkennen: informeren, instrueren, overtuigen, amuseren of activeren.',lab:LZ('tekstdoel')},
+  {id:'stappenplan',t:'Je kunt het stappenplan lezen gebruiken en het onderwerp en de hoofdgedachte van een tekst vinden.',lab:LZ('stappenplan lezen')},
+  {id:'kernzin',t:'Je kunt de kernzin van een alinea vinden.',lab:LZ('kernzin')},
+  {id:'figuurlijk',t:'Je kunt letterlijk en figuurlijk taalgebruik herkennen en de betekenis van spreekwoorden en uitdrukkingen geven.',lab:TH('letterlijk of figuurlijk')},
+  {id:'register',t:'Je kunt formeel en informeel taalgebruik herkennen aan aanhef, aanspreekvorm, afsluiting en woordkeuze.',lab:TH('formeel of informeel')},
+  {id:'feitmening',t:'Je kunt feiten, meningen, standpunten en argumenten herkennen.',lab:TH('feit, mening en argument')},
+ ],
+ vragen:[
+ /* ---------- woorden raden ---------- */
+ {id:'nl01',rtti:'T1',ld:'woordraden',type:'mc',q:'“Het water in de sloot was troebel, maar het water in het zwembad was juist helder.” Wat betekent <b>troebel</b>?',opts:['niet doorzichtig','koud','schoon','diep'],a:0,uitleg:'Na maar staat de tegenstelling: helder. Troebel is dus het tegenovergestelde: niet doorzichtig.'},
+ {id:'nl02',rtti:'T1',ld:'woordraden',type:'mc',q:'“Mila is erg nieuwsgierig: ze wil altijd alles weten.” Welke woordraadstrategie helpt je bij <b>nieuwsgierig</b>?',opts:['omschrijving','tegenstelling','voorbeeld','synoniem'],a:0,uitleg:'Na de dubbele punt staat een uitleg in meer woorden. Dat is een omschrijving.'},
+ {id:'nl03',rtti:'T1',ld:'woordraden',type:'mc',q:'“Op de markt koop je allerlei peulvruchten, zoals bonen, erwten en linzen.” Welke woordraadstrategie helpt je bij <b>peulvruchten</b>?',opts:['voorbeeld','synoniem','tegenstelling','omschrijving'],a:0,uitleg:'Na zoals staan voorbeelden. Daaruit raad je wat peulvruchten zijn.'},
+ {id:'nl04',rtti:'T2',ld:'woordraden',type:'mc',q:'“De wedstrijd werd uitgesteld. Hij werd verschoven naar volgende week.” Welke woordraadstrategie helpt je bij <b>uitgesteld</b>?',opts:['synoniem','voorbeeld','tegenstelling','omschrijving'],a:0,uitleg:'Verschoven betekent ongeveer hetzelfde als uitgesteld. Dat is een synoniem.'},
+ {id:'nl05',rtti:'R',ld:'woordraden',type:'koppel',q:'Koppel elke woordraadstrategie aan wat je in de tekst zoekt.',paren:[['synoniem','een ander woord met dezelfde betekenis'],['omschrijving','een uitleg in meer woorden'],['voorbeeld','woorden na zoals of bijvoorbeeld'],['tegenstelling','het tegenovergestelde, vaak na maar']],p:2,uitleg:'Lees altijd de zinnen rond het onbekende woord. Daar staat vaak een van deze vier hints.'},
+
+ /* ---------- tekstdoel ---------- */
+ {id:'nl06',rtti:'T1',ld:'tekstdoel',type:'koppel',q:'Koppel elke tekst aan het tekstdoel.',paren:[['een grappig verhaal over een hond die skateboardt','amuseren'],['een artikel over hoe walvissen ademen','informeren'],['een brief: “De school moet een fietsenstalling met een dak krijgen, want …”','overtuigen'],['een poster: “Doe mee met de sponsorloop en schrijf je nu in!”','activeren'],['een stappenplan om een vlieger te maken','instrueren']],p:3,uitleg:'Vraag je steeds af: wat wil de schrijver dat ik doe, denk of voel?'},
+ {id:'nl07',rtti:'T1',ld:'tekstdoel',type:'mc',q:'“Zet eerst de computer aan. Klik daarna op het blauwe icoon. Typ dan je naam.” Wat is het tekstdoel?',opts:['instrueren','informeren','amuseren','overtuigen'],a:0,uitleg:'De tekst legt stap voor stap uit hoe je iets doet. Dat is instrueren.'},
+ {id:'nl08',rtti:'I',ld:'tekstdoel',type:'mc',q:'Wat is het verschil tussen <b>overtuigen</b> en <b>activeren</b>?',opts:['Bij overtuigen wil de schrijver dat je zijn mening overneemt; bij activeren wil hij dat je iets gaat doen.','Er is geen verschil.','Bij overtuigen wil de schrijver dat je iets leert; bij activeren dat je lacht.','Bij activeren geeft de schrijver altijd argumenten.'],a:0,uitleg:'Overtuigen gaat over wat je denkt. Activeren gaat over wat je doet, bijvoorbeeld meedoen of iets kopen.'},
+ {id:'nl09',rtti:'R',ld:'tekstdoel',type:'jo',q:'Juist of onjuist?',rij:[['Een nieuwsbericht wil vooral informeren.',true],['Een handleiding wil vooral amuseren.',false],['Een tekst kan naast het hoofddoel nog een tweede doel hebben.',true]],p:3,uitleg:'Een handleiding wil instrueren: je leert hoe je iets doet.'},
+
+ /* ---------- stappenplan lezen ---------- */
+ {id:'nl10',rtti:'R',ld:'stappenplan',type:'volgorde',q:'Zet de stappen van het stappenplan lezen in de goede volgorde.',items:['oriënterend lezen','globaal lezen','precies lezen','afronding'],uitleg:'Je leest steeds preciezer: eerst oriënterend, dan globaal, dan precies, en tot slot rond je af met de hoofdgedachte.'},
+ {id:'nl11',rtti:'R',ld:'stappenplan',type:'mc',q:'Wat doe je bij <b>oriënterend lezen</b>?',opts:['Je leest de titel, de tussenkopjes en de eerste alinea en je bekijkt de plaatjes.','Je leest elk woord heel precies.','Je schrijft de hoofdgedachte op.','Je zoekt moeilijke woorden op in het woordenboek.'],a:0,uitleg:'Bij oriënterend lezen ontdek je waar de tekst over gaat: het onderwerp.'},
+ {id:'nl12',rtti:'R',ld:'stappenplan',type:'mc',q:'Wat is het verschil tussen het <b>onderwerp</b> en de <b>hoofdgedachte</b>?',opts:['Het onderwerp is waar de tekst over gaat, in een paar woorden. De hoofdgedachte is het belangrijkste wat de tekst daarover zegt, in een zin.','Het onderwerp is altijd langer dan de hoofdgedachte.','De hoofdgedachte staat altijd in de titel.','Er is geen verschil.'],a:0,uitleg:'Onderwerp: een moestuin op school. Hoofdgedachte: in de moestuin leren leerlingen hoe planten groeien.'},
+ {id:'nl13',rtti:'T2',ld:'stappenplan',type:'mc',ctx:'<b>Moestuin op school</b><br>Sinds dit jaar heeft onze school een moestuin. Leerlingen van de brugklas zaaien er bonen, sla en radijs.<br>In de tuin leren ze hoe planten groeien. Ze meten elke week hoe hoog de bonen zijn.<br>Na de oogst gaan de groenten naar de schoolkantine. Zo leren leerlingen ook waar hun eten vandaan komt.',q:'Wat is de hoofdgedachte van deze tekst?',opts:['In de moestuin op school leren leerlingen hoe planten groeien en waar hun eten vandaan komt.','Bonen groeien snel.','De kantine verkoopt sla.','Brugklassers moeten elke week meten.'],a:0,uitleg:'De hoofdgedachte past bij alle alinea’s samen. De andere antwoorden gaan maar over één detail.'},
+ {id:'nl14',rtti:'R',ld:'stappenplan',type:'mc',q:'Bij <b>globaal lezen</b> lees je van elke alinea …',opts:['de eerste en de laatste zin.','alleen het eerste woord.','alle zinnen heel precies.','alleen de moeilijke woorden.'],a:0,uitleg:'De eerste en de laatste zin vertellen meestal waar een alinea over gaat.'},
+
+ /* ---------- kernzin ---------- */
+ {id:'nl15',rtti:'T1',ld:'kernzin',type:'mc',q:'Alinea: “Katten slapen veel. Een volwassen kat slaapt zo’n vijftien uur per dag. Jonge katten slapen nog meer.” Welke zin is de kernzin?',opts:['Katten slapen veel.','Een volwassen kat slaapt zo’n vijftien uur per dag.','Jonge katten slapen nog meer.'],a:0,vast:1,uitleg:'De eerste zin zegt waar de alinea over gaat. De andere zinnen geven er meer uitleg bij.'},
+ {id:'nl16',rtti:'R',ld:'kernzin',type:'mc',q:'Waar staat de kernzin meestal?',opts:['Aan het begin of aan het eind van de alinea.','Altijd in het midden van de alinea.','In de titel.','Alleen in de laatste alinea.'],a:0,uitleg:'Kijk eerst naar de eerste en de laatste zin van de alinea.'},
+ {id:'nl17',rtti:'T2',ld:'kernzin',type:'mc',q:'Alinea: “Je kunt op de fiets naar school. Je kunt ook met de bus gaan of lopen. Er zijn dus verschillende manieren om naar school te gaan.” Welke zin is de kernzin?',opts:['Je kunt op de fiets naar school.','Je kunt ook met de bus gaan of lopen.','Er zijn dus verschillende manieren om naar school te gaan.'],a:2,vast:1,uitleg:'De laatste zin vat de alinea samen. Het woord dus is een hint.'},
+ {id:'nl18',rtti:'R',ld:'kernzin',type:'jo',q:'Juist of onjuist?',rij:[['De kernzin zegt waar de alinea vooral over gaat.',true],['De andere zinnen geven vaak uitleg of een voorbeeld bij de kernzin.',true],['Elke zin met een getal erin is een kernzin.',false]],p:3,uitleg:'Een getal is meestal een detail, geen kernzin.'},
+
+ /* ---------- letterlijk en figuurlijk ---------- */
+ {id:'nl19',rtti:'T1',ld:'figuurlijk',type:'mc',q:'“Toen ze de prijs won, sprong Fatima een gat in de lucht.” Wat betekent dat?',opts:['Ze was heel blij.','Ze sprong heel hoog.','Ze viel bijna om.','Ze was boos.'],a:0,ftag:{1:'letterlijk'},uitleg:'Een gat in de lucht springen is figuurlijk: heel blij zijn.'},
+ {id:'nl20',rtti:'T2',ld:'figuurlijk',type:'mc',q:'In welke zin is <b>in de wolken</b> letterlijk bedoeld?',opts:['Het vliegtuig vloog hoog in de wolken.','Met haar nieuwe puppy was Lisa in de wolken.','Na zijn goede cijfer was Tom in de wolken.'],a:0,ftag:'letterlijk',uitleg:'Een vliegtuig kan echt in de wolken vliegen. In de andere zinnen betekent in de wolken: heel blij.'},
+ {id:'nl21',rtti:'R',ld:'figuurlijk',type:'mc',q:'Wat is het verschil tussen een <b>spreekwoord</b> en een <b>uitdrukking</b>?',opts:['Een spreekwoord is een vaste hele zin met een wijsheid. Een uitdrukking is een vaste woordgroep die je in je eigen zin gebruikt.','Een uitdrukking is altijd letterlijk.','Een spreekwoord is altijd een vraag.','Er is geen verschil.'],a:0,uitleg:'Spreekwoord: Haastige spoed is zelden goed. Uitdrukking: met de deur in huis vallen.'},
+ {id:'nl22',rtti:'T1',ld:'figuurlijk',type:'koppel',q:'Koppel elke uitdrukking aan de betekenis.',paren:[['met de deur in huis vallen','meteen zeggen waar het om gaat'],['de kat uit de boom kijken','eerst afwachten wat er gebeurt'],['iemand uit de brand helpen','iemand uit de problemen helpen']],p:2,ftag:'letterlijk',uitleg:'Bij alle drie gaat het niet om een echte deur, kat of brand.'},
+
+ /* ---------- formeel en informeel ---------- */
+ {id:'nl23',rtti:'R',ld:'register',type:'mm',q:'Welke kenmerken horen bij formeel schrijven? Kies alle goede antwoorden.',opts:['u','Geachte mevrouw Jansen,','Met vriendelijke groet,','Hoi!','Groetjes'],a:[0,1,2],uitleg:'Formeel: u, een nette aanhef en een nette afsluiting. Hoi en Groetjes zijn informeel.'},
+ {id:'nl24',rtti:'T1',ld:'register',type:'mc',q:'Je mailt de directeur van je school. Welke aanhef past?',opts:['Geachte heer De Boer,','Hoi De Boer!','Hey,','Yo meneer,'],a:0,uitleg:'Aan iemand die je niet goed kent of die ouder is, schrijf je formeel: Geachte heer De Boer,'},
+ {id:'nl25',rtti:'T1',ld:'register',type:'mc',q:'Welke zin is informeel?',opts:['Kun je me even appen?','Kunt u mij laten weten wanneer het pakket komt?','Hierbij meld ik mij af voor de les.','Ik verzoek u mij te bellen.'],a:0,uitleg:'Je, even en appen zijn woorden die je tegen vrienden gebruikt.'},
+ {id:'nl26',rtti:'R',ld:'register',type:'jo',q:'Juist of onjuist?',rij:[['Aan een vriend schrijf je meestal informeel.',true],['In een formele brief spreek je de lezer aan met je.',false],['Een formele brief eindigt vaak met “Met vriendelijke groet,”.',true]],p:3,uitleg:'In een formele brief gebruik je u.'},
+
+ /* ---------- feit, mening en argument ---------- */
+ {id:'nl27',rtti:'T1',ld:'feitmening',type:'mm',q:'Welke zinnen zijn feiten (je kunt ze controleren)? Kies alle goede antwoorden.',opts:['Een week heeft zeven dagen.','Gym is het leukste vak.','Onze school begint om half negen.','Pizza is lekkerder dan pasta.','Amsterdam is de hoofdstad van Nederland.'],a:[0,2,4],ftag:'feitmening',uitleg:'Leukste en lekkerder laten zien wat iemand vindt. Dat zijn meningen.'},
+ {id:'nl28',rtti:'I',ld:'feitmening',type:'mc',q:'“De maan is groter dan de aarde.” Wat is dit?',opts:['Een feit: je kunt het controleren, ook al klopt het niet.','Een mening, want het klopt niet.','Een mening, want het is een vergelijking.','Geen feit en geen mening.'],a:0,ftag:{1:'feitmening',2:'feitmening'},uitleg:'De maan is kleiner dan de aarde. De zin klopt dus niet, maar je kunt hem wel controleren. Daarom is het een feit.'},
+ {id:'nl29',rtti:'T2',ld:'feitmening',type:'mc',q:'“We moeten meer fietsenrekken bij school, want nu staan de fietsen overal op de stoep.” Wat is het argument?',opts:['nu staan de fietsen overal op de stoep','we moeten meer fietsenrekken bij school','want','meer fietsenrekken'],a:0,uitleg:'Na want staat de reden. Dat is het argument. Het eerste deel is het standpunt.'},
+ {id:'nl30',rtti:'R',ld:'feitmening',type:'jo',q:'Juist of onjuist?',rij:[['Het standpunt is wat de schrijver vindt of wil.',true],['Een argument geeft een reden voor het standpunt.',true],['Woorden als mooi, saai en lekker horen vaak bij een feit.',false]],p:3,ftag:{2:'feitmening'},uitleg:'Mooi, saai en lekker zijn signaalwoorden voor een mening.'},
+ {id:'nl31',rtti:'T2',ld:'feitmening',type:'mc',q:'“Onze klas moet op schoolreis naar de dierentuin. Daar leer je veel over dieren. Bovendien is de entree goedkoop.” Wat is het standpunt?',opts:['Onze klas moet op schoolreis naar de dierentuin.','Daar leer je veel over dieren.','Bovendien is de entree goedkoop.'],a:0,vast:1,uitleg:'Het standpunt zegt wat de schrijver wil. De andere twee zinnen zijn argumenten: ze geven een reden.'},
+ ]
+});
+})();
