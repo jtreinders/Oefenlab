@@ -4408,5 +4408,26 @@
       "rekenen/staartdelen-kern.js",
       "rekenen/staartdelen-beeld.js"
     ]
+  },
+  {
+    "id": "nederlands-taal-herkennen",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Taal herkennen",
+    "omschrijving": "Oefen het verschil tussen letterlijk en figuurlijk, formeel en informeel, en feit, mening en argument. Met spreekwoorden, korte berichten en betogen.",
+    "vak": "nederlands",
+    "lab": "nederlands/taal-herkennen/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1184
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/taal-herkennen/index.html",
+      "nederlands/taal-herkennen/taal.js",
+      "nederlands/tekstenbank/data/leerjaar-1.json"
+    ]
   }
 ]
