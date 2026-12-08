@@ -4579,5 +4579,25 @@
       "rekenen/priemgetallen-kern.js",
       "rekenen/priemgetallen-beeld.js"
     ]
+  },
+  {
+    "id": "nederlands-tekstverbanden",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Tekstverbanden",
+    "omschrijving": "Herken tekstverbanden aan signaalwoorden, oefen het verschil tussen oorzaak en reden, en zoek de hoofd- en bijzaken in een tekst.",
+    "vak": "nederlands",
+    "lab": "nederlands/tekstverbanden/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1194
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/tekstverbanden/index.html",
+      "nederlands/tekstverbanden/tv.js"
+    ]
   }
 ]
