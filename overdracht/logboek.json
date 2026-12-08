@@ -4429,5 +4429,44 @@
       "nederlands/taal-herkennen/taal.js",
       "nederlands/tekstenbank/data/leerjaar-1.json"
     ]
+  },
+  {
+    "id": "schakelingenlab-voorwerpen-meetpennen",
+    "publicatiedatum": null,
+    "titel": "Verbeterd: Schakelingen bouwen",
+    "omschrijving": "Test alledaagse voorwerpen zoals een munt, potloodstift of gum: geleider of isolator? Meet snel met een spanningsmeter met losse meetpennen, kies een kleine gereedschapskist met Basis, en zie een draad heet worden bij kortsluiting.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/schakelingenlab/schakelingenlab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1189
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/schakelingenlab/schakelingenlab.html"
+    ]
+  },
+  {
+    "id": "practicum-elektriciteit-geleider-isolator",
+    "publicatiedatum": null,
+    "titel": "Nieuw in Practicum elektriciteit: Geleider of isolator?",
+    "omschrijving": "Nieuwe opdracht Beginner 5: zet voorwerpen in een stroomkring met een lampje en ontdek welke goed, matig of niet geleiden.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/schakelingenlab/practicum.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1189
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/schakelingenlab/practicum.html",
+      "natuurkunde/schakelingenlab/practicum-levels.js"
+    ]
   }
 ]
