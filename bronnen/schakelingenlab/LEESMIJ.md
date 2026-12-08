@@ -27,12 +27,16 @@ Voer de build bij voorkeur op een tijdelijke kopie van de bronmap uit.
 | `b_core.js` | `CFG` (instellingen en constanten), hulpfuncties en het rekenhart (MNA-solver met Newton-iteratie, `solveCircuit`). |
 | `c_parts.js` | Tekenhulpjes, basisklasse `El`, draad, batterij, voeding, schuifweerstand, weerstandsdraad en de analoge meters. |
 | `e_modules.js` | Omgeving (`ENV`), pn-overgang, kastje-basis `Mod`, gloeilamp, weerstand, schakelaars, zekering, condensator, diode, LED, NTC, PTC, LDR en zonnecel. |
-| `f_step3.js` | Geluid, transistor, relais, zoemer, magneet, reedcontact, motor, digitale meters, en de gereedschapskist (`GROUPS`, `TYPES`). |
+| `f_step3.js` | Geluid, transistor, relais, zoemer, magneet, reedcontact, motor, digitale meters, voorwerpen testen (`VOORWERPEN`: munt, paperclip, aluminiumfolie, potloodstift, gum, liniaal), spanningsmeter met meetpennen (`ProbeMeter`), en de gereedschapskist (`GROUPS`, `GROUPS_BASIS` voor de knop Basis/Alle, `TYPES`). |
 | `d_ui.js` | Tekenen, bediening, bewerkpaneel, meettabel, opslaan/openen, voorbeeldschakeling en de hoofdlus. |
 | `g_tidy.js` | De knop "Netjes ordenen". |
 | `p_body.html` | De CSS en HTML die alleen het practicum gebruikt. Komt in de plaats van de body uit `a_head.html`. |
 | `h_practicum.js` | Practicum: overzicht, opdrachtpaneel, nakijken (schema, eisen, meten), hints en voortgang. |
 | `i_levels.js` | Alle opdrachten. Uitleg van de velden staat bovenaan het bestand. |
+
+**Canonical-link.** `build.sh` zet de canonical-link van de site direct na de `<title>`. Een build levert dus dezelfde bestanden als op de site.
+
+**Kist Basis/Alle.** In het vrije lab kiest de leerling rechtsboven *Basis* (onderbouw: draad, batterij, lampje, weerstand, schakelaar, voorwerpen en digitale meters) of *Alle*. De keuze blijft bewaard (`localStorage`, sleutel `schakelingenlab_kist`). Een docent kan ook linken met `?kist=basis`.
 
 **Volgorde.** De volgorde van de scripts is belangrijk: `b_core`, `c_parts`, `e_modules`, `f_step3`, `d_ui`, `g_tidy`, en voor het practicum daarna `h_practicum`.
 

@@ -6,7 +6,7 @@ let PROG = { done: {}, saved: {}, hints: {}, geheim: {}, laatste: null };
 try { Object.assign(PROG, JSON.parse(localStorage.getItem(P_KEY) || '{}')); } catch (e) { /* geen opslag beschikbaar */ }
 const saveProg = () => { try { localStorage.setItem(P_KEY, JSON.stringify(PROG)); } catch (e) { } };
 let LV = null;
-const SOORT = { bouwen: 'Bouwen volgens schema', ontwerpen: 'Ontwerpen volgens eisen', meten: 'Meten', echt: 'Met echte onderdelen' };
+const SOORT = { bouwen: 'Bouwen volgens schema', ontwerpen: 'Ontwerpen volgens eisen', meten: 'Meten', onderzoeken: 'Onderzoeken', echt: 'Met echte onderdelen' };
 const ROLNAAM = { schakelaar: 'schakelaar', drukknop: 'drukknop', lamp: 'lampje' };
 
 // ---------- hulpjes ----------
@@ -189,7 +189,7 @@ function checkScenario(sc, data) {
 // ---------- nakijken: meten ----------
 function checkMeten(m, lampMap) {
   const fouten = [], els = Circuit.elements;
-  const heeftA = els.some(e => e instanceof AmpMeter || e instanceof DigiAmp), heeftV = els.some(e => e instanceof VoltMeter || e instanceof DigiVolt);
+  const heeftA = els.some(e => e instanceof AmpMeter || e instanceof DigiAmp), heeftV = els.some(e => e instanceof VoltMeter || e instanceof DigiVolt || e instanceof ProbeMeter);
   if (!heeftA || !heeftV) fouten.push('Gebruik een stroommeter én een spanningsmeter om te meten.');
   if (!lampMap) {
     const lamps = connectedIdx(els).filter(i => els[i].type === 'lamp');
@@ -213,6 +213,23 @@ function checkMeten(m, lampMap) {
   return { ok: !fouten.length, fouten };
 }
 
+// ---------- nakijken: onderzoeken (voorwerpen indelen) ----------
+// De leerling test voorwerpen in een stroomkring en kiest per voorwerp een categorie. Eén voorwerp moet echt getest zijn.
+function checkSorteren(so) {
+  const fouten = [], els = Circuit.elements, idx = connectedIdx(els);
+  const getest = idx.some(i => els[i] instanceof Voorwerp) && idx.some(i => els[i] instanceof Lamp) && idx.some(i => ['batterij', 'voeding'].includes(els[i].type));
+  if (!getest) fouten.push('Bouw eerst een stroomkring met een batterij, een lampje en een voorwerp. Test de voorwerpen echt.');
+  let fout = 0, leeg = 0;
+  for (const [t, goed] of Object.entries(so.voorwerpen)) {
+    const sel = document.querySelector(`#s_${t}`), v = sel.value;
+    if (!v) { leeg++; sel.classList.remove('goed', 'fout'); continue; }
+    sel.classList.toggle('goed', v === goed); sel.classList.toggle('fout', v !== goed); if (v !== goed) fout++;
+  }
+  if (leeg) fouten.push(`Kies nog bij ${leeg === 1 ? '1 voorwerp' : leeg + ' voorwerpen'} wat het is.`);
+  if (fout) fouten.push(`${fout === 1 ? '1 keuze klopt' : fout + ' keuzes kloppen'} nog niet (rood omrand). Test dat voorwerp nog een keer: brandt het lampje fel, zwak of niet?`);
+  return { ok: !fouten.length, fouten };
+}
+
 // ---------- controleren ----------
 function controleer() {
   const fb = $('#tFb');
@@ -220,7 +237,7 @@ function controleer() {
   fb.className = 'fb'; fb.innerHTML = 'Bezig met controleren…'; fb.hidden = false;
   setTimeout(() => {
     const data = JSON.parse(serialize()); let fouten = [], lampMap = null;
-    if (!LV.geheim && !connectedIdx(Circuit.elements).length) { toonResultaat(false, [Circuit.elements.length ? 'Er is nog niets met elkaar verbonden.' : 'Er staat nog niets op het werkblad.', 'Sleep onderdelen uit de kist links en verbind ze met draden. Een zwart gestreept rondje betekent: verbonden.']); return; }
+    if (!LV.geheim && !LV.sorteren && !connectedIdx(Circuit.elements).length) { toonResultaat(false, [Circuit.elements.length ? 'Er is nog niets met elkaar verbonden.' : 'Er staat nog niets op het werkblad.', 'Sleep onderdelen uit de kist links en verbind ze met draden. Een zwart gestreept rondje betekent: verbonden.']); return; }
     if (LV.schema) {
       const S = netlist(deserialize(data), { zonderMeters: true }), T = netlist(buildTarget(LV.schema, 'schema'), {});
       if (!isomorf(S, T)) {
@@ -234,6 +251,7 @@ function controleer() {
     }
     if (!fouten.length && LV.scenario) { const r = checkScenario(LV.scenario, data); if (!r.ok) fouten = r.fouten; else lampMap = r.lampen; }
     if (!fouten.length && LV.meten) { const r = checkMeten(LV.meten, lampMap); if (!r.ok) fouten = r.fouten; }
+    if (!fouten.length && LV.sorteren) { const r = checkSorteren(LV.sorteren); if (!r.ok) fouten = r.fouten; }
     if (!fouten.length && LV.geheim) {
       const v = parseNum($('#m_R_x').value), R = PROG.geheim[LV.id], ok = v != null && Math.abs(v - R) / R <= 0.06;
       $('#m_R_x').classList.toggle('goed', ok); $('#m_R_x').classList.toggle('fout', !ok);
@@ -276,7 +294,7 @@ function openLevel(id) {
   $('#barName').textContent = 'Practicum elektriciteit · ' + lv.titel;
   // gereedschapskist en standaardwaarden
   window.TOOLBOX_OVERRIDE = [['', ['draad']], ['Onderdelen', lv.onderdelen]];
-  if (lv.meters) window.TOOLBOX_OVERRIDE.push(['Meters', ['dstroom', 'dspanning', 'ampmeter', 'voltmeter']]);
+  if (lv.meters) window.TOOLBOX_OVERRIDE.push(['Meters', ['dstroom', 'dspanning', 'meetpennen', 'ampmeter', 'voltmeter']]);
   window.PRESETS = JSON.parse(JSON.stringify(STANDAARD));
   for (const [t, p] of Object.entries(lv.presets || {})) PRESETS[t] = Object.assign(PRESETS[t] || {}, p);
   if (lv.geheim) {
@@ -301,6 +319,14 @@ function openLevel(id) {
     const v = lv.meten.velden, eenh = { I: 'I (A)', U: 'U (V)', P: 'P (W)', R: 'R (Ω)' };
     let h = `<table class="mt"><tr><th>Lampje</th>${v.map(k => `<th>${eenh[k]}</th>`).join('')}</tr>`;
     for (const r of lv.meten.lampen) h += `<tr><td>${isNaN(+r) ? r : r}</td>${v.map(k => `<td><input id="m_${k}_${r}" inputmode="decimal" aria-label="${eenh[k]}, lampje ${r}"></td>`).join('')}</tr>`;
+    b.insertAdjacentHTML('beforeend', h + '</table>');
+  }
+  if (lv.sorteren) {
+    let h = `<table class="mt"><tr><th>Voorwerp</th><th>Wat is het?</th></tr>`;
+    for (const t of Object.keys(lv.sorteren.voorwerpen)) {
+      const naam = TYPEMAP[t].prototype.naam;
+      h += `<tr><td>${naam}</td><td><select id="s_${t}" aria-label="Wat is ${naam.toLowerCase()}?"><option value="">kies…</option>${lv.sorteren.keuzes.map(k => `<option>${k}</option>`).join('')}</select></td></tr>`;
+    }
     b.insertAdjacentHTML('beforeend', h + '</table>');
   }
   if (lv.geheim) b.insertAdjacentHTML('beforeend', '<table class="mt"><tr><th>Weerstand R (Ω)</th></tr><tr><td><input id="m_R_x" inputmode="decimal" aria-label="Weerstand R in ohm"></td></tr></table>');

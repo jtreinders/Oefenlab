@@ -72,8 +72,9 @@ function draw() {
   ctx.fillStyle = BG[VIEW.mode]; ctx.fillRect(0, 0, W, H);
   ctx.setTransform(DPR * cam.s, 0, 0, DPR * cam.s, DPR * cam.x, DPR * cam.y);
   const els = Circuit.elements;
-  for (const e of els) if (!isWire(e)) drawEl(e);
+  for (const e of els) if (!isWire(e) && !e.onTop) drawEl(e);
   for (const e of els) if (isWire(e)) drawEl(e);
+  for (const e of els) if (isWire(e)) drawWireHeat(e);
   // aansluitpunten: zwart gestreept = verbonden, rood gestreept = los
   const done = new Set(), sch = VIEW.mode === 'schema';
   ctx.setLineDash([3.5, 3]);
@@ -83,13 +84,13 @@ function draw() {
       if (done.has(n)) return; done.add(n);
       if (sch && c >= 3) dot(ctx, t.x, t.y, 4.5);
       ctx.beginPath(); ctx.arc(t.x, t.y, 10, 0, 7); ctx.lineWidth = 1.8; ctx.strokeStyle = sch ? 'rgba(0,0,0,.35)' : '#111'; ctx.stroke();
-    } else if (e.showOpen) {
-      ctx.beginPath(); ctx.arc(t.x, t.y, 10, 0, 7); ctx.lineWidth = 2; ctx.strokeStyle = '#e0261b'; ctx.stroke();
+    } else if (e.showOpen || halfLos(e)) {
+      ctx.beginPath(); ctx.arc(t.x, t.y, 10, 0, 7); ctx.lineWidth = 2.5; ctx.strokeStyle = '#e0261b'; ctx.stroke();
     }
   });
   ctx.setLineDash([]);
   drawFlow();
-  for (const e of els) if (e instanceof DigiMeter) drawEl(e);   // display boven de elektronen
+  for (const e of els) if (e instanceof DigiMeter || e.onTop) drawEl(e);   // display (en meetpennen) boven de elektronen
   // selectie + draaihendel
   if (sel) {
     ctx.setLineDash([6, 4]); ctx.lineWidth = 2 / cam.s; ctx.strokeStyle = '#3478C0';
@@ -106,18 +107,41 @@ function draw() {
       arrowHead(ctx, ex, ey, 1.6 + Math.PI / 2, 6, '#3478C0');
     }
   }
-  // namen en waarden
+  // namen en waarden: bij uitzoomen blijven ze leesbaar (op het scherm minstens ongeveer 12 à 14 px)
+  const k = 1 / clamp(cam.s, 0.75, 1);
   for (const e of els) {
     if (isWire(e)) continue;
-    const b = e.worldBox(), cx = (b[0] + b[2]) / 2; let y = b[3] + 14;
-    if (VIEW.labels) { haloText(e.naam, cx, y, 12, 'rgba(33,59,91,.85)', '600'); y += 15; }
+    const b = e.worldBox(), cx = (b[0] + b[2]) / 2; let y = b[3] + 14 * k;
+    if (VIEW.labels) { haloText(e.naam, cx, y, 13 * k, 'rgba(33,59,91,.9)', '600'); y += 18 * k; }
     const v = VIEW.values ? e.value() : '';
-    if (v) { haloText(v, cx, y, 12, '#3478C0', '700'); y += 15; }
+    if (v) { valueTag(v, cx, y + 2 * k, 15 * k); y += 24 * k; }
     if (VIEW.power) {
       const P = e.power();
-      if (P != null && Math.abs(P) > 1e-7) haloText(P < 0 ? '⚡ levert ' + fmtP(-P) : 'P = ' + fmtP(P), cx, y, 12, '#213B5B', '700');
+      if (P != null && Math.abs(P) > 1e-7) haloText(P < 0 ? '⚡ levert ' + fmtP(-P) : 'P = ' + fmtP(P), cx, y, 13 * k, '#213B5B', '700');
     }
   }
+}
+// waarde in een wit labeltje (goed leesbaar boven draden en elektronen)
+function valueTag(str, x, y, size) {
+  ctx.font = `700 ${size}px Inter, Arial, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  const w = ctx.measureText(str).width + size * 0.9, h = size * 1.5;
+  rr(ctx, x - w / 2, y - h / 2, w, h, h / 3); ctx.fillStyle = 'rgba(255,255,255,.95)'; ctx.fill();
+  ctx.lineWidth = size / 12; ctx.strokeStyle = '#3478C0'; ctx.stroke();
+  ctx.fillStyle = '#1f5a96'; ctx.fillText(str, x, y + size * 0.03);
+}
+// kastje met twee aansluitingen waarvan er één wel en één niet verbonden is: de losse rood omcirkelen
+function halfLos(e) {
+  return e instanceof Mod && e._n && e._n.length === 2 && e._n.some(n => Sol.nodeCount[n] >= 2);
+}
+// draad die heet wordt bij een veel te grote stroom (kortsluiting)
+const HEET = { vanaf: 2, vol: 6 };   // A
+function drawWireHeat(w) {
+  const g = clamp((Math.abs(w.I) - HEET.vanaf) / (HEET.vol - HEET.vanaf), 0, 1); if (!g) return;
+  const p = [[w.a.x, w.a.y], [w.b.x, w.b.y]];
+  if (VIEW.mode === 'schema') { line(ctx, p, SW + 2 + 3 * g, `rgba(224,38,27,${0.35 + 0.5 * g})`); return; }
+  line(ctx, p, 18 + 8 * g, `rgba(255,120,30,${0.18 + 0.3 * g})`);
+  line(ctx, p, 9.5, `rgba(255,${Math.round(150 - 110 * g)},40,${0.55 + 0.4 * g})`);
+  line(ctx, p, 3, `rgba(255,240,170,${0.5 + 0.5 * g})`);
 }
 
 // ===== BEDIENING =====
@@ -146,6 +170,7 @@ function exclFor(el, att) { const s = new Set([el.id + ':*']); for (const a of a
 
 function hitTest(p) {
   const els = Circuit.elements, tol = tolW(4);
+  for (let i = els.length - 1; i >= 0; i--) { const e = els[i]; if (!e.probes) continue; for (const q of e.probes()) if (Math.hypot(p.x - q.p.x, p.y - q.p.y) < tolW(14)) return { kind: 'probe', e, key: q.key }; }
   for (let i = els.length - 1; i >= 0; i--) { const e = els[i]; if (!isWire(e)) continue; for (const end of ['a', 'b']) if (Math.hypot(p.x - e[end].x, p.y - e[end].y) < tolW(11)) return { kind: 'end', e, end }; }
   for (let i = els.length - 1; i >= 0; i--) { const e = els[i]; if (isWire(e) && e.hit(p.x, p.y, tol)) return { kind: 'el', e }; }
   for (let i = els.length - 1; i >= 0; i--) { const e = els[i]; if (!isWire(e) && e.hit(p.x, p.y, tol)) return { kind: 'el', e }; }
@@ -175,6 +200,7 @@ cv.addEventListener('pointerdown', ev => {
   if (!h) { select(null); drag = { kind: 'pan', sx: ev.clientX, sy: ev.clientY, cx: cam.x, cy: cam.y }; cv.style.cursor = 'grabbing'; return; }
   bringToFront(h.e); select(h.e);
   if (h.kind === 'end') drag = { kind: 'end', w: h.e, end: h.end, sx: ev.clientX, sy: ev.clientY, moved: false };
+  else if (h.kind === 'probe') drag = { kind: 'probe', el: h.e, key: h.key };
   else startElDrag(h.e, p, ev);
 });
 window.addEventListener('pointermove', ev => {
@@ -190,6 +216,7 @@ window.addEventListener('pointermove', ev => {
       setAngle(drag.el, a, drag.att); break;
     }
     case 'end': drag.moved = true; drag.w[drag.end].x = p.x; drag.w[drag.end].y = p.y; break;
+    case 'probe': drag.el[drag.key].x = p.x; drag.el[drag.key].y = p.y; break;
     case 'el': {
       if (!drag.moved && Math.hypot(ev.clientX - drag.sx, ev.clientY - drag.sy) < 4) return;
       if (!drag.moved && drag.push) drag.el.closed = false;
@@ -219,7 +246,7 @@ function hover(ev) {
   if (ev.target !== cv) return;
   const p = toWorld(ev.clientX, ev.clientY), h = hitTest(p);
   let c = 'default';
-  if (h) c = h.kind === 'end' ? 'crosshair' : 'move';
+  if (h) c = h.kind === 'end' || h.kind === 'probe' ? 'crosshair' : 'move';
   const rh = rotHandle(sel); if (rh && Math.hypot(p.x - rh.x, p.y - rh.y) < tolW(16)) c = 'grab';
   for (const e of Circuit.elements) if (!isWire(e) && e.hit(p.x, p.y)) {
     const lp = e.l(p.x, p.y);
@@ -299,9 +326,13 @@ function buildEdit() {
 function refreshEdit() { for (const f of editUpd) f(); }
 
 // --- gereedschapskist ---
+// Basis = alleen de onderdelen voor de onderbouw; Alle = alles. Keuze via de knoppen rechts, ?kist=basis in de link, of de vorige keer.
+const KIST = { basis: false };
+try { KIST.basis = localStorage.getItem('schakelingenlab_kist') === 'basis'; } catch (e) { }
+{ const q = new URLSearchParams(location.search).get('kist'); if (q === 'basis' || q === 'alle') KIST.basis = q === 'basis'; }
 function buildToolbox() {
   const tb = $('#toolbox'); tb.innerHTML = '';
-  for (const [title, list] of (window.TOOLBOX_OVERRIDE || GROUPS)) {   // practicum kan de kist beperken
+  for (const [title, list] of (window.TOOLBOX_OVERRIDE || (KIST.basis ? GROUPS_BASIS : GROUPS))) {   // practicum kan de kist beperken
     if (title) { const h = document.createElement('div'); h.className = 'tgroup'; h.textContent = title; tb.appendChild(h); }
     for (const type of list) {
       const Cls = TYPEMAP[type];
@@ -337,6 +368,10 @@ function buildToolbox() {
 }
 
 // --- panelen rechts ---
+document.querySelectorAll('input[name=kist]').forEach(r => {
+  r.checked = (r.value === 'basis') === KIST.basis;
+  r.onchange = () => { KIST.basis = r.value === 'basis'; try { localStorage.setItem('schakelingenlab_kist', r.value); } catch (e) { } buildToolbox(); };
+});
 document.querySelectorAll('input[name=flow]').forEach(r => r.onchange = () => VIEW.flow = r.value);
 document.querySelectorAll('input[name=view]').forEach(r => r.onchange = () => { VIEW.mode = r.value; buildToolbox(); });
 $('#chkLabels').onchange = e => VIEW.labels = e.target.checked;
@@ -356,7 +391,11 @@ $('#tEnv').oninput = updEnv; $('#lEnv').oninput = updEnv;
 const MEAS = [];
 function meterReading(kind) { // afgelezen waarde, afgerond op een halve schaaldeel
   const m = Circuit.elements.find(e => e instanceof Meter && e.kind === kind);
-  if (!m) { const dm = Circuit.elements.find(e => e instanceof DigiMeter && e.isA === (kind === 'amp')); return dm ? +dm.reading.toPrecision(3) : null; }
+  if (!m) {
+    const dm = Circuit.elements.find(e => e instanceof DigiMeter && e.isA === (kind === 'amp'))
+      || (kind === 'volt' ? Circuit.elements.find(e => e instanceof ProbeMeter && e.U != null) : null);
+    return dm ? +dm.reading.toPrecision(3) : null;
+  }
   const fs = m.M.ranges[m.activeRange()], step = fs / (m.M.div * 2);
   return Math.round(m.th * fs / step) * step;
 }
