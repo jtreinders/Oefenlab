@@ -804,6 +804,13 @@ window.ONDERDELEN = [
   },
 
   {
+    vak: "rekenen", onderwerp: "klassiek",
+    titel: "Priemgetallen en ontbinden", soort: "Lab", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "proefversie",
+    tekst: "Deelbaarheidskenmerken, de zeef van Eratosthenes, factorboom en ladder, ggd en kgv via priemfactoren en het algoritme van Euclides. Met de rijtjesmethode van nu ernaast.",
+    plaatje: "img/rekenen-priemgetallen.jpg", bestand: "rekenen/priemgetallen.html"
+  },
+
+  {
     vak: "rekenen", onderwerp: "rekenen",
     titel: "Bouw je rekenhuis", soort: "Spel", tekst: "Koop meubels met de munten die je bij het rekenen verdient en richt je eigen huis in.",
     schooltype: "beide", bouw: "beide", kwaliteitsstatus: "proefversie",
