@@ -4229,7 +4229,7 @@
     "id": "cellen-nieuw",
     "publicatiedatum": null,
     "titel": "Nieuw: Cellen",
-    "omschrijving": "Zoom in van organisme tot cel en ontdek de delen van een plantencel en een dierlijke cel. Stel zelf een microscoop scherp met echte microscoopfoto's en bekijk bacteriën, schimmels en virussen. Met uitleg en oefenrondes; celdeling als extra stof.",
+    "omschrijving": "Zoom in van organisme tot cel en ontdek de delen van een plantencel en een dierlijke cel. Benoem de onderdelen van een schoolmicroscoop, stel zelf een microscoop scherp met echte microscoopfoto's en bekijk bacteriën, schimmels en virussen. Met uitleg en oefenrondes; celdeling als extra stof.",
     "vak": "biologie",
     "lab": "biologie/cellen/cellenlab.html",
     "onderdeel": null,
@@ -4246,6 +4246,7 @@
       "biologie/cellen/cellen-tekeningen.js",
       "biologie/cellen/cellen-uitleg.js",
       "biologie/cellen/cellen-vragen.js",
+      "biologie/cellen/beelden/cellen-plant-dier.svg",
       "biologie/cellen/beelden/veld-rode-ui.webp",
       "img/cellenlab.jpg"
     ]

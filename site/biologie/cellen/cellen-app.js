@@ -22,7 +22,7 @@ var FOTO = {
   'pantoffeldiertje': 'MTadey, CC BY 4.0', 'rode-ui': 'Adrian J. Hunter, CC BY-SA 3.0', 'wangslijmvlies': 'Kyreb, CC0',
   'bacterie-ecoli': 'Eric Erbe en Christopher Pooley (USDA), publiek domein', 'schimmel-penicillium': 'Ajay Kumar Chaurasiya, CC BY-SA 4.0',
   'virus-corona': 'NIAID, CC BY 2.0', 'chromosomen': 'NHGRI, publiek domein', 'celdeling-ui': 'Norbert Nagel, CC BY-SA 4.0',
-  'waterpest': 'Lilyviolet, CC BY 4.0', 'waterpest-bladpunt': 'KarlGaff, CC BY 4.0', 'huidmondjes': 'Trương Minh Khải, CC BY 4.0'
+  'waterpest': 'M. Aderholt, CC BY 4.0', 'huidmondjes': 'Trương Minh Khải, CC BY 4.0'
 };
 function foto(src, alt, bij) {
   return '<figure class="foto"><img src="beelden/' + src + '.webp" alt="' + esc(alt) + '" loading="lazy">' +
@@ -86,7 +86,7 @@ function toonFig(doos, naam, opt, opKlik) {
   return null;
 }
 function mLegenda() {
-  return '<ol class="mlegenda" aria-label="Nummers in de foto">' + Object.keys(M).sort(function (a, b) { return M[a].nr - M[b].nr; }).map(function (id) {
+  return '<ol class="mlegenda" aria-label="Nummers in de tekening">' + Object.keys(M).sort(function (a, b) { return M[a].nr - M[b].nr; }).map(function (id) {
     return '<li><button type="button" data-m="' + id + '"><b>' + M[id].nr + '</b> ' + esc(M[id].naam) + '</button></li>';
   }).join('') + '</ol>';
 }
@@ -241,7 +241,7 @@ lab.microscoop = (function () {
       $('#m-info').innerHTML = deelInfo(id);
     });
     $('#m-bekijk').hidden = modus !== 'bekijk'; $('#m-benoem').hidden = modus !== 'benoem'; $('#m-lijst').hidden = modus !== 'bekijk';
-    if (modus === 'benoem') toonDoel(); else $('#m-info').innerHTML = '<p class="ol-muted" style="margin:0">Klik op een nummer in de foto of in de lijst.</p>';
+    if (modus === 'benoem') toonDoel(); else $('#m-info').innerHTML = '<p class="ol-muted" style="margin:0">Klik op een onderdeel in de tekening of in de lijst.</p>';
   }
   function klik(id, g) {
     if (modus === 'bekijk') {
@@ -275,7 +275,7 @@ lab.kijken = (function () {
   var PREP = [
     {id: 'rode-ui', naam: 'Rode ui (rok)', soort: 'plantencellen', scherp: 58, tekst: 'Plantencellen van de rok van een rode ui. Je ziet de celwanden als lijnen. De rode kleur zit in de vacuole. Er zijn geen bladgroenkorrels: een ui groeit onder de grond.', herhaal: true, echt: 200, achter: '#ff979e'},
     {id: 'wangslijmvlies', naam: 'Wangslijmvlies', soort: 'dierlijke cellen', scherp: 42, tekst: 'Een dierlijke cel uit je wang, gekleurd met een blauwe kleurstof. De donkere vlek is de celkern. Er is geen celwand: de cel heeft geen vaste vorm.', herhaal: false, echt: 400, achter: '#e3c99c'},
-    {id: 'waterpest', naam: 'Blad van waterpest', soort: 'plantencellen', scherp: 66, tekst: 'Plantencellen uit een blaadje van waterpest, een waterplant. De groene korreltjes zijn bladgroenkorrels.', herhaal: true, echt: 400, achter: '#77954d'},
+    {id: 'waterpest', naam: 'Blad van waterpest', soort: 'plantencellen', scherp: 66, tekst: 'Plantencellen uit een blaadje van waterpest, een waterplant. De groene korreltjes zijn bladgroenkorrels.', herhaal: true, echt: 400, achter: '#c8bf71'},
     {id: 'huidmondjes', naam: 'Onderkant van een blad', soort: 'plantencellen', scherp: 50, tekst: 'De opperhuid aan de onderkant van een blad. Je ziet grillige cellen en twee huidmondjes. Door huidmondjes gaan gassen het blad in en uit.', herhaal: true, echt: 400, achter: '#a8a1a0'},
     {id: 'pantoffeldiertje', naam: 'Slootwater', soort: 'eencellige organismen', scherp: 36, tekst: 'Pantoffeldiertjes: eencellige diertjes uit slootwater. Elk diertje is één cel.', herhaal: false, echt: 100, achter: '#fec81f'},
     {id: 'celdeling-ui', naam: 'Worteltop van een ui', soort: 'plantencellen', scherp: 54, tekst: 'Cellen uit de worteltop van een ui, gekleurd. De kernen zijn donkerblauw. In een paar cellen zie je chromosomen: die cellen zijn aan het delen.', herhaal: true, echt: 400, th: true, achter: '#d8d0cb'}
@@ -381,7 +381,7 @@ function wijsVragen() {
   ['celmembraan', 'celkern', 'cytoplasma'].forEach(function (id) { v.push({o: 'cel', type: 'wijs', fig: 'diercel', q: 'Klik in de dierlijke cel op: ' + D[id].naam + '.', a: id}); });
   v.push({o: 'cel', type: 'wijs', fig: 'plantcel', th: true, q: 'Klik in de plantencel op een mitochondrium.', a: 'mitochondrium'});
   ['dna', 'zweepdraad', 'bcelwand'].forEach(function (id) { v.push({o: 'klein', type: 'wijs', fig: 'bacterie', q: 'Klik in de bacterie op: ' + D[id].naam + '.', a: id}); });
-  ['oculair', 'objectief', 'revolver', 'macroschroef', 'microschroef', 'tafel', 'diafragma', 'lamp'].forEach(function (id) { v.push({o: 'microscoop', type: 'wijs', fig: 'microscoop', q: 'Klik in de foto op: ' + M[id].naam + '.', a: id}); });
+  ['oculair', 'tubus', 'objectief', 'revolver', 'macroschroef', 'microschroef', 'tafel', 'diafragma', 'lamp', 'klem'].forEach(function (id) { v.push({o: 'microscoop', type: 'wijs', fig: 'microscoop', q: 'Klik in de tekening op: ' + M[id].naam + '.', a: id}); });
   return v;
 }
 function nieuweRonde() {
@@ -468,10 +468,10 @@ function toonVraag() {
       ok = aantalGoed === v.items.length;
       uitleg = ok ? 'Alles staat op de goede plek.' : aantalGoed + ' van de ' + v.items.length + ' staan goed. De goede volgorde is: ' + v.items.join(' → ') + '.';
     } else {
-      if (antw == null) { $('#o-fb').innerHTML = fb('hint', v.fig === 'microscoop' ? 'Klik eerst op een onderdeel in de foto.' : 'Klik eerst op een deel in de tekening.'); return; }
+      if (antw == null) { $('#o-fb').innerHTML = fb('hint', v.fig === 'microscoop' ? 'Klik eerst op een onderdeel in de tekening.' : 'Klik eerst op een deel in de tekening.'); return; }
       ok = antw === v.a || (D[antw] && D[v.a] && D[antw].naam === D[v.a].naam);
       $$('.cd-deel', fd).forEach(function (g) { g.classList.remove('gekozen'); if (g.dataset.id === v.a) g.classList.add('goed'); else if (g.dataset.id === antw) g.classList.add('fout'); });
-      var svg = $('svg', fd); if (svg) svg.classList.remove('zonder-namen');
+      var svg = $('svg', fd); if (svg) { svg.classList.remove('zonder-namen'); CT.legenda(fd, null); }
       var d = D[v.a] || M[v.a];
       uitleg = (ok ? '' : 'Jij klikte op: ' + CT.metLw(antw) + '. Het goede antwoord is groen omlijnd: ' + CT.metLw(v.a) + (M[v.a] ? ' (nummer ' + M[v.a].nr + ')' : '') + '. ') + d.tekst.split('. ')[0] + '.';
     }
@@ -482,7 +482,7 @@ function toonVraag() {
     tekenVoortgang();
   }
   var HINTWIJS = {celwand: 'Zoek de dikke laag helemaal aan de buitenkant.', bcelwand: 'Zoek de dikke laag helemaal aan de buitenkant.', celmembraan: 'Zoek het dunne lijntje vlak om de inhoud van de cel.', cytoplasma: 'Zoek het vocht tussen de andere delen.', celkern: 'Zoek het ronde, paarse deel.', vacuole: 'Zoek het grote, lichtblauwe blaasje.', bladgroenkorrel: 'Zoek de groene korreltjes.', mitochondrium: 'Zoek de oranje boontjes met een zigzaglijn.', dna: 'Zoek de kronkelige draad in het midden.', zweepdraad: 'Zoek de lange draad aan de buitenkant.',
-    oculair: 'Zoek waar je doorheen kijkt.', objectief: 'Zoek de lenzen vlak boven de tafel.', revolver: 'Zoek de draaischijf waar de lenzen aan vastzitten.', macroschroef: 'Zoek de grote draaiknop aan de zijkant.', microschroef: 'Zoek de kleine draaiknop aan de zijkant.', tafel: 'Zoek het platte deel met een gat erin.', diafragma: 'Zoek het deel vlak onder de tafel.', lamp: 'Zoek waar het licht vandaan komt.'};
+    oculair: 'Zoek waar je doorheen kijkt.', tubus: 'Zoek de buis tussen het oculair en de objectieven.', objectief: 'Zoek de lenzen vlak boven de tafel.', revolver: 'Zoek het draaibare deel waar de lenzen aan vastzitten.', macroschroef: 'Zoek de grote draaiknop aan het statief.', microschroef: 'Zoek de kleine draaiknop aan het statief.', tafel: 'Zoek het platte deel waar het preparaat op ligt.', klem: 'Zoek wat het preparaat vasthoudt.', diafragma: 'Zoek de schijf vlak onder de tafel.', lamp: 'Zoek waar het licht vandaan komt.'};
   function hint() {
     hintGebruikt = true;
     var t = '';

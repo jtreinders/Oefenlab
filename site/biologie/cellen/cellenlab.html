@@ -68,14 +68,19 @@ footer a{color:inherit}
 .cd-deel.goed .cd-hit:not(.vlak){stroke:rgba(23,112,63,.75)}
 .cd-deel.fout .cd-hit.vlak{fill:rgba(179,38,30,.16);stroke:var(--ol-bad);stroke-width:4;stroke-dasharray:8 5}
 .cd-deel.fout .cd-hit:not(.vlak){stroke:rgba(179,38,30,.6)}
-.mscoop .mnr{font:800 78px var(--ol-font);fill:#f26b00}
-.mscoop .ring{fill:none;stroke:transparent;stroke-width:8}
-.mscoop .cd-deel:hover .ring{stroke:#ffd84d}
-.mscoop .cd-deel.gekozen .ring{stroke:#ffd84d;stroke-width:10}
-.mscoop .cd-deel.goed .ring{stroke:var(--ol-good);stroke-width:12}
-.mscoop .cd-deel.fout .ring{stroke:var(--ol-bad);stroke-width:12;stroke-dasharray:24 14}
-.mscoop .cd-deel:focus-visible .ring{stroke:var(--ol-ink);stroke-width:8;stroke-dasharray:20 12}
-.mscoop .cd-hit.vlak,.mscoop .cd-deel:hover .cd-hit.vlak,.mscoop .cd-deel.gekozen .cd-hit.vlak,.mscoop .cd-deel.goed .cd-hit.vlak,.mscoop .cd-deel.fout .cd-hit.vlak{fill:transparent;stroke:none}
+.mscoop .mlijn{stroke:var(--ol-ink);stroke-width:1.2}
+.mscoop .mpunt{fill:var(--ol-ink)}
+.mscoop .mbadge{fill:#b34700;stroke:#fff;stroke-width:2}
+.mscoop .mnr{fill:#fff;font-weight:700;font-size:15px}
+.mscoop .mlens{fill:#fff;font-size:8px}
+.cd-svg.klein text{font-size:12.5px}
+.cd-svg.klein .halo{stroke-width:3px}
+.cd-svg.klein .cd-lijn{stroke-width:.8}
+.cd-svg.klein .nr circle{stroke-width:1.2}
+.cd-svg.klein .nr text{font-size:13px}
+.cd-svg.klein .cd-deel:focus-visible .cd-hit{stroke-width:2}
+.cd-svg.klein .cd-deel.gekozen .cd-hit.vlak{stroke-width:1.5}
+.cd-svg.klein .cd-deel.goed .cd-hit.vlak,.cd-svg.klein .cd-deel.fout .cd-hit.vlak{stroke-width:2.5}
 .mfoto{max-width:440px;margin:0 auto}
 .mlegenda{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:4px}
 .mlegenda button{width:100%;min-height:44px;text-align:left;padding:6px 10px;border:2px solid var(--ol-line);border-radius:8px;background:var(--ol-surface);color:var(--ol-ink);font:inherit;cursor:pointer}
@@ -248,7 +253,8 @@ details.docent p,details.docent li{max-width:80ch}
             <div id="c-benoemfb" aria-live="polite"></div>
             <div class="ol-row"><button class="ol-btn-ghost" id="c-opnieuw">Opnieuw</button><span class="ol-muted" id="c-score"></span></div>
           </div>
-          <details class="vraagje"><summary>Zien cellen er echt zo uit?</summary><p>Dit zijn schematische tekeningen. Echte cellen hebben allerlei vormen en zijn bijna doorzichtig. De kleuren zijn gekozen om de delen uit elkaar te houden. Echte cellen zie je bij <i>Door de microscoop</i>.</p></details>
+          <details class="vraagje"><summary>Zien cellen er echt zo uit?</summary><p>Dit zijn tekeningen. Echte cellen hebben allerlei vormen en zijn bijna doorzichtig. De kleuren zijn gekozen om de delen uit elkaar te houden. Echte cellen zie je bij <i>Door de microscoop</i>.</p></details>
+          <details class="vraagje"><summary>Wat zijn de andere dingen in de cel?</summary><p>In een cel zitten nog meer kleine delen, zoals het Golgi-apparaat en het endoplasmatisch reticulum. Die hoef je nu nog niet te kennen. Je kunt er dus niet op klikken.</p></details>
         </div>
       </div>
     </div>
@@ -265,7 +271,7 @@ details.docent p,details.docent li{max-width:80ch}
           <div id="m-bekijk" class="info"><div id="m-info" aria-live="polite"></div></div>
           <div id="m-lijst"></div>
           <div id="m-benoem" hidden style="display:flex;flex-direction:column;gap:10px">
-            <p style="margin:0">Klik in de foto op het onderdeel dat gevraagd wordt.</p>
+            <p style="margin:0">Klik in de tekening op het onderdeel dat gevraagd wordt.</p>
             <p class="vraag" id="m-doel" aria-live="polite"></p>
             <div id="m-benoemfb" aria-live="polite"></div>
             <div class="ol-row"><button class="ol-btn-ghost" id="m-opnieuw">Opnieuw</button><span class="ol-muted" id="m-score"></span></div>
@@ -339,19 +345,19 @@ details.docent p,details.docent li{max-width:80ch}
     <summary>Voor de docent</summary>
     <ul>
       <li><b>Leerstof:</b> onderbouw biologie, leerjaar 1: inzoomen van organisme tot cel, delen van een plantencel en een dierlijke cel, werken met een microscoop, bacteriën, schimmels, eencelligen en virussen. Eén niveau voor vmbo-basis t/m havo/vwo. Mitochondriën, organellen en het onderwerp <i>Celkern en celdeling</i> (DNA, chromosomen, celdeling, specialiseren) hebben het label <i>extra</i>: dat behandelen vooral vmbo-t, havo en vwo. Bij Oefenen staan die vragen alleen aan met het vinkje <i>Ook extra stof</i>.</li>
-      <li><b>Microscoop:</b> de onderdelen volgen de gangbare schoolnamen (oculair, revolver, objectief, tafel, klem, diafragma, lamp, macroschroef, microschroef, statief, voet). Op de foto heeft het diafragma een condensor; de klem is een kruistafel. Het oculair van deze microscoop is dubbel (binoculair).</li>
+      <li><b>Microscoop:</b> eigen tekening van een schoolmicroscoop met één tubus en een lamp in de voet. De onderdelen volgen de gangbare schoolnamen: oculair, tubus, revolver, objectief, tafel, klem, diafragma, lamp, macroschroef, microschroef, statief en voet.</li>
       <li><b>Door de microscoop:</b> een model. Het zijn echte foto's door een microscoop, maar de verschillende vergrotingen zijn gemaakt door de foto te verkleinen (bij plantenweefsel herhaald). De onscherpte is een vervaging die groter wordt naarmate je verder van de ingestelde stand zit; bij 40× sterker dan bij 4×. Bij het wisselen van objectief verschuift de scherpstelling een beetje, zodat de leerling de microschroef nodig heeft.</li>
       <li><b>Keuzes waar boeken verschillen:</b> sommige lesboeken noemen virussen bij de eencelligen. In dit lab is een virus <i>geen</i> cel. Bacteriën en schimmels hebben ook een celwand; bij de verschillen tussen plantencel en dierlijke cel gaat het alleen om plant en dier. Wortels hebben geen bladgroenkorrels; dat staat in de uitleg zodat leerlingen niet denken dat elke plantencel groen is.</li>
       <li><b>Getallen:</b> gangbare lesboekwaarden en afgeronde maten: wangslijmvliescel ongeveer 60 µm, bacterie (E. coli) ongeveer 2 µm, virus ongeveer 0,1 µm, schoolmicroscoop tot 400×, elektronenmicroscoop meer dan 100 000×, 46 chromosomen.</li>
-      <li><b>Tekeningen:</b> de cellen, het inzoomen, de schaal en de celdeling zijn eigen tekeningen (schematisch). De celdeling laat vier chromosomen zien in plaats van 46.</li>
+      <li><b>Tekeningen:</b> de plantencel en de dierlijke cel komen uit <i>Simple plant and animal cell</i> (Tomáš Kebert &amp; umimeto.org, CC BY-SA 4.0); de klikbare namen erop zijn eigen werk. Daarin staan ook delen die leerjaar 1 niet hoeft te kennen (o.a. Golgi-apparaat, endoplasmatisch reticulum); die zijn niet klikbaar. De bacterie, het inzoomen, de schaal, de microscoop en de celdeling zijn eigen tekeningen. De celdeling laat vier chromosomen zien in plaats van 46.</li>
       <li><b>Nog niet in dit lab:</b> een Toetslab-bank en <i>Zo leer je dit</i>; zelf natuurgetrouw en schematisch tekenen; groei en ontwikkeling (levenscyclus, metamorfose).</li>
     </ul>
   </details>
   <footer>Cellen · gemaakt door Jan Tiemen Reinders · tekeningen eigen werk · foto's van Wikimedia Commons:
-    microscoop: GcG (publiek domein) ·
+    celtekening plantencel en dierlijke cel: Tomáš Kebert &amp; umimeto.org (<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.nl">CC BY-SA 4.0</a>, met eigen namen) ·
     rode ui: Adrian J. Hunter (<a href="https://creativecommons.org/licenses/by-sa/3.0/deed.nl">CC BY-SA 3.0</a>, uitgesneden) ·
     wangslijmvlies: Kyreb (CC0, uitgesneden) ·
-    waterpest: Lilyviolet (<a href="https://creativecommons.org/licenses/by/4.0/deed.nl">CC BY 4.0</a>, uitgesneden) ·
+    waterpest: M. Aderholt (<a href="https://creativecommons.org/licenses/by/4.0/deed.nl">CC BY 4.0</a>, uitgesneden) ·
     huidmondjes: Trương Minh Khải (<a href="https://creativecommons.org/licenses/by/4.0/deed.nl">CC BY 4.0</a>, uitgesneden) ·
     pantoffeldiertjes: MTadey (<a href="https://creativecommons.org/licenses/by/4.0/deed.nl">CC BY 4.0</a>) ·
     E. coli: Eric Erbe en Christopher Pooley, USDA ARS (publiek domein) ·
@@ -360,7 +366,7 @@ details.docent p,details.docent li{max-width:80ch}
     worteltop van een ui: Norbert Nagel (<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.nl">CC BY-SA 4.0</a>, uitgesneden) ·
     chromosomen: NHGRI (publiek domein) ·
     kurk: Robert Hooke, Micrographia, 1665 (publiek domein).
-    Alle foto's verkleind en omgezet naar WebP. Bronlinks per foto: <a href="beelden/bronnen.csv">bronnen.csv</a>.</footer>
+    Alle foto's verkleind en omgezet naar WebP. Bronlinks per beeld: <a href="beelden/bronnen.csv">bronnen.csv</a>.</footer>
 </main>
 
 

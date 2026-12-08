@@ -23,68 +23,59 @@ function deel(id, naam, inhoud) {
   return '<g class="cd-deel" data-id="' + id + '" tabindex="0" role="button" aria-label="' + naam + '">' + inhoud + '</g>';
 }
 var NR = 0;
-function lbl(x, y, px, py, tekst, kant, id) {
-  NR++;
-  var tx = kant === 'l' ? x - 6 : x + 6, anc = kant === 'l' ? 'end' : 'start', cx = kant === 'l' ? x - 20 : x + 20;
-  return '<g class="cd-lbl" data-voor="' + id + '" data-nr="' + NR + '" data-naam="' + tekst + '"><line x1="' + x + '" y1="' + y + '" x2="' + px + '" y2="' + py + '" class="cd-lijn"/><circle cx="' + px + '" cy="' + py + '" r="3.5" class="cd-punt"/>' +
-    '<text x="' + tx + '" y="' + (y + 7) + '" text-anchor="' + anc + '" class="halo nm">' + tekst + '</text>' +
-    '<g class="nr"><circle cx="' + cx + '" cy="' + y + '" r="19"/><text x="' + cx + '" y="' + (y + 9) + '" text-anchor="middle">' + NR + '</text></g></g>';
+function lbl(x, y, px, py, tekst, kant, id, k) {
+  NR++; k = k || 1;
+  var tx = kant === 'l' ? x - 6 * k : x + 6 * k, anc = kant === 'l' ? 'end' : 'start', cx = kant === 'l' ? x - 20 * k : x + 20 * k;
+  return '<g class="cd-lbl" data-voor="' + id + '" data-nr="' + NR + '" data-naam="' + tekst + '"><line x1="' + x + '" y1="' + y + '" x2="' + px + '" y2="' + py + '" class="cd-lijn"/><circle cx="' + px + '" cy="' + py + '" r="' + (3.5 * k) + '" class="cd-punt"/>' +
+    '<text x="' + tx + '" y="' + (y + 7 * k) + '" text-anchor="' + anc + '" class="halo nm">' + tekst + '</text>' +
+    '<g class="nr"><circle cx="' + cx + '" cy="' + y + '" r="' + (19 * k) + '"/><text x="' + cx + '" y="' + (y + 9 * k) + '" text-anchor="middle">' + NR + '</text></g></g>';
 }
-function korrel(x, y, hoek) {
-  return '<g transform="translate(' + x + ' ' + y + ') rotate(' + (hoek || 0) + ')"><ellipse rx="17" ry="9.5" fill="#55a84a" stroke="#2c6b2a" stroke-width="1.6"/>' +
-    '<path d="M-9 -3 h4 M-2 -4 h4 M5 -3 h4 M-9 3 h4 M-2 4 h4 M5 3 h4" stroke="#2c6b2a" stroke-width="1.4"/></g>';
+/* ---------- plantencel en dierlijke cel ----------
+   Tekening: "Simple plant and animal cell" door Tomáš Kebert & umimeto.org (Wikimedia Commons, CC BY-SA 4.0),
+   bestand beelden/cellen-plant-dier.svg (alleen ingekort). De klikbare vlakken en namen erover zijn eigen werk.
+   Coördinaten in de eenheden van die tekening (545,6 × 303,1). */
+var TEK = 'beelden/cellen-plant-dier.svg', K = 0.55, CLIP = 0;
+function tekening(x0, x1) {
+  var id = 'cd-clip' + (++CLIP);
+  return '<clipPath id="' + id + '"><rect x="' + x0 + '" y="0" width="' + (x1 - x0) + '" height="304"/></clipPath>' +
+    '<image href="' + TEK + '" x="0" y="0" width="545.6" height="303.1" clip-path="url(#' + id + ')"/>';
 }
-function mito(x, y, hoek) {
-  return '<g transform="translate(' + x + ' ' + y + ') rotate(' + (hoek || 0) + ')"><ellipse rx="15" ry="8" fill="#f5b36a" stroke="#a5560c" stroke-width="1.6"/>' +
-    '<path d="M-10 0 l3 -5 l3 9 l3 -9 l3 9 l3 -9 l3 5" fill="none" stroke="#a5560c" stroke-width="1.3"/></g>';
-}
-
-/* ---------- plantencel ---------- */
+function stip(lijst, r) { return lijst.map(function (k) { return '<circle class="cd-hit vlak" cx="' + k[0] + '" cy="' + k[1] + '" r="' + (k[2] || r) + '"/>'; }).join(''); }
 function plantcel(o) {
   o = o || {};
   NR = 0;
-  var ex = !!o.extra, s = '<svg class="cd-svg' + (o.namen === false ? ' zonder-namen' : '') + '" viewBox="0 0 760 450" role="group" aria-label="Tekening van een plantencel. Klik op een onderdeel.">';
-  s += deel('cytoplasma', 'cytoplasma', '<rect x="181" y="61" width="398" height="318" rx="15" fill="#f2f8e4"/><rect class="cd-hit vlak" x="181" y="61" width="398" height="318" rx="15"/>');
-  s += deel('celwand', 'celwand', '<rect x="170" y="50" width="420" height="340" rx="22" fill="none" stroke="#86a845" stroke-width="20"/><rect class="cd-hit" x="170" y="50" width="420" height="340" rx="22" stroke-width="20"/>');
-  s += deel('celmembraan', 'celmembraan', '<rect x="184" y="64" width="392" height="312" rx="13" fill="none" stroke="#2f6f3e" stroke-width="3"/><rect class="cd-hit" x="184" y="64" width="392" height="312" rx="13" stroke-width="12"/>');
-  s += deel('vacuole', 'vacuole', '<path d="M320 112 C 380 92, 520 96, 548 140 C 572 182, 566 290, 534 322 C 496 356, 362 352, 324 318 C 292 288, 288 140, 320 112 Z" fill="#d6ecf8" stroke="#3d84b0" stroke-width="2.5"/><path class="cd-hit vlak" d="M320 112 C 380 92, 520 96, 548 140 C 572 182, 566 290, 534 322 C 496 356, 362 352, 324 318 C 292 288, 288 140, 320 112 Z"/>');
-  s += deel('celkern', 'celkern', '<circle cx="245" cy="142" r="44" fill="#d3c2ee" stroke="#6a4aa5" stroke-width="2.5"/><circle cx="256" cy="134" r="11" fill="#8e6cc9"/><path d="M220 150 q8 -6 14 2 M232 168 q8 4 14 -3 M262 158 q6 6 12 0" fill="none" stroke="#8e6cc9" stroke-width="1.6"/><circle class="cd-hit vlak" cx="245" cy="142" r="46"/>');
-  var kr = [[214, 236, 30], [262, 272, -15], [222, 322, 10], [282, 352, 0], [362, 82, 0], [470, 84, 8], [404, 366, 0], [498, 364, -6], [566, 220, 90]];
-  s += deel('bladgroenkorrel', 'bladgroenkorrels', kr.map(function (k) { return korrel(k[0], k[1], k[2]); }).join('') + kr.map(function (k) { return '<circle class="cd-hit vlak" cx="' + k[0] + '" cy="' + k[1] + '" r="19"/>'; }).join(''));
-  if (ex) {
-    var mt = [[300, 220, 70], [330, 366, 0], [540, 82, -10], [205, 196, 20]];
-    s += deel('mitochondrium', 'mitochondriën', mt.map(function (k) { return mito(k[0], k[1], k[2]); }).join('') + mt.map(function (k) { return '<circle class="cd-hit vlak" cx="' + k[0] + '" cy="' + k[1] + '" r="17"/>'; }).join(''));
-  }
+  var ex = !!o.extra, s = '<svg class="cd-svg klein' + (o.namen === false ? ' zonder-namen' : '') + '" viewBox="-112 -6 486 314" role="group" aria-label="Tekening van een plantencel. Klik op een onderdeel.">' + tekening(0, 268);
+  s += deel('cytoplasma', 'cytoplasma', '<rect class="cd-hit vlak" x="20" y="18" width="226" height="266" rx="10"/>');
+  s += deel('celwand', 'celwand', '<rect class="cd-hit" x="10" y="9" width="246" height="284" rx="13" stroke-width="12"/>');
+  s += deel('celmembraan', 'celmembraan', '<rect class="cd-hit" x="17.5" y="15.5" width="231" height="271" rx="10" stroke-width="6"/>');
+  s += deel('vacuole', 'vacuole', '<path class="cd-hit vlak" d="M40 128 C 62 112, 92 124, 108 160 C 126 196, 150 236, 138 266 C 126 284, 66 286, 40 270 C 22 252, 22 150, 40 128 Z"/>');
+  s += deel('celkern', 'celkern', '<circle class="cd-hit vlak" cx="190" cy="86" r="35"/>');
+  s += deel('bladgroenkorrel', 'bladgroenkorrels', stip([[40, 46], [107, 46], [48, 91, 17], [92, 82], [138, 170], [182, 254]], 15));
+  s += deel('mitochondrium', 'mitochondriën', stip([[108, 124, 13], [221, 237, 15]]));
   s += '<g class="cd-namen">';
-  s += lbl(150, 100, 170, 100, 'celwand', 'l', 'celwand');
-  s += lbl(150, 150, 212, 146, 'celkern', 'l', 'celkern');
-  s += lbl(150, 214, 184, 214, 'celmembraan', 'l', 'celmembraan');
-  s += lbl(150, 296, 196, 290, 'cytoplasma', 'l', 'cytoplasma');
-  s += lbl(598, 84, 488, 86, 'bladgroenkorrel', 'r', 'bladgroenkorrel');
-  s += lbl(598, 250, 500, 250, 'vacuole', 'r', 'vacuole');
-  if (ex) s += lbl(598, 400, 342, 370, 'mitochondrium', 'r', 'mitochondrium');
+  s += lbl(-6, 26, 9, 34, 'celwand', 'l', 'celwand', K);
+  s += lbl(-6, 66, 17, 66, 'celmembraan', 'l', 'celmembraan', K);
+  s += lbl(-6, 112, 26, 112, 'cytoplasma', 'l', 'cytoplasma', K);
+  s += lbl(-6, 205, 66, 205, 'vacuole', 'l', 'vacuole', K);
+  s += lbl(274, 86, 222, 86, 'celkern', 'r', 'celkern', K);
+  if (ex) s += lbl(274, 205, 226, 232, 'mitochondrium', 'r', 'mitochondrium', K);
+  s += lbl(274, 262, 192, 254, 'bladgroenkorrel', 'r', 'bladgroenkorrel', K);
   s += '</g></svg>';
   return s;
 }
-
-/* ---------- dierlijke cel ---------- */
-var BLOB = 'M220 120 C 270 50, 470 42, 560 108 C 632 162, 614 300, 542 360 C 462 420, 282 412, 215 345 C 158 290, 168 172, 220 120 Z';
 function diercel(o) {
   o = o || {};
   NR = 0;
-  var ex = !!o.extra, s = '<svg class="cd-svg' + (o.namen === false ? ' zonder-namen' : '') + '" viewBox="0 0 760 450" role="group" aria-label="Tekening van een dierlijke cel. Klik op een onderdeel.">';
-  s += deel('cytoplasma', 'cytoplasma', '<path d="' + BLOB + '" fill="#fde9e4"/><circle cx="300" cy="230" r="4" fill="#e9a99a"/><circle cx="470" cy="300" r="5" fill="#e9a99a"/><circle cx="500" cy="190" r="4" fill="#e9a99a"/><circle cx="330" cy="140" r="3" fill="#e9a99a"/><path class="cd-hit vlak" d="' + BLOB + '"/>');
-  s += deel('celmembraan', 'celmembraan', '<path d="' + BLOB + '" fill="none" stroke="#b5485a" stroke-width="3.5"/><path class="cd-hit" d="' + BLOB + '" stroke-width="14"/>');
-  s += deel('celkern', 'celkern', '<circle cx="392" cy="222" r="54" fill="#d3c2ee" stroke="#6a4aa5" stroke-width="2.5"/><circle cx="404" cy="212" r="13" fill="#8e6cc9"/><path d="M364 232 q9 -7 16 2 M378 254 q9 4 16 -3 M414 246 q7 7 14 0" fill="none" stroke="#8e6cc9" stroke-width="1.6"/><circle class="cd-hit vlak" cx="392" cy="222" r="56"/>');
-  if (ex) {
-    var mt = [[284, 168, 25], [520, 300, -20], [300, 318, 10], [508, 144, 40], [262, 250, 80]];
-    s += deel('mitochondrium', 'mitochondriën', mt.map(function (k) { return mito(k[0], k[1], k[2]); }).join('') + mt.map(function (k) { return '<circle class="cd-hit vlak" cx="' + k[0] + '" cy="' + k[1] + '" r="17"/>'; }).join(''));
-  }
+  var ex = !!o.extra, s = '<svg class="cd-svg klein' + (o.namen === false ? ' zonder-namen' : '') + '" viewBox="172 -6 490 314" role="group" aria-label="Tekening van een dierlijke cel. Klik op een onderdeel.">' + tekening(280, 546);
+  s += deel('cytoplasma', 'cytoplasma', '<ellipse class="cd-hit vlak" cx="414" cy="152" rx="122" ry="128"/>');
+  s += deel('celmembraan', 'celmembraan', '<ellipse class="cd-hit" cx="414" cy="152" rx="126.5" ry="132.5" stroke-width="7"/>');
+  s += deel('celkern', 'celkern', '<circle class="cd-hit vlak" cx="430" cy="140" r="37"/>');
+  s += deel('mitochondrium', 'mitochondriën', stip([[440, 47, 16], [320, 172, 15], [508, 165, 14]]));
   s += '<g class="cd-namen">';
-  s += lbl(150, 236, 178, 236, 'celmembraan', 'l', 'celmembraan');
-  if (ex) s += lbl(150, 140, 272, 164, 'mitochondrium', 'l', 'mitochondrium');
-  s += lbl(598, 214, 446, 220, 'celkern', 'r', 'celkern');
-  s += lbl(598, 330, 460, 330, 'cytoplasma', 'r', 'cytoplasma');
+  s += lbl(276, 150, 288, 150, 'celmembraan', 'l', 'celmembraan', K);
+  if (ex) s += lbl(276, 206, 318, 186, 'mitochondrium', 'l', 'mitochondrium', K);
+  s += lbl(552, 108, 462, 126, 'celkern', 'r', 'celkern', K);
+  s += lbl(552, 226, 500, 214, 'cytoplasma', 'r', 'cytoplasma', K);
   s += '</g></svg>';
   return s;
 }
@@ -271,29 +262,58 @@ function deling(f) {
   return s;
 }
 
-/* ---------- microscoop (foto met nummers) ---------- */
+/* ---------- microscoop: eigen tekening van een schoolmicroscoop met één tubus ---------- */
 var MDELEN = {
-  oculair: {lw: 'het', nr: 1, naam: 'oculair', tekst: 'De lens bovenin, vlak bij je oog. Het oculair vergroot meestal 10 keer.', x: 805, y: 150, r: 120},
-  revolver: {lw: 'de', nr: 2, naam: 'revolver', tekst: 'Het draaibare deel waaraan de objectieven vastzitten. Door eraan te draaien kies je een ander objectief.', x: 615, y: 515, r: 70},
-  objectief: {lw: 'het', nr: 3, naam: 'objectief', tekst: 'De lens vlak boven het preparaat. Er zijn meestal drie objectieven: 4×, 10× en 40×. Hoe langer het objectief, hoe groter de vergroting.', x: 700, y: 610, r: 80},
-  macroschroef: {lw: 'de', nr: 4, naam: 'macroschroef', tekst: 'De grote draaiknop. Daarmee stel je grof scherp: je verandert de afstand tussen objectief en preparaat in grote stappen. Begin altijd met de grootste afstand.', x: 178, y: 935, r: 60},
-  microschroef: {lw: 'de', nr: 5, naam: 'microschroef', tekst: 'De kleine draaiknop. Daarmee stel je heel precies scherp. Je kijkt er ook mee op verschillende diepten in het preparaat.', x: 82, y: 990, r: 56},
-  tafel: {lw: 'de', nr: 6, naam: 'tafel', tekst: 'Het vlakke deel met een gat erin. Daarop leg je het preparaat. Licht van de lamp schijnt door het gat.', x: 640, y: 770, r: 80},
-  lamp: {lw: 'de', nr: 7, naam: 'lamp', tekst: 'De lichtbron. Het licht schijnt van onderen door het preparaat. Daarom moet een preparaat heel dun zijn.', x: 570, y: 1120, r: 80},
-  diafragma: {lw: 'het', nr: 8, naam: 'diafragma', tekst: 'Een opening onder de tafel. Daarmee regel je hoeveel licht er door het preparaat valt.', x: 585, y: 930, r: 60},
-  klem: {lw: 'de', nr: 9, naam: 'klem', tekst: 'Houdt het preparaat op zijn plek op de tafel. Bij deze microscoop kun je het preparaat met knoppen verschuiven.', x: 250, y: 735, r: 60},
-  statief: {lw: 'het', nr: 10, naam: 'statief', tekst: 'Het zware deel waar alle onderdelen aan vastzitten. Draag een microscoop altijd met één hand aan het statief en één hand onder de voet.', x: 225, y: 445, r: 70},
-  voet: {lw: 'de', nr: 11, naam: 'voet', tekst: 'De onderkant waarmee de microscoop op tafel staat.', x: 440, y: 1428, r: 90}
+  oculair: {nr: 1, naam: 'oculair', tekst: 'De lens bovenin, waar je doorheen kijkt. Het oculair vergroot meestal 10 keer.'},
+  tubus: {nr: 2, naam: 'tubus', tekst: 'De buis tussen het oculair en het objectief. Het licht gaat erdoorheen naar je oog.'},
+  revolver: {nr: 3, naam: 'revolver', tekst: 'Het draaibare deel waaraan de objectieven vastzitten. Door eraan te draaien kies je een ander objectief.'},
+  objectief: {nr: 4, naam: 'objectief', tekst: 'De lens vlak boven het preparaat. Er zijn meestal drie objectieven: 4×, 10× en 40×. Hoe langer het objectief, hoe groter de vergroting.'},
+  tafel: {nr: 5, naam: 'tafel', tekst: 'Het vlakke deel met een gat erin. Daarop leg je het preparaat. Licht van de lamp schijnt door het gat.'},
+  klem: {nr: 6, naam: 'klem', tekst: 'Twee klemmetjes houden het preparaat op zijn plek op de tafel.'},
+  diafragma: {nr: 7, naam: 'diafragma', tekst: 'Een draaischijf of opening onder de tafel. Daarmee regel je hoeveel licht er door het preparaat valt.'},
+  lamp: {nr: 8, naam: 'lamp', tekst: 'De lichtbron in de voet. Het licht schijnt van onderen door het preparaat. Daarom moet een preparaat heel dun zijn.'},
+  macroschroef: {nr: 9, naam: 'macroschroef', tekst: 'De grote draaiknop. Daarmee stel je grof scherp: je verandert de afstand tussen objectief en preparaat in grote stappen.'},
+  microschroef: {nr: 10, naam: 'microschroef', tekst: 'De kleine draaiknop. Daarmee stel je heel precies scherp. Je kijkt er ook mee op verschillende diepten in het preparaat.'},
+  statief: {nr: 11, naam: 'statief', tekst: 'Het gebogen, zware deel waar alle onderdelen aan vastzitten. Draag een microscoop met één hand aan het statief en één hand onder de voet.'},
+  voet: {nr: 12, naam: 'voet', tekst: 'De zware onderkant waarmee de microscoop stevig op tafel staat.'}
 };
-function microscoop(o) {
-  o = o || {};
-  var s = '<svg class="cd-svg mscoop" viewBox="0 0 1057 1600" role="group" aria-label="Foto van een microscoop met genummerde onderdelen. Klik op een onderdeel.">' +
-    '<image href="beelden/microscoop.webp" x="0" y="0" width="1057" height="1600"/>' +
-    '<text x="196" y="470" class="mnr">10</text><text x="415" y="1452" class="mnr">11</text>';
-  Object.keys(MDELEN).forEach(function (id) {
-    var m = MDELEN[id];
-    s += '<g class="cd-deel ms" data-id="' + id + '" tabindex="0" role="button" aria-label="nummer ' + m.nr + ', ' + m.naam + '"><circle class="cd-hit vlak" cx="' + m.x + '" cy="' + m.y + '" r="' + m.r + '"/><circle class="ring" cx="' + m.x + '" cy="' + m.y + '" r="' + m.r + '"/></g>';
-  });
+function badge(id, x, y, px, py) {
+  return '<line x1="' + x + '" y1="' + y + '" x2="' + px + '" y2="' + py + '" class="mlijn"/><circle cx="' + px + '" cy="' + py + '" r="3" class="mpunt"/><circle cx="' + x + '" cy="' + y + '" r="14" class="mbadge"/><text x="' + x + '" y="' + (y + 5.5) + '" text-anchor="middle" class="mnr">' + MDELEN[id].nr + '</text>';
+}
+function mdeel(id, vorm, hit, b) {
+  return '<g class="cd-deel ms" data-id="' + id + '" tabindex="0" role="button" aria-label="nummer ' + MDELEN[id].nr + ', ' + MDELEN[id].naam + '">' + vorm + hit + badge.apply(null, [id].concat(b)) + '</g>';
+}
+function microscoop() {
+  var R = 'stroke="#22303f" stroke-width="2" stroke-linejoin="round"', W = '#eef1f5', G = '#cfd6de', Z = '#323a45';
+  var s = '<svg class="cd-svg mscoop" viewBox="0 0 440 600" role="group" aria-label="Tekening van een schoolmicroscoop met één tubus en genummerde onderdelen. Klik op een onderdeel.">';
+  s += '<ellipse cx="215" cy="588" rx="170" ry="8" fill="#d9dee5"/>';
+  s += mdeel('voet', '<path d="M70 548 Q70 532 88 530 L342 530 Q360 532 360 548 L360 570 Q360 582 344 582 L86 582 Q70 582 70 570 Z" fill="' + W + '" ' + R + '/><path d="M74 566 H356" stroke="' + G + '" stroke-width="3"/>',
+    '<rect class="cd-hit vlak" x="70" y="530" width="290" height="52" rx="10"/>', [40, 556, 84, 556]);
+  s += mdeel('statief', '<path d="M300 532 L300 352 C300 300 318 270 318 214 C318 150 292 126 252 122 L236 122 L236 168 L250 168 C268 170 276 184 276 214 C276 262 262 290 262 352 L262 532 Z" fill="' + W + '" ' + R + '/><path d="M300 352 C300 300 318 270 318 214" fill="none" stroke="' + G + '" stroke-width="4"/>',
+    '<path class="cd-hit vlak" d="M300 532 L300 352 C300 300 318 270 318 214 C318 150 292 126 252 122 L236 122 L236 168 L250 168 C268 170 276 184 276 214 C276 262 262 290 262 352 L262 532 Z"/>', [404, 250, 316, 250]);
+  s += mdeel('lamp', '<rect x="190" y="496" width="60" height="34" rx="4" fill="' + Z + '" ' + R + '/><ellipse cx="220" cy="496" rx="26" ry="6" fill="#fff3b0" stroke="#22303f" stroke-width="1.5"/><path d="M206 488 L198 462 M220 486 L220 458 M234 488 L242 462" stroke="#f2c94c" stroke-width="2.5" stroke-linecap="round"/>',
+    '<rect class="cd-hit vlak" x="186" y="456" width="68" height="76" rx="6"/>', [130, 490, 188, 506]);
+  s += mdeel('diafragma', '<rect x="194" y="342" width="52" height="10" rx="3" fill="#5b6573" ' + R + '/><ellipse cx="220" cy="356" rx="34" ry="6" fill="#8a96a5" ' + R + '/><path d="M254 356 l22 6" stroke="#22303f" stroke-width="3" stroke-linecap="round"/>',
+    '<rect class="cd-hit vlak" x="182" y="338" width="98" height="28" rx="5"/>', [130, 372, 186, 356]);
+  s += mdeel('tafel', '<path d="M116 324 L304 324 L304 340 L116 340 Z" fill="' + Z + '" ' + R + '/><path d="M118 324 L300 324" stroke="#5b6573" stroke-width="2"/><rect x="204" y="324" width="32" height="5" fill="#111" opacity=".6"/><rect x="176" y="316" width="88" height="8" rx="1" fill="#cfe8f7" stroke="#6d8ca3" stroke-width="1.2"/><rect x="212" y="317.5" width="16" height="5" fill="#d98aa0" opacity=".7"/>',
+    '<rect class="cd-hit vlak" x="112" y="322" width="196" height="20"/>', [40, 332, 120, 332]);
+  s += mdeel('klem', '<path d="M136 318 h46 a3 3 0 0 1 0 6 h-46 z" fill="#b8c2ce" stroke="#22303f" stroke-width="1.5"/><path d="M258 318 h46 a3 3 0 0 1 0 6 h-46 z" fill="#b8c2ce" stroke="#22303f" stroke-width="1.5"/><circle cx="140" cy="321" r="3" fill="#22303f"/><circle cx="300" cy="321" r="3" fill="#22303f"/>',
+    '<rect class="cd-hit vlak" x="132" y="312" width="54" height="14"/><rect class="cd-hit vlak" x="254" y="312" width="54" height="14"/>', [130, 288, 150, 318]);
+  s += mdeel('macroschroef', '<circle cx="281" cy="404" r="28" fill="' + Z + '" ' + R + '/><circle cx="281" cy="404" r="20" fill="#4a5563"/><path d="M281 378 v52 M255 404 h52 M263 386 l36 36 M299 386 l-36 36" stroke="#5f6b7a" stroke-width="2"/><circle cx="281" cy="404" r="7" fill="#8a96a5"/>',
+    '<circle class="cd-hit vlak" cx="281" cy="404" r="30"/>', [404, 404, 310, 404]);
+  s += mdeel('microschroef', '<circle cx="281" cy="462" r="15" fill="' + Z + '" ' + R + '/><circle cx="281" cy="462" r="9" fill="#4a5563"/><circle cx="281" cy="462" r="4" fill="#8a96a5"/>',
+    '<circle class="cd-hit vlak" cx="281" cy="462" r="18"/>', [404, 462, 297, 462]);
+  s += mdeel('tubus', '<rect x="200" y="62" width="40" height="122" fill="' + W + '" ' + R + '/><path d="M206 66 V180" stroke="#fff" stroke-width="5" opacity=".9"/><path d="M234 66 V180" stroke="' + G + '" stroke-width="4"/><rect x="200" y="168" width="40" height="16" fill="' + G + '" ' + R + '/>',
+    '<rect class="cd-hit vlak" x="198" y="60" width="44" height="126"/>', [130, 124, 200, 124]);
+  s += mdeel('oculair', '<rect x="207" y="22" width="26" height="42" rx="2" fill="' + Z + '" ' + R + '/><ellipse cx="220" cy="22" rx="13" ry="4" fill="#9fb4c8" stroke="#22303f" stroke-width="1.5"/><path d="M207 40 h26" stroke="#5b6573" stroke-width="2"/><text x="220" y="56" text-anchor="middle" class="mlens">10×</text>',
+    '<rect class="cd-hit vlak" x="203" y="14" width="34" height="52"/>', [130, 40, 206, 40]);
+  s += mdeel('revolver', '<path d="M188 186 L252 186 L262 204 Q220 216 178 204 Z" fill="#8a96a5" ' + R + '/><path d="M184 200 Q220 210 256 200" fill="none" stroke="#5b6573" stroke-width="2"/>',
+    '<path class="cd-hit vlak" d="M184 184 L256 184 L266 206 Q220 220 174 206 Z"/>', [404, 192, 262, 194]);
+  var obj = function (x, h, hoek, band) {
+    return '<g transform="rotate(' + hoek + ' 220 208)"><rect x="' + (x - 8) + '" y="208" width="16" height="' + h + '" rx="2" fill="#d6dde5" ' + R + '/><rect x="' + (x - 8) + '" y="' + (208 + h * 0.45) + '" width="16" height="5" fill="' + band + '"/><rect x="' + (x - 5) + '" y="' + (206 + h) + '" width="10" height="6" rx="1" fill="#22303f"/></g>';
+  };
+  s += mdeel('objectief', obj(220, 82, 0, '#1c7ed6') + obj(220, 48, 32, '#d6336c') + obj(220, 62, -32, '#f2c94c'),
+    '<rect class="cd-hit vlak" x="206" y="206" width="28" height="92"/><path class="cd-hit vlak" d="M222 206 L196 252 L182 246 L208 200 Z"/><path class="cd-hit vlak" d="M218 206 L250 260 L264 252 L232 200 Z"/>', [40, 252, 196, 252]);
   return s + '</svg>';
 }
 
@@ -303,7 +323,10 @@ function klikbaar(doos, opKlik) {
     g.addEventListener('click', function () { opKlik(g.dataset.id, g); });
     g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); opKlik(g.dataset.id, g); } });
   });
-  /* op een smal scherm: nummers in de tekening en de namen in een lijst eronder */
+  legenda(doos, opKlik);
+}
+/* op een smal scherm: nummers in de tekening en de namen in een lijst eronder */
+function legenda(doos, opKlik) {
   Array.prototype.forEach.call(doos.querySelectorAll('svg.cd-svg:not(.zonder-namen)'), function (svg) {
     var l = svg.querySelectorAll('.cd-lbl');
     if (!l.length || (svg.nextElementSibling && svg.nextElementSibling.classList.contains('cd-leg'))) return;
@@ -311,7 +334,7 @@ function klikbaar(doos, opKlik) {
     Array.prototype.forEach.call(l, function (x) {
       var li = document.createElement('li'), b = document.createElement('button');
       b.type = 'button'; b.tabIndex = -1; b.innerHTML = '<b>' + x.dataset.nr + '</b> ' + x.dataset.naam;
-      b.addEventListener('click', function () { var g = svg.querySelector('.cd-deel[data-id="' + x.dataset.voor + '"]'); if (g) opKlik(g.dataset.id, g); });
+      b.addEventListener('click', function () { var g = svg.querySelector('.cd-deel[data-id="' + x.dataset.voor + '"]'); if (g && opKlik) opKlik(g.dataset.id, g); });
       li.appendChild(b); ol.appendChild(li);
     });
     svg.parentNode.insertBefore(ol, svg.nextSibling);
@@ -320,6 +343,6 @@ function klikbaar(doos, opKlik) {
 
 function metLw(id) { var d = D[id] || MDELEN[id]; return (d.lw ? d.lw + ' ' : '') + d.naam; }
 
-window.CT = {metLw: metLw, D: D, MDELEN: MDELEN, NIVEAUS: NIVEAUS, GROOT: GROOT, FASEN: FASEN, maat: maat,
+window.CT = {legenda: legenda, metLw: metLw, D: D, MDELEN: MDELEN, NIVEAUS: NIVEAUS, GROOT: GROOT, FASEN: FASEN, maat: maat,
   plantcel: plantcel, diercel: diercel, bacterie: bacterie, inzoom: inzoom, grootte: grootte, deling: deling, microscoop: microscoop, klikbaar: klikbaar};
 })();
