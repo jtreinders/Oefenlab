@@ -73,6 +73,7 @@ window.VAKKEN = [
     { id: "biochemie", naam: "Biochemie", icoon: "blad" }
   ]},
   { id: "biologie", naam: "Biologie", kleur: "#166534", onderwerpen: [
+    { id: "cellen",         naam: "Cellen",         icoon: "blad" },
     { id: "spijsvertering", naam: "Spijsvertering", icoon: "blad" },
     { id: "bloedsomloop",   naam: "Hart en bloedsomloop", icoon: "druppel" },
     { id: "ademhaling",     naam: "Ademhaling en verbranding", icoon: "blad" },
@@ -1759,6 +1760,15 @@ window.ONDERDELEN = [
     bestand: "aardrijkskunde/wereldcijferslab/index.html"
   },
   /* ================= Biologie ================= */
+  {
+    vak: "biologie", onderwerp: "cellen",
+    titel: "Cellen",
+    schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "proefversie",
+    soort: "Lab",
+    tekst: "Zoom in van organisme tot cel en ontdek de delen van een cel. Stel zelf een microscoop scherp en bekijk bacteriën, schimmels en virussen.",
+    plaatje: "img/cellenlab.jpg",
+    bestand: "biologie/cellen/cellenlab.html"
+  },
   {
     vak: "biologie", onderwerp: "spijsvertering",
     titel: "Spijsvertering",
