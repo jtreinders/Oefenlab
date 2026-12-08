@@ -195,6 +195,14 @@ window.ONDERDELEN = [
   },
 
   {
+    vak: "nederlands", onderwerp: "lezen",
+    titel: "Teksten lezen", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Oefen het stappenplan lezen: onderwerp, deelonderwerpen, kernzin en hoofdgedachte. Ook woorden raden en tekstdoelen herkennen.",
+    plaatje: "img/lezen.jpg",
+    bestand: "nederlands/lezen/index.html"
+  },
+
+  {
     vak: "nederlands", onderwerp: "grammatica",
     titel: "Grammatica: alles", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
     tekst: "Woordsoorten en zinsdelen in echte zinnen: klik de woorden aan, bekijk de uitleg en oefen stap voor stap op drie niveaus.",

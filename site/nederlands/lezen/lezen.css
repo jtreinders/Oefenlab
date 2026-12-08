@@ -1,0 +1,24 @@
+/* Teksten lezen: alleen wat bij dit lab hoort. De rest staat in gedeeld/lab.css. */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.stage.leesvak{height:auto;min-height:260px;max-height:72vh;overflow:auto;touch-action:auto;display:block;padding:18px 20px;text-align:left}
+.leestitel{font-family:var(--font-hand);font-size:1.5rem;margin:0 0 10px;line-height:1.2}
+.alinea{position:relative;margin:0 0 12px;padding:6px 8px 6px 34px;border-radius:8px;line-height:1.6;font-size:1.05rem;max-width:68ch}
+.alinea .anr{position:absolute;left:6px;top:7px;width:22px;height:22px;border-radius:50%;font-size:.75rem;font-weight:700;display:flex;align-items:center;justify-content:center;border:1.5px solid var(--line);color:var(--muted);background:var(--card)}
+.alinea.dim{color:var(--muted)}
+.alinea.dim .zin{opacity:.55}
+.alinea.verborgen .zin{filter:blur(4px);user-select:none}
+.alinea .zin.rand{opacity:1;color:var(--ink);background:var(--wash);border-radius:4px}
+.alinea .zin.kern{background:var(--ol-good-bg,#e3f0dd);box-shadow:inset 0 -2px 0 var(--good);border-radius:4px}
+.alinea .zin.fout{background:var(--badwash);box-shadow:inset 0 -2px 0 var(--bad);border-radius:4px}
+.alinea .deel{display:block;font-size:.85rem;font-weight:700;color:var(--vak);margin-top:4px}
+.alinea.klikbaar{border:2px dashed var(--vak);background:var(--card)}
+button.zin{all:unset;cursor:pointer;border-radius:4px;padding:1px 2px;outline-offset:2px}
+button.zin:hover{background:var(--wash)}
+button.zin:focus-visible{outline:3px solid var(--vak)}
+button.zin[aria-pressed="true"]{background:var(--wash);box-shadow:inset 0 -3px 0 var(--vak)}
+.kort{font-size:1.15rem;line-height:1.6;max-width:62ch}
+.kort mark,.alinea mark{background:#fff3bf;color:inherit;padding:0 2px;border-radius:3px}
+.kort mark.doel{background:var(--wash);box-shadow:inset 0 -3px 0 var(--vak);font-weight:700}
+.bronregel{font-size:.8rem;color:var(--muted);margin-top:10px}
+.kiezer select{max-width:100%}
+.vraagtekst{font-size:1.25rem!important;text-align:left}
