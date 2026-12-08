@@ -364,6 +364,46 @@ window.ONDERDELEN = [
   },
 
   {
+    vak: "nederlands", onderwerp: "werkwoordspelling",
+    titel: "Persoonsvorm in een samengestelde zin", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "… omdat ik ziek ben, … dat jij het vindt. Oefen de persoonsvorm in de bijzin. Leerjaar 2.",
+    plaatje: "img/nederlands-pv-samengestelde-zin.jpg",
+    bestand: "nederlands/spelling/pv-samengestelde-zin.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "werkwoordspelling",
+    titel: "Gebiedende wijs", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Kom! Word niet boos! Komt u binnen. Oefen de gebiedende wijs. Leerjaar 2.",
+    plaatje: "img/nederlands-gebiedende-wijs.jpg",
+    bestand: "nederlands/spelling/gebiedende-wijs.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "werkwoordspelling",
+    titel: "Engelse werkwoorden", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Updatet, downloadde, geliket: oefen de spelling van Engelse werkwoorden. Leerjaar 2.",
+    plaatje: "img/nederlands-engelse-werkwoorden.jpg",
+    bestand: "nederlands/spelling/engelse-werkwoorden.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "werkwoordspelling",
+    titel: "Werkwoordstijden", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Ott, ovt, vtt of vvtt? Bepaal de werkwoordstijd met drie vragen. Leerjaar 2.",
+    plaatje: "img/nederlands-werkwoordstijden.jpg",
+    bestand: "nederlands/spelling/werkwoordstijden.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "werkwoordspelling",
+    titel: "Homofone werkwoordsvormen", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Gebeurt of gebeurd, wachtte of wachtten? Oefen vormen die hetzelfde klinken. Leerjaar 2.",
+    plaatje: "img/nederlands-homofone-werkwoordsvormen.jpg",
+    bestand: "nederlands/spelling/homofone-werkwoordsvormen.html"
+  },
+
+  {
     vak: "nederlands", onderwerp: "spelling",
     titel: "Laatste letter: d of t", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
     tekst: "Paard of olifant? Gebruik de verlengproef om te horen of je een d of een t schrijft.",
