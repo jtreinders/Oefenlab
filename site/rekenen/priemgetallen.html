@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Priemgetallen en ontbinden, klassiek rekenen</title>
+<link rel="canonical" href="https://jtreinders.nl/rekenen/priemgetallen.html">
+<meta name="description" content="Deelbaarheidskenmerken, de zeef van Eratosthenes, ontbinden in priemfactoren met factorboom en ladder, ggd en kgv via priemfactoren en het algoritme van Euclides.">
+<link rel="stylesheet" href="../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../gedeeld/lab.css">
+<link rel="icon" href="data:,">
+<style>
+/* Alleen opmaak die bij dit lab hoort. Al het andere staat in gedeeld/lab.css. */
+.stage{display:grid;place-items:center;padding:10px;overflow:auto;background:#fff}
+.stage>svg.pg-svg{max-width:100%;max-height:100%;width:auto;height:auto}
+.pg-svg text{font-family:"Atkinson Hyperlegible",sans-serif;fill:var(--ol-ink);font-variant-numeric:tabular-nums}
+.pg-vak rect{fill:#fff;stroke:#cddcf0}
+.pg-vak text{font-size:18px}
+.pg-een text,.pg-weg text{fill:var(--ol-soft)}
+.pg-weg line{stroke:var(--ol-soft);stroke-width:2}
+.pg-nu rect{fill:var(--vak-soft)}
+.pg-nu line{stroke:var(--vak);stroke-width:2.5}
+.pg-priem rect{fill:var(--vak);stroke:var(--vak)}
+.pg-priem text{fill:#fff;font-weight:700}
+.pg-markeer rect{stroke:var(--ol-ink);stroke-width:3}
+.pg-tak{stroke:var(--ol-ink);stroke-width:2}
+.pg-blad{fill:var(--vak-soft);stroke:var(--vak);stroke-width:2.5}
+.pg-knoop{font-size:22px}
+.pg-bladtekst{font-weight:700;fill:var(--vak)!important}
+.pg-ladder{font-size:24px}
+.pg-deler{fill:var(--vak)!important;font-weight:700}
+.pg-een-eind{font-weight:700}
+.pg-cirkel{fill:var(--vak-soft);fill-opacity:.55;stroke:var(--vak);stroke-width:2.5}
+.pg-venn{font-size:24px;font-weight:700}
+.pg-venn-leeg{font-size:22px;fill:var(--ol-soft)!important}
+.pg-naam{font-size:22px;font-weight:700}
+.pg-onder{font-size:16px}
+.pg-euclides,.pg-tabel{border-collapse:collapse;font-size:1.3rem;font-variant-numeric:tabular-nums;background:#fff}
+.pg-euclides td,.pg-euclides th,.pg-tabel td,.pg-tabel th{padding:5px 10px;border-bottom:1px solid var(--line);text-align:right}
+.pg-tabel th{text-align:left}
+.pg-euclides caption,.pg-tabel caption{caption-side:bottom;padding-top:10px;text-align:left}
+.pg-nul{font-weight:700;color:var(--vak)}
+.pg-groot{font-size:2rem;font-weight:700;letter-spacing:.06em;text-align:center;margin:0 0 8px}
+.eigen{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.eigen label{display:grid;gap:4px;font-weight:700;font-size:.95rem}
+.eigen input{width:7.5em;min-height:48px;font:inherit;font-size:1.15rem;padding:6px 10px;border:2px solid var(--ol-veldrand,var(--line));border-radius:10px;background:var(--paper,#fff)}
+.eigen input:focus-visible{outline:3px solid var(--ol-ink);outline-offset:2px}
+.gereedschap{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 12px}
+.janee{display:flex;gap:10px;flex-wrap:wrap}
+.janee .btn{min-width:6em}
+.tafel{font-variant-numeric:tabular-nums}
+#munten:empty{display:none}
+</style>
+<script src="../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="wiskunde">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Priemgetallen en ontbinden <small>klassiek rekenen</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite"></span>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+    </nav>
+  </header>
+
+  <div class="layout">
+    <main class="left">
+      <div id="left" style="display:grid;gap:14px"><p role="status">Het lab wordt geladen…</p></div>
+      <div id="munten" class="card" hidden></div>
+    </main>
+    <aside class="viewer-card" aria-label="Beeld">
+      <div class="stage" id="stage"></div>
+      <div class="vbar">
+        <span class="seg" id="weergave" role="group" aria-label="Soort beeld" hidden><button type="button" data-w="boom" aria-pressed="true">Factorboom</button><button type="button" data-w="ladder" aria-pressed="false">Ladder</button></span>
+        <span class="grow"></span>
+        <button type="button" class="chipbtn" id="pauze" aria-pressed="false" hidden>Pauzeren</button>
+      </div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent en voor ouders</summary>
+    <p><strong>Inhoud.</strong> Deelbaarheidskenmerken (2, 3, 4, 5, 6, 8, 9, 10, 11), priemgetallen en de zeef van Eratosthenes, ontbinden in priemfactoren (factorboom en ladderdiagram), ggd en kgv via priemfactoren en het algoritme van Euclides.</p>
+    <p><strong>Vroeger en nu.</strong> Op veel scholen zoeken leerlingen de ggd en het kgv nu eerst met rijtjes: alle delers of veelvouden opschrijven en het gemeenschappelijke getal zoeken. Dat staat in <a href="delers-veelvouden.html">Delers en veelvouden</a>. Met priemfactoren gaat het sneller bij grote getallen. Kijk samen met je kind welke manier op school gebruikt wordt.</p>
+    <p><strong>Factorboom.</strong> De boom splitst hier in twee factoren die dicht bij elkaar liggen. Op papier mag je elke splitsing kiezen: de priemfactoren onderaan zijn altijd dezelfde. Bij het ladderdiagram deel je steeds door het kleinste priemgetal dat past. Bij Oefenen mag elk priemgetal dat past.</p>
+    <p><strong>Kenmerk van 11.</strong> Tel de cijfers van rechts om en om op en af. Is de uitkomst 0, 11, −11, 22 … dan is het getal deelbaar door 11.</p>
+    <p><strong>Oefenen en munten.</strong> Een ronde is 6 opgaven; 5 foutloos is beheerst. De hulp past zich aan (Met hulp → Minder hulp → Zelfstandig). Afgemaakte opgaven tellen mee voor de munten in het Rekenhuis: deelbaarheid, priemgetallen en ontbinden bij Delers (rk.g.022), ggd, kgv en Euclides bij Gemeenschappelijke delers en veelvouden (rk.g.023).</p>
+  </details>
+</div>
+
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>Deelbaarheidskenmerken, de zeef van Eratosthenes, factorboom en ladder, ggd en kgv via priemfactoren en het algoritme van Euclides. Met de rijtjesmethode van nu ernaast.</p>
+<p>Rekenen · Klassiek rekenen · beide</p>
+<p>Verwante onderdelen:</p>
+<ul><li><a href="../rekenen/staartdelen.html">Staartdelen</a></li></ul>
+</details>
+<!-- /over-dit-onderdeel -->
+<script type="module">
+import * as K from './priemgetallen-kern.js';
+import {zeefSvg, boomSvg, ladderSvg, vennSvg, euclidesTabel} from './priemgetallen-beeld.js';
+import {rekenreeks} from './rekenreeks.js';
+
+/* ---------- hulpjes ---------- */
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const APP='priemgetallen';
+const lees=(k,f)=>{try{return JSON.parse(localStorage.getItem(APP+'-'+k)||'null')??f;}catch(e){return f;}};
+const bewaar=(k,v)=>{try{localStorage.setItem(APP+'-'+k,JSON.stringify(v));}catch(e){}};
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const kies=l=>l[Math.floor(Math.random()*l.length)];
+const minderBeweging=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+const leesGeheel=t=>{const s=String(t).replace(/[\s.]/g,'');return /^\d+$/.test(s)?Number(s):null;};
+const ontbindingTekst=n=>`${n} = ${K.machtTekst(K.machten(K.ontbind(n)))}`;
+
+/* ---------- beeld ---------- */
+let BOOMSOORT=lees('boomsoort','boom');
+function zetBeeld(html,titel,tekst,metKeuze=false){
+  $('#stage').innerHTML=html;
+  $('#caption').innerHTML=`${titel?`<div class="f">${titel}</div>`:''}<div class="hand">${tekst||''}</div>`;
+  $('#weergave').hidden=!metKeuze;
+}
+let BEELDOPNIEUW=()=>{};
+document.querySelectorAll('#weergave button').forEach(b=>b.onclick=()=>{BOOMSOORT=b.dataset.w;bewaar('boomsoort',BOOMSOORT);
+  document.querySelectorAll('#weergave button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));BEELDOPNIEUW();});
+document.querySelectorAll('#weergave button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.w===BOOMSOORT)));
+const ontbindBeeld=(n,toon)=>BOOMSOORT==='ladder'?ladderSvg(n,K.ladder(n),toon):boomSvg(K.boom(n));
+
+/* Afspelen met pauze. */
+let SPEEL=null;
+function speel(stap,klaar,ms=1800){stop();SPEEL={stap,klaar,ms,pauze:false};$('#pauze').hidden=false;zetPauzeKnop();plan();}
+function plan(){if(!SPEEL||SPEEL.pauze)return;SPEEL.t=setTimeout(()=>{if(!SPEEL)return;if(SPEEL.klaar()){stop();return;}SPEEL.stap();plan();},minderBeweging()?Math.max(SPEEL.ms,3000):SPEEL.ms);}
+function stop(){if(SPEEL)clearTimeout(SPEEL.t);SPEEL=null;$('#pauze').hidden=true;}
+function zetPauzeKnop(){const p=!!SPEEL?.pauze;$('#pauze').setAttribute('aria-pressed',String(p));$('#pauze').textContent=p?'Verder':'Pauzeren';}
+$('#pauze').onclick=()=>{if(!SPEEL)return;SPEEL.pauze=!SPEEL.pauze;clearTimeout(SPEEL.t);zetPauzeKnop();plan();};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&SPEEL&&!SPEEL.pauze){SPEEL.pauze=true;clearTimeout(SPEEL.t);zetPauzeKnop();}});
+
+/* ---------- tabbladen ---------- */
+let TAB='vrij';
+document.querySelectorAll('nav.tabs button').forEach(b=>b.onclick=()=>{stop();TAB=b.dataset.tab;
+  document.querySelectorAll('nav.tabs button').forEach(x=>x.setAttribute('aria-selected',String(x===b)));render();});
+document.querySelector('nav.tabs').addEventListener('keydown',e=>{
+  if(!['ArrowLeft','ArrowRight'].includes(e.key))return;
+  const knoppen=[...document.querySelectorAll('nav.tabs button')],i=knoppen.indexOf(document.activeElement);if(i<0)return;
+  const j=(i+(e.key==='ArrowRight'?1:-1)+knoppen.length)%knoppen.length;knoppen[j].focus();knoppen[j].click();});
+function render(){
+  BEELDOPNIEUW=()=>{};
+  document.body.classList.toggle('vraag-actief',TAB==='oefen'&&!!Q);
+  $('#score').hidden=!(TAB==='oefen'&&Q);
+  $('#munten').hidden=TAB!=='oefen';
+  ({oefen:renderOefen,vrij:renderVrij,uitleg:renderUitleg})[TAB]();
+}
+
+/* ---------- Vrij proberen ---------- */
+const GEREEDSCHAP=[['deelbaar','Deelbaar?'],['zeef','Zeef'],['ontbind','Ontbinden'],['ggdkgv','ggd en kgv'],['euclides','Euclides']];
+let V=Object.assign({tool:'zeef',getal:918082,zeefToon:0,ontbind:360,ladderToon:0,a:84,b:90,ea:1071,eb:462,eToon:0},lees('vrij',{}));
+V.zeefToon=0;V.ladderToon=0;V.eToon=0;
+const bewaarVrij=()=>bewaar('vrij',{tool:V.tool,getal:V.getal,ontbind:V.ontbind,a:V.a,b:V.b,ea:V.ea,eb:V.eb});
+function renderVrij(){
+  const kop=`<div class="kop"><h2>Vrij proberen</h2><details class="info"><summary aria-label="Wat doe je hier?"><span aria-hidden="true">?</span></summary><div><p>Kies een hulpmiddel en typ je eigen getallen. Hier zijn geen opgaven en geen score.</p></div></details></div>
+    <div class="gereedschap" role="group" aria-label="Hulpmiddel">${GEREEDSCHAP.map(([id,t])=>`<button type="button" class="chipbtn" data-tool="${id}" aria-pressed="${id===V.tool}">${t}</button>`).join('')}</div>`;
+  $('#left').innerHTML=`<section class="card">${kop}<div id="tool"></div></section>`;
+  $('#left').querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>{stop();V.tool=b.dataset.tool;bewaarVrij();renderVrij();});
+  ({deelbaar:vrijDeelbaar,zeef:vrijZeef,ontbind:vrijOntbind,ggdkgv:vrijGgdKgv,euclides:vrijEuclides})[V.tool]();
+}
+function invoer(velden,knop){
+  return `<form class="eigen" id="vform">${velden.map(([id,lab,w])=>`<label>${lab}<input id="${id}" inputmode="numeric" value="${w}" autocomplete="off"></label>`).join('')}<button class="btn sec">${knop}</button></form><div class="fb" id="vfb" aria-live="polite"></div>`;
+}
+function vraagGetallen(ids,min,max){
+  const w=ids.map(id=>leesGeheel($('#'+id).value));
+  if(w.some(x=>x===null||x<min||x>max)){const fb=$('#vfb');fb.className='fb hint';fb.textContent=`Vul hele getallen in van ${min} tot en met ${max.toLocaleString('nl-NL')}.`;return null;}
+  return w;
+}
+function vrijDeelbaar(){
+  const n=V.getal;
+  $('#tool').innerHTML=`<p>Typ een getal. Je ziet meteen door welke getallen het deelbaar is, en waarom.</p>${invoer([['vn','Getal',n]],'Bekijk')}
+    <ul class="small">${Object.entries(K.KENMERKEN).map(([k,r])=>`<li><b>${k}:</b> ${r}</li>`).join('')}</ul>`;
+  $('#vform').onsubmit=e=>{e.preventDefault();const w=vraagGetallen(['vn'],1,K.MAX);if(!w)return;V.getal=w[0];bewaarVrij();vrijDeelbaar();};
+  const rijen=Object.keys(K.KENMERKEN).map(Number).map(k=>{const d=K.deelbaar(n,k);return `<tr><th scope="row">${k}</th><td>${d.ja?'✓ ja':'✗ nee'}</td><td style="text-align:left">${esc(d.uitleg)}</td></tr>`;}).join('');
+  zetBeeld(`<div><p class="pg-groot">${n}</p><table class="pg-tabel"><thead><tr><th scope="col">deelbaar door</th><th scope="col"></th><th scope="col" style="text-align:left">waarom</th></tr></thead><tbody>${rijen}</tbody></table></div>`,`Is ${n} deelbaar door …?`,K.isPriem(n)?`${n} is een priemgetal: alleen deelbaar door 1 en zichzelf.`:n>1?`Ontbonden: ${ontbindingTekst(n)}.`:'');
+}
+const ZEEF=K.zeef(100);
+const volgendPriem=p=>ZEEF.priemen.find(q=>q>p);
+function zeefTekst(t){
+  if(t===0)return 'Schrap 1: dat is geen priemgetal. 2 is het eerste priemgetal.';
+  const s=ZEEF.stappen[t-1];
+  if(t>=ZEEF.stappen.length)return `${s.p} is een priemgetal. Streep zijn veelvouden weg: ${s.nieuw.slice(0,4).join(', ')}${s.nieuw.length>4?' …':''}. Verder hoef je niet: het volgende priemgetal is ${volgendPriem(s.p)}, en ${volgendPriem(s.p)} × ${volgendPriem(s.p)} = ${volgendPriem(s.p)**2} is al meer dan 100. Alles wat overblijft, is een priemgetal.`;
+  return `${s.p} is een priemgetal. Streep alle veelvouden van ${s.p} weg die er nog staan: ${s.nieuw.slice(0,5).join(', ')}${s.nieuw.length>5?' …':''} (${s.nieuw.length} getallen).`;
+}
+function vrijZeef(){
+  const n=ZEEF.stappen.length;
+  $('#tool').innerHTML=`<p>De zeef van Eratosthenes vindt alle priemgetallen tot 100. Een priemgetal is alleen deelbaar door 1 en door zichzelf.</p>
+    <div class="actions"><button type="button" class="btn" id="zstap">Volgende priemgetal →</button><button type="button" class="btn sec" id="zspeel">▶ Speel af</button><button type="button" class="btn sec" id="zreset">Opnieuw</button></div>
+    <div class="wstep" id="ztekst" aria-live="polite"></div>`;
+  const toon=()=>{const t=zeefTekst(V.zeefToon);$('#ztekst').innerHTML=`<p>${t}</p>`;
+    zetBeeld(zeefSvg(ZEEF,V.zeefToon),'Zeef van Eratosthenes',V.zeefToon>=n?`Er zijn ${ZEEF.priemen.length} priemgetallen tot 100.`:t);$('#zstap').disabled=V.zeefToon>=n;};
+  $('#zstap').onclick=()=>{stop();V.zeefToon++;toon();};
+  $('#zreset').onclick=()=>{stop();V.zeefToon=0;toon();};
+  $('#zspeel').onclick=()=>{V.zeefToon=0;toon();speel(()=>{V.zeefToon++;toon();},()=>V.zeefToon>=n,2400);};
+  toon();
+}
+function vrijOntbind(){
+  const n=V.ontbind,rijen=K.ladder(n);
+  $('#tool').innerHTML=`<p>Splits een getal tot je alleen priemgetallen overhoudt. Kies bij het beeld een factorboom of een ladder.</p>${invoer([['vn','Getal',n]],'Ontbind')}
+    <div class="actions"><button type="button" class="btn" id="ostap">Volgende stap →</button><button type="button" class="btn sec" id="oalles">Toon alles</button><button type="button" class="btn sec" id="oreset">Opnieuw</button></div>
+    <div class="wstep" id="otekst" aria-live="polite"></div>`;
+  $('#vform').onsubmit=e=>{e.preventDefault();const w=vraagGetallen(['vn'],2,K.MAX);if(!w)return;stop();V.ontbind=w[0];V.ladderToon=0;bewaarVrij();vrijOntbind();};
+  const toon=()=>{
+    const t=V.ladderToon,klaar=t>=rijen.length;
+    let tekst;
+    if(K.isPriem(n))tekst=`${n} is een priemgetal. Je kunt het niet verder ontbinden.`;
+    else if(t===0)tekst=`Deel ${n} door het kleinste priemgetal dat past. Begin bij 2.`;
+    else{const r=rijen[t-1];tekst=`${r.getal} : ${r.deler} = ${r.uit}.${klaar?` Je bent bij 1. Klaar: <b>${esc(ontbindingTekst(n))}</b>.`:` Deel ${r.uit} weer door het kleinste priemgetal dat past.`}`;}
+    $('#otekst').innerHTML=`<p>${tekst}</p>`;
+    const html=BOOMSOORT==='ladder'?ladderSvg(n,rijen,t):boomSvg(K.boom(n));
+    zetBeeld(html,BOOMSOORT==='ladder'?'Ladderdiagram':'Factorboom',BOOMSOORT==='ladder'?tekst:`De priemgetallen onderaan (met een cirkel) samen: ${esc(ontbindingTekst(n))}.`,true);
+    $('#ostap').disabled=klaar||BOOMSOORT!=='ladder';$('#oalles').disabled=klaar||BOOMSOORT!=='ladder';
+  };
+  BEELDOPNIEUW=toon;
+  $('#ostap').onclick=()=>{V.ladderToon++;toon();};
+  $('#oalles').onclick=()=>{V.ladderToon=rijen.length;toon();};
+  $('#oreset').onclick=()=>{V.ladderToon=0;toon();};
+  toon();
+}
+function vrijGgdKgv(){
+  const v=K.vergelijk(V.a,V.b);
+  $('#tool').innerHTML=`<p>Typ twee getallen. Je ziet hun priemfactoren in een Venndiagram.</p>${invoer([['va','Getal 1',V.a],['vb','Getal 2',V.b]],'Vergelijk')}
+    <div class="wstep"><p>${esc(ontbindingTekst(V.a))}<br>${esc(ontbindingTekst(V.b))}</p>
+    <p><b>ggd</b> (grootste gemeenschappelijke deler): neem de priemfactoren die ze <b>samen</b> hebben: ${v.samen.length?esc(v.samen.join(' × '))+' = ':''}<b>${v.ggd}</b>.</p>
+    <p><b>kgv</b> (kleinste gemene veelvoud): neem <b>alle</b> factoren uit het diagram: ${esc([...v.alleenA,...v.samen,...v.alleenB].sort((x,y)=>x-y).join(' × '))} = <b>${v.kgv}</b>.</p>
+    <p class="small">Controle: ggd × kgv = ${v.ggd} × ${v.kgv} = ${v.ggd*v.kgv}, en ${V.a} × ${V.b} = ${V.a*V.b}.</p></div>`;
+  $('#vform').onsubmit=e=>{e.preventDefault();const w=vraagGetallen(['va','vb'],2,9999);if(!w)return;V.a=w[0];V.b=w[1];bewaarVrij();vrijGgdKgv();};
+  zetBeeld(vennSvg(v),`Priemfactoren van ${V.a} en ${V.b}`,`In het midden staat wat ze samen hebben: ggd = ${v.ggd}. Alles samen: kgv = ${v.kgv}.`);
+}
+function vrijEuclides(){
+  const e=K.euclides(V.ea,V.eb);
+  $('#tool').innerHTML=`<p>Het algoritme van Euclides vindt de ggd van grote getallen zonder ontbinden. Deel het grote getal door het kleine. Deel daarna de deler door de rest. Ga door tot de rest 0 is.</p>${invoer([['va','Getal 1',V.ea],['vb','Getal 2',V.eb]],'Bereken')}
+    <div class="actions"><button type="button" class="btn" id="estap">Volgende stap →</button><button type="button" class="btn sec" id="ealles">Toon alles</button><button type="button" class="btn sec" id="ereset">Opnieuw</button></div>
+    <div class="wstep" id="etekst" aria-live="polite"></div>`;
+  $('#vform').onsubmit=ev=>{ev.preventDefault();const w=vraagGetallen(['va','vb'],1,K.MAX);if(!w)return;V.ea=w[0];V.eb=w[1];V.eToon=0;bewaarVrij();vrijEuclides();};
+  const toon=()=>{
+    const t=V.eToon,klaar=t>=e.rijen.length,r=e.rijen[t-1];
+    const tekst=t===0?`Begin met ${e.rijen[0].a} : ${e.rijen[0].b}.`:`${r.a} : ${r.b} = ${r.q} rest ${r.r}.${klaar?` De rest is 0. De ggd is <b>${e.ggd}</b>.`:` Ga verder met ${r.b} : ${r.r}.`}`;
+    $('#etekst').innerHTML=`<p>${tekst}</p>`;
+    zetBeeld(euclidesTabel(e,t),`ggd(${V.ea}, ${V.eb})`,tekst);
+    $('#estap').disabled=klaar;$('#ealles').disabled=klaar;
+  };
+  $('#estap').onclick=()=>{V.eToon++;toon();};
+  $('#ealles').onclick=()=>{V.eToon=e.rijen.length;toon();};
+  $('#ereset').onclick=()=>{V.eToon=0;toon();};
+  toon();
+}
+
+/* ---------- Oefenen ---------- */
+const DELERS=[2,3,4,5,6,8,9,10,11];
+function deelbaarOpgave(){
+  const k=kies(DELERS),ja=Math.random()<.5;let n;
+  do{n=rnd(100,99999);if(ja)n-=n%k;}while(n<100||(n%k===0)!==ja);
+  return {soort:'deelbaar',n,k};
+}
+function priemOpgave(){
+  if(Math.random()<.5)return {soort:'priem',n:kies(K.priemenTot(199).filter(p=>p>10))};
+  let n;do n=rnd(21,199);while(K.isPriem(n)||n%2===0||n%5===0);return {soort:'priem',n};
+}
+function ontbindOpgave(){
+  const p=[2,2,2,3,3,5,7,11];let n;
+  do{n=1;const k=rnd(3,5);for(let i=0;i<k;i++)n*=kies(p);}while(n<24||n>1500);
+  return {soort:'ontbind',n};
+}
+function paarOpgave(soort){
+  for(;;){const g=kies([2,3,4,5,6,7,8,9,10,12,14,15,18,20]),x=rnd(2,12),y=rnd(2,12);
+    if(x!==y&&K.ggd(x,y)===1&&g*x<=300&&g*y<=300)return {soort,a:g*Math.min(x,y),b:g*Math.max(x,y)};}
+}
+function euclidesOpgave(){
+  for(;;){const g=rnd(3,40),x=rnd(5,60),y=rnd(3,x-1);if(K.ggd(x,y)!==1)continue;
+    const e=K.euclides(g*x,g*y);if(e.rijen.length>=2&&e.rijen.length<=4&&g*x<=2000)return {soort:'euclides',a:g*x,b:g*y};}
+}
+const LEVELS=[
+  {id:1,title:'Deelbaarheidskenmerken',ex:'Is 4572 deelbaar door 9?',desc:'Kijk naar de cijfers, zonder te delen.',maak:deelbaarOpgave,skill:'rk.g.022'},
+  {id:2,title:'Priemgetal of niet?',ex:'Is 91 een priemgetal?',desc:'Zoek een deler. Vind je er geen, dan is het een priemgetal.',maak:priemOpgave,skill:'rk.g.022'},
+  {id:3,title:'Ontbinden in priemfactoren',ex:'360 = 2³ × 3² × 5',desc:'Deel steeds door een priemgetal tot je bij 1 bent.',maak:ontbindOpgave,skill:'rk.g.022'},
+  {id:4,title:'ggd met priemfactoren',ex:'ggd(84, 90) = 6',desc:'Neem de priemfactoren die beide getallen hebben.',maak:()=>paarOpgave('ggd'),skill:'rk.g.023'},
+  {id:5,title:'kgv met priemfactoren',ex:'kgv(84, 90) = 1260',desc:'Neem alle priemfactoren, zo vaak als ze het meest voorkomen.',maak:()=>paarOpgave('kgv'),skill:'rk.g.023'},
+  {id:6,title:'Algoritme van Euclides',ex:'ggd(1071, 462) = 21',desc:'Deel steeds de deler door de rest, tot de rest 0 is.',maak:euclidesOpgave,skill:'rk.g.023'},
+  {id:7,title:'Alles door elkaar',ex:'alle soorten',desc:'Alle soorten opgaven door elkaar.',maak:()=>LEVELS[rnd(0,5)].maak(),skill:null},
+];
+const SKILL={deelbaar:'rk.g.022',priem:'rk.g.022',ontbind:'rk.g.022',ggd:'rk.g.023',kgv:'rk.g.023',euclides:'rk.g.023'};
+const ROUND_LEN=6,MASTER=5,SUPPORT=['full','medium','none'],SUP_LABEL={full:'Met hulp',medium:'Minder hulp',none:'Zelfstandig'};
+let PROG=lees('voortgang',{}),R=null,Q=null,REEKS=null;
+try{REEKS=rekenreeks($('#munten'),'priemgetallen');}catch(e){REEKS=null;}
+
+function renderOefen(){
+  if(R&&R.klaar)return renderResultaat();
+  if(Q)return renderVraag();
+  const next=LEVELS.find(l=>!PROG[l.id]?.mastered)||LEVELS.at(-1);
+  zetBeeld(boomSvg(K.boom(360)),'Factorboom van 360','Kies een onderdeel. Hier verschijnt het beeld bij je opgave.');
+  $('#left').innerHTML=`<section class="card"><h2>Leerpad</h2>
+    <p class="hand">Werk van boven naar beneden. Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder. Maak je een fout, dan krijg je weer meer hulp.</p>
+    <ol class="path">${LEVELS.map(l=>{const p=PROG[l.id]||{};return `<li class="${p.mastered?'mastered':''} ${l===next?'next':''}">
+      <span class="lvnum">${p.mastered?'✓':l.id}</span>
+      <div class="lvtxt"><strong>${l.title}</strong><span class="small">${l.desc}</span><span class="ex">${esc(l.ex)}</span></div>
+      <div class="lvact"><button type="button" class="btn ${l===next?'':'sec'}" data-start="${l.id}">Start</button><span class="small">${p.mastered?'beheerst':p.best!==undefined?`beste: ${p.best} van ${ROUND_LEN}`:'nog niet gedaan'}</span></div></li>`;}).join('')}</ol>
+    <p class="small">Je voortgang blijft bewaard in deze browser. Elke opgave die je helemaal afmaakt, telt mee voor munten in je Rekenhuis.</p></section>`;
+  $('#left').querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>startRonde(+b.dataset.start));
+}
+function startRonde(id){R={level:id,i:0,goed:0,fout:0,hints:0,support:'full',streak:0,res:[]};nieuweVraag();}
+const opgaveSleutel=o=>JSON.stringify(o);
+function nieuweVraag(){
+  const L=LEVELS.find(l=>l.id===R.level);let o;
+  do o=L.maak();while(R.res.some(r=>r.sleutel===opgaveSleutel(o)));
+  Q={o,stap:0,fout:false,ladder:[],rest:o.n,id:`pg-${Date.now().toString(36)}-${Math.random().toString(36).slice(2,8)}`};
+  if(o.soort==='euclides')Q.e=K.euclides(o.a,o.b);
+  Q.sub=eersteSub();
+  render();
+}
+// Deelvragen per soort, afhankelijk van de hulp.
+function eersteSub(){
+  const s=Q.o.soort,z=R.support==='none';
+  if(s==='ontbind')return z?'eind':'deler';
+  if(s==='ggd'||s==='kgv')return z?'eind':'samen';
+  if(s==='euclides')return 'rest';
+  return 'janee';
+}
+function supportDots(){const i=SUPPORT.indexOf(R.support);return `<span class="sup" title="Hoeveel hulp je krijgt">${[0,1,2].map(k=>`<i class="${k<=2-i?'on':''}"></i>`).join('')} ${SUP_LABEL[R.support]}</span>`;}
+function hint(tekst){
+  if(R.support==='none'||!tekst)return '';
+  if(R.support==='medium')return `<div><button class="link hintbtn" type="button" data-hint>Hint</button><p class="hand" hidden>${tekst}</p></div>`;
+  return `<p class="hand">${tekst}</p>`;
+}
+function vraag(){
+  const o=Q.o,sub=Q.sub;
+  if(o.soort==='deelbaar')return {prompt:`Is ${o.n} deelbaar door ${o.k}?`,titel:'Ja of nee?',hint:`Kenmerk van ${o.k}: ${K.KENMERKEN[o.k]}`,janee:true};
+  if(o.soort==='priem')return {prompt:`Is ${o.n} een priemgetal?`,titel:'Ja of nee?',hint:`Probeer te delen door 2, 3, 5, 7, 11 en 13. Verder hoef je niet: 17 × 17 = 289 is al groter dan ${o.n}.`,janee:true};
+  if(o.soort==='ontbind'){
+    if(sub==='deler')return {prompt:`Ontbind ${o.n} in priemfactoren`,titel:`Door welk priemgetal kun je ${Q.rest} delen?`,hint:`Probeer eerst 2. Past dat niet, probeer dan 3, 5, 7 …`,label:'Priemgetal'};
+    if(sub==='quot')return {prompt:`Ontbind ${o.n} in priemfactoren`,titel:`${Q.rest} : ${Q.p} =`,hint:'Reken de deling uit. Dat getal schrijf je op de volgende tree van de ladder.',label:`${Q.rest} : ${Q.p}`};
+    return {prompt:`Ontbind ${o.n} in priemfactoren`,titel:`Schrijf ${o.n} als product van priemgetallen`,hint:R.support==='none'?'':'Schrijf de getallen links van de ladder op met × ertussen, bijvoorbeeld 2 × 2 × 3. Machten mogen ook: 2^2 × 3.',label:'Ontbinding',tekst:true};
+  }
+  if(o.soort==='ggd'||o.soort==='kgv'){
+    const groot=o.soort==='ggd'?'ggd':'kgv';
+    if(sub==='samen')return {prompt:`Bereken de ${groot} van ${o.a} en ${o.b}`,titel:'Welke priemfactoren hebben ze samen?',hint:'Kijk in beide ontbindingen. Een factor die twee keer in allebei staat, telt twee keer mee. Schrijf ze op met × ertussen.',label:'Samen',tekst:true};
+    return {prompt:`Bereken de ${groot} van ${o.a} en ${o.b}`,titel:`Wat is de ${groot}?`,hint:o.soort==='ggd'?'Vermenigvuldig de factoren die ze samen hebben.':'Vermenigvuldig wat ze samen hebben met wat alleen in het ene en alleen in het andere getal zit.',label:groot};
+  }
+  // euclides
+  if(sub==='rest'){const r=Q.e.rijen[Q.stap];return {prompt:`Bereken de ggd van ${o.a} en ${o.b} met Euclides`,titel:`${r.a} : ${r.b} = ${r.q} rest …`,hint:`${r.q} × ${r.b} = ${r.q*r.b}. Trek dat af van ${r.a}.`,label:'Rest'};}
+  return {prompt:`Bereken de ggd van ${o.a} en ${o.b} met Euclides`,titel:'Wat is de ggd?',hint:'De rest is 0. De ggd is de laatste deler waardoor je deelde.',label:'ggd'};
+}
+function beeldVoorVraag(){
+  const o=Q.o;
+  if(o.soort==='deelbaar')return zetBeeld(`<p class="pg-groot">${o.n}</p>`,`Deelbaar door ${o.k}?`,K.KENMERKEN[o.k]);
+  if(o.soort==='priem')return zetBeeld(zeefSvg(K.zeef(Math.max(100,Math.ceil(o.n/10)*10)),0,{markeer:o.n,label:`Getal ${o.n} in een rooster`}),`Is ${o.n} een priemgetal?`,'Een priemgetal heeft precies twee delers: 1 en zichzelf.');
+  if(o.soort==='ontbind'){const rijen=Q.ladder;return zetBeeld(ladderSvg(o.n,rijen,rijen.length),'Ladderdiagram',rijen.length?`Tot nu toe: ${rijen.map(r=>r.deler).join(' × ')}${Q.rest>1?' × …':''}`:'Zet het getal rechts van de streep. Het priemgetal komt links.');}
+  if(o.soort==='ggd'||o.soort==='kgv'){
+    const v=K.vergelijk(o.a,o.b);
+    if(Q.sub==='samen'||(Q.sub==='eind'&&R.support==='none'))return zetBeeld(`<div><p>${esc(ontbindingTekst(o.a))}</p><p>${esc(ontbindingTekst(o.b))}</p></div>`,'Ontbindingen',`Zoek de priemfactoren die in allebei voorkomen.`);
+    return zetBeeld(vennSvg(v,{ggd:false}),`Priemfactoren van ${o.a} en ${o.b}`,o.soort==='ggd'?'In het midden staat wat ze samen hebben.':'Het kgv bevat alle factoren uit het diagram.');
+  }
+  return zetBeeld(euclidesTabel(Q.e,Q.stap),`ggd(${o.a}, ${o.b})`,Q.sub==='eind'?'De rest is 0.':'Deel steeds de deler door de rest.');
+}
+function renderVraag(){
+  const L=LEVELS.find(l=>l.id===R.level),v=vraag();
+  beeldVoorVraag();
+  const veld=v.janee?`<div class="janee"><button type="button" class="btn" data-jn="ja">Ja</button><button type="button" class="btn" data-jn="nee">Nee</button></div>`
+    :`<form class="inrow" id="fq"><label class="small" for="in-x" style="width:100%">${esc(v.label)}</label><input id="in-x" inputmode="${v.tekst?'text':'numeric'}" autocomplete="off" ${v.tekst?'placeholder="bijv. 2 × 2 × 3"':''}><button class="btn">Controleer</button></form>`;
+  $('#left').innerHTML=`<div class="qhead"><span>${L.id}. ${L.title} · opgave ${R.i+1} van ${ROUND_LEN}</span>${supportDots()}<span class="grow"></span><button type="button" class="link" id="stop">Stoppen</button></div>
+    <div class="prompt"><div class="big" style="font-size:1.5rem">${esc(v.prompt)}</div></div>
+    <section class="card step"><h3><span class="num">?</span>${esc(v.titel)}</h3>${hint(v.hint)}${veld}
+      <div class="fb" id="fbq" aria-live="polite"></div><div id="nextwrap"></div></section>`;
+  $('#stop').onclick=()=>{R=null;Q=null;render();};
+  $('#left').querySelectorAll('[data-hint]').forEach(b=>b.onclick=()=>{b.nextElementSibling.hidden=false;b.remove();R.hints++;});
+  $('#left').querySelectorAll('[data-jn]').forEach(b=>b.onclick=()=>controleer(b.dataset.jn));
+  $('#fq')?.addEventListener('submit',e=>{e.preventDefault();controleer($('#in-x').value);});
+  ($('#in-x')||$('[data-jn]'))?.focus({preventScroll:true});
+}
+function melding(soort,html){const fb=$('#fbq');fb.className='fb '+soort;fb.innerHTML=html;}
+function fout(html){Q.fout=true;melding('bad',`<b>Niet goed.</b> ${html}`);}
+const zelfdeFactoren=(a,b)=>a&&a.length===b.length&&a.every((x,i)=>x===b[i]);
+function controleer(antw){
+  const o=Q.o;
+  if(o.soort==='deelbaar'){
+    const d=K.deelbaar(o.n,o.k),ja=antw==='ja';
+    if(ja!==d.ja)return fout(`${esc(d.uitleg)} Kijk nog eens naar het kenmerk van ${o.k}.`);
+    return klaar(`${esc(d.uitleg)} Dus ${o.n} is ${d.ja?'':'<b>niet</b> '}deelbaar door ${o.k}.`);
+  }
+  if(o.soort==='priem'){
+    const p=K.isPriem(o.n),ja=antw==='ja';
+    if(ja!==p)return fout(p?`${o.n} heeft geen andere delers dan 1 en ${o.n}. Probeer 2, 3, 5, 7, 11 en 13: geen enkele past.`:`${o.n} is deelbaar door ${K.kleinsteDeler(o.n)}: ${o.n} = ${K.kleinsteDeler(o.n)} × ${o.n/K.kleinsteDeler(o.n)}.`);
+    return klaar(p?`${o.n} is een priemgetal.`:`${o.n} = ${esc(K.machtTekst(K.machten(K.ontbind(o.n))))}, dus geen priemgetal.`);
+  }
+  if(o.soort==='ontbind'){
+    if(Q.sub==='deler'){
+      const p=leesGeheel(antw);if(p===null)return melding('hint','Vul een heel getal in.');
+      if(!K.isPriem(p))return fout(`${p} is geen priemgetal${p>1?`: ${p} = ${esc(K.productTekst(K.ontbind(p)))}`:''}. Deel alleen door priemgetallen.`);
+      if(Q.rest%p)return fout(`${Q.rest} is niet deelbaar door ${p}. Probeer een ander priemgetal.`);
+      Q.p=p;
+      if(R.support==='full'){Q.sub='quot';return renderVraag();}
+      return ladderStap();
+    }
+    if(Q.sub==='quot'){const x=leesGeheel(antw);if(x===null)return melding('hint','Vul een heel getal in.');
+      if(x!==Q.rest/Q.p)return fout(`Reken ${Q.rest} : ${Q.p} opnieuw.`);return ladderStap();}
+    const f=K.leesOntbinding(antw),juist=K.ontbind(o.n);
+    if(!f)return melding('hint','Schrijf het als product, bijvoorbeeld 2 × 2 × 3 of 2^2 × 3.');
+    if(f.some(x=>!K.isPriem(x)))return fout(`Niet alle factoren zijn priemgetallen: ${esc(f.filter(x=>!K.isPriem(x)).join(', '))} kun je nog verder ontbinden.`);
+    if(f.reduce((s,x)=>s*x,1)!==o.n)return fout(`${esc(K.productTekst(f))} = ${f.reduce((s,x)=>s*x,1)}, niet ${o.n}. Controleer of je geen factor vergeten bent.`);
+    return klaar(`${esc(ontbindingTekst(o.n))}.`);
+  }
+  if(o.soort==='ggd'||o.soort==='kgv'){
+    const v=K.vergelijk(o.a,o.b);
+    if(Q.sub==='samen'){
+      const f=K.leesOntbinding(antw)??(leesGeheel(antw)===1?[]:null);
+      if(f===null)return melding('hint','Schrijf de factoren op met × ertussen, bijvoorbeeld 2 × 3.');
+      if(!zelfdeFactoren(f,v.samen))return fout(`Kijk welke priemgetallen in <b>allebei</b> de ontbindingen staan, en hoe vaak in allebei.`);
+      Q.sub='eind';return renderVraag();
+    }
+    const x=leesGeheel(antw);if(x===null)return melding('hint','Vul een heel getal in.');
+    if(o.soort==='ggd'){
+      if(x===v.ggd)return klaar(`ggd(${o.a}, ${o.b}) = ${v.ggd}.`);
+      if(x===v.kgv)return fout('Dat is het kgv. De ggd is het grootste getal waar ze allebei door deelbaar zijn: alleen wat ze samen hebben.');
+      if(o.a%x===0&&o.b%x===0)return fout(`${x} is wel een gemeenschappelijke deler, maar niet de grootste.`);
+      return fout(`${o.a} en ${o.b} zijn niet allebei deelbaar door ${x}. Vermenigvuldig de factoren uit het midden.`);
+    }
+    if(x===v.kgv)return klaar(`kgv(${o.a}, ${o.b}) = ${v.kgv}.`);
+    if(x===o.a*o.b)return fout(`${o.a} × ${o.b} is wel een gemeenschappelijk veelvoud, maar niet het kleinste. Neem de gemeenschappelijke factoren maar één keer.`);
+    if(x===v.ggd)return fout('Dat is de ggd. Het kgv is het kleinste getal dat door allebei deelbaar is.');
+    if(x%o.a===0&&x%o.b===0)return fout(`${x} is wel een gemeenschappelijk veelvoud, maar niet het kleinste.`);
+    return fout(`${x} is niet deelbaar door ${x%o.a?o.a:o.b}. Neem alle factoren uit het diagram.`);
+  }
+  // euclides
+  const x=leesGeheel(antw);if(x===null)return melding('hint','Vul een heel getal in.');
+  if(Q.sub==='rest'){
+    const r=Q.e.rijen[Q.stap];
+    if(x!==r.r)return fout(x>=r.b?`Een rest van ${x} kan niet: die moet kleiner zijn dan ${r.b}.`:`Reken ${r.a} − ${r.q} × ${r.b} opnieuw.`);
+    Q.stap++;
+    if(Q.stap>=Q.e.rijen.length)Q.sub='eind';
+    renderVraag();return melding('good','<b>Goed!</b>');
+  }
+  if(x!==Q.e.ggd)return fout(x===0?'De laatste rest is 0, maar de ggd is de laatste <b>deler</b>.':'De ggd is het laatste getal waardoor je deelde (de laatste deler).');
+  return klaar(`ggd(${o.a}, ${o.b}) = ${Q.e.ggd}.`);
+}
+function ladderStap(){
+  Q.ladder.push({getal:Q.rest,deler:Q.p,uit:Q.rest/Q.p});Q.rest/=Q.p;
+  Q.sub=Q.rest===1?'eind':'deler';renderVraag();melding('good','<b>Goed!</b>');
+}
+function klaar(uitleg){
+  const o=Q.o,schoon=!Q.fout;
+  R.res.push({ok:schoon,t:o.soort==='deelbaar'?`${o.n} deelbaar door ${o.k}? ${K.deelbaar(o.n,o.k).ja?'ja':'nee'}`:o.soort==='priem'?`${o.n} priemgetal? ${K.isPriem(o.n)?'ja':'nee'}`:o.soort==='ontbind'?ontbindingTekst(o.n):o.soort==='euclides'?`ggd(${o.a}, ${o.b}) = ${K.ggd(o.a,o.b)}`:`${o.soort}(${o.a}, ${o.b}) = ${o.soort==='ggd'?K.ggd(o.a,o.b):K.kgv(o.a,o.b)}`,sleutel:opgaveSleutel(o)});
+  schoon?R.goed++:R.fout++;
+  REEKS?.voltooid(SKILL[o.soort],schoon,Q.id);
+  if(o.soort==='ontbind')zetBeeld(boomSvg(K.boom(o.n)),'Factorboom',`Met een factorboom kom je op dezelfde priemfactoren: ${esc(ontbindingTekst(o.n))}.`);
+  if(o.soort==='ggd'||o.soort==='kgv'){const v=K.vergelijk(o.a,o.b);zetBeeld(vennSvg(v),`Priemfactoren van ${o.a} en ${o.b}`,`ggd = ${v.ggd} · kgv = ${v.kgv}`);}
+  if(o.soort==='euclides')zetBeeld(euclidesTabel(Q.e),`ggd(${o.a}, ${o.b})`,`De ggd is ${Q.e.ggd}.`);
+  const melding2=adapt(schoon),laatste=R.i===ROUND_LEN-1;
+  Q.sub='klaar';
+  const fb=$('#fbq');fb.className='fb good';fb.innerHTML=`<b>Goed!</b> ${uitleg}${schoon?'':' Je had een fout verbeterd; deze opgave telt niet als foutloos.'}`;
+  $('#left').querySelectorAll('#fq input,#fq button,[data-jn]').forEach(x=>x.disabled=true);
+  $('#nextwrap').innerHTML=`${melding2}<div class="actions" style="margin-top:10px"><button class="btn" id="verder">${laatste?'Bekijk je resultaat':'Volgende vraag →'}</button></div>`;
+  $('#score').textContent=`${R.goed} van ${R.i+1} foutloos`;
+  $('#verder').onclick=()=>{R.i++;if(R.i>=ROUND_LEN){R.klaar=true;Q=null;bewaarRonde();render();}else nieuweVraag();};$('#verder').focus();
+}
+function adapt(schoon){
+  const i=SUPPORT.indexOf(R.support);
+  if(schoon){R.streak++;const nodig=R.support==='full'?2:3;if(i<2&&R.streak>=nodig){R.support=SUPPORT[i+1];R.streak=0;return `<div class="fb good">Goed bezig! Bij de volgende opgave krijg je minder hulp: <b>${SUP_LABEL[R.support]}</b>.</div>`;}}
+  else{R.streak=0;if(i>0){R.support=SUPPORT[i-1];return `<div class="fb info">Bij de volgende opgave krijg je weer meer hulp: <b>${SUP_LABEL[R.support]}</b>.</div>`;}}
+  return '';
+}
+function bewaarRonde(){const p=PROG[R.level]||{};p.best=Math.max(p.best||0,R.goed);if(R.goed>=MASTER)p.mastered=true;PROG[R.level]=p;bewaar('voortgang',PROG);}
+function renderResultaat(){
+  $('#score').textContent='';
+  $('#left').innerHTML=`<section class="card"><h2>Resultaat</h2>
+    <div class="sumgrid"><div><b>${R.goed}</b>goed</div><div><b>${R.fout}</b>met een fout</div><div><b>${R.hints}</b>hints</div></div>
+    ${R.goed>=MASTER?`<div class="fb good"><b>Onderdeel beheerst.</b> Ga verder met het volgende onderdeel.</div>`:`<div class="fb bad"><b>Nog niet gehaald:</b> je hebt ${MASTER} van de ${ROUND_LEN} opgaven foutloos nodig. Oefen dit onderdeel nog een keer.</div>`}
+    <ul class="reslist">${R.res.map(r=>`<li><span class="mk ${r.ok?'ok':'no'}">${r.ok?'✓':'✗'}</span>${esc(r.t)}</li>`).join('')}</ul>
+    <div class="actions"><button class="btn" id="terug">Naar het leerpad</button></div></section>`;
+  $('#terug').onclick=()=>{R=null;render();};$('#terug').focus();
+}
+
+/* ---------- Uitleg: stap voor stap ---------- */
+const UITLEG=[
+ {id:'deelbaar',naam:'Deelbaarheid',stappen:[
+  {t:'Wat is deelbaar?',p:'Een getal is deelbaar door een ander getal als de deling precies uitkomt, zonder rest. 84 is deelbaar door 7, want 84 : 7 = 12.',beeld:()=>[`<p class="pg-groot">84 : 7 = 12</p>`,'Deelbaar','Geen rest: deelbaar.']},
+  {t:'Kijken naar het laatste cijfer',p:'Voor 2, 5 en 10 kijk je alleen naar het laatste cijfer. Door 2: het laatste cijfer is even. Door 5: het laatste cijfer is 0 of 5. Door 10: het laatste cijfer is 0.',beeld:()=>[`<p class="pg-groot">457<u>0</u></p>`,'4570','Eindigt op 0: deelbaar door 2, 5 én 10.']},
+  {t:'De cijfersom',p:'Voor 3 en 9 tel je de cijfers op. 4572: 4 + 5 + 7 + 2 = 18. 18 is deelbaar door 3 en door 9, dus 4572 ook.',beeld:()=>[`<p class="pg-groot">4 + 5 + 7 + 2 = 18</p>`,'4572','Cijfersom 18: deelbaar door 3 en door 9.']},
+  {t:'De laatste cijfers',p:'Door 4: kijk naar de laatste twee cijfers. Door 8: kijk naar de laatste drie cijfers. 7316: 16 is deelbaar door 4, dus 7316 ook. 316 is niet deelbaar door 8, dus 7316 niet.',beeld:()=>[`<p class="pg-groot">73<u>16</u></p>`,'7316','16 : 4 = 4. Deelbaar door 4.']},
+  {t:'Door 6 en door 11',p:'Door 6: het getal moet deelbaar zijn door 2 én door 3. Door 11: tel de cijfers van rechts om en om op en af. 918082: 2 − 8 + 0 − 8 + 1 − 9 = −22. −22 is deelbaar door 11, dus 918082 ook.',beeld:()=>[`<p class="pg-groot">2 − 8 + 0 − 8 + 1 − 9 = −22</p>`,'918082','Deelbaar door 11.']}]},
+ {id:'priem',naam:'Priemgetallen',stappen:[
+  {t:'Wat is een priemgetal?',p:'Een priemgetal heeft precies twee delers: 1 en zichzelf. 7 is een priemgetal. 9 niet, want 9 = 3 × 3. 1 is geen priemgetal: het heeft maar één deler.',beeld:()=>[zeefSvg(ZEEF,0),'Getallen tot 100','Welke getallen zijn priemgetallen?']},
+  ...[1,2,3,4].map(t=>({t:`Zeef: veelvouden van ${ZEEF.stappen[t-1].p} wegstrepen`,p:zeefTekst(t),beeld:()=>[zeefSvg(ZEEF,t),'Zeef van Eratosthenes',zeefTekst(t)]})),
+  {t:'Klaar',p:`Wat overblijft zijn de priemgetallen: ${ZEEF.priemen.join(', ')}.`,beeld:()=>[zeefSvg(ZEEF,ZEEF.stappen.length+1),'Priemgetallen tot 100',`${ZEEF.priemen.length} priemgetallen.`]}]},
+ {id:'ontbind',naam:'Ontbinden',stappen:[
+  {t:'Wat is ontbinden?',p:'Ontbinden in priemfactoren betekent: een getal schrijven als vermenigvuldiging van alleen priemgetallen. 12 = 2 × 2 × 3. Elk getal heeft maar één ontbinding.',beeld:()=>[boomSvg(K.boom(12)),'12 = 2 × 2 × 3','']},
+  {t:'De factorboom',p:'Splits het getal in twee factoren, bijvoorbeeld 360 = 18 × 20. Splits elke tak verder tot je bij priemgetallen bent. Zet een cirkel om elk priemgetal.',beeld:()=>[boomSvg(K.boom(360)),'Factorboom van 360','De priemgetallen met een cirkel samen: 2 × 2 × 2 × 3 × 3 × 5.']},
+  ...[0,1,2,3,4,5,6].map(t=>({t:t===0?'Het ladderdiagram':`Ladder: stap ${t}`,p:t===0?'Schrijf het getal rechts van een streep. Deel door het kleinste priemgetal dat past en schrijf dat links.':(r=>`${r.getal} : ${r.deler} = ${r.uit}.${r.uit===1?' Je bent bij 1: klaar.':''}`)(K.ladder(360)[t-1]),beeld:()=>[ladderSvg(360,K.ladder(360),t),'Ladderdiagram van 360','']})),
+  {t:'Schrijf het netjes op',p:'360 = 2 × 2 × 2 × 3 × 3 × 5. Korter met machten: 360 = 2³ × 3² × 5. Het kleine getal zegt hoe vaak de factor voorkomt.',beeld:()=>[ladderSvg(360,K.ladder(360)),'360 = 2³ × 3² × 5','']}]},
+ {id:'ggdkgv',naam:'ggd en kgv',stappen:[
+  {t:'ggd en kgv',p:'De ggd (grootste gemeenschappelijke deler) is het grootste getal waar beide getallen door deelbaar zijn. Het kgv (kleinste gemene veelvoud) is het kleinste getal dat door beide getallen deelbaar is.',beeld:()=>[`<p class="pg-groot">84 en 90</p>`,'ggd en kgv','']},
+  {t:'Ontbind allebei',p:'84 = 2 × 2 × 3 × 7. 90 = 2 × 3 × 3 × 5.',beeld:()=>[`<div><p>${esc(ontbindingTekst(84))}</p><p>${esc(ontbindingTekst(90))}</p></div>`,'Ontbindingen','']},
+  {t:'Zet ze in een Venndiagram',p:'Wat in allebei zit, komt in het midden: 2 en 3. De rest komt aan de eigen kant.',beeld:()=>[vennSvg(K.vergelijk(84,90),{ggd:false}),'Venndiagram','']},
+  {t:'ggd: het midden',p:'Vermenigvuldig wat in het midden staat: 2 × 3 = 6. ggd(84, 90) = 6.',beeld:()=>[vennSvg(K.vergelijk(84,90)),'ggd = 6','']},
+  {t:'kgv: alles',p:'Vermenigvuldig alles uit het diagram, elk getal één keer: 2 × 7 × 2 × 3 × 3 × 5 = 1260. kgv(84, 90) = 1260. Controle: 6 × 1260 = 84 × 90.',beeld:()=>[vennSvg(K.vergelijk(84,90)),'kgv = 1260','']}]},
+ {id:'euclides',naam:'Euclides',stappen:[
+  {t:'Waarom Euclides?',p:'Bij grote getallen is ontbinden veel werk. Euclides vond meer dan 2000 jaar geleden een snellere manier om de ggd te vinden: steeds delen met rest.',beeld:()=>[euclidesTabel(K.euclides(1071,462),0),'ggd(1071, 462)','']},
+  ...[1,2,3].map(t=>({t:`Stap ${t}`,p:(r=>`${r.a} : ${r.b} = ${r.q} rest ${r.r}. ${r.r?`Ga verder met ${r.b} en ${r.r}.`:'De rest is 0.'}`)(K.euclides(1071,462).rijen[t-1]),beeld:()=>[euclidesTabel(K.euclides(1071,462),t),'ggd(1071, 462)','']})),
+  {t:'De ggd',p:'Is de rest 0, dan is de laatste deler de ggd: ggd(1071, 462) = 21. Waarom werkt dit? Een getal dat 1071 en 462 allebei deelt, deelt ook de rest 147. Zo blijft de ggd bij elke stap gelijk.',beeld:()=>[euclidesTabel(K.euclides(1071,462)),'ggd = 21','']}]},
+];
+let U=0,W=0;
+function renderUitleg(){
+  const ond=UITLEG[U];W=Math.min(W,ond.stappen.length-1);const st=ond.stappen[W],[html,titel,tekst]=st.beeld();
+  zetBeeld(html,titel,tekst||st.p);
+  $('#left').innerHTML=`<section class="card walk"><h2>Stap voor stap</h2>
+    <div class="wex" role="group" aria-label="Onderwerpen">${UITLEG.map((u,i)=>`<button type="button" class="chipbtn" data-u="${i}" aria-pressed="${i===U}">${u.naam}</button>`).join('')}</div>
+    <div class="wprog">Stap ${W+1} van ${ond.stappen.length}<span class="wdots">${ond.stappen.map((_,i)=>`<button type="button" aria-label="Stap ${i+1}" class="${i<W?'done':''} ${i===W?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
+    <div class="wstep" aria-live="polite"><h3>${W+1}. ${esc(st.t)}</h3><p>${st.p}</p></div>
+    <div class="actions"><button type="button" class="btn sec" id="wvor" ${W===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W===ond.stappen.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">▶ Speel alles af</button></div></section>
+  <section class="card"><div class="kop"><h2>Zo leert je kind het nu</h2>
+      <details class="info"><summary aria-label="Tips voor ouders"><span aria-hidden="true">?</span></summary><div><p>Twee methodes door elkaar kan verwarrend zijn. Vraag eerst hoe je kind het op school doet. Reken daarna dezelfde opgave samen op beide manieren: de uitkomst is gelijk.</p></div></details></div>
+    <p>Op veel scholen zoeken leerlingen de ggd en het kgv nu met <b>rijtjes</b>. Voor het kgv van 6 en 8: schrijf de veelvouden op. 6, 12, 18, <b>24</b> … en 8, 16, <b>24</b> … Het eerste getal dat in beide rijtjes staat, is het kgv. Voor de ggd schrijf je alle delers op en zoek je de grootste die ze samen hebben.</p>
+    <p>Met rijtjes zie je goed wat ggd en kgv betekenen. Met priemfactoren gaat het sneller bij grote getallen. Oefenen met rijtjes? Ga naar <a href="delers-veelvouden.html">Delers en veelvouden</a>.</p></section>`;
+  const ga=i=>{W=i;renderUitleg();};
+  $('#wvor').onclick=()=>{stop();ga(W-1);};$('#wvol').onclick=()=>{stop();ga(W+1);};
+  $('#left').querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{stop();ga(+b.dataset.w);});
+  $('#left').querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{stop();U=+b.dataset.u;W=0;renderUitleg();});
+  $('#wspeel').onclick=()=>{ga(0);speel(()=>ga(W+1),()=>W>=UITLEG[U].stappen.length-1,3500);};
+}
+document.addEventListener('keydown',e=>{if(TAB!=='uitleg'||e.target.closest('input,select,textarea,nav.tabs'))return;
+  if(e.key==='ArrowRight'&&!$('#wvol')?.disabled)$('#wvol').click();if(e.key==='ArrowLeft'&&!$('#wvor')?.disabled)$('#wvor').click();});
+
+/* Deeplink: priemgetallen.html?tab=oefen|vrij|uitleg */
+const vraagTab=new URLSearchParams(location.search).get('tab');
+if(['oefen','vrij','uitleg'].includes(vraagTab)){TAB=vraagTab;document.querySelectorAll('nav.tabs button').forEach(x=>x.setAttribute('aria-selected',String(x.dataset.tab===TAB)));}
+render();
+</script>
+<script src="../terug.js" defer></script>
+</body>
+</html>
