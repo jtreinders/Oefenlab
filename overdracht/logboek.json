@@ -4305,5 +4305,51 @@
       "presentatielab/dias/zuren-basen.dias.js",
       "presentatielab/index.html"
     ]
+  },
+  {
+    "id": "nederlands-spelling",
+    "publicatiedatum": null,
+    "titel": "Nieuw: werkwoordspelling en spelling voor Nederlands",
+    "omschrijving": "Elf nieuwe onderdelen voor Nederlands: persoonsvorm in de tegenwoordige tijd, sterk of zwak, verleden tijd, onregelmatige werkwoorden, voltooid deelwoord, d of t, meervouden, verkleinwoorden, bijvoeglijk naamwoord en hoofdletters. Bij werkwoordspelling loop je het schema stap voor stap door.",
+    "vak": "nederlands",
+    "lab": "nederlands/spelling/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1151
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/spelling/index.html",
+      "nederlands/spelling/pv-tegenwoordige-tijd.js",
+      "nederlands/spelling/hoofdletters-leestekens.js",
+      "nederlands/spelling/schema-werkwoordspelling.js",
+      "gedeeld/taallab.js"
+    ]
+  },
+  {
+    "id": "nederlands-formuleren",
+    "publicatiedatum": null,
+    "titel": "Nieuw: formuleren voor Nederlands",
+    "omschrijving": "Vier nieuwe onderdelen bij Nederlands: de- en het-woorden, verwijswoorden (die, dat, deze, dit), trappen van vergelijking met als en dan, en volledige zinnen. Ze staan ook in Spelling en formuleren: alles.",
+    "vak": "nederlands",
+    "lab": "nederlands/spelling/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1157
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/spelling/de-het.js",
+      "nederlands/spelling/verwijswoorden.js",
+      "nederlands/spelling/trappen-van-vergelijking.js",
+      "nederlands/spelling/volledige-zinnen.js",
+      "nederlands/spelling/index.html"
+    ]
   }
 ]
