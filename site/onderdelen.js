@@ -1380,6 +1380,15 @@ window.ONDERDELEN = [
   },
   {
     vak: "scheikunde", onderwerp: "koolstof",
+    titel: "Reactiemechanismen",
+    schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Voor vwo: volg elektronenpijlen stap voor stap. Radicaalreacties, ionaire additie, 1,4-additie en nucleofiele substitutie, met animatie.",
+    plaatje: "img/reactiemechanismen-vwo.jpg",
+    bestand: "scheikunde/reactiemechanismen/"
+  },
+  {
+    vak: "scheikunde", onderwerp: "koolstof",
     titel: "Polymeren",
     schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
     soort: "Lab",

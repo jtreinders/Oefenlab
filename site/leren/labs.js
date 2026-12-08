@@ -77,6 +77,8 @@ window.LEREN_LABS = [
     banken: [{ bank: 'analyse', ld: ['ms', 'ir', 'ijk', 'tit'] }] },
   { id: 'materialen', titel: 'Materialen', vak: 'scheikunde', bestand: '../scheikunde/materialen/index.html', oefen: 'hash',
     banken: [{ bank: 'materialen', ld: ['klasse', 'opbouw', 'keuze', 'composiet'] }] },
+  { id: 'reactiemechanismen-vwo', titel: 'Reactiemechanismen (vwo)', vak: 'scheikunde', bestand: '../scheikunde/reactiemechanismen/index.html', oefen: 'hash',
+    banken: [{ bank: 'reactiemechanismen-vwo', ld: ['radicaal', 'pijlen', 'additie', 'substitutie'] }] },
   { id: 'naamgeving', titel: 'Organische naamgeving', vak: 'scheikunde', bestand: '../scheikunde/naamgeving/index.html', oefen: 'hash',
     banken: [{ bank: 'naamgeving', ld: ['klassen', 'alkanen', 'alkenen', 'halogeen', 'olamine', 'zuurester', 'alon', 'twee', 'isomeren', 'stereo'] }] },
   { id: 'zouten-vwo', titel: 'Zouten (havo/vwo)', vak: 'scheikunde', bestand: '../scheikunde/zouten/vwo.html', oefen: 'hash',
