@@ -113,3 +113,34 @@ overheidsvoorlichting zijn bekeken; hun lengte, taalniveau of inhoud paste
 niet tegelijk bij de gemarkeerde rollen. Daarom zijn de twaalf betogen,
 de overige elf registerparen en de resterende zinnen eigen oefenteksten.
 Geen beeldmateriaal of volledige bronpublicaties overgenomen.
+
+### Hoofd- en bijzaken en tekstverbanden (leerjaar 1)
+
+De inhoud staat in `leerjaar-1/hoofd-bijzaken.json`. De gebruikelijke
+bouwstap levert die in `site/nederlands/tekstenbank/data/leerjaar-1.json`
+onder `hoofd_bijzaken` (schema 1); bestaande velden en teksten veranderen niet.
+Dit zijn oorspronkelijke AI-ondersteunde oefeningen op ingeschat niveau
+1F–2F, geen authentieke citaten. Docentreview staat open. Deze datawijziging
+bouwt nog geen leerlingscherm.
+
+- `teksten`: 16 teksten met één hoofdzaak en twee gekozen bijzaken. Gebruik
+  alleen de zinnen onder `markeringen` als klikbare antwoordopties. Een andere
+  zin kan noodzakelijke uitleg, een argument of context zijn, en is dus niet
+  automatisch een bijzaak. `onderwerp` benoemt waarover de tekst gaat, niet wat
+  de schrijver daarover vooral zegt. Toon markeringen en feedback pas na controle.
+- `verbanden`: 6 herkenfragmenten per type. `signaalwoord` is de letterlijke
+  kliktekst; het kan uit meerdere woorden bestaan. Kies het verband van het
+  gemarkeerde signaal in deze context, niet het verband van de hele tekst en ook
+  niet op basis van een vaste woordenlijst. Combineer gelijke `contrastpaar`-IDs
+  voor 6 oefenparen: een oorzaak en gevolg tegenover een reden voor iemands
+  keuze, voorkeur of uitspraak. In de eerste set staat bijvoorbeeld *daardoor*,
+  in de tweede *want*; dat zijn aanwijzingen, geen universele indeling.
+- `signaalwoorden_invullen`: 2 open invulfragmenten per type. Toon het gevraagde
+  verband, vervang precies één `___` door een invoerveld en vergelijk na
+  NFC-normalisatie, omzetten naar kleine letters en samenvoegen van witruimte met
+  `antwoorden`. Dit zijn vooraf beoordeelde mogelijkheden, geen uitputtende
+  woordenlijst; geef bij een onbekende invoer het `modelantwoord` en feedback,
+  zonder te suggereren dat geen andere formulering kan kloppen.
+
+De 10 labels van deze set staan in `verbandtypen`. Een samenvatting herhaalt de
+kern; een conclusie leidt een uitspraak af uit de gegeven informatie.

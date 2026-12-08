@@ -227,3 +227,58 @@ test('klassieke vertalingen hebben een eigen selectie, bronnen en uitgesplitste 
   assert.match(js, /maak\('bdi', r.oorspronkelijke_titel\)/);
   assert.match(js, /get\('brontaal'\)/);
 });
+
+const leesHoofdBijzaken = async () => {
+  const bron = JSON.parse(await readFile(new URL('../tekstenbank/leerjaar-1/hoofd-bijzaken.json', import.meta.url), 'utf8'));
+  const leerling = JSON.parse(await readFile(new URL('../../site/nederlands/tekstenbank/data/leerjaar-1.json', import.meta.url), 'utf8'));
+  assert.deepEqual(leerling.hoofd_bijzaken, bron);
+  return bron;
+};
+
+test('hoofd- en bijzaken: zestien teksten hebben unieke, niet-overlappende klikzinnen', async () => {
+  const {teksten} = await leesHoofdBijzaken();
+  assert.equal(teksten.length, 16);
+  assert.equal(new Set(teksten.map(r => r.id)).size, 16);
+  for (const {tekst, markeringen, onderwerp, docentreview_nodig} of teksten) {
+    assert.equal(docentreview_nodig, true);
+    assert.notEqual(onderwerp, markeringen.hoofdzaak);
+    assert.equal(markeringen.bijzaken.length, 2);
+    const opties = [markeringen.hoofdzaak, ...markeringen.bijzaken];
+    for (const optie of opties) {
+      assert.equal(tekst.split(optie).length, 2);
+      assert(!opties.some(andere => andere !== optie && andere.includes(optie)));
+    }
+  }
+});
+
+test('tekstverbanden: tien groepen van zes en zes oorzaak/reden-paren', async () => {
+  const {verbanden, verbandtypen} = await leesHoofdBijzaken();
+  assert.equal(new Set(verbandtypen).size, 10);
+  assert.equal(verbanden.length, 60);
+  for (const type of verbandtypen) assert.equal(verbanden.filter(r => r.verband === type).length, 6);
+  for (const r of verbanden) assert.equal(r.tekst.split(r.signaalwoord).length, 2);
+  const metPaar = verbanden.filter(r => r.contrastpaar);
+  const paren = new Set(metPaar.map(r => r.contrastpaar));
+  assert.equal(paren.size, 6);
+  for (const paar of paren) {
+    assert.deepEqual(metPaar.filter(r => r.contrastpaar === paar).map(r => r.verband).sort(),
+      ['oorzakelijk', 'redengevend']);
+  }
+  assert(metPaar.some(r => r.signaalwoord === 'Daardoor' && r.verband === 'oorzakelijk'));
+  assert(metPaar.some(r => r.signaalwoord === 'want' && r.verband === 'redengevend'));
+});
+
+test('signaalwoorden: twintig open invulfragmenten met bruikbare modelantwoorden', async () => {
+  const {signaalwoorden_invullen: items, verbandtypen} = await leesHoofdBijzaken();
+  const normaal = s => s.normalize('NFC').trim().toLowerCase().replace(/\s+/gu, ' ');
+  assert.equal(items.length, 20);
+  for (const type of verbandtypen) assert.equal(items.filter(r => r.verband === type).length, 2);
+  for (const {tekst, modelantwoord, antwoorden} of items) {
+    assert.equal(tekst.split('___').length, 2);
+    assert(!tekst.includes('____'));
+    assert.equal(antwoorden[0], modelantwoord);
+    assert.equal(new Set(antwoorden.map(normaal)).size, antwoorden.length);
+    assert(!tekst.replace('___', modelantwoord).includes('___'));
+  }
+  assert(items.some(r => r.antwoorden.length > 1));
+});
