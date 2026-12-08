@@ -271,7 +271,7 @@ var MDELEN = {
   tafel: {nr: 5, naam: 'tafel', tekst: 'Het vlakke deel met een gat erin. Daarop leg je het preparaat. Licht van de lamp schijnt door het gat.'},
   klem: {nr: 6, naam: 'klem', tekst: 'Twee klemmetjes houden het preparaat op zijn plek op de tafel.'},
   diafragma: {nr: 7, naam: 'diafragma', tekst: 'Een draaischijf of opening onder de tafel. Daarmee regel je hoeveel licht er door het preparaat valt.'},
-  lamp: {nr: 8, naam: 'lamp', tekst: 'De lichtbron onder de tafel. Het licht schijnt van onderen door het preparaat. Daarom moet een preparaat heel dun zijn.'},
+  lamp: {nr: 8, naam: 'lamp', tekst: 'De lichtbron in de voet, onder het diafragma. Het licht schijnt van onderen door het preparaat. Daarom moet een preparaat heel dun zijn.'},
   macroschroef: {nr: 9, naam: 'macroschroef', tekst: 'De grote draaiknop. Daarmee stel je grof scherp: je verandert de afstand tussen objectief en preparaat in grote stappen.'},
   microschroef: {nr: 10, naam: 'microschroef', tekst: 'De kleine draaiknop. Daarmee stel je heel precies scherp. Je kijkt er ook mee op verschillende diepten in het preparaat.'},
   statief: {nr: 11, naam: 'statief', tekst: 'Het gebogen, zware deel waar alle onderdelen aan vastzitten. Draag een microscoop met één hand aan het statief en één hand onder de voet.'},
@@ -294,8 +294,8 @@ function microscoop() {
   s += '<image href="beelden/microscoop-school.webp" x="0" y="0" width="440" height="685.4"/>';
   s += mdeel('voet', '', veld([22, 878, 380, 840, 540, 838, 545, 960, 520, 1032, 30, 1032]), b(L, 640, 150, 990));
   s += mdeel('statief', '', veld([45, 515, 395, 422, 405, 505, 255, 548, 240, 878, 55, 878]), b(L, 392, 110, 620));
-  s += mdeel('lamp', '', veld([372, 822, 505, 822, 505, 925, 372, 925]), b(R, 560, 500, 880));
-  s += mdeel('diafragma', '', veld([372, 790, 505, 790, 505, 822, 372, 822]), b(R, 512, 503, 806));
+  s += mdeel('lamp', '', veld([368, 926, 510, 926, 514, 972, 364, 972]), b(R, 604, 470, 950));
+  s += mdeel('diafragma', '', veld([372, 790, 505, 790, 505, 926, 372, 926]), b(R, 536, 503, 860));
   s += mdeel('tafel', '', veld([300, 600, 520, 600, 560, 618, 596, 680, 590, 770, 555, 790, 262, 790, 255, 740, 272, 692]), b(R, 466, 590, 742));
   s += mdeel('klem', '', veld([328, 598, 496, 606, 496, 632, 328, 632]) + veld([300, 680, 515, 726, 512, 748, 300, 728]), b(R, 404, 452, 722));
   s += mdeel('macroschroef', '', '<circle class="cd-hit vlak" cx="' + Math.round(140 * K) + '" cy="' + Math.round(790 * K) + '" r="' + Math.round(68 * K) + '"/>', b(L, 486, 135, 760));
