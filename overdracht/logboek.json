@@ -4224,5 +4224,26 @@
       "nederlands/tekstenbank/data/tekstenbank.json",
       "nederlands/tekstenbank/data/leerjaar-1.json"
     ]
+  },
+  {
+    "id": "nederlands-lezen",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Teksten lezen",
+    "omschrijving": "Oefen het stappenplan lezen met echte teksten: onderwerp, deelonderwerpen, kernzin en hoofdgedachte. Ook woorden raden en tekstdoelen herkennen.",
+    "vak": "nederlands",
+    "lab": "nederlands/lezen/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1173
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/lezen/index.html",
+      "nederlands/lezen/lezen.js",
+      "nederlands/lezen/leesgegevens.js"
+    ]
   }
 ]
