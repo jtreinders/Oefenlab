@@ -514,3 +514,82 @@ function invulTekst(s,x,bk){
   };
   return T[s.f][s.onb]();
 }
+
+/* ---------- Vrij proberen: alles zelf invullen ---------- */
+// De leerling schrijft zelf de gegevens op als rijen {g, w (tekst of getal), e}.
+// Constanten (zoals g) mag je opschrijven, maar het hoeft niet.
+const zelfdeWaarde=(w1,e1,w2,e2)=>EENHEDEN[e1]&&EENHEDEN[e2]&&EENHEDEN[e1].dim===EENHEDEN[e2].dim&&dichtbij(naarSI(w1,e1),naarSI(w2,e2),0.005);
+export function kijkGegevensNa(q,rijen){
+  const nodig=q.data.map((d,i)=>({d,i})).filter(x=>x.d.g);
+  const consts=(q.constanten||[]).map(k=>({k,c:constante(k,q.nv)}));
+  const gevonden=new Set(),uit=[];
+  rijen.forEach((r,ri)=>{
+    const w=typeof r.w==='number'?r.w:leesGetal(r.w);
+    if(!r.g&&(r.w===''||r.w==null)){uit.push({ri,soort:'leeg'});return;}
+    if(!r.g){uit.push({ri,soort:'geen-grootheid'});return;}
+    if(!Number.isFinite(w)){uit.push({ri,soort:'geen-getal'});return;}
+    if(!r.e){uit.push({ri,soort:'geen-eenheid'});return;}
+    const G=GROOTHEDEN[r.g];
+    // een constante uit Binas
+    const c=consts.find(x=>x.k===r.g);
+    if(c){uit.push({ri,soort:dichtbij(naarSI(w,r.e),c.c.w,0.005)&&EENHEDEN[r.e].dim==='A'?'goed-constante':'verkeerd-getal'});return;}
+    if(G&&EENHEDEN[r.e].dim!==G.dim){uit.push({ri,soort:'eenheid-past-niet'});return;}
+    const pastG=x=>x.d.g===r.g||(q.keten.length>1&&x.d.g==='s'&&r.g==='h');
+    const isStil=x=>x.d.stil&&dichtbij(w,0);
+    const metWaarde=nodig.find(x=>!gevonden.has(x.i)&&(isStil(x)||zelfdeWaarde(w,r.e,x.d.w,x.d.e)));
+    const metG=nodig.find(x=>!gevonden.has(x.i)&&pastG(x));
+    if(metWaarde&&pastG(metWaarde)){gevonden.add(metWaarde.i);uit.push({ri,soort:'goed',i:metWaarde.i});return;}
+    if(metWaarde){uit.push({ri,soort:'verkeerde-grootheid',i:metWaarde.i});return;}
+    if(q.data.some(d=>d.los&&dichtbij(w,d.w)))uit.push({ri,soort:'niet-nodig'});
+    else if(metG)uit.push({ri,soort:'verkeerd-getal',i:metG.i});
+    else uit.push({ri,soort:'niet-nodig'});
+  });
+  const mist=nodig.filter(x=>!gevonden.has(x.i)).map(x=>x.i);
+  const goed=!mist.length&&uit.every(x=>x.soort==='goed'||x.soort==='goed-constante'||x.soort==='leeg');
+  return {goed,rijen:uit,mist};
+}
+export function kijkGevraagdZelfNa(q,g,e){
+  if(!g)return {goed:false,soort:'geen-grootheid'};
+  if(!kijkGevraagdNa(q,g))return {goed:false,soort:'verkeerde-grootheid'};
+  if(!e)return {goed:false,soort:'geen-eenheid'};
+  const dim=GROOTHEDEN[q.gevraagd.g].dim;
+  if(!EENHEDEN[e]||EENHEDEN[e].dim!==dim)return {goed:false,soort:'eenheid-past-niet'};
+  if(!q.gevraagd.vrij&&e!==q.gevraagd.e)return {goed:false,soort:'andere-eenheid'};
+  return {goed:true};
+}
+// gekozen = [{f, onb}] in volgorde
+export function kijkFormulesNa(q,gekozen){
+  const k=q.keten;
+  const res=gekozen.map((x,i)=>{
+    if(!x.f||!x.onb)return 'leeg';
+    const doel=k[i];
+    if(doel&&x.f===doel.f&&x.onb===doel.onb)return 'goed';
+    if(k.some(s=>s.f===x.f&&s.onb===x.onb))return 'volgorde';
+    if(k.some(s=>s.f===x.f))return 'verkeerde-vorm';
+    return 'andere-formule';
+  });
+  const goed=gekozen.length===k.length&&res.every(r=>r==='goed');
+  return {goed,res,teWeinig:gekozen.filter(x=>x.f).length<k.length,teVeel:gekozen.length>k.length};
+}
+// De delen van de berekening: omrekenen, eventueel tussenuitkomst, uitkomst in de SI-eenheid.
+export function rekenDelen(q){
+  const delen=q.omreken.map((o,i)=>({id:'om'+i,soort:'om',tekst:`${gegevenTekst(q.data[o.i])} in ${o.naar}`,goed:o.w,eh:o.naar}));
+  if(q.keten.length>1)delen.push({id:'tus',soort:'tus',tekst:`F<sub>z</sub> in N`,goed:q.tussenSI,eh:'N'});
+  const s=q.keten.at(-1),si=SI[GROOTHEDEN[s.onb].dim];
+  delen.push({id:'uit',soort:'uit',tekst:`${GROOTHEDEN[s.onb].html} in ${si}`,goed:q.antwoordSI,eh:si});
+  return delen;
+}
+export const VRIJ_FOUT={
+  'geen-grootheid':'Kies welke grootheid het is.',
+  'geen-getal':'Vul een getal in.',
+  'geen-eenheid':'Kies de eenheid.',
+  'eenheid-past-niet':'Deze eenheid past niet bij de grootheid.',
+  'verkeerde-grootheid':'Dit getal staat wel in de opgave, maar het hoort bij een andere grootheid.',
+  'verkeerd-getal':'Deze grootheid heb je nodig, maar het getal of de eenheid klopt niet met de opgave.',
+  'niet-nodig':'Dit gegeven heb je niet nodig voor deze vraag.',
+  'andere-eenheid':'De vraag wil het antwoord in een andere eenheid. Lees de laatste zin nog eens.',
+  'volgorde':'Goede formule, maar de volgorde klopt niet: welke grootheid moet je eerst uitrekenen?',
+  'verkeerde-vorm':'Goede formule, maar dan staat de verkeerde grootheid links. Wat moet je uitrekenen?',
+  'andere-formule':'Deze formule verbindt niet de grootheden uit de opgave.',
+  'leeg':'Kies een formule en wat links staat.',
+};

@@ -124,3 +124,36 @@ test('het rekenblad verklapt het antwoord niet voordat de leerling het geeft',()
     assert.equal(K.rekenblad(q,5).at(-1).regels.length,1);
   }
 });
+
+test('vrij proberen: zelf ingevulde gegevens, gevraagd en formules nakijken',()=>{
+  for(const nv of NV)for(let i=0;i<200;i++){
+    const q=K.maakVraag('mix',nv);
+    const goed=q.data.filter(d=>d.g).map(d=>({g:d.g,w:d.stil?'0':K.nl(d.w),e:d.e}));
+    assert.ok(K.kijkGegevensNa(q,goed).goed,K.vraagTekst(q));
+    // ook goed in een andere (omgerekende) eenheid
+    const om=goed.map(r=>{const d=q.data.find(x=>x.g===r.g);if(!d||d.stil)return r;const si=K.SI[K.EENHEDEN[d.e].dim];return {g:r.g,w:String(K.naarSI(d.w,d.e)),e:si};});
+    assert.ok(K.kijkGegevensNa(q,om).goed,'omgerekend: '+K.vraagTekst(q));
+    // met g erbij mag ook
+    if(q.constanten.includes('g'))assert.ok(K.kijkGegevensNa(q,[...goed,{g:'g',w:K.nl(K.constante('g',nv).w),e:'m/s²'}]).goed);
+    // een overbodig gegeven erbij is niet goed
+    const los=q.data.find(d=>d.los&&d.e&&K.EENHEDEN[d.e]);
+    if(los){const r=K.kijkGegevensNa(q,[...goed,{g:los.e==='kg'?'m':los.e==='°C'?'T':los.e==='s'?'t':'s',w:K.nl(los.w),e:los.e}]);
+      assert.equal(r.goed,false);assert.equal(r.rijen.at(-1).soort,'niet-nodig',K.vraagTekst(q));}
+    // één gegeven vergeten
+    assert.equal(K.kijkGegevensNa(q,goed.slice(1)).mist.length,1);
+    assert.ok(K.kijkGevraagdZelfNa(q,q.gevraagd.g,q.gevraagd.e).goed);
+    assert.ok(K.kijkFormulesNa(q,q.keten.map(s=>({...s}))).goed);
+    assert.equal(K.rekenDelen(q).at(-1).goed,q.antwoordSI);
+  }
+  // fouten
+  let q;for(let i=0;i<300;i++){q=K.maakVraag('snelheid','gt',{onb:'v'});if(!q.data.some(d=>d.los))break;}
+  const s=q.data.find(d=>d.g==='s'),t=q.data.find(d=>d.g==='t');
+  let r=K.kijkGegevensNa(q,[{g:'t',w:K.nl(s.w),e:s.e},{g:'t',w:K.nl(t.w),e:t.e}]);
+  assert.equal(r.rijen[0].soort,'eenheid-past-niet');
+  r=K.kijkGegevensNa(q,[{g:'s',w:'1',e:s.e},{g:'t',w:K.nl(t.w),e:t.e}]);
+  assert.equal(r.rijen[0].soort,'verkeerd-getal');
+  assert.equal(K.kijkGevraagdZelfNa(q,'s','m').soort,'verkeerde-grootheid');
+  assert.equal(K.kijkGevraagdZelfNa(q,'v','N').soort,'eenheid-past-niet');
+  assert.equal(K.kijkFormulesNa(q,[{f:'snelheid',onb:'s'}]).res[0],'verkeerde-vorm');
+  assert.equal(K.kijkFormulesNa(q,[{f:'arbeid',onb:'W'}]).res[0],'andere-formule');
+});
