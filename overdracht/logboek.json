@@ -4436,10 +4436,10 @@
     "titel": "Oefentoetsen voor spelling en lezen",
     "omschrijving": "Twee nieuwe oefentoetsen voor Nederlands: werkwoordspelling, spelling en formuleren, en lezen en taal herkennen. Met Zo leer je dit bij Teksten lezen en Taal herkennen.",
     "vak": "nederlands",
-    "lab": "toetslab/toetslab.html",
+    "lab": "nederlands/spelling/index.html",
     "onderdeel": null,
     "url": null,
-    "type": "verbetering",
+    "type": "verbeterd",
     "prs": [
       1185
     ],
