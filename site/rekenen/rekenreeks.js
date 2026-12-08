@@ -6,6 +6,7 @@ const REGELS={
  'optellen-aftrekken':['rk.g.008','rk.g.009'],
  tafels:['rk.g.012'],
  delen:['rk.g.008','rk.g.009','rk.g.012','rk.g.014'],
+ staartdelen:['rk.g.014'],
  meten:['rk.m.001'],
  grafieken:['rk.b.005']
 };

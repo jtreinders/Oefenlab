@@ -4387,5 +4387,24 @@
     "status": "gepubliceerd",
     "publicatiebewijs": "SFTP en HTTP-rooktest geslaagd in GitHub Actions-run 48058338825 (75a50fd4e40adc9499fcf35cdbc839761942c3a6); actuele bewijsbestanden op beide live domeinen bytegelijk gecontroleerd tegen 75a50fd4e40adc9499fcf35cdbc839761942c3a6.",
     "bewijsbestanden": []
+  },
+  {
+    "id": "rekenen-staartdelen",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Staartdelen (klassiek rekenen)",
+    "omschrijving": "Delen zoals veel ouders het leerden: de staartdeling stap voor stap op ruitjespapier, met rest en met cijfers achter de komma. Met de hapmethode van nu ernaast, zodat ouders en kinderen dezelfde som op twee manieren kunnen vergelijken.",
+    "vak": "rekenen",
+    "lab": "rekenen/staartdelen.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "rekenen/staartdelen.html",
+      "rekenen/staartdelen-kern.js",
+      "rekenen/staartdelen-beeld.js"
+    ]
   }
 ]
