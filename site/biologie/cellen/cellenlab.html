@@ -68,11 +68,11 @@ footer a{color:inherit}
 .cd-deel.goed .cd-hit:not(.vlak){stroke:rgba(23,112,63,.75)}
 .cd-deel.fout .cd-hit.vlak{fill:rgba(179,38,30,.16);stroke:var(--ol-bad);stroke-width:4;stroke-dasharray:8 5}
 .cd-deel.fout .cd-hit:not(.vlak){stroke:rgba(179,38,30,.6)}
-.mscoop .mlijn{stroke:var(--ol-ink);stroke-width:1.2}
+.mscoop{max-width:520px;margin:0 auto;display:block}
+.mscoop .mlijn{stroke:var(--ol-ink);stroke-width:2}
 .mscoop .mpunt{fill:var(--ol-ink)}
-.mscoop .mbadge{fill:#b34700;stroke:#fff;stroke-width:2}
-.mscoop .mnr{fill:#fff;font-weight:700;font-size:15px}
-.mscoop .mlens{fill:#fff;font-size:8px}
+.mscoop .mbadge{fill:#b34700;stroke:#fff;stroke-width:3}
+.mscoop .mnr{fill:#fff;font-weight:700;font-size:23px}
 .cd-svg.klein text{font-size:12.5px}
 .cd-svg.klein .halo{stroke-width:3px}
 .cd-svg.klein .cd-lijn{stroke-width:.8}
@@ -81,7 +81,7 @@ footer a{color:inherit}
 .cd-svg.klein .cd-deel:focus-visible .cd-hit{stroke-width:2}
 .cd-svg.klein .cd-deel.gekozen .cd-hit.vlak{stroke-width:1.5}
 .cd-svg.klein .cd-deel.goed .cd-hit.vlak,.cd-svg.klein .cd-deel.fout .cd-hit.vlak{stroke-width:2.5}
-.mfoto{max-width:440px;margin:0 auto}
+.mfoto{width:100%;max-width:560px;margin:0 auto;background:#fff}
 .mlegenda{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:4px}
 .mlegenda button{width:100%;min-height:44px;text-align:left;padding:6px 10px;border:2px solid var(--ol-line);border-radius:8px;background:var(--ol-surface);color:var(--ol-ink);font:inherit;cursor:pointer}
 .mlegenda button b{display:inline-block;min-width:1.6em;color:#b34700}
@@ -271,7 +271,7 @@ details.docent p,details.docent li{max-width:80ch}
           <div id="m-bekijk" class="info"><div id="m-info" aria-live="polite"></div></div>
           <div id="m-lijst"></div>
           <div id="m-benoem" hidden style="display:flex;flex-direction:column;gap:10px">
-            <p style="margin:0">Klik in de tekening op het onderdeel dat gevraagd wordt.</p>
+            <p style="margin:0">Klik op de foto op het onderdeel dat gevraagd wordt.</p>
             <p class="vraag" id="m-doel" aria-live="polite"></p>
             <div id="m-benoemfb" aria-live="polite"></div>
             <div class="ol-row"><button class="ol-btn-ghost" id="m-opnieuw">Opnieuw</button><span class="ol-muted" id="m-score"></span></div>
@@ -345,7 +345,7 @@ details.docent p,details.docent li{max-width:80ch}
     <summary>Voor de docent</summary>
     <ul>
       <li><b>Leerstof:</b> onderbouw biologie, leerjaar 1: inzoomen van organisme tot cel, delen van een plantencel en een dierlijke cel, werken met een microscoop, bacteriën, schimmels, eencelligen en virussen. Eén niveau voor vmbo-basis t/m havo/vwo. Mitochondriën, organellen en het onderwerp <i>Celkern en celdeling</i> (DNA, chromosomen, celdeling, specialiseren) hebben het label <i>extra</i>: dat behandelen vooral vmbo-t, havo en vwo. Bij Oefenen staan die vragen alleen aan met het vinkje <i>Ook extra stof</i>.</li>
-      <li><b>Microscoop:</b> eigen tekening van een schoolmicroscoop met één tubus en een lamp in de voet. De onderdelen volgen de gangbare schoolnamen: oculair, tubus, revolver, objectief, tafel, klem, diafragma, lamp, macroschroef, microschroef, statief en voet.</li>
+      <li><b>Microscoop:</b> eigen foto van een schoolmicroscoop met één tubus (Euromex), met de achtergrond weggehaald. De onderdelen volgen de gangbare schoolnamen: oculair, tubus, revolver, objectief, tafel, klem, diafragma, lamp, macroschroef, microschroef, statief en voet.</li>
       <li><b>Door de microscoop:</b> een model. Het zijn echte foto's door een microscoop, maar de verschillende vergrotingen zijn gemaakt door de foto te verkleinen (bij plantenweefsel herhaald). De onscherpte is een vervaging die groter wordt naarmate je verder van de ingestelde stand zit; bij 40× sterker dan bij 4×. Bij het wisselen van objectief verschuift de scherpstelling een beetje, zodat de leerling de microschroef nodig heeft.</li>
       <li><b>Keuzes waar boeken verschillen:</b> sommige lesboeken noemen virussen bij de eencelligen. In dit lab is een virus <i>geen</i> cel. Bacteriën en schimmels hebben ook een celwand; bij de verschillen tussen plantencel en dierlijke cel gaat het alleen om plant en dier. Wortels hebben geen bladgroenkorrels; dat staat in de uitleg zodat leerlingen niet denken dat elke plantencel groen is.</li>
       <li><b>Getallen:</b> gangbare lesboekwaarden en afgeronde maten: wangslijmvliescel ongeveer 60 µm, bacterie (E. coli) ongeveer 2 µm, virus ongeveer 0,1 µm, schoolmicroscoop tot 400×, elektronenmicroscoop meer dan 100 000×, 46 chromosomen.</li>
@@ -353,7 +353,7 @@ details.docent p,details.docent li{max-width:80ch}
       <li><b>Nog niet in dit lab:</b> een Toetslab-bank en <i>Zo leer je dit</i>; zelf natuurgetrouw en schematisch tekenen; groei en ontwikkeling (levenscyclus, metamorfose).</li>
     </ul>
   </details>
-  <footer>Cellen · gemaakt door Jan Tiemen Reinders · tekeningen eigen werk · foto's van Wikimedia Commons:
+  <footer>Cellen · gemaakt door Jan Tiemen Reinders · tekeningen en foto van de microscoop eigen werk · foto's van Wikimedia Commons:
     celtekening plantencel en dierlijke cel: Tomáš Kebert &amp; umimeto.org (<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.nl">CC BY-SA 4.0</a>, met eigen namen) ·
     rode ui: Adrian J. Hunter (<a href="https://creativecommons.org/licenses/by-sa/3.0/deed.nl">CC BY-SA 3.0</a>, uitgesneden) ·
     wangslijmvlies: Kyreb (CC0, uitgesneden) ·

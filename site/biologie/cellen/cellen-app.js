@@ -241,7 +241,7 @@ lab.microscoop = (function () {
       $('#m-info').innerHTML = deelInfo(id);
     });
     $('#m-bekijk').hidden = modus !== 'bekijk'; $('#m-benoem').hidden = modus !== 'benoem'; $('#m-lijst').hidden = modus !== 'bekijk';
-    if (modus === 'benoem') toonDoel(); else $('#m-info').innerHTML = '<p class="ol-muted" style="margin:0">Klik op een onderdeel in de tekening of in de lijst.</p>';
+    if (modus === 'benoem') toonDoel(); else $('#m-info').innerHTML = '<p class="ol-muted" style="margin:0">Klik op een onderdeel op de foto of in de lijst.</p>';
   }
   function klik(id, g) {
     if (modus === 'bekijk') {
@@ -381,7 +381,7 @@ function wijsVragen() {
   ['celmembraan', 'celkern', 'cytoplasma'].forEach(function (id) { v.push({o: 'cel', type: 'wijs', fig: 'diercel', q: 'Klik in de dierlijke cel op: ' + D[id].naam + '.', a: id}); });
   v.push({o: 'cel', type: 'wijs', fig: 'plantcel', th: true, q: 'Klik in de plantencel op een mitochondrium.', a: 'mitochondrium'});
   ['dna', 'zweepdraad', 'bcelwand'].forEach(function (id) { v.push({o: 'klein', type: 'wijs', fig: 'bacterie', q: 'Klik in de bacterie op: ' + D[id].naam + '.', a: id}); });
-  ['oculair', 'tubus', 'objectief', 'revolver', 'macroschroef', 'microschroef', 'tafel', 'diafragma', 'lamp', 'klem'].forEach(function (id) { v.push({o: 'microscoop', type: 'wijs', fig: 'microscoop', q: 'Klik in de tekening op: ' + M[id].naam + '.', a: id}); });
+  ['oculair', 'tubus', 'objectief', 'revolver', 'macroschroef', 'microschroef', 'tafel', 'diafragma', 'lamp', 'klem'].forEach(function (id) { v.push({o: 'microscoop', type: 'wijs', fig: 'microscoop', q: 'Klik op de foto op: ' + M[id].naam + '.', a: id}); });
   return v;
 }
 function nieuweRonde() {
@@ -468,7 +468,7 @@ function toonVraag() {
       ok = aantalGoed === v.items.length;
       uitleg = ok ? 'Alles staat op de goede plek.' : aantalGoed + ' van de ' + v.items.length + ' staan goed. De goede volgorde is: ' + v.items.join(' → ') + '.';
     } else {
-      if (antw == null) { $('#o-fb').innerHTML = fb('hint', v.fig === 'microscoop' ? 'Klik eerst op een onderdeel in de tekening.' : 'Klik eerst op een deel in de tekening.'); return; }
+      if (antw == null) { $('#o-fb').innerHTML = fb('hint', v.fig === 'microscoop' ? 'Klik eerst op een onderdeel op de foto.' : 'Klik eerst op een deel in de tekening.'); return; }
       ok = antw === v.a || (D[antw] && D[v.a] && D[antw].naam === D[v.a].naam);
       $$('.cd-deel', fd).forEach(function (g) { g.classList.remove('gekozen'); if (g.dataset.id === v.a) g.classList.add('goed'); else if (g.dataset.id === antw) g.classList.add('fout'); });
       var svg = $('svg', fd); if (svg) { svg.classList.remove('zonder-namen'); CT.legenda(fd, null); }

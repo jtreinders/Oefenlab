@@ -262,7 +262,7 @@ function deling(f) {
   return s;
 }
 
-/* ---------- microscoop: eigen tekening van een schoolmicroscoop met één tubus ---------- */
+/* ---------- microscoop: eigen foto van een schoolmicroscoop met één tubus (J.T. Reinders) ---------- */
 var MDELEN = {
   oculair: {nr: 1, naam: 'oculair', tekst: 'De lens bovenin, waar je doorheen kijkt. Het oculair vergroot meestal 10 keer.'},
   tubus: {nr: 2, naam: 'tubus', tekst: 'De buis tussen het oculair en het objectief. Het licht gaat erdoorheen naar je oog.'},
@@ -271,49 +271,39 @@ var MDELEN = {
   tafel: {nr: 5, naam: 'tafel', tekst: 'Het vlakke deel met een gat erin. Daarop leg je het preparaat. Licht van de lamp schijnt door het gat.'},
   klem: {nr: 6, naam: 'klem', tekst: 'Twee klemmetjes houden het preparaat op zijn plek op de tafel.'},
   diafragma: {nr: 7, naam: 'diafragma', tekst: 'Een draaischijf of opening onder de tafel. Daarmee regel je hoeveel licht er door het preparaat valt.'},
-  lamp: {nr: 8, naam: 'lamp', tekst: 'De lichtbron in de voet. Het licht schijnt van onderen door het preparaat. Daarom moet een preparaat heel dun zijn.'},
+  lamp: {nr: 8, naam: 'lamp', tekst: 'De lichtbron onder de tafel. Het licht schijnt van onderen door het preparaat. Daarom moet een preparaat heel dun zijn.'},
   macroschroef: {nr: 9, naam: 'macroschroef', tekst: 'De grote draaiknop. Daarmee stel je grof scherp: je verandert de afstand tussen objectief en preparaat in grote stappen.'},
   microschroef: {nr: 10, naam: 'microschroef', tekst: 'De kleine draaiknop. Daarmee stel je heel precies scherp. Je kijkt er ook mee op verschillende diepten in het preparaat.'},
   statief: {nr: 11, naam: 'statief', tekst: 'Het gebogen, zware deel waar alle onderdelen aan vastzitten. Draag een microscoop met één hand aan het statief en één hand onder de voet.'},
   voet: {nr: 12, naam: 'voet', tekst: 'De zware onderkant waarmee de microscoop stevig op tafel staat.'}
 };
 function badge(id, x, y, px, py) {
-  return '<line x1="' + x + '" y1="' + y + '" x2="' + px + '" y2="' + py + '" class="mlijn"/><circle cx="' + px + '" cy="' + py + '" r="3" class="mpunt"/><circle cx="' + x + '" cy="' + y + '" r="14" class="mbadge"/><text x="' + x + '" y="' + (y + 5.5) + '" text-anchor="middle" class="mnr">' + MDELEN[id].nr + '</text>';
+  return '<line x1="' + x + '" y1="' + y + '" x2="' + px + '" y2="' + py + '" class="mlijn"/><circle cx="' + px + '" cy="' + py + '" r="4" class="mpunt"/><circle cx="' + x + '" cy="' + y + '" r="21" class="mbadge"/><text x="' + x + '" y="' + (y + 8) + '" text-anchor="middle" class="mnr">' + MDELEN[id].nr + '</text>';
 }
 function mdeel(id, vorm, hit, b) {
   return '<g class="cd-deel ms" data-id="' + id + '" tabindex="0" role="button" aria-label="nummer ' + MDELEN[id].nr + ', ' + MDELEN[id].naam + '">' + vorm + hit + badge.apply(null, [id].concat(b)) + '</g>';
 }
 function microscoop() {
-  var R = 'stroke="#22303f" stroke-width="2" stroke-linejoin="round"', W = '#eef1f5', G = '#cfd6de', Z = '#323a45';
-  var s = '<svg class="cd-svg mscoop" viewBox="0 0 440 600" role="group" aria-label="Tekening van een schoolmicroscoop met één tubus en genummerde onderdelen. Klik op een onderdeel.">';
-  s += '<ellipse cx="215" cy="588" rx="170" ry="8" fill="#d9dee5"/>';
-  s += mdeel('voet', '<path d="M70 548 Q70 532 88 530 L342 530 Q360 532 360 548 L360 570 Q360 582 344 582 L86 582 Q70 582 70 570 Z" fill="' + W + '" ' + R + '/><path d="M74 566 H356" stroke="' + G + '" stroke-width="3"/>',
-    '<rect class="cd-hit vlak" x="70" y="530" width="290" height="52" rx="10"/>', [40, 556, 84, 556]);
-  s += mdeel('statief', '<path d="M300 532 L300 352 C300 300 318 270 318 214 C318 150 292 126 252 122 L236 122 L236 168 L250 168 C268 170 276 184 276 214 C276 262 262 290 262 352 L262 532 Z" fill="' + W + '" ' + R + '/><path d="M300 352 C300 300 318 270 318 214" fill="none" stroke="' + G + '" stroke-width="4"/>',
-    '<path class="cd-hit vlak" d="M300 532 L300 352 C300 300 318 270 318 214 C318 150 292 126 252 122 L236 122 L236 168 L250 168 C268 170 276 184 276 214 C276 262 262 290 262 352 L262 532 Z"/>', [404, 250, 316, 250]);
-  s += mdeel('lamp', '<rect x="190" y="496" width="60" height="34" rx="4" fill="' + Z + '" ' + R + '/><ellipse cx="220" cy="496" rx="26" ry="6" fill="#fff3b0" stroke="#22303f" stroke-width="1.5"/><path d="M206 488 L198 462 M220 486 L220 458 M234 488 L242 462" stroke="#f2c94c" stroke-width="2.5" stroke-linecap="round"/>',
-    '<rect class="cd-hit vlak" x="186" y="456" width="68" height="76" rx="6"/>', [130, 490, 188, 506]);
-  s += mdeel('diafragma', '<rect x="194" y="342" width="52" height="10" rx="3" fill="#5b6573" ' + R + '/><ellipse cx="220" cy="356" rx="34" ry="6" fill="#8a96a5" ' + R + '/><path d="M254 356 l22 6" stroke="#22303f" stroke-width="3" stroke-linecap="round"/>',
-    '<rect class="cd-hit vlak" x="182" y="338" width="98" height="28" rx="5"/>', [130, 372, 186, 356]);
-  s += mdeel('tafel', '<path d="M116 324 L304 324 L304 340 L116 340 Z" fill="' + Z + '" ' + R + '/><path d="M118 324 L300 324" stroke="#5b6573" stroke-width="2"/><rect x="204" y="324" width="32" height="5" fill="#111" opacity=".6"/><rect x="176" y="316" width="88" height="8" rx="1" fill="#cfe8f7" stroke="#6d8ca3" stroke-width="1.2"/><rect x="212" y="317.5" width="16" height="5" fill="#d98aa0" opacity=".7"/>',
-    '<rect class="cd-hit vlak" x="112" y="322" width="196" height="20"/>', [40, 332, 120, 332]);
-  s += mdeel('klem', '<path d="M136 318 h46 a3 3 0 0 1 0 6 h-46 z" fill="#b8c2ce" stroke="#22303f" stroke-width="1.5"/><path d="M258 318 h46 a3 3 0 0 1 0 6 h-46 z" fill="#b8c2ce" stroke="#22303f" stroke-width="1.5"/><circle cx="140" cy="321" r="3" fill="#22303f"/><circle cx="300" cy="321" r="3" fill="#22303f"/>',
-    '<rect class="cd-hit vlak" x="132" y="312" width="54" height="14"/><rect class="cd-hit vlak" x="254" y="312" width="54" height="14"/>', [130, 288, 150, 318]);
-  s += mdeel('macroschroef', '<circle cx="281" cy="404" r="28" fill="' + Z + '" ' + R + '/><circle cx="281" cy="404" r="20" fill="#4a5563"/><path d="M281 378 v52 M255 404 h52 M263 386 l36 36 M299 386 l-36 36" stroke="#5f6b7a" stroke-width="2"/><circle cx="281" cy="404" r="7" fill="#8a96a5"/>',
-    '<circle class="cd-hit vlak" cx="281" cy="404" r="30"/>', [404, 404, 310, 404]);
-  s += mdeel('microschroef', '<circle cx="281" cy="462" r="15" fill="' + Z + '" ' + R + '/><circle cx="281" cy="462" r="9" fill="#4a5563"/><circle cx="281" cy="462" r="4" fill="#8a96a5"/>',
-    '<circle class="cd-hit vlak" cx="281" cy="462" r="18"/>', [404, 462, 297, 462]);
-  s += mdeel('tubus', '<rect x="200" y="62" width="40" height="122" fill="' + W + '" ' + R + '/><path d="M206 66 V180" stroke="#fff" stroke-width="5" opacity=".9"/><path d="M234 66 V180" stroke="' + G + '" stroke-width="4"/><rect x="200" y="168" width="40" height="16" fill="' + G + '" ' + R + '/>',
-    '<rect class="cd-hit vlak" x="198" y="60" width="44" height="126"/>', [130, 124, 200, 124]);
-  s += mdeel('oculair', '<rect x="207" y="22" width="26" height="42" rx="2" fill="' + Z + '" ' + R + '/><ellipse cx="220" cy="22" rx="13" ry="4" fill="#9fb4c8" stroke="#22303f" stroke-width="1.5"/><path d="M207 40 h26" stroke="#5b6573" stroke-width="2"/><text x="220" y="56" text-anchor="middle" class="mlens">10×</text>',
-    '<rect class="cd-hit vlak" x="203" y="14" width="34" height="52"/>', [130, 40, 206, 40]);
-  s += mdeel('revolver', '<path d="M188 186 L252 186 L262 204 Q220 216 178 204 Z" fill="#8a96a5" ' + R + '/><path d="M184 200 Q220 210 256 200" fill="none" stroke="#5b6573" stroke-width="2"/>',
-    '<path class="cd-hit vlak" d="M184 184 L256 184 L266 206 Q220 220 174 206 Z"/>', [404, 192, 262, 194]);
-  var obj = function (x, h, hoek, band) {
-    return '<g transform="rotate(' + hoek + ' 220 208)"><rect x="' + (x - 8) + '" y="208" width="16" height="' + h + '" rx="2" fill="#d6dde5" ' + R + '/><rect x="' + (x - 8) + '" y="' + (208 + h * 0.45) + '" width="16" height="5" fill="' + band + '"/><rect x="' + (x - 5) + '" y="' + (206 + h) + '" width="10" height="6" rx="1" fill="#22303f"/></g>';
-  };
-  s += mdeel('objectief', obj(220, 82, 0, '#1c7ed6') + obj(220, 48, 32, '#d6336c') + obj(220, 62, -32, '#f2c94c'),
-    '<rect class="cd-hit vlak" x="206" y="206" width="28" height="92"/><path class="cd-hit vlak" d="M222 206 L196 252 L182 246 L208 200 Z"/><path class="cd-hit vlak" d="M218 206 L250 260 L264 252 L232 200 Z"/>', [40, 252, 196, 252]);
+  /* punten in pixels van een foto van 700 breed; K schaalt naar de tekening */
+  var K = 440 / 700;
+  var P = function (pts) { return pts.map(function (v) { return Math.round(v * K * 10) / 10; }).join(' '); };
+  var veld = function (pts) { return '<polygon class="cd-hit vlak" points="' + P(pts) + '"/>'; };
+  var b = function (x, y, px, py) { return [x, y, Math.round(px * K), Math.round(py * K)]; };
+  var L = -36, R = 478;
+  var s = '<svg class="cd-svg mscoop" viewBox="-62 0 566 690" role="group" aria-label="Foto van een schoolmicroscoop met één tubus en genummerde onderdelen. Klik op een onderdeel.">';
+  s += '<image href="beelden/microscoop-school.webp" x="0" y="0" width="440" height="685.4"/>';
+  s += mdeel('voet', '', veld([22, 878, 380, 840, 540, 838, 545, 960, 520, 1032, 30, 1032]), b(L, 640, 150, 990));
+  s += mdeel('statief', '', veld([45, 515, 395, 422, 405, 505, 255, 548, 240, 878, 55, 878]), b(L, 392, 110, 620));
+  s += mdeel('lamp', '', veld([372, 822, 505, 822, 505, 925, 372, 925]), b(R, 560, 500, 880));
+  s += mdeel('diafragma', '', veld([372, 790, 505, 790, 505, 822, 372, 822]), b(R, 512, 503, 806));
+  s += mdeel('tafel', '', veld([300, 600, 520, 600, 560, 618, 596, 680, 590, 770, 555, 790, 262, 790, 255, 740, 272, 692]), b(R, 466, 590, 742));
+  s += mdeel('klem', '', veld([328, 598, 496, 606, 496, 632, 328, 632]) + veld([300, 680, 515, 726, 512, 748, 300, 728]), b(R, 404, 452, 722));
+  s += mdeel('macroschroef', '', '<circle class="cd-hit vlak" cx="' + Math.round(140 * K) + '" cy="' + Math.round(790 * K) + '" r="' + Math.round(68 * K) + '"/>', b(L, 486, 135, 760));
+  s += mdeel('microschroef', '', '<circle class="cd-hit vlak" cx="' + Math.round(108 * K) + '" cy="' + Math.round(852 * K) + '" r="' + Math.round(34 * K) + '"/>', b(L, 548, 82, 862));
+  s += mdeel('tubus', '', veld([190, 150, 240, 108, 418, 300, 368, 348]), b(L, 150, 255, 205));
+  s += mdeel('oculair', '', veld([96, 66, 150, 20, 240, 108, 190, 150]), b(L, 50, 120, 70));
+  s += mdeel('revolver', '', veld([408, 522, 500, 446, 560, 428, 592, 448, 584, 500, 470, 528]), b(R, 280, 572, 450));
+  s += mdeel('objectief', '', veld([414, 528, 584, 500, 652, 548, 640, 594, 562, 606, 556, 640, 498, 642, 478, 600, 420, 602]), b(R, 342, 625, 570));
   return s + '</svg>';
 }
 
