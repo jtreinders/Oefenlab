@@ -4002,6 +4002,311 @@
     ]
   },
   {
+    "id": "nederlands-tekstenbank",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Tekstenbank Nederlands",
+    "omschrijving": "Lees en vergelijk advertenties, recepten, toespraken, verhalen en andere echte teksten. Zoek op tekstdoel en lees twaalf oudere boekfragmenten in hedendaags Nederlands.",
+    "vak": "nederlands",
+    "lab": "nederlands/tekstenbank/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1149
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/tekstenbank/index.html",
+      "nederlands/tekstenbank/data/tekstenbank.json",
+      "onderdelen.js"
+    ]
+  },
+  {
+    "id": "2026-12-analyse",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Analysetechnieken",
+    "omschrijving": "Welke stof is het, en hoeveel zit erin? Lees massaspectra en IR-spectra, gebruik een ijklijn en bereken een gehalte uit een titratie.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/analyse/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1152
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/analyse/index.html",
+      "scheikunde/analyse/model.js"
+    ]
+  },
+  {
+    "id": "nederlands-tekstenbank-ronde-2",
+    "publicatiedatum": null,
+    "titel": "Tekstenbank: 56 nieuwe teksten",
+    "omschrijving": "Lees en vergelijk meer publieksoproepen, toespraken en historische advertenties, met bronvermelding en afbeeldingen. De tekstenbank bevat nu 273 teksten.",
+    "vak": "nederlands",
+    "lab": "nederlands/tekstenbank/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1153
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/tekstenbank/data/tekstenbank.json",
+      "nederlands/tekstenbank/beelden/b2-zwaantje.webp"
+    ]
+  },
+  {
+    "id": "nederlands-tekstenbank-amuseren-overtuigen",
+    "publicatiedatum": null,
+    "titel": "Tekstenbank: meer verhalen en betogen",
+    "omschrijving": "Lees negentien extra verhalen en negen betogen. Vergelijk bij de gemoderniseerde boekfragmenten de hedendaagse versie met het origineel.",
+    "vak": "nederlands",
+    "lab": "nederlands/tekstenbank/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1156
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/tekstenbank/data/tekstenbank.json",
+      "nederlands/tekstenbank/tekstenbank.js"
+    ]
+  },
+  {
+    "id": "2026-12-zouten-vwo",
+    "publicatiedatum": null,
+    "titel": "Zouten nu ook voor havo en vwo",
+    "omschrijving": "Het Zoutenlab heeft een havo/vwo-deel: hydraten en kristalwater, de concentratie van ionen, een oplossing maken en (vwo) rekenen aan neerslagen.",
+    "vak": "scheikunde",
+    "lab": null,
+    "onderdeel": "Zouten (havo/vwo)",
+    "url": "scheikunde/zouten/vwo.html",
+    "type": "verbeterd",
+    "prs": [
+      1154
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/zouten/vwo.html",
+      "scheikunde/zouten/vwo-model.js"
+    ]
+  },
+  {
+    "id": "2026-12-materialen",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Materialen",
+    "omschrijving": "Waarom breekt keramiek en buigt een metaal? Verklaar eigenschappen uit de opbouw, lees een materiaalkaart en ontwerp een composiet dat stijf én licht is.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/materialen/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1158
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/materialen/index.html",
+      "scheikunde/materialen/model.js"
+    ]
+  },
+  {
+    "id": "nederlands-tekstenbank-leerjaar-1",
+    "publicatiedatum": null,
+    "titel": "Tekstenbank: leesselectie voor leerjaar 1",
+    "omschrijving": "Lees dertig korte informatieve teksten op 1F–2F. Filter op ingeschat niveau en vind oefenmateriaal voor woordraden, tekstdoelen en taal herkennen.",
+    "vak": "nederlands",
+    "lab": "nederlands/tekstenbank/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1161
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/tekstenbank/index.html",
+      "nederlands/tekstenbank/data/tekstenbank.json",
+      "nederlands/tekstenbank/data/leerjaar-1.json"
+    ]
+  },
+  {
+    "id": "nederlands-tekstenbank-korte-opstapteksten",
+    "publicatiedatum": null,
+    "titel": "Tekstenbank: korte 1F-teksten en opstapteksten",
+    "omschrijving": "Lees korte echte teksten over bekende onderwerpen. Kies uit twaalf korte 1F-teksten en tien opstapteksten met extra leeshulp.",
+    "vak": "nederlands",
+    "lab": "nederlands/tekstenbank/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1164
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/tekstenbank/index.html",
+      "nederlands/tekstenbank/data/tekstenbank.json"
+    ]
+  },
+  {
+    "id": "spectrumlab-gemeten-spectra",
+    "publicatiedatum": null,
+    "titel": "Spectrumlab: gemeten spectra van andere elementen",
+    "omschrijving": "Vergelijk het model van Bohr met echt gemeten spectra van waterstof, helium, natrium, kwik en neon. Nieuw onderdeel: herken een gas aan zijn lijnen.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/spectrumlab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1163
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/spectrumlab/model.js",
+      "natuurkunde/spectrumlab/app.js"
+    ]
+  },
+  {
+    "id": "toetslab-geluid-aromaten-logica",
+    "publicatiedatum": null,
+    "titel": "Toetslab: Geluid, Aromatische substitutie en Logische schakelingen",
+    "omschrijving": "Nieuwe oefentoetsen en Zo leer je dit voor Aromatische substitutie en Logische schakelingen. De toets Geluid gaat nu ook over het oor, echo, de oscilloscoop, decibel en gehoorschade.",
+    "vak": "toetslab",
+    "lab": "toetslab/toetslab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1165
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "toetslab/banken/geluid.vragen.js",
+      "toetslab/banken/aromatische-substitutie.vragen.js",
+      "toetslab/banken/logische-schakelingen.vragen.js"
+    ]
+  },
+  {
+    "id": "nederlands-tekstenbank-redactieronde-leerjaar-1",
+    "publicatiedatum": null,
+    "titel": "Tekstenbank: duidelijkere leesteksten voor leerjaar 1",
+    "omschrijving": "Gebruik de tussenkopjes om je te oriënteren. Het oefenmateriaal biedt korte betogen, formele en informele voorbeeldparen en zestig vaste uitdrukkingen en spreekwoorden.",
+    "vak": "nederlands",
+    "lab": "nederlands/tekstenbank/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1168
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/tekstenbank/tekstenbank.js",
+      "nederlands/tekstenbank/data/tekstenbank.json",
+      "nederlands/tekstenbank/data/leerjaar-1.json"
+    ]
+  },
+  {
+    "id": "nederlands-tekstenbank-vertalingen-engels",
+    "publicatiedatum": null,
+    "titel": "Tekstenbank: tien korte vertalingen uit het Engels",
+    "omschrijving": "Lees zes uitlegteksten en vier korte verhalen op ingeschat niveau 1F. Bij elke vertaling kun je doorklikken naar de Engelstalige bron.",
+    "vak": "nederlands",
+    "lab": "nederlands/tekstenbank/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1169
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/tekstenbank/index.html",
+      "nederlands/tekstenbank/data/tekstenbank.json"
+    ]
+  },
+  {
+    "id": "nederlands-tekstenbank-klassieke-kinderboeken",
+    "publicatiedatum": null,
+    "titel": "Tekstenbank: klassieke kinderboeken uit elf talen",
+    "omschrijving": "Lees 45 korte fragmenten uit klassieke kinderboeken in Nederlands van nu. Zoek op een oorspronkelijke taal of klik door naar de historische editie.",
+    "vak": "nederlands",
+    "lab": "nederlands/tekstenbank/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1170
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/tekstenbank/index.html",
+      "nederlands/tekstenbank/data/tekstenbank.json"
+    ]
+  },
+  {
+    "id": "nederlands-tekstenbank-arabisch-chinees-japans",
+    "publicatiedatum": null,
+    "titel": "Tekstenbank: vertaald uit het Arabisch, Chinees en Japans",
+    "omschrijving": "Lees zeventien korte vertaalde verhalen en fabels. Gebruik de nieuwe keuze Brontaal om vertalingen uit een bepaalde taal te vinden.",
+    "vak": "nederlands",
+    "lab": "nederlands/tekstenbank/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1172
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/tekstenbank/index.html",
+      "nederlands/tekstenbank/tekstenbank.js",
+      "nederlands/tekstenbank/data/tekstenbank.json"
+    ]
+  },
+  {
+    "id": "zuren-basen-presentatie",
+    "publicatiedatum": null,
+    "titel": "Nieuw: presentatie Zuren en basen",
+    "omschrijving": "Alle leerdoelen van Zuren en basen dia voor dia voor het digibord: pH en indicatoren, zuren en basen met formules, zuur-basereacties, toepassingen en titreren. Met klassikale vragen en het lab live op het bord.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/zuren-basen/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1171
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "presentatielab/dias/zuren-basen.dias.js",
+      "presentatielab/index.html"
+    ]
+  },
+  {
     "id": "nederlands-spelling",
     "publicatiedatum": null,
     "titel": "Nieuw: werkwoordspelling en spelling voor Nederlands",

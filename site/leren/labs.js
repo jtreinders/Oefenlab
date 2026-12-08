@@ -73,8 +73,14 @@ window.LEREN_LABS = [
     banken: [{ bank: 'organische-reacties', ld: ['type', 'add', 'krak', 'ox'] }] },
   { id: 'industriele-chemie', titel: 'Industriële chemie', vak: 'scheikunde', bestand: '../scheikunde/industriele-chemie/index.html', oefen: 'hash',
     banken: [{ bank: 'industriele-chemie', ld: ['blok', 'rend', 'ae', 'groen'] }] },
+  { id: 'analyse', titel: 'Analysetechnieken', vak: 'scheikunde', bestand: '../scheikunde/analyse/index.html', oefen: 'hash',
+    banken: [{ bank: 'analyse', ld: ['ms', 'ir', 'ijk', 'tit'] }] },
+  { id: 'materialen', titel: 'Materialen', vak: 'scheikunde', bestand: '../scheikunde/materialen/index.html', oefen: 'hash',
+    banken: [{ bank: 'materialen', ld: ['klasse', 'opbouw', 'keuze', 'composiet'] }] },
   { id: 'naamgeving', titel: 'Organische naamgeving', vak: 'scheikunde', bestand: '../scheikunde/naamgeving/index.html', oefen: 'hash',
     banken: [{ bank: 'naamgeving', ld: ['klassen', 'alkanen', 'alkenen', 'halogeen', 'olamine', 'zuurester', 'alon', 'twee', 'isomeren', 'stereo'] }] },
+  { id: 'zouten-vwo', titel: 'Zouten (havo/vwo)', vak: 'scheikunde', bestand: '../scheikunde/zouten/vwo.html', oefen: 'hash',
+    banken: [{ bank: 'zouten-vwo', ld: ['hydraat', 'kristal', 'conc', 'neerslag'] }] },
   { id: 'zuren-basen-vwo', titel: 'Zuren en basen (havo/vwo)', vak: 'scheikunde', bestand: '../scheikunde/zuren-basen/vwo.html', oefen: 'hash',
     banken: [{ bank: 'zuren-basen-vwo', ld: ['bronsted', 'ph', 'sterkzwak', 'zouten', 'reactie', 'rekenen', 'zwak'] }] },
   { id: 'reactiesnelheid-vwo', titel: 'Reactiesnelheid (havo/vwo)', vak: 'scheikunde', bestand: '../scheikunde/reactiesnelheid/vwo.html', oefen: 'hash',
@@ -184,7 +190,7 @@ window.LEREN_LABS = [
     banken: [{ bank: 'schakelingen', ld: ['schakelaars', 'meten', 'verdeling', 'rekenen'] }] },
 
   { id: 'geluidlab', titel: 'Geluid', vak: 'natuurkunde', bestand: '../natuurkunde/geluidlab.html', oefen: 'tab',
-    banken: [{ bank: 'geluid', ld: ['trilling', 'frequentie', 'amplitude', 'klankkleur', 'trillingstijd', 'golflengte', 'gehoor'] }] },
+    banken: [{ bank: 'geluid', ld: ['trilling', 'frequentie', 'amplitude', 'klankkleur', 'trillingstijd', 'golflengte', 'gehoor', 'oor', 'snelheid', 'oscilloscoop', 'decibel', 'schade'] }] },
 
   { id: 'gaslab', titel: 'Gassen en druk', vak: 'natuurkunde', bestand: '../natuurkunde/gaslab.html', oefen: 'tab',
     banken: [{ bank: 'gassen', ld: ['deeltjes', 'wetten', 'algemeen'] }] },
@@ -198,6 +204,8 @@ window.LEREN_LABS = [
   { id: 'elektromotorlab', titel: 'Elektromotoren', vak: 'techniek', bestand: '../techniek/elektromotorlab/', oefen: 'hash',
     banken: [{ bank: 'elektromotoren', ld: ['regel', 'draai', 'commutator', 'vermogen', 'belasting', 'borstelloos', 'draaistroom', 'storingen'] }] },
 
+  { id: 'logische-schakelingen', titel: 'Logische schakelingen', vak: 'techniek', bestand: '../techniek/logische-schakelingen/', oefen: 'tab',
+    banken: [{ bank: 'logische-schakelingen', ld: ['poorten', 'sensor', 'geheugen', 'tabel', 'algebra', 'opteller', 'talstelsel', 'karnaugh', 'flipflop'] }] },
   { id: 'stoomlab', titel: 'Stoom en warmte', vak: 'techniek', bestand: '../techniek/stoomlab/', oefen: 'hash',
     banken: [{ bank: 'stoom-en-warmte', ld: ['warmtemotor', 'stoom', 'stoommachine', 'vulling', 'arbeid', 'stirling', 'rendement', 'centrale'] }] },
 
@@ -227,6 +235,8 @@ window.LEREN_LABS = [
     banken: [{ bank: 'spectroscopie', ld: ['tellen', 'integratie', 'splitsing', 'ligging', 'ir', 'structuur'] }] },
   { id: 'additie', titel: 'Additie aan alkenen', vak: 'hoger-onderwijs', bestand: '../hoger-onderwijs/additie/', oefen: 'hash',
     banken: [{ bank: 'additie', ld: ['kation', 'product', 'regel', 'stereo', 'reagens'] }] },
+  { id: 'aromatische-substitutie', titel: 'Aromatische substitutie', vak: 'hoger-onderwijs', bestand: '../hoger-onderwijs/aromatische-substitutie/', oefen: 'hash',
+    banken: [{ bank: 'aromatische-substitutie', ld: ['elektrofiel', 'klasse', 'plaats', 'snelheid', 'fc'] }] },
 
   /* ---------- rekenen (de labs "Rekenen, …"; data-vak wiskunde) ---------- */
   { id: 'rekenen-hele-getallen', titel: 'Rekenen, Hele getallen', vak: 'wiskunde', bestand: '../rekenen/hele-getallen.html',

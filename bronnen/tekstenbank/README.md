@@ -1,0 +1,65 @@
+# Oefenlab Tekstenbank Nederlands · voorselectie v1
+
+Dit is een zelfstandige tekstenbank voor meerdere labs. De bank combineert authentieke bronnen, duidelijk gemarkeerde moderniseringen en aparte, originele oefenteksten. Bij een modernisering is de bijbehorende oorspronkelijke passage bewaard. Originele oefenteksten worden niet als brontekst gepresenteerd. Titels van fragmenten, onderwijslabels, motivatie en metadata zijn redactioneel toegevoegd. Onderzoekssuggesties staan los van de database.
+
+## Werken in de repository
+
+- `teksten.jsonl` is de centrale bron, één UTF-8 JSON-record per regel. `kandidaten.json` is alleen voor toekomstige verwerving en komt niet in de site-export.
+- Bouw met `python3 bronnen/tekstenbank/bouw.py`. Controleer met hetzelfde commando plus `--check`. De statische export staat in `site/nederlands/tekstenbank/data/tekstenbank.json`. De scholierenpagina heeft geen serverlogica.
+- Bewerk nooit alleen de export. Voeg bij een taalbewerking een aparte rij toe met `herkomst: bewerkt`, `variant_van` en `origineel_tekst`. Het origineel moet exact met de opgenomen passage overeenstemmen; spelling en zinsbouw wijzig je alleen in de bewerkte versie.
+- IDs blijven vast. Meerdere fragmenten kunnen één brondocument delen. Koppel latere oefeningen via ID; verander bij tekstwijziging ook `tekst_sha256`. De controles valideren alle links naar originerijen, woordtelling, licentiemetadata en afbeeldingspaden.
+
+## Rechten en naamsvermelding
+
+Licenties gelden **per record**, niet voor de hele bundel. De rechtenbeoordeling is gebaseerd op het bronmateriaal voor deze Nederlandse collectie; controleer rechten opnieuw bij vertaling, nieuwe editie of nieuwe beelden.
+
+- **CC0**: Rijksoverheid, gecontroleerd op de CC0-metadata van de betreffende pagina. Alleen geselecteerde hoofdtekst; geen foto's, video's, bijlagen of losse blokcitaten. Vermeld uit zorgvuldigheid steeds de bron. Presenteer de opname niet als instemming van de overheid met Oefenlab. [Copyright Rijksoverheid](https://www.rijksoverheid.nl/service/copyright)
+- **CC BY-SA 4.0**: Wiki-fragmenten houden dezelfde licentie. Toon titel, bijdragers (via de bewerkingsgeschiedenis), permanente bronversie, licentie en de opgave van wijzigingen. Laat die velden bij export zichtbaar. De software en losstaande open teksten hoeven niet onder deze licentie te vallen enkel doordat ze samen in deze collectie staan. [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.nl) · [Wikimedia Terms of Use](https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use)
+- **Publiek domein**: oorspronkelijke literaire tekst van lang overleden auteurs, of collectiestuk met rechtenvermelding op de objectpagina. Geen moderne inleiding, vertaling of afbeeldingen uit de boeken. Voor Kees de jongen en Afke’s tiental is alleen de oorspronkelijke tekst uit de diplomatische DBNL-weergave opgenomen; de auteursgegevens en verantwoording van de editie ondersteunen die beoordeling. De datum in de metadata is waar mogelijk het eerste publicatiejaar van het werk; oudere gebruikte edities kunnen daarvan afwijken. De Project Gutenberg-teksten bevatten geen PG-licentieblok, inleiding of logo. De korte teksten bij de affiches zijn transcripties van de uiting, geen kopie van museumteksten. [DBNL/KB](https://www.kb.nl/onderzoeken-vinden/datasets/dbnl-dataset) · [Public Domain Mark](https://creativecommons.org/publicdomain/mark/1.0/)
+- **Buiten de bank**: NC/ND, twijfelgevallen, commerciële reclame zonder hergebruikbewijs en louter citaatrecht. `kandidaten-niet-exporteren.json` bevat alleen bronmetadata en vervolgacties, geen onzekere teksten. Geen complete bulkdump van DBNL of Delpher. Voor Delpher is de open dataset een groeibron; OCR vraagt controle tegen de scan. [Open krantenarchief](https://www.kb.nl/onderzoeken-vinden/datasets/delpher-kranten)
+
+## Wat nog door een docent beoordeeld wordt
+
+- Primair en secundair tekstdoel zijn **voorstellen op fragmentniveau**. Een persbericht over een campagne informeert; de oproep zelf kan activeren. Historische reclame met weinig woorden moet met het beeld beoordeeld worden. Een toespraak, advertentie of essay heeft niet altijd één toetsbaar antwoord.
+- Een fragment is geen doorlopend verhaal en ook geen examenitem. Geef zo nodig context voordat een leerling leest. Originele spelling is bewaard. Bij twaalf taalbewerkingen staat het oorspronkelijke fragment apart; de overige historische verhaalfragmenten staan alleen in het bronarchief. Enkele onderwerpen bevatten gedateerde of gevoelige (historische) formuleringen. Instructies en nieuws zijn bronmateriaal, geen actueel advies.
+- Referentieniveau, moeilijkheid en doelgroep blijven leeg waar ze niet verantwoord konden worden bepaald. Waar een 1F–2F-inschatting staat, is die voorlopig; een langere tekst is niet automatisch moeilijker. Voeg gevalideerde niveaus en vragen pas toe na docentcontrole.
+- Bewaar bij spellingmodernisering authentiek origineel en bewerkte versie apart, met een `variant_van`-koppeling, verantwoordelijke en datum. Verwar `herkomst=authentiek` niet met letterlijk gereproduceerde pagina-opmaak: selecties en opmaakwijzigingen staan in de metadata.
+- Gebruik als eerste oefenpool enkele duidelijke voorbeelden per doel, laat een docent twee redelijke interpretaties beoordelen en zet daarna pas automatisch nakijken aan.
+
+## Uitbreiding
+
+Begin met authentieke, open reclame, oproepen en betogen. Selecteer losse Delpher-fragmenten en controleer de OCR tegen de scan. Een volgende tranche uit de bronbibliotheken vraagt inhoudelijke selectie; aantallen zijn geen vervanging voor docentcontrole.
+
+### Tweede selectie
+
+De extra publieksoproepen komen van Kom veilig Thuis, Denk vooruit en Zet ook de knop om. Hun eigen redactionele teksten vallen onder de CC0-verklaring van elke site. Die verklaring is per record gelinkt; campagnelogo's, foto's, citaten van geïnterviewden en externe bijlagen zijn niet meegeleverd. Bij de historische Rijksmuseum-advertenties staat de afzonderlijke objectpagina als rechtenbewijs. Een uitsnede hoort bij de bijbehorende advertentie op het drukvel, niet bij de andere advertenties op dezelfde pagina.
+
+
+### Verhalen en betogen in hedendaags Nederlands
+
+Naast gemoderniseerde fragmenten uit het publieke domein bevat de derde selectie Nederlandse vertalingen uit het [Global African Storybook Project](https://global-asp.github.io/stories/). Alleen verhalen met **CC BY 3.0** zijn opgenomen; de auteursvermelding noemt ook de vertaler. De illustraties zijn weggelaten, de dia’s samengevoegd en enkele taal- of tikfouten gecorrigeerd. Er zijn tevens nieuwe originele hedendaagse betogen van publieke afzenders (CC0). Alle teksten staan centraal; er zijn geen extra kopieën in een lab.
+
+### Leesvoer en oefenmateriaal voor leerjaar 1
+
+De 30 informerende instapteksten staan in de centrale tekstenbank. Ze zijn speciaal voor Oefenlab geschreven in 4–6 alinea’s met een begin en een slot. De websites die bij deze teksten staan zijn **feitenbronnen**, geen leveranciers van de bewoording. De originele oefenteksten worden door Oefenlab aangeboden onder [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/); die verklaring geldt niet voor de geraadpleegde sites of hun andere materiaal. In de webbank is de groep te openen via `?selectie=leerjaar-1-informatief`.
+
+De andere 97 informerende webteksten zijn ingeschaald op de gepubliceerde fragmenten: 9 × 1F, 50 × 2F, 38 × 3F. De indicatie gaat over de tekst, niet over een leerling of een toets. Gelet is op woordenschat, zinsbouw, tekstopbouw, informatiedichtheid en voorkennis; lengte alleen bepaalt het niveau niet. De [SLO-kijkwijzer zakelijke teksten](https://www.slo.nl/publish/pages/2930/kijkwijzers-beter-zicht-op-referentiekader-taal.pdf#page=12) is als kader gebruikt. Dit is geen officiële niveaumeting. De afzonderlijke leerjaar-1-selectie sorteert niet automatisch alle 1F–2F-teksten uit de algemene bank naar het lab.
+
+`leerjaar-1/` bevat alleen herbruikbare oefendata, geen kopie van de informerende leesteksten. Bouw eerst `bronnen/tekstenbank/bouw.py` en vervolgens `bronnen/tekstenbank/leerjaar-1/bouw.py`. Met `--check` controleer je de reproduceerbaarheid van beide exports. Lezen en Taal herkennen kunnen `site/nederlands/tekstenbank/data/leerjaar-1.json` inlezen. `leestekst_ids` verwijst naar de canonieke teksten in `tekstenbank.json`. Toon antwoorden, aanwijzingen en uitleg pas nadat een leerling geantwoord heeft. Houd de vijf leerjaar-1-tekstdoelen aan: informeren, overtuigen, instrueren, amuseren en activeren. Geen beschouwing als antwoordoptie. De bestaande, bredere archiefbank verandert niet van reikwijdte. Er zijn geen recepten, toespraken of beschouwingen aan deze lesselectie toegevoegd.
+
+### Korte 1F-teksten en op weg naar 1F
+
+Gebruik `?selectie=korte-1f` voor twaalf korte, authentieke WikiKids-fragmenten op voorlopig 1F. Gebruik `?selectie=op-weg-1f` voor tien bronpassages met herkenbare onderwerpen en, waar nodig, uitklapbare woordsteun. Deze laatste selectie is een **leesroute, geen officieel referentieniveau**. Per passage horen bronlocatie, hergebruik, auteursvermelding en zo nodig de vaste WikiKids-revisie en bewerkersgeschiedenis erbij. WikiKids deelt tekst onder CC BY-SA **3.0**, apart van de 4.0-licentie die voor andere Wiki-bronnen kan gelden. Beelden zijn niet uit deze bronnen overgenomen. Deze 22 korte fragmenten staan naast, niet in de plaats van, de dertig langere informatieve 1F–2F-teksten.
+
+### Leerjaar 1: gebruik na de redactieronde
+
+- De 30 geschreven informatieve oefenteksten houden hun vaste ID en alinea’s. `tussenkopjes[i]` hoort vóór alinea `i`; `null` betekent geen kopje. Toon deze kopjes bij oriënterend lezen. De 22 `authentieke_leestekst_ids` verwijzen naar de bestaande bronfragmenten (korte 1F en Op weg naar 1F), niet naar door AI geschreven teksten.
+- De 40 woordraad- en 40 tekstdoelkaarten blijven herkenbaar als geschreven oefenmateriaal. In `taal_herkennen.items` staan acht nieuwe oefenbetogen met een standpunt, controleerbaar feit in een fictieve situatie en twee à drie argumenten. Verder acht registerparen (`paar_id` verbindt formeel en informeel) en zestig vaste formuleringen, verdeeld over dertig uitdrukkingen en dertig spreekwoorden.
+- Gebruik voor leerjaar 1 uitsluitend `taal_herkennen.items`. Eerdere echte bronvoorbeelden blijven met hun originele ID’s in `taal_herkennen.verdieping`; deze zijn niet nodig voor de instaproute.
+- `redactiestatus: inhoud_gecontroleerd` betekent dat inhoud en voorbeelden redactioneel zijn nagelopen. `docentreview_nodig: true` blijft staan tot een docent de moeilijkheid, didactiek en nakijkvorm heeft beoordeeld. Dit is geen vrijgavevoorwaarde voor de proefversie.
+
+### Vertaalde klassieke kinderboeken
+
+`?selectie=klassieke-kinderboeken` biedt 45 nieuwe korte fragmenten uit elf oorspronkelijke brontalen, op ingeschat niveau 1F–2F. Het zijn nieuwe vertalingen naar Nederlands van nu, geen integrale boeken, geen hergebruik van bestaande Nederlandse vertalingen en geen losse verzonnen verhalen. De metadata scheiden eerste publicatie en gebruikte broneditie. Elke tekst heeft een vindplaats in die editie en een afzonderlijke bron voor het sterfjaar. De markering Publiek domein slaat op het oorspronkelijke werk voor Nederland, niet op eventuele moderne bewerkingen en illustraties in de gelinkte digitale bibliotheek. De vertalingen vormen een aparte selectie naast de tien recente uit het Engels vertaalde teksten.
+
+Gebruik **Meer filters → Brontaal van vertaling** om klassieke teksten per taal te kiezen, bijvoorbeeld met `?selectie=klassieke-kinderboeken&brontaal=ar` (Arabisch), `zh` (Chinees) of `ja` (Japans). De brontaal is de taal van de rechtstreeks geraadpleegde editie, niet noodzakelijk de taal waarin een overgeleverd verhaal ooit ontstond. Brontitels in andere schriften blijven behouden. Voor een aantoonbaar anonieme historische uitgave wordt een bron voor de publicatiedatering vermeld in plaats van een onbekend sterfjaar.

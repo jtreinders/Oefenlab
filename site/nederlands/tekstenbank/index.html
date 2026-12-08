@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tekstenbank · Oefenlab</title>
+<link rel="canonical" href="https://jtreinders.nl/nederlands/tekstenbank/index.html">
+  <meta name="description" content="Zoek echte teksten om tekstdoelen, tekstsoorten en begrijpend lezen te oefenen.">
+  <link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+  <link rel="stylesheet" href="tekstenbank.css">
+</head>
+<body data-vak="nederlands">
+<main class="ol-wrap wrap">
+  <header class="tb-kop">
+    <div>
+      <p class="tb-vak">Nederlands · Lezen</p>
+      <h1 class="ol-title">Tekstenbank</h1>
+      <p class="ol-lead">Van reclameaffiche tot kinderboek. Vind teksten om te lezen en te vergelijken. Bij elke tekst staan de bron en de regels voor hergebruik.</p>
+    </div>
+    <p class="tb-proef">Proefversie</p>
+  </header>
+
+  <p><a href="?selectie=leerjaar-1-informatief">Naar de informatieve teksten voor leerjaar 1</a> · <a href="?selectie=korte-1f">Korte teksten op 1F</a> · <a href="?selectie=op-weg-1f">Op weg naar 1F</a> · <a href="?selectie=vertaald-uit-engels">Vertaald uit het Engels</a> · <a href="?selectie=klassieke-kinderboeken">Klassieke kinderboeken</a></p>
+
+  <form class="ol-card tb-zoeken" id="zoeken" role="search" aria-label="Zoek in de tekstenbank">
+    <div class="tb-zoeken-rij">
+      <label class="tb-zoekvak" for="zoek">
+        <span class="ol-label">Zoek een tekst</span>
+        <input id="zoek" name="zoek" type="search" placeholder="Bijvoorbeeld pannenkoek, affiche of Aletta Jacobs" maxlength="160" autocomplete="off">
+      </label>
+      <label for="doel">
+        <span class="ol-label">Tekstdoel</span>
+        <select id="doel" name="doel"><option value="">Alle tekstdoelen</option></select>
+      </label>
+      <label for="lengte">
+        <span class="ol-label">Lengte</span>
+        <select id="lengte" name="lengte"><option value="">Alle lengtes</option></select>
+      </label>
+      <button class="ol-btn" type="submit">Zoeken</button>
+    </div>
+    <details class="tb-meer" id="meer-filters">
+      <summary>Meer filters</summary>
+      <div class="tb-extra">
+        <label for="versie">
+          <span class="ol-label">Versie</span>
+          <select id="versie" name="versie">
+            <option value="">Alle leesversies</option>
+            <option value="bewerkt">Bewerkt naar nu</option>
+            <option value="vertaald">Nederlandse vertaling</option>
+            <option value="historisch">Historisch, onbewerkt</option>
+            <option value="hedendaags">Hedendaags, onbewerkt</option>
+          </select>
+        </label>
+        <label for="bron">
+          <span class="ol-label">Bron</span>
+          <select id="bron" name="bron"><option value="">Alle bronnen</option></select>
+        </label>
+        <label for="brontaal">
+          <span class="ol-label">Brontaal van vertaling</span>
+          <select id="brontaal" name="brontaal"><option value="">Alle brontalen</option></select>
+        </label>
+        <label for="licentie">
+          <span class="ol-label">Hergebruik</span>
+          <select id="licentie" name="licentie"><option value="">Alle licenties</option></select>
+        </label>
+        <label for="niveau">
+          <span class="ol-label">Leesniveau (inschatting)</span>
+          <select id="niveau" name="niveau"><option value="">Alle niveaus</option><option>1F</option><option>2F</option><option>3F</option><option>4F</option></select>
+        </label>
+        <label for="selectie">
+          <span class="ol-label">Selectie</span>
+          <select id="selectie" name="selectie"><option value="">Geen selectie</option><option value="leerjaar-1-informatief">Leerjaar 1: informatief</option><option value="korte-1f">Korte teksten op 1F</option><option value="op-weg-1f">Op weg naar 1F</option><option value="vertaald-uit-engels">Vertaald uit het Engels</option><option value="klassieke-kinderboeken">Klassieke kinderboeken</option></select>
+        </label>
+        <button class="ol-btn-ghost" type="reset">Wis filters</button>
+      </div>
+    </details>
+  </form>
+
+  <noscript><p class="ol-card">Schakel JavaScript in om de teksten te zoeken en te lezen.</p></noscript>
+  <section class="tb-resultaten" aria-labelledby="resultaattitel">
+    <div class="tb-resultaten-kop">
+      <h2 class="ol-h2" id="resultaattitel">Teksten</h2>
+      <p class="ol-muted" id="telling" role="status">Teksten laden…</p>
+    </div>
+    <div id="resultaten"></div>
+    <nav class="tb-pagina" id="paginering" aria-label="Resultaatpagina’s" hidden>
+      <button class="ol-btn-ghost" type="button" id="vorige">Vorige</button>
+      <span id="paginastatus" class="ol-muted"></span>
+      <button class="ol-btn-ghost" type="button" id="volgende">Volgende</button>
+    </nav>
+  </section>
+
+  <details class="ol-card tb-docent">
+    <summary>Voor de docent</summary>
+    <div class="ol-text">
+      <p>Laat leerlingen het tekstdoel eerst zelf bepalen. Onder <strong>Tekstdoel en bron</strong> staat een suggestie. Soms zijn meerdere doelen goed te verdedigen.</p>
+      <p>Voor oriënterend lezen staan er <a href="?selectie=leerjaar-1-informatief">oefenteksten met tussenkopjes</a>. Liever echte bronnen? Bekijk de <a href="?selectie=korte-1f">korte 1F-teksten</a> of <a href="?selectie=op-weg-1f">Op weg naar 1F</a>.</p>
+      <p>Bij oude kinderboeken lees je eerst de bewerking naar nu. Open daarna het oorspronkelijke fragment om het taalgebruik te vergelijken. Historische teksten en advertenties geven geen actueel advies.</p>
+      <p>Toon bij hergebruik de bron, eventuele bewerkingen en de licentie. Bewerk je een tekst met CC BY-SA? Deel de bewerking onder dezelfde licentie.</p>
+    </div>
+  </details>
+</main>
+
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>Vind echte teksten, van reclameaffiches tot verhalen en recepten. Zoek op tekstdoel en vergelijk oude kinderboekfragmenten met een versie in modern Nederlands.</p>
+<p>Nederlands · Lezen · beide</p>
+</details>
+<!-- /over-dit-onderdeel -->
+<script type="module" src="tekstenbank.js"></script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>

@@ -11,7 +11,7 @@
 
 window.SITE = {
   titel: "Oefenlab",
-  ondertitel: "Oefenen met rekenen, wiskunde, natuurkunde, scheikunde, biologie, aardrijkskunde, Engels en Nederlands. Alles werkt direct in je browser.",
+  ondertitel: "Oefenen en ontdekken voor alle vakken in het voortgezet onderwijs. Alles werkt direct in je browser.",
   voettekst: "Reflections is oorspronkelijk gemaakt door www.input-entertainment.de en bewerkt door Jan Tiemen Reinders. Boer in de Sahel is geïnspireerd op 3rd World Farmer (3rd World Farmer Team)."
 };
 
@@ -111,6 +111,7 @@ window.VAKKEN = [
     { id: "media", naam: "Media", icoon: "wereldbol" }
   ]},
   { id: "nederlands", naam: "Nederlands", kleur: "#9f1239", onderwerpen: [
+    { id: "lezen", naam: "Lezen", icoon: "boek" },
     { id: "grammatica", naam: "Grammatica", icoon: "boek" },
     { id: "woordsoorten", naam: "Woordsoorten", icoon: "boek" },
     { id: "zinsdelen", naam: "Zinsdelen", icoon: "boek" },
@@ -182,6 +183,14 @@ window.ONDERDELEN = [
     tekst: "Trillingen, je oor, toonhoogte, echo en decibel: onderzoek geluid met een toongenerator en oscilloscoop, en oefen stap voor stap.",
     plaatje: "img/geluidlab.jpg",
     bestand: "natuurkunde/geluidlab.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "lezen",
+    titel: "Tekstenbank", soort: "Hulpmiddel", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "proefversie",
+    tekst: "Vind echte teksten, van reclameaffiches tot verhalen en recepten. Zoek op tekstdoel en vergelijk oude kinderboekfragmenten met een versie in modern Nederlands.",
+    plaatje: "img/tekstenbank.jpg",
+    bestand: "nederlands/tekstenbank/index.html"
   },
 
   {
@@ -1107,6 +1116,24 @@ window.ONDERDELEN = [
   },
   {
     vak: "scheikunde", onderwerp: "stoffen",
+    titel: "Analysetechnieken",
+    schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Welke stof is het, en hoeveel zit erin? Lees massaspectra en IR-spectra, gebruik een ijklijn en bereken een gehalte uit een titratie.",
+    plaatje: "img/analyse.jpg",
+    bestand: "scheikunde/analyse/"
+  },
+  {
+    vak: "scheikunde", onderwerp: "stoffen",
+    titel: "Materialen",
+    schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Waarom breekt keramiek en buigt een metaal? Verklaar eigenschappen uit de opbouw, lees een materiaalkaart en ontwerp een composiet dat stijf én licht is.",
+    plaatje: "img/materialen.jpg",
+    bestand: "scheikunde/materialen/"
+  },
+  {
+    vak: "scheikunde", onderwerp: "stoffen",
     titel: "Atomen en ionen",
     schooltype: "vmbo", bouw: "bovenbouw",
     soort: "Lab",
@@ -1234,9 +1261,9 @@ window.ONDERDELEN = [
   {
     vak: "scheikunde", onderwerp: "zouten",
     titel: "Zouten",
-    schooltype: "vmbo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    schooltype: "beide", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
     soort: "Lab",
-    tekst: "Lees de oplosbaarheidstabel, los zouten op en damp ze in, voeg zoutoplossingen samen en filtreer de neerslag. Met drinkwater, ontharden, vlamkleuren en echte opnames.",
+    tekst: "Lees de oplosbaarheidstabel, los zouten op en damp ze in, voeg zoutoplossingen samen en filtreer de neerslag. Op havo/vwo: hydraten, ionconcentraties en rekenen aan neerslagen.",
     plaatje: "img/zoutenlab.jpg",
     bestand: "scheikunde/zouten/"
   },
