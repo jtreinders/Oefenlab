@@ -4468,5 +4468,47 @@
       "natuurkunde/schakelingenlab/practicum.html",
       "natuurkunde/schakelingenlab/practicum-levels.js"
     ]
+  },
+  {
+    "id": "nederlands-toetsen",
+    "publicatiedatum": null,
+    "titel": "Oefentoetsen voor spelling en lezen",
+    "omschrijving": "Twee nieuwe oefentoetsen voor Nederlands: werkwoordspelling, spelling en formuleren, en lezen en taal herkennen. Met Zo leer je dit bij Teksten lezen en Taal herkennen.",
+    "vak": "nederlands",
+    "lab": "nederlands/spelling/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1185
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "toetslab/banken/nederlands-spelling.vragen.js",
+      "toetslab/banken/nederlands-lezen.vragen.js",
+      "leren/labs.js"
+    ]
+  },
+  {
+    "id": "nederlands-werkwoordspelling-2",
+    "publicatiedatum": null,
+    "titel": "Werkwoordspelling voor leerjaar 2",
+    "omschrijving": "Vijf nieuwe labs: persoonsvorm in een samengestelde zin, gebiedende wijs, Engelse werkwoorden, werkwoordstijden en werkwoordsvormen die hetzelfde klinken.",
+    "vak": "nederlands",
+    "lab": "nederlands/spelling/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1191
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/spelling/werkwoordstijden.html",
+      "nederlands/spelling/homofone-werkwoordsvormen.html",
+      "nederlands/spelling/engelse-werkwoorden.js"
+    ]
   }
 ]
