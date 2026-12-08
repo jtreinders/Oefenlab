@@ -31,6 +31,11 @@ TOETSLAB.add({
   {id:'verwijs',t:'Je kunt de verwijswoorden die, dat, deze en dit goed gebruiken.',lab:L('verwijswoorden','Verwijswoorden')},
   {id:'vergelijking',t:'Je kunt de trappen van vergelijking gebruiken, met als en dan.',lab:L('trappen-van-vergelijking','Trappen van vergelijking')},
   {id:'volledig',t:'Je kunt een volledige zin schrijven met een onderwerp en een persoonsvorm.',lab:L('volledige-zinnen','Volledige zinnen')},
+  {id:'pv-bijzin',t:'Je kunt de persoonsvorm in een bijzin goed schrijven, ook als jij het onderwerp is.',lab:L('pv-samengestelde-zin','Persoonsvorm in een samengestelde zin')},
+  {id:'gw',t:'Je kunt de gebiedende wijs goed schrijven, ook met u.',lab:L('gebiedende-wijs','Gebiedende wijs')},
+  {id:'engels',t:'Je kunt Engelse werkwoorden in het Nederlands goed schrijven.',lab:L('engelse-werkwoorden','Engelse werkwoorden')},
+  {id:'tijden',t:'Je kunt de acht werkwoordstijden herkennen.',lab:L('werkwoordstijden','Werkwoordstijden')},
+  {id:'homofoon',t:'Je kunt werkwoordsvormen die hetzelfde klinken goed schrijven, zoals gebeurt en gebeurd.',lab:L('homofone-werkwoordsvormen','Homofone werkwoordsvormen')},
  ],
  vragen:[
  /* ---------- persoonsvorm tegenwoordige tijd ---------- */
@@ -128,6 +133,27 @@ TOETSLAB.add({
  {id:'ns64',rtti:'R',ld:'volledig',type:'jo',q:'Juist of onjuist?',rij:[['Een volledige zin heeft een onderwerp en een persoonsvorm.',true],['“Na school naar de training.” is een volledige zin.',false],['Een volledige zin begint met een hoofdletter en eindigt met een punt, vraagteken of uitroepteken.',true]],p:3,uitleg:'In “Na school naar de training.” ontbreken het onderwerp en de persoonsvorm.'},
  {id:'ns65',rtti:'T1',ld:'volledig',type:'mc',q:'“Wat ga je in de vakantie doen?” Welk antwoord is een volledige zin?',opts:['In de vakantie ga ik naar mijn oma.','Naar mijn oma.','Oma bezoeken.','Misschien naar oma.'],a:0,uitleg:'Ga is de persoonsvorm en ik het onderwerp.'},
  {id:'ns66',rtti:'I',ld:'volledig',type:'mc',q:'Wat ontbreekt er in “Morgen naar de bioscoop.”?',opts:['Een onderwerp en een persoonsvorm.','Alleen een lidwoord.','Een bijvoeglijk naamwoord.','Niets, de zin is volledig.'],a:0,uitleg:'Volledig wordt het bijvoorbeeld: Morgen gaan wij naar de bioscoop.'},
+
+ /* ---------- leerjaar 2: persoonsvorm in een bijzin ---------- */
+ W('ns67','T2','pv-bijzin','Typ de goede vorm van <b>vinden</b>: “Ik weet niet of jij dit boek leuk …”','vindt','In een bijzin staat jij vóór de persoonsvorm. Dus ik-vorm + t: vindt.',{ftag:'jijachter'}),
+ {id:'ns68',rtti:'T1',ld:'pv-bijzin',type:'mc',q:'Welke zin is goed gespeld?',opts:['Het boek dat jij leest, is van mij.','Het boek dat jij lees, is van mij.','Het boek dat jij lezen, is van mij.'],a:0,ftag:{1:'jijachter'},uitleg:'Bijzin: dat jij leest. Jij staat vóór de persoonsvorm: ik-vorm lees + t.'},
+ W('ns69','T1','pv-bijzin','Typ de goede vorm van <b>worden</b>: “Ik hoop dat het morgen mooi weer …”','wordt','Onderwerp het: ik-vorm word + t: wordt. Dat de persoonsvorm achteraan staat, verandert niets.'),
+ /* ---------- leerjaar 2: gebiedende wijs ---------- */
+ W('ns70','T1','gw','Typ de gebiedende wijs van <b>worden</b>: “… niet boos!”','Word','De gebiedende wijs is de ik-vorm, zonder t: Word niet boos!'),
+ {id:'ns71',rtti:'T1',ld:'gw',type:'mc',q:'Welke zin is goed?',opts:['Komt u maar binnen.','Kom u maar binnen.','Komen u maar binnen.'],a:0,uitleg:'Met u schrijf je ik-vorm + t: Komt u binnen.'},
+ {id:'ns72',rtti:'R',ld:'gw',type:'mc',q:'Wat is de gebiedende wijs van <b>zijn</b>?',opts:['Wees','Ben','Is','Zijn'],a:0,uitleg:'Zijn heeft een eigen vorm: Wees voorzichtig!'},
+ /* ---------- leerjaar 2: Engelse werkwoorden ---------- */
+ W('ns73','T1','engels','Typ de goede vorm: “Mijn broer … zijn telefoon.” (updaten)','updatet','Stam update (zoals in het Engels) + t: updatet.'),
+ {id:'ns74',rtti:'T2',ld:'engels',type:'mc',q:'Welke verleden tijd van <b>downloaden</b> is goed?',opts:['downloadde','downloadte','downloaded','downloade'],a:0,ftag:{1:'kofschip'},uitleg:'Download eindigt op een d-klank. Die zit niet in ’t ex-kofschip: downloadde.'},
+ W('ns75','T2','engels','Typ het voltooid deelwoord: “Ik heb die foto …” (liken)','geliket','Like klinkt als [laik]: een k-klank. Ge- + like + t: geliket.',{ftag:'kofschip'}),
+ /* ---------- leerjaar 2: werkwoordstijden ---------- */
+ {id:'ns76',rtti:'T1',ld:'tijden',type:'mc',q:'In welke tijd staat: “Zij was al vertrokken.”?',opts:['vvt','vtt','ovt','ovtt'],a:0,uitleg:'Zijn bij een voltooid deelwoord: v. Pv was: verleden tijd. Geen zullen. Dus vvt.'},
+ {id:'ns77',rtti:'T1',ld:'tijden',type:'mc',q:'In welke tijd staat: “Ik zal je morgen helpen.”?',opts:['ottt','ott','vttt','ovtt'],a:0,uitleg:'Geen voltooid deelwoord: o. Pv zal: tegenwoordige tijd. Vorm van zullen: t. Dus ottt.'},
+ {id:'ns78',rtti:'T2',ld:'tijden',type:'mc',q:'“Morgen gaan we naar oma.” In welke tijd staat deze zin?',opts:['ott','ottt','ovt','vtt'],a:0,uitleg:'De zin gaat over de toekomst, maar er staat geen vorm van zullen. Dus ott.'},
+ /* ---------- leerjaar 2: homofone werkwoordsvormen ---------- */
+ {id:'ns79',rtti:'T1',ld:'homofoon',type:'mc',q:'“Wat is er …?” Welke vorm past?',opts:['gebeurd','gebeurt'],a:0,ftag:{1:'gehoor'},uitleg:'Is is de persoonsvorm. Het twijfelwoord is een voltooid deelwoord: de gebeurde zaak → gebeurd.'},
+ W('ns80','T2','homofoon','Typ de goede vorm van <b>verhuizen</b>: “Mijn tante … volgende week naar Zwolle.”','verhuist','Het is de persoonsvorm in de tegenwoordige tijd: ik-vorm verhuis + t.',{ftag:'gehoor'}),
+ W('ns81','T2','homofoon','Typ de verleden tijd van <b>wachten</b>: “Wij … een half uur op de bus.”','wachtten','Verleden tijd, meervoud: wacht + ten.',{ftag:'gehoor'}),
  ]
 });
 })();
