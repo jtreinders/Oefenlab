@@ -119,17 +119,68 @@ test('bruikbare tussenkopjes en authentieke alternatieven voor leerjaar 1', asyn
 test('Taal herkennen: korte betogen, registerparen en 60 vaste formuleringen', async () => {
   const url = new URL('../../site/nederlands/tekstenbank/data/leerjaar-1.json', import.meta.url);
   const {taal_herkennen: bank} = JSON.parse(await readFile(url, 'utf8'));
-  assert.equal(bank.items.length, 84);
+  assert.equal(bank.items.length, 120);
   assert.equal(bank.verdieping.length, 16);
   assert(bank.items.every(r => r.docentreview_nodig && r.redactiestatus === 'inhoud_gecontroleerd'));
   const betogen = bank.items.filter(r => r.type === 'betoog');
-  assert.equal(betogen.length, 8);
+  assert.equal(betogen.length, 20);
   assert(betogen.every(r => r.argumenten.length >= 2 && r.argumenten.length <= 3 &&
     r.tekst.includes(r.feit) && r.tekst.includes(r.standpunt)));
   const paren = bank.items.filter(r => r.paar_id);
-  assert.equal(new Set(paren.map(r => r.paar_id)).size, 8);
+  assert.equal(new Set(paren.map(r => r.paar_id)).size, 20);
   assert(paren.every(r => paren.some(s => s.paar_id === r.paar_id && s.type !== r.type)));
   assert.equal(new Set(bank.items.filter(r => r.lemma).map(r => r.lemma.toLowerCase())).size, 60);
+});
+
+test('Taal herkennen: alle nieuwe klikmarkeringen zijn exact, uniek en disjunct', async () => {
+  const basis = new URL('../../site/nederlands/tekstenbank/data/leerjaar-1.json', import.meta.url);
+  const {taal_herkennen: bank} = JSON.parse(await readFile(basis, 'utf8'));
+  const exact = (r, stukjes) => {
+    const bereiken = stukjes.map(stuk => {
+      assert(stuk.trim() && stuk.trim() === stuk, r.id);
+      const begin = r.tekst.indexOf(stuk);
+      assert(begin >= 0 && r.tekst.indexOf(stuk, begin + 1) === -1, r.id + ': ' + stuk);
+      return [begin, begin + stuk.length];
+    }).sort((a,b) => a[0] - b[0]);
+    assert(bereiken.every(([begin],i) => i === 0 || bereiken[i-1][1] <= begin), r.id);
+  };
+  const b = bank.items.filter(r => r.mening_geen_argument);
+  assert.equal(b.length, 12);
+  assert.equal(b.filter(r => r.argumenten.length === 3).length, 6);
+  assert(b.filter(r => r.tekst.indexOf(r.standpunt) > r.tekst.indexOf(r.argumenten[0])).length >= 4);
+  for (const r of b) exact(r, [r.standpunt, r.feit, r.mening_geen_argument, ...r.argumenten]);
+  const paren = bank.items.filter(r => r.markeringen);
+  assert.equal(paren.length, 24);
+  for (const r of paren) {
+    assert.deepEqual(Object.keys(r.markeringen).sort(), ['aanhef', 'aanspreekvorm', 'afsluiting', 'woordkeuze']);
+    exact(r, Object.values(r.markeringen));
+    assert.equal(paren.filter(s => s.paar_id === r.paar_id && s.situatie === r.situatie).length, 2);
+  }
+  const lemmas = bank.items.filter(r => r.lemma);
+  assert.equal(lemmas.length, 60);
+  for (const r of lemmas) {
+    exact(r, [r.doelfrase_in_tekst]);
+    assert.equal(r.afleiders.length, 3, r.id);
+    assert.equal(r.afleiders.filter(a => a.soort === 'letterlijk').length, 1, r.id);
+    assert.equal(new Set([...r.afleiders.map(o => o.tekst), r.opdracht.modelantwoord]).size, 4, r.id);
+  }
+  assert.equal(bank.letterlijke_zinnen.length, 20);
+  for (const r of bank.letterlijke_zinnen) {
+    assert(lemmas.some(l => l.id === r.lemma_id), r.id);
+    assert.equal(r.antwoord, 'letterlijk');
+    exact(r, [r.doelfrase_in_tekst]);
+  }
+  const feiten = bank.feit_of_mening;
+  assert.equal(feiten.length, 40);
+  assert.equal(feiten.filter(r => r.antwoord === 'feit').length, 20);
+  assert.equal(feiten.filter(r => r.antwoord === 'mening').length, 20);
+  assert.equal(feiten.filter(r => r.antwoord === 'feit' && r.waar === false).length, 6);
+  assert(feiten.some(r => r.antwoord === 'feit' && r.tekst.startsWith('Ik ')));
+  assert(feiten.some(r => r.antwoord === 'mening' && !r.tekst.toLowerCase().includes('ik vind')));
+  assert(feiten.every(r => r.antwoord === 'mening' ? r.waar === null : typeof r.waar === 'boolean' && r.controlebron.url.startsWith('https://')));
+  const extern = [...paren, ...feiten].filter(r => r.herkomst !== 'gegenereerd');
+  assert.equal(extern.length, 7);
+  assert(extern.every(r => r.bron.url.startsWith('https://') && r.rechten.bewijs_url.startsWith('https://')));
 });
 
 test('vertaalroute maakt Engelse herkomst en voorlopige leesniveaus expliciet', async () => {

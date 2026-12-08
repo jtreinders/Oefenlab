@@ -37,6 +37,87 @@ def tekstdoelkaart(r):
         and r['tekst'].count(r['aanwijzing']) == 1 and r['feedback'].strip(),
         f"Aanwijzing of feedback onvolledig: {r['id']}")
 
+def markeringen(tekst, fragmenten, id_):
+    """Eén letterlijk voorkomen per fragment, ook bij mogelijke overlap."""
+    intervallen = []
+    for fragment in fragmenten:
+        eis(isinstance(fragment, str) and fragment.strip() == fragment and fragment,
+            f"Lege markering: {id_}")
+        begin = tekst.find(fragment)
+        eis(begin >= 0 and tekst.find(fragment, begin + 1) == -1,
+            f"Markering staat hier niet precies één keer: {id_} {fragment!r}")
+        intervallen.append((begin, begin + len(fragment)))
+    intervallen.sort()
+    eis(all(vorige[1] <= volgende[0] for vorige, volgende in zip(intervallen, intervallen[1:])),
+        f"Overlappende markeringen: {id_}")
+    return intervallen
+
+
+def aanvullend_taalmateriaal(taal):
+    aanvulling = json.loads((HERE / 'taal-herkennen-aanvulling.json').read_text(encoding='utf-8'))
+    extra = aanvulling['items']
+    eis(Counter(r['type'] for r in extra) == dict.fromkeys(('betoog','formeel','informeel'), 12),
+        'Verwacht twaalf extra betogen en twaalf extra registerparen')
+    afleiders = aanvulling['afleiders']
+    lemma_ids = {r['id'] for r in taal['items'] if 'lemma' in r}
+    eis(set(afleiders) == lemma_ids, 'Verwacht afleiders voor alle bestaande lemma’s')
+    for r in taal['items']:
+        if r['id'] not in afleiders:
+            continue
+        opties = afleiders[r['id']]
+        normaliseer = lambda t: re.sub(r'[.!?]+$', '', t.strip()).casefold()
+        eis(len(opties) == 3 and {o['soort'] for o in opties} == {'letterlijk', 'anders'}
+            and all(o['tekst'].strip() for o in opties)
+            and len({normaliseer(o['tekst']) for o in opties}) == 3
+            and all(normaliseer(o['tekst']) != normaliseer(r['opdracht']['modelantwoord']) for o in opties),
+            f"Afleiders ontbreken of zijn dubbel: {r['id']}")
+        r['afleiders'] = opties
+        markeringen(r['tekst'], [r['doelfrase_in_tekst']], r['id'])
+    eis(len(lemma_ids) == 60, 'Verwacht zestig vaste formuleringen')
+    letterlijke_zinnen, feitzinnen = aanvulling['letterlijke_zinnen'], aanvulling['feit_of_mening']
+    eis(len(letterlijke_zinnen) == len({r['lemma_id'] for r in letterlijke_zinnen}) == 20,
+        'Verwacht twintig letterlijke zinnen, ieder met een ander lemma')
+    for r in letterlijke_zinnen:
+        eis(r['lemma_id'] in lemma_ids and r['antwoord'] == 'letterlijk', f"Onbekend lemma: {r['id']}")
+        markeringen(r['tekst'], [r['doelfrase_in_tekst']], r['id'])
+    eis(Counter(r['antwoord'] for r in feitzinnen) == {'feit':20,'mening':20},
+        'Verwacht twintig controleerbare beweringen en twintig meningen')
+    eis(sum(r['waar'] is False for r in feitzinnen) >= 4, 'Onware controleerbare beweringen ontbreken')
+    for r in feitzinnen:
+        eis((type(r['waar']) is bool and r['controlebron']['url'].startswith('https://')
+             if r['antwoord'] == 'feit' else r['waar'] is None)
+            and r['uitleg'].strip(), f"Onvolledig feit of mening: {r['id']}")
+    nieuw = extra + letterlijke_zinnen + feitzinnen
+    alle = taal['items'] + taal['verdieping'] + nieuw
+    eis(len({r['id'] for r in alle}) == len(alle), 'Dubbele Taal-herkennen-ID')
+    eis(len({r['tekst'] for r in nieuw}) == len(nieuw), 'Dubbele nieuwe oefentekst')
+    for r in nieuw:
+        eis(r['docentreview_nodig'] is True and r['herkomst'] in {'gegenereerd','authentiek','bewerkt','vertaald'},
+            f"Ontbrekende herkomst of reviewstatus: {r['id']}")
+        if r['herkomst'] != 'gegenereerd':
+            eis(all(r['bron'].get(k) for k in ('auteur', 'url')) and
+                all(r['rechten'].get(k) for k in ('bewijs_url', 'licentie')),
+                f"Bronetiket ontbreekt: {r['id']}")
+    midden_achter = 0
+    drie = 0
+    for r in extra:
+        if r['type'] == 'betoog':
+            fragmenten = [r['standpunt'], r['feit'], r['mening_geen_argument'], *r['argumenten']]
+            markeringen(r['tekst'], fragmenten, r['id'])
+            midden_achter += r['tekst'].index(r['standpunt']) > r['tekst'].index(r['argumenten'][0])
+            drie += len(r['argumenten']) == 3
+        else:
+            eis(set(r['markeringen']) == {'aanhef','aanspreekvorm','afsluiting','woordkeuze'},
+                f"Onvolledige registermarkering: {r['id']}")
+            markeringen(r['tekst'], r['markeringen'].values(), r['id'])
+    eis(midden_achter >= 4 and 0 < drie < len(extra) // 3,
+        'Varieer de positie van het standpunt en het aantal argumenten')
+    taal['items'] += extra
+    taal['recordaantallen'] = dict(Counter(r['type'] for r in taal['items']))
+    taal['letterlijke_zinnen'] = letterlijke_zinnen
+    taal['feit_of_mening'] = feitzinnen
+
+
 def build():
     w = laad_jsonl('woordraden.jsonl')
     t = laad_jsonl('tekstdoel.jsonl')
@@ -56,8 +137,9 @@ def build():
             r['referentieniveau_inschatting'] in ('1F','1F–2F','2F') and 150 <= r['woorden'] <= 350
             and 4 <= len(r['tekst'].split('\n\n')) <= 6 for r in lees), 'Leestekst buiten het gevraagde profiel')
     taal = json.loads((HERE / 'taal-herkennen.json').read_text(encoding='utf-8'))
+    aanvullend_taalmateriaal(taal)
     items = taal['items']
-    verdeling = {'betoog':8, 'uitdrukking':30, 'spreekwoord':30, 'formeel':8, 'informeel':8}
+    verdeling = {'betoog':20, 'uitdrukking':30, 'spreekwoord':30, 'formeel':20, 'informeel':20}
     eis(Counter(r['type'] for r in items) == verdeling == taal['recordaantallen'],
         'Onjuiste verdeling bij Taal herkennen')
     verdieping = taal['verdieping']
@@ -74,9 +156,8 @@ def build():
             eis(r['woorden'] >= 50 and len(r['tekst'].split('\n\n')) >= 2
                 and 2 <= len(set(r['argumenten'])) <= 3,
                 f"Betoog mist opbouw of argumenten: {r['id']}")
-            eis(all(x in r['tekst'] for x in [r['standpunt'], r['feit'], *r['argumenten']])
-                and r['feit'] not in [r['standpunt'], *r['argumenten']]
-                and r['standpunt'] not in r['argumenten'], f"Feit, standpunt of argument niet vindbaar: {r['id']}")
+            if 'mening_geen_argument' not in r:
+                markeringen(r['tekst'], [r['standpunt'], r['feit'], *r['argumenten']], r['id'])
         if r['type'] in ('formeel', 'informeel'):
             paren.setdefault(r['paar_id'], []).append(r)
         if r['type'] in ('uitdrukking','spreekwoord'):
@@ -84,7 +165,7 @@ def build():
             eis(sleutel not in lemma and r['doelfrase_in_tekst'].casefold() in r['tekst'].casefold(),
                 f"Dubbele of onvindbare formulering: {r['id']}")
             lemma.add(sleutel)
-    eis(len(paren) == 8 and all(sorted(r['type'] for r in paar) == ['formeel','informeel']
+    eis(len(paren) == 20 and all(sorted(r['type'] for r in paar) == ['formeel','informeel']
         and len({r['situatie'] for r in paar}) == 1
         and len({r['tekst'] for r in paar}) == 2 for paar in paren.values()),
         'Elk registerpaar heeft twee versies van dezelfde situatie nodig')
