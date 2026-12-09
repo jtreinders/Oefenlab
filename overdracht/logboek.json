@@ -5184,5 +5184,62 @@
       "img/catalogus/afbeeldingen.json",
       "img/materialen/praktijkillustraties/kurk-en-ijzer-in-water.webp"
     ]
+  },
+  {
+    "id": "scheidingsmethoden-filtratietegel",
+    "publicatiedatum": null,
+    "titel": "Scheidingsmethoden: nieuwe tegel met filtratie",
+    "omschrijving": "Op de nieuwe tegel zie je zand in het filterpapier en helder filtraat dat in een erlenmeyer druppelt.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/scheidingslab.html",
+    "onderdeel": null,
+    "url": "scheikunde/scheidingslab.html",
+    "type": "verbeterd",
+    "prs": [
+      1245
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "img/scheidingslab.jpg"
+    ]
+  },
+  {
+    "id": "zuren-basen-rodekooltegel",
+    "publicatiedatum": null,
+    "titel": "Zuren en basen: nieuwe tegel met rodekoolindicator",
+    "omschrijving": "De nieuwe tegel toont de kleuren van rodekoolindicator in drie bekerglazen, met pH-papier ernaast.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/zuren-basen/",
+    "onderdeel": null,
+    "url": "scheikunde/zuren-basen/",
+    "type": "verbeterd",
+    "prs": [
+      1246
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "img/zuren-basenlab.jpg"
+    ]
+  },
+  {
+    "id": "titreren-deeltjestegel",
+    "publicatiedatum": null,
+    "titel": "Titreren: nieuwe tegel met deeltjesinzet",
+    "omschrijving": "De nieuwe tegel toont de buret en erlenmeyer, met een inzet voor H₃O⁺, H₂O en OH⁻.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/titreerlab.html",
+    "onderdeel": null,
+    "url": "scheikunde/titreerlab.html",
+    "type": "verbeterd",
+    "prs": [
+      1246
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "img/titreerlab.jpg"
+    ]
   }
 ]
