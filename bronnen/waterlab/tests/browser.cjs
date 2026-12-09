@@ -54,6 +54,8 @@ const srv = http.createServer((q, s) => { const p = path.join(ROOT, decodeURICom
     // Branderproef: echte verandering van massa, twee vlakke stukken, één voorspelling.
     await p.goto(`${BASE}?tab=vrij&onderdeel=fasen`);
     await p.locator('#vkies').selectOption('ijs0');
+    await p.locator('[data-waterloep="smelten"]').waitFor({state:'attached'});
+    if (!(await p.locator('[data-waterfase="ijs"]').count())||!(await p.locator('[data-waterfase="water"]').count())) fout.push(`${w}: smeltende ijsrand toont niet tegelijk ijs en water`);
     await p.locator('#vsp').getByRole('button', {name: 'Die blijft 0 °C'}).click();
     if (await p.locator('#fase-observatie p').count() || !await p.locator('#vfb.info').count()) fout.push(`${w}: verklapt de smeltvoorspelling vóór het verwarmen`);
     await p.locator('#snel').click();
@@ -69,6 +71,9 @@ const srv = http.createServer((q, s) => { const p = path.join(ROOT, decodeURICom
     await p.locator('#opnieuw').click();
     if (await p.locator('#fase-observatie p, [data-fasevlak]').count()) fout.push(`${w}: Opnieuw wist de waarnemingen niet`);
     await p.locator('#vkies').selectOption('heet');
+    await p.locator('[data-wateroppervlak]').waitFor({state:'attached'});
+    await p.locator('[data-waterfase="damp"]').first().waitFor({state:'attached'});
+    if (!await p.evaluate(() => WATERLAB.S.T < 100 && !WATERLAB.S.gas)) fout.push(`${w}: verdamping beneden het kookpunt ontbreekt`);
     await p.locator('#vsp').getByRole('button', {name: 'Die stijgt verder'}).click();
     if (await p.locator('#vsp').count() !== 1 || !await p.locator('#vfb.info').count()) fout.push(`${w}: kookproef mist de enkele, uitgestelde voorspelling`);
     await p.locator('#gas').click();
@@ -83,6 +88,8 @@ const srv = http.createServer((q, s) => { const p = path.join(ROOT, decodeURICom
     else {
       if (d.k !== 'ijs' || d.f) fout.push(`${w}: 3D ijs ${JSON.stringify(d)}`);
       await p.locator('#left select').nth(1).selectOption('water'); await p.waitForTimeout(600); d = await drie();
+      if (d.k !== 'oppervlak' || d.f) fout.push(`${w}: 3D wateroppervlak ${JSON.stringify(d)}`);
+      await p.locator('[data-k="water"]').click(); await p.waitForTimeout(600); d = await drie();
       if (d.k !== 'water' || d.f) fout.push(`${w}: 3D water ${JSON.stringify(d)}`);
       await p.click('text=de lucht erboven'); await p.waitForTimeout(600); d = await drie();
       if (!/^lucht/.test(d.k || '') || d.f) fout.push(`${w}: 3D lucht ${JSON.stringify(d)}`);
