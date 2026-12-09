@@ -112,3 +112,19 @@ fout bestand en behoud beschadigde opslag. Geen pagina-/HTTP-fouten, externe
 verzoeken of overloop. Mobiel screenshot bekeken. Geen fysieke schermlezer,
 WebKit, leerlingvalidatie of volledige historische browsermatrix geclaimd.
 De oudere tellingen hierboven zijn historische oorspronkelijke resultaten.
+
+## Beoordelen en daarna verder werken
+
+Opslag bewaart per taak de taakinhoudsversie, de ingediende antwoorden op
+volgorde en de beoordelingsnotities met hun antwoord-ID. Een aangepast concept
+laat de ingediende tekst ongemoeid. Een nieuwe indiening krijgt altijd een nieuw
+ID, ook als de leerling de oorspronkelijke tekst opnieuw indient. Bij het kiezen
+van een andere antwoordversie worden nog niet opgeslagen rubricvelden gewist.
+Bij hervatten is de nieuwste indiening geselecteerd in het beoordelingsscherm.
+Kies een eerdere versie om de bijbehorende feedback te lezen.
+
+Het formulier vergelijkt de laatst gelezen lokale opslag met de huidige inhoud
+voordat het schrijft. Als een ander tabblad inmiddels heeft opgeslagen, blijft
+die versie bewaard. Het oudere tabblad kan het eigen dossier nog downloaden.
+Lokaal beoordelen gebeurt op hetzelfde browserprofiel of via lokale
+bestandsoverdracht. De browser kan de identiteit van een docent niet vaststellen.

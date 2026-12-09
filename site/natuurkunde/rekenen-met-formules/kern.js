@@ -64,10 +64,12 @@ export const EENHEDEN={
   'kg·m/s':{dim:'Imp',f:1},
   // aantal tanden van een tandwiel (kgt tabel 7 nr. 7)
   'tanden':{dim:'Tnd',f:1},
+  // getal zonder eenheid (wrijvingscoëfficiënt f, luchtweerstandscoëfficiënt C_w)
+  'geen eenheid':{dim:'Gt',f:1},
 };
-export const SI={L:'m',T:'s',V:'m/s',A:'m/s²',F:'N',E:'J',M:'kg',Temp:'°C',Rho:'kg/m³',Vol:'m³',Ar:'m²',Pr:'Pa',Pw:'W',U:'V',I:'A',R:'Ω',C:'J/(kg·K)',Freq:'Hz',Pct:'%',Mom:'Nm',Lad:'C',Nw:'windingen',Rs:'Ω·m',Verg:'×',RV:'J/m³',Rm:'J/kg',Vc:'N/m',Gc:'N·m²/kg²',Tr:'omw/min',Hk:'°',Imp:'kg·m/s',Tnd:'tanden'};
+export const SI={L:'m',T:'s',V:'m/s',A:'m/s²',F:'N',E:'J',M:'kg',Temp:'°C',Rho:'kg/m³',Vol:'m³',Ar:'m²',Pr:'Pa',Pw:'W',U:'V',I:'A',R:'Ω',C:'J/(kg·K)',Freq:'Hz',Pct:'%',Mom:'Nm',Lad:'C',Nw:'windingen',Rs:'Ω·m',Verg:'×',RV:'J/m³',Rm:'J/kg',Vc:'N/m',Gc:'N·m²/kg²',Tr:'omw/min',Hk:'°',Imp:'kg·m/s',Tnd:'tanden',Gt:'geen eenheid'};
 // Namen van de soorten eenheden (voor de keuzelijst met groepen)
-export const DIMNAAM={L:'lengte',T:'tijd',V:'snelheid',A:'versnelling',F:'kracht',E:'energie',M:'massa',Temp:'temperatuur',Rho:'dichtheid',Vol:'volume',Ar:'oppervlakte',Pr:'druk',Pw:'vermogen',U:'spanning',I:'stroomsterkte',R:'weerstand',C:'soortelijke warmte',Freq:'frequentie',Pct:'rendement',Mom:'moment',Lad:'lading en capaciteit',Nw:'aantal windingen',Rs:'soortelijke weerstand',Verg:'vergroting',RV:'stookwaarde per volume',Rm:'stookwaarde per massa',Vc:'veerconstante',Gc:'gravitatieconstante',Tr:'toerental',Hk:'hoek',Imp:'impuls',Tnd:'aantal tanden'};
+export const DIMNAAM={L:'lengte',T:'tijd',V:'snelheid',A:'versnelling',F:'kracht',E:'energie',M:'massa',Temp:'temperatuur',Rho:'dichtheid',Vol:'volume',Ar:'oppervlakte',Pr:'druk',Pw:'vermogen',U:'spanning',I:'stroomsterkte',R:'weerstand',C:'soortelijke warmte',Freq:'frequentie',Pct:'rendement',Mom:'moment',Lad:'lading en capaciteit',Nw:'aantal windingen',Rs:'soortelijke weerstand',Verg:'vergroting',RV:'stookwaarde per volume',Rm:'stookwaarde per massa',Vc:'veerconstante',Gc:'gravitatieconstante',Tr:'toerental',Hk:'hoek',Imp:'impuls',Tnd:'aantal tanden',Gt:'getal zonder eenheid'};
 export const naarSI=(w,e)=>w*EENHEDEN[e].f;
 export const vanSI=(w,e)=>w/EENHEDEN[e].f;
 
@@ -168,6 +170,14 @@ export const GROOTHEDEN={
   d2:{naam:'diameter 2 (aangedreven)',sym:'d2',html:'d<sub>2</sub>',dim:'L'},
   z1:{naam:'aantal tanden 1 (aandrijvend)',sym:'z1',html:'z<sub>1</sub>',dim:'Tnd'},
   z2:{naam:'aantal tanden 2 (aangedreven)',sym:'z2',html:'z<sub>2</sub>',dim:'Tnd'},
+  // wrijving, luchtweerstand en arbeid-energie (havo/vwo 35A3 en 35A4)
+  Fw:{naam:'maximale schuifwrijvingskracht',sym:'Fw,s,max',html:'F<sub>w,s,max</sub>',dim:'F'},
+  Fn:{naam:'normaalkracht',sym:'Fn',html:'F<sub>n</sub>',dim:'F'},
+  fw:{naam:'wrijvingscoëfficiënt',sym:'f',html:'f',dim:'Gt'},
+  Fl:{naam:'luchtweerstand',sym:'Fw,l',html:'F<sub>w,l</sub>',dim:'F'},
+  Cw:{naam:'luchtweerstandscoëfficiënt',sym:'Cw',html:'C<sub>w</sub>',dim:'Gt'},
+  Wtot:{naam:'totale arbeid',sym:'Wtot',html:'W<sub>tot</sub>',dim:'E'},
+  dEk:{naam:'verandering van de bewegingsenergie',sym:'ΔEk',html:'ΔE<sub>k</sub>',dim:'E'},
 };
 // Symbolen die bij twee grootheden horen (T, f, v, b, Q): in een keuzelijst staat dan altijd de naam erbij.
 export const DUBBEL=(()=>{const n={};Object.values(GROOTHEDEN).forEach(g=>n[g.sym]=(n[g.sym]||0)+1);return new Set(Object.keys(GROOTHEDEN).filter(k=>n[GROOTHEDEN[k].sym]>1));})();
@@ -563,6 +573,27 @@ Object.assign(FORMULES,{
     vorm:{kgt:{n2:`${sb('n',2)} = ${sb('n',1)} · ${sb('d',1)} / ${sb('d',2)}`,n1:`${sb('n',1)} = ${sb('n',2)} · ${sb('d',2)} / ${sb('d',1)}`,d2:`${sb('d',2)} = ${sb('n',1)} · ${sb('d',1)} / ${sb('n',2)}`}},
     fout:{kgt:[`${sb('n',2)} = ${sb('n',1)} · ${sb('d',2)} / ${sb('d',1)}`,`${sb('n',2)} = ${sb('d',1)} / (${sb('n',1)} · ${sb('d',2)})`,`${sb('d',2)} = ${sb('n',2)} · ${sb('d',1)} / ${sb('n',1)}`]},
     los:{n2:x=>x.n1*x.d1/x.d2,n1:x=>x.n2*x.d2/x.d1,d2:x=>x.n1*x.d1/x.n2},binas:{kgt:'tabel 7, nr. 7'},examen:{}},
+});
+
+// Negende reeks: havo/vwo-mechanica deel 2 (Binas 7e editie, 35A3 en 35A4; kolommen op de pagina gecontroleerd).
+Object.assign(FORMULES,{
+  wrijving:{naam:'maximale schuifwrijvingskracht',vars:['Fw','fw','Fn'],basis:'Fw',tok:{f:'fw'},
+    vorm:{b7:{Fw:'F<sub>w,s,max</sub> = f · F<sub>n</sub>',Fn:'F<sub>n</sub> = F<sub>w,s,max</sub> / f'}},
+    fout:{b7:['F<sub>w,s,max</sub> = F<sub>n</sub> / f','F<sub>w,s,max</sub> = f / F<sub>n</sub>','F<sub>n</sub> = f · F<sub>w,s,max</sub>']},
+    los:{Fw:x=>x.fw*x.Fn,Fn:x=>x.Fw/x.fw},binas:{b7:'tabel 35A3'},examen:{b7:'vwo'}},
+  luchtweerstand:{naam:'luchtweerstand',vars:['Fl','rho','Cw','A','v'],basis:'Fl',
+    vorm:{b7:{Fl:'F<sub>w,l</sub> = ½ · ρ · C<sub>w</sub> · A · v²',v:'v = √(2 · F<sub>w,l</sub> / (ρ · C<sub>w</sub> · A))',A:'A = 2 · F<sub>w,l</sub> / (ρ · C<sub>w</sub> · v²)'}},
+    fout:{b7:['F<sub>w,l</sub> = ½ · ρ · C<sub>w</sub> · A · v','F<sub>w,l</sub> = ρ · C<sub>w</sub> · A · v²','v = 2 · F<sub>w,l</sub> / (ρ · C<sub>w</sub> · A)']},
+    los:{Fl:x=>0.5*x.rho*x.Cw*x.A*x.v**2,v:x=>Math.sqrt(2*x.Fl/(x.rho*x.Cw*x.A)),A:x=>2*x.Fl/(x.rho*x.Cw*x.v**2)},binas:{b7:'tabel 35A3'},examen:{b7:'vwo'}},
+  // het lab rekent met de grootte: bij remmen is ΔE_k negatief, de remkracht verricht dan negatieve arbeid
+  arbeidEk:{naam:'arbeid en bewegingsenergie',vars:['Wtot','dEk'],basis:'Wtot',
+    vorm:{b7:{Wtot:'W<sub>tot</sub> = ΔE<sub>k</sub>',dEk:'ΔE<sub>k</sub> = W<sub>tot</sub>'}},
+    fout:{b7:['W<sub>tot</sub> = ½ · ΔE<sub>k</sub>','W<sub>tot</sub> = 2 · ΔE<sub>k</sub>']},
+    los:{Wtot:x=>x.dEk,dEk:x=>x.Wtot},binas:{b7:'tabel 35A4'},examen:{b7:'havo/vwo'}},
+  wind:{naam:'windvermogen',vars:['P','rho','A','v'],basis:'P',
+    vorm:{b7:{P:'P = ½ · ρ · A · v³',v:'v = ∛(2 · P / (ρ · A))'}},
+    fout:{b7:['P = ½ · ρ · A · v²','P = ρ · A · v³','v = 2 · P / (ρ · A)']},
+    los:{P:x=>0.5*x.rho*x.A*x.v**3,v:x=>Math.cbrt(2*x.P/(x.rho*x.A))},binas:{b7:'tabel 35A4'},examen:{b7:'overige'}},
 });
 // Staat deze formule in de Binas van dit niveau?
 export const inBinas=(f,nv)=>!!FORMULES[f].vorm[niveau(nv).binas];
@@ -1900,6 +1931,109 @@ function genTandwiel(nv,onb){
     keten:[{f:z?'tandwielZ':'tandwielD',onb}],invul:{},reken,vrij:onb==='z2'});
 }
 
+/* ---------- maximale schuifwrijvingskracht (havo/vwo 35A3, kolom vwo): F_w,s,max = f · F_n ---------- */
+const WRIJVERS=[
+  {intro:'Sem wil een kast over de vloer schuiven.',ding:'de kast',vlak:'De vloer is vlak',m:[40,90,5],f:[0.3,0.6,0.05],vraag:'Bereken hoe groot de kracht minstens moet zijn om de kast in beweging te krijgen',
+    sterk:[['De kast is {k} hoog.','cm',180,220,10],['Sem moet de kast {k} verschuiven.','m',2,5]]},
+  {intro:'Een krat met flessen staat in de laadbak van een busje.',ding:'het krat',vlak:'De laadbak is vlak',m:[15,25,1],f:[0.3,0.5,0.05],vraag:'Bereken de grootste wrijvingskracht op het krat',
+    sterk:[['Het busje rijdt {k}.','km/h',30,50,5],['In het krat zitten {k} flessen.','',12,24,6]]},
+];
+function genWrijving(nv,onb){
+  const S=kies(WRIJVERS);
+  if(!['Fw','Fn'].includes(onb))onb=kies(['Fw','Fw','Fn']);
+  const m=tussen(S.m[0],S.m[1],S.m[2]),f=rond(tussen(S.f[0],S.f[1],S.f[2]),2),g=constante('g',nv).w,Fz=m*g;
+  const data=[],zin=[S.intro];
+  const fz=()=>{data.push({w:f,e:'geen eenheid',g:'fw'});zin.push(`De wrijvingscoëfficiënt tussen ${S.ding} en de ondergrond is {${data.length-1}}.`);};
+  if(onb==='Fw'&&rand()<0.6){
+    // eerst de normaalkracht: op een vlakke vloer is F_n even groot als F_z
+    data.push({w:m,e:'kg',g:'m'});zin.push(`${hoofd(S.ding)} heeft een massa van {0}.`);fz();
+    zin.push(`${S.vlak}, dus de normaalkracht is even groot als de zwaartekracht.`);
+    sterkeAfleider(nv,data,zin,S.sterk);
+    return maakOpgave({familie:'wrijving',nv,zin,data,onb:'Fw',vraagzin:S.vraag,gevraagdE:'N',
+      keten:[{f:'zwaartekracht',onb:'Fz'},{f:'wrijving',onb:'Fw'}],constanten:['g'],invul:{Fn:'Fz'}});
+  }
+  const Fn=sig(Fz,3),Fw=sig(f*Fz,3);
+  if(onb==='Fw'){data.push({w:Fn,e:'N',g:'Fn'});zin.push(`De normaalkracht op ${S.ding} is {0}.`);fz();}
+  else{fz();data.push({w:Fw,e:'N',g:'Fw'});zin.push(`Met een kracht van {1} komt ${S.ding} net in beweging.`);}
+  sterkeAfleider(nv,data,zin,S.sterk);
+  return maakOpgave({familie:'wrijving',nv,zin,data,onb,vraagzin:onb==='Fw'?S.vraag:`Bereken de normaalkracht op ${S.ding}`,gevraagdE:'N',keten:[{f:'wrijving',onb}],invul:{}});
+}
+
+/* ---------- luchtweerstand (havo/vwo 35A3, kolom vwo): F_w,l = ½ · ρ · C_w · A · v² ---------- */
+// De dichtheid van lucht staat in de opgave, zodat de leerling niet hoeft te zoeken bij welke temperatuur.
+const LUCHTERS=[
+  {intro:'Een wielrenner rijdt een tijdrit.',ding:'de wielrenner',Cw:[0.8,0.9,0.05],A:[0.30,0.40,0.02],v:[30,45,1],ve:'km/h',Ae:'m²',
+    sterk:[['De wielrenner en de fiets hebben samen een massa van {k}.','kg',75,90,5],['De tijdrit is {k} lang.','km',20,40,5]]},
+  {intro:'Een auto rijdt over de snelweg.',ding:'de auto',Cw:[0.25,0.35,0.01],A:[2.0,2.4,0.1],v:[80,130,10],ve:'km/h',Ae:'m²',
+    sterk:[['De auto heeft een massa van {k}.','kg',1100,1600,100],['De rit duurt {k}.','min',30,90,10]]},
+  {intro:'Een parachutist valt met een constante snelheid voordat de parachute opengaat.',ding:'de parachutist',Cw:[1.0,1.2,0.1],A:[0.6,0.8,0.05],v:[45,60,1],ve:'m/s',Ae:'m²',geenP:true,
+    sterk:[['Het vliegtuig vliegt op {k} hoogte.','m',3000,4000,500],['De parachute heeft een oppervlakte van {k}.','m²',20,30,2]]},
+];
+function genLuchtweerstand(nv,onb){
+  const S=kies(LUCHTERS);
+  if(!['Fl','v','P'].includes(onb))onb=kies(S.geenP?['Fl','Fl','v']:['Fl','Fl','v','P']);
+  if(onb==='P'&&S.geenP)onb='Fl';
+  const rho=1.2,Cw=rond(tussen(S.Cw[0],S.Cw[1],S.Cw[2]),2),A=rond(tussen(S.A[0],S.A[1],S.A[2]),2),vW=tussen(S.v[0],S.v[1],S.v[2]);
+  const vS=naarSI(vW,S.ve),Fl=0.5*rho*Cw*A*vS**2;
+  const data=[{w:rho,e:'kg/m³',g:'rho'},{w:Cw,e:'geen eenheid',g:'Cw'},{w:A,e:S.Ae,g:'A'}];
+  const zin=[S.intro,'De dichtheid van de lucht is {0}.',`De luchtweerstandscoëfficiënt van ${S.ding} is {1} en de frontale oppervlakte is {2}.`];
+  if(onb==='v'){data.push({w:sig(Fl,3),e:'N',g:'Fl'});zin.push(`De luchtweerstand op ${S.ding} is {3}.`);}
+  else{data.push({w:vW,e:S.ve,g:'v'});zin.push(`${hoofd(S.ding)} gaat {3}.`);}
+  sterkeAfleider(nv,data,zin,S.sterk);
+  if(onb==='P')return maakOpgave({familie:'luchtweerstand',nv,zin,data,onb:'P',vraagzin:`Bereken het vermogen dat ${S.ding} levert om de luchtweerstand te overwinnen`,gevraagdE:'W',
+    keten:[{f:'luchtweerstand',onb:'Fl'},{f:'vermogenFv',onb:'P'}],invul:{F:'Fl'}});
+  return maakOpgave({familie:'luchtweerstand',nv,zin,data,onb,vraagzin:onb==='Fl'?`Bereken de luchtweerstand op ${S.ding}`:`Bereken de snelheid van ${S.ding}`,
+    gevraagdE:onb==='Fl'?'N':S.ve,keten:[{f:'luchtweerstand',onb}],invul:{}});
+}
+
+/* ---------- arbeid en bewegingsenergie (havo/vwo 35A4, kolom havo/vwo): W_tot = ΔE_k ---------- */
+const REMMERS=[
+  {intro:'Een auto remt voor een overstekend kind tot stilstand.',ding:'de auto',m:[900,1500,50],v:[30,60,5],s:[10,30,1],vraag:'Bereken de remkracht',
+    sterk:[['De bestuurder schrikt {k} voordat hij remt.','s',0.8,1.2,0.1],['De auto is {k} lang.','m',4,5]]},
+  {intro:'Een fietser remt voor een stoplicht tot stilstand.',ding:'de fietser',m:[70,100,5],v:[15,25,1],s:[4,10,1],vraag:'Bereken de remkracht',
+    sterk:[['Het stoplicht staat {k} op rood.','s',30,60,10],['De fiets heeft {k} versnellingen.','',3,8]]},
+];
+const OPTREKKERS=[
+  {intro:'Een sprinter zet bij de start af.',ding:'de sprinter',m:[60,85,5],F:[400,700,50],s:[2,5,1],ve:'m/s',
+    sterk:[['De race is {k} lang.','m',100,100],['De sprinter is {k} lang.','m',1.75,1.95,0.05]]},
+  {intro:'Een elektrische auto trekt op vanuit stilstand.',ding:'de auto',m:[1500,2200,100],F:[4000,8000,500],s:[30,80,10],ve:'km/h',
+    sterk:[['De accu heeft een capaciteit van {k}.','kWh',50,80,10],['De weg is {k} breed.','m',6,8]]},
+];
+function genArbeidEk(nv,onb){
+  if(onb==='v'||(onb!=='F'&&rand()<0.4)){
+    const S=kies(OPTREKKERS),m=tussen(S.m[0],S.m[1],S.m[2]),F=tussen(S.F[0],S.F[1],S.F[2]),s=tussen(S.s[0],S.s[1],S.s[2]);
+    const data=[{w:m,e:'kg',g:'m'},{w:F,e:'N',g:'F'},{w:s,e:'m',g:'s'}];
+    const zin=[S.intro,`${hoofd(S.ding)} heeft een massa van {0}.`,`De voorwaartse kracht is {1} over een afstand van {2}. Wrijving kun je verwaarlozen.`];
+    sterkeAfleider(nv,data,zin,S.sterk);
+    return maakOpgave({familie:'arbeidEk',nv,zin,data,onb:'v',vraagzin:`Bereken de snelheid van ${S.ding} na ${nl(s)} m`,gevraagdE:S.ve,
+      keten:[{f:'arbeid',onb:'W'},{f:'arbeidEk',onb:'dEk'},{f:'kinetisch',onb:'v'}],invul:{Wtot:'W',Ek:'dEk'}});
+  }
+  const S=kies(REMMERS),m=tussen(S.m[0],S.m[1],S.m[2]),v=tussen(S.v[0],S.v[1],S.v[2]),s=tussen(S.s[0],S.s[1],S.s[2]);
+  const data=[{w:m,e:'kg',g:'m'},{w:v,e:'km/h',g:'v'},{w:s,e:'m',g:'s'}];
+  const zin=[S.intro,`${hoofd(S.ding)} heeft een massa van {0} en rijdt {1}.`,`De remweg is {2}. Alleen de remkracht verricht arbeid.`];
+  sterkeAfleider(nv,data,zin,S.sterk);
+  return maakOpgave({familie:'arbeidEk',nv,zin,data,onb:'F',vraagzin:S.vraag,gevraagdE:'N',
+    keten:[{f:'kinetisch',onb:'Ek'},{f:'arbeidEk',onb:'Wtot'},{f:'arbeid',onb:'F'}],invul:{dEk:'Ek',W:'Wtot'}});
+}
+
+/* ---------- windvermogen (havo/vwo 35A4, kolom overige): P = ½ · ρ · A · v³ ---------- */
+function genWind(nv,onb){
+  const S=kies([
+    {intro:'Een grote windturbine staat in de Noordzee.',A:[12000,20000,1000],v:[8,14],sterk:[['De mast is {k} hoog.','m',100,140,10],['Het park heeft {k} turbines.','',40,80,10]]},
+    {intro:'Op het dak van een school staat een kleine windturbine.',A:[2,6,0.5],v:[5,10],sterk:[['Het dak is {k} hoog.','m',10,20,2],['De school heeft {k} leerlingen.','',600,1200,100]]},
+  ]);
+  if(!['P','v'].includes(onb))onb=kies(['P','P','v']);
+  const rho=1.2,A=rond(tussen(S.A[0],S.A[1],S.A[2]),1),v=tussen(S.v[0],S.v[1]),P=0.5*rho*A*v**3;
+  const PE=P>=1e3?'kW':'W';
+  const data=[{w:rho,e:'kg/m³',g:'rho'},{w:A,e:'m²',g:'A'}];
+  const zin=[S.intro,'De dichtheid van de lucht is {0}.','De wieken draaien rond in een cirkel met een oppervlakte van {1}.'];
+  if(onb==='P'){data.push({w:v,e:'m/s',g:'v'});zin.push('Het waait {2}.');}
+  else{data.push({w:sig(vanSI(P,PE),3),e:PE,g:'P'});zin.push('Er stroomt {2} aan windvermogen door die cirkel.');}
+  sterkeAfleider(nv,data,zin,S.sterk);
+  return maakOpgave({familie:'wind',nv,zin,data,onb,vraagzin:onb==='P'?'Bereken het vermogen van de wind door de cirkel van de wieken':'Bereken de windsnelheid',
+    gevraagdE:onb==='P'?PE:'m/s',keten:[{f:'wind',onb}],invul:{}});
+}
+
 function maakOpgave(o){
   const q0={reken:o.reken||null};
   const RE=k=>rekenE(q0,k);
@@ -1959,6 +2093,10 @@ export const FAMILIES=[
   {id:'veerenergie',titel:'Veerenergie',formule:'veerEnergie',desc:'Energie in een ingedrukte veer. Soms wordt die bewegingsenergie.',gen:genVeerEnergie},
   {id:'massaveer',titel:'Massa-veersysteem',formule:'massaVeer',desc:'Trillingstijd van een massa aan een veer.',gen:genMassaVeer},
   {id:'impuls',titel:'Impuls',formule:'impuls',desc:'Massa maal snelheid.',gen:genImpuls},
+  {id:'wrijving',titel:'Wrijvingskracht',formule:'wrijving',desc:'De grootste schuifwrijvingskracht. Soms reken je eerst de normaalkracht uit.',gen:genWrijving},
+  {id:'luchtweerstand',titel:'Luchtweerstand',formule:'luchtweerstand',desc:'Luchtweerstand van een fietser, auto of parachutist. Soms daarna het vermogen.',gen:genLuchtweerstand},
+  {id:'arbeidEk',titel:'Arbeid en bewegingsenergie',formule:'arbeidEk',desc:'De totale arbeid is de verandering van de bewegingsenergie: remmen en optrekken.',gen:genArbeidEk},
+  {id:'wind',titel:'Windvermogen',formule:'wind',desc:'Hoeveel vermogen zit er in de wind?',gen:genWind},
   {id:'tandwiel',titel:'Tandwielen en riemen',formule:'tandwielZ',desc:'Toerental bij tandwielen, een ketting of een riem.',gen:genTandwiel},
 ];
 // Kan dit onderwerp op dit niveau? (warmte en E_k/E_z staan niet in de basis-Binas)
@@ -1982,7 +2120,7 @@ export function maakVraag(familie,nv,opties={}){
 export function gegevenTekst(d){
   if(d.stil)return 'vanuit stilstand';
   if(d.e==='°')return `${nl(d.w)}°`;
-  return d.e?`${nl(d.w)} ${d.e}`:nl(d.w);
+  return d.e&&d.e!=='geen eenheid'?`${nl(d.w)} ${d.e}`:nl(d.w);
 }
 // Geeft stukken: {t:'tekst'} of {i:index} zodat de pagina de getallen kan markeren.
 export function stukken(q){
@@ -2004,7 +2142,8 @@ export function groothedenKeuze(q){
     eenparig:['s','vb','ve','a','t','v','m'],omtrek:['v','d','n','f','l','t'],
     arbeidHoek:['W','F','s','alfa','Fz','m','t'],
     cirkel:['v','rc','To','Fmpz','m','s','t'],veerenergie:['Ev','Cv','u','F','Ek','m','v'],massaveer:['Tt','f','m','Cv','u','F'],impuls:['pi','m','v','Ek','F','t'],
-    tandwiel:['n1','n2','z1','z2','d1','d2','d','v','t']}[q.familie];
+    tandwiel:['n1','n2','z1','z2','d1','d2','d','v','t'],
+    wrijving:['Fw','Fn','fw','Fz','m','g','F','s'],luchtweerstand:['Fl','rho','Cw','A','v','P','F','m'],arbeidEk:['Wtot','dEk','Ek','W','F','s','m','v','t'],wind:['P','rho','A','v','E','t']}[q.familie];
   // havo/vwo schrijft r, N en Q waar de vmbo-Binas l, n en C schrijft
   if(niveau(q.nv).binas==='b7'){const om={l1:'r1',l2:'r2',np:'Np',ns:'Ns',Cap:'Ql',Rv:'Rtot'};basis.forEach((k,i)=>{if(om[k])basis[i]=om[k];});}
   if(q.familie==='rendement'){const bk=niveau(q.nv).binas;basis.push(...{basis:['Enut','Etot'],kgt:['Eaf','Eop'],b7:['Enut','Ein']}[bk]);}
@@ -2267,8 +2406,9 @@ const TOK={'v<sub>eind</sub>':'ve','v<sub>e</sub>':'ve','v<sub>begin</sub>':'vb'
   'T<sub>e</sub>':'Te','T<sub>b</sub>':'Tb','ΔT':'dT','η':'eta','T':'Tt',
   'F<sub>res</sub>':'F','F<sub>g</sub>':'Fg','E<sub>ch</sub>':'Ech','r<sub>V</sub>':'rV','r<sub>m</sub>':'rm','p<sub>1</sub>':'p1','p<sub>2</sub>':'p2','V<sub>1</sub>':'V1','V<sub>2</sub>':'V2','R<sub>1</sub>':'R1','R<sub>2</sub>':'R2','R<sub>v</sub>':'Rv','R<sub>tot</sub>':'Rtot','N<sub>lin</sub>':'N','F<sub>1</sub>':'F1','F<sub>2</sub>':'F2','l<sub>1</sub>':'l1','l<sub>2</sub>':'l2','r<sub>1</sub>':'r1','r<sub>2</sub>':'r2',
   'U<sub>p</sub>':'Up','U<sub>s</sub>':'Us','n<sub>p</sub>':'np','n<sub>s</sub>':'ns','N<sub>p</sub>':'Np','N<sub>s</sub>':'Ns','λ':'lam','C':'Cap','α':'alfa','F<sub>mpz</sub>':'Fmpz','E<sub>v</sub>':'Ev',
-  'n<sub>1</sub>':'n1','n<sub>2</sub>':'n2','d<sub>1</sub>':'d1','d<sub>2</sub>':'d2','z<sub>1</sub>':'z1','z<sub>2</sub>':'z2'};
-const TOK_RE=/v<sub>(?:eind|begin|e|b)<\/sub>|F<sub>(?:z|res|1|2|g|mpz)<\/sub>|E<sub>(?:k|z|nuttig|totaal|af|op|in|ch|v)<\/sub>|r<sub>[Vm]<\/sub>|[pV]<sub>[12]<\/sub>|T<sub>(?:e|b)<\/sub>|[lr]<sub>[12]<\/sub>|U<sub>[ps]<\/sub>|[nN]<sub>[ps]<\/sub>|[ndz]<sub>[12]<\/sub>|R<sub>(?:1|2|v|tot)<\/sub>|N<sub>lin<\/sub>|Δv|Δt|ΔT|ρ|η|λ|α|\b[svtaFWmgVpAPEUIRlbhcQfTCMGurdn]\b/g;
+  'n<sub>1</sub>':'n1','n<sub>2</sub>':'n2','d<sub>1</sub>':'d1','d<sub>2</sub>':'d2','z<sub>1</sub>':'z1','z<sub>2</sub>':'z2',
+  'F<sub>w,s,max</sub>':'Fw','F<sub>n</sub>':'Fn','F<sub>w,l</sub>':'Fl','C<sub>w</sub>':'Cw','W<sub>tot</sub>':'Wtot','ΔE<sub>k</sub>':'dEk'};
+const TOK_RE=/ΔE<sub>k<\/sub>|W<sub>tot<\/sub>|F<sub>(?:w,s,max|w,l|n)<\/sub>|C<sub>w<\/sub>|v<sub>(?:eind|begin|e|b)<\/sub>|F<sub>(?:z|res|1|2|g|mpz)<\/sub>|E<sub>(?:k|z|nuttig|totaal|af|op|in|ch|v)<\/sub>|r<sub>[Vm]<\/sub>|[pV]<sub>[12]<\/sub>|T<sub>(?:e|b)<\/sub>|[lr]<sub>[12]<\/sub>|U<sub>[ps]<\/sub>|[nN]<sub>[ps]<\/sub>|[ndz]<sub>[12]<\/sub>|R<sub>(?:1|2|v|tot)<\/sub>|N<sub>lin<\/sub>|Δv|Δt|ΔT|ρ|η|λ|α|\b[svtaFWmgVpAPEUIRlbhcQfTCMGurdn]\b/g;
 // Splitst een formule (html) in tekst en symbolen.
 export function tokens(html,f){
   const out=[];let last=0,eigen=(f&&FORMULES[f]&&FORMULES[f].tok)||{};
