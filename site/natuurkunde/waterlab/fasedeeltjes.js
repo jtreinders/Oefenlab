@@ -34,26 +34,32 @@ export function fasesBij(T){
 const faseVoor=(fasen,i)=>fasen.length===1?fasen[0]:fasen[Number(i>=AANTAL/2)];
 const snelheid=(fase,T)=>fase==='gas'?klem(112+(T-100)*1.25,85,184):klem(32+T*.26,25,66);
 
-function beginPlek(fase,i,R){
+function beginPlek(fase,i,R,al){
   if(fase==='vast')return {...rijen[i]};
-  if(fase==='vloeibaar'){
-    const j=i%(AANTAL/2), rij=Math.floor(j/6)+(i>=AANTAL/2?3:0);
-    return {x:146+j%6*42+(rij%2?14:0)+R()*11,y:BAK.y1-17-rij*16-R()*4,h:R()*PI2};
+  const gas=fase==='gas', xb=gas?54:100, xe=gas?486:440, yb=gas?94:249, ye=gas?325:328;
+  const min=gas?30:19;
+  // Trek ruimtelijk verspreide posities; een gas is geen uitvergroot rooster.
+  let beste=null, groot=-1;
+  for(let pog=0;pog<180;pog++){
+    const p={x:meng(xb,xe,R()),y:meng(yb,ye,R()),h:R()*PI2};
+    const afstand=al.reduce((a,q)=>Math.min(a,Math.hypot(p.x-q.x,p.y-q.y)),Infinity);
+    if(afstand>=min)return p;
+    if(afstand>groot){groot=afstand;beste=p;}
   }
-  const j=(i*17)%AANTAL;
-  return {x:65+j%9*47+(R()-.5)*18,y:106+Math.floor(j/9)*61+(R()-.5)*22,h:R()*PI2};
+  return beste;
 }
 function hervatRichting(p,richting,s){
   p.vx=Math.cos(richting)*s; p.vy=Math.sin(richting)*s;
 }
 export function maakFaseModel(T=20,seed=1829){
   const R=rng(seed), fasen=fasesBij(T);
-  const deeltjes=Array.from({length:AANTAL},(_,i)=>{
-    const doel=faseVoor(fasen,i), positie=beginPlek(doel,i,R);
+  const deeltjes=[];
+  for(let i=0;i<AANTAL;i++){
+    const doel=faseVoor(fasen,i), positie=beginPlek(doel,i,R,deeltjes);
     const p={...positie,doel,vx:0,vy:0,w:(R()-.5)*5,o:R()*PI2};
     hervatRichting(p,R()*PI2,snelheid(doel,T)*(.7+R()*.6));
-    return p;
-  });
+    deeltjes.push(p);
+  }
   return {T,fasen,deeltjes,R,t:0};
 }
 export function stelFaseTemperatuur(m,T){
