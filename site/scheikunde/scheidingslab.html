@@ -576,7 +576,7 @@ img.stoffoto.groot{width:auto;max-width:100%;max-height:100%;height:auto;aspect-
 .duo2:has(>.svgwrap:first-child [data-proefbeeld]){grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}
 .duo2:has(>.svgwrap:last-child [data-proefbeeld]):not(:has(>.svgwrap:first-child [data-proefbeeld])){grid-template-columns:minmax(0,1fr) minmax(0,1.55fr)}
 #scheidings-zoom{display:none;margin:8px 10px 0;min-height:44px}
-.viewer-card:has(#view .duo2 [data-proefbeeld]) #scheidings-zoom{display:inline-flex;align-items:center}
+.viewer-card:has(#view .scheidings-duo [data-proefbeeld]) #scheidings-zoom{display:inline-flex;align-items:center}
 .viewer-card[data-opstelling-groot]:has(#view .duo2 [data-proefbeeld]) #view{height:clamp(265px,36vw,410px)}
 .viewer-card[data-opstelling-groot] #view .duo2:has([data-proefbeeld]){grid-template-columns:minmax(0,1fr)}
 .viewer-card[data-opstelling-groot] .duo2:has([data-proefbeeld])>.svgwrap:not(:has([data-proefbeeld])){display:none}
@@ -584,6 +584,7 @@ img.stoffoto.groot{width:auto;max-width:100%;max-height:100%;height:auto;aspect-
 /* Een expliciete beschikbare hoogte voorkomt afsnijden in geneste rastervakken. */
 #view:has(.duo2 [data-proefbeeld]){grid-template-rows:minmax(0,1fr)}
 .duo2:has([data-proefbeeld]),.duo2:has([data-proefbeeld])>.svgwrap{grid-template-rows:minmax(0,1fr);min-height:0}
+.scheidings-stap{margin-top:5px;font-weight:700;color:var(--ink)}
 </style>
 </head>
 <body data-vak="scheikunde">
@@ -4757,7 +4758,104 @@ EXTRA_WALKS.oopl=()=>[
   const druppel = (x,y,kleur,maat=3.5) =>
     `<path d="M${x} ${y-maat*1.65}q${maat*1.85} ${maat*2.35} 0 ${maat*2.55}q${-maat*1.85} -.2 0 ${-maat*2.55}Z" fill="${kleur}" stroke="#578ca9" stroke-width=".8"/>`;
 
+  const ell=(x,y,rx,ry,f,stroke='none',sw=1)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${f}" stroke="${stroke}" stroke-width="${sw}"/>`;
+  const dots=(()=>{let k=17;const R=()=>((k=k*16807%2147483647)/2147483647);return Array.from({length:48},()=>[R(),R()]);})();
+  const beeld=(type,o,inner)=>`<svg viewBox="0 14 338 280" role="img" ${ruimteSpec(type,o)} data-proefbeeld="${type}" aria-label="${type}">${werkbank()}${inner}</svg>`;
+  const meetglas=(x,inhoud,levels=true)=>`<g transform="translate(${x} 0)">
+    ${ell(65,266,72,7,'#c7d9e2')}
+    ${pad('M0 64L12 78V245Q12 262 29 262H110Q127 262 127 245V64','#f0f9fc',rand,2)}
+    ${inhoud}
+    ${pad('M21 83V240Q21 253 29 253M119 83V237','none','#fcffff',3)}
+    ${ell(69,64,58,8,'none',rand,1.65)}
+    ${levels?[103,122,141,160,179,198,217,236].map((y,i)=>pad(`M${i%2?108:102} ${y}H119`,'none','#66859a',1.25)).join(''):''}</g>`;
+  const waterVlak=(y,kleur)=>pad(`M16 ${y}Q68 ${y+7} 123 ${y}V243Q123 258 110 258H30Q16 258 16 243Z`,kleur)+pad(`M16 ${y}Q68 ${y+7} 123 ${y}`,'none','#668da6',1.1);
+
   Object.assign(APP,{
+    bezinken(o={}) {
+      const t=peil(o.t), kleur=o.liq||'#d4b989', bez=o.soort!=='geen'&&o.soort!=='olie', olie=o.soort==='olie';
+      const buis=(x,fr)=>`<g transform="translate(${x} 0)">
+        ${ell(49,267,43,6,'#cadbe2')}
+        ${pad('M12 72V233Q12 258 49 258Q86 258 86 233V72','#eff8fb',rand,2.1)}
+        ${pad('M16 111Q49 119 82 111V231Q82 254 49 254Q16 254 16 231Z',bez?'#d8e6e9':(o.liq||'#bcddeb'))}
+        ${bez&&fr<1?`<g data-fase="zwevend">${dots.slice(0,34).map(([a,b],i)=>ell(20+a*57,115+b*107+fr*(112-b*107),1.2+i%3*.55,1.2+i%3*.55,kleur,'#8e7754',.4)).join('')}</g>`:''}
+        ${bez&&fr>0?`<g data-fase="bezinksel">${pad(`M22 ${244-12*fr}Q49 ${237-11*fr} 76 ${244-12*fr}Q70 253 49 253Q29 253 22 ${244-12*fr}Z`,o.sed||'#b1986c','#997b51',1)}</g>`:''}
+        ${olie? (fr<.92?dots.slice(0,12).map(([a,b])=>ell(22+a*52,115+b*104*(1-fr),3.7,2.5,'#e3b24e','#987232',.6)).join(''):'')+
+          (fr>0?pad(`M17 112Q49 116 81 112V${112+22*fr}Q49 ${116+22*fr} 17 ${112+22*fr}Z`,'#e6be58','#a78343',.8):''):''}
+        ${pad('M21 81V226M77 81V222','none',licht,2.6)}${ell(49,72,37,8,'none',rand,1.7)}</g>`;
+      return beeld('bezinken',o, `${buis(25,0)}${buis(181,t)}${pad('M126 151H172l-7-6m7 6l-7 6','none','#436176',2)}
+         ${lbl(149,136,'wachten','middle')}
+         ${o.pour?pad('M254 64Q280 51 295 69L312 120H289L265 85Z','#d4e5ee',rand,1.5):''}
+         ${o.labels&&!o.nums?lbl(74,54,'begin','middle')+lbl(230,54,'na een tijdje','middle')+
+           (t>.58&&bez?leider('M248 224L268 215H279',281,218,'bezinksel'):t>.58&&olie?leider('M250 115L274 101H286',289,105,'olie'):''):''}
+         ${o.nums?numTag(273,153,o.nums[0])+numTag(273,236,o.nums[1]):''}`);
+    },
+    centrifugeren(o={}) {
+      const t=peil(o.t), bez=o.soort!=='geen'&&o.soort!=='olie', olie=o.soort==='olie', draaien=t>0&&t<.84;
+      const hoek=720*Math.sin(Math.min(1,t/.84)*Math.PI/2), f=Math.max(0,Math.min(1,(t-.25)/.66));
+      const buis=(a)=>`<g transform="rotate(${a} 169 152)">
+        <rect x="157" y="58" width="24" height="75" rx="8" fill="#eaf7fc" stroke="#1b465b" stroke-width="1.8"/>
+        <rect x="161" y="61" width="16" height="54" rx="5" fill="${o.liq||(bez?'#d6cec1':'#a9d8e9')}"/>
+        ${bez&&f>0?`<path data-fase="radiaal-residu" d="M161 ${66+f*10}V66q0-5 8-5t8 5V${66+f*10}Z" fill="#a88c65"/>`:''}
+        ${olie&&f>0?pad(`M161 ${115-11*f}H177V115H161Z`,'#efca61') :''}
+        ${pad('M161 72V111','none',licht,1.7)}
+        <rect x="155" y="122" width="28" height="11" rx="3" fill="#a9beca" stroke="#345567"/></g>`;
+      return beeld('centrifugeren',o,`
+        <rect x="48" y="36" width="242" height="232" rx="36" fill="#c6dae4" stroke="${rand}" stroke-width="2.1"/>
+        <rect x="56" y="44" width="226" height="202" rx="34" fill="#dcecf2" stroke="#a2bccb" stroke-width="1.5"/>
+        <circle cx="169" cy="152" r="103" fill="#356174" stroke="#2d5264" stroke-width="3"/>
+        <circle cx="169" cy="152" r="93" fill="#7194a6" stroke="#94b7c8" stroke-width="2"/>
+        ${draaien?pad('M78 145a92 92 0 0 1 43-73m113 150a92 92 0 0 0 24-105','none','#b8d8e2',3):''}
+        <g transform="rotate(${hoek} 169 152)">${[0,90,180,270].map(buis).join('')}</g>
+        <circle cx="169" cy="152" r="17" fill="#adc7d3" stroke="#34586a" stroke-width="2"/>
+        <circle cx="169" cy="152" r="7" fill="#436779"/>
+        ${pad('M72 257h55m83 0h55','none','#778f9b',2)}
+        ${ell(280,263,4,4,draaien?'#f3bf54':'#6e899a')}
+        ${o.labels?lbl(169,33,draaien?'rotor draait':t>.86&&bez?'bezinksel aan de buitenkant':'vier buisjes in balans','middle'):''}`);
+    },
+    extraheren(o={}) {
+      const t=peil(o.t), extractie=o.soort!=='geen';
+      const blad=(x,y,a,l)=>`<g transform="translate(${x} ${y}) rotate(${a}) scale(${l})">${pad('M-14 3C-6-10 6-7 16-3Q9 11-14 3Z','#59884d','#305740',1.3)}${pad('M-12 3L13-2m-11 1L0 -5m7 3L3 5','none','#b8bc78',.9)}</g>`;
+      return beeld('extraheren',o,`<g transform="translate(0 1)">${meetglas(86,waterVlak(119,o.liq||'#bcddeb')+
+        (extractie?`<g data-fase="extract">${pad('M16 120Q70 127 123 120V243Q123 258 110 258H30Q16 258 16 243Z',`rgba(168,89,29,${t*.70})`)}
+         ${[[41,222,-5,1.1],[76,240,34,1.2],[104,226,-20,1],[56,248,-30,.85],[88,220,4,.85]].map(v=>blad(...v)).join('')}</g>`:''))}</g>
+         ${o.labels?leider('M205 139H232L242 119H248',252,122,extractie&&t>.5?'thee-extract':'oplosmiddel')+
+           (extractie?leider('M182 233H219L234 244H245',250,248,'theeblad'):''):''}`);
+    },
+    adsorberen(o={}) {
+      const t=peil(o.t), doel=o.soort!=='geen';
+      const kleur=doel?`rgba(129,75,170,${.68*(1-t)+.03})`:(o.liq||'#bcddeb');
+      return beeld('adsorberen',o,`${meetglas(72,waterVlak(117,'#d7eaf0')+pad('M16 117Q68 124 123 117V243Q123 258 110 258H30Q16 258 16 243Z',kleur)+
+        [[36,214],[56,228],[83,243],[71,206],[107,230],[44,246],[101,198]].map(([x,y],i)=>{
+          const a=t*y+(1-t)*(126+i%3*17);
+          return `<g transform="translate(${x} ${a})">${pad('M-9-2L-5-7L5-6L9-1L6 6L-5 5Z','#354651','#152731',1.15)}
+          ${pad('M-5-3l6-1l4 4','none','#8f9ca8',1)}
+          ${doel&&t>.58?ell(6,-2,2.5,2.1,'#9680bf','#624180',.8):''}</g>`;
+        }).join(''))}
+        ${o.labels?leider('M189 151H222L232 138H241',245,141,doel&&t>.75?'minder kleur':'vloeistof')+
+         leider('M165 231H221L236 217H241',245,220,'actieve kool'):''}`);
+    },
+    indampen(o={}) {
+      const t=peil(o.t), blijft=o.soort!=='geen';
+      const lucht=dots.slice(0,11).map(([a,b],i)=>{
+        const q=Math.max(0,(t-i*.045)/.48), h=q%1;
+        return q>0&&t<.99?ell(126+a*74+(a-.5)*h*49,154-h*(72+b*50),2+b*1.6,2+b*1.7,`rgba(75,145,176,${(1-h)*.68})`):'';
+      }).join('');
+      return beeld('indampen',o,`
+        ${ell(165,268,114,8,'#c3d6e0')}
+        <rect x="58" y="223" width="213" height="44" rx="8" fill="#698392" stroke="#314e60" stroke-width="2"/>
+        ${ell(165,224,105,14,'#36596c','#244552',1.8)}
+        ${ell(165,222,83,9,'#496779','#6c889a',1)}
+        ${ell(243,245,8,8,t>0&&t<1?'#e4b85e':'#8fa6af','#314e60',1)}
+        ${pad('M115 183H215V218H115Z','#819aa7',rand,1.4)}
+        ${pad('M84 152Q107 206 165 205Q221 204 243 154Z','#c7dbe4',rand,2)}
+        ${ell(164,152,80,17,'#eef5f8',rand,1.8)}
+        ${t<.99?ell(164,153,69*(1-t*.58),12*(1-t*.49),o.liq||'#a7d6ea','#769fb6',1):''}
+        ${lucht}
+        ${blijft&&t>.62?`<g data-fase="indampresidu">${dots.slice(0,Math.round((t-.62)*38)).map(([a,b])=>pad(`M${116+a*91} ${150+b*11}l3-3l3 3l-2 2Z`,o.residu||'#fdf5db','#938c72',.85)).join('')}</g>`:''}
+        ${pad('M105 172Q131 196 160 198','none',licht,2.6)}
+        ${o.labels?leider('M225 168H259L268 151H275',279,154,'schaal')+
+         (t>.91&&blijft?lbl(164,106,'residu blijft achter','middle'):t>.12&&t<.94?lbl(164,52,'vloeistof verdampt','middle'):''):''}`);
+    },
     filtreren(o={}) {
       const t=peil(o.t), N=o.nums, mengsel=o.liq||'#d8c6a7', filtraat=o.filt||'#bcddeb', residu=o.res||'#ad8e61';
       const bodem=269, niveau=bodem-64*t, links=111+Math.max(0,251-Math.max(niveau,215))*11/36, rechts=294-links;
@@ -4789,7 +4887,8 @@ EXTRA_WALKS.oopl=()=>[
       const kolf='M68 106V130C68 139 42 150 41 181C40 206 57 225 80 225C103 225 120 204 119 181C118 150 92 139 92 130V106';
       const padVanDamp='M88 96L273 163Q279 165 279 176V189';
       const opvang='M266 189V219L251 259Q247 275 260 275H298Q311 275 307 259L292 219V189';
-      const niveau=271-38*t, linker=253+(270-niveau)*.31, rechter=558-linker;
+      const opvangFractie=peil((t-.21)/.79);
+      const niveau=271-38*opvangFractie, linker=253+(270-niveau)*.31, rechter=558-linker;
       const cel=199+10*t;
       return `<svg viewBox="0 15 338 279" role="img" ${ruimteSpec('destilleren',o)} data-proefbeeld="destilleren" aria-label="Destilleeropstelling met verwarmde kolf, thermometer, waterkoeler en opvangkolf">
         ${werkbank()}${statiefScheid(27,59)}${statiefScheid(227,151)}
@@ -4820,13 +4919,15 @@ EXTRA_WALKS.oopl=()=>[
           ${pad('M100 8H23l4 -2m-4 2l4 2','none','#3d7c9c',1.5)}
         </g>
         ${t>0?`<g data-fase="damp-condensatie">${[0,1,2,3].map(i=>{
-          const x=99+(t*225+i*40)%166;
+          const fase=t*260-i*24;
+          if(fase<0)return '';
+          const x=99+fase%166;
           return x<152?`<circle cx="${x}" cy="${96+(x-88)*.363}" r="2" fill="#728696"/>`:druppel(x,96+(x-88)*.363,'#67acd1',2.45);
         }).join('')}</g>`:''}
         ${pad(opvang,'#f2f9fb')}<ellipse cx="279" cy="189" rx="13" ry="4" fill="#edf8fc" stroke="${rand}" stroke-width="1.5"/>
-        ${t>0?`<g data-fase="destillaat">${pad(`M${linker} ${niveau}Q279 ${niveau-4} ${rechter} ${niveau}L304 262Q307 272 297 272H261Q251 272 254 262Z`,uit,'none')}${pad(`M${linker} ${niveau}Q279 ${niveau+4} ${rechter} ${niveau}`,'none','#608ba3',1)}</g>`:''}
+        ${opvangFractie>0?`<g data-fase="destillaat">${pad(`M${linker} ${niveau}Q279 ${niveau-4} ${rechter} ${niveau}L304 262Q307 272 297 272H261Q251 272 254 262Z`,uit,'none')}${pad(`M${linker} ${niveau}Q279 ${niveau+4} ${rechter} ${niveau}`,'none','#608ba3',1)}</g>`:''}
         ${pad('M270 199V219L257 256M302 262Q304 268 295 269','none',licht,2.4)}
-        ${t>0&&t<1?druppel(279,197+(t*7%1)*Math.max(8,niveau-205),uit,2.7):''}
+        ${opvangFractie>0&&t<1?druppel(279,197+(t*7%1)*Math.max(8,niveau-205),uit,2.7):''}
         ${o.labels&&!N?leider('M85 30H77V41',89,34,'thermometer')+leider('M200 84H184L179 116',204,88,'koelwater')
           +leider('M67 207L40 224L28 234',12,248,'residu')+leider('M265 251H238L236 242',232,240,'destillaat','end'):''}
         ${N?numTag(65,49,N[0])+numTag(189,103,N[1])+numTag(280,253,N[2])+numTag(61,205,N[3])+numTag(79,262,N[4]):''}
@@ -4860,6 +4961,143 @@ EXTRA_WALKS.oopl=()=>[
     };
   }
 
+}
+
+/* Alleen Scheidingsmethoden: één tijdlijn voor glaswerk en het deeltjesmodel. */
+{
+  const kinds={zand:'vast',krijt:'vast',olie:'olie',thee:'blad',kleur:'kleur',zout:'opgelost',suiker:'opgelost',alcohol:'mengbaar'};
+  const begrens=t=>Math.max(0,Math.min(1,t));
+  const mixKleur={zand:'#c4a77d',krijt:'#e8e4da',zout:'#bfe0f5',suiker:'#cfe6f7',olie:'#d4e5e9',alcohol:'#dcecf2',thee:'#cce2ec',kleur:'#b9a2d0'};
+  const residukleur={zand:'#bda16e',krijt:'#ebe7db',suiker:'#fff1d2',kleur:'#9062a8',thee:'#64824e',olie:'#d5a84e'};
+  const status={
+    filtreren:['Mengsel boven het filter','Vloeistof door de openingen','Kijk naar het filter en de opvangkolf'],
+    bezinken:['Vers gemengd','Wachten op bezinken of ontmengen','Kijk of er een laag of bezinksel is'],
+    centrifugeren:['Buisjes in balans','Draaien om de as','Rotor staat stil: kijk naar de buisjes'],
+    extraheren:['Stof en oplosmiddel bij elkaar','Oplosbare stoffen gaan in het oplosmiddel','Het vaste materiaal kun je daarna uitfilteren'],
+    adsorberen:['Contact met actieve kool','Deeltjes kunnen aan het oppervlak hechten','Kijk of de kleur veranderd is'],
+    indampen:['Schaal met mengsel','Vloeistof gaat over in damp','Kijk wat er achterblijft'],
+    destilleren:['Mengsel verwarmen','Damp door de koeler; condensaat loopt af','Vergelijk residu en destillaat'],
+  };
+  const soortVoor=(m,k)=>{
+    const a=kinds[k];
+    if(m==='bezinken'||m==='centrifugeren')return a==='vast'||a==='olie'?a:'geen';
+    if(m==='extraheren')return a==='blad'?'blad':'geen';
+    if(m==='adsorberen')return a==='kleur'?'kleur':'geen';
+    if(m==='indampen')return k==='alcohol'?'geen':a;
+    return a;
+  };
+  const opties=(m,k,o)=>{
+    const soort=soortVoor(m,k);
+    return {labels:true,liq:mixKleur[k],sed:residukleur[k],filt:k==='zand'||k==='krijt'?'#d9eef8':mixKleur[k],
+      res:k==='thee'?'#5c8053':kinds[k]==='vast'?residukleur[k]:'rgba(0,0,0,0)',residu:residukleur[k],soort,...o};
+  };
+  // Het eerste destillaat van dit ethanol-watermengsel is alcoholrijker, niet zuiver.
+  // Laat beide soorten naar de koeler gaan én in de kolf achterblijven; aantallen zijn illustratief.
+  function alcoholZoom(t){
+    const R=srng(127), P=Array.from({length:18},(_,i)=>({k:i<9?'a':'w',x:26+R()*248,y:112+R()*108,a:R()*6.28}));
+    const uit=new Set([0,2,4,5,8,10,14]);
+    const vloeistof=78+46*t;
+    const punten=P.map(({k,x,y,a},i)=>{
+      const q=uit.has(i)?begrens((t-(.16+(i%6)*.084))/.33):0;
+      if(q===1)return '';
+      const x1=lerp(x,158+(i%4)*19,q), y1=lerp(y+14*t,-22,q);
+      return ZM[k](x1,y1,a+t*2);
+    }).join('');
+    return `<svg viewBox="0 0 300 240" role="img" aria-label="Ingezoomd in de kolf en damp: zowel alcohol als water" data-zoom="alcohol">
+      <defs><clipPath id="sch-alc"><rect x="3" y="3" width="294" height="234" rx="14"/></clipPath></defs>
+      <g clip-path="url(#sch-alc)"><rect x="3" y="3" width="294" height="234" fill="#f3f8fa"/>
+      <path d="M3 ${vloeistof}Q152 ${vloeistof+13} 297 ${vloeistof}V237H3Z" fill="#c4e2eb"/>
+      <path d="M3 ${vloeistof}Q152 ${vloeistof+13} 297 ${vloeistof}" fill="none" stroke="#688ca5" stroke-width="2"/>${punten}</g>
+      ${t>.1?lbl(15,26,t<.96?'damp: rijker aan alcohol':'in de kolf: water én alcohol'):lbl(15,26,'alcohol en water')}
+      <rect x="3" y="3" width="294" height="234" rx="14" fill="none" stroke="#47657b" stroke-width="2"/></svg>`;
+  }
+  const oorspronkelijkeDeeltjes=zParts, cache=new Map();
+  zParts=function(k){
+    if(!cache.has(k))cache.set(k,oorspronkelijkeDeeltjes(k));
+    // De kristalweergave wijzigt de lokale kopie van een ion, niet het beginmengsel.
+    return cache.get(k).map(p=>({...p}));
+  };
+  const oudZoom=zoomMix;
+  zoomMix=function(k,m,t){
+    if(k==='alcohol'&&m==='destilleren')return alcoholZoom(t);
+    const tekening=oudZoom(k,m,t);
+    if(m==='centrifugeren')return tekening.replace('↓ snel ronddraaien: zware deeltjes naar beneden','in het buisje: van de draai-as af');
+    return tekening;
+  };
+
+  function proef(m,k,captekst,o={}){
+    const duur=m==='destilleren'?5600:4400;
+    const omschrijving=opties(m,k,o);
+    const fase=status[m];
+    return {html:`<div class="duo2 scheidings-duo"><div class="svgwrap wa"></div><div class="svgwrap wb"></div></div>`,
+      cap:captekst+(`<div class="scheidings-stap" data-scheidings-stap>${fase[0]}</div>`),
+      after:el=>{
+        const a=el.querySelector('.wa'), b=el.querySelector('.wb'), tekst=document.querySelector('[data-scheidings-stap]');
+        const klok=window.OefenlabAnimatie;
+        const begin=klok.now();
+        let eerder=-1000, vorig=-1;
+        const paint=t=>{
+          const faseNr=t>=.97?2:t>=.13?1:0;
+          const beweging=begrens((t-.10)/.88);
+          a.innerHTML=APP[m]({...omschrijving,t:beweging});
+          b.innerHTML=zoomMix(k,m,beweging);
+          a.parentElement.dataset.voortgang=t.toFixed(3);
+          if(faseNr!==vorig&&tekst){tekst.textContent=fase[faseNr];vorig=faseNr;}
+        };
+        if(reduced){paint(1);return;}
+        paint(0);
+        const frame=nu=>{
+          if(!a.isConnected)return;
+          const t=begrens((nu-begin)/duur);
+          if(nu-eerder>=38||t===1){paint(t);eerder=nu;}
+          if(t<1)klok.frame(frame);
+        };
+        klok.frame(frame);
+      }};
+  }
+
+  function vrijScheiden(ui){
+    ui.innerHTML=`<label class="partsel"><span class="small">Mengsel</span><select id="smix">${Object.keys(SMIX).map(k=>`<option ${k===schSt.m?'selected':''}>${esc(k)}</option>`).join('')}</select></label>
+       <div><div class="small" id="scheidings-methodes">Scheidingsmethode</div><div class="opts" id="smeth" role="group" aria-labelledby="scheidings-methodes">${Object.keys(METH).map(k=>`<button type="button" class="opt" data-k="${k}" aria-pressed="${schSt.meth===k}">${k}</button>`).join('')}</div></div>
+       <div class="fb" id="sfb" aria-live="polite"></div>`;
+    function run(){
+      const M=SMIX[schSt.m], m=schSt.meth, k=ZKIND[schSt.m];
+      if(!m){
+        const blik={liquid:M.liq,clear:!(M.t==='susp'||M.t==='emu')};
+        showView(vPair(M.t==='blad'?APP.extraheren({t:0}):beakerSVG(blik),zoomMix(k,'begin',0),cap(schSt.m,'Je wilt: '+M.want)));
+        fbSet($('#sfb'),'','');
+        return;
+      }
+      showView(proef(m,k,cap(`${cap1(m)} berust op verschil in ${METH[m].op}.`,'In het dubbelbeeld zie je links de opstelling en rechts de deeltjes.')));
+      const [ok,waarom]=m==='filtreren'&&M.t==='blad'?[0,'Een filter houdt de blaadjes tegen, maar om de smaakstoffen in water te krijgen moet je eerst extraheren.']:
+        m==='destilleren'&&M.t==='emu'?[0,'Voor olie en water is ontmengen en afschenken eenvoudiger.']:
+        SRES[m][M.t];
+      fbSet($('#sfb'),ok?'good':'bad',`<b>${ok?'Dit werkt.':'Hiermee bereik je je doel niet.'}</b> ${waarom}`);
+    }
+    const knoppen=[...ui.querySelectorAll('#smeth button')];
+    const druk=()=>knoppen.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.k===schSt.meth)));
+    $('#smix').onchange=e=>{schSt.m=e.target.value;schSt.meth=null;druk();run();};
+    knoppen.forEach(b=>b.onclick=()=>{schSt.meth=b.dataset.k;druk();run();});
+    run();
+  }
+  Object.values(LABFN).forEach(l=>{if(l[0]===labScheid)l[0]=vrijScheiden;});
+  const bouw=buildWalks;
+  buildWalks=function(){
+    const w=bouw();
+    function stel(groep,kop,m,k,o){
+      const stap=w[groep].find(x=>x.h===kop);
+      if(stap)stap.v=()=>proef(m,k,cap(kop,'In het dubbelbeeld zie je links de opstelling en rechts de deeltjes.'),o);
+    }
+    stel('sf','Filtreren','filtreren','krijt');
+    stel('sf','Filtreren werkt niet bij een oplossing','filtreren','zout');
+    stel('sf','Bezinken en afschenken','bezinken','zand');
+    stel('sf','Centrifugeren','centrifugeren','krijt');
+    stel('se','Extraheren','extraheren','thee');
+    stel('se','Adsorberen','adsorberen','kleur');
+    stel('sk','Indampen','indampen','zout');
+    stel('sk','Destilleren','destilleren','alcohol');
+    return w;
+  };
 }
 
 $('#vplay').onclick=onVplay;

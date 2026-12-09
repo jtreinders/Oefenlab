@@ -38,5 +38,21 @@ test('Genummerde oefeningen houden hun ankers en tonen geen oplossingslabels',()
     assert.equal([...svg.matchAll(/class="ntag"/g)].length,n);
     assert.doesNotMatch(svg,/>filterpapier<|>residu<|>filtraat<|>koelwater<|>destillaat<|>thermometer</);
   }
-  assert.doesNotMatch(APP.indampen(),/data-proefbeeld/);
+});
+
+test('Bezinken en centrifugeren tonen bij een oplossing geen verzonnen bezinksel',()=>{
+  assert.match(APP.bezinken({t:1,soort:'vast'}),/data-fase="bezinksel"/);
+  assert.doesNotMatch(APP.bezinken({t:1,soort:'geen'}),/data-fase="bezinksel"/);
+  assert.match(APP.centrifugeren({t:1,soort:'vast'}),/data-fase="radiaal-residu"/);
+  assert.doesNotMatch(APP.centrifugeren({t:1,soort:'geen'}),/data-fase="radiaal-residu"/);
+});
+test('Indampen zonder niet-vluchtige stof laat geen verzonnen kristallen achter',()=>{
+  assert.match(APP.indampen({t:1,soort:'opgelost'}),/data-fase="indampresidu"/);
+  assert.doesNotMatch(APP.indampen({t:1,soort:'geen'}),/data-fase="indampresidu"/);
+});
+test('Bij destilleren begint damptransport vóór het vloeistofniveau stijgt',()=>{
+  const svg=APP.destilleren({t:.12});
+  assert.match(svg,/data-fase="damp-condensatie"/);
+  assert.doesNotMatch(svg,/data-fase="destillaat"/);
+  assert.match(APP.destilleren({t:.55}),/data-fase="destillaat"/);
 });
