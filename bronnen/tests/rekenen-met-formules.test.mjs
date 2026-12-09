@@ -348,3 +348,21 @@ test('vijfde reeks: chemische energie, veer, gravitatie (havo/vwo) en Boyle (kgt
   for(let i=0;i<300;i++){q=K.maakVraag('chemisch','havo');if(q.data.some(d=>d.e==='L'&&d.g==='V'))break;}
   assert.ok(q.omreken.some(o=>o.naar==='m³'),K.vraagTekst(q));
 });
+
+test('zesde reeks: eenparig versnelde beweging en omtreksnelheid',()=>{
+  assert.equal(K.beschikbaar('eenparig','bb'),false);
+  for(const nv of ['kb','gt','havo','vwo'])assert.equal(K.beschikbaar('eenparig',nv),true);
+  assert.equal(K.FORMULES.eenparig.binas.kgt,'tabel 7, nr. 4');
+  assert.equal(K.FORMULES.eenparig.binas.b7,'tabel 35A1');
+  assert.ok(!K.KAART_EXTRA.some(f=>f.naam==='eenparig versnelde beweging'));
+  // omtreksnelheid staat alleen in de kgt-Binas
+  assert.equal(K.beschikbaar('omtrek','kb'),true);
+  assert.equal(K.beschikbaar('omtrek','havo'),false);
+  assert.equal(K.FORMULES.omtrek.binas.kgt,'tabel 7, nr. 6');
+  assert.deepEqual(K.tokens('v = π · d · n / 60','omtrek').filter(t=>t.t==='sym').map(t=>t.key),['v','d','n']);
+  // kader rekent alleen de afstand uit, vanuit stilstand
+  for(let i=0;i<100;i++){const q=K.maakVraag('eenparig','kb');assert.equal(q.gevraagd.g,'s');}
+  // een slijpschijf in mm: eerst omrekenen naar m
+  let q;for(let i=0;i<300;i++){q=K.maakVraag('omtrek','gt',{onb:'v'});if(q.data.some(d=>d.e==='mm'))break;}
+  assert.ok(q.omreken.some(o=>o.naar==='m'),K.vraagTekst(q));
+});
