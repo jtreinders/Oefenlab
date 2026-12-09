@@ -20,6 +20,9 @@ class CheckTests(unittest.TestCase):
         for b in BESTANDEN:
             (cls.tmp / 'site' / b).parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(SITE / b, cls.tmp / 'site' / b)
+        teclu = cls.tmp / 'site/gedeeld/teclu-beeld.js'
+        teclu.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(SITE / 'gedeeld/teclu-beeld.js', teclu)
 
     @classmethod
     def tearDownClass(cls):
