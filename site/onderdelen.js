@@ -565,6 +565,38 @@ window.ONDERDELEN = [
   },
 
   {
+    vak: "nederlands", onderwerp: "woordsoorten",
+    titel: "Aanwijzend en vragend voornaamwoord", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Deze, die, zulke · wie, wat, welke: wijs aan of stel een vraag. Leerjaar 2.",
+    plaatje: "img/nederlands-aanwijzend-vragend.jpg",
+    bestand: "nederlands/spelling/aanwijzend-vragend.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "zinsdelen",
+    titel: "Bijvoeglijke bepaling", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "De oude dirigent, de trein naar Utrecht: zoek de bijvoeglijke bepaling en de kern. Leerjaar 2.",
+    plaatje: "img/nederlands-bijvoeglijke-bepaling.jpg",
+    bestand: "nederlands/spelling/bijvoeglijke-bepaling.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "zinsdelen",
+    titel: "Zinsdeelzinnen", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Wie het eerst komt, mag kiezen: is de bijzin een ow-zin, lv-zin, mv-zin of bwb-zin? Leerjaar 2, vooral havo.",
+    plaatje: "img/nederlands-zinsdeelzinnen.jpg",
+    bestand: "nederlands/spelling/zinsdeelzinnen.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "zinsdelen",
+    titel: "Bijvoeglijke bijzin", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "De hond die blaft: zoek de bijvoeglijke bijzin en het woord waar hij bij hoort. Leerjaar 2.",
+    plaatje: "img/nederlands-bijvoeglijke-bijzin.jpg",
+    bestand: "nederlands/spelling/bijvoeglijke-bijzin.html"
+  },
+
+  {
     vak: "nederlands", onderwerp: "spelling",
     titel: "Leenwoorden", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
     tekst: "Back-up, babysitter, café of hotel: oefen de spelling van leenwoorden. Leerjaar 2.",
