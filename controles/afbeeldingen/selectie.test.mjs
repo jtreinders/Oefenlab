@@ -135,3 +135,16 @@ for(const m of voorbereiding.bestanden){
 }
 console.log('Vanaf plant: 32 unieke exacte bestanden, expliciete vrijgave, blokkade bij afkeuring en geen labkoppelingen geslaagd.');
 await import('./media.test.mjs');
+
+for(const id of ['zand-zout-droog-mengsel','stoffenlab-digitale-labweegschaal','kogel-en-ring-herkenning']){
+ const a=kies({onderwerp:id});
+ assert.equal(a.id,id);
+ assert.equal(a.bronstatus,'gegenereerd_voor_oefenlab');
+ assert.match(a.bijschrift,/Gegenereerde praktijkillustratie/);
+ assert.deepEqual(a.gebruikt_in,['stoffenlab']);
+ assert.equal(lijst.filter(b=>b.bron_sha256===a.bron_sha256).length,1);
+ const geblokkeerd=lijst.map(b=>b.id===id?{...b,status:'controle_nodig'}:b);
+ assert.equal(selecteerAfbeelding(geblokkeerd,{onderwerp:id}),null);
+}
+assert.equal(kies({onderwerp:'maatcilinder-10ml-vloeistof-a'}).bronstatus,'eigen_foto');
+console.log('Stoffen onderbouw: centrale praktijkillustraties herkenbaar gelabeld, eigen maatcilinderfoto hergebruikt.');

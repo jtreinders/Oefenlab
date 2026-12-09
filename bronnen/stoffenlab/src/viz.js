@@ -300,19 +300,31 @@ function mk(id,c){ return `<marker id="${id}" viewBox="0 0 10 10" refX="8" refY=
 /* ============================================================
    MAATCILINDER met schaalverdeling en meniscus
    ============================================================ */
+let cilNummer=0;
 function cylinderSVG({cap=100,lev=60,stone=false,zoom=false,label='',w=110}={}){
   const div=cap<=10?.2:cap<=25?.5:cap<=50?1:cap<=100?1:cap<=250?2:5, major=cap<=10?1:cap<=25?5:cap<=50?10:cap<=100?10:cap<=250?50:100;
-  const y0=40,y1=300, scale=(y1-y0)/cap, yv=v=>y1-v*scale;
-  let ticks=''; for(let v=0;v<=cap+1e-9;v+=div){ const big=Math.abs(v/major-Math.round(v/major))<1e-6, mid=!big&&Math.abs((v*2)/major-Math.round(v*2/major))<1e-6;
-    ticks+=`<line x1="${30}" x2="${30+(big?22:mid?15:9)}" y1="${yv(v)}" y2="${yv(v)}" stroke="var(--ink)" stroke-width="${big?1.6:1}"/>`;
-    if(big&&v>0) ticks+=`<text x="${56}" y="${yv(v)+4}" font-size="11" fill="var(--ink)">${nl(v)}</text>`; }
-  const ly=yv(lev);
+  const y0=40,y1=300, schaal=(y1-y0)/cap, yv=v=>y1-v*schaal;
+  const id='cil-'+(++cilNummer), midX=(20+w)/2, ly=yv(lev), hol=5;
+  let ticks=''; for(let v=0;v<=cap+1e-9;v+=div){
+    const groot=Math.abs(v/major-Math.round(v/major))<1e-6, tussen=!groot&&Math.abs((v*2)/major-Math.round((v*2)/major))<1e-6;
+    ticks+=`<line x1="30" x2="${30+(groot?22:tussen?15:9)}" y1="${yv(v)}" y2="${yv(v)}" stroke="#416077" stroke-width="${groot?1.5:.85}"/>`;
+    if(groot&&v>0)ticks+=`<text x="56" y="${yv(v)+4}" font-size="11.5" font-weight="600" fill="#294359">${nl(v)}</text>`;
+  }
+  /* Kwadratische kromme: uiteinden op ly−5 en controlepunt op ly+5.
+     Het diepste punt valt exact samen met de af te lezen schaalhoogte ly. */
+  const meniscus=`M23 ${ly-hol}Q${midX} ${ly+hol} ${w-3} ${ly-hol}`;
   return `<svg viewBox="0 0 ${w+20} 330" role="img" ${ruimteSpec('maatcilinder',{cap,lev,stone})} aria-label="${esc(label||'maatcilinder')}" class="cyl">
-    <rect x="22" y="${ly}" width="${w-24}" height="${y1-ly}" fill="rgba(110,170,230,.45)"/>
-    <path d="M22 ${ly} Q${(w-2)/2+11} ${ly+9} ${w-2} ${ly}" fill="var(--card)" stroke="#2f6fb0" stroke-width="2"/>
-    ${stone?`<path d="M${w/2-10} ${y1-4} q-16 -24 6 -40 q26 -6 30 18 q4 22 -18 22z" fill="#7d7f80" stroke="var(--ink)" stroke-width="2"/>`:''}
-    <path d="M20 22 L20 ${y1+4} M${w} 22 L${w} ${y1+4}" stroke="var(--ink)" stroke-width="2.5"/><path d="M6 ${y1+4} L${w+14} ${y1+4} L${w+14} ${y1+16} L6 ${y1+16}Z" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/>
-    ${ticks}<text x="${(w+20)/2}" y="18" text-anchor="middle" font-size="11" fill="var(--muted)">mL</text>
+    <defs><linearGradient id="${id}-glas"><stop stop-color="#b9d1df"/><stop offset=".13" stop-color="#eef7fa"/><stop offset=".65" stop-color="#f8fcfd"/><stop offset="1" stop-color="#b6cfde"/></linearGradient>
+    <linearGradient id="${id}-water" x2="0%" y2="100%"><stop stop-color="#a9d8f0"/><stop offset="1" stop-color="#79b5d3"/></linearGradient></defs>
+    <ellipse cx="${midX}" cy="315" rx="${w*.49}" ry="5" fill="#9eb4c2" opacity=".4"/>
+    <path d="M20 22v${y1-20}q0 8 10 8h${w-40}q10 0 10-8V22" fill="url(#${id}-glas)" stroke="#4c6a7b" stroke-width="1.8"/>
+    ${lev>0?`<path d="${meniscus}V${y1-3}q0 7-10 7H33q-10 0-10-7Z" fill="url(#${id}-water)" opacity=".72"/>
+    <path d="${meniscus}" fill="none" stroke="#386f97" stroke-width="1.75" data-meniscus-y="${ly}"/>`:''}
+    ${stone?`<path d="M${midX-23} ${y1-5}q-10-11 0-27l9-10 19-1 14 15 3 13-9 10z" fill="#798894" stroke="#4b5c6a" stroke-width="1.4"/><path d="M${midX-19} ${y1-29}l11-8m12 6 9 10" fill="none" stroke="#b3c2c9" stroke-width="1.5"/>`:''}
+    <path d="M26 30v${y1-43}m${w-56} -3V30" stroke="#fff" stroke-opacity=".78" stroke-width="2.35" fill="none"/>
+    <ellipse cx="${midX}" cy="22" rx="${(w-20)/2}" ry="4.25" fill="#e4f0f7" stroke="#5b7a8e" stroke-width="1.2"/>
+    <path d="M10 ${y1+5}H${w+10}l4 4v5H6v-5z" fill="#6c8598" stroke="#496477" stroke-width="1.3"/>
+    ${ticks}<text x="${midX}" y="14" text-anchor="middle" font-size="11" fill="#456479">mL</text>
   </svg>`;
 }
 
