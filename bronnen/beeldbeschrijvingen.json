@@ -1,0 +1,65 @@
+{
+  "_uitleg": "Per pagina (pad zoals in site/onderdelen.js, map/ wordt map/index.html) een paar korte zinnen over wat je in het lab ziet. tools/over_onderdeel.py zet ze onder 'Wat je ziet' in het blok Over dit onderdeel, zodat zoekmachines en schermlezers weten wat de beelden laten zien. Schrijf feitelijk en kort (B1), geen opsomming van zoekwoorden. Dezelfde woorden horen terug te komen in de naam (aria-label) van het beeld in het lab zelf (LABSTIJL §10).",
+  "biologie/cellen/cellenlab.html": [
+    "Een tekening van een plantencel en een dierlijke cel met celwand, celmembraan, cytoplasma, celkern, vacuole en bladgroenkorrels.",
+    "Een schoolmicroscoop waarvan je de onderdelen aanklikt, en een beeld door de microscoop dat je zelf scherpstelt bij 40×, 100× en 400×.",
+    "Foto's van echte cellen, bacteriën, schimmels en virussen, en een schaal die laat zien hoe groot ze zijn."
+  ],
+  "biologie/spijsvertering/spijsverteringslab.html": [
+    "Een tekening van het spijsverteringsstelsel van mond tot anus, waarin je elk orgaan aanklikt.",
+    "Bij elke stap een kleine bewegende tekening van het orgaan, bijvoorbeeld kauwen, slikken of de knijpende darmwand.",
+    "Een 3D-model van de organen dat je kunt draaien."
+  ],
+  "natuurkunde/kracht-en-beweging/index.html": [
+    "Een auto, een fiets, een vallende bal of een skater in een halfpipe, met pijlen voor de krachten.",
+    "Een grafiek die meeloopt: snelheid tegen tijd, arbeid tegen afstand of energie tegen tijd."
+  ],
+  "natuurkunde/gaslab.html": [
+    "Een cilinder met bewegende gasdeeltjes, een thermometer en een drukmeter.",
+    "Een zuiger die op en neer gaat als je het volume verandert; hoe heter het gas, hoe sneller de deeltjes."
+  ],
+  "scheikunde/amfolyten/index.html": [
+    "Een schema waarin een deeltje als zuur een H⁺ afstaat en als base een H⁺ opneemt.",
+    "Reacties van een amfolyt met water, en staafjes die Kz en Kb op een logaritmische schaal vergelijken."
+  ],
+  "wiskunde/gelijkvormigheidslab.html": [
+    "Gelijkvormige driehoeken in een snavelfiguur en een zandloperfiguur, met de gegeven lengtes langs de zijden.",
+    "Gekleurde hoekbogen voor gelijke hoeken (F-hoeken, Z-hoeken, overstaande hoeken)."
+  ],
+  "scheikunde/naamgeving/index.html": [
+    "Structuurformules van alkanen, alkenen, alkanolen, zuren, esters en halogeenverbindingen, met de hoofdketen genummerd.",
+    "Voor vwo ook cis-trans-isomeren en asymmetrische koolstofatomen met een sterretje."
+  ],
+  "scheikunde/polymeren/index.html": [
+    "Monomeren en een stukje polymeerketen in structuurformules, met de herhalende eenheid gemarkeerd.",
+    "Additie- en condensatiepolymerisatie stap voor stap, met het water dat bij condensatie vrijkomt."
+  ],
+  "scheikunde/redox/index.html": [
+    "Een redoxtabel met de oxidatoren en reductoren die in een mengsel aanwezig zijn, en een pijl van de sterkste reductor naar de sterkste oxidator.",
+    "Een animatie waarin elektronen van de reductordeeltjes naar de oxidatordeeltjes springen."
+  ],
+  "scheikunde/biochemie/index.html": [
+    "Een vetmolecuul: glycerol met drie vetzuren, verzadigd of onverzadigd.",
+    "Suikers als ring, een stuk zetmeel of cellulose, een eiwitketen van aminozuren en een stuk DNA met basenparen."
+  ],
+  "scheikunde/organische-reacties/index.html": [
+    "Een reactieschema met beginstof, reagens en alle producten in structuurformules, met hun namen.",
+    "Substitutie, additie, eliminatie, kraken, verbranding en de oxidatie van alkanolen."
+  ],
+  "scheikunde/industriele-chemie/index.html": [
+    "Een blokschema van een fabriek met reactor, scheidingsruimte en recyclestroom, met de massastromen in ton per uur.",
+    "Staafdiagrammen van de atoomeconomie, het rendement en de E-factor."
+  ],
+  "scheikunde/analyse/index.html": [
+    "Massaspectra van moleculen met molecuulpiek, basispiek en fragmenten; bij chloor en broom de isotopenpieken.",
+    "IR-spectra met de dalen van O–H, C=O en C–H, een ijklijn voor colorimetrie en een rekenschema van een titratie."
+  ],
+  "scheikunde/materialen/index.html": [
+    "Een materiaalkaart met dichtheid tegen stijfheid voor metalen, keramiek, kunststoffen en composieten.",
+    "De opbouw van elke soort materiaal, bijvoorbeeld een ionrooster dat breekt als een laag verschuift, en een composiet met vezels in een bindmiddel."
+  ],
+  "scheikunde/reactiemechanismen/index.html": [
+    "Lewisstructuren met elektronenpijlen: boven de deeltjes vóór een stap, onder de deeltjes erna.",
+    "Een animatie waarin de elektronen langs de pijlen bewegen, bij radicaalreacties, ionaire additie en nucleofiele substitutie."
+  ]
+}
