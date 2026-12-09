@@ -5162,5 +5162,27 @@
       "proefjes/proefjes.js",
       "proefjes/index.html"
     ]
+  },
+  {
+    "id": "stoffenlab-onderbouw-volledige-beeldronde",
+    "publicatiedatum": null,
+    "titel": "Stoffen onderbouw: alle tien onderdelen visueel nagelopen",
+    "omschrijving": "Het glaswerk, de stofproefjes, de mengsels en de dichtheidsbak zijn duidelijker getekend. Bij het meten blijven cijfers en schalen in het model staan. Nieuwe praktijkillustraties laten ongelijke voorwerpen, drijven en zinken, en een uitzetvoeg zien. De tegel toont aluminium en koper van dichterbij.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/stoffenlab.html?niveau=onder",
+    "onderdeel": null,
+    "url": "scheikunde/stoffenlab.html?niveau=onder",
+    "type": "verbeterd",
+    "prs": [
+      1244
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/stoffenlab.html",
+      "img/stoffenlab-onderbouw.jpg",
+      "img/catalogus/afbeeldingen.json",
+      "img/materialen/praktijkillustraties/kurk-en-ijzer-in-water.webp"
+    ]
   }
 ]
