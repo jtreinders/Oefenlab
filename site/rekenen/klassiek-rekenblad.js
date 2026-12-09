@@ -22,7 +22,12 @@ export function ruitjes(rijen, beschrijving) {
 const antwoordVorm = value => String(value).trim().toLowerCase().replace(/\s+/g, '').replace(/−/g, '-').replace(',', '.');
 export function zelfdeAntwoord(invoer, doel) {
   const a = antwoordVorm(invoer), b = antwoordVorm(doel);
-  return /^-?\d+$/.test(a) && /^-?\d+$/.test(b) ? BigInt(a) === BigInt(b) : a === b;
+  const numeriek = /^(-?\d+)(?:\.(\d+))?$/;
+  const x = numeriek.exec(a), y = numeriek.exec(b);
+  if (!x || !y) return a === b;
+  const schaal = Math.max(x[2]?.length ?? 0, y[2]?.length ?? 0);
+  const vast = ([, geheel, fractie = '']) => BigInt(geheel + fractie.padEnd(schaal, '0'));
+  return vast(x) === vast(y);
 }
 
 export function startKlassiek({id, velden, lessen, voorbeelden, bouw, oefen, nu}) {
@@ -75,14 +80,15 @@ export function startKlassiek({id, velden, lessen, voorbeelden, bouw, oefen, nu}
     startVrij();
   }
   function startVrij() {
+    stop();
     try {
       const werk = bouw(Object.fromEntries(new FormData(vrijForm)));
-      stop();
       demo.vrij = {werk, index:0};
       $('vrij-melding').textContent = '';
       teken();
     } catch (error) {
       $('vrij-melding').textContent = error.message;
+      teken();
     }
   }
   $('vrij-voorbeeld').addEventListener('change', event => {
@@ -181,6 +187,7 @@ export function startKlassiek({id, velden, lessen, voorbeelden, bouw, oefen, nu}
       <div id="na-antwoord" class="kr-knoppen" hidden><button type="button" class="btn" data-verder>Volgende som</button></div>
       <div class="kr-knoppen kr-onder">${uitlegKnop}<button type="button" class="btn sec" data-stop>Terug naar leerpad</button></div></section>`;
     toonVraag();
+    if (ronde.aantal < 2) feedback('info', 'Hulp bij deze stap.', opgave.werk.stappen[0].hint);
     $('antwoord-form').addEventListener('submit', nakijken);
     $('antwoord').focus();
     teken();
@@ -215,6 +222,10 @@ export function startKlassiek({id, velden, lessen, voorbeelden, bouw, oefen, nu}
     } else {
       ronde.aantal++;
       if (!opgave.fout) ronde.goed++;
+      if (ronde.aantal === 10 && ronde.goed >= 8) {
+        beheerst.add(ronde.les.id);
+        try { localStorage.setItem(sleutel, JSON.stringify([...beheerst])); } catch {}
+      }
       void reeks.voltooid(opgave.werk.skill, !opgave.fout, opgave.id);
       $('antwoord-form').hidden = true;
       $('na-antwoord').hidden = false;
@@ -225,10 +236,6 @@ export function startKlassiek({id, velden, lessen, voorbeelden, bouw, oefen, nu}
     teken();
   }
   function rondAf() {
-    if (ronde.goed >= 8) {
-      beheerst.add(ronde.les.id);
-      try { localStorage.setItem(sleutel, JSON.stringify([...beheerst])); } catch {}
-    }
     oefenPaneel.innerHTML = `<section class="card"><h2>Ronde klaar</h2><p>${ronde.goed} van 10 sommen in één keer goed. ${ronde.goed >= 8 ? '✓ Onderdeel beheerst.' : 'Bekijk de uitleg en probeer dit onderdeel nog eens.'}</p>
       <div class="kr-knoppen">${uitlegKnop}<button type="button" class="btn sec" data-stop>Terug naar leerpad</button></div></section>`;
     oefenPaneel.querySelector('[data-stop]').focus();
