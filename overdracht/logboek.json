@@ -4704,5 +4704,31 @@
       "nederlands/spelling/samengestelde-zin.html",
       "nederlands/spelling/betrekkelijk-voornaamwoord.html"
     ]
+  },
+  {
+    "id": "nederlands-tekstenbank-gedichten",
+    "publicatiedatum": null,
+    "titel": "Tekstenbank: gedichten uit het publiek domein",
+    "omschrijving": "Lees 934 gedichten, kinderliedteksten en rijmen in de nieuwe selectie Gedichten. Je kunt zoeken op dichter en per tekst zien uit welke uitgave die komt.",
+    "vak": "nederlands",
+    "lab": "nederlands/tekstenbank/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1202
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/tekstenbank/index.html",
+      "nederlands/tekstenbank/model.js",
+      "nederlands/tekstenbank/tekstenbank.js",
+      "nederlands/tekstenbank/tekstenbank.css",
+      "nederlands/tekstenbank/data/gedichten-1.json",
+      "nederlands/tekstenbank/data/gedichten-2.json",
+      "nederlands/tekstenbank/data/gedichten-3.json",
+      "nederlands/tekstenbank/data/gedichten-4.json"
+    ]
   }
 ]

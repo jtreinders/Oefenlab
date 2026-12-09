@@ -62,3 +62,30 @@ export function bronLink(waarde) {
 export function beeldLink(waarde) {
   return typeof waarde === 'string' && /^beelden\/[a-z\d][a-z\d-]*\.(?:webp|png|jpg|jpeg)$/i.test(waarde) ? waarde : null;
 }
+
+export function ontsluitGedichten(data) {
+  if (data?.schema_versie !== 1 || !Array.isArray(data.bundels)) {
+    throw new TypeError('Onbekend gedichtenformaat');
+  }
+  return data.bundels.flatMap(b => {
+    if (!Array.isArray(b.teksten) || !bronLink(b.bewijs) || !b.auteur || !b.bundel || !b.editie) {
+      throw new TypeError('Onvolledige gedichtenbundel');
+    }
+    return b.teksten.map(r => {
+      if (!r.id?.startsWith('NL-gedicht-') || !bronLink(r.url) || !r.locatie ||
+          !Number.isInteger(r.woorden) || r.woorden < 5 || !r.tekst?.includes('\n')) {
+        throw new TypeError('Onvolledig gedichtrecord');
+      }
+      return {
+        id:r.id, titel:r.titel, tekst:r.tekst, woorden:r.woorden,
+        leesselectie:'gedichten', primair_tekstdoel:'amuseren', herkomst:'authentiek',
+        tijdvak:'historisch', tekstsoort:b.vorm, auteur:b.auteur, onderwerp:b.bundel,
+        bron:b.bron, bron_url:r.url, tekstlocatie:r.locatie, brondatering:b.editie,
+        brontaal:'nl', licentie:'PDM-1.0', licentie_bewijs_url:b.bewijs,
+        licentie_url:'https://creativecommons.org/publicdomain/mark/1.0/deed.nl',
+        auteursvermelding:[b.auteur, b.bundel, b.editie, 'geraadpleegd via ' + b.bron].join(' · '),
+        lengteklasse:r.woorden <= 30 ? 'zeer kort' : r.woorden <= 100 ? 'kort' : r.woorden <= 250 ? 'middellang' : 'lang'
+      };
+    });
+  });
+}
