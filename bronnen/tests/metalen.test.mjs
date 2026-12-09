@@ -41,3 +41,20 @@ test('alle reacties in het lab kloppen en kunnen als deeltjes worden afgespeeld'
   for(const r of K.REACTIES){assert.ok(A.klopt(r.vgl),r.id);A.maakScene(r.vgl);}
   for(const L of K.LEVELS)for(let i=0;i<200;i++){const q=K.maakVraag(L.id);if(q.reactie)assert.ok(K.reactie(q.reactie),q.reactie);}
 });
+
+test('de kijkplaat verwijst naar de bestaande WebP en staat los van het stapschema', async () => {
+  const {readFile}=await import('node:fs/promises');
+  const app=new URL('../../site/scheikunde/metalen/',import.meta.url);
+  const html=await readFile(new URL('index.html',app),'utf8');
+  const detail=html.match(/<details class="hoogoven-kijkplaat"[\s\S]*?<\/details>/)?.[0];
+  assert.ok(detail);
+  assert.match(detail, /<summary>Bekijk de hoogoven van dichtbij<\/summary>/);
+  assert.match(detail, /alt="[^"]+"/);
+  assert.match(detail, /geen foto en niet op schaal/);
+  const pad=detail.match(/<img src="([^"]+)"/)?.[1];
+  assert.equal(pad, 'beeld/hoogoven-illustratie.webp');
+  const image=await readFile(new URL(pad,app));
+  assert.equal(image.toString('ascii',8,12),'WEBP');
+  assert.match(html, /kijkplaat\.hidden=B\.modus!=='hoogoven'\|\|TAB==='oefen'/);
+  assert.ok(html.indexOf('id="caption"')<html.indexOf('id="hoogoven-kijkplaat"'));
+});

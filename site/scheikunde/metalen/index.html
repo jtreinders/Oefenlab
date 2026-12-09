@@ -30,6 +30,13 @@
 .illus figure{margin:0}
 .illus img{width:100%;height:auto;border-radius:8px;border:1px solid var(--ol-line);background:#fff}
 .illus figcaption{font-size:.85rem;color:var(--ol-soft)}
+.hoogoven-kijkplaat{margin:0 10px 10px;border:1px solid var(--ol-line);border-radius:8px;background:#fff}
+.hoogoven-kijkplaat[hidden]{display:none}
+.hoogoven-kijkplaat summary{box-sizing:border-box;min-height:44px;padding:11px 12px;color:var(--vak);font-weight:700;cursor:pointer}
+.hoogoven-kijkplaat figure{margin:0;padding:0 12px 12px}
+.hoogoven-kijkplaat img{display:block;width:100%;height:auto;max-height:430px;object-fit:contain}
+.hoogoven-kijkplaat figcaption{font-size:.9rem;line-height:1.45;color:var(--ol-ink)}
+
 .uitleg td,.uitleg th{overflow-wrap:anywhere}
 .schema{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
 .schema span{border:1.5px solid var(--ol-ink);border-radius:6px;padding:4px 8px;background:#fff;font-size:.9rem}
@@ -63,6 +70,13 @@ input[type=range]{width:100%;min-height:44px}
       </div>
       <div class="stage" id="stage"><div id="beeld" role="img" aria-label="Beeld"></div></div>
       <div class="caption" id="caption" aria-live="polite"></div>
+      <details class="hoogoven-kijkplaat" id="hoogoven-kijkplaat" hidden>
+        <summary>Bekijk de hoogoven van dichtbij</summary>
+        <figure>
+          <img src="beeld/hoogoven-illustratie.webp" alt="Doorsnede met een stalen mantel, afwisselende lagen erts en cokes en een gloeiend onderste deel." width="960" height="720" loading="lazy" decoding="async">
+          <figcaption>AI-illustratie van een hoogoven, geen foto en niet op schaal. De kijkplaat laat de vorm en de lagen zien. Gebruik het schema hierboven om de stroom van lucht, gas, slak en ruwijzer stap voor stap te volgen.</figcaption>
+        </figure>
+      </details>
     </aside>
   </div>
 
@@ -181,7 +195,11 @@ function toonDeeltjes(id,speel=true){if(!K.reactie(id))return;B.modus='deeltjes'
   if(matchMedia('(max-width:880px)').matches)$('.viewer-card').scrollIntoView({block:'start',behavior:'smooth'});if(speel)speelDeeltjes();}
 const deeltjesKnop=id=>id&&K.reactie(id)?`<button type="button" class="btn sec deeltjesknop" data-deeltjes="${id}">▶ Bekijk de deeltjes</button>`:'';
 document.addEventListener('click',e=>{const b=e.target.closest('[data-deeltjes]');if(b)toonDeeltjes(b.dataset.deeltjes);});
-function tekenBeeld(){stopDeeltjes();if(B.modus==='deeltjes'){document.querySelectorAll('.vseg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m==='deeltjes')));return tekenDeeltjes();}
+function tekenBeeld(){stopDeeltjes();
+  const kijkplaat=$('#hoogoven-kijkplaat');
+  kijkplaat.hidden=B.modus!=='hoogoven'||TAB==='oefen';
+  if(kijkplaat.hidden)kijkplaat.open=false;
+  if(B.modus==='deeltjes'){document.querySelectorAll('.vseg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m==='deeltjes')));return tekenDeeltjes();}
   const f={corrosie:tekenCorrosie,legering:tekenLegering,hoogoven:tekenHoogoven,aluminium:tekenAluminium}[B.modus];const [svg,aria]=f();$('#beeld').innerHTML=svg;$('#beeld').setAttribute('aria-label',aria);
   document.querySelectorAll('.vseg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m===B.modus)));}
 function zetBeeld(b={}){Object.assign(B,{besch:'geen',tijd:0,karaat:null,vraag:false,stap:0,t:0},b);tekenBeeld();}
