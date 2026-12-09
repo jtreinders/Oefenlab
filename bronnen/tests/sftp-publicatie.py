@@ -253,11 +253,21 @@ class Tests(unittest.TestCase):
         with patch.dict(os.environ, env), patch.object(p, 'verbind_en_publiceer', side_effect=EOFError) as connect, patch.object(p.time, 'sleep') as sleep:
             with self.assertRaises(SystemExit):
                 p.main()
-        self.assertEqual(connect.call_count, 4)
-        self.assertEqual(sleep.call_count, 3)
+        self.assertEqual(connect.call_count, len(p.PAUZES) + 1)
+        self.assertEqual(sleep.call_count, len(p.PAUZES))
+        # samen hooguit enkele minuten wachten, binnen de 30 minuten van de job
+        self.assertLessEqual(sum(p.PAUZES), 10 * 60)
         with patch.dict(os.environ, env), patch.object(p, 'verbind_en_publiceer', side_effect=[EOFError(), None]) as connect, patch.object(p.time, 'sleep'):
             p.main()
             self.assertEqual(connect.call_count, 2)
+    def test_retry_stops_before_job_timeout(self):
+        env = {'PUBLICATIE_MODUS': 'publiceren', 'DEPLOY_CONFIRM': 'PUBLICEREN', 'DEPLOY_PATH': '/httpdocs'}
+        klok = iter([0, 0, p.MAX_DUUR, p.MAX_DUUR])
+        with patch.dict(os.environ, env), patch.object(p, 'verbind_en_publiceer', side_effect=EOFError) as connect, \
+                patch.object(p.time, 'sleep'), patch.object(p.time, 'monotonic', side_effect=lambda: next(klok)):
+            with self.assertRaises(SystemExit):
+                p.main()
+        self.assertEqual(connect.call_count, 1)
     def test_permission_and_hostkey_errors_not_retried(self):
         error = paramiko.ssh_exception.NoValidConnectionsError({('local', 22): ConnectionRefusedError(errno.ECONNREFUSED, 'refused')})
         self.assertTrue(p.tijdelijk_netwerkprobleem(error, paramiko))
