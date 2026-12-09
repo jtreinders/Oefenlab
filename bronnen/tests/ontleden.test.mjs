@@ -27,3 +27,15 @@ test('alle reacties in het lab kloppen en kunnen als deeltjes worden afgespeeld'
   for(const b of K.BRANDSTOFFEN)assert.ok(K.reactie('brand-'+b.id),b.id);
   for(const L of K.LEVELS)for(let i=0;i<200;i++){const q=K.maakVraag(L.id);if(q.reactie)assert.ok(K.reactie(q.reactie),q.reactie);}
 });
+
+test('practicumlijnwerk volgt vaste lagen; waarnemingen blijven aparte inhoud', async()=>{
+  const V=await import('../../site/scheikunde/ontleden/labbeeld.js');
+  const inhoud='<circle data-proefwaarneming="druppel"/>';
+  assert.match(V.werkblad,/viewBox="0 0 360 260"/);
+  assert.match(V.statief(107,162,94),/data-labonderdeel="statief"/);
+  assert.ok(V.reageerbuis(162,56,inhoud).includes(inhoud));
+  assert.match(V.reageerbuis(162,56,inhoud),/clip-path="url\(#ol-buisclip\)"/);
+  assert.ok(V.glasbak(200,111,100,234,138,'#d8dcdd',.98).includes('fill="#d8dcdd" opacity="0.98"'));
+  for(const [naam,beeld] of [['brander',V.brander],['lamp',V.lamp],['voeding',V.voeding]])
+    assert.ok(beeld.includes('data-labonderdeel="'+naam+'"'),naam);
+});
