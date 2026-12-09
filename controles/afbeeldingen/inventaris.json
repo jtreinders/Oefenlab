@@ -2011,6 +2011,26 @@
       "bronpakket": "stoffen-onderbouw-praktijkbeelden-20261209",
       "sha256": "09f5c53bcb213635a937d3b9a1812bee3023e2ca27fdebba6a18105ea2190843",
       "webp_sha256": "8837cf533a22a23c54828b095187383469da03547070db53ae67a0b0792daf7a"
+    },
+    {
+      "id": "brug-uitzetvoeg-praktijk",
+      "bestand": "Stoffen-onderbouw-brug-uitzetvoeg-praktijk.png",
+      "categorie": "verschijnselen",
+      "type": "foto",
+      "inhoudelijke_status": "goedgekeurd",
+      "bronpakket": "stoffenlab-onderbouw-volledige-beeldronde",
+      "sha256": "10c6973629e7eefed5bc31fb2f851ddc4807368b0b13aa62ba69417304cde1bc",
+      "webp_sha256": "2008f4296b930c243568d4fd281d4ef6f46341bb5a6eab34bcd777f1ce4bd1ce"
+    },
+    {
+      "id": "kurk-en-ijzer-in-water",
+      "bestand": "Stoffen-onderbouw-kurk-en-ijzer-in-water.png",
+      "categorie": "materialen",
+      "type": "foto",
+      "inhoudelijke_status": "goedgekeurd",
+      "bronpakket": "stoffenlab-onderbouw-volledige-beeldronde",
+      "sha256": "7056a66c0c94233f4aad129bab5d12e91cbee32c9adc8123e4573021be425621",
+      "webp_sha256": "4170e46992107dd53948d8eeed1ddcb5bacb457bca1b8630626cb5653d7d503c"
     }
   ],
   "identieke_bestanden": [],

@@ -146,6 +146,8 @@ class PBox{
    BEKERGLAS (SVG) met uiterlijk van een mengsel
    look: {liquid:'#..', clear:true/false, sediment:'#..', layerTop:'#..', drops:'#..', foam:true, smoke:'#..', mist:true, gasOnly:false}
    ============================================================ */
+const stoffenOnderbouwBeeld=()=>window.APP_ID==='stoffenlab'&&typeof NIV!=='undefined'&&NIV==='onder';
+let onderBeeldId=0;
 function beakerSVG(o={}){
   const L=Object.assign({liquid:'#bfe0f5',clear:true,level:.62},o), id='b'+Math.random().toString(36).slice(2,7);
   const x0=40,x1=180,y0=30,y1=210, top=y1-(y1-y0)*L.level;
@@ -331,7 +333,23 @@ function cylinderSVG({cap=100,lev=60,stone=false,zoom=false,label='',w=110}={}){
 /* ============================================================
    DOOS met afmetingen
    ============================================================ */
-function boxSVG(l,b,h){ return `<svg viewBox="0 0 320 240" role="img" aria-label="doos">
+function onderMeetblok(l,b,h){
+  const id='ob-meting-'+(++onderBeeldId), rand='#4c667b', maat='#a54b37';
+  const dim=(d,x,y,tekst)=>`<path d="${d}" fill="none" stroke="${maat}" stroke-width="1.6" marker-start="url(#${id})" marker-end="url(#${id})"/>
+    <text x="${x}" y="${y}" text-anchor="middle" fill="${maat}" font-size="13" font-weight="700">${esc(tekst)}</text>`;
+  return `<svg viewBox="0 0 325 238" role="img" aria-label="Blok: ${esc(l)}, ${esc(b)}, ${esc(h)}" data-ob-meetblok="">
+    <defs><marker id="${id}" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L8 4 0 8z" fill="${maat}"/></marker></defs>
+    <path d="M57 92l47-42h134l-47 42z" fill="#dbeaf3" stroke="${rand}" stroke-width="1.6"/>
+    <path d="M191 92l47-42v105l-47 42z" fill="#7597af" stroke="${rand}" stroke-width="1.6"/>
+    <path d="M57 92h134v105H57z" fill="#a2c2d7" stroke="${rand}" stroke-width="1.6"/>
+    <path d="M61 98h122m-124 0v92m49-135h119" stroke="#eef8fc" stroke-width="2.5" fill="none"/>
+    <path d="M57 199v21m134-21v21M192 200l9 9m37-54 9 9M238 50h22m-22 105h22" stroke="#8098a7" stroke-width="1" fill="none"/>
+    ${dim('M59 216h130',124,235,l)}
+    ${dim('M202 205l45-40',245,203,b)}
+    ${dim('M256 52v101',288,105,h)}
+  </svg>`;
+}
+function boxSVG(l,b,h){ if(stoffenOnderbouwBeeld())return onderMeetblok(l,b,h); return `<svg viewBox="0 0 320 240" role="img" aria-label="doos">
   <path d="M60 90 L200 90 L250 50 L110 50Z" fill="#d8b46a" stroke="var(--ink)" stroke-width="2"/><path d="M200 90 L250 50 L250 160 L200 200Z" fill="#a8843f" stroke="var(--ink)" stroke-width="2"/><rect x="60" y="90" width="140" height="110" fill="#c79d4e" stroke="var(--ink)" stroke-width="2"/>
   <path d="M120 90 L170 50" stroke="#7a5a2a" stroke-width="10" opacity=".5"/>
   <line x1="60" y1="216" x2="200" y2="216" stroke="var(--red)" stroke-width="2.5" marker-start="url(#r1)" marker-end="url(#r2)"/><text x="130" y="236" text-anchor="middle" font-size="15" font-weight="700" fill="var(--red)">${l}</text>
@@ -352,7 +370,40 @@ function pctBar(p,lab,color='var(--red)'){ const w=Math.max(0,Math.min(100,p)); 
    DICHTHEIDSBAK: blokjes drijven / zweven / zinken
    ============================================================ */
 const LIQ={water:{n:'water',rho:1.00,c:'rgba(110,170,230,.45)'},olie:{n:'olie',rho:.92,c:'rgba(242,207,60,.5)'},alcohol:{n:'alcohol',rho:.80,c:'rgba(200,220,240,.45)'},kwik:{n:'kwik',rho:13.5,c:'rgba(185,190,199,.85)'},zoutwater:{n:'zout water',rho:1.20,c:'rgba(150,200,230,.5)'},glycerol:{n:'glycerol',rho:1.26,c:'rgba(230,230,240,.6)'}};
+function onderDrijfstand(rho,vloeistof){
+  return Math.abs(rho-vloeistof)<1e-7?'zweeft':rho<vloeistof?'drijft':'zinkt';
+}
+function onderDichtbak(L,blocks,dropped,t){
+  const id='ob-bak-'+(++onderBeeldId), top=92, bodem=255, grootte=38;
+  const glas=`M37 67v173q0 17 20 17h246q20 0 20-17V67`;
+  const objecten=blocks.map((b,i)=>{
+    const x=58+i*69, stand=onderDrijfstand(b.rho,L.rho);
+    const eind=stand==='drijft'?top-grootte*(1-b.rho/L.rho):stand==='zweeft'?159:bodem-grootte-3;
+    const y=dropped?28+(eind-28)*t:28;
+    return `<g transform="translate(${x} ${y.toFixed(2)})" data-ob-blokstand="${dropped&&t>.999?stand:'voor'}">
+      <path d="M0 0l8-5h${grootte}l-8 5Z" fill="${b.c}" stroke="#435e72" stroke-width="1.25"/>
+      <path d="M${grootte} 0l8-5v${grootte}l-8 5Z" fill="${b.c}" stroke="#435e72" stroke-width="1.15"/>
+      <path d="M${grootte} 0l8-5v${grootte}l-8 5Z" fill="#263d50" opacity=".27"/>
+      <path d="M0 0h${grootte}v${grootte}H0z" fill="${b.c}" stroke="#435e72" stroke-width="1.3"/>
+      <path d="M3 4h${grootte-6}M4 4v${grootte-9}" stroke="#fff" opacity=".56" stroke-width="1.5" fill="none"/>
+      <text x="${grootte/2+2}" y="${grootte/2+4}" text-anchor="middle" font-size="9.4" font-weight="700" fill="#24394d" paint-order="stroke" stroke="#f8fcff" stroke-width="2">${esc(b.n)}</text>
+    </g>`;
+  }).join('');
+  return `<svg viewBox="0 0 360 295" role="img" aria-label="Glazen bak met ${L.n}" data-ob-dichtbak="">
+   <defs><clipPath id="${id}-water"><path d="M38 ${top}h284V239q0 16-19 16H57q-19 0-19-16z"/></clipPath></defs>
+   <ellipse cx="180" cy="260" rx="150" ry="7" fill="#b9c9d4" opacity=".58"/>
+   <path d="${glas}Z" fill="#f3f9fc"/>
+   <path d="M37 67q142-15 286 0m-286 0q142 16 286 0" fill="none" stroke="#a8bfce" stroke-width="1.45"/>
+   <path d="M38 ${top}q142-11 284 0v147q0 16-19 16H57q-19 0-19-16z" fill="${L.c}"/>
+   ${objecten}
+   <rect x="38" y="${top}" width="284" height="164" fill="${L.c}" opacity=".21" clip-path="url(#${id}-water)"/>
+   <path d="M39 ${top}H321" fill="none" stroke="#688ca7" stroke-width="1.45"/>
+   <path d="${glas}" fill="none" stroke="#4b6c81" stroke-width="2.15"/>
+   <path d="M46 78v154q0 11 8 14m261-170v155" fill="none" stroke="#fff" opacity=".9" stroke-width="2.2" stroke-linecap="round"/>
+   <text x="180" y="280" text-anchor="middle" font-size="13" font-weight="700" fill="#324d62">${L.n} · dichtheid ${nl(L.rho,2)} g/cm³</text></svg>`;
+}
 function tankSVG(liq,blocks,{dropped=true,t=1}={}){ const L=LIQ[liq], top=90, bot=270;
+  if(stoffenOnderbouwBeeld())return onderDichtbak(L,blocks,dropped,t);
   const bl=blocks.map((b,i)=>{ const x=70+i*80, size=44; let yEnd; const r=b.rho/L.rho;
     if(r<0.98) yEnd=top-size*(1-r); else if(r<=1.02) yEnd=(top+bot)/2-size/2; else yEnd=bot-size-2;
     const y=dropped?20+(yEnd-20)*t:20;
@@ -479,7 +530,20 @@ class GasBox{
 /* ============================================================
    STOFKAART (pot met stof + eigenschappen)
    ============================================================ */
-function jarSVG(fill,state='vast',{w=90}={}){ const id='j'+Math.random().toString(36).slice(2,6);
+function onderBuis(fill,state,w){
+  const id='ob-buis-'+(++onderBeeldId), wand='M16 20h58v65q0 13-14 13H30q-14 0-14-13Z';
+  return `<svg viewBox="0 0 90 106" width="${w}" aria-hidden="true" data-ob-stofmonster="">
+    <defs><linearGradient id="${id}"><stop stop-color="#b3cbd8"/><stop offset=".2" stop-color="#ecf7fb"/><stop offset=".7" stop-color="#f8fcfd"/><stop offset="1" stop-color="#b5cddb"/></linearGradient></defs>
+    <ellipse cx="45" cy="100" rx="36" ry="4" fill="#b8cbd8" opacity=".57"/><path d="${wand}" fill="url(#${id})" stroke="#466578" stroke-width="1.6"/>
+    ${state==='vloeibaar'?`<path d="M19 54q26 5 52 0v30q0 12-11 12H30q-11 0-11-12z" fill="${fill}" opacity=".82"/><path d="M19 54q26 5 52 0" fill="none" stroke="#7695a7" stroke-width="1"/>`
+      :state==='gas'?`<path d="M20 24h50v60q0 11-11 11H31q-11 0-11-11z" fill="${fill}" opacity=".34"/>`
+      :`<path d="M19 84q6-13 18-11l7-5 15 7 11 3v9q0 9-12 9H31q-12 0-12-10z" fill="${fill}" stroke="#82929d" stroke-width=".8"/><path d="M27 86l9-5m9 0 5-6m6 12 7-5m-29 9 4-2" stroke="#edf4f6" stroke-width="1" fill="none" opacity=".68"/>`}
+    <path d="M22 30v49q0 9 5 12m41-60v52" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round"/>
+    <rect x="13" y="9" width="64" height="15" rx="4" fill="#7e9bac" stroke="#436174" stroke-width="1.4"/>
+    <path d="M18 10v12m6-12v12m6-12v12m6-12v12m6-12v12m6-12v12m6-12v12m6-12v12m6-12v12m6-12v12" fill="none" stroke="#5d7c8f" stroke-width=".65"/>
+  </svg>`;
+}
+function jarSVG(fill,state='vast',{w=90}={}){ if(stoffenOnderbouwBeeld())return onderBuis(fill,state,w); const id='j'+Math.random().toString(36).slice(2,6);
   const cont=state==='vloeibaar'?`<rect x="14" y="52" width="62" height="46" fill="${fill}" opacity=".85"/>`:state==='gas'?`<rect x="14" y="26" width="62" height="72" fill="${fill}" opacity=".3"/>`:state==='korrels'?[...Array(30)].map(()=>`<circle cx="${rnd(18,72)}" cy="${rnd(60,96)}" r="3.2" fill="${fill}" stroke="rgba(0,0,0,.35)" stroke-width=".8"/>`).join(''):`<rect x="22" y="58" width="46" height="38" rx="3" fill="${fill}" stroke="rgba(0,0,0,.35)"/>`;
   return `<svg viewBox="0 0 90 106" width="${w}" aria-hidden="true"><rect x="22" y="6" width="46" height="12" rx="3" fill="#e2b33c" stroke="var(--ink)" stroke-width="2"/>${cont}<path d="M14 22 Q10 22 10 30 L10 96 Q10 102 18 102 L72 102 Q80 102 80 96 L80 30 Q80 22 76 22Z" fill="none" stroke="var(--ink)" stroke-width="2.5"/></svg>`; }
 

@@ -81,7 +81,7 @@ function obKogel(T,ringT=20){
     <text x="130" y="166" text-anchor="middle" font-size="12" font-weight="700" fill="${OB_INK}">${past?'De kogel past door de ring':'De kogel past niet door de ring'}</text></svg>`;
 }
 const obPlek=id=>`<div class="ol-afbeelding-host" data-afbeelding-onderwerp="${esc(id)}" hidden></div>`;
-const obKijk=(v,id)=>!window.SITE_NAV?v:({...v,cap:v.cap+`<details class="ob-kijk"><summary>Bekijk het praktijkbeeld</summary>${obPlek(id)}</details>`});
+const obKijk=(v,id)=>!window.SITE_NAV?v:({...v,cap:v.cap+`<details class="ob-kijk"><summary>Bekijk het praktijkbeeld</summary>${[].concat(id).map(obPlek).join('')}</details>`});
 const obMengselFoto=()=>{
   const v=vSVG(oplDroog(),cap('Zand en zout: de korrels zijn door elkaar gemengd.'));
   return !window.SITE_NAV?v:({...v,html:`<div class="ob-droog">${obPlek('zand-zout-droog-mengsel')}${v.html}</div>`});
