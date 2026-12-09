@@ -65,13 +65,13 @@ export function cijferwerk({a: invoerA, b: invoerB, soort}) {
         voegToe(werkstap(`Hoeveel ${plaats} heb je na het lenen?`, werkA[i],
           `Leen 1 bij de ${plaatsnamen[bron]}.${passage} Bij de ${plaats} wordt ${oud} nu ${werkA[i]}.`,
           `Zoek links het eerste cijfer boven nul. Wissel door tot je hier 10 erbij krijgt.`),
-        [boven, rij(werkA, '↳'), onder, rij(uit, '=')], 1, ...Array.from({length:bron - i + 1}, (_, k) => i + k));
+        [boven, rij(werkA, 'W'), onder, rij(uit, '=')], 1, ...Array.from({length:bron - i + 1}, (_, k) => i + k));
       }
       uit[i] = werkA[i] - y;
       voegToe(werkstap(`Welk uitkomstcijfer schrijf je bij de ${plaats}?`, uit[i],
         `${werkA[i]} − ${y} = ${uit[i]}. Schrijf ${uit[i]} bij de ${plaats}.`,
         `Gebruik de bovenste waarde na het lenen. Reken ${werkA[i]} − ${y}.`),
-      [boven, rij(werkA, '↳'), onder, rij(uit, '=')], 3, i);
+      [boven, rij(werkA, 'W'), onder, rij(uit, '=')], 3, i);
     }
   }
   if (soort === 'keer') {
@@ -120,7 +120,7 @@ export const lab = {
     voorbeeld('Een nul in de vermenigvuldiger · 208 × 305', 'keer', 208, 305)],
   lessen:[
     {id:'op', titel:'Optellen en onthouden', doel:'Tel per kolom en geef een tiental door.', voorbeeld:0, uitleg:'Elk hokje heeft een plaatswaarde. Tien eenheden kun je wisselen voor één tiental.', plan:['Zet eenheden onder eenheden en tientallen onder tientallen.', 'Tel van rechts naar links. Neem het onthouden cijfer mee.', 'Schrijf het laatste cijfer op. Noteer eventuele tientallen een kolom naar links.']},
-    {id:'af', titel:'Aftrekken en lenen', doel:'Wissel een groepje in voor tien kleinere groepjes.', voorbeeld:1, uitleg:'Is het bovenste cijfer te klein? Wissel dan bij een hogere plaatswaarde. Zo verandert het bovenste getal alleen van vorm.', plan:['Begin rechts.', 'Leen waar nodig en schrijf de nieuwe waarden in de wisselrij.', 'Trek het onderste cijfer af van de nieuwe waarde erboven.']},
+    {id:'af', titel:'Aftrekken en lenen', doel:'Wissel een groepje in voor tien kleinere groepjes.', voorbeeld:1, uitleg:'Is het bovenste cijfer te klein? Wissel dan bij een hogere plaatswaarde. Zo verandert het bovenste getal alleen van vorm.', plan:['Begin rechts.', 'Leen waar nodig en schrijf de nieuwe waarden in de wisselrij met W.', 'Trek het onderste cijfer af van de nieuwe waarde erboven.']},
     {id:'nul', titel:'Lenen over nullen', doel:'Volg de plaatswaarden tussen bron en doel.', voorbeeld:2, uitleg:'Bij een nul valt niets te lenen. Ga door naar het eerste cijfer dat groter is dan nul. Elke tussenliggende nul krijgt tien en geeft er één door. Er blijft negen over.', plan:['Zoek een plaats links waar je kunt lenen.', 'Wissel door tot je in de goede kolom bent.', 'Trek kolom voor kolom af.']},
     {id:'keer', titel:'Vermenigvuldigen met deelproducten', doel:'Geef elke rij de juiste plaatswaarde en tel op.', voorbeeld:3, uitleg:'Een deelproduct is de uitkomst van vermenigvuldigen met één deel van het onderste getal. Bij 26 zijn dat 6 en 20.', plan:['Vermenigvuldig eerst met de eenheden.', 'Maak een rij voor de tientallen en zo nodig de honderdtallen. Vul de plaatsnullen in.', 'Tel de rijen per kolom op.']}
   ],
