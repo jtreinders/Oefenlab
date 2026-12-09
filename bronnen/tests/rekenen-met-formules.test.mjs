@@ -433,3 +433,26 @@ test('tandwieloverbrenging: alleen kgt, tanden en diameters, soms daarna de fiet
   // kader: geen kettingopgave
   for(let i=0;i<200;i++)assert.equal(K.maakVraag('tandwiel','kb').keten.length,1);
 });
+
+test('mechanica deel 2: wrijving, luchtweerstand, W_tot = ΔE_k en windvermogen',()=>{
+  for(const f of ['wrijving','luchtweerstand','arbeidEk','wind']){assert.equal(K.beschikbaar(f,'gt'),false);assert.equal(K.beschikbaar(f,'havo'),true);}
+  // kolommen uit Binas 7 tabel 35A3 en A4
+  assert.equal(K.isExamen('wrijving','havo'),false);assert.equal(K.isExamen('wrijving','vwo'),true);
+  assert.equal(K.isExamen('luchtweerstand','havo'),false);assert.equal(K.isExamen('luchtweerstand','vwo'),true);
+  assert.equal(K.isExamen('arbeidEk','havo'),true);
+  assert.equal(K.isExamen('wind','vwo'),false);
+  assert.deepEqual(K.tokens('F<sub>w,s,max</sub> = f · F<sub>n</sub>','wrijving').filter(t=>t.t==='sym').map(t=>t.key),['Fw','fw','Fn']);
+  assert.deepEqual(K.tokens('F<sub>w,l</sub> = ½ · ρ · C<sub>w</sub> · A · v²','luchtweerstand').filter(t=>t.t==='sym').map(t=>t.key),['Fl','rho','Cw','A','v']);
+  assert.deepEqual(K.tokens('W<sub>tot</sub> = ΔE<sub>k</sub>','arbeidEk').filter(t=>t.t==='sym').map(t=>t.key),['Wtot','dEk']);
+  assert.ok(K.dichtbij(K.FORMULES.luchtweerstand.los.Fl({rho:1.2,Cw:0.5,A:2,v:10}),60,1e-9));
+  assert.ok(K.dichtbij(K.FORMULES.wind.los.v({P:0.5*1.2*10*8**3,rho:1.2,A:10}),8,1e-9));
+  // ketens: eerst F_z, daarna P = F · v; remmen en optrekken in drie stappen
+  const ketens=new Set();
+  for(let i=0;i<400;i++)for(const f of ['wrijving','luchtweerstand','arbeidEk'])ketens.add(K.maakVraag(f,'vwo').keten.map(s=>s.f).join('>'));
+  for(const k of ['zwaartekracht>wrijving','luchtweerstand>vermogenFv','kinetisch>arbeidEk>arbeid','arbeid>arbeidEk>kinetisch'])assert.ok(ketens.has(k),k);
+  // een getal zonder eenheid staat zonder eenheid in de tekst en mag in Vrij proberen als 'geen eenheid'
+  const q=K.maakVraag('luchtweerstand','vwo',{onb:'Fl'});
+  assert.ok(!/geen eenheid/.test(K.vraagTekst(q)));
+  const goed=q.data.filter(d=>d.g).map(d=>({g:d.g,w:K.nl(d.w),e:d.e}));
+  assert.ok(K.kijkGegevensNa(q,goed).goed);
+});
