@@ -366,3 +366,17 @@ test('zesde reeks: eenparig versnelde beweging en omtreksnelheid',()=>{
   let q;for(let i=0;i<300;i++){q=K.maakVraag('omtrek','gt',{onb:'v'});if(q.data.some(d=>d.e==='mm'))break;}
   assert.ok(q.omreken.some(o=>o.naar==='m'),K.vraagTekst(q));
 });
+
+test('arbeid onder een hoek: havo/vwo, examenformule alleen voor vwo',()=>{
+  assert.equal(K.beschikbaar('arbeidHoek','gt'),false);
+  assert.equal(K.beschikbaar('arbeidHoek','havo'),true);
+  assert.equal(K.isExamen('arbeidHoek','havo'),false);
+  assert.equal(K.isExamen('arbeidHoek','vwo'),true);
+  assert.equal(K.FORMULES.arbeidHoek.binas.b7,'tabel 35A4');
+  assert.ok(!K.KAART_EXTRA.some(f=>f.naam==='arbeid onder een hoek'));
+  assert.deepEqual(K.tokens('W = F · s · cos α','arbeidHoek').filter(t=>t.t==='sym').map(t=>t.key),['W','F','s','alfa']);
+  // 100 N over 10 m onder 60°: 500 J
+  assert.ok(K.dichtbij(K.FORMULES.arbeidHoek.los.W({F:100,s:10,alfa:60}),500,1e-9));
+  const q=K.maakVraag('arbeidHoek','vwo');
+  assert.match(K.vraagTekst(q),/\d°/);
+});
