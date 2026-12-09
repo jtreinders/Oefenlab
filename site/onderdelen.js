@@ -277,6 +277,22 @@ window.ONDERDELEN = [
   },
 
   {
+    vak: "nederlands", onderwerp: "woordsoorten",
+    titel: "Telwoord", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Twee, veel, eerste: klik de telwoorden aan in echte zinnen en zie welke soort het is. Leerjaar 2.",
+    plaatje: "img/grammatica-telwoord.jpg",
+    bestand: "nederlands/grammaticalab/telwoord.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "woordsoorten",
+    titel: "Voegwoord", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "En, of, maar, dan: klik de voegwoorden aan in echte zinnen. Leerjaar 2.",
+    plaatje: "img/grammatica-voegwoord.jpg",
+    bestand: "nederlands/grammaticalab/voegwoord.html"
+  },
+
+  {
     vak: "nederlands", onderwerp: "zinsdelen",
     titel: "Persoonsvorm", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
     tekst: "Zoek de persoonsvorm in echte zinnen met de tijdproef. Met uitleg, hints en drie niveaus.",
@@ -458,6 +474,22 @@ window.ONDERDELEN = [
     tekst: "Waar komt de komma? Wanneer een dubbele punt of aanhalingstekens? Leerjaar 2.",
     plaatje: "img/nederlands-leestekens.jpg",
     bestand: "nederlands/spelling/leestekens.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "spelling",
+    titel: "Soorten werkwoorden", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Ik ben moe, ik ben gevallen, ik ben thuis: zelfstandig, hulp- of koppelwerkwoord? Leerjaar 2.",
+    plaatje: "img/nederlands-soorten-werkwoorden.jpg",
+    bestand: "nederlands/spelling/soorten-werkwoorden.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "spelling",
+    titel: "Naamwoordelijk gezegde", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "De soep is heet, zij wordt dokter: koppelwerkwoord plus naamwoordelijk deel. Leerjaar 2, vooral havo.",
+    plaatje: "img/nederlands-naamwoordelijk-gezegde.jpg",
+    bestand: "nederlands/spelling/naamwoordelijk-gezegde.html"
   },
 
   {

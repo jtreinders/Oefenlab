@@ -696,6 +696,132 @@ export const UITLEG_NIVEAUS = {
     ]
    }
   }
+ },
+ "tw": {
+  "fouten": "Een is meestal een lidwoord, geen telwoord. Veel in Hij leest veel is een bijwoord: er staat geen zelfstandig naamwoord achter.",
+  "let_op": "Laatste en volgende zijn bijvoeglijke naamwoorden, geen rangtelwoorden. Een telwoord zegt hoeveel of de hoeveelste.",
+  "niveaus": {
+   "1F": {
+    "voorbeelden": [
+     "Ik heb [[twee]] katten.",
+     "Sem eet [[drie]] appels."
+    ],
+    "reden": "Twee en drie noemen een aantal: het zijn bepaalde hoofdtelwoorden.",
+    "vraag": "Welk woord is een telwoord in: Mijn zus heeft vijf boeken?",
+    "opties": [
+     "vijf",
+     "boeken",
+     "zus"
+    ],
+    "goed": 0,
+    "feedback": [
+     "Vijf zegt hoeveel boeken het zijn: een hoofdtelwoord.",
+     "Boeken is een zelfstandig naamwoord. Vijf zegt hoeveel: dat is het telwoord.",
+     "Zus is een zelfstandig naamwoord. Vijf zegt hoeveel: dat is het telwoord."
+    ]
+   },
+   "2F": {
+    "voorbeelden": [
+     "[[Veel]] leerlingen kwamen naar de [[eerste]] les.",
+     "De [[meeste]] kinderen hebben [[één]] broer."
+    ],
+    "reden": "Veel en de meeste zijn onbepaalde hoofdtelwoorden: je weet niet precies hoeveel. Eerste is een rangtelwoord: een plaats in een rij. Één is een getal.",
+    "vraag": "Welke selectie past bij de telwoorden in: Enkele vrienden kwamen op de tweede dag?",
+    "opties": [
+     "Enkele · tweede",
+     "vrienden · dag",
+     "kwamen · op"
+    ],
+    "goed": 0,
+    "feedback": [
+     "Je koos de zelfstandige naamwoorden. Enkele en tweede zeggen hoeveel en de hoeveelste.",
+     "Enkele (onbepaald hoofdtelwoord) en tweede (rangtelwoord) zijn de telwoorden.",
+     "Kwamen is een werkwoord en op een voorzetsel. De telwoorden zijn enkele en tweede."
+    ]
+   },
+   "3F": {
+    "voorbeelden": [
+     "Hij leest [[veel]] boeken, maar zijn zus leest veel.",
+     "Ik heb nog [[drie]] van deze over."
+    ],
+    "reden": "In het eerste deel staat veel voor een zelfstandig naamwoord: telwoord. In het tweede deel staat er niets achter: dan is veel een bijwoord. Een telwoord kan ook zelfstandig gebruikt worden: nog drie.",
+    "vraag": "In welke zin is veel een telwoord?",
+    "opties": [
+     "Er waren veel mensen.",
+     "Hij slaapt veel.",
+     "Dank je wel, dat helpt veel."
+    ],
+    "goed": 0,
+    "feedback": [
+     "Veel staat vóór mensen en zegt hoeveel: telwoord.",
+     "Hier zegt veel hoe vaak hij slaapt. Er staat geen zelfstandig naamwoord achter: bijwoord.",
+     "Hier zegt veel hoe erg het helpt: bijwoord."
+    ]
+   }
+  }
+ },
+ "vg": {
+  "fouten": "Maar in Kom maar binnen verbindt niets: dan is het een bijwoord. Het voegwoord is één woord; klik niet de delen die het verbindt.",
+  "let_op": "Dan bij een vergelijking is ook een voegwoord: groter dan ik. Onderschikkende voegwoorden (omdat, als, dat) beginnen een bijzin; die staan niet in deze oefenzinnen.",
+  "niveaus": {
+   "1F": {
+    "voorbeelden": [
+     "Tom [[en]] Sara spelen buiten.",
+     "Wil je thee [[of]] koffie?"
+    ],
+    "reden": "En en of koppelen twee gelijke delen aan elkaar: Tom en Sara, thee en koffie.",
+    "vraag": "Welk woord is een voegwoord in: Ik eet brood en kaas?",
+    "opties": [
+     "en",
+     "brood",
+     "eet"
+    ],
+    "goed": 0,
+    "feedback": [
+     "En verbindt brood en kaas: het is een voegwoord.",
+     "Brood is een zelfstandig naamwoord. En verbindt brood en kaas.",
+     "Eet is een werkwoord. En is het voegwoord."
+    ]
+   },
+   "2F": {
+    "voorbeelden": [
+     "Het huis is klein [[maar]] gezellig.",
+     "[[Maar]] ik wil niet."
+    ],
+    "reden": "Maar zet twee delen tegenover elkaar. Het kan ook vooraan in de zin staan: dan verbindt het de zin met de zin ervoor.",
+    "vraag": "Welke selectie past bij de voegwoorden in: Noor of Daan wint, maar niet allebei?",
+    "opties": [
+     "of · maar",
+     "Noor · Daan",
+     "wint · allebei"
+    ],
+    "goed": 0,
+    "feedback": [
+     "Of verbindt Noor en Daan; maar zet iets tegenover elkaar. Allebei voegwoorden.",
+     "Noor en Daan zijn eigennamen. De voegwoorden zijn of en maar.",
+     "Wint is een werkwoord. De voegwoorden zijn of en maar."
+    ]
+   },
+   "3F": {
+    "voorbeelden": [
+     "Mijn broer is groter [[dan]] ik.",
+     "[[Noch]] Sem [[noch]] Lisa komt vandaag."
+    ],
+    "reden": "Dan bij een vergelijking is een voegwoord. Noch … noch is een voegwoord in twee delen: het betekent niet het een en ook niet het ander.",
+    "vraag": "In welke zin is maar een voegwoord?",
+    "opties": [
+     "Hij is klein maar sterk.",
+     "Kom maar binnen.",
+     "Ik heb maar één euro."
+    ],
+    "goed": 0,
+    "feedback": [
+     "Maar verbindt klein en sterk en zet ze tegenover elkaar: voegwoord.",
+     "Hier verbindt maar niets: het is een bijwoord.",
+     "Hier betekent maar alleen: het is een bijwoord."
+    ]
+   }
+  }
  }
 };
 

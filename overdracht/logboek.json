@@ -4620,5 +4620,45 @@
       "nederlands/tekstverbanden/index.html",
       "nederlands/tekstverbanden/tv.js"
     ]
+  },
+  {
+    "id": "grammatica-telwoord-voegwoord",
+    "publicatiedatum": null,
+    "titel": "Grammatica: telwoord en voegwoord",
+    "omschrijving": "Twee nieuwe woordsoorten in het Grammaticalab: het telwoord (twee, veel, eerste) en het voegwoord (en, of, maar, dan). Met uitleg en oefenzinnen op drie niveaus.",
+    "vak": "nederlands",
+    "lab": "nederlands/grammaticalab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1195
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/grammaticalab/telwoord.html",
+      "nederlands/grammaticalab/voegwoord.html"
+    ]
+  },
+  {
+    "id": "nederlands-soorten-werkwoorden-gezegde",
+    "publicatiedatum": null,
+    "titel": "Soorten werkwoorden en naamwoordelijk gezegde",
+    "omschrijving": "Twee nieuwe labs voor leerjaar 2: soorten werkwoorden (zelfstandig, hulp- en koppelwerkwoord) en het naamwoordelijk gezegde. Met uitleg, drie stappen en toetsvragen in Zo leer je dit.",
+    "vak": "nederlands",
+    "lab": "nederlands/spelling/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1196
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/spelling/soorten-werkwoorden.html",
+      "nederlands/spelling/naamwoordelijk-gezegde.html"
+    ]
   }
 ]

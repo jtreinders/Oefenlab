@@ -95,6 +95,36 @@ export const ONDERWERPEN = [
       'Een voorzetsel staat bijna altijd vóór een woordgroep. In de oefeningen staat er altijd een woordgroep achter.'
     ],
     hint: ['Zoek een woord vóór een woordgroep: in, op, naar, met, van, voor, na …', 'Zegt het woord iets over waar, waarheen, wanneer of met wie?'] },
+  { id: 'tw', naam: 'Telwoord', groep: 'Woordsoorten', kort: 'tw', soort: 'woordsoort',
+    vraag: 'Klik alle telwoorden aan.',
+    def: 'Een telwoord zegt <b>hoeveel</b> het is of <b>de hoeveelste</b>. Een <b>hoofdtelwoord</b> noemt een aantal: <i>twee</i>, <i>tien</i>, <i>veel</i>, <i>weinig</i>. Een <b>rangtelwoord</b> noemt een plaats in een rij: <i>eerste</i>, <i>tweede</i>, <i>tiende</i>. <b>Bepaald</b>: je weet precies hoeveel (<i>drie</i>, <i>derde</i>). <b>Onbepaald</b>: je weet het niet precies (<i>veel</i>, <i>enkele</i>, <i>de meeste</i>).',
+    stappen: [
+      'Zoek woorden die een aantal noemen: een getal (<i>twee</i>, <i>vijftig</i>) of een woord als <i>veel</i>, <i>weinig</i>, <i>enkele</i>, <i>de meeste</i>.',
+      'Zoek woorden die een plaats in een rij noemen: <i>eerste</i>, <i>tweede</i>, <i>derde</i>.',
+      'Controleer: kun je vragen <i>hoeveel?</i> of <i>de hoeveelste?</i> Dan is het een telwoord.'
+    ],
+    letop: [
+      '<i>Een</i> is meestal een lidwoord: <i>een fiets</i>. Als getal schrijf je <i>één</i>: <i>Ik heb één fiets.</i> Zinnen met de twijfelvorm <i>een</i> staan niet in de oefeningen.',
+      '<i>Veel</i> en <i>weinig</i> zijn telwoorden als er een zelfstandig naamwoord achter staat: <i>veel mensen</i>. In <i>Hij leest veel</i> is <i>veel</i> een bijwoord.',
+      '<i>Laatste</i> en <i>volgende</i> zijn geen telwoorden, maar bijvoeglijke naamwoorden.',
+      'Leerjaar 2.'
+    ],
+    hint: ['Zoek een getal of een woord als veel, weinig, enkele of eerste.', 'Kun je vragen: hoeveel? of de hoeveelste?'] },
+  { id: 'vg', naam: 'Voegwoord', groep: 'Woordsoorten', kort: 'vg', soort: 'woordsoort',
+    vraag: 'Klik alle voegwoorden aan.',
+    def: 'Een voegwoord <b>verbindt</b> woorden, woordgroepen of zinnen: <i>Tom <b>en</b> Sara</i>, <i>thee <b>of</b> koffie</i>, <i>klein <b>maar</b> sterk</i>, <i>groter <b>dan</b> ik</i>. <b>Nevenschikkende</b> voegwoorden (en, of, maar, want) verbinden gelijke delen. <b>Onderschikkende</b> voegwoorden (omdat, als, dat, terwijl, toen) beginnen een bijzin.',
+    stappen: [
+      'Zoek woorden die twee delen aan elkaar koppelen: <i>en</i>, <i>of</i>, <i>maar</i>, <i>noch</i>.',
+      'Kijk ook naar <i>dan</i> bij een vergelijking: <i>groter <b>dan</b> ik</i>.',
+      'Controleer: wat staat er links en rechts van het woord? Zijn dat twee delen die bij elkaar horen? Dan is het een voegwoord.'
+    ],
+    letop: [
+      'Een voegwoord kan ook vooraan staan: <i><b>Maar</b> ik wil niet.</i>',
+      'In <i>Kom <b>maar</b> binnen</i> is <i>maar</i> een bijwoord: het verbindt niets.',
+      'In de oefenzinnen staan geen bijzinnen. De onderschikkende voegwoorden (omdat, als, dat) oefen je bij de samengestelde zin.',
+      'Leerjaar 2.'
+    ],
+    hint: ['Zoek een woord dat twee delen verbindt: en, of, maar, noch, dan.', 'Wat staat er links en rechts van het woord?'] },
   { id: 'pv', naam: 'Persoonsvorm', groep: 'Zinsdelen', kort: 'pv', soort: 'zinsdeel',
     vraag: 'Klik de persoonsvorm aan.',
     def: 'De persoonsvorm is het werkwoord dat verandert als je de tijd of het onderwerp verandert. Elke zin heeft één persoonsvorm.',
@@ -216,6 +246,16 @@ export const VOORBEELDEN = {
     v('Na school fiets ik met Sara naar huis.', 'pzwvpepz.', { y: '3p' }),
     v('Jasper belt zijn oma vanavond op.', 'zwvzdd.', { y: '2b' })
   ],
+  tw: [
+    v('Ik heb twee broers en één zus.', 'vwtzctz.', { y: '0p' }),
+    v('Veel mensen kwamen naar de eerste wedstrijd.', 'tzwpltz.'),
+    v('De meeste kinderen fietsen naar school.', 'ltzwpz.')
+  ],
+  vg: [
+    v('Tom en Sara drinken thee of koffie.', 'ecewzcz.'),
+    v('Mijn broer is groter dan ik.', 'vzwbcv.', { y: '0b5p' }),
+    v('Maar ik wil niet.', 'cvwd.', { y: '1p' })
+  ],
   vn: [
     v('Hij geeft haar zijn telefoon.', 'vwvvz.', { y: '0p2p3b' }),
     v('Wie heeft dit gemaakt?', 'vwvw.', { y: '0v2a' }),
@@ -242,7 +282,7 @@ export function antwoord(s, doel) {
     case 'og': return s.o;
     case 'lv': return s.l || [];
     case 'mv': return s.m || [];
-    default: { const c = { zn: 'ze', lw: 'l', bn: 'b', vn: 'v', ww: 'w', vz: 'p' }[doel]; return s.p.map((x, i) => c.includes(x) ? i : -1).filter(i => i >= 0); }
+    default: { const c = { zn: 'ze', lw: 'l', bn: 'b', vn: 'v', ww: 'w', vz: 'p', tw: 't', vg: 'c' }[doel]; return s.p.map((x, i) => c.includes(x) ? i : -1).filter(i => i >= 0); }
   }
 }
 export const woorden = (s, ids) => [...ids].sort((a, b) => a - b).map(i => s.t[i]).join(' ');
@@ -266,7 +306,12 @@ export function vraagMv(s) { return `Aan of voor wie ${gezegdeMet(s, [klein(s, s
 
 // Volgorde van de stappen per onderwerp (met de meeste hulp).
 export const ROUTE = { pv: ['pv'], wg: ['pv', 'wg'], og: ['wg', 'og'], lv: ['wg', 'og', 'lv'], mv: ['wg', 'og', 'lv', 'mv'],
-  zn: ['zn'], lw: ['zn', 'lw'], bn: ['zn', 'bn'], vn: ['vn'], ww: ['ww'], vz: ['vz'] };
+  zn: ['zn'], lw: ['zn', 'lw'], bn: ['zn', 'bn'], vn: ['vn'], ww: ['ww'], vz: ['vz'], tw: ['tw'], vg: ['vg'] };
+
+// Soort telwoord: hoofd- of rangtelwoord, bepaald of onbepaald.
+const RANG = /^(eerste|tweede|derde|vierde|vijfde|zesde|zevende|achtste|negende|tiende|elfde|twaalfde|dertiende|veertiende|vijftiende|twintigste|dertigste|honderdste|duizendste)$/i;
+const ONBEPAALD = /^(veel|vele|weinig|weinige|enkele|meeste|zoveel|hoeveel|talloze|verscheidene|sommige)$/i;
+export const twSoort = w => RANG.test(w) ? 'bepaald rangtelwoord' : ONBEPAALD.test(w) ? 'onbepaald hoofdtelwoord' : 'bepaald hoofdtelwoord';
 
 // Subtype van een zelfstandig naamwoord: e = eigennaam, z = soortnaam.
 export const SUBTYPE = { e: 'eigennaam', z: 'soortnaam' };
@@ -292,6 +337,8 @@ export function waarom(s, doel) {
     case 'bn': return `Bijvoeglijke naamwoorden: <b>${a.map(i => s.t[i]).join(', ')}</b>. Ze zeggen hoe iets of iemand is.`;
     case 'ww': return `Werkwoorden: <b>${a.map(i => s.t[i]).join(', ')}</b>. Je kunt ze vervoegen: in een andere tijd of bij een ander onderwerp zetten.`;
     case 'vz': return !a.length ? 'In deze zin staat geen voorzetsel.' : `Voorzetsels: <b>${a.map(i => s.t[i]).join(', ')}</b>. Ze staan vóór een woordgroep en zeggen vaak iets over plaats, richting of tijd.`;
+    case 'tw': return `Telwoorden: ${a.map(i => `<b>${s.t[i]}</b> (${twSoort(s.t[i])})`).join(', ')}.`;
+    case 'vg': return `Voegwoorden: <b>${a.map(i => s.t[i]).join(', ')}</b>. Ze verbinden twee woorden, woordgroepen of delen van de zin.`;
     case 'vn': return `Voornaamwoorden: ${a.map(i => `<b>${s.t[i]}</b>${s.y[i] ? ` (${VNSOORT[s.y[i]]})` : ''}`).join(', ')}.`;
   }
   return '';
@@ -354,6 +401,18 @@ export function stappen(s, doel) {
       st.push({ titel: 'Zoek de voorzetsels', tekst: `Kijk welk woord vóór een woordgroep staat en iets zegt over plaats, richting, tijd of met wie: <b>${a.map(i => s.t[i]).join(', ')}</b>.`, markeer: { vz: a } });
       const groep = i => { const w = [s.t[i]]; for (let j = i + 1; j < s.t.length && j <= i + 4 && 'lbvtzed'.includes(s.p[j]); j++) { w.push(s.t[j]); if ('zev'.includes(s.p[j])) break; } return w.join(' '); };
       st.push({ titel: 'Controleer', tekst: `Achter elk voorzetsel staat een woordgroep: ${a.map(i => `<i>${groep(i)}</i>`).join(', ')}.`, markeer: { vz: a } });
+      break; }
+    case 'tw': {
+      const a = antwoord(s, 'tw');
+      st.push({ titel: 'Zoek de telwoorden', tekst: `Welke woorden zeggen hoeveel het is of de hoeveelste? <b>${a.map(i => s.t[i]).join(', ')}</b>.`, markeer: { tw: a } });
+      st.push({ titel: 'Welke soort?', tekst: a.map(i => `<b>${s.t[i]}</b>: ${twSoort(s.t[i])}`).join(' · '), markeer: { tw: a } });
+      break; }
+    case 'vg': {
+      const a = antwoord(s, 'vg');
+      st.push({ titel: 'Zoek de voegwoorden', tekst: `Welke woorden koppelen twee delen aan elkaar? <b>${a.map(i => s.t[i]).join(', ')}</b>.`, markeer: { vg: a } });
+      const rechts = i => { const w = []; for (let j = i + 1; j < s.t.length && s.p[j] !== '.'; j++) { w.push(s.t[j]); if (!'lbtv'.includes(s.p[j])) break; } return w.join(' '); };
+      const kant = i => `<i>${s.t[i - 1]}</i> en <i>${rechts(i)}</i>`;
+      st.push({ titel: 'Controleer', tekst: a.map(i => i > 0 ? `<b>${s.t[i]}</b> verbindt ${kant(i)}.` : `<b>${s.t[i]}</b> staat vooraan en verbindt deze zin met de zin ervoor.`).join(' '), markeer: { vg: a } });
       break; }
     case 'vn': {
       const a = antwoord(s, 'vn');
