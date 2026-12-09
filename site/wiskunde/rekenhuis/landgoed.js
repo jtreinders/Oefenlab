@@ -62,7 +62,8 @@ function show(k){
  svg.querySelector('#scene')?.setAttribute('aria-hidden','true');
  const outdoor=k==='garden'||k==='sports';
  get('area-title').textContent=isVoorbeeld&&k==='all'?'Huis, zwembad en sport':labels[k][0];
- get('area-description').textContent=isVoorbeeld&&k==='all'?'Het natuurstenen pad splitst bij de voordeur. Eén tak leidt naar het zwembad, de andere naar het veld en de tribune.':k==='sports'&&!parcels.length?'Je hebt nog geen sportkavel. Je kunt er een toevoegen bij Tuin inrichten.':labels[k][1];
+ const description=isVoorbeeld&&k==='all'?'Het natuurstenen pad splitst bij de voordeur. Eén tak leidt naar het zwembad, de andere naar het veld en de tribune.':k==='sports'&&!parcels.length?'Je hebt nog geen sportkavel. Je kunt er een toevoegen bij Tuin inrichten.':labels[k][1];
+ if(get('area-description').textContent!==description)get('area-description').textContent=description;
  get('area-link').href=outdoor?'index.html?inrichten=tuin':'index.html?inrichten=huis';
  get('area-link').textContent=outdoor?'Tuin inrichten of uitbreiden':'Huis inrichten of uitbreiden';
 }
