@@ -42,3 +42,4 @@
 @media(max-width:360px){
   .tb-zoeken-rij,.tb-extra{grid-template-columns:minmax(0,1fr)}
 }
+.tb-poezie p{white-space:pre-wrap;overflow-wrap:anywhere}

@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { runInNewContext } from 'node:vm';
-import { beeldLink, bronLink, indexeer, zoek, versie } from '../../site/nederlands/tekstenbank/model.js';
+import { beeldLink, bronLink, indexeer, ontsluitGedichten, zoek, versie } from '../../site/nederlands/tekstenbank/model.js';
 
 const maak = (id, titel, tekst, extra = {}) => ({
   id: 'NL-' + id, titel, tekst, primair_tekstdoel: 'informeren',
@@ -281,4 +281,24 @@ test('signaalwoorden: twintig open invulfragmenten met bruikbare modelantwoorden
     assert(!tekst.replace('___', modelantwoord).includes('___'));
   }
   assert(items.some(r => r.antwoorden.length > 1));
+});
+
+test('Gedichten blijven een aparte selectie met bron, hergebruikbewijs, regels en strofen', async () => {
+  const basis = new URL('../../site/nederlands/tekstenbank/', import.meta.url);
+  const lees = async pad => JSON.parse(await readFile(new URL(pad, basis), 'utf8'));
+  const ruw = await Promise.all([1, 2, 3, 4].map(n => lees('data/gedichten-' + n + '.json')));
+  const gedichten = ruw.flatMap(ontsluitGedichten);
+  const bank = await lees('data/tekstenbank.json');
+  const selectie = zoek(indexeer({...bank, teksten:[...bank.teksten, ...gedichten]}), {selectie:'gedichten'});
+  assert.equal(selectie.length, ruw.flatMap(d => d.bundels).reduce((n, b) => n + b.teksten.length, 0));
+  assert(new Set(selectie.map(r => r.auteur.replace(/ \(verz\.\)$/, ''))).size >= 6);
+  assert(selectie.every(r => r.licentie === 'PDM-1.0' && r.herkomst === 'authentiek' &&
+    r.tekst.includes('\n') && bronLink(r.bron_url) && bronLink(r.licentie_bewijs_url) && r.tekstlocatie));
+  assert.equal(new Set(selectie.map(r => r.tekst.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim())).size, selectie.length);
+  const pruim = selectie.find(r => /de pruimeboom/i.test(r.titel));
+  assert(pruim && pruim.tekst.split('\n').length > 20);
+  assert(selectie.some(r => r.titel === 'IRIS' && r.tekst.includes('\n\n')));
+  assert(!bank.teksten.some(t => t.leesselectie === 'gedichten'));
+  assert.throws(() => ontsluitGedichten({schema_versie:2,bundels:[]}));
+  assert.throws(() => ontsluitGedichten({schema_versie:1,bundels:[{...ruw[0].bundels[0], bewijs:'https://'}]}));
 });
