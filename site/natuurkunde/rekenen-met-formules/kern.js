@@ -58,10 +58,12 @@ export const EENHEDEN={
   'N/m':{dim:'Vc',f:1},'N·m²/kg²':{dim:'Gc',f:1},
   // toerental: kgt Binas tabel 7 nr. 6 rekent met n in omwentelingen per minuut
   'omw/min':{dim:'Tr',f:1},
+  // hoek in graden: cos α rekent de rekenmachine in graden uit
+  '°':{dim:'Hk',f:1},
 };
-export const SI={L:'m',T:'s',V:'m/s',A:'m/s²',F:'N',E:'J',M:'kg',Temp:'°C',Rho:'kg/m³',Vol:'m³',Ar:'m²',Pr:'Pa',Pw:'W',U:'V',I:'A',R:'Ω',C:'J/(kg·K)',Freq:'Hz',Pct:'%',Mom:'Nm',Lad:'C',Nw:'windingen',Rs:'Ω·m',Verg:'×',RV:'J/m³',Rm:'J/kg',Vc:'N/m',Gc:'N·m²/kg²',Tr:'omw/min'};
+export const SI={L:'m',T:'s',V:'m/s',A:'m/s²',F:'N',E:'J',M:'kg',Temp:'°C',Rho:'kg/m³',Vol:'m³',Ar:'m²',Pr:'Pa',Pw:'W',U:'V',I:'A',R:'Ω',C:'J/(kg·K)',Freq:'Hz',Pct:'%',Mom:'Nm',Lad:'C',Nw:'windingen',Rs:'Ω·m',Verg:'×',RV:'J/m³',Rm:'J/kg',Vc:'N/m',Gc:'N·m²/kg²',Tr:'omw/min',Hk:'°'};
 // Namen van de soorten eenheden (voor de keuzelijst met groepen)
-export const DIMNAAM={L:'lengte',T:'tijd',V:'snelheid',A:'versnelling',F:'kracht',E:'energie',M:'massa',Temp:'temperatuur',Rho:'dichtheid',Vol:'volume',Ar:'oppervlakte',Pr:'druk',Pw:'vermogen',U:'spanning',I:'stroomsterkte',R:'weerstand',C:'soortelijke warmte',Freq:'frequentie',Pct:'rendement',Mom:'moment',Lad:'lading en capaciteit',Nw:'aantal windingen',Rs:'soortelijke weerstand',Verg:'vergroting',RV:'stookwaarde per volume',Rm:'stookwaarde per massa',Vc:'veerconstante',Gc:'gravitatieconstante',Tr:'toerental'};
+export const DIMNAAM={L:'lengte',T:'tijd',V:'snelheid',A:'versnelling',F:'kracht',E:'energie',M:'massa',Temp:'temperatuur',Rho:'dichtheid',Vol:'volume',Ar:'oppervlakte',Pr:'druk',Pw:'vermogen',U:'spanning',I:'stroomsterkte',R:'weerstand',C:'soortelijke warmte',Freq:'frequentie',Pct:'rendement',Mom:'moment',Lad:'lading en capaciteit',Nw:'aantal windingen',Rs:'soortelijke weerstand',Verg:'vergroting',RV:'stookwaarde per volume',Rm:'stookwaarde per massa',Vc:'veerconstante',Gc:'gravitatieconstante',Tr:'toerental',Hk:'hoek'};
 export const naarSI=(w,e)=>w*EENHEDEN[e].f;
 export const vanSI=(w,e)=>w/EENHEDEN[e].f;
 
@@ -148,6 +150,7 @@ export const GROOTHEDEN={
   V2:{naam:'volume 2',sym:'V2',html:'V<sub>2</sub>',dim:'Vol'},
   d:{naam:'diameter',sym:'d',html:'d',dim:'L'},
   n:{naam:'toerental (omwentelingen per minuut)',sym:'n',html:'n',dim:'Tr'},
+  alfa:{naam:'hoek tussen kracht en verplaatsing',sym:'α',html:'α',dim:'Hk'},
 };
 // Symbolen die bij twee grootheden horen (T, f, v, b, Q): in een keuzelijst staat dan altijd de naam erbij.
 export const DUBBEL=(()=>{const n={};Object.values(GROOTHEDEN).forEach(g=>n[g.sym]=(n[g.sym]||0)+1);return new Set(Object.keys(GROOTHEDEN).filter(k=>n[GROOTHEDEN[k].sym]>1));})();
@@ -498,6 +501,12 @@ Object.assign(FORMULES,{
     vorm:{kgt:{v:'v = π · d · n / 60',d:'d = 60 · v / (π · n)',n:'n = 60 · v / (π · d)'}},
     fout:{kgt:['v = π · d · n','v = d · n / 60','n = π · d · v / 60']},
     los:{v:x=>Math.PI*x.d*x.n/60,d:x=>60*x.v/(Math.PI*x.n),n:x=>60*x.v/(Math.PI*x.d)},binas:{kgt:'tabel 7, nr. 6'},examen:{}},
+  // havo/vwo 35A4, kolom vwo: voor havo staat de formule wel in Binas, maar is het geen examenformule
+  arbeidHoek:{naam:'arbeid onder een hoek',vars:['W','F','s','alfa'],basis:'W',
+    vorm:{b7:{W:'W = F · s · cos α',F:'F = W / (s · cos α)',s:'s = W / (F · cos α)'}},
+    fout:{b7:['W = F · s · sin α','W = F · s / cos α','F = W · cos α / s']},
+    los:{W:x=>x.F*x.s*Math.cos(x.alfa*Math.PI/180),F:x=>x.W/(x.s*Math.cos(x.alfa*Math.PI/180)),s:x=>x.W/(x.F*Math.cos(x.alfa*Math.PI/180))},
+    binas:{b7:'tabel 35A4'},examen:{b7:'vwo'}},
 });
 // Staat deze formule in de Binas van dit niveau?
 export const inBinas=(f,nv)=>!!FORMULES[f].vorm[niveau(nv).binas];
@@ -505,7 +514,6 @@ export const basisVorm=(F,bk)=>(F.kaart&&F.kaart[bk])||F.vorm[bk][typeof F.basis
 
 // Formules die op de formulekaart staan maar nog niet in de oefeningen (eerste versie).
 export const KAART_EXTRA=[
-  {naam:'arbeid onder een hoek',vorm:{b7:'W = F · s · cos α'},binas:{b7:'tabel 35A4'},examen:{b7:'vwo'}},
 ];
 export const vorm=(f,onb,nv)=>FORMULES[f].vorm[niveau(nv).binas][onb];
 export const examenTekst=(f,nv)=>{
@@ -1631,6 +1639,45 @@ function genOmtrek(nv,onb){
     keten:[{f:'omtrek',onb}],reken:{d:'m',v:'m/s',n:'omw/min'},invul:{}});
 }
 
+/* ---------- arbeid onder een hoek (havo/vwo 35A4, kolom vwo): W = F · s · cos α ---------- */
+const HOEKTREKKERS=[
+  {intro:'Sanne trekt haar broertje op een slee door de sneeuw.',wie:'Sanne',F:[40,90,5],s:[50,200,10],a:[20,40],
+    W:'Ze trekt met een kracht van {F} aan het touw. Het touw maakt een hoek van {a} met de grond. Ze trekt de slee {s} ver.',
+    F_:'Het touw maakt een hoek van {a} met de grond. Sanne trekt de slee {s} ver en verricht daarbij {W} arbeid.',
+    s_:'Sanne trekt met een kracht van {F} aan het touw. Het touw maakt een hoek van {a} met de grond. Ze verricht {W} arbeid.',
+    sterk:[['Haar broertje en de slee hebben samen een massa van {k}.','kg',25,40],['Ze doet er {k} over.','s',60,180,10]]},
+  {intro:'Op het station trekt Ahmed zijn koffer op wieltjes achter zich aan.',wie:'Ahmed',F:[20,45,5],s:[100,400,20],a:[40,60],
+    W:'Hij trekt met een kracht van {F} aan het handvat, dat een hoek van {a} met de vloer maakt. Hij loopt {s} naar het perron.',
+    F_:'Het handvat maakt een hoek van {a} met de vloer. Ahmed loopt {s} naar het perron en verricht {W} arbeid op de koffer.',
+    s_:'Ahmed trekt met een kracht van {F} aan het handvat, dat een hoek van {a} met de vloer maakt. Hij verricht {W} arbeid op de koffer.',
+    sterk:[['De koffer heeft een massa van {k}.','kg',15,23],['Zijn trein vertrekt over {k}.','min',5,15]]},
+  {intro:'Een sleepboot trekt een vrachtschip een haven in.',wie:'De sleepboot',F:[20,60,5],Fe:'kN',s:[300,900,50],a:[10,30,5],
+    W:'De sleepboot trekt met een kracht van {F} aan de kabel. De kabel maakt een hoek van {a} met de vaarrichting. Het schip vaart {s} ver.',
+    F_:'De kabel maakt een hoek van {a} met de vaarrichting. Het schip vaart {s} ver. De sleepboot verricht {W} arbeid.',
+    s_:'De sleepboot trekt met een kracht van {F} aan de kabel, onder een hoek van {a} met de vaarrichting. De sleepboot verricht {W} arbeid.',
+    sterk:[['Het vrachtschip heeft een massa van {k}.','kg',2e6,6e6,5e5],['Het schip is {k} lang.','m',90,135,5]]},
+  {intro:'Mila duwt een grasmaaier over het gazon.',wie:'Mila',F:[40,80,5],s:[20,60,5],a:[30,50,5],
+    W:'Ze duwt met een kracht van {F} langs de duwstang. De stang maakt een hoek van {a} met de grond. Ze duwt de maaier {s} ver.',
+    F_:'De duwstang maakt een hoek van {a} met de grond. Mila duwt de maaier {s} ver en verricht {W} arbeid.',
+    s_:'Mila duwt met een kracht van {F} langs de duwstang, die een hoek van {a} met de grond maakt. Ze verricht {W} arbeid.',
+    sterk:[['De grasmaaier heeft een massa van {k}.','kg',18,30],['Het gazon is {k} breed.','m',6,12]]},
+];
+function genArbeidHoek(nv,onb){
+  const S=kies(HOEKTREKKERS);
+  onb=onb||kies(['W','W','F','s']);
+  const eF=S.Fe||'N',Fw=tussen(S.F[0],S.F[1],S.F[2]||1),sw=tussen(S.s[0],S.s[1],S.s[2]||1),aw=tussen(S.a[0],S.a[1],S.a[2]||5);
+  const W=naarSI(Fw,eF)*sw*Math.cos(aw*Math.PI/180);
+  const eW=W>=1e7?'MJ':W>=1e5?'kJ':'J';
+  const vals={F:{w:Fw,e:eF,g:'F'},s:{w:sw,e:'m',g:'s'},a:{w:aw,e:'°',g:'alfa'},W:{w:netjes(rond(vanSI(W,eW),3),eW),e:eW,g:'W'}};
+  let z={W:S.W,F:S.F_,s:S.s_}[onb];
+  const data=[];
+  z=z.replace(/\{(F|s|a|W)\}/g,(_,k)=>{data.push(vals[k]);return `{${data.length-1}}`;});
+  const zin=[S.intro,z];
+  sterkeAfleider(nv,data,zin,S.sterk);
+  const vraag={W:`Bereken de arbeid die ${S.wie==='De sleepboot'?'de sleepboot':S.wie} verricht`,F:'Bereken de kracht',s:'Bereken de afstand'}[onb];
+  return maakOpgave({familie:'arbeidHoek',nv,zin,data,onb,vraagzin:vraag,gevraagdE:vals[onb==='W'?'W':onb].e,keten:[{f:'arbeidHoek',onb}],invul:{}});
+}
+
 // Zet de opgave in elkaar en reken het antwoord uit met de getallen zoals ze in de tekst staan.
 function maakOpgave(o){
   const q0={reken:o.reken||null};
@@ -1686,6 +1733,7 @@ export const FAMILIES=[
   {id:'boyle',titel:'Wet van Boyle',formule:'boyle',desc:'Druk en volume van een gas bij gelijke temperatuur.',gen:genBoyle},
   {id:'eenparig',titel:'Eenparig versnelde beweging',formule:'eenparig',desc:'Hoe ver kom je als je steeds sneller gaat?',gen:genEenparig},
   {id:'omtrek',titel:'Omtreksnelheid',formule:'omtrek',desc:'Hoe snel gaat de rand van een draaiend wiel of schijf?',gen:genOmtrek},
+  {id:'arbeidHoek',titel:'Arbeid onder een hoek',formule:'arbeidHoek',desc:'Arbeid als je schuin aan een touw of stang trekt.',gen:genArbeidHoek},
 ];
 // Kan dit onderwerp op dit niveau? (warmte en E_k/E_z staan niet in de basis-Binas)
 export const beschikbaar=(fam,nv)=>{const f=FAMILIES.find(x=>x.id===fam);return !f||inBinas(f.formule,nv);};
@@ -1706,6 +1754,7 @@ export function maakVraag(familie,nv,opties={}){
 /* ---------- tekst van de opgave ---------- */
 export function gegevenTekst(d){
   if(d.stil)return 'vanuit stilstand';
+  if(d.e==='°')return `${nl(d.w)}°`;
   return d.e?`${nl(d.w)} ${d.e}`:nl(d.w);
 }
 // Geeft stukken: {t:'tekst'} of {i:index} zodat de pagina de getallen kan markeren.
@@ -1725,7 +1774,8 @@ export function groothedenKeuze(q){
     golf:['v','f','lam','Tt','s','t'],lens:['fb','vv','bb','N','h','l'],
     schakeling:['R1','R2','Rv','R','U','I'],draad:['R','rhoR','l','A','U','I'],vloeistofdruk:['p','rho','h','g','F','A','V'],
     chemisch:['Ech','rV','rm','V','m','eta','Enut','Ein','t'],veer:['Cv','F','Fz','u','m','l'],gravitatie:['Fg','m','Mp','r','G','v','t'],boyle:['p1','p2','V1','V2','T'],
-    eenparig:['s','vb','ve','a','t','v','m'],omtrek:['v','d','n','f','l','t']}[q.familie];
+    eenparig:['s','vb','ve','a','t','v','m'],omtrek:['v','d','n','f','l','t'],
+    arbeidHoek:['W','F','s','alfa','Fz','m','t']}[q.familie];
   // havo/vwo schrijft r, N en Q waar de vmbo-Binas l, n en C schrijft
   if(niveau(q.nv).binas==='b7'){const om={l1:'r1',l2:'r2',np:'Np',ns:'Ns',Cap:'Ql',Rv:'Rtot'};basis.forEach((k,i)=>{if(om[k])basis[i]=om[k];});}
   if(q.familie==='rendement'){const bk=niveau(q.nv).binas;basis.push(...{basis:['Enut','Etot'],kgt:['Eaf','Eop'],b7:['Enut','Ein']}[bk]);}
@@ -1987,8 +2037,8 @@ const TOK={'v<sub>eind</sub>':'ve','v<sub>e</sub>':'ve','v<sub>begin</sub>':'vb'
   'E<sub>k</sub>':'Ek','E<sub>z</sub>':'Ez','E<sub>nuttig</sub>':'Enut','E<sub>totaal</sub>':'Etot','E<sub>af</sub>':'Eaf','E<sub>op</sub>':'Eop','E<sub>in</sub>':'Ein',
   'T<sub>e</sub>':'Te','T<sub>b</sub>':'Tb','ΔT':'dT','η':'eta','T':'Tt',
   'F<sub>res</sub>':'F','F<sub>g</sub>':'Fg','E<sub>ch</sub>':'Ech','r<sub>V</sub>':'rV','r<sub>m</sub>':'rm','p<sub>1</sub>':'p1','p<sub>2</sub>':'p2','V<sub>1</sub>':'V1','V<sub>2</sub>':'V2','R<sub>1</sub>':'R1','R<sub>2</sub>':'R2','R<sub>v</sub>':'Rv','R<sub>tot</sub>':'Rtot','N<sub>lin</sub>':'N','F<sub>1</sub>':'F1','F<sub>2</sub>':'F2','l<sub>1</sub>':'l1','l<sub>2</sub>':'l2','r<sub>1</sub>':'r1','r<sub>2</sub>':'r2',
-  'U<sub>p</sub>':'Up','U<sub>s</sub>':'Us','n<sub>p</sub>':'np','n<sub>s</sub>':'ns','N<sub>p</sub>':'Np','N<sub>s</sub>':'Ns','λ':'lam','C':'Cap'};
-const TOK_RE=/v<sub>(?:eind|begin|e|b)<\/sub>|F<sub>(?:z|res|1|2|g)<\/sub>|E<sub>(?:k|z|nuttig|totaal|af|op|in|ch)<\/sub>|r<sub>[Vm]<\/sub>|[pV]<sub>[12]<\/sub>|T<sub>(?:e|b)<\/sub>|[lr]<sub>[12]<\/sub>|U<sub>[ps]<\/sub>|[nN]<sub>[ps]<\/sub>|R<sub>(?:1|2|v|tot)<\/sub>|N<sub>lin<\/sub>|Δv|Δt|ΔT|ρ|η|λ|\b[svtaFWmgVpAPEUIRlbhcQfTCMGurdn]\b/g;
+  'U<sub>p</sub>':'Up','U<sub>s</sub>':'Us','n<sub>p</sub>':'np','n<sub>s</sub>':'ns','N<sub>p</sub>':'Np','N<sub>s</sub>':'Ns','λ':'lam','C':'Cap','α':'alfa'};
+const TOK_RE=/v<sub>(?:eind|begin|e|b)<\/sub>|F<sub>(?:z|res|1|2|g)<\/sub>|E<sub>(?:k|z|nuttig|totaal|af|op|in|ch)<\/sub>|r<sub>[Vm]<\/sub>|[pV]<sub>[12]<\/sub>|T<sub>(?:e|b)<\/sub>|[lr]<sub>[12]<\/sub>|U<sub>[ps]<\/sub>|[nN]<sub>[ps]<\/sub>|R<sub>(?:1|2|v|tot)<\/sub>|N<sub>lin<\/sub>|Δv|Δt|ΔT|ρ|η|λ|α|\b[svtaFWmgVpAPEUIRlbhcQfTCMGurdn]\b/g;
 // Splitst een formule (html) in tekst en symbolen.
 export function tokens(html,f){
   const out=[];let last=0,eigen=(f&&FORMULES[f]&&FORMULES[f].tok)||{};
