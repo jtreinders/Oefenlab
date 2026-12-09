@@ -9,7 +9,7 @@ const W=(id,rtti,ld,q,a,uitleg)=>({id,rtti,ld,type:'woord',q,a:Array.isArray(a)?
 
 TOETSLAB.add({
  id:'nederlands-stijl', vak:'nederlands', titel:'Nederlands: woorden en stijl (leerjaar 2)', jaren:[2], niveaus:['vmbo-gt','havo'],
- omschrijving:'Woordvorming (samenstelling en afleiding), beeldspraak, stijlfiguren, stijlfouten en stijlfiguren in gedichten.',
+ omschrijving:'Woordvorming (samenstelling en afleiding), beeldspraak, stijlfiguren, stijlfouten, stijlfiguren in gedichten en nieuwe taal.',
  foutsoorten:{
   letterlijk:{t:'Je neemt beeldspraak letterlijk',tip:'Vraag je af wat het beeld en het echte ding gemeen hebben.'},
   object:{t:'Je haalt vergelijking en metafoor door elkaar',tip:'Staat het echte ding (het object) er ook bij? Dan is het een vergelijking, ook zonder als.'},
@@ -20,6 +20,7 @@ TOETSLAB.add({
   {id:'stijlfiguren',t:'Je kunt opsomming, opsomming in drieën, drieslag, climax, overdrijving en tegenstelling herkennen.',lab:L('stijlfiguren','Stijlfiguren')},
   {id:'stijlfouten',t:'Je kunt een pleonasme, tautologie en contaminatie herkennen en verbeteren.',lab:L('stijlfouten','Stijlfouten')},
   {id:'gedichten',t:'Je kunt beeldspraak en stijlfiguren herkennen in een gedicht.',lab:['../nederlands/stijlfiguren-in-gedichten/index.html?tab=uitleg','Oefen dit in het lab Stijlfiguren in gedichten']},
+  {id:'taalvarianten',t:'Je kunt taalvarianten (dialect, vaktaal, jongerentaal, straattaal, fantasietaal) en soorten neologismen herkennen.',lab:L('nieuwe-taal','Nieuwe taal')},
  ],
  vragen:[
  /* ---------- woordvorming ---------- */
@@ -56,6 +57,12 @@ TOETSLAB.add({
  {id:'st27',rtti:'T2',ld:'gedichten',type:'mc',q:'Hélène Swarth schrijft over een traan: <i>Een parel van liefde op uw aanschijn.</i> Welke beeldspraak is <i>een parel van liefde</i>?',opts:['metafoor','vergelijking','personificatie'],a:0,ftag:{1:'object'},uitleg:'Alleen het beeld (een parel) staat er. Het object (een traan) moet je zelf bedenken: metafoor.'},
  {id:'st28',rtti:'T2',ld:'gedichten',type:'mc',q:'Welk stijlfiguur staat in deze regels van Hélène Swarth?<br><i>Haar schoon was uit den hemel,<br>Haar hartje uit de hel.</i>',opts:['tegenstelling','climax','opsomming'],a:0,uitleg:'Hemel en hel staan tegenover elkaar: ze is mooi, maar haar hart is slecht.'},
  {id:'st29',rtti:'I',ld:'gedichten',type:'mc',q:'Herman Gorter schrijft: <i>Eerst zacht, toen luider en luider</i>. Welk stijlfiguur is dat, en waarom?',opts:['Climax: het geluid wordt steeds sterker.','Tegenstelling: zacht staat tegenover luid.','Herhaling: luider staat er twee keer.'],a:0,uitleg:'Er staat ook een herhaling in, maar het belangrijkste is dat het geluid oploopt: een climax.'},
+ /* ---------- nieuwe taal ---------- */
+ {id:'st30',rtti:'R',ld:'taalvarianten',type:'mc',q:'Wat is een <b>neologisme</b>?',opts:['Een nieuw woord of een bestaand woord met een nieuwe betekenis.','Een woord uit een dialect.','Een woord dat niemand meer gebruikt.'],a:0,uitleg:'Neo = nieuw, logos = woord. Ook een bestaand woord met een nieuwe betekenis telt mee.'},
+ {id:'st31',rtti:'T1',ld:'taalvarianten',type:'koppel',q:'Koppel elk voorbeeld aan de taalvariant.',paren:[['Houdoe! (Brabant)','dialect'],['De patiënt heeft een fractuur.','vaktaal'],['Ik heb geen doekoe meer.','straattaal']],p:2,uitleg:'Een streek: dialect. Een beroep: vaktaal. Jongerentaal met woorden uit andere talen (doekoe komt uit het Sranan): straattaal.'},
+ {id:'st32',rtti:'T1',ld:'taalvarianten',type:'mc',q:'Wat voor neologisme is <b>groepsapp</b>?',opts:['samenstelling','afleiding','ontlening','betekenisverandering'],a:0,uitleg:'Groep + app: twee bestaande woorden aan elkaar.'},
+ {id:'st33',rtti:'T2',ld:'taalvarianten',type:'mc',q:'Vroeger was een <i>tablet</i> alleen een pil. Wat voor neologisme is <i>tablet</i> (het apparaat)?',opts:['betekenisverandering','ontlening','samenstelling','afleiding'],a:0,uitleg:'Het woord bestond al, maar kreeg een nieuwe betekenis.'},
+ {id:'st34',rtti:'I',ld:'taalvarianten',type:'mc',q:'Je schrijft een sollicitatiebrief voor een bijbaan. Welke taal gebruik je?',opts:['standaardtaal','jongerentaal','straattaal'],a:0,uitleg:'Standaardtaal kun je altijd en overal gebruiken, en past bij een formele brief.'},
  ]
 });
 })();

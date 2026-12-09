@@ -542,6 +542,14 @@ window.ONDERDELEN = [
 
   {
     vak: "nederlands", onderwerp: "spelling",
+    titel: "Nieuwe taal", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Houdoe, doekoe, cringe en groepsapp: herken dialect, jongerentaal, straattaal en nieuwe woorden. Leerjaar 2.",
+    plaatje: "img/nederlands-nieuwe-taal.jpg",
+    bestand: "nederlands/spelling/nieuwe-taal.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "spelling",
     titel: "Stijlfouten", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
     tekst: "Een ronde bal, blij en verheugd, kost duur: pleonasme, tautologie of contaminatie? Leerjaar 2.",
     plaatje: "img/nederlands-stijlfouten.jpg",
