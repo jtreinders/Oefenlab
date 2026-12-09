@@ -116,7 +116,7 @@ const inhoud = kandidaat('rk.m.040', ['cilinder', 'kegel', 'bol'], (tier, varian
     `Gebruik straal ${r} cm${bol ? '' : ` en hoogte ${h} cm`}. De formule geeft ongeveer ${toon(waarde)} cm³.`);
 });
 
-const opslag = kandidaat('rk.m.041', ['conventie', 'omrekenen'], (tier, variant, trek) => {
+const opslag = kandidaat('rk.m.041', ['conventie', 'omrekenen'], (tier, variant, trek, herzien) => {
   const binair = trek(0, 1) === 1;
   const index = trek(0, Math.min(2, tier - 1));
   const groot = (binair ? ['KiB', 'MiB', 'GiB'] : ['kB', 'MB', 'GB'])[index];
@@ -132,6 +132,19 @@ const opslag = kandidaat('rk.m.041', ['conventie', 'omrekenen'], (tier, variant,
       optie(binair ? 'Binair' : 'Decimaal'), hint, conventie);
   }
   const terug = tier > 1 && trek(0, 1) === 1;
+  if (herzien && tier >= 4) {
+    const eenheden = binair ? ['B', 'KiB', 'MiB', 'GiB'] : ['B', 'kB', 'MB', 'GB'];
+    const stappen = tier - 2;
+    const [eerste, laatste] = [eenheden[0], eenheden[stappen]];
+    const totaalFactor = factor ** stappen;
+    const [bron, doel] = terug ? [eerste, laatste] : [laatste, eerste];
+    const waarde = terug ? aantal : aantal * totaalFactor;
+    const hint = `Gebruik ${stappen} stappen. ${terug ? 'Deel bij iedere stap door' : 'Vermenigvuldig bij iedere stap met'} ${factor}.`;
+    const koppel = `Van klein naar groot zijn de eenheden ${eenheden.slice(0, stappen + 1).join(', ')}. Per stap geldt factor ${factor}.`;
+    return antwoord(variant, `${koppel} Hoeveel ${doel} is ${toon(terug ? aantal * totaalFactor : aantal)} ${bron}?`,
+      getal('waarde', `Capaciteit in ${doel}`, hint), waarde, hint,
+      `Over ${stappen} stappen is de factor ${factor}^${stappen}. De capaciteit is ${toon(waarde)} ${doel}.`);
+  }
   const hint = terug ? 'Van een kleinere naar een grotere eenheid deel je door het aantal per stap.'
     : 'Van een grotere naar een kleinere eenheid vermenigvuldig je met het aantal per stap.';
   return antwoord(variant, `${conventie} Hoeveel ${terug ? groot : klein} is ${toon(terug ? aantal * factor : aantal)} ${terug ? klein : groot}?`,

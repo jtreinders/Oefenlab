@@ -18,7 +18,7 @@ const definities = [
   ['rk.m.037', 'Pythagoras toepassen', ['rk.g.048', 'rk.m.026'], ['Eenvoudige gehele drietallen', 'Andere gehele drietallen', 'Grotere zijden', 'Benaderen met een wortel', 'Eenheden omrekenen en benaderen'], 'vmbo-kb/gt'],
   ['rk.m.038', 'Goniometrische verhoudingen gebruiken', ['rk.m.037'], ['Verhouding kiezen en meten in graden', 'Andere scherpe hoeken', 'Zijden en inverse verhouding', 'Ook de noemer berekenen', 'Ook tangens groter dan 1'], 'vmbo-kb/gt'],
   ['rk.m.040', 'Inhoud van ronde en puntige lichamen', ['rk.m.039', 'rk.m.018'], ['Gegeven straal en formule', 'Groter grondvlak', 'Ook gegeven diameter', 'Grotere afmetingen', 'Ruimer maatbereik']],
-  ['rk.m.041', 'Digitale opslagmaten interpreteren', ['rk.m.003'], ['Bytes en de eerste stap', 'Ook naar grotere eenheid', 'Halve eenheden', 'Meer opslagcapaciteit', 'Groter maatbereik']],
+  ['rk.m.041', 'Digitale opslagmaten interpreteren', ['rk.m.003'], ['Bytes en de eerste stap', 'Ook naar grotere eenheid', 'Halve eenheden', 'Reken over twee eenheidsstappen', 'Reken over drie eenheidsstappen']],
 ];
 
 export const ruimteRows = definities.map(([id, label, prerequisites, tiers, leerweg]) => ({

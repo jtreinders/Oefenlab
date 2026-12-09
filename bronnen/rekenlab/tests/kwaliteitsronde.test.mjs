@@ -252,3 +252,13 @@ test('Bij gelijke oppervlakte of omtrek verraadt de keuzevolgorde het tegenvoorb
   }
   assert.ok(posities.size > 1);
 });
+
+test('Opslagmaten kunnen in beide richtingen over meerdere voorvoegsels worden omgerekend', () => {
+  const byteFactor = {B:1, kB:10 ** 3, MB:10 ** 6, GB:10 ** 9, KiB:2 ** 10, MiB:2 ** 20, GiB:2 ** 30};
+  for (const tier of [4, 5]) for (let seed = 0; seed < 24; seed++) {
+    const q = generate({skillId: 'rk.m.041', variant: 'omrekenen', tier, seed});
+    const [, doel, maat, bron] = q.prompt.match(/Hoeveel (\w+) is ([\d,]+) (\w+)/);
+    const waarde = Number(maat.replace(',', '.')) * byteFactor[bron] / byteFactor[doel];
+    assert.equal(check(q, {waarde}).correct, true);
+  }
+});
