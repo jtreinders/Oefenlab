@@ -126,12 +126,12 @@ function tekenLabtafel(){
     if(E==='licht')svg+=`<path d="M99 84 L155 69 V151 L99 132 Z" fill="#f2c947" opacity=".17"/>${[0,1,2].map(i=>`<path d="M103 ${92+i*14} H151" stroke="#ba7918" stroke-width="1.5" stroke-dasharray="6 4"/>`).join('')}`+T(61,251,'lamp',{a:'middle',s:12});
   }
   svg+=T(16,22,groot(s.naam),{w:700,s:14})+T(16,40,[s.f,B.verberg?'energie: ?':''].filter(Boolean).join(' · '),{s:12});
-  svg+=k?T(344,250,r.soort==='niets'?'er gebeurt niets':r.soort==='verbranding'?'verbranding':`${r.lyse}`,{a:'end',w:700,s:13,c:'#6d28d9'}):'';
+  svg+=k?T(344,E==='stroom'?54:250,r.soort==='niets'?'er gebeurt niets':r.soort==='verbranding'?'verbranding':`${r.lyse}`,{a:'end',w:700,s:13,c:'#6d28d9'}):'';
   return [svg+'</svg>',`${groot(s.naam)}, ${e.naam}. ${k?r.uitleg:'Nog niet gestart.'}`];
 }
 function tekenAantonen(){
   const g=K.GASSEN.find(x=>x.id===B.gas),t=K.TESTEN.find(x=>x.id===B.test),r=K.test(B.gas,B.test),k=B.klaar,TT=B.verberg?'?':B.test;let svg=werkblad;
-  svg+=statief(24,60,98)+reageerbuis(60,60,`<rect x="62" y="60" width="32" height="140" fill="#eef6fb"/>`)+T(78,48,g.naam,{a:'middle',w:700,s:13});
+  svg+=statief(24,60,98)+reageerbuis(60,60,`<rect x="62" y="60" width="32" height="140" fill="#eef6fb"/>`)+T(78,214,g.naam,{a:'middle',w:700,s:13});
   if(TT==='spaander'){svg+=`<path d="M200 40 L81 82" stroke="#b07a45" stroke-width="6" stroke-linecap="round"/><circle class="${k&&r.positief?'flak':''}" cx="81" cy="82" r="${k&&r.positief?11:k&&B.gas!=='lucht'?0:6}" fill="#f97316"/>`;}
   if(TT==='lucifer'){svg+=`<path d="M210 30 L118 54" stroke="#b07a45" stroke-width="4"/>`+(k&&r.positief?T(140,40,'plop!',{w:700,s:20,c:'#c2410c'}):'')+vlam(116,58,.35);}
   if(TT==='kalkwater'||TT==='kopersulfaat'){
