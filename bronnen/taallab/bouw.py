@@ -31,7 +31,7 @@ TALEN = {
     'duits': _taal('de', 'Duitse', 'Duits'),
     # Nederlands: spelling en werkwoordspelling, in een eigen map (de grammatica van Nederlands is het Grammaticalab).
     'nederlands': {'taal': 'nl', 'bijv': 'Nederlandse', 'naam': 'Nederlands', 'map': 'spelling', 'sub': 'Spelling en formuleren', 'van': 'spelling en formuleren',
-                   'alles': 'Spelling en formuleren: alles', 'alles_van': 'spelling, werkwoordspelling en formuleren', 'andere': 'spelling, werkwoordspelling en formuleren',
+                   'alles': 'Spelling en formuleren: alles', 'alles_van': 'spelling, werkwoordspelling, zinsbouw en formuleren', 'andere': 'spelling, werkwoordspelling, zinsbouw en formuleren',
                    'invullen': 'Extra spaties tellen niet mee. Hoofdletters tellen niet mee, behalve bij het onderdeel Hoofdletters en leestekens. Een spelfout telt als fout; de feedback laat het goede antwoord en de regel zien.'},
 }
 
@@ -110,6 +110,8 @@ LABS = [
     ('nederlands', 'koppelteken', 'Woorden en zinnen', 'Koppelteken en weglatingsstreepje', 'zee-egel, in- en uitgang', 'Oefen het koppelteken (zee-egel, A4-formaat, Noord-Italië, ex-voorzitter) en het weglatingsstreepje (in- en uitgang). Leerjaar 2. Met uitleg en drie stappen.'),
     ('nederlands', 'tussenletters', 'Woorden en zinnen', 'Tussenletters in samenstellingen', 'kapperszaak, lampenkap, zonnebloem', 'Oefen de tussenletters in samenstellingen: tussen-s, -en- en -e-. Kapperszaak of kapperzaak? Pannenkoek of pannekoek? Leerjaar 2. Met uitleg en drie stappen.'),
     ('nederlands', 'aan-elkaar-of-los', 'Woorden en zinnen', 'Aan elkaar of los?', 'één klemtoon of twee', 'Oefen wanneer je woorden aan elkaar of los schrijft: samenstellingen, hiervoor, zevenhonderd, kennismaken. Leerjaar 2. Met uitleg en drie stappen.'),
+    ('nederlands', 'soorten-werkwoorden', 'Zinsbouw', 'Soorten werkwoorden', 'zelfstandig, hulp- of koppelwerkwoord', 'Oefen de soorten werkwoorden: zelfstandig werkwoord, hulpwerkwoord en koppelwerkwoord. Leerjaar 2. Met uitleg en drie stappen.'),
+    ('nederlands', 'naamwoordelijk-gezegde', 'Zinsbouw', 'Naamwoordelijk gezegde', 'koppelwerkwoord + naamwoordelijk deel', 'Oefen het naamwoordelijk gezegde: werkwoordelijk of naamwoordelijk, het naamwoordelijk deel en het hele gezegde. Leerjaar 2. Met uitleg en drie stappen.'),
     ('nederlands', 'de-het', 'Formuleren', 'De- en het-woorden', 'mannelijk, vrouwelijk of onzijdig', 'Oefen de- en het-woorden: woordgeslacht, meervoud, verkleinwoorden en woorden op -ing en -heid. Met uitleg en drie stappen.'),
     ('nederlands', 'verwijswoorden', 'Formuleren', 'Verwijswoorden', 'die, dat, deze, dit', 'Oefen de verwijswoorden die, dat, deze en dit: waar wijst het woord naar terug? Met uitleg en drie stappen.'),
     ('nederlands', 'trappen-van-vergelijking', 'Formuleren', 'Trappen van vergelijking', 'groter dan, even groot als', 'Oefen de trappen van vergelijking en het gebruik van als en dan. Met uitleg en drie stappen.'),

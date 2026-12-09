@@ -10,7 +10,7 @@ const W=(id,rtti,ld,q,a,uitleg)=>({id,rtti,ld,type:'woord',q,a:Array.isArray(a)?
 
 TOETSLAB.add({
  id:'nederlands-grammatica', vak:'nederlands', titel:'Nederlands: woordsoorten en zinsdelen', jaren:[1,2], niveaus:['vmbo-bk','vmbo-gt','havo'],
- omschrijving:'Zelfstandig naamwoord, lidwoord, bijvoeglijk naamwoord, voornaamwoord, persoonsvorm, werkwoordelijk gezegde, onderwerp, lijdend en meewerkend voorwerp.',
+ omschrijving:'Zelfstandig naamwoord, lidwoord, bijvoeglijk naamwoord, voornaamwoord, persoonsvorm, werkwoordelijk gezegde, onderwerp, lijdend en meewerkend voorwerp. Leerjaar 2: soorten werkwoorden en het naamwoordelijk gezegde.',
  foutsoorten:{
   hoofdletter:{t:'Je kijkt alleen naar de hoofdletter',tip:'Een hoofdletter alleen is geen bewijs. Kijk wat het woord doet in de zin.'},
   bijwoord:{t:'Je haalt bijvoeglijk naamwoord en bijwoord door elkaar',tip:'Een bijvoeglijk naamwoord zegt iets over een zelfstandig naamwoord. Zegt het woord iets over het werkwoord, dan is het een bijwoord.'},
@@ -26,6 +26,8 @@ TOETSLAB.add({
   {id:'vz',t:'Je kunt voorzetsels herkennen, zoals in, op, naar, met en van.',lab:L('voorzetsel','voorzetsel')},
   {id:'tw',t:'Je kunt telwoorden herkennen en zeggen of het een hoofd- of rangtelwoord is, bepaald of onbepaald.',lab:L('telwoord','telwoord')},
   {id:'vg',t:'Je kunt voegwoorden herkennen, zoals en, of, maar en dan.',lab:L('voegwoord','voegwoord')},
+  {id:'soortww',t:'Je kunt zelfstandige werkwoorden, hulpwerkwoorden en koppelwerkwoorden herkennen.',lab:['../nederlands/spelling/soorten-werkwoorden.html?tab=uitleg','Oefen dit in het lab Soorten werkwoorden']},
+  {id:'ng',t:'Je kunt een naamwoordelijk gezegde herkennen en het naamwoordelijk deel aanwijzen.',lab:['../nederlands/spelling/naamwoordelijk-gezegde.html?tab=uitleg','Oefen dit in het lab Naamwoordelijk gezegde']},
   {id:'pv',t:'Je kunt de persoonsvorm vinden met de tijdproef, de getalproef of de vraagproef.',lab:L('persoonsvorm','persoonsvorm')},
   {id:'wg',t:'Je kunt het hele werkwoordelijk gezegde vinden.',lab:L('werkwoordelijk-gezegde','werkwoordelijk gezegde')},
   {id:'og',t:'Je kunt het hele onderwerp vinden met de vraag: wie of wat + gezegde?',lab:L('onderwerp','onderwerp')},
@@ -126,6 +128,20 @@ TOETSLAB.add({
  {id:'gn70',rtti:'T1',ld:'vg',type:'mm',q:'Welke woorden zijn voegwoorden in: “Sem en Lotte kiezen pizza of pasta.”?',opts:['Sem','en','kiezen','pizza','of','pasta'],a:[1,4],uitleg:'En verbindt Sem en Lotte, of verbindt pizza en pasta.'},
  {id:'gn71',rtti:'T2',ld:'vg',type:'mc',q:'In welke zin is <b>maar</b> een voegwoord?',opts:['Het is koud maar zonnig.','Pak maar een koekje.','Ik heb maar twee euro.'],a:0,vast:1,uitleg:'Alleen in de eerste zin verbindt maar twee delen (koud en zonnig). In de andere zinnen is maar een bijwoord.'},
  {id:'gn72',rtti:'R',ld:'vg',type:'mc',q:'Welk woord is een voegwoord in: “Mijn zus is ouder dan ik.”?',opts:['dan','ouder','is','ik'],a:0,uitleg:'Dan bij een vergelijking is een voegwoord.'},
+ /* ---------- leerjaar 2: soorten werkwoorden ---------- */
+ {id:'gn73',rtti:'R',ld:'soortww',type:'mc',q:'Wat voor werkwoord is <b>heb</b> in: “Ik heb mijn huiswerk gemaakt.”?',opts:['hulpwerkwoord','zelfstandig werkwoord','koppelwerkwoord'],a:0,uitleg:'Heb helpt het voltooid deelwoord gemaakt. Dan is het een hulpwerkwoord.'},
+ {id:'gn74',rtti:'T1',ld:'soortww',type:'koppel',q:'Koppel elke zin aan de soort van het werkwoord <b>is</b>.',paren:[['Mijn moeder is boos.','koppelwerkwoord'],['Mijn moeder is gevallen.','hulpwerkwoord'],['Mijn moeder is thuis.','zelfstandig werkwoord']],p:2,uitleg:'Boos is een eigenschap: koppelwerkwoord. Gevallen is een voltooid deelwoord: hulpwerkwoord. Thuis is een plaats: zelfstandig werkwoord.'},
+ {id:'gn75',rtti:'T1',ld:'soortww',type:'mm',q:'Welke woorden zijn hulpwerkwoorden in: “Wij hebben de film niet kunnen zien.”?',opts:['hebben','film','kunnen','zien'],a:[0,2],uitleg:'Zien is het zelfstandig werkwoord. Hebben en kunnen helpen: hulpwerkwoorden.'},
+ {id:'gn76',rtti:'T2',ld:'soortww',type:'mc',q:'In welke zin is <b>wordt</b> een koppelwerkwoord?',opts:['Het wordt koud.','Het huis wordt geverfd.','De taart wordt gebakken.'],a:0,vast:1,uitleg:'Koud is een eigenschap van het onderwerp. Bij een voltooid deelwoord (geverfd, gebakken) is wordt een hulpwerkwoord.'},
+ {id:'gn77',rtti:'I',ld:'soortww',type:'mc',q:'Saar zegt: “In <i>Zij lijkt op haar vader</i> is lijkt een koppelwerkwoord.” Klopt dat?',opts:['Nee, lijken op is een zelfstandig werkwoord.','Ja, lijken is altijd een koppelwerkwoord.','Nee, lijkt is een hulpwerkwoord.'],a:0,uitleg:'Op haar vader is geen eigenschap van het onderwerp. Lijken op is hier een zelfstandig werkwoord.'},
+ W('gn78','T1','soortww','Typ het koppelwerkwoord in: “Mijn opa is vroeger bakker geweest.”','geweest','Geweest koppelt opa aan bakker. Is is hier een hulpwerkwoord.'),
+ /* ---------- leerjaar 2: naamwoordelijk gezegde ---------- */
+ {id:'gn79',rtti:'R',ld:'ng',type:'mc',q:'Welk gezegde staat in: “De soep is heet.”?',opts:['naamwoordelijk gezegde','werkwoordelijk gezegde'],a:0,uitleg:'Is is een koppelwerkwoord en heet is een eigenschap van de soep. Samen: naamwoordelijk gezegde.'},
+ {id:'gn80',rtti:'T1',ld:'ng',type:'mc',q:'In welke zin staat een <b>werkwoordelijk</b> gezegde?',opts:['Ons huis is verkocht.','Ons huis is groot.','Ons huis blijft wit.'],a:0,vast:1,uitleg:'Is + voltooid deelwoord (verkocht) is een werkwoordelijk gezegde. Groot en wit zijn eigenschappen: naamwoordelijk.'},
+ W('gn81','T1','ng','Typ het naamwoordelijk deel in: “Mijn zus wordt later dokter.”','dokter','Wordt koppelt mijn zus aan dokter. Later hoort niet bij het naamwoordelijk deel.'),
+ {id:'gn82',rtti:'T1',ld:'ng',type:'mm',q:'Welke woorden horen bij het naamwoordelijk gezegde in: “Zij wil later kapper worden.”?',opts:['Zij','wil','later','kapper','worden'],a:[1,3,4],uitleg:'Het naamwoordelijk gezegde bestaat uit alle werkwoorden (wil, worden) en het naamwoordelijk deel (kapper). Later hoort er niet bij.'},
+ {id:'gn83',rtti:'T2',ld:'ng',type:'mc',q:'Welk gezegde staat in: “Wij zijn in Spanje.”?',opts:['werkwoordelijk gezegde','naamwoordelijk gezegde'],a:0,uitleg:'In Spanje is een plaats, geen eigenschap. Zijn is hier een zelfstandig werkwoord, dus het gezegde is werkwoordelijk.'},
+ {id:'gn84',rtti:'I',ld:'ng',type:'mc',q:'Ravi zegt: “In <i>De appels worden geplukt</i> staat een naamwoordelijk gezegde, want worden is een koppelwerkwoord.” Klopt dat?',opts:['Nee, worden is hier een hulpwerkwoord bij geplukt.','Ja, worden is altijd een koppelwerkwoord.','Ja, geplukt is het naamwoordelijk deel.'],a:0,uitleg:'Geplukt is een voltooid deelwoord. Worden + voltooid deelwoord is een werkwoordelijk gezegde.'},
  ]
 });
 })();
