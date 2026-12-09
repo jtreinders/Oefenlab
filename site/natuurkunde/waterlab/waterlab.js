@@ -73,11 +73,18 @@ const V = {
 };
 let S = maakWater('ijs');
 let faseModel=maakFaseModel(20), fasenWeergave='brander', modelTijd=0;
-let plateau = {};
+let plateau = {}, waargenomen = [], huidigVlak = null;
+const OVERGANG = {
+  smelten: {T: 0, vraag: 'Het ijs begint te smelten.', wacht: 'Laat het ijs smelten. Kijk naar de thermometer en het diagram.',
+    uitleg: 'De warmte maakt watermoleculen los uit hun vaste patroon. Ze bewegen dan langs elkaar. Kijk in het vergrootglas hoe het ijs vloeibaar water wordt, terwijl de temperatuur gelijk blijft.'},
+  koken: {T: 100, vraag: 'Het water kookt.', wacht: 'Laat het water koken. Kijk naar de thermometer en het diagram.',
+    uitleg: 'De warmte maakt watermoleculen los uit de vloeistof. In de dampbellen zitten ze verder uit elkaar. Richt het vergrootglas op de lucht erboven: daar zie je hoe vrij ze bewegen. De temperatuur blijft gelijk.'},
+};
+const MIN_VLAK = 18; // seconden modeltijd: wacht tot er een zichtbaar horizontaal stuk ligt
 const BELLEN = [], PLOF = [], WOLK = [];
 let luchtVoorraad = 1;
 function nieuwWater(soort) {
-  S = maakWater(soort); plateau = {}; BELLEN.length = 0; PLOF.length = 0; WOLK.length = 0;
+  S = maakWater(soort); plateau = {}; waargenomen = []; huidigVlak = null; BELLEN.length = 0; PLOF.length = 0; WOLK.length = 0;
   luchtVoorraad = soort === 'water' || soort === 'ijs' || soort === 'ijs0' ? 1 : 0.15;
 }
 
@@ -397,6 +404,8 @@ const D = {x0: 46, x1: 528, y0: 160, y1: 14};
 function tekenGrafiek() {
   const g = V.graf;
   $('#diagramvak').hidden = g.verberg;
+  const branderproef = bijVrijeBranderproef();
+  tekenObservaties(branderproef);
   if (g.verberg) return;
   let pts, tMax, lo = -20, hi = 110, nu = null;
   if (g.modus === 'vast' && g.curve) { pts = g.curve.pts; tMax = g.curve.tMax; lo = g.curve.lo; hi = g.curve.hi; }
@@ -411,11 +420,43 @@ function tekenGrafiek() {
   s += `<text x="${D.x0 - 6}" y="${D.y1 - 2}" text-anchor="end">°C</text><text x="${D.x1}" y="${D.y0 - 6}" text-anchor="end">tijd (min) →</text></g>`;
   s += `<line x1="${D.x0}" y1="${D.y0}" x2="${D.x1}" y2="${D.y0}" stroke="${INK}" stroke-width="1.4"/><line x1="${D.x0}" y1="${D.y0}" x2="${D.x0}" y2="${D.y1}" stroke="${INK}" stroke-width="1.4"/>`;
   if (pts.length > 1) s += `<polyline points="${pts.map(([t, T]) => `${X(t).toFixed(1)},${Y(T).toFixed(1)}`).join(' ')}" fill="none" stroke="${vakKleur()}" stroke-width="2.4" stroke-linejoin="round"/>`;
+  if (branderproef) for (const p of waargenomen) {
+    if (p.eind - p.begin < MIN_VLAK) continue;
+    const {T} = OVERGANG[p.fase], x1 = X(p.begin), x2 = X(p.eind), y = Y(T);
+    const tx = Math.max(D.x0 + 46, Math.min(D.x1 - 46, (x1 + x2) / 2));
+    s += `<line data-fasevlak="${p.fase}" x1="${x1}" x2="${x2}" y1="${y}" y2="${y}" stroke="${vakKleur()}" stroke-width="5" stroke-linecap="round"/>
+      <text x="${tx}" y="${T === 100 ? y + 16 : y - 9}" font-size="12" text-anchor="middle" fill="${INK}" font-weight="700">${p.fase}: ${T} °C</text>`;
+  }
   if (nu) s += `<circle cx="${X(nu[0]).toFixed(1)}" cy="${Y(nu[1]).toFixed(1)}" r="4" fill="#d0342c" stroke="${INK}" stroke-width="1"/>`;
-  if (g.modus === 'live' && g.plateauNamen) for (const T of Object.keys(plateau).map(Number)) { const p = plateau[T]; if (p.eind - p.begin > 40) {
+  if (!branderproef && g.modus === 'live' && g.plateauNamen) for (const T of Object.keys(plateau).map(Number)) { const p = plateau[T]; if (p.eind - p.begin > 40) {
     const naam = T >= 99 ? 'koken' : 'smelten', xx = (X(p.begin) + X(p.eind)) / 2;
     s += `<text x="${xx}" y="${T >= 99 ? Y(T) + 16 : Y(T) - 7}" font-size="12" text-anchor="middle" fill="${INK}" font-weight="700">${naam}: ${fmt(T)} °C</text>`; } }
   $('#grafiek').innerHTML = s;
+}
+function bijVrijeBranderproef() {
+  return V.beeld === 'pan' && V.graf.modus === 'live' && !V.graf.verberg && TAB === 'vrij'
+    && (OND === 'fasen' || OND === 'koken' || OND === 'door') && !S.zout;
+}
+function volgFasevlak(voorT, voorIjs, voorDamp, voorTijd, brandde) {
+  // Twee punten op dezelfde temperatuur én een veranderende massa: gewoon afkoelen telt niet.
+  const fase = !brandde || !bijVrijeBranderproef() || voorT !== S.T ? null
+    : S.T === 0 && S.ijs < voorIjs ? 'smelten'
+    : S.T === 100 && S.damp > voorDamp ? 'koken' : null;
+  if (!fase) { huidigVlak = null; return; }
+  if (huidigVlak?.fase !== fase) {
+    huidigVlak = {fase, begin: voorTijd, eind: S.tijd};
+    waargenomen.push(huidigVlak);
+  }
+  huidigVlak.eind = S.tijd;
+}
+function faseGezien(fase) { return waargenomen.some(p => p.fase === fase && p.eind - p.begin >= MIN_VLAK); }
+function tekenObservaties(branderproef) {
+  const vak = $('#fase-observatie');
+  const fasen = branderproef ? Object.keys(OVERGANG).filter(faseGezien) : [];
+  const sleutel = fasen.join(' ');
+  if ((vak.dataset.fasen || '') === sleutel) return;
+  vak.dataset.fasen = sleutel;
+  vak.innerHTML = fasen.map(fase => `<p><b>${fase === 'smelten' ? 'Smelten' : 'Koken'} · ${OVERGANG[fase].T} °C.</b> ${OVERGANG[fase].uitleg}</p>`).join('');
 }
 function volgPlateau() { for (const T of [smeltpunt(S), 100]) if (Math.abs(S.T - T) < .02) { const p = plateau[T] || (plateau[T] = {begin: S.tijd, eind: S.tijd}); p.eind = S.tijd; } }
 /* curve voor een vast diagram: opwarmen van een stof met smeltpunt s en kookpunt k */
@@ -464,7 +505,11 @@ function lus(nu) {
   const dt = Math.min(.05, (nu - vorige) / 1000); vorige = nu;
   if (!V.pauze && !document.hidden) {
     if (V.beeld === 'pan') {
-      if (V.houd == null) { stap(S, dt * V.snel); volgPlateau(); } else S.T = V.houd;
+      if (V.houd == null) {
+        const {T, ijs, damp, tijd, gas} = S;
+        stap(S, dt * V.snel); volgPlateau();
+        volgFasevlak(T, ijs, damp, tijd, gas);
+      } else S.T = V.houd;
       if (!stil()) { bellenStap(dt); loepStap(dt); }
       tekenScene(); tekenGrafiek();
       capT += dt; if (capT > .25) { capT = 0; tekenCaption(); haak(); }
@@ -784,7 +829,8 @@ function renderResultaat() {
    VRIJ PROBEREN
    ===================================================================== */
 const BEGIN = [['ijs', 'IJs van −20 °C'], ['water', 'Water van 20 °C'], ['heet', 'Heet water van 95 °C'], ['ijs0', 'IJs en water van 0 °C']];
-let BEGINKEUZE = 'ijs', VOORSPEL = lees('voorspel', ''), VOORSPEL_KLAAR = false;
+let BEGINKEUZE = 'ijs';
+const VOORSPEL = {smelten: lees('voorspel-smelten', ''), koken: lees('voorspel', '')};
 function vrijKop(titel, uitleg, info) {
   return `<section class="card"><div class="kop" style="display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap"><h2 style="margin-right:auto">Vrij proberen</h2><div style="min-width:220px">${kiesOnderdeelSelect(OND)}</div></div>
     <p><b>${titel}.</b> ${uitleg} <span class="small">Hier zijn geen opgaven en geen score.</span></p>${info ? `<details class="info"><summary aria-label="Meer uitleg"><span aria-hidden="true">?</span></summary><div><p>${info}</p></div></details>` : ''}`;
@@ -839,9 +885,13 @@ function vrijFaseBak(){
   koppelFasenKeuze();bindOnderdeel(renderVrij);bindNav(renderVrij);
 }
 function vrijPan() {
-  if (V.beeld !== 'pan') { zetBeeld('pan'); nieuwWater(BEGINKEUZE); }
+  if (V.beeld !== 'pan' || V.graf.modus !== 'live' || V.graf.verberg || V.houd != null || S.zout) {
+    nieuwWater(BEGINKEUZE); zetBeeld('pan');
+  }
   CAP = null; V.graf.plateauNamen = true;
   const koken = OND === 'koken';
+  const fase = koken || !BEGINKEUZE.startsWith('ijs') ? 'koken' : 'smelten';
+  const vraag = OVERGANG[fase];
   $('#left').innerHTML = vrijKop(koken ? 'Water koken' : 'IJs, water en waterdamp', 'Verwarm ijs of water. Kijk naar de thermometer, het diagram en het vergrootglas.', 'Met <b>Tijd ×5</b> boven het beeld gaat het sneller. Met het vergrootglas zie je de watermoleculen: in ijs op vaste plaatsen, in water door elkaar.') + `
     ${OND==='fasen'?fasenKeuze('brander'):''}
     <div class="pick"><div class="picklabel">Waar begin je mee? <span>(${BEGIN.length} keuzes)</span></div>
@@ -853,29 +903,35 @@ function vrijPan() {
       <button type="button" data-k="water" aria-pressed="${V.kijk === 'water'}">het water</button><button type="button" data-k="lucht" aria-pressed="${V.kijk === 'lucht'}">de lucht erboven</button></span></div>
   </section>
   <section class="card"><h3><span class="num">?</span>Voorspel eerst</h3>
-    <p>Het water kookt. Je laat de brander aan. Wat doet de temperatuur?</p>
-    <div class="choices" id="vsp">${['Die stijgt verder', 'Die blijft 100 °C', 'Die daalt'].map((t, i) => `<button type="button" class="choice" data-v="${i}" aria-pressed="${VOORSPEL === String(i)}">${t}</button>`).join('')}</div>
+    <p>${vraag.vraag} Je laat de brander aan. Wat doet de temperatuur?</p>
+    <div class="choices" id="vsp">${['Die stijgt verder', `Die blijft ${vraag.T} °C`, 'Die daalt'].map((t, i) => `<button type="button" class="choice" data-v="${i}" aria-pressed="${VOORSPEL[fase] === String(i)}">${t}</button>`).join('')}</div>
     <div class="fb" id="vfb" aria-live="polite"></div><p class="small">Voorspellen mag, maar hoeft niet.</p></section>${ondNav(renderVrij)}`;
-  const kiesB = k => { BEGINKEUZE = k; nieuwWater(k); VOORSPEL_KLAAR = false; vrijPan(); };
+  const kiesB = k => { BEGINKEUZE = k; nieuwWater(k); vrijPan(); };
   $('#vkies').onchange = e => kiesB(e.target.value);
   const i = BEGIN.findIndex(([k]) => k === BEGINKEUZE);
   $('#vvor').onclick = () => kiesB(BEGIN[(i - 1 + BEGIN.length) % BEGIN.length][0]); $('#vvol').onclick = () => kiesB(BEGIN[(i + 1) % BEGIN.length][0]);
   $('#gas').onclick = () => { S.gas = !S.gas; S.droog = false; vrijPan(); $('#gas').focus(); };
   $('#opnieuw').onclick = () => kiesB(BEGINKEUZE);
   document.querySelectorAll('.seg [data-k]').forEach(b => b.onclick = () => { V.kijk = b.dataset.k; vrijPan(); });
-  document.querySelectorAll('#vsp .choice').forEach(b => b.onclick = () => { VOORSPEL = b.dataset.v; bewaar('voorspel', VOORSPEL); VOORSPEL_KLAAR = false;
-    document.querySelectorAll('#vsp .choice').forEach(x => x.setAttribute('aria-pressed', String(x === b))); voorspelCheck(true); });
-  haken = [() => voorspelCheck(false)]; voorspelCheck(true);
+  document.querySelectorAll('#vsp .choice').forEach(b => b.onclick = () => {
+    VOORSPEL[fase] = b.dataset.v; bewaar(fase === 'koken' ? 'voorspel' : 'voorspel-smelten', VOORSPEL[fase]);
+    document.querySelectorAll('#vsp .choice').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    voorspelCheck(fase);
+  });
+  haken = [() => voorspelCheck(fase)]; voorspelCheck(fase);
+  tekenGrafiek();
   koppelFasenKeuze();bindOnderdeel(renderVrij); bindNav(renderVrij);
 }
-function voorspelCheck(direct) {
-  const fb = $('#vfb'); if (!fb) return;
-  const p = plateau[100], kookt = p && p.eind - p.begin > 90;
-  if (VOORSPEL === '') { fb.className = 'fb'; fb.innerHTML = ''; return; }
-  if (!kookt) { if (direct || !fb.innerHTML) { fb.className = 'fb info'; fb.innerHTML = 'Laat het water koken en kijk naar de thermometer en het diagram.'; } return; }
-  if (VOORSPEL_KLAAR && !direct) return; VOORSPEL_KLAAR = true;
-  if (VOORSPEL === '1') { fb.className = 'fb good'; fb.innerHTML = '<b>Goed voorspeld!</b> De temperatuur blijft 100 °C. De warmte van de brander gaat naar het verdampen van het water.'; }
-  else { fb.className = 'fb bad'; fb.innerHTML = '<b>Kijk naar het diagram.</b> Het vlakke stuk laat zien dat de temperatuur 100 °C blijft. De warmte gaat naar het verdampen van het water.'; }
+function voorspelCheck(fase) {
+  const fb = $('#vfb'), v = VOORSPEL[fase];
+  if (!fb || v === '') return;
+  const gezien = faseGezien(fase), sleutel = gezien ? v : 'wacht';
+  if (fb.dataset.toestand === sleutel) return;
+  fb.dataset.toestand = sleutel;
+  fb.className = 'fb ' + (!gezien ? 'info' : v === '1' ? 'good' : 'bad');
+  fb.innerHTML = !gezien ? OVERGANG[fase].wacht
+    : (v === '1' ? '<b>Goed voorspeld!</b> ' : '<b>Kijk nog eens.</b> ')
+      + `Het vlakke stuk in het diagram laat zien dat de temperatuur ${OVERGANG[fase].T} °C blijft.`;
 }
 function vrijPunten() {
   const modus = lees('puntenmodus', 'zout');

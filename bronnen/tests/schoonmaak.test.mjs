@@ -81,3 +81,25 @@ test('praktijk- en productillustraties zijn lokale WebP-bestanden',()=>{
     assert.doesNotMatch(B.tekenCosmetica({p,etiket:false},K.PRODUCTEN),/conserveermiddel|fluoride|emulgator/);
   }
 });
+test('wassen verwijdert; handalcohol schakelt niet alles uit; instrument blijft een aparte route',()=>{
+  const handen=B.tekenOntsmetten({methode:'zeep'});
+  const ontsmet=B.tekenOntsmetten({methode:'alcohol'});
+  assert.match(handen,/data-micro-status="aanwezig"/);
+  assert.doesNotMatch(handen,/data-micro-status="onschadelijk"/);
+  assert.match(ontsmet,/data-micro-status="aanwezig"/);
+  assert.match(ontsmet,/data-micro-status="onschadelijk"/);
+  assert.match(K.HYGIENE.alcohol.uitleg,/niet allemaal/);
+  assert.match(B.tekenOntsmetten({methode:'steriliseren'}),/beeld\/steriel[.]webp/);
+});
+test('ook de statische foto’s bij verzorging en hygiëne staan lokaal',()=>{
+  const map=new URL('../../site/scheikunde/schoonmaak/',import.meta.url);
+  for(const id of ['shampoo','reiniging','steriel','indampopstelling']){
+    const b=readFileSync(new URL('beeld/'+id+'.webp',map));
+    assert.equal(b.toString('ascii',8,12),'WEBP');
+  }
+  for(const p of ['shampoo','reiniging']){
+    assert.match(B.tekenCosmetica({p,etiket:true},K.PRODUCTEN),new RegExp('./beeld/'+p+'[.]webp'));
+    assert.doesNotMatch(B.tekenCosmetica({p,etiket:false},K.PRODUCTEN),/conserveermiddel|keukenzout|emulgator/);
+  }
+  assert.match(readFileSync(new URL('index.html',map),'utf8'),/\.\/beeld\/indampopstelling[.]webp/);
+});

@@ -230,35 +230,34 @@ const micro=(x,y,k,dood=false)=>k==='virus'
  ?`<g transform="translate(${x} ${y})">${Array.from({length:7},(_,i)=>p('M0-4V-8','none',dood?'#7b8490':'#a83938',1.25).replace('<path ','<path transform="rotate('+i*360/7+')" ')).join('')}${e(0,0,5.25,5.25,dood?'#b8c2c8':'#e3766a',dood?'#747f89':'#993e39',1)}</g>`
  :`<g transform="translate(${x} ${y}) rotate(-21)"><rect x="-7" y="-3.3" width="14" height="6.6" rx="3.3" fill="${dood?'#b8c2c8':k==='huid'?'#6c9e74':'#9b7ac3'}" stroke="${dood?'#747f89':k==='huid'?'#365d46':'#594179'}"/>${p('M-4-1H1','none','#fff',.9)}</g>`;
 export function tekenOntsmetten(b){
-  const m=b.methode,dood=m==='alcohol';
-  if(m==='verhitten')return fig('gereedschap',`
-    ${tx(202,38,'Gereedschap verhitten',{b:true,n:22})}${bak()}
-    ${p('M174 237H224L239 251H159Z','url(#z-metaal)',S,1.5)}
-    ${p('M187 235V181H211V235Z','url(#z-metaal)',S,1.7)}
-    ${p('M193 179Q173 150 202 108Q223 148 205 179Z','#5d9de0','#3d6391',1.3)}
-    ${p('M195 177Q190 163 201 147Q210 167 203 177Z','#ccf3ff')}
-    ${p('M278 81L123 120M278 85L130 132','none',S,6)}
-    ${p('M278 80L123 119M277 84L130 131','none','url(#z-metaal)',3)}
-    ${tx(270,123,'pincet',{n:16,b:true})}`,G);
+  const m=b.methode,alcohol=m==='alcohol';
+  if(m==='steriliseren')return fig('instrument',`
+    ${tx(202,31,'Instrument na sterilisatie',{b:true,n:21})}
+    <defs><clipPath id="z-steriel"><rect x="36" y="46" width="332" height="219" rx="14"/></clipPath></defs>
+    <image href="./beeld/steriel.webp" x="36" y="46" width="332" height="219" preserveAspectRatio="xMidYMid slice" clip-path="url(#z-steriel)"/>
+    ${tx(202,283,'Illustratie van een gesloten verpakking',{n:13})}`);
+  const sym=(x,y,k,inactief)=>`<g data-micro-status="${inactief?'onschadelijk':'aanwezig'}">${micro(x,y,k,inactief)}
+    ${inactief?p(`M${x-4} ${y-4}L${x+4} ${y+4}M${x+4} ${y-4}L${x-4} ${y+4}`,'none','#4a5260',1.45):''}</g>`;
   const huid=[[149,161],[172,136],[213,142],[229,159],[147,194],[183,216],[218,214],[185,247]];
   const bact=[[168,173],[196,180],[226,191],[177,203],[198,233],[156,224],[213,160]];
   const vir=[[160,151],[194,151],[224,177],[157,182],[205,205],[168,234]];
-  const label={water:'Alleen water',zeep:'Water en zeep',alcohol:'Alcohol'}[m]||'Vóór het wassen';
+  const label={water:'Alleen water',zeep:'Water en zeep',alcohol:'Handalcohol (voorbeeld)'}[m]||'Vóór het wassen';
   return fig('handen',`
     ${tx(20,33,label,{a:'start',b:true,n:21})}
     ${p(vormHand,'url(#z-huid)','#956e59',1.9)}
     ${p('M136 149Q158 160 160 184Q161 207 182 218M171 133Q194 122 231 138M173 163Q197 157 226 168M146 246Q170 253 219 246','none','#c18970',1.55)}
     ${p('M123 80Q129 69 143 73M163 62Q172 52 185 58M205 73Q216 63 226 67M241 105Q250 96 259 99','none','#fbdfc4',2.8)}
-    ${huid.map(([x,y])=>micro(x,y,'huid',dood)).join('')}
-    ${bact.map(([x,y],i)=>m==='zeep'||m==='water'&&i%2===0?'':micro(x,y,'bacterie',dood)).join('')}
-    ${vir.map(([x,y],i)=>m==='zeep'?p(`M${x-4} ${y-1}l3 -4m3 5l4 2`,'none','#a83938',1.45):m==='water'&&i%2===0?'':micro(x,y,'virus',dood)).join('')}
-    <rect x="273" y="106" width="112" height="${dood?116:90}" rx="9" fill="#ffffff" stroke="#bfd3df"/>
-    ${[[126,'huid','huidbacterie'],[150,'bacterie','ziekteverwekker'],[174,'virus','virus'],...(dood?[[200,'virus','inactief']]:[])].map(([y,k,t])=>micro(287,y,k,t==='inactief')+tx(299,y+4,t,{a:'start',n:11.5})).join('')}`,G+grad('z-huid','#ffe5cf','#eec3a4','#d29a7a'));
+    ${huid.map(([x,y],i)=>m==='zeep'&&i%3===0?'':sym(x,y,'huid',alcohol&&i%4!==0)).join('')}
+    ${bact.map(([x,y],i)=>((m==='zeep'&&i!==1)||(m==='water'&&i%2===0))?'':sym(x,y,'bacterie',alcohol&&i%3!==0)).join('')}
+    ${vir.map(([x,y],i)=>((m==='zeep'&&i!==1)||(m==='water'&&i%2===0))?'':sym(x,y,'virus',alcohol&&i%3!==0)).join('')}
+    <rect x="273" y="106" width="112" height="${alcohol?116:90}" rx="9" fill="#ffffff" stroke="#bfd3df"/>
+    ${[[126,'huid','huidbacterie'],[150,'bacterie','ziekteverwekker'],[174,'virus','virus'],...(alcohol?[[200,'virus','onschadelijk']]:[])].map(([y,k,t])=>sym(287,y,k,t==='onschadelijk')+tx(299,y+4,t,{a:'start',n:11.5})).join('')}
+    ${m?tx(20,283,'Schematisch · geen gemeten aantallen',{a:'start',n:13}):''}`,G+grad('z-huid','#ffe5cf','#eec3a4','#d29a7a'));
 }
 
 function verpakking(o,x,y,s=1){
   const pot=o.id==='creme'||o.id==='reiniging',tube=o.id==='tandpasta';
-  if(['creme','tandpasta','zonnebrand'].includes(o.id)){
+  if(['creme','tandpasta','zonnebrand','shampoo','reiniging'].includes(o.id)){
     const maat=114*s, lx=x-maat/2,ly=y-maat*.52;
     const id='z-fotoframe-'+o.id;
     return `<defs><clipPath id="${id}"><rect x="${lx}" y="${ly}" width="${maat}" height="${maat}" rx="14"/></clipPath></defs>

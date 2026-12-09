@@ -52,11 +52,17 @@ export const SOORTEN=[
   {id:'gedestilleerd',naam:'gedestilleerd water',kort:'zuiver water: je kookt water en koelt de damp weer af',bevat:'alleen water, verder niets',residu:'niets',zuiver:true,drinken:false,rest:0,kleur:'#eaf4fb',vuil:0},
 ];
 export const soortWater=id=>SOORTEN.find(s=>s.id===id);
+// De symbolen in het model zijn voorbeelden, geen meting van de werking.
+export const HYGIENE={
+  water:{knop:'Alleen water',titel:'Afspoelen met water',uitleg:'Water spoelt een deel van het vuil en de micro-organismen weg. Zeep helpt ook vet en vuil los te maken.'},
+  zeep:{knop:'Water en zeep',titel:'Schoonmaken',uitleg:'Wassen met water en zeep verwijdert vuil en spoelt veel micro-organismen weg. Je handen worden niet steriel.'},
+  alcohol:{knop:'Handalcohol',titel:'Desinfecteren',uitleg:'Handalcohol maakt veel micro-organismen onschadelijk, maar niet allemaal. Bacteriesporen kunnen bijvoorbeeld achterblijven.'},
+  steriliseren:{knop:'Steriliseren (instrument)',titel:'Steriliseren',uitleg:'Met een gecontroleerd sterilisatieproces worden ook resistente vormen zoals bacteriesporen uitgeschakeld. Een pincet kort verhitten is niet hetzelfde als aantoonbaar steriliseren.'},
+};
 export const ONTSMET=[
-  ['Je wilt in de klas voorkomen dat je ziek wordt.','handen wassen met water en zeep'],
-  ['Een chirurg wil zijn gereedschap helemaal vrij van bacteriën maken.','verhitten'],
-  ['In het lab wil je je handen helemaal ontsmetten.','alcohol (70%) op je handen'],
-  ['Een verpleegkundige ontsmet een wondje.','jodium of alcohol'],
+  ['Je handen zijn zichtbaar vies. Je wilt vuil en veel micro-organismen wegspoelen.','zeep'],
+  ['Een zorgmedewerker gebruikt handalcohol om veel micro-organismen onschadelijk te maken.','alcohol'],
+  ['Voor een operatie moeten instrumenten ook vrij zijn van levensvatbare bacteriesporen.','steriliseren'],
 ];
 export const PRODUCTEN=[
   {id:'creme',naam:'verzorgende crème',hoofd:'water, een vette stof en een emulgator',extra:['geurstof','kleurstof','conserveermiddel'],soort:'emulsie'},
@@ -83,7 +89,7 @@ export const LEVELS=[
   {id:1,title:'Water gebruiken',ex:'oplosmiddel · spoelmiddel · drinkwater · koken',desc:'Waarvoor gebruik je water? Wat krijg je met water schoon, en wat niet?'},
   {id:2,title:'Soorten water',ex:'drinkwater · zeewater · grondwater · gedestilleerd',desc:'Wat zit er in welk water? Damp het in en kijk wat overblijft.'},
   {id:3,title:'Zeep',ex:'kop in water · staart in vet',desc:'Hoe zeep vet loshaalt: het zeepmolecuul en de emulsie.'},
-  {id:4,title:'Ontsmetten',ex:'zeep · alcohol · jodium · verhitten',desc:'Ziekteverwekkers onschadelijk maken, en waarom je huidbacteriën houdt.'},
+  {id:4,title:'Schoonmaken en ontsmetten',ex:'schoonmaken · desinfecteren · steriliseren',desc:'Het verschil tussen wegspoelen, veel micro-organismen onschadelijk maken en steriliseren.'},
   {id:5,title:'Hard en zacht water',ex:'veel kalk → kalkzeep',desc:'Hard water, kalkzeep en waarom je dan meer zeep nodig hebt.'},
   {id:6,title:'Cosmetica',ex:'crème · shampoo · tandpasta',desc:'Cosmetische middelen, hun hoofdbestanddelen en hoe ze werken.'},
   {id:7,title:'Alles door elkaar',ex:'water, zeep of crème?',desc:'Vragen uit alle onderdelen.'},
@@ -150,17 +156,17 @@ function l3(){
 
 /* L4 ontsmetten */
 function l4(){
-  const v=kies(['wat','manier','manier','huid','virus']);
-  if(v==='wat')return {tag:'wat is ontsmetten?',ask:'Je moet een wond soms ontsmetten.',big:'Wat betekent ontsmetten?',beeld:{scene:'ontsmetten',methode:null},
-    stappen:[keuze('Wat doe je bij ontsmetten?','ziekteverwekkers, zoals bacteriën en virussen, onschadelijk maken',['ziekteverwekkers, zoals bacteriën en virussen, onschadelijk maken','vuil en vet oplossen','kalk verwijderen'],{kern:true,hint:'Ont-smetten: de besmetting weghalen.',na:{methode:'zeep'}})]};
-  if(v==='manier'){const [s,m]=kies(ONTSMET);
-    return {tag:'manier van ontsmetten',ask:s,big:'Wat doe je?',beeld:{scene:'ontsmetten',methode:null},
-      stappen:[keuze('Welke manier past hier het best?',m,ONTSMET.map(x=>x[1]).concat(['afspoelen met koud water']),{kern:true,hint:'Handen wassen met zeep helpt het meest tegen ziektes. Alles doden: alcohol, jodium of verhitten (gereedschap).',na:{methode:m.startsWith('handen')?'zeep':m==='verhitten'?'verhitten':'alcohol'}})]};}
-  if(v==='huid')return {tag:'huidbacteriën',ask:'Je wast je handen met water en zeep.',big:'Ben je dan alle bacteriën kwijt?',beeld:{scene:'ontsmetten',methode:null},
-    stappen:[keuze('Welke bacteriën blijven over?','de bacteriën die van nature diep in je huid zitten',['geen enkele','de bacteriën die van nature diep in je huid zitten','alleen de ziekteverwekkers'],{kern:true,hint:'Zeep haalt vooral weg wat er door aanraken bij is gekomen.',na:{methode:'zeep'}}),
-      keuze('Is dat erg?','nee, die bacteriën beschermen je huid',['ja, je wordt er ziek van','nee, die bacteriën beschermen je huid'],{hint:'Op je huid leven nuttige bacteriën.'})]};
-  return {tag:'zeep en virussen',ask:'Sommige virussen, zoals het coronavirus en het norovirus, kunnen slecht tegen zeep.',big:'Wat doet zeep met zo’n virus?',beeld:{scene:'ontsmetten',methode:null},
-    stappen:[keuze('Wat gebeurt er met het virus?','de virusdeeltjes gaan kapot',['de virusdeeltjes gaan kapot','het virus groeit sneller','er gebeurt niets'],{kern:true,hint:'Kijk naar de stekelige bolletjes in het beeld.',na:{methode:'zeep'}})]};
+  const v=kies(['wat','manier','manier','huid','sporen']);
+  const beeld={scene:'ontsmetten',methode:null};
+  if(v==='wat')return {tag:'wat is ontsmetten?',ask:'Ontsmetten wordt ook desinfecteren genoemd.',big:'Wat is het doel?',beeld,
+    stappen:[keuze('Wat doe je bij desinfecteren?','veel ziekteverwekkers onschadelijk maken',['veel ziekteverwekkers onschadelijk maken','alleen zichtbaar vuil wegspoelen','kalk verwijderen'],{kern:true,hint:'Schoonmaken verwijdert vuil; desinfecteren maakt ziekteverwekkers onschadelijk.',na:{methode:'alcohol'}})]};
+  if(v==='manier'){const [situatie,m]=kies(ONTSMET);
+    return {tag:'welke handeling?',ask:situatie,big:'Welke handeling past?',beeld,
+      stappen:[keuze('Welke handeling is dit?',HYGIENE[m].titel,ONTSMET.map(x=>HYGIENE[x[1]].titel),{kern:true,hint:'Spoel je iets weg, maak je veel micro-organismen onschadelijk of is het doel een steriel instrument?',na:{methode:m},uitleg:HYGIENE[m].uitleg})]};}
+  if(v==='huid')return {tag:'huidbacteriën',ask:'Je wast je handen met water en zeep.',big:'Zijn je handen daarna steriel?',beeld,
+    stappen:[keuze('Wat kun je na het wassen zeggen?','er zijn nog micro-organismen op je huid',['er zijn nog micro-organismen op je huid','alle micro-organismen zijn gedood','alleen ziekteverwekkers zijn over'],{kern:true,hint:'Schoon is niet hetzelfde als steriel.',na:{methode:'zeep'},uitleg:HYGIENE.zeep.uitleg})]};
+  return {tag:'alcohol en sporen',ask:'Bij desinfecteren met handalcohol worden veel micro-organismen onschadelijk.',big:'Is dat hetzelfde als steriliseren?',beeld,
+    stappen:[keuze('Welke uitspraak klopt?','Bacteriesporen kunnen achterblijven.',['Bacteriesporen kunnen achterblijven.','Alcohol maakt alles altijd steriel.','Alcohol spoelt alleen zichtbaar vuil weg.'],{kern:true,hint:'Denk aan resistente vormen van bacteriën.',na:{methode:'alcohol'},uitleg:HYGIENE.alcohol.uitleg})]};
 }
 
 /* L5 hard en zacht water */

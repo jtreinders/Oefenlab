@@ -16,6 +16,7 @@
 .stage svg{display:block;width:100%;height:auto}
 .diagram{border-top:2px dashed var(--line);padding:6px 10px 2px}
 .diagram svg{display:block;width:100%;height:auto}
+#fase-observatie p{margin:0 0 6px;padding:8px 10px;background:var(--vak-soft,#fff5ef);border-left:3px solid var(--vak);border-radius:0 8px 8px 0}
 .ctrl{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;align-items:center}
 .meter{display:flex;gap:8px 12px;flex-wrap:wrap;font-variant-numeric:tabular-nums;margin:8px 0 2px}
 .meter span{background:var(--wash);border-radius:8px;padding:3px 10px}
@@ -62,7 +63,7 @@
         <button type="button" class="chipbtn" id="namen" aria-pressed="true">Namen</button>
       </div>
       <div class="stage" id="stage"><svg id="scene" viewBox="0 0 540 470" role="img" aria-label="Het beeld"></svg></div>
-      <div class="diagram" id="diagramvak"><svg id="grafiek" viewBox="0 0 540 190" role="img" aria-label="Temperatuur-tijddiagram"></svg></div>
+      <div class="diagram" id="diagramvak"><svg id="grafiek" viewBox="0 0 540 190" role="img" aria-label="Temperatuur-tijddiagram" aria-describedby="fase-observatie"></svg><div id="fase-observatie" aria-live="polite"></div></div>
       <div class="caption" id="caption" aria-live="polite"></div>
     </aside>
   </div>
