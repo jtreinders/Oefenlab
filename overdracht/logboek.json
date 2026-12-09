@@ -4813,5 +4813,24 @@
       "scheikunde/ontleden/index.html",
       "scheikunde/ontleden/labbeeld.js"
     ]
+  },
+  {
+    "id": "nederlands-stijlfiguren-in-gedichten",
+    "publicatiedatum": null,
+    "titel": "Stijlfiguren in gedichten",
+    "omschrijving": "Nieuw lab voor leerjaar 2: zoek beeldspraak en stijlfiguren in echte oude gedichten van onder anderen Hélène Swarth, Jacques Perk en J.P. Heije. De strofen staan in moderne spelling, met een knop voor de originele spelling en uitleg bij moeilijke woorden.",
+    "vak": "nederlands",
+    "lab": "nederlands/stijlfiguren-in-gedichten/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1207
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/stijlfiguren-in-gedichten/index.html"
+    ]
   }
 ]

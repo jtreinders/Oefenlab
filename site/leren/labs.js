@@ -485,6 +485,9 @@ window.LEREN_LABS = [
   { id: 'nederlands-taal-herkennen', titel: 'Taal herkennen', vak: 'nederlands', bestand: '../nederlands/taal-herkennen/index.html', oefen: 'tab',
     banken: [{ bank: 'nederlands-lezen', ld: ['figuurlijk', 'register', 'feitmening'] }] },
 
+  { id: 'nederlands-gedichten', titel: 'Stijlfiguren in gedichten', vak: 'nederlands', bestand: '../nederlands/stijlfiguren-in-gedichten/index.html', oefen: 'tab',
+    banken: [{ bank: 'nederlands-stijl', ld: ['gedichten', 'beeldspraak', 'stijlfiguren'] }] },
+
   { id: 'nederlands-tekstverbanden', titel: 'Tekstverbanden', vak: 'nederlands', bestand: '../nederlands/tekstverbanden/index.html', oefen: 'tab',
     banken: [{ bank: 'nederlands-lezen', ld: ['tekstverband', 'hoofdbij'] }] },
 

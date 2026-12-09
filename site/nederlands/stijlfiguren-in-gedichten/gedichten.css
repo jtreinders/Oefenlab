@@ -1,0 +1,28 @@
+/* Stijlfiguren in gedichten: alleen wat bij dit lab hoort. De rest staat in gedeeld/lab.css. */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.stage.leesvak{height:auto;min-height:260px;max-height:78vh;overflow:auto;touch-action:auto;display:block;padding:18px 20px;text-align:left}
+.leestitel{font-family:var(--font-hand);font-size:1.45rem;margin:0 0 2px;line-height:1.2}
+.dichter{font-size:.95rem;color:var(--muted);margin:0 0 12px}
+.strofe{margin:0 0 12px;padding:0;list-style:none;font-size:1.15rem;line-height:1.55}
+.strofe li{white-space:pre-wrap;padding:2px 8px;border-radius:6px;margin:1px 0}
+.strofe li.mark{background:#fff3bf;box-shadow:inset 3px 0 0 #a16207}
+.strofe li.goed{background:var(--ol-good-bg,#e3f0dd);box-shadow:inset 3px 0 0 var(--good)}
+.strofe li.fout{background:var(--badwash);box-shadow:inset 3px 0 0 var(--bad)}
+.strofe button.regel{all:unset;display:block;cursor:pointer;white-space:pre-wrap;width:100%;box-sizing:border-box;padding:2px 8px;border-radius:6px;min-height:28px}
+.strofe li:has(button.regel){padding:0}
+.strofe button.regel:hover{background:var(--wash)}
+.strofe button.regel:focus-visible{outline:3px solid var(--vak);outline-offset:1px}
+.strofe button.regel[aria-pressed="true"]{background:var(--wash);box-shadow:inset 3px 0 0 var(--vak)}
+.spellingknop{margin:0 0 10px}
+.spellingknop button[aria-pressed="true"]{background:var(--vak);color:#fff;border-color:var(--vak)}
+.woordenlijst{font-size:.92rem;margin:6px 0 0;padding:8px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);max-width:62ch}
+.woordenlijst dt{display:inline;font-style:italic}
+.woordenlijst dd{display:inline;margin:0}
+.woordenlijst div{margin:1px 0}
+.bronregel{font-size:.8rem;color:var(--muted);margin-top:10px;max-width:62ch}
+.betekenis{margin-top:12px;padding:10px 12px;border-left:4px solid var(--vak);background:var(--wash);border-radius:6px;max-width:62ch}
+.betekenis p{margin:4px 0}
+.vraagtekst{font-size:1.2rem!important;text-align:left}
+.kiezer select{max-width:100%}
+.begrippen{border-collapse:collapse;font-size:.95rem;margin-top:8px}
+.begrippen th,.begrippen td{border-bottom:1px solid var(--line);padding:4px 8px;text-align:left;vertical-align:top}
