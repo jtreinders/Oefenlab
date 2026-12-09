@@ -8,7 +8,7 @@ import {kandidaten as pakketD} from '../opgaven4y/b/index.mjs';
 const makers = new Map([...pakketA,...pakketB,...pakketC,...pakketD].map(maker=>[maker.id,maker]));
 const definities = [
  ['rk.g.047','Machten met gehele exponenten','G',['rk.g.012'],
-  ['Kwadraten','Tweede en derde machten','Nul en positieve machten','Grotere positieve machten','Negatieve machten']],
+  ['Kwadraten','Tweede en derde machten','Nul en positieve machten','Ook negatieve grondtallen bij gegeven exponent','Negatieve machten']],
  ['rk.g.048','Vierkantswortels berekenen en schatten','G',['rk.g.047'],
   ['Kleine hoofdwortels','Wortels tot 10','Wortels tot 16','Wortels tot 24','Wortels tot 40']],
  ['rk.g.049','Grote en kleine getalnotaties','G',['rk.g.042'],
@@ -47,8 +47,8 @@ export const round4xPolicies = Object.fromEntries(round4xRows.map(({id,variants}
  id,{minContents:4,minStructures:2,allowedStructures:variants},
 ]));
 
-export function makeRound4xQuestion(skillId,tier,variant,trek){
- const {vraag,oplossingen,fouten,signalen,hints,uitleg} = makers.get(skillId).make(tier,variant,trek);
+export function makeRound4xQuestion(skillId,tier,variant,trek,herzien){
+ const {vraag,oplossingen,fouten,signalen,hints,uitleg} = makers.get(skillId).make(tier,variant,trek,herzien);
  const exactBreuk = ['rk.g.047','rk.v.021','rk.b.013'].includes(skillId);
  const fields = vraag.velden.map(({id,label,options,notation})=>({
   id,label,options,notation,kind:options?'keuze':exactBreuk?'tekst':'decimaal',
