@@ -55,7 +55,11 @@ function show(k){
   // De vaste voorbeeldopstelling gebruikt dezelfde uitsnede als de goedgekeurde kleurproef.
   if(isVoorbeeld&&k==='all')svg.setAttribute('viewBox','-195 -235 2050 1125');
  }
- for(const e of svg.querySelectorAll('[role=button]')){e.removeAttribute('tabindex');e.removeAttribute('role');}
+ // De kaart is één afbeelding. De knoppen en keuzelijsten erboven bedienen het aanzicht.
+ for(const e of svg.querySelectorAll('[role=button]')){
+  for(const name of ['tabindex','role','aria-label','aria-pressed'])e.removeAttribute(name);
+ }
+ svg.querySelector('#scene')?.setAttribute('aria-hidden','true');
  const outdoor=k==='garden'||k==='sports';
  get('area-title').textContent=isVoorbeeld&&k==='all'?'Huis, zwembad en sport':labels[k][0];
  get('area-description').textContent=isVoorbeeld&&k==='all'?'Het natuurstenen pad splitst bij de voordeur. Eén tak leidt naar het zwembad, de andere naar het veld en de tribune.':k==='sports'&&!parcels.length?'Je hebt nog geen sportkavel. Je kunt er een toevoegen bij Tuin inrichten.':labels[k][1];
