@@ -1,0 +1,53 @@
+/* Vragenbank: Nederlands, woorden en stijl (leerjaar 2)
+   Eigen vragen bij de labs Woordvorming, Beeldspraak, Stijlfiguren en Stijlfouten in nederlands/spelling/.
+   Eén leerdoel per lab, zodat Zo leer je dit per leerdoel naar het juiste lab kan linken.
+   Begrippen volgen de uitleg in die labs (vergelijking met of zonder als; metafoor = alleen het beeld).
+   Velden: zie banken/LEESMIJ.txt. Geen tekst uit een methode. */
+(function(){
+const L=(bestand,naam)=>['../nederlands/spelling/'+bestand+'.html?tab=uitleg','Oefen dit in het lab '+naam];
+const W=(id,rtti,ld,q,a,uitleg)=>({id,rtti,ld,type:'woord',q,a:Array.isArray(a)?a:[a],exact:'taal',taal:'nl',uitleg});
+
+TOETSLAB.add({
+ id:'nederlands-stijl', vak:'nederlands', titel:'Nederlands: woorden en stijl (leerjaar 2)', jaren:[2], niveaus:['vmbo-gt','havo'],
+ omschrijving:'Woordvorming (samenstelling en afleiding), beeldspraak, stijlfiguren en stijlfouten.',
+ foutsoorten:{
+  letterlijk:{t:'Je neemt beeldspraak letterlijk',tip:'Vraag je af wat het beeld en het echte ding gemeen hebben.'},
+  object:{t:'Je haalt vergelijking en metafoor door elkaar',tip:'Staat het echte ding (het object) er ook bij? Dan is het een vergelijking, ook zonder als.'},
+ },
+ leerdoelen:[
+  {id:'woordvorming',t:'Je kunt samenstellingen en afleidingen herkennen en weet wat morfemen, voorvoegsels en achtervoegsels zijn.',lab:L('woordvorming','Woordvorming')},
+  {id:'beeldspraak',t:'Je kunt een vergelijking, metafoor en personificatie herkennen en uitleggen wat er bedoeld wordt.',lab:L('beeldspraak','Beeldspraak')},
+  {id:'stijlfiguren',t:'Je kunt opsomming, opsomming in drieën, drieslag, climax, overdrijving en tegenstelling herkennen.',lab:L('stijlfiguren','Stijlfiguren')},
+  {id:'stijlfouten',t:'Je kunt een pleonasme, tautologie en contaminatie herkennen en verbeteren.',lab:L('stijlfouten','Stijlfouten')},
+ ],
+ vragen:[
+ /* ---------- woordvorming ---------- */
+ {id:'st1',rtti:'R',ld:'woordvorming',type:'mc',q:'Wat is een <b>morfeem</b>?',opts:['Het kleinste stukje van een woord met een eigen betekenis.','Een letter die je niet uitspreekt.','Een woord van twee lettergrepen.'],a:0,uitleg:'Een morfeem is het kleinste woorddeel met een eigen betekenis, zoals on-, vriend en -elijk in onvriendelijk.'},
+ {id:'st2',rtti:'T1',ld:'woordvorming',type:'koppel',q:'Koppel elk woord aan de soort.',paren:[['boekenkast','samenstelling'],['schoonheid','afleiding']],p:1,uitleg:'Boek en kast kunnen allebei los staan: samenstelling. -heid kan niet los staan: afleiding.'},
+ {id:'st3',rtti:'T1',ld:'woordvorming',type:'mc',q:'Welk woord is een <b>afleiding</b>?',opts:['onecht','regenjas','fietspad','tandarts'],a:0,uitleg:'On- is een voorvoegsel dat niet los kan staan. De andere woorden zijn samenstellingen.'},
+ W('st4','T1','woordvorming','Een <i>kaasschaaf</i> is een soort … Typ het woord.','schaaf','Het laatste deel van een samenstelling bepaalt wat het is.'),
+ {id:'st5',rtti:'T2',ld:'woordvorming',type:'mc',q:'Welke woordsoort maakt het achtervoegsel <b>-baar</b>?',opts:['bijvoeglijk naamwoord','zelfstandig naamwoord','werkwoord'],a:0,uitleg:'Leesbaar, eetbaar: -baar maakt een bijvoeglijk naamwoord.'},
+ {id:'st6',rtti:'I',ld:'woordvorming',type:'mc',q:'Noor zegt: “<i>Boekenkast</i> is een afleiding, want er zit <i>-en</i> in.” Klopt dat?',opts:['Nee, -en is een tussenletter. Boek en kast zijn woorden: samenstelling.','Ja, -en is een achtervoegsel.','Nee, het is één morfeem.'],a:0,uitleg:'Een tussenletter (s, -e- of -en-) maakt van een samenstelling geen afleiding.'},
+ /* ---------- beeldspraak ---------- */
+ {id:'st7',rtti:'R',ld:'beeldspraak',type:'mc',q:'Welke soort beeldspraak staat in: “De wind huilt om het huis.”?',opts:['personificatie','vergelijking','metafoor'],a:0,uitleg:'De wind doet iets wat mensen doen (huilen): personificatie.'},
+ {id:'st8',rtti:'T1',ld:'beeldspraak',type:'mc',q:'Welke soort beeldspraak staat in: “Zij rent als een haas.”?',opts:['vergelijking','metafoor','personificatie'],a:0,uitleg:'Object (zij) en beeld (haas) staan er allebei, met als: vergelijking.'},
+ {id:'st9',rtti:'T2',ld:'beeldspraak',type:'mc',q:'In welke zin staat een <b>metafoor</b>?',opts:['Het gouden bord zakte achter de horizon.','Haar ogen zijn twee sterren.','Hij is zo sterk als een beer.'],a:0,vast:1,ftag:{1:'object'},uitleg:'Bij een metafoor staat alleen het beeld (het gouden bord). Het object (de zon) moet je zelf bedenken.'},
+ W('st10','T1','beeldspraak','Welk woord is het beeld in: “Je kamer is een zwijnenstal.”? Typ het woord.','zwijnenstal','Het beeld is het woord dat je niet letterlijk moet nemen.'),
+ {id:'st11',rtti:'I',ld:'beeldspraak',type:'mc',q:'Wat wordt bedoeld met: “Na de toets was mijn hoofd een vergiet.”?',opts:['Ik was alles vergeten.','Ik had hoofdpijn.','Ik zweette erg.'],a:0,ftag:{1:'letterlijk',2:'letterlijk'},uitleg:'Door een vergiet loopt alles weg. Zo liep alle kennis uit je hoofd.'},
+ {id:'st12',rtti:'T2',ld:'beeldspraak',type:'mc',q:'Welke soort beeldspraak staat in: “Het leven is een achtbaan.”?',opts:['vergelijking','metafoor','personificatie'],a:0,ftag:{1:'object'},uitleg:'Het object (het leven) en het beeld (een achtbaan) staan er allebei. Het is een vergelijking zonder als.'},
+ /* ---------- stijlfiguren ---------- */
+ {id:'st13',rtti:'R',ld:'stijlfiguren',type:'mc',q:'Welk stijlfiguur staat in: “Ik sterf van de honger.”?',opts:['overdrijving','climax','tegenstelling'],a:0,uitleg:'Je sterft niet echt: het wordt erger gemaakt dan het is.'},
+ {id:'st14',rtti:'T1',ld:'stijlfiguren',type:'mc',q:'Welk stijlfiguur staat in: “Een kras, een deuk, een total loss.”?',opts:['climax','opsomming in drieën','tegenstelling'],a:0,uitleg:'Het wordt steeds erger. Een opsomming die oploopt in sterkte is een climax.'},
+ {id:'st15',rtti:'T1',ld:'stijlfiguren',type:'mc',q:'Welke opsomming is een <b>drieslag</b>?',opts:['geloof, hoop en liefde','lief, slim en snel','pizza, patat en ijs'],a:0,uitleg:'Een drieslag is een vaste opsomming van drie die iedereen kent.'},
+ {id:'st16',rtti:'T1',ld:'stijlfiguren',type:'mm',q:'Welke twee woorden vormen de tegenstelling in: “Zij praat veel, maar zegt weinig.”?',opts:['praat','veel','zegt','weinig'],a:[1,3],uitleg:'Veel en weinig staan tegenover elkaar.'},
+ {id:'st17',rtti:'I',ld:'stijlfiguren',type:'mc',q:'Waarom gebruiken reclames vaak een opsomming in drieën, zoals “snel, simpel en smakelijk”?',opts:['Omdat mensen drie dingen makkelijk onthouden.','Omdat het korter is dan één woord.','Omdat het verplicht is in reclames.'],a:0,uitleg:'Een opsomming in drieën blijft goed hangen. Vaak helpt beginrijm nog extra.'},
+ /* ---------- stijlfouten ---------- */
+ {id:'st18',rtti:'R',ld:'stijlfouten',type:'mc',q:'Welke stijlfout staat in: “De keeper ving de ronde bal.”?',opts:['pleonasme','tautologie','contaminatie'],a:0,uitleg:'Een bal is altijd rond. De eigenschap zit al in het woord: pleonasme.'},
+ {id:'st19',rtti:'T1',ld:'stijlfouten',type:'mc',q:'Welke stijlfout staat in: “Die jas kost duur.”?',opts:['contaminatie','pleonasme','tautologie'],a:0,uitleg:'Kost veel en is duur zijn door elkaar gehaald: contaminatie.'},
+ {id:'st20',rtti:'T1',ld:'stijlfouten',type:'mc',q:'Welke stijlfout staat in: “Ik was blij en verheugd.”?',opts:['tautologie','pleonasme','contaminatie'],a:0,uitleg:'Twee woorden van dezelfde woordsoort met dezelfde betekenis: tautologie.'},
+ W('st21','T1','stijlfouten','Welk woord kan weg in: “De ballon steeg omhoog.”? Typ het woord.','omhoog','Stijgen gaat altijd omhoog. Omhoog is overbodig.'),
+ {id:'st22',rtti:'T2',ld:'stijlfouten',type:'mc',q:'In welke zin staat <b>geen</b> stijlfout?',opts:['Ik kom vast en zeker op je feest.','Het is haast bijna vakantie.','Mijn tas weegt zwaar.'],a:0,vast:1,uitleg:'Vast en zeker is een vaste combinatie: een stijlfiguur. Haast bijna is een tautologie, weegt zwaar een contaminatie.'},
+ {id:'st23',rtti:'I',ld:'stijlfouten',type:'mc',q:'Wat is de beste verbetering van: “Hij behoort tot een van de beste spelers.”?',opts:['Hij is een van de beste spelers.','Hij behoort tot een beste speler.','Hij is tot de beste spelers.'],a:0,uitleg:'Hier zijn behoort tot de beste en is een van de beste door elkaar gehaald. Kies één van de twee.'},
+ ]
+});
+})();

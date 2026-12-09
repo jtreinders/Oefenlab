@@ -31,7 +31,7 @@ TALEN = {
     'duits': _taal('de', 'Duitse', 'Duits'),
     # Nederlands: spelling en werkwoordspelling, in een eigen map (de grammatica van Nederlands is het Grammaticalab).
     'nederlands': {'taal': 'nl', 'bijv': 'Nederlandse', 'naam': 'Nederlands', 'map': 'spelling', 'sub': 'Spelling en formuleren', 'van': 'spelling en formuleren',
-                   'alles': 'Spelling en formuleren: alles', 'alles_van': 'spelling, werkwoordspelling, zinsbouw en formuleren', 'andere': 'spelling, werkwoordspelling, zinsbouw en formuleren',
+                   'alles': 'Spelling en formuleren: alles', 'alles_van': 'spelling, werkwoordspelling, zinsbouw, formuleren en stijl', 'andere': 'spelling, werkwoordspelling, zinsbouw, formuleren en stijl',
                    'invullen': 'Extra spaties tellen niet mee. Hoofdletters tellen niet mee, behalve bij het onderdeel Hoofdletters en leestekens. Een spelfout telt als fout; de feedback laat het goede antwoord en de regel zien.'},
 }
 
@@ -114,12 +114,16 @@ LABS = [
     ('nederlands', 'naamwoordelijk-gezegde', 'Zinsbouw', 'Naamwoordelijk gezegde', 'koppelwerkwoord + naamwoordelijk deel', 'Oefen het naamwoordelijk gezegde: werkwoordelijk of naamwoordelijk, het naamwoordelijk deel en het hele gezegde. Leerjaar 2. Met uitleg en drie stappen.'),
     ('nederlands', 'samengestelde-zin', 'Zinsbouw', 'Samengestelde zin', 'hoofdzin, bijzin en voegwoord', 'Oefen de samengestelde zin: de bijzin, nevenschikkende en onderschikkende voegwoorden en de persoonsvorm in de bijzin. Leerjaar 2. Met uitleg en drie stappen.'),
     ('nederlands', 'betrekkelijk-voornaamwoord', 'Zinsbouw', 'Betrekkelijk voornaamwoord', 'die, dat, wie, wat, waar…', 'Oefen het betrekkelijk voornaamwoord: herken die, dat en waarmee, onderscheid dat als voegwoord en zoek het woord waar het naar verwijst. Leerjaar 2. Met uitleg en drie stappen.'),
+    ('nederlands', 'woordvorming', 'Woorden en stijl', 'Woordvorming', 'samenstelling en afleiding', 'Oefen woordvorming: morfemen, samenstellingen en afleidingen met voor- en achtervoegsels. Leerjaar 2. Met uitleg en drie stappen.'),
+    ('nederlands', 'beeldspraak', 'Woorden en stijl', 'Beeldspraak', 'vergelijking, metafoor, personificatie', 'Oefen beeldspraak: herken een vergelijking, metafoor of personificatie, zoek het beeld en zeg wat er bedoeld wordt. Leerjaar 2. Met uitleg en drie stappen.'),
+    ('nederlands', 'stijlfiguren', 'Woorden en stijl', 'Stijlfiguren', 'opsomming, climax, tegenstelling', 'Oefen stijlfiguren: opsomming, opsomming in drieën, drieslag, climax, overdrijving en tegenstelling. Leerjaar 2. Met uitleg en drie stappen.'),
+    ('nederlands', 'stijlfouten', 'Woorden en stijl', 'Stijlfouten', 'pleonasme, tautologie, contaminatie', 'Oefen stijlfouten: pleonasme, tautologie en contaminatie herkennen, en het verschil met een stijlfiguur. Leerjaar 2. Met uitleg en drie stappen.'),
     ('nederlands', 'de-het', 'Formuleren', 'De- en het-woorden', 'mannelijk, vrouwelijk of onzijdig', 'Oefen de- en het-woorden: woordgeslacht, meervoud, verkleinwoorden en woorden op -ing en -heid. Met uitleg en drie stappen.'),
     ('nederlands', 'verwijswoorden', 'Formuleren', 'Verwijswoorden', 'die, dat, deze, dit', 'Oefen de verwijswoorden die, dat, deze en dit: waar wijst het woord naar terug? Met uitleg en drie stappen.'),
     ('nederlands', 'trappen-van-vergelijking', 'Formuleren', 'Trappen van vergelijking', 'groter dan, even groot als', 'Oefen de trappen van vergelijking en het gebruik van als en dan. Met uitleg en drie stappen.'),
     ('nederlands', 'volledige-zinnen', 'Formuleren', 'Volledige zinnen', 'onderwerp en persoonsvorm', 'Oefen het schrijven van volledige zinnen met een onderwerp en een persoonsvorm. Met uitleg en drie stappen.'),
 ]
-GROEPEN = ['Werkwoorden', 'Woordsoorten', 'Zinsbouw', 'Werkwoordspelling', 'Woorden en zinnen', 'Formuleren']
+GROEPEN = ['Werkwoorden', 'Woordsoorten', 'Zinsbouw', 'Werkwoordspelling', 'Woorden en zinnen', 'Formuleren', 'Woorden en stijl']
 
 
 def heeft_tatoeba(vak, lab):
