@@ -82,7 +82,6 @@ function obKogel(T,ringT=20){
 }
 const obPlek=id=>`<div class="ol-afbeelding-host" data-afbeelding-onderwerp="${esc(id)}" hidden></div>`;
 const obKijk=(v,id)=>!window.SITE_NAV?v:({...v,cap:v.cap+`<details class="ob-kijk"><summary>Bekijk het praktijkbeeld</summary>${[].concat(id).map(obPlek).join('')}</details>`});
-const obPraktijkAlsHoofd=(v,id)=>!window.SITE_NAV?v:({...v,html:`<div class="ob-droog">${obPlek(id)}<div class="ob-praktijk-fallback">${v.html}</div></div>`});
 const obMengselFoto=()=>{
   const v=vSVG(oplDroog(),cap('Zand en zout: de korrels zijn door elkaar gemengd.'));
   return !window.SITE_NAV?v:({...v,html:`<div class="ob-droog">${obPlek('zand-zout-droog-mengsel')}${v.html}</div>`});

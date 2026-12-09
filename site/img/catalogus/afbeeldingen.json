@@ -8136,46 +8136,6 @@
     "didactisch_gebruik": "Herkennen van de kogel-en-ringopstelling. Gebruik het model voor koud en warm; beeld en uitzetting zijn niet op schaal."
   },
   {
-    "id": "hout-en-spijker-vergelijking",
-    "onderwerp": "massa van hout en ijzer",
-    "categorie": "materialen",
-    "bestandsnaam": "hout-en-spijker-vergelijking.webp",
-    "pad": "img/materialen/praktijkillustraties/hout-en-spijker-vergelijking.webp",
-    "type": "foto",
-    "weergave": null,
-    "beschrijving": "Een groot eikenhouten blok naast een klein stalen spijkertje, samen op één tafel.",
-    "bijschrift": "De voorwerpen zijn niet even groot. Om dichtheid te vergelijken, heb je gelijke volumes of een berekening nodig. Gegenereerde praktijkillustratie.",
-    "geschikte_labs": [
-      "stoffenlab"
-    ],
-    "gebruikt_in": [
-      "stoffenlab"
-    ],
-    "onderwijsniveau": [
-      "vmbo"
-    ],
-    "status": "goedgekeurd",
-    "goedkeuring": "Visuele inhoudscontrole op herkenning voor Stoffen onderbouw, 9 december 2026. Alleen gebruiken met bijschrift, niet als meetbron of uitvoeringsinstructie.",
-    "opmerkingen": "Fotorealistische AI-praktijkillustratie voor Oefenlab, geen bronfoto.",
-    "voorkeur": -8,
-    "breedte": 840,
-    "hoogte": 560,
-    "bronbestand": "Stoffen-onderbouw-hout-en-spijker-vergelijking.png",
-    "bron_sha256": "44f091eb91697c6f95ec2616f57d2a984cc78e908f01d5add7f59500723544f2",
-    "bronstatus": "gegenereerd_voor_oefenlab",
-    "zoektermen": [
-      "hout-en-spijker-vergelijking",
-      "hout",
-      "ijzer",
-      "eikenhout",
-      "spijker",
-      "eerlijk vergelijken"
-    ],
-    "licentie": null,
-    "licentiestatus": "niet_vastgelegd",
-    "didactisch_gebruik": "De voorwerpen zijn niet even groot. Om dichtheid te vergelijken, heb je gelijke volumes of een berekening nodig."
-  },
-  {
     "id": "brug-uitzetvoeg-praktijk",
     "onderwerp": "uitzetvoeg",
     "categorie": "verschijnselen",

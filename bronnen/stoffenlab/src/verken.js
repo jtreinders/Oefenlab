@@ -245,14 +245,8 @@ function labDeeltjes(ui){
       else if(k==='krijt') G.push(anyLiq?{sp:'krijt',n:3,mode:'cluster'}:{sp:'krijt',n:16,mode:'solid'});
       else if(!d.vl&&!anyLiq) G.push({sp:d.sp,n:20,mode:'solid'});
       else G.push({sp:d.sp,n:d.vl?Math.round(22/Math.max(1,liq.length)):5,mode:'liquid'}); });
+    showView(vBox(G,{fill:anyLiq?.9:0,s:10,dense:anyLiq?.2:0,settle:0},cap(on.map(k=>DST[k].n).join(' + '))));
     const het=on.length>1&&(on.includes('krijt')||(on.includes('olie')&&on.length>1)), n=on.length;
-    const bij=cap(on.map(k=>DST[k].n).join(' + '), stoffenOnderbouwBeeld()?'Je ziet links hoe het monster eruitziet en rechts hetzelfde monster in het deeltjesmodel.':'');
-    if(stoffenOnderbouwBeeld()){
-      const look=on.includes('krijt')&&anyLiq?{...LOOK.krijt,lumps:'#d6c6b6'}:on.includes('olie')&&n>1?{...LOOK.emulsie,drops:'#d8a747'}:on.includes('olie')?{liquid:'#edcc72',clear:true}:on.includes('kleur')?LOOK.limonade:LOOK.water;
-      const beeld=anyLiq?vBeaker(look,G,bij,{fill:.9,s:10,dense:.2,settle:0})
-        :{...vBox(G,{fill:0,s:10,settle:0},bij),html:`<div class="ob-macro-model"><div class="svgwrap">${jarSVG(on.includes('krijt')?'#e1ddc8':'#e9edf0','vast',{w:120})}</div><canvas class="pcan" role="img" aria-label="Deeltjesmodel"></canvas></div>`};
-      showView(beeld);
-    }else showView(vBox(G,{fill:anyLiq?.9:0,s:10,dense:anyLiq?.2:0,settle:0},cap(on.map(k=>DST[k].n).join(' + '))));
     fbSet($('#zfb'),'good',n===1?`<b>Zuivere stof.</b> Er zit maar één soort moleculen in het bakje.`:`<b>Mengsel</b> van ${n} stoffen: ${n} soorten deeltjes. <b>${het?'Heterogeen':'Homogeen'}</b>: ${het?'de deeltjes zitten in klontjes of druppels.':'de deeltjes zijn perfect verdeeld.'}${!anyLiq?' (Twee vaste stoffen door elkaar: ook een mengsel.)':''}`); };
   ui.querySelectorAll('#zst .opt').forEach(b=>b.onclick=()=>{ const k=b.dataset.k; zSt.on=zSt.on.includes(k)?zSt.on.filter(x=>x!==k):[...zSt.on,k]; b.setAttribute('aria-pressed',zSt.on.includes(k)); show(); });
   show();
@@ -317,9 +311,15 @@ function labVeilig(ui){
     const show=()=>{ const K=KAART[vwSt.k]; showView({html:kaartHTML(K),cls:'scrollview',cap:cap('Lees de kaart: welke gevaren, en wat doe je bij een ongeluk?')}); $('#vwfb').innerHTML=`<b>${cap1(K.n)}</b> is ${K.sym.map(x=>SYM[x].n).join(' en ')}. ${K.sym.map(x=>SYM[x].b).join(' ')}`; };
     $('#vwk').onchange=e=>{ vwSt.k=+e.target.value; show(); }; show(); return; }
   sub.innerHTML=`<div class="sliders"><label>Luchttoevoer: <b id="vwl"></b><input type="range" id="vwli" min="0" max="1" step="0.01" value="${vwSt.l}"></label></div><div class="fb good" id="vwfb"></div>`;
-  let raf=null; showView({html:'<div class="svgwrap wa"></div>',cap:cap('Draai aan de luchtregeling.'),after:el=>{ const box=el.querySelector('.wa'); const tick=()=>{ if(!box.isConnected) return; box.innerHTML=branderSVG(vwSt.l,window.OefenlabAnimatie.now()/1000); if(!reduced) window.OefenlabAnimatie.timeout(()=>window.OefenlabAnimatie.frame(tick),90); }; tick(); }});
+  let tekenBrander=()=>{};
+  showView({html:'<div class="svgwrap wa"></div>',cap:cap('Draai aan de luchtregeling.'),after:el=>{
+    const box=el.querySelector('.wa');
+    tekenBrander=()=>{ if(box.isConnected) box.innerHTML=branderSVG(vwSt.l,reduced?0:window.OefenlabAnimatie.now()/1000); };
+    const tick=()=>{ if(!box.isConnected) return; tekenBrander(); if(!reduced) window.OefenlabAnimatie.timeout(()=>window.OefenlabAnimatie.frame(tick),90); };
+    tick();
+  }});
   const upd=()=>{ const k=vlamSoort(vwSt.l), V=VLAM[k]; $('#vwl').textContent=vwSt.l<.25?'dicht':vwSt.l<.75?'half open':'helemaal open'; $('#vwfb').innerHTML=`<b>${cap1(V.n)}</b>: ${V.eig}. Gebruik: ${V.gebruik}.`; };
-  $('#vwli').oninput=e=>{ vwSt.l=+e.target.value; upd(); }; upd();
+  $('#vwli').oninput=e=>{ vwSt.l=+e.target.value; upd(); tekenBrander(); }; upd();
 }
 
 /* ---------- reactie of niet? ---------- */

@@ -149,7 +149,7 @@ for(const id of ['zand-zout-droog-mengsel','stoffenlab-digitale-labweegschaal','
 assert.equal(kies({onderwerp:'maatcilinder-10ml-vloeistof-a'}).bronstatus,'eigen_foto');
 console.log('Stoffen onderbouw: centrale praktijkillustraties herkenbaar gelabeld, eigen maatcilinderfoto hergebruikt.');
 
-for(const id of ['hout-en-spijker-vergelijking','kurk-en-ijzer-in-water','brug-uitzetvoeg-praktijk']){
+for(const id of ['kurk-en-ijzer-in-water','brug-uitzetvoeg-praktijk']){
  const a=kies({onderwerp:id});
  assert.equal(a.id,id);
  assert.equal(a.bronstatus,'gegenereerd_voor_oefenlab');
@@ -157,3 +157,5 @@ for(const id of ['hout-en-spijker-vergelijking','kurk-en-ijzer-in-water','brug-u
  assert.deepEqual(a.gebruikt_in,['stoffenlab']);
  assert.equal(lijst.filter(b=>b.bron_sha256===a.bron_sha256).length,1);
 }
+
+assert.ok(!lijst.some(a=>a.id==='hout-en-spijker-vergelijking'));

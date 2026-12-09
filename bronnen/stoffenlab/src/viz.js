@@ -148,28 +148,6 @@ class PBox{
    ============================================================ */
 const stoffenOnderbouwBeeld=()=>window.APP_ID==='stoffenlab'&&typeof NIV!=='undefined'&&NIV==='onder';
 let onderBeeldId=0;
-function onderGlasMetVulling(id,L,top,inner){
-  const kap=L.gasOnly;
-  const wand='M40 36L40 190Q40 208 58 208H162Q180 208 180 190V36';
-  const licht='M49 49v137q0 11 8 13m112-146v130';
-  const peil=`M44 ${top}Q110 ${top+11} 176 ${top}`;
-  return `<defs>
-    <linearGradient id="${id}-obglas"><stop stop-color="#b9d1df"/><stop offset=".18" stop-color="#edf6fa"/><stop offset=".67" stop-color="#f8fcfd"/><stop offset="1" stop-color="#b6cfde"/></linearGradient>
-    <linearGradient id="${id}-obglans" x2="0%" y2="100%"><stop stop-color="#e7f2f8" stop-opacity=".12"/><stop offset=".75" stop-color="#6498b2" stop-opacity=".31"/><stop offset="1" stop-color="#4f809a" stop-opacity=".2"/></linearGradient>
-    <clipPath id="${id}c"><path d="${wand}Z"/></clipPath></defs>
-    <ellipse cx="110" cy="214" rx="83" ry="7" fill="#b9c9d4" opacity=".58"/>
-    <path d="${wand}Z" fill="url(#${id}-obglas)" opacity=".8"/>
-    ${!kap&&!L.foam?`<ellipse cx="110" cy="${top+1}" rx="67" ry="6" fill="${L.layerTop||L.liquid}" opacity=".72"/>`:''}
-    <g clip-path="url(#${id}c)">${inner}
-       ${kap?'':`<path d="${peil}V209H44Z" fill="url(#${id}-obglans)"/>`}
-    </g>
-    ${!kap&&!L.foam?`<path d="${peil}" fill="none" stroke="#648da5" stroke-width="1.2"/>`:''}
-    <path d="${wand}" fill="none" stroke="#46677d" stroke-width="2.1"/>
-    <path d="${licht}" stroke="#fff" stroke-width="3.3" opacity=".85" fill="none" stroke-linecap="round"/>
-    <ellipse cx="110" cy="35" rx="70" ry="8" fill="none" stroke="#607f93" stroke-width="1.6"/>
-    ${kap?`<path d="M37 24h146v12q-73 13-146 0z" fill="#7595a9" stroke="#415f72" stroke-width="1.45"/><path d="M39 30q71 8 142 0" fill="none" stroke="#bbcbd4" stroke-width="1.4"/>`
-      :`<path d="M49 33l-19-7 11 12" fill="#e1eff5" stroke="#607f93" stroke-width="1.5" stroke-linejoin="round"/>${[73,89,105,121,137,153,169,185].map((y,i)=>`<path d="M${i%2?151:157} ${y}h${i%2?16:10}" fill="none" stroke="#50778f" stroke-width="1"/>`).join('')}`}`;
-}
 function beakerSVG(o={}){
   const L=Object.assign({liquid:'#bfe0f5',clear:true,level:.62},o), id='b'+Math.random().toString(36).slice(2,7);
   const x0=40,x1=180,y0=30,y1=210, top=y1-(y1-y0)*L.level;
@@ -185,10 +163,6 @@ function beakerSVG(o={}){
     if(L.foam){ for(let i=0;i<26;i++){ const cx=rnd(x0+12,x1-12), cy=rnd(top-30,top+6); inner+=`<circle cx="${cx}" cy="${cy}" r="${rnd(5,11)}" fill="#fff" stroke="#9aa" stroke-width="1"/>`; } }
     if(L.lumps) for(let i=0;i<10;i++){ inner+=`<circle cx="${rnd(x0+14,x1-14)}" cy="${rnd(top+10,y1-10)}" r="${rnd(2,4)}" fill="${L.lumps}"/>`; }
   }
-  if(stoffenOnderbouwBeeld())return `<svg viewBox="0 0 220 230" class="beaker" role="img" aria-label="${esc(o.label||(L.gasOnly?'afgesloten pot':'bekerglas'))}" data-ob-mengglas="">
-    <defs><pattern id="${id}n" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="#fff" opacity=".35"/><circle cx="6" cy="5" r="1" fill="#000" opacity=".12"/></pattern>
-    <filter id="${id}f"><feTurbulence baseFrequency=".035" numOctaves="2" seed="${ri(1,99)}"/><feDisplacementMap in="SourceGraphic" scale="30"/><feGaussianBlur stdDeviation="3.3"/></filter></defs>
-    ${onderGlasMetVulling(id,L,top,inner)}</svg>`;
   return `<svg viewBox="0 0 220 230" class="beaker" role="img" aria-label="${esc(o.label||'bekerglas')}">
    <defs><pattern id="${id}n" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="#fff" opacity=".35"/><circle cx="6" cy="5" r="1" fill="#000" opacity=".12"/></pattern>
    <filter id="${id}f"><feTurbulence baseFrequency=".035" numOctaves="2" seed="${ri(1,99)}"/><feDisplacementMap in="SourceGraphic" scale="30"/><feGaussianBlur stdDeviation="4"/></filter>

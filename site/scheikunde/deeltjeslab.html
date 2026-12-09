@@ -422,11 +422,7 @@ span.vtk,span.vta{padding:0 4px;border-radius:4px}
 .ob-droog{width:100%;display:grid;place-items:center}
 .ob-droog .ol-afbeelding{width:min(100%,520px)}
 .ob-droog .ol-afbeelding img,.ob-kijk .ol-afbeelding img{max-height:360px;object-fit:contain}
-.ob-macro-model{width:100%;display:grid;grid-template-columns:1fr 1.1fr;gap:12px;align-items:center}
-.ob-macro-model .pcan{width:100%;min-width:0}
 
-.ob-praktijk-fallback{width:100%;min-width:0}
-.ob-droog:has(.ol-afbeelding-host:not([hidden])) > .ob-praktijk-fallback{display:none}
 .ob-kijk [data-afbeelding-onderwerp]+[data-afbeelding-onderwerp]{margin-top:.65rem}
 
 /* ---- Audit 12-10-2026: leesbaarheid, knoppen, feedback ---- */
@@ -626,7 +622,11 @@ function tecluLijf({lucht = .5, gas = 1, slang = true, vrijwel = false, stroom =
   const id = 'teclu-' + ++tecluVolgnummer;
   const lak = naam => `url(#${id}-${naam})`;
   const verloop = (naam, stops, extra = '') => `<linearGradient id="${id}-${naam}" ${extra}>${stops.map(([offset,kleur]) => `<stop offset="${offset}" stop-color="${kleur}"/>`).join('')}</linearGradient>`;
-  const opening = 14 * Math.max(0, Math.min(1, lucht));
+  const luchtstand = Math.max(0, Math.min(1, lucht));
+  // De schroefring sluit omhoog tegen de kelk en draait bij openen omlaag.
+  const speling = 14 * luchtstand;
+  const nerfverschuiving = (10 * luchtstand) % 4;
+  const luchtspleet = Math.max(0, speling - 1);
   const regel = -60 + 120 * Math.max(0, Math.min(1, gas));
   const rand = '#46515a';
   return `<g data-brander-model="teclu" stroke="none">
@@ -651,14 +651,16 @@ function tecluLijf({lucht = .5, gas = 1, slang = true, vrijwel = false, stroom =
   <path d="M91 155h18v63c0 17 10 38 22 55q-31 13-62 0c12-17 22-38 22-55z" fill="${lak('chroom')}" stroke="${rand}" stroke-width="1.5" opacity="${vrijwel ? .42 : 1}"/>
   <path d="M97 168v49q0 26-15 51" fill="none" stroke="#fff" opacity=".7" stroke-width="1.45" stroke-linecap="round"/>
   <path d="M70 272q30 10 60 0" fill="none" stroke="#dde5ea" stroke-width="1.7"/>
-  <rect x="85" y="278" width="30" height="10" rx="3" fill="#a2afb9" stroke="${rand}" stroke-width="1.2"/>
-  ${opening > .1 ? `<rect x="${100-opening/2}" y="279" width="${opening}" height="8" rx="2" fill="#19242c"/>` : ''}
-  <path d="M68 285q32 5 64 0v6q-32 6-64 0z" fill="${lak('chroom')}" stroke="${rand}" stroke-width="1.3"/>
-  <path d="M${[72,76,80,84,88,92,96,100,104,108,112,116,120,124,128].map(x=>`${x} ${289 + 2*(1-((x-100)/32)**2)}v2`).join('M')}" fill="none" stroke="#4b5864" stroke-width=".65"/>
+  <path d="M87 274h26v27q-13 5-26 0z" fill="${lak('chroom')}" stroke="${rand}" stroke-width="1.15"/>
+  ${luchtspleet > .1 ? `<path data-luchtopening="" d="M82 275q18 5 36 0v${luchtspleet.toFixed(2)}q-18 5-36 0z" fill="#202c34"/>` : ''}
+  <g data-luchtschijf="" data-afstand="${speling.toFixed(2)}" transform="translate(0 ${speling.toFixed(2)})">
+    <path d="M68 273q32 10 64 0v8q-32 12-64 0z" fill="${lak('chroom')}" stroke="${rand}" stroke-width="1.3"/>
+    <path d="M${[72,76,80,84,88,92,96,100,104,108,112,116,120,124,128].map(x=>`${(x+nerfverschuiving).toFixed(2)} ${(276+4*(1-((x+nerfverschuiving-100)/32)**2)).toFixed(2)}v3`).join('M')}" fill="none" stroke="#4b5864" stroke-width=".9"/>
+  </g>
   <path d="M88 150v13q12 4 24 0v-13z" fill="${lak('zwart')}" stroke="#202a33" stroke-width="1.3"/>
   <ellipse cx="100" cy="150" rx="12" ry="3.1" fill="#171f27" stroke="#727f8a" stroke-width="1.15"/>
   ${stroom != null && gas > 0 ? `<path d="M145 304H100V165" fill="none" stroke="#a44415" stroke-width="2.8" stroke-dasharray="6 6" stroke-dashoffset="${-stroom*70}"/>` : ''}
-  ${stroom != null && lucht > 0 ? `<path d="M46 281h42m66 0h-42" fill="none" stroke="#1d4fd8" stroke-width="2.6" stroke-dasharray="5 5" stroke-dashoffset="${-stroom*70}"/>` : ''}
+  ${stroom != null && luchtspleet > .1 ? `<path d="M46 ${(276+speling/2).toFixed(2)}h42m66 0h-42" fill="none" stroke="#1d4fd8" stroke-width="2.6" stroke-dasharray="5 5" stroke-dashoffset="${-stroom*70}"/>` : ''}
   </g>`;
 }
 
@@ -812,28 +814,6 @@ class PBox{
    ============================================================ */
 const stoffenOnderbouwBeeld=()=>window.APP_ID==='stoffenlab'&&typeof NIV!=='undefined'&&NIV==='onder';
 let onderBeeldId=0;
-function onderGlasMetVulling(id,L,top,inner){
-  const kap=L.gasOnly;
-  const wand='M40 36L40 190Q40 208 58 208H162Q180 208 180 190V36';
-  const licht='M49 49v137q0 11 8 13m112-146v130';
-  const peil=`M44 ${top}Q110 ${top+11} 176 ${top}`;
-  return `<defs>
-    <linearGradient id="${id}-obglas"><stop stop-color="#b9d1df"/><stop offset=".18" stop-color="#edf6fa"/><stop offset=".67" stop-color="#f8fcfd"/><stop offset="1" stop-color="#b6cfde"/></linearGradient>
-    <linearGradient id="${id}-obglans" x2="0%" y2="100%"><stop stop-color="#e7f2f8" stop-opacity=".12"/><stop offset=".75" stop-color="#6498b2" stop-opacity=".31"/><stop offset="1" stop-color="#4f809a" stop-opacity=".2"/></linearGradient>
-    <clipPath id="${id}c"><path d="${wand}Z"/></clipPath></defs>
-    <ellipse cx="110" cy="214" rx="83" ry="7" fill="#b9c9d4" opacity=".58"/>
-    <path d="${wand}Z" fill="url(#${id}-obglas)" opacity=".8"/>
-    ${!kap&&!L.foam?`<ellipse cx="110" cy="${top+1}" rx="67" ry="6" fill="${L.layerTop||L.liquid}" opacity=".72"/>`:''}
-    <g clip-path="url(#${id}c)">${inner}
-       ${kap?'':`<path d="${peil}V209H44Z" fill="url(#${id}-obglans)"/>`}
-    </g>
-    ${!kap&&!L.foam?`<path d="${peil}" fill="none" stroke="#648da5" stroke-width="1.2"/>`:''}
-    <path d="${wand}" fill="none" stroke="#46677d" stroke-width="2.1"/>
-    <path d="${licht}" stroke="#fff" stroke-width="3.3" opacity=".85" fill="none" stroke-linecap="round"/>
-    <ellipse cx="110" cy="35" rx="70" ry="8" fill="none" stroke="#607f93" stroke-width="1.6"/>
-    ${kap?`<path d="M37 24h146v12q-73 13-146 0z" fill="#7595a9" stroke="#415f72" stroke-width="1.45"/><path d="M39 30q71 8 142 0" fill="none" stroke="#bbcbd4" stroke-width="1.4"/>`
-      :`<path d="M49 33l-19-7 11 12" fill="#e1eff5" stroke="#607f93" stroke-width="1.5" stroke-linejoin="round"/>${[73,89,105,121,137,153,169,185].map((y,i)=>`<path d="M${i%2?151:157} ${y}h${i%2?16:10}" fill="none" stroke="#50778f" stroke-width="1"/>`).join('')}`}`;
-}
 function beakerSVG(o={}){
   const L=Object.assign({liquid:'#bfe0f5',clear:true,level:.62},o), id='b'+Math.random().toString(36).slice(2,7);
   const x0=40,x1=180,y0=30,y1=210, top=y1-(y1-y0)*L.level;
@@ -849,10 +829,6 @@ function beakerSVG(o={}){
     if(L.foam){ for(let i=0;i<26;i++){ const cx=rnd(x0+12,x1-12), cy=rnd(top-30,top+6); inner+=`<circle cx="${cx}" cy="${cy}" r="${rnd(5,11)}" fill="#fff" stroke="#9aa" stroke-width="1"/>`; } }
     if(L.lumps) for(let i=0;i<10;i++){ inner+=`<circle cx="${rnd(x0+14,x1-14)}" cy="${rnd(top+10,y1-10)}" r="${rnd(2,4)}" fill="${L.lumps}"/>`; }
   }
-  if(stoffenOnderbouwBeeld())return `<svg viewBox="0 0 220 230" class="beaker" role="img" aria-label="${esc(o.label||(L.gasOnly?'afgesloten pot':'bekerglas'))}" data-ob-mengglas="">
-    <defs><pattern id="${id}n" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="#fff" opacity=".35"/><circle cx="6" cy="5" r="1" fill="#000" opacity=".12"/></pattern>
-    <filter id="${id}f"><feTurbulence baseFrequency=".035" numOctaves="2" seed="${ri(1,99)}"/><feDisplacementMap in="SourceGraphic" scale="30"/><feGaussianBlur stdDeviation="3.3"/></filter></defs>
-    ${onderGlasMetVulling(id,L,top,inner)}</svg>`;
   return `<svg viewBox="0 0 220 230" class="beaker" role="img" aria-label="${esc(o.label||'bekerglas')}">
    <defs><pattern id="${id}n" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="#fff" opacity=".35"/><circle cx="6" cy="5" r="1" fill="#000" opacity=".12"/></pattern>
    <filter id="${id}f"><feTurbulence baseFrequency=".035" numOctaves="2" seed="${ri(1,99)}"/><feDisplacementMap in="SourceGraphic" scale="30"/><feGaussianBlur stdDeviation="4"/></filter>
@@ -2752,14 +2728,8 @@ function labDeeltjes(ui){
       else if(k==='krijt') G.push(anyLiq?{sp:'krijt',n:3,mode:'cluster'}:{sp:'krijt',n:16,mode:'solid'});
       else if(!d.vl&&!anyLiq) G.push({sp:d.sp,n:20,mode:'solid'});
       else G.push({sp:d.sp,n:d.vl?Math.round(22/Math.max(1,liq.length)):5,mode:'liquid'}); });
+    showView(vBox(G,{fill:anyLiq?.9:0,s:10,dense:anyLiq?.2:0,settle:0},cap(on.map(k=>DST[k].n).join(' + '))));
     const het=on.length>1&&(on.includes('krijt')||(on.includes('olie')&&on.length>1)), n=on.length;
-    const bij=cap(on.map(k=>DST[k].n).join(' + '), stoffenOnderbouwBeeld()?'Je ziet links hoe het monster eruitziet en rechts hetzelfde monster in het deeltjesmodel.':'');
-    if(stoffenOnderbouwBeeld()){
-      const look=on.includes('krijt')&&anyLiq?{...LOOK.krijt,lumps:'#d6c6b6'}:on.includes('olie')&&n>1?{...LOOK.emulsie,drops:'#d8a747'}:on.includes('olie')?{liquid:'#edcc72',clear:true}:on.includes('kleur')?LOOK.limonade:LOOK.water;
-      const beeld=anyLiq?vBeaker(look,G,bij,{fill:.9,s:10,dense:.2,settle:0})
-        :{...vBox(G,{fill:0,s:10,settle:0},bij),html:`<div class="ob-macro-model"><div class="svgwrap">${jarSVG(on.includes('krijt')?'#e1ddc8':'#e9edf0','vast',{w:120})}</div><canvas class="pcan" role="img" aria-label="Deeltjesmodel"></canvas></div>`};
-      showView(beeld);
-    }else showView(vBox(G,{fill:anyLiq?.9:0,s:10,dense:anyLiq?.2:0,settle:0},cap(on.map(k=>DST[k].n).join(' + '))));
     fbSet($('#zfb'),'good',n===1?`<b>Zuivere stof.</b> Er zit maar één soort moleculen in het bakje.`:`<b>Mengsel</b> van ${n} stoffen: ${n} soorten deeltjes. <b>${het?'Heterogeen':'Homogeen'}</b>: ${het?'de deeltjes zitten in klontjes of druppels.':'de deeltjes zijn perfect verdeeld.'}${!anyLiq?' (Twee vaste stoffen door elkaar: ook een mengsel.)':''}`); };
   ui.querySelectorAll('#zst .opt').forEach(b=>b.onclick=()=>{ const k=b.dataset.k; zSt.on=zSt.on.includes(k)?zSt.on.filter(x=>x!==k):[...zSt.on,k]; b.setAttribute('aria-pressed',zSt.on.includes(k)); show(); });
   show();
@@ -2824,9 +2794,15 @@ function labVeilig(ui){
     const show=()=>{ const K=KAART[vwSt.k]; showView({html:kaartHTML(K),cls:'scrollview',cap:cap('Lees de kaart: welke gevaren, en wat doe je bij een ongeluk?')}); $('#vwfb').innerHTML=`<b>${cap1(K.n)}</b> is ${K.sym.map(x=>SYM[x].n).join(' en ')}. ${K.sym.map(x=>SYM[x].b).join(' ')}`; };
     $('#vwk').onchange=e=>{ vwSt.k=+e.target.value; show(); }; show(); return; }
   sub.innerHTML=`<div class="sliders"><label>Luchttoevoer: <b id="vwl"></b><input type="range" id="vwli" min="0" max="1" step="0.01" value="${vwSt.l}"></label></div><div class="fb good" id="vwfb"></div>`;
-  let raf=null; showView({html:'<div class="svgwrap wa"></div>',cap:cap('Draai aan de luchtregeling.'),after:el=>{ const box=el.querySelector('.wa'); const tick=()=>{ if(!box.isConnected) return; box.innerHTML=branderSVG(vwSt.l,window.OefenlabAnimatie.now()/1000); if(!reduced) window.OefenlabAnimatie.timeout(()=>window.OefenlabAnimatie.frame(tick),90); }; tick(); }});
+  let tekenBrander=()=>{};
+  showView({html:'<div class="svgwrap wa"></div>',cap:cap('Draai aan de luchtregeling.'),after:el=>{
+    const box=el.querySelector('.wa');
+    tekenBrander=()=>{ if(box.isConnected) box.innerHTML=branderSVG(vwSt.l,reduced?0:window.OefenlabAnimatie.now()/1000); };
+    const tick=()=>{ if(!box.isConnected) return; tekenBrander(); if(!reduced) window.OefenlabAnimatie.timeout(()=>window.OefenlabAnimatie.frame(tick),90); };
+    tick();
+  }});
   const upd=()=>{ const k=vlamSoort(vwSt.l), V=VLAM[k]; $('#vwl').textContent=vwSt.l<.25?'dicht':vwSt.l<.75?'half open':'helemaal open'; $('#vwfb').innerHTML=`<b>${cap1(V.n)}</b>: ${V.eig}. Gebruik: ${V.gebruik}.`; };
-  $('#vwli').oninput=e=>{ vwSt.l=+e.target.value; upd(); }; upd();
+  $('#vwli').oninput=e=>{ vwSt.l=+e.target.value; upd(); tekenBrander(); }; upd();
 }
 
 /* ---------- reactie of niet? ---------- */
@@ -3207,7 +3183,10 @@ function onderMateriaalSVG(k){
   const ovaal=(x,y,r,d)=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${d}" fill="#e1eff5" stroke="${rand}" stroke-width="1.15"/>`;
   const mark=(x,y)=>[0,1,2,3,4].map(i=>w(`M${x-i%2*4} ${y+i*8}H${x+7}`,'none',1)).join('');
   const vormen={
-    bekerglas:w('M20 31l6 64q0 12 12 12h26q12 0 12-12l5-64Z',glas)+ovaal(50,31,31,5)+w('M20 31l-9-6 15 1',glas,1.35)+mark(59,50),
+    bekerglas:w('M12 27L22 38L24 96Q24 104 31 104H75Q82 104 82 96L85 30Z',glas,2.1)
+      +w('M85 30C85 19 42 17 12 27C18 27 22 36 49 37C67 38 85 34 85 30Z','#e7f2f7',1.8)
+      +w('M28 42L30 91Q30 96 34 97M77 40L75 94','#ffffff',.9)
+      +w('M33 99H72','none',1)+mark(61,49),
     erlenmeyer:w('M40 23v24L19 93q-6 15 10 15h42q16 0 10-15L60 47V23Z',glas)+ovaal(50,23,10,3)+w('M44 28v21L28 87', '#f7fbfd',.9)+mark(62,71),
     reageerbuis:w('M38 18v69q0 19 12 19t12-19V18Z',glas)+ovaal(50,18,12,3)+w('M42 25v62q0 10 5 13','none',.85),
     maatcilinder:w('M40 14v82h20V14Z',glas)+ovaal(50,14,10,3)+w('M34 95h32l8 5v8H26v-8z','#7896a9')+mark(48,31),
@@ -3227,10 +3206,12 @@ function branderSVG(l,t=0){ const k=vlamSoort(l), w=Math.sin(t*20)*3;
   let f='';
   if(k==='geel') f=`<path d="M100 ${40+w} Q${128} 110 112 150 L88 150 Q${72} 110 100 ${40+w}Z" fill="#f6b928" opacity=".9"/><path d="M100 ${70+w} Q114 120 106 150 L94 150 Q86 120 100 ${70+w}Z" fill="#fde68a"/>`;
   else if(k==='blauw') f=`<path d="M100 ${70+w/2} Q122 116 110 150 L90 150 Q78 116 100 ${70+w/2}Z" fill="#7aa7f0" opacity=".55"/><path d="M100 112 Q108 134 104 150 L96 150 Q92 134 100 112Z" fill="#2457c5"/>`;
-  else f=`<path d="M100 ${84+w/3} Q118 122 108 150 L92 150 Q82 122 100 ${84+w/3}Z" fill="#cfe0ff" opacity=".45"/><path d="M100 124 Q106 138 103 150 L97 150 Q94 138 100 124Z" fill="#2457c5"/><circle cx="100" cy="118" r="4" fill="var(--red)"/><text x="112" y="116" font-size="12" font-weight="700" fill="var(--red)">heetste punt</text>${[0,1,2].map(i=>`<path d="M${136+i*8} ${100+i*4} q6 6 0 12" fill="none" stroke="var(--muted)" stroke-width="2"/>`).join('')}`;
+  else f=`<path d="M100 ${84+w/3} Q118 122 108 150 L92 150 Q82 122 100 ${84+w/3}Z" fill="#cfe0ff" opacity=".45"/><path d="M100 124 Q106 138 103 150 L97 150 Q94 138 100 124Z" fill="#2457c5"/><circle cx="100" cy="118" r="4" fill="var(--red)"/><text x="112" y="116" font-size="12" font-weight="700" fill="var(--red)">heetste punt</text>${[0,1,2].map(i=>`<path d="M${136+i*8} ${81+i*4} q6 6 0 12" fill="none" stroke="var(--muted)" stroke-width="2"/>`).join('')}`;
+  const lucht = k==='geel' ? 0 : k==='blauw' ? .35+.6*(l-.25) : .7+1.2*(l-.75);
+  const ringY=82.5+.45*(278+14*lucht);
   return `<svg viewBox="0 0 200 260" role="img" aria-label="brander met ${VLAM[k].n}">${f}
-    <g transform="translate(55 82.5) scale(.45)">${tecluLijf({lucht:l})}</g>
-    <text x="78" y="203" text-anchor="end" font-size="12" fill="var(--ink)">luchtregelring</text><text x="182" y="235" text-anchor="end" font-size="12" fill="var(--ink)">gasslang</text></svg>`; }
+    <g transform="translate(55 82.5) scale(.45)">${tecluLijf({lucht})}</g>
+    <text x="72" y="203" text-anchor="end" font-size="11.5" fill="var(--ink)">luchtschijf</text><path d="M75 199L85 ${ringY.toFixed(1)}" fill="none" stroke="var(--muted)" stroke-width="1.2"/><text x="182" y="235" text-anchor="end" font-size="12" fill="var(--ink)">gasslang</text></svg>`; }
 
 /* ---------- chemiekaarten (vereenvoudigd, voor de les) ---------- */
 const KAART=[
@@ -3553,10 +3534,9 @@ function renderUitleg(){
     'oev|Een maatcilinder aflezen':'maatcilinder-10ml-vloeistof-a',
     'omas|Weeg eerst het lege glas':'bekerglas-150ml-schuin',
     'orho|Drijft het?':'kurk-en-ijzer-in-water',
+    'ouit|In de praktijk':'brug-uitzetvoeg-praktijk',
   }[L.id+'|'+s.h];
   if(praktijk)v=obKijk(v,praktijk);
-  if(L.id==='over'&&s.h==='Welke stof is zwaarder?')v=obPraktijkAlsHoofd(v,'hout-en-spijker-vergelijking');
-  if(L.id==='ouit'&&s.h==='In de praktijk')v=obPraktijkAlsHoofd(v,'brug-uitzetvoeg-praktijk');
   if((ONDER_ALIAS[L.id]||L.id)==='mg') v.afbeelding=({'Suspensie':'suspensie','Emulsie':'emulsie','Ontmengen en emulgator':'emulsie'})[s.h];
   if(['sf','sk'].includes(L.id)){v.afbeelding=({'Filtreren':'filtreren','Indampen':'indampen'})[s.h];v.afbCat='proefopstellingen';v.afbType='lijntekening';}
   const board=lines.length?`<div class="vboard">${lines.map(x=>`<div class="cline${x.now?' new':''}">${x.c}</div>`).join('')}</div>`:'';
@@ -4824,7 +4804,6 @@ function obKogel(T,ringT=20){
 }
 const obPlek=id=>`<div class="ol-afbeelding-host" data-afbeelding-onderwerp="${esc(id)}" hidden></div>`;
 const obKijk=(v,id)=>!window.SITE_NAV?v:({...v,cap:v.cap+`<details class="ob-kijk"><summary>Bekijk het praktijkbeeld</summary>${[].concat(id).map(obPlek).join('')}</details>`});
-const obPraktijkAlsHoofd=(v,id)=>!window.SITE_NAV?v:({...v,html:`<div class="ob-droog">${obPlek(id)}<div class="ob-praktijk-fallback">${v.html}</div></div>`});
 const obMengselFoto=()=>{
   const v=vSVG(oplDroog(),cap('Zand en zout: de korrels zijn door elkaar gemengd.'));
   return !window.SITE_NAV?v:({...v,html:`<div class="ob-droog">${obPlek('zand-zout-droog-mengsel')}${v.html}</div>`});

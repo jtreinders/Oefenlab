@@ -6,7 +6,11 @@ export function tecluLijf({lucht = .5, gas = 1, slang = true, vrijwel = false, s
   const id = 'teclu-' + ++tecluVolgnummer;
   const lak = naam => `url(#${id}-${naam})`;
   const verloop = (naam, stops, extra = '') => `<linearGradient id="${id}-${naam}" ${extra}>${stops.map(([offset,kleur]) => `<stop offset="${offset}" stop-color="${kleur}"/>`).join('')}</linearGradient>`;
-  const opening = 14 * Math.max(0, Math.min(1, lucht));
+  const luchtstand = Math.max(0, Math.min(1, lucht));
+  // De schroefring sluit omhoog tegen de kelk en draait bij openen omlaag.
+  const speling = 14 * luchtstand;
+  const nerfverschuiving = (10 * luchtstand) % 4;
+  const luchtspleet = Math.max(0, speling - 1);
   const regel = -60 + 120 * Math.max(0, Math.min(1, gas));
   const rand = '#46515a';
   return `<g data-brander-model="teclu" stroke="none">
@@ -31,13 +35,15 @@ export function tecluLijf({lucht = .5, gas = 1, slang = true, vrijwel = false, s
   <path d="M91 155h18v63c0 17 10 38 22 55q-31 13-62 0c12-17 22-38 22-55z" fill="${lak('chroom')}" stroke="${rand}" stroke-width="1.5" opacity="${vrijwel ? .42 : 1}"/>
   <path d="M97 168v49q0 26-15 51" fill="none" stroke="#fff" opacity=".7" stroke-width="1.45" stroke-linecap="round"/>
   <path d="M70 272q30 10 60 0" fill="none" stroke="#dde5ea" stroke-width="1.7"/>
-  <rect x="85" y="278" width="30" height="10" rx="3" fill="#a2afb9" stroke="${rand}" stroke-width="1.2"/>
-  ${opening > .1 ? `<rect x="${100-opening/2}" y="279" width="${opening}" height="8" rx="2" fill="#19242c"/>` : ''}
-  <path d="M68 285q32 5 64 0v6q-32 6-64 0z" fill="${lak('chroom')}" stroke="${rand}" stroke-width="1.3"/>
-  <path d="M${[72,76,80,84,88,92,96,100,104,108,112,116,120,124,128].map(x=>`${x} ${289 + 2*(1-((x-100)/32)**2)}v2`).join('M')}" fill="none" stroke="#4b5864" stroke-width=".65"/>
+  <path d="M87 274h26v27q-13 5-26 0z" fill="${lak('chroom')}" stroke="${rand}" stroke-width="1.15"/>
+  ${luchtspleet > .1 ? `<path data-luchtopening="" d="M82 275q18 5 36 0v${luchtspleet.toFixed(2)}q-18 5-36 0z" fill="#202c34"/>` : ''}
+  <g data-luchtschijf="" data-afstand="${speling.toFixed(2)}" transform="translate(0 ${speling.toFixed(2)})">
+    <path d="M68 273q32 10 64 0v8q-32 12-64 0z" fill="${lak('chroom')}" stroke="${rand}" stroke-width="1.3"/>
+    <path d="M${[72,76,80,84,88,92,96,100,104,108,112,116,120,124,128].map(x=>`${(x+nerfverschuiving).toFixed(2)} ${(276+4*(1-((x+nerfverschuiving-100)/32)**2)).toFixed(2)}v3`).join('M')}" fill="none" stroke="#4b5864" stroke-width=".9"/>
+  </g>
   <path d="M88 150v13q12 4 24 0v-13z" fill="${lak('zwart')}" stroke="#202a33" stroke-width="1.3"/>
   <ellipse cx="100" cy="150" rx="12" ry="3.1" fill="#171f27" stroke="#727f8a" stroke-width="1.15"/>
   ${stroom != null && gas > 0 ? `<path d="M145 304H100V165" fill="none" stroke="#a44415" stroke-width="2.8" stroke-dasharray="6 6" stroke-dashoffset="${-stroom*70}"/>` : ''}
-  ${stroom != null && lucht > 0 ? `<path d="M46 281h42m66 0h-42" fill="none" stroke="#1d4fd8" stroke-width="2.6" stroke-dasharray="5 5" stroke-dashoffset="${-stroom*70}"/>` : ''}
+  ${stroom != null && luchtspleet > .1 ? `<path d="M46 ${(276+speling/2).toFixed(2)}h42m66 0h-42" fill="none" stroke="#1d4fd8" stroke-width="2.6" stroke-dasharray="5 5" stroke-dashoffset="${-stroom*70}"/>` : ''}
   </g>`;
 }

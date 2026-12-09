@@ -2013,16 +2013,6 @@
       "webp_sha256": "8837cf533a22a23c54828b095187383469da03547070db53ae67a0b0792daf7a"
     },
     {
-      "id": "hout-en-spijker-vergelijking",
-      "bestand": "Stoffen-onderbouw-hout-en-spijker-vergelijking.png",
-      "categorie": "materialen",
-      "type": "foto",
-      "inhoudelijke_status": "goedgekeurd",
-      "bronpakket": "stoffenlab-onderbouw-volledige-beeldronde",
-      "sha256": "44f091eb91697c6f95ec2616f57d2a984cc78e908f01d5add7f59500723544f2",
-      "webp_sha256": "f7cc8e6948ab2d49bf76dfea245e462cc34d222a6f2d7e8586edef756088c2fd"
-    },
-    {
       "id": "brug-uitzetvoeg-praktijk",
       "bestand": "Stoffen-onderbouw-brug-uitzetvoeg-praktijk.png",
       "categorie": "verschijnselen",

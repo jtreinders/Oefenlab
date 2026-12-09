@@ -75,10 +75,9 @@ function renderUitleg(){
     'oev|Een maatcilinder aflezen':'maatcilinder-10ml-vloeistof-a',
     'omas|Weeg eerst het lege glas':'bekerglas-150ml-schuin',
     'orho|Drijft het?':'kurk-en-ijzer-in-water',
+    'ouit|In de praktijk':'brug-uitzetvoeg-praktijk',
   }[L.id+'|'+s.h];
   if(praktijk)v=obKijk(v,praktijk);
-  if(L.id==='over'&&s.h==='Welke stof is zwaarder?')v=obPraktijkAlsHoofd(v,'hout-en-spijker-vergelijking');
-  if(L.id==='ouit'&&s.h==='In de praktijk')v=obPraktijkAlsHoofd(v,'brug-uitzetvoeg-praktijk');
   if((ONDER_ALIAS[L.id]||L.id)==='mg') v.afbeelding=({'Suspensie':'suspensie','Emulsie':'emulsie','Ontmengen en emulgator':'emulsie'})[s.h];
   if(['sf','sk'].includes(L.id)){v.afbeelding=({'Filtreren':'filtreren','Indampen':'indampen'})[s.h];v.afbCat='proefopstellingen';v.afbType='lijntekening';}
   const board=lines.length?`<div class="vboard">${lines.map(x=>`<div class="cline${x.now?' new':''}">${x.c}</div>`).join('')}</div>`:'';
