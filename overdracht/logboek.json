@@ -5099,5 +5099,24 @@
       "natuurkunde/waterlab/overgangsloep.js",
       "natuurkunde/waterlab/ruimte3d.js"
     ]
+  },
+  {
+    "id": "nederlands-nieuwe-taal",
+    "publicatiedatum": null,
+    "titel": "Nieuwe taal",
+    "omschrijving": "Nieuw lab voor leerjaar 2: herken taalvarianten (dialect, vaktaal, jongerentaal, straattaal, fantasietaal) en soorten neologismen, en zoek uit wat woorden uit jongerentaal en straattaal betekenen.",
+    "vak": "nederlands",
+    "lab": "nederlands/spelling/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1232
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/spelling/nieuwe-taal.html"
+    ]
   }
 ]
