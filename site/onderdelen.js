@@ -1114,6 +1114,15 @@ window.ONDERDELEN = [
     bestand: "natuurkunde/rekenen-met-formules/"
   },
   {
+    vak: "natuurkunde", onderwerp: "basis",
+    titel: "Oefenen in Binas",
+    schooltype: "beide", bouw: "beide", kwaliteitsstatus: "proefversie",
+    soort: "Lab",
+    tekst: "Zoek snel de goede tabel in je eigen Binas. Oefen met grootheden en eenheden, voorvoegsels, constanten, stofgegevens en formules.",
+    plaatje: "img/oefenen-in-binas.jpg",
+    bestand: "natuurkunde/oefenen-in-binas/"
+  },
+  {
     vak: "natuurkunde", onderwerp: "elektriciteit",
     titel: "Schakelingen bouwen",
     schooltype: "beide", bouw: "beide", mobiel: false,

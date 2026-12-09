@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oefenen in Binas</title>
+<link rel="canonical" href="https://jtreinders.nl/natuurkunde/oefenen-in-binas/index.html">
+<meta name="description" content="Oefen het zoeken in je eigen Binas: grootheden en eenheden, voorvoegsels, constanten, stofgegevens en formules. Voor vmbo-basis tot vwo.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<style>
+/* Alleen opmaak die bij dit lab hoort; de rest staat in gedeeld/lab.css. */
+.stage{height:auto;min-height:0;padding:14px 16px;touch-action:auto}
+@media (max-width:880px){.stage{height:auto}body.vraag-actief .viewer-card{position:static}}
+.nivkeuze{display:flex;align-items:center;gap:8px;font-weight:700;font-size:.95rem}
+.nivkeuze select{width:auto;min-width:9.5em;border-color:var(--vak);font-weight:700}
+/* het boek rechts: een opengeslagen Binas-tabel met alleen de gevonden regel */
+.boek{border:2px solid var(--ink);border-radius:8px;background:#fff;overflow:hidden}
+.boek .bkop{display:flex;gap:10px;align-items:baseline;background:var(--ink);color:#fff;padding:8px 12px;font-weight:700}
+.boek .bkop .nr{font-size:1.4rem;font-variant-numeric:tabular-nums}
+.boek table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.boek th,.boek td{padding:8px 12px;text-align:left;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.boek th{font-weight:400;font-style:italic;color:var(--muted);font-size:.95rem}
+.boek td{font-size:1.05rem}
+.boek .verder{color:var(--muted);font-size:.9rem;padding:6px 12px;border-top:1px dashed var(--line)}
+.inhoud{list-style:none;margin:0;padding:0;columns:2 14em;column-gap:18px;font-size:.95rem}
+.inhoud li{break-inside:avoid;padding:3px 0;display:flex;gap:8px}
+.inhoud .n{font-weight:700;min-width:2.2em;font-variant-numeric:tabular-nums}
+.stappen{margin:0;padding-left:1.3em}
+.stappen li{margin:4px 0}
+.antrij{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.antrij input{width:12em}
+.antrij select{width:auto;min-width:8em}
+.vorm{font-variant-numeric:tabular-nums}
+.onderwerpen{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:4px 12px;margin:4px 0 0;padding:0;border:0}
+.onderwerpen label{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}
+.onderwerpen input{width:22px;height:22px;flex:none;accent-color:var(--vak)}
+.ondknoppen{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.prompt .big{font-size:clamp(1.25rem,3vw,1.6rem)}
+.kopvb{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;align-items:baseline}
+</style>
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="natuurkunde">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Oefenen in Binas <small>zoeken, opslaan, aflezen</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite"></span>
+    <label class="nivkeuze" for="niv">Niveau <select id="niv"></select></label>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+    </nav>
+  </header>
+
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="Jouw Binas">
+      <div class="stage" id="stage"></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: opzet, Binas en grenzen</summary>
+    <p><b>Doel.</b> Dit lab legt geen natuurkunde uit. Het traint zoeken en aflezen in de eigen Binas: eerst de goede tabel vinden, dan de waarde, het symbool, de eenheid of de formule overnemen. Leg de Binas van de leerling ernaast; het lab laat nooit de hele tabel zien, alleen na het antwoord de ene regel die de leerling zocht.</p>
+    <p><b>Binas per niveau.</b> vmbo-basis: Binas vmbo-basis NaSk 1. vmbo-kader en gl/tl: Binas vmbo-kgt, 2e editie. havo en vwo: Binas havo/vwo, 7e editie. Elk niveau krijgt de tabelnummers, waarden en eenheden van zijn eigen boek. De gegevens komen uit dezelfde kern als <a href="../rekenen-met-formules/">Rekenen met formules</a>.</p>
+    <p><b>Soorten zoekopdrachten.</b> Grootheden en eenheden (vmbo tabel 6, havo/vwo tabel 4); voorvoegsels (vmbo tabel 3, havo/vwo tabel 2; basis zonder giga, micro en nano); constanten (vmbo tabel 1, havo/vwo tabel 7A, 11 en 15A: g, geluidssnelheid, lichtsnelheid, luchtdruk, dichtheid en soortelijke warmte van water, smeltwarmte van ijs, en bij havo/vwo G); stofgegevens (dichtheid van metalen en vloeistoffen, soortelijke warmte, soortelijke weerstand, en bij havo/vwo stookwaarden uit tabel 28B en massa's uit tabel 31); formules zoeken (de vindplaats uit het formuleregister van Rekenen met formules).</p>
+    <p><b>Nakijken.</b> Tabel: het hoofdnummer telt (35 of 35A4 is allebei goed bij tabel 35A4; een andere deeltabel is fout). Getal: binnen 1 % van de waarde in Binas, met de goede eenheid. Schrijfwijzen als 8,96 · 10³, 8,96e3 en 8960 zijn allemaal goed. Neemt de leerling alleen het getal over zonder de factor uit de kolomkop (havo/vwo: 10³ kg m⁻³), dan krijgt hij daar een aparte melding over.</p>
+    <p><b>Hulp.</b> In Oefenen begint de leerling met hulp: een zoekwoord en de inhoudsopgave rechts. Gaat het goed, dan wordt de hulp minder; een fout geeft weer meer hulp. In Vrij proberen kiest de leerling zelf of hij de inhoudsopgave ziet, en kan hij per stap Laat zien gebruiken.</p>
+    <p><b>Bronnen.</b> Tabelnummers, titels en losse waarden zijn als feit overgenomen uit de drie Binassen. Er staan geen scans of complete tabellen in het lab.</p>
+  </details>
+</div>
+
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>Zoek snel de goede tabel in je eigen Binas. Oefen met grootheden en eenheden, voorvoegsels, constanten, stofgegevens en formules.</p>
+<p>Natuurkunde · NaSk basis · beide</p>
+<p>Verwante onderdelen:</p>
+<ul><li><a href="../../natuurkunde/waterlab/index.html">Water</a></li><li><a href="../../natuurkunde/nask-startlab/index.html">Starten met NaSk</a></li><li><a href="../../natuurkunde/rekenen-met-formules/index.html">Rekenen met formules</a></li></ul>
+</details>
+<!-- /over-dit-onderdeel -->
+<script type="module">
+import * as K from './kern.js';
+
+/* ---------- hulpjes ---------- */
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const APP='binasoefenen';
+const lees=(k,f)=>{try{return JSON.parse(localStorage.getItem(APP+'-'+k)||'null')??f;}catch(e){return f;}};
+const bewaar=(k,v)=>{try{localStorage.setItem(APP+'-'+k,JSON.stringify(v));}catch(e){}};
+const zonderTags=h=>String(h).replace(/<sub>(.*?)<\/sub>/g,'$1').replace(/<[^>]+>/g,'');
+
+/* ---------- niveau ---------- */
+let NV=lees('niveau','gt');
+$('#niv').innerHTML=K.NIVEAUS.map(n=>`<option value="${n.id}" ${n.id===NV?'selected':''}>${n.naam}</option>`).join('');
+$('#niv').onchange=e=>{NV=e.target.value;bewaar('niveau',NV);R=null;Q=null;VQ=null;render();};
+const BN=()=>K.BINAS[K.niveau(NV).binas];
+const TABELLEN=()=>K.BINAS_TABELLEN[K.niveau(NV).binas];
+
+/* ---------- het boek rechts ---------- */
+function caption(f,t){$('#caption').innerHTML=`<div class="f">${f}</div><div class="hand">${t}</div>`;}
+function inhoudHTML(){return `<ul class="inhoud" aria-label="Inhoudsopgave (de belangrijkste tabellen)">${TABELLEN().map(([n,t])=>`<li><span class="n">${n}</span><span>${esc(t)}</span></li>`).join('')}</ul>`;}
+// Zonder antwoord: hoe je zoekt (en met hulp de inhoudsopgave). Met antwoord: de gevonden regel.
+function toonBoek(q,metInhoud){
+  if(q&&q.gevonden){
+    const c=K.tabelCode(q.tabel),titel=K.tabelTitel(NV,c.nr);
+    $('#stage').innerHTML=`<div class="boek" role="group" aria-label="De regel die je zocht"><div class="bkop"><span class="nr">${esc(c.deel)}</span><span>${esc(titel)}</span></div>
+      <table><thead><tr>${q.regel.kop.filter(Boolean).map(k=>`<th scope="col">${esc(k)}</th>`).join('')}</tr></thead>
+      <tbody><tr>${q.regel.rij.filter((x,i)=>q.regel.kop[i]).map(x=>`<td>${x}</td>`).join('')}</tr></tbody></table>
+      <div class="verder">… de rest van de tabel staat in jouw Binas</div></div>`;
+    caption(`${esc(BN().naam)} · ${esc(q.tabel)}`,q.uitleg);
+    return;
+  }
+  $('#stage').innerHTML=`<div class="card" style="box-shadow:none;margin:0"><h3 style="margin-top:0">Pak je Binas</h3>
+    <ol class="stappen"><li>Zoek in de inhoudsopgave of in het register achterin.</li><li>Sla de tabel open en zoek de goede regel.</li><li>Lees de kolomkop: daar staan de eenheid en soms een factor, zoals 10³.</li></ol>
+    ${metInhoud?`<h3>Inhoudsopgave (de belangrijkste tabellen)</h3>${inhoudHTML()}`:''}</div>`;
+  caption(esc(BN().naam),q?'Zoek eerst de tabel. Daarna lees je af.':'Kies een opdracht. Het lab laat pas na je antwoord de regel uit de tabel zien.');
+}
+
+/* ---------- tabbladen ---------- */
+let TAB=lees('tab','vrij');if(!['oefen','vrij','uitleg'].includes(TAB))TAB='vrij';
+document.querySelectorAll('nav.tabs button').forEach(b=>{b.setAttribute('aria-selected',String(b.dataset.tab===TAB));b.onclick=()=>{TAB=b.dataset.tab;bewaar('tab',TAB);
+  document.querySelectorAll('nav.tabs button').forEach(x=>x.setAttribute('aria-selected',String(x===b)));render();};});
+function render(){document.body.classList.toggle('vraag-actief',TAB==='oefen'&&!!Q);$('#score').hidden=!(TAB==='oefen'&&Q);({oefen:renderOefen,vrij:renderVrij,uitleg:renderUitleg})[TAB]();}
+
+/* ---------- één zoekopdracht: stap 1 tabel, stap 2 antwoord ---------- */
+// opties: {hulp:'full'|'medium'|'none'|'vrij', laatZien:bool, klaar(foutloos)}
+function vraagHTML(q,o){
+  const zoekHint=`Zoek in de inhoudsopgave naar <b>${esc(zonderTags(q.zoek))}</b>.`;
+  const hint=t=>o.hulp==='full'?`<p class="hand">${t}</p>`:o.hulp==='medium'?`<div><button class="link hintbtn" type="button" data-hint>Hint</button><p class="hand" hidden>${t}</p></div>`:'';
+  const s1=`<section class="card step ${q.stap>0?'done':''}"><h3><span class="num">1</span>In welke tabel zoek je?</h3>
+    ${q.stap===0?hint(zoekHint):''}
+    <form class="antrij" data-form="1"><label class="small" for="tab1" style="flex:1 1 100%">Tabelnummer</label>
+      <input id="tab1" autocomplete="off" inputmode="text" ${q.stap>0?`value="${esc(K.tabelCode(q.tabel).deel)}" disabled`:''}>
+      <button class="btn" ${q.stap>0?'disabled':''}>Controleer</button>${o.laatZien&&q.stap===0?'<button type="button" class="btn sec" data-zien="1">Laat zien</button>':''}</form>
+    <div class="fb ${q.stap>0?"good":""}" id="fb1" aria-live="polite">${q.stap>0?`<b>${esc(K.tabelCode(q.tabel).deel)}</b>: ${esc(K.tabelTitel(NV,K.tabelCode(q.tabel).nr))}.`:''}</div></section>`;
+  if(q.stap<1)return s1;
+  const klaar=q.stap>1;
+  let inh;
+  if(q.vorm==='keuze'){
+    inh=`<div class="choices" role="group" aria-label="Antwoord">${q.keuzes.map((k,i)=>`<button type="button" class="choice ${klaar&&k===q.goed?'ok':''}" data-k="${i}" ${klaar?'disabled':''}><span class="vorm">${k}</span></button>`).join('')}</div>`;
+  }else{
+    inh=`<form class="antrij" data-form="2"><label class="small" for="w2" style="flex:1 1 100%">Waarde en eenheid</label>
+      <input id="w2" autocomplete="off" inputmode="decimal" aria-label="Waarde" ${klaar?`value="${esc(K.exact(q.w))}" disabled`:''}>
+      <select id="e2" aria-label="Eenheid" ${klaar?'disabled':''}><option value="">eenheid</option>${K.eenhedenKeuze(q).sort().map(e=>`<option ${klaar&&e===q.e?'selected':''}>${esc(e)}</option>`).join('')}</select>
+      <button class="btn" ${klaar?'disabled':''}>Controleer</button></form>`;
+  }
+  const s2=`<section class="card step ${klaar?'done':''}"><h3><span class="num">2</span>${q.vorm==='keuze'?'Kies het goede antwoord':'Lees af'}</h3>
+    ${!klaar&&q.vorm==='getal'?hint(q.kop?'Kijk naar de kolomkop. Staat daar een factor, zoals 10³? Die hoort bij het getal.':'Neem het getal en de eenheid over uit de tabel.'):''}
+    ${inh}${o.laatZien&&!klaar?'<div class="actions"><button type="button" class="btn sec" data-zien="2">Laat zien</button></div>':''}
+    <div class="fb" id="fb2" aria-live="polite"></div><div id="nextwrap"></div></section>`;
+  return s1+s2;
+}
+function koppelVraag(q,o){
+  const opnieuw=()=>{o.herteken();};
+  $('#left').querySelectorAll('[data-hint]').forEach(b=>b.onclick=()=>{b.nextElementSibling.hidden=false;b.remove();o.hintGebruikt&&o.hintGebruikt();});
+  const f1=$('#left').querySelector('[data-form="1"]');
+  f1&&f1.addEventListener('submit',e=>{e.preventDefault();if(q.stap>0)return;
+    const r=K.kijkTabelNa($('#tab1').value,q.tabel),fb=$('#fb1');
+    if(r.leeg){fb.className='fb hint';fb.innerHTML='Vul een tabelnummer in, bijvoorbeeld 7 of 35A4.';return;}
+    if(!r.goed){q.fout=true;fb.className='fb bad';fb.innerHTML=r.bijna?`<b>Bijna.</b> Het nummer klopt, maar het is een andere deeltabel. Kijk welke letter erbij hoort.`
+      :r.raar?'<b>Dat is geen tabelnummer.</b> Schrijf alleen het nummer, bijvoorbeeld 7 of 35A4.'
+      :`<b>Niet goed.</b> In die tabel staat het niet. Zoek in de inhoudsopgave of het register naar <b>${esc(zonderTags(q.zoek))}</b>.`;o.fout&&o.fout();return;}
+    q.stap=1;opnieuw();$('#left').querySelector('#w2,.choice')?.focus();});
+  $('#left').querySelectorAll('.choice[data-k]').forEach(b=>b.onclick=()=>{if(q.stap!==1)return;
+    const k=q.keuzes[+b.dataset.k],fb=$('#fb2');
+    if(k===q.goed){klaar();}else{q.fout=true;b.classList.add('no');b.disabled=true;fb.className='fb bad';fb.innerHTML=`<b>Niet goed.</b> Kijk nog eens in ${esc(q.tabel)}: zoek de regel van <b>${esc(zonderTags(q.zoek))}</b>.`;o.fout&&o.fout();}});
+  const f2=$('#left').querySelector('[data-form="2"]');
+  f2&&f2.addEventListener('submit',e=>{e.preventDefault();if(q.stap!==1)return;
+    const fb=$('#fb2');if(!$('#e2').value&&$('#w2').value.trim()){fb.className='fb hint';fb.innerHTML='Kies ook een eenheid.';return;}
+    const r=K.kijkGetalNa(q,$('#w2').value,$('#e2').value);
+    if(r.goed){klaar();return;}
+    if(r.soort==='geen-getal'){fb.className='fb hint';fb.innerHTML=`${K.FOUT['geen-getal']}`;return;}
+    q.fout=true;fb.className='fb bad';fb.innerHTML=`<b>Niet goed.</b> ${K.FOUT[r.soort]}`;o.fout&&o.fout();});
+  $('#left').querySelectorAll('[data-zien]').forEach(b=>b.onclick=()=>{q.gezien=true;if(b.dataset.zien==='1'){q.stap=1;opnieuw();}else klaar(true);});
+  function klaar(gezien){q.stap=2;q.gevonden=true;toonBoek(q);opnieuw();
+    const fb=$('#fb2');fb.className='fb good';fb.innerHTML=`<b>${gezien?'Zo staat het in Binas.':'Goed!'}</b> ${q.uitleg}`;o.klaar&&o.klaar(!q.fout&&!q.gezien);}
+}
+
+/* ---------- Oefenen ---------- */
+const LEVELS=[...K.SOORTEN.map((s,i)=>({id:i+1,soort:s.id,title:s.titel,desc:s.desc})),{id:K.SOORTEN.length+1,soort:'mix',title:'Alles door elkaar',desc:'Elke zoekopdracht kan voorkomen.'}];
+const ROUND_LEN=6,MASTER=5,SUPPORT=['full','medium','none'],SUP_LABEL={full:'Met hulp',medium:'Minder hulp',none:'Zelfstandig'};
+let PROG=lees('voortgang',{}),R=null,Q=null;
+const prog=()=>PROG[NV]||(PROG[NV]={});
+function renderOefen(){
+  if(R&&R.klaar)return renderResultaat();
+  if(Q)return renderVraag();
+  const P=prog(),next=LEVELS.find(l=>!P[l.id]?.mastered)||LEVELS.at(-1);
+  toonBoek(null,true);
+  $('#left').innerHTML=`<section class="card"><h2>Leerpad</h2>
+    <p class="hand">Leg je Binas klaar. Werk van boven naar beneden. Je begint met veel hulp; gaat het goed, dan wordt de hulp minder.</p>
+    <p class="small">Niveau: <b>${esc(K.niveau(NV).naam)}</b> · ${esc(BN().naam)}. Ander niveau? Kies het bovenaan.</p>
+    <ol class="path">${LEVELS.map(l=>{const p=P[l.id]||{};return `<li class="${p.mastered?'mastered':''} ${l===next?'next':''}">
+      <span class="lvnum">${p.mastered?'✓':l.id}</span>
+      <div class="lvtxt"><strong>${l.title}</strong><span class="small">${l.desc}</span></div>
+      <div class="lvact"><button type="button" class="btn sec" data-start="${l.id}">Start</button><span class="small">${p.mastered?'beheerst':p.best?`beste: ${p.best} van ${ROUND_LEN}`:'nog niet gedaan'}</span></div></li>`;}).join('')}</ol>
+    <p class="small">Je voortgang blijft bewaard in deze browser, per niveau.</p></section>`;
+  $('#left').querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>{R={level:+b.dataset.start,i:0,goed:0,fout:0,hints:0,support:'full',streak:0,res:[]};nieuweVraag();});
+}
+function nieuweVraag(){const L=LEVELS.find(l=>l.id===R.level);Q=K.maakVraag(L.soort,NV);Q.stap=0;Q.fout=false;render();}
+function supportDots(){const i=SUPPORT.indexOf(R.support);return `<span class="sup" title="Hoeveel hulp je krijgt">${[0,1,2].map(k=>`<i class="${k<=2-i?'on':''}"></i>`).join('')} ${SUP_LABEL[R.support]}</span>`;}
+function renderVraag(){
+  const L=LEVELS.find(l=>l.id===R.level);
+  if(!Q.gevonden)toonBoek(Q,R.support==='full');
+  $('#left').innerHTML=`<div class="qhead"><span>${L.id}. ${L.title} · vraag ${R.i+1} van ${ROUND_LEN}</span>${supportDots()}<span class="grow"></span><button type="button" class="link" id="stop">Stoppen</button></div>
+    <div class="prompt"><div class="ask">${esc(BN().naam)}</div><div class="big">${Q.tekst}</div></div>${vraagHTML(Q,{hulp:R.support})}`;
+  $('#stop').onclick=()=>{R=null;Q=null;render();};
+  koppelVraag(Q,{herteken:renderVraag,hintGebruikt:()=>R.hints++,klaar:schoon=>{
+    R.res.push({ok:schoon,t:`${zonderTags(Q.zoek)} → ${Q.tabel}`});schoon?R.goed++:R.fout++;
+    const melding=adapt(schoon),laatste=R.i===ROUND_LEN-1;
+    $('#nextwrap').innerHTML=`${melding}<div class="actions" style="margin-top:10px"><button class="btn" id="verder">${laatste?'Bekijk je resultaat':'Volgende vraag →'}</button></div>`;
+    $('#verder').onclick=()=>{R.i++;if(R.i>=ROUND_LEN){R.klaar=true;Q=null;bewaarRonde();render();}else nieuweVraag();};$('#verder').focus();
+    $('#score').textContent=`${R.goed} van ${R.i+1} foutloos`;}});
+}
+function adapt(schoon){
+  const i=SUPPORT.indexOf(R.support);
+  if(schoon){R.streak++;const nodig=R.support==='full'?2:3;if(i<2&&R.streak>=nodig){R.support=SUPPORT[i+1];R.streak=0;return `<div class="fb good">Goed bezig! Bij de volgende vraag krijg je minder hulp: <b>${SUP_LABEL[R.support]}</b>.</div>`;}}
+  else{R.streak=0;if(i>0){R.support=SUPPORT[i-1];return `<div class="fb info">Bij de volgende vraag krijg je weer meer hulp: <b>${SUP_LABEL[R.support]}</b>.</div>`;}}
+  return '';
+}
+function bewaarRonde(){const P=prog(),p=P[R.level]||{};p.best=Math.max(p.best||0,R.goed);if(R.goed>=MASTER)p.mastered=true;P[R.level]=p;bewaar('voortgang',PROG);}
+function renderResultaat(){
+  $('#score').textContent='';toonBoek(null,false);
+  $('#left').innerHTML=`<section class="card"><h2>Resultaat</h2>
+    <div class="sumgrid"><div><b>${R.goed}</b>foutloos</div><div><b>${R.fout}</b>met een fout</div><div><b>${R.hints}</b>hints</div></div>
+    ${R.goed>=MASTER?`<div class="fb good"><b>Onderdeel beheerst.</b> Ga verder met het volgende onderdeel.</div>`:`<div class="fb bad"><b>Nog niet gehaald:</b> je hebt ${MASTER} van de ${ROUND_LEN} vragen foutloos nodig. Oefen dit onderdeel nog een keer.</div>`}
+    <ul class="reslist">${R.res.map(r=>`<li><span class="mk ${r.ok?'ok':'no'}">${r.ok?'✓':'✗'}</span>${esc(r.t)}</li>`).join('')}</ul>
+    <div class="actions"><button class="btn" id="terug">Naar het leerpad</button></div></section>`;
+  $('#terug').onclick=()=>{R=null;render();};
+}
+
+/* ---------- Vrij proberen ---------- */
+let VKEUZE=lees('vrij-soorten',[]),VINH=lees('vrij-inhoud',true),VQ=null;
+const vrijKeuze=()=>{const k=VKEUZE.filter(id=>K.SOORTEN.some(s=>s.id===id));return k.length?kies(k):'mix';};
+const kies=a=>a[Math.floor(Math.random()*a.length)];
+function vrijNieuw(){VQ=K.maakVraag(vrijKeuze(),NV);VQ.stap=0;VQ.fout=false;}
+function renderVrij(){
+  if(!VQ)vrijNieuw();
+  if(!VQ.gevonden)toonBoek(VQ,VINH);
+  $('#left').innerHTML=`<section class="card"><div class="kop"><h2>Vrij proberen</h2>
+      <details class="info"><summary aria-label="Wat doe je hier?"><span aria-hidden="true">?</span></summary><div><p>Kies welke zoekopdrachten je wilt. Pak je Binas. Zoek eerst de tabel, lees dan af. Met Laat zien vult het lab een stap in.</p></div></details></div>
+    <p>Hier is geen score. Vink aan wat je wilt oefenen en zoek alles op in je eigen Binas.</p>
+    <p class="small">Niveau: <b>${esc(K.niveau(NV).naam)}</b> · ${esc(BN().naam)}.</p>
+    <fieldset class="onderwerpen"><legend class="picklabel">Kies een of meer soorten</legend>
+      ${K.SOORTEN.map(s=>`<label><input type="checkbox" data-ond="${s.id}" ${VKEUZE.includes(s.id)?'checked':''}> ${s.titel}</label>`).join('')}</fieldset>
+    <p class="small" id="vondtekst" aria-live="polite" style="margin:4px 0">${VKEUZE.length?'Je krijgt alleen de aangevinkte soorten.':'Niets aangevinkt: alle soorten door elkaar.'}</p>
+    <label class="namenkeuze"><input type="checkbox" id="vinh" ${VINH?'checked':''}> Toon de inhoudsopgave rechts (hulp)</label>
+    <div class="ondknoppen"><button type="button" class="btn" id="vnieuw" style="min-width:auto;padding:0 16px;font-size:1rem">Nieuwe opdracht</button></div></section>
+    <div class="prompt"><div class="ask">${esc(BN().naam)}</div><div class="big">${VQ.tekst}</div></div>${vraagHTML(VQ,{hulp:'vrij',laatZien:true})}`;
+  document.querySelectorAll('[data-ond]').forEach(c=>c.onchange=()=>{VKEUZE=[...document.querySelectorAll('[data-ond]:checked')].map(x=>x.dataset.ond);bewaar('vrij-soorten',VKEUZE);
+    $('#vondtekst').textContent=VKEUZE.length?'Je krijgt alleen de aangevinkte soorten. Klik op Nieuwe opdracht.':'Niets aangevinkt: alle soorten door elkaar.';});
+  $('#vinh').onchange=e=>{VINH=e.target.checked;bewaar('vrij-inhoud',VINH);if(!VQ.gevonden)toonBoek(VQ,VINH);};
+  $('#vnieuw').onclick=()=>{vrijNieuw();renderVrij();$('#tab1')?.focus();};
+  koppelVraag(VQ,{herteken:renderVrij,klaar:()=>{$('#nextwrap').innerHTML=`<div class="actions" style="margin-top:10px"><button class="btn" id="verder">Nieuwe opdracht →</button></div>`;
+    $('#verder').onclick=()=>{vrijNieuw();renderVrij();$('#tab1')?.focus();};}});
+}
+
+/* ---------- Uitleg ---------- */
+function renderUitleg(){
+  toonBoek(null,true);
+  const b=K.niveau(NV).binas,B=BN();
+  const kopvb=b==='b7'?`<div class="kopvb"><span>Kolomkop</span><b>ρ in 10³ kg m⁻³</b><span>In de regel</span><b>koper · 8,96</b><span>Dus</span><b>ρ = 8,96 · 10³ kg/m³ = 8960 kg/m³</b></div>
+      <p>Binas havo/vwo zet de factor (10³, 10⁻⁹) in de kolomkop. Die hoort bij elk getal in die kolom. Schrijf de eenheid gewoon met een schuine streep: kg m⁻³ is hetzelfde als kg/m³.</p>`
+    :`<div class="kopvb"><span>Kolomkop</span><b>dichtheid in g/cm³</b><span>In de regel</span><b>koper · 8,96</b><span>Dus</span><b>ρ = 8,96 g/cm³</b></div>
+      <p>In jouw Binas staat de eenheid in de kolomkop. Neem het getal én de eenheid over.</p>`;
+  $('#left').innerHTML=`<section class="card"><h2>Zo zoek je in Binas</h2>
+      <ol class="stappen"><li><b>Bedenk wat je zoekt.</b> Een grootheid, een constante, een stof of een formule?</li>
+      <li><b>Zoek de tabel.</b> Kijk in de inhoudsopgave voorin of in het register achterin. Het register zoekt op woord: "dichtheid", "koper".</li>
+      <li><b>Zoek de regel.</b> Stoffen staan meestal op alfabet. Ga met je vinger langs de regel naar de goede kolom.</li>
+      <li><b>Lees de kolomkop.</b> Daar staan de eenheid en soms een factor.</li>
+      <li><b>Schrijf het op</b> met de eenheid, en noteer het tabelnummer erbij.</li></ol></section>
+    <section class="card"><h2>De kolomkop lezen</h2>${kopvb}</section>
+    <section class="card"><h2>Belangrijke tabellen in jouw Binas</h2><p class="small">${esc(B.naam)}</p>
+      <ul><li>Grootheden, symbolen en eenheden: <b>${esc(B.grootheden)}</b>.</li><li>Voorvoegsels (kilo, milli …): <b>${esc(B.voorvoegsels)}</b>.</li>
+      <li>Omrekenen: <b>${esc(B.omrekenen)}</b>.</li><li>Constanten, zoals g: <b>${esc(B.constanten)}</b>.</li>
+      <li>Formules: ${b==='basis'?'<b>tabel 7 t/m 10</b>':b==='kgt'?'<b>tabel 7 t/m 12</b> (met een nummer per formule)':'<b>tabel 35</b> (A mechanica, B trillingen en golven, C warmteleer, D elektriciteit, E overig)'}.</li></ul>
+      <p class="small">Rechts staat een deel van de inhoudsopgave.</p></section>
+    <section class="card"><h2>Let op: vmbo en havo/vwo verschillen</h2>
+      <ul><li>De valversnelling: vmbo rekent met <b>g = 10 m/s²</b>, havo/vwo met <b>9,81 m/s²</b>.</li>
+      <li>Dichtheid: vmbo in <b>g/cm³</b>, havo/vwo in <b>kg/m³</b>.</li>
+      <li>Soortelijke warmte: vmbo in <b>J/(g·K)</b>, havo/vwo in <b>J/(kg·K)</b>.</li>
+      <li>Gebruik altijd de Binas van jouw niveau. De tabelnummers zijn anders.</li></ul></section>`;
+}
+
+render();
+globalThis.binasoefenenTest={vraag:()=>Q,vrij:()=>VQ,R:()=>R};
+</script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>
