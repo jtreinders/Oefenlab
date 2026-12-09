@@ -36,7 +36,7 @@ export const EENHEDEN={
   'J':{dim:'E',f:1},'kJ':{dim:'E',f:1000},
   'kg':{dim:'M',f:1},'g':{dim:'M',f:0.001},
   '°C':{dim:'Temp',f:1},
-  'kWh':{dim:'E',f:3.6e6},'MJ':{dim:'E',f:1e6},
+  'kWh':{dim:'E',f:3.6e6},'MJ':{dim:'E',f:1e6},'GJ':{dim:'E',f:1e9},
   'kg/m³':{dim:'Rho',f:1},'g/cm³':{dim:'Rho',f:1000},
   'm³':{dim:'Vol',f:1},'dm³':{dim:'Vol',f:1e-3},'cm³':{dim:'Vol',f:1e-6},'L':{dim:'Vol',f:1e-3},'mL':{dim:'Vol',f:1e-6},
   'm²':{dim:'Ar',f:1},'dm²':{dim:'Ar',f:1e-2},'cm²':{dim:'Ar',f:1e-4},'mm²':{dim:'Ar',f:1e-6},
@@ -54,10 +54,12 @@ export const EENHEDEN={
   'windingen':{dim:'Nw',f:1},
   'Ω·m':{dim:'Rs',f:1},'Ω·mm²/m':{dim:'Rs',f:1e-6},
   '×':{dim:'Verg',f:1},
+  'J/m³':{dim:'RV',f:1},'MJ/m³':{dim:'RV',f:1e6},'J/kg':{dim:'Rm',f:1},'MJ/kg':{dim:'Rm',f:1e6},
+  'N/m':{dim:'Vc',f:1},'N·m²/kg²':{dim:'Gc',f:1},
 };
-export const SI={L:'m',T:'s',V:'m/s',A:'m/s²',F:'N',E:'J',M:'kg',Temp:'°C',Rho:'kg/m³',Vol:'m³',Ar:'m²',Pr:'Pa',Pw:'W',U:'V',I:'A',R:'Ω',C:'J/(kg·K)',Freq:'Hz',Pct:'%',Mom:'Nm',Lad:'C',Nw:'windingen',Rs:'Ω·m',Verg:'×'};
+export const SI={L:'m',T:'s',V:'m/s',A:'m/s²',F:'N',E:'J',M:'kg',Temp:'°C',Rho:'kg/m³',Vol:'m³',Ar:'m²',Pr:'Pa',Pw:'W',U:'V',I:'A',R:'Ω',C:'J/(kg·K)',Freq:'Hz',Pct:'%',Mom:'Nm',Lad:'C',Nw:'windingen',Rs:'Ω·m',Verg:'×',RV:'J/m³',Rm:'J/kg',Vc:'N/m',Gc:'N·m²/kg²'};
 // Namen van de soorten eenheden (voor de keuzelijst met groepen)
-export const DIMNAAM={L:'lengte',T:'tijd',V:'snelheid',A:'versnelling',F:'kracht',E:'energie',M:'massa',Temp:'temperatuur',Rho:'dichtheid',Vol:'volume',Ar:'oppervlakte',Pr:'druk',Pw:'vermogen',U:'spanning',I:'stroomsterkte',R:'weerstand',C:'soortelijke warmte',Freq:'frequentie',Pct:'rendement',Mom:'moment',Lad:'lading en capaciteit',Nw:'aantal windingen',Rs:'soortelijke weerstand',Verg:'vergroting'};
+export const DIMNAAM={L:'lengte',T:'tijd',V:'snelheid',A:'versnelling',F:'kracht',E:'energie',M:'massa',Temp:'temperatuur',Rho:'dichtheid',Vol:'volume',Ar:'oppervlakte',Pr:'druk',Pw:'vermogen',U:'spanning',I:'stroomsterkte',R:'weerstand',C:'soortelijke warmte',Freq:'frequentie',Pct:'rendement',Mom:'moment',Lad:'lading en capaciteit',Nw:'aantal windingen',Rs:'soortelijke weerstand',Verg:'vergroting',RV:'stookwaarde per volume',Rm:'stookwaarde per massa',Vc:'veerconstante',Gc:'gravitatieconstante'};
 export const naarSI=(w,e)=>w*EENHEDEN[e].f;
 export const vanSI=(w,e)=>w/EENHEDEN[e].f;
 
@@ -129,6 +131,19 @@ export const GROOTHEDEN={
   Rtot:{naam:'totale weerstand',sym:'Rtot',html:'R<sub>tot</sub>',dim:'R'},
   rhoR:{naam:'soortelijke weerstand',sym:'ρ',html:'ρ',dim:'Rs'},
   N:{naam:'lineaire vergroting',sym:'Nlin',html:'N<sub>lin</sub>',dim:'Verg'},
+  Ech:{naam:'chemische energie',sym:'Ech',html:'E<sub>ch</sub>',dim:'E'},
+  rV:{naam:'stookwaarde per volume',sym:'rV',html:'r<sub>V</sub>',dim:'RV'},
+  rm:{naam:'stookwaarde per massa',sym:'rm',html:'r<sub>m</sub>',dim:'Rm'},
+  Cv:{naam:'veerconstante',sym:'C',html:'C',dim:'Vc'},
+  u:{naam:'uitrekking',sym:'u',html:'u',dim:'L'},
+  Fg:{naam:'gravitatiekracht',sym:'Fg',html:'F<sub>g</sub>',dim:'F'},
+  Mp:{naam:'massa van de planeet',sym:'M',html:'M',dim:'M'},
+  r:{naam:'afstand tussen de middelpunten',sym:'r',html:'r',dim:'L'},
+  G:{naam:'gravitatieconstante',sym:'G',html:'G',dim:'Gc'},
+  p1:{naam:'druk 1',sym:'p1',html:'p<sub>1</sub>',dim:'Pr'},
+  p2:{naam:'druk 2',sym:'p2',html:'p<sub>2</sub>',dim:'Pr'},
+  V1:{naam:'volume 1',sym:'V1',html:'V<sub>1</sub>',dim:'Vol'},
+  V2:{naam:'volume 2',sym:'V2',html:'V<sub>2</sub>',dim:'Vol'},
 };
 // Symbolen die bij twee grootheden horen (T, f, v, b, Q): in een keuzelijst staat dan altijd de naam erbij.
 export const DUBBEL=(()=>{const n={};Object.values(GROOTHEDEN).forEach(g=>n[g.sym]=(n[g.sym]||0)+1);return new Set(Object.keys(GROOTHEDEN).filter(k=>n[GROOTHEDEN[k].sym]>1));})();
@@ -152,6 +167,8 @@ export const CONSTANTEN={
     b7:{w:343,tabel:'tabel 15A',tabellen:['15'],noot:'Daar staat 0,343 · 10³ m/s (lucht, 293 K).'}},
 };
 Object.assign(CONSTANTEN,{
+  G:{naam:'gravitatieconstante',sym:'G',voor:'G',eenheid:'N·m²/kg²',
+    b7:{w:6.67430e-11,tabel:'tabel 7A',tabellen:['7'],noot:'Daar staat 6,67430 · 10⁻¹¹ N m² kg⁻².'}},
   clicht:{naam:'lichtsnelheid',sym:'c',voor:'v',eenheid:'m/s',
     basis:{w:3e8,tabel:'tabel 1',tabellen:['1'],noot:'Daar staat 300 000 km/s.'},kgt:{w:3e8,tabel:'tabel 1',tabellen:['1']},
     b7:{w:2.99792458e8,tabel:'tabel 7A',tabellen:['7'],noot:'Daar staat 2,99792458 · 10⁸ m/s.'}},
@@ -191,11 +208,17 @@ export function vloeistofDichtheid(naam,nv){
   return niveau(nv).binas==='b7'?{voor:'rho',w:b,e:'kg/m³',tabel:'tabel 11',tabellen:['11'],naam:`dichtheid van ${naam}`,sym:'ρ'}
     :{voor:'rho',w:k,e:'g/cm³',tabel:'tabel 16',tabellen:['16'],naam:`dichtheid van ${naam}`,sym:'ρ'};
 }
+// Stookwaarden: alleen in Binas havo/vwo, tabel 28B (vaste stoffen 10⁶ J/kg, vloeistoffen 10⁹ J/m³, gassen 10⁶ J/m³).
+export const STOOK={benzine:['rV',33e9],gasolie:['rV',36e9],'alcohol (ethanol)':['rV',22e9],'aardgas (Gronings)':['rV',32e6],methaan:['rV',35.8e6],propaan:['rV',93.8e6],hout:['rm',16e6],steenkool:['rm',29e6],turf:['rm',11e6]};
+export function stookwaarde(naam){const [voor,w]=STOOK[naam];return {voor,w,e:voor==='rV'?'J/m³':'J/kg',tabel:'tabel 28B',tabellen:['28'],naam:`stookwaarde van ${naam}`,sym:voor==='rV'?'r<sub>V</sub>':'r<sub>m</sub>'};}
+// Massa van de aarde, maan en Mars: havo/vwo tabel 31.
+export const HEMEL={aarde:5.972e24,maan:0.0735e24,Mars:0.642e24};
+export const hemelMassa=naam=>({voor:'Mp',w:HEMEL[naam],e:'kg',tabel:'tabel 31',tabellen:['31'],naam:`massa van ${naam==='aarde'?'de aarde':naam==='maan'?'de maan':naam}`,sym:'M'});
 // De tabellen die een leerling kan kiezen bij "zoek op in Binas" (titels zoals in het boek).
 export const BINAS_TABELLEN={
   basis:[['1','Veel gebruikte waarden'],['2','Omrekenregels'],['3','Vermenigvuldigingsfactoren'],['5','Omtrek, oppervlakte en inhoud'],['6','Enkele grootheden'],['7','Beweging, kracht en dichtheid'],['8','Geluid'],['9','Energie'],['10','Elektriciteit'],['13','Gegevens van enkele vaste stoffen'],['14','Gegevens van enkele vloeistoffen'],['20','Voortplantingssnelheid van geluid in enkele stoffen']],
   kgt:[['1','Veel gebruikte waarden'],['2','Omrekenregels'],['3','Vermenigvuldigingsfactoren'],['5','Omtrek, oppervlakte en inhoud'],['6','Enkele grootheden'],['7','Beweging en kracht'],['8','Geluid'],['9','Vaste stoffen, vloeistoffen en gassen'],['10','Energie'],['12','Elektriciteit'],['15','Gegevens van enkele vaste stoffen'],['16','Gegevens van enkele vloeistoffen'],['17','Gegevens van enkele gassen en dampen'],['27','Voortplantingssnelheid van geluid in enkele stoffen']],
-  b7:[['2','Vermenigvuldigingsfactoren'],['3','Basisgrootheden en grondeenheden in het SI'],['4','Grootheden en eenheden in het SI'],['5','Omrekenfactoren van eenheden'],['7','Waarden van enige constanten'],['8','Gegevens van metalen'],['10','Gegevens van vaste stoffen'],['11','Gegevens van vloeistoffen'],['12','Gegevens van gassen en dampen'],['15','Geluid'],['30','De aarde'],['31','Zonnestelsel'],['35','Natuurkundeformules']],
+  b7:[['2','Vermenigvuldigingsfactoren'],['3','Basisgrootheden en grondeenheden in het SI'],['4','Grootheden en eenheden in het SI'],['5','Omrekenfactoren van eenheden'],['7','Waarden van enige constanten'],['8','Gegevens van metalen'],['10','Gegevens van vaste stoffen'],['11','Gegevens van vloeistoffen'],['12','Gegevens van gassen en dampen'],['15','Geluid'],['28','Fysica en milieu (B: stookwaarden)'],['30','De aarde'],['31','Zonnestelsel'],['35','Natuurkundeformules']],
 };
 export const constante=(k,nv)=>({...CONSTANTEN[k],...CONSTANTEN[k][niveau(nv).binas]});
 
@@ -435,6 +458,27 @@ Object.assign(FORMULES,{
     vorm:kv({N:'N<sub>lin</sub> = b / v'}),fout:kv(['N<sub>lin</sub> = v / b','N<sub>lin</sub> = b · v']),
     los:{N:x=>x.bb/x.vv},
     binas:{kgt:'tabel 11, nr. 3',b7:'tabel 35B3'},examen:{b7:'overige'}},
+});
+// Vijfde reeks: chemische energie, veerconstante, gravitatie (havo/vwo) en de wet van Boyle (kgt).
+Object.assign(FORMULES,{
+  chemischV:{naam:'chemische energie (per volume)',vars:['Ech','rV','V'],basis:'Ech',
+    vorm:{b7:{Ech:'E<sub>ch</sub> = r<sub>V</sub> · V',V:'V = E<sub>ch</sub> / r<sub>V</sub>'}},fout:{b7:['E<sub>ch</sub> = r<sub>V</sub> / V','V = E<sub>ch</sub> · r<sub>V</sub>']},
+    los:{Ech:x=>x.rV*x.V,V:x=>x.Ech/x.rV},binas:{b7:'tabel 35A4'},examen:{b7:'havo/vwo'}},
+  chemischM:{naam:'chemische energie (per massa)',vars:['Ech','rm','m'],basis:'Ech',
+    vorm:{b7:{Ech:'E<sub>ch</sub> = r<sub>m</sub> · m',m:'m = E<sub>ch</sub> / r<sub>m</sub>'}},fout:{b7:['E<sub>ch</sub> = r<sub>m</sub> / m','m = E<sub>ch</sub> · r<sub>m</sub>']},
+    los:{Ech:x=>x.rm*x.m,m:x=>x.Ech/x.rm},binas:{b7:'tabel 35A4'},examen:{b7:'havo/vwo'}},
+  veer:{naam:'veerconstante',vars:['Cv','F','u'],basis:'Cv',tok:{C:'Cv'},
+    vorm:{b7:{Cv:'C = F / u',F:'F = C · u',u:'u = F / C'}},fout:{b7:['C = F · u','F = C / u','u = C / F']},
+    los:{Cv:x=>x.F/x.u,F:x=>x.Cv*x.u,u:x=>x.F/x.Cv},binas:{b7:'tabel 35A6'},examen:{b7:'havo/vwo'}},
+  gravitatie:{naam:'gravitatiekracht',vars:['Fg','G','m','Mp','r'],basis:'Fg',tok:{M:'Mp'},
+    vorm:{b7:{Fg:'F<sub>g</sub> = G · m · M / r²',m:'m = F<sub>g</sub> · r² / (G · M)',r:'r = √(G · m · M / F<sub>g</sub>)'}},
+    fout:{b7:['F<sub>g</sub> = G · m · M / r','F<sub>g</sub> = G · m · M · r²','r = G · m · M / F<sub>g</sub>']},
+    los:{Fg:x=>x.G*x.m*x.Mp/x.r**2,m:x=>x.Fg*x.r**2/(x.G*x.Mp),r:x=>Math.sqrt(x.G*x.m*x.Mp/x.Fg)},binas:{b7:'tabel 35A5'},examen:{b7:'havo/vwo'}},
+  boyle:{naam:'wet van Boyle',vars:['p1','p2','V1','V2'],basis:'p2',
+    kaart:{kgt:'p · V = constant'},
+    vorm:{kgt:{p2:'p<sub>2</sub> = p<sub>1</sub> · V<sub>1</sub> / V<sub>2</sub>',V2:'V<sub>2</sub> = p<sub>1</sub> · V<sub>1</sub> / p<sub>2</sub>'}},
+    fout:{kgt:['p<sub>2</sub> = p<sub>1</sub> · V<sub>2</sub> / V<sub>1</sub>','V<sub>2</sub> = p<sub>2</sub> · V<sub>1</sub> / p<sub>1</sub>']},
+    los:{p2:x=>x.p1*x.V1/x.V2,V2:x=>x.p1*x.V1/x.p2},binas:{kgt:'tabel 9, nr. 2'},examen:{}},
 });
 // Staat deze formule in de Binas van dit niveau?
 export const inBinas=(f,nv)=>!!FORMULES[f].vorm[niveau(nv).binas];
@@ -1397,6 +1441,113 @@ function genVermogenFv(nv,onb){
   return maakOpgave({familie:'vermogen',nv,zin,data,onb,vraagzin:vraag,gevraagdE:onb==='v'?'m/s':vals[onb].e,keten:[{f:'vermogenFv',onb}],invul:{}});
 }
 
+/* ---------- chemische energie (alleen havo/vwo): E_ch = r_V · V of r_m · m ---------- */
+const BRANDERS=[
+  {stof:'benzine',kort:'benzine',zin:'De auto verbruikt op de heenweg {V} benzine.',V:[4,40,2],Ve:'L',intro:'Je ouders rijden naar de camping.',eta:[20,30,5],nut:'bewegingsenergie',app:'de motor',sterk:[['De rit duurt {k}.','h',2,5],['De camping ligt {k} verderop.','km',200,600,50]]},
+  {stof:'gasolie',kort:'diesel',zin:'De vrachtwagen verbruikt op een rit {V} diesel (gasolie).',V:[50,150,10],Ve:'L',intro:'Een vrachtwagen brengt groente naar de veiling.',eta:[30,40,5],nut:'bewegingsenergie',app:'de motor',sterk:[['De lading heeft een massa van {k}.','kg',8000,15000,1000],['De rit duurt {k}.','h',2,4]]},
+  {stof:'aardgas (Gronings)',kort:'aardgas',zin:'De cv-ketel verbrandt op een koude dag {V} aardgas.',V:[3,12,1],Ve:'m³',intro:'Een huis wordt verwarmd met een cv-ketel.',eta:[90,95,5],nut:'warmte voor het huis',app:'de cv-ketel',sterk:[['Het is buiten {k}.','°C',-5,5],['Binnen is het {k}.','°C',19,21]]},
+  {stof:'propaan',kort:'propaan',zin:'De terrasverwarmer verbrandt op een avond {V} propaan.',V:[0.5,2,0.5],Ve:'m³',intro:'Op een terras staat een terrasverwarmer op gas.',eta:[60,80,10],nut:'warmte',app:'de terrasverwarmer',sterk:[['De terrasverwarmer staat {k} aan.','h',3,5],['Het is buiten {k}.','°C',5,12]]},
+  {stof:'hout',kort:'hout',zin:'In de kachel wordt op een avond {m} hout verbrand.',m:[5,20,1],me:'kg',intro:'In de woonkamer staat een houtkachel.',eta:[60,80,5],nut:'warmte',app:'de kachel',sterk:[['De kachel heeft een massa van {k}.','kg',90,150,10],['De kamer is {k} groot.','m²',30,50,5]]},
+  {stof:'steenkool',kort:'steenkool',zin:'De centrale verbrandt per uur {m} steenkool.',m:[100,300,20],me:'ton',intro:'In een oude elektriciteitscentrale wordt steenkool verbrand.',eta:[35,45,5],nut:'elektrische energie',app:'de centrale',sterk:[['De schoorsteen is {k} hoog.','m',100,180,20]]},
+];
+function genChemisch(nv,onb){
+  const B=kies(BRANDERS),stof=stookwaarde(B.stof),perV=stof.voor==='rV',f=perV?'chemischV':'chemischM',hoe=perV?'V':'m';
+  const data=[],zin=[B.intro];
+  let w,e;if(perV){w=rond(tussen(B.V[0]*2,B.V[1]*2,B.V[2]*2)/2,1);e=B.Ve;}else{w=tussen(B.m[0],B.m[1],B.m[2]);e=B.me==='ton'?'kg':B.me;if(B.me==='ton')w*=1000;}
+  const hoeveelSI=naarSI(w,e),Ech=stof.w*hoeveelSI;
+  const EEu=Ech>=1e11?'GJ':Ech>=1e7?'MJ':'kJ',Ew=sig(vanSI(Ech,EEu),3);
+  const keten=!onb&&rand()<0.35;onb=onb||kies(['Ech','Ech',hoe]);
+  if(keten){
+    const eta=tussen(B.eta[0],B.eta[1],B.eta[2]);
+    data.push({w,e,g:hoe});zin.push(B.zin.replace(`{${hoe}}`,'{0}'));
+    data.push({w:eta,e:'%',g:'eta'});zin.push(`Het rendement van ${B.app} is {1}.`);
+    sterkeAfleider(nv,data,zin,B.sterk);
+    return maakOpgave({familie:'chemisch',nv,zin,data,onb:'Enut',vraagzin:`Bereken hoeveel ${B.nut} ${B.app} levert`,gevraagdE:EEu,
+      keten:[{f,onb:'Ech'},{f:'rendement',onb:'Enut'}],stoffen:[stof],invul:{Ein:'Ech'}});
+  }
+  if(onb===hoe){
+    data.push({w:Ew,e:EEu,g:'Ech'});
+    zin.push(B.zin.replace(` {${hoe}}`,'')+` Daarbij komt {0} chemische energie vrij.`);
+  }else{data.push({w,e,g:hoe});zin.push(B.zin.replace(`{${hoe}}`,'{0}'));}
+  sterkeAfleider(nv,data,zin,[['Het rendement is {k}.','%',B.eta[0],B.eta[1],B.eta[2]]]);
+  const vraag=onb==='Ech'?'Bereken hoeveel chemische energie daarbij vrijkomt':perV?`Bereken hoeveel ${B.kort} er wordt verbrand`:`Bereken de massa van de brandstof`;
+  return maakOpgave({familie:'chemisch',nv,zin,data,onb,vraagzin:vraag,gevraagdE:onb==='Ech'?EEu:e,keten:[{f,onb}],stoffen:[stof],invul:{}});
+}
+
+/* ---------- veerconstante (alleen havo/vwo): C = F / u ---------- */
+function genVeer(nv,onb){
+  const data=[],zin=[];
+  if(!onb&&rand()<0.4){
+    // eerst de zwaartekracht op een hangend blokje
+    const m=tussen(50,500,50),u=tussen(2,15);
+    data.push({w:m,e:'g',g:'m'},{w:u,e:'cm',g:'u'});
+    zin.push('Bij een practicum hang je een blokje aan een veer.',`Het blokje heeft een massa van {0}. De veer rekt daardoor {1} uit.`);
+    sterkeAfleider(nv,data,zin,[['Zonder blokje is de veer {k} lang.','cm',8,15],['De veer heeft een massa van {k}.','g',10,30,5]]);
+    return maakOpgave({familie:'veer',nv,zin,data,onb:'Cv',vraagzin:'Bereken de veerconstante',gevraagdE:'N/m',
+      keten:[{f:'zwaartekracht',onb:'Fz'},{f:'veer',onb:'Cv'}],constanten:['g'],invul:{F:'Fz'}});
+  }
+  onb=onb||kies(['Cv','Cv','F','u']);
+  const S=kies([
+    {intro:'Een trampoline hangt aan veren.',zin:{Cv:'Een veer rekt {u} uit als er een kracht van {F} aan trekt.',F:'Een veer met een veerconstante van {Cv} rekt {u} uit.',u:'Aan een veer met een veerconstante van {Cv} trekt een kracht van {F}.'},C:[2000,8000,500],u:[5,20,1]},
+    {intro:'Een unster is een weegschaal met een veer.',zin:{Cv:'Een kracht van {F} rekt de veer van de unster {u} uit.',F:'De veer van de unster heeft een veerconstante van {Cv} en rekt {u} uit.',u:'De veer van de unster heeft een veerconstante van {Cv}. Je hangt er een kracht van {F} aan.'},C:[200,800,50],u:[2,10,1]},
+    {intro:'In een auto zitten veren in de vering.',zin:{Cv:'Een veer van de vering wordt {u} ingedrukt door een kracht van {F}.',F:'Een veer van de vering heeft een veerconstante van {Cv} en wordt {u} ingedrukt.',u:'Op een veer met een veerconstante van {Cv} drukt een kracht van {F}.'},C:[20000,40000,5000],u:[2,6,1]},
+  ]);
+  const C=tussen(S.C[0],S.C[1],S.C[2]),uCm=tussen(S.u[0],S.u[1],S.u[2]),F=C*uCm/100;
+  const vals={Cv:{w:C,e:'N/m',g:'Cv'},u:{w:uCm,e:'cm',g:'u'},F:{w:sig(F,3),e:'N',g:'F'}};
+  zin.push(S.intro);let z=S.zin[onb];
+  for(const k of ['Cv','u','F'])if(z.includes(`{${k}}`)){data.push(vals[k]);z=z.replace(`{${k}}`,`{${data.length-1}}`);}
+  zin.push(z);sterkeAfleider(nv,data,zin,[['De veer is {k} lang.','cm',10,30,5]]);
+  const vraag={Cv:'Bereken de veerconstante',F:'Bereken de kracht op de veer',u:'Bereken hoeveel de veer uitrekt'}[onb];
+  return maakOpgave({familie:'veer',nv,zin,data,onb,vraagzin:vraag,gevraagdE:{Cv:'N/m',F:'N',u:'cm'}[onb],keten:[{f:'veer',onb}],invul:{}});
+}
+
+/* ---------- gravitatiekracht (alleen havo/vwo): F_g = G · m · M / r² ---------- */
+function genGravitatie(nv,onb){
+  onb=onb||kies(['Fg','Fg','Fg','m']);
+  const S=kies([
+    {intro:'Het ruimtestation ISS draait in een baan om de aarde.',ding:'het ISS',m:[420000,420000],me:'kg',r:[6770,6800,10],planeet:'aarde'},
+    {intro:'Een weersatelliet hangt in een baan om de aarde.',ding:'de satelliet',m:[1500,3000,250],me:'kg',r:[42000,42200,100],planeet:'aarde'},
+    {intro:'Een ruimtesonde draait in een baan om Mars.',ding:'de sonde',m:[600,1200,100],me:'kg',r:[3700,4200,100],planeet:'Mars'},
+    {intro:'Een maanlander draait rond de maan voordat hij landt.',ding:'de maanlander',m:[10000,15000,1000],me:'kg',r:[1800,1900,10],planeet:'maan'},
+  ]);
+  const Mp=hemelMassa(S.planeet),G=CONSTANTEN.G.b7.w;
+  const m=tussen(S.m[0],S.m[1],S.m[2]),rkm=tussen(S.r[0],S.r[1],S.r[2]),Fg=G*m*Mp.w/(rkm*1e3)**2;
+  const vals={m:{w:m,e:'kg',g:'m'},r:{w:rkm,e:'km',g:'r'},Fg:{w:sig(Fg,3),e:'N',g:'Fg'}};
+  const pl={aarde:'de aarde',maan:'de maan',Mars:'Mars'}[S.planeet];
+  const data=[],zin=[S.intro];
+  let z=onb==='Fg'?`${hoofd(S.ding)} heeft een massa van {m}. De afstand tot het middelpunt van ${pl} is {r}.`
+    :`De afstand tot het middelpunt van ${pl} is {r}. ${hoofd(pl)} trekt met {Fg} aan ${S.ding}.`;
+  for(const k of ['m','r','Fg'])if(z.includes(`{${k}}`)){data.push(vals[k]);z=z.replace(`{${k}}`,`{${data.length-1}}`);}
+  zin.push(z);sterkeAfleider(nv,data,zin,[[`${hoofd(S.ding)} draait één rondje in {k}.`,'min',90,200,10],[`${hoofd(S.ding)} gaat met {k}.`,'km/h',5000,28000,1000]]);
+  const vraag=onb==='Fg'?`Bereken de gravitatiekracht van ${pl} op ${S.ding}`:`Bereken de massa van ${S.ding}`;
+  return maakOpgave({familie:'gravitatie',nv,zin,data,onb,vraagzin:vraag,gevraagdE:onb==='Fg'?'N':'kg',keten:[{f:'gravitatie',onb}],
+    constanten:['G'],stoffen:[Mp],invul:{}});
+}
+
+/* ---------- wet van Boyle (alleen kgt): p · V = constant ---------- */
+function genBoyle(nv,onb){
+  onb=onb||kies(['p2','p2','V2']);
+  const S=kies([
+    {intro:'Je pompt een fietsband op.',z1:'In de fietspomp zit {V1} lucht met een druk van {p1}.',z2p:'Je duwt de pomp in tot er nog {V2} lucht over is.',z2V:'Je duwt de pomp in tot de druk {p2} is.',V:[200,400,50],Ve:'cm³',p:[1,1],pe:'bar',fac:[2,3,4],
+      vp:'Bereken de druk in de pomp',vV:'Bereken het volume van de lucht in de pomp',sterk:[['De band is {k} lang.','cm',180,210,10]]},
+    {intro:'Een injectiespuit zit vol lucht. Je houdt je vinger op de opening.',z1:'In de spuit zit {V1} lucht met een druk van {p1}.',z2p:'Je drukt de zuiger in tot {V2}.',z2V:'Je drukt de zuiger in tot de druk {p2} is.',V:[20,60,10],Ve:'mL',p:[100,100],pe:'kPa',fac:[2,4,5],
+      vp:'Bereken de druk in de spuit',vV:'Bereken het volume van de lucht in de spuit',sterk:[['De spuit is {k} lang.','cm',8,12]]},
+    {intro:'Een duiker blaast onder water een luchtbel uit.',z1:'Op de bodem heeft de bel een volume van {V1}. De druk is daar {p1}.',z2p:'Aan het wateroppervlak is de bel {V2} groot.',z2V:'Aan het wateroppervlak is de druk {p2}.',V:[5,20,5],Ve:'cm³',p:[200,400,100],pe:'kPa',fac:[2,3,4],omhoog:true,
+      vp:'Bereken de druk aan het oppervlak',vV:'Bereken het volume van de bel aan het oppervlak',sterk:[['Het water is {k}.','°C',12,18]]},
+  ]);
+  const V1=tussen(S.V[0],S.V[1],S.V[2]),p1=tussen(S.p[0],S.p[1],S.p[2]||1),k=kies(S.fac);
+  // indrukken: V2 = V1 / k en p2 = k · p1; de bel zet uit: p2 = p1 / k en V2 = k · V1
+  const [V2,p2]=S.omhoog?[V1*k,p1/k]:[V1/k,p1*k];
+  const vals={V1:{w:V1,e:S.Ve,g:'V1'},p1:{w:p1,e:S.pe,g:'p1'},V2:{w:rond(V2,2),e:S.Ve,g:'V2'},p2:{w:rond(p2,2),e:S.pe,g:'p2'}};
+  if(S.omhoog&&p2<100){vals.p2.w=p2;}
+  const data=[],zin=[S.intro];
+  let z=S.z1+' '+(onb==='p2'?S.z2p:S.z2V)+' De temperatuur blijft gelijk.';
+  for(const kk of ['V1','p1','V2','p2'])if(z.includes(`{${kk}}`)){data.push(vals[kk]);z=z.replace(`{${kk}}`,`{${data.length-1}}`);}
+  zin.push(z);sterkeAfleider(nv,data,zin,S.sterk);
+  return maakOpgave({familie:'boyle',nv,zin,data,onb,vraagzin:onb==='p2'?S.vp:S.vV,gevraagdE:onb==='p2'?S.pe:S.Ve,keten:[{f:'boyle',onb}],
+    reken:{p1:S.pe,p2:S.pe,V1:S.Ve,V2:S.Ve},invul:{}});
+}
+
 // Zet de opgave in elkaar en reken het antwoord uit met de getallen zoals ze in de tekst staan.
 function maakOpgave(o){
   const q0={reken:o.reken||null};
@@ -1446,6 +1597,10 @@ export const FAMILIES=[
   {id:'schakeling',titel:'Serie en parallel',formule:'serie',desc:'De vervangingsweerstand van twee weerstanden. Soms reken je daarna de stroom uit.',gen:genSchakeling},
   {id:'draad',titel:'Draadweerstand',formule:'draad',desc:'Lengte, doorsnede en soortelijke weerstand uit Binas.',gen:genDraad},
   {id:'vloeistofdruk',titel:'Vloeistofdruk',formule:'vloeistofdruk',desc:'De druk onder water. De dichtheid zoek je op in Binas.',gen:genVloeistofdruk},
+  {id:'chemisch',titel:'Chemische energie',formule:'chemischV',desc:'Energie uit brandstof. De stookwaarde zoek je op in Binas.',gen:genChemisch},
+  {id:'veer',titel:'Veerconstante',formule:'veer',desc:'Hoe stug is een veer?',gen:genVeer},
+  {id:'gravitatie',titel:'Gravitatiekracht',formule:'gravitatie',desc:'De aantrekkingskracht tussen een planeet en een satelliet.',gen:genGravitatie},
+  {id:'boyle',titel:'Wet van Boyle',formule:'boyle',desc:'Druk en volume van een gas bij gelijke temperatuur.',gen:genBoyle},
 ];
 // Kan dit onderwerp op dit niveau? (warmte en E_k/E_z staan niet in de basis-Binas)
 export const beschikbaar=(fam,nv)=>{const f=FAMILIES.find(x=>x.id===fam);return !f||inBinas(f.formule,nv);};
@@ -1483,7 +1638,8 @@ export function groothedenKeuze(q){
     warmte:['Q','m','c','Tb','Te','dT','t','P'],bewegingsenergie:['Ek','Ez','m','v','h','g'],rendement:['eta','E','P','t'],trilling:['f','Tt','v','t'],
     kracht:['F','m','a','v','t','s'],moment:['M','F','l','F1','F2','l1','l2','m'],lading:['Cap','I','t','U','P'],transformator:['Up','Us','np','ns','I','f'],
     golf:['v','f','lam','Tt','s','t'],lens:['fb','vv','bb','N','h','l'],
-    schakeling:['R1','R2','Rv','R','U','I'],draad:['R','rhoR','l','A','U','I'],vloeistofdruk:['p','rho','h','g','F','A','V']}[q.familie];
+    schakeling:['R1','R2','Rv','R','U','I'],draad:['R','rhoR','l','A','U','I'],vloeistofdruk:['p','rho','h','g','F','A','V'],
+    chemisch:['Ech','rV','rm','V','m','eta','Enut','Ein','t'],veer:['Cv','F','Fz','u','m','l'],gravitatie:['Fg','m','Mp','r','G','v','t'],boyle:['p1','p2','V1','V2','T']}[q.familie];
   // havo/vwo schrijft r, N en Q waar de vmbo-Binas l, n en C schrijft
   if(niveau(q.nv).binas==='b7'){const om={l1:'r1',l2:'r2',np:'Np',ns:'Ns',Cap:'Ql',Rv:'Rtot'};basis.forEach((k,i)=>{if(om[k])basis[i]=om[k];});}
   if(q.familie==='rendement'){const bk=niveau(q.nv).binas;basis.push(...{basis:['Enut','Etot'],kgt:['Eaf','Eop'],b7:['Enut','Ein']}[bk]);}
@@ -1507,7 +1663,7 @@ export function formuleKeuzes(q,stap,metAndere=true){
 export function eenheidKeuze(q){
   const dim=GROOTHEDEN[q.gevraagd.g].dim;
   const zelfde=Object.keys(EENHEDEN).filter(e=>EENHEDEN[e].dim===dim);
-  const anders={L:['m/s','s'],T:['m','m/s'],V:['m/s²','m','s'],A:['m/s','N'],F:['J','kg'],E:['N','W'],M:['N','g/cm³'],Rho:['g','cm³'],Vol:['cm²','g/cm³'],Pr:['N','m²'],Ar:['m³','Pa'],Pw:['J','kWh'],U:['A','Ω'],I:['V','W'],R:['V','A'],Freq:['s','m/s'],Pct:['J'],Temp:['J'],Mom:['N','J'],Lad:['A','h'],Nw:['V'],Rs:['Ω','m'],Verg:['cm']}[dim]||[];
+  const anders={L:['m/s','s'],T:['m','m/s'],V:['m/s²','m','s'],A:['m/s','N'],F:['J','kg'],E:['N','W'],M:['N','g/cm³'],Rho:['g','cm³'],Vol:['cm²','g/cm³'],Pr:['N','m²'],Ar:['m³','Pa'],Pw:['J','kWh'],U:['A','Ω'],I:['V','W'],R:['V','A'],Freq:['s','m/s'],Pct:['J'],Temp:['J'],Mom:['N','J'],Lad:['A','h'],Nw:['V'],Rs:['Ω','m'],Verg:['cm'],RV:['J','m³'],Rm:['J','kg'],Vc:['N','m'],Gc:['N','kg']}[dim]||[];
   return [...new Set([...zelfde,...anders.filter(e=>EENHEDEN[e])])];
 }
 
@@ -1744,9 +1900,9 @@ export const VRIJ_FOUT={
 const TOK={'v<sub>eind</sub>':'ve','v<sub>e</sub>':'ve','v<sub>begin</sub>':'vb','v<sub>b</sub>':'vb','F<sub>z</sub>':'Fz','Δv':'dv','Δt':'t','ρ':'rho',
   'E<sub>k</sub>':'Ek','E<sub>z</sub>':'Ez','E<sub>nuttig</sub>':'Enut','E<sub>totaal</sub>':'Etot','E<sub>af</sub>':'Eaf','E<sub>op</sub>':'Eop','E<sub>in</sub>':'Ein',
   'T<sub>e</sub>':'Te','T<sub>b</sub>':'Tb','ΔT':'dT','η':'eta','T':'Tt',
-  'F<sub>res</sub>':'F','R<sub>1</sub>':'R1','R<sub>2</sub>':'R2','R<sub>v</sub>':'Rv','R<sub>tot</sub>':'Rtot','N<sub>lin</sub>':'N','F<sub>1</sub>':'F1','F<sub>2</sub>':'F2','l<sub>1</sub>':'l1','l<sub>2</sub>':'l2','r<sub>1</sub>':'r1','r<sub>2</sub>':'r2',
+  'F<sub>res</sub>':'F','F<sub>g</sub>':'Fg','E<sub>ch</sub>':'Ech','r<sub>V</sub>':'rV','r<sub>m</sub>':'rm','p<sub>1</sub>':'p1','p<sub>2</sub>':'p2','V<sub>1</sub>':'V1','V<sub>2</sub>':'V2','R<sub>1</sub>':'R1','R<sub>2</sub>':'R2','R<sub>v</sub>':'Rv','R<sub>tot</sub>':'Rtot','N<sub>lin</sub>':'N','F<sub>1</sub>':'F1','F<sub>2</sub>':'F2','l<sub>1</sub>':'l1','l<sub>2</sub>':'l2','r<sub>1</sub>':'r1','r<sub>2</sub>':'r2',
   'U<sub>p</sub>':'Up','U<sub>s</sub>':'Us','n<sub>p</sub>':'np','n<sub>s</sub>':'ns','N<sub>p</sub>':'Np','N<sub>s</sub>':'Ns','λ':'lam','C':'Cap'};
-const TOK_RE=/v<sub>(?:eind|begin|e|b)<\/sub>|F<sub>(?:z|res|1|2)<\/sub>|E<sub>(?:k|z|nuttig|totaal|af|op|in)<\/sub>|T<sub>(?:e|b)<\/sub>|[lr]<sub>[12]<\/sub>|U<sub>[ps]<\/sub>|[nN]<sub>[ps]<\/sub>|R<sub>(?:1|2|v|tot)<\/sub>|N<sub>lin<\/sub>|Δv|Δt|ΔT|ρ|η|λ|\b[svtaFWmgVpAPEUIRlbhcQfTCM]\b/g;
+const TOK_RE=/v<sub>(?:eind|begin|e|b)<\/sub>|F<sub>(?:z|res|1|2|g)<\/sub>|E<sub>(?:k|z|nuttig|totaal|af|op|in|ch)<\/sub>|r<sub>[Vm]<\/sub>|[pV]<sub>[12]<\/sub>|T<sub>(?:e|b)<\/sub>|[lr]<sub>[12]<\/sub>|U<sub>[ps]<\/sub>|[nN]<sub>[ps]<\/sub>|R<sub>(?:1|2|v|tot)<\/sub>|N<sub>lin<\/sub>|Δv|Δt|ΔT|ρ|η|λ|\b[svtaFWmgVpAPEUIRlbhcQfTCMGur]\b/g;
 // Splitst een formule (html) in tekst en symbolen.
 export function tokens(html,f){
   const out=[];let last=0,eigen=(f&&FORMULES[f]&&FORMULES[f].tok)||{};

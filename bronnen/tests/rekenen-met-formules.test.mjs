@@ -329,3 +329,22 @@ test('vierde reeks: schakelingen, draadweerstand, vloeistofdruk, P = F · v en v
   const v=K.maakVraag('lens','gt',{onb:'N'});
   assert.equal(v.keten.at(-1).f,'vergroting');
 });
+
+test('vijfde reeks: chemische energie, veer, gravitatie (havo/vwo) en Boyle (kgt)',()=>{
+  for(const f of ['chemisch','veer','gravitatie']){assert.equal(K.beschikbaar(f,'gt'),false);assert.equal(K.beschikbaar(f,'havo'),true);assert.equal(K.isExamen(f,'vwo'),true);}
+  assert.equal(K.beschikbaar('boyle','gt'),true);
+  assert.equal(K.beschikbaar('boyle','havo'),false);
+  assert.equal(K.beschikbaar('boyle','bb'),false);
+  // C in de veerformule is de veerconstante, M in de gravitatieformule de massa van de planeet
+  assert.deepEqual(K.tokens('C = F / u','veer').filter(t=>t.t==='sym').map(t=>t.key),['Cv','F','u']);
+  assert.deepEqual(K.tokens('F<sub>g</sub> = G · m · M / r²','gravitatie').filter(t=>t.t==='sym').map(t=>t.key),['Fg','G','m','Mp','r']);
+  // stookwaarde en massa van de aarde uit Binas
+  assert.equal(K.stookwaarde('benzine').tabel,'tabel 28B');
+  assert.equal(K.stookwaarde('benzine').w,33e9);
+  let q;for(let i=0;i<200;i++){q=K.maakVraag('gravitatie','vwo');if(q.stoffen[0].naam==='massa van de aarde')break;}
+  const bw=K.binasWaarden(q);
+  assert.ok(bw.some(b=>b.tabel==='tabel 31')&&bw.some(b=>b.tabel==='tabel 7A'));
+  // benzine in L: eerst omrekenen naar m³
+  for(let i=0;i<300;i++){q=K.maakVraag('chemisch','havo');if(q.data.some(d=>d.e==='L'&&d.g==='V'))break;}
+  assert.ok(q.omreken.some(o=>o.naar==='m³'),K.vraagTekst(q));
+});
