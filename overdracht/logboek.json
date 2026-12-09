@@ -4753,5 +4753,25 @@
       "nederlands/spelling/stijlfiguren.html",
       "nederlands/spelling/stijlfouten.html"
     ]
+  },
+  {
+    "id": "metalen-hoogoven-kijkplaat",
+    "publicatiedatum": null,
+    "titel": "Metalen: bekijk de hoogoven van dichtbij",
+    "omschrijving": "Klap bij de hoogoven een gedetailleerde doorsnede open. Het interactieve schema blijft erbij staan, zodat je het proces stap voor stap kunt volgen.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/metalen/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1209
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/metalen/index.html",
+      "scheikunde/metalen/beeld/hoogoven-illustratie.webp"
+    ]
   }
 ]
