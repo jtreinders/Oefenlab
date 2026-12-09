@@ -4898,5 +4898,24 @@
       "scheikunde/schoonmaak/beeld/tandpasta.webp",
       "scheikunde/schoonmaak/beeld/zonnebrand.webp"
     ]
+  },
+  {
+    "id": "scheidingsmethoden-zeven-proeven",
+    "publicatiedatum": null,
+    "titel": "Scheidingsmethoden: zeven opstellingen en een betere animatie",
+    "omschrijving": "Bekijk hoe de opstelling en de deeltjes tegelijk veranderen. Zie bijvoorbeeld in een centrifuge waar het bezinksel terechtkomt, of volg wat er in de kolf blijft bij het destilleren van alcohol en water.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/scheidingslab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1214
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/scheidingslab.html"
+    ]
   }
 ]
