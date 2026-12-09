@@ -144,3 +144,36 @@ bouwt nog geen leerlingscherm.
 
 De 10 labels van deze set staan in `verbandtypen`. Een samenvatting herhaalt de
 kern; een conclusie leidt een uitspraak af uit de gegeven informatie.
+
+### Gedichten uit het publiek domein
+
+De selectie `?selectie=gedichten` leest aparte canonieke databestanden
+`site/nederlands/tekstenbank/data/gedichten-*.json`. De algemene export
+`tekstenbank.json` en bestaande lesselecties blijven ongewijzigd. Daar waar
+een gedicht linkt naar de bundelinhoud staat ook de pagina of het versnummer
+bij de vindplaats. Deel-links blijven stabiel via het gedicht-ID.
+
+- DBNL: uitsluitend edities met een expliciete vrijmelding, gelinkt op
+  bundelniveau. Alleen de door DBNL gemarkeerde verzen overgenomen.
+- Project Gutenberg: uit de historische drukken van [Gezelle](https://www.gutenberg.org/ebooks/29289),
+  [Perk](https://www.gutenberg.org/ebooks/24090) en [Van Alphen](https://www.gutenberg.org/ebooks/17080).
+  Hun sterfjaren zijn respectievelijk 1899, 1881 en 1803. Neem de teksten
+  over, geen voor- en nawoorden, redactionele noten, illustraties of e-booklicentie.
+- Wikisource: gebruik als het kan een tekst uit de gecontroleerde of
+  proefgelezen transcriptie van een historische druk en verwijs naar de scan
+  of naar een tweede instelling die de auteursrechtelijke termijn staaft.
+
+Geen AI-tekst, vertaling of modernisering. Regels en strofen blijven
+gescheiden; titels van naamloze verzen krijgen de eerste regel als zoekingang.
+De opmaak is tekstueel: inspringing wordt waar beschikbaar benaderd,
+typografie en redactionele tekens niet volledig nagebootst. Dit is een
+historische bronnenverzameling, geen leerlingroute of niveau-indeling. Gebruik
+in een les pas na selectie op taal, vorm en leeftijdsgeschiktheid. Het label
+`amuseren` groepeert literaire teksten; bij een afzonderlijk gedicht kan het
+precieze communicatieve doel verschillen.
+
+Van beschermde poëzie wordt geen tekst in deze selectie opgeslagen. Een
+vooraf rechtmatig openbaar gemaakt gedicht kan onder [artikel 15a Auteurswet](https://wetten.overheid.nl/BWBR0001886/#HoofdstukI_Paragraaf6_Artikel15a)
+soms functioneel worden geciteerd: alleen zoveel als nodig voor een concrete
+bespreking, met maker en bron. Op zichzelf staande lesteksten of illustratieve
+citaten zijn niet op die grond vrij. Zie [uitleg over citeren](https://www.auteursrecht.nl/Ik-wil-jouw-werk-gebruiken/Citeren).

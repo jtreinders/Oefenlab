@@ -1,4 +1,4 @@
-import { doelen, lengtes, brontalen, filtervelden, indexeer, zoek, versie, versieLabel, bronLink, beeldLink } from './model.js';
+import { doelen, lengtes, brontalen, filtervelden, indexeer, ontsluitGedichten, zoek, versie, versieLabel, bronLink, beeldLink } from './model.js';
 
 const el = id => document.getElementById(id);
 const form = el('zoeken');
@@ -18,6 +18,7 @@ let index = [];
 let gevonden = [];
 let blad = 0;
 let laden = false;
+let gedichtenNietGeladen = false;
 
 function maak(tag, tekst = '', klasse = '') {
   const element = document.createElement(tag);
@@ -37,9 +38,9 @@ function verwijzing(url, label, klasse = '') {
   return a;
 }
 
-function inhoud(tekst, tussenkopjes = []) {
+function inhoud(tekst, tussenkopjes = [], isGedicht = false) {
   const div = maak('div', '', 'tb-inhoud');
-  tekst.trim().split(/\n(?:\s*\n)+/u).forEach((alinea, i) => {
+  (isGedicht ? tekst.replace(/^\n+|\n+$/g, '') : tekst.trim()).split(/\n(?:\s*\n)+/u).forEach((alinea, i) => {
     if (tussenkopjes[i]) div.append(maak('h3', tussenkopjes[i], 'tb-tussenkop'));
     if (alinea) div.append(maak('p', alinea));
   });
@@ -64,7 +65,8 @@ function bouwKaart(r, openen) {
   if (r.herkomst === 'originele oefentekst') sub.append(maak('span', 'Oefentekst', 'tb-badge'));
   if (r.leesselectie === 'klassieke-kinderboeken') sub.append(maak('span', 'Klassieker · uit het ' + r.oorspronkelijke_taal, 'tb-badge'));
   else if (r.brontaal === 'en') sub.append(maak('span', 'Vertaald uit het Engels', 'tb-badge'));
-  sub.append(document.createTextNode(genre + tel));
+  const isGedicht = r.leesselectie === 'gedichten';
+  sub.append(document.createTextNode((isGedicht ? r.auteur + ' · ' : '') + genre + tel));
   if (r.leesselectie === 'op-weg-1f') sub.append(document.createTextNode(' · Op weg naar 1F'));
   if (r.referentieniveau_inschatting) sub.append(document.createTextNode(' · ' + r.referentieniveau_inschatting + ' (inschatting)'));
   if (r.afbeelding) sub.append(document.createTextNode(' · Met afbeelding'));
@@ -88,7 +90,9 @@ function bouwKaart(r, openen) {
       figuur.append(img, maak('figcaption', kunstenaar));
       lezer.append(figuur);
     }
-    lezer.append(inhoud(r.tekst, r.tussenkopjes));
+    const tekstblok = inhoud(r.tekst, r.tussenkopjes, isGedicht);
+    if (isGedicht) tekstblok.classList.add('tb-poezie');
+    lezer.append(tekstblok);
     if (r.woordsteun) {
       const hulp = maak('details', '', 'tb-origineel');
       hulp.append(maak('summary', 'Extra leeshulp'), maak('p', r.woordsteun, 'tb-details'));
@@ -124,12 +128,17 @@ function bouwKaart(r, openen) {
       metadata.append(regel);
     }
     if (r.leesselectie === 'klassieke-kinderboeken') metadata.append(maak('p', 'Taal van de gebruikte brontekst: ' + r.oorspronkelijke_taal + '. Fragment: ' + r.tekstlocatie, 'tb-details'));
+    if (r.leesselectie === 'gedichten') {
+      metadata.append(maak('p', 'Vindplaats: ' + r.tekstlocatie, 'tb-details'));
+      metadata.append(maak('p', 'Historisch origineel; gedigitaliseerde weergave zonder illustraties, noten of typografische effecten.', 'tb-details'));
+    }
     if (r.bewerkingen) metadata.append(maak('p', r.bewerkingen, 'tb-details'));
     if (r.auteursvermelding) metadata.append(maak('p', 'Naamsvermelding: ' + r.auteursvermelding, 'tb-details'));
     const bronnen = maak('ul', '', 'tb-bronnen');
     for (const [url, label] of [
       [r.versie_url || r.bron_url, r.herkomst === 'originele oefentekst' ? 'Open de feitenbron' : r.brontaal === 'en' ? 'Open de Engelstalige brontekst' : 'Open de brontekst'],
       [r.licentie_url, r.leesselectie === 'klassieke-kinderboeken' ? 'Publiek domein: oorspronkelijk werk' : licentieLabel(r.licentie) || 'Licentie'],
+      [r.leesselectie === 'gedichten' ? r.licentie_bewijs_url : null, 'Hergebruikbewijs voor deze bron'],
       [r.bewerkers_url, 'Bekijk de bijdragers'],
       [r.sterfjaar_bron, 'Bron van het sterfjaar van de auteur'],
       [r.bron_rechten_url, 'Historische uitgave en hergebruik']
@@ -155,8 +164,17 @@ function bouwKaart(r, openen) {
 
 function renders(gekozen = '') {
   const paginaAantal = Math.ceil(gevonden.length / limit);
-  telling.textContent = gevonden.length === 1 ? '1 tekst' : gevonden.length + ' teksten';
-  if (!gevonden.length) {
+  telling.textContent = gedichtenNietGeladen && el('selectie').value === 'gedichten'
+    ? 'Gedichten tijdelijk niet beschikbaar'
+    : gevonden.length === 1 ? '1 tekst' : gevonden.length + ' teksten';
+  if (gedichtenNietGeladen && (el('selectie').value === 'gedichten' || tekstId().startsWith('NL-gedicht-'))) {
+    const opnieuw = maak('button', 'Gedichten opnieuw laden', 'ol-btn-ghost');
+    opnieuw.type = 'button';
+    opnieuw.addEventListener('click', laad);
+    const melding = maak('div', '', 'ol-card tb-fout');
+    melding.append(maak('p', 'De gedichten zijn tijdelijk niet beschikbaar.'), opnieuw);
+    lijst.replaceChildren(melding);
+  } else if (!gevonden.length) {
     lijst.replaceChildren(maak('p', 'Geen teksten gevonden. Probeer een ander zoekwoord of wis een filter.', 'ol-card tb-lege'));
   } else {
     lijst.replaceChildren(...gevonden.slice(blad * limit, (blad + 1) * limit).map(r => bouwKaart(r, r.id === gekozen)));
@@ -204,20 +222,32 @@ async function laad() {
   telling.textContent = 'Teksten laden…';
   lijst.replaceChildren();
   try {
-    const reactie = await fetch('./data/tekstenbank.json');
-    if (!reactie.ok) throw new Error('Bestand ontbreekt: ' + reactie.status);
-    index = indexeer(await reactie.json());
+    const json = async pad => {
+      const reactie = await fetch(pad);
+      if (!reactie.ok) throw new Error('Bestand ontbreekt: ' + reactie.status);
+      return reactie.json();
+    };
+    const [basis, gedichten] = await Promise.all([
+      json('./data/tekstenbank.json'),
+      Promise.all([1, 2, 3, 4].map(n => json(`./data/gedichten-${n}.json`)))
+        .then(bundels => bundels.flatMap(ontsluitGedichten)).catch(() => null)
+    ]);
+    gedichtenNietGeladen = gedichten === null;
+    index = indexeer({...basis, teksten:[...basis.teksten, ...(gedichten || [])]});
     if (!index.length) throw new Error('De tekstenbank is leeg');
     const velden = veld => [...new Set(index.map(r => r.tekst[veld]).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'nl'));
     const hoofd = s => s[0].toLocaleUpperCase('nl') + s.slice(1);
     opties('doel', doelen, hoofd);
     opties('lengte', lengtes, hoofd);
     const gewensteSelectie = new URLSearchParams(location.search).get('selectie');
-    if (['leerjaar-1-informatief', 'korte-1f', 'op-weg-1f', 'vertaald-uit-engels', 'klassieke-kinderboeken'].includes(gewensteSelectie)) {
+    if (['leerjaar-1-informatief', 'korte-1f', 'op-weg-1f', 'vertaald-uit-engels', 'klassieke-kinderboeken', 'gedichten'].includes(gewensteSelectie)) {
       el('selectie').value = gewensteSelectie;
       el('meer-filters').open = true;
     }
+    const gekozenBron = el('bron').value;
+    el('bron').length = 1;
     opties('bron', velden('bron'));
+    if (velden('bron').includes(gekozenBron)) el('bron').value = gekozenBron;
     const beschikbareTalen = velden('brontaal').filter(t => Object.hasOwn(brontalen, t))
       .sort((a, b) => brontalen[a].localeCompare(brontalen[b], 'nl'));
     opties('brontaal', beschikbareTalen, t => brontalen[t]);
