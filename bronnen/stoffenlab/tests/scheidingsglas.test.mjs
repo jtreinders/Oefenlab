@@ -15,8 +15,8 @@ test('Filtreren onderscheidt beginmengsel, filtraat en echt residu',()=>{
   const zand = APP.filtreren({t:1,res:'#c9a15a'});
   assert.match(zand,/data-fase="residu"/);
   assert.match(zand,/data-fase="filtraat"/);
-  const zout = APP.filtreren({t:1,res:'rgba(0,0,0,0)'});
-  assert.doesNotMatch(zout,/data-fase="residu"/);
+  const zout = APP.filtreren({t:1,labels:true,res:'rgba(0,0,0,0)'});
+  assert.doesNotMatch(zout,/data-fase="residu"|>residu<\/text>/);
   assert.match(zout,/data-fase="filtraat"/);
 });
 

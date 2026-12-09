@@ -139,7 +139,7 @@
         ${t>0?`<g data-fase="filtraat">${pad(`M${links} ${niveau}Q147 ${niveau-4} ${rechts} ${niveau}L182 259Q182 270 173 270H121Q112 270 112 259Z`,filtraat,'none')}${pad(`M${links} ${niveau}Q147 ${niveau+4} ${rechts} ${niveau}`,'none','#608ba3',1)}</g>`:''}
         ${pad('M126 193V214L114 249M178 253Q180 266 172 267','none',licht,2.7)}${markeringen}
         ${t>0&&t<1?druppel(147,179+(t*6%1)*Math.max(7,niveau-188),filtraat):''}
-        ${o.labels&&!N?leider('M218 53H204L187 63',222,57,'filterpapier')+leider('M224 105H187L158 114',228,109,'residu')+leider('M224 149H177L156 155',228,153,'trechter')+leider('M219 242H186L171 249',223,246,'filtraat'):''}
+        ${o.labels&&!N?leider('M218 53H204L187 63',222,57,'filterpapier')+(t>0&&residu!=='rgba(0,0,0,0)'?leider('M224 105H187L158 114',228,109,'residu'):'')+leider('M224 149H177L156 155',228,153,'trechter')+leider('M219 242H186L171 249',223,246,'filtraat'):''}
         ${N?numTag(211,55,N[0])+numTag(172,109,N[1])+numTag(162,248,N[2])+numTag(182,149,N[3]):''}
       </svg>`;
     },
