@@ -2097,7 +2097,9 @@ function genMengen(nv,onb){
   const metaal=S.metalen?kies(S.metalen):null;
   const st1=soortelijkeWarmte(metaal||S.stof1,nv),st2=soortelijkeWarmte(S.stof2,nv);
   const cSI=st=>naarSI(st.w,st.e);
-  const m1=tussen(S.m1[0],S.m1[1],S.m1[2]),m2=tussen(S.m2[0],S.m2[1],S.m2[2]),T1=tussen(S.T1[0],S.T1[1],S.T1[2]||1),T2=tussen(S.T2[0],S.T2[1]);
+  // twee gelijke massa's maken het nakijken van de gegevens dubbelzinnig
+  const m1=tussen(S.m1[0],S.m1[1],S.m1[2]);let m2;do m2=tussen(S.m2[0],S.m2[1],S.m2[2]);while(m2===m1&&S.m1e===S.m2e);
+  const T1=tussen(S.T1[0],S.T1[1],S.T1[2]||1),T2=tussen(S.T2[0],S.T2[1]);
   const k1=naarSI(m1,S.m1e)*cSI(st1),k2=naarSI(m2,S.m2e)*cSI(st2);
   const TeEcht=(k1*T1+k2*T2)/(k1+k2),TeW=rond(TeEcht,1);
   const wat1=metaal?(onb==='Te'?`het blokje ${metaal}`:'het blokje'):S.soort==='bad'?'het hete water':'het hoefijzer',wat2=S.soort==='bad'?'het koude water':'het water';
