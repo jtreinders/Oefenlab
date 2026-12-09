@@ -4945,5 +4945,25 @@
       "natuurkunde/waterlab/beeld/rijp.webp",
       "natuurkunde/waterlab/beeld/ijzel.webp"
     ]
+  },
+  {
+    "id": "nederlands-formuleren-2",
+    "publicatiedatum": null,
+    "titel": "Formuleren: zinsopbouw en beter formuleren",
+    "omschrijving": "Twee nieuwe labs voor leerjaar 2: zinsopbouw en zinslengte (OPA, APO, POA, PA; enkelvoudig of samengesteld; zinnen verbinden) en beter formuleren (synoniemen, voorbeelden, wat bij elkaar hoort). Met uitleg, drie stappen en toetsvragen.",
+    "vak": "nederlands",
+    "lab": "nederlands/spelling/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      0
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/spelling/zinsopbouw.html",
+      "nederlands/spelling/beter-formuleren.html"
+    ]
   }
 ]
