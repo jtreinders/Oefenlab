@@ -18,7 +18,7 @@ Naast het hele lab (`index.html`) is er per onderwerp een kleine pagina: `zelfst
 Het is dezelfde app met `<body data-onderwerp="…">`: het onderwerp staat vast en de keuzelijst is weg.
 
 ```sh
-python3 bronnen/grammaticalab/bouw/bouw_deellabs.py           # bouwt de elf pagina's uit index.html
+python3 bronnen/grammaticalab/bouw/bouw_deellabs.py           # bouwt de deellabs uit index.html
 python3 bronnen/grammaticalab/bouw/bouw_deellabs.py --check
 ```
 
@@ -26,6 +26,7 @@ python3 bronnen/grammaticalab/bouw/bouw_deellabs.py --check
 - Opslag: het hele lab gebruikt `grammaticalab-staat`, een deellab `grammaticalab-staat-<id>`.
   De voortgang (gehaald, beste score) wordt bij het openen samengevoegd, in beide richtingen.
 - Elk deellab heeft een eigen tegel (onderwerp *Woordsoorten* of *Zinsdelen*) en kaartplaatje `img/grammatica-<naam>.jpg`.
+- Onder elk lab staat *Meer grammatica: leerjaar 2*: links naar de losse taallabs in `nederlands/spelling/` (soorten werkwoorden, naamwoordelijk gezegde, samengestelde zin, zinsdeelzinnen enzovoort). De lijst staat in `LEERJAAR2` in `bouw_deellabs.py`; het blok in `index.html` moet daar precies mee overeenkomen (`--check` controleert dat).
 
 ## Zinnenbank bouwen
 
