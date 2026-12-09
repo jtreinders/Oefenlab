@@ -13,6 +13,12 @@
 .stage{height:auto;min-height:0;padding:8px;display:grid;place-items:center}
 .stage svg{width:100%;height:auto;max-height:min(62vh,460px);display:block}
 .stage text{font-family:"Atkinson Hyperlegible",system-ui,sans-serif}
+.praktijkbeeld{margin:0;padding:8px;display:grid;gap:6px;min-width:0}
+.praktijkbeeld[hidden],.stage[hidden]{display:none}
+.praktijkbeeld img{width:100%;height:auto;max-height:420px;object-fit:contain;display:block;border-radius:10px;background:#edf3f7}
+.praktijkbeeld figcaption{font-size:.875rem;line-height:1.35;color:var(--ol-ink);padding:0 6px 6px}
+.viewer-card:not(:has(.vbar button:not([hidden]))) .vbar{display:none}
+
 .foto{margin:0;display:grid;gap:6px}.foto img{width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}.foto figcaption{font-size:.9rem;color:var(--muted)}
 .fotorij{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
 .plus{display:inline-block;font-size:.75rem;font-weight:700;border:2px solid var(--vak);color:var(--vak);border-radius:999px;padding:0 8px;margin-left:6px;vertical-align:middle}
@@ -39,8 +45,9 @@
   <div class="layout">
     <main class="left" id="left"></main>
     <aside class="viewer-card" aria-label="Beeld">
-      <div class="vbar"><span class="grow"></span><button type="button" class="chipbtn" id="pauze" aria-pressed="false">Pauzeren</button></div>
+      <div class="vbar"><button type="button" class="chipbtn" id="praktijkknop" aria-controls="praktijkbeeld" aria-pressed="false" hidden>Praktijkbeeld</button><span class="grow"></span><button type="button" class="chipbtn" id="pauze" aria-pressed="false" hidden>Pauzeren</button></div>
       <div class="stage" id="stage" role="img" aria-label="Beeld bij de opdracht"></div>
+      <figure class="praktijkbeeld" id="praktijkbeeld" hidden></figure>
       <div class="caption" id="caption" aria-live="polite"></div>
     </aside>
   </div>
@@ -49,7 +56,7 @@
     <summary>Voor de docent: aansluiting, model en bronnen</summary>
     <p><b>Aansluiting.</b> NaSk leerjaar 3 vmbo-TL, hoofdstuk Water: §1 Water is overal (functies van water, soorten water), §2 Schoonmaken met water en zeep (oplosmiddel en spoelmiddel, het zeepmolecuul, emulsie, ontsmetten, hard en zacht water, kalkzeep) en §3 Verzorging van huid, haar en gebit (cosmetica, crème, shampoo, tandpasta). Concentratie (g/L) staat bij <a href="../meetlab.html?onderdeel=cn">Meten en eenheden</a>; zure en basische oplossingen bij <a href="../zuren-basen/?niveau=3tl">Zuren en basen (niveau 3TL)</a>.</p>
     <p><b>Model.</b> Alle beelden zijn schematisch. Het zeepmolecuul is getekend als bolletje (kop) met een staart; de schudtest is een model: de hoeveelheid schuim en kalkzeep loopt lineair met de hardheid (0–20 °DH). De uitleg over polair en apolair (water, vet, hydrofiel en hydrofoob) staat als <b>PLUS</b>-stap in de Uitleg; die gaat verder dan 3TL. De opbouw volgt de aantekeningen van JT.</p>
-    <p><b>Beeld.</b> Foto's uit de beeldbank van Oefenlab (emulsie, indampen). Alle tekeningen zijn eigen SVG. Zie IUPAC voor het verschil tussen <a href="https://goldbook.iupac.org/terms/view/E02065">emulsie</a> en <a href="https://goldbook.iupac.org/terms/view/M03889">micel</a>.</p>
+    <p><b>Beeld.</b> Foto's uit de beeldbank van Oefenlab (emulsie, indampen). De interactieve schema’s zijn eigen SVG. De praktijk- en productillustraties zijn gegenereerd. Het zijn geen foto’s van de uitgevoerde proef of van echte merken. Zie IUPAC voor het verschil tussen <a href="https://goldbook.iupac.org/terms/view/E02065">emulsie</a> en <a href="https://goldbook.iupac.org/terms/view/M03889">micel</a>.</p>
   </details>
 </div>
 
@@ -80,23 +87,47 @@ const groot=s=>s[0].toUpperCase()+s.slice(1);
    BEELD — één toestand, per scène een SVG-tekening
    ===================================================================== */
 let B={scene:'zeep',zeep:false},gepauzeerd=false,raf=0,t0=performance.now(),tPauze=0;
+const praktijk=Object.freeze({
+  afwas:['afwas','Op een bord liggen van links naar rechts zout, zand en olie.','Vóór het afspoelen: zout, zand en olie op hetzelfde bord.'],
+  indampen:['indampen','In de eerste schaal zit weinig wit residu, in de tweede meer. De derde is leeg.','Na het indampen: drie mogelijke uitkomsten, van weinig residu tot een lege schaal.'],
+  zeep:['olie','Links liggen olie en water in twee lagen; rechts is het mengsel gelijkmatig troebel.','Links: olie en water in twee lagen. Rechts: een emulsie na mengen met zeep.'],
+  ontsmetten:['handen','Twee handen worden met water en zeep gewassen.','Handen wassen met water en zeep. In het model zie je wat de symbolen voorstellen.'],
+});
+let foto=false;
+const praktijkknop=$('#praktijkknop'), praktijkbeeld=$('#praktijkbeeld'), stage=$('#stage'), pauze=$('#pauze');
 const tijd=()=>gepauzeerd||minderBeweging()?tPauze:(performance.now()-t0)/1000;
-function zetBeeld(b){B={...b};teken();}
-function wijzig(na){if(!na)return;Object.assign(B,na);teken();}
+function zetBeeld(b){foto=false;B={...b};teken();}
+function wijzig(na){if(!na)return;foto=false;Object.assign(B,na);teken();}
 function teken(){
   const f=SCENES[B.scene]||SCENES.zeep, neutraal=TAB==='oefen';
-  $('#stage').innerHTML=f(neutraal?{...B,neutraal}:B,tijd());
+  const p=(!neutraal&&!B.molecuul&&B.methode!=='verhitten')?praktijk[B.scene]:null;
+  const toonFoto=Boolean(p&&foto);
+  praktijkknop.hidden=!p;
+  praktijkknop.setAttribute('aria-pressed',String(toonFoto));
+  if(!p&&foto)foto=false;
+  stage.hidden=toonFoto;
+  praktijkbeeld.hidden=!toonFoto;
+  pauze.hidden=toonFoto||!beweegt(B)||minderBeweging();
+  cancelAnimationFrame(raf);
+  if(toonFoto){
+    if(praktijkbeeld.dataset.beeld!==p[0]){
+      praktijkbeeld.dataset.beeld=p[0];
+      praktijkbeeld.innerHTML=`<img src="./beeld/${p[0]}.webp" width="840" height="630" alt="${esc(p[1])}"><figcaption>${esc(p[2])} <small>Gegenereerde praktijkillustratie.</small></figcaption>`;
+    }
+    return;
+  }
+  stage.innerHTML=f(neutraal?{...B,neutraal}:B,tijd());
   const label=B.scene==='zeep'?(B.molecuul?(neutraal?'Schematisch zeepmolecuul met een kop en een staart':'Schematisch zeepmolecuul: kop bij water, staart bij olie en vet'):
     B.zeep?'Troebele emulsie: ingezoomd steken de staarten in de oliedruppels en zijn de koppen naar het water gericht':
       'Bekerglas met twee lagen: olie boven, water onder'):LABEL[B.scene];
   if($('#stage').getAttribute('aria-label')!==label)$('#stage').setAttribute('aria-label',label||'Beeld');
-  cancelAnimationFrame(raf);
   if(beweegt(B)&&!gepauzeerd&&!minderBeweging()){
     const laatst=performance.now();
     const beeld=nu=>{if(nu-laatst>=42)teken();else raf=requestAnimationFrame(beeld);};
     raf=requestAnimationFrame(beeld);
   }
 }
+praktijkknop.onclick=()=>{foto=!foto;teken();};
 $('#pauze').onclick=()=>{gepauzeerd=!gepauzeerd;if(gepauzeerd)tPauze=(performance.now()-t0)/1000;else t0=performance.now()-tPauze*1000;
   $('#pauze').setAttribute('aria-pressed',String(gepauzeerd));$('#pauze').textContent=gepauzeerd?'Verder':'Pauzeren';teken();};
 function caption(f,t){$('#caption').innerHTML=`<div class="f">${f}</div><div class="hand">${t}</div>`;}

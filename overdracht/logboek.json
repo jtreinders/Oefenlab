@@ -4871,5 +4871,32 @@
       "scheikunde/schoonmaak/index.html",
       "scheikunde/schoonmaak/zeepbeeld.js"
     ]
+  },
+  {
+    "id": "schoonmaak-zeep-praktijkbeelden",
+    "publicatiedatum": null,
+    "titel": "Zeep en schoonmaken: bekijk de proeven van dichtbij",
+    "omschrijving": "Wissel bij afwassen, indampen, olie en water en handen wassen tussen het interactieve model en een realistische praktijkillustratie. Crème, tandpasta en zonnebrand hebben nu een herkenbaar productbeeld.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/schoonmaak/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1213
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/schoonmaak/index.html",
+      "scheikunde/schoonmaak/zeepbeeld.js",
+      "scheikunde/schoonmaak/beeld/afwas.webp",
+      "scheikunde/schoonmaak/beeld/indampen.webp",
+      "scheikunde/schoonmaak/beeld/olie.webp",
+      "scheikunde/schoonmaak/beeld/handen.webp",
+      "scheikunde/schoonmaak/beeld/creme.webp",
+      "scheikunde/schoonmaak/beeld/tandpasta.webp",
+      "scheikunde/schoonmaak/beeld/zonnebrand.webp"
+    ]
   }
 ]
