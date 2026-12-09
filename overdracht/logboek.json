@@ -5098,5 +5098,26 @@
       "wiskunde/rekenlab/open-antwoorden/index.html",
       "wiskunde/rekenlab/browser/open-antwoorden/assessment.js"
     ]
+  },
+  {
+    "id": "rekenlab-open-schatten",
+    "publicatiedatum": null,
+    "titel": "Schat met je eigen referentiemaat",
+    "omschrijving": "Kies een maat die je kent, leg uit hoe je daarmee schat en vraag je docent om feedback bij je antwoord.",
+    "vak": "rekenen",
+    "lab": "wiskunde/rekenlab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1231
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/rekenlab/browser/app.js",
+      "wiskunde/rekenlab/open-antwoorden/index.html",
+      "wiskunde/rekenlab/browser/open-antwoorden/assessment.js"
+    ]
   }
 ]
