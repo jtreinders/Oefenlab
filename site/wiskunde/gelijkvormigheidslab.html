@@ -93,6 +93,8 @@
 <p>Wiskunde · Rekenen in driehoeken · havo/vwo</p>
 <p>Wat je hier leert:</p>
 <ul><li>Je kunt de vergrotingsfactor berekenen en gebruiken.</li><li>Je kunt kruislings vermenigvuldigen.</li><li>Je kunt overstaande hoeken, F-hoeken en Z-hoeken herkennen.</li><li>Je kunt zijden berekenen in een zandloper.</li><li>Je kunt zijden berekenen in een snavel.</li><li>Je kunt een lengte berekenen door x te stellen.</li><li>Je kunt gelijkvormigheid gebruiken in de ruimte.</li></ul>
+<p>Wat je ziet:</p>
+<ul><li>Gelijkvormige driehoeken in een snavelfiguur en een zandloperfiguur, met de gegeven lengtes langs de zijden.</li><li>Gekleurde hoekbogen voor gelijke hoeken (F-hoeken, Z-hoeken, overstaande hoeken).</li></ul>
 <p>Verwante onderdelen:</p>
 <ul><li><a href="../wiskunde/goniometrielab.html">Sinus, cosinus, tangens</a></li><li><a href="../wiskunde/pythagoraslab.html">Stelling van Pythagoras</a></li></ul>
 </details>
@@ -342,7 +344,7 @@ const tk=(x,y,t,c,a='middle')=>`<text x="${f1(x)}" y="${f1(y)}" text-anchor="${a
 const T=.051;
 /* ---------- een figuur tekenen ----------
    P: {naam:[x,y]} (y omhoog), lijnen: [['A','B',label,klasse]], vlakken: [[namen…, klasse]], bogen: [{p,a,b,t,k}] */
-function figuur(P,lijnen,{vlakken=[],bogen=[],titel='',alt='Figuur',extra=[]}={}){
+function figuur(P,lijnen,{vlakken=[],bogen=[],titel='',alt='',extra=[]}={}){
   const pts=Object.values(P).concat(extra),xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
   const m=64,top=titel?70:40,s=Math.min((VB-2*m)/(x1-x0||1),(VH-top-m)/(y1-y0||1)),ox=(VB-(x1-x0)*s)/2,oy=top+(VH-top-m-(y1-y0)*s)/2;
   const X=p=>ox+(p[0]-x0)*s,Y=p=>oy+(y1-p[1])*s,S=n=>[X(P[n]),Y(P[n])];
@@ -356,6 +358,10 @@ function figuur(P,lijnen,{vlakken=[],bogen=[],titel='',alt='Figuur',extra=[]}={}
     const r=g.r||26,p1=[A[0]+r*Math.cos(t1),A[1]-r*Math.sin(t1)],p2=[A[0]+r*Math.cos(t1+d),A[1]-r*Math.sin(t1+d)],mm=t1+d/2;
     o+=`<path class="gv-boog ${g.k||''}" d="M${f1(p1[0])} ${f1(p1[1])} A${r} ${r} 0 0 ${d>0?0:1} ${f1(p2[0])} ${f1(p2[1])}"/>`;if(g.t)o+=tk(A[0]+(r+18)*Math.cos(mm),A[1]-(r+18)*Math.sin(mm)+6,g.t,'gv-hoektxt '+(g.k||''));});
   Object.keys(P).forEach(n=>{if(n.startsWith('_'))return;const [x,y]=S(n),l=Math.hypot(x-C[0],y-C[1])||1;o+=`<circle class="gv-pt" cx="${f1(x)}" cy="${f1(y)}" r="4"/>`+tk(x+(x-C[0])/l*20,y+(y-C[1])/l*20+7,n,'gv-naam');});
+  /* Naam voor schermlezers: wat de figuur is plus de gegeven maten (LABSTIJL §10). */
+  const namen=Object.keys(P).filter(n=>!n.startsWith('_')),maten=lijnen.filter(l=>l[2]&&!l[0].startsWith('_')).map(([a,b,lab])=>`${a}${b} = ${lab}`);
+  if(!alt)alt=(titel||'Figuur')+(namen.length?' met de punten '+namen.join(', '):'');
+  if(maten.length)alt+='. Gegeven: '+maten.join(', ');
   return {svg:o,vb:`0 0 ${VB} ${VH}`,alt};
 }
 // Driehoek uit drie zijden: hoekpunt P0 in de oorsprong, P1 op de x-as.

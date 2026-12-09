@@ -276,6 +276,8 @@ footer{margin-top:20px;color:var(--soft);font-size:.9rem}
 <p>Biologie · Spijsvertering · beide</p>
 <p>Wat je hier leert:</p>
 <ul><li>Je kunt de organen van het verteringsstelsel en hun taken noemen.</li><li>Je kunt uitleggen hoe voedsel verteerd en in het bloed opgenomen wordt.</li></ul>
+<p>Wat je ziet:</p>
+<ul><li>Een tekening van het spijsverteringsstelsel van mond tot anus, waarin je elk orgaan aanklikt.</li><li>Bij elke stap een kleine bewegende tekening van het orgaan, bijvoorbeeld kauwen, slikken of de knijpende darmwand.</li><li>Een 3D-model van de organen dat je kunt draaien.</li></ul>
 </details>
 <!-- /over-dit-onderdeel -->
 <script>
@@ -799,7 +801,7 @@ function mount(){
     <h3 id="svsTitle"></h3>
     <div class="chips" id="svsChips"></div>
     <div id="svsBody" style="display:grid;gap:8px"></div>
-    <div class="detail" id="svsMini" hidden><svg id="svsMiniSvg" viewBox="0 0 360 230" role="img" aria-label="Animatie bij deze stap"></svg></div>
+    <div class="detail" id="svsMini" hidden><svg id="svsMiniSvg" viewBox="0 0 360 230" role="img" aria-label="Bewegende tekening bij deze stap"></svg></div>
     <div class="svs-nav"><button class="btn ghost" id="svsPrev">← Vorige</button><button class="btn" id="svsNext">Volgende →</button><button class="btn ghost" id="svsAll">▶ Speel alles af</button></div>
     <div class="svs-dots" role="group" aria-label="Kies een stap">${STEPS.map((s,i)=>`<button data-i="${i}" aria-label="Stap ${i+1}: ${s.t}">${i+1}</button>`).join('')}</div>
    </div>
@@ -847,7 +849,7 @@ function go(i,first){
   $$('.svs-dots button').forEach((b,j)=>{b.toggleAttribute('aria-current',false);if(j===i)b.setAttribute('aria-current','step');b.classList.toggle('seen',seen.has(j));});
   /* kleine animatie van het orgaan */
   const mini=$('#svsMini');mini.hidden=!st.k;
-  if(st.k){const sv=$('#svsMiniSvg');sv.innerHTML='';miniTick=DET[st.k](sv);miniClk=makeClock();if(RM)miniClk.t=2.5;miniPP.set(miniClk.on?'playing':'paused');}else miniTick=null;
+  if(st.k){const sv=$('#svsMiniSvg');sv.innerHTML='';sv.setAttribute('aria-label','Bewegende tekening bij deze stap: '+st.t);miniTick=DET[st.k](sv);miniClk=makeClock();if(RM)miniClk.t=2.5;miniPP.set(miniClk.on?'playing':'paused');}else miniTick=null;
   /* plaat: inzoomen, omtrek, route */
   S.outline.innerHTML='';
   const keys=st.k?[st.k].concat(st.extra||[]):Object.keys(S.hot);

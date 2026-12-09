@@ -1185,7 +1185,10 @@ class GasBox{
   resize(){ const r=this.c.getBoundingClientRect(), dpr=Math.min(2,window.devicePixelRatio||1); this.W=Math.max(120,r.width); this.H=Math.max(120,r.height); this.c.width=this.W*dpr; this.c.height=this.H*dpr; this.ctx.setTransform(dpr,0,0,dpr,0,0); }
   set(o){ Object.assign(this.o,o); this.sync(); }
   geom(){ const W=this.W,H=this.H; const x0=20,x1=W*.62,yB=H-20,yTmax=30; const yT=yB-(yB-yTmax)*Math.min(1,this.o.V); return {x0,x1,yB,yT}; }
-  sync(){ const n=Math.round(this.o.n); while(this.parts.length<n){ const g=this.geom(); const a=rnd(0,6.3); this.parts.push({x:rnd(g.x0+8,g.x1-8),y:rnd(g.yT+8,g.yB-8),vx:Math.cos(a),vy:Math.sin(a),sp:rnd(.7,1.3)}); } this.parts.length=n; }
+  /* Naam voor schermlezers: wat je ziet en de toestand (LABSTIJL §10). Alleen bijwerken als er iets verandert. */
+  noem(){ const o=this.o, t=`Gasdeeltjes in een cilinder met ${o.fixedV?'een vaste wand':'een beweegbare zuiger'}: ${Math.round(o.n)} deeltjes, temperatuur ${Math.round(o.T)} K${o.pLabel?', druk '+o.pLabel:''}. Hoe heter, hoe sneller de deeltjes; de wijzer van de drukmeter laat zien hoe vaak ze tegen de wand botsen.`;
+    if(this.c.getAttribute('aria-label')!==t){ this.c.setAttribute('role','img'); this.c.setAttribute('aria-label',t); if(!this.c.hasAttribute('aria-describedby')&&document.getElementById('caption')) this.c.setAttribute('aria-describedby','caption'); } }
+  sync(){ this.noem(); const n=Math.round(this.o.n); while(this.parts.length<n){ const g=this.geom(); const a=rnd(0,6.3); this.parts.push({x:rnd(g.x0+8,g.x1-8),y:rnd(g.yT+8,g.yB-8),vx:Math.cos(a),vy:Math.sin(a),sp:rnd(.7,1.3)}); } this.parts.length=n; }
   p(){ return this.o.n*this.o.T/this.o.V; }
   draw(){ const ctx=this.ctx,W=this.W,H=this.H,g=this.geom(), ink=cssv('--ink')||'#1d211c';
     ctx.clearRect(0,0,W,H);

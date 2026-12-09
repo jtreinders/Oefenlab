@@ -5282,5 +5282,25 @@
       "natuurkunde/krachten/krachten-beeldlaag.js",
       "natuurkunde/krachten/beeld/kracht-doos.webp"
     ]
+  },
+  {
+    "id": "2026-12-beeldbeschrijvingen",
+    "publicatiedatum": null,
+    "titel": "Beelden beter voorgelezen",
+    "omschrijving": "In Kracht en beweging, Gelijkvormigheid, Spijsvertering, Amfolyten en het Gaslab zegt een schermlezer nu wat het beeld laat zien, ook als het verandert. Onder veel labs staat bij Over dit onderdeel wat je in het lab ziet.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Meerdere labs",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1250
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/kracht-en-beweging/app.js",
+      "natuurkunde/gaslab.html"
+    ]
   }
 ]
