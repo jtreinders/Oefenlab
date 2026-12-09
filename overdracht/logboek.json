@@ -4620,5 +4620,25 @@
       "nederlands/tekstverbanden/index.html",
       "nederlands/tekstverbanden/tv.js"
     ]
+  },
+  {
+    "id": "grammatica-telwoord-voegwoord",
+    "publicatiedatum": null,
+    "titel": "Grammatica: telwoord en voegwoord",
+    "omschrijving": "Twee nieuwe woordsoorten in het Grammaticalab: het telwoord (twee, veel, eerste) en het voegwoord (en, of, maar, dan). Met uitleg en oefenzinnen op drie niveaus.",
+    "vak": "nederlands",
+    "lab": "nederlands/grammaticalab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1195
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/grammaticalab/telwoord.html",
+      "nederlands/grammaticalab/voegwoord.html"
+    ]
   }
 ]
