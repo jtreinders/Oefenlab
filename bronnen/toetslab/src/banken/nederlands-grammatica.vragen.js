@@ -24,6 +24,8 @@ TOETSLAB.add({
   {id:'vn',t:'Je kunt voornaamwoorden herkennen en zeggen welke soort het is.',lab:L('voornaamwoord','voornaamwoord')},
   {id:'ww',t:'Je kunt alle werkwoorden in een zin herkennen, ook de werkwoorden achteraan.',lab:L('werkwoord','werkwoord')},
   {id:'vz',t:'Je kunt voorzetsels herkennen, zoals in, op, naar, met en van.',lab:L('voorzetsel','voorzetsel')},
+  {id:'tw',t:'Je kunt telwoorden herkennen en zeggen of het een hoofd- of rangtelwoord is, bepaald of onbepaald.',lab:L('telwoord','telwoord')},
+  {id:'vg',t:'Je kunt voegwoorden herkennen, zoals en, of, maar en dan.',lab:L('voegwoord','voegwoord')},
   {id:'pv',t:'Je kunt de persoonsvorm vinden met de tijdproef, de getalproef of de vraagproef.',lab:L('persoonsvorm','persoonsvorm')},
   {id:'wg',t:'Je kunt het hele werkwoordelijk gezegde vinden.',lab:L('werkwoordelijk-gezegde','werkwoordelijk gezegde')},
   {id:'og',t:'Je kunt het hele onderwerp vinden met de vraag: wie of wat + gezegde?',lab:L('onderwerp','onderwerp')},
@@ -116,6 +118,14 @@ TOETSLAB.add({
  {id:'gn52',rtti:'T2',ld:'mv',type:'mc',q:'Wat is het meewerkend voorwerp in: “Sem eet een broodje.”?',opts:['Er is geen meewerkend voorwerp.','een broodje','Sem','eet'],a:0,ftag:{1:'volgorde'},uitleg:'Een broodje is het lijdend voorwerp. Niemand krijgt hier iets.'},
  W('gn53','T2','mv','Typ het meewerkend voorwerp: “De juf leest ons een verhaal voor.”','ons','Voor wie leest de juf een verhaal voor? Voor ons.'),
  {id:'gn54',rtti:'R',ld:'mv',type:'jo',q:'Juist of onjuist?',rij:[['Een zin met een meewerkend voorwerp heeft bijna altijd ook een lijdend voorwerp.',true],['Het meewerkend voorwerp is wie iets krijgt.',true],['Het meewerkend voorwerp is wie de handeling doet.',false]],p:3,uitleg:'Wie de handeling doet, is het onderwerp.'},
+ /* ---------- telwoord (leerjaar 2) ---------- */
+ {id:'gn67',rtti:'T1',ld:'tw',type:'mm',q:'Welke woorden zijn telwoorden in: “Veel kinderen fietsen de eerste dag drie kilometer.”?',opts:['Veel','kinderen','eerste','dag','drie','kilometer'],a:[0,2,4],uitleg:'Veel en drie zeggen hoeveel (hoofdtelwoorden), eerste zegt de hoeveelste (rangtelwoord).'},
+ {id:'gn68',rtti:'R',ld:'tw',type:'koppel',q:'Koppel elk telwoord aan de soort.',paren:[['zeven','bepaald hoofdtelwoord'],['veel','onbepaald hoofdtelwoord'],['tiende','bepaald rangtelwoord']],p:2,uitleg:'Hoofdtelwoord: hoeveel. Rangtelwoord: de hoeveelste. Bepaald: precies; onbepaald: niet precies.'},
+ {id:'gn69',rtti:'I',ld:'tw',type:'mc',q:'In welke zin is <b>veel</b> een telwoord?',opts:['Er staan veel fietsen voor de school.','Mijn opa wandelt veel.','Dat scheelt veel.'],a:0,vast:1,uitleg:'Alleen in de eerste zin staat er een zelfstandig naamwoord achter veel (fietsen). Dan is veel een telwoord. In de andere zinnen is het een bijwoord.'},
+ /* ---------- voegwoord (leerjaar 2) ---------- */
+ {id:'gn70',rtti:'T1',ld:'vg',type:'mm',q:'Welke woorden zijn voegwoorden in: “Sem en Lotte kiezen pizza of pasta.”?',opts:['Sem','en','kiezen','pizza','of','pasta'],a:[1,4],uitleg:'En verbindt Sem en Lotte, of verbindt pizza en pasta.'},
+ {id:'gn71',rtti:'T2',ld:'vg',type:'mc',q:'In welke zin is <b>maar</b> een voegwoord?',opts:['Het is koud maar zonnig.','Pak maar een koekje.','Ik heb maar twee euro.'],a:0,vast:1,uitleg:'Alleen in de eerste zin verbindt maar twee delen (koud en zonnig). In de andere zinnen is maar een bijwoord.'},
+ {id:'gn72',rtti:'R',ld:'vg',type:'mc',q:'Welk woord is een voegwoord in: “Mijn zus is ouder dan ik.”?',opts:['dan','ouder','is','ik'],a:0,uitleg:'Dan bij een vergelijking is een voegwoord.'},
  ]
 });
 })();

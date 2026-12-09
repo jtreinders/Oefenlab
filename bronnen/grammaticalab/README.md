@@ -14,7 +14,7 @@ De app staat in `site/nederlands/grammaticalab/`:
 
 Naast het hele lab (`index.html`) is er per onderwerp een kleine pagina: `zelfstandig-naamwoord.html`,
 `lidwoord.html`, `bijvoeglijk-naamwoord.html`, `voornaamwoord.html`, `werkwoord.html`, `voorzetsel.html`, `persoonsvorm.html`,
-`werkwoordelijk-gezegde.html`, `onderwerp.html`, `lijdend-voorwerp.html` en `meewerkend-voorwerp.html`.
+`werkwoordelijk-gezegde.html`, `onderwerp.html`, `lijdend-voorwerp.html`, `meewerkend-voorwerp.html`, `telwoord.html` en `voegwoord.html`.
 Het is dezelfde app met `<body data-onderwerp="…">`: het onderwerp staat vast en de keuzelijst is weg.
 
 ```sh
@@ -87,3 +87,16 @@ keken ze niet na. Daarom geldt in `bouw_bank.py`:
   *er/daar/hier/waar … voorzetsel* en geen voorzetsel zonder woordgroep erachter.
 - Een **nagekeken** zin krijgt `ww` of `vz` alleen als hij in `review/ww-vz.txt` is goedgekeurd (Claude, 7-12-2026: 45 per niveau
   per woordsoort). Ongeziene zinnen in Vrij proberen krijgen ze als ze door de regels komen.
+
+## Telwoord en voegwoord (december 2026, leerjaar 2)
+
+De woordsoorten **telwoord** (`tw`, code `t`) en **voegwoord** (`vg`, code `c`) werken zoals werkwoord en voorzetsel:
+
+- Strenge regels in `bouw_bank.py` (`tw_ok`, `vg_ok`). Telwoord: getallen, rangtelwoorden (*eerste, tweede* …; in het corpus
+  gelabeld als bijvoeglijk naamwoord, hier code `t`) en onbepaalde hoofdtelwoorden (*veel, weinig, enkele, de meeste*) alleen
+  met een zelfstandig naamwoord erachter. *Een*, *meer*, *minder* en *genoeg* gaan niet mee (lidwoord of bijwoord?).
+  Voegwoord: alleen *en, of, maar, noch, zowel, dan*. Het corpus heeft alleen enkelvoudige zinnen, dus onderschikkende
+  voegwoorden (*omdat, als, dat*) zitten er niet in; dat staat in de uitleg.
+- Eigen nakijkronde: `review/tw-vg.txt` (Claude, 9-12-2026, 50 kandidaten per niveau per woordsoort, 16 afgekeurd).
+  Deze zinnen tellen alleen voor tw of vg als nagekeken (`alleen_extra` in `compact`).
+- Omdat telwoorden en voegwoorden weinig voorkomen, vult de bouw Vrij proberen aan tot minstens `MIN_EXTRA` zinnen per niveau.
