@@ -5097,5 +5097,23 @@
       "rekenen/klassiek-cijferen.html",
       "rekenen/klassiek-cijferen.js"
     ]
+  },
+  {
+    "id": "rekenen-getalproeven",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Negenproef en elfproef (klassiek rekenen)",
+    "omschrijving": "Test een eigen berekening met de negenproef en de elfproef. Zoek uit welke fouten de proeven vinden en wanneer ze allebei een fout missen.",
+    "vak": "rekenen",
+    "lab": "rekenen/getalproeven.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "rekenen/getalproeven.html",
+      "rekenen/getalproeven.js"
+    ]
   }
 ]
