@@ -75,7 +75,30 @@ async function main(){
   await pg.locator('#room-style').selectOption('hardcore-gaming');assert.equal(await pg.locator('#world [data-instance]').count(),10);assert.equal((await state(pg)).coins,25);await panel(pg,'shop');await pg.locator('#filter-style').selectOption('hardcore-gaming');assert.equal(await pg.locator('#shop .product').count(),16);assert.equal(await pg.getByRole('button',{name:'Koop Rood L-vormig gaminghoekbureau',exact:true}).isVisible(),true);await pg.locator('#shop-categories').getByRole('button',{name:'Gamingapparatuur',exact:true}).click();assert.equal(await pg.locator('#shop .product').count(),4);await pg.locator('#shop-categories').getByRole('button',{name:'Alle voorwerpen',exact:true}).click();await pg.locator('#filter-style').selectOption('all');
   await pg.locator('#close-panel').click();await pg.locator('#room-mode').selectOption('own');await state(pg);await buy(pg,'Plant');await buy(pg,'Gamingstoel');await choose(pg,'Plant · opgeborgen');await coordinates(pg,1,1);await choose(pg,'Gamingstoel · opgeborgen');await coordinates(pg,4,4);const inventory=(await state(pg)).inventory;await pg.locator('#room-style').selectOption('hardcore-gaming');assert.deepEqual((await state(pg)).inventory,inventory);await pg.reload();assert.deepEqual((await state(pg)).inventory,inventory);assert.equal((await state(pg)).design.style,'hardcore-gaming');await context.close();console.log('Stijlfilters, twee collecties combineren en herstel zonder munt-/objectverlies in orde');}
  {const fixture=JSON.parse(fs.readFileSync(path.join(__dirname,'fixtures/phase1.json'),'utf8')),{context,pg}=await page(768,{fixture});const migrated=await state(pg);assert.equal(migrated.schemaVersion,schemaVersion);for(const k of Object.keys(fixture).filter(k=>!['schemaVersion','world'].includes(k)))assert.deepEqual(migrated[k],fixture[k]);for(const list of ['plots','floors','rooms'])for(const r of fixture.world[list])for(const k of Object.keys(r))assert.deepEqual(migrated.world[list].find(x=>x.id===r.id)[k],r[k]);assert.equal(migrated.design.mode,'own');await pg.reload();assert.deepEqual(await state(pg),migrated);await pg.locator('#import').setInputFiles({name:'fase1.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(fixture))});await feedback(pg,/hersteld/);assert.deepEqual(await state(pg),migrated);await context.close();console.log('Werkelijke fase-1-JSON via localStorage: alles behouden, ook actieve ×3-booster');}
- {const {context,pg}=await page(1280);await buy(pg,'Plant');await buy(pg,'Plant');await panel(pg,'inventory');await pg.getByRole('button',{name:'Plant · opgeborgen',exact:true}).nth(1).focus();await pg.keyboard.press('Space');const s=await state(pg);assert.equal(await pg.evaluate(()=>document.activeElement.dataset.focus),'inventory:'+s.inventory[1].id);await pg.keyboard.press('Space');await pg.getByRole('button',{name:'Vloertegel 3, 3',exact:true}).focus();await pg.keyboard.press('Enter');assert.equal((await state(pg)).inventory[0].placement,null);assert.equal((await state(pg)).inventory[1].placement.x,2);await context.close();console.log('Gelijke meubels houden eigen toetsenbordfocus');}
+ {
+  const {context,pg}=await page(1280);
+  await buy(pg,'Plant');
+  await buy(pg,'Plant');
+  await panel(pg,'inventory');
+  await pg.getByRole('button',{name:'Plant 2 · opgeborgen',exact:true}).focus();
+  await pg.keyboard.press('Space');
+  const s=await state(pg);
+  assert.equal(await pg.locator(':focus').getAttribute('data-focus'),'inventory:'+s.inventory[1].id);
+  await pg.keyboard.press('Space');
+  await pg.getByRole('button',{name:'Vloertegel 3, 3',exact:true}).focus();
+  await pg.keyboard.press('Enter');
+  const placed=await state(pg);
+  assert.equal(placed.inventory[0].placement,null);
+  assert.equal(placed.inventory[1].placement.x,2);
+  assert.equal(await pg.locator(':focus').getAttribute('aria-label'),'Vloertegel 3, 3');
+  assert.ok(await pg.locator('.tile-focus-outline').isVisible());
+  await pg.locator('#rotate').focus();
+  await pg.keyboard.press('Enter');
+  assert.equal((await state(pg)).inventory[1].placement.rotation,1);
+  assert.equal(await pg.locator(':focus').getAttribute('id'),'rotate');
+  await context.close();
+  console.log('Gelijke meubels hebben eigen namen; toetsenbordfocus blijft na plaatsen en draaien');
+ }
  {const {context,pg}=await page(390,{touch:true,blocked:true,docent:true});await lab(pg);await pg.locator('#simulate button').click();await feedback(pg,/Beloning niet verwerkt/);assert.equal(await pg.locator('#coins').textContent(),'25');await pg.getByText('Opslaan',{exact:true}).click();const download=pg.waitForEvent('download');await pg.locator('#export').click();await download;await context.close();console.log('Geblokkeerde opslag: geen onbevestigde beloning, exporteren blijft werken');}
  {const {context,pg}=await page(1280,{docent:true});const other=await context.newPage();await other.goto(base+'/wiskunde/rekenhuis/?docent=1');await lab(other);await other.locator('#simulate button').click();await feedback(pg,/ander tabblad/);await lab(pg);await pg.locator('#simulate button').click();await feedback(pg,/ander tabblad/);assert.equal((await state(pg)).coins,55);await context.close();console.log('Gelijktijdig tabblad overschrijft geen voortgang');}
  {const {context,pg}=await page(1280,{own:false,reduced:true});await pg.locator('[data-catalog="lamp"]').focus();await pg.keyboard.press('Enter');await pg.locator('#power').click();assert.equal((await state(pg)).design.examples['cozy-nature'].find(i=>i.catalogId==='lamp').powered,false);await pg.locator('#power').click();await state(pg);assert.equal(await pg.locator('[data-catalog="lamp"] .light-glow').evaluate(el=>getComputedStyle(el).animationName),'none');await pg.getByText('Opslaan',{exact:true}).click();await pg.locator('#pause-motion').click();assert.equal((await state(pg)).design.paused,true);await context.close();console.log('Verlichting, pauze en reduced motion');}
