@@ -16,12 +16,14 @@ from pathlib import Path
 
 HIER = Path(__file__).resolve().parent
 SITE = HIER.parents[2] / 'site' / 'nederlands' / 'grammaticalab'
-TOPICS = ('pv', 'wg', 'og', 'lv', 'mv', 'zn', 'lw', 'bn', 'vn', 'ww', 'vz')
+TOPICS = ('pv', 'wg', 'og', 'lv', 'mv', 'zn', 'lw', 'bn', 'vn', 'ww', 'vz', 'tw', 'vg')
+EXTRA = {'ww', 'vz', 'tw', 'vg'}   # woordsoorten die later zijn toegevoegd: alleen met eigen regels en eigen nakijkronde
 POS = {'zn': 'z', 'lw': 'l', 'bn': 'b', 'vn': 'v', 'ww': 'w', 'bw': 'd', 'vz': 'p', 'vw': 'c', 'tw': 't', 'tsw': 'i', 'lt': '.', 'bn?': 'd'}
 VNSOORT = {'persoonlijk': 'p', 'bezittelijk': 'b', 'wederkerend': 'r', 'wederkerig': 'g', 'aanwijzend': 'a',
            'betrekkelijk': 't', 'vragend': 'v', 'onbepaald': 'o'}
 MAX_ONGEZIEN = 4500   # per niveau, voor Vrij proberen
 MIN_PER_ONDERWERP = 700
+MIN_EXTRA = 200   # minimaal aantal zinnen per niveau voor telwoord en voegwoord (Vrij proberen)
 NAMEN = {}   # naam -> True; gevuld in bouw(). Eigennamen krijgen code 'e' (subtype van zn).
 EIGENNAAM_1F = 7   # op 1F krijgt 1 op 7 zinnen met een eigennaam de zn-vraag
 
@@ -123,18 +125,70 @@ def vz_ok(r):
     return True
 
 
-def ww_vz_review():
-    ok = {'ww': set(), 'vz': set()}
-    pad = HIER / 'review' / 'ww-vz.txt'
-    if pad.exists():
-        for regel in open(pad, encoding='utf-8'):
-            d = regel.split()
-            if len(d) >= 3 and not d[0].startswith('#') and d[2] == 'ok':
-                ok[d[1]].add(d[0])
+# Telwoord (tw) en voegwoord (vg), toegevoegd in december 2026 (leerjaar 2). Zelfde aanpak als ww en vz.
+# Rangtelwoorden (eerste, tweede …) staan in het corpus als bijvoeglijk naamwoord; ze krijgen code 't'.
+ORDINAAL = set('eerste tweede derde vierde vijfde zesde zevende achtste negende tiende elfde twaalfde dertiende veertiende '
+               'vijftiende twintigste dertigste honderdste duizendste'.split())
+GETAL = set('nul één eén twee drie vier vijf zes zeven acht negen tien elf twaalf dertien veertien vijftien zestien zeventien '
+            'achttien negentien twintig dertig veertig vijftig zestig zeventig tachtig negentig honderd duizend miljoen '
+            'tweehonderd driehonderd vijfhonderd tweeduizend drieduizend tienduizend honderdduizend'.split())
+ONBEPAALD_TW = set('veel vele weinig weinige enkele meeste zoveel hoeveel talloze verscheidene sommige'.split())
+
+
+def is_tw(t):
+    return t[1] == 'tw' or (t[1] == 'bn' and t[0].lower() in ORDINAAL)
+
+
+def tw_ok(r):
+    toks = r['tokens']
+    if not any(is_tw(t) for t in toks):
+        return False
+    for j, t in enumerate(toks):
+        w = t[0].lower()
+        if not is_tw(t):
+            if w in GETAL or w in ORDINAAL or w in ONBEPAALD_TW:
+                return False   # telwoord met een ander label: antwoord zou onvolledig zijn
+            continue
+        if w in GETAL or w in ORDINAAL:
+            continue
+        if w not in ONBEPAALD_TW:
+            return False   # een, meer, minder, genoeg, eentje …: telwoord, lidwoord of bijwoord? Twijfel: weg
+        na = [x[1] for x in toks[j + 1:j + 3]]
+        if not na or not (na[0] == 'zn' or (na[0] == 'bn' and len(na) > 1 and na[1] == 'zn')):
+            return False   # 'veel' zonder zelfstandig naamwoord erachter (hij leest veel) is een bijwoord
+    return True
+
+
+VOEGWOORD_OK = set('en of maar noch zowel dan'.split())
+
+
+def vg_ok(r):
+    toks = r['tokens']
+    vw = [(j, t) for j, t in enumerate(toks) if t[1] == 'vw']
+    if not vw:
+        return False
+    for j, t in vw:
+        if t[0].lower() not in VOEGWOORD_OK:
+            return False   # als, zoals, toen, omdat …: in een enkelvoudige zin vaak geen voegwoord of een losse bijzin
+    for j, t in enumerate(toks):
+        if t[0].lower() in VOEGWOORD_OK - {'dan'} and t[1] != 'vw':
+            return False   # en/of/maar met een ander label: twijfel
+    return True
+
+
+def extra_review():
+    ok = {t: set() for t in EXTRA}
+    for naam in ('ww-vz.txt', 'tw-vg.txt'):
+        pad = HIER / 'review' / naam
+        if pad.exists():
+            for regel in open(pad, encoding='utf-8'):
+                d = regel.split()
+                if len(d) >= 3 and not d[0].startswith('#') and d[2] == 'ok':
+                    ok[d[1]].add(d[0])
     return ok
 
 
-WWVZ = {'ww': set(), 'vz': set()}
+WWVZ = {t: set() for t in EXTRA}
 
 
 def afhankelijk(topics):
@@ -147,15 +201,16 @@ def afhankelijk(topics):
     return t
 
 
-def compact(r, topics, nagekeken):
-    topics = afhankelijk(topics) - {'ww', 'vz'}
-    for t, ok in (('ww', ww_ok), ('vz', vz_ok)):
-        # alleen zinnen die al in de bank stonden (voor een ander onderwerp) krijgen ww of vz erbij
-        if topics and ok(r) and (not nagekeken or r['id'] in WWVZ[t]):
+def compact(r, topics, nagekeken, alleen_extra=False):
+    topics = afhankelijk(topics) - EXTRA
+    for t, ok in (('ww', ww_ok), ('vz', vz_ok), ('tw', tw_ok), ('vg', vg_ok)):
+        # alleen zinnen die al in de bank stonden (voor een ander onderwerp) krijgen ww of vz erbij;
+        # alleen_extra: zin uit de eigen nakijkronde voor tw/vg (review/tw-vg.txt), alleen voor die woordsoort
+        if (topics or alleen_extra) and ok(r) and (not nagekeken or r['id'] in WWVZ[t]):
             topics = topics | {t}
     toks = r['tokens']
     soort = [naam_soort(toks, j) for j in range(len(toks))]
-    rec = {'t': '|'.join(t[0] for t in toks), 'p': ''.join('e' if soort[j] == 'naam' else POS.get(t[1], 'd') for j, t in enumerate(toks))}
+    rec = {'t': '|'.join(t[0] for t in toks), 'p': ''.join('e' if soort[j] == 'naam' else 't' if is_tw(t) else POS.get(t[1], 'd') for j, t in enumerate(toks))}
     if 'twijfel' in soort:
         topics = topics - {'zn', 'lw', 'bn'}   # onzeker of het een naam is: niet automatisch accepteren
     if 'z' not in rec['p']:
@@ -193,8 +248,8 @@ def compact(r, topics, nagekeken):
         rec['l'] = i0(r['lv'])
     if 'mv' in topics:
         rec['m'] = i0(r['mv'])
-    if not topics - {'ww', 'vz'}:
-        topics = set()   # alleen ww of vz over: deze zin stond niet in de bank en komt er niet bij
+    if not topics - EXTRA and not alleen_extra:
+        topics = set()   # alleen ww, vz, tw of vg over: deze zin stond niet in de bank en komt er niet bij
     rec['k'] = ' '.join(t for t in TOPICS if t in topics)
     if nagekeken:
         rec['n'] = 1
@@ -208,12 +263,14 @@ def compact(r, topics, nagekeken):
 def bouw():
     K = json.load(gzip.open(HIER / 'kandidaten.json.gz', 'rt', encoding='utf-8'))
     per_id = {r['id']: r for r in K}
-    WWVZ.update(ww_vz_review())
+    WWVZ.update(extra_review())
     vul_namen(K)
     idx = json.load(open(HIER / 'review' / 'index.json', encoding='utf-8'))
     weg, minus = oordeel()
     gezien = set(idx.values())
     nagekeken = {}
+    eigen_extra = (WWVZ['tw'] | WWVZ['vg']) - gezien   # zinnen uit review/tw-vg.txt die niet in de oude rondes zaten
+    gezien |= eigen_extra
     for sleutel, ident in idx.items():
         if sleutel in weg or ident not in per_id:
             continue
@@ -223,6 +280,7 @@ def bouw():
     uit = {}
     for niveau in ('1F', '2F', '3F'):
         recs = [compact(per_id[i], t, True) for i, t in nagekeken.items() if per_id[i]['niveau'] == niveau]
+        recs += [compact(per_id[i], set(), True, alleen_extra=True) for i in sorted(eigen_extra) if i in per_id and per_id[i]['niveau'] == niveau]
         if niveau == '3F':
             # Op 3F zijn weinig zinnen met een meewerkend voorwerp. Lange 2F-zinnen met mv tellen hier ook mee.
             for i, t in nagekeken.items():
@@ -243,6 +301,17 @@ def bouw():
             for t in r['onderwerpen']:
                 tel[t] += 1
         recs += [compact(r, set(r['onderwerpen']), False) for r in gekozen if afhankelijk(r['onderwerpen'])]
+        # Telwoord en voegwoord komen weinig voor: vul Vrij proberen aan met ongeziene zinnen die door de regels komen.
+        al = {r['id'] for r in gekozen}
+        for t, ok in (('tw', tw_ok), ('vg', vg_ok)):
+            tel_t = sum(t in r['k'].split() for r in recs)
+            for r in pool:
+                if tel_t >= MIN_EXTRA:
+                    break
+                if r['id'] not in al and ok(r):
+                    rec = compact(r, set(), False, alleen_extra=True)
+                    if t in rec['k'].split():
+                        recs.append(rec); al.add(r['id']); tel_t += 1
         recs.sort(key=lambda x: x['t'])
         if niveau == '1F':
             # 1F: vooral soortnamen; de eigennaam is een korte introductie. Deterministisch: elke zevende zin met een naam.

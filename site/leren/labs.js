@@ -472,7 +472,7 @@ window.LEREN_LABS = [
 
   /* ---------- talen ---------- */
   { id: 'grammaticalab', titel: 'Grammatica: alles', vak: 'nederlands', bestand: '../nederlands/grammaticalab/index.html', oefen: 'tab',
-    banken: [{ bank: 'nederlands-grammatica', ld: ['zn', 'lw', 'bn', 'vn', 'ww', 'vz', 'pv', 'wg', 'og', 'lv', 'mv'] }] },
+    banken: [{ bank: 'nederlands-grammatica', ld: ['zn', 'lw', 'bn', 'vn', 'ww', 'vz', 'tw', 'vg', 'pv', 'wg', 'og', 'lv', 'mv'] }] },
 
   { id: 'nederlands-spelling', titel: 'Spelling en formuleren: alles', vak: 'nederlands', bestand: '../nederlands/spelling/index.html', oefen: 'tab',
     banken: [{ bank: 'nederlands-spelling', ld: ['pv-tt', 'sterk-zwak', 'vt-zwak', 'vt-sterk', 'onregelmatig', 'vd', 'd-t', 'meervoud', 'verkleinwoord', 'bn', 'hoofdletters', 'de-het', 'verwijs', 'vergelijking', 'volledig'] }, { bank: 'nederlands-spelling-2', ld: ['pv-bijzin', 'gw', 'engels', 'tijden', 'homofoon', 'leestekens', 'leenwoorden', 'koppelteken', 'tussenletters', 'aaneen'] }] },

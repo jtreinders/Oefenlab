@@ -4,7 +4,7 @@
 /* kleuren per zinsdeel en woordsoort; altijd met een label eronder, dus kleur is nooit de enige drager */
 .zinvak{--pv:#92400e;--pv-bg:#fef3c7;--wg:var(--vak);--wg-bg:var(--vak-soft);--og:#1d4ed8;--og-bg:#dbeafe;--lv:#166534;--lv-bg:#dcfce7;
   --mv:#6d28d9;--mv-bg:#ede9fe;--zn:#075985;--zn-bg:#e0f2fe;--lw:#6d28d9;--lw-bg:#ede9fe;--bn:#166534;--bn-bg:#dcfce7;--vn:#92400e;--vn-bg:#fef3c7;--ww:#3f3f46;--ww-bg:#f4f4f5;--vz:#0f766e;--vz-bg:#ccfbf1}
-.stage.zinvak{height:auto;min-height:220px;touch-action:auto;display:flex;align-items:center;padding:22px 18px}
+.stage.zinvak{height:auto;--tw:#9a3412;--tw-bg:#ffedd5;--vg:#1e40af;--vg-bg:#dbeafe;min-height:220px;touch-action:auto;display:flex;align-items:center;padding:22px 18px}
 .zin{display:flex;flex-wrap:wrap;align-items:flex-start;gap:12px 8px;line-height:1.2;width:100%}
 .tokw{display:inline-grid;justify-items:center;gap:4px}
 .tok{min-height:48px;min-width:44px;padding:6px 10px;font-size:1.55rem;font-weight:400;border:2px solid transparent;border-radius:8px;background:transparent;color:var(--ink);font-family:var(--font-body)}
@@ -25,7 +25,7 @@ button.tok:disabled{cursor:default;color:var(--ink)}
 [data-rol="pv"]{--rk:var(--pv);--rbg:var(--pv-bg)}[data-rol="wg"]{--rk:var(--wg);--rbg:var(--wg-bg)}[data-rol="og"]{--rk:var(--og);--rbg:var(--og-bg)}
 [data-rol="lv"]{--rk:var(--lv);--rbg:var(--lv-bg)}[data-rol="mv"]{--rk:var(--mv);--rbg:var(--mv-bg)}[data-rol="zn"]{--rk:var(--zn);--rbg:var(--zn-bg)}
 [data-rol="lw"]{--rk:var(--lw);--rbg:var(--lw-bg)}[data-rol="bn"]{--rk:var(--bn);--rbg:var(--bn-bg)}[data-rol="vn"]{--rk:var(--vn);--rbg:var(--vn-bg)}
-[data-rol="ww"]{--rk:var(--ww);--rbg:var(--ww-bg)}[data-rol="vz"]{--rk:var(--vz);--rbg:var(--vz-bg)}
+[data-rol="ww"]{--rk:var(--ww);--rbg:var(--ww-bg)}[data-rol="vz"]{--rk:var(--vz);--rbg:var(--vz-bg)}[data-rol="tw"]{--rk:var(--tw);--rbg:var(--tw-bg)}[data-rol="vg"]{--rk:var(--vg);--rbg:var(--vg-bg)}
 .legend .sw{display:inline-block;width:1em;height:1em;border-radius:4px;border:2px solid var(--rk);background:var(--rbg);vertical-align:-.15em;margin-right:4px}
 .caption .bron{display:block;font-size:.8rem;color:var(--muted);margin-top:4px}
 .caption .tag{margin-left:6px}

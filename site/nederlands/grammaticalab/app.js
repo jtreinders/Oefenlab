@@ -12,9 +12,9 @@ const NIVEAUS = ['1F', '2F', '3F'];
 const NIVEAU_UITLEG = { '1F': 'korte zinnen, gewone volgorde', '2F': 'vragen, inversie, meer werkwoorden', '3F': 'lange zinnen' };
 const VNKORT = { p: 'pers.', b: 'bez.', r: 'wederk.', g: 'wederkerig', a: 'aanw.', t: 'betr.', v: 'vrag.', o: 'onbep.' };
 const RONDE = 10, GEHAALD = 8, HULP = ['Met hulp', 'Minder hulp', 'Zelfstandig'];
-const ROLLAB = { pv: 'pv', wg: 'wg', og: 'ond', lv: 'lv', mv: 'mv', zn: 'zn', lw: 'lw', bn: 'bn', vn: 'vn', ww: 'ww', vz: 'vz' };
+const ROLLAB = { pv: 'pv', wg: 'wg', og: 'ond', lv: 'lv', mv: 'mv', zn: 'zn', lw: 'lw', bn: 'bn', vn: 'vn', ww: 'ww', vz: 'vz', tw: 'tw', vg: 'vg' };
 const ROLNAAM = { pv: 'persoonsvorm', wg: 'werkwoordelijk gezegde', og: 'onderwerp', lv: 'lijdend voorwerp', mv: 'meewerkend voorwerp',
-  zn: 'zelfstandig naamwoord', lw: 'lidwoord', bn: 'bijvoeglijk naamwoord', vn: 'voornaamwoord', ww: 'werkwoord', vz: 'voorzetsel' };
+  zn: 'zelfstandig naamwoord', lw: 'lidwoord', bn: 'bijvoeglijk naamwoord', vn: 'voornaamwoord', ww: 'werkwoord', vz: 'voorzetsel', tw: 'telwoord', vg: 'voegwoord' };
 
 // ---------- toestand ----------
 const standaard = () => ({ tab: 'vrij', oefen: { onderwerp: 'zn', niveau: '1F' }, vrij: { onderwerp: 'zn', niveau: '1F', aantal: 10, ongezien: false },
