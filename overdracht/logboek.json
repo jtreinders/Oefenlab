@@ -4917,5 +4917,33 @@
     "bewijsbestanden": [
       "scheikunde/scheidingslab.html"
     ]
+  },
+  {
+    "id": "waterlab-fasen-en-nieuwe-beelden",
+    "publicatiedatum": null,
+    "titel": "Waterlab: vergelijk de drie fasen van water",
+    "omschrijving": "Bekijk hoe dezelfde watermoleculen trillen in ijs, langs elkaar bewegen in water en vrij door de ruimte gaan als damp. Ook de neerslagbeelden, het glaswerk en de thermometer zijn vernieuwd.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/waterlab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1215
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/waterlab/index.html",
+      "natuurkunde/waterlab/waterlab.js",
+      "natuurkunde/waterlab/beeldstijl.js",
+      "natuurkunde/waterlab/fasedeeltjes.js",
+      "natuurkunde/waterlab/beeld/regen.webp",
+      "natuurkunde/waterlab/beeld/dauw.webp",
+      "natuurkunde/waterlab/beeld/sneeuw.webp",
+      "natuurkunde/waterlab/beeld/hagel.webp",
+      "natuurkunde/waterlab/beeld/rijp.webp",
+      "natuurkunde/waterlab/beeld/ijzel.webp"
+    ]
   }
 ]
