@@ -9,7 +9,7 @@ const W=(id,rtti,ld,q,a,uitleg,extra)=>({id,rtti,ld,type:'woord',q,a:Array.isArr
 
 TOETSLAB.add({
  id:'nederlands-spelling', vak:'nederlands', titel:'Nederlands: werkwoordspelling, spelling en formuleren', jaren:[1,2], niveaus:['vmbo-bk','vmbo-gt','havo'],
- omschrijving:'Persoonsvorm, sterke en zwakke werkwoorden, verleden tijd, voltooid deelwoord, d of t, meervoud, verkleinwoord, bijvoeglijk naamwoord, hoofdletters, de/het, verwijswoorden, als/dan en volledige zinnen.',
+ omschrijving:'Persoonsvorm, sterke en zwakke werkwoorden, verleden tijd, voltooid deelwoord, d of t, meervoud, verkleinwoord, bijvoeglijk naamwoord, hoofdletters, de/het, verwijswoorden, als/dan, volledige zinnen, zinsopbouw en beter formuleren.',
  foutsoorten:{
   gehoor:{t:'Je schrijft wat je hoort',tip:'Aan het eind van een woord hoor je vaak een t. Maak het woord langer of gebruik het schema om te weten wat je schrijft.'},
   jijachter:{t:'Je vergeet de regel voor jij achter de persoonsvorm',tip:'Staat jij of je achter de persoonsvorm, dan komt er geen t achter de ik-vorm: Loop jij mee?'},
@@ -31,6 +31,8 @@ TOETSLAB.add({
   {id:'verwijs',t:'Je kunt de verwijswoorden die, dat, deze en dit goed gebruiken.',lab:L('verwijswoorden','Verwijswoorden')},
   {id:'vergelijking',t:'Je kunt de trappen van vergelijking gebruiken, met als en dan.',lab:L('trappen-van-vergelijking','Trappen van vergelijking')},
   {id:'volledig',t:'Je kunt een volledige zin schrijven met een onderwerp en een persoonsvorm.',lab:L('volledige-zinnen','Volledige zinnen')},
+  {id:'zinsopbouw',t:'Je kunt variëren in zinsopbouw (OPA, APO, POA, PA) en in zinslengte (enkelvoudige en samengestelde zinnen).',lab:L('zinsopbouw','Zinsopbouw en zinslengte')},
+  {id:'formuleren',t:'Je kunt synoniemen en voorbeelden gebruiken en woorden die bij elkaar horen bij elkaar zetten.',lab:L('beter-formuleren','Beter formuleren')},
  ],
  vragen:[
  /* ---------- persoonsvorm tegenwoordige tijd ---------- */
@@ -130,6 +132,18 @@ TOETSLAB.add({
  {id:'ns66',rtti:'I',ld:'volledig',type:'mc',q:'Wat ontbreekt er in “Morgen naar de bioscoop.”?',opts:['Een onderwerp en een persoonsvorm.','Alleen een lidwoord.','Een bijvoeglijk naamwoord.','Niets, de zin is volledig.'],a:0,uitleg:'Volledig wordt het bijvoorbeeld: Morgen gaan wij naar de bioscoop.'},
 
 
+ /* ---------- leerjaar 2: zinsopbouw en zinslengte ---------- */
+ {id:'nf1',rtti:'R',ld:'zinsopbouw',type:'mc',q:'Welke zinsvolgorde heeft: “Om acht uur vertrekt de bus.”?',opts:['APO','OPA','POA','PA'],a:0,uitleg:'De zin begint met een ander zinsdeel (om acht uur), dan de persoonsvorm (vertrekt), dan het onderwerp (de bus): APO.'},
+ {id:'nf2',rtti:'T1',ld:'zinsopbouw',type:'koppel',q:'Koppel elke zin aan de zinsvolgorde.',paren:[['Mijn broer speelt voetbal.','OPA'],['Speelt jouw broer ook voetbal?','POA'],['Pak je sporttas in!','PA']],p:2,uitleg:'OPA begint met het onderwerp, POA is een vraag met de persoonsvorm vooraan, PA is de gebiedende wijs zonder onderwerp.'},
+ {id:'nf3',rtti:'T1',ld:'zinsopbouw',type:'mc',q:'Welke zin is een <b>enkelvoudige</b> zin?',opts:['Wij hebben de hele middag gezwommen en gefietst.','Wij zwommen en daarna fietsten we naar huis.','Wij zwommen, omdat het warm was.'],a:0,vast:1,uitleg:'De eerste zin heeft maar één persoonsvorm (hebben). De andere zinnen hebben er twee.'},
+ {id:'nf4',rtti:'T2',ld:'zinsopbouw',type:'mc',q:'Welk woord past: “Hij zakte, … hij veel had geoefend.”?',opts:['hoewel','omdat','zodat'],a:0,uitleg:'Hij oefende veel en zakte toch: dat verband geef je aan met hoewel.'},
+ {id:'nf5',rtti:'I',ld:'zinsopbouw',type:'mc',q:'Alle zinnen in de tekst van Sem beginnen met het onderwerp. Wat is het beste advies?',opts:['Begin sommige zinnen met een ander zinsdeel, zoals een tijd of plaats.','Maak alle zinnen langer.','Gebruik meer voegwoorden in elke zin.'],a:0,uitleg:'Variatie in zinsopbouw: begin ook eens met een ander zinsdeel (APO), een vraag of de gebiedende wijs.'},
+ /* ---------- leerjaar 2: beter formuleren ---------- */
+ {id:'nf6',rtti:'R',ld:'formuleren',type:'mc',q:'Welk woord is een synoniem van <b>moeilijk</b>?',opts:['lastig','saai','lang'],a:0,uitleg:'Lastig betekent (ongeveer) hetzelfde als moeilijk.'},
+ {id:'nf7',rtti:'T1',ld:'formuleren',type:'mc',q:'Welk signaalwoord kondigt een voorbeeld aan in: “Niet alle vogels kunnen vliegen. Neem nou de pinguïn.”?',opts:['neem nou','niet alle','kunnen'],a:0,uitleg:'Neem nou kondigt het voorbeeld (de pinguïn) aan.'},
+ {id:'nf8',rtti:'T1',ld:'formuleren',type:'mc',q:'Wat is er niet goed aan: “Ik zal mijn oude fiets niet zomaar weg kunnen geven.”?',opts:['Het scheidbare werkwoord weggeven is onnodig gesplitst.','Het onderwerp staat te ver van het gezegde.','Er staat een te lange bepaling voor fiets.'],a:0,uitleg:'Beter: Ik zal mijn oude fiets niet zomaar kunnen weggeven.'},
+ {id:'nf9',rtti:'T2',ld:'formuleren',type:'mc',q:'Welke zin leest het prettigst?',opts:['De markt is druk en gezellig en trekt veel toeristen.','De drukke, lawaaiige en gezellige markt trekt veel toeristen.','De ontzettend drukke en erg gezellige markt trekt veel toeristen.'],a:0,vast:1,uitleg:'Zet geen lange bepaling tussen het lidwoord en het zelfstandig naamwoord.'},
+ {id:'nf10',rtti:'I',ld:'formuleren',type:'mc',q:'Welke zin is beter dan: “Je moet voor het eind van de week alle opdrachten inleveren.”?',opts:['Je moet alle opdrachten inleveren voor het eind van de week.','Je moet alle opdrachten voor het eind van de week in leveren.','Voor het eind van de week moet je alle opdrachten in moeten leveren.'],a:0,uitleg:'Zet de persoonsvorm (moet) dicht bij de andere werkwoorden (inleveren).'},
  ]
 });
 })();

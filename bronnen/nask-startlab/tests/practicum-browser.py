@@ -16,7 +16,7 @@ def ray_points(p,state,expected):
  if state['kind']=='burner':
   # Projecteer herkenbare fysieke punten; de echte muisklik moet daarna de juiste
   # raycast-ID opleveren. De test leest geen interne pick-tags uit het model.
-  points=p.evaluate("""async()=>{const T=await import('three');const r=document.querySelector('#probe13 canvas').getBoundingClientRect();const c=new T.PerspectiveCamera(38,r.width/r.height,.1,100);c.position.set(5,4.5,7);c.lookAt(0,1.4,0);c.updateMatrixWorld();return [[0,1.65,.27],[.34,.9,.06],[.28,1.12,0],[.6,.5,.26],[.27,.45,.03],[.36,.45,.05]].map(a=>{const v=new T.Vector3(...a).project(c);return [(v.x+1)/2,(1-v.y)/2]})}""")
+  points=p.evaluate("""async()=>{const T=await import('three');const r=document.querySelector('#probe13 canvas').getBoundingClientRect();const c=new T.PerspectiveCamera(38,r.width/r.height,.1,100);c.position.set(5,4.5,7);c.lookAt(0,1.4,0);c.updateMatrixWorld();return [[0,1.65,.10],[.15,.735,.33],[0,.817,.357],[-.43,.49,.21],[.25,.49,.072],[.65,.44,.06]].map(a=>{const v=new T.Vector3(...a).project(c);return [(v.x+1)/2,(1-v.y)/2]})}""")
   box=p.locator('#probe13 canvas').bounding_box()
   for x,y in points:
    p.evaluate("window.pick13=''");p.mouse.click(box['x']+box['width']*x,box['y']+box['height']*y);hit=p.evaluate('window.pick13')

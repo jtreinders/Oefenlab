@@ -542,10 +542,66 @@ window.ONDERDELEN = [
 
   {
     vak: "nederlands", onderwerp: "spelling",
+    titel: "Nieuwe taal", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Houdoe, doekoe, cringe en groepsapp: herken dialect, jongerentaal, straattaal en nieuwe woorden. Leerjaar 2.",
+    plaatje: "img/nederlands-nieuwe-taal.jpg",
+    bestand: "nederlands/spelling/nieuwe-taal.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "spelling",
     titel: "Stijlfouten", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
     tekst: "Een ronde bal, blij en verheugd, kost duur: pleonasme, tautologie of contaminatie? Leerjaar 2.",
     plaatje: "img/nederlands-stijlfouten.jpg",
     bestand: "nederlands/spelling/stijlfouten.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "formuleren",
+    titel: "Zinsopbouw en zinslengte", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "OPA, APO, POA of PA? Enkelvoudig of samengesteld? Varieer in je zinnen. Leerjaar 2.",
+    plaatje: "img/nederlands-zinsopbouw.jpg",
+    bestand: "nederlands/spelling/zinsopbouw.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "formuleren",
+    titel: "Beter formuleren", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Synoniemen, voorbeelden en woorden die bij elkaar horen: schrijf prettig leesbare zinnen. Leerjaar 2.",
+    plaatje: "img/nederlands-beter-formuleren.jpg",
+    bestand: "nederlands/spelling/beter-formuleren.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "woordsoorten",
+    titel: "Aanwijzend en vragend voornaamwoord", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Deze, die, zulke · wie, wat, welke: wijs aan of stel een vraag. Leerjaar 2.",
+    plaatje: "img/nederlands-aanwijzend-vragend.jpg",
+    bestand: "nederlands/spelling/aanwijzend-vragend.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "zinsdelen",
+    titel: "Bijvoeglijke bepaling", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "De oude dirigent, de trein naar Utrecht: zoek de bijvoeglijke bepaling en de kern. Leerjaar 2.",
+    plaatje: "img/nederlands-bijvoeglijke-bepaling.jpg",
+    bestand: "nederlands/spelling/bijvoeglijke-bepaling.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "zinsdelen",
+    titel: "Zinsdeelzinnen", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Wie het eerst komt, mag kiezen: is de bijzin een ow-zin, lv-zin, mv-zin of bwb-zin? Leerjaar 2, vooral havo.",
+    plaatje: "img/nederlands-zinsdeelzinnen.jpg",
+    bestand: "nederlands/spelling/zinsdeelzinnen.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "zinsdelen",
+    titel: "Bijvoeglijke bijzin", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "De hond die blaft: zoek de bijvoeglijke bijzin en het woord waar hij bij hoort. Leerjaar 2.",
+    plaatje: "img/nederlands-bijvoeglijke-bijzin.jpg",
+    bestand: "nederlands/spelling/bijvoeglijke-bijzin.html"
   },
 
   {

@@ -1,4 +1,5 @@
 import {T,Model} from './ruimte-viewer.js';
+import {bouwTeclu,tecluVlam} from './teclu-ruimte.js';
 const nf=n=>Number(n).toLocaleString('nl-NL',{maximumFractionDigits:2});
 const glass={transparent:true,opacity:.23,side:T.DoubleSide,depthWrite:false};
 
@@ -19,7 +20,14 @@ export function apparatusModel(list){
       const g=m.mesh(new T.LatheGeometry(points,48),'#b5d9ec',[x,y,0],glass);g.renderOrder=6;
       const h=Math.max(.02,Math.min(1.1,level));m.mesh(new T.CylinderGeometry(.75-h*.4,.74,h,40),color,[x,y-.69+h/2,0],{transparent:true,opacity:.8});
     };
-    const burner=(x,y)=>{m.mesh(new T.CylinderGeometry(.25,.35,.22,28),'#758b9e',[x,y,0]);m.rod([x,y,0],[x,y+.55,0],.1,'#758b9e');m.mesh(new T.ConeGeometry(.15,.45,28),'#4f8ff0',[x,y+.8,0],{transparent:true,opacity:.8});};
+    const burner=(x,y)=>{
+      const schaal=.28, mond=bouwTeclu(T,(geom,kleur,cx,cy,cz,opacity,glans)=>{
+        const vorm=m.mesh(geom,kleur,[x+cx*schaal,y+cy*schaal,cz*schaal],{opacity,transparent:opacity<1,metalness:glans});
+        vorm.scale.setScalar(schaal);return vorm;
+      });
+      m.mesh(tecluVlam(T,.36,.115),'#4f8ff0',[x,y+schaal*mond,0],{transparent:true,opacity:.62});
+      m.mesh(tecluVlam(T,.18,.073,true),'#aedbff',[x,y+schaal*mond,0],{transparent:true,opacity:.8});
+    };
     if(kind==='filtreren'){
       const funnel=m.mesh(new T.CylinderGeometry(.9,.12,1.1,48,1,true),'#b5d9ec',[0,1.3,0],glass);funnel.renderOrder=6;
       m.mesh(new T.CylinderGeometry(.82,.08,1,48,1,true),'#fff8eb',[0,1.3,0],{side:T.DoubleSide});

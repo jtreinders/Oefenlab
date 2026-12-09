@@ -4434,7 +4434,7 @@
     "id": "natuurkunde-rekenen-met-formules",
     "publicatiedatum": null,
     "titel": "Nieuw: Rekenen met formules",
-    "omschrijving": "Oefen de vijf stappen van een natuurkundeberekening: gegeven, gevraagd, formule, berekening en antwoord. Met snelheid, versnelling, zwaartekracht, arbeid, vermogen, energie, elektriciteit, dichtheid, druk, warmte, bewegings- en zwaarte-energie, rendement, trillingen, kracht, moment en hefboom, capaciteit en lading, transformator, golven, lenzen, serie- en parallelschakelingen, draadweerstand, vloeistofdruk, chemische energie, veerconstante, gravitatie, de wet van Boyle, eenparig versnelde beweging, omtreksnelheid en arbeid onder een hoek, voor vmbo-basis tot vwo, met de tabelnummers en constanten van jouw eigen Binas.",
+    "omschrijving": "Oefen de vijf stappen van een natuurkundeberekening: gegeven, gevraagd, formule, berekening en antwoord. Met snelheid, versnelling, zwaartekracht, arbeid, vermogen, energie, elektriciteit, dichtheid, druk, warmte, bewegings- en zwaarte-energie, rendement, trillingen, kracht, moment en hefboom, capaciteit en lading, transformator, golven, lenzen, serie- en parallelschakelingen, draadweerstand, vloeistofdruk, chemische energie, veerconstante, gravitatie, de wet van Boyle, eenparig versnelde beweging, omtreksnelheid, arbeid onder een hoek, cirkelbeweging, veerenergie, het massa-veersysteem, impuls, wrijving, luchtweerstand, arbeid en bewegingsenergie, windvermogen en tandwielen en riemen, voor vmbo-basis tot vwo, met de tabelnummers en constanten van jouw eigen Binas.",
     "vak": "natuurkunde",
     "lab": "natuurkunde/rekenen-met-formules/",
     "onderdeel": null,
@@ -4445,7 +4445,10 @@
       1197,
       1198,
       1201,
-      1203
+      1203,
+      1216,
+      1221,
+      1235
     ],
     "status": "concept",
     "publicatiebewijs": null,
@@ -4944,6 +4947,177 @@
       "natuurkunde/waterlab/beeld/hagel.webp",
       "natuurkunde/waterlab/beeld/rijp.webp",
       "natuurkunde/waterlab/beeld/ijzel.webp"
+    ]
+  },
+  {
+    "id": "nederlands-formuleren-2",
+    "publicatiedatum": null,
+    "titel": "Formuleren: zinsopbouw en beter formuleren",
+    "omschrijving": "Twee nieuwe labs voor leerjaar 2: zinsopbouw en zinslengte (OPA, APO, POA, PA; enkelvoudig of samengesteld; zinnen verbinden) en beter formuleren (synoniemen, voorbeelden, wat bij elkaar hoort). Met uitleg, drie stappen en toetsvragen.",
+    "vak": "nederlands",
+    "lab": "nederlands/spelling/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1219
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/spelling/zinsopbouw.html",
+      "nederlands/spelling/beter-formuleren.html"
+    ]
+  },
+  {
+    "id": "schoonmaak-hygiene-onderscheiden",
+    "publicatiedatum": null,
+    "titel": "Zeep en schoonmaken: drie stappen van hygiëne",
+    "omschrijving": "Vergelijk wassen, desinfecteren en steriliseren in het model en de vragen. Shampoo, reinigingscrème en de indampopstelling hebben nieuwe praktijkbeelden.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/schoonmaak/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1220
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/schoonmaak/index.html",
+      "scheikunde/schoonmaak/kern.js",
+      "scheikunde/schoonmaak/zeepbeeld.js",
+      "toetslab/banken/water-3tl.vragen.js",
+      "scheikunde/schoonmaak/beeld/shampoo.webp",
+      "scheikunde/schoonmaak/beeld/reiniging.webp",
+      "scheikunde/schoonmaak/beeld/indampopstelling.webp",
+      "scheikunde/schoonmaak/beeld/steriel.webp"
+    ]
+  },
+  {
+    "id": "scheidingsmethoden-doel-en-tweestapsproef",
+    "publicatiedatum": null,
+    "titel": "Scheidingsmethoden: kies wat je wilt terugwinnen",
+    "omschrijving": "Wil je zout of water terugwinnen? Vergelijk de methoden. Filter in de tweestapsproef eerst het zand uit het mengsel en damp daarna het zoute filtraat in.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/scheidingslab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1220
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/scheidingslab.html"
+    ]
+  },
+  {
+    "id": "waterlab-plateaus-moleculen",
+    "publicatiedatum": null,
+    "titel": "Waterlab: wat gebeurt er op een vlak stuk van de grafiek?",
+    "omschrijving": "Voorspel wat de temperatuur doet bij smelten of koken. De proef koppelt het waargenomen vlakke stuk in de grafiek aan de beweging van de moleculen.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/waterlab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1220
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/waterlab/index.html",
+      "natuurkunde/waterlab/waterlab.js"
+    ]
+  },
+  {
+    "id": "nederlands-grammatica-leerjaar-2-vervolg",
+    "publicatiedatum": null,
+    "titel": "Grammatica leerjaar 2: vier nieuwe labs",
+    "omschrijving": "Vier nieuwe labs voor leerjaar 2: aanwijzend en vragend voornaamwoord, bijvoeglijke bepaling, zinsdeelzinnen en bijvoeglijke bijzin. Met uitleg, drie stappen en een nieuwe oefentoets in Zo leer je dit.",
+    "vak": "nederlands",
+    "lab": "nederlands/spelling/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1222
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/spelling/aanwijzend-vragend.html",
+      "nederlands/spelling/bijvoeglijke-bepaling.html",
+      "nederlands/spelling/zinsdeelzinnen.html",
+      "nederlands/spelling/bijvoeglijke-bijzin.html"
+    ]
+  },
+  {
+    "id": "teclu-branders-een-stijl",
+    "publicatiedatum": null,
+    "titel": "Dezelfde herkenbare gasbrander in de labs",
+    "omschrijving": "De getekende gasbranders hebben nu een ronde voet, uitlopende schouw en herkenbare gas- en luchtregelaars. In het Zeeplab zie je diezelfde Teclubrander onder het indampschaaltje. De interactieve vlamstanden en de klikbare onderdelen zijn behouden.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/verbranding/",
+    "onderdeel": null,
+    "url": "scheikunde/verbranding/?tab=vrij",
+    "type": "verbeterd",
+    "prs": [
+      1224
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "gedeeld/teclu-beeld.js",
+      "gedeeld/teclu-ruimte.js",
+      "gedeeld/brander.js",
+      "natuurkunde/nask-startlab/js/view3d.js",
+      "scheikunde/schoonmaak/beeld/indampopstelling.webp"
+    ]
+  },
+  {
+    "id": "waterlab-smelten-verdampen-loep",
+    "publicatiedatum": null,
+    "titel": "Waterlab: kijk hoe ijs smelt en water verdampt",
+    "omschrijving": "Het vergrootglas laat ijs en vloeibaar water tegelijk zien. Kies het oppervlak om watermoleculen ook onder het kookpunt als damp te zien ontsnappen. In 2D en 3D zie je dezelfde verandering.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/waterlab/index.html",
+    "onderdeel": null,
+    "url": "natuurkunde/waterlab/?onderdeel=fasen&tab=vrij",
+    "type": "verbeterd",
+    "prs": [
+      1225
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/waterlab/index.html",
+      "natuurkunde/waterlab/waterlab.js",
+      "natuurkunde/waterlab/overgangsloep.js",
+      "natuurkunde/waterlab/ruimte3d.js"
+    ]
+  },
+  {
+    "id": "nederlands-nieuwe-taal",
+    "publicatiedatum": null,
+    "titel": "Nieuwe taal",
+    "omschrijving": "Nieuw lab voor leerjaar 2: herken taalvarianten (dialect, vaktaal, jongerentaal, straattaal, fantasietaal) en soorten neologismen, en zoek uit wat woorden uit jongerentaal en straattaal betekenen.",
+    "vak": "nederlands",
+    "lab": "nederlands/spelling/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1232
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/spelling/nieuwe-taal.html"
     ]
   }
 ]

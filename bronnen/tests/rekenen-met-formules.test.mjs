@@ -380,3 +380,79 @@ test('arbeid onder een hoek: havo/vwo, examenformule alleen voor vwo',()=>{
   const q=K.maakVraag('arbeidHoek','vwo');
   assert.match(K.vraagTekst(q),/\d°/);
 });
+
+test('zevende reeks: havo/vwo-mechanica (cirkel, veerenergie, massa-veer, impuls) en hefboom alleen havo',()=>{
+  for(const f of ['cirkel','veerenergie','massaveer','impuls']){assert.equal(K.beschikbaar(f,'gt'),false);assert.equal(K.beschikbaar(f,'havo'),true);}
+  // kolommen uit Binas 7 tabel 35
+  assert.equal(K.isExamen('cirkel','havo'),true);
+  assert.equal(K.isExamen('massaveer','havo'),true);
+  assert.equal(K.isExamen('veerenergie','havo'),false);
+  assert.equal(K.isExamen('veerenergie','vwo'),true);
+  assert.equal(K.isExamen('impuls','vwo'),false);
+  // hefboomwet heeft een ► in Binas: wel havo, niet vwo
+  assert.equal(K.isExamen('moment','havo'),true);
+  assert.equal(K.isExamen('moment','vwo'),false);
+  assert.equal(K.isExamen('moment','gt'),true);
+  assert.match(K.examenTekst(K.FORMULES.hefboom,'vwo'),/►/);
+  // symbolen: r is de straal, T de omlooptijd, C de veerconstante, p de impuls
+  assert.deepEqual(K.tokens('v = 2π · r / T','baan').filter(t=>t.t==='sym').map(t=>t.key),['v','rc','To']);
+  assert.deepEqual(K.tokens('F<sub>mpz</sub> = m · v² / r','mpz').filter(t=>t.t==='sym').map(t=>t.key),['Fmpz','m','v','rc']);
+  assert.deepEqual(K.tokens('E<sub>v</sub> = ½ · C · u²','veerEnergie').filter(t=>t.t==='sym').map(t=>t.key),['Ev','Cv','u']);
+  assert.deepEqual(K.tokens('T = 2π · √(m / C)','massaVeer').filter(t=>t.t==='sym').map(t=>t.key),['Tt','m','Cv']);
+  assert.deepEqual(K.tokens('p = m · v','impuls').filter(t=>t.t==='sym').map(t=>t.key),['pi','m','v']);
+  // narekenen met bekende waarden
+  assert.ok(K.dichtbij(K.FORMULES.baan.los.v({rc:2,To:Math.PI}),4,1e-9));
+  assert.ok(K.dichtbij(K.FORMULES.mpz.los.Fmpz({m:2,v:3,rc:1.5}),12,1e-9));
+  assert.ok(K.dichtbij(K.FORMULES.veerEnergie.los.Ev({Cv:200,u:0.1}),1,1e-9));
+  assert.ok(K.dichtbij(K.FORMULES.massaVeer.los.Tt({m:1,Cv:4*Math.PI**2}),1,1e-9));
+  // ketens: eerst v uit de omlooptijd, eerst T uit de frequentie, veerenergie wordt bewegingsenergie
+  const ketens=new Set();
+  for(let i=0;i<400;i++)for(const f of ['cirkel','massaveer','veerenergie'])ketens.add(K.maakVraag(f,'vwo').keten.map(s=>s.f).join('>'));
+  for(const k of ['baan>mpz','frequentie>massaVeer','veerEnergie>kinetisch'])assert.ok(ketens.has(k),k);
+  // het ISS: straal in km en tijd in min eerst omrekenen
+  let q;for(let i=0;i<300;i++){q=K.maakVraag('cirkel','havo',{onb:'v'});if(q.data.some(d=>d.e==='km'))break;}
+  assert.ok(q.omreken.some(o=>o.naar==='m')&&q.omreken.some(o=>o.naar==='s'),K.vraagTekst(q));
+  assert.ok(K.eenheidKeuze(K.maakVraag('impuls','vwo',{onb:'pi'})).includes('kg·m/s'));
+});
+
+test('tandwieloverbrenging: alleen kgt, tanden en diameters, soms daarna de fietssnelheid',()=>{
+  for(const [nv,ja] of [['bb',false],['kb',true],['gt',true],['havo',false],['vwo',false]])assert.equal(K.beschikbaar('tandwiel',nv),ja,nv);
+  assert.equal(K.FORMULES.tandwielZ.binas.kgt,'tabel 7, nr. 7');
+  assert.equal(K.FORMULES.tandwielD.binas.kgt,'tabel 7, nr. 7');
+  assert.deepEqual(K.tokens('n<sub>2</sub> = n<sub>1</sub> · z<sub>1</sub> / z<sub>2</sub>','tandwielZ').filter(t=>t.t==='sym').map(t=>t.key),['n2','n1','z1','z2']);
+  assert.deepEqual(K.tokens('d<sub>2</sub> = n<sub>1</sub> · d<sub>1</sub> / n<sub>2</sub>','tandwielD').filter(t=>t.t==='sym').map(t=>t.key),['d2','n1','d1','n2']);
+  // 44 tanden voor, 22 achter: het achterwiel draait twee keer zo snel
+  assert.ok(K.dichtbij(K.FORMULES.tandwielZ.los.n2({n1:80,z1:44,z2:22}),160,1e-9));
+  const soorten=new Set();let fiets=null;
+  for(let i=0;i<500;i++){const q=K.maakVraag('tandwiel','gt');soorten.add(q.keten.map(s=>s.f).join('>'));if(q.keten.length>1)fiets=q;
+    // het aantal tanden is altijd een heel getal en de diameters hoeven niet naar m
+    if(q.gevraagd.g==='z2')assert.ok(Math.abs(q.antwoord-Math.round(q.antwoord))<1e-6,K.vraagTekst(q));
+    if(q.keten.length===1)assert.equal(q.omreken.length,0,K.vraagTekst(q));}
+  for(const k of ['tandwielZ','tandwielD','tandwielZ>omtrek'])assert.ok(soorten.has(k),k);
+  assert.equal(fiets.gevraagd.e,'km/h');
+  // kader: geen kettingopgave
+  for(let i=0;i<200;i++)assert.equal(K.maakVraag('tandwiel','kb').keten.length,1);
+});
+
+test('mechanica deel 2: wrijving, luchtweerstand, W_tot = ΔE_k en windvermogen',()=>{
+  for(const f of ['wrijving','luchtweerstand','arbeidEk','wind']){assert.equal(K.beschikbaar(f,'gt'),false);assert.equal(K.beschikbaar(f,'havo'),true);}
+  // kolommen uit Binas 7 tabel 35A3 en A4
+  assert.equal(K.isExamen('wrijving','havo'),false);assert.equal(K.isExamen('wrijving','vwo'),true);
+  assert.equal(K.isExamen('luchtweerstand','havo'),false);assert.equal(K.isExamen('luchtweerstand','vwo'),true);
+  assert.equal(K.isExamen('arbeidEk','havo'),true);
+  assert.equal(K.isExamen('wind','vwo'),false);
+  assert.deepEqual(K.tokens('F<sub>w,s,max</sub> = f · F<sub>n</sub>','wrijving').filter(t=>t.t==='sym').map(t=>t.key),['Fw','fw','Fn']);
+  assert.deepEqual(K.tokens('F<sub>w,l</sub> = ½ · ρ · C<sub>w</sub> · A · v²','luchtweerstand').filter(t=>t.t==='sym').map(t=>t.key),['Fl','rho','Cw','A','v']);
+  assert.deepEqual(K.tokens('W<sub>tot</sub> = ΔE<sub>k</sub>','arbeidEk').filter(t=>t.t==='sym').map(t=>t.key),['Wtot','dEk']);
+  assert.ok(K.dichtbij(K.FORMULES.luchtweerstand.los.Fl({rho:1.2,Cw:0.5,A:2,v:10}),60,1e-9));
+  assert.ok(K.dichtbij(K.FORMULES.wind.los.v({P:0.5*1.2*10*8**3,rho:1.2,A:10}),8,1e-9));
+  // ketens: eerst F_z, daarna P = F · v; remmen en optrekken in drie stappen
+  const ketens=new Set();
+  for(let i=0;i<400;i++)for(const f of ['wrijving','luchtweerstand','arbeidEk'])ketens.add(K.maakVraag(f,'vwo').keten.map(s=>s.f).join('>'));
+  for(const k of ['zwaartekracht>wrijving','luchtweerstand>vermogenFv','kinetisch>arbeidEk>arbeid','arbeid>arbeidEk>kinetisch'])assert.ok(ketens.has(k),k);
+  // een getal zonder eenheid staat zonder eenheid in de tekst en mag in Vrij proberen als 'geen eenheid'
+  const q=K.maakVraag('luchtweerstand','vwo',{onb:'Fl'});
+  assert.ok(!/geen eenheid/.test(K.vraagTekst(q)));
+  const goed=q.data.filter(d=>d.g).map(d=>({g:d.g,w:K.nl(d.w),e:d.e}));
+  assert.ok(K.kijkGegevensNa(q,goed).goed);
+});

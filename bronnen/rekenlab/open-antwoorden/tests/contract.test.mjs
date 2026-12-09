@@ -37,3 +37,40 @@ test('Open antwoorden: herladen bewaart eerste antwoord, hulp, feedback en conce
  assert.deepEqual(saved.drafts,drafts);
  for(const bad of ['null','{}','{',JSON.stringify({schema:1,active:r.taskId,records:[],drafts:[[r.taskId,{constructor:'x'}]]})])assert.throws(()=>readSnapshot(bad));
 });
+
+test('Open antwoorden: beoordeling volgt alleen de ingediende versie, ook na een correctie en hervatten',()=>{
+ const plan=Object.fromEntries(Object.keys(task('meetplan').rubric).map(key=>[key,'Oorspronkelijk plan']));
+ for(const [id,first,changed] of [
+  ['meetplan',plan,{...plan,methode:'Meten met een ander instrument'}],
+  ['schatting-deur',response(),{...response('210','cm'),explanation:'Vergeleken met een eigen maat'}],
+ ]){
+  const submitted=submit(createRecord(id,taskVersions[id]),first);
+  const originalId=submitted.attempts[0].id;
+  const reviewed=review(submitted,originalId,{[Object.keys(task(id).rubric)[0]]:'bespreken'},'Bespreek versie 1.');
+  const reload=record=>readSnapshot(writeSnapshot(new Map([[id,record]]),new Map(),id)).records.get(id);
+  const revised=reload(submit(reload(reviewed),changed));
+  assert.deepEqual(revised.attempts.map(a=>a.response),[first,changed]);
+  assert.deepEqual(revised.attempts.map(a=>a.helped),[false,true]);
+  assert.deepEqual(revised.reviews.map(note=>note.attemptId),[originalId]);
+  assert.equal(revised.reviews[0].feedback,'Bespreek versie 1.');
+  assert.equal(revised.reviews[0].evidenceEligible,false);
+  const repeated=reload(submit(revised,first));
+  assert.notEqual(repeated.attempts.at(-1).id,originalId);
+  assert.deepEqual(repeated.reviews.map(note=>note.attemptId),[originalId]);
+ }
+});
+
+import {saveSnapshot,storageKey} from '../storage.mjs';
+test('Open antwoorden: een ouder tabblad kan een opgeslagen beoordeling niet overschrijven',()=>{
+ const values=new Map();
+ const storage={getItem:key=>values.get(key)??null,setItem:(key,value)=>values.set(key,value)};
+ const id='schatting-deur';
+ const first=submit(createRecord(id,taskVersions[id]),response());
+ const persist=(previous,record)=>saveSnapshot(storage,previous,new Map([[id,record]]),new Map(),id);
+ const previous=persist(null,first);
+ const reviewed=review(first,first.attempts[0].id,{eenheid:'voldoende'},'Eenheid klopt.');
+ const latest=persist(previous,reviewed);
+ assert.throws(()=>persist(previous,submit(first,response('210','cm'))),/ander tabblad/);
+ assert.equal(storage.getItem(storageKey),latest);
+ assert.equal(readSnapshot(latest).records.get(id).reviews[0].feedback,'Eenheid klopt.');
+});

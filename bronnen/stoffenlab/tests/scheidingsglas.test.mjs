@@ -56,3 +56,96 @@ test('Bij destilleren begint damptransport vóór het vloeistofniveau stijgt',()
   assert.doesNotMatch(svg,/data-fase="destillaat"/);
   assert.match(APP.destilleren({t:.55}),/data-fase="destillaat"/);
 });
+test('De tuit zit gecentreerd net in de open hals van de opvangkolf',()=>{
+  for(const [m,cx] of [['filtreren',147],['destilleren',279]]){
+    const svg=APP[m]({t:.6});
+    const gevonden=svg.match(/data-erlenmeyer="[^"]+" data-hartlijn="(\d+)" data-mond="(\d+)" data-tuituiteinde="(\d+)"/);
+    assert.ok(gevonden,m);
+    const [,lijn,mond,tip]=gevonden.map(Number);
+    assert.equal(lijn,cx);
+    assert.ok(tip>mond&&tip-mond<22);
+    assert.match(svg,new RegExp(`M${cx} [0-9.]+q`));
+  }
+});
+
+function oefenProef(){
+  const nodes=new Map();
+  const node=()=>({dataset:{},setAttribute(k,v){this[k]=v;}});
+  const document={querySelector:id=>{
+    if(!nodes.has(id))nodes.set(id,node());
+    return nodes.get(id);
+  }};
+  const soorten=['filtreren','bezinken','centrifugeren','extraheren','adsorberen','indampen','destilleren'];
+  const knoppen=soorten.map(k=>({...node(),dataset:{k}}));
+  let view, beeld;
+  const matchMedia=()=>({matches:true});
+  const context={window:{matchMedia,OefenlabAnimatie:{now:()=>0}},matchMedia,testDocument:document,showView:v=>{
+    view=v;
+    if(v.after){
+      beeld={wa:{parentElement:{dataset:{}}},wb:{}};
+      v.after({querySelector:k=>beeld[k.slice(1)]});
+    }
+  }};
+  const init=runInNewContext(`
+    const lerp=(a,b,t)=>a+(b-a)*t, easeIO=t=>t;
+    ${bron('viz.js')}
+    ${bron('scheidingsglas.js')}
+    globalThis.document=testDocument;
+    ${bron('zoom.js')}
+    ${bron('verken.js')}
+    const METH=Object.fromEntries(${JSON.stringify(soorten)}.map(x=>[x,{op:'stofeigenschap'}]));
+    const LABFN={scheid:[labScheid]};
+    let buildWalks;
+    const cap=(a,b)=>a+' '+b, cap1=s=>s, vPair=(a,b,cap)=>({a,b,cap});
+    const fbSet=(el,klasse,tekst)=>Object.assign(el,{klasse,tekst});
+    ${bron('scheidingsproef.js')}
+    LABFN.scheid[0]
+  `,context);
+  init({querySelectorAll:()=>knoppen});
+  return {
+    mengsel:value=>nodes.get('#smix').onchange({target:{value}}),
+    doel:value=>{const el=nodes.get('#zoutdoel');el.value=value;el.onchange();},
+    methode:k=>knoppen.find(b=>b.dataset.k===k).onclick(),
+    status:()=>nodes.get('#ketenstatus').textContent,
+    terug:()=>nodes.get('#sfb'),
+    beeld:()=>beeld,
+    bijschrift:()=>view.cap,
+    reset:()=>nodes.get('#keten-opnieuw').onclick(),
+  };
+}
+
+test('Bij hetzelfde zoute water bepaalt het gewenste product de methode',()=>{
+  const p=oefenProef();
+  p.mengsel('zout water');
+  p.methode('indampen');
+  assert.equal(p.terug().klasse,'good');
+  p.methode('destilleren');
+  assert.equal(p.terug().klasse,'bad');
+  p.doel('water');
+  p.methode('indampen');
+  assert.equal(p.terug().klasse,'bad');
+  p.methode('destilleren');
+  assert.equal(p.terug().klasse,'good');
+});
+
+test('Zand blijft in het filter, het zoute filtraat voedt de tweede stap',()=>{
+  const p=oefenProef();
+  p.mengsel('zand + zout + water');
+  p.methode('indampen');
+  assert.match(p.status(),/Stap 1 van 2/);
+  assert.equal(p.terug().klasse,'bad');
+  p.methode('filtreren');
+  assert.match(p.status(),/Stap 2 van 2/);
+  assert.match(p.terug().tekst,/filtraat.*opgelost zout/);
+  assert.match(p.beeld().wa.innerHTML,/data-fase="residu"/);
+  assert.match(p.beeld().wa.innerHTML,/data-fase="filtraat"/);
+  assert.match(p.beeld().wb.innerHTML,/#3f9a4c/); // opgeloste natriumionen
+  assert.match(p.beeld().wb.innerHTML,/#c9a15a/); // achtergebleven zand
+  p.methode('indampen');
+  assert.match(p.bijschrift(),/filtraat van stap 1/);
+  assert.match(p.beeld().wa.innerHTML,/data-fase="indampresidu"/);
+  assert.doesNotMatch(p.beeld().wb.innerHTML,/#c9a15a/); // geen zand meer
+  assert.match(p.status(),/Klaar/);
+  p.reset();
+  assert.match(p.status(),/Stap 1 van 2/);
+});

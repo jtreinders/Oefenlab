@@ -56,6 +56,7 @@
     <summary>Voor de docent: aansluiting, model en bronnen</summary>
     <p><b>Aansluiting.</b> NaSk leerjaar 3 vmbo-TL, hoofdstuk Water: §1 Water is overal (functies van water, soorten water), §2 Schoonmaken met water en zeep (oplosmiddel en spoelmiddel, het zeepmolecuul, emulsie, ontsmetten, hard en zacht water, kalkzeep) en §3 Verzorging van huid, haar en gebit (cosmetica, crème, shampoo, tandpasta). Concentratie (g/L) staat bij <a href="../meetlab.html?onderdeel=cn">Meten en eenheden</a>; zure en basische oplossingen bij <a href="../zuren-basen/?niveau=3tl">Zuren en basen (niveau 3TL)</a>.</p>
     <p><b>Model.</b> Alle beelden zijn schematisch. Het zeepmolecuul is getekend als bolletje (kop) met een staart; de schudtest is een model: de hoeveelheid schuim en kalkzeep loopt lineair met de hardheid (0–20 °DH). De uitleg over polair en apolair (water, vet, hydrofiel en hydrofoob) staat als <b>PLUS</b>-stap in de Uitleg; die gaat verder dan 3TL. De opbouw volgt de aantekeningen van JT.</p>
+    <p><b>Hygiëne.</b> De symbolen geven schematisch het verschil tussen verwijderen en onschadelijk maken weer, geen gemeten werking. Bronnen: <a href="https://lci.rivm.nl/richtlijnen/reiniging-desinfectie-sterilisatie">RIVM over reinigen, desinfecteren en steriliseren</a> en <a href="https://www.cdc.gov/infection-control/hcp/disinfection-sterilization/chemical-disinfectants.html">CDC over de grenzen van alcoholdesinfectie</a>.</p>
     <p><b>Beeld.</b> Foto's uit de beeldbank van Oefenlab (emulsie, indampen). De interactieve schema’s zijn eigen SVG. De praktijk- en productillustraties zijn gegenereerd. Het zijn geen foto’s van de uitgevoerde proef of van echte merken. Zie IUPAC voor het verschil tussen <a href="https://goldbook.iupac.org/terms/view/E02065">emulsie</a> en <a href="https://goldbook.iupac.org/terms/view/M03889">micel</a>.</p>
   </details>
 </div>
@@ -100,7 +101,7 @@ function zetBeeld(b){foto=false;B={...b};teken();}
 function wijzig(na){if(!na)return;foto=false;Object.assign(B,na);teken();}
 function teken(){
   const f=SCENES[B.scene]||SCENES.zeep, neutraal=TAB==='oefen';
-  const p=(!neutraal&&!B.molecuul&&B.methode!=='verhitten')?praktijk[B.scene]:null;
+  const p=(!neutraal&&!B.molecuul&&!['alcohol','steriliseren'].includes(B.methode))?praktijk[B.scene]:null;
   const toonFoto=Boolean(p&&foto);
   praktijkknop.hidden=!p;
   praktijkknop.setAttribute('aria-pressed',String(toonFoto));
@@ -119,7 +120,7 @@ function teken(){
   stage.innerHTML=f(neutraal?{...B,neutraal}:B,tijd());
   const label=B.scene==='zeep'?(B.molecuul?(neutraal?'Schematisch zeepmolecuul met een kop en een staart':'Schematisch zeepmolecuul: kop bij water, staart bij olie en vet'):
     B.zeep?'Troebele emulsie: ingezoomd steken de staarten in de oliedruppels en zijn de koppen naar het water gericht':
-      'Bekerglas met twee lagen: olie boven, water onder'):LABEL[B.scene];
+      'Bekerglas met twee lagen: olie boven, water onder'):B.scene==='ontsmetten'&&B.methode?K.HYGIENE[B.methode].titel+': '+K.HYGIENE[B.methode].uitleg:LABEL[B.scene];
   if($('#stage').getAttribute('aria-label')!==label)$('#stage').setAttribute('aria-label',label||'Beeld');
   if(beweegt(B)&&!gepauzeerd&&!minderBeweging()){
     const laatst=performance.now();
@@ -254,8 +255,8 @@ function renderVrij(){
    hardheid:`<p>Kies hoe hard het kraanwater is. Doe er een paar druppels zeep bij en schud.</p>
      <div class="sliders"><label>hardheid: <b id="vdhl"></b><input type="range" id="vdh" min="0" max="20" step="1" value="${V.dh}"></label></div>
      <div class="actions"><button type="button" class="btn" id="vgo">Zeep erbij en schudden</button><button type="button" class="btn sec" id="vreset">Opnieuw</button></div>`,
-   ontsmetten:`<p>Op je hand zitten huidbacteriën, maar ook ziekteverwekkers en virussen. Kies een manier.</p>
-     <div class="ctrl"><span class="seg" role="group" aria-label="Manier">${[['water','alleen water'],['zeep','water en zeep'],['alcohol','alcohol'],['verhitten','verhitten (gereedschap)']].map(([v,t])=>`<button type="button" data-m="${v}" aria-pressed="${B.methode===v}">${t}</button>`).join('')}</span></div>
+   ontsmetten:`<p>Vergelijk afspoelen, wassen en desinfecteren van handen met het steriliseren van een instrument. Dit is een model, geen werkinstructie.</p>
+     <div class="ctrl"><span class="seg" role="group" aria-label="Manier">${Object.entries(K.HYGIENE).map(([v,{knop:t}])=>`<button type="button" data-m="${v}" aria-pressed="${B.methode===v}">${t}</button>`).join('')}</span></div>
      <div class="actions"><button type="button" class="btn sec" id="vreset">Opnieuw</button></div>`,
    cosmetica:`<p>Kies een product en lees het etiket. Vetgedrukt zijn de hoofdbestanddelen.</p>
      <div class="ctrl"><label class="small">Product<br><select id="vp">${K.PRODUCTEN.map(p=>`<option value="${p.id}" ${p.id===V.p?'selected':''}>${esc(p.naam)}</option>`).join('')}</select></label></div>`}[P.id];
@@ -295,8 +296,7 @@ function renderVrij(){
   }
   if(P.id==='ontsmetten'){
     document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{wijzig({methode:b.dataset.m});document.querySelectorAll('[data-m]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
-      fb({water:'<b>Alleen water</b> spoelt een deel weg. Veel ziekteverwekkers blijven zitten.',zeep:'<b>Water en zeep</b> halen de ziekteverwekkers weg. Sommige virussen gaan zelfs kapot. De huidbacteriën blijven: die beschermen je huid. Handen wassen is de beste manier om ziektes te voorkomen.',
-        alcohol:'<b>Alcohol</b> doodt alle micro-organismen, ook je huidbacteriën. Dat is desinfecteren, bijvoorbeeld in een ziekenhuis of lab.',verhitten:'<b>Verhitten</b> doodt alles. Zo maak je gereedschap, zoals een pincet, helemaal schoon.'}[b.dataset.m]);});
+      const regel=K.HYGIENE[b.dataset.m];fb(`<b>${esc(regel.titel)}.</b> ${esc(regel.uitleg)}`);});
   }
   if(P.id==='cosmetica'){
     const toon=()=>{const p=K.product(V.p);fb(`<b>${groot(p.naam)}</b>: hoofdbestanddelen ${esc(p.hoofd)}. ${p.soort==='emulsie'?'Het is een emulsie: de emulgator houdt water en vet bij elkaar.':''} ${p.id==='tandpasta'?'Het schuurmiddel poetst, fluoride maakt je glazuur sterker.':p.id==='shampoo'?'Keukenzout maakt de shampoo dikker; de zeep haalt vuil en talg weg.':p.id==='zonnebrand'?'Het uv-filter neemt uv-straling op of weerkaatst die.':p.id==='creme'?'Een vette crème herstelt het laagje talg op je huid.':'Een minder vette crème haalt vet en vuil weg, maar droogt je huid minder uit dan zeep.'}`);};
@@ -317,7 +317,7 @@ const WALK=[
   {t:'7. PLUS · Waarom mengen water en vet niet?',plus:1,p:'Een watermolecuul is <b>polair</b>: de O-kant is iets negatief, de H-kanten iets positief. Daardoor trekken watermoleculen elkaar sterk aan.',b:{scene:'polair',fase:'water'},f:'water is polair'},
   {t:'8. PLUS · Vet is niet polair',plus:1,p:'Vet en olie bestaan uit <b>lange ketens</b>. Die zijn niet polair. Niet-polair mengt goed met niet-polair, maar niet met polair water.',b:{scene:'polair',fase:'vet'},f:'polair en apolair mengen niet'},
   {t:'9. PLUS · Zeep: hydrofoob en hydrofiel',plus:1,p:'Zeep heeft een lange keten met aan het eind een <b>polaire kop</b>. De keten is <b>hydrofoob</b> (waterafstotend), de kop <b>hydrofiel</b>. Zo mengt zeep met vet én met water. In de tekening zie je hoe zeepmoleculen een oliedruppel omringen. Een <b>micel</b> is een groep zeepmoleculen met de staarten naar binnen.',b:{scene:'polair',fase:'micel'},f:'staarten in het vet, koppen in het water'},
-  {t:'10. Ontsmetten',p:'Bij <b>ontsmetten</b> maak je ziekteverwekkers onschadelijk. Handen wassen met zeep helpt het best. Alles doden doe je met alcohol, jodium of verhitten.',b:{scene:'ontsmetten',methode:'zeep'},f:'zeep: ziekteverwekkers weg, huidbacteriën blijven'},
+  {t:'10. Schoonmaken, desinfecteren en steriliseren',p:'Bij <b>schoonmaken</b> verwijder je vuil en veel micro-organismen. Bij <b>desinfecteren</b> maak je veel ziekteverwekkers onschadelijk, maar niet noodzakelijk alle micro-organismen. Bij <b>steriliseren</b> is het doel dat ook resistente vormen zoals bacteriesporen niet overleven. Dat gebeurt met een gecontroleerd proces voor materialen of instrumenten.',b:{scene:'ontsmetten',methode:'alcohol'},f:'Desinfecteren is niet hetzelfde als steriliseren'},
   {t:'11. Hard en zacht water',p:'Water met veel opgeloste kalk is <b>hard</b>. Zeep vormt daarin <b>kalkzeep</b>: een witte stof. Je was wordt grauw en je hebt meer zeep nodig.',b:{scene:'hardheid',dh:17,geschud:true},f:'veel kalk → kalkzeep'},
   {t:'12. Cosmetica: crème',p:'Een <b>crème</b> is een emulsie van water, een vette stof en een emulgator. Een vette crème verzorgt, een minder vette crème reinigt.',b:{scene:'cosmetica',p:'creme',etiket:true},f:'water + vet + emulgator'},
   {t:'13. Shampoo en tandpasta',p:'<b>Shampoo</b>: water, zeep en keukenzout (maakt hem dikker). <b>Tandpasta</b>: zeep en een schuurmiddel, vaak met fluoride voor sterk glazuur.',b:{scene:'cosmetica',p:'tandpasta',etiket:true},f:'zeep + schuurmiddel + fluoride'},
@@ -333,12 +333,12 @@ function renderUitleg(){
   <section class="card uitleg"><h2>Water</h2>
     <p><b>Functies:</b> drinkwater · oplosmiddel · spoelmiddel · bereiden van voedsel.</p>
     <div class="tscroll"><table><thead><tr><th>soort water</th><th>wat is het?</th><th>wat zit erin?</th></tr></thead><tbody>${K.SOORTEN.map(s=>`<tr><td><b>${esc(s.naam)}</b></td><td>${esc(s.kort)}</td><td>${esc(s.bevat)}</td></tr>`).join('')}</tbody></table>
-    <figure class="foto"><img src="../../img/proefopstellingen/lijntekeningen/indampen-lijntekening.webp" alt="Tekening van indampen: een indampschaaltje boven een brander." width="1280" height="640" loading="lazy"><figcaption>Indampen: het water verdampt, de opgeloste stoffen blijven achter.</figcaption></figure></section>
+    <figure class="foto"><img src="./beeld/indampopstelling.webp" alt="Porseleinen indampschaaltje op een metalen gaasje en driepoot, boven een Teclubrander met ronde voet en blauwe vlam." width="840" height="560" loading="lazy"><figcaption>Indampen: het water verdampt, de opgeloste stoffen blijven achter. Gegenereerde praktijkillustratie.</figcaption></figure></section>
   <section class="card uitleg"><div class="kop"><h2>Zeep</h2><details class="info"><summary aria-label="Meer over zeep"><span aria-hidden="true">?</span></summary><div><p>Water is polair, vet niet. Zeep heeft een hydrofobe staart en een hydrofiele kop. Zie de PLUS-stappen in Stap voor stap.</p></div></details></div>
     <p>Een zeepmolecuul: de <b>kop</b> lost op in water, de <b>staart</b> in vet. Zeep is een <b>emulgator</b>: water en vet vormen samen een <b>emulsie</b>.</p>
     <p><b>Natuurlijke zeep</b> maak je van plantaardige of dierlijke oliën en vetten (groene zeep, handzeep). <b>Synthetische zeep</b> (afwasmiddel, waspoeder, shampoo) maak je van aardolieproducten.</p>
     <figure class="foto"><img src="../../img/mengsels/vergelijkingen/emulsie-vergelijking.webp" alt="Links een troebele emulsie, rechts een ontmengd mengsel van olie en water." width="1280" height="853" loading="lazy"><figcaption>Links een emulsie, rechts olie en water die weer ontmengd zijn.</figcaption></figure></section>
-  <section class="card uitleg"><h2>Ontsmetten</h2><p>Ziekteverwekkers (bacteriën, virussen) onschadelijk maken. Handen wassen met zeep · alcohol of jodium · verhitten (gereedschap). Je huidbacteriën zijn nuttig: die beschermen je huid.</p></section>
+  <section class="card uitleg"><h2>Ontsmetten</h2><dl><dt><b>Schoonmaken</b></dt><dd>Vuil en veel micro-organismen verwijderen, bijvoorbeeld door handen te wassen.</dd><dt><b>Desinfecteren (ontsmetten)</b></dt><dd>Veel ziekteverwekkers onschadelijk maken. Hierbij kunnen resistente vormen, zoals bacteriesporen, achterblijven.</dd><dt><b>Steriliseren</b></dt><dd>Een gecontroleerd proces waardoor materialen vrij zijn van levensvatbare micro-organismen, ook van bacteriesporen.</dd></dl></section>
   <section class="card uitleg"><h2>Hard en zacht water</h2><p><b>Hard water</b>: veel opgeloste kalk. <b>Zacht water</b>: weinig kalk. In hard water vormt (natuurlijke) zeep <b>kalkzeep</b>, een witte stof. Nadelen: je kleding wordt grauw en je hebt meer zeep nodig. Ook krijg je meer kalkaanslag.</p></section>
   <section class="card uitleg"><h2>Cosmetica</h2><p>Middelen om je lichaam te wassen, reinigen, verzorgen en verfraaien, zoals handzeep, haargel, mascara, zonnebrandcrème, bodylotion, mondspoelmiddel en deodorant.</p>
     <div class="tscroll"><table><thead><tr><th>product</th><th>hoofdbestanddelen</th><th>verder vaak</th></tr></thead><tbody>${K.PRODUCTEN.map(p=>`<tr><td><b>${esc(p.naam)}</b></td><td>${esc(p.hoofd)}</td><td>${esc(p.extra.join(', '))}</td></tr>`).join('')}</tbody></table></div>

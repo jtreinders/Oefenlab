@@ -1,3 +1,4 @@
+import { tecluLijf } from '../../../../site/gedeeld/teclu-beeld.js';
 import { MATERIALS, CHANGES, EMERGENCY, SHAPE_DESCRIPTIONS } from "./data.js";
 import { fmt, esc } from "./core.js";
 const ink = "#16233b",
@@ -26,14 +27,17 @@ export function materialShape(id) {
   };
   return `<g stroke="${ink}" stroke-width="3">${paths[id] || paths.bekerglas}</g>`;
 }
-function burnerShape(gas, air, t, small = false) {
-  const y = small ? 70 : 45,
-    h = small ? 100 : 130;
-  const color = air < 20 ? "#df9619" : "#347ada",
-    height = gas > 0 ? (small ? 35 : 50) + gas * 0.55 : 0;
-  return `<path d="M52 245h136v18H52Z" fill="#71849a"/><path d="M107 ${y + h}h26v65h-26Z" fill="#71849a"/><path d="M98 ${y}h44v${h}H98Z" fill="#b8c9d8" opacity=".72"/><path d="M80 ${y + h - 15}h80v15H80Z" fill="#9aabbc" transform="rotate(${air * 0.1} 120 ${y + h - 7})"/><path d="M133 220h55v12h-55Z" fill="#99aaba"/><circle cx="160" cy="217" r="12" fill="#c2410c"/><path d="M160 205v24" transform="rotate(${gas * 2.7} 160 217)"/>${gas ? `<path d="M100 ${y}Q${95 + Math.sin(t * 15) * 3} ${y - height * 0.55} 120 ${y - height}Q145 ${y - height * 0.4} 140 ${y}Z" fill="${color}" stroke="none"/><path d="M110 ${y}Q118 ${y - height * 0.5} 120 ${y - height * 0.6}Q128 ${y - height * 0.3} 130 ${y}Z" fill="${air < 20 ? "#ffe6a3" : "#aed7ff"}" stroke="none"/>` : ""}
- <path d="M185 230H120V${y + 20}" fill="none" stroke="#c2410c" stroke-width="4" stroke-dasharray="8 8" stroke-dashoffset="${-t * 80}"/>
- ${air > 0 ? `<path d="M55 ${y + h - 5}h45m85 0h-45" stroke="#1d4fd8" stroke-width="4" stroke-dasharray="5 5" stroke-dashoffset="${-t * 80}"/>` : ""}`;
+function burnerShape(gas, air, t, small = false, doorsnede = false) {
+  const y = small ? 112 : 100;
+  const scale = small ? .68 : .8;
+  const x = 120;
+  const height = Math.min(y - 8, (air < 20 ? 45 : air < 70 ? 34 : 24) + gas * .45);
+  const w = air < 20 ? Math.sin(t * 15) * 3 : 0;
+  const top = y - height, half = small ? 10 : 12;
+  const color = air < 20 ? '#e5a31e' : '#3a81e8';
+  const inner = air < 20 ? '#ffe4a0' : '#a9e3ff';
+  return `<g transform="translate(${x-100*scale} ${y-150*scale}) scale(${scale})">${tecluLijf({lucht:air/100,gas:gas/100,stroom:small ? null : t,vrijwel:doorsnede})}</g>
+  ${gas ? `<path d="M${x-half} ${y}C${x-half*1.6} ${y-height*.38} ${x-1+w} ${top+height*.31} ${x+w} ${top}C${x+4+w} ${top+height*.31} ${x+half*1.5} ${y-height*.36} ${x+half} ${y}Z" fill="${color}" opacity=".79" stroke="none"/><path d="M${x-half*.52} ${y}Q${x-half*.72} ${y-height*.16} ${x} ${y-height*(air<70?.59:.44)}Q${x+half*.7} ${y-height*.15} ${x+half*.52} ${y}Z" fill="${inner}" stroke="none"/>` : ''}`;
 }
 export function flameName(gas, air) {
   return gas === 0
@@ -246,12 +250,12 @@ export function renderSVG(state) {
     body = `<g transform="translate(180 28) scale(1.1)">${materialShape(m.id)}</g>${state.hideName ? "" : `<text x="300" y="340" font-size="23" text-anchor="middle">${m.name}</text>`}`;
     label = state.hideName ? (state.practicum13 ? `Vorm: ${SHAPE_DESCRIPTIONS[m.id]}` : "Practicummateriaal") : m.name;
   } else if (state.kind === "burner") {
-    body = `<g transform="translate(140 55)">${burnerShape(state.gas, state.air, state.progress || 0)}</g><g font-size="18"><text x="340" y="85">Schoorsteen: mengen</text><text x="340" y="115">van gas en lucht</text><text x="325" y="230" fill="#1d4fd8">← lucht (zuurstof)</text><text x="335" y="278">Gaskraan</text><text x="60" y="245">Luchtschijf</text><text x="340" y="310">Gas →</text></g>`;
+    body = `<g transform="translate(140 55)">${burnerShape(state.gas, state.air, state.progress || 0,false,state.cutaway)}</g><g font-size="18"><text x="340" y="85">Schoorsteen: mengen</text><text x="340" y="115">van gas en lucht</text><text x="325" y="230" fill="#1d4fd8">← lucht (zuurstof)</text><text x="335" y="278">Gaskraan</text><text x="60" y="245">Luchtschijf</text><text x="340" y="310">Gas →</text></g>`;
     if(state.practicum13 && state.hideName) {
-      body=`<g transform="translate(140 55)">${burnerShape(state.gas,state.air,state.progress||0)}</g>`;
+      body=`<g transform="translate(140 55)">${burnerShape(state.gas,state.air,state.progress||0,false,state.cutaway)}</g>`;
     }
     if(state.practicum13 && state.parts13) {
-      body += [['gas',365,265,300,272],['air',180,230,260,228],['openings',365,200,248,209],['chimney',365,130,260,140],['feed',410,310,325,285]].map(([id,x,y,px,py],i)=>`<path d="M${x} ${y}L${px} ${py}" stroke="#c2410c" stroke-width="2"/><g data-pick="${id}" tabindex="0" role="button" aria-label="Onderdeel ${i+1}"><circle cx="${x}" cy="${y}" r="18" fill="white" stroke="#c2410c" stroke-width="3"/><text x="${x}" y="${y+6}" text-anchor="middle" font-size="18">${i+1}</text></g>`).join('');
+      body += [['gas',362,270,238,281],['air',169,251,237,266],['openings',365,214,260,258],['chimney',365,130,267,186],['feed',410,308,296,278]].map(([id,x,y,px,py],i)=>`<path d="M${x} ${y}L${px} ${py}" stroke="#c2410c" stroke-width="2"/><g data-pick="${id}" tabindex="0" role="button" aria-label="Onderdeel ${i+1}"><circle cx="${x}" cy="${y}" r="18" fill="white" stroke="#c2410c" stroke-width="3"/><text x="${x}" y="${y+6}" text-anchor="middle" font-size="18">${i+1}</text></g>`).join('');
       return svg(body,'Wijs een onderdeel aan. De nummers horen bij de keuzeknoppen.').replace('role="img"','role="group"');
     }
     label = state.practicum13 && state.hideName ? 'Virtuele brander zonder verklarende labels' : `Brander: gas ${state.gas} procent, lucht ${state.air} procent. ${flameName(state.gas, state.air)}`;

@@ -628,6 +628,50 @@ window.SITE_NAV={"prev": {"href": "../index.html#scheikunde", "t": "Alle onderde
 window.APP_ID="scheidingslab";
 window.THREE_URL="../gedeeld/three/three.module.min.js";
 const GHS={},BORD={},FOTO={};
+/* Origineel Teclu-model naar de stijlreferenties. Alle 2D-opstellingen houden
+   dezelfde ankers: brandermond (100,150), midden onder de voet (100,350).
+   De optionele stromen zijn een schematische overlay, geen echte gasleiding. */
+let tecluVolgnummer = 0;
+function tecluLijf({lucht = .5, gas = 1, slang = true, vrijwel = false, stroom = null} = {}) {
+  const id = 'teclu-' + ++tecluVolgnummer;
+  const lak = naam => `url(#${id}-${naam})`;
+  const verloop = (naam, stops, extra = '') => `<linearGradient id="${id}-${naam}" ${extra}>${stops.map(([offset,kleur]) => `<stop offset="${offset}" stop-color="${kleur}"/>`).join('')}</linearGradient>`;
+  const opening = 14 * Math.max(0, Math.min(1, lucht));
+  const regel = -60 + 120 * Math.max(0, Math.min(1, gas));
+  const rand = '#46515a';
+  return `<g data-brander-model="teclu" stroke="none">
+  <defs>${verloop('chroom',[[0,'#39444e'],[.11,'#8997a2'],[.27,'#f3f6f7'],[.38,'#fcfcfc'],[.5,'#bac3cb'],[.68,'#687782'],[.84,'#a1aeb7'],[1,'#46525e']])}
+  ${verloop('voet',[[0,'#4e5a65'],[.28,'#b3bec6'],[.56,'#828f99'],[.83,'#515c66'],[1,'#303a43']])}
+  ${verloop('vlak',[[0,'#edf0f3'],[.54,'#bcc6ce'],[1,'#7c8b96']],'x2=".68" y2="1"')}
+  ${verloop('zwart',[[0,'#13181e'],[.35,'#535e68'],[.55,'#354048'],[1,'#11161b']])}</defs>
+  <ellipse cx="101" cy="346" rx="63" ry="4" fill="#43546a" opacity=".17"/>
+  <path d="M43 332v8c0 12 114 12 114 0v-8z" fill="${lak('voet')}" stroke="${rand}" stroke-width="1.5"/>
+  <ellipse cx="100" cy="332" rx="57" ry="12" fill="${lak('vlak')}" stroke="${rand}" stroke-width="1.5"/>
+  <path d="M52 331c8-6 28-9 48-9" fill="none" stroke="#fff" opacity=".65" stroke-width="1.2"/>
+  ${slang ? `<path d="M145 307C170 296 177 323 196 326" fill="none" stroke="#743e39" stroke-width="9" stroke-linecap="round"/><path d="M145 305C170 295 177 320 196 324" fill="none" stroke="#b65c51" stroke-width="3" stroke-linecap="round"/>` : ''}
+  <path d="M109 297h14l24 2v10l-24 4h-14z" fill="${lak('chroom')}" stroke="${rand}" stroke-width="1.25"/>
+  <path d="M125 298v13m6-13v12m6-11v11m6-10v9" fill="none" stroke="#505d67" stroke-width="1.3"/>
+  <path d="M91 289h18v37q-9 6-18 0z" fill="${lak('chroom')}" stroke="${rand}" stroke-width="1.35"/>
+  <path d="M72 300l22-6 4 9-22 8z" fill="${lak('chroom')}" stroke="${rand}" stroke-width="1.3"/>
+  <g transform="translate(73 307)">
+    <path d="M-9-9h10c9 0 11 15 3 19H-7z" fill="${lak('zwart')}" stroke="#151b21" stroke-width="1.35"/>
+    <ellipse cx="-8" cy="0" rx="6" ry="9" fill="#202830" stroke="#535d64" stroke-width="1"/>
+    <path d="M-13 0h10" transform="rotate(${regel.toFixed(0)})" fill="none" stroke="#b3bec5" stroke-width="1.1"/>
+  </g>
+  <path d="M91 155h18v63c0 17 10 38 22 55q-31 13-62 0c12-17 22-38 22-55z" fill="${lak('chroom')}" stroke="${rand}" stroke-width="1.5" opacity="${vrijwel ? .42 : 1}"/>
+  <path d="M97 168v49q0 26-15 51" fill="none" stroke="#fff" opacity=".7" stroke-width="1.45" stroke-linecap="round"/>
+  <path d="M70 272q30 10 60 0" fill="none" stroke="#dde5ea" stroke-width="1.7"/>
+  <rect x="85" y="278" width="30" height="10" rx="3" fill="#a2afb9" stroke="${rand}" stroke-width="1.2"/>
+  ${opening > .1 ? `<rect x="${100-opening/2}" y="279" width="${opening}" height="8" rx="2" fill="#19242c"/>` : ''}
+  <path d="M68 285q32 5 64 0v6q-32 6-64 0z" fill="${lak('chroom')}" stroke="${rand}" stroke-width="1.3"/>
+  <path d="M${[72,76,80,84,88,92,96,100,104,108,112,116,120,124,128].map(x=>`${x} ${289 + 2*(1-((x-100)/32)**2)}v2`).join('M')}" fill="none" stroke="#4b5864" stroke-width=".65"/>
+  <path d="M88 150v13q12 4 24 0v-13z" fill="${lak('zwart')}" stroke="#202a33" stroke-width="1.3"/>
+  <ellipse cx="100" cy="150" rx="12" ry="3.1" fill="#171f27" stroke="#727f8a" stroke-width="1.15"/>
+  ${stroom != null && gas > 0 ? `<path d="M145 304H100V165" fill="none" stroke="#a44415" stroke-width="2.8" stroke-dasharray="6 6" stroke-dashoffset="${-stroom*70}"/>` : ''}
+  ${stroom != null && lucht > 0 ? `<path d="M46 281h42m66 0h-42" fill="none" stroke="#1d4fd8" stroke-width="2.6" stroke-dasharray="5 5" stroke-dashoffset="${-stroom*70}"/>` : ''}
+  </g>`;
+}
+
 const ruimteSpec=(model,data)=>`data-ruimte-model="${model}" data-ruimte-spec="${esc(JSON.stringify(data))}"`;
 /* ============================================================
    HULPFUNCTIES
@@ -827,7 +871,7 @@ const LOOK={
    ============================================================ */
 function numTag(x,y,n){ return `<g class="ntag"><circle cx="${x}" cy="${y}" r="11" fill="var(--red)"/><text x="${x}" y="${y+4.5}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--red-ink)">${n}</text></g>`; }
 function lbl(x,y,t,anchor='start'){ return `<text x="${x}" y="${y}" font-size="13" text-anchor="${anchor}" fill="var(--ink)" font-family="var(--font-body)">${t}</text>`; }
-function burner(x,y,on=true){ return `<g><rect x="${x-10}" y="${y}" width="20" height="34" rx="3" fill="#8b8f95" stroke="var(--ink)" stroke-width="2"/><rect x="${x-22}" y="${y+34}" width="44" height="8" rx="3" fill="#6d7177" stroke="var(--ink)" stroke-width="2"/>
+function burner(x,y,on=true){ return `<g><g transform="translate(${x-21} ${y-31.5}) scale(.21)">${tecluLijf({slang:true})}</g>
   ${on?`<path class="flame" d="M${x} ${y-34} Q${x+12} ${y-14} ${x+7} ${y-2} L${x-7} ${y-2} Q${x-12} ${y-14} ${x} ${y-34}Z" fill="#4f8ff0" opacity=".85"/><path class="flame" d="M${x} ${y-22} Q${x+6} ${y-10} ${x+3} ${y-2} L${x-3} ${y-2} Q${x-6} ${y-10} ${x} ${y-22}Z" fill="#a9d4ff"/>`:''}</g>`; }
 const APP={
   filtreren(o={}){ const t=o.t||0, liq=o.liq||'#e8e4da', filt=o.filt||'#cfe6f7', res=o.res||'#b9a27c', N=o.nums;
@@ -3011,9 +3055,10 @@ const GLAS={
  kroezentang:'<path d="M14 100 L50 40 L86 100" fill="none" stroke="var(--ink)" stroke-width="4"/><path d="M42 50 Q50 20 58 50" fill="none" stroke="var(--ink)" stroke-width="4"/><circle cx="50" cy="56" r="4" fill="var(--ink)"/>',
  spatel:'<path d="M50 8 L50 100" stroke="var(--ink)" stroke-width="4"/><ellipse cx="50" cy="12" rx="7" ry="9" fill="#c8ccd2" stroke="var(--ink)" stroke-width="2"/><rect x="45" y="96" width="10" height="12" fill="#c8ccd2" stroke="var(--ink)" stroke-width="2"/>',
  statief:'<rect x="14" y="98" width="72" height="10" fill="#777" stroke="var(--ink)" stroke-width="2.5"/><path d="M26 98 L26 8" stroke="var(--ink)" stroke-width="5"/><path d="M26 40 L70 40" stroke="var(--ink)" stroke-width="4"/><path d="M70 34 L82 40 L70 46" fill="none" stroke="var(--ink)" stroke-width="3"/>',
- brander:'<rect x="42" y="30" width="16" height="66" fill="#8b8f95" stroke="var(--ink)" stroke-width="2.5"/><rect x="26" y="96" width="48" height="12" rx="3" fill="#6d7177" stroke="var(--ink)" stroke-width="2.5"/><rect x="40" y="72" width="20" height="8" fill="#aaa" stroke="var(--ink)" stroke-width="2"/>',
+
+ brander:null,
 };
-const glasSVG=(k,size=120)=>`<svg viewBox="0 0 100 116" width="${size}" height="${size*1.16}" role="img" aria-label="${esc(k)}">${GLAS[k]}</svg>`;
+const glasSVG=(k,size=120)=>`<svg viewBox="0 0 100 116" width="${size}" height="${size*1.16}" role="img" aria-label="${esc(k)}">${k==='brander'?`<g transform="translate(6 -53) scale(.44)">${tecluLijf({gas:0,slang:false})}</g>`:GLAS[k]}</svg>`;
 
 /* ---------- de brander: lucht = 0 (dicht) … 1 (open) ---------- */
 function vlamSoort(l){ return l<.25?'geel':l<.75?'blauw':'ruis'; }
@@ -3026,10 +3071,8 @@ function branderSVG(l,t=0){ const k=vlamSoort(l), w=Math.sin(t*20)*3;
   else if(k==='blauw') f=`<path d="M100 ${70+w/2} Q122 116 110 150 L90 150 Q78 116 100 ${70+w/2}Z" fill="#7aa7f0" opacity=".55"/><path d="M100 112 Q108 134 104 150 L96 150 Q92 134 100 112Z" fill="#2457c5"/>`;
   else f=`<path d="M100 ${84+w/3} Q118 122 108 150 L92 150 Q82 122 100 ${84+w/3}Z" fill="#cfe0ff" opacity=".45"/><path d="M100 124 Q106 138 103 150 L97 150 Q94 138 100 124Z" fill="#2457c5"/><circle cx="100" cy="118" r="4" fill="var(--red)"/><text x="112" y="116" font-size="12" font-weight="700" fill="var(--red)">heetste punt</text>${[0,1,2].map(i=>`<path d="M${136+i*8} ${100+i*4} q6 6 0 12" fill="none" stroke="var(--muted)" stroke-width="2"/>`).join('')}`;
   return `<svg viewBox="0 0 200 260" role="img" aria-label="brander met ${VLAM[k].n}">${f}
-    <rect x="90" y="150" width="20" height="74" fill="#8b8f95" stroke="var(--ink)" stroke-width="2.5"/>
-    <rect x="86" y="196" width="28" height="14" fill="#b9bec7" stroke="var(--ink)" stroke-width="2"/><rect x="${92+12*l}" y="199" width="${8-6*l}" height="8" fill="var(--ink)"/>
-    <rect x="64" y="224" width="72" height="14" rx="4" fill="#6d7177" stroke="var(--ink)" stroke-width="2.5"/><path d="M136 230 L180 230" stroke="#c45" stroke-width="5"/>
-    <text x="74" y="206" text-anchor="end" font-size="12" fill="var(--ink)">luchtregeling</text><text x="182" y="248" text-anchor="end" font-size="12" fill="var(--ink)">gasslang</text></svg>`; }
+    <g transform="translate(55 82.5) scale(.45)">${tecluLijf({lucht:l})}</g>
+    <text x="78" y="203" text-anchor="end" font-size="12" fill="var(--ink)">luchtregelring</text><text x="182" y="235" text-anchor="end" font-size="12" fill="var(--ink)">gasslang</text></svg>`; }
 
 /* ---------- chemiekaarten (vereenvoudigd, voor de les) ---------- */
 const KAART=[
@@ -4770,6 +4813,30 @@ EXTRA_WALKS.oopl=()=>[
     ${levels?[103,122,141,160,179,198,217,236].map((y,i)=>pad(`M${i%2?108:102} ${y}H119`,'none','#66859a',1.25)).join(''):''}</g>`;
   const waterVlak=(y,kleur)=>pad(`M16 ${y}Q68 ${y+7} 123 ${y}V243Q123 258 110 258H30Q16 258 16 243Z`,kleur)+pad(`M16 ${y}Q68 ${y+7} 123 ${y}`,'none','#668da6',1.1);
 
+  // Eén hartlijn voor schenktuit, kolfhals en vallende druppel. Het uiteinde
+  // zit net in de open hals; het sluit de opvangkolf nadrukkelijk niet af.
+  function erlenmeyer(cx,mond,tip,t,kleur,soort){
+    const hals=13, schouder=mond+27, voet=275, breed=46;
+    const vorm=`M${cx-hals} ${mond}V${schouder}L${cx-breed} 258Q${cx-breed-5} ${voet} ${cx-breed+9} ${voet}H${cx+breed-9}Q${cx+breed+5} ${voet} ${cx+breed} 258L${cx+hals} ${schouder}V${mond}`;
+    const niveau=271-42*t;
+    const randX= cx-(hals+(breed-hals)*Math.max(0,Math.min(1,(niveau-schouder)/(258-schouder))))+2;
+    const rechts=cx*2-randX;
+    const vulling=t>0?`<g data-fase="${soort}">${pad(`M${randX} ${niveau}Q${cx} ${niveau-4} ${rechts} ${niveau}L${cx+breed-3} 258Q${cx+breed+1} 271 ${cx+breed-9} 271H${cx-breed+9}Q${cx-breed-1} 271 ${cx-breed+3} 258Z`,kleur)}
+      ${pad(`M${randX} ${niveau}Q${cx} ${niveau+3} ${rechts} ${niveau}`,'none','#608ba3',1)}</g>`:'';
+    const binnen=`M${cx-(soort==='filtraat'?4.5:3.9)} ${mond-1}V${tip-1}Q${cx} ${tip+2} ${cx+(soort==='filtraat'?4.5:3.9)} ${tip-1}V${mond-1}`;
+    return `<g data-erlenmeyer="${soort}" data-hartlijn="${cx}" data-mond="${mond}" data-tuituiteinde="${tip}">
+       ${pad(vorm,'#f1f8fb')}
+       <ellipse cx="${cx}" cy="${mond}" rx="14.6" ry="3.9" fill="#e1eff5" stroke="${rand}" stroke-width="1.5"/>
+       ${pad(binnen,'#daeaf2',rand,1.35)}
+       ${pad(`M${cx-2} ${mond+2}V${tip-2}`,'none',licht,1.35)}
+       ${pad(`M${cx-14.5} ${mond}Q${cx} ${mond+7} ${cx+14.5} ${mond}`,'none',rand,1.2)}
+       ${vulling}
+       ${pad(`M${cx-9} ${mond+7}V${schouder}L${cx-breed+6} 250M${cx+breed-7} 262Q${cx+breed-6} 268 ${cx+breed-14} 269`,'none',licht,2.7)}
+       ${[231,242,253].map((y,i)=>pad(`M${cx-17-i*5} ${y}h${i%2?7:4}`,'none','#7494a7',1.25)).join('')}
+       ${t>0&&t<1?druppel(cx,tip+6+(t*7%1)*Math.max(4,niveau-tip-11),kleur,soort==='filtraat'?3.15:2.55):''}
+      </g>`;
+  }
+
   Object.assign(APP,{
     bezinken(o={}) {
       const t=peil(o.t), kleur=o.liq||'#d4b989', bez=o.soort!=='geen'&&o.soort!=='olie', olie=o.soort==='olie';
@@ -4858,10 +4925,7 @@ EXTRA_WALKS.oopl=()=>[
     },
     filtreren(o={}) {
       const t=peil(o.t), N=o.nums, mengsel=o.liq||'#d8c6a7', filtraat=o.filt||'#bcddeb', residu=o.res||'#ad8e61';
-      const bodem=269, niveau=bodem-64*t, links=111+Math.max(0,251-Math.max(niveau,215))*11/36, rechts=294-links;
-      const trechter='M77 67L138 137V174Q147 178 156 174V137L217 67';
-      const opvang='M122 187V215L109 251Q105 273 120 274H174Q189 273 185 251L172 215V187';
-      const markeringen=[228,238,248,258].map((y,i)=>pad(`M${128-i*2} ${y}h${i%2?7:4}`,'none','#638096',1.3)).join('');
+      const trechter='M77 67L141 137V185Q147 188 153 185V137L217 67';
       return `<svg viewBox="0 14 338 280" role="img" ${ruimteSpec('filtreren',o)} data-proefbeeld="filtreren" aria-label="Filtreeropstelling met filterpapier, trechter en opvangkolf">
         ${werkbank()}${statiefScheid(47,32)}${klem(47,117,129,117)}
         <ellipse cx="145" cy="117" rx="27" ry="7" fill="none" stroke="#607481" stroke-width="4"/>
@@ -4872,23 +4936,18 @@ EXTRA_WALKS.oopl=()=>[
         ${t<1?pad(`M${99+41*t} ${76+42*t}Q147 ${70+47*t} ${195-41*t} ${76+42*t}L149 129H145Z`,mengsel,'none'):''}
         ${t>0&&residu!=='rgba(0,0,0,0)'?`<g data-fase="residu">${pad('M128 111Q144 104 166 111L150 130H144Z',residu,'none')}
           ${[[142,115],[148,112],[153,119],[146,124],[138,112],[158,112]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.5" fill="#60492f" opacity=".5"/>`).join('')}</g>`:''}
-        ${pad('M80 71L140 137V171M213 72L154 138','none',licht,2)}
+        ${pad('M80 71L143 137V182M213 72L151 138','none',licht,2)}
         ${pad('M136 123Q147 129 158 123','none','#607481',3)}
-        ${pad(opvang,'#f3f9fc')}<ellipse cx="147" cy="187" rx="25" ry="5" fill="#e5f4f9" stroke="${rand}" stroke-width="1.7"/>
-        ${t>0?`<g data-fase="filtraat">${pad(`M${links} ${niveau}Q147 ${niveau-4} ${rechts} ${niveau}L182 259Q182 270 173 270H121Q112 270 112 259Z`,filtraat,'none')}${pad(`M${links} ${niveau}Q147 ${niveau+4} ${rechts} ${niveau}`,'none','#608ba3',1)}</g>`:''}
-        ${pad('M126 193V214L114 249M178 253Q180 266 172 267','none',licht,2.7)}${markeringen}
-        ${t>0&&t<1?druppel(147,179+(t*6%1)*Math.max(7,niveau-188),filtraat):''}
-        ${o.labels&&!N?leider('M218 53H204L187 63',222,57,'filterpapier')+(t>0&&residu!=='rgba(0,0,0,0)'?leider('M224 105H187L158 114',228,109,'residu'):'')+leider('M224 149H177L156 155',228,153,'trechter')+leider('M219 242H186L171 249',223,246,'filtraat'):''}
+        ${erlenmeyer(147,184,199,t,filtraat,'filtraat')}
+        ${o.labels&&!N?leider('M218 53H204L187 63',222,57,'filterpapier')+(t>0&&residu!=='rgba(0,0,0,0)'?leider('M224 105H187L158 114',228,109,'residu'):'')+leider('M224 149H177L153 155',228,153,'trechter')+leider('M219 242H186L171 249',223,246,'filtraat'):''}
         ${N?numTag(211,55,N[0])+numTag(172,109,N[1])+numTag(162,248,N[2])+numTag(182,149,N[3]):''}
       </svg>`;
     },
     destilleren(o={}) {
       const t=peil(o.t), N=o.nums, temp=o.temp, koel='#bee2f0', uit='#b7dbea';
       const kolf='M68 106V130C68 139 42 150 41 181C40 206 57 225 80 225C103 225 120 204 119 181C118 150 92 139 92 130V106';
-      const padVanDamp='M88 96L273 163Q279 165 279 176V189';
-      const opvang='M266 189V219L251 259Q247 275 260 275H298Q311 275 307 259L292 219V189';
+      const padVanDamp='M88 96L273 163Q279 165 279 176V191';
       const opvangFractie=peil((t-.21)/.79);
-      const niveau=271-38*opvangFractie, linker=253+(270-niveau)*.31, rechter=558-linker;
       const cel=199+10*t;
       return `<svg viewBox="0 15 338 279" role="img" ${ruimteSpec('destilleren',o)} data-proefbeeld="destilleren" aria-label="Destilleeropstelling met verwarmde kolf, thermometer, waterkoeler en opvangkolf">
         ${werkbank()}${statiefScheid(27,59)}${statiefScheid(227,151)}
@@ -4924,10 +4983,7 @@ EXTRA_WALKS.oopl=()=>[
           const x=99+fase%166;
           return x<152?`<circle cx="${x}" cy="${96+(x-88)*.363}" r="2" fill="#728696"/>`:druppel(x,96+(x-88)*.363,'#67acd1',2.45);
         }).join('')}</g>`:''}
-        ${pad(opvang,'#f2f9fb')}<ellipse cx="279" cy="189" rx="13" ry="4" fill="#edf8fc" stroke="${rand}" stroke-width="1.5"/>
-        ${opvangFractie>0?`<g data-fase="destillaat">${pad(`M${linker} ${niveau}Q279 ${niveau-4} ${rechter} ${niveau}L304 262Q307 272 297 272H261Q251 272 254 262Z`,uit,'none')}${pad(`M${linker} ${niveau}Q279 ${niveau+4} ${rechter} ${niveau}`,'none','#608ba3',1)}</g>`:''}
-        ${pad('M270 199V219L257 256M302 262Q304 268 295 269','none',licht,2.4)}
-        ${opvangFractie>0&&t<1?druppel(279,197+(t*7%1)*Math.max(8,niveau-205),uit,2.7):''}
+        ${erlenmeyer(279,189,205,opvangFractie,uit,'destillaat')}
         ${o.labels&&!N?leider('M85 30H77V41',89,34,'thermometer')+leider('M200 84H184L179 116',204,88,'koelwater')
           +leider('M67 207L40 224L28 234',12,248,'residu')+leider('M265 251H238L236 242',232,240,'destillaat','end'):''}
         ${N?numTag(65,49,N[0])+numTag(189,103,N[1])+numTag(280,253,N[2])+numTag(61,205,N[3])+numTag(79,262,N[4]):''}
@@ -4965,10 +5021,10 @@ EXTRA_WALKS.oopl=()=>[
 
 /* Alleen Scheidingsmethoden: één tijdlijn voor glaswerk en het deeltjesmodel. */
 {
-  const kinds={zand:'vast',krijt:'vast',olie:'olie',thee:'blad',kleur:'kleur',zout:'opgelost',suiker:'opgelost',alcohol:'mengbaar'};
+  const kinds={zand:'vast',zandzout:'vast',krijt:'vast',olie:'olie',thee:'blad',kleur:'kleur',zout:'opgelost',suiker:'opgelost',alcohol:'mengbaar'};
   const begrens=t=>Math.max(0,Math.min(1,t));
-  const mixKleur={zand:'#c4a77d',krijt:'#e8e4da',zout:'#bfe0f5',suiker:'#cfe6f7',olie:'#d4e5e9',alcohol:'#dcecf2',thee:'#cce2ec',kleur:'#b9a2d0'};
-  const residukleur={zand:'#bda16e',krijt:'#ebe7db',suiker:'#fff1d2',kleur:'#9062a8',thee:'#64824e',olie:'#d5a84e'};
+  const mixKleur={zand:'#c4a77d',zandzout:'#c4a77d',krijt:'#e8e4da',zout:'#bfe0f5',suiker:'#cfe6f7',olie:'#d4e5e9',alcohol:'#dcecf2',thee:'#cce2ec',kleur:'#b9a2d0'};
+  const residukleur={zand:'#bda16e',zandzout:'#bda16e',krijt:'#ebe7db',suiker:'#fff1d2',kleur:'#9062a8',thee:'#64824e',olie:'#d5a84e'};
   const status={
     filtreren:['Mengsel boven het filter','Vloeistof door de openingen','Kijk naar het filter en de opvangkolf'],
     bezinken:['Vers gemengd','Wachten op bezinken of ontmengen','Kijk of er een laag of bezinksel is'],
@@ -4988,7 +5044,7 @@ EXTRA_WALKS.oopl=()=>[
   };
   const opties=(m,k,o)=>{
     const soort=soortVoor(m,k);
-    return {labels:true,liq:mixKleur[k],sed:residukleur[k],filt:k==='zand'||k==='krijt'?'#d9eef8':mixKleur[k],
+    return {labels:true,liq:mixKleur[k],sed:residukleur[k],filt:k==='zandzout'?mixKleur.zout:k==='zand'||k==='krijt'?'#d9eef8':mixKleur[k],
       res:k==='thee'?'#5c8053':kinds[k]==='vast'?residukleur[k]:'rgba(0,0,0,0)',residu:residukleur[k],soort,...o};
   };
   // Het eerste destillaat van dit ethanol-watermengsel is alcoholrijker, niet zuiver.
@@ -5013,7 +5069,9 @@ EXTRA_WALKS.oopl=()=>[
   }
   const oorspronkelijkeDeeltjes=zParts, cache=new Map();
   zParts=function(k){
-    if(!cache.has(k))cache.set(k,oorspronkelijkeDeeltjes(k));
+    if(!cache.has(k))cache.set(k,k==='zandzout'
+      ?[...oorspronkelijkeDeeltjes('zout'),...oorspronkelijkeDeeltjes('zand').filter(p=>p.k==='z')]
+      :oorspronkelijkeDeeltjes(k));
     // De kristalweergave wijzigt de lokale kopie van een ion, niet het beginmengsel.
     return cache.get(k).map(p=>({...p}));
   };
@@ -5025,7 +5083,7 @@ EXTRA_WALKS.oopl=()=>[
     return tekening;
   };
 
-  function proef(m,k,captekst,o={}){
+  function proef(m,k,captekst,o={},naAfloop=()=>{}){
     const duur=m==='destilleren'?5600:4400;
     const omschrijving=opties(m,k,o);
     const fase=status[m];
@@ -5044,40 +5102,118 @@ EXTRA_WALKS.oopl=()=>[
           a.parentElement.dataset.voortgang=t.toFixed(3);
           if(faseNr!==vorig&&tekst){tekst.textContent=fase[faseNr];vorig=faseNr;}
         };
-        if(reduced){paint(1);return;}
+        if(reduced||o.vastBeeld){paint(1);naAfloop();return;}
         paint(0);
         const frame=nu=>{
           if(!a.isConnected)return;
           const t=begrens((nu-begin)/duur);
           if(nu-eerder>=38||t===1){paint(t);eerder=nu;}
-          if(t<1)klok.frame(frame);
+          if(t<1)klok.frame(frame);else naAfloop();
         };
         klok.frame(frame);
       }};
   }
 
+  const ZOUTWATER='zout water', KETEN='zand + zout + water';
+  let zoutdoel='zout';
+  // De uitvoer van stap 1 is letterlijk de invoer voor stap 2.
+  const routes={
+    zandzout:{m:'filtreren',product:'zout',terug:'Zand blijft als residu in het filter. Het filtraat is helder, maar bevat nog opgelost zout.'},
+    zout:{m:'indampen',product:'kristallen',terug:'Het water verdampt. Zout blijft als kristallen in de schaal achter. Nu heb je het zand en zout apart.'},
+  };
+  let materiaal='zandzout', ketenmethode=null;
+
+  function zoutResultaat(m,doel){
+    if(m==='indampen')return doel==='zout'
+      ?[1,'Water verdampt en het zout blijft als kristallen achter.']
+      :[0,'Het water verdampt, maar je vangt de damp niet op. Je houdt alleen zout over.'];
+    if(m==='destilleren')return doel==='water'
+      ?[1,'Water verdampt en condenseert in de koeler. Je vangt het op als destillaat.']
+      :[0,'Bij deze destillatie vang je het water op. Het zout zit nog in de vloeistof in de kookkolf.'];
+    return SRES[m].opl;
+  }
+
   function vrijScheiden(ui){
-    ui.innerHTML=`<label class="partsel"><span class="small">Mengsel</span><select id="smix">${Object.keys(SMIX).map(k=>`<option ${k===schSt.m?'selected':''}>${esc(k)}</option>`).join('')}</select></label>
-       <div><div class="small" id="scheidings-methodes">Scheidingsmethode</div><div class="opts" id="smeth" role="group" aria-labelledby="scheidings-methodes">${Object.keys(METH).map(k=>`<button type="button" class="opt" data-k="${k}" aria-pressed="${schSt.meth===k}">${k}</button>`).join('')}</div></div>
-       <div class="fb" id="sfb" aria-live="polite"></div>`;
+    ui.innerHTML=`<label class="partsel"><span class="small">Mengsel</span><select id="smix">${[...Object.keys(SMIX),KETEN].map(k=>`<option ${k===schSt.m?'selected':''}>${esc(k)}</option>`).join('')}</select></label>
+       <label class="partsel" id="zoutdoel-label" hidden><span class="small">Wat wil je terugwinnen?</span><select id="zoutdoel"><option value="zout">Zout</option><option value="water">Water</option></select></label>
+       <p id="ketenstatus" class="small" role="status" hidden></p>
+       <div id="methodes-groep"><div class="small" id="scheidings-methodes">Scheidingsmethode</div><div class="opts" id="smeth" role="group" aria-labelledby="scheidings-methodes">${Object.keys(METH).map(k=>`<button type="button" class="opt" data-k="${k}" aria-pressed="false">${k}</button>`).join('')}</div></div>
+       <div class="fb" id="sfb" aria-live="polite"></div>
+       <button type="button" class="btn" id="keten-opnieuw" hidden>Opnieuw met zand, zout en water</button>`;
+    const knoppen=[...ui.querySelectorAll('#smeth button')];
+    const doel=$('#zoutdoel'), eind=$('#keten-opnieuw'), ketenstatus=$('#ketenstatus'), feedback=$('#sfb');
+    doel.value=zoutdoel;
+    function toonStatus(){
+      const keten=schSt.m===KETEN;
+      $('#zoutdoel-label').hidden=schSt.m!==ZOUTWATER;
+      ketenstatus.hidden=!keten;
+      eind.hidden=!keten;
+      $('#methodes-groep').hidden=keten&&materiaal==='kristallen';
+      ketenstatus.textContent=!keten?'':materiaal==='zandzout'?'Stap 1 van 2: haal eerst het zand uit het mengsel.':
+        materiaal==='zout'?'Stap 2 van 2: haal zout uit het filtraat van stap 1.':'Klaar: het zand en zout zijn apart.';
+      knoppen.forEach(b=>{
+        b.setAttribute('aria-pressed',String(b.dataset.k===(keten?ketenmethode:schSt.meth)));
+        b.setAttribute('aria-disabled',String(keten&&!!ketenmethode));
+      });
+    }
+    function runKeten(m){
+      const stap=routes[materiaal];
+      if(!stap)return;
+      if(!m){
+        showView(vPair(beakerSVG({liquid:mixKleur[materiaal],clear:materiaal==='zout'}),zoomMix(materiaal,'begin',0),
+          cap(materiaal==='zandzout'?KETEN:'Filtraat van stap 1',materiaal==='zandzout'?'Je wilt: zand en zout apart.':'Je wilt: zout terugwinnen uit dit zoute water.')));
+        return;
+      }
+      if(m!==stap.m){
+        const uitleg=materiaal==='zandzout'
+          ?(m==='indampen'?'Na indampen zitten het zand en het zout nog bij elkaar. Kies een methode die het zand eerst apart houdt.':'Kies voor deze proef een methode die het zand in een filter opvangt en de zoutoplossing doorlaat.')
+          :(m==='destilleren'?'Met destilleren vang je het water op. Je wilt hier juist het zout als kristallen overhouden.':'Het zout is opgelost in het filtraat. Kies een methode waarmee je het water laat verdampen.');
+        fbSet(feedback,'bad',uitleg);
+        return;
+      }
+      ketenmethode=m;
+      toonStatus();
+      fbSet(feedback,'','');
+      showView(proef(m,materiaal,cap(cap1(m),materiaal==='zout'?'In de schaal zit het filtraat van stap 1.':'In de trechter gaat het mengsel van zand en zout water.'),{},()=>{
+        materiaal=stap.product;
+        ketenmethode=null;
+        toonStatus();
+        fbSet(feedback,'good',stap.terug);
+        if(materiaal==='kristallen'&&knoppen.includes(document.activeElement))eind.focus();
+      }));
+    }
     function run(){
+      toonStatus();
       const M=SMIX[schSt.m], m=schSt.meth, k=ZKIND[schSt.m];
+      if(schSt.m===KETEN){
+        if(materiaal==='kristallen'){
+          showView(proef('indampen','zout',cap('Zand en zout apart','Het filtraat van stap 1 is ingedampt.'),{vastBeeld:true}));
+          return;
+        }
+        runKeten(ketenmethode);
+        return;
+      }
+      const gewenst=schSt.m===ZOUTWATER?zoutdoel:M.want;
       if(!m){
         const blik={liquid:M.liq,clear:!(M.t==='susp'||M.t==='emu')};
-        showView(vPair(M.t==='blad'?APP.extraheren({t:0}):beakerSVG(blik),zoomMix(k,'begin',0),cap(schSt.m,'Je wilt: '+M.want)));
-        fbSet($('#sfb'),'','');
+        showView(vPair(M.t==='blad'?APP.extraheren({t:0}):beakerSVG(blik),zoomMix(k,'begin',0),cap(schSt.m,'Je wilt: '+gewenst)));
+        fbSet(feedback,'','');
         return;
       }
       showView(proef(m,k,cap(`${cap1(m)} berust op verschil in ${METH[m].op}.`,'In het dubbelbeeld zie je links de opstelling en rechts de deeltjes.')));
-      const [ok,waarom]=m==='filtreren'&&M.t==='blad'?[0,'Een filter houdt de blaadjes tegen, maar om de smaakstoffen in water te krijgen moet je eerst extraheren.']:
+      const [ok,waarom]=schSt.m===ZOUTWATER?zoutResultaat(m,zoutdoel):
+        m==='filtreren'&&M.t==='blad'?[0,'Een filter houdt de blaadjes tegen, maar om de smaakstoffen in water te krijgen moet je eerst extraheren.']:
         m==='destilleren'&&M.t==='emu'?[0,'Voor olie en water is ontmengen en afschenken eenvoudiger.']:
         SRES[m][M.t];
-      fbSet($('#sfb'),ok?'good':'bad',`<b>${ok?'Dit werkt.':'Hiermee bereik je je doel niet.'}</b> ${waarom}`);
+      fbSet(feedback,ok?'good':'bad',`<b>${ok?'Dit werkt.':'Hiermee bereik je je doel niet.'}</b> ${waarom}`);
     }
-    const knoppen=[...ui.querySelectorAll('#smeth button')];
-    const druk=()=>knoppen.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.k===schSt.meth)));
-    $('#smix').onchange=e=>{schSt.m=e.target.value;schSt.meth=null;druk();run();};
-    knoppen.forEach(b=>b.onclick=()=>{schSt.meth=b.dataset.k;druk();run();});
+    $('#smix').onchange=e=>{schSt.m=e.target.value;schSt.meth=null;fbSet(feedback,'','');run();};
+    doel.onchange=()=>{zoutdoel=doel.value;schSt.meth=null;run();};
+    eind.onclick=()=>{materiaal='zandzout';ketenmethode=null;fbSet(feedback,'','');run();};
+    knoppen.forEach(b=>b.onclick=()=>{
+      if(schSt.m===KETEN){if(!ketenmethode)runKeten(b.dataset.k);}
+      else{schSt.meth=b.dataset.k;run();}
+    });
     run();
   }
   Object.values(LABFN).forEach(l=>{if(l[0]===labScheid)l[0]=vrijScheiden;});
