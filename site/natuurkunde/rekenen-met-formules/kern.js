@@ -52,10 +52,12 @@ export const EENHEDEN={
   'Nm':{dim:'Mom',f:1},
   'C':{dim:'Lad',f:1},'Ah':{dim:'Lad',f:3600},'mAh':{dim:'Lad',f:3.6},
   'windingen':{dim:'Nw',f:1},
+  'Ω·m':{dim:'Rs',f:1},'Ω·mm²/m':{dim:'Rs',f:1e-6},
+  '×':{dim:'Verg',f:1},
 };
-export const SI={L:'m',T:'s',V:'m/s',A:'m/s²',F:'N',E:'J',M:'kg',Temp:'°C',Rho:'kg/m³',Vol:'m³',Ar:'m²',Pr:'Pa',Pw:'W',U:'V',I:'A',R:'Ω',C:'J/(kg·K)',Freq:'Hz',Pct:'%',Mom:'Nm',Lad:'C',Nw:'windingen'};
+export const SI={L:'m',T:'s',V:'m/s',A:'m/s²',F:'N',E:'J',M:'kg',Temp:'°C',Rho:'kg/m³',Vol:'m³',Ar:'m²',Pr:'Pa',Pw:'W',U:'V',I:'A',R:'Ω',C:'J/(kg·K)',Freq:'Hz',Pct:'%',Mom:'Nm',Lad:'C',Nw:'windingen',Rs:'Ω·m',Verg:'×'};
 // Namen van de soorten eenheden (voor de keuzelijst met groepen)
-export const DIMNAAM={L:'lengte',T:'tijd',V:'snelheid',A:'versnelling',F:'kracht',E:'energie',M:'massa',Temp:'temperatuur',Rho:'dichtheid',Vol:'volume',Ar:'oppervlakte',Pr:'druk',Pw:'vermogen',U:'spanning',I:'stroomsterkte',R:'weerstand',C:'soortelijke warmte',Freq:'frequentie',Pct:'rendement',Mom:'moment',Lad:'lading en capaciteit',Nw:'aantal windingen'};
+export const DIMNAAM={L:'lengte',T:'tijd',V:'snelheid',A:'versnelling',F:'kracht',E:'energie',M:'massa',Temp:'temperatuur',Rho:'dichtheid',Vol:'volume',Ar:'oppervlakte',Pr:'druk',Pw:'vermogen',U:'spanning',I:'stroomsterkte',R:'weerstand',C:'soortelijke warmte',Freq:'frequentie',Pct:'rendement',Mom:'moment',Lad:'lading en capaciteit',Nw:'aantal windingen',Rs:'soortelijke weerstand',Verg:'vergroting'};
 export const naarSI=(w,e)=>w*EENHEDEN[e].f;
 export const vanSI=(w,e)=>w/EENHEDEN[e].f;
 
@@ -121,13 +123,19 @@ export const GROOTHEDEN={
   fb:{naam:'brandpuntsafstand',sym:'f',html:'f',dim:'L'},
   vv:{naam:'voorwerpsafstand',sym:'v',html:'v',dim:'L'},
   bb:{naam:'beeldafstand',sym:'b',html:'b',dim:'L'},
+  R1:{naam:'weerstand 1',sym:'R1',html:'R<sub>1</sub>',dim:'R'},
+  R2:{naam:'weerstand 2',sym:'R2',html:'R<sub>2</sub>',dim:'R'},
+  Rv:{naam:'vervangingsweerstand',sym:'Rv',html:'R<sub>v</sub>',dim:'R'},
+  Rtot:{naam:'totale weerstand',sym:'Rtot',html:'R<sub>tot</sub>',dim:'R'},
+  rhoR:{naam:'soortelijke weerstand',sym:'ρ',html:'ρ',dim:'Rs'},
+  N:{naam:'lineaire vergroting',sym:'Nlin',html:'N<sub>lin</sub>',dim:'Verg'},
 };
 // Symbolen die bij twee grootheden horen (T, f, v, b, Q): in een keuzelijst staat dan altijd de naam erbij.
 export const DUBBEL=(()=>{const n={};Object.values(GROOTHEDEN).forEach(g=>n[g.sym]=(n[g.sym]||0)+1);return new Set(Object.keys(GROOTHEDEN).filter(k=>n[GROOTHEDEN[k].sym]>1));})();
 // Rekeneenheid van een grootheid in deze opgave (standaard de SI-eenheid; bij vmbo-dichtheid g, cm³ en g/cm³; bij kWh-sommen kW, h en kWh).
 export const rekenE=(q,k)=>(q.reken&&q.reken[k])||SI[GROOTHEDEN[k].dim];
 export function rekenEenheden(q){
-  const ks=new Set([...q.data.filter(d=>d.g).map(d=>d.g),...q.keten.map(s=>s.onb)]);
+  const ks=new Set([...q.data.filter(d=>d.g).map(d=>d.g),...q.keten.map(s=>s.onb),...binasWaarden(q).map(b=>b.voor)]);
   return [...new Set([...ks].map(k=>rekenE(q,k)))];
 }
 // In de keuzelijst: naam en symbool, zonder eenheid (de eenheid zoekt de leerling zelf op).
@@ -168,6 +176,20 @@ export function soortelijkeWarmte(naam,nv){
   const bk=niveau(nv).binas,[w,tk,tb]=WARMTE[naam];
   return bk==='b7'?{voor:'c',w:w*1000,e:'J/(kg·K)',tabel:`tabel ${tb}`,tabellen:[tb],naam:`soortelijke warmte van ${naam}`,sym:'c'}
     :{voor:'c',w,e:'J/(g·K)',tabel:`tabel ${tk}`,tabellen:[tk],naam:`soortelijke warmte van ${naam}`,sym:'c'};
+}
+// Soortelijke weerstand: kgt tabel 15 in Ω·mm²/m, havo/vwo tabel 8 in 10⁻⁹ Ω·m (constantaan staat niet in tabel 8).
+export const SOORTELIJKE_WEERSTAND={koper:[0.017,17],aluminium:[0.027,27],ijzer:[0.105,105],zilver:[0.016,16],nikkel:[0.078,78],constantaan:[0.45,null]};
+export function soortelijkeWeerstand(naam,nv){
+  const [k,b]=SOORTELIJKE_WEERSTAND[naam];
+  return niveau(nv).binas==='b7'?{voor:'rhoR',w:b*1e-9,e:'Ω·m',tabel:'tabel 8',tabellen:['8'],naam:`soortelijke weerstand van ${naam}`,sym:'ρ'}
+    :{voor:'rhoR',w:k,e:'Ω·mm²/m',tabel:'tabel 15',tabellen:['15'],naam:`soortelijke weerstand van ${naam}`,sym:'ρ'};
+}
+// Dichtheid van vloeistoffen: kgt tabel 16 (g/cm³), havo/vwo tabel 11 (10³ kg/m³).
+export const VLOEISTOF_RHO={water:[1.00,998.2],zeewater:[1.02,1024]};
+export function vloeistofDichtheid(naam,nv){
+  const [k,b]=VLOEISTOF_RHO[naam];
+  return niveau(nv).binas==='b7'?{voor:'rho',w:b,e:'kg/m³',tabel:'tabel 11',tabellen:['11'],naam:`dichtheid van ${naam}`,sym:'ρ'}
+    :{voor:'rho',w:k,e:'g/cm³',tabel:'tabel 16',tabellen:['16'],naam:`dichtheid van ${naam}`,sym:'ρ'};
 }
 // De tabellen die een leerling kan kiezen bij "zoek op in Binas" (titels zoals in het boek).
 export const BINAS_TABELLEN={
@@ -378,6 +400,41 @@ Object.assign(FORMULES,{
     fout:{kgt:['b = f − v','b = 1 / (1/f + 1/v)','f = v + b'],b7:['b = f − v','b = 1 / (1/f + 1/v)','f = v + b']},
     los:{bb:x=>1/(1/x.fb-1/x.vv),fb:x=>1/(1/x.vv+1/x.bb),vv:x=>1/(1/x.fb-1/x.bb)},
     binas:{kgt:'tabel 11, nr. 2',b7:'tabel 35B3'},examen:{b7:'overige'}},
+});
+// Vierde reeks: schakelingen, draadweerstand, vloeistofdruk, P = F · v en vergroting.
+const rv=x=>x.Rv??x.Rtot;
+Object.assign(FORMULES,{
+  serie:{naam:'serieschakeling',vars:['Rv','Rtot','R1','R2'],basis:{basis:'Rv',kgt:'Rv',b7:'Rtot'},
+    vorm:{basis:{Rv:'R<sub>v</sub> = R<sub>1</sub> + R<sub>2</sub>',R2:'R<sub>2</sub> = R<sub>v</sub> − R<sub>1</sub>'},kgt:{Rv:'R<sub>v</sub> = R<sub>1</sub> + R<sub>2</sub>',R2:'R<sub>2</sub> = R<sub>v</sub> − R<sub>1</sub>'},
+      b7:{Rtot:'R<sub>tot</sub> = R<sub>1</sub> + R<sub>2</sub>',R2:'R<sub>2</sub> = R<sub>tot</sub> − R<sub>1</sub>'}},
+    fout:{basis:['R<sub>v</sub> = R<sub>1</sub> × R<sub>2</sub>','R<sub>2</sub> = R<sub>v</sub> + R<sub>1</sub>'],kgt:['R<sub>v</sub> = R<sub>1</sub> · R<sub>2</sub>','R<sub>2</sub> = R<sub>v</sub> + R<sub>1</sub>'],b7:['R<sub>tot</sub> = R<sub>1</sub> · R<sub>2</sub>','R<sub>2</sub> = R<sub>tot</sub> + R<sub>1</sub>']},
+    los:{Rv:x=>x.R1+x.R2,Rtot:x=>x.R1+x.R2,R2:x=>rv(x)-x.R1},
+    binas:{basis:'tabel 10',kgt:'tabel 12, nr. 6',b7:'tabel 35D1'},examen:{b7:'havo/vwo'}},
+  parallel:{naam:'parallelschakeling',vars:['Rv','Rtot','R1','R2'],basis:{kgt:'Rv',b7:'Rtot'},
+    kaart:{kgt:'1/R<sub>v</sub> = 1/R<sub>1</sub> + 1/R<sub>2</sub>',b7:'1/R<sub>tot</sub> = 1/R<sub>1</sub> + 1/R<sub>2</sub>'},
+    vorm:{kgt:{Rv:'R<sub>v</sub> = 1 / (1/R<sub>1</sub> + 1/R<sub>2</sub>)'},b7:{Rtot:'R<sub>tot</sub> = 1 / (1/R<sub>1</sub> + 1/R<sub>2</sub>)'}},
+    fout:{kgt:['R<sub>v</sub> = R<sub>1</sub> + R<sub>2</sub>','R<sub>v</sub> = 1 / (R<sub>1</sub> + R<sub>2</sub>)'],b7:['R<sub>tot</sub> = R<sub>1</sub> + R<sub>2</sub>','R<sub>tot</sub> = 1 / (R<sub>1</sub> + R<sub>2</sub>)']},
+    los:{Rv:x=>1/(1/x.R1+1/x.R2),Rtot:x=>1/(1/x.R1+1/x.R2)},
+    binas:{kgt:'tabel 12, nr. 7',b7:'tabel 35D1'},examen:{b7:'havo/vwo'}},
+  draad:{naam:'draadweerstand',vars:['R','rhoR','l','A'],basis:'R',tok:{'ρ':'rhoR'},
+    kaart:{b7:'ρ = R · A / l'},
+    vorm:kv({R:'R = ρ · l / A',l:'l = R · A / ρ',A:'A = ρ · l / R'}),
+    fout:kv(['R = ρ · A / l','l = ρ · A / R','A = R · l / ρ']),
+    los:{R:x=>x.rhoR*x.l/x.A,l:x=>x.R*x.A/x.rhoR,A:x=>x.rhoR*x.l/x.R},
+    binas:{kgt:'tabel 12, nr. 4',b7:'tabel 35D1'},examen:{b7:'havo/vwo'}},
+  vloeistofdruk:{naam:'vloeistofdruk',vars:['p','rho','g','h'],basis:'p',
+    vorm:{kgt:{p:'p = ρ · h · g',h:'h = p / (ρ · g)'},b7:{p:'p = ρ · g · h',h:'h = p / (ρ · g)'}},
+    fout:{kgt:['p = ρ · g / h','h = p · ρ · g'],b7:['p = ρ · g / h','h = p · ρ · g']},
+    los:{p:x=>x.rho*x.g*x.h,h:x=>x.p/(x.rho*x.g)},
+    binas:{kgt:'tabel 9, nr. 3',b7:'tabel 35C2'},examen:{b7:'overige'}},
+  vermogenFv:{naam:'vermogen (kracht en snelheid)',vars:['P','F','v'],basis:'P',
+    vorm:{b7:{P:'P = F · v',F:'F = P / v',v:'v = P / F'}},fout:{b7:['P = F / v','F = P · v','v = F / P']},
+    los:{P:x=>x.F*x.v,F:x=>x.P/x.v,v:x=>x.P/x.F},
+    binas:{b7:'tabel 35A4'},examen:{b7:'havo/vwo'}},
+  vergroting:{naam:'lineaire vergroting',vars:['N','bb','vv'],basis:'N',tok:{b:'bb',v:'vv'},
+    vorm:kv({N:'N<sub>lin</sub> = b / v'}),fout:kv(['N<sub>lin</sub> = v / b','N<sub>lin</sub> = b · v']),
+    los:{N:x=>x.bb/x.vv},
+    binas:{kgt:'tabel 11, nr. 3',b7:'tabel 35B3'},examen:{b7:'overige'}},
 });
 // Staat deze formule in de Binas van dit niveau?
 export const inBinas=(f,nv)=>!!FORMULES[f].vorm[niveau(nv).binas];
@@ -747,6 +804,7 @@ const WERKERS=[
   {zin:'Een leerling loopt de trap op en verricht daarbij {W} arbeid in {t}.',zW:'Een leerling loopt in {t} de trap op. Hij levert een vermogen van {P}.',zt:'Een leerling loopt de trap op met een vermogen van {P}. Hij verricht daarbij {W} arbeid.',W:[2000,4000,100],t:[5,15,1],intro:'Bij gym doe je een traptest.',sterk:[['De trap heeft {k} treden.','',15,25],['De trap is {k} hoog.','m',3,6,0.5]]},
 ];
 function genVermogen(nv,onb){
+  if(niveau(nv).binas==='b7'&&(onb==='F'||onb==='v'||(!onb&&rand()<0.4)))return genVermogenFv(nv,onb);
   const Wk=kies(WERKERS);onb=onb||(nv==='bb'?'P':kies(['P','P','W','t']));
   const W=tussen(Wk.W[0],Wk.W[1],Wk.W[2]),t=tussen(Wk.t[0],Wk.t[1],Wk.t[2]),P=W/t;
   const WE=W>=10000&&vanaf(nv,'gt')&&rand()<0.5?'kJ':'J',PE=P>=1000&&vanaf(nv,'gt')&&rand()<0.5?'kW':'W';
@@ -1208,12 +1266,13 @@ function genGolf(nv,onb){
 
 /* ---------- lenzen: 1/f = 1/v + 1/b (niet in de basis-Binas) ---------- */
 function genLens(nv,onb){
-  onb=onb||kies(vanaf(nv,'gt')?['bb','bb','fb','vv']:['bb','bb','fb']);
+  const wilN=onb==='N';if(wilN)onb='bb';
+  const vast=!!onb;onb=onb||kies(vanaf(nv,'gt')?['bb','bb','fb','vv']:['bb','bb','fb']);
   const S=kies([
     {zin:'Bij een practicum maak je met een positieve lens een scherp beeld van een lampje op een scherm.',e:'cm',f:[5,10,15,20],sterk:[['Het lampje is {k} hoog.','cm',1,3],['De lens heeft een diameter van {k}.','cm',4,6]]},
     {zin:'Een beamer maakt een scherp beeld van een klein schermpje op de muur.',e:'cm',f:[10,15,20],groot:true,sterk:[['Het beeld op de muur is {k} breed.','cm',120,200,20],['De beamer heeft een vermogen van {k}.','W',200,300,50]]},
     {zin:'Een fototoestel maakt een scherpe foto. Het beeld valt op de sensor.',e:'mm',f:[35,50],ver:true,sterk:[['De sensor is {k} breed.','mm',24,36,12],['De persoon op de foto is {k} lang.','cm',160,190,10]]},
-  ]);
+  ].filter(x=>!(wilN&&x.ver)));
   const f=kies(S.f);
   // nette getallen: v = f + k met k een deler van f², dan is b = f + f²/k ook een heel getal
   const delers=[];for(let k=1;k<=f*f;k++)if((f*f)%k===0)delers.push(k);
@@ -1227,7 +1286,115 @@ function genLens(nv,onb){
   let z=T;for(const kk of ['fb','vv','bb'])if(z.includes(`{${kk}}`)){data.push(vals[kk]);z=z.replace(`{${kk}}`,`{${data.length-1}}`);}
   zin.push(z);sterkeAfleider(nv,data,zin,S.sterk);
   const vraag={bb:'Bereken de beeldafstand',fb:'Bereken de brandpuntsafstand van de lens',vv:'Bereken de voorwerpsafstand'}[onb];
+  // soms de vergroting erbij: direct uit b en v, of (vanaf gl/tl) eerst b uitrekenen
+  if(!S.ver&&(wilN||(!vast&&onb==='bb'&&rand()<0.3))){
+    if(vanaf(nv,'gt')&&!wilN&&rand()<0.6){
+      return maakOpgave({familie:'lens',nv,zin,data,onb:'N',vraagzin:'Bereken de lineaire vergroting',gevraagdE:'×',vrij:true,
+        keten:[{f:'lens',onb:'bb'},{f:'vergroting',onb:'N'}],reken:{fb:S.e,vv:S.e,bb:S.e},invul:{}});
+    }
+    const d2=[vals.vv,vals.bb],z2=[S.zin,'Het voorwerp staat {0} van de lens. Het beeld staat {1} achter de lens.'];
+    sterkeAfleider(nv,d2,z2,S.sterk);
+    return maakOpgave({familie:'lens',nv,zin:z2,data:d2,onb:'N',vraagzin:'Bereken de lineaire vergroting',gevraagdE:'×',vrij:true,keten:[{f:'vergroting',onb:'N'}],reken:{fb:S.e,vv:S.e,bb:S.e},invul:{}});
+  }
   return maakOpgave({familie:'lens',nv,zin,data,onb,vraagzin:vraag,gevraagdE:S.e,keten:[{f:'lens',onb}],reken:{fb:S.e,vv:S.e,bb:S.e},invul:{}});
+}
+
+/* ---------- serie- en parallelschakeling ---------- */
+const PAREN=[[6,3],[12,6],[20,30],[30,60],[40,60],[100,25],[12,4],[30,15],[24,8],[60,40],[150,100],[200,300],[120,60]];
+const SERIE_R=[10,22,33,47,56,68,100,120,150,220,330,470];
+function genSchakeling(nv,onb){
+  const b7=niveau(nv).binas==='b7',RK=b7?'Rtot':'Rv';
+  const soort=nv==='bb'?'serie':kies(['serie','serie','parallel']);
+  const keten=vanaf(nv,'gt')&&!onb&&rand()<0.35;
+  const data=[],zin=[];
+  let R1,R2;
+  if(soort==='parallel'){[R1,R2]=schud(kies(PAREN));}else{R1=kies(SERIE_R);do{R2=kies(SERIE_R);}while(R2===R1);}
+  const Rv=soort==='serie'?R1+R2:1/(1/R1+1/R2);
+  const wat=kies([{een:'twee weerstanden',lw:'de weerstanden'},{een:'twee lampjes',lw:'de lampjes'}]);
+  if(nv!=='bb')zin.push(kies(['Bij een practicum bouw je een schakeling.','Je onderzoekt een schakeling op het practicumbord.']));
+  if(keten){
+    const U=kies([6,9,12,24]),I=U/Rv,IE=I<1&&rand()<0.6?'mA':'A';
+    data.push({w:R1,e:'Ω',g:'R1'},{w:R2,e:'Ω',g:'R2'},{w:U,e:'V',g:'U'});
+    zin.push(`Je zet ${wat.een} van {0} en {1} ${soort==='serie'?'in serie':'parallel'} op een spanningsbron van {2}.`);
+    sterkeAfleider(nv,data,zin,[['De draden zijn samen {k} lang.','cm',40,80,10]]);
+    return maakOpgave({familie:'schakeling',nv,zin,data,onb:'I',vraagzin:'Bereken de stroomsterkte die de spanningsbron levert',gevraagdE:IE,
+      keten:[{f:soort,onb:RK},{f:'weerstand',onb:'I'}],invul:{R:RK}});
+  }
+  onb=onb||(soort==='serie'&&vanaf(nv,'kb')&&rand()<0.3?'R2':RK);if(onb==='Rv'||onb==='Rtot')onb=RK;
+  const kOhm=vanaf(nv,'gt')&&soort==='serie'&&R1>=100&&rand()<0.4;
+  const vals={R1:{w:kOhm?R1/1000:R1,e:kOhm?'kΩ':'Ω',g:'R1'},R2:{w:R2,e:'Ω',g:'R2'},[RK]:{w:sig(Rv,3),e:'Ω',g:RK}};
+  const T=onb==='R2'?`Je zet ${wat.een} in serie. De ene heeft een weerstand van {R1}. Samen hebben ze een weerstand van {${RK}}.`
+    :`Je zet ${wat.een} ${soort==='serie'?'in serie':'parallel'}. Ze hebben een weerstand van {R1} en {R2}.`;
+  let z=T;for(const k of ['R1','R2',RK])if(z.includes(`{${k}}`)){data.push(vals[k]);z=z.replace(`{${k}}`,`{${data.length-1}}`);}
+  zin.push(z);sterkeAfleider(nv,data,zin,[['De spanningsbron levert {k}.','V',6,12,3],['Door de schakeling loopt {k}.','A',0.1,0.5,0.1]]);
+  const vraag=onb==='R2'?`Bereken de weerstand van de andere`:`Bereken de ${b7?'totale weerstand':'vervangingsweerstand'} van de schakeling`;
+  return maakOpgave({familie:'schakeling',nv,zin,data,onb,vraagzin:vraag,gevraagdE:'Ω',keten:[{f:onb==='R2'?'serie':soort,onb}],invul:{}});
+}
+
+/* ---------- draadweerstand: R = ρ · l / A (niet in de basis-Binas) ---------- */
+const DRADEN=[
+  {stof:'koper',zin:'Een verlengsnoer heeft koperen draden. Eén draad is {l} lang en heeft een doorsnede van {A}.',l:[10,50,5],le:'m',A:[1.5,2.5,1],intro:'Je gebruikt een lang verlengsnoer in de tuin.',sterk:[['Het snoer is aangesloten op {k}.','V',230,230],['De grasmaaier heeft een vermogen van {k}.','W',1200,1800,200]]},
+  {stof:'aluminium',zin:'Een aluminium kabel is {l} lang en heeft een doorsnede van {A}.',l:[1,5,1],le:'km',A:[50,150,25],intro:'Een windmolen is met een kabel aangesloten op het net.',min:'gt',sterk:[['De windmolen is {k} hoog.','m',80,120,10],['De windmolen levert {k}.','kW',800,2000,200]]},
+  {stof:'ijzer',zin:'Een ijzerdraad is {l} lang en heeft een doorsnede van {A}.',l:[2,10,1],le:'m',A:[0.5,1,0.25],intro:'Bij een practicum meet je aan draden van verschillende metalen.',sterk:[['De draad heeft een massa van {k}.','g',20,60,10],['Het is {k} in het lokaal.','°C',18,22]]},
+  {stof:'constantaan',zin:'Een weerstandsdraad van constantaan is {l} lang en heeft een doorsnede van {A}.',l:[0.5,2,0.5],le:'m',A:[0.1,0.5,0.1],intro:'Bij een practicum maak je zelf een weerstand van een draad.',alleenKgt:true,sterk:[['Je windt de draad om een buis van {k}.','cm',10,20,5]]},
+];
+function genDraad(nv,onb){
+  const b7=niveau(nv).binas==='b7';
+  const D=kies(DRADEN.filter(x=>(!x.min||vanaf(nv,x.min))&&!(b7&&x.alleenKgt)));
+  onb=onb||kies(vanaf(nv,'gt')?['R','R','l','A']:['R','R','l']);
+  const stof=soortelijkeWeerstand(D.stof,nv);
+  const lW=rond(tussen(D.l[0],D.l[1],D.l[2]),2),AW=rond(tussen(D.A[0]*100,D.A[1]*100,D.A[2]*100)/100,2);
+  const Rsi=stof.w*(stof.e==='Ω·mm²/m'?1e-6:1)*naarSI(lW,D.le)/(AW*1e-6);
+  const vals={l:{w:lW,e:D.le,g:'l'},A:{w:AW,e:'mm²',g:'A'},R:{w:sig(Rsi,3),e:'Ω',g:'R'}};
+  const data=[],zin=[];if(nv!=='kb'||rand()<0.5)zin.push(D.intro);
+  let z=D.zin;
+  if(onb==='l')z=z.replace(' is {l} lang en heeft',' heeft')+' De weerstand van de draad is {R}.';
+  else if(onb==='A')z=z.replace(/ en heeft een doorsnede van \{A\}/,'')+' De weerstand van de draad is {R}.';
+  for(const k of ['l','A','R'])if(z.includes(`{${k}}`)&&k!==onb){data.push(vals[k]);z=z.replace(`{${k}}`,`{${data.length-1}}`);}
+  zin.push(z);sterkeAfleider(nv,data,zin,D.sterk);
+  const vraag={R:'Bereken de weerstand van de draad',l:'Bereken hoe lang de draad is',A:'Bereken de doorsnede van de draad'}[onb];
+  return maakOpgave({familie:'draad',nv,zin,data,onb,vraagzin:vraag,gevraagdE:{R:'Ω',l:D.le,A:'mm²'}[onb],keten:[{f:'draad',onb}],
+    stoffen:[stof],reken:b7?null:{rhoR:'Ω·mm²/m',A:'mm²',l:'m'},invul:{}});
+}
+
+/* ---------- vloeistofdruk: p = ρ · g · h (niet in de basis-Binas) ---------- */
+const DIEPTES=[
+  {stof:'zeewater',zin:'Hij zwemt in zee op {h} diepte.',vh:'Bereken hoe diep de duiker zwemt',h:[5,30,1],he:'m',intro:'Een duiker bekijkt een scheepswrak.',wie:'op de duiker',sterk:[['De duiker heeft een massa van {k}.','kg',70,95,5],['Het water is {k}.','°C',12,18]]},
+  {stof:'water',zin:'Het zwembad is {h} diep.',vh:'Bereken hoe diep het zwembad is',h:[180,400,20],he:'cm',intro:'In een zwembad ligt een duikring op de bodem.',wie:'op de bodem',sterk:[['Het zwembad is {k} lang.','m',25,50,25],['Het water is {k}.','°C',26,29]]},
+  {stof:'water',zin:'Het water in de toren staat {h} boven de kraan.',vh:'Bereken hoe hoog het water boven de kraan staat',h:[20,45,5],he:'m',intro:'Een watertoren zorgt voor druk op de waterleiding.',wie:'bij de kraan',min:'gt',sterk:[['In de toren past {k} water.','m³',500,1000,100]]},
+];
+function genVloeistofdruk(nv,onb){
+  const V=kies(DIEPTES.filter(x=>!x.min||vanaf(nv,x.min)));onb=onb||kies(vanaf(nv,'gt')?['p','p','h']:['p']);
+  const stof=vloeistofDichtheid(V.stof,nv),g=constante('g',nv).w;
+  const hW=tussen(V.h[0],V.h[1],V.h[2]),p=naarSI(stof.w,stof.e)*g*naarSI(hW,V.he);
+  const pE=p>=10000&&vanaf(nv,'gt')&&rand()<0.6?'kPa':'Pa';
+  const vals={h:{w:hW,e:V.he,g:'h'},p:{w:sig(vanSI(p,pE),3),e:pE,g:'p'}};
+  const data=[],zin=[V.intro];
+  let z=onb==='p'?V.zin:`De druk door het water ${V.wie} is {p}.`;
+  for(const k of ['h','p'])if(z.includes(`{${k}}`)&&k!==onb){data.push(vals[k]);z=z.replace(`{${k}}`,`{${data.length-1}}`);}
+  zin.push(z);sterkeAfleider(nv,data,zin,V.sterk);
+  const vraag=onb==='p'?`Bereken de druk door het water ${V.wie} (zonder de luchtdruk)`:V.vh;
+  return maakOpgave({familie:'vloeistofdruk',nv,zin,data,onb,vraagzin:vraag,gevraagdE:onb==='p'?pE:'m',keten:[{f:'vloeistofdruk',onb}],
+    stoffen:[stof],constanten:['g'],reken:{rho:'kg/m³'},invul:{}});
+}
+
+/* ---------- P = F · v (alleen havo/vwo) ---------- */
+const TREKKERS=[
+  {ding:'Een auto',de:'de auto',v:[80,120,10],ve:'km/h',F:[400,800,50],intro:'Een auto rijdt met constante snelheid over de snelweg. De motor levert precies genoeg kracht om de wrijving te overwinnen.'},
+  {ding:'Een wielrenner',de:'de wielrenner',v:[8,12],ve:'m/s',F:[20,40,5],intro:'Een wielrenner rijdt met constante snelheid tegen de wind in.'},
+  {ding:'Een trein',de:'de trein',v:[100,140,10],ve:'km/h',F:[20000,60000,5000],intro:'Een trein rijdt met constante snelheid tussen twee stations.'},
+];
+function genVermogenFv(nv,onb){
+  const T=kies(TREKKERS);onb=onb||kies(['P','P','F','v']);
+  const vW=tussen(T.v[0],T.v[1],T.v[2]||1),F=tussen(T.F[0],T.F[1],T.F[2]),P=F*naarSI(vW,T.ve);
+  const PE=P>=1000?'kW':'W';
+  const vals={v:{w:vW,e:T.ve,g:'v'},F:{w:F,e:'N',g:'F'},P:{w:sig(vanSI(P,PE),3),e:PE,g:'P'}};
+  const zin=[T.intro],data=[];
+  const Z={P:`${hoofd(T.de)} rijdt met {v}. De voortstuwende kracht is {F}.`,F:`${hoofd(T.de)} rijdt met {v}. Het vermogen is {P}.`,v:`De voortstuwende kracht is {F}. Het vermogen is {P}.`}[onb];
+  let z=Z;for(const k of ['v','F','P'])if(z.includes(`{${k}}`)){data.push(vals[k]);z=z.replace(`{${k}}`,`{${data.length-1}}`);}
+  zin.push(z);sterkeAfleider(nv,data,zin,[['De rit duurt {k}.','min',20,60,10],[`${hoofd(T.de)} heeft een massa van {k}.`,'kg',70,1500,10]]);
+  const vraag={P:'Bereken het vermogen',F:'Bereken de voortstuwende kracht',v:`Bereken de snelheid van ${T.de}`}[onb];
+  return maakOpgave({familie:'vermogen',nv,zin,data,onb,vraagzin:vraag,gevraagdE:onb==='v'?'m/s':vals[onb].e,keten:[{f:'vermogenFv',onb}],invul:{}});
 }
 
 // Zet de opgave in elkaar en reken het antwoord uit met de getallen zoals ze in de tekst staan.
@@ -1246,6 +1413,8 @@ function maakOpgave(o){
   });
   const omreken=o.data.map((d,i)=>({i,d})).filter(({d})=>d.g&&EENHEDEN[d.e]&&d.e!==RE(d.g)&&!d.stil)
     .map(({i,d})=>({i,naar:RE(d.g),w:vanSI(naarSI(d.w,d.e),RE(d.g))}));
+  // ook een waarde uit Binas in een andere eenheid (ρ in g/cm³ bij vloeistofdruk) moet je eerst omrekenen
+  binasWaarden({constanten:o.constanten,stoffen:o.stoffen,nv:o.nv}).forEach(b=>{if(b.e!==RE(b.voor))omreken.push({i:-1,binas:true,bw:b.w,tekst:`${nl(b.w)} ${b.e}`,naar:RE(b.voor),w:vanSI(naarSI(b.w,b.e),RE(b.voor))});});
   const gE=o.gevraagdE,last=o.keten.at(-1).onb,uitSI=naarSI(uit,RE(last));
   const tus=o.keten.length>1?naarSI(x[o.keten[0].onb],RE(o.keten[0].onb)):null;
   return {familie:o.familie,nv:o.nv,zin:o.zin,data:o.data,reken:o.reken||null,stoffen:o.stoffen||[],
@@ -1273,7 +1442,10 @@ export const FAMILIES=[
   {id:'lading',titel:'Capaciteit en lading',formule:'lading',desc:'Hoe lang doet een batterij of accu het?',gen:genLading},
   {id:'transformator',titel:'Transformator',formule:'transformator',desc:'Spanning en aantal windingen.',gen:genTransformator},
   {id:'golf',titel:'Golven',formule:'golf',desc:'Golfsnelheid, frequentie en golflengte.',gen:genGolf},
-  {id:'lens',titel:'Lenzen',formule:'lens',desc:'Brandpuntsafstand, voorwerpsafstand en beeldafstand.',gen:genLens},
+  {id:'lens',titel:'Lenzen',formule:'lens',desc:'Brandpuntsafstand, voorwerps- en beeldafstand, vergroting.',gen:genLens},
+  {id:'schakeling',titel:'Serie en parallel',formule:'serie',desc:'De vervangingsweerstand van twee weerstanden. Soms reken je daarna de stroom uit.',gen:genSchakeling},
+  {id:'draad',titel:'Draadweerstand',formule:'draad',desc:'Lengte, doorsnede en soortelijke weerstand uit Binas.',gen:genDraad},
+  {id:'vloeistofdruk',titel:'Vloeistofdruk',formule:'vloeistofdruk',desc:'De druk onder water. De dichtheid zoek je op in Binas.',gen:genVloeistofdruk},
 ];
 // Kan dit onderwerp op dit niveau? (warmte en E_k/E_z staan niet in de basis-Binas)
 export const beschikbaar=(fam,nv)=>{const f=FAMILIES.find(x=>x.id===fam);return !f||inBinas(f.formule,nv);};
@@ -1310,9 +1482,10 @@ export function groothedenKeuze(q){
   const basis={snelheid:['s','t','v','m'],versnelling:['vb','ve','a','t','s','m'],arbeid:['W','F','s','m','t'],zwaartekracht:['Fz','m','g','h'],dichtheid:['rho','m','V','l'],druk:['p','F','A','m','l','b'],vermogen:['P','W','t','s','m'],energie:['E','P','t','U'],elektriciteit:['U','I','R','P','t'],
     warmte:['Q','m','c','Tb','Te','dT','t','P'],bewegingsenergie:['Ek','Ez','m','v','h','g'],rendement:['eta','E','P','t'],trilling:['f','Tt','v','t'],
     kracht:['F','m','a','v','t','s'],moment:['M','F','l','F1','F2','l1','l2','m'],lading:['Cap','I','t','U','P'],transformator:['Up','Us','np','ns','I','f'],
-    golf:['v','f','lam','Tt','s','t'],lens:['fb','vv','bb','h','l']}[q.familie];
+    golf:['v','f','lam','Tt','s','t'],lens:['fb','vv','bb','N','h','l'],
+    schakeling:['R1','R2','Rv','R','U','I'],draad:['R','rhoR','l','A','U','I'],vloeistofdruk:['p','rho','h','g','F','A','V']}[q.familie];
   // havo/vwo schrijft r, N en Q waar de vmbo-Binas l, n en C schrijft
-  if(niveau(q.nv).binas==='b7'){const om={l1:'r1',l2:'r2',np:'Np',ns:'Ns',Cap:'Ql'};basis.forEach((k,i)=>{if(om[k])basis[i]=om[k];});}
+  if(niveau(q.nv).binas==='b7'){const om={l1:'r1',l2:'r2',np:'Np',ns:'Ns',Cap:'Ql',Rv:'Rtot'};basis.forEach((k,i)=>{if(om[k])basis[i]=om[k];});}
   if(q.familie==='rendement'){const bk=niveau(q.nv).binas;basis.push(...{basis:['Enut','Etot'],kgt:['Eaf','Eop'],b7:['Enut','Ein']}[bk]);}
   if(q.familie==='warmte'&&niveau(q.nv).binas!=='b7')basis.splice(basis.indexOf('dT'),1);
   const extra=q.data.map(d=>d.g).filter(Boolean);
@@ -1334,7 +1507,7 @@ export function formuleKeuzes(q,stap,metAndere=true){
 export function eenheidKeuze(q){
   const dim=GROOTHEDEN[q.gevraagd.g].dim;
   const zelfde=Object.keys(EENHEDEN).filter(e=>EENHEDEN[e].dim===dim);
-  const anders={L:['m/s','s'],T:['m','m/s'],V:['m/s²','m','s'],A:['m/s','N'],F:['J','kg'],E:['N','W'],M:['N','g/cm³'],Rho:['g','cm³'],Vol:['cm²','g/cm³'],Pr:['N','m²'],Ar:['m³','Pa'],Pw:['J','kWh'],U:['A','Ω'],I:['V','W'],R:['V','A'],Freq:['s','m/s'],Pct:['J'],Temp:['J'],Mom:['N','J'],Lad:['A','h'],Nw:['V']}[dim]||[];
+  const anders={L:['m/s','s'],T:['m','m/s'],V:['m/s²','m','s'],A:['m/s','N'],F:['J','kg'],E:['N','W'],M:['N','g/cm³'],Rho:['g','cm³'],Vol:['cm²','g/cm³'],Pr:['N','m²'],Ar:['m³','Pa'],Pw:['J','kWh'],U:['A','Ω'],I:['V','W'],R:['V','A'],Freq:['s','m/s'],Pct:['J'],Temp:['J'],Mom:['N','J'],Lad:['A','h'],Nw:['V'],Rs:['Ω','m'],Verg:['cm']}[dim]||[];
   return [...new Set([...zelfde,...anders.filter(e=>EENHEDEN[e])])];
 }
 
@@ -1454,7 +1627,7 @@ export function rekenblad(q,tot,metUitkomst=true){
     return `${sym(d.g)} = ${gegevenTekst(d).replace('vanuit stilstand','0 m/s')}${om&&tot>=4?` = ${nl(om.w)} ${om.naar}`:''}`;
   });
   // een waarde uit Binas verschijnt pas als de leerling hem in het plan heeft opgezocht (na de formulestap)
-  if(tot>=3)binasWaarden(q).forEach(b=>{geg.push(`<span class="sym geg" title="gegeven">${b.sym}</span> = ${nl(b.w)} ${b.e} <span class="bron">(Binas ${b.tabel})</span>`);});
+  if(tot>=3)binasWaarden(q).forEach(b=>{const om=q.omreken.find(o=>o.binas&&o.naar===rekenE(q,b.voor));geg.push(`<span class="sym geg" title="gegeven">${b.sym}</span> = ${nl(b.w)} ${b.e}${om&&tot>=4?` = ${nl(om.w)} ${om.naar}`:''} <span class="bron">(Binas ${b.tabel})</span>`);});
   const gevr=`${sym(q.gevraagd.g,'gevr')} = ? ${q.gevraagd.vrij?'':q.gevraagd.e}`;
   const form=q.keten.map((s,i)=>kleurFormule(FORMULES[s.f].vorm[bk][s.onb],rollen(q,i),s.f));
   let ber=[];
@@ -1545,7 +1718,7 @@ export function kijkFormulesNa(q,gekozen){
 }
 // De delen van de berekening: omrekenen, eventueel tussenuitkomst, uitkomst in de SI-eenheid.
 export function rekenDelen(q){
-  const delen=q.omreken.map((o,i)=>({id:'om'+i,soort:'om',tekst:`${gegevenTekst(q.data[o.i])} in ${o.naar}`,goed:o.w,eh:o.naar}));
+  const delen=q.omreken.map((o,i)=>({id:'om'+i,soort:'om',tekst:`${omTekst(q,o)} in ${o.naar}`,goed:o.w,eh:o.naar}));
   const st=invulStappen(q);
   st.slice(0,-1).forEach(x=>delen.push({id:'tus'+x.i,soort:'tus',tekst:`${GROOTHEDEN[x.onb].html} in ${x.eh}`,goed:x.uit,eh:x.eh}));
   const u=st.at(-1);
@@ -1571,9 +1744,9 @@ export const VRIJ_FOUT={
 const TOK={'v<sub>eind</sub>':'ve','v<sub>e</sub>':'ve','v<sub>begin</sub>':'vb','v<sub>b</sub>':'vb','F<sub>z</sub>':'Fz','Δv':'dv','Δt':'t','ρ':'rho',
   'E<sub>k</sub>':'Ek','E<sub>z</sub>':'Ez','E<sub>nuttig</sub>':'Enut','E<sub>totaal</sub>':'Etot','E<sub>af</sub>':'Eaf','E<sub>op</sub>':'Eop','E<sub>in</sub>':'Ein',
   'T<sub>e</sub>':'Te','T<sub>b</sub>':'Tb','ΔT':'dT','η':'eta','T':'Tt',
-  'F<sub>res</sub>':'F','F<sub>1</sub>':'F1','F<sub>2</sub>':'F2','l<sub>1</sub>':'l1','l<sub>2</sub>':'l2','r<sub>1</sub>':'r1','r<sub>2</sub>':'r2',
+  'F<sub>res</sub>':'F','R<sub>1</sub>':'R1','R<sub>2</sub>':'R2','R<sub>v</sub>':'Rv','R<sub>tot</sub>':'Rtot','N<sub>lin</sub>':'N','F<sub>1</sub>':'F1','F<sub>2</sub>':'F2','l<sub>1</sub>':'l1','l<sub>2</sub>':'l2','r<sub>1</sub>':'r1','r<sub>2</sub>':'r2',
   'U<sub>p</sub>':'Up','U<sub>s</sub>':'Us','n<sub>p</sub>':'np','n<sub>s</sub>':'ns','N<sub>p</sub>':'Np','N<sub>s</sub>':'Ns','λ':'lam','C':'Cap'};
-const TOK_RE=/v<sub>(?:eind|begin|e|b)<\/sub>|F<sub>(?:z|res|1|2)<\/sub>|E<sub>(?:k|z|nuttig|totaal|af|op|in)<\/sub>|T<sub>(?:e|b)<\/sub>|[lr]<sub>[12]<\/sub>|U<sub>[ps]<\/sub>|[nN]<sub>[ps]<\/sub>|Δv|Δt|ΔT|ρ|η|λ|\b[svtaFWmgVpAPEUIRlbhcQfTCM]\b/g;
+const TOK_RE=/v<sub>(?:eind|begin|e|b)<\/sub>|F<sub>(?:z|res|1|2)<\/sub>|E<sub>(?:k|z|nuttig|totaal|af|op|in)<\/sub>|T<sub>(?:e|b)<\/sub>|[lr]<sub>[12]<\/sub>|U<sub>[ps]<\/sub>|[nN]<sub>[ps]<\/sub>|R<sub>(?:1|2|v|tot)<\/sub>|N<sub>lin<\/sub>|Δv|Δt|ΔT|ρ|η|λ|\b[svtaFWmgVpAPEUIRlbhcQfTCM]\b/g;
 // Splitst een formule (html) in tekst en symbolen.
 export function tokens(html,f){
   const out=[];let last=0,eigen=(f&&FORMULES[f]&&FORMULES[f].tok)||{};
@@ -1622,6 +1795,8 @@ export function invulStappen(q){
     return {i,f:s.f,onb:s.onb,links,delen,uit,eh:rekenE(q,s.onb),rol:rollen(q,i)};
   });
 }
+// Tekst van een waarde die omgerekend moet worden (een gegeven uit de tekst of een waarde uit Binas).
+export const omTekst=(q,o)=>o.tekst??gegevenTekst(q.data[o.i]);
 // Staan de gegevens al in de goede eenheid? (zo niet: eerst omrekenen)
 export const moetOmrekenen=q=>q.omreken.length>0;
 

@@ -85,7 +85,7 @@ test('foutsoorten worden herkend',()=>{
   K.zetToeval(()=>0.01);
   // eerste beweger + set: m, s, m/s; onbekende v
   let q;
-  for(let i=0;i<200;i++){K.zetToeval(Math.random);q=K.maakVraag('snelheid','kb',{onb:'v'});if(q.omreken.length&&q.data.some(d=>d.e==='min')&&q.gevraagd.e==='m/s')break;}
+  for(let i=0;i<200;i++){K.zetToeval(Math.random);q=K.maakVraag('snelheid','kb',{onb:'v'});if(q.omreken.length&&q.data.some(d=>d.e==='min')&&q.gevraagd.e==='m/s'&&!K.dichtbij(q.antwoord,1))break;} // bij v = 1 m/s is t/s toevallig goed
   const s=q.data.find(d=>d.g==='s'),t=q.data.find(d=>d.g==='t');
   assert.equal(K.kijkAntwoordNa(q,String(s.w/t.w),'m/s').soort,'niet-omgerekend');
   assert.equal(K.kijkAntwoordNa(q,'5','').soort,'geen-eenheid');
@@ -119,7 +119,7 @@ test('het rekenblad verklapt het antwoord niet voordat de leerling het geeft',()
     for(let tot=0;tot<=3;tot++){
       const blad=K.rekenblad(q,tot).map(r=>r.regels.join(' ')).join(' ');
       // het antwoord mag alleen voorkomen als het toevallig ook een gegeven is
-      if(!q.data.some(d=>K.nl(d.w)===ant)&&!(q.constanten||[]).some(c=>K.nl(K.constante(c,nv).w)===ant))
+      if(!q.data.some(d=>K.nl(d.w)===ant)&&!K.binasWaarden(q).some(b=>K.nl(b.w)===ant))
         assert.ok(!blad.includes(`= ${ant} ${q.gevraagd.e}`),`verklapt bij stap ${tot}: ${blad}`);
     }
     assert.equal(K.rekenblad(q,5).at(-1).regels.length,1);
@@ -298,4 +298,34 @@ test('derde reeks: kracht, moment, lading, transformator, golven en lenzen',()=>
   q=K.maakVraag('transformator','gt',{onb:'Us'});
   const y={};q.data.forEach(d=>{if(d.g)y[d.g]=d.w;});
   assert.equal(K.kijkAntwoordNa(q,String(y.Up*y.np/y.ns),'V').soort,'verhouding');
+});
+
+test('vierde reeks: schakelingen, draadweerstand, vloeistofdruk, P = F · v en vergroting',()=>{
+  assert.equal(K.beschikbaar('schakeling','bb'),true);
+  assert.equal(K.beschikbaar('draad','bb'),false);
+  assert.equal(K.beschikbaar('vloeistofdruk','bb'),false);
+  assert.equal(K.isExamen('vloeistofdruk','havo'),false);
+  assert.equal(K.isExamen('draad','havo'),true);
+  // basis: alleen serie
+  for(let i=0;i<100;i++)assert.equal(K.maakVraag('schakeling','bb').keten[0].f,'serie');
+  // havo/vwo schrijft R_tot, vmbo R_v
+  for(let i=0;i<50;i++){const q=K.maakVraag('schakeling','vwo');assert.ok(!q.data.some(d=>d.g==='Rv')&&q.keten[0].onb!=='Rv');}
+  // ρ in de draadformule is de soortelijke weerstand, in vloeistofdruk de dichtheid
+  assert.deepEqual(K.tokens('R = ρ · l / A','draad').filter(t=>t.t==='sym').map(t=>t.key),['R','rhoR','l','A']);
+  assert.deepEqual(K.tokens('p = ρ · g · h','vloeistofdruk').filter(t=>t.t==='sym').map(t=>t.key),['p','rho','g','h']);
+  // soortelijke weerstand en dichtheid uit de eigen Binas
+  assert.equal(K.soortelijkeWeerstand('koper','gt').tabel,'tabel 15');
+  assert.equal(K.soortelijkeWeerstand('koper','havo').tabel,'tabel 8');
+  assert.ok(K.dichtbij(K.naarSI(K.soortelijkeWeerstand('koper','havo').w,'Ω·m'),K.naarSI(0.017,'Ω·mm²/m'),1e-9));
+  assert.equal(K.vloeistofDichtheid('water','kb').e,'g/cm³');
+  // vloeistofdruk bij kgt: ρ uit Binas in g/cm³, rekenen in kg/m³
+  const q=K.maakVraag('vloeistofdruk','gt',{onb:'p'});
+  assert.equal(K.rekenE(q,'rho'),'kg/m³');
+  // havo/vwo: P = F · v komt voor bij vermogen
+  let gevonden=false;for(let i=0;i<200&&!gevonden;i++)gevonden=K.maakVraag('vermogen','havo').keten[0].f==='vermogenFv';
+  assert.ok(gevonden);
+  for(let i=0;i<200;i++)assert.notEqual(K.maakVraag('vermogen','gt').keten[0].f,'vermogenFv');
+  // vergroting
+  const v=K.maakVraag('lens','gt',{onb:'N'});
+  assert.equal(v.keten.at(-1).f,'vergroting');
 });
