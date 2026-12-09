@@ -62,10 +62,12 @@ export const EENHEDEN={
   '°':{dim:'Hk',f:1},
   // impuls (havo/vwo 35A3, kolom overige)
   'kg·m/s':{dim:'Imp',f:1},
+  // aantal tanden van een tandwiel (kgt tabel 7 nr. 7)
+  'tanden':{dim:'Tnd',f:1},
 };
-export const SI={L:'m',T:'s',V:'m/s',A:'m/s²',F:'N',E:'J',M:'kg',Temp:'°C',Rho:'kg/m³',Vol:'m³',Ar:'m²',Pr:'Pa',Pw:'W',U:'V',I:'A',R:'Ω',C:'J/(kg·K)',Freq:'Hz',Pct:'%',Mom:'Nm',Lad:'C',Nw:'windingen',Rs:'Ω·m',Verg:'×',RV:'J/m³',Rm:'J/kg',Vc:'N/m',Gc:'N·m²/kg²',Tr:'omw/min',Hk:'°',Imp:'kg·m/s'};
+export const SI={L:'m',T:'s',V:'m/s',A:'m/s²',F:'N',E:'J',M:'kg',Temp:'°C',Rho:'kg/m³',Vol:'m³',Ar:'m²',Pr:'Pa',Pw:'W',U:'V',I:'A',R:'Ω',C:'J/(kg·K)',Freq:'Hz',Pct:'%',Mom:'Nm',Lad:'C',Nw:'windingen',Rs:'Ω·m',Verg:'×',RV:'J/m³',Rm:'J/kg',Vc:'N/m',Gc:'N·m²/kg²',Tr:'omw/min',Hk:'°',Imp:'kg·m/s',Tnd:'tanden'};
 // Namen van de soorten eenheden (voor de keuzelijst met groepen)
-export const DIMNAAM={L:'lengte',T:'tijd',V:'snelheid',A:'versnelling',F:'kracht',E:'energie',M:'massa',Temp:'temperatuur',Rho:'dichtheid',Vol:'volume',Ar:'oppervlakte',Pr:'druk',Pw:'vermogen',U:'spanning',I:'stroomsterkte',R:'weerstand',C:'soortelijke warmte',Freq:'frequentie',Pct:'rendement',Mom:'moment',Lad:'lading en capaciteit',Nw:'aantal windingen',Rs:'soortelijke weerstand',Verg:'vergroting',RV:'stookwaarde per volume',Rm:'stookwaarde per massa',Vc:'veerconstante',Gc:'gravitatieconstante',Tr:'toerental',Hk:'hoek',Imp:'impuls'};
+export const DIMNAAM={L:'lengte',T:'tijd',V:'snelheid',A:'versnelling',F:'kracht',E:'energie',M:'massa',Temp:'temperatuur',Rho:'dichtheid',Vol:'volume',Ar:'oppervlakte',Pr:'druk',Pw:'vermogen',U:'spanning',I:'stroomsterkte',R:'weerstand',C:'soortelijke warmte',Freq:'frequentie',Pct:'rendement',Mom:'moment',Lad:'lading en capaciteit',Nw:'aantal windingen',Rs:'soortelijke weerstand',Verg:'vergroting',RV:'stookwaarde per volume',Rm:'stookwaarde per massa',Vc:'veerconstante',Gc:'gravitatieconstante',Tr:'toerental',Hk:'hoek',Imp:'impuls',Tnd:'aantal tanden'};
 export const naarSI=(w,e)=>w*EENHEDEN[e].f;
 export const vanSI=(w,e)=>w/EENHEDEN[e].f;
 
@@ -159,6 +161,13 @@ export const GROOTHEDEN={
   Fmpz:{naam:'middelpuntzoekende kracht',sym:'Fmpz',html:'F<sub>mpz</sub>',dim:'F'},
   Ev:{naam:'veerenergie',sym:'Ev',html:'E<sub>v</sub>',dim:'E'},
   pi:{naam:'impuls',sym:'p',html:'p',dim:'Imp'},
+  // tandwieloverbrenging (kgt tabel 7 nr. 7): n₁ · d₁ = n₂ · d₂ en n₁ · z₁ = n₂ · z₂
+  n1:{naam:'toerental 1 (aandrijvend)',sym:'n1',html:'n<sub>1</sub>',dim:'Tr'},
+  n2:{naam:'toerental 2 (aangedreven)',sym:'n2',html:'n<sub>2</sub>',dim:'Tr'},
+  d1:{naam:'diameter 1 (aandrijvend)',sym:'d1',html:'d<sub>1</sub>',dim:'L'},
+  d2:{naam:'diameter 2 (aangedreven)',sym:'d2',html:'d<sub>2</sub>',dim:'L'},
+  z1:{naam:'aantal tanden 1 (aandrijvend)',sym:'z1',html:'z<sub>1</sub>',dim:'Tnd'},
+  z2:{naam:'aantal tanden 2 (aangedreven)',sym:'z2',html:'z<sub>2</sub>',dim:'Tnd'},
 };
 // Symbolen die bij twee grootheden horen (T, f, v, b, Q): in een keuzelijst staat dan altijd de naam erbij.
 export const DUBBEL=(()=>{const n={};Object.values(GROOTHEDEN).forEach(g=>n[g.sym]=(n[g.sym]||0)+1);return new Set(Object.keys(GROOTHEDEN).filter(k=>n[GROOTHEDEN[k].sym]>1));})();
@@ -539,6 +548,21 @@ Object.assign(FORMULES,{
     vorm:{b7:{pi:'p = m · v',m:'m = p / v',v:'v = p / m'}},
     fout:{b7:['p = m / v','m = p · v','v = m / p']},
     los:{pi:x=>x.m*x.v,m:x=>x.pi/x.v,v:x=>x.pi/x.m},binas:{b7:'tabel 35A3'},examen:{b7:'overige'}},
+});
+
+// Achtste reeks: tandwieloverbrenging (alleen kgt, tabel 7 nr. 7; op de pagina gecontroleerd). z = aantal tanden.
+const sb=(a,i)=>`${a}<sub>${i}</sub>`;
+Object.assign(FORMULES,{
+  tandwielZ:{naam:'tandwieloverbrenging (tanden)',vars:['n1','n2','z1','z2'],basis:'n2',
+    kaart:{kgt:`${sb('n',1)} · ${sb('z',1)} = ${sb('n',2)} · ${sb('z',2)}`},
+    vorm:{kgt:{n2:`${sb('n',2)} = ${sb('n',1)} · ${sb('z',1)} / ${sb('z',2)}`,n1:`${sb('n',1)} = ${sb('n',2)} · ${sb('z',2)} / ${sb('z',1)}`,z2:`${sb('z',2)} = ${sb('n',1)} · ${sb('z',1)} / ${sb('n',2)}`}},
+    fout:{kgt:[`${sb('n',2)} = ${sb('n',1)} · ${sb('z',2)} / ${sb('z',1)}`,`${sb('n',2)} = ${sb('z',1)} / (${sb('n',1)} · ${sb('z',2)})`,`${sb('z',2)} = ${sb('n',2)} · ${sb('z',1)} / ${sb('n',1)}`]},
+    los:{n2:x=>x.n1*x.z1/x.z2,n1:x=>x.n2*x.z2/x.z1,z2:x=>x.n1*x.z1/x.n2},binas:{kgt:'tabel 7, nr. 7'},examen:{}},
+  tandwielD:{naam:'overbrenging met een riem of ketting (diameter)',vars:['n1','n2','d1','d2'],basis:'n2',
+    kaart:{kgt:`${sb('n',1)} · ${sb('d',1)} = ${sb('n',2)} · ${sb('d',2)}`},
+    vorm:{kgt:{n2:`${sb('n',2)} = ${sb('n',1)} · ${sb('d',1)} / ${sb('d',2)}`,n1:`${sb('n',1)} = ${sb('n',2)} · ${sb('d',2)} / ${sb('d',1)}`,d2:`${sb('d',2)} = ${sb('n',1)} · ${sb('d',1)} / ${sb('n',2)}`}},
+    fout:{kgt:[`${sb('n',2)} = ${sb('n',1)} · ${sb('d',2)} / ${sb('d',1)}`,`${sb('n',2)} = ${sb('d',1)} / (${sb('n',1)} · ${sb('d',2)})`,`${sb('d',2)} = ${sb('n',2)} · ${sb('d',1)} / ${sb('n',1)}`]},
+    los:{n2:x=>x.n1*x.d1/x.d2,n1:x=>x.n2*x.d2/x.d1,d2:x=>x.n1*x.d1/x.n2},binas:{kgt:'tabel 7, nr. 7'},examen:{}},
 });
 // Staat deze formule in de Binas van dit niveau?
 export const inBinas=(f,nv)=>!!FORMULES[f].vorm[niveau(nv).binas];
@@ -1834,6 +1858,48 @@ function genImpuls(nv,onb){
   return maakOpgave({familie:'impuls',nv,zin,data,onb,vraagzin:vraag,gevraagdE:{pi:'kg·m/s',m:S.me,v:S.ve}[onb],keten:[{f:'impuls',onb}],invul:{}});
 }
 
+/* ---------- tandwieloverbrenging (kgt tabel 7 nr. 7): n₁ · z₁ = n₂ · z₂ en n₁ · d₁ = n₂ · d₂ ---------- */
+const TANDWIELEN=[
+  {soort:'z',intro:'Emma fietst naar school.',een:'het voortandwiel',twee:'het achtertandwiel',n2naam:'het achterwiel',z1:[38,48,2],z2:[14,24,2],n1:[60,90,5],fiets:true,
+    z1t:'Het voortandwiel heeft {z1}.',z2t:'Het achtertandwiel heeft {z2}.',n1t:'Emma trapt met {n1}.',n2t:'Het achterwiel draait met {n2}.',
+    sterk:[['De ketting is {k} lang.','cm',100,120,5],['Emma fietst {k} naar school.','km',3,8]]},
+  {soort:'z',intro:'Met een handboor maak je een gat in een plank.',een:'het grote tandwiel',twee:'het kleine tandwiel',n2naam:'de boor',z1:[48,60,4],z2:[12,16,2],n1:[60,120,10],
+    z1t:'Het grote tandwiel aan de slinger heeft {z1}.',z2t:'Het kleine tandwiel aan de boor heeft {z2}.',n1t:'Je draait de slinger met {n1}.',n2t:'De boor draait met {n2}.',
+    sterk:[['De plank is {k} dik.','cm',2,4],['Het gat moet {k} diep worden.','mm',15,30,5]]},
+  {soort:'d',intro:'Een kolomboormachine heeft een V-snaar tussen de motor en de boorspil.',een:'de schijf op de motor',twee:'de schijf op de boorspil',n1naam:'de motor',n2naam:'de boorspil',d1:[6,10,1],d2:[8,16,2],n1:[1400,1400],
+    d1t:'De schijf op de motor heeft een diameter van {d1}.',d2t:'De schijf op de boorspil heeft een diameter van {d2}.',n1t:'De motor draait met {n1}.',n2t:'De boorspil draait met {n2}.',
+    sterk:[['De motor heeft een vermogen van {k}.','W',350,550,50],['De boor heeft een diameter van {k}.','mm',6,12]]},
+  {soort:'d',intro:'In een wasmachine drijft een riem de trommel aan.',een:'de schijf op de motor',twee:'de schijf op de trommel',n1naam:'de motor',n2naam:'de trommel',d1:[4,6,1],d2:[28,34,2],n1:[8000,12000,500],
+    d1t:'De schijf op de motor heeft een diameter van {d1}.',d2t:'De schijf op de trommel heeft een diameter van {d2}.',n1t:'Bij het centrifugeren draait de motor met {n1}.',n2t:'De trommel draait met {n2}.',
+    sterk:[['Er zit {k} was in de trommel.','kg',4,8],['Het programma duurt nog {k}.','min',10,20,5]]},
+];
+function genTandwiel(nv,onb){
+  const S=kies(TANDWIELEN),z=S.soort==='z',k1=z?'z1':'d1',k2=z?'z2':'d2',e=z?'tanden':'cm';
+  if(!['n2','n1',k2].includes(onb))onb=kies(['n2','n2','n1',k2]);
+  // zoek nette getallen: het toerental van het tweede wiel is een heel getal
+  let a1,a2,n1,n2;
+  for(let i=0;i<60;i++){a1=tussen(S[k1][0],S[k1][1],S[k1][2]||1);a2=tussen(S[k2][0],S[k2][1],S[k2][2]||1);n1=tussen(S.n1[0],S.n1[1],S.n1[2]||1);n2=n1*a1/a2;if(a1!==a2&&Math.abs(n2-Math.round(n2))<1e-9)break;}
+  n2=rond(n2,1);
+  // fiets (vanaf gl/tl): daarna de snelheid met de omtreksnelheid
+  const keten=S.fiets&&onb==='n2'&&vanaf(nv,'gt')&&rand()<0.5;
+  const vals={[k1]:{w:a1,e,g:k1},[k2]:{w:a2,e,g:k2},n1:{w:n1,e:'omw/min',g:'n1'},n2:{w:n2,e:'omw/min',g:'n2'}};
+  const welke={n2:[k1,k2,'n1'],n1:[k1,k2,'n2'],[k2]:[k1,'n1','n2']}[onb];
+  const data=[],zin=[S.intro];
+  for(const k of welke){data.push(vals[k]);zin.push(S[k+'t'].replace(`{${k}}`,`{${data.length-1}}`));}
+  const reken={n1:'omw/min',n2:'omw/min',[k1]:e,[k2]:e};
+  if(keten){
+    const dW=tussen(66,70,2);data.push({w:dW,e:'cm',g:'d'});zin.push(`Het achterwiel heeft een diameter van {${data.length-1}}.`);
+    sterkeAfleider(nv,data,zin,S.sterk);
+    return maakOpgave({familie:'tandwiel',nv,zin,data,onb:'v',vraagzin:'Bereken hoe snel Emma fietst',gevraagdE:'km/h',
+      keten:[{f:'tandwielZ',onb:'n2'},{f:'omtrek',onb:'v'}],invul:{n:'n2'},reken:{...reken,n:'omw/min',d:'m',v:'m/s'}});
+  }
+  sterkeAfleider(nv,data,zin,S.sterk);
+  const vraag={n2:`Bereken het toerental van ${S.n2naam||S.twee}`,n1:`Bereken het toerental van ${S.n1naam||S.een}`,
+    [k2]:z?`Bereken hoeveel tanden ${S.twee} heeft`:`Bereken de diameter van ${S.twee}`}[onb];
+  return maakOpgave({familie:'tandwiel',nv,zin,data,onb,vraagzin:vraag,gevraagdE:{n2:'omw/min',n1:'omw/min',[k2]:e}[onb],
+    keten:[{f:z?'tandwielZ':'tandwielD',onb}],invul:{},reken,vrij:onb==='z2'});
+}
+
 function maakOpgave(o){
   const q0={reken:o.reken||null};
   const RE=k=>rekenE(q0,k);
@@ -1893,6 +1959,7 @@ export const FAMILIES=[
   {id:'veerenergie',titel:'Veerenergie',formule:'veerEnergie',desc:'Energie in een ingedrukte veer. Soms wordt die bewegingsenergie.',gen:genVeerEnergie},
   {id:'massaveer',titel:'Massa-veersysteem',formule:'massaVeer',desc:'Trillingstijd van een massa aan een veer.',gen:genMassaVeer},
   {id:'impuls',titel:'Impuls',formule:'impuls',desc:'Massa maal snelheid.',gen:genImpuls},
+  {id:'tandwiel',titel:'Tandwielen en riemen',formule:'tandwielZ',desc:'Toerental bij tandwielen, een ketting of een riem.',gen:genTandwiel},
 ];
 // Kan dit onderwerp op dit niveau? (warmte en E_k/E_z staan niet in de basis-Binas)
 export const beschikbaar=(fam,nv)=>{const f=FAMILIES.find(x=>x.id===fam);return !f||inBinas(f.formule,nv);};
@@ -1936,7 +2003,8 @@ export function groothedenKeuze(q){
     chemisch:['Ech','rV','rm','V','m','eta','Enut','Ein','t'],veer:['Cv','F','Fz','u','m','l'],gravitatie:['Fg','m','Mp','r','G','v','t'],boyle:['p1','p2','V1','V2','T'],
     eenparig:['s','vb','ve','a','t','v','m'],omtrek:['v','d','n','f','l','t'],
     arbeidHoek:['W','F','s','alfa','Fz','m','t'],
-    cirkel:['v','rc','To','Fmpz','m','s','t'],veerenergie:['Ev','Cv','u','F','Ek','m','v'],massaveer:['Tt','f','m','Cv','u','F'],impuls:['pi','m','v','Ek','F','t']}[q.familie];
+    cirkel:['v','rc','To','Fmpz','m','s','t'],veerenergie:['Ev','Cv','u','F','Ek','m','v'],massaveer:['Tt','f','m','Cv','u','F'],impuls:['pi','m','v','Ek','F','t'],
+    tandwiel:['n1','n2','z1','z2','d1','d2','d','v','t']}[q.familie];
   // havo/vwo schrijft r, N en Q waar de vmbo-Binas l, n en C schrijft
   if(niveau(q.nv).binas==='b7'){const om={l1:'r1',l2:'r2',np:'Np',ns:'Ns',Cap:'Ql',Rv:'Rtot'};basis.forEach((k,i)=>{if(om[k])basis[i]=om[k];});}
   if(q.familie==='rendement'){const bk=niveau(q.nv).binas;basis.push(...{basis:['Enut','Etot'],kgt:['Eaf','Eop'],b7:['Enut','Ein']}[bk]);}
@@ -1960,7 +2028,7 @@ export function formuleKeuzes(q,stap,metAndere=true){
 export function eenheidKeuze(q){
   const dim=GROOTHEDEN[q.gevraagd.g].dim;
   const zelfde=Object.keys(EENHEDEN).filter(e=>EENHEDEN[e].dim===dim);
-  const anders={L:['m/s','s'],T:['m','m/s'],V:['m/s²','m','s'],A:['m/s','N'],F:['J','kg'],E:['N','W'],M:['N','g/cm³'],Rho:['g','cm³'],Vol:['cm²','g/cm³'],Pr:['N','m²'],Ar:['m³','Pa'],Pw:['J','kWh'],U:['A','Ω'],I:['V','W'],R:['V','A'],Freq:['s','m/s'],Pct:['J'],Temp:['J'],Mom:['N','J'],Lad:['A','h'],Nw:['V'],Rs:['Ω','m'],Verg:['cm'],RV:['J','m³'],Rm:['J','kg'],Vc:['N','m'],Gc:['N','kg'],Tr:['Hz','s'],Imp:['N','J','m/s']}[dim]||[];
+  const anders={L:['m/s','s'],T:['m','m/s'],V:['m/s²','m','s'],A:['m/s','N'],F:['J','kg'],E:['N','W'],M:['N','g/cm³'],Rho:['g','cm³'],Vol:['cm²','g/cm³'],Pr:['N','m²'],Ar:['m³','Pa'],Pw:['J','kWh'],U:['A','Ω'],I:['V','W'],R:['V','A'],Freq:['s','m/s'],Pct:['J'],Temp:['J'],Mom:['N','J'],Lad:['A','h'],Nw:['V'],Rs:['Ω','m'],Verg:['cm'],RV:['J','m³'],Rm:['J','kg'],Vc:['N','m'],Gc:['N','kg'],Tr:['Hz','s'],Imp:['N','J','m/s'],Tnd:['omw/min','cm']}[dim]||[];
   return [...new Set([...zelfde,...anders.filter(e=>EENHEDEN[e])])];
 }
 
@@ -2198,8 +2266,9 @@ const TOK={'v<sub>eind</sub>':'ve','v<sub>e</sub>':'ve','v<sub>begin</sub>':'vb'
   'E<sub>k</sub>':'Ek','E<sub>z</sub>':'Ez','E<sub>nuttig</sub>':'Enut','E<sub>totaal</sub>':'Etot','E<sub>af</sub>':'Eaf','E<sub>op</sub>':'Eop','E<sub>in</sub>':'Ein',
   'T<sub>e</sub>':'Te','T<sub>b</sub>':'Tb','ΔT':'dT','η':'eta','T':'Tt',
   'F<sub>res</sub>':'F','F<sub>g</sub>':'Fg','E<sub>ch</sub>':'Ech','r<sub>V</sub>':'rV','r<sub>m</sub>':'rm','p<sub>1</sub>':'p1','p<sub>2</sub>':'p2','V<sub>1</sub>':'V1','V<sub>2</sub>':'V2','R<sub>1</sub>':'R1','R<sub>2</sub>':'R2','R<sub>v</sub>':'Rv','R<sub>tot</sub>':'Rtot','N<sub>lin</sub>':'N','F<sub>1</sub>':'F1','F<sub>2</sub>':'F2','l<sub>1</sub>':'l1','l<sub>2</sub>':'l2','r<sub>1</sub>':'r1','r<sub>2</sub>':'r2',
-  'U<sub>p</sub>':'Up','U<sub>s</sub>':'Us','n<sub>p</sub>':'np','n<sub>s</sub>':'ns','N<sub>p</sub>':'Np','N<sub>s</sub>':'Ns','λ':'lam','C':'Cap','α':'alfa','F<sub>mpz</sub>':'Fmpz','E<sub>v</sub>':'Ev'};
-const TOK_RE=/v<sub>(?:eind|begin|e|b)<\/sub>|F<sub>(?:z|res|1|2|g|mpz)<\/sub>|E<sub>(?:k|z|nuttig|totaal|af|op|in|ch|v)<\/sub>|r<sub>[Vm]<\/sub>|[pV]<sub>[12]<\/sub>|T<sub>(?:e|b)<\/sub>|[lr]<sub>[12]<\/sub>|U<sub>[ps]<\/sub>|[nN]<sub>[ps]<\/sub>|R<sub>(?:1|2|v|tot)<\/sub>|N<sub>lin<\/sub>|Δv|Δt|ΔT|ρ|η|λ|α|\b[svtaFWmgVpAPEUIRlbhcQfTCMGurdn]\b/g;
+  'U<sub>p</sub>':'Up','U<sub>s</sub>':'Us','n<sub>p</sub>':'np','n<sub>s</sub>':'ns','N<sub>p</sub>':'Np','N<sub>s</sub>':'Ns','λ':'lam','C':'Cap','α':'alfa','F<sub>mpz</sub>':'Fmpz','E<sub>v</sub>':'Ev',
+  'n<sub>1</sub>':'n1','n<sub>2</sub>':'n2','d<sub>1</sub>':'d1','d<sub>2</sub>':'d2','z<sub>1</sub>':'z1','z<sub>2</sub>':'z2'};
+const TOK_RE=/v<sub>(?:eind|begin|e|b)<\/sub>|F<sub>(?:z|res|1|2|g|mpz)<\/sub>|E<sub>(?:k|z|nuttig|totaal|af|op|in|ch|v)<\/sub>|r<sub>[Vm]<\/sub>|[pV]<sub>[12]<\/sub>|T<sub>(?:e|b)<\/sub>|[lr]<sub>[12]<\/sub>|U<sub>[ps]<\/sub>|[nN]<sub>[ps]<\/sub>|[ndz]<sub>[12]<\/sub>|R<sub>(?:1|2|v|tot)<\/sub>|N<sub>lin<\/sub>|Δv|Δt|ΔT|ρ|η|λ|α|\b[svtaFWmgVpAPEUIRlbhcQfTCMGurdn]\b/g;
 // Splitst een formule (html) in tekst en symbolen.
 export function tokens(html,f){
   const out=[];let last=0,eigen=(f&&FORMULES[f]&&FORMULES[f].tok)||{};
