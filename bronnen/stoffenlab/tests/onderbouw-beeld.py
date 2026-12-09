@@ -55,7 +55,7 @@ with sync_playwright() as pw:
         p.locator('.ob-kijk summary').click()
         foto(p.locator('.ob-kijk img'))
         ga('oopl')
-        foto(p.locator('#view .ob-praktijk img'))
+        foto(p.locator('#view .ob-droog img'))
         shot('zandzout')
         p.locator('#ovol').click()
         expect(p.locator('[data-ob-oplossen=helder]')).to_be_visible()

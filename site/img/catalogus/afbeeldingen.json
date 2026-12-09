@@ -5855,8 +5855,12 @@
     "weergave": null,
     "beschrijving": "Close-up van een maatcilinder van 10 ml (schaalverdeling 0,2 ml) met een kleurloze vloeistof en zichtbare meniscus, hoog gevuld.",
     "bijschrift": "Maatcilinder van 10 ml met vloeistof. Lees af onder aan de meniscus, op ooghoogte.",
-    "geschikte_labs": [],
-    "gebruikt_in": [],
+    "geschikte_labs": [
+      "stoffenlab"
+    ],
+    "gebruikt_in": [
+      "stoffenlab"
+    ],
     "onderwijsniveau": [
       "vmbo"
     ],
@@ -7997,5 +8001,124 @@
     "licentie": "Rechtenvrij volgens JT (aangeleverd 20-11-2026)",
     "licentiestatus": "aangeleverd_rechtenvrij",
     "didactisch_gebruik": "Vergelijking: veel leerlingen in een kleine ruimte. Hoe kleiner de ruimte, hoe hoger de \"concentratie\" leerlingen."
+  },
+  {
+    "id": "zand-zout-droog-mengsel",
+    "onderwerp": "zand en zout",
+    "categorie": "mengsels",
+    "bestandsnaam": "zand-zout-droog-mengsel.webp",
+    "pad": "img/mengsels/praktijkillustraties/zand-zout-droog-mengsel.webp",
+    "type": "foto",
+    "weergave": null,
+    "beschrijving": "Een glazen schaaltje met grof wit zout gemengd tussen fijne beige zandkorrels.",
+    "bijschrift": "Droog zand en zout herkennen. De afbeelding toont geen exacte korrelgrootte of mengverhouding. Gegenereerde praktijkillustratie.",
+    "geschikte_labs": [
+      "stoffenlab",
+      "scheidingslab"
+    ],
+    "gebruikt_in": [
+      "stoffenlab"
+    ],
+    "onderwijsniveau": [
+      "vmbo"
+    ],
+    "status": "goedgekeurd",
+    "goedkeuring": "Inhoudelijke herkenningscontrole voor Stoffen onderbouw, 9 december 2026: vorm en onderlinge positie visueel gecontroleerd. De vrijgave geldt alleen voor herkenning met bijschrift, niet voor metingen of als uitvoeringsinstructie.",
+    "opmerkingen": "Fotorealistische AI-praktijkillustratie voor Oefenlab, geen bronfoto of officieel meetbeeld. Niet automatisch kiezen boven bestaande goedgekeurde bronfoto’s.",
+    "voorkeur": -8,
+    "breedte": 840,
+    "hoogte": 560,
+    "bronbestand": "Stoffen-onderbouw-zand-zout-droog-mengsel.png",
+    "bron_sha256": "0fc4fecec0fc9e3a72f42dc8516ca430d0a956f6bc773d43a48340b91b01b9f1",
+    "bronstatus": "gegenereerd_voor_oefenlab",
+    "zoektermen": [
+      "zand-zout-droog-mengsel",
+      "zand",
+      "keukenzout",
+      "droog mengsel",
+      "zand-zout"
+    ],
+    "licentie": null,
+    "licentiestatus": "niet_vastgelegd",
+    "didactisch_gebruik": "Droog zand en zout herkennen. De afbeelding toont geen exacte korrelgrootte of mengverhouding."
+  },
+  {
+    "id": "stoffenlab-digitale-labweegschaal",
+    "onderwerp": "weegschaal",
+    "categorie": "meten",
+    "bestandsnaam": "stoffenlab-digitale-labweegschaal.webp",
+    "pad": "img/meten/praktijkillustraties/stoffenlab-digitale-labweegschaal.webp",
+    "type": "foto",
+    "weergave": null,
+    "beschrijving": "Een glazen bekerglas met water staat op het metalen plateau van een digitale laboratoriumweegschaal.",
+    "bijschrift": "Herkennen van een weegschaal en de plaats van het bekerglas. Gebruik het model voor aflezen, tarra en massa. Gegenereerde praktijkillustratie.",
+    "geschikte_labs": [
+      "stoffenlab",
+      "nask-startlab"
+    ],
+    "gebruikt_in": [
+      "stoffenlab"
+    ],
+    "onderwijsniveau": [
+      "vmbo"
+    ],
+    "status": "goedgekeurd",
+    "goedkeuring": "Inhoudelijke herkenningscontrole voor Stoffen onderbouw, 9 december 2026: vorm en onderlinge positie visueel gecontroleerd. De vrijgave geldt alleen voor herkenning met bijschrift, niet voor metingen of als uitvoeringsinstructie.",
+    "opmerkingen": "Fotorealistische AI-praktijkillustratie voor Oefenlab, geen bronfoto of officieel meetbeeld. Niet automatisch kiezen boven bestaande goedgekeurde bronfoto’s.",
+    "voorkeur": -8,
+    "breedte": 840,
+    "hoogte": 560,
+    "bronbestand": "Stoffen-onderbouw-stoffenlab-digitale-labweegschaal.png",
+    "bron_sha256": "bfb9412bfb6288d2e92eacfe40cd213f4c30185046276c10d475a3502cd541a5",
+    "bronstatus": "gegenereerd_voor_oefenlab",
+    "zoektermen": [
+      "stoffenlab-digitale-labweegschaal",
+      "digitale weegschaal",
+      "massa",
+      "tarra",
+      "bekerglas"
+    ],
+    "licentie": null,
+    "licentiestatus": "niet_vastgelegd",
+    "didactisch_gebruik": "Herkennen van een weegschaal en de plaats van het bekerglas. Gebruik het model voor aflezen, tarra en massa."
+  },
+  {
+    "id": "kogel-en-ring-herkenning",
+    "onderwerp": "kogel en ring",
+    "categorie": "proefopstellingen",
+    "bestandsnaam": "kogel-en-ring-herkenning.webp",
+    "pad": "img/proefopstellingen/praktijkillustraties/kogel-en-ring-herkenning.webp",
+    "type": "foto",
+    "weergave": null,
+    "beschrijving": "Een stalen kogel bevindt zich boven de opening van een messing ring. Beide hebben een eigen handgreep.",
+    "bijschrift": "Herkennen van de kogel-en-ringopstelling. Gebruik het model voor koud en warm; beeld en uitzetting zijn niet op schaal. Gegenereerde praktijkillustratie.",
+    "geschikte_labs": [
+      "stoffenlab"
+    ],
+    "gebruikt_in": [
+      "stoffenlab"
+    ],
+    "onderwijsniveau": [
+      "vmbo"
+    ],
+    "status": "goedgekeurd",
+    "goedkeuring": "Inhoudelijke herkenningscontrole voor Stoffen onderbouw, 9 december 2026: vorm en onderlinge positie visueel gecontroleerd. De vrijgave geldt alleen voor herkenning met bijschrift, niet voor metingen of als uitvoeringsinstructie.",
+    "opmerkingen": "Fotorealistische AI-praktijkillustratie voor Oefenlab, geen bronfoto of officieel meetbeeld. Niet automatisch kiezen boven bestaande goedgekeurde bronfoto’s.",
+    "voorkeur": -8,
+    "breedte": 840,
+    "hoogte": 560,
+    "bronbestand": "Stoffen-onderbouw-kogel-en-ring-herkenning.png",
+    "bron_sha256": "09f5c53bcb213635a937d3b9a1812bee3023e2ca27fdebba6a18105ea2190843",
+    "bronstatus": "gegenereerd_voor_oefenlab",
+    "zoektermen": [
+      "kogel-en-ring-herkenning",
+      "kogel-en-ringproef",
+      "uitzetten",
+      "Gravesande",
+      "dichtheid"
+    ],
+    "licentie": null,
+    "licentiestatus": "niet_vastgelegd",
+    "didactisch_gebruik": "Herkennen van de kogel-en-ringopstelling. Gebruik het model voor koud en warm; beeld en uitzetting zijn niet op schaal."
   }
 ]

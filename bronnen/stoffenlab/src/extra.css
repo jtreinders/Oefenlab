@@ -121,3 +121,8 @@ span.vtk,span.vta{padding:0 4px;border-radius:4px}
 .ob-kijk{margin-top:.65rem}
 .ob-kijk summary{cursor:pointer;min-height:44px;display:list-item;padding:.55rem .1rem;font-weight:700}
 .ob-kijk[open]{margin-bottom:.55rem}
+
+.ob-droog:has(.ol-afbeelding-host:not([hidden])) > .svgwrap{display:none}
+.ob-droog{width:100%;display:grid;place-items:center}
+.ob-droog .ol-afbeelding{width:min(100%,520px)}
+.ob-droog .ol-afbeelding img,.ob-kijk .ol-afbeelding img{max-height:360px;object-fit:contain}

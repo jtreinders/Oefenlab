@@ -1981,6 +1981,36 @@
       "bronpakket": "concentratie-jt-20261120",
       "sha256": "68b87f575ffd33151215e34909fa2566263fb74596c927ddd07e6d032c35b220",
       "webp_sha256": "ba8e462c7feb1dca4d337f8940a0c28573cec086d81e4735af7517fbe74b734a"
+    },
+    {
+      "id": "zand-zout-droog-mengsel",
+      "bestand": "Stoffen-onderbouw-zand-zout-droog-mengsel.png",
+      "categorie": "mengsels",
+      "type": "foto",
+      "inhoudelijke_status": "goedgekeurd",
+      "bronpakket": "stoffen-onderbouw-praktijkbeelden-20261209",
+      "sha256": "0fc4fecec0fc9e3a72f42dc8516ca430d0a956f6bc773d43a48340b91b01b9f1",
+      "webp_sha256": "5a2f77f89375e88cf9bf242e956cde2c98e15574c08edca0fa0e4fd8ee31cc39"
+    },
+    {
+      "id": "stoffenlab-digitale-labweegschaal",
+      "bestand": "Stoffen-onderbouw-stoffenlab-digitale-labweegschaal.png",
+      "categorie": "meten",
+      "type": "foto",
+      "inhoudelijke_status": "goedgekeurd",
+      "bronpakket": "stoffen-onderbouw-praktijkbeelden-20261209",
+      "sha256": "bfb9412bfb6288d2e92eacfe40cd213f4c30185046276c10d475a3502cd541a5",
+      "webp_sha256": "b9eb33cda38cc4b137ccc35272b3686b1c4bce0863c860706acf88d9cec3cfb9"
+    },
+    {
+      "id": "kogel-en-ring-herkenning",
+      "bestand": "Stoffen-onderbouw-kogel-en-ring-herkenning.png",
+      "categorie": "proefopstellingen",
+      "type": "foto",
+      "inhoudelijke_status": "goedgekeurd",
+      "bronpakket": "stoffen-onderbouw-praktijkbeelden-20261209",
+      "sha256": "09f5c53bcb213635a937d3b9a1812bee3023e2ca27fdebba6a18105ea2190843",
+      "webp_sha256": "8837cf533a22a23c54828b095187383469da03547070db53ae67a0b0792daf7a"
     }
   ],
   "identieke_bestanden": [],

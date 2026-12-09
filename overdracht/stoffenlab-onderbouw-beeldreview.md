@@ -19,3 +19,12 @@ en het vergelijken van precies even grote voorwerpen blijft SVG leidend.
 
 De kaart gebruikt de kern van dit lab: twee even grote blokjes van verschillende
 materialen op twee gelijke labweegschalen. Geen ingebakken labels of cijfers.
+
+## Gedeelde bank
+
+De drie nieuwe beelden zijn één keer opgeslagen in de centrale WebP-bank en
+via hun eigen catalogus-ID gekoppeld aan de stofroute. Ook de maatcilinderfoto
+verwijst nu via de al goedgekeurde catalogusregel. Voor de drie nieuwe
+gegenereerde foto's is de vrijgave beperkt tot herkenning met bijschrift; ze
+gelden niet als bronfoto, exacte aflezing of veiligheidsinstructie. Bij een
+ontbrekend bestand of ontbrekende bank blijft het schematische beeld bruikbaar.

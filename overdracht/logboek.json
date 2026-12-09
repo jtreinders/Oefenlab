@@ -5099,5 +5099,27 @@
       "natuurkunde/waterlab/overgangsloep.js",
       "natuurkunde/waterlab/ruimte3d.js"
     ]
+  },
+  {
+    "id": "stoffenlab-onderbouw-praktijkbeelden",
+    "publicatiedatum": null,
+    "titel": "Stoffen onderbouw: duidelijker praktijk- en meetbeelden",
+    "omschrijving": "Het lab heeft realistische kijkbeelden van zand en zout, een weegschaal en de kogel-en-ringproef. In de tekeningen kun je massa, meniscus en gelijke volumes beter vergelijken. De nieuwe tegel toont aluminium en koper op twee weegschalen.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/stoffenlab.html?niveau=onder",
+    "onderdeel": null,
+    "url": "scheikunde/stoffenlab.html?niveau=onder",
+    "type": "verbeterd",
+    "prs": [
+      1226
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/stoffenlab.html",
+      "img/stoffenlab-onderbouw.jpg",
+      "img/catalogus/afbeeldingen.json",
+      "img/mengsels/praktijkillustraties/zand-zout-droog-mengsel.webp"
+    ]
   }
 ]
