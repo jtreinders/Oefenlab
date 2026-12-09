@@ -4410,6 +4410,25 @@
     ]
   },
   {
+    "id": "natuurkunde-oefenen-in-binas",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Oefenen in Binas",
+    "omschrijving": "Oefen het zoeken in je eigen Binas: eerst de goede tabel, dan de waarde, het symbool, de eenheid of de formule. Met grootheden en eenheden, voorvoegsels, constanten, stofgegevens en formules, voor vmbo-basis tot vwo.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/oefenen-in-binas/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/oefenen-in-binas/index.html",
+      "natuurkunde/oefenen-in-binas/kern.js",
+      "img/oefenen-in-binas.jpg"
+    ]
+  },
+  {
     "id": "natuurkunde-rekenen-met-formules",
     "publicatiedatum": null,
     "titel": "Nieuw: Rekenen met formules",
