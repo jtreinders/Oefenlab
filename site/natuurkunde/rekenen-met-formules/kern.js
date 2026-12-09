@@ -178,6 +178,15 @@ export const GROOTHEDEN={
   Cw:{naam:'luchtweerstandscoëfficiënt',sym:'Cw',html:'C<sub>w</sub>',dim:'Gt'},
   Wtot:{naam:'totale arbeid',sym:'Wtot',html:'W<sub>tot</sub>',dim:'E'},
   dEk:{naam:'verandering van de bewegingsenergie',sym:'ΔEk',html:'ΔE<sub>k</sub>',dim:'E'},
+  // warmte uitwisselen (kgt tabel 10: Q_op = Q_af; havo/vwo 35A4: E_tot,in = E_tot,uit). Voorwerp 1 is warm, voorwerp 2 koud.
+  Qaf:{naam:'afgestane warmte',sym:'Qaf',html:'Q<sub>af</sub>',dim:'E'},
+  Qop:{naam:'opgenomen warmte',sym:'Qop',html:'Q<sub>op</sub>',dim:'E'},
+  m1:{naam:'massa warm voorwerp',sym:'m1',html:'m<sub>1</sub>',dim:'M'},
+  m2:{naam:'massa koud voorwerp',sym:'m2',html:'m<sub>2</sub>',dim:'M'},
+  c1:{naam:'soortelijke warmte warm voorwerp',sym:'c1',html:'c<sub>1</sub>',dim:'C'},
+  c2:{naam:'soortelijke warmte koud voorwerp',sym:'c2',html:'c<sub>2</sub>',dim:'C'},
+  T1:{naam:'begintemperatuur warm voorwerp',sym:'T1',html:'T<sub>1</sub>',dim:'Temp'},
+  T2:{naam:'begintemperatuur koud voorwerp',sym:'T2',html:'T<sub>2</sub>',dim:'Temp'},
 };
 // Symbolen die bij twee grootheden horen (T, f, v, b, Q): in een keuzelijst staat dan altijd de naam erbij.
 export const DUBBEL=(()=>{const n={};Object.values(GROOTHEDEN).forEach(g=>n[g.sym]=(n[g.sym]||0)+1);return new Set(Object.keys(GROOTHEDEN).filter(k=>n[GROOTHEDEN[k].sym]>1));})();
@@ -594,6 +603,33 @@ Object.assign(FORMULES,{
     vorm:{b7:{P:'P = ½ · ρ · A · v³',v:'v = ∛(2 · P / (ρ · A))'}},
     fout:{b7:['P = ½ · ρ · A · v²','P = ρ · A · v³','v = 2 · P / (ρ · A)']},
     los:{P:x=>0.5*x.rho*x.A*x.v**3,v:x=>Math.cbrt(2*x.P/(x.rho*x.A))},binas:{b7:'tabel 35A4'},examen:{b7:'overige'}},
+});
+
+// Tiende reeks: warmte uitwisselen tussen twee voorwerpen. Q = m · c · ΔT per voorwerp, met eigen grootheden (index 1 = warm, 2 = koud).
+// afgeleid: staat als toepassing van Q = m · c · ΔT in Binas, niet als losse regel; niet op de formulekaart.
+Object.assign(FORMULES,{
+  balans:{naam:'warmte uitwisselen (Q_op = Q_af)',vars:['Qop','Qaf'],basis:'Qop',
+    kaart:{b7:'E<sub>tot,in</sub> = E<sub>tot,uit</sub>'},
+    vorm:{kgt:{Qop:'Q<sub>op</sub> = Q<sub>af</sub>',Qaf:'Q<sub>af</sub> = Q<sub>op</sub>'},b7:{Qop:'Q<sub>op</sub> = Q<sub>af</sub>',Qaf:'Q<sub>af</sub> = Q<sub>op</sub>'}},
+    fout:{kgt:['Q<sub>op</sub> = 2 · Q<sub>af</sub>','Q<sub>op</sub> = ½ · Q<sub>af</sub>'],b7:['Q<sub>op</sub> = 2 · Q<sub>af</sub>','Q<sub>op</sub> = ½ · Q<sub>af</sub>']},
+    los:{Qop:x=>x.Qaf,Qaf:x=>x.Qop},binas:{kgt:'tabel 10',b7:'tabel 35A4'},examen:{b7:'havo/vwo'}},
+  warmteAf:{naam:'afgestane warmte (warm voorwerp)',vars:['Qaf','m1','c1','T1','Te'],basis:'Qaf',afgeleid:true,hulp:true,
+    vorm:{kgt:{Qaf:'Q<sub>af</sub> = m<sub>1</sub> · c<sub>1</sub> · (T<sub>1</sub> − T<sub>e</sub>)',c1:'c<sub>1</sub> = Q<sub>af</sub> / (m<sub>1</sub> · (T<sub>1</sub> − T<sub>e</sub>))',m1:'m<sub>1</sub> = Q<sub>af</sub> / (c<sub>1</sub> · (T<sub>1</sub> − T<sub>e</sub>))'},
+      b7:{Qaf:'Q<sub>af</sub> = c<sub>1</sub> · m<sub>1</sub> · (T<sub>1</sub> − T<sub>e</sub>)',c1:'c<sub>1</sub> = Q<sub>af</sub> / (m<sub>1</sub> · (T<sub>1</sub> − T<sub>e</sub>))',m1:'m<sub>1</sub> = Q<sub>af</sub> / (c<sub>1</sub> · (T<sub>1</sub> − T<sub>e</sub>))'}},
+    fout:{kgt:['Q<sub>af</sub> = m<sub>1</sub> · c<sub>1</sub> · (T<sub>e</sub> − T<sub>2</sub>)','c<sub>1</sub> = Q<sub>af</sub> · m<sub>1</sub> · (T<sub>1</sub> − T<sub>e</sub>)','c<sub>1</sub> = Q<sub>af</sub> / (m<sub>1</sub> · T<sub>1</sub>)'],
+      b7:['Q<sub>af</sub> = c<sub>1</sub> · m<sub>1</sub> · (T<sub>e</sub> − T<sub>2</sub>)','c<sub>1</sub> = Q<sub>af</sub> · m<sub>1</sub> · (T<sub>1</sub> − T<sub>e</sub>)','c<sub>1</sub> = Q<sub>af</sub> / (m<sub>1</sub> · T<sub>1</sub>)']},
+    los:{Qaf:x=>x.m1*x.c1*(x.T1-x.Te),c1:x=>x.Qaf/(x.m1*(x.T1-x.Te)),m1:x=>x.Qaf/(x.c1*(x.T1-x.Te))},binas:{kgt:'tabel 10, nr. 1',b7:'tabel 35C4'},examen:{b7:'havo/vwo'}},
+  warmteOp:{naam:'opgenomen warmte (koud voorwerp)',vars:['Qop','m2','c2','T2','Te'],basis:'Qop',afgeleid:true,hulp:true,
+    vorm:{kgt:{Qop:'Q<sub>op</sub> = m<sub>2</sub> · c<sub>2</sub> · (T<sub>e</sub> − T<sub>2</sub>)',m2:'m<sub>2</sub> = Q<sub>op</sub> / (c<sub>2</sub> · (T<sub>e</sub> − T<sub>2</sub>))',c2:'c<sub>2</sub> = Q<sub>op</sub> / (m<sub>2</sub> · (T<sub>e</sub> − T<sub>2</sub>))'},
+      b7:{Qop:'Q<sub>op</sub> = c<sub>2</sub> · m<sub>2</sub> · (T<sub>e</sub> − T<sub>2</sub>)',m2:'m<sub>2</sub> = Q<sub>op</sub> / (c<sub>2</sub> · (T<sub>e</sub> − T<sub>2</sub>))',c2:'c<sub>2</sub> = Q<sub>op</sub> / (m<sub>2</sub> · (T<sub>e</sub> − T<sub>2</sub>))'}},
+    fout:{kgt:['Q<sub>op</sub> = m<sub>2</sub> · c<sub>2</sub> · (T<sub>1</sub> − T<sub>e</sub>)','m<sub>2</sub> = Q<sub>op</sub> · c<sub>2</sub> · (T<sub>e</sub> − T<sub>2</sub>)','m<sub>2</sub> = Q<sub>op</sub> / (c<sub>2</sub> · T<sub>e</sub>)'],
+      b7:['Q<sub>op</sub> = c<sub>2</sub> · m<sub>2</sub> · (T<sub>1</sub> − T<sub>e</sub>)','m<sub>2</sub> = Q<sub>op</sub> · c<sub>2</sub> · (T<sub>e</sub> − T<sub>2</sub>)','m<sub>2</sub> = Q<sub>op</sub> / (c<sub>2</sub> · T<sub>e</sub>)']},
+    los:{Qop:x=>x.m2*x.c2*(x.Te-x.T2),m2:x=>x.Qop/(x.c2*(x.Te-x.T2)),c2:x=>x.Qop/(x.m2*(x.Te-x.T2))},binas:{kgt:'tabel 10, nr. 1',b7:'tabel 35C4'},examen:{b7:'havo/vwo'}},
+  // alleen vwo, moeilijk: eindtemperatuur uit c₁ · m₁ · (T₁ − T_e) = c₂ · m₂ · (T_e − T₂); staat niet in Binas
+  mengTe:{naam:'eindtemperatuur na mengen (zelf afleiden)',vars:['Te','m1','c1','T1','m2','c2','T2'],basis:'Te',afgeleid:true,hulp:true,
+    vorm:{b7:{Te:'T<sub>e</sub> = (c<sub>1</sub> · m<sub>1</sub> · T<sub>1</sub> + c<sub>2</sub> · m<sub>2</sub> · T<sub>2</sub>) / (c<sub>1</sub> · m<sub>1</sub> + c<sub>2</sub> · m<sub>2</sub>)'}},
+    fout:{b7:['T<sub>e</sub> = (T<sub>1</sub> + T<sub>2</sub>) / 2','T<sub>e</sub> = (m<sub>1</sub> · T<sub>1</sub> + m<sub>2</sub> · T<sub>2</sub>) / (c<sub>1</sub> · m<sub>1</sub> + c<sub>2</sub> · m<sub>2</sub>)','T<sub>e</sub> = (c<sub>1</sub> · m<sub>1</sub> · T<sub>1</sub> − c<sub>2</sub> · m<sub>2</sub> · T<sub>2</sub>) / (c<sub>1</sub> · m<sub>1</sub> − c<sub>2</sub> · m<sub>2</sub>)']},
+    los:{Te:x=>(x.c1*x.m1*x.T1+x.c2*x.m2*x.T2)/(x.c1*x.m1+x.c2*x.m2)},binas:{b7:'zelf afleiden uit Q_op = Q_af (35C4)'},examen:{b7:'vwo'}},
 });
 // Staat deze formule in de Binas van dit niveau?
 export const inBinas=(f,nv)=>!!FORMULES[f].vorm[niveau(nv).binas];
@@ -2034,6 +2070,64 @@ function genWind(nv,onb){
     gevraagdE:onb==='P'?PE:'m/s',keten:[{f:'wind',onb}],invul:{}});
 }
 
+/* ---------- warmte uitwisselen: Q_op = Q_af (kgt tabel 10; havo/vwo 35A4 en 35C4) ---------- */
+// Er gaat nooit warmte verloren naar de omgeving: dat staat in elke opgave (besluit JT 9-12).
+const MENGERS=[
+  // practicum: heet metaalblokje in water; de soortelijke warmte van het metaal is onbekend
+  {soort:'metaal',intro:'Bij een practicum verwarm je een blokje metaal in kokend water tot 100 °C. Daarna leg je het snel in een bekerglas met water.',
+    m1:[50,200,10],m1e:'g',T1:[100,100],m2:[100,250,50],m2e:'g',T2:[17,22],stof2:'water',zinM2:'In het bekerglas zit {} water.',metalen:['aluminium','koper','ijzer'],
+    sterk:[['Het bekerglas heeft een inhoud van {k}.','mL',400,600,100],['Je wacht {k} voordat je de temperatuur afleest.','min',2,5]]},
+  // heet en koud water mengen in een bad; de massa van het koude water is onbekend
+  {soort:'bad',intro:'Je laat een bad vollopen met heet en koud water.',
+    m1:[30,60,5],m1e:'kg',T1:[55,70,5],m2:[20,50,5],m2e:'kg',T2:[12,16],stof1:'water',stof2:'water',zinM2:'Er komt {} koud water bij.',
+    sterk:[['Het bad is {k} lang.','cm',170,190,10],['Het vullen duurt {k}.','min',8,15]]},
+  // een smid koelt een gloeiend hoefijzer af in een emmer water
+  {soort:'smid',intro:'Een smid dompelt een gloeiend ijzeren hoefijzer in een emmer water.',
+    m1:[400,800,50],m1e:'g',T1:[500,700,50],m2:[5,10,1],m2e:'kg',T2:[15,20],stof1:'ijzer',stof2:'water',zinM2:'In de emmer zit {} water.',
+    sterk:[['De emmer heeft een inhoud van {k}.','L',12,12],['De smid werkt al {k} aan dit hoefijzer.','min',20,40,5]]},
+];
+function genMengen(nv,onb){
+  const b7=niveau(nv).binas==='b7',vwo=nv==='vwo';
+  if(onb==='Te'&&!vwo)onb=null;
+  if(!['c1','m2','Te'].includes(onb))onb=vwo&&rand()<0.3?'Te':null;
+  let S=kies(MENGERS);
+  if(onb==='c1')S=MENGERS[0];
+  if(onb==='m2'&&S.soort==='metaal')S=kies(MENGERS.slice(1));
+  if(!onb)onb=S.soort==='metaal'?'c1':'m2';
+  const metaal=S.metalen?kies(S.metalen):null;
+  const st1=soortelijkeWarmte(metaal||S.stof1,nv),st2=soortelijkeWarmte(S.stof2,nv);
+  const cSI=st=>naarSI(st.w,st.e);
+  const m1=tussen(S.m1[0],S.m1[1],S.m1[2]),m2=tussen(S.m2[0],S.m2[1],S.m2[2]),T1=tussen(S.T1[0],S.T1[1],S.T1[2]||1),T2=tussen(S.T2[0],S.T2[1]);
+  const k1=naarSI(m1,S.m1e)*cSI(st1),k2=naarSI(m2,S.m2e)*cSI(st2);
+  const TeEcht=(k1*T1+k2*T2)/(k1+k2),TeW=rond(TeEcht,1);
+  const wat1=metaal?(onb==='Te'?`het blokje ${metaal}`:'het blokje'):S.soort==='bad'?'het hete water':'het hoefijzer',wat2=S.soort==='bad'?'het koude water':'het water';
+  const data=[],zin=[onb==='Te'&&metaal?S.intro.replace('een blokje metaal',`een blokje ${metaal}`):S.intro];
+  const zet=(d,t)=>{data.push(d);zin.push(t.replace('{}',`{${data.length-1}}`));};
+  zet({w:m1,e:S.m1e,g:'m1'},`${hoofd(wat1)} heeft een massa van {}.`);
+  if(S.soort==='metaal'){data.push({w:T1,e:'°C',g:'T1'});zin[0]=zin[0].replace('100 °C',`{${data.length-1}}`);}
+  else zet({w:T1,e:'°C',g:'T1'},`De temperatuur van ${wat1} is {}.`);
+  if(onb!=='m2')zet({w:m2,e:S.m2e,g:'m2'},S.zinM2);
+  zet({w:T2,e:'°C',g:'T2'},`De temperatuur van ${wat2} is eerst {}.`);
+  if(onb!=='Te')zet({w:TeW,e:'°C',g:'Te'},'De eindtemperatuur wordt {}.');
+  zin.push('Er gaat geen warmte verloren naar de omgeving.');
+  sterkeAfleider(nv,data,zin,S.sterk);
+  const reken=b7?null:{m1:'g',m2:'g',c1:'J/(g·K)',c2:'J/(g·K)'};
+  const stoffen=[];
+  const alsStof=(st,k)=>({...st,voor:k,sym:`c<sub>${k[1]}</sub>`});
+  if(onb==='Te'){
+    stoffen.push(alsStof(st1,'c1'),alsStof(st2,'c2'));
+    return maakOpgave({familie:'mengen',nv,zin,data,onb:'Te',vraagzin:'Bereken de eindtemperatuur',gevraagdE:'°C',keten:[{f:'mengTe',onb:'Te'}],stoffen,reken,invul:{}});
+  }
+  if(onb==='c1'){
+    stoffen.push(alsStof(st2,'c2'));
+    return maakOpgave({familie:'mengen',nv,zin,data,onb:'c1',vraagzin:'Bereken de soortelijke warmte van het metaal',gevraagdE:b7?'J/(kg·K)':'J/(g·K)',
+      keten:[{f:'warmteOp',onb:'Qop'},{f:'balans',onb:'Qaf'},{f:'warmteAf',onb:'c1'}],stoffen,reken,invul:{}});
+  }
+  stoffen.push(alsStof(st1,'c1'),alsStof(st2,'c2'));
+  return maakOpgave({familie:'mengen',nv,zin,data,onb:'m2',vraagzin:`Bereken de massa van ${wat2}`,gevraagdE:S.m2e,
+    keten:[{f:'warmteAf',onb:'Qaf'},{f:'balans',onb:'Qop'},{f:'warmteOp',onb:'m2'}],stoffen,reken,invul:{}});
+}
+
 function maakOpgave(o){
   const q0={reken:o.reken||null};
   const RE=k=>rekenE(q0,k);
@@ -2097,6 +2191,7 @@ export const FAMILIES=[
   {id:'luchtweerstand',titel:'Luchtweerstand',formule:'luchtweerstand',desc:'Luchtweerstand van een fietser, auto of parachutist. Soms daarna het vermogen.',gen:genLuchtweerstand},
   {id:'arbeidEk',titel:'Arbeid en bewegingsenergie',formule:'arbeidEk',desc:'De totale arbeid is de verandering van de bewegingsenergie: remmen en optrekken.',gen:genArbeidEk},
   {id:'wind',titel:'Windvermogen',formule:'wind',desc:'Hoeveel vermogen zit er in de wind?',gen:genWind},
+  {id:'mengen',titel:'Warmte uitwisselen',formule:'balans',desc:'Een warm en een koud voorwerp: de opgenomen warmte is gelijk aan de afgestane warmte.',gen:genMengen},
   {id:'tandwiel',titel:'Tandwielen en riemen',formule:'tandwielZ',desc:'Toerental bij tandwielen, een ketting of een riem.',gen:genTandwiel},
 ];
 // Kan dit onderwerp op dit niveau? (warmte en E_k/E_z staan niet in de basis-Binas)
@@ -2143,7 +2238,8 @@ export function groothedenKeuze(q){
     arbeidHoek:['W','F','s','alfa','Fz','m','t'],
     cirkel:['v','rc','To','Fmpz','m','s','t'],veerenergie:['Ev','Cv','u','F','Ek','m','v'],massaveer:['Tt','f','m','Cv','u','F'],impuls:['pi','m','v','Ek','F','t'],
     tandwiel:['n1','n2','z1','z2','d1','d2','d','v','t'],
-    wrijving:['Fw','Fn','fw','Fz','m','g','F','s'],luchtweerstand:['Fl','rho','Cw','A','v','P','F','m'],arbeidEk:['Wtot','dEk','Ek','W','F','s','m','v','t'],wind:['P','rho','A','v','E','t']}[q.familie];
+    wrijving:['Fw','Fn','fw','Fz','m','g','F','s'],luchtweerstand:['Fl','rho','Cw','A','v','P','F','m'],arbeidEk:['Wtot','dEk','Ek','W','F','s','m','v','t'],wind:['P','rho','A','v','E','t'],
+    mengen:['Qop','Qaf','m1','m2','c1','c2','T1','T2','Te','Q','m','c']}[q.familie];
   // havo/vwo schrijft r, N en Q waar de vmbo-Binas l, n en C schrijft
   if(niveau(q.nv).binas==='b7'){const om={l1:'r1',l2:'r2',np:'Np',ns:'Ns',Cap:'Ql',Rv:'Rtot'};basis.forEach((k,i)=>{if(om[k])basis[i]=om[k];});}
   if(q.familie==='rendement'){const bk=niveau(q.nv).binas;basis.push(...{basis:['Enut','Etot'],kgt:['Eaf','Eop'],b7:['Enut','Ein']}[bk]);}
@@ -2407,8 +2503,9 @@ const TOK={'v<sub>eind</sub>':'ve','v<sub>e</sub>':'ve','v<sub>begin</sub>':'vb'
   'F<sub>res</sub>':'F','F<sub>g</sub>':'Fg','E<sub>ch</sub>':'Ech','r<sub>V</sub>':'rV','r<sub>m</sub>':'rm','p<sub>1</sub>':'p1','p<sub>2</sub>':'p2','V<sub>1</sub>':'V1','V<sub>2</sub>':'V2','R<sub>1</sub>':'R1','R<sub>2</sub>':'R2','R<sub>v</sub>':'Rv','R<sub>tot</sub>':'Rtot','N<sub>lin</sub>':'N','F<sub>1</sub>':'F1','F<sub>2</sub>':'F2','l<sub>1</sub>':'l1','l<sub>2</sub>':'l2','r<sub>1</sub>':'r1','r<sub>2</sub>':'r2',
   'U<sub>p</sub>':'Up','U<sub>s</sub>':'Us','n<sub>p</sub>':'np','n<sub>s</sub>':'ns','N<sub>p</sub>':'Np','N<sub>s</sub>':'Ns','λ':'lam','C':'Cap','α':'alfa','F<sub>mpz</sub>':'Fmpz','E<sub>v</sub>':'Ev',
   'n<sub>1</sub>':'n1','n<sub>2</sub>':'n2','d<sub>1</sub>':'d1','d<sub>2</sub>':'d2','z<sub>1</sub>':'z1','z<sub>2</sub>':'z2',
-  'F<sub>w,s,max</sub>':'Fw','F<sub>n</sub>':'Fn','F<sub>w,l</sub>':'Fl','C<sub>w</sub>':'Cw','W<sub>tot</sub>':'Wtot','ΔE<sub>k</sub>':'dEk'};
-const TOK_RE=/ΔE<sub>k<\/sub>|W<sub>tot<\/sub>|F<sub>(?:w,s,max|w,l|n)<\/sub>|C<sub>w<\/sub>|v<sub>(?:eind|begin|e|b)<\/sub>|F<sub>(?:z|res|1|2|g|mpz)<\/sub>|E<sub>(?:k|z|nuttig|totaal|af|op|in|ch|v)<\/sub>|r<sub>[Vm]<\/sub>|[pV]<sub>[12]<\/sub>|T<sub>(?:e|b)<\/sub>|[lr]<sub>[12]<\/sub>|U<sub>[ps]<\/sub>|[nN]<sub>[ps]<\/sub>|[ndz]<sub>[12]<\/sub>|R<sub>(?:1|2|v|tot)<\/sub>|N<sub>lin<\/sub>|Δv|Δt|ΔT|ρ|η|λ|α|\b[svtaFWmgVpAPEUIRlbhcQfTCMGurdn]\b/g;
+  'F<sub>w,s,max</sub>':'Fw','F<sub>n</sub>':'Fn','F<sub>w,l</sub>':'Fl','C<sub>w</sub>':'Cw','W<sub>tot</sub>':'Wtot','ΔE<sub>k</sub>':'dEk',
+  'Q<sub>af</sub>':'Qaf','Q<sub>op</sub>':'Qop','m<sub>1</sub>':'m1','m<sub>2</sub>':'m2','c<sub>1</sub>':'c1','c<sub>2</sub>':'c2','T<sub>1</sub>':'T1','T<sub>2</sub>':'T2'};
+const TOK_RE=/Q<sub>(?:op|af)<\/sub>|[mcT]<sub>[12]<\/sub>|ΔE<sub>k<\/sub>|W<sub>tot<\/sub>|F<sub>(?:w,s,max|w,l|n)<\/sub>|C<sub>w<\/sub>|v<sub>(?:eind|begin|e|b)<\/sub>|F<sub>(?:z|res|1|2|g|mpz)<\/sub>|E<sub>(?:k|z|nuttig|totaal|af|op|in|ch|v)<\/sub>|r<sub>[Vm]<\/sub>|[pV]<sub>[12]<\/sub>|T<sub>(?:e|b)<\/sub>|[lr]<sub>[12]<\/sub>|U<sub>[ps]<\/sub>|[nN]<sub>[ps]<\/sub>|[ndz]<sub>[12]<\/sub>|R<sub>(?:1|2|v|tot)<\/sub>|N<sub>lin<\/sub>|Δv|Δt|ΔT|ρ|η|λ|α|\b[svtaFWmgVpAPEUIRlbhcQfTCMGurdn]\b/g;
 // Splitst een formule (html) in tekst en symbolen.
 export function tokens(html,f){
   const out=[];let last=0,eigen=(f&&FORMULES[f]&&FORMULES[f].tok)||{};
