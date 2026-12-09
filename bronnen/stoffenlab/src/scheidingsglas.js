@@ -95,4 +95,31 @@
       </svg>`;
     },
   });
+  // Vergroten schuift alleen het beeld; de lopende proef wordt niet herstart.
+  if(typeof document!=='undefined'){
+    const view=document.querySelector('#view'), kaart=view.closest('.viewer-card');
+    const knop=document.createElement('button');
+    knop.id='scheidings-zoom';
+    knop.type='button';
+    knop.className='chipbtn';
+    knop.textContent='Grote opstelling';
+    knop.setAttribute('aria-controls',view.id);
+    const vergroot=groot=>{
+      kaart.toggleAttribute('data-opstelling-groot',groot);
+      knop.setAttribute('aria-pressed',String(groot));
+    };
+    vergroot(false);
+    knop.onclick=()=>vergroot(!kaart.hasAttribute('data-opstelling-groot'));
+    kaart.querySelector('.ol-uitleg-frame').before(knop);
+    const toon=showView;
+    showView=v=>{
+      vergroot(false);
+      toon(v);
+      const toelichting=kaart.querySelector('#caption .small');
+      if(toelichting?.textContent==='Links de opstelling, rechts ingezoomd op de deeltjes.') {
+        toelichting.textContent='In het dubbelbeeld zie je links de opstelling en rechts de deeltjes.';
+      }
+    };
+  }
+
 }
