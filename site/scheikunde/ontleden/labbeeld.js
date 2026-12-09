@@ -1,5 +1,7 @@
 /* Vaste practicumlagen. De inhoud, gasbellen, vlam, proefuitslag en labels
    worden door het lab getekend; hier staan geen proefregels of antwoorden. */
+import {tecluLijf} from '../../gedeeld/teclu-beeld.js';
+
 export const werkblad = `<svg viewBox="0 0 360 260" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 <defs>
  <linearGradient id="ol-wand" x2="0%" y2="100%" gradientUnits="objectBoundingBox"><stop stop-color="#f8fbfc"/><stop offset="1" stop-color="#e7f0f3"/></linearGradient>
@@ -50,15 +52,7 @@ export function glasbak(x,boven,breed,onder,niveau,kleur,dekking=.82) {
   </g>`;
 }
 
-export const brander = `<g data-labonderdeel="brander">
- <ellipse cx="187" cy="251" rx="28" ry="4" fill="#657982" opacity=".19"/>
- <path d="M187 241c28-1 35 4 55 4" fill="none" stroke="#546577" stroke-width="3" stroke-linecap="round"/>
- <path d="M155 246h50l-5 7h-40z" fill="url(#ol-rubber)" stroke="#425563"/>
- <rect x="174" y="221" width="12" height="25" rx="2" fill="url(#ol-metaal)" stroke="#405566"/>
- <rect x="172" y="233" width="16" height="8" rx="2" fill="#677f90" stroke="#45596a"/>
- <path d="M175 236h3m3 0h3" stroke="#172c3c" stroke-width="1.5"/>
- <ellipse cx="180" cy="221" rx="6" ry="1.5" fill="#536676"/>
-</g>`;
+export const brander = `<g data-labonderdeel="brander" transform="translate(164 197) scale(.16)">${tecluLijf()}</g>`;
 
 export const lamp = `<g data-labonderdeel="lamp">
  <ellipse cx="61" cy="233" rx="28" ry="3" fill="#657982" opacity=".18"/>

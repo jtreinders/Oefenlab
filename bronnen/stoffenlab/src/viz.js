@@ -197,7 +197,7 @@ const LOOK={
    ============================================================ */
 function numTag(x,y,n){ return `<g class="ntag"><circle cx="${x}" cy="${y}" r="11" fill="var(--red)"/><text x="${x}" y="${y+4.5}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--red-ink)">${n}</text></g>`; }
 function lbl(x,y,t,anchor='start'){ return `<text x="${x}" y="${y}" font-size="13" text-anchor="${anchor}" fill="var(--ink)" font-family="var(--font-body)">${t}</text>`; }
-function burner(x,y,on=true){ return `<g><rect x="${x-10}" y="${y}" width="20" height="34" rx="3" fill="#8b8f95" stroke="var(--ink)" stroke-width="2"/><rect x="${x-22}" y="${y+34}" width="44" height="8" rx="3" fill="#6d7177" stroke="var(--ink)" stroke-width="2"/>
+function burner(x,y,on=true){ return `<g><g transform="translate(${x-21} ${y-31.5}) scale(.21)">${tecluLijf({slang:true})}</g>
   ${on?`<path class="flame" d="M${x} ${y-34} Q${x+12} ${y-14} ${x+7} ${y-2} L${x-7} ${y-2} Q${x-12} ${y-14} ${x} ${y-34}Z" fill="#4f8ff0" opacity=".85"/><path class="flame" d="M${x} ${y-22} Q${x+6} ${y-10} ${x+3} ${y-2} L${x-3} ${y-2} Q${x-6} ${y-10} ${x} ${y-22}Z" fill="#a9d4ff"/>`:''}</g>`; }
 const APP={
   filtreren(o={}){ const t=o.t||0, liq=o.liq||'#e8e4da', filt=o.filt||'#cfe6f7', res=o.res||'#b9a27c', N=o.nums;

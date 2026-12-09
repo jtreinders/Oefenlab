@@ -30,7 +30,10 @@ ATOOMVOORBEELDEN='''<section class="wrap" aria-labelledby="atoomvoorbeelden-tite
 '''
 LEREN_STYLE='<style>/* knop naar Zo leer je dit */.leren-link{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:2px solid var(--line,#c9d4e5);border-radius:999px;background:var(--card,#fff);color:var(--ink,#16233b);font-weight:700;text-decoration:none;white-space:nowrap}.leren-link:hover{border-color:currentColor}</style>\n'
 jsfiles=['viz.js','zoom.js','apps.js','items1.js','items2.js','items3.js','core.js','verken.js','uitleg.js','stap.js','walks.js','items4.js','onderdeel.js','rekenen.js','concentratie.js','deeltjes.js','deel3d.js','isotopen.js','onderbouw.js']
-js='\n'.join((d/f).read_text() for f in jsfiles)
+# De losse HTML-uitvoer blijft offline bruikbaar; neem dezelfde SVG-bron op
+# in het klassieke script, zonder een tweede onderhoudsversie.
+teclu=(root.parents[1]/'site/gedeeld/teclu-beeld.js').read_text().replace('export function tecluLijf(', 'function tecluLijf(', 1)
+js=teclu+'\n'+'\n'.join((d/f).read_text() for f in jsfiles)
 MEDIA=(d/'ghs.js').read_text()+'\n'+(d/'fotos.js').read_text()
 STUB='const GHS={},BORD={},FOTO={};\n'
 shell=(d/'shell.html').read_text()
