@@ -25,6 +25,8 @@
    Beweging volgt OefenlabAnimatie (pauzeknop) als die er is, en staat stil bij prefers-reduced-motion.
    ===================================================================== */
 
+import {tecluLijf} from './teclu-beeld.js';
+
 const INK = '#1d211c';
 let NR = 0; // unieke id's voor verlopen, ook met meer branders op één pagina
 
@@ -83,30 +85,15 @@ function luchtSVG(lucht, t = 0) {
 }
 
 function lijfSVG(id, lucht, gas, labels) {
-  const gat = 12 * klem(lucht);                     // zichtbare breedte van het luchtgat
-  const draai = -60 + 120 * klem(gas);              // stand van de gaskraan
-  const lbl = (x1, y1, x2, y2, t, anchor = 'start') => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#5b6558" stroke-width="1"/>` +
-    `<text x="${x2 + (anchor === 'start' ? 4 : -4)}" y="${y2 + 4}" font-size="11" text-anchor="${anchor}" fill="${INK}" font-family="Atkinson Hyperlegible, system-ui, sans-serif">${t}</text>`;
-  return `
-  <!-- gasslang -->
-  <path d="M146 306 C172 306 176 330 196 334" fill="none" stroke="${INK}" stroke-width="9" stroke-linecap="round"/>
-  <path d="M146 306 C172 306 176 330 196 334" fill="none" stroke="#c4512f" stroke-width="6" stroke-linecap="round"/>
-  <!-- slangpilaar en gaskraan -->
-  <rect x="110" y="300" width="38" height="11" rx="2" fill="url(#me${id})" stroke="${INK}" stroke-width="1.4"/>
-  <g transform="translate(128 296) rotate(${draai.toFixed(0)})"><rect x="-3" y="-15" width="6" height="15" rx="2" fill="#2f3a46" stroke="${INK}" stroke-width="1.2"/></g>
-  <circle cx="128" cy="296" r="4" fill="#2f3a46" stroke="${INK}" stroke-width="1.2"/>
-  <!-- voet -->
-  <path d="M58 342 Q60 322 84 318 L116 318 Q140 322 142 342 Z" fill="#3a4450" stroke="${INK}" stroke-width="1.6"/>
-  <rect x="52" y="340" width="96" height="9" rx="3" fill="#2f3a46" stroke="${INK}" stroke-width="1.6"/>
-  <!-- brandbuis -->
-  <rect x="91" y="150" width="18" height="170" fill="url(#me${id})" stroke="${INK}" stroke-width="1.6"/>
-  <rect x="88" y="148" width="24" height="6" rx="1.5" fill="url(#me${id})" stroke="${INK}" stroke-width="1.4"/>
-  <!-- luchtschijf: een draaibare ring met een gat; het gat gaat open of dicht -->
-  <rect x="84" y="270" width="32" height="22" rx="3" fill="url(#me${id})" stroke="${INK}" stroke-width="1.6"/>
-  <rect x="94" y="275" width="12" height="12" rx="1.5" fill="#cfd6de" stroke="${INK}" stroke-width="1"/>
-  ${gat > .3 ? `<rect x="${(100 - gat / 2).toFixed(1)}" y="275" width="${gat.toFixed(1)}" height="12" rx="1.5" fill="#1b2128"/>` : ''}
-  <line x1="84" y1="281" x2="88" y2="281" stroke="${INK}" stroke-width="1"/><line x1="112" y1="281" x2="116" y2="281" stroke="${INK}" stroke-width="1"/>
-  ${labels ? lbl(112, 151, 150, 151, 'brandertop') + lbl(84, 281, 46, 281, 'luchtschijf', 'end') + lbl(131, 289, 160, 266, 'gaskraan') + lbl(180, 326, 186, 352, 'gasslang') + lbl(60, 344, 40, 328, 'voet', 'end') : ''}`;
+  const lbl = (x1, y1, x2, y2, t, anchor = 'start') => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#65707a" stroke-width="1"/>` +
+    `<text x="${x2 + (anchor === 'start' ? 4 : -4)}" y="${y2 + 4}" font-size="11" text-anchor="${anchor}" fill="var(--ink,${INK})" font-family="Atkinson Hyperlegible, system-ui, sans-serif">${t}</text>`;
+  return tecluLijf({lucht,gas}) + (labels
+    ? lbl(113,153,141,148,'brandermond') + lbl(109,196,143,194,'schoorsteen')
+      + lbl(122,257,156,246,'schouw') + lbl(98,282,56,266,'luchtinlaat','end')
+      + lbl(68,289,46,285,'luchtregelring','end') + lbl(69,308,46,311,'gasregelaar','end')
+      + lbl(144,305,156,289,'gasinlaat') + lbl(181,320,191,341,'gasslang')
+      + lbl(49,340,36,340,'voet','end')
+    : '');
 }
 
 function defsSVG(id) {
@@ -125,13 +112,13 @@ export function branderSVG({lucht = .5, gas = 1, labels = false, los = false, x 
   const id = 'b' + (++NR);
   const inhoud = defsSVG(id) + `<g>${vlamSVG(id, lucht, gas)}</g>` + lijfSVG(id, lucht, gas, labels);
   if (los) return `<g transform="translate(${x - 100 * schaal} ${y - 350 * schaal}) scale(${schaal})" role="img" aria-label="${ARIA(lucht, gas)}">${inhoud}</g>`;
-  return `<svg viewBox="${labels ? '-36 0 276' : '40 0 160'} 360" role="img" aria-label="${ARIA(lucht, gas)}" style="max-width:100%;height:auto;display:block">${inhoud}</svg>`;
+  return `<svg viewBox="${labels ? '-65 0 334' : '34 0 168'} 360" role="img" aria-label="${ARIA(lucht, gas)}" style="max-width:100%;height:auto;display:block">${inhoud}</svg>`;
 }
 
 /* bewegende brander in een element */
 export function maakBrander(host, {lucht = .5, gas = 1, labels = false} = {}) {
   const id = 'b' + (++NR), st = {lucht, gas, labels};
-  host.innerHTML = `<svg viewBox="${labels ? '-36 0 276' : '40 0 160'} 360" role="img" style="max-width:100%;height:auto;display:block">${defsSVG(id)}<g class="vlam"></g><g class="lucht"></g><g class="lijf"></g></svg>`;
+  host.innerHTML = `<svg viewBox="${labels ? '-65 0 334' : '34 0 168'} 360" role="img" style="max-width:100%;height:auto;display:block">${defsSVG(id)}<g class="vlam"></g><g class="lucht"></g><g class="lijf"></g></svg>`;
   const svg = host.firstElementChild, gV = svg.querySelector('.vlam'), gL = svg.querySelector('.lucht'), gB = svg.querySelector('.lijf');
   const A = () => window.OefenlabAnimatie;
   const stil = () => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } };
@@ -139,7 +126,7 @@ export function maakBrander(host, {lucht = .5, gas = 1, labels = false} = {}) {
   let raf = null, actief = true;
   const teken = (t, beweeg) => { gV.innerHTML = vlamSVG(id, st.lucht, st.gas, t, beweeg); gL.innerHTML = st.gas > .02 && beweeg ? luchtSVG(st.lucht, t) : ''; };
   const lijf = () => { gB.innerHTML = lijfSVG(id, st.lucht, st.gas, st.labels); svg.setAttribute('aria-label', ARIA(st.lucht, st.gas));
-    svg.setAttribute('viewBox', `${st.labels ? '-36 0 276' : '40 0 160'} 360`); };
+    svg.setAttribute('viewBox', `${st.labels ? '-65 0 334' : '34 0 168'} 360`); };
   const lus = () => { if (!actief) return; const beweeg = !stil() && !(A() && A().paused) && !document.hidden; teken(nu(), beweeg);
     raf = (A() && A().frame) ? A().frame(lus) : requestAnimationFrame(lus); };
   lijf(); lus();

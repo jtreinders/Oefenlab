@@ -21,6 +21,8 @@ def inhoud(relative, source):
     data = source.read_bytes()
     if source.suffix == '.html':
         data = over_onderdeel(f'natuurkunde/nask-startlab/{relative.as_posix()}', data.decode('utf-8')).encode('utf-8')
+    if relative.as_posix() in ('js/view2d.js', 'js/view3d.js'):
+        data = data.replace(b'../../../../site/gedeeld/teclu-', b'../../../gedeeld/teclu-')
     return data
 if args.check:
     actual = {p.relative_to(DEST): p for p in DEST.rglob('*') if p.is_file()}

@@ -1,6 +1,7 @@
 // Wordt uitsluitend via import() geladen als de leerling 3D kiest.
 import * as T from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { bouwTeclu, tecluVlam } from "../../../gedeeld/teclu-ruimte.js";
 import { CHANGES } from "./data.js";
 export function create3D(host, state, onPick = () => {}, onFail = () => {}) {
   const renderer = new T.WebGLRenderer({ antialias: true, alpha: false });
@@ -231,49 +232,22 @@ export function create3D(host, state, onPick = () => {}, onFail = () => {}) {
     } else if (id === "brander") burner({ gas: 55, air: 45 });
   }
   function burner(s) {
-    box(1.8, 0.15, 1.2, 0x71849a, 0, 0.2);
-    cyl(0.16, 0.7, 0x71849a, 0, 0.55);
-    const chimney13=cyl(0.27, 1.6, 0xa2cbe1, 0, 1.65, 0, s.cutaway ? 0.25 : 0.65);
-    if(s.practicum13 && s.parts13)chimney13.userData.pick='chimney';
-    const collar13=cyl(0.38, 0.12, 0x71849a, 0, 0.9);
-    if(s.practicum13 && s.parts13)collar13.userData.pick='air';
-    const airDial = box(0.42, 0.04, 0.06, 0x16233b, 0, 0.98);
-    airDial.rotation.y = (s.air * Math.PI) / 50;
-    if(s.practicum13 && s.parts13) {
-      airDial.userData.pick='air';
-      for(const x of [-.28,.28]) {
-        const opening=mesh(new T.CircleGeometry(.10,20),0x16233b,x,1.12,0);
-        opening.rotation.y=x<0?-Math.PI/2:Math.PI/2;opening.userData.pick='openings';
-      }
-    }
-    cyl(0.08, 0.35, 0xc2410c, 0, 0.82, 0, s.cutaway ? 1 : 0.6);
-    const dial = cyl(0.19, 0.1, 0xc2410c, 0.6, 0.5, 0.2);
-    if(s.practicum13 && s.parts13)dial.userData.pick='gas';
-    dial.rotation.x = Math.PI / 2;
-    dial.rotation.z = (s.gas * Math.PI) / 50;
-    box(0.05, 0.27, 0.03, 0x16233b, 0.6, 0.5, 0.27).rotation.z =
-      (-s.gas * Math.PI) / 50;
-    const pipe = cyl(0.07, 0.8, 0xc2410c, 0.4, 0.45);
-    if(s.practicum13 && s.parts13)pipe.userData.pick='feed';
-    pipe.rotation.z = Math.PI / 2;
+    const mond = bouwTeclu(T, (geom,kleur,x,y,z,opacity,glans) => {
+      const onderdeel = mesh(geom,kleur,x,y,z,opacity);
+      onderdeel.material.roughness = .33;
+      onderdeel.material.metalness = glans;
+      return onderdeel;
+    }, {lucht:s.air/100, doorsnede:s.cutaway, onderdelen:s.practicum13&&s.parts13});
     if (s.gas) {
-      const h = 0.5 + s.gas * 0.012 + Math.sin((s.progress || 0) * 30) * 0.04;
-      mesh(
-        new T.ConeGeometry(0.28, h, 32),
-        s.air < 20 ? 0xdf9619 : 0x347ada,
-        0,
-        2.45 + h / 2,
-      );
-      mesh(
-        new T.ConeGeometry(0.13, h * 0.55, 24),
-        s.air < 20 ? 0xffe6a3 : 0xaed7ff,
-        0,
-        2.45 + h * 0.25,
-        0.2,
-      );
+      const geel=s.air<20, ruisend=s.air>=70;
+      const h = (geel?.57:ruisend?.32:.43) + s.gas*.007 + (geel ? Math.sin((s.progress||0)*30)*.04 : 0);
+      const buiten = mesh(tecluVlam(T,h,geel?.2:.145),geel?0xffa51e:0x568bde,0,mond,0,.61);
+      buiten.material.emissive.set(geel?0xef7d16:0x3676d6);
+      buiten.material.emissiveIntensity = .32;
+      mesh(tecluVlam(T,h*(ruisend?.42:.57),geel?.13:.10,true),geel?0xffe6a3:0xaedfff,0,mond,0,.8);
     }
     for (let i = 0; i < 5; i++) {
-      ball(
+      if(s.gas) ball(
         0.045,
         0xc2410c,
         0,

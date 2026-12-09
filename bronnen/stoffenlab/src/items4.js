@@ -37,9 +37,10 @@ const GLAS={
  kroezentang:'<path d="M14 100 L50 40 L86 100" fill="none" stroke="var(--ink)" stroke-width="4"/><path d="M42 50 Q50 20 58 50" fill="none" stroke="var(--ink)" stroke-width="4"/><circle cx="50" cy="56" r="4" fill="var(--ink)"/>',
  spatel:'<path d="M50 8 L50 100" stroke="var(--ink)" stroke-width="4"/><ellipse cx="50" cy="12" rx="7" ry="9" fill="#c8ccd2" stroke="var(--ink)" stroke-width="2"/><rect x="45" y="96" width="10" height="12" fill="#c8ccd2" stroke="var(--ink)" stroke-width="2"/>',
  statief:'<rect x="14" y="98" width="72" height="10" fill="#777" stroke="var(--ink)" stroke-width="2.5"/><path d="M26 98 L26 8" stroke="var(--ink)" stroke-width="5"/><path d="M26 40 L70 40" stroke="var(--ink)" stroke-width="4"/><path d="M70 34 L82 40 L70 46" fill="none" stroke="var(--ink)" stroke-width="3"/>',
- brander:'<rect x="42" y="30" width="16" height="66" fill="#8b8f95" stroke="var(--ink)" stroke-width="2.5"/><rect x="26" y="96" width="48" height="12" rx="3" fill="#6d7177" stroke="var(--ink)" stroke-width="2.5"/><rect x="40" y="72" width="20" height="8" fill="#aaa" stroke="var(--ink)" stroke-width="2"/>',
+
+ brander:null,
 };
-const glasSVG=(k,size=120)=>`<svg viewBox="0 0 100 116" width="${size}" height="${size*1.16}" role="img" aria-label="${esc(k)}">${GLAS[k]}</svg>`;
+const glasSVG=(k,size=120)=>`<svg viewBox="0 0 100 116" width="${size}" height="${size*1.16}" role="img" aria-label="${esc(k)}">${k==='brander'?`<g transform="translate(6 -53) scale(.44)">${tecluLijf({gas:0,slang:false})}</g>`:GLAS[k]}</svg>`;
 
 /* ---------- de brander: lucht = 0 (dicht) … 1 (open) ---------- */
 function vlamSoort(l){ return l<.25?'geel':l<.75?'blauw':'ruis'; }
@@ -52,10 +53,8 @@ function branderSVG(l,t=0){ const k=vlamSoort(l), w=Math.sin(t*20)*3;
   else if(k==='blauw') f=`<path d="M100 ${70+w/2} Q122 116 110 150 L90 150 Q78 116 100 ${70+w/2}Z" fill="#7aa7f0" opacity=".55"/><path d="M100 112 Q108 134 104 150 L96 150 Q92 134 100 112Z" fill="#2457c5"/>`;
   else f=`<path d="M100 ${84+w/3} Q118 122 108 150 L92 150 Q82 122 100 ${84+w/3}Z" fill="#cfe0ff" opacity=".45"/><path d="M100 124 Q106 138 103 150 L97 150 Q94 138 100 124Z" fill="#2457c5"/><circle cx="100" cy="118" r="4" fill="var(--red)"/><text x="112" y="116" font-size="12" font-weight="700" fill="var(--red)">heetste punt</text>${[0,1,2].map(i=>`<path d="M${136+i*8} ${100+i*4} q6 6 0 12" fill="none" stroke="var(--muted)" stroke-width="2"/>`).join('')}`;
   return `<svg viewBox="0 0 200 260" role="img" aria-label="brander met ${VLAM[k].n}">${f}
-    <rect x="90" y="150" width="20" height="74" fill="#8b8f95" stroke="var(--ink)" stroke-width="2.5"/>
-    <rect x="86" y="196" width="28" height="14" fill="#b9bec7" stroke="var(--ink)" stroke-width="2"/><rect x="${92+12*l}" y="199" width="${8-6*l}" height="8" fill="var(--ink)"/>
-    <rect x="64" y="224" width="72" height="14" rx="4" fill="#6d7177" stroke="var(--ink)" stroke-width="2.5"/><path d="M136 230 L180 230" stroke="#c45" stroke-width="5"/>
-    <text x="74" y="206" text-anchor="end" font-size="12" fill="var(--ink)">luchtregeling</text><text x="182" y="248" text-anchor="end" font-size="12" fill="var(--ink)">gasslang</text></svg>`; }
+    <g transform="translate(55 82.5) scale(.45)">${tecluLijf({lucht:l})}</g>
+    <text x="78" y="203" text-anchor="end" font-size="12" fill="var(--ink)">luchtregelring</text><text x="182" y="235" text-anchor="end" font-size="12" fill="var(--ink)">gasslang</text></svg>`; }
 
 /* ---------- chemiekaarten (vereenvoudigd, voor de les) ---------- */
 const KAART=[
