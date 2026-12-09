@@ -3,6 +3,7 @@
    en geen verandering aan het warmtemodel van de branderproef. */
 export const BAK={x0:36,x1:504,y0:74,y1:343};
 export const AANTAL=36;
+export const VLOEISTOFLIJN=226;
 const SPACING=26, LINE=SPACING*Math.sqrt(3), PI2=2*Math.PI;
 const klem=(x,a,b)=>Math.max(a,Math.min(b,x));
 const meng=(a,b,t)=>a+(b-a)*t;
@@ -34,9 +35,9 @@ export function fasesBij(T){
 const faseVoor=(fasen,i)=>fasen.length===1?fasen[0]:fasen[Number(i>=AANTAL/2)];
 const snelheid=(fase,T)=>fase==='gas'?klem(112+(T-100)*1.25,85,184):klem(32+T*.26,25,66);
 
-function beginPlek(fase,i,R,al){
+function beginPlek(fase,i,R,al,T){
   if(fase==='vast')return {...rijen[i]};
-  const gas=fase==='gas', xb=gas?54:100, xe=gas?486:440, yb=gas?94:249, ye=gas?325:328;
+  const gas=fase==='gas', xb=gas?54:100, xe=gas?486:440, yb=gas?94:249, ye=gas?(T===100?VLOEISTOFLIJN-15:325):328;
   const min=gas?30:19;
   // Trek ruimtelijk verspreide posities; een gas is geen uitvergroot rooster.
   let beste=null, groot=-1;
@@ -55,7 +56,7 @@ export function maakFaseModel(T=20,seed=1829){
   const R=rng(seed), fasen=fasesBij(T);
   const deeltjes=[];
   for(let i=0;i<AANTAL;i++){
-    const doel=faseVoor(fasen,i), positie=beginPlek(doel,i,R,deeltjes);
+    const doel=faseVoor(fasen,i), positie=beginPlek(doel,i,R,deeltjes,T);
     const p={...positie,doel,vx:0,vy:0,w:(R()-.5)*5,o:R()*PI2};
     hervatRichting(p,R()*PI2,snelheid(doel,T)*(.7+R()*.6));
     deeltjes.push(p);
@@ -87,6 +88,14 @@ function bots(a,b,min,energie){
     a.vx-=j*nx;a.vy-=j*ny;b.vx+=j*nx;b.vy+=j*ny;
   }
 }
+function grensVoor(m,p){
+  return m.T===100 ? (p.doel==='gas'?[BAK.y0+rad,VLOEISTOFLIJN-rad]:[VLOEISTOFLIJN+rad,BAK.y1-rad])
+    : [BAK.y0+rad,BAK.y1-rad];
+}
+function begrensDeeltje(m,p){
+  const [laag,hoog]=grensVoor(m,p);
+  randen(p,BAK.x0+rad,BAK.x1-rad,laag,hoog);
+}
 function randen(p,x0,x1,y0,y1){
   if(p.x<x0){p.x=x0;p.vx=Math.abs(p.vx);}else if(p.x>x1){p.x=x1;p.vx=-Math.abs(p.vx);}
   if(p.y<y0){p.y=y0;p.vy=Math.abs(p.vy);}else if(p.y>y1){p.y=y1;p.vy=-Math.abs(p.vy);}
@@ -113,7 +122,7 @@ export function stapFaseModel(m,dt){
     const l=Math.hypot(p.vx,p.vy)||1, norm=meng(1,klem(lim/l,.55,2),1-Math.exp(-dt*(gas?.9:1.55)));
     p.vx*=norm;p.vy*=norm;
     p.x+=p.vx*dt;p.y+=p.vy*dt;p.h+=p.w*dt*(gas?1.5:.82);
-    randen(p,BAK.x0+rad,BAK.x1-rad,BAK.y0+rad,BAK.y1-rad);
+    begrensDeeltje(m,p);
   });
   for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){
     const a=P[i],b=P[j];
@@ -127,34 +136,9 @@ export function stapFaseModel(m,dt){
       }
     }
   }
-  for(const p of P)randen(p,BAK.x0+rad,BAK.x1-rad,BAK.y0+rad,BAK.y1-rad);
+  for(const p of P)begrensDeeltje(m,p);
 }
 export function faseBanden(m){
   if(!m.fasen.includes('vast'))return [];
   return links.filter(([i,j])=>m.deeltjes[i].doel==='vast'&&m.deeltjes[j].doel==='vast');
-}
-
-/* In het bestaande vergrootglas: vloeistof wisselt buren, damp gaat
-   rechtdoor tussen botsingen. Blijft dezelfde punten aan de 3D-weergave leveren. */
-export function stapRondeLoep(P,dt,r,T,gas=false,R=Math.random){
-  const v=Math.sqrt(klem(T+273,180,430)/293), bes=gas?115:44;
-  for(const p of P){
-    const snel=Math.hypot(p.vx,p.vy);
-    if(snel<.5)hervatRichting(p,R()*PI2,bes*v);
-    if(!gas){
-      p.vx+=(R()-.5)*118*dt;
-      p.vy+=(R()-.5)*118*dt;
-    }
-    const l=Math.hypot(p.vx,p.vy)||1,scale=meng(1,klem(bes*v/l,.35,2),1-Math.exp(-dt*2));
-    p.vx*=scale;p.vy*=scale;p.x+=p.vx*dt;p.y+=p.vy*dt;p.h+=p.w*dt*v;
-  }
-  for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++)bots(P[i],P[j],gas?17:20,.95);
-  for(const p of P){
-    const d=Math.hypot(p.x,p.y);
-    if(d>r){
-      const nx=p.x/d,ny=p.y/d,uit=p.vx*nx+p.vy*ny;
-      p.x=nx*r;p.y=ny*r;
-      if(uit>0){p.vx-=1.88*uit*nx;p.vy-=1.88*uit*ny;}
-    }
-  }
 }

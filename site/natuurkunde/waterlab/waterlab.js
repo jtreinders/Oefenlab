@@ -3,7 +3,8 @@
    het temperatuur-tijddiagram, het vergrootglas, en de drie werkvormen Oefenen, Vrij proberen en Uitleg.
    Het warmtemodel staat in warmte.js (met tests in bronnen/waterlab/tests/). */
 import {glasDef,thermoDefs,bekerAchter,bekerVoor,driepootBeeld,ijsblok,thermometerHuls,rodeKolom} from './beeldstijl.js';
-import {BAK,AANTAL,maakFaseModel,stelFaseTemperatuur,stapFaseModel,faseBanden,stapRondeLoep} from './fasedeeltjes.js';
+import {BAK,AANTAL,VLOEISTOFLIJN,maakFaseModel,stelFaseTemperatuur,stapFaseModel,faseBanden} from './fasedeeltjes.js';
+import {nieuweOvergangsloep,stelLoep,stapOvergangsloep,loepBeeld} from './overgangsloep.js';
 import {branderSVG} from '../../gedeeld/brander.js';
 import {maakWater, stap, M, vloeibaar, smeltpunt, KAMER, temperatuurBij, positieBij} from './warmte.js';
 
@@ -34,7 +35,7 @@ const ONDERDELEN = [
   {id: 'door', t: 'Alles door elkaar', d: 'Opgaven uit alle onderdelen door elkaar. Zo onthoud je het beter.', ex: ''},
 ];
 const OVERGANGEN = [
-  {n: 'smelten', van: 'vast', naar: 'vloeibaar', w: 'erbij', vb: 'IJs smelt als de temperatuur boven 0 °C komt.'},
+  {n: 'smelten', van: 'vast', naar: 'vloeibaar', w: 'erbij', vb: 'Zuiver ijs smelt bij 0 °C als het warmte opneemt.'},
   {n: 'stollen', van: 'vloeibaar', naar: 'vast', w: 'eraf', vb: 'Water bevriest tot ijs onder 0 °C. Bij water zeg je ook: bevriezen.'},
   {n: 'verdampen', van: 'vloeibaar', naar: 'gas', w: 'erbij', vb: 'Een plas regenwater verdwijnt langzaam.'},
   {n: 'condenseren', van: 'gas', naar: 'vloeibaar', w: 'eraf', vb: 'In een koude nacht ontstaan druppels op het gras: dauw.'},
@@ -71,20 +72,20 @@ const V = {
   fb: {stof: STOFFEN[0], T: 20, verberg: false},
   graf: {modus: 'live', curve: null, plateauNamen: true, verberg: false},
 };
-let S = maakWater('ijs');
+let S = maakWater('ijs'), overgangsloep=nieuweOvergangsloep();
 let faseModel=maakFaseModel(20), fasenWeergave='brander', modelTijd=0;
 let plateau = {}, waargenomen = [], huidigVlak = null;
 const OVERGANG = {
   smelten: {T: 0, vraag: 'Het ijs begint te smelten.', wacht: 'Laat het ijs smelten. Kijk naar de thermometer en het diagram.',
     uitleg: 'De warmte maakt watermoleculen los uit hun vaste patroon. Ze bewegen dan langs elkaar. Kijk in het vergrootglas hoe het ijs vloeibaar water wordt, terwijl de temperatuur gelijk blijft.'},
   koken: {T: 100, vraag: 'Het water kookt.', wacht: 'Laat het water koken. Kijk naar de thermometer en het diagram.',
-    uitleg: 'De warmte maakt watermoleculen los uit de vloeistof. In de dampbellen zitten ze verder uit elkaar. Richt het vergrootglas op de lucht erboven: daar zie je hoe vrij ze bewegen. De temperatuur blijft gelijk.'},
+    uitleg: 'De warmte maakt watermoleculen los uit de vloeistof. In de dampbellen zitten ze verder uit elkaar. Kies ‘het oppervlak’ om te zien dat water ook onder het kookpunt kan verdampen. Bij koken ontstaan bovendien dampbellen in het water. De temperatuur blijft gelijk.'},
 };
 const MIN_VLAK = 18; // seconden modeltijd: wacht tot er een zichtbaar horizontaal stuk ligt
 const BELLEN = [], PLOF = [], WOLK = [];
 let luchtVoorraad = 1;
 function nieuwWater(soort) {
-  S = maakWater(soort); plateau = {}; waargenomen = []; huidigVlak = null; BELLEN.length = 0; PLOF.length = 0; WOLK.length = 0;
+  S = maakWater(soort); overgangsloep=nieuweOvergangsloep(); plateau = {}; waargenomen = []; huidigVlak = null; BELLEN.length = 0; PLOF.length = 0; WOLK.length = 0;
   luchtVoorraad = soort === 'water' || soort === 'ijs' || soort === 'ijs0' ? 1 : 0.15;
 }
 
@@ -190,40 +191,38 @@ function tekenPan() {
 }
 
 /* ================= vergrootglas met watermoleculen ================= */
-const LC = {x: 440, y: 150, r: 82}, HA = 15;
-const HEX = [];
-(function () { const seen = new Set();
-  for (let i = -6; i <= 6; i++) for (let j = -6; j <= 6; j++) { const cx = i * HA * 1.5, cy = (j + (i & 1 ? .5 : 0)) * HA * Math.sqrt(3);
-    for (let k = 0; k < 6; k++) { const a = k * Math.PI / 3, x = cx + HA * Math.cos(a), y = cy + HA * Math.sin(a), key = Math.round(x * 10) + ',' + Math.round(y * 10);
-      if (!seen.has(key) && Math.hypot(x, y) < LC.r / 1.45 + 4) { seen.add(key); HEX.push({x, y, k: k % 2}); } } } })();
-const BURES = []; for (let i = 0; i < HEX.length; i++) for (let j = i + 1; j < HEX.length; j++) if (Math.abs(Math.hypot(HEX[i].x - HEX[j].x, HEX[i].y - HEX[j].y) - HA) < 1) BURES.push([i, j]);
-const VL = Array.from({length: 26}, () => ({x: (Math.random() - .5) * 110, y: (Math.random() - .5) * 110, vx: 0, vy: 0, h: Math.random() * 6.28, w: (Math.random() - .5) * 2}));
-const GASM = Array.from({length: 4}, () => ({x: (Math.random() - .5) * 100, y: (Math.random() - .5) * 100, vx: 0, vy: 0, h: Math.random() * 6.28, w: (Math.random() - .5) * 4}));
+const LC = {x: 440, y: 150, r: 82};
 function molecuul(x, y, h, sch = 1) {
   const d = 7.6 * sch, a = 104.5 / 2 * Math.PI / 180, p = [[x + Math.cos(h - a) * d, y + Math.sin(h - a) * d], [x + Math.cos(h + a) * d, y + Math.sin(h + a) * d]];
-  return p.map(([u, v]) => `<circle cx="${u.toFixed(1)}" cy="${v.toFixed(1)}" r="${(4.2 * sch).toFixed(1)}" fill="#f4f4f0" stroke="${INK}" stroke-width="1.2"/>`).join('') +
-    `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(6.6 * sch).toFixed(1)}" fill="#ef6a6a" stroke="${INK}" stroke-width="1.3"/>`;
+  return p.map(([u, v]) => `<circle cx="${u.toFixed(1)}" cy="${v.toFixed(1)}" r="${(4.2 * sch).toFixed(1)}" fill="#fafafa" stroke="#546878" stroke-width=".95"/>`).join('') +
+    `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(6.6 * sch).toFixed(1)}" fill="#e9706a" stroke="#904445" stroke-width="1"/>`;
 }
-function loepStap(dt) {
-  stapRondeLoep(VL,dt,LC.r-11,S.T);
-  stapRondeLoep(GASM,dt,LC.r-11,S.T,true);
+function huidigLoepBeeld(){
+  stelLoep(overgangsloep,S,vloeibaar(S),stil()||V.pauze);
+  return loepBeeld(overgangsloep,V.kijk);
 }
 function loep() {
-  const t = performance.now() / 1000, T = S.T, water = heeftWater();
-  const ijsKijk = V.kijk === 'water' && S.ijs / (M - S.damp) > .5;
-  const doel = V.kijk === 'water' ? [196, Math.min(G.bodem - 20, niveau() + 25)] : [196, Math.max(G.top - 6, niveau() - 30)];
-  let s = `<line x1="${doel[0]}" y1="${doel[1].toFixed(1)}" x2="${(LC.x - LC.r * .7).toFixed(1)}" y2="${(LC.y + LC.r * .7).toFixed(1)}" stroke="#8a95a3" stroke-width="1.2" stroke-dasharray="4 3"/><circle cx="${doel[0]}" cy="${doel[1].toFixed(1)}" r="9" fill="none" stroke="#8a95a3" stroke-width="1.4"/>`;
-  s += `<circle cx="${LC.x}" cy="${LC.y}" r="${LC.r}" fill="${V.kijk === 'lucht' ? '#fbfdff' : ijsKijk ? '#eef6fc' : '#e2f0fa'}" stroke="${INK}" stroke-width="2.5"/><g clip-path="url(#loepclip)">`;
-  const tril = stil() ? 0 : klem((T + 40) / 60, .15, 1) * 1.6;
-  if (V.kijk === 'lucht') { if (water) for (const m of GASM.slice(0, T >= 99.9 ? 4 : T > 60 ? 2 : 1)) s += molecuul(LC.x + m.x, LC.y + m.y, m.h, .9); }
-  else if (ijsKijk) {
-    for (const [i, j] of BURES) { const a = HEX[i], b = HEX[j]; s += `<line x1="${(LC.x + a.x * 1.45).toFixed(1)}" y1="${(LC.y + a.y * 1.45).toFixed(1)}" x2="${(LC.x + b.x * 1.45).toFixed(1)}" y2="${(LC.y + b.y * 1.45).toFixed(1)}" stroke="#6f8aa3" stroke-width="1.5" stroke-dasharray="3 2.5"/>`; }
-    HEX.forEach((p, i) => { const x = LC.x + p.x * 1.45 + Math.sin(t * 9 + i * 1.7) * tril, y = LC.y + p.y * 1.45 + Math.cos(t * 8 + i * 2.3) * tril;
-      if (Math.hypot(x - LC.x, y - LC.y) < LC.r - 6) s += molecuul(x, y, p.k ? Math.PI / 6 : Math.PI * 7 / 6, .7); });
-  } else if (water || S.ijs > 0) for (const m of VL) s += molecuul(LC.x + m.x, LC.y + m.y, m.h, .85);
-  s += `</g><text x="${LC.x}" y="${LC.y + LC.r + 18}" font-size="12" text-anchor="middle" fill="${GRIJS}">${V.kijk === 'lucht' ? 'ingezoomd: boven het water' : ijsKijk ? 'ingezoomd: ijs' : 'ingezoomd: water'}</text>`;
-  if (V.namen && V.kijk === 'water' && ijsKijk) s += `<text x="${LC.x}" y="${LC.y + LC.r + 33}" font-size="11" text-anchor="middle" fill="${GRIJS}">vaste plaatsen, zeshoekig patroon</text>`;
-  return s;
+  const b=huidigLoepBeeld(), cx=LC.x, cy=LC.y, r=LC.r;
+  const doelY=V.kijk==='water' ? (S.ijs>0 ? Math.max(G.top+6,niveau()+7) : Math.min(G.bodem-20,niveau()+25))
+    : V.kijk==='oppervlak' ? niveau() : Math.max(G.top-6,niveau()-32);
+  const x=196;
+  let g=`<line x1="${x}" y1="${doelY}" x2="${cx-r*.7}" y2="${cy+r*.7}" stroke="#8a95a3" stroke-width="1.2" stroke-dasharray="4 3"/><circle cx="${x}" cy="${doelY}" r="9" fill="none" stroke="#8a95a3" stroke-width="1.4"/>
+    <g data-waterloep="${b.soort}" role="img" aria-label="${b.titel}. ${b.bijschrift}">
+    <circle cx="${cx}" cy="${cy}" r="${r}" fill="${b.soort==='lucht'||b.lijn!=null||b.soort==='leeg'?'#fbfdff':b.soort==='ijs'?'#eef6fc':'#e2f0fa'}" stroke="#415a6b" stroke-width="2.1"/>
+    <g clip-path="url(#loepclip)">`;
+  if(b.lijn!=null)g+=`<rect x="${cx-r}" y="${cy+b.lijn}" width="${2*r}" height="${r-b.lijn}" fill="#d9edf9"/><path d="M${cx-r} ${cy+b.lijn}h${r*2}" stroke="#517b95" stroke-width="1.4" stroke-dasharray="5 3" data-wateroppervlak=""/>`;
+  const f=n=>n.toFixed(1);
+  for(const [i,j] of b.buren){
+    const a=b.deeltjes[i],c=b.deeltjes[j];
+    g+=`<path d="M${f(cx+a.x)} ${f(cy+a.y)}L${f(cx+c.x)} ${f(cy+c.y)}" fill="none" stroke="#6383a0" stroke-width="1.3" stroke-dasharray="3 2.5"/>`;
+  }
+  for(const a of b.deeltjes)if(a.spoor>0&&b.lijn!=null)
+    g+=`<path d="M${f(cx+a.beginX)} ${f(cy+a.beginY)}L${f(cx+a.x)} ${f(cy+a.y)}" fill="none" stroke="#537f9e" stroke-width="1.6" stroke-dasharray="3 3" opacity="${f(Math.min(1,a.spoor))}"/>`;
+  const zicht=b.lijn==null?b.deeltjes:b.deeltjes.filter(a=>Math.hypot(a.x,a.y)<r+2);
+  for(const a of zicht)g+=`<g data-waterfase="${a.fase}" data-waterid="${a.i}">${molecuul(cx+a.x,cy+a.y,a.h,.69)}</g>`;
+  const regels=b.bijschrift.match(/.{1,34}(?:\s|$)/g)||[b.bijschrift];
+  return g+`</g><text x="${cx}" y="${cy+r+18}" font-size="12" font-weight="700" text-anchor="middle" fill="#364b5a">${b.titel}</text>`+
+    (V.namen?regels.map((zin,i)=>`<text x="${cx}" y="${cy+r+33+i*13}" font-size="10.5" text-anchor="middle" fill="#455868">${zin.trim()}</text>`).join(''):'')+'</g>';
 }
 
 const FASE_NAMEN={vast:'vast (ijs)',vloeibaar:'vloeibaar (water)',gas:'gas (waterdamp)'};
@@ -248,6 +247,8 @@ function tekenFaseBak(){
     <rect x="${x0-6}" y="${y0-6}" width="${x1-x0+12}" height="${y1-y0+12}" rx="21" fill="#c6dce7" stroke="#7497a9" stroke-width="2"/>
     <rect x="${x0}" y="${y0}" width="${x1-x0}" height="${y1-y0}" rx="16" fill="url(#fase-baklaag)" stroke="#668b9f" stroke-width="1.5"/>
     <g clip-path="url(#fase-bakclip)">
+      ${m.T===100?`<rect x="${x0}" y="${VLOEISTOFLIJN}" width="${x1-x0}" height="${y1-VLOEISTOFLIJN}" fill="#b7daed" opacity=".58"/>
+        <path d="M${x0} ${VLOEISTOFLIJN}H${x1}" stroke="#517b95" stroke-width="1.5" stroke-dasharray="6 4" data-fasebak-oppervlak=""/>`:''}
       ${faseBanden(m).map(([i,j])=>`<path d="M${g(i).x.toFixed(2)} ${g(i).y.toFixed(2)}L${g(j).x.toFixed(2)} ${g(j).y.toFixed(2)}" stroke="#598398" stroke-width="1.15" stroke-dasharray="3 3"/>`).join('')}
       ${P.map(molec).join('')}
     </g>
@@ -496,7 +497,7 @@ function tekenScene() {
   const svg = $('#scene');
   const html = V.beeld === 'pan' ? tekenPan() : V.beeld === 'thermo' ? tekenThermo() : V.beeld === 'overgang' ? tekenOvergang() : V.beeld === 'neerslag' ? tekenNeerslag() : V.beeld === 'fasebak' ? tekenFaseBak() : tekenFasebalk();
   svg.innerHTML = html;
-  const label=({pan: 'Bekerglas met water op een driepoot boven een brander, met een thermometer. ' + panTekst().join('. '),
+  const label=({pan: 'Bekerglas op een driepoot boven een Teclubrander, met een thermometer. ' + panTekst().join('. ') + (V.loep ? ' Vergrootglas: '+loepBeeld(overgangsloep,V.kijk).bijschrift : ''),
     fasebak: 'Waterdeeltjes: '+faseNaam(faseModel)+'. '+faseBijschrift(),
     thermo: 'Vloeistofthermometer', overgang: 'Schema van de drie fasen met de zes faseovergangen', neerslag: 'Zes soorten neerslag', fasebalk: 'Smeltpunt en kookpunt van ' + V.fb.stof.n})[V.beeld];
   if(svg.getAttribute('aria-label')!==label)svg.setAttribute('aria-label',label);
@@ -510,7 +511,7 @@ function lus(nu) {
         stap(S, dt * V.snel); volgPlateau();
         volgFasevlak(T, ijs, damp, tijd, gas);
       } else S.T = V.houd;
-      if (!stil()) { bellenStap(dt); loepStap(dt); }
+      if (!stil()) { bellenStap(dt); if(V.loep)stapOvergangsloep(overgangsloep,dt,S,vloeibaar(S)); }
       tekenScene(); tekenGrafiek();
       capT += dt; if (capT > .25) { capT = 0; tekenCaption(); haak(); }
     } else if (V.beeld === 'thermo') { tekenScene(); }
@@ -892,27 +893,27 @@ function vrijPan() {
   const koken = OND === 'koken';
   const fase = koken || !BEGINKEUZE.startsWith('ijs') ? 'koken' : 'smelten';
   const vraag = OVERGANG[fase];
-  $('#left').innerHTML = vrijKop(koken ? 'Water koken' : 'IJs, water en waterdamp', 'Verwarm ijs of water. Kijk naar de thermometer, het diagram en het vergrootglas.', 'Met <b>Tijd ×5</b> boven het beeld gaat het sneller. Met het vergrootglas zie je de watermoleculen: in ijs op vaste plaatsen, in water door elkaar.') + `
+  $('#left').innerHTML = vrijKop(koken ? 'Water koken' : 'IJs, water en waterdamp', 'Verwarm ijs of water. Kijk naar de thermometer, het diagram en het vergrootglas.', 'Met <b>Tijd ×5</b> boven het beeld gaat het sneller. Kijk in ijs en water om smelten te volgen of kies het oppervlak om verdampen te zien. Alleen watermoleculen zijn getekend; afstanden en snelheid zijn schematisch.') + `
     ${OND==='fasen'?fasenKeuze('brander'):''}
     <div class="pick"><div class="picklabel">Waar begin je mee? <span>(${BEGIN.length} keuzes)</span></div>
       <div class="pickrow"><button type="button" class="btn sec" id="vvor" aria-label="Vorige keuze">←</button>
         <select id="vkies" aria-label="Begin met">${BEGIN.map(([k, t]) => `<option value="${k}" ${k === BEGINKEUZE ? 'selected' : ''}>${t}</option>`).join('')}</select>
         <button type="button" class="btn sec" id="vvol" aria-label="Volgende keuze">→</button></div></div>
     <div class="ctrl"><button type="button" class="btn" id="gas" aria-pressed="${S.gas}">${S.gas ? 'Brander uit' : 'Brander aan'}</button><button type="button" class="btn sec" id="opnieuw">Opnieuw</button></div>
-    <div class="ctrl"><span class="small">Vergrootglas kijkt in:</span><span class="seg" role="group" aria-label="Vergrootglas kijkt in">
-      <button type="button" data-k="water" aria-pressed="${V.kijk === 'water'}">het water</button><button type="button" data-k="lucht" aria-pressed="${V.kijk === 'lucht'}">de lucht erboven</button></span></div>
+    <div class="ctrl"><span class="small">Waar kijk je met de loep?</span><span class="seg" role="group" aria-label="Waar kijk je met de loep?">
+      <button type="button" data-k="water" aria-pressed="${V.kijk === 'water'}">ijs / water</button><button type="button" data-k="oppervlak" aria-pressed="${V.kijk === 'oppervlak'}">het oppervlak</button><button type="button" data-k="lucht" aria-pressed="${V.kijk === 'lucht'}">de lucht erboven</button></span></div>
   </section>
   <section class="card"><h3><span class="num">?</span>Voorspel eerst</h3>
     <p>${vraag.vraag} Je laat de brander aan. Wat doet de temperatuur?</p>
     <div class="choices" id="vsp">${['Die stijgt verder', `Die blijft ${vraag.T} °C`, 'Die daalt'].map((t, i) => `<button type="button" class="choice" data-v="${i}" aria-pressed="${VOORSPEL[fase] === String(i)}">${t}</button>`).join('')}</div>
     <div class="fb" id="vfb" aria-live="polite"></div><p class="small">Voorspellen mag, maar hoeft niet.</p></section>${ondNav(renderVrij)}`;
-  const kiesB = k => { BEGINKEUZE = k; nieuwWater(k); vrijPan(); };
+  const kiesB = k => { BEGINKEUZE = k; V.kijk=k.startsWith('ijs')?'water':'oppervlak'; nieuwWater(k); vrijPan(); };
   $('#vkies').onchange = e => kiesB(e.target.value);
   const i = BEGIN.findIndex(([k]) => k === BEGINKEUZE);
   $('#vvor').onclick = () => kiesB(BEGIN[(i - 1 + BEGIN.length) % BEGIN.length][0]); $('#vvol').onclick = () => kiesB(BEGIN[(i + 1) % BEGIN.length][0]);
   $('#gas').onclick = () => { S.gas = !S.gas; S.droog = false; vrijPan(); $('#gas').focus(); };
   $('#opnieuw').onclick = () => kiesB(BEGINKEUZE);
-  document.querySelectorAll('.seg [data-k]').forEach(b => b.onclick = () => { V.kijk = b.dataset.k; vrijPan(); });
+  document.querySelectorAll('.seg [data-k]').forEach(b => b.onclick = () => { V.kijk = b.dataset.k; vrijPan(); tekenScene(); document.querySelector('.seg [data-k="'+V.kijk+'"]')?.focus(); });
   document.querySelectorAll('#vsp .choice').forEach(b => b.onclick = () => {
     VOORSPEL[fase] = b.dataset.v; bewaar(fase === 'koken' ? 'voorspel' : 'voorspel-smelten', VOORSPEL[fase]);
     document.querySelectorAll('#vsp .choice').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
@@ -1105,11 +1106,11 @@ $('#namen').onclick = () => { V.namen = !V.namen; $('#namen').setAttribute('aria
 
 /* ================= start ================= */
 document.querySelectorAll('nav.tabs button').forEach(x => x.setAttribute('aria-selected', String(x.dataset.tab === TAB)));
-nieuwWater(BEGINKEUZE); zetBeeld('pan');
+nieuwWater(BEGINKEUZE); V.kijk=BEGINKEUZE.startsWith('ijs')?'water':'oppervlak'; zetBeeld('pan');
 if (TAB === 'uitleg') { WI = 0; WALKS[OND === 'door' ? 'fasen' : OND][0].zet(); }
 render(); tekenScene(); tekenGrafiek(); tekenCaption();
 requestAnimationFrame(lus);
 /* 3D-moleculen bij het vergrootglas (knoppen 2D · 3D boven het beeld). Pas na het eerste beeld laden: three.js is groot. */
-const RUIMTE = {V, get S() { return S; }, VL, GASM, HEX, BURES, M, heeftWater, stil, viewer: null};
+const RUIMTE = {V, huidigLoepBeeld, viewer:null};
 setTimeout(() => import('./ruimte3d.js').then(m => { RUIMTE.viewer = m.mount($('#scene'), RUIMTE); }).catch(() => {}), 300);
 window.WATERLAB = {GEN, ONDERDELEN, maakDyn, V, RUIMTE, get S() { return S; }, get Q() { return Q; }, get R() { return R; }};   // voor de tests
