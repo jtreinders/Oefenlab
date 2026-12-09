@@ -4730,5 +4730,27 @@
       "nederlands/tekstenbank/data/gedichten-3.json",
       "nederlands/tekstenbank/data/gedichten-4.json"
     ]
+  },
+  {
+    "id": "nederlands-woorden-en-stijl",
+    "publicatiedatum": null,
+    "titel": "Woorden en stijl: vier nieuwe labs",
+    "omschrijving": "Vier nieuwe labs voor leerjaar 2: woordvorming, beeldspraak, stijlfiguren en stijlfouten. Met uitleg, drie stappen en een nieuwe oefentoets in Zo leer je dit.",
+    "vak": "nederlands",
+    "lab": "nederlands/spelling/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      0
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/spelling/woordvorming.html",
+      "nederlands/spelling/beeldspraak.html",
+      "nederlands/spelling/stijlfiguren.html",
+      "nederlands/spelling/stijlfouten.html"
+    ]
   }
 ]
