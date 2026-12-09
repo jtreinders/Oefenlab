@@ -5,6 +5,7 @@ import {check,patterns} from './check.js';
 import {newLearner,skillState,record,relation,due,focusedTable,beginReview} from './adaptive.js';
 import {calibratedVersion} from './versions.js';
 import {signalEvidence} from './evidence.js';
+import {questionHint} from './language.js';
 import {externOpgave} from './extern.js';
 import {reviewDefaults} from './review.js';
 const validId=id=>typeof id==='string'&&id.length>0&&id.length<=80;
@@ -148,7 +149,7 @@ export class Practice {
   p.representations??=[];if(!p.representations.includes(value))p.representations.push(value);p.scaleRepresentation=value;return true;
  }
  help(){if(!this.session?.pending)throw Error('Geen opgave');this.session.pending.helped=true;return true;}
- hint(){if(!this.session?.pending)throw Error('Geen opgave');const p=this.session.pending;p.helped=true;const q=this.internal??generate(p);if(!q.answer.hints)return q.hint;const index=Number.isInteger(p.hintLevel)?Math.max(0,Math.min(2,p.hintLevel)):0;p.hintLevel=Math.min(2,index+1);return q.answer.hints[index];}
+ hint(){if(!this.session?.pending)throw Error('Geen opgave');const p=this.session.pending;p.helped=true;const q=this.internal??generate(p);if(!q.answer.hints)return q.hint;const index=Number.isInteger(p.hintLevel)?Math.max(0,Math.min(2,p.hintLevel)):0;p.hintLevel=Math.min(2,index+1);return questionHint(q,index);}
  submit(questionId,answer,now=Date.now()){
   if(!Number.isFinite(now))throw Error('Ongeldig tijdstip');
   const s=this.session;if(!s)throw Error('Geen sessie');const previous=s.results.find(x=>x.questionId===questionId);if(previous)return structuredClone(previous);

@@ -74,6 +74,13 @@ export function learnerText(q){
  return {prompt,answerForm:form,answerInstruction:instruction};
 }
 
+export function questionHint(q, index = 0){
+ const hints=q.answer.hints;
+ if(!hints?.length)return q.hint;
+ const step=Number.isInteger(index)?Math.max(0,Math.min(hints.length-1,index)):0;
+ return hints[step];
+}
+
 export function learnerHint(q,fallback=q.hint){
  const d=q.data||{};
  if(q.answer.kind==='remainder')return `Maak zoveel mogelijk volle groepjes van ${q.answer.divisor}. Haal die van ${d.n} af. Wat overblijft is de rest: een heel getal, kleiner dan ${q.answer.divisor}. De rest kan ook 0 zijn.`;

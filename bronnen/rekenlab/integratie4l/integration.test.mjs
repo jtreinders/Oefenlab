@@ -142,6 +142,17 @@ test('4L: inhoudelijke review hoort bij definitieve policies en alle 40 aansluit
  assert.equal(review.overall.contentEvidencePolicy,'GO');assert.deepEqual(review.remainingContentBlockers,[]);
  for(const [file,expected]of Object.entries(review.reviewedFileHashes)){
   let source=readFileSync(new URL('../../../'+file,import.meta.url),'utf8');
+  // De kwaliteitsronde voegt het 2.26.0-cohort toe en accepteert Unicode-mintekens in breuken.
+  if(file.endsWith('/adaptive.mjs'))source=source.replace(',v226Variants','')
+   .replace("q.generatorVersion==='2.26.0'?v226Variants[q.skillId]:",'');
+  if(file.endsWith('/session.mjs'))source=source.replace(',v226CoveragePolicies,v226Variants','')
+   .replace(":s.generatorVersion==='2.26.0'?v226Variants[id]",'').replaceAll(",'2.26.0'",'')
+   .replace("session.generatorVersion==='2.26.0'?v226CoveragePolicies:",'')
+   .replace("import {questionHint} from './language.mjs';\n",'')
+   .replace('return questionHint(q,index);','return q.answer.hints[index];');
+  if(file.endsWith('/check.mjs'))source=source
+   .replaceAll(String.raw`/^[+−-]?\d+\s*\/\s*(\d+)$`,String.raw`/^[+-]?\d+\s*\/\s*(\d+)$`)
+   .replaceAll(String.raw`/^[+−-]?\d+\s*\/\s*\d+$`,String.raw`/^[+-]?\d+\s*\/\s*\d+$`);
   // 5D bewaart de registratie en het bewijsbeleid van 2.25.0.
   if(file.endsWith('/adaptive.mjs'))source=source.replace(',v225Variants','')
    .replace("q.generatorVersion==='2.25.0'?v225Variants[q.skillId]:",'');

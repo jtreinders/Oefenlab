@@ -193,3 +193,31 @@ test('Kansuitleg toont bij zekerheid en onmogelijkheid dezelfde schrijfwijze als
   }
   assert.deepEqual(gezien, new Set(['0,0', '1,0']));
 });
+
+test('Een oefenreeks blijft bij de laatste beschikbare hint', () => {
+  const skillId = 'rk.b.002';
+  const p = new Practice();
+  p.start({skillIds: [skillId], sessionId: 'twee-hints', seed: 1});
+  const q = generate(p.session.pending);
+  assert.equal(q.answer.hints.length, 2);
+  assert.equal(p.hint(), q.answer.hints[0]);
+  assert.equal(p.hint(), q.answer.hints[1]);
+  const {practice} = recover(p.snapshot());
+  assert.equal(practice.hint(), q.answer.hints[1]);
+});
+
+test('Een oude 2.26.0-meetreeks hervat en registreert nieuwe antwoorden in haar eigen cohort', () => {
+  const skillId = 'rk.m.001';
+  const now = 1000;
+  const p = new Practice();
+  p.start({skillIds: [skillId], sessionId: 'oud-5d', now});
+  p.session.generatorVersion = p.session.pending.generatorVersion = '2.26.0';
+  const {practice, warning} = recover(p.snapshot());
+  assert.equal(warning, null);
+  const a = generate(practice.session.pending);
+  assert.equal(practice.submit(a.questionId, a.answer.oplossingen[0], now).correct, true);
+  const b = practice.next(now);
+  assert.equal(b.generatorVersion, '2.26.0');
+  assert.notEqual(a.variant, b.variant);
+  assert.equal(practice.learner.skills[skillId].history[0].generatorVersion, '2.26.0');
+});
