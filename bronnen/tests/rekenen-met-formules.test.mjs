@@ -380,3 +380,37 @@ test('arbeid onder een hoek: havo/vwo, examenformule alleen voor vwo',()=>{
   const q=K.maakVraag('arbeidHoek','vwo');
   assert.match(K.vraagTekst(q),/\d°/);
 });
+
+test('zevende reeks: havo/vwo-mechanica (cirkel, veerenergie, massa-veer, impuls) en hefboom alleen havo',()=>{
+  for(const f of ['cirkel','veerenergie','massaveer','impuls']){assert.equal(K.beschikbaar(f,'gt'),false);assert.equal(K.beschikbaar(f,'havo'),true);}
+  // kolommen uit Binas 7 tabel 35
+  assert.equal(K.isExamen('cirkel','havo'),true);
+  assert.equal(K.isExamen('massaveer','havo'),true);
+  assert.equal(K.isExamen('veerenergie','havo'),false);
+  assert.equal(K.isExamen('veerenergie','vwo'),true);
+  assert.equal(K.isExamen('impuls','vwo'),false);
+  // hefboomwet heeft een ► in Binas: wel havo, niet vwo
+  assert.equal(K.isExamen('moment','havo'),true);
+  assert.equal(K.isExamen('moment','vwo'),false);
+  assert.equal(K.isExamen('moment','gt'),true);
+  assert.match(K.examenTekst(K.FORMULES.hefboom,'vwo'),/►/);
+  // symbolen: r is de straal, T de omlooptijd, C de veerconstante, p de impuls
+  assert.deepEqual(K.tokens('v = 2π · r / T','baan').filter(t=>t.t==='sym').map(t=>t.key),['v','rc','To']);
+  assert.deepEqual(K.tokens('F<sub>mpz</sub> = m · v² / r','mpz').filter(t=>t.t==='sym').map(t=>t.key),['Fmpz','m','v','rc']);
+  assert.deepEqual(K.tokens('E<sub>v</sub> = ½ · C · u²','veerEnergie').filter(t=>t.t==='sym').map(t=>t.key),['Ev','Cv','u']);
+  assert.deepEqual(K.tokens('T = 2π · √(m / C)','massaVeer').filter(t=>t.t==='sym').map(t=>t.key),['Tt','m','Cv']);
+  assert.deepEqual(K.tokens('p = m · v','impuls').filter(t=>t.t==='sym').map(t=>t.key),['pi','m','v']);
+  // narekenen met bekende waarden
+  assert.ok(K.dichtbij(K.FORMULES.baan.los.v({rc:2,To:Math.PI}),4,1e-9));
+  assert.ok(K.dichtbij(K.FORMULES.mpz.los.Fmpz({m:2,v:3,rc:1.5}),12,1e-9));
+  assert.ok(K.dichtbij(K.FORMULES.veerEnergie.los.Ev({Cv:200,u:0.1}),1,1e-9));
+  assert.ok(K.dichtbij(K.FORMULES.massaVeer.los.Tt({m:1,Cv:4*Math.PI**2}),1,1e-9));
+  // ketens: eerst v uit de omlooptijd, eerst T uit de frequentie, veerenergie wordt bewegingsenergie
+  const ketens=new Set();
+  for(let i=0;i<400;i++)for(const f of ['cirkel','massaveer','veerenergie'])ketens.add(K.maakVraag(f,'vwo').keten.map(s=>s.f).join('>'));
+  for(const k of ['baan>mpz','frequentie>massaVeer','veerEnergie>kinetisch'])assert.ok(ketens.has(k),k);
+  // het ISS: straal in km en tijd in min eerst omrekenen
+  let q;for(let i=0;i<300;i++){q=K.maakVraag('cirkel','havo',{onb:'v'});if(q.data.some(d=>d.e==='km'))break;}
+  assert.ok(q.omreken.some(o=>o.naar==='m')&&q.omreken.some(o=>o.naar==='s'),K.vraagTekst(q));
+  assert.ok(K.eenheidKeuze(K.maakVraag('impuls','vwo',{onb:'pi'})).includes('kg·m/s'));
+});
