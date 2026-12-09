@@ -5243,6 +5243,47 @@
     ]
   },
   {
+    "id": "krachten-tekenen-vaste-pijlkleuren",
+    "publicatiedatum": null,
+    "titel": "Krachten tekenen: vaste kleuren voor krachten en resultante",
+    "omschrijving": "De eerste deelkracht is paars, de tweede donkergroen en de resultante blauw, ook bij het nakijken. Letters naast de pijlen helpen je ze uit elkaar te houden.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/krachten/krachten-tekenen.html",
+    "onderdeel": null,
+    "url": "natuurkunde/krachten/krachten-tekenen.html",
+    "type": "verbeterd",
+    "prs": [
+      1247
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/krachten/krachten-tekenen.html",
+      "natuurkunde/krachten/krachten-optellen.js"
+    ]
+  },
+  {
+    "id": "krachten-tekenen-eerste-realistische-beelden",
+    "publicatiedatum": null,
+    "titel": "Krachten tekenen: acht herkenbare voorwerpen in het tekenveld",
+    "omschrijving": "De doos, lamp, het boek, de bloempot, lift, kar, winkelwagen en kist hebben realistische illustraties. Krachtpijlen blijven op dezelfde plek aangrijpen en op dezelfde schaal staan.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/krachten/krachten-tekenen.html",
+    "onderdeel": null,
+    "url": "natuurkunde/krachten/krachten-tekenen.html",
+    "type": "verbeterd",
+    "prs": [
+      1249
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/krachten/krachten-tekenen.html",
+      "natuurkunde/krachten/krachten-beeldlaag.js",
+      "natuurkunde/krachten/beeld/kracht-doos.webp"
+    ]
+  },
+  {
     "id": "2026-12-beeldbeschrijvingen",
     "publicatiedatum": null,
     "titel": "Beelden beter voorgelezen",
