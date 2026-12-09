@@ -494,6 +494,22 @@ window.ONDERDELEN = [
 
   {
     vak: "nederlands", onderwerp: "spelling",
+    titel: "Samengestelde zin", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Ik blijf thuis omdat het regent: zoek de bijzin en oefen want of omdat. Leerjaar 2.",
+    plaatje: "img/nederlands-samengestelde-zin.jpg",
+    bestand: "nederlands/spelling/samengestelde-zin.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "spelling",
+    titel: "Betrekkelijk voornaamwoord", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "De fiets die ik kreeg, het boek dat ik lees: herken het betrekkelijk voornaamwoord. Leerjaar 2.",
+    plaatje: "img/nederlands-betrekkelijk-voornaamwoord.jpg",
+    bestand: "nederlands/spelling/betrekkelijk-voornaamwoord.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "spelling",
     titel: "Leenwoorden", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
     tekst: "Back-up, babysitter, café of hotel: oefen de spelling van leenwoorden. Leerjaar 2.",
     plaatje: "img/nederlands-leenwoorden.jpg",

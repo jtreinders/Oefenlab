@@ -10,7 +10,7 @@ const W=(id,rtti,ld,q,a,uitleg)=>({id,rtti,ld,type:'woord',q,a:Array.isArray(a)?
 
 TOETSLAB.add({
  id:'nederlands-grammatica', vak:'nederlands', titel:'Nederlands: woordsoorten en zinsdelen', jaren:[1,2], niveaus:['vmbo-bk','vmbo-gt','havo'],
- omschrijving:'Zelfstandig naamwoord, lidwoord, bijvoeglijk naamwoord, voornaamwoord, persoonsvorm, werkwoordelijk gezegde, onderwerp, lijdend en meewerkend voorwerp. Leerjaar 2: soorten werkwoorden en het naamwoordelijk gezegde.',
+ omschrijving:'Zelfstandig naamwoord, lidwoord, bijvoeglijk naamwoord, voornaamwoord, persoonsvorm, werkwoordelijk gezegde, onderwerp, lijdend en meewerkend voorwerp. Leerjaar 2: soorten werkwoorden, het naamwoordelijk gezegde, de samengestelde zin en het betrekkelijk voornaamwoord.',
  foutsoorten:{
   hoofdletter:{t:'Je kijkt alleen naar de hoofdletter',tip:'Een hoofdletter alleen is geen bewijs. Kijk wat het woord doet in de zin.'},
   bijwoord:{t:'Je haalt bijvoeglijk naamwoord en bijwoord door elkaar',tip:'Een bijvoeglijk naamwoord zegt iets over een zelfstandig naamwoord. Zegt het woord iets over het werkwoord, dan is het een bijwoord.'},
@@ -28,6 +28,8 @@ TOETSLAB.add({
   {id:'vg',t:'Je kunt voegwoorden herkennen, zoals en, of, maar en dan.',lab:L('voegwoord','voegwoord')},
   {id:'soortww',t:'Je kunt zelfstandige werkwoorden, hulpwerkwoorden en koppelwerkwoorden herkennen.',lab:['../nederlands/spelling/soorten-werkwoorden.html?tab=uitleg','Oefen dit in het lab Soorten werkwoorden']},
   {id:'ng',t:'Je kunt een naamwoordelijk gezegde herkennen en het naamwoordelijk deel aanwijzen.',lab:['../nederlands/spelling/naamwoordelijk-gezegde.html?tab=uitleg','Oefen dit in het lab Naamwoordelijk gezegde']},
+  {id:'bijzin',t:'Je kunt in een samengestelde zin de bijzin aanwijzen en nevenschikkende en onderschikkende voegwoorden onderscheiden.',lab:['../nederlands/spelling/samengestelde-zin.html?tab=uitleg','Oefen dit in het lab Samengestelde zin']},
+  {id:'betr',t:'Je kunt een betrekkelijk voornaamwoord herkennen en zeggen naar welk woord het verwijst.',lab:['../nederlands/spelling/betrekkelijk-voornaamwoord.html?tab=uitleg','Oefen dit in het lab Betrekkelijk voornaamwoord']},
   {id:'pv',t:'Je kunt de persoonsvorm vinden met de tijdproef, de getalproef of de vraagproef.',lab:L('persoonsvorm','persoonsvorm')},
   {id:'wg',t:'Je kunt het hele werkwoordelijk gezegde vinden.',lab:L('werkwoordelijk-gezegde','werkwoordelijk gezegde')},
   {id:'og',t:'Je kunt het hele onderwerp vinden met de vraag: wie of wat + gezegde?',lab:L('onderwerp','onderwerp')},
@@ -142,6 +144,18 @@ TOETSLAB.add({
  {id:'gn82',rtti:'T1',ld:'ng',type:'mm',q:'Welke woorden horen bij het naamwoordelijk gezegde in: “Zij wil later kapper worden.”?',opts:['Zij','wil','later','kapper','worden'],a:[1,3,4],uitleg:'Het naamwoordelijk gezegde bestaat uit alle werkwoorden (wil, worden) en het naamwoordelijk deel (kapper). Later hoort er niet bij.'},
  {id:'gn83',rtti:'T2',ld:'ng',type:'mc',q:'Welk gezegde staat in: “Wij zijn in Spanje.”?',opts:['werkwoordelijk gezegde','naamwoordelijk gezegde'],a:0,uitleg:'In Spanje is een plaats, geen eigenschap. Zijn is hier een zelfstandig werkwoord, dus het gezegde is werkwoordelijk.'},
  {id:'gn84',rtti:'I',ld:'ng',type:'mc',q:'Ravi zegt: “In <i>De appels worden geplukt</i> staat een naamwoordelijk gezegde, want worden is een koppelwerkwoord.” Klopt dat?',opts:['Nee, worden is hier een hulpwerkwoord bij geplukt.','Ja, worden is altijd een koppelwerkwoord.','Ja, geplukt is het naamwoordelijk deel.'],a:0,uitleg:'Geplukt is een voltooid deelwoord. Worden + voltooid deelwoord is een werkwoordelijk gezegde.'},
+ /* ---------- leerjaar 2: samengestelde zin ---------- */
+ {id:'gn85',rtti:'R',ld:'bijzin',type:'mc',q:'Wat is de bijzin in: “Ik blijf thuis omdat het regent.”?',opts:['omdat het regent','Ik blijf thuis','het regent'],a:0,uitleg:'De bijzin begint met het voegwoord omdat. De persoonsvorm regent staat achteraan.'},
+ {id:'gn86',rtti:'T1',ld:'bijzin',type:'koppel',q:'Koppel elke zin aan wat er na de komma staat.',paren:[['Ik blijf thuis, want het regent.','hoofdzin (nevenschikkend voegwoord)'],['Ik blijf thuis, omdat het regent.','bijzin (onderschikkend voegwoord)']],p:1,uitleg:'En, maar, of, want en dus verbinden twee hoofdzinnen: nevenschikkend. Omdat, als, dat, toen en terwijl beginnen een bijzin: onderschikkend.'},
+ {id:'gn87',rtti:'T1',ld:'bijzin',type:'mc',q:'In welke zin staat een <b>bijzin</b>?',opts:['Hij bleef binnen, omdat het onweerde.','Hij bleef binnen, want het onweerde.','Hij bleef binnen en las een boek.'],a:0,vast:1,uitleg:'Omdat is onderschikkend: omdat het onweerde is een bijzin. Want en en verbinden twee hoofdzinnen.'},
+ W('gn88','T1','bijzin','Typ de persoonsvorm van de bijzin in: “Als je klaar bent, mag je gaan.”','bent','De bijzin is als je klaar bent. De persoonsvorm staat achteraan: bent.'),
+ {id:'gn89',rtti:'I',ld:'bijzin',type:'mc',q:'Mila zegt: “<i>Want</i> en <i>omdat</i> betekenen hetzelfde, dus het zijn allebei onderschikkende voegwoorden.” Klopt dat?',opts:['Nee, want is nevenschikkend: na want staat de persoonsvorm niet achteraan.','Ja, ze betekenen hetzelfde.','Nee, omdat is nevenschikkend.'],a:0,uitleg:'Want het regent kan alleen staan (hoofdzin). Omdat het regent niet: daar staat de persoonsvorm achteraan (bijzin).'},
+ /* ---------- leerjaar 2: betrekkelijk voornaamwoord ---------- */
+ {id:'gn90',rtti:'R',ld:'betr',type:'mc',q:'Welk woord is een betrekkelijk voornaamwoord in: “De fiets die ik kreeg, is rood.”?',opts:['die','fiets','ik','is'],a:0,uitleg:'Die begint de bijzin en verwijst naar de fiets.'},
+ W('gn91','T1','betr','Naar welk woord verwijst <b>dat</b> in: “Het boek dat ik lees, is dik.”? Typ het woord.','boek','Dat verwijst naar het woord vlak ervoor: boek.'),
+ {id:'gn92',rtti:'T2',ld:'betr',type:'mc',q:'In welke zin is <b>dat</b> een betrekkelijk voornaamwoord?',opts:['Het huis dat we kochten, is oud.','Ik weet dat je komt.','Ik hoop dat het lukt.'],a:0,vast:1,uitleg:'Alleen in de eerste zin verwijst dat naar een woord ervoor (het huis). In de andere zinnen is dat een voegwoord.'},
+ {id:'gn93',rtti:'T1',ld:'betr',type:'mc',q:'Welk woord past: “Het meisje … naast mij zit, heet Lina.”?',opts:['dat','die','wat'],a:0,uitleg:'Meisje is een het-woord (het meisje). Bij een het-woord hoort dat.'},
+ {id:'gn94',rtti:'I',ld:'betr',type:'mc',q:'Welk betrekkelijk voornaamwoord past: “De pen … ik schrijf, is leeg.”?',opts:['waarmee','die','wat'],a:0,uitleg:'Je schrijft met de pen. Met + betrekkelijk voornaamwoord wordt waarmee.'},
  ]
 });
 })();

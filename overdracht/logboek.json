@@ -4683,5 +4683,25 @@
       "nederlands/spelling/soorten-werkwoorden.html",
       "nederlands/spelling/naamwoordelijk-gezegde.html"
     ]
+  },
+  {
+    "id": "nederlands-samengestelde-zin",
+    "publicatiedatum": null,
+    "titel": "Samengestelde zin en betrekkelijk voornaamwoord",
+    "omschrijving": "Twee nieuwe labs voor leerjaar 2: de samengestelde zin (bijzin, nevenschikkend of onderschikkend, persoonsvorm in de bijzin) en het betrekkelijk voornaamwoord. Met uitleg, drie stappen en toetsvragen in Zo leer je dit.",
+    "vak": "nederlands",
+    "lab": "nederlands/spelling/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1200
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/spelling/samengestelde-zin.html",
+      "nederlands/spelling/betrekkelijk-voornaamwoord.html"
+    ]
   }
 ]
