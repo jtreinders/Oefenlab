@@ -410,6 +410,13 @@ span.vtk,span.vta{padding:0 4px;border-radius:4px}
 .isotab th:first-child,.isotab td:first-child{text-align:left}
 /* 320 px = 400 % zoom: lange titels en ondertitels passen (#1118) */
 @media (max-width:400px){.logo{font-size:1.5rem;overflow-wrap:anywhere}.logo small{white-space:normal}}
+/* Praktijkbeelden staan naast de schematische onderbouw-oefeningen. */
+.ob-praktijk{margin:0;max-width:100%;width:100%;display:grid;gap:.45rem}
+.ob-praktijk img{width:100%;height:auto;max-height:360px;object-fit:contain;display:block;border-radius:.65rem}
+.ob-praktijk figcaption{font-size:.87rem;color:var(--ink);line-height:1.45}
+.ob-kijk{margin-top:.65rem}
+.ob-kijk summary{cursor:pointer;min-height:44px;display:list-item;padding:.55rem .1rem;font-weight:700}
+.ob-kijk[open]{margin-bottom:.55rem}
 
 /* ---- Audit 12-10-2026: leesbaarheid, knoppen, feedback ---- */
 /* Kalam alleen voor titels; instructies en uitleg in Atkinson, recht */
@@ -964,19 +971,31 @@ function mk(id,c){ return `<marker id="${id}" viewBox="0 0 10 10" refX="8" refY=
 /* ============================================================
    MAATCILINDER met schaalverdeling en meniscus
    ============================================================ */
+let cilNummer=0;
 function cylinderSVG({cap=100,lev=60,stone=false,zoom=false,label='',w=110}={}){
   const div=cap<=10?.2:cap<=25?.5:cap<=50?1:cap<=100?1:cap<=250?2:5, major=cap<=10?1:cap<=25?5:cap<=50?10:cap<=100?10:cap<=250?50:100;
-  const y0=40,y1=300, scale=(y1-y0)/cap, yv=v=>y1-v*scale;
-  let ticks=''; for(let v=0;v<=cap+1e-9;v+=div){ const big=Math.abs(v/major-Math.round(v/major))<1e-6, mid=!big&&Math.abs((v*2)/major-Math.round(v*2/major))<1e-6;
-    ticks+=`<line x1="${30}" x2="${30+(big?22:mid?15:9)}" y1="${yv(v)}" y2="${yv(v)}" stroke="var(--ink)" stroke-width="${big?1.6:1}"/>`;
-    if(big&&v>0) ticks+=`<text x="${56}" y="${yv(v)+4}" font-size="11" fill="var(--ink)">${nl(v)}</text>`; }
-  const ly=yv(lev);
+  const y0=40,y1=300, schaal=(y1-y0)/cap, yv=v=>y1-v*schaal;
+  const id='cil-'+(++cilNummer), midX=(20+w)/2, ly=yv(lev), hol=5;
+  let ticks=''; for(let v=0;v<=cap+1e-9;v+=div){
+    const groot=Math.abs(v/major-Math.round(v/major))<1e-6, tussen=!groot&&Math.abs((v*2)/major-Math.round((v*2)/major))<1e-6;
+    ticks+=`<line x1="30" x2="${30+(groot?22:tussen?15:9)}" y1="${yv(v)}" y2="${yv(v)}" stroke="#416077" stroke-width="${groot?1.5:.85}"/>`;
+    if(groot&&v>0)ticks+=`<text x="56" y="${yv(v)+4}" font-size="11.5" font-weight="600" fill="#294359">${nl(v)}</text>`;
+  }
+  /* Kwadratische kromme: uiteinden op ly−5 en controlepunt op ly+5.
+     Het diepste punt valt exact samen met de af te lezen schaalhoogte ly. */
+  const meniscus=`M23 ${ly-hol}Q${midX} ${ly+hol} ${w-3} ${ly-hol}`;
   return `<svg viewBox="0 0 ${w+20} 330" role="img" ${ruimteSpec('maatcilinder',{cap,lev,stone})} aria-label="${esc(label||'maatcilinder')}" class="cyl">
-    <rect x="22" y="${ly}" width="${w-24}" height="${y1-ly}" fill="rgba(110,170,230,.45)"/>
-    <path d="M22 ${ly} Q${(w-2)/2+11} ${ly+9} ${w-2} ${ly}" fill="var(--card)" stroke="#2f6fb0" stroke-width="2"/>
-    ${stone?`<path d="M${w/2-10} ${y1-4} q-16 -24 6 -40 q26 -6 30 18 q4 22 -18 22z" fill="#7d7f80" stroke="var(--ink)" stroke-width="2"/>`:''}
-    <path d="M20 22 L20 ${y1+4} M${w} 22 L${w} ${y1+4}" stroke="var(--ink)" stroke-width="2.5"/><path d="M6 ${y1+4} L${w+14} ${y1+4} L${w+14} ${y1+16} L6 ${y1+16}Z" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/>
-    ${ticks}<text x="${(w+20)/2}" y="18" text-anchor="middle" font-size="11" fill="var(--muted)">mL</text>
+    <defs><linearGradient id="${id}-glas"><stop stop-color="#b9d1df"/><stop offset=".13" stop-color="#eef7fa"/><stop offset=".65" stop-color="#f8fcfd"/><stop offset="1" stop-color="#b6cfde"/></linearGradient>
+    <linearGradient id="${id}-water" x2="0%" y2="100%"><stop stop-color="#a9d8f0"/><stop offset="1" stop-color="#79b5d3"/></linearGradient></defs>
+    <ellipse cx="${midX}" cy="315" rx="${w*.49}" ry="5" fill="#9eb4c2" opacity=".4"/>
+    <path d="M20 22v${y1-20}q0 8 10 8h${w-40}q10 0 10-8V22" fill="url(#${id}-glas)" stroke="#4c6a7b" stroke-width="1.8"/>
+    ${lev>0?`<path d="${meniscus}V${y1-3}q0 7-10 7H33q-10 0-10-7Z" fill="url(#${id}-water)" opacity=".72"/>
+    <path d="${meniscus}" fill="none" stroke="#386f97" stroke-width="1.75" data-meniscus-y="${ly}"/>`:''}
+    ${stone?`<path d="M${midX-23} ${y1-5}q-10-11 0-27l9-10 19-1 14 15 3 13-9 10z" fill="#798894" stroke="#4b5c6a" stroke-width="1.4"/><path d="M${midX-19} ${y1-29}l11-8m12 6 9 10" fill="none" stroke="#b3c2c9" stroke-width="1.5"/>`:''}
+    <path d="M26 30v${y1-43}m${w-56} -3V30" stroke="#fff" stroke-opacity=".78" stroke-width="2.35" fill="none"/>
+    <ellipse cx="${midX}" cy="22" rx="${(w-20)/2}" ry="4.25" fill="#e4f0f7" stroke="#5b7a8e" stroke-width="1.2"/>
+    <path d="M10 ${y1+5}H${w+10}l4 4v5H6v-5z" fill="#6c8598" stroke="#496477" stroke-width="1.3"/>
+    ${ticks}<text x="${midX}" y="14" text-anchor="middle" font-size="11" fill="#456479">mL</text>
   </svg>`;
 }
 
@@ -3378,7 +3397,9 @@ function renderUitleg(){
   $('#snext').onclick=()=>{ stopStap(); STAP.i++; renderUitleg(); };
   const sam=left.querySelector('details.sam'); if(sam) sam.ontoggle=()=>saveJ(APPID+'-samopen',sam.open?1:0);
   wireGo(left); wireNav();
-  const v=s.v(); if((ONDER_ALIAS[L.id]||L.id)==='mg') v.afbeelding=({'Suspensie':'suspensie','Emulsie':'emulsie','Ontmengen en emulgator':'emulsie'})[s.h]; if(['sf','sk'].includes(L.id)){ v.afbeelding=({'Filtreren':'filtreren','Indampen':'indampen'})[s.h]; v.afbCat='proefopstellingen'; v.afbType='lijntekening'; } const board=lines.length?`<div class="vboard">${lines.map(x=>`<div class="cline${x.now?' new':''}">${x.c}</div>`).join('')}</div>`:'';
+  let v=s.v();
+  if(L.id==='oev'&&s.h==='Een maatcilinder aflezen')v=obKijk(v,'../img/meten/fotos/maatcilinder-10ml-vloeistof-a.webp','Echte glazen maatcilinder met vloeistof en een schaalverdeling.','Een maatcilinder in het practicum. Gebruik de getekende schaal voor de afleesoefening.',false);
+ if((ONDER_ALIAS[L.id]||L.id)==='mg') v.afbeelding=({'Suspensie':'suspensie','Emulsie':'emulsie','Ontmengen en emulgator':'emulsie'})[s.h]; if(['sf','sk'].includes(L.id)){ v.afbeelding=({'Filtreren':'filtreren','Indampen':'indampen'})[s.h]; v.afbCat='proefopstellingen'; v.afbType='lijntekening'; } const board=lines.length?`<div class="vboard">${lines.map(x=>`<div class="cline${x.now?' new':''}">${x.c}</div>`).join('')}</div>`:'';
   const uitlegBeeld=()=>showView(Object.assign({},v,{cap:'<div class="ol-uitleg-notitie"><b>'+esc(s.h)+'</b><p>'+s.p+'</p></div>'+board+(v.cap||'')}));
   if(window.OefenlabUitleg)OefenlabUitleg.wissel($('#view'),uitlegBeeld,CUR+'/'+i);else uitlegBeeld();
   window.OefenlabAnimatie.clear(stapTimer);
@@ -4571,17 +4592,82 @@ for(const [o,b] of Object.entries(ONDER_ALIAS)) if(!GEN[o]) GEN[o]=(sup)=>GEN[b]
 /* ------------------------------------------------------------
    Tekeningen: bekerglas en blokje op de weegschaal, kogel en ring
    ------------------------------------------------------------ */
-const OB_INK='var(--ink)';
-function obGlas(vul=0,kleur='#a9d1ef'){ const top=34,bodem=80,h=vul*(bodem-top-6);
-  return `<path d="M82 ${top} L86 ${bodem} L134 ${bodem} L138 ${top}" fill="#f5fafe" stroke="${OB_INK}" stroke-width="2"/>${vul>0?`<path d="M${84+ (1-vul)*2} ${bodem-h-1} L86 ${bodem-1} L134 ${bodem-1} L${136-(1-vul)*2} ${bodem-h-1}Z" fill="${kleur}"/>`:''}`; }
-function obBlok(st,schaal=1,label=true){ const w=40*schaal,h=26*schaal,x=110-w/2,y=80-h;
-  return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="${BLOCKC[st]||'#ccc'}" stroke="${OB_INK}" stroke-width="2"/>${label?`<text x="110" y="${y-5}" text-anchor="middle" font-size="11" fill="#1d211c">${esc(st)}</text>`:''}`; }
-function obKogel(T,ringT=20){ // kogel en ring; het uitzetten is 25 × overdreven getekend
-  const r0=30, k=3.5e-5/3*25, r=r0*(1+k*(T-20)), ri=r0*(1+k*(ringT-20))+0.6, kl=T>300?'#c8664a':T>120?'#9a7d74':'#8a8d91';
-  return `<svg viewBox="0 0 260 170" role="img" aria-label="Kogel en ring"><rect x="30" y="20" width="10" height="130" fill="#6b4a2b"/><rect x="40" y="70" width="70" height="8" fill="#8a8d91" stroke="${OB_INK}" stroke-width="1.5"/>
-   <circle cx="150" cy="74" r="${ri.toFixed(2)}" fill="none" stroke="#5b6066" stroke-width="7"/>
-   <circle cx="${r>ri?150:150}" cy="${r>ri?74-ri-r+6:74}" r="${r.toFixed(2)}" fill="${kl}" stroke="${OB_INK}" stroke-width="2" opacity=".95"/>
-   <text x="150" y="160" text-anchor="middle" font-size="12" fill="#1d211c">${r>ri?'past niet meer door de ring':'past precies door de ring'}</text></svg>`; }
+const OB_INK='#344b60';
+let obBeeldNummer=0;
+function obGlas(vul=0,kleur='#a9d1ef'){
+  const y=76-41*vul,hull='M77 31L82 71Q83 79 94 79H129Q139 79 140 70L144 31';
+  return `<g data-ob-glas=""><path d="${hull}" fill="#f3f9fc" stroke="${OB_INK}" stroke-width="1.5"/>
+    <path d="M75 31q9-6 34-6q24 0 36 6q-8 7-35 7q-20 0-28-3l-7-4z" fill="#e2eff5" stroke="${OB_INK}" stroke-width="1.4"/>
+    ${vul>0?`<path d="M${81+4*(1-vul)} ${y}Q110 ${y+4} ${141-4*(1-vul)} ${y}L137 72Q136 77 128 77H93Q85 77 85 71Z" fill="${kleur}" opacity=".79"/>
+      <path d="M${81+4*(1-vul)} ${y}Q110 ${y+4} ${141-4*(1-vul)} ${y}" fill="none" stroke="#698fa8" stroke-width="1.12"/>`:''}
+    <path d="M85 39l3 28q1 7 8 7m39-34-4 30" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M116 44h13m-9 5h9m-13 5h13m-9 5h9m-13 5h13" fill="none" stroke="#7895a8" stroke-width="1.1"/></g>`;
+}
+const OB_KLEUR={
+  aluminium:['#d9e3ea','#a7b9c9','#667f95'],ijzer:['#b8c5cc','#8093a1','#495e70'],
+  koper:['#edb08b','#cc825c','#8c462e'],lood:['#a7abb7','#777b8d','#575d6b'],
+  zink:['#cad8dc','#9cacac','#6a7e8d'],eikenhout:['#e2bc82','#c09158','#936842'],
+  kurk:['#d8ae71','#c3945b','#94693c'],tin:['#d9e4e6','#b8c9cd','#748991'],
+  goud:['#f5d477','#deb04c','#a8792f'],zilver:['#eff4f7','#c2d0db','#8499aa']
+};
+function obBlok(st,schaal=1,label=true){
+  if(st==='ijzer'&&!label&&schaal<.5)return `<g data-ob-voorwerp="spijker"><path d="M100 78h17l4-1.6-4-1.6h-17z" fill="#94a7b3" stroke="#445a6b" stroke-width=".8"/><path d="M100 73v6" stroke="#4e6577" stroke-width="2"/></g>`;
+  const w=34*schaal,h=27*schaal,d=9*schaal,x=110-w/2-d/2,y=80-h;
+  const [licht,front,donker]=OB_KLEUR[st]||OB_KLEUR.ijzer;
+  const hout=st==='eikenhout',kurk=st==='kurk';
+  return `<g data-ob-voorwerp="${esc(st)}">
+    <path d="M${x} ${y}l${d} ${-d*.72}h${w}l${-d} ${d*.72}Z" fill="${licht}" stroke="${donker}" stroke-width="1"/>
+    <path d="M${x+w} ${y}l${d} ${-d*.72}v${h}l${-d} ${d*.72}Z" fill="${donker}" stroke="${donker}" stroke-width="1"/>
+    <rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${front}" stroke="${donker}" stroke-width="1"/>
+    ${hout ? [1,2,3,4].map(i=>`<path d="M${x+.8} ${y+(i/5)*h}q${w*.27} ${-2*schaal} ${w*.54} 0t${w*.44} 0" fill="none" stroke="${donker}" opacity=".56" stroke-width=".7"/>`).join('')
+      : kurk ? Array.from({length:15},(_,i)=>`<ellipse cx="${x+w*(.1+((i*37)%77)/100)}" cy="${y+h*(.12+((i*53)%75)/100)}" rx="${.6*schaal}" ry="${.49*schaal}" fill="${donker}" opacity=".6"/>`).join('')
+      : `<path d="M${x+2} ${y+2}h${w-4}m${-w+4} 0v${Math.max(1,h-6)}" opacity=".8" fill="none" stroke="${licht}" stroke-width="1.2"/>`}
+    ${label?`<text x="110" y="${Math.max(18,y-d-6)}" text-anchor="middle" font-size="12" font-weight="700" fill="${OB_INK}">${esc(st)}</text>`:''}</g>`;
+}
+function obWeegschaal(m,unit='g',obj=''){
+  const id='ob-w-'+(++obBeeldNummer);
+  return `<svg viewBox="0 0 220 166" role="img" aria-label="Weegschaal: ${esc(m)} ${esc(unit)}" data-ob-weegschaal="">
+    <defs><linearGradient id="${id}-pan" x2="0%" y2="100%"><stop stop-color="#f2f6f7"/><stop offset="1" stop-color="#8f9daa"/></linearGradient>
+    <linearGradient id="${id}-front" x2="0%" y2="100%"><stop stop-color="#5a7187"/><stop offset="1" stop-color="#344b60"/></linearGradient></defs>
+    <ellipse cx="110" cy="148" rx="93" ry="7" fill="#b5c5d0" opacity=".5"/>
+    <path d="M47 91h126l21 32v20H26v-20z" fill="url(#${id}-front)" stroke="#344b60" stroke-width="1.7" stroke-linejoin="round"/>
+    <path d="M47 91h126l18 30H29Z" fill="#9bafbf" stroke="#455d72" stroke-width="1"/>
+    <ellipse cx="110" cy="92" rx="76" ry="12" fill="#607587"/>
+    <ellipse cx="110" cy="88" rx="76" ry="12" fill="url(#${id}-pan)" stroke="#687e8e" stroke-width="1.2"/>
+    <path d="M44 87q13-7 64-7m8 0q38 0 61 6" fill="none" stroke="#fff" opacity=".72"/>
+    ${obj}
+    <rect x="65" y="115" width="91" height="24" rx="3" fill="#192b34" stroke="#b7c8ce" stroke-width="1.05"/>
+    <text x="150" y="132" text-anchor="end" font-size="16" font-family="monospace" font-weight="700" fill="#d4f3e7">${esc(m)} ${esc(unit)}</text>
+    <rect x="31" y="121" width="26" height="14" rx="4" fill="#4a6478" stroke="#c1d0d8" stroke-width=".8"/>
+    <rect x="163" y="121" width="25" height="14" rx="4" fill="#4a6478" stroke="#c1d0d8" stroke-width=".8"/>
+    <text x="176" y="130.5" text-anchor="middle" font-size="7" fill="#fff">TARRA</text>
+  </svg>`;
+}
+function obKogel(T,ringT=20){
+  // De opening blijft meetkundig gekoppeld aan de bestaande simulatie.
+  const k=3.5e-5/3*25,r=30*(1+k*(T-20)),ri=30*(1+k*(ringT-20))+.6;
+  const past=r<=ri, id='ob-k-'+(++obBeeldNummer), x=154, y=105, kap=ri*.26, cy=past?y-5:y-r+3;
+  const rullet=Math.round(r*10)/10;
+  return `<svg viewBox="0 0 260 175" role="img" aria-label="${past?'De kogel past door de ring':'De kogel past niet door de ring'}" data-ob-kogel="${past?'past':'klemt'}">
+    <defs><radialGradient id="${id}-bal" cx=".28" cy=".2" r=".8"><stop stop-color="#f4f8fa"/><stop offset=".46" stop-color="${T>300?'#ba9b86':'#9dafbb'}"/><stop offset="1" stop-color="#43545f"/></radialGradient>
+      <linearGradient id="${id}-ring" x2="0%" y2="100%"><stop stop-color="#f0d7a1"/><stop offset=".5" stop-color="#b39766"/><stop offset="1" stop-color="#8d7046"/></linearGradient></defs>
+    <ellipse cx="134" cy="144" rx="100" ry="7" fill="#c6d3dc"/>
+    <path d="M20 31h9v106h-9zm-8 102h52v10H12z" fill="#526b7e" stroke="#354d5e" stroke-width="1.1"/>
+    <path d="M26 104h${x-ri-24}" fill="none" stroke="#8193a1" stroke-width="7" stroke-linecap="round"/>
+    <ellipse cx="${x}" cy="${y}" rx="${ri+5}" ry="${kap+4}" fill="none" stroke="#796444" stroke-width="7"/>
+    <path d="M${x-ri-5} ${y}a${ri+5} ${kap+4} 0 0 1 ${2*ri+10} 0" fill="none" stroke="url(#${id}-ring)" stroke-width="6"/>
+    <path d="M${x+r*.65} ${cy-r*.68}l${75-r*.65} ${-24+r*.68}" stroke="#637889" stroke-width="5.8" stroke-linecap="round"/>
+    <circle cx="${x}" cy="${cy}" r="${rullet}" fill="url(#${id}-bal)" stroke="#4d6170" stroke-width="1.25"/>
+    <path d="M${x-ri-5} ${y}a${ri+5} ${kap+4} 0 0 0 ${2*ri+10} 0" fill="none" stroke="#8f754f" stroke-width="7"/>
+    <path d="M${x-ri-5} ${y-1.3}a${ri+5} ${kap+4} 0 0 0 ${2*ri+10} 0" fill="none" stroke="url(#${id}-ring)" stroke-width="5"/>
+    <text x="130" y="166" text-anchor="middle" font-size="12" font-weight="700" fill="${OB_INK}">${past?'De kogel past door de ring':'De kogel past niet door de ring'}</text></svg>`;
+}
+function obFoto(naam,alt,bijschrift,gegenereerd=true) {
+  const bron=naam.startsWith('../img/')||naam.startsWith('./schoonmaak/')?naam:`./stoffenlab-onderbouw/beeld/${naam}.webp`;
+  return `<figure class="ob-praktijk"><img src="${bron}" alt="${esc(alt)}" loading="lazy" decoding="async"><figcaption>${esc(bijschrift)}${gegenereerd?' Gegenereerde praktijkillustratie.':''}</figcaption></figure>`;
+}
+const obKijk=(v,naam,alt,bijschrift,gegenereerd=true)=>!window.SITE_NAV?v:({...v,cap:v.cap+`<details class="ob-kijk"><summary>Bekijk het praktijkbeeld</summary>${obFoto(naam,alt,bijschrift,gegenereerd)}</details>`});
+const obMengselFoto=()=>!window.SITE_NAV?vSVG(oplDroog(),cap('Een droog mengsel van zand en zout.')):({html:obFoto('zand-zout','Schaaltje met grof wit zout gemengd met fijn zand.','Droog mengsel op de practicumtafel: witte zoutkristallen en fijn zand.'),cap:cap('Zand en zout: de korrels zijn door elkaar gemengd.')});
 const obVolT=(V0,T,beta=3.5e-5)=>V0*(1+beta*(T-20));
 
 /* ------------------------------------------------------------
@@ -4593,20 +4679,20 @@ GEN.omas=(sup)=>{
     const steps=[nf(`Hoeveel gram ${stof} zit in het bekerglas?`,[{id:'m',want:inh,tol:.06,unit:'g',aria:'massa',msg:x=>near(x,vol,.1)?'Dat is de massa van glas én inhoud samen. Trek de massa van het lege glas eraf.':near(x,leeg,.1)?'Dat is het lege glas.':'massa inhoud = massa vol − massa leeg'}],
       {hint:'massa van de inhoud = massa vol glas − massa leeg glas',why:`${nl(vol,1)} − ${nl(leeg,1)} = ${nl(inh,1)} g`})];
     return {key:'oa'+leeg+inh,label:'Massa van de inhoud',prompt:`<div class="ask">Je weegt een bekerglas eerst leeg en daarna met ${stof}.</div><div class="meas"><span>leeg: <b>${nl(leeg,1)} g</b></span><span>met ${stof}: <b>${nl(vol,1)} g</b></span></div>`,steps,
-      view:()=>vPair(scaleSVG(nl(leeg,1),'g',obGlas(0)),scaleSVG(nl(vol,1),'g',obGlas(.55,stof==='olie'?'#f1d77a':'#a9d1ef')),cap('Links leeg, rechts met inhoud.'))}; }
+      view:()=>vPair(obWeegschaal(nl(leeg,1),'g',obGlas(0)),obWeegschaal(nl(vol,1),'g',obGlas(.55,stof==='olie'?'#f1d77a':'#a9d1ef')),cap('Links leeg, rechts met inhoud.'))}; }
   if(v==='tarra'){ const inh=pick([12.4,23.6,31.8,47.5,8.9]), stof=pick(['zout','suiker','zand','meel']);
     const steps=[];
     if(sup!=='none') steps.push(ch('Je zet het lege bakje op de weegschaal en drukt op tarra. Wat wijst de weegschaal dan aan?',['0,0 g','de massa van het bakje','niets: hij staat uit'],'0,0 g',{hint:'Tarra zet de weegschaal op nul, met het bakje erop.',why:'Na tarra wijst de weegschaal 0,0 g aan. Het bakje telt niet meer mee.'}));
     steps.push(nf(`Daarna doe je ${stof} in het bakje. Hoeveel gram ${stof} is het?`,[{id:'m',want:inh,tol:.06,unit:'g',aria:'massa'}],{hint:'Na tarra meet de weegschaal alleen wat je erbij doet.',why:`De weegschaal wijst ${nl(inh,1)} g aan: dat is alleen het ${stof}.`}));
     return {key:'ot'+inh+stof,label:'De tarra-knop',prompt:`<div class="ask">Je gebruikt de tarra-knop.</div><div class="meas"><span>na tarra en ${stof} erbij: <b>${nl(inh,1)} g</b></span></div>`,steps,
-      view:()=>vSVG(scaleSVG(nl(inh,1),'g',obGlas(.25,'#f0ece2')),cap('Tarra: de weegschaal op nul zetten met het bakje erop.'))}; }
+      view:()=>vSVG(obWeegschaal(nl(inh,1),'g',obGlas(.25,'#f0ece2')),cap('Tarra: de weegschaal op nul zetten met het bakje erop.'))}; }
   if(v==='vergeten'){ const bak=pick([12.5,18.0,24.6,9.4]), inh=pick([32.5,45.0,27.8,60.2]), tot=+(bak+inh).toFixed(1);
     const steps=[nf('Hoeveel gram meel zit er in het bakje?',[{id:'m',want:inh,tol:.06,unit:'g',aria:'massa',msg:x=>near(x,tot,.1)?'De weegschaal telt het bakje nog mee. Trek de massa van het bakje eraf.':'meel = totaal − bakje'}],{hint:'Je bent tarra vergeten: het bakje telt mee.',why:`${nl(tot,1)} − ${nl(bak,1)} = ${nl(inh,1)} g`})];
     return {key:'ov'+bak+inh,label:'Tarra vergeten',prompt:`<div class="ask">Een bakje weegt ${nl(bak,1)} g. Je doet er meel in, maar je vergeet de tarra-knop.</div><div class="meas"><span>de weegschaal wijst: <b>${nl(tot,1)} g</b></span></div>`,steps,
-      view:()=>vSVG(scaleSVG(nl(tot,1),'g',obGlas(.35,'#f0ece2')),cap('Zonder tarra telt het bakje mee.'))}; }
+      view:()=>vSVG(obWeegschaal(nl(tot,1),'g',obGlas(.35,'#f0ece2')),cap('Zonder tarra telt het bakje mee.'))}; }
   const steps=[ch('Waarvoor gebruik je de tarra-knop van een weegschaal?',['om de weegschaal op nul te zetten met het bakje erop','om het volume te meten','om de massa in kilogram te zien','om de weegschaal uit te zetten'],'om de weegschaal op nul te zetten met het bakje erop',{hint:'Je wilt alleen de massa van de inhoud weten.',why:'Met tarra zet je de weegschaal op nul terwijl het lege bakje erop staat. Dan meet je daarna alleen de inhoud.'}),
     ch('In welke eenheid meet een weegschaal in het lokaal meestal?',['gram (g)','milliliter (mL)','centimeter (cm)','graden Celsius (°C)'],'gram (g)',{hint:'Massa meet je in gram of kilogram.',why:'Massa meet je in gram (g) of kilogram (kg).'})];
-  return {key:'ok'+Math.random().toString(36).slice(2,4),label:'De weegschaal',prompt:'<div class="ask">De weegschaal</div>',steps:sup==='none'?steps.slice(0,1):steps,view:()=>vSVG(scaleSVG('0,0','g',obGlas(0)),cap('Een weegschaal meet de massa.'))};
+  return {key:'ok'+Math.random().toString(36).slice(2,4),label:'De weegschaal',prompt:'<div class="ask">De weegschaal</div>',steps:sup==='none'?steps.slice(0,1):steps,view:()=>vSVG(obWeegschaal('0,0','g',obGlas(0)),cap('Een weegschaal meet de massa.'))};
 };
 GEN.over=(sup)=>{
   const ST=['aluminium','ijzer','koper','lood','zink','eikenhout','kurk','tin'];
@@ -4615,19 +4701,19 @@ GEN.over=(sup)=>{
     const steps=[ch('Welke stof heeft de grootste dichtheid?',[a,b],groot,{hint:'De blokjes zijn even groot. Het zwaarste blokje is van de stof met de grootste dichtheid.',why:`Even groot, maar ${groot} is zwaarder: ${groot} heeft de grootste dichtheid.`})];
     if(sup!=='none'||Math.random()<.5) steps.push(nf(`Hoeveel gram is 1 cm³ ${a}?`,[{id:'r',want:+(ma/V).toFixed(2),tol:.011,unit:'g',aria:'massa per cm³',msg:x=>near(x,V/ma,.02)?'Andersom gedeeld: massa : volume.':'massa : volume'}],{hint:`Deel de massa door het volume: ${nl(ma,1)} : ${V}.`,why:`${nl(ma,1)} : ${V} = ${nl(ma/V,2)} g per cm³`}));
     return {key:'og'+a+b+V,label:'Even grote blokjes',prompt:`<div class="ask">Twee blokjes zijn allebei ${V} cm³.</div><div class="meas"><span>${a}: <b>${nl(ma,1)} g</b></span><span>${b}: <b>${nl(mb,1)} g</b></span></div>`,steps,
-      view:()=>vPair(scaleSVG(nl(ma,1),'g',obBlok(a)),scaleSVG(nl(mb,1),'g',obBlok(b)),cap('Even groot: dan kun je eerlijk vergelijken.'))}; }
+      view:()=>vPair(obWeegschaal(nl(ma,1),'g',obBlok(a)),obWeegschaal(nl(mb,1),'g',obBlok(b)),cap('Even groot: dan kun je eerlijk vergelijken.'))}; }
   if(v==='zelfde'){ const st=pick(['aluminium','ijzer','koper','zink']), V1=pick([5,8,10]), k=pick([2,3,4]), V2=V1*k, m1=+(DENS[st]*V1).toFixed(1), m2=+(DENS[st]*V2).toFixed(1);
     const steps=[];
     if(sup==='full') steps.push(nf('Hoeveel gram is 1 cm³ van het kleine blok?',[{id:'r',want:+(m1/V1).toFixed(2),tol:.011,unit:'g',aria:'massa per cm³'}],{hint:'massa : volume',why:`${nl(m1,1)} : ${V1} = ${nl(m1/V1,2)} g`}));
     steps.push(ch('Hebben de twee blokken dezelfde dichtheid?',['ja, het is dezelfde stof','nee, het grote blok heeft een grotere dichtheid','nee, het kleine blok heeft een grotere dichtheid'],'ja, het is dezelfde stof',{hint:'Reken voor beide blokken de massa van 1 cm³ uit.',why:`${nl(m1,1)} : ${V1} = ${nl(m2,1)} : ${V2} = ${nl(DENS[st],2)} g per cm³. Dichtheid is een stofeigenschap: groot of klein maakt niet uit.`}));
     return {key:'oz'+st+V1+k,label:'Groot en klein blok',prompt:`<div class="ask">Twee blokken ${st}.</div><div class="meas"><span>klein: <b>${V1} cm³, ${nl(m1,1)} g</b></span><span>groot: <b>${V2} cm³, ${nl(m2,1)} g</b></span></div>`,steps,
-      view:()=>vPair(scaleSVG(nl(m1,1),'g',obBlok(st,.8)),scaleSVG(nl(m2,1),'g',obBlok(st,1.3)),cap('Hetzelfde materiaal, een ander volume.'))}; }
+      view:()=>vPair(obWeegschaal(nl(m1,1),'g',obBlok(st,.8)),obWeegschaal(nl(m2,1),'g',obBlok(st,1.3)),cap('Hetzelfde materiaal, een ander volume.'))}; }
   if(v==='wat') return {key:'ow'+ri(0,99),label:'Eerlijk vergelijken',prompt:'<div class="ask">Is hout lichter dan ijzer? Een grote balk hout is zwaarder dan een klein spijkertje.</div>',
     steps:[ch('Wat moet gelijk zijn om eerlijk te vergelijken?',['het volume','de massa','de vorm','de kleur'],'het volume',{hint:'Vergelijk stukjes die even groot zijn.',why:'Vergelijk de massa van even grote stukjes, bijvoorbeeld van 1 cm³. Dan zie je welke stof echt zwaarder is.'})],
-    view:()=>vPair(scaleSVG('2400','g',obBlok('eikenhout',1.8,false)),scaleSVG('3,9','g',obBlok('ijzer',.25,false)),cap('Een grote balk hout tegen een klein spijkertje: niet eerlijk.'))};
+    view:()=>vPair(obWeegschaal('2400','g',obBlok('eikenhout',1.8,false)),obWeegschaal('3,9','g',obBlok('ijzer',.25,false)),cap('Een grote balk hout tegen een klein spijkertje: niet eerlijk.'))};
   return {key:'oe'+ri(0,99),label:'Een stofeigenschap',prompt:'<div class="ask">Dichtheid is een stofeigenschap.</div>',
     steps:[ch('Wat betekent dat?',['elk stuk van dezelfde stof heeft dezelfde dichtheid','een groot stuk heeft een grotere dichtheid','de dichtheid hangt af van de vorm','alle stoffen hebben dezelfde dichtheid'],'elk stuk van dezelfde stof heeft dezelfde dichtheid',{hint:'Een klein en een groot blok koper: hoeveel gram is 1 cm³?',why:'Groot of klein, elke cm³ koper weegt 8,96 g. Daarom kun je een stof aan zijn dichtheid herkennen.'})],
-    view:()=>vPair(scaleSVG('44,8','g',obBlok('koper',.8)),scaleSVG('179,2','g',obBlok('koper',1.3)),cap('5 cm³ en 20 cm³ koper: allebei 8,96 g per cm³.'))};
+    view:()=>vPair(obWeegschaal('44,8','g',obBlok('koper',.8)),obWeegschaal('179,2','g',obBlok('koper',1.3)),cap('5 cm³ en 20 cm³ koper: allebei 8,96 g per cm³.'))};
 };
 GEN.ouit=(sup)=>{
   const v=pick(['mvd','mvd','kogel','warmkoud','praktijk']);
@@ -4657,7 +4743,7 @@ function labWeeg(ui){
   const totaal=()=>(obW.glas?85.0:0)+obW.water+obW.zout, lees=()=>totaal()-obW.tarra;
   ui.innerHTML=`<div class="actions"><button class="btn sec" id="wglas" type="button">${obW.glas?'Bekerglas eraf':'Leeg bekerglas erop'}</button><button class="btn" id="wtar" type="button">Tarra</button></div>
    <div class="actions"><button class="btn sec" id="wwat" type="button" ${obW.glas?'':'disabled'}>Water erbij (+ 25,0 g)</button><button class="btn sec" id="wzou" type="button" ${obW.glas?'':'disabled'}>Zout erbij (+ 5,0 g)</button><button class="btn sec" id="wleeg" type="button">Opnieuw</button></div><div class="fb info" id="wfb"></div>`;
-  const teken=m=>{ showView(vSVG(scaleSVG(nl(lees(),1),'g',obW.glas?obGlas(Math.min(.9,(obW.water+obW.zout)/150),obW.zout?'#cfe3f0':'#a9d1ef'):''),cap(`${obW.glas?'bekerglas 85,0 g':'geen bekerglas'} · water ${nl(obW.water,1)} g · zout ${nl(obW.zout,1)} g`))); fbSet($('#wfb'),'info',m); };
+  const teken=m=>{ showView(vSVG(obWeegschaal(nl(lees(),1),'g',obW.glas?obGlas(Math.min(.9,(obW.water+obW.zout)/150),obW.zout?'#cfe3f0':'#a9d1ef'):''),cap(`${obW.glas?'bekerglas 85,0 g':'geen bekerglas'} · water ${nl(obW.water,1)} g · zout ${nl(obW.zout,1)} g`))); fbSet($('#wfb'),'info',m); };
   $('#wglas').onclick=()=>{ obW.glas=!obW.glas; if(!obW.glas){ obW.water=obW.zout=0; } labWeeg(ui); teken(obW.glas?'Het lege bekerglas weegt 85,0 g. Druk op Tarra om de weegschaal op nul te zetten.':'De weegschaal is leeg.'); };
   $('#wtar').onclick=()=>{ obW.tarra=totaal(); teken('<b>Tarra:</b> de weegschaal staat op 0,0 g. Wat je er nu bij doet, meet je apart.'); };
   $('#wwat').onclick=()=>{ obW.water+=25; teken(obW.tarra?`Je ziet alleen wat je na de tarra erbij hebt gedaan: ${nl(lees(),1)} g.`:`Glas en water samen: ${nl(lees(),1)} g. Wil je alleen het water? Trek 85,0 g af, of gebruik eerst Tarra.`); };
@@ -4673,7 +4759,7 @@ function labVergelijk(ui){
    <label class="small">Volume blok A: <b id="vVa">${obV.V} cm³</b><input type="range" id="vV" min="1" max="40" value="${obV.V}"></label>
    ${obV.gelijk?'':`<label class="small">Volume blok B: <b id="vVb">${obV.Vb} cm³</b><input type="range" id="vVB" min="1" max="40" value="${obV.Vb}"></label>`}<div class="fb info" id="vfb"></div>`;
   const teken=()=>{ const Vb=obV.gelijk?obV.V:obV.Vb, ma=DENS[obV.a]*obV.V, mb=DENS[obV.b]*Vb;
-    showView(vPair(scaleSVG(nl(ma,1),'g',obBlok(obV.a,Math.cbrt(obV.V/10))),scaleSVG(nl(mb,1),'g',obBlok(obV.b,Math.cbrt(Vb/10))),cap(`A: ${obV.V} cm³ · B: ${Vb} cm³`)));
+    showView(vPair(obWeegschaal(nl(ma,1),'g',obBlok(obV.a,Math.cbrt(obV.V/10))),obWeegschaal(nl(mb,1),'g',obBlok(obV.b,Math.cbrt(Vb/10))),cap(`A: ${obV.V} cm³ · B: ${Vb} cm³`)));
     fbSet($('#vfb'),'info',obV.gelijk?`Even groot (${obV.V} cm³). 1 cm³ ${obV.a}: <b>${nl(DENS[obV.a],2)} g</b> · 1 cm³ ${obV.b}: <b>${nl(DENS[obV.b],2)} g</b>. ${DENS[obV.a]===DENS[obV.b]?'Even zwaar.':`<b>${DENS[obV.a]>DENS[obV.b]?obV.a:obV.b}</b> heeft de grootste dichtheid.`}`
       :`Niet even groot: het zwaarste blok zegt nu niets over de stof. Reken de massa van 1 cm³ uit: A ${nl(ma,1)} : ${obV.V} = ${nl(DENS[obV.a],2)} g, B ${nl(mb,1)} : ${Vb} = ${nl(DENS[obV.b],2)} g.`); };
   wireSeg('vgel',v=>{ obV.gelijk=v==='1'; labVergelijk(ui); });
@@ -4699,19 +4785,19 @@ LABFN.ouit=[labUitzet,'Verwarm een ijzeren kogel en kijk of hij nog door de ring
    UITLEG
    ------------------------------------------------------------ */
 EXTRA_WALKS.omas=()=>[
-  {h:'Massa meet je met een weegschaal',p:'De <b>massa</b> zegt hoeveel stof er is. Je meet massa met een <b>weegschaal</b>, in gram (g) of kilogram (kg).',v:()=>vSVG(scaleSVG('0,0','g',''),cap('Een lege weegschaal wijst 0,0 g aan.'))},
-  {h:'Weeg eerst het lege glas',p:'Wil je weten hoeveel water er in een bekerglas zit? Weeg dan eerst het <b>lege</b> bekerglas: 85,0 g.',v:()=>vSVG(scaleSVG('85,0','g',obGlas(0)),cap('Leeg bekerglas: 85,0 g.'))},
-  {h:'Weeg daarna met inhoud',p:'Doe het water erin en weeg opnieuw: 160,0 g. Trek de massa van het lege glas eraf: 160,0 − 85,0 = <b>75,0 g water</b>.',v:()=>vPair(scaleSVG('85,0','g',obGlas(0)),scaleSVG('160,0','g',obGlas(.5)),cap('massa inhoud = massa vol − massa leeg'))},
-  {h:'Sneller: de tarra-knop',p:'Zet het lege glas op de weegschaal en druk op <b>tarra</b>. De weegschaal springt op 0,0 g. Doe je er daarna water in, dan zie je meteen alleen de massa van het water.',v:()=>vPair(scaleSVG('0,0','g',obGlas(0)),scaleSVG('75,0','g',obGlas(.5)),cap('Tarra: op nul zetten met het glas erop.'))},
+  {h:'Massa meet je met een weegschaal',p:'De <b>massa</b> zegt hoeveel stof er is. Je meet massa met een <b>weegschaal</b>, in gram (g) of kilogram (kg).',v:()=>obKijk(vSVG(obWeegschaal('0,0','g',''),cap('Een lege weegschaal wijst 0,0 g aan.')),'weegschaal','Een bekerglas met water op de metalen schaal van een digitale laboratoriumweegschaal.','Hier zie je waar het bekerglas op een echte labweegschaal staat. Lees de massa af in het model.')},
+  {h:'Weeg eerst het lege glas',p:'Wil je weten hoeveel water er in een bekerglas zit? Weeg dan eerst het <b>lege</b> bekerglas: 85,0 g.',v:()=>vSVG(obWeegschaal('85,0','g',obGlas(0)),cap('Leeg bekerglas: 85,0 g.'))},
+  {h:'Weeg daarna met inhoud',p:'Doe het water erin en weeg opnieuw: 160,0 g. Trek de massa van het lege glas eraf: 160,0 − 85,0 = <b>75,0 g water</b>.',v:()=>vPair(obWeegschaal('85,0','g',obGlas(0)),obWeegschaal('160,0','g',obGlas(.5)),cap('massa inhoud = massa vol − massa leeg'))},
+  {h:'Sneller: de tarra-knop',p:'Zet het lege glas op de weegschaal en druk op <b>tarra</b>. De weegschaal springt op 0,0 g. Doe je er daarna water in, dan zie je meteen alleen de massa van het water.',v:()=>vPair(obWeegschaal('0,0','g',obGlas(0)),obWeegschaal('75,0','g',obGlas(.5)),cap('Tarra: op nul zetten met het glas erop.'))},
 ];
 EXTRA_WALKS.over=()=>[
-  {h:'Welke stof is zwaarder?',p:'Een grote balk hout is zwaarder dan een klein ijzeren spijkertje. Toch zeggen we dat ijzer "zwaarder" is dan hout. Hoe zit dat?',v:()=>vPair(scaleSVG('2400','g',obBlok('eikenhout',1.8,false)),scaleSVG('3,9','g',obBlok('ijzer',.25,false)),cap('Groot hout tegen een klein spijkertje: niet eerlijk.'))},
-  {h:'Eerlijk vergelijken',p:'Vergelijk stukjes die <b>even groot</b> zijn. Twee blokjes van 10 cm³: hout 7,8 g, ijzer 78,7 g. Nu zie je het: ijzer is echt zwaarder.',v:()=>vPair(scaleSVG('7,8','g',obBlok('eikenhout')),scaleSVG('78,7','g',obBlok('ijzer')),cap('Even groot: 10 cm³.'))},
-  {h:'De massa van 1 cm³',p:'Deel de massa door het volume. 78,7 g : 10 cm³ = <b>7,87 g per cm³</b>. Dat heet de <b>dichtheid</b>.',v:()=>vSVG(scaleSVG('7,87','g',obBlok('ijzer',.46)),cap('1 cm³ ijzer weegt 7,87 g.'))},
-  {h:'Een stofeigenschap',p:'Groot of klein: elke cm³ ijzer weegt 7,87 g. De dichtheid hangt dus niet af van de grootte, maar van de <b>stof</b>. Dichtheid is een <b>stofeigenschap</b>.',v:()=>vPair(scaleSVG('39,4','g',obBlok('ijzer',.8)),scaleSVG('157,4','g',obBlok('ijzer',1.3)),cap('5 cm³ en 20 cm³ ijzer: allebei 7,87 g per cm³.'))},
+  {h:'Welke stof is zwaarder?',p:'Een grote balk hout is zwaarder dan een klein ijzeren spijkertje. Toch zeggen we dat ijzer "zwaarder" is dan hout. Hoe zit dat?',v:()=>vPair(obWeegschaal('2400','g',obBlok('eikenhout',1.8,false)),obWeegschaal('3,9','g',obBlok('ijzer',.25,false)),cap('Groot hout tegen een klein spijkertje: niet eerlijk.'))},
+  {h:'Eerlijk vergelijken',p:'Vergelijk stukjes die <b>even groot</b> zijn. Twee blokjes van 10 cm³: hout 7,8 g, ijzer 78,7 g. Nu zie je het: ijzer is echt zwaarder.',v:()=>vPair(obWeegschaal('7,8','g',obBlok('eikenhout')),obWeegschaal('78,7','g',obBlok('ijzer')),cap('Even groot: 10 cm³.'))},
+  {h:'De massa van 1 cm³',p:'Deel de massa door het volume. 78,7 g : 10 cm³ = <b>7,87 g per cm³</b>. Dat heet de <b>dichtheid</b>.',v:()=>vSVG(obWeegschaal('7,87','g',obBlok('ijzer',.46)),cap('1 cm³ ijzer weegt 7,87 g.'))},
+  {h:'Een stofeigenschap',p:'Groot of klein: elke cm³ ijzer weegt 7,87 g. De dichtheid hangt dus niet af van de grootte, maar van de <b>stof</b>. Dichtheid is een <b>stofeigenschap</b>.',v:()=>vPair(obWeegschaal('39,4','g',obBlok('ijzer',.8)),obWeegschaal('157,4','g',obBlok('ijzer',1.3)),cap('5 cm³ en 20 cm³ ijzer: allebei 7,87 g per cm³.'))},
 ];
 EXTRA_WALKS.ouit=()=>[
-  {h:'Een kogel en een ring',p:'Een koude ijzeren kogel past precies door een ring.',v:()=>vSVG(obKogel(20),cap('Koud: de kogel past.'))},
+  {h:'Een kogel en een ring',p:'Een koude ijzeren kogel past precies door een ring.',v:()=>obKijk(vSVG(obKogel(20),cap('Koud: de kogel past.')),'kogel-ring','Een stalen kogel en een messing ring aan twee metalen handgrepen.','Zo ziet de kogel-en-ringproef eruit. De echte uitzetting is veel kleiner dan in het model.')},
   {h:'Verwarmen: de stof zet uit',p:'Verwarm je de kogel, dan bewegen de deeltjes meer en gaan ze iets verder uit elkaar. Het <b>volume</b> wordt groter: de kogel <b>zet uit</b>. Hij past niet meer door de ring.',v:()=>vSVG(obKogel(500),cap('Heet: de kogel past niet meer (overdreven getekend).'))},
   {h:'Massa gelijk, dichtheid kleiner',p:'De <b>massa</b> blijft gelijk: er komt niets bij. Dezelfde massa in een groter volume: de <b>dichtheid</b> wordt kleiner.',v:()=>vPair(obKogel(20),obKogel(500),cap('78,7 g · 10,00 cm³ → 78,7 g · 10,17 cm³'))},
   {h:'In de praktijk',p:'Bruggen en spoorrails hebben naden: zo kan het metaal uitzetten als het warm is. Warme lucht heeft een kleinere dichtheid dan koude lucht: daarom stijgt een heteluchtballon op.',v:()=>vSVG(obKogel(300),cap('Stoffen zetten uit als ze warmer worden.'))},
@@ -4722,11 +4808,22 @@ EXTRA_WALKS.ouit=()=>[
    ------------------------------------------------------------ */
 const OB_OPL={ // stof: [lost op in water?, lost op in alcohol?, kleur van de oplossing]
   'keukenzout':[1,0,'#e9f3fb'], 'suiker':[1,0,'#eef5fb'], 'jodium':[0,1,'#b5652b'], 'balpeninkt':[0,1,'#3b4fb8'], 'zand':[0,0,'#e9f3fb']};
-function oplGlas(stof,middel){ const [w,a,kl]=OB_OPL[stof], los=middel==='water'?w:a;
-  return `<svg viewBox="0 0 200 170" role="img" aria-label="${stof} in ${middel}: ${los?'lost op':'lost niet op'}"><path d="M55 30 L60 150 Q60 156 66 156 L134 156 Q140 156 140 150 L145 30" fill="none" stroke="var(--ink)" stroke-width="3"/>
-   <path d="M58 70 L61 148 Q61 153 66 153 L134 153 Q139 153 139 148 L142 70Z" fill="${los?kl:(middel==='water'?'#e9f3fb':'#f1f5f9')}" opacity="${los?.85:1}"/>
-   ${los?'':Array.from({length:14},(_,i)=>`<circle cx="${70+(i*13)%62}" cy="${146-(i%3)*4}" r="3.2" fill="${stof==='zand'?'#c9a272':stof==='jodium'?'#4b3b4f':stof==='balpeninkt'?'#2b3a8a':'#fff'}" stroke="var(--ink)" stroke-width=".8"/>`).join('')}
-   <text x="100" y="22" text-anchor="middle" font-size="13" fill="#1d211c">${stof} in ${middel}</text><text x="100" y="105" text-anchor="middle" font-size="13" font-weight="700" fill="#1d211c">${los?'lost op':'lost niet op'}</text></svg>`; }
+function oplGlas(stof,middel){
+  const [w,a,kl]=OB_OPL[stof], los=middel==='water'?w:a;
+  const kleur=los?kl:middel==='water'?'#dcebf5':'#e7edf1';
+  const korrels=stof==='zand'?'#ae8858':stof==='jodium'?'#55425d':stof==='balpeninkt'?'#2d3f83':'#eff0ec';
+  return `<svg viewBox="0 0 200 191" role="img" aria-label="${esc(stof)} in ${esc(middel)}: ${los?'lost op':'lost niet op'}" data-ob-oplossen="${los?'helder':'korrels'}">
+    <text x="100" y="21" text-anchor="middle" font-size="13" font-weight="700" fill="#334c61">${esc(stof)} in ${esc(middel)}</text>
+    <ellipse cx="101" cy="158" rx="54" ry="5" fill="#bdcbd6" opacity=".65"/>
+    <path d="M56 48L60 146Q61 157 74 157H126Q139 157 140 146L144 48" fill="#f3f9fc" stroke="#4b667a" stroke-width="1.8"/>
+    <path d="M58 91Q100 100 142 91L138 146Q137 154 126 154H74Q63 154 62 146Z" fill="${kleur}" opacity=".79"/>
+    <path d="M58 91Q100 100 142 91" fill="none" stroke="#7595ae" stroke-width="1.3"/>
+    ${los?'':`<path d="M66 144q14-5 29 1q14-7 36-.5v4H69z" fill="${korrels}" opacity=".68"/>`+Array.from({length:25},(_,i)=>`<circle cx="${67+(i*19)%66}" cy="${148-(i*7)%7.9}" r="${i%4*.28+1}" fill="${korrels}" stroke="#725746" stroke-width=".34"/>`).join('')}
+    <ellipse cx="101" cy="47" rx="44" ry="7" fill="#e1edf4" stroke="#4b667a" stroke-width="1.3"/>
+    <path d="M57 47l-7-6 13 1m3 13 3 82q0 11 8 12m53-92-2 69" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round"/>
+    <path d="M108 68h21m-15 12h15m-21 12h21m-15 12h15m-21 12h21m-15 12h15" stroke="#748c9e" stroke-width="1.1"/>
+    <text x="100" y="179" text-anchor="middle" font-size="13" font-weight="700" fill="#334c61">${los?'lost op':'lost niet op'}</text></svg>`;
+}
 function oplDroog(){ return `<svg viewBox="0 0 200 170" role="img" aria-label="droog mengsel van zand en zout"><path d="M55 30 L60 150 Q60 156 66 156 L134 156 Q140 156 140 150 L145 30" fill="none" stroke="var(--ink)" stroke-width="3"/>
    ${Array.from({length:30},(_,i)=>`<circle cx="${68+(i*37)%64}" cy="${149-(i*11)%16}" r="3.2" fill="${i%2?'#c9a272':'#ffffff'}" stroke="var(--ink)" stroke-width=".8"/>`).join('')}
    <text x="100" y="22" text-anchor="middle" font-size="13" fill="#1d211c">zand en zout</text></svg>`; }
@@ -4737,15 +4834,23 @@ GEN.oopl=(sup)=>{
     steps.push(ch('Je filtreert. Wat blijft er in het filter achter?',['het zand','het zout','het water'],'het zand',{hint:'De korrels die niet zijn opgelost, gaan niet door het filter.',why:'Het zand blijft in het filter: dat is het residu. Het zoute water gaat erdoor: dat is het filtraat.'}));
     if(sup!=='none') steps.push(ch('Hoe krijg je het zout terug uit het zoute water?',['indampen','nog een keer filtreren','bezinken'],'indampen',{hint:'Het water moet weg, het zout moet blijven.',why:'Bij indampen verdampt het water. Het zout blijft achter.'}));
     return {key:'os'+ri(0,9),label:'Zand en zout scheiden',prompt:'<div class="ask">Je hebt een mengsel van zand en zout. Je wilt het zout terug.</div>',steps,
-      view:()=>vSVG(APP.filtreren({t:1,labels:true}),cap('Filtreren: het residu blijft in het filter, het filtraat gaat erdoor.'))}; }
+      view:()=>vSVG(obFilter({t:1,labels:true}),cap('Filtreren: het residu blijft in het filter, het filtraat gaat erdoor.'))}; }
   if(v==='termen'){ const [vr,g,why]=pick([['Hoe heet wat in het filter achterblijft?','residu','Wat in het filter achterblijft, heet het residu.'],['Hoe heet de vloeistof die door het filter gaat?','filtraat','Wat door het filter gaat, heet het filtraat.'],['Een stof lost op in een vloeistof. Hoe heet die vloeistof?','oplosmiddel','De vloeistof waarin een stof oplost, heet het oplosmiddel.']]);
     return {key:'ot'+g,label:'Begrippen',prompt:`<div class="ask">${vr}</div>`,steps:[ch(vr,['residu','filtraat','oplosmiddel','oplossing'],g,{hint:'Residu blijft achter, filtraat gaat erdoor, in een oplosmiddel los je iets op.',why})],
-      view:()=>vSVG(APP.filtreren({t:1,labels:true}),cap('Filtreren'))}; }
+      view:()=>vSVG(obFilter({t:1,labels:true}),cap('Filtreren'))}; }
   const stof=pick(['jodium','balpeninkt','keukenzout','suiker']), [w,a]=OB_OPL[stof], g=w?'in water':'in alcohol';
   return {key:'oa'+stof,label:'PLUS: water of alcohol',prompt:`<div class="ask">Waarin lost ${stof} goed op?</div>`,
     steps:[ch(`Waarin lost ${stof} goed op?`,['in water','in alcohol'],g,{hint:'Niet elke stof lost op in water. Alcohol is ook een oplosmiddel.',why:`${stof[0].toUpperCase()+stof.slice(1)} lost goed op ${g}${w?'.':', niet in water. Een balpenvlek of jodium krijg je weg met alcohol (spiritus).'}`})],
     view:Q=>Q&&Q.done?vPair(oplGlas(stof,'water'),oplGlas(stof,'alcohol'),cap('Links water, rechts alcohol.')):vSVG(`<svg viewBox="0 0 200 170" role="img" aria-label="flesjes water en alcohol"><rect x="40" y="60" width="50" height="90" rx="8" fill="#e9f3fb" stroke="var(--ink)" stroke-width="2.5"/><rect x="110" y="60" width="50" height="90" rx="8" fill="#f1f5f9" stroke="var(--ink)" stroke-width="2.5"/><text x="65" y="165" text-anchor="middle" font-size="12">water</text><text x="135" y="165" text-anchor="middle" font-size="12">alcohol</text></svg>`,cap('Water en alcohol zijn allebei oplosmiddelen.'))};
 };
+// Alleen deze eigen onderbouwroute gebruikt de nieuwe macro's in het Stoffenlab;
+// in de losse oefenexport is een schema altijd beschikbaar.
+function obScheid(naam,opties) {
+  const b=typeof SCHEIDING_MACRO!=='undefined'?SCHEIDING_MACRO:APP;
+  return b[naam](opties);
+}
+const obFilter=o=>obScheid('filtreren',{liq:'#dac7a8',filt:'#c5e1ef',res:'#af8c63',...o});
+const obIndamp=o=>obScheid('indampen',{liq:'#c5e1ef',residu:'#f4f0e2',...o});
 const obO={stap:0,stof:'jodium',middel:'water'};
 function labOplos(ui){
   const STAP=[['Zand en zout','Een mengsel van zand en zout. Je wilt het zout terug.'],['Water erbij en roeren','Het zout lost op. Het zand lost niet op.'],['Filtreren','Het zand blijft in het filter (residu). Het zoute water gaat erdoor (filtraat).'],['Indampen','Het water verdampt. Het zout blijft achter.']];
@@ -4754,8 +4859,8 @@ function labOplos(ui){
    <div class="small" style="margin-top:6px"><b>PLUS: water of alcohol?</b></div>
    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><label class="small">Stof<select id="ostof">${Object.keys(OB_OPL).map(s=>`<option ${s===obO.stof?'selected':''}>${s}</option>`).join('')}</select></label>
    <div>${segHTML('omid',[['water','water'],['alcohol','alcohol']],obO.middel)}</div></div><div class="actions"><button class="btn sec" id="oprob" type="button">Probeer</button></div>`;
-  const toonStap=()=>{ const s=obO.stap; const html=s===0?oplDroog():s===1?vPair(oplGlas('keukenzout','water'),oplGlas('zand','water'),'').html:s===2?APP.filtreren({t:1,labels:true}):APP.indampen({t:1,labels:true});
-    showView({html:s===1?html:`<div class="svgwrap">${html}</div>`,cap:cap(STAP[s][0]+': '+STAP[s][1])}); };
+  const toonStap=()=>{ const s=obO.stap; const html=s===0?obMengselFoto().html:s===1?vPair(oplGlas('keukenzout','water'),oplGlas('zand','water'),'').html:s===2?obFilter({t:1,labels:true}):obIndamp({t:1,labels:true});
+    showView({html:s<=1?html:`<div class="svgwrap">${html}</div>`,cap:cap(STAP[s][0]+': '+STAP[s][1])}); };
   $('#ovor').onclick=()=>{ obO.stap--; labOplos(ui); }; $('#ovol').onclick=()=>{ obO.stap++; labOplos(ui); };
   $('#ostof').onchange=e=>{ obO.stof=e.target.value; }; wireSeg('omid',v=>{ obO.middel=v; });
   $('#oprob').onclick=()=>{ const los=obO.middel==='water'?OB_OPL[obO.stof][0]:OB_OPL[obO.stof][1]; showView(vSVG(oplGlas(obO.stof,obO.middel),cap(`${obO.stof} ${los?'lost op':'lost niet op'} in ${obO.middel}.`))); fbSet($('#ofb'),'info',`${obO.stof[0].toUpperCase()+obO.stof.slice(1)} ${los?'lost op':'lost niet op'} in ${obO.middel}. ${obO.middel==='alcohol'?'Alcohol is ook een oplosmiddel.':''}`); };
@@ -4763,12 +4868,253 @@ function labOplos(ui){
 }
 LABFN.oopl=[labOplos,'Scheid zand en zout in stappen. PLUS: lost een stof op in water of in alcohol?'];
 EXTRA_WALKS.oopl=()=>[
-  {h:'Een mengsel van zand en zout',p:'Zand en zout zijn allebei korrels. Uitzoeken met een pincet duurt veel te lang. Hoe krijg je het zout terug?',v:()=>vSVG(oplDroog(),cap('Een droog mengsel van zand en zout.'))},
+  {h:'Een mengsel van zand en zout',p:'Zand en zout zijn allebei korrels. Uitzoeken met een pincet duurt veel te lang. Hoe krijg je het zout terug?',v:obMengselFoto},
   {h:'Eerst oplossen',p:'Doe er water bij en roer. Het <b>zout lost op</b>: je ziet het niet meer. Het <b>zand lost niet op</b>.',v:()=>vPair(oplGlas('keukenzout','water'),oplGlas('zand','water'),cap('Het verschil in oplosbaarheid gebruik je om te scheiden.'))},
-  {h:'Dan filtreren',p:'Giet het mengsel door een filter. Het zand blijft achter: het <b>residu</b>. Het zoute water gaat erdoor: het <b>filtraat</b>.',v:()=>vSVG(APP.filtreren({t:1,labels:true}),cap('Residu en filtraat.'))},
-  {h:'Dan indampen',p:'Verwarm het filtraat. Het water verdampt en het <b>zout</b> blijft achter.',v:()=>vSVG(APP.indampen({t:1,labels:true}),cap('Indampen: het zout blijft over.'))},
+  {h:'Dan filtreren',p:'Giet het mengsel door een filter. Het zand blijft achter: het <b>residu</b>. Het zoute water gaat erdoor: het <b>filtraat</b>.',v:()=>vSVG(obFilter({t:1,labels:true}),cap('Residu en filtraat.'))},
+  {h:'Dan indampen',p:'Verwarm het filtraat. Het water verdampt en het <b>zout</b> blijft achter.',v:()=>obKijk(vSVG(obIndamp({t:1,labels:true}),cap('Indampen: het zout blijft over.')),'./schoonmaak/beeld/indampopstelling.webp','Een porseleinen schaaltje op een metalen gaasje en driepoot boven een Teclubrander.','Een indampopstelling met schaaltje, driepoot en Teclubrander.')},
   {h:'PLUS: alcohol als oplosmiddel',p:'Niet elke stof lost op in water. <b>Jodium</b> en <b>balpeninkt</b> lossen wel op in <b>alcohol</b>. Water en alcohol zijn allebei een <b>oplosmiddel</b>.',v:()=>vPair(oplGlas('jodium','water'),oplGlas('jodium','alcohol'),cap('Jodium: niet in water, wel in alcohol.'))},
 ];
+
+/* Macro-opstellingen voor Scheidingsmethoden en de onderbouwroute Oplossen. De signalen voor het
+   deeltjesbeeld, de ruimteweergave en de genummerde vragen blijven gelijk. */
+const SCHEIDING_MACRO={};
+{
+  const glas = '#d9edf5', rand = '#426176', licht = '#faffff', metaal = '#768898';
+  const peil = t => Math.max(0, Math.min(1, t || 0));
+  const pad = (d, vulling='none', lijn=rand, dikte=2) =>
+    `<path d="${d}" fill="${vulling}" stroke="${lijn}" stroke-width="${dikte}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const werkbank = () => `<path d="M12 275H324L338 285H0Z" fill="#e2e8ec"/><path d="M0 285H338V291H0Z" fill="#c6d3db"/>`;
+  const statiefScheid = (x, y=28) =>
+    `<ellipse cx="${x+6}" cy="280" rx="33" ry="5" fill="#b3c2ca" opacity=".55"/>
+    <rect x="${x-23}" y="267" width="56" height="13" rx="4" fill="${metaal}" stroke="#475969"/>
+    <rect x="${x-3}" y="${y}" width="7" height="${269-y}" rx="3.5" fill="#c4d2da" stroke="#516878" />
+    ${pad(`M${x-1} ${y+4}V265`, 'none', '#eff6f8', 1)}`;
+  const klem = (x1,y1,x2,y2) =>
+    `${pad(`M${x1} ${y1}L${x2} ${y2}`, 'none', '#526b7a', 8)}
+    ${pad(`M${x1} ${y1-1}L${x2} ${y2-1}`, 'none', '#adbfca', 3)}
+    <circle cx="${x1}" cy="${y1}" r="5" fill="#536976" stroke="#eef5f8"/>`;
+  const leider = (d,x,y,tekst,anker) => pad(d,'none','#526879',1.25)+lbl(x,y,tekst,anker);
+  const druppel = (x,y,kleur,maat=3.5) =>
+    `<path d="M${x} ${y-maat*1.65}q${maat*1.85} ${maat*2.35} 0 ${maat*2.55}q${-maat*1.85} -.2 0 ${-maat*2.55}Z" fill="${kleur}" stroke="#578ca9" stroke-width=".8"/>`;
+
+  const ell=(x,y,rx,ry,f,stroke='none',sw=1)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${f}" stroke="${stroke}" stroke-width="${sw}"/>`;
+  const dots=(()=>{let k=17;const R=()=>((k=k*16807%2147483647)/2147483647);return Array.from({length:48},()=>[R(),R()]);})();
+  const beeld=(type,o,inner)=>`<svg viewBox="0 14 338 280" role="img" ${ruimteSpec(type,o)} data-proefbeeld="${type}" aria-label="${type}">${werkbank()}${inner}</svg>`;
+  const meetglas=(x,inhoud,levels=true)=>`<g transform="translate(${x} 0)">
+    ${ell(65,266,72,7,'#c7d9e2')}
+    ${pad('M0 64L12 78V245Q12 262 29 262H110Q127 262 127 245V64','#f0f9fc',rand,2)}
+    ${inhoud}
+    ${pad('M21 83V240Q21 253 29 253M119 83V237','none','#fcffff',3)}
+    ${ell(69,64,58,8,'none',rand,1.65)}
+    ${levels?[103,122,141,160,179,198,217,236].map((y,i)=>pad(`M${i%2?108:102} ${y}H119`,'none','#66859a',1.25)).join(''):''}</g>`;
+  const waterVlak=(y,kleur)=>pad(`M16 ${y}Q68 ${y+7} 123 ${y}V243Q123 258 110 258H30Q16 258 16 243Z`,kleur)+pad(`M16 ${y}Q68 ${y+7} 123 ${y}`,'none','#668da6',1.1);
+
+  // Eén hartlijn voor schenktuit, kolfhals en vallende druppel. Het uiteinde
+  // zit net in de open hals; het sluit de opvangkolf nadrukkelijk niet af.
+  function erlenmeyer(cx,mond,tip,t,kleur,soort){
+    const hals=13, schouder=mond+27, voet=275, breed=46;
+    const vorm=`M${cx-hals} ${mond}V${schouder}L${cx-breed} 258Q${cx-breed-5} ${voet} ${cx-breed+9} ${voet}H${cx+breed-9}Q${cx+breed+5} ${voet} ${cx+breed} 258L${cx+hals} ${schouder}V${mond}`;
+    const niveau=271-42*t;
+    const randX= cx-(hals+(breed-hals)*Math.max(0,Math.min(1,(niveau-schouder)/(258-schouder))))+2;
+    const rechts=cx*2-randX;
+    const vulling=t>0?`<g data-fase="${soort}">${pad(`M${randX} ${niveau}Q${cx} ${niveau-4} ${rechts} ${niveau}L${cx+breed-3} 258Q${cx+breed+1} 271 ${cx+breed-9} 271H${cx-breed+9}Q${cx-breed-1} 271 ${cx-breed+3} 258Z`,kleur)}
+      ${pad(`M${randX} ${niveau}Q${cx} ${niveau+3} ${rechts} ${niveau}`,'none','#608ba3',1)}</g>`:'';
+    const binnen=`M${cx-(soort==='filtraat'?4.5:3.9)} ${mond-1}V${tip-1}Q${cx} ${tip+2} ${cx+(soort==='filtraat'?4.5:3.9)} ${tip-1}V${mond-1}`;
+    return `<g data-erlenmeyer="${soort}" data-hartlijn="${cx}" data-mond="${mond}" data-tuituiteinde="${tip}">
+       ${pad(vorm,'#f1f8fb')}
+       <ellipse cx="${cx}" cy="${mond}" rx="14.6" ry="3.9" fill="#e1eff5" stroke="${rand}" stroke-width="1.5"/>
+       ${pad(binnen,'#daeaf2',rand,1.35)}
+       ${pad(`M${cx-2} ${mond+2}V${tip-2}`,'none',licht,1.35)}
+       ${pad(`M${cx-14.5} ${mond}Q${cx} ${mond+7} ${cx+14.5} ${mond}`,'none',rand,1.2)}
+       ${vulling}
+       ${pad(`M${cx-9} ${mond+7}V${schouder}L${cx-breed+6} 250M${cx+breed-7} 262Q${cx+breed-6} 268 ${cx+breed-14} 269`,'none',licht,2.7)}
+       ${[231,242,253].map((y,i)=>pad(`M${cx-17-i*5} ${y}h${i%2?7:4}`,'none','#7494a7',1.25)).join('')}
+       ${t>0&&t<1?druppel(cx,tip+6+(t*7%1)*Math.max(4,niveau-tip-11),kleur,soort==='filtraat'?3.15:2.55):''}
+      </g>`;
+  }
+
+  Object.assign(SCHEIDING_MACRO,{
+    bezinken(o={}) {
+      const t=peil(o.t), kleur=o.liq||'#d4b989', bez=o.soort!=='geen'&&o.soort!=='olie', olie=o.soort==='olie';
+      const buis=(x,fr)=>`<g transform="translate(${x} 0)">
+        ${ell(49,267,43,6,'#cadbe2')}
+        ${pad('M12 72V233Q12 258 49 258Q86 258 86 233V72','#eff8fb',rand,2.1)}
+        ${pad('M16 111Q49 119 82 111V231Q82 254 49 254Q16 254 16 231Z',bez?'#d8e6e9':(o.liq||'#bcddeb'))}
+        ${bez&&fr<1?`<g data-fase="zwevend">${dots.slice(0,34).map(([a,b],i)=>ell(20+a*57,115+b*107+fr*(112-b*107),1.2+i%3*.55,1.2+i%3*.55,kleur,'#8e7754',.4)).join('')}</g>`:''}
+        ${bez&&fr>0?`<g data-fase="bezinksel">${pad(`M22 ${244-12*fr}Q49 ${237-11*fr} 76 ${244-12*fr}Q70 253 49 253Q29 253 22 ${244-12*fr}Z`,o.sed||'#b1986c','#997b51',1)}</g>`:''}
+        ${olie? (fr<.92?dots.slice(0,12).map(([a,b])=>ell(22+a*52,115+b*104*(1-fr),3.7,2.5,'#e3b24e','#987232',.6)).join(''):'')+
+          (fr>0?pad(`M17 112Q49 116 81 112V${112+22*fr}Q49 ${116+22*fr} 17 ${112+22*fr}Z`,'#e6be58','#a78343',.8):''):''}
+        ${pad('M21 81V226M77 81V222','none',licht,2.6)}${ell(49,72,37,8,'none',rand,1.7)}</g>`;
+      return beeld('bezinken',o, `${buis(25,0)}${buis(181,t)}${pad('M126 151H172l-7-6m7 6l-7 6','none','#436176',2)}
+         ${lbl(149,136,'wachten','middle')}
+         ${o.pour?pad('M254 64Q280 51 295 69L312 120H289L265 85Z','#d4e5ee',rand,1.5):''}
+         ${o.labels&&!o.nums?lbl(74,54,'begin','middle')+lbl(230,54,'na een tijdje','middle')+
+           (t>.58&&bez?leider('M248 224L268 215H279',281,218,'bezinksel'):t>.58&&olie?leider('M250 115L274 101H286',289,105,'olie'):''):''}
+         ${o.nums?numTag(273,153,o.nums[0])+numTag(273,236,o.nums[1]):''}`);
+    },
+    centrifugeren(o={}) {
+      const t=peil(o.t), bez=o.soort!=='geen'&&o.soort!=='olie', olie=o.soort==='olie', draaien=t>0&&t<.84;
+      const hoek=720*Math.sin(Math.min(1,t/.84)*Math.PI/2), f=Math.max(0,Math.min(1,(t-.25)/.66));
+      const buis=(a)=>`<g transform="rotate(${a} 169 152)">
+        <rect x="157" y="58" width="24" height="75" rx="8" fill="#eaf7fc" stroke="#1b465b" stroke-width="1.8"/>
+        <rect x="161" y="61" width="16" height="54" rx="5" fill="${o.liq||(bez?'#d6cec1':'#a9d8e9')}"/>
+        ${bez&&f>0?`<path data-fase="radiaal-residu" d="M161 ${66+f*10}V66q0-5 8-5t8 5V${66+f*10}Z" fill="#a88c65"/>`:''}
+        ${olie&&f>0?pad(`M161 ${115-11*f}H177V115H161Z`,'#efca61') :''}
+        ${pad('M161 72V111','none',licht,1.7)}
+        <rect x="155" y="122" width="28" height="11" rx="3" fill="#a9beca" stroke="#345567"/></g>`;
+      return beeld('centrifugeren',o,`
+        <rect x="48" y="36" width="242" height="232" rx="36" fill="#c6dae4" stroke="${rand}" stroke-width="2.1"/>
+        <rect x="56" y="44" width="226" height="202" rx="34" fill="#dcecf2" stroke="#a2bccb" stroke-width="1.5"/>
+        <circle cx="169" cy="152" r="103" fill="#356174" stroke="#2d5264" stroke-width="3"/>
+        <circle cx="169" cy="152" r="93" fill="#7194a6" stroke="#94b7c8" stroke-width="2"/>
+        ${draaien?pad('M78 145a92 92 0 0 1 43-73m113 150a92 92 0 0 0 24-105','none','#b8d8e2',3):''}
+        <g transform="rotate(${hoek} 169 152)">${[0,90,180,270].map(buis).join('')}</g>
+        <circle cx="169" cy="152" r="17" fill="#adc7d3" stroke="#34586a" stroke-width="2"/>
+        <circle cx="169" cy="152" r="7" fill="#436779"/>
+        ${pad('M72 257h55m83 0h55','none','#778f9b',2)}
+        ${ell(280,263,4,4,draaien?'#f3bf54':'#6e899a')}
+        ${o.labels?lbl(169,33,draaien?'rotor draait':t>.86&&bez?'bezinksel aan de buitenkant':'vier buisjes in balans','middle'):''}`);
+    },
+    extraheren(o={}) {
+      const t=peil(o.t), extractie=o.soort!=='geen';
+      const blad=(x,y,a,l)=>`<g transform="translate(${x} ${y}) rotate(${a}) scale(${l})">${pad('M-14 3C-6-10 6-7 16-3Q9 11-14 3Z','#59884d','#305740',1.3)}${pad('M-12 3L13-2m-11 1L0 -5m7 3L3 5','none','#b8bc78',.9)}</g>`;
+      return beeld('extraheren',o,`<g transform="translate(0 1)">${meetglas(86,waterVlak(119,o.liq||'#bcddeb')+
+        (extractie?`<g data-fase="extract">${pad('M16 120Q70 127 123 120V243Q123 258 110 258H30Q16 258 16 243Z',`rgba(168,89,29,${t*.70})`)}
+         ${[[41,222,-5,1.1],[76,240,34,1.2],[104,226,-20,1],[56,248,-30,.85],[88,220,4,.85]].map(v=>blad(...v)).join('')}</g>`:''))}</g>
+         ${o.labels?leider('M205 139H232L242 119H248',252,122,extractie&&t>.5?'thee-extract':'oplosmiddel')+
+           (extractie?leider('M182 233H219L234 244H245',250,248,'theeblad'):''):''}`);
+    },
+    adsorberen(o={}) {
+      const t=peil(o.t), doel=o.soort!=='geen';
+      const kleur=doel?`rgba(129,75,170,${.68*(1-t)+.03})`:(o.liq||'#bcddeb');
+      return beeld('adsorberen',o,`${meetglas(72,waterVlak(117,'#d7eaf0')+pad('M16 117Q68 124 123 117V243Q123 258 110 258H30Q16 258 16 243Z',kleur)+
+        [[36,214],[56,228],[83,243],[71,206],[107,230],[44,246],[101,198]].map(([x,y],i)=>{
+          const a=t*y+(1-t)*(126+i%3*17);
+          return `<g transform="translate(${x} ${a})">${pad('M-9-2L-5-7L5-6L9-1L6 6L-5 5Z','#354651','#152731',1.15)}
+          ${pad('M-5-3l6-1l4 4','none','#8f9ca8',1)}
+          ${doel&&t>.58?ell(6,-2,2.5,2.1,'#9680bf','#624180',.8):''}</g>`;
+        }).join(''))}
+        ${o.labels?leider('M189 151H222L232 138H241',245,141,doel&&t>.75?'minder kleur':'vloeistof')+
+         leider('M165 231H221L236 217H241',245,220,'actieve kool'):''}`);
+    },
+    indampen(o={}) {
+      const t=peil(o.t), blijft=o.soort!=='geen';
+      const lucht=dots.slice(0,11).map(([a,b],i)=>{
+        const q=Math.max(0,(t-i*.045)/.48), h=q%1;
+        return q>0&&t<.99?ell(126+a*74+(a-.5)*h*49,154-h*(72+b*50),2+b*1.6,2+b*1.7,`rgba(75,145,176,${(1-h)*.68})`):'';
+      }).join('');
+      return beeld('indampen',o,`
+        ${ell(165,268,114,8,'#c3d6e0')}
+        <rect x="58" y="223" width="213" height="44" rx="8" fill="#698392" stroke="#314e60" stroke-width="2"/>
+        ${ell(165,224,105,14,'#36596c','#244552',1.8)}
+        ${ell(165,222,83,9,'#496779','#6c889a',1)}
+        ${ell(243,245,8,8,t>0&&t<1?'#e4b85e':'#8fa6af','#314e60',1)}
+        ${pad('M115 183H215V218H115Z','#819aa7',rand,1.4)}
+        ${pad('M84 152Q107 206 165 205Q221 204 243 154Z','#c7dbe4',rand,2)}
+        ${ell(164,152,80,17,'#eef5f8',rand,1.8)}
+        ${t<.99?ell(164,153,69*(1-t*.58),12*(1-t*.49),o.liq||'#a7d6ea','#769fb6',1):''}
+        ${lucht}
+        ${blijft&&t>.62?`<g data-fase="indampresidu">${dots.slice(0,Math.round((t-.62)*38)).map(([a,b])=>pad(`M${116+a*91} ${150+b*11}l3-3l3 3l-2 2Z`,o.residu||'#fdf5db','#938c72',.85)).join('')}</g>`:''}
+        ${pad('M105 172Q131 196 160 198','none',licht,2.6)}
+        ${o.labels?leider('M225 168H259L268 151H275',279,154,'schaal')+
+         (t>.91&&blijft?lbl(164,106,'residu blijft achter','middle'):t>.12&&t<.94?lbl(164,52,'vloeistof verdampt','middle'):''):''}`);
+    },
+    filtreren(o={}) {
+      const t=peil(o.t), N=o.nums, mengsel=o.liq||'#d8c6a7', filtraat=o.filt||'#bcddeb', residu=o.res||'#ad8e61';
+      const trechter='M77 67L141 137V185Q147 188 153 185V137L217 67';
+      return `<svg viewBox="0 14 338 280" role="img" ${ruimteSpec('filtreren',o)} data-proefbeeld="filtreren" aria-label="Filtreeropstelling met filterpapier, trechter en opvangkolf">
+        ${werkbank()}${statiefScheid(47,32)}${klem(47,117,129,117)}
+        <ellipse cx="145" cy="117" rx="27" ry="7" fill="none" stroke="#607481" stroke-width="4"/>
+        ${pad(trechter,glas)}<ellipse cx="147" cy="67" rx="70" ry="12" fill="#e5f4f9" stroke="${rand}" stroke-width="2"/>
+        ${pad('M85 67Q147 54 209 67L150 133H144Z','#f4e9d2','#ad9b7d',1.55)}
+        <ellipse cx="147" cy="67" rx="60" ry="8" fill="#fffaf0" stroke="#ad9b7d" stroke-width="1.2"/>
+        ${pad('M90 73L145 131M204 73L149 131','none','#dacbae',1.2)}
+        ${t<1?pad(`M${99+41*t} ${76+42*t}Q147 ${70+47*t} ${195-41*t} ${76+42*t}L149 129H145Z`,mengsel,'none'):''}
+        ${t>0&&residu!=='rgba(0,0,0,0)'?`<g data-fase="residu">${pad('M128 111Q144 104 166 111L150 130H144Z',residu,'none')}
+          ${[[142,115],[148,112],[153,119],[146,124],[138,112],[158,112]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.5" fill="#60492f" opacity=".5"/>`).join('')}</g>`:''}
+        ${pad('M80 71L143 137V182M213 72L151 138','none',licht,2)}
+        ${pad('M136 123Q147 129 158 123','none','#607481',3)}
+        ${erlenmeyer(147,184,199,t,filtraat,'filtraat')}
+        ${o.labels&&!N?leider('M218 53H204L187 63',222,57,'filterpapier')+(t>0&&residu!=='rgba(0,0,0,0)'?leider('M224 105H187L158 114',228,109,'residu'):'')+leider('M224 149H177L153 155',228,153,'trechter')+leider('M219 242H186L171 249',223,246,'filtraat'):''}
+        ${N?numTag(211,55,N[0])+numTag(172,109,N[1])+numTag(162,248,N[2])+numTag(182,149,N[3]):''}
+      </svg>`;
+    },
+    destilleren(o={}) {
+      const t=peil(o.t), N=o.nums, temp=o.temp, koel='#bee2f0', uit='#b7dbea';
+      const kolf='M68 106V130C68 139 42 150 41 181C40 206 57 225 80 225C103 225 120 204 119 181C118 150 92 139 92 130V106';
+      const padVanDamp='M88 96L273 163Q279 165 279 176V191';
+      const opvangFractie=peil((t-.21)/.79);
+      const cel=199+10*t;
+      return `<svg viewBox="0 15 338 279" role="img" ${ruimteSpec('destilleren',o)} data-proefbeeld="destilleren" aria-label="Destilleeropstelling met verwarmde kolf, thermometer, waterkoeler en opvangkolf">
+        ${werkbank()}${statiefScheid(27,59)}${statiefScheid(227,151)}
+        ${klem(27,119,70,119)}${klem(227,159,232,140)}
+        <rect x="44" y="249" width="72" height="28" rx="5" fill="#586a7a" stroke="#314854" stroke-width="2"/>
+        <ellipse cx="80" cy="219" rx="42" ry="12" fill="#9baebb" stroke="#415867" stroke-width="2"/>
+        ${pad(kolf,'#e5f2f8')}
+        ${pad(`M${43+t*4} ${cel}Q80 ${cel-6} ${117-t*4} ${cel}C108 228 54 228 ${43+t*4} ${cel}Z`,o.liq||'#d6a47e','none')}
+        ${pad(`M${43+t*4} ${cel}Q80 ${cel+6} ${117-t*4} ${cel}`,'none','#916849',1.1)}
+        ${pad('M63 150Q50 162 48 183M104 198Q99 209 92 212','none',licht,3)}
+        ${pad('M39 219Q80 239 121 219L113 245Q110 253 98 254H62Q50 253 47 245Z','#c9d4db','#475b6b')}
+        ${pad('M47 229Q80 245 113 229','none','#e5ecef',2)}
+        <circle cx="100" cy="265" r="5" fill="#c3d0d5" stroke="#354d5b"/>
+        <rect x="55" y="263" width="10" height="4" rx="2" fill="${t>0?'#ffcd79':'#9dabb5'}"/>
+        ${pad('M68 111V87Q68 83 73 83H92V111Z',glas)}
+        <rect x="68" y="77" width="24" height="10" rx="2" fill="#a88a64" stroke="#665641" stroke-width="1.2"/>
+        ${pad('M80 43V95','none','#617689',6)}${pad('M80 43V95','none','#f8fafc',3)}
+        ${pad(`M80 ${93-(temp!=null?Math.min(47,temp*.42):16)}V94`,'none','#b92836',2)}
+        <circle cx="80" cy="94" r="3.6" fill="#b92836"/>
+        ${temp!=null?`<text x="96" y="61" font-size="13" font-weight="700" fill="#9d2937">${nl(temp,0)} °C</text>`:''}
+        ${pad(padVanDamp,'none',rand,12)}${pad(padVanDamp,'none',licht,8.5)}
+        ${pad('M139 103V77Q139 71 133 71H122M237 156V190Q237 196 231 196H219','none','#4e86a1',9)}
+        ${pad('M139 103V77Q139 71 133 71H122M237 156V190Q237 196 231 196H219','none',koel,5.5)}
+        <g transform="translate(134 112) rotate(20)">
+          <rect x="0" y="-13" width="123" height="26" rx="5" fill="${koel}" stroke="${rand}" stroke-width="2"/>
+          ${pad('M5 -9H117M5 9H117','none',licht,1.3)}
+          ${pad('M0 0H123','none',rand,9)}${pad('M0 0H123','none',licht,6)}
+          ${pad('M100 8H23l4 -2m-4 2l4 2','none','#3d7c9c',1.5)}
+        </g>
+        ${t>0?`<g data-fase="damp-condensatie">${[0,1,2,3].map(i=>{
+          const fase=t*260-i*24;
+          if(fase<0)return '';
+          const x=99+fase%166;
+          return x<152?`<circle cx="${x}" cy="${96+(x-88)*.363}" r="2" fill="#728696"/>`:druppel(x,96+(x-88)*.363,'#67acd1',2.45);
+        }).join('')}</g>`:''}
+        ${erlenmeyer(279,189,205,opvangFractie,uit,'destillaat')}
+        ${o.labels&&!N?leider('M85 30H77V41',89,34,'thermometer')+leider('M200 84H184L179 116',204,88,'koelwater')
+          +leider('M67 207L40 224L28 234',12,248,'residu')+leider('M265 251H238L236 242',232,240,'destillaat','end'):''}
+        ${N?numTag(65,49,N[0])+numTag(189,103,N[1])+numTag(280,253,N[2])+numTag(61,205,N[3])+numTag(79,262,N[4]):''}
+      </svg>`;
+    },
+  });
+  if(window.APP_ID!=='stoffenlab')Object.assign(APP,SCHEIDING_MACRO);
+  // Vergroten schuift alleen het beeld; de lopende proef wordt niet herstart.
+  if(window.APP_ID!=='stoffenlab'&&typeof document!=='undefined'){
+    const view=document.querySelector('#view'), kaart=view.closest('.viewer-card');
+    const knop=document.createElement('button');
+    knop.id='scheidings-zoom';
+    knop.type='button';
+    knop.className='chipbtn';
+    knop.textContent='Grote opstelling';
+    knop.setAttribute('aria-controls',view.id);
+    const vergroot=groot=>{
+      kaart.toggleAttribute('data-opstelling-groot',groot);
+      knop.setAttribute('aria-pressed',String(groot));
+    };
+    vergroot(false);
+    knop.onclick=()=>vergroot(!kaart.hasAttribute('data-opstelling-groot'));
+    kaart.querySelector('.ol-uitleg-frame').before(knop);
+    const toon=showView;
+    showView=v=>{
+      vergroot(false);
+      toon(v);
+      const toelichting=kaart.querySelector('#caption .small');
+      if(toelichting?.textContent==='Links de opstelling, rechts ingezoomd op de deeltjes.') {
+        toelichting.textContent='In het dubbelbeeld zie je links de opstelling en rechts de deeltjes.';
+      }
+    };
+  }
+
+}
 
 $('#vplay').onclick=onVplay;
 paintNiv(); render();

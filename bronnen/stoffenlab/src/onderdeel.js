@@ -68,7 +68,9 @@ function renderUitleg(){
   $('#snext').onclick=()=>{ stopStap(); STAP.i++; renderUitleg(); };
   const sam=left.querySelector('details.sam'); if(sam) sam.ontoggle=()=>saveJ(APPID+'-samopen',sam.open?1:0);
   wireGo(left); wireNav();
-  const v=s.v(); if((ONDER_ALIAS[L.id]||L.id)==='mg') v.afbeelding=({'Suspensie':'suspensie','Emulsie':'emulsie','Ontmengen en emulgator':'emulsie'})[s.h]; if(['sf','sk'].includes(L.id)){ v.afbeelding=({'Filtreren':'filtreren','Indampen':'indampen'})[s.h]; v.afbCat='proefopstellingen'; v.afbType='lijntekening'; } const board=lines.length?`<div class="vboard">${lines.map(x=>`<div class="cline${x.now?' new':''}">${x.c}</div>`).join('')}</div>`:'';
+  let v=s.v();
+  if(L.id==='oev'&&s.h==='Een maatcilinder aflezen')v=obKijk(v,'../img/meten/fotos/maatcilinder-10ml-vloeistof-a.webp','Echte glazen maatcilinder met vloeistof en een schaalverdeling.','Een maatcilinder in het practicum. Gebruik de getekende schaal voor de afleesoefening.',false);
+ if((ONDER_ALIAS[L.id]||L.id)==='mg') v.afbeelding=({'Suspensie':'suspensie','Emulsie':'emulsie','Ontmengen en emulgator':'emulsie'})[s.h]; if(['sf','sk'].includes(L.id)){ v.afbeelding=({'Filtreren':'filtreren','Indampen':'indampen'})[s.h]; v.afbCat='proefopstellingen'; v.afbType='lijntekening'; } const board=lines.length?`<div class="vboard">${lines.map(x=>`<div class="cline${x.now?' new':''}">${x.c}</div>`).join('')}</div>`:'';
   const uitlegBeeld=()=>showView(Object.assign({},v,{cap:'<div class="ol-uitleg-notitie"><b>'+esc(s.h)+'</b><p>'+s.p+'</p></div>'+board+(v.cap||'')}));
   if(window.OefenlabUitleg)OefenlabUitleg.wissel($('#view'),uitlegBeeld,CUR+'/'+i);else uitlegBeeld();
   window.OefenlabAnimatie.clear(stapTimer);

@@ -114,3 +114,10 @@ span.vtk,span.vta{padding:0 4px;border-radius:4px}
 .isotab th:first-child,.isotab td:first-child{text-align:left}
 /* 320 px = 400 % zoom: lange titels en ondertitels passen (#1118) */
 @media (max-width:400px){.logo{font-size:1.5rem;overflow-wrap:anywhere}.logo small{white-space:normal}}
+/* Praktijkbeelden staan naast de schematische onderbouw-oefeningen. */
+.ob-praktijk{margin:0;max-width:100%;width:100%;display:grid;gap:.45rem}
+.ob-praktijk img{width:100%;height:auto;max-height:360px;object-fit:contain;display:block;border-radius:.65rem}
+.ob-praktijk figcaption{font-size:.87rem;color:var(--ink);line-height:1.45}
+.ob-kijk{margin-top:.65rem}
+.ob-kijk summary{cursor:pointer;min-height:44px;display:list-item;padding:.55rem .1rem;font-weight:700}
+.ob-kijk[open]{margin-bottom:.55rem}
