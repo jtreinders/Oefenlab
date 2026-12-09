@@ -9,7 +9,7 @@ const definities = [
  ['rk.g.047','Machten met gehele exponenten','G',['rk.g.012'],
   ['Kwadraten','Tweede en derde machten','Nul en positieve machten','Ook negatieve grondtallen bij gegeven exponent','Negatieve machten']],
  ['rk.g.048','Vierkantswortels berekenen en schatten','G',['rk.g.047'],
-  ['Kleine hoofdwortels','Wortels tot 10','Wortels tot 16','Wortels tot 24','Wortels tot 40']],
+  ['Kleine hoofdwortels','Wortels tot 10','Wortels tot 16','Wortels bij tienden','Wortels bij honderdsten']],
  ['rk.g.049','Grote en kleine getalnotaties','G',['rk.g.042'],
   ['Hele coëfficiënten','Kommagetallen','Miljard en grotere exponenten','Kleine getallen','Kleine getallen met grotere negatieve exponenten']],
  ['rk.v.021','Oppervlakte en inhoud bij schalen','V',['rk.v.020','rk.g.047'],

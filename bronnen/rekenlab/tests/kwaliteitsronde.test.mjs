@@ -289,3 +289,18 @@ test('Algoritmen wisselen op een hogere tier van stap en stoppen vóór een extr
   }
 });
 
+
+test('Wortelbenadering gebruikt op hogere tiers tienden of honderdsten als grenzen', () => {
+  for (const tier of [4, 5]) for (const variant of ['hoofdwortel', 'tussen-kwadraten']) {
+    for (let seed = 0; seed < 24; seed++) {
+      const q = generate({skillId: 'rk.g.048', variant, tier, seed});
+      const n = Number(q.prompt.match(/√([\d,]+)/)[1].replace(',', '.'));
+      const decimalen = tier - 3;
+      const schaal = 10 ** decimalen;
+      const wortel = Math.sqrt(n);
+      const getal = richting => (richting(wortel * schaal) / schaal).toFixed(decimalen);
+      const raw = variant === 'hoofdwortel' ? {wortel: wortel.toFixed(decimalen)} : {onder: getal(Math.floor), boven: getal(Math.ceil)};
+      assert.equal(check(q, raw).correct, true, q.prompt);
+    }
+  }
+});
