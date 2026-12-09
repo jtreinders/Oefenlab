@@ -478,6 +478,22 @@ window.ONDERDELEN = [
 
   {
     vak: "nederlands", onderwerp: "spelling",
+    titel: "Soorten werkwoorden", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Ik ben moe, ik ben gevallen, ik ben thuis: zelfstandig, hulp- of koppelwerkwoord? Leerjaar 2.",
+    plaatje: "img/nederlands-soorten-werkwoorden.jpg",
+    bestand: "nederlands/spelling/soorten-werkwoorden.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "spelling",
+    titel: "Naamwoordelijk gezegde", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "De soep is heet, zij wordt dokter: koppelwerkwoord plus naamwoordelijk deel. Leerjaar 2, vooral havo.",
+    plaatje: "img/nederlands-naamwoordelijk-gezegde.jpg",
+    bestand: "nederlands/spelling/naamwoordelijk-gezegde.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "spelling",
     titel: "Leenwoorden", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
     tekst: "Back-up, babysitter, café of hotel: oefen de spelling van leenwoorden. Leerjaar 2.",
     plaatje: "img/nederlands-leenwoorden.jpg",
