@@ -28,7 +28,10 @@ await p.evaluate(()=>{ window.G2n=[['B.1','SA.0'],['SA.1','L3.1','SB.0'],['SB.1'
 await lvl('g1', async()=>{ const m=mk([['B','batterij',0,-200],['SA','schakelaar',-200,-60],['SB','schakelaar',200,-60],['L1','lamp',-260,100],['L2','lamp',-120,100],['L3','lamp',200,100]],
    [['B.1','SA.0','SB.0'],['SA.1','L1.1','L2.1'],['SB.1','L3.1'],['L1.0','L2.0','L3.0','B.0']]); const g=await check(); mk(G2,G2n); return {goed:g, fout_g2design:await check()}; });
 await lvl('g2', async()=>{ mk(G2,G2n); return {goed:await check()}; });
-await lvl('e1', async()=>{ mk(G2,G2n); return {goed:await check()}; });
+// e1 (mistlamp): voor- en achterlamp achter A, de mistlamp achter A én B. Andersom dan g2.
+await p.evaluate(()=>{ window.E1=[['B','batterij',0,-200],['SA','schakelaar',-200,-60],['SB','schakelaar',0,40],['L1','lamp',-260,120],['L2','lamp',-120,120],['L3','lamp',200,40]]; });
+await p.evaluate(()=>{ window.E1n=[['B.1','SA.0'],['SA.1','L1.1','L2.1','SB.0'],['SB.1','L3.1'],['L1.0','L2.0','L3.0','B.0']]; });
+await lvl('e1', async()=>{ mk(E1,E1n); const g=await check(); mk(G2,G2n); return {goed:g, fout_g2:await check()}; });
 await lvl('g3', async()=>{ const m=mk([['B','batterij',0,120],['L','lamp',0,-100],['A','dstroom',220,0],['V','dspanning',0,-260]],[['B.1','A.1'],['A.0','L.1','V.1'],['B.0','L.0','V.0']]);
    const leeg=await check(); fill(m,[['1','L']],['I','U']); const g=await check(); document.querySelector('#m_U_1').value='1,0'; return {leeg, goed:g, fout:await check()}; });
 await p.evaluate(()=>{ window.G4=[['B','batterij',0,-200],['S','schakelaar',-200,-60],['L1','lamp',-200,120],['L2','lamp',200,40],['A','dstroom',0,250],['V','dspanning',0,330]]; });

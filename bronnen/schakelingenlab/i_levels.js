@@ -260,7 +260,7 @@ const LEVELS = [
     hints: [
       'Schrijf eerst voor jezelf op: wanneer moet welke lamp branden? Maak een tabel met A en B aan/uit.',
       'De mistlamp mag alleen stroom krijgen als schakelaar A én schakelaar B dicht zijn.',
-      'Lijkt deze opdracht op een eerdere? Vergelijk met Gevorderd niveau 2.',
+      'Lijkt deze opdracht op een eerdere? Vergelijk met Gevorderd niveau 2. Let op: hier hangen twee lampjes (voor en achter) achter schakelaar A en één lampje achter A én B.',
     ],
   },
   {
