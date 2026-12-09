@@ -414,3 +414,22 @@ test('zevende reeks: havo/vwo-mechanica (cirkel, veerenergie, massa-veer, impuls
   assert.ok(q.omreken.some(o=>o.naar==='m')&&q.omreken.some(o=>o.naar==='s'),K.vraagTekst(q));
   assert.ok(K.eenheidKeuze(K.maakVraag('impuls','vwo',{onb:'pi'})).includes('kg·m/s'));
 });
+
+test('tandwieloverbrenging: alleen kgt, tanden en diameters, soms daarna de fietssnelheid',()=>{
+  for(const [nv,ja] of [['bb',false],['kb',true],['gt',true],['havo',false],['vwo',false]])assert.equal(K.beschikbaar('tandwiel',nv),ja,nv);
+  assert.equal(K.FORMULES.tandwielZ.binas.kgt,'tabel 7, nr. 7');
+  assert.equal(K.FORMULES.tandwielD.binas.kgt,'tabel 7, nr. 7');
+  assert.deepEqual(K.tokens('n<sub>2</sub> = n<sub>1</sub> · z<sub>1</sub> / z<sub>2</sub>','tandwielZ').filter(t=>t.t==='sym').map(t=>t.key),['n2','n1','z1','z2']);
+  assert.deepEqual(K.tokens('d<sub>2</sub> = n<sub>1</sub> · d<sub>1</sub> / n<sub>2</sub>','tandwielD').filter(t=>t.t==='sym').map(t=>t.key),['d2','n1','d1','n2']);
+  // 44 tanden voor, 22 achter: het achterwiel draait twee keer zo snel
+  assert.ok(K.dichtbij(K.FORMULES.tandwielZ.los.n2({n1:80,z1:44,z2:22}),160,1e-9));
+  const soorten=new Set();let fiets=null;
+  for(let i=0;i<500;i++){const q=K.maakVraag('tandwiel','gt');soorten.add(q.keten.map(s=>s.f).join('>'));if(q.keten.length>1)fiets=q;
+    // het aantal tanden is altijd een heel getal en de diameters hoeven niet naar m
+    if(q.gevraagd.g==='z2')assert.ok(Math.abs(q.antwoord-Math.round(q.antwoord))<1e-6,K.vraagTekst(q));
+    if(q.keten.length===1)assert.equal(q.omreken.length,0,K.vraagTekst(q));}
+  for(const k of ['tandwielZ','tandwielD','tandwielZ>omtrek'])assert.ok(soorten.has(k),k);
+  assert.equal(fiets.gevraagd.e,'km/h');
+  // kader: geen kettingopgave
+  for(let i=0;i<200;i++)assert.equal(K.maakVraag('tandwiel','kb').keten.length,1);
+});
