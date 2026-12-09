@@ -85,3 +85,45 @@ test('De eerste hint bij wisselen naar vreemde valuta noemt de kosten vóór de 
   assert.equal(check(q, {bedrag: `${(budgetCent - kostenCent) * koersCent}/10000`}).correct, true);
   assert.equal(check(q, {bedrag: `${budgetCent * koersCent - kostenCent * 100}/10000`}).correct, false);
 });
+
+test('Pythagoras rondt pas af nadat alle lengtes in centimeters staan', () => {
+  for (const tier of [4, 5]) for (const variant of ['schuine-zijde', 'rechthoekszijde']) {
+    for (let seed = 0; seed < 24; seed++) {
+      const q = generate({skillId: 'rk.m.037', tier, variant, seed});
+      const lengtes = [...q.prompt.matchAll(/(\d+) (mm|cm)/g)].map(([, n, eenheid]) => Number(n) / (eenheid === 'mm' ? 10 : 1));
+      const [a, b] = lengtes;
+      assert.equal(lengtes.length, 2);
+      const waarde = (variant === 'schuine-zijde' ? Math.hypot(a, b) : Math.sqrt((a + b) * (a - b))).toFixed(1);
+      assert.equal(check(q, {waarde}).correct, true, q.prompt);
+    }
+  }
+});
+
+test('Goniometrie laat bij een gegeven teller ook de noemer berekenen', () => {
+  const delen = new Set();
+  for (let seed = 0; seed < 64; seed++) {
+    const q = generate({skillId: 'rk.m.038', tier: 5, variant: 'zijde', seed});
+    const [, graden, bekend, maat, onbekend] = q.prompt.match(/(\d+)°\. De (\w+) zijde bij A is (\d+) cm\. Bereken de (\w+) zijde/);
+    const hoek = Number(graden) * Math.PI / 180;
+    const zijden = {schuine: 1, aanliggende: Math.cos(hoek), overstaande: Math.sin(hoek)};
+    const waarde = (Number(maat) * zijden[onbekend] / zijden[bekend]).toFixed(1);
+    assert.equal(check(q, {waarde}).correct, true, q.prompt);
+    if (q.answer.explanation.includes('÷')) delen.add(onbekend);
+  }
+  assert.deepEqual(delen, new Set(['schuine', 'aanliggende']));
+});
+
+test('Een schuin geconstrueerde zijde heeft de juiste afstand, loodlijn en richting', () => {
+  for (const tier of [4, 5]) for (let seed = 0; seed < 24; seed++) {
+    const q = generate({skillId: 'rk.m.042', tier, variant: 'loodrecht-construeren', seed});
+    const [a, b] = q.data.meetbeeld.punten.map(p => p.positie);
+    const [, afstand, richting] = q.prompt.match(/BC is (\d+) eenheden lang en C ligt (boven|onder)/);
+    const antwoorden = [];
+    for (let dx = -afstand; dx <= afstand; dx++) for (let dy = -afstand; dy <= afstand; dy++) {
+      if (dx ** 2 + dy ** 2 !== Number(afstand) ** 2 || (b[0] - a[0]) * dx + (b[1] - a[1]) * dy !== 0) continue;
+      if ((richting === 'boven' && dy > 0) || (richting === 'onder' && dy < 0)) antwoorden.push({x: b[0] + dx, y: b[1] + dy});
+    }
+    assert.equal(antwoorden.length, 1);
+    assert.equal(check(q, antwoorden[0]).correct, true, q.prompt);
+  }
+});

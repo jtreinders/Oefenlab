@@ -33,8 +33,8 @@ export function makeMeetkundeQuestion(id, tier, variant, trek) {
   return maakVeldOpgave(makers.get(id), tier, variant, trek, ['rk.m.009', 'rk.m.024'].includes(id) ? 1 : 0);
 }
 
-export function maakVeldOpgave(maker, tier, variant, trek, contextComplexity) {
-  const { vraag, oplossingen, fouten, signalen, hints, uitleg } = maker.make(tier, variant, trek);
+export function maakVeldOpgave(maker, tier, variant, trek, contextComplexity, herzien) {
+  const { vraag, oplossingen, fouten, signalen, hints, uitleg } = maker.make(tier, variant, trek, herzien);
   const fields = vraag.velden.map(({ id, label, options }) => ({
     id, label, options, kind: options ? 'keuze' : 'decimaal',
   }));

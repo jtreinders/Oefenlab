@@ -2,12 +2,12 @@
 export default {
   'rk.m.037': {
     titel: 'De stelling van Pythagoras',
-    uitleg: 'Bij een rechthoekige driehoek is de som van de kwadraten van de rechthoekszijden gelijk aan het kwadraat van de schuine zijde. De schuine zijde ligt tegenover de rechte hoek. Neem na het rekenen met kwadraten de vierkantswortel.',
+    uitleg: 'Bij een rechthoekige driehoek is de som van de kwadraten van de rechthoekszijden gelijk aan het kwadraat van de schuine zijde. De schuine zijde ligt tegenover de rechte hoek. Zet alle maten eerst in dezelfde eenheid. Neem na het rekenen met kwadraten de vierkantswortel. Rond pas aan het eind af.',
     voorbeeld: 'De rechthoekszijden zijn 9 cm en 12 cm. Samen geven de kwadraten 81 + 144 = 225. De schuine zijde is √225 = 15 cm.',
   },
   'rk.m.038': {
     titel: 'Sinus, cosinus en tangens',
-    uitleg: 'Kies een scherpe hoek in een rechthoekige driehoek. Sinus is overstaand gedeeld door schuin. Cosinus is aanliggend gedeeld door schuin. Tangens is overstaand gedeeld door aanliggend. Gebruik de gradenstand voor hoeken in graden.',
+    uitleg: 'Kies een scherpe hoek in een rechthoekige driehoek. Sinus is overstaand gedeeld door schuin. Cosinus is aanliggend gedeeld door schuin. Tangens is overstaand gedeeld door aanliggend. Gebruik de gradenstand voor hoeken in graden. Zoek je de zijde onder de breukstreep? Deel de bekende zijde dan door de verhouding.',
     voorbeeld: 'Bij hoek A is de overstaande zijde 5 cm en de aanliggende zijde 12 cm. Tangens A is 5 ÷ 12. Met de inverse tangens vind je A ≈ 22,6°.',
   },
   'rk.m.040': {
