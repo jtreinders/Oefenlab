@@ -1,5 +1,6 @@
 // Tests voor de kern van het Schoonmaaklab. Draai: node --test bronnen/tests/schoonmaak.test.mjs
 import test from 'node:test';import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
 const K=await import('../../site/scheikunde/schoonmaak/kern.js');
 const SCENES=new Set(['functies','afwas','indampen','zeep','hardheid','ontsmetten','cosmetica']);
 test('elke gegenereerde vraag is geldig (alle onderdelen, 400 keer)',()=>{
@@ -65,4 +66,18 @@ test('afgedekte cosmetica-etiketten geven geen ingrediënten prijs',()=>{
   const dicht=B.tekenCosmetica({p:'shampoo',etiket:false},K.PRODUCTEN);
   assert.match(open,/keukenzout/);
   assert.doesNotMatch(dicht,/keukenzout|conserveermiddel/);
+});
+
+test('praktijk- en productillustraties zijn lokale WebP-bestanden',()=>{
+  const map=new URL('../../site/scheikunde/schoonmaak/',import.meta.url);
+  for(const id of ['afwas','indampen','handen','olie','creme','tandpasta','zonnebrand']){
+    const b=readFileSync(new URL('beeld/'+id+'.webp',map));
+    assert.equal(b.toString('ascii',0,4),'RIFF');
+    assert.equal(b.toString('ascii',8,12),'WEBP');
+    assert.ok(b.length<70000);
+  }
+  for(const p of ['creme','tandpasta','zonnebrand']){
+    assert.match(B.tekenCosmetica({p,etiket:true},K.PRODUCTEN),new RegExp('./beeld/'+p+'[.]webp'));
+    assert.doesNotMatch(B.tekenCosmetica({p,etiket:false},K.PRODUCTEN),/conserveermiddel|fluoride|emulgator/);
+  }
 });

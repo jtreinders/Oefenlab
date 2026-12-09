@@ -140,6 +140,7 @@ export function tekenAfwas(b){
     ${e(202,214,164,42,'url(#z-bord)',S,1.8)}${e(202,204,115,24,'#edf5f8','#a6c4d2',1.1)}
     ${p('M46 214Q70 242 202 242Q333 242 358 214','none','#fcffff',2.7)}
     ${types.map(plek).join('')}
+    ${types.length>1?types.map((k,i)=>tx(202+(i-1)*87,256,k,{b:true,n:14})).join(''):''}
     ${p('M84 178V100Q84 61 123 61H180Q213 61 213 87V101','none',S,20)}
     ${p('M84 178V100Q84 61 123 61H180Q213 61 213 87V101','none','url(#z-metaal)',16)}
     ${p('M80 166V101Q80 66 117 66H170','none','#f2f7fa',2.2)}
@@ -257,6 +258,13 @@ export function tekenOntsmetten(b){
 
 function verpakking(o,x,y,s=1){
   const pot=o.id==='creme'||o.id==='reiniging',tube=o.id==='tandpasta';
+  if(['creme','tandpasta','zonnebrand'].includes(o.id)){
+    const maat=114*s, lx=x-maat/2,ly=y-maat*.52;
+    const id='z-fotoframe-'+o.id;
+    return `<defs><clipPath id="${id}"><rect x="${lx}" y="${ly}" width="${maat}" height="${maat}" rx="14"/></clipPath></defs>
+      <rect x="${lx}" y="${ly}" width="${maat}" height="${maat}" rx="14" fill="#dbe9f0" stroke="#adc6d4"/>
+      <image href="./beeld/${o.id}.webp" x="${lx}" y="${ly}" width="${maat}" height="${maat}" clip-path="url(#${id})"/>`;
+  }
   const hoofdkleur={creme:'#d1a982',reiniging:'#87b8ac',zonnebrand:'#d79e49',shampoo:'#89a9cf',tandpasta:'#80b9be'}[o.id];
   const beeld=pot?
     `${p('M-42-9Q-41-16-29-19H29Q41-16 42-9V34Q40 44 26 45H-26Q-40 44-42 34Z',hoofdkleur,S,1.8)}
@@ -285,7 +293,7 @@ export function tekenCosmetica(b,producten){
   const hoofd=o.hoofd.split(/, | en /),rijen=[...hoofd,...o.extra];
   return fig('verzorging',`
     ${tx(202,37,o.naam[0].toUpperCase()+o.naam.slice(1),{b:true,n:22})}
-    ${bak(98,zoom?160:207,66)}${verpakking(o,92,zoom?119:153,1.04)}
+    ${bak(98,zoom?160:214,66)}${verpakking(o,92,zoom?121:153,zoom?.83:1.04)}
     ${b.etiket?`<rect x="176" y="58" width="207" height="${63+rijen.length*18}" rx="12" fill="#ffffff" stroke="#bfd3df"/>
       ${tx(195,83,'Ingrediënten',{a:'start',b:true,n:17})}
       ${p('M195 93H364','none','#c2d5df',1)}
