@@ -510,6 +510,38 @@ window.ONDERDELEN = [
 
   {
     vak: "nederlands", onderwerp: "spelling",
+    titel: "Woordvorming", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Zonnebril of schoonheid: samenstelling of afleiding? Oefen morfemen, voor- en achtervoegsels. Leerjaar 2.",
+    plaatje: "img/nederlands-woordvorming.jpg",
+    bestand: "nederlands/spelling/woordvorming.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "spelling",
+    titel: "Beeldspraak", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Sterk als een beer, de zon lacht: herken vergelijking, metafoor en personificatie. Leerjaar 2.",
+    plaatje: "img/nederlands-beeldspraak.jpg",
+    bestand: "nederlands/spelling/beeldspraak.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "spelling",
+    titel: "Stijlfiguren", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Opsomming, drieslag, climax, overdrijving en tegenstelling herkennen. Leerjaar 2.",
+    plaatje: "img/nederlands-stijlfiguren.jpg",
+    bestand: "nederlands/spelling/stijlfiguren.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "spelling",
+    titel: "Stijlfouten", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Een ronde bal, blij en verheugd, kost duur: pleonasme, tautologie of contaminatie? Leerjaar 2.",
+    plaatje: "img/nederlands-stijlfouten.jpg",
+    bestand: "nederlands/spelling/stijlfouten.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "spelling",
     titel: "Leenwoorden", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
     tekst: "Back-up, babysitter, café of hotel: oefen de spelling van leenwoorden. Leerjaar 2.",
     plaatje: "img/nederlands-leenwoorden.jpg",
