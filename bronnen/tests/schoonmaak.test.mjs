@@ -22,3 +22,47 @@ test('schudtest: harder water → minder schuim, meer kalkzeep, meer zeep nodig'
   const a=K.schudtest(2),b=K.schudtest(18);assert.ok(a.schuim>b.schuim&&a.kalkzeep<b.kalkzeep&&a.zeepNodig<b.zeepNodig);
   assert.equal(K.CATEGORIE(2),'zacht');assert.equal(K.CATEGORIE(19),'hard');
 });
+
+const B=await import('../../site/scheikunde/schoonmaak/zeepbeeld.js');
+test('olie en water zijn eerst lagen en na schudden een druppelverdeling',()=>{
+  const lagen=B.tekenZeep({});
+  assert.match(lagen,/data-zeep-laag="gescheiden"/);
+  assert.doesNotMatch(lagen,/omringde-druppel/);
+  const a=B.tekenZeep({zeep:true},0),b=B.tekenZeep({zeep:true},2);
+  assert.equal((a.match(/data-zeep-laag="omringde-druppel"/g)||[]).length,3);
+  assert.match(a,/kop bij water/);
+  assert.match(a,/staart in olie/);
+  assert.notEqual(a,b);
+});
+test('de oefentekening van één zeepmolecuul geeft het antwoord niet weg',()=>{
+  assert.match(B.tekenZeep({molecuul:true}),/past bij water/);
+  const q=B.tekenZeep({molecuul:true,neutraal:true});
+  assert.match(q,/>Kop<\/text>/);
+  assert.match(q,/>Staart<\/text>/);
+  assert.doesNotMatch(q,/past bij water|past bij olie en vet/);
+});
+test('afwassen: vet blijft na spoelen met enkel water en verdwijnt met zeep',()=>{
+  const afwas={vuil:'alle',gespoeld:true,warm:true};
+  assert.match(B.tekenAfwas(afwas),/data-vlek="vet"/);
+  assert.doesNotMatch(B.tekenAfwas({...afwas,zeep:true}),/data-vlek="vet"/);
+});
+test('schudtest: verborgen hardheid en afgeschermde verklarende oefenlabels',()=>{
+  const r=K.schudtest(20), woord=()=> 'weinig';
+  const gestart=B.tekenHardheid({dh:20,geschud:false},r,'hard',woord);
+  assert.doesNotMatch(gestart,/data-zeep-laag="schuim"|data-zeep-laag="kalkzeep"/);
+  const geschud=B.tekenHardheid({dh:20,geschud:true,verberg:true,neutraal:true},r,'hard',woord);
+  assert.match(geschud,/data-zeep-laag="schuim"/);
+  assert.match(geschud,/data-zeep-laag="kalkzeep"/);
+  assert.doesNotMatch(geschud,/Hardheid:|Zeep nodig|>Kalkzeep<|>weinig</);
+});
+test('indampen: vijf schalen, geen residu bij gedestilleerd water',()=>{
+  const svg=B.tekenIndampen({ingedampt:true,alle:true},K.SOORTEN);
+  assert.equal((svg.match(/data-zeep-laag="indampresidu"/g)||[]).length,4);
+  assert.match(svg,/>leeg<\/text>/);
+});
+test('afgedekte cosmetica-etiketten geven geen ingrediënten prijs',()=>{
+  const open=B.tekenCosmetica({p:'shampoo',etiket:true},K.PRODUCTEN);
+  const dicht=B.tekenCosmetica({p:'shampoo',etiket:false},K.PRODUCTEN);
+  assert.match(open,/keukenzout/);
+  assert.doesNotMatch(dicht,/keukenzout|conserveermiddel/);
+});
