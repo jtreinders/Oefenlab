@@ -42,7 +42,7 @@ export const round4tPolicies = Object.fromEntries(definities.map(([id, , , , , h
     signalPolicy: {minContents: 2, maxAgeDays: 7, requireFreshIssue: true, signals}}];
 }));
 
-function inhoud(vraag) {
+function inhoud(vraag, herzien) {
   const v = vraag.visual;
   switch (v.soort) {
     case 'verzameling': return [v.opdracht ?? v.objecten.filter(x => x === v.doelSymbool).length, v.doelSymbool];
@@ -52,13 +52,13 @@ function inhoud(vraag) {
     case 'delen': return [v.a, v.b, v.weghalen];
     case 'aanzichten': return [v.stapels, v.kant, v.kolom, v.zichtHoogte, v.vanAchter];
     case 'assen': return [v.x, v.y, v.basis, v.minimum, v.punt];
-    case 'uitkomsten': return vraag.prompt;
+    case 'uitkomsten': return herzien && vraag.variant === 'kaartjes' ? [vraag.prompt, v.uitkomsten] : vraag.prompt;
     default: throw Error('Onbekende 4T-weergave');
   }
 }
 
-export function makeRound4tQuestion(skillId, tier, variant, trek) {
-  const {vraag, oplossingen, fouten, signalen, hints, uitleg} = makers.get(skillId).make(tier, variant, trek);
+export function makeRound4tQuestion(skillId, tier, variant, trek, herzien) {
+  const {vraag, oplossingen, fouten, signalen, hints, uitleg} = makers.get(skillId).make(tier, variant, trek, herzien);
   const {velden, ...weergave} = vraag;
   const fields = velden.map(({id, label, options, notation}) => ({
     id, label, options, notation, kind: variant === 'samenstellen' ? 'verzameling' : options ? 'keuze' : 'decimaal',
@@ -71,7 +71,7 @@ export function makeRound4tQuestion(skillId, tier, variant, trek) {
     // Het benoemde exacte veldencontract is in 4S ingevoerd.
     answer: {kind: 'round4s-fields', hints, explanation: uitleg, oplossingen, fouten, velden},
     features: {
-      contentKey: JSON.stringify([variant, inhoud(vraag)]),
+      contentKey: JSON.stringify([variant, inhoud(vraag, herzien)]),
       coverageKey: variant, coverageSignals: signalen, operations: signalen,
       primaryEvidenceEligible: true, steps: fields.length, conceptualComplexity: `t${tier}`, contextComplexity: 1,
     },

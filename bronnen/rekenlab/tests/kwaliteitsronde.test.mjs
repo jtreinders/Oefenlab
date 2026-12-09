@@ -304,3 +304,17 @@ test('Wortelbenadering gebruikt op hogere tiers tienden of honderdsten als grenz
     }
   }
 });
+
+test('Kaartkansen oefenen op niveau 3 meerdere gunstige aantallen', () => {
+  const uitkomsten = new Set();
+  for (let seed = 0; seed < 32; seed++) {
+    const q = generate({skillId: 'rk.b.031', variant: 'kaartjes', tier: 3, seed});
+    const kleur = q.prompt.match(/een (blauw|groen) kaartje/)[1];
+    const kaarten = q.data.round4t.visual.uitkomsten;
+    const gunstig = kaarten.filter(([, k]) => k === kleur).length;
+    uitkomsten.add(gunstig);
+    const gelijkkansig = 'Elk kaartje heeft bij blind trekken evenveel kans.';
+    assert.equal(check(q, {gunstig, totaal: kaarten.length, kans: gunstig + '/' + kaarten.length, gelijkkansig}).correct, true);
+  }
+  assert.ok(uitkomsten.size >= 4);
+});
