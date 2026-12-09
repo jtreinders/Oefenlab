@@ -4851,5 +4851,25 @@
     "bewijsbestanden": [
       "scheikunde/scheidingslab.html"
     ]
+  },
+  {
+    "id": "schoonmaak-zeep-nieuwe-beelden",
+    "publicatiedatum": null,
+    "titel": "Zeep en schoonmaken: alle proefbeelden vernieuwd",
+    "omschrijving": "Bekijk hoe zeepmoleculen een oliedruppel omringen en vergelijk hoeveel schuim en kalkzeep er ontstaat in hard en zacht water. Ook het afwassen, indampen, handen wassen en de cosmetica hebben nieuwe tekeningen.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/schoonmaak/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1212
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/schoonmaak/index.html",
+      "scheikunde/schoonmaak/zeepbeeld.js"
+    ]
   }
 ]
