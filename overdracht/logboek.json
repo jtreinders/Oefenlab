@@ -5054,5 +5054,28 @@
       "nederlands/spelling/zinsdeelzinnen.html",
       "nederlands/spelling/bijvoeglijke-bijzin.html"
     ]
+  },
+  {
+    "id": "teclu-branders-een-stijl",
+    "publicatiedatum": null,
+    "titel": "Dezelfde herkenbare gasbrander in de labs",
+    "omschrijving": "De getekende gasbranders hebben nu een ronde voet, uitlopende schouw en herkenbare gas- en luchtregelaars. In het Zeeplab zie je diezelfde Teclubrander onder het indampschaaltje. De interactieve vlamstanden en de klikbare onderdelen zijn behouden.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/verbranding/",
+    "onderdeel": null,
+    "url": "scheikunde/verbranding/?tab=vrij",
+    "type": "verbeterd",
+    "prs": [
+      1224
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "gedeeld/teclu-beeld.js",
+      "gedeeld/teclu-ruimte.js",
+      "gedeeld/brander.js",
+      "natuurkunde/nask-startlab/js/view3d.js",
+      "scheikunde/schoonmaak/beeld/indampopstelling.webp"
+    ]
   }
 ]
