@@ -89,7 +89,7 @@ function labBak(ui){
   wireSeg('dliq',v=>{ dSt.liq=v; still(); });
   ui.querySelectorAll('#dblk .opt').forEach(b=>b.onclick=()=>{ const k=b.dataset.k; if(dSt.blocks.includes(k)) dSt.blocks=dSt.blocks.filter(x=>x!==k); else { dSt.blocks.push(k); if(dSt.blocks.length>4) dSt.blocks.shift(); } ui.querySelectorAll('#dblk .opt').forEach(x=>x.setAttribute('aria-pressed',dSt.blocks.includes(x.dataset.k))); still(); });
   $('#ddrop').onclick=()=>{ const L=LIQ[dSt.liq]; showView({html:'<div class="svgwrap" id="tk"></div>',cap:cap(`ρ ${L.n} = ${nl(L.rho,2)} g/cm³`),after:el=>animate(el.querySelector('#tk'),1400,t=>tankSVG(dSt.liq,blk(),{t:1-Math.pow(1-t,3)}))});
-    fbSet($('#dfb'),'good',blk().map(b=>`${b.n} (${nl(b.rho,2)}) ${b.rho<L.rho?'drijft':'zinkt'}`).join(' · ')+'. <span class="hand">Kleinere dichtheid dan de vloeistof → drijven.</span>'); };
+    fbSet($('#dfb'),'good',blk().map(b=>`${b.n} (${nl(b.rho,2)}) ${stoffenOnderbouwBeeld()?onderDrijfstand(b.rho,L.rho):b.rho<L.rho?'drijft':'zinkt'}`).join(' · ')+'. <span class="hand">Kleinere dichtheid dan de vloeistof → drijven.</span>'); };
   still();
 }
 
@@ -208,7 +208,7 @@ function labEig(ui){
     const G=STOF.find(x=>x.n===g), same=['kleur','geur','brand','stroom','mag','opl','s'].every(k=>G[k]===S[k]);
     fbSet($('#efb'),g===S.n||same?'good':'bad',g===S.n?`<b>Goed!</b> Het is ${S.n}.`:same?`<b>Klopt met je proefjes!</b> Het was ${S.n}, maar ${g} heeft precies dezelfde eigenschappen. Dan heb je nog een proefje nodig, zoals het smeltpunt of de dichtheid.`:`Nog niet. ${Object.keys(eSt.done).length<3?'Doe nog meer proefjes. ':''}Vergelijk je waarnemingen nog eens.`);
     if(g===S.n||same){ const b=document.createElement('button'); b.className='btn sec'; b.type='button'; b.textContent='Nieuwe geheime stof'; b.onclick=()=>{ eSt.s=pick(STOF.filter(x=>x.n!==S.n)).n; eSt.done={}; labEig(ui); }; $('#efb').appendChild(document.createElement('br')); $('#efb').appendChild(b); } };
-  paint(); showView({html:`<div class="cards"><figure class="stofkaart big">${jarSVG(S.c,S.s,{w:110})}<figcaption><b>${eSt.geheim?'?':esc(S.n)}</b></figcaption></figure></div>`,cap:cap('Kies een proefje.')});
+  paint(); showView({html:`<div class="cards">${stoffenOnderbouwBeeld()&&!eSt.geheim?stofCard(S,{big:true,props:[]}):`<figure class="stofkaart big">${jarSVG(S.c,S.s,{w:110})}<figcaption><b>${eSt.geheim?'?':esc(S.n)}</b></figcaption></figure>`}</div>`,cap:cap('Kies een proefje.')});
 }
 
 /* ---------- fasen: temperatuur instellen ---------- */
@@ -245,8 +245,14 @@ function labDeeltjes(ui){
       else if(k==='krijt') G.push(anyLiq?{sp:'krijt',n:3,mode:'cluster'}:{sp:'krijt',n:16,mode:'solid'});
       else if(!d.vl&&!anyLiq) G.push({sp:d.sp,n:20,mode:'solid'});
       else G.push({sp:d.sp,n:d.vl?Math.round(22/Math.max(1,liq.length)):5,mode:'liquid'}); });
-    showView(vBox(G,{fill:anyLiq?.9:0,s:10,dense:anyLiq?.2:0,settle:0},cap(on.map(k=>DST[k].n).join(' + '))));
     const het=on.length>1&&(on.includes('krijt')||(on.includes('olie')&&on.length>1)), n=on.length;
+    const bij=cap(on.map(k=>DST[k].n).join(' + '), stoffenOnderbouwBeeld()?'Je ziet links hoe het monster eruitziet en rechts hetzelfde monster in het deeltjesmodel.':'');
+    if(stoffenOnderbouwBeeld()){
+      const look=on.includes('krijt')&&anyLiq?{...LOOK.krijt,lumps:'#d6c6b6'}:on.includes('olie')&&n>1?{...LOOK.emulsie,drops:'#d8a747'}:on.includes('olie')?{liquid:'#edcc72',clear:true}:on.includes('kleur')?LOOK.limonade:LOOK.water;
+      const beeld=anyLiq?vBeaker(look,G,bij,{fill:.9,s:10,dense:.2,settle:0})
+        :{...vBox(G,{fill:0,s:10,settle:0},bij),html:`<div class="ob-macro-model"><div class="svgwrap">${jarSVG(on.includes('krijt')?'#e1ddc8':'#e9edf0','vast',{w:120})}</div><canvas class="pcan" role="img" aria-label="Deeltjesmodel"></canvas></div>`};
+      showView(beeld);
+    }else showView(vBox(G,{fill:anyLiq?.9:0,s:10,dense:anyLiq?.2:0,settle:0},cap(on.map(k=>DST[k].n).join(' + '))));
     fbSet($('#zfb'),'good',n===1?`<b>Zuivere stof.</b> Er zit maar één soort moleculen in het bakje.`:`<b>Mengsel</b> van ${n} stoffen: ${n} soorten deeltjes. <b>${het?'Heterogeen':'Homogeen'}</b>: ${het?'de deeltjes zitten in klontjes of druppels.':'de deeltjes zijn perfect verdeeld.'}${!anyLiq?' (Twee vaste stoffen door elkaar: ook een mengsel.)':''}`); };
   ui.querySelectorAll('#zst .opt').forEach(b=>b.onclick=()=>{ const k=b.dataset.k; zSt.on=zSt.on.includes(k)?zSt.on.filter(x=>x!==k):[...zSt.on,k]; b.setAttribute('aria-pressed',zSt.on.includes(k)); show(); });
   show();

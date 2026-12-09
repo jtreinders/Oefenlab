@@ -2363,9 +2363,12 @@
     "beschrijving": "Een practicumtafel met glaswerk, labjas, veiligheidsbril en een gasbrander zonder vlam.",
     "bijschrift": "Algemene practicumomgeving; geen volledige veiligheidsinstructie. Uitsluitend herkenning; geen veiligheids-, meet- of uitvoeringsinstructie.",
     "geschikte_labs": [
-      "nask-startlab"
+      "nask-startlab",
+      "stoffenlab"
     ],
-    "gebruikt_in": [],
+    "gebruikt_in": [
+      "stoffenlab"
+    ],
     "onderwijsniveau": [
       "vmbo"
     ],
@@ -3428,9 +3431,12 @@
     "beschrijving": "Een losse veiligheidsbril met doorzichtige glazen en zijbescherming.",
     "bijschrift": "Herkenning van beschermingsmiddel. Uitsluitend herkenning; geen veiligheids-, meet- of uitvoeringsinstructie.",
     "geschikte_labs": [
-      "nask-startlab"
+      "nask-startlab",
+      "stoffenlab"
     ],
-    "gebruikt_in": [],
+    "gebruikt_in": [
+      "stoffenlab"
+    ],
     "onderwijsniveau": [
       "vmbo"
     ],
@@ -5589,8 +5595,12 @@
     "weergave": null,
     "beschrijving": "Een houten reageerbuisknijper met veer.",
     "bijschrift": "Een houten reageerbuisknijper.",
-    "geschikte_labs": [],
-    "gebruikt_in": [],
+    "geschikte_labs": [
+      "stoffenlab"
+    ],
+    "gebruikt_in": [
+      "stoffenlab"
+    ],
     "onderwijsniveau": [
       "vmbo"
     ],
@@ -5822,8 +5832,12 @@
     "weergave": null,
     "beschrijving": "Close-up van een leeg bekerglas van 150 ml, iets van opzij.",
     "bijschrift": "Een bekerglas van 150 ml.",
-    "geschikte_labs": [],
-    "gebruikt_in": [],
+    "geschikte_labs": [
+      "stoffenlab"
+    ],
+    "gebruikt_in": [
+      "stoffenlab"
+    ],
     "onderwijsniveau": [
       "vmbo"
     ],
@@ -8120,5 +8134,125 @@
     "licentie": null,
     "licentiestatus": "niet_vastgelegd",
     "didactisch_gebruik": "Herkennen van de kogel-en-ringopstelling. Gebruik het model voor koud en warm; beeld en uitzetting zijn niet op schaal."
+  },
+  {
+    "id": "hout-en-spijker-vergelijking",
+    "onderwerp": "massa van hout en ijzer",
+    "categorie": "materialen",
+    "bestandsnaam": "hout-en-spijker-vergelijking.webp",
+    "pad": "img/materialen/praktijkillustraties/hout-en-spijker-vergelijking.webp",
+    "type": "foto",
+    "weergave": null,
+    "beschrijving": "Een groot eikenhouten blok naast een klein stalen spijkertje, samen op één tafel.",
+    "bijschrift": "De voorwerpen zijn niet even groot. Om dichtheid te vergelijken, heb je gelijke volumes of een berekening nodig. Gegenereerde praktijkillustratie.",
+    "geschikte_labs": [
+      "stoffenlab"
+    ],
+    "gebruikt_in": [
+      "stoffenlab"
+    ],
+    "onderwijsniveau": [
+      "vmbo"
+    ],
+    "status": "goedgekeurd",
+    "goedkeuring": "Visuele inhoudscontrole op herkenning voor Stoffen onderbouw, 9 december 2026. Alleen gebruiken met bijschrift, niet als meetbron of uitvoeringsinstructie.",
+    "opmerkingen": "Fotorealistische AI-praktijkillustratie voor Oefenlab, geen bronfoto.",
+    "voorkeur": -8,
+    "breedte": 840,
+    "hoogte": 560,
+    "bronbestand": "Stoffen-onderbouw-hout-en-spijker-vergelijking.png",
+    "bron_sha256": "44f091eb91697c6f95ec2616f57d2a984cc78e908f01d5add7f59500723544f2",
+    "bronstatus": "gegenereerd_voor_oefenlab",
+    "zoektermen": [
+      "hout-en-spijker-vergelijking",
+      "hout",
+      "ijzer",
+      "eikenhout",
+      "spijker",
+      "eerlijk vergelijken"
+    ],
+    "licentie": null,
+    "licentiestatus": "niet_vastgelegd",
+    "didactisch_gebruik": "De voorwerpen zijn niet even groot. Om dichtheid te vergelijken, heb je gelijke volumes of een berekening nodig."
+  },
+  {
+    "id": "brug-uitzetvoeg-praktijk",
+    "onderwerp": "uitzetvoeg",
+    "categorie": "verschijnselen",
+    "bestandsnaam": "brug-uitzetvoeg-praktijk.webp",
+    "pad": "img/verschijnselen/praktijkillustraties/brug-uitzetvoeg-praktijk.webp",
+    "type": "foto",
+    "weergave": null,
+    "beschrijving": "Een smalle metalen en rubberen voeg tussen brugdekken.",
+    "bijschrift": "Een uitzetvoeg laat delen van een brug bewegen bij opwarmen en afkoelen. De foto-illustratie toont geen maatvoering. Gegenereerde praktijkillustratie.",
+    "geschikte_labs": [
+      "stoffenlab"
+    ],
+    "gebruikt_in": [
+      "stoffenlab"
+    ],
+    "onderwijsniveau": [
+      "vmbo"
+    ],
+    "status": "goedgekeurd",
+    "goedkeuring": "Visuele inhoudscontrole op herkenning voor Stoffen onderbouw, 9 december 2026. Alleen gebruiken met bijschrift, niet als meetbron of uitvoeringsinstructie.",
+    "opmerkingen": "Fotorealistische AI-praktijkillustratie voor Oefenlab, geen bronfoto.",
+    "voorkeur": -8,
+    "breedte": 840,
+    "hoogte": 560,
+    "bronbestand": "Stoffen-onderbouw-brug-uitzetvoeg-praktijk.png",
+    "bron_sha256": "10c6973629e7eefed5bc31fb2f851ddc4807368b0b13aa62ba69417304cde1bc",
+    "bronstatus": "gegenereerd_voor_oefenlab",
+    "zoektermen": [
+      "brug-uitzetvoeg-praktijk",
+      "uitzetvoeg",
+      "brug",
+      "uitzetten",
+      "krimpen"
+    ],
+    "licentie": null,
+    "licentiestatus": "niet_vastgelegd",
+    "didactisch_gebruik": "Een uitzetvoeg laat delen van een brug bewegen bij opwarmen en afkoelen. De foto-illustratie toont geen maatvoering."
+  },
+  {
+    "id": "kurk-en-ijzer-in-water",
+    "onderwerp": "drijven en zinken",
+    "categorie": "materialen",
+    "bestandsnaam": "kurk-en-ijzer-in-water.webp",
+    "pad": "img/materialen/praktijkillustraties/kurk-en-ijzer-in-water.webp",
+    "type": "foto",
+    "weergave": null,
+    "beschrijving": "Kurk ligt met een deel boven het wateroppervlak. Een ijzeren blokje ligt onder water op de bodem.",
+    "bijschrift": "Herken het verschil tussen drijven en zinken. Lees hier geen diepte, volume of dichtheid uit af. Gegenereerde praktijkillustratie.",
+    "geschikte_labs": [
+      "stoffenlab"
+    ],
+    "gebruikt_in": [
+      "stoffenlab"
+    ],
+    "onderwijsniveau": [
+      "vmbo"
+    ],
+    "status": "goedgekeurd",
+    "goedkeuring": "Visuele inhoudscontrole op herkenning voor Stoffen onderbouw, 9 december 2026. Alleen gebruiken met bijschrift, niet als meetbron of uitvoeringsinstructie.",
+    "opmerkingen": "Fotorealistische AI-praktijkillustratie voor Oefenlab, geen bronfoto.",
+    "voorkeur": -8,
+    "breedte": 840,
+    "hoogte": 560,
+    "bronbestand": "Stoffen-onderbouw-kurk-en-ijzer-in-water.png",
+    "bron_sha256": "7056a66c0c94233f4aad129bab5d12e91cbee32c9adc8123e4573021be425621",
+    "bronstatus": "gegenereerd_voor_oefenlab",
+    "zoektermen": [
+      "kurk-en-ijzer-in-water",
+      "kurk",
+      "ijzer",
+      "water",
+      "drijven",
+      "zinken",
+      "dichtheid"
+    ],
+    "licentie": null,
+    "licentiestatus": "niet_vastgelegd",
+    "didactisch_gebruik": "Herken het verschil tussen drijven en zinken. Lees hier geen diepte, volume of dichtheid uit af."
   }
 ]

@@ -126,3 +126,9 @@ span.vtk,span.vta{padding:0 4px;border-radius:4px}
 .ob-droog{width:100%;display:grid;place-items:center}
 .ob-droog .ol-afbeelding{width:min(100%,520px)}
 .ob-droog .ol-afbeelding img,.ob-kijk .ol-afbeelding img{max-height:360px;object-fit:contain}
+.ob-macro-model{width:100%;display:grid;grid-template-columns:1fr 1.1fr;gap:12px;align-items:center}
+.ob-macro-model .pcan{width:100%;min-width:0}
+
+.ob-praktijk-fallback{width:100%;min-width:0}
+.ob-droog:has(.ol-afbeelding-host:not([hidden])) > .ob-praktijk-fallback{display:none}
+.ob-kijk [data-afbeelding-onderwerp]+[data-afbeelding-onderwerp]{margin-top:.65rem}

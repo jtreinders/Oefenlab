@@ -422,6 +422,12 @@ span.vtk,span.vta{padding:0 4px;border-radius:4px}
 .ob-droog{width:100%;display:grid;place-items:center}
 .ob-droog .ol-afbeelding{width:min(100%,520px)}
 .ob-droog .ol-afbeelding img,.ob-kijk .ol-afbeelding img{max-height:360px;object-fit:contain}
+.ob-macro-model{width:100%;display:grid;grid-template-columns:1fr 1.1fr;gap:12px;align-items:center}
+.ob-macro-model .pcan{width:100%;min-width:0}
+
+.ob-praktijk-fallback{width:100%;min-width:0}
+.ob-droog:has(.ol-afbeelding-host:not([hidden])) > .ob-praktijk-fallback{display:none}
+.ob-kijk [data-afbeelding-onderwerp]+[data-afbeelding-onderwerp]{margin-top:.65rem}
 
 /* ---- Audit 12-10-2026: leesbaarheid, knoppen, feedback ---- */
 /* Kalam alleen voor titels; instructies en uitleg in Atkinson, recht */
@@ -832,6 +838,30 @@ class PBox{
    BEKERGLAS (SVG) met uiterlijk van een mengsel
    look: {liquid:'#..', clear:true/false, sediment:'#..', layerTop:'#..', drops:'#..', foam:true, smoke:'#..', mist:true, gasOnly:false}
    ============================================================ */
+const stoffenOnderbouwBeeld=()=>window.APP_ID==='stoffenlab'&&typeof NIV!=='undefined'&&NIV==='onder';
+let onderBeeldId=0;
+function onderGlasMetVulling(id,L,top,inner){
+  const kap=L.gasOnly;
+  const wand='M40 36L40 190Q40 208 58 208H162Q180 208 180 190V36';
+  const licht='M49 49v137q0 11 8 13m112-146v130';
+  const peil=`M44 ${top}Q110 ${top+11} 176 ${top}`;
+  return `<defs>
+    <linearGradient id="${id}-obglas"><stop stop-color="#b9d1df"/><stop offset=".18" stop-color="#edf6fa"/><stop offset=".67" stop-color="#f8fcfd"/><stop offset="1" stop-color="#b6cfde"/></linearGradient>
+    <linearGradient id="${id}-obglans" x2="0%" y2="100%"><stop stop-color="#e7f2f8" stop-opacity=".12"/><stop offset=".75" stop-color="#6498b2" stop-opacity=".31"/><stop offset="1" stop-color="#4f809a" stop-opacity=".2"/></linearGradient>
+    <clipPath id="${id}c"><path d="${wand}Z"/></clipPath></defs>
+    <ellipse cx="110" cy="214" rx="83" ry="7" fill="#b9c9d4" opacity=".58"/>
+    <path d="${wand}Z" fill="url(#${id}-obglas)" opacity=".8"/>
+    ${!kap&&!L.foam?`<ellipse cx="110" cy="${top+1}" rx="67" ry="6" fill="${L.layerTop||L.liquid}" opacity=".72"/>`:''}
+    <g clip-path="url(#${id}c)">${inner}
+       ${kap?'':`<path d="${peil}V209H44Z" fill="url(#${id}-obglans)"/>`}
+    </g>
+    ${!kap&&!L.foam?`<path d="${peil}" fill="none" stroke="#648da5" stroke-width="1.2"/>`:''}
+    <path d="${wand}" fill="none" stroke="#46677d" stroke-width="2.1"/>
+    <path d="${licht}" stroke="#fff" stroke-width="3.3" opacity=".85" fill="none" stroke-linecap="round"/>
+    <ellipse cx="110" cy="35" rx="70" ry="8" fill="none" stroke="#607f93" stroke-width="1.6"/>
+    ${kap?`<path d="M37 24h146v12q-73 13-146 0z" fill="#7595a9" stroke="#415f72" stroke-width="1.45"/><path d="M39 30q71 8 142 0" fill="none" stroke="#bbcbd4" stroke-width="1.4"/>`
+      :`<path d="M49 33l-19-7 11 12" fill="#e1eff5" stroke="#607f93" stroke-width="1.5" stroke-linejoin="round"/>${[73,89,105,121,137,153,169,185].map((y,i)=>`<path d="M${i%2?151:157} ${y}h${i%2?16:10}" fill="none" stroke="#50778f" stroke-width="1"/>`).join('')}`}`;
+}
 function beakerSVG(o={}){
   const L=Object.assign({liquid:'#bfe0f5',clear:true,level:.62},o), id='b'+Math.random().toString(36).slice(2,7);
   const x0=40,x1=180,y0=30,y1=210, top=y1-(y1-y0)*L.level;
@@ -847,6 +877,10 @@ function beakerSVG(o={}){
     if(L.foam){ for(let i=0;i<26;i++){ const cx=rnd(x0+12,x1-12), cy=rnd(top-30,top+6); inner+=`<circle cx="${cx}" cy="${cy}" r="${rnd(5,11)}" fill="#fff" stroke="#9aa" stroke-width="1"/>`; } }
     if(L.lumps) for(let i=0;i<10;i++){ inner+=`<circle cx="${rnd(x0+14,x1-14)}" cy="${rnd(top+10,y1-10)}" r="${rnd(2,4)}" fill="${L.lumps}"/>`; }
   }
+  if(stoffenOnderbouwBeeld())return `<svg viewBox="0 0 220 230" class="beaker" role="img" aria-label="${esc(o.label||(L.gasOnly?'afgesloten pot':'bekerglas'))}" data-ob-mengglas="">
+    <defs><pattern id="${id}n" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="#fff" opacity=".35"/><circle cx="6" cy="5" r="1" fill="#000" opacity=".12"/></pattern>
+    <filter id="${id}f"><feTurbulence baseFrequency=".035" numOctaves="2" seed="${ri(1,99)}"/><feDisplacementMap in="SourceGraphic" scale="30"/><feGaussianBlur stdDeviation="3.3"/></filter></defs>
+    ${onderGlasMetVulling(id,L,top,inner)}</svg>`;
   return `<svg viewBox="0 0 220 230" class="beaker" role="img" aria-label="${esc(o.label||'bekerglas')}">
    <defs><pattern id="${id}n" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="#fff" opacity=".35"/><circle cx="6" cy="5" r="1" fill="#000" opacity=".12"/></pattern>
    <filter id="${id}f"><feTurbulence baseFrequency=".035" numOctaves="2" seed="${ri(1,99)}"/><feDisplacementMap in="SourceGraphic" scale="30"/><feGaussianBlur stdDeviation="4"/></filter>
@@ -1017,7 +1051,23 @@ function cylinderSVG({cap=100,lev=60,stone=false,zoom=false,label='',w=110}={}){
 /* ============================================================
    DOOS met afmetingen
    ============================================================ */
-function boxSVG(l,b,h){ return `<svg viewBox="0 0 320 240" role="img" aria-label="doos">
+function onderMeetblok(l,b,h){
+  const id='ob-meting-'+(++onderBeeldId), rand='#4c667b', maat='#a54b37';
+  const dim=(d,x,y,tekst)=>`<path d="${d}" fill="none" stroke="${maat}" stroke-width="1.6" marker-start="url(#${id})" marker-end="url(#${id})"/>
+    <text x="${x}" y="${y}" text-anchor="middle" fill="${maat}" font-size="13" font-weight="700">${esc(tekst)}</text>`;
+  return `<svg viewBox="0 0 325 238" role="img" aria-label="Blok: ${esc(l)}, ${esc(b)}, ${esc(h)}" data-ob-meetblok="">
+    <defs><marker id="${id}" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L8 4 0 8z" fill="${maat}"/></marker></defs>
+    <path d="M57 92l47-42h134l-47 42z" fill="#dbeaf3" stroke="${rand}" stroke-width="1.6"/>
+    <path d="M191 92l47-42v105l-47 42z" fill="#7597af" stroke="${rand}" stroke-width="1.6"/>
+    <path d="M57 92h134v105H57z" fill="#a2c2d7" stroke="${rand}" stroke-width="1.6"/>
+    <path d="M61 98h122m-124 0v92m49-135h119" stroke="#eef8fc" stroke-width="2.5" fill="none"/>
+    <path d="M57 199v21m134-21v21M192 200l9 9m37-54 9 9M238 50h22m-22 105h22" stroke="#8098a7" stroke-width="1" fill="none"/>
+    ${dim('M59 216h130',124,235,l)}
+    ${dim('M202 205l45-40',245,203,b)}
+    ${dim('M256 52v101',288,105,h)}
+  </svg>`;
+}
+function boxSVG(l,b,h){ if(stoffenOnderbouwBeeld())return onderMeetblok(l,b,h); return `<svg viewBox="0 0 320 240" role="img" aria-label="doos">
   <path d="M60 90 L200 90 L250 50 L110 50Z" fill="#d8b46a" stroke="var(--ink)" stroke-width="2"/><path d="M200 90 L250 50 L250 160 L200 200Z" fill="#a8843f" stroke="var(--ink)" stroke-width="2"/><rect x="60" y="90" width="140" height="110" fill="#c79d4e" stroke="var(--ink)" stroke-width="2"/>
   <path d="M120 90 L170 50" stroke="#7a5a2a" stroke-width="10" opacity=".5"/>
   <line x1="60" y1="216" x2="200" y2="216" stroke="var(--red)" stroke-width="2.5" marker-start="url(#r1)" marker-end="url(#r2)"/><text x="130" y="236" text-anchor="middle" font-size="15" font-weight="700" fill="var(--red)">${l}</text>
@@ -1038,7 +1088,40 @@ function pctBar(p,lab,color='var(--red)'){ const w=Math.max(0,Math.min(100,p)); 
    DICHTHEIDSBAK: blokjes drijven / zweven / zinken
    ============================================================ */
 const LIQ={water:{n:'water',rho:1.00,c:'rgba(110,170,230,.45)'},olie:{n:'olie',rho:.92,c:'rgba(242,207,60,.5)'},alcohol:{n:'alcohol',rho:.80,c:'rgba(200,220,240,.45)'},kwik:{n:'kwik',rho:13.5,c:'rgba(185,190,199,.85)'},zoutwater:{n:'zout water',rho:1.20,c:'rgba(150,200,230,.5)'},glycerol:{n:'glycerol',rho:1.26,c:'rgba(230,230,240,.6)'}};
+function onderDrijfstand(rho,vloeistof){
+  return Math.abs(rho-vloeistof)<1e-7?'zweeft':rho<vloeistof?'drijft':'zinkt';
+}
+function onderDichtbak(L,blocks,dropped,t){
+  const id='ob-bak-'+(++onderBeeldId), top=92, bodem=255, grootte=38;
+  const glas=`M37 67v173q0 17 20 17h246q20 0 20-17V67`;
+  const objecten=blocks.map((b,i)=>{
+    const x=58+i*69, stand=onderDrijfstand(b.rho,L.rho);
+    const eind=stand==='drijft'?top-grootte*(1-b.rho/L.rho):stand==='zweeft'?159:bodem-grootte-3;
+    const y=dropped?28+(eind-28)*t:28;
+    return `<g transform="translate(${x} ${y.toFixed(2)})" data-ob-blokstand="${dropped&&t>.999?stand:'voor'}">
+      <path d="M0 0l8-5h${grootte}l-8 5Z" fill="${b.c}" stroke="#435e72" stroke-width="1.25"/>
+      <path d="M${grootte} 0l8-5v${grootte}l-8 5Z" fill="${b.c}" stroke="#435e72" stroke-width="1.15"/>
+      <path d="M${grootte} 0l8-5v${grootte}l-8 5Z" fill="#263d50" opacity=".27"/>
+      <path d="M0 0h${grootte}v${grootte}H0z" fill="${b.c}" stroke="#435e72" stroke-width="1.3"/>
+      <path d="M3 4h${grootte-6}M4 4v${grootte-9}" stroke="#fff" opacity=".56" stroke-width="1.5" fill="none"/>
+      <text x="${grootte/2+2}" y="${grootte/2+4}" text-anchor="middle" font-size="9.4" font-weight="700" fill="#24394d" paint-order="stroke" stroke="#f8fcff" stroke-width="2">${esc(b.n)}</text>
+    </g>`;
+  }).join('');
+  return `<svg viewBox="0 0 360 295" role="img" aria-label="Glazen bak met ${L.n}" data-ob-dichtbak="">
+   <defs><clipPath id="${id}-water"><path d="M38 ${top}h284V239q0 16-19 16H57q-19 0-19-16z"/></clipPath></defs>
+   <ellipse cx="180" cy="260" rx="150" ry="7" fill="#b9c9d4" opacity=".58"/>
+   <path d="${glas}Z" fill="#f3f9fc"/>
+   <path d="M37 67q142-15 286 0m-286 0q142 16 286 0" fill="none" stroke="#a8bfce" stroke-width="1.45"/>
+   <path d="M38 ${top}q142-11 284 0v147q0 16-19 16H57q-19 0-19-16z" fill="${L.c}"/>
+   ${objecten}
+   <rect x="38" y="${top}" width="284" height="164" fill="${L.c}" opacity=".21" clip-path="url(#${id}-water)"/>
+   <path d="M39 ${top}H321" fill="none" stroke="#688ca7" stroke-width="1.45"/>
+   <path d="${glas}" fill="none" stroke="#4b6c81" stroke-width="2.15"/>
+   <path d="M46 78v154q0 11 8 14m261-170v155" fill="none" stroke="#fff" opacity=".9" stroke-width="2.2" stroke-linecap="round"/>
+   <text x="180" y="280" text-anchor="middle" font-size="13" font-weight="700" fill="#324d62">${L.n} · dichtheid ${nl(L.rho,2)} g/cm³</text></svg>`;
+}
 function tankSVG(liq,blocks,{dropped=true,t=1}={}){ const L=LIQ[liq], top=90, bot=270;
+  if(stoffenOnderbouwBeeld())return onderDichtbak(L,blocks,dropped,t);
   const bl=blocks.map((b,i)=>{ const x=70+i*80, size=44; let yEnd; const r=b.rho/L.rho;
     if(r<0.98) yEnd=top-size*(1-r); else if(r<=1.02) yEnd=(top+bot)/2-size/2; else yEnd=bot-size-2;
     const y=dropped?20+(yEnd-20)*t:20;
@@ -1165,7 +1248,20 @@ class GasBox{
 /* ============================================================
    STOFKAART (pot met stof + eigenschappen)
    ============================================================ */
-function jarSVG(fill,state='vast',{w=90}={}){ const id='j'+Math.random().toString(36).slice(2,6);
+function onderBuis(fill,state,w){
+  const id='ob-buis-'+(++onderBeeldId), wand='M16 20h58v65q0 13-14 13H30q-14 0-14-13Z';
+  return `<svg viewBox="0 0 90 106" width="${w}" aria-hidden="true" data-ob-stofmonster="">
+    <defs><linearGradient id="${id}"><stop stop-color="#b3cbd8"/><stop offset=".2" stop-color="#ecf7fb"/><stop offset=".7" stop-color="#f8fcfd"/><stop offset="1" stop-color="#b5cddb"/></linearGradient></defs>
+    <ellipse cx="45" cy="100" rx="36" ry="4" fill="#b8cbd8" opacity=".57"/><path d="${wand}" fill="url(#${id})" stroke="#466578" stroke-width="1.6"/>
+    ${state==='vloeibaar'?`<path d="M19 54q26 5 52 0v30q0 12-11 12H30q-11 0-11-12z" fill="${fill}" opacity=".82"/><path d="M19 54q26 5 52 0" fill="none" stroke="#7695a7" stroke-width="1"/>`
+      :state==='gas'?`<path d="M20 24h50v60q0 11-11 11H31q-11 0-11-11z" fill="${fill}" opacity=".34"/>`
+      :`<path d="M19 84q6-13 18-11l7-5 15 7 11 3v9q0 9-12 9H31q-12 0-12-10z" fill="${fill}" stroke="#82929d" stroke-width=".8"/><path d="M27 86l9-5m9 0 5-6m6 12 7-5m-29 9 4-2" stroke="#edf4f6" stroke-width="1" fill="none" opacity=".68"/>`}
+    <path d="M22 30v49q0 9 5 12m41-60v52" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round"/>
+    <rect x="13" y="9" width="64" height="15" rx="4" fill="#7e9bac" stroke="#436174" stroke-width="1.4"/>
+    <path d="M18 10v12m6-12v12m6-12v12m6-12v12m6-12v12m6-12v12m6-12v12m6-12v12m6-12v12m6-12v12" fill="none" stroke="#5d7c8f" stroke-width=".65"/>
+  </svg>`;
+}
+function jarSVG(fill,state='vast',{w=90}={}){ if(stoffenOnderbouwBeeld())return onderBuis(fill,state,w); const id='j'+Math.random().toString(36).slice(2,6);
   const cont=state==='vloeibaar'?`<rect x="14" y="52" width="62" height="46" fill="${fill}" opacity=".85"/>`:state==='gas'?`<rect x="14" y="26" width="62" height="72" fill="${fill}" opacity=".3"/>`:state==='korrels'?[...Array(30)].map(()=>`<circle cx="${rnd(18,72)}" cy="${rnd(60,96)}" r="3.2" fill="${fill}" stroke="rgba(0,0,0,.35)" stroke-width=".8"/>`).join(''):`<rect x="22" y="58" width="46" height="38" rx="3" fill="${fill}" stroke="rgba(0,0,0,.35)"/>`;
   return `<svg viewBox="0 0 90 106" width="${w}" aria-hidden="true"><rect x="22" y="6" width="46" height="12" rx="3" fill="#e2b33c" stroke="var(--ink)" stroke-width="2"/>${cont}<path d="M14 22 Q10 22 10 30 L10 96 Q10 102 18 102 L72 102 Q80 102 80 96 L80 30 Q80 22 76 22Z" fill="none" stroke="var(--ink)" stroke-width="2.5"/></svg>`; }
 
@@ -1314,7 +1410,51 @@ function ladder10SVG(kind,{fade=0,from=null,to=null}={}){
 /* ============================================================
    PROEFJES VOOR STOFEIGENSCHAPPEN
    ============================================================ */
-function stroomSVG(s,on){ const glow=on&&s.stroom.startsWith('geleidt stroom');
+function onderStroom(s,on){
+  const licht=on&&s.stroom.startsWith('geleidt stroom'), id='ob-stroom-'+(++onderBeeldId);
+  const links='M69 68C66 35 98 50 131 75M59 145C69 191 93 183 114 173';
+  const rechts='M169 75C235 22 267 67 259 123Q249 177 185 173';
+  return `<svg viewBox="0 0 300 230" role="img" aria-label="Stroomtest ${esc(s.n)}" data-ob-stroom="">
+    <defs><radialGradient id="${id}-licht"><stop stop-color="#fff5c3"/><stop offset="1" stop-color="#ffbf3e" stop-opacity="0"/></radialGradient>
+      <linearGradient id="${id}-metaal" x2="0%" y2="100%"><stop stop-color="#e4edf4"/><stop offset="1" stop-color="#859aae"/></linearGradient></defs>
+    <path d="M22 182h255l12 20H11z" fill="#dce8f0" stroke="#7995a9" stroke-width="1.2"/>
+    ${licht?`<circle cx="150" cy="51" r="44" fill="url(#${id}-licht)"/>`:''}
+    <path d="${links}" fill="none" stroke="#b65547" stroke-width="4" stroke-linecap="round"/>
+    <path d="${rechts}" fill="none" stroke="#536f86" stroke-width="4" stroke-linecap="round"/>
+    <rect x="36" y="69" width="47" height="73" rx="6" fill="#36536c" stroke="#263b4d" stroke-width="1.8"/>
+    <rect x="44" y="79" width="31" height="50" rx="3" fill="#d2e1ed"/>
+    <rect x="63" y="62" width="12" height="8" rx="2" fill="#a2b3c2" stroke="#334d63"/>
+    <rect x="53" y="141" width="12" height="7" rx="2" fill="#a2b3c2" stroke="#334d63"/>
+    <text x="60" y="107" text-anchor="middle" fill="#374f64" font-size="15" font-weight="700">+ −</text>
+    <path d="M137 68v-6a21 21 0 1 1 26 0v6z" fill="${licht?'#fff2a1':'#eff8fb'}" stroke="#57758a" stroke-width="1.85"/>
+    <path d="M141 66v-8l9-10 9 10v8" fill="none" stroke="${licht?'#ad6222':'#576f82'}" stroke-width="1.3"/>
+    <rect x="128" y="70" width="45" height="14" rx="3" fill="url(#${id}-metaal)" stroke="#4d697f" stroke-width="1.4"/>
+    <circle cx="131" cy="75" r="4" fill="#a35a50"/><circle cx="169" cy="75" r="4" fill="#3a526a"/>
+    <path d="M113 167l10-8h57l7 8v17h-74z" fill="${s.c}" stroke="#3b5567" stroke-width="1.65"/>
+    <path d="M123 160h56l7 7h-72z" fill="#fff" opacity=".36"/>
+    <path d="M105 168h16v7h-16m72-7h17v7h-17" fill="url(#${id}-metaal)" stroke="#587182" stroke-width="1"/>
+    <text x="150" y="221" text-anchor="middle" fill="#263e52" font-size="14" font-weight="700">${esc(s.n)}</text>
+  </svg>`;
+}
+function onderMagneet(s,t){
+  const aantrekking=s.mag==='magnetisch', dx=aantrekking?lerp(0,68,easeIO(t)):0, x=201-dx;
+  const id='ob-magneet-'+(++onderBeeldId);
+  return `<svg viewBox="0 0 300 205" role="img" aria-label="Magneettest ${esc(s.n)}" data-ob-magneet="">
+    <defs><linearGradient id="${id}" x2="0%" y2="100%"><stop stop-color="#d8e6e9"/><stop offset="1" stop-color="#778d9e"/></linearGradient></defs>
+    <path d="M18 146h264l12 21H7z" fill="#dfeaf1" stroke="#92a9b9" stroke-width="1.45"/>
+    <path d="M104 71H69q-33 0-33 34t33 33h35v-19H70q-15 0-15-14t15-14h34z" fill="#c16958" stroke="#724742" stroke-width="2"/>
+    <path d="M83 71h23v20H83zM83 119h23v19H83z" fill="url(#${id})" stroke="#5b7384" stroke-width="1.2"/>
+    <text x="94" y="85" text-anchor="middle" font-size="11" font-weight="700" fill="#293d4b">N</text>
+    <text x="94" y="133" text-anchor="middle" font-size="11" font-weight="700" fill="#293d4b">Z</text>
+    <ellipse cx="${x+24}" cy="143" rx="29" ry="5" fill="#91a9ba" opacity=".55"/>
+    <path d="M${x} 116l8-6h44l-8 6z" fill="${s.c}" stroke="#435e72" stroke-width="1.25"/>
+    <path d="M${x+44} 116l8-6v23l-8 8z" fill="#6a8293" stroke="#435e72" stroke-width="1.2"/>
+    <path d="M${x} 116h44v25h-44z" fill="${s.c}" stroke="#435e72" stroke-width="1.35"/>
+    ${t>.92?`<text x="150" y="47" text-anchor="middle" fill="#334d63" font-size="14" font-weight="700">${aantrekking?'wordt aangetrokken':'wordt niet aangetrokken'}</text>`:''}
+    <text x="150" y="190" text-anchor="middle" fill="#263e52" font-size="14" font-weight="700">${esc(s.n)}</text>
+  </svg>`;
+}
+function stroomSVG(s,on){ if(stoffenOnderbouwBeeld())return onderStroom(s,on); const glow=on&&s.stroom.startsWith('geleidt stroom');
   return `<svg viewBox="0 0 300 220" role="img" aria-label="stroomtest ${esc(s.n)}">
     <path d="M60 60 L60 30 L240 30 L240 60" fill="none" stroke="${INK}" stroke-width="3"/>
     <rect x="40" y="60" width="40" height="70" rx="6" fill="#e2b33a" stroke="${INK}" stroke-width="2.5"/><rect x="52" y="52" width="16" height="9" fill="${INK}"/><text x="60" y="102" text-anchor="middle" font-size="16" font-weight="700" fill="${INK}">+ −</text>
@@ -1322,7 +1462,7 @@ function stroomSVG(s,on){ const glow=on&&s.stroom.startsWith('geleidt stroom');
     <path d="M139 19 L161 41 M161 19 L139 41" stroke="${INK}" stroke-width="1.5"/>
     <path d="M60 130 L60 180 L110 180 M240 60 L240 180 L190 180" fill="none" stroke="${INK}" stroke-width="3"/>
     <rect x="110" y="166" width="80" height="28" rx="6" fill="${s.c}" stroke="${INK}" stroke-width="2.5"/><text x="150" y="214" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">${esc(s.n)}</text></svg>`; }
-function magneetSVG(s,t=1){ const pull=s.mag==='magnetisch', dx=pull?lerp(0,58,easeIO(t)):0;
+function magneetSVG(s,t=1){ if(stoffenOnderbouwBeeld())return onderMagneet(s,t); const pull=s.mag==='magnetisch', dx=pull?lerp(0,58,easeIO(t)):0;
   return `<svg viewBox="0 0 300 200" role="img" aria-label="magneettest ${esc(s.n)}">
     <path d="M40 60 L100 60 L100 80 L60 80 L60 120 L100 120 L100 140 L40 140Z" fill="#d83a3a" stroke="${INK}" stroke-width="2.5"/><rect x="80" y="60" width="20" height="20" fill="#ddd" stroke="${INK}" stroke-width="2"/><rect x="80" y="120" width="20" height="20" fill="#ddd" stroke="${INK}" stroke-width="2"/>
     <rect x="${200-dx}" y="85" width="52" height="30" rx="5" fill="${s.c}" stroke="${INK}" stroke-width="2.5"/>
@@ -2484,7 +2624,7 @@ function labBak(ui){
   wireSeg('dliq',v=>{ dSt.liq=v; still(); });
   ui.querySelectorAll('#dblk .opt').forEach(b=>b.onclick=()=>{ const k=b.dataset.k; if(dSt.blocks.includes(k)) dSt.blocks=dSt.blocks.filter(x=>x!==k); else { dSt.blocks.push(k); if(dSt.blocks.length>4) dSt.blocks.shift(); } ui.querySelectorAll('#dblk .opt').forEach(x=>x.setAttribute('aria-pressed',dSt.blocks.includes(x.dataset.k))); still(); });
   $('#ddrop').onclick=()=>{ const L=LIQ[dSt.liq]; showView({html:'<div class="svgwrap" id="tk"></div>',cap:cap(`ρ ${L.n} = ${nl(L.rho,2)} g/cm³`),after:el=>animate(el.querySelector('#tk'),1400,t=>tankSVG(dSt.liq,blk(),{t:1-Math.pow(1-t,3)}))});
-    fbSet($('#dfb'),'good',blk().map(b=>`${b.n} (${nl(b.rho,2)}) ${b.rho<L.rho?'drijft':'zinkt'}`).join(' · ')+'. <span class="hand">Kleinere dichtheid dan de vloeistof → drijven.</span>'); };
+    fbSet($('#dfb'),'good',blk().map(b=>`${b.n} (${nl(b.rho,2)}) ${stoffenOnderbouwBeeld()?onderDrijfstand(b.rho,L.rho):b.rho<L.rho?'drijft':'zinkt'}`).join(' · ')+'. <span class="hand">Kleinere dichtheid dan de vloeistof → drijven.</span>'); };
   still();
 }
 
@@ -2603,7 +2743,7 @@ function labEig(ui){
     const G=STOF.find(x=>x.n===g), same=['kleur','geur','brand','stroom','mag','opl','s'].every(k=>G[k]===S[k]);
     fbSet($('#efb'),g===S.n||same?'good':'bad',g===S.n?`<b>Goed!</b> Het is ${S.n}.`:same?`<b>Klopt met je proefjes!</b> Het was ${S.n}, maar ${g} heeft precies dezelfde eigenschappen. Dan heb je nog een proefje nodig, zoals het smeltpunt of de dichtheid.`:`Nog niet. ${Object.keys(eSt.done).length<3?'Doe nog meer proefjes. ':''}Vergelijk je waarnemingen nog eens.`);
     if(g===S.n||same){ const b=document.createElement('button'); b.className='btn sec'; b.type='button'; b.textContent='Nieuwe geheime stof'; b.onclick=()=>{ eSt.s=pick(STOF.filter(x=>x.n!==S.n)).n; eSt.done={}; labEig(ui); }; $('#efb').appendChild(document.createElement('br')); $('#efb').appendChild(b); } };
-  paint(); showView({html:`<div class="cards"><figure class="stofkaart big">${jarSVG(S.c,S.s,{w:110})}<figcaption><b>${eSt.geheim?'?':esc(S.n)}</b></figcaption></figure></div>`,cap:cap('Kies een proefje.')});
+  paint(); showView({html:`<div class="cards">${stoffenOnderbouwBeeld()&&!eSt.geheim?stofCard(S,{big:true,props:[]}):`<figure class="stofkaart big">${jarSVG(S.c,S.s,{w:110})}<figcaption><b>${eSt.geheim?'?':esc(S.n)}</b></figcaption></figure>`}</div>`,cap:cap('Kies een proefje.')});
 }
 
 /* ---------- fasen: temperatuur instellen ---------- */
@@ -2640,8 +2780,14 @@ function labDeeltjes(ui){
       else if(k==='krijt') G.push(anyLiq?{sp:'krijt',n:3,mode:'cluster'}:{sp:'krijt',n:16,mode:'solid'});
       else if(!d.vl&&!anyLiq) G.push({sp:d.sp,n:20,mode:'solid'});
       else G.push({sp:d.sp,n:d.vl?Math.round(22/Math.max(1,liq.length)):5,mode:'liquid'}); });
-    showView(vBox(G,{fill:anyLiq?.9:0,s:10,dense:anyLiq?.2:0,settle:0},cap(on.map(k=>DST[k].n).join(' + '))));
     const het=on.length>1&&(on.includes('krijt')||(on.includes('olie')&&on.length>1)), n=on.length;
+    const bij=cap(on.map(k=>DST[k].n).join(' + '), stoffenOnderbouwBeeld()?'Je ziet links hoe het monster eruitziet en rechts hetzelfde monster in het deeltjesmodel.':'');
+    if(stoffenOnderbouwBeeld()){
+      const look=on.includes('krijt')&&anyLiq?{...LOOK.krijt,lumps:'#d6c6b6'}:on.includes('olie')&&n>1?{...LOOK.emulsie,drops:'#d8a747'}:on.includes('olie')?{liquid:'#edcc72',clear:true}:on.includes('kleur')?LOOK.limonade:LOOK.water;
+      const beeld=anyLiq?vBeaker(look,G,bij,{fill:.9,s:10,dense:.2,settle:0})
+        :{...vBox(G,{fill:0,s:10,settle:0},bij),html:`<div class="ob-macro-model"><div class="svgwrap">${jarSVG(on.includes('krijt')?'#e1ddc8':'#e9edf0','vast',{w:120})}</div><canvas class="pcan" role="img" aria-label="Deeltjesmodel"></canvas></div>`};
+      showView(beeld);
+    }else showView(vBox(G,{fill:anyLiq?.9:0,s:10,dense:anyLiq?.2:0,settle:0},cap(on.map(k=>DST[k].n).join(' + '))));
     fbSet($('#zfb'),'good',n===1?`<b>Zuivere stof.</b> Er zit maar één soort moleculen in het bakje.`:`<b>Mengsel</b> van ${n} stoffen: ${n} soorten deeltjes. <b>${het?'Heterogeen':'Homogeen'}</b>: ${het?'de deeltjes zitten in klontjes of druppels.':'de deeltjes zijn perfect verdeeld.'}${!anyLiq?' (Twee vaste stoffen door elkaar: ook een mengsel.)':''}`); };
   ui.querySelectorAll('#zst .opt').forEach(b=>b.onclick=()=>{ const k=b.dataset.k; zSt.on=zSt.on.includes(k)?zSt.on.filter(x=>x!==k):[...zSt.on,k]; b.setAttribute('aria-pressed',zSt.on.includes(k)); show(); });
   show();
@@ -3082,7 +3228,23 @@ const GLAS={
 
  brander:null,
 };
-const glasSVG=(k,size=120)=>`<svg viewBox="0 0 100 116" width="${size}" height="${size*1.16}" role="img" aria-label="${esc(k)}">${k==='brander'?`<g transform="translate(6 -53) scale(.44)">${tecluLijf({gas:0,slang:false})}</g>`:GLAS[k]}</svg>`;
+function onderMateriaalSVG(k){
+  const id='ob-materiaal-'+(++onderBeeldId), rand='#4c6c82';
+  const w=(d,fill='none',sw=1.6)=>`<path d="${d}" fill="${fill}" stroke="${rand}" stroke-width="${sw}" stroke-linejoin="round" stroke-linecap="round"/>`;
+  const glas=`url(#${id})`;
+  const ovaal=(x,y,r,d)=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${d}" fill="#e1eff5" stroke="${rand}" stroke-width="1.15"/>`;
+  const mark=(x,y)=>[0,1,2,3,4].map(i=>w(`M${x-i%2*4} ${y+i*8}H${x+7}`,'none',1)).join('');
+  const vormen={
+    bekerglas:w('M20 31l6 64q0 12 12 12h26q12 0 12-12l5-64Z',glas)+ovaal(50,31,31,5)+w('M20 31l-9-6 15 1',glas,1.35)+mark(59,50),
+    erlenmeyer:w('M40 23v24L19 93q-6 15 10 15h42q16 0 10-15L60 47V23Z',glas)+ovaal(50,23,10,3)+w('M44 28v21L28 87', '#f7fbfd',.9)+mark(62,71),
+    reageerbuis:w('M38 18v69q0 19 12 19t12-19V18Z',glas)+ovaal(50,18,12,3)+w('M42 25v62q0 10 5 13','none',.85),
+    maatcilinder:w('M40 14v82h20V14Z',glas)+ovaal(50,14,10,3)+w('M34 95h32l8 5v8H26v-8z','#7896a9')+mark(48,31),
+    trechter:w('M14 25l29 35v44h14V60l29-35Z',glas)+ovaal(50,25,36,6)+w('M22 30l25 31v42','none',1.0),
+    druppelpipet:w('M45 34h10v45l-3 19-2 9-2-9-3-19z',glas)+w('M39 37V22q0-9 11-9t11 9v15z','#a35656')+w('M44 19h8','none',1),
+  };
+  return vormen[k]?`<defs><linearGradient id="${id}"><stop stop-color="#b5cddb"/><stop offset=".25" stop-color="#edf7fb"/><stop offset=".66" stop-color="#fcfeff"/><stop offset="1" stop-color="#abc6d7"/></linearGradient></defs>${vormen[k]}`:null;
+}
+const glasSVG=(k,size=120)=>`<svg viewBox="0 0 100 116" width="${size}" height="${size*1.16}" role="img" aria-label="${esc(k)}">${k==='brander'?`<g transform="translate(6 -53) scale(.44)">${tecluLijf({gas:0,slang:false})}</g>`:stoffenOnderbouwBeeld()?onderMateriaalSVG(k)||GLAS[k]:GLAS[k]}</svg>`;
 
 /* ---------- de brander: lucht = 0 (dicht) … 1 (open) ---------- */
 function vlamSoort(l){ return l<.25?'geel':l<.75?'blauw':'ruis'; }
@@ -3413,8 +3575,19 @@ function renderUitleg(){
   const sam=left.querySelector('details.sam'); if(sam) sam.ontoggle=()=>saveJ(APPID+'-samopen',sam.open?1:0);
   wireGo(left); wireNav();
   let v=s.v();
-  if(L.id==='oev'&&s.h==='Een maatcilinder aflezen')v=obKijk(v,'maatcilinder-10ml-vloeistof-a');
- if((ONDER_ALIAS[L.id]||L.id)==='mg') v.afbeelding=({'Suspensie':'suspensie','Emulsie':'emulsie','Ontmengen en emulgator':'emulsie'})[s.h]; if(['sf','sk'].includes(L.id)){ v.afbeelding=({'Filtreren':'filtreren','Indampen':'indampen'})[s.h]; v.afbCat='proefopstellingen'; v.afbType='lijntekening'; } const board=lines.length?`<div class="vboard">${lines.map(x=>`<div class="cline${x.now?' new':''}">${x.c}</div>`).join('')}</div>`:'';
+  const praktijk={
+    'ovw|Veilig werken':'practicumwerkplek',
+    'ovw|Practicummateriaal':['veiligheidsbril','reageerbuisknijper-foto'],
+    'oev|Een maatcilinder aflezen':'maatcilinder-10ml-vloeistof-a',
+    'omas|Weeg eerst het lege glas':'bekerglas-150ml-schuin',
+    'orho|Drijft het?':'kurk-en-ijzer-in-water',
+  }[L.id+'|'+s.h];
+  if(praktijk)v=obKijk(v,praktijk);
+  if(L.id==='over'&&s.h==='Welke stof is zwaarder?')v=obPraktijkAlsHoofd(v,'hout-en-spijker-vergelijking');
+  if(L.id==='ouit'&&s.h==='In de praktijk')v=obPraktijkAlsHoofd(v,'brug-uitzetvoeg-praktijk');
+  if((ONDER_ALIAS[L.id]||L.id)==='mg') v.afbeelding=({'Suspensie':'suspensie','Emulsie':'emulsie','Ontmengen en emulgator':'emulsie'})[s.h];
+  if(['sf','sk'].includes(L.id)){v.afbeelding=({'Filtreren':'filtreren','Indampen':'indampen'})[s.h];v.afbCat='proefopstellingen';v.afbType='lijntekening';}
+  const board=lines.length?`<div class="vboard">${lines.map(x=>`<div class="cline${x.now?' new':''}">${x.c}</div>`).join('')}</div>`:'';
   const uitlegBeeld=()=>showView(Object.assign({},v,{cap:'<div class="ol-uitleg-notitie"><b>'+esc(s.h)+'</b><p>'+s.p+'</p></div>'+board+(v.cap||'')}));
   if(window.OefenlabUitleg)OefenlabUitleg.wissel($('#view'),uitlegBeeld,CUR+'/'+i);else uitlegBeeld();
   window.OefenlabAnimatie.clear(stapTimer);
@@ -4678,7 +4851,8 @@ function obKogel(T,ringT=20){
     <text x="130" y="166" text-anchor="middle" font-size="12" font-weight="700" fill="${OB_INK}">${past?'De kogel past door de ring':'De kogel past niet door de ring'}</text></svg>`;
 }
 const obPlek=id=>`<div class="ol-afbeelding-host" data-afbeelding-onderwerp="${esc(id)}" hidden></div>`;
-const obKijk=(v,id)=>!window.SITE_NAV?v:({...v,cap:v.cap+`<details class="ob-kijk"><summary>Bekijk het praktijkbeeld</summary>${obPlek(id)}</details>`});
+const obKijk=(v,id)=>!window.SITE_NAV?v:({...v,cap:v.cap+`<details class="ob-kijk"><summary>Bekijk het praktijkbeeld</summary>${[].concat(id).map(obPlek).join('')}</details>`});
+const obPraktijkAlsHoofd=(v,id)=>!window.SITE_NAV?v:({...v,html:`<div class="ob-droog">${obPlek(id)}<div class="ob-praktijk-fallback">${v.html}</div></div>`});
 const obMengselFoto=()=>{
   const v=vSVG(oplDroog(),cap('Zand en zout: de korrels zijn door elkaar gemengd.'));
   return !window.SITE_NAV?v:({...v,html:`<div class="ob-droog">${obPlek('zand-zout-droog-mengsel')}${v.html}</div>`});

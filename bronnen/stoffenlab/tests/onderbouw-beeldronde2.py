@@ -1,0 +1,53 @@
+"""Controleer de onderbouwvarianten van de gedeelde afbeeldingen en meetmodellen."""
+import argparse
+from playwright.sync_api import sync_playwright,expect
+arg=argparse.ArgumentParser()
+arg.add_argument('--url',default='http://127.0.0.1:8792')
+arg.add_argument('--chrome',required=True)
+a=arg.parse_args()
+root=a.url+'/scheikunde/stoffenlab.html'
+with sync_playwright() as pw:
+ b=pw.chromium.launch(executable_path=a.chrome,args=['--no-sandbox','--disable-gpu'])
+ for w in [390,1280]:
+  p=b.new_page(viewport={'width':w,'height':930},reduced_motion='reduce')
+  err=[];p.on('pageerror',lambda e:err.append(str(e)))
+  def open_(route,tab='verken'):
+   p.goto(f'{root}?niveau=onder&onderdeel={route}&tab={tab}')
+   expect(p.locator('#partsel')).to_have_value(route)
+  def foto(id):
+   im=p.locator(f'figure[data-afbeelding-id="{id}"] img');im.scroll_into_view_if_needed()
+   assert im.evaluate("async im=>{await im.decode();return im.naturalWidth>100}")
+  open_('oeig')
+  expect(p.locator('#view .stofkaart img')).to_be_visible()
+  p.get_by_role('button',name='Geheime stof',exact=True).click()
+  expect(p.locator('#view [data-ob-stofmonster]')).to_be_visible()
+  expect(p.locator('#view img')).to_have_count(0)
+  p.locator('#etest [data-k="stroom"]').click()
+  expect(p.locator('#view [data-ob-stroom]')).to_be_visible()
+  p.locator('#etest [data-k="mag"]').click()
+  expect(p.locator('#view [data-ob-magneet]')).to_be_visible()
+  open_('ozm')
+  expect(p.locator('#view [data-ob-mengglas]')).to_be_visible();expect(p.locator('#view canvas')).to_be_visible()
+  p.locator('#zst [data-k="krijt"]').click()
+  expect(p.locator('#zfb')).to_contain_text('Heterogeen');expect(p.locator('#view [data-ob-mengglas]')).to_be_visible()
+  open_('omg');p.locator('#mstof [data-k="olie"]').click();p.locator('#mroer').click()
+  expect(p.locator('#view [data-ob-mengglas]')).to_be_visible()
+  open_('orho')
+  expect(p.locator('#view [data-ob-dichtbak]')).to_be_visible()
+  expect(p.locator('[data-ob-blokstand="voor"]')).to_have_count(2)
+  p.locator('#ddrop').click()
+  expect(p.locator('[data-ob-blokstand="drijft"]')).to_have_count(1)
+  expect(p.locator('[data-ob-blokstand="zinkt"]')).to_have_count(1)
+  assert p.evaluate("onderDrijfstand(.92,.92)==='zweeft'")
+  open_('oev','uitleg')
+  p.locator('.dot2[data-k="4"]').click()
+  expect(p.locator('#view [data-ob-meetblok]')).to_be_visible()
+  open_('over','uitleg');foto('hout-en-spijker-vergelijking')
+  expect(p.locator('.ob-praktijk-fallback')).to_be_hidden()
+  open_('ouit','uitleg');p.locator('.dot2[data-k="3"]').click();foto('brug-uitzetvoeg-praktijk')
+  open_('ovw','uitleg');p.locator('.dot2[data-k="8"]').click();p.locator('.ob-kijk summary').click();foto('practicumwerkplek-veilig')
+  p.locator('.dot2[data-k="10"]').click();p.locator('.ob-kijk summary').click();foto('reageerbuisknijper-foto')
+  open_('orho','uitleg');p.locator('.dot2[data-k="8"]').click();p.locator('.ob-kijk summary').click();foto('kurk-en-ijzer-in-water')
+  assert p.evaluate('document.documentElement.scrollWidth <= innerWidth+1')
+  assert not err,err
+  print(f'{w}px: foto’s, anoniem monster, stroom, magneet, mengglas, dichtheidsbak en meetblok goed.')

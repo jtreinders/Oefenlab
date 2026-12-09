@@ -69,8 +69,19 @@ function renderUitleg(){
   const sam=left.querySelector('details.sam'); if(sam) sam.ontoggle=()=>saveJ(APPID+'-samopen',sam.open?1:0);
   wireGo(left); wireNav();
   let v=s.v();
-  if(L.id==='oev'&&s.h==='Een maatcilinder aflezen')v=obKijk(v,'maatcilinder-10ml-vloeistof-a');
- if((ONDER_ALIAS[L.id]||L.id)==='mg') v.afbeelding=({'Suspensie':'suspensie','Emulsie':'emulsie','Ontmengen en emulgator':'emulsie'})[s.h]; if(['sf','sk'].includes(L.id)){ v.afbeelding=({'Filtreren':'filtreren','Indampen':'indampen'})[s.h]; v.afbCat='proefopstellingen'; v.afbType='lijntekening'; } const board=lines.length?`<div class="vboard">${lines.map(x=>`<div class="cline${x.now?' new':''}">${x.c}</div>`).join('')}</div>`:'';
+  const praktijk={
+    'ovw|Veilig werken':'practicumwerkplek',
+    'ovw|Practicummateriaal':['veiligheidsbril','reageerbuisknijper-foto'],
+    'oev|Een maatcilinder aflezen':'maatcilinder-10ml-vloeistof-a',
+    'omas|Weeg eerst het lege glas':'bekerglas-150ml-schuin',
+    'orho|Drijft het?':'kurk-en-ijzer-in-water',
+  }[L.id+'|'+s.h];
+  if(praktijk)v=obKijk(v,praktijk);
+  if(L.id==='over'&&s.h==='Welke stof is zwaarder?')v=obPraktijkAlsHoofd(v,'hout-en-spijker-vergelijking');
+  if(L.id==='ouit'&&s.h==='In de praktijk')v=obPraktijkAlsHoofd(v,'brug-uitzetvoeg-praktijk');
+  if((ONDER_ALIAS[L.id]||L.id)==='mg') v.afbeelding=({'Suspensie':'suspensie','Emulsie':'emulsie','Ontmengen en emulgator':'emulsie'})[s.h];
+  if(['sf','sk'].includes(L.id)){v.afbeelding=({'Filtreren':'filtreren','Indampen':'indampen'})[s.h];v.afbCat='proefopstellingen';v.afbType='lijntekening';}
+  const board=lines.length?`<div class="vboard">${lines.map(x=>`<div class="cline${x.now?' new':''}">${x.c}</div>`).join('')}</div>`:'';
   const uitlegBeeld=()=>showView(Object.assign({},v,{cap:'<div class="ol-uitleg-notitie"><b>'+esc(s.h)+'</b><p>'+s.p+'</p></div>'+board+(v.cap||'')}));
   if(window.OefenlabUitleg)OefenlabUitleg.wissel($('#view'),uitlegBeeld,CUR+'/'+i);else uitlegBeeld();
   window.OefenlabAnimatie.clear(stapTimer);
