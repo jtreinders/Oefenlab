@@ -170,7 +170,7 @@ test('formules: symbolen herkennen, kleuren en invullen',()=>{
     assert.ok(K.dichtbij(K.naarSI(st.at(-1).uit,st.at(-1).eh),q.antwoordSI,1e-9),K.vraagTekst(q));
     st.forEach(s=>s.delen.filter(d=>d.t==='sym').forEach(d=>assert.ok(Number.isFinite(d.w),`${d.key} zonder waarde: ${K.vraagTekst(q)}`)));
     // het gevraagde staat vooraan in de laatste formule en is gekleurd als gevraagd
-    const f=K.kleurFormule(K.vorm(q.keten.at(-1).f,q.keten.at(-1).onb,nv),K.rollen(q,q.keten.length-1));
+    const f=K.kleurFormule(K.vorm(q.keten.at(-1).f,q.keten.at(-1).onb,nv),K.rollen(q,q.keten.length-1),q.keten.at(-1).f);
     assert.ok(f.startsWith('<span class="sym gevr"'),f);
     assert.ok(f.includes('class="sym geg"')||f.includes('class="sym tus"'),f);
   }
@@ -263,4 +263,39 @@ test('eigen mix: alleen vragen uit de gekozen onderwerpen',()=>{
   for(let i=0;i<50;i++)assert.ok(K.beschikbaar(K.maakVraag(['warmte'],'bb').familie,'bb'));
   // examenfilter: druk valt weg bij havo
   for(let i=0;i<100;i++)assert.equal(K.maakVraag(['druk','snelheid'],'havo',{examen:true}).familie,'snelheid');
+});
+
+test('derde reeks: kracht, moment, lading, transformator, golven en lenzen',()=>{
+  // beschikbaarheid per Binas
+  assert.equal(K.beschikbaar('transformator','bb'),false);
+  assert.equal(K.beschikbaar('lens','bb'),false);
+  assert.equal(K.beschikbaar('golf','gt'),false);
+  assert.equal(K.beschikbaar('golf','havo'),true);
+  assert.equal(K.beschikbaar('moment','vwo'),true);
+  // examenkolom havo/vwo
+  assert.equal(K.isExamen('lens','havo'),false);
+  assert.equal(K.isExamen('transformator','vwo'),false);
+  assert.equal(K.isExamen('moment','havo'),true);
+  assert.equal(K.isExamen('golf','havo'),true);
+  // symbolen die per formule iets anders betekenen
+  assert.deepEqual(K.tokens('b = 1 / (1/f − 1/v)','lens').filter(t=>t.t==='sym').map(t=>t.key),['bb','fb','vv']);
+  assert.deepEqual(K.tokens('f = v / λ','golf').filter(t=>t.t==='sym').map(t=>t.key),['f','v','lam']);
+  assert.deepEqual(K.tokens('I = Q / t','lading').filter(t=>t.t==='sym').map(t=>t.key),['I','Ql','t']);
+  assert.deepEqual(K.tokens('F<sub>2</sub> = F<sub>1</sub> · r<sub>1</sub> / r<sub>2</sub>').filter(t=>t.t==='sym').map(t=>t.key),['F2','F1','r1','r2']);
+  assert.deepEqual(K.tokens('U<sub>s</sub> = U<sub>p</sub> · n<sub>s</sub> / n<sub>p</sub>').filter(t=>t.t==='sym').map(t=>t.key),['Us','Up','ns','np']);
+  // havo/vwo gebruikt r en N
+  for(let i=0;i<50;i++){const q=K.maakVraag('moment','vwo');assert.ok(q.data.every(d=>!['l1','l2'].includes(d.g)));}
+  for(let i=0;i<50;i++){const q=K.maakVraag('transformator','havo');assert.ok(q.data.every(d=>!['np','ns'].includes(d.g)));}
+  // radio: lichtsnelheid uit tabel 7A
+  let q;for(let i=0;i<300;i++){q=K.maakVraag('golf','havo');if(q.constanten.includes('clicht'))break;}
+  assert.equal(K.binasWaarden(q)[0].tabel,'tabel 7A');
+  // foutsoorten
+  q=K.maakVraag('lens','gt',{onb:'bb'});
+  assert.equal(K.kijkAntwoordNa(q,String(1/q.antwoord),q.gevraagd.e).soort,'omgekeerd');
+  for(let i=0;i<100;i++){q=K.maakVraag('moment','kb',{onb:'F2'});if(q.keten[0].f==='hefboom')break;}
+  const x={};q.data.forEach(d=>{if(d.g)x[d.g]=d.w;});
+  assert.equal(K.kijkAntwoordNa(q,String(x.F1*x.l2/x.l1),'N').soort,'verhouding');
+  q=K.maakVraag('transformator','gt',{onb:'Us'});
+  const y={};q.data.forEach(d=>{if(d.g)y[d.g]=d.w;});
+  assert.equal(K.kijkAntwoordNa(q,String(y.Up*y.np/y.ns),'V').soort,'verhouding');
 });
