@@ -57,8 +57,8 @@ function inhoud(vraag) {
   }
 }
 
-export function makeRound4sQuestion(skillId, tier, variant, trek) {
-  const { vraag, oplossingen, fouten, signalen, hints, uitleg } = makers.get(skillId).make(tier, variant, trek);
+export function makeRound4sQuestion(skillId, tier, variant, trek, herzien) {
+  const { vraag, oplossingen, fouten, signalen, hints, uitleg } = makers.get(skillId).make(tier, variant, trek, herzien);
   const { velden, ...weergave } = vraag;
   const fields = velden.map(({ id, label, options, notation, kind }) => ({
     id, label, options, notation, kind: id === 'stand' ? 'klokstand' : options ? 'keuze' : kind === 'choice' ? 'tekst' : 'decimaal',

@@ -25,7 +25,7 @@ const definities = [
  ['rk.g.017','Een rest in een situatie interpreteren','G',['a.remainder'],
   ['Kleine groepen','Meer personen of voorwerpen','Grotere delers','Grotere groepen','Ook grote aantallen']],
  ['rk.b.002','Tabelgegevens vergelijken','C',['rk.b.001'],
-  ['Vier rijen','Verschillen en uitersten','Vijf rijen','Onregelmatige meetwaarden','Meer variatie in meetwaarden']],
+  ['Vier rijen vergelijken','Verschillen en uitersten','Vijf rijen','Veranderingen tussen dagen','Veranderingen met teken']],
  ['rk.b.008','Een formule invullen','C',['c.formula'],
   ['Positieve invoer','Grotere invoer','Ook negatieve invoer','Halve coëfficiënten','Grotere getallen en tekens']],
  ['rk.b.009','Een lineaire regel opstellen','C',['c.fill'],
@@ -46,6 +46,8 @@ export const round4xPolicies = Object.fromEntries(round4xRows.map(({id,variants}
  id,{minContents:4,minStructures:2,allowedStructures:variants},
 ]));
 
+const visueleInhoudIds = new Set(['rk.b.002', 'rk.b.009', 'rk.b.012']);
+
 export function makeRound4xQuestion(skillId,tier,variant,trek,herzien){
  const {vraag,oplossingen,fouten,signalen,hints,uitleg} = makers.get(skillId).make(tier,variant,trek,herzien);
  const exactBreuk = ['rk.g.047','rk.v.021','rk.b.013'].includes(skillId);
@@ -59,7 +61,7 @@ export function makeRound4xQuestion(skillId,tier,variant,trek,herzien){
   data:{fields,...(vraag.visual?{round4xVisual:vraag.visual}:{})},
   answer:{kind:'round4s-fields',hints,explanation:uitleg,oplossingen,fouten,velden:vraag.velden},
   features:{
-   contentKey:vraag.prompt,coverageKey:variant,coverageSignals:signalen,
+   contentKey:herzien&&vraag.visual&&visueleInhoudIds.has(skillId)?JSON.stringify([vraag.prompt,vraag.visual]):vraag.prompt,coverageKey:variant,coverageSignals:signalen,
    operations:signalen,steps:fields.length,conceptualComplexity:`t${tier}`,
    contextComplexity:['rk.g.051','rk.g.053','rk.v.021','rk.v.026'].includes(skillId)?1:0,
   },

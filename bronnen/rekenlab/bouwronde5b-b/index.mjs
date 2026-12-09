@@ -54,7 +54,7 @@ const lijnmetingen = kandidaat('rk.b.022', ['meting', 'verloop', 'tussenwaarden'
     `Er is gemeten bij ${x[i]} en ${x[i + 1]} minuten. Het punt ertussen is alleen af te schatten.`, visual);
 });
 
-const cirkeldiagram = kandidaat('rk.b.023', ['aandeel', 'aantal', 'sectorhoek'], (tier, variant, trek) => {
+const cirkeldiagram = kandidaat('rk.b.023', ['aandeel', 'aantal', 'sectorhoek'], (tier, variant, trek, herzien) => {
   const delen = shuffle([5 * trek(3, 5), 5 * trek(3, 6), 5 * trek(3, 5)], trek);
   delen.push(100 - delen.reduce((som, n) => som + n));
   const categorieën = kies(trek, [['Appel', 'Peer', 'Banaan', 'Druif'], ['Trein', 'Fiets', 'Bus', 'Lopen'], ['Koor', 'Toneel', 'Dans', 'Muziek']]);
@@ -62,9 +62,10 @@ const cirkeldiagram = kandidaat('rk.b.023', ['aandeel', 'aantal', 'sectorhoek'],
   const categorie = categorieën[index];
   const aandeel = delen[index];
   const totaal = 20 * trek(5, 10 + tier * 4);
+  const ontbreekt = herzien && tier >= 4;
   const visual = {
     soort: 'cirkeldiagram',
-    sectoren: categorieën.map((label, i) => ({ label, aandeel: delen[i] })),
+    sectoren: categorieën.map((label, i) => ({ label, aandeel: delen[i], ...(ontbreekt && i === index ? {maatOnbekend: true} : {}) })),
     maat: variant === 'aandeel' ? 'graden' : 'procent',
   };
   const hints = {
@@ -72,19 +73,25 @@ const cirkeldiagram = kandidaat('rk.b.023', ['aandeel', 'aantal', 'sectorhoek'],
     aantal: 'Deel het percentage door 100 en vermenigvuldig met het totaal.',
     sectorhoek: 'Een hele cirkel is 360 graden. Vermenigvuldig 360 met het aandeel als breuk van 100.',
   };
+  const hoek = aandeel * 36 / 10;
   const [prompt, label, waarde, uitleg] = {
     aandeel: [`Hoeveel procent van de cirkel hoort bij ${categorie}?`, 'Aandeel in procent', aandeel,
-      `${aandeel * 3.6} ÷ 360 × 100 = ${aandeel}%.`],
+      `${herzien ? toon(hoek) : aandeel * 3.6} ÷ 360 × 100 = ${aandeel}%.`],
     aantal: [`Er zijn in totaal ${totaal} keuzes geteld. Hoe vaak is ${categorie} gekozen?`, 'Aantal',
       totaal * aandeel / 100, `${totaal} × ${aandeel}/100 = ${totaal * aandeel / 100}.`],
     sectorhoek: [`Hoeveel graden is de sector bij ${categorie}?`, 'Sectorhoek in graden', aandeel * 36 / 10,
       `360 × ${aandeel}/100 = ${aandeel * 36 / 10}°.`],
   }[variant];
-  const hint = hints[variant];
-  return antwoord(variant, prompt, getalVeld(label, hint), waarde, hint, uitleg, visual);
+  const hint = ontbreekt
+    ? `Tel de drie getoonde maten op. Trek die som af van ${variant === 'aandeel' ? '360 graden' : '100%'}. ${hints[variant]}`
+    : hints[variant];
+  const tussenstap = variant === 'aandeel'
+    ? `De ontbrekende hoek is 360° − ${toon(360 - hoek)}° = ${toon(hoek)}°. `
+    : `Het ontbrekende aandeel is 100% − ${100 - aandeel}% = ${aandeel}%. `;
+  return antwoord(variant, prompt, getalVeld(label, hint), waarde, hint, ontbreekt ? tussenstap + uitleg : uitleg, visual);
 });
 
-const gegevensweergave = kandidaat('rk.b.024', ['passend', 'ongeschikt'], (tier, variant, trek) => {
+const gegevensweergave = kandidaat('rk.b.024', ['passend', 'ongeschikt'], (tier, variant, trek, herzien) => {
   const voorbeelden = [
     ['De technicus wil de temperatuur per minuut volgen.', 'Lijndiagram', 'Gebruik een lijn om veranderingen door de tijd te volgen.'],
     ['De club wil aantallen leden per team vergelijken.', 'Staafdiagram', 'Elke staaf geeft de grootte van één categorie.'],
@@ -112,8 +119,9 @@ const gegevensweergave = kandidaat('rk.b.024', ['passend', 'ongeschikt'], (tier,
   ];
   const [context, verkeerd, uitleg] = kies(trek, gevallen);
   const hint = 'Kijk eerst of de vorm elke meting duidelijk kan tonen en of de gegevens samen één geheel vormen.';
+  const opties = [verkeerd, 'Tabel'];
   return antwoord(variant, `${context} Welke weergave is hiervoor het minst geschikt?`,
-    keuzeVeld('Minst geschikte weergave', [verkeerd, 'Tabel'], hint), verkeerd, hint, uitleg);
+    keuzeVeld('Minst geschikte weergave', herzien ? shuffle(opties, trek) : opties, hint), verkeerd, hint, uitleg);
 });
 
 const misleiding = kandidaat('rk.b.025', ['asafsnijding', 'verschillende-basissen', 'causaliteit'], (tier, variant, trek) => {

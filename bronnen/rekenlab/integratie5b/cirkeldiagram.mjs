@@ -35,7 +35,7 @@ export function tekenCirkeldiagram({ sectoren, maat }) {
       fill: 'white', 'font-size': 20, 'font-weight': 700,
     }, label));
     const regel = document.createElement('li');
-    const grootte = maat === 'graden' ? hoek + '°' : sector.aandeel + '%';
+    const grootte = sector.maatOnbekend ? 'maat gevraagd' : maat === 'graden' ? String(hoek).replace('.', ',') + '°' : sector.aandeel + '%';
     regel.textContent = `${label}. ${sector.label}, ${grootte}`;
     legenda.append(regel);
     van = tot;

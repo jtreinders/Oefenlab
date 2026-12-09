@@ -15,7 +15,7 @@ const antwoord = (variant, prompt, veld, waarde, hint, uitleg, visual) => ({
   hints: [hint], uitleg, ...(visual ? { visual } : {}),
 });
 
-const representaties = kandidaat('rk.b.014', ['tabel-grafiek', 'formule-tekst', 'domein'], (tier, variant, trek) => {
+const representaties = kandidaat('rk.b.014', ['tabel-grafiek', 'formule-tekst', 'domein'], (tier, variant, trek, herzien) => {
   const start = trek(2, 4 + tier * 4);
   const stap = trek(2, 4 + tier);
   if (variant === 'tabel-grafiek') {
@@ -37,11 +37,18 @@ const representaties = kandidaat('rk.b.014', ['tabel-grafiek', 'formule-tekst', 
   }
   const dozen = trek(3, 10 + tier);
   const stuk = trek(2, 7 + tier);
-  const juist = `Hele aantallen van 0 tot en met ${dozen}`;
-  const hint = 'Een aantal volle dozen is een geheel getal. Er zijn maar zoveel dozen beschikbaar.';
-  return antwoord(variant, `Een magazijn heeft ${dozen} volle dozen met elk ${stuk} glazen. Voor d meegenomen dozen geeft G = ${stuk} × d het aantal glazen. Welke waarden voor d passen bij het magazijn?`,
-    keuzeVeld('Mogelijke waarden', [juist, 'Elk getal vanaf 0', `Hele aantallen van 0 tot en met ${dozen * stuk}`], hint), juist, hint,
-    `d telt dozen. Het mag van 0 tot en met ${dozen} lopen, in hele stappen.`);
+  const maxDozenVervoer = herzien && tier >= 4 ? trek(2, dozen - 1) : dozen;
+  const maxGlazen = maxDozenVervoer * stuk + (herzien && tier === 5 ? trek(1, stuk - 1) : 0);
+  const beperkt = maxDozenVervoer < dozen;
+  const juist = `Hele aantallen van 0 tot en met ${maxDozenVervoer}`;
+  const hint = beperkt ? 'Deel de capaciteit door het aantal glazen per doos. Tel alleen volle dozen die helemaal passen.'
+    : 'Een aantal volle dozen is een geheel getal. Er zijn maar zoveel dozen beschikbaar.';
+  const opties = [juist, 'Elk getal vanaf 0', `Hele aantallen van 0 tot en met ${beperkt ? dozen : dozen * stuk}`];
+  const grens = beperkt ? ` Er kunnen per rit maximaal ${maxGlazen} glazen mee.` : '';
+  return antwoord(variant, `Een magazijn heeft ${dozen} volle dozen met elk ${stuk} glazen.${grens} Voor d meegenomen dozen geeft G = ${stuk} × d het aantal glazen. Welke waarden voor d passen bij ${beperkt ? 'één rit' : 'het magazijn'}?`,
+    keuzeVeld('Mogelijke waarden', herzien ? shuffle(opties, trek) : opties, hint), juist, hint,
+    beperkt ? `${maxDozenVervoer} volle dozen passen in één rit. Een extra doos past niet, ook als er nog ruimte blijft voor enkele glazen.`
+      : `d telt dozen. Het mag van 0 tot en met ${dozen} lopen, in hele stappen.`);
 });
 
 const vergelijken = kandidaat('rk.b.015', ['snijpunt', 'voor-en-na'], (tier, variant, trek) => {
@@ -109,14 +116,22 @@ const machtWortel = kandidaat('rk.b.017', ['kwadraat', 'derde-macht', 'wortel'],
     getalVeld('y-waarde', hint), y, hint, `Na invullen krijg je y = ${y}.`);
 });
 
-const omgekeerd = kandidaat('rk.b.018', ['product', 'ontbrekende-waarde', 'domein'], (tier, variant, trek) => {
+const omgekeerd = kandidaat('rk.b.018', ['product', 'ontbrekende-waarde', 'domein'], (tier, variant, trek, herzien) => {
   const schaal = trek(2, 6 + tier * 3);
   const x = [1, 2, 3, 4, 6, 8, 12][trek(0, tier + 1)];
   const vast = 24 * schaal;
   const hint = 'Bij een omgekeerd evenredig verband blijft het product van x en y gelijk.';
   if (variant === 'domein') {
+    const keuzes = ['Delen door nul kan niet.', 'De uitkomst is dan nul meter.', 'De teller moet dan negatief zijn.'];
+    if (herzien && tier >= 4) {
+      const waarde = tier === 5 ? '-2' : '2,5';
+      const reden = tier === 5 ? 'Een aantal mensen kan niet negatief zijn.' : 'Een aantal mensen moet een geheel getal zijn.';
+      return antwoord(variant, `Een ploeg verdeelt ${vast} meter werk gelijk over x mensen. Elke persoon doet ${vast} ÷ x meter. Waarom past x = ${waarde} niet bij deze situatie, ook al kan de rekenmachine de deling uitvoeren?`,
+        keuzeVeld('Reden', shuffle([reden, ...keuzes.slice(0, 2)], trek), 'Bedenk wat x in deze situatie telt.'),
+        reden, 'x telt het aantal mensen in de ploeg.', reden);
+    }
     return antwoord(variant, `Een ploeg verdeelt ${vast} meter werk gelijk over x mensen. Elke persoon doet ${vast} ÷ x meter. Waarom past x = 0 niet in dit verband?`,
-      keuzeVeld('Reden', ['Delen door nul kan niet.', 'De uitkomst is dan nul meter.', 'De teller moet dan negatief zijn.'], 'Denk aan wat x in de breuk voorstelt.'),
+      keuzeVeld('Reden', herzien ? shuffle(keuzes, trek) : keuzes, 'Denk aan wat x in de breuk voorstelt.'),
       'Delen door nul kan niet.', hint, 'Er is niemand om het werk onder te verdelen. In de formule zou je door nul delen.');
   }
   const visual = tabellen(table('Omgekeerd evenredig', ['x', 'y'], [

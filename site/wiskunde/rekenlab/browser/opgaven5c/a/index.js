@@ -81,7 +81,7 @@ const vergelijkingen = kandidaat('rk.b.035', ['oplossen', 'balans', 'controleren
     `${a - c}x = ${d - b}. Delen door ${a - c} geeft x = ${x}.`);
 });
 
-const opstellen = kandidaat('rk.b.036', ['onbekende', 'vergelijking', 'opstellen'], (tier, variant, trek) => {
+const opstellen = kandidaat('rk.b.036', ['onbekende', 'vergelijking', 'opstellen'], (tier, variant, trek, herzien) => {
   const vast = trek(3, 10 + tier * 4);
   const per = trek(2, tier + 8);
   const aantal = trek(2, 5 + tier);
@@ -91,24 +91,33 @@ const opstellen = kandidaat('rk.b.036', ['onbekende', 'vergelijking', 'opstellen
     ['Een verhuurder rekent startkosten en een bedrag per dag', 'dagen'],
     ['Een taxibus rekent een starttarief en een bedrag per kilometer', 'kilometers'],
   ][trek(0, 2)];
-  const basis = `${context}. De vaste kosten zijn € ${vast}, de variabele kosten € ${per} per eenheid. De klant betaalt € ${totaal}.`;
+  const aantalBoekingen = herzien && tier >= 4 ? trek(2, 4) : 1;
+  const extra = herzien && tier === 5 ? trek(2, 9) : 0;
+  const vasteKosten = aantalBoekingen * vast + extra;
+  const betaald = totaal + vasteKosten - vast;
+  const boekingen = aantalBoekingen === 1 ? `De vaste kosten zijn € ${vast}`
+    : `Er zijn ${aantalBoekingen} boekingen. De vaste kosten zijn € ${vast} per boeking`;
+  const toeslag = extra ? ` Er is één extra toeslag van € ${extra} voor het totaal.` : '';
+  const basis = `${context}. ${boekingen}, de variabele kosten € ${per} per eenheid.${toeslag} De klant betaalt € ${betaald}.`;
+  const x = `Het aantal ${eenheid}${aantalBoekingen > 1 ? ' in totaal' : ''}`;
+  const betekenissen = [x, 'Het bedrag per eenheid', 'Het vaste bedrag'];
   const hint = 'Kies voor x wat nog onbekend is. De totale prijs bestaat uit vaste kosten plus de kosten per eenheid keer x.';
-  if (variant === 'onbekende') return antwoord(variant, `${basis} Wat stelt x in ${lineair(per, vast)} = ${totaal} voor?`,
-    [opties('Betekenis van x', [`Het aantal ${eenheid}`, 'Het bedrag per eenheid', 'Het vaste bedrag'], hint)],
-    { waarde: `Het aantal ${eenheid}` }, hint, `De bedragen zijn gegeven. Het aantal ${eenheid} zoek je nog.`);
+  if (variant === 'onbekende') return antwoord(variant, `${basis} Wat stelt x in ${lineair(per, vasteKosten)} = ${betaald} voor?`,
+    [opties('Betekenis van x', herzien ? shuffle(betekenissen, trek) : betekenissen, hint)],
+    { waarde: x }, hint, `De bedragen zijn gegeven. Het aantal ${eenheid} zoek je nog.`);
   if (variant === 'opstellen') {
-    return antwoord(variant, `${basis} Neem x als het aantal ${eenheid}. Vul jouw vergelijking in: … × x + … = … .`,
+    return antwoord(variant, `${basis} Neem x als het aantal ${eenheid}${aantalBoekingen > 1 ? ' in totaal' : ''}. Vul jouw vergelijking in: … × x + … = … .`,
       [
         getal('factor', 'Getal vóór x', 'Gebruik het bedrag per eenheid.'),
-        getal('vast', 'Getal na het plusteken', 'Gebruik het bedrag dat je altijd kwijt bent.'),
+        getal('vast', 'Getal na het plusteken', aantalBoekingen > 1 ? 'Tel de vaste kosten van alle boekingen en de eventuele toeslag bij elkaar.' : 'Gebruik het bedrag dat je altijd kwijt bent.'),
         getal('totaal', 'Getal na het gelijkteken', 'Gebruik alles wat de klant betaalt.'),
-      ], { factor: per, vast, totaal }, hint, `De vergelijking is ${lineair(per, vast)} = ${totaal}.`);
+      ], { factor: per, vast: vasteKosten, totaal: betaald }, hint, `De vergelijking is ${lineair(per, vasteKosten)} = ${betaald}.`);
   }
-  const juist = `${lineair(per, vast)} = ${totaal}`;
-  const verwisseld = per === vast ? vast + 1 : vast;
-  return antwoord(variant, `${basis} Neem x als het aantal ${eenheid}. Welke vergelijking past?`,
-    [opties('Vergelijking', shuffle([juist, `${lineair(verwisseld, per)} = ${totaal}`, `${lineair(per, vast)} = ${totaal + vast}`], trek), hint)],
-    { waarde: juist }, hint, `De variabele kosten zijn ${per}x. Tel ${vast} op en stel de som gelijk aan ${totaal}.`);
+  const juist = `${lineair(per, vasteKosten)} = ${betaald}`;
+  const verwisseld = per === vasteKosten ? vasteKosten + 1 : vasteKosten;
+  return antwoord(variant, `${basis} Neem x als het aantal ${eenheid}${aantalBoekingen > 1 ? ' in totaal' : ''}. Welke vergelijking past?`,
+    [opties('Vergelijking', shuffle([juist, `${lineair(verwisseld, per)} = ${betaald}`, `${lineair(per, vasteKosten)} = ${betaald + vasteKosten}`], trek), hint)],
+    { waarde: juist }, hint, `De variabele kosten zijn ${per}x. Tel ${vasteKosten} op en stel de som gelijk aan ${betaald}.`);
 });
 
 export const kandidaten = [patronen, algoritme, vergelijkingen, opstellen];

@@ -127,3 +127,69 @@ test('Een schuin geconstrueerde zijde heeft de juiste afstand, loodlijn en richt
     assert.equal(check(q, antwoorden[0]).correct, true, q.prompt);
   }
 });
+
+test('Tabelwaarden en grafiekpunten vormen afzonderlijk inhoudsbewijs', () => {
+  for (const [skillId, variant] of [['rk.b.002', 'maximum'], ['rk.b.009', 'tabel'], ['rk.b.012', 'periode']]) {
+    const eerste = generate({skillId, variant, seed: 1});
+    const tweede = generate({skillId, variant, seed: 2});
+    assert.equal(eerste.prompt, tweede.prompt);
+    assert.notDeepEqual(eerste.data.round4xVisual, tweede.data.round4xVisual);
+    assert.notEqual(eerste.features.contentKey, tweede.features.contentKey);
+  }
+  for (let seed = 0; seed < 32; seed++) {
+    const q = generate({skillId: 'rk.b.002', variant: 'maximum', tier: 5, seed});
+    const rijen = q.data.round4xVisual.tafels[0].rows;
+    const intervallen = rijen.slice(1).map(([naam, waarde], i) => [rijen[i][0] + ' naar ' + naam, waarde - rijen[i][1]]);
+    const [interval, aantal] = q.data.fields.length === 2
+      ? intervallen.reduce((a, b) => a[1] > b[1] ? a : b)
+      : intervallen.find(([naam]) => q.prompt.includes('van ' + naam + '?'));
+    assert.equal(check(q, q.data.fields.length === 2 ? {interval, aantal} : {aantal}).correct, true);
+  }
+});
+
+test('Bij een onbekende sector volgt de waarde uit de andere drie sectoren', () => {
+  for (const variant of ['aandeel', 'sectorhoek', 'aantal']) {
+    const q = generate({skillId: 'rk.b.023', variant, tier: 5, seed: 41});
+    const sectoren = q.data.verbandbeeld.sectoren;
+    assert.equal(sectoren.filter(s => s.maatOnbekend).length, 1);
+    const aandeel = 100 - sectoren.filter(s => !s.maatOnbekend).reduce((som, s) => som + s.aandeel, 0);
+    const totaal = Number(q.prompt.match(/totaal (\d+)/)?.[1]);
+    const waarde = variant === 'aandeel' ? aandeel : variant === 'sectorhoek' ? 360 * aandeel / 100 : totaal * aandeel / 100;
+    assert.equal(check(q, {waarde}).correct, true);
+  }
+});
+
+test('Keuzevragen over domeinen, weergave en onbekenden variëren de positie van het antwoord', () => {
+  for (const [skillId, variant] of [['rk.b.014','domein'],['rk.b.018','domein'],['rk.b.024','ongeschikt'],['rk.b.036','onbekende']]) {
+    const posities = new Set();
+    for (let seed = 0; seed < 24; seed++) {
+      const q = generate({skillId, variant, tier: 5, seed});
+      const [veld] = q.data.fields;
+      posities.add(veld.options.indexOf(q.answer.oplossingen[0][veld.id]));
+    }
+    assert.ok(posities.size > 1, skillId);
+  }
+});
+
+test('Vergelijkingen combineren boekingskosten en een eenmalige toeslag', () => {
+  const q = generate({skillId: 'rk.b.036', variant: 'opstellen', tier: 5, seed: 7});
+  const [, boekingen, vastPerBoeking, factor, toeslag, totaal] =
+    /zijn (\d+) boekingen.*€ (\d+) per boeking, de variabele kosten € (\d+) .*toeslag van € (\d+) .*betaalt € (\d+)/.exec(q.prompt).map(Number);
+  assert.equal(check(q, {factor, vast: boekingen * vastPerBoeking + toeslag, totaal}).correct, true);
+  assert.equal(check(q, {factor, vast: boekingen * (vastPerBoeking + toeslag), totaal}).correct, false);
+});
+
+test('Kansuitleg toont bij zekerheid en onmogelijkheid dezelfde schrijfwijze als de invoer', () => {
+  const gezien = new Set();
+  for (let seed = 0; seed < 80; seed++) {
+    const q = generate({skillId: 'rk.b.030', tier: 3, variant: 'noteren', seed});
+    const fiches = q.data.round4s.visual.uitkomsten;
+    const sterren = fiches.filter(n => n === 'Ster').length;
+    if (sterren !== 0 && sterren !== fiches.length) continue;
+    const komma = sterren === 0 ? '0,0' : '1,0';
+    assert.ok(q.answer.explanation.includes('oftewel ' + komma + ' en'));
+    assert.equal(check(q, {breuk: sterren + '/' + fiches.length, komma, procent: 100 * sterren / fiches.length}).correct, true);
+    gezien.add(komma);
+  }
+  assert.deepEqual(gezien, new Set(['0,0', '1,0']));
+});
