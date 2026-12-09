@@ -31,6 +31,30 @@
     ${levels?[103,122,141,160,179,198,217,236].map((y,i)=>pad(`M${i%2?108:102} ${y}H119`,'none','#66859a',1.25)).join(''):''}</g>`;
   const waterVlak=(y,kleur)=>pad(`M16 ${y}Q68 ${y+7} 123 ${y}V243Q123 258 110 258H30Q16 258 16 243Z`,kleur)+pad(`M16 ${y}Q68 ${y+7} 123 ${y}`,'none','#668da6',1.1);
 
+  // Eén hartlijn voor schenktuit, kolfhals en vallende druppel. Het uiteinde
+  // zit net in de open hals; het sluit de opvangkolf nadrukkelijk niet af.
+  function erlenmeyer(cx,mond,tip,t,kleur,soort){
+    const hals=13, schouder=mond+27, voet=275, breed=46;
+    const vorm=`M${cx-hals} ${mond}V${schouder}L${cx-breed} 258Q${cx-breed-5} ${voet} ${cx-breed+9} ${voet}H${cx+breed-9}Q${cx+breed+5} ${voet} ${cx+breed} 258L${cx+hals} ${schouder}V${mond}`;
+    const niveau=271-42*t;
+    const randX= cx-(hals+(breed-hals)*Math.max(0,Math.min(1,(niveau-schouder)/(258-schouder))))+2;
+    const rechts=cx*2-randX;
+    const vulling=t>0?`<g data-fase="${soort}">${pad(`M${randX} ${niveau}Q${cx} ${niveau-4} ${rechts} ${niveau}L${cx+breed-3} 258Q${cx+breed+1} 271 ${cx+breed-9} 271H${cx-breed+9}Q${cx-breed-1} 271 ${cx-breed+3} 258Z`,kleur)}
+      ${pad(`M${randX} ${niveau}Q${cx} ${niveau+3} ${rechts} ${niveau}`,'none','#608ba3',1)}</g>`:'';
+    const binnen=`M${cx-(soort==='filtraat'?4.5:3.9)} ${mond-1}V${tip-1}Q${cx} ${tip+2} ${cx+(soort==='filtraat'?4.5:3.9)} ${tip-1}V${mond-1}`;
+    return `<g data-erlenmeyer="${soort}" data-hartlijn="${cx}" data-mond="${mond}" data-tuituiteinde="${tip}">
+       ${pad(vorm,'#f1f8fb')}
+       <ellipse cx="${cx}" cy="${mond}" rx="14.6" ry="3.9" fill="#e1eff5" stroke="${rand}" stroke-width="1.5"/>
+       ${pad(binnen,'#daeaf2',rand,1.35)}
+       ${pad(`M${cx-2} ${mond+2}V${tip-2}`,'none',licht,1.35)}
+       ${pad(`M${cx-14.5} ${mond}Q${cx} ${mond+7} ${cx+14.5} ${mond}`,'none',rand,1.2)}
+       ${vulling}
+       ${pad(`M${cx-9} ${mond+7}V${schouder}L${cx-breed+6} 250M${cx+breed-7} 262Q${cx+breed-6} 268 ${cx+breed-14} 269`,'none',licht,2.7)}
+       ${[231,242,253].map((y,i)=>pad(`M${cx-17-i*5} ${y}h${i%2?7:4}`,'none','#7494a7',1.25)).join('')}
+       ${t>0&&t<1?druppel(cx,tip+6+(t*7%1)*Math.max(4,niveau-tip-11),kleur,soort==='filtraat'?3.15:2.55):''}
+      </g>`;
+  }
+
   Object.assign(APP,{
     bezinken(o={}) {
       const t=peil(o.t), kleur=o.liq||'#d4b989', bez=o.soort!=='geen'&&o.soort!=='olie', olie=o.soort==='olie';
@@ -119,10 +143,7 @@
     },
     filtreren(o={}) {
       const t=peil(o.t), N=o.nums, mengsel=o.liq||'#d8c6a7', filtraat=o.filt||'#bcddeb', residu=o.res||'#ad8e61';
-      const bodem=269, niveau=bodem-64*t, links=111+Math.max(0,251-Math.max(niveau,215))*11/36, rechts=294-links;
-      const trechter='M77 67L138 137V174Q147 178 156 174V137L217 67';
-      const opvang='M122 187V215L109 251Q105 273 120 274H174Q189 273 185 251L172 215V187';
-      const markeringen=[228,238,248,258].map((y,i)=>pad(`M${128-i*2} ${y}h${i%2?7:4}`,'none','#638096',1.3)).join('');
+      const trechter='M77 67L141 137V185Q147 188 153 185V137L217 67';
       return `<svg viewBox="0 14 338 280" role="img" ${ruimteSpec('filtreren',o)} data-proefbeeld="filtreren" aria-label="Filtreeropstelling met filterpapier, trechter en opvangkolf">
         ${werkbank()}${statiefScheid(47,32)}${klem(47,117,129,117)}
         <ellipse cx="145" cy="117" rx="27" ry="7" fill="none" stroke="#607481" stroke-width="4"/>
@@ -133,23 +154,18 @@
         ${t<1?pad(`M${99+41*t} ${76+42*t}Q147 ${70+47*t} ${195-41*t} ${76+42*t}L149 129H145Z`,mengsel,'none'):''}
         ${t>0&&residu!=='rgba(0,0,0,0)'?`<g data-fase="residu">${pad('M128 111Q144 104 166 111L150 130H144Z',residu,'none')}
           ${[[142,115],[148,112],[153,119],[146,124],[138,112],[158,112]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.5" fill="#60492f" opacity=".5"/>`).join('')}</g>`:''}
-        ${pad('M80 71L140 137V171M213 72L154 138','none',licht,2)}
+        ${pad('M80 71L143 137V182M213 72L151 138','none',licht,2)}
         ${pad('M136 123Q147 129 158 123','none','#607481',3)}
-        ${pad(opvang,'#f3f9fc')}<ellipse cx="147" cy="187" rx="25" ry="5" fill="#e5f4f9" stroke="${rand}" stroke-width="1.7"/>
-        ${t>0?`<g data-fase="filtraat">${pad(`M${links} ${niveau}Q147 ${niveau-4} ${rechts} ${niveau}L182 259Q182 270 173 270H121Q112 270 112 259Z`,filtraat,'none')}${pad(`M${links} ${niveau}Q147 ${niveau+4} ${rechts} ${niveau}`,'none','#608ba3',1)}</g>`:''}
-        ${pad('M126 193V214L114 249M178 253Q180 266 172 267','none',licht,2.7)}${markeringen}
-        ${t>0&&t<1?druppel(147,179+(t*6%1)*Math.max(7,niveau-188),filtraat):''}
-        ${o.labels&&!N?leider('M218 53H204L187 63',222,57,'filterpapier')+(t>0&&residu!=='rgba(0,0,0,0)'?leider('M224 105H187L158 114',228,109,'residu'):'')+leider('M224 149H177L156 155',228,153,'trechter')+leider('M219 242H186L171 249',223,246,'filtraat'):''}
+        ${erlenmeyer(147,184,199,t,filtraat,'filtraat')}
+        ${o.labels&&!N?leider('M218 53H204L187 63',222,57,'filterpapier')+(t>0&&residu!=='rgba(0,0,0,0)'?leider('M224 105H187L158 114',228,109,'residu'):'')+leider('M224 149H177L153 155',228,153,'trechter')+leider('M219 242H186L171 249',223,246,'filtraat'):''}
         ${N?numTag(211,55,N[0])+numTag(172,109,N[1])+numTag(162,248,N[2])+numTag(182,149,N[3]):''}
       </svg>`;
     },
     destilleren(o={}) {
       const t=peil(o.t), N=o.nums, temp=o.temp, koel='#bee2f0', uit='#b7dbea';
       const kolf='M68 106V130C68 139 42 150 41 181C40 206 57 225 80 225C103 225 120 204 119 181C118 150 92 139 92 130V106';
-      const padVanDamp='M88 96L273 163Q279 165 279 176V189';
-      const opvang='M266 189V219L251 259Q247 275 260 275H298Q311 275 307 259L292 219V189';
+      const padVanDamp='M88 96L273 163Q279 165 279 176V191';
       const opvangFractie=peil((t-.21)/.79);
-      const niveau=271-38*opvangFractie, linker=253+(270-niveau)*.31, rechter=558-linker;
       const cel=199+10*t;
       return `<svg viewBox="0 15 338 279" role="img" ${ruimteSpec('destilleren',o)} data-proefbeeld="destilleren" aria-label="Destilleeropstelling met verwarmde kolf, thermometer, waterkoeler en opvangkolf">
         ${werkbank()}${statiefScheid(27,59)}${statiefScheid(227,151)}
@@ -185,10 +201,7 @@
           const x=99+fase%166;
           return x<152?`<circle cx="${x}" cy="${96+(x-88)*.363}" r="2" fill="#728696"/>`:druppel(x,96+(x-88)*.363,'#67acd1',2.45);
         }).join('')}</g>`:''}
-        ${pad(opvang,'#f2f9fb')}<ellipse cx="279" cy="189" rx="13" ry="4" fill="#edf8fc" stroke="${rand}" stroke-width="1.5"/>
-        ${opvangFractie>0?`<g data-fase="destillaat">${pad(`M${linker} ${niveau}Q279 ${niveau-4} ${rechter} ${niveau}L304 262Q307 272 297 272H261Q251 272 254 262Z`,uit,'none')}${pad(`M${linker} ${niveau}Q279 ${niveau+4} ${rechter} ${niveau}`,'none','#608ba3',1)}</g>`:''}
-        ${pad('M270 199V219L257 256M302 262Q304 268 295 269','none',licht,2.4)}
-        ${opvangFractie>0&&t<1?druppel(279,197+(t*7%1)*Math.max(8,niveau-205),uit,2.7):''}
+        ${erlenmeyer(279,189,205,opvangFractie,uit,'destillaat')}
         ${o.labels&&!N?leider('M85 30H77V41',89,34,'thermometer')+leider('M200 84H184L179 116',204,88,'koelwater')
           +leider('M67 207L40 224L28 234',12,248,'residu')+leider('M265 251H238L236 242',232,240,'destillaat','end'):''}
         ${N?numTag(65,49,N[0])+numTag(189,103,N[1])+numTag(280,253,N[2])+numTag(61,205,N[3])+numTag(79,262,N[4]):''}
