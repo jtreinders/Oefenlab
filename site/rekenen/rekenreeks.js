@@ -8,6 +8,7 @@ const REGELS={
  delen:['rk.g.008','rk.g.009','rk.g.012','rk.g.014'],
  staartdelen:['rk.g.014'],
  priemgetallen:['rk.g.022','rk.g.023'],
+ 'klassiek-cijferen':['rk.g.008','rk.g.009','rk.g.012'],
  meten:['rk.m.001'],
  grafieken:['rk.b.005']
 };
