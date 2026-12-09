@@ -4755,6 +4755,26 @@
     ]
   },
   {
+    "id": "2026-12-cellen-toetslab",
+    "publicatiedatum": null,
+    "titel": "Cellen: oefentoets en Zo leer je dit",
+    "omschrijving": "Bij het lab Cellen hoort nu een oefentoets in het Toetslab. Met Zo leer je dit kies je een leerdoel en een manier van leren.",
+    "vak": "biologie",
+    "lab": "biologie/cellen/cellenlab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1208
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "toetslab/banken/cellen.vragen.js",
+      "leren/labs.js"
+    ]
+  },
+  {
     "id": "metalen-hoogoven-kijkplaat",
     "publicatiedatum": null,
     "titel": "Metalen: bekijk de hoogoven van dichtbij",
