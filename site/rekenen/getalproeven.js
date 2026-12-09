@@ -60,7 +60,8 @@ export function proevenwerk({a: invoerA, b: invoerB, c: invoerC, soort}) {
   }
   const verschil = soort === 'deel' ? BigInt(b) * BigInt(c) - BigInt(a) : BigInt(c) - BigInt(soort === 'op' ? a + b : soort === 'af' ? a - b : a * b);
   const onzichtbaar = verschil !== 0n && uitslagen[9] && uitslagen[11];
-  const slot = `${exact ? 'Narekenen: deze vergelijking klopt.' : 'Narekenen: deze vergelijking klopt niet.'} ${onzichtbaar ? `Het verschil (${verschil < 0n ? -verschil : verschil}) is een veelvoud van 99. Beide proeven missen het.` : 'Gelijke resten zijn geen bewijs dat een som klopt.'}`;
+  const samenvatting = `Negenproef: ${uitslagen[9] ? 'gelijke resten' : 'verschillende resten'}. Elfproef: ${uitslagen[11] ? 'gelijke resten' : 'verschillende resten'}.`;
+  const slot = `${samenvatting} ${exact ? 'Narekenen: deze vergelijking klopt.' : 'Narekenen: deze vergelijking klopt niet.'} ${onzichtbaar ? `Het verschil (${verschil < 0n ? -verschil : verschil}) is een veelvoud van 99. Beide proeven missen het.` : 'Gelijke resten zijn geen bewijs dat een som klopt.'}`;
   const nu = soort === 'deel' ? `Reken terug: ${b} × ${c} = ${BigInt(b) * BigInt(c)}. Vergelijk dit met ${a}.` : `Reken de oorspronkelijke som precies uit. Vergelijk ${soort === 'op' ? a + b : soort === 'af' ? a - b : a * b} met de ingevulde uitkomst ${c}.`;
   return {titel, begin, stappen, slot, exact, uitslagen, nu, skill:'rk.g.022'};
 }
