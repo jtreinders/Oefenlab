@@ -56,3 +56,14 @@ test('Bij destilleren begint damptransport vóór het vloeistofniveau stijgt',()
   assert.doesNotMatch(svg,/data-fase="destillaat"/);
   assert.match(APP.destilleren({t:.55}),/data-fase="destillaat"/);
 });
+test('De tuit zit gecentreerd net in de open hals van de opvangkolf',()=>{
+  for(const [m,cx] of [['filtreren',147],['destilleren',279]]){
+    const svg=APP[m]({t:.6});
+    const gevonden=svg.match(/data-erlenmeyer="[^"]+" data-hartlijn="(\d+)" data-mond="(\d+)" data-tuituiteinde="(\d+)"/);
+    assert.ok(gevonden,m);
+    const [,lijn,mond,tip]=gevonden.map(Number);
+    assert.equal(lijn,cx);
+    assert.ok(tip>mond&&tip-mond<22);
+    assert.match(svg,new RegExp(`M${cx} [0-9.]+q`));
+  }
+});
