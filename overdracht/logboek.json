@@ -5241,5 +5241,25 @@
     "bewijsbestanden": [
       "img/titreerlab.jpg"
     ]
+  },
+  {
+    "id": "krachten-tekenen-vaste-pijlkleuren",
+    "publicatiedatum": null,
+    "titel": "Krachten tekenen: vaste kleuren voor krachten en resultante",
+    "omschrijving": "De eerste deelkracht is paars, de tweede donkergroen en de resultante blauw, ook bij het nakijken. Letters naast de pijlen helpen je ze uit elkaar te houden.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/krachten/krachten-tekenen.html",
+    "onderdeel": null,
+    "url": "natuurkunde/krachten/krachten-tekenen.html",
+    "type": "verbeterd",
+    "prs": [
+      1247
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/krachten/krachten-tekenen.html",
+      "natuurkunde/krachten/krachten-optellen.js"
+    ]
   }
 ]
