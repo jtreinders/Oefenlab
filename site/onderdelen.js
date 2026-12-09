@@ -976,6 +976,13 @@ window.ONDERDELEN = [
   },
 
   {
+    vak: "rekenen", onderwerp: "klassiek",
+    titel: "Worteltrekken op papier", soort: "Lab", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "proefversie",
+    tekst: "Trek een wortel op ruitjespapier. Haal cijferparen bij, bepaal de wortel cijfer voor cijfer en controleer door terug te kwadrateren.",
+    plaatje: "img/rekenen-worteltrekken.jpg", bestand: "rekenen/worteltrekken.html"
+  },
+
+  {
     vak: "rekenen", onderwerp: "rekenen",
     titel: "Bouw je rekenhuis", soort: "Spel", tekst: "Koop meubels met de munten die je bij het rekenen verdient en richt je eigen huis in.",
     schooltype: "beide", bouw: "beide", kwaliteitsstatus: "proefversie",

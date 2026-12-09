@@ -5137,5 +5137,23 @@
       "rekenen/klassieke-breuken.html",
       "rekenen/klassieke-breuken.js"
     ]
+  },
+  {
+    "id": "rekenen-worteltrekken",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Worteltrekken op papier (klassiek rekenen)",
+    "omschrijving": "Trek een wortel op ruitjespapier. Haal cijferparen bij, bepaal de wortel cijfer voor cijfer en controleer door terug te kwadrateren.",
+    "vak": "rekenen",
+    "lab": "rekenen/worteltrekken.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "rekenen/worteltrekken.html",
+      "rekenen/worteltrekken.js"
+    ]
   }
 ]
