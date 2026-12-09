@@ -6,7 +6,7 @@ const getal = rij => Number(rij.cellen.slice(1).join(''));
 
 test('lenen over twee nullen laat alle veranderde kolommen op hun plek zien', () => {
   const werk = cijferwerk({soort:'af', a:5002, b:186});
-  assert.deepEqual(werk.beelden[1][1].cellen, ['↳', 4, 9, 9, 12]);
+  assert.deepEqual(werk.beelden[1][1].cellen, ['W', 4, 9, 9, 12]);
   assert.equal(werk.stappen[0].antwoord, 12);
   assert.equal(getal(werk.beelden.at(-1).at(-1)), 4816);
 });
