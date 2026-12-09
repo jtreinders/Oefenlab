@@ -118,6 +118,7 @@ function setTransactionBusy(value){
  if(value||!busyFocus)return;
  const previous=busyFocus;
  busyFocus=null;
+ if(document.activeElement!==document.body&&document.activeElement!==previous)return;
  let target=previous;
  if(key){
   target=document.querySelector(`[data-focus="${CSS.escape(key)}"]`);

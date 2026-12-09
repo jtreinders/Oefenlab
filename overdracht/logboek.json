@@ -3419,6 +3419,27 @@
     ]
   },
   {
+    "id": "rekenhuis-inrichten-toetsenbord",
+    "publicatiedatum": null,
+    "titel": "Richt je huis en tuin in met het toetsenbord",
+    "omschrijving": "Je ziet welke tegel of knop actief is, ook nadat je iets hebt geplaatst of gedraaid. Gelijke spullen in je inventaris hebben elk een eigen nummer.",
+    "vak": "rekenen",
+    "lab": "wiskunde/rekenhuis/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1233
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/rekenhuis/browser/app.js",
+      "wiskunde/rekenhuis/browser/estate-renderer.js",
+      "wiskunde/rekenhuis/style.css"
+    ]
+  },
+  {
     "id": "rekenen-door-elkaar",
     "publicatiedatum": null,
     "titel": "Onder elkaar: door elkaar oefenen",
