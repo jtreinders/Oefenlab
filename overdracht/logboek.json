@@ -5142,5 +5142,25 @@
       "img/catalogus/afbeeldingen.json",
       "img/mengsels/praktijkillustraties/zand-zout-droog-mengsel.webp"
     ]
+  },
+  {
+    "id": "proefjeslab-vier-svg-paren",
+    "publicatiedatum": null,
+    "titel": "Proefjeslab: duidelijker tekeningen voor vier proeven",
+    "omschrijving": "Vier proefjes hebben verfijnde tekeningen voor en na. Je ziet duidelijker hoe de hevel stroomt, hoe het glas een pijl omkeert, waar de paperclip op rust en hoeveel de toren met een slingerdemper beweegt. Eerst voorspellen, dan bekijken blijft hetzelfde.",
+    "vak": "proefjes",
+    "lab": "proefjes/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1243
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "proefjes/proefjes.js",
+      "proefjes/index.html"
+    ]
   }
 ]
