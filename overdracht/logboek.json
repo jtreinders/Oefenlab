@@ -5164,6 +5164,28 @@
     ]
   },
   {
+    "id": "stoffenlab-onderbouw-volledige-beeldronde",
+    "publicatiedatum": null,
+    "titel": "Stoffen onderbouw: alle tien onderdelen visueel nagelopen",
+    "omschrijving": "Glaswerk, stofproeven, het meetblok en de dichtheidsbak zijn duidelijker getekend. De luchtschijf sluit zichtbaar bij de gele vlam en zakt bij meer lucht. Extra praktijkillustraties tonen drijven en zinken en een uitzetvoeg. Op de nieuwe tegel zie je de massa’s van twee even grote blokjes.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/stoffenlab.html?niveau=onder",
+    "onderdeel": null,
+    "url": "scheikunde/stoffenlab.html?niveau=onder",
+    "type": "verbeterd",
+    "prs": [
+      1244
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/stoffenlab.html",
+      "img/stoffenlab-onderbouw.jpg",
+      "img/catalogus/afbeeldingen.json",
+      "img/materialen/praktijkillustraties/kurk-en-ijzer-in-water.webp"
+    ]
+  },
+  {
     "id": "scheidingsmethoden-filtratietegel",
     "publicatiedatum": null,
     "titel": "Scheidingsmethoden: nieuwe tegel met filtratie",
