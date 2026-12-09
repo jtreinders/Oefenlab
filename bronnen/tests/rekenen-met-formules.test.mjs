@@ -44,12 +44,13 @@ function narekenen(q){
   q.data.forEach(d=>{if(d.g)x[d.g]=K.naarSI(d.w,d.e);});
   K.binasWaarden(q).forEach(b=>{x[b.voor]=K.naarSI(b.w,b.e);});
   let u;
-  q.keten.forEach(st=>{const xx={...x};if(xx.F==null&&x.Fz!=null)xx.F=x.Fz;if(st.f==='druk'&&xx.F==null)xx.F=x.Fz;u=K.FORMULES[st.f].los[st.onb](xx);x[st.onb]=u;});
+  q.keten.forEach(st=>{const xx={...x};for(const [d,b] of Object.entries(q.invul||{}))if(xx[d]==null&&x[b]!=null)xx[d]=x[b];u=K.FORMULES[st.f].los[st.onb](xx);x[st.onb]=u;});
   return u;
 }
 
 test('alle opgaven op alle niveaus: antwoord klopt, gegevens passen, niets ontbreekt',()=>{
-  for(const nv of NV)for(const f of ['snelheid','versnelling','arbeid','mix'])for(let i=0;i<150;i++){
+  for(const nv of NV)for(const f of [...K.FAMILIES.map(x=>x.id),'mix'])for(let i=0;i<150;i++){
+    if(!K.beschikbaar(f,nv))continue;
     const q=K.maakVraag(f,nv);
     const tekst=K.vraagTekst(q);
     assert.ok(!/\{\d+\}|undefined|NaN|\?\?/.test(tekst),`rare tekst: ${tekst}`);
@@ -204,4 +205,53 @@ test('plan: werken vanuit het gevraagde',()=>{
   let g;for(let i=0;i<300;i++){g=K.maakVraag('snelheid','kb');if(g.constanten.includes('vgeluid'))break;}
   assert.ok(K.planTaken(g).some(t=>t.soort==='binas'&&t.sym==='v'&&t.tabellen.includes('27')));
   assert.ok(K.dichtbij(K.invulStappen(g)[0].delen.find(d=>d.key==='v').w,343));
+});
+
+test('nieuwe onderwerpen: alleen in de Binas waar ze in staan, met de constanten van dat niveau',()=>{
+  // warmte en E_k/E_z staan niet in de basis-Binas
+  assert.equal(K.beschikbaar('warmte','bb'),false);
+  assert.equal(K.beschikbaar('bewegingsenergie','bb'),false);
+  assert.equal(K.beschikbaar('rendement','bb'),true);
+  assert.equal(K.beschikbaar('trilling','bb'),true);
+  for(let i=0;i<200;i++)assert.ok(!['warmte','bewegingsenergie'].includes(K.maakVraag('mix','bb').familie));
+  // soortelijke warmte: vmbo J/(g·K) uit tabel 16, havo/vwo J/(kg·K) uit tabel 11
+  assert.equal(K.soortelijkeWarmte('water','gt').e,'J/(g·K)');
+  assert.equal(K.soortelijkeWarmte('water','gt').tabel,'tabel 16');
+  assert.equal(K.soortelijkeWarmte('water','havo').w,4180);
+  assert.equal(K.soortelijkeWarmte('water','havo').tabel,'tabel 11');
+  assert.equal(K.soortelijkeWarmte('koper','kb').tabel,'tabel 15');
+  assert.equal(K.FORMULES.kinetisch.binas.kgt,'tabel 7, nr. 13');
+  assert.equal(K.FORMULES.warmte.binas.b7,'tabel 35C4');
+  assert.equal(K.FORMULES.frequentie.binas.b7,'tabel 35B1');
+  // elke Binas zijn eigen symbolen voor rendement
+  assert.ok(K.vorm('rendement','eta','bb').includes('E<sub>totaal</sub>'));
+  assert.ok(K.vorm('rendement','eta','kb').includes('E<sub>op</sub>'));
+  assert.ok(K.vorm('rendement','eta','vwo').includes('E<sub>in</sub>'));
+  // kgt rekent warmte met massa in gram: kg moet worden omgerekend
+  let q;for(let i=0;i<300;i++){q=K.maakVraag('warmte','gt',{onb:'Q'});if(q.data.some(d=>d.g==='m'&&d.e==='kg'))break;}
+  assert.ok(q.omreken.some(o=>o.naar==='g'),K.vraagTekst(q));
+  // de symbolen in de formules worden herkend
+  assert.deepEqual(K.tokens('Q = m · c · (T<sub>e</sub> − T<sub>b</sub>)').filter(t=>t.t==='sym').map(t=>t.key),['Q','m','c','Te','Tb']);
+  assert.deepEqual(K.tokens('v = √(2 · E<sub>k</sub> / m)').filter(t=>t.t==='sym').map(t=>t.key),['v','Ek','m']);
+  assert.deepEqual(K.tokens('f = 1 / T').filter(t=>t.t==='sym').map(t=>t.key),['f','Tt']);
+});
+
+test('nieuwe foutsoorten: wortel, procent, half en begintemperatuur',()=>{
+  let q;for(let i=0;i<300;i++){q=K.maakVraag('bewegingsenergie','havo',{onb:'v'});if(q.keten.length===1)break;}
+  assert.equal(K.kijkAntwoordNa(q,String(q.antwoord**2),'m/s').soort,'wortel');
+  q=K.maakVraag('bewegingsenergie','gt',{onb:'Ek'});
+  assert.equal(K.kijkAntwoordNa(q,String(q.antwoord*2),q.gevraagd.e).soort,'half');
+  q=K.maakVraag('rendement','kb',{onb:'eta'});
+  assert.equal(K.kijkAntwoordNa(q,String(q.antwoord/100),'%').soort,'procent');
+  q=K.maakVraag('warmte','gt',{onb:'Te'});
+  const Tb=q.data.find(d=>d.g==='Tb').w;
+  assert.equal(K.kijkAntwoordNa(q,String(q.antwoord-Tb),'°C').soort,'begintemperatuur');
+  // val: zwaarte-energie wordt bewegingsenergie (E_k = E_z)
+  for(let i=0;i<300;i++){q=K.maakVraag('bewegingsenergie','vwo');if(q.keten.length===2)break;}
+  assert.equal(q.keten.length,2);
+  const m=q.data.find(d=>d.g==='m').w,h=q.data.find(d=>d.g==='h').w;
+  assert.ok(K.dichtbij(q.antwoord,Math.sqrt(2*9.81*h)),K.vraagTekst(q));
+  assert.equal(K.kijkAntwoordNa(q,String(m*9.81*h),'J').soort,'verkeerde-eenheid');
+  const taken=K.planTaken(q);
+  assert.ok(taken.some(t=>t.soort==='bron'&&t.sym==='Ek'&&t.juist==='formule'),JSON.stringify(taken.map(t=>t.soort+':'+(t.sym||t.f))));
 });
