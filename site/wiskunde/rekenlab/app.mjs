@@ -229,6 +229,7 @@ function switchExercise(next){
 }
 const openOpdrachten = new Map([
  ['rk.m.001', {id:'eigen-meetplan', label:'Maak een eigen meetplan'}],
+ ['rk.m.002', {id:'schatten', label:'Maak een vrije schatting'}],
 ]);
 const openOpdracht = document.createElement('a');
 openOpdracht.className = 'ol-btn-ghost';

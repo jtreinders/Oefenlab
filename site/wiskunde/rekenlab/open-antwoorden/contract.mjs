@@ -14,6 +14,19 @@ function decimal(s){
 function positive(s){const r=decimal(s);return r&&r.n>0n?r:null;}
 function normalize(s,u){const n=positive(s),unit=Object.hasOwn(units,u)?units[u]:null;return n&&unit?mul(n,rat(unit[1],unit[2])):null;}
 const within=(x,b)=>{const lo=cmp(x,decimal(b.low)),hi=cmp(x,decimal(b.high));return (lo>0||lo===0&&b.lowClosed)&&(hi<0||hi===0&&b.highClosed);};
+export function estimateInputIssues(dimension, {estimate, reference, explanation} = {}){
+ const problems=[];
+ if(!positive(estimate?.value)||!positive(reference?.value)||!positive(reference?.count)){
+  problems.push('Vul positieve getallen in voor je schatting, de referentiemaat en het aantal.');
+ }
+ if([estimate?.unit,reference?.unit].some(unit=>!Object.hasOwn(units,unit)||units[unit][0]!==dimension)){
+  problems.push('Kies voor beide maten een eenheid die past bij wat je schat.');
+ }
+ if(!reference?.id?.trim()||!explanation?.trim()){
+  problems.push('Beschrijf je referentiemaat en licht je schatting toe.');
+ }
+ return problems;
+}
 export function validateTask(task){
  if(!task||typeof task.id!=='string'||!['lengte','massa','inhoud'].includes(task.dimension)||!Array.isArray(task.bands)||!task.bands.length||!Array.isArray(task.references)||!task.references.length||!decimal(task.coherenceAbsolute))throw Error('Ongeldig taakcontract');
  const ids=new Set();
