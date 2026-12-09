@@ -60,7 +60,12 @@ for aid,(vak,t,sub,desc,nxt) in APPS.items():
   if aid=='scheidingslab':
     link='<a class="leren-link" href="../toetslab/toetslab.html?toets=scheidingslab">Oefentoets Scheidingsmethoden</a>'
     h=h.replace('  </header>',f'    {link}\n  </header>',1)
-  h=h.replace('/*JS*/',f'window.APP_ID="{aid}";\nwindow.THREE_URL="@@THREE@@";\n'+(MEDIA if aid=='stoffenlab' else STUB)+js)
+  # Alleen het Scheidingslab krijgt de twee gedetailleerde macro-opstellingen.
+  app_js=js + ('\n'+(d/'scheidingsglas.js').read_text() if aid=='scheidingslab' else '')
+  if aid=='scheidingslab':
+    # Geef de opstelling in het dubbelbeeld iets meer ruimte zonder de deeltjes weg te drukken.
+    h=h.replace('</head>','<style>.duo2:has([data-proefbeeld]){grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}</style>\n</head>',1)
+  h=h.replace('/*JS*/',f'window.APP_ID="{aid}";\nwindow.THREE_URL="@@THREE@@";\n'+(MEDIA if aid=='stoffenlab' else STUB)+app_js)
   # losse versie (voorbeeld/artifact): oefenlab-stijl ingebouwd
   solo=h.replace('/*CSS*/',css).replace('@@THREE@@','https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js')
   (out/'los').mkdir(parents=True,exist_ok=True); (out/'los'/f'{aid}.html').write_text(solo)
