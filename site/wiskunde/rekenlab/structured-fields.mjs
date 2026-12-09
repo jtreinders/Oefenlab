@@ -101,8 +101,8 @@ export function mountFields(container, questionId, fields, { store = true } = {}
     },
     onReset(fn) { resetListener = fn; },
     reset() {
-      for (const { multiple, controls } of groups) for (const input of controls) {
-        if (multiple) input.checked = false;
+      for (const { multiple, radio, controls } of groups) for (const input of controls) {
+        if (multiple || radio) input.checked = false;
         else input.value = '';
       }
       resetListener();
