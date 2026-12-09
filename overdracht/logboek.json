@@ -5162,5 +5162,24 @@
       "proefjes/proefjes.js",
       "proefjes/index.html"
     ]
+  },
+  {
+    "id": "scheidingsmethoden-filtratietegel",
+    "publicatiedatum": null,
+    "titel": "Scheidingsmethoden: nieuwe tegel met filtratie",
+    "omschrijving": "Op de nieuwe tegel zie je zand in het filterpapier en helder filtraat dat in een erlenmeyer druppelt.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/scheidingslab.html",
+    "onderdeel": null,
+    "url": "scheikunde/scheidingslab.html",
+    "type": "verbeterd",
+    "prs": [
+      1245
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "img/scheidingslab.jpg"
+    ]
   }
 ]
