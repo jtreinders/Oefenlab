@@ -51,6 +51,29 @@ const srv = http.createServer((q, s) => { const p = path.join(ROOT, decodeURICom
       const sw = await p.evaluate(() => document.documentElement.scrollWidth);
       if (sw > w + 1) fout.push(`${w}: ${id} horizontaal scrollen (${sw} px)`);
     }
+    // Branderproef: echte verandering van massa, twee vlakke stukken, één voorspelling.
+    await p.goto(`${BASE}?tab=vrij&onderdeel=fasen`);
+    await p.locator('#vkies').selectOption('ijs0');
+    await p.locator('#vsp').getByRole('button', {name: 'Die blijft 0 °C'}).click();
+    if (await p.locator('#fase-observatie p').count() || !await p.locator('#vfb.info').count()) fout.push(`${w}: verklapt de smeltvoorspelling vóór het verwarmen`);
+    await p.locator('#snel').click();
+    await p.locator('#gas').click();
+    await p.locator('[data-fasevlak="smelten"]').waitFor({state: 'attached'});
+    await p.locator('#vfb.good').waitFor();
+    if (!await p.evaluate(() => WATERLAB.S.T === 0 && WATERLAB.S.ijs < 90)) fout.push(`${w}: smeltvlak komt niet overeen met de verandering in het model`);
+    if (!(await p.locator('#fase-observatie').textContent()).includes('vaste patroon')) fout.push(`${w}: koppeling met het ijsrooster ontbreekt`);
+    await p.locator('[data-fasevlak="koken"]').waitFor({state: 'attached'});
+    if (!await p.evaluate(() => WATERLAB.S.T === 100 && WATERLAB.S.damp > 0)) fout.push(`${w}: kookvlak komt niet overeen met de verandering in het model`);
+    if (await p.locator('#fase-observatie p').count() !== 2) fout.push(`${w}: beide waarnemingen ontbreken op hetzelfde diagram`);
+    if (await p.evaluate(() => document.documentElement.scrollWidth) > w + 1) fout.push(`${w}: grafiekfeedback veroorzaakt horizontaal scrollen`);
+    await p.locator('#opnieuw').click();
+    if (await p.locator('#fase-observatie p, [data-fasevlak]').count()) fout.push(`${w}: Opnieuw wist de waarnemingen niet`);
+    await p.locator('#vkies').selectOption('heet');
+    await p.locator('#vsp').getByRole('button', {name: 'Die stijgt verder'}).click();
+    if (await p.locator('#vsp').count() !== 1 || !await p.locator('#vfb.info').count()) fout.push(`${w}: kookproef mist de enkele, uitgestelde voorspelling`);
+    await p.locator('#gas').click();
+    await p.locator('#vfb.bad').waitFor();
+    if (await p.locator('#fase-observatie p').count() !== 1 || !(await p.locator('#fase-observatie').textContent()).includes('dampbellen')) fout.push(`${w}: kookproef mist de uitleg over waterdamp`);
     // 3D-moleculen: ijs, water, lucht en terug naar 2D bij een ander beeld
     await p.goto(`${BASE}?tab=vrij&onderdeel=fasen`); await p.waitForSelector('.ol-ruimte [data-view="3d"]', {state: 'visible'});
     await p.click('.ol-ruimte [data-view="3d"]'); await p.waitForTimeout(600);

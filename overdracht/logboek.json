@@ -4966,5 +4966,70 @@
       "nederlands/spelling/zinsopbouw.html",
       "nederlands/spelling/beter-formuleren.html"
     ]
+  },
+  {
+    "id": "schoonmaak-hygiene-onderscheiden",
+    "publicatiedatum": null,
+    "titel": "Zeep en schoonmaken: drie stappen van hygiëne",
+    "omschrijving": "Vergelijk wassen, desinfecteren en steriliseren in het model en de vragen. Shampoo, reinigingscrème en de indampopstelling hebben nieuwe praktijkbeelden.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/schoonmaak/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1220
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/schoonmaak/index.html",
+      "scheikunde/schoonmaak/kern.js",
+      "scheikunde/schoonmaak/zeepbeeld.js",
+      "toetslab/banken/water-3tl.vragen.js",
+      "scheikunde/schoonmaak/beeld/shampoo.webp",
+      "scheikunde/schoonmaak/beeld/reiniging.webp",
+      "scheikunde/schoonmaak/beeld/indampopstelling.webp",
+      "scheikunde/schoonmaak/beeld/steriel.webp"
+    ]
+  },
+  {
+    "id": "scheidingsmethoden-doel-en-tweestapsproef",
+    "publicatiedatum": null,
+    "titel": "Scheidingsmethoden: kies wat je wilt terugwinnen",
+    "omschrijving": "Wil je zout of water terugwinnen? Vergelijk de methoden. Filter in de tweestapsproef eerst het zand uit het mengsel en damp daarna het zoute filtraat in.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/scheidingslab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1220
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/scheidingslab.html"
+    ]
+  },
+  {
+    "id": "waterlab-plateaus-moleculen",
+    "publicatiedatum": null,
+    "titel": "Waterlab: wat gebeurt er op een vlak stuk van de grafiek?",
+    "omschrijving": "Voorspel wat de temperatuur doet bij smelten of koken. De proef koppelt het waargenomen vlakke stuk in de grafiek aan de beweging van de moleculen.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/waterlab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1220
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/waterlab/index.html",
+      "natuurkunde/waterlab/waterlab.js"
+    ]
   }
 ]
