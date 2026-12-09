@@ -401,6 +401,12 @@ $('shop-place').onclick=async()=>{
  while(transactionBusy)await new Promise(resolve=>setTimeout(resolve,30));
  panel='inventory';render();$('panel-title').focus();$('collection-panel').scrollIntoView({block:'start'});
 };
+// Enter op een knop kan bij ingedrukt houden opnieuw klikken nadat de opslag klaar is.
+document.addEventListener('keydown',e=>{
+ if(e.key==='Enter'&&e.repeat&&e.target.closest('button:is([data-focus^="buy:"],[data-focus^="booster-buy:"],#build-buy,#parcel-buy,#project-advance)')){
+  e.preventDefault();
+ }
+});
 $('shop-context-toggle').onclick=()=>{detailOpen=false;shopArea=outside()?'house':'estate';$('filter-style').value='all';$('filter-category').value='all';render();};
 
 window.addEventListener('pageshow',e=>{
