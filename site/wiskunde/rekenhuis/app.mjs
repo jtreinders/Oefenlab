@@ -98,8 +98,10 @@ function toggleHelp(show){
 }
 $('huis-uitleg').onclick=()=>toggleHelp($('spel-uitleg').hidden);
 $('sluit-uitleg').onclick=()=>toggleHelp(false);
-for(const d of document.querySelectorAll('.huis-extra > details'))d.addEventListener('toggle',()=>{
- if(d.open)for(const other of document.querySelectorAll('.huis-extra > details[open]'))if(other!==d)other.open=false;
+const extraPanels=document.querySelectorAll('.huis-extra > details');
+for(const panel of extraPanels)panel.querySelector('summary').addEventListener('click',()=>{
+ // Sluit de vorige sectie vóór de browser de gekozen sectie opent.
+ if(!panel.open)for(const other of extraPanels)if(other!==panel)other.open=false;
 });
 const docentLab=$('test-lab');
 docentLab.hidden=!docent;docentLab.open=docent;
