@@ -36,10 +36,31 @@ const patronen = kandidaat('rk.b.033', ['getalrij', 'figuur', 'meerdere-regels']
     tweede !== 2 * stap ? `Beide regels zouden ${2 * stap} geven als tweede getal.` : `Beide regels geven ${2 * stap} na ${stap}. Daarna geeft optellen ${3 * stap} en verdubbelen ${4 * stap}.`);
 });
 
-const algoritme = kandidaat('rk.b.034', ['doorlopen', 'stopvoorwaarde', 'resultaat'], (tier, variant, trek) => {
+const algoritme = kandidaat('rk.b.034', ['doorlopen', 'stopvoorwaarde', 'resultaat'], (tier, variant, trek, herzien) => {
   const start = trek(2, 8 + tier);
   const stap = trek(2, 5 + tier);
   const n = trek(2, tier + 4);
+  if (herzien && tier >= 4) {
+    const bijEven = 2 * stap + 1;
+    const bijOneven = tier === 4 ? 1 : 2 * trek(1, 4) + 1;
+    const grens = start + n * stap;
+    const waarden = [start];
+    while (waarden.at(-1) < grens) {
+      const waarde = waarden.at(-1);
+      waarden.push(waarde + (waarde % 2 === 0 ? bijEven : bijOneven));
+    }
+    const eind = waarden.at(-1);
+    const opdracht = `Start met ${start}. Zolang de waarde kleiner is dan ${grens}, doe je dit: tel ${bijEven} op bij een even waarde en tel ${bijOneven} op bij een oneven waarde.`;
+    const hint = 'Kijk bij elke nieuwe waarde opnieuw of die even of oneven is. Controleer vóór elke optelling of je al moet stoppen.';
+    const uitleg = `Je krijgt ${waarden.join(' → ')}. Na ${waarden.length - 1} optellingen bereik of passeer je de grens.`;
+    if (variant === 'doorlopen') return antwoord(variant, `${opdracht} Welke waarde geeft het stappenplan aan het eind?`,
+      [veld('Eindwaarde', hint)], { waarde: eind }, hint, uitleg);
+    if (variant === 'stopvoorwaarde') return antwoord(variant, `${opdracht} Hoe vaak wordt er opgeteld?`,
+      [veld('Aantal optellingen', hint)], { waarde: waarden.length - 1 }, hint, uitleg);
+    const uitkomst = trek(0, 1) ? eind : waarden.at(-2);
+    return antwoord(variant, `${opdracht} Een leerling zegt dat de uitkomst ${uitkomst} is. Klopt dat?`,
+      [opties('Klopt de uitkomst?', ['Ja', 'Nee'], hint)], { waarde: uitkomst === eind ? 'Ja' : 'Nee' }, hint, uitleg);
+  }
   const grens = start + n * stap - trek(0, stap - 1);
   const eind = start + n * stap;
   const opdracht = `Start met ${start}. Zolang de waarde kleiner is dan ${grens}, tel je er ${stap} bij.`;

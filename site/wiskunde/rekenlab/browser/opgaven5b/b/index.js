@@ -172,12 +172,16 @@ const misleiding = kandidaat('rk.b.025', ['asafsnijding', 'verschillende-basisse
     tabellen(table('Aantal ' + onderwerp, ['Moment', 'Aantal'], [['Vóór', a], ['Na', b]])));
 });
 
-const gewogen = kandidaat('rk.b.027', ['frequenties', 'groepen'], (tier, variant, trek) => {
+const gewogen = kandidaat('rk.b.027', ['frequenties', 'groepen'], (tier, variant, trek, herzien) => {
   const a = trek(2, 4 + tier * 2);
   const b = a + trek(2, 5 + tier);
   const n = trek(2, 6 + tier * 2);
   const m = n + trek(1, 4 + tier);
-  const gewogen = Math.round(100 * (n * a + m * b) / (n + m)) / 100;
+  const derde = herzien && tier >= 4 ? [b + trek(2, 6), trek(1, m)] : null;
+  const rijen = [[a, n], [b, m], ...(derde ? [derde] : [])];
+  const teller = rijen.reduce((som, [waarde, gewicht]) => som + waarde * gewicht, 0);
+  const noemer = rijen.reduce((som, [, gewicht]) => som + gewicht, 0);
+  const gewogen = Math.round(100 * teller / noemer) / 100;
   const hint = 'Vermenigvuldig elke waarde met het aantal dat erbij hoort. Deel de som door het totale aantal.';
   const frequenties = variant === 'frequenties';
   const datasets = frequenties ? [
@@ -189,10 +193,10 @@ const gewogen = kandidaat('rk.b.027', ['frequenties', 'groepen'], (tier, variant
   ];
   const [naam, soort, mensen] = kies(trek, datasets);
   const visual = tabellen(table(naam, frequenties ? [soort, mensen] : ['Groep', soort, mensen],
-    frequenties ? [[a, n], [b, m]] : [['A', a, n], ['B', b, m]]));
+    frequenties ? rijen : rijen.map((rij, i) => ['ABC'[i], ...rij])));
   return antwoord(variant, 'Bereken het gemiddelde over alle waarnemingen. Rond af op twee decimalen als dat nodig is.',
     getalVeld('Gewogen gemiddelde', 'Deel door het totale aantal waarnemingen. De grootste groep weegt het zwaarst.'),
-    gewogen, hint, `(${n} × ${a} + ${m} × ${b}) ÷ (${n} + ${m}) ≈ ${toon(gewogen)}.`, visual);
+    gewogen, hint, `(${rijen.map(([waarde, gewicht]) => gewicht + ' × ' + waarde).join(' + ')}) ÷ (${rijen.map(([, gewicht]) => gewicht).join(' + ')}) ≈ ${toon(gewogen)}.`, visual);
 });
 
 const spreiding = kandidaat('rk.b.029', ['spreidingsbreedte', 'samenvatting'], (tier, variant, trek) => {

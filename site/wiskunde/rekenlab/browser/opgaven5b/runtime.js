@@ -21,7 +21,7 @@ const definities = [
   ['rk.b.023', 'Cirkeldiagrammen interpreteren', ['rk.v.010'], ['Hoek en aandeel', 'Aantal uit aandeel', 'Grotere totalen', 'Ontbrekend aandeel uit het geheel', 'Ontbrekend aandeel met grotere totalen']],
   ['rk.b.024', 'Passende gegevensweergave kiezen', ['rk.b.001'], ['Gegevens weergeven', 'Doel van weergave', 'Meer situaties', 'Ongeschikte weergave herkennen', 'Metende en beschrijvende contexten']],
   ['rk.b.025', 'Misleidende datavoorstellingen', ['rk.b.021'], ['Staaflengte en asbegin', 'Groepsgrootte en aandeel', 'Hogere aantallen', 'Vergelijk percentages en aantallen', 'Conclusie en oorzaak']],
-  ['rk.b.027', 'Gewogen gemiddelde', ['rk.b.026'], ['Twee frequenties', 'Ongelijke groepen', 'Meer waarnemingen', 'Grotere gewichten', 'Nauwkeurige gemiddelden']],
+  ['rk.b.027', 'Gewogen gemiddelde', ['rk.b.026'], ['Twee frequenties', 'Ongelijke groepen', 'Meer waarnemingen', 'Drie gewichten combineren', 'Drie gewichten en afronding']],
   ['rk.b.029', 'Spreidingsbreedte en samenvatting', ['rk.b.028'], ['Kleinste en grootste waarde', 'Mediaan vergelijken', 'Grotere uitschieters', 'Gegevenssamenvatting beoordelen', 'Ruimer waardenbereik']],
 ];
 

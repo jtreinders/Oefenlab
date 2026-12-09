@@ -262,3 +262,30 @@ test('Opslagmaten kunnen in beide richtingen over meerdere voorvoegsels worden o
     assert.equal(check(q, {waarde}).correct, true);
   }
 });
+test('Een hoger gewogen gemiddelde gebruikt alle drie groepen', () => {
+  for (const variant of ['groepen', 'frequenties']) {
+    const q = generate({skillId: 'rk.b.027', variant, tier: 5, seed: 33});
+    const rows = q.data.round4xVisual.tafels[0].rows.map(row => row.slice(-2));
+    assert.equal(rows.length, 3);
+    const waarnemingen = rows.flatMap(([n, aantal]) => Array(aantal).fill(n));
+    const juisteWaarde = (waarnemingen.reduce((a, b) => a + b, 0) / waarnemingen.length).toFixed(2);
+    assert.equal(check(q, {waarde: juisteWaarde}).correct, true);
+  }
+});
+
+test('Algoritmen wisselen op een hogere tier van stap en stoppen vóór een extra optelling', () => {
+  for (const variant of ['doorlopen', 'stopvoorwaarde', 'resultaat']) {
+    const q = generate({skillId: 'rk.b.034', variant, tier: 5, seed: 1});
+    const [start, grens, even, oneven, voorstel] = q.prompt.match(/\d+/g).map(Number);
+    const paar = even + oneven;
+    const eerste = start % 2 ? oneven : even;
+    // Beide stappen zijn oneven, dus iedere twee stappen keren terug naar dezelfde pariteit.
+    const paren = Math.floor((grens - start - 1) / paar);
+    const midden = start + paren * paar;
+    const n = midden + eerste >= grens ? 1 : 2;
+    const eind = n === 1 ? midden + eerste : midden + paar;
+    const waarde = variant === 'doorlopen' ? eind : variant === 'stopvoorwaarde' ? 2 * paren + n : voorstel === eind ? 'Ja' : 'Nee';
+    assert.equal(check(q, {waarde}).correct, true);
+  }
+});
+
