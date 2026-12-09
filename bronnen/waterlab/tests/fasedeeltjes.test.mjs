@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { AANTAL,BAK,fasesBij,maakFaseModel,stelFaseTemperatuur,stapFaseModel,faseBanden,stapRondeLoep } from '../../../site/natuurkunde/waterlab/fasedeeltjes.js';
+import { AANTAL,BAK,fasesBij,maakFaseModel,stelFaseTemperatuur,stapFaseModel,faseBanden,VLOEISTOFLIJN } from '../../../site/natuurkunde/waterlab/fasedeeltjes.js';
 
 function sim(m,seconden){for(let i=0;i<Math.round(seconden*60);i++)stapFaseModel(m,1/60);}
 const afstand=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
@@ -40,11 +40,8 @@ test('Verwarmen en afkoelen behouden de moleculen en blijven binnen de vensterra
     assert.ok(m.deeltjes.every((p,i)=>p===origineel[i]&&Number.isFinite(p.x+p.y+p.h) && p.x>=BAK.x0+8 && p.x<=BAK.x1-8 && p.y>=BAK.y0+8 && p.y<=BAK.y1-8));
   }
 });
-test('Vergrootglas: gas beweegt rechtdoor en kaatst bij het beeldkader',()=>{
-  const p={x:22,y:0,vx:110,vy:0,w:1,h:0};
-  stapRondeLoep([p],.02,25,100,true);
-  assert.equal(p.y,0);
-  assert.ok(p.x>22 && p.vx>0);
-  for(let i=0;i<5;i++)stapRondeLoep([p],.02,25,100,true);
-  assert.ok(p.x<25 && p.vx<0);
+test('Bij 100 °C gescheiden voorbeeld: damp boven de vloeistof, ook na beweging',()=>{
+  const m=maakFaseModel(100);
+  sim(m,5);
+  for(const p of m.deeltjes)assert.ok(p.doel==='gas'?p.y<VLOEISTOFLIJN:p.y>VLOEISTOFLIJN);
 });
