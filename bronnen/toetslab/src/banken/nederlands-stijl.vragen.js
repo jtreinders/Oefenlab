@@ -1,6 +1,6 @@
 /* Vragenbank: Nederlands, woorden en stijl (leerjaar 2)
    Eigen vragen bij de labs Woordvorming, Beeldspraak, Stijlfiguren en Stijlfouten in nederlands/spelling/.
-   Eén leerdoel per lab, zodat Zo leer je dit per leerdoel naar het juiste lab kan linken.
+   Eén leerdoel per lab (ook Stijlfiguren in gedichten in nederlands/stijlfiguren-in-gedichten/), zodat Zo leer je dit per leerdoel naar het juiste lab kan linken.
    Begrippen volgen de uitleg in die labs (vergelijking met of zonder als; metafoor = alleen het beeld).
    Velden: zie banken/LEESMIJ.txt. Geen tekst uit een methode. */
 (function(){
@@ -9,7 +9,7 @@ const W=(id,rtti,ld,q,a,uitleg)=>({id,rtti,ld,type:'woord',q,a:Array.isArray(a)?
 
 TOETSLAB.add({
  id:'nederlands-stijl', vak:'nederlands', titel:'Nederlands: woorden en stijl (leerjaar 2)', jaren:[2], niveaus:['vmbo-gt','havo'],
- omschrijving:'Woordvorming (samenstelling en afleiding), beeldspraak, stijlfiguren en stijlfouten.',
+ omschrijving:'Woordvorming (samenstelling en afleiding), beeldspraak, stijlfiguren, stijlfouten en stijlfiguren in gedichten.',
  foutsoorten:{
   letterlijk:{t:'Je neemt beeldspraak letterlijk',tip:'Vraag je af wat het beeld en het echte ding gemeen hebben.'},
   object:{t:'Je haalt vergelijking en metafoor door elkaar',tip:'Staat het echte ding (het object) er ook bij? Dan is het een vergelijking, ook zonder als.'},
@@ -19,6 +19,7 @@ TOETSLAB.add({
   {id:'beeldspraak',t:'Je kunt een vergelijking, metafoor en personificatie herkennen en uitleggen wat er bedoeld wordt.',lab:L('beeldspraak','Beeldspraak')},
   {id:'stijlfiguren',t:'Je kunt opsomming, opsomming in drieën, drieslag, climax, overdrijving en tegenstelling herkennen.',lab:L('stijlfiguren','Stijlfiguren')},
   {id:'stijlfouten',t:'Je kunt een pleonasme, tautologie en contaminatie herkennen en verbeteren.',lab:L('stijlfouten','Stijlfouten')},
+  {id:'gedichten',t:'Je kunt beeldspraak en stijlfiguren herkennen in een gedicht.',lab:['../nederlands/stijlfiguren-in-gedichten/index.html?tab=uitleg','Oefen dit in het lab Stijlfiguren in gedichten']},
  ],
  vragen:[
  /* ---------- woordvorming ---------- */
@@ -48,6 +49,13 @@ TOETSLAB.add({
  W('st21','T1','stijlfouten','Welk woord kan weg in: “De ballon steeg omhoog.”? Typ het woord.','omhoog','Stijgen gaat altijd omhoog. Omhoog is overbodig.'),
  {id:'st22',rtti:'T2',ld:'stijlfouten',type:'mc',q:'In welke zin staat <b>geen</b> stijlfout?',opts:['Ik kom vast en zeker op je feest.','Het is haast bijna vakantie.','Mijn tas weegt zwaar.'],a:0,vast:1,uitleg:'Vast en zeker is een vaste combinatie: een stijlfiguur. Haast bijna is een tautologie, weegt zwaar een contaminatie.'},
  {id:'st23',rtti:'I',ld:'stijlfouten',type:'mc',q:'Wat is de beste verbetering van: “Hij behoort tot een van de beste spelers.”?',opts:['Hij is een van de beste spelers.','Hij behoort tot een beste speler.','Hij is tot de beste spelers.'],a:0,uitleg:'Hier zijn behoort tot de beste en is een van de beste door elkaar gehaald. Kies één van de twee.'},
+ /* ---------- stijlfiguren in gedichten (strofen uit het publiek domein, moderne spelling) ---------- */
+ {id:'st24',rtti:'R',ld:'gedichten',type:'mc',q:'Welke beeldspraak staat in deze regel van Hélène Swarth?<br><i>De dauwdrup blinkt, de zonne lacht,</i>',opts:['personificatie','vergelijking','metafoor'],a:0,uitleg:'De zon lacht als een mens: personificatie. (Zonne is een oud woord voor zon.)'},
+ {id:'st25',rtti:'T1',ld:'gedichten',type:'mc',q:'Welk stijlfiguur valt op in dit fragment van J.P. Heije?<br><i>Klonk daar niet een jagershoren?<br>Klonk daar niet een paardendraf?<br>Klonk daar niet een hondgeblaf?</i>',opts:['herhaling','tegenstelling','overdrijving'],a:0,uitleg:'Elke regel begint met Klonk daar niet. Dat is herhaling.'},
+ {id:'st26',rtti:'T1',ld:'gedichten',type:'mc',q:'Waarmee wordt de maan vergeleken in deze regel van Hélène Swarth?<br><i>Daar blikkert de maan, als een appel van goud,</i>',opts:['een appel van goud','een lamp','de zon'],a:0,ftag:{1:'letterlijk'},uitleg:'Het woord als laat de vergelijking zien: de maan glanst rond en goud, als een gouden appel.'},
+ {id:'st27',rtti:'T2',ld:'gedichten',type:'mc',q:'Hélène Swarth schrijft over een traan: <i>Een parel van liefde op uw aanschijn.</i> Welke beeldspraak is <i>een parel van liefde</i>?',opts:['metafoor','vergelijking','personificatie'],a:0,ftag:{1:'object'},uitleg:'Alleen het beeld (een parel) staat er. Het object (een traan) moet je zelf bedenken: metafoor.'},
+ {id:'st28',rtti:'T2',ld:'gedichten',type:'mc',q:'Welk stijlfiguur staat in deze regels van Hélène Swarth?<br><i>Haar schoon was uit den hemel,<br>Haar hartje uit de hel.</i>',opts:['tegenstelling','climax','opsomming'],a:0,uitleg:'Hemel en hel staan tegenover elkaar: ze is mooi, maar haar hart is slecht.'},
+ {id:'st29',rtti:'I',ld:'gedichten',type:'mc',q:'Herman Gorter schrijft: <i>Eerst zacht, toen luider en luider</i>. Welk stijlfiguur is dat, en waarom?',opts:['Climax: het geluid wordt steeds sterker.','Tegenstelling: zacht staat tegenover luid.','Herhaling: luider staat er twee keer.'],a:0,uitleg:'Er staat ook een herhaling in, maar het belangrijkste is dat het geluid oploopt: een climax.'},
  ]
 });
 })();

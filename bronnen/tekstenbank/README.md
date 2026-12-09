@@ -163,7 +163,12 @@ bij de vindplaats. Deel-links blijven stabiel via het gedicht-ID.
   proefgelezen transcriptie van een historische druk en verwijs naar de scan
   of naar een tweede instelling die de auteursrechtelijke termijn staaft.
 
-Geen AI-tekst, vertaling of modernisering. Regels en strofen blijven
+Geen AI-tekst, vertaling of modernisering in deze canonieke bestanden.
+Moderne spelling staat apart in `data/gedichten-spelling.json`: alleen voor de
+strofen die het lab *Stijlfiguren in gedichten* gebruikt, per gedicht-ID en
+strofenummer, en alleen de spelling (zoo > zo, tusschen > tussen). Dat bestand
+wordt gemaakt door `bronnen/gedichtenlab/bouw.py`; het origineel blijft de bron.
+Regels en strofen blijven
 gescheiden; titels van naamloze verzen krijgen de eerste regel als zoekingang.
 De opmaak is tekstueel: inspringing wordt waar beschikbaar benaderd,
 typografie en redactionele tekens niet volledig nagebootst. Dit is een

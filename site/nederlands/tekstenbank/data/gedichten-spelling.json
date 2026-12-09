@@ -1,0 +1,201 @@
+{
+ "schema_versie": 1,
+ "toelichting": "Moderne spelling van een aantal strofen uit gedichten-*.json, voor het lab Stijlfiguren in gedichten. Alleen de spelling is aangepast door Oefenlab; woorden, woordvolgorde en ritme zijn gelijk gebleven. De originele tekst in gedichten-*.json blijft de bron.",
+ "fragmenten": [
+  {
+   "gedicht": "NL-gedicht-fd4d218ede9d1b",
+   "strofe": 0,
+   "tekst_modern": "Haar oog was als de morgen,\nZo rein en blauw en zacht.\nHaar oog was als de morgen,\nHaar lokken als de nacht."
+  },
+  {
+   "gedicht": "NL-gedicht-fd4d218ede9d1b",
+   "strofe": 1,
+   "tekst_modern": "Haar mondje was een roosje,\nDoch wekte men haar toorn,\nHaar mondje was een roosje,\nHaar woord een scherpe doorn."
+  },
+  {
+   "gedicht": "NL-gedicht-fd4d218ede9d1b",
+   "strofe": 2,
+   "tekst_modern": "Haar schoon was uit den hemel,\nEen engel leek zij wel.\nHaar schoon was uit den hemel,\nHaar hartje uit de hel."
+  },
+  {
+   "gedicht": "NL-gedicht-822b17cb732953",
+   "strofe": 2,
+   "tekst_modern": "En toch - in de kruinen der bomen\n  Sluimert de westewind;\nGeen blaadje beweegt; en ik sidder\n  Gelijk een verlaten kind."
+  },
+  {
+   "gedicht": "NL-gedicht-822b17cb732953",
+   "strofe": 3,
+   "tekst_modern": "Och! 'k voel mij zo droef en alleenig,\n  Ik beef als een espenblad.\nZo kil en zo grauw is de hemel\n  Zo dor en zo donker mijn pad!"
+  },
+  {
+   "gedicht": "NL-gedicht-c430bc2462dc95",
+   "strofe": 1,
+   "tekst_modern": "En Birdie was vlug als een vogel\nEn zonnig was Sunnie's haar.\nDaar rees in mijn ziel het verlangen:\n- O dat ik een kindeken waar!"
+  },
+  {
+   "gedicht": "NL-gedicht-dbc6b6ad3b1610",
+   "strofe": 0,
+   "tekst_modern": "'t Is avond. De kinderen spelen in 't woud\n  En stoeien, met gloeiende wangen.\nDaar blikkert de maan, als een appel van goud,\n  Aan 't schommelend lover gehangen."
+  },
+  {
+   "gedicht": "NL-gedicht-a27faeb182bb94",
+   "strofe": 3,
+   "tekst_modern": "Gelijk een bevallige zwane,\ntraag zwemmend, vol gratie en vree,\ndoorklieft de zilveren mane\nde zilveren wolkenzee."
+  },
+  {
+   "gedicht": "NL-gedicht-941be1e3e9c159",
+   "strofe": 0,
+   "tekst_modern": "Effengrijze wolkenhemel,\nDof gelijk een wenend oog\nDoor geen plekje blauw verhelderd\nDoor geen straaltje van omhoog."
+  },
+  {
+   "gedicht": "NL-gedicht-214be1023d4a3f",
+   "strofe": 0,
+   "tekst_modern": "Weer heeft de frisse najaarswind\n  De bladers rood gekust,\nGelijk een moeder 't lieve kind\n  Dat in hare armen rust."
+  },
+  {
+   "gedicht": "NL-gedicht-35c1c7a64d92a2",
+   "strofe": 0,
+   "tekst_modern": "Ik wou wel als een vogeltje\n  Zo vliegen en zo springen;\nIk wou wel als een vogeltje\n  Een vrolijk liedje zingen,\nEn iedereen vertelde ik graag,\nDat ik zo vrolijk ben vandaag!"
+  },
+  {
+   "gedicht": "NL-gedicht-21f1e06bfaff9a",
+   "strofe": 0,
+   "tekst_modern": "Gelijk een schaduw grauw, schiet de forel,\nEn schielijk, uit den zwarten nacht der stenen,\nEn ijlt den bergstroom ver vooruit, verdwenen\nIn 't rimplend zonlicht, dat daar flikkert schel."
+  },
+  {
+   "gedicht": "NL-gedicht-3751c92a9b329a",
+   "strofe": 1,
+   "tekst_modern": "Daar zwerven een knaap en een meisje,\nzo blond en zo jong als de mei,\nmet wangen als blozende rozen\nen popelend hart, door de wei"
+  },
+  {
+   "gedicht": "NL-gedicht-3751c92a9b329a",
+   "strofe": 2,
+   "tekst_modern": "Haar mondje, zo rood als een meikers,\nbekoort hem en lokt hem zo lang....\nNauw raken zijn schuchtere lippen\nhet perzikdons van haar wang."
+  },
+  {
+   "gedicht": "NL-gedicht-f002d5f3e8245a",
+   "strofe": 2,
+   "tekst_modern": "Uwe ogen zijn blauw als de hemel, o kind,\n  Uw lokken zijn blond als het koren.\nO geef mij het purperen golvende lint\nDat losjes uw waaiende haren omwindt\n  En zweeft langs uw hals, den ivoren!"
+  },
+  {
+   "gedicht": "NL-gedicht-e1726baf5c64f3",
+   "strofe": 0,
+   "tekst_modern": "De heide is maar stil,\nhet overal vol licht,\nen als een zilverspil\nhet zonnelicht;"
+  },
+  {
+   "gedicht": "NL-gedicht-1ae460d74b57c2",
+   "strofe": 0,
+   "tekst_modern": "Het is weeblekerig grijs,\nhet regent wat,\nde wind zingt een arme wijs,\nde daken zijn nat."
+  },
+  {
+   "gedicht": "NL-gedicht-1728912846aaa0",
+   "strofe": 0,
+   "tekst_modern": "De dauwdrup blinkt, de zonne lacht,\nseringen bloeien om mij heen.\n- Ik heb gewaakt den gansen nacht.\nNu blauwt de morgen... en ik ween -"
+  },
+  {
+   "gedicht": "NL-gedicht-eb7a763c29546f",
+   "strofe": 2,
+   "tekst_modern": "De zonne kust mij warmer dan uw lippen;\nde sterren glanzen aan de blauwe bogen,\nmet meerder liefdestralen dan uwe ogen."
+  },
+  {
+   "gedicht": "NL-gedicht-d84c003046817a",
+   "strofe": 2,
+   "tekst_modern": "Doch immer streeft de jonge boom ten hogen.\nHoog is zijn moed, zijn kruin blijft ongebogen.\nDe wouden wuiven en de zonne lacht."
+  },
+  {
+   "gedicht": "NL-gedicht-a188b5858ecbf7",
+   "strofe": 0,
+   "tekst_modern": "De Nacht week in het woud, en, bij haar vluchten,\nHeeft ze op struweel en bloem een dauwkristal\nGeweend, dat glinstert in de zon, en zuchten\nLuwt ze uit het woud, langs berg en beemd en dal;"
+  },
+  {
+   "gedicht": "NL-gedicht-1f453100d43888",
+   "strofe": 1,
+   "tekst_modern": "De wind, die afscheid neemt, kust de platanen,\nEn rept de wiek, nu hij de kim ontwaart,\nDie zich aan blauwe duisternissen paart,\nEn berg en bos en zonneglans ziet tanen."
+  },
+  {
+   "gedicht": "NL-gedicht-79505e162aac0a",
+   "strofe": 1,
+   "tekst_modern": "Stil! hoor hoe tussen witte wolken, zwanen\nop 't blauwe luchtmeer, schel de leeuwrik fluit!\nZie! de aarde weent van zaal'ge ontroering; tranen\nbesproeien 't lover, trillend als een bruid."
+  },
+  {
+   "gedicht": "NL-gedicht-f8105a26b13148",
+   "strofe": 2,
+   "tekst_modern": "En vroeger, als de zonne scheen\n  Op heuvel, bos en akker,\nDan riep zij met haar gouden kus\n  Weer duizend dromen wakker."
+  },
+  {
+   "gedicht": "NL-gedicht-1e0cab37ed5309",
+   "strofe": 1,
+   "tekst_modern": "- Zo schoon als een lach om een ernstigen mond\n  Kan niets, dan misschien wel een traan zijn.\nDaar schitterde, wen ik mijn glimlach u zond,\n  Een parel van liefde op uw aanschijn."
+  },
+  {
+   "gedicht": "NL-gedicht-4c2cf6eec8c9b5",
+   "strofe": 1,
+   "tekst_modern": "Onder 't hermelijn\n  Van den koningsmantel,\nOnder 't hermelijn\n  Zou daar wel een koning zijn?"
+  },
+  {
+   "gedicht": "NL-gedicht-9df68f048464de",
+   "strofe": 0,
+   "tekst_modern": "Haasje zat in 't rijpend koren,\n  Knabblend aan het groene kruid; -\n  Haasje, haasje! kijk wat uit,\nKlonk daar niet een jagershoren?\n  Klonk daar niet een paardendraf?\n  Klonk daar niet een hondgeblaf?"
+  },
+  {
+   "gedicht": "NL-gedicht-0b5be7ebf45743",
+   "strofe": 1,
+   "tekst_modern": "Wat was het eten vreeslijk duur,\n  Wat was het drinken schraaltjes;\nWat was het buiten bitter guur,\n  Wat was er binnen weinig vuur,\n  Wat was de plunje kaaltjes."
+  },
+  {
+   "gedicht": "NL-gedicht-20e9c8eef7dae4",
+   "strofe": 0,
+   "tekst_modern": "Wie niet sterk is, kan wijs zijn,\nWie niet mooi is, kan lief zijn,\nWie niet rijk is, kan braaf zijn."
+  },
+  {
+   "gedicht": "NL-gedicht-7c7a09221ccdbb",
+   "strofe": 0,
+   "tekst_modern": "Schat in de beurs, is prachtig,\nSchat in het hoofd, is krachtig,\nSchat in het hart, waarachtig!"
+  },
+  {
+   "gedicht": "NL-gedicht-a44377756f3dd7",
+   "strofe": 3,
+   "tekst_modern": "Met éénen kus der lente is wat mij griefde\nverdwenen - en, gelovig als een kind,\nomhels ik lucht en licht en geur en wind."
+  },
+  {
+   "gedicht": "NL-gedicht-5c984b9b4d3dea",
+   "strofe": 2,
+   "tekst_modern": "Kindren, brand je hartjes niet!\nDat zou 'k nog het ergste vinden,\n  Kleine vrinden!\nDat geeft vlekken, bruin en zwart,\nDat geeft plekken, ruw en hard,\nDat geeft eeuw'ge rouw en smart."
+  },
+  {
+   "gedicht": "NL-gedicht-c2958ef727e182",
+   "strofe": 0,
+   "tekst_modern": "  Vroeg op, vroeg op, in alle ding,\nDat maakt een domme tot een wijze,\n  Dat maakt aanzienlijk van gering,\nDat maakt een jongling van een grijze,\n  Een grijsaard van een jongeling."
+  },
+  {
+   "gedicht": "NL-gedicht-4cd82413e2b085",
+   "strofe": 2,
+   "tekst_modern": "Nedrig van buiten, maar rijk in uw borst,\nZijt ge, zoet Holland! door duinen omschorst;\nWat u belaag' op den vloed of op 't land,\nZwichte, als de golven voor 't schuttende zand!"
+  },
+  {
+   "gedicht": "NL-gedicht-336c0149e9c446",
+   "strofe": 1,
+   "tekst_modern": "Eerst zacht, toen luider en luider,\nals de wind die uit het zuid'er\nopsteekt — mijn hart doet pijn,\nbetraand mijn ogenschijn."
+  },
+  {
+   "gedicht": "NL-gedicht-1880a021b6f591",
+   "strofe": 0,
+   "tekst_modern": "Dat ik mijn hoofd mocht aan uw boezem vlijen,\nEn zalig zijn als een onschuldig kind,\nEn duizendmaal met blijden blik belijden,\nDat gij, Mathilde, mij bezielt, bezint;"
+  },
+  {
+   "gedicht": "NL-gedicht-e76d9ece175feb",
+   "strofe": 7,
+   "tekst_modern": "naar het geboren\nworden geluiden als een droom —\nEn de wereld horen\nen de wind horen\nen het zonlicht horen\nen de nacht horen"
+  },
+  {
+   "gedicht": "NL-gedicht-0a9eed954cbff9",
+   "strofe": 0,
+   "tekst_modern": "Al te goed, is buurmans gek,\nAl te mild, dat geeft gebrek,\nAl te wijs, dat koldert ras;\n't Beste, dat is: net van pas!"
+  },
+  {
+   "gedicht": "NL-gedicht-3fba5418acbba8",
+   "strofe": 0,
+   "tekst_modern": "En dwarlend dalen witte, wilde vlokken\nIn 't hart der blanke bloem, te vroeg ontsloten.\nIn 't hart der blanke bloem, te vroeg ontsloten.\nDe sneeuwjacht geselt wreed haar jonge loten;\nZij voelt zich diep, tot in haar wortels, schokken."
+  }
+ ]
+}

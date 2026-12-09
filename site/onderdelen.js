@@ -214,6 +214,14 @@ window.ONDERDELEN = [
 
   {
     vak: "nederlands", onderwerp: "lezen",
+    titel: "Stijlfiguren in gedichten", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "De zonne lacht, hemel en hel: zoek beeldspraak en stijlfiguren in echte oude gedichten. In moderne spelling, met het origineel ernaast.",
+    plaatje: "img/stijlfiguren-in-gedichten.jpg",
+    bestand: "nederlands/stijlfiguren-in-gedichten/index.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "lezen",
     titel: "Tekstverbanden", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
     tekst: "Daardoor of want, maar of dus? Herken tekstverbanden aan signaalwoorden en zoek de hoofd- en bijzaken in een tekst.",
     plaatje: "img/tekstverbanden.jpg",
