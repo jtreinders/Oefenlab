@@ -221,3 +221,34 @@ test('Een oude 2.26.0-meetreeks hervat en registreert nieuwe antwoorden in haar 
   assert.notEqual(a.variant, b.variant);
   assert.equal(practice.learner.skills[skillId].history[0].generatorVersion, '2.26.0');
 });
+
+test('Instrumenten hebben ook bij kleine metingen een mogelijk meetbereik', () => {
+  const nieuweUitkomsten = new Set();
+  const decimaal = s => Number(s.replace(',', '.'));
+  for (let seed = 0; seed < 100; seed++) {
+    const q = generate({skillId: 'rk.m.010', variant: 'vorm-b', tier: 5, seed});
+    const {b, budget, tools} = q.data.instruments;
+    const waarden = tools.flatMap(tool => {
+      const [min, max, stap, fout] = [tool.min, tool.max, tool.step, tool.error].map(decimaal);
+      assert.ok(max - min >= stap);
+      const grens = Math.round(100 * (stap + 2 * fout)) / 100;
+      nieuweUitkomsten.add(max >= decimaal(b));
+      return [grens, Number(max >= decimaal(b)), Number(grens <= decimaal(budget))];
+    });
+    assert.equal(check(q, waarden.join(';')).correct, true);
+  }
+  assert.deepEqual(nieuweUitkomsten, new Set([true, false]));
+});
+
+test('Bij gelijke oppervlakte of omtrek verraadt de keuzevolgorde het tegenvoorbeeld niet', () => {
+  const posities = new Set();
+  for (let seed = 0; seed < 24; seed++) {
+    const q = generate({skillId: 'rk.m.016', variant: 'tegenvoorbeeld', seed});
+    const [a, b, c, d] = q.prompt.match(/\d+/g).map(Number);
+    assert.ok(a * b === c * d ? a + b !== c + d : a + b === c + d);
+    const conclusie = a * b === c * d ? 'Hun omtrek verschilt.' : 'Hun oppervlakte verschilt.';
+    assert.equal(check(q, {waarde: conclusie}).correct, true);
+    posities.add(q.data.fields[0].options.indexOf(conclusie));
+  }
+  assert.ok(posities.size > 1);
+});

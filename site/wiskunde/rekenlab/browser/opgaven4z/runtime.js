@@ -29,8 +29,8 @@ export const meetkundePolicies = Object.fromEntries(meetkundeRows.map(({ id, var
   id, { minContents: 4, minStructures: 2, allowedStructures: variants },
 ]));
 
-export function makeMeetkundeQuestion(id, tier, variant, trek) {
-  return maakVeldOpgave(makers.get(id), tier, variant, trek, ['rk.m.009', 'rk.m.024'].includes(id) ? 1 : 0);
+export function makeMeetkundeQuestion(id, tier, variant, trek, herzien) {
+  return maakVeldOpgave(makers.get(id), tier, variant, trek, ['rk.m.009', 'rk.m.024'].includes(id) ? 1 : 0, herzien);
 }
 
 export function maakVeldOpgave(maker, tier, variant, trek, contextComplexity, herzien) {
