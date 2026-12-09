@@ -64,3 +64,26 @@ test('De begrensde meetvragen zijn oplosbaar vanuit de leerlingweergave',()=>{
   }
  }
 });
+
+test('Een meetvraag beoordeelt de gekozen grootheid en eenheid afzonderlijk',()=>{
+ for(const tier of [1,3,5]){
+  const q=generate({skillId:'rk.m.001',tier,seed:42});
+  const goed=oplossing(publicQuestion(q));
+  assert.deepEqual(Object.keys(goed),['grootheid','eenheid']);
+  for(const field of q.data.fields){
+   const fout=field.options.find(option=>option!==goed[field.id]);
+   const beoordeling=check(q,{...goed,[field.id]:fout});
+   assert.equal(beoordeling.correct,false);
+   assert.ok(beoordeling.fieldFeedback[field.id]);
+  }
+  assert.ok(check(q,goed).correct);
+ }
+});
+
+test('Generator 2.26.0 toont dezelfde eerdere grootheid- en eenheidsvragen',()=>{
+ const hash=createHash('sha256');
+ for(const variant of ['grootheid','eenheid'])for(const tier of [1,3,5]){
+  hash.update(JSON.stringify(generate({skillId:'rk.m.001',variant,tier,seed:123456789,generatorVersion:'2.26.0'}))+'\n');
+ }
+ assert.equal(hash.digest('hex'),'1a78dd4a4f001f22079cc52e35e55af81a2ad08c806068ab5caff14f3eda95d0');
+});
