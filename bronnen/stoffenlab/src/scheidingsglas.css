@@ -1,0 +1,12 @@
+/* Op een telefoon moeten ook de onderschriften en de aansluitingen leesbaar blijven. */
+.duo2:has(>.svgwrap:first-child [data-proefbeeld]){grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}
+.duo2:has(>.svgwrap:last-child [data-proefbeeld]):not(:has(>.svgwrap:first-child [data-proefbeeld])){grid-template-columns:minmax(0,1fr) minmax(0,1.55fr)}
+#scheidings-zoom{display:none;margin:8px 10px 0;min-height:44px}
+.viewer-card:has(#view .duo2 [data-proefbeeld]) #scheidings-zoom{display:inline-flex;align-items:center}
+.viewer-card[data-opstelling-groot]:has(#view .duo2 [data-proefbeeld]) #view{height:clamp(265px,36vw,410px)}
+.viewer-card[data-opstelling-groot] #view .duo2:has([data-proefbeeld]){grid-template-columns:minmax(0,1fr)}
+.viewer-card[data-opstelling-groot] .duo2:has([data-proefbeeld])>.svgwrap:not(:has([data-proefbeeld])){display:none}
+.viewer-card[data-opstelling-groot] .duo2 .svgwrap svg[data-proefbeeld]{max-height:100%}
+/* Een expliciete beschikbare hoogte voorkomt afsnijden in geneste rastervakken. */
+#view:has(.duo2 [data-proefbeeld]){grid-template-rows:minmax(0,1fr)}
+.duo2:has([data-proefbeeld]),.duo2:has([data-proefbeeld])>.svgwrap{grid-template-rows:minmax(0,1fr);min-height:0}

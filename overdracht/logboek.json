@@ -4832,5 +4832,24 @@
     "bewijsbestanden": [
       "nederlands/stijlfiguren-in-gedichten/index.html"
     ]
+  },
+  {
+    "id": "scheidingsmethoden-glaswerk",
+    "publicatiedatum": null,
+    "titel": "Scheidingsmethoden: duidelijkere proefopstellingen",
+    "omschrijving": "Bekijk hoe het filtraat in de opvangkolf komt en volg bij destilleren de damp door de waterkoeler. Je kunt daarnaast nog steeds op de deeltjes inzoomen.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/scheidingslab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1211
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/scheidingslab.html"
+    ]
   }
 ]
