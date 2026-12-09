@@ -549,6 +549,22 @@ window.ONDERDELEN = [
   },
 
   {
+    vak: "nederlands", onderwerp: "formuleren",
+    titel: "Zinsopbouw en zinslengte", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "OPA, APO, POA of PA? Enkelvoudig of samengesteld? Varieer in je zinnen. Leerjaar 2.",
+    plaatje: "img/nederlands-zinsopbouw.jpg",
+    bestand: "nederlands/spelling/zinsopbouw.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "formuleren",
+    titel: "Beter formuleren", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Synoniemen, voorbeelden en woorden die bij elkaar horen: schrijf prettig leesbare zinnen. Leerjaar 2.",
+    plaatje: "img/nederlands-beter-formuleren.jpg",
+    bestand: "nederlands/spelling/beter-formuleren.html"
+  },
+
+  {
     vak: "nederlands", onderwerp: "spelling",
     titel: "Leenwoorden", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
     tekst: "Back-up, babysitter, café of hotel: oefen de spelling van leenwoorden. Leerjaar 2.",

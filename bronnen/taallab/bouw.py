@@ -122,6 +122,8 @@ LABS = [
     ('nederlands', 'verwijswoorden', 'Formuleren', 'Verwijswoorden', 'die, dat, deze, dit', 'Oefen de verwijswoorden die, dat, deze en dit: waar wijst het woord naar terug? Met uitleg en drie stappen.'),
     ('nederlands', 'trappen-van-vergelijking', 'Formuleren', 'Trappen van vergelijking', 'groter dan, even groot als', 'Oefen de trappen van vergelijking en het gebruik van als en dan. Met uitleg en drie stappen.'),
     ('nederlands', 'volledige-zinnen', 'Formuleren', 'Volledige zinnen', 'onderwerp en persoonsvorm', 'Oefen het schrijven van volledige zinnen met een onderwerp en een persoonsvorm. Met uitleg en drie stappen.'),
+    ('nederlands', 'zinsopbouw', 'Formuleren', 'Zinsopbouw en zinslengte', 'OPA, APO, POA, PA', 'Oefen variatie in zinnen: herken de zinsvolgorde OPA, APO, POA of PA, enkelvoudige en samengestelde zinnen, en verbind korte zinnen. Leerjaar 2. Met uitleg en drie stappen.'),
+    ('nederlands', 'beter-formuleren', 'Formuleren', 'Beter formuleren', 'synoniemen, voorbeelden, wat bij elkaar hoort', 'Oefen beter formuleren: synoniemen, voorbeelden aankondigen en woorden die bij elkaar horen bij elkaar zetten. Leerjaar 2. Met uitleg en drie stappen.'),
 ]
 GROEPEN = ['Werkwoorden', 'Woordsoorten', 'Zinsbouw', 'Werkwoordspelling', 'Woorden en zinnen', 'Formuleren', 'Woorden en stijl']
 
