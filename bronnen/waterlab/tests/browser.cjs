@@ -96,6 +96,12 @@ const srv = http.createServer((q, s) => { const p = path.join(ROOT, decodeURICom
       await p.locator('#left select').first().selectOption('neerslag'); await p.waitForTimeout(600); d = await drie();
       if (d.m !== '2d') fout.push(`${w}: 3D blijft aan bij neerslag`);
     }
+    await p.goto(`${BASE}?tab=vrij&onderdeel=fasen`);
+    await p.locator('[data-fasen-beeld="deeltjes"]').click();
+    await p.locator('#fase-temperatuur').fill('100');
+    await p.locator('[data-fasebak-oppervlak]').waitFor({state:'attached'});
+    const fasen=await p.locator('[data-waterbeeld="fasebak"]').getAttribute('data-fasen');
+    if(fasen!=='vloeibaar gas'||await p.locator('[data-deeltje]').count()!==36) fout.push(`${w}: vergelijkingsbak mist zichtbare vloeistof en damp`);
     await p.close();
   }
   await b.close(); srv.close();
