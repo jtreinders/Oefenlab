@@ -198,11 +198,17 @@ const gewogen = kandidaat('rk.b.027', ['frequenties', 'groepen'], (tier, variant
     gewogen, hint, `(${rijen.map(([waarde, gewicht]) => gewicht + ' × ' + waarde).join(' + ')}) ÷ (${rijen.map(([, gewicht]) => gewicht).join(' + ')}) ≈ ${toon(gewogen)}.`, visual);
 });
 
-const spreiding = kandidaat('rk.b.029', ['spreidingsbreedte', 'samenvatting'], (tier, variant, trek) => {
+const spreiding = kandidaat('rk.b.029', ['spreidingsbreedte', 'samenvatting'], (tier, variant, trek, herzien) => {
   const basis = trek(8, 24 + tier * 5);
   const uitbijter = basis + trek(14, 20 + tier * 6);
-  const a = shuffle([basis - 3, basis - 1, basis, basis + 1, uitbijter], trek);
-  const b = shuffle([basis - 2, basis - 1, basis, basis + 1, basis + 2], trek);
+  const breed = shuffle([basis - 3, basis - 1, basis, basis + 1, uitbijter], trek);
+  const smal = shuffle([basis - 2, basis - 1, basis, basis + 1, basis + 2], trek);
+  const omgekeerd = herzien && trek(0, 1) === 1;
+  const [a, b] = omgekeerd ? [smal, breed] : [breed, smal];
+  if (herzien && tier >= 4 && trek(0, 1) === 1) {
+    const verschil = trek(1, 5);
+    for (let i = 0; i < b.length; i++) b[i] += verschil;
+  }
   const [naam, eenheid] = kies(trek, [['Wachttijd', 'min'], ['Dagelijkse opbrengst', 'euro'], ['Afstand per rit', 'km']]);
   const visual = tabellen(table(naam, ['Meting', 'Reeks A (' + eenheid + ')', 'Reeks B (' + eenheid + ')'],
     a.map((waarde, i) => [i + 1, waarde, b[i]])));
@@ -214,6 +220,28 @@ const spreiding = kandidaat('rk.b.029', ['spreidingsbreedte', 'samenvatting'], (
       getalVeld('Spreidingsbreedte in ' + eenheid, 'Trek het kleinste getal af van het grootste.'),
       Math.max(...reeks) - Math.min(...reeks), hint,
       `${Math.max(...reeks)} − ${Math.min(...reeks)} = ${Math.max(...reeks) - Math.min(...reeks)} ${eenheid}.`, visual);
+  }
+  if (herzien) {
+    const mediaan = reeks => [...reeks].sort((x, y) => x - y)[2];
+    const breedte = reeks => Math.max(...reeks) - Math.min(...reeks);
+    const mediaanA = mediaan(a), mediaanB = mediaan(b);
+    const breedteA = breedte(a), breedteB = breedte(b);
+    const opties = [
+      'De medianen zijn gelijk.','De mediaan van B is hoger.',
+    ];
+    const spreidingOpties = ['A heeft de grootste spreidingsbreedte.', 'B heeft de grootste spreidingsbreedte.'];
+    const hint = 'Sorteer beide reeksen om de middelste waarden te vinden. Trek per reeks ook het minimum af van het maximum.';
+    return {
+      prompt: 'Welke samenvatting past bij de twee reeksen?',
+      velden: [
+        keuze('mediaan', 'Mediaan vergelijken', hint, shuffle(opties, trek)),
+        keuze('spreiding', 'Spreidingsbreedte vergelijken', hint, shuffle(spreidingOpties, trek)),
+      ],
+      oplossingen: {mediaan: opties[Number(mediaanA !== mediaanB)], spreiding: spreidingOpties[Number(breedteA < breedteB)]},
+      hints: [hint], signalen: [variant],
+      uitleg: `De medianen zijn ${mediaanA} en ${mediaanB} ${eenheid}. De spreidingsbreedten zijn ${breedteA} en ${breedteB} ${eenheid}.`,
+      visual,
+    };
   }
   const opties = [
     'Dezelfde mediaan, maar A heeft een grotere spreidingsbreedte.',

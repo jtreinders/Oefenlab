@@ -318,3 +318,17 @@ test('Kaartkansen oefenen op niveau 3 meerdere gunstige aantallen', () => {
   }
   assert.ok(uitkomsten.size >= 4);
 });
+
+test('Spreidingsvragen wisselen welke reeks breder is en kunnen verschillende medianen hebben', () => {
+  const uitkomsten = new Set();
+  for (let seed = 0; seed < 32; seed++) {
+    const q = generate({skillId:'rk.b.029', variant:'samenvatting', tier:5, seed});
+    const rows = q.data.round4xVisual.tafels[0].rows;
+    const [a,b] = [1,2].map(i => rows.map(row => row[i]).sort((x,y) => x-y));
+    const mediaan = a[2] === b[2] ? 'De medianen zijn gelijk.' : 'De mediaan van B is hoger.';
+    const reeks = a.at(-1)-a[0] > b.at(-1)-b[0] ? 'A' : 'B';
+    assert.equal(check(q, {mediaan, spreiding: reeks + ' heeft de grootste spreidingsbreedte.'}).correct, true);
+    uitkomsten.add(mediaan+reeks);
+  }
+  assert.equal(uitkomsten.size, 4);
+});
