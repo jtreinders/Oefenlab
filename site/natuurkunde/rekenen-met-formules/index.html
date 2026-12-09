@@ -70,6 +70,10 @@ table.kaart td.f{font-weight:700;white-space:nowrap;font-variant-numeric:tabular
 .step .fb ul{margin:4px 0 0;padding-left:1.2em}
 .opt.vink{display:inline-flex;align-items:center;gap:6px}
 .opt.vink input{width:20px;height:20px;accent-color:var(--vak)}
+.onderwerpen{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:4px 12px;margin:4px 0 0;padding:0;border:0}
+.onderwerpen label{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}
+.onderwerpen input{width:22px;height:22px;flex:none;accent-color:var(--vak)}
+.ondknoppen{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .opt[aria-pressed="true"]{border-color:var(--vak);background:var(--wash)}
 .plan{margin-bottom:8px}
 .sym{font-weight:700;padding:0 .12em;border-radius:4px}
@@ -119,7 +123,7 @@ table.kaart td.f{font-weight:700;white-space:nowrap;font-variant-numeric:tabular
     <p><b>Rekeneenheden.</b> Standaard rekent het lab met SI-eenheden. Uitzonderingen zoals in de vmbo-Binas: dichtheid bij vmbo met g, cm³ en g/cm³; energievragen in kWh met kW en h; warmte bij kader en gl/tl met de massa in gram, omdat c in de kgt-Binas in J/(g·K) staat (een massa in kg moet dus eerst naar g). Bij rendement reken je met de twee energieën in dezelfde eenheid. De ja/nee-vraag bij Berekening noemt steeds de eenheden waarmee je in die opgave rekent.</p>
     <p><b>Stofgegevens.</b> Dichtheid van metalen: basis tabel 13 en kgt tabel 15 (g/cm³), havo/vwo tabel 8 (10³ kg/m³; lood 11,3 en tin 7,31 in plaats van 11,35 en 7,28). Soortelijke warmte: kgt tabel 15 (vaste stoffen) en 16 (vloeistoffen) in J/(g·K), havo/vwo tabel 8 (metalen) en 11 (vloeistoffen) in 10³ J/(kg·K).</p>
     <p><b>Schrijfwijze per Binas.</b> Warmte: kgt Q = m · c · (T<sub>e</sub> − T<sub>b</sub>), havo/vwo Q = c · m · ΔT. Bewegingsenergie: kgt E<sub>k</sub> = 0,5 · m · v², havo/vwo E<sub>k</sub> = ½ · m · v². Rendement: basis E<sub>nuttig</sub> en E<sub>totaal</sub>, kgt E<sub>af</sub> en E<sub>op</sub>, havo/vwo E<sub>nuttig</sub> en E<sub>in</sub>. Binas havo/vwo schrijft η = E<sub>nuttig</sub> / E<sub>in</sub> zonder × 100%; het lab vraagt het rendement op elk niveau in procenten en zet daarom × 100% achter de formule. Zwaarte-energie heet in de kgt-Binas E<sub>p</sub> (met E<sub>z</sub> erachter); het lab gebruikt E<sub>z</sub>.</p>
-    <p><b>Vrij proberen.</b> Geen score. De leerling kiest een onderwerp en krijgt een vraag. Hij schrijft alle vijf stappen zelf op: gegevens als grootheid, getal en eenheid (ook in een omgerekende eenheid goed), het gevraagde met eenheid, de formule (kiezen en kiezen wat links staat), de berekening en het antwoord. Met <i>Laat zien</i> vult het lab één stap in; zo kan de leerling begeleid inoefenen. Aan het eind staat hoeveel stappen hij zelf deed.</p>
+    <p><b>Vrij proberen.</b> Geen score. De leerling vinkt een of meer onderwerpen aan (niets aangevinkt = alles door elkaar) en krijgt een vraag. De keuze blijft bewaard. Hij schrijft alle vijf stappen zelf op: gegevens als grootheid, getal en eenheid (ook in een omgerekende eenheid goed), het gevraagde met eenheid, de formule (kiezen en kiezen wat links staat), de berekening en het antwoord. Met <i>Laat zien</i> vult het lab één stap in; zo kan de leerling begeleid inoefenen. Aan het eind staat hoeveel stappen hij zelf deed.</p>
     <p><b>Formule en plan (Vrij proberen).</b> De leerling werkt vanuit het gevraagde: eerst de formule met de gevraagde grootheid, dan aanvinken welke grootheden hij nog niet kent, dan per onbekende kiezen waar hij die vandaan haalt (een andere formule, Binas of de tekst). Bij Binas kiest hij de tabel en vult hij waarde en eenheid in; elk niveau heeft zijn eigen tabelnummers (g: basis en kgt tabel 1, havo/vwo tabel 7A of 30; geluidssnelheid: basis tabel 1 of 20, kgt tabel 1 of 27, havo/vwo tabel 15A). Bij havo en vwo vraagt het lab altijd welke grootheden onbekend zijn, ook als het antwoord "geen" is. Per taak is er een knop Laat zien.</p>
     <p><b>Opgaven per niveau.</b> vmbo-basis krijgt korte opgaven, soms met een duidelijk overbodig gegeven. Vanaf kader hebben de opgaven een inleidende zin en meestal een afleider die er echt bij zou kunnen horen: een tweede tijd, afstand of massa, of een maximumsnelheid. Afleiders zijn zo gekozen dat ze niet in strijd zijn met de natuurkunde van de opgave.</p>
     <p><b>Symbolen en namen.</b> In de keuzelijsten staan alleen de symbolen, zoals in een formule. De namen erbij zijn extra hulp: standaard aan bij vmbo-basis, uit bij de andere niveaus (de leerling kan het aanzetten). Op het rekenblad en bij afgeronde stappen zijn de symbolen gemarkeerd: gegeven (blauw, onderstreept), gevraagd (vakkleur, omkaderd, altijd vooraan in de formule) en tussenuitkomst (paars, gestreept onderstreept).</p>
@@ -201,7 +205,7 @@ const isB7=()=>K.niveau(NV).binas==='b7';
 const examenAan=()=>isB7()&&EXAMEN;
 const zichtbaar=l=>l.fam==='mix'||(K.beschikbaar(l.fam,NV)&&(!examenAan()||K.isExamen(l.fam,NV)));
 function examenKeuze(){return isB7()?`<label class="namenkeuze" for="examen"><input type="checkbox" id="examen" ${EXAMEN?'checked':''}> Alleen examenformules (Binas tabel 35, kolom havo/vwo${NV==='vwo'?' en vwo':''})</label>`:'';}
-function koppelExamen(){const c=$('#examen');if(c)c.onchange=()=>{EXAMEN=c.checked;bewaar('examen',EXAMEN);if(examenAan()&&VONDERWERP!=='mix'&&!K.isExamen(VONDERWERP,NV)){VONDERWERP='mix';VR=null;}render();};}
+function koppelExamen(){const c=$('#examen');if(c)c.onchange=()=>{EXAMEN=c.checked;bewaar('examen',EXAMEN);if(examenAan()&&VR&&!K.isExamen(VR.q.familie,NV))VR=null;render();};}
 const geenExamenLabel=fam=>isB7()&&fam!=='mix'&&!K.isExamen(fam,NV)?' <span class="small">(geen examenformule)</span>':'';
 const ROUND_LEN=6,MASTER=5,SUPPORT=['full','medium','none'],SUP_LABEL={full:'Met hulp',medium:'Minder hulp',none:'Zelfstandig'};
 let PROG=lees('voortgang',{}),R=null,Q=null;
@@ -597,10 +601,15 @@ function planKoppel(q){
 // Geen score. De leerling kiest een onderwerp en krijgt een vraag. Per stap vult hij alles zelf in.
 // Met "Laat zien" vult het lab die stap in: zo kun je begeleid inoefenen.
 const STAPNAAM=['Gegeven','Gevraagd','Formule','Berekening','Antwoord'];
-let VR=null,VONDERWERP=lees('vrij-onderwerp','mix');
+let VR=null;
+// Gekozen onderwerpen in Vrij proberen. Leeg = alles door elkaar. (Oude opslag: één onderwerp als tekst.)
+let VKEUZE=(()=>{const v=lees('vrij-onderwerpen',null);if(Array.isArray(v))return v;const oud=lees('vrij-onderwerp','mix');return oud&&oud!=='mix'?[oud]:[];})();
+const kiesbaar=()=>K.FAMILIES.filter(f=>K.beschikbaar(f.id,NV)&&(!examenAan()||K.isExamen(f.id,NV)));
+const ondTekst=()=>{const k=vrijKeuze();return k==='mix'?'Niets aangevinkt: je krijgt vragen uit alle onderwerpen door elkaar.':k.length===1?'Je krijgt vragen over één onderwerp. Klik op Nieuwe vraag.':`Je krijgt vragen uit ${k.length} onderwerpen door elkaar. Klik op Nieuwe vraag.`;};
+const vrijKeuze=()=>{const ids=kiesbaar().map(f=>f.id);const k=VKEUZE.filter(id=>ids.includes(id));return k.length?k:'mix';};
 const legeRij=()=>({g:'',w:'',e:''});
 function vrijNieuw(){
-  const q=K.maakVraag(VONDERWERP,NV,{examen:examenAan()});
+  const q=K.maakVraag(vrijKeuze(),NV,{examen:examenAan()});
   VR={q,stap:0,rijen:[legeRij(),legeRij()],gevr:{g:'',e:''},formules:[{f:'',onb:''}],B:nieuweBer(),P:null,ant:{w:'',e:''},getoond:[],klaar:false};
   vorigeTot=0;
 }
@@ -620,10 +629,13 @@ function renderVrij(){
   const q=VR.q,b=BN(),bk=K.niveau(NV).binas,dis=i=>(i<VR.stap||VR.klaar)?'disabled':'';
   let h=`<section class="card"><div class="kop"><h2>Vrij proberen</h2>
       <details class="info"><summary aria-label="Hoe werkt dit?"><span aria-hidden="true">?</span></summary><div><p>Je krijgt een vraag. Schrijf zelf de vijf stappen op: gegeven, gevraagd, formule, berekening en antwoord. Na elke stap klik je op <b>Controleer</b>. Lukt het niet? Met <b>Laat zien</b> vult het lab die stap voor je in. Er is geen score.</p></div></details></div>
-    <p>Hier is geen score. Kies een onderwerp en werk de vraag helemaal zelf uit, stap voor stap.</p>${namenSchakelaar()}${examenKeuze()}
-    <div class="pick"><div class="picklabel">Kies een onderwerp</div>
-      <div class="pickrow"><select id="vond" aria-label="Onderwerp">${[['mix','Alles door elkaar'],...K.FAMILIES.filter(f=>K.beschikbaar(f.id,NV)&&(!examenAan()||K.isExamen(f.id,NV))).map(f=>[f.id,f.titel+(isB7()&&!K.isExamen(f.id,NV)?' (geen examenformule)':'')])].map(([v,t])=>`<option value="${v}" ${v===VONDERWERP?'selected':''}>${t}</option>`).join('')}</select>
-      <button type="button" class="btn" id="vnieuw" style="min-width:auto;padding:0 16px;font-size:1rem">Nieuwe vraag</button></div></div>
+    <p>Hier is geen score. Vink een of meer onderwerpen aan en werk de vraag helemaal zelf uit, stap voor stap.</p>${namenSchakelaar()}${examenKeuze()}
+    <div class="pick"><fieldset class="onderwerpen" id="vond"><legend class="picklabel">Kies een of meer onderwerpen</legend>
+      ${kiesbaar().map(f=>`<label><input type="checkbox" data-ond="${f.id}" ${VKEUZE.includes(f.id)?'checked':''}> ${f.titel}${isB7()&&!K.isExamen(f.id,NV)?' <span class="small">(geen examenformule)</span>':''}</label>`).join('')}</fieldset>
+      <p class="small" id="vondtekst" aria-live="polite" style="margin:4px 0">${ondTekst()}</p>
+      <div class="ondknoppen"><button type="button" class="btn" id="vnieuw" style="min-width:auto;padding:0 16px;font-size:1rem">Nieuwe vraag</button>
+        <button type="button" class="btn sec" id="vondalles" style="min-width:auto;padding:0 14px;font-size:.95rem">Alles aanvinken</button>
+        <button type="button" class="btn sec" id="vondniets" style="min-width:auto;padding:0 14px;font-size:.95rem">Niets aanvinken</button></div></div>
     <div class="prompt" style="margin-top:12px"><div class="opgave">${opgaveHTML(q)}</div></div></section>`;
   // stap 1: gegevens
   h+=`<section class="card step ${VR.stap>0?'done':''}">${vrijKop(0,'Gegeven: schrijf op wat je weet')}
@@ -677,7 +689,10 @@ function renderVrij(){
 function vrijKoppel(){
   const q=VR.q;
   koppelNamen();koppelExamen();
-  $('#vond').onchange=e=>{VONDERWERP=e.target.value;bewaar('vrij-onderwerp',VONDERWERP);vrijNieuw();renderVrij();};
+  const zetKeuze=k=>{VKEUZE=k;bewaar('vrij-onderwerpen',VKEUZE);document.querySelectorAll('[data-ond]').forEach(c=>c.checked=VKEUZE.includes(c.dataset.ond));$('#vondtekst').textContent=ondTekst();};
+  document.querySelectorAll('[data-ond]').forEach(c=>c.onchange=()=>zetKeuze([...document.querySelectorAll('[data-ond]:checked')].map(x=>x.dataset.ond)));
+  $('#vondalles').onclick=()=>zetKeuze(kiesbaar().map(f=>f.id));
+  $('#vondniets').onclick=()=>zetKeuze([]);
   $('#vnieuw').onclick=()=>{vrijNieuw();renderVrij();$('#vnieuw').focus();};
   $('#vnieuw2')&&($('#vnieuw2').onclick=()=>{vrijNieuw();renderVrij();$('#vnieuw').focus();});
   const L=$('#left');

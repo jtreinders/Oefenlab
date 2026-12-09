@@ -977,6 +977,8 @@ export const isExamen=(fam,nv)=>{
   return e==='havo/vwo'||(e==='vwo'&&nv==='vwo');
 };
 export function maakVraag(familie,nv,opties={}){
+  // familie mag ook een lijst zijn: dan kiest het lab een van die onderwerpen (een eigen mix)
+  if(Array.isArray(familie)){const l=familie.filter(id=>FAMILIES.some(f=>f.id===id)&&beschikbaar(id,nv)&&(!opties.examen||isExamen(id,nv)));familie=l.length?kies(l):'mix';}
   const fam=familie==='mix'?kies(FAMILIES.filter(f=>beschikbaar(f.id,nv)&&(!opties.examen||isExamen(f.id,nv)))).id:familie;
   if(fam==='arbeid')return genArbeid(nv,opties.onb,opties.keten);
   return FAMILIES.find(f=>f.id===fam).gen(nv,opties.onb);

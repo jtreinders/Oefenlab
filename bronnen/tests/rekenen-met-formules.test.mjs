@@ -255,3 +255,12 @@ test('nieuwe foutsoorten: wortel, procent, half en begintemperatuur',()=>{
   const taken=K.planTaken(q);
   assert.ok(taken.some(t=>t.soort==='bron'&&t.sym==='Ek'&&t.juist==='formule'),JSON.stringify(taken.map(t=>t.soort+':'+(t.sym||t.f))));
 });
+
+test('eigen mix: alleen vragen uit de gekozen onderwerpen',()=>{
+  for(let i=0;i<200;i++){const q=K.maakVraag(['warmte','trilling'],'gt');assert.ok(['warmte','trilling'].includes(q.familie));}
+  // niet beschikbaar op dit niveau valt weg; blijft er niets over, dan alles door elkaar
+  for(let i=0;i<100;i++)assert.equal(K.maakVraag(['warmte','rendement'],'bb').familie,'rendement');
+  for(let i=0;i<50;i++)assert.ok(K.beschikbaar(K.maakVraag(['warmte'],'bb').familie,'bb'));
+  // examenfilter: druk valt weg bij havo
+  for(let i=0;i<100;i++)assert.equal(K.maakVraag(['druk','snelheid'],'havo',{examen:true}).familie,'snelheid');
+});
