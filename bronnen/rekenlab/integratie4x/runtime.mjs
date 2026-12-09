@@ -13,7 +13,7 @@ const definities = [
  ['rk.g.049','Grote en kleine getalnotaties','G',['rk.g.042'],
   ['Hele coëfficiënten','Kommagetallen','Miljard en grotere exponenten','Kleine getallen','Kleine getallen met grotere negatieve exponenten']],
  ['rk.v.021','Oppervlakte en inhoud bij schalen','V',['rk.v.020','rk.g.047'],
-  ['Kleine vergrotingen','Oppervlakte- en inhoudsfactoren','Grotere factoren','Ook verkleinen','Grotere vergrotingen en verkleiningen']],
+  ['Kleine vergrotingen','Oppervlakte- en inhoudsfactoren','Grotere factoren','Ook verkleinen','Lengtefactor afleiden en toepassen']],
  ['rk.v.026','Wisselkoersen en vaste kosten','V',['rk.v.004'],
   ['Van euro naar buitenlands geld','Ook naar euro','Grotere bedragen','Nauwkeurigere koers','Grotere bedragen en vaste kosten']],
  ['rk.g.051','Rekenwijze en hulpmiddel kiezen','G',['rk.g.020'],

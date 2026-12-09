@@ -319,7 +319,7 @@ export default {
  'rk.v.021': {
   titel: 'Oppervlakte en inhoud bij schalen',
   voorkennis: 'Oppervlakte heeft twee richtingen (lengte × breedte). Inhoud heeft er drie (lengte × breedte × hoogte).',
-  uitleg: 'Vermenigvuldig je alle lengtes met een factor? Dan wordt de oppervlakte factor × factor zo groot. De inhoud wordt factor × factor × factor zo groot.',
+  uitleg: 'Vermenigvuldig je alle lengtes met een factor? Dan wordt de oppervlakte factor × factor zo groot. De inhoud wordt factor × factor × factor zo groot. Bereken zo nodig eerst de lengtefactor: deel de lengte in de kopie door de bijbehorende oorspronkelijke lengte.',
   voorbeeld: 'Een balk heeft een inhoud van 12 cm³. Alle lengtes worden 3 keer zo groot. Wat wordt de inhoud? En hoeveel keer zo groot wordt de oppervlakte van een zijvlak?',
   stappen: [
    'De lengtefactor is 3.',

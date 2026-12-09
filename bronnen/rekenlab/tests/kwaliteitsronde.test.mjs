@@ -62,3 +62,26 @@ test('Een breuk met het wiskundige minteken houdt de gevraagde breuknotatie', ()
   assert.equal(check(metNoemer, '−2/4').correct, true);
   assert.equal(check(metNoemer, '−1/2').correct, false);
 });
+
+test('Op de hoogste tier volgt een oppervlakte- of inhoudsfactor uit overeenkomstige lengtes', () => {
+  for (const [variant, macht] of [['oppervlakte', 2], ['inhoud', 3]]) {
+    const richtingen = new Set();
+    for (let seed = 0; seed < 24; seed++) {
+      const q = generate({skillId: 'rk.v.021', variant, tier: 5, seed});
+      const [, oud, nieuw, maat] = q.prompt.match(/origineel (\d+) cm en in de kopie (\d+) cm\. De oorspronkelijke \w+ is (\d+)/).map(Number);
+      assert.equal(check(q, {factor: `${nieuw ** macht}/${oud ** macht}`, maat: `${maat * nieuw ** macht}/${oud ** macht}`}).correct, true);
+      assert.equal(check(q, {factor: `${nieuw}/${oud}`, maat: `${maat * nieuw ** macht}/${oud ** macht}`}).correct, false);
+      richtingen.add(Math.sign(nieuw - oud));
+    }
+    assert.deepEqual(richtingen, new Set([-1, 1]));
+  }
+});
+
+test('De eerste hint bij wisselen naar vreemde valuta noemt de kosten vóór de omrekening', () => {
+  const q = generate({skillId: 'rk.v.026', variant: 'vaste-kosten', tier: 1, seed: 8});
+  const getallen = q.prompt.match(/\d+,\d+/g).map(s => Number(s.replace(',', '')));
+  const [koersCent, budgetCent, kostenCent] = getallen;
+  assert.match(q.answer.hints[0], /voordat de rest wordt gewisseld/);
+  assert.equal(check(q, {bedrag: `${(budgetCent - kostenCent) * koersCent}/10000`}).correct, true);
+  assert.equal(check(q, {bedrag: `${budgetCent * koersCent - kostenCent * 100}/10000`}).correct, false);
+});
