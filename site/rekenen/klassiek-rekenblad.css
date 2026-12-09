@@ -28,3 +28,5 @@
   @keyframes kr-verschijn {from {opacity:.55}}
 }
 @media (max-width:879px) {.kr-stage {min-height:10rem;max-height:21rem}}
+
+.kr-label[hidden] {display:none}
