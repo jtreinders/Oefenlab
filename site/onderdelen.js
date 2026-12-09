@@ -1093,7 +1093,7 @@ window.ONDERDELEN = [
     titel: "Rekenen met formules",
     schooltype: "beide", bouw: "beide", kwaliteitsstatus: "proefversie",
     soort: "Lab",
-    tekst: "Oefen de vijf stappen: gegeven, gevraagd, formule, berekening en antwoord. Van snelheid en arbeid tot vermogen, elektriciteit, dichtheid en druk, met de Binas van jouw niveau.",
+    tekst: "Oefen de vijf stappen: gegeven, gevraagd, formule, berekening en antwoord. Van snelheid en kracht tot schakelingen, warmte, lenzen en golven, met de Binas van jouw niveau.",
     plaatje: "img/rekenen-met-formules.jpg",
     bestand: "natuurkunde/rekenen-met-formules/"
   },

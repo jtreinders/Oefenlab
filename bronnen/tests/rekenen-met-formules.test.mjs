@@ -44,12 +44,13 @@ function narekenen(q){
   q.data.forEach(d=>{if(d.g)x[d.g]=K.naarSI(d.w,d.e);});
   K.binasWaarden(q).forEach(b=>{x[b.voor]=K.naarSI(b.w,b.e);});
   let u;
-  q.keten.forEach(st=>{const xx={...x};if(xx.F==null&&x.Fz!=null)xx.F=x.Fz;if(st.f==='druk'&&xx.F==null)xx.F=x.Fz;u=K.FORMULES[st.f].los[st.onb](xx);x[st.onb]=u;});
+  q.keten.forEach(st=>{const xx={...x};for(const [d,b] of Object.entries(q.invul||{}))if(xx[d]==null&&x[b]!=null)xx[d]=x[b];u=K.FORMULES[st.f].los[st.onb](xx);x[st.onb]=u;});
   return u;
 }
 
 test('alle opgaven op alle niveaus: antwoord klopt, gegevens passen, niets ontbreekt',()=>{
-  for(const nv of NV)for(const f of ['snelheid','versnelling','arbeid','mix'])for(let i=0;i<150;i++){
+  for(const nv of NV)for(const f of [...K.FAMILIES.map(x=>x.id),'mix'])for(let i=0;i<150;i++){
+    if(!K.beschikbaar(f,nv))continue;
     const q=K.maakVraag(f,nv);
     const tekst=K.vraagTekst(q);
     assert.ok(!/\{\d+\}|undefined|NaN|\?\?/.test(tekst),`rare tekst: ${tekst}`);
@@ -84,7 +85,7 @@ test('foutsoorten worden herkend',()=>{
   K.zetToeval(()=>0.01);
   // eerste beweger + set: m, s, m/s; onbekende v
   let q;
-  for(let i=0;i<200;i++){K.zetToeval(Math.random);q=K.maakVraag('snelheid','kb',{onb:'v'});if(q.omreken.length&&q.data.some(d=>d.e==='min')&&q.gevraagd.e==='m/s')break;}
+  for(let i=0;i<200;i++){K.zetToeval(Math.random);q=K.maakVraag('snelheid','kb',{onb:'v'});if(q.omreken.length&&q.data.some(d=>d.e==='min')&&q.gevraagd.e==='m/s'&&!K.dichtbij(q.antwoord,1))break;} // bij v = 1 m/s is t/s toevallig goed
   const s=q.data.find(d=>d.g==='s'),t=q.data.find(d=>d.g==='t');
   assert.equal(K.kijkAntwoordNa(q,String(s.w/t.w),'m/s').soort,'niet-omgerekend');
   assert.equal(K.kijkAntwoordNa(q,'5','').soort,'geen-eenheid');
@@ -118,7 +119,7 @@ test('het rekenblad verklapt het antwoord niet voordat de leerling het geeft',()
     for(let tot=0;tot<=3;tot++){
       const blad=K.rekenblad(q,tot).map(r=>r.regels.join(' ')).join(' ');
       // het antwoord mag alleen voorkomen als het toevallig ook een gegeven is
-      if(!q.data.some(d=>K.nl(d.w)===ant)&&!(q.constanten||[]).some(c=>K.nl(K.constante(c,nv).w)===ant))
+      if(!q.data.some(d=>K.nl(d.w)===ant)&&!K.binasWaarden(q).some(b=>K.nl(b.w)===ant))
         assert.ok(!blad.includes(`= ${ant} ${q.gevraagd.e}`),`verklapt bij stap ${tot}: ${blad}`);
     }
     assert.equal(K.rekenblad(q,5).at(-1).regels.length,1);
@@ -169,7 +170,7 @@ test('formules: symbolen herkennen, kleuren en invullen',()=>{
     assert.ok(K.dichtbij(K.naarSI(st.at(-1).uit,st.at(-1).eh),q.antwoordSI,1e-9),K.vraagTekst(q));
     st.forEach(s=>s.delen.filter(d=>d.t==='sym').forEach(d=>assert.ok(Number.isFinite(d.w),`${d.key} zonder waarde: ${K.vraagTekst(q)}`)));
     // het gevraagde staat vooraan in de laatste formule en is gekleurd als gevraagd
-    const f=K.kleurFormule(K.vorm(q.keten.at(-1).f,q.keten.at(-1).onb,nv),K.rollen(q,q.keten.length-1));
+    const f=K.kleurFormule(K.vorm(q.keten.at(-1).f,q.keten.at(-1).onb,nv),K.rollen(q,q.keten.length-1),q.keten.at(-1).f);
     assert.ok(f.startsWith('<span class="sym gevr"'),f);
     assert.ok(f.includes('class="sym geg"')||f.includes('class="sym tus"'),f);
   }
@@ -204,4 +205,127 @@ test('plan: werken vanuit het gevraagde',()=>{
   let g;for(let i=0;i<300;i++){g=K.maakVraag('snelheid','kb');if(g.constanten.includes('vgeluid'))break;}
   assert.ok(K.planTaken(g).some(t=>t.soort==='binas'&&t.sym==='v'&&t.tabellen.includes('27')));
   assert.ok(K.dichtbij(K.invulStappen(g)[0].delen.find(d=>d.key==='v').w,343));
+});
+
+test('nieuwe onderwerpen: alleen in de Binas waar ze in staan, met de constanten van dat niveau',()=>{
+  // warmte en E_k/E_z staan niet in de basis-Binas
+  assert.equal(K.beschikbaar('warmte','bb'),false);
+  assert.equal(K.beschikbaar('bewegingsenergie','bb'),false);
+  assert.equal(K.beschikbaar('rendement','bb'),true);
+  assert.equal(K.beschikbaar('trilling','bb'),true);
+  for(let i=0;i<200;i++)assert.ok(!['warmte','bewegingsenergie'].includes(K.maakVraag('mix','bb').familie));
+  // soortelijke warmte: vmbo J/(g·K) uit tabel 16, havo/vwo J/(kg·K) uit tabel 11
+  assert.equal(K.soortelijkeWarmte('water','gt').e,'J/(g·K)');
+  assert.equal(K.soortelijkeWarmte('water','gt').tabel,'tabel 16');
+  assert.equal(K.soortelijkeWarmte('water','havo').w,4180);
+  assert.equal(K.soortelijkeWarmte('water','havo').tabel,'tabel 11');
+  assert.equal(K.soortelijkeWarmte('koper','kb').tabel,'tabel 15');
+  assert.equal(K.FORMULES.kinetisch.binas.kgt,'tabel 7, nr. 13');
+  assert.equal(K.FORMULES.warmte.binas.b7,'tabel 35C4');
+  assert.equal(K.FORMULES.frequentie.binas.b7,'tabel 35B1');
+  // elke Binas zijn eigen symbolen voor rendement
+  assert.ok(K.vorm('rendement','eta','bb').includes('E<sub>totaal</sub>'));
+  assert.ok(K.vorm('rendement','eta','kb').includes('E<sub>op</sub>'));
+  assert.ok(K.vorm('rendement','eta','vwo').includes('E<sub>in</sub>'));
+  // kgt rekent warmte met massa in gram: kg moet worden omgerekend
+  let q;for(let i=0;i<300;i++){q=K.maakVraag('warmte','gt',{onb:'Q'});if(q.data.some(d=>d.g==='m'&&d.e==='kg'))break;}
+  assert.ok(q.omreken.some(o=>o.naar==='g'),K.vraagTekst(q));
+  // de symbolen in de formules worden herkend
+  assert.deepEqual(K.tokens('Q = m · c · (T<sub>e</sub> − T<sub>b</sub>)').filter(t=>t.t==='sym').map(t=>t.key),['Q','m','c','Te','Tb']);
+  assert.deepEqual(K.tokens('v = √(2 · E<sub>k</sub> / m)').filter(t=>t.t==='sym').map(t=>t.key),['v','Ek','m']);
+  assert.deepEqual(K.tokens('f = 1 / T').filter(t=>t.t==='sym').map(t=>t.key),['f','Tt']);
+});
+
+test('nieuwe foutsoorten: wortel, procent, half en begintemperatuur',()=>{
+  let q;for(let i=0;i<300;i++){q=K.maakVraag('bewegingsenergie','havo',{onb:'v'});if(q.keten.length===1)break;}
+  assert.equal(K.kijkAntwoordNa(q,String(q.antwoord**2),'m/s').soort,'wortel');
+  q=K.maakVraag('bewegingsenergie','gt',{onb:'Ek'});
+  assert.equal(K.kijkAntwoordNa(q,String(q.antwoord*2),q.gevraagd.e).soort,'half');
+  q=K.maakVraag('rendement','kb',{onb:'eta'});
+  assert.equal(K.kijkAntwoordNa(q,String(q.antwoord/100),'%').soort,'procent');
+  q=K.maakVraag('warmte','gt',{onb:'Te'});
+  const Tb=q.data.find(d=>d.g==='Tb').w;
+  assert.equal(K.kijkAntwoordNa(q,String(q.antwoord-Tb),'°C').soort,'begintemperatuur');
+  // val: zwaarte-energie wordt bewegingsenergie (E_k = E_z)
+  for(let i=0;i<300;i++){q=K.maakVraag('bewegingsenergie','vwo');if(q.keten.length===2)break;}
+  assert.equal(q.keten.length,2);
+  const m=q.data.find(d=>d.g==='m').w,h=q.data.find(d=>d.g==='h').w;
+  assert.ok(K.dichtbij(q.antwoord,Math.sqrt(2*9.81*h)),K.vraagTekst(q));
+  assert.equal(K.kijkAntwoordNa(q,String(m*9.81*h),'J').soort,'verkeerde-eenheid');
+  const taken=K.planTaken(q);
+  assert.ok(taken.some(t=>t.soort==='bron'&&t.sym==='Ek'&&t.juist==='formule'),JSON.stringify(taken.map(t=>t.soort+':'+(t.sym||t.f))));
+});
+
+test('eigen mix: alleen vragen uit de gekozen onderwerpen',()=>{
+  for(let i=0;i<200;i++){const q=K.maakVraag(['warmte','trilling'],'gt');assert.ok(['warmte','trilling'].includes(q.familie));}
+  // niet beschikbaar op dit niveau valt weg; blijft er niets over, dan alles door elkaar
+  for(let i=0;i<100;i++)assert.equal(K.maakVraag(['warmte','rendement'],'bb').familie,'rendement');
+  for(let i=0;i<50;i++)assert.ok(K.beschikbaar(K.maakVraag(['warmte'],'bb').familie,'bb'));
+  // examenfilter: druk valt weg bij havo
+  for(let i=0;i<100;i++)assert.equal(K.maakVraag(['druk','snelheid'],'havo',{examen:true}).familie,'snelheid');
+});
+
+test('derde reeks: kracht, moment, lading, transformator, golven en lenzen',()=>{
+  // beschikbaarheid per Binas
+  assert.equal(K.beschikbaar('transformator','bb'),false);
+  assert.equal(K.beschikbaar('lens','bb'),false);
+  assert.equal(K.beschikbaar('golf','gt'),false);
+  assert.equal(K.beschikbaar('golf','havo'),true);
+  assert.equal(K.beschikbaar('moment','vwo'),true);
+  // examenkolom havo/vwo
+  assert.equal(K.isExamen('lens','havo'),false);
+  assert.equal(K.isExamen('transformator','vwo'),false);
+  assert.equal(K.isExamen('moment','havo'),true);
+  assert.equal(K.isExamen('golf','havo'),true);
+  // symbolen die per formule iets anders betekenen
+  assert.deepEqual(K.tokens('b = 1 / (1/f − 1/v)','lens').filter(t=>t.t==='sym').map(t=>t.key),['bb','fb','vv']);
+  assert.deepEqual(K.tokens('f = v / λ','golf').filter(t=>t.t==='sym').map(t=>t.key),['f','v','lam']);
+  assert.deepEqual(K.tokens('I = Q / t','lading').filter(t=>t.t==='sym').map(t=>t.key),['I','Ql','t']);
+  assert.deepEqual(K.tokens('F<sub>2</sub> = F<sub>1</sub> · r<sub>1</sub> / r<sub>2</sub>').filter(t=>t.t==='sym').map(t=>t.key),['F2','F1','r1','r2']);
+  assert.deepEqual(K.tokens('U<sub>s</sub> = U<sub>p</sub> · n<sub>s</sub> / n<sub>p</sub>').filter(t=>t.t==='sym').map(t=>t.key),['Us','Up','ns','np']);
+  // havo/vwo gebruikt r en N
+  for(let i=0;i<50;i++){const q=K.maakVraag('moment','vwo');assert.ok(q.data.every(d=>!['l1','l2'].includes(d.g)));}
+  for(let i=0;i<50;i++){const q=K.maakVraag('transformator','havo');assert.ok(q.data.every(d=>!['np','ns'].includes(d.g)));}
+  // radio: lichtsnelheid uit tabel 7A
+  let q;for(let i=0;i<300;i++){q=K.maakVraag('golf','havo');if(q.constanten.includes('clicht'))break;}
+  assert.equal(K.binasWaarden(q)[0].tabel,'tabel 7A');
+  // foutsoorten
+  q=K.maakVraag('lens','gt',{onb:'bb'});
+  assert.equal(K.kijkAntwoordNa(q,String(1/q.antwoord),q.gevraagd.e).soort,'omgekeerd');
+  for(let i=0;i<100;i++){q=K.maakVraag('moment','kb',{onb:'F2'});if(q.keten[0].f==='hefboom')break;}
+  const x={};q.data.forEach(d=>{if(d.g)x[d.g]=d.w;});
+  assert.equal(K.kijkAntwoordNa(q,String(x.F1*x.l2/x.l1),'N').soort,'verhouding');
+  q=K.maakVraag('transformator','gt',{onb:'Us'});
+  const y={};q.data.forEach(d=>{if(d.g)y[d.g]=d.w;});
+  assert.equal(K.kijkAntwoordNa(q,String(y.Up*y.np/y.ns),'V').soort,'verhouding');
+});
+
+test('vierde reeks: schakelingen, draadweerstand, vloeistofdruk, P = F · v en vergroting',()=>{
+  assert.equal(K.beschikbaar('schakeling','bb'),true);
+  assert.equal(K.beschikbaar('draad','bb'),false);
+  assert.equal(K.beschikbaar('vloeistofdruk','bb'),false);
+  assert.equal(K.isExamen('vloeistofdruk','havo'),false);
+  assert.equal(K.isExamen('draad','havo'),true);
+  // basis: alleen serie
+  for(let i=0;i<100;i++)assert.equal(K.maakVraag('schakeling','bb').keten[0].f,'serie');
+  // havo/vwo schrijft R_tot, vmbo R_v
+  for(let i=0;i<50;i++){const q=K.maakVraag('schakeling','vwo');assert.ok(!q.data.some(d=>d.g==='Rv')&&q.keten[0].onb!=='Rv');}
+  // ρ in de draadformule is de soortelijke weerstand, in vloeistofdruk de dichtheid
+  assert.deepEqual(K.tokens('R = ρ · l / A','draad').filter(t=>t.t==='sym').map(t=>t.key),['R','rhoR','l','A']);
+  assert.deepEqual(K.tokens('p = ρ · g · h','vloeistofdruk').filter(t=>t.t==='sym').map(t=>t.key),['p','rho','g','h']);
+  // soortelijke weerstand en dichtheid uit de eigen Binas
+  assert.equal(K.soortelijkeWeerstand('koper','gt').tabel,'tabel 15');
+  assert.equal(K.soortelijkeWeerstand('koper','havo').tabel,'tabel 8');
+  assert.ok(K.dichtbij(K.naarSI(K.soortelijkeWeerstand('koper','havo').w,'Ω·m'),K.naarSI(0.017,'Ω·mm²/m'),1e-9));
+  assert.equal(K.vloeistofDichtheid('water','kb').e,'g/cm³');
+  // vloeistofdruk bij kgt: ρ uit Binas in g/cm³, rekenen in kg/m³
+  const q=K.maakVraag('vloeistofdruk','gt',{onb:'p'});
+  assert.equal(K.rekenE(q,'rho'),'kg/m³');
+  // havo/vwo: P = F · v komt voor bij vermogen
+  let gevonden=false;for(let i=0;i<200&&!gevonden;i++)gevonden=K.maakVraag('vermogen','havo').keten[0].f==='vermogenFv';
+  assert.ok(gevonden);
+  for(let i=0;i<200;i++)assert.notEqual(K.maakVraag('vermogen','gt').keten[0].f,'vermogenFv');
+  // vergroting
+  const v=K.maakVraag('lens','gt',{onb:'N'});
+  assert.equal(v.keten.at(-1).f,'vergroting');
 });
