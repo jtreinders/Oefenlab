@@ -5032,5 +5032,27 @@
       "natuurkunde/waterlab/index.html",
       "natuurkunde/waterlab/waterlab.js"
     ]
+  },
+  {
+    "id": "nederlands-grammatica-leerjaar-2-vervolg",
+    "publicatiedatum": null,
+    "titel": "Grammatica leerjaar 2: vier nieuwe labs",
+    "omschrijving": "Vier nieuwe labs voor leerjaar 2: aanwijzend en vragend voornaamwoord, bijvoeglijke bepaling, zinsdeelzinnen en bijvoeglijke bijzin. Met uitleg, drie stappen en een nieuwe oefentoets in Zo leer je dit.",
+    "vak": "nederlands",
+    "lab": "nederlands/spelling/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1222
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/spelling/aanwijzend-vragend.html",
+      "nederlands/spelling/bijvoeglijke-bepaling.html",
+      "nederlands/spelling/zinsdeelzinnen.html",
+      "nederlands/spelling/bijvoeglijke-bijzin.html"
+    ]
   }
 ]
