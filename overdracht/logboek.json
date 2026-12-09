@@ -4429,5 +4429,196 @@
       "natuurkunde/rekenen-met-formules/kern.js",
       "img/rekenen-met-formules.jpg"
     ]
+  },
+  {
+    "id": "nederlands-taal-herkennen",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Taal herkennen",
+    "omschrijving": "Oefen het verschil tussen letterlijk en figuurlijk, formeel en informeel, en feit, mening en argument. Met spreekwoorden, korte berichten en betogen.",
+    "vak": "nederlands",
+    "lab": "nederlands/taal-herkennen/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1184
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/taal-herkennen/index.html",
+      "nederlands/taal-herkennen/taal.js",
+      "nederlands/tekstenbank/data/leerjaar-1.json"
+    ]
+  },
+  {
+    "id": "schakelingenlab-voorwerpen-meetpennen",
+    "publicatiedatum": null,
+    "titel": "Verbeterd: Schakelingen bouwen",
+    "omschrijving": "Test alledaagse voorwerpen zoals een munt, potloodstift of gum: geleider of isolator? Meet snel met een spanningsmeter met losse meetpennen, kies een kleine gereedschapskist met Basis, en zie een draad heet worden bij kortsluiting.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/schakelingenlab/schakelingenlab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1189
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/schakelingenlab/schakelingenlab.html"
+    ]
+  },
+  {
+    "id": "practicum-elektriciteit-geleider-isolator",
+    "publicatiedatum": null,
+    "titel": "Nieuw in Practicum elektriciteit: Geleider of isolator?",
+    "omschrijving": "Nieuwe opdracht Beginner 5: zet voorwerpen in een stroomkring met een lampje en ontdek welke goed, matig of niet geleiden.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/schakelingenlab/practicum.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1189
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/schakelingenlab/practicum.html",
+      "natuurkunde/schakelingenlab/practicum-levels.js"
+    ]
+  },
+  {
+    "id": "nederlands-toetsen",
+    "publicatiedatum": null,
+    "titel": "Oefentoetsen voor spelling en lezen",
+    "omschrijving": "Twee nieuwe oefentoetsen voor Nederlands: werkwoordspelling, spelling en formuleren, en lezen en taal herkennen. Met Zo leer je dit bij Teksten lezen en Taal herkennen.",
+    "vak": "nederlands",
+    "lab": "nederlands/spelling/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1185
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "toetslab/banken/nederlands-spelling.vragen.js",
+      "toetslab/banken/nederlands-lezen.vragen.js",
+      "leren/labs.js"
+    ]
+  },
+  {
+    "id": "nederlands-werkwoordspelling-2",
+    "publicatiedatum": null,
+    "titel": "Werkwoordspelling voor leerjaar 2",
+    "omschrijving": "Vijf nieuwe labs: persoonsvorm in een samengestelde zin, gebiedende wijs, Engelse werkwoorden, werkwoordstijden en werkwoordsvormen die hetzelfde klinken.",
+    "vak": "nederlands",
+    "lab": "nederlands/spelling/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1191
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/spelling/werkwoordstijden.html",
+      "nederlands/spelling/homofone-werkwoordsvormen.html",
+      "nederlands/spelling/engelse-werkwoorden.js"
+    ]
+  },
+  {
+    "id": "nederlands-spelling-2",
+    "publicatiedatum": null,
+    "titel": "Spelling voor leerjaar 2",
+    "omschrijving": "Vijf nieuwe labs: komma, dubbele punt en aanhalingstekens, leenwoorden, koppelteken en weglatingsstreepje, tussenletters, en aan elkaar of los. Met een eigen oefentoets voor leerjaar 2.",
+    "vak": "nederlands",
+    "lab": "nederlands/spelling/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1193
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/spelling/leestekens.html",
+      "nederlands/spelling/tussenletters.html",
+      "toetslab/banken/nederlands-spelling-2.vragen.js"
+    ]
+  },
+  {
+    "id": "cellen-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Cellen",
+    "omschrijving": "Zoom in van organisme tot cel en ontdek de delen van een plantencel en een dierlijke cel. Benoem de onderdelen van een schoolmicroscoop, stel zelf een microscoop scherp met echte microscoopfoto's en bekijk bacteriën, schimmels en virussen. Met uitleg en oefenrondes; celdeling als extra stof.",
+    "vak": "biologie",
+    "lab": "biologie/cellen/cellenlab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1178
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/cellen/cellenlab.html",
+      "biologie/cellen/cellen-app.js",
+      "biologie/cellen/cellen-tekeningen.js",
+      "biologie/cellen/cellen-uitleg.js",
+      "biologie/cellen/cellen-vragen.js",
+      "biologie/cellen/beelden/cellen-plant-dier.svg",
+      "biologie/cellen/beelden/microscoop-school.webp",
+      "biologie/cellen/beelden/veld-rode-ui.webp",
+      "img/cellenlab.jpg"
+    ]
+  },
+  {
+    "id": "rekenen-priemgetallen",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Priemgetallen en ontbinden (klassiek rekenen)",
+    "omschrijving": "Deelbaarheidskenmerken, de zeef van Eratosthenes, ontbinden met een factorboom of ladder, ggd en kgv via priemfactoren en het algoritme van Euclides. Met de rijtjesmethode van nu ernaast.",
+    "vak": "rekenen",
+    "lab": "rekenen/priemgetallen.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1190
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "rekenen/priemgetallen.html",
+      "rekenen/priemgetallen-kern.js",
+      "rekenen/priemgetallen-beeld.js"
+    ]
+  },
+  {
+    "id": "nederlands-tekstverbanden",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Tekstverbanden",
+    "omschrijving": "Herken tekstverbanden aan signaalwoorden, oefen het verschil tussen oorzaak en reden, en zoek de hoofd- en bijzaken in een tekst.",
+    "vak": "nederlands",
+    "lab": "nederlands/tekstverbanden/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1194
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/tekstverbanden/index.html",
+      "nederlands/tekstverbanden/tv.js"
+    ]
   }
 ]

@@ -1,0 +1,1322 @@
+{
+  "schema_versie": 1,
+  "herkomst_toelichting": "Oorspronkelijk AI-ondersteund oefenmateriaal, geen overgenomen bronteksten. Niveau is een inschatting; docentreview staat open.",
+  "verbandtypen": [
+    "chronologisch",
+    "opsommend",
+    "tegenstellend",
+    "vergelijkend",
+    "toelichtend",
+    "oorzakelijk",
+    "redengevend",
+    "doel-middel",
+    "concluderend",
+    "samenvattend"
+  ],
+  "teksten": [
+    {
+      "id": "lj1-hoofd-01",
+      "leerjaar": 1,
+      "referentieniveau_inschatting": "1F",
+      "herkomst": "gegenereerd",
+      "docentreview_nodig": true,
+      "titel": "Een andere plek",
+      "tekstsoort": "schoolbericht",
+      "onderwerp": "fietsen parkeren tijdens werkzaamheden",
+      "tekst": "Vanaf maandag zetten leerlingen hun fiets een week lang op het plein achter de school. Bij de gewone fietsenstalling worden kapotte tegels vervangen. De nieuwe tegels liggen al klaar op twee pallets. Via het hek naast de gymzaal kun je gewoon met je fiets naar binnen.\n\nDe toezichthouder wijst op maandagochtend de weg. De fietsenrekken bij de gymzaal zijn vorige zomer geschilderd. Zodra de tegels weer veilig liggen, stuurt de school een bericht dat de oude plek weer open is.",
+      "markeringen": {
+        "hoofdzaak": "Vanaf maandag zetten leerlingen hun fiets een week lang op het plein achter de school.",
+        "bijzaken": [
+          "De nieuwe tegels liggen al klaar op twee pallets.",
+          "De fietsenrekken bij de gymzaal zijn vorige zomer geschilderd."
+        ]
+      },
+      "feedback": "De tijdelijke parkeerplek en de periode zijn de belangrijkste informatie. De pallets en het schilderwerk veranderen de afspraak niet."
+    },
+    {
+      "id": "lj1-hoofd-02",
+      "leerjaar": 1,
+      "referentieniveau_inschatting": "1F",
+      "herkomst": "gegenereerd",
+      "docentreview_nodig": true,
+      "titel": "Onder het bladerdek",
+      "tekstsoort": "informatief artikel",
+      "onderwerp": "bladeren op de bodem",
+      "tekst": "In de herfst ligt het schoolplein vol bladeren. Op het pad kun je daarover uitglijden. In het plantvak is dat anders. De leerlingen tellen bij één bankje vijf verschillende kleuren. Daar hoeft de conciërge niet alles meteen op te ruimen.\n\nEen laag bladeren beschermt de bodem in het plantvak. Onder het blad droogt de grond minder snel uit. Bovendien vinden kleine dieren er een schuilplek. Een leerling maakte bij het plantvak een foto voor haar tekenmap.",
+      "markeringen": {
+        "hoofdzaak": "Een laag bladeren beschermt de bodem in het plantvak.",
+        "bijzaken": [
+          "De leerlingen tellen bij één bankje vijf verschillende kleuren.",
+          "Een leerling maakte bij het plantvak een foto voor haar tekenmap."
+        ]
+      },
+      "feedback": "De tekst legt vooral uit waarom blad in het plantvak nuttig is. De kleuren bij het bankje en de foto zijn niet nodig voor die uitleg."
+    },
+    {
+      "id": "lj1-hoofd-03",
+      "leerjaar": 1,
+      "referentieniveau_inschatting": "1F",
+      "herkomst": "gegenereerd",
+      "docentreview_nodig": true,
+      "titel": "Een kaart voor de buurt",
+      "tekstsoort": "brief",
+      "onderwerp": "buurtbewoners uitnodigen voor een opruimactie",
+      "tekst": "Beste buren,\n\nWilt u zaterdag met ons het speeltuintje schoonmaken? We beginnen om tien uur bij de ingang. Het is fijn als u een eigen paar handschoenen meeneemt. Voor vuilniszakken zorgen wij. Vorige keer hielpen er twaalf buren.\n\nNa een uur verzamelen we de volle zakken bij het grote hek. Iedereen krijgt na afloop iets te drinken. Ook als u maar een half uur kunt helpen, bent u welkom.\n\nGroet, de jeugdraad",
+      "markeringen": {
+        "hoofdzaak": "Wilt u zaterdag met ons het speeltuintje schoonmaken?",
+        "bijzaken": [
+          "Vorige keer hielpen er twaalf buren.",
+          "Iedereen krijgt na afloop iets te drinken."
+        ]
+      },
+      "feedback": "De hoofdzaak is de oproep om mee te doen. Het aantal helpers van vorige keer en het drankje zijn extra informatie."
+    },
+    {
+      "id": "lj1-hoofd-04",
+      "leerjaar": 1,
+      "referentieniveau_inschatting": "1F",
+      "herkomst": "gegenereerd",
+      "docentreview_nodig": true,
+      "titel": "Uit de speelhal",
+      "tekstsoort": "verslag",
+      "onderwerp": "afspraak bij een storing",
+      "tekst": "We stonden klaar voor een potje tafeltennis. Noor was als eerste aan de beurt om te serveren. Toen floepte het licht in de speelhal uit. De begeleider vroeg ons rustig naar de gang te gaan. Vanuit de gang konden we zien dat in andere ruimtes het licht wel brandde.\n\nIn de gang konden we even op een bankje zitten. We spraken af wat de volgende keer moest gebeuren. Bij een stroomstoring wacht onze groep op de gang tot de begeleider zegt dat we terug mogen.",
+      "markeringen": {
+        "hoofdzaak": "Bij een stroomstoring wacht onze groep op de gang tot de begeleider zegt dat we terug mogen.",
+        "bijzaken": [
+          "Noor was als eerste aan de beurt om te serveren.",
+          "In de gang konden we even op een bankje zitten."
+        ]
+      },
+      "feedback": "De afspraak is wat je uit het verslag moet onthouden. Wie begon en of er een bankje was, verandert die afspraak niet."
+    },
+    {
+      "id": "lj1-hoofd-05",
+      "leerjaar": 1,
+      "referentieniveau_inschatting": "1F",
+      "herkomst": "gegenereerd",
+      "docentreview_nodig": true,
+      "titel": "Terug naar de bieb",
+      "tekstsoort": "korte uitleg",
+      "onderwerp": "boeken terugbrengen zonder bibliotheekpas",
+      "tekst": "Bij onze bibliotheek heb je je eigen pas niet nodig om geleende boeken in te leveren. De medewerker scant daarvoor de streepjescode op het boek. Die streepjescode zit bij veel boeken op de achterkant. Je mag dus ook de boeken van iemand uit je gezin terugbrengen.\n\nWil je meteen iets nieuws lenen? Neem je eigen pas dan wél mee. Op mijn pas staat ook het beeldmerk van de bibliotheek. Voor lenen gebruikt de bibliotheek namelijk het nummer op die pas.",
+      "markeringen": {
+        "hoofdzaak": "Bij onze bibliotheek heb je je eigen pas niet nodig om geleende boeken in te leveren.",
+        "bijzaken": [
+          "Die streepjescode zit bij veel boeken op de achterkant.",
+          "Op mijn pas staat ook het beeldmerk van de bibliotheek."
+        ]
+      },
+      "feedback": "Bij het inleveren hoort de code op het boek; je eigen pas is niet nodig. De plek van de code en het beeldmerk zijn details."
+    },
+    {
+      "id": "lj1-hoofd-06",
+      "leerjaar": 1,
+      "referentieniveau_inschatting": "1F",
+      "herkomst": "gegenereerd",
+      "docentreview_nodig": true,
+      "titel": "Samen een rondje",
+      "tekstsoort": "instructie",
+      "onderwerp": "veilig samen hardlopen op school",
+      "tekst": "De klas loopt vanmiddag in tweetallen. De route loopt langs een veld met twee doelen. Je spreekt van tevoren af met wie je rent. Bij elk kruispunt wacht je op de rest van de groep.\n\nBlijf tijdens het hardlopen steeds bij je loopmaatje. Als iemand moe wordt, ga je samen langzamer. Gaat iemand naar de docent, dan loopt de ander mee. Bij de finish staat een kan water klaar. De eindtijd is vandaag niet belangrijk.",
+      "markeringen": {
+        "hoofdzaak": "Blijf tijdens het hardlopen steeds bij je loopmaatje.",
+        "bijzaken": [
+          "De route loopt langs een veld met twee doelen.",
+          "Bij de finish staat een kan water klaar."
+        ]
+      },
+      "feedback": "De centrale instructie is bij je maatje blijven. Het veld en het water bij de finish veranderen die afspraak niet."
+    },
+    {
+      "id": "lj1-hoofd-07",
+      "leerjaar": 1,
+      "referentieniveau_inschatting": "1F",
+      "herkomst": "gegenereerd",
+      "docentreview_nodig": true,
+      "titel": "De zaal op woensdag",
+      "tekstsoort": "clubnieuws",
+      "onderwerp": "verplaatste muziekles",
+      "tekst": "Wie op woensdag gitaar speelt, gebruikte tot nu toe zaal twee. In die zaal hangt een klok met houten wijzers. Volgende week krijgt het plafond daar een nieuwe lamp. De les begint nog steeds om vier uur en je neemt gewoon je eigen gitaar mee.\n\nIn de andere zaal staan de stoelen al in een halve kring. Bij de ingang wijst een bord de andere zaal aan. De gitaarles van komende woensdag is eenmalig in zaal vier.",
+      "markeringen": {
+        "hoofdzaak": "De gitaarles van komende woensdag is eenmalig in zaal vier.",
+        "bijzaken": [
+          "In die zaal hangt een klok met houten wijzers.",
+          "In de andere zaal staan de stoelen al in een halve kring."
+        ]
+      },
+      "feedback": "De tijdelijke locatie is het nieuws. De klok en de opstelling van de stoelen hoef je niet te onthouden om op de goede plek te zijn."
+    },
+    {
+      "id": "lj1-hoofd-08",
+      "leerjaar": 1,
+      "referentieniveau_inschatting": "1F",
+      "herkomst": "gegenereerd",
+      "docentreview_nodig": true,
+      "titel": "Een spel voor iedereen",
+      "tekstsoort": "kort interview",
+      "onderwerp": "geleende spelletjes ruilen",
+      "tekst": "Onze school heeft een kast waar leerlingen een bordspel kunnen lenen. We spraken daarover met Roos, die de spellenkast beheert. Het meest geleende spel is een kaartspel met dieren. Ze vertelt dat sommige leerlingen een spel wekenlang thuis hielden.\n\nDaarom geldt nu één simpele afspraak. Wie een nieuw spel uit de kast wil lenen, brengt eerst het vorige spel terug. Zo blijven er ook spellen over voor andere leerlingen. De spellen staan op drie planken. Vraag bij de balie gerust om uitleg als je voor het eerst leent.",
+      "markeringen": {
+        "hoofdzaak": "Wie een nieuw spel uit de kast wil lenen, brengt eerst het vorige spel terug.",
+        "bijzaken": [
+          "Het meest geleende spel is een kaartspel met dieren.",
+          "De spellen staan op drie planken."
+        ]
+      },
+      "feedback": "De leenregel zorgt dat er spellen beschikbaar blijven. Het populairste spel en het aantal planken veranderen die regel niet."
+    },
+    {
+      "id": "lj1-hoofd-09",
+      "leerjaar": 1,
+      "referentieniveau_inschatting": "2F",
+      "herkomst": "gegenereerd",
+      "docentreview_nodig": true,
+      "titel": "Een kijkje onder de straat",
+      "tekstsoort": "achtergrondbericht",
+      "onderwerp": "regenwater op het plein",
+      "tekst": "Na een bui stond er op het schoolplein vaak lang een grote plas. Onder de oude tegels vond een medewerker een roestige lepel. Een deel van de tegels is daarom vervangen door stenen met open naden.\n\nDoor de nieuwe bestrating kan een deel van het regenwater in de grond zakken. Het water stroomt daardoor niet allemaal in korte tijd naar het riool. De meeste stenen op het plein blijven gewoon liggen; bij de ingang gaan alleen de natste hoeken op de schop. De nieuwe stenen zijn lichter van kleur dan de oude.",
+      "markeringen": {
+        "hoofdzaak": "Door de nieuwe bestrating kan een deel van het regenwater in de grond zakken.",
+        "bijzaken": [
+          "Onder de oude tegels vond een medewerker een roestige lepel.",
+          "De nieuwe stenen zijn lichter van kleur dan de oude."
+        ]
+      },
+      "feedback": "Het gaat om wat er met het regenwater gebeurt. De gevonden lepel en de kleur van de stenen verklaren dat niet."
+    },
+    {
+      "id": "lj1-hoofd-10",
+      "leerjaar": 1,
+      "referentieniveau_inschatting": "2F",
+      "herkomst": "gegenereerd",
+      "docentreview_nodig": true,
+      "titel": "Een plek om te werken",
+      "tekstsoort": "betoog",
+      "onderwerp": "rustige plek in de middagpauze",
+      "tekst": "In de middagpauze bruist de aula. Boven de deur hangt een klok met een groene rand. Voor wie even wil lezen of een taak afmaken, kan dat lawaai lastig zijn. Niet iedereen heeft na school tijd om op een rustig moment te werken.\n\nHet lokaal naast de mediatheek staat tijdens de pauze vaak leeg. Met simpel toezicht kunnen daar leerlingen stil werken, zonder iets aan de gezellige aula te veranderen. In het lokaal staat een wereldkaart uit een oude lesmethode. De school moet tijdens de middagpauze één stille werkruimte openstellen.",
+      "markeringen": {
+        "hoofdzaak": "De school moet tijdens de middagpauze één stille werkruimte openstellen.",
+        "bijzaken": [
+          "Boven de deur hangt een klok met een groene rand.",
+          "In het lokaal staat een wereldkaart uit een oude lesmethode."
+        ]
+      },
+      "feedback": "De schrijver wil dat de school een stille ruimte aanbiedt. De klok en de wereldkaart maken dat voorstel niet sterker."
+    },
+    {
+      "id": "lj1-hoofd-11",
+      "leerjaar": 1,
+      "referentieniveau_inschatting": "2F",
+      "herkomst": "gegenereerd",
+      "docentreview_nodig": true,
+      "titel": "Een onverwachte kaart",
+      "tekstsoort": "recensie",
+      "onderwerp": "oordeel over een jeugdroman",
+      "tekst": "De roman De kaart op zolder is spannend doordat je steeds iets nieuws ontdekt. De hoofdpersoon vindt niet meteen de schat waarnaar ze zoekt. Bij elke aanwijzing lijkt juist een andere persoon iets te verbergen. Op het omslag staat een rood fietslicht.\n\nDe korte hoofdstukken eindigen vaak precies op het moment dat je een antwoord verwacht. Dat maakte dat ik telkens verder wilde lezen. Ik las het laatste hoofdstuk in de bus naar huis. De tekeningen zijn aardig, maar ik zou het boek vooral aanraden aan lezers die graag zelf meespeuren.",
+      "markeringen": {
+        "hoofdzaak": "De roman De kaart op zolder is spannend doordat je steeds iets nieuws ontdekt.",
+        "bijzaken": [
+          "Op het omslag staat een rood fietslicht.",
+          "Ik las het laatste hoofdstuk in de bus naar huis."
+        ]
+      },
+      "feedback": "Het oordeel gaat over de spanning en hoe die ontstaat. Het fietslicht en de plek waar de recensent las ondersteunen dat oordeel niet."
+    },
+    {
+      "id": "lj1-hoofd-12",
+      "leerjaar": 1,
+      "referentieniveau_inschatting": "2F",
+      "herkomst": "gegenereerd",
+      "docentreview_nodig": true,
+      "titel": "De ruilmarkt verhuist",
+      "tekstsoort": "projectupdate",
+      "onderwerp": "keuze van een locatie voor de ruilmarkt",
+      "tekst": "De organisatoren wilden eerst alle ruiltafels op het plein zetten. Dat scheelt sjouwen en iedereen weet waar het plein ligt. In het draaiboek staat het plein op een foto van een zonnige dinsdag. De weersverwachting geeft nu wind en flinke buien aan.\n\nDe ruilmarkt verhuist naar de sporthal om alle spullen droog te houden. De hal ligt buiten de poort, op twee minuten lopen. Het tijdstip en de afspraken over wat je kunt meenemen blijven hetzelfde. In de sporthal komen de tafels in twee rijen te staan.",
+      "markeringen": {
+        "hoofdzaak": "De ruilmarkt verhuist naar de sporthal om alle spullen droog te houden.",
+        "bijzaken": [
+          "In het draaiboek staat het plein op een foto van een zonnige dinsdag.",
+          "In de sporthal komen de tafels in twee rijen te staan."
+        ]
+      },
+      "feedback": "Bezoekers moeten vooral onthouden dat de locatie wijzigt en waarom. De foto en de opstelling van de tafels zijn niet nodig om dat te begrijpen."
+    },
+    {
+      "id": "lj1-hoofd-13",
+      "leerjaar": 1,
+      "referentieniveau_inschatting": "2F",
+      "herkomst": "gegenereerd",
+      "docentreview_nodig": true,
+      "titel": "Voor je oversteekt",
+      "tekstsoort": "uitleg",
+      "onderwerp": "veilig oversteken bij een zebrapad",
+      "tekst": "Een zebrapad is bedoeld om voetgangers te laten oversteken. Toch ziet een bestuurder niet altijd direct dat iemand echt naar de overkant wil. Het zebrapad bij onze school ligt sinds vorig jaar dichter bij de ingang. Bij regen of drukte is het extra belangrijk dat je goed kijkt.\n\nJe kunt even wachten en naar de bestuurder kijken. Bij de supermarkt verderop heeft het zebrapad acht strepen. Als je duidelijk ziet dat het verkeer stopt en de weg vrij is, kun je veilig verder. Steek op een zebrapad pas over als je hebt gecontroleerd dat het veilig is.",
+      "markeringen": {
+        "hoofdzaak": "Steek op een zebrapad pas over als je hebt gecontroleerd dat het veilig is.",
+        "bijzaken": [
+          "Het zebrapad bij onze school ligt sinds vorig jaar dichter bij de ingang.",
+          "Bij de supermarkt verderop heeft het zebrapad acht strepen."
+        ]
+      },
+      "feedback": "Het advies over controleren geldt bij elk zebrapad. De plaats van het zebrapad bij school en het aantal strepen elders veranderen dat niet."
+    },
+    {
+      "id": "lj1-hoofd-14",
+      "leerjaar": 1,
+      "referentieniveau_inschatting": "2F",
+      "herkomst": "gegenereerd",
+      "docentreview_nodig": true,
+      "titel": "Een nieuw soort warming-up",
+      "tekstsoort": "sportclubverslag",
+      "onderwerp": "gezamenlijk beginnen met techniek",
+      "tekst": "De turngroep gebruikt voortaan de eerste tien minuten van de training om één basisoefening samen te oefenen. Vroeger begon iedereen direct op zijn eigen toestel. Daardoor miste een deel van de groep de uitleg over bewegingen die steeds terugkomen. Bij de eerste proef gebruikten de turners de twee grijze matten.\n\nBij die proef deden de turners samen een landing voor. Vervolgens konden zij op hun eigen niveau aan de slag. De trainer kon dezelfde tip daardoor één keer aan iedereen geven. Na de proef zocht iemand zijn elastiekje onder de bank.",
+      "markeringen": {
+        "hoofdzaak": "De turngroep gebruikt voortaan de eerste tien minuten van de training om één basisoefening samen te oefenen.",
+        "bijzaken": [
+          "Bij de eerste proef gebruikten de turners de twee grijze matten.",
+          "Na de proef zocht iemand zijn elastiekje onder de bank."
+        ]
+      },
+      "feedback": "De hoofdzaak is de nieuwe gezamenlijke start. Welke matten ze gebruikten en wat iemand na afloop zocht, veranderen de opbouw niet."
+    },
+    {
+      "id": "lj1-hoofd-15",
+      "leerjaar": 1,
+      "referentieniveau_inschatting": "2F",
+      "herkomst": "gegenereerd",
+      "docentreview_nodig": true,
+      "titel": "Buren aan één tafel",
+      "tekstsoort": "nieuwsbericht",
+      "onderwerp": "gezamenlijke klusmiddag",
+      "tekst": "Afgelopen voorjaar kwamen er losse vragen binnen over kapotte lampen en fietsen. Enkele buurtbewoners bleken dezelfde gereedschappen te gebruiken. Een bewoner schonk een doos met schroevendraaiers. De buren maakten afspraken om vaker samen te werken.\n\nIn het buurthuis is voortaan elke laatste zaterdag van de maand een gratis klusmiddag. Je neemt je eigen kapotte voorwerp mee; vrijwilligers helpen daarna uitzoeken wat eraan scheelt. De werktafels staan langs de ramen. Als iets ter plekke niet te repareren is, kun je wel een advies krijgen.",
+      "markeringen": {
+        "hoofdzaak": "In het buurthuis is voortaan elke laatste zaterdag van de maand een gratis klusmiddag.",
+        "bijzaken": [
+          "Een bewoner schonk een doos met schroevendraaiers.",
+          "De werktafels staan langs de ramen."
+        ]
+      },
+      "feedback": "De nieuwe terugkerende klusmiddag is het nieuws. De schenking en de plek van de tafels zijn details."
+    },
+    {
+      "id": "lj1-hoofd-16",
+      "leerjaar": 1,
+      "referentieniveau_inschatting": "2F",
+      "herkomst": "gegenereerd",
+      "docentreview_nodig": true,
+      "titel": "Onderweg naar school",
+      "tekstsoort": "voorlichting",
+      "onderwerp": "een tijdelijke route voor fietsers",
+      "tekst": "De brug naast het station krijgt een nieuwe leuning. De oude leuning is op verschillende plekken gaan roesten. De aannemer kan pas veilig werken als er geen fietsers over de brug rijden. Voetgangers kunnen in deze periode via de trap nog naar het perron.\n\nVoor fietsers staan er gele richtingborden bij beide uiteinden van het fietspad. De tunnelwand bij de ingang is beschilderd met vissen. Reken voor je rit op enkele minuten extra. Fietsers moeten de komende twee weken via de tunnel rijden in plaats van over de stationsbrug.",
+      "markeringen": {
+        "hoofdzaak": "Fietsers moeten de komende twee weken via de tunnel rijden in plaats van over de stationsbrug.",
+        "bijzaken": [
+          "De oude leuning is op verschillende plekken gaan roesten.",
+          "De tunnelwand bij de ingang is beschilderd met vissen."
+        ]
+      },
+      "feedback": "Voor fietsers is de nieuwe route het belangrijkste. Roestplekken en de schildering zijn details die de route niet veranderen."
+    }
+  ],
+  "verbanden": [
+    {
+      "id": "lj1-verband-01",
+      "leerjaar": 1,
+      "referentieniveau_inschatting": "1F",
+      "herkomst": "gegenereerd",
+      "docentreview_nodig": true,
+      "verband": "chronologisch",
+      "tekst": "De lampen in de zaal gingen uit. Een paar tellen later begon de film.",
+      "signaalwoord": "later",
+      "feedback": "De film begint nadat de lampen zijn uitgegaan."
+    },
+    {
+      "id": "lj1-verband-02",
+      "leerjaar": 1,
+      "referentieniveau_inschatting": "1F",
+      "herkomst": "gegenereerd",
+      "docentreview_nodig": true,
+      "verband": "chronologisch",
+      "tekst": "Meryem zette haar fiets in het rek. Daarna liep ze naar het lokaal.",
+      "signaalwoord": "Daarna",
+      "feedback": "Eerst zet Meryem haar fiets weg, dan loopt ze naar het lokaal."
+    },
+    {
+      "id": "lj1-verband-03",
+      "leerjaar": 1,
+      "referentieniveau_inschatting": "1F",
+      "herkomst": "gegenereerd",
+      "docentreview_nodig": true,
+      "verband": "chronologisch",
+      "tekst": "Voordat de bus vertrok, telde de chauffeur alle leerlingen.",
+      "signaalwoord": "Voordat",
+      "feedback": "Het tellen gebeurt eerder dan het vertrek."
+    },
+    {
+      "id": "lj1-verband-04",
+      "leerjaar": 1,
+      "referentieniveau_inschatting": "2F",
+      "herkomst": "gegenereerd",
+      "docentreview_nodig": true,
+      "verband": "chronologisch",
+      "tekst": "Nadat het eindsignaal had geklonken, gaven de spelers elkaar een hand.",
+      "signaalwoord": "Nadat",
+      "feedback": "Eerst klonk het eindsignaal, vervolgens gaven de spelers elkaar een hand."
+    },
+    {
+      "id": "lj1-verband-05",
+      "leerjaar": 1,
+      "referentieniveau_inschatting": "2F",
+      "herkomst": "gegenereerd",
+      "docentreview_nodig": true,
+      "verband": "chronologisch",
+      "tekst": "De buurt legde in april een moestuin aan. Een maand later kwamen de eerste plantjes boven de grond.",
+      "signaalwoord": "Een maand later",
+      "feedback": "Het tweede moment ligt een maand na het eerste."
+    },
+    {
+      "id": "lj1-verband-06",
+      "leerjaar": 1,
+      "referentieniveau_inschatting": "2F",
+      "herkomst": "gegenereerd",
+      "docentreview_nodig": true,
+      "verband": "chronologisch",
+      "tekst": "Het elftal wachtte al een uur op een nieuw veld. Uiteindelijk wees de scheidsrechter een kleiner veld aan.",
+      "signaalwoord": "Uiteindelijk",
+      "feedback": "De aanwijzing komt aan het eind van een periode van wachten."
+    },
+    {
+      "id": "lj1-verband-07",
+      "leerjaar": 1,
+      "referentieniveau_inschatting": "1F",
+      "herkomst": "gegenereerd",
+      "docentreview_nodig": true,
+      "verband": "opsommend",
+      "tekst": "In onze tas zitten bekers en borden. Daarnaast nemen we een vuilniszak mee.",
+      "signaalwoord": "Daarnaast",
+      "feedback": "De vuilniszak is nog een voorwerp in het rijtje."
+    },
+    {
+      "id": "lj1-verband-08",
+      "leerjaar": 1,
+      "referentieniveau_inschatting": "1F",
+      "herkomst": "gegenereerd",
+      "docentreview_nodig": true,
+      "verband": "opsommend",
+      "tekst": "Je kunt bij de club voetballen en volleyballen. Je kunt er ook badmintonnen.",
+      "signaalwoord": "ook",
+      "feedback": "Badminton komt als extra sport bij de twee genoemde sporten."
+    },
+    {
+      "id": "lj1-verband-09",
+      "leerjaar": 1,
+      "referentieniveau_inschatting": "1F",
+      "herkomst": "gegenereerd",
+      "docentreview_nodig": true,
+      "verband": "opsommend",
+      "tekst": "Het buurthuis heeft een grote keuken en een leeshoek. Bovendien is er een ruimte voor muziek.",
+      "signaalwoord": "Bovendien",
+      "feedback": "De muziekruimte is een extra voorziening in hetzelfde gebouw."
+    },
+    {
+      "id": "lj1-verband-10",
+      "leerjaar": 1,
+      "referentieniveau_inschatting": "2F",
+      "herkomst": "gegenereerd",
+      "docentreview_nodig": true,
+      "verband": "opsommend",
+      "tekst": "Als hulp bij de sportdag kun je water uitdelen en tijden opnemen. Je kunt verder de pionnen klaarzetten.",
+      "signaalwoord": "verder",
+      "feedback": "Pionnen klaarzetten is nog een taak bij dezelfde sportdag."
+    },
+    {
+      "id": "lj1-verband-11",
+      "leerjaar": 1,
+      "referentieniveau_inschatting": "2F",
+      "herkomst": "gegenereerd",
+      "docentreview_nodig": true,
+      "verband": "opsommend",
+      "tekst": "De open dag heeft een rondleiding en een proefles. Ten slotte staat er een gesprek met leerlingen op het programma.",
+      "signaalwoord": "Ten slotte",
+      "feedback": "Het gesprek is het laatste punt van de opsomming van activiteiten."
+    },
+    {
+      "id": "lj1-verband-12",
+      "leerjaar": 1,
+      "referentieniveau_inschatting": "2F",
+      "herkomst": "gegenereerd",
+      "docentreview_nodig": true,
+      "verband": "opsommend",
+      "tekst": "De zaal wordt gebruikt voor toneel en daarnaast voor dans en muziek.",
+      "signaalwoord": "daarnaast",
+      "feedback": "Dans en muziek worden aan het rijtje toepassingen toegevoegd."
+    },
+    {
+      "id": "lj1-verband-13",
+      "leerjaar": 1,
+      "referentieniveau_inschatting": "1F",
+      "herkomst": "gegenereerd",
+      "docentreview_nodig": true,
+      "verband": "tegenstellend",
+      "tekst": "Op de foto leek de tas groot, maar mijn gymspullen pasten er niet in.",
+      "signaalwoord": "maar",
+      "feedback": "Wat je op grond van de foto verwacht, botst met wat er werkelijk in past."
+    },
+    {
+      "id": "lj1-verband-14",
+      "leerjaar": 1,
+      "referentieniveau_inschatting": "1F",
+      "herkomst": "gegenereerd",
+      "docentreview_nodig": true,
+      "verband": "tegenstellend",
+      "tekst": "In de hal was het druk. Op het plein was het daarentegen heel rustig.",
+      "signaalwoord": "daarentegen",
+      "feedback": "De drukte binnen staat tegenover de rust buiten."
+    },
+    {
+      "id": "lj1-verband-15",
+      "leerjaar": 1,
+      "referentieniveau_inschatting": "1F",
+      "herkomst": "gegenereerd",
+      "docentreview_nodig": true,
+      "verband": "tegenstellend",
+      "tekst": "Het rode lampje brandde de hele middag. De batterij was echter niet leeg.",
+      "signaalwoord": "echter",
+      "feedback": "De lege batterij die je zou verwachten blijkt er niet te zijn."
+    },
+    {
+      "id": "lj1-verband-16",
+      "leerjaar": 1,
+      "referentieniveau_inschatting": "2F",
+      "herkomst": "gegenereerd",
+      "docentreview_nodig": true,
+      "verband": "tegenstellend",
+      "tekst": "Ravi werkt graag met muziek. Zijn buurvrouw werkt juist het liefst in stilte.",
+      "signaalwoord": "juist",
+      "feedback": "De twee leerlingen hebben een tegengestelde voorkeur."
+    },
+    {
+      "id": "lj1-verband-17",
+      "leerjaar": 1,
+      "referentieniveau_inschatting": "2F",
+      "herkomst": "gegenereerd",
+      "docentreview_nodig": true,
+      "verband": "tegenstellend",
+      "tekst": "Alle andere spelers wilden buiten trainen. Noor koos in plaats daarvan voor de sporthal.",
+      "signaalwoord": "in plaats daarvan",
+      "feedback": "Noor kiest iets anders dan de rest van het team."
+    },
+    {
+      "id": "lj1-verband-18",
+      "leerjaar": 1,
+      "referentieniveau_inschatting": "2F",
+      "herkomst": "gegenereerd",
+      "docentreview_nodig": true,
+      "verband": "tegenstellend",
+      "tekst": "De naam ‘Stille Zaal’ klinkt rustig. Tijdens de pauze is die zaal toch de drukste plek van het gebouw.",
+      "signaalwoord": "toch",
+      "feedback": "De werkelijkheid gaat in tegen de indruk die de naam wekt."
+    },
+    {
+      "id": "lj1-verband-19",
+      "leerjaar": 1,
+      "referentieniveau_inschatting": "1F",
+      "herkomst": "gegenereerd",
+      "docentreview_nodig": true,
+      "verband": "vergelijkend",
+      "tekst": "Sam draagt zijn rugzak net als zijn zus met beide schouderbanden om.",
+      "signaalwoord": "net als",
+      "feedback": "Sam en zijn zus dragen hun rugzak op dezelfde manier."
+    },
+    {
+      "id": "lj1-verband-20",
+      "leerjaar": 1,
+      "referentieniveau_inschatting": "1F",
+      "herkomst": "gegenereerd",
+      "docentreview_nodig": true,
+      "verband": "vergelijkend",
+      "tekst": "Evenals het eerste team traint het tweede team op maandag.",
+      "signaalwoord": "Evenals",
+      "feedback": "De trainingsdag is voor beide teams gelijk."
+    },
+    {
+      "id": "lj1-verband-21",
+      "leerjaar": 1,
+      "referentieniveau_inschatting": "1F",
+      "herkomst": "gegenereerd",
+      "docentreview_nodig": true,
+      "verband": "vergelijkend",
+      "tekst": "In de ochtend duurde mijn fietsrit twintig minuten. De rit naar huis duurde even lang als de heenrit.",
+      "signaalwoord": "even lang als",
+      "feedback": "De duur van twee ritten wordt naast elkaar gezet."
+    },
+    {
+      "id": "lj1-verband-22",
+      "leerjaar": 1,
+      "referentieniveau_inschatting": "2F",
+      "herkomst": "gegenereerd",
+      "docentreview_nodig": true,
+      "verband": "vergelijkend",
+      "tekst": "De gang boven is vijftien meter lang. Vergeleken met die gang is de gang beneden twee keer zo lang.",
+      "signaalwoord": "Vergeleken met",
+      "feedback": "De lengtes van twee gangen worden met elkaar vergeleken."
+    },
+    {
+      "id": "lj1-verband-23",
+      "leerjaar": 1,
+      "referentieniveau_inschatting": "2F",
+      "herkomst": "gegenereerd",
+      "docentreview_nodig": true,
+      "verband": "vergelijkend",
+      "tekst": "Het ene kastje weegt drie kilo; het andere weegt zes kilo. In vergelijking met het lichtste kastje is het zwaarste twee keer zo zwaar.",
+      "signaalwoord": "In vergelijking met",
+      "feedback": "De tekst zet de gewichten van twee kastjes naast elkaar."
+    },
+    {
+      "id": "lj1-verband-24",
+      "leerjaar": 1,
+      "referentieniveau_inschatting": "2F",
+      "herkomst": "gegenereerd",
+      "docentreview_nodig": true,
+      "verband": "vergelijkend",
+      "tekst": "Het bord bij de ingang ziet er hetzelfde uit als het bord bij de uitgang: blauw met witte letters.",
+      "signaalwoord": "hetzelfde uit als",
+      "feedback": "Het uiterlijk van twee borden wordt met elkaar vergeleken."
+    },
+    {
+      "id": "lj1-verband-25",
+      "leerjaar": 1,
+      "referentieniveau_inschatting": "1F",
+      "herkomst": "gegenereerd",
+      "docentreview_nodig": true,
+      "verband": "toelichtend",
+      "tekst": "Sommige winkels verhuren spullen die je niet elke dag nodig hebt. Je kunt er bijvoorbeeld een boormachine huren.",
+      "signaalwoord": "bijvoorbeeld",
+      "feedback": "De boormachine is een voorbeeld dat de eerste zin concreet maakt."
+    },
+    {
+      "id": "lj1-verband-26",
+      "leerjaar": 1,
+      "referentieniveau_inschatting": "1F",
+      "herkomst": "gegenereerd",
+      "docentreview_nodig": true,
+      "verband": "toelichtend",
+      "tekst": "In deze bak mogen alleen resten van planten, zoals schillen, blaadjes en kleine takjes.",
+      "signaalwoord": "zoals",
+      "feedback": "De voorbeelden verduidelijken welke plantenresten bedoeld zijn."
+    },
+    {
+      "id": "lj1-verband-27",
+      "leerjaar": 1,
+      "referentieniveau_inschatting": "1F",
+      "herkomst": "gegenereerd",
+      "docentreview_nodig": true,
+      "verband": "toelichtend",
+      "tekst": "Bij dit spel werkt iedereen in tweetallen. Dat wil zeggen: je vormt steeds een groepje van twee.",
+      "signaalwoord": "Dat wil zeggen",
+      "feedback": "De tweede zin legt uit wat een tweetal is."
+    },
+    {
+      "id": "lj1-verband-28",
+      "leerjaar": 1,
+      "referentieniveau_inschatting": "2F",
+      "herkomst": "gegenereerd",
+      "docentreview_nodig": true,
+      "verband": "toelichtend",
+      "tekst": "Alle bezoekers hebben gratis toegang. Met andere woorden: je hoeft geen kaartje te kopen.",
+      "signaalwoord": "Met andere woorden",
+      "feedback": "De tweede zin legt uit wat gratis toegang betekent."
+    },
+    {
+      "id": "lj1-verband-29",
+      "leerjaar": 1,
+      "referentieniveau_inschatting": "2F",
+      "herkomst": "gegenereerd",
+      "docentreview_nodig": true,
+      "verband": "toelichtend",
+      "tekst": "Op het rooster staat ‘blok’. Daarmee bedoelen we twee lessen achter elkaar.",
+      "signaalwoord": "Daarmee bedoelen we",
+      "feedback": "De tweede zin legt uit wat het woord ‘blok’ op dit rooster betekent."
+    },
+    {
+      "id": "lj1-verband-30",
+      "leerjaar": 1,
+      "referentieniveau_inschatting": "2F",
+      "herkomst": "gegenereerd",
+      "docentreview_nodig": true,
+      "verband": "toelichtend",
+      "tekst": "Sommige soorten afval kun je op school apart inleveren. Neem lege batterijen: die mogen in de inzamelbak bij de ingang.",
+      "signaalwoord": "Neem",
+      "feedback": "Lege batterijen zijn één concreet voorbeeld van apart in te leveren afval."
+    },
+    {
+      "id": "lj1-verband-31",
+      "leerjaar": 1,
+      "referentieniveau_inschatting": "1F",
+      "herkomst": "gegenereerd",
+      "docentreview_nodig": true,
+      "verband": "oorzakelijk",
+      "tekst": "Het regende hard terwijl de fiets buiten stond. Daardoor werd het zadel kletsnat.",
+      "signaalwoord": "Daardoor",
+      "contrastpaar": "oorzaak-reden-1",
+      "feedback": "De regen maakt het zadel nat: het eerste gebeurt en heeft het tweede als gevolg."
+    },
+    {
+      "id": "lj1-verband-32",
+      "leerjaar": 1,
+      "referentieniveau_inschatting": "1F",
+      "herkomst": "gegenereerd",
+      "docentreview_nodig": true,
+      "verband": "oorzakelijk",
+      "tekst": "Doordat de ventilator in de bibliotheek loszat, trilde het raam.",
+      "signaalwoord": "Doordat",
+      "contrastpaar": "oorzaak-reden-2",
+      "feedback": "De losse ventilator veroorzaakt de trilling."
+    },
+    {
+      "id": "lj1-verband-33",
+      "leerjaar": 1,
+      "referentieniveau_inschatting": "1F",
+      "herkomst": "gegenereerd",
+      "docentreview_nodig": true,
+      "verband": "oorzakelijk",
+      "tekst": "Het was drie dagen boven nul. Als gevolg daarvan smolt het ijs op de buitenbaan.",
+      "signaalwoord": "Als gevolg daarvan",
+      "contrastpaar": "oorzaak-reden-3",
+      "feedback": "De temperatuur boven nul zorgt ervoor dat het ijs smelt."
+    },
+    {
+      "id": "lj1-verband-34",
+      "leerjaar": 1,
+      "referentieniveau_inschatting": "2F",
+      "herkomst": "gegenereerd",
+      "docentreview_nodig": true,
+      "verband": "oorzakelijk",
+      "tekst": "De zon scheen uren op de metalen bank. Daardoor werd de zitting heet.",
+      "signaalwoord": "Daardoor",
+      "contrastpaar": "oorzaak-reden-4",
+      "feedback": "Het zonlicht verwarmt de zitting: de hitte is het gevolg."
+    },
+    {
+      "id": "lj1-verband-35",
+      "leerjaar": 1,
+      "referentieniveau_inschatting": "2F",
+      "herkomst": "gegenereerd",
+      "docentreview_nodig": true,
+      "verband": "oorzakelijk",
+      "tekst": "Een wissel raakte defect, waardoor de trein stil kwam te staan.",
+      "signaalwoord": "waardoor",
+      "contrastpaar": "oorzaak-reden-5",
+      "feedback": "Het technische defect leidt ertoe dat de trein niet verder kan."
+    },
+    {
+      "id": "lj1-verband-36",
+      "leerjaar": 1,
+      "referentieniveau_inschatting": "2F",
+      "herkomst": "gegenereerd",
+      "docentreview_nodig": true,
+      "verband": "oorzakelijk",
+      "tekst": "De verwarming van het lokaal viel uit. Het gevolg was dat het er steeds kouder werd.",
+      "signaalwoord": "Het gevolg was dat",
+      "contrastpaar": "oorzaak-reden-6",
+      "feedback": "De temperatuur daalt doordat de verwarming niet meer werkt."
+    },
+    {
+      "id": "lj1-verband-37",
+      "leerjaar": 1,
+      "referentieniveau_inschatting": "1F",
+      "herkomst": "gegenereerd",
+      "docentreview_nodig": true,
+      "verband": "redengevend",
+      "tekst": "Ik neem vandaag een doekje mee naar mijn fiets, want mijn zadel is nog nat.",
+      "signaalwoord": "want",
+      "contrastpaar": "oorzaak-reden-1",
+      "feedback": "Het natte zadel is de reden voor mijn keuze om een doekje mee te nemen."
+    },
+    {
+      "id": "lj1-verband-38",
+      "leerjaar": 1,
+      "referentieniveau_inschatting": "1F",
+      "herkomst": "gegenereerd",
+      "docentreview_nodig": true,
+      "verband": "redengevend",
+      "tekst": "Ik lees liever verder in de stille hoek. De ventilator maakt namelijk veel lawaai.",
+      "signaalwoord": "namelijk",
+      "contrastpaar": "oorzaak-reden-2",
+      "feedback": "De tweede zin onderbouwt waarom ik liever in die hoek lees."
+    },
+    {
+      "id": "lj1-verband-39",
+      "leerjaar": 1,
+      "referentieniveau_inschatting": "1F",
+      "herkomst": "gegenereerd",
+      "docentreview_nodig": true,
+      "verband": "redengevend",
+      "tekst": "Ik ga niet schaatsen op de buitenbaan, want het ijs is te dun.",
+      "signaalwoord": "want",
+      "contrastpaar": "oorzaak-reden-3",
+      "feedback": "Het dunne ijs is de reden voor mijn besluit om niet te schaatsen."
+    },
+    {
+      "id": "lj1-verband-40",
+      "leerjaar": 1,
+      "referentieniveau_inschatting": "2F",
+      "herkomst": "gegenereerd",
+      "docentreview_nodig": true,
+      "verband": "redengevend",
+      "tekst": "Ik ga liever op de houten bank zitten. De metalen bank is immers heel heet.",
+      "signaalwoord": "immers",
+      "contrastpaar": "oorzaak-reden-4",
+      "feedback": "De hete metalen bank maakt mijn voorkeur voor hout begrijpelijk."
+    },
+    {
+      "id": "lj1-verband-41",
+      "leerjaar": 1,
+      "referentieniveau_inschatting": "2F",
+      "herkomst": "gegenereerd",
+      "docentreview_nodig": true,
+      "verband": "redengevend",
+      "tekst": "Ik pak de bus omdat mijn trein niet verder rijdt.",
+      "signaalwoord": "omdat",
+      "contrastpaar": "oorzaak-reden-5",
+      "feedback": "De stilstaande trein verklaart waarom ik voor de bus kies."
+    },
+    {
+      "id": "lj1-verband-42",
+      "leerjaar": 1,
+      "referentieniveau_inschatting": "2F",
+      "herkomst": "gegenereerd",
+      "docentreview_nodig": true,
+      "verband": "redengevend",
+      "tekst": "Het is koud in het lokaal. Om die reden wil ik mijn jas aanhouden.",
+      "signaalwoord": "Om die reden",
+      "contrastpaar": "oorzaak-reden-6",
+      "feedback": "De kou verklaart mijn keuze om de jas aan te houden."
+    },
+    {
+      "id": "lj1-verband-43",
+      "leerjaar": 1,
+      "referentieniveau_inschatting": "1F",
+      "herkomst": "gegenereerd",
+      "docentreview_nodig": true,
+      "verband": "doel-middel",
+      "tekst": "De conciërge wil nieuwe leerlingen snel de weg wijzen. Daarvoor plakt hij gekleurde pijlen op de vloer.",
+      "signaalwoord": "Daarvoor",
+      "feedback": "Het doel is de weg wijzen; de pijlen zijn het middel."
+    },
+    {
+      "id": "lj1-verband-44",
+      "leerjaar": 1,
+      "referentieniveau_inschatting": "1F",
+      "herkomst": "gegenereerd",
+      "docentreview_nodig": true,
+      "verband": "doel-middel",
+      "tekst": "We zetten namen op de bakjes, zodat iedereen zijn eigen bakje kan terugvinden.",
+      "signaalwoord": "zodat",
+      "feedback": "Het terugvinden is het doel; de namen helpen dat doel te bereiken."
+    },
+    {
+      "id": "lj1-verband-45",
+      "leerjaar": 1,
+      "referentieniveau_inschatting": "1F",
+      "herkomst": "gegenereerd",
+      "docentreview_nodig": true,
+      "verband": "doel-middel",
+      "tekst": "De klas maakt boekenleggers en verkoopt ze met als doel geld op te halen voor de dierenopvang.",
+      "signaalwoord": "met als doel",
+      "feedback": "Het verkopen is het middel om geld op te halen."
+    },
+    {
+      "id": "lj1-verband-46",
+      "leerjaar": 1,
+      "referentieniveau_inschatting": "2F",
+      "herkomst": "gegenereerd",
+      "docentreview_nodig": true,
+      "verband": "doel-middel",
+      "tekst": "Je wilt thuis horen hoe je een tekst voorleest. Neem hem op met je telefoon. Op die manier kun je je eigen stem terughoren.",
+      "signaalwoord": "Op die manier",
+      "feedback": "De opname is het middel waarmee je je eigen stem kunt terughoren."
+    },
+    {
+      "id": "lj1-verband-47",
+      "leerjaar": 1,
+      "referentieniveau_inschatting": "2F",
+      "herkomst": "gegenereerd",
+      "docentreview_nodig": true,
+      "verband": "doel-middel",
+      "tekst": "Met behulp van twee grote knoppen kunnen bezoekers de woorden op het scherm groter maken.",
+      "signaalwoord": "Met behulp van",
+      "feedback": "De knoppen zijn het middel om de woorden te vergroten."
+    },
+    {
+      "id": "lj1-verband-48",
+      "leerjaar": 1,
+      "referentieniveau_inschatting": "2F",
+      "herkomst": "gegenereerd",
+      "docentreview_nodig": true,
+      "verband": "doel-middel",
+      "tekst": "We willen de mensen binnen waarschuwen als de training begint. Dat doen we door middel van een lampje bij de deur.",
+      "signaalwoord": "door middel van",
+      "feedback": "Het lampje is het middel om de mensen te waarschuwen."
+    },
+    {
+      "id": "lj1-verband-49",
+      "leerjaar": 1,
+      "referentieniveau_inschatting": "1F",
+      "herkomst": "gegenereerd",
+      "docentreview_nodig": true,
+      "verband": "concluderend",
+      "tekst": "Iedereen van dertien jaar of ouder mag zich inschrijven. Ezgi is veertien. Ze mag zich dus inschrijven.",
+      "signaalwoord": "dus",
+      "feedback": "Met de leeftijdsgrens en Ezgi’s leeftijd kun je afleiden dat ze mee mag doen."
+    },
+    {
+      "id": "lj1-verband-50",
+      "leerjaar": 1,
+      "referentieniveau_inschatting": "1F",
+      "herkomst": "gegenereerd",
+      "docentreview_nodig": true,
+      "verband": "concluderend",
+      "tekst": "Alle bekers van tafel één hebben een stip. Deze beker heeft geen stip. Hieruit volgt dat hij niet van tafel één komt.",
+      "signaalwoord": "Hieruit volgt dat",
+      "feedback": "De regel en de ontbrekende stip leiden tot een uitspraak over de herkomst van de beker."
+    },
+    {
+      "id": "lj1-verband-51",
+      "leerjaar": 1,
+      "referentieniveau_inschatting": "1F",
+      "herkomst": "gegenereerd",
+      "docentreview_nodig": true,
+      "verband": "concluderend",
+      "tekst": "Er zijn precies twee ingangen. De voordeur is de hele ochtend op slot. Toch zijn er vanochtend bezoekers binnengekomen. Die moeten dus via de andere ingang zijn gekomen.",
+      "signaalwoord": "dus",
+      "feedback": "Uit de gegeven feiten leid je af welke ingang de bezoekers gebruikt hebben."
+    },
+    {
+      "id": "lj1-verband-52",
+      "leerjaar": 1,
+      "referentieniveau_inschatting": "2F",
+      "herkomst": "gegenereerd",
+      "docentreview_nodig": true,
+      "verband": "concluderend",
+      "tekst": "Elk team met acht punten of meer gaat naar de finale. Ons team behaalde er negen. Daaruit blijkt dat we ons hebben geplaatst.",
+      "signaalwoord": "Daaruit blijkt dat",
+      "feedback": "De puntengrens en de score leveren samen een nieuwe conclusie op."
+    },
+    {
+      "id": "lj1-verband-53",
+      "leerjaar": 1,
+      "referentieniveau_inschatting": "2F",
+      "herkomst": "gegenereerd",
+      "docentreview_nodig": true,
+      "verband": "concluderend",
+      "tekst": "Alleen voorwerpen die in het vak passen, mogen in dat vak worden opgeborgen. Mijn map past er niet in. De conclusie is dat ik de map daar niet mag opbergen.",
+      "signaalwoord": "De conclusie is dat",
+      "feedback": "Uit de regel en de pasvorm van de map leid je af wat wel en niet mag."
+    },
+    {
+      "id": "lj1-verband-54",
+      "leerjaar": 1,
+      "referentieniveau_inschatting": "2F",
+      "herkomst": "gegenereerd",
+      "docentreview_nodig": true,
+      "verband": "concluderend",
+      "tekst": "In de doos zitten alleen pennen en potloden. Ik pak iets uit de doos dat geen pen is. Het is bijgevolg een potlood.",
+      "signaalwoord": "bijgevolg",
+      "feedback": "Je leidt de uitkomst af door van de twee mogelijkheden er één uit te sluiten."
+    },
+    {
+      "id": "lj1-verband-55",
+      "leerjaar": 1,
+      "referentieniveau_inschatting": "1F",
+      "herkomst": "gegenereerd",
+      "docentreview_nodig": true,
+      "verband": "samenvattend",
+      "tekst": "Bij deze winkel kun je een boormachine lenen. Ze lenen ook ladders en heggenscharen uit. Kortom, je kunt er gereedschap lenen.",
+      "signaalwoord": "Kortom",
+      "feedback": "De laatste zin vat de eerder genoemde voorbeelden in één korte zin samen."
+    },
+    {
+      "id": "lj1-verband-56",
+      "leerjaar": 1,
+      "referentieniveau_inschatting": "1F",
+      "herkomst": "gegenereerd",
+      "docentreview_nodig": true,
+      "verband": "samenvattend",
+      "tekst": "Onze groep meet de hoogte van de bomen. We tellen ook hoeveel bomen er staan. Samengevat: we meten de boomhoogte en tellen de bomen.",
+      "signaalwoord": "Samengevat",
+      "feedback": "De slotzin zegt kort welke twee taken eerder zijn genoemd."
+    },
+    {
+      "id": "lj1-verband-57",
+      "leerjaar": 1,
+      "referentieniveau_inschatting": "1F",
+      "herkomst": "gegenereerd",
+      "docentreview_nodig": true,
+      "verband": "samenvattend",
+      "tekst": "Lars veegt de vloer. Liv neemt de tafels af en Imran leegt de prullenbak. In het kort: ze maken samen het lokaal schoon.",
+      "signaalwoord": "In het kort",
+      "feedback": "De drie afzonderlijke klusjes worden in één zin samengevat."
+    },
+    {
+      "id": "lj1-verband-58",
+      "leerjaar": 1,
+      "referentieniveau_inschatting": "2F",
+      "herkomst": "gegenereerd",
+      "docentreview_nodig": true,
+      "verband": "samenvattend",
+      "tekst": "Op dinsdag kun je bij de club basketballen. Op donderdag kun je er volleyballen. Op zaterdag is er voetbal. Kort samengevat: op drie dagen kun je er sporten.",
+      "signaalwoord": "Kort samengevat",
+      "feedback": "De slotzin noemt kort wat de drie eerder genoemde dagen gemeen hebben."
+    },
+    {
+      "id": "lj1-verband-59",
+      "leerjaar": 1,
+      "referentieniveau_inschatting": "2F",
+      "herkomst": "gegenereerd",
+      "docentreview_nodig": true,
+      "verband": "samenvattend",
+      "tekst": "Het boek beschrijft hoe vogels hun jongen voeren en hoe ze hun jongen beschermen. Kort gezegd: het vertelt hoe vogels voor hun jongen zorgen.",
+      "signaalwoord": "Kort gezegd",
+      "feedback": "De slotzin herhaalt de kern zonder de afzonderlijke punten nog eens te noemen."
+    },
+    {
+      "id": "lj1-verband-60",
+      "leerjaar": 1,
+      "referentieniveau_inschatting": "2F",
+      "herkomst": "gegenereerd",
+      "docentreview_nodig": true,
+      "verband": "samenvattend",
+      "tekst": "Bewoners konden bij de actie oude jassen brengen. Ze mochten ook truien en schoenen afgeven. Samengevat ging het om het inzamelen van kleding en schoenen.",
+      "signaalwoord": "Samengevat",
+      "feedback": "De opsomming van ingezamelde spullen wordt kort herhaald als twee groepen."
+    }
+  ],
+  "signaalwoorden_invullen": [
+    {
+      "id": "lj1-signaal-01",
+      "leerjaar": 1,
+      "referentieniveau_inschatting": "1F",
+      "herkomst": "gegenereerd",
+      "docentreview_nodig": true,
+      "verband": "chronologisch",
+      "tekst": "Eerst tekende Zora een huis op de doos. ___ knipte ze langs de lijnen.",
+      "modelantwoord": "daarna",
+      "antwoorden": [
+        "daarna",
+        "vervolgens",
+        "toen",
+        "daarop"
+      ],
+      "feedback": "Zora knipt pas als de tekening klaar is."
+    },
+    {
+      "id": "lj1-signaal-02",
+      "leerjaar": 1,
+      "referentieniveau_inschatting": "2F",
+      "herkomst": "gegenereerd",
+      "docentreview_nodig": true,
+      "verband": "chronologisch",
+      "tekst": "___ controleert Omar de banden van zijn fiets. Pas daarna rijdt hij weg.",
+      "modelantwoord": "eerst",
+      "antwoorden": [
+        "eerst",
+        "allereerst",
+        "om te beginnen"
+      ],
+      "feedback": "De banden controleren is de eerste stap."
+    },
+    {
+      "id": "lj1-signaal-03",
+      "leerjaar": 1,
+      "referentieniveau_inschatting": "1F",
+      "herkomst": "gegenereerd",
+      "docentreview_nodig": true,
+      "verband": "opsommend",
+      "tekst": "Voor het spel heb je een bal en twee pionnen nodig. ___ heb je een stopwatch nodig.",
+      "modelantwoord": "daarnaast",
+      "antwoorden": [
+        "daarnaast",
+        "ook",
+        "verder",
+        "bovendien",
+        "tot slot",
+        "ten slotte"
+      ],
+      "feedback": "De stopwatch is nog een voorwerp op het lijstje."
+    },
+    {
+      "id": "lj1-signaal-04",
+      "leerjaar": 1,
+      "referentieniveau_inschatting": "2F",
+      "herkomst": "gegenereerd",
+      "docentreview_nodig": true,
+      "verband": "opsommend",
+      "tekst": "In de oude doos liggen ___ platen ook kaarten en muntjes.",
+      "modelantwoord": "naast",
+      "antwoorden": [
+        "naast",
+        "behalve"
+      ],
+      "feedback": "De kaarten en muntjes worden toegevoegd aan wat al genoemd is."
+    },
+    {
+      "id": "lj1-signaal-05",
+      "leerjaar": 1,
+      "referentieniveau_inschatting": "1F",
+      "herkomst": "gegenereerd",
+      "docentreview_nodig": true,
+      "verband": "tegenstellend",
+      "tekst": "Het plein was klein, ___ er pasten twintig fietsen op.",
+      "modelantwoord": "maar",
+      "antwoorden": [
+        "maar"
+      ],
+      "feedback": "Twintig fietsen op een klein plein is meer dan je verwacht."
+    },
+    {
+      "id": "lj1-signaal-06",
+      "leerjaar": 1,
+      "referentieniveau_inschatting": "2F",
+      "herkomst": "gegenereerd",
+      "docentreview_nodig": true,
+      "verband": "tegenstellend",
+      "tekst": "De bovenzaal was ijskoud. De benedenzaal ___ was warm.",
+      "modelantwoord": "daarentegen",
+      "antwoorden": [
+        "daarentegen",
+        "echter"
+      ],
+      "feedback": "Warm staat hier tegenover ijskoud."
+    },
+    {
+      "id": "lj1-signaal-07",
+      "leerjaar": 1,
+      "referentieniveau_inschatting": "1F",
+      "herkomst": "gegenereerd",
+      "docentreview_nodig": true,
+      "verband": "vergelijkend",
+      "tekst": "___ vorige week duurde de busrit ook vandaag twintig minuten.",
+      "modelantwoord": "net als",
+      "antwoorden": [
+        "net als",
+        "net zoals",
+        "evenals",
+        "precies zoals"
+      ],
+      "feedback": "De busrit duurde vorige week en vandaag even lang."
+    },
+    {
+      "id": "lj1-signaal-08",
+      "leerjaar": 1,
+      "referentieniveau_inschatting": "2F",
+      "herkomst": "gegenereerd",
+      "docentreview_nodig": true,
+      "verband": "vergelijkend",
+      "tekst": "De toren is bijna even hoog ___ de kraan ernaast.",
+      "modelantwoord": "als",
+      "antwoorden": [
+        "als"
+      ],
+      "feedback": "Je vergelijkt de hoogte van de toren met die van de kraan."
+    },
+    {
+      "id": "lj1-signaal-09",
+      "leerjaar": 1,
+      "referentieniveau_inschatting": "1F",
+      "herkomst": "gegenereerd",
+      "docentreview_nodig": true,
+      "verband": "toelichtend",
+      "tekst": "In de tas zit materiaal om te tekenen, ___ kleurpotloden en stiften.",
+      "modelantwoord": "bijvoorbeeld",
+      "antwoorden": [
+        "bijvoorbeeld",
+        "zoals",
+        "onder andere",
+        "onder meer"
+      ],
+      "feedback": "Kleurpotloden en stiften zijn voorbeelden van dat materiaal."
+    },
+    {
+      "id": "lj1-signaal-10",
+      "leerjaar": 1,
+      "referentieniveau_inschatting": "2F",
+      "herkomst": "gegenereerd",
+      "docentreview_nodig": true,
+      "verband": "toelichtend",
+      "tekst": "Deze route is autovrij. ___: er mogen geen auto’s rijden.",
+      "modelantwoord": "dat wil zeggen",
+      "antwoorden": [
+        "dat wil zeggen",
+        "met andere woorden",
+        "anders gezegd"
+      ],
+      "feedback": "De tweede zin legt uit wat autovrij betekent."
+    },
+    {
+      "id": "lj1-signaal-11",
+      "leerjaar": 1,
+      "referentieniveau_inschatting": "1F",
+      "herkomst": "gegenereerd",
+      "docentreview_nodig": true,
+      "verband": "oorzakelijk",
+      "tekst": "Het regende de hele nacht. ___ stond het grasveld in de ochtend onder water.",
+      "modelantwoord": "daardoor",
+      "antwoorden": [
+        "daardoor",
+        "hierdoor",
+        "als gevolg daarvan",
+        "als gevolg hiervan"
+      ],
+      "feedback": "De regen zorgde ervoor dat het veld onder water kwam."
+    },
+    {
+      "id": "lj1-signaal-12",
+      "leerjaar": 1,
+      "referentieniveau_inschatting": "2F",
+      "herkomst": "gegenereerd",
+      "docentreview_nodig": true,
+      "verband": "oorzakelijk",
+      "tekst": "Het ijs smolt ___ de warmte.",
+      "modelantwoord": "door",
+      "antwoorden": [
+        "door",
+        "vanwege",
+        "als gevolg van",
+        "ten gevolge van"
+      ],
+      "feedback": "De warmte zorgde ervoor dat het ijs smolt."
+    },
+    {
+      "id": "lj1-signaal-13",
+      "leerjaar": 1,
+      "referentieniveau_inschatting": "1F",
+      "herkomst": "gegenereerd",
+      "docentreview_nodig": true,
+      "verband": "redengevend",
+      "tekst": "Ik kies een andere fiets, ___ die van mij heeft een lekke band.",
+      "modelantwoord": "want",
+      "antwoorden": [
+        "want"
+      ],
+      "feedback": "De lekke band verklaart waarom de spreker een andere fiets kiest."
+    },
+    {
+      "id": "lj1-signaal-14",
+      "leerjaar": 1,
+      "referentieniveau_inschatting": "2F",
+      "herkomst": "gegenereerd",
+      "docentreview_nodig": true,
+      "verband": "redengevend",
+      "tekst": "Mila stemt voor een tweede waterpunt ___ leerlingen dan minder lang hoeven te wachten.",
+      "modelantwoord": "omdat",
+      "antwoorden": [
+        "omdat",
+        "aangezien",
+        "daar"
+      ],
+      "feedback": "De kortere wachttijd is Mila’s argument voor haar keuze."
+    },
+    {
+      "id": "lj1-signaal-15",
+      "leerjaar": 1,
+      "referentieniveau_inschatting": "1F",
+      "herkomst": "gegenereerd",
+      "docentreview_nodig": true,
+      "verband": "doel-middel",
+      "tekst": "___ een liniaal trekt Rana een rechte lijn.",
+      "modelantwoord": "met behulp van",
+      "antwoorden": [
+        "met behulp van",
+        "met",
+        "door gebruik te maken van"
+      ],
+      "feedback": "De liniaal is het hulpmiddel om de lijn recht te maken."
+    },
+    {
+      "id": "lj1-signaal-16",
+      "leerjaar": 1,
+      "referentieniveau_inschatting": "2F",
+      "herkomst": "gegenereerd",
+      "docentreview_nodig": true,
+      "verband": "doel-middel",
+      "tekst": "Ayoub zet zijn wekker eerder ___ op tijd bij de wedstrijd te zijn.",
+      "modelantwoord": "om",
+      "antwoorden": [
+        "om",
+        "teneinde"
+      ],
+      "feedback": "Op tijd zijn is het doel. De wekker eerder zetten is het middel."
+    },
+    {
+      "id": "lj1-signaal-17",
+      "leerjaar": 1,
+      "referentieniveau_inschatting": "1F",
+      "herkomst": "gegenereerd",
+      "docentreview_nodig": true,
+      "verband": "concluderend",
+      "tekst": "Iedere speler met minstens tien punten gaat naar de finale. Daan heeft twaalf punten. Hij mag ___ naar de finale.",
+      "modelantwoord": "dus",
+      "antwoorden": [
+        "dus",
+        "daarom",
+        "dan ook",
+        "bijgevolg"
+      ],
+      "feedback": "Uit de regel en zijn score leid je af dat hij door mag."
+    },
+    {
+      "id": "lj1-signaal-18",
+      "leerjaar": 1,
+      "referentieniveau_inschatting": "2F",
+      "herkomst": "gegenereerd",
+      "docentreview_nodig": true,
+      "verband": "concluderend",
+      "tekst": "Het gebouw heeft vier ingangen. Precies drie ingangen zijn gesloten. ___ er maar één ingang open is.",
+      "modelantwoord": "hieruit volgt dat",
+      "antwoorden": [
+        "hieruit volgt dat",
+        "daaruit volgt dat",
+        "dat betekent dat",
+        "dus weten we dat",
+        "we kunnen dus concluderen dat"
+      ],
+      "feedback": "Met vier ingangen en drie gesloten ingangen blijft er één open."
+    },
+    {
+      "id": "lj1-signaal-19",
+      "leerjaar": 1,
+      "referentieniveau_inschatting": "1F",
+      "herkomst": "gegenereerd",
+      "docentreview_nodig": true,
+      "verband": "samenvattend",
+      "tekst": "Bij de ruilkast kun je een boek pakken. Je mag er ook een eigen boek achterlaten. ___: bij de ruilkast kun je boeken halen en brengen.",
+      "modelantwoord": "kortom",
+      "antwoorden": [
+        "kortom",
+        "kort gezegd",
+        "samengevat",
+        "om het kort te zeggen"
+      ],
+      "feedback": "De laatste zin herhaalt de twee mogelijkheden in het kort."
+    },
+    {
+      "id": "lj1-signaal-20",
+      "leerjaar": 1,
+      "referentieniveau_inschatting": "2F",
+      "herkomst": "gegenereerd",
+      "docentreview_nodig": true,
+      "verband": "samenvattend",
+      "tekst": "De blauwe jas houdt wind tegen. Door de stof komt ook geen regen. ___: de jas beschermt tegen wind en regen.",
+      "modelantwoord": "samengevat",
+      "antwoorden": [
+        "samengevat",
+        "kortom",
+        "in het kort",
+        "kort gezegd"
+      ],
+      "feedback": "De laatste zin zet de twee eigenschappen kort bij elkaar."
+    }
+  ]
+}

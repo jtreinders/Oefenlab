@@ -112,6 +112,10 @@
   #warnbox::before{content:"⚠ "}
   #warnbox[hidden]{display:none}
   @media (max-width:860px){ #panel{width:180px;font-size:13px} #toolbox{width:128px} .tool canvas{width:100px;height:50px} #zoom{left:150px} #edit{max-width:calc(100% - 340px)} #meas{right:200px} }
+  /* Pauzeren/Opnieuw (gedeeld/animatie-bediening.js) linksboven naast de kist, niet over de kist en de zoomknoppen heen */
+  .ol-animatie-bediening{left:176px!important;top:4px!important;bottom:auto!important}
+  @media (max-width:860px){ .ol-animatie-bediening{left:150px!important} }
+  #warnbox{top:60px;max-width:calc(100% - 480px)}
   /* toegankelijkheid */
   #cv,#toolbox{touch-action:none}
   .tool:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
@@ -124,6 +128,13 @@
 <p id="sr-schakeling" class="sr-only" aria-live="polite"></p>
 <div id="toolbox" role="region" aria-label="Onderdelen: kies een onderdeel om het op het werkblad te zetten"></div>
 <div id="panel">
+  <div class="card">
+    <h3 id="kistLab">Onderdelen in de kist</h3>
+    <div class="seg row" role="radiogroup" aria-labelledby="kistLab">
+      <label><input type="radio" name="kist" value="basis"> Basis</label>
+      <label><input type="radio" name="kist" value="alle" checked> Alle</label>
+    </div>
+  </div>
   <div class="card">
     <h3>Stroom tonen als</h3>
     <div class="seg">
