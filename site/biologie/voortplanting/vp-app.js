@@ -378,7 +378,18 @@ function vMiddel() {
   $('#v-boven').innerHTML = '<div class="chips" id="m-k" role="group" aria-label="Kies een middel" style="margin-bottom:10px">' + Object.keys(M).map(function (k) { return '<button data-m="' + k + '">' + esc(M[k].naam) + '</button>'; }).join('') + '</div>';
   seg('#m-k', 'm', m);
   knoppen('#m-k', 'm', function (x) { vzet('middel', x); tekenDeel(); });
-  toonFig($('#v-fig'), 'middel', {middel: m});
+  var gebruik = (m === 'condoom' || m === 'vrouwencondoom'), w = gebruik ? vt('mweer', 'werking') : 'werking', st = vt('vcstap', 1);
+  if (gebruik) {
+    $('#v-boven').insertAdjacentHTML('beforeend', '<div class="chips" id="m-w" role="group" aria-label="Wat wil je zien?" style="margin-bottom:10px"><button data-w="werking">Hoe werkt het?</button><button data-w="gebruik">' + (m === 'condoom' ? 'Zo doe je het om' : 'Zo breng je het in') + '</button></div>' +
+      (w === 'gebruik' && m === 'vrouwencondoom' ? '<div class="chips" id="m-s" role="group" aria-label="Kies een stap" style="margin-bottom:10px">' + [1, 2, 3].map(function (i) { return '<button data-s="' + i + '">Stap ' + i + '</button>'; }).join('') + '</div>' : ''));
+    seg('#m-w', 'w', w);
+    knoppen('#m-w', 'w', function (x) { vzet('mweer', x); tekenDeel(); });
+    if (w === 'gebruik' && m === 'vrouwencondoom') { seg('#m-s', 's', String(st)); knoppen('#m-s', 's', function (x) { vzet('vcstap', +x); tekenDeel(); }); }
+  }
+  if (gebruik && w === 'gebruik') {
+    if (m === 'condoom') vStop = toonFig($('#v-fig'), 'condoom', {}, $('#v-cap'));
+    else toonFig($('#v-fig'), 'vrouwencondoom', {stap: st});
+  } else toonFig($('#v-fig'), 'middel', {middel: m});
   var d = M[m];
   $('#v-paneel').innerHTML = '<h2 class="ol-h2">' + esc(hoofd(d.naam)) + '</h2>' +
     '<p style="margin:0">' + esc(d.tekst) + '</p>' +
@@ -389,8 +400,6 @@ function vMiddel() {
 
 /* --- verzorging --- */
 var VERZ = [
-  ['condoom', 'Condoom omdoen', 'Volg de animatie stap voor stap. Pauzeer waar je wilt.'],
-  ['vrouwencondoom', 'Vrouwencondoom', 'Kies een stap.'],
   ['tampon', 'Tampon inbrengen', 'Een tampon duw je schuin naar achteren, in de richting van je onderrug. Het touwtje blijft buiten.'],
   ['middelen', 'Menstruatiemiddelen', 'Maandverband, inlegkruisje, tampon, menstruatiecup en menstruatieondergoed. Welk middel je kiest, mag je zelf weten.'],
   ['penis', 'Penis wassen', 'Schuif de voorhuid voorzichtig terug en spoel met lauw water. Zeep is niet nodig.'],
@@ -398,17 +407,13 @@ var VERZ = [
   ['teelbal', 'Teelballen voelen', 'Na een warme douche: rol elke teelbal tussen duim en vingers. Hard knobbeltje? Naar de huisarts.']
 ];
 function vVerzorging() {
-  var k = vt('verz', 'condoom'), st = vt('vcstap', 1);
-  if (!VERZ.some(function (x) { return x[0] === k; })) k = 'condoom';
-  $('#v-boven').innerHTML = '<div class="chips" id="vz-k" role="group" aria-label="Kies een onderwerp" style="margin-bottom:10px">' + VERZ.map(function (x) { return '<button data-z="' + x[0] + '">' + esc(x[1]) + '</button>'; }).join('') + '</div>' +
-    (k === 'vrouwencondoom' ? '<div class="chips" id="vz-s" role="group" aria-label="Kies een stap" style="margin-bottom:10px">' + [1, 2, 3].map(function (i) { return '<button data-s="' + i + '">Stap ' + i + '</button>'; }).join('') + '</div>' : '');
+  var k = vt('verz', 'tampon');
+  if (!VERZ.some(function (x) { return x[0] === k; })) k = 'tampon';
+  $('#v-boven').innerHTML = '<div class="chips" id="vz-k" role="group" aria-label="Kies een onderwerp" style="margin-bottom:10px">' + VERZ.map(function (x) { return '<button data-z="' + x[0] + '">' + esc(x[1]) + '</button>'; }).join('') + '</div>';
   seg('#vz-k', 'z', k);
   knoppen('#vz-k', 'z', function (x) { vzet('verz', x); tekenDeel(); });
-  if (k === 'vrouwencondoom') { seg('#vz-s', 's', String(st)); knoppen('#vz-s', 's', function (x) { vzet('vcstap', +x); tekenDeel(); }); }
   var d = VERZ.filter(function (x) { return x[0] === k; })[0];
-  if (k === 'condoom') vStop = toonFig($('#v-fig'), 'condoom', {}, $('#v-cap'));
-  else if (k === 'vrouwencondoom') toonFig($('#v-fig'), 'vrouwencondoom', {stap: st});
-  else toonFig($('#v-fig'), 'verzorging', {thema: k});
+  toonFig($('#v-fig'), 'verzorging', {thema: k});
   $('#v-paneel').innerHTML = '<h2 class="ol-h2">' + esc(d[1]) + '</h2><p style="margin:0">' + esc(d[2]) + '</p>' +
     '<details class="vraagje"><summary>Meer weten?</summary><p>Lees het hele verhaal bij Uitleg › Je lichaam verzorgen.</p></details>';
 }
