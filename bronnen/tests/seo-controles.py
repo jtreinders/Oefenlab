@@ -87,6 +87,8 @@ with tempfile.TemporaryDirectory(prefix='oefenlab-seo-') as temp:
     shutil.copyfile(ROOT/'tools/logboek.py', repo/'tools/logboek.py')
     shutil.copyfile(ROOT/'tools/vindbaarheid_site.py', repo/'tools/vindbaarheid_site.py')
     shutil.copyfile(ROOT/'tools/over_onderdeel.py', repo/'tools/over_onderdeel.py')
+    (repo/'bronnen').mkdir(exist_ok=True)
+    shutil.copyfile(ROOT/'bronnen/beeldbeschrijvingen.json', repo/'bronnen/beeldbeschrijvingen.json')
     (repo/'overdracht').mkdir()
     shutil.copyfile(ROOT/'overdracht/logboek.json', repo/'overdracht/logboek.json')
     home = repo/'site/index.html'
@@ -167,6 +169,8 @@ with tempfile.TemporaryDirectory(prefix='oefenlab-over-') as temp:
     shutil.copytree(SITE, repo/'site')
     (repo/'tools').mkdir()
     shutil.copyfile(ROOT/'tools/over_onderdeel.py', repo/'tools/over_onderdeel.py')
+    (repo/'bronnen').mkdir(exist_ok=True)
+    shutil.copyfile(ROOT/'bronnen/beeldbeschrijvingen.json', repo/'bronnen/beeldbeschrijvingen.json')
     tool = [sys.executable, str(repo/'tools/over_onderdeel.py')]
     assert subprocess.run(tool + ['--check'], capture_output=True).returncode == 0
     od = repo/'site/onderdelen.js'

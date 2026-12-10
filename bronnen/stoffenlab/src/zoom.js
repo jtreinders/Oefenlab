@@ -124,7 +124,51 @@ function ladder10SVG(kind,{fade=0,from=null,to=null}={}){
 /* ============================================================
    PROEFJES VOOR STOFEIGENSCHAPPEN
    ============================================================ */
-function stroomSVG(s,on){ const glow=on&&s.stroom.startsWith('geleidt stroom');
+function onderStroom(s,on){
+  const licht=on&&s.stroom.startsWith('geleidt stroom'), id='ob-stroom-'+(++onderBeeldId);
+  const links='M69 68C66 35 98 50 131 75M59 145C69 191 93 183 114 173';
+  const rechts='M169 75C235 22 267 67 259 123Q249 177 185 173';
+  return `<svg viewBox="0 0 300 230" role="img" aria-label="Stroomtest ${esc(s.n)}" data-ob-stroom="">
+    <defs><radialGradient id="${id}-licht"><stop stop-color="#fff5c3"/><stop offset="1" stop-color="#ffbf3e" stop-opacity="0"/></radialGradient>
+      <linearGradient id="${id}-metaal" x2="0%" y2="100%"><stop stop-color="#e4edf4"/><stop offset="1" stop-color="#859aae"/></linearGradient></defs>
+    <path d="M22 182h255l12 20H11z" fill="#dce8f0" stroke="#7995a9" stroke-width="1.2"/>
+    ${licht?`<circle cx="150" cy="51" r="44" fill="url(#${id}-licht)"/>`:''}
+    <path d="${links}" fill="none" stroke="#b65547" stroke-width="4" stroke-linecap="round"/>
+    <path d="${rechts}" fill="none" stroke="#536f86" stroke-width="4" stroke-linecap="round"/>
+    <rect x="36" y="69" width="47" height="73" rx="6" fill="#36536c" stroke="#263b4d" stroke-width="1.8"/>
+    <rect x="44" y="79" width="31" height="50" rx="3" fill="#d2e1ed"/>
+    <rect x="63" y="62" width="12" height="8" rx="2" fill="#a2b3c2" stroke="#334d63"/>
+    <rect x="53" y="141" width="12" height="7" rx="2" fill="#a2b3c2" stroke="#334d63"/>
+    <text x="60" y="107" text-anchor="middle" fill="#374f64" font-size="15" font-weight="700">+ −</text>
+    <path d="M137 68v-6a21 21 0 1 1 26 0v6z" fill="${licht?'#fff2a1':'#eff8fb'}" stroke="#57758a" stroke-width="1.85"/>
+    <path d="M141 66v-8l9-10 9 10v8" fill="none" stroke="${licht?'#ad6222':'#576f82'}" stroke-width="1.3"/>
+    <rect x="128" y="70" width="45" height="14" rx="3" fill="url(#${id}-metaal)" stroke="#4d697f" stroke-width="1.4"/>
+    <circle cx="131" cy="75" r="4" fill="#a35a50"/><circle cx="169" cy="75" r="4" fill="#3a526a"/>
+    <path d="M113 167l10-8h57l7 8v17h-74z" fill="${s.c}" stroke="#3b5567" stroke-width="1.65"/>
+    <path d="M123 160h56l7 7h-72z" fill="#fff" opacity=".36"/>
+    <path d="M105 168h16v7h-16m72-7h17v7h-17" fill="url(#${id}-metaal)" stroke="#587182" stroke-width="1"/>
+    <text x="150" y="221" text-anchor="middle" fill="#263e52" font-size="14" font-weight="700">${esc(s.n)}</text>
+  </svg>`;
+}
+function onderMagneet(s,t){
+  const aantrekking=s.mag==='magnetisch', dx=aantrekking?lerp(0,68,easeIO(t)):0, x=201-dx;
+  const id='ob-magneet-'+(++onderBeeldId);
+  return `<svg viewBox="0 0 300 205" role="img" aria-label="Magneettest ${esc(s.n)}" data-ob-magneet="">
+    <defs><linearGradient id="${id}" x2="0%" y2="100%"><stop stop-color="#d8e6e9"/><stop offset="1" stop-color="#778d9e"/></linearGradient></defs>
+    <path d="M18 146h264l12 21H7z" fill="#dfeaf1" stroke="#92a9b9" stroke-width="1.45"/>
+    <path d="M104 71H69q-33 0-33 34t33 33h35v-19H70q-15 0-15-14t15-14h34z" fill="#c16958" stroke="#724742" stroke-width="2"/>
+    <path d="M83 71h23v20H83zM83 119h23v19H83z" fill="url(#${id})" stroke="#5b7384" stroke-width="1.2"/>
+    <text x="94" y="85" text-anchor="middle" font-size="11" font-weight="700" fill="#293d4b">N</text>
+    <text x="94" y="133" text-anchor="middle" font-size="11" font-weight="700" fill="#293d4b">Z</text>
+    <ellipse cx="${x+24}" cy="143" rx="29" ry="5" fill="#91a9ba" opacity=".55"/>
+    <path d="M${x} 116l8-6h44l-8 6z" fill="${s.c}" stroke="#435e72" stroke-width="1.25"/>
+    <path d="M${x+44} 116l8-6v23l-8 8z" fill="#6a8293" stroke="#435e72" stroke-width="1.2"/>
+    <path d="M${x} 116h44v25h-44z" fill="${s.c}" stroke="#435e72" stroke-width="1.35"/>
+    ${t>.92?`<text x="150" y="47" text-anchor="middle" fill="#334d63" font-size="14" font-weight="700">${aantrekking?'wordt aangetrokken':'wordt niet aangetrokken'}</text>`:''}
+    <text x="150" y="190" text-anchor="middle" fill="#263e52" font-size="14" font-weight="700">${esc(s.n)}</text>
+  </svg>`;
+}
+function stroomSVG(s,on){ if(stoffenOnderbouwBeeld())return onderStroom(s,on); const glow=on&&s.stroom.startsWith('geleidt stroom');
   return `<svg viewBox="0 0 300 220" role="img" aria-label="stroomtest ${esc(s.n)}">
     <path d="M60 60 L60 30 L240 30 L240 60" fill="none" stroke="${INK}" stroke-width="3"/>
     <rect x="40" y="60" width="40" height="70" rx="6" fill="#e2b33a" stroke="${INK}" stroke-width="2.5"/><rect x="52" y="52" width="16" height="9" fill="${INK}"/><text x="60" y="102" text-anchor="middle" font-size="16" font-weight="700" fill="${INK}">+ −</text>
@@ -132,7 +176,7 @@ function stroomSVG(s,on){ const glow=on&&s.stroom.startsWith('geleidt stroom');
     <path d="M139 19 L161 41 M161 19 L139 41" stroke="${INK}" stroke-width="1.5"/>
     <path d="M60 130 L60 180 L110 180 M240 60 L240 180 L190 180" fill="none" stroke="${INK}" stroke-width="3"/>
     <rect x="110" y="166" width="80" height="28" rx="6" fill="${s.c}" stroke="${INK}" stroke-width="2.5"/><text x="150" y="214" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">${esc(s.n)}</text></svg>`; }
-function magneetSVG(s,t=1){ const pull=s.mag==='magnetisch', dx=pull?lerp(0,58,easeIO(t)):0;
+function magneetSVG(s,t=1){ if(stoffenOnderbouwBeeld())return onderMagneet(s,t); const pull=s.mag==='magnetisch', dx=pull?lerp(0,58,easeIO(t)):0;
   return `<svg viewBox="0 0 300 200" role="img" aria-label="magneettest ${esc(s.n)}">
     <path d="M40 60 L100 60 L100 80 L60 80 L60 120 L100 120 L100 140 L40 140Z" fill="#d83a3a" stroke="${INK}" stroke-width="2.5"/><rect x="80" y="60" width="20" height="20" fill="#ddd" stroke="${INK}" stroke-width="2"/><rect x="80" y="120" width="20" height="20" fill="#ddd" stroke="${INK}" stroke-width="2"/>
     <rect x="${200-dx}" y="85" width="52" height="30" rx="5" fill="${s.c}" stroke="${INK}" stroke-width="2.5"/>

@@ -89,7 +89,7 @@ function labBak(ui){
   wireSeg('dliq',v=>{ dSt.liq=v; still(); });
   ui.querySelectorAll('#dblk .opt').forEach(b=>b.onclick=()=>{ const k=b.dataset.k; if(dSt.blocks.includes(k)) dSt.blocks=dSt.blocks.filter(x=>x!==k); else { dSt.blocks.push(k); if(dSt.blocks.length>4) dSt.blocks.shift(); } ui.querySelectorAll('#dblk .opt').forEach(x=>x.setAttribute('aria-pressed',dSt.blocks.includes(x.dataset.k))); still(); });
   $('#ddrop').onclick=()=>{ const L=LIQ[dSt.liq]; showView({html:'<div class="svgwrap" id="tk"></div>',cap:cap(`ρ ${L.n} = ${nl(L.rho,2)} g/cm³`),after:el=>animate(el.querySelector('#tk'),1400,t=>tankSVG(dSt.liq,blk(),{t:1-Math.pow(1-t,3)}))});
-    fbSet($('#dfb'),'good',blk().map(b=>`${b.n} (${nl(b.rho,2)}) ${b.rho<L.rho?'drijft':'zinkt'}`).join(' · ')+'. <span class="hand">Kleinere dichtheid dan de vloeistof → drijven.</span>'); };
+    fbSet($('#dfb'),'good',blk().map(b=>`${b.n} (${nl(b.rho,2)}) ${stoffenOnderbouwBeeld()?onderDrijfstand(b.rho,L.rho):b.rho<L.rho?'drijft':'zinkt'}`).join(' · ')+'. <span class="hand">Kleinere dichtheid dan de vloeistof → drijven.</span>'); };
   still();
 }
 
@@ -208,7 +208,7 @@ function labEig(ui){
     const G=STOF.find(x=>x.n===g), same=['kleur','geur','brand','stroom','mag','opl','s'].every(k=>G[k]===S[k]);
     fbSet($('#efb'),g===S.n||same?'good':'bad',g===S.n?`<b>Goed!</b> Het is ${S.n}.`:same?`<b>Klopt met je proefjes!</b> Het was ${S.n}, maar ${g} heeft precies dezelfde eigenschappen. Dan heb je nog een proefje nodig, zoals het smeltpunt of de dichtheid.`:`Nog niet. ${Object.keys(eSt.done).length<3?'Doe nog meer proefjes. ':''}Vergelijk je waarnemingen nog eens.`);
     if(g===S.n||same){ const b=document.createElement('button'); b.className='btn sec'; b.type='button'; b.textContent='Nieuwe geheime stof'; b.onclick=()=>{ eSt.s=pick(STOF.filter(x=>x.n!==S.n)).n; eSt.done={}; labEig(ui); }; $('#efb').appendChild(document.createElement('br')); $('#efb').appendChild(b); } };
-  paint(); showView({html:`<div class="cards"><figure class="stofkaart big">${jarSVG(S.c,S.s,{w:110})}<figcaption><b>${eSt.geheim?'?':esc(S.n)}</b></figcaption></figure></div>`,cap:cap('Kies een proefje.')});
+  paint(); showView({html:`<div class="cards">${stoffenOnderbouwBeeld()&&!eSt.geheim?stofCard(S,{big:true,props:[]}):`<figure class="stofkaart big">${jarSVG(S.c,S.s,{w:110})}<figcaption><b>${eSt.geheim?'?':esc(S.n)}</b></figcaption></figure>`}</div>`,cap:cap('Kies een proefje.')});
 }
 
 /* ---------- fasen: temperatuur instellen ---------- */
@@ -311,9 +311,15 @@ function labVeilig(ui){
     const show=()=>{ const K=KAART[vwSt.k]; showView({html:kaartHTML(K),cls:'scrollview',cap:cap('Lees de kaart: welke gevaren, en wat doe je bij een ongeluk?')}); $('#vwfb').innerHTML=`<b>${cap1(K.n)}</b> is ${K.sym.map(x=>SYM[x].n).join(' en ')}. ${K.sym.map(x=>SYM[x].b).join(' ')}`; };
     $('#vwk').onchange=e=>{ vwSt.k=+e.target.value; show(); }; show(); return; }
   sub.innerHTML=`<div class="sliders"><label>Luchttoevoer: <b id="vwl"></b><input type="range" id="vwli" min="0" max="1" step="0.01" value="${vwSt.l}"></label></div><div class="fb good" id="vwfb"></div>`;
-  let raf=null; showView({html:'<div class="svgwrap wa"></div>',cap:cap('Draai aan de luchtregeling.'),after:el=>{ const box=el.querySelector('.wa'); const tick=()=>{ if(!box.isConnected) return; box.innerHTML=branderSVG(vwSt.l,window.OefenlabAnimatie.now()/1000); if(!reduced) window.OefenlabAnimatie.timeout(()=>window.OefenlabAnimatie.frame(tick),90); }; tick(); }});
+  let tekenBrander=()=>{};
+  showView({html:'<div class="svgwrap wa"></div>',cap:cap('Draai aan de luchtregeling.'),after:el=>{
+    const box=el.querySelector('.wa');
+    tekenBrander=()=>{ if(box.isConnected) box.innerHTML=branderSVG(vwSt.l,reduced?0:window.OefenlabAnimatie.now()/1000); };
+    const tick=()=>{ if(!box.isConnected) return; tekenBrander(); if(!reduced) window.OefenlabAnimatie.timeout(()=>window.OefenlabAnimatie.frame(tick),90); };
+    tick();
+  }});
   const upd=()=>{ const k=vlamSoort(vwSt.l), V=VLAM[k]; $('#vwl').textContent=vwSt.l<.25?'dicht':vwSt.l<.75?'half open':'helemaal open'; $('#vwfb').innerHTML=`<b>${cap1(V.n)}</b>: ${V.eig}. Gebruik: ${V.gebruik}.`; };
-  $('#vwli').oninput=e=>{ vwSt.l=+e.target.value; upd(); }; upd();
+  $('#vwli').oninput=e=>{ vwSt.l=+e.target.value; upd(); tekenBrander(); }; upd();
 }
 
 /* ---------- reactie of niet? ---------- */

@@ -128,3 +128,12 @@ voordat het schrijft. Als een ander tabblad inmiddels heeft opgeslagen, blijft
 die versie bewaard. Het oudere tabblad kan het eigen dossier nog downloaden.
 Lokaal beoordelen gebeurt op hetzelfde browserprofiel of via lokale
 bestandsoverdracht. De browser kan de identiteit van een docent niet vaststellen.
+
+## Open schatten in Rekenlab
+
+Een open schatopdracht gebruikt een zelf gekozen referentie. Het formulier
+controleert of de getallen zijn ingevuld, of beide eenheden bij de grootheid
+passen en of naam en toelichting aanwezig zijn. Een onvolledige invoer blijft
+een concept. Voor een ingediende schatting bepaalt de docent of de referentie,
+de aannamen en de schatting aannemelijk zijn. De begrensde schatvragen in de
+oefenreeks worden door de gewone corrector nagekeken en kunnen munten opleveren.
