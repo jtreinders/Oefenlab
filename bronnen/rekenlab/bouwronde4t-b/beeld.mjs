@@ -24,6 +24,13 @@ function grafiek(v, gekozen) {
     beeld.append(label(xPos, 221, v.x[i] ?? '?'), label(31, yPos + 4, y[i] ?? ''));
   }
   beeld.append(lijn(57, 27, 57, 202, 'as'), lijn(57, 202, 342, 202, 'as'));
+  if (v.punten) {
+    for (const [px,py] of v.punten) {
+      beeld.append(svg('circle',{
+        cx:57 + px * 285 / (v.lengte - 1), cy:202 - py * 175 / (v.lengte - 1), r:3, class:'meetpunt',
+      }));
+    }
+  }
   if (v.punt) {
     const [p,q] = v.punt;
     const x = 57 + p * 285 / (v.lengte - 1);
@@ -31,8 +38,12 @@ function grafiek(v, gekozen) {
     beeld.append(svg('circle', {cx:x,cy:y,r:5,class:'punt'}), label(x+12,y-8,'P'));
   }
   const alternatief = document.createElement('p');
-  alternatief.textContent = `Horizontale labels: ${v.x.map(n => n ?? 'vraagteken').join(', ')}. Verticale labels: ${y.join(', ')}.`
-    + (v.punt ? ` P staat bij horizontaal streepje ${v.punt[0] + 1} en verticaal streepje ${v.punt[1] + 1}, vanaf de onderhoek geteld.` : '');
+  alternatief.textContent = `Horizontale labels: ${v.x.map(n => n ?? 'vraagteken').join(', ')}. Verticale labels: ${y.join(', ')}.`;
+  if(v.punt){
+    alternatief.textContent += v.punten
+      ? ` P staat ${String(v.punt[1]).replace('.',',')} verticale roosterstappen boven de onderste lijn.`
+      : ` P staat bij horizontaal streepje ${v.punt[0] + 1} en verticaal streepje ${v.punt[1] + 1}, vanaf de onderhoek geteld.`;
+  }
   return [beeld, alternatief];
 }
 
@@ -118,9 +129,24 @@ function uitkomsten(v) {
   return [lijst];
 }
 
+function tweeSchalen(v) {
+  const panel = document.createElement('div');
+  panel.className = 'meetgrafieken';
+  const halveY = ([x,y])=>[x,y/2];
+  const ruimer = {...v,y:v.meetgrafiek.yRuim,punt:halveY(v.punt),punten:v.punten.map(halveY)};
+  for(const [letter,graph] of [['A',v],['B',ruimer]]){
+    const figuur = document.createElement('figure');
+    const bijschrift = document.createElement('figcaption');
+    bijschrift.textContent = `Grafiek ${letter}`;
+    figuur.append(bijschrift,...grafiek(graph));
+    panel.append(figuur);
+  }
+  return [panel];
+}
+
 export function maakBeeld(visual, antwoord) {
   switch (visual.soort) {
-    case 'assen': return grafiek(visual, antwoord.ystap);
+    case 'assen': return visual.meetgrafiek ? tweeSchalen(visual) : grafiek(visual, antwoord.ystap);
     case 'prisma': return doorsnede(visual);
     case 'delen': return delen(visual);
     case 'aanzichten': return aanzichten(visual);

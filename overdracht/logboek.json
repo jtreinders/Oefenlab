@@ -5322,5 +5322,25 @@
       "wiskunde/rekenlab/open-antwoorden/index.html",
       "wiskunde/rekenlab/browser/open-antwoorden/assessment.js"
     ]
+  },
+  {
+    "id": "rekenlab-meetgrafieken",
+    "publicatiedatum": null,
+    "titel": "Lees meetgrafieken met twee schalen",
+    "omschrijving": "Kies voor elke as de grootheid en eenheid. Lees hetzelfde meetpunt af in twee grafieken en zie wat een grotere stap doet.",
+    "vak": "rekenen",
+    "lab": "wiskunde/rekenlab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1237
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/rekenlab/browser/opgaven4t/b/rk-b-005.js",
+      "wiskunde/rekenlab/browser/opgaven4t/b/beeld.js"
+    ]
   }
 ]
