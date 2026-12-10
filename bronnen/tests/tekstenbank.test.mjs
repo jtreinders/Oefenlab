@@ -56,7 +56,7 @@ test('Nederlands-catalogus verwijst naar de app en gebruikt relatieve assets', a
   const ingang = win.ONDERDELEN.find(item => item.titel === 'Tekstenbank');
   assert.equal(ingang.vak, 'nederlands');
   assert.equal(ingang.onderwerp, 'lezen');
-  assert.equal(ingang.kwaliteitsstatus, 'proefversie');
+  assert.equal(ingang.kwaliteitsstatus, undefined); // besluit JT 10-12-2026: geen label meer
   const app = new URL(ingang.bestand, base);
   const html = await readFile(app, 'utf8');
   assert.match(html, /data-vak="nederlands"/);
