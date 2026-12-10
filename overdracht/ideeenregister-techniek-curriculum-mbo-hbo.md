@@ -87,20 +87,20 @@ Datum: 2026-11-22. Status: **voorstellen, geen bouwopdrachten**. Aanvulling op `
 
 | ID | Module |
 |---|---|
-| T-202 | Open en gesloten regelkring |
-| T-203 | PID-afsteller met overshoot |
-| T-204 | Staprespons en tijdconstante |
-| T-205 | Stabiliteit en oscillatie |
-| T-206 | Bodeplot interactief |
+| T-202 | Open en gesloten regelkring. [In ontwikkeling](../site/techniek/regeltechnieklab/#regelkring/vrij). Zie [Regeltechnieklab](regeltechnieklab.md). |
+| T-203 | PID-afsteller met overshoot. [In ontwikkeling](../site/techniek/regeltechnieklab/#pid/vrij). Zie [Regeltechnieklab](regeltechnieklab.md). |
+| T-204 | Staprespons en tijdconstante. [In ontwikkeling](../site/techniek/regeltechnieklab/#staprespons/vrij). Zie [Regeltechnieklab](regeltechnieklab.md). |
+| T-205 | Stabiliteit en oscillatie. [Deels, demping en stapgedrag](../site/techniek/regeltechnieklab/#staprespons/vrij). Zie [Regeltechnieklab](regeltechnieklab.md). |
+| T-206 | Bodeplot interactief. [In ontwikkeling](../site/techniek/regeltechnieklab/#bode/vrij). Zie [Regeltechnieklab](regeltechnieklab.md). |
 | T-207 | Laplace blokdiagram bouwer |
-| T-208 | Feedforward-regeling |
-| T-209 | Anti-windup regeling |
+| T-208 | Feedforward-regeling. [In ontwikkeling](../site/techniek/regeltechnieklab/#tuners/vrij). Zie [Regeltechnieklab](regeltechnieklab.md). |
+| T-209 | Anti-windup regeling. [In ontwikkeling](../site/techniek/regeltechnieklab/#tuners/vrij). Zie [Regeltechnieklab](regeltechnieklab.md). |
 | T-210 | Toestandsruimte simulatie |
-| T-211 | Discrete regeling en sampletijd |
+| T-211 | Discrete regeling en sampletijd. [In ontwikkeling](../site/techniek/regeltechnieklab/#digitaal/vrij). Zie [Regeltechnieklab](regeltechnieklab.md). |
 | T-212 | PLC sequentiële functiegrafiek |
-| T-213 | PLC foutzoeken met I/O |
-| T-214 | Veiligheidsinterlock logica |
-| T-215 | Sensorruis en filtering |
+| T-213 | PLC foutzoeken met I/O. [In ontwikkeling](../site/techniek/storingsdiagnoselab/#plc/vrij). Zie [Storingsdiagnoselab](storingsdiagnoselab.md). |
+| T-214 | Veiligheidsinterlock logica. [Deels, onderwijsmodel contactvoorwaarde](../site/techniek/storingsdiagnoselab/#plc/vrij). Zie [Storingsdiagnoselab](storingsdiagnoselab.md). |
+| T-215 | Sensorruis en filtering. [In ontwikkeling](../site/techniek/regeltechnieklab/#digitaal/vrij). Zie [Regeltechnieklab](regeltechnieklab.md). |
 | T-216 | Kalibratie en meetonzekerheid |
 
 ### Ontwerpen en vervaardigen
@@ -124,13 +124,13 @@ Datum: 2026-11-22. Status: **voorstellen, geen bouwopdrachten**. Aanvulling op `
 
 | ID | Module |
 |---|---|
-| T-229 | Procesregelkring met storing |
+| T-229 | Procesregelkring met storing. [In ontwikkeling](../site/techniek/regeltechnieklab/#tuners/vrij). Zie [Regeltechnieklab](regeltechnieklab.md). |
 | T-230 | P&ID naar werkende installatie |
 | T-231 | Veiligheidsklep en overdrukscenario |
 | T-232 | HAZOP scenario verkenner |
 | T-233 | Batchreactor planning |
 | T-234 | Warmte-integratie pinch concept |
-| T-235 | Massa- en energiebalans. [Deels, energiebalans van centrales](../site/techniek/turbinelab/#centrales/vrij). Zie [Turbinelab](turbinelab.md). |
+| T-235 | Massa- en energiebalans. [Deels, energiebalans van centrales](../site/techniek/turbinelab/#centrales/vrij). Zie [Turbinelab](turbinelab.md). Ook [Deels, tankmassabalans en energiebalans van ruimte](../site/techniek/regeltechnieklab/#niveau/vrij). Zie [Regeltechnieklab](regeltechnieklab.md). |
 | T-236 | Kwaliteitscontrole steekproeven |
 | T-237 | Statistische procesbeheersing SPC. [Deels, meetreeks met drift en controlekaart](../site/techniek/productielab/#oee/vrij). Zie [Productielab](productielab.md). |
 | T-238 | OEE storingssimulator. [In ontwikkeling](../site/techniek/productielab/#oee/vrij). Zie [Productielab](productielab.md). |
@@ -160,11 +160,11 @@ Datum: 2026-11-22. Status: **voorstellen, geen bouwopdrachten**. Aanvulling op `
 
 | ID | Module |
 |---|---|
-| T-255 | Directe kinematica robotarm |
-| T-256 | Inverse kinematica robotarm |
-| T-257 | Robottraject met snelheidsprofiel |
-| T-258 | Botsingsdetectie robotcel |
-| T-259 | Encoder fout en homing |
+| T-255 | Directe kinematica robotarm. [In ontwikkeling](../site/techniek/roboticalab/#direct/vrij). Zie [Roboticalab](roboticalab.md). |
+| T-256 | Inverse kinematica robotarm. [Deels, positie-IK met vaste polsstanden](../site/techniek/roboticalab/#inverse/vrij). Zie [Roboticalab](roboticalab.md). |
+| T-257 | Robottraject met snelheidsprofiel. [In ontwikkeling](../site/techniek/roboticalab/#traject/vrij). Zie [Roboticalab](roboticalab.md). |
+| T-258 | Botsingsdetectie robotcel. [Deels, gesamplede botsingscontrole met omhullingen](../site/techniek/roboticalab/#robotcel/vrij). Zie [Roboticalab](roboticalab.md). |
+| T-259 | Encoder fout en homing. [Deels, encoderfouten zonder homing](../site/techniek/storingsdiagnoselab/#sensoren/vrij). Zie [Storingsdiagnoselab](storingsdiagnoselab.md). |
 | T-260 | Sensorfusie met IMU |
 | T-261 | Kalmanfilter conceptueel |
 | T-262 | Digitale communicatie CAN-bus |
@@ -177,16 +177,16 @@ Datum: 2026-11-22. Status: **voorstellen, geen bouwopdrachten**. Aanvulling op `
 
 | ID | Module |
 |---|---|
-| T-267 | Storingsboom analyse |
-| T-268 | Foutzoeken elektrische aandrijving |
-| T-269 | Foutzoeken pneumatische cilinder. [Proefversie](../site/techniek/pneumatieklab/#diagnose/vrij). Zie [Pneumatieklab](pneumatieklab.md). |
-| T-270 | Foutzoeken hydraulisch ventiel |
-| T-271 | Foutzoeken warmtepomp |
-| T-272 | Trillingsdiagnose lager |
-| T-273 | Thermografie foutdiagnose |
-| T-274 | Conditiebewaking motor |
+| T-267 | Storingsboom analyse. [Deels, bewijs en uitsluiting zonder formele storingsboom](../site/techniek/storingsdiagnoselab/#systematisch/vrij). Zie [Storingsdiagnoselab](storingsdiagnoselab.md). |
+| T-268 | Foutzoeken elektrische aandrijving. [In ontwikkeling](../site/techniek/storingsdiagnoselab/#motor/vrij). Zie [Storingsdiagnoselab](storingsdiagnoselab.md). |
+| T-269 | Foutzoeken pneumatische cilinder. [Proefversie](../site/techniek/pneumatieklab/#diagnose/vrij). Zie [Pneumatieklab](pneumatieklab.md). Ook [In ontwikkeling](../site/techniek/storingsdiagnoselab/#pneumatisch/vrij). Zie [Storingsdiagnoselab](storingsdiagnoselab.md). |
+| T-270 | Foutzoeken hydraulisch ventiel. [In ontwikkeling](../site/techniek/storingsdiagnoselab/#hydraulisch/vrij). Zie [Storingsdiagnoselab](storingsdiagnoselab.md). |
+| T-271 | Foutzoeken warmtepomp. [In ontwikkeling](../site/techniek/storingsdiagnoselab/#warmtepomp/vrij). Zie [Storingsdiagnoselab](storingsdiagnoselab.md). |
+| T-272 | Trillingsdiagnose lager. [In ontwikkeling](../site/techniek/storingsdiagnoselab/#trillingen/vrij). Zie [Storingsdiagnoselab](storingsdiagnoselab.md). |
+| T-273 | Thermografie foutdiagnose. [In ontwikkeling](../site/techniek/storingsdiagnoselab/#thermografie/vrij). Zie [Storingsdiagnoselab](storingsdiagnoselab.md). |
+| T-274 | Conditiebewaking motor. [Deels, metingen in afzonderlijke toestanden](../site/techniek/storingsdiagnoselab/#thermografie/vrij). Zie [Storingsdiagnoselab](storingsdiagnoselab.md). |
 | T-275 | Onderhoudsinterval optimaliseren |
-| T-276 | Root cause analysis simulator |
+| T-276 | Root cause analysis simulator. [Deels, diagnose van directe oorzaak zonder RCA-methoden](../site/techniek/storingsdiagnoselab/#systematisch/vrij). Zie [Storingsdiagnoselab](storingsdiagnoselab.md). |
 
 
 ## Ontwikkelkeuze

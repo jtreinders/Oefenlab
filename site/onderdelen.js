@@ -89,6 +89,7 @@ window.VAKKEN = [
     { id: "motoren", naam: "Motoren en aandrijving", icoon: "bliksem" },
     { id: "installaties", naam: "Energie en installaties", icoon: "druppel" },
     { id: "automatisering", naam: "Regeltechniek en automatisering", icoon: "rekenmachine" },
+    { id: "mechatronica", naam: "Mechatronica", icoon: "rekenmachine" },
     { id: "verbinden", naam: "Lassen en verbinden", icoon: "ster" },
     { id: "productietechniek", naam: "Productietechniek", icoon: "rekenmachine" }
   ]},
@@ -1823,6 +1824,33 @@ window.ONDERDELEN = [
     tekst: "Bouw een productielijn, los knelpunten op en bereken OEE.", zoektekst: "Sorteer, vervoer, monteer en verpak producten. Onderzoek transportbanden, pick-and-place, wachtrijen, OEE en statistische kwaliteitscontrole. Voor vmbo, mbo, havo/vwo en hbo.",
     plaatje: "img/productielab.jpg",
     bestand: "techniek/productielab/"
+  },
+  {
+    vak: "techniek", onderwerp: "mechatronica",
+    titel: "Roboticalab",
+    schooltype: "beide", hogeronderwijs: true, bouw: "geen", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Bedien een robotarm. Vergelijk robottypen en programmeer virtuele trajecten.", zoektekst: "Robottechniek, robottypen, voorwaartse en inverse kinematica, grijpers, trajectplanning en botsingsdetectie. Voor vmbo, mbo, havo/vwo en hbo.",
+    plaatje: "img/roboticalab.jpg",
+    bestand: "techniek/roboticalab/"
+  },
+  {
+    vak: "techniek", onderwerp: "mechatronica",
+    titel: "Regeltechnieklab",
+    schooltype: "beide", hogeronderwijs: true, bouw: "geen", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Regel temperatuur, vloeistofniveau en motortoerental. Vergelijk P, PI en PID.", zoektekst: "Onderzoek open en gesloten regelkringen, aan-uitregeling, staprespons, Bodeplot, sampletijd, meetruis en regelaarontwerp. Voor vmbo, mbo, havo/vwo en hbo.",
+    plaatje: "img/regeltechnieklab.jpg",
+    bestand: "techniek/regeltechnieklab/"
+  },
+  {
+    vak: "techniek", onderwerp: "mechatronica",
+    titel: "Storingsdiagnoselab",
+    schooltype: "beide", hogeronderwijs: true, bouw: "geen", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Meet aan defecte installaties, sluit oorzaken uit en controleer virtueel herstel.", zoektekst: "Storingen in schakelingen, elektromotoren, pneumatiek, hydrauliek, sensoren, PLC en warmtepompen. Analyseer trillingen en thermografie. Voor vmbo, mbo, havo/vwo en hbo.",
+    plaatje: "img/storingsdiagnoselab.jpg",
+    bestand: "techniek/storingsdiagnoselab/"
   },
   {
     vak: "techniek", onderwerp: "automatisering",
