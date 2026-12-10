@@ -1,0 +1,30 @@
+.kr-velden,.kr-knoppen {display:flex;flex-wrap:wrap;gap:.55rem;margin:.75rem 0;align-items:end}
+.kr-label {display:grid;gap:.25rem;font-weight:700;max-width:100%;margin-bottom:.55rem}
+.kr-label input,.kr-label select {min-width:0;width:min(100%,19rem);min-height:44px;font:inherit;color:inherit;border:2px solid var(--ol-veldrand,var(--line));border-radius:8px;padding:.35rem .55rem;background:white}
+.kr-velden .kr-label {flex:1 1 9rem;margin:0}
+.kr-velden .kr-label :is(input,select) {width:100%}
+.kr-knoppen button,.card form button {min-height:44px}
+.kr-label [aria-invalid="true"] {border-color:var(--ol-bad)}
+.kr-onder {margin-top:1.3rem}
+.kr-pad {padding-left:1.5rem}
+.kr-pad li+li {margin-top:1.25rem;border-top:1px solid var(--line);padding-top:.75rem}
+.kr-pad h3,.kr-pad p {margin:.3rem 0}
+.kr-stage {display:grid;min-height:15rem;max-height:30rem;overflow:auto;align-content:start;justify-items:center;padding:1rem;background:#fff}
+.kr-papier {background-image:linear-gradient(to right,#dee8f5 1px,transparent 1px),linear-gradient(to bottom,#dee8f5 1px,transparent 1px);background-size:24px 24px}
+.kr-scroll {max-width:100%;overflow-x:auto;padding:.1rem}
+.kr-ruitjes {--hok:clamp(1.46rem,4.2vw,2.4rem);width:max-content;border-right:1px solid #cbd9ed;border-bottom:1px solid #cbd9ed;color:var(--ol-ink);background:#fff;font-variant-numeric:tabular-nums;font-weight:700;font-size:clamp(1rem,3vw,1.42rem)}
+.kr-rij {display:grid;grid-template-columns:repeat(var(--kolommen),var(--hok));min-height:var(--hok)}
+.kr-rij span {display:grid;place-items:center;position:relative;border-left:1px solid #cbd9ed;border-top:1px solid #cbd9ed;white-space:nowrap}
+.kr-rij .kr-komma::after {content:",";position:absolute;right:-.19em;bottom:-.05em;z-index:1}
+.kr-rij .kr-actief {background:var(--vak-soft);box-shadow:inset 0 -2px var(--vak);color:var(--vak)}
+.kr-klein {font-size:.77em}
+.kr-lijn {border-bottom:2px solid var(--ol-ink)}
+.kr-formules {max-width:100%;width:min(100%,34rem);overflow-wrap:anywhere;background:#fff;padding:.7rem 1rem;border:1px solid var(--line);border-radius:8px}
+.kr-formules ol {margin:.35rem 0;padding-left:1.45rem;font-variant-numeric:tabular-nums}
+.kr-formules li {padding:.25rem 0;border-bottom:1px solid var(--line)}
+.kr-formules li:last-child {color:var(--vak);font-weight:700}
+@media (prefers-reduced-motion:no-preference) {
+  .kr-formules li:last-child,.kr-rij .kr-actief {animation:kr-verschijn .25s ease-out}
+  @keyframes kr-verschijn {from {opacity:.55}}
+}
+@media (max-width:879px) {.kr-stage {min-height:10rem;max-height:21rem}}

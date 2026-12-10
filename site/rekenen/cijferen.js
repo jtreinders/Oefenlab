@@ -1,10 +1,10 @@
 // Onder elkaar rekenen met invoer en feedback per stap (#927).
 // Per volledige som één uitslag. Geen opslag van tussenantwoorden.
 import {rekenreeks} from './rekenreeks.js';
+import {plaatsnamen as PLEK, vanRechts, leenKolom} from './cijferkolommen.js';
 
 const NAMEN = {optellen:'Optellen', aftrekken:'Aftrekken', vermenigvuldigen:'Vermenigvuldigen', staartdeling:'Staartdeling', 'door elkaar':'Door elkaar'};
 const VAARDIGHEID = {optellen:'rk.g.008', aftrekken:'rk.g.009', vermenigvuldigen:'rk.g.012', staartdeling:'rk.g.014'};
-const PLEK = ['eenheden', 'tientallen', 'honderdtallen', 'duizendtallen', 'tienduizendtallen', 'honderdduizendtallen'];
 let magFocus = false;
 const focus = v => { if(magFocus) v?.focus({preventScroll:true}); };
 const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
@@ -43,7 +43,7 @@ function kolomSom(o){
   const n = Math.max(String(o.a).length, String(o.b).length, String(o.uitkomst).length);
  // onthouden[i]: wat naar kolom i (van rechts, 0 = eenheden) wordt meegenomen
  const onthoud = Array(n + 1).fill(0), juist = String(o.uitkomst).padStart(n, ' ').split('').reverse();
- const A = String(o.a).split('').reverse().map(Number), B = String(o.b).split('').reverse().map(Number);
+ const A = vanRechts(o.a), B = vanRechts(o.b);
  const uitleg = [];
  if(o.soort === 'optellen'){
   for(let i = 0; i < n; i++){
@@ -57,9 +57,8 @@ function kolomSom(o){
    const y = B[i] || 0;
    if(a[i] === undefined) break;
    if(a[i] < y){
-    let j = i + 1; while(a[j] === 0) j++;
+    const j = leenKolom(a, i);
     const over = j - i > 1;
-    a[j]--; for(let k = j - 1; k > i; k--) a[k] = 9; a[i] += 10;
     uitleg[i] = `${a[i] - 10} is kleiner dan ${y}. Leen 1 bij de ${PLEK[j]}${over ? (j - i > 2 ? ' (de nullen ertussen worden 9)' : ' (de nul ertussen wordt 9)') : ''}. ${a[i]} − ${y} = ${a[i] - y}.`;
    } else uitleg[i] = `${a[i]} − ${y} = ${a[i] - y}.`;
   }

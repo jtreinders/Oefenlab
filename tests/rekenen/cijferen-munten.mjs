@@ -6,7 +6,10 @@ import {readFile} from 'node:fs/promises';
 // boundary and the small DOM surface used by this widget are test doubles.
 const routeMockURL='data:text/javascript,'+encodeURIComponent('export const rekenreeks=(root,id)=>globalThis.receiptBoundary(root,id);');
 const real=await readFile(new URL('../../site/rekenen/cijferen.js',import.meta.url),'utf8');
-const {startCijferen,_test}=await import('data:text/javascript,'+encodeURIComponent(real.replace("'./rekenreeks.js'",JSON.stringify(routeMockURL))));
+const kolommenURL = new URL('../../site/rekenen/cijferkolommen.js', import.meta.url).href;
+const source = real.replace("'./rekenreeks.js'", JSON.stringify(routeMockURL))
+  .replace("'./cijferkolommen.js'", JSON.stringify(kolommenURL));
+const {startCijferen,_test} = await import('data:text/javascript,' + encodeURIComponent(source));
 class Node {
  constructor(tag,attr=''){
   this.tag=tag;this.children=[];this.handlers={};this.dataset={};

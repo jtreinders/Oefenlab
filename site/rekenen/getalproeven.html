@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Negenproef en elfproef</title>
+<link rel="canonical" href="https://jtreinders.nl/rekenen/getalproeven.html">
+<meta name="description" content="Test een eigen berekening met de negenproef en de elfproef. Zoek uit welke fouten de proeven vinden en wanneer ze allebei een fout missen.">
+<link rel="stylesheet" href="../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../gedeeld/lab.css">
+<link rel="stylesheet" href="klassiek-rekenblad.css">
+<link rel="icon" href="data:,">
+<script src="../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="wiskunde">
+<div class="wrap">
+  <header class="top">
+    <div><h1 class="logo">Negenproef en elfproef <small>klassiek rekenen</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" id="tab-oefen" data-tab="oefen" aria-controls="paneel-oefen" aria-selected="false" tabindex="-1">Oefenen</button>
+      <button type="button" role="tab" id="tab-vrij" data-tab="vrij" aria-controls="paneel-vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" id="tab-uitleg" data-tab="uitleg" aria-controls="paneel-uitleg" aria-selected="false" tabindex="-1">Uitleg</button>
+    </nav>
+  </header>
+  <div class="layout">
+    <main class="left">
+      <div id="paneel-oefen" role="tabpanel" aria-labelledby="tab-oefen" hidden></div>
+      <div id="paneel-vrij" role="tabpanel" aria-labelledby="tab-vrij"><p role="status">Het lab wordt geladen…</p></div>
+      <div id="paneel-uitleg" role="tabpanel" aria-labelledby="tab-uitleg" hidden></div>
+      <div id="munten" class="card" hidden></div>
+    </main>
+    <aside class="viewer-card" aria-label="Rekenblad op ruitjespapier">
+      <div class="kr-stage kr-papier" id="stage" role="group" tabindex="0" aria-label="Uitwerking"></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+  <details class="card docent uitklap">
+    <summary>Voor de docent en voor ouders</summary>
+    <p>De vrije invoer werkt met hele getallen. Bij delen test je een deling zonder rest door terug te vermenigvuldigen. Een geslaagde negenproef of elfproef geeft geen sluitend bewijs van juistheid.</p>
+    <p>Elke afgemaakte oefensom telt mee voor munten in het Rekenhuis. De muntbeloning wordt na tien opgaven verstuurd.</p>
+  </details>
+</div>
+
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>Test een eigen berekening met de negenproef en de elfproef. Zoek uit welke fouten de proeven vinden en wanneer ze allebei een fout missen.</p>
+<p>Rekenen · Klassiek rekenen · beide</p>
+<p>Verwante onderdelen:</p>
+<ul><li><a href="../rekenen/staartdelen.html">Staartdelen</a></li><li><a href="../rekenen/priemgetallen.html">Priemgetallen en ontbinden</a></li><li><a href="../rekenen/klassiek-cijferen.html">Cijferen</a></li></ul>
+</details>
+<!-- /over-dit-onderdeel -->
+<script type="module">
+import {startKlassiek} from './klassiek-rekenblad.js';
+import {lab} from './getalproeven.js';
+startKlassiek(lab);
+</script>
+<script src="../terug.js" defer></script>
+</body>
+</html>
