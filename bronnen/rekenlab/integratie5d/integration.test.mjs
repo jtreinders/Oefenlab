@@ -41,6 +41,14 @@ for (const skillId of ['rk.m.001','rk.m.002','rk.m.008']) test(skillId + ' werkt
 });
 
 
+test('Generator 2.27.0 behoudt de oorspronkelijke nakijkbare schatvragen',()=>{
+ const hash=createHash('sha256');
+ for(const variant of ['referentie','grootteorde'])for(const tier of [1,3,5]){
+  hash.update(JSON.stringify(generate({skillId:'rk.m.002',variant,tier,seed:123456789,generatorVersion:'2.27.0'}))+'\n');
+ }
+ assert.equal(hash.digest('hex'),'d079981e42dd1df48c32de7b757e37518431d02b1c0bcdee344dd1da9486a049');
+});
+
 test('2.25.0 behoudt de opgaven en correctie van main vóór 5D',()=>{
  const hash=createHash('sha256');
  for(const [skillId,variants] of Object.entries(v225Variants)) for(const variant of variants) for(const tier of [1,3,5]){
