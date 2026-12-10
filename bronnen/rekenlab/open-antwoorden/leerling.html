@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open opdrachten · Rekenlab</title>
+<meta name="description" content="Maak een eigen meetplan en bewaar je antwoord voor lokale docentfeedback.">
+<link rel="stylesheet" href="../../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="open-antwoorden.css">
+</head>
+<body data-vak="wiskunde" data-open-antwoorden>
+<main class="ol-wrap">
+ <p><a href="../index.html?module=M&amp;vaardigheid=rk.m.001&amp;tab=vrij">Terug naar Rekenlab</a></p>
+ <h1>Open opdrachten</h1>
+ <p>Vraag je docent om feedback op je antwoord. Oefenreeksen en munten lopen via Rekenlab.</p>
+ <label hidden>Opdracht <select id="task"></select></label>
+ <section class="ol-card">
+  <h2 id="title"></h2>
+  <p id="prompt"></p>
+  <form id="answer">
+   <div id="fields"></div>
+   <div class="controls">
+    <button class="ol-btn" type="submit">Bewaar antwoord</button>
+    <button class="ol-btn-ghost" id="hint" type="button">Hint</button>
+   </div>
+  </form>
+  <p id="hint-text" role="status"></p>
+  <p id="feedback" role="status"></p>
+  <p id="first"></p>
+ </section>
+ <details class="ol-card">
+  <summary>Voor de docent</summary>
+  <label>Antwoordversie <select id="attempt"></select></label>
+  <pre id="response"></pre>
+  <form id="teacher">
+   <div id="rubric"></div>
+   <label>Docentfeedback <textarea id="comment" maxlength="4000"></textarea></label>
+   <button class="ol-btn" type="submit">Bewaar feedback bij deze versie</button>
+  </form>
+  <p id="review-feedback" role="status"></p>
+ </details>
+ <section class="ol-card">
+  <h2>Bewaren en delen</h2>
+  <p>Je browser bewaart je antwoorden op dit apparaat. Download een kopie als je het dossier op een ander apparaat wilt openen of aan je docent wilt geven.</p>
+  <button class="ol-btn-ghost" id="download" type="button">Download antwoorddossier</button>
+  <label>Open een lokaal antwoorddossier <input id="upload" type="file" accept="application/json,.json"></label>
+  <p id="import-feedback" role="status"></p>
+ </section>
+</main>
+<script type="module" src="../browser/open-antwoorden/ui.js"></script>
+<script src="../../../terug.js" defer></script>
+</body>
+</html>

@@ -5081,25 +5081,24 @@
     ]
   },
   {
-    "id": "waterlab-smelten-verdampen-loep",
+    "id": "rekenlab-eigen-meetplan",
     "publicatiedatum": null,
-    "titel": "Waterlab: kijk hoe ijs smelt en water verdampt",
-    "omschrijving": "Het vergrootglas laat ijs en vloeibaar water tegelijk zien. Kies het oppervlak om watermoleculen ook onder het kookpunt als damp te zien ontsnappen. In 2D en 3D zie je dezelfde verandering.",
-    "vak": "natuurkunde",
-    "lab": "natuurkunde/waterlab/index.html",
+    "titel": "Kies hoe je meet",
+    "omschrijving": "Kies de grootheid en een passende eenheid. Maak daarna een eigen meetplan dat je docent kan beoordelen.",
+    "vak": "rekenen",
+    "lab": "wiskunde/rekenlab/index.html",
     "onderdeel": null,
-    "url": "natuurkunde/waterlab/?onderdeel=fasen&tab=vrij",
+    "url": null,
     "type": "verbeterd",
     "prs": [
-      1225
+      1228
     ],
     "status": "concept",
     "publicatiebewijs": null,
     "bewijsbestanden": [
-      "natuurkunde/waterlab/index.html",
-      "natuurkunde/waterlab/waterlab.js",
-      "natuurkunde/waterlab/overgangsloep.js",
-      "natuurkunde/waterlab/ruimte3d.js"
+      "wiskunde/rekenlab/browser/opgaven5d/runtime.js",
+      "wiskunde/rekenlab/open-antwoorden/index.html",
+      "wiskunde/rekenlab/browser/open-antwoorden/assessment.js"
     ]
   },
   {

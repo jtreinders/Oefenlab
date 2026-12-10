@@ -74,3 +74,15 @@ test('Open antwoorden: een ouder tabblad kan een opgeslagen beoordeling niet ove
  assert.equal(storage.getItem(storageKey),latest);
  assert.equal(readSnapshot(latest).records.get(id).reviews[0].feedback,'Eenheid klopt.');
 });
+
+test('Eigen meetplan bewaart voorstel, instrument, eenheid, aanpak en toelichting',()=>{
+ const id='eigen-meetplan';
+ const answer={voorstel:'Lengte van mijn tafel',instrument:'Rolmaat',eenheid:'cm',aanpak:'Van rand tot rand',toelichting:'De rolmaat is lang genoeg en heeft millimeterstreepjes.'};
+ assert.deepEqual(Object.keys(task(id).fields),Object.keys(task(id).rubric));
+ const submitted=submit(createRecord(id,taskVersions[id]),answer);
+ const reviewed=review(submitted,submitted.attempts[0].id,{instrument:'voldoende'},'Past bij het bereik.');
+ const restored=readArchive(writeArchive(reviewed),taskIds);
+ assert.deepEqual(restored.attempts[0].response,answer);
+ assert.equal(restored.reviews[0].attemptId,restored.attempts[0].id);
+ assert.equal(assessResponse(id,answer).evidenceEligible,false);
+});
