@@ -92,12 +92,12 @@ export function cycleChart(r) {
   // Ideaal-gas entropieverschillen per kilogram lucht, ten opzichte van toestand 1.
   const s=(temperature,pressure)=>1.005*Math.log(temperature/t[0])-0.287*Math.log(pressure);
   const pts=[[0,t[0]],[s(t[1],r.ratio),t[1]],[s(t[2],r.ratio),t[2]],[s(t[3],1),t[3]],[0,t[0]]];
-  return chart('Specifieke entropieverschil (kJ/kg·K)','Temperatuur (K)',[{name:'Brayton',color:orange,points:pts.map(([x,y])=>[Math.max(0,x),y])}]);
+  return chart('Specifiek entropieverschil (kJ/kg·K)','Temperatuur (K)',[{name:'Brayton',color:orange,points:pts.map(([x,y])=>[Math.max(0,x),y])}]);
 }
 export function plantView(p,r,t,v) {
   if(v.overlay==='T-s-diagram'&&p.type!=='Stoomcentrale'&&p.type!=='Waterkrachtcentrale')return cycleChart(r.gas);
   if(v.overlay==='T-s-diagram'&&p.type==='Stoomcentrale'){
-    const points=p.cycle==='Ideaal'?[[0.65,319],[0.65,322],[6.66,753],[6.66,319],[0.65,319]]:[[0.65,319],[0.66,322],[6.66,753],[7.25,319],[0.65,319]];
+    const points=p.cycle==='Ideaal'?[[0.65,319],[0.65,322],[6.66,753],[r.rank.exhaustEntropy,319],[0.65,319]]:[[0.65,319],[0.66,322],[6.66,753],[r.rank.exhaustEntropy,319],[0.65,319]];
     return chart('Specifieke entropie (kJ/kg·K)','Temperatuur (K)',[{name:'Rankine · referentiepunten',color:orange,points}]);
   }
   if(v.overlay==='Sankey'){
@@ -119,7 +119,7 @@ export function plantView(p,r,t,v) {
     Gasturbinecentrale: {
       parts:[['Compressor',104,145,'turbine'],['Brander',284,145,'boiler'],['Gasturbine',465,145,'turbine'],['Generator',465,264,'generator']],
       streams:[['water','M13 145 H56'],['gas','M150 145 H238'],['gas','M330 145 H418'],['gas','M511 145 H626']],
-      shafts:[[104,194,365],[461,217,9]]
+      shafts:[[104,194,365]], couplers:'M104 175 V194 H465 V231'
     },
     Combinatiecentrale: {
       parts:[['Gasturbine',109,104,'turbine'],['Afgassenketel',309,104,'boiler'],['Schoorsteen',515,104,'stack'],['Stoomturbine',309,236,'turbine'],['Generator',514,236,'generator'],['Condensor',108,236,'condensor']],
@@ -148,6 +148,7 @@ export function plantView(p,r,t,v) {
   };
   return layout.streams.map(([type,d])=>pipe(d,12,medium[type])).join('')
     +layout.shafts.map(([x,y,w])=>shaft(x,y,w,8)).join('')
+    +(layout.couplers?`<path d="${layout.couplers}" stroke="#64788b" stroke-width="8" fill="none"/>`:'')
     +layout.parts.map(part=>component(...part)).join('')
     +(v.flow&&r.input>0?layout.streams.map(([type,d])=>flow(d,t,type==='gas'||type==='heat'?orange:blue,2)).join(''):'')
     +text(p.cycle==='Ideaal'?'Ideale kringloop':'Werkelijke kringloop met verliezen',319,32);

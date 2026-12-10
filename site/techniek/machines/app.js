@@ -11,7 +11,7 @@ const tabKeys = {oefen:'Oefenen',vrij:'Vrij proberen',uitleg:'Uitleg'};
 
 export function start(modules) {
   const panel=$('#work'), svg=$('#machine'), measures=$('#meting'), select=$('#module');
-  const controls=$('#machine-controls'), overlay=$('#overlay'), status=$('#machine-summary');
+  const controls=$('#machine-controls'), overlay=$('#overlay'), status=$('#machine-summary'), snapshot=$('#machine-snapshot');
   const title=document.body.dataset.lab;
   const key=`${title}_v1`;
   let saved={};
@@ -29,7 +29,7 @@ export function start(modules) {
   let tab=route().tab;
   let level=Number.isInteger(saved.level)&&saved.level>=0&&saved.level<fields.length?saved.level:0;
   const save=()=>{
-    try {localStorage.setItem(key,JSON.stringify({module:active.id,level,progress,inputs:Object.fromEntries([...states].map(([id,s])=>[id,s.params]))}));} catch {}
+    try {localStorage.setItem(key,JSON.stringify({module:active.id,level,progress,inputs:{...saved.inputs,...Object.fromEntries([...states].map(([id,s])=>[id,s.params]))}}));} catch {}
   };
   select.innerHTML=modules.map(m=>`<option value="${m.id}">${m.title}</option>`).join('');
   $('#level').innerHTML=fields.map((name,i)=>`<option value="${i}">${name}</option>`).join('');
@@ -46,11 +46,13 @@ export function start(modules) {
     svg.classList.toggle('zonder-labels',!v.labels||tab==='oefen');
     svg.setAttribute('viewBox',view.zoom?'69 33 502 290':'0 0 640 362');
     const custom=tab==='vrij'&&builder;
-    svg.innerHTML=defs+(custom?custom.draw(time,v,advance):active.draw?.(params,result,time,v)??defs+ `<text x="320" y="185" text-anchor="middle">${active.title}</text>`);
+    svg.innerHTML=defs+(custom?custom.draw(time,v,advance):active.draw?.(params,result,time,v)?? `<text x="320" y="185" text-anchor="middle">${active.title}</text>`);
     const data=active.metrics(result,params);
     const nextKey=JSON.stringify(data.map(({name,value,digits,unit})=>[name,fmt(value,digits),unit]));
     if(nextKey!==measureKey){
       measureKey=nextKey;
+      snapshot.hidden=!data.length;
+      snapshot.textContent=data.slice(0,2).map(({name,value,digits,unit})=>`${name} ${fmt(value,digits)} ${unit}`.trim()).join(' · ');
       measures.hidden=!data.length;
       measures.innerHTML=data.map(({name,value,unit,digits})=>`<div><dt>${escape(name)}</dt><dd>${escape(fmt(value,digits))} ${escape(unit)}</dd></div>`).join('');
     }
@@ -81,14 +83,11 @@ export function start(modules) {
     return states.get(module.id);
   }
   function load(module) {
-    if(state&&tab==='vrij')state.phase=time;
-    builder?.destroy?.();
     builder=null;
     active=module;state=stateFor(module);time=state.phase;
     select.value=module.id;
     overlay.innerHTML=module.overlays.map(value=>`<option>${value}</option>`).join('');
     overlay.value=state.overlay;
-    overlay.parentElement.hidden=module.overlays.length<2;
     $('#labels').setAttribute('aria-pressed',String(state.labels));
     $('#flow').setAttribute('aria-pressed',String(state.flow));
     $('#module-title').textContent=module.title;
@@ -123,6 +122,7 @@ export function start(modules) {
     }
     panel.setAttribute('aria-labelledby',`tab-${tab}`);
     measures.parentElement.hidden=tab==='oefen'||Boolean(active.builder);
+    snapshot.classList.toggle('hidden',tab==='oefen');
     controls.hidden=tab==='oefen';
     overlay.parentElement.hidden=tab!=='vrij'||active.overlays.length<2;
     for(const id of ['play','slow','step','reset']) $(`#${id}`).disabled=tab==='uitleg';
@@ -138,7 +138,7 @@ export function start(modules) {
     panel.innerHTML=`<section class="card"><div class="machine-row machine-title"><h2>Instellingen</h2><details class="machine-help"><summary aria-label="Hulp bij de instellingen">?</summary><p>Verander één instelling en kijk wat er met de stroming en meting gebeurt. Gebruik een pijltjestoets om een schuifregelaar precies te verstellen.</p></details></div>
       <div class="machine-fields">${active.inputs.map(field=>{
         const current=state.params[field.id];
-        if(field.values)return `<label class="machine-field" for="p-${field.id}">${field.name}<select id="p-${field.id}" data-param="${field.id}">${field.values.map(value=>`<option ${current===value?'selected':''}>${value}</option>`).join('')}</select></label>`;
+        if(field.values)return `<label class="machine-field" for="p-${field.id}">${field.name}<select id="p-${field.id}" data-param="${field.id}">${(active.options?.(field,state.params)??field.values).map(value=>`<option ${current===value?'selected':''}>${value}</option>`).join('')}</select></label>`;
         return `<div class="machine-field"><div class="machine-readout"><label for="p-${field.id}">${field.name}</label><output id="o-${field.id}" for="p-${field.id}">${fmt(current,3)} ${field.unit}</output></div><input id="p-${field.id}" type="range" min="${field.min}" max="${field.max}" step="${field.step}" value="${current}" data-param="${field.id}" aria-valuetext="${fmt(current,3)} ${field.unit}"></div>`;
       }).join('')}</div></section>`;
     panel.addEventListener('input',updateInput);
@@ -151,6 +151,7 @@ export function start(modules) {
     const value=input.type==='range'?input.valueAsNumber:input.value;
     if(state.params[id]===value)return;
     state.params[id]=value;
+    if(active.change?.(state.params,id)){drawInputs();$(`#p-${id}`).focus();}
     if(active.resetOnInput)time=0;
     const readout=$(`#o-${id}`);
     if(readout){
@@ -209,6 +210,7 @@ export function start(modules) {
   }
 
   $('#module').onchange=()=>{
+    if(tab==='vrij')state.phase=time;
     const module=modules.find(m=>m.id===select.value);
     history.replaceState(null,'',`#${module.id}/${tab}`);
     load(module);

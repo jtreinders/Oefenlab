@@ -69,12 +69,16 @@ export function water(p) {
 
 // Entalpiepunten in kJ/kg voor één afgeronde Rankine-referentiekring.
 export function rankine(ideal) {
-  const condenser = 192, pumpIdeal = 200, turbineIn = 3349, turbineIdeal = 2186;
+  const condenser = 191.81, pumpIdeal = 199.88, turbineIn = 3349;
+  const vaporization = 2392.82, saturatedLiquidEntropy = 0.6492, vaporizationEntropy = 7.5009;
+  const idealQuality = (6.66-saturatedLiquidEntropy)/vaporizationEntropy;
+  const turbineIdeal = condenser+idealQuality*vaporization;
   const pumpOut = condenser + (pumpIdeal - condenser) / (ideal ? 1 : 0.8);
   const turbineOut = turbineIn - (turbineIn - turbineIdeal) * (ideal ? 1 : 0.84);
   const heat = turbineIn - pumpOut;
   const work = (turbineIn - turbineOut) - (pumpOut - condenser);
-  return {heat, work, loss: heat - work, efficiency: work / heat, h: [condenser, pumpOut, turbineIn, turbineOut]};
+  const exhaustEntropy = saturatedLiquidEntropy+(turbineOut-condenser)/vaporization*vaporizationEntropy;
+  return {heat, work, loss: heat - work, efficiency: work / heat, h: [condenser, pumpOut, turbineIn, turbineOut], exhaustEntropy};
 }
 
 export function plant(p) {

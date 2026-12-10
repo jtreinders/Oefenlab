@@ -11,6 +11,11 @@ const ambientPressure=R('ambientPressure','Omgevingsdruk','kPa absoluut',101,55,
 const air=R('flow','Luchtmassastroom totaal','kg/s',75,0,180);
 const fuel=R('fuel','Brandstof per kg kernlucht','g/kg',21,0,32);
 const speed=R('speed','Vliegsnelheid','m/s',95,0,260);
+const locations={
+  'Bergreservoir':{head:320,flow:5},
+  'Stuwdam':{head:75,flow:16},
+  'Riviercentrale':{head:8,flow:40}
+};
 const waterMetrics=r=>[M('Doorstromend debiet',r.flow,'m³/s',2),M('Hydraulisch vermogen',r.hydraulic,'kW'),M('Mechanisch vermogen',r.mechanical,'kW'),M('Rendement in dit model',100*r.efficiency,'%')];
 function aircraft(propeller) {
   return {
@@ -69,15 +74,20 @@ export const modules = [
   {
     id:'waterturbines',title:'Waterturbines',
     summary:'Kies Pelton, Francis of Kaplan en vergelijk hun stromingsrichting, schoepen en geschikte vervalhoogte.',
-    inputs:[C('type','Turbinetype',['Pelton','Francis','Kaplan']),R('head','Vervalhoogte','m',80,3,500),R('flow','Beschikbaar debiet','m³/s',6,0,50,0.1),R('blade','Schoepopening of stand','%',100,15,100),R('load','Belasting','%',85,0,100)],
+    inputs:[C('site','Locatie',['Eigen instellingen',...Object.keys(locations)]),C('type','Turbinetype',['Pelton','Francis','Kaplan']),R('head','Vervalhoogte','m',80,3,500),R('flow','Beschikbaar debiet','m³/s',6,0,50,0.1),R('blade','Schoepopening of stand','%',100,15,100),R('load','Belasting','%',85,0,100)],
     overlays:['Geen'],
     steps:[
       ['Pelton','Een straalpijp zet druk om in snelheid. De vrije waterstraal raakt de dubbele bakjes en wordt afgebogen. Pelton past bij groot verval en relatief klein debiet.',0.25,undefined,{type:'Pelton',head:260}],
       ['Francis','Het spiraalhuis verdeelt water rondom de loper. Het stroomt ongeveer radiaal naar binnen en axiaal weg via de zuigbuis. Francis past bij middelgroot verval.',0.55,undefined,{type:'Francis',head:75}],
       ['Kaplan','Water stroomt langs de as door de propellervormige loper. Verstelbare schoepen verbeteren de werking bij wisselend debiet. Kaplan past bij klein verval en groot debiet.',0.8,undefined,{type:'Kaplan',head:12}]
     ],
+    change:(p,id)=>{
+      if(id==='site'&&locations[p.site]) {Object.assign(p,locations[p.site]);return true;}
+      if((id==='head'||id==='flow')&&p.site!=='Eigen instellingen'){p.site='Eigen instellingen';return true;}
+      return false;
+    },
     model:water,speed:(p,r)=>r.flow?0.36+0.36*(1-p.load/100):0,
-    metrics:waterMetrics,draw:waterView
+    metrics:(r,p)=>[...waterMetrics(r),...(locations[p.site]?[M('Keuze bij dit verval',r.fit>=0.8?'Passend':r.fit>=0.45?'Vergelijk met een ander type':'Zoek een ander type')]:[])],draw:waterView
   },
   {
     id:'centrales',title:'Turbinecentrales en energiecycli',

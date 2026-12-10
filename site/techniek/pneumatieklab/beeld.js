@@ -11,16 +11,25 @@ export function compressorView(p,r,t,v) {
       <path d="M111 119 Q128 99 161 104 H513 Q537 106 544 136 V228 Q530 254 501 254 H156 Q111 253 111 220Z" fill="url(#snede)" stroke="#223b51" stroke-width="3"/>
       <rect x="131" y="126" width="388" height="107" rx="33" fill="${v.overlay==='Temperatuur'?'url(#heet)':'url(#water)'}" stroke="#30495d" stroke-width="2"/>
       ${shaft(100,160,452)}${shaft(100,199,452)}
-      ${repeat(2,j=>repeat(9,i=>{
-        const offset = (t*45)%38;
-        const x = 144+i*40+offset/2;
+      <clipPath id="rotorhuis"><rect x="134" y="126" width="382" height="107" rx="33"/></clipPath>
+      <g clip-path="url(#rotorhuis)">
+      ${repeat(2,j=>repeat(12,i=>{
+        const offset = (t*41)%41;
+        const x = 119+i*36+offset;
         const y = 160+j*39;
-        return `<path d="M${x} ${y-22} q31 8 8 22 q-21 13 7 22 l15 -3 q-26 -8 -7 -19 q24 -15 -9 -24z" fill="url(${j?'#koper':'#staal'})" stroke="#273d51" stroke-width="1.3"/>`;
+        const helix=j?-1:1;
+        return `<path d="M${x} ${y-22} q${31*helix} 8 ${8*helix} 22 q${-21*helix} 13 ${7*helix} 22 l15 -3 q${-26*helix} -8 ${-7*helix} -19 q${24*helix} -15 ${-9*helix} -24z" fill="url(${j?'#koper':'#staal'})" stroke="#273d51" stroke-width="1.3"/>`;
       }))}
+      ${v.flow&&p.n?repeat(4,i=>{
+        const start=(t*0.68+i/4)%1;
+        const x=153+start*345;
+        return `<ellipse cx="${x}" cy="${178+12*Math.sin(i*Math.PI/2)}" rx="${15-7*start}" ry="8" fill="${start>0.71?'#e79257':'#63bacb'}" fill-opacity=".72" stroke="#355e73"/>`;
+      }):''}
+      </g>
       ${[121,523].map(x=>bearing(x,160,16)+bearing(x,199,16)).join('')}
       ${v.flow && p.n>0?flow('M55 77 H132 V129 H480 Q515 129 515 183 V278 H574',t,blue):''}
       ${label('Inlaat',53,41,131,82)}${label('Schroefrotoren',302,69,298,158)}${label('Afnemende kamervolumes',206,301,396,209)}${label('Perspoort',583,318,521,245,'end')}
-      ${text('Aanzuigen → insluiten → comprimeren → afvoeren',320,349)}`;
+      ${text(r.state+' · kamers gaan naar rechts en krimpen',320,349)}`;
   }
   return `${pipe(left)}${pipe(right)}
     <path d="M264 94 H422 Q461 86 509 123 Q570 177 520 243 Q484 278 432 271 H254Z" fill="url(#gietwerk)" stroke="#344b60" stroke-width="3"/>
@@ -57,7 +66,7 @@ export function treatmentView(p,r,t,v) {
     </g>${label(name,x,i%2?293:61,x, i%2?221:120,'middle')}`).join('')}
     ${v.flow&&r.q>0?flow('M48 145 H587',t,cyan):''}
     ${p.leak>0?`<path d="M569 155 V239" stroke="#874c32" stroke-width="2" stroke-dasharray="4 4" marker-end="url(#pijl)"/>${text('Lekkage',570,264)}`:''}
-    ${text('Perslucht van de compressor',50,328,'start')}${text('Naar de verbruiker',590,328,'end')}`;
+    ${text('Perslucht van de compressor',50,328,'start')}${text(v.overlay==='Druk'?`${r.pressure.toFixed(1)} bar overdruk naar verbruiker`:'Naar de verbruiker',590,328,'end')}`;
 }
 
 export function cylinderView(p,r,t,v) {
@@ -79,7 +88,9 @@ export function cylinderView(p,r,t,v) {
     ${v.flow && r.speed>0 && (!single||r.extend)?flow(port,t,blue):''}
     ${p.type==='Met einddemping'?valveCheck(386,252,r.speed>0):''}
     ${label('Bodemzijde',124,81,151,154)}${label('Zuiger',268,74,x,158)}
-    ${label(single?'Retourveer':'Stangzijde',415,79,383,195)}${label('Zuigerstang',582,139,x+131,177,'end')}
+    ${label(single?'Retourveer':'Stangzijde',415,79,383,195)}
+    ${p.type==='Met einddemping'?label('Dempkanaal',505,290,389,252):''}
+    ${v.overlay==='Druk'&&(!single||r.extend)?text(`${p.pressure.toFixed(1)} bar op de ${r.extend?'bodemzijde':'stangzijde'} tijdens dit commando`,320,351):''}${label('Zuigerstang',582,139,x+131,177,'end')}
     ${text(r.speed>0?'Cilinder beweegt':r.net<=0?'Belasting houdt de cilinder tegen':'Cilinder staat stil',320,328)}`;
 }
 

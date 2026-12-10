@@ -70,3 +70,18 @@
 }
 body[data-vak="techniek"][data-lab] {--vak:#475569;--vak-soft:#e8eef4}
 .machine-question input[inputmode] {min-height:44px;padding:4px 10px;border:1px solid #879cab;border-radius:7px;width:100%}
+.machine-snapshot {display:none;margin:0;padding:4px 10px;background:#fff;color:var(--ink);font-size:.82rem;font-weight:700}
+@media (max-width:880px) {
+  .machine-selector .small {width:100%}
+  .machine-work:has(.machine-fields) + .viewer-card {display:contents}
+  .machine-work:has(.machine-fields) + .viewer-card .machine-heading {order:-6;padding:10px 12px 0}
+  .machine-work:has(.machine-fields) + .viewer-card .machine-visual {
+    position:sticky;top:0;order:-5;z-index:2;border:1px solid var(--line);border-radius:8px;overflow:hidden;
+  }
+  .machine-work:has(.machine-fields) + .viewer-card .machine-visual svg {max-height:34vh}
+  .machine-work:has(.machine-fields) + .viewer-card .machine-snapshot:not([hidden]) {display:block}
+  .machine-work:has(.machine-fields) + .viewer-card .machine-controls {order:-4}
+  .machine-work:has(.machine-fields) + .viewer-card .machine-overlay {order:-3}
+  .machine-work:has(.machine-fields) + .viewer-card .machine-legend {order:-2}
+  .machine-work:has(.machine-fields) + .viewer-card .machine-measure {background:#fff;border:1px solid var(--line);border-radius:8px}
+}

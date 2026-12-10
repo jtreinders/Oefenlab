@@ -7,15 +7,21 @@ export function compressor(p, phase) {
   const clearance = swept * 0.05;
   const ratio = (p.pressure + atmospheric) / atmospheric;
   const exponent = 1.3;
-  const volume = p.type === 'Schroefcompressor'
-    ? (clearance + swept) * Math.pow(ratio, -(phase % 1) / exponent)
-    : clearance + swept * zuigerweg(360 * (phase % 1)) / 86;
+  const f = phase % 1;
+  if (p.type === 'Schroefcompressor') {
+    const compression = Math.max(0, Math.min(1,(f-0.19)/0.58));
+    const pressure = p.n ? atmospheric * ratio ** compression : atmospheric;
+    const temperature = (p.temp+273.15) * (pressure/atmospheric) ** ((exponent-1)/exponent) - 273.15;
+    return {volume:swept / ratio ** (compression/exponent),pressure,temperature,
+      intake:p.n*swept,state:!p.n?'Stilstand':f<0.19?'Aanzuigen':f<0.77?'Comprimeren':'Afvoeren'};
+  }
+  const volume = clearance + swept * zuigerweg(360*f) / 86;
   const compression = atmospheric * ((swept + clearance) / volume) ** exponent;
   const expansion = (p.pressure + atmospheric) * (clearance / volume) ** exponent;
-  const suction = p.type === 'Zuigercompressor' && phase % 1 < 0.5;
+  const suction = f < 0.5;
   const pressure = !p.n ? atmospheric : suction ? Math.max(atmospheric, expansion) : Math.min(p.pressure + atmospheric, compression);
   const temperature = (p.temp + 273.15) * (pressure / atmospheric) ** ((exponent - 1) / exponent) - 273.15;
-  const intake = p.n * swept * (p.type === 'Schroefcompressor' ? 1 : Math.max(0, 1.05 - 0.05 * ratio ** (1 / exponent)));
+  const intake = p.n * swept * Math.max(0, 1.05 - 0.05 * ratio ** (1 / exponent));
   return {volume, pressure, temperature, intake,
     state: !p.n ? 'Stilstand' : suction ? (expansion <= atmospheric ? 'Aanzuigen' : 'Expansie restlucht') : compression >= p.pressure + atmospheric ? 'Afvoeren' : 'Comprimeren'};
 }

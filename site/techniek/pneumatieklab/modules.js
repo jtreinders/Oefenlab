@@ -66,6 +66,12 @@ export const modules = [
       ['Schakelstanden','Elke vak in het richtingssymbool is een stand. Een lijn toont een doorgang en een afgesloten uiteinde blokkeert een poort. Bij een 5/3-ventiel met gesloten midden zijn alle aansluitingen in de middelste stand geblokkeerd.',0.5,undefined,{type:'5/3 (gesloten midden)',position:'Midden'}],
       ['Richting en smoring','Een terugslagventiel opent in één richting. Een smoor-terugslagventiel laat in de ene richting lucht via de smoring en in de andere richting via de vrije bypass.',0.8,undefined,{type:'Smoor-terugslag',position:'A'}]
     ],
+    change:(p,id)=>{
+      if(id!=='type')return false;
+      if(p.position==='Midden'&&!p.type.startsWith('5/3'))p.position='A';
+      return true;
+    },
+    options:(field,p)=>field.id==='position'&&!p.type.startsWith('5/3')?['A','B']:field.values,
     model:valve,
     speed:()=>0.8,
     metrics:(r,p)=>[M('Open verbindingen',r.length?r.map(pair=>pair.join(' → ')).join(' · '):'Geen'),M('Actieve stand',p.type.startsWith('5/3')?p.position:p.position==='B'?'B':'A')],
