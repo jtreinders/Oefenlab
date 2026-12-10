@@ -77,3 +77,64 @@ test('klikken en Enter sturen het juiste orgaan naar dezelfde oefenlogica', () =
   assert.equal(voorkomen, true);
   assert.deepEqual(events, [['teelbal', 'teelbal'], ['balzak', 'balzak']]);
 });
+
+test('de nieuwe bovenbeencontour is context en het zaadblaasje blijft gericht aanklikbaar', () => {
+  const svg = tekenen(0);
+  assert.match(svg, /<g aria-hidden="true"><path class="vp-bovenbeen"/);
+  assert.doesNotMatch(svg, /data-id="bovenbeen"/);
+  const beeldZaadblaasje = getPath(svg, 'class="vp-p-zaadblaasje"');
+  assert.ok(beeldZaadblaasje);
+  assert.equal(beeldZaadblaasje, getPath(svg, 'class="vp-hit" data-id="zaadblaasje"'));
+  assert.notEqual(beeldZaadblaasje, getPath(svg, 'class="vp-p-zaadleider"'));
+});
+
+test('de wortel blijft in het bekken en volgt de schacht bij elke animatiestand', () => {
+  function wortelpad(svg, deel) {
+    return svg.match(new RegExp('class="vp-wortel-' + deel + '" d="([^"]+)"'))[1];
+  }
+  for (const [deel, bekkenpunt] of [['bol', '421 304'], ['rug', '392 296']]) {
+    const rust = wortelpad(tekenen(0), deel);
+    assert.notEqual(rust, wortelpad(tekenen(1), deel));
+    for (let i = 0; i <= 20; i++) {
+      const svg = tekenen(i / 20);
+      const vorm = wortelpad(svg, deel);
+      assert.ok(vorm.includes(bekkenpunt), 'zelfde aanhechting in het bekken');
+      assert.ok(svg.split('data-id="zwellichaam"')[1].includes('d="' + vorm + '" class="vp-hitvlak"'));
+    }
+  }
+});
+
+test('afspelen tekent de erectie voordat de zaadcellen zichtbaar worden', () => {
+  let volgendFrame, druk;
+  const knop = {
+    addEventListener(soort, fn) { if (soort === 'click') druk = fn; },
+    setAttribute() {}, removeEventListener() {}
+  };
+  const cellen = [];
+  const laag = { appendChild(cel) { cellen.push(cel); }, insertBefore() {} };
+  const route = { getTotalLength() { return 100; }, getPointAtLength(x) { return { x, y: 100 }; } };
+  const penis = { innerHTML: '' };
+  const svg = {
+    querySelector(sel) { return { '.vp-penis': penis, '.vp-route': route, '.vp-laag': laag }[sel]; },
+    querySelectorAll() { return []; }, classList: { add() {} }
+  };
+  const testContext = {
+    window: {}, requestAnimationFrame(fn) { volgendFrame = fn; return 1; }, cancelAnimationFrame() {},
+    document: { hidden: false, createElementNS() {
+      return { attrs: {}, setAttribute(k, v) { this.attrs[k] = v; } };
+    } }
+  };
+  runInNewContext(readFileSync(new URL('../../../site/biologie/voortplanting/vp-tekeningen.js', import.meta.url), 'utf8'), testContext);
+  const stop = testContext.window.VP.fig.weg({ wie: 'man', knop }).start({ querySelector: () => svg });
+  const rust = penis.innerHTML;
+  assert.match(rust, /vp-wortel-bol/);
+  assert.equal(cellen[0].attrs.opacity, 0);
+  druk(); druk(); // pauze en hervat
+  for (let ms = 0; ms <= 4700; ms += 50) volgendFrame(ms);
+  assert.notEqual(penis.innerHTML, rust);
+  assert.match(penis.innerHTML, /vp-wortel-bol/);
+  assert.equal(cellen[0].attrs.opacity, 0);
+  for (let ms = 4750; ms <= 5200; ms += 50) volgendFrame(ms);
+  assert.equal(cellen[0].attrs.opacity, 1);
+  stop();
+});
