@@ -527,3 +527,25 @@ test('vwo-formules voor velden, straling en golven',()=>{
   // het tralie geeft altijd een bestaand maximum
   for(let i=0;i<300;i++){const q=K.maakVraag('tralie','vwo');assert.ok(Number.isFinite(q.antwoord),K.vraagTekst(q));}
 });
+
+test('rest havo/vwo: flux, doppler, spanning, debiet en warmtestroom (► havo), slinger en Archimedes',()=>{
+  for(const f of ['flux','doppler','spanning'])assert.deepEqual([K.isExamen(f,'havo'),K.isExamen(f,'vwo')],[false,true],f);
+  // ► in Binas: debiet en warmtestroom alleen havo
+  for(const f of ['debiet','warmtestroom'])assert.deepEqual([K.isExamen(f,'havo'),K.isExamen(f,'vwo')],[true,false],f);
+  for(const f of ['slinger','archimedes'])assert.deepEqual([K.isExamen(f,'havo'),K.isExamen(f,'vwo')],[false,false],f);
+  for(const f of ['flux','doppler','spanning','debiet','warmtestroom','slinger','archimedes'])assert.equal(K.beschikbaar(f,'gt'),false,f);
+  const sym=(v,f)=>K.tokens(v,f).filter(t=>t.t==='sym').map(t=>t.key);
+  assert.deepEqual(sym('Φ = B · A','flux'),['Phi','Bm','A']);
+  assert.deepEqual(sym('v = Δλ / λ · c','doppler'),['v','dlam','lam','cl']);
+  assert.deepEqual(sym('U = ΔE / Q','spanningDef'),['U','dE','Ql']);
+  assert.deepEqual(sym('Q = ΔV / Δt','debietV'),['Qd','V','t']);
+  assert.deepEqual(sym('P = λ · A · ΔT / d','warmtestroom'),['P','lw','A','dT','dk']);
+  // de bestaande ΔE-tokens blijven werken
+  assert.deepEqual(sym('W<sub>tot</sub> = ΔE<sub>k</sub>','arbeidEk'),['Wtot','dEk']);
+  // klok met een slinger van 0,994 m: T = 2,00 s
+  assert.ok(K.dichtbij(K.FORMULES.slinger.los.Tt({l:0.994,g:9.81}),2.0,0.005));
+  // Archimedes gebruikt de dichtheid uit Binas tabel 11
+  for(let i=0;i<20;i++){const q=K.maakVraag('archimedes','havo');assert.ok(K.binasWaarden(q).some(b=>b.voor==='rho'&&b.tabel==='tabel 11'));}
+  // debiet: L/min goed omgerekend
+  assert.ok(K.dichtbij(K.naarSI(6,'L/min'),1e-4,1e-9));
+});
