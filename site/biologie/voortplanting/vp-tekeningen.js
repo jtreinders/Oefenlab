@@ -1385,6 +1385,54 @@ function vrouwZij() {
   s += T(160, 50, '← voorkant', 'start', 'k zacht');
   return s;
 }
+/* Eigen zijdoorsnede voor tamponinstructie. Voorkant links, onderrug rechts.
+   Beeldreferentie: Tsaitgaist/Sciencia58. De clitoris valt buiten dit vereenvoudigde
+   beeld zodat de ingang en het kanaal van de vagina volledig zichtbaar zijn. */
+function tamponZijSvg() {
+  var s = svgOpen('0 0 720 510', 'Zijdoorsnede met de voorkant links. De vagina ligt tussen blaas en endeldarm. De pijl wijst schuin naar achteren, richting de onderrug. De tampon ligt in de vagina, vóór de baarmoederhals. Het touwtje hangt door de vaginale opening naar buiten.', 'vp-plaat vp-tamponzij');
+  var voor = 'M202 43 C194 82 195 127 203 161 C211 197 228 235 242 268 C256 299 261 337 257 361 C253 386 242 433 244 504';
+  var achter = 'M483 504 C483 481 482 457 486 440 C493 413 513 403 533 378 C559 346 564 315 561 282 C557 239 539 198 527 158 C514 119 508 79 490 43';
+  s += '<path class="vp-tz-contour" d="' + voor + ' ' + achter.replace(/^M/, 'L') + 'Z" fill="#edc5a0"/>' +
+    '<path d="M239 43 H474 C493 90 496 128 509 167 C522 206 540 252 539 289 C537 332 521 359 494 382 C478 397 458 418 437 424 C407 432 383 421 365 413 C345 404 333 413 314 415 C285 416 271 395 269 367 C268 321 262 283 243 239 C219 186 205 151 210 111 C213 82 226 53 239 43Z" fill="#f7dfb9"/>' +
+    '<path d="M247 43 H443 C470 102 478 163 451 199 C432 225 395 228 362 214 C333 201 326 172 291 154 C267 141 250 111 247 43Z" fill="#e7d8b7"/>' +
+    '<path d="M207 43 H222 C216 93 218 143 232 181 C246 224 261 239 278 253 L263 263 C245 242 228 217 217 183 C199 138 201 80 207 43Z" fill="#d99476" opacity=".7"/>' +
+    '<path d="' + voor + ' ' + achter + '" fill="none" stroke="#ad795b" stroke-width="1.8"/>' +
+    '<path d="M447 43 H478 C493 78 500 116 515 156 C528 194 541 240 533 268 C529 281 521 291 510 298 C518 278 518 255 514 232 C508 192 486 142 474 114 C462 86 452 65 447 43Z" fill="#e8c99e"/>';
+  [
+    'M453 43 H474 Q482 60 486 75 L467 85 Q459 63 453 43Z',
+    'M469 93 L491 83 Q499 100 501 117 L481 124Z',
+    'M483 132 L503 124 Q508 138 513 155 L496 163Z',
+    'M498 172 L516 165 Q522 180 525 192 L510 198Z',
+    'M512 207 L528 200 Q533 215 535 228 L522 236Z',
+    'M523 245 L536 236 Q537 264 527 276 L519 279 Q525 265 523 245Z'
+  ].forEach(function (b) { s += '<path d="' + b + '" fill="#fff1d2" stroke="#c3a17c" stroke-width="1.3"/>'; });
+  /* Endeldarm achter het vaginakanaal, plasbuis en blaas ervoor. */
+  s += '<path class="vp-tz-endeldarm" d="M447 111 C469 100 487 124 491 151 C492 171 486 186 489 204 C496 223 513 239 509 263 C506 289 496 318 471 342 C451 361 433 375 427 393 C423 405 424 419 414 423 C406 421 408 404 405 392 C400 377 409 353 427 334 C450 308 454 279 449 250 C447 234 439 225 442 199 C446 178 429 168 426 147 C422 128 430 116 447 111Z" fill="#b38e76" stroke="#9e7a65" stroke-width="1.6"/>' +
+    '<path d="M438 135 C442 119 468 119 477 137 C486 156 472 173 459 168 C450 165 433 150 438 135Z M467 225 C501 224 501 260 492 288 C482 319 463 337 441 354 C430 365 422 383 420 393 C420 374 429 355 440 343 C463 312 466 281 463 258 C460 245 459 233 467 225Z" fill="#846857" opacity=".65"/>' +
+    '<path d="M237 254 C237 241 251 235 263 243 C276 253 296 283 309 307 C318 322 309 332 295 328 C271 320 246 287 237 267Z" fill="#fff1cd" stroke="#b69770" stroke-width="2"/>' +
+    '<path class="vp-tz-blaas" d="M283 226 C304 213 334 218 350 235 C373 260 364 289 343 302 C333 309 315 309 304 303 C285 294 266 273 265 253 C264 242 272 232 283 226Z" fill="#dfa54c" stroke="#9c7027" stroke-width="2"/>' +
+    '<path d="M282 237 C302 224 325 229 341 243 C356 258 350 283 336 291 C318 303 283 280 277 260 C275 251 276 243 282 237Z" fill="#f8d875"/>' +
+    '<path class="vp-tz-plasbuis" d="M321 296 C320 318 303 335 297 354 C294 365 292 374 287 381" stroke="#9c7027" stroke-width="6.4" fill="none" stroke-linecap="round"/>' +
+    '<path d="M321 296 C320 318 303 335 297 354 C294 365 292 374 287 381" stroke="#f8dd88" stroke-width="3.3" fill="none" stroke-linecap="round"/>';
+  /* Open doorsnede van het kanaal: geen ander orgaan of label over de ingang. */
+  s += '<path class="vp-tz-vagina" d="M294 405 C315 372 342 331 365 299 C378 280 393 267 400 258 C413 259 424 270 420 285 C415 297 400 309 389 325 C365 357 338 394 327 418 Q312 421 294 405Z" fill="#c56c7e" stroke="#9a4c5d" stroke-width="2"/>' +
+    '<path class="vp-tz-kanaal" d="M309 408 C327 378 356 334 376 306 C390 286 400 278 407 270" stroke="#f9dbe1" stroke-width="18" fill="none" stroke-linecap="round"/>' +
+    '<path class="vp-tz-baarmoeder" d="M346 145 C367 146 389 160 400 177 C414 196 428 230 425 253 C424 269 414 280 405 285 C397 289 386 282 388 273 C389 267 390 260 387 252 C379 228 362 214 340 198 C321 184 309 166 321 153 C327 146 336 144 346 145Z" fill="#b94b60" stroke="#93394d" stroke-width="2"/>' +
+    '<path d="M341 160 C359 162 382 180 392 199 C403 218 412 242 406 264 Q404 271 401 275" stroke="#e99ea9" stroke-width="5.6" fill="none" stroke-linecap="round"/>' +
+    '<path d="M270 374 C274 378 283 391 286 402 C290 414 295 420 305 421 M328 414 C342 415 350 423 361 424" fill="none" stroke="#b87968" stroke-width="1.7" stroke-linecap="round"/>';
+  /* De tampon ligt in het kanaal, met ruimte tot de baarmoederhals.
+     Het touwtje volgt datzelfde kanaal en komt uit de vaginale opening. */
+  s += '<path class="vp-tz-touwtje" d="M353 343 C343 359 332 373 322 389 C316 398 314 405 309 408 C305 414 306 422 300 429 C296 433 292 432 288 436" fill="none" stroke="#275f9a" stroke-width="2.7" stroke-linecap="round"/>' +
+    '<g class="vp-tz-tampon" transform="translate(369 321) rotate(-54.5)"><rect x="-28" y="-9" width="56" height="18" rx="8.5" fill="#fffdf8" stroke="#697382" stroke-width="1.8"/><path d="M-19 -3 H20 M-19 2 H20" fill="none" stroke="#d7dce4" stroke-width="1.1"/></g>';
+  s += T(48, 77, '← voorkant', 'start', 'zacht') +
+    lbl(153, 241, 'blaas', 'end', 302, 252) + lbl(153, 302, 'schaambeen', 'end', 268, 284) +
+    lbl(567, 139, 'baarmoeder', 'start', 363, 170) + lbl(588, 227, 'endeldarm', 'start', 483, 252) +
+    lbl(567, 315, 'tampon', 'start', 369, 321) + lbl(567, 356, 'vagina', 'start', 348, 373) +
+    lbl(567, 449, 'touwtje', 'start', 298, 431);
+  s += pijl(246, 486, 300, 415, '#17703f', 3.8) +
+    T(195, 441, 'schuin naar', 'end', 'vet') + T(195, 463, 'je onderrug', 'end', 'vet');
+  return s + '</svg>';
+}
 F.verzorging = function (opt) {
   opt = opt || {};
   var th = opt.thema || 'penis', s;
@@ -1442,18 +1490,7 @@ F.verzorging = function (opt) {
     s += '</svg>';
     return {svg: s};
   }
-  if (th === 'tampon') {
-    s = svgOpen('100 20 640 420', 'Doorsnede van opzij. De vagina loopt schuin naar achteren, richting de onderrug. Een tampon duw je in die richting, niet recht omhoog. Het touwtje blijft buiten.');
-    s += vrouwZij();
-    /* tampon in het bovenste deel van de vagina, touwtje naar buiten */
-    s += '<g transform="translate(384 290) rotate(-58)"><rect x="-30" y="-10" width="56" height="20" rx="10" fill="#fff" stroke="#6b7280" stroke-width="2"/></g>';
-    s += '<path d="M370 312 C356 340 346 366 334 396 C330 404 326 410 322 416" stroke="#3f78b5" stroke-width="2" fill="none"/>';
-    s += '<path d="M240 410 L300 320" stroke="#17703f" stroke-width="4" marker-end="url(#vpPijlG)"/><defs><marker id="vpPijlG" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#17703f"/></marker></defs>';
-    s += T(232, 372, 'schuin naar', 'end', 'k') + T(232, 394, 'je onderrug', 'end', 'k');
-    s += lbl(600, 300, 'tampon', 'start', 392, 282) + lbl(600, 380, 'touwtje', 'start', 330, 404) + lbl(600, 220, 'vagina', 'start', 408, 262);
-    s += '</svg>';
-    return {svg: s};
-  }
+  if (th === 'tampon') return {svg: tamponZijSvg()};
   if (th === 'teelbal') {
     s = svgOpen('0 0 760 380', 'Teelbal voelen. Houd de teelbal tussen duim en vingers en rol hem rustig heen en weer. Een teelbal voelt glad en stevig. Aan de achterkant zit de bijbal: die voelt zachter. Voel je een hard knobbeltje of verandert de grootte? Ga dan naar de huisarts.');
     s += '<g transform="translate(250 190)"><ellipse cx="0" cy="0" rx="80" ry="104" fill="#efc3ab" stroke="' + K.huidRand + '" stroke-width="2"/>' +
