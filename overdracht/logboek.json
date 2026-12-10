@@ -3482,6 +3482,25 @@
     ]
   },
   {
+    "id": "rekenhuis-een-aankoop-per-toetsaanslag",
+    "publicatiedatum": null,
+    "titel": "Eén aankoop per druk op Enter",
+    "omschrijving": "Als je Enter ingedrukt houdt bij het kopen, betaal je maar één keer. Je kunt hetzelfde voorwerp opnieuw kopen met een nieuwe druk op Enter.",
+    "vak": "rekenen",
+    "lab": "wiskunde/rekenhuis/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "opgelost",
+    "prs": [
+      1234
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/rekenhuis/browser/app.js"
+    ]
+  },
+  {
     "id": "rekenen-startpagina",
     "publicatiedatum": null,
     "titel": "Rekenen: duidelijker startpunt",

@@ -50,6 +50,23 @@ async function main(){
  async function screenPoint(pg,x,y,z=0){return pg.evaluate(({x,y,z})=>{const svg=document.querySelector('#world'),p=svg.createSVGPoint();p.x=300+(x-y)*40;p.y=100+(x+y)*20-z;const q=p.matrixTransform(document.querySelector('#scene').getScreenCTM());return {x:q.x,y:q.y};},{x,y,z});}
  async function drag(pg,from,to,touch){await pg.locator('#world').scrollIntoViewIfNeeded();const a=await screenPoint(pg,...from),b=await screenPoint(pg,...to);if(touch){const cdp=await pg.context().newCDPSession(pg);await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:a.x,y:a.y,id:1}]});for(let i=1;i<=6;i++)await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:a.x+(b.x-a.x)*i/6,y:a.y+(b.y-a.y)*i/6,id:1}]});await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});}else{await pg.mouse.move(a.x,a.y);await pg.mouse.down();await pg.mouse.move(b.x,b.y,{steps:6});await pg.mouse.up();}}
  {const {context,pg}=await page(390,{touch:true});await pg.locator('#open-shop').tap();await pg.getByRole('button',{name:'Koop Plant',exact:true}).tap();await pg.waitForTimeout(250);assert.equal((await state(pg)).coins,21);assert.equal((await state(pg)).inventory.length,1);await pg.getByRole('button',{name:'Koop Plant',exact:true}).tap();await pg.waitForTimeout(250);assert.equal((await state(pg)).coins,17);assert.equal((await state(pg)).inventory.length,2);await context.close();console.log('Touchknoppen: elke tik koopt precies één voorwerp');}
+ {
+  const {context,pg}=await page(1280);
+  await panel(pg,'shop');
+  const plant=pg.getByRole('button',{name:'Koop Plant',exact:true});
+  await plant.focus();
+  await pg.keyboard.down('Enter');
+  const afterFirst=await state(pg);
+  assert.equal(afterFirst.coins,21);
+  await pg.keyboard.down('Enter'); // Playwright stuurt dezelfde toets nu met repeat=true.
+  await pg.keyboard.up('Enter');
+  assert.deepEqual(await state(pg),afterFirst);
+  await pg.keyboard.press('Enter');
+  assert.equal((await state(pg)).coins,17);
+  assert.equal((await state(pg)).inventory.length,2);
+  await context.close();
+  console.log('Enter ingedrukt: één betaling; een nieuwe toetsaanslag koopt een tweede plant');
+ }
  for(const width of [390,768,1280]){
   const {context,pg}=await page(width,{touch:width!==1280,docent:true});assert.equal((await state(pg)).coins,25);assert.ok(await pg.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));assert.ok(await pg.locator('.huis-bovenbalk').getByRole('link',{name:'Terug naar Rekenen',exact:true}).isVisible());
   await pg.getByText('Boosters',{exact:true}).click();await pg.getByRole('button',{name:'Activeer ×2-booster (1)',exact:true}).click();await lab(pg);await pg.getByRole('button',{name:'Simuleer 10 sommen',exact:true}).click();assert.equal((await state(pg)).coins,75);assert.equal((await state(pg)).earnedCoins,50);await pg.locator('#repeat').click();await feedback(pg,/al beloond/);assert.equal((await state(pg)).coins,75);
