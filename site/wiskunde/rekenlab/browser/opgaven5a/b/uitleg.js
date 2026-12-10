@@ -13,7 +13,7 @@ export default {
   },
   'rk.m.040': {
     titel: 'Inhoud van cilinder, kegel en bol',
-    uitleg: 'De cilinder heeft als inhoud de oppervlakte van het ronde grondvlak maal de hoogte. Een kegel met hetzelfde grondvlak en dezelfde hoogte heeft een derde van die inhoud. Voor de bol gebruik je 4/3 × π × straal³.',
+    uitleg: 'De cilinder heeft als inhoud de oppervlakte van het ronde grondvlak maal de hoogte. Een kegel met hetzelfde grondvlak en dezelfde hoogte heeft een derde van die inhoud. Voor de bol gebruik je 4/3 × π × straal³. Is de inhoud gegeven? Reken terug naar de gevraagde maat. Maak eerst de eenheden gelijk en haal de bekende factoren weg. Zoek bij straal² of straal³ de passende wortel.',
     voorbeeld: 'Een kegel met straal 3 cm en hoogte 8 cm heeft inhoud 1/3 × π × 3² × 8 = 24π ≈ 75,4 cm³.',
   },
   'rk.m.041': {

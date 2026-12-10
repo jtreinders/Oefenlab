@@ -7,7 +7,7 @@ export default {
   },
   'rk.m.028': {
     titel: 'Hoeken aanvullen',
-    uitleg: 'De binnenhoeken van een driehoek zijn samen 180°. Hoeken naast elkaar op een rechte lijn vormen ook samen 180°. Een volle draai rond een punt is 360°. Trek de bekende hoeken af van het totaal.',
+    uitleg: 'De binnenhoeken van een driehoek zijn samen 180°. Hoeken naast elkaar op een rechte lijn vormen ook samen 180°. Een volle draai rond een punt is 360°. Trek de bekende hoeken af van het totaal. Zijn er twee hoeken onbekend? Gebruik ook wat je over hun verhouding of verschil weet. Bij twee hoeken op een rechte lijn waarvan de ene twee keer zo groot is, verdeel je 180° in drie gelijke delen.',
     voorbeeld: 'Een driehoek heeft twee hoeken van 48° en 57°. De derde hoek is 180° − (48° + 57°) = 75°.',
   },
   'rk.m.029': {

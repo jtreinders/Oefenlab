@@ -16,7 +16,7 @@ const definities = [
   ['rk.m.019', 'Buitenoppervlak van een lichaam', ['rk.m.012'], ['Kubussen en eenvoudige balken', 'Balken en volledige contactvlakken', 'Contactvlak op een deel van de onderbalk', 'Grotere samengestelde balken', 'Ruimer maatbereik']],
   ['rk.m.024', 'Budget: inkomsten en uitgaven', ['rk.m.023'], ['Kleine hele bedragen', 'Grotere hele bedragen', 'Ook eurocenten', 'Meer variatie in geldstromen', 'Grotere begrotingen']],
   ['rk.m.027', 'Hoeken meten en construeren', ['rk.m.026'], ['Tientallen graden vanaf rechts', 'Beide nulrichtingen', 'Streepjes per vijf graden', 'Bijna gestrekte hoeken', 'Ook heel kleine hoeken']],
-  ['rk.m.028', 'Hoekrelaties gebruiken', ['rk.m.026'], ['Veelvouden van vijf graden', 'Gestrekte en volle hoeken', 'Graden en een extra hoek rond een punt', 'Gemengde figuren', 'Driehoeken, lijnen en volle hoeken']],
+  ['rk.m.028', 'Hoekrelaties gebruiken', ['rk.m.026'], ['Veelvouden van vijf graden', 'Gestrekte en volle hoeken', 'Graden en een extra hoek rond een punt', 'Resthoeken met een verhouding', 'Resthoeken met een gegeven verschil']],
   ['rk.m.029', 'Cirkeldelen en eigenschappen', ['rk.m.025'], ['Hele stralen', 'Grotere maten', 'Ook halve stralen', 'Grotere diameters', 'Halve en hele centimeters']],
   ['rk.m.039', 'Omtrek en oppervlakte van een cirkel', ['rk.m.029'], ['Gegeven straal, één decimaal', 'Ook gegeven diameter', 'Halve stralen, twee decimalen', 'Grotere diameters', 'Grotere cirkels']],
 ];

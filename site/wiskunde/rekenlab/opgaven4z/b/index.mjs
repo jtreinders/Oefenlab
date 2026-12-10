@@ -44,13 +44,13 @@ const hoekrelaties = kandidaat('rk.m.028', ['driehoek', 'rechte-lijn', 'rond-pun
     const ander = factor * x + verschil;
     const regel = driehoek ? 'De binnenhoeken van een driehoek zijn samen 180°.'
       : vol ? 'Een hele draai rond één punt is 360°.' : 'Een gestrekte hoek op een rechte lijn is 180°.';
-    const relatie = tier === 4 ? `De andere onbekende hoek is ${factor} keer zo groot als de hoek bij x.`
-      : `De andere onbekende hoek is ${verschil}° groter dan de hoek bij x.`;
+    const relatie = tier === 4 ? `De andere onbekende hoek is ${factor} keer zo groot als hoek x.`
+      : `De andere onbekende hoek is ${verschil}° groter dan hoek x.`;
     const context = driehoek ? 'De hoeken liggen in een driehoek.' : vol ? 'De hoeken vullen samen een volle draai.' : 'De hoeken liggen naast elkaar op een rechte lijn.';
     const gegeven = bekend.length ? ` Gegeven: ${bekend.map(n => n + '°').join(' en ')}.` : '';
     const hint = `${regel} Trek eerst de bekende hoeken af. ${tier === 4
       ? 'Verdeel wat overblijft in even grote delen.' : 'Haal het verschil tussen de twee onbekende hoeken eraf. Deel dan door twee.'}`;
-    return antwoord(variant, `${context}${gegeven} ${relatie} Bereken de hoek bij x.`, hoek('Hoek x in graden', hint),
+    return antwoord(variant, `${context}${gegeven} ${relatie} Bereken hoek x.`, hoek('Hoek x in graden', hint),
       x, hint, tier === 4 ? `De twee onbekende hoeken zijn samen ${over}°. ${over} ÷ ${factor + 1} = ${x}°.`
         : `De twee onbekende hoeken zijn samen ${over}°. (${over} − ${verschil}) ÷ 2 = ${x}°.`,
       { soort: 'hoekrelatie', relatie: variant, bekend: [...bekend, ander], hoeklabels: [...bekend.map(n => n + '°'), tier === 4 ? factor + ' × x' : 'x + ' + verschil + '°', 'x'] });
