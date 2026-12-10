@@ -116,6 +116,11 @@ test('lange boogbrug: vier draairichtingen, vrije steunpunten, één brug per vi
     {id:pond.id,rect:{x:10,y:9,width:3,depth:3}},
    ];
    assert.deepEqual(orderedDrawables(drawables).map(i=>i.id),[pond.id,bridge.id]);
+   if(!vertical){
+    drawables.push({id:'rand',rect:{x:x-3,y:y+2,width:4,depth:1}});
+    const order=orderedDrawables(drawables).map(i=>i.id);
+    assert.ok(order.indexOf(pond.id)<order.indexOf(bridge.id));
+   }
    storeOutdoor(game,bridge.id);
    storeOutdoor(game,pond.id);
    assert.deepEqual(importGame(exportGame(game)),game);
