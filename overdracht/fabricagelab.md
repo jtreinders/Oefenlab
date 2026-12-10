@@ -18,7 +18,7 @@ De machinebeelden zijn zelfgetekende, gelabelde doorsneden. De tegel toont de sp
 
 Vakbronnen
 
-- Gieten, vormen, polymeren en productiekeuze. [MIT OpenCourseWare, Introduction to Manufacturing](https://ocw.mit.edu/courses/2-008-design-and-manufacturing-ii-spring-2004/)
+- Gieten, vormen, polymeren en productiekeuze. [MIT, Design and Manufacturing II](https://web.mit.edu/2.008/www/)
 - Procesparameters en ontwerp van thermoplastische spuitgietdelen. [Protolabs, Injection Molding Design Guidelines](https://www.protolabs.com/services/injection-molding/plastic-injection-molding/design-guidelines/)
 - Indeling van additive manufacturing en betekenis van de processen. [NIST, Additive Manufacturing](https://www.nist.gov/additive-manufacturing)
 - Oriëntatie, laaghoogte en infill. [Prusa Knowledge Base, Infill](https://help.prusa3d.com/article/infill_42)
