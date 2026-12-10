@@ -55,3 +55,21 @@ test('de baarmoeder blijft voor de wervelkolom en de borstcontour groeit geleide
   }
   assert.ok(vorig - eerste > 10);
 });
+
+test('de baby kantelt met het hoofd richting bekken en de buik wordt aan het eind minder bol', () => {
+  const haal = week => fig.zwanger({ week }).svg;
+  const hoek = svg => Number(svg.match(/class="vp-zw-kind" transform="translate\([^)]+\) rotate\(([^)]+)/)[1]);
+  const voorkant = svg => {
+    const lijf = svg.match(/class="vp-zw-lichaam"><path d="([^"]+)"/)[1];
+    return Math.max(...lijf.replace("H336", "L336 491").replace("H135", "L135 31").match(/-?\d+(?:\.\d+)?/g).map(Number)
+      .filter((_, i) => i % 2 === 0));
+  };
+  assert.equal(hoek(haal(29)), -14);
+  assert.ok(hoek(haal(29)) < hoek(haal(32)));
+  assert.ok(hoek(haal(32)) < hoek(haal(35)));
+  assert.ok(hoek(haal(38)) > 180 && hoek(haal(38)) < 215);
+  // Niet corrigeren door de baby kleiner te tekenen.
+  const schaal = svg => Number(svg.match(/class="vp-zw-kind" transform="[^"]*scale\(([^)]+)\)/)[1]);
+  assert.ok(schaal(haal(38)) >= 1);
+  assert.ok(voorkant(haal(38)) > 440 && voorkant(haal(38)) < 480);
+});
