@@ -120,3 +120,8 @@ body[data-huis-start].huis-inrichten #world{height:clamp(300px,49svh,550px)}
 
 /* De algemene vaklink bestaat al in onze compacte bovenbalk. */
 body[data-huis-start] .builder-wrap > a[href$="#vak-rekenen"]:first-child{display:none!important}
+
+/* Houd SVG-focus zichtbaar wanneer het raster op landgoedformaat wordt getekend. */
+#world .tile-focus-outline,#world .furniture:focus-visible .selection-ring,#world [data-house-room]:focus-visible .house-hit{stroke:var(--ol-ink);stroke-width:3px;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 1px #fff)}
+#world .tile-focus-outline{display:none;pointer-events:none;fill:none}
+#world:has(.tile:focus-visible) .tile-focus-outline{display:block}
