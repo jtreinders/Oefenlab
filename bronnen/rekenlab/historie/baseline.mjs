@@ -16,6 +16,12 @@ import { oplossing as antwoord4v } from '../integratie4v/orakel.mjs';
 
 const worktree = fileURLToPath(new URL('../../../', import.meta.url));
 
+// #1237 vernieuwde deze vraagvorm. Vergelijk daarvoor de voorgaande generator
+// met de vastgelegde referentie. De nieuwe vorm wordt in 4T apart getoetst.
+const previousVersions = {
+  '2.29.0': { 'rk.b.005': { 'as-lezen': '2.28.0' } },
+};
+
 export function answerFor(question) {
   if (question.data.round4v) return antwoord4v(question);
   if (question.data.round4u) return antwoord4u(question);
@@ -55,15 +61,16 @@ async function modules(directory) {
   ));
 }
 
-function questionDigest({ generate, check }, cohort, version, outputVersion = version) {
+function questionDigest({ generate, check }, cohort, version, outputVersion = version, overrides = {}) {
   const digest = createHash('sha256');
   let count = 0;
   for (const [skillId, variants] of Object.entries(cohort)) {
     for (let tier = 1; tier <= 5; tier++) for (const variant of variants) {
+      const questionVersion = overrides[skillId]?.[variant] ?? version;
       for (let i = 0; i < 64; i++) {
         const seed = i % 2 ? Math.imul(i + 1, 2654435761) >>> 0 : i;
-        const q = generate({ skillId, tier, variant, seed, generatorVersion: version });
-        q.questionId = q.questionId.replace(':' + version + ':', ':' + outputVersion + ':');
+        const q = generate({ skillId, tier, variant, seed, generatorVersion: questionVersion });
+        q.questionId = q.questionId.replace(':' + questionVersion + ':', ':' + outputVersion + ':');
         q.generatorVersion = outputVersion;
         const correct = answerFor(q);
         digest.update(JSON.stringify([q, check(q, correct), check(q, 'ongeldig')]) + '\n');
@@ -125,7 +132,8 @@ export async function verifyBaseline(fixture, compareVersion = false) {
   assert.deepEqual(questionDigest(runtime, fixture.cohort, fixture.version), fixture.questions);
   if (compareVersion) {
     const version = compareVersion === true ? runtime.generatorVersion : compareVersion;
-    assert.deepEqual(questionDigest(runtime, fixture.cohort, version, fixture.version), fixture.questions);
+    const overrides = previousVersions[version];
+    assert.deepEqual(questionDigest(runtime, fixture.cohort, version, fixture.version, overrides), fixture.questions);
   }
   assert.equal(replay(runtime, fixture.sessions), fixture.replaySha256);
 }
