@@ -1293,6 +1293,14 @@ window.ONDERDELEN = [
     bestand: "techniek/elektromotorlab/"
   },
   {
+    vak: "natuurkunde", onderwerp: "elektriciteit",
+    titel: "Energie en vermogen", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Zet apparaten aan en zie de kWh-meter lopen. Reken met vermogen, energie, kosten en rendement.", zoektekst: "Zet apparaten in huis aan en zie de kWh-meter lopen. Reken met vermogen in W en kW, energie in kWh en joule, energiekosten, P = U × I, groepen en zekeringen en rendement met energiestroomdiagrammen. Voor havo/vwo ook windvermogen en spanning als energie per lading.",
+    plaatje: "img/energielab.jpg",
+    bestand: "natuurkunde/energielab/index.html"
+  },
+  {
     vak: "natuurkunde", onderwerp: "beweging",
     titel: "Bewegingsdiagrammen",
     schooltype: "vmbo", bouw: "bovenbouw",

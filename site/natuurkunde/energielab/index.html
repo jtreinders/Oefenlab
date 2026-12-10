@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Energie en vermogen</title>
+<link rel="canonical" href="https://jtreinders.nl/natuurkunde/energielab/index.html">
+<meta name="description" content="Zet apparaten aan en zie de kWh-meter lopen. Reken met vermogen, energie in kWh en joule, energiekosten, P = U × I en rendement. Met energiestroomdiagrammen, groepen en zekeringen en windvermogen.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="icon" href="data:,">
+<style>
+/* Alleen opmaak die bij dit lab hoort. */
+.stage{background:#fff;padding:6px}
+.stage>svg{width:100%;height:100%;display:block}
+.schuif{display:grid;gap:2px;margin:8px 0}
+.schuif input[type=range]{width:100%;min-height:44px;accent-color:var(--vak)}
+.schuif .waarde{font-weight:700;font-variant-numeric:tabular-nums}
+.knoprij{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.status{width:100%;border-collapse:collapse;margin-top:8px}
+.status td{padding:4px 6px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.status td:first-child{color:var(--muted);width:50%}
+.apparaten{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.apparaten .chipbtn{min-height:44px}
+.formule{font-size:1.15rem;font-weight:700;margin:6px 0}
+.stroomlijn{stroke-dasharray:6 10;animation:stroom 1.2s linear infinite}
+@keyframes stroom{to{stroke-dashoffset:-16}}
+.draai{transform-box:fill-box;transform-origin:center;animation:draai var(--t,3s) linear infinite}
+@keyframes draai{to{transform:rotate(360deg)}}
+.gepauzeerd .stroomlijn,.gepauzeerd .draai{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.stroomlijn,.draai{animation:none}}
+@media (max-width:880px){
+  body.vraag-actief .stage{height:230px}
+  body.vrij-actief .viewer-card{position:sticky;top:0;z-index:6;box-shadow:0 4px 10px rgba(0,0,0,.08)}
+  body.vrij-actief .stage{height:220px;min-height:0}
+  body.vrij-actief .caption,body.vrij-actief .legend{display:none}
+}
+</style>
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="natuurkunde">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Energie en vermogen <small>kWh, kosten, P = U × I en rendement</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite"></span>
+    <div class="nivwrap"><span>niveau</span><div class="seg" id="niv" role="group" aria-label="Niveau">
+      <button type="button" data-n="bb">basis</button><button type="button" data-n="kb">kader</button><button type="button" data-n="gt">gl/tl</button><button type="button" data-n="hv">havo/vwo</button></div></div>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+    </nav>
+  </header>
+
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="Beeld">
+      <div class="stage" id="stage"><svg id="beeld" viewBox="0 0 640 360" role="img" aria-label="Apparaten in huis"></svg></div>
+      <div class="vbar">
+        <button type="button" class="chipbtn" id="pauze" aria-pressed="false">Pauzeren</button>
+        <span class="grow"></span>
+        <button type="button" class="chipbtn" id="meterNul">Meter op nul</button>
+      </div>
+      <div class="legend plegend" id="legenda"></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: model en bronnen</summary>
+    <p><b>Leerstof.</b> Syllabus NaSk1 vmbo (energie en elektriciteit) en de Binas van elk niveau. Vmbo-basis: tabel 9 en 10 (E = P × t, P = U × I, η = (E<sub>nuttig</sub> : E<sub>totaal</sub>) × 100%). Vmbo-kgt: tabel 10 nr. 5 (rendement) en tabel 12 nr. 2–3 (P = U · I, E = P · t). Havo/vwo: tabel 35A4 en 35D1. De schrijfwijze per niveau is dezelfde als in Rekenen met formules.</p>
+    <p><b>Havo/vwo-extra.</b> Windvermogen P = ½ · ρ · A · v³ staat in tabel 35A4 in de kolom <i>overige</i> (geen examenformule). U = ΔE / Q staat in 35D1 (kolom vwo). De dichtheid van lucht wordt in de opgaven gegeven (1,2 kg/m³).</p>
+    <p><b>Voorbeeldwaarden.</b> De vermogens van apparaten en de rendementen in de energiestroomdiagrammen zijn ronde voorbeeldwaarden om mee te rekenen, geen metingen of Binaswaarden. De stroomprijs is in Vrij proberen instelbaar en in opgaven altijd gegeven.</p>
+    <p><b>Groep.</b> Model: één groep van 230 V met een zekering van 16 A (3680 W). Echte installaties verschillen.</p>
+    <p><b>kWh-meter.</b> In het beeld loopt 1 seconde als 1 uur. Met <i>Pauzeren</i> of bij "minder beweging" staat de meter stil.</p>
+  </details>
+</div>
+
+
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>Zet apparaten in huis aan en zie de kWh-meter lopen. Reken met vermogen in W en kW, energie in kWh en joule, energiekosten, P = U × I, groepen en zekeringen en rendement met energiestroomdiagrammen. Voor havo/vwo ook windvermogen en spanning als energie per lading.</p>
+<p>Natuurkunde · Elektriciteit · beide</p>
+<p>Verwante onderdelen:</p>
+<ul><li><a href="../../natuurkunde/schakelingenlab/schakelingenlab.html">Schakelingen bouwen</a></li><li><a href="../../natuurkunde/schakelingenlab/practicum.html">Practicum elektriciteit</a></li><li><a href="../../natuurkunde/magnetismelab/index.html">Magnetisme</a></li><li><a href="../../techniek/elektromotorlab/index.html">Elektromotoren</a></li></ul>
+</details>
+<!-- /over-dit-onderdeel -->
+<script type="module">
+import * as K from './kern.js';
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const APP='energielab';
+const lees=(k,f)=>{try{return JSON.parse(localStorage.getItem(APP+'-'+k)||'null')??f;}catch(e){return f;}};
+const bewaar=(k,v)=>{try{localStorage.setItem(APP+'-'+k,JSON.stringify(v));}catch(e){}};
+const komma=K.komma;
+const INK='#16233b',VAK='#c2410c',GRIJS='#64748b',LICHT='#fde68a',NUT='#c2410c',VERLIES='#94a3b8';
+const svg=$('#beeld'),W=640,H=360;
+const MINDER=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let NIV=lees('niveau','gt');
+const isHV=()=>NIV==='hv';
+const f1=n=>Math.round(n*10)/10;
+function tekst(x,y,t,k=INK,a='middle',s=13,extra=''){return `<text x="${f1(x)}" y="${f1(y)}" text-anchor="${a}" font-size="${s}" fill="${k}" font-family="Atkinson Hyperlegible, sans-serif" ${extra}>${t}</text>`;}
+
+/* =====================================================================
+   HET BEELD
+   ===================================================================== */
+const STD={scene:'huis',aan:[],meter:true,stroom:null,verberg:false,in:false,nut:false,verlies:false,U:230,I:1,naam:null,lading:false,onbekend:[],v:8,d:40,klaar:false,uren:{}};
+let B={...STD};
+function zetBeeld(o){B={...STD,...o};tekenBeeld();}
+function tekenBeeld(){
+  ({huis:tekenHuis,stroom:tekenStroom,kring:tekenKring,wind:tekenWind})[B.scene]();
+  svg.classList.toggle('gepauzeerd',PAUZE);
+}
+
+/* ---------- huis met apparaten en kWh-meter ---------- */
+function icoon(id,x,y,aan){
+  const k=aan?VAK:GRIJS,v=aan?'#fff7ed':'#f8fafc',s=`stroke="${k}" stroke-width="2.2" fill="${v}"`;
+  const gloed=aan?`<circle cx="${x}" cy="${y}" r="30" fill="${LICHT}" opacity=".45"/>`:'';
+  const a=K.apparaat(id);
+  const vorm={
+    lamp:`<circle cx="${x}" cy="${y-6}" r="13" ${s}/><rect x="${x-6}" y="${y+6}" width="12" height="9" rx="2" ${s}/>`,
+    koker:`<path d="M${x-14} ${y+14} L${x-10} ${y-14} L${x+10} ${y-14} L${x+14} ${y+14} Z" ${s}/><path d="M${x+11} ${y-8} Q${x+22} ${y} ${x+13} ${y+8}" ${s} fill="none"/>`,
+    fohn:`<rect x="${x-16}" y="${y-12}" width="26" height="14" rx="7" ${s}/><rect x="${x-6}" y="${y+2}" width="8" height="14" rx="2" ${s}/>`,
+    tv:`<rect x="${x-18}" y="${y-13}" width="36" height="24" rx="3" ${s}/><path d="M${x-8} ${y+16} L${x+8} ${y+16}" stroke="${k}" stroke-width="2.2"/>`,
+    laptop:`<rect x="${x-14}" y="${y-12}" width="28" height="18" rx="2" ${s}/><path d="M${x-19} ${y+10} L${x+19} ${y+10}" stroke="${k}" stroke-width="3"/>`,
+    telefoon:`<rect x="${x-8}" y="${y-15}" width="16" height="28" rx="3" ${s}/>`,
+    was:`<rect x="${x-16}" y="${y-16}" width="32" height="32" rx="3" ${s}/><circle cx="${x}" cy="${y+2}" r="9" ${s}/>`,
+    magnetron:`<rect x="${x-18}" y="${y-12}" width="36" height="24" rx="3" ${s}/><rect x="${x-14}" y="${y-8}" width="20" height="16" rx="2" ${s}/>`,
+    stofzuiger:`<rect x="${x-14}" y="${y-4}" width="22" height="16" rx="6" ${s}/><path d="M${x+6} ${y-2} L${x+16} ${y-16}" stroke="${k}" stroke-width="2.5"/>`,
+  }[a.icoon];
+  return `<g>${gloed}${vorm}${tekst(x,y+34,a.naam,aan?INK:GRIJS,'middle',12,aan?'font-weight="700"':'')}${tekst(x,y+48,komma(a.P)+' W',aan?VAK:GRIJS,'middle',11.5)}</g>`;
+}
+let METER=lees('meter',0),laatst=null;
+function tekenHuis(){
+  let g=`<rect x="10" y="10" width="${W-20}" height="${H-20}" rx="12" fill="#f8fafc" stroke="#e2e8f0"/>`;
+  APPARATEN_ZICHT().forEach((a,i)=>{const kol=i%5,rij=Math.floor(i/5);g+=icoon(a.id,64+kol*96,92+rij*116,B.aan.includes(a.id));});
+  const P=B.aan.reduce((s,id)=>s+K.apparaat(id).P,0),I=K.stroom(P);
+  // meter rechtsboven
+  g+=`<rect x="520" y="22" width="104" height="${B.meter?96:0}" rx="8" fill="#fff" stroke="${INK}" stroke-width="2"/>`;
+  if(B.meter){
+    g+=tekst(572,42,'kWh-meter',GRIJS,'middle',11.5);
+    g+=`<rect x="530" y="50" width="84" height="28" rx="4" fill="${INK}"/>`;
+    g+=`<text id="meterstand" x="608" y="70" text-anchor="end" font-size="17" fill="#fde68a" font-family="Share Tech Mono, monospace">${METER.toFixed(2).replace('.',',')}</text>`;
+    g+=tekst(572,96,'1 s in beeld = 1 uur',GRIJS,'middle',10.5);
+    g+=tekst(572,110,B.klaar||!B.onbekend.length?`nu ${komma(P/1000)} kW`:'',INK,'middle',11.5,'font-weight="700"');
+  }
+  // groep van 16 A
+  const breed=360,geheim=B.onbekend.includes('I')&&!B.klaar,vol=geheim?0:Math.min(I/K.GROEP,1.25);
+  g+=tekst(40,H-56,'Groep (16 A)',INK,'start',13,'font-weight="700"');
+  g+=`<rect x="140" y="${H-70}" width="${breed}" height="18" rx="9" fill="#e2e8f0"/><rect x="140" y="${H-70}" width="${f1(breed*Math.min(vol,1))}" height="18" rx="9" fill="${I>K.GROEP&&!geheim?'#b3261e':VAK}"/>`;
+  g+=`<line x1="${140+breed}" y1="${H-76}" x2="${140+breed}" y2="${H-46}" stroke="${INK}" stroke-width="2"/>`;
+  g+=tekst(140+breed+8,H-56,B.onbekend.includes('I')&&!B.klaar?'? A':`${komma(I)} A`,I>K.GROEP?'#b3261e':INK,'start',13,'font-weight="700"');
+  if(I>K.GROEP&&!geheim)g+=tekst(320,H-26,'✗ Te veel stroom: de zekering slaat door.','#b3261e','middle',14,'font-weight="700"');
+  svg.innerHTML=g;
+  svg.setAttribute('aria-label',B.aan.length?`Aan: ${B.aan.map(id=>K.apparaat(id).naam).join(', ')}. Samen ${komma(P)} W.`:'Alle apparaten staan uit.');
+}
+const APPARATEN_ZICHT=()=>K.APPARATEN;
+function meterLoop(t){
+  if(laatst!=null&&!PAUZE&&!MINDER&&B.scene==='huis'&&B.meter){
+    const dt=Math.min(0.1,(t-laatst)/1000),P=B.aan.reduce((s,id)=>s+K.apparaat(id).P,0);
+    if(P>0){METER+=P/1000*dt;const el=$('#meterstand');if(el)el.textContent=METER.toFixed(2).replace('.',',');}
+  }
+  laatst=t;requestAnimationFrame(meterLoop);
+}
+requestAnimationFrame(meterLoop);
+setInterval(()=>bewaar('meter',METER),3000);
+$('#meterNul').onclick=()=>{METER=0;tekenBeeld();};
+
+/* ---------- energiestroomdiagram ---------- */
+function tekenStroom(){
+  const s=B.stroom,Ein=s.Ein||100,eta=s.eta,toon=k=>!B.verberg||B[k]||B.klaar;
+  const x0=40,x1=250,x2=600,yM=170,dik=150;
+  const dn=eta!=null&&(!B.verberg||B.klaar)?dik*eta/100:dik*0.5,dv=dik-dn;
+  let g='';
+  // invoer
+  g+=`<rect x="${x0}" y="${yM-dik/2}" width="${x1-x0}" height="${dik}" fill="#fde68a" stroke="${INK}" stroke-width="1.5"/>`;
+  g+=tekst((x0+x1)/2,yM-6,toon('in')?esc(s.in):'?',INK,'middle',14,'font-weight="700"');
+  if(eta!=null)g+=tekst((x0+x1)/2,yM+16,B.verberg&&!B.klaar?(s.Ein?komma(Ein)+' J':''):komma(Ein)+' J',INK,'middle',13);
+  // nuttig: rechtdoor naar boven
+  const yNb=yM-dik/2,yNo=yNb+dn;
+  g+=`<path d="M${x1} ${yNb} L${x2-60} ${yNb-30} L${x2} ${yNb-30} L${x2} ${yNo-30} L${x2-60} ${yNo-30} L${x1} ${yNo} Z" fill="${NUT}" opacity=".85"/>`;
+  // verlies: buigt naar beneden
+  const yVb=yNo,yVo=yM+dik/2;
+  g+=`<path d="M${x1} ${yVb} C${x1+160} ${yVb} ${x1+200} ${yVb+30} ${x1+230} ${yVb+90} L${x1+230+dv} ${yVb+90} C${x1+200+dv} ${yVo+10} ${x1+160} ${yVo} ${x1} ${yVo} Z" fill="${VERLIES}" opacity=".85"/>`;
+  // stroomstreepjes
+  for(let i=1;i<4;i++){const y=yNb+dn*i/4;g+=`<path d="M${x1} ${y} L${x2-60} ${y-30} L${x2} ${y-30}" stroke="#fff" stroke-width="2" fill="none" class="stroomlijn" opacity=".8"/>`;}
+  g+=tekst(x2-10,yNb-40,toon('nut')?esc(s.nut)+' (nuttig)':'? (nuttig)',NUT,'end',14,'font-weight="700"');
+  if(eta!=null)g+=tekst(x2-10,(yNb+yNo)/2-26,toon('getal')?`${komma(Ein*eta/100)} J · ${komma(eta)}%`:'?',INK,'end',13,'font-weight="700"');
+  g+=tekst(x1+240+dv/2,yVb+112,toon('verlies')?esc(s.verlies)+' (verlies)':'? (verlies)',GRIJS,'middle',14,'font-weight="700"');
+  if(eta!=null)g+=tekst(x1+240+dv/2,yVb+130,toon('getal')?`${komma(Ein*(100-eta)/100)} J · ${komma(100-eta)}%`:'?',GRIJS,'middle',13);
+  g+=tekst(W/2,30,esc(s.naam[0].toUpperCase()+s.naam.slice(1)),INK,'middle',17,'font-weight="700"');
+  svg.innerHTML=g;
+  svg.setAttribute('aria-label',`Energiestroomdiagram van ${s.naam}: ${toon('in')?s.in:'onbekende energie'} gaat erin${toon('nut')?`, ${s.nut} is nuttig`:''}${toon('verlies')?`, ${s.verlies} is verlies`:''}.`);
+}
+
+/* ---------- stroomkring ---------- */
+function tekenKring(){
+  const U=B.U,I=B.I,P=U*I,net=U>=100;
+  const verb=k=>B.onbekend.includes(k)&&!B.klaar;
+  let g='';
+  const L=110,R=530,T=90,O=270;
+  g+=`<rect x="${L}" y="${T}" width="${R-L}" height="${O-T}" fill="none" stroke="${INK}" stroke-width="3"/>`;
+  g+=`<rect x="${L}" y="${T}" width="${R-L}" height="${O-T}" fill="none" stroke="${VAK}" stroke-width="3" class="stroomlijn" style="animation-duration:${f1(Math.max(0.4,Math.min(4,1.6/Math.max(I,0.05)**0.5)))}s"/>`;
+  // bron
+  if(net)g+=`<rect x="${L-34}" y="${(T+O)/2-34}" width="68" height="68" rx="10" fill="#fff" stroke="${INK}" stroke-width="2.5"/><circle cx="${L-12}" cy="${(T+O)/2}" r="5" fill="${INK}"/><circle cx="${L+12}" cy="${(T+O)/2}" r="5" fill="${INK}"/>`;
+  else g+=`<rect x="${L-22}" y="${(T+O)/2-40}" width="44" height="80" rx="6" fill="#fff" stroke="${INK}" stroke-width="2.5"/><rect x="${L-8}" y="${(T+O)/2-48}" width="16" height="8" fill="${INK}"/>${tekst(L,(T+O)/2+6,'+',INK,'middle',22,'font-weight="700"')}`;
+  g+=tekst(L,O+36,net?'stopcontact':'batterij',GRIJS)+tekst(L,T-16,`U = ${komma(U)} V`,INK,'middle',15,'font-weight="700"');
+  // apparaat
+  const gl=Math.min(1,P/150);
+  g+=`<circle cx="${R}" cy="${(T+O)/2}" r="${30+gl*12}" fill="${LICHT}" opacity="${f1(0.15+0.6*gl)}"/><circle cx="${R}" cy="${(T+O)/2}" r="26" fill="#fff" stroke="${INK}" stroke-width="2.5"/><path d="M${R-18} ${(T+O)/2-18} L${R+18} ${(T+O)/2+18} M${R+18} ${(T+O)/2-18} L${R-18} ${(T+O)/2+18}" stroke="${INK}" stroke-width="2.5"/>`;
+  g+=tekst(R,O+36,esc(B.naam||'apparaat'),GRIJS);
+  g+=tekst(W/2,T-16,verb('I')?'I = ? A':`I = ${komma(I)} A`,VAK,'middle',15,'font-weight="700"');
+  g+=tekst(W/2,(T+O)/2+6,verb('P')?'P = ?':`P = U × I = ${komma(P)} W`.replace(' × ',K.maal(NIV)),INK,'middle',18,'font-weight="700"');
+  if(B.lading)g+=tekst(W/2,(T+O)/2+34,`Elke coulomb krijgt ${komma(U)} J energie.`,GRIJS,'middle',14);
+  if(net&&I>K.GROEP)g+=tekst(W/2,H-20,'✗ Meer dan 16 A: de zekering slaat door.','#b3261e','middle',14,'font-weight="700"');
+  svg.innerHTML=g;
+  svg.setAttribute('aria-label',`Stroomkring met een ${net?'stopcontact':'batterij'} van ${komma(U)} V${verb('I')?'':` en een stroom van ${komma(I)} A`}.`);
+}
+
+/* ---------- windmolen ---------- */
+function tekenWind(){
+  const v=B.v,d=B.d,A=Math.PI*(d/2)**2,P=K.windvermogen(K.RHO_LUCHT,A,v);
+  const cx=200,cy=150,r=Math.min(110,30+d*0.95);
+  let g='';
+  for(let i=0;i<5;i++){const y=60+i*55;g+=`<path d="M10 ${y} L${cx-r-12} ${y}" stroke="#93c5fd" stroke-width="2.5" class="stroomlijn" style="animation-duration:${f1(Math.max(0.3,4/v))}s"/>`;}
+  g+=`<path d="M${cx-6} ${cy} L${cx-10} ${H-30} L${cx+10} ${H-30} L${cx+6} ${cy}Z" fill="#e2e8f0" stroke="${INK}" stroke-width="2"/>`;
+  g+=`<g class="draai" style="--t:${f1(Math.max(0.6,24/v))}s">${[0,120,240].map(h=>`<path d="M${cx} ${cy} L${cx+6} ${cy-r} L${cx-6} ${cy-r} Z" fill="#fff" stroke="${INK}" stroke-width="2" transform="rotate(${h} ${cx} ${cy})"/>`).join('')}<circle cx="${cx}" cy="${cy}" r="${r}" fill="none"/></g>`;
+  g+=`<circle cx="${cx}" cy="${cy}" r="8" fill="${INK}"/>`;
+  g+=tekst(cx,H-12,`diameter ${komma(d)} m`,GRIJS);
+  // grafiek P(v)
+  const gx=390,gy=300,gw=220,gh=190,vmax=15,Pmax=K.windvermogen(K.RHO_LUCHT,A,vmax);
+  g+=`<path d="M${gx} ${gy-gh} L${gx} ${gy} L${gx+gw} ${gy}" stroke="${INK}" stroke-width="1.5" fill="none"/>`;
+  let pad='';for(let x=0;x<=vmax;x+=0.5){pad+=`${x?'L':'M'}${f1(gx+x/vmax*gw)} ${f1(gy-K.windvermogen(K.RHO_LUCHT,A,x)/Pmax*gh)} `;}
+  g+=`<path d="${pad}" stroke="${VAK}" stroke-width="2.5" fill="none"/>`;
+  const verb=B.onbekend.includes('P')&&!B.klaar;
+  if(!verb)g+=`<circle cx="${f1(gx+v/vmax*gw)}" cy="${f1(gy-P/Pmax*gh)}" r="6" fill="${VAK}"/>`;
+  g+=tekst(gx+gw,gy+18,'v (m/s)',GRIJS,'end',12)+tekst(gx-4,gy-gh-8,'P',GRIJS,'start',12);
+  g+=tekst(gx,40,`wind: ${komma(v)} m/s`,INK,'start',15,'font-weight="700"');
+  g+=tekst(gx,62,verb?'P = ?':`P = ${P>=1e6?komma(P/1e6)+' MW':P>=1000?komma(P/1000)+' kW':komma(P)+' W'}`,VAK,'start',15,'font-weight="700"');
+  svg.innerHTML=g;svg.setAttribute('aria-label',`Windmolen met wieken van ${komma(d)} m bij een wind van ${komma(v)} m/s.`);
+}
+
+/* ---------- bediening ---------- */
+let PAUZE=lees('pauze',false)||MINDER;
+function pauzeKnop(){$('#pauze').setAttribute('aria-pressed',String(PAUZE));$('#pauze').textContent=PAUZE?'Verder':'Pauzeren';svg.classList.toggle('gepauzeerd',PAUZE);}
+$('#pauze').onclick=()=>{PAUZE=!PAUZE;bewaar('pauze',PAUZE);pauzeKnop();};
+function legenda(items){$('#legenda').innerHTML=(items||[]).map(([k,t])=>`<span><i style="display:inline-block;width:16px;height:12px;background:${k};vertical-align:middle;margin-right:5px;border-radius:2px"></i>${t}</span>`).join('');}
+function caption(f,t){$('#caption').innerHTML=`<div class="f">${f}</div><div class="hand">${t}</div>`;}
+
+/* =====================================================================
+   TABBLADEN
+   ===================================================================== */
+let TAB='vrij';
+const zoek=new URLSearchParams(location.search);
+if(['oefen','vrij','uitleg'].includes(zoek.get('tab')))TAB=zoek.get('tab');
+document.querySelectorAll('nav.tabs button').forEach(b=>b.onclick=()=>{clearTimeout(SPEEL);TAB=b.dataset.tab;
+  document.querySelectorAll('nav.tabs button').forEach(x=>x.setAttribute('aria-selected',String(x===b)));render();});
+document.querySelector('nav.tabs').addEventListener('keydown',e=>{if(!['ArrowRight','ArrowLeft'].includes(e.key))return;
+  const bs=[...document.querySelectorAll('nav.tabs button')],i=bs.findIndex(b=>b.dataset.tab===TAB),n=bs[(i+(e.key==='ArrowRight'?1:bs.length-1))%bs.length];n.focus();n.click();});
+function render(){
+  document.body.classList.toggle('vraag-actief',TAB==='oefen'&&!!Q);
+  document.body.classList.toggle('vrij-actief',TAB==='vrij');
+  $('#score').hidden=!(TAB==='oefen'&&Q);
+  ({oefen:renderOefen,vrij:renderVrij,uitleg:renderUitleg})[TAB]();
+  $('#meterNul').hidden=B.scene!=='huis';
+}
+function nivKnoppen(){document.querySelectorAll('#niv button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.n===NIV)));}
+document.querySelectorAll('#niv button').forEach(b=>b.onclick=()=>{NIV=b.dataset.n;bewaar('niveau',NIV);nivKnoppen();R=null;Q=null;WS=0;
+  if(SCENES[V.i].min&&!K.vanaf(NIV,SCENES[V.i].min))V.i=0;render();});
+
+/* =====================================================================
+   VRIJ PROBEREN
+   ===================================================================== */
+const SCENES=[
+  {id:'huis',n:'Apparaten in huis',t:'Zet apparaten aan en uit. Kijk hoe snel de kWh-meter loopt en wat het per jaar kost.'},
+  {id:'stroom',n:'Energiestroom en rendement',t:'Kies een apparaat. Zie hoeveel energie nuttig is en hoeveel warmte wordt.'},
+  {id:'kring',n:'Spanning, stroom en vermogen',t:'Kies een spanning en verander de stroom. Het vermogen is P = U × I.'},
+  {id:'wind',n:'Windmolen',t:'Verander de windsnelheid en de grootte van de wieken.',min:'hv'},
+];
+let V=lees('vrij',null)||{};
+V={i:0,aan:['led','tv'],uren:{},keuze:'led',prijs:0.3,stroom:'gloei',Ein:1000,U:230,I:2,v:8,d:40,legUit:false,...V};
+{const i=SCENES.findIndex(s=>s.id===zoek.get('scene'));if(i>=0)V.i=i;}
+const uren=id=>V.uren[id]??K.apparaat(id).uren;
+function kiesScene(i){V.i=i;V.legUit=false;bewaar('vrij',V);renderVrij();}
+function renderVrij(){
+  const s=SCENES[V.i];
+  const zicht=SCENES.map((x,i)=>i).filter(i=>!SCENES[i].min||K.vanaf(NIV,SCENES[i].min));
+  let bed='';
+  if(s.id==='huis'){
+    const a=K.apparaat(V.keuze);
+    bed=`<p class="small">Tik op een apparaat om het aan of uit te zetten.</p>
+      <div class="apparaten" role="group" aria-label="Apparaten">${K.APPARATEN.map(x=>`<button type="button" class="chipbtn" data-app="${x.id}" aria-pressed="${V.aan.includes(x.id)}">${x.naam}</button>`).join('')}</div>
+      <div class="schuif"><label for="kiesapp">Gebruikstijd per dag instellen voor:</label><select id="kiesapp">${K.APPARATEN.map(x=>`<option value="${x.id}" ${x.id===V.keuze?'selected':''}>${x.naam}</option>`).join('')}</select></div>
+      <div class="schuif"><label for="suren">${a.naam}: <span class="waarde" id="surenw"></span> per dag</label><input type="range" id="suren" min="0" max="12" step="0.25"></div>
+      <div class="schuif"><label for="sprijs">Stel: stroom kost <span class="waarde" id="sprijsw"></span> per kWh</label><input type="range" id="sprijs" min="0.1" max="0.6" step="0.01"></div>`;
+  }
+  if(s.id==='stroom')bed=`<div class="schuif"><label for="kiesstroom">Apparaat</label><select id="kiesstroom">${K.STROMEN.map(x=>`<option value="${x.id}" ${x.id===V.stroom?'selected':''}>${x.naam}</option>`).join('')}</select></div>
+      <div class="schuif"><label for="sein">Energie erin: <span class="waarde" id="seinw"></span></label><input type="range" id="sein" min="100" max="5000" step="100"></div>
+      <p class="formule">${K.formule('rendement',NIV)}</p>`;
+  if(s.id==='kring')bed=`<div class="knoprij"><span class="seg" role="group" aria-label="Spanning">${[1.5,4.5,12,230].map(u=>`<button type="button" data-u="${u}" aria-pressed="${V.U===u}">${komma(u)} V</button>`).join('')}</span></div>
+      <div class="schuif"><label for="si">Stroomsterkte I: <span class="waarde" id="siw"></span></label><input type="range" id="si" min="0.1" max="${V.U>=100?20:6}" step="0.1"></div>
+      <p class="formule">${K.formule('elvermogen',NIV)}</p>`;
+  if(s.id==='wind')bed=`<div class="schuif"><label for="swv">Windsnelheid: <span class="waarde" id="swvw"></span></label><input type="range" id="swv" min="1" max="15" step="0.5"></div>
+      <div class="schuif"><label for="swd">Diameter van de wieken: <span class="waarde" id="swdw"></span></label><input type="range" id="swd" min="1" max="120" step="1"></div>
+      <p class="formule">P = ½ · ρ · A · v³</p><p class="small">Twee keer zo veel wind geeft 2³ = 8 keer zo veel vermogen.</p>`;
+  $('#left').innerHTML=`<section class="card"><div class="kop"><h2>Vrij proberen</h2>
+      <details class="info"><summary aria-label="Wat doe je hier?"><span aria-hidden="true">?</span></summary><div><p>De getallen zijn ronde voorbeeldwaarden. Echte apparaten verschillen. Kijk op het typeplaatje voor het echte vermogen.</p></div></details></div>
+    <p>Hier zijn geen opgaven en geen score. ${s.t}</p>
+    <div class="pick"><div class="picklabel">Kies een opstelling <span>(${zicht.length} opstellingen)</span></div>
+      <div class="pickrow"><button type="button" class="btn sec" id="vvor" aria-label="Vorige opstelling">←</button>
+        <select id="vkies" aria-label="Opstelling">${zicht.map(i=>`<option value="${i}" ${i===V.i?'selected':''}>${SCENES[i].n}</option>`).join('')}</select>
+        <button type="button" class="btn sec" id="vvol" aria-label="Volgende opstelling">→</button></div></div>
+    ${bed}
+    <div class="knoprij"><button type="button" class="btn sec" id="leguit">Leg uit</button></div>
+    <div class="fb info" id="vuitleg" aria-live="polite" ${V.legUit?'':'hidden'}></div>
+    <table class="status" id="vstatus"></table></section>`;
+  $('#vkies').onchange=e=>kiesScene(+e.target.value);
+  $('#vvor').onclick=()=>kiesScene(zicht[(zicht.indexOf(V.i)-1+zicht.length)%zicht.length]);
+  $('#vvol').onclick=()=>kiesScene(zicht[(zicht.indexOf(V.i)+1)%zicht.length]);
+  const L=$('#left');
+  L.querySelectorAll('[data-app]').forEach(b=>b.onclick=()=>{const id=b.dataset.app;V.aan=V.aan.includes(id)?V.aan.filter(x=>x!==id):[...V.aan,id];V.keuze=id;renderVrij();});
+  if($('#kiesapp'))$('#kiesapp').onchange=e=>{V.keuze=e.target.value;renderVrij();};
+  const schuif=(id,sleutel,f=x=>x)=>{const el=$(id);if(!el)return;el.value=typeof sleutel==='function'?sleutel():V[sleutel];el.oninput=e=>{f(+e.target.value);vrijBij();};};
+  schuif('#suren',()=>uren(V.keuze),x=>V.uren[V.keuze]=x);
+  schuif('#sprijs','prijs',x=>V.prijs=x);
+  schuif('#sein','Ein',x=>V.Ein=x);
+  schuif('#si','I',x=>V.I=x);
+  schuif('#swv','v',x=>V.v=x);
+  schuif('#swd','d',x=>V.d=x);
+  if($('#kiesstroom'))$('#kiesstroom').onchange=e=>{V.stroom=e.target.value;vrijBij();};
+  L.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{V.U=+b.dataset.u;V.I=V.U>=100?Math.min(V.I,20):Math.min(V.I,6);renderVrij();});
+  $('#leguit').onclick=()=>{V.legUit=!V.legUit;$('#vuitleg').hidden=!V.legUit;vrijBij();};
+  vrijBij();render2();
+}
+function render2(){$('#meterNul').hidden=B.scene!=='huis';}
+function vrijBij(){
+  const s=SCENES[V.i];bewaar('vrij',V);let rijen=[],cap=['',''],uit='';
+  if(s.id==='huis'){
+    const lijst=K.APPARATEN.map(a=>({...a,aan:V.aan.includes(a.id),uren:uren(a.id)})),h=K.huishouden(lijst);
+    zetBeeld({scene:'huis',aan:V.aan,klaar:true});
+    $('#surenw').textContent=K.komma(uren(V.keuze))+' uur';$('#sprijsw').textContent=K.euro(V.prijs);
+    rijen=[['Vermogen samen',`${komma(h.P)} W = ${komma(h.P/1000)} kW`],['Stroom (230 V)',`${komma(h.I)} A${h.teVeel?' ✗ meer dan 16 A':''}`],['Energie per dag',`${komma(h.dag)} kWh`],['Energie per jaar',`${komma(h.jaar)} kWh`],['Kosten per jaar',K.euro(h.jaar*V.prijs)]];
+    cap=[`${komma(h.P)} W aan`,h.P?`De meter loopt ${komma(h.P/1000)} kWh per uur.`:'Zet een apparaat aan.'];
+    const a=K.apparaat(V.keuze);
+    uit=`Het <b>vermogen</b> zegt hoeveel energie per seconde een apparaat gebruikt. De ${a.naam} heeft ${komma(a.P)} W: ${komma(a.P)} J per seconde. In ${komma(uren(a.id))} uur gebruikt hij ${K.formule('energie',NIV).replace('E = ','')} = ${komma(a.P/1000)} kW${K.maal(NIV)}${komma(uren(a.id))} h = <b>${komma(K.kwh(a.P,uren(a.id)))} kWh</b>. Per jaar kost dat ${K.euro(K.kwh(a.P,uren(a.id))*365*V.prijs)}.`;
+    legenda([]);
+  }
+  if(s.id==='stroom'){
+    const st=K.STROMEN.find(x=>x.id===V.stroom);
+    zetBeeld({scene:'stroom',stroom:{...st,Ein:V.Ein},klaar:true});$('#seinw').textContent=komma(V.Ein)+' J';
+    rijen=[['Energie erin',`${komma(V.Ein)} J ${st.in}`],['Nuttig',`${komma(V.Ein*st.eta/100)} J ${st.nut}`],['Verlies',`${komma(V.Ein*(100-st.eta)/100)} J ${st.verlies}`],['Rendement',`${st.eta}%`]];
+    cap=[`${st.naam}: ${st.eta}%`,`Van elke 100 J wordt ${st.eta} J ${st.nut}.`];
+    uit=`Energie gaat nooit verloren: wat erin gaat, komt er ook uit. Alleen is niet alles <b>nuttig</b>. Bij een ${st.naam.toLowerCase()} wordt ${st.eta}% ${st.nut}; de rest wordt warmte. Het <b>rendement</b> is ${komma(V.Ein*st.eta/100)}${K.deel(NIV)}${komma(V.Ein)} × 100% = ${st.eta}%. Dit zijn voorbeeldwaarden.`;
+    legenda([[NUT,'nuttig'],[VERLIES,'verlies (warmte)']]);
+  }
+  if(s.id==='kring'){
+    zetBeeld({scene:'kring',U:V.U,I:V.I,naam:V.U>=100?'apparaat':'lampje',lading:isHV(),klaar:true});$('#siw').textContent=komma(V.I)+' A';
+    const P=V.U*V.I;rijen=[['Spanning U',`${komma(V.U)} V`],['Stroomsterkte I',`${komma(V.I)} A`],['Vermogen P',`${komma(P)} W`]];
+    if(isHV())rijen.push(['Lading per seconde',`${komma(V.I)} C`],['Energie per coulomb',`${komma(V.U)} J`]);
+    cap=[`P = ${komma(P)} W`,V.U>=100&&V.I>K.GROEP?'Meer dan 16 A: de zekering slaat door.':'Meer stroom of meer spanning geeft meer vermogen.'];
+    uit=`Het vermogen is spanning maal stroomsterkte: P = ${komma(V.U)}${K.maal(NIV)}${komma(V.I)} = <b>${komma(P)} W</b>.${isHV()?` Spanning is energie per lading: elke coulomb krijgt ${komma(V.U)} J. Er gaan ${komma(V.I)} C per seconde, dus ${komma(P)} J per seconde.`:''}${V.U>=100?' Een groep in de meterkast kan 16 A aan. Bij 230 V is dat 3680 W.':''}`;
+    legenda([[VAK,'stroom']]);
+  }
+  if(s.id==='wind'){
+    zetBeeld({scene:'wind',v:V.v,d:V.d,klaar:true});$('#swvw').textContent=komma(V.v)+' m/s';$('#swdw').textContent=komma(V.d)+' m';
+    const A=Math.PI*(V.d/2)**2,P=K.windvermogen(K.RHO_LUCHT,A,V.v);
+    rijen=[['Oppervlakte A',`${komma(A)} m²`],['Vermogen van de wind',`${komma(P)} W`]];
+    cap=['Windvermogen','Het vermogen groeit met v³: de grafiek loopt steil op.'];
+    uit=`P = ½ · ρ · A · v³ = ½ · ${komma(K.RHO_LUCHT)} · ${komma(A)} · ${komma(V.v)}³ = <b>${komma(P)} W</b>. Een windmolen kan niet alles hiervan omzetten: het rendement is altijd minder dan 100%.`;
+    legenda([[VAK,'P bij deze windsnelheid']]);
+  }
+  $('#vstatus').innerHTML=rijen.map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('');
+  caption(cap[0],cap[1]);if(V.legUit)$('#vuitleg').innerHTML=uit;render2();
+}
+
+/* =====================================================================
+   UITLEG
+   ===================================================================== */
+const WALK=[
+  {t:'Energie omzetten',p:'Een apparaat zet energie om. Een ledlamp krijgt <b>elektrische energie</b> en maakt <b>licht</b>. Een deel wordt ook warmte.',b:{scene:'stroom',stroom:{...K.STROMEN[1],Ein:100}}},
+  {t:'Energie gaat niet verloren',p:'Wat erin gaat, komt er ook uit. Een deel is <b>nuttig</b>, de rest wordt meestal <b>warmte</b>. Die warmte noemen we verlies.',b:{scene:'stroom',stroom:{...K.STROMEN[0],Ein:100}}},
+  {t:'Vermogen',p:'Het <b>vermogen</b> P zegt hoeveel energie per seconde een apparaat gebruikt. De eenheid is <b>watt</b> (W): 1 W = 1 J per seconde. 1 kW = 1000 W.',b:{scene:'huis',aan:['waterkoker','led']}},
+  {t:'Energie: E = P × t',p:'Hoe langer een apparaat aan staat, hoe meer energie het gebruikt. <b>E = P × t</b>. Met P in W en t in s krijg je joule (J).',b:{scene:'huis',aan:['tv']}},
+  {t:'De kilowattuur',p:'Thuis meet de meter in <b>kWh</b>. Reken dan met P in kW en t in uur. Een apparaat van 1 kW dat 1 uur aan staat, gebruikt 1 kWh.',b:{scene:'huis',aan:['waterkoker']}},
+  {t:'kWh en joule',min:'kb',p:'1 kWh = 1000 W × 3600 s = <b>3 600 000 J</b> (3,6 MJ). Van kWh naar J: maal 3 600 000. Van J naar kWh: gedeeld door 3 600 000.',b:{scene:'huis',aan:['waterkoker']}},
+  {t:'Energiekosten',p:'Je betaalt per kWh. <b>Kosten = energie in kWh × prijs per kWh</b>. Voorbeeld: 2 kWh × € 0,30 = € 0,60.',b:{scene:'huis',aan:['wasmachine']}},
+  {t:'P = U × I',p:'Het vermogen hangt af van de <b>spanning</b> U (in volt) en de <b>stroomsterkte</b> I (in ampère): <b>P = U × I</b>. Een waterkoker van 2200 W op 230 V: I = 2200 : 230 = 9,6 A.',b:{scene:'kring',U:230,I:9.6,naam:'waterkoker'}},
+  {t:'Groepen en zekeringen',min:'kb',p:'In de meterkast zitten groepen. Een groep kan bijvoorbeeld <b>16 A</b> aan. Zet je te veel tegelijk aan, dan wordt de stroom te groot en slaat de zekering door.',b:{scene:'huis',aan:['waterkoker','wasmachine','stofzuiger']}},
+  {t:'Rendement',p:'Het <b>rendement</b> η zegt welk deel nuttig is. Een elektromotor maakt van 1000 J er 800 J beweging van: η = 800 : 1000 × 100% = 80%.',b:{scene:'stroom',stroom:{...K.STROMEN[2],Ein:1000}}},
+  {t:'Spanning is energie per lading',min:'hv',p:'Een spanning van 1 V betekent: elke coulomb lading krijgt 1 J. <b>U = ΔE / Q</b>. Met I coulomb per seconde geeft dat P = U · I joule per seconde.',b:{scene:'kring',U:12,I:2,naam:'lampje',lading:true}},
+  {t:'Windvermogen',min:'hv',p:'De wind heeft vermogen <b>P = ½ · ρ · A · v³</b>. Omdat v tot de derde macht staat, geeft twee keer zoveel wind acht keer zoveel vermogen.',b:{scene:'wind',v:8,d:80}},
+];
+let WS=Math.max(0,(+zoek.get('stap')||1)-1),SPEEL=null;
+const walk=()=>WALK.filter(w=>!w.min||K.vanaf(NIV,w.min));
+const metNiv=t=>NIV==='bb'?t:t.replace(/ × /g,' · ').replace(/ : /g,' / ');
+function renderUitleg(){
+  const L=walk();if(WS>=L.length)WS=0;const w=L[WS];
+  $('#left').innerHTML=`<section class="card walk"><h2>Stap voor stap</h2>
+    <div class="wprog">Stap ${WS+1} van ${L.length}<span class="wdots">${L.map((_,i)=>`<button type="button" aria-label="Stap ${i+1}" class="${i<WS?'done':''} ${i===WS?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
+    <div class="wstep"><h3>${WS+1}. ${metNiv(w.t)}</h3><p>${metNiv(w.p)}</p></div>
+    <div class="actions"><button type="button" class="btn sec" id="wvor" ${WS===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${WS===L.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">▶ Speel alles af</button></div></section>
+    <section class="card"><h2>Formules</h2>
+      <p class="formule">${K.formule('energie',NIV)}</p><p class="formule">${K.formule('elvermogen',NIV)}</p><p class="formule">${K.formule('rendement',NIV)}</p>
+      <p class="small">Binas ${K.BINAS.energie[NIV]} (energie), ${K.BINAS.elvermogen[NIV]} (P = U${K.maal(NIV)}I), ${K.BINAS.rendement[NIV]} (rendement).${K.vanaf(NIV,'kb')?' 1 kWh = 3 600 000 J.':''}</p></section>`;
+  const ga=i=>{clearTimeout(SPEEL);WS=i;toonStap();renderUitleg();};
+  $('#wvor').onclick=()=>ga(WS-1);$('#wvol').onclick=()=>ga(WS+1);
+  $('#left').querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>ga(+b.dataset.w));
+  $('#wspeel').onclick=()=>{ga(0);const door=()=>{if(WS<walk().length-1)SPEEL=setTimeout(()=>{if(TAB!=='uitleg')return;WS++;toonStap();renderUitleg();door();},PAUZE?600000:6000);};door();};
+  toonStap();
+}
+function toonStap(){const w=walk()[WS];zetBeeld({...w.b,klaar:true});legenda(w.b.scene==='stroom'?[[NUT,'nuttig'],[VERLIES,'verlies (warmte)']]:[]);caption(metNiv(w.t),metNiv(w.p).replace(/<[^>]+>/g,''));render2();}
+document.addEventListener('keydown',e=>{if(TAB!=='uitleg'||e.target.closest('input,select,textarea,[role=tab]'))return;
+  if(e.key==='ArrowRight'&&$('#wvol')&&!$('#wvol').disabled)$('#wvol').click();if(e.key==='ArrowLeft'&&$('#wvor')&&!$('#wvor').disabled)$('#wvor').click();});
+
+/* =====================================================================
+   OEFENEN
+   ===================================================================== */
+const ROUND_LEN=6,MASTER=5,SUPPORT=['full','medium','none'],SUP_LABEL={full:'Met hulp',medium:'Minder hulp',none:'Zelfstandig'};
+let PROG=lees('voortgang',{}),R=null,Q=null;
+const sleutel=id=>NIV+':'+id;
+function renderOefen(){
+  if(R&&R.klaar)return renderResultaat();
+  if(Q)return renderVraag();
+  const LV=K.levelsVoor(NIV),next=LV.find(l=>!PROG[sleutel(l.id)]?.mastered)||LV.at(-1);
+  zetBeeld({scene:'huis',aan:['led','tv','laptop'],klaar:true});legenda([]);caption('Energie en vermogen','Kies een onderdeel. Het beeld hoort bij de vraag.');
+  $('#left').innerHTML=`<section class="card"><h2>Leerpad <span class="nivtag">${K.NIVEAUS.find(n=>n.id===NIV).naam}</span></h2>
+    <p class="hand">Werk van boven naar beneden. Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder. Maak je een fout, dan krijg je weer meer hulp.</p>
+    <ol class="path">${LV.map((l,i)=>{const p=PROG[sleutel(l.id)]||{};return `<li class="${p.mastered?'mastered':''} ${l===next?'next':''}">
+      <span class="lvnum">${p.mastered?'✓':i+1}</span>
+      <div class="lvtxt"><strong>${l.titel}</strong><span class="small">${l.desc}</span><span class="ex">${l.ex}</span></div>
+      <div class="lvact"><button type="button" class="btn ${l===next?'':'sec'}" data-start="${l.id}">Start</button><span class="small">${p.mastered?'beheerst':p.best?`beste: ${p.best} van ${ROUND_LEN}`:'nog niet gedaan'}</span></div></li>`;}).join('')}</ol>
+    <p class="small">Je voortgang blijft bewaard in deze browser, per niveau.</p></section>`;
+  $('#left').querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>startRonde(b.dataset.start));
+}
+function startRonde(id){R={level:id,i:0,goed:0,fout:0,hints:0,support:'full',streak:0,res:[]};nieuweVraag();}
+function nieuweVraag(){Q=K.maakVraag(R.level,NIV);Q.stap=0;Q.fout=false;zetBeeld(vraagBeeld());legenda([]);caption(Q.groot||Q.tag,Q.prompt);render();}
+function vraagBeeld(){
+  const b={...Q.beeld};
+  // wat de leerling moet uitrekenen, staat niet in het beeld
+  const onbekend=[];if(Q.tag==='P berekenen')onbekend.push('P');if(Q.tag==='I berekenen'||Q.tag==='groep van 16 A')onbekend.push('I');if(Q.tag==='windvermogen')onbekend.push('P');
+  const o={...b,onbekend,meter:b.meter??false};
+  if(b.scene==='huis'&&['vergelijken','betekenis','W → kW','kW → W'].includes(Q.tag))o.meter=false;
+  for(let i=0;i<Q.stap;i++)Object.assign(o,Q.stappen[i].toon||{});
+  if(Q.stap>=Q.stappen.length)Object.assign(o,{klaar:true,verberg:false});
+  return o;
+}
+function supportDots(){const i=SUPPORT.indexOf(R.support);return `<span class="sup" title="Hoeveel hulp je krijgt">${[0,1,2].map(k=>`<i class="${k<=2-i?'on':''}"></i>`).join('')} ${SUP_LABEL[R.support]}</span>`;}
+function hint(t){if(!t||R.support==='none')return '';
+  if(R.support==='medium')return `<div><button class="link hintbtn" type="button" data-hint>Hint</button><p class="hand" hidden>${esc(t)}</p></div>`;
+  return `<p class="hand">${esc(t)}</p>`;}
+const toonAntw=st=>st.euro?K.euro(st.antwoord):`${komma(st.antwoord)}${st.eenheid?' '+st.eenheid:''}`;
+function renderVraag(){
+  const L=K.levelsVoor(NIV).find(l=>l.id===R.level);
+  let html=`<div class="qhead"><span>${L.titel} · vraag ${R.i+1} van ${ROUND_LEN}</span><span class="tag">${esc(Q.tag)}</span>${supportDots()}<span class="grow"></span><button type="button" class="link" id="stop">Stoppen</button></div>
+    <div class="prompt"><div class="ask">${esc(Q.prompt)}</div>${Q.groot?`<div class="big" style="font-size:clamp(1.3rem,3.4vw,1.9rem)">${esc(Q.groot)}</div>`:''}</div>`;
+  Q.stappen.forEach((st,i)=>{if(i>Q.stap)return;const klaar=i<Q.stap;
+    html+=`<section class="card step ${klaar?'done':''}"><h3><span class="num">${i+1}</span>${esc(st.vraag)}</h3>${!klaar?hint(st.hint):''}`;
+    if(st.soort==='keuze')html+=`<div class="choices">${st.opties.map((t,k)=>`<button type="button" class="choice ${klaar&&t===st.goed?'ok':''}" data-k="${k}" ${klaar?'disabled':''}>${esc(t)}</button>`).join('')}</div>`;
+    if(st.soort==='getal')html+=klaar?`<p><b>${toonAntw(st)}</b> ✓</p>`:`<form class="inrow" data-f="${i}"><label class="small" for="in${i}" style="width:100%">Jouw antwoord${st.euro?' (in euro)':st.eenheid?` (in ${st.eenheid})`:''}:</label><input id="in${i}" inputmode="decimal" autocomplete="off"><button class="btn">Controleer</button></form>`;
+    html+=`<div class="fb" id="fb${i}" aria-live="polite"></div></section>`;});
+  html+='<div id="nextwrap"></div>';
+  $('#left').innerHTML=html;
+  $('#stop').onclick=()=>{R=null;Q=null;render();};
+  $('#left').querySelectorAll('[data-hint]').forEach(b=>b.onclick=()=>{b.nextElementSibling.hidden=false;b.remove();R.hints++;});
+  const st=Q.stappen[Q.stap];if(!st)return;
+  if(st.soort==='keuze')$('#left').querySelectorAll('.choice[data-k]').forEach(b=>b.onclick=()=>{
+    const t=st.opties[+b.dataset.k];
+    if(t===st.goed)stapGoed();else{b.classList.add('no');b.disabled=true;Q.fout=true;const fb=$('#fb'+Q.stap);fb.className='fb bad';fb.innerHTML=`<b>Niet goed.</b> ${esc(st.hint||'')} Kies opnieuw.`;}
+  });
+  if(st.soort==='getal')$(`[data-f="${Q.stap}"]`).onsubmit=e=>{e.preventDefault();
+    const x=K.leesGetal($('#in'+Q.stap).value),fb=$('#fb'+Q.stap);
+    if(!Number.isFinite(x)){fb.className='fb hint';fb.textContent='Vul een getal in. Gebruik een komma voor decimalen.';return;}
+    if(K.klopt(x,st.antwoord,st.rel)){stapGoed();return;}
+    Q.fout=true;fb.className='fb bad';
+    const a=st.antwoord;
+    const tip=[[1000,'Let op de eenheden: W of kW?'],[1/1000,'Let op de eenheden: W of kW?'],[3600,'Let op: uur of seconde?'],[1/3600,'Let op: uur of seconde?'],[60,'Let op: minuten of seconden?'],[1/60,'Let op: minuten of seconden?'],[3.6e6,'Let op: kWh of joule?'],[1/3.6e6,'Let op: kWh of joule?'],[100,'Let op: rendement in procenten, maal 100%.'],[0.01,'Let op: rendement in procenten.']]
+      .find(([f])=>K.klopt(x,a*f,0.03));
+    const omgedraaid=a&&K.klopt(x,1/a,0.03)||K.klopt(x*a,1,0.03);
+    fb.innerHTML=`<b>Niet goed.</b> ${tip?tip[1]:omgedraaid?'Heb je de breuk omgedraaid?':''} ${R.support==='none'?'':esc(st.hint)}`;
+  };
+}
+function stapGoed(){
+  Q.stap++;zetBeeld(vraagBeeld());
+  if(Q.stap<Q.stappen.length){renderVraag();const fb=$('#fb'+(Q.stap-1));fb.className='fb good';fb.innerHTML='<b>Goed!</b>';return;}
+  const schoon=!Q.fout;R.res.push({ok:schoon,t:Q.samen});schoon?R.goed++:R.fout++;
+  const melding=adapt(schoon);renderVraag();
+  const fb=$('#fb'+(Q.stappen.length-1));fb.className='fb good';fb.innerHTML=`<b>Goed!</b> ${esc(metNiv(Q.samen))}`;
+  caption('Opgelost',metNiv(Q.samen));
+  const laatste=R.i===ROUND_LEN-1;
+  $('#nextwrap').innerHTML=`${melding}<div class="actions" style="margin-top:10px"><button class="btn" id="verder">${laatste?'Bekijk je resultaat':'Volgende vraag →'}</button></div>`;
+  $('#verder').onclick=()=>{R.i++;if(R.i>=ROUND_LEN){R.klaar=true;Q=null;bewaarRonde();render();}else nieuweVraag();};$('#verder').focus();
+  $('#score').textContent=`${R.goed} van ${R.i+1} foutloos`;
+}
+function adapt(schoon){
+  const i=SUPPORT.indexOf(R.support);
+  if(schoon){R.streak++;const nodig=R.support==='full'?2:3;if(i<2&&R.streak>=nodig){R.support=SUPPORT[i+1];R.streak=0;return `<div class="fb good">Goed bezig! Bij de volgende vraag krijg je minder hulp: <b>${SUP_LABEL[R.support]}</b>.</div>`;}}
+  else{R.streak=0;if(i>0){R.support=SUPPORT[i-1];return `<div class="fb info">Bij de volgende vraag krijg je weer meer hulp: <b>${SUP_LABEL[R.support]}</b>.</div>`;}}
+  return '';
+}
+function bewaarRonde(){const k=sleutel(R.level),p=PROG[k]||{};p.best=Math.max(p.best||0,R.goed);if(R.goed>=MASTER)p.mastered=true;PROG[k]=p;bewaar('voortgang',PROG);}
+function renderResultaat(){
+  $('#score').textContent='';
+  $('#left').innerHTML=`<section class="card"><h2>Resultaat</h2>
+    <div class="sumgrid"><div><b>${R.goed}</b>goed</div><div><b>${R.fout}</b>met een fout</div><div><b>${R.hints}</b>hints</div></div>
+    ${R.goed>=MASTER?`<div class="fb good"><b>Onderdeel beheerst.</b> Ga verder met het volgende onderdeel.</div>`:`<div class="fb bad"><b>Nog niet gehaald:</b> je hebt ${MASTER} van de ${ROUND_LEN} vragen foutloos nodig. Oefen dit onderdeel nog een keer.</div>`}
+    <ul class="reslist">${R.res.map(r=>`<li><span class="mk ${r.ok?'ok':'no'}">${r.ok?'✓':'✗'}</span>${esc(metNiv(r.t))}</li>`).join('')}</ul>
+    <div class="actions"><button class="btn" id="terug">Naar het leerpad</button></div></section>`;
+  $('#terug').onclick=()=>{R=null;render();};
+}
+
+/* ---------- start ---------- */
+if(zoek.has('selftest'))window.__energie={Q:()=>Q};
+nivKnoppen();pauzeKnop();
+document.querySelectorAll('nav.tabs button').forEach(x=>x.setAttribute('aria-selected',String(x.dataset.tab===TAB)));
+render();
+</script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>
