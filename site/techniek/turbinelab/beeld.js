@@ -1,11 +1,11 @@
 import {bearing, bolt, chart, flow, label, motor, pipe, repeat, shaft, text, blue, cyan, green, orange} from '../machines/beeld.js';
 
 const blade = (x,y,h,w,turn,color='staal') => `<path d="M${x-w/2} ${y} Q${x+w/2} ${y-h*.63} ${x+turn} ${y-h} L${x+turn+w*.55} ${y-h*.98} Q${x+w} ${y-h*.42} ${x+w/2} ${y}Z" fill="url(#${color})" stroke="#264257" stroke-width="1.3"/>`;
-function stages(xs,heights,t,axis=185) {
+function stages(xs,heights,t,axis=185,reaction=false) {
   return xs.map((x,i)=>{
     const h=heights[i];
     const shimmer=0.73+0.27*Math.cos(2*Math.PI*t+i*0.8)**2;
-    return `<g>${blade(x-13,axis,h,9,-11,'koper')}${blade(x+6,axis,h*shimmer,11,10)}${blade(x+10,axis,-h*shimmer,11,4)}
+    return `<g>${blade(x-13,axis,h,9,-11,'koper')}${blade(x+6,axis,h*shimmer,reaction?14:11,reaction?17:10)}${blade(x+10,axis,-h*shimmer,reaction?14:11,reaction?12:4)}
       ${blade(x-12,axis,-h,9,-11,'koper')}<ellipse cx="${x+3}" cy="${axis}" rx="7" ry="17" fill="url(#staal)" stroke="#344d65" stroke-width="1.4"/>
     </g>`;
   }).join('');
@@ -18,7 +18,7 @@ export function steamView(p,r,t,v) {
     <path d="${walls}" fill="url(#snede)" stroke="#30495d" stroke-width="4" filter="url(#diepte)"/>
     <path d="M92 159 Q234 142 424 93 V263 Q236 218 92 208Z" fill="${v.overlay==='Temperatuur'?'url(#heet)':'url(#water)'}" stroke="#30495d" stroke-width="2"/>
     ${shaft(66,185,468,22)}${bearing(92,185,21)}${bearing(433,185,26)}
-    ${stages([151,219,293,373],[30,42,55,72],t)}
+    ${stages([151,219,293,373],[30,42,55,72],t,185,p.type==='Reactie')}
     ${motor(479,135,105)}
     ${repeat(10,i=>bolt(108+i*34,145-i*5.9,4))}
     ${repeat(8,i=>bolt(130+i*37,218+i*5.5,4))}
@@ -34,12 +34,14 @@ export function gasView(p,r,t,v,mode='gas') {
   const turboFan = mode==='jet'&&p.type==='Turbofan';
   const propeller = mode==='prop';
   const spinning = p.flow>0;
+  const stationary=mode==='gas';
   const casing='M63 104 Q100 97 136 109 L249 130 L289 101 Q336 90 374 119 L444 133 L570 113 L593 139 V218 L559 242 L439 223 L372 237 Q333 265 281 243 L247 221 L134 249 Q95 259 63 254 Z';
   const fan=(x,yy,span)=>`<g transform="translate(${x} ${yy}) rotate(${360*t})">
     ${repeat(7,i=>`<path d="M4 -7 Q22 -14 22 ${-span} Q9 ${-span-3} 4 ${-span+5} L-4 -9Z" transform="rotate(${i*360/7})" fill="url(#staal)" stroke="#30495d" stroke-width="1.4"/>`)}
     ${bearing(0,0,10)}</g>`;
   return `<ellipse cx="320" cy="292" rx="240" ry="12" fill="#e1e9f1"/>
     ${turboFan?`<path d="M72 70 Q112 62 185 74 L520 84 L602 102 V251 L533 273 L185 283 Q110 287 72 271Z" fill="url(#gietwerk)" stroke="#30495d" stroke-width="3"/><path d="M78 83 L544 94 L601 113 V239 L543 258 L78 262Z" fill="#e3f5fc" stroke="#577388" stroke-width="2"/>`:''}
+     ${stationary?pipe('M480 204 V290 H606',28,'#ffd3b1'):''}
     <path d="${casing}" fill="url(#snede)" stroke="#253e54" stroke-width="3" filter="url(#diepte)"/>
     <path d="M72 119 Q119 108 148 126 L253 146 L289 116 Q333 110 371 132 L443 146 L570 131 L590 145 V209 L562 224 L439 207 L371 224 Q329 251 287 231 L250 204 L142 234 Q105 243 72 241Z" fill="url(#water)" stroke="#405871" stroke-width="2"/>
     <path d="M253 146 L288 117 Q333 110 371 132 L443 146 L570 131 L590 145 V209 L562 224 L439 207 L371 224 Q329 251 287 231 L250 204Z" fill="url(#heet)" opacity="${v.overlay==='Temperatuur'?1:0.72}"/>
@@ -49,15 +51,16 @@ export function gasView(p,r,t,v,mode='gas') {
     ${stages([155,181,207,232],[49,42,33,27],t,180)}${stages([385,414,444],[35,43,49],t,180)}
     ${turboFan?fan(95,179,73):''}
     ${propeller?`${fan(44,179,102)}<rect x="57" y="152" width="56" height="55" rx="10" fill="url(#gietwerk)" stroke="#30495d" stroke-width="2"/>${bearing(77,179,15)}`:''}
-    ${mode==='gas'?motor(493,153,87):''}
-    ${v.flow&&spinning?flow('M76 136 Q165 138 250 157 Q305 147 355 152 Q465 153 580 145',t,blue,2.3)+flow('M259 204 Q309 212 354 205 Q465 199 585 210',t,orange,2.4):''}
+    ${stationary?motor(506,134,88):''}
+    ${v.flow&&spinning?flow('M76 136 Q165 138 250 157 Q305 147 352 152',t,blue,2.3)+flow(stationary?'M259 204 Q309 212 354 205 H480 V290 H595':'M259 204 Q309 212 354 205 Q465 199 585 210',t,orange,2.4):''}
     ${v.flow&&spinning&&turboFan?flow('M83 94 Q303 83 549 104 H608',t,cyan)+flow('M83 257 Q325 272 551 245 H608',t,cyan):''}
     ${v.flow&&spinning&&propeller?flow('M11 92 Q52 80 94 93 H175',t,cyan)+flow('M11 270 Q52 286 94 272 H175',t,cyan):''}
     ${label(propeller?'Propeller':turboFan?'Fan':'Luchtinlaat',54,49,turboFan?95:propeller?43:91,137)}
     ${label('Compressor',172,71,206,151)}${label('Verbrandingskamer',305,38,331,133,'middle')}
     ${label('Turbinetrappen',449,72,413,148)}${label(mode==='gas'?'Generator':'Uitlaat',602,57,554,171,'end')}
     ${label(propeller?'Reductiekast':'Gedeelde as',187,333,propeller?91:285,184)}
-    ${turboFan?label('Bypasslucht',498,328,464,251):''}`;
+    ${turboFan?label('Bypasslucht',498,328,464,251):''}
+    ${stationary?label('Uitlaat',602,331,579,290,'end'):''}`;
 }
 
 export function waterView(p,r,t,v) {
@@ -79,7 +82,7 @@ export function waterView(p,r,t,v) {
     <path d="M193 140 Q272 116 433 133 V198 Q419 219 399 229 L409 302 H239 L246 230 Q211 222 194 198Z" fill="url(#water)" stroke="#30495d" stroke-width="2"/>
     ${shaft(313,156,22,17)}<rect x="309" y="59" width="24" height="150" rx="5" fill="url(#staal)" stroke="#30495d" stroke-width="2"/>
     ${bearing(320,102,19)}
-    ${axial?`<g transform="translate(321 189) rotate(${t*360})">${repeat(4,i=>`<path d="M-7 -4 Q-4 -32 18 -59 Q37 -60 49 -46 Q39 -25 6 8Z" transform="rotate(${i*90})" fill="url(#staal)" stroke="#30495d" stroke-width="2"/>`)}${bearing(0,0,15)}</g>`:`<g transform="translate(322 188) rotate(${t*360})"><circle r="58" fill="url(#staal)" stroke="#30495d" stroke-width="2"/>${repeat(11,i=>`<path d="M5 -57 Q41 -48 9 -15 L-5 -19 Q13 -40 -4 -57Z" transform="rotate(${i*360/11})" fill="url(#gietwerk)" stroke="#30495d" stroke-width="1.5"/>`)}${bearing(0,0,17)}</g>`}
+    ${axial?`<g transform="translate(321 189) rotate(${t*360})">${repeat(4,i=>`<path d="M-7 -4 Q-4 -32 18 -59 Q${20+p.blade*0.17} -60 ${30+p.blade*0.19} -46 Q${25+p.blade*0.14} -25 6 8Z" transform="rotate(${i*90})" fill="url(#staal)" stroke="#30495d" stroke-width="2"/>`)}${bearing(0,0,15)}</g>`:`<g transform="translate(322 188) rotate(${t*360})"><circle r="58" fill="url(#staal)" stroke="#30495d" stroke-width="2"/>${repeat(11,i=>`<path d="M5 -57 Q41 -48 9 -15 L-5 -19 Q13 -40 -4 -57Z" transform="rotate(${i*360/11})" fill="url(#gietwerk)" stroke="#30495d" stroke-width="1.5"/>`)}${bearing(0,0,17)}</g>`}
     ${repeat(5,i=>`<path d="M${211+i*53} 138 q${p.blade/5-8} 11 13 25" stroke="#687f93" stroke-width="5"/>`)}
     ${v.flow&&active?(axial?flow('M322 42 V112 Q266 144 274 184 Q278 212 286 289',t)+flow('M323 112 Q374 142 369 190 V290',t,cyan):flow('M54 103 H150 Q177 103 199 140 Q220 185 276 185 Q324 192 324 291',t)+flow('M209 137 Q403 107 411 161 Q417 185 365 187 Q327 192 330 292',t,cyan)):''}
     ${label(axial?'Axiale instroom':'Spiraalhuis',65,61,axial?315:174,110)}${label('Leidschoepen',208,74,229,149)}
