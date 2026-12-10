@@ -59,6 +59,17 @@ export function placeOutdoor(s,id,x,y,rotation=0){
  if(!instance||!fitsOutdoor(s,instance,x,y,rotation))throw Error('Hier past het buitenobject niet. Blijf binnen geschikte kavels en maak de plek vrij.');
  const target=instance.projectId?s.estate.projects.find(p=>p.id===instance.projectId):s.inventory.find(i=>i.id===id);target.placement={roomId:OUTSIDE,x,y,rotation};
 }
+export function rotateOutdoor(s,id,rotation){
+ const items=outdoorItems(s),instance=items.find(i=>i.id===id),position=instance?.placement;
+ if(!position)throw Error('Dit buitenobject is nog niet geplaatst.');
+ const pond=bridgePond(items,instance)?.placement,vertical=position.rotation%2===1;
+ if(!pond||vertical===(rotation%2===1))return placeOutdoor(s,id,position.x,position.y,rotation);
+ // Na een kwartslag ligt de linkerbovenhoek elders. Bewaar welke twee
+ // van de drie tegels het brugdek volgt op de nieuwe as.
+ const lane=vertical?position.x-pond.x:position.y-pond.y;
+ const x=vertical?pond.x-1:pond.x+lane,y=vertical?pond.y+lane:pond.y-1;
+ return placeOutdoor(s,id,x,y,rotation);
+}
 export function storeOutdoor(s,id){
  const item=s.inventory.find(i=>i.id===id);
  if(!item||!product(item.catalogId)?.locations.includes('outdoor'))throw Error('Onbekend buitenobject.');

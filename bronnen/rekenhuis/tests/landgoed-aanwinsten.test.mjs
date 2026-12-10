@@ -8,7 +8,7 @@ import {simulate} from '../../../site/wiskunde/rekenhuis/results.mjs';
 import {reward} from '../../../site/wiskunde/rekenhuis/rewards.mjs';
 import {buy} from '../../../site/wiskunde/rekenhuis/shop.mjs';
 import {fits,place} from '../../../site/wiskunde/rekenhuis/world.mjs';
-import {bridgePond,fitsOutdoor,placeOutdoor,storeOutdoor} from '../../../site/wiskunde/rekenhuis/estate.mjs';
+import {bridgePond,fitsOutdoor,placeOutdoor,rotateOutdoor,storeOutdoor} from '../../../site/wiskunde/rekenhuis/estate.mjs';
 import {orderedDrawables} from '../../../site/wiskunde/rekenhuis/estate-renderer.mjs';
 import {resolveVisual} from '../../../site/wiskunde/rekenhuis/visual-resolver.mjs';
 
@@ -101,8 +101,14 @@ test('lange boogbrug: vier draairichtingen, vrije steunpunten, één brug per vi
    assert.throws(()=>placeOutdoor(game,pond.id,12,13));
    assert.throws(()=>storeOutdoor(game,pond.id),/brug eerst/);
    assert.throws(()=>placeOutdoor(game,bridge.id,x,y,nextRotation));
-   placeOutdoor(game,bridge.id,nextX,nextY,nextRotation);
-   placeOutdoor(game,bridge.id,x,y,(rotation+2)%4);
+   placeOutdoor(game,obstacle.id,nextX,nextY);
+   const beforeRotation={...bridge.placement};
+   assert.throws(()=>rotateOutdoor(game,bridge.id,nextRotation));
+   assert.deepEqual(bridge.placement,beforeRotation);
+   storeOutdoor(game,obstacle.id);
+   rotateOutdoor(game,bridge.id,nextRotation);
+   assert.deepEqual(bridge.placement,{...beforeRotation,x:nextX,y:nextY,rotation:nextRotation});
+   rotateOutdoor(game,bridge.id,(rotation+2)%4);
    assert.deepEqual(importGame(exportGame(game)),game);
    const crossing={x,y,width:vertical?2:5,depth:vertical?5:2};
    const drawables=[
