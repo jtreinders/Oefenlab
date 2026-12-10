@@ -174,7 +174,8 @@ with tempfile.TemporaryDirectory(prefix='oefenlab-over-') as temp:
     tool = [sys.executable, str(repo/'tools/over_onderdeel.py')]
     assert subprocess.run(tool + ['--check'], capture_output=True).returncode == 0
     od = repo/'site/onderdelen.js'
-    od.write_text(od.read_text().replace('Edel of onedel?', 'Edel of niet edel?', 1))
+    # Het blok gebruikt de volledige omschrijving (zoektekst), niet de korte tegeltekst.
+    od.write_text(od.read_text().replace('Edel of onedel? Laat metalen corroderen en bescherm ze, reken', 'Edel of niet edel? Laat metalen corroderen en bescherm ze, reken', 1))
     r = subprocess.run(tool + ['--check'], capture_output=True, text=True)
     assert r.returncode == 1 and 'scheikunde/metalen/index.html' in r.stdout, r.stdout
     assert subprocess.run(tool, capture_output=True).returncode == 0
