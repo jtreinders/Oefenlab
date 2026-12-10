@@ -1,0 +1,14 @@
+// Gegenereerd door bronnen/rekenhuis/bouw-browser.py; wijzig de .mjs-bron.
+// Originelen uit de feestfigurenproef, zonder herschaling van de 2:1-rasterankers.
+// De ondergrenzen en grootte horen bij het transparant uitgesneden frame.
+const rijen=[
+  ["feest-kerstman","Kerstman",38,{"0":{"href":"assets/feestfiguren/kerstman-0.webp","size":{"width":47.33491439619455,"height":90.75245656649713},"anchor":{"x":28.400995336432725,"y":62.447774529882075}},"1":{"href":"assets/feestfiguren/kerstman-1.webp","size":{"width":42.4381991138296,"height":95.32272416337109},"anchor":{"x":18.934012457193816,"y":67.99738518322903}},"2":{"href":"assets/feestfiguren/kerstman-2.webp","size":{"width":47.33491439619455,"height":92.71114267944311},"anchor":{"x":18.934012457193816,"y":65.71225138479204}},"3":{"href":"assets/feestfiguren/kerstman-3.webp","size":{"width":42.4381991138296,"height":87.16153202609617},"anchor":{"x":23.50428005406777,"y":61.141983787918086}}}],
+  ["feest-sint","Sinterklaas",42,{"0":{"href":"assets/feestfiguren/sint-0.webp","size":{"width":50.968264104666154,"height":107.43310571081591},"anchor":{"x":30.980754229482514,"y":75.08848775104933}},"1":{"href":"assets/feestfiguren/sint-1.webp","size":{"width":45.72153103506817,"height":107.68295014270153},"anchor":{"x":19.737754794629687,"y":79.08599866121922}},"2":{"href":"assets/feestfiguren/sint-2.webp","size":{"width":50.968264104666154,"height":111.68046105287142},"anchor":{"x":19.987599226515307,"y":85.83179832213091}},"3":{"href":"assets/feestfiguren/sint-3.webp","size":{"width":45.72153103506817,"height":100.43746161801859},"anchor":{"x":25.983865591770147,"y":74.58879888727809}}}],
+  ["feest-piet","Roetveegpiet met pakjeszak",38,{"0":{"href":"assets/feestfiguren/piet-0.webp","size":{"width":50.822957145448264,"height":100.68092143370448},"anchor":{"x":24.76818911354116,"y":72.80078191196318}},"1":{"href":"assets/feestfiguren/piet-1.webp","size":{"width":38.27805000195154,"height":103.57590000528064},"anchor":{"x":19.94322482758088,"y":74.40910334061661}},"2":{"href":"assets/feestfiguren/piet-2.webp","size":{"width":50.822957145448264,"height":96.17762143347488},"anchor":{"x":26.0548462564639,"y":71.19246048330976}},"3":{"href":"assets/feestfiguren/piet-3.webp","size":{"width":37.95638571622086,"height":101.00258571943516},"anchor":{"x":18.33490339892745,"y":69.58413905465633}}}]
+];
+export const feestfiguren=Object.freeze(rijen.map(([id,name,price,exact])=>Object.freeze({
+ id,name,price,width:1,depth:1,height:Math.round(Math.max(...Object.values(exact).map(v=>v.size.height))),
+ style:'seizoenen',category:'seizoendecoratie',kind:'furniture',locations:['indoor'],layer:'furniture',assetVersion:9,
+ rotations:[0,1,2,3],variants:['standaard'],
+ visual:{exact,views:[0,1,2,3].map(r=>exact[r].href),size:exact[0].size,anchor:exact[0].anchor}
+})));

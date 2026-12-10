@@ -1,6 +1,7 @@
 import './landgoed-projectaanwinsten.test.mjs';
 import './landgoed-aanwinsten.test.mjs';
 import './winkelreferenties.test.mjs';
+import './feestfiguren.test.mjs';
 import './parkeren.test.mjs';
 import './landgoed-kwaliteit.test.mjs';
 import './collecties.test.mjs';
