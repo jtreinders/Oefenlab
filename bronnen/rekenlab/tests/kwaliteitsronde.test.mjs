@@ -332,3 +332,31 @@ test('Spreidingsvragen wisselen welke reeks breder is en kunnen verschillende me
   }
   assert.equal(uitkomsten.size, 4);
 });
+
+test('Uit dezelfde twee grafieken volgen zowel het snijpunt als een prijsverschil elders', () => {
+  for (const variant of ['snijpunt','voor-en-na']) {
+    const q = generate({skillId:'rk.b.015', variant, tier:5, seed:9});
+    const [a,b] = q.data.verbandbeeld.reeksen.map(r => r.punten);
+    const at = variant === 'snijpunt' ? a.findIndex((p,i) => p.y === b[i].y) : Number(q.prompt.match(/bij (\d+) uur/)[1]);
+    const raw = variant === 'snijpunt'
+      ? {tijd:a[at].x,kosten:a[at].y}
+      : {tarief:a[at].y < b[at].y ? 'A' : 'B',verschil:Math.abs(a[at].y-b[at].y)};
+    assert.equal(check(q,raw).correct,true);
+  }
+});
+
+test('Een periodieke grafiek ondersteunt voorspellingen meerdere cycli verder', () => {
+  const q = generate({skillId:'rk.b.019', variant:'voorspellen', tier:5, seed:8});
+  const punten = q.data.verbandbeeld.reeksen[0].punten;
+  const t = Number(q.prompt.match(/t = (\d+)/)[1]);
+  const tweedeStart = punten.find((p,i) => i>0 && p.y===punten[0].y).x;
+  assert.ok(t > punten.at(-1).x + tweedeStart);
+  assert.equal(check(q,{waarde:punten.find(p => p.x === t % tweedeStart).y}).correct,true);
+});
+
+test('Bij dezelfde gegevens kunnen twee verschillende diagramvormen passen', () => {
+  const q = Array.from({length:24},(_,seed) => generate({skillId:'rk.b.024', variant:'passend', tier:5, seed}))
+    .find(vraag => vraag.prompt.includes('temperatuur'));
+  assert.equal(check(q,{eerste:'Lijndiagram',tweede:'Tabel'}).correct,true);
+  assert.equal(check(q,{eerste:'Lijndiagram',tweede:'Lijndiagram'}).correct,false);
+});

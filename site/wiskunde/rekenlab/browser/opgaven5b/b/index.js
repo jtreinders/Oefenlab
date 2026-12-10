@@ -104,6 +104,22 @@ const gegevensweergave = kandidaat('rk.b.024', ['passend', 'ongeschikt'], (tier,
     ['Een leerling wil zien hoe de waterhoogte elk uur verandert.', 'Lijndiagram', 'De volgorde van de tijdstippen maakt de verandering zichtbaar.'],
   ];
   const lijst = ['Tabel', 'Staafdiagram', 'Lijndiagram', 'Cirkeldiagram'];
+  if (herzien && tier >= 4 && variant === 'passend') {
+    const paren = [
+      ['Een club telt het aantal leden per team.', 'aantallen tussen teams vergelijken', 'Staafdiagram', 'het aandeel van ieder team van alle leden tonen', 'Cirkeldiagram'],
+      ['Een lab noteert de temperatuur elke minuut.', 'de verandering door de tijd volgen', 'Lijndiagram', 'de exacte temperatuur per minuut terugvinden', 'Tabel'],
+      ['Een enquête heeft per leerling precies één gekozen vervoermiddel.', 'het aandeel van elk vervoermiddel van alle antwoorden tonen', 'Cirkeldiagram', 'de aantallen per vervoermiddel naast elkaar vergelijken', 'Staafdiagram'],
+      ['Een winkel noteert verkochte fietsen per maand.', 'de exacte verkoop in elke maand opzoeken', 'Tabel', 'de verandering van de verkoop door het jaar volgen', 'Lijndiagram'],
+    ];
+    const [context, taakA, vormA, taakB, vormB] = kies(trek, paren);
+    const hint = 'Kijk per doel wat het belangrijkst is. Wil je iets opzoeken, vergelijken, een verloop zien of een deel van het geheel tonen?';
+    return {
+      prompt: `${context} Welke weergave past het best bij elk doel? Kies apart voor beide doelen.`,
+      velden: [keuze('eerste', taakA, hint, shuffle(lijst, trek)), keuze('tweede', taakB, hint, shuffle(lijst, trek))],
+      oplossingen: {eerste: vormA, tweede: vormB}, hints: [hint], signalen: [variant],
+      uitleg: `Gebruik een ${vormA.toLowerCase()} om ${taakA} en een ${vormB.toLowerCase()} om ${taakB}.`,
+    };
+  }
   if (variant === 'passend') {
     const [context, ideaal, reden] = voorbeelden[trek(0, Math.min(voorbeelden.length - 1, 3 + tier))];
     const hint = 'Bedenk of het om precieze opzoekwaarden, categorieën, tijd of delen van een totaal gaat.';
