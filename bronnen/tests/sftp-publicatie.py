@@ -257,6 +257,20 @@ class Tests(unittest.TestCase):
         self.assertEqual(sleep.call_count, len(p.PAUZES))
         # samen hooguit enkele minuten wachten, binnen de 30 minuten van de job
         self.assertLessEqual(sum(p.PAUZES), 10 * 60)
+    def test_onbereikbaar_gemeld_voor_nieuwe_computer(self):
+        env = {'PUBLICATIE_MODUS': 'publiceren', 'DEPLOY_CONFIRM': 'PUBLICEREN', 'DEPLOY_PATH': '/httpdocs'}
+        with tempfile.TemporaryDirectory() as tmp:
+            uit = Path(tmp) / 'output'
+            with patch.dict(os.environ, {**env, 'GITHUB_OUTPUT': str(uit)}), patch.object(p, 'verbind_en_publiceer', side_effect=EOFError), patch.object(p.time, 'sleep'):
+                with self.assertRaises(SystemExit):
+                    p.main()
+            self.assertEqual(uit.read_text(), 'onbereikbaar=true\n')
+            uit.unlink()
+            # een inlogfout is geen reden voor een nieuwe computer
+            with patch.dict(os.environ, {**env, 'GITHUB_OUTPUT': str(uit)}), patch.object(p, 'verbind_en_publiceer', side_effect=paramiko.AuthenticationException()), patch.object(p.time, 'sleep'):
+                with self.assertRaises(SystemExit):
+                    p.main()
+            self.assertFalse(uit.exists())
         with patch.dict(os.environ, env), patch.object(p, 'verbind_en_publiceer', side_effect=[EOFError(), None]) as connect, patch.object(p.time, 'sleep'):
             p.main()
             self.assertEqual(connect.call_count, 2)

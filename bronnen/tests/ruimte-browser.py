@@ -47,24 +47,27 @@ with sync_playwright() as pw:
   for card in page.locator('.kaart').all():
    card.scroll_into_view_if_needed();expect(card.locator('.typering')).to_be_visible()
    assert card.evaluate('(n)=>n.scrollWidth<=n.clientWidth+2')
-  actual=page.locator('.niveau-label').all_text_contents()
-  # Schooltype en bouw vervangen de leerjaarlabels; toets de volledige catalogus.
+  # Besluit JT 10-12-2026: een gekleurd label per niveau; bouw alleen als die beperkt is (apart label).
   catalogus=page.evaluate('window.ONDERDELEN')
-  school={'vmbo':'Vmbo','havo/vwo':'Havo/vwo','beide':'Vmbo · havo/vwo'}
-  bouw={'onderbouw':'Onderbouw','bovenbouw':'Bovenbouw','beide':'Onderbouw · bovenbouw'}
-  verwacht=[label for o in catalogus for label in [school.get(o.get('schooltype')),bouw.get(o.get('bouw'))] if label]
+  school={'vmbo':['Vmbo'],'havo':['Havo'],'vwo':['Vwo'],'havo/vwo':['Havo','Vwo'],'beide':['Alle niveaus'],'hoger':['Hoger onderwijs']}
+  bouw={'onderbouw':['Onderbouw'],'bovenbouw':['Bovenbouw']}
+  def niveaus(o):return school.get(o.get('schooltype'),[])+(['Hoger onderwijs'] if o.get('hogeronderwijs') is True and o.get('schooltype')!='hoger' else [])
+  actual=page.locator('.niveau-label').all_text_contents()
+  verwacht=[label for o in catalogus for label in niveaus(o)]
   assert sorted(actual)==sorted(verwacht),(actual,verwacht)
+  assert sorted(page.locator('.bouw-label').all_text_contents())==sorted(l for o in catalogus for l in bouw.get(o.get('bouw'),[]))
   assert page.locator('.app-card').count()==len(catalogus)
   for o in catalogus:
    # Titels zijn niet meer uniek over vakken (bijv. Meervoud bij Engels, Frans en Duits): zoek op bestand én titel.
    card=page.locator('.app-card').filter(has=page.get_by_role('link',name=o['titel'],exact=True).and_(page.locator(f'a[href="{o["bestand"]}"]')))
    # Eén app kan bewust bij twee vakken staan (bijv. Elektromotoren): verwacht één kaart per vermelding.
    assert card.count()==sum(1 for x in catalogus if x['bestand']==o['bestand'] and x['titel']==o['titel']),o['titel']
-   assert card.first.locator('.niveau-label').all_text_contents()==[label for label in [school.get(o.get('schooltype')),bouw.get(o.get('bouw'))] if label],o['titel']
+   assert card.first.locator('.niveau-label').all_text_contents()==niveaus(o),o['titel']
+   assert card.first.locator('.bouw-label').all_text_contents()==bouw.get(o.get('bouw'),[]),o['titel']
   for label in page.locator('.niveau-label').all():expect(label).to_be_visible()
   assert page.evaluate('document.documentElement.scrollWidth')<=width+2
   shot('start-'+str(width))
- print('PASS volledige catalogus met afzonderlijke schooltype- en bouwlabels gerenderd op desktop en mobiel',flush=True)
+ print('PASS volledige catalogus met niveau- en bouwlabels gerenderd op desktop en mobiel',flush=True)
  page.set_viewport_size({'width':1280,'height':900})
  for path in ['natuurkunde/reflections.html','natuurkunde/reflections-en.html','natuurkunde/reflections-kleur.html','natuurkunde/reflections-kleur-en.html','scheikunde/meetlab.html','natuurkunde/schakelingenlab/schakelingenlab.html','natuurkunde/schakelingenlab/practicum.html']:
   go(path);assert page.locator('[data-view="3d"]').count()==0,path

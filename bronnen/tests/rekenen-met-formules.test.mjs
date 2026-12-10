@@ -475,3 +475,97 @@ test('warmte uitwisselen: Q_op = Q_af in drie stappen, eindtemperatuur alleen vw
   // de afgeleide formules staan niet als losse regel op de formulekaart
   for(const f of ['warmteAf','warmteOp','mengTe'])assert.equal(K.FORMULES[f].afgeleid,true);
 });
+
+test('straling en kernfysica: halveringstijd, dosis, foton, Wien en E = m · c²',()=>{
+  for(const f of ['halvering','dosis','foton','wien','massaEnergie']){assert.equal(K.beschikbaar(f,'gt'),false);assert.equal(K.beschikbaar(f,'havo'),true);}
+  // kolommen uit Binas 7 tabel 35E1–E3
+  for(const f of ['halvering','dosis','foton','wien'])assert.equal(K.isExamen(f,'havo'),true,f);
+  assert.equal(K.isExamen('massaEnergie','havo'),false);assert.equal(K.isExamen('massaEnergie','vwo'),true);
+  // constanten uit tabel 7A
+  assert.equal(K.constante('planck','havo').w,6.62607015e-34);
+  assert.equal(K.constante('wien','vwo').w,2.897771955e-3);
+  assert.deepEqual(K.tokens('N = N<sub>0</sub> · (½)<sup>n</sup>','halvering').filter(t=>t.t==='sym').map(t=>t.key),['Nk','N0','nh']);
+  assert.deepEqual(K.tokens('n = t / t<sub>½</sub>','halveringen').filter(t=>t.t==='sym').map(t=>t.key),['nh','t','th']);
+  assert.deepEqual(K.tokens('H = w<sub>R</sub> · D','dosisEq').filter(t=>t.t==='sym').map(t=>t.key),['Hd','wR','Dd']);
+  assert.deepEqual(K.tokens('E<sub>f</sub> = h · f','foton').filter(t=>t.t==='sym').map(t=>t.key),['Ef','hP','f']);
+  assert.deepEqual(K.tokens('T = k<sub>W</sub> / λ<sub>max</sub>','wienwet').filter(t=>t.t==='sym').map(t=>t.key),['T','kW','lmax']);
+  assert.deepEqual(K.tokens('E = m · c²','massaEnergie').filter(t=>t.t==='sym').map(t=>t.key),['E','m','cl']);
+  // drie halveringstijden: een achtste over
+  assert.ok(K.dichtbij(K.FORMULES.halvering.los.Nk({N0:8e12,nh:3}),1e12,1e-9));
+  // ketens
+  const ketens=new Set();
+  for(let i=0;i<300;i++)for(const f of ['halvering','dosis','foton'])ketens.add(K.maakVraag(f,'vwo').keten.map(s=>s.f).join('>'));
+  for(const k of ['halveringen>halvering','halveringen>activiteitHalf','dosis>dosisEq','golf>foton','foton>golf'])assert.ok(ketens.has(k),k);
+  // grote getallen als macht van tien in de tekst
+  assert.equal(K.nl(2.4e15),'2,4 · 10¹⁵');
+  assert.equal(K.leesGetal('2,4 · 10¹⁵'),2.4e15);
+  // Wien rekent in kelvin, niet in graden Celsius
+  for(let i=0;i<30;i++){const q=K.maakVraag('wien','havo',{onb:'lmax'});assert.ok(!q.omreken.some(o=>o.naar==='°C'),K.vraagTekst(q));}
+});
+
+test('vwo-formules voor velden, straling en golven',()=>{
+  const fams=['lorentz','coulomb','versnellen','stefan','kwadraat','tralie','staand'];
+  for(const f of fams){assert.equal(K.beschikbaar(f,'gt'),false,f);assert.equal(K.isExamen(f,'vwo'),true,f);assert.equal(K.isExamen(f,'havo'),false,f);}
+  // constanten uit tabel 7A en 7B
+  assert.equal(K.constante('coulomb','vwo').w,8.987551792e9);
+  assert.equal(K.constante('elading','vwo').w,1.602176634e-19);
+  assert.equal(K.constante('melektron','vwo').w,9.1093837015e-31);
+  assert.equal(K.constante('stefan','vwo').w,5.670374419e-8);
+  const sym=(v,f)=>K.tokens(v,f).filter(t=>t.t==='sym').map(t=>t.key);
+  assert.deepEqual(sym('F<sub>L</sub> = B · q · v','lorentzQ'),['FL','Bm','qd','v']);
+  assert.deepEqual(sym('F<sub>el</sub> = f · q · Q / r²','coulombwet'),['Fel','fC','qd','Ql','r']);
+  assert.deepEqual(sym('P<sub>bron</sub> = σ · A · T⁴','stefanwet'),['Pb','sigma','A','T']);
+  assert.deepEqual(sym('λ = d · sin α<sub>n</sub> / n','tralie'),['lam','dt','an','no']);
+  assert.deepEqual(sym('λ = 4 · l / (2 · n − 1)','staandHalf'),['lam','l','no']);
+  // zon: ongeveer 1,4 kW/m² bij de aarde
+  assert.ok(K.dichtbij(K.FORMULES.kwadratenwet.los.Iw({Pb:K.FORMULES.stefanwet.los.Pb({sigma:5.670374419e-8,A:6.09e18,T:5800}),ra:1.496e11}),1390,0.02));
+  // 100 V versnelt een elektron tot ongeveer 5,9 · 10⁶ m/s
+  assert.ok(K.dichtbij(Math.sqrt(2*K.FORMULES.elEnergie.los.dEel({qd:1.602176634e-19,U:100})/9.1093837015e-31),5.93e6,0.01));
+  const ketens=new Set();
+  for(let i=0;i<300;i++)for(const f of ['versnellen','stefan','staand','foton'])ketens.add(K.maakVraag(f,'vwo').keten.map(s=>s.f).join('>'));
+  for(const k of ['elEnergie>kinetisch','stefanwet>kwadratenwet','staand>golf','staandHalf>golf','fotonLam'])assert.ok(ketens.has(k),k);
+  // het tralie geeft altijd een bestaand maximum
+  for(let i=0;i<300;i++){const q=K.maakVraag('tralie','vwo');assert.ok(Number.isFinite(q.antwoord),K.vraagTekst(q));}
+});
+
+test('rest havo/vwo: flux, doppler, spanning, debiet en warmtestroom (► havo), slinger en Archimedes',()=>{
+  for(const f of ['flux','doppler','spanning'])assert.deepEqual([K.isExamen(f,'havo'),K.isExamen(f,'vwo')],[false,true],f);
+  // ► in Binas: debiet en warmtestroom alleen havo
+  for(const f of ['debiet','warmtestroom'])assert.deepEqual([K.isExamen(f,'havo'),K.isExamen(f,'vwo')],[true,false],f);
+  for(const f of ['slinger','archimedes'])assert.deepEqual([K.isExamen(f,'havo'),K.isExamen(f,'vwo')],[false,false],f);
+  for(const f of ['flux','doppler','spanning','debiet','warmtestroom','slinger','archimedes'])assert.equal(K.beschikbaar(f,'gt'),false,f);
+  const sym=(v,f)=>K.tokens(v,f).filter(t=>t.t==='sym').map(t=>t.key);
+  assert.deepEqual(sym('Φ = B · A','flux'),['Phi','Bm','A']);
+  assert.deepEqual(sym('v = Δλ / λ · c','doppler'),['v','dlam','lam','cl']);
+  assert.deepEqual(sym('U = ΔE / Q','spanningDef'),['U','dE','Ql']);
+  assert.deepEqual(sym('Q = ΔV / Δt','debietV'),['Qd','V','t']);
+  assert.deepEqual(sym('P = λ · A · ΔT / d','warmtestroom'),['P','lw','A','dT','dk']);
+  // de bestaande ΔE-tokens blijven werken
+  assert.deepEqual(sym('W<sub>tot</sub> = ΔE<sub>k</sub>','arbeidEk'),['Wtot','dEk']);
+  // klok met een slinger van 0,994 m: T = 2,00 s
+  assert.ok(K.dichtbij(K.FORMULES.slinger.los.Tt({l:0.994,g:9.81}),2.0,0.005));
+  // Archimedes gebruikt de dichtheid uit Binas tabel 11
+  for(let i=0;i<20;i++){const q=K.maakVraag('archimedes','havo');assert.ok(K.binasWaarden(q).some(b=>b.voor==='rho'&&b.tabel==='tabel 11'));}
+  // debiet: L/min goed omgerekend
+  assert.ok(K.dichtbij(K.naarSI(6,'L/min'),1e-4,1e-9));
+});
+
+test('impulsbehoud, gaswet, condensator en smeltwarmte (kolom overige)',()=>{
+  for(const f of ['impulsbehoud','gaswet','condensator','smelten']){assert.equal(K.beschikbaar(f,'gt'),false,f);assert.equal(K.isExamen(f,'vwo'),false,f);}
+  assert.equal(K.constante('gas','havo').w,8.31446261815324);
+  const sym=(v,f)=>K.tokens(v,f).filter(t=>t.t==='sym').map(t=>t.key);
+  assert.deepEqual(sym('v<sub>2</sub> = m<sub>1</sub> · v<sub>1</sub> / m<sub>2</sub>','behoudUit'),['v2','ma','v1','mb']);
+  assert.deepEqual(sym('p = n · R · T / V','gaswet'),['p','nmol','Rg','T','V']);
+  assert.deepEqual(sym('E = ½ · C · U²','condEnergie'),['Ec','Cc','U']);
+  assert.deepEqual(sym('Q<sub>s</sub> = r<sub>s</sub> · m','smelten'),['Qs','rs','m']);
+  // de warmte-opgaven gebruiken m₁ en m₂ nog steeds voor hun eigen grootheden
+  assert.deepEqual(sym('Q<sub>af</sub> = m<sub>1</sub> · c<sub>1</sub> · (T<sub>1</sub> − T<sub>e</sub>)','warmteAf'),['Qaf','m1','c1','T1','Te']);
+  // 1 mol bij 273,15 K en 1,01325 · 10⁵ Pa: ongeveer 22,4 L
+  assert.ok(K.dichtbij(K.FORMULES.gaswet.los.V({nmol:1,Rg:8.31446261815324,T:273.15,p:1.01325e5}),0.02241,0.001));
+  // impulsbehoud: alleen positieve snelheden, samen verder is langzamer
+  for(let i=0;i<100;i++){const q=K.maakVraag('impulsbehoud','vwo',{onb:'v'});assert.ok(q.antwoord>0);const v1=q.data.find(d=>d.g==='v1');assert.ok(q.antwoord<v1.w,K.vraagTekst(q));}
+  // smeltwarmte van ijs uit tabel 11
+  const q=K.maakVraag('smelten','havo');assert.ok(K.binasWaarden(q).some(b=>b.voor==='rs'&&b.w===334e3&&b.tabel==='tabel 11'));
+  // gaswet: een fietsband heeft een paar bar, een ballon iets meer dan 1 bar
+  for(let i=0;i<50;i++){const q=K.maakVraag('gaswet','vwo',{onb:'p'});const pa=K.naarSI(q.antwoord,q.gevraagd.e);assert.ok(pa>0.9e5&&pa<2.2e7,K.vraagTekst(q));}
+});

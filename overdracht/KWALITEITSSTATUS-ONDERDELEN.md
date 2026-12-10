@@ -2,14 +2,25 @@
 
 Het [centrale kwaliteitsregister](KWALITEITSREGISTER.md) bevat per onderdeel het actuele advies, de beoordelingsgrond en de eerstvolgende actie. De [JSON-versie](kwaliteitsregister.json) is de bron voor de Markdown-weergave. GitHub Issues blijft de werkvoorraad. Het register legt kwaliteitsbevindingen en verwijzingen naar dat werk vast.
 
-## Vier statussen
+## Twee statussen op de tegel (besluit JT 10-12-2026)
 
-| Status | Waarde in `site/onderdelen.js` | Voorwaarden |
+| Status | Waarde in `site/onderdelen.js` | Betekenis |
+| --- | --- | --- |
+| In ontwikkeling | `ontwikkeling` | Het onderdeel is nog niet op kwaliteitsniveau. Er kan leerinhoud of functionaliteit ontbreken, of de inhoud is nog niet gecontroleerd. Nieuwe labs starten hier. |
+| Zonder label | veld weglaten | Het onderdeel is op kwaliteitsniveau. JT haalt het label *In ontwikkeling* er zelf af. |
+
+Proefversie en Bèta worden niet meer getoond. Op 10-12-2026 zijn alle Bèta-labs, alle Rekenlab-onderdelen en de meeste proefversies zonder label verdergegaan. Negen tegels met een proefversie zijn *In ontwikkeling* geworden: Proefjes en de twee Examentrainers (prioriteit P1 in het register) en de nog niet beoordeelde labs van 2 december (Elektromotoren, Bruggen en constructies, Chemisch evenwicht, Energie bij reacties, Spectrum van waterstof).
+
+Het register hieronder gebruikt intern nog de oude vier adviezen (In ontwikkeling, Proefversie, Bèta, Zonder label). Lees een advies Proefversie of Bèta als *zonder label, met open verbeterpunten*. Het register is een momentopname van 30-11-2026 en is niet automatisch bijgewerkt.
+
+### Oude indeling (tot 10-12-2026, voor het register)
+
+| Status | Waarde | Voorwaarden |
 | --- | --- | --- |
 | In ontwikkeling | `ontwikkeling` | Essentiële functionaliteit of leerinhoud ontbreekt, of een wezenlijke tekortkoming verhindert voldoende zelfstandig leerlinggebruik. |
-| Proefversie | `proefversie` | De kern is aanwezig en het concept kan worden uitgeprobeerd. Inhoudelijke, didactische of technische validatie is nog onvoldoende. Substantiële wijzigingen zijn mogelijk. |
-| Bèta | `beta` | De kern werkt aantoonbaar en is verantwoord te gebruiken op het beoogde schoolniveau. Er zijn afgebakende verbeterpunten en geen bekende kritieke blokkades voor normaal leerlinggebruik. |
-| Zonder kwaliteitslabel | veld weglaten | Functionaliteit en inhoud zijn voldoende compleet. De relevante inhoudelijke en technische controles zijn uitgevoerd. Vormgeving, bediening en toegankelijkheid voldoen voldoende. Er zijn geen bekende kritieke of substantiële tekortkomingen. JT keurt definitieve labelverwijdering expliciet goed. |
+| Proefversie | `proefversie` | De kern is aanwezig en het concept kan worden uitgeprobeerd. Validatie is nog onvoldoende. |
+| Bèta | `beta` | De kern werkt aantoonbaar en is verantwoord te gebruiken op het beoogde schoolniveau. |
+| Zonder kwaliteitslabel | veld weglaten | Functionaliteit en inhoud zijn voldoende compleet en gecontroleerd. |
 
 De afwezigheid van een label is op bestaande tegels een cataloguswaarneming. Formele vrijgave vergt een afzonderlijk besluit. Routes buiten de catalogus hebben geen cataloguslabel. Leg een gedocumenteerde ontwikkelstatus waar beschikbaar apart vast.
 

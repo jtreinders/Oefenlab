@@ -3002,14 +3002,15 @@
     "id": "voortplantingslab",
     "publicatiedatum": null,
     "titel": "Nieuw lab: Voortplanting",
-    "omschrijving": "Nieuw bij biologie: het lab Voortplanting. Bekijk de geslachtsorganen, volg de menstruatiecyclus en de bevruchting, en zie hoe een baby groeit. Je ziet ook hoe voorbehoedsmiddelen werken en je kunt jezelf testen.",
+    "omschrijving": "Nieuw bij biologie: het lab Voortplanting. Bekijk de geslachtsorganen, volg de menstruatiecyclus en de bevruchting, en zie hoe een baby groeit. Je leert ook hoe voorbehoedsmiddelen werken, hoe je je lichaam verzorgt en hoe je een condoom omdoet. Test jezelf met oefenvragen.",
     "vak": "biologie",
     "lab": "biologie/voortplanting/voortplantingslab.html",
     "onderdeel": null,
     "url": null,
     "type": "nieuw",
     "prs": [
-      1026
+      1026,
+      1266
     ],
     "status": "concept",
     "publicatiebewijs": null,
@@ -4496,7 +4497,7 @@
     "id": "natuurkunde-rekenen-met-formules",
     "publicatiedatum": null,
     "titel": "Nieuw: Rekenen met formules",
-    "omschrijving": "Oefen de vijf stappen van een natuurkundeberekening: gegeven, gevraagd, formule, berekening en antwoord. Met snelheid, versnelling, zwaartekracht, arbeid, vermogen, energie, elektriciteit, dichtheid, druk, warmte, bewegings- en zwaarte-energie, rendement, trillingen, kracht, moment en hefboom, capaciteit en lading, transformator, golven, lenzen, serie- en parallelschakelingen, draadweerstand, vloeistofdruk, chemische energie, veerconstante, gravitatie, de wet van Boyle, eenparig versnelde beweging, omtreksnelheid, arbeid onder een hoek, cirkelbeweging, veerenergie, het massa-veersysteem, impuls, wrijving, luchtweerstand, arbeid en bewegingsenergie, windvermogen, warmte uitwisselen (Q_op = Q_af) en tandwielen en riemen, voor vmbo-basis tot vwo, met de tabelnummers en constanten van jouw eigen Binas.",
+    "omschrijving": "Oefen de vijf stappen van een natuurkundeberekening: gegeven, gevraagd, formule, berekening en antwoord. Met snelheid, versnelling, zwaartekracht, arbeid, vermogen, energie, elektriciteit, dichtheid, druk, warmte, bewegings- en zwaarte-energie, rendement, trillingen, kracht, moment en hefboom, capaciteit en lading, transformator, golven, lenzen, serie- en parallelschakelingen, draadweerstand, vloeistofdruk, chemische energie, veerconstante, gravitatie, de wet van Boyle, eenparig versnelde beweging, omtreksnelheid, arbeid onder een hoek, cirkelbeweging, veerenergie, het massa-veersysteem, impuls, wrijving, luchtweerstand, arbeid en bewegingsenergie, windvermogen, warmte uitwisselen (Q_op = Q_af), halveringstijd, stralingsdosis, fotonenergie, de wet van Wien, E = m · c², lorentzkracht, de wet van Coulomb, versnellen in een elektrisch veld, Stefan-Boltzmann, de kwadratenwet, het tralie, staande golven, magnetische flux, dopplerverschuiving, spanning en energie, debiet, warmtestroom, de slinger, opwaartse kracht, impulsbehoud, de gaswet, de condensator, smeltwarmte en tandwielen en riemen, voor vmbo-basis tot vwo, met de tabelnummers en constanten van jouw eigen Binas.",
     "vak": "natuurkunde",
     "lab": "natuurkunde/rekenen-met-formules/",
     "onderdeel": null,
@@ -4511,7 +4512,11 @@
       1216,
       1221,
       1235,
-      1241
+      1241,
+      1257,
+      1260,
+      1262,
+      1264
     ],
     "status": "concept",
     "publicatiebewijs": null,
@@ -5483,6 +5488,246 @@
     "bewijsbestanden": [
       "rekenen/worteltrekken.html",
       "rekenen/worteltrekken.js"
+    ]
+  },
+  {
+    "id": "pompenlab-ronde-2a",
+    "publicatiedatum": null,
+    "titel": "Pompenlab",
+    "omschrijving": "Bekijk vier pompen in doorsnede. Onderzoek waarom er dampbellen ontstaan en lees af waar de pomp en de leiding hetzelfde werkpunt bereiken.",
+    "vak": "techniek",
+    "lab": "techniek/pompenlab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1255
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/pompenlab/index.html",
+      "techniek/pompenlab/modules.js",
+      "techniek/pompenlab/vragen.js"
+    ]
+  },
+  {
+    "id": "pneumatieklab-ronde-2a",
+    "publicatiedatum": null,
+    "titel": "Pneumatieklab",
+    "omschrijving": "Volg perslucht door een compressor, ventiel en cilinder. Bouw een schakeling en meet waar een storing zit.",
+    "vak": "techniek",
+    "lab": "techniek/pneumatieklab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1255
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/pneumatieklab/index.html",
+      "techniek/pneumatieklab/modules.js",
+      "techniek/pneumatieklab/vragen.js"
+    ]
+  },
+  {
+    "id": "turbinelab-ronde-2a",
+    "publicatiedatum": null,
+    "titel": "Turbinelab",
+    "omschrijving": "Bekijk hoe stoom, gas en water een turbine aandrijven. Vergelijk een straalmotor en propeller en volg de energie in een centrale.",
+    "vak": "techniek",
+    "lab": "techniek/turbinelab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1255
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/turbinelab/index.html",
+      "techniek/turbinelab/modules.js",
+      "techniek/turbinelab/vragen.js"
+    ]
+  },
+  {
+    "id": "homepage-tegels-gelijk-20261210",
+    "publicatiedatum": null,
+    "titel": "Rustiger tegels op de homepage",
+    "omschrijving": "Alle tegels zijn nu even groot. Gekleurde labels laten zien of een onderdeel bij vmbo, havo, vwo, alle niveaus of het hoger onderwijs past.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Homepage",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+    1259
+  ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "index.html",
+      "homepage.js",
+      "homepage.css",
+      "homepage-niveaus.js",
+      "onderdelen.js"
+    ]
+  },
+  {
+    "id": "verspaningslab-ronde-2b",
+    "publicatiedatum": null,
+    "titel": "Nieuw in Techniek: Verspaningslab",
+    "omschrijving": "Bedien een draaibank, freesmachine en virtuele CNC.",
+    "vak": "techniek",
+    "lab": "techniek/verspaningslab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1270
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/verspaningslab/index.html",
+      "techniek/verspaningslab/modules.js",
+      "techniek/verspaningslab/vragen.js"
+    ]
+  },
+  {
+    "id": "fabricagelab-ronde-2b",
+    "publicatiedatum": null,
+    "titel": "Nieuw in Techniek: Fabricagelab",
+    "omschrijving": "Volg spuitgieten, extrusie, metaalvormen en 3D-printen.",
+    "vak": "techniek",
+    "lab": "techniek/fabricagelab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1270
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/fabricagelab/index.html",
+      "techniek/fabricagelab/modules.js",
+      "techniek/fabricagelab/vragen.js"
+    ]
+  },
+  {
+    "id": "productielab-ronde-2b",
+    "publicatiedatum": null,
+    "titel": "Nieuw in Techniek: Productielab",
+    "omschrijving": "Bouw een productielijn, los knelpunten op en bereken OEE.",
+    "vak": "techniek",
+    "lab": "techniek/productielab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1270
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/productielab/index.html",
+      "techniek/productielab/modules.js",
+      "techniek/productielab/vragen.js"
+    ]
+  },
+  {
+    "id": "roboticalab-ronde-2c",
+    "publicatiedatum": null,
+    "titel": "Nieuw in Techniek: Roboticalab",
+    "omschrijving": "Bedien een robotarm. Vergelijk robottypen en programmeer virtuele trajecten.",
+    "vak": "techniek",
+    "lab": "techniek/roboticalab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1275
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/roboticalab/index.html",
+      "techniek/roboticalab/app.js",
+      "techniek/roboticalab/lessen.js"
+    ]
+  },
+  {
+    "id": "regeltechnieklab-ronde-2c",
+    "publicatiedatum": null,
+    "titel": "Nieuw in Techniek: Regeltechnieklab",
+    "omschrijving": "Regel temperatuur, vloeistofniveau en motortoerental. Vergelijk P, PI en PID.",
+    "vak": "techniek",
+    "lab": "techniek/regeltechnieklab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1275
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/regeltechnieklab/index.html",
+      "techniek/regeltechnieklab/app.js",
+      "techniek/regeltechnieklab/lessen.js"
+    ]
+  },
+  {
+    "id": "storingsdiagnoselab-ronde-2c",
+    "publicatiedatum": null,
+    "titel": "Nieuw in Techniek: Storingsdiagnoselab",
+    "omschrijving": "Meet aan defecte installaties, sluit oorzaken uit en controleer virtueel herstel.",
+    "vak": "techniek",
+    "lab": "techniek/storingsdiagnoselab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1275
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/storingsdiagnoselab/index.html",
+      "techniek/storingsdiagnoselab/app.js",
+      "techniek/storingsdiagnoselab/scenarios.js"
+    ]
+  },
+  {
+    "id": "voortplantingslab-beelden-20261210",
+    "publicatiedatum": null,
+    "titel": "Nieuwe illustraties in het Voortplantingslab",
+    "omschrijving": "Bekijk hoe een baby draait en groeit. De tekeningen bij verzorging en condoomgebruik zijn duidelijker en menstruatiemiddelen zijn realistischer afgebeeld.",
+    "vak": "biologie",
+    "lab": "biologie/voortplanting/voortplantingslab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1268,
+      1269,
+      1271,
+      1272,
+      1273,
+      1274,
+      1277,
+      1278
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/voortplanting/vp-tekeningen.js",
+      "biologie/voortplanting/vp-app.js",
+      "biologie/voortplanting/beelden/menstruatie/maandverband.webp"
     ]
   }
 ]

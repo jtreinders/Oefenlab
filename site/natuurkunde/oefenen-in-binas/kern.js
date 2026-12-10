@@ -171,8 +171,9 @@ export function maakVraag(soort,nv,opties={}){
   // formule
   const lijst=formuleOpties(nv),id=opties.f||kies(lijst),F=FORMULES[id];
   const goedVorm=basisVorm(F,b);
-  const andere=schud(lijst.filter(k=>k!==id).map(k=>basisVorm(FORMULES[k],b)).filter(v=>v!==goedVorm)).slice(0,2);
-  const fout=schud((F.fout&&F.fout[b])||[]).slice(0,1);
+  const fout=schud((F.fout&&F.fout[b])||[]).filter(v=>v!==goedVorm).slice(0,1);
+  // geen dubbele keuzes: een foute vorm kan gelijk zijn aan een andere formule (1/R tegenover R_tot = R₁ + R₂)
+  const andere=[...new Set(schud(lijst.filter(k=>k!==id).map(k=>basisVorm(FORMULES[k],b)).filter(v=>v!==goedVorm&&!fout.includes(v))))].slice(0,2);
   return {soort,nv,tabel:F.binas[b],tekst:`Zoek de formule voor <b>${F.naam}</b> op. In welke tabel staat hij? En hoe ziet hij eruit?`,
     zoek:F.naam,vorm:'keuze',keuzes:schud([goedVorm,...fout,...andere]),goed:goedVorm,formule:id,
     regel:{kop:['formule','in Binas'],rij:[F.naam,goedVorm]},

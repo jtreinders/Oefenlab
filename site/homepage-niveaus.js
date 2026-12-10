@@ -1,17 +1,31 @@
-/* Schooltype en bouw zijn onafhankelijke, expliciete catalogusvelden. */
+/* Schooltype en bouw zijn onafhankelijke, expliciete catalogusvelden.
+   schooltype: vmbo, havo, vwo, havo/vwo, beide (= alle niveaus: vmbo, havo en vwo), hoger of geen.
+   hogeronderwijs: true geeft een onderdeel voor het voortgezet onderwijs ook een niveau voor hbo/wo.
+   Op de kaart: een gekleurd label per niveau; bouw alleen als het onderbouw óf bovenbouw is. */
 window.HOME_NIVEAUS = (() => {
-  const schooltypes = [{ id: "vmbo", naam: "Vmbo" }, { id: "havo/vwo", naam: "Havo/vwo" }, { id: "geen", naam: "Zonder schooltype" }];
+  const schooltypes = [{ id: "vmbo", naam: "Vmbo" }, { id: "havo", naam: "Havo" }, { id: "vwo", naam: "Vwo" }, { id: "hoger", naam: "Hoger onderwijs" }, { id: "geen", naam: "Zonder schooltype" }];
   const bouwen = [{ id: "onderbouw", naam: "Onderbouw" }, { id: "bovenbouw", naam: "Bovenbouw" }, { id: "geen", naam: "Zonder bouw" }];
+  const DEKT = { vmbo: ["vmbo", "beide"], havo: ["havo", "havo/vwo", "beide"], vwo: ["vwo", "havo/vwo", "beide"], hoger: ["hoger"], geen: ["geen"] };
   function matches(item, school, bouw) {
-    const schoolOk = school === "all" || (schooltypes.some(x => x.id === school) && (item.schooltype === school || (item.schooltype === "beide" && school !== "geen")));
+    const schoolOk = school === "all" || (Object.hasOwn(DEKT, school) && (DEKT[school].includes(item.schooltype) || (school === "hoger" && item.hogeronderwijs === true)));
     const bouwOk = bouw === "all" || (bouwen.some(x => x.id === bouw) && (item.bouw === bouw || (item.bouw === "beide" && bouw !== "geen")));
     return schoolOk && bouwOk;
   }
-  function label(value, type) {
-    const labels = type === "school"
-      ? { vmbo: "Vmbo", "havo/vwo": "Havo/vwo", beide: "Vmbo · havo/vwo" }
-      : { onderbouw: "Onderbouw", bovenbouw: "Bovenbouw", beide: "Onderbouw · bovenbouw" };
-    return Object.hasOwn(labels, value) ? labels[value] : "";
+  /* Niveaulabels als lijst van [tekst, klasse]. */
+  const SCHOOL = { vmbo: [["Vmbo", "vmbo"]], havo: [["Havo", "havo"]], vwo: [["Vwo", "vwo"]], "havo/vwo": [["Havo", "havo"], ["Vwo", "vwo"]], beide: [["Alle niveaus", "alle"]], hoger: [["Hoger onderwijs", "hoger"]] };
+  function schoolLabels(item) {
+    const lijst = Object.hasOwn(SCHOOL, item.schooltype) ? [...SCHOOL[item.schooltype]] : [];
+    if (item.hogeronderwijs === true && item.schooltype !== "hoger") lijst.push(["Hoger onderwijs", "hoger"]);
+    return lijst;
   }
-  return { schooltypes, bouwen, matches, label };
+  function bouwLabel(value) {
+    return { onderbouw: "Onderbouw", bovenbouw: "Bovenbouw" }[value] || "";
+  }
+  /* Tekst om op te zoeken: ook "beide" vindt je bij Onderbouw en Bovenbouw. */
+  function zoekLabels(item) {
+    const bouw = item.bouw === "beide" ? "Onderbouw Bovenbouw" : bouwLabel(item.bouw);
+    const school = item.schooltype === "beide" ? "Vmbo Havo Vwo" : "";
+    return [...schoolLabels(item).map(x => x[0]), school, bouw].join(" ");
+  }
+  return { schooltypes, bouwen, matches, schoolLabels, bouwLabel, zoekLabels };
 })();

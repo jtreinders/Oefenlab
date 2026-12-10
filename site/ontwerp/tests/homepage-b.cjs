@@ -150,8 +150,9 @@ function contrast(foreground, background) {
     assert.match(await page.locator('#results').innerText(),/Geen resultaten/);
     await reset();
   });
+  const DEKT = {vmbo:['vmbo','beide'],havo:['havo','havo/vwo','beide'],vwo:['vwo','havo/vwo','beide'],hoger:['hoger'],geen:['geen']};
   const matches = (item, school, bouw) =>
-    (school === 'all' || item.schooltype === school || (['vmbo','havo/vwo'].includes(school) && item.schooltype === 'beide')) &&
+    (school === 'all' || DEKT[school].includes(item.schooltype) || (school === 'hoger' && item.hogeronderwijs === true)) &&
     (bouw === 'all' || item.bouw === bouw || (['onderbouw','bovenbouw'].includes(bouw) && item.bouw === 'beide'));
   await test('Schooltype, bouw en soort: onafhankelijke filters en alle combinaties', async () => {
     if (!finalHome) {
@@ -171,9 +172,9 @@ function contrast(foreground, background) {
       await reset();
       return;
     }
-    assert.deepEqual(await page.locator('#level option').evaluateAll(xs=>xs.map(x=>x.value)),['all','vmbo','havo/vwo','geen']);
+    assert.deepEqual(await page.locator('#level option').evaluateAll(xs=>xs.map(x=>x.value)),['all','vmbo','havo','vwo','hoger','geen']);
     assert.deepEqual(await page.locator('#bouw option').evaluateAll(xs=>xs.map(x=>x.value)),['all','onderbouw','bovenbouw','geen']);
-    for (const school of ['all','vmbo','havo/vwo','geen']) {
+    for (const school of ['all','vmbo','havo','vwo','hoger','geen']) {
       await page.locator('#level').selectOption(school);
       for (const bouw of ['all','onderbouw','bovenbouw','geen']) {
         await page.locator('#bouw').selectOption(bouw);
@@ -190,19 +191,22 @@ function contrast(foreground, background) {
       missing:HOME_NIVEAUS.matches({},'vmbo','onderbouw'),
       unclassified:HOME_NIVEAUS.matches({},'all','all'),
       deliberate:HOME_NIVEAUS.matches({schooltype:'geen',bouw:'geen'},'vmbo','onderbouw'),
-      unknownSchool:HOME_NIVEAUS.label('onbekend','school'),
-      unknownBouw:HOME_NIVEAUS.label('onbekend','bouw'),
+      unknownSchool:HOME_NIVEAUS.schoolLabels({schooltype:'onbekend'}).length,
+      unknownBouw:HOME_NIVEAUS.bouwLabel('onbekend'),
       invalid:HOME_NIVEAUS.matches({schooltype:'beide',bouw:'beide'},'onbekend','onbekend')
     }));
-    assert.deepEqual(details,{missing:false,unclassified:true,deliberate:false,unknownSchool:'',unknownBouw:'',invalid:false});
+    assert.deepEqual(details,{missing:false,unclassified:true,deliberate:false,unknownSchool:0,unknownBouw:'',invalid:false});
     await reset();
-    const schoolLabels={vmbo:'Vmbo','havo/vwo':'Havo/vwo',beide:'Vmbo · havo/vwo'};
-    const bouwLabels={onderbouw:'Onderbouw',bovenbouw:'Bovenbouw',beide:'Onderbouw · bovenbouw'};
-    const kwaliteitLabels={beta:'Bèta',proefversie:'Proefversie',ontwikkeling:'In ontwikkeling'};
+    // Besluit JT 10-12-2026: een label per niveau, bouw alleen als die beperkt, alleen nog "In ontwikkeling".
+    const schoolLabels={vmbo:['Vmbo'],havo:['Havo'],vwo:['Vwo'],'havo/vwo':['Havo','Vwo'],beide:['Alle niveaus'],hoger:['Hoger onderwijs']};
+    const bouwLabels={onderbouw:'Onderbouw',bovenbouw:'Bovenbouw'};
+    const kwaliteitLabels={ontwikkeling:'In ontwikkeling'};
     for(const item of catalog){
       // Een app kan bewust bij twee vakken staan (bijv. Elektromotoren): beide kaarten zijn gelijk.
       const card=page.locator('.app-card').filter({has:page.locator('a.app-link[href='+JSON.stringify(item.bestand)+']')}).first();
-      assert.deepEqual(await card.locator('.niveau-label').allTextContents(),[schoolLabels[item.schooltype],bouwLabels[item.bouw]].filter(Boolean));
+      const verwacht=[...(schoolLabels[item.schooltype]||[]),...(item.hogeronderwijs===true&&item.schooltype!=='hoger'?['Hoger onderwijs']:[])];
+      assert.deepEqual(await card.locator('.niveau-label').allTextContents(),verwacht);
+      assert.deepEqual(await card.locator('.bouw-label').allTextContents(),[bouwLabels[item.bouw]].filter(Boolean));
       assert.deepEqual(await card.locator('.kwaliteitslabel').allTextContents(),[kwaliteitLabels[item.kwaliteitsstatus]].filter(Boolean));
     }
     assert.equal(await page.locator('#voettekst').innerText(),context.window.SITE.voettekst);
