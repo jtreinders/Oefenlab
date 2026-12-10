@@ -2,52 +2,5 @@
   "schemaVersion": 2,
   "selection": [],
   "selectionReason": "Zie #892 voor inhoudelijke pakketten en #887 voor de ontbrekende vakuitleg.",
-  "items": [
-    {
-      "id": "rk.g.028",
-      "status": "gedeeltelijk_actief",
-      "score": 62,
-      "prerequisiteDependents": 0,
-      "poVmboRelevance": "po7",
-      "reuse": "gedeeltelijke bestaande maker",
-      "newPresentation": false,
-      "riskOfOverclaim": "middel",
-      "practiceReady": false,
-      "vakuitleg": {
-        "aanwezig": true,
-        "runtimeIds": [
-          "b.simplify"
-        ]
-      },
-      "selectedForNextRound": false,
-      "needed": "De vereenvoudigingsopgaven gebruiken in tiers 3, 4 en 5 dezelfde breuken en delers. Een inhoudelijke vervolgactie ontbreekt.",
-      "dependencies": [
-        "rk.g.027",
-        "rk.g.022",
-        "rk.g.023"
-      ]
-    },
-    {
-      "id": "rk.m.029",
-      "status": "gedeeltelijk_actief",
-      "score": 16,
-      "prerequisiteDependents": 1,
-      "poVmboRelevance": "vo12",
-      "reuse": "actieve maker",
-      "newPresentation": false,
-      "riskOfOverclaim": "afzonderlijk inhoudelijk beoordelen",
-      "practiceReady": false,
-      "vakuitleg": {
-        "aanwezig": true,
-        "runtimeIds": [
-          "rk.m.029"
-        ]
-      },
-      "selectedForNextRound": false,
-      "needed": "De herkenningsvragen blijven gelijk over alle tiers. Vanaf tier 3 verandert bij omrekenen alleen het getalbereik.",
-      "dependencies": [
-        "rk.m.025"
-      ]
-    }
-  ]
+  "items": []
 }

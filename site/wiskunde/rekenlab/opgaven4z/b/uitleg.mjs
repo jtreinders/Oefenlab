@@ -13,7 +13,7 @@ export default {
   'rk.m.029': {
     titel: 'Straal, diameter, middelpunt en boog',
     uitleg: 'De straal loopt van het middelpunt naar de rand. De diameter loopt van rand naar rand door het middelpunt. Hij is twee keer zo lang als de straal. Een boog is een gebogen deel van de cirkelrand.',
-    voorbeeld: 'Een ronde knop heeft een diameter van 18 mm. Van het middelpunt naar de rand is het 18 ÷ 2 = 9 mm. Dat is de straal.',
+    voorbeeld: 'Een ronde knop heeft een diameter van 18 mm. De straal is 18 ÷ 2 = 9 mm. Vergelijk je die met een straal van 1 cm? Zet dan eerst 1 cm om naar 10 mm. De straal van 10 mm is groter.',
   },
   'rk.m.039': {
     titel: 'Omtrek en oppervlakte van een cirkel',

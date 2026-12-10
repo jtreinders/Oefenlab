@@ -4,14 +4,14 @@ De controle koppelde alle 162 ontwerp-ID’s aan de actieve routes. Voor alle 16
 
 | Domein | Gecontroleerde ontwerpdoelen | Bevindingen | Opgelost | Af |
 | --- | ---: | ---: | ---: | ---: |
-| Getallen | 54 | 8 | 7 | 53 |
+| Getallen | 54 | 8 | 8 | 54 |
 | Verhoudingen | 26 | 2 | 2 | 26 |
-| Meten en meetkunde | 42 | 11 | 10 | 41 |
+| Meten en meetkunde | 42 | 11 | 11 | 42 |
 | Verbanden | 40 | 14 | 14 | 40 |
 | Gedeelde onderdelen | — | 2 | 2 | — |
-| Totaal | 162 | 37 | 35 | 160 |
+| Totaal | 162 | 37 | 37 | 162 |
 
-De telling gebruikt reproduceerbare problemen en inhoudelijke gebreken. Een oorzaak die in meerdere routes terugkwam telt als één bevinding. De twee open doelen houden hun ontwerp-ID, uitleg en oefenroute.
+De telling gebruikt reproduceerbare problemen en inhoudelijke gebreken. Een oorzaak die in meerdere routes terugkwam telt als één bevinding. De laatste twee correcties behouden de ontwerp-ID’s en vullen de bestaande oefenroutes en vakuitleg aan.
 
 ## Getallen
 
@@ -19,7 +19,7 @@ De telling gebruikt reproduceerbare problemen en inhoudelijke gebreken. Een oorz
 - Na **Opnieuw** kunnen leerlingen dezelfde radiokeuzes opnieuw gebruiken bij `rk.g.020`.
 - Bij **Onder elkaar oefenen** kunnen consequente afrondingen een geldige, grove schatting geven. De eindfeedback benoemt dat verschil. **Door elkaar** houdt de fout bij de bewerking waarin zij optrad. Opnieuw dezelfde fout controleren binnen één som telt één keer.
 - Hogere tiers bij `rk.g.047` laten het teken van machten met een negatief grondtal bepalen. Bij `rk.g.048` begrenzen leerlingen wortels ook tussen tienden of honderdsten.
-- `rk.g.028` blijft gedeeltelijk actief. De drie hoogste tiers van `b.simplify` zijn inhoudelijk gelijk. [#1251](https://github.com/jtreinders/Oefenlab/issues/1251)
+- `rk.g.028` laat op tier 3 echte en onechte breuken met samengestelde delers vereenvoudigen. Op tier 4 controleert de leerling of een gelijkwaardig voorstel nog een gemeenschappelijke deler heeft. Op tier 5 kiest de leerling eerst het gelijkwaardige voorstel en controleert het daarna. [#1251](https://github.com/jtreinders/Oefenlab/issues/1251)
 
 De vergelijking in #913 was het uitgangspunt voor het doornemen van kolomrekenen, overdracht en lenen, deelproducten, staartdeling, schatten en foutgerichte herhaling. Een leerling kan bij de cijferroute de berekening verbeteren zonder dat het eerste resultaat verandert. Een afgeronde staartdeling mét rest telt mee voor de muntreeks van die route. Ze levert geen bewijs voor `rk.g.014`, dat exact delen oefent. De niveaumatrix voor vmbo-bk blijft te beproeven met leerlingen. [#913](https://github.com/jtreinders/Oefenlab/issues/913) · [#927](https://github.com/jtreinders/Oefenlab/issues/927) · [#699](https://github.com/jtreinders/Oefenlab/issues/699)
 
@@ -34,7 +34,7 @@ De vergelijking in #913 was het uitgangspunt voor het doornemen van kolomrekenen
 - `rk.m.016` varieert de antwoordpositie. `rk.m.028` combineert de hoeksom met een verhouding of een bekend hoekverschil.
 - `rk.m.037` combineert wortels die afgerond moeten worden met eenheden omrekenen. `rk.m.038` vraagt ook naar de zijde onder de breukstreep en oefent tangens bij hoeken boven 45°.
 - `rk.m.040` laat vanuit inhoud een afmeting terugrekenen. `rk.m.041` rekent over twee of drie eenheidsstappen. Bij `rk.m.042` kan het tweede lijnstuk loodrecht staan op een schuine zijde met meerdere vectorstappen.
-- `rk.m.029` blijft gedeeltelijk actief. De herkenningsvorm is gelijk over alle tiers. Vanaf tier 3 verandert bij omrekenen alleen het getalbereik. [#1251](https://github.com/jtreinders/Oefenlab/issues/1251)
+- `rk.m.029` combineert vanaf tier 3 herkennen en berekenen of omrekenen. Op tier 4 vergelijkt de leerling twee cirkels na het omzetten van straal of diameter en de eenheid. Op tier 5 berekent de leerling eerst twee diameters en vervolgens hun verschil. [#1251](https://github.com/jtreinders/Oefenlab/issues/1251)
 
 Meetprecisie is afgebakend tot schaalstappen, afrondintervallen en opgegeven foutgrenzen. Open praktijkmetingen en de leerlinginterpretatie van significante cijfers vragen een aparte beoordeling. Pythagoras en goniometrie blijven bij de voorlopige KB/GL/TL-plaatsing.
 

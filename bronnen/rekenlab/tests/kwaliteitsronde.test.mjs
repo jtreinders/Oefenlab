@@ -7,6 +7,10 @@ import {generate} from '../../../site/wiskunde/rekenlab/generators.mjs';
 import {newLearner, skillState} from '../../../site/wiskunde/rekenlab/adaptive.mjs';
 import {Practice} from '../../../site/wiskunde/rekenlab/session.mjs';
 import {recover} from '../../../site/wiskunde/rekenlab/recovery.mjs';
+import {learnerHint, questionHint} from '../../../site/wiskunde/rekenlab/language.mjs';
+import {newGame} from '../../../site/wiskunde/rekenhuis/storage.mjs';
+import {reward} from '../../../site/wiskunde/rekenhuis/rewards.mjs';
+import {oracle} from './oracle-v2.mjs';
 
 test('Herlaad een herhaalreeks met inhoudsbewijs uit een lange tabel', () => {
   const skillId = 'rk.b.014';
@@ -393,5 +397,150 @@ test('Inhoud laat ook hoogte of diameter terugrekenen met meerdere eenheden', ()
     const waarde = tier === 4 && variant !== 'bol' ? factor*n/getal(/straal (\d+) cm/)**2
       : variant === 'bol' ? 2*Math.cbrt(n*3/4) : 2*Math.sqrt(factor*n/(getal(/hoogte van (\d+) mm/)/10));
     assert.equal(check(q,{waarde:Math.round(waarde)}).correct,true);
+  }
+});
+
+test('2.30.0 laat breuken reduceren, een voorstel controleren en voorstellen vergelijken', () => {
+  // Probeer alle mogelijke delers, onafhankelijk van de breukenbibliotheek.
+  const ggd = (a, b) => {
+    for (let deler = Math.min(a, b); deler >= 1; deler--) {
+      if (a % deler === 0 && b % deler === 0) return deler;
+    }
+  };
+  const merk = new Set();
+  for (const variant of ['proper', 'improper']) for (const tier of [3, 4, 5]) {
+    const structuren = new Set();
+    for (let seed = 0; seed < 32; seed++) {
+      const q = generate({skillId: 'b.simplify', generatorVersion: '2.30.0', tier, variant, seed});
+      const [bron, voorgesteld] = q.prompt.match(/\d+\/\d+/g);
+      const [n, d] = bron.split('/').map(Number);
+      assert.equal(n > d, variant === 'improper');
+      const factor = ggd(n, d);
+      assert.ok(factor > 1 && Array.from({length: factor - 2}, (_, i) => i + 2).some(i => factor % i === 0));
+      const breuk = `${n / factor}/${d / factor}`;
+      structuren.add(q.features.coverageKey);
+      if (tier === 3) {
+        assert.ok(check(q, breuk).correct);
+        assert.equal(check(q, bron).candidate, 'not-simplified');
+        continue;
+      }
+
+      const gelijkwaardig = tekst => {
+        const [teller, noemer] = tekst.split('/').map(Number);
+        return teller * d === n * noemer;
+      };
+      const opties = tier === 5 ? q.data.fields.find(f => f.id === 'voorstel').options : [voorgesteld];
+      const juist = opties.filter(gelijkwaardig);
+      assert.equal(juist.length, 1);
+      const [teller, noemer] = juist[0].split('/').map(Number);
+      const deler = ggd(teller, noemer);
+      merk.add(`${variant}:${tier}:${deler === 1}`);
+      const invoer = {deler, breuk, ...(tier === 5 ? {voorstel: juist[0]} : {})};
+      assert.ok(check(q, invoer).correct);
+      assert.match(check(q, {...invoer, deler: deler + 1}).fieldFeedback.deler, /allebei/);
+      assert.match(check(q, {...invoer, breuk: bron}).fieldFeedback.breuk, /verder/);
+      assert.match(learnerHint(q, questionHint(q)), tier === 4 ? /hele getal/ : /gelijkwaardige/);
+      if (tier === 5) {
+        assert.match(check(q, {...invoer, voorstel: opties.find(o => !gelijkwaardig(o))}).fieldFeedback.voorstel, /gelijkwaardige/);
+      }
+    }
+    assert.deepEqual([...structuren].sort(), [
+      ['different-primes', 'repeated-prime'],
+      ['verify-simplification:complete', 'verify-simplification:reducible'],
+      ['compare-and-verify:complete', 'compare-and-verify:reducible'],
+    ][tier - 3]);
+  }
+  assert.equal(merk.size, 8, 'Beide varianten bevatten al volledige en nog verder te vereenvoudigen voorstellen.');
+});
+
+test('2.30.0 laat cirkeldelen herkennen, omrekenen, vergelijken en het verschil bepalen', () => {
+  const situaties = new Set();
+  for (const variant of ['herkennen', 'omrekenen']) for (const tier of [3, 4, 5]) {
+    for (let seed = 0; seed < 32; seed++) {
+      const q = generate({skillId: 'rk.m.029', generatorVersion: '2.30.0', tier, variant, seed});
+      const herkennen = variant === 'herkennen';
+      const deelA = herkennen ? q.data.meetbeeld.deel : q.prompt.match(/De (straal|diameter) van cirkel A/)[1];
+      const [a, b] = Array.from(q.prompt.matchAll(/([\d,]+) (cm|mm)\b/g));
+      const cm = ([, waarde, eenheid]) => Number(waarde.replace(',', '.')) / (eenheid === 'mm' ? 10 : 1);
+      const aIsStraal = deelA.toLowerCase() === 'straal';
+      const diameterA = cm(a) * (aIsStraal ? 2 : 1);
+      const diameterB = b ? cm(b) * (aIsStraal ? 1 : 2) : null;
+      const veld = id => q.data.fields.find(f => f.id === id);
+      const maat = (id, cm) => Number((cm * (veld(id).label.endsWith('mm') ? 10 : 1)).toFixed(2));
+      const invoer = herkennen ? {onderdeel: deelA} : {};
+      situaties.add(`${variant}:${tier}:${deelA}:${a[2]}`);
+      if (tier < 5) {
+        invoer.maatA = maat('maatA', diameterA / (aIsStraal ? 1 : 2));
+        if (tier === 4) {
+          assert.notEqual(a[2], b[2]);
+          const verschil = Number((diameterA - diameterB).toFixed(2));
+          invoer.vergelijking = verschil === 0 ? 'Even groot' : verschil > 0 ? 'Cirkel A' : 'Cirkel B';
+          situaties.add(`${variant}:${invoer.vergelijking}`);
+        } else if (!herkennen) {
+          assert.ok(!veld('maatA').label.endsWith(a[2]));
+        }
+      } else {
+        assert.notEqual(a[2], b[2]);
+        invoer.maatA = maat('maatA', diameterA);
+        invoer.maatB = maat('maatB', diameterB);
+        invoer.verschil = maat('verschil', Math.abs(diameterA - diameterB));
+        assert.match(check(q, {...invoer, verschil: invoer.verschil + 1}).fieldFeedback.verschil, /kleinste diameter/);
+      }
+
+      assert.deepEqual(Object.keys(invoer).sort(), q.data.fields.map(f => f.id).sort());
+      assert.ok(check(q, invoer).correct, q.prompt);
+      assert.match(check(q, {...invoer, maatA: invoer.maatA * 2}).fieldFeedback.maatA, /diameter/);
+      assert.match(q.answer.hints[0], tier === 3 && herkennen ? /middelpunt/ : /1 cm is 10 mm/);
+    }
+  }
+  assert.equal(situaties.size, 30, 'Beide eenheden, beide lijnstukken en alle vergelijkingsuitkomsten komen voor.');
+});
+
+test('Breuken en cirkeldelen behouden hun reeksversie, antwoorden en muntbeloning na hervatten', () => {
+  for (const versie of [...Object.keys(historischeReeksen), '2.30.0']) {
+    for (const skillId of ['b.simplify', 'rk.m.029']) {
+      const now = 1000;
+      let practice = new Practice();
+      skillState(practice.learner, skillId).tier = 5;
+      practice.start({skillIds: [skillId], sessionId: `${versie}-${skillId}`, now, seed: 1252});
+      practice.session.generatorVersion = versie;
+      practice.session.pending.generatorVersion = versie;
+      practice.internal = null;
+      const hervat = () => {
+        const {practice: restored, warning} = recover(JSON.parse(JSON.stringify(practice.snapshot())));
+        assert.equal(warning, null);
+        assert.deepEqual(restored.summary(), practice.summary());
+        practice = restored;
+      };
+      for (let beurt = 0; beurt < 10; beurt++) {
+        const opgave = practice.question();
+        assert.equal(opgave.generatorVersion, versie);
+        if (beurt === 0) {
+          const hint = practice.hint();
+          assert.ok(hint);
+          hervat();
+          assert.deepEqual(practice.question(), opgave);
+          assert.equal(practice.session.pending.helped, true);
+        }
+        const intern = generate(practice.session.pending);
+        const goed = skillId === 'b.simplify' ? oracle(intern) : intern.answer.oplossingen[0];
+        const rij = practice.submit(intern.questionId, goed, now);
+        assert.equal(rij.correct, true);
+        assert.equal(rij.helped, beurt === 0);
+        hervat();
+        assert.deepEqual(practice.submit(intern.questionId, 'ander antwoord', now), rij);
+        if (beurt < 9) practice.next(now);
+      }
+
+      const result = practice.summary();
+      assert.equal(result.allTenCorrect, true);
+      assert.ok(result.results.every(rij => rij.generatorVersion === versie));
+      const huis = newGame();
+      const ontvangst = reward(huis, result);
+      assert.equal(ontvangst.answers, 20);
+      assert.equal(ontvangst.completion + ontvangst.perfect, 10);
+      assert.throws(() => reward(huis, result), /al beloond/);
+      assert.equal(huis.coins - huis.startCoins, ontvangst.total);
+    }
   }
 });

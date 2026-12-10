@@ -52,7 +52,59 @@ register('A',(id,t,v,r,{focusTable})=>{
  return {features:features(t+':'+v,[expression],ops,'order-of-operations',ops.length,{numberRange:[a,Math.max(p,c)]}),data:{expression,a,b,c},...number(expression+' = ?',value,'Eerst haakjes; daarna maal en delen van links naar rechts; daarna plus en min.'),patterns:wrong!==value?[{value:String(wrong),code:'order-confusion'}]:[]};
 });
 
-register('B',(id,t,v,r)=>{
+function simplifyHigher(tier, variant, r) {
+ const d = r(7, 19);
+ const n = r(2, d - 1);
+ const reduced = rational(variant === 'improper' ? n + d * r(1, 2) : n, d);
+ const rn = Number(reduced.n), rd = Number(reduced.d);
+ const factor = pick(r, tier === 5 ? [12, 18, 28, 45, 63, 70] : [4, 9, 14, 15, 21]);
+ const n0 = rn * factor, d0 = rd * factor;
+ const original = `${n0}/${d0}`;
+ const instruction = 'Schrijf de volledig vereenvoudigde breuk als teller/noemer.';
+ const divide = 'Deel teller en noemer door hetzelfde hele getal. Controleer daarna of je nog verder kunt delen.';
+ const final = `${original} = ${text(reduced)}. Deel teller en noemer door ${factor}.`;
+ const result = { kind: 'fraction', value: text(reduced), simplified: true, explanation: final, hints: [divide] };
+ const data = {n: n0, d: d0};
+ if (tier === 3) {
+  return {
+   ...fraction(`Vereenvoudig ${original} zo ver mogelijk.`, reduced, divide, { answer: result }),
+   data, features: features(factor === 4 || factor === 9 ? 'repeated-prime' : 'different-primes', [n0, d0], ['divide'], 'common-factor', 2)
+  };
+ }
+
+ const remainingFactors = tier === 5 ? [4, 6, 9, 10, 14, 15, 21] : [2, 3, 5, 7];
+ const remaining = pick(r, [1, ...remainingFactors.filter(divisor => factor % divisor === 0)]);
+ const proposal = `${rn * remaining}/${rd * remaining}`;
+ const wrong = text(rational(variant === 'improper' || rn + 1 < rd ? rn + 1 : rn - 1, rd));
+ const options = r(0, 1) === 0 ? [proposal, wrong] : [wrong, proposal];
+ const equivalent = 'Vergelijk de breuken. Bij een gelijkwaardige breuk zijn teller en noemer door hetzelfde getal gedeeld.';
+ const divisor = 'Zoek het grootste hele getal waardoor je de teller en noemer van het voorstel allebei kunt delen. Vul 1 in als de breuk al zo eenvoudig mogelijk is.';
+ const fields = [
+  ...(tier === 5 ? [{id: 'voorstel', label: 'Welke breuk heeft dezelfde waarde als ' + original + '?', kind: 'keuze', options}] : []),
+  {id: 'deler', label: tier === 5 ? 'Grootste gemeenschappelijke deler van jouw keuze' : 'Grootste gemeenschappelijke deler van ' + proposal, kind: 'getal'},
+  {id: 'breuk', label: 'Volledig vereenvoudigde breuk (teller/noemer)', kind: 'tekst', notation: 'fraction'}
+ ];
+ const parts = [
+  ...(tier === 5 ? [{id: 'voorstel', kind: 'choice', value: proposal, feedback: equivalent}] : []),
+  {id: 'deler', kind: 'number', notation: 'integer', value: String(remaining), feedback: divisor},
+  {id: 'breuk', kind: 'fraction', value: result.value, simplified: true, feedback: divide}
+ ];
+ const structure = tier === 4 ? 'verify-simplification' : 'compare-and-verify';
+ return {
+  prompt: tier === 4 ? `Iemand schrijft ${original} als ${proposal}. Controleer of die breuk nog verder kan worden vereenvoudigd.`
+   : `Twee leerlingen vereenvoudigen ${original}. Kies het voorstel met dezelfde waarde en controleer of je nog verder kunt vereenvoudigen.`,
+  instruction: 'Vul 1 in bij de deler als de breuk al zo eenvoudig mogelijk is. ' + instruction,
+  presentation: 'structured-fields',
+  data: {...data, fields},
+  answer: {
+   kind: 'fields', parts, hints: tier === 4 ? [divisor, divide] : [equivalent, divisor, divide],
+   explanation: `${proposal} heeft dezelfde waarde. De grootste gemeenschappelijke deler van dat voorstel is ${remaining}. ${final}`
+  },
+  features: features(structure + (remaining === 1 ? ':complete' : ':reducible'), [original, proposal, ...(tier === 5 ? [wrong] : [])], ['divide', 'compare'], structure, fields.length)
+ };
+}
+
+register('B',(id,t,v,r,{herzien}={})=>{
  const denominators=t===1?[2,3,4]:t===2?[2,3,4,5,6]:[3,4,5,6,8,9,10,12,15];
  const d=pick(r,denominators),n=r(1,d-1),k=r(2,t+2),hint='Houd de grootte van de delen in gedachten. Verander teller en noemer samen als je gelijknamig maakt.';
  const common={features:features('proper',[n,d],['fraction'],'fraction-meaning'),data:{n,d}};
@@ -69,6 +121,7 @@ register('B',(id,t,v,r)=>{
   return {...base,...number(v==='missing'?`${shown} = ?/${target}. Welke teller ontbreekt?`:`${shown} = ${rn*k}/?. Welke noemer ontbreekt?`,v==='missing'?rn*k:target,hint)};
  }
  if(id==='b.simplify'){
+  if(herzien&&t>=3)return simplifyHigher(t,v,r);
   const nn=v==='improper'&&t>=3?rn+rd:rn,factor=t<3?pick(r,t===1?[2]:[2,3,5]):pick(r,[2,3,5,4,6,8,9,12]);
   const composite=[4,6,8,9,12].includes(factor),rawN=nn*factor,rawD=rd*factor;
   return {features:features(composite?'composite-factor':'prime-factor',[rawN,rawD],['divide'],'common-factor',composite?2:1),data:{n:rawN,d:rawD},...fraction(`Vereenvoudig ${rawN}/${rawD} zo ver mogelijk. Schrijf als teller/noemer.`,rational(nn,rd),'Blijf teller en noemer door een gemeenschappelijke deler delen totdat die er niet meer is.',{answer:{kind:'fraction',value:text(rational(nn,rd)),simplified:true}})};

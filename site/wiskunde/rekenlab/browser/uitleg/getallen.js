@@ -460,7 +460,7 @@ export default {
    '9 en 8 hebben geen gemeenschappelijke deler meer. 36/32 = 9/8.'
   ],
   valkuil: 'Stop niet te vroeg. 36/32 → 18/16 is goed, maar nog niet zo ver mogelijk. Deel nog eens door 2.',
-  oefenen: 'Je vereenvoudigt echte breuken en breuken groter dan 1.',
+  oefenen: 'Je vereenvoudigt echte breuken en breuken groter dan 1. Bij een voorgestelde breuk controleer je twee dingen. Heeft die dezelfde waarde? En hebben teller en noemer nog een gemeenschappelijke deler groter dan 1?',
   toepassen: '12 van de 16 leerlingen komen op de fiets. 12/16 = 3/4 van de klas.',
   herhalen: 'Vereenvoudig morgen 15/25, 24/36 en 18/12.'
  },

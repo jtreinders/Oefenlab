@@ -87,6 +87,6 @@ export function learnerHint(q,fallback=q.hint){
  if(q.answer.kind==='remainder')return `Maak zoveel mogelijk volle groepjes van ${q.answer.divisor}. Haal die van ${d.n} af. Wat overblijft is de rest: een heel getal, kleiner dan ${q.answer.divisor}. De rest kan ook 0 zijn.`;
  if(q.skillId==='a.missing')return 'Welk getal hoort bij het vraagteken? Deel de uitkomst van de keersom door het getal dat er al staat.';
  if(q.skillId==='a.divide')return 'Zoek welke keersom bij deze deelsom hoort. Splits het te verdelen aantal zo nodig in twee handige stukken.';
- if(q.skillId==='b.simplify')return 'De teller staat boven de breukstreep; de noemer eronder. Kun je beide door hetzelfde hele getal groter dan 1 delen? Herhaal dat tot het niet meer kan.';
+ if(q.skillId==='b.simplify'&&q.answer.kind!=='fields')return 'De teller staat boven de breukstreep; de noemer eronder. Kun je beide door hetzelfde hele getal groter dan 1 delen? Herhaal dat tot het niet meer kan.';
  return grammar(fallback);
 }

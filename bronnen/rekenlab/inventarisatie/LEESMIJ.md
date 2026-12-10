@@ -1,24 +1,23 @@
 # Actuele dekking van Rekenlab
 
 Rekenlab telt **169 actieve vaardigheden** bij generator **2.30.0**.
-Van de **162 ontwerpdoelen** hebben er **160** een oefenroute die aan de huidige criteria voldoet. Er zijn **160 doelen af**.
+Van de **162 ontwerpdoelen** hebben er **162** een oefenroute die aan de huidige criteria voldoet. Er zijn **162 doelen af**.
 De routekolom telt ontwerpdoelen. Eén doel kan verschillende bestaande routes gebruiken of een route delen met een ander doel.
 
 | Domein | Ontwerpdoelen | Oefenroute gereed | Vakuitleg | Af |
 | --- | ---: | ---: | ---: | ---: |
-| Getallen | 54 | 53 | 54 | 53 |
+| Getallen | 54 | 54 | 54 | 54 |
 | Verhoudingen | 26 | 26 | 26 | 26 |
-| Meten en meetkunde | 42 | 41 | 42 | 41 |
+| Meten en meetkunde | 42 | 42 | 42 | 42 |
 | Verbanden | 40 | 40 | 40 | 40 |
 
 | Status per ontwerp-ID | Aantal |
 | --- | ---: |
-| af | 160 |
-| gedeeltelijk actief | 2 |
+| af | 162 |
 
 Een doel is af als de leerling de vaardigheid kan oefenen met variatie, een hint en foutgerichte feedback,
 haar kan gebruiken in Vrij proberen en munten kan verdienen met een reeks. Er is ook vakuitleg met een voorbeeld.
-De kwaliteitsronde beoordeelt of hogere tiers een passende extra handeling vragen. Achterblijvende doelen houden hun oefenroute.
+De kwaliteitsronde beoordeelt of hogere tiers een passende extra handeling vragen.
 Strategie-bewijs is geen voorwaarde voor deze telling. De bestaande bewijsgrenzen staan per doel in dekking.json.
 Overlap levert geen automatische beheersing op een ander ID op.
 
