@@ -30,7 +30,7 @@ test('4V voegt zes vaardigheden toe en breidt twee bestaande vormen uit', () => 
 test('Historische modellen, antwoorden en sessies uit 2.19.0 (volledig)', async () => {
   const fixture = JSON.parse(readFileSync(new URL('../historie/v219-baseline.json', import.meta.url)));
   assert.deepEqual(v219Variants, fixture.cohort);
-  await verifyBaseline(fixture, true);
+  await verifyBaseline(fixture, '2.20.0');
 });
 
 for (const id of round4vIds) {
