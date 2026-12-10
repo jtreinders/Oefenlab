@@ -80,11 +80,17 @@ export function vacuum(p) {
   return {delta, absolute: atmospheric * 100 - delta, theory, practical, weight: mass * 9.81, held: practical >= mass * 9.81};
 }
 
+// Debiet is het kenmerkende vrije-luchtverbruik in de betreffende meetfase.
 export const faults = [
-  ['Lekkende leiding', [6, 3.2, 460, 'Halfweg', 'Uit']],
-  ['Geblokkeerd ventiel', [6, 0, 0, 'In', 'Uit']],
-  ['Onvoldoende toevoerdruk', [1.4, 1.3, 95, 'In', 'Uit']],
-  ['Defecte eindstandsensor', [6, 5.8, 0, 'Uit', 'Uit']],
-  ['Te sterk gesmoord', [6, 5.7, 18, 'Na 8 s uit', 'Aan']],
-  ['Mechanisch geblokkeerde cilinder', [6, 5.8, 0, 'Halfweg', 'Uit']]
+  {cause:'Lekkende leiding', meters:[6,3.2,460,'Halfweg','Uit'],target:0.49,duration:1.6},
+  {cause:'Geblokkeerd ventiel', meters:[6,0,0,'In','Uit'],target:0,duration:0.7},
+  {cause:'Onvoldoende toevoerdruk', meters:[1.4,1.3,95,'In','Uit'],target:0,duration:0.7},
+  {cause:'Defecte eindstandsensor', meters:[6,5.8,0,'Uit','Uit'],target:1,duration:0.9},
+  {cause:'Te sterk gesmoord', meters:[6,5.7,18,'Na 8 s uit','Aan'],target:1,duration:8},
+  {cause:'Mechanisch geblokkeerde cilinder', meters:[6,5.8,0,'Halfweg','Uit'],target:0.5,duration:0.45}
 ];
+export function diagnoseMotion(caseId,elapsed,stroke) {
+  const {target,duration}=faults[caseId];
+  const fraction=Math.min(1,Math.max(0,elapsed/duration));
+  return {position:fraction*target*stroke, speed:fraction<1&&elapsed>0?target*stroke/1000/duration:0};
+}

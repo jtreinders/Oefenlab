@@ -1,6 +1,7 @@
+import {text} from '../machines/beeld.js';
 import {airCalculations} from '../machines/rekenvragen.js';
 import {range as R, choice as C, metric as M} from '../machines/gegevens.js';
-import {compressor,treatment,cylinder,valve,vacuum,objects,faults} from './model.js';
+import {compressor,treatment,cylinder,valve,vacuum,objects,faults,diagnoseMotion} from './model.js';
 import {compressorView,treatmentView,cylinderView,valveView,vacuumView} from './beeld.js';
 import {builder} from './schakeling.js';
 import {questions} from './vragen.js';
@@ -114,29 +115,40 @@ export const modules = [
     ],
     model:()=>null,speed:()=>1,metrics:()=>[],
     builder:(panel,refresh)=>{
-      let caseId=0;
+      let caseId=0, clock=0, startTime=null;
       const measured=new Set();
       const sensors=['Toevoerdruk','Kamerdruk','Luchtvraag bij commando','Cilinderpositie','Sensorsignaal'];
       const units=[' bar overdruk',' bar overdruk',' L/min vrije lucht','',''];
       panel.innerHTML=`<h2>Storingsonderzoek</h2><label>Praktijkgeval <select id="fault-case">${faults.map((_,i)=>`<option value="${i}">Geval ${i+1}</option>`).join('')}</select></label>
+        <div class="machine-row"><button type="button" class="btn" id="fault-start">Start uitschuifproef</button><button type="button" class="btn sec" id="fault-return">Cilinder terug</button></div>
+        <p>Lees per meetpunt het resultaat van de uitschuifproef.</p>
         <div class="machine-row">${sensors.map((name,i)=>`<button class="btn sec" data-measure="${i}">${name}</button>`).join('')}</div>
         <ul id="measurements" aria-live="polite"></ul>
-        <form><label>Vermoedelijke oorzaak <select name="cause" required><option value="">Kies na het meten</option>${faults.map(([name],i)=>`<option value="${i}">${name}</option>`).join('')}</select></label><button class="btn">Controleer</button></form>
+        <form><label>Vermoedelijke oorzaak <select name="cause" required><option value="">Kies na het meten</option>${faults.map(({cause},i)=>`<option value="${i}">${cause}</option>`).join('')}</select></label><button class="btn">Controleer</button></form>
         <p id="diagnosis-feedback" role="status"></p>`;
       const display=()=>{
-        const readings=faults[caseId][1];
+        const readings=faults[caseId].meters;
         panel.querySelector('#measurements').innerHTML=[...measured].sort().map(i=>`<li><strong>${sensors[i]}</strong> · ${readings[i]}${units[i]}</li>`).join('');
       };
-      panel.querySelector('#fault-case').onchange=e=>{caseId=+e.target.value;measured.clear();panel.querySelector('form').reset();panel.querySelector('#diagnosis-feedback').textContent='';display();refresh();};
+      panel.querySelector('#fault-case').onchange=e=>{caseId=+e.target.value;startTime=null;measured.clear();panel.querySelector('form').reset();panel.querySelector('#diagnosis-feedback').textContent='';display();refresh();};
       panel.querySelectorAll('[data-measure]').forEach(button=>button.onclick=()=>{measured.add(+button.dataset.measure);display();refresh();});
       panel.querySelector('form').onsubmit=e=>{
         e.preventDefault();
         panel.querySelector('#diagnosis-feedback').textContent=measured.size<2?'Meet op minimaal twee plaatsen om je diagnose te onderbouwen.':+e.target.elements.cause.value===caseId?'✓ De diagnose past bij de metingen. Leg uit welke twee metingen doorslaggevend waren.':'✗ Deze oorzaak verklaart de combinatie nog niet. Vergelijk toevoer, kamerdruk, beweging en eindstand.';
       };
-      return {draw(time,view){
-        const position=[0.49,0,0,1,1,0.5][caseId]*diagnosticParams.stroke;
-        return cylinderView(diagnosticParams,{position,extend:true,speed:0,net:1},time,view);
-      }};
+      panel.querySelector('#fault-start').onclick=()=>{startTime=clock;refresh();};
+      panel.querySelector('#fault-return').onclick=()=>{startTime=null;refresh();};
+      return {
+        reset(){startTime=null;},
+        draw(time,view){
+          clock=time;
+          const elapsed=startTime===null?0:Math.min(8.5,Math.max(0,time-startTime));
+          const {position,speed}=diagnoseMotion(caseId,elapsed,diagnosticParams.stroke);
+          const pressure=startTime===null?0:faults[caseId].meters[1];
+          return cylinderView({...diagnosticParams,pressure},{position,extend:true,speed,net:1},time,view)
+            +text(startTime===null?'Gereed voor een proef':`Uitschuifproef · ${elapsed.toLocaleString('nl-NL',{maximumFractionDigits:1})} s`,320,351);
+        }
+      };
     }
   }
 ];

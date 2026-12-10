@@ -94,13 +94,15 @@ export const modules = [
     summary:'Vergelijk vier centrales met hetzelfde ingangsvermogen. Volg de energie en kies tussen ideale en werkelijke modellen.',
     inputs:[C('type','Type centrale',['Stoomcentrale','Gasturbinecentrale','Combinatiecentrale','Waterkrachtcentrale']),cycle,ratio,R('input','Ingangsvermogen','MW',100,0,300,5)],
     overlays:['Installatie','Sankey','T-s-diagram'],
+    overlayOptions:p=>['Installatie','Sankey',...(p.type==='Waterkrachtcentrale'?[]:p.type==='Combinatiecentrale'?['Brayton T-s','Rankine T-s']:['T-s-diagram'])],
     steps:[
       ['Stoomcentrale en Rankine','Ketelwarmte verdampt het water. De turbine levert arbeid en de condensor voert warmte af. De voedingspomp brengt het vloeibare water terug op keteldruk.',0.18],
       ['Afgassen benutten','De gasturbine levert al vermogen. De hete uitlaatgassen verwarmen in een combinatiecentrale een tweede kringloop met stoom. Daardoor kan meer van dezelfde warmte in elektriciteit worden omgezet.',0.4,'Sankey',{type:'Combinatiecentrale'}],
       ['Ideaal en werkelijk','Wissel tussen ideaal en werkelijk. De modellen gebruiken verschillende uitlaatenthalpie of traprendementen. Ook de ideale warmtekringloop blijft een deel van de warmte afvoeren.',0.7,'T-s-diagram']
     ],
     model:plant,speed:p=>p.input/130,
-    metrics:r=>[M('Ingangsvermogen',r.input,'MW'),M('Elektriciteit',r.electrical,'MW'),M('Warmte en overige verliezen',r.loss,'MW'),M('Netto rendement',r.efficiency*100,'%')],
+    metrics:(r,p)=>[M('Ingangsvermogen',r.input,'MW'),M('Elektriciteit',r.electrical,'MW'),M('Warmte en overige verliezen',r.loss,'MW'),M('Netto rendement',r.efficiency*100,'%'),
+      ...(p.type==='Combinatiecentrale'?[M('Elektriciteit uit gasturbine',r.input*r.gas.efficiency,'MW'),M('Elektriciteit uit stoomturbine',r.electrical-r.input*r.gas.efficiency,'MW')]:[])],
     draw:plantView
   }
 ];

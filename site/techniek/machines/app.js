@@ -82,12 +82,18 @@ export function start(modules) {
     }
     return states.get(module.id);
   }
+  function setOverlays() {
+    const values=active.overlayOptions?.(state.params)??active.overlays;
+    if(!values.includes(state.overlay))state.overlay=values[0];
+    overlay.innerHTML=values.map(value=>`<option>${value}</option>`).join('');
+    overlay.value=state.overlay;
+    overlay.parentElement.hidden=tab!=='vrij'||values.length<2;
+  }
+
   function load(module) {
     builder=null;
     active=module;state=stateFor(module);time=state.phase;
     select.value=module.id;
-    overlay.innerHTML=module.overlays.map(value=>`<option>${value}</option>`).join('');
-    overlay.value=state.overlay;
     $('#labels').setAttribute('aria-pressed',String(state.labels));
     $('#flow').setAttribute('aria-pressed',String(state.flow));
     $('#module-title').textContent=module.title;
@@ -124,7 +130,7 @@ export function start(modules) {
     measures.parentElement.hidden=tab==='oefen'||Boolean(active.builder);
     snapshot.classList.toggle('hidden',tab==='oefen');
     controls.hidden=tab==='oefen';
-    overlay.parentElement.hidden=tab!=='vrij'||active.overlays.length<2;
+    setOverlays();
     for(const id of ['play','slow','step','reset']) $(`#${id}`).disabled=tab==='uitleg';
     if(tab==='vrij') drawInputs();
     if(tab==='uitleg') drawExplanation();
@@ -153,6 +159,7 @@ export function start(modules) {
     state.params[id]=value;
     if(active.change?.(state.params,id)){drawInputs();$(`#p-${id}`).focus();}
     if(active.resetOnInput)time=0;
+    if(active.overlayOptions)setOverlays();
     const readout=$(`#o-${id}`);
     if(readout){
       readout.value=`${fmt(value,3)} ${active.inputs.find(field=>field.id===id).unit}`;
@@ -238,6 +245,7 @@ export function start(modules) {
     state.params=defaults(active);time=0;state.phase=0;
     if(tab==='vrij')builder?.reset?.();
     if(tab==='vrij'&&!builder)drawInputs();
+    setOverlays();
     if(tab==='uitleg')drawExplanation();
     dirty=true;redraw();save();
   };

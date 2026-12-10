@@ -4,7 +4,7 @@ import {modules as pumps} from '../../site/techniek/pompenlab/modules.js';
 import {modules as pneumatics} from '../../site/techniek/pneumatieklab/modules.js';
 import {modules as turbines} from '../../site/techniek/turbinelab/modules.js';
 import {cavitation, centrifugal, gear, reciprocating, vaporPressure} from '../../site/techniek/pompenlab/model.js';
-import {atmospheric, compressor, cylinder, vacuum, valve} from '../../site/techniek/pneumatieklab/model.js';
+import {atmospheric, compressor, cylinder, vacuum, valve, diagnoseMotion} from '../../site/techniek/pneumatieklab/model.js';
 import {solve} from '../../site/techniek/pneumatieklab/schakeling.js';
 import {brayton, plant, propulsion, water} from '../../site/techniek/turbinelab/model.js';
 
@@ -61,6 +61,10 @@ test('pneumatiek: aparte drukreferenties, werkzame oppervlakken en houdkracht',(
   const r=vacuum(cup);
   near(r.theory,r.delta*1000*Math.PI*0.03**2);
   assert.ok(vacuum({...cup,leak:2}).theory<r.theory);
+  near(diagnoseMotion(4,4,270).position,135);
+  near(diagnoseMotion(4,8,270).position,270);
+  near(diagnoseMotion(4,8,270).speed,0);
+  near(diagnoseMotion(5,8,270).position,135);
 });
 
 test('pneumatiek: ventielstanden en netwerkdruk',()=>{
