@@ -11,6 +11,7 @@ const REGELS={
  'klassiek-cijferen':['rk.g.008','rk.g.009','rk.g.012'],
  getalproeven:['rk.g.022'],
  'klassieke-breuken':['rk.g.023','rk.g.029','rk.g.032','rk.g.034','rk.g.035','rk.v.004'],
+ worteltrekken:['rk.g.048'],
  meten:['rk.m.001'],
  grafieken:['rk.b.005']
 };
