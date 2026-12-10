@@ -1369,6 +1369,58 @@ function druppel(x, y, r) { return '<path d="M' + x + ' ' + (y - r * 1.6) + ' C'
 function nee(x, y) { return '<circle cx="' + x + '" cy="' + y + '" r="14" fill="#fff" stroke="#b3261e" stroke-width="3"/><path d="M' + (x - 9) + ' ' + (y + 9) + ' L' + (x + 9) + ' ' + (y - 9) + '" stroke="#b3261e" stroke-width="3"/>'; }
 /* onderbuik en bovenbeen (man, zijaanzicht), dekt de wortel van de penis af */
 /* vrouw van opzij, schematisch (voorkant links) */
+/* Twee nieuwe, zelfstandig getekende vooraanzichten bij ‘Penis wassen’.
+   De meegegeven voorbeelden zijn uitsluitend als vormreferentie gebruikt. */
+var penisVoorNr = 0;
+function penisVooraanzichtSvg() {
+  var uid = 'vp-voor-' + (++penisVoorNr);
+  var s = svgOpen('0 0 760 473', 'Twee anatomische vooraanzichten van de penis en de balzak in rust. Links bedekt de voorhuid de eikel. Rechts, zonder voorhuid, zie je de ronde rand van de eikel en de opening van de plasbuis. Met een voorhuid: schuif die voorzichtig terug als dat lukt, spoel met lauw water en schuif hem daarna weer naar voren.', 'vp-plaat vp-voor');
+  var g = function (naam) { return 'url(#' + uid + '-' + naam + ')'; };
+  s += '<defs>' +
+    '<radialGradient id="' + uid + '-lichaam" cx="45%" cy="24%" r="83%"><stop stop-color="#f0c4a8"/><stop offset=".56" stop-color="#dfad91"/><stop offset="1" stop-color="#be866d"/></radialGradient>' +
+    '<radialGradient id="' + uid + '-balzak" cx="38%" cy="36%" r="74%"><stop stop-color="#efbea3"/><stop offset=".63" stop-color="#d29479"/><stop offset="1" stop-color="#a86e5e"/></radialGradient>' +
+    '<linearGradient id="' + uid + '-schacht" x1="5%" x2="95%" y1="0%" y2="15%"><stop stop-color="#b77964"/><stop offset=".33" stop-color="#edbca1"/><stop offset=".53" stop-color="#eab39a"/><stop offset=".83" stop-color="#c88a73"/><stop offset="1" stop-color="#a97262"/></linearGradient>' +
+    '<radialGradient id="' + uid + '-eikel" cx="41%" cy="35%" r="72%"><stop stop-color="#e6a49b"/><stop offset=".6" stop-color="#c98984"/><stop offset="1" stop-color="#a56c68"/></radialGradient>' +
+    '<linearGradient id="' + uid + '-lies" x1="0%" x2="100%"><stop stop-color="#8f5f54" stop-opacity=".04"/><stop offset=".66" stop-color="#8f5f54" stop-opacity=".38"/><stop offset="1" stop-color="#8f5f54" stop-opacity=".15"/></linearGradient>' +
+    '</defs>';
+  function paneel(cx, voorhuid) {
+    var p = '<g class="vp-voor-' + (voorhuid ? 'met' : 'zonder') + '" transform="translate(' + cx + ' 55)">' +
+      '<rect x="-175" y="-18" width="350" height="320" rx="14" fill="#fcf5ee" stroke="#ded0c4"/>' +
+      '<path d="M-131 -1 H131 Q139 -1 139 7 V266 Q139 273 132 273 H39 C37 258 32 247 22 239 C11 231 3 227 -4 230 C-16 237 -22 248 -27 261 L-31 273 H-132 Q-139 273 -139 266 V7 Q-139 -1 -131 -1Z" fill="' + g('lichaam') + '"/>' +
+      '<path d="M-113 16 C-94 43 -81 68 -77 92 C-73 115 -76 138 -84 160 C-94 193 -83 227 -61 244 C-51 250 -40 255 -31 257 L-31 273 H-63 C-87 254 -100 231 -101 200 C-101 168 -93 144 -96 111 C-99 73 -108 51 -125 22Z" fill="' + g('lies') + '"/>' +
+      '<path d="M110 10 C91 46 77 69 75 102 C72 133 82 156 87 176 C96 208 87 238 69 252 C56 261 48 261 39 263 L39 273 H68 C96 251 107 225 102 193 C97 156 88 135 89 106 C91 70 109 40 122 16Z" fill="#a16b59" opacity=".2"/>' +
+      '<path d="M-71 105 C-62 116 -76 149 -79 173 C-82 199 -72 224 -54 234 C-38 244 -21 241 -6 244 C10 247 25 255 44 251 C65 247 77 230 81 206 C86 176 73 148 72 118 C70 105 67 100 61 104 C50 110 40 115 26 118 C7 127 -10 127 -30 116 C-49 106 -63 97 -71 105Z" fill="' + g('balzak') + '" stroke="#a36b59" stroke-width="1.25"/>' +
+      '<path d="M-68 146 C-66 159 -71 179 -67 197 C-64 214 -54 224 -42 227 M66 150 C61 166 75 184 69 206 C65 224 54 237 44 239" fill="none" stroke="#efbda1" stroke-width="3" opacity=".49" stroke-linecap="round"/>' +
+      '<path d="M-63 177 q8 -4 16 -1 M-65 188 q10 -4 18 -1 M-60 199 q9 -4 15 -2 M50 193 q8 1 14 6 M50 208 q8 -1 13 5 M45 225 q8 -1 11 2 M15 237 q-8 -3 -12 -11" fill="none" stroke="#976052" stroke-width="1.2" stroke-linecap="round" opacity=".57"/>' +
+      '<path d="M-39 62 C-32 44 -12 40 5 41 C28 41 41 55 42 73 C39 95 39 124 44 146 C52 163 48 185 40 206 C32 229 22 234 0 236 C-23 233 -32 218 -40 201 C-47 181 -49 158 -44 142 C-42 119 -45 83 -39 62Z" fill="#824f4b" opacity=".24"/>';
+    var schacht = 'M-33 62 C-29 47 -14 42 0 42 C16 42 32 49 34 64 C34 88 31 109 34 129 C35 143 37 151 37 160';
+    if (voorhuid) {
+      p += '<path class="vp-voor-voorhuid" d="' + schacht + ' C43 174 36 188 30 200 C26 210 26 220 21 222 C12 225 -8 225 -19 223 C-26 222 -24 217 -27 210 C-31 202 -34 193 -37 184 C-41 174 -39 163 -36 152 C-31 133 -35 109 -35 89 C-35 77 -35 70 -33 62Z" fill="' + g('schacht') + '" stroke="#a56f5e" stroke-width="1.25"/>' +
+        '<path d="M-36 161 C-22 150 17 148 36 161 C26 155 17 157 7 162 C-7 166 -23 164 -36 166Z" fill="#edbda5" opacity=".55"/>' +
+        '<path d="M-30 181 C-13 174 12 174 29 179 M-26 191 C-11 184 11 185 25 189 M-24 202 C-13 198 9 197 24 200 M-21 213 C-9 210 13 210 23 212" stroke="#a77564" stroke-width="1.05" fill="none" stroke-linecap="round" opacity=".64"/>' +
+        '<path d="M-15 222 Q-9 220 -3 223 Q3 225 9 222 Q15 220 20 222" stroke="#80574e" stroke-width="1.3" fill="none" stroke-linecap="round"/>';
+    } else {
+      p += '<path class="vp-voor-schacht" d="' + schacht + ' C24 176 -23 176 -37 160 C-34 140 -34 117 -35 90 C-36 77 -35 70 -33 62Z" fill="' + g('schacht') + '" stroke="#a56f5e" stroke-width="1.25"/>' +
+        '<path class="vp-voor-eikel" d="M-38 162 C-28 151 -10 148 5 150 C20 150 33 155 39 162 C43 168 39 178 34 187 C29 201 25 212 17 219 C10 225 -4 228 -12 224 C-24 220 -29 206 -34 193 C-38 183 -44 170 -38 162Z" fill="' + g('eikel') + '" stroke="#875b55" stroke-width="1.55"/>' +
+        '<path d="M-36 162 C-20 151 11 149 29 157 C34 159 37 161 39 164" stroke="#edb5aa" stroke-width="2.15" fill="none" stroke-linecap="round"/>' +
+        '<path d="M-19 195 C-14 208 -8 215 1 215" stroke="#efafa4" stroke-width="3" fill="none" stroke-linecap="round" opacity=".5"/>' +
+        '<path class="vp-voor-plasopening" d="M3 219 q-1 3 1 6" stroke="#754c49" stroke-width="2.15" fill="none" stroke-linecap="round"/>';
+    }
+    p += '<path d="M-20 68 C-24 88 -22 106 -19 123 C-17 132 -18 141 -21 148" stroke="#f8d3b9" stroke-width="6" fill="none" opacity=".26" stroke-linecap="round"/>' +
+      '<path d="M-29 133 Q-17 130 -9 132 M-33 142 Q-21 137 -10 140 M18 83 C14 104 17 120 22 128" stroke="#8f5e54" stroke-width="1.05" fill="none" opacity=".4" stroke-linecap="round"/>';
+    p += (voorhuid ? lbl(78, 162, 'voorhuid', 'start', 25, 178) : lbl(80, 175, 'eikel', 'start', 24, 182));
+    p += '<rect x="-174" y="270" width="348" height="32" fill="#fcf5ee"/>' +
+      T(0, 291, voorhuid ? 'Met voorhuid' : 'Zonder voorhuid', 'middle', 'vet');
+    return p + '</g>';
+  }
+  s += paneel(196, true) + paneel(564, false);
+  s += '<rect x="21" y="374" width="718" height="85" rx="9" fill="#eef5ef"/>' +
+    T(36, 393, 'Wassen: spoel met lauw water, zonder zeep.', 'start', 'vet') +
+    T(36, 412, 'Heb je een voorhuid? Schuif die alleen terug als dat makkelijk gaat.', 'start', 'k') +
+    T(36, 431, 'Schuif hem na het wassen weer naar voren.', 'start', 'k') +
+    T(36, 450, 'Onder de voorhuid kan een wit laagje zitten: smegma.', 'start', 'k');
+  return s + '</svg>';
+}
 function vrouwZij() {
   var s = '';
   s += '<path d="M150 30 C140 130 150 250 214 330 C236 360 262 384 292 396 M560 30 C590 140 600 270 548 360 C530 390 500 404 470 404" fill="none" stroke="#c9cfdb" stroke-width="2" stroke-dasharray="6 6"/>';
@@ -1388,27 +1440,7 @@ function vrouwZij() {
 F.verzorging = function (opt) {
   opt = opt || {};
   var th = opt.thema || 'penis', s;
-  if (th === 'penis') {
-    s = svgOpen('380 40 400 330', 'Een penis van voren. De voorhuid is voorzichtig teruggeschoven, zodat de eikel vrij ligt. Onder de voorhuid kan smegma zitten: een wit laagje. Spoel met lauw water en schuif de voorhuid daarna terug.');
-    var R = '#E5AB97', H = '#F9ECE6';
-    s += '<path d="M432 46 L712 46 L716 360 L428 360 Z" fill="' + H + '"/>';
-    s += '<path d="M466 84 C492 124 512 158 532 196 M678 84 C652 124 632 158 612 196" stroke="' + R + '" stroke-width="2.6" fill="none" stroke-linecap="round"/>';
-    s += '<path d="M534 190 C518 232 516 290 534 318 C548 340 566 340 572 330 C578 340 596 340 610 318 C628 290 626 232 610 190 Z" fill="#F4DDD2" stroke="' + R + '" stroke-width="2.6"/>';
-    /* schacht */
-    s += '<path d="M555 112 C554 160 553 200 553 236 L591 236 C591 200 590 160 589 112 Z" fill="' + H + '"/><path d="M555 124 C554 170 553 210 553 236 M589 124 C590 170 591 210 591 236" stroke="' + R + '" stroke-width="2.6" fill="none"/>';
-    /* teruggeschoven voorhuid: een plooi onder de eikel */
-    s += '<path d="M549 232 C548 246 596 246 595 232 L596 250 C590 262 554 262 548 250 Z" fill="#F1D6CA" stroke="' + R + '" stroke-width="2.6" stroke-linejoin="round"/>';
-    /* eikel helemaal vrij */
-    s += '<path d="M554 256 C548 300 562 322 572 322 C582 322 596 300 590 256 C584 250 560 250 554 256 Z" fill="#EFC3B6" stroke="' + R + '" stroke-width="2.6"/>';
-    s += '<path d="M572 310 L572 320" stroke="#B1877B" stroke-width="3" stroke-linecap="round"/>';
-    /* smegma in de rand onder de eikel */
-    s += '<path d="M557 258 q6 4 12 1 M576 259 q6 3 11 -1" stroke="#fffdf4" stroke-width="4.5" fill="none" stroke-linecap="round"/>';
-    s += druppel(520, 270, 8) + druppel(504, 300, 6) + druppel(530, 316, 7);
-    s += lbl(640, 230, 'voorhuid', 'start', 596, 244) + '<text class="halo" x="640" y="248">teruggeschoven</text>';
-    s += lbl(640, 300, 'eikel', 'start', 588, 292) + lbl(640, 180, 'smegma', 'start', 586, 258);
-    s += '</svg>';
-    return {svg: s};
-  }
+  if (th === 'penis') return {svg: penisVooraanzichtSvg()};
   if (th === 'vulva') {
     var V = UIT_V, cx = 222;
     s = svgOpen('0 40 760 400', 'De vulva van onderen gezien. Was de schaamlippen van voren naar achteren met lauw water. De vagina maakt zichzelf schoon.');
