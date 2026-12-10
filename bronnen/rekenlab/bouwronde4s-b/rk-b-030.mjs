@@ -13,13 +13,14 @@ function duid(teller, noemer) {
   return kanswoorden[Math.sign(2 * teller - noemer) + 2];
 }
 
-export const waarschijnlijkheid = kandidaat('rk.b.030', ['duiden', 'noteren'], (tier, variant, trek) => {
+export const waarschijnlijkheid = kandidaat('rk.b.030', ['duiden', 'noteren'], (tier, variant, trek, herzien) => {
   const noemer = [4, 8, 10, 20, 25][tier - 1];
   const teller = tier === 1 ? trek(0, 1) * noemer : tier === 2 ? trek(1, 3) * 2 : trek(0, noemer);
   const uitkomsten = shuffle(Array.from({length: noemer}, (_, i) => i < teller ? 'Ster' : 'Ring'), trek);
   const taal = variant === 'duiden';
   const verwacht = `${teller}/${noemer}`;
   const decimaal = teller / noemer;
+  const kommaTekst = herzien && Number.isInteger(decimaal) ? decimaal + ',0' : nl(decimaal);
   const percentage = teller * (100 / noemer);
   const woord = duid(teller, noemer);
   const procentVeld = getal('procent', 'Kans in procenten, zonder %-teken',
@@ -55,6 +56,6 @@ export const waarschijnlijkheid = kandidaat('rk.b.030', ['duiden', 'noteren'], (
         : 'Deel het aantal sterren door het totaal. Dat geeft een waarde van 0 tot en met 1.',
       `${teller} van de ${noemer} fiches hebben een ster. Dat is ${verwacht}, of ${percentage}%.`,
     ],
-    uitleg: `De kans op een ster is ${verwacht}, oftewel ${nl(decimaal)} en ${percentage}%. Een ster trekken is ${woord}.${!taal && tier >= 5 ? ` Bij ${referentie} hoort ${gelijk}.` : ''}`,
+    uitleg: `De kans op een ster is ${verwacht}, oftewel ${kommaTekst} en ${percentage}%. Een ster trekken is ${woord}.${!taal && tier >= 5 ? ` Bij ${referentie} hoort ${gelijk}.` : ''}`,
   };
 });

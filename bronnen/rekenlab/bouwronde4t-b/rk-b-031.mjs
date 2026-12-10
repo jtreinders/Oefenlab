@@ -21,12 +21,14 @@ function dobbelstenen(tier, trek) {
   };
 }
 
-function kaartjes(tier, trek) {
+function kaartjes(tier, trek, herzien) {
   const n = [6, 8, 10, 16, 20][tier - 1];
-  const uitkomsten = reeks(n).map(getal => [getal, getal % 3 ? 'blauw' : 'groen']);
+  const stap = herzien && tier === 3 ? trek(2, 4) : 3;
+  const uitkomsten = reeks(n).map(getal => [getal, getal % stap ? 'blauw' : 'groen']);
   const grens = trek(2, n - 2);
+  const doelkleur = herzien && tier === 3 && trek(0, 1) ? 'blauw' : 'groen';
   const event = tier < 3 ? { tekst: `een nummer boven ${grens}`, regel: ([v]) => v > grens }
-    : tier === 3 ? { tekst: 'een groen kaartje', regel: ([,kleur]) => kleur === 'groen' }
+    : tier === 3 ? { tekst: `een ${doelkleur} kaartje`, regel: ([,kleur]) => kleur === doelkleur }
       : { tekst: `een blauw kaartje met nummer boven ${grens}`, regel: ([v,kleur]) => kleur === 'blauw' && v > grens };
   return {
     prompt: `Trek blind één kaartje. Elk kaartje heeft evenveel kans. Hoe groot is de kans op ${event.tekst}?`,
@@ -34,8 +36,8 @@ function kaartjes(tier, trek) {
   };
 }
 
-export const eenvoudigeKansen = kandidaat('rk.b.031', ['dobbelsteen', 'kaartjes'], (tier, variant, trek) => {
-  const bron = variant === 'dobbelsteen' ? dobbelstenen(tier, trek) : kaartjes(tier, trek);
+export const eenvoudigeKansen = kandidaat('rk.b.031', ['dobbelsteen', 'kaartjes'], (tier, variant, trek, herzien) => {
+  const bron = variant === 'dobbelsteen' ? dobbelstenen(tier, trek) : kaartjes(tier, trek, herzien);
   const doel = tel(bron.uitkomsten, bron.event.regel);
   const totaal = bron.uitkomsten.length;
   const aanname = variant === 'dobbelsteen' ? 'De dobbelsteen is eerlijk. Bij twee dobbelstenen zijn de worpen onafhankelijk.'

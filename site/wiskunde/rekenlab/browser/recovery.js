@@ -4,12 +4,14 @@ import {skills} from './skills.js';
 import {generate} from './generators.js';
 const object=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
 const id=x=>typeof x==='string'&&x.length>0&&x.length<=200;
+// Inhoudssleutels kunnen een hele tabel of figuur bevatten. De ID-limiet geldt daarvoor niet.
+const contentKey=x=>typeof x==='string'&&x.length>0;
 const count=x=>Number.isSafeInteger(x)&&x>=0;
 const tier=x=>Number.isInteger(x)&&x>=1&&x<=5;
 const date=x=>x===null||x===undefined||Number.isFinite(x);
 const route=r=>object(r)&&Object.hasOwn(skills,r.original)&&(r.phase==='recheck'||Object.hasOwn(skills,r.prerequisite))&&count(r.correct??0)&&count(r.attempts??0);
 const unique=xs=>new Set(xs).size===xs.length;
-function validReview(r){return object(r)&&id(r.id)&&['pending','passed'].includes(r.status)&&tier(r.referenceTier)&&Number.isFinite(r.startedAt)&&Number.isFinite(r.dueAt)&&['attempts','failures','consecutive'].every(k=>count(r[k]))&&r.consecutive<=r.attempts&&r.failures<=r.attempts&&date(r.lastAttemptAt)&&['contents','structures'].every(k=>Array.isArray(r[k])&&r[k].every(id))&&Array.isArray(r.evidence)&&r.evidence.length<=20&&r.evidence.every(e=>object(e)&&id(e.questionId)&&Number.isFinite(e.at)&&tier(e.tier)&&typeof e.correct==='boolean'&&typeof e.helped==='boolean'&&typeof e.eligible==='boolean')&&(r.status!=='passed'||Number.isFinite(r.passedAt));}
+function validReview(r){return object(r)&&id(r.id)&&['pending','passed'].includes(r.status)&&tier(r.referenceTier)&&Number.isFinite(r.startedAt)&&Number.isFinite(r.dueAt)&&['attempts','failures','consecutive'].every(k=>count(r[k]))&&r.consecutive<=r.attempts&&r.failures<=r.attempts&&date(r.lastAttemptAt)&&Array.isArray(r.contents)&&r.contents.every(contentKey)&&Array.isArray(r.structures)&&r.structures.every(id)&&Array.isArray(r.evidence)&&r.evidence.length<=20&&r.evidence.every(e=>object(e)&&id(e.questionId)&&Number.isFinite(e.at)&&tier(e.tier)&&typeof e.correct==='boolean'&&typeof e.helped==='boolean'&&typeof e.eligible==='boolean')&&(r.status!=='passed'||Number.isFinite(r.passedAt));}
 export function validateSummary(s){
  if(!object(s)||s.contractVersion!=='1.0'||!id(s.sessionId)||!id(s.eventId)||!['active','completed','aborted'].includes(s.status)||!Array.isArray(s.results)||s.results.length>10||!Array.isArray(s.events)||!Array.isArray(s.firstMasteredSkills))throw Error('Ongeldig resultaat');
  const completed=s.status==='completed'&&s.results.length===10;

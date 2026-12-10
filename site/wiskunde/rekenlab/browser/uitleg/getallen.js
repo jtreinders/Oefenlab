@@ -460,7 +460,7 @@ export default {
    '9 en 8 hebben geen gemeenschappelijke deler meer. 36/32 = 9/8.'
   ],
   valkuil: 'Stop niet te vroeg. 36/32 → 18/16 is goed, maar nog niet zo ver mogelijk. Deel nog eens door 2.',
-  oefenen: 'Je vereenvoudigt echte breuken en breuken groter dan 1.',
+  oefenen: 'Je vereenvoudigt echte breuken en breuken groter dan 1. Bij een voorgestelde breuk controleer je twee dingen. Heeft die dezelfde waarde? En hebben teller en noemer nog een gemeenschappelijke deler groter dan 1?',
   toepassen: '12 van de 16 leerlingen komen op de fiets. 12/16 = 3/4 van de klas.',
   herhalen: 'Vereenvoudig morgen 15/25, 24/36 en 18/12.'
  },
@@ -737,7 +737,7 @@ export default {
  'rk.g.047': {
   titel: 'Machten met gehele exponenten',
   voorkennis: '5² betekent 5 × 5. De 2 heet de exponent. In het lab staat 5^(2) voor 5².',
-  uitleg: 'De exponent zegt hoe vaak je het grondtal met zichzelf vermenigvuldigt. 2⁵ = 2 × 2 × 2 × 2 × 2. Een exponent 0 geeft 1. Een negatieve exponent geeft een breuk: 2⁻³ = 1/2³ = 1/8.',
+  uitleg: 'De exponent zegt hoe vaak je het grondtal met zichzelf vermenigvuldigt. 2⁵ = 2 × 2 × 2 × 2 × 2. Bij een grondtal ongelijk aan nul geeft exponent 0 de waarde 1. Een negatieve exponent keert de macht om: 2⁻³ = 1/2³ = 1/8. Bij een negatief grondtal telt het aantal mintekens. (−2)³ = −8 en (−2)⁴ = 16.',
   voorbeeld: 'Bereken 3⁴. Welke exponent hoort bij 6^? = 36?',
   stappen: [
    '3⁴ = 3 × 3 × 3 × 3.',
