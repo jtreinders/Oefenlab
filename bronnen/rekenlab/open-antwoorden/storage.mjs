@@ -1,6 +1,12 @@
 import {readArchive,writeArchive} from './archive.mjs';
 import {taskIds,task} from './assessment.mjs';
 export const storageKey='rekenlab_open_antwoorden_v1';
+export function saveSnapshot(storage, previous, records, drafts, active){
+ const text=writeSnapshot(records,drafts,active);
+ if(storage.getItem(storageKey)!==previous)throw Error('Dit dossier is in een ander tabblad gewijzigd.');
+ storage.setItem(storageKey,text);
+ return text;
+}
 const fields=id=>task(id).kind==='plan'?Object.keys(task(id).rubric):['value','unit','reference','ref-value','ref-unit','count','explanation'];
 export function writeSnapshot(records,drafts,active){
  const text=JSON.stringify({schema:1,active,records:[...records.values()].map(r=>JSON.parse(writeArchive(r))),drafts:[...drafts]});

@@ -17,6 +17,14 @@ export const STAPPEN=[
 ];
 
 const NS='http://www.w3.org/2000/svg';
+/* Wat het beeld laat zien, in woorden (voor schermlezers, LABSTIJL §10) */
+function beschrijfBeeld(b){
+ if(!b)return 'Beeld';
+ if(b.type==='schema')return `Schema: ${b.midden} wordt als base ${b.links} (+ H⁺) en als zuur ${b.rechts} (− H⁺)`;
+ if(b.type==='reactie')return `Reactie: ${b.a} + ${b.b} → ${b.c} + ${b.d}. ${b.zuur?'H⁺ gaat van de amfolyt naar water':'H⁺ gaat van water naar de amfolyt'}`;
+ if(b.type==='k'){const c=constanten(b.id);return `Staafjes op logaritmische schaal voor ${b.naam}: Kz = ${wet(c.kz,2)} en Kb = ${wet(c.kb,2)}, ${c.overheerst==='zuur'?'zuur wint':'base wint'}`;}
+ return 'Beeld';
+}
 function tekenBeeld(svg,b){
  svg.replaceChildren();
  const el=(tag,attrs,t)=>{const e=document.createElementNS(NS,tag);for(const [x,v] of Object.entries(attrs))e.setAttribute(x,v);if(t!==undefined)e.textContent=t;svg.append(e);return e};
@@ -53,7 +61,7 @@ if(typeof document!=='undefined'&&document.getElementById('walk')){
   $('walkVgl').textContent=s.vergelijking||'';$('walkVgl').hidden=!s.vergelijking;
   $('walkStippen').replaceChildren(...STAPPEN.map((_,j)=>{const b=document.createElement('button');b.type='button';b.className=j===i?'on':j<i?'done':'';b.setAttribute('aria-label','Stap '+(j+1));if(j===i)b.setAttribute('aria-current','step');b.addEventListener('click',()=>{stop();i=j;toon()});return b}));
   $('walkVorige').disabled=i===0;$('walkVolgende').disabled=i===STAPPEN.length-1;
-  tekenBeeld($('walkBeeld'),s.beeld);$('walkBeeld').setAttribute('aria-label','Beeld bij: '+s.titel);
+  tekenBeeld($('walkBeeld'),s.beeld);$('walkBeeld').setAttribute('aria-label',s.titel+'. '+beschrijfBeeld(s.beeld));
  }
  function stop(){clearInterval(timer);timer=null;$('walkSpeel').textContent='Speel alles af'}
  $('walkVorige').addEventListener('click',()=>{stop();if(i>0){i--;toon()}});
