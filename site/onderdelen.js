@@ -964,6 +964,34 @@ window.ONDERDELEN = [
   },
 
   {
+    vak: "rekenen", onderwerp: "klassiek",
+    titel: "Cijferen", soort: "Lab", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "proefversie",
+    tekst: "Tel op, trek af en vermenigvuldig op ruitjespapier. Onderzoek onthouden, lenen over nullen en de plaats van elk deelproduct.",
+    plaatje: "img/rekenen-klassiek-cijferen.jpg", bestand: "rekenen/klassiek-cijferen.html"
+  },
+
+  {
+    vak: "rekenen", onderwerp: "klassiek",
+    titel: "Negenproef en elfproef", soort: "Lab", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "proefversie",
+    tekst: "Test een eigen berekening met de negenproef en de elfproef. Zoek uit welke fouten de proeven vinden en wanneer ze allebei een fout missen.",
+    plaatje: "img/rekenen-getalproeven.jpg", bestand: "rekenen/getalproeven.html"
+  },
+
+  {
+    vak: "rekenen", onderwerp: "klassiek",
+    titel: "Klassiek rekenen met breuken", soort: "Lab", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "proefversie",
+    tekst: "Maak breuken gelijknamig, reken met het omgekeerde en onderzoek kruisproducten. Probeer ook de regel van drieën bij een vaste stukprijs.",
+    plaatje: "img/rekenen-klassieke-breuken.jpg", bestand: "rekenen/klassieke-breuken.html"
+  },
+
+  {
+    vak: "rekenen", onderwerp: "klassiek",
+    titel: "Worteltrekken op papier", soort: "Lab", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "proefversie",
+    tekst: "Trek een wortel op ruitjespapier. Haal cijferparen bij, bepaal de wortel cijfer voor cijfer en controleer door terug te kwadrateren.",
+    plaatje: "img/rekenen-worteltrekken.jpg", bestand: "rekenen/worteltrekken.html"
+  },
+
+  {
     vak: "rekenen", onderwerp: "rekenen",
     titel: "Bouw je rekenhuis", soort: "Spel", tekst: "Koop meubels met de munten die je bij het rekenen verdient en richt je eigen huis in.",
     schooltype: "beide", bouw: "beide", kwaliteitsstatus: "proefversie",
