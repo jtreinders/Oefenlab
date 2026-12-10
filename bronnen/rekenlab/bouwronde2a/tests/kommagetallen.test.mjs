@@ -1,3 +1,4 @@
+import {calibratedVersion} from '../../../../site/wiskunde/rekenlab/versions.mjs';
 // Automatische tests voor bouwronde 2a (kommagetallen). Vanuit de repositoryroot:
 //   node --test bronnen/rekenlab/bouwronde2a/tests/kommagetallen.test.mjs
 //   KOMMA_N=3000 node --test bronnen/rekenlab/bouwronde2a/tests/kommagetallen.test.mjs   (zware run)
@@ -309,7 +310,7 @@ test('Ongeldige invoer en isolatie: integratie in de app; bestaande vaardigheden
  assert.throws(()=>generate({skillId:'rk.g.036',tier:6,seed:1}));
  assert.throws(()=>generate({skillId:'rk.g.036',tier:1,seed:1.5}));
  assert.throws(()=>generate({skillId:'rk.g.036',tier:1,seed:1,variant:'bestaat-niet'}));
- assert.equal(proposedGeneratorVersion,'2.3.0');assert.equal(actieveVersie,'2.26.0');
+ assert.equal(proposedGeneratorVersion,'2.3.0');assert.ok(calibratedVersion(actieveVersie));
  assert.equal(Object.keys(productie).length,169);for(const id of decimalIds)assert.equal(id in productie,true);
  for(const r of decimalRows){assert.equal(r.tiers.length,5);assert.ok(r.variants.length>=2);assert.equal(r.module,'G');assert.deepEqual(r.prerequisites,[]);}
  for(const id of decimalIds)assert.equal(decimalPolicies[id].minStructures,decimalCoverage[id].length);

@@ -1,3 +1,4 @@
+import {calibratedVersion} from '../../../site/wiskunde/rekenlab/versions.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -13,7 +14,7 @@ import {foundationIds} from './runtime.mjs';
 
 test('4M: registry, policies en oude cohortgrenzen',()=>{
   const historical=JSON.parse(readFileSync(new URL('./registry-2100.json',import.meta.url)));
-  assert.equal(generatorVersion,'2.26.0');
+  assert.ok(calibratedVersion(generatorVersion));
   assert.equal(Object.keys(skills).length,169);
   assert.deepEqual(v210Variants,Object.fromEntries(Object.values(historical.skills).map(s=>[s.id,s.variants])));
   for(const [id,skill] of Object.entries(historical.skills))assert.deepEqual(v219SkillDefinitions[id],skill);

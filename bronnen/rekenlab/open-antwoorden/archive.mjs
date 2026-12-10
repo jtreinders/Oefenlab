@@ -23,7 +23,7 @@ export function writeArchive(record){const text=serialize(record);readArchive(te
 function validateTaskResponse(id,response){
  const exactKeys=(value,keys)=>value&&typeof value==='object'&&!Array.isArray(value)&&Object.keys(value).length===keys.length&&keys.every(k=>Object.hasOwn(value,k));
  const strings=(value,keys)=>exactKeys(value,keys)&&keys.every(k=>typeof value[k]==='string');
- if(id==='meetplan'){
+ if(task(id).kind==='plan'){
   if(!strings(response,Object.keys(task(id).rubric)))throw Error('Onjuist planantwoordcontract');
  }else if(!exactKeys(response,['estimate','reference','explanation'])||!strings(response.estimate,['value','unit'])||!strings(response.reference,['id','value','unit','count'])||typeof response.explanation!=='string')throw Error('Onjuist schattingsantwoordcontract');
 }

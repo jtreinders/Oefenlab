@@ -1,0 +1,12 @@
+// Gegenereerd door bronnen/rekenlab/bouw-browser.py; wijzig de .mjs-bron.
+// Gegenereerd door bronnen/rekenlab/bouwronde1a/bouw.py; wijzig de bron.
+// Grenzen zijn openbare didactische taakafspraken, geen populatie- of meetnormen.
+const band=(low,high)=>({low,high,lowClosed:true,highClosed:true});
+const ref=(id,label,low,high,countLow,countHigh)=>({id,label,low,high,countLow,countHigh});
+export const tasks=[
+ {id:'deur',tier:1,dimension:'lengte',prompt:'Een deur is iets hoger dan een volwassene van ongeveer 1,8 meter die ernaast staat. Schat de deurhoogte. Kies zelf een eenheid en leg je vergelijking uit.',bands:[band('1.8','2.3')],references:[ref('persoon','Volwassene','1.7','1.9','1','1.3')],coherenceAbsolute:'0.2',hint:'Vergelijk de bovenkant van de deur met de persoon. Een schatting hoeft niet exact te zijn.'},
+ {id:'tafel',tier:2,dimension:'lengte',prompt:'Op een tafel passen langs de lengte ongeveer vijf lange kanten van een A4-vel. Schat de tafellengte. Kies een referentiemaat en leg uit waarom die helpt.',bands:[band('1.35','1.65')],references:[ref('a4','Lange kant A4','0.29','0.31','4.5','5.5')],coherenceAbsolute:'0.15',hint:'Je mag een bekende papiermaat gebruiken, of een andere referentie onderbouwen.'},
+ {id:'water',tier:3,dimension:'massa',prompt:'Een fles met inhoud 1 liter is ongeveer halfvol met water. Schat alleen de massa van het water. De fles telt niet mee. Leg uit welke referentie je gebruikt.',bands:[band('0.4','0.6')],references:[ref('literwater','Massa van een liter water','0.98','1.02','0.4','0.6')],coherenceAbsolute:'0.1',hint:'Denk aan de massa van een volle liter water en welk deel daarvan in de fles zit.'},
+ {id:'kan',tier:4,dimension:'inhoud',prompt:'Een kan vult naar schatting vier gewone drinkglazen. Schat de inhoud van de kan. Kies zelf een maat voor een glas en onderbouw je uitkomst.',bands:[band('0.8','1.2')],references:[ref('glas','Drinkglas','0.2','0.3','4','4')],coherenceAbsolute:'0.1',hint:'Bepaal eerst een bruikbare inhoud voor één glas. Gebruik daarna je waarneming.'},
+ {id:'gang',tier:5,dimension:'lengte',prompt:'Een leerling loopt een gang in 12 eigen stappen. Schat de lengte. Kies en verantwoord een staplengte. Benoem ook waarom de uitkomst onzeker is.',bands:[band('8.4','9.6'),band('7.2','8.4')],references:[ref('groot','Grote stap','0.7','0.8','12','12'),ref('kleiner','Kleinere gekalibreerde stap','0.6','0.7','12','12')],coherenceAbsolute:'0.3',hint:'Verschillende staplengtes geven verschillende verdedigbare uitkomsten. Licht je eigen stapmodel toe.'}
+];
