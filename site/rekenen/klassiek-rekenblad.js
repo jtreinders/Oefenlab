@@ -19,7 +19,7 @@ export function ruitjes(rijen, beschrijving) {
       `<span class="${actief.includes(i) ? 'kr-actief' : ''}${komma === i ? ' kr-komma' : ''}">${esc(cel ?? '')}</span>`).join('')}</div>`).join('')}</div></div>`;
 }
 
-const antwoordVorm = value => String(value).trim().toLowerCase().replace(/\s+/g, '').replace(/−/g, '-').replace(',', '.');
+const antwoordVorm = value => String(value).trim().toLowerCase().replace(/\s*\/\s*/g, '/').replace(/−/g, '-').replace(',', '.');
 export function zelfdeAntwoord(invoer, doel) {
   const a = antwoordVorm(invoer), b = antwoordVorm(doel);
   const numeriek = /^(-?\d+)(?:\.(\d+))?$/;
@@ -50,7 +50,7 @@ export function startKlassiek({id, velden, lessen, voorbeelden, bouw, oefen, nu}
   $('paneel-vrij').innerHTML = `<section class="card"><h2>Vrij proberen</h2>
     <label class="kr-label">Voorbeeld<select id="vrij-voorbeeld">${voorbeeldKnoppen}<option value="eigen">Eigen invoer</option></select></label>
     <form id="vrij-form" novalidate><div class="kr-velden">${velden.map(({naam, label, keuzes, modus = 'numeric', lengte = 24}) =>
-      `<label class="kr-label">${esc(label)}${keuzes ? `<select name="${naam}">${keuzes.map(([value, tekst]) => `<option value="${esc(value)}">${esc(tekst)}</option>`).join('')}</select>` : `<input name="${naam}" inputmode="${modus}" maxlength="${lengte}" autocomplete="off" required>`}</label>`).join('')}</div>
+      `<label class="kr-label" data-veld="${naam}"><span>${esc(label)}</span>${keuzes ? `<select name="${naam}">${keuzes.map(([value, tekst]) => `<option value="${esc(value)}">${esc(tekst)}</option>`).join('')}</select>` : `<input name="${naam}" inputmode="${modus}" maxlength="${lengte}" autocomplete="off" required>`}</label>`).join('')}</div>
     <button type="submit" class="btn">Zet op papier</button><div id="vrij-melding" role="alert"></div></form>
     <hr>${speler('vrij')}</section>`;
   $('paneel-uitleg').innerHTML = `<section class="card"><h2>Uitleg</h2>
@@ -75,8 +75,18 @@ export function startKlassiek({id, velden, lessen, voorbeelden, bouw, oefen, nu}
     });
   }
   const vrijForm = $('vrij-form');
+  function pasVeldenAan() {
+    const soort = vrijForm.elements.soort?.value;
+    for (const {naam, label, labelBij, verbergBij} of velden) {
+      const veld = vrijForm.querySelector(`[data-veld="${naam}"]`);
+      veld.hidden = verbergBij?.includes(soort) ?? false;
+      vrijForm.elements[naam].disabled = veld.hidden;
+      veld.querySelector('span').textContent = labelBij?.[soort] ?? label;
+    }
+  }
   function laadVoorbeeld(v) {
     for (const {naam} of velden) vrijForm.elements[naam].value = v.waarden[naam] ?? '';
+    pasVeldenAan();
     startVrij();
   }
   function startVrij() {
@@ -96,6 +106,7 @@ export function startKlassiek({id, velden, lessen, voorbeelden, bouw, oefen, nu}
     else laadVoorbeeld(voorbeelden[Number(event.target.value)]);
   });
   vrijForm.addEventListener('input', () => { $('vrij-voorbeeld').value = 'eigen'; });
+  vrijForm.addEventListener('change', pasVeldenAan);
   vrijForm.addEventListener('submit', event => { event.preventDefault(); startVrij(); });
   function uitleg(lesId) {
     const les = lessen.find(x => x.id === lesId);

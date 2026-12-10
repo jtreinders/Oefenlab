@@ -5382,5 +5382,25 @@
       "wiskunde/rekenlab/browser/opgaven4t/b/rk-b-005.js",
       "wiskunde/rekenlab/browser/opgaven4t/b/beeld.js"
     ]
+  },
+  {
+    "id": "rekenen-klassieke-breuken",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Klassiek rekenen met breuken (klassiek rekenen)",
+    "omschrijving": "Maak breuken gelijknamig, reken met het omgekeerde en onderzoek kruisproducten. Probeer ook de regel van drieën bij een vaste stukprijs.",
+    "vak": "rekenen",
+    "lab": "rekenen/klassieke-breuken.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1238
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "rekenen/klassieke-breuken.html",
+      "rekenen/klassieke-breuken.js"
+    ]
   }
 ]
