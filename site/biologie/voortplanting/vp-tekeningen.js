@@ -1390,7 +1390,7 @@ function vrouwZij() {
 var voelPlaatNr = 0;
 function teelballenVoelenSvg() {
   var uid = 'vp-voelen-' + (++voelPlaatNr);
-  var s = svgOpen('0 0 760 405', 'Vooraanzicht van de balzak. Door de huid schematisch doorzichtig te tekenen zie je twee teelballen, met de bijballen erachter. De duim ligt boven één teelbal; de wijs- en middelvinger steunen hem van onderen. Rol die teelbal voorzichtig tussen de vingers. Voel je een hard knobbeltje of verandert de grootte? Ga dan naar de huisarts.', 'vp-plaat vp-voelen');
+  var s = svgOpen('0 0 760 405', 'Vooraanzicht van de balzak. Door de huid schematisch doorzichtig te tekenen zie je twee teelballen, met de bijballen erachter. De wijs- en middelvinger liggen boven één teelbal, met de duim eronder. Rol die teelbal voorzichtig tussen de vingers. Voel je een hard knobbeltje of verandert de grootte? Ga dan naar de huisarts.', 'vp-plaat vp-voelen');
   s += '<defs><linearGradient id="' + uid + '-huid" x1="0%" y1="0%" x2="95%" y2="100%"><stop stop-color="#f8d3b6"/><stop offset="1" stop-color="#d69781"/></linearGradient>' +
     '<radialGradient id="' + uid + '-teelbal" cx="36%" cy="28%" r="70%"><stop stop-color="#efedf8"/><stop offset=".65" stop-color="#d1cbe7"/><stop offset="1" stop-color="#aaa0c7"/></radialGradient>' +
     '<linearGradient id="' + uid + '-hand" x1="2%" y1="100%" x2="78%" y2="10%"><stop stop-color="#ce976e"/><stop offset=".55" stop-color="#eebc94"/><stop offset="1" stop-color="#f5cfab"/></linearGradient></defs>';
@@ -1406,22 +1406,21 @@ function teelballenVoelenSvg() {
     '<path class="vp-vl-bijbal-links" d="M252 230 C245 212 247 189 252 173 C258 149 274 136 295 138 C308 139 320 147 322 157 C323 164 315 166 311 162 C303 154 296 151 285 153 C274 154 266 166 261 181 C255 198 254 215 257 227 C258 230 255 233 252 230Z" fill="#7570ba" stroke="#49417f" stroke-width="1.7"/>' +
     '<path class="vp-vl-bijbal-rechts" d="M419 227 C427 210 430 191 425 173 C420 149 407 134 387 132 C371 130 359 136 355 147 C351 157 359 164 366 158 C374 151 380 146 389 148 C406 151 414 165 419 182 C424 197 421 211 417 224 C416 228 418 230 419 227Z" fill="#7570ba" stroke="#49417f" stroke-width="1.7"/>' +
     '<path d="M256 188 C258 173 264 160 273 153 M366 145 Q381 133 397 140 Q414 147 420 166" stroke="#b6a9dc" stroke-width="2" fill="none" stroke-linecap="round"/>';
-  /* Driekwartaanzicht: de duim geeft lichte steun bovenaan. Wijs- en
-     middelvinger komen samen onder één teelbal; de overige vingers zijn gebogen. */
+  /* Naar de gebruikersfoto's: twee geflecteerde vingers boven, duim ertegenover.
+     De achterste vinger zit iets hoger; ringvinger en pink zijn hier verborgen. */
   s += '<g class="vp-vl-hand">' +
-    '<path class="vp-vl-gevouwen-vingers" d="M167 306 C182 297 197 294 208 296 C227 291 246 288 256 298 C262 304 258 312 250 316 L239 320 C251 321 253 331 244 337 C234 343 215 344 197 343 C184 342 175 337 165 331Z" fill="#d39a74" stroke="#8e5e47" stroke-width="1.75" stroke-linejoin="round"/>' +
-    '<path d="M208 318 Q221 323 239 320 M194 329 Q211 338 229 333" fill="none" stroke="#a16b50" stroke-width="1.5" stroke-linecap="round"/>' +
-    '<path class="vp-vl-middelvinger" d="M180 286 C210 265 235 262 265 254 C284 247 306 233 322 232 C335 231 343 240 342 251 C341 261 331 268 317 272 C288 282 266 288 245 299 C218 314 194 316 179 310Z" fill="#dba47e" stroke="#8e5e47" stroke-width="1.8"/>' +
-    '<path d="M325 235 C332 234 338 240 338 246 Q338 253 331 255 Q323 256 320 250 Q320 241 325 235Z" fill="#f3c9ae" stroke="#a87459" stroke-width="1.1"/>' +
-    '<path class="vp-vl-handvorm" d="M63 315 C85 306 105 297 125 283 C142 271 147 255 152 233 C156 215 162 198 174 181 C183 169 196 160 209 149 C222 138 234 132 248 129 C260 126 273 129 280 136 C286 142 284 150 278 155 C273 160 265 162 256 162 C240 163 226 170 215 184 C204 198 202 211 207 224 C212 240 226 247 243 247 C263 246 280 240 294 237 C308 235 319 238 324 247 C330 257 325 265 315 269 C305 274 291 271 279 274 C259 280 246 288 231 307 C218 324 198 338 177 342 C149 348 119 357 79 375 C69 358 63 336 63 315Z" fill="' + hand + '" stroke="#8e5e47" stroke-width="2.25" stroke-linejoin="round"/>' +
-    '<path d="M73 350 C99 338 118 326 143 320 C167 316 180 323 197 320 C212 317 225 307 235 297 C222 320 201 334 177 338 C146 346 111 359 79 370Z" fill="#b87955" opacity=".27"/>' +
-    '<path d="M158 232 C165 207 175 191 190 178 C204 166 221 154 240 151 C229 157 218 168 210 180 C195 201 191 222 201 241 C184 235 173 231 158 232Z" fill="#f9dab9" opacity=".56"/>' +
-    '<path d="M147 272 C154 289 170 302 187 306 M178 246 C186 271 205 283 229 281 C249 279 264 277 279 274 M197 159 Q207 161 214 169 M226 146 Q234 148 239 154 M270 243 Q273 250 273 256 M105 314 Q119 306 133 304 M110 324 Q123 318 138 316" stroke="#a36f53" stroke-width="1.5" fill="none" stroke-linecap="round"/>' +
-    '<path d="M261 132 C269 133 277 137 279 142 C280 147 277 152 270 153 Q261 153 255 148 C251 144 255 135 261 132Z M304 241 C312 240 320 244 322 250 C323 255 320 260 316 262 Q311 263 305 260 C300 257 299 246 304 241Z" fill="#f8d8c0" stroke="#a87459" stroke-width="1.1"/></g>';
+    '<path class="vp-vl-middelvinger" d="M92 151 C102 132 122 121 147 112 C166 104 187 90 207 86 C222 82 233 86 244 92 C257 91 276 96 290 103 C305 110 310 117 319 125 C332 135 335 144 328 152 C322 160 311 159 302 154 C291 147 286 138 276 132 C264 136 251 134 238 128 C223 134 206 130 189 134 C164 141 153 150 142 163Z" fill="#d9a681" stroke="#8e5e47" stroke-width="1.8" stroke-linejoin="round"/>' +
+    '<path d="M159 116 C179 106 195 94 214 93 C230 93 237 97 248 100 C268 99 281 104 294 110 C280 110 264 110 248 115 C228 109 211 116 192 123Z" fill="#f3c9a7" opacity=".7"/>' +
+    '<path d="M237 100 Q245 106 244 114 M277 113 Q282 119 281 124 M280 132 Q289 127 291 121" fill="none" stroke="#a16b50" stroke-width="1.4" stroke-linecap="round"/>' +
+    '<path class="vp-vl-handvorm" d="M0 278 C28 267 37 230 46 190 C49 165 61 147 79 137 C98 125 116 126 134 131 C151 135 167 133 183 133 C202 132 215 137 228 141 C248 139 264 144 278 148 C290 151 299 161 310 165 C326 170 329 184 315 192 C301 197 285 187 273 179 C258 181 246 178 234 175 C217 179 196 175 185 170 C167 176 151 172 143 164 C134 180 137 194 147 206 C159 221 180 228 199 233 C216 237 232 234 248 232 C265 229 277 231 286 237 C299 241 309 250 312 259 C315 268 309 274 300 275 C289 276 279 269 271 273 C255 282 236 284 219 289 C194 297 171 311 145 322 C121 333 101 336 81 339 C52 347 25 358 0 371Z" fill="' + hand + '" stroke="#8e5e47" stroke-width="2.15" stroke-linejoin="round"/>' +
+    '<path d="M48 274 C68 281 82 291 103 298 C124 304 147 296 170 284 C189 274 204 268 222 270 C238 272 254 271 272 261 C285 253 299 258 309 267 C306 275 295 274 286 270 C279 270 275 273 270 274 C252 282 236 284 219 289 C194 297 171 311 145 322 C119 334 98 335 81 339 C65 331 54 310 48 274Z" fill="#b87955" opacity=".29"/>' +
+    '<path d="M56 185 C62 157 80 143 102 139 C117 136 124 142 133 145 C169 151 186 140 213 148 C189 151 174 158 153 155 C124 152 108 156 92 167 C75 179 66 195 65 211Z" fill="#f9dab9" opacity=".62"/>' +
+    '<path d="M121 183 C118 216 143 237 175 246 C190 251 205 250 219 248 M142 165 Q135 152 140 143 M182 169 Q178 154 182 145 M233 174 Q228 165 231 155 M241 149 Q242 155 246 158 M273 179 Q277 170 279 165 M245 238 Q254 245 255 253 M257 236 Q265 243 267 249 M82 286 Q103 297 121 293" stroke="#a16b50" stroke-width="1.5" fill="none" stroke-linecap="round"/>' +
+    '<path d="M307 171 Q317 171 321 177 Q323 184 317 188 Q309 188 304 183 Q301 176 307 171Z M287 247 C295 246 303 251 307 257 C310 263 307 267 301 268 C294 268 287 264 284 259 C281 255 282 249 287 247Z" fill="#f6d2b7" stroke="#a87459" stroke-width="1.1"/></g>';
   s += '<g class="vp-vl-rol" fill="none" stroke="#17703f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">' +
     '<path d="M271 203 Q273 183 287 175 M279 175 L287 174 L285 183"/>' +
     '<path d="M308 211 Q305 229 293 237 M301 238 L293 238 L294 229"/></g>';
-  s += lbl(145, 112, 'duim', 'end', 266, 145) + lbl(218, 394, 'wijs- en middelvinger', 'end', 323, 260) +
+  s += lbl(213, 59, 'wijs- en middelvinger', 'end', 305, 155) + lbl(172, 370, 'duim', 'end', 294, 259) +
     lbl(501, 112, 'bijbal: voelt zachter', 'start', 392, 143) +
     lbl(501, 181, 'teelbal: glad en stevig', 'start', 390, 201) +
     lbl(501, 246, 'balzak', 'start', 438, 247) +
