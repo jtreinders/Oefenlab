@@ -1,6 +1,6 @@
 # Beeldopdracht voor ChatGPT of Dot — Mechatronica
 
-De werkende simulaties gebruiken eigen 3D-geometrie en SVG. De volgende rasterbeelden zijn de aanvullende praktijkillustraties voor het uitlegdeel. Houd de kenmerken technisch geloofwaardig en vrij van fabrikantlogo's. Lever een liggend bronbestand en een geoptimaliseerde WebP-versie met dezelfde kadrering. Plaats labels en bijschriften later in HTML.
+De werkende simulaties gebruiken eigen 3D-geometrie en SVG. De uitvoering staat in [issue #1276](https://github.com/jtreinders/Oefenlab/issues/1276). De volgende rasterbeelden zijn de aanvullende praktijkillustraties voor het uitlegdeel. Houd de kenmerken technisch geloofwaardig en vrij van fabrikantlogo's. Lever een liggend bronbestand en een geoptimaliseerde WebP-versie met dezelfde kadrering. Plaats labels en bijschriften later in HTML.
 
 | Bestandsnaam | Bronformaat | Aanzicht en technische specificaties |
 |---|---|---|

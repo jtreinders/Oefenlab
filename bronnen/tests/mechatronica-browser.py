@@ -87,6 +87,13 @@ def functional(page):
     expect(page.get_by_text('Goed.', exact=False).filter(has_text='integraal verzamelt')).to_be_visible()
     page.get_by_role('button', name='Volgende', exact=True).click()
     expect(page.get_by_role('heading', name='Opdracht 2 van 8')).to_be_visible()
+    route(page, 'regeltechnieklab', 'staprespons')
+    page.get_by_label('Dempingsfactor', exact=True).press('Home')
+    expect(page.get_by_text('Toenemende trilling', exact=True)).to_be_visible()
+    route(page, 'storingsdiagnoselab', 'sensoren')
+    inductive = page.locator('.mc-stage svg').inner_html()
+    page.get_by_label('Kies een storing', exact=True).select_option('sensoren-3')
+    assert page.locator('.mc-stage svg').inner_html() != inductive
     route(page, 'storingsdiagnoselab', 'elektrisch', 'oefen')
     measure(page, 'wire', 'Stroom')
     expect(page.get_by_text('Dit meetpunt vraagt een andere meetstand.')).to_be_visible()

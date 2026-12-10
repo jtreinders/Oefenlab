@@ -172,17 +172,18 @@ function stepResponse({controls,stage,meter}) {
     {key:'y',label:'Respons'},{key:'goal',label:'Eindwaarde'},{key:'band',label:'63,2%'}
   ],{height:310,yLabel:'Genormaliseerde uitgang'});
   function draw() {
-    const end=p.delay+(p.order==='1'?7*p.tau:Math.min(180,8/Math.min(p.damping,1/p.damping)/p.omega));
+    const end=p.delay+(p.order==='1'?7*p.tau:p.damping<=0?6/p.omega:Math.min(180,8/Math.min(p.damping,1/p.damping)/p.omega));
     const data=Array.from({length:501},(_,i)=>{const x=end*i/500;return {x,y:response(x,p),goal:1,band:p.order==='1'?.63212:NaN};});
     const last=data.findLastIndex(row=>Math.abs(row.y-1)>.02);
     output(data);
     readings(meter,[['Model',p.order+'e orde'],['Vertraging',fmt(p.delay)+' s'],
-      ['Overshoot',fmt(100*(p.order==='2'&&p.damping<1?Math.exp(-Math.PI*p.damping/Math.sqrt(1-p.damping**2)):0),1)+'%'],
+      ['Overshoot',p.order==='2'&&p.damping<=0?'geen stationair eindgedrag':fmt(100*(p.order==='2'&&p.damping<1?Math.exp(-Math.PI*p.damping/Math.sqrt(1-p.damping**2)):0),1)+'%'],
+      ['Stabiliteit',p.order==='1'||p.damping>0?'Uitdovend':p.damping===0?'Blijvende trilling':'Toenemende trilling'],
       ['Insteltijd ±2%',last<data.length-1?fmt(data[last+1]?.x??0)+' s':'buiten grafiek'],
       [p.order==='1'?'63,2% op':'Eigenfrequentie',p.order==='1'?fmt(p.delay+p.tau)+' s':fmt(p.omega)+' rad/s']]);
   }
   select(controls,'Systeemorde',[['1','Eerste orde'],['2','Tweede orde']],p.order,v=>{p.order=v;draw();});
-  for(const [key,label,a,b,inc] of [['tau','Tijdconstante (s)',.5,12,.1],['omega','Eigenfrequentie (rad/s)',.2,3,.05],['damping','Dempingsfactor',.05,1.8,.01],['delay','Dode tijd (s)',0,10,.1]])
+  for(const [key,label,a,b,inc] of [['tau','Tijdconstante (s)',.5,12,.1],['omega','Eigenfrequentie (rad/s)',.2,3,.05],['damping','Dempingsfactor',-.45,1.8,.01],['delay','Dode tijd (s)',0,10,.1]])
     range(controls,label,a,b,inc,p[key],v=>{p[key]=v;draw();});
   draw();
 }

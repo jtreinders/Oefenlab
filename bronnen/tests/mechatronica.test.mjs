@@ -142,6 +142,10 @@ test('Analytische stapresponsen en margepunten',()=>{
   const z=.4,w=2,tp=Math.PI/(w*Math.sqrt(1-z*z));
   near(response(tp,{order:'2',omega:w,damping:z,delay:0})-1,Math.exp(-z*Math.PI/Math.sqrt(1-z*z)));
   near(response(40,{order:'2',omega:2,damping:1.5,delay:1}),1,1e-7);
+  const unstable={order:'2',omega:1,damping:-.2,delay:0};
+  const firstPeak=Math.PI/Math.sqrt(1-unstable.damping**2);
+  assert.ok(response(3*firstPeak,unstable)>response(firstPeak,unstable));
+  near(response(Math.PI,{...unstable,damping:0}),2);
   const p={gain:3,tau:1.5,delay:.35};
   assert.ok(margins(p).gain>0&&margins(p).phase>0);
   assert.ok(margins({...p,gain:10,delay:1.5}).phase<0);

@@ -109,7 +109,7 @@ Waarom kan verzadiging een lage snelheid geven? | Het maximale koppel dekt de la
 `),
 lesson('staprespons','Staprespons en systeemgedrag','Leid tijdconstante en demping af uit genormaliseerde responsen.',[
   'Lees tijd vanaf de stap | Dode tijd verschuift het begin. Na één tijdconstante bereikt een eerste-ordesysteem ongeveer 63,2% van de stap.',
-  'Vergelijk demping | Een tweede-ordesysteem met kleine positieve demping kan over de eindwaarde heen gaan. Kijk wanneer het binnen de 2%-band blijft.'
+  'Vergelijk demping | Een tweede-ordesysteem met kleine positieve demping kan over de eindwaarde heen gaan. Kijk wanneer het binnen de 2%-band blijft. Test ook nul demping en negatieve demping.'
 ],{},`
 Wanneer bereikt de eerste-ordekromme ongeveer 63,2%? | Eén tijdconstante na het einde van de dode tijd | Vlak vóór de ingangsstap | Altijd na 63,2 seconden | De eerste-ordeformule geeft 1 − exp(−1).
 Bij 2 s dode tijd en τ = 4 s, wanneer zie je 63,2%? | 6 s | 4 s | 8 s | Tel dode tijd en tijdconstante op.

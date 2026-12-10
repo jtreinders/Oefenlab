@@ -44,7 +44,7 @@ const cylinder=(x,y,f,hydraulic=false)=>group(x,y,
   ${steel(0,24,16,50)}${steel(143,24,16,50)}${screw(7,31)}${screw(150,31)}
   <path d="M12 25V12h9v12m109 0V12h9v12" fill="#6d8799" stroke="#42596c" stroke-width="2"/>`);
 function electric(values){
-  const light=values.current>.05&&values.load>7;
+  const light=values.current>.05&&values.load>7 ? Math.min(1,values.load/24) : 0;
   return `<path d="M121 71H496V117M496 151V183H121V157" fill="none" stroke="#496679" stroke-width="4"/>
   <path d="M121 71V100" stroke="#496679" stroke-width="4"/>
   ${panel(39,85,'24 V DC',['+','−','PE'])}
@@ -52,7 +52,7 @@ function electric(values){
   <path d="M224 71h38" stroke="#334f61" stroke-width="4"/>
   <rect x="333" y="54" width="51" height="35" rx="4" fill="#e1e9f1" stroke="#405b70" stroke-width="2"/>
   <path d="M341 71h33m-16 18v12" stroke="#405b70" stroke-width="3"/>
-  <circle cx="496" cy="135" r="20" fill="${light?'#ffe08c':'#dfe8ef'}" stroke="#506c7d" stroke-width="3"/>
+  <circle cx="496" cy="135" r="20" fill="#dfe8ef" stroke="#506c7d" stroke-width="3"/><circle cx="496" cy="135" r="17" fill="#ffcc55" opacity="${light}"/>
   <path d="M484 123l24 24m0-24l-24 24" stroke="#506c7d" stroke-width="2"/>
   <path d="M391 183v-15m-12 0h24m-20 5h16" stroke="#526d80" stroke-width="2"/>
   <text x="200" y="110">Schakelaar</text><text x="339" y="125">Relais</text><text x="528" y="140">Lamp</text>`;
@@ -71,7 +71,7 @@ function fluid(values,t,h,anim) {
   const phase=-t*22;
   const normalized=values.position==='In'?0:values.position==='Halfweg'?.5:values.position==='Uit'?1:
     typeof values.speed==='number'?Math.max(0,Math.min(1,values.speed/160)):.5;
-  const f=anim.motion?anim.motion(t):Math.min(t*.9,normalized);
+  const f=anim.motion?anim.motion(t):values.speed<0?Math.max(.09,.8+t*values.speed/100):Math.min(t*.9,normalized);
   return pipe('M113 126H283V98H391',h?'#bd7837':'#2786a3',values.flow?phase:0)+
     pipe('M524 104V170H113V147',h?'#bd7837':'#2786a3',values.flow?-phase:0)+
     (h?group(54,116,steel(0,0,104,57)+`<rect x="9" y="24" width="86" height="26" rx="3" fill="#ccb083"/><circle cx="49" cy="8" r="20" fill="url(#diag-steel)" stroke="#40586c" stroke-width="2"/><path d="M42 3l15 5-15 6z" fill="#466578"/>`):
@@ -81,14 +81,36 @@ function fluid(values,t,h,anim) {
     cylinder(377,87,Math.min(1,f),h)+gauge(365,73,'bar')+
     '<text x="45" y="200">'+(h?'Pomp en reservoir':'Luchtverzorging')+'</text><text x="234" y="185">Stuurventiel</text><text x="423" y="185">Cilinder</text>';
 }
-function electronics(id,values,t){
-  const f=values.position==='Halfweg'?.5:values.position==='In'?0:1;
+function sensor(kind){
+  const shell=steel(8,30,82,35)+screw(15,35)+screw(83,35);
+  const lens=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#9ad0e2" stroke="#416274" stroke-width="2"/>`;
+  if(kind.startsWith('Inductief')||kind.startsWith('Capacitief')){
+    const cap=kind.startsWith('Capacitief');
+    return group(41,85,`<path d="M5 38h20" stroke="#344b5c" stroke-width="7"/>${steel(25,27,64,23,9)}`+
+      Array.from({length:10},(_,i)=>`<path d="M${30+i*5} 28v21" stroke="#5b7689" stroke-width="1"/>`).join('')+
+      `<path d="M55 23h18l6 8v15l-6 7H55l-5-7V31Z" fill="url(#diag-steel)" stroke="#4a6374"/>${lens(88,38,10)}
+      <path d="M104 37h15" stroke="#8c784a" stroke-dasharray="3 4"/>
+      <rect x="122" y="12" width="${cap?15:24}" height="53" rx="3" fill="${cap?'#add6df':'#8c9fad'}" stroke="#526d80"/>`);
+  }
+  if(kind.startsWith('Optisch'))return group(51,85,shell+lens(83,46,11)+`<path d="M94 46h32" stroke="#ab7045" stroke-dasharray="5 3"/>${steel(124,29,12,34,2)}`);
+  if(kind.startsWith('Temperatuur'))return group(48,85,`<rect x="4" y="43" width="114" height="32" rx="4" fill="#aed4e2" stroke="#4b677a"/>${steel(32,23,56,17)}${steel(57,36,7,31,2)}${steel(43,41,33,7,2)}`);
+  if(kind.startsWith('Druk'))return group(49,83,pipe('M4 71H118','#4a89a0',0)+steel(46,45,21,24)+`<circle cx="56" cy="27" r="23" fill="url(#diag-steel)" stroke="#3d5669" stroke-width="2"/><circle cx="56" cy="27" r="16" fill="#d2e8ec"/><path d="M49 32l11-12" stroke="#456678" stroke-width="2"/>`);
+  if(kind.startsWith('Encoder'))return group(55,83,steel(2,42,112,12)+`<ellipse cx="60" cy="47" rx="27" ry="33" fill="url(#diag-steel)" stroke="#405c70" stroke-width="2"/>
+    <ellipse cx="60" cy="47" rx="18" ry="24" fill="none" stroke="#294a60" stroke-width="4" stroke-dasharray="3 3"/>
+    <rect x="63" y="9" width="43" height="16" rx="4" fill="#334e63"/>`);
+  if(kind.startsWith('Eindstand'))return group(54,85,shell+`<path d="M45 32l29-21" stroke="#4d6c7d" stroke-width="5"/><circle cx="74" cy="11" r="8" fill="url(#diag-steel)" stroke="#38566b" stroke-width="2"/>
+    <rect x="96" y="29" width="28" height="15" rx="3" fill="#859cab" stroke="#405c70"/>`);
+  return group(57,86,shell);
+}
+function electronics(id,values,t,sensorKind){
+  const f=values.actuator==='Uit'||values.position==='In'?0:values.position==='Halfweg'?.5:1;
+  const stroke=id==='plc'?Math.max(0,t-values.timer):t;
   return pipe('M132 118H478','#7c9cb2',0)+
-    (id==='sensoren'?group(57,86,steel(0,22,82,52)+`<path d="M16 20h50v-16H16Z" fill="#758e9e" stroke="#415d70"/><path d="M25 14h30" stroke="#d7a24e" stroke-width="3" stroke-dasharray="5 3"/>`):
+    (id==='sensoren'?sensor(sensorKind):
       group(59,87,steel(0,28,88,45)+steel(18,7,30,28)+`<path d="M50 24h26" stroke="#906b46" stroke-width="3" stroke-dasharray="4 3"/>`))+
     panel(175,63,id==='sensoren'?'Meetconverter':'PLC',['I0','I1','T0','Q0'])+
     panel(322,63,id==='sensoren'?'Signaalmonitor':'Veldrelais',['24V','IN','OUT'])+
-    (id==='plc'||id==='systematisch'?cylinder(456,91,Math.min(f,t*.8)):group(475,88,steel(0,12,101,68)+`<rect x="12" y="23" width="76" height="28" rx="3" fill="#c3dcd9"/><path d="M19 39h15l8-8 9 10h27" fill="none" stroke="#2a6263" stroke-width="2"/>`))+
+    (id==='plc'||id==='systematisch'?cylinder(456,91,Math.min(f,stroke*.8)):group(475,88,steel(0,12,101,68)+`<rect x="12" y="23" width="76" height="28" rx="3" fill="#c3dcd9"/><path d="M19 39h15l8-8 9 10h27" fill="none" stroke="#2a6263" stroke-width="2"/>`))+
     '<text x="52" y="196">Sensor / ingang</text><text x="189" y="196">Besturing</text><text x="327" y="196">Uitgang</text><text x="491" y="196">Proces</text>';
 }
 function heat(t,values){
@@ -113,12 +135,12 @@ export function machine(parent,onPoint){
     const id=system.id;
     const draw=id==='elektrisch'?electric(values):['motor','trillingen','thermografie'].includes(id)?drivetrain(values,elapsed):
       ['pneumatisch','hydraulisch'].includes(id)?fluid(values,elapsed,id==='hydraulisch',state.repaired?{}:state.current.animation):
-      id==='warmtepomp'?heat(elapsed,values):electronics(id,values,elapsed);
+      id==='warmtepomp'?heat(elapsed,values):electronics(id,values,elapsed,state.current.values.sensor??'');
     const actualTemps=[values.connector,values.motor,values.bearing,values.shadow];
-    const hot=actualTemps.map((temp,i)=>{
+    const hot=thermal?actualTemps.map((temp,i)=>{
       const factor=Math.max(0,(temp-29)/60);
       return `<ellipse cx="${[173,209,395,516][i]}" cy="${[92,129,130,141][i]}" rx="${23+factor*37}" ry="${15+factor*32}" fill="url(#diag-heat)" opacity="${Math.min(1,.18+factor)}"/>`;
-    }).join('');
+    }).join(''):'';
     picture.innerHTML=defs+`<rect width="640" height="248" fill="url(#diag-floor)"/><rect width="640" height="248" fill="url(#diag-grid)"/>
       <g fill="#20354b" font-size="13" font-family="sans-serif">${draw}
       ${thermal?`<rect width="640" height="210" fill="#39295c" opacity=".79"/>${hot}<rect x="448" y="15" width="162" height="9" fill="url(#diag-thermal)" stroke="#fff"/><text x="448" y="40" fill="#fff">25 °C</text><text x="572" y="40" fill="#fff">90 °C</text>`:''}
