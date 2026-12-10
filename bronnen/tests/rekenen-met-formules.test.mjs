@@ -549,3 +549,23 @@ test('rest havo/vwo: flux, doppler, spanning, debiet en warmtestroom (► havo),
   // debiet: L/min goed omgerekend
   assert.ok(K.dichtbij(K.naarSI(6,'L/min'),1e-4,1e-9));
 });
+
+test('impulsbehoud, gaswet, condensator en smeltwarmte (kolom overige)',()=>{
+  for(const f of ['impulsbehoud','gaswet','condensator','smelten']){assert.equal(K.beschikbaar(f,'gt'),false,f);assert.equal(K.isExamen(f,'vwo'),false,f);}
+  assert.equal(K.constante('gas','havo').w,8.31446261815324);
+  const sym=(v,f)=>K.tokens(v,f).filter(t=>t.t==='sym').map(t=>t.key);
+  assert.deepEqual(sym('v<sub>2</sub> = m<sub>1</sub> · v<sub>1</sub> / m<sub>2</sub>','behoudUit'),['v2','ma','v1','mb']);
+  assert.deepEqual(sym('p = n · R · T / V','gaswet'),['p','nmol','Rg','T','V']);
+  assert.deepEqual(sym('E = ½ · C · U²','condEnergie'),['Ec','Cc','U']);
+  assert.deepEqual(sym('Q<sub>s</sub> = r<sub>s</sub> · m','smelten'),['Qs','rs','m']);
+  // de warmte-opgaven gebruiken m₁ en m₂ nog steeds voor hun eigen grootheden
+  assert.deepEqual(sym('Q<sub>af</sub> = m<sub>1</sub> · c<sub>1</sub> · (T<sub>1</sub> − T<sub>e</sub>)','warmteAf'),['Qaf','m1','c1','T1','Te']);
+  // 1 mol bij 273,15 K en 1,01325 · 10⁵ Pa: ongeveer 22,4 L
+  assert.ok(K.dichtbij(K.FORMULES.gaswet.los.V({nmol:1,Rg:8.31446261815324,T:273.15,p:1.01325e5}),0.02241,0.001));
+  // impulsbehoud: alleen positieve snelheden, samen verder is langzamer
+  for(let i=0;i<100;i++){const q=K.maakVraag('impulsbehoud','vwo',{onb:'v'});assert.ok(q.antwoord>0);const v1=q.data.find(d=>d.g==='v1');assert.ok(q.antwoord<v1.w,K.vraagTekst(q));}
+  // smeltwarmte van ijs uit tabel 11
+  const q=K.maakVraag('smelten','havo');assert.ok(K.binasWaarden(q).some(b=>b.voor==='rs'&&b.w===334e3&&b.tabel==='tabel 11'));
+  // gaswet: een fietsband heeft een paar bar, een ballon iets meer dan 1 bar
+  for(let i=0;i<50;i++){const q=K.maakVraag('gaswet','vwo',{onb:'p'});const pa=K.naarSI(q.antwoord,q.gevraagd.e);assert.ok(pa>0.9e5&&pa<2.2e7,K.vraagTekst(q));}
+});
