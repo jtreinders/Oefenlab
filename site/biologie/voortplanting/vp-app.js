@@ -53,7 +53,7 @@ function toonFig(doos, naam, opt, cap) {
   if (cap) { cap.textContent = ''; o.bijschrift = cap; }
   if (naam === 'plaat') return toonPlaat(doos, o);
   var fig = F[naam](o);
-  doos.innerHTML = VP.uniek(fig.svg) + (naam === 'anatomie' ? BRON_ANA : naam === 'uitwendig' ? BRON_UIT : '');
+  doos.innerHTML = (fig.html || VP.uniek(fig.svg)) + (naam === 'anatomie' ? BRON_ANA : naam === 'uitwendig' ? BRON_UIT : '');
   return fig.start ? fig.start(doos) : null;
 }
 /* een plaat van Wikimedia Commons, met legenda en bron; sommige platen staan achter een knop */

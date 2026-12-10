@@ -1424,23 +1424,23 @@ F.verzorging = function (opt) {
     return {svg: s};
   }
   if (th === 'middelen') {
-    s = svgOpen('0 0 760 440', 'Middelen bij de menstruatie: maandverband, inlegkruisje, tampon met en zonder huls, menstruatieondergoed en menstruatiecup.');
-    function kaart(x, y, w, naam, sub) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="200" rx="14" fill="#fff" stroke="var(--ol-line)" stroke-width="2"/>' + T(x + w / 2, y + 174, naam, 'middle', 'vet') + (sub ? T(x + w / 2, y + 194, sub, 'middle', 'k zacht') : ''); }
-    s += kaart(10, 10, 240, 'maandverband', 'in je onderbroek') + kaart(260, 10, 240, 'inlegkruisje', 'dun, voor weinig bloed') + kaart(510, 10, 240, 'menstruatieondergoed', 'wasbaar') ;
-    s += kaart(10, 230, 365, 'tampon', 'in de vagina, met touwtje') + kaart(385, 230, 365, 'menstruatiecup', 'in de vagina, uitwassen');
-    /* maandverband met vleugeltjes */
-    s += '<g transform="translate(130 86)"><path d="M-30 -66 C-12 -74 12 -74 30 -66 C40 -40 36 -20 34 -10 L66 -4 C72 0 72 12 66 16 L34 22 C36 34 40 50 30 70 C12 78 -12 78 -30 70 C-40 50 -36 34 -34 22 L-66 16 C-72 12 -72 0 -66 -4 L-34 -10 C-36 -20 -40 -40 -30 -66 Z" fill="#fff" stroke="#9aa3b2" stroke-width="2"/><path d="M-18 -50 C-6 -56 6 -56 18 -50 C26 -20 26 30 18 54 C6 60 -6 60 -18 54 C-26 30 -26 -20 -18 -50 Z" fill="#eef3fa" stroke="#c4ccd8" stroke-width="1.5" stroke-dasharray="4 3"/></g>';
-    /* inlegkruisje: smal en dun */
-    s += '<g transform="translate(380 86)"><path d="M-18 -60 C-6 -66 6 -66 18 -60 C26 -20 26 30 18 60 C6 66 -6 66 -18 60 C-26 30 -26 -20 -18 -60 Z" fill="#fff" stroke="#9aa3b2" stroke-width="2"/><path d="M-10 -46 C-2 -50 2 -50 10 -46 C14 -10 14 20 10 46 C2 50 -2 50 -10 46 C-14 20 -14 -10 -10 -46 Z" fill="#f7f9fc" stroke="#d3d9e3" stroke-width="1"/></g>';
-    /* menstruatieondergoed */
-    s += '<g transform="translate(630 92)"><path d="M-80 -54 L80 -54 L76 -20 C40 -8 22 20 16 60 L-16 60 C-22 20 -40 -8 -76 -20 Z" fill="#7d8db0" stroke="#4d5b7c" stroke-width="2"/><path d="M-18 4 C-10 -6 10 -6 18 4 L14 58 L-14 58 Z" fill="#4d5b7c"/><path d="M-80 -54 L80 -54 L80 -44 L-80 -44 Z" fill="#5e6e92"/></g>';
-    /* tampons: zonder en met huls */
-    s += '<g transform="translate(110 316)"><rect x="-14" y="-50" width="28" height="80" rx="13" fill="#fff" stroke="#9aa3b2" stroke-width="2"/><path d="M-14 -20 L14 -20 M-14 0 L14 0" stroke="#d3d9e3"/><path d="M0 30 C-6 38 6 44 0 52" stroke="#5b8fd6" stroke-width="2" fill="none"/></g>' + T(110, 382, 'zonder huls', 'middle', 'k zacht');
-    s += '<g transform="translate(260 316) rotate(-10)"><rect x="-13" y="-74" width="26" height="70" rx="10" fill="#f5d7e6" stroke="#b36e93" stroke-width="2"/><rect x="-9" y="-4" width="18" height="40" rx="4" fill="#f5d7e6" stroke="#b36e93" stroke-width="2"/><path d="M0 36 C-6 44 6 48 0 56" stroke="#5b8fd6" stroke-width="2" fill="none"/></g>' + T(260, 382, 'met huls', 'middle', 'k zacht');
-    /* menstruatiecup */
-    s += '<g transform="translate(567 314)"><path d="M-40 -46 C-40 -46 40 -46 40 -46 C40 0 22 30 0 34 C-22 30 -40 0 -40 -46 Z" fill="#f3d4dc" fill-opacity=".85" stroke="#b05a74" stroke-width="2.4"/><ellipse cx="0" cy="-46" rx="40" ry="8" fill="#fbe8ee" stroke="#b05a74" stroke-width="2.4"/><path d="M0 34 L0 60" stroke="#b05a74" stroke-width="5" stroke-linecap="round"/><path d="M-30 -20 C-20 -14 20 -14 30 -20" stroke="#b05a74" stroke-width="1" fill="none" opacity=".5"/></g>';
-    s += '</svg>';
-    return {svg: s};
+    function foto(id, alt) {
+      return '<img src="beelden/menstruatie/' + id + '.webp" width="416" height="416" decoding="async" alt="' + alt + '">';
+    }
+    function kaart(naam, beschrijving, inhoud, breed) {
+      return '<li class="vp-product' + (breed ? ' vp-product-breed' : '') + '"><figure>' + inhoud +
+        '<figcaption><strong>' + naam + '</strong><span>' + beschrijving + '</span></figcaption></figure></li>';
+    }
+    s = '<div class="vp-producten"><ul class="vp-producten-lijst" role="list" aria-label="Menstruatiemiddelen vergelijken">';
+    s += kaart('Maandverband', 'In je onderbroek', foto('maandverband', 'Een wit maandverband met vleugels en een dikke, doorgestikte kern.'));
+    s += kaart('Inlegkruisje', 'Dun, voor weinig bloed', foto('inlegkruisje', 'Een smal en dun wit verbandje zonder vleugels.'));
+    s += kaart('Menstruatie&shy;ondergoed', 'Wasbaar', foto('menstruatieondergoed', 'Donkerblauwe onderbroek met een zwarte, dikkere laag in het kruis.'));
+    s += kaart('Tampon', 'In de vagina, met touwtje', '<div class="vp-product-paar"><div>' +
+      foto('tampon-zonder-huls', 'Witte tampon van samengeperst katoen met een blauw touwtje.') + '<span>Zonder huls</span></div><div>' +
+      foto('tampon-met-huls', 'Roze inbrenghuls met een smallere drukstang en een wit touwtje.') + '<span>Met huls</span></div></div>', true);
+    s += kaart('Menstruatiecup', 'In de vagina, uitwassen', foto('menstruatiecup', 'Een open siliconen bekertje met een ronde rand en een kort steeltje.'), true);
+    s += '</ul><p class="bron">AI-gegenereerde productbeelden, niet op schaal.</p></div>';
+    return {html: s};
   }
   if (th === 'tampon') {
     s = svgOpen('100 20 640 420', 'Doorsnede van opzij. De vagina loopt schuin naar achteren, richting de onderrug. Een tampon duw je in die richting, niet recht omhoog. Het touwtje blijft buiten.');
