@@ -87,3 +87,22 @@ test('Generator 2.26.0 toont dezelfde eerdere grootheid- en eenheidsvragen',()=>
  }
  assert.equal(hash.digest('hex'),'1a78dd4a4f001f22079cc52e35e55af81a2ad08c806068ab5caff14f3eda95d0');
 });
+
+test('Een geholpen meetkeuze of verbetering herschrijft het eerste antwoord niet',()=>{
+ const id='rk.m.001';
+ let p=new Practice();
+ const q=p.start({skillIds:[id],scope:[id],seed:721,now:1000});
+ const goed=oplossing(q);
+ p.hint();
+ ({practice:p}=recover(p.snapshot()));
+ const first=p.submit(q.questionId,{...goed,eenheid:''},1001);
+ assert.equal(first.correct,false);
+ assert.equal(first.helped,true);
+ assert.ok(p.retry(q,goed,1002,'meetkeuze-verbeterd').correct);
+ assert.deepEqual(p.submit(q.questionId,goed,1003),first);
+ const next=p.next(1004);
+ assert.notEqual(next.questionId,q.questionId);
+ const independent=p.submit(next.questionId,oplossing(next),1005);
+ assert.equal(independent.correct,true);
+ assert.equal(independent.helped,false);
+});

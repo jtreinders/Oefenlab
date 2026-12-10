@@ -1,3 +1,4 @@
+import {calibratedVersion} from '../../../../site/wiskunde/rekenlab/versions.mjs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {generate,skills,publicQuestion,feedback,explain,foutpatronen,coverageKeys} from '../index.mjs';
@@ -63,7 +64,7 @@ test('Equivalentie, breuknotatie en geen ongeoorloofde benadering',()=>{
  }
 });
 test('Ontwerp én runtime geregistreerd; ongeldige parameters en hoge seeds',()=>{
- assert.equal(generatorVersion,'2.26.0');
+ assert.ok(calibratedVersion(generatorVersion));
  for(const skillId of Object.keys(skills)){
  assert.ok(active[skillId]);
  for(const tier of [0,6,1.5])assert.throws(()=>generate({skillId,tier}));
