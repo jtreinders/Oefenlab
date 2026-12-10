@@ -19,9 +19,11 @@ export function draaien(p, tijd) {
   switch (p.bewerking) {
     case 'Vlakdraaien': volume = Math.PI * diepte * (diameter ** 2 / 4 - (diameter / 2 - baan * voortgang) ** 2); break;
     case 'Groefsteken': volume = doorsnede(diepte * voortgang) * breedte; break;
-    case 'Conisch draaien':
-      volume = Math.PI * breedte * voortgang * (diameter * diepte * voortgang / 2 - (diepte * voortgang) ** 2 / 3);
+    case 'Conisch draaien': {
+      const onbewerkt = 1 - voortgang;
+      volume = Math.PI * breedte * (diameter*diepte*(1-onbewerkt**2)/2 - diepte**2*(1-onbewerkt**3)/3);
       break;
+    }
     default: volume = doorsnede(diepte) * breedte * voortgang;
   }
   const lokaleDiameter = p.bewerking==='Vlakdraaien'?diameter*(1-voortgang):diameter;

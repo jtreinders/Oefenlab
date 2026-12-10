@@ -12,12 +12,12 @@ export function draaibank(p, s, t, v) {
   const profiel = {
     'Langsdraaien': [[a,rad],[z,rad],[z,rad-d],[b,rad-d]],
     'Afdraaien': [[a,rad],[z,rad],[z,rad-d],[b,rad-d]],
-    'Conisch draaien': [[a,rad],[z,rad],[b,rad-d*s.voortgang]],
+    'Conisch draaien': [[a,rad],[z,rad],[z,rad-d*(1-s.voortgang)],[b,rad-d]],
     'Vlakdraaien': [[a,rad],[b-2*d,rad],[b-2*d,rad*(1-s.voortgang)],[b,rad*(1-s.voortgang)]],
-    'Groefsteken': [[a,rad],[groef-8,rad],[groef-8,rad-d*s.voortgang],[groef+8,rad-d*s.voortgang],[groef+8,rad],[b,rad]]
+    'Groefsteken': [[a,rad],[groef-5.4,rad],[groef-5.4,rad-d*s.voortgang],[groef+5.4,rad-d*s.voortgang],[groef+5.4,rad],[b,rad]]
   }[p.bewerking];
   const tx = p.bewerking === 'Groefsteken' ? groef : s.dwars ? b : z;
-  const ty = y + (s.dwars ? (p.bewerking === 'Vlakdraaien' ? rad*(1-s.voortgang) : rad-d*s.voortgang) : rad-(p.bewerking==='Conisch draaien'?0:d));
+  const ty = y + (s.dwars ? (p.bewerking === 'Vlakdraaien' ? rad*(1-s.voortgang) : rad-d*s.voortgang) : rad-(p.bewerking==='Conisch draaien'?d*(1-s.voortgang):d));
   const contour = 'M' + profiel.map(([x,h])=>`${x} ${y-h}`).join(' L') +
     ' L' + [...profiel].reverse().map(([x,h])=>`${x} ${y+h}`).join(' L') + 'Z';
   return werkvloer() + bed(64,254,505) +

@@ -44,6 +44,8 @@ test('bereken snijsnelheid, voeding, volume en tijd met consistente eenheden',()
   const vlak=v.draaien({bewerking:'Vlakdraaien',diameter:50,diepte:2,toeren:1000,voeding:.2},20);
   nabij(vlak.volume,Math.PI*25**2*2);
   nabij(vlak.vc,0);
+  const conus=v.draaien({bewerking:'Conisch draaien',diameter:50,diepte:2,toeren:1000,voeding:.2},20);
+  nabij(conus.volume,60*Math.PI*(50*2/2-2**2/3));
   const k=v.rekenen({diameter:40,voeding:.1,toeren:1000,proces:'Frezen',tanden:4,diepte:2,lengte:120});
   nabij(k.vf,400); nabij(k.tijd,.3); nabij(k.debiet,22.4);
 });
