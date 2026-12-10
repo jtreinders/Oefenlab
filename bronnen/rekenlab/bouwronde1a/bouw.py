@@ -62,10 +62,18 @@ FILES += ['integratie5b/'+naam for naam in ('runtime.mjs','grafiekmodel.mjs','ci
 FILES += [f'bouwronde5c-{pakket}/{naam}.mjs' for pakket in ('a','b') for naam in ('index','uitleg')]
 FILES += ['integratie5c/'+naam for naam in ('runtime.mjs','modelbeeld.mjs')]
 FILES += ['bouwronde5d-a/index.mjs','bouwronde5d-a/uitleg.mjs','integratie5d/runtime.mjs']
+FILES += ['open-antwoorden/'+naam for naam in ('assessment.mjs','archive.mjs','storage.mjs','ui.mjs','open-antwoorden.css','leerling.html')]
+FILES += ['bouwronde4i/'+naam for naam in ('review-record.mjs','rubric.mjs')]
+FILES += ['schatten-prototype/'+naam for naam in ('contract.mjs','tasks.mjs')]
 def build(check=False):
  for name in FILES:
   text=(SOURCE/name).read_text(encoding='utf-8-sig')
-  if name.startswith(('bouwronde5d-a/','integratie5d/')):
+  if name.startswith(('open-antwoorden/','schatten-prototype/')) or name in ('bouwronde4i/review-record.mjs','bouwronde4i/rubric.mjs'):
+   dest=TARGET.parent/'open-antwoorden'/Path(name).name
+   if dest.name=='leerling.html':dest=dest.with_name('index.html')
+   for folder in ('bouwronde4i','schatten-prototype'):
+    text=text.replace(f"'../{folder}/","'./")
+  elif name.startswith(('bouwronde5d-a/','integratie5d/')):
    dest=TARGET.parent/'opgaven5d'/Path(name).name
    text=text.replace('../bouwronde5d-a/','./').replace('../bouwronde4s-a/','../opgaven4s/a/')
   elif name.startswith(('bouwronde5c-a/','bouwronde5c-b/','integratie5c/')):
@@ -176,7 +184,8 @@ def build(check=False):
   else:
    dest=TARGET/name;text=text.replace("'../../../site/wiskunde/rekenlab/","'../../")
   notice='Gegenereerd door bronnen/rekenlab/bouwronde1a/bouw.py; wijzig de bron.'
-  text=(f'/* {notice} */\n' if dest.suffix=='.css' else f'// {notice}\n')+text
+  if dest.suffix=='.html':text=text.replace('<html lang=',f'<!-- {notice} -->\n<html lang=',1)
+  else:text=(f'/* {notice} */\n' if dest.suffix=='.css' else f'// {notice}\n')+text
   if check:
    if not dest.exists() or dest.read_text(encoding='utf-8')!=text:raise ValueError('Distributie wijkt af: '+str(dest))
   else:dest.parent.mkdir(parents=True,exist_ok=True);dest.write_text(text,encoding='utf-8',newline='\n')

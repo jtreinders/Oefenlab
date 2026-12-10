@@ -227,7 +227,25 @@ function switchExercise(next){
  free = next === 'free';
  bindExercise();
 }
+const openOpdrachten = new Map([
+ ['rk.m.001', {id:'eigen-meetplan', label:'Maak een eigen meetplan'}],
+ ['rk.m.002', {id:'schatten', label:'Maak een vrije schatting'}],
+]);
+const openOpdracht = document.createElement('a');
+openOpdracht.className = 'ol-btn-ghost';
+$('start').after(openOpdracht);
+function updateOpenOpdracht(){
+ const opdracht = openOpdrachten.get($('skill').value);
+ openOpdracht.hidden = !opdracht;
+ if(opdracht){
+  openOpdracht.href = new URL(`open-antwoorden/?opdracht=${opdracht.id}`,labRoot).href;
+  openOpdracht.textContent = opdracht.label;
+ }
+}
+moduleSelect.addEventListener('change',updateOpenOpdracht);
+$('skill').addEventListener('change',updateOpenOpdracht);
 function updatePanels(){
+ updateOpenOpdracht();
  const practice = tab === 'practice';
  $('explain').hidden = tab !== 'explain';
  $('exercise').hidden = tab === 'explain' || !q;

@@ -74,3 +74,31 @@ test('Open antwoorden: een ouder tabblad kan een opgeslagen beoordeling niet ove
  assert.equal(storage.getItem(storageKey),latest);
  assert.equal(readSnapshot(latest).records.get(id).reviews[0].feedback,'Eenheid klopt.');
 });
+
+test('Eigen meetplan bewaart voorstel, instrument, eenheid, aanpak en toelichting',()=>{
+ const id='eigen-meetplan';
+ const answer={voorstel:'Lengte van mijn tafel',instrument:'Rolmaat',eenheid:'cm',aanpak:'Van rand tot rand',toelichting:'De rolmaat is lang genoeg en heeft millimeterstreepjes.'};
+ assert.deepEqual(Object.keys(task(id).fields),Object.keys(task(id).rubric));
+ const submitted=submit(createRecord(id,taskVersions[id]),answer);
+ const reviewed=review(submitted,submitted.attempts[0].id,{instrument:'voldoende'},'Past bij het bereik.');
+ const restored=readArchive(writeArchive(reviewed),taskIds);
+ assert.deepEqual(restored.attempts[0].response,answer);
+ assert.equal(restored.reviews[0].attemptId,restored.attempts[0].id);
+ assert.equal(assessResponse(id,answer).evidenceEligible,false);
+});
+
+test('Vrije schatting controleert alleen de invoer en wacht op docentoordeel',()=>{
+ const id='eigen-schatting-deur';
+ const free={...response('200','cm'),reference:{id:'Mijn schooltas',value:'40',unit:'cm',count:'5'}};
+ const different={...free,estimate:{value:'12',unit:'m'}};
+ assert.deepEqual(assessResponse(id,free),{decision:'review',problems:[],evidenceEligible:false});
+ assert.deepEqual(assessResponse(id,free),assessResponse(id,different));
+ assert.equal(assessResponse(id,{...free,estimate:{value:'200',unit:'kg'}}).decision,'revise');
+ assert.equal(assessResponse(id,{...free,reference:{...free.reference,id:''}}).decision,'revise');
+ const first=submit(createRecord(id,taskVersions[id]),free);
+ const reviewed=review(first,first.attempts[0].id,{referentie:'bespreken'},'Bespreek de tas als referentie.');
+ const revised=submit(reviewed,different);
+ const restored=readSnapshot(writeSnapshot(new Map([[id,revised]]),new Map(),id)).records.get(id);
+ assert.deepEqual(restored.attempts.map(a=>a.response),[free,different]);
+ assert.deepEqual(restored.reviews.map(note=>note.attemptId),[first.attempts[0].id]);
+});
