@@ -5578,6 +5578,69 @@
     ]
   },
   {
+    "id": "roboticalab-ronde-2c",
+    "publicatiedatum": null,
+    "titel": "Nieuw in Techniek: Roboticalab",
+    "omschrijving": "Bedien een robotarm. Vergelijk robottypen en programmeer virtuele trajecten.",
+    "vak": "techniek",
+    "lab": "techniek/roboticalab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1275
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/roboticalab/index.html",
+      "techniek/roboticalab/app.js",
+      "techniek/roboticalab/lessen.js"
+    ]
+  },
+  {
+    "id": "regeltechnieklab-ronde-2c",
+    "publicatiedatum": null,
+    "titel": "Nieuw in Techniek: Regeltechnieklab",
+    "omschrijving": "Regel temperatuur, vloeistofniveau en motortoerental. Vergelijk P, PI en PID.",
+    "vak": "techniek",
+    "lab": "techniek/regeltechnieklab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1275
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/regeltechnieklab/index.html",
+      "techniek/regeltechnieklab/app.js",
+      "techniek/regeltechnieklab/lessen.js"
+    ]
+  },
+  {
+    "id": "storingsdiagnoselab-ronde-2c",
+    "publicatiedatum": null,
+    "titel": "Nieuw in Techniek: Storingsdiagnoselab",
+    "omschrijving": "Meet aan defecte installaties, sluit oorzaken uit en controleer virtueel herstel.",
+    "vak": "techniek",
+    "lab": "techniek/storingsdiagnoselab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1275
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/storingsdiagnoselab/index.html",
+      "techniek/storingsdiagnoselab/app.js",
+      "techniek/storingsdiagnoselab/scenarios.js"
+    ]
+  },
+  {
     "id": "voortplantingslab-beelden-20261210",
     "publicatiedatum": null,
     "titel": "Nieuwe illustraties in het Voortplantingslab",

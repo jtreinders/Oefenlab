@@ -155,7 +155,7 @@ Elke regel is een mogelijke animatiemodule, niet automatisch een afzonderlijke w
 | T-098 | Schakelende voeding | Bewegende componenten, doorsnede, procesverloop en relevante grootheden; exacte modelscope bij intake. |
 | T-099 | Sensoren inductief capacitief optisch | Bewegende componenten, doorsnede, procesverloop en relevante grootheden; exacte modelscope bij intake. |
 | T-100 | PLC-ladderlogica | Bewegende componenten, doorsnede, procesverloop en relevante grootheden; exacte modelscope bij intake. |
-| T-101 | PID-regeling | Bewegende componenten, doorsnede, procesverloop en relevante grootheden; exacte modelscope bij intake. |
+| T-101 | PID-regeling | [In ontwikkeling, PID met begrenzing en afzonderlijke bijdragen](../site/techniek/regeltechnieklab/#pid/vrij). Zie [Regeltechnieklab](regeltechnieklab.md). |
 | T-102 | Encoder en toerentalmeting | Bewegende componenten, doorsnede, procesverloop en relevante grootheden; exacte modelscope bij intake. |
 | T-103 | Oscilloscoop | Bewegende componenten, doorsnede, procesverloop en relevante grootheden; exacte modelscope bij intake. |
 | T-104 | Aardlekschakelaar | Bewegende componenten, doorsnede, procesverloop en relevante grootheden; exacte modelscope bij intake. |
@@ -186,7 +186,7 @@ Elke regel is een mogelijke animatiemodule, niet automatisch een afzonderlijke w
 
 | ID | Module | Zichtbaar / te onderzoeken |
 |---|---|---|
-| T-122 | Industriële robotarm | Bewegende componenten, doorsnede, procesverloop en relevante grootheden; exacte modelscope bij intake. |
+| T-122 | Industriële robotarm | [In ontwikkeling, bedienbare 3D-arm](../site/techniek/roboticalab/#bedienen/vrij). Zie [Roboticalab](roboticalab.md). |
 | T-123 | Pick-and-place  [In ontwikkeling](../site/techniek/productielab/#pick-and-place/vrij). Zie [Productielab](productielab.md). |
 | T-124 | Transportband  [In ontwikkeling](../site/techniek/productielab/#transportband/vrij). Zie [Productielab](productielab.md). |
 | T-125 | Sorteermachine  [In ontwikkeling](../site/techniek/productielab/#sorteermachine/vrij). Zie [Productielab](productielab.md). |
@@ -198,8 +198,8 @@ Elke regel is een mogelijke animatiemodule, niet automatisch een afzonderlijke w
 | T-131 | Lasergraveren | Bewegende componenten, doorsnede, procesverloop en relevante grootheden; exacte modelscope bij intake. |
 | T-132 | Digitale tweeling productielijn  [Deels, virtuele lijnbouwer](../site/techniek/productielab/#lijnbouwer/vrij). Zie [Productielab](productielab.md). |
 | T-133 | OEE en bottlenecks  [In ontwikkeling](../site/techniek/productielab/#knelpunten/vrij). Zie [Productielab](productielab.md). |
-| T-134 | Machineveiligheid | Bewegende componenten, doorsnede, procesverloop en relevante grootheden; exacte modelscope bij intake. |
-| T-135 | Predictief onderhoud | Bewegende componenten, doorsnede, procesverloop en relevante grootheden; exacte modelscope bij intake. |
+| T-134 | Machineveiligheid | [Deels, virtuele zones en botsingscontrole](../site/techniek/roboticalab/#robotcel/vrij). Zie [Roboticalab](roboticalab.md). |
+| T-135 | Predictief onderhoud | [Deels, diagnose op conditiegegevens zonder levensduurvoorspelling](../site/techniek/storingsdiagnoselab/#thermografie/vrij). Zie [Storingsdiagnoselab](storingsdiagnoselab.md). |
 
 ### Voertuigen en mobiliteit
 
@@ -229,13 +229,13 @@ Elke regel is een mogelijke animatiemodule, niet automatisch een afzonderlijke w
 | T-152 | Mengreactor | Bewegende componenten, doorsnede, procesverloop en relevante grootheden; exacte modelscope bij intake. |
 | T-153 | Filtratie | Bewegende componenten, doorsnede, procesverloop en relevante grootheden; exacte modelscope bij intake. |
 | T-154 | Centrifuge | Bewegende componenten, doorsnede, procesverloop en relevante grootheden; exacte modelscope bij intake. |
-| T-155 | Warmtebalans | Bewegende componenten, doorsnede, procesverloop en relevante grootheden; exacte modelscope bij intake. |
-| T-156 | Debietmeting | Bewegende componenten, doorsnede, procesverloop en relevante grootheden; exacte modelscope bij intake. |
-| T-157 | Niveauregeling | Bewegende componenten, doorsnede, procesverloop en relevante grootheden; exacte modelscope bij intake. |
+| T-155 | Warmtebalans | [Deels, thermische balans van één ruimte](../site/techniek/regeltechnieklab/#temperatuur/vrij). Zie [Regeltechnieklab](regeltechnieklab.md). |
+| T-156 | Debietmeting | [Deels, virtuele debietmetingen in hydrauliek en pneumatiek](../site/techniek/storingsdiagnoselab/#hydraulisch/vrij). Zie [Storingsdiagnoselab](storingsdiagnoselab.md). |
+| T-157 | Niveauregeling | [In ontwikkeling, tank met massabalans](../site/techniek/regeltechnieklab/#niveau/vrij). Zie [Regeltechnieklab](regeltechnieklab.md). |
 | T-158 | Drukregeling | [Deels, vaste drukregelaar in persluchtbehandeling](../site/techniek/pneumatieklab/#persluchtbehandeling/vrij). Zie [Pneumatieklab](pneumatieklab.md). |
-| T-159 | Processtoringen | [Deels, zes pneumatische storingen](../site/techniek/pneumatieklab/#diagnose/vrij). Zie [Pneumatieklab](pneumatieklab.md). |
+| T-159 | Processtoringen | [Deels, zes pneumatische storingen](../site/techniek/pneumatieklab/#diagnose/vrij). Zie [Pneumatieklab](pneumatieklab.md). Ook [Deels, systematische diagnose en herhaalmeting](../site/techniek/storingsdiagnoselab/#systematisch/vrij). Zie [Storingsdiagnoselab](storingsdiagnoselab.md). |
 | T-160 | P&ID lezen | Bewegende componenten, doorsnede, procesverloop en relevante grootheden; exacte modelscope bij intake. |
-| T-161 | Regelkring afstellen | Bewegende componenten, doorsnede, procesverloop en relevante grootheden; exacte modelscope bij intake. |
+| T-161 | Regelkring afstellen | [In ontwikkeling, drie praktijkprocessen en tweede-ordebenchmark](../site/techniek/regeltechnieklab/#tuners/vrij). Zie [Regeltechnieklab](regeltechnieklab.md). |
 
 
 ## Intake en kwaliteitscriteria
