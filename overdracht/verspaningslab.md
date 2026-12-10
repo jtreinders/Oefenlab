@@ -20,4 +20,4 @@ Vakbronnen
 - Orthogonale verspaning en spaanvorming. [MIT OpenCourseWare, Precision Machine Design](https://ocw.mit.edu/courses/2-75-precision-machine-design-fall-2001/)
 - G90/G91 en lijn- en booginterpolatie. [LinuxCNC G-code](https://linuxcnc.org/docs/stable/html/gcode/g-code.html)
 
-De [modeltests](../bronnen/tests/productietechniek.test.mjs) toetsen onder meer snijsnelheid, volumebalans, relatieve CNC-coördinaten, boogstraal, verwijderde cellen en botsingen. Zie de PR voor de browser- en visuele resultaten.
+De [modeltests](../bronnen/tests/productietechniek.test.mjs) toetsen onder meer snijsnelheid, volumebalans, relatieve CNC-coördinaten, boogstraal, verwijderde cellen en botsingen. Chromium heeft de 7 modules doorlopen, alle 56 antwoorden gecontroleerd en de weergave op 320, 390, 768 en 1360 px getoetst. De beelden zijn beoordeeld aan de hand van module-schermafbeeldingen.

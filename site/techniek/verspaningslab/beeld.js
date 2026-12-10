@@ -49,11 +49,13 @@ function freesBaan(p,s) {
   const i = Math.min(points.length-2, Math.floor(voort));
   const [x,y] = points[i];
   const pos = [x+(points[i+1][0]-x)*(voort-i),y+(points[i+1][1]-y)*(voort-i)];
-  return {pos, punten: [...points.slice(0,i+1),pos]};
+  const dx = (points[i+1][0]-x)*.78, dy = (points[i+1][1]-y)*.45;
+  const lengte=Math.hypot(dx,dy);
+  return {pos, vx:-dx/lengte,vy:-dy/lengte,punten: [...points.slice(0,i+1),pos]};
 }
 
 export function freesmachine(p,s,t,v) {
-  const {pos,punten} = freesBaan(p,s);
+  const {pos,vx,vy,punten} = freesBaan(p,s);
   const tegen = p.richting === 'Tegenlopend';
   const wx = 315-pos[0]*.78, wy = 203-pos[1]*.45;
   const baan = punten.map(([x,y])=>`${wx+x*.78} ${wy+y*.45}`).join(' L');
@@ -74,7 +76,8 @@ export function freesmachine(p,s,t,v) {
       return Math.cos(a)>0 ? lijn(`M${315+x} 195 l${-x*.27} -41`,'#3b5f76',3) : '';
     })+
     (s.voortgang>0&&s.voortgang<1&&v.flow?spanen(315,201,t):'')+
-    stroom(v,tegen?'M277 246H335':'M335 246H277',t)+stroom(v,tegen?'M286 179H341':'M341 179H286',t,warm)+
+    stroom(v,`M${315-35*vx} ${246-35*vy}l${70*vx} ${70*vy}`,t)+
+    stroom(v,tegen?`M${315+28*vx} ${179+28*vy}l${-56*vx} ${-56*vy}`:`M${315-28*vx} ${179-28*vy}l${56*vx} ${56*vy}`,t,warm)+
     metLabels([['Spindel',208,71,308,124],['Frees en tanden',113,145,307,175],['Werkstuk op kruistafel',78,251,wx-76,wy],['Z-as',557,112,507,170],['Voeding X/Y',379,316,356,245]]);
 }
 

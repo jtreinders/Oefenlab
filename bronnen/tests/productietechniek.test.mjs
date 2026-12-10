@@ -94,6 +94,16 @@ test('netwerk bewaart aantallen, blokkeert voor volle buffers en splitst uitgang
   assert.ok(eind.voorBron>0&&eind.uitgangen[4]>0&&eind.uitgangen[5]>0);
 });
 
+test('verpakkingsfasen blijven zichtbaar en een hoger stationstempo helpt bij voldoende aanvoer',()=>{
+  const p={aanvoer:85,storing:'Geen',tempo:50};
+  const langzaam=l.verpakking(p);
+  assert.ok(langzaam.some(s=>s.stations.find(n=>n.soort==='Kwaliteitscontrole').items.some(a=>a.gevuld&&a.gesloten&&a.etiket)));
+  assert.ok(l.verpakking({...p,tempo:150}).at(-1).uitvoer>langzaam.at(-1).uitvoer);
+  const a=l.assemblage({aanvoer:60,hand:1,auto:4,parallel:'Twee stations',buffer:4,afkeur:0});
+  assert.ok(a.some(s=>s.stations.find(n=>n.soort==='Assemblagestation').items.length===2));
+  assert.ok(a.some(s=>s.stations.find(n=>n.soort==='Kwaliteitscontrole').items.some(a=>a.basis&&a.gemonteerd)));
+});
+
 test('bottleneck begrenst de lijn, storing kost uitvoer en OEE is een product van fracties',()=>{
   const p={aanvoer:60,eerste:2,tweede:5,buffer:4,afkeur:0,storing:'Uit'};
   const a=l.knelpunt(p).at(-1), b=l.knelpunt({...p,eerste:1}).at(-1);

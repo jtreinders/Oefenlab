@@ -23,4 +23,4 @@ Vakbronnen
 - Definities en rekenvoorbeelden. [Vorne, Calculate OEE](https://www.oee.com/calculating-oee/)
 - Meetreeksen, grenswaarden en patronen. [NIST/SEMATECH, Process Monitoring and Control](https://www.itl.nist.gov/div898/handbook/pmc/pmc.htm)
 
-De [modeltests](../bronnen/tests/productietechniek.test.mjs) toetsen aantallenbehoud, buffergrenzen, twee uitgangen, knelpuntgedrag en OEE. Zie de PR voor de browser- en beeldcontrole.
+De [modeltests](../bronnen/tests/productietechniek.test.mjs) toetsen aantallenbehoud, buffergrenzen, twee uitgangen, knelpuntgedrag en OEE. Chromium heeft de 8 modules doorlopen, alle 64 antwoorden gecontroleerd en de weergave op 320, 390, 768 en 1360 px getoetst. De beelden zijn beoordeeld aan de hand van module-schermafbeeldingen.

@@ -2,6 +2,7 @@ import {begrens, fase} from '../productietechniek/les.js';
 
 export const componenten = ['Productbron','Transportband','Buffer','Sorteerder','Bewerkingsstation','Assemblagestation','Verpakkingsstation','Kwaliteitscontrole','Productuitvoer'];
 const kleuren=['Blauw','Oranje','Groen'];
+const productBewerking={Doseren:'gevuld',Sluiten:'gesloten',Etiketteren:'etiket',Handmontage:'basis',Assemblagestation:'gemonteerd'};
 export function product(id) {
   return {id,kleur:kleuren[id%3],maat:['Klein','Groot'][Math.floor(id/3)%2],
     massa:['Licht','Zwaar'][Math.floor(id/2)%2],materiaal:['Kunststof','Metaal'][Math.floor(id/4)%2]};
@@ -66,7 +67,10 @@ export function lijnTijdlijn(knopen,verbindingen,horizon=120) {
         n.items.splice(n.items.indexOf(item),1);
         if(doel.soort==='Productuitvoer'){
           uitvoer++;uitgangen[doel.id]++;totaleTijd+=tijd-item.geboren;totaleWacht+=item.wacht;
-        }else doel.items.push({...item,rest:doel.duur,binnen:tijd});
+        }else {
+          const eigenschap=productBewerking[n.soort];
+          doel.items.push({...item,...(eigenschap?{[eigenschap]:true}:{}),rest:doel.duur,binnen:tijd});
+        }
       }
     }
     if(bron&&tijd>=volgende-1e-8) {
@@ -133,7 +137,7 @@ function keten(namen,tijden,extra={}) {
 }
 export function verpakking(p) {
   return keten(['Productbron','Doseren','Sluiten','Etiketteren','Kwaliteitscontrole','Productuitvoer'],
-    [60/p.aanvoer,1.5,2,2.5,1,1],
+    [60/p.aanvoer,...[1.5,2,2.5,1].map(duur=>duur*100/(p.tempo??100)),1],
     {[['Geen','Doseren','Sluiten','Etiketteren','Controleren'].indexOf(p.storing)]:{storing:[18,34]}});
 }
 export function assemblage(p) {

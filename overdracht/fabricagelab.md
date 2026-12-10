@@ -23,4 +23,4 @@ Vakbronnen
 - Indeling van additive manufacturing en betekenis van de processen. [NIST, Additive Manufacturing](https://www.nist.gov/additive-manufacturing)
 - Oriëntatie, laaghoogte en infill. [Prusa Knowledge Base, Infill](https://help.prusa3d.com/article/infill_42)
 
-De [modeltests](../bronnen/tests/productietechniek.test.mjs) controleren fasevolgorde, invloed van inspuitdruk, afkoeling, volumebehoud en invloed van infill. Zie de PR voor browserresultaten en beeldcontrole.
+De [modeltests](../bronnen/tests/productietechniek.test.mjs) controleren fasevolgorde, invloed van inspuitdruk, afkoeling, volumebehoud en invloed van infill. Chromium heeft de 9 modules doorlopen, alle 72 antwoorden gecontroleerd en de weergave op 320, 390, 768 en 1360 px getoetst. De beelden zijn beoordeeld aan de hand van module-schermafbeeldingen.

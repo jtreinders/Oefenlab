@@ -55,7 +55,7 @@ const definities=[
       ['Grip','Vacuüm werkt vaak bij een glad en dicht oppervlak. Een klem grijpt langs de randen en mag het product niet beschadigen.',2],
       ['Verplaatsen','Hef het product eerst. Verplaats het daarna horizontaal en laat het pas los op de afzetplaats. Het model toont de volgorde van een verpakkingsrobot.',4.5]]},
   {id:'verpakkingslijn',title:'Verpakkingslijn',summary:'Volg doseren, sluiten, etiketteren en controleren. Test een storing.',
-    inputs:[aanvoer(),k('storing','Storing tussen 18 en 34 modelseconden',['Geen','Doseren','Sluiten','Etiketteren','Controleren'])],
+    inputs:[aanvoer(),s('tempo','Stationssnelheid','%',100,50,150,5),k('storing','Storing tussen 18 en 34 modelseconden',['Geen','Doseren','Sluiten','Etiketteren','Controleren'])],
     model:toestand(model.verpakking),draw:beeld.lopendeLijn,metrics:statistieken,speed:(p,r)=>r.tijd<120?1:0,
     steps:[['Aanvoer en vullen','De bron levert lege verpakkingen. Het doseerstation vult een afgemeten hoeveelheid.',2],
       ['Sluiten en etiketteren','Het sluitstation sluit de opening. Het etiket wordt daarna aangebracht. Motoren en actuatoren zetten energie om in beweging.',5],

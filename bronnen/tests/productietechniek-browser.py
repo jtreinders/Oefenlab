@@ -88,7 +88,7 @@ with sync_playwright() as pw:
             page.get_by_role('button',name='Zoeken',exact=True).click()
             tegel=page.locator(f'#results a[href="techniek/{lab}/"]')
             tegel.wait_for()
-            kaart=page.locator('article.app-card').filter(has=tegel)
+            kaart=tegel.locator('xpath=ancestor::article')
             assert kaart.get_by_text('In ontwikkeling',exact=True).is_visible()
             assert kaart.get_by_text('Hoger onderwijs',exact=True).is_visible()
         page.goto(f'{ROOT}/techniek/verspaningslab/#cnc/vrij')

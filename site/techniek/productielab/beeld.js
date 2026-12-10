@@ -101,8 +101,12 @@ export function stroomlijn(s,verbindingen,t,v) {
         n.items.slice(0,5).map((a,i)=>{
           const loopt=n.soort==='Transportband'?a.voortgang:0;
           const hoogte=n.capaciteit===2&&n.soort==='Assemblagestation'?i*88:0;
-          return doos(x-9+(doelX-x)*loopt+(n.soort==='Buffer'?i%3*15-17:0),y+hoogte+(doelY-y)*loopt-(n.soort==='Buffer'?Math.floor(i/3)*14:0),
-            producten[a.kleur],.7,['Etiketteren','Kwaliteitscontrole'].includes(n.soort)&&a.voortgang>.4,n.soort==='Doseren'?a.voortgang:0);
+          const px=x-9+(doelX-x)*loopt+(n.soort==='Buffer'?i%3*15-17:0);
+          const py=y+hoogte+(doelY-y)*loopt-(n.soort==='Buffer'?Math.floor(i/3)*14:0);
+          const inhoud=n.soort==='Doseren'?a.voortgang:a.gevuld&&!a.gesloten?1:0;
+          return doos(px,py,producten[a.kleur],.7,a.etiket||(n.soort==='Etiketteren'&&a.voortgang>.5),inhoud)+
+            (a.basis?r(px,py-5,16,5,staal,1):'')+
+            (a.gemonteerd||a.gesloten?pad(`M${px} ${py-15}l9 -7h16l-9 7Z`,staal):'');
         }).join('')+
         text(symbolen[n.soort]??n.soort,x,y-79)+
         (n.soort==='Productbron'?text(`${s.voorBron} wacht`,x,y+58):n.soort==='Productuitvoer'?text(`${s.uitgangen?.[n.id]??0} gereed`,x,y+58):
