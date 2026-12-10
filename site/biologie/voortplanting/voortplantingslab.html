@@ -41,6 +41,25 @@ h2.ol-h2{font-family:"Kalam",var(--ol-font)}
 .kader,.vraagje-in{border-left:4px solid var(--vak);background:var(--vak-soft);padding:8px 12px;border-radius:6px;max-width:68ch}
 footer{color:var(--ol-soft);font-size:.9rem;max-width:90ch}
 
+/* Alleen de fotokaarten bij Menstruatiemiddelen */
+.vp-producten-lijst{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;list-style:none;padding:0;margin:0}
+.vp-product{grid-column:span 2;min-width:0;background:var(--ol-surface);border:1px solid var(--ol-line);border-radius:8px;padding:8px}
+.vp-product-breed{grid-column:span 3}
+.vp-product figure{margin:0;display:grid;gap:6px;justify-items:center;text-align:center}
+.vp-product img{display:block;width:100%;height:auto;max-width:160px;border-radius:6px}
+.vp-product figcaption{line-height:1.28;overflow-wrap:anywhere}
+.vp-product figcaption span,.vp-product-paar span{display:block;font-size:.86rem;color:var(--ol-soft)}
+.vp-product-paar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;width:100%}
+.vp-product-paar img{margin-inline:auto}
+.vp-product-paar span{margin-top:4px;line-height:1.2}
+.vp-producten .bron{margin:8px 0 0}
+@media (max-width:520px){
+  .vp-producten-lijst{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .vp-product,.vp-product-breed{grid-column:span 1}
+  .vp-product-breed:last-child{grid-column:1/-1}
+  .vp-product-breed:last-child img{max-width:132px}
+}
+
 /* ---------- tekeningen ---------- */
 .tk{font-family:var(--ol-font)}
 .tk text{fill:var(--ol-ink);font-size:15px}

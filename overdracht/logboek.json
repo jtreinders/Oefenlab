@@ -5639,5 +5639,32 @@
       "techniek/storingsdiagnoselab/app.js",
       "techniek/storingsdiagnoselab/scenarios.js"
     ]
+  },
+  {
+    "id": "voortplantingslab-beelden-20261210",
+    "publicatiedatum": null,
+    "titel": "Nieuwe illustraties in het Voortplantingslab",
+    "omschrijving": "Bekijk hoe een baby draait en groeit. De tekeningen bij verzorging en condoomgebruik zijn duidelijker en menstruatiemiddelen zijn realistischer afgebeeld.",
+    "vak": "biologie",
+    "lab": "biologie/voortplanting/voortplantingslab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1268,
+      1269,
+      1271,
+      1272,
+      1273,
+      1274,
+      1277
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/voortplanting/vp-tekeningen.js",
+      "biologie/voortplanting/vp-app.js",
+      "biologie/voortplanting/beelden/menstruatie/maandverband.webp"
+    ]
   }
 ]
