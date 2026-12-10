@@ -475,3 +475,30 @@ test('warmte uitwisselen: Q_op = Q_af in drie stappen, eindtemperatuur alleen vw
   // de afgeleide formules staan niet als losse regel op de formulekaart
   for(const f of ['warmteAf','warmteOp','mengTe'])assert.equal(K.FORMULES[f].afgeleid,true);
 });
+
+test('straling en kernfysica: halveringstijd, dosis, foton, Wien en E = m · c²',()=>{
+  for(const f of ['halvering','dosis','foton','wien','massaEnergie']){assert.equal(K.beschikbaar(f,'gt'),false);assert.equal(K.beschikbaar(f,'havo'),true);}
+  // kolommen uit Binas 7 tabel 35E1–E3
+  for(const f of ['halvering','dosis','foton','wien'])assert.equal(K.isExamen(f,'havo'),true,f);
+  assert.equal(K.isExamen('massaEnergie','havo'),false);assert.equal(K.isExamen('massaEnergie','vwo'),true);
+  // constanten uit tabel 7A
+  assert.equal(K.constante('planck','havo').w,6.62607015e-34);
+  assert.equal(K.constante('wien','vwo').w,2.897771955e-3);
+  assert.deepEqual(K.tokens('N = N<sub>0</sub> · (½)<sup>n</sup>','halvering').filter(t=>t.t==='sym').map(t=>t.key),['Nk','N0','nh']);
+  assert.deepEqual(K.tokens('n = t / t<sub>½</sub>','halveringen').filter(t=>t.t==='sym').map(t=>t.key),['nh','t','th']);
+  assert.deepEqual(K.tokens('H = w<sub>R</sub> · D','dosisEq').filter(t=>t.t==='sym').map(t=>t.key),['Hd','wR','Dd']);
+  assert.deepEqual(K.tokens('E<sub>f</sub> = h · f','foton').filter(t=>t.t==='sym').map(t=>t.key),['Ef','hP','f']);
+  assert.deepEqual(K.tokens('T = k<sub>W</sub> / λ<sub>max</sub>','wienwet').filter(t=>t.t==='sym').map(t=>t.key),['T','kW','lmax']);
+  assert.deepEqual(K.tokens('E = m · c²','massaEnergie').filter(t=>t.t==='sym').map(t=>t.key),['E','m','cl']);
+  // drie halveringstijden: een achtste over
+  assert.ok(K.dichtbij(K.FORMULES.halvering.los.Nk({N0:8e12,nh:3}),1e12,1e-9));
+  // ketens
+  const ketens=new Set();
+  for(let i=0;i<300;i++)for(const f of ['halvering','dosis','foton'])ketens.add(K.maakVraag(f,'vwo').keten.map(s=>s.f).join('>'));
+  for(const k of ['halveringen>halvering','halveringen>activiteitHalf','dosis>dosisEq','golf>foton','foton>golf'])assert.ok(ketens.has(k),k);
+  // grote getallen als macht van tien in de tekst
+  assert.equal(K.nl(2.4e15),'2,4 · 10¹⁵');
+  assert.equal(K.leesGetal('2,4 · 10¹⁵'),2.4e15);
+  // Wien rekent in kelvin, niet in graden Celsius
+  for(let i=0;i<30;i++){const q=K.maakVraag('wien','havo',{onb:'lmax'});assert.ok(!q.omreken.some(o=>o.naar==='°C'),K.vraagTekst(q));}
+});
