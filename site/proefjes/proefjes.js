@@ -25,6 +25,103 @@
   const defs = '<defs><marker id="pijlpunt" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="acf"/></marker></defs>';
   const S = (inhoud) => svg(defs + inhoud);
 
+  /* Originele proefschema's. Ieder beeld heeft eigen SVG-ID's, ook in het overzicht. */
+  const PROEF_INK='#253b50', PROEF_RAND='#496579', WATER='#cdeaf8', BLAUW='#1d6389', ROEST='#a94d2b';
+  function schema(id,inhoud){
+    return `<svg viewBox="0 0 320 240" xmlns="http://www.w3.org/2000/svg" data-proefjesbeeld="${id}" aria-hidden="true">
+      <defs>
+      <marker id="${id}-blauw" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L8 4 0 8z" fill="${BLAUW}"/></marker>
+      <marker id="${id}-roest" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L8 4 0 8z" fill="${ROEST}"/></marker>
+      <linearGradient id="${id}-water" x2="0%" y2="100%"><stop stop-color="#e6f5fb"/><stop offset="1" stop-color="#acd8ec"/></linearGradient>
+      </defs>
+      <rect x="1" y="1" width="318" height="238" rx="14" fill="#f3f8fb" stroke="#d7e5ed" stroke-width="2"/>
+      ${inhoud}
+    </svg>`;
+  }
+  const labTekst=(x,y,t,{anker='middle',kleur=PROEF_INK,n=12}={})=>
+    `<text x="${x}" y="${y}" text-anchor="${anker}" font-family="Atkinson Hyperlegible, system-ui, sans-serif" font-size="${n}" font-weight="700" fill="${kleur}">${t}</text>`;
+  const labLijn=(pad,kleur=PROEF_RAND,dikte=1.6,extra='')=>
+    `<path d="${pad}" fill="none" stroke="${kleur}" stroke-width="${dikte}" stroke-linecap="round" stroke-linejoin="round" ${extra}/>`;
+  const kop=(id,pad,kleur='blauw',dikte=2.2)=>labLijn(pad,kleur==='blauw'?BLAUW:ROEST,dikte,`marker-end="url(#${id}-${kleur})"`);
+  function doorsnedeGlas(id,x,mond,w,voet,peil=null){
+    const l=x-w/2,r=x+w/2;
+    const wand=`M${l} ${mond}L${l+4} ${voet-7}Q${l+5} ${voet} ${l+13} ${voet}H${r-13}Q${r-5} ${voet} ${r-4} ${voet-7}L${r} ${mond}`;
+    return `<path d="${wand}z" fill="#fff" fill-opacity=".72"/>
+      ${peil==null?'':`<path d="M${l+4} ${peil}h${w-8}L${r-6} ${voet-7}Q${r-7} ${voet-2} ${r-14} ${voet-2}H${l+14}Q${l+7} ${voet-2} ${l+6} ${voet-7}Z" fill="url(#${id}-water)"/>${labLijn(`M${l+4} ${peil}h${w-8}`,BLAUW,1.3)}`}
+      ${labLijn(wand,PROEF_RAND,2)}${labLijn(`M${l+6} ${mond+9}l2 ${voet-mond-23}`,'#d3e6ee',1.8)}`;
+  }
+  function hevelBeeld(na){
+    const id=na?'hevel-stroom':'hevel-start',src=na?107:90,uit=na?157:null,slang='M83 135V71Q83 48 109 48H213Q239 48 239 74V176';
+    return schema(id,
+      labTekst(160,26,na?'Het water stroomt':'De opstelling',{n:15})+
+      `<path d="M35 145h96v24H35zM28 169h110v32H28z" fill="#d2dde7" stroke="${PROEF_RAND}" stroke-width="1.5"/>`+
+      labLijn('M43 149h80M37 178h90M22 201h272','#b3c5d2',1.35)+
+      doorsnedeGlas(id,74,73,71,145,src)+doorsnedeGlas(id,238,124,80,201,uit)+
+      labLijn(slang,'#6e899a',9)+labLijn(slang,na?'#5ea8d0':'#b8daed',5)+
+      (na ? [
+        kop(id,'M83 119V80'),kop(id,'M125 48h63'),kop(id,'M239 88v31'),
+        labLijn(`M111 ${src}H160M160 ${uit}h37`,'#5a7180',1.15,'stroke-dasharray="4 3"'),
+        labLijn(`M160 ${src+3}v${uit-src-6}`,ROEST,1.6,`marker-start="url(#${id}-roest)" marker-end="url(#${id}-roest)"`),
+        labTekst(153,177,'hoogteverschil',{kleur:ROEST,n:10}),labTekst(160,222,'Momentopname tijdens het stromen',{n:11})
+      ].join('') : labTekst(160,222,'Hoog glas · gevulde slang · laag glas',{n:11})));
+  }
+  function lensBeeld(na){
+    const id=na?'glas-breking':'glas-voor';
+    const kaart=`<rect x="58" y="37" width="204" height="${na?95:154}" rx="7" fill="#fff" stroke="#b8cad5" stroke-width="1.4"/>`;
+    if(!na)return schema(id,labTekst(160,26,'Kijk door het lege glas',{n:15})+kaart+
+      doorsnedeGlas(id,160,79,115,187)+kop(id,'M89 124h140','blauw',3.2)+labTekst(160,215,'Papieren pijl achter een rond glas'));
+    return schema(id,labTekst(160,25,'Links en rechts wisselen',{n:15})+kaart+
+      doorsnedeGlas(id,160,52,115,128,87)+kop(id,'M111 67h91','blauw',2.6)+kop(id,'M203 106h-91','roest',2.6)+
+      labTekst(264,69,'lucht',{n:10})+labTekst(265,108,'water',{n:10,kleur:ROEST})+
+      `<rect x="13" y="148" width="294" height="79" rx="8" fill="#fff" stroke="#b8cad5" stroke-width="1.3"/>
+       <ellipse cx="145" cy="188" rx="21" ry="22" fill="${WATER}" stroke="${PROEF_RAND}" stroke-width="1.6"/>
+       <circle cx="41" cy="169" r="3" fill="${BLAUW}"/><circle cx="41" cy="206" r="3" fill="${ROEST}"/>
+       <path d="M270 158v53" stroke="#9fb4c0" stroke-dasharray="3 3" fill="none"/>
+       <circle cx="270" cy="204" r="2.6" fill="${BLAUW}"/><circle cx="270" cy="171" r="2.6" fill="${ROEST}"/>`+
+      kop(id,'M42 169L128 175Q145 178 162 180L269 204','blauw',1.55)+
+      kop(id,'M42 206L128 200Q145 197 162 195L269 171','roest',1.55)+
+      labTekst(161,220,'Bovenaanzicht · lichtstralen kruisen',{n:10}));
+  }
+  const clipVorm=(x,y,s=1)=>labLijn(`M${x+24*s} ${y}h${-17*s}q${-12*s} ${4*s} 0 ${8*s}h${21*s}q${9*s} 0 0 ${-6*s}h${-18*s}q${-5*s} ${2*s} 0 ${3*s}h${14*s}`,'#5d7081',Math.max(1.4,1.95*s));
+  function paperclipBeeld(na){
+    const id=na?'clip-kuiltje':'clip-start';
+    const lijn=na?'M35 110H123Q142 110 147 117Q158 125 174 117Q179 110 199 110H285':'M35 110H285';
+    return schema(id,labTekst(160,29,na?'Het oppervlak buigt mee':'Kom water en een paperclip',{n:15})+
+      `<path d="${lijn}L283 118Q278 177 223 181H97Q42 177 37 118Z" fill="url(#${id}-water)" />`+
+      labLijn('M32 98q0 81 65 84h126q65-3 65-84',PROEF_RAND,2.4)+labLijn(lijn,BLAUW,1.9)+
+      (na?clipVorm(143,110,1)+clipVorm(99,173,.84)+
+        labLijn('M163 122v54l31 24','#5b7183',1.1,'stroke-dasharray="3 3"')+
+        `<rect x="174" y="183" width="128" height="42" rx="7" fill="#fff" stroke="#afc7d5"/>`+
+        labLijn('M184 201h25q9 0 16 9 10 12 21 0 8-9 16-9h26',BLAUW,1.7)+clipVorm(222,198,1)+
+        labTekst(83,212,'clip op de bodem',{n:10})+labTekst(241,194,'kuiltje uitvergroot',{n:9})
+      :clipVorm(140,67,1.05)+labTekst(160,210,'Kijk straks goed naar het oppervlak',{n:11})));
+  }
+  function slingerBeeld(na){
+    const id=na?'slinger-vergelijk':'slinger-opstelling';
+    const toren=(x,top,vast,hoek)=>{
+      const voor=x+38, px=top+30, qx=px+(hoek||0), kleur=vast?'#576d80':ROEST;
+      return `<path d="M${x-46} 166h43v27h-43zm${49} 0h43v27h-43z" fill="#d3dfe8" stroke="${PROEF_RAND}" stroke-width="1.3"/>
+        <path d="M${x-2} 192Q${x-2} 111 ${top-2} 67h4Q${x+2} 111 ${x+2} 192z" fill="#849db0" stroke="${PROEF_RAND}" stroke-width="1.2"/>
+        <ellipse cx="${top}" cy="65" rx="12" ry="7" fill="#cd9682" stroke="#83564d"/>
+        <path d="M${top-8} 59H${px}" fill="none" stroke="#a1825e" stroke-width="3.1" stroke-linecap="round"/>
+        <path d="M${px} 59L${qx} ${hoek?102:107}" fill="none" stroke="${kleur}" stroke-width="1.55" ${vast?'stroke-dasharray="2.5 2"':''}/>
+        <path d="M${qx-5} ${hoek?102:107}h10l3 5-3 5h-10l-3-5z" fill="${kleur}" stroke="#3b5267" stroke-width="1"/>
+        ${vast?labLijn(`M${top+3} 110h${qx-top-7}`,'#667d8c',3):''}`;
+    };
+    if(!na)return schema(id,labTekst(160,28,'Liniaaltoren met een moer',{n:15})+toren(144,144,false,0)+
+      kop(id,'M123 67H88','blauw')+labTekst(82,53,'duw opzij',{n:10})+
+      labLijn('M181 111h24l10 12',PROEF_RAND,1)+labTekst(239,128,'moer aan draad',{n:10})+labTekst(160,220,'Zelfde duw bij beide proeven',{n:11}));
+    const bereik=(x,r)=>labLijn(`M${x-r} 44h${2*r}`,BLAUW,1.7,`marker-start="url(#${id}-blauw)" marker-end="url(#${id}-blauw)"`);
+    return schema(id,labTekst(160,22,'Op hetzelfde moment na de duw',{n:13})+
+      labLijn('M160 35v161','#b6c8d6',1.15,'stroke-dasharray="4 3"')+
+      labLijn('M76 58v107M231 58v107','#8da2b0',1.1,'stroke-dasharray="3 4"')+
+      bereik(76,30)+bereik(231,13)+toren(76,96,true,0)+toren(231,225,false,25)+
+      kop(id,'M259 133q14 6 27-4','roest',1.55)+
+      labTekst(77,211,'Moer vast · meer uitslag',{n:10})+
+      labTekst(239,211,'Moer vrij · minder uitslag',{n:10})+
+      labTekst(160,230,'Schematisch · bij een goed afgestemde slinger',{n:9}));
+  }
+
   window.PROEFJES = [
     /* ===================================================== 1 */
     {
@@ -161,12 +258,8 @@
       veilig: ['Gebruik een stevig glas en zet het niet op de rand van de tafel.'],
       past: [['Reflections (licht)', '../natuurkunde/reflections.html']],
       docent: 'Laat eerst voorspellen met de tekening heel dichtbij (vergroting) en daarna op afstand (omkering). Goed te koppelen aan lenzen en het brandpunt.',
-      tek: {
-        voor: S(tafel + '<rect class="pp" x="40" y="40" width="240" height="150"/>' + '<path class="ac" d="M120 120 h80 m-14 -12 l14 12 l-14 12"/>' + glas(120, 70, 80, 142) + tekst(160, 30, 'leeg glas')),
-        na: S(tafel + '<rect class="pp" x="40" y="40" width="240" height="150"/>' + '<path class="ac" d="M120 90 h80 m-14 -12 l14 12 l-14 12"/>' + glas(120, 70, 80, 142, 0.6) +
-          '<path class="ac" d="M200 150 h-80 m14 -12 l-14 12 l14 12"/>' + tekst(160, 30, 'glas met water'))
-      },
-      alt: { voor: 'Een pijl naar rechts op papier, met een leeg glas ervoor.', na: 'Boven het water wijst de pijl naar rechts. Door het water wijst de pijl naar links.' }
+      tek: { voor: lensBeeld(false), na: lensBeeld(true) },
+      alt: { voor: 'Ronde beker met een lege doorkijk en één pijl op een kaart erachter.', na: 'Door het water wijst de pijl naar links. Boven het water wijst hij nog naar rechts. In het bovenaanzicht kruisen de lichtstralen elkaar achter het glas.' }
     },
     /* ===================================================== 5 */
     {
@@ -257,12 +350,12 @@
       voorspel: {
         vraag: 'Wanneer stopt het water met stromen?',
         opties: [
-          { t: 'Als het hoge glas leeg is of het water even hoog staat.', goed: true, fb: 'Klopt. Het water stroomt zolang de kant naar beneden langer is.' },
+          { t: 'Als de wateroppervlakken even hoog staan of de slang lucht aanzuigt.', goed: true, fb: 'Klopt. De hevel werkt door het hoogteverschil en stopt als er lucht in de slang komt.' },
           { t: 'Meteen, want water stroomt niet omhoog.', fb: 'Het water gaat in het slangetje wel eerst een stukje omhoog. Het blijft stromen.' },
           { t: 'Nooit, het blijft rondstromen.', fb: 'Dan zou je energie uit het niets krijgen. Dat kan niet.' }
         ]
       },
-      zie: 'Het water stroomt over de rand van het hoge glas naar het lage glas. Het stopt als de waterspiegels even hoog staan of het slangetje lucht zuigt.',
+      zie: 'Het water stroomt over de rand van het hoge glas naar het lage glas. Het stopt als de waterspiegels even hoog staan of als het uiteinde in het hoge glas boven water komt en lucht aanzuigt.',
       waarom: 'In het slangetje hangt een aaneengesloten draad water. Aan de kant van het lage glas hangt meer water naar beneden dan aan de andere kant. Die zwaardere kant trekt de rest mee, net als een ketting die van een tafel glijdt. De luchtdruk duwt op beide wateroppervlakken en zorgt dat de waterdraad niet breekt.',
       dieper: 'De motor van een hevel is de zwaartekracht: het verschil in hoogte tussen de twee waterspiegels. Luchtdruk houdt de waterkolom heel; daarom werkt een waterhevel maar tot ongeveer 10 meter hoogte. Proeven laten zien dat een hevel met een samenhangende vloeistof zelfs in een vacuüm kan werken.',
       misvatting: 'Vaak hoor je: "De luchtdruk duwt het water erdoor." Luchtdruk helpt, maar duwt aan beide kanten even hard. Het hoogteverschil (de zwaartekracht) laat het water stromen.',
@@ -270,13 +363,8 @@
       veilig: ['Zuig niet aan de slang als er iets anders dan schoon water in zit, zoals benzine of zeep.'],
       past: [['Druk', '../natuurkunde/druk.html']],
       docent: 'Toepassingen: aquarium leeghevelen, toilet, irrigatie. Laat leerlingen het lage glas optillen tot de stroming omkeert.',
-      tek: {
-        voor: S(tafel + '<rect class="bk" x="30" y="150" width="110" height="62"/>' + glas(50, 80, 70, 70, 0.85) + glas(200, 140, 70, 72) +
-          '<path class="sl" d="M95 140 V55 Q95 35 140 35 Q235 35 235 70 V120"/>' + tekst(160, 228, 'slangetje vol water')),
-        na: S(tafel + '<rect class="bk" x="30" y="150" width="110" height="62"/>' + glas(50, 80, 70, 70, 0.35) + glas(200, 140, 70, 72, 0.6) +
-          '<path class="slw" d="M95 140 V55 Q95 35 140 35 Q235 35 235 70 V180"/>' + pijl(150, 22, 200, 22) + pijl(250, 80, 250, 120))
-      },
-      alt: { voor: 'Een vol glas hoog op boeken, een leeg glas laag op tafel en een slangetje tussen beide.', na: 'Het water stroomt door het slangetje van het hoge naar het lage glas.' }
+      tek: { voor: hevelBeeld(false), na: hevelBeeld(true) },
+      alt: { voor: 'Een hoog glas op boeken en een laag glas met een gevulde doorzichtige slang ertussen.', na: 'Stroompijlen lopen door de slang van het hoge naar het lage glas. Twee hulplijnen tonen het hoogteverschil tussen de wateroppervlakken.' }
     },
     /* ===================================================== 8 */
     {
@@ -1089,11 +1177,8 @@
       veilig: ['Geen bijzonderheden.'],
       past: [['Stoffen', '../scheikunde/stoffenlab.html?niveau=onder'], ['Zeep en schoonmaken (zeep)', '../scheikunde/schoonmaak/']],
       docent: 'Bron: Crazy Science Teacher Resource Kit (R. Scholes). Combineer met "Peper die vlucht voor zeep" en een overvol glas water: drie keer oppervlaktespanning, drie keer zeep.',
-      tek: {
-        voor: S('<path class="l" d="M40 90 Q40 200 160 200 Q280 200 280 90"/><path class="w" d="M43 110 Q48 197 160 197 Q272 197 277 110z"/>' + '<rect class="pc" x="140" y="40" width="40" height="12" rx="6"/><path class="l dun" d="M120 60 h80"/>' + tekst(160, 30, 'voorzichtig neerleggen')),
-        na: S('<path class="l" d="M40 90 Q40 200 160 200 Q280 200 280 90"/><path class="w" d="M43 110 Q48 197 160 197 Q272 197 277 110z"/>' + '<path class="wl" d="M43 110 H130 Q160 122 190 110 H277"/><rect class="pc" x="140" y="104" width="40" height="10" rx="5"/>' + '<rect class="pc" x="70" y="184" width="40" height="10" rx="5"/>' + tekst(160, 70, 'blijft liggen in een kuiltje') + tekst(150, 230, 'gevallen paperclip ligt op de bodem'))
-      },
-      alt: { voor: 'Een kom water; een paperclip wordt er voorzichtig op gelegd.', na: 'Een paperclip ligt in een kuiltje op het water; een andere ligt op de bodem.' }
+      tek: { voor: paperclipBeeld(false), na: paperclipBeeld(true) },
+      alt: { voor: 'Een metalen paperclip wordt plat bij het oppervlak van een kom water gehouden.', na: 'Eén paperclip ligt op de bodem. De andere rust in een ondiep kuiltje in het wateroppervlak. Een inzet vergroot dat kuiltje.' }
     },
     /* ===================================================== 31 */
     {
@@ -1333,16 +1418,8 @@
       veilig: ['Een stalen liniaal kan hard terugveren. Houd je gezicht er niet vlak boven.'],
       past: [['Kracht en beweging', '../natuurkunde/kracht-en-beweging/'], ['Geluid (trillingen)', '../natuurkunde/geluidlab.html']],
       docent: 'Gecorrigeerde versie van de "wolkenkrabber" uit het filmpje (#721). Daar hangt een gewicht aan de dop van een fles; dat maakt de fles niet stabieler. Hier slingert de demper echt. Afstemmen vraagt wat proberen: met een stalen liniaal van 50 cm en een klontje klei past naar schatting een draadje van 5 tot 15 cm (berekend, nog niet uitgeprobeerd). Een liniaal van 30 cm is te stijf; dan wordt het draadje te kort. Goed bij trillingen, eigenfrequentie en resonantie.',
-      tek: {
-        voor: S(tafel + '<rect class="bk" x="96" y="182" width="56" height="30"/><rect class="bk" x="168" y="182" width="56" height="30"/>' +
-          '<rect class="ri2" x="153" y="40" width="14" height="172"/><ellipse class="ka" cx="160" cy="38" rx="16" ry="9"/><line class="l dun" x1="150" y1="30" x2="214" y2="30"/>' +
-          '<line class="l dun" x1="208" y1="30" x2="208" y2="88"/><rect class="ma" x="201" y="88" width="14" height="11" rx="2"/>' + pijl(128, 46, 92, 46) + tekst(70, 30, 'duw') + tekst(262, 100, 'slinger')),
-        na: S(tafel + '<rect class="bk" x="96" y="182" width="56" height="30"/><rect class="bk" x="168" y="182" width="56" height="30"/>' +
-          '<rect class="ri2" x="153" y="40" width="14" height="172"/><ellipse class="ka" cx="160" cy="38" rx="16" ry="9"/><line class="l dun" x1="150" y1="30" x2="214" y2="30"/>' +
-          '<line class="l dun" x1="208" y1="30" x2="236" y2="82"/><rect class="ma" x="229" y="82" width="14" height="11" rx="2" transform="rotate(-28 236 87)"/>' +
-          '<path class="ac dun" d="M184 100 Q210 114 240 100"/>' + tekst(270, 140, 'slinger zwaait') + tekst(78, 120, 'toren staat stil'))
-      },
-      alt: { voor: 'Een liniaal staat rechtop tussen twee boeken, met klei bovenop. Aan een prikker bovenop hangt een moer aan een draadje. Een pijl geeft een duw opzij aan.', na: 'De toren staat recht en stil. De moer zwaait aan het draadje opzij.' }
+      tek: { voor: slingerBeeld(false), na: slingerBeeld(true) },
+      alt: { voor: 'Liniaaltoren met klei bovenop en een moer aan een draad. Een pijl geeft de richting van de startduw.', na: 'Beide torens kregen dezelfde startduw. Op hetzelfde moment daarna heeft de toren met vaste moer een grotere uitslag dan de toren met een goed afgestemde, vrije slinger.' }
     }
   ];
 

@@ -79,7 +79,7 @@ const deel2 = [
 for (const [id,onderwerp,categorie] of deel2) {
  assert.equal(kies({id}).status,'goedgekeurd');
  assert.equal(kies({onderwerp,categorie,type:'foto'}).id,id);
- assert.deepEqual(kies({id}).gebruikt_in,[]);
+ assert.deepEqual(kies({id}).gebruikt_in,['veiligheidsbril','practicumwerkplek-veilig'].includes(id)?['stoffenlab']:[]);
  for (const status of ['controle_nodig','afgekeurd']) {
   const gewijzigd=lijst.map(a=>a.id===id?{...a,status}:a);
   assert.equal(selecteerAfbeelding(gewijzigd,{id}),null);
@@ -135,3 +135,27 @@ for(const m of voorbereiding.bestanden){
 }
 console.log('Vanaf plant: 32 unieke exacte bestanden, expliciete vrijgave, blokkade bij afkeuring en geen labkoppelingen geslaagd.');
 await import('./media.test.mjs');
+
+for(const id of ['zand-zout-droog-mengsel','stoffenlab-digitale-labweegschaal','kogel-en-ring-herkenning']){
+ const a=kies({onderwerp:id});
+ assert.equal(a.id,id);
+ assert.equal(a.bronstatus,'gegenereerd_voor_oefenlab');
+ assert.match(a.bijschrift,/Gegenereerde praktijkillustratie/);
+ assert.deepEqual(a.gebruikt_in,['stoffenlab']);
+ assert.equal(lijst.filter(b=>b.bron_sha256===a.bron_sha256).length,1);
+ const geblokkeerd=lijst.map(b=>b.id===id?{...b,status:'controle_nodig'}:b);
+ assert.equal(selecteerAfbeelding(geblokkeerd,{onderwerp:id}),null);
+}
+assert.equal(kies({onderwerp:'maatcilinder-10ml-vloeistof-a'}).bronstatus,'eigen_foto');
+console.log('Stoffen onderbouw: centrale praktijkillustraties herkenbaar gelabeld, eigen maatcilinderfoto hergebruikt.');
+
+for(const id of ['kurk-en-ijzer-in-water','brug-uitzetvoeg-praktijk']){
+ const a=kies({onderwerp:id});
+ assert.equal(a.id,id);
+ assert.equal(a.bronstatus,'gegenereerd_voor_oefenlab');
+ assert.match(a.bijschrift,/Gegenereerde praktijkillustratie/);
+ assert.deepEqual(a.gebruikt_in,['stoffenlab']);
+ assert.equal(lijst.filter(b=>b.bron_sha256===a.bron_sha256).length,1);
+}
+
+assert.ok(!lijst.some(a=>a.id==='hout-en-spijker-vergelijking'));

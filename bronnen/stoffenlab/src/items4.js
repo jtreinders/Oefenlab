@@ -40,7 +40,26 @@ const GLAS={
 
  brander:null,
 };
-const glasSVG=(k,size=120)=>`<svg viewBox="0 0 100 116" width="${size}" height="${size*1.16}" role="img" aria-label="${esc(k)}">${k==='brander'?`<g transform="translate(6 -53) scale(.44)">${tecluLijf({gas:0,slang:false})}</g>`:GLAS[k]}</svg>`;
+function onderMateriaalSVG(k){
+  const id='ob-materiaal-'+(++onderBeeldId), rand='#4c6c82';
+  const w=(d,fill='none',sw=1.6)=>`<path d="${d}" fill="${fill}" stroke="${rand}" stroke-width="${sw}" stroke-linejoin="round" stroke-linecap="round"/>`;
+  const glas=`url(#${id})`;
+  const ovaal=(x,y,r,d)=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${d}" fill="#e1eff5" stroke="${rand}" stroke-width="1.15"/>`;
+  const mark=(x,y)=>[0,1,2,3,4].map(i=>w(`M${x-i%2*4} ${y+i*8}H${x+7}`,'none',1)).join('');
+  const vormen={
+    bekerglas:w('M12 27L22 38L24 96Q24 104 31 104H75Q82 104 82 96L85 30Z',glas,2.1)
+      +w('M85 30C85 19 42 17 12 27C18 27 22 36 49 37C67 38 85 34 85 30Z','#e7f2f7',1.8)
+      +w('M28 42L30 91Q30 96 34 97M77 40L75 94','#ffffff',.9)
+      +w('M33 99H72','none',1)+mark(61,49),
+    erlenmeyer:w('M40 23v24L19 93q-6 15 10 15h42q16 0 10-15L60 47V23Z',glas)+ovaal(50,23,10,3)+w('M44 28v21L28 87', '#f7fbfd',.9)+mark(62,71),
+    reageerbuis:w('M38 18v69q0 19 12 19t12-19V18Z',glas)+ovaal(50,18,12,3)+w('M42 25v62q0 10 5 13','none',.85),
+    maatcilinder:w('M40 14v82h20V14Z',glas)+ovaal(50,14,10,3)+w('M34 95h32l8 5v8H26v-8z','#7896a9')+mark(48,31),
+    trechter:w('M14 25l29 35v44h14V60l29-35Z',glas)+ovaal(50,25,36,6)+w('M22 30l25 31v42','none',1.0),
+    druppelpipet:w('M45 34h10v45l-3 19-2 9-2-9-3-19z',glas)+w('M39 37V22q0-9 11-9t11 9v15z','#a35656')+w('M44 19h8','none',1),
+  };
+  return vormen[k]?`<defs><linearGradient id="${id}"><stop stop-color="#b5cddb"/><stop offset=".25" stop-color="#edf7fb"/><stop offset=".66" stop-color="#fcfeff"/><stop offset="1" stop-color="#abc6d7"/></linearGradient></defs>${vormen[k]}`:null;
+}
+const glasSVG=(k,size=120)=>`<svg viewBox="0 0 100 116" width="${size}" height="${size*1.16}" role="img" aria-label="${esc(k)}">${k==='brander'?`<g transform="translate(6 -53) scale(.44)">${tecluLijf({gas:0,slang:false})}</g>`:stoffenOnderbouwBeeld()?onderMateriaalSVG(k)||GLAS[k]:GLAS[k]}</svg>`;
 
 /* ---------- de brander: lucht = 0 (dicht) … 1 (open) ---------- */
 function vlamSoort(l){ return l<.25?'geel':l<.75?'blauw':'ruis'; }
@@ -51,10 +70,12 @@ function branderSVG(l,t=0){ const k=vlamSoort(l), w=Math.sin(t*20)*3;
   let f='';
   if(k==='geel') f=`<path d="M100 ${40+w} Q${128} 110 112 150 L88 150 Q${72} 110 100 ${40+w}Z" fill="#f6b928" opacity=".9"/><path d="M100 ${70+w} Q114 120 106 150 L94 150 Q86 120 100 ${70+w}Z" fill="#fde68a"/>`;
   else if(k==='blauw') f=`<path d="M100 ${70+w/2} Q122 116 110 150 L90 150 Q78 116 100 ${70+w/2}Z" fill="#7aa7f0" opacity=".55"/><path d="M100 112 Q108 134 104 150 L96 150 Q92 134 100 112Z" fill="#2457c5"/>`;
-  else f=`<path d="M100 ${84+w/3} Q118 122 108 150 L92 150 Q82 122 100 ${84+w/3}Z" fill="#cfe0ff" opacity=".45"/><path d="M100 124 Q106 138 103 150 L97 150 Q94 138 100 124Z" fill="#2457c5"/><circle cx="100" cy="118" r="4" fill="var(--red)"/><text x="112" y="116" font-size="12" font-weight="700" fill="var(--red)">heetste punt</text>${[0,1,2].map(i=>`<path d="M${136+i*8} ${100+i*4} q6 6 0 12" fill="none" stroke="var(--muted)" stroke-width="2"/>`).join('')}`;
+  else f=`<path d="M100 ${84+w/3} Q118 122 108 150 L92 150 Q82 122 100 ${84+w/3}Z" fill="#cfe0ff" opacity=".45"/><path d="M100 124 Q106 138 103 150 L97 150 Q94 138 100 124Z" fill="#2457c5"/><circle cx="100" cy="118" r="4" fill="var(--red)"/><text x="112" y="116" font-size="12" font-weight="700" fill="var(--red)">heetste punt</text>${[0,1,2].map(i=>`<path d="M${136+i*8} ${81+i*4} q6 6 0 12" fill="none" stroke="var(--muted)" stroke-width="2"/>`).join('')}`;
+  const lucht = k==='geel' ? 0 : k==='blauw' ? .35+.6*(l-.25) : .7+1.2*(l-.75);
+  const ringY=82.5+.45*(278+14*lucht);
   return `<svg viewBox="0 0 200 260" role="img" aria-label="brander met ${VLAM[k].n}">${f}
-    <g transform="translate(55 82.5) scale(.45)">${tecluLijf({lucht:l})}</g>
-    <text x="78" y="203" text-anchor="end" font-size="12" fill="var(--ink)">luchtregelring</text><text x="182" y="235" text-anchor="end" font-size="12" fill="var(--ink)">gasslang</text></svg>`; }
+    <g transform="translate(55 82.5) scale(.45)">${tecluLijf({lucht})}</g>
+    <text x="72" y="203" text-anchor="end" font-size="11.5" fill="var(--ink)">luchtschijf</text><path d="M75 199L85 ${ringY.toFixed(1)}" fill="none" stroke="var(--muted)" stroke-width="1.2"/><text x="182" y="235" text-anchor="end" font-size="12" fill="var(--ink)">gasslang</text></svg>`; }
 
 /* ---------- chemiekaarten (vereenvoudigd, voor de les) ---------- */
 const KAART=[
