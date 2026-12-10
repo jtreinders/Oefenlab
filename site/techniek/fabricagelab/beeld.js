@@ -178,14 +178,14 @@ export function laagproces(p,s,t,v) {
 
 export function keuze(p,resultaat) {
   const geldig=resultaat.filter(m=>m.geldig);
-  const breedte=380;
+  const breedte=330;
   const maximum=Math.max(1,...resultaat.map(m=>p.prioriteit==='Kosten'?m.kosten:p.prioriteit==='Productietijd'?m.productietijd:m.verlies));
   const waarde=m=>p.prioriteit==='Kosten'?m.kosten:p.prioriteit==='Productietijd'?m.productietijd:m.verlies;
   const eenheid={Kosten:'€','Productietijd':'min','Materiaalverlies':'%'}[p.prioriteit];
   return werkvloer()+text(`Vergelijking · ${p.prioriteit} (${eenheid})`,320,39)+
     resultaat.map((m,i)=>{
       const y=58+i*38;
-      return text(m.naam,133,y+18,'end')+r(147,y,breedte*waarde(m)/maximum,23,m.geldig?i===0?stuk:'#a9d7d4':'#e1e9ee')+
+      return text(m.naam,133,y+18,'end')+(m.gekozen?c(17,y+11,4,'#236c78'):'')+r(147,y,breedte*waarde(m)/maximum,23,m.geldig?i===0?stuk:'#a9d7d4':'#e1e9ee')+
         text(`${Math.round(waarde(m)).toLocaleString('nl-NL')} ${m.geldig?'':'· valt af'}`,155+breedte*waarde(m)/maximum,y+17,'start');
     }).join('')+text(geldig.length?`Eerste keuze onder deze aannames: ${geldig[0].naam}`:'Geen methode voldoet aan alle eisen',320,343);
 }

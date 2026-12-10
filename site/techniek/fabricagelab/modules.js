@@ -71,11 +71,14 @@ const definitie = [
   {id:'productiemethode',title:'Productiemethode kiezen',summary:'Stel producteisen in en vergelijk geschikte methoden op één prioriteit.',
     inputs:[k('materiaal','Materiaal',['Kunststof','Metaal','Hars']), k('vorm','Productvorm',['Complex','Massief','Prismatisch','Lang profiel','Plaat']),
       s('aantal','Aantal producten','stuks',100,1,5000),k('nauw','Nauwkeurigheid',model.eisen),k('glad','Oppervlakte-eis',model.eisen),
-      k('prioriteit','Rangschik op',['Kosten','Productietijd','Materiaalverlies'])],
+      k('prioriteit','Rangschik op',['Kosten','Productietijd','Materiaalverlies']),k('eigen','Jouw keuze',model.methodes.map(m=>m.naam),'FDM')],
     model:model.keuze,draw:beeld.keuze,speed:()=>0,metrics:r=>{
       const beste=r.find(m=>m.geldig);
-      return beste?[m('Eerste keuze',beste.naam),m('Voorbereiding',beste.setup,'€',2),m('Kosten per stuk',beste.stuk,'€',2),m('Seriekosten',beste.kosten,'€',2),
-        m('Productietijd',beste.productietijd,'min'),m('Materiaalverlies',beste.verlies,'%')]:[m('Uitkomst','Geen methode voldoet')];
+      const gekozen=r.find(m=>m.gekozen);
+      return [m('Jouw keuze',gekozen.naam),m('Voldoet aan de eisen',gekozen.geldig?'Ja':'Nee'),
+        m('Voorbereiding',gekozen.setup,'€',2),m('Kosten per stuk',gekozen.stuk,'€',2),m('Seriekosten',gekozen.kosten,'€',2),
+        m('Productietijd',gekozen.productietijd,'min'),m('Materiaalverlies',gekozen.verlies,'%'),
+        m('Beste binnen de gekozen prioriteit',beste?.naam??'Geen methode voldoet')];
     },
     steps:[['Filteren','Materiaal, vorm, maat en oppervlak bepalen welke methoden in aanmerking komen. Een doorlopend profiel past bij extrusie.',0],
       ['Kosten berekenen','De seriekosten zijn de vaste voorbereiding plus aantal × stukprijs. Bij een grotere serie tellen de vaste kosten per product minder zwaar mee.',0,null,{aantal:2000}],

@@ -102,11 +102,20 @@ export function bouwer(panel, wijzig) {
     draw(t,v) {
       laatst=t;
       const s=tijdlijn?toestand(tijdlijn,Math.max(0,(t-start)*5)):{tijd:0,stations:knopen.map(n=>({...n,items:[],bezetting:0})),uitvoer:0,voorBron:0};
+      const ondersteLaan=new Set();
+      for(const station of s.stations) {
+        const volgende=links.filter(([van])=>van===station.id).map(([,naar])=>naar);
+        if(volgende.length===2) ondersteLaan.add(volgende[1]);
+        if(ondersteLaan.has(station.id)&&volgende.length===1&&links.filter(([,naar])=>naar===volgende[0]).length===1) {
+          ondersteLaan.add(volgende[0]);
+        }
+      }
+      const beeldToestand={...s,stations:s.stations.map(n=>({...n,laan:ondersteLaan.has(n.id)?1:0}))};
       if(tijdlijn){
         const tekst=`Tijd ${Math.floor(s.tijd)} s · ${s.uitvoer} goed · ${s.afkeur} afkeur · ${s.voorBron} wachtend`;
         if($('bouw-waarden').textContent!==tekst)$('bouw-waarden').textContent=tekst;
       }
-      return stroomlijn(s,links,t,v);
+      return stroomlijn(beeldToestand,links,t,v);
     },
     reset(){laatst=0;start=0;wijzig();}
   };

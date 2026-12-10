@@ -107,7 +107,7 @@ export const eisen = ['Normaal','Hoog','Zeer hoog'];
 export function keuze(p) {
   return methodes.map(m=>({...m,
     geldig:m.materialen.includes(p.materiaal)&&m.vormen.includes(p.vorm)&&m.maat>eisen.indexOf(p.nauw)&&m.glad>eisen.indexOf(p.glad),
-    kosten:m.setup+p.aantal*m.stuk,productietijd:p.aantal*m.minuten
+    gekozen:m.naam===p.eigen, kosten:m.setup+p.aantal*m.stuk,productietijd:p.aantal*m.minuten
   })).sort((a,b)=>Number(b.geldig)-Number(a.geldig) ||
     ({Kosten:a.kosten-b.kosten,'Productietijd':a.productietijd-b.productietijd,'Materiaalverlies':a.verlies-b.verlies}[p.prioriteit]));
 }

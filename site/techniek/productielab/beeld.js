@@ -96,7 +96,8 @@ export function stroomlijn(s,verbindingen,t,v) {
       const doelen=verbindingen.filter(([id])=>id===n.id);
       const [doelX,doelY]=xy.get(doelen[0]?.[1])??[x,y];
       return machine(x,y,station)+
-        (n.capaciteit===2&&n.soort==='Assemblagestation'?machine(x,y+88,station):'')+
+        (n.capaciteit===2&&n.soort==='Assemblagestation'?
+          lijn(`M${x-70} ${y+6}L${x-26} ${y+94}H${x+24}L${x+65} ${y+6}`,'#6f95a8',8)+machine(x,y+88,station):'')+
         n.items.slice(0,5).map((a,i)=>{
           const loopt=n.soort==='Transportband'?a.voortgang:0;
           const hoogte=n.capaciteit===2&&n.soort==='Assemblagestation'?i*88:0;
