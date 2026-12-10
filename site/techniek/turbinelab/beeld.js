@@ -25,7 +25,7 @@ export function steamView(p,r,t,v) {
     ${v.flow&&shaftActive?flow('M91 46 V144 Q91 167 119 167 Q217 150 285 144 Q382 117 403 125 V306 H502',t,blue,2.4):''}
     ${label('Stoominlaat',61,32,89,61)}${label('Leidschoep',147,74,137,160)}
     ${label('Rotorschoep',254,42,311,145)}${label('Generator',581,92,527,159,'end')}
-    ${label('Aandrijfas',261,314,285,188)}${label('Stoomuitlaat',543,349,492,308,'end')}
+    ${label('Aandrijfas',261,314,285,188)}${label('Stoomuitlaat',597,322,511,309,'end')}
     ${v.overlay!=='Geen'?r.pressures.slice(1).map((value,i)=>text(v.overlay==='Temperatuur'?`${Math.round(r.temperatures[i+1]-273.15)} °C`:`${value.toFixed(1)} bar`,150+i*69,253+i*8)).join(''):''}
     ${text(stagePressure,320,344)}`;
 }
@@ -94,14 +94,29 @@ export function cycleChart(r) {
   const t=r.temperatures;
   // Ideaal-gas entropieverschillen per kilogram lucht, ten opzichte van toestand 1.
   const s=(temperature,pressure)=>1.005*Math.log(temperature/t[0])-0.287*Math.log(pressure);
-  const pts=[[0,t[0]],[s(t[1],r.ratio),t[1]],[s(t[2],r.ratio),t[2]],[s(t[3],1),t[3]],[0,t[0]]];
-  return chart('Specifiek entropieverschil (kJ/kg·K)','Temperatuur (K)',[{name:'Brayton',color:orange,points:pts.map(([x,y])=>[Math.max(0,x),y])}]);
+  const states=[[0,t[0]],[s(t[1],r.ratio),t[1]],[s(t[2],r.ratio),t[2]],[s(t[3],1),t[3]]];
+  const isobar=(from,to,pressure)=>Array.from({length:17},(_,i)=>{
+    const temperature=from+(to-from)*i/16;
+    return [s(temperature,pressure),temperature];
+  });
+  const points=[states[0],...isobar(t[1],t[2],r.ratio),...isobar(t[3],t[0],1)];
+  return chart('Specifiek entropieverschil (kJ/kg·K)','Temperatuur (K)',[
+    {name:'Brayton',color:orange,points:points.map(([x,y])=>[Math.max(0,x),y])}
+  ]);
 }
+
 export function plantView(p,r,t,v) {
   if(v.overlay==='T-s-diagram'&&p.type!=='Stoomcentrale'&&p.type!=='Waterkrachtcentrale')return cycleChart(r.gas);
   if(v.overlay==='T-s-diagram'&&p.type==='Stoomcentrale'){
-    const points=p.cycle==='Ideaal'?[[0.65,319],[0.65,322],[6.66,753],[r.rank.exhaustEntropy,319],[0.65,319]]:[[0.65,319],[0.66,322],[6.66,753],[r.rank.exhaustEntropy,319],[0.65,319]];
-    return chart('Specifieke entropie (kJ/kg·K)','Temperatuur (K)',[{name:'Rankine · referentiepunten',color:orange,points}]);
+    const pumpEntropy=p.cycle==='Ideaal'?0.65:0.66;
+    const points=[[0.65,319],[pumpEntropy,322],[1.3,373],[2.29,470],[3.21,568],[5.74,568],[6.66,753],[r.rank.exhaustEntropy,319],[0.65,319]];
+    // Afgeronde verzadigingspunten van water, van de vloeistofgrens via het
+    // kritieke punt naar de dampgrens. De lijnen interpoleren de punten.
+    const saturation=[[0,273],[0.65,319],[1.31,373],[1.84,423],[2.33,473],[2.79,523],[3.25,573],[3.78,623],[4.41,647],
+      [5.21,623],[5.70,573],[6.07,523],[6.43,473],[6.84,423],[7.35,373],[8.15,319],[9.15,273]];
+    return chart('Specifieke entropie (kJ/kg·K)','Temperatuur (K)',[
+      {name:'Rankine',color:orange,points},{name:'Verzadigingsgrens',color:'#61768b',points:saturation}
+    ]);
   }
   if(v.overlay==='Sankey'){
     const h=160, electric=h*r.efficiency, loss=h-electric;
