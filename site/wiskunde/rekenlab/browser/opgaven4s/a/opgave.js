@@ -12,11 +12,11 @@ export function kandidaat(id, vormen, maker) {
   return {
     id,
     vormen,
-    make(tier, variant, trek) {
+    make(tier, variant, trek, herzien = false) {
       if (!Number.isInteger(tier) || tier < 1 || tier > 5 || !vormen.includes(variant)) {
         throw new RangeError('Onbekende tier of opgavevorm.');
       }
-      const { oplossingen, hints, uitleg, velden, signalen, ...vraag } = maker(tier, variant, trek);
+      const { oplossingen, hints, uitleg, velden, signalen, ...vraag } = maker(tier, variant, trek, herzien);
       const fouten = Object.fromEntries(velden.filter(veld => veld.fouten).map(veld => [veld.id, veld.fouten]));
       return {
         vraag: { id, tier, variant, ...vraag, velden: velden.map(({ fouten, ...veld }) => veld) },

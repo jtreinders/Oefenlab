@@ -20,7 +20,14 @@ export function oracle(q){
  if(id==='a.remainder'){const whole=Math.floor(d.n/d.divisor),rest=d.n-whole*d.divisor;return d.task==='quotient-remainder'?`${whole} rest ${rest}`:String(d.task==='containers'?Math.ceil(d.n/d.divisor):rest);}
  if(id==='a.context')return String(d.task==='remaining-total'?d.a*d.b-d.extra:d.task==='divide-after-removal'?(d.total-d.extra)/d.a:d.task==='total'?d.a*d.b:d.a*d.b/d.a);
  if(id==='a.order')return expression(d.expression);
- if(id==='b.recognize'||id==='b.simplify'){const reduced=f(`${d.n}/${d.d}`);return id==='b.simplify'?reduced.join('/'):str(reduced);}
+ if(id==='b.recognize')return str(f(`${d.n}/${d.d}`));
+ if(id==='b.simplify'){
+  const reduced=f(`${d.n}/${d.d}`),breuk=reduced.join('/');
+  if(q.generatorVersion!=='2.30.0'||q.tier<4)return breuk;
+  const keuze=d.fields.find(field=>field.id==='voorstel');
+  const voorstel=keuze?keuze.options.find(option=>compare(f(option),reduced)===0):q.prompt.match(/ als (\d+\/\d+)/)[1];
+  return {breuk,deler:String(gcd(...voorstel.split('/').map(BigInt))),...(keuze?{voorstel}:{})};
+ }
  if(id==='b.equivalent')return d.task==='missing-numerator'?String(d.n*d.k):d.task==='missing-denominator'?String(d.d*d.k):`${d.n*d.k}/${d.d*d.k}`;
  if(id==='b.compare'){const c=d.n*d.d2-d.n2*d.d;return c<0?'<':c>0?'>':'=';}
  if(id==='b.order'){const ordered=d.shown.map(f).sort(compare);if(v==='descending')ordered.reverse();return ordered.map(str).join(';');}

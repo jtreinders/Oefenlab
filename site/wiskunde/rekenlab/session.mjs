@@ -4,6 +4,7 @@ import {check,patterns} from './check.mjs';
 import {newLearner,skillState,record,relation,due,focusedTable,beginReview} from './adaptive.mjs';
 import {calibratedVersion,meetVersions} from './versions.mjs';
 import {signalEvidence} from './evidence.mjs';
+import {questionHint} from './language.mjs';
 import {externOpgave} from './extern.mjs';
 import {reviewDefaults} from './review.mjs';
 const validId=id=>typeof id==='string'&&id.length>0&&id.length<=80;
@@ -28,7 +29,7 @@ export class Practice {
   for(const [id,state] of Object.entries(learner.skills))state.skillId=id;
   if(session){session.generatorVersion??=session.pending?.generatorVersion||session.results?.at(-1)?.generatorVersion||'1.0.0';if(session.pending)session.pending.generatorVersion??=session.generatorVersion;}
   this.versionedCoverage=!Object.hasOwn(config??{},'coveragePolicies');
-  if(this.versionedCoverage&&session&&session.generatorVersion!==generatorVersion)this.config.coveragePolicies=meetVersions.includes(session.generatorVersion)?v228CoveragePolicies:session.generatorVersion==='2.20.0'?v220CoveragePolicies:session.generatorVersion==='2.21.0'?v221CoveragePolicies:session.generatorVersion==='2.22.0'?v222CoveragePolicies:session.generatorVersion==='2.23.0'?v223CoveragePolicies:session.generatorVersion==='2.24.0'?v224CoveragePolicies:session.generatorVersion==='2.25.0'?v225CoveragePolicies:v219CoveragePolicies;
+  if(this.versionedCoverage&&session&&session.generatorVersion!==generatorVersion&&session.generatorVersion!=='2.29.0')this.config.coveragePolicies=['2.26.0','2.27.0','2.28.0'].includes(session.generatorVersion)?v228CoveragePolicies:session.generatorVersion==='2.20.0'?v220CoveragePolicies:session.generatorVersion==='2.21.0'?v221CoveragePolicies:session.generatorVersion==='2.22.0'?v222CoveragePolicies:session.generatorVersion==='2.23.0'?v223CoveragePolicies:session.generatorVersion==='2.24.0'?v224CoveragePolicies:session.generatorVersion==='2.25.0'?v225CoveragePolicies:v219CoveragePolicies;
   // Alleen planningsgegevens; nooit bewijs van een andere vaardigheid overnemen.
   const planner=learner.planner??={turn:0,last:{},routes:{},scaffolds:{},cooldowns:{}};
   const legacy=learner.supportRoute||session?.support,returnTo=learner.returnTo||session?.returnTo;
@@ -147,7 +148,7 @@ export class Practice {
   p.representations??=[];if(!p.representations.includes(value))p.representations.push(value);p.scaleRepresentation=value;return true;
  }
  help(){if(!this.session?.pending)throw Error('Geen opgave');this.session.pending.helped=true;return true;}
- hint(){if(!this.session?.pending)throw Error('Geen opgave');const p=this.session.pending;p.helped=true;const q=this.internal??generate(p);if(!q.answer.hints)return q.hint;const index=Number.isInteger(p.hintLevel)?Math.max(0,Math.min(2,p.hintLevel)):0;p.hintLevel=Math.min(2,index+1);return q.answer.hints[index];}
+ hint(){if(!this.session?.pending)throw Error('Geen opgave');const p=this.session.pending;p.helped=true;const q=this.internal??generate(p);if(!q.answer.hints)return q.hint;const index=Number.isInteger(p.hintLevel)?Math.max(0,Math.min(2,p.hintLevel)):0;p.hintLevel=Math.min(2,index+1);return questionHint(q,index);}
  submit(questionId,answer,now=Date.now()){
   if(!Number.isFinite(now))throw Error('Ongeldig tijdstip');
   const s=this.session;if(!s)throw Error('Geen sessie');const previous=s.results.find(x=>x.questionId===questionId);if(previous)return structuredClone(previous);

@@ -21,7 +21,7 @@ export function check(q,raw){
   numericCorrect=numeric(raw,a.value);
   if(a.simplified)notationCorrect=reducedNotation(raw);
   if(a.proper){const v=parse(raw);notationCorrect=notationCorrect&&!!v&&v.n>=0n&&v.n<v.d;}
-  if(a.denominator){const m=/^[+-]?\d+\s*\/\s*(\d+)$/.exec(String(raw).trim());notationCorrect=!!m&&Number(m[1])===a.denominator;}
+  if(a.denominator){const m=/^[+−-]?\d+\s*\/\s*(\d+)$/.exec(String(raw).trim());notationCorrect=!!m&&Number(m[1])===a.denominator;}
  }
  else if(a.kind==='remainder'){
   const m=/^(\d+)\s+rest\s+(\d+)$/i.exec(String(raw).trim()),parts=remainderParts(raw);
@@ -90,7 +90,7 @@ export function check(q,raw){
  if(!correct){
   const matches=(q.patterns||[]).filter(p=>a.kind==='choice'?String(raw).trim()===p.value:numeric(raw,p.value));
   const codes=new Set(matches.map(p=>p.code));if(codes.size===1)candidate=matches[0].code;
-  if(calibratedVersion(q.generatorVersion)&&a.simplified&&numericCorrect&&!notationCorrect&&/^[+-]?\d+\s*\/\s*\d+$/.test(String(raw).trim()))candidate='not-simplified';
+  if(calibratedVersion(q.generatorVersion)&&a.simplified&&numericCorrect&&!notationCorrect&&/^[+−-]?\d+\s*\/\s*\d+$/.test(String(raw).trim()))candidate='not-simplified';
  }
  if(!correct&&q.skillId?.startsWith('rk.v.')){
   const xs=['sequence','composite'].includes(a.kind)?String(raw).split(';'):raw;

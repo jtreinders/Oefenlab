@@ -64,7 +64,7 @@ test('4R inclusieve hiërarchie blijft gelijk bij draaiing en spiegeling', () =>
 test('Historische vraagmodellen, beoordelingen en hervatting uit 2.15.0 (volledig)', async () => {
   const baseline = JSON.parse(readFileSync(new URL('../historie/v215-baseline.json', import.meta.url)));
   assert.deepEqual(v215Variants, baseline.cohort);
-  await verifyBaseline(baseline, true);
+  await verifyBaseline(baseline, '2.16.0');
   for (const snapshot of baseline.sessions) {
     const { practice } = recover(snapshot);
     assert.deepEqual(practice.session.firstAnswers, snapshot.session.firstAnswers);

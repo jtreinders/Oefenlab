@@ -64,7 +64,7 @@ const afmetingen = kandidaat('rk.m.015', ['omtrek', 'oppervlakte', 'haalbaarheid
     getal('waarde', 'Lengte in cm', hint), ontbreekt, hint, `${rekensom} = ${toon(ontbreekt)} cm.`);
 });
 
-const vergelijken = kandidaat('rk.m.016', ['gelijke-omtrek', 'gelijke-oppervlakte', 'tegenvoorbeeld'], (tier, variant, trek) => {
+const vergelijken = kandidaat('rk.m.016', ['gelijke-omtrek', 'gelijke-oppervlakte', 'tegenvoorbeeld'], (tier, variant, trek, herzien) => {
   const gelijkOppervlak = variant === 'gelijke-oppervlakte' || (variant === 'tegenvoorbeeld' && trek(0, 1) === 1);
   const a = trek(2, tier + 4);
   const b = gelijkOppervlak ? 2 * (a + trek(1, tier + 2)) : a + 2 + trek(1, tier + 2);
@@ -80,10 +80,9 @@ const vergelijken = kandidaat('rk.m.016', ['gelijke-omtrek', 'gelijke-oppervlakt
   const hint = gelijkOppervlak ? 'Tel per rechthoek alle vier de zijden op.' : 'Vermenigvuldig per rechthoek de lengte met de breedte.';
   const uitleg = `De ${maat} van A is ${eerste} ${eenheid} en die van B is ${tweede} ${eenheid}.`;
   if (variant === 'tegenvoorbeeld') {
+    const opties = [`Hun ${maat} is gelijk.`, `Hun ${maat} verschilt.`, `Hun ${maat} is alleen bij A te berekenen.`];
     return antwoord(variant, `${gegevens} Ze hebben dezelfde ${gelijk}. Welke conclusie klopt?`,
-      keuze('waarde', 'Conclusie', hint, [
-        `Hun ${maat} is gelijk.`, `Hun ${maat} verschilt.`, `Hun ${maat} is alleen bij A te berekenen.`
-      ]), `Hun ${maat} verschilt.`, hint, uitleg);
+      keuze('waarde', 'Conclusie', hint, herzien ? shuffle(opties, trek) : opties), opties[1], hint, uitleg);
   }
   return antwoord(variant, `${gegevens} Ze hebben dezelfde ${gelijk}. Welke heeft de grootste ${maat}?`,
     keuze('waarde', 'Rechthoek', hint, ['A', 'B', 'Beide zijn gelijk']), eerste > tweede ? 'A' : 'B', hint, uitleg);

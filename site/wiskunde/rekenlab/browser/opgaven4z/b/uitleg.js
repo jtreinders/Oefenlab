@@ -8,13 +8,13 @@ export default {
   },
   'rk.m.028': {
     titel: 'Hoeken aanvullen',
-    uitleg: 'De binnenhoeken van een driehoek zijn samen 180°. Hoeken naast elkaar op een rechte lijn vormen ook samen 180°. Een volle draai rond een punt is 360°. Trek de bekende hoeken af van het totaal.',
+    uitleg: 'De binnenhoeken van een driehoek zijn samen 180°. Hoeken naast elkaar op een rechte lijn vormen ook samen 180°. Een volle draai rond een punt is 360°. Trek de bekende hoeken af van het totaal. Zijn er twee hoeken onbekend? Gebruik ook wat je over hun verhouding of verschil weet. Bij twee hoeken op een rechte lijn waarvan de ene twee keer zo groot is, verdeel je 180° in drie gelijke delen.',
     voorbeeld: 'Een driehoek heeft twee hoeken van 48° en 57°. De derde hoek is 180° − (48° + 57°) = 75°.',
   },
   'rk.m.029': {
     titel: 'Straal, diameter, middelpunt en boog',
     uitleg: 'De straal loopt van het middelpunt naar de rand. De diameter loopt van rand naar rand door het middelpunt. Hij is twee keer zo lang als de straal. Een boog is een gebogen deel van de cirkelrand.',
-    voorbeeld: 'Een ronde knop heeft een diameter van 18 mm. Van het middelpunt naar de rand is het 18 ÷ 2 = 9 mm. Dat is de straal.',
+    voorbeeld: 'Een ronde knop heeft een diameter van 18 mm. De straal is 18 ÷ 2 = 9 mm. Vergelijk je die met een straal van 1 cm? Zet dan eerst 1 cm om naar 10 mm. De straal van 10 mm is groter.',
   },
   'rk.m.039': {
     titel: 'Omtrek en oppervlakte van een cirkel',

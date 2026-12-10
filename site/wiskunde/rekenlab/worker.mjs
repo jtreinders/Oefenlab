@@ -3,7 +3,7 @@ import {recover} from './recovery.mjs';
 import {Practice} from './session.mjs';
 import {generate,publicQuestion} from './generators.mjs';
 import {check} from './check.mjs';
-import {learnerHint} from './language.mjs';
+import {learnerHint,questionHint} from './language.mjs';
 let practice=new Practice();
 self.onmessage=({data:{id,method,args=[]}})=>{
  try{
@@ -12,7 +12,7 @@ self.onmessage=({data:{id,method,args=[]}})=>{
    const restored=recover(args[0]);practice=restored.practice;
    value={question:practice.question(),summary:practice.summary(),warning:restored.warning};
   }else if(method==='preview')value=publicQuestion(generate(args[0]));
-  else if(method==='hintPreview'){if(practice.session?.pending?.questionId===args[0]?.questionId){value=learnerHint(generate(practice.session.pending),practice.hint());}else if(args[2]!==undefined&&args[0]?.skillId!=='rk.m.010'&&!args[0]?.data?.arithmetic4j&&!args[0]?.data?.foundation4m&&!args[0]?.data?.fraction4o&&!['fields','round4s-fields'].includes(args[0]?.answerForm)&&args[0]?.presentation!=='statistics-4q'){value=check(generate(args[0]),args[2]).hint;}else{const full=generate(args[0]),index=Number.isInteger(args[1])?Math.max(0,Math.min(2,args[1])):0;value=learnerHint(full,full.answer.hints?.[index]??full.hint);}}
+  else if(method==='hintPreview'){if(practice.session?.pending?.questionId===args[0]?.questionId){value=learnerHint(generate(practice.session.pending),practice.hint());}else if(args[2]!==undefined&&args[0]?.skillId!=='rk.m.010'&&!args[0]?.data?.arithmetic4j&&!args[0]?.data?.foundation4m&&!args[0]?.data?.fraction4o&&!['fields','round4s-fields'].includes(args[0]?.answerForm)&&args[0]?.presentation!=='statistics-4q'){value=check(generate(args[0]),args[2]).hint;}else{const full=generate(args[0]),index=args[1];value=learnerHint(full,questionHint(full,index));}}
   else if(method==='checkPreview'){if(practice.session?.pending?.questionId===args[0]?.questionId)throw Error('Deze opgave hoort bij de actieve reeks. Gebruik Controleer.');value=check(generate(args[0]),args[1]);}
   else if(method==='hint'){const full=generate(practice.session.pending);value=learnerHint(full,practice.hint());}
   else if(['start','next','hint','help','representation','submit','retry','abort','summary','extern'].includes(method))value=practice[method](...args);
