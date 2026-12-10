@@ -24,5 +24,4 @@ Een volgende verfijning is een druk- en debietmodel met kamervolumes, instelbare
 
 - Leergang voor ventielen, cilinders, drukregeling en schakelingen. [Festo Didactic, Pneumatiek](https://www.festo.com/).
 - Onderdelen en grafische symbolen van fluïdumtechniek. [ISO 1219-1](https://www.iso.org/standard/60184.html).
-- Persluchtvraag, drukverlies, opslag en lekbeheer. [U.S. Department of Energy, Compressed Air Systems](https://www.energy.gov/eere/iedo/compressed-air-systems).
-- Drukverschil, effectieve zuigoppervlakte en houdkracht. [Schmalz, Theoretical Holding Force](https://www.schmalz.com/en/support/know-how/vacuum-knowledge/the-vacuum-system-and-its-components/vacuum-suction-cups/design-of-the-suction-cup/holding-force).
+- Drukverschil, effectieve zuigoppervlakte en houdkracht. [Schmalz, Vacuum Knowledge](https://www.schmalz.com/en-us/support/know-how/vacuum-knowledge).

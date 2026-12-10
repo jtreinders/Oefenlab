@@ -21,7 +21,7 @@ Verder uit te werken zijn gekarakteriseerde compressor- en turbinemappen, een st
 
 ## Bronnen
 
-- Algemene impulsbalans voor stuwkracht. [NASA Glenn, General Thrust Equation](https://www.grc.nasa.gov/www/k-12/airplane/thrsteq.html).
-- Deelprocessen bij gasturbines. [NASA Glenn, Brayton Cycle](https://www.grc.nasa.gov/www/k-12/airplane/brayton.html).
+- Algemene impulsbalans voor stuwkracht. [NASA Glenn, General Thrust Equation](https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/thrust-force/).
+- Deelprocessen bij gasturbines. [MIT Unified Engineering, Brayton Cycle](https://web.mit.edu/16.unified/www/FALL/thermodynamics/notes/node28.html).
 - Waterlopertypen en inzet. [U.S. Department of Energy, Types of Hydropower Turbines](https://www.energy.gov/cmei/water/types-hydropower-turbines).
 - Referentie voor eigenschappen van water en stoom. [IAPWS Industrial Formulation IF97](https://iapws.org/relguide/IF97-Rev.html).

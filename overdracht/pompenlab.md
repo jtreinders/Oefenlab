@@ -21,6 +21,6 @@ Vervolguitbreidingen zijn een statische opvoerhoogte, gemeten pompkrommen, een e
 
 ## Bronnen
 
-- Pompcurve, rendement en opstellingskeuze. [U.S. Department of Energy, Improving Pumping System Performance](https://www.energy.gov/eere/amo/articles/improving-pumping-system-performance-sourcebook-industry).
-- Centrifugaalpomp en technische begrippen rond NPSH. [KSB, Centrifugal Pump Lexicon](https://www.ksb.com/en-global/centrifugal-pump-lexicon).
+- Pompcurve, rendement en opstellingskeuze. [U.S. Department of Energy, Improving Pumping System Performance](https://www.energy.gov/sites/default/files/2014/05/f16/pump.pdf).
+- Centrifugaalpomp en technische begrippen rond NPSH. [Hydraulic Institute, What is NPSH?](https://www.pumps.org/what-is-npsh/).
 - Antoine en waterdampdruk. [NIST Chemistry WebBook, water](https://webbook.nist.gov/cgi/cbook.cgi?ID=C7732185&Mask=4).
