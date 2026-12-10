@@ -65,17 +65,18 @@ function explanation(t){
     r.zero?'De resultante is 0 N. Je tekent geen pijl; 0 N heeft geen zin. Dit geldt voor de twee getoonde krachten.':'De resultante heeft de zin van de grootste krachtgroep. Lengte: '+nl(r.F)+' N ÷ '+nl(t.schaal)+' N/cm = '+nl(r.mm/10)+' cm.'];
 }
 /* Zelfde pijlvorm als de krachtpijl van de leerling: lijn 3,5 breed, punt 15 lang en 12 breed. */
-function arrow(p,v,color,side,shift){
+function arrow(p,v,role,side,shift){
   const r=n=>Math.round(n*10)/10,dx=v.tip.x-p.x,dy=v.tip.y-p.y,L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L,ox=-uy*(shift||0),oy=ux*(shift||0);
   const s={x:p.x+ox,y:p.y+oy},q={x:v.tip.x+ox,y:v.tip.y+oy},hl=Math.min(15,L*.6),bx=q.x-ux*hl,by=q.y-uy*hl;
   const x=(s.x+q.x)/2-uy*22*side,y=(s.y+q.y)/2+ux*22*side+5;
-  return '<g style="color:'+color+'"><line x1="'+r(s.x)+'" y1="'+r(s.y)+'" x2="'+r(bx)+'" y2="'+r(by)+'" stroke="currentColor" stroke-width="3.5"/><polygon fill="currentColor" points="'+r(q.x)+','+r(q.y)+' '+r(bx-uy*6)+','+r(by+ux*6)+' '+r(bx+uy*6)+','+r(by-ux*6)+'"/><text class="som-label" x="'+r(x)+'" y="'+r(y)+'" text-anchor="middle">'+v.name+' = '+nl(v.F)+' N</text></g>';
+  const lijn=' x1="'+r(s.x)+'" y1="'+r(s.y)+'" x2="'+r(bx)+'" y2="'+r(by)+'"';
+  return '<g data-krachtrol="'+role+'"><line class="som-pijlrand"'+lijn+'/><line'+lijn+' stroke="currentColor" stroke-width="3.5"/><polygon class="som-pijlkoprand" fill="currentColor" points="'+r(q.x)+','+r(q.y)+' '+r(bx-uy*6)+','+r(by+ux*6)+' '+r(bx+uy*6)+','+r(by-ux*6)+'"/><text class="som-label" x="'+r(x)+'" y="'+r(y)+'" text-anchor="middle">'+v.name+' = '+nl(v.F)+' N</text></g>';
 }
 function drawing(t){
   const s=t.som;let text='';
   // Langste eerst. Bij gelijke zin liggen de pijlen een paar millimeter naast elkaar, zodat je beide ziet.
-  const naast=s.kind<2?4.5:0;
-  [0,1].sort((a,b)=>s.vectors[b].mm-s.vectors[a].mm).forEach(i=>text+=arrow(t.punt,s.vectors[i],i?'var(--k2)':'var(--k1)',i?-1:1,i?-naast:naast));
+  const naast=s.kind<2?12:0;
+  [0,1].sort((a,b)=>s.vectors[b].mm-s.vectors[a].mm).forEach(i=>text+=arrow(t.punt,s.vectors[i],i?'f2':'f1',i?-1:1,i?-naast:naast));
   s.lijnen.forEach(l=>text+='<line class="som-lijn" x1="'+l.a.x+'" y1="'+l.a.y+'" x2="'+l.b.x+'" y2="'+l.b.y+'"/>');
   return text;
 }

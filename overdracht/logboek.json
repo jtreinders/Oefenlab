@@ -4434,7 +4434,7 @@
     "id": "natuurkunde-rekenen-met-formules",
     "publicatiedatum": null,
     "titel": "Nieuw: Rekenen met formules",
-    "omschrijving": "Oefen de vijf stappen van een natuurkundeberekening: gegeven, gevraagd, formule, berekening en antwoord. Met snelheid, versnelling, zwaartekracht, arbeid, vermogen, energie, elektriciteit, dichtheid, druk, warmte, bewegings- en zwaarte-energie, rendement, trillingen, kracht, moment en hefboom, capaciteit en lading, transformator, golven, lenzen, serie- en parallelschakelingen, draadweerstand, vloeistofdruk, chemische energie, veerconstante, gravitatie, de wet van Boyle, eenparig versnelde beweging, omtreksnelheid, arbeid onder een hoek, cirkelbeweging, veerenergie, het massa-veersysteem, impuls en tandwielen en riemen, voor vmbo-basis tot vwo, met de tabelnummers en constanten van jouw eigen Binas.",
+    "omschrijving": "Oefen de vijf stappen van een natuurkundeberekening: gegeven, gevraagd, formule, berekening en antwoord. Met snelheid, versnelling, zwaartekracht, arbeid, vermogen, energie, elektriciteit, dichtheid, druk, warmte, bewegings- en zwaarte-energie, rendement, trillingen, kracht, moment en hefboom, capaciteit en lading, transformator, golven, lenzen, serie- en parallelschakelingen, draadweerstand, vloeistofdruk, chemische energie, veerconstante, gravitatie, de wet van Boyle, eenparig versnelde beweging, omtreksnelheid, arbeid onder een hoek, cirkelbeweging, veerenergie, het massa-veersysteem, impuls, wrijving, luchtweerstand, arbeid en bewegingsenergie, windvermogen, warmte uitwisselen (Q_op = Q_af) en tandwielen en riemen, voor vmbo-basis tot vwo, met de tabelnummers en constanten van jouw eigen Binas.",
     "vak": "natuurkunde",
     "lab": "natuurkunde/rekenen-met-formules/",
     "onderdeel": null,
@@ -4447,7 +4447,9 @@
       1201,
       1203,
       1216,
-      1221
+      1221,
+      1235,
+      1241
     ],
     "status": "concept",
     "publicatiebewijs": null,
@@ -5097,6 +5099,207 @@
       "wiskunde/rekenlab/browser/opgaven5d/runtime.js",
       "wiskunde/rekenlab/open-antwoorden/index.html",
       "wiskunde/rekenlab/browser/open-antwoorden/assessment.js"
+    ]
+  },
+  {
+    "id": "nederlands-nieuwe-taal",
+    "publicatiedatum": null,
+    "titel": "Nieuwe taal",
+    "omschrijving": "Nieuw lab voor leerjaar 2: herken taalvarianten (dialect, vaktaal, jongerentaal, straattaal, fantasietaal) en soorten neologismen, en zoek uit wat woorden uit jongerentaal en straattaal betekenen.",
+    "vak": "nederlands",
+    "lab": "nederlands/spelling/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1232
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/spelling/nieuwe-taal.html"
+    ]
+  },
+  {
+    "id": "stoffenlab-onderbouw-praktijkbeelden",
+    "publicatiedatum": null,
+    "titel": "Stoffen onderbouw: duidelijker praktijk- en meetbeelden",
+    "omschrijving": "Het lab heeft realistische kijkbeelden van zand en zout, een weegschaal en de kogel-en-ringproef. In de tekeningen kun je massa, meniscus en gelijke volumes beter vergelijken. De nieuwe tegel toont aluminium en koper op twee weegschalen.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/stoffenlab.html?niveau=onder",
+    "onderdeel": null,
+    "url": "scheikunde/stoffenlab.html?niveau=onder",
+    "type": "verbeterd",
+    "prs": [
+      1226
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/stoffenlab.html",
+      "img/stoffenlab-onderbouw.jpg",
+      "img/catalogus/afbeeldingen.json",
+      "img/mengsels/praktijkillustraties/zand-zout-droog-mengsel.webp"
+    ]
+  },
+  {
+    "id": "proefjeslab-vier-svg-paren",
+    "publicatiedatum": null,
+    "titel": "Proefjeslab: duidelijker tekeningen voor vier proeven",
+    "omschrijving": "Vier proefjes hebben verfijnde tekeningen voor en na. Je ziet duidelijker hoe de hevel stroomt, hoe het glas een pijl omkeert, waar de paperclip op rust en hoeveel de toren met een slingerdemper beweegt. Eerst voorspellen, dan bekijken blijft hetzelfde.",
+    "vak": "proefjes",
+    "lab": "proefjes/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1243
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "proefjes/proefjes.js",
+      "proefjes/index.html"
+    ]
+  },
+  {
+    "id": "stoffenlab-onderbouw-volledige-beeldronde",
+    "publicatiedatum": null,
+    "titel": "Stoffen onderbouw: alle tien onderdelen visueel nagelopen",
+    "omschrijving": "Glaswerk, stofproeven, het meetblok en de dichtheidsbak zijn duidelijker getekend. De luchtschijf sluit zichtbaar bij de gele vlam en zakt bij meer lucht. Extra praktijkillustraties tonen drijven en zinken en een uitzetvoeg. Op de nieuwe tegel zie je de massa’s van twee even grote blokjes.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/stoffenlab.html?niveau=onder",
+    "onderdeel": null,
+    "url": "scheikunde/stoffenlab.html?niveau=onder",
+    "type": "verbeterd",
+    "prs": [
+      1244
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/stoffenlab.html",
+      "img/stoffenlab-onderbouw.jpg",
+      "img/catalogus/afbeeldingen.json",
+      "img/materialen/praktijkillustraties/kurk-en-ijzer-in-water.webp"
+    ]
+  },
+  {
+    "id": "scheidingsmethoden-filtratietegel",
+    "publicatiedatum": null,
+    "titel": "Scheidingsmethoden: nieuwe tegel met filtratie",
+    "omschrijving": "Op de nieuwe tegel zie je zand in het filterpapier en helder filtraat dat in een erlenmeyer druppelt.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/scheidingslab.html",
+    "onderdeel": null,
+    "url": "scheikunde/scheidingslab.html",
+    "type": "verbeterd",
+    "prs": [
+      1245
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "img/scheidingslab.jpg"
+    ]
+  },
+  {
+    "id": "zuren-basen-rodekooltegel",
+    "publicatiedatum": null,
+    "titel": "Zuren en basen: nieuwe tegel met rodekoolindicator",
+    "omschrijving": "De nieuwe tegel toont de kleuren van rodekoolindicator in drie bekerglazen, met pH-papier ernaast.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/zuren-basen/",
+    "onderdeel": null,
+    "url": "scheikunde/zuren-basen/",
+    "type": "verbeterd",
+    "prs": [
+      1246
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "img/zuren-basenlab.jpg"
+    ]
+  },
+  {
+    "id": "titreren-deeltjestegel",
+    "publicatiedatum": null,
+    "titel": "Titreren: nieuwe tegel met deeltjesinzet",
+    "omschrijving": "De nieuwe tegel toont de buret en erlenmeyer, met een inzet voor H₃O⁺, H₂O en OH⁻.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/titreerlab.html",
+    "onderdeel": null,
+    "url": "scheikunde/titreerlab.html",
+    "type": "verbeterd",
+    "prs": [
+      1246
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "img/titreerlab.jpg"
+    ]
+  },
+  {
+    "id": "krachten-tekenen-vaste-pijlkleuren",
+    "publicatiedatum": null,
+    "titel": "Krachten tekenen: vaste kleuren voor krachten en resultante",
+    "omschrijving": "De eerste deelkracht is paars, de tweede donkergroen en de resultante blauw, ook bij het nakijken. Letters naast de pijlen helpen je ze uit elkaar te houden.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/krachten/krachten-tekenen.html",
+    "onderdeel": null,
+    "url": "natuurkunde/krachten/krachten-tekenen.html",
+    "type": "verbeterd",
+    "prs": [
+      1247
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/krachten/krachten-tekenen.html",
+      "natuurkunde/krachten/krachten-optellen.js"
+    ]
+  },
+  {
+    "id": "krachten-tekenen-eerste-realistische-beelden",
+    "publicatiedatum": null,
+    "titel": "Krachten tekenen: acht herkenbare voorwerpen in het tekenveld",
+    "omschrijving": "De doos, lamp, het boek, de bloempot, lift, kar, winkelwagen en kist hebben realistische illustraties. Krachtpijlen blijven op dezelfde plek aangrijpen en op dezelfde schaal staan.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/krachten/krachten-tekenen.html",
+    "onderdeel": null,
+    "url": "natuurkunde/krachten/krachten-tekenen.html",
+    "type": "verbeterd",
+    "prs": [
+      1249
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/krachten/krachten-tekenen.html",
+      "natuurkunde/krachten/krachten-beeldlaag.js",
+      "natuurkunde/krachten/beeld/kracht-doos.webp"
+    ]
+  },
+  {
+    "id": "2026-12-beeldbeschrijvingen",
+    "publicatiedatum": null,
+    "titel": "Beelden beter voorgelezen",
+    "omschrijving": "In Kracht en beweging, Gelijkvormigheid, Spijsvertering, Amfolyten en het Gaslab zegt een schermlezer nu wat het beeld laat zien, ook als het verandert. Onder veel labs staat bij Over dit onderdeel wat je in het lab ziet.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Meerdere labs",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1250
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/kracht-en-beweging/app.js",
+      "natuurkunde/gaslab.html"
     ]
   }
 ]

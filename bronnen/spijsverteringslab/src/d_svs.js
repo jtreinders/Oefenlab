@@ -22,7 +22,7 @@ function mount(){
     <h3 id="svsTitle"></h3>
     <div class="chips" id="svsChips"></div>
     <div id="svsBody" style="display:grid;gap:8px"></div>
-    <div class="detail" id="svsMini" hidden><svg id="svsMiniSvg" viewBox="0 0 360 230" role="img" aria-label="Animatie bij deze stap"></svg></div>
+    <div class="detail" id="svsMini" hidden><svg id="svsMiniSvg" viewBox="0 0 360 230" role="img" aria-label="Bewegende tekening bij deze stap"></svg></div>
     <div class="svs-nav"><button class="btn ghost" id="svsPrev">← Vorige</button><button class="btn" id="svsNext">Volgende →</button><button class="btn ghost" id="svsAll">▶ Speel alles af</button></div>
     <div class="svs-dots" role="group" aria-label="Kies een stap">${STEPS.map((s,i)=>`<button data-i="${i}" aria-label="Stap ${i+1}: ${s.t}">${i+1}</button>`).join('')}</div>
    </div>
@@ -70,7 +70,7 @@ function go(i,first){
   $$('.svs-dots button').forEach((b,j)=>{b.toggleAttribute('aria-current',false);if(j===i)b.setAttribute('aria-current','step');b.classList.toggle('seen',seen.has(j));});
   /* kleine animatie van het orgaan */
   const mini=$('#svsMini');mini.hidden=!st.k;
-  if(st.k){const sv=$('#svsMiniSvg');sv.innerHTML='';miniTick=DET[st.k](sv);miniClk=makeClock();if(RM)miniClk.t=2.5;miniPP.set(miniClk.on?'playing':'paused');}else miniTick=null;
+  if(st.k){const sv=$('#svsMiniSvg');sv.innerHTML='';sv.setAttribute('aria-label','Bewegende tekening bij deze stap: '+st.t);miniTick=DET[st.k](sv);miniClk=makeClock();if(RM)miniClk.t=2.5;miniPP.set(miniClk.on?'playing':'paused');}else miniTick=null;
   /* plaat: inzoomen, omtrek, route */
   S.outline.innerHTML='';
   const keys=st.k?[st.k].concat(st.extra||[]):Object.keys(S.hot);
