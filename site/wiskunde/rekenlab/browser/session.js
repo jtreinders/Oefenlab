@@ -1,9 +1,9 @@
 // Gegenereerd door bronnen/rekenlab/bouw-browser.py; wijzig de .mjs-bron.
-import {skills,defaults,legacyVariants,v2Variants,v21Variants,v22Variants,v23Variants,v24Variants,v25Variants,v26Variants,v27Variants,v28Variants,v29Variants,v210Variants,v211Variants,v212Variants,v213Variants,v214Variants,v215Variants,v216Variants,v217Variants,v218Variants,v219Variants,v219CoveragePolicies,v220Variants,v220CoveragePolicies,v221Variants,v221CoveragePolicies,v222Variants,v222CoveragePolicies,v223Variants,v223CoveragePolicies,v224Variants,v224CoveragePolicies,v225CoveragePolicies,v225Variants,measureIds,percentChangeIds,prerequisiteFor} from './skills.js';
+import {skills,defaults,legacyVariants,v2Variants,v21Variants,v22Variants,v23Variants,v24Variants,v25Variants,v26Variants,v27Variants,v28Variants,v29Variants,v210Variants,v211Variants,v212Variants,v213Variants,v214Variants,v215Variants,v216Variants,v217Variants,v218Variants,v219Variants,v219CoveragePolicies,v220Variants,v220CoveragePolicies,v221Variants,v221CoveragePolicies,v222Variants,v222CoveragePolicies,v223Variants,v223CoveragePolicies,v224Variants,v224CoveragePolicies,v225CoveragePolicies,v225Variants,v228CoveragePolicies,measureIds,percentChangeIds,prerequisiteFor} from './skills.js';
 import {generate,publicQuestion,generatorVersion} from './generators.js';
 import {check,patterns} from './check.js';
 import {newLearner,skillState,record,relation,due,focusedTable,beginReview} from './adaptive.js';
-import {calibratedVersion} from './versions.js';
+import {calibratedVersion,meetVersions} from './versions.js';
 import {signalEvidence} from './evidence.js';
 import {externOpgave} from './extern.js';
 import {reviewDefaults} from './review.js';
@@ -29,7 +29,7 @@ export class Practice {
   for(const [id,state] of Object.entries(learner.skills))state.skillId=id;
   if(session){session.generatorVersion??=session.pending?.generatorVersion||session.results?.at(-1)?.generatorVersion||'1.0.0';if(session.pending)session.pending.generatorVersion??=session.generatorVersion;}
   this.versionedCoverage=!Object.hasOwn(config??{},'coveragePolicies');
-  if(this.versionedCoverage&&session&&session.generatorVersion!==generatorVersion)this.config.coveragePolicies=session.generatorVersion==='2.20.0'?v220CoveragePolicies:session.generatorVersion==='2.21.0'?v221CoveragePolicies:session.generatorVersion==='2.22.0'?v222CoveragePolicies:session.generatorVersion==='2.23.0'?v223CoveragePolicies:session.generatorVersion==='2.24.0'?v224CoveragePolicies:session.generatorVersion==='2.25.0'?v225CoveragePolicies:v219CoveragePolicies;
+  if(this.versionedCoverage&&session&&session.generatorVersion!==generatorVersion)this.config.coveragePolicies=meetVersions.includes(session.generatorVersion)?v228CoveragePolicies:session.generatorVersion==='2.20.0'?v220CoveragePolicies:session.generatorVersion==='2.21.0'?v221CoveragePolicies:session.generatorVersion==='2.22.0'?v222CoveragePolicies:session.generatorVersion==='2.23.0'?v223CoveragePolicies:session.generatorVersion==='2.24.0'?v224CoveragePolicies:session.generatorVersion==='2.25.0'?v225CoveragePolicies:v219CoveragePolicies;
   // Alleen planningsgegevens; nooit bewijs van een andere vaardigheid overnemen.
   const planner=learner.planner??={turn:0,last:{},routes:{},scaffolds:{},cooldowns:{}};
   const legacy=learner.supportRoute||session?.support,returnTo=learner.returnTo||session?.returnTo;
@@ -79,7 +79,7 @@ export class Practice {
   let seed=(s.seed+Math.imul(s.results.length+1,2654435761))>>>0;
   // Bied echte afrondstructuren op de actuele tier aan, oudste eerst.
   // Geen lager niveau, soepeler beheersingsdrempel of cosmetische nieuwe variant.
-  if(['2.3.0','2.4.0','2.5.0','2.6.0','2.7.0','2.8.0','2.9.0','2.10.0','2.11.0','2.12.0','2.13.0','2.14.0','2.15.0','2.16.0','2.17.0','2.18.0','2.19.0','2.20.0','2.21.0','2.22.0','2.23.0','2.24.0','2.25.0',generatorVersion].includes(s.generatorVersion)&&id==='rk.g.038'&&tier>=3){
+  if(['2.3.0','2.4.0','2.5.0','2.6.0','2.7.0','2.8.0','2.9.0','2.10.0','2.11.0','2.12.0','2.13.0','2.14.0','2.15.0','2.16.0','2.17.0','2.18.0','2.19.0','2.20.0','2.21.0','2.22.0','2.23.0','2.24.0','2.25.0',...meetVersions].includes(s.generatorVersion)&&id==='rk.g.038'&&tier>=3){
    const structures=['direction','half','carry','chain-trap','judge','boundary'];
    const recent=state.history.filter(h=>h.tier>=tier).slice(-this.config.window);
    const wanted=[...structures].sort((a,b)=>recent.findLastIndex(h=>h.coverageKey===a)-recent.findLastIndex(h=>h.coverageKey===b))[0];
@@ -105,7 +105,7 @@ export class Practice {
   }
   // Nieuwe meettaken gebruiken dezelfde planner en drempels. Zoek binnen de
   // werkelijke tier zowel ontbrekende handelingen als concrete eenheidsrelaties.
-  if(measureIds.includes(id)&&['2.8.0','2.9.0','2.10.0','2.11.0','2.12.0','2.13.0','2.14.0','2.15.0','2.16.0','2.17.0','2.18.0','2.19.0','2.20.0','2.21.0','2.22.0','2.23.0','2.24.0','2.25.0',generatorVersion].includes(s.generatorVersion)&&tier>=3){
+  if(measureIds.includes(id)&&['2.8.0','2.9.0','2.10.0','2.11.0','2.12.0','2.13.0','2.14.0','2.15.0','2.16.0','2.17.0','2.18.0','2.19.0','2.20.0','2.21.0','2.22.0','2.23.0','2.24.0','2.25.0',...meetVersions].includes(s.generatorVersion)&&tier>=3){
    const policy=this.config.coveragePolicies[id],recent=state.history.filter(h=>h.tier>=tier).slice(-this.config.window).filter(h=>h.correct&&!h.helped);
    const structures=policy.allowedStructures.filter(key=>key.startsWith(variant+':'));
    const wanted=[...structures].sort((a,b)=>recent.findLastIndex(h=>h.coverageKey===a)-recent.findLastIndex(h=>h.coverageKey===b))[0];

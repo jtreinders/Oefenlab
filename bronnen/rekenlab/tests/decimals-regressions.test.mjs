@@ -1,3 +1,4 @@
+import {calibratedVersion} from '../../../site/wiskunde/rekenlab/versions.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -34,7 +35,7 @@ test('2c historie: 492.500 volledige opgaven en 14 actieve saves exact gelijk aa
 function answerOld(p){const q=generate(p.question()),a=q.answer;return p.submit(q.questionId,a.kind==='graph'?{values:a.values,scale:{...q.data.bounds,xStep:1,yStep:1},points:a.points,line:[a.points[0],a.points.at(-1)]}:a.kind==='sequence'?a.values.join(';'):a.value??'onjuist',1000);}
 
 test('2c: 80.000 geïntegreerde vragen; alle 160 tier/variantcombinaties via onafhankelijk exact orakel',()=>{
- assert.equal(Object.keys(skills).length,169);assert.equal(generatorVersion,'2.26.0');let count=0;
+ assert.equal(Object.keys(skills).length,169);assert.ok(calibratedVersion(generatorVersion));let count=0;
  for(const id of decimalIds)for(let tier=1;tier<=5;tier++){
   const structures=new Set();
   for(const variant of skills[id].variants)for(let i=0;i<500;i++){

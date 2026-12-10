@@ -64,16 +64,16 @@ export default {
  'rk.b.005': {
   titel: 'Assen en schaalverdeling',
   voorkennis: 'Op een as staan de streepjes op gelijke afstand.',
-  uitleg: 'Lees de stapgrootte af: neem twee getallen op de as, deel het verschil door het aantal stappen ertussen. Kies je zelf een schaal? Zorg dan dat de grootste waarde nog op de as past en dat de stap een handig getal is, zoals 1, 2, 5, 10, 20 of 50.',
-  voorbeeld: 'De verticale as begint bij 0 en heeft 6 streepjes. Het hoogste gegeven is 120. Welke stap kies je?',
+  uitleg: 'Bepaal per as wat je meet en in welke eenheid. Neem daarna twee labels op dezelfde as. Deel hun verschil door het aantal ruimtes ertussen. Dat is de stapgrootte. Ligt een punt halverwege? Tel een halve stap op bij het onderste label.',
+  voorbeeld: 'De verticale as begint bij 0 en heeft 7 streepjes. Het hoogste gegeven is 120. Welke stap kies je?',
   stappen: [
    '6 stappen moeten samen minstens 120 zijn.',
    '120 : 6 = 20.',
    'Een stap van 20 is handig en het past precies: 0, 20, 40 … 120.'
   ],
-  valkuil: 'Neem niet aan dat elk streepje 1 is. Reken de stap eerst uit.',
-  oefenen: 'Je leest de stap van beide assen af, of je kiest een stap voor een verticale as.',
-  toepassen: 'Een grafiek van je spaargeld met een as die per 50 euro omhoog gaat, leest makkelijker dan een as per 1 euro.',
+  valkuil: 'Tijd in seconden op de horizontale as en inhoud in milliliter op de verticale as? Dan is 30 verticaal 30 mL. Als de labels 20 en 40 zijn, staat 30 halverwege. Drie vakjes betekenen alleen 3 eenheden bij een stap van 1.',
+  oefenen: 'Je bepaalt grootheid, eenheid en stap per as. Je leest een meetpunt tussen twee labels af of kiest een schaal waar alle waarden op passen.',
+  toepassen: 'Met hetzelfde beginlabel ligt 30 mL lager in het rooster bij een stap van 20 mL dan bij een stap van 10 mL. De meting blijft 30 mL.',
   herhalen: 'Teken morgen een as voor waarden tot 300. Welke stap kies je?'
  },
  'rk.b.006': {

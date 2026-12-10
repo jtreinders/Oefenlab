@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { check } from '../../../site/wiskunde/rekenlab/check.mjs';
@@ -75,4 +76,54 @@ test('4T telt hulp en verbetering afzonderlijk en vraagt vers G3-bewijs', () => 
   for (let i=0;i<30&&staat.review.status!=='passed';i++) assert.ok(oefen().correct);
   assert.equal(staat.review.status,'passed');
   assert.deepEqual(p.learner.firstMastery[id],beheersing);
+});
+
+test('Meetgrafieken wijzen verwisselde eenheden en tellen zonder schaal afzonderlijk aan',()=>{
+ const seen=new Set();
+ for(const tier of [1,3,5])for(let seed=0;seed<12;seed++){
+  const q=generate({skillId:'rk.b.005',variant:'as-lezen',tier,seed});
+  const goed=oplossing(publicQuestion(q));
+  seen.add(goed.xeenheid);
+  const v=q.data.round4t.visual;
+  assert.ok(check(q,goed).correct);
+  const fout=check(q,{...goed,xeenheid:goed.yeenheid,yeenheid:goed.xeenheid,ypunt:String(v.punt[1])});
+  assert.equal(fout.correct,false);
+  assert.equal(fout.components.xgrootheid,true);
+  assert.equal(fout.components.ygrootheid,true);
+  assert.match(fout.fieldFeedback.xeenheid,/eenheid van de andere as/);
+  assert.match(fout.fieldFeedback.yeenheid,/eenheid van de andere as/);
+  assert.match(fout.fieldFeedback.ypunt,/telt de roosterstappen/);
+  assert.equal(goed.ypunt,goed.ypuntB);
+  assert.ok(q.features.coverageSignals.includes('asgrootheden-en-eenheden'));
+ }
+ assert.ok(seen.size>1);
+});
+
+test('De corrector bewaart onafhankelijk bewijs voor grootheden en eenheden op assen',()=>{
+ const p=new Practice();
+ p.start({skillIds:['rk.b.005'],scope:['rk.b.005'],seed:42,now:1000});
+ const signal='asgrootheden-en-eenheden';
+ let sawReading=false;
+ for(let i=0;i<10;i++){
+  const q=p.next(1000+i);
+  const goed=oplossing(q);
+  const firstReading=q.variant==='as-lezen'&&!sawReading;
+  if(firstReading){
+   sawReading=true;
+   const bad={...goed,xeenheid:goed.yeenheid,yeenheid:goed.xeenheid};
+   assert.equal(p.submit(q.questionId,bad,1000+i).correct,false);
+   assert.equal(p.retry(q,goed,1000+i,'grafiekverbetering').correct,true);
+   assert.equal(p.learner.skills['rk.b.005'].signalLedger?.[signal]?.length??0,0);
+  }else assert.ok(p.submit(q.questionId,goed,1000+i).correct);
+ }
+ assert.ok(p.learner.skills['rk.b.005'].signalLedger[signal].length>0);
+ assert.ok(validateResult(p.summary()));
+});
+
+test('Grafiekopgaven uit generator 2.28.0 behouden hun eerdere vragen',()=>{
+ const hash=createHash('sha256');
+ for(const variant of ['as-lezen','as-kiezen'])for(const tier of [1,3,5]){
+  hash.update(JSON.stringify(generate({skillId:'rk.b.005',variant,tier,seed:123456789,generatorVersion:'2.28.0'}))+'\n');
+ }
+ assert.equal(hash.digest('hex'),'5a15dc30258a6a8a83706334edd0771215f9920f0a74216c4c11490a103b802e');
 });

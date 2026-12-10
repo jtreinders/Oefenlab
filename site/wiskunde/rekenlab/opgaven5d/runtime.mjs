@@ -39,10 +39,42 @@ const meten = kandidaat('rk.m.001', ['grootheid', 'eenheid'], (tier, variant, tr
     velden:[keuze('keuze','Jouw keuze', feedback, opties(correct, fout, trek))],
     oplossingen:{keuze:correct}, hints:[hint], uitleg, signalen:[variant]};
 });
-const schatten = kandidaat('rk.m.002', ['referentie','grootteorde'], (tier, variant, trek) => {
-  const [object, grootheid, eenheid, doel, referentie, maat] = scenarios[trek(0, scenarios.length - 1)];
+const metenSamen = kandidaat('rk.m.001', meten.vormen, (tier, variant, trek) => {
+  const index = trek(0, scenarios.length - 1);
+  const [object, grootheid, eenheid, doel] = scenarios[index];
+  const grootheden = ['lengte', 'massa', 'inhoud'];
+  const richtwaarde = [2, 120, 1, 1500, 12, 900][index];
+  const eenheidsfouten = tier >= 3
+    ? {m:['cm','km'],cm:['m','km'],kg:['g','ton'],g:['mg','kg'],mL:['L','m³']}[eenheid]
+    : grootheden.filter(g => g !== grootheid).map(g => ({lengte:'cm',massa:'kg',inhoud:'mL'})[g]);
+  const meetdoel = `Je onderzoekt ${object} en wilt weten ${doel}.`;
+  const vraag = variant === 'eenheid' ? 'Kies de passende eenheid en de grootheid die je meet.' : 'Kies de grootheid die je meet en een passende eenheid.';
+  return {
+    prompt: `${meetdoel} ${tier >= 3 ? `De gemeten waarde is ongeveer ${richtwaarde}. ` : ''}${vraag}`,
+    velden: [
+      keuze('grootheid','Grootheid','Wat wil je weten: een lengte, een massa of hoeveel erin past?',opties(grootheid,grootheden.filter(g => g !== grootheid),trek)),
+      keuze('eenheid','Eenheid',tier >= 3 ? `Zet de eenheid achter ${richtwaarde}. Past die maat bij ${object}?` : 'Zoek een eenheid voor de grootheid die bij het meetdoel hoort.',opties(eenheid,eenheidsfouten,trek)),
+    ],
+    oplossingen:{grootheid,eenheid},
+    hints:['Lees wat je wilt meten. Kies daarna een eenheid bij die grootheid en let op de grootte van de maat.'],
+    uitleg:`Je bepaalt ${grootheid}. Hier past ${eenheid} bij.`,
+    signalen:['grootheid','eenheid'],
+  };
+});
+const toepassingen = [
+  ['De deur is ongeveer even hoog als de persoon.', () => 1],
+  ['De lange kant van het A4 past meerdere keren langs de tafel.', (tier,trek) => trek(3,4+tier)],
+  ['Het water in de fles vult ongeveer een halve liter.', () => .5],
+  ['De kan vult meerdere glazen.', (tier,trek) => trek(3,4+tier)],
+  ['Je loopt de gang van begin tot eind.', (tier,trek) => trek(8,10+tier)],
+  ['Je telt de appels in de mand.', (tier,trek) => trek(4,6+tier)],
+];
+function schatOpgave(tier,variant,trek,inContext=false){
+  const index = trek(0, scenarios.length - 1);
+  const [object, grootheid, eenheid, doel, referentie, maat] = scenarios[index];
   const isReferentie = variant === 'referentie';
-  const aantal = trek(2, 3 + tier);
+  const [situatie, passendAantal] = toepassingen[index];
+  const aantal = inContext ? passendAantal(tier,trek) : trek(2, 3 + tier);
   const toon = n => n.toLocaleString('nl-NL',{useGrouping:false,maximumFractionDigits:4}) + ' ' + eenheid;
   const correct = isReferentie ? referentie : toon(aantal * maat);
   const fout = isReferentie ? [...new Map(scenarios.filter(s => s[1] !== grootheid).map(s => [s[1],s[4]])).values()] :
@@ -53,9 +85,13 @@ const schatten = kandidaat('rk.m.002', ['referentie','grootteorde'], (tier, vari
   const feedback = isReferentie ? 'Deze referentie hoort bij een andere grootheid. Zoek een maat voor ' + grootheid + '.' :
     'Controleer de factor tien. Eén referentie is ' + toon(maat) + ' en je hebt er ongeveer ' + aantal + '.';
   return {prompt:isReferentie ? 'Je schat bij ' + object + ' ' + doel + '. Welke referentiemaat helpt?' :
-    'Bij het schatten gebruik je ' + referentie + '. Je schat de totale maat op ongeveer ' + aantal + ' keer deze referentie. Welke uitkomst past?',
+    (inContext ? situatie + ' ' : '') +
+    'Bij het schatten gebruik je ' + referentie + '. Je schat de totale maat op ongeveer ' + aantal.toLocaleString('nl-NL') + ' keer deze referentie. Welke uitkomst past?',
     velden:[keuze('keuze','Jouw keuze',feedback,opties(correct,fout,trek))], oplossingen:{keuze:correct}, hints:[hint], uitleg, signalen:[variant]};
-});
+}
+const vormenSchatten = ['referentie','grootteorde'];
+const schatten = kandidaat('rk.m.002', vormenSchatten, schatOpgave);
+const contextSchatten = kandidaat(schatten.id, vormenSchatten, (tier,variant,trek)=>schatOpgave(tier,variant,trek,true));
 const makers = [meten, schatten, ...kandidaten];
 const labels = ['Grootheid en eenheid kiezen','Schatten met referentiematen','Meetschalen aflezen'];
 export const meetRows = makers.map((m,i)=>({id:m.id,label:labels[i],module:'M',prerequisites:[],variants:m.vormen,
@@ -63,8 +99,10 @@ export const meetRows = makers.map((m,i)=>({id:m.id,label:labels[i],module:'M',p
 export const meetUitleg = {...schaalUitleg,
   'rk.m.001':{titel:labels[0],uitleg:'Kies eerst wat je wilt meten. Zoek vervolgens een eenheid voor die grootheid.',voorbeeld:'Hoeveel sap past in een fles? Je meet de inhoud. Liter past bij inhoud.'},
   'rk.m.002':{titel:labels[1],uitleg:'Kies een bekende maat voor dezelfde grootheid. Schat hoeveel keer die maat past.',voorbeeld:'Vier glazen van ongeveer 250 mL vullen een kan. De kan bevat ongeveer 4 × 250 = 1000 mL.'}};
-export function maakMeetVraag(id,tier,variant,trek) {
-  const vraag = maakVeldOpgave(makers.find(m=>m.id===id),tier,variant,trek,1);
-  vraag.instruction = id === 'rk.m.008' ? 'Vul een getal in. Gebruik een komma voor decimalen.' : 'Kies één antwoord.';
+export function maakMeetVraag(id,tier,variant,trek,{samenKiezen=false,schattenInContext=false}={}) {
+  const maker = id === meten.id && samenKiezen ? metenSamen
+    : id === schatten.id && schattenInContext ? contextSchatten : makers.find(m=>m.id===id);
+  const vraag = maakVeldOpgave(maker,tier,variant,trek,1);
+  vraag.instruction = id === 'rk.m.008' ? 'Vul een getal in. Gebruik een komma voor decimalen.' : maker === metenSamen ? 'Maak in beide velden een keuze.' : 'Kies één antwoord.';
   return vraag;
 }
