@@ -5324,7 +5324,27 @@
     ]
   },
   {
-    "id": "rekenlab-kwaliteitsronde-229",
+    "id": "rekenlab-meetgrafieken",
+    "publicatiedatum": null,
+    "titel": "Lees meetgrafieken met twee schalen",
+    "omschrijving": "Kies voor elke as de grootheid en eenheid. Lees hetzelfde meetpunt af in twee grafieken en zie wat een grotere stap doet.",
+    "vak": "rekenen",
+    "lab": "wiskunde/rekenlab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1237
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/rekenlab/browser/opgaven4t/b/rk-b-005.js",
+      "wiskunde/rekenlab/browser/opgaven4t/b/beeld.js"
+    ]
+  },
+  {
+    "id": "rekenlab-kwaliteitsronde-230",
     "publicatiedatum": null,
     "titel": "Rekenlab krijgt duidelijkere hints en moeilijkere vervolgstappen",
     "omschrijving": "Je kunt op hogere niveaus onder meer een schaalfactor afleiden, afmetingen terugrekenen en grafieken vergelijken. Bij Onder elkaar oefenen sluiten schatten en herhalen beter aan op je antwoorden.",

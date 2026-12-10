@@ -31,6 +31,7 @@ const historischeReeksen = {
   '2.26.0': '14899402a66614137afd7880ba3c37979cfa6054467f9ca94142b4855512a6b2',
   '2.27.0': '5858b4a40f4d168143be5d30eb83f5eb8debc2c9f20994a7c25cd49625db4654',
   '2.28.0': '4d9dae309924225b476993d8a43ee38917422a5e5a6733065f812560a015b656',
+  '2.29.0': '267413c658701b21df82ba1d7ad9b8b0e7ce9597e656c784a3ecd25a8fa0108e',
 };
 for (const [generatorVersion, verwacht] of Object.entries(historischeReeksen)) {
   test(generatorVersion + ' behoudt de oorspronkelijke opgaven van alle actieve vaardigheden', () => {

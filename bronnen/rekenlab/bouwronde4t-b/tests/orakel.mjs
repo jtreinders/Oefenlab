@@ -44,12 +44,29 @@ function lijn({visual: {stapels, kolom, zichtHoogte, vanAchter}}) {
   return {rij: eerste ? String(eerste.i) : 'Geen', verborgen: eerste ? geraakt.length - 1 : 0};
 }
 
-function schaal({visual: v, velden}) {
+function schaal({visual: v, velden,prompt:vraagPrompt}) {
   const xstap = (v.x.at(-1) - v.x[0])/(v.x.length-1);
   if (!v.y) {
     const opties = velden.find(v => v.id === 'ystap').options.map(x => Number(x.replace(',','.')));
     const passend = Math.min(...opties.filter(getal => v.basis + getal * (v.lengte - 1) >= v.minimum));
     return { xstap, ystap: String(passend).replace('.',','), ymax: v.basis + passend*(v.lengte-1) };
+  }
+  if(v.meetgrafiek){
+    const axes = [
+      ['kraan',['tijd','s','hoeveelheid water','mL']],
+      ['fietser',['afstand','m','tijd','s']],
+      ['water is',['tijd','min','temperatuur','°C']],
+    ];
+    const [, [xgrootheid,xeenheid,ygrootheid,yeenheid]] = axes.find(([text])=>vraagPrompt.includes(text));
+    const ystap = v.y[1]-v.y[0];
+    const ypunt = v.y[0]+v.punt[1]*ystap;
+    const yB = v.meetgrafiek.yRuim;
+    return {
+      xgrootheid,xeenheid,ygrootheid,yeenheid,xstap,ystap,ypunt,
+      ypuntB:yB[0]+v.punt[1]/2*(yB[1]-yB[0]),
+      effect:'P staat lager in het rooster. De gemeten waarde blijft gelijk.',
+      ...(velden.some(veld=>veld.id==='xmin')?{xmin:v.x[0]}:{}),
+    };
   }
   const [xp,yp] = v.punt;
   return {

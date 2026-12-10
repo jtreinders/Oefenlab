@@ -154,6 +154,10 @@ test('4L: inhoudelijke review hoort bij definitieve policies en alle 40 aansluit
    .replace('calibratedVersion,meetVersions','calibratedVersion,generatorVersion')
    .replace('meetVersions.includes(q.generatorVersion)?','q.generatorVersion===generatorVersion?');
   if(file.endsWith('/session.mjs'))source=source
+   .replace(',v228CoveragePolicies','')
+   .replace('session.generatorVersion!==generatorVersion)this.config.coveragePolicies=meetVersions.includes(session.generatorVersion)?v228CoveragePolicies:',
+    '!meetVersions.includes(session.generatorVersion))this.config.coveragePolicies=');
+  if(file.endsWith('/session.mjs'))source=source
    .replace('calibratedVersion,meetVersions','calibratedVersion')
    .replace('!meetVersions.includes(session.generatorVersion)','session.generatorVersion!==generatorVersion')
    .replaceAll('...meetVersions','generatorVersion');

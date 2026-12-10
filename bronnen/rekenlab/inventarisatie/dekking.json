@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "baseline": "976d16caced5e4026293888246e8671f28e26b23",
-  "generatorVersion": "2.29.0",
+  "generatorVersion": "2.30.0",
   "activeSkillCount": 169,
   "catalogCount": 162,
   "practiceReadyGoalCount": 160,
@@ -13883,7 +13883,7 @@
           "tests": [
             "bronnen/rekenlab/integratie4t/integration.test.mjs"
           ],
-          "boundary": "Horizontale en verticale stapgroottes worden onafhankelijk afgelezen. Een schaal moet het gekozen bereik dekken."
+          "boundary": "De corrector toetst grootheden en eenheden per as, aflezen tussen streepjes en het effect van een tweede schaal (#585). De schaalkeuze toetst ook of het gekozen bereik volstaat."
         }
       ],
       "missing": null,
@@ -13893,10 +13893,10 @@
           "number",
           "choice"
         ],
-        "implementation": "Asstappen, bereik, puntwaarden en schaalkeuze"
+        "implementation": "Asgrootheden, eenheden, asstappen, tussenwaarden en schaalkeuze"
       },
       "visualisation": {
-        "description": "Assenstelsel dat reageert op een gekozen schaal",
+        "description": "Meetgrafiek op twee schalen en een assenstelsel met instelbare schaal",
         "needed": true
       },
       "development": {

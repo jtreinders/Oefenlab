@@ -1,5 +1,6 @@
 import { kandidaten as pakketA } from '../bouwronde4t-a/index.mjs';
 import { kandidaten as pakketB } from '../bouwronde4t-b/index.mjs';
+import { meetassen } from '../bouwronde4t-b/rk-b-005.mjs';
 
 const makers = new Map([...pakketA, ...pakketB].map(maker => [maker.id, maker]));
 const definities = [
@@ -50,14 +51,15 @@ function inhoud(vraag, herzien) {
     case 'prisma': return [v.voorkant, v.lengte];
     case 'delen': return [v.a, v.b, v.weghalen];
     case 'aanzichten': return [v.stapels, v.kant, v.kolom, v.zichtHoogte, v.vanAchter];
-    case 'assen': return [v.x, v.y, v.basis, v.minimum, v.punt];
+    case 'assen': return v.meetgrafiek ? [vraag.prompt,v.x,v.y,v.punt] : [v.x, v.y, v.basis, v.minimum, v.punt];
     case 'uitkomsten': return herzien && vraag.variant === 'kaartjes' ? [vraag.prompt, v.uitkomsten] : vraag.prompt;
     default: throw Error('Onbekende 4T-weergave');
   }
 }
 
-export function makeRound4tQuestion(skillId, tier, variant, trek, herzien) {
-  const {vraag, oplossingen, fouten, signalen, hints, uitleg} = makers.get(skillId).make(tier, variant, trek, herzien);
+export function makeRound4tQuestion(skillId, tier, variant, trek, {metMeetgrafiek=false,herzien=false}={}) {
+  const maker = metMeetgrafiek && skillId===meetassen.id && variant==='as-lezen' ? meetassen : makers.get(skillId);
+  const {vraag, oplossingen, fouten, signalen, hints, uitleg} = maker.make(tier, variant, trek, herzien);
   const {velden, ...weergave} = vraag;
   const fields = velden.map(({id, label, options, notation}) => ({
     id, label, options, notation, kind: variant === 'samenstellen' ? 'verzameling' : options ? 'keuze' : 'decimaal',
