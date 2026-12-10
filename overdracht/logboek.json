@@ -3717,6 +3717,28 @@
     ]
   },
   {
+    "id": "rekenhuis-landgoed-voorbeelden-toegankelijk",
+    "publicatiedatum": null,
+    "titel": "Landgoed en voorbeeldkamers beter toegankelijk",
+    "omschrijving": "Een schermlezer benoemt het gekozen deel van je landgoed. Links naar collecties hebben een herkenbare naam en tonen waar je bent als je met Tab navigeert.",
+    "vak": "rekenen",
+    "lab": "wiskunde/rekenhuis/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1229
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/rekenhuis/landgoed.html",
+      "wiskunde/rekenhuis/landgoed.js",
+      "wiskunde/rekenhuis/voorbeeldkamers.html",
+      "wiskunde/rekenhuis/voorbeeldkamers.js"
+    ]
+  },
+  {
     "id": "proefjes-slingerdemper",
     "publicatiedatum": null,
     "titel": "Nieuw proefje: wolkenkrabber met een slingerdemper",

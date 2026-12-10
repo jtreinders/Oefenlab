@@ -19,9 +19,9 @@ h1{font:800 clamp(1.7rem,4vw,2.7rem)/1.12 'Bricolage Grotesque',var(--ol-font);m
 <section class="panel" aria-label="Kaart en gebieden">
 <nav class="selector" aria-label="Kies een gebied"><button type="button" class="ol-btn-ghost" data-area="all" aria-pressed="true">Overzicht</button><button type="button" class="ol-btn-ghost" data-area="house" aria-pressed="false">Huis</button><button type="button" class="ol-btn-ghost" data-area="garden" aria-pressed="false">Tuin</button><button type="button" class="ol-btn-ghost" data-area="sports" aria-pressed="false">Sport</button></nav>
 <div id="kies-meer" class="selector" hidden><label>Verdieping <select id="landgoed-verdieping"></select></label><label>Kavel <select id="landgoed-kavel"></select></label></div>
-<div id="landgoed-opties" class="selector" aria-label="Detailweergave"><button id="gevel-toggle" class="ol-btn-ghost" type="button" aria-pressed="true">Gevel begane grond</button><button id="dak-toggle" class="ol-btn-ghost" type="button" aria-pressed="false" hidden>Kijk onder het tribunedak</button></div>
-<svg id="kaart" role="img" aria-label="Isometrische kaart van mijn landgoed"></svg>
-<div class="pane-body" role="status"><h2 id="area-title">Huis, tuin en sport</h2><p id="area-description">Je ziet je bestaande kavels. Kies een gebied om dichterbij te kijken.</p><a id="area-link" class="ol-btn" href="index.html?inrichten=huis">Ga naar inrichten</a></div>
+<div id="landgoed-opties" class="selector" role="group" aria-label="Detailweergave"><button id="gevel-toggle" class="ol-btn-ghost" type="button" aria-pressed="true">Gevel begane grond</button><button id="dak-toggle" class="ol-btn-ghost" type="button" aria-pressed="false" hidden>Kijk onder het tribunedak</button></div>
+<svg id="kaart" role="img" aria-labelledby="area-title" aria-describedby="area-description"></svg>
+<div class="pane-body"><h2 id="area-title">Huis, tuin en sport</h2><p id="area-description" role="status">Je ziet je bestaande kavels. Kies een gebied om dichterbij te kijken.</p><a id="area-link" class="ol-btn" href="index.html?inrichten=huis">Ga naar inrichten</a></div>
 </section>
 <p class="demo" id="landgoed-demo">Rondkijken verandert niets aan je huis of saldo. Inrichten en bouwen doe je in je eigen bouwscherm.</p>
 <a class="ol-btn-ghost" id="landgoed-voorbeeld" href="landgoed.html?voorbeeld">Bekijk voorbeeldlandgoed</a>
