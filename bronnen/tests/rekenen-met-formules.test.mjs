@@ -456,3 +456,22 @@ test('mechanica deel 2: wrijving, luchtweerstand, W_tot = ΔE_k en windvermogen'
   const goed=q.data.filter(d=>d.g).map(d=>({g:d.g,w:K.nl(d.w),e:d.e}));
   assert.ok(K.kijkGegevensNa(q,goed).goed);
 });
+
+test('warmte uitwisselen: Q_op = Q_af in drie stappen, eindtemperatuur alleen vwo',()=>{
+  for(const [nv,ja] of [['bb',false],['kb',true],['gt',true],['havo',true],['vwo',true]])assert.equal(K.beschikbaar('mengen',nv),ja,nv);
+  assert.equal(K.isExamen('mengen','havo'),true);
+  assert.deepEqual(K.tokens('Q<sub>af</sub> = m<sub>1</sub> · c<sub>1</sub> · (T<sub>1</sub> − T<sub>e</sub>)','warmteAf').filter(t=>t.t==='sym').map(t=>t.key),['Qaf','m1','c1','T1','Te']);
+  assert.deepEqual(K.tokens('m<sub>2</sub> = Q<sub>op</sub> / (c<sub>2</sub> · (T<sub>e</sub> − T<sub>2</sub>))','warmteOp').filter(t=>t.t==='sym').map(t=>t.key),['m2','Qop','c2','Te','T2']);
+  // 1 kg water van 80 °C en 1 kg water van 20 °C: 50 °C
+  assert.ok(K.dichtbij(K.FORMULES.mengTe.los.Te({c1:4180,m1:1,T1:80,c2:4180,m2:1,T2:20}),50,1e-9));
+  const soorten=new Set();
+  for(const nv of ['kb','gt','havo','vwo'])for(let i=0;i<300;i++){const q=K.maakVraag('mengen',nv);
+    assert.match(K.vraagTekst(q),/geen warmte verloren/);
+    if(q.gevraagd.g==='Te')assert.equal(nv,'vwo');
+    soorten.add(nv+':'+q.keten.map(s=>s.f).join('>'));}
+  for(const k of ['kb:warmteOp>balans>warmteAf','kb:warmteAf>balans>warmteOp','havo:warmteOp>balans>warmteAf','vwo:mengTe'])assert.ok(soorten.has(k),k);
+  // een vraag naar c van het metaal geeft ongeveer de Binas-waarde (koper 0,387, aluminium 0,88, ijzer 0,46 J/(g·K))
+  for(let i=0;i<50;i++){const q=K.maakVraag('mengen','gt',{onb:'c1'});assert.ok([0.387,0.88,0.46].some(w=>K.dichtbij(q.antwoord,w,0.06)),K.vraagTekst(q));}
+  // de afgeleide formules staan niet als losse regel op de formulekaart
+  for(const f of ['warmteAf','warmteOp','mengTe'])assert.equal(K.FORMULES[f].afgeleid,true);
+});

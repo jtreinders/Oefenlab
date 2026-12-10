@@ -10,6 +10,10 @@ Bronnen (niets met de hand bijhouden):
   site/onderdelen.js          omschrijving, vak, niveau, verwante tegels
   site/leren/labs.js          welke leerdoelen bij welk lab horen
   site/toetslab/banken/*.js   de tekst van die leerdoelen
+  bronnen/beeldbeschrijvingen.json
+                              per pagina een korte beschrijving van de beelden
+                              ("Wat je ziet"); dezelfde zinnen gebruikt het lab
+                              als naam voor schermlezers (LABSTIJL §10)
 
 Gebruik:
   python3 tools/over_onderdeel.py           blokken bijwerken in site/
@@ -67,6 +71,18 @@ for(const f of fs.readdirSync(map).filter(f=>f.endsWith('.vragen.js')).sort()){
 console.log(JSON.stringify({onderdelen:c.window.ONDERDELEN,vakken:c.window.VAKKEN||null,
   labs:(l.window.LEREN_LABS||[]).map(x=>({bestand:x.bestand,banken:x.banken||[]})),banken}));
 """
+
+
+BEELDEN = ROOT / 'bronnen' / 'beeldbeschrijvingen.json'
+
+
+@functools.lru_cache(maxsize=1)
+def beelden():
+    """{pagina: [zin, ...]} uit bronnen/beeldbeschrijvingen.json (sleutels met _ zijn uitleg)."""
+    if not BEELDEN.is_file():
+        return {}
+    data = json.loads(BEELDEN.read_text(encoding='utf-8'))
+    return {k: v for k, v in data.items() if not k.startswith('_')}
 
 
 @functools.lru_cache(maxsize=1)
@@ -157,6 +173,9 @@ def blok(rel):
     doelen = leerdoelen(rel)
     if doelen:
         regels.append('<p>Wat je hier leert:</p>\n<ul>' + ''.join(f'<li>{d}</li>' for d in doelen) + '</ul>')
+    zien = [schoon(z) for z in beelden().get(rel, []) if schoon(z)]
+    if zien:
+        regels.append('<p>Wat je ziet:</p>\n<ul>' + ''.join(f'<li>{z}</li>' for z in zien) + '</ul>')
     verwant = []
     for o in gegevens()['onderdelen']:
         p = pad_van(o['bestand'])
@@ -193,6 +212,10 @@ def voeg_toe(rel, tekst):
 def main():
     controle = '--check' in sys.argv
     afwijkend = []
+    paden = tegels_per_pad()
+    fout = [rel for rel in beelden() if rel not in paden or blok(rel) is None]
+    for rel in fout:
+        print(f'FOUT bronnen/beeldbeschrijvingen.json: {rel} krijgt geen blok "Over dit onderdeel" (geen tegelpagina of overgeslagen)')
     for rel in sorted(tegels_per_pad()):
         pad = SITE / rel
         if not pad.is_file():
@@ -206,9 +229,9 @@ def main():
     if controle:
         for rel in afwijkend:
             print(f'FOUT {rel}: blok "Over dit onderdeel" niet actueel')
-        return 1 if afwijkend else 0
+        return 1 if afwijkend or fout else 0
     print(f'{len(afwijkend)} pagina\'s bijgewerkt.')
-    return 0
+    return 1 if fout else 0
 
 
 if __name__ == '__main__':
