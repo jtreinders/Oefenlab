@@ -7,7 +7,7 @@ export function centrifugalView(p, r, phase, view) {
   const rotorScale = (p.d ?? 180) / 180;
   const waterColor = view.overlay==='Druk' && r.q>0?'url(#druk)':'url(#water)';
   const running = r.q > 0;
-  const damage = r.severity > 0.45;
+  const damage = r.severity > 0.45 && !r.bulkBoiling;
   return `<ellipse cx="321" cy="324" rx="225" ry="12" fill="#e2eaf1"/>
     ${motor(418,166,135)}${shaft(264,215,170,23)}${bearing(400,215,24)}
     <path d="M158 278 L143 319 H356 L345 273 Z" fill="url(#staal)" stroke="#253b50" stroke-width="3"/>
@@ -25,7 +25,7 @@ export function centrifugalView(p, r, phase, view) {
     ${view.flow && running ? flow('M77 221 H202 Q235 222 249 209 Q266 173 314 186 Q367 217 337 258 Q303 304 242 294 Q136 272 143 209 Q152 148 224 137 Q292 126 293 71',phase,blue,view.overlay==='Snelheid'?4:2.5) : ''}
     ${view.overlay==='Snelheid' && running ? [[115,'Zuigopening',0.0045],[320,'Waaierkanaal',0.002],[525,'Pomphuis',0.008]].map(([x,name,area])=>text(`${name} ${(r.q/3600/area).toFixed(1)} m/s`,x,351)).join('') : ''}
     ${view.overlay==='Druk' && !cavitation ? text(`Zuigzijde ${p.suction} kPa abs. · perszijde ${(p.suction+r.dp).toFixed(1)} kPa abs.`,320,350) : ''}
-    ${cavitation && r.severity && view.flow ? repeat(14,i=>{
+    ${cavitation && r.severity && !r.bulkBoiling && view.flow ? repeat(14,i=>{
       const t=(phase*0.9+i/14)%1;
       const x=246+t*85, y=213-t*50+Math.sin(i*3)*11;
       return `<circle cx="${x}" cy="${y}" r="${(1-t)*Math.min(7,2+8*r.severity)}" fill="white" fill-opacity=".6" stroke="#356880"/>`;
@@ -34,7 +34,7 @@ export function centrifugalView(p, r, phase, view) {
     ${label('Zuigopening',55,177,70,211)}${label('Waaier',128,82,209,172)}
     ${label('Persopening',351,40,317,54)}${label('Pomphuis',392,296,367,269)}
     ${label('Aandrijfas',420,133,402,213)}${label('Elektromotor',567,113,524,179,'end')}
-    ${cavitation && r.severity ? text('Dampvorming bij het waaieroog · implosie verder naar buiten',320,349) : ''}`;
+    ${cavitation && r.bulkBoiling?text('Toevoer al op dampdruk · vloeistofmodel stopt',320,349):cavitation&&r.severity?text('Damp bij het oog · implosie verder naar buiten',320,349):''}`;
 }
 
 export function gearView(p, r, phase, view) {

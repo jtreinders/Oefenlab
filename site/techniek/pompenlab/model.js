@@ -56,6 +56,7 @@ export function cavitation(p) {
   const severity = p.n > 0 ? Math.min(1, Math.max(0, (vapor - eye) / 22)) : 0;
   // Illustratieve degradatie van de opvoerhoogtecurve. Herbereken het werkpunt.
   const factor = 1 - 0.5 * severity;
-  const q = Math.sqrt(base.shutoff * factor / (base.curvature + base.resistance));
-  return {...base, q, head: base.resistance * q ** 2, vapor, available, required, eye, severity};
+  const bulkBoiling = p.suction <= vapor;
+  const q = bulkBoiling ? 0 : Math.sqrt(base.shutoff * factor / (base.curvature + base.resistance));
+  return {q, head: base.resistance * q ** 2, vapor, available, required, eye, severity, bulkBoiling};
 }

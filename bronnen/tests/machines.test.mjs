@@ -41,6 +41,9 @@ test('pompen: volumebalans, klepfasen en cavitatiedrempel',()=>{
   assert.equal(safe.severity,0);
   assert.ok(poor.severity>0 && poor.head<safe.head && poor.q<safe.q);
   assert.equal(cavitation({suction:9,temp:80,n:0,k:0.05}).severity,0);
+  const boiling=cavitation({suction:12,temp:90,n:1500,k:0.012});
+  assert.ok(boiling.bulkBoiling);
+  near(boiling.q,0);
 });
 
 test('pneumatiek: aparte drukreferenties, werkzame oppervlakken en houdkracht',()=>{

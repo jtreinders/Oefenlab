@@ -79,7 +79,7 @@ export const modules = [
     ],
     model:cavitation,
     speed:p=>0.65*p.n/1500,
-    metrics:r=>[M('Dampdruk water',r.vapor,'kPa absoluut'),M('Geschatte druk bij waaieroog',r.eye,'kPa absoluut'),M('NPSH beschikbaar',r.available,'m',2),M('NPSH-drempel in dit model',r.required,'m',2),M('Debiet',r.q,'m³/h'),M('Opvoerhoogte',r.head,'m'),M('Materiaalrisico',r.severity>0.45?'Kans op putvorming':r.severity?'Dampvorming':'Geen dampvorming in het model')],
+    metrics:r=>[M('Dampdruk water',r.vapor,'kPa absoluut'),M('Geschatte druk bij waaieroog',r.eye,'kPa absoluut'),M('NPSH beschikbaar',r.available,'m',2),M('NPSH-drempel in dit model',r.required,'m',2),M('Debiet',r.q,'m³/h'),M('Opvoerhoogte',r.head,'m'),M('Materiaalrisico',r.bulkBoiling?'Toevoer op of onder dampdruk':r.severity>0.45?'Kans op putvorming':r.severity?'Dampvorming':'Geen dampvorming in het model')],
     draw:centrifugalView
   },
   {
