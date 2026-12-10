@@ -12,6 +12,12 @@ const oefenrouteGereed = new Set([
  'rk.v.001','rk.v.005','rk.v.025',
 ]);
 
+// Aangetoonde tiertekorten uit de kwaliteitsronde, ook bij bestaande oefenroutes.
+const tierTekorten = {
+ 'rk.g.028':'De vereenvoudigingsopgaven gebruiken in tiers 3, 4 en 5 dezelfde breuken en delers. Een inhoudelijke vervolgactie ontbreekt.',
+ 'rk.m.029':'De herkenningsvragen blijven gelijk over alle tiers. Vanaf tier 3 verandert bij omrekenen alleen het getalbereik.',
+};
+
 const round4sPr = 700;
 const round4uPr = 762;
 const round4vPr = 778;
@@ -224,15 +230,16 @@ const rows=catalog.map(s=>{
  const activeRuntimeIds=active?[s.id]:reuse?.ids??legacy;
  // Elke actieve route gebruikt de gedeelde hint, antwoordfeedback,
  // Vrij proberen en reeksen met munten. Houd een inhoudelijk tekort apart.
- const practiceReady=Boolean(reuse)||(active&&(!gap||oefenrouteGereed.has(s.id)));
+ const tierTekort=tierTekorten[s.id]??null;
+ const practiceReady=!tierTekort&&(Boolean(reuse)||(active&&(!gap||oefenrouteGereed.has(s.id))));
  const explained=activeRuntimeIds.filter(heeftVakuitleg);
  const vakuitleg={
   aanwezig:activeRuntimeIds.length>0&&explained.length===activeRuntimeIds.length,
   runtimeIds:explained
  };
  const fullGoalCovered=practiceReady&&vakuitleg.aanwezig;
- const missing=practiceReady?(vakuitleg.aanwezig?null:'Vakuitleg met voorbeeld ontbreekt.'):gap;
- const status=fullGoalCovered?'af':practiceReady?'wacht_op_uitleg':active?'gedeeltelijk_actief':
+ const missing=tierTekort??(practiceReady?(vakuitleg.aanwezig?null:'Vakuitleg met voorbeeld ontbreekt.'):gap);
+ const status=fullGoalCovered?'af':practiceReady?'wacht_op_uitleg':active||tierTekort?'gedeeltelijk_actief':
   candidate?'bronprototype':legacy.length?'gedeeltelijke_runtimeoverlap':'ontbreekt';
  const teacher=/motiveer|maak een plan|ontwerp|construe|verklaar|onderbouw|beoordeel|redeneer|conclusie|kies hoofdrekenen/i.test(s.description)||['rk.m.001','rk.m.002','rk.g.021','rk.g.051','rk.b.039'].includes(s.id);
  const release=round4v[s.id]??round4u[s.id]??round4t[s.id]??round4s[s.id];
@@ -268,6 +275,7 @@ ${Object.entries(statuses).map(([status,count])=>`| ${status.replaceAll('_',' ')
 
 Een doel is af als de leerling de vaardigheid kan oefenen met variatie, een hint en foutgerichte feedback,
 haar kan gebruiken in Vrij proberen en munten kan verdienen met een reeks. Er is ook vakuitleg met een voorbeeld.
+De kwaliteitsronde beoordeelt of hogere tiers een passende extra handeling vragen. Achterblijvende doelen houden hun oefenroute.
 Strategie-bewijs is geen voorwaarde voor deze telling. De bestaande bewijsgrenzen staan per doel in dekking.json.
 Overlap levert geen automatische beheersing op een ander ID op.
 

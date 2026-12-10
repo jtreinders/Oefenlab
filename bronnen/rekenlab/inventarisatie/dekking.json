@@ -4,8 +4,8 @@
   "generatorVersion": "2.27.0",
   "activeSkillCount": 169,
   "catalogCount": 162,
-  "practiceReadyGoalCount": 162,
-  "completedGoalCount": 162,
+  "practiceReadyGoalCount": 160,
+  "completedGoalCount": 160,
   "scope": "Rekenen; ontwerpcatalogus is geen gevalideerde volledige curriculumdekking; legacy-overlap geeft geen ID- of bewijsomzetting.",
   "rows": [
     {
@@ -2950,16 +2950,16 @@
         "profile": "po7",
         "status": "provisional"
       },
-      "status": "af",
+      "status": "gedeeltelijk_actief",
       "workingGenerator": true,
-      "practiceReady": true,
+      "practiceReady": false,
       "vakuitleg": {
         "aanwezig": true,
         "runtimeIds": [
           "b.simplify"
         ]
       },
-      "fullGoalCovered": true,
+      "fullGoalCovered": false,
       "activeRuntimeIds": [
         "b.simplify"
       ],
@@ -2973,7 +2973,7 @@
           "boundary": "De corrector controleert de waarde en of de breuk helemaal is vereenvoudigd."
         }
       ],
-      "missing": null,
+      "missing": "De vereenvoudigingsopgaven gebruiken in tiers 3, 4 en 5 dezelfde breuken en delers. Een inhoudelijke vervolgactie ontbreekt.",
       "answerForm": {
         "catalog": [
           "fraction",
@@ -2986,7 +2986,7 @@
         "needed": false
       },
       "development": {
-        "status": "af",
+        "status": "gedeeltelijk_actief",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -3041,7 +3041,9 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [],
+        "didactic": [
+          "De vereenvoudigingsopgaven gebruiken in tiers 3, 4 en 5 dezelfde breuken en delers. Een inhoudelijke vervolgactie ontbreekt."
+        ],
         "candidateFamilies": [
           "gf.g.10"
         ]
@@ -11891,16 +11893,16 @@
         "profile": "vo12",
         "status": "provisional"
       },
-      "status": "af",
+      "status": "gedeeltelijk_actief",
       "workingGenerator": true,
-      "practiceReady": true,
+      "practiceReady": false,
       "vakuitleg": {
         "aanwezig": true,
         "runtimeIds": [
           "rk.m.029"
         ]
       },
-      "fullGoalCovered": true,
+      "fullGoalCovered": false,
       "activeRuntimeIds": [
         "rk.m.029"
       ],
@@ -11914,7 +11916,7 @@
           "boundary": "De afgebakende opgavevormen en gevraagde antwoorden zijn automatisch te controleren. Vrije redeneringen worden niet beoordeeld."
         }
       ],
-      "missing": null,
+      "missing": "De herkenningsvragen blijven gelijk over alle tiers. Vanaf tier 3 verandert bij omrekenen alleen het getalbereik.",
       "answerForm": {
         "catalog": [
           "choice",
@@ -11927,7 +11929,7 @@
         "needed": false
       },
       "development": {
-        "status": "af",
+        "status": "gedeeltelijk_actief",
         "pr": null,
         "sourcePr": null,
         "contentAcceptance": null,
@@ -11970,7 +11972,9 @@
           "bestaande exacte rekenkern",
           "bestaande antwoordcontrole"
         ],
-        "didactic": [],
+        "didactic": [
+          "De herkenningsvragen blijven gelijk over alle tiers. Vanaf tier 3 verandert bij omrekenen alleen het getalbereik."
+        ],
         "candidateFamilies": [
           "gf.m.07"
         ]
