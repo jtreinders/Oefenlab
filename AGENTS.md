@@ -15,6 +15,8 @@
 
 **Publicatiebesluit 10-11-2026 (voor het automatisch publiceren vervangen door 11-11):** de SFTP-route is in gebruik. Een korte onderbreking of tijdelijk gemengde versie is acceptabel. De eerdere zware vrijgavevoorwaarden uit #436/#438 gelden niet voor deze route. Zie [publicatie en rollback](overdracht/eenvoudige-sftp-publicatie/README.md).
 
+**Tegels en labels 10-12-2026 (besluit JT, gaat vóór oudere afspraken over kwaliteitslabels):** alle tegels op de homepage zijn even groot. De tegeltekst is maximaal 100 tekens; een langere omschrijving gaat in `zoektekst`. Op de tegel staan alleen niveaulabels (Vmbo, Havo, Vwo, Alle niveaus, Hoger onderwijs), onderbouw of bovenbouw als die beperkt, en als enige kwaliteitslabel **In ontwikkeling**. Proefversie en Bèta bestaan niet meer; een lab zonder label is op kwaliteitsniveau. Een nieuw lab start met *In ontwikkeling* tot JT het vrijgeeft. Zie `site/onderdelen.js` en [kwaliteitsstatus](overdracht/KWALITEITSSTATUS-ONDERDELEN.md).
+
 **Didactisch besluit 31-10-2026 (gaat vóór oudere starttabafspraken):** labs met Uitleg/Oefenen/Vrij proberen starten standaard in **Vrij proberen**, conform #316; expliciete deeplinks, hervatten en apart beoordeelde uitzonderingen gaan vóór. De huidige knopvolgorde **Oefenen · Vrij proberen · Uitleg** blijft voorlopig; een herordening is nog niet vastgesteld. De klik-na-laden uit #316 is tijdelijk: bij gerichte werkzaamheden liever rechtstreeks de beginwerkvorm initialiseren, zonder onbedoelde reset. Voortgang en vrije invoer moeten bij werkvormwissels bewaard blijven. *Zo leer je dit* = leerstrategie, *Uitleg* = vakinhoud, *Hulp* = contextuele ondersteuning. Lees ook `LABSTIJL.md` en `overdracht/ONTWERPSTANDAARD.md`.
 
 
@@ -78,9 +80,9 @@ Deze afspraken gelden gelijk voor **Codex, Claude en ChatGPT**. De gebruikte ass
 
 ## Praktijkvalidatie is geen vrijgavevoorwaarde (besluit 14-11-2026)
 
-- **Een nog niet uitgevoerde praktijktest met leerlingen of docenten blokkeert nooit op zichzelf een PR-merge of publicatie.** De gepubliceerde proef- of bètaversie mag juist worden gebruikt voor praktijkvalidatie.
+- **Een nog niet uitgevoerde praktijktest met leerlingen of docenten blokkeert nooit op zichzelf een PR-merge of publicatie.** De gepubliceerde versie, ook met het label *In ontwikkeling*, mag juist worden gebruikt voor praktijkvalidatie.
 - Voor merge blijven de toepasselijke technische controles, bron-outputcontroles, relevante regressietests, inhoudelijke controles en het bestaande scope-/mergebeleid gelden. Leg ontbrekende praktijkvalidatie vast als vervolgstap, **niet** als blokkade.
-- Na publicatie registreer je praktijkbevindingen als issues en herstel je ze in afzonderlijke PR's. Behoud waar passend het kwaliteitslabel Proefversie of Bèta totdat voldoende validatie is uitgevoerd.
+- Na publicatie registreer je praktijkbevindingen als issues en herstel je ze in afzonderlijke PR's. Het label *In ontwikkeling* gaat er pas af na akkoord van JT (besluit 10-12-2026).
 - **Bekende kritieke vakinhoudelijke fouten, ernstige regressies, beveiligings- of veiligheidsproblemen** blijven wel een reden om merge of publicatie tegen te houden. Een niet-uitgevoerde praktijktest is op zichzelf geen aanwijzing voor zo'n fout.
 - Dit besluit heft expliciet voorbehouden ontwerpkeuzes of afzonderlijk vereiste visuele goedkeuring niet op. Een agent start zelf geen publicatieworkflow; publiceren gebeurt alleen via de automatische run na een merge of 's nachts.
 

@@ -181,7 +181,7 @@ footer p + p { margin-top: 8px; }
 .topic-list { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:18px 12px; }
 .topic-group { --span:1; grid-column:span var(--span); align-content:start; gap:12px; min-width:0; }
 .topic-group.n2 { --span:2; }.topic-group.n3 { --span:3; }.topic-group.n4 { --span:4; }
-.app-grid { grid-template-columns:repeat(var(--span),minmax(0,1fr)); align-items:start; }
+.app-grid { grid-template-columns:repeat(var(--span),minmax(0,1fr)); align-items:stretch; }
 .tile { display:block; color:inherit; text-decoration:none; border:1px solid var(--line); border-top:5px solid var(--accent,#1d4fd8); background:var(--card); border-radius:10px; padding:15px; }
 .tile:hover { border-color:var(--accent); }
 /* Lange vaknamen mogen bij sterke zoom de gridkolom niet verbreden. */
@@ -198,7 +198,13 @@ footer p + p { margin-top: 8px; }
 .app-link:focus-visible { outline: none; }
 .tile-image { display:block; width:100%; height:auto; aspect-ratio:2/1; object-fit:cover; border-radius:7px; margin:0 0 12px; background:var(--paper); }
 .pill { display:inline-block; margin:0 5px 5px 0; font-size:.82rem; border:1px solid var(--line); border-radius:6px; padding:2px 7px; }
-.niveau-label { font-weight:700; background:var(--paper); }
+.niveau-label { font-weight:700; color:#fff; border-color:transparent; }
+.niveau-vmbo { background:#c2410c; }
+.niveau-havo { background:#0369a1; }
+.niveau-vwo { background:#6d28d9; }
+.niveau-alle { background:#15803d; }
+.niveau-hoger { background:#1f2937; }
+.bouw-label { font-weight:700; background:var(--paper); }
 .slot { font-weight:700; background:var(--ink); color:white; }
 .variants { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
 .variant-link { position:relative; z-index:1; display:inline-flex; align-items:center; min-height:44px; min-width:44px; padding:7px 10px; border:1px solid var(--accent); border-radius:8px; background:var(--card); }
@@ -219,13 +225,11 @@ footer p + p { margin-top: 8px; }
 
 /* Kwaliteitsstatus staat los van soort en niveau. */
 .kwaliteitslabel { font-weight:800; border-width:1px; }
-.kwaliteitslabel-beta { background:#fff3d5; color:#6d4200; border-color:#bb841d; }
-.kwaliteitslabel-proefversie { background:#e9eaf0; color:#30384b; border-color:#8993a5; }
-.kwaliteitslabel-ontwikkeling { background:#e9eaf0; color:#30384b; border-color:#8993a5; }
+.kwaliteitslabel-ontwikkeling { background:#facc15; color:#1c1917; border-color:#1c1917; }
 .mobiellabel { font-weight:700; }
 
 /* Startweergave: Uitgelicht en Nieuw op Oefenlab. */
-.kaart-rij { grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: start; }
+.kaart-rij { grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: stretch; }
 .nieuw-blok { margin-top: 10px; }
 .vak-label { font-weight: 700; }
 .nieuw-datum { font-weight: 700; background: var(--tool-card); }
@@ -245,3 +249,14 @@ footer p + p { margin-top: 8px; }
   .filter-grid { grid-template-columns: minmax(0, 1fr); }
   .tool-card img { display: none; }
 }
+
+/* Kaarten even groot (besluit JT 10-12-2026): tekst maximaal 100 tekens, labels onderaan.
+   Elke kaart houdt ruimte vrij voor twee regels titel, vier regels tekst en twee rijen labels.
+   Een kaart met versieknoppen houdt twee regels tekst plus één rij knoppen vrij: dat is even hoog. */
+.app-card { display:flex; flex-direction:column; --tekstregels:4; }
+.app-card h4 { min-height:calc(2 * 1.13em); }
+.app-card .kaarttekst { margin:0 0 12px; min-height:calc(var(--tekstregels) * 1.5em); }
+.app-card .kaartlabels { margin-top:auto; min-height:62px; align-content:flex-start; }
+.app-card:has(.variants) .kaarttekst { min-height:calc((var(--tekstregels) - 2) * 1.5em); }
+.app-card .variants { margin:0 0 calc(3em - 44px); }
+@media (forced-colors: active) { .niveau-label, .kwaliteitslabel-ontwikkeling { border-color:CanvasText; } }

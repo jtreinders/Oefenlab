@@ -1,0 +1,17 @@
+.machine-custom textarea {
+  box-sizing: border-box;
+  width: 100%;
+  resize: vertical;
+  font: 1rem/1.5 monospace;
+  color: var(--ol-ink);
+  border: 1px solid var(--ol-line);
+  border-radius: 6px;
+  padding: .6rem;
+}
+.machine-custom label {display: grid; gap: .25rem;}
+.machine-custom select, .machine-custom input {min-height: 44px; max-width: 100%;}
+.machine-custom .machine-row {flex-wrap: wrap;}
+.bouw-station {margin-block: .45rem; padding: .45rem; border: 1px solid var(--ol-line); border-radius: 6px;}
+.bouw-station summary {min-height: 44px; padding-block: .45rem; cursor: pointer;}
+.bouw-station label {margin-bottom: .35rem;}
+.machine-visual svg {background: #eff5f9;}

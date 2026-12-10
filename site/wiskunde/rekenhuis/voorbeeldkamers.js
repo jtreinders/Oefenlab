@@ -12,6 +12,6 @@ for(const c of Object.values(voorbeeldCollecties)){
  const [w,height]=c.previewSize;img.setAttribute('class','preview');img.setAttribute('viewBox',`0 0 ${w} ${height}`);
  img.setAttribute('aria-hidden','true');sprite.dataset.href=c.preview;sprite.setAttribute('width',w);sprite.setAttribute('height',height);sprite.setAttribute('preserveAspectRatio','none');img.append(sprite);
  const h=document.createElement('h2');h.textContent=c.title;
- const a=document.createElement('a');a.className='ol-btn-ghost';a.textContent='Naar de collectie';a.setAttribute('aria-label','Naar collectie '+c.title);a.href='index.html?collectie='+encodeURIComponent(c.id)+'#winkel';
+ const a=document.createElement('a');a.className='ol-btn-ghost';a.textContent='Naar de collectie';a.setAttribute('aria-label',a.textContent+': '+c.title);a.href='index.html?collectie='+encodeURIComponent(c.id)+'#winkel';
  card.append(img,h,a);grid.append(card);lazy.observe(card);
 }

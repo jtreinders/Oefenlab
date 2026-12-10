@@ -62,7 +62,21 @@ class Configuratie(unittest.TestCase):
                 for step in job.get('steps', []):
                     if step.get('env', {}).get('PUBLICATIE_MODUS') == 'publiceren':
                         writers.append((naam, jobnaam))
-        self.assertEqual(writers, [('publiceer-automatisch.yml', 'publiceren')])
+        # De tweede poging (zelfde stappen via YAML-anker) draait alleen na een onbereikbare server.
+        self.assertEqual(writers, [('publiceer-automatisch.yml', 'publiceren'), ('publiceer-automatisch.yml', 'publiceren_opnieuw')])
+        opnieuw = WORKFLOWS['publiceer-automatisch.yml']['jobs']['publiceren_opnieuw']
+        self.assertEqual(opnieuw['needs'], ['publiceren'])
+        self.assertIn("needs.publiceren.result == 'success'", opnieuw['if'])
+        stappen = WORKFLOWS['publiceer-automatisch.yml']['jobs']['publiceren']['steps']
+        upload = next(s for s in stappen if s.get('id') == 'upload')
+        self.assertEqual(upload['continue-on-error'], 'true')
+        oordeel = next(s for s in stappen if s.get('name') == 'Uploadresultaat')
+        self.assertIn('JOB" = publiceren', oordeel['run'])
+        for s in stappen:
+            if 'rooktest_publicatie.py' in s.get('run', '') or 'indexnow' in s.get('run', ''):
+                self.assertIn("steps.upload.outcome == 'success'", s['if'])
+        self.assertIn("needs.publiceren.outputs.onbereikbaar == 'true'", opnieuw['if'])
+        self.assertEqual(opnieuw['steps'], WORKFLOWS['publiceer-automatisch.yml']['jobs']['publiceren']['steps'])
         w = WORKFLOWS['publiceer-automatisch.yml']
         # Besluit JT 06-12-2026: na elke merge en elke nacht om 23:00,
         # alleen als de repositoryvariabele het toestaat.

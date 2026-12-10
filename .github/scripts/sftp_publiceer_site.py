@@ -347,16 +347,28 @@ def main():
         except (paramiko.SSHException, OSError, EOFError) as fout:
             laatste = poging == pogingen - 1
             te_laat = time.monotonic() - begin + PAUZES[min(poging, len(PAUZES) - 1)] > MAX_DUUR
-            if laatste or te_laat or not tijdelijk_netwerkprobleem(fout, paramiko):
+            netwerk = tijdelijk_netwerkprobleem(fout, paramiko)
+            if laatste or te_laat or not netwerk:
+                if netwerk:
+                    meld_onbereikbaar()
                 raise SystemExit(f"SFTP mislukt na {poging + 1} poging(en): {type(fout).__name__}; zie diagnoseworkflow.") from None
             pauze = PAUZES[poging]
             print(f"Tijdelijke verbindingsfout ({type(fout).__name__}); nieuwe poging {poging + 2}/{pogingen} over {pauze} s.")
             time.sleep(pauze)
 
 
-# De server van de host is soms enkele minuten onbereikbaar vanaf GitHub.
-# Wacht daarom steeds langer: samen ongeveer 8 minuten pauze, 6 pogingen.
-PAUZES = (15, 30, 60, 120, 240)
+# Mislukt de verbinding vanaf een GitHub-computer, dan helpt langer wachten niet:
+# de host weigert dan dat adres. Daarom kort opnieuw proberen (3 pogingen);
+# de workflow probeert het daarna één keer op een nieuwe computer.
+PAUZES = (10, 30)
+
+
+def meld_onbereikbaar():
+    """Laat de workflow weten dat een nieuwe computer zinvol is."""
+    uitvoer = os.environ.get("GITHUB_OUTPUT")
+    if uitvoer:
+        with open(uitvoer, "a", encoding="utf-8") as f:
+            f.write("onbereikbaar=true\n")
 # Stop met nieuwe pogingen als de job (maximaal 30 minuten) anders te lang wordt.
 MAX_DUUR = 25 * 60
 
