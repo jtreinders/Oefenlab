@@ -109,11 +109,11 @@ Datum: 2026-11-22. Status: **voorstellen, geen bouwopdrachten**. Aanvulling op `
 |---|---|
 | T-217 | Tolerantieketen |
 | T-218 | Passingen en speling |
-| T-219 | Ruwheid en oppervlaktekwaliteit |
-| T-220 | Verspaningskracht en snijsnelheid |
+| T-219 | Ruwheid en oppervlaktekwaliteit. [Deels, kwalitatieve ruwheid](../site/techniek/verspaningslab/#slijpen/vrij). Zie [Verspaningslab](verspaningslab.md). |
+| T-220 | Verspaningskracht en snijsnelheid. [Deels, snijsnelheid en afname](../site/techniek/verspaningslab/#berekeningen/vrij). Zie [Verspaningslab](verspaningslab.md). |
 | T-221 | Gereedschapsslijtage |
-| T-222 | 3D-print oriëntatie en sterkte |
-| T-223 | Spuitgietmatrijs vulproces |
+| T-222 | 3D-print oriëntatie en sterkte. [Deels, oriëntatie en relatieve belastingsrichting](../site/techniek/fabricagelab/#fdm/vrij). Zie [Fabricagelab](fabricagelab.md). |
+| T-223 | Spuitgietmatrijs vulproces. [In ontwikkeling](../site/techniek/fabricagelab/#spuitgieten/vrij). Zie [Fabricagelab](fabricagelab.md). |
 | T-224 | Lasvervorming en restspanningen |
 | T-225 | Materiaalkeuzematrix |
 | T-226 | Ontwerp voor assemblage |
@@ -132,9 +132,9 @@ Datum: 2026-11-22. Status: **voorstellen, geen bouwopdrachten**. Aanvulling op `
 | T-234 | Warmte-integratie pinch concept |
 | T-235 | Massa- en energiebalans. [Deels, energiebalans van centrales](../site/techniek/turbinelab/#centrales/vrij). Zie [Turbinelab](turbinelab.md). |
 | T-236 | Kwaliteitscontrole steekproeven |
-| T-237 | Statistische procesbeheersing SPC |
-| T-238 | OEE storingssimulator |
-| T-239 | Bottleneck en wachtrij |
+| T-237 | Statistische procesbeheersing SPC. [Deels, meetreeks met drift en controlekaart](../site/techniek/productielab/#oee/vrij). Zie [Productielab](productielab.md). |
+| T-238 | OEE storingssimulator. [In ontwikkeling](../site/techniek/productielab/#oee/vrij). Zie [Productielab](productielab.md). |
+| T-239 | Bottleneck en wachtrij. [In ontwikkeling](../site/techniek/productielab/#knelpunten/vrij). Zie [Productielab](productielab.md). |
 | T-240 | Kanban productiestroom |
 | T-241 | Voorraad en bestelpunt |
 | T-242 | FMEA risicoprioritering |

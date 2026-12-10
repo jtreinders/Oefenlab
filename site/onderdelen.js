@@ -89,7 +89,8 @@ window.VAKKEN = [
     { id: "motoren", naam: "Motoren en aandrijving", icoon: "bliksem" },
     { id: "installaties", naam: "Energie en installaties", icoon: "druppel" },
     { id: "automatisering", naam: "Regeltechniek en automatisering", icoon: "rekenmachine" },
-    { id: "verbinden", naam: "Lassen en verbinden", icoon: "ster" }
+    { id: "verbinden", naam: "Lassen en verbinden", icoon: "ster" },
+    { id: "productietechniek", naam: "Productietechniek", icoon: "rekenmachine" }
   ]},
   { id: "hoger-onderwijs", naam: "Hoger onderwijs", kleur: "#16233b", onderwerpen: [
     { id: "organische-chemie", naam: "Organische chemie", icoon: "kolf" },
@@ -1795,6 +1796,33 @@ window.ONDERDELEN = [
     tekst: "Volg stoom, gas en water door een turbine en onderzoek de energiebalans van centrales.", zoektekst: "Volg stoom, gas en water door een turbine. Vergelijk turbojet, turbofan en turboprop en onderzoek de energiebalans en kringloop van centrales. Voor vmbo, havo/vwo, mbo en hbo.",
     plaatje: "img/turbinelab.jpg",
     bestand: "techniek/turbinelab/"
+  },
+  {
+    vak: "techniek", onderwerp: "productietechniek",
+    titel: "Verspaningslab",
+    schooltype: "beide", hogeronderwijs: true, bouw: "geen", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Bedien een draaibank, freesmachine en virtuele CNC.", zoektekst: "Bewerk materiaal door te draaien, frezen, boren, tappen en slijpen. Onderzoek spanen en reken met snijsnelheid, voeding en tijd. Voor vmbo, mbo, havo/vwo en hbo.",
+    plaatje: "img/verspaningslab.jpg",
+    bestand: "techniek/verspaningslab/"
+  },
+  {
+    vak: "techniek", onderwerp: "productietechniek",
+    titel: "Fabricagelab",
+    schooltype: "beide", hogeronderwijs: true, bouw: "geen", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Volg spuitgieten, extrusie, metaalvormen en 3D-printen.", zoektekst: "Onderzoek spuitgieten, extrusie, gieten, smeden, walsen, plaatbewerking, FDM, SLA en SLS. Kies een productiemethode op basis van eisen. Voor vmbo, mbo, havo/vwo en hbo.",
+    plaatje: "img/fabricagelab.jpg",
+    bestand: "techniek/fabricagelab/"
+  },
+  {
+    vak: "techniek", onderwerp: "productietechniek",
+    titel: "Productielab",
+    schooltype: "beide", hogeronderwijs: true, bouw: "geen", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Bouw een productielijn, los knelpunten op en bereken OEE.", zoektekst: "Sorteer, vervoer, monteer en verpak producten. Onderzoek transportbanden, pick-and-place, wachtrijen, OEE en statistische kwaliteitscontrole. Voor vmbo, mbo, havo/vwo en hbo.",
+    plaatje: "img/productielab.jpg",
+    bestand: "techniek/productielab/"
   },
   {
     vak: "techniek", onderwerp: "automatisering",
