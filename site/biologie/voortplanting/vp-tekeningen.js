@@ -338,16 +338,17 @@ function balzakUitwendigSvg() {
   return s + '</g>';
 }
 function bekkenManSvg() {
-  /* Gedempte achtergrond: buikwand, weefsel van het bekken, bovenbeen en endeldarm
-     geven oriëntatie en vormen geen antwoordopties in deze schematische plaat. */
-  return '<g aria-hidden="true">' +
-    '<path class="vp-bovenbeen" d="M362 336 C392 320 451 339 488 310 C496 339 497 353 496 386 C494 433 504 483 507 529 H326 C323 492 325 449 330 405 C335 366 344 348 362 336Z" fill="#dcaa80"/>' +
-    '<path d="M476 339 C472 374 475 418 487 457 C493 481 495 507 495 529 H478 C478 497 473 478 464 452 C453 413 449 371 456 350Z" fill="#c9956d" opacity=".55"/>' +
-    '<path d="M326 529 C323 492 325 449 330 405 C335 366 344 348 362 336 M488 310 C496 339 497 353 496 386 C494 433 504 483 507 529" fill="none" stroke="#ad795b" stroke-width="1.7"/>' +
-    '<path d="M244 44 H516 C548 105 558 191 541 250 C527 300 501 322 462 331 C443 336 441 350 439 365 C417 339 383 329 351 334 C351 320 344 308 329 307 C314 306 303 311 293 321 C297 305 305 292 315 283 C284 257 258 211 247 160 C237 114 237 72 244 44Z" fill="#edc5a0"/>' +
-    '<path d="M274 44 H499 C529 104 540 174 528 226 C522 261 498 296 465 305 C442 310 419 306 401 322 C380 316 361 319 351 324 C345 308 334 295 320 286 C284 250 262 197 256 141 C252 106 262 60 274 44Z" fill="#f7dfb9"/>' +
-    '<path d="M244 44 C239 93 237 120 247 160 C258 211 284 257 315 283 C305 292 297 305 293 321 M516 44 C548 105 558 191 541 250 C527 300 501 322 462 331 C443 336 441 350 439 365" fill="none" stroke="#ad795b" stroke-width="2"/>' +
-    '<path d="M254 44 C249 90 246 123 256 160 C268 205 283 243 311 272" fill="none" stroke="#d99476" stroke-width="7" stroke-linecap="round" opacity=".78"/>' +
+  /* Eén huidcontour in plaats van overlappende vormen voor romp en bovenbeen.
+     De orgaantekening en de aanklikbare delen beginnen pas na deze achtergrond. */
+  var buikwand = 'M249 44 C242 77 236 107 240 136 C243 163 253 188 269 212 C283 233 299 248 306 266 C312 282 306 296 298 309';
+  var lies = 'C310 300 322 300 332 306 C344 314 350 326 348 341';
+  var voorkantBeen = 'C346 361 335 386 333 413 C330 453 333 491 334 529';
+  var achterkant = 'M482 529 C481 490 476 447 476 410 C476 377 488 353 508 336 C529 318 548 295 550 267 C553 237 540 218 533 190 C524 151 530 106 510 44';
+  return '<g aria-hidden="true"><path class="vp-bovenbeen" d="' + buikwand + ' ' + lies + ' ' + voorkantBeen + ' ' + achterkant.replace(/^M/, 'L') + ' Z" fill="#edc5a0"/>' +
+    '<path d="M397 355 C445 352 485 329 516 300 C494 326 479 342 471 363 C457 397 471 452 482 484 C484 498 478 514 478 529 H461 C462 494 449 475 440 443 C430 403 431 382 437 364 C426 369 413 365 397 355Z" fill="#c9956d" opacity=".39"/>' +
+    '<path d="M275 44 H495 C514 93 515 138 521 179 C526 214 536 242 529 267 C521 295 496 313 470 326 C446 338 410 343 391 345 C369 347 359 336 351 324 C345 308 334 295 320 286 C284 250 262 197 256 141 C252 106 262 60 275 44Z" fill="#f7dfb9"/>' +
+    '<path d="' + buikwand + ' M348 341 ' + voorkantBeen + ' ' + achterkant + '" fill="none" stroke="#ad795b" stroke-width="2" stroke-linecap="round"/>' +
+    '<path d="M258 44 C251 81 245 115 252 144 C260 187 285 219 308 250" fill="none" stroke="#d99476" stroke-width="7" stroke-linecap="round" opacity=".7"/>' +
     '<path d="M489 111 C509 120 522 146 521 177 C520 199 513 215 508 236 C501 265 485 279 471 295 C460 307 455 312 450 314 C455 298 465 283 472 270 C489 240 488 211 489 195 C493 161 476 140 477 123 C477 115 483 108 489 111Z" fill="#b4927d" stroke="#9e7a65" stroke-width="1.6"/>' +
     '<path d="M491 127 C504 146 510 162 507 184 C504 210 501 235 488 256 C481 269 467 288 459 303" fill="none" stroke="#896a59" stroke-width="6" stroke-linecap="round" opacity=".65"/></g>';
 }
