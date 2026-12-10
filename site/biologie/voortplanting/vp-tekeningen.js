@@ -988,26 +988,37 @@ function peer(cx, yh, W, H, hals) {
 /* Zijdoorsnede met een meegroeiende buikwand. De week- en lengtetabel blijven
    onafhankelijk van het beeld (weken na de bevruchting, geen echometing). */
 var zwangerschapPlaatNr = 0;
-function zwangerBaarmoeder(cx, onder, W, H, hals) {
+function zwangerBaarmoeder(cx, onder, W, H, hals, g) {
   function pt(x, y) { return f1(cx + x * W) + ' ' + f1(onder + y * H); }
+  // Achterwand blijft vóór de wervelkolom. De fundus groeit naar boven
+  // en naar voren; de onderkant versmalt naar de baarmoederhals.
   return 'M' + f1(hals - 11) + ' ' + f1(onder) +
-    ' C' + pt(-.58, -.08) + ' ' + pt(-.99, -.20) + ' ' + pt(-.97, -.47) +
-    ' C' + pt(-1.06, -.69) + ' ' + pt(-.67, -.96) + ' ' + pt(-.02, -1) +
-    ' C' + pt(.62, -1.05) + ' ' + pt(1.02, -.87) + ' ' + pt(1.02, -.64) +
-    ' C' + pt(1.05, -.39) + ' ' + pt(.76, -.18) + ' ' + pt(.25, -.07) +
-    ' C' + pt(-.04, -.015) + ' ' + f1(hals + 17) + ' ' + f1(onder - 1) + ' ' + f1(hals + 11) + ' ' + f1(onder) + 'Z';
+    ' C' + pt(lerp(-.52, -.65, g), -.04) + ' ' + pt(-.85, -.16) + ' ' + pt(-.79, -.38) +
+    ' C' + pt(-.76, -.59) + ' ' + pt(-.66, -.80) + ' ' + pt(-.36, -.94) +
+    ' C' + pt(-.13, -1.05) + ' ' + pt(.29, -1.02) + ' ' + pt(.56, -.94) +
+    ' C' + pt(.88, -.84) + ' ' + pt(1.05, -.68) + ' ' + pt(1, -.51) +
+    ' C' + pt(.96, -.31) + ' ' + pt(.91, -.13) + ' ' + pt(.28, -.05) +
+    ' C' + pt(-.04, -.005) + ' ' + f1(hals + 17) + ' ' + f1(onder - 1) + ' ' + f1(hals + 11) + ' ' + f1(onder) + 'Z';
 }
-function zwangerLichaam(g, v) {
-  var buik = f1(339 + 167 * g), schouder = f1(322 + 116 * g), flank = f1(338 + 147 * g);
+function zwangerLichaam(g, borst, v) {
+  var buik = f1(339 + 167 * g), schouder = f1(324 + 69 * g), flank = f1(338 + 147 * g);
   var achter = 'M135 31 C140 77 161 124 160 173 C159 223 134 286 107 326 C89 355 81 387 98 411 C107 422 124 430 137 440 C149 452 149 470 150 491';
+  // De borst heeft een eigen groeicurve, los van de buikomvang.
+  var borstX = f1(326 + 33 * borst), borstY = f1(80 + 10 * borst), borstOnder = f1(104 + 9 * borst);
   var F = [
     'M150 491 H336 C327 469 333 447 347 426 C362 403 361 397 ' + f1(339 + 80 * g) + ' 377',
     'C' + flank + ' 346 ' + buik + ' 299 ' + buik + ' 246',
-    'C' + buik + ' 201 ' + f1(333 + 167 * g) + ' 163 ' + schouder + ' 133',
-    'C' + f1(309 + 120 * g) + ' 112 ' + f1(298 + 91 * g) + ' 108 ' + f1(304 + 74 * g) + ' 91',
-    'C' + f1(318 + 69 * g) + ' 68 319 51 307 31 H135', achter.slice(8)
+    'C' + buik + ' 191 ' + f1(333 + 153 * g) + ' 155 ' + schouder + ' 132',
+    'C' + f1(315 + 55 * g) + ' 120 ' + f1(298 + 12 * g) + ' 116 ' + f1(298 + 14 * borst) + ' ' + borstOnder,
+    'C' + f1(314 + 20 * borst) + ' ' + f1(106 + 12 * borst) + ' ' + borstX + ' ' + f1(102 + 7 * borst) + ' ' + borstX + ' ' + borstY,
+    'C' + borstX + ' ' + f1(60 + 4 * borst) + ' 307 52 299 31 H135', achter.slice(8)
   ].join(' ');
   var s = '<g class="vp-zw-lichaam"><path d="' + F + 'Z" fill="' + v('huid') + '" stroke="#b37c68" stroke-width="1.7"/>' +
+    '<path class="vp-zw-borst" d="M' + f1(291 + 12 * borst) + ' ' + f1(64 + 2 * borst) +
+      ' C' + f1(307 + 15 * borst) + ' ' + f1(60 + 5 * borst) + ' ' + f1(322 + 25 * borst) + ' ' + f1(71 + 6 * borst) + ' ' +
+      f1(322 + 29 * borst) + ' ' + f1(86 + 8 * borst) + ' C' + f1(320 + 27 * borst) + ' ' + f1(99 + 7 * borst) + ' ' +
+      f1(309 + 22 * borst) + ' ' + f1(109 + 7 * borst) + ' ' + f1(296 + 13 * borst) + ' ' + f1(103 + 8 * borst) +
+      ' C' + f1(309 + 13 * borst) + ' ' + f1(93 + 4 * borst) + ' 307 75 ' + f1(291 + 12 * borst) + ' ' + f1(64 + 2 * borst) + 'Z" fill="#ce8c79" opacity=".24"/>' +
     '<path d="M154 31 C161 86 177 133 179 174 C177 231 151 291 125 335 C112 358 105 384 113 403 C121 417 140 425 150 443 L160 491 H173 C172 460 169 439 155 424 C141 406 139 387 144 360 C156 314 179 288 194 235 C214 172 193 85 176 31Z" fill="#edc0a2" opacity=".63"/>' +
     '<path d="M336 491 C326 460 338 444 345 427 C359 394 ' + f1(337 + 85*g) + ' 382 ' + f1(345 + 92*g) + ' 373 C' +
       f1(352 + 132*g) + ' 352 ' + f1(329 + 165*g) + ' 316 ' + f1(325 + 159*g) + ' 260 C' + f1(326 + 142*g) +
@@ -1052,25 +1063,26 @@ F.zwanger = function (opt) {
   var w = klem(opt.week || 8, 4, 38), cm = lengte(w), g = Math.pow((w - 4) / 34, .94), uid = 'vp-zw-' + (++zwangerschapPlaatNr);
   function v(n) { return 'url(#' + uid + '-' + n + ')'; }
   var s = svgOpen('0 0 760 510', 'Zijdoorsnede bij ' + w + ' weken na de bevruchting. Het ongeboren kind is ongeveer ' +
-    String(Math.round(cm * 10) / 10).replace('.', ',') + ' centimeter lang. De baarmoeder en buik groeien mee. De ligging in deze tekening is een voorbeeld.', 'vp-plaat vp-zwangerschap');
-  var cx = 269 + 49 * g, W = 52 + 105 * g, H = 90 + 214 * g, yh = 402, hals = 237, wand = lerp(10, 8, g);
-  var Wi = W - wand, Hi = H - 2 * wand, yi = yh - wand, binnen = zwangerBaarmoeder(cx, yi, Wi, Hi, hals);
+    String(Math.round(cm * 10) / 10).replace('.', ',') + ' centimeter lang. De baarmoeder, buik en borst groeien mee. De ligging en de borstgroei in deze tekening zijn voorbeelden.', 'vp-plaat vp-zwangerschap');
+  var borst = .70 * zacht(fase(w, 4, 23)) + .30 * zacht(fase(w, 15, 38));
+  var cx = 267 + 62 * g, W = 48 + 72 * g, H = 85 + 192 * g, yh = 402, hals = 237, wand = lerp(10, 8, g);
+  var Wi = W - wand, Hi = H - 2 * wand, yi = yh - wand, binnen = zwangerBaarmoeder(cx, yi, Wi, Hi, hals, g);
   s += '<defs><clipPath id="' + uid + '-holte"><path d="' + binnen + '"/></clipPath>' +
     '<linearGradient id="' + uid + '-huid" x1="0%" y1="10%" x2="95%" y2="100%"><stop stop-color="#f8d3b8"/><stop offset="1" stop-color="#dda088"/></linearGradient>' +
     '<radialGradient id="' + uid + '-wand"><stop stop-color="#f1bcbb"/><stop offset=".74" stop-color="#d17587"/><stop offset="1" stop-color="#a44d65"/></radialGradient>' +
     '<radialGradient id="' + uid + '-water" cx="47%" cy="47%" r="74%"><stop stop-color="#e4d6e5"/><stop offset=".72" stop-color="#b497b4"/><stop offset="1" stop-color="#795b7e"/></radialGradient>' +
     '<radialGradient id="' + uid + '-kind" cx="37%" cy="29%" r="70%"><stop stop-color="#ffe2c4"/><stop offset=".67" stop-color="#ebae95"/><stop offset="1" stop-color="#d69585"/></radialGradient></defs>';
-  s += zwangerLichaam(g, v);
+  s += zwangerLichaam(g, borst, v);
   s += '<path d="M219 488 C218 472 223 453 231 438 L256 439 C257 458 248 475 249 490Z" fill="#e1a3a2" stroke="#a35f68" stroke-width="1.65"/>' +
     '<path d="M234 484 C234 466 237 457 242 445" fill="none" stroke="#f8ddda" stroke-width="8" stroke-linecap="round"/>' +
-    '<path class="vp-bm" d="' + zwangerBaarmoeder(cx, yh, W, H, hals) + '" fill="' + v('wand') + '" stroke="#954862" stroke-width="2.35"/>' +
+    '<path class="vp-bm" d="' + zwangerBaarmoeder(cx, yh, W, H, hals, g) + '" fill="' + v('wand') + '" stroke="#954862" stroke-width="2.35"/>' +
     '<path d="M226 398 C225 414 224 427 228 438 C231 446 247 449 254 438 C259 426 253 411 249 397Z" fill="#dc8d9c" stroke="#96495e" stroke-width="1.7"/>' +
     '<path d="M238 404 C236 419 238 430 240 439" stroke="#f4d0b1" stroke-width="5" fill="none" stroke-linecap="round"/>' +
     '<ellipse cx="240" cy="441" rx="5.6" ry="2.2" fill="#884757"/>' +
     '<path class="vp-zw-vruchtwater" d="' + binnen + '" fill="' + v('water') + '" stroke="#eac7d3" stroke-width="2.4"/>';
-  var pcx = cx + Wi * .65, pcy = yi - Hi * .85, p = Math.max(12, Wi * .42), dik = Math.max(6, p * .29);
-  var sz = Math.min(Wi * 1.75, Hi * .93, 10 + 5.25 * cm), draai = lerp(-14, 167, zacht(fase(w, 29, 34)));
-  var kx = cx + Wi * .03, ky = yi - Hi * lerp(.55, .46, g), rad = draai * Math.PI / 180;
+  var pcx = cx + Wi * .64, pcy = yi - Hi * .86, p = Math.max(10, Wi * .33), dik = Math.max(6, p * .29);
+  var sz = Math.min(Wi * 1.89, Hi * .94, 10 + 5.25 * cm) * (1 - .10 * Math.sin(Math.PI * fase(w, 29, 35))), draai = lerp(-14, 167, zacht(fase(w, 29, 34)));
+  var kx = cx + Wi * (.07 + .05 * Math.sin(Math.PI * fase(w, 29, 36))), ky = yi - Hi * lerp(.55, .49, g) + 7 * zacht(fase(w, 32, 38)), rad = draai * Math.PI / 180;
   var z = sz / 205, ox = (w < 8 ? -7 : -17) * z, oy = (w < 8 ? 24 : 34) * z;
   var bx = kx + ox * Math.cos(rad) - oy * Math.sin(rad), by = ky + ox * Math.sin(rad) + oy * Math.cos(rad);
   s += '<g clip-path="' + v('holte') + '"><g class="vp-zw-placenta" transform="translate(' + f1(pcx) + ' ' + f1(pcy) + ') rotate(39)">' +
@@ -1087,11 +1099,11 @@ F.zwanger = function (opt) {
   var cordX = r*r*r*pcx + 3*r*r*q*(pcx - Wi*.08) + 3*r*q*q*(bx - Wi*.50) + q*q*q*bx;
   var cordY = r*r*r*pcy + 3*r*r*q*(pcy + Hi*.24) + 3*r*q*q*(by - Hi*.12) + q*q*q*by;
   var delen = [
-    ['baarmoederwand', cx + 1.018 * W - 3, yh - H * .64],
+    ['baarmoederwand', cx + .997 * W, yh - H * .58],
     ['placenta', pcx, pcy],
     ['navelstreng', cordX, cordY],
-    ['vruchtvliezen', cx + .965 * Wi, yi - Hi * .43],
-    ['vruchtwater', cx + Wi * .76, yi - Hi * .50],
+    ['vruchtvliezen', cx + .947 * Wi, yi - Hi * .40],
+    ['vruchtwater', cx + Wi * .79, yi - Hi * .48],
     [w < 8 ? 'embryo' : 'foetus', kx, ky],
     ['baarmoedermond', 240, 441]
   ];

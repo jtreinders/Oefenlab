@@ -36,3 +36,22 @@ test('contour en ligging veranderen, en buiten deze figuur blijft de placenta ap
   assert.doesNotMatch(fig.placenta({ stof: 'nicotine' }).svg, /vp-zw-lichaam/);
   assert.doesNotMatch(fig.tweeling().svg, /vp-zw-lichaam/);
 });
+
+test('de baarmoeder blijft voor de wervelkolom en de borstcontour groeit geleidelijk', () => {
+  let vorig = 0;
+  let eerste;
+  for (let week = 4; week <= 38; week++) {
+    const { svg } = fig.zwanger({ week });
+    const buitenwand = svg.match(/class="vp-bm" d="([^"]+)"/)[1];
+    const coordinaten = buitenwand.match(/-?\d+(?:\.\d+)?/g).map(Number);
+    // De Bézier-curve blijft binnen haar controlepunten. Geen punt
+    // komt bij de getekende ruggenwervels (die eindigen vóór x=200).
+    assert.ok(coordinaten.filter((_, i) => i % 2 === 0).every(x => x > 200), 'week ' + week);
+    const borst = svg.match(/class="vp-zw-borst" d="M([^ ]+)/)[1];
+    const omvang = Number(borst);
+    if (week === 4) eerste = omvang;
+    assert.ok(omvang >= vorig);
+    vorig = omvang;
+  }
+  assert.ok(vorig - eerste > 10);
+});
