@@ -211,6 +211,7 @@ F.vrouw = function (opt) {
 
 /* ======================================================================
    2. Mannelijke voortplantingsorganen, zijaanzicht (doorsnede)
+   Eigen SVG; anatomische controle: OpenStax Anatomy and Physiology 2e, §27.1.
    De penis is berekend: e = 0 is slap (hangt omlaag), e = 1 is een erectie.
    ====================================================================== */
 var ZAADLEIDER = 'M418 446 C444 420 444 372 424 346 C398 316 338 300 326 262 C312 214 312 120 372 98 C440 74 494 120 480 172 L468 204 C458 224 438 238 418 248';
@@ -255,12 +256,27 @@ function penisSvg(e, o) {
   /* zwellichamen: twee grote aan de rugkant, één om de plasbuis */
   if (!o.buiten) s += '<g class="vp-p-zwellichaam"><path d="' + lijnDoor(pts, w * 0.16, 1, n - 3) + '" stroke="' + kz + '" stroke-width="' + f1(w * 0.42) + '" fill="none" stroke-linecap="round"/>' +
     '<path d="' + lijnDoor(pts, -w * 0.24, 2, n - 1) + '" stroke="' + ks + '" stroke-width="' + f1(w * 0.26) + '" fill="none" stroke-linecap="round"/></g>';
-  /* eikel */
-  s += '<g class="vp-p-eikel"><ellipse cx="' + f1(gx) + '" cy="' + f1(gy) + '" rx="' + f1(P.eikel * 1.15) + '" ry="' + f1(w * 0.55) + '" transform="rotate(' + f1(ea) + ' ' + f1(gx) + ' ' + f1(gy) + ')" fill="#e8a5a1" stroke="' + K.huidRand + '" stroke-width="2"/></g>';
+  /* Eikel in doorsnede: afgeronde top en herkenbare rand bij de schacht.
+     De doorsnede volgt hetzelfde bewegende assenstelsel als de plasbuis. */
+  if (o.buiten) s += '<g class="vp-p-eikel"><ellipse cx="' + f1(gx) + '" cy="' + f1(gy) + '" rx="' + f1(P.eikel * 1.15) + '" ry="' + f1(w * 0.55) + '" transform="rotate(' + f1(ea) + ' ' + f1(gx) + ' ' + f1(gy) + ')" fill="#e8a5a1" stroke="' + K.huidRand + '" stroke-width="2"/></g>';
+  else {
+    var r = P.eikel, h = w * 0.55;
+    s += '<g class="vp-p-eikel" transform="translate(' + f1(gx) + ' ' + f1(gy) + ') rotate(' + f1(ea) + ') scale(' + f1(r / 15) + ' ' + f1(h / 13) + ')">' +
+      '<path d="M-12 -12 C-3 -14 6 -13 13 -9 C20 -5 19 4 14 9 C7 14 -5 14 -13 11 C-11 5 -11 -4 -12 -12Z" fill="#d2859d" stroke="#995866" stroke-width="1.8"/>' +
+      '<path d="M-8 -8 C0 -11 10 -10 14 -5 C10 -5 2 -7 -8 -4Z" fill="#ecadc0"/></g>';
+  }
   /* voorhuid: bij een slappe penis over de eikel, bij een erectie teruggeschoven */
   var vh = o.terug != null ? lerp(P.eikel * 0.55, -P.eikel * 0.9, o.terug) : lerp(P.eikel * 0.55, P.eikel * 0.05, P.e), m = pts[n - 3], vx2 = m.x + m.tx * vh, vy2 = m.y + m.ty * vh;
   var vhd = 'M' + f1(m.x - m.tx * 6) + ' ' + f1(m.y - m.ty * 6) + ' L' + f1(vx2) + ' ' + f1(vy2);
-  s += '<g class="vp-p-voorhuid"><path d="' + vhd + '" stroke="' + K.huidRand + '" stroke-width="' + f1(w + 6) + '" fill="none"/><path d="' + vhd + '" stroke="#f0c6ad" stroke-width="' + f1(w + 2) + '" fill="none"/></g>';
+  if (o.buiten) s += '<g class="vp-p-voorhuid"><path d="' + vhd + '" stroke="' + K.huidRand + '" stroke-width="' + f1(w + 6) + '" fill="none"/><path d="' + vhd + '" stroke="#f0c6ad" stroke-width="' + f1(w + 2) + '" fill="none"/></g>';
+  else {
+    var vhEind = pts[n - 3];
+    /* Volg de gebogen huidrand. Bij een erectie blijft de eikel vrij. */
+    var vhRand = lijnDoor(pts, w * 0.48, n - 6, n - 3);
+    if (P.e < 1) vhRand += ' L' + f1(lerp(vhEind.x + vhEind.nx * w * 0.48, gx + tip.nx * w * 0.44, 1 - P.e)) + ' ' + f1(lerp(vhEind.y + vhEind.ny * w * 0.48, gy + tip.ny * w * 0.44, 1 - P.e));
+    s += '<g class="vp-p-voorhuid"><path d="' + vhRand + '" stroke="#a8735c" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '<path d="' + vhRand + '" stroke="#f2cdb6" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>';
+  }
   /* plasbuis */
   var pb = PLASBUIS_IN + ' ' + lijnDoor(pts, -w * 0.24, 1, n).replace(/^M/, 'L') + ' L' + f1(tip.x + tip.tx * (P.eikel * 0.9) - w * 0.1 * tip.nx) + ' ' + f1(tip.y + tip.ty * (P.eikel * 0.9) - w * 0.1 * tip.ny);
   if (!o.buiten) s += '<g class="vp-p-plasbuis"><path d="' + pb + '" stroke="#b39436" stroke-width="6.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="' + pb + '" stroke="' + K.plasbuis + '" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>';
@@ -277,16 +293,42 @@ function penisPunten(P) {
     voorhuid: {x: v.x + v.nx * (w * 0.5 + 1), y: v.y + v.ny * (w * 0.5 + 1)}
   };
 }
-function balzakSvg() {
-  /* balzak: zak van huid met rimpels, hangt achter de penis */
+/* Balzak en organen in één zijdoorsnede. Dezelfde contouren voor beeld en klikvlakken.
+   Het andere exemplaar ligt achter het snijvlak en is daarom niet getekend. */
+var BALZAK_M = 'M351 327 C370 322 388 326 410 325 C420 324 429 322 437 318 C438 339 431 352 443 376 C458 409 454 438 435 459 C421 475 395 480 373 471 C348 462 337 439 338 412 C339 382 349 358 351 327 Z';
+var TEELBAL_M = 'M363 410 C367 390 381 379 396 381 C412 383 421 399 419 418 C417 439 408 452 391 454 C373 456 360 438 363 410 Z';
+var BIJBAL_M = 'M382 381 C391 373 408 374 418 385 C429 398 430 415 427 432 C425 444 421 452 411 453 C408 452 408 449 412 444 C418 435 422 417 419 405 C417 392 409 382 398 382 C392 381 388 384 384 386 Z';
+function balzakDoorsnedeSvg() {
+  return '<g class="vp-p-balzak"><path d="' + BALZAK_M + '" fill="#edc5a0"/>' +
+    '<path d="M351 337 C347 368 339 382 338 412 C337 439 348 462 373 471 C395 480 421 475 435 459 C454 438 458 409 443 376 C435 361 433 349 435 339" fill="none" stroke="#925239" stroke-width="2.2" stroke-linecap="round"/>' +
+    '<path d="M351 351 C347 368 341 394 341 415 C341 440 351 458 373 468 C394 477 420 471 433 456 C451 436 451 408 442 385 C447 417 440 443 423 457 C403 474 367 464 354 443 C344 426 344 386 351 351Z" fill="#be7855" opacity=".6"/>' +
+    '<path d="M357 405 C359 383 374 369 395 368 C415 366 433 379 440 402 C448 427 437 450 414 462 C392 472 371 461 362 447 C355 437 353 421 357 405Z" fill="#f3c9a7" stroke="#9e684e" stroke-width="1.3"/>' +
+    '<path d="M344 400 q4 -4 9 -3 M343 414 q4 -4 9 -3 M346 441 q3 -4 8 -4 M356 457 q3 -4 8 -4 M428 456 q6 -1 9 -5" fill="none" stroke="#965d44" stroke-width="1.1" stroke-linecap="round" opacity=".7"/></g>' +
+    '<g class="vp-p-teelbal"><path d="' + TEELBAL_M + '" fill="#bcb6db" stroke="#655582" stroke-width="1.9"/>' +
+    '<path d="M370 409 C372 393 383 384 394 386 C406 388 412 400 410 412 C410 427 405 438 393 441 C378 444 367 431 370 409Z" fill="#e1dcf0"/>' +
+    '<path d="M366 421 C369 437 378 448 391 448 C401 448 410 440 415 428" stroke="#8774a4" stroke-width="2" fill="none" stroke-linecap="round"/></g>' +
+    '<g class="vp-p-bijbal"><path d="' + BIJBAL_M + '" fill="#7570ba" stroke="#49417f" stroke-width="1.8"/>' +
+    '<path d="M389 380 C403 376 414 383 421 396 C427 410 426 427 421 439" stroke="#b6a9dc" stroke-width="1.7" fill="none" stroke-linecap="round"/></g>';
+}
+/* Het intacte uitwendige beeld in de condoomanimatie blijft zoals het was. */
+function balzakUitwendigSvg() {
   var zak = 'M352 330 C340 356 334 400 342 432 C350 466 380 480 404 476 C432 472 452 448 452 414 C452 380 444 352 430 334 C410 318 372 316 352 330 Z';
   var s = '<g class="vp-p-balzak"><path d="' + zak + '" fill="#efc3ab" stroke="' + K.huidRand + '" stroke-width="2"/>';
   [[348, 372, 10], [345, 402, 12], [350, 436, 12], [364, 462, 10], [444, 380, -10], [448, 412, -11], [440, 446, -11], [420, 468, -9]].forEach(function (r) {
     s += '<path d="M' + r[0] + ' ' + r[1] + ' q' + f1(r[2] * 0.6) + ' -3 ' + r[2] + ' 1 q' + f1(r[2] * 0.4) + ' 3 ' + f1(r[2] * 0.8) + ' -1" stroke="' + K.huidRand + '" stroke-width="1.3" fill="none" opacity=".5"/>';
   });
-  /* opengeknipt venster: hier kijk je naar binnen */
-  s += '<ellipse cx="402" cy="414" rx="47" ry="48" fill="#f6e4d8" stroke="' + K.huidRand + '" stroke-width="1.2" stroke-dasharray="4 3"/></g>';
-  return s;
+  return s + '</g>';
+}
+function bekkenManSvg() {
+  /* Gedempte achtergrond: buikwand, weefsel van het bekken en endeldarm
+     geven oriëntatie en vormen geen antwoordopties in deze schematische plaat. */
+  return '<g aria-hidden="true">' +
+    '<path d="M244 44 H516 C548 105 558 191 541 250 C527 300 501 322 462 331 C443 336 441 350 439 365 C417 339 383 329 351 334 C351 320 344 308 329 307 C314 306 303 311 293 321 C297 305 305 292 315 283 C284 257 258 211 247 160 C237 114 237 72 244 44Z" fill="#edc5a0"/>' +
+    '<path d="M274 44 H499 C529 104 540 174 528 226 C522 261 498 296 465 305 C442 310 419 306 401 322 C380 316 361 319 351 324 C345 308 334 295 320 286 C284 250 262 197 256 141 C252 106 262 60 274 44Z" fill="#f7dfb9"/>' +
+    '<path d="M244 44 C239 93 237 120 247 160 C258 211 284 257 315 283 C305 292 297 305 293 321 M516 44 C548 105 558 191 541 250 C527 300 501 322 462 331 C443 336 441 350 439 365" fill="none" stroke="#ad795b" stroke-width="2"/>' +
+    '<path d="M254 44 C249 90 246 123 256 160 C268 205 283 243 311 272" fill="none" stroke="#d99476" stroke-width="7" stroke-linecap="round" opacity=".78"/>' +
+    '<path d="M489 111 C509 120 522 146 521 177 C520 199 513 215 508 236 C501 265 485 279 471 295 C460 307 455 312 450 314 C455 298 465 283 472 270 C489 240 488 211 489 195 C493 161 476 140 477 123 C477 115 483 108 489 111Z" fill="#b4927d" stroke="#9e7a65" stroke-width="1.6"/>' +
+    '<path d="M491 127 C504 146 510 162 507 184 C504 210 501 235 488 256 C481 269 467 288 459 303" fill="none" stroke="#896a59" stroke-width="6" stroke-linecap="round" opacity=".65"/></g>';
 }
 function zaadblaasjeSvg() {
   /* een langwerpige, kronkelige klier met bobbels */
@@ -305,20 +347,17 @@ function manSvg(opt) {
   opt = opt || {};
   var e = opt.e != null ? opt.e : (opt.erectie ? 1 : 0);
   var s = '';
-  /* lichaamscontour */
-  s += '<path d="M250 40 C236 130 252 222 318 290 M560 40 C584 150 566 276 500 330 C478 346 452 352 430 352" fill="none" stroke="#c9cfdb" stroke-width="2" stroke-dasharray="6 6"/>';
-  /* schaambeen */
-  s += '<g class="vp-p-schaambeen"><rect x="282" y="198" width="38" height="78" rx="18" transform="rotate(-24 301 237)" fill="' + K.bot + '" stroke="' + K.botRand + '" stroke-width="2"/></g>';
-  /* blaas */
-  s += '<g class="vp-p-blaas"><ellipse cx="398" cy="164" rx="60" ry="52" fill="' + K.blaas + '" stroke="' + K.blaasRand + '" stroke-width="2"/></g>';
+  s += bekkenManSvg();
+  /* Schaambeen, blaas en prostaat blijven op hun plaats ten opzichte van de bewegende penis. */
+  s += '<g class="vp-p-schaambeen"><rect x="282" y="198" width="38" height="78" rx="18" transform="rotate(-24 301 237)" fill="#fff1cd" stroke="#b69770" stroke-width="2"/></g>';
+  s += '<g class="vp-p-blaas"><ellipse cx="398" cy="164" rx="60" ry="52" fill="#dea748" stroke="#9c7027" stroke-width="2"/>' +
+    '<path d="M344 161 C344 135 367 119 398 119 C429 119 449 134 452 159 C454 184 436 197 407 208 L400 215 L393 208 C366 204 344 190 344 161Z" fill="#f8d875"/></g>';
   s += zaadblaasjeSvg();
-  /* prostaat */
-  s += '<g class="vp-p-prostaat"><path d="M370 246 C372 228 432 226 436 246 C440 268 420 280 402 280 C384 280 368 266 370 246 Z" fill="' + K.prostaat + '" stroke="' + K.prostaatRand + '" stroke-width="2"/></g>';
-  /* balzak met daarin teelbal en bijbal */
-  s += balzakSvg();
-  s += '<g class="vp-p-teelbal"><ellipse cx="392" cy="418" rx="25" ry="32" fill="' + K.teelbal + '" stroke="' + K.eierstokRand + '" stroke-width="2"/>' +
-    '<path d="M380 402 q8 -6 14 2 q6 8 -2 14 q-8 6 -2 14 M384 422 q6 4 12 -2" stroke="#d4a978" stroke-width="1.5" fill="none"/></g>';
-  s += '<g class="vp-p-bijbal"><path d="M408 388 C436 394 438 442 414 452 C424 432 424 402 408 388 Z" fill="' + K.bijbal + '" stroke="' + K.eierstokRand + '" stroke-width="1.6"/></g>';
+  s += '<g class="vp-p-prostaat"><path d="M370 246 C372 228 432 226 436 246 C440 268 420 280 402 280 C384 280 368 266 370 246 Z" fill="#bc8abc" stroke="#744875" stroke-width="2"/>' +
+    '<path d="M377 244 C385 235 414 233 428 242 C424 247 414 245 404 251 C391 259 384 256 377 251Z" fill="#d5aed2"/></g>';
+  s += balzakDoorsnedeSvg();
+  /* Korte afvoergang van zaadblaasje naar prostaat, visuele context voor de animatie. */
+  s += '<path d="M491 246 C471 246 456 234 443 237 C435 239 426 244 418 248 L402 262 L400 272" fill="none" stroke="#725886" stroke-width="2.8" stroke-linecap="round"/>';
   /* zaadleider (achter de penis langs) */
   s += '<g class="vp-p-zaadleider"><path d="' + ZAADLEIDER + '" stroke="#34508f" stroke-width="7" fill="none" stroke-linecap="round"/><path d="' + ZAADLEIDER + '" stroke="' + K.zaadleider + '" stroke-width="4" fill="none" stroke-linecap="round"/></g>';
   /* penis */
@@ -328,7 +367,7 @@ function manSvg(opt) {
 var MAN_DELEN = {
   teelbal: {naam: 'teelbal', tekst: 'Vanaf de puberteit maken de teelballen (zaadballen) elke dag miljoenen zaadcellen. Ze maken ook mannelijke geslachtshormonen, zoals testosteron.'},
   bijbal: {naam: 'bijbal', tekst: 'Ligt tegen de teelbal aan. Hier worden de zaadcellen tijdelijk bewaard tot een zaadlozing.'},
-  balzak: {naam: 'balzak', tekst: 'Huidzak met de twee teelballen. De balzak hangt buiten het lichaam. Daar is het iets koeler, en dat is beter voor het maken van zaadcellen. In de tekening is een stukje weggeknipt, zodat je de teelbal ziet.'},
+  balzak: {naam: 'balzak', tekst: 'Huidzak met de twee teelballen. De balzak hangt buiten het lichaam. Daar is het iets koeler, en dat is beter voor het maken van zaadcellen. In deze doorsnede zie je één teelbal. De andere ligt erachter.'},
   zaadleider: {naam: 'zaadleider', tekst: 'Een buis van de bijbal naar de plasbuis. Bij een zaadlozing gaan de zaadcellen hierdoor naar de plasbuis.'},
   zaadblaasje: {naam: 'zaadblaasje', tekst: 'Een kronkelige klier achter de blaas. Hij maakt een vocht met suikers. Dat geeft de zaadcellen energie om te zwemmen.'},
   prostaat: {naam: 'prostaat', tekst: 'Een klier onder de blaas. Hij maakt vocht dat de zaadcellen in leven houdt. Zaadcellen met dit vocht heet sperma.'},
@@ -341,10 +380,10 @@ var MAN_DELEN = {
   schaambeen: {naam: 'schaambeen', tekst: 'Een deel van je bekken. Het hoort niet bij de voortplantingsorganen, maar helpt je om je te oriënteren in de tekening.'}
 };
 /* namen links: hoogte verschilt bij slap (0) en stijf (1) */
-var MAN_LINKS = {zaadleider: [110, 110], schaambeen: [200, 170], zwellichaam: [290, 214], plasbuis: [334, 258], voorhuid: [400, 330], eikel: [446, 372]};
+var MAN_LINKS = {zaadleider: [110, 110], schaambeen: [200, 170], zwellichaam: [290, 282], plasbuis: [334, 310], voorhuid: [400, 253], eikel: [446, 221]};
 function manLbl(id, e, P) {
   var pp = penisPunten(P), D = MAN_DELEN[id];
-  var vast = {zaadleider: [318, 170], schaambeen: [296, 236], blaas: [430, 128], zaadblaasje: [480, 206], prostaat: [430, 254], bijbal: [430, 412], teelbal: [400, 434], balzak: [440, 466]};
+  var vast = {zaadleider: [318, 170], schaambeen: [296, 236], blaas: [430, 128], zaadblaasje: [480, 206], prostaat: [430, 254], bijbal: [423, 401], teelbal: [394, 423], balzak: [432, 458]};
   var doel = pp[id] ? [pp[id].x, pp[id].y] : vast[id];
   if (MAN_LINKS[id]) return lbl(134, lerp(MAN_LINKS[id][0], MAN_LINKS[id][1], P.e), D.naam, 'end', doel[0], doel[1]);
   var rechts = {blaas: 78, zaadblaasje: 196, prostaat: 268, penis: 330, bijbal: 404, teelbal: 440, balzak: 472};
@@ -358,18 +397,18 @@ function manLabels(e) {
 function manHits(e) {
   var h = '', P = penisVorm(e), n = P.pts.length - 1, w = P.dik, pts = P.pts, t = pts[n];
   function v(id, inhoud) { h += '<g class="vp-hit" data-id="' + id + '">' + inhoud + '</g>'; }
-  v('balzak', '<path d="M352 330 C340 356 334 400 342 432 C350 466 380 480 404 476 C432 472 452 448 452 414 C452 380 444 352 430 334 C410 318 372 316 352 330 Z" class="vp-hitvlak"/>');
+  v('balzak', '<path d="' + BALZAK_M + '" class="vp-hitvlak"/>');
   v('penis', '<path d="' + lijnDoor(pts, 0, 0, n - 2) + '" stroke="#000" stroke-width="' + f1(w) + '" fill="none" opacity="0"/>');
   v('blaas', '<ellipse cx="398" cy="164" rx="60" ry="52" class="vp-hitvlak"/>');
   v('schaambeen', '<rect x="282" y="198" width="38" height="78" rx="18" transform="rotate(-24 301 237)" class="vp-hitvlak"/>');
   v('zaadblaasje', '<ellipse cx="470" cy="212" rx="18" ry="46" transform="rotate(-30 470 212)" class="vp-hitvlak"/>');
   v('prostaat', '<ellipse cx="403" cy="254" rx="34" ry="26" class="vp-hitvlak"/>');
-  v('teelbal', '<ellipse cx="392" cy="418" rx="25" ry="32" class="vp-hitvlak"/>');
-  v('bijbal', '<path d="M408 388 C436 394 438 442 414 452 C424 432 424 402 408 388 Z" class="vp-hitvlak"/>');
+  v('teelbal', '<path d="' + TEELBAL_M + '" class="vp-hitvlak"/>');
+  v('bijbal', '<path d="' + BIJBAL_M + '" class="vp-hitvlak"/>');
   v('zwellichaam', '<path d="' + lijnDoor(pts, w * 0.16, 1, n - 3) + '" stroke="#000" stroke-width="' + f1(w * 0.42) + '" fill="none" opacity="0"/>');
   v('eikel', '<circle cx="' + f1(t.x) + '" cy="' + f1(t.y) + '" r="' + f1(P.eikel) + '" class="vp-hitvlak"/>');
   v('voorhuid', '<circle cx="' + f1(pts[n - 3].x) + '" cy="' + f1(pts[n - 3].y) + '" r="' + f1(w * 0.55) + '" class="vp-hitvlak"/>');
-  v('plasbuis', '<path d="' + PLASBUIS_IN + '" class="vp-hitlijn"/>');
+  v('plasbuis', '<path d="' + penisSvg(e).plasbuis + '" class="vp-hitlijn" style="stroke-width:9"/><path d="' + PLASBUIS_IN + '" class="vp-hitlijn"/>');
   v('zaadleider', '<path d="' + ZAADLEIDER + '" class="vp-hitlijn"/>');
   return h;
 }
@@ -1436,7 +1475,7 @@ F.verzorging = function (opt) {
 F.condoom = function (opt) {
   opt = opt || {};
   var s = svgOpen('140 100 380 380', 'Animatie in stappen: een condoom omdoen bij een stijve penis.', 'vp-plaat');
-  s += '<g class="vp-penis"></g>' + LIJF_M + balzakSvg().replace(/<ellipse cx="402" cy="414"[^>]*\/>/, '') + '<g class="vp-cond"></g><g class="vp-pak"></g>';
+  s += '<g class="vp-penis"></g>' + LIJF_M + balzakUitwendigSvg() + '<g class="vp-cond"></g><g class="vp-pak"></g>';
   s += '</svg>';
   var STAP = [
     [0, 'Doe het condoom om zodra de penis stijf is, en vóór de penis de vagina aanraakt.'],
