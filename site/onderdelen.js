@@ -119,7 +119,8 @@ window.VAKKEN = [
     { id: "zinsdelen", naam: "Zinsdelen", icoon: "boek" },
     { id: "werkwoordspelling", naam: "Werkwoordspelling", icoon: "boek" },
     { id: "spelling", naam: "Spelling", icoon: "boek" },
-    { id: "formuleren", naam: "Formuleren", icoon: "boek" }
+    { id: "formuleren", naam: "Formuleren", icoon: "boek" },
+    { id: "stijl", naam: "Woorden en stijl", icoon: "boek" }
   ]},
   { id: "engels", naam: "Engels", kleur: "#be185d", onderwerpen: [
     { id: "grammatica", naam: "Grammatica", icoon: "boek" },
@@ -214,14 +215,6 @@ window.ONDERDELEN = [
 
   {
     vak: "nederlands", onderwerp: "lezen",
-    titel: "Stijlfiguren in gedichten", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
-    tekst: "De zonne lacht, hemel en hel: zoek beeldspraak en stijlfiguren in echte oude gedichten. In moderne spelling, met het origineel ernaast.",
-    plaatje: "img/stijlfiguren-in-gedichten.jpg",
-    bestand: "nederlands/stijlfiguren-in-gedichten/index.html"
-  },
-
-  {
-    vak: "nederlands", onderwerp: "lezen",
     titel: "Tekstverbanden", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
     tekst: "Daardoor of want, maar of dus? Herken tekstverbanden aan signaalwoorden en zoek de hoofd- en bijzaken in een tekst.",
     plaatje: "img/tekstverbanden.jpg",
@@ -301,6 +294,30 @@ window.ONDERDELEN = [
   },
 
   {
+    vak: "nederlands", onderwerp: "woordsoorten",
+    titel: "Soorten werkwoorden", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Ik ben moe, ik ben gevallen, ik ben thuis: zelfstandig, hulp- of koppelwerkwoord? Leerjaar 2.",
+    plaatje: "img/nederlands-soorten-werkwoorden.jpg",
+    bestand: "nederlands/spelling/soorten-werkwoorden.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "woordsoorten",
+    titel: "Aanwijzend en vragend voornaamwoord", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Deze, die, zulke · wie, wat, welke: wijs aan of stel een vraag. Leerjaar 2.",
+    plaatje: "img/nederlands-aanwijzend-vragend.jpg",
+    bestand: "nederlands/spelling/aanwijzend-vragend.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "woordsoorten",
+    titel: "Betrekkelijk voornaamwoord", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "De fiets die ik kreeg, het boek dat ik lees: herken het betrekkelijk voornaamwoord. Leerjaar 2.",
+    plaatje: "img/nederlands-betrekkelijk-voornaamwoord.jpg",
+    bestand: "nederlands/spelling/betrekkelijk-voornaamwoord.html"
+  },
+
+  {
     vak: "nederlands", onderwerp: "zinsdelen",
     titel: "Persoonsvorm", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
     tekst: "Zoek de persoonsvorm in echte zinnen met de tijdproef. Met uitleg, hints en drie niveaus.",
@@ -341,11 +358,43 @@ window.ONDERDELEN = [
   },
 
   {
-    vak: "nederlands", onderwerp: "spelling",
-    titel: "Spelling en formuleren: alles", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
-    tekst: "Alle onderdelen van spelling, werkwoordspelling en formuleren in één lab: kies een onderdeel, bekijk de uitleg en oefen in drie stappen.",
-    plaatje: "img/nederlands-spelling.jpg",
-    bestand: "nederlands/spelling/index.html"
+    vak: "nederlands", onderwerp: "zinsdelen",
+    titel: "Naamwoordelijk gezegde", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "De soep is heet, zij wordt dokter: koppelwerkwoord plus naamwoordelijk deel. Leerjaar 2, vooral havo.",
+    plaatje: "img/nederlands-naamwoordelijk-gezegde.jpg",
+    bestand: "nederlands/spelling/naamwoordelijk-gezegde.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "zinsdelen",
+    titel: "Bijvoeglijke bepaling", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "De oude dirigent, de trein naar Utrecht: zoek de bijvoeglijke bepaling en de kern. Leerjaar 2.",
+    plaatje: "img/nederlands-bijvoeglijke-bepaling.jpg",
+    bestand: "nederlands/spelling/bijvoeglijke-bepaling.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "zinsdelen",
+    titel: "Samengestelde zin", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Ik blijf thuis omdat het regent: zoek de bijzin en oefen want of omdat. Leerjaar 2.",
+    plaatje: "img/nederlands-samengestelde-zin.jpg",
+    bestand: "nederlands/spelling/samengestelde-zin.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "zinsdelen",
+    titel: "Bijvoeglijke bijzin", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "De hond die blaft: zoek de bijvoeglijke bijzin en het woord waar hij bij hoort. Leerjaar 2.",
+    plaatje: "img/nederlands-bijvoeglijke-bijzin.jpg",
+    bestand: "nederlands/spelling/bijvoeglijke-bijzin.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "zinsdelen",
+    titel: "Zinsdeelzinnen", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Wie het eerst komt, mag kiezen: is de bijzin een ow-zin, lv-zin, mv-zin of bwb-zin? Leerjaar 2, vooral havo.",
+    plaatje: "img/nederlands-zinsdeelzinnen.jpg",
+    bestand: "nederlands/spelling/zinsdeelzinnen.html"
   },
 
   {
@@ -438,6 +487,14 @@ window.ONDERDELEN = [
 
   {
     vak: "nederlands", onderwerp: "spelling",
+    titel: "Spelling, grammatica en stijl: alles", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Alle onderdelen van spelling, werkwoordspelling en formuleren in één lab: kies een onderdeel, bekijk de uitleg en oefen in drie stappen.",
+    plaatje: "img/nederlands-spelling.jpg",
+    bestand: "nederlands/spelling/index.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "spelling",
     titel: "Laatste letter: d of t", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
     tekst: "Paard of olifant? Gebruik de verlengproef om te horen of je een d of een t schrijft.",
     plaatje: "img/nederlands-d-of-t.jpg",
@@ -462,7 +519,7 @@ window.ONDERDELEN = [
 
   {
     vak: "nederlands", onderwerp: "spelling",
-    titel: "Bijvoeglijk naamwoord", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Bijvoeglijk naamwoord spellen", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
     tekst: "Lieve, grijze, frisse, zure: oefen de lange vorm van het bijvoeglijk naamwoord.",
     plaatje: "img/nederlands-bijvoeglijk-naamwoord.jpg",
     bestand: "nederlands/spelling/bijvoeglijk-naamwoord.html"
@@ -482,126 +539,6 @@ window.ONDERDELEN = [
     tekst: "Waar komt de komma? Wanneer een dubbele punt of aanhalingstekens? Leerjaar 2.",
     plaatje: "img/nederlands-leestekens.jpg",
     bestand: "nederlands/spelling/leestekens.html"
-  },
-
-  {
-    vak: "nederlands", onderwerp: "spelling",
-    titel: "Soorten werkwoorden", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
-    tekst: "Ik ben moe, ik ben gevallen, ik ben thuis: zelfstandig, hulp- of koppelwerkwoord? Leerjaar 2.",
-    plaatje: "img/nederlands-soorten-werkwoorden.jpg",
-    bestand: "nederlands/spelling/soorten-werkwoorden.html"
-  },
-
-  {
-    vak: "nederlands", onderwerp: "spelling",
-    titel: "Naamwoordelijk gezegde", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
-    tekst: "De soep is heet, zij wordt dokter: koppelwerkwoord plus naamwoordelijk deel. Leerjaar 2, vooral havo.",
-    plaatje: "img/nederlands-naamwoordelijk-gezegde.jpg",
-    bestand: "nederlands/spelling/naamwoordelijk-gezegde.html"
-  },
-
-  {
-    vak: "nederlands", onderwerp: "spelling",
-    titel: "Samengestelde zin", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
-    tekst: "Ik blijf thuis omdat het regent: zoek de bijzin en oefen want of omdat. Leerjaar 2.",
-    plaatje: "img/nederlands-samengestelde-zin.jpg",
-    bestand: "nederlands/spelling/samengestelde-zin.html"
-  },
-
-  {
-    vak: "nederlands", onderwerp: "spelling",
-    titel: "Betrekkelijk voornaamwoord", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
-    tekst: "De fiets die ik kreeg, het boek dat ik lees: herken het betrekkelijk voornaamwoord. Leerjaar 2.",
-    plaatje: "img/nederlands-betrekkelijk-voornaamwoord.jpg",
-    bestand: "nederlands/spelling/betrekkelijk-voornaamwoord.html"
-  },
-
-  {
-    vak: "nederlands", onderwerp: "spelling",
-    titel: "Woordvorming", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
-    tekst: "Zonnebril of schoonheid: samenstelling of afleiding? Oefen morfemen, voor- en achtervoegsels. Leerjaar 2.",
-    plaatje: "img/nederlands-woordvorming.jpg",
-    bestand: "nederlands/spelling/woordvorming.html"
-  },
-
-  {
-    vak: "nederlands", onderwerp: "spelling",
-    titel: "Beeldspraak", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
-    tekst: "Sterk als een beer, de zon lacht: herken vergelijking, metafoor en personificatie. Leerjaar 2.",
-    plaatje: "img/nederlands-beeldspraak.jpg",
-    bestand: "nederlands/spelling/beeldspraak.html"
-  },
-
-  {
-    vak: "nederlands", onderwerp: "spelling",
-    titel: "Stijlfiguren", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
-    tekst: "Opsomming, drieslag, climax, overdrijving en tegenstelling herkennen. Leerjaar 2.",
-    plaatje: "img/nederlands-stijlfiguren.jpg",
-    bestand: "nederlands/spelling/stijlfiguren.html"
-  },
-
-  {
-    vak: "nederlands", onderwerp: "spelling",
-    titel: "Nieuwe taal", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
-    tekst: "Houdoe, doekoe, cringe en groepsapp: herken dialect, jongerentaal, straattaal en nieuwe woorden. Leerjaar 2.",
-    plaatje: "img/nederlands-nieuwe-taal.jpg",
-    bestand: "nederlands/spelling/nieuwe-taal.html"
-  },
-
-  {
-    vak: "nederlands", onderwerp: "spelling",
-    titel: "Stijlfouten", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
-    tekst: "Een ronde bal, blij en verheugd, kost duur: pleonasme, tautologie of contaminatie? Leerjaar 2.",
-    plaatje: "img/nederlands-stijlfouten.jpg",
-    bestand: "nederlands/spelling/stijlfouten.html"
-  },
-
-  {
-    vak: "nederlands", onderwerp: "formuleren",
-    titel: "Zinsopbouw en zinslengte", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
-    tekst: "OPA, APO, POA of PA? Enkelvoudig of samengesteld? Varieer in je zinnen. Leerjaar 2.",
-    plaatje: "img/nederlands-zinsopbouw.jpg",
-    bestand: "nederlands/spelling/zinsopbouw.html"
-  },
-
-  {
-    vak: "nederlands", onderwerp: "formuleren",
-    titel: "Beter formuleren", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
-    tekst: "Synoniemen, voorbeelden en woorden die bij elkaar horen: schrijf prettig leesbare zinnen. Leerjaar 2.",
-    plaatje: "img/nederlands-beter-formuleren.jpg",
-    bestand: "nederlands/spelling/beter-formuleren.html"
-  },
-
-  {
-    vak: "nederlands", onderwerp: "woordsoorten",
-    titel: "Aanwijzend en vragend voornaamwoord", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
-    tekst: "Deze, die, zulke · wie, wat, welke: wijs aan of stel een vraag. Leerjaar 2.",
-    plaatje: "img/nederlands-aanwijzend-vragend.jpg",
-    bestand: "nederlands/spelling/aanwijzend-vragend.html"
-  },
-
-  {
-    vak: "nederlands", onderwerp: "zinsdelen",
-    titel: "Bijvoeglijke bepaling", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
-    tekst: "De oude dirigent, de trein naar Utrecht: zoek de bijvoeglijke bepaling en de kern. Leerjaar 2.",
-    plaatje: "img/nederlands-bijvoeglijke-bepaling.jpg",
-    bestand: "nederlands/spelling/bijvoeglijke-bepaling.html"
-  },
-
-  {
-    vak: "nederlands", onderwerp: "zinsdelen",
-    titel: "Zinsdeelzinnen", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
-    tekst: "Wie het eerst komt, mag kiezen: is de bijzin een ow-zin, lv-zin, mv-zin of bwb-zin? Leerjaar 2, vooral havo.",
-    plaatje: "img/nederlands-zinsdeelzinnen.jpg",
-    bestand: "nederlands/spelling/zinsdeelzinnen.html"
-  },
-
-  {
-    vak: "nederlands", onderwerp: "zinsdelen",
-    titel: "Bijvoeglijke bijzin", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
-    tekst: "De hond die blaft: zoek de bijvoeglijke bijzin en het woord waar hij bij hoort. Leerjaar 2.",
-    plaatje: "img/nederlands-bijvoeglijke-bijzin.jpg",
-    bestand: "nederlands/spelling/bijvoeglijke-bijzin.html"
   },
 
   {
@@ -666,6 +603,70 @@ window.ONDERDELEN = [
     tekst: "Van kort antwoord naar volledige zin: met een onderwerp en een persoonsvorm.",
     plaatje: "img/nederlands-volledige-zinnen.jpg",
     bestand: "nederlands/spelling/volledige-zinnen.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "formuleren",
+    titel: "Zinsopbouw en zinslengte", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "OPA, APO, POA of PA? Enkelvoudig of samengesteld? Varieer in je zinnen. Leerjaar 2.",
+    plaatje: "img/nederlands-zinsopbouw.jpg",
+    bestand: "nederlands/spelling/zinsopbouw.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "formuleren",
+    titel: "Beter formuleren", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Synoniemen, voorbeelden en woorden die bij elkaar horen: schrijf prettig leesbare zinnen. Leerjaar 2.",
+    plaatje: "img/nederlands-beter-formuleren.jpg",
+    bestand: "nederlands/spelling/beter-formuleren.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "stijl",
+    titel: "Woordvorming", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Zonnebril of schoonheid: samenstelling of afleiding? Oefen morfemen, voor- en achtervoegsels. Leerjaar 2.",
+    plaatje: "img/nederlands-woordvorming.jpg",
+    bestand: "nederlands/spelling/woordvorming.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "stijl",
+    titel: "Nieuwe taal", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Houdoe, doekoe, cringe en groepsapp: herken dialect, jongerentaal, straattaal en nieuwe woorden. Leerjaar 2.",
+    plaatje: "img/nederlands-nieuwe-taal.jpg",
+    bestand: "nederlands/spelling/nieuwe-taal.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "stijl",
+    titel: "Beeldspraak", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Sterk als een beer, de zon lacht: herken vergelijking, metafoor en personificatie. Leerjaar 2.",
+    plaatje: "img/nederlands-beeldspraak.jpg",
+    bestand: "nederlands/spelling/beeldspraak.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "stijl",
+    titel: "Stijlfiguren", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Opsomming, drieslag, climax, overdrijving en tegenstelling herkennen. Leerjaar 2.",
+    plaatje: "img/nederlands-stijlfiguren.jpg",
+    bestand: "nederlands/spelling/stijlfiguren.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "stijl",
+    titel: "Stijlfouten", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Een ronde bal, blij en verheugd, kost duur: pleonasme, tautologie of contaminatie? Leerjaar 2.",
+    plaatje: "img/nederlands-stijlfouten.jpg",
+    bestand: "nederlands/spelling/stijlfouten.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "stijl",
+    titel: "Stijlfiguren in gedichten", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "De zonne lacht, hemel en hel: zoek beeldspraak en stijlfiguren in echte oude gedichten. In moderne spelling, met het origineel ernaast.",
+    plaatje: "img/stijlfiguren-in-gedichten.jpg",
+    bestand: "nederlands/stijlfiguren-in-gedichten/index.html"
   },
 
   {

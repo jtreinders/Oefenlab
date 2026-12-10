@@ -332,18 +332,33 @@ def main():
 
     geschreven = set()
     uitvoer = os.environ.get("GEWIJZIGD_UITVOER")
-    for poging in range(4):
+    begin = time.monotonic()
+    pogingen = len(PAUZES) + 1
+    for poging in range(pogingen):
+        # Een nieuwe poging leest minder bytes terug, zodat de job binnen 30 minuten blijft.
+        verstreken = time.monotonic() - begin
+        budget = max(60, min(BYTEBUDGET, MAX_DUUR - verstreken - 5 * 60))
         try:
-            verbind_en_publiceer(paramiko, dest, modus, commit, geschreven, vergelijking, BYTEBUDGET)
+            verbind_en_publiceer(paramiko, dest, modus, commit, geschreven, vergelijking, budget)
             if uitvoer:
                 # Voor IndexNow: alleen bestanden die deze run echt heeft vervangen.
                 Path(uitvoer).write_text(''.join(rel + '\n' for rel in sorted(geschreven)))
             return
         except (paramiko.SSHException, OSError, EOFError) as fout:
-            if poging == 3 or not tijdelijk_netwerkprobleem(fout, paramiko):
-                raise SystemExit(f"SFTP mislukt: {type(fout).__name__}; zie diagnoseworkflow.") from None
-            print(f"Tijdelijke verbindingsfout; nieuwe poging {poging + 2}/4.")
-            time.sleep((5, 15, 30)[poging])
+            laatste = poging == pogingen - 1
+            te_laat = time.monotonic() - begin + PAUZES[min(poging, len(PAUZES) - 1)] > MAX_DUUR
+            if laatste or te_laat or not tijdelijk_netwerkprobleem(fout, paramiko):
+                raise SystemExit(f"SFTP mislukt na {poging + 1} poging(en): {type(fout).__name__}; zie diagnoseworkflow.") from None
+            pauze = PAUZES[poging]
+            print(f"Tijdelijke verbindingsfout ({type(fout).__name__}); nieuwe poging {poging + 2}/{pogingen} over {pauze} s.")
+            time.sleep(pauze)
+
+
+# De server van de host is soms enkele minuten onbereikbaar vanaf GitHub.
+# Wacht daarom steeds langer: samen ongeveer 8 minuten pauze, 6 pogingen.
+PAUZES = (15, 30, 60, 120, 240)
+# Stop met nieuwe pogingen als de job (maximaal 30 minuten) anders te lang wordt.
+MAX_DUUR = 25 * 60
 
 
 HULPKANALEN = 5  # Extra SFTP-kanalen voor de grondige vergelijking (alleen lezen).
