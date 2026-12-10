@@ -1470,6 +1470,9 @@ function druppel(x, y, r) { return '<path d="M' + x + ' ' + (y - r * 1.6) + ' C'
 function nee(x, y) { return '<circle cx="' + x + '" cy="' + y + '" r="14" fill="#fff" stroke="#b3261e" stroke-width="3"/><path d="M' + (x - 9) + ' ' + (y + 9) + ' L' + (x + 9) + ' ' + (y - 9) + '" stroke="#b3261e" stroke-width="3"/>'; }
 /* onderbuik en bovenbeen (man, zijaanzicht), dekt de wortel van de penis af */
 /* vrouw van opzij, schematisch (voorkant links) */
+/* Twee nieuwe, zelfstandig getekende vooraanzichten bij ‘Penis wassen’.
+   De meegegeven voorbeelden zijn uitsluitend als vormreferentie gebruikt. */
+var penisVoorNr = 0;
 function penisVooraanzichtSvg() {
   var uid = 'vp-voor-' + (++penisVoorNr);
   var s = svgOpen('0 0 760 473', 'Twee anatomische vooraanzichten van de penis en de balzak in rust. Links bedekt de voorhuid de eikel. Rechts, zonder voorhuid, zie je de ronde rand van de eikel en de opening van de plasbuis. Met een voorhuid: schuif die voorzichtig terug als dat lukt, spoel met lauw water en schuif hem daarna weer naar voren.', 'vp-plaat vp-voor');
@@ -1581,6 +1584,9 @@ function teelballenVoelenSvg() {
     T(501, 382, '→ naar de huisarts', 'start', 'vet');
   return s + '</svg>';
 }
+/* Eigen zijdoorsnede voor tamponinstructie. Voorkant links, onderrug rechts.
+   Beeldreferentie: Tsaitgaist/Sciencia58. De clitoris valt buiten dit vereenvoudigde
+   beeld zodat de ingang en het kanaal van de vagina volledig zichtbaar zijn. */
 function tamponZijSvg() {
   var s = svgOpen('0 0 720 510', 'Zijdoorsnede met de voorkant links. De vagina ligt tussen blaas en endeldarm. De pijl wijst schuin naar achteren, richting de onderrug. De tampon ligt in de vagina, vóór de baarmoederhals. Het touwtje hangt door de vaginale opening naar buiten.', 'vp-plaat vp-tamponzij');
   var voor = 'M202 43 C194 82 195 127 203 161 C211 197 228 235 242 268 C256 299 261 337 257 361 C253 386 242 433 244 504';
