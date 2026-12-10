@@ -100,13 +100,33 @@ const goniometrie = kandidaat('rk.m.038', ['verhouding', 'zijde', 'hoek'], (tier
     gonioBeeld(hoek, { [boven]: teller, [onder]: noemer }, '?'));
 });
 
-const inhoud = kandidaat('rk.m.040', ['cilinder', 'kegel', 'bol'], (tier, variant, trek) => {
+const inhoud = kandidaat('rk.m.040', ['cilinder', 'kegel', 'bol'], (tier, variant, trek, herzien) => {
   const r = trek(2, tier + 5);
   const h = trek(3, 5 + tier * 2);
   const diameter = tier > 2 && trek(0, 1) === 1;
   const bol = variant === 'bol';
   const kegel = variant === 'kegel';
   const formule = bol ? '4/3 × π × straal³' : `${kegel ? '1/3 × ' : ''}π × straal² × hoogte`;
+  if (herzien && tier >= 4) {
+    const straal = bol ? 3 * trek(1, 4) : r;
+    const hoogte = kegel ? 3 * h : h;
+    const piVoud = bol ? 4 * straal ** 3 / 3 : straal ** 2 * hoogte / (kegel ? 3 : 1);
+    if (!bol && tier === 4) {
+      const grondvlak = straal ** 2;
+      const hint = `Deel eerst beide kanten van de vergelijking door π. Deel daarna door ${kegel ? 'een derde van het kwadraat van de straal' : 'het kwadraat van de straal'}.`;
+      return antwoord(variant, `Een ${variant} heeft straal ${straal} cm en inhoud ${piVoud} × π cm³. Gebruik ${formule}. Bereken de hoogte in cm.`,
+        getal('waarde', 'Hoogte in cm', hint), hoogte, hint,
+        `${piVoud} ÷ ${kegel ? '(' + grondvlak + ' ÷ 3)' : grondvlak} = ${hoogte} cm.`);
+    }
+    const liters = bol && tier === 5;
+    const volume = liters ? toon(piVoud / 1000) + ' × π L' : piVoud + ' × π cm³';
+    const gegevenHoogte = bol ? '' : ` en een hoogte van ${hoogte * 10} mm`;
+    const hint = (liters ? 'Zet eerst liter om naar cm³. ' : !bol ? 'Zet eerst millimeter om naar centimeter. ' : '')
+      + 'Deel beide kanten door π. Isoleer de macht van de straal en neem de passende wortel. Verdubbel de straal.';
+    return antwoord(variant, `Een ${variant} heeft inhoud ${volume}${gegevenHoogte}. Gebruik ${formule} met maten in cm. Bereken de diameter in cm.`,
+      getal('waarde', 'Diameter in cm', hint), 2 * straal, hint,
+      `Na omrekenen geldt ${bol ? 'straal³' : 'straal²'} = ${straal ** (bol ? 3 : 2)}. De straal is ${straal} cm en de diameter is ${2 * straal} cm.`);
+  }
   const waarde = rond(Math.PI * (bol ? 4 * r ** 3 / 3 : r ** 2 * h / (kegel ? 3 : 1)));
   const hint = diameter ? 'Halveer eerst de diameter om de straal te krijgen. Gebruik daarna de formule.'
     : 'Vul de straal in. Stel het afronden uit tot het einde van de berekening.';

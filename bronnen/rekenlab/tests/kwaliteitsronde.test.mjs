@@ -360,3 +360,28 @@ test('Bij dezelfde gegevens kunnen twee verschillende diagramvormen passen', () 
   assert.equal(check(q,{eerste:'Lijndiagram',tweede:'Tabel'}).correct,true);
   assert.equal(check(q,{eerste:'Lijndiagram',tweede:'Lijndiagram'}).correct,false);
 });
+
+test('Hoekrelaties gebruiken naast de hoeksom ook een verhouding of een verschil', () => {
+  for (const tier of [4,5]) for (const variant of ['driehoek','rechte-lijn','rond-punt']) {
+    const q = generate({skillId:'rk.m.028', variant, tier, seed:9});
+    const {hoeklabels} = q.data.meetbeeld;
+    const bekend = hoeklabels.slice(0,-2).map(s => Number(s.replace('°','')));
+    const over = (variant === 'rond-punt' ? 360 : 180) - bekend.reduce((a,b) => a+b,0);
+    const [, n] = q.prompt.match(/is (\d+)(?: keer|° groter)/);
+    const waarde = tier === 4 ? over/(1+Number(n)) : (over-Number(n))/2;
+    assert.equal(check(q,{waarde}).correct,true);
+  }
+});
+
+test('Inhoud laat ook hoogte of diameter terugrekenen met meerdere eenheden', () => {
+  for (const tier of [4,5]) for (const variant of ['cilinder','kegel','bol']) {
+    const q = generate({skillId:'rk.m.040', variant, tier, seed:9});
+    const [, coefficient, eenheid] = q.prompt.match(/inhoud ([\d,]+) × π (L|cm³)/);
+    const n = Number(coefficient.replace(',','.')) * (eenheid === 'L' ? 1000 : 1);
+    const factor = variant === 'kegel' ? 3 : 1;
+    const getal = tekst => Number(q.prompt.match(tekst)?.[1]);
+    const waarde = tier === 4 && variant !== 'bol' ? factor*n/getal(/straal (\d+) cm/)**2
+      : variant === 'bol' ? 2*Math.cbrt(n*3/4) : 2*Math.sqrt(factor*n/(getal(/hoogte van (\d+) mm/)/10));
+    assert.equal(check(q,{waarde:Math.round(waarde)}).correct,true);
+  }
+});
