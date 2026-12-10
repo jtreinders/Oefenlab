@@ -110,7 +110,8 @@ export function stroomlijn(s,verbindingen,t,v) {
         }).join('')+
         text(symbolen[n.soort]??n.soort,x,y-79)+
         (n.soort==='Productbron'?text(`${s.voorBron} wacht`,x,y+58):n.soort==='Productuitvoer'?text(`${s.uitgangen?.[n.id]??0} gereed`,x,y+58):
-          text(station.stil?'Storing':n.soort==='Buffer'?`${n.items.length}/${n.capaciteit} in buffer`:`${Math.round(n.bezetting*100)}% bezet`,x,y+54));
+          text(station.stil?'Storing':n.soort==='Buffer'?`${n.items.length}/${n.capaciteit} in buffer`:`${Math.round(n.bezetting*100)}% bezet`,
+            x,y+(n.capaciteit===2&&n.soort==='Assemblagestation'?111:n.soort==='Transportband'?73:54)));
     }).join('');
 }
 export function lopendeLijn(p,s,t,v) {
