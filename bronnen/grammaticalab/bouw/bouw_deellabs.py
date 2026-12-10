@@ -44,6 +44,29 @@ DEELLABS = [
      'Oefen het meewerkend voorwerp: zoek het meewerkend voorwerp in echte zinnen, stap voor stap op drie niveaus.'),
 ]
 
+# Grammatica van leerjaar 2: losse taallabs met eigen zinnen in nederlands/spelling/ (gebouwd met bronnen/taallab/bouw.py).
+# Het Grammaticalab heeft alleen enkelvoudige zinnen; deze onderdelen staan daarom niet in de zinnenbank, maar wel in de navigatie.
+LEERJAAR2 = [
+    ('Woordsoorten', [('soorten-werkwoorden', 'Soorten werkwoorden'), ('aanwijzend-vragend', 'Aanwijzend en vragend voornaamwoord'),
+                      ('betrekkelijk-voornaamwoord', 'Betrekkelijk voornaamwoord')]),
+    ('Zinsdelen en zinnen', [('naamwoordelijk-gezegde', 'Naamwoordelijk gezegde'), ('bijvoeglijke-bepaling', 'Bijvoeglijke bepaling'),
+                             ('samengestelde-zin', 'Samengestelde zin'), ('bijvoeglijke-bijzin', 'Bijvoeglijke bijzin'),
+                             ('zinsdeelzinnen', 'Zinsdeelzinnen')]),
+]
+
+
+def leerjaar2_groepen():
+    return ''.join(f'<div><h3>{groep}</h3><ul>' + ''.join(f'<li><a href="../spelling/{b}.html">{t}</a></li>' for b, t in items) + '</ul></div>'
+                   for groep, items in LEERJAAR2)
+
+
+# Dit blok staat met de hand in index.html (Grammatica: alles); bouw_deellabs.py controleert dat het er precies zo staat.
+NAV_INDEX = ('  <nav class="card andere" aria-label="Grammatica van leerjaar 2">\n'
+             '    <h2>Meer grammatica: leerjaar 2</h2>\n'
+             '    <p>Deze onderdelen zijn losse labs met eigen zinnen, ook samengestelde zinnen.</p>\n'
+             f'    <div class="anderegrid">{leerjaar2_groepen()}</div>\n'
+             '  </nav>\n\n')
+
 
 def vervang(tekst, oud, nieuw):
     if tekst.count(oud) != 1:
@@ -73,9 +96,11 @@ def maak(basis, lab):
     nav = ('  <nav class="card andere" aria-label="Andere onderdelen van de grammatica">\n'
            '    <h2>Ander onderdeel oefenen</h2>\n'
            f'    <div class="anderegrid">{"".join(groepen)}</div>\n'
+           '    <h2>Meer grammatica: leerjaar 2</h2>\n'
+           f'    <div class="anderegrid">{leerjaar2_groepen()}</div>\n'
            '    <p><a href="index.html">Alle onderwerpen: Grammatica: alles →</a></p>\n'
            '  </nav>\n\n')
-    t = vervang(t, '  <details class="card docent uitklap">', nav + '  <details class="card docent uitklap">')
+    t = vervang(t, NAV_INDEX, nav)
     t = vervang(t, '<p><b>Opbouw.</b>',
                 f'<p><b>Dit is een klein lab.</b> Het is hetzelfde als <a href="index.html">Grammatica: alles</a>, maar met alleen het onderwerp <i>{titel.lower()}</i>. De voortgang telt in beide mee.</p>\n    <p><b>Opbouw.</b>')
     kop = '<!-- Gebouwd door bronnen/grammaticalab/bouw/bouw_deellabs.py uit index.html. Niet met de hand aanpassen. -->'

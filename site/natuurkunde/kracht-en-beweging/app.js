@@ -43,7 +43,10 @@ const J = E => E >= 100000 ? `${G(E / 1000, 0)} kJ` : `${G(E, E < 10 ? 2 : E < 1
 /* grafiek: series [{naam, kl, pts:[[x,y]], dash}] */
 function grafiek({xnaam, ynaam, xmax, ymax, ymin = 0, series, leeg}) {
   const L = 78, R = 770, B = 186, T = 22;
-  if (leeg) { $('#grafiek').innerHTML = `<text x="400" y="115" text-anchor="middle" class="scenetxt">${leeg}</text>`; return; }
+  if (leeg) { $('#grafiek').innerHTML = `<text x="400" y="115" text-anchor="middle" class="scenetxt">${leeg}</text>`; $('#grafiek').setAttribute('aria-label', `Grafiek: ${leeg}`); return; }
+  // Naam voor schermlezers: wat staat er tegen wat, en waar staat elke lijn nu (LABSTIJL §10).
+  const nu = se => { const lp = se.pts.at(-1); return lp ? `${se.naam} nu ${G(lp[1], 1)} ${ynaam.replace(/^.*\((.*)\)$/, '$1')}` : se.naam; };
+  $('#grafiek').setAttribute('aria-label', `Grafiek van ${ynaam} tegen ${xnaam}: ${series.map(nu).join('; ')}`);
   xmax = Math.max(xmax, 1e-6); ymax = Math.max(ymax, ymin + 1e-6);
   const ys = stap(ymax - ymin, 5); ymax = Math.ceil(ymax / ys) * ys; ymin = Math.floor(ymin / ys) * ys;
   const xs = stap(xmax, 8), X = x => L + x / xmax * (R - L), Y = y => B - (y - ymin) / (ymax - ymin) * (B - T);

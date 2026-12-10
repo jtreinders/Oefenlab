@@ -1,5 +1,6 @@
-/* Alleen Scheidingsmethoden: macro-opstellingen. De signalen voor het
+/* Macro-opstellingen voor Scheidingsmethoden en de onderbouwroute Oplossen. De signalen voor het
    deeltjesbeeld, de ruimteweergave en de genummerde vragen blijven gelijk. */
+const SCHEIDING_MACRO={};
 {
   const glas = '#d9edf5', rand = '#426176', licht = '#faffff', metaal = '#768898';
   const peil = t => Math.max(0, Math.min(1, t || 0));
@@ -55,7 +56,7 @@
       </g>`;
   }
 
-  Object.assign(APP,{
+  Object.assign(SCHEIDING_MACRO,{
     bezinken(o={}) {
       const t=peil(o.t), kleur=o.liq||'#d4b989', bez=o.soort!=='geen'&&o.soort!=='olie', olie=o.soort==='olie';
       const buis=(x,fr)=>`<g transform="translate(${x} 0)">
@@ -208,8 +209,9 @@
       </svg>`;
     },
   });
+  if(window.APP_ID!=='stoffenlab')Object.assign(APP,SCHEIDING_MACRO);
   // Vergroten schuift alleen het beeld; de lopende proef wordt niet herstart.
-  if(typeof document!=='undefined'){
+  if(window.APP_ID!=='stoffenlab'&&typeof document!=='undefined'){
     const view=document.querySelector('#view'), kaart=view.closest('.viewer-card');
     const knop=document.createElement('button');
     knop.id='scheidings-zoom';

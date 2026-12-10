@@ -63,8 +63,10 @@ for aid,(vak,t,sub,desc,nxt) in APPS.items():
   if aid=='scheidingslab':
     link='<a class="leren-link" href="../toetslab/toetslab.html?toets=scheidingslab">Oefentoets Scheidingsmethoden</a>'
     h=h.replace('  </header>',f'    {link}\n  </header>',1)
-  # Alleen het Scheidingslab krijgt de twee gedetailleerde macro-opstellingen.
-  app_js=js + ('\n'+'\n'.join((d/f).read_text() for f in ('scheidingsglas.js','scheidingsproef.js')) if aid=='scheidingslab' else '')
+  # Stoffen onderbouw hergebruikt de proefopstellingen; de tweestapsproef
+  # en vergroting blijven functies van het Scheidingslab.
+  app_js=js + ('\n'+(d/'scheidingsglas.js').read_text() if aid in {'scheidingslab','stoffenlab'} else '')
+  if aid=='scheidingslab': app_js+='\n'+(d/'scheidingsproef.js').read_text()
   if aid=='scheidingslab':
     h=h.replace('</head>', '<style>\n'+(d/'scheidingsglas.css').read_text()+'</style>\n</head>',1)
   h=h.replace('/*JS*/',f'window.APP_ID="{aid}";\nwindow.THREE_URL="@@THREE@@";\n'+(MEDIA if aid=='stoffenlab' else STUB)+app_js)
