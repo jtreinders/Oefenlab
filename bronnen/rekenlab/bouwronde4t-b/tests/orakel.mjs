@@ -60,10 +60,11 @@ function schaal({visual: v, velden}) {
 }
 
 function kans({visual: {uitkomsten}, prompt, velden, variant}) {
+  const losseKleur = prompt.match(/een (groen|blauw) kaartje\?$/);
   let regel;
   if (/\b(?:on)?even is/.test(prompt)) regel = x => x[0] % 2 === Number(prompt.includes('oneven is'));
   else if (/som precies (\d+)/.test(prompt)) regel = x => x[0] + x[1] === Number(prompt.match(/som precies (\d+)/)[1]);
-  else if (prompt.includes('een groen kaartje')) regel = x => x[1] === 'groen';
+  else if (losseKleur) regel = x => x[1] === losseKleur[1];
   else {
     const grens = Number(prompt.match(/(?:dan|boven) (\d+)/)[1]);
     regel = x => x[0] > grens && (!prompt.includes('blauw kaartje') || x[1] === 'blauw');
