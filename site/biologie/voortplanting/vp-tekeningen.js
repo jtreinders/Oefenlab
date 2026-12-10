@@ -338,19 +338,32 @@ function balzakUitwendigSvg() {
   return s + '</g>';
 }
 function bekkenManSvg() {
-  /* Eén huidcontour in plaats van overlappende vormen voor romp en bovenbeen.
-     De orgaantekening en de aanklikbare delen beginnen pas na deze achtergrond. */
-  var buikwand = 'M249 44 C242 77 236 107 240 136 C243 163 253 188 269 212 C283 233 299 248 306 266 C312 282 306 296 298 309';
-  var lies = 'C310 300 322 300 332 306 C344 314 350 326 348 341';
+  /* De buikwand loopt lang door en buigt pas bij het schaambeen naar binnen.
+     De onderrug loopt via een lage, brede bilronding naar het bovenbeen. */
+  var buikwand = 'M246 44 C242 80 243 117 248 145 C254 180 266 206 280 232 C294 258 297 277 293 294 C293 301 299 307 304 309';
+  var lies = 'C316 311 324 307 332 313 C344 321 350 330 348 341';
   var voorkantBeen = 'C346 361 335 386 333 413 C330 453 333 491 334 529';
-  var achterkant = 'M482 529 C481 490 476 447 476 410 C476 377 488 353 508 336 C529 318 548 295 550 267 C553 237 540 218 533 190 C524 151 530 106 510 44';
+  var achterkant = 'M484 529 C483 505 484 477 483 452 C482 432 482 414 492 403 C513 382 539 369 548 342 C558 311 557 275 552 244 C543 199 535 169 534 131 C531 102 525 75 519 44';
+  /* Wervels en heiligbeen schematisch in beeld, maar geen antwoordopties. */
+  var wervels = [
+    'M466 44 H490 Q498 60 510 75 L489 83 Q479 63 466 44Z',
+    'M490 90 Q502 83 514 82 Q521 96 524 109 L505 116 Q500 102 490 90Z',
+    'M506 124 L525 117 Q532 130 533 144 L518 150 Q514 135 506 124Z',
+    'M519 158 L534 151 Q538 163 538 174 L526 181 Q524 170 519 158Z',
+    'M527 188 L539 182 Q543 195 543 205 L532 210 Q531 198 527 188Z',
+    'M533 217 L543 213 Q546 224 545 233 L535 237 Q535 226 533 217Z',
+    'M536 244 L545 240 Q546 257 539 271 L533 275 Q536 262 536 244Z'
+  ];
   return '<g aria-hidden="true"><path class="vp-bovenbeen" d="' + buikwand + ' ' + lies + ' ' + voorkantBeen + ' ' + achterkant.replace(/^M/, 'L') + ' Z" fill="#edc5a0"/>' +
-    '<path d="M397 355 C445 352 485 329 516 300 C494 326 479 342 471 363 C457 397 471 452 482 484 C484 498 478 514 478 529 H461 C462 494 449 475 440 443 C430 403 431 382 437 364 C426 369 413 365 397 355Z" fill="#c9956d" opacity=".39"/>' +
-    '<path d="M275 44 H495 C514 93 515 138 521 179 C526 214 536 242 529 267 C521 295 496 313 470 326 C446 338 410 343 391 345 C369 347 359 336 351 324 C345 308 334 295 320 286 C284 250 262 197 256 141 C252 106 262 60 275 44Z" fill="#f7dfb9"/>' +
-    '<path d="' + buikwand + ' M348 341 ' + voorkantBeen + ' ' + achterkant + '" fill="none" stroke="#ad795b" stroke-width="2" stroke-linecap="round"/>' +
-    '<path d="M258 44 C251 81 245 115 252 144 C260 187 285 219 308 250" fill="none" stroke="#d99476" stroke-width="7" stroke-linecap="round" opacity=".7"/>' +
-    '<path d="M489 111 C509 120 522 146 521 177 C520 199 513 215 508 236 C501 265 485 279 471 295 C460 307 455 312 450 314 C455 298 465 283 472 270 C489 240 488 211 489 195 C493 161 476 140 477 123 C477 115 483 108 489 111Z" fill="#b4927d" stroke="#9e7a65" stroke-width="1.6"/>' +
-    '<path d="M491 127 C504 146 510 162 507 184 C504 210 501 235 488 256 C481 269 467 288 459 303" fill="none" stroke="#896a59" stroke-width="6" stroke-linecap="round" opacity=".65"/></g>';
+    '<path d="M383 352 C441 377 516 343 549 289 C550 333 528 363 495 391 C476 408 474 426 474 452 C473 481 479 505 478 529 H458 C453 483 452 450 453 416 C451 398 437 387 413 378 C398 372 390 362 383 352Z" fill="#c9956d" opacity=".34"/>' +
+    '<path d="M274 44 H502 C518 89 520 132 528 173 C538 219 549 263 534 302 C520 341 480 366 438 368 C408 369 383 358 355 337 C344 318 329 305 313 296 C307 283 308 263 299 246 C283 215 272 182 269 153 C265 112 267 74 274 44Z" fill="#f7dfb9"/>' +
+    '<path d="M276 44 H467 C483 84 485 116 482 154 C480 176 468 193 442 203 C418 212 386 201 358 189 C328 178 297 156 287 124 C281 102 276 72 276 44Z" fill="#e7d8b7"/>' +
+    '<path d="M256 44 H271 C267 82 268 118 277 150 C286 183 301 206 317 221 L305 232 C287 211 272 187 263 157 C251 120 249 83 256 44Z" fill="#d99476" opacity=".76"/>' +
+    '<path d="' + buikwand + ' M348 341 ' + voorkantBeen + ' ' + achterkant + '" fill="none" stroke="#ad795b" stroke-width="1.8" stroke-linecap="round"/>' +
+    '<path d="M457 44 H503 C519 78 532 108 539 153 C546 190 550 231 546 250 C544 267 540 277 528 282 C536 261 534 224 529 198 C519 153 505 107 487 76 C472 73 465 57 457 44Z" fill="#e8c99e"/>' +
+    wervels.map(function (d) { return '<path d="' + d + '" fill="#fff1d2" stroke="#c3a17c" stroke-width="1.25" stroke-linejoin="round"/>'; }).join('') +
+    '<path d="M486 104 C501 106 511 125 508 147 C506 162 498 169 502 184 C517 182 527 194 529 211 C534 245 519 274 498 295 C481 312 465 318 458 333 C453 341 449 342 445 339 C440 322 452 300 467 283 C480 267 484 247 483 231 C483 218 481 208 485 193 C487 176 475 159 469 145 C462 129 467 109 486 104Z" fill="#b38e76" stroke="#a2806a" stroke-width="1.4"/>' +
+    '<path d="M474 120 C481 111 494 115 499 126 C504 138 498 148 490 150 C479 153 469 131 474 120Z M507 195 C528 198 524 232 520 252 C515 277 496 291 479 306 C467 316 460 325 453 331 C456 312 470 299 483 282 C497 264 499 244 497 224 C495 207 498 197 507 195Z" fill="#846857" opacity=".72"/></g>';
 }
 /* Compacte klier tussen blaas en endeldarm, boven de prostaat.
    Eén van beide zaadblaasjes is zichtbaar in deze zijdoorsnede. */
