@@ -241,7 +241,8 @@ function lijnDoor(pts, off, van, tot) {
   for (var k = van; k <= tot; k++) { var p = pts[k]; d += (k === van ? 'M' : ' L') + f1(p.x + p.nx * off) + ' ' + f1(p.y + p.ny * off); }
   return d;
 }
-function penisSvg(e) {
+function penisSvg(e, o) {
+  o = o || {};
   var P = penisVorm(e), pts = P.pts, n = pts.length - 1, w = P.dik, tip = pts[n];
   var kz = 'rgb(' + Math.round(lerp(236, 192, P.kl)) + ',' + Math.round(lerp(182, 44, P.kl)) + ',' + Math.round(lerp(182, 54, P.kl)) + ')';
   var ks = 'rgb(' + Math.round(lerp(240, 205, P.kl)) + ',' + Math.round(lerp(196, 92, P.kl)) + ',' + Math.round(lerp(196, 98, P.kl)) + ')';
@@ -252,17 +253,17 @@ function penisSvg(e) {
   s += '<g class="vp-p-penis"><path d="' + schacht + '" stroke="' + K.huidRand + '" stroke-width="' + f1(w + 4) + '" fill="none" stroke-linecap="round" stroke-linejoin="round"/>' +
     '<path d="' + schacht + '" stroke="' + K.huid + '" stroke-width="' + f1(w) + '" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>';
   /* zwellichamen: twee grote aan de rugkant, één om de plasbuis */
-  s += '<g class="vp-p-zwellichaam"><path d="' + lijnDoor(pts, w * 0.16, 1, n - 3) + '" stroke="' + kz + '" stroke-width="' + f1(w * 0.42) + '" fill="none" stroke-linecap="round"/>' +
+  if (!o.buiten) s += '<g class="vp-p-zwellichaam"><path d="' + lijnDoor(pts, w * 0.16, 1, n - 3) + '" stroke="' + kz + '" stroke-width="' + f1(w * 0.42) + '" fill="none" stroke-linecap="round"/>' +
     '<path d="' + lijnDoor(pts, -w * 0.24, 2, n - 1) + '" stroke="' + ks + '" stroke-width="' + f1(w * 0.26) + '" fill="none" stroke-linecap="round"/></g>';
   /* eikel */
   s += '<g class="vp-p-eikel"><ellipse cx="' + f1(gx) + '" cy="' + f1(gy) + '" rx="' + f1(P.eikel * 1.15) + '" ry="' + f1(w * 0.55) + '" transform="rotate(' + f1(ea) + ' ' + f1(gx) + ' ' + f1(gy) + ')" fill="#e8a5a1" stroke="' + K.huidRand + '" stroke-width="2"/></g>';
   /* voorhuid: bij een slappe penis over de eikel, bij een erectie teruggeschoven */
-  var vh = lerp(P.eikel * 0.55, P.eikel * 0.05, P.e), m = pts[n - 3], vx2 = m.x + m.tx * vh, vy2 = m.y + m.ty * vh;
+  var vh = o.terug != null ? lerp(P.eikel * 0.55, -P.eikel * 0.9, o.terug) : lerp(P.eikel * 0.55, P.eikel * 0.05, P.e), m = pts[n - 3], vx2 = m.x + m.tx * vh, vy2 = m.y + m.ty * vh;
   var vhd = 'M' + f1(m.x - m.tx * 6) + ' ' + f1(m.y - m.ty * 6) + ' L' + f1(vx2) + ' ' + f1(vy2);
   s += '<g class="vp-p-voorhuid"><path d="' + vhd + '" stroke="' + K.huidRand + '" stroke-width="' + f1(w + 6) + '" fill="none"/><path d="' + vhd + '" stroke="#f0c6ad" stroke-width="' + f1(w + 2) + '" fill="none"/></g>';
   /* plasbuis */
   var pb = PLASBUIS_IN + ' ' + lijnDoor(pts, -w * 0.24, 1, n).replace(/^M/, 'L') + ' L' + f1(tip.x + tip.tx * (P.eikel * 0.9) - w * 0.1 * tip.nx) + ' ' + f1(tip.y + tip.ty * (P.eikel * 0.9) - w * 0.1 * tip.ny);
-  s += '<g class="vp-p-plasbuis"><path d="' + pb + '" stroke="#b39436" stroke-width="6.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="' + pb + '" stroke="' + K.plasbuis + '" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>';
+  if (!o.buiten) s += '<g class="vp-p-plasbuis"><path d="' + pb + '" stroke="#b39436" stroke-width="6.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="' + pb + '" stroke="' + K.plasbuis + '" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>';
   return {svg: s, P: P, plasbuis: pb};
 }
 /* punten voor de aanwijslijntjes van de penisdelen */
@@ -1291,6 +1292,226 @@ F.tweeling = function (opt) {
   s += T(190, 280, 'lijken op elkaar als broers', 'middle', 'k') + T(190, 302, 'en zussen', 'middle', 'k');
   s += zc(570, 72) + ei(570, 110) + pijl(570, 140, 570, 168) + klomp(570, 186) + pijl(556, 206, 510, 236) + pijl(584, 206, 630, 236) + klomp(500, 254) + klomp(640, 254);
   s += T(570, 302, 'lijken heel erg op elkaar', 'middle', 'k');
+  s += '</svg>';
+  return {svg: s};
+};
+
+/* ======================================================================
+   12. Je lichaam verzorgen: tekeningen (eigen werk) en twee animaties
+   ====================================================================== */
+function vak2(x, y, w, h, kop, regels, kl) {
+  var s = '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="12" fill="' + (kl || '#fff') + '" stroke="var(--ol-line)" stroke-width="2"/>' + T(x + 16, y + 30, kop, 'start', 'vet');
+  regels.forEach(function (r, i) { s += T(x + 16, y + 58 + i * 24, r, 'start', 'k'); });
+  return s;
+}
+function druppel(x, y, r) { return '<path d="M' + x + ' ' + (y - r * 1.6) + ' C' + (x + r * 0.6) + ' ' + (y - r * 0.6) + ' ' + (x + r) + ' ' + (y - r * 0.1) + ' ' + (x + r) + ' ' + (y + r * 0.3) + ' A' + r + ' ' + r + ' 0 0 1 ' + (x - r) + ' ' + (y + r * 0.3) + ' C' + (x - r) + ' ' + (y - r * 0.1) + ' ' + (x - r * 0.6) + ' ' + (y - r * 0.6) + ' ' + x + ' ' + (y - r * 1.6) + ' Z" fill="#9cc7ee" stroke="#3f78b5" stroke-width="1.6"/>'; }
+function nee(x, y) { return '<circle cx="' + x + '" cy="' + y + '" r="14" fill="#fff" stroke="#b3261e" stroke-width="3"/><path d="M' + (x - 9) + ' ' + (y + 9) + ' L' + (x + 9) + ' ' + (y - 9) + '" stroke="#b3261e" stroke-width="3"/>'; }
+/* onderbuik en bovenbeen (man, zijaanzicht), dekt de wortel van de penis af */
+var LIJF_M = '<path d="M250 40 C236 130 252 222 318 290 L352 330 C372 318 410 320 430 334 L430 352 C452 352 478 346 500 330 C566 276 584 150 560 40 Z" fill="#fcf3ec"/>' +
+  '<path d="M250 40 C236 130 252 222 318 290 M560 40 C584 150 566 276 500 330 C478 346 452 352 430 352" fill="none" stroke="#d6b8a6" stroke-width="2"/>';
+/* vrouw van opzij, schematisch (voorkant links) */
+function vrouwZij() {
+  var s = '';
+  s += '<path d="M150 30 C140 130 150 250 214 330 C236 360 262 384 292 396 M560 30 C590 140 600 270 548 360 C530 390 500 404 470 404" fill="none" stroke="#c9cfdb" stroke-width="2" stroke-dasharray="6 6"/>';
+  s += '<rect x="214" y="260" width="34" height="74" rx="16" transform="rotate(-30 231 297)" fill="' + K.bot + '" stroke="' + K.botRand + '" stroke-width="2"/>';
+  s += '<ellipse cx="282" cy="262" rx="40" ry="34" fill="' + K.blaas + '" stroke="' + K.blaasRand + '" stroke-width="2"/>';
+  s += '<path d="M440 400 C432 330 440 250 470 170 L496 180 C468 256 462 334 470 400 Z" fill="#d9b9a4" stroke="#8a6a55" stroke-width="2"/>';
+  /* vagina: schuin naar achteren omhoog */
+  s += '<path d="M318 394 C340 350 370 300 392 262 L420 276 C398 314 368 362 346 402 Z" fill="' + K.spier + '" stroke="' + K.spierRand + '" stroke-width="2"/>';
+  s += '<path d="M328 398 C350 354 378 308 402 268" stroke="' + K.holte + '" stroke-width="7" fill="none" stroke-linecap="round"/>';
+  /* baarmoeder, naar voren gekanteld over de blaas */
+  s += '<path d="M392 266 C386 236 366 214 340 196 C316 180 300 156 318 136 C336 116 372 130 392 150 C414 172 428 210 420 262 Z" fill="' + K.spier + '" stroke="' + K.spierRand + '" stroke-width="2"/>';
+  s += '<path d="M404 252 C398 226 384 206 362 188 C346 174 340 160 350 152" stroke="' + K.slijm + '" stroke-width="5" fill="none" stroke-linecap="round"/>';
+  s += T(476, 152, 'endeldarm', 'start', 'k zacht') + T(282, 214, 'blaas', 'middle', 'k zacht') + T(328, 116, 'baarmoeder', 'middle', 'k zacht') + T(186, 352, 'schaambeen', 'end', 'k zacht');
+  s += T(160, 50, '← voorkant', 'start', 'k zacht');
+  return s;
+}
+F.verzorging = function (opt) {
+  opt = opt || {};
+  var th = opt.thema || 'penis', s;
+  if (th === 'penis') {
+    s = svgOpen('380 40 400 330', 'Een penis van voren. De voorhuid is voorzichtig teruggeschoven, zodat de eikel vrij ligt. Onder de voorhuid kan smegma zitten: een wit laagje. Spoel met lauw water en schuif de voorhuid daarna terug.');
+    var R = '#E5AB97', H = '#F9ECE6';
+    s += '<path d="M432 46 L712 46 L716 360 L428 360 Z" fill="' + H + '"/>';
+    s += '<path d="M466 84 C492 124 512 158 532 196 M678 84 C652 124 632 158 612 196" stroke="' + R + '" stroke-width="2.6" fill="none" stroke-linecap="round"/>';
+    s += '<path d="M534 190 C518 232 516 290 534 318 C548 340 566 340 572 330 C578 340 596 340 610 318 C628 290 626 232 610 190 Z" fill="#F4DDD2" stroke="' + R + '" stroke-width="2.6"/>';
+    /* schacht */
+    s += '<path d="M555 112 C554 160 553 200 553 236 L591 236 C591 200 590 160 589 112 Z" fill="' + H + '"/><path d="M555 124 C554 170 553 210 553 236 M589 124 C590 170 591 210 591 236" stroke="' + R + '" stroke-width="2.6" fill="none"/>';
+    /* teruggeschoven voorhuid: een plooi onder de eikel */
+    s += '<path d="M549 232 C548 246 596 246 595 232 L596 250 C590 262 554 262 548 250 Z" fill="#F1D6CA" stroke="' + R + '" stroke-width="2.6" stroke-linejoin="round"/>';
+    /* eikel helemaal vrij */
+    s += '<path d="M554 256 C548 300 562 322 572 322 C582 322 596 300 590 256 C584 250 560 250 554 256 Z" fill="#EFC3B6" stroke="' + R + '" stroke-width="2.6"/>';
+    s += '<path d="M572 310 L572 320" stroke="#B1877B" stroke-width="3" stroke-linecap="round"/>';
+    /* smegma in de rand onder de eikel */
+    s += '<path d="M557 258 q6 4 12 1 M576 259 q6 3 11 -1" stroke="#fffdf4" stroke-width="4.5" fill="none" stroke-linecap="round"/>';
+    s += druppel(520, 270, 8) + druppel(504, 300, 6) + druppel(530, 316, 7);
+    s += lbl(640, 230, 'voorhuid', 'start', 596, 244) + '<text class="halo" x="640" y="248">teruggeschoven</text>';
+    s += lbl(640, 300, 'eikel', 'start', 588, 292) + lbl(640, 180, 'smegma', 'start', 586, 258);
+    s += '</svg>';
+    return {svg: s};
+  }
+  if (th === 'vulva') {
+    var V = UIT_V, cx = 222;
+    s = svgOpen('0 40 760 400', 'De vulva van onderen gezien. Was de schaamlippen van voren naar achteren met lauw water. De vagina maakt zichzelf schoon.');
+    s += '<svg x="106.5" y="58" width="231" height="313.5" viewBox="185 70 70 95" overflow="hidden">' + VULVA_CRUK + '</svg>';
+    s += lbl(cx - 122, 230, 'binnenste', 'end', V.binnenschaamlippen[0], V.binnenschaamlippen[1] - 8) + '<text class="halo" x="' + (cx - 122) + '" y="248" text-anchor="end">schaamlip</text>';
+    s += lbl(cx - 122, 306, 'buitenste', 'end', V.schaamlippen[0], V.schaamlippen[1] + 20) + '<text class="halo" x="' + (cx - 122) + '" y="324" text-anchor="end">schaamlip</text>';
+    s += lbl(cx + 124, 262, 'vagina', 'start', V.vaginaopening[0] + 4, V.vaginaopening[1]);
+    s += '<path d="M' + (cx + 70) + ' 120 L' + (cx + 70) + ' 340" stroke="#3f78b5" stroke-width="4" marker-end="url(#vpPijlB)"/><defs><marker id="vpPijlB" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#3f78b5"/></marker></defs>';
+    s += T(cx + 84, 120, 'van voren', 'start', 'k zacht') + T(cx + 84, 344, 'naar achteren', 'start', 'k zacht');
+    s += vak2(440, 70, 300, 150, 'Vulva', ['Spoel met lauw water.', 'Geen zeep, spray of doekjes:', 'die maken de huid droog.']);
+    s += vak2(440, 240, 300, 150, 'Vagina', ['Niet van binnen wassen.', 'De vagina maakt zichzelf', 'schoon met afscheiding.'], '#f3f8f3');
+    s += '</svg>';
+    return {svg: s};
+  }
+  if (th === 'middelen') {
+    s = svgOpen('0 0 760 440', 'Middelen bij de menstruatie: maandverband, inlegkruisje, tampon met en zonder huls, menstruatieondergoed en menstruatiecup.');
+    function kaart(x, y, w, naam, sub) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="200" rx="14" fill="#fff" stroke="var(--ol-line)" stroke-width="2"/>' + T(x + w / 2, y + 174, naam, 'middle', 'vet') + (sub ? T(x + w / 2, y + 194, sub, 'middle', 'k zacht') : ''); }
+    s += kaart(10, 10, 240, 'maandverband', 'in je onderbroek') + kaart(260, 10, 240, 'inlegkruisje', 'dun, voor weinig bloed') + kaart(510, 10, 240, 'menstruatieondergoed', 'wasbaar') ;
+    s += kaart(10, 230, 365, 'tampon', 'in de vagina, met touwtje') + kaart(385, 230, 365, 'menstruatiecup', 'in de vagina, uitwassen');
+    /* maandverband met vleugeltjes */
+    s += '<g transform="translate(130 86)"><path d="M-30 -66 C-12 -74 12 -74 30 -66 C40 -40 36 -20 34 -10 L66 -4 C72 0 72 12 66 16 L34 22 C36 34 40 50 30 70 C12 78 -12 78 -30 70 C-40 50 -36 34 -34 22 L-66 16 C-72 12 -72 0 -66 -4 L-34 -10 C-36 -20 -40 -40 -30 -66 Z" fill="#fff" stroke="#9aa3b2" stroke-width="2"/><path d="M-18 -50 C-6 -56 6 -56 18 -50 C26 -20 26 30 18 54 C6 60 -6 60 -18 54 C-26 30 -26 -20 -18 -50 Z" fill="#eef3fa" stroke="#c4ccd8" stroke-width="1.5" stroke-dasharray="4 3"/></g>';
+    /* inlegkruisje: smal en dun */
+    s += '<g transform="translate(380 86)"><path d="M-18 -60 C-6 -66 6 -66 18 -60 C26 -20 26 30 18 60 C6 66 -6 66 -18 60 C-26 30 -26 -20 -18 -60 Z" fill="#fff" stroke="#9aa3b2" stroke-width="2"/><path d="M-10 -46 C-2 -50 2 -50 10 -46 C14 -10 14 20 10 46 C2 50 -2 50 -10 46 C-14 20 -14 -10 -10 -46 Z" fill="#f7f9fc" stroke="#d3d9e3" stroke-width="1"/></g>';
+    /* menstruatieondergoed */
+    s += '<g transform="translate(630 92)"><path d="M-80 -54 L80 -54 L76 -20 C40 -8 22 20 16 60 L-16 60 C-22 20 -40 -8 -76 -20 Z" fill="#7d8db0" stroke="#4d5b7c" stroke-width="2"/><path d="M-18 4 C-10 -6 10 -6 18 4 L14 58 L-14 58 Z" fill="#4d5b7c"/><path d="M-80 -54 L80 -54 L80 -44 L-80 -44 Z" fill="#5e6e92"/></g>';
+    /* tampons: zonder en met huls */
+    s += '<g transform="translate(110 316)"><rect x="-14" y="-50" width="28" height="80" rx="13" fill="#fff" stroke="#9aa3b2" stroke-width="2"/><path d="M-14 -20 L14 -20 M-14 0 L14 0" stroke="#d3d9e3"/><path d="M0 30 C-6 38 6 44 0 52" stroke="#5b8fd6" stroke-width="2" fill="none"/></g>' + T(110, 382, 'zonder huls', 'middle', 'k zacht');
+    s += '<g transform="translate(260 316) rotate(-10)"><rect x="-13" y="-74" width="26" height="70" rx="10" fill="#f5d7e6" stroke="#b36e93" stroke-width="2"/><rect x="-9" y="-4" width="18" height="40" rx="4" fill="#f5d7e6" stroke="#b36e93" stroke-width="2"/><path d="M0 36 C-6 44 6 48 0 56" stroke="#5b8fd6" stroke-width="2" fill="none"/></g>' + T(260, 382, 'met huls', 'middle', 'k zacht');
+    /* menstruatiecup */
+    s += '<g transform="translate(567 314)"><path d="M-40 -46 C-40 -46 40 -46 40 -46 C40 0 22 30 0 34 C-22 30 -40 0 -40 -46 Z" fill="#f3d4dc" fill-opacity=".85" stroke="#b05a74" stroke-width="2.4"/><ellipse cx="0" cy="-46" rx="40" ry="8" fill="#fbe8ee" stroke="#b05a74" stroke-width="2.4"/><path d="M0 34 L0 60" stroke="#b05a74" stroke-width="5" stroke-linecap="round"/><path d="M-30 -20 C-20 -14 20 -14 30 -20" stroke="#b05a74" stroke-width="1" fill="none" opacity=".5"/></g>';
+    s += '</svg>';
+    return {svg: s};
+  }
+  if (th === 'tampon') {
+    s = svgOpen('100 20 640 420', 'Doorsnede van opzij. De vagina loopt schuin naar achteren, richting de onderrug. Een tampon duw je in die richting, niet recht omhoog. Het touwtje blijft buiten.');
+    s += vrouwZij();
+    /* tampon in het bovenste deel van de vagina, touwtje naar buiten */
+    s += '<g transform="translate(384 290) rotate(-58)"><rect x="-30" y="-10" width="56" height="20" rx="10" fill="#fff" stroke="#6b7280" stroke-width="2"/></g>';
+    s += '<path d="M370 312 C356 340 346 366 334 396 C330 404 326 410 322 416" stroke="#3f78b5" stroke-width="2" fill="none"/>';
+    s += '<path d="M240 410 L300 320" stroke="#17703f" stroke-width="4" marker-end="url(#vpPijlG)"/><defs><marker id="vpPijlG" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#17703f"/></marker></defs>';
+    s += T(232, 372, 'schuin naar', 'end', 'k') + T(232, 394, 'je onderrug', 'end', 'k');
+    s += lbl(600, 300, 'tampon', 'start', 392, 282) + lbl(600, 380, 'touwtje', 'start', 330, 404) + lbl(600, 220, 'vagina', 'start', 408, 262);
+    s += '</svg>';
+    return {svg: s};
+  }
+  if (th === 'teelbal') {
+    s = svgOpen('0 0 760 380', 'Teelbal voelen. Houd de teelbal tussen duim en vingers en rol hem rustig heen en weer. Een teelbal voelt glad en stevig. Aan de achterkant zit de bijbal: die voelt zachter. Voel je een hard knobbeltje of verandert de grootte? Ga dan naar de huisarts.');
+    s += '<g transform="translate(250 190)"><ellipse cx="0" cy="0" rx="80" ry="104" fill="#efc3ab" stroke="' + K.huidRand + '" stroke-width="2"/>' +
+      '<ellipse cx="-4" cy="6" rx="48" ry="64" fill="' + K.teelbal + '" stroke="' + K.eierstokRand + '" stroke-width="2"/>' +
+      '<path d="M38 -46 C66 -30 66 40 40 62 C52 30 52 -20 38 -46 Z" fill="' + K.bijbal + '" stroke="' + K.eierstokRand + '" stroke-width="1.6"/>' +
+      /* duim boven, vingers onder */
+      '<path d="M-150 -96 C-90 -120 -20 -110 10 -70 C22 -54 8 -40 -8 -46 C-40 -66 -90 -66 -150 -50 Z" fill="#e9b796" stroke="#8a5a40" stroke-width="2"/>' +
+      '<path d="M-150 80 C-90 60 -30 66 4 84 C18 92 12 110 -4 108 C-40 100 -90 106 -150 122 Z" fill="#e9b796" stroke="#8a5a40" stroke-width="2"/>' +
+      '<path d="M-150 120 C-96 104 -36 112 -8 132 C4 142 -6 156 -20 152 C-52 140 -100 146 -150 160 Z" fill="#e9b796" stroke="#8a5a40" stroke-width="2"/>' +
+      '<path d="M-64 -10 A64 64 0 0 1 -40 -58" stroke="#17703f" stroke-width="3.5" fill="none" marker-end="url(#vpPijlG2)"/><path d="M-60 40 A64 64 0 0 0 -30 72" stroke="#17703f" stroke-width="3.5" fill="none" marker-end="url(#vpPijlG2)"/></g>' +
+      '<defs><marker id="vpPijlG2" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#17703f"/></marker></defs>';
+    s += lbl(440, 150, 'teelbal: glad en stevig', 'start', 270, 170) + lbl(440, 100, 'bijbal: zachter, dat is normaal', 'start', 302, 150) + lbl(440, 260, 'duim en vingers rollen', 'start', 190, 270);
+    s += T(440, 320, 'Hard knobbeltje of grootte veranderd?', 'start', 'vet') + T(440, 344, '→ naar de huisarts', 'start', 'k');
+    s += '</svg>';
+    return {svg: s};
+  }
+  if (th === 'borst') {
+    s = svgOpen('0 0 760 330', 'Ken je lichaam. Let op veranderingen aan je borsten: een knobbeltje, een deukje in de huid, een tepel die naar binnen trekt, vocht uit de tepel, roodheid. Zie je zo’n verandering, ga dan naar de huisarts.');
+    s += vak2(10, 10, 360, 310, 'Kijken en voelen', ['Weet hoe je borsten er', 'normaal uitzien en voelen.', 'Ze veranderen in de puberteit', 'en rond de menstruatie.', 'Dat is normaal.', '', 'Bevolkingsonderzoek:', 'pas vanaf 50 jaar.']);
+    s += vak2(390, 10, 360, 310, 'Ga naar de huisarts bij', ['• een knobbeltje dat blijft', '• een deukje in de huid', '• een tepel die naar binnen trekt', '• vocht uit de tepel', '• roodheid of een korstje', '', 'Meestal is het onschuldig.'], '#fff8ee');
+    s += '</svg>';
+    return {svg: s};
+  }
+  if (th === 'overgang') {
+    s = svgOpen('0 0 760 380', 'Grafiek: rond 45 tot 55 jaar maken de eierstokken steeds minder hormonen. De menstruatie wordt onregelmatig en stopt. De laatste menstruatie heet de menopauze.');
+    var x0 = 70, y0 = 230, bx = function (l) { return x0 + (l - 10) * 12; };
+    s += '<path d="M' + x0 + ' 40 L' + x0 + ' ' + y0 + ' L' + bx(60) + ' ' + y0 + '" stroke="var(--ol-ink)" stroke-width="2" fill="none"/>';
+    for (var l = 10; l <= 60; l += 10) s += T(bx(l), y0 + 22, l + ' jaar', 'middle', 'k zacht');
+    s += T(x0 - 8, 30, 'hormonen uit de eierstokken', 'start', 'k zacht');
+    s += '<rect x="' + bx(45) + '" y="40" width="' + (bx(55) - bx(45)) + '" height="' + (y0 - 40) + '" fill="#fff3d6"/>' + T((bx(45) + bx(55)) / 2, 60, 'overgang', 'middle', 'vet');
+    s += '<path d="M' + bx(10) + ' 210 C' + bx(13) + ' 120 ' + bx(16) + ' 90 ' + bx(20) + ' 86 L' + bx(42) + ' 92 C' + bx(46) + ' 100 ' + bx(50) + ' 160 ' + bx(53) + ' 200 L' + bx(60) + ' 212" stroke="#c9475c" stroke-width="4" fill="none"/>';
+    s += '<path d="M' + bx(51) + ' 78 L' + bx(51) + ' ' + y0 + '" stroke="var(--ol-ink)" stroke-width="2" stroke-dasharray="5 4"/>' + T(bx(51) + 6, 96, 'menopauze', 'start', 'k') + T(bx(51) + 6, 116, '(laatste menstruatie)', 'start', 'k zacht');
+    s += vak2(10, 270, 740, 100, 'Klachten die kunnen passen bij de overgang', ['opvliegers en zweten · slecht slapen · stemmingswisselingen · onregelmatige menstruatie', 'droge vagina · botten worden zwakker. Niet iedereen heeft er last van.']);
+    s += '</svg>';
+    return {svg: s};
+  }
+};
+/* animatie: een condoom omdoen (zelfde penis als bij de erectie) */
+F.condoom = function (opt) {
+  opt = opt || {};
+  var s = svgOpen('140 100 380 380', 'Animatie in stappen: een condoom omdoen bij een stijve penis.', 'vp-plaat');
+  s += '<g class="vp-penis"></g>' + LIJF_M + balzakSvg().replace(/<ellipse cx="402" cy="414"[^>]*\/>/, '') + '<g class="vp-cond"></g><g class="vp-pak"></g>';
+  s += '</svg>';
+  var STAP = [
+    [0, 'Doe het condoom om zodra de penis stijf is, en vóór de penis de vagina aanraakt.'],
+    [3.2, 'Kijk naar de houdbaarheidsdatum. Scheur de verpakking aan de rand open. Geen schaar of tanden gebruiken.'],
+    [6.2, 'Knijp het topje (het reservoirtje) dicht. Zet het condoom op de eikel. Het rolrandje zit aan de buitenkant.'],
+    [9.2, 'Rol het condoom helemaal af tot aan de basis van de penis.'],
+    [13.2, 'Na het klaarkomen zit het sperma in het reservoirtje. Houd de rand vast en trek de penis terug terwijl hij nog stijf is.'],
+    [16.6, 'Haal het condoom eraf, leg er een knoop in en gooi het in de prullenbak. Een condoom gebruik je maar één keer.']
+  ];
+  var duur = 20;
+  return {svg: s, start: function (root) {
+    var svg = q(root, 'svg'), gp = q(svg, '.vp-penis'), gc = q(svg, '.vp-cond'), gk = q(svg, '.vp-pak'), cap = opt.bijschrift, vorige = -1;
+    function tick(t) {
+      var stap = 0; STAP.forEach(function (x, k) { if (t >= x[0]) stap = k; });
+      if (stap !== vorige) { vorige = stap; if (cap) cap.textContent = (stap + 1) + '. ' + STAP[stap][1]; }
+      var e = t < 16.6 ? zacht(fase(t, 0.3, 3)) : 1 - 0.6 * zacht(fase(t, 17.4, 19.4));
+      gp.innerHTML = penisSvg(e, {buiten: true}).svg;
+      var P = penisVorm(e), pts = P.pts, n = pts.length - 1, w = P.dik, tip = pts[n];
+      /* verpakking */
+      var pak = '';
+      if (t >= 3.2 && t < 7.2) {
+        var open = fase(t, 4.2, 5.6);
+        pak = '<g transform="translate(200 160)"><rect x="-34" y="-34" width="68" height="68" rx="6" fill="#3a63b8"/><circle r="20" fill="none" stroke="#5e82cc" stroke-width="5"/>' +
+          '<path d="M14 -34 L34 -34 L34 -14 Z" fill="#fff" opacity="' + f1(open) + '"/><path d="M' + f1(16 + 10 * open) + ' ' + f1(-36 - 14 * open) + ' l18 0 l0 18 z" fill="#3a63b8" opacity="' + f1(open) + '"/></g>';
+      }
+      gk.innerHTML = pak;
+      /* condoom */
+      var c = '';
+      if (t >= 5.6 && t < 18.4) {
+        var rol = fase(t, 9.4, 12.8), k0 = Math.round(n - 1.5 - rol * (n - 5.5)), kp = pts[Math.max(4, k0)];
+        var pos = fase(t, 5.6, 8.6), weg = fase(t, 16.8, 18.4);
+        if (pos < 1) {
+          /* opgerold condoom gaat van de verpakking naar de eikel */
+          var x = lerp(200, kp.x, zacht(pos)), y = lerp(160, kp.y, zacht(pos));
+          c += '<circle cx="' + f1(x) + '" cy="' + f1(y) + '" r="' + f1(w * 0.55 + 4) + '" fill="#f3e9c8" fill-opacity=".85" stroke="#b9a46a" stroke-width="3"/>';
+        } else {
+          var hoek = Math.atan2(kp.ty, kp.tx) * 180 / Math.PI;
+          var huls = lijnDoor(pts, 0, Math.max(4, k0), n - 1) + ' L' + f1(tip.x + tip.tx * 14) + ' ' + f1(tip.y + tip.ty * 14);
+          var vol = fase(t, 13.4, 14.6), res = {x: tip.x + tip.tx * (P.eikel + 8), y: tip.y + tip.ty * (P.eikel + 8)};
+          c += '<g opacity="' + f1(1 - weg) + '" transform="translate(' + f1(-40 * weg) + ' ' + f1(60 * weg) + ')">';
+          c += '<path d="' + huls + '" stroke="#b9a46a" stroke-width="' + f1(w + 9) + '" fill="none" stroke-linecap="round" opacity=".55"/><path d="' + huls + '" stroke="#f6eecf" stroke-width="' + f1(w + 6) + '" fill="none" stroke-linecap="round" opacity=".55"/>';
+          c += '<circle cx="' + f1(res.x) + '" cy="' + f1(res.y) + '" r="' + f1(5 + 2 * vol) + '" fill="' + (vol > 0 ? '#fffdf4' : '#f6eecf') + '" stroke="#b9a46a" stroke-width="2"/>';
+          c += '<ellipse cx="' + f1(kp.x) + '" cy="' + f1(kp.y) + '" rx="5" ry="' + f1(w / 2 + 6) + '" transform="rotate(' + f1(hoek) + ' ' + f1(kp.x) + ' ' + f1(kp.y) + ')" fill="#e6d59e" stroke="#b9a46a" stroke-width="2"/>';
+          if (t >= 13.2 && t < 16.8) c += '<circle cx="' + f1(kp.x) + '" cy="' + f1(kp.y) + '" r="' + f1(w / 2 + 14) + '" fill="none" stroke="#17703f" stroke-width="3" stroke-dasharray="6 4"/>';
+          c += '</g>';
+        }
+      }
+      if (t >= 17.4) c += '<g transform="translate(200 400)"><path d="M-26 -30 L26 -30 L20 34 L-20 34 Z" fill="#c8ced8" stroke="#6b7280" stroke-width="2"/><rect x="-30" y="-38" width="60" height="8" rx="3" fill="#9aa3b2"/></g>' + T(200, 456, 'prullenbak', 'middle', 'k zacht');
+      gc.innerHTML = c;
+    }
+    var sp = speler(root, tick, {duur: duur, stil: 12.9, knop: opt.knop});
+    return sp.stop;
+  }};
+};
+/* vrouwencondoom in drie stappen */
+F.vrouwencondoom = function (opt) {
+  opt = opt || {};
+  var st = klem(opt.stap || 1, 1, 3);
+  var s = svgOpen('100 20 640 420', ['', 'Stap 1: knijp de binnenste ring samen.', 'Stap 2: duw de binnenste ring met je vinger zo diep mogelijk de vagina in.', 'Stap 3: de buitenste ring blijft buiten en bedekt de schaamlippen.'][st]);
+  if (st > 1) s += vrouwZij();
+  var zak = 'M322 410 C330 396 338 384 346 372 C364 340 384 304 404 270 L418 278 C400 312 380 346 360 380 C354 392 348 402 344 414 Z';
+  if (st === 1) {
+    s += '<g transform="translate(420 220)"><path d="M-150 -40 C-60 -50 60 -38 104 -20 C124 -10 124 10 104 20 C60 38 -60 50 -150 40 Z" fill="#f3e9c8" fill-opacity=".7" stroke="#b9a46a" stroke-width="2"/>' +
+      '<ellipse cx="-150" cy="0" rx="14" ry="44" fill="none" stroke="#b9a46a" stroke-width="5"/>' +
+      '<path d="M96 -20 C80 -20 80 0 96 0 C112 0 112 20 96 20" fill="none" stroke="#b9a46a" stroke-width="5"/>' +
+      '<path d="M96 -64 L96 -30 M96 64 L96 30" stroke="#17703f" stroke-width="4" marker-end="url(#vpPijlG3)"/></g>';
+    s += T(516, 330, 'binnenste ring samenknijpen', 'middle', 'k') + T(270, 330, 'buitenste ring', 'middle', 'k');
+  } else {
+    s += '<path d="' + zak + '" fill="#f3e9c8" fill-opacity=".75" stroke="#b9a46a" stroke-width="2"/>';
+    s += '<ellipse cx="410" cy="268" rx="5" ry="16" transform="rotate(-58 410 268)" fill="none" stroke="#b9a46a" stroke-width="5"/>';
+    if (st === 3) s += '<ellipse cx="333" cy="414" rx="22" ry="6" transform="rotate(-20 333 414)" fill="none" stroke="#b9a46a" stroke-width="6"/>' + lbl(600, 390, 'buitenste ring', 'start', 352, 410);
+    else s += '<path d="M260 420 L330 340" stroke="#17703f" stroke-width="4" marker-end="url(#vpPijlG3)"/>';
+    s += lbl(600, 230, 'binnenste ring', 'start', 416, 262) + lbl(600, 310, 'vrouwencondoom', 'start', 374, 324);
+  }
+  s += '<defs><marker id="vpPijlG3" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#17703f"/></marker></defs>';
   s += '</svg>';
   return {svg: s};
 };

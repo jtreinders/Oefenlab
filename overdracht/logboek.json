@@ -3002,14 +3002,15 @@
     "id": "voortplantingslab",
     "publicatiedatum": null,
     "titel": "Nieuw lab: Voortplanting",
-    "omschrijving": "Nieuw bij biologie: het lab Voortplanting. Bekijk de geslachtsorganen, volg de menstruatiecyclus en de bevruchting, en zie hoe een baby groeit. Je ziet ook hoe voorbehoedsmiddelen werken en je kunt jezelf testen.",
+    "omschrijving": "Nieuw bij biologie: het lab Voortplanting. Bekijk de geslachtsorganen, volg de menstruatiecyclus en de bevruchting, en zie hoe een baby groeit. Je leert ook hoe voorbehoedsmiddelen werken, hoe je je lichaam verzorgt en hoe je een condoom omdoet. Test jezelf met oefenvragen.",
     "vak": "biologie",
     "lab": "biologie/voortplanting/voortplantingslab.html",
     "onderdeel": null,
     "url": null,
     "type": "nieuw",
     "prs": [
-      1026
+      1026,
+      1266
     ],
     "status": "concept",
     "publicatiebewijs": null,
