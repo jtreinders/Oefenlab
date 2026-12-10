@@ -71,11 +71,14 @@ export const EENHEDEN={
   'Bq':{dim:'Act',f:1},'kBq':{dim:'Act',f:1e3},'MBq':{dim:'Act',f:1e6},
   'Gy':{dim:'Dos',f:1},'mGy':{dim:'Dos',f:1e-3},'Sv':{dim:'Deq',f:1},'mSv':{dim:'Deq',f:1e-3},'µSv':{dim:'Deq',f:1e-6},
   'J·s':{dim:'Js',f:1},'m·K':{dim:'mK',f:1},
+  // velden, straling en golven (vwo 35B, 35D, 35E)
+  'T':{dim:'Bv',f:1},'mT':{dim:'Bv',f:1e-3},'µC':{dim:'Lad',f:1e-6},'nC':{dim:'Lad',f:1e-9},'kV':{dim:'U',f:1000},
+  'W/m²':{dim:'Int',f:1},'mW':{dim:'Pw',f:1e-3},'N·m²/C²':{dim:'fC',f:1},'W/(m²·K⁴)':{dim:'SB',f:1},'km/s':{dim:'V',f:1000},
   'mJ':{dim:'E',f:1e-3},'MW':{dim:'Pw',f:1e6},
 };
-export const SI={L:'m',T:'s',V:'m/s',A:'m/s²',F:'N',E:'J',M:'kg',Temp:'°C',Rho:'kg/m³',Vol:'m³',Ar:'m²',Pr:'Pa',Pw:'W',U:'V',I:'A',R:'Ω',C:'J/(kg·K)',Freq:'Hz',Pct:'%',Mom:'Nm',Lad:'C',Nw:'windingen',Rs:'Ω·m',Verg:'×',RV:'J/m³',Rm:'J/kg',Vc:'N/m',Gc:'N·m²/kg²',Tr:'omw/min',Hk:'°',Imp:'kg·m/s',Tnd:'tanden',Gt:'geen eenheid',Act:'Bq',Dos:'Gy',Deq:'Sv',Js:'J·s',mK:'m·K'};
+export const SI={L:'m',T:'s',V:'m/s',A:'m/s²',F:'N',E:'J',M:'kg',Temp:'°C',Rho:'kg/m³',Vol:'m³',Ar:'m²',Pr:'Pa',Pw:'W',U:'V',I:'A',R:'Ω',C:'J/(kg·K)',Freq:'Hz',Pct:'%',Mom:'Nm',Lad:'C',Nw:'windingen',Rs:'Ω·m',Verg:'×',RV:'J/m³',Rm:'J/kg',Vc:'N/m',Gc:'N·m²/kg²',Tr:'omw/min',Hk:'°',Imp:'kg·m/s',Tnd:'tanden',Gt:'geen eenheid',Act:'Bq',Dos:'Gy',Deq:'Sv',Js:'J·s',mK:'m·K',Bv:'T',Int:'W/m²',fC:'N·m²/C²',SB:'W/(m²·K⁴)'};
 // Namen van de soorten eenheden (voor de keuzelijst met groepen)
-export const DIMNAAM={L:'lengte',T:'tijd',V:'snelheid',A:'versnelling',F:'kracht',E:'energie',M:'massa',Temp:'temperatuur',Rho:'dichtheid',Vol:'volume',Ar:'oppervlakte',Pr:'druk',Pw:'vermogen',U:'spanning',I:'stroomsterkte',R:'weerstand',C:'soortelijke warmte',Freq:'frequentie',Pct:'rendement',Mom:'moment',Lad:'lading en capaciteit',Nw:'aantal windingen',Rs:'soortelijke weerstand',Verg:'vergroting',RV:'stookwaarde per volume',Rm:'stookwaarde per massa',Vc:'veerconstante',Gc:'gravitatieconstante',Tr:'toerental',Hk:'hoek',Imp:'impuls',Tnd:'aantal tanden',Gt:'getal zonder eenheid',Act:'activiteit',Dos:'stralingsdosis',Deq:'dosisequivalent',Js:'J·s',mK:'m·K'};
+export const DIMNAAM={L:'lengte',T:'tijd',V:'snelheid',A:'versnelling',F:'kracht',E:'energie',M:'massa',Temp:'temperatuur',Rho:'dichtheid',Vol:'volume',Ar:'oppervlakte',Pr:'druk',Pw:'vermogen',U:'spanning',I:'stroomsterkte',R:'weerstand',C:'soortelijke warmte',Freq:'frequentie',Pct:'rendement',Mom:'moment',Lad:'lading en capaciteit',Nw:'aantal windingen',Rs:'soortelijke weerstand',Verg:'vergroting',RV:'stookwaarde per volume',Rm:'stookwaarde per massa',Vc:'veerconstante',Gc:'gravitatieconstante',Tr:'toerental',Hk:'hoek',Imp:'impuls',Tnd:'aantal tanden',Gt:'getal zonder eenheid',Act:'activiteit',Dos:'stralingsdosis',Deq:'dosisequivalent',Js:'J·s',mK:'m·K',Bv:'magnetische inductie',Int:'intensiteit',fC:'N·m²/C²',SB:'W/(m²·K⁴)'};
 export const naarSI=(w,e)=>w*EENHEDEN[e].f;
 export const vanSI=(w,e)=>w/EENHEDEN[e].f;
 
@@ -208,6 +211,20 @@ export const GROOTHEDEN={
   lmax:{naam:'golflengte van het maximum',sym:'λmax',html:'λ<sub>max</sub>',dim:'L'},
   kW:{naam:'constante van Wien',sym:'kW',html:'k<sub>W</sub>',dim:'mK'},
   cl:{naam:'lichtsnelheid',sym:'c',html:'c',dim:'V'},
+  // velden, straling en golven (vwo 35B2, B4, D2, D3, E1, E2)
+  FL:{naam:'lorentzkracht',sym:'FL',html:'F<sub>L</sub>',dim:'F'},
+  Bm:{naam:'magnetische inductie',sym:'B',html:'B',dim:'Bv'},
+  qd:{naam:'lading van het deeltje',sym:'q',html:'q',dim:'Lad'},
+  Fel:{naam:'elektrische kracht',sym:'Fel',html:'F<sub>el</sub>',dim:'F'},
+  fC:{naam:'constante van Coulomb',sym:'f',html:'f',dim:'fC'},
+  dEel:{naam:'toename van de elektrische energie',sym:'ΔEel',html:'ΔE<sub>el</sub>',dim:'E'},
+  Pb:{naam:'uitgezonden vermogen van de bron',sym:'Pbron',html:'P<sub>bron</sub>',dim:'Pw'},
+  sigma:{naam:'constante van Stefan-Boltzmann',sym:'σ',html:'σ',dim:'SB'},
+  Iw:{naam:'intensiteit',sym:'I',html:'I',dim:'Int'},
+  ra:{naam:'afstand tot de bron',sym:'r',html:'r',dim:'L'},
+  dt:{naam:'tralieconstante (afstand tussen de spleten)',sym:'d',html:'d',dim:'L'},
+  an:{naam:'hoek van het maximum',sym:'αn',html:'α<sub>n</sub>',dim:'Hk'},
+  no:{naam:'nummer (orde) van het maximum of de toon',sym:'n',html:'n',dim:'Gt'},
 };
 // Symbolen die bij twee grootheden horen (T, f, v, b, Q): in een keuzelijst staat dan altijd de naam erbij.
 export const DUBBEL=(()=>{const n={};Object.values(GROOTHEDEN).forEach(g=>n[g.sym]=(n[g.sym]||0)+1);return new Set(Object.keys(GROOTHEDEN).filter(k=>n[GROOTHEDEN[k].sym]>1));})();
@@ -244,6 +261,17 @@ Object.assign(CONSTANTEN,{
   wien:{naam:'constante van Wien',sym:'k<sub>W</sub>',voor:'kW',eenheid:'m·K',
     b7:{w:2.897771955e-3,tabel:'tabel 7A',tabellen:['7'],noot:'Daar staat 2,897771955 · 10⁻³ m K.'}},
   // dezelfde lichtsnelheid, maar dan als c in E = m · c²
+  // Velden en straling (vwo): tabel 7A en 7B, op de pagina gecontroleerd (10-12).
+  coulomb:{naam:'constante in de wet van Coulomb',sym:'f',voor:'fC',eenheid:'N·m²/C²',
+    b7:{w:8.987551792e9,tabel:'tabel 7A',tabellen:['7'],noot:'Daar staat 8,987551792 · 10⁹ N m² C⁻².'}},
+  elading:{naam:'elementair ladingsquantum',sym:'e',voor:'qd',eenheid:'C',
+    b7:{w:1.602176634e-19,tabel:'tabel 7A',tabellen:['7'],noot:'Daar staat 1,602176634 · 10⁻¹⁹ C.'}},
+  melektron:{naam:'rustmassa elektron',sym:'m<sub>e</sub>',voor:'m',eenheid:'kg',
+    b7:{w:9.1093837015e-31,tabel:'tabel 7B',tabellen:['7'],noot:'Daar staat 9,1093837015 · 10⁻³¹ kg.'}},
+  mproton:{naam:'rustmassa proton',sym:'m<sub>p</sub>',voor:'m',eenheid:'kg',
+    b7:{w:1.67262192369e-27,tabel:'tabel 7B',tabellen:['7'],noot:'Daar staat 1,67262192369 · 10⁻²⁷ kg.'}},
+  stefan:{naam:'constante van Stefan-Boltzmann',sym:'σ',voor:'sigma',eenheid:'W/(m²·K⁴)',
+    b7:{w:5.670374419e-8,tabel:'tabel 7A',tabellen:['7'],noot:'Daar staat 5,670374419 · 10⁻⁸ W m⁻² K⁻⁴.'}},
   cmc:{naam:'lichtsnelheid',sym:'c',voor:'cl',eenheid:'m/s',
     b7:{w:2.99792458e8,tabel:'tabel 7A',tabellen:['7'],noot:'Daar staat 2,99792458 · 10⁸ m/s.'}},
 });
@@ -700,6 +728,53 @@ Object.assign(FORMULES,{
     vorm:{b7:{E:'E = m · c²',m:'m = E / c²'}},
     fout:{b7:['E = m · c','E = ½ · m · c²','m = E · c²']},
     los:{E:x=>x.m*x.cl**2,m:x=>x.E/x.cl**2},binas:{b7:'tabel 35E3'},examen:{b7:'vwo'}},
+});
+
+// Twaalfde reeks: vwo-formules voor velden, straling en golven (Binas 7e editie 35B2, B4, D2, D3, E1, E2; kolom vwo op de pagina gecontroleerd).
+Object.assign(FORMULES,{
+  lorentzI:{naam:'lorentzkracht op een stroomdraad',vars:['FL','Bm','I','l'],basis:'FL',tok:{B:'Bm'},
+    vorm:{b7:{FL:'F<sub>L</sub> = B · I · l',Bm:'B = F<sub>L</sub> / (I · l)',I:'I = F<sub>L</sub> / (B · l)',l:'l = F<sub>L</sub> / (B · I)'}},
+    fout:{b7:['F<sub>L</sub> = B · I / l','F<sub>L</sub> = I · l / B','B = F<sub>L</sub> · I · l']},
+    los:{FL:x=>x.Bm*x.I*x.l,Bm:x=>x.FL/(x.I*x.l),I:x=>x.FL/(x.Bm*x.l),l:x=>x.FL/(x.Bm*x.I)},binas:{b7:'tabel 35D3'},examen:{b7:'vwo'}},
+  lorentzQ:{naam:'lorentzkracht op een geladen deeltje',vars:['FL','Bm','qd','v'],basis:'FL',tok:{B:'Bm',q:'qd'},
+    vorm:{b7:{FL:'F<sub>L</sub> = B · q · v',v:'v = F<sub>L</sub> / (B · q)',Bm:'B = F<sub>L</sub> / (q · v)'}},
+    fout:{b7:['F<sub>L</sub> = B · q / v','F<sub>L</sub> = q · v / B','v = B · q / F<sub>L</sub>']},
+    los:{FL:x=>x.Bm*x.qd*x.v,v:x=>x.FL/(x.Bm*x.qd),Bm:x=>x.FL/(x.qd*x.v)},binas:{b7:'tabel 35D3'},examen:{b7:'vwo'}},
+  coulombwet:{naam:'wet van Coulomb',vars:['Fel','fC','qd','Ql','r'],basis:'Fel',tok:{f:'fC',q:'qd',Q:'Ql'},
+    vorm:{b7:{Fel:'F<sub>el</sub> = f · q · Q / r²',r:'r = √(f · q · Q / F<sub>el</sub>)',Ql:'Q = F<sub>el</sub> · r² / (f · q)'}},
+    fout:{b7:['F<sub>el</sub> = f · q · Q / r','F<sub>el</sub> = q · Q / (f · r²)','r = f · q · Q / F<sub>el</sub>']},
+    los:{Fel:x=>x.fC*x.qd*x.Ql/x.r**2,r:x=>Math.sqrt(x.fC*x.qd*x.Ql/x.Fel),Ql:x=>x.Fel*x.r**2/(x.fC*x.qd)},binas:{b7:'tabel 35D2'},examen:{b7:'vwo'}},
+  elEnergie:{naam:'toename van de elektrische energie',vars:['dEel','qd','U'],basis:'dEel',tok:{q:'qd'},
+    vorm:{b7:{dEel:'ΔE<sub>el</sub> = q · U',U:'U = ΔE<sub>el</sub> / q'}},
+    fout:{b7:['ΔE<sub>el</sub> = q / U','ΔE<sub>el</sub> = U / q','U = q · ΔE<sub>el</sub>']},
+    los:{dEel:x=>x.qd*x.U,U:x=>x.dEel/x.qd},binas:{b7:'tabel 35D2'},examen:{b7:'vwo'}},
+  stefanwet:{naam:'wet van Stefan-Boltzmann',vars:['Pb','sigma','A','T'],basis:'Pb',tok:{T:'T'},
+    vorm:{b7:{Pb:'P<sub>bron</sub> = σ · A · T⁴',T:'T = ∜(P<sub>bron</sub> / (σ · A))',A:'A = P<sub>bron</sub> / (σ · T⁴)'}},
+    fout:{b7:['P<sub>bron</sub> = σ · A · T²','P<sub>bron</sub> = σ · A · T','T = P<sub>bron</sub> / (σ · A)']},
+    los:{Pb:x=>x.sigma*x.A*x.T**4,T:x=>(x.Pb/(x.sigma*x.A))**0.25,A:x=>x.Pb/(x.sigma*x.T**4)},binas:{b7:'tabel 35E1'},examen:{b7:'vwo'}},
+  kwadratenwet:{naam:'intensiteit volgens de kwadratenwet',vars:['Iw','Pb','ra'],basis:'Iw',tok:{I:'Iw',r:'ra'},
+    vorm:{b7:{Iw:'I = P<sub>bron</sub> / (4π · r²)',Pb:'P<sub>bron</sub> = 4π · r² · I',ra:'r = √(P<sub>bron</sub> / (4π · I))'}},
+    fout:{b7:['I = P<sub>bron</sub> / (4π · r)','I = P<sub>bron</sub> / r²','I = 4π · r² / P<sub>bron</sub>']},
+    los:{Iw:x=>x.Pb/(4*Math.PI*x.ra**2),Pb:x=>4*Math.PI*x.ra**2*x.Iw,ra:x=>Math.sqrt(x.Pb/(4*Math.PI*x.Iw))},binas:{b7:'tabel 35B2'},examen:{b7:'vwo'}},
+  fotonLam:{naam:'energie van een foton uit de golflengte',vars:['Ef','hP','cl','lam'],basis:'Ef',tok:{h:'hP',c:'cl'},
+    vorm:{b7:{Ef:'E<sub>f</sub> = h · c / λ',lam:'λ = h · c / E<sub>f</sub>'}},
+    fout:{b7:['E<sub>f</sub> = h · λ / c','E<sub>f</sub> = h · c · λ','λ = E<sub>f</sub> / (h · c)']},
+    los:{Ef:x=>x.hP*x.cl/x.lam,lam:x=>x.hP*x.cl/x.Ef},binas:{b7:'tabel 35E2'},examen:{b7:'vwo'}},
+  tralie:{naam:'maxima van een tralie',vars:['dt','an','no','lam'],basis:'lam',tok:{d:'dt',n:'no'},
+    kaart:{b7:'d · sin α<sub>n</sub> = n · λ'},
+    vorm:{b7:{lam:'λ = d · sin α<sub>n</sub> / n',dt:'d = n · λ / sin α<sub>n</sub>',an:'α<sub>n</sub> = sin⁻¹(n · λ / d)'}},
+    fout:{b7:['λ = d · cos α<sub>n</sub> / n','λ = n · d · sin α<sub>n</sub>','d = n · λ · sin α<sub>n</sub>']},
+    los:{lam:x=>x.dt*Math.sin(x.an*Math.PI/180)/x.no,dt:x=>x.no*x.lam/Math.sin(x.an*Math.PI/180),an:x=>Math.asin(x.no*x.lam/x.dt)*180/Math.PI},binas:{b7:'tabel 35B4'},examen:{b7:'vwo'}},
+  staand:{naam:'staande golf (twee vaste of twee open uiteinden)',vars:['l','no','lam'],basis:'lam',tok:{n:'no'},
+    kaart:{b7:'l = n · ½λ'},
+    vorm:{b7:{lam:'λ = 2 · l / n',l:'l = n · ½ · λ'}},
+    fout:{b7:['λ = l / (2 · n)','λ = n · l / 2','λ = 4 · l / n']},
+    los:{lam:x=>2*x.l/x.no,l:x=>x.no*0.5*x.lam},binas:{b7:'tabel 35B2'},examen:{b7:'vwo'}},
+  staandHalf:{naam:'staande golf (een open en een gesloten uiteinde)',vars:['l','no','lam'],basis:'lam',tok:{n:'no'},
+    kaart:{b7:'l = (2 · n − 1) · ¼λ'},
+    vorm:{b7:{lam:'λ = 4 · l / (2 · n − 1)',l:'l = (2 · n − 1) · ¼ · λ'}},
+    fout:{b7:['λ = 2 · l / (2 · n − 1)','λ = 4 · l / n','λ = l / (4 · (2 · n − 1))']},
+    los:{lam:x=>4*x.l/(2*x.no-1),l:x=>(2*x.no-1)*0.25*x.lam},binas:{b7:'tabel 35B2'},examen:{b7:'vwo'}},
 });
 // Staat deze formule in de Binas van dit niveau?
 export const inBinas=(f,nv)=>!!FORMULES[f].vorm[niveau(nv).binas];
@@ -2263,6 +2338,13 @@ const LICHTEN=[
 function genFoton(nv,onb){
   const L=kies(LICHTEN),lam=rond(tussen(L.lam[0],L.lam[1],L.lam[2]),2),f=2.99792458e8/naarSI(lam,L.e);
   if(!['Ef','f','lam'].includes(onb))onb=kies(['Ef','Ef','f','lam']);
+  // vwo: soms in één stap met E_f = h · c / λ (35E2, kolom vwo)
+  if(nv==='vwo'&&onb==='Ef'&&rand()<0.4){
+    const data=[{w:lam,e:L.e,g:'lam'}],zin=[`Een foton van ${L.naam} heeft een golflengte van {0}.`];
+    sterkeAfleider(nv,data,zin,[['De lamp heeft een vermogen van {k}.','W',1,5],['Het licht legt {k} af.','m',2,10]]);
+    return maakOpgave({familie:'foton',nv,zin,data,onb:'Ef',vraagzin:'Bereken de energie van het foton',gevraagdE:'J',
+      keten:[{f:'fotonLam',onb:'Ef'}],constanten:['planck','cmc'],invul:{}});
+  }
   const data=[],zin=[`Een foton van ${L.naam}.`];
   if(onb==='lam'){
     // eerst E_f = h · f, dan via de lichtsnelheid naar de golflengte
@@ -2315,6 +2397,149 @@ function genMassaEnergie(nv,onb){
   sterkeAfleider(nv,data,zin,S.sterk);
   return maakOpgave({familie:'massaEnergie',nv,zin,data,onb,vraagzin:onb==='E'?'Bereken hoeveel energie er vrijkomt':'Bereken hoeveel massa er verdwijnt',
     gevraagdE:onb==='E'?'J':S.e,keten:[{f:'massaEnergie',onb}],constanten:['cmc'],invul:{}});
+}
+
+/* ---------- lorentzkracht (vwo 35D3): F_L = B · I · l en F_L = B · q · v ---------- */
+function genLorentz(nv,onb){
+  if(onb==='v'||onb==='qd'||(onb!=='FL'&&onb!=='Bm'&&onb!=='I'&&rand()<0.4)){
+    // geladen deeltje: elektron of proton, lading uit Binas tabel 7A
+    const S=kies([{intro:'Een elektron beweegt loodrecht op een magnetisch veld.',v:[2,8],ve:'·10⁶'},{intro:'Een proton in een deeltjesversneller beweegt loodrecht op een magnetisch veld.',v:[2,9],ve:'·10⁶'}]);
+    const B=rond(tussen(5,50,5),0),vW=tussen(S.v[0],S.v[1])*1e6,F=B*1e-3*1.602176634e-19*vW;
+    if(onb!=='v')onb=kies(['FL','v']);
+    const data=[{w:B,e:'mT',g:'Bm'}],zin=[S.intro,'De magnetische inductie is {0}.'];
+    if(onb==='FL'){data.push({w:vW,e:'m/s',g:'v'});zin.push('Het deeltje gaat {1}.');}
+    else{data.push({w:sig(F,3),e:'N',g:'FL'});zin.push('De lorentzkracht op het deeltje is {1}.');}
+    zin.push('De lading van het deeltje is even groot als het elementair ladingsquantum.');
+    sterkeAfleider(nv,data,zin,[['Het deeltje legt in het veld een kwart cirkel af met een straal van {k}.','cm',5,20,5]]);
+    return maakOpgave({familie:'lorentz',nv,zin,data,onb,vraagzin:onb==='FL'?'Bereken de lorentzkracht op het deeltje':'Bereken de snelheid van het deeltje',
+      gevraagdE:onb==='FL'?'N':'m/s',keten:[{f:'lorentzQ',onb}],constanten:['elading'],invul:{}});
+  }
+  const S=kies([{intro:'In een elektromotor ligt een stuk draad in het veld van een magneet.',B:[0.1,0.5,0.05],I:[1,5,0.5],l:[4,10],le:'cm'},
+    {intro:'Bij een proef hangt een staafje tussen de polen van een hoefijzermagneet. Er loopt stroom door.',B:[20,80,10],Be:'mT',I:[2,6,0.5],l:[3,8],le:'cm'}]);
+  const Be=S.Be||'T',Bw=rond(tussen(S.B[0],S.B[1],S.B[2]),2),I=rond(tussen(S.I[0],S.I[1],S.I[2]),1),l=tussen(S.l[0],S.l[1]);
+  const F=naarSI(Bw,Be)*I*naarSI(l,S.le);
+  if(!['FL','Bm','I'].includes(onb))onb=kies(['FL','FL','Bm','I']);
+  const vals={Bm:{w:Bw,e:Be,g:'Bm'},I:{w:I,e:'A',g:'I'},l:{w:l,e:S.le,g:'l'},FL:{w:sig(F,3),e:'N',g:'FL'}};
+  const zinnen={Bm:'De magnetische inductie is {}.',I:'De stroomsterkte is {}.',l:'Het stuk draad in het veld is {} lang.',FL:'De lorentzkracht op de draad is {}.'};
+  const welke={FL:['Bm','I','l'],Bm:['FL','I','l'],I:['FL','Bm','l']}[onb];
+  const data=[],zin=[S.intro];
+  for(const k of welke){data.push(vals[k]);zin.push(zinnen[k].replace('{}',`{${data.length-1}}`));}
+  zin.push('De draad staat loodrecht op het magnetisch veld.');
+  sterkeAfleider(nv,data,zin,[['De magneet heeft een massa van {k}.','g',100,300,50],['De spanning van de bron is {k}.','V',6,12,2]]);
+  const vraag={FL:'Bereken de lorentzkracht op de draad',Bm:'Bereken de magnetische inductie',I:'Bereken de stroomsterkte'}[onb];
+  return maakOpgave({familie:'lorentz',nv,zin,data,onb,vraagzin:vraag,gevraagdE:{FL:'N',Bm:Be,I:'A'}[onb],keten:[{f:'lorentzI',onb}],invul:{}});
+}
+
+/* ---------- wet van Coulomb (vwo 35D2): F_el = f · q · Q / r² ---------- */
+function genCoulomb(nv,onb){
+  if(!['Fel','r','Ql'].includes(onb))onb=kies(['Fel','Fel','r','Ql']);
+  const S=kies([{intro:'Twee kleine geladen bolletjes hangen bij elkaar in de buurt.',q:[10,90,10],Q:[10,90,10],e:'nC',r:[2,10],re:'cm'},
+    {intro:'Bij een proef met een bandgenerator zitten twee geladen bollen tegenover elkaar.',q:[1,5,0.5],Q:[1,5,0.5],e:'µC',r:[20,60,10],re:'cm',b:'bol'}]);
+  const q=rond(tussen(S.q[0],S.q[1],S.q[2]),1);let Q;do Q=rond(tussen(S.Q[0],S.Q[1],S.Q[2]),1);while(Q===q);
+  const r=tussen(S.r[0],S.r[1],S.r[2]||1),F=8.987551792e9*naarSI(q,S.e)*naarSI(Q,S.e)/naarSI(r,S.re)**2;
+  const vals={qd:{w:q,e:S.e,g:'qd'},Ql:{w:Q,e:S.e,g:'Ql'},r:{w:r,e:S.re,g:'r'},Fel:{w:sig(F,3),e:'N',g:'Fel'}};
+  const b=S.b||'bolletje',bn=b==='bol'?'bollen':'bolletjes';
+  const zinnen={qd:`De ene ${b} heeft een lading van {}.`,Ql:`De andere ${b} heeft een lading van {}.`,r:'De middelpunten liggen {} uit elkaar.',Fel:`De elektrische kracht tussen de ${bn} is {}.`};
+  const welke={Fel:['qd','Ql','r'],r:['qd','Ql','Fel'],Ql:['qd','r','Fel']}[onb];
+  const data=[],zin=[S.intro];
+  for(const k of welke){data.push(vals[k]);zin.push(zinnen[k].replace('{}',`{${data.length-1}}`));}
+  sterkeAfleider(nv,data,zin,[[`Elke ${b} heeft een massa van {k}.`,'g',1,5]]);
+  const vraag={Fel:`Bereken de elektrische kracht tussen de ${bn}`,r:'Bereken de afstand tussen de middelpunten',Ql:`Bereken de lading van de andere ${b}`}[onb];
+  return maakOpgave({familie:'coulomb',nv,zin,data,onb,vraagzin:vraag,gevraagdE:{Fel:'N',r:S.re,Ql:S.e}[onb],keten:[{f:'coulombwet',onb}],constanten:['coulomb'],invul:{}});
+}
+
+/* ---------- versnellen in een elektrisch veld (vwo 35D2): ΔE_el = q · U, daarna E_k = ½ · m · v² ---------- */
+function genVersnellen(nv,onb){
+  const D=kies([{naam:'elektron',m:'melektron',intro:'In een oude beeldbuis versnelt een spanning elektronen vanuit stilstand.',U:[1,25],Ue:'kV'},
+    {naam:'proton',m:'mproton',intro:'In een deeltjesversneller versnelt een spanning protonen vanuit stilstand.',U:[10,100,10],Ue:'kV'},
+    {naam:'elektron',m:'melektron',intro:'In een elektronenkanon versnelt een spanning elektronen vanuit stilstand.',U:[100,900,100],Ue:'V'}]);
+  if(!['dEel','v','U'].includes(onb))onb=kies(['dEel','v','v','U']);
+  const U=tussen(D.U[0],D.U[1],D.U[2]||1),E=1.602176634e-19*naarSI(U,D.Ue);
+  const data=[],zin=[D.intro];
+  if(onb==='U'){data.push({w:sig(E,3),e:'J',g:'dEel'});zin.push(`Een ${D.naam} krijgt daarbij {0} energie.`);}
+  else{data.push({w:U,e:D.Ue,g:'U'});zin.push('De spanning is {0}.');}
+  sterkeAfleider(nv,data,zin,[['De afstand tussen de platen is {k}.','cm',2,10],['De stroomsterkte in de bundel is {k}.','mA',1,5]]);
+  if(onb==='v')return maakOpgave({familie:'versnellen',nv,zin,data,onb:'v',vraagzin:`Bereken de snelheid van het ${D.naam} na het versnellen`,gevraagdE:'m/s',
+    keten:[{f:'elEnergie',onb:'dEel'},{f:'kinetisch',onb:'v'}],constanten:['elading',D.m],invul:{Ek:'dEel'}});
+  return maakOpgave({familie:'versnellen',nv,zin,data,onb,vraagzin:onb==='dEel'?`Bereken hoeveel energie een ${D.naam} krijgt`:'Bereken de spanning',
+    gevraagdE:onb==='dEel'?'J':D.Ue,keten:[{f:'elEnergie',onb}],constanten:['elading'],invul:{}});
+}
+
+/* ---------- wet van Stefan-Boltzmann (vwo 35E1): P_bron = σ · A · T⁴, soms daarna I = P_bron / (4π · r²) ---------- */
+const STERREN=[
+  {naam:'de zon',A:6.09e18,T:[5700,5900,100],afstand:1.496e11,waar:'de aarde',sterk:[['Het licht is {k} onderweg naar de aarde.','min',8,8]]},
+  {naam:'de ster Sirius A',A:1.8e19,T:[9800,10000,100],sterk:[['De ster staat {k} lichtjaar van de aarde.','',8.6,8.6]]},
+  {naam:'de ster Proxima Centauri',A:1.3e17,T:[3000,3100,50],sterk:[['De ster staat {k} lichtjaar van de aarde.','',4.2,4.2]]},
+];
+function genStefan(nv,onb){
+  const S=kies(STERREN);
+  if(onb==='Iw'&&!S.afstand)onb=null;
+  if(!['Pb','T','Iw'].includes(onb))onb=kies(S.afstand?['Pb','T','Iw']:['Pb','Pb','T']);
+  const T=tussen(S.T[0],S.T[1],S.T[2]),P=5.670374419e-8*S.A*T**4;
+  const data=[{w:S.A,e:'m²',g:'A'}],zin=[`${hoofd(S.naam)} heeft een oppervlakte van {0}.`];
+  if(onb==='T'){data.push({w:sig(P,3),e:'W',g:'Pb'});zin.push(`${hoofd(S.naam)} zendt {1} aan straling uit.`);}
+  else{data.push({w:T,e:'K',g:'T'});zin.push('De temperatuur van het oppervlak is {1}.');}
+  if(onb==='Iw'){data.push({w:S.afstand,e:'m',g:'ra'});zin.push(`De afstand tot ${S.waar} is {2}.`);}
+  sterkeAfleider(nv,data,zin,S.sterk);
+  if(onb==='Iw')return maakOpgave({familie:'stefan',nv,zin,data,onb:'Iw',vraagzin:`Bereken de intensiteit van de straling bij ${S.waar}`,gevraagdE:'W/m²',
+    keten:[{f:'stefanwet',onb:'Pb'},{f:'kwadratenwet',onb:'Iw'}],constanten:['stefan'],invul:{},reken:{T:'K'}});
+  return maakOpgave({familie:'stefan',nv,zin,data,onb,vraagzin:onb==='Pb'?`Bereken het vermogen dat ${S.naam} uitzendt`:'Bereken de temperatuur van het oppervlak',
+    gevraagdE:onb==='Pb'?'W':'K',keten:[{f:'stefanwet',onb}],constanten:['stefan'],invul:{},reken:{T:'K'}});
+}
+
+/* ---------- kwadratenwet (vwo 35B2): I = P_bron / (4π · r²) ---------- */
+function genKwadraat(nv,onb){
+  const S=kies([{intro:'Een radioactieve bron zendt γ-straling uit in alle richtingen.',P:[2,8],Pe:'mW',r:[20,80,10],re:'cm',ding:'de bron'},
+    {intro:'Een luidspreker op een festival zendt geluid uit in alle richtingen.',P:[20,100,10],Pe:'W',r:[10,50,5],re:'m',ding:'de luidspreker'},
+    {intro:'Een lamp straalt licht uit in alle richtingen.',P:[5,20,5],Pe:'W',r:[1,4],re:'m',ding:'de lamp'}]);
+  if(!['Iw','Pb','ra'].includes(onb))onb=kies(['Iw','Iw','Pb','ra']);
+  const P=tussen(S.P[0],S.P[1],S.P[2]||1),r=tussen(S.r[0],S.r[1],S.r[2]||1),I=naarSI(P,S.Pe)/(4*Math.PI*naarSI(r,S.re)**2);
+  const vals={Pb:{w:P,e:S.Pe,g:'Pb'},ra:{w:r,e:S.re,g:'ra'},Iw:{w:sig(I,3),e:'W/m²',g:'Iw'}};
+  const zinnen={Pb:`${hoofd(S.ding)} zendt een vermogen van {} uit.`,ra:`Je staat {} van ${S.ding}.`,Iw:'Daar is de intensiteit {}.'};
+  const welke={Iw:['Pb','ra'],Pb:['ra','Iw'],ra:['Pb','Iw']}[onb];
+  const data=[],zin=[S.intro];
+  for(const k of welke){data.push(vals[k]);zin.push(zinnen[k].replace('{}',`{${data.length-1}}`));}
+  sterkeAfleider(nv,data,zin,[['Je staat er {k}.','min',5,20,5],['Je oor heeft een oppervlakte van {k}.','cm²',1,3]]);
+  const vraag={Iw:'Bereken de intensiteit op die plek',Pb:`Bereken het vermogen van ${S.ding}`,ra:`Bereken de afstand tot ${S.ding}`}[onb];
+  return maakOpgave({familie:'kwadraat',nv,zin,data,onb,vraagzin:vraag,gevraagdE:{Iw:'W/m²',Pb:S.Pe,ra:S.re}[onb],keten:[{f:'kwadratenwet',onb}],invul:{}});
+}
+
+/* ---------- tralie (vwo 35B4): d · sin α_n = n · λ ---------- */
+function genTralie(nv,onb){
+  if(!['lam','dt','an'].includes(onb))onb=kies(['lam','lam','dt','an']);
+  const S=kies([{naam:'een rode laser',lam:[630,670,10]},{naam:'een groene laser',lam:[520,540,10]},{naam:'een blauwe laser',lam:[440,460,10]}]);
+  // het maximum moet bestaan: n · λ / d kleiner dan 0,9
+  const lam=tussen(S.lam[0],S.lam[1],S.lam[2]);let d,n;do{d=kies([1.0,1.5,2.0,2.5,3.3]);n=kies([1,1,2]);}while(n*lam/1000/d>0.9);
+  const sinA=n*lam*1e-9/(d*1e-6);
+  const a=Math.asin(sinA)*180/Math.PI;
+  const vals={lam:{w:lam,e:'nm',g:'lam'},dt:{w:d,e:'µm',g:'dt'},an:{w:rond(a,1),e:'°',g:'an'},no:{w:n,e:'geen eenheid',g:'no'}};
+  const zinnen={lam:`Je schijnt met ${S.naam} met een golflengte van {} op een tralie.`,dt:'De afstand tussen de spleten van het tralie is {}.',
+    an:`Het maximum van orde ${n} ligt onder een hoek van {} met de middellijn.`,no:'Je kijkt naar het maximum van orde {}.'};
+  const welke={lam:['dt','no','an'],dt:['lam','no','an'],an:['lam','dt','no']}[onb];
+  const data=[],zin=[onb==='lam'?`Je schijnt met ${S.naam} op een tralie.`:''];
+  for(const k of welke){data.push(vals[k]);zin.push(zinnen[k].replace('{}',`{${data.length-1}}`));}
+  sterkeAfleider(nv,data,zin,[['Het scherm staat {k} van het tralie.','m',1,3],['Het tralie is {k} breed.','cm',2,5]]);
+  const vraag={lam:'Bereken de golflengte van het licht',dt:'Bereken de afstand tussen de spleten',an:`Bereken de hoek van het maximum van orde ${n}`}[onb];
+  return maakOpgave({familie:'tralie',nv,zin:zin.filter(Boolean),data,onb,vraagzin:vraag,gevraagdE:{lam:'nm',dt:'µm',an:'°'}[onb],keten:[{f:'tralie',onb}],invul:{},reken:{an:'°',no:'geen eenheid'}});
+}
+
+/* ---------- staande golven (vwo 35B2): l = n · ½λ en l = (2n − 1) · ¼λ, daarna v = f · λ ---------- */
+function genStaand(nv,onb){
+  const S=kies([
+    {soort:'snaar',intro:'Een gitaarsnaar zit aan beide kanten vast.',l:[60,66,2],v:[300,450,25],form:'staand',ding:'de snaar',sterk:[['De spankracht in de snaar is {k}.','N',50,80,10]]},
+    {soort:'snaar',intro:'Een vioolsnaar zit aan beide kanten vast.',l:[32,33,1],v:[200,450,25],form:'staand',ding:'de snaar',sterk:[['De spankracht in de snaar is {k}.','N',50,80,10]]},
+    {soort:'open',intro:'Een panfluitbuis is aan één kant dicht en aan de andere kant open.',l:[8,20,2],v:[343,343],form:'staandHalf',ding:'de lucht in de buis',sterk:[['De buis heeft een diameter van {k}.','cm',1,2]]},
+    {soort:'open',intro:'Een orgelpijp is aan beide kanten open.',l:[50,200,50],v:[343,343],form:'staand',ding:'de lucht in de pijp',sterk:[['De pijp heeft een diameter van {k}.','cm',5,15,5]]},
+  ]);
+  if(!['lam','f'].includes(onb))onb=kies(['lam','f','f']);
+  const l=tussen(S.l[0],S.l[1],S.l[2]),n=kies([1,1,2,3]),v=tussen(S.v[0],S.v[1],S.v[2]||1);
+  const toon=n===1?'de grondtoon':`de ${n===2?'tweede':'derde'} ${S.form==='staandHalf'?'toon die kan klinken':'harmonische'}`;
+  const data=[{w:l,e:'cm',g:'l'},{w:n,e:'geen eenheid',g:'no'}],zin=[S.intro,`De lengte is {0}.`,`${hoofd(S.ding)} trilt in ${toon} (n = {1}).`];
+  if(onb==='f'){data.push({w:v,e:'m/s',g:'v'});zin.push(`De golfsnelheid in ${S.ding} is {2}.`);}
+  sterkeAfleider(nv,data,zin,S.sterk);
+  if(onb==='f')return maakOpgave({familie:'staand',nv,zin,data,onb:'f',vraagzin:'Bereken de frequentie van de toon',gevraagdE:'Hz',
+    keten:[{f:S.form,onb:'lam'},{f:'golf',onb:'f'}],invul:{},reken:{no:'geen eenheid'}});
+  return maakOpgave({familie:'staand',nv,zin,data,onb:'lam',vraagzin:'Bereken de golflengte',gevraagdE:'cm',keten:[{f:S.form,onb:'lam'}],invul:{},reken:{no:'geen eenheid'}});
 }
 
 function maakOpgave(o){
@@ -2386,6 +2611,13 @@ export const FAMILIES=[
   {id:'foton',titel:'Energie van een foton',formule:'foton',desc:'Energie van een foton uit de frequentie of de golflengte.',gen:genFoton},
   {id:'wien',titel:'Wet van Wien',formule:'wienwet',desc:'Temperatuur en kleur van een ster of een lamp.',gen:genWien},
   {id:'massaEnergie',titel:'Massa en energie',formule:'massaEnergie',desc:'E = m · c² bij kernreacties.',gen:genMassaEnergie},
+  {id:'lorentz',titel:'Lorentzkracht',formule:'lorentzI',desc:'Kracht van een magneetveld op een stroomdraad of een geladen deeltje.',gen:genLorentz},
+  {id:'coulomb',titel:'Wet van Coulomb',formule:'coulombwet',desc:'Elektrische kracht tussen twee ladingen.',gen:genCoulomb},
+  {id:'versnellen',titel:'Versnellen in een elektrisch veld',formule:'elEnergie',desc:'Een deeltje krijgt energie q · U en gaat sneller.',gen:genVersnellen},
+  {id:'stefan',titel:'Wet van Stefan-Boltzmann',formule:'stefanwet',desc:'Uitgezonden vermogen van een ster. Soms daarna de intensiteit op afstand.',gen:genStefan},
+  {id:'kwadraat',titel:'Kwadratenwet',formule:'kwadratenwet',desc:'Intensiteit van straling of geluid op een afstand van de bron.',gen:genKwadraat},
+  {id:'tralie',titel:'Tralie',formule:'tralie',desc:'Golflengte, tralieconstante of hoek bij een tralie.',gen:genTralie},
+  {id:'staand',titel:'Staande golven',formule:'staand',desc:'Snaren en buizen: golflengte en frequentie van een toon.',gen:genStaand},
   {id:'tandwiel',titel:'Tandwielen en riemen',formule:'tandwielZ',desc:'Toerental bij tandwielen, een ketting of een riem.',gen:genTandwiel},
 ];
 // Kan dit onderwerp op dit niveau? (warmte en E_k/E_z staan niet in de basis-Binas)
@@ -2434,7 +2666,9 @@ export function groothedenKeuze(q){
     tandwiel:['n1','n2','z1','z2','d1','d2','d','v','t'],
     wrijving:['Fw','Fn','fw','Fz','m','g','F','s'],luchtweerstand:['Fl','rho','Cw','A','v','P','F','m'],arbeidEk:['Wtot','dEk','Ek','W','F','s','m','v','t'],wind:['P','rho','A','v','E','t'],
     mengen:['Qop','Qaf','m1','m2','c1','c2','T1','T2','Te','Q','m','c'],
-    halvering:['Nk','N0','Aa','A0','nh','t','th'],dosis:['Dd','Hd','wR','E','m','t'],foton:['Ef','hP','f','lam','cl','E'],wien:['lmax','T','kW','lam','f'],massaEnergie:['E','m','cl','Ek','v']}[q.familie];
+    halvering:['Nk','N0','Aa','A0','nh','t','th'],dosis:['Dd','Hd','wR','E','m','t'],foton:['Ef','hP','f','lam','cl','E'],wien:['lmax','T','kW','lam','f'],massaEnergie:['E','m','cl','Ek','v'],
+    lorentz:['FL','Bm','I','l','qd','v','m'],coulomb:['Fel','fC','qd','Ql','r','m'],versnellen:['dEel','qd','U','Ek','m','v'],
+    stefan:['Pb','sigma','A','T','Iw','ra'],kwadraat:['Iw','Pb','ra','A','P'],tralie:['lam','dt','an','no','f'],staand:['lam','l','no','f','v']}[q.familie];
   // havo/vwo schrijft r, N en Q waar de vmbo-Binas l, n en C schrijft
   if(niveau(q.nv).binas==='b7'){const om={l1:'r1',l2:'r2',np:'Np',ns:'Ns',Cap:'Ql',Rv:'Rtot'};basis.forEach((k,i)=>{if(om[k])basis[i]=om[k];});}
   if(q.familie==='rendement'){const bk=niveau(q.nv).binas;basis.push(...{basis:['Enut','Etot'],kgt:['Eaf','Eop'],b7:['Enut','Ein']}[bk]);}
@@ -2700,8 +2934,9 @@ const TOK={'v<sub>eind</sub>':'ve','v<sub>e</sub>':'ve','v<sub>begin</sub>':'vb'
   'n<sub>1</sub>':'n1','n<sub>2</sub>':'n2','d<sub>1</sub>':'d1','d<sub>2</sub>':'d2','z<sub>1</sub>':'z1','z<sub>2</sub>':'z2',
   'F<sub>w,s,max</sub>':'Fw','F<sub>n</sub>':'Fn','F<sub>w,l</sub>':'Fl','C<sub>w</sub>':'Cw','W<sub>tot</sub>':'Wtot','ΔE<sub>k</sub>':'dEk',
   'Q<sub>af</sub>':'Qaf','Q<sub>op</sub>':'Qop','m<sub>1</sub>':'m1','m<sub>2</sub>':'m2','c<sub>1</sub>':'c1','c<sub>2</sub>':'c2','T<sub>1</sub>':'T1','T<sub>2</sub>':'T2',
-  't<sub>½</sub>':'th','N<sub>0</sub>':'N0','A<sub>0</sub>':'A0','w<sub>R</sub>':'wR','E<sub>f</sub>':'Ef','λ<sub>max</sub>':'lmax','k<sub>W</sub>':'kW'};
-const TOK_RE=/t<sub>½<\/sub>|[NA]<sub>0<\/sub>|w<sub>R<\/sub>|E<sub>f<\/sub>|λ<sub>max<\/sub>|k<sub>W<\/sub>|Q<sub>(?:op|af)<\/sub>|[mcT]<sub>[12]<\/sub>|ΔE<sub>k<\/sub>|W<sub>tot<\/sub>|F<sub>(?:w,s,max|w,l|n)<\/sub>|C<sub>w<\/sub>|v<sub>(?:eind|begin|e|b)<\/sub>|F<sub>(?:z|res|1|2|g|mpz)<\/sub>|E<sub>(?:k|z|nuttig|totaal|af|op|in|ch|v)<\/sub>|r<sub>[Vm]<\/sub>|[pV]<sub>[12]<\/sub>|T<sub>(?:e|b)<\/sub>|[lr]<sub>[12]<\/sub>|U<sub>[ps]<\/sub>|[nN]<sub>[ps]<\/sub>|[ndz]<sub>[12]<\/sub>|R<sub>(?:1|2|v|tot)<\/sub>|N<sub>lin<\/sub>|Δv|Δt|ΔT|ρ|η|λ|α|\b[svtaFWmgVpAPEUIRlbhcQfTCMGurdnNDH]\b/g;
+  't<sub>½</sub>':'th','N<sub>0</sub>':'N0','A<sub>0</sub>':'A0','w<sub>R</sub>':'wR','E<sub>f</sub>':'Ef','λ<sub>max</sub>':'lmax','k<sub>W</sub>':'kW',
+  'F<sub>L</sub>':'FL','F<sub>el</sub>':'Fel','ΔE<sub>el</sub>':'dEel','P<sub>bron</sub>':'Pb','α<sub>n</sub>':'an','σ':'sigma'};
+const TOK_RE=/F<sub>(?:L|el)<\/sub>|ΔE<sub>el<\/sub>|P<sub>bron<\/sub>|α<sub>n<\/sub>|σ|t<sub>½<\/sub>|[NA]<sub>0<\/sub>|w<sub>R<\/sub>|E<sub>f<\/sub>|λ<sub>max<\/sub>|k<sub>W<\/sub>|Q<sub>(?:op|af)<\/sub>|[mcT]<sub>[12]<\/sub>|ΔE<sub>k<\/sub>|W<sub>tot<\/sub>|F<sub>(?:w,s,max|w,l|n)<\/sub>|C<sub>w<\/sub>|v<sub>(?:eind|begin|e|b)<\/sub>|F<sub>(?:z|res|1|2|g|mpz)<\/sub>|E<sub>(?:k|z|nuttig|totaal|af|op|in|ch|v)<\/sub>|r<sub>[Vm]<\/sub>|[pV]<sub>[12]<\/sub>|T<sub>(?:e|b)<\/sub>|[lr]<sub>[12]<\/sub>|U<sub>[ps]<\/sub>|[nN]<sub>[ps]<\/sub>|[ndz]<sub>[12]<\/sub>|R<sub>(?:1|2|v|tot)<\/sub>|N<sub>lin<\/sub>|Δv|Δt|ΔT|ρ|η|λ|α|\b[svtaFWmgVpAPEUIRlbhcQfTCMGurdnNDHBq]\b/g;
 // Splitst een formule (html) in tekst en symbolen.
 export function tokens(html,f){
   const out=[];let last=0,eigen=(f&&FORMULES[f]&&FORMULES[f].tok)||{};

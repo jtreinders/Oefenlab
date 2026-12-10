@@ -502,3 +502,28 @@ test('straling en kernfysica: halveringstijd, dosis, foton, Wien en E = m · c²
   // Wien rekent in kelvin, niet in graden Celsius
   for(let i=0;i<30;i++){const q=K.maakVraag('wien','havo',{onb:'lmax'});assert.ok(!q.omreken.some(o=>o.naar==='°C'),K.vraagTekst(q));}
 });
+
+test('vwo-formules voor velden, straling en golven',()=>{
+  const fams=['lorentz','coulomb','versnellen','stefan','kwadraat','tralie','staand'];
+  for(const f of fams){assert.equal(K.beschikbaar(f,'gt'),false,f);assert.equal(K.isExamen(f,'vwo'),true,f);assert.equal(K.isExamen(f,'havo'),false,f);}
+  // constanten uit tabel 7A en 7B
+  assert.equal(K.constante('coulomb','vwo').w,8.987551792e9);
+  assert.equal(K.constante('elading','vwo').w,1.602176634e-19);
+  assert.equal(K.constante('melektron','vwo').w,9.1093837015e-31);
+  assert.equal(K.constante('stefan','vwo').w,5.670374419e-8);
+  const sym=(v,f)=>K.tokens(v,f).filter(t=>t.t==='sym').map(t=>t.key);
+  assert.deepEqual(sym('F<sub>L</sub> = B · q · v','lorentzQ'),['FL','Bm','qd','v']);
+  assert.deepEqual(sym('F<sub>el</sub> = f · q · Q / r²','coulombwet'),['Fel','fC','qd','Ql','r']);
+  assert.deepEqual(sym('P<sub>bron</sub> = σ · A · T⁴','stefanwet'),['Pb','sigma','A','T']);
+  assert.deepEqual(sym('λ = d · sin α<sub>n</sub> / n','tralie'),['lam','dt','an','no']);
+  assert.deepEqual(sym('λ = 4 · l / (2 · n − 1)','staandHalf'),['lam','l','no']);
+  // zon: ongeveer 1,4 kW/m² bij de aarde
+  assert.ok(K.dichtbij(K.FORMULES.kwadratenwet.los.Iw({Pb:K.FORMULES.stefanwet.los.Pb({sigma:5.670374419e-8,A:6.09e18,T:5800}),ra:1.496e11}),1390,0.02));
+  // 100 V versnelt een elektron tot ongeveer 5,9 · 10⁶ m/s
+  assert.ok(K.dichtbij(Math.sqrt(2*K.FORMULES.elEnergie.los.dEel({qd:1.602176634e-19,U:100})/9.1093837015e-31),5.93e6,0.01));
+  const ketens=new Set();
+  for(let i=0;i<300;i++)for(const f of ['versnellen','stefan','staand','foton'])ketens.add(K.maakVraag(f,'vwo').keten.map(s=>s.f).join('>'));
+  for(const k of ['elEnergie>kinetisch','stefanwet>kwadratenwet','staand>golf','staandHalf>golf','fotonLam'])assert.ok(ketens.has(k),k);
+  // het tralie geeft altijd een bestaand maximum
+  for(let i=0;i<300;i++){const q=K.maakVraag('tralie','vwo');assert.ok(Number.isFinite(q.antwoord),K.vraagTekst(q));}
+});
