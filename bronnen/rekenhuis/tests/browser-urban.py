@@ -118,7 +118,7 @@ async def main():
    before=demo['coins'];await page.get_by_role('button',name='Koop Street-skateboard',exact=True).click();demo=await ready(page,demo_key)
    assert demo['coins']==before-7 and len(demo['inventory'])==10
    await page.locator('#shop-place').click();await ready(page,demo_key)
-   await page.get_by_role('button',name='Street-skateboard · opgeborgen',exact=True).last.click();await ready(page,demo_key)
+   await page.get_by_role('button',name='Street-skateboard 2 · opgeborgen',exact=True).click();await ready(page,demo_key)
    if await page.locator('#collection-panel').is_visible():await page.locator('#close-panel').click()
    if not await page.locator('#tile-x').is_visible():await page.locator('.coordinate-details summary').click()
    await page.locator('#tile-x').fill('2');await page.locator('#tile-y').fill('6');await page.get_by_role('button',name='Plaats op tegel',exact=True).click();demo=await ready(page,demo_key)
