@@ -1385,6 +1385,47 @@ function vrouwZij() {
   s += T(160, 50, '← voorkant', 'start', 'k zacht');
   return s;
 }
+/* Voorlichtingsplaat: één hand voelt één teelbal, in een transparant vooraanzicht
+   van de hele balzak. Anatomische kleuren sluiten aan op de zijdoorsnede. */
+var voelPlaatNr = 0;
+function teelballenVoelenSvg() {
+  var uid = 'vp-voelen-' + (++voelPlaatNr);
+  var s = svgOpen('0 0 760 405', 'Vooraanzicht van de balzak. Door de huid schematisch doorzichtig te tekenen zie je twee teelballen, met de bijballen erachter. De duim ligt boven één teelbal; de wijs- en middelvinger steunen hem van onderen. Rol die teelbal voorzichtig tussen de vingers. Voel je een hard knobbeltje of verandert de grootte? Ga dan naar de huisarts.', 'vp-plaat vp-voelen');
+  s += '<defs><linearGradient id="' + uid + '-huid" x1="0%" y1="0%" x2="95%" y2="100%"><stop stop-color="#f8d3b6"/><stop offset="1" stop-color="#d69781"/></linearGradient>' +
+    '<radialGradient id="' + uid + '-teelbal" cx="36%" cy="28%" r="70%"><stop stop-color="#efedf8"/><stop offset=".65" stop-color="#d1cbe7"/><stop offset="1" stop-color="#aaa0c7"/></radialGradient>' +
+    '<linearGradient id="' + uid + '-hand" x1="2%" y1="100%" x2="78%" y2="10%"><stop stop-color="#ce976e"/><stop offset=".55" stop-color="#eebc94"/><stop offset="1" stop-color="#f5cfab"/></linearGradient></defs>';
+  var huid = 'url(#' + uid + '-huid)', teel = 'url(#' + uid + '-teelbal)', hand = 'url(#' + uid + '-hand)';
+  /* De ophanging en huid omsluiten twee afzonderlijke teelballen. */
+  s += '<g class="vp-vl-balzak"><path d="M253 74 C276 72 298 74 319 82 C334 89 345 88 365 80 C384 72 410 70 427 78 C424 103 421 120 430 140 C443 168 452 194 451 222 C450 258 429 283 398 291 C378 296 353 285 337 285 C319 286 307 294 284 286 C254 276 231 255 227 223 C223 195 232 171 240 147 C247 125 248 99 253 74Z" fill="' + huid + '" stroke="#9e684e" stroke-width="2.2"/>' +
+    '<path d="M264 97 C285 91 305 99 324 110 C340 119 356 108 371 100 C384 92 408 91 418 98 C416 121 418 132 427 155 C443 188 445 220 435 243 C425 267 406 282 383 279 C364 278 350 269 338 270 C314 271 312 278 289 274 C264 269 243 245 240 221 C237 199 246 175 253 151 C260 127 260 111 264 97Z" fill="#f3c3b4" stroke="#ad735e" stroke-width="1.25"/>' +
+    '<path d="M329 116 C345 147 341 183 337 212 C334 233 331 255 338 270" stroke="#b37c6b" stroke-width="1.5" stroke-dasharray="3.5 4" fill="none"/>' +
+    '<path d="M243 178 q5 -2 9 -1 M238 190 q5 -3 9 -2 M439 192 q-5 -3 -9 -2 M443 215 q-4 -5 -8 -4 M423 265 q-5 -1 -9 1" stroke="#ad735e" stroke-width="1.4" fill="none" stroke-linecap="round"/></g>';
+  s += '<g class="vp-vl-zaadleiders" fill="none" stroke-linecap="round"><path d="M279 80 C284 106 278 127 262 155 C249 177 245 205 256 227 M405 79 C400 110 412 128 424 154 C435 178 435 204 421 223" stroke="#53679a" stroke-width="5"/><path d="M279 80 C284 106 278 127 262 155 C249 177 245 205 256 227 M405 79 C400 110 412 128 424 154 C435 178 435 204 421 223" stroke="#8ba7d4" stroke-width="2.7"/></g>';
+  s += '<path class="vp-vl-teelbal-links" d="M266 165 C280 147 303 145 318 164 C333 184 331 219 315 244 C308 256 293 264 282 260 C265 255 254 234 253 210 C251 190 255 176 266 165Z" fill="' + teel + '" stroke="#655582" stroke-width="2"/>' +
+    '<path class="vp-vl-teelbal-rechts" d="M366 152 C381 134 404 138 418 156 C432 175 430 209 418 236 C410 254 395 266 380 261 C362 255 350 235 350 211 C349 188 352 170 366 152Z" fill="' + teel + '" stroke="#655582" stroke-width="2"/>' +
+    '<path class="vp-vl-bijbal-links" d="M252 230 C245 212 247 189 252 173 C258 149 274 136 295 138 C308 139 320 147 322 157 C323 164 315 166 311 162 C303 154 296 151 285 153 C274 154 266 166 261 181 C255 198 254 215 257 227 C258 230 255 233 252 230Z" fill="#7570ba" stroke="#49417f" stroke-width="1.7"/>' +
+    '<path class="vp-vl-bijbal-rechts" d="M419 227 C427 210 430 191 425 173 C420 149 407 134 387 132 C371 130 359 136 355 147 C351 157 359 164 366 158 C374 151 380 146 389 148 C406 151 414 165 419 182 C424 197 421 211 417 224 C416 228 418 230 419 227Z" fill="#7570ba" stroke="#49417f" stroke-width="1.7"/>' +
+    '<path d="M256 188 C258 173 264 160 273 153 M366 145 Q381 133 397 140 Q414 147 420 166" stroke="#b6a9dc" stroke-width="2" fill="none" stroke-linecap="round"/>';
+  /* Eén doorlopende hand met duim boven en afgeronde vingers onder de linker teelbal. */
+  s += '<g class="vp-vl-hand"><path class="vp-vl-handvorm" d="M48 294 C73 283 92 276 113 262 C132 249 140 226 149 201 C158 178 173 162 192 147 C213 131 239 122 264 124 C281 125 289 132 288 143 C287 155 272 161 256 163 C238 167 224 180 216 199 C209 216 211 233 226 244 C239 255 254 250 273 245 C290 240 309 236 319 244 C329 251 329 262 319 270 C313 274 305 276 295 278 C309 276 319 281 320 291 C321 303 309 309 294 311 L274 313 C286 312 294 318 293 327 C291 337 279 339 266 339 L245 339 C253 343 252 353 244 357 C227 367 202 363 183 358 C158 352 136 350 116 356 C98 361 75 372 48 385Z" fill="' + hand + '" stroke="#8e5e47" stroke-width="2.25" stroke-linejoin="round"/>' +
+    '<path d="M51 354 C78 341 105 327 128 326 C160 325 185 346 212 348 C223 349 232 348 245 339 L266 339 C277 339 286 338 291 332 C278 344 255 330 242 335 C221 346 200 332 178 323 C148 311 128 309 110 313 C86 318 67 326 51 334Z" fill="#b87955" opacity=".34"/>' +
+    '<path d="M159 217 C166 195 181 174 200 161 C211 154 229 149 241 150 C226 161 213 172 206 193 C201 209 203 226 207 239 C190 230 175 223 159 217Z" fill="#f9dab9" opacity=".65"/>' +
+    '<path d="M184 237 C181 264 196 284 220 290 C244 293 267 284 295 278 M218 307 C237 317 259 315 274 313 M205 330 C215 337 231 339 245 339 M158 265 C164 287 176 301 192 311 M186 168 Q199 171 208 179 M233 148 Q239 154 242 160 M273 246 Q276 253 277 259 M270 284 Q274 290 274 297" stroke="#a36f53" stroke-width="1.55" fill="none" stroke-linecap="round"/>' +
+    '<path d="M262 129 C270 128 280 131 282 137 C284 142 281 147 276 150 C270 151 262 150 258 145 C255 141 257 132 262 129Z M301 243 C310 242 318 245 321 251 C323 257 319 262 314 264 C308 265 301 264 298 259 C295 254 297 246 301 243Z M298 284 C306 283 315 285 315 290 C316 296 310 300 304 301 Q296 301 294 296 Q292 289 298 284Z" fill="#f8d8c0" stroke="#a87459" stroke-width="1.2"/>' +
+    '<path d="M87 322 C100 315 115 310 129 310 M89 334 C105 326 118 323 131 323" stroke="#a36f53" stroke-width="1.35" fill="none" stroke-linecap="round"/></g>';
+  s += '<g class="vp-vl-rol" fill="none" stroke="#17703f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">' +
+    '<path d="M271 203 Q273 183 287 175 M279 175 L287 174 L285 183"/>' +
+    '<path d="M308 211 Q305 229 293 237 M301 238 L293 238 L294 229"/></g>';
+  s += lbl(145, 112, 'duim', 'end', 266, 136) + lbl(218, 394, 'wijs- en middelvinger', 'end', 302, 275) +
+    lbl(501, 112, 'bijbal: voelt zachter', 'start', 392, 143) +
+    lbl(501, 181, 'teelbal: glad en stevig', 'start', 390, 201) +
+    lbl(501, 246, 'balzak', 'start', 438, 247) +
+    T(501, 286, 'Voel één teelbal tegelijk.', 'start', 'vet') +
+    T(501, 309, 'Rol hem voorzichtig.', 'start', 'k') +
+    T(501, 339, 'Hard knobbeltje of', 'start', 'k') + T(501, 357, 'verandering?', 'start', 'k') +
+    T(501, 382, '→ naar de huisarts', 'start', 'vet');
+  return s + '</svg>';
+}
 F.verzorging = function (opt) {
   opt = opt || {};
   var th = opt.thema || 'penis', s;
@@ -1454,22 +1495,7 @@ F.verzorging = function (opt) {
     s += '</svg>';
     return {svg: s};
   }
-  if (th === 'teelbal') {
-    s = svgOpen('0 0 760 380', 'Teelbal voelen. Houd de teelbal tussen duim en vingers en rol hem rustig heen en weer. Een teelbal voelt glad en stevig. Aan de achterkant zit de bijbal: die voelt zachter. Voel je een hard knobbeltje of verandert de grootte? Ga dan naar de huisarts.');
-    s += '<g transform="translate(250 190)"><ellipse cx="0" cy="0" rx="80" ry="104" fill="#efc3ab" stroke="' + K.huidRand + '" stroke-width="2"/>' +
-      '<ellipse cx="-4" cy="6" rx="48" ry="64" fill="' + K.teelbal + '" stroke="' + K.eierstokRand + '" stroke-width="2"/>' +
-      '<path d="M38 -46 C66 -30 66 40 40 62 C52 30 52 -20 38 -46 Z" fill="' + K.bijbal + '" stroke="' + K.eierstokRand + '" stroke-width="1.6"/>' +
-      /* duim boven, vingers onder */
-      '<path d="M-150 -96 C-90 -120 -20 -110 10 -70 C22 -54 8 -40 -8 -46 C-40 -66 -90 -66 -150 -50 Z" fill="#e9b796" stroke="#8a5a40" stroke-width="2"/>' +
-      '<path d="M-150 80 C-90 60 -30 66 4 84 C18 92 12 110 -4 108 C-40 100 -90 106 -150 122 Z" fill="#e9b796" stroke="#8a5a40" stroke-width="2"/>' +
-      '<path d="M-150 120 C-96 104 -36 112 -8 132 C4 142 -6 156 -20 152 C-52 140 -100 146 -150 160 Z" fill="#e9b796" stroke="#8a5a40" stroke-width="2"/>' +
-      '<path d="M-64 -10 A64 64 0 0 1 -40 -58" stroke="#17703f" stroke-width="3.5" fill="none" marker-end="url(#vpPijlG2)"/><path d="M-60 40 A64 64 0 0 0 -30 72" stroke="#17703f" stroke-width="3.5" fill="none" marker-end="url(#vpPijlG2)"/></g>' +
-      '<defs><marker id="vpPijlG2" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#17703f"/></marker></defs>';
-    s += lbl(440, 150, 'teelbal: glad en stevig', 'start', 270, 170) + lbl(440, 100, 'bijbal: zachter, dat is normaal', 'start', 302, 150) + lbl(440, 260, 'duim en vingers rollen', 'start', 190, 270);
-    s += T(440, 320, 'Hard knobbeltje of grootte veranderd?', 'start', 'vet') + T(440, 344, '→ naar de huisarts', 'start', 'k');
-    s += '</svg>';
-    return {svg: s};
-  }
+  if (th === 'teelbal') return {svg: teelballenVoelenSvg()};
   if (th === 'borst') {
     s = svgOpen('0 0 760 330', 'Ken je lichaam. Let op veranderingen aan je borsten: een knobbeltje, een deukje in de huid, een tepel die naar binnen trekt, vocht uit de tepel, roodheid. Zie je zo’n verandering, ga dan naar de huisarts.');
     s += vak2(10, 10, 360, 310, 'Kijken en voelen', ['Weet hoe je borsten er', 'normaal uitzien en voelen.', 'Ze veranderen in de puberteit', 'en rond de menstruatie.', 'Dat is normaal.', '', 'Bevolkingsonderzoek:', 'pas vanaf 50 jaar.']);
