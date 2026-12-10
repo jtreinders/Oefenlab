@@ -1506,9 +1506,9 @@ var CONDOOM_STAPPEN = [
 var CONDOOM_DUUR = 29;
 function condoomTuut(pinch, vol) {
   var r = lerp(3, 7, Math.max(1 - pinch, vol)), einde = 34;
-  return '<g class="vp-cond-tuut"><path d="M4 -16 Q14 -15 17 ' + f1(-r) + ' Q23 ' + f1(-r - 1) + ' 29 ' + f1(-r) +
+  return '<g class="vp-cond-tuut"><path d="M-9 -16 Q12 -16 17 ' + f1(-r) + ' Q23 ' + f1(-r - 1) + ' 29 ' + f1(-r) +
     ' Q' + einde + ' ' + f1(-r) + ' ' + einde + ' 0 Q' + einde + ' ' + f1(r) + ' 29 ' + f1(r) + ' Q23 ' + f1(r + 1) + ' 17 ' + f1(r) +
-    ' Q14 15 4 16" fill="#d2eeea" fill-opacity=".72" stroke="#226b69" stroke-width="2.8" stroke-linecap="round"/>' +
+    ' Q12 16 -9 16" fill="#d2eeea" fill-opacity=".72" stroke="#226b69" stroke-width="2.8" stroke-linecap="round"/>' +
     (vol > 0 ? '<ellipse class="vp-cond-vulling" cx="25.5" cy="0" rx="' + f1(5 + 2.8 * vol) + '" ry="' + f1(2.6 + 2.8 * vol) +
       '" fill="#fcfbdd" stroke="#846221" stroke-width="1.25"/>' : '') + '</g>';
 }
@@ -1565,7 +1565,7 @@ function condoomBeeld(t) {
     c += '</g>';
     if (t < 13 || (t >= 15.43 && t < 17.5)) c += lbl(74, 166, vol > 0 ? 'sperma in het tuutje' : 'tuutje', 'start', tx + tip.tx * 28, ty + tip.ty * 28);
   }
-  if (t >= 13.2 && t < 16.4) {
+  if (t >= 13.2 && t < 15.82) {
     // De animatie begint bij het spuitkanaal, dus niet in de urineblaas.
     var route = 'M418 248 ' + SPUITKANAAL + ' ' + PLASBUIS_NA_PROSTAAT + ' ' +
       penis.plasbuis.slice(PLASBUIS_IN.length + 1) + ' L' + f1(tx + tip.tx * 25) + ' ' + f1(ty + tip.ty * 25);
