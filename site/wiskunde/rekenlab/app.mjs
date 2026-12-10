@@ -174,6 +174,14 @@ function renderExplanation(){
   }
  }
 }
+// In een los rekenonderdeel ("Rekenen, …") opent Uitleg op de eerste vaardigheid met vakuitleg,
+// niet op de algemene uitleg (besluit JT 10-12-2026). Het volledige Rekenlab blijft op de algemene uitleg.
+function uitlegKeuze(){
+ const gekozen = $('skill').value;
+ if(gekozen !== 'all' || !scope) return gekozen;
+ const kandidaten = available.filter(skill => moduleSelect.value === 'all' || skill.module === moduleSelect.value);
+ return kandidaten.find(skill => heeftVakuitleg(skill.id))?.id ?? 'all';
+}
 explainSkill.addEventListener('change',()=>{
  const id = explainSkill.value;
  const skill = skills[id];
@@ -261,7 +269,7 @@ async function setTab(next){
   button.setAttribute('aria-selected', String(button.dataset.tab === tab));
  }
  if(tab === 'explain'){
-  explainSkill.value = $('skill').value;
+  explainSkill.value = uitlegKeuze();
   renderExplanation();
  }else{
   $('skill-explanation').querySelector('video')?.pause();
