@@ -1763,6 +1763,33 @@ window.ONDERDELEN = [
     bestand: "techniek/warmtepomplab/"
   },
   {
+    vak: "techniek", onderwerp: "installaties",
+    titel: "Pompenlab",
+    schooltype: "beide", bouw: "bovenbouw", kwaliteitsstatus: "proefversie",
+    soort: "Lab",
+    tekst: "Vergelijk centrifugaal-, tandwiel-, zuiger- en membraanpompen. Onderzoek cavitatie, debiet, opvoerhoogte en het werkpunt van pompen in serie of parallel. Voor vmbo, havo/vwo, mbo en hbo.",
+    plaatje: "img/pompenlab.jpg",
+    bestand: "techniek/pompenlab/"
+  },
+  {
+    vak: "techniek", onderwerp: "automatisering",
+    titel: "Pneumatieklab",
+    schooltype: "beide", bouw: "bovenbouw", kwaliteitsstatus: "proefversie",
+    soort: "Lab",
+    tekst: "Onderzoek compressoren, cilinders, ventielen en vacuüm. Bouw persluchtschakelingen en lokaliseer storingen met druk- en debietmetingen. Voor vmbo, havo/vwo, mbo en hbo.",
+    plaatje: "img/pneumatieklab.jpg",
+    bestand: "techniek/pneumatieklab/"
+  },
+  {
+    vak: "techniek", onderwerp: "installaties",
+    titel: "Turbinelab",
+    schooltype: "beide", bouw: "bovenbouw", kwaliteitsstatus: "proefversie",
+    soort: "Lab",
+    tekst: "Volg stoom, gas en water door een turbine. Vergelijk turbojet, turbofan en turboprop en onderzoek de energiebalans en kringloop van centrales. Voor vmbo, havo/vwo, mbo en hbo.",
+    plaatje: "img/turbinelab.jpg",
+    bestand: "techniek/turbinelab/"
+  },
+  {
     vak: "techniek", onderwerp: "automatisering",
     titel: "Besturen met een PLC",
     schooltype: "geen", bouw: "geen", kwaliteitsstatus: "ontwikkeling",

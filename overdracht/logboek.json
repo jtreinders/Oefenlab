@@ -5422,5 +5422,68 @@
       "rekenen/worteltrekken.html",
       "rekenen/worteltrekken.js"
     ]
+  },
+  {
+    "id": "pompenlab-ronde-2a",
+    "publicatiedatum": null,
+    "titel": "Pompenlab",
+    "omschrijving": "Bekijk vier pompen in doorsnede. Onderzoek waarom er dampbellen ontstaan en lees af waar de pomp en de leiding hetzelfde werkpunt bereiken.",
+    "vak": "techniek",
+    "lab": "techniek/pompenlab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1255
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/pompenlab/index.html",
+      "techniek/pompenlab/modules.js",
+      "techniek/pompenlab/vragen.js"
+    ]
+  },
+  {
+    "id": "pneumatieklab-ronde-2a",
+    "publicatiedatum": null,
+    "titel": "Pneumatieklab",
+    "omschrijving": "Volg perslucht door een compressor, ventiel en cilinder. Bouw een schakeling en meet waar een storing zit.",
+    "vak": "techniek",
+    "lab": "techniek/pneumatieklab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1255
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/pneumatieklab/index.html",
+      "techniek/pneumatieklab/modules.js",
+      "techniek/pneumatieklab/vragen.js"
+    ]
+  },
+  {
+    "id": "turbinelab-ronde-2a",
+    "publicatiedatum": null,
+    "titel": "Turbinelab",
+    "omschrijving": "Bekijk hoe stoom, gas en water een turbine aandrijven. Vergelijk een straalmotor en propeller en volg de energie in een centrale.",
+    "vak": "techniek",
+    "lab": "techniek/turbinelab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1255
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/turbinelab/index.html",
+      "techniek/turbinelab/modules.js",
+      "techniek/turbinelab/vragen.js"
+    ]
   }
 ]

@@ -37,10 +37,10 @@ Elke regel is een mogelijke animatiemodule, niet automatisch een afzonderlijke w
 | T-005 | Stirlingmotor | Bewegende componenten, doorsnede, procesverloop en relevante grootheden; exacte modelscope bij intake. |
 | T-006 | Stoommachine met schuif | Bewegende componenten, doorsnede, procesverloop en relevante grootheden; exacte modelscope bij intake. |
 | T-007 | Compound-stoommachine | Bewegende componenten, doorsnede, procesverloop en relevante grootheden; exacte modelscope bij intake. |
-| T-008 | Stoomturbine | Bewegende componenten, doorsnede, procesverloop en relevante grootheden; exacte modelscope bij intake. |
-| T-009 | Gasturbine | Bewegende componenten, doorsnede, procesverloop en relevante grootheden; exacte modelscope bij intake. |
-| T-010 | Straalmotor | Bewegende componenten, doorsnede, procesverloop en relevante grootheden; exacte modelscope bij intake. |
-| T-011 | Turbopropmotor | Bewegende componenten, doorsnede, procesverloop en relevante grootheden; exacte modelscope bij intake. |
+| T-008 | Stoomturbine | [Proefversie](../site/techniek/turbinelab/#stoomturbine/vrij). Zie [Turbinelab](turbinelab.md). |
+| T-009 | Gasturbine | [Proefversie](../site/techniek/turbinelab/#gasturbine/vrij). Zie [Turbinelab](turbinelab.md). |
+| T-010 | Straalmotor | [Proefversie](../site/techniek/turbinelab/#straalmotor/vrij). Zie [Turbinelab](turbinelab.md). |
+| T-011 | Turbopropmotor | [Proefversie](../site/techniek/turbinelab/#turboprop/vrij). Zie [Turbinelab](turbinelab.md). |
 | T-012 | Raketmotor | Bewegende componenten, doorsnede, procesverloop en relevante grootheden; exacte modelscope bij intake. |
 | T-013 | Elektromotor DC | Bewegende componenten, doorsnede, procesverloop en relevante grootheden; exacte modelscope bij intake. |
 | T-014 | Borstelloze DC-motor | Bewegende componenten, doorsnede, procesverloop en relevante grootheden; exacte modelscope bij intake. |
@@ -104,18 +104,18 @@ Elke regel is een mogelijke animatiemodule, niet automatisch een afzonderlijke w
 |---|---|---|
 | T-058 | Hydraulische pers | Bewegende componenten, doorsnede, procesverloop en relevante grootheden; exacte modelscope bij intake. |
 | T-059 | Hydraulische graafarm | Bewegende componenten, doorsnede, procesverloop en relevante grootheden; exacte modelscope bij intake. |
-| T-060 | Hydraulische pomp | Bewegende componenten, doorsnede, procesverloop en relevante grootheden; exacte modelscope bij intake. |
+| T-060 | Hydraulische pomp | [Deels, tandwielpomp als verdringer](../site/techniek/pompenlab/#tandwielpomp/vrij). Zie [Pompenlab](pompenlab.md). |
 | T-061 | Hydraulische motor | Bewegende componenten, doorsnede, procesverloop en relevante grootheden; exacte modelscope bij intake. |
 | T-062 | Drukbegrenzingsventiel | Bewegende componenten, doorsnede, procesverloop en relevante grootheden; exacte modelscope bij intake. |
 | T-063 | Richtingsventiel | Bewegende componenten, doorsnede, procesverloop en relevante grootheden; exacte modelscope bij intake. |
 | T-064 | Hydraulische rem | Bewegende componenten, doorsnede, procesverloop en relevante grootheden; exacte modelscope bij intake. |
 | T-065 | Hydraulische lift | Bewegende componenten, doorsnede, procesverloop en relevante grootheden; exacte modelscope bij intake. |
-| T-066 | Pneumatische cilinder | Bewegende componenten, doorsnede, procesverloop en relevante grootheden; exacte modelscope bij intake. |
-| T-067 | Pneumatische logica | Bewegende componenten, doorsnede, procesverloop en relevante grootheden; exacte modelscope bij intake. |
-| T-068 | Compressor | Bewegende componenten, doorsnede, procesverloop en relevante grootheden; exacte modelscope bij intake. |
-| T-069 | Persluchtbehandeling | Bewegende componenten, doorsnede, procesverloop en relevante grootheden; exacte modelscope bij intake. |
-| T-070 | Vacuümgrijper | Bewegende componenten, doorsnede, procesverloop en relevante grootheden; exacte modelscope bij intake. |
-| T-071 | Lekdetectie | Bewegende componenten, doorsnede, procesverloop en relevante grootheden; exacte modelscope bij intake. |
+| T-066 | Pneumatische cilinder | [Proefversie](../site/techniek/pneumatieklab/#cilinders/vrij). Zie [Pneumatieklab](pneumatieklab.md). |
+| T-067 | Pneumatische logica | [Deels, handbediende schakelingen met eindstanduitlezing](../site/techniek/pneumatieklab/#schakelingen/vrij). Zie [Pneumatieklab](pneumatieklab.md). |
+| T-068 | Compressor | [Proefversie](../site/techniek/pneumatieklab/#compressor/vrij). Zie [Pneumatieklab](pneumatieklab.md). |
+| T-069 | Persluchtbehandeling | [Proefversie](../site/techniek/pneumatieklab/#persluchtbehandeling/vrij). Zie [Pneumatieklab](pneumatieklab.md). |
+| T-070 | Vacuümgrijper | [Proefversie](../site/techniek/pneumatieklab/#vacuum/vrij). Zie [Pneumatieklab](pneumatieklab.md). |
+| T-071 | Lekdetectie | [Deels, druk- en debietdiagnose in een lesgeval](../site/techniek/pneumatieklab/#diagnose/vrij). Zie [Pneumatieklab](pneumatieklab.md). |
 
 ### Energie en installaties
 
@@ -130,9 +130,9 @@ Elke regel is een mogelijke animatiemodule, niet automatisch een afzonderlijke w
 | T-078 | Zonneboiler | Bewegende componenten, doorsnede, procesverloop en relevante grootheden; exacte modelscope bij intake. |
 | T-079 | Zonnepaneel en omvormer | Bewegende componenten, doorsnede, procesverloop en relevante grootheden; exacte modelscope bij intake. |
 | T-080 | Windturbine | Bewegende componenten, doorsnede, procesverloop en relevante grootheden; exacte modelscope bij intake. |
-| T-081 | Waterkrachtcentrale | Bewegende componenten, doorsnede, procesverloop en relevante grootheden; exacte modelscope bij intake. |
-| T-082 | Gasturbinecentrale | Bewegende componenten, doorsnede, procesverloop en relevante grootheden; exacte modelscope bij intake. |
-| T-083 | Stoomcyclus Rankine | Bewegende componenten, doorsnede, procesverloop en relevante grootheden; exacte modelscope bij intake. |
+| T-081 | Waterkrachtcentrale | [Proefversie](../site/techniek/turbinelab/#centrales/vrij). Zie [Turbinelab](turbinelab.md). |
+| T-082 | Gasturbinecentrale | [Proefversie](../site/techniek/turbinelab/#centrales/vrij). Zie [Turbinelab](turbinelab.md). |
+| T-083 | Stoomcyclus Rankine | [Deels, vaste Rankine-referentiekring](../site/techniek/turbinelab/#centrales/vrij). Zie [Turbinelab](turbinelab.md). |
 | T-084 | WKK-installatie | Bewegende componenten, doorsnede, procesverloop en relevante grootheden; exacte modelscope bij intake. |
 | T-085 | Waterstofelektrolyser | Bewegende componenten, doorsnede, procesverloop en relevante grootheden; exacte modelscope bij intake. |
 | T-086 | Brandstofcel | Bewegende componenten, doorsnede, procesverloop en relevante grootheden; exacte modelscope bij intake. |
@@ -224,16 +224,16 @@ Elke regel is een mogelijke animatiemodule, niet automatisch een afzonderlijke w
 |---|---|---|
 | T-148 | Destillatiekolom | Bewegende componenten, doorsnede, procesverloop en relevante grootheden; exacte modelscope bij intake. |
 | T-149 | Verdamper en condensor | Bewegende componenten, doorsnede, procesverloop en relevante grootheden; exacte modelscope bij intake. |
-| T-150 | Centrifugaalpomp | Bewegende componenten, doorsnede, procesverloop en relevante grootheden; exacte modelscope bij intake. |
-| T-151 | Cavitatie | Bewegende componenten, doorsnede, procesverloop en relevante grootheden; exacte modelscope bij intake. |
+| T-150 | Centrifugaalpomp | [Proefversie](../site/techniek/pompenlab/#centrifugaalpomp/vrij). Zie [Pompenlab](pompenlab.md). |
+| T-151 | Cavitatie | [Proefversie](../site/techniek/pompenlab/#cavitatie/vrij). Zie [Pompenlab](pompenlab.md). |
 | T-152 | Mengreactor | Bewegende componenten, doorsnede, procesverloop en relevante grootheden; exacte modelscope bij intake. |
 | T-153 | Filtratie | Bewegende componenten, doorsnede, procesverloop en relevante grootheden; exacte modelscope bij intake. |
 | T-154 | Centrifuge | Bewegende componenten, doorsnede, procesverloop en relevante grootheden; exacte modelscope bij intake. |
 | T-155 | Warmtebalans | Bewegende componenten, doorsnede, procesverloop en relevante grootheden; exacte modelscope bij intake. |
 | T-156 | Debietmeting | Bewegende componenten, doorsnede, procesverloop en relevante grootheden; exacte modelscope bij intake. |
 | T-157 | Niveauregeling | Bewegende componenten, doorsnede, procesverloop en relevante grootheden; exacte modelscope bij intake. |
-| T-158 | Drukregeling | Bewegende componenten, doorsnede, procesverloop en relevante grootheden; exacte modelscope bij intake. |
-| T-159 | Processtoringen | Bewegende componenten, doorsnede, procesverloop en relevante grootheden; exacte modelscope bij intake. |
+| T-158 | Drukregeling | [Deels, vaste drukregelaar in persluchtbehandeling](../site/techniek/pneumatieklab/#persluchtbehandeling/vrij). Zie [Pneumatieklab](pneumatieklab.md). |
+| T-159 | Processtoringen | [Deels, zes pneumatische storingen](../site/techniek/pneumatieklab/#diagnose/vrij). Zie [Pneumatieklab](pneumatieklab.md). |
 | T-160 | P&ID lezen | Bewegende componenten, doorsnede, procesverloop en relevante grootheden; exacte modelscope bij intake. |
 | T-161 | Regelkring afstellen | Bewegende componenten, doorsnede, procesverloop en relevante grootheden; exacte modelscope bij intake. |
 
