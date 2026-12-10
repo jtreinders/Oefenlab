@@ -31,3 +31,11 @@
 .round4t table { border-collapse: collapse; width: 100%; max-width: 32rem; margin-block: .6rem; }
 .round4t th, .round4t td { border: 1px solid #aab7cc; text-align: center; }
 .round4t caption { font-weight: 700; }
+
+.round4t .meetgrafieken {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%, 16rem),1fr));
+  gap: 1rem;
+}
+.round4t .meetgrafieken figure { margin: 0; min-width: 0; }
+.round4t .meetpunt { fill: var(--ol-ink); }

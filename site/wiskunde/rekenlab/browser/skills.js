@@ -320,6 +320,18 @@ for(const skill of meetRows){
  skills[skill.id]=skill;
  coveragePolicies[skill.id]={minContents:4,minStructures:2,allowedStructures:skill.variants};
 }
+export const v228CoveragePolicies={...coveragePolicies};
+const assenbeleid = coveragePolicies['rk.b.005'];
+coveragePolicies['rk.b.005'] = {
+ ...assenbeleid,
+ signalPolicy:{
+  ...assenbeleid.signalPolicy,
+  signals:{
+   ...assenbeleid.signalPolicy.signals,
+   'asgrootheden-en-eenheden':{minTier:1,tier:1,variant:'as-lezen'},
+  },
+ },
+};
 export const tableBands=[[1,2,5,10],[1,2,3,4,5,10],[1,2,3,4,5,6,8,10],[1,2,3,4,5,6,7,8,9,10],[2,3,4,5,6,7,8,9,10,11,12]];
 export function prerequisiteFor(id,diagnostic){
  if(id.startsWith('rk.v.'))return null; // Conceptuele fouten bewijzen geen tekort in een andere vaardigheid.
