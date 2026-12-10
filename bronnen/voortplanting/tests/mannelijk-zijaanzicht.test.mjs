@@ -53,10 +53,15 @@ test('de animatie gebruikt de zaadleider en bewegende plasbuis als één route',
   assert.equal((route.match(/M/g) || []).length, 1);
 });
 
-test('het externe beeld in de condoomanimatie toont geen doorsnede', () => {
-  const condoom = fig.condoom();
-  assert.match(condoom.svg, /vp-p-balzak/);
-  assert.doesNotMatch(condoom.svg, /vp-p-teelbal|vp-p-bijbal/);
+test('de condoomanimatie gebruikt de goedgekeurde zijdoorsnede', () => {
+  const basis = tekenen(0);
+  const condoom = fig.condoom().svg;
+  assert.match(condoom, /vp-bovenbeen|vp-p-balzak/);
+  const context = beeld => beeld.match(/<g aria-hidden="true">.*?<\/g>/)[0];
+  assert.equal(context(condoom), context(basis));
+  for (const id of ['balzak', 'bijbal', 'teelbal']) {
+    assert.equal(getPath(condoom, 'class="vp-p-' + id + '"'), getPath(basis, 'class="vp-p-' + id + '"'));
+  }
 });
 
 test('klikken en Enter sturen het juiste orgaan naar dezelfde oefenlogica', () => {
