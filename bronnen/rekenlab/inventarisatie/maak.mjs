@@ -262,7 +262,7 @@ const domains=[...new Set(rows.map(r=>r.domain))].map(domain=>{
 const readme=`# Actuele dekking van Rekenlab
 
 Rekenlab telt **${matrix.activeSkillCount} actieve vaardigheden** bij generator **${generatorVersion}**.
-Van de **${rows.length} ontwerpdoelen** hebben er **${matrix.practiceReadyGoalCount}** een beschikbare oefenroute en zijn er **${matrix.completedGoalCount} af**.
+Van de **${rows.length} ontwerpdoelen** hebben er **${matrix.practiceReadyGoalCount}** een oefenroute die aan de huidige criteria voldoet. Er zijn **${matrix.completedGoalCount} doelen af**.
 De routekolom telt ontwerpdoelen. Eén doel kan verschillende bestaande routes gebruiken of een route delen met een ander doel.
 
 | Domein | Ontwerpdoelen | Oefenroute gereed | Vakuitleg | Af |
