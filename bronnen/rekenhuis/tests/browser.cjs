@@ -121,6 +121,38 @@ async function main(){
   await context.close();
   console.log('Gelijke meubels hebben eigen namen; toetsenbordfocus blijft na plaatsen en draaien');
  }
+ {
+  const {buy:buyItem}=await import('../../../site/wiskunde/rekenhuis/shop.mjs');
+  const {placeOutdoor}=await import('../../../site/wiskunde/rekenhuis/estate.mjs');
+  const fixture=newGame();
+  const plant=buyItem(fixture,'plant','gekozen-plant');
+  const path=buyItem(fixture,'garden-path','gekozen-pad');
+  placeOutdoor(fixture,path,8,8,1);
+  const {context,pg}=await page(1280,{fixture});
+  await choose(pg,'Plant · opgeborgen');
+  await pg.locator('#view-estate').click();
+  await state(pg);
+  const gardenItem=pg.getByRole('button',{name:/^Tuinpad, /});
+  await gardenItem.focus();
+  await pg.keyboard.press('Space');
+  assert.equal(await gardenItem.getAttribute('aria-pressed'),'true');
+  await pg.locator('#view-house').click();
+  await state(pg);
+  await panel(pg,'inventory');
+  const plantChoice=pg.locator(`[data-focus="inventory:${plant}"]`);
+  assert.equal(await plantChoice.getAttribute('aria-pressed'),'true');
+  await panel(pg,'shop');
+  await panel(pg,'inventory');
+  assert.equal(await plantChoice.getAttribute('aria-pressed'),'true');
+  await pg.locator('#view-estate').click();
+  const visited=await state(pg);
+  assert.equal(await gardenItem.getAttribute('aria-pressed'),'true');
+  assert.equal(await pg.locator('#selection').textContent(),'Tuinpad gekozen · 90°');
+  assert.deepEqual(visited.inventory,fixture.inventory);
+  assert.equal(visited.coins,fixture.coins);
+  await context.close();
+  console.log('Kamer, winkel en tuin herstellen de objectkeuze zonder inventaris of saldo te wijzigen');
+ }
  {const {context,pg}=await page(390,{touch:true,blocked:true,docent:true});await lab(pg);await pg.locator('#simulate button').click();await feedback(pg,/Beloning niet verwerkt/);assert.equal(await pg.locator('#coins').textContent(),'25');await pg.getByText('Opslaan',{exact:true}).click();const download=pg.waitForEvent('download');await pg.locator('#export').click();await download;await context.close();console.log('Geblokkeerde opslag: geen onbevestigde beloning, exporteren blijft werken');}
  {const {context,pg}=await page(1280,{docent:true});const other=await context.newPage();await other.goto(base+'/wiskunde/rekenhuis/?docent=1');await lab(other);await other.locator('#simulate button').click();await feedback(pg,/ander tabblad/);await lab(pg);await pg.locator('#simulate button').click();await feedback(pg,/ander tabblad/);assert.equal((await state(pg)).coins,55);await context.close();console.log('Gelijktijdig tabblad overschrijft geen voortgang');}
  {const {context,pg}=await page(1280,{own:false,reduced:true});await pg.locator('[data-catalog="lamp"]').focus();await pg.keyboard.press('Enter');await pg.locator('#power').click();assert.equal((await state(pg)).design.examples['cozy-nature'].find(i=>i.catalogId==='lamp').powered,false);await pg.locator('#power').click();await state(pg);assert.equal(await pg.locator('[data-catalog="lamp"] .light-glow').evaluate(el=>getComputedStyle(el).animationName),'none');await pg.getByText('Opslaan',{exact:true}).click();await pg.locator('#pause-motion').click();assert.equal((await state(pg)).design.paused,true);await context.close();console.log('Verlichting, pauze en reduced motion');}

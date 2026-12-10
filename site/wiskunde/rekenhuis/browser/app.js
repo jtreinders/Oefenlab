@@ -141,7 +141,31 @@ const roomId=()=>state.design.mode==='own'?state.design.house.roomId:'room-1';
 const activeRoom=()=>outside()?zone():board().world.rooms.find(r=>r.id===roomId());
 const overview=()=>!outside()&&state.design.mode==='own'&&state.design.house.view==='house';
 const clampCamera=c=>boundedCamera(c,outside()?estateCameraLimits(state,Math.max(estateRules.minZoom,Math.min(estateRules.maxZoom,c.zoom))):overview()?houseCameraBounds(state.world,state.design.house.floorId,Math.max(.7,Math.min(2.5,c.zoom))):undefined);
-function clearNavigation(){selected=null;draft=null;preview=null;panMode=false;cell=outside()?{x:zone().x,y:zone().y}:{x:0,y:0};camera={x:0,y:0,zoom:1};}
+function selectionContext(){
+ if(state.design.mode!=='own')return state.design.mode;
+ if(savedOutside())return 'garden:'+zone().id;
+ return state.design.house.view==='room'?'room:'+roomId():null;
+}
+const selections=new Map();
+let activeSelectionContext=selectionContext();
+function syncSelection(){
+ const context=selectionContext();
+ if(context===activeSelectionContext)return;
+ if(activeSelectionContext){
+  if(selected)selections.set(activeSelectionContext,{id:selected,rotation});
+  else selections.delete(activeSelectionContext);
+ }
+ activeSelectionContext=context;
+ const choice=selections.get(context);
+ const items=savedOutside()?outdoorItems(state):board().inventory;
+ const item=choice&&items.find(i=>i.id===choice.id);
+ selected=item?.id??null;
+ rotation=item?.placement?.rotation??(item?choice.rotation:0);
+}
+function clearNavigation(){
+ if(draft)selected=null;
+ draft=null;preview=null;panMode=false;cell=outside()?{x:zone().x,y:zone().y}:{x:0,y:0};camera={x:0,y:0,zoom:1};
+}
 function openRoom(id,view='room'){const room=state.world.rooms.find(r=>r.id===id);if(!room)return;clearNavigation();cell={x:0,y:0};return transact(s=>{s.design.estate.view='house';s.design.house={roomId:id,floorId:room.floorId,view};s.design.cameras.own={...camera};});}
 function changeLocation(view){clearNavigation();panel=null;$('filter-style').value='all';$('filter-category').value='all';camera={...(view==='estate'?state.design.estate.camera:state.design.cameras.own)};cell=view==='estate'?{x:zone().x,y:zone().y}:{x:0,y:0};transact(s=>{s.design.mode='own';s.design.estate.view=view;});}
 function selectZone(id){const p=state.estate.parcels.find(p=>p.id===id);if(!p)return;clearNavigation();cell={x:p.x,y:p.y};return transact(s=>{s.design.mode='own';s.design.estate.view='estate';s.design.estate.zoneId=id;s.design.estate.camera={...camera};});}
@@ -194,7 +218,7 @@ async function select(id){
  return true;
 }
 async function choose(x,y){if(!editing)return; if(!selected||overview()){tell('Kies eerst een object in de kamer, winkel of inventaris.',true);return;}const pending=draft;preview=null;const tx=await transact(s=>outside()?(pending?startProject(s,pending.catalogId,pending.projectId,x,y,rotation):placeOutdoor(s,selected,x,y,rotation)):place(workspace(s),selected,roomId(),x,y,rotation));if(tx.ok){if(pending){draft=null;selected=tx.result;render();}tell(pending?'Eerste bouwfase betaald en gebouwd. Selecteer het project om verder te bouwen.':'Object geplaatst. Je kunt het opnieuw verplaatsen.');}return tx.ok;}
-function setMode(mode){draft=null;selected=null;preview=null;panMode=false;cell=mode==='own'&&state.design.estate.view==='estate'?{x:zone().x,y:zone().y}:{x:0,y:0};camera={...savedCamera({...state,design:{...state.design,mode}})};transact(s=>{s.design.mode=mode;});}
+function setMode(mode){clearNavigation();cell=mode==='own'&&state.design.estate.view==='estate'?{x:zone().x,y:zone().y}:{x:0,y:0};camera={...savedCamera({...state,design:{...state.design,mode}})};transact(s=>{s.design.mode=mode;});}
 function openPanel(kind){
  if(kind==='shop'){location.hash=location.hash==='#winkel'?'':'winkel';return;}
  if(location.hash==='#winkel')location.hash='';
@@ -265,6 +289,7 @@ function renderLists(){
  if(inventory.length>inventoryLimit)$('inventory').append(button('Meer meubels',()=>{inventoryLimit+=24;render();}));
 }
 function render(){
+ syncSelection();
  if(location.hash==='#winkel')panel='shop';
  document.body.classList.toggle('spel-winkel',location.hash==='#winkel');
  document.body.classList.toggle('huis-inrichten',editing&&!shopActive());
@@ -425,7 +450,7 @@ $('import').onchange=()=>readFile($('import'),async text=>{
  setTransactionBusy(true);
  try{
   const tx=await updateGame(storage,current=>({state:mergeRewardHistory(imported,current)}),{expected:expectedRaw,initial:state,key:gameKey,recover:!loaded.writable});
-  state=tx.state;expectedRaw=tx.raw;selected=null;draft=null;preview=null;cell=outside()?{x:zone().x,y:zone().y}:{x:0,y:0};panMode=false;lastResult=null;camera={...savedCamera(state)};
+  state=tx.state;expectedRaw=tx.raw;selections.clear();selected=null;draft=null;preview=null;cell=outside()?{x:zone().x,y:zone().y}:{x:0,y:0};panMode=false;lastResult=null;camera={...savedCamera(state)};
   $('repeat').disabled=true;$('receipt').textContent='Voortgang geïmporteerd.';writable=true;unsavedChanges=false;loaded.message='Voortgang wordt op dit apparaat bewaard.';render();houseUI.resetPlan();estateUI.reset();tell('Spelvoortgang hersteld. Bestaande munten en meubels zijn behouden. Reeds verwerkte reeksen blijven één keer beloond.');
  }finally{setTransactionBusy(false);}
 });
