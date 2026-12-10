@@ -89,7 +89,9 @@ window.VAKKEN = [
     { id: "motoren", naam: "Motoren en aandrijving", icoon: "bliksem" },
     { id: "installaties", naam: "Energie en installaties", icoon: "druppel" },
     { id: "automatisering", naam: "Regeltechniek en automatisering", icoon: "rekenmachine" },
-    { id: "verbinden", naam: "Lassen en verbinden", icoon: "ster" }
+    { id: "mechatronica", naam: "Mechatronica", icoon: "rekenmachine" },
+    { id: "verbinden", naam: "Lassen en verbinden", icoon: "ster" },
+    { id: "productietechniek", naam: "Productietechniek", icoon: "rekenmachine" }
   ]},
   { id: "hoger-onderwijs", naam: "Hoger onderwijs", kleur: "#16233b", onderwerpen: [
     { id: "organische-chemie", naam: "Organische chemie", icoon: "kolf" },
@@ -1795,6 +1797,60 @@ window.ONDERDELEN = [
     tekst: "Volg stoom, gas en water door een turbine en onderzoek de energiebalans van centrales.", zoektekst: "Volg stoom, gas en water door een turbine. Vergelijk turbojet, turbofan en turboprop en onderzoek de energiebalans en kringloop van centrales. Voor vmbo, havo/vwo, mbo en hbo.",
     plaatje: "img/turbinelab.jpg",
     bestand: "techniek/turbinelab/"
+  },
+  {
+    vak: "techniek", onderwerp: "productietechniek",
+    titel: "Verspaningslab",
+    schooltype: "beide", hogeronderwijs: true, bouw: "geen", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Bedien een draaibank, freesmachine en virtuele CNC.", zoektekst: "Bewerk materiaal door te draaien, frezen, boren, tappen en slijpen. Onderzoek spanen en reken met snijsnelheid, voeding en tijd. Voor vmbo, mbo, havo/vwo en hbo.",
+    plaatje: "img/verspaningslab.jpg",
+    bestand: "techniek/verspaningslab/"
+  },
+  {
+    vak: "techniek", onderwerp: "productietechniek",
+    titel: "Fabricagelab",
+    schooltype: "beide", hogeronderwijs: true, bouw: "geen", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Volg spuitgieten, extrusie, metaalvormen en 3D-printen.", zoektekst: "Onderzoek spuitgieten, extrusie, gieten, smeden, walsen, plaatbewerking, FDM, SLA en SLS. Kies een productiemethode op basis van eisen. Voor vmbo, mbo, havo/vwo en hbo.",
+    plaatje: "img/fabricagelab.jpg",
+    bestand: "techniek/fabricagelab/"
+  },
+  {
+    vak: "techniek", onderwerp: "productietechniek",
+    titel: "Productielab",
+    schooltype: "beide", hogeronderwijs: true, bouw: "geen", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Bouw een productielijn, los knelpunten op en bereken OEE.", zoektekst: "Sorteer, vervoer, monteer en verpak producten. Onderzoek transportbanden, pick-and-place, wachtrijen, OEE en statistische kwaliteitscontrole. Voor vmbo, mbo, havo/vwo en hbo.",
+    plaatje: "img/productielab.jpg",
+    bestand: "techniek/productielab/"
+  },
+  {
+    vak: "techniek", onderwerp: "mechatronica",
+    titel: "Roboticalab",
+    schooltype: "beide", hogeronderwijs: true, bouw: "geen", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Bedien een robotarm. Vergelijk robottypen en programmeer virtuele trajecten.", zoektekst: "Robottechniek, robottypen, voorwaartse en inverse kinematica, grijpers, trajectplanning en botsingsdetectie. Voor vmbo, mbo, havo/vwo en hbo.",
+    plaatje: "img/roboticalab.jpg",
+    bestand: "techniek/roboticalab/"
+  },
+  {
+    vak: "techniek", onderwerp: "mechatronica",
+    titel: "Regeltechnieklab",
+    schooltype: "beide", hogeronderwijs: true, bouw: "geen", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Regel temperatuur, vloeistofniveau en motortoerental. Vergelijk P, PI en PID.", zoektekst: "Onderzoek open en gesloten regelkringen, aan-uitregeling, staprespons, Bodeplot, sampletijd, meetruis en regelaarontwerp. Voor vmbo, mbo, havo/vwo en hbo.",
+    plaatje: "img/regeltechnieklab.jpg",
+    bestand: "techniek/regeltechnieklab/"
+  },
+  {
+    vak: "techniek", onderwerp: "mechatronica",
+    titel: "Storingsdiagnoselab",
+    schooltype: "beide", hogeronderwijs: true, bouw: "geen", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Meet aan defecte installaties, sluit oorzaken uit en controleer virtueel herstel.", zoektekst: "Storingen in schakelingen, elektromotoren, pneumatiek, hydrauliek, sensoren, PLC en warmtepompen. Analyseer trillingen en thermografie. Voor vmbo, mbo, havo/vwo en hbo.",
+    plaatje: "img/storingsdiagnoselab.jpg",
+    bestand: "techniek/storingsdiagnoselab/"
   },
   {
     vak: "techniek", onderwerp: "automatisering",

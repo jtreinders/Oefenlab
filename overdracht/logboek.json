@@ -3002,14 +3002,15 @@
     "id": "voortplantingslab",
     "publicatiedatum": null,
     "titel": "Nieuw lab: Voortplanting",
-    "omschrijving": "Nieuw bij biologie: het lab Voortplanting. Bekijk de geslachtsorganen, volg de menstruatiecyclus en de bevruchting, en zie hoe een baby groeit. Je ziet ook hoe voorbehoedsmiddelen werken en je kunt jezelf testen.",
+    "omschrijving": "Nieuw bij biologie: het lab Voortplanting. Bekijk de geslachtsorganen, volg de menstruatiecyclus en de bevruchting, en zie hoe een baby groeit. Je leert ook hoe voorbehoedsmiddelen werken, hoe je je lichaam verzorgt en hoe je een condoom omdoet. Test jezelf met oefenvragen.",
     "vak": "biologie",
     "lab": "biologie/voortplanting/voortplantingslab.html",
     "onderdeel": null,
     "url": null,
     "type": "nieuw",
     "prs": [
-      1026
+      1026,
+      1266
     ],
     "status": "concept",
     "publicatiebewijs": null,
@@ -5511,6 +5512,132 @@
       "homepage.css",
       "homepage-niveaus.js",
       "onderdelen.js"
+    ]
+  },
+  {
+    "id": "verspaningslab-ronde-2b",
+    "publicatiedatum": null,
+    "titel": "Nieuw in Techniek: Verspaningslab",
+    "omschrijving": "Bedien een draaibank, freesmachine en virtuele CNC.",
+    "vak": "techniek",
+    "lab": "techniek/verspaningslab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1270
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/verspaningslab/index.html",
+      "techniek/verspaningslab/modules.js",
+      "techniek/verspaningslab/vragen.js"
+    ]
+  },
+  {
+    "id": "fabricagelab-ronde-2b",
+    "publicatiedatum": null,
+    "titel": "Nieuw in Techniek: Fabricagelab",
+    "omschrijving": "Volg spuitgieten, extrusie, metaalvormen en 3D-printen.",
+    "vak": "techniek",
+    "lab": "techniek/fabricagelab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1270
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/fabricagelab/index.html",
+      "techniek/fabricagelab/modules.js",
+      "techniek/fabricagelab/vragen.js"
+    ]
+  },
+  {
+    "id": "productielab-ronde-2b",
+    "publicatiedatum": null,
+    "titel": "Nieuw in Techniek: Productielab",
+    "omschrijving": "Bouw een productielijn, los knelpunten op en bereken OEE.",
+    "vak": "techniek",
+    "lab": "techniek/productielab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1270
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/productielab/index.html",
+      "techniek/productielab/modules.js",
+      "techniek/productielab/vragen.js"
+    ]
+  },
+  {
+    "id": "roboticalab-ronde-2c",
+    "publicatiedatum": null,
+    "titel": "Nieuw in Techniek: Roboticalab",
+    "omschrijving": "Bedien een robotarm. Vergelijk robottypen en programmeer virtuele trajecten.",
+    "vak": "techniek",
+    "lab": "techniek/roboticalab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1275
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/roboticalab/index.html",
+      "techniek/roboticalab/app.js",
+      "techniek/roboticalab/lessen.js"
+    ]
+  },
+  {
+    "id": "regeltechnieklab-ronde-2c",
+    "publicatiedatum": null,
+    "titel": "Nieuw in Techniek: Regeltechnieklab",
+    "omschrijving": "Regel temperatuur, vloeistofniveau en motortoerental. Vergelijk P, PI en PID.",
+    "vak": "techniek",
+    "lab": "techniek/regeltechnieklab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1275
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/regeltechnieklab/index.html",
+      "techniek/regeltechnieklab/app.js",
+      "techniek/regeltechnieklab/lessen.js"
+    ]
+  },
+  {
+    "id": "storingsdiagnoselab-ronde-2c",
+    "publicatiedatum": null,
+    "titel": "Nieuw in Techniek: Storingsdiagnoselab",
+    "omschrijving": "Meet aan defecte installaties, sluit oorzaken uit en controleer virtueel herstel.",
+    "vak": "techniek",
+    "lab": "techniek/storingsdiagnoselab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1275
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/storingsdiagnoselab/index.html",
+      "techniek/storingsdiagnoselab/app.js",
+      "techniek/storingsdiagnoselab/scenarios.js"
     ]
   }
 ]

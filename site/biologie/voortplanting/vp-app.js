@@ -93,7 +93,7 @@ function tekenStap() {
   $$('#u-bol button').forEach(function (b, i) { b.addEventListener('click', function () { uStap = i; tekenStap(); }); });
   stopFig();
   var cap = $('#u-cap'); cap.textContent = '';
-  uStop = toonFig($('#u-fig'), s.fig, s.opt, (s.fig === 'weg' || s.fig === 'bevruchting') ? cap : null);
+  uStop = toonFig($('#u-fig'), s.fig, s.opt, (s.fig === 'weg' || s.fig === 'bevruchting' || s.fig === 'condoom') ? cap : null);
 }
 $('#u-vorige').addEventListener('click', function () {
   if (uStap > 0) uStap--;
@@ -116,7 +116,7 @@ wegTab.uitleg = stopFig;
 /* ================= VRIJ PROBEREN ================= */
 var DELEN = [
   ['organen', 'Geslachtsorganen'], ['erectie', 'Erectie'], ['puberteit', 'Puberteit'], ['cyclus', 'Menstruatiecyclus'],
-  ['bevruchting', 'Bevruchting'], ['zwanger', 'Zwangerschap'], ['bevalling', 'Bevalling'], ['middel', 'Voorbehoedsmiddelen'], ['soa', 'Soa’s']
+  ['bevruchting', 'Bevruchting'], ['zwanger', 'Zwangerschap'], ['bevalling', 'Bevalling'], ['middel', 'Voorbehoedsmiddelen'], ['verzorging', 'Verzorging'], ['soa', 'Soa’s']
 ];
 var vDeel = lees('v_deel', 'organen'), vStop = null, vToestand = lees('v_toestand', {});
 if (!DELEN.some(function (d) { return d[0] === vDeel; })) vDeel = 'organen';
@@ -130,7 +130,7 @@ function tekenDeelChips() {
 function tekenDeel() {
   stopVrij();
   $('#v-boven').innerHTML = ''; $('#v-cap').textContent = ''; $('#v-paneel').innerHTML = '';
-  ({organen: vOrganen, erectie: vErectie, puberteit: vPuberteit, cyclus: vCyclus, bevruchting: vBevruchting, zwanger: vZwanger, bevalling: vBevalling, middel: vMiddel, soa: vSoa})[vDeel]();
+  ({organen: vOrganen, erectie: vErectie, puberteit: vPuberteit, cyclus: vCyclus, bevruchting: vBevruchting, zwanger: vZwanger, bevalling: vBevalling, middel: vMiddel, verzorging: vVerzorging, soa: vSoa})[vDeel]();
 }
 opTab.vrij = function () { tekenDeelChips(); tekenDeel(); };
 wegTab.vrij = stopVrij;
@@ -385,6 +385,32 @@ function vMiddel() {
     '<p style="margin:0"><span class="badge ja">✓ tegen zwangerschap' + (d.nood ? ' (noodmiddel)' : '') + '</span><span class="badge ' + (d.soa ? 'ja">✓' : 'nee">✗') + ' tegen soa’s</span></p>' +
     '<p style="margin:0"><b>Gebruik:</b> ' + esc(d.gebruik) + '</p>' +
     '<details class="vraagje"><summary>Welk middel is het beste?</summary><p>Dat hangt af van wat je wilt. Alleen het condoom beschermt ook tegen soa’s. Een huisarts of de GGD kan je helpen kiezen.</p></details>';
+}
+
+/* --- verzorging --- */
+var VERZ = [
+  ['condoom', 'Condoom omdoen', 'Volg de animatie stap voor stap. Pauzeer waar je wilt.'],
+  ['vrouwencondoom', 'Vrouwencondoom', 'Kies een stap.'],
+  ['tampon', 'Tampon inbrengen', 'Een tampon duw je schuin naar achteren, in de richting van je onderrug. Het touwtje blijft buiten.'],
+  ['middelen', 'Menstruatiemiddelen', 'Maandverband, inlegkruisje, tampon, menstruatiecup en menstruatieondergoed. Welk middel je kiest, mag je zelf weten.'],
+  ['penis', 'Penis wassen', 'Schuif de voorhuid voorzichtig terug en spoel met lauw water. Zeep is niet nodig.'],
+  ['vulva', 'Vulva wassen', 'Alleen lauw water, van voren naar achteren. De vagina maakt zichzelf schoon.'],
+  ['teelbal', 'Teelballen voelen', 'Na een warme douche: rol elke teelbal tussen duim en vingers. Hard knobbeltje? Naar de huisarts.']
+];
+function vVerzorging() {
+  var k = vt('verz', 'condoom'), st = vt('vcstap', 1);
+  if (!VERZ.some(function (x) { return x[0] === k; })) k = 'condoom';
+  $('#v-boven').innerHTML = '<div class="chips" id="vz-k" role="group" aria-label="Kies een onderwerp" style="margin-bottom:10px">' + VERZ.map(function (x) { return '<button data-z="' + x[0] + '">' + esc(x[1]) + '</button>'; }).join('') + '</div>' +
+    (k === 'vrouwencondoom' ? '<div class="chips" id="vz-s" role="group" aria-label="Kies een stap" style="margin-bottom:10px">' + [1, 2, 3].map(function (i) { return '<button data-s="' + i + '">Stap ' + i + '</button>'; }).join('') + '</div>' : '');
+  seg('#vz-k', 'z', k);
+  knoppen('#vz-k', 'z', function (x) { vzet('verz', x); tekenDeel(); });
+  if (k === 'vrouwencondoom') { seg('#vz-s', 's', String(st)); knoppen('#vz-s', 's', function (x) { vzet('vcstap', +x); tekenDeel(); }); }
+  var d = VERZ.filter(function (x) { return x[0] === k; })[0];
+  if (k === 'condoom') vStop = toonFig($('#v-fig'), 'condoom', {}, $('#v-cap'));
+  else if (k === 'vrouwencondoom') toonFig($('#v-fig'), 'vrouwencondoom', {stap: st});
+  else toonFig($('#v-fig'), 'verzorging', {thema: k});
+  $('#v-paneel').innerHTML = '<h2 class="ol-h2">' + esc(d[1]) + '</h2><p style="margin:0">' + esc(d[2]) + '</p>' +
+    '<details class="vraagje"><summary>Meer weten?</summary><p>Lees het hele verhaal bij Uitleg › Je lichaam verzorgen.</p></details>';
 }
 
 /* --- soa's --- */
