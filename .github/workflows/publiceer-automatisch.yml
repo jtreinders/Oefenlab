@@ -140,7 +140,10 @@ jobs:
       !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled')
     runs-on: ubuntu-24.04
     timeout-minutes: 30
-    steps:
+    outputs:
+      onbereikbaar: ${{ steps.upload.outputs.onbereikbaar }}
+    # Dezelfde stappen gebruikt de tweede poging hieronder (YAML-anker).
+    steps: &publicatiestappen
       - uses: actions/checkout@v4
         with:
           # Geschiedenis zonder bestandsinhoud: genoeg voor lastmod per pagina.
@@ -173,6 +176,9 @@ jobs:
           printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/id_ed25519
           printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
       - name: Volledige actuele site publiceren
+        id: upload
+        # Een onbereikbare server handelt de stap 'Uploadresultaat' hieronder af.
+        continue-on-error: true
         env:
           SSH_HOST: ${{ secrets.SSH_HOST }}
           SSH_USER: ${{ secrets.SSH_USER }}
@@ -184,11 +190,26 @@ jobs:
           # Na een merge snel; 's nachts grondig; handmatig naar keuze.
           VERGELIJKING: ${{ github.event_name == 'schedule' && 'grondig' || inputs.vergelijking || 'snel' }}
         run: python3 .github/scripts/sftp_publiceer_site.py
+      - name: Uploadresultaat
+        # Onbereikbaar bij de eerste poging: deze job slaagt en publiceren_opnieuw probeert een nieuwe computer.
+        # Elke andere fout, of onbereikbaar bij de tweede poging, laat de job mislukken.
+        if: steps.upload.outcome != 'success'
+        env:
+          ONBEREIKBAAR: ${{ steps.upload.outputs.onbereikbaar }}
+          JOB: ${{ github.job }}
+        run: |
+          if [ "$ONBEREIKBAAR" = true ] && [ "$JOB" = publiceren ]; then
+            echo '::warning::Server onbereikbaar vanaf deze computer; de upload wordt op een nieuwe computer herhaald.'
+          else
+            echo '::error::Upload mislukt.'
+            exit 1
+          fi
       - name: Beperkte HTTP-rooktest
+        if: steps.upload.outcome == 'success'
         run: python3 .github/scripts/rooktest_publicatie.py
       - name: Gewijzigde pagina's melden bij Bing (IndexNow)
         # Een fout hier maakt de publicatie niet ongedaan en blokkeert niets.
-        if: success() && steps.indexnow_sleutel.outcome == 'success'
+        if: success() && steps.upload.outcome == 'success' && steps.indexnow_sleutel.outcome == 'success'
         continue-on-error: true
         env:
           INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY || vars.INDEXNOW_KEY }}
@@ -197,15 +218,26 @@ jobs:
         if: always()
         run: rm -f ~/.ssh/id_ed25519 ~/.ssh/known_hosts
 
+  # Besluit JT 10-12-2026: de server van de host weigert soms een GitHub-computer
+  # (alle pogingen vanaf dat adres mislukken, een volgende run lukt wel). Was de
+  # server onbereikbaar, probeer dan precies één keer opnieuw op een nieuwe computer.
+  publiceren_opnieuw:
+    needs: [publiceren]
+    if: needs.publiceren.result == 'success' && needs.publiceren.outputs.onbereikbaar == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps: *publicatiestappen
+
   resultaat:
-    needs: [wijzigingen, basiscontrole, rekenlab, rekenhuis, nask, leerinhoud, publiceren]
+    needs: [wijzigingen, basiscontrole, rekenlab, rekenhuis, nask, leerinhoud, publiceren, publiceren_opnieuw]
     if: always() && needs.wijzigingen.result != 'skipped' && needs.wijzigingen.outputs.doorgaan != 'false'
     runs-on: ubuntu-24.04
     timeout-minutes: 2
     steps:
       - name: Publicatieresultaat en herstelopdracht melden
         env:
-          RESULTAAT: ${{ needs.publiceren.result }}
+          # Geslaagd als de eerste upload lukte, of anders de tweede poging op een nieuwe computer.
+          RESULTAAT: ${{ needs.publiceren.outputs.onbereikbaar == 'true' && needs.publiceren_opnieuw.result || needs.publiceren.result }}
           RESULTATEN: ${{ toJSON(needs) }}
         run: |
           if [ "$RESULTAAT" = success ]; then
