@@ -1,5 +1,5 @@
 import {createHash} from 'node:crypto';
-import {v226Variants} from '../../../site/wiskunde/rekenlab/skills.mjs';
+import {skills} from '../../../site/wiskunde/rekenlab/skills.mjs';
 import {check} from '../../../site/wiskunde/rekenlab/check.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -27,17 +27,24 @@ test('Herlaad een herhaalreeks met inhoudsbewijs uit een lange tabel', () => {
   assert.deepEqual(restored.practice.learner.skills[skillId].review, review);
 });
 
-test('2.26.0 behoudt de oorspronkelijke opgaven van alle actieve vaardigheden', () => {
-  const hash = createHash('sha256');
-  for (const [skillId, variants] of Object.entries(v226Variants)) {
-    for (const variant of variants) for (const tier of [1, 2, 3, 4, 5]) {
-      for (const seed of [0, 41, 123456789]) {
-        hash.update(JSON.stringify(generate({skillId, variant, tier, seed, generatorVersion: '2.26.0'})) + '\n');
+const historischeReeksen = {
+  '2.26.0': '14899402a66614137afd7880ba3c37979cfa6054467f9ca94142b4855512a6b2',
+  '2.27.0': '5858b4a40f4d168143be5d30eb83f5eb8debc2c9f20994a7c25cd49625db4654',
+  '2.28.0': '4d9dae309924225b476993d8a43ee38917422a5e5a6733065f812560a015b656',
+};
+for (const [generatorVersion, verwacht] of Object.entries(historischeReeksen)) {
+  test(generatorVersion + ' behoudt de oorspronkelijke opgaven van alle actieve vaardigheden', () => {
+    const hash = createHash('sha256');
+    for (const [skillId, {variants}] of Object.entries(skills)) {
+      for (const variant of variants) for (const tier of [1, 2, 3, 4, 5]) {
+        for (const seed of [0, 41, 123456789]) {
+          hash.update(JSON.stringify(generate({skillId, variant, tier, seed, generatorVersion})) + '\n');
+        }
       }
     }
-  }
-  assert.equal(hash.digest('hex'), '14899402a66614137afd7880ba3c37979cfa6054467f9ca94142b4855512a6b2');
-});
+    assert.equal(hash.digest('hex'), verwacht);
+  });
+}
 
 test('Machten met negatief grondtal vragen om de pariteit van de exponent', () => {
   const tekens = new Set();
@@ -206,21 +213,23 @@ test('Een oefenreeks blijft bij de laatste beschikbare hint', () => {
   assert.equal(practice.hint(), q.answer.hints[1]);
 });
 
-test('Een oude 2.26.0-meetreeks hervat en registreert nieuwe antwoorden in haar eigen cohort', () => {
+for (const generatorVersion of Object.keys(historischeReeksen)) {
+ test(generatorVersion + ' hervat en registreert meetantwoorden in het oorspronkelijke cohort', () => {
   const skillId = 'rk.m.001';
   const now = 1000;
   const p = new Practice();
-  p.start({skillIds: [skillId], sessionId: 'oud-5d', now});
-  p.session.generatorVersion = p.session.pending.generatorVersion = '2.26.0';
+  p.start({skillIds: [skillId], sessionId: 'oud-5d-' + generatorVersion, now});
+  p.session.generatorVersion = p.session.pending.generatorVersion = generatorVersion;
   const {practice, warning} = recover(p.snapshot());
   assert.equal(warning, null);
   const a = generate(practice.session.pending);
   assert.equal(practice.submit(a.questionId, a.answer.oplossingen[0], now).correct, true);
   const b = practice.next(now);
-  assert.equal(b.generatorVersion, '2.26.0');
+  assert.equal(b.generatorVersion, generatorVersion);
   assert.notEqual(a.variant, b.variant);
-  assert.equal(practice.learner.skills[skillId].history[0].generatorVersion, '2.26.0');
+  assert.equal(practice.learner.skills[skillId].history[0].generatorVersion, generatorVersion);
 });
+}
 
 test('Instrumenten hebben ook bij kleine metingen een mogelijk meetbereik', () => {
   const nieuweUitkomsten = new Set();
