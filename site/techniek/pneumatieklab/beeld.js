@@ -96,15 +96,32 @@ export function cylinderView(p,r,t,v) {
 
 export function valveView(p,pairs,t,v) {
   const all = ports[p.type] ?? ['1','2'];
-  const coords = {'1':[320,274],'2':[223,106],'3':[213,274],'4':[415,106],'5':[425,274]};
-  const shift = p.position==='B'?38:p.position==='Midden'?0:-38;
-  const body = `${all.map(a=>{const [x,y]=coords[a];return pipe(`M${x} ${y} V${y<150?147:236}`,21);}).join('')}
+  const five = p.type.startsWith('5/');
+  const two = p.type.startsWith('2/');
+  const coords = five
+    ? {'1':[320,274],'2':[259,102],'3':[198,274],'4':[381,102],'5':[442,274]}
+    : {'1':[343,274],'2':[277,102],'3':[211,274]};
+  const standB=p.position==='B';
+  // De twee werkpoorten liggen boven de regelschuif. Schuif links en rechts
+  // openbaart bij een 5/2 respectievelijk P–A, B–S en A–R, P–B.
+  const shift = standB?30:p.position==='Midden'?0:-30;
+  const lands = five ? [148,259+shift,381+shift,492] : [148,two?(standB?387:310):(standB?244:310),492];
+  const body = `${all.map(a=>{const [x,y]=coords[a];return pipe(`M${x} ${y} V${y<150?149:232}`,20);}).join('')}
     <rect x="122" y="141" width="395" height="99" rx="15" fill="url(#snede)" stroke="#30495d" stroke-width="3" filter="url(#diepte)"/>
-    <rect x="137" y="166" width="365" height="46" rx="20" fill="#eef6fb" stroke="#3b556d" stroke-width="2"/>
-    <g transform="translate(${shift} 0)">${shaft(100,188,432,13)}
-    ${[179,292,403].map(x=>`<rect x="${x}" y="164" width="31" height="49" rx="5" fill="url(#staal)" stroke="#314a60" stroke-width="2"/>`).join('')}</g>
+    ${all.map(a=>{
+      const [x,y]=coords[a], top=y<150;
+      return `<path d="M${x-10} ${top?142:240} V${top?181:198} h20 V${top?142:240}" fill="url(#water)" stroke="#3b556d" stroke-width="1.5"/>`;
+    }).join('')}
+    <rect x="134" y="166" width="372" height="46" rx="15" fill="#e1f3f9" stroke="#3b556d" stroke-width="2"/>
+    ${shaft(97,188,446,12)}
+    ${lands.map(x=>`<rect x="${x-13}" y="167" width="26" height="44" rx="4" fill="url(#staal)" stroke="#314a60" stroke-width="2"/><path d="M${x-9} 170 V208 M${x+9} 170 V208" stroke="#425c70" stroke-width="2"/>`).join('')}
     ${[143,494].map(x=>bolt(x,154)+bolt(x,226)).join('')}
-    ${pairs.map(([a,b])=>{const [x,y]=coords[a], [u,w]=coords[b]; const d=`M${x} ${y} V190 H${u} V${w}`;return v.flow?flow(d,t,a==='1'?blue:orange):'';}).join('')}
+    ${pairs.map(([a,b])=>{
+      const [x,y]=coords[a], [u,w]=coords[b];
+      const channel=y<150?174:203;
+      const d=`M${x} ${y} V${channel} H${u} V${w}`;
+      return v.flow?flow(d,t,a==='1'?blue:orange):'';
+    }).join('')}
     ${all.map(a=>{const [x,y]=coords[a];return text(a,x,y<150?y-10:y+20);}).join('')}`;
   const checkSymbol=(x,y)=>`<path d="M${x-45} ${y} H${x-15} l10 -7 m-10 7 l10 7 M${x+5} ${y} H${x+45}" fill="none" stroke="#30495d" stroke-width="2"/><circle cx="${x+1}" cy="${y}" r="5" fill="#fff" stroke="#30495d" stroke-width="2"/>`;
   const throttleSymbol=(x,y)=>`<path d="M${x-45} ${y} H${x-7} M${x+7} ${y} H${x+45} M${x-15} ${y-11} q14 11 0 22 M${x+15} ${y-11} q-14 11 0 22" fill="none" stroke="#30495d" stroke-width="2"/><path d="M${x-15} ${y+13} l30 -26" stroke="#30495d" marker-end="url(#pijl)"/>`;
@@ -114,7 +131,7 @@ export function valveView(p,pairs,t,v) {
     const d='M85 183 H558';
     return `${pipe(d,36)}<rect x="225" y="136" width="185" height="94" rx="17" fill="url(#snede)" stroke="#243e54" stroke-width="3"/>
       <path d="M231 183 H402" stroke="#ddf3fa" stroke-width="33"/>
-      ${p.type!=='Smoor'?valveCheck(317,183,pairs.length>0,p.position==='B'?180:0):''}
+      ${p.type!=='Smoor'?valveCheck(317,183,p.type==='Smoor-terugslag'?p.position==='B':pairs.length>0,p.type==='Smoor-terugslag'?180:0):''}
       ${p.type!=='Terugslag'?`<path d="M337 149 V${178-p.open/9} l12 7 l12 -7 V149" fill="url(#koper)" stroke="#263e54" stroke-width="2"/>`:''}
       ${v.flow&&pairs.length?flow(p.position==='B'?'M555 183 H90':d,t):''}
       ${text('1',96,144)}${text('2',547,144)}${passiveSymbol}`;
