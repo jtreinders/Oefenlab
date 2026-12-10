@@ -25,7 +25,7 @@ test('4T registreert uitsluitend de acht doelen naast de 94 bestaande 4S-vaardig
 test('Historische modellen, antwoorden en sessies uit 2.17.0 (volledig)', async () => {
   const fixture = JSON.parse(readFileSync(new URL('../historie/v217-baseline.json',import.meta.url)));
   assert.deepEqual(v217Variants,fixture.cohort);
-  await verifyBaseline(fixture, true);
+  await verifyBaseline(fixture, '2.18.0');
 });
 
 for (const skillId of round4tIds) {
