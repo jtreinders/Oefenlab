@@ -63,14 +63,14 @@ export function bindHouseUI({getState,transact,tell,navigate,clear}){
    const row=document.createElement('p'),label=document.createElement('strong'),button=document.createElement('button'),message=document.createElement('span');
    const owned=groningenOwned(r,id), issue=groningenIssue(s,r.id,id);label.textContent=entry.name;
    button.className='ol-btn-ghost';button.type='button';button.dataset.finish=id;button.dataset.focus='buy:groningen:'+id;
-   button.textContent=owned?'Gekocht':('Koop voor '+entry.price+' munten');button.disabled=!!issue;button.setAttribute('aria-label',owned?entry.name+' gekocht':'Koop '+entry.name+' voor '+entry.price+' munten');
+   button.textContent=owned?'Gekocht':('Koop voor '+entry.price+' munten');button.disabled=!!issue;button.setAttribute('aria-label',button.textContent+': '+entry.name);
    message.textContent=issue?' '+issue:'';message.id='groningen-status-'+id;button.setAttribute('aria-describedby',message.id);
    button.onclick=async()=>{const tx=await transact(next=>buyGroningen(next,r.id,id),{requiresVerifiedStorage:true});if(tx.ok)tell(entry.name+' gekocht voor '+entry.price+' munten. Meteen in je Startkamer aangebracht.');};
    row.append(label,' ',button,message);
    if(owned&&(id==='window'||id==='badge')){
     const active=groningenActive(r,id),swap=document.createElement('button'),why=active?'':groningenInstallIssue(s,r,id);
     swap.className='ol-btn-ghost';swap.type='button';swap.dataset.focus='finish-visible:'+id;swap.textContent=active?'Verwijder uit kamer':'Hang terug (gratis)';swap.disabled=!!why;
-    swap.setAttribute('aria-label',(active?'Verwijder ':'Hang terug: ')+entry.name);swap.setAttribute('aria-describedby',message.id);
+    swap.setAttribute('aria-label',swap.textContent+': '+entry.name);swap.setAttribute('aria-describedby',message.id);
     swap.onclick=async()=>{const tx=await transact(next=>setGroningenActive(next,r.id,id,!active),{requiresVerifiedStorage:true});if(tx.ok)tell(active?entry.name+' opgeborgen. De aankoop blijft van jou.':entry.name+' gratis teruggeplaatst.');};
     if(why)message.textContent=' In bezit. '+why;row.append(' ',swap);
    }
