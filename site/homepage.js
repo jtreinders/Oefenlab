@@ -8,7 +8,7 @@ function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className
 const UITGELICHT=[
  "natuurkunde/heelallab/index.html",
  "scheikunde/reactielab.html",
- {titel:"Boerenlab",tekst:"Leid 25 jaar een boerenbedrijf, op de Groninger klei of in de Sahel. Kies gewassen en dieren en vergelijk de twee werelden.",bestanden:{"Groningen":"aardrijkskunde/boerenlab-groningen.html","Sahel":"aardrijkskunde/boerenlab-sahel.html"},plaatje:"aardrijkskunde/boerenlab-sahel.html"},
+ {titel:"Boerenlab",tekst:"Leid 25 jaar een boerenbedrijf op de klei of in de Sahel.",bestanden:{"Groningen":"aardrijkskunde/boerenlab-groningen.html","Sahel":"aardrijkskunde/boerenlab-sahel.html"},plaatje:"aardrijkskunde/boerenlab-sahel.html"},
  "wiskunde/parabolenlab.html",
  "biologie/spijsvertering/spijsverteringslab.html",
  "maatschappijleer/verkiezingen/",
@@ -19,7 +19,7 @@ const UITGELICHT=[
 /* NIEUW: zoveel nieuwe onderdelen uit het logboek (wat-is-er-nieuw/berichten.json) toont de voorpagina. */
 const AANTAL_NIEUW=4;
 const ALLE_HASH="#alle-vakken";
-const KWALITEIT={beta:["Bèta","Dit onderdeel wordt nog verbeterd."],proefversie:["Proefversie","Dit onderdeel is experimenteel en wordt nog getest."],ontwikkeling:["In ontwikkeling","Aan dit onderdeel wordt nog gewerkt. Er kunnen fouten in zitten."]};
+const KWALITEIT={ontwikkeling:["In ontwikkeling","Aan dit onderdeel wordt nog gewerkt. Er kunnen fouten in zitten."]};
 function maakKaart(item,s){
     const card=el("article","tile app-card");card.style.setProperty("--accent",s.kleur);
     const heading=el("h4"),link=el("a","app-link",item.titel);
@@ -29,18 +29,21 @@ function maakKaart(item,s){
      img.addEventListener("error",()=>{const fallback=el("p","image-fallback","Afbeelding niet beschikbaar");img.replaceWith(fallback)},{once:true});card.append(img);
     }
     heading.append(link);card.append(heading);
-    const labels=el("div","kaartlabels");
-    if(item.soort)labels.append(el("span","pill",item.soort));
-    for(const value of [window.HOME_NIVEAUS.label(item.schooltype,"school"),window.HOME_NIVEAUS.label(item.bouw,"bouw")])if(value)labels.append(el("span","pill niveau-label",value));
-    if(KWALITEIT[item.kwaliteitsstatus]){const [label,uitleg]=KWALITEIT[item.kwaliteitsstatus];const badge=el("span","pill kwaliteitslabel kwaliteitslabel-"+item.kwaliteitsstatus,label);badge.title=uitleg;labels.append(badge);}
-    if(item.mobiel===false){const badge=el("span","pill mobiellabel","Niet geschikt voor mobiel");badge.title="Werkt het best op een laptop, computer of tablet.";labels.append(badge);}
-    if(item.slot)labels.append(el("span","pill slot","met toegangscode"));
-    card.append(labels,el("p","muted",item.tekst||""));
+    card.append(el("p","muted kaarttekst",item.tekst||""));
     if(item.varianten?.length){
      const variants=el("div","variants");variants.setAttribute("role","group");variants.setAttribute("aria-label","Versies van "+item.titel);
      for(const variant of item.varianten){const a=el("a","variant-link",variant.naam);a.href=variant.bestand;variants.append(a)}
      card.append(variants);
     }
+    /* Labels staan onderaan, zodat alle kaarten even hoog zijn. "Lab" zegt niets extra's en krijgt geen label. */
+    const labels=el("div","kaartlabels");
+    if(item.soort&&item.soort!=="Lab")labels.append(el("span","pill",item.soort));
+    for(const [tekst,soort] of window.HOME_NIVEAUS.schoolLabels(item))labels.append(el("span","pill niveau-label niveau-"+soort,tekst));
+    const bouwTekst=window.HOME_NIVEAUS.bouwLabel(item.bouw);if(bouwTekst)labels.append(el("span","pill bouw-label",bouwTekst));
+    if(KWALITEIT[item.kwaliteitsstatus]){const [label,uitleg]=KWALITEIT[item.kwaliteitsstatus];const badge=el("span","pill kwaliteitslabel kwaliteitslabel-"+item.kwaliteitsstatus,label);badge.title=uitleg;labels.append(badge);}
+    if(item.mobiel===false){const badge=el("span","pill mobiellabel","Niet geschikt voor mobiel");badge.title="Werkt het best op een laptop, computer of tablet.";labels.append(badge);}
+    if(item.slot)labels.append(el("span","pill slot","met toegangscode"));
+    card.append(labels);
     return card;
 }
 function mountHome(){
@@ -174,7 +177,7 @@ function mountHome(){
   const needle=q.value.trim().toLocaleLowerCase("nl");
   for(const s of visibleSubjects){
    if(vak.value!=="all"&&vak.value!==s.id&&!(location.hash==="#wiskunde"&&vak.value==="wiskunde"&&s.id==="rekenen"))continue;
-   const matches=catalog.filter(x=>x.vak===s.id&&window.HOME_NIVEAUS.matches(x,level.value,bouw.value)&&(kind.value==="all"||x.soort===kind.value)&&(!needle||[x.titel,x.tekst,x.soort,window.HOME_NIVEAUS.label(x.schooltype,"school"),window.HOME_NIVEAUS.label(x.bouw,"bouw"),s.naam,s.onderwerpen?.find(t=>t.id===x.onderwerp)?.naam,...(x.varianten||[]).map(v=>v.naam)].some(v=>String(v||"").toLocaleLowerCase("nl").includes(needle))));
+   const matches=catalog.filter(x=>x.vak===s.id&&window.HOME_NIVEAUS.matches(x,level.value,bouw.value)&&(kind.value==="all"||x.soort===kind.value)&&(!needle||[x.titel,x.tekst,x.soort,x.zoektekst,window.HOME_NIVEAUS.zoekLabels(x),s.naam,s.onderwerpen?.find(t=>t.id===x.onderwerp)?.naam,...(x.varianten||[]).map(v=>v.naam)].some(v=>String(v||"").toLocaleLowerCase("nl").includes(needle))));
    if(!matches.length)continue;
    const section=el("section","stack"),head=el("h2","subject",s.naam);head.id="result-vak-"+s.id;head.tabIndex=-1;head.style.setProperty("--accent",s.kleur);section.setAttribute("aria-labelledby",head.id);section.append(head);
    const topics=[...(s.onderwerpen||[])];
