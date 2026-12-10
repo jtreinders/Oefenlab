@@ -410,6 +410,7 @@ test('2.30.0 laat breuken reduceren, een voorstel controleren en voorstellen ver
   const merk = new Set();
   for (const variant of ['proper', 'improper']) for (const tier of [3, 4, 5]) {
     const structuren = new Set();
+    const posities = new Set();
     for (let seed = 0; seed < 32; seed++) {
       const q = generate({skillId: 'b.simplify', generatorVersion: '2.30.0', tier, variant, seed});
       const [bron, voorgesteld] = q.prompt.match(/\d+\/\d+/g);
@@ -432,6 +433,11 @@ test('2.30.0 laat breuken reduceren, een voorstel controleren en voorstellen ver
       const opties = tier === 5 ? q.data.fields.find(f => f.id === 'voorstel').options : [voorgesteld];
       const juist = opties.filter(gelijkwaardig);
       assert.equal(juist.length, 1);
+      assert.ok(opties.every(optie => {
+        const [teller, noemer] = optie.split('/').map(Number);
+        return teller > 0 && (variant === 'improper' ? teller > noemer : teller < noemer);
+      }));
+      posities.add(opties.indexOf(juist[0]));
       const [teller, noemer] = juist[0].split('/').map(Number);
       const deler = ggd(teller, noemer);
       merk.add(`${variant}:${tier}:${deler === 1}`);
@@ -444,6 +450,7 @@ test('2.30.0 laat breuken reduceren, een voorstel controleren en voorstellen ver
         assert.match(check(q, {...invoer, voorstel: opties.find(o => !gelijkwaardig(o))}).fieldFeedback.voorstel, /gelijkwaardige/);
       }
     }
+    if (tier === 5) assert.equal(posities.size, 2);
     assert.deepEqual([...structuren].sort(), [
       ['different-primes', 'repeated-prime'],
       ['verify-simplification:complete', 'verify-simplification:reducible'],

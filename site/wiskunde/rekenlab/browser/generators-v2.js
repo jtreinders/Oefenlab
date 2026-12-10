@@ -76,7 +76,8 @@ function simplifyHigher(tier, variant, r) {
  const remainingFactors = tier === 5 ? [4, 6, 9, 10, 14, 15, 21] : [2, 3, 5, 7];
  const remaining = pick(r, [1, ...remainingFactors.filter(divisor => factor % divisor === 0)]);
  const proposal = `${rn * remaining}/${rd * remaining}`;
- const wrong = text(rational(variant === 'improper' || rn + 1 < rd ? rn + 1 : rn - 1, rd));
+ const otherNumerator = (rn + 1) % rd === 0 ? rn + 2 : rn + 1;
+ const wrong = text(variant === 'improper' ? rational(otherNumerator, rd) : rational(rn, rd + 1));
  const options = r(0, 1) === 0 ? [proposal, wrong] : [wrong, proposal];
  const equivalent = 'Vergelijk de breuken. Bij een gelijkwaardige breuk zijn teller en noemer door hetzelfde getal gedeeld.';
  const divisor = 'Zoek het grootste hele getal waardoor je de teller en noemer van het voorstel allebei kunt delen. Vul 1 in als de breuk al zo eenvoudig mogelijk is.';
