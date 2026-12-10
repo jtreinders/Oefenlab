@@ -50,6 +50,23 @@ async function main(){
  async function screenPoint(pg,x,y,z=0){return pg.evaluate(({x,y,z})=>{const svg=document.querySelector('#world'),p=svg.createSVGPoint();p.x=300+(x-y)*40;p.y=100+(x+y)*20-z;const q=p.matrixTransform(document.querySelector('#scene').getScreenCTM());return {x:q.x,y:q.y};},{x,y,z});}
  async function drag(pg,from,to,touch){await pg.locator('#world').scrollIntoViewIfNeeded();const a=await screenPoint(pg,...from),b=await screenPoint(pg,...to);if(touch){const cdp=await pg.context().newCDPSession(pg);await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:a.x,y:a.y,id:1}]});for(let i=1;i<=6;i++)await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:a.x+(b.x-a.x)*i/6,y:a.y+(b.y-a.y)*i/6,id:1}]});await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});}else{await pg.mouse.move(a.x,a.y);await pg.mouse.down();await pg.mouse.move(b.x,b.y,{steps:6});await pg.mouse.up();}}
  {const {context,pg}=await page(390,{touch:true});await pg.locator('#open-shop').tap();await pg.getByRole('button',{name:'Koop Plant',exact:true}).tap();await pg.waitForTimeout(250);assert.equal((await state(pg)).coins,21);assert.equal((await state(pg)).inventory.length,1);await pg.getByRole('button',{name:'Koop Plant',exact:true}).tap();await pg.waitForTimeout(250);assert.equal((await state(pg)).coins,17);assert.equal((await state(pg)).inventory.length,2);await context.close();console.log('Touchknoppen: elke tik koopt precies één voorwerp');}
+ {
+  const {context,pg}=await page(1280);
+  await panel(pg,'shop');
+  const plant=pg.getByRole('button',{name:'Koop Plant',exact:true});
+  await plant.focus();
+  await pg.keyboard.down('Enter');
+  const afterFirst=await state(pg);
+  assert.equal(afterFirst.coins,21);
+  await pg.keyboard.down('Enter'); // Playwright stuurt dezelfde toets nu met repeat=true.
+  await pg.keyboard.up('Enter');
+  assert.deepEqual(await state(pg),afterFirst);
+  await pg.keyboard.press('Enter');
+  assert.equal((await state(pg)).coins,17);
+  assert.equal((await state(pg)).inventory.length,2);
+  await context.close();
+  console.log('Enter ingedrukt: één betaling; een nieuwe toetsaanslag koopt een tweede plant');
+ }
  for(const width of [390,768,1280]){
   const {context,pg}=await page(width,{touch:width!==1280,docent:true});assert.equal((await state(pg)).coins,25);assert.ok(await pg.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));assert.ok(await pg.locator('.huis-bovenbalk').getByRole('link',{name:'Terug naar Rekenen',exact:true}).isVisible());
   await pg.getByText('Boosters',{exact:true}).click();await pg.getByRole('button',{name:'Activeer ×2-booster (1)',exact:true}).click();await lab(pg);await pg.getByRole('button',{name:'Simuleer 10 sommen',exact:true}).click();assert.equal((await state(pg)).coins,75);assert.equal((await state(pg)).earnedCoins,50);await pg.locator('#repeat').click();await feedback(pg,/al beloond/);assert.equal((await state(pg)).coins,75);
@@ -75,7 +92,67 @@ async function main(){
   await pg.locator('#room-style').selectOption('hardcore-gaming');assert.equal(await pg.locator('#world [data-instance]').count(),10);assert.equal((await state(pg)).coins,25);await panel(pg,'shop');await pg.locator('#filter-style').selectOption('hardcore-gaming');assert.equal(await pg.locator('#shop .product').count(),16);assert.equal(await pg.getByRole('button',{name:'Koop Rood L-vormig gaminghoekbureau',exact:true}).isVisible(),true);await pg.locator('#shop-categories').getByRole('button',{name:'Gamingapparatuur',exact:true}).click();assert.equal(await pg.locator('#shop .product').count(),4);await pg.locator('#shop-categories').getByRole('button',{name:'Alle voorwerpen',exact:true}).click();await pg.locator('#filter-style').selectOption('all');
   await pg.locator('#close-panel').click();await pg.locator('#room-mode').selectOption('own');await state(pg);await buy(pg,'Plant');await buy(pg,'Gamingstoel');await choose(pg,'Plant · opgeborgen');await coordinates(pg,1,1);await choose(pg,'Gamingstoel · opgeborgen');await coordinates(pg,4,4);const inventory=(await state(pg)).inventory;await pg.locator('#room-style').selectOption('hardcore-gaming');assert.deepEqual((await state(pg)).inventory,inventory);await pg.reload();assert.deepEqual((await state(pg)).inventory,inventory);assert.equal((await state(pg)).design.style,'hardcore-gaming');await context.close();console.log('Stijlfilters, twee collecties combineren en herstel zonder munt-/objectverlies in orde');}
  {const fixture=JSON.parse(fs.readFileSync(path.join(__dirname,'fixtures/phase1.json'),'utf8')),{context,pg}=await page(768,{fixture});const migrated=await state(pg);assert.equal(migrated.schemaVersion,schemaVersion);for(const k of Object.keys(fixture).filter(k=>!['schemaVersion','world'].includes(k)))assert.deepEqual(migrated[k],fixture[k]);for(const list of ['plots','floors','rooms'])for(const r of fixture.world[list])for(const k of Object.keys(r))assert.deepEqual(migrated.world[list].find(x=>x.id===r.id)[k],r[k]);assert.equal(migrated.design.mode,'own');await pg.reload();assert.deepEqual(await state(pg),migrated);await pg.locator('#import').setInputFiles({name:'fase1.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(fixture))});await feedback(pg,/hersteld/);assert.deepEqual(await state(pg),migrated);await context.close();console.log('Werkelijke fase-1-JSON via localStorage: alles behouden, ook actieve ×3-booster');}
- {const {context,pg}=await page(1280);await buy(pg,'Plant');await buy(pg,'Plant');await panel(pg,'inventory');await pg.getByRole('button',{name:'Plant · opgeborgen',exact:true}).nth(1).focus();await pg.keyboard.press('Space');const s=await state(pg);assert.equal(await pg.evaluate(()=>document.activeElement.dataset.focus),'inventory:'+s.inventory[1].id);await pg.keyboard.press('Space');await pg.getByRole('button',{name:'Vloertegel 3, 3',exact:true}).focus();await pg.keyboard.press('Enter');assert.equal((await state(pg)).inventory[0].placement,null);assert.equal((await state(pg)).inventory[1].placement.x,2);await context.close();console.log('Gelijke meubels houden eigen toetsenbordfocus');}
+ {
+  const {context,pg}=await page(1280);
+  await buy(pg,'Plant');
+  await buy(pg,'Plant');
+  await panel(pg,'inventory');
+  await pg.getByRole('button',{name:'Plant 2 · opgeborgen',exact:true}).focus();
+  await pg.keyboard.press('Space');
+  const s=await state(pg);
+  assert.equal(await pg.locator(':focus').getAttribute('data-focus'),'inventory:'+s.inventory[1].id);
+  await pg.keyboard.press('Space');
+  await pg.getByRole('button',{name:'Vloertegel 3, 3',exact:true}).focus();
+  await pg.keyboard.press('Enter');
+  const placed=await state(pg);
+  assert.equal(placed.inventory[0].placement,null);
+  assert.equal(placed.inventory[1].placement.x,2);
+  assert.equal(await pg.locator(':focus').getAttribute('aria-label'),'Vloertegel 3, 3');
+  assert.ok(await pg.locator('.tile-focus-outline').isVisible());
+  await pg.locator('#rotate').focus();
+  await pg.keyboard.press('Enter');
+  assert.equal((await state(pg)).inventory[1].placement.rotation,1);
+  assert.equal(await pg.locator(':focus').getAttribute('id'),'rotate');
+  await pg.locator('#camera-mode').focus();
+  await pg.keyboard.press('Space');
+  await pg.keyboard.press('ArrowRight');
+  assert.equal((await state(pg)).design.cameras.own.x,48);
+  assert.equal(await pg.locator(':focus').getAttribute('id'),'camera-mode');
+  await context.close();
+  console.log('Gelijke meubels hebben eigen namen; toetsenbordfocus blijft na plaatsen en draaien');
+ }
+ {
+  const {buy:buyItem}=await import('../../../site/wiskunde/rekenhuis/shop.mjs');
+  const {placeOutdoor}=await import('../../../site/wiskunde/rekenhuis/estate.mjs');
+  const fixture=newGame();
+  const plant=buyItem(fixture,'plant','gekozen-plant');
+  const path=buyItem(fixture,'garden-path','gekozen-pad');
+  placeOutdoor(fixture,path,8,8,1);
+  const {context,pg}=await page(1280,{fixture});
+  await choose(pg,'Plant · opgeborgen');
+  await pg.locator('#view-estate').click();
+  await state(pg);
+  const gardenItem=pg.getByRole('button',{name:/^Tuinpad, /});
+  await gardenItem.focus();
+  await pg.keyboard.press('Space');
+  assert.equal(await gardenItem.getAttribute('aria-pressed'),'true');
+  await pg.locator('#view-house').click();
+  await state(pg);
+  await panel(pg,'inventory');
+  const plantChoice=pg.locator(`[data-focus="inventory:${plant}"]`);
+  assert.equal(await plantChoice.getAttribute('aria-pressed'),'true');
+  await panel(pg,'shop');
+  await panel(pg,'inventory');
+  assert.equal(await plantChoice.getAttribute('aria-pressed'),'true');
+  await pg.locator('#view-estate').click();
+  const visited=await state(pg);
+  assert.equal(await gardenItem.getAttribute('aria-pressed'),'true');
+  assert.equal(await pg.locator('#selection').textContent(),'Tuinpad gekozen · 90°');
+  assert.deepEqual(visited.inventory,fixture.inventory);
+  assert.equal(visited.coins,fixture.coins);
+  await context.close();
+  console.log('Kamer, winkel en tuin herstellen de objectkeuze zonder inventaris of saldo te wijzigen');
+ }
  {const {context,pg}=await page(390,{touch:true,blocked:true,docent:true});await lab(pg);await pg.locator('#simulate button').click();await feedback(pg,/Beloning niet verwerkt/);assert.equal(await pg.locator('#coins').textContent(),'25');await pg.getByText('Opslaan',{exact:true}).click();const download=pg.waitForEvent('download');await pg.locator('#export').click();await download;await context.close();console.log('Geblokkeerde opslag: geen onbevestigde beloning, exporteren blijft werken');}
  {const {context,pg}=await page(1280,{docent:true});const other=await context.newPage();await other.goto(base+'/wiskunde/rekenhuis/?docent=1');await lab(other);await other.locator('#simulate button').click();await feedback(pg,/ander tabblad/);await lab(pg);await pg.locator('#simulate button').click();await feedback(pg,/ander tabblad/);assert.equal((await state(pg)).coins,55);await context.close();console.log('Gelijktijdig tabblad overschrijft geen voortgang');}
  {const {context,pg}=await page(1280,{own:false,reduced:true});await pg.locator('[data-catalog="lamp"]').focus();await pg.keyboard.press('Enter');await pg.locator('#power').click();assert.equal((await state(pg)).design.examples['cozy-nature'].find(i=>i.catalogId==='lamp').powered,false);await pg.locator('#power').click();await state(pg);assert.equal(await pg.locator('[data-catalog="lamp"] .light-glow').evaluate(el=>getComputedStyle(el).animationName),'none');await pg.getByText('Opslaan',{exact:true}).click();await pg.locator('#pause-motion').click();assert.equal((await state(pg)).design.paused,true);await context.close();console.log('Verlichting, pauze en reduced motion');}
