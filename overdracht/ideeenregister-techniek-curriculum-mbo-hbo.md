@@ -53,15 +53,15 @@ Datum: 2026-11-22. Status: **voorstellen, geen bouwopdrachten**. Aanvulling op `
 | T-175 | Laminaire en turbulente stroming |
 | T-176 | Reynoldsgetal in een kanaal |
 | T-177 | Leidingnetwerk dimensioneren |
-| T-178 | Pompkromme en systeemkromme |
+| T-178 | Pompkromme en systeemkromme. [Proefversie](../site/techniek/pompenlab/#pompkarakteristieken/vrij). Zie [Pompenlab](pompenlab.md). |
 | T-179 | Waterslag in leidingen |
-| T-180 | Cavitatie en NPSH |
+| T-180 | Cavitatie en NPSH. [Proefversie](../site/techniek/pompenlab/#cavitatie/vrij). Zie [Pompenlab](pompenlab.md). |
 | T-181 | Ventilatorcurve en kanaalweerstand |
 | T-182 | Warmtegeleiding door lagen |
 | T-183 | Convectie en warmteoverdracht |
 | T-184 | Stralingswarmte en emissiviteit |
 | T-185 | Psychrometrisch diagram |
-| T-186 | Vochtige lucht en condensatie |
+| T-186 | Vochtige lucht en condensatie. [Deels, vochtindex en druppelafscheiding](../site/techniek/pneumatieklab/#persluchtbehandeling/vrij). Zie [Pneumatieklab](pneumatieklab.md). |
 | T-187 | Exergie en irreversibiliteit |
 
 ### Elektrotechnische analyse
@@ -130,7 +130,7 @@ Datum: 2026-11-22. Status: **voorstellen, geen bouwopdrachten**. Aanvulling op `
 | T-232 | HAZOP scenario verkenner |
 | T-233 | Batchreactor planning |
 | T-234 | Warmte-integratie pinch concept |
-| T-235 | Massa- en energiebalans |
+| T-235 | Massa- en energiebalans. [Deels, energiebalans van centrales](../site/techniek/turbinelab/#centrales/vrij). Zie [Turbinelab](turbinelab.md). |
 | T-236 | Kwaliteitscontrole steekproeven |
 | T-237 | Statistische procesbeheersing SPC |
 | T-238 | OEE storingssimulator |
@@ -179,7 +179,7 @@ Datum: 2026-11-22. Status: **voorstellen, geen bouwopdrachten**. Aanvulling op `
 |---|---|
 | T-267 | Storingsboom analyse |
 | T-268 | Foutzoeken elektrische aandrijving |
-| T-269 | Foutzoeken pneumatische cilinder |
+| T-269 | Foutzoeken pneumatische cilinder. [Proefversie](../site/techniek/pneumatieklab/#diagnose/vrij). Zie [Pneumatieklab](pneumatieklab.md). |
 | T-270 | Foutzoeken hydraulisch ventiel |
 | T-271 | Foutzoeken warmtepomp |
 | T-272 | Trillingsdiagnose lager |

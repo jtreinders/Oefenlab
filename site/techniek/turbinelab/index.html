@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Turbinelab — Oefenlab Techniek</title>
+  <meta name="description" content="Onderzoek stoom-, gas- en waterturbines, vergelijk voortstuwing en volg energiestromen in centrales.">
+  <link rel="canonical" href="https://jtreinders.nl/techniek/turbinelab/index.html">
+  <link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+  <link rel="stylesheet" href="../../gedeeld/lab.css">
+  <link rel="stylesheet" href="../machines/stijl.css">
+</head>
+<body data-vak="techniek" data-lab="turbinelab">
+  <main class="wrap">
+    <header class="top">
+      <h1 class="logo">Turbinelab <small>Turbines, voortstuwing en centrales</small></h1>
+      <nav class="tabs" role="tablist" aria-label="Werkvorm">
+        <button id="tab-oefen" type="button" role="tab" data-tab="oefen" aria-controls="work" aria-selected="false">Oefenen</button>
+        <button id="tab-vrij" type="button" role="tab" data-tab="vrij" aria-controls="work" aria-selected="true">Vrij proberen</button>
+        <button id="tab-uitleg" type="button" role="tab" data-tab="uitleg" aria-controls="work" aria-selected="false">Uitleg</button>
+      </nav>
+    </header>
+    <div class="machine-selector">
+      <label for="module">Onderdeel<select id="module"></select></label>
+      <label for="level">Niveau voor oefenen<select id="level" aria-describedby="level-help"></select></label>
+      <span class="small" id="level-help">Basis · vmbo en mbo 2–3. Gevorderd · mbo 4 en havo/vwo. Verdieping · hbo.</span>
+    </div>
+    <div class="layout">
+      <div id="work" class="left machine-work" role="tabpanel" aria-labelledby="tab-vrij"></div>
+      <section class="viewer-card" aria-labelledby="module-title">
+        <div class="machine-heading">
+          <h2 id="module-title">Turbinelab</h2>
+          <p id="machine-summary" class="small">Onderzoek stoom-, gas- en waterturbines, vergelijk voortstuwing en volg energiestromen in centrales.</p>
+        </div>
+        <div class="machine-visual">
+          <svg id="machine" viewBox="0 0 640 362" role="img" aria-label="Turbinelab"></svg>
+        </div>
+        <div id="machine-controls" class="vbar machine-controls">
+          <button type="button" id="play" class="chipbtn">Pauzeer</button>
+          <button type="button" id="slow" class="chipbtn" aria-pressed="false">Vertraag</button>
+          <button type="button" id="step" class="chipbtn">Stap</button>
+          <button type="button" id="reset" class="chipbtn">Reset</button>
+          <button type="button" id="labels" class="chipbtn" aria-pressed="true">Labels</button>
+          <button type="button" id="flow" class="chipbtn" aria-pressed="true">Stroming</button>
+          <button type="button" id="zoom" class="chipbtn" aria-pressed="false">Inzoomen</button>
+        </div>
+        <label class="machine-overlay" for="overlay">Beeldweergave<select id="overlay"></select></label>
+        <div class="legend machine-legend"><span>Gestreepte pijlen tonen de stromingsrichting.</span></div>
+        <div class="machine-measure">
+          <h3>Meetwaarden</h3>
+          <dl id="meting"></dl>
+        </div>
+      </section>
+    </div>
+    <details class="card machine-docent"><summary>Voor de docent</summary>
+      <p>Proefversie voor vmbo, mbo 2–4, havo/vwo en hbo-techniek. Leerlingen bekijken een onderdeel, wijzigen instellingen en gebruiken de metingen om hun verklaring te controleren.</p>
+      <p>Dit lab gebruikt onderwijsmodellen. Gebruik de uitkomsten uitsluitend om principes te onderzoeken. Voor echte installaties gelden fabrikantgegevens, ontwerpberekeningen en veiligheidsprocedures.</p>
+    </details>
+  </main>
+  <script type="module">
+    import {start} from '../machines/app.js';
+    import {modules} from './modules.js';
+    start(modules);
+  </script>
+  <script src="../../terug.js" defer></script>
+</body>
+</html>
