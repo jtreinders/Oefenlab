@@ -162,12 +162,13 @@ def blok(rel):
     # Liefst de tegel zonder niveau- of onderdeelkeuze in de link.
     hoofd = next((t for t in tegels if not re.search(r'[?#]', t['bestand'])), tegels[0])
     vak = hoofd.get('vak', '')
-    regels = [f'<p>{schoon(hoofd.get("tekst"))}</p>']
+    # De tegeltekst is kort (maximaal 100 tekens); de volledige omschrijving staat in zoektekst.
+    regels = [f'<p>{schoon(hoofd.get("zoektekst") or hoofd.get("tekst"))}</p>']
     kenmerken = [VAKNAAM.get(vak, vak.capitalize())]
     naam = onderwerpnaam(vak, hoofd.get('onderwerp'))
     if naam:
         kenmerken.append(schoon(naam))
-    if hoofd.get('schooltype'):
+    if hoofd.get('schooltype') and hoofd['schooltype'] != 'hoger':   # 'hoger' staat al in de vaknaam
         kenmerken.append(schoon(hoofd['schooltype']))
     regels.append('<p>' + ' · '.join(k for k in kenmerken if k) + '</p>')
     doelen = leerdoelen(rel)

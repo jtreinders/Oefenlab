@@ -5486,5 +5486,26 @@
       "techniek/turbinelab/modules.js",
       "techniek/turbinelab/vragen.js"
     ]
+  },
+  {
+    "id": "homepage-tegels-gelijk-20261210",
+    "publicatiedatum": null,
+    "titel": "Rustiger tegels op de homepage",
+    "omschrijving": "Alle tegels zijn nu even groot. Gekleurde labels laten zien of een onderdeel bij vmbo, havo, vwo, alle niveaus of het hoger onderwijs past.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Homepage",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "index.html",
+      "homepage.js",
+      "homepage.css",
+      "homepage-niveaus.js",
+      "onderdelen.js"
+    ]
   }
 ]
