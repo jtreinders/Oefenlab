@@ -4631,6 +4631,46 @@
     ]
   },
   {
+    "id": "rekenen-klassiek-cijferen",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Cijferen (klassiek rekenen)",
+    "omschrijving": "Tel op, trek af en vermenigvuldig op ruitjespapier. Onderzoek onthouden, lenen over nullen en de plaats van elk deelproduct.",
+    "vak": "rekenen",
+    "lab": "rekenen/klassiek-cijferen.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1230
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "rekenen/klassiek-cijferen.html",
+      "rekenen/klassiek-cijferen.js"
+    ]
+  },
+  {
+    "id": "rekenen-getalproeven",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Negenproef en elfproef (klassiek rekenen)",
+    "omschrijving": "Test een eigen berekening met de negenproef en de elfproef. Zoek uit welke fouten de proeven vinden en wanneer ze allebei een fout missen.",
+    "vak": "rekenen",
+    "lab": "rekenen/getalproeven.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1236
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "rekenen/getalproeven.html",
+      "rekenen/getalproeven.js"
+    ]
+  },
+  {
     "id": "nederlands-tekstverbanden",
     "publicatiedatum": null,
     "titel": "Nieuw: Tekstverbanden",
@@ -5341,6 +5381,46 @@
     "bewijsbestanden": [
       "wiskunde/rekenlab/browser/opgaven4t/b/rk-b-005.js",
       "wiskunde/rekenlab/browser/opgaven4t/b/beeld.js"
+    ]
+  },
+  {
+    "id": "rekenen-klassieke-breuken",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Klassiek rekenen met breuken (klassiek rekenen)",
+    "omschrijving": "Maak breuken gelijknamig, reken met het omgekeerde en onderzoek kruisproducten. Probeer ook de regel van drieën bij een vaste stukprijs.",
+    "vak": "rekenen",
+    "lab": "rekenen/klassieke-breuken.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1238
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "rekenen/klassieke-breuken.html",
+      "rekenen/klassieke-breuken.js"
+    ]
+  },
+  {
+    "id": "rekenen-worteltrekken",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Worteltrekken op papier (klassiek rekenen)",
+    "omschrijving": "Trek een wortel op ruitjespapier. Haal cijferparen bij, bepaal de wortel cijfer voor cijfer en controleer door terug te kwadrateren.",
+    "vak": "rekenen",
+    "lab": "rekenen/worteltrekken.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1239
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "rekenen/worteltrekken.html",
+      "rekenen/worteltrekken.js"
     ]
   }
 ]
