@@ -1,7 +1,7 @@
 import {resolveVisual} from './visual-resolver.mjs';
 import {product} from './config.mjs';
 import {areaTypes} from './estate-config.mjs';
-import {outdoorItems,estateBounds,homeRooms,intersects,fitsOutdoor} from './estate.mjs';
+import {outdoorItems,estateBounds,homeRooms,intersects,fitsOutdoor,bridgePond} from './estate.mjs';
 import {project,footprint} from './world.mjs';
 import {floorPolygon} from './renderer.mjs';
 import {gevelSvg} from './landgoed-gevel.mjs';
@@ -13,7 +13,7 @@ const pts=ps=>ps.map(p=>p.join(',')).join(' ');
 export function estateViewBox(s){const r=estateBounds(s),corners=[[r.x,r.y],[r.x+r.width,r.y],[r.x+r.width,r.y+r.depth],[r.x,r.y+r.depth]].map(([x,y])=>project(x,y));const x=Math.min(...corners.map(p=>p.x))-100,y=Math.min(...corners.map(p=>p.y))-210;return {x,y,width:Math.max(...corners.map(p=>p.x))-x+100,height:Math.max(...corners.map(p=>p.y))-y+120};}
 export function orderedDrawables(items){
  const edges=new Map(items.map(a=>[a,[]])),counts=new Map(items.map(a=>[a,0]));
- for(const a of items)for(const b of items){if(a===b)continue;const p=a.rect,q=b.rect;if((p.x+p.width<=q.x&&p.y<q.y+q.depth)||(p.y+p.depth<=q.y&&p.x<q.x+q.width)){edges.get(a).push(b);counts.set(b,counts.get(b)+1);}}
+ for(const a of items)for(const b of items){if(a===b)continue;const p=a.rect,q=b.rect;if(b.above===a.id||(p.x+p.width<=q.x&&p.y<q.y+q.depth)||(p.y+p.depth<=q.y&&p.x<q.x+q.width)){edges.get(a).push(b);counts.set(b,counts.get(b)+1);}}
  const compare=(a,b)=>a.rect.x+a.rect.y-b.rect.x-b.rect.y||a.id.localeCompare(b.id),ready=items.filter(a=>!counts.get(a)).sort(compare),result=[];
  while(ready.length){const a=ready.shift();result.push(a);for(const b of edges.get(a)){counts.set(b,counts.get(b)-1);if(!counts.get(b)){ready.push(b);ready.sort(compare);}}}const seen=new Set(result);return [...result,...items.filter(a=>!seen.has(a)).sort(compare)];
 }
@@ -39,7 +39,7 @@ export function renderEstate(svg,s,{camera,selected=null,rotation=0,preview=null
  const show=!!chosen&&!panMode&&!placementLocked(s,chosen.id);
  for(let y=zone.y;y<zone.y+zone.depth;y++)for(let x=zone.x;x<zone.x+zone.width;x++){const valid=show&&fitsOutdoor(s,chosen,x,y,rotation);content+=`<polygon points="${floorPolygon(x,y)}" class="tile${show?' grid-visible '+(valid?'can-place':'cannot-place'):''}" role="button" tabindex="${x===cell.x&&y===cell.y?'0':'-1'}" aria-label="Buitentegel ${x-zone.x+1}, ${y-zone.y+1}" data-x="${x}" data-y="${y}"/>`;}
  const visible={x:r.x-3,y:r.y-3,width:r.width+6,depth:r.depth+6},drawables=[],ground=[];
- for(const i of items.filter(i=>i.placement)){const item=product(i.catalogId),p=i.placement,[width,depth]=footprint(item,p.rotation),rect={x:p.x,y:p.y,width,depth};if(s.design.estate.focus==='zone'&&!intersects(visible,rect))continue;const entry={id:i.id,rect,svg:instanceSvg(i,selected,profile,zonderTribunedak,s)};(item.layer==='floor'?ground:drawables).push(entry);}
+ for(const i of items.filter(i=>i.placement)){const item=product(i.catalogId),p=i.placement,[width,depth]=footprint(item,p.rotation),rect={x:p.x,y:p.y,width,depth};if(s.design.estate.focus==='zone'&&!intersects(visible,rect))continue;const entry={id:i.id,rect,above:bridgePond(items,i)?.id,svg:instanceSvg(i,selected,profile,zonderTribunedak,s)};(item.layer==='floor'?ground:drawables).push(entry);}
  const homes=homeRooms(s),minX=Math.min(...homes.map(r=>r.x)),minY=Math.min(...homes.map(r=>r.y)),maxX=Math.max(...homes.map(r=>r.x+r.width)),maxY=Math.max(...homes.map(r=>r.y+r.depth)),homeRect={x:minX,y:minY,width:maxX-minX,depth:maxY-minY};
  if(s.design.estate.focus==='all'||intersects(visible,homeRect)){const groundFloor=s.world.floors.find(f=>f.level===0),homeState={...s,design:{...s.design,house:{...s.design.house,floorId:groundFloor.id}}};drawables.push({id:'home',rect:homeRect,svg:gevel?gevelSvg(homes):floorContent(homeState,'estate-home',profile)});}
  content+=ground.map(i=>i.svg).join('')+orderedDrawables(drawables).map(i=>i.svg).join('');

@@ -9,6 +9,30 @@ export const estateDesign=()=>({view:'house',zoneId:'garden-1',focus:'zone',came
 export const intersects=(a,b)=>a.x<b.x+b.width&&a.x+a.width>b.x&&a.y<b.y+b.depth&&a.y+a.depth>b.y;
 export const homeRooms=s=>s.world.rooms.filter(r=>s.world.floors.find(f=>f.id===r.floorId)?.level===0);
 const rect=(item,p)=>{const [width,depth]=footprint(item,p.rotation);return {x:p.x,y:p.y,width,depth};};
+const pondId='garden-pond';
+function spansPond(bridge,pond){
+ if(pond.width!==3||pond.depth!==3)return false;
+ // Het middendeel overspant drie watertegels. Aan elk einde
+ // blijft één strook van twee tegels over voor de twee steunpunten op land.
+ if(bridge.width===5&&bridge.depth===2)return bridge.x+1===pond.x&&bridge.y>=pond.y&&bridge.y+2<=pond.y+3;
+ return bridge.width===2&&bridge.depth===5&&bridge.y+1===pond.y&&bridge.x>=pond.x&&bridge.x+2<=pond.x+3;
+}
+export function bridgePond(items,bridge,placement=bridge.placement){
+ const productInfo=product(bridge.catalogId);
+ if(!productInfo?.spansPond||!placement)return;
+ const crossing=rect(productInfo,placement);
+ return items.find(i=>i.catalogId===pondId&&i.placement&&spansPond(crossing,rect(product(i.catalogId),i.placement)));
+}
+function strandsBridge(items,pond,next){
+ if(pond.catalogId!==pondId||!pond.placement)return false;
+ const previous=rect(product(pond.catalogId),pond.placement);
+ return items.some(i=>{
+  const item=product(i.catalogId);
+  if(!item.spansPond||!i.placement)return false;
+  const crossing=rect(item,i.placement);
+  return spansPond(crossing,previous)&&(!next||!spansPond(crossing,next));
+ });
+}
 export const projectItems=s=>(s.estate?.projects??[]).map(p=>({id:'project:'+p.id,catalogId:p.type,projectId:p.id,phase:p.phase,placement:p.placement}));
 export const outdoorItems=s=>[...s.inventory.filter(i=>product(i.catalogId)?.locations.includes('outdoor')),...projectItems(s)];
 export function houseBlocked(s,room){return outdoorItems(s).some(i=>i.placement&&intersects({...room,x:room.x-1,y:room.y-1,width:room.width+2,depth:room.depth+2},rect(product(i.catalogId),i.placement)));}
@@ -18,7 +42,17 @@ export function fitsOutdoor(s,instance,x,y,rotation=0){
  const candidate=rect(item,{x,y,rotation});
  for(let xx=x;xx<x+candidate.width;xx++)for(let yy=y;yy<y+candidate.depth;yy++)if(!s.estate.parcels.some(p=>xx>=p.x&&xx<p.x+p.width&&yy>=p.y&&yy<p.y+p.depth&&(item.kind==='project'?item.zones.includes(p.kind):['garden','projects'].includes(p.kind))))return false;
  if(homeRooms(s).some(r=>intersects(candidate,{x:r.x-1,y:r.y-1,width:r.width+2,depth:r.depth+2})))return false;
- return !outdoorItems(s).some(other=>{if(other.id===instance.id||!other.placement)return false;const op=product(other.catalogId);if(item.kind!=='project'&&op.kind!=='project'&&item.layer!==op.layer)return false;return intersects(candidate,rect(op,other.placement));});
+ const items=outdoorItems(s);
+ const pond=bridgePond(items,instance,{x,y,rotation});
+ if((item.spansPond&&!pond)||strandsBridge(items,instance,candidate))return false;
+ return !items.some(other=>{
+  if(other.id===instance.id||!other.placement||other===pond)return false;
+  const op=product(other.catalogId);
+  if(item.kind!=='project'&&op.kind!=='project'&&item.layer!==op.layer)return false;
+  const otherRect=rect(op,other.placement);
+  if(instance.catalogId===pondId&&op.spansPond&&spansPond(otherRect,candidate))return false;
+  return intersects(candidate,otherRect);
+ });
 }
 export function placeOutdoor(s,id,x,y,rotation=0){
  if(placementLocked(s,id))throw Error('Rijd eerst uit de garage voordat je de garage of auto verplaatst.');
@@ -30,6 +64,7 @@ export function storeOutdoor(s,id){
  const item=s.inventory.find(i=>i.id===id);
  if(!item||!product(item.catalogId)?.locations.includes('outdoor'))throw Error('Onbekend buitenobject.');
  if(placementLocked(s,id))throw Error('Rijd eerst uit de garage voordat je de garage of auto opbergt.');
+ if(strandsBridge(outdoorItems(s),item))throw Error('Berg de brug eerst op voordat je de vijver opbergt.');
  item.placement=null;
 }
 const validId=id=>typeof id==='string'&&id.length>0&&id.length<=180;
