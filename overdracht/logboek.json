@@ -5751,5 +5751,27 @@
       "wiskunde/rekenlab/browser/opgaven5b/a/index.js",
       "rekenen/cijferen.js"
     ]
+  },
+  {
+    "id": "rekenhuis-winkelreferenties-ronde-1",
+    "publicatiedatum": null,
+    "titel": "Negen nieuwe spullen voor je Rekenhuis",
+    "omschrijving": "Richt je kamer in met een aquarium, telescoop of sneeuwbol. Zet buiten een slee, kampvuur of hangmat neer. Ook de Kerstman, Sinterklaas en Roetveegpiet zijn verkrijgbaar.",
+    "vak": "rekenen",
+    "lab": "wiskunde/rekenhuis/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1263
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/rekenhuis/browser/winkelreferenties.js",
+      "wiskunde/rekenhuis/browser/feestfiguren.js",
+      "wiskunde/rekenhuis/assets/winkelreferenties/winkel-aquarium-0.webp",
+      "wiskunde/rekenhuis/assets/winkelreferenties/winkel-hangmat-0.webp"
+    ]
   }
 ]
