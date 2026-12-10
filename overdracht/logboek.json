@@ -5511,5 +5511,26 @@
       "homepage-niveaus.js",
       "onderdelen.js"
     ]
+  },
+  {
+    "id": "rekenhuis-winkelreferenties-ronde-1",
+    "publicatiedatum": null,
+    "titel": "Zes nieuwe spullen voor je Rekenhuis",
+    "omschrijving": "Kies een aquarium, telescoop of sneeuwbol voor binnen. In de tuin kun je nu ook een winterslee, kampvuur en hangmat neerzetten.",
+    "vak": "rekenen",
+    "lab": "wiskunde/rekenhuis/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1263
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/rekenhuis/browser/winkelreferenties.js",
+      "wiskunde/rekenhuis/assets/winkelreferenties/winkel-aquarium-0.webp",
+      "wiskunde/rekenhuis/assets/winkelreferenties/winkel-hangmat-0.webp"
+    ]
   }
 ]
