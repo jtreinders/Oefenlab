@@ -25,3 +25,11 @@ test('SVG-verlopen krijgen unieke ids bij weergave in beide werkvormen', () => {
   assert.equal(ids(a).filter(id => ids(b).includes(id)).length, 0);
   assert.ok(ids(a).every(id => a.includes('url(#' + id + ')')));
 });
+
+test('wijs- en middelvinger hebben elk twee buiggewrichten tussen drie kootjes', () => {
+  const svg = beeld();
+  for (const deel of ['wijsvinger', 'middelvinger']) {
+    const d = svg.match(new RegExp('class="vp-vl-' + deel + '-gewrichten" d="([^"]+)"'))[1];
+    assert.equal((d.match(/M/g) || []).length, 2, deel);
+  }
+});
