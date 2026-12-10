@@ -75,12 +75,14 @@ export const EENHEDEN={
   'T':{dim:'Bv',f:1},'mT':{dim:'Bv',f:1e-3},'µC':{dim:'Lad',f:1e-6},'nC':{dim:'Lad',f:1e-9},'kV':{dim:'U',f:1000},
   'W/m²':{dim:'Int',f:1},'mW':{dim:'Pw',f:1e-3},
   // flux, debiet en warmtegeleiding (35C1, 35C4, 35D3)
-  'MV':{dim:'U',f:1e6},'Wb':{dim:'Flux',f:1},'mWb':{dim:'Flux',f:1e-3},'m³/s':{dim:'Deb',f:1},'L/s':{dim:'Deb',f:1e-3},'L/min':{dim:'Deb',f:1e-3/60},'W/(m·K)':{dim:'Lw',f:1},'N·m²/C²':{dim:'fC',f:1},'W/(m²·K⁴)':{dim:'SB',f:1},'km/s':{dim:'V',f:1000},
+  'MV':{dim:'U',f:1e6},
+  // gaswet, condensator en smeltwarmte (35C3, 35C4, 35D2)
+  'mol':{dim:'Mol',f:1},'ton':{dim:'M',f:1000},'mC':{dim:'Lad',f:1e-3},'J/(mol·K)':{dim:'Rgas',f:1},'F':{dim:'Fd',f:1},'mF':{dim:'Fd',f:1e-3},'µF':{dim:'Fd',f:1e-6},'kJ/kg':{dim:'Rm',f:1e3},'Wb':{dim:'Flux',f:1},'mWb':{dim:'Flux',f:1e-3},'m³/s':{dim:'Deb',f:1},'L/s':{dim:'Deb',f:1e-3},'L/min':{dim:'Deb',f:1e-3/60},'W/(m·K)':{dim:'Lw',f:1},'N·m²/C²':{dim:'fC',f:1},'W/(m²·K⁴)':{dim:'SB',f:1},'km/s':{dim:'V',f:1000},
   'mJ':{dim:'E',f:1e-3},'MW':{dim:'Pw',f:1e6},
 };
-export const SI={L:'m',T:'s',V:'m/s',A:'m/s²',F:'N',E:'J',M:'kg',Temp:'°C',Rho:'kg/m³',Vol:'m³',Ar:'m²',Pr:'Pa',Pw:'W',U:'V',I:'A',R:'Ω',C:'J/(kg·K)',Freq:'Hz',Pct:'%',Mom:'Nm',Lad:'C',Nw:'windingen',Rs:'Ω·m',Verg:'×',RV:'J/m³',Rm:'J/kg',Vc:'N/m',Gc:'N·m²/kg²',Tr:'omw/min',Hk:'°',Imp:'kg·m/s',Tnd:'tanden',Gt:'geen eenheid',Act:'Bq',Dos:'Gy',Deq:'Sv',Js:'J·s',mK:'m·K',Bv:'T',Int:'W/m²',fC:'N·m²/C²',SB:'W/(m²·K⁴)',Flux:'Wb',Deb:'m³/s',Lw:'W/(m·K)'};
+export const SI={L:'m',T:'s',V:'m/s',A:'m/s²',F:'N',E:'J',M:'kg',Temp:'°C',Rho:'kg/m³',Vol:'m³',Ar:'m²',Pr:'Pa',Pw:'W',U:'V',I:'A',R:'Ω',C:'J/(kg·K)',Freq:'Hz',Pct:'%',Mom:'Nm',Lad:'C',Nw:'windingen',Rs:'Ω·m',Verg:'×',RV:'J/m³',Rm:'J/kg',Vc:'N/m',Gc:'N·m²/kg²',Tr:'omw/min',Hk:'°',Imp:'kg·m/s',Tnd:'tanden',Gt:'geen eenheid',Act:'Bq',Dos:'Gy',Deq:'Sv',Js:'J·s',mK:'m·K',Bv:'T',Int:'W/m²',fC:'N·m²/C²',SB:'W/(m²·K⁴)',Flux:'Wb',Deb:'m³/s',Lw:'W/(m·K)',Mol:'mol',Rgas:'J/(mol·K)',Fd:'F'};
 // Namen van de soorten eenheden (voor de keuzelijst met groepen)
-export const DIMNAAM={L:'lengte',T:'tijd',V:'snelheid',A:'versnelling',F:'kracht',E:'energie',M:'massa',Temp:'temperatuur',Rho:'dichtheid',Vol:'volume',Ar:'oppervlakte',Pr:'druk',Pw:'vermogen',U:'spanning',I:'stroomsterkte',R:'weerstand',C:'soortelijke warmte',Freq:'frequentie',Pct:'rendement',Mom:'moment',Lad:'lading en capaciteit',Nw:'aantal windingen',Rs:'soortelijke weerstand',Verg:'vergroting',RV:'stookwaarde per volume',Rm:'stookwaarde per massa',Vc:'veerconstante',Gc:'gravitatieconstante',Tr:'toerental',Hk:'hoek',Imp:'impuls',Tnd:'aantal tanden',Gt:'getal zonder eenheid',Act:'activiteit',Dos:'stralingsdosis',Deq:'dosisequivalent',Js:'J·s',mK:'m·K',Bv:'magnetische inductie',Int:'intensiteit',fC:'N·m²/C²',SB:'W/(m²·K⁴)',Flux:'magnetische flux',Deb:'debiet',Lw:'warmtegeleidingscoëfficiënt'};
+export const DIMNAAM={L:'lengte',T:'tijd',V:'snelheid',A:'versnelling',F:'kracht',E:'energie',M:'massa',Temp:'temperatuur',Rho:'dichtheid',Vol:'volume',Ar:'oppervlakte',Pr:'druk',Pw:'vermogen',U:'spanning',I:'stroomsterkte',R:'weerstand',C:'soortelijke warmte',Freq:'frequentie',Pct:'rendement',Mom:'moment',Lad:'lading en capaciteit',Nw:'aantal windingen',Rs:'soortelijke weerstand',Verg:'vergroting',RV:'stookwaarde per volume',Rm:'stookwaarde per massa',Vc:'veerconstante',Gc:'gravitatieconstante',Tr:'toerental',Hk:'hoek',Imp:'impuls',Tnd:'aantal tanden',Gt:'getal zonder eenheid',Act:'activiteit',Dos:'stralingsdosis',Deq:'dosisequivalent',Js:'J·s',mK:'m·K',Bv:'magnetische inductie',Int:'intensiteit',fC:'N·m²/C²',SB:'W/(m²·K⁴)',Flux:'magnetische flux',Deb:'debiet',Lw:'warmtegeleidingscoëfficiënt',Mol:'hoeveelheid stof',Rgas:'gasconstante',Fd:'capaciteit (condensator)'};
 export const naarSI=(w,e)=>w*EENHEDEN[e].f;
 export const vanSI=(w,e)=>w/EENHEDEN[e].f;
 
@@ -235,6 +237,17 @@ export const GROOTHEDEN={
   lw:{naam:'warmtegeleidingscoëfficiënt',sym:'λ',html:'λ',dim:'Lw'},
   dk:{naam:'dikte',sym:'d',html:'d',dim:'L'},
   Fopw:{naam:'opwaartse kracht',sym:'Fopw',html:'F<sub>opw</sub>',dim:'F'},
+  // impulsbehoud, gaswet, condensator en smeltwarmte
+  ma:{naam:'massa voorwerp 1',sym:'m1',html:'m<sub>1</sub>',dim:'M'},
+  mb:{naam:'massa voorwerp 2',sym:'m2',html:'m<sub>2</sub>',dim:'M'},
+  v1:{naam:'snelheid voorwerp 1',sym:'v1',html:'v<sub>1</sub>',dim:'V'},
+  v2:{naam:'snelheid voorwerp 2',sym:'v2',html:'v<sub>2</sub>',dim:'V'},
+  nmol:{naam:'hoeveelheid gas (in mol)',sym:'n',html:'n',dim:'Mol'},
+  Rg:{naam:'gasconstante',sym:'R',html:'R',dim:'Rgas'},
+  Cc:{naam:'capaciteit van een condensator',sym:'C',html:'C',dim:'Fd'},
+  Ec:{naam:'energie in de condensator',sym:'E',html:'E',dim:'E'},
+  Qs:{naam:'smeltwarmte (energie)',sym:'Qs',html:'Q<sub>s</sub>',dim:'E'},
+  rs:{naam:'soortelijke smeltwarmte',sym:'rs',html:'r<sub>s</sub>',dim:'Rm'},
 };
 // Symbolen die bij twee grootheden horen (T, f, v, b, Q): in een keuzelijst staat dan altijd de naam erbij.
 export const DUBBEL=(()=>{const n={};Object.values(GROOTHEDEN).forEach(g=>n[g.sym]=(n[g.sym]||0)+1);return new Set(Object.keys(GROOTHEDEN).filter(k=>n[GROOTHEDEN[k].sym]>1));})();
@@ -282,6 +295,8 @@ Object.assign(CONSTANTEN,{
     b7:{w:1.67262192369e-27,tabel:'tabel 7B',tabellen:['7'],noot:'Daar staat 1,67262192369 · 10⁻²⁷ kg.'}},
   stefan:{naam:'constante van Stefan-Boltzmann',sym:'σ',voor:'sigma',eenheid:'W/(m²·K⁴)',
     b7:{w:5.670374419e-8,tabel:'tabel 7A',tabellen:['7'],noot:'Daar staat 5,670374419 · 10⁻⁸ W m⁻² K⁻⁴.'}},
+  gas:{naam:'gasconstante',sym:'R',voor:'Rg',eenheid:'J/(mol·K)',
+    b7:{w:8.31446261815324,tabel:'tabel 7A',tabellen:['7'],noot:'Daar staat 8,31446261815324 J mol⁻¹ K⁻¹.'}},
   cmc:{naam:'lichtsnelheid',sym:'c',voor:'cl',eenheid:'m/s',
     b7:{w:2.99792458e8,tabel:'tabel 7A',tabellen:['7'],noot:'Daar staat 2,99792458 · 10⁸ m/s.'}},
 });
@@ -813,6 +828,35 @@ Object.assign(FORMULES,{
     vorm:{b7:{P:'P = λ · A · ΔT / d',dk:'d = λ · A · ΔT / P',dT:'ΔT = P · d / (λ · A)'}},
     fout:{b7:['P = λ · A · d / ΔT','P = λ · ΔT / (A · d)','d = P / (λ · A · ΔT)']},
     los:{P:x=>x.lw*x.A*x.dT/x.dk,dk:x=>x.lw*x.A*x.dT/x.P,dT:x=>x.P*x.dk/(x.lw*x.A)},binas:{b7:'tabel 35C4'},examen:{b7:'havo'}}, // ► in Binas: niet voor vwo
+  // impulsbehoud (35A3, kolom overige): Σp_voor = Σp_na. Het lab werkt met de grootte van de snelheden.
+  behoudSamen:{naam:'impulsbehoud: samen verder',vars:['v','ma','v1','mb'],basis:'v',tok:{'m<sub>1</sub>':'ma','m<sub>2</sub>':'mb','v<sub>1</sub>':'v1'},
+    kaart:{b7:'Σp<sub>voor</sub> = Σp<sub>na</sub>'},
+    vorm:{b7:{v:'v = m<sub>1</sub> · v<sub>1</sub> / (m<sub>1</sub> + m<sub>2</sub>)',v1:'v<sub>1</sub> = (m<sub>1</sub> + m<sub>2</sub>) · v / m<sub>1</sub>'}},
+    fout:{b7:['v = m<sub>1</sub> · v<sub>1</sub> / m<sub>2</sub>','v = (m<sub>1</sub> + m<sub>2</sub>) · v<sub>1</sub> / m<sub>1</sub>','v = v<sub>1</sub> / 2']},
+    los:{v:x=>x.ma*x.v1/(x.ma+x.mb),v1:x=>(x.ma+x.mb)*x.v/x.ma},binas:{b7:'tabel 35A3'},examen:{b7:'overige'}},
+  behoudUit:{naam:'impulsbehoud: uit elkaar vanuit stilstand',vars:['v2','ma','v1','mb'],basis:'v2',tok:{'m<sub>1</sub>':'ma','m<sub>2</sub>':'mb','v<sub>1</sub>':'v1','v<sub>2</sub>':'v2'},
+    kaart:{b7:'Σp<sub>voor</sub> = Σp<sub>na</sub>'},
+    vorm:{b7:{v2:'v<sub>2</sub> = m<sub>1</sub> · v<sub>1</sub> / m<sub>2</sub>',mb:'m<sub>2</sub> = m<sub>1</sub> · v<sub>1</sub> / v<sub>2</sub>'}},
+    fout:{b7:['v<sub>2</sub> = m<sub>2</sub> · v<sub>1</sub> / m<sub>1</sub>','v<sub>2</sub> = m<sub>1</sub> · m<sub>2</sub> / v<sub>1</sub>','m<sub>2</sub> = m<sub>1</sub> · v<sub>2</sub> / v<sub>1</sub>']},
+    los:{v2:x=>x.ma*x.v1/x.mb,mb:x=>x.ma*x.v1/x.v2},binas:{b7:'tabel 35A3'},examen:{b7:'overige'}},
+  gaswet:{naam:'algemene gaswet',vars:['p','V','nmol','Rg','T'],basis:'p',tok:{n:'nmol',R:'Rg',T:'T'},
+    kaart:{b7:'p · V = n · R · T'},
+    vorm:{b7:{p:'p = n · R · T / V',V:'V = n · R · T / p',nmol:'n = p · V / (R · T)',T:'T = p · V / (n · R)'}},
+    fout:{b7:['p = n · R / (V · T)','p = V · R · T / n','n = p · V · R · T']},
+    los:{p:x=>x.nmol*x.Rg*x.T/x.V,V:x=>x.nmol*x.Rg*x.T/x.p,nmol:x=>x.p*x.V/(x.Rg*x.T),T:x=>x.p*x.V/(x.nmol*x.Rg)},binas:{b7:'tabel 35C3'},examen:{b7:'overige'}},
+  condensator:{naam:'capaciteit van een condensator',vars:['Cc','Ql','U'],basis:'Cc',tok:{C:'Cc',Q:'Ql'},
+    vorm:{b7:{Cc:'C = Q / U',Ql:'Q = C · U',U:'U = Q / C'}},
+    fout:{b7:['C = U / Q','C = Q · U','Q = C / U']},
+    los:{Cc:x=>x.Ql/x.U,Ql:x=>x.Cc*x.U,U:x=>x.Ql/x.Cc},binas:{b7:'tabel 35D2'},examen:{b7:'overige'}},
+  condEnergie:{naam:'energie in een condensator',vars:['Ec','Cc','U'],basis:'Ec',tok:{C:'Cc',E:'Ec'},
+    vorm:{b7:{Ec:'E = ½ · C · U²',U:'U = √(2 · E / C)'}},
+    fout:{b7:['E = ½ · C · U','E = C · U²','U = 2 · E / C']},
+    los:{Ec:x=>0.5*x.Cc*x.U**2,U:x=>Math.sqrt(2*x.Ec/x.Cc)},binas:{b7:'tabel 35D2'},examen:{b7:'overige'}},
+  smelten:{naam:'smeltwarmte',vars:['Qs','rs','m'],basis:'Qs',
+    kaart:{b7:'r<sub>s</sub> = Q<sub>s</sub> / m'},
+    vorm:{b7:{Qs:'Q<sub>s</sub> = r<sub>s</sub> · m',m:'m = Q<sub>s</sub> / r<sub>s</sub>'}},
+    fout:{b7:['Q<sub>s</sub> = r<sub>s</sub> / m','Q<sub>s</sub> = m / r<sub>s</sub>','m = r<sub>s</sub> · Q<sub>s</sub>']},
+    los:{Qs:x=>x.rs*x.m,m:x=>x.Qs/x.rs},binas:{b7:'tabel 35C4'},examen:{b7:'overige'}},
   slinger:{naam:'slinger (mathematische slinger)',vars:['Tt','l','g'],basis:'Tt',
     vorm:{b7:{Tt:'T = 2π · √(l / g)',l:'l = g · T² / (4π²)'}},
     fout:{b7:['T = 2π · √(g / l)','T = 2π · l / g','l = g · T / (2π)']},
@@ -2705,6 +2749,91 @@ function genArchimedes(nv,onb){
     gevraagdE:onb==='Fopw'?'N':S.Ve,keten:[{f:'archimedes',onb}],constanten:['g'],stoffen:[st],invul:{}});
 }
 
+/* ---------- impulsbehoud (havo/vwo 35A3, kolom overige): Σp_voor = Σp_na ---------- */
+// Alleen situaties zonder tekenproblemen: samen verder in dezelfde richting, of vanuit stilstand uit elkaar (gevraagd: de grootte).
+function genImpulsbehoud(nv,onb){
+  const samen=onb==='v'||onb==='v1'||(onb!=='v2'&&onb!=='mb'&&rand()<0.5);
+  if(samen){
+    const S=kies([{intro:'Een rijdende treinwagon botst tegen een stilstaande wagon. Ze haken in elkaar en rijden samen verder.',een:'de rijdende wagon',twee:'de stilstaande wagon',m1:[20,40,5],m2:[20,40,5],me:'ton',v1:[2,6,0.5],ve:'m/s'},
+      {intro:'Een kogel wordt in een stilstaand houten blok geschoten en blijft erin steken. Het blok schuift weg.',een:'de kogel',twee:'het blok',m1:[5,20,5],m1e:'g',m2:[1,3,0.5],me:'kg',v1:[300,500,50],ve:'m/s'},
+      {intro:'Een schaatser vangt een stilstaande schaatser in haar armen. Samen glijden ze verder.',een:'de eerste schaatser',twee:'de tweede schaatser',m1:[50,70,5],m2:[45,65,5],me:'kg',v1:[3,6,0.5],ve:'m/s'}]);
+    if(!['v','v1'].includes(onb))onb=kies(['v','v','v1']);
+    const m1e=S.m1e||S.me;let m1,m2;do{m1=rond(tussen(S.m1[0],S.m1[1],S.m1[2]),1);m2=rond(tussen(S.m2[0],S.m2[1],S.m2[2]),1);}while(m1===m2&&m1e===S.me);
+    const v1=rond(tussen(S.v1[0],S.v1[1],S.v1[2]),1),M1=naarSI(m1,m1e),M2=naarSI(m2,S.me),v=M1*v1/(M1+M2);
+    const data=[{w:m1,e:m1e,g:'ma'},{w:m2,e:S.me,g:'mb'}],zin=[S.intro,`${hoofd(S.een)} heeft een massa van {0}.`,`${hoofd(S.twee)} heeft een massa van {1}.`];
+    if(onb==='v'){data.push({w:v1,e:S.ve,g:'v1'});zin.push(`${hoofd(S.een)} heeft vóór de botsing een snelheid van {2}.`);}
+    else{data.push({w:sig(v,3),e:S.ve,g:'v'});zin.push('Na de botsing gaan ze samen verder met {2}.');}
+    zin.push('Wrijving kun je verwaarlozen.');
+    sterkeAfleider(nv,data,zin,[['De botsing duurt {k}.','s',0.1,0.5,0.1]]);
+    return maakOpgave({familie:'impulsbehoud',nv,zin,data,onb,vraagzin:onb==='v'?'Bereken de snelheid na de botsing':`Bereken de snelheid van ${S.een} vóór de botsing`,
+      gevraagdE:S.ve,keten:[{f:'behoudSamen',onb}],invul:{}});
+  }
+  const S=kies([{intro:'Twee schaatsers staan stil op het ijs en duwen elkaar weg.',een:'de eerste schaatser',twee:'de tweede schaatser',m1:[50,70,5],m2:[60,85,5],me:'kg',v1:[1,3,0.5]},
+    {intro:'Een kanon op wieltjes staat stil en schiet een kogel weg. Het kanon rolt terug.',een:'de kogel',twee:'het kanon',m1:[3,6,1],m2:[500,900,100],me:'kg',v1:[200,400,50]},
+    {intro:'Een astronaut zweeft stil in de ruimte en gooit een gereedschapskist weg.',een:'de kist',twee:'de astronaut',m1:[5,15,1],m2:[100,130,10],me:'kg',v1:[2,5,0.5]}]);
+  if(!['v2','mb'].includes(onb))onb=kies(['v2','v2','mb']);
+  let m1,m2;do{m1=tussen(S.m1[0],S.m1[1],S.m1[2]);m2=tussen(S.m2[0],S.m2[1],S.m2[2]);}while(m1===m2);
+  const v1=rond(tussen(S.v1[0],S.v1[1],S.v1[2]),1),v2=m1*v1/m2;
+  const data=[{w:m1,e:S.me,g:'ma'},{w:v1,e:'m/s',g:'v1'}],zin=[S.intro,`${hoofd(S.een)} heeft een massa van {0}.`,`${hoofd(S.een)} krijgt een snelheid van {1}.`];
+  if(onb==='v2'){data.push({w:m2,e:S.me,g:'mb'});zin.push(`${hoofd(S.twee)} heeft een massa van {2}.`);}
+  else{data.push({w:sig(v2,3),e:'m/s',g:'v2'});zin.push(`${hoofd(S.twee)} krijgt een snelheid van {2} de andere kant op.`);}
+  zin.push('Wrijving kun je verwaarlozen.');
+  sterkeAfleider(nv,data,zin,[['Het duwen duurt {k}.','s',0.2,0.6,0.1]]);
+  return maakOpgave({familie:'impulsbehoud',nv,zin,data,onb,vraagzin:onb==='v2'?`Bereken hoe snel ${S.twee} de andere kant op gaat`:`Bereken de massa van ${S.twee}`,
+    gevraagdE:onb==='v2'?'m/s':S.me,keten:[{f:'behoudUit',onb}],invul:{}});
+}
+
+/* ---------- algemene gaswet (havo/vwo 35C3, kolom overige): p · V = n · R · T ---------- */
+function genGaswet(nv,onb){
+  if(!['p','V','nmol','T'].includes(onb))onb=kies(['p','p','V','nmol','T']);
+  const S=kies([{intro:'In een gasfles zit helium.',V:[10,50,10],Ve:'L',p:[100,200,10],T:[288,298,1],pe:'bar'},
+    {intro:'Een fietsband is opgepompt.',V:[1.5,2.5,0.5],Ve:'L',p:[3,6,0.5],T:[288,298,1],pe:'bar'},
+    {intro:'Een ballon is gevuld met lucht.',V:[3,6,1],Ve:'L',p:[102,110,1],T:[290,300,1],pe:'kPa'}]);
+  // kies eerst een realistische druk, dan een ronde hoeveelheid gas die daarbij past
+  const V=rond(tussen(S.V[0],S.V[1],S.V[2]),2),T=tussen(S.T[0],S.T[1],S.T[2]),p0=naarSI(tussen(S.p[0],S.p[1],S.p[2]),S.pe);
+  const n=sig(p0*naarSI(V,S.Ve)/(8.31446261815324*T),2),p=n*8.31446261815324*T/naarSI(V,S.Ve);
+  const vals={V:{w:V,e:S.Ve,g:'V'},nmol:{w:n,e:'mol',g:'nmol'},T:{w:T,e:'K',g:'T'},p:{w:sig(vanSI(p,S.pe),3),e:S.pe,g:'p'}};
+  const zinnen={V:'Het volume is {}.',nmol:'Er zit {} gas in.',T:'De temperatuur is {}.',p:'De druk is {}.'};
+  const welke={p:['V','nmol','T'],V:['nmol','T','p'],nmol:['V','T','p'],T:['V','nmol','p']}[onb];
+  const data=[],zin=[S.intro];
+  for(const k of welke){data.push(vals[k]);zin.push(zinnen[k].replace('{}',`{${data.length-1}}`));}
+  sterkeAfleider(nv,data,zin,[['De luchtdruk buiten is {k}.','kPa',100,103]]);
+  return maakOpgave({familie:'gaswet',nv,zin,data,onb,vraagzin:{p:'Bereken de druk',V:'Bereken het volume',nmol:'Bereken hoeveel mol gas erin zit',T:'Bereken de temperatuur'}[onb],
+    gevraagdE:{p:S.pe,V:S.Ve,nmol:'mol',T:'K'}[onb],keten:[{f:'gaswet',onb}],constanten:['gas'],invul:{},reken:{T:'K'}});
+}
+
+/* ---------- condensator (havo/vwo 35D2, kolom overige): C = Q / U en E = ½ · C · U² ---------- */
+function genCondensator(nv,onb){
+  if(!['Cc','Ql','Ec','U'].includes(onb))onb=kies(['Cc','Ql','Ec','Ec']);
+  const S=kies([{intro:'In de flitser van een fototoestel zit een condensator.',C:[100,500,50],Ce:'µF',U:[200,330,10]},
+    {intro:'Bij een practicum laad je een condensator op met een spanningsbron.',C:[1,10,1],Ce:'mF',U:[6,12,2]},
+    {intro:'Een defibrillator gebruikt een grote condensator.',C:[100,200,20],Ce:'µF',U:[1000,2000,200]}]);
+  const C=tussen(S.C[0],S.C[1],S.C[2]),U=tussen(S.U[0],S.U[1],S.U[2]),Cs=naarSI(C,S.Ce),Q=Cs*U,E=0.5*Cs*U**2;
+  const data=[],zin=[S.intro];
+  if(onb==='Cc'){data.push({w:U,e:'V',g:'U'},{w:sig(Q*1000,3),e:'mC',g:'Ql'});zin.push('De spanning is {0}.','Er zit {1} lading op de condensator.');}
+  else{data.push({w:C,e:S.Ce,g:'Cc'},{w:U,e:'V',g:'U'});zin.push('De capaciteit is {0}.','De condensator is opgeladen tot {1}.');}
+  sterkeAfleider(nv,data,zin,[['Het opladen duurt {k}.','s',2,10]]);
+  const vraag={Cc:'Bereken de capaciteit',Ql:'Bereken de lading op de condensator',Ec:'Bereken de energie in de condensator'}[onb];
+  return maakOpgave({familie:'condensator',nv,zin,data,onb,vraagzin:vraag,gevraagdE:{Cc:S.Ce,Ql:'mC',Ec:'J'}[onb],
+    keten:[{f:onb==='Ec'?'condEnergie':'condensator',onb}],invul:{}});
+}
+
+/* ---------- smeltwarmte (havo/vwo 35C4, kolom overige): r_s = Q_s / m ---------- */
+// De smeltwarmte van ijs zoekt de leerling op in Binas tabel 11: 334 · 10³ J/kg.
+function genSmelten(nv,onb){
+  if(!['Qs','m'].includes(onb))onb=kies(['Qs','Qs','m']);
+  const S=kies([{intro:'Je doet ijsblokjes van 0 °C in je drinken. Ze smelten helemaal.',m:[20,80,10],me:'g'},{intro:'Een ijsbaan van 0 °C dooit.',m:[2,8,1],me:'ton'},
+    {intro:'Een sneeuwpop van 0 °C smelt in de zon.',m:[20,60,5],me:'kg'}]);
+  const st={voor:'rs',w:334e3,e:'J/kg',tabel:'tabel 11',tabellen:['11'],naam:'smeltwarmte van ijs',sym:'r<sub>s</sub>'};
+  const m=tussen(S.m[0],S.m[1],S.m[2]),Q=334e3*naarSI(m,S.me),QE=Q>=1e9?'GJ':Q>=1e6?'MJ':'kJ';
+  const data=[],zin=[S.intro];
+  if(onb==='Qs'){data.push({w:m,e:S.me,g:'m'});zin.push('Er smelt {0} ijs.');}
+  else{data.push({w:sig(vanSI(Q,QE),3),e:QE,g:'Qs'});zin.push('Daarvoor is {0} warmte nodig.');}
+  sterkeAfleider(nv,data,zin,[['Het smelten duurt {k}.','min',10,60,10]]);
+  return maakOpgave({familie:'smelten',nv,zin,data,onb,vraagzin:onb==='Qs'?'Bereken hoeveel warmte nodig is om het ijs te laten smelten':'Bereken hoeveel ijs er smelt',
+    gevraagdE:onb==='Qs'?QE:S.me,keten:[{f:'smelten',onb}],stoffen:[st],invul:{}});
+}
+
 function maakOpgave(o){
   const q0={reken:o.reken||null};
   const RE=k=>rekenE(q0,k);
@@ -2788,6 +2917,10 @@ export const FAMILIES=[
   {id:'warmtestroom',titel:'Warmtestroom',formule:'warmtestroom',desc:'Warmte die door een raam of muur naar buiten lekt.',gen:genWarmtestroom},
   {id:'slinger',titel:'Slinger',formule:'slinger',desc:'Trillingstijd van een slinger.',gen:genSlinger},
   {id:'archimedes',titel:'Opwaartse kracht',formule:'archimedes',desc:'Wet van Archimedes: opwaartse kracht in water.',gen:genArchimedes},
+  {id:'impulsbehoud',titel:'Impulsbehoud',formule:'behoudSamen',desc:'Botsen en samen verder, of vanuit stilstand uit elkaar.',gen:genImpulsbehoud},
+  {id:'gaswet',titel:'Algemene gaswet',formule:'gaswet',desc:'Druk, volume, temperatuur en hoeveelheid gas.',gen:genGaswet},
+  {id:'condensator',titel:'Condensator',formule:'condensator',desc:'Capaciteit, lading en energie van een condensator.',gen:genCondensator},
+  {id:'smelten',titel:'Smeltwarmte',formule:'smelten',desc:'Energie die nodig is om ijs te laten smelten.',gen:genSmelten},
   {id:'tandwiel',titel:'Tandwielen en riemen',formule:'tandwielZ',desc:'Toerental bij tandwielen, een ketting of een riem.',gen:genTandwiel},
 ];
 // Kan dit onderwerp op dit niveau? (warmte en E_k/E_z staan niet in de basis-Binas)
@@ -2840,7 +2973,8 @@ export function groothedenKeuze(q){
     lorentz:['FL','Bm','I','l','qd','v','m'],coulomb:['Fel','fC','qd','Ql','r','m'],versnellen:['dEel','qd','U','Ek','m','v'],
     stefan:['Pb','sigma','A','T','Iw','ra'],kwadraat:['Iw','Pb','ra','A','P'],tralie:['lam','dt','an','no','f'],staand:['lam','l','no','f','v'],
     flux:['Phi','Bm','A','I','l'],doppler:['v','dlam','lam','cl','f'],spanning:['U','dE','Ql','I','t','P'],debiet:['Qd','V','t','A','v','m'],
-    warmtestroom:['P','lw','A','dT','dk','E','t'],slinger:['Tt','l','g','f','m'],archimedes:['Fopw','rho','g','V','m','Fz']}[q.familie];
+    warmtestroom:['P','lw','A','dT','dk','E','t'],slinger:['Tt','l','g','f','m'],archimedes:['Fopw','rho','g','V','m','Fz'],
+    impulsbehoud:['v','v1','v2','ma','mb','pi','m'],gaswet:['p','V','nmol','Rg','T','m'],condensator:['Cc','Ql','U','Ec','I','t'],smelten:['Qs','rs','m','Q','c','P','t']}[q.familie];
   // havo/vwo schrijft r, N en Q waar de vmbo-Binas l, n en C schrijft
   if(niveau(q.nv).binas==='b7'){const om={l1:'r1',l2:'r2',np:'Np',ns:'Ns',Cap:'Ql',Rv:'Rtot'};basis.forEach((k,i)=>{if(om[k])basis[i]=om[k];});}
   if(q.familie==='rendement'){const bk=niveau(q.nv).binas;basis.push(...{basis:['Enut','Etot'],kgt:['Eaf','Eop'],b7:['Enut','Ein']}[bk]);}
@@ -3107,8 +3241,8 @@ const TOK={'v<sub>eind</sub>':'ve','v<sub>e</sub>':'ve','v<sub>begin</sub>':'vb'
   'F<sub>w,s,max</sub>':'Fw','F<sub>n</sub>':'Fn','F<sub>w,l</sub>':'Fl','C<sub>w</sub>':'Cw','W<sub>tot</sub>':'Wtot','ΔE<sub>k</sub>':'dEk',
   'Q<sub>af</sub>':'Qaf','Q<sub>op</sub>':'Qop','m<sub>1</sub>':'m1','m<sub>2</sub>':'m2','c<sub>1</sub>':'c1','c<sub>2</sub>':'c2','T<sub>1</sub>':'T1','T<sub>2</sub>':'T2',
   't<sub>½</sub>':'th','N<sub>0</sub>':'N0','A<sub>0</sub>':'A0','w<sub>R</sub>':'wR','E<sub>f</sub>':'Ef','λ<sub>max</sub>':'lmax','k<sub>W</sub>':'kW',
-  'F<sub>L</sub>':'FL','F<sub>el</sub>':'Fel','ΔE<sub>el</sub>':'dEel','P<sub>bron</sub>':'Pb','α<sub>n</sub>':'an','σ':'sigma','Φ':'Phi','Δλ':'dlam','ΔE':'dE','ΔV':'V','F<sub>opw</sub>':'Fopw'};
-const TOK_RE=/F<sub>opw<\/sub>|Φ|Δλ|ΔV|ΔE(?!<sub>)|F<sub>(?:L|el)<\/sub>|ΔE<sub>el<\/sub>|P<sub>bron<\/sub>|α<sub>n<\/sub>|σ|t<sub>½<\/sub>|[NA]<sub>0<\/sub>|w<sub>R<\/sub>|E<sub>f<\/sub>|λ<sub>max<\/sub>|k<sub>W<\/sub>|Q<sub>(?:op|af)<\/sub>|[mcT]<sub>[12]<\/sub>|ΔE<sub>k<\/sub>|W<sub>tot<\/sub>|F<sub>(?:w,s,max|w,l|n)<\/sub>|C<sub>w<\/sub>|v<sub>(?:eind|begin|e|b)<\/sub>|F<sub>(?:z|res|1|2|g|mpz)<\/sub>|E<sub>(?:k|z|nuttig|totaal|af|op|in|ch|v)<\/sub>|r<sub>[Vm]<\/sub>|[pV]<sub>[12]<\/sub>|T<sub>(?:e|b)<\/sub>|[lr]<sub>[12]<\/sub>|U<sub>[ps]<\/sub>|[nN]<sub>[ps]<\/sub>|[ndz]<sub>[12]<\/sub>|R<sub>(?:1|2|v|tot)<\/sub>|N<sub>lin<\/sub>|Δv|Δt|ΔT|ρ|η|λ|α|\b[svtaFWmgVpAPEUIRlbhcQfTCMGurdnNDHBq]\b/g;
+  'F<sub>L</sub>':'FL','F<sub>el</sub>':'Fel','ΔE<sub>el</sub>':'dEel','P<sub>bron</sub>':'Pb','α<sub>n</sub>':'an','σ':'sigma','Φ':'Phi','Δλ':'dlam','ΔE':'dE','ΔV':'V','F<sub>opw</sub>':'Fopw','v<sub>1</sub>':'v1','v<sub>2</sub>':'v2','Q<sub>s</sub>':'Qs','r<sub>s</sub>':'rs'};
+const TOK_RE=/v<sub>[12]<\/sub>|[Qr]<sub>s<\/sub>|F<sub>opw<\/sub>|Φ|Δλ|ΔV|ΔE(?!<sub>)|F<sub>(?:L|el)<\/sub>|ΔE<sub>el<\/sub>|P<sub>bron<\/sub>|α<sub>n<\/sub>|σ|t<sub>½<\/sub>|[NA]<sub>0<\/sub>|w<sub>R<\/sub>|E<sub>f<\/sub>|λ<sub>max<\/sub>|k<sub>W<\/sub>|Q<sub>(?:op|af)<\/sub>|[mcT]<sub>[12]<\/sub>|ΔE<sub>k<\/sub>|W<sub>tot<\/sub>|F<sub>(?:w,s,max|w,l|n)<\/sub>|C<sub>w<\/sub>|v<sub>(?:eind|begin|e|b)<\/sub>|F<sub>(?:z|res|1|2|g|mpz)<\/sub>|E<sub>(?:k|z|nuttig|totaal|af|op|in|ch|v)<\/sub>|r<sub>[Vm]<\/sub>|[pV]<sub>[12]<\/sub>|T<sub>(?:e|b)<\/sub>|[lr]<sub>[12]<\/sub>|U<sub>[ps]<\/sub>|[nN]<sub>[ps]<\/sub>|[ndz]<sub>[12]<\/sub>|R<sub>(?:1|2|v|tot)<\/sub>|N<sub>lin<\/sub>|Δv|Δt|ΔT|ρ|η|λ|α|\b[svtaFWmgVpAPEUIRlbhcQfTCMGurdnNDHBq]\b/g;
 // Splitst een formule (html) in tekst en symbolen.
 export function tokens(html,f){
   const out=[];let last=0,eigen=(f&&FORMULES[f]&&FORMULES[f].tok)||{};
