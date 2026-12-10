@@ -1001,29 +1001,33 @@ function zwangerBaarmoeder(cx, onder, W, H, hals, g) {
     ' C' + pt(-.04, -.005) + ' ' + f1(hals + 17) + ' ' + f1(onder - 1) + ' ' + f1(hals + 11) + ' ' + f1(onder) + 'Z';
 }
 function zwangerLichaam(g, borst, v) {
-  var buik = f1(339 + 167 * g), schouder = f1(324 + 69 * g), flank = f1(338 + 147 * g);
-  var achter = 'M135 31 C140 77 161 124 160 173 C159 223 134 286 107 326 C89 355 81 387 98 411 C107 422 124 430 137 440 C149 452 149 470 150 491';
-  // De borst heeft een eigen groeicurve, los van de buikomvang.
-  var borstX = f1(326 + 33 * borst), borstY = f1(80 + 10 * borst), borstOnder = f1(104 + 9 * borst);
+  function pt(x, y) { return f1(x) + ' ' + f1(y); }
+  var buik = 339 + 165 * g, onderbuik = 350 + 70 * g, rib = 321 + 82 * g;
+  var borstX = 330 + 30 * borst, borstY = 82 + 7 * borst;
+  var onderBorstX = 310 + 10 * borst, onderBorstY = 109 + 3 * borst;
+  // De aansluitende Bézier-curven delen hun raakrichting. Zo lopen
+  // bovenbeen, onderbuik, borstkas en borst zonder knikken in elkaar over.
   var F = [
-    'M150 491 H336 C327 469 333 447 347 426 C362 403 361 397 ' + f1(339 + 80 * g) + ' 377',
-    'C' + flank + ' 346 ' + buik + ' 299 ' + buik + ' 246',
-    'C' + buik + ' 191 ' + f1(333 + 153 * g) + ' 155 ' + schouder + ' 132',
-    'C' + f1(315 + 55 * g) + ' 120 ' + f1(298 + 12 * g) + ' 116 ' + f1(298 + 14 * borst) + ' ' + borstOnder,
-    'C' + f1(314 + 20 * borst) + ' ' + f1(106 + 12 * borst) + ' ' + borstX + ' ' + f1(102 + 7 * borst) + ' ' + borstX + ' ' + borstY,
-    'C' + borstX + ' ' + f1(60 + 4 * borst) + ' 307 52 299 31 H135', achter.slice(8)
+    'M133 491 H336',
+    'C330 466 336 441 346 423',
+    'C356 405 ' + pt(onderbuik - (7 + 11 * g), 392) + ' ' + pt(onderbuik, 376),
+    'C' + pt(onderbuik + (7 + 11 * g), 360) + ' ' + pt(buik, 305) + ' ' + pt(buik, 249 - 4 * g),
+    'C' + pt(buik, 193 - 4 * g) + ' ' + pt(rib + 45 * g, 149) + ' ' + pt(rib, 129),
+    'C' + pt(rib - 32 * g, 115) + ' ' + pt(onderBorstX + 1, onderBorstY + 9) + ' ' + pt(onderBorstX, onderBorstY),
+    'C' + pt(onderBorstX - 1, onderBorstY - 9) + ' ' + pt(borstX + 1, borstY + 19) + ' ' + pt(borstX, borstY),
+    'C' + pt(borstX - 1, borstY - 20) + ' 301 55 295 31',
+    'H135 C141 74 157 122 159 168 C161 216 139 269 119 308',
+    'C103 339 86 353 86 381 C86 406 102 421 115 437',
+    'C128 453 129 471 133 491Z'
   ].join(' ');
-  var s = '<g class="vp-zw-lichaam"><path d="' + F + 'Z" fill="' + v('huid') + '" stroke="#b37c68" stroke-width="1.7"/>' +
-    '<path class="vp-zw-borst" d="M' + f1(291 + 12 * borst) + ' ' + f1(64 + 2 * borst) +
-      ' C' + f1(307 + 15 * borst) + ' ' + f1(60 + 5 * borst) + ' ' + f1(322 + 25 * borst) + ' ' + f1(71 + 6 * borst) + ' ' +
-      f1(322 + 29 * borst) + ' ' + f1(86 + 8 * borst) + ' C' + f1(320 + 27 * borst) + ' ' + f1(99 + 7 * borst) + ' ' +
-      f1(309 + 22 * borst) + ' ' + f1(109 + 7 * borst) + ' ' + f1(296 + 13 * borst) + ' ' + f1(103 + 8 * borst) +
-      ' C' + f1(309 + 13 * borst) + ' ' + f1(93 + 4 * borst) + ' 307 75 ' + f1(291 + 12 * borst) + ' ' + f1(64 + 2 * borst) + 'Z" fill="#ce8c79" opacity=".24"/>' +
-    '<path d="M154 31 C161 86 177 133 179 174 C177 231 151 291 125 335 C112 358 105 384 113 403 C121 417 140 425 150 443 L160 491 H173 C172 460 169 439 155 424 C141 406 139 387 144 360 C156 314 179 288 194 235 C214 172 193 85 176 31Z" fill="#edc0a2" opacity=".63"/>' +
-    '<path d="M336 491 C326 460 338 444 345 427 C359 394 ' + f1(337 + 85*g) + ' 382 ' + f1(345 + 92*g) + ' 373 C' +
-      f1(352 + 132*g) + ' 352 ' + f1(329 + 165*g) + ' 316 ' + f1(325 + 159*g) + ' 260 C' + f1(326 + 142*g) +
-      ' 210 ' + f1(325 + 151*g) + ' 173 ' + f1(313 + 110*g) + ' 147 C' + f1(338 + 140*g) + ' 163 ' + buik + ' 219 ' + buik +
-      ' 246 C' + buik + ' 299 ' + flank + ' 346 ' + f1(339 + 80*g) + ' 377 C361 397 362 403 347 426 C333 447 327 469 336 491Z" fill="#d49a81" opacity=".23"/>' +
+  // Houd de schaduw zacht; de vorm zit in het silhouet, niet in extra lijnen.
+  var s = '<g class="vp-zw-lichaam"><path d="' + F + '" fill="' + v('huid') + '" stroke="#b37c68" stroke-width="1.7"/>' +
+    '<path class="vp-zw-borst" d="M' + pt(301 + 13 * borst, 63 + 4 * borst) +
+      ' C' + pt(313 + 17 * borst, 64 + 4 * borst) + ' ' + pt(borstX - 5, borstY - 9) + ' ' + pt(borstX - 8, borstY + 2) +
+      ' C' + pt(borstX - 10, borstY + 13) + ' ' + pt(onderBorstX - 1, onderBorstY - 7) + ' ' + pt(onderBorstX - 2, onderBorstY - 8) +
+      ' C' + pt(onderBorstX + 2, onderBorstY - 18) + ' ' + pt(316 + 11 * borst, 81 + 3 * borst) + ' ' + pt(301 + 13 * borst, 63 + 4 * borst) +
+      'Z" fill="#c58671" opacity=".19"/>' +
+    '<path d="M154 31 C161 86 177 133 179 174 C177 231 153 291 131 333 C117 361 107 382 117 402 C124 416 138 430 146 447 C152 461 153 476 155 490 H169 C166 464 162 442 153 424 C141 403 141 384 149 363 C165 320 179 288 194 235 C214 172 193 85 176 31Z" fill="#edc0a2" opacity=".44"/>' +
     '<path d="M145 36 C149 82 176 137 171 181 C168 228 142 288 123 322 C115 338 112 362 116 375 C120 381 124 383 130 382 C124 368 129 349 143 320 C162 281 187 228 188 179 C192 127 164 71 163 36Z" fill="#d5aa8b"/>';
   [[152,55,18,-16],[158,79,18,-14],[164,103,18,-10],[170,128,19,-6],[174,154,18,0],[174,181,18,4],
    [170,207,18,13],[162,233,17,19],[152,258,16,24],[140,282,15,28],[129,304,14,29],[123,325,12,22]]
