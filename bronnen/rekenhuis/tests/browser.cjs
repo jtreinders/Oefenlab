@@ -96,6 +96,11 @@ async function main(){
   await pg.keyboard.press('Enter');
   assert.equal((await state(pg)).inventory[1].placement.rotation,1);
   assert.equal(await pg.locator(':focus').getAttribute('id'),'rotate');
+  await pg.locator('#camera-mode').focus();
+  await pg.keyboard.press('Space');
+  await pg.keyboard.press('ArrowRight');
+  assert.equal((await state(pg)).design.cameras.own.x,48);
+  assert.equal(await pg.locator(':focus').getAttribute('id'),'camera-mode');
   await context.close();
   console.log('Gelijke meubels hebben eigen namen; toetsenbordfocus blijft na plaatsen en draaien');
  }

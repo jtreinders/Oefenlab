@@ -296,7 +296,7 @@ function render(){
  const receipt=state.receipts.at(-1),activeBonus=`Actieve permanente muntbonus ${factorText(multiplierBps(state.progression.setAwards.length))}. `,pupilReward=activeBonus+(receipt?`Laatste afgeronde reeks: ${receipt.total} munten verdiend. ${receipt.bonus?`Permanente bonus ${factorText(receipt.bonus.bps)}: +${receipt.permanentExtra} munten. ${receipt.bonus.remainderAfter?`Delen van een bonusmunt blijven bewaard. `:``}`:``}Je hebt nu ${state.coins} munten om te besteden.`:`Je begint met ${rules.startCoins} munten. Verdien meer door tien opgaven af te maken.`);if($('pupil-reward').textContent!==pupilReward)$('pupil-reward').textContent=pupilReward;if(receipt)$('receipt').textContent=`Laatste reeks: +${receipt.total} munten. Antwoorden ${receipt.answers}, booster ${receipt.extra}, permanent ${receipt.permanentExtra??0}${receipt.bonus?` (${factorText(receipt.bonus.bps)})`:``}, reeks ${receipt.completion}, alles goed ${receipt.perfect}, beheersing ${receipt.mastery}.`;
  $('booster-status').textContent=state.boosters.active?`${rules.boosters[state.boosters.active.type].name} actief · ${state.boosters.active.remaining} geschikte reeks over`:'Geen booster actief.';
  $('boosters').replaceChildren();for(const [type,spec]of Object.entries(rules.boosters)){const use=button(`Activeer ${spec.name} (${state.boosters.stock[type]})`,async()=>{if((await transact(s=>activate(s,type))).ok)tell(spec.name+' staat klaar.');},'activate:'+type);use.disabled=!!state.boosters.active||state.boosters.stock[type]<1;const purchase=button(`Koop ${spec.name} · ${spec.price} munten`,async()=>{if((await transact(s=>buy(s,type))).ok)tell('Booster gekocht.');},'booster-buy:'+type);purchase.disabled=state.coins<spec.price;$('boosters').append(use,purchase);}
- $('world-help').textContent=outside()?'Tik op een buitenobject of project om het te kiezen. Versleep het of kies een vrije plek. Tik op het huis om naar binnen te gaan. Twee vingers verschuiven en zoomen.':overview()?'Tik op een kamer om die in te richten. Versleep de achtergrond of gebruik twee vingers om te zoomen.':'Tik op een meubel om het te kiezen. Versleep het of tik op een vrije plek. Met twee vingers kun je zoomen en de kamer verschuiven.';
+ $('world-help').textContent=panMode?'Gebruik de pijltjes op de cameraknop of versleep het beeld. Kies Objecten kiezen om verder in te richten.':outside()?'Tik op een buitenobject of project om het te kiezen. Versleep het of kies een vrije plek. Tik op het huis om naar binnen te gaan. Twee vingers verschuiven en zoomen.':overview()?'Tik op een kamer om die in te richten. Versleep de achtergrond of gebruik twee vingers om te zoomen.':'Tik op een meubel om het te kiezen. Versleep het of tik op een vrije plek. Met twee vingers kun je zoomen en de kamer verschuiven.';
  if(home()){
   const ownRoom=selectedRoom(state);$('room-title').textContent='Jouw rekenhuis';
   $('room-kicker').textContent='REKENHUIS';$('mode-description').textContent=ownRoom.name+' · Jouw eigen kamer';
@@ -319,6 +319,7 @@ function render(){
 }
 function cameraDone(){if(!editing)return;transact(s=>{if(outside())s.design.estate.camera={...camera};else s.design.cameras[s.design.mode]={...camera};});}
 bindGestures($('world'),{camera:()=>camera,boundCamera:clampCamera,zoomRange:()=>outside()?{min:estateRules.minZoom,max:estateRules.maxZoom}:{min:.7,max:2.5},setCamera:c=>{camera=c;sceneSoon();},cameraDone,panMode:()=>panMode,selected:()=>selected,select,openRoom,placement:id=>activeItems().find(i=>i.id===id)?.placement,preview:setPreview,choose,drop:()=>{if(preview)choose(preview.x,preview.y);}});
+const arrowStep={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};
 function activateWorld(target){
  if(!editing||transactionBusy)return;
  const room=target.closest('[data-house-room]');
@@ -333,7 +334,7 @@ world.addEventListener('click',e=>{if(e.detail===0)activateWorld(e.target);});
 world.addEventListener('keydown',e=>{
  if(!editing||!e.target.closest('[role="button"]'))return;
  if(e.key==='Enter'||e.key===' '){e.preventDefault();if(!e.repeat)activateWorld(e.target);return;}
- const tile=e.target.closest('.tile'),d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
+ const tile=e.target.closest('.tile'),d=arrowStep[e.key];
  if(!tile||!d)return;
  e.preventDefault();
  const x=outside()?zone().x:0,y=outside()?zone().y:0,room=activeRoom();
@@ -390,6 +391,13 @@ $('power').onclick=async()=>{if((await transact(s=>{const item=workspace(s).inve
 $('pause-motion').onclick=()=>transact(s=>{s.design.paused=!s.design.paused;});
 document.addEventListener('visibilitychange',()=>{document.documentElement.classList.toggle('page-hidden',document.hidden);sceneSoon();});
 $('coordinates').onsubmit=e=>{e.preventDefault();choose(Number($('tile-x').value)-1+(outside()?zone().x:0),Number($('tile-y').value)-1+(outside()?zone().y:0));};
+$('camera-mode').addEventListener('keydown',e=>{
+ const direction=arrowStep[e.key];
+ if(!panMode||!direction)return;
+ e.preventDefault();
+ camera=clampCamera({...camera,x:camera.x+48*direction[0],y:camera.y+48*direction[1]});
+ cameraDone();
+});
 $('camera-mode').onclick=()=>{panMode=!panMode;preview=null;render();};
 for(const [id,amount]of [['zoom-in',.2],['zoom-out',-.2]])$(id).onclick=()=>{camera=clampCamera({...camera,zoom:camera.zoom+amount});cameraDone();};
 $('camera-reset').onclick=()=>{camera={x:0,y:0,zoom:1};cameraDone();};
