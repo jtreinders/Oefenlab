@@ -1,6 +1,7 @@
 import {data as nieuweInrichting} from './inrichting-data.mjs';
 import {outdoorCatalog,outdoorProjects} from './estate-config.mjs';
 import {landgoedAanwinsten,landgoedCollecties,landgoedCategorieen} from './landgoed-aanwinsten.mjs';
+import {winkelreferenties} from './winkelreferenties.mjs';
 // Voorlopige spelbalans; evalueren tijdens de klassentest.
 export const rules = Object.freeze({startCoins:25, answers:{below:1,appropriate:2,above:3},
   completed:5,perfect:5,mastery:20,boostedRelations:['appropriate','above'],
@@ -70,7 +71,7 @@ catalog.push(...Object.entries(collectieAfwerking).map(([id,f])=>Object.freeze({
  visual:{views:Array(4).fill(f.slot==='window'?f.group.view:f.group.preview),size:{width:160,height:90},anchor:{x:80,y:45}}
 })));
 
-catalog.push(...landgoedAanwinsten);
+catalog.push(...landgoedAanwinsten,...winkelreferenties);
 
 export const product = id => catalog.find(item=>item.id===id)??outdoorProjects.find(item=>item.id===id);
 // Bouwprijzen en technische grenzen staan los van de beloningsberekening.
