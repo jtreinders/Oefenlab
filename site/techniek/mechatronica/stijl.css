@@ -6,7 +6,7 @@
 .mc-selectors label{flex:1 1 235px}.mc label{min-width:0}.mc label>select,.mc label>input:not([type=checkbox],[type=radio]),.mc label>textarea{display:block;width:100%;margin-top:3px}
 .mc select,.mc input[type=number],.mc textarea{font:inherit;color:var(--ink);border:1px solid var(--ol-soft);border-radius:8px;padding:7px;background:white;min-height:44px}
 .mc input[type=range]{accent-color:var(--vak);min-height:32px;padding:0}
-.mc summary{cursor:pointer;min-height:44px;align-content:center}.mc details.info{margin-bottom:12px}
+.mc summary{cursor:pointer;min-height:44px;align-content:center}.mc .mc-help{margin-bottom:8px;color:var(--vak)}.mc .mc-help p{color:var(--ink)}
 .mc .mc-controls{display:grid;gap:12px}.mc .mc-controls fieldset,.mc fieldset{margin:0;border:1px solid var(--ol-line);border-radius:8px;padding:10px;min-width:0}
 .mc legend{font-weight:bold}.mc .mc-grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr))}
 .mc .readout{float:inline-end;font-variant-numeric:tabular-nums;font-weight:bold}

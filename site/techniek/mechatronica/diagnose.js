@@ -61,7 +61,7 @@ export function quality(state) {
       const c=state.system.cases.find(item=>item.id===id);
       return c&&!compatible(state,c);
     })],
-    ['Binnen meetbudget',state.measurements-state.history.filter(x=>x.after).length<=state.current.points.length && state.unnecessary===0],
+    ['Binnen meetbudget',state.diagnosed && state.measurements-state.history.filter(x=>x.after).length<=state.current.points.length && state.unnecessary===0],
     ['Herstel nagemeten',state.verified]
   ];
 }

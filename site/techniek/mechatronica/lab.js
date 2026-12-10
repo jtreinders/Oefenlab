@@ -1,5 +1,8 @@
 export const levels = ['Basis', 'Gevorderd', 'Verdieping'];
-export const fmt = (n, digits = 2) => n.toLocaleString('nl-NL', {maximumFractionDigits: digits});
+export function fmt(n, digits = 2) {
+  const value = Math.abs(n) < .5 * 10 ** -digits ? 0 : n;
+  return value.toLocaleString('nl-NL', {maximumFractionDigits: digits});
+}
 export const clamp = (x, min, max) => Math.min(max, Math.max(min, x));
 export const reducedMotion = globalThis.matchMedia?.('(prefers-reduced-motion: reduce)');
 
@@ -139,7 +142,7 @@ export function start(modules) {
     work.append(card);
     active.controller.mode?.(tab, level);
     if (tab === 'vrij') {
-      const help = node('details', undefined, {className:'info'});
+      const help = node('details', undefined, {className:'mc-help'});
       help.append(node('summary','? Hulp bij dit onderdeel'),node('p',module.steps[0][1]));
       card.append(node('h2', module.action ?? 'Bedien de simulatie'), help, active.controls);
     } else if (tab === 'uitleg') {
