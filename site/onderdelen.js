@@ -1407,6 +1407,14 @@ window.ONDERDELEN = [
     ]
   },
   {
+    vak: "natuurkunde", onderwerp: "licht",
+    titel: "Lenzen", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Maak een scherp beeld met een lens. Teken de stralen en reken met vergroting en lenzenformule.", zoektekst: "Maak een scherp beeld op een optische bank met een bolle of holle lens. Teken de constructiestralen, reken met de vergroting (ook foto, poster en gebouw), de lenzenformule en de sterkte. Met het oog, bijziend en verziend, de bril, de loep, het fototoestel, de beamer en een practicum om f te bepalen.",
+    plaatje: "img/lenzenlab.jpg",
+    bestand: "natuurkunde/lenzenlab/index.html"
+  },
+  {
     vak: "natuurkunde", onderwerp: "straling",
     titel: "Straling",
     soort: "Animatie",

@@ -5775,6 +5775,26 @@
     ]
   },
   {
+    "id": "lenzenlab-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw in Natuurkunde: Lenzen",
+    "omschrijving": "Maak een scherp beeld op een optische bank, teken de constructiestralen en reken met de vergroting en de lenzenformule. Met het oog en de bril, de loep, het fototoestel, de beamer en een practicum om de brandpuntsafstand te bepalen.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/lenzenlab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1279
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/lenzenlab/index.html",
+      "natuurkunde/lenzenlab/kern.js"
+    ]
+  },
+  {
     "id": "energielab-nieuw",
     "publicatiedatum": null,
     "titel": "Nieuw in Natuurkunde: Energie en vermogen",

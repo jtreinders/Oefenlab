@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lenzen</title>
+<link rel="canonical" href="https://jtreinders.nl/natuurkunde/lenzenlab/index.html">
+<meta name="description" content="Maak een scherp beeld op een optische bank, teken de constructiestralen en reken met de lenzenformule, de vergroting en de sterkte. Met het oog, de bril, de loep, de camera en de beamer.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="icon" href="data:,">
+<style>
+/* Alleen opmaak die bij dit lab hoort. */
+.stage{background:#fff;padding:6px}
+.stage>svg{width:100%;height:100%;display:block;touch-action:none}
+.stage svg.tekenen{cursor:crosshair}
+.stage svg .sleep{cursor:grab}
+.schuif{display:grid;gap:2px;margin:8px 0}
+.schuif input[type=range]{width:100%;min-height:44px;accent-color:var(--vak)}
+.schuif .waarde{font-weight:700;font-variant-numeric:tabular-nums}
+.knoprij{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.status{width:100%;border-collapse:collapse;margin-top:8px}
+.status td{padding:4px 6px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.status td:first-child{color:var(--muted);width:50%}
+.meet{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin-top:8px}
+.meet th,.meet td{padding:4px 6px;border-bottom:1px solid var(--line);text-align:right}
+.meet th{font-size:.8rem;text-transform:uppercase;color:var(--muted);letter-spacing:.03em}
+.tabelvak{overflow-x:auto;max-width:100%}
+.lichtstroom{stroke-dasharray:7 9;animation:stroom 1.6s linear infinite}
+@keyframes stroom{to{stroke-dashoffset:-16}}
+.gepauzeerd .lichtstroom{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.lichtstroom{animation:none;stroke-dasharray:none}}
+.lijnkeus{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.formule{font-size:1.15rem;font-weight:700;margin:6px 0}
+@media (max-width:880px){
+  body.vraag-actief .stage{height:250px}
+  body.vrij-actief .viewer-card{position:sticky;top:0;z-index:6;box-shadow:0 4px 10px rgba(0,0,0,.08)}
+  body.vrij-actief .stage{height:220px;min-height:0}
+  body.vrij-actief .caption,body.vrij-actief .legend{display:none}
+}
+</style>
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="natuurkunde">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Lenzen <small>beeld, vergroting, oog en bril</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite"></span>
+    <div class="nivwrap"><span>niveau</span><div class="seg" id="niv" role="group" aria-label="Niveau">
+      <button type="button" data-n="bb">basis</button><button type="button" data-n="kb">kader</button><button type="button" data-n="gt">gl/tl</button><button type="button" data-n="hv">havo/vwo</button></div></div>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+    </nav>
+  </header>
+
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="Beeld">
+      <div class="stage" id="stage"><svg id="beeld" viewBox="0 0 640 360" role="img" aria-label="Optische bank met een lens"></svg></div>
+      <div class="vbar">
+        <button type="button" class="chipbtn" id="pauze" aria-pressed="false">Pauzeren</button>
+        <span class="grow"></span>
+        <button type="button" class="chipbtn" id="chipStralen" aria-pressed="false">Constructiestralen</button>
+        <button type="button" class="chipbtn" id="chipBundel" aria-pressed="true">Lichtbundel</button>
+        <button type="button" class="chipbtn" id="chipWaarden" aria-pressed="false">Afstanden</button>
+      </div>
+      <div class="legend plegend" id="legenda"></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: model en bronnen</summary>
+    <p><b>Leerstof.</b> Syllabus NaSk1 vmbo (licht en beeld) en de Binas van elk niveau: vmbo-kgt tabel 11 (nr. 2 lenzenformule 1/f = 1/v + 1/b, nr. 3 N = b/v); havo/vwo tabel 35B3 (kolom <i>overige</i>: geen examenformule, wel onderbouwstof). De Binas vmbo-basis heeft geen lenzenformule; op basisniveau oefen je daarom geen lenzenformule en geen constructie. De sterkte S = 1/f staat niet in de kgt-Binas en komt alleen bij havo/vwo (besluit JT, 10-12-2026).</p>
+    <p><b>Lensmodel.</b> Dunne lens, stralen dicht bij de hoofdas. Een straal die de lens raakt op hoogte y gaat verder met helling (helling ervoor − y/f). Horizontaal is 1 cm 4 beeldpunten (camera: 8), verticaal 12 beeldpunten: de hoogte is dus overdreven, de stralen blijven recht en de snijpunten kloppen.</p>
+    <p><b>Scherm.</b> De lichtvlek van één punt heeft diameter D · |s − b| / b met een lensdiameter D van 4 cm. Het beeld op het scherm wordt daarmee vager getekend. "Scherp" is een vlek kleiner dan 1,2 mm.</p>
+    <p><b>Oog.</b> Ooglens als één dunne lens. Netvlies op 2,3 cm (normaal), 2,45 cm (bijziend) en 2,15 cm (verziend). Het oog kan 4 dpt accommoderen: net genoeg voor 25 cm. Bril op 1,2 cm voor de ooglens: bijziend −2,7 dpt (voor ver weg), verziend +3,2 dpt (voor 25 cm). De getallen zijn een model, geen oogmeting.</p>
+    <p><b>Vergroting.</b> N = beeldgrootte : voorwerpsgrootte, in dezelfde eenheid. Ook voor foto → poster en gebouw → foto, waar geen lensformule bij hoort. Bij een lens is N ook b : v.</p>
+    <p><b>Holle lens.</b> Op alle niveaus te zien in Vrij proberen en de Uitleg (divergerend). Het tekenen van de constructie bij een holle lens hoort bij havo/vwo.</p>
+  </details>
+</div>
+
+
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>Maak een scherp beeld op een optische bank met een bolle of holle lens. Teken de constructiestralen, reken met de vergroting (ook foto, poster en gebouw), de lenzenformule en de sterkte. Met het oog, bijziend en verziend, de bril, de loep, het fototoestel, de beamer en een practicum om f te bepalen.</p>
+<p>Natuurkunde · Licht · beide</p>
+<p>Verwante onderdelen:</p>
+<ul><li><a href="../../natuurkunde/reflections.html">Reflections</a></li><li><a href="../../natuurkunde/reflections-kleur.html">Reflections Kleur</a></li></ul>
+</details>
+<!-- /over-dit-onderdeel -->
+<script type="module">
+import * as K from './kern.js';
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const APP='lenzenlab';
+const lees=(k,f)=>{try{return JSON.parse(localStorage.getItem(APP+'-'+k)||'null')??f;}catch(e){return f;}};
+const bewaar=(k,v)=>{try{localStorage.setItem(APP+'-'+k,JSON.stringify(v));}catch(e){}};
+const komma=K.komma;
+const INK='#16233b',VAK='#c2410c',GRIJS='#64748b',GLAS='#dbeafe',GLASRAND='#1e3a8a';
+const KLEUR={evenwijdig:'#c2410c',midden:'#0e7490',brandpunt:'#7c3aed',bundel:'#d97706'};
+const svg=$('#beeld'),NS='http://www.w3.org/2000/svg';
+let NIV=lees('niveau','gt');
+const isHV=()=>NIV==='hv';
+
+/* =====================================================================
+   HET BEELD: optische bank
+   ===================================================================== */
+const W=640,H=360,LX=320,AY=165,SY=18;
+let SX=6;
+const X=x=>LX+x*SX, Y=y=>AY-y*SY;
+const XW=px=>(px-LX)/SX;            // terug van beeldpunten naar cm
+const XMIN=()=>XW(0),XMAX=()=>XW(W);
+const f1=n=>Math.round(n*10)/10;
+const lijn=(x1,y1,x2,y2,k,extra='')=>`<line x1="${f1(x1)}" y1="${f1(y1)}" x2="${f1(x2)}" y2="${f1(y2)}" stroke="${k}" ${extra}/>`;
+// Straal in wereldcoördinaten van x1 naar x2 met hoogte y1 en helling m.
+const straal=(x1,y1,m,x2,k,extra='')=>lijn(X(x1),Y(y1),X(x2),Y(y1+m*(x2-x1)),k,extra);
+function pijl(x,y0,h,k,stip=false,dik=3.2){
+  if(!Number.isFinite(h)||Math.abs(h)<0.05)return '';
+  const xx=X(x),ya=Y(y0),yb=Y(y0+h),r=Math.sign(h)*-1;
+  return `<g stroke="${k}" fill="${k}" stroke-linecap="round">${lijn(xx,ya,xx,yb+(r*-7),k,`stroke-width="${dik}" ${stip?'stroke-dasharray="5 4"':''}`)}<path d="M${f1(xx-6)} ${f1(yb+r*-9)} L${f1(xx)} ${f1(yb)} L${f1(xx+6)} ${f1(yb+r*-9)} Z" ${stip?'fill-opacity=".5"':''}/></g>`;
+}
+function lensVorm(type,hoog=6.5){
+  const t=Y(hoog),b=Y(-hoog),x=X(0);
+  if(type==='bol')return `<path d="M${x} ${t} Q${x+15} ${AY} ${x} ${b} Q${x-15} ${AY} ${x} ${t} Z" fill="${GLAS}" stroke="${GLASRAND}" stroke-width="1.6"/>`;
+  return `<path d="M${x-9} ${t} L${x+9} ${t} Q${x+2} ${AY} ${x+9} ${b} L${x-9} ${b} Q${x-2} ${AY} ${x-9} ${t} Z" fill="${GLAS}" stroke="${GLASRAND}" stroke-width="1.6"/>`;
+}
+function letter(px,py,l){return `<g><circle cx="${f1(px)}" cy="${f1(py)}" r="13" fill="#fff" stroke="${VAK}" stroke-width="2.5"/><text x="${f1(px)}" y="${f1(py+5.5)}" text-anchor="middle" font-size="16" font-weight="700" fill="${INK}" class="mtxt">${l}</text></g>`;}
+function tekst(px,py,t,k=INK,anchor='middle',size=13,extra=''){return `<text x="${f1(px)}" y="${f1(py)}" text-anchor="${anchor}" font-size="${size}" fill="${k}" font-family="Atkinson Hyperlegible, sans-serif" ${extra}>${t}</text>`;}
+
+// Teken een stuk straal tot een eindpunt (scherm of rand). Geeft svg terug.
+function stralenGang(fS,x0,y0,mIn,s,k,klasse='',breedte=2){
+  const yL=y0+mIn*(0-x0),mU=K.uitHelling(mIn,yL,fS);
+  const eind=s!=null?s:XMAX();
+  let out=straal(x0,y0,mIn,0,k,`stroke-width="${breedte}" class="${klasse}"`)+straal(0,yL,mU,eind,k,`stroke-width="${breedte}" class="${klasse}"`);
+  return {svg:out,yL,mU};
+}
+function verlengde(yL,mU,k,xe){return straal(0,yL,mU,Math.max(XMIN(),xe??XMIN()),k,'stroke-width="1.5" stroke-dasharray="4 5" opacity=".75"');}
+
+/* Toestand van het beeld. Alle tabbladen tekenen hiermee. */
+const STD={lens:'bol',f:10,v:30,h:2,scherm:null,F:true,F2:false,stralen:false,bundel:true,beeld:false,waarden:false,
+  labels:null,lensVerborgen:false,verberg:false,app:null,zoom:6,teken:false,getekend:[],kandidaten:null,voorbeeld:null,
+  oog:null,afstand:Infinity,bril:false,vergroting:null,vgrB:null,practicum:false};
+let B={...STD};
+function zetBeeld(o){B={...STD,...o};tekenBeeld();}
+function wijzig(o){Object.assign(B,o);tekenBeeld();}
+
+function tekenBeeld(){
+  if(B.oog)return tekenOog();
+  if(B.vergroting)return tekenVergroting();
+  SX=B.zoom||6;
+  const fS=B.lens==='bol'?B.f:-B.f,s=B.scherm,v=B.v,h=B.h;
+  let g='';
+  // bank en hoofdas
+  g+=`<rect x="0" y="${AY+105}" width="${W}" height="10" rx="3" fill="#e2e8f0"/>`;
+  for(let x=Math.ceil(XMIN()/10)*10;x<=XMAX();x+=10)g+=lijn(X(x),AY+105,X(x),AY+111,GRIJS,'stroke-width="1"');
+  g+=lijn(0,AY,W,AY,'#94a3b8','stroke-width="1.2" stroke-dasharray="8 5"');
+  // brandpunten
+  if(B.F&&!B.labels){
+    for(const xF of [-B.f,B.f]){g+=`<circle cx="${X(xF)}" cy="${AY}" r="4.5" fill="${INK}"/>`;g+=tekst(X(xF),AY+22,'F',INK,'middle',15,'font-weight="700"');}
+    if(B.F2)for(const x2 of [-2*B.f,2*B.f])if(x2>XMIN()&&x2<XMAX()){g+=`<circle cx="${X(x2)}" cy="${AY}" r="3.5" fill="#fff" stroke="${INK}" stroke-width="2"/>`;g+=tekst(X(x2),AY+22,'2F',INK,'middle',13);}
+  }
+  // lichtbundel (evenwijdig of uit de top van het voorwerp)
+  const verberg=B.verberg;
+  if(B.bundel){
+    if(v==null){
+      for(const y of [-4,-2,0,2,4]){
+        const r=stralenGang(fS,XMIN(),y,0,s,KLEUR.bundel,'lichtstroom',2);
+        g+=verberg?straal(XMIN(),y,0,0,KLEUR.bundel,'stroke-width="2" class="lichtstroom"'):r.svg;
+        if(!verberg&&fS<0)g+=verlengde(r.yL,r.mU,KLEUR.bundel,-1.4*B.f);
+      }
+    }else if(!B.stralen&&!B.teken){
+      // een bundel uit de top van het voorwerp, zo breed als de lens
+      for(const yL of [-5.5,-2.75,0,2.75,5.5]){const m=(yL-h)/v;const r=stralenGang(fS,-v,h,m,s!=null&&s>0?s:null,KLEUR.bundel,'lichtstroom',1.6);g+=r.svg;
+        {const vb=K.beeld(fS,v,h);if(B.beeld&&vb.soort==='virtueel')g+=verlengde(r.yL,r.mU,KLEUR.bundel,vb.b*1.25);}}
+    }
+  }
+  // lens
+  g+=B.lensVerborgen?`<rect x="${X(0)-22}" y="${Y(6.5)}" width="44" height="${13*SY}" rx="8" fill="#f1f5f9" stroke="${GRIJS}" stroke-width="1.5"/>${tekst(X(0),AY+10,'?',INK,'middle',34,'font-weight="700"')}`:lensVorm(B.lens);
+  // scherm (of fotochip / muur)
+  if(s!=null&&v!=null){
+    const naam=B.app==='camera'?'fotochip':B.app==='beamer'?'muur':'scherm';
+    g+=`<g class="sleep" data-sleep="scherm"><rect x="${X(s)-3}" y="${Y(8.6)}" width="8" height="${17.2*SY}" fill="#cbd5e1" stroke="${GRIJS}" stroke-width="1.2"/>${tekst(X(s)+2,Y(8.6)-6,naam,GRIJS)}</g>`;
+    const vl=K.vlek(fS,v,s),hs=K.schermHoogte(v,s,h);
+    if(fS>0&&v>B.f&&Math.abs(hs)<8.6){
+      const blur=Math.min(vl*SY*0.6,14);
+      g+=`<defs><filter id="vaag" x="-2" y="-2" width="5" height="5"><feGaussianBlur stdDeviation="${f1(blur)}"/></filter></defs>`;
+      g+=`<g ${blur>0.4?'filter="url(#vaag)"':''} opacity="${f1(Math.max(.35,1-vl/6))}">${pijl(s+0.4,0,hs,VAK,false,4)}</g>`;
+    }else{
+      g+=`<rect x="${X(s)-2}" y="${Y(6)}" width="6" height="${12*SY}" fill="#fde68a" opacity=".55"/>`;
+    }
+  }
+  // voorwerp
+  if(v!=null){
+    g+=`<g class="sleep" data-sleep="voorwerp">${pijl(-v,0,h,INK,false,4)}<rect x="${X(-v)-12}" y="${Y(h)-6}" width="24" height="${h*SY+12}" fill="transparent"/></g>`;
+    if(B.app!=='camera')g+=tekst(X(-v),AY+40,'voorwerp',INK);
+    if(B.app==='camera')g+=tekst(X(-v)+8,Y(h)+4,'voorwerp (ver weg)',INK,'start');
+  }
+  // constructiestralen
+  if(v!=null&&B.stralen&&!B.teken){
+    for(const st of K.constructie(fS,v,h)){
+      const r=stralenGang(fS,-v,h,st.mIn,s!=null&&K.beeld(fS,v,h).soort==='echt'&&s>0?Math.max(s,0):null,KLEUR[st.id],'',2.2);g+=r.svg;
+      const Bb=K.beeld(fS,v,h);if(Bb.soort==='virtueel')g+=verlengde(st.y0,st.mUit,KLEUR[st.id],Bb.b*1.25);
+    }
+  }
+  // getekende stralen (Oefenen)
+  if(B.teken&&v!=null){
+    for(const st of B.getekend){g+=straal(-v,h,st.mIn,0,KLEUR[st.straal],'stroke-width="2.4"')+straal(0,st.y0,st.mUit,XMAX(),KLEUR[st.straal],'stroke-width="2.4"');
+      if(fS<0)g+=verlengde(st.y0,st.mUit,KLEUR[st.straal],-1.6*B.f);}
+    if(B.actief){const st=B.actief;g+=straal(-v,h,st.mIn,0,KLEUR[st.straal],'stroke-width="2.4"')+`<circle cx="${X(0)}" cy="${f1(Y(st.y0))}" r="5" fill="${KLEUR[st.straal]}"/>`;
+      if(B.voorbeeld!=null)g+=straal(0,st.y0,B.voorbeeld,XMAX(),KLEUR[st.straal],'stroke-width="2" stroke-dasharray="6 5" opacity=".8"');
+      if(B.kandidaten)B.kandidaten.forEach((m,i)=>{const xe=Math.min(XMAX()-4,40);g+=straal(0,st.y0,m,XMAX(),GRIJS,'stroke-width="1.6" stroke-dasharray="3 4"');
+        let ye=st.y0+m*xe;ye=Math.max(-8,Math.min(8,ye));g+=letter(X(xe),Y(ye),'ABCD'[i]);});
+    }
+  }
+  // beeld
+  if(B.beeld&&v!=null){
+    const Bb=K.beeld(fS,v,h);
+    if(Number.isFinite(Bb.b)&&X(Bb.b)>-20&&X(Bb.b)<W+20)g+=pijl(Bb.b,0,Math.max(-8.4,Math.min(8.4,Bb.hb)),VAK,Bb.soort==='virtueel',4);
+    if(Number.isFinite(Bb.b))g+=tekst(X(Bb.b),Bb.hb>0?Y(Math.min(8.4,Bb.hb))-10:AY-12,Bb.soort==='virtueel'?'virtueel beeld':'beeld',VAK,'middle',13,'font-weight="700"');
+  }
+  // afstanden
+  if(B.waarden&&v!=null){
+    const yy=AY+80;g+=maat(-v,0,yy,`v = ${komma(v)} cm`);
+    if(s!=null)g+=maat(0,s,yy+16,`${B.practicum?'scherm':'s'} = ${komma(s)} cm`);
+    if(!B.practicum)g+=maat(0,B.f,AY+58,`f = ${komma(B.f)} cm`);
+  }
+  // app-tekeningen
+  if(B.app==='loep')g+=oogje(X(Math.min(XMAX()-6,B.f+12)),AY,'oog');
+  if(B.app==='camera'&&B.scherm!=null)g+=`<rect x="${X(-3)}" y="${Y(8.9)}" width="${X(B.scherm+2)-X(-3)}" height="${17.8*SY}" rx="10" fill="none" stroke="${GRIJS}" stroke-width="2" stroke-dasharray="6 4"/>${tekst(X(-3)+6,Y(8.9)-6,'camera',GRIJS,'start')}`;
+  if(B.app==='beamer')g+=`<rect x="${X(-B.v-5)}" y="${Y(4)}" width="${X(2)-X(-B.v-5)}" height="${8*SY}" rx="8" fill="none" stroke="${GRIJS}" stroke-width="2" stroke-dasharray="6 4"/>${tekst(X(-B.v-5)+4,Y(4)-8,'beamer',GRIJS,'start')}<circle cx="${X(-B.v-3)}" cy="${AY}" r="7" fill="#fde68a" stroke="${GRIJS}"/>`;
+  // letters bij Begrippen
+  if(B.labels){
+    const L=B.labels;
+    g+=`<circle cx="${X(-B.f)}" cy="${AY}" r="4.5" fill="${INK}"/><circle cx="${X(B.f)}" cy="${AY}" r="4.5" fill="${INK}"/>`;
+    g+=lijn(X(0),AY+50,X(B.f),AY+50,INK,'stroke-width="1.5" marker-start="url(#pk)" marker-end="url(#pk)"');
+    g+=`<defs><marker id="pk" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${INK}"/></marker></defs>`;
+    g+=letter(X(-B.f),AY-26,L.F)+letter(X(0)+22,AY+22,L.O)+letter(X(-2.6*B.f),AY-24,L.as)+letter(X(B.f/2),AY+74,L.f)+letter(X(0),Y(6.5)-18,L.lens);
+    g+=`<circle cx="${X(0)}" cy="${AY}" r="3.5" fill="${INK}"/>`;
+  }
+  svg.innerHTML=g;
+  svg.classList.toggle('gepauzeerd',PAUZE);
+  svg.setAttribute('aria-label',beschrijf());
+}
+function maat(x1,x2,yy,t){return `<g>${lijn(X(x1),yy,X(x2),yy,GRIJS,'stroke-width="1.2"')}${lijn(X(x1),yy-5,X(x1),yy+5,GRIJS)}${lijn(X(x2),yy-5,X(x2),yy+5,GRIJS)}<rect x="${f1((X(x1)+X(x2))/2-46)}" y="${yy-9}" width="92" height="17" fill="#fff"/>${tekst((X(x1)+X(x2))/2,yy+4,t,INK,'middle',12.5)}</g>`;}
+function oogje(px,py,t){return `<g><path d="M${px-16} ${py} Q${px} ${py-13} ${px+16} ${py} Q${px} ${py+13} ${px-16} ${py} Z" fill="#fff" stroke="${INK}" stroke-width="2"/><circle cx="${px-4}" cy="${py}" r="5" fill="${INK}"/>${tekst(px,py+28,t,GRIJS)}</g>`;}
+function beschrijf(){
+  if(B.oog)return `Oog (${B.oog}) dat kijkt naar iets ${Number.isFinite(B.afstand)?'dichtbij':'ver weg'}${B.bril?', met bril':''}.`;
+  if(B.vergroting)return 'Voorwerp en beeld naast elkaar, met hun grootte.';
+  const lens=B.lensVerborgen?'een onbekende lens':B.lens==='bol'?'een bolle lens':'een holle lens';
+  if(B.v==null)return `Een evenwijdige lichtbundel valt op ${lens}.`;
+  return `Optische bank met ${lens} (f = ${komma(B.f)} cm), een voorwerp op ${komma(B.v)} cm${B.scherm!=null?` en een scherm op ${komma(B.scherm)} cm`:''}.`;
+}
+
+/* ---------- het oog ---------- */
+function tekenOog(){
+  const S=80,X0=300,yA=170,xo=x=>X0+x*S,yo=y=>yA-y*S;
+  const o=K.oog(B.oog,B.afstand,B.bril?K.BRIL[B.oog]||0:0);
+  const L=o.L,Sb=B.bril?(K.BRIL[B.oog]||0):0,d=K.BRILAFSTAND;
+  let g=`<rect width="${W}" height="${H}" fill="#fff"/>`;
+  g+=lijn(0,yA,W,yA,'#94a3b8','stroke-width="1" stroke-dasharray="8 5"');
+  // oogbol
+  g+=`<ellipse cx="${xo(L/2)}" cy="${yA}" rx="${(L/2+0.25)*S}" ry="${1.25*S}" fill="#f8fafc" stroke="${INK}" stroke-width="2"/>`;
+  g+=`<path d="M${xo(L)} ${yo(1.05)} Q${xo(L+0.22)} ${yA} ${xo(L)} ${yo(-1.05)}" fill="none" stroke="#be123c" stroke-width="5"/>`;
+  g+=tekst(xo(L)+16,yo(1.05)-4,'netvlies','#be123c','start',13,'font-weight="700"');
+  const bol=10+(o.lensS-K.S_ONTSPANNEN)/K.ACCOMMODATIE*9;
+  g+=`<ellipse cx="${xo(0)}" cy="${yA}" rx="${f1(bol)}" ry="${0.75*S}" fill="${GLAS}" stroke="${GLASRAND}" stroke-width="1.6"/>`;
+  g+=tekst(xo(0),yo(0.75)-8,'ooglens',GLASRAND);
+  if(B.bril){const hol=Sb<0;const x=xo(-d);
+    g+=hol?`<path d="M${x-8} ${yo(1)} L${x+8} ${yo(1)} Q${x+2} ${yA} ${x+8} ${yo(-1)} L${x-8} ${yo(-1)} Q${x-2} ${yA} ${x-8} ${yo(1)} Z" fill="${GLAS}" stroke="${GLASRAND}" stroke-width="1.6"/>`:
+      `<path d="M${x} ${yo(1)} Q${x+13} ${yA} ${x} ${yo(-1)} Q${x-13} ${yA} ${x} ${yo(1)} Z" fill="${GLAS}" stroke="${GLASRAND}" stroke-width="1.6"/>`;
+    g+=tekst(x,yo(1)-8,'bril',GLASRAND);}
+  // stralen: drie stralen uit één punt (ver weg: evenwijdig)
+  const xs=-3.7,a=B.afstand;
+  for(const yL of [-0.45,0,0.45]){
+    let m0=Number.isFinite(a)?yL/a:0;   // vanaf een punt op de as op afstand a
+    let x=xs,y=yL-m0*(0-xs),m=m0,pad=`M${xo(x)} ${yo(y)}`;
+    if(B.bril){const xb=-d;y=y+m*(xb-x);x=xb;pad+=` L${xo(x)} ${yo(y)}`;m=m-y*Sb;}
+    y=y+m*(0-x);x=0;pad+=` L${xo(0)} ${yo(y)}`;m=m-y*o.lensS;
+    const xe=L;pad+=` L${xo(xe)} ${yo(y+m*(xe-x))}`;
+    g+=`<path d="${pad}" fill="none" stroke="${KLEUR.bundel}" stroke-width="2" class="lichtstroom"/>`;
+  }
+  if(o.b>0&&o.b<L+1.2)g+=`<circle cx="${xo(o.b)}" cy="${yA}" r="5" fill="${o.scherp?'#17703f':VAK}" stroke="#fff" stroke-width="1.5"/>`;
+  g+=tekst(20,30,Number.isFinite(a)?`Je kijkt naar iets dichtbij (${komma(a)} cm).`:'Je kijkt naar iets ver weg.',INK,'start',15,'font-weight="700"');
+  g+=tekst(20,52,o.scherp?'✓ Het beeld valt op het netvlies: scherp.':`✗ Het beeld valt ${o.waar==='voor'?'vóór':'achter'} het netvlies: wazig.`,o.scherp?'#17703f':'#b3261e','start',15,'font-weight="700"');
+  g+=tekst(20,H-18,o.max?'De ooglens is zo bol als hij kan.':o.accommodeert?'De ooglens is boller gemaakt (accommoderen).':'De ooglens is ontspannen.',GRIJS,'start',13);
+  svg.innerHTML=g;svg.classList.toggle('gepauzeerd',PAUZE);svg.setAttribute('aria-label',beschrijf()+(o.scherp?' Het beeld is scherp.':' Het beeld is wazig.'));
+  return o;
+}
+
+/* ---------- vergroting ---------- */
+function tekenVergroting(){
+  const c=CTX();let g=`<rect width="${W}" height="${H}" fill="#fff"/>`;
+  const Vc=K.inCm(c.V),Bc=K.inCm(c.B),N=Bc/Vc;
+  const opSchaal=c.id==='poster'||c.id==='loep';
+  // twee vakken: voorwerp links, beeld rechts. Op schaal als dat kan.
+  const maxH=230;let hV,hB;
+  if(opSchaal){const k=maxH/Math.max(Vc,Bc);hV=Vc*k;hB=Bc*k;}else{hV=N>1?70:200;hB=N>1?200:Math.max(24,200*Math.min(N*30,0.4));}
+  const yb=300;
+  const teken=(x,hgt,wat)=>{
+    const w=hgt*(c.id==='gebouw'&&wat==='v'?0.3:c.id==='chip'&&wat==='v'?0.3:0.7);
+    if(c.id==='gebouw'&&wat==='v')return `<rect x="${x-w/2}" y="${yb-hgt}" width="${w}" height="${hgt}" fill="#cbd5e1" stroke="${INK}" stroke-width="2"/><path d="M${x-w/2} ${yb-hgt} L${x} ${yb-hgt-w*0.8} L${x+w/2} ${yb-hgt} Z" fill="#94a3b8" stroke="${INK}" stroke-width="2"/>`;
+    if(c.id==='chip'&&wat==='v')return `<circle cx="${x}" cy="${yb-hgt+hgt*0.1}" r="${hgt*0.09}" fill="#fde68a" stroke="${INK}" stroke-width="2"/><path d="M${x} ${yb-hgt*0.8} L${x} ${yb-hgt*0.35} M${x-hgt*0.18} ${yb-hgt*0.65} L${x+hgt*0.18} ${yb-hgt*0.65} M${x} ${yb-hgt*0.35} L${x-hgt*0.12} ${yb} M${x} ${yb-hgt*0.35} L${x+hgt*0.12} ${yb}" stroke="${INK}" stroke-width="3" fill="none"/>`;
+    if(c.id==='loep')return `<ellipse cx="${x}" cy="${yb-hgt/2}" rx="${hgt*0.18}" ry="${hgt/2}" fill="#7c2d12"/><circle cx="${x}" cy="${yb-hgt*0.95}" r="${hgt*0.07}" fill="#7c2d12"/>`;
+    return `<rect x="${x-w/2}" y="${yb-hgt}" width="${w}" height="${hgt}" rx="4" fill="${wat==='v'?'#e0f2fe':'#ffedd5'}" stroke="${INK}" stroke-width="2"/><path d="M${x-w/2+6} ${yb-8} L${x-w/6} ${yb-hgt*0.45} L${x+w/8} ${yb-hgt*0.2} L${x+w/3} ${yb-hgt*0.55} L${x+w/2-6} ${yb-8} Z" fill="#86efac" opacity=".8"/>`;
+  };
+  g+=teken(170,hV,'v')+teken(470,hB,'b');
+  g+=lijn(30,yb,W-30,yb,GRIJS,'stroke-width="1.5"');
+  g+=tekst(170,yb+26,`${esc(c.voorwerp)}: ${komma(c.V[0])} ${c.V[1]}`,INK,'middle',14,'font-weight="700"');
+  g+=tekst(470,yb+26,`${esc(c.beeld)}: ${B.toonB===false?'?':komma(c.B[0])+' '+c.B[1]}`,VAK,'middle',14,'font-weight="700"');
+  g+=tekst(320,40,B.toonN===false?'N = ?':`N = ${komma(Bc)} cm : ${komma(Vc)} cm = ${komma(N)}`,INK,'middle',17,'font-weight="700"');
+  if(!opSchaal)g+=tekst(320,62,'niet op schaal',GRIJS,'middle',12.5);
+  g+=`<path d="M235 ${yb-60} L400 ${yb-60}" stroke="${GRIJS}" stroke-width="2" marker-end="url(#pv)"/><defs><marker id="pv" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="${GRIJS}"/></marker></defs>`;
+  if(B.toonN!==false)g+=tekst(318,yb-70,N>=1?`${komma(N)} keer zo groot`:'kleiner',GRIJS,'middle',13);
+  svg.innerHTML=g;svg.setAttribute('aria-label',`${c.voorwerp} van ${komma(c.V[0])} ${c.V[1]} en ${c.beeld} van ${B.toonB===false?'onbekende grootte':komma(c.B[0])+' '+c.B[1]}.`);
+}
+const CTX=()=>B.ctx||K.VERGROTING.find(c=>c.id===B.vergroting);
+
+/* ---------- slepen in het beeld ---------- */
+function svgPunt(e){const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const m=svg.getScreenCTM();return m?p.matrixTransform(m.inverse()):{x:0,y:0};}
+let SLEEP=null;
+svg.addEventListener('pointerdown',e=>{
+  if(B.teken&&B.actief)return;
+  const t=e.target.closest('[data-sleep]');if(!t||TAB!=='vrij')return;
+  SLEEP=t.dataset.sleep;svg.setPointerCapture(e.pointerId);e.preventDefault();
+});
+svg.addEventListener('pointermove',e=>{
+  const p=svgPunt(e);
+  if(SLEEP){const x=XW(p.x);
+    if(SLEEP==='voorwerp')V.v=Math.round(Math.min(-XMIN()-2,Math.max(2,-x))*2)/2;
+    else V.scherm=Math.round(Math.min(XMAX()-1,Math.max(1,x))*2)/2;
+    vrijBijwerken();return;}
+  if(B.teken&&B.actief&&!B.kandidaten){const x=XW(p.x);if(x>1){B.voorbeeld=(Y_W(p.y)-B.actief.y0)/x;tekenBeeld();}}
+});
+svg.addEventListener('pointerup',e=>{SLEEP=null;});
+svg.addEventListener('click',e=>{
+  if(!(B.teken&&B.actief)||B.kandidaten)return;
+  const p=svgPunt(e),x=XW(p.x);if(x<=1)return;
+  straalGekozen((Y_W(p.y)-B.actief.y0)/x);
+});
+const Y_W=py=>(AY-py)/SY;
+
+/* ---------- bediening bij het beeld ---------- */
+let PAUZE=lees('pauze',false)||matchMedia('(prefers-reduced-motion: reduce)').matches;
+function pauzeKnop(){$('#pauze').setAttribute('aria-pressed',String(PAUZE));$('#pauze').textContent=PAUZE?'Verder':'Pauzeren';svg.classList.toggle('gepauzeerd',PAUZE);}
+$('#pauze').onclick=()=>{PAUZE=!PAUZE;bewaar('pauze',PAUZE);pauzeKnop();};
+const chip=(id,sleutel)=>{$(id).onclick=()=>{const aan=$(id).getAttribute('aria-pressed')!=='true';$(id).setAttribute('aria-pressed',String(aan));
+  if(TAB==='vrij'){V[sleutel]=aan;vrijBijwerken();}else wijzig({[sleutel]:aan});};};
+chip('#chipStralen','stralen');chip('#chipBundel','bundel');chip('#chipWaarden','waarden');
+function chipsZichtbaar(aan){$('.vbar').querySelectorAll('.chipbtn:not(#pauze)').forEach(b=>b.hidden=!aan);}
+function chipsZet(){for(const [id,k] of [['#chipStralen','stralen'],['#chipBundel','bundel'],['#chipWaarden','waarden']])$(id).setAttribute('aria-pressed',String(!!B[k]));}
+function legenda(items){$('#legenda').innerHTML=(items||[]).map(([k,t,stip])=>`<span><i style="display:inline-block;width:22px;height:0;border-top:3px ${stip?'dashed':'solid'} ${k};vertical-align:middle;margin-right:5px"></i>${t}</span>`).join('');}
+function caption(f,t){$('#caption').innerHTML=`<div class="f">${f}</div><div class="hand">${t}</div>`;}
+
+/* =====================================================================
+   TABBLADEN
+   ===================================================================== */
+let TAB='vrij';
+const zoek=new URLSearchParams(location.search);
+if(['oefen','vrij','uitleg'].includes(zoek.get('tab')))TAB=zoek.get('tab');
+function zetTab(t){TAB=t;document.querySelectorAll('nav.tabs button').forEach(x=>x.setAttribute('aria-selected',String(x.dataset.tab===t)));render();}
+document.querySelectorAll('nav.tabs button').forEach(b=>b.onclick=()=>{clearTimeout(SPEEL);zetTab(b.dataset.tab);});
+document.querySelector('nav.tabs').addEventListener('keydown',e=>{if(!['ArrowRight','ArrowLeft'].includes(e.key))return;
+  const bs=[...document.querySelectorAll('nav.tabs button')],i=bs.findIndex(b=>b.dataset.tab===TAB),n=bs[(i+(e.key==='ArrowRight'?1:bs.length-1))%bs.length];n.focus();n.click();});
+function render(){
+  document.body.classList.toggle('vraag-actief',TAB==='oefen'&&!!Q);
+  document.body.classList.toggle('vrij-actief',TAB==='vrij');
+  $('#score').hidden=!(TAB==='oefen'&&Q);
+  ({oefen:renderOefen,vrij:renderVrij,uitleg:renderUitleg})[TAB]();
+}
+function nivKnoppen(){document.querySelectorAll('#niv button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.n===NIV)));}
+document.querySelectorAll('#niv button').forEach(b=>b.onclick=()=>{NIV=b.dataset.n;bewaar('niveau',NIV);nivKnoppen();R=null;Q=null;WS=0;
+  if(SCENES[V.i].min&&!K.vanaf(NIV,SCENES[V.i].min))V.i=0;render();});
+
+/* =====================================================================
+   VRIJ PROBEREN
+   ===================================================================== */
+const SCENES=[
+  {id:'bank',n:'Optische bank: bolle lens',t:'Schuif het voorwerp en het scherm. Zoek een scherp beeld.',set:{lens:'bol',f:10,v:30,scherm:25}},
+  {id:'hol',n:'Holle lens',t:'Een holle lens laat stralen uitwaaieren. Je vangt nooit een beeld op het scherm.',set:{lens:'hol',f:10,v:null,scherm:null}},
+  {id:'camera',n:'Fototoestel',t:'Het voorwerp staat ver weg. Stel scherp door de fotochip te verschuiven.',set:{lens:'bol',f:5,v:35,scherm:6.5,app:'camera',zoom:8,h:4}},
+  {id:'beamer',n:'Beamer',t:'Het plaatje staat net buiten het brandpunt. Op de muur komt een groot beeld.',set:{lens:'bol',f:10,v:12,scherm:60,app:'beamer',h:1.2,zoom:4}},
+  {id:'loep',n:'Loep',t:'Het voorwerp staat binnen het brandpunt. Door de lens zie je het groter en rechtop.',set:{lens:'bol',f:10,v:6,scherm:null,app:'loep',h:1.5}},
+  {id:'oog',n:'Het oog en de bril',t:'Kies een oog. Kijk ver weg en dichtbij. Zet de bril op.'},
+  {id:'vergroting',n:'Vergroting',t:'Vergelijk de grootte van voorwerp en beeld. Kies een voorbeeld.'},
+  {id:'practicum',n:'Practicum: bepaal f',t:'De brandpuntsafstand is onbekend. Meet v en b en bereken f.',min:'kb',set:{lens:'bol',v:30,scherm:20,practicum:true}},
+];
+let V=lees('vrij',null)||{};
+V={i:0,lens:'bol',f:10,v:30,scherm:25,stralen:false,bundel:true,waarden:false,oog:'normaal',afstand:'ver',bril:false,ctx:'poster',schaal:1,metingen:[],fGeheim:null,legUit:false,...V};
+{const sc=zoek.get('scene');const i=SCENES.findIndex(s=>s.id===sc);if(i>=0)V.i=i;}
+function scene(){return SCENES[V.i];}
+function kiesScene(i){
+  const s=SCENES[i];V.i=i;V.legUit=false;
+  if(s.set){V.lens=s.set.lens;V.v=s.set.v;V.scherm=s.set.scherm;if(s.set.f)V.f=s.set.f;}
+  if(s.id==='practicum'){V.fGeheim=[8,12,15,18][Math.floor(Math.random()*4)];V.metingen=[];V.f=V.fGeheim;V.stralen=false;V.waarden=true;}
+  bewaar('vrij',V);renderVrij();
+}
+function vrijStaat(){
+  const s=scene(),st=s.set||{};
+  if(s.id==='practicum'&&!V.fGeheim)V.fGeheim=[8,12,15,18][Math.floor(Math.random()*4)];
+  if(s.id==='oog')return {oog:V.oog,afstand:V.afstand==='ver'?Infinity:K.NABIJ,bril:V.bril};
+  if(s.id==='vergroting'){const c0=K.VERGROTING.find(c=>c.id===V.ctx);const ctx={...c0,B:[+(c0.B[0]*V.schaal).toPrecision(3),c0.B[1]]};return {vergroting:V.ctx,ctx};}
+  return {...st,lens:V.lens,f:s.id==='practicum'?V.fGeheim:V.f,v:V.v,scherm:V.scherm,stralen:V.stralen&&s.id!=='practicum',bundel:V.bundel,waarden:V.waarden,
+    beeld:V.stralen&&s.id!=='practicum',F:s.id!=='practicum',F2:K.vanaf(NIV,'kb')&&s.id==='bank'};
+}
+function renderVrij(){
+  const s=scene();
+  const opties=SCENES.map((x,i)=>(!x.min||K.vanaf(NIV,x.min))?`<option value="${i}" ${i===V.i?'selected':''}>${x.n}</option>`:'').join('');
+  let bediening='';
+  if(s.set&&s.id!=='practicum'){
+    if(V.v!=null)bediening+=`<div class="schuif"><label for="sv">Voorwerpsafstand v: <span class="waarde" id="svw"></span></label><input type="range" id="sv" min="2" max="${s.id==='camera'?38:s.id==='beamer'?76:50}" step="0.5"></div>`;
+    if(V.scherm!=null||s.id==='bank')bediening+=`<div class="schuif"><label for="ss">${s.id==='camera'?'Fotochip':s.id==='beamer'?'Muur':'Scherm'}: <span class="waarde" id="ssw"></span> achter de lens</label><input type="range" id="ss" min="1" max="${s.id==='camera'?38:s.id==='beamer'?78:52}" step="0.5"></div>`;
+    if(s.id==='bank'||s.id==='hol')bediening+=`<div class="knoprij"><span class="seg" role="group" aria-label="Brandpuntsafstand">${[5,10,15,20].map(f=>`<button type="button" data-f="${f}" aria-pressed="${V.f===f}">f = ${f} cm</button>`).join('')}</span></div>
+      <div class="knoprij"><span class="seg" role="group" aria-label="Soort lens"><button type="button" data-lens="bol" aria-pressed="${V.lens==='bol'}">bolle lens</button><button type="button" data-lens="hol" aria-pressed="${V.lens==='hol'}">holle lens</button></span></div>`;
+    bediening+=`<div class="knoprij">${V.scherm!=null?'<button type="button" class="btn sec" id="scherpzet">Zet scherp</button>':''}<button type="button" class="btn sec" id="leguit">Leg uit</button>${s.id==='hol'?`<button type="button" class="btn sec" id="holv">${V.v==null?'Zet een voorwerp neer':'Alleen een bundel'}</button>`:''}</div>`;
+  }
+  if(s.id==='oog'){
+    bediening+=`<div class="knoprij"><span class="seg" role="group" aria-label="Soort oog">${['normaal','bijziend','verziend'].map(t=>`<button type="button" data-oog="${t}" aria-pressed="${V.oog===t}">${t}</button>`).join('')}</span></div>
+      <div class="knoprij"><span class="seg" role="group" aria-label="Kijkafstand"><button type="button" data-af="ver" aria-pressed="${V.afstand==='ver'}">ver weg</button><button type="button" data-af="dicht" aria-pressed="${V.afstand==='dicht'}">dichtbij (25 cm)</button></span></div>
+      <div class="knoprij"><button type="button" class="btn sec" id="bril" aria-pressed="${V.bril}" ${V.oog==='normaal'?'disabled':''}>${V.bril?'Bril af':'Bril op'}</button><button type="button" class="btn sec" id="leguit">Leg uit</button></div>`;
+  }
+  if(s.id==='vergroting'){
+    bediening+=`<div class="knoprij"><span class="seg" role="group" aria-label="Voorbeeld">${K.VERGROTING.map(c=>`<button type="button" data-ctx="${c.id}" aria-pressed="${V.ctx===c.id}">${c.naam}</button>`).join('')}</span></div>
+      <div class="schuif"><label for="sschaal">Beeld groter of kleiner maken: <span class="waarde" id="sschaalw"></span></label><input type="range" id="sschaal" min="0.5" max="2" step="0.05"></div>
+      <p class="formule">N = beeldgrootte${K.deel(NIV)}voorwerpsgrootte</p><p class="small">Zet beide groottes eerst in dezelfde eenheid. Is N kleiner dan 1, dan is het beeld kleiner dan het voorwerp.</p>`;
+  }
+  if(s.id==='practicum'){
+    bediening+=`<div class="schuif"><label for="sv">Lamp (voorwerp) v: <span class="waarde" id="svw"></span> voor de lens</label><input type="range" id="sv" min="4" max="50" step="0.5"></div>
+      <div class="schuif"><label for="ss">Scherm: <span class="waarde" id="ssw"></span> achter de lens</label><input type="range" id="ss" min="2" max="52" step="0.5"></div>
+      <div class="knoprij"><button type="button" class="btn" id="noteer">Noteer meting</button><button type="button" class="btn sec" id="nieuwelens">Andere lens</button></div>
+      <div class="tabelvak"><table class="meet"><thead><tr><th>v (cm)</th><th>b (cm)</th><th>1/v + 1/b</th><th>f (cm)</th></tr></thead><tbody>${V.metingen.map(m=>`<tr><td>${komma(m.v)}</td><td>${komma(m.s)}${m.scherp?'':' ✗'}</td><td>${komma(1/m.v+1/m.s,4)}</td><td>${komma(1/(1/m.v+1/m.s))}</td></tr>`).join('')||'<tr><td colspan="4" style="text-align:left">Nog geen metingen.</td></tr>'}</tbody></table></div>
+      <form class="inrow" id="pf"><label class="small" for="pin" style="width:100%">Jouw waarde voor f (cm), uit je metingen:</label><input id="pin" inputmode="decimal" autocomplete="off"><button class="btn">Controleer</button></form><div class="fb" id="pfb" aria-live="polite"></div>`;
+  }
+  $('#left').innerHTML=`<section class="card"><div class="kop"><h2>Vrij proberen</h2>
+      <details class="info"><summary aria-label="Wat doe je hier?"><span aria-hidden="true">?</span></summary><div><p>Sleep in het beeld het voorwerp en het scherm, of gebruik de schuifjes. Met de knoppen onder het beeld zet je de constructiestralen, de lichtbundel en de afstanden aan of uit.</p></div></details></div>
+    <p>Hier zijn geen opgaven en geen score. ${s.t}</p>
+    <div class="pick"><div class="picklabel">Kies een opstelling <span>(${SCENES.filter(x=>!x.min||K.vanaf(NIV,x.min)).length} opstellingen)</span></div>
+      <div class="pickrow"><button type="button" class="btn sec" id="vvor" aria-label="Vorige opstelling">←</button>
+        <select id="vkies" aria-label="Opstelling">${opties}</select>
+        <button type="button" class="btn sec" id="vvol" aria-label="Volgende opstelling">→</button></div></div>
+    ${bediening}
+    <div class="fb info" id="vuitleg" aria-live="polite" ${V.legUit?'':'hidden'}></div>
+    <table class="status" id="vstatus"></table>
+  </section>`;
+  const zichtbaar=SCENES.map((x,i)=>i).filter(i=>!SCENES[i].min||K.vanaf(NIV,SCENES[i].min));
+  $('#vkies').onchange=e=>kiesScene(+e.target.value);
+  $('#vvor').onclick=()=>kiesScene(zichtbaar[(zichtbaar.indexOf(V.i)-1+zichtbaar.length)%zichtbaar.length]);
+  $('#vvol').onclick=()=>kiesScene(zichtbaar[(zichtbaar.indexOf(V.i)+1)%zichtbaar.length]);
+  const L=$('#left');
+  if($('#sv')){$('#sv').value=V.v??30;$('#sv').oninput=e=>{V.v=+e.target.value;vrijBijwerken();};}
+  if($('#ss')){$('#ss').value=V.scherm??25;$('#ss').oninput=e=>{V.scherm=+e.target.value;vrijBijwerken();};}
+  L.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{V.f=+b.dataset.f;renderVrij();});
+  L.querySelectorAll('[data-lens]').forEach(b=>b.onclick=()=>{V.lens=b.dataset.lens;renderVrij();});
+  L.querySelectorAll('[data-oog]').forEach(b=>b.onclick=()=>{V.oog=b.dataset.oog;if(V.oog==='normaal')V.bril=false;renderVrij();});
+  L.querySelectorAll('[data-af]').forEach(b=>b.onclick=()=>{V.afstand=b.dataset.af;renderVrij();});
+  L.querySelectorAll('[data-ctx]').forEach(b=>b.onclick=()=>{V.ctx=b.dataset.ctx;V.schaal=1;renderVrij();});
+  if($('#sschaal')){$('#sschaal').value=V.schaal;$('#sschaal').oninput=e=>{V.schaal=+e.target.value;vrijBijwerken();};}
+  if($('#bril'))$('#bril').onclick=()=>{V.bril=!V.bril;renderVrij();};
+  if($('#holv'))$('#holv').onclick=()=>{V.v=V.v==null?25:null;V.scherm=null;renderVrij();};
+  if($('#leguit'))$('#leguit').onclick=()=>{V.legUit=!V.legUit;$('#vuitleg').hidden=!V.legUit;vrijBijwerken();};
+  if($('#scherpzet'))$('#scherpzet').onclick=()=>{const fS=V.lens==='bol'?V.f:-V.f,b=K.beeld(fS,V.v).b;
+    if(b>0&&b<XMAX()-1){V.scherm=Math.round(b*10)/10;$('#ss').value=V.scherm;vrijBijwerken();}
+    else{$('#vuitleg').hidden=false;$('#vuitleg').innerHTML=V.lens==='hol'?'<b>Dat lukt niet.</b> Een holle lens maakt nooit een beeld op een scherm.':V.v<=V.f?'<b>Dat lukt niet.</b> Het voorwerp staat binnen of op het brandpunt. Er komt geen beeld op het scherm.':'<b>Dat lukt hier niet.</b> Het beeld valt verder weg dan de bank lang is. Zet het voorwerp verder van de lens.';}};
+  if($('#noteer'))$('#noteer').onclick=()=>{V.metingen.push({v:V.v,s:V.scherm,scherp:K.scherp(V.fGeheim,V.v,V.scherm)});if(V.metingen.length>8)V.metingen.shift();bewaar('vrij',V);renderVrij();};
+  if($('#nieuwelens'))$('#nieuwelens').onclick=()=>kiesScene(V.i);
+  if($('#pf'))$('#pf').onsubmit=e=>{e.preventDefault();const x=K.leesGetal($('#pin').value),fb=$('#pfb');
+    if(!Number.isFinite(x)){fb.className='fb hint';fb.textContent='Vul een getal in.';return;}
+    const scherpe=V.metingen.filter(m=>m.scherp).length;
+    if(K.klopt(x,V.fGeheim,0.05)){fb.className='fb good';fb.innerHTML=`<b>Goed!</b> De lens heeft f = ${komma(V.fGeheim)} cm.${scherpe<3?' Doe voortaan minstens drie metingen en neem het gemiddelde.':''}`;}
+    else{fb.className='fb bad';fb.innerHTML=`<b>Niet goed.</b> ${scherpe?'Bereken per meting 1/v + 1/b en neem daarvan 1 gedeeld door. Neem het gemiddelde van je scherpe metingen.':'Je hebt nog geen scherpe meting. Schuif het scherm tot het beeld echt scherp is.'}`;}};
+  chipsZichtbaar(!!s.set&&s.id!=='practicum');
+  vrijBijwerken();
+}
+function vrijBijwerken(){
+  const s=scene();bewaar('vrij',V);
+  zetBeeld(vrijStaat());chipsZet();
+  if($('#svw'))$('#svw').textContent=`${komma(V.v)} cm`;
+  if($('#ssw'))$('#ssw').textContent=`${komma(V.scherm)} cm`;
+  if($('#sv')&&+$('#sv').value!==V.v)$('#sv').value=V.v;
+  if($('#ss')&&+$('#ss').value!==V.scherm)$('#ss').value=V.scherm;
+  if($('#sschaalw'))$('#sschaalw').textContent=`× ${komma(V.schaal)}`;
+  let rijen=[],cap=['',''];
+  if(s.id==='oog'){
+    const o=tekenOog();
+    rijen=[['Oog',V.oog],['Kijken naar',V.afstand==='ver'?'ver weg':'dichtbij (25 cm)'],['Bril',V.bril?(K.BRIL[V.oog]>0?'bolle lens':'holle lens')+(isHV()?` (${K.BRIL[V.oog]>0?'+':''}${komma(Math.round(K.dpt(K.BRIL[V.oog])*10)/10)} dpt)`:''):'geen'],['Beeld',o.scherp?'scherp, op het netvlies':`wazig, ${o.waar==='voor'?'vóór':'achter'} het netvlies`]];
+    if(isHV())rijen.push(['Sterkte ooglens',`${komma(K.dpt(o.lensS))} dpt`]);
+    cap=[o.scherp?'Scherp':'Wazig',oogTekst(o)];
+    legenda([[KLEUR.bundel,'lichtstralen']]);
+  }else if(s.id==='vergroting'){
+    const c=CTX(),N=K.vergrotingVan(c);
+    rijen=[['Voorwerpsgrootte',`${komma(c.V[0])} ${c.V[1]} = ${komma(K.inCm(c.V))} cm`],['Beeldgrootte',`${komma(c.B[0])} ${c.B[1]} = ${komma(K.inCm(c.B))} cm`],['Vergroting N',komma(N)]];
+    cap=[`N = ${komma(N)}`,N>=1?`Het beeld is ${komma(N)} keer zo groot als het voorwerp.`:`Het beeld is kleiner dan het voorwerp: N is kleiner dan 1.`];
+    legenda([]);
+  }else{
+    const fS=V.lens==='bol'?(s.id==='practicum'?V.fGeheim:V.f):-V.f,Bb=V.v!=null?K.beeld(fS,V.v,B.h):null;
+    const sch=V.scherm!=null&&V.v!=null?K.scherp(fS,V.v,V.scherm):false;
+    if(V.v!=null){rijen.push(['Voorwerpsafstand v',`${komma(V.v)} cm`]);
+      if(s.id!=='practicum')rijen.push(['Brandpuntsafstand f',`${komma(V.f)} cm`]);
+      if(V.scherm!=null)rijen.push([s.id==='camera'?'Fotochip':s.id==='beamer'?'Muur':'Scherm',`${komma(V.scherm)} cm achter de lens: ${sch?'scherp ✓':'onscherp'}`]);
+      if(s.id!=='practicum'&&V.stralen&&Bb&&Bb.soort!=='geen')rijen.push(['Beeldafstand b',`${komma(Math.abs(Bb.b))} cm ${Bb.soort==='virtueel'?'(virtueel, vóór de lens)':''}`],['Vergroting N',komma(Bb.N)]);
+    }
+    cap=V.v==null?[V.lens==='hol'?'Holle lens: divergerend':'Bolle lens: convergerend',V.lens==='hol'?'De stralen waaieren uit. Ze lijken uit het brandpunt vóór de lens te komen.':'De stralen komen samen in het brandpunt.']:
+      [s.id==='practicum'?(sch?'Scherp beeld':'Zoek het scherpe beeld'):geefGeval(fS,V.v),s.id==='practicum'?'Noteer v en b als het beeld scherp is.':sch?'Het beeld op het scherm is scherp.':bankTekst(fS,V.v)];
+    legenda(V.stralen&&s.id!=='practicum'?[[KLEUR.evenwijdig,'evenwijdig → door F'],[KLEUR.midden,'door het midden'],[KLEUR.brandpunt,'door F → evenwijdig'],[VAK,'beeld']]:[[KLEUR.bundel,'licht uit de top van het voorwerp']]);
+  }
+  $('#vstatus').innerHTML=rijen.map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('');
+  caption(cap[0],cap[1]);
+  if(V.legUit&&$('#vuitleg'))$('#vuitleg').innerHTML=legUit();
+}
+function geefGeval(fS,v){
+  if(fS<0)return 'Holle lens';
+  const g=K.geval(fS,v);
+  return {ver:'Verder dan 2F',['2f']:'Precies op 2F',tussen:'Tussen F en 2F',f:'Precies in F',binnen:'Binnen F'}[g];
+}
+function bankTekst(fS,v){
+  if(fS<0)return 'Een holle lens maakt alleen een virtueel beeld: kleiner en rechtop, aan de kant van het voorwerp.';
+  const e=K.eigenschappen(fS,v),g=K.geval(fS,v);
+  if(g==='f')return 'De stralen gaan evenwijdig verder. Er ontstaat geen beeld.';
+  if(g==='binnen')return 'Geen beeld op het scherm. Door de lens zie je het voorwerp groter en rechtop: een loep.';
+  return `Er ontstaat een echt beeld: ${e.grootte} en omgekeerd. Schuif het scherm tot het scherp is.`;
+}
+function oogTekst(o){
+  if(o.scherp)return V.bril?'De bril brengt het beeld precies op het netvlies.':o.accommodeert?'De ooglens is boller geworden. Zo komt het beeld op het netvlies.':'De ooglens is ontspannen en het beeld valt op het netvlies.';
+  return o.waar==='voor'?'Het beeld valt vóór het netvlies. Het oog is te lang voor deze afstand.':'Het beeld valt achter het netvlies. De ooglens kan niet bol genoeg worden.';
+}
+function legUit(){
+  const s=scene();
+  if(s.id==='oog'){
+    const o=K.oog(V.oog,V.afstand==='ver'?Infinity:K.NABIJ,V.bril?K.BRIL[V.oog]||0:0);
+    const basis={normaal:'Een normaal oog ziet ver weg scherp met een ontspannen ooglens. Voor dichtbij maakt de ooglens zichzelf boller: dat heet <b>accommoderen</b>.',
+      bijziend:'Een bijziend oog is te lang. Van iets ver weg valt het beeld <b>vóór</b> het netvlies. Dichtbij gaat het wel goed. Een <b>holle</b> bril laat de stralen eerst wat uitwaaieren.',
+      verziend:'Een verziend oog is te kort. Van iets dichtbij valt het beeld <b>achter</b> het netvlies, ook als de ooglens zo bol is als hij kan. Een <b>bolle</b> bril helpt de stralen samen te brengen.'}[V.oog];
+    return basis+(isHV()&&V.oog!=='normaal'?` De bril heeft een sterkte van ${K.BRIL[V.oog]>0?'+':''}${komma(Math.round(K.dpt(K.BRIL[V.oog])*10)/10)} dpt.`:'')+(o.scherp?'':' Zet de bril op of kies een andere afstand.');
+  }
+  const fS=V.lens==='bol'?V.f:-V.f;
+  if(V.v==null)return V.lens==='hol'?'Een holle lens is in het midden dunner dan aan de rand. Evenwijdige stralen waaieren uit (<b>divergerend</b>). Als je de stralen terug verlengt, komen ze uit het brandpunt vóór de lens.':'Een bolle lens is in het midden dikker. Evenwijdige stralen komen samen in het <b>brandpunt</b> (<b>convergerend</b>).';
+  if(fS<0)return 'De stralen uit de top van het voorwerp waaieren uit na de lens. Ze komen nergens samen. Kijk je door de lens, dan lijken ze te komen uit een punt vóór de lens: een <b>virtueel</b> beeld, kleiner en rechtop.';
+  const g=K.geval(fS,V.v);
+  const t={ver:'Het voorwerp staat verder dan 2F. Het beeld komt tussen F en 2F aan de andere kant: <b>kleiner en omgekeerd</b>. Zo werkt een fototoestel.',
+    '2f':'Het voorwerp staat precies op 2F. Het beeld komt op 2F aan de andere kant en is <b>even groot</b> en omgekeerd.',
+    tussen:'Het voorwerp staat tussen F en 2F. Het beeld komt verder dan 2F: <b>groter en omgekeerd</b>. Zo werkt een beamer.',
+    f:'Het voorwerp staat in het brandpunt. Alle stralen uit één punt gaan na de lens evenwijdig. Er ontstaat <b>geen beeld</b>.',
+    binnen:'Het voorwerp staat binnen F. De stralen waaieren na de lens nog uit. Je ziet een <b>virtueel</b> beeld als je door de lens kijkt: groter en rechtop. Zo werkt een loep.'}[g];
+  return t+(K.vanaf(NIV,'kb')&&g!=='f'&&g!=='binnen'?` Met de lenzenformule: 1/b = 1/${komma(V.f)} − 1/${komma(V.v)}, dus b = ${komma(K.bUit(V.f,V.v))} cm.`:'');
+}
+
+/* =====================================================================
+   UITLEG: stap voor stap
+   ===================================================================== */
+const WALK=[
+  {t:'Licht breekt bij een lens',p:'Een lens is een stuk glas met een gebogen kant. Licht dat erdoor gaat, verandert van richting: het <b>breekt</b>.',s:{lens:'bol',f:12,v:null}},
+  {t:'De bolle lens en het brandpunt',p:'Een <b>bolle lens</b> is in het midden dikker. Evenwijdige stralen komen samen in één punt: het <b>brandpunt F</b>. De afstand van de lens tot F is de <b>brandpuntsafstand f</b>.',s:{lens:'bol',f:12,v:null,waarden:false}},
+  {t:'De holle lens',p:'Een <b>holle lens</b> is in het midden dunner. Evenwijdige stralen <b>waaieren uit</b>: de lens is divergerend. Verleng je de stralen terug, dan komen ze uit het brandpunt vóór de lens.',s:{lens:'hol',f:12,v:null}},
+  {t:'Een beeld op het scherm',p:'Een lamp met een pijl is het <b>voorwerp</b>. Het licht uit de top komt achter de lens samen. Zet je daar een scherm, dan zie je een scherp <b>beeld</b>.',s:{lens:'bol',f:10,v:30,scherm:15,beeld:false}},
+  {t:'Drie bijzondere stralen',min:'kb',p:'Je kunt het beeld tekenen met drie stralen uit de top van het voorwerp: <b>evenwijdig</b> → na de lens door F; door het <b>optisch midden</b> → rechtdoor; <b>door F</b> → na de lens evenwijdig. Waar ze elkaar snijden, ligt de top van het beeld.',s:{lens:'bol',f:10,v:30,stralen:true,beeld:true,bundel:false}},
+  {t:'Verder dan 2F: kleiner',p:'Staat het voorwerp verder dan 2F, dan is het beeld <b>kleiner</b> en <b>omgekeerd</b>. Zo werkt een fototoestel.',s:{lens:'bol',f:10,v:35,stralen:true,beeld:true,bundel:false,F2:true}},
+  {t:'Tussen F en 2F: groter',p:'Staat het voorwerp tussen F en 2F, dan is het beeld <b>groter</b> en <b>omgekeerd</b>. Zo werkt een beamer. Precies op 2F is het beeld even groot.',s:{lens:'bol',f:10,v:15,stralen:true,beeld:true,bundel:false,F2:true}},
+  {t:'Binnen F: de loep',p:'Staat het voorwerp binnen F, dan komt er geen beeld op een scherm. Kijk je door de lens, dan zie je het voorwerp <b>groter</b> en <b>rechtop</b>. Dat beeld heet <b>virtueel</b>.',s:{lens:'bol',f:10,v:6,h:1.5,stralen:true,beeld:true,bundel:false,app:'loep'}},
+  {t:'Holle lens: altijd kleiner',min:'hv',p:'Bij een holle lens snijden alleen de <b>verlengden</b> van de stralen elkaar. Het beeld is altijd virtueel, kleiner en rechtop.',s:{lens:'hol',f:10,v:20,stralen:true,beeld:true,bundel:false}},
+  {t:'Vergroting',p:'De vergroting N zegt hoeveel keer zo groot het beeld is: <b>N = beeldgrootte : voorwerpsgrootte</b>. Dat geldt ook voor een foto en een poster, of een gebouw op een foto. Is het beeld kleiner, dan is N kleiner dan 1.',vgr:'poster'},
+  {t:'Vergroting: gebouw op een foto',p:'Een toren van 24 m staat op een foto 8 cm hoog. Maak eerst de eenheden gelijk: 24 m = 2400 cm. N = 8 : 2400 = 0,0033. Het beeld is veel kleiner.',vgr:'gebouw'},
+  {t:'De lenzenformule',min:'kb',p:'Voor een scherp beeld geldt <b>1/f = 1/v + 1/b</b>. Voorbeeld: f = 10 cm en v = 30 cm. Dan 1/b = 1/10 − 1/30 = 0,0667, dus b = 15 cm. De vergroting is ook <b>N = b : v</b> = 15 : 30 = 0,5.',s:{lens:'bol',f:10,v:30,scherm:15,stralen:true,beeld:true,bundel:false,waarden:true}},
+  {t:'Sterkte',min:'hv',p:'De sterkte van een lens is <b>S = 1/f</b>, met f in meter. De eenheid is dioptrie (dpt). Een bolle lens met f = 25 cm heeft S = 1/0,25 = +4 dpt. Een holle lens heeft een negatieve sterkte.',s:{lens:'bol',f:25,v:null,waarden:false}},
+  {t:'Het oog',p:'Het oog werkt als een camera: de ooglens maakt een beeld op het <b>netvlies</b>. Kijk je dichtbij, dan wordt de ooglens boller. Dat heet <b>accommoderen</b>.',oog:{oog:'normaal',afstand:K.NABIJ}},
+  {t:'Bijziend en verziend',p:'Bij een <b>bijziend</b> oog valt het beeld van iets ver weg vóór het netvlies. Een <b>holle</b> bril helpt. Bij een <b>verziend</b> oog valt het beeld van iets dichtbij achter het netvlies. Een <b>bolle</b> bril helpt.',oog:{oog:'bijziend',afstand:Infinity,bril:true}},
+];
+let WS=Math.max(0,(+zoek.get('stap')||1)-1),SPEEL=null;
+const walk=()=>WALK.filter(w=>!w.min||K.vanaf(NIV,w.min));
+function renderUitleg(){
+  chipsZichtbaar(false);
+  const L=walk();if(WS>=L.length)WS=0;const w=L[WS];
+  $('#left').innerHTML=`<section class="card walk"><h2>Stap voor stap</h2>
+    <div class="wprog">Stap ${WS+1} van ${L.length}<span class="wdots">${L.map((_,i)=>`<button type="button" aria-label="Stap ${i+1}" class="${i<WS?'done':''} ${i===WS?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
+    <div class="wstep"><h3>${WS+1}. ${w.t}</h3><p>${w.p}</p></div>
+    <div class="actions"><button type="button" class="btn sec" id="wvor" ${WS===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${WS===L.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">▶ Speel alles af</button></div></section>
+    <section class="card"><h2>Samengevat</h2>
+      <table class="status"><tr><td>Verder dan 2F</td><td>kleiner, omgekeerd (camera, oog)</td></tr><tr><td>Op 2F</td><td>even groot, omgekeerd</td></tr><tr><td>Tussen F en 2F</td><td>groter, omgekeerd (beamer)</td></tr><tr><td>Binnen F</td><td>groter, rechtop, virtueel (loep)</td></tr></table>
+      <p class="formule">N = beeldgrootte${K.deel(NIV)}voorwerpsgrootte${K.vanaf(NIV,'kb')?` · N = b${K.deel(NIV)}v`:''}</p>
+      ${K.vanaf(NIV,'kb')?`<p class="formule">1/f = 1/v + 1/b</p><p class="small">Binas ${isHV()?'tabel 35B3':'tabel 11'}.</p>`:''}
+      ${isHV()?'<p class="formule">S = 1/f (f in m, S in dpt)</p>':''}</section>`;
+  const ga=i=>{clearTimeout(SPEEL);WS=i;toonStap();renderUitleg();};
+  $('#wvor').onclick=()=>ga(WS-1);$('#wvol').onclick=()=>ga(WS+1);
+  $('#left').querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>ga(+b.dataset.w));
+  $('#wspeel').onclick=()=>{ga(0);const door=()=>{if(WS<walk().length-1){SPEEL=setTimeout(()=>{if(TAB!=='uitleg')return;WS++;toonStap();renderUitleg();door();},PAUZE?600000:6000);}};door();};
+  toonStap();
+}
+function toonStap(){
+  const w=walk()[WS];
+  if(w.oog)zetBeeld({oog:w.oog.oog,afstand:w.oog.afstand,bril:!!w.oog.bril});
+  else if(w.vgr)zetBeeld({vergroting:w.vgr});
+  else zetBeeld({...w.s,F2:!!w.s.F2});
+  legenda(w.s&&w.s.stralen?[[KLEUR.evenwijdig,'evenwijdig → door F'],[KLEUR.midden,'door het midden'],[KLEUR.brandpunt,'door F → evenwijdig']]:[[KLEUR.bundel,'licht']]);
+  caption(w.t,w.p.replace(/<[^>]+>/g,''));
+}
+document.addEventListener('keydown',e=>{if(TAB!=='uitleg'||e.target.closest('input,select,textarea,[role=tab]'))return;
+  if(e.key==='ArrowRight'&&$('#wvol')&&!$('#wvol').disabled)$('#wvol').click();if(e.key==='ArrowLeft'&&$('#wvor')&&!$('#wvor').disabled)$('#wvor').click();});
+
+/* =====================================================================
+   OEFENEN
+   ===================================================================== */
+const ROUND_LEN=6,MASTER=5,SUPPORT=['full','medium','none'],SUP_LABEL={full:'Met hulp',medium:'Minder hulp',none:'Zelfstandig'};
+let PROG=lees('voortgang',{}),R=null,Q=null;
+const sleutel=id=>NIV+':'+id;
+function renderOefen(){
+  chipsZichtbaar(false);
+  if(R&&R.klaar)return renderResultaat();
+  if(Q)return renderVraag();
+  const LV=K.levelsVoor(NIV),next=LV.find(l=>!PROG[sleutel(l.id)]?.mastered)||LV.at(-1);
+  zetBeeld({lens:'bol',f:10,v:30,scherm:15,stralen:K.vanaf(NIV,'kb'),beeld:true,bundel:!K.vanaf(NIV,'kb')});
+  legenda([]);caption('Lenzen','Kies een onderdeel. Het beeld hoort bij de vraag.');
+  $('#left').innerHTML=`<section class="card"><h2>Leerpad <span class="nivtag">${K.NIVEAUS.find(n=>n.id===NIV).naam}</span></h2>
+    <p class="hand">Werk van boven naar beneden. Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder. Maak je een fout, dan krijg je weer meer hulp.</p>
+    <ol class="path">${LV.map((l,i)=>{const p=PROG[sleutel(l.id)]||{};return `<li class="${p.mastered?'mastered':''} ${l===next?'next':''}">
+      <span class="lvnum">${p.mastered?'✓':i+1}</span>
+      <div class="lvtxt"><strong>${l.titel}</strong><span class="small">${l.desc}</span><span class="ex">${l.ex}</span></div>
+      <div class="lvact"><button type="button" class="btn ${l===next?'':'sec'}" data-start="${l.id}">Start</button><span class="small">${p.mastered?'beheerst':p.best?`beste: ${p.best} van ${ROUND_LEN}`:'nog niet gedaan'}</span></div></li>`;}).join('')}</ol>
+    <p class="small">Je voortgang blijft bewaard in deze browser, per niveau.</p></section>`;
+  $('#left').querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>startRonde(b.dataset.start));
+}
+function startRonde(id){R={level:id,i:0,goed:0,fout:0,hints:0,support:'full',streak:0,res:[]};nieuweVraag();}
+function nieuweVraag(){
+  Q=K.maakVraag(R.level,NIV);Q.stap=0;Q.fout=false;Q.getekend=[];
+  zetBeeld(vraagBeeld());legenda([]);caption(Q.groot||Q.tag,Q.prompt);
+  render();
+}
+function vraagBeeld(){
+  const b={...Q.bank};
+  if(b.vergroting){return {vergroting:b.vergroting,ctx:Q.ctx,toonN:false,toonB:Q.tag!=='beeldgrootte'};}
+  if(b.oog)return {oog:b.oog,afstand:b.afstand,bril:!!b.bril};
+  const o={...b,bundel:b.bundel??false,beeld:false,stralen:false,getekend:Q.getekend};
+  for(let i=0;i<Q.stap;i++)Object.assign(o,Q.stappen[i].toon||{});
+  if(Q.stap>=Q.stappen.length)Object.assign(o,{beeld:b.v!=null,verberg:false,lensVerborgen:false},b.teken?{}:{stralen:b.v!=null&&K.vanaf(NIV,'kb')&&!b.labels,bundel:b.v==null||!K.vanaf(NIV,'kb')});
+  const st=Q.stappen[Q.stap];
+  if(st&&st.soort==='straal'){o.actief=st;}
+  if(!b.zoom&&b.v!=null){const fS=b.lens==='hol'?-b.f:b.f,bb=K.beeld(fS,b.v).b;
+    const nodig=Math.max(b.v,2*b.f,b.scherm||0,bb>0&&bb<120?bb:0)*1.12;o.zoom=Math.max(2.5,Math.min(8,300/nodig));}
+  return o;
+}
+function supportDots(){const i=SUPPORT.indexOf(R.support);return `<span class="sup" title="Hoeveel hulp je krijgt">${[0,1,2].map(k=>`<i class="${k<=2-i?'on':''}"></i>`).join('')} ${SUP_LABEL[R.support]}</span>`;}
+function hint(t){if(!t||R.support==='none')return '';
+  if(R.support==='medium')return `<div><button class="link hintbtn" type="button" data-hint>Hint</button><p class="hand" hidden>${t}</p></div>`;
+  return `<p class="hand">${t}</p>`;}
+function renderVraag(){
+  const LV=K.levelsVoor(NIV),L=LV.find(l=>l.id===R.level);
+  let html=`<div class="qhead"><span>${L.titel} · vraag ${R.i+1} van ${ROUND_LEN}</span><span class="tag">${esc(Q.tag)}</span>${supportDots()}<span class="grow"></span><button type="button" class="link" id="stop">Stoppen</button></div>
+    <div class="prompt"><div class="ask">${Q.prompt}</div>${Q.groot?`<div class="big" style="font-size:clamp(1.3rem,3.4vw,1.9rem)">${Q.groot}</div>`:''}</div>`;
+  Q.stappen.forEach((st,i)=>{if(i>Q.stap)return;const klaar=i<Q.stap;
+    html+=`<section class="card step ${klaar?'done':''}"><h3><span class="num">${i+1}</span>${st.vraag}</h3>${!klaar?hint(st.hint):''}`;
+    if(st.soort==='keuze')html+=`<div class="choices">${st.opties.map((t,k)=>`<button type="button" class="choice ${klaar&&t===st.goed?'ok':''}" data-k="${k}" ${klaar?'disabled':''}>${esc(t)}</button>`).join('')}</div>`;
+    if(st.soort==='getal')html+=klaar?`<p><b>${komma(st.antwoord)}${st.eenheid?' '+st.eenheid:''}</b> ✓</p>`:`<form class="inrow" data-f="${i}"><label class="small" for="in${i}" style="width:100%">Jouw antwoord${st.eenheid?` (in ${st.eenheid})`:''}:</label><input id="in${i}" inputmode="decimal" autocomplete="off"><button class="btn">Controleer</button></form>`;
+    if(st.soort==='straal')html+=klaar?'<p>Getekend ✓</p>':`<p class="small">Klik in het beeld, rechts van de lens, op een punt waar de straal langs gaat. Je ziet de straal meebewegen.</p>
+      <div class="actions"><button type="button" class="btn sec" id="lijnen">${B.kandidaten?'Toch zelf tekenen':'Kies uit lijnen (toetsenbord)'}</button></div>
+      ${B.kandidaten?`<div class="lijnkeus" role="group" aria-label="Kies een lijn">${B.kandidaten.map((m,k)=>`<button type="button" class="choice" data-lijn="${k}">${'ABCD'[k]}</button>`).join('')}</div>`:''}`;
+    html+=`<div class="fb" id="fb${i}" aria-live="polite"></div></section>`;});
+  html+='<div id="nextwrap"></div>';
+  $('#left').innerHTML=html;
+  $('#stop').onclick=()=>{R=null;Q=null;render();};
+  $('#left').querySelectorAll('[data-hint]').forEach(b=>b.onclick=()=>{b.nextElementSibling.hidden=false;b.remove();R.hints++;});
+  const st=Q.stappen[Q.stap];if(!st)return;
+  svg.classList.toggle('tekenen',st.soort==='straal'&&!B.kandidaten);
+  if(st.soort==='keuze')$('#left').querySelectorAll('.choice[data-k]').forEach(b=>b.onclick=()=>{
+    const t=st.opties[+b.dataset.k];
+    if(t===st.goed){stapGoed();}else{b.classList.add('no');b.disabled=true;Q.fout=true;const fb=$('#fb'+Q.stap);fb.className='fb bad';fb.innerHTML=`<b>Niet goed.</b> ${st.uitleg||st.hint||''} Kies opnieuw.`;}
+  });
+  if(st.soort==='getal')$(`[data-f="${Q.stap}"]`).onsubmit=e=>{e.preventDefault();
+    const raw=$('#in'+Q.stap).value,x=K.leesGetal(raw),fb=$('#fb'+Q.stap);
+    if(!Number.isFinite(x)){fb.className='fb hint';fb.textContent='Vul een getal in. Gebruik een komma voor decimalen.';return;}
+    if(K.klopt(x,st.antwoord,st.rel)){stapGoed();return;}
+    Q.fout=true;fb.className='fb bad';
+    const omgedraaid=st.antwoord&&K.klopt(x,1/st.antwoord,0.03);
+    fb.innerHTML=`<b>Niet goed.</b> ${omgedraaid?'Je hebt 1/… uitgerekend. Doe nog 1 gedeeld door je antwoord.':K.klopt(x,st.antwoord*100,0.03)||K.klopt(x,st.antwoord/100,0.03)?'Let op de eenheden: cm of m?':''} ${R.support==='none'?'':esc(st.hint)}`;
+  };
+  if(st.soort==='straal'&&$('#lijnen'))$('#lijnen').onclick=()=>{
+    if(B.kandidaten){B.kandidaten=null;}else{B.kandidaten=kandidaten(st);}
+    B.voorbeeld=null;tekenBeeld();renderVraag();};
+  $('#left').querySelectorAll('[data-lijn]').forEach(b=>b.onclick=()=>straalGekozen(B.kandidaten[+b.dataset.lijn],b));
+}
+function kandidaten(st){
+  const f=Q.bank.f,y0=st.y0,c=[st.mUit,st.mIn,0,-y0/f,y0/f,-y0/(2*f),-2*y0/f];
+  const uniek=[];for(const m of c)if(uniek.every(u=>K.straalHoekVerschil(u,m,SX,SY)>8))uniek.push(m);
+  const fout=uniek.filter(m=>m!==st.mUit).slice(0,3);
+  const lijst=[st.mUit,...fout];
+  for(let i=lijst.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[lijst[i],lijst[j]]=[lijst[j],lijst[i]];}
+  return lijst;
+}
+function straalGekozen(m,knop){
+  const st=Q.stappen[Q.stap],fb=$('#fb'+Q.stap);
+  if(K.straalHoekVerschil(st.mUit,m,SX,SY)<5){B.voorbeeld=null;B.kandidaten=null;Q.getekend.push(st);svg.classList.remove('tekenen');stapGoed();return;}
+  Q.fout=true;if(knop){knop.classList.add('no');knop.disabled=true;}
+  fb.className='fb bad';fb.innerHTML=`<b>Niet goed.</b> ${esc(st.hint)} Probeer het nog eens.`;
+}
+function stapGoed(){
+  const st=Q.stappen[Q.stap];Q.stap++;
+  zetBeeld(vraagBeeld());
+  if(Q.stap<Q.stappen.length){renderVraag();const fb=$('#fb'+(Q.stap-1));fb.className='fb good';fb.innerHTML='<b>Goed!</b>';return;}
+  // vraag klaar
+  const schoon=!Q.fout;R.res.push({ok:schoon,t:Q.samen});schoon?R.goed++:R.fout++;
+  if(Q.bank.vergroting)zetBeeld({vergroting:Q.bank.vergroting,ctx:Q.ctx});
+  const melding=adapt(schoon);renderVraag();
+  const fb=$('#fb'+(Q.stappen.length-1));fb.className='fb good';fb.innerHTML=`<b>Goed!</b> ${esc(Q.samen)}`;
+  caption('Opgelost',Q.samen);
+  const laatste=R.i===ROUND_LEN-1;
+  $('#nextwrap').innerHTML=`${melding}<div class="actions" style="margin-top:10px"><button class="btn" id="verder">${laatste?'Bekijk je resultaat':'Volgende vraag →'}</button></div>`;
+  $('#verder').onclick=()=>{R.i++;if(R.i>=ROUND_LEN){R.klaar=true;Q=null;bewaarRonde();render();}else nieuweVraag();};$('#verder').focus();
+  $('#score').textContent=`${R.goed} van ${R.i+1} foutloos`;
+}
+function adapt(schoon){
+  const i=SUPPORT.indexOf(R.support);
+  if(schoon){R.streak++;const nodig=R.support==='full'?2:3;if(i<2&&R.streak>=nodig){R.support=SUPPORT[i+1];R.streak=0;return `<div class="fb good">Goed bezig! Bij de volgende vraag krijg je minder hulp: <b>${SUP_LABEL[R.support]}</b>.</div>`;}}
+  else{R.streak=0;if(i>0){R.support=SUPPORT[i-1];return `<div class="fb info">Bij de volgende vraag krijg je weer meer hulp: <b>${SUP_LABEL[R.support]}</b>.</div>`;}}
+  return '';
+}
+function bewaarRonde(){const k=sleutel(R.level),p=PROG[k]||{};p.best=Math.max(p.best||0,R.goed);if(R.goed>=MASTER)p.mastered=true;PROG[k]=p;bewaar('voortgang',PROG);}
+function renderResultaat(){
+  $('#score').textContent='';
+  $('#left').innerHTML=`<section class="card"><h2>Resultaat</h2>
+    <div class="sumgrid"><div><b>${R.goed}</b>goed</div><div><b>${R.fout}</b>met een fout</div><div><b>${R.hints}</b>hints</div></div>
+    ${R.goed>=MASTER?`<div class="fb good"><b>Onderdeel beheerst.</b> Ga verder met het volgende onderdeel.</div>`:`<div class="fb bad"><b>Nog niet gehaald:</b> je hebt ${MASTER} van de ${ROUND_LEN} vragen foutloos nodig. Oefen dit onderdeel nog een keer.</div>`}
+    <ul class="reslist">${R.res.map(r=>`<li><span class="mk ${r.ok?'ok':'no'}">${r.ok?'✓':'✗'}</span>${esc(r.t)}</li>`).join('')}</ul>
+    <div class="actions"><button class="btn" id="terug">Naar het leerpad</button></div></section>`;
+  $('#terug').onclick=()=>{R=null;render();};
+}
+
+/* ---------- start ---------- */
+if(zoek.has('selftest'))window.__lenzen={Q:()=>Q,B:()=>B};
+nivKnoppen();pauzeKnop();
+document.querySelectorAll('nav.tabs button').forEach(x=>x.setAttribute('aria-selected',String(x.dataset.tab===TAB)));
+render();
+</script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>
