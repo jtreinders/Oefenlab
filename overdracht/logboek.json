@@ -5853,5 +5853,26 @@
       "natuurkunde/drijvenlab/index.html",
       "natuurkunde/drijvenlab/kern.js"
     ]
+  },
+  {
+    "id": "schoonmaak-zelf-maken",
+    "publicatiedatum": null,
+    "titel": "Zeep en schoonmaken: zelf tandpasta en haargel maken",
+    "omschrijving": "Volg het recept stap voor stap en zie ingezoomd wat de moleculen doen: krijt dat niet oplost, lange ketens die een gel vormen en zeep die pepermuntolie in micellen verpakt.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/schoonmaak/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1283
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/schoonmaak/index.html",
+      "scheikunde/schoonmaak/recepten.js",
+      "scheikunde/schoonmaak/kern.js"
+    ]
   }
 ]
