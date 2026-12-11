@@ -119,4 +119,3 @@ test('oude sessie zonder nieuwe observatievelden hervat met dezelfde vraag en vo
  assert.deepEqual(restored.practice.question(), expected);
  assert.equal(restored.practice.learner.skills['a.mul'].history.length,1);
 });
-
