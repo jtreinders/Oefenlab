@@ -61,7 +61,12 @@ export async function startRekenLab(labId){
   // "Zo leer je dit" staat in de html (ook zonder JavaScript); zet hem naast de tabbladen.
   const zoleer = document.querySelector('.rk-zoleer .leren-link'), tabs = root.querySelector('.ol-tabs');
   if(zoleer && tabs){ const houder = document.createElement('div'); houder.className = 'rk-tabrij'; tabs.before(houder); houder.append(tabs, zoleer); document.querySelector('.rk-zoleer')?.remove(); }
- } catch {
+ } catch(fout) {
+  // Eerst één keer alle bestanden vers ophalen: vaak staat er nog een oude versie in de cache.
+  try {
+   const {laadVersOpnieuw} = await import(`${REKENLAB}browser/vers-laden.js`);
+   if(await laadVersOpnieuw(fout, ['../../../rekenen/lab.js', '../../../rekenen/labs.js'])) return;
+  } catch {}
   if(status) status.textContent = 'Dit rekenlab kon niet laden. Vernieuw de pagina.';
  }
 }

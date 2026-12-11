@@ -32,7 +32,7 @@ const $ = id => root.querySelector('#' + id);
 const available = scope ? scope.map(id => skills[id]) : Object.values(skills);
 const params = new URLSearchParams(location.search);
 const worker=new Worker(new URL('./worker.mjs',import.meta.url),{type:'module'}),calls=new Map();
-let initializing=true, workerFailed=false, navigationFailures=0, snapshotStored=false, deliveryPending=0, deliveryUnsafe=false;
+let initializing=true, workerReady=false, workerFailed=false, navigationFailures=0, snapshotStored=false, deliveryPending=0, deliveryUnsafe=false;
 let callId=0,snapshot=null,q=null,answered=false,free=false,tab='practice',graph=null,lastSummary=null,busy=false;
 let disposeLine=()=>{},hintIndex=0,lastCheckedAnswer,structuredFields=null,statisticsFields=null,representationHelp=null;
 const inDiagnostic = () => !free && snapshot?.session?.mode === 'diagnostic';
@@ -60,6 +60,7 @@ function rpc(method,...args){
  });
 }
 worker.onmessage=({data})=>{
+ workerReady=true;
  const call=calls.get(data.id);
  if(!call)return;
  calls.delete(data.id);
@@ -73,7 +74,7 @@ worker.onmessage=({data})=>{
  if(!readOnlyCalls.has(call.method)) save();
  call.resolve(data.value);
 };
-worker.onerror=()=>{workerFailed=true;navigationFailures++;$('start').disabled=true;$('storage').textContent='De rekenkern kan niet starten. Vernieuw de pagina of meld dit aan je docent.';for(const c of calls.values())c.reject(Error('Rekenkern niet beschikbaar'));calls.clear();};
+worker.onerror=event=>{if(!workerReady)import('./vers-laden.mjs').then(m=>m.laadVersOpnieuw(event?.message||'Rekenkern start niet')).catch(()=>{});workerFailed=true;navigationFailures++;$('start').disabled=true;$('storage').textContent='De rekenkern kan niet starten. Vernieuw de pagina of meld dit aan je docent.';for(const c of calls.values())c.reject(Error('Rekenkern niet beschikbaar'));calls.clear();};
 function save(){
  try {
   const raw=JSON.stringify(snapshot);
