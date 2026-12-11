@@ -1,0 +1,61 @@
+.proef-links { display:flex; flex-wrap:wrap; gap:8px; margin-block:0 12px; }
+.proef-links a { min-height:44px; display:inline-flex; align-items:center; }
+.proef-paneel { min-width:0; }
+.proef-kaart { align-content:start; }
+.proef-keuze { display:grid; gap:5px; }
+.proef-instellingen { display:grid; gap:9px; }
+.proef-instellingen label { display:grid; gap:2px; }
+.proef-instellingen input[type=range] { height:44px; margin:0; }
+.proef-instellingen output { font-weight:700; font-variant-numeric:tabular-nums; }
+.proef-stadium { padding:8px; }
+.proef-stadium > svg { display:block; width:100%; height:auto; max-height:455px; }
+.proef-stadium > .stage-msg { position:static; min-height:140px; }
+.proef-stadium svg text { fill:#16233b; font-family:var(--font-body); }
+.proef-stadium svg text.licht { fill:#fff; }
+.proef-stadium img { width:100%; max-height:355px; object-fit:cover; display:block; border-radius:8px; }
+.proef-caption { min-height:0; }
+.proef-caption p { margin:0; }
+.proef-metingen { margin:8px 0 0; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%, 130px),1fr)); gap:5px 12px; }
+.proef-metingen div { border-top:1px solid var(--line); padding-block:4px; }
+.proef-metingen dt { font-size:.86em; }
+.proef-metingen dd { font-weight:700; margin:0; font-variant-numeric:tabular-nums; }
+.proef-data { margin:0 14px 12px; }
+.proef-data[hidden] { display:none; }
+.proef-tabel { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; }
+.proef-tabel th,.proef-tabel td { text-align:start; border-bottom:1px solid var(--line); padding:.3em; overflow-wrap:anywhere; }
+.proef-data summary,.proef-uitleg summary { cursor:pointer; min-height:44px; padding-block:.45em; }
+.proef-antwoorden { border:0; margin:0; padding:0; min-width:0; display:grid; gap:4px; }
+.proef-antwoorden label { min-height:44px; padding:7px; border:1px solid var(--ol-veldrand); border-radius:8px; display:flex; align-items:center; gap:8px; }
+.proef-antwoorden input { accent-color:var(--vak); }
+.proef-dots button { min-width:44px; min-height:44px; padding-inline:8px; }
+.proef-dots button[aria-current=step] { background:var(--wash); border-color:var(--vak); }
+.proef-stap p + p { margin-top:.5em; }
+.proef-omlaag { margin-bottom:12px; }
+@media (max-width:880px) {
+  .proef-stadium > svg { max-height:310px; }
+}
+.proef-kaart .kop > h2 { flex:1; min-width:0; }
+@media (max-width:880px) and (min-height:650px) {
+  body[data-werkvorm="vrij"] .viewer-card { display:contents; }
+  body[data-werkvorm="vrij"] .proef-stadium {
+    position:sticky;
+    top:0;
+    z-index:2;
+    order:-2;
+    min-width:0;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--r);
+  }
+  body[data-werkvorm="vrij"] .proef-stadium :is(svg,img) { max-height:190px; object-fit:contain; }
+  body[data-werkvorm="vrij"] .proef-aflezing {
+    order:-1;
+    min-width:0;
+    margin-top:-12px;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--r);
+  }
+  body[data-werkvorm="vrij"] .proef-aflezing > .caption { border-top:0; }
+  body[data-werkvorm="vrij"] .proef-kaart :is(input, select, button, summary) { scroll-margin-block:215px 8px; }
+}

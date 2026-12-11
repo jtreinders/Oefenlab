@@ -5899,5 +5899,71 @@
       "proefjes/proefjes.js",
       "img/dichtheid.jpg"
     ]
+  },
+  {
+    "id": "osmoselab-nieuw",
+    "publicatiedatum": null,
+    "titel": "Onderzoek osmose in cellen",
+    "omschrijving": "Verander de concentratie buiten een cel. Volg het water en bekijk hoe een cel zwelt, krimpt of loskomt van de celwand.",
+    "vak": "biologie",
+    "lab": null,
+    "onderdeel": "Osmoselab",
+    "url": "biologie/osmose/osmoselab.html",
+    "type": "nieuw",
+    "prs": [
+      1296
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/osmose/osmoselab.html",
+      "biologie/osmose/osmose.mjs",
+      "biologie/osmose/model.mjs",
+      "biologie/osmose/plasmolyse.webp"
+    ]
+  },
+  {
+    "id": "fotosyntheselab-nieuw",
+    "publicatiedatum": null,
+    "titel": "Ontdek wat fotosynthese beperkt",
+    "omschrijving": "Verander licht, CO₂ en temperatuur. Vergelijk de bruto en netto fotosynthese in een grafiek.",
+    "vak": "biologie",
+    "lab": null,
+    "onderdeel": "Fotosyntheselab",
+    "url": "biologie/fotosynthese/fotosyntheselab.html",
+    "type": "nieuw",
+    "prs": [
+      1296
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/fotosynthese/fotosyntheselab.html",
+      "biologie/fotosynthese/fotosynthese.mjs",
+      "biologie/fotosynthese/model.mjs"
+    ]
+  },
+  {
+    "id": "ademhaling-temperatuur-vwo",
+    "publicatiedatum": null,
+    "titel": "Temperatuurregeling en vwo-verdieping bij Ademhaling",
+    "omschrijving": "Onderzoek hoe je lichaam op kou en warmte reageert. Volg bij de vwo-verdieping zuurstof van het longblaasje naar het bloed.",
+    "vak": "biologie",
+    "lab": "biologie/ademhaling/ademhalingslab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1296
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/ademhaling/ademhalingslab.html",
+      "biologie/ademhaling/ademhaling-vwo.html",
+      "biologie/ademhaling/vwo-model.mjs",
+      "biologie/ademhaling/temperatuurregeling.html",
+      "biologie/ademhaling/temperatuur-model.mjs"
+    ]
   }
 ]
