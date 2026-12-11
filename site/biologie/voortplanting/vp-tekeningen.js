@@ -1821,6 +1821,87 @@ F.vrouwencondoom = function (opt) {
   return {svg: s};
 };
 
+/* ======================================================================
+   Geslachtsgemeenschap in doorsnede (eigen tekening) met de zaadlozing:
+   alleen de zaadcellen bewegen. De vrouw ligt op haar rug, het hoofd rechts.
+   ====================================================================== */
+var GEM_ROUTE = 'M468 288 C478 290 488 290 498 286 C512 280 524 270 536 258 C548 246 558 236 570 228 C590 214 612 206 630 210 C646 214 652 226 650 236';
+F.gemeenschap = function (opt) {
+  opt = opt || {};
+  var s = svgOpen('0 30 760 400', 'Doorsnede van opzij van geslachtsgemeenschap. De stijve penis zit in de vagina. Bij de zaadlozing komt het sperma bij de baarmoedermond. De zaadcellen zwemmen door de baarmoeder naar de eileider, waar een eicel kan zitten.', 'vp-plaat');
+  var vr = '#f3dfcf', vrR = '#b48a72', mn = '#ddc9bb', mnR = '#8f7462';
+  /* vrouw: onderlichaam en bovenbeen */
+  s += '<path d="M330 158 C380 136 440 128 520 124 L760 114 L760 404 L470 404 C420 404 380 388 352 360 C300 350 150 370 0 400 L0 340 C120 316 240 300 318 286 Z" fill="' + vr + '" stroke="' + vrR + '" stroke-width="2.4" stroke-linejoin="round"/>';
+  /* man: onderbuik en bovenbeen, linksboven */
+  s += '<path d="M0 60 L250 40 C300 60 320 110 330 158 C334 184 320 206 300 214 C240 230 120 250 0 270 Z" fill="' + mn + '" stroke="' + mnR + '" stroke-width="2.4" stroke-linejoin="round"/>';
+  /* balzak */
+  s += '<g class="vp-p-balzak"><path d="M268 222 C250 238 252 272 276 282 C300 290 324 276 322 252 C320 236 308 224 296 220 Z" fill="' + mn + '" stroke="' + mnR + '" stroke-width="2.2"/><ellipse cx="288" cy="256" rx="14" ry="17" fill="' + K.teelbal + '" stroke="' + K.eierstokRand + '" stroke-width="1.5"/></g>';
+  /* organen van de vrouw */
+  s += '<rect x="352" y="176" width="26" height="54" rx="12" transform="rotate(-62 365 203)" fill="' + K.bot + '" stroke="' + K.botRand + '" stroke-width="2"/>';
+  s += '<g class="vp-p-blaas"><ellipse cx="452" cy="216" rx="40" ry="26" fill="' + K.blaas + '" stroke="' + K.blaasRand + '" stroke-width="2"/></g>';
+  s += '<path d="M362 330 C420 340 480 350 560 346 L640 352 L640 374 L560 368 C480 372 420 362 356 350 Z" fill="#d9b9a4" stroke="#8a6a55" stroke-width="2"/>';
+  /* vagina: wand rond de penis */
+  s += '<g class="vp-p-vagina"><path d="M338 254 L476 300" stroke="' + K.spierRand + '" stroke-width="50" stroke-linecap="round"/><path d="M338 254 L476 300" stroke="' + K.spier + '" stroke-width="46" stroke-linecap="round"/><path d="M340 255 L474 299" stroke="' + K.holte + '" stroke-width="34" stroke-linecap="round"/></g>';
+  /* baarmoeder, naar voren gekanteld, met eileider en eierstok */
+  s += '<g class="vp-p-eileider"><path d="M560 238 C584 214 612 204 632 208 C650 212 658 226 652 240" stroke="' + K.spierRand + '" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M560 238 C584 214 612 204 632 208 C650 212 658 226 652 240" stroke="' + K.spier + '" stroke-width="7" fill="none" stroke-linecap="round"/>' +
+    '<path d="M652 240 l-8 10 M652 240 l0 12 M652 240 l8 10" stroke="' + K.spier + '" stroke-width="4" stroke-linecap="round"/></g>';
+  s += '<g class="vp-p-eierstok"><ellipse cx="664" cy="262" rx="18" ry="12" fill="' + K.eierstok + '" stroke="' + K.eierstokRand + '" stroke-width="2"/></g>';
+  s += '<g class="vp-p-baarmoeder"><path d="M470 280 C480 264 498 254 516 240 C534 224 552 206 574 208 C596 212 596 238 582 254 C566 272 540 290 516 302 C500 310 480 312 470 300 Z" fill="' + K.spier + '" stroke="' + K.spierRand + '" stroke-width="2"/>' +
+    '<path d="M494 288 C512 276 530 262 548 246 C560 234 570 226 578 226" stroke="' + K.slijm + '" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M494 288 C512 276 530 262 548 246 C560 234 570 226 578 226" stroke="' + K.holte + '" stroke-width="2.5" fill="none" stroke-linecap="round"/>' +
+    '<ellipse cx="483" cy="292" rx="3" ry="6" transform="rotate(-20 483 292)" fill="#8d3a44"/></g>';
+  /* stijve penis in de vagina */
+  s += '<g class="vp-p-penis"><path d="M250 218 L454 292" stroke="#a9826d" stroke-width="34" stroke-linecap="butt"/><path d="M250 218 L454 292" stroke="#e9cdb9" stroke-width="30"/>' +
+    '<path d="M256 213 L448 283" stroke="#c0303a" stroke-width="11" opacity=".85"/><path d="M262 228 L458 298" stroke="#b39436" stroke-width="5"/><path d="M262 228 L458 298" stroke="' + K.plasbuis + '" stroke-width="2.6"/>' +
+    '<ellipse cx="458" cy="293" rx="17" ry="14" transform="rotate(20 458 293)" fill="#e8a5a1" stroke="#a9826d" stroke-width="2"/></g>';
+  /* bedekt de wortel van de penis bij de man */
+  s += '<path d="M232 196 C246 190 262 200 266 214 C262 232 244 232 232 226 Z" fill="' + mn + '"/>';
+  s += '<path class="vp-route" d="' + GEM_ROUTE + '" fill="none" stroke="none"/><g class="vp-laag"></g>';
+  s += '<circle cx="650" cy="236" r="7" fill="#fbe9d6" stroke="#c99a70" stroke-width="1.5"/>';
+  s += '<g class="vp-namen">' +
+    lbl(120, 330, 'penis', 'start', 300, 238) + lbl(120, 372, 'balzak', 'start', 268, 270) + lbl(330, 420, 'vagina', 'middle', 410, 280) +
+    lbl(360, 96, 'blaas', 'start', 452, 196) + lbl(520, 96, 'baarmoeder', 'start', 560, 222) + lbl(640, 96, 'eileider', 'start', 616, 207) +
+    lbl(688, 300, 'eierstok', 'start', 672, 266) + lbl(560, 420, 'baarmoedermond', 'start', 483, 296) + lbl(688, 330, 'eicel', 'start', 656, 238) +
+    T(50, 100, 'man', 'start', 'k zacht') + T(700, 150, 'vrouw', 'start', 'k zacht') + '</g>';
+  s += '</svg>';
+  var STAP = [
+    [0, 'De stijve penis zit in de vagina. Het topje van de penis is vlak bij de baarmoedermond.'],
+    [2.2, 'Bij de zaadlozing komt het sperma uit de plasbuis. Het komt in de vagina, vlak bij de baarmoedermond.'],
+    [4.4, 'De zaadcellen zwemmen door de baarmoedermond de baarmoeder in.'],
+    [7.2, 'Verder zwemmen ze naar de eileiders. De meeste halen het niet.'],
+    [10.2, 'Zit er een eicel in de eileider, dan kan één zaadcel hem bevruchten. Zie ook: Bevruchting.']
+  ];
+  return {svg: s, start: function (root) {
+    var svg = q(root, 'svg'), laag = q(svg, '.vp-laag'), route = q(svg, '.vp-route'), L = route.getTotalLength(), cap = opt.bijschrift, vorige = -1;
+    var N = 14, cellen = [];
+    for (var i = 0; i < N; i++) {
+      var g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+      g.innerHTML = '<path d="M0 0 q-5 -3 -10 0 t-8 0" stroke="#4a5160" stroke-width="1.2" fill="none"/><ellipse cx="2" cy="0" rx="3" ry="2.2" fill="#fff" stroke="#4a5160" stroke-width="1.2"/>';
+      laag.appendChild(g); cellen.push(g);
+    }
+    var plas = document.createElementNS('http://www.w3.org/2000/svg', 'ellipse');
+    plas.setAttribute('fill', '#fffdf4'); plas.setAttribute('stroke', '#d9cfa8'); plas.setAttribute('transform', 'rotate(20 470 290)');
+    laag.insertBefore(plas, laag.firstChild);
+    function tick(t) {
+      var stap = 0; STAP.forEach(function (x, k) { if (t >= x[0]) stap = k; });
+      if (stap !== vorige) { vorige = stap; if (cap) cap.textContent = (stap + 1) + '. ' + STAP[stap][1]; }
+      var sp = fase(t, 2.2, 3.6) * (1 - 0.6 * fase(t, 6, 9));
+      plas.setAttribute('cx', '470'); plas.setAttribute('cy', '290'); plas.setAttribute('rx', f1(2 + 12 * sp)); plas.setAttribute('ry', f1(1 + 6 * sp)); plas.setAttribute('opacity', sp > 0.01 ? '.95' : '0');
+      cellen.forEach(function (c, k) {
+        var ver = [1, 0.97, 0.9, 0.8, 0.72, 0.62, 0.55, 0.47, 0.4, 0.33, 0.28, 0.22, 0.16, 0.1][k];
+        var p = fase(t, 4.2 + k * 0.12, 11) * ver;
+        if (t < 3.4) { c.setAttribute('opacity', 0); return; }
+        var pt = route.getPointAtLength(p * L), pv = route.getPointAtLength(Math.max(0, p * L - 2));
+        var a = Math.atan2(pt.y - pv.y, pt.x - pv.x) * 180 / Math.PI;
+        var jx = p < 0.02 ? (k % 4 - 1.5) * 4 : 0, jy = p < 0.02 ? (k % 3 - 1) * 3 : 0;
+        c.setAttribute('opacity', 1);
+        c.setAttribute('transform', 'translate(' + f1(pt.x + jx) + ' ' + f1(pt.y + jy) + ') rotate(' + f1(a) + ') scale(.9)');
+      });
+    }
+    var sp = speler(root, tick, {duur: 13, stil: 11.5, knop: opt.knop});
+    return sp.stop;
+  }};
+};
+
 /* maakt id's in een tekening uniek (hier worden geen id's gebruikt, maar de app verwacht de functie) */
 function uniek(html) { return html; }
 

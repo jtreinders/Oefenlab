@@ -52,6 +52,14 @@ function toonFig(doos, naam, opt, cap) {
   var o = {}; Object.keys(opt).forEach(function (k) { o[k] = opt[k]; });
   if (cap) { cap.textContent = ''; o.bijschrift = cap; }
   if (naam === 'plaat') return toonPlaat(doos, o);
+  if (naam === 'gemeenschap' && !o.open) {
+    /* staat achter een knop, net als de plaat van geslachtsgemeenschap */
+    var stop = null;
+    doos.innerHTML = '<div class="vp-verborgen"><p>Deze animatie is een doorsnede van opzij, zoals in een lesboek. Je ziet hoe de penis bij geslachtsgemeenschap in de vagina zit en hoe de zaadcellen na de zaadlozing naar de eileider zwemmen.</p><button class="ol-btn-ghost" type="button">Toon de animatie</button></div>';
+    $('button', doos).addEventListener('click', function () { o.open = true; stop = toonFig(doos, naam, o, cap); var sv = $('svg', doos); if (sv) { sv.setAttribute('tabindex', '-1'); sv.focus(); } });
+    if (cap) cap.textContent = '';
+    return function () { if (stop) stop(); };
+  }
   var fig = F[naam](o);
   doos.innerHTML = (fig.html || VP.uniek(fig.svg)) + (naam === 'anatomie' ? BRON_ANA : naam === 'uitwendig' ? BRON_UIT : '');
   return fig.start ? fig.start(doos) : null;
@@ -93,7 +101,7 @@ function tekenStap() {
   $$('#u-bol button').forEach(function (b, i) { b.addEventListener('click', function () { uStap = i; tekenStap(); }); });
   stopFig();
   var cap = $('#u-cap'); cap.textContent = '';
-  uStop = toonFig($('#u-fig'), s.fig, s.opt, (s.fig === 'weg' || s.fig === 'bevruchting' || s.fig === 'condoom') ? cap : null);
+  uStop = toonFig($('#u-fig'), s.fig, s.opt, (s.fig === 'weg' || s.fig === 'bevruchting' || s.fig === 'condoom' || s.fig === 'gemeenschap') ? cap : null);
 }
 $('#u-vorige').addEventListener('click', function () {
   if (uStap > 0) uStap--;
@@ -292,7 +300,16 @@ function vCyclus() {
 
 /* --- bevruchting met voorspelling --- */
 function vBevruchting() {
-  var p = $('#v-paneel'), sp = null;
+  var p = $('#v-paneel'), sp = null, k = vt('bvw', 'bevruchting');
+  $('#v-boven').innerHTML = '<div class="chips" id="bv-k" role="group" aria-label="Wat wil je zien?" style="margin-bottom:10px"><button data-b="bevruchting">Eicel en zaadcel</button><button data-b="zaadlozing">Van zaadlozing naar eileider</button></div>';
+  seg('#bv-k', 'b', k);
+  knoppen('#bv-k', 'b', function (x) { vzet('bvw', x); tekenDeel(); });
+  if (k === 'zaadlozing') {
+    p.innerHTML = '<h2 class="ol-h2">Van zaadlozing naar eileider</h2><p style="margin:0">Bij de zaadlozing komt het sperma bovenin de vagina, vlak bij de baarmoedermond. Daarna zwemmen de zaadcellen door de baarmoeder naar de eileiders.</p>' +
+      '<details class="vraagje"><summary>Hoe lang leven zaadcellen?</summary><p>In de baarmoeder en de eileiders kunnen zaadcellen een paar dagen in leven blijven. Daarom kun je ook zwanger worden als je een paar dagen vóór de eisprong seks hebt.</p></details>';
+    vStop = toonFig($('#v-fig'), 'gemeenschap', {}, $('#v-cap'));
+    return;
+  }
   p.innerHTML = '<h2 class="ol-h2">Voorspel eerst</h2><p style="margin:0">Waar ontmoeten de zaadcel en de eicel elkaar?</p>' +
     '<div class="knoplijst" id="b-keus" role="group" aria-label="Kies je voorspelling"><button class="ol-btn-ghost" data-k="vagina">in de vagina</button><button class="ol-btn-ghost" data-k="baarmoeder">in de baarmoeder</button><button class="ol-btn-ghost" data-k="eileider">in de eileider</button><button class="ol-btn-ghost" data-k="eierstok">in de eierstok</button></div>' +
     '<div id="b-fb" aria-live="polite"></div><div class="ol-row"><button class="ol-btn-ghost" id="b-over">Sla over en speel af</button></div>' +
