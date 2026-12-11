@@ -5833,5 +5833,25 @@
       "natuurkunde/warmtelab/index.html",
       "natuurkunde/warmtelab/kern.js"
     ]
+  },
+  {
+    "id": "drijvenlab-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw in Natuurkunde: Drijven en zinken",
+    "omschrijving": "Laat blokken los in water, zeewater of spiritus en kijk of ze drijven, zweven of zinken. Bedien een duikboot en reken met dichtheid, vloeistofdruk en de kracht van water op een duikbril.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/drijvenlab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1282
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/drijvenlab/index.html",
+      "natuurkunde/drijvenlab/kern.js"
+    ]
   }
 ]
