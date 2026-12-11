@@ -52,7 +52,7 @@ De modellen hebben vaste parameters en vervangen geen ontwerp-, dimensionerings-
 
 ## Registratievoorstel voor de integratie-PR
 
-Voeg één item toe onder **Techniek → Energie en installaties** in `site/onderdelen.js`. De afbeelding is een 480 × 240 JPEG van de eigen cv-doorsnede. De catalogus heeft geen afzonderlijk mbo-label. De beschrijving vermeldt mbo en de niveaulabels gebruiken vmbo en hoger onderwijs. Laat vervolgens de bestaande catalogusafhankelijke vindbaarheids- en onderdeelmetadata genereren en door de basiscontrole nakijken.
+Voeg één item toe onder **Techniek → Energie en installaties** in `site/onderdelen.js`. De afbeelding is een 480 × 240 JPEG van de eigen cv-doorsnede. De catalogus heeft geen afzonderlijk mbo-label. De beschrijving vermeldt mbo en de niveaulabels gebruiken vmbo en hoger onderwijs. Genereer na toevoeging van de tegel de sitemap en bijbehorende canonical met `python3 tools/vindbaarheid_site.py`. Werk daarna het blok Over dit onderdeel bij met `python3 tools/over_onderdeel.py` en voer de basiscontrole uit.
 
 ```js
 {
