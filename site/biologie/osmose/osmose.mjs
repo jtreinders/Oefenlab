@@ -7,6 +7,12 @@ const reset = s => Object.assign(s, { volume: beginVolume, stap: 0 });
 const punt = (x,y) => `<rect x="${x-4}" y="${y-4}" width="8" height="8" rx="1" fill="#803e8a" stroke="#382449"/>`;
 const water = (x,y) => `<g transform="translate(${x} ${y})" stroke="#382449" stroke-width=".8">
   <circle cx="-3.2" cy="-2.7" r="2.4" fill="white"/><circle cx="3.2" cy="-2.7" r="2.4" fill="white"/><circle r="3.3" fill="#dd474f"/></g>`;
+// Een vaste verdeling over een denkbeeldig meetvak. Meer deeltjes betekent grotere dichtheid.
+function meetvak(aantal, x, y, breedte, hoogte) {
+  return Array.from({ length:aantal }, (_,i) =>
+    punt(x + breedte*((11 + 43*i)%101)/100, y + hoogte*((29 + 61*i)%103)/102)).join('');
+}
+
 const membraan = '<linearGradient id="celkleur" x2="0.8" y2="1"><stop stop-color="#f0fcf8"/><stop offset="1" stop-color="#88c6ae"/></linearGradient>';
 
 function stroom(potentiaal, hoogte) {
@@ -21,11 +27,9 @@ function celBeeld(s, plant, flux, kapot) {
   const schaal = Math.cbrt(s.volume);
   const binnen = Array.from({ length: 20 }, (_, i) =>
     punt(178 + 48 * (i % 5) + 6 * (i % 2), 104 + 30 * Math.floor(i / 5))).join('');
-  const buiten = Array.from({ length: Math.round(s.bad / 30) }, (_, i) => {
-    const x = i % 2 ? 466 + (i * 13) % 70 : 25 + (i * 11) % 73;
-    const y = 55 + Math.floor(i / 2) * 23;
-    return punt(x,y);
-  }).join('');
+  const aantalBuiten = Math.round(s.bad / 15);
+  const buiten = meetvak(Math.ceil(aantalBuiten / 2), 20,42,88,225) +
+    meetvak(Math.floor(aantalBuiten / 2), 456,42,83,225);
   const vorm = plant ? `<rect x="132" y="52" width="296" height="220" rx="40" fill="url(#celkleur)" stroke="#276953" stroke-width="4"/>
     <rect x="147" y="67" width="266" height="190" rx="30" fill="#c6e8ed" stroke="#6b9f9e" stroke-width="2"/>
     <ellipse cx="149" cy="148" rx="12" ry="17" fill="#9465a2" stroke="#623a77"/>
@@ -42,14 +46,14 @@ function celBeeld(s, plant, flux, kapot) {
     <rect width="560" height="325" rx="12" fill="url(#badkleur)"/>
     <text x="23" y="28" font-size="17" font-weight="700">Bad</text>
     ${buiten}${[20,55,78,98,465,482,518,545].map((x,i) => water(x, 266 - (i%3)*16)).join('')}
-    ${plant ? '<rect x="127" y="48" width="306" height="227" rx="47" fill="#d8eed7" fill-opacity=".65" stroke="#618753" stroke-width="8"/><path d="M462 91l-29 17" stroke="#31594a"/><text x="465" y="87" font-size="17">Celwand</text>' : ''}
+    ${plant ? '<rect x="127" y="48" width="306" height="227" rx="47" fill="#d8eed7" fill-opacity=".65" stroke="#618753" stroke-width="8"/><path d="M462 306l-37-23" stroke="#31594a"/><text x="465" y="312" font-size="17">Celwand</text>' : ''}
     ${kapot ? scheur : `<g transform="translate(280 162) scale(${schaal}) translate(-280 -162)">
       ${vorm}${binnen}${water(255,230)}${water(301,224)}${water(280,102)}</g>
       ${stroom(flux,153)}<text x="280" y="305" text-anchor="middle" font-size="17">${plant ? 'Vacuole en celmembraan' : 'Celkern en celmembraan'}</text>`}
   `, 560, 325);
 }
 
-function zoomBeeld(flux) {
+function zoomBeeld(flux, binnen, buiten) {
   const koppen = Array.from({ length: 10 }, (_,i) => 57 + 24*i).filter(x => x < 128 || x > 191)
     .map(y => `<g stroke="#34575c" fill="#86c8bc"><path d="M259 ${y}h19m4 0h19" stroke-width="3"/><circle cx="255" cy="${y}" r="6"/><circle cx="305" cy="${y}" r="6"/></g>`).join('');
   return svg('Sterk uitvergroot celmembraan met waterkanaal. Water beweegt in beide richtingen. Opgeloste voorbeelddeeltjes blijven aan hun eigen kant.', `
@@ -58,7 +62,7 @@ function zoomBeeld(flux) {
     <g font-size="18" font-weight="700"><text x="32" y="32">Buiten de cel</text><text x="525" y="32" text-anchor="end">Binnen de cel</text></g>
     <path d="M258 125Q281 139 302 125V143Q280 153 258 143ZM258 176Q281 165 302 176V194Q280 181 258 194Z" fill="#3c8586" stroke="#264953" stroke-width="2"/>
     ${koppen}${[225,265,299,336].map(x => water(x,160)).join('')}
-    ${[111,196,377,430,480].map((x,i) => punt(x,i%2 ? 199 : 116)).join('')}
+    ${meetvak(Math.round(buiten/45),30,72,170,135)}${meetvak(Math.round(binnen/45),355,72,170,135)}
     <text x="280" y="304" font-size="18" text-anchor="middle">Fosfolipiden en een waterkanaal</text>
     <g transform="translate(167 43)">${stroom(flux, 190)}</g>
   `, 560, 325);
@@ -83,9 +87,9 @@ function beeld(s) {
   else if (s.volume < 0.99) vorm = 'gekrompen';
   else if (s.volume > 1.01) vorm = 'gezwollen';
   return {
-    beeld: s.zicht === 'membraan' && !kapot ? zoomBeeld(flux) : celBeeld(s, plant, flux, kapot),
+    beeld: s.zicht === 'membraan' && !kapot ? zoomBeeld(flux, balans.binnen, s.bad) : celBeeld(s, plant, flux, kapot),
     tekst: kapot ? 'De dierlijke cel barst. Begin opnieuw voor een intact membraan.' :
-      `<strong>${toniciteit(s.bad)} bij de start.</strong> ${richting} Rode moleculen zijn water. Paarse vierkantjes zijn opgeloste stof. De plaatjes tonen groepjes, geen losse moleculen op schaal.`,
+      `<strong>${toniciteit(s.bad)} bij de start.</strong> ${richting} Rode moleculen zijn water. Paarse vierkantjes zijn opgeloste stof. Elk paars vierkant stelt een groep opgeloste deeltjes voor. Vergelijk ook de gemeten concentraties.`,
     waarden: [['Celvolume', `${getal(s.volume * 100)}%`], ['Opgelost binnen', kapot ? '—' : `${getal(balans.binnen)} mOsm/L`],
       ['Celtoestand', kapot ? 'gebarsten' : vorm], ['Tijds­stappen', s.stap]]
   };
@@ -130,7 +134,7 @@ startProef({
     ['Herken plasmolyse','Een plantencel verliest veel water in een hypertoon bad.', ['Het membraan komt los van de wand','De hele celwand krimpt evenveel als de celinhoud','De vacuole groeit'],0,'De celwand en het membraan zijn twee verschillende lagen.','De wand blijft ongeveer even groot en de celinhoud krimpt.',{bad:550,volume:0.55}],
     ['Evenwicht met turgor','In een plantencel is de concentratie hoger dan buiten. Toch stroomt er netto geen water.', ['Het membraan is gesloten','Water kan alleen naar binnen','Druk compenseert het concentratieverschil'],2,'Kijk welke kracht door de celwand kan ontstaan.','Bij gelijke waterpotentiaal is de netto stroom nul, ook bij ongelijke concentraties.',{bad:100,volume:1.064899}]
   ],
-  docent:`<p>Instap voor vmbo-t en havo. De drukterm en waterpotentiaal bieden verdieping voor havo/vwo. Het bad is een groot reservoir met vaste concentratie; de interne hoeveelheid opgesloten deeltjes blijft gelijk zolang het membraan intact is. De relatieve volumestap volgt het verschil in waterpotentiaal, uitgedrukt met de osmotische term en drukterm in gelijke eenheden. De lysisgrens is een illustratieve keuze. De tekening is een doorsnede; bij een volumeverandering schaalt de diameter met de derdemachtswortel.</p>
+  docent:`<p>Instap voor vmbo-t en havo. De drukterm en waterpotentiaal bieden verdieping voor havo/vwo. Het bad is een groot reservoir met vaste concentratie; de interne hoeveelheid opgesloten deeltjes blijft gelijk zolang het membraan intact is. De twee buitenstroken tonen samen de opgeloste stof in één beginvolume van de cel. Elk paars vierkant staat hier voor 15 mOsm/L × beginvolume. In de membraanzoom geven de vierkantjes de relatieve concentratie aan in twee even grote meetvakken. De relatieve volumestap volgt het verschil in waterpotentiaal, uitgedrukt met de osmotische term en drukterm in gelijke eenheden. De lysisgrens is een illustratieve keuze. De tekening is een doorsnede; bij een volumeverandering schaalt de diameter met de derdemachtswortel.</p>
     <p>Bronnen <a href="https://openstax.org/books/biology-2e/pages/5-2-passive-transport">OpenStax · Passive Transport</a> en
     <a href="https://openstax.org/books/biology-2e/pages/30-5-transport-of-water-and-solutes-in-plants">Transport of Water and Solutes in Plants</a>.
     Microscoopfoto <a href="https://commons.wikimedia.org/wiki/File:Turgid_Elodea_Cells_under_400X_Magnification.jpg">M. Aderholt</a>,

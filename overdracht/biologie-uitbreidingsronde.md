@@ -9,7 +9,7 @@
 | #685 Temperatuurregeling | Gerealiseerd op de PR-branch | `biologie/ademhaling/temperatuurregeling.html` | Verdieping bij Ademhaling over hypothalamus, spieren, huid en warmtebalans. |
 | #687 Ademhaling vwo | Gerealiseerd op de PR-branch | `biologie/ademhaling/ademhaling-vwo.html` | Verdieping bij Ademhaling over ventilatie, diffusie en het Bohr-effect. |
 
-[Werkplan #1290](https://github.com/jtreinders/Oefenlab/issues/1290) · [Temperatuurregeling #685](https://github.com/jtreinders/Oefenlab/issues/685) · [Ademhaling vwo #687](https://github.com/jtreinders/Oefenlab/issues/687)
+[PR #1296](https://github.com/jtreinders/Oefenlab/pull/1296) · [Werkplan #1290](https://github.com/jtreinders/Oefenlab/issues/1290) · [Temperatuurregeling #685](https://github.com/jtreinders/Oefenlab/issues/685) · [Ademhaling vwo #687](https://github.com/jtreinders/Oefenlab/issues/687)
 
 Cellen behandelt de bouw van cellen en het gebruik van de microscoop. De nieuwe ingangen voegen processen en vergelijkende proeven toe. De fotosyntheseberekening in Ecosystemen zit op het niveau van producenten in een voedselweb en rekent netto groei. Het nieuwe lab laat op bladniveau afzonderlijk zien hoe de bruto vastlegging en ademhaling bijdragen aan netto CO₂-opname. De bestaande uitleg over Ademhaling, de tekening met strotklepje en strottenhoofd, de 3D-luchtwegen en de oefenroute behouden hun eigen ingang en gegevens. De recente verbeteringen in Voortplanting zitten in de basis van de branch.
 
@@ -65,7 +65,7 @@ node bronnen/biologie-proeven/browser.cjs
 
 Voor de browserproef mogen `PLAYWRIGHT_MODULE` en `CHROMIUM` naar een lokaal geïnstalleerde module en Chromium-binary wijzen. Er is geen bouwstap voor deze labs.
 
-Negen modeltests behandelen transport, evenwicht, omkeerbare plasmolyse, lysis, bruto en netto fotosynthese, beperkende factoren, warmtebalans, ventilatie, drukgradiënten en Hb-verzadiging. De Chromium-proeven openen elk onderdeel op 1280, 390 en 320 px en lopen de instellingen, uitleg, de volledige oefenronde, herkansen, toetsenbord en hervatten door. Met geblokkeerde lokale opslag zijn de routes vanuit Cellen en Ademhaling bereikbaar en is oefenen mogelijk. De basiscontrole heeft één bestaande waarschuwing over de pauzeknop in Stereolab.
+Negen modeltests behandelen transport, evenwicht, omkeerbare plasmolyse, lysis, bruto en netto fotosynthese, beperkende factoren, warmtebalans, ventilatie, drukgradiënten en Hb-verzadiging. De Chromium-proeven openen elk onderdeel op 1280, 390 en 320 px en lopen de instellingen, uitleg, de volledige oefenronde, herkansen, toetsenbord en hervatten door. De automatische WCAG-controle van de vier vrije proefstanden gaf geen ernstige meldingen. De bestaande Tekening (strotklepje en strottenhoofd), 3D-luchtwegen en virtuele microscoop zijn afzonderlijk gecontroleerd. Met geblokkeerde lokale opslag zijn de routes vanuit Cellen en Ademhaling bereikbaar en is oefenen mogelijk. De basiscontrole heeft één bestaande waarschuwing over de pauzeknop in Stereolab.
 
 ## Resterende risico's
 

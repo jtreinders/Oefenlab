@@ -87,7 +87,7 @@ async function passen(page,breedte) {
 }
 
 async function run() {
-  const browser = await chromium.launch({ executablePath:process.env.CHROMIUM || undefined });
+  const browser = await chromium.launch({ executablePath:process.env.CHROMIUM || undefined, args:['--enable-unsafe-swiftshader'] });
   try {
     for (const [pad, antwoorden] of labs) {
       const page = await browser.newPage({ viewport:{width:1280,height:940}, reducedMotion:'reduce' });
@@ -159,9 +159,10 @@ async function run() {
 
     const page = await browser.newPage();
     await page.addInitScript(() => Object.defineProperty(window,'localStorage',{get(){throw new Error('opslag geblokkeerd');}}));
-    await page.goto(base+route+'ademhaling/ademhalingslab.html');
+    page.setDefaultTimeout(7500);
+    await page.goto(base+route+'ademhaling/ademhalingslab.html#vrij');
     for (const naam of ['Strotklepje','Strottenhoofd']) {
-      await page.getByRole('button',{name:naam,exact:true}).first().click();
+      await page.locator(`#s-plaat [role="button"][aria-label="${naam}" i]`).press('Enter');
       await page.locator('#s-info').getByRole('heading',{name:naam,exact:true}).waitFor();
     }
     await druk(page,'3D-luchtwegen');
