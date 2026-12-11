@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fotosyntheselab</title>
+<meta name="description" content="Onderzoek wat de fotosynthese remt en lees bruto en netto fotosynthese af.">
+<link rel="canonical" href="https://jtreinders.nl/biologie/fotosynthese/fotosyntheselab.html">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="stylesheet" href="../biologie-proeven/proef.css">
+<link rel="icon" href="data:,">
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="biologie">
+<div class="wrap">
+  <header class="top">
+    <div><h1 class="logo">Fotosyntheselab <small>Licht, CO₂ en temperatuur</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" id="tab-oefenen" aria-controls="werkblad" data-tab="oefenen" tabindex="-1" aria-selected="false">Oefenen</button>
+      <button type="button" role="tab" id="tab-vrij" aria-controls="werkblad" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" id="tab-uitleg" aria-controls="werkblad" data-tab="uitleg" tabindex="-1" aria-selected="false">Uitleg</button>
+    </nav>
+  </header>
+  <nav class="proef-links" aria-label="Verwante labs"><a class="leren-link" href="../cellen/cellenlab.html">← Cellen</a><a class="leren-link" href="../ecosysteemlab.html">Ecosystemen</a></nav>
+  <div class="layout">
+    <main>
+      <section id="werkblad" class="left proef-paneel" role="tabpanel" aria-labelledby="tab-vrij">
+        <noscript>Schakel JavaScript in om de proef te gebruiken.</noscript>
+      </section>
+    </main>
+    <aside class="viewer-card" aria-label="Beeld en metingen">
+      <div id="proef-stadium" class="proef-stadium"></div>
+      <div class="proef-aflezing">
+        <div id="proef-caption" class="caption proef-caption" aria-live="polite"></div>
+        <details class="proef-data" id="proef-data" hidden>
+          <summary>Meetwaarden van de grafiek</summary>
+          <div id="proef-tabel"></div>
+        </details>
+      </div>
+    </aside>
+  </div>
+  <details class="card docent uitklap" id="docent"><summary>Voor de docent</summary><div id="docent-inhoud"></div></details>
+</div>
+<script type="module" src="fotosynthese.mjs"></script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>

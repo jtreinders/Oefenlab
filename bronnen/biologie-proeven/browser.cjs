@@ -1,0 +1,192 @@
+const assert = require('node:assert/strict');
+const path = require('node:path');
+const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
+
+const base = process.env.BASE_URL || 'http://127.0.0.1:3000';
+const route = '/biologie/';
+const labs = [
+  ['osmose/osmoselab.html', [1,2,0,1,0,2]],
+  ['fotosynthese/fotosyntheselab.html', [1,0,2,1,0,2]],
+  ['ademhaling/temperatuurregeling.html', [0,1,2,0,1,2]],
+  ['ademhaling/ademhaling-vwo.html', [1,2,0,1,2,0]]
+];
+
+const veld = (page,id) => page.locator(`[data-instelling="${id}"]`);
+const druk = (page,naam) => page.getByRole('button',{name:naam,exact:true}).click();
+const caption = page => page.locator('#proef-caption').innerText();
+const tab = (page,naam) => page.getByRole('tab',{name:naam,exact:true}).click();
+const wacht = (page,tekst) => page.locator('#proef-caption').getByText(tekst,{exact:false}).first().waitFor();
+
+async function meet(page, pad) {
+  if (pad.startsWith('osmose/')) {
+    await veld(page,'bad').fill('600');
+    await druk(page,'Eén stap');
+    await wacht(page,'plasmolyse');
+    await veld(page,'zicht').selectOption('membraan');
+    await page.getByRole('img',{name:/Sterk uitvergroot celmembraan/}).waitFor();
+    await veld(page,'zicht').selectOption('plasmolyse');
+    await page.getByRole('img',{name:/Tradescantia/}).waitFor();
+    await veld(page,'zicht').selectOption('foto');
+    await page.getByRole('img',{name:/waterpest/}).waitFor();
+    await veld(page,'zicht').selectOption('cel');
+    await veld(page,'cel').selectOption('dier');
+    await veld(page,'bad').fill('0');
+    await druk(page,'Speel af');
+    await wacht(page,'De dierlijke cel barst');
+    await druk(page,'Opnieuw');
+    await wacht(page,'Netto water de cel in');
+  } else if (pad.startsWith('fotosynthese/')) {
+    await druk(page,'Bewaar netto curve');
+    await veld(page,'co2').fill('1000');
+    await veld(page,'as').selectOption('temperatuur');
+    await page.getByText('Meetwaarden van de grafiek',{exact:true}).click();
+    await page.getByRole('columnheader',{name:'Netto referentie'}).waitFor();
+    const oud = await caption(page);
+    await veld(page,'temperatuur').fill('45');
+    assert.notEqual(await caption(page),oud);
+    await veld(page,'licht').fill('0');
+    await wacht(page,'Licht');
+    await veld(page,'zicht').selectOption('korrel');
+    await page.getByRole('img',{name:/Sterk uitvergrote chloroplast/}).waitFor();
+  } else if (pad.endsWith('temperatuurregeling.html')) {
+    await veld(page,'omgeving').fill('5');
+    await druk(page,'Eén minuut');
+    await wacht(page,'vernauwen');
+    await veld(page,'zicht').selectOption('balans');
+    await page.getByRole('img',{name:/Energiebalans/}).waitFor();
+    await veld(page,'zicht').selectOption('grafiek');
+    await page.getByRole('img',{name:/Kerntemperatuur tijdens/}).waitFor();
+    await druk(page,'Opnieuw');
+    await veld(page,'omgeving').fill('40');
+    await veld(page,'inspanning').fill('300');
+    await druk(page,'Speel af');
+    await wacht(page,'verwijden');
+    await druk(page,'Pauzeren');
+    const meting = await caption(page);
+    await veld(page,'vocht').fill('100');
+    assert.notEqual(await caption(page),meting);
+  } else {
+    await veld(page,'zicht').selectOption('ventilatie');
+    await veld(page,'frequentie').fill('18');
+    await wacht(page,'6,3 L/min');
+    await page.getByText('Diffusie',{exact:true}).click();
+    await veld(page,'dikte').fill('5');
+    await page.getByRole('img',{name:/Partiële druk in het bloed/}).waitFor();
+    const oud = await caption(page);
+    await veld(page,'duur').fill('0.2');
+    assert.notEqual(await caption(page),oud);
+    await page.getByText('Hemoglobine en CO₂',{exact:true}).click();
+    await veld(page,'co2').selectOption('hoog');
+    await wacht(page,'4,3 kPa');
+    await page.getByRole('img',{name:/Hemoglobineverzadiging/}).waitFor();
+  }
+}
+
+async function passen(page,breedte) {
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `Geen overloop bij ${breedte}px op ${page.url()}`);
+}
+
+async function run() {
+  const browser = await chromium.launch({ executablePath:process.env.CHROMIUM || undefined });
+  try {
+    for (const [pad, antwoorden] of labs) {
+      const page = await browser.newPage({ viewport:{width:1280,height:940}, reducedMotion:'reduce' });
+      const fouten = [];
+      page.on('pageerror',fout=>fouten.push(fout.message));
+      page.on('console',bericht=>{ if (bericht.type() === 'error') fouten.push(bericht.text()); });
+      page.on('response',resp=>{ if (resp.status() >= 400) fouten.push(`${resp.status()} ${resp.url()}`); });
+      page.on('request',req=>{ if (!req.url().startsWith(base) && !req.url().startsWith('data:')) fouten.push(req.url()); });
+      await page.goto(base+route+pad);
+      await page.getByRole('heading',{name:/onderzoeken|vinden/i,level:2}).waitFor();
+      assert.equal(await page.getByRole('tab',{selected:true}).innerText(),'Vrij proberen');
+      const terug = page.getByRole('link',{name:/Terug naar Biologie/i});
+      assert.match(await terug.getAttribute('href'),/#vak-biologie/);
+      await passen(page,1280);
+      await page.addScriptTag({path:path.resolve(__dirname,'../../tools/vendor/axe.min.js')});
+      const toegankelijkheid = await page.evaluate(async () => {
+        const {violations} = await axe.run({runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']}});
+        return violations.filter(v=>['serious','critical'].includes(v.impact)).map(v=>({id:v.id, nodes:v.nodes.map(n=>n.target)}));
+      });
+      assert.deepEqual(toegankelijkheid,[]);
+      if (process.env.BIOLAB_CAPTURES) {
+        await page.locator('#proef-stadium').screenshot({path:`${process.env.BIOLAB_CAPTURES}/${pad.split('/').at(-1)}.png`});
+        await page.screenshot({path:`${process.env.BIOLAB_CAPTURES}/breed-${pad.split('/').at(-1)}.png`});
+      }
+      await meet(page,pad);
+      const vrij = await caption(page);
+      await page.getByRole('tab',{name:'Vrij proberen'}).focus();
+      await page.keyboard.press('ArrowRight');
+      await page.getByRole('heading',{name:'Stap voor stap'}).waitFor();
+      await druk(page,'Volgende →');
+      await page.getByText('Stap 2 van 3',{exact:true}).waitFor();
+      await veld(page,'les').selectOption('1');
+      await page.getByText('Stap 1 van 3',{exact:true}).waitFor();
+      await tab(page,'Vrij proberen');
+      assert.equal(await caption(page),vrij);
+
+      await page.setViewportSize({width:390,height:844});
+      await passen(page,390);
+      if (process.env.BIOLAB_CAPTURES) await page.screenshot({path:`${process.env.BIOLAB_CAPTURES}/smal-${pad.split('/').at(-1)}.png`,fullPage:true});
+      await tab(page,'Oefenen');
+      await druk(page,'Start');
+      assert.equal(await page.locator('#proef-stadium svg').count(),0);
+      await druk(page,'Controleer');
+      await page.getByText('Kies eerst een antwoord.').waitFor();
+      await page.getByRole('radio').nth((antwoorden[0]+1)%3).check();
+      await druk(page,'Controleer');
+      await page.getByText('Nog niet goed.',{exact:false}).waitFor();
+      await page.reload();
+      await page.getByText('Nog niet goed.',{exact:false}).waitFor();
+      for (const [i, antwoord] of antwoorden.entries()) {
+        await page.getByRole('radio').nth(antwoord).focus();
+        await page.keyboard.press('Space');
+        await page.getByRole('button',{name:'Controleer',exact:true}).focus();
+        await page.keyboard.press('Enter');
+        await page.getByText('Goed!',{exact:true}).waitFor();
+        await druk(page,i===antwoorden.length-1 ? 'Bekijk je resultaat' : 'Volgende vraag →');
+      }
+      await page.getByText('5 van 6 in één keer goed.',{exact:true}).waitFor();
+      await page.setViewportSize({width:320,height:750});
+      await passen(page,320);
+      await tab(page,'Vrij proberen');
+      await passen(page,320);
+      await page.reload();
+      assert.equal(await caption(page),vrij);
+      assert.deepEqual(fouten,[]);
+      console.log(`✓ ${pad} · 1280/390/320 px, modelbediening, uitleg, oefenronde, toetsenbord, hervatten`);
+      await page.close();
+    }
+
+    const page = await browser.newPage();
+    await page.addInitScript(() => Object.defineProperty(window,'localStorage',{get(){throw new Error('opslag geblokkeerd');}}));
+    await page.goto(base+route+'ademhaling/ademhalingslab.html');
+    for (const naam of ['Strotklepje','Strottenhoofd']) {
+      await page.getByRole('button',{name:naam,exact:true}).first().click();
+      await page.locator('#s-info').getByRole('heading',{name:naam,exact:true}).waitFor();
+    }
+    await druk(page,'3D-luchtwegen');
+    await page.locator('#stagelw canvas').waitFor();
+    console.log('✓ Ademhaling · anatomische klikvlakken en 3D-luchtwegen');
+    await page.goto(base+route+'cellen/cellenlab.html');
+    await druk(page,'Door de microscoop');
+    assert.equal(await page.locator('#k-prep').isVisible(),true);
+    console.log('✓ Cellen · virtuele microscoop');
+    for (const [oud,labels] of [
+      ['cellen/cellenlab.html',['Osmoselab','Fotosyntheselab']],
+      ['ademhaling/ademhalingslab.html',['Temperatuurregeling','Ademhaling vwo']]
+    ]) {
+      for (const label of labels) {
+        await page.goto(base+route+oud);
+        await page.getByRole('link',{name:label,exact:true}).click();
+        await page.getByRole('tab',{name:'Vrij proberen',selected:true}).waitFor();
+        await page.locator('#proef-caption p').waitFor();
+        await tab(page,'Oefenen');
+        await druk(page,'Start');
+        await page.getByRole('radio').first().waitFor();
+        console.log(`✓ ${label} · route vanuit bestaand lab, bediening zonder opslag`);
+      }
+    }
+  } finally { await browser.close(); }
+}
+
+run().catch(fout=>{ console.error(fout); process.exitCode = 1; });
