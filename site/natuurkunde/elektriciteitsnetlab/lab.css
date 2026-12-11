@@ -1,0 +1,58 @@
+.net-header { padding-bottom: 14px; }
+.net-header .top { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+.net-main { padding-top: 0; }
+[hidden] { display: none !important; }
+.net-picker.pick { margin: 0 0 16px; display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; padding: 10px 14px; }
+.net-picker select { flex: 1 1 220px; }
+.net-picker select, .net-controls select, .net-level select {
+  font: inherit; background: white; color: var(--ink); border: 1px solid var(--ol-veldrand); border-radius: 8px;
+  min-height: 44px; max-width: 100%; padding: 5px 10px;
+}
+.net-learn { margin-bottom: 14px; }
+.net-work { display: grid; gap: 14px; }
+.net-controls { display: grid; gap: 9px; }
+.net-field { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 10px; }
+.net-field select { grid-column: 1 / -1; width: 100%; }
+.net-field output { color: var(--green); font-weight: bold; font-variant-numeric: tabular-nums; }
+.net-field input[type=range] { grid-column: 1 / -1; width: 100%; margin: 0; min-height: 44px; accent-color: var(--green); }
+.net-measures { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); gap: 8px; margin: 0; }
+.net-measures > div { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+.net-measures dt { font-size: .88rem; }
+.net-measures dd { font-weight: bold; font-variant-numeric: tabular-nums; margin: 0; overflow-wrap: anywhere; }
+.net-measures .net-alert dd { color: var(--bad); }
+.net-actions, .net-examples, .net-steps { display: flex; flex-wrap: wrap; gap: 8px; }
+.net-examples [aria-pressed=true], .net-steps [aria-current=step] {
+  background: var(--wash); color: var(--green); border-color: var(--green);
+}
+.net-steps { margin-block: 10px; }
+.net-steps button { min-width: 44px; }
+.net-step-text { background: var(--wash); border-radius: 8px; padding: 10px 13px; margin-block: 11px; }
+.net-step-text h3 { margin-top: 0; }
+.net-step-text p { margin-bottom: 0; }
+.net-scenetop { margin-bottom: 8px; }
+.net-scenetop h2 { margin-block: 0; }
+.net-chart > summary { font: 700 1.23rem var(--font-hand); }
+.viewer-card #stage {
+  width: 100%; height: auto; min-height: 0; display: block; position: static;
+  background: linear-gradient(white 20%, var(--paper)); border: 1px solid var(--line); border-radius: 8px;
+}
+#scene, #chart { display: block; width: 100%; height: auto; }
+.net-visual-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .8rem; padding: 4px 8px; font-size: .86rem; }
+.net-visual-bar button { padding: 4px 12px; }
+.viewer-card .caption { margin-top: 8px; padding: 8px 0; text-align: left; }
+.net-chart { padding-top: 8px; }
+.net-legend { display: flex; flex-wrap: wrap; gap: 2px 12px; padding: 0; list-style: none; font-size: .85rem; margin: 0; }
+.net-legend span { display: inline-block; vertical-align: middle; width: 1.15rem; border-top: 3px solid; margin-right: .25rem; }
+.net-chart summary, .net-teacher summary { min-height: 44px; align-content: center; cursor: pointer; }
+.net-table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: .85rem; }
+.net-table th, .net-table td { text-align: right; overflow-wrap: anywhere; border-bottom: 1px solid var(--line); padding: 4px; }
+.net-table caption { text-align: left; }
+.net-teacher { margin-top: 16px; overflow-wrap: anywhere; }
+.net-level { display: grid; gap: 4px; margin-bottom: 12px; }
+.net-answer { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.net-answer input { min-height: 44px; width: 8rem; font: inherit; border: 1px solid var(--ol-veldrand); border-radius: 8px; padding: 5px 8px; }
+.net-hint { margin: 8px 0; }
+.net-score { color: var(--green); font-weight: bold; }
+@media (max-width: 879px) {
+  .layout .viewer-card { order: -1; position: relative; top: auto; }
+}
