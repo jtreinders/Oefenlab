@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Installatietechnieklab</title>
+<link rel="canonical" href="https://jtreinders.nl/techniek/installatietechnieklab/index.html">
+<meta name="description" content="Onderzoek met doorsneden en metingen hoe cv-ketels, warmtewisselaars, warmtenetten, zonneboilers en airco's werken.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="stylesheet" href="lab.css">
+</head>
+<body data-vak="techniek">
+<div class="wrap">
+  <header class="top">
+    <h1 class="logo">Installatietechnieklab <small>Warmte in gebouwen</small></h1>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" id="tab-oefenen" role="tab" data-mode="oefenen" aria-controls="werkblad">Oefenen</button>
+      <button type="button" id="tab-vrij" role="tab" data-mode="vrij" aria-controls="werkblad">Vrij proberen</button>
+      <button type="button" id="tab-uitleg" role="tab" data-mode="uitleg" aria-controls="werkblad">Uitleg</button>
+    </nav>
+  </header>
+
+  <nav class="installaties card" aria-label="Modules" id="modules"></nav>
+
+  <main class="layout">
+    <section class="left" id="werkblad" role="tabpanel"></section>
+    <section class="viewer-card" aria-label="Beeld en grafiek">
+      <div class="vbar beeldkop">
+        <h2 id="beeldtitel"></h2>
+        <div class="seg" id="views" aria-label="Weergave">
+          <button type="button" data-view="diagram" aria-pressed="true">Doorsnede</button>
+          <button type="button" data-view="chart" aria-pressed="false">Grafiek</button>
+        </div>
+      </div>
+      <div id="beeld">
+        <div id="stage">
+          <svg id="doorsnede" viewBox="0 0 560 310" role="img"></svg>
+        </div>
+        <div class="legend"><span class="temperatuurbalk" aria-hidden="true"></span> Koeler → warmer <span>› Pijlen tonen de stroomrichting</span></div>
+        <p id="bijschrift" class="caption" aria-live="polite"></p>
+      </div>
+      <div id="grafiek" hidden></div>
+      <div id="oefenbeeld" class="caption" hidden></div>
+      <div id="transport" class="vbar">
+        <button class="btn" type="button" id="play">Pauzeren</button>
+        <button class="btn sec" type="button" id="advance">Stap +10 s</button>
+        <button class="btn sec" type="button" id="reset">Opnieuw</button>
+        <span id="time" aria-live="off"></span>
+      </div>
+    </section>
+  </main>
+
+  <details class="card docent">
+    <summary>Voor de docent</summary>
+    <p>Laat vmbo-leerlingen eerst de stroomrichting volgen en één verandering voorspellen. Laat mbo-leerlingen met meetwaarden een energiebalans of een diagnose onderbouwen. Gebruik bij hbo de modelvergelijkingen en bespreek welke aannames de uitkomst bepalen.</p>
+    <p id="modelgrens"></p>
+    <p>Diagnose gebruikt fictieve metingen. Werk aan echte installaties hoort bij bevoegde vakmensen.</p>
+    <ul>
+      <li><a href="https://www.gov.uk/government/publications/boiler-plus-initial-policy-review">Boiler Plus, Britse overheid</a> (cv en condensatie)</li>
+      <li><a href="https://openlibrary.org/works/OL2620669W/Fundamentals_of_heat_and_mass_transfer">Bergman e.a., Fundamentals of Heat and Mass Transfer</a> (ε-NTU en leidingverlies)</li>
+      <li><a href="https://energy.ec.europa.eu/topics/energy-efficiency/heating-and-cooling/district-heating-and-cooling_en">Europese Commissie, District Heating and Cooling</a> (warmtenetten)</li>
+      <li><a href="https://www.energy.gov/energysaver/solar-water-heaters">U.S. Department of Energy, Solar Water Heaters</a> (collector en voorraadvat)</li>
+      <li><a href="../warmtepomplab/">Warmtepomp en koelkast</a> (bestaande koelkringloop en Carnotgrens)</li>
+      <li><a href="../stoomlab/">Stoom en warmte</a> (warmte, faseverandering en arbeid)</li>
+      <li><a href="../regeltechnieklab/#temperatuur/vrij">Regeltechnieklab</a> (instellen en vergelijken van regelaars)</li>
+    </ul>
+  </details>
+</div>
+<noscript>Schakel JavaScript in om de installaties te bedienen.</noscript>
+<script type="module" src="app.js"></script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>
