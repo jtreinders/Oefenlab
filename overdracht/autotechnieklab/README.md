@@ -10,7 +10,7 @@ Cluster H van [#1290](https://github.com/jtreinders/Oefenlab/issues/1290), voor 
 
 ## Voorstel voor het technische ideeënregister
 
-De status **gerealiseerd in cluster-PR** hoort bij de vermelde onderwijssimulatie. Op de startpagina past na registratie het kwaliteitslabel **In ontwikkeling**.
+De status **gerealiseerd in [PR #1298](https://github.com/jtreinders/Oefenlab/pull/1298)** hoort bij de vermelde onderwijssimulatie. Op de startpagina past na registratie het kwaliteitslabel **In ontwikkeling**.
 
 | ID | Status en ingang |
 | --- | --- |
