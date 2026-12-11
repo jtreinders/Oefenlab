@@ -1,6 +1,6 @@
 # Cluster A · Platentektonieklab en Waterbouwlab
 
-Werkpakket A van [#1290](https://github.com/jtreinders/Oefenlab/issues/1290) op `codex/platentektoniek-waterbouw`. Bouw gestart op `0380c199` en bijgewerkt naar `4acddb3c` voor de model- en browserproeven. Beide labs staan op **in ontwikkeling**, wachtend op integratie. PR **PR_NUMMER**.
+Werkpakket A van [#1290](https://github.com/jtreinders/Oefenlab/issues/1290) op `codex/platentektoniek-waterbouw`. Bouw gestart op `0380c199` en bijgewerkt naar `4acddb3c` voor de model- en browserproeven. Beide labs staan op **in ontwikkeling**, wachtend op integratie. Zie [PR #1300](https://github.com/jtreinders/Oefenlab/pull/1300).
 
 ## Inventarisatie en status
 
