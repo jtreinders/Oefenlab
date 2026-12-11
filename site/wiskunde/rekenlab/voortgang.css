@@ -1,0 +1,10 @@
+#domains {
+ display: grid;
+ grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+ gap: .75rem;
+ align-items: start;
+}
+#domains .ol-card { margin: 0; min-width: 0; }
+#domains summary { cursor: pointer; min-height: 44px; align-content: center; font-weight: 700; }
+#advice:empty, #recent:empty, #read-status:empty { display: none; }
+#domains summary span { display: block; font-weight: normal; color: var(--ol-soft); }
