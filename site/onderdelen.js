@@ -173,6 +173,14 @@ window.VAKKEN = [
    --------------------------------------------------------------------- */
 window.ONDERDELEN = [
   {
+    vak: "natuurkunde", onderwerp: "materie",
+    titel: "Warmte", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Verwarm stoffen en zie de deeltjes sneller gaan. Geleiding, stroming, straling en Q = m · c · ΔT.", zoektekst: "Verwarm stoffen en zie de deeltjes sneller bewegen. Oefen temperatuur en warmte, geleiding, stroming, straling en isoleren, soortelijke warmte, Q = m · c · ΔT, Q op = Q af, smelten en koken. Voor havo/vwo ook smeltwarmte, warmtestroom door een muur en de stookwaarde van aardgas.",
+    plaatje: "img/warmtelab.jpg",
+    bestand: "natuurkunde/warmtelab/index.html"
+  },
+  {
     vak: "natuurkunde", onderwerp: "quantum",
     titel: "Quantummechanica", schooltype: "havo/vwo", bouw: "bovenbouw",
     soort: "Lab",
