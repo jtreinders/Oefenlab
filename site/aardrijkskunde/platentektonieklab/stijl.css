@@ -1,0 +1,91 @@
+:root { color-scheme: light; }
+[hidden] { display: none !important; }
+#werkblad, #beeld, .pick, .velden > div { min-width: 0; }
+#stage { height: auto; min-height: 0; touch-action: auto; background: #eef5f7; border-bottom: 1px solid var(--line); }
+#stage svg { height: auto; }
+#stage text { font-family: inherit; }
+.viewer-card h2 { font-size: 1.28rem; margin: 0; }
+#bijschrift { margin: 0; padding: 9px 14px; font-size: .88rem; text-align: left; }
+#meting { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); margin: 0; }
+#meting div { padding: 7px 12px; border-top: 1px solid var(--line); }
+#meting dt { color: var(--muted); font-size: .84rem; }
+#meting dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+.vbar { gap: 6px; flex-wrap: wrap; }
+.vbar button, .wex button, .wdots button, .scenario button { min-height: 44px; min-width: 44px; }
+.scenario { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 6px; }
+.scenario label { grid-column: 1/-1; }
+.pick { margin: 0; }
+.pick p { margin: .25rem 0 .65rem; }
+select { font: inherit; color: var(--ink); background: white; border: 1px solid var(--ol-veldrand); border-radius: 8px; padding: 6px 8px; min-height: 44px; width: 100%; }
+.velden { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 10px 14px; }
+.velden label { display: block; font-weight: 700; }
+.velden output { display: block; color: var(--vak); font-variant-numeric: tabular-nums; }
+.velden input[type=range] { width: 100%; min-height: 44px; margin: 0; accent-color: var(--vak); }
+.actions, .antwoordknoppen { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+.actions button { flex: 1 1 135px; }
+.limit { font-size: .9rem; color: var(--muted); }
+.kop { align-items: flex-start; }
+details.info summary { min-width: 44px; min-height: 44px; }
+.wdots { flex-wrap: wrap; }
+.wdots button::before { content: none; }
+.wdots button { border-radius: 999px; background: white; color: var(--ink); border: 1px solid var(--ol-veldrand); font: inherit; }
+.wdots button[aria-current=step] { background: var(--vak); color: white; }
+.walk .wstep { min-height: 0; }
+.levels { list-style: none; padding: 0; margin: 0; }
+.levels li { display: grid; grid-template-columns: auto 1fr auto; align-items: start; gap: 10px; border-top: 1px solid var(--line); padding: 14px 0; }
+.levels p { margin: 0; }
+.answer { display: flex; gap: 9px; align-items: center; min-height: 44px; padding: 5px 8px; margin: 4px 0; border: 1px solid var(--ol-veldrand); border-radius: 8px; cursor: pointer; }
+.answer:has(:checked) { background: var(--wash); border-color: var(--vak); }
+.answer input { width: 19px; height: 19px; flex-shrink: 0; accent-color: var(--vak); }
+h2[tabindex="-1"]:focus-visible { outline-offset: 4px; }
+@media (max-width: 880px) {
+  #beeld { position: relative; }
+  #stage svg { max-height: 245px; }
+}
+@media (max-width: 520px) {
+  .levels li { grid-template-columns: auto 1fr; }
+  .levels button { grid-column: 2; justify-self: start; }
+  #stage svg { max-height: none; }
+  #meting { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.kaartpaneel { padding: 8px 12px 0; background: #f5faf9; }
+.kaartvak { position: relative; }
+#kaart { display: block; width: 100%; }
+.kaartlabels text { paint-order: stroke; stroke: #f4f4e8; stroke-width: 2.8px; stroke-linejoin: round; }
+#kaartkeuzes { position: absolute; inset: 0; pointer-events: none; }
+.kaartpunt {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.kaartpunt span {
+  display: grid;
+  place-items: center;
+  min-width: 25px;
+  height: 25px;
+  padding: 0 3px;
+  border-radius: 999px;
+  border: 1.5px solid var(--vak);
+  color: var(--vak);
+  background: #fffaf0;
+  font-weight: 700;
+}
+.kaartpunt[aria-pressed=true] span { background: var(--vak); color: white; outline: 2px solid white; }
+#kaartstatus { margin: 4px 0 7px; color: var(--vak); font-weight: 700; font-size: .88rem; }
+@media (max-width: 520px) {
+  .kaartlabels text { font-size: 19px; }
+  .kaartpunt span { min-width: 21px; height: 21px; font-size: .75rem; }
+}
+
+.model-link { display: none; }
+@media (max-width: 880px) {
+  .model-link { display: inline-flex; align-items: center; min-height: 44px; margin-top: 9px; }
+}
