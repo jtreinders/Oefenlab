@@ -1,7 +1,7 @@
 import {evidenceLabels, progressReport} from './voortgang.mjs';
 
 const $ = id => document.getElementById(id);
-const exerciseLink = id => `index.html?tab=oefenen&vaardigheid=${encodeURIComponent(id)}`;
+const exerciseLink = id => `index.html?tab=oefenen&vaardigheid=${encodeURIComponent(id)}&advies=1`;
 const date = new Intl.DateTimeFormat('nl-NL', {dateStyle:'medium', timeStyle:'short'});
 
 function append(tag, parent, text) {

@@ -1,11 +1,11 @@
 // Gegenereerd door bronnen/rekenlab/bouw-browser.py; wijzig de .mjs-bron.
 // De UI ontvangt uitsluitend publicQuestion en beoordelingen, geen antwoordmodel.
 import {recover} from './recovery.js';
-import {Practice} from './session.js';
+import {LearningPractice} from './leerroute.js';
 import {generate,publicQuestion} from './generators.js';
 import {check} from './check.js';
 import {learnerHint,questionHint} from './language.js';
-let practice=new Practice();
+let practice=new LearningPractice();
 self.onmessage=({data:{id,method,args=[]}})=>{
  try{
   let value;
