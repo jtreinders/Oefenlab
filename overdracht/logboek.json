@@ -5885,14 +5885,16 @@
     "onderdeel": null,
     "url": null,
     "type": "nieuw",
-    "prs": [],
+    "prs": [
+      1286
+    ],
     "status": "concept",
     "publicatiebewijs": null,
     "bewijsbestanden": [
-      "site/natuurkunde/dichtheid/index.html",
-      "site/natuurkunde/dichtheid/kern.js",
-      "site/proefjes/proefjes.js",
-      "site/img/dichtheid.jpg"
+      "natuurkunde/dichtheid/index.html",
+      "natuurkunde/dichtheid/kern.js",
+      "proefjes/proefjes.js",
+      "img/dichtheid.jpg"
     ]
   }
 ]
