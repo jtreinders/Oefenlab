@@ -5874,5 +5874,25 @@
       "scheikunde/schoonmaak/recepten.js",
       "scheikunde/schoonmaak/kern.js"
     ]
+  },
+  {
+    "id": "dichtheid-instap",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Dichtheid, vanaf groep 7",
+    "omschrijving": "Groot of zwaar? Vergelijk blokken op een weegschaal, kijk naar de deeltjes, reken uit wat één kubusje weegt, laat blokken drijven of zinken en bouw een laagjestoren. Met een nieuw proefje: de laagjestoren.",
+    "vak": "scheikunde",
+    "lab": "natuurkunde/dichtheid/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "site/natuurkunde/dichtheid/index.html",
+      "site/natuurkunde/dichtheid/kern.js",
+      "site/proefjes/proefjes.js",
+      "site/img/dichtheid.jpg"
+    ]
   }
 ]
