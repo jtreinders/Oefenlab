@@ -1,6 +1,6 @@
 # Geschiedenis · ontwikkelronde cluster B
 
-Werkplan [#1290](https://github.com/jtreinders/Oefenlab/issues/1290), cluster B. Branch [codex/geschiedenis-ontwikkelronde](https://github.com/jtreinders/Oefenlab/compare/main...codex/geschiedenis-ontwikkelronde).
+Werkplan [#1290](https://github.com/jtreinders/Oefenlab/issues/1290), cluster B. Ontwikkel-PR [#1295](https://github.com/jtreinders/Oefenlab/pull/1295). Branch [codex/geschiedenis-ontwikkelronde](https://github.com/jtreinders/Oefenlab/compare/main...codex/geschiedenis-ontwikkelronde).
 
 | Idee en werkissue | Status in deze PR | Directe route | Inhoudelijke vervolgstap |
 | --- | --- | --- | --- |
@@ -56,7 +56,7 @@ Voeg deze drie blokken toe aan `window.ONDERDELEN`. Verplaats de bijgeleverde te
 
 - Voeg `geschiedenis: 'Geschiedenis'` toe aan de namenlijst in `site/terug.js`. De teruglink verwijst al naar `index.html#vak-geschiedenis`. Tot registratie gebruikt hij het opschrift *Terug naar alle vakken*.
 - Draai na registratie `python3 tools/vindbaarheid_site.py` en `python3 tools/over_onderdeel.py` voor de canonical, sitemap en de blokken *Over dit onderdeel*. Neem de gegenereerde wijzigingen mee in de integratie-PR.
-- Voeg de drie regels uit [logboek-voorstel.json](logboek-voorstel.json) toe aan `overdracht/logboek.json`. Vul `prs` aan met het nummer van de ontwikkel-PR en de integratie-PR. Laat de status op `concept` tot de live controle volgens het reguliere proces.
+- Voeg de drie regels uit [logboek-voorstel.json](logboek-voorstel.json) toe aan `overdracht/logboek.json`. Voeg het nummer van de integratie-PR toe aan `prs`; de ontwikkel-PR staat er al in. Laat de status op `concept` tot de live controle volgens het reguliere proces.
 - Neem de gerealiseerde status, paden en PR over voor I-015, I-016 en I-017. De bijbehorende issues volgen de afronding door de integrator. Het techniekregister heeft voor dit cluster geen statuswijzigingen.
 
 ## Gerichte controle
