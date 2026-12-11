@@ -173,6 +173,14 @@ window.VAKKEN = [
    --------------------------------------------------------------------- */
 window.ONDERDELEN = [
   {
+    vak: "natuurkunde", onderwerp: "materie",
+    titel: "Warmte", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Verwarm stoffen en zie de deeltjes sneller gaan. Geleiding, stroming, straling en Q = m · c · ΔT.", zoektekst: "Verwarm stoffen en zie de deeltjes sneller bewegen. Oefen temperatuur en warmte, geleiding, stroming, straling en isoleren, soortelijke warmte, Q = m · c · ΔT, Q op = Q af, smelten en koken. Voor havo/vwo ook smeltwarmte, warmtestroom door een muur en de stookwaarde van aardgas.",
+    plaatje: "img/warmtelab.jpg",
+    bestand: "natuurkunde/warmtelab/index.html"
+  },
+  {
     vak: "natuurkunde", onderwerp: "quantum",
     titel: "Quantummechanica", schooltype: "havo/vwo", bouw: "bovenbouw",
     soort: "Lab",
@@ -1381,6 +1389,14 @@ window.ONDERDELEN = [
     tekst: "Onderzoek hoe kracht en oppervlakte de druk veranderen en reken druk uit.", zoektekst: "Onderzoek hoe kracht en contactoppervlakte de druk veranderen. Oefen met druk berekenen en eenheden omrekenen.",
     plaatje: "img/druk.jpg",
     bestand: "natuurkunde/druk.html"
+  },
+  {
+    vak: "natuurkunde", onderwerp: "krachten",
+    titel: "Drijven en zinken", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Laat blokken los in water en kijk of ze drijven of zinken. Reken met dichtheid en waterdruk.", zoektekst: "Laat blokken los in water, zeewater of spiritus en kijk of ze drijven, zweven of zinken. Bedien een duikboot met een ballasttank. Reken met dichtheid, vloeistofdruk op diepte en de kracht van water op een duikbril. Voor havo/vwo ook de opwaartse kracht (wet van Archimedes) met een krachtmeter.",
+    plaatje: "img/drijvenlab.jpg",
+    bestand: "natuurkunde/drijvenlab/index.html"
   },
   {
     vak: "natuurkunde", onderwerp: "licht",
