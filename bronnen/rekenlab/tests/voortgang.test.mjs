@@ -8,7 +8,8 @@ const answer = (fields={}) => ({
 
 test('leeg lokaal profiel heeft geen onderzochte vaardigheden of persoonlijk advies', () => {
  const report = progressReport();
- assert.equal(report.domains.length, 7);
+ assert.deepEqual(report.domains.map(domain => domain.id), ['G','V','M','C']);
+ assert.equal(report.domains.reduce((total, domain) => total + domain.total, 0), 169);
  assert.ok(report.domains.every(domain => domain.investigated === 0 && domain.unknown === domain.total));
  assert.deepEqual(report.recent, []);
  assert.deepEqual(report.suggestions, []);
@@ -41,9 +42,9 @@ test('genoeg bewijs vereist zelfstandig juiste unieke inhoud en verschillende so
 test('advies gebruikt bestaande voorvaardigheid zonder die als tekort te tellen', () => {
  const learner = {skills:{'b.simplify':{history:[answer({correct:false, candidate:'not-simplified'})]}}};
  const report = progressReport(learner);
- const b = report.domains.find(domain => domain.id === 'B');
- assert.equal(b.investigated, 1);
- assert.equal(b.practice, 1);
+ const getallen = report.domains.find(domain => domain.id === 'G');
+ assert.equal(getallen.investigated, 1);
+ assert.equal(getallen.practice, 1);
  assert.deepEqual(report.suggestions.map(row => row.id), ['b.equivalent', 'b.simplify']);
  assert.ok(report.suggestions[0].preparationFor);
  assert.ok(!JSON.stringify(report).includes('oud:q1'));

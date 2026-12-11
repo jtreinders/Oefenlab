@@ -1,6 +1,15 @@
 // Gegenereerd door bronnen/rekenlab/bouw-browser.py; wijzig de .mjs-bron.
 import {firstAttempts} from './diagnostiek.js';
-import {modules, prerequisiteFor, skills} from './skills.js';
+import {prerequisiteFor, skills} from './skills.js';
+
+// De keuzemodules volgen het oefenscherm. Het overzicht groepeert ze
+// onder de vier rekendomeinen van de vaardighedenbank.
+const domains = [
+ {id:'G', label:'Getallen', modules:['A','B','G','D']},
+ {id:'V', label:'Verhoudingen', modules:['V']},
+ {id:'M', label:'Meten en meetkunde', modules:['M']},
+ {id:'C', label:'Verbanden', modules:['C']},
+];
 
 export const indication = 'Dit overzicht helpt je kiezen wat je kunt oefenen. Het geeft geen cijfer of bewijs van een officieel rekenniveau.';
 export const evidenceLabels = {
@@ -51,8 +60,8 @@ export function progressReport(learner) {
  }
  return {
   indication,
-  domains:Object.entries(modules).map(([id, label]) => {
-   const group = entries.filter(entry => entry.module === id);
+  domains:domains.map(({id, label, modules}) => {
+   const group = entries.filter(entry => modules.includes(entry.module));
    const investigated = group.filter(entry => entry.answers);
    return {
     id, label, total:group.length, investigated:investigated.length,
