@@ -1,4 +1,5 @@
 // Beide generatorversies en de ongewijzigde G1-regressies worden in CI gedraaid.
+import "./diagnostiek.test.mjs";
 import './extern.test.mjs';
 import './legacy-model.test.mjs';
 import './g1-regressions.test.mjs';
