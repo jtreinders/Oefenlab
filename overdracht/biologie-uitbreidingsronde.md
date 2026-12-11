@@ -51,7 +51,7 @@ Voeg twee tegels toe onder Biologie → Cellen. Beide zijn direct bereikbaar van
 }
 ```
 
-Voeg bij de bestaande tegel *Ademhaling* in `zoektekst` toe: “Met temperatuurregeling en vwo-verdieping over ventilatie, diffusie, partiële druk en hemoglobine.” Zet `bouw` op `"beide"` als ook de bovenbouw via het filter de verdieping moet kunnen vinden. De twee verdiepingen vallen binnen de bestaande tegel. Neem de vier routes bij de centrale sitemap-integratie mee.
+Voeg bij de bestaande tegel *Ademhaling* in `zoektekst` toe: “Met temperatuurregeling en vwo-verdieping over ventilatie, diffusie, partiële druk en hemoglobine.” Zet `bouw` op `"beide"` als ook de bovenbouw via het filter de verdieping moet kunnen vinden. De twee verdiepingen vallen binnen de bestaande tegel. Voeg bij de centrale sitemap-integratie de vier routes met hun canonical toe. De vindbaarheidscontrole verwacht sitemap en canonical samen.
 
 ## Gerichte controles
 
