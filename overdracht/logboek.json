@@ -5793,5 +5793,25 @@
       "natuurkunde/lenzenlab/index.html",
       "natuurkunde/lenzenlab/kern.js"
     ]
+  },
+  {
+    "id": "energielab-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw in Natuurkunde: Energie en vermogen",
+    "omschrijving": "Zet apparaten in huis aan en zie de kWh-meter lopen. Reken met vermogen, energie in kWh en joule, energiekosten, P = U × I en rendement, met energiestroomdiagrammen en een groep van 16 A.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/energielab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1280
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/energielab/index.html",
+      "natuurkunde/energielab/kern.js"
+    ]
   }
 ]
