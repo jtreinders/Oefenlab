@@ -1,0 +1,272 @@
+// Rekenkern van het lab Warmte (natuurkunde/NaSk 1).
+// Opwarmen (Q = m · c · ΔT), warmte uitwisselen (Q_op = Q_af), warmtetransport en isoleren,
+// smelten (havo/vwo: Q_s = r_s · m), warmtestroom (havo: P = λ · A · ΔT / d) en verbranden (havo/vwo: E_ch = r_V · V).
+// Binaswaarden zoals in Rekenen met formules. Geen DOM: getest met node (bronnen/tests/warmtelab.test.mjs).
+
+/* ---------- niveaus en schrijfwijze ---------- */
+export const NIVEAUS=[
+  {id:'bb',naam:'basis',rang:0},
+  {id:'kb',naam:'kader',rang:1},
+  {id:'gt',naam:'gl/tl',rang:2},
+  {id:'hv',naam:'havo/vwo',rang:3},
+];
+const rang=id=>(NIVEAUS.find(n=>n.id===id)||NIVEAUS[2]).rang;
+export const vanaf=(nv,min)=>rang(nv)>=rang(min);
+const HV=nv=>nv==='hv';
+// De vmbo-basis-Binas heeft geen warmteformule. Kgt (tabel 10 nr. 1) en havo/vwo (35C4) wel.
+export function formule(soort,nv){
+  return {
+    warmte:HV(nv)?'Q = c · m · ΔT':'Q = m · c · (T<sub>e</sub> − T<sub>b</sub>)',
+    warmteTekst:HV(nv)?'Q = c · m · ΔT':'Q = m · c · (Te − Tb)',
+    balans:'Q<sub>op</sub> = Q<sub>af</sub>',
+    smelten:'Q<sub>s</sub> = r<sub>s</sub> · m',
+    warmtestroom:'P = λ · A · ΔT / d',
+    chemisch:'E<sub>ch</sub> = r<sub>V</sub> · V',
+  }[soort];
+}
+export const BINAS={warmte:{kb:'tabel 10, nr. 1',gt:'tabel 10, nr. 1',hv:'tabel 35C4'},balans:{kb:'tabel 10, nr. 2',gt:'tabel 10, nr. 2',hv:'tabel 35A4 (E in = E uit)'}};
+
+/* ---------- getallen ---------- */
+export function komma(x,dec){
+  if(!Number.isFinite(x))return '∞';
+  let s;
+  if(dec===undefined){
+    const a=Math.abs(x);
+    if(a!==0&&(a<0.001||a>=1e7)){const e=Math.floor(Math.log10(a)),m=x/10**e;return `${komma(+m.toFixed(2))} · 10${sup(e)}`;}
+    s=a>=1000?String(Math.abs(x-Math.round(x))<1e-9?Math.round(x):+x.toPrecision(4)):String(+x.toPrecision(3));
+  }else s=x.toFixed(dec);
+  const [heel,frac]=s.replace('-','−').split('.');
+  const h=heel.replace(/\B(?=(\d{3})+(?!\d))/g,' ');
+  return frac?`${h},${frac}`:h;
+}
+const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
+const sup=n=>String(n).split('').map(c=>SUP[c]).join('');
+export function leesGetal(t){
+  let s=String(t).trim().replace(/\s+/g,'').replace(/−/g,'-');
+  s=s.replace(/[⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+/g,m=>'^'+m.split('').map(c=>({'⁻':'-','⁰':0,'¹':1,'²':2,'³':3,'⁴':4,'⁵':5,'⁶':6,'⁷':7,'⁸':8,'⁹':9})[c]).join(''));
+  s=s.replace(/(?:[x×·*])10\^?(-?\d+)/i,'e$1');
+  if(/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(s))s=s.replace(/\./g,'');
+  s=s.replace(/,/g,'.');
+  if(!/^[+-]?(\d+\.?\d*|\.\d+)(e[+-]?\d+)?$/i.test(s))return NaN;
+  return Number(s);
+}
+export const klopt=(gegeven,goed,rel=0.02)=>Number.isFinite(gegeven)&&Math.abs(gegeven-goed)<=Math.max(Math.abs(goed)*rel,1e-9);
+
+/* ---------- stofgegevens (zelfde waarden als Rekenen met formules) ---------- */
+// c in J/(g·K) zoals in Binas kgt; havo/vwo: × 1000 in J/(kg·K). Tabelnummers: kgt, havo/vwo.
+export const STOFFEN={
+  water:{c:4.18,kgt:'16',hv:'11',kleur:'#bfdbfe',soort:'vloeistof'},
+  olijfolie:{c:1.65,kgt:'16',hv:'11',kleur:'#fde68a',soort:'vloeistof'},
+  alcohol:{c:2.43,kgt:'16',hv:'11',kleur:'#e0f2fe',soort:'vloeistof'},
+  aluminium:{c:0.88,kgt:'15',hv:'8',kleur:'#cbd5e1',soort:'vast'},
+  koper:{c:0.387,kgt:'15',hv:'8',kleur:'#fdba74',soort:'vast'},
+  ijzer:{c:0.46,kgt:'15',hv:'8',kleur:'#94a3b8',soort:'vast'},
+};
+export function cVan(stof,nv){
+  const s=STOFFEN[stof];
+  return HV(nv)?{w:s.c*1000,e:'J/(kg·K)',tabel:`tabel ${s.hv}`}:{w:s.c,e:'J/(g·K)',tabel:`tabel ${s.kgt}`};
+}
+export const RS_IJS=334e3;                 // J/kg, Binas havo/vwo tabel 11
+export const RV_AARDGAS=32e6;              // J/m³, Gronings aardgas, Binas havo/vwo tabel 28B
+// Warmtegeleidingscoëfficiënt in W/(m·K): in opgaven gegeven (zoals in Rekenen met formules).
+export const WANDEN={glas:{naam:'enkel glas',lw:0.93},baksteen:{naam:'baksteen',lw:0.6},piepschuim:{naam:'piepschuim',lw:0.035}};
+
+/* ---------- natuurkunde ---------- */
+export const warmte=(m,c,dT)=>m*c*dT;
+// Eindtemperatuur bij mengen zonder verlies: m1·c1·(T1−Te) = m2·c2·(Te−T2).
+export const eindTemp=(m1,c1,T1,m2,c2,T2)=>(m1*c1*T1+m2*c2*T2)/(m1*c1+m2*c2);
+export const warmtestroom=(lw,A,dT,d)=>lw*A*dT/d;
+export const smeltwarmte=(m)=>RS_IJS*m;
+// Temperatuur na t seconden verwarmen met vermogen P (W) van massa m (g) met c in J/(g·K). Water kookt bij 100 °C.
+export function opwarmen(P,t,m,c,Tb,kook=Infinity){return Math.min(kook,Tb+P*t/(m*c));}
+// Temperatuur van ijs dat vanaf −20 °C wordt verwarmd (massa m in g, vermogen P in W). Geeft ook de fase.
+export function ijsCurve(P,t,m){
+  const cIJs=2.1,cW=4.18,cDamp=2.0,rs=334,rv=2260;       // J/g(·K); alleen voor de vorm van de grafiek
+  let Q=P*t;const stukken=[['vast',m*cIJs*20,T=>-20+T/(m*cIJs)],['smelten',m*rs,()=>0],['vloeibaar',m*cW*100,T=>T/(m*cW)],['koken',m*rv,()=>100],['gas',Infinity,T=>100+T/(m*cDamp)]];
+  for(const [fase,q,f] of stukken){if(Q<=q)return {T:f(Q),fase};Q-=q;}
+}
+
+/* ---------- warmtetransport ---------- */
+export const TRANSPORT=[
+  {s:'Je houdt een metalen lepel in hete thee. Het handvat wordt warm.',g:'geleiding'},
+  {s:'De verwarming onder het raam warmt de hele kamer op.',g:'stroming'},
+  {s:'Je voelt de warmte van een kampvuur op je gezicht.',g:'straling'},
+  {s:'De zon verwarmt de aarde door de lege ruimte heen.',g:'straling'},
+  {s:'Je pakt een hete pan bij het metalen handvat.',g:'geleiding'},
+  {s:'Warme lucht stijgt op boven een kaars.',g:'stroming'},
+  {s:'Water in een pan op het vuur gaat rondstromen.',g:'stroming'},
+  {s:'Een heteluchtballon vult zich met warme lucht van de brander.',g:'stroming'},
+  {s:'Een strijkijzer maakt je kleding warm.',g:'geleiding'},
+  {s:'Een infraroodlamp houdt de biggetjes warm.',g:'straling'},
+];
+export const GELEIDERS=['koper','aluminium','ijzer','zilver'];
+export const ISOLATOREN=['hout','piepschuim','lucht','wol','plastic','glaswol'];
+
+/* ---------- Oefenen ---------- */
+export const LEVELS=[
+  {id:'begrip',titel:'Temperatuur en warmte',ex:'deeltjes bewegen sneller',desc:'Wat is het verschil tussen temperatuur en warmte?',min:'bb'},
+  {id:'transport',titel:'Warmtetransport',ex:'geleiding · stroming · straling',desc:'Hoe gaat warmte van de ene plek naar de andere? En hoe isoleer je?',min:'bb'},
+  {id:'opwarmen',titel:'Opwarmen',ex:'soortelijke warmte',desc:'Welke stof wordt het snelst warm, en waarom?',min:'bb'},
+  {id:'warmte',titel:'Warmte berekenen',ex:'Q = m · c · (Te − Tb)',desc:'Hoeveel warmte is nodig om iets op te warmen?',min:'kb'},
+  {id:'terug',titel:'Terugrekenen',ex:'eindtemperatuur of massa',desc:'Bereken de eindtemperatuur of de massa.',min:'gt'},
+  {id:'mengen',titel:'Warmte uitwisselen',ex:'Q op = Q af',desc:'Een warm voorwerp geeft warmte aan een koud voorwerp.',min:'kb'},
+  {id:'smelten',titel:'Smelten en koken',ex:'temperatuur blijft gelijk',desc:'Wat gebeurt er met de temperatuur bij smelten en koken?',min:'bb'},
+  {id:'wand',titel:'Warmtestroom en verbranden',ex:'P = λ · A · ΔT / d · E = r · V',desc:'Warmte die door een muur lekt en energie uit aardgas.',min:'hv'},
+  {id:'mix',titel:'Alles door elkaar',ex:'alles van dit lab',desc:'Vragen uit alle onderdelen van jouw niveau.',min:'bb'},
+];
+export const levelsVoor=nv=>LEVELS.filter(l=>vanaf(nv,l.min)).map(l=>l.id==='warmte'&&HV(nv)?{...l,ex:'Q = c · m · ΔT'}:l);
+
+const kies=(r,a)=>a[Math.floor(r()*a.length)];
+const schud=(r,a)=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const tussen=(r,a,b,s)=>a+s*Math.floor(r()*((b-a)/s+1));
+function keuze(r,vraag,goed,fout,extra={}){const o=[goed,...fout.filter((x,i,a)=>x!==goed&&a.indexOf(x)===i)];return {soort:'keuze',vraag,opties:schud(r,o),goed,...extra};}
+function getal(vraag,antwoord,eenheid,extra={}){return {soort:'getal',vraag,antwoord,eenheid,rel:0.02,...extra};}
+const stofNaam=s=>s==='alcohol'?'alcohol':s;
+
+/* 1. Temperatuur en warmte */
+const BEGRIP=[
+  {v:'Wat gebeurt er met de deeltjes als een stof warmer wordt?',g:'Ze bewegen sneller.',f:['Ze worden groter.','Ze bewegen langzamer.'],h:'Temperatuur is een maat voor hoe snel de deeltjes bewegen.',b:{scene:'opwarmen',stof:'water'}},
+  {v:'Wat meet een thermometer?',g:'de temperatuur',f:['de warmte','de energie per seconde'],h:'Temperatuur meet je in °C met een thermometer.',b:{scene:'opwarmen',stof:'water'}},
+  {v:'Een badkuip met water van 40 °C en een kop thee van 80 °C. Waarin zit de meeste warmte (energie)?',g:'in het bad',f:['in de thee','in allebei evenveel'],h:'Warmte hangt ook af van de hoeveelheid stof. Het bad heeft veel meer water.',b:{scene:'opwarmen',stof:'water'}},
+  {v:'Een kop thee van 80 °C staat in een kamer van 20 °C. Wat gebeurt er?',g:'De thee geeft warmte af tot hij 20 °C is.',f:['De kamer geeft kou af aan de thee.','De thee blijft 80 °C.'],h:'Warmte gaat altijd van warm naar koud.',b:{scene:'mengen',m1:200,T1:80,m2:2000,T2:20}},
+  {v:'In welke eenheid meet je warmte (energie)?',g:'joule (J)',f:['graden Celsius (°C)','watt (W)'],h:'Warmte is energie. Energie meet je in joule.',b:{scene:'opwarmen',stof:'water'}},
+  {v:'Hoe bewegen de deeltjes in een vaste stof?',g:'Ze trillen op hun plaats.',f:['Ze bewegen vrij door elkaar.','Ze staan helemaal stil.'],h:'In een vaste stof zitten de deeltjes vast in een rooster, maar ze trillen wel.',b:{scene:'smelten',fase:'vast'}},
+];
+function genBegrip(r,nv){const b=kies(r,BEGRIP);return {tag:'begrip',prompt:b.v,groot:'',beeld:b.b,stappen:[keuze(r,b.v,b.g,b.f,{hint:b.h})],samen:b.g};}
+
+/* 2. Warmtetransport en isoleren */
+function genTransport(r,nv){
+  const soort=kies(r,['situatie','situatie','geleider','isoleren']);
+  if(soort==='situatie'){const t=kies(r,TRANSPORT);
+    return {tag:'warmtetransport',prompt:t.s,groot:'Hoe gaat de warmte hier?',beeld:{scene:'transport',modus:t.g,verberg:true},
+      stappen:[keuze(r,'Welke soort warmtetransport is dit?',t.g,['geleiding','stroming','straling'],
+        {hint:'Geleiding: door een stof heen. Stroming: warme lucht of warm water beweegt mee. Straling: zonder stof, zoals zonlicht.',toon:{verberg:false}})],samen:`${t.s} → ${t.g}`};}
+  if(soort==='geleider'){const g=kies(r,GELEIDERS),is=schud(r,ISOLATOREN).slice(0,2),vraagGoed=r()<.5;
+    return vraagGoed?{tag:'geleiders',prompt:'Een goede warmtegeleider laat warmte snel door.',groot:'Welke stof geleidt warmte het best?',beeld:{scene:'transport',modus:'geleiding'},
+      stappen:[keuze(r,'Welke stof?',g,is,{hint:'Metalen zijn goede warmtegeleiders.'})],samen:`${g} is een goede geleider`}:
+      {tag:'isolatoren',prompt:'Een isolator laat warmte slecht door.',groot:'Welke stof isoleert het best?',beeld:{scene:'transport',modus:'isoleren'},
+      stappen:[keuze(r,'Welke stof?',is[0],[g,schud(r,GELEIDERS.filter(x=>x!==g))[0]],{hint:'Stoffen met veel lucht erin isoleren goed. Metalen niet.'})],samen:`${is[0]} isoleert goed`};}
+  const opties=[['Je legt isolatie in het dak.','Warme lucht stijgt op. Door een slecht geïsoleerd dak gaat veel warmte weg.'],
+    ['Je plaatst dubbel glas.','De luchtlaag tussen de ruiten geleidt slecht.'],['Je vult de spouwmuur met isolatie.','Dan kan de lucht in de spouw niet meer stromen.']];
+  const [goed,uit]=kies(r,opties);
+  return {tag:'isoleren',prompt:'Een huis verliest veel warmte.',groot:'Wat helpt het meest om warmte binnen te houden?',beeld:{scene:'transport',modus:'isoleren'},
+    stappen:[keuze(r,'Welke maatregel helpt?',goed,['Je zet de ramen open.','Je verft de muren zwart aan de binnenkant.'],{hint:uit})],samen:goed};
+}
+
+/* 3. Opwarmen: welke stof wordt het snelst warm? */
+function genOpwarmen(r,nv){
+  const [a,b]=schud(r,Object.keys(STOFFEN)).slice(0,2);
+  const ca=cVan(a,nv),cb=cVan(b,nv),snelst=STOFFEN[a].c<STOFFEN[b].c?a:b;
+  const st=[keuze(r,`Je verwarmt 100 g ${a} en 100 g ${b} even lang met dezelfde brander. Welke wordt het snelst warm?`,stofNaam(snelst),[stofNaam(snelst===a?b:a),'allebei even snel'],
+    {hint:'De stof met de kleinste soortelijke warmte heeft de minste energie nodig per graad.',toon:{toonT:true}})];
+  if(vanaf(nv,'kb'))st.unshift(keuze(r,'Wat zegt de soortelijke warmte c?','Hoeveel energie 1 gram (of 1 kg) nodig heeft om 1 graad warmer te worden.',['Hoe warm een stof kan worden.','Bij welke temperatuur een stof smelt.'],{hint:'Kijk naar de eenheid: J/(g·K) is joule per gram per kelvin.'}));
+  return {tag:'soortelijke warmte',prompt:`Soortelijke warmte: ${a} ${komma(ca.w)} ${ca.e}, ${b} ${komma(cb.w)} ${cb.e}.`,groot:'Wat wordt het snelst warm?',
+    beeld:{scene:'opwarmen',stof:a,stof2:b,vergelijk:true,toonT:false},stappen:st,samen:`${snelst} (kleinste c) wordt het snelst warm`};
+}
+
+/* 4. Warmte berekenen */
+function maakSit(r,nv){
+  const S=kies(r,[
+    {stof:'water',zin:'Je verwarmt water in een waterkoker.',m:[500,1500,250],Tb:[10,20,5],Te:[60,100,10]},
+    {stof:'water',zin:'Je verwarmt soep (je mag rekenen met water) in een pan.',m:[400,1000,100],Tb:[15,20,5],Te:[70,90,10]},
+    {stof:'olijfolie',zin:'Je verwarmt olijfolie in een pan.',m:[200,600,100],Tb:[20,20,5],Te:[120,180,20]},
+    {stof:'aluminium',zin:'Een aluminium pan wordt op het vuur warm.',m:[300,800,100],Tb:[20,20,5],Te:[80,150,10]},
+    {stof:'koper',zin:'Een koperen blok wordt verwarmd.',m:[100,500,100],Tb:[20,20,5],Te:[60,120,20]},
+    {stof:'ijzer',zin:'Een ijzeren hoefijzer wordt in het vuur verwarmd.',m:[200,600,100],Tb:[15,20,5],Te:[200,500,100]},
+    {stof:'alcohol',zin:'Je verwarmt alcohol in een bekerglas.',m:[100,300,50],Tb:[15,20,5],Te:[40,70,10]},
+  ]);
+  return {...S,m:tussen(r,...S.m),Tb:tussen(r,...S.Tb),Te:tussen(r,...S.Te)};
+}
+function genWarmte(r,nv){
+  const S=maakSit(r,nv),c=cVan(S.stof,nv),hv=HV(nv);
+  const m=hv?S.m/1000:S.m,mT=hv?`${komma(m)} kg`:`${komma(m)} g`,dT=S.Te-S.Tb,Q=m*c.w*dT;
+  const st=[
+    getal(`Zoek de soortelijke warmte van ${S.stof} op (in ${c.e}).`,c.w,c.e,{hint:`Binas ${c.tabel}: ${komma(c.w)} ${c.e}.`}),
+    getal(`Hoeveel graden wordt het warmer?`,dT,'°C',{hint:`${hv?'ΔT':'Te − Tb'} = ${S.Te} − ${S.Tb}. Een verschil van 1 °C is ook 1 K.`}),
+    keuze(r,'Welke formule gebruik je?',formule('warmteTekst',nv),hv?['Q = c · m / ΔT','Q = c · ΔT / m']:['Q = m · c / (Te − Tb)','Q = m · (Te − Tb) / c'],{hint:`Binas ${BINAS.warmte[nv]}.`}),
+    getal('Bereken Q in J.',Q,'J',{hint:`Q = ${hv?`${komma(c.w)} · ${komma(m)} · ${dT}`:`${komma(m)} · ${komma(c.w)} · ${dT}`}`,toon:{toonT:true}}),
+  ];
+  return {tag:'Q berekenen',prompt:`${S.zin} Er is ${mT} ${S.stof}. De temperatuur gaat van ${S.Tb} °C naar ${S.Te} °C.`,groot:'Bereken de warmte die nodig is',
+    beeld:{scene:'opwarmen',stof:S.stof,m:S.m,Tb:S.Tb,Te:S.Te,toonT:false},stappen:st,samen:`Q = ${komma(Q)} J`};
+}
+
+/* 5. Terugrekenen: eindtemperatuur of massa */
+function genTerug(r,nv){
+  const S=maakSit(r,nv),c=cVan(S.stof,nv),hv=HV(nv),m=hv?S.m/1000:S.m,dT=S.Te-S.Tb,Q=m*c.w*dT;
+  const Qt=`${komma(Q)} J`;
+  if(r()<.5)return {tag:'eindtemperatuur',prompt:`${S.zin} Er is ${komma(m)} ${hv?'kg':'g'} ${S.stof} van ${S.Tb} °C. Er gaat ${Qt} warmte in.`,groot:'Bereken de eindtemperatuur',
+    beeld:{scene:'opwarmen',stof:S.stof,m:S.m,Tb:S.Tb,Te:S.Te,toonT:false},
+    stappen:[getal(`Soortelijke warmte van ${S.stof} (${c.e}):`,c.w,c.e,{hint:`Binas ${c.tabel}.`}),
+      getal('Bereken de temperatuurstijging in °C.',dT,'°C',{hint:`${hv?'ΔT':'Te − Tb'} = Q / (m · c) = ${komma(Q)} / (${komma(m)} · ${komma(c.w)})`}),
+      getal('Wat is de eindtemperatuur?',S.Te,'°C',{hint:`Tel de stijging op bij ${S.Tb} °C.`,toon:{toonT:true}})],samen:`Te = ${S.Tb} + ${dT} = ${S.Te} °C`};
+  return {tag:'massa',prompt:`${S.zin} De temperatuur gaat van ${S.Tb} °C naar ${S.Te} °C. Daarvoor is ${Qt} nodig.`,groot:`Hoeveel ${S.stof} is het?`,
+    beeld:{scene:'opwarmen',stof:S.stof,m:S.m,Tb:S.Tb,Te:S.Te,toonT:false},
+    stappen:[getal(`Soortelijke warmte van ${S.stof} (${c.e}):`,c.w,c.e,{hint:`Binas ${c.tabel}.`}),
+      getal(`Bereken de massa in ${hv?'kg':'g'}.`,m,hv?'kg':'g',{hint:`m = Q / (c · ${hv?'ΔT':'(Te − Tb)'}) = ${komma(Q)} / (${komma(c.w)} · ${dT})`,toon:{toonT:true}})],samen:`m = ${komma(m)} ${hv?'kg':'g'}`};
+}
+
+/* 6. Warmte uitwisselen: een warm blok in koud water */
+function genMengen(r,nv){
+  const hv=HV(nv);
+  for(;;){
+    const blok=kies(r,['koper','aluminium','ijzer']),cb=cVan(blok,nv),cw=cVan('water',nv);
+    const mb=tussen(r,100,500,50),T1=tussen(r,80,100,10),T2=tussen(r,15,20,5),mw=tussen(r,200,600,100);
+    const Te=eindTemp(mb,STOFFEN[blok].c,T1,mw,STOFFEN.water.c,T2),TeR=Math.round(Te*10)/10;
+    if(TeR-T2<1)continue;
+    const mB=hv?mb/1000:mb,mW=hv?mw/1000:mw,u=hv?'kg':'g';
+    const Qaf=mB*cb.w*(T1-TeR);
+    const mWater=Qaf/(cw.w*(TeR-T2));
+    return {tag:'Q op = Q af',prompt:`Een blok ${blok} van ${komma(mB)} ${u} en ${T1} °C gaat in water van ${T2} °C. De eindtemperatuur is ${komma(TeR)} °C. Er gaat geen warmte verloren.`,groot:'Hoeveel water is het?',
+      beeld:{scene:'mengen',blok,m1:mb,T1,m2:mw,T2,verberg:true},
+      stappen:[getal(`Bereken de warmte die het ${blok} afstaat (J).`,Qaf,'J',{hint:`Q af = m · c · (T begin − T eind) = ${komma(mB)} · ${komma(cb.w)} · (${T1} − ${komma(TeR)}). c van ${blok}: Binas ${cb.tabel}.`}),
+        keuze(r,'Hoeveel warmte neemt het water op?',`ook ${komma(Qaf)} J`,['minder, want water heeft een grote c','meer, want het water is kouder'],{hint:'Zonder verlies geldt Q op = Q af.'}),
+        getal(`Bereken de massa van het water (${u}).`,mWater,u,{rel:0.03,hint:`m = Q / (c · ΔT) = ${komma(Qaf)} / (${komma(cw.w)} · (${komma(TeR)} − ${T2}))`,toon:{verberg:false}})],
+      samen:`Q af = Q op = ${komma(Qaf)} J → ${komma(mWater)} ${u} water`};
+  }
+}
+
+/* 7. Smelten en koken */
+const FASE=[
+  {v:'IJs van −10 °C wordt verwarmd. Wat gebeurt er met de temperatuur terwijl het ijs smelt?',g:'Die blijft 0 °C.',f:['Die stijgt gewoon door.','Die daalt.'],h:'Tijdens het smelten gaat de energie naar het losmaken van de deeltjes, niet naar sneller bewegen.'},
+  {v:'Water kookt in een pan. Het vuur blijft aan. Wat doet de temperatuur van het water?',g:'Die blijft 100 °C.',f:['Die stijgt boven 100 °C.','Die daalt.'],h:'Tijdens het koken blijft de temperatuur gelijk. De energie gaat naar het verdampen.'},
+  {v:'Hoe heet de overgang van vast naar vloeibaar?',g:'smelten',f:['stollen','verdampen'],h:'Vast → vloeibaar is smelten. Vloeibaar → vast is stollen.'},
+  {v:'Wat gebeurt er met de deeltjes als een stof smelt?',g:'Ze komen los uit het rooster en bewegen door elkaar.',f:['Ze worden groter.','Ze verdwijnen.'],h:'In een vloeistof bewegen de deeltjes door elkaar heen.'},
+  {v:'Bij welke temperatuur stolt water?',g:'0 °C',f:['100 °C','−10 °C'],h:'Smeltpunt en stolpunt zijn even hoog.'},
+];
+function genSmelten(r,nv){
+  if(HV(nv)&&r()<.55){
+    const m=kies(r,[0.05,0.2,0.5,2,5]),Q=smeltwarmte(m);
+    return {tag:'smeltwarmte',prompt:`Je hebt ${komma(m)} kg ijs van 0 °C. Het smelt helemaal.`,groot:'Hoeveel energie is daarvoor nodig?',beeld:{scene:'smelten',fase:'smelten'},
+      stappen:[getal('Zoek de soortelijke smeltwarmte van ijs op (J/kg).',RS_IJS,'J/kg',{hint:'Binas tabel 11: 334 · 10³ J/kg.'}),
+        getal('Bereken de energie in J.',Q,'J',{hint:`Q s = r s · m = 334 · 10³ · ${komma(m)} (Binas tabel 35C4, kolom overige)`})],samen:`Q = 334 000 · ${komma(m)} = ${komma(Q)} J`};
+  }
+  const f=kies(r,FASE);
+  return {tag:'faseovergang',prompt:f.v,groot:'',beeld:{scene:'smelten',fase:f.v.includes('kookt')?'koken':'smelten'},stappen:[keuze(r,f.v,f.g,f.f,{hint:f.h})],samen:f.g};
+}
+
+/* 8. Warmtestroom en verbranden (havo/vwo) */
+function genWand(r,nv){
+  if(r()<.55){
+    const w=kies(r,Object.keys(WANDEN)),W=WANDEN[w];
+    const A=w==='glas'?kies(r,[1,1.5,2,3]):w==='baksteen'?kies(r,[8,10,12,15]):kies(r,[2,4,6]);
+    const dmm=w==='glas'?kies(r,[3,4,5,6]):w==='baksteen'?kies(r,[200,250,300]):kies(r,[40,60,80,100]),d=dmm/1000,dT=kies(r,[10,15,20,25]);
+    const P=warmtestroom(W.lw,A,dT,d);
+    return {tag:'warmtestroom',prompt:`Warmte lekt door ${W.naam}: A = ${komma(A)} m², dikte ${komma(dmm)} mm, λ = ${komma(W.lw)} W/(m·K). Binnen is het ${dT} °C warmer dan buiten.`,groot:'Bereken de warmtestroom P',
+      beeld:{scene:'wand',wand:w,A,d,dT,verberg:true},
+      stappen:[getal('Hoe dik is de wand in meter?',d,'m',{hint:'1 mm = 0,001 m.'}),
+        getal('Bereken P in W.',P,'W',{hint:`P = λ · A · ΔT / d = ${komma(W.lw)} · ${komma(A)} · ${dT} / ${komma(d)} (Binas tabel 35C4, alleen havo)`,toon:{verberg:false}})],
+      samen:`P = ${komma(P)} W`};
+  }
+  const V=kies(r,[0.5,1,2,3,5]),E=RV_AARDGAS*V,eta=kies(r,[80,90,95]),nut=E*eta/100;
+  return {tag:'verbranden',prompt:`Een cv-ketel verbrandt ${komma(V)} m³ Gronings aardgas. Het rendement is ${eta}%.`,groot:'Hoeveel warmte gaat naar het water?',beeld:{scene:'opwarmen',stof:'water',ketel:true},
+    stappen:[getal('Zoek de stookwaarde van Gronings aardgas op (J/m³).',RV_AARDGAS,'J/m³',{hint:'Binas tabel 28B: 32 · 10⁶ J/m³.'}),
+      getal('Bereken de chemische energie E ch in J.',E,'J',{hint:`E ch = r V · V = 32 · 10⁶ · ${komma(V)} (Binas tabel 35A4)`}),
+      getal('Hoeveel J warmte gaat naar het water?',nut,'J',{hint:`${eta}% van ${komma(E)} J.`})],samen:`${komma(V)} m³ → ${komma(E)} J → ${komma(nut)} J nuttig`};
+}
+
+const GEN={begrip:genBegrip,transport:genTransport,opwarmen:genOpwarmen,warmte:genWarmte,terug:genTerug,mengen:genMengen,smelten:genSmelten,wand:genWand};
+export function maakVraag(level,nv,r=Math.random){
+  let id=level;
+  if(level==='mix')id=kies(r,levelsVoor(nv).filter(l=>l.id!=='mix').map(l=>l.id));
+  const q=GEN[id](r,nv);q.level=id;return q;
+}

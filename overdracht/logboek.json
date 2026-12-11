@@ -5813,5 +5813,25 @@
       "natuurkunde/energielab/index.html",
       "natuurkunde/energielab/kern.js"
     ]
+  },
+  {
+    "id": "warmtelab-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw in Natuurkunde: Warmte",
+    "omschrijving": "Verwarm stoffen en zie de deeltjes sneller bewegen. Oefen geleiding, stroming, straling en isoleren, reken met Q = m · c · ΔT en Q op = Q af, en bekijk wat de temperatuur doet bij smelten en koken.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/warmtelab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1281
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/warmtelab/index.html",
+      "natuurkunde/warmtelab/kern.js"
+    ]
   }
 ]
