@@ -22,7 +22,7 @@ export const modules = {
     limits: '50 Hz en effectieve spanningen en stromen. Ideale koppeling met 0,8 Ω primair, 0,4 Ω secundair en 2 W kernverlies bij 230 V (evenredig met U₁²). Kernverlies ligt als een aparte parallelle tak aan de ingang. Lekflux, verzadiging en reactieve magnetiseerstroom tellen niet mee.',
     examples: [
       ['Spanning omlaag', [
-        ['Volg de flux', 'Wisselstroom in de primaire spoel zorgt voor een veranderend magneetveld in de kern.', { load: 0, losses: false }],
+        ['Volg de flux', 'De wisselspanning over de primaire spoel houdt de magnetische flux in de kern in beweging. Bij een open uitgang zie je de flux veranderen terwijl de secundaire stroom nul blijft.', { load: 0, losses: false }],
         ['Tel de windingen', 'De tweede spoel heeft half zoveel windingen. In de open kring is U₂ dan half zo groot als U₁.', {}],
         ['Sluit een belasting aan', 'Er gaat stroom lopen in beide spoelen. Schakel verliezen in en vergelijk het ingaande en uitgaande vermogen.', { load: 50, losses: true }],
       ]],
