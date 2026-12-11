@@ -1420,6 +1420,43 @@
       docent: 'Gecorrigeerde versie van de "wolkenkrabber" uit het filmpje (#721). Daar hangt een gewicht aan de dop van een fles; dat maakt de fles niet stabieler. Hier slingert de demper echt. Afstemmen vraagt wat proberen: met een stalen liniaal van 50 cm en een klontje klei past naar schatting een draadje van 5 tot 15 cm (berekend, nog niet uitgeprobeerd). Een liniaal van 30 cm is te stijf; dan wordt het draadje te kort. Goed bij trillingen, eigenfrequentie en resonantie.',
       tek: { voor: slingerBeeld(false), na: slingerBeeld(true) },
       alt: { voor: 'Liniaaltoren met klei bovenop en een moer aan een draad. Een pijl geeft de richting van de startduw.', na: 'Beide torens kregen dezelfde startduw. Op hetzelfde moment daarna heeft de toren met vaste moer een grotere uitslag dan de toren met een goed afgestemde, vrije slinger.' }
+    },
+    /* ===================================================== laagjestoren */
+    {
+      id: 'laagjestoren', titel: 'Laagjestoren',
+      kort: 'Giet honing, siroop, afwasmiddel, water, olie en spiritus in één glas. Ze blijven als laagjes op elkaar liggen.',
+      vak: 'scheikunde', onderwerp: 'Stoffen', label: 'begeleiding', tijd: '20 minuten',
+      nodig: ['een hoog, smal glas', 'honing', 'limonadesiroop (rood)', 'afwasmiddel (groen)', 'water met een druppel blauwe kleurstof', 'zonnebloemolie', 'spiritus (blauw of paars)', 'een eetlepel', 'een kurkje, een plastic kraaltje, een druif en een moer'],
+      stappen: [
+        'Giet de honing in het midden van het glas, zonder de wand te raken. Zo dik als een duim is genoeg.',
+        'Giet de siroop er heel langzaam bovenop. Laat hem langs de wand lopen.',
+        'Doe hetzelfde met het afwasmiddel en daarna met het gekleurde water. Giet over de bolle kant van een lepel, dan mengt het minder.',
+        'Giet de olie erop, en als laatste de spiritus. Spiritus giet je alleen op de olie, nooit direct op het water.',
+        'Laat het kurkje, het kraaltje, de druif en de moer één voor één in het glas vallen.'
+      ],
+      voorspel: {
+        vraag: 'Waar blijft de druif hangen?',
+        opties: [
+          { t: 'Hij drijft bovenop, want hij is klein.', fb: 'Klein zegt niets. Het gaat erom hoe zwaar hij is voor zijn grootte.' },
+          { t: 'Hij zakt door een paar lagen en blijft dan in het midden hangen.', goed: true, fb: 'Klopt. Hij zakt tot hij een laag tegenkomt die zwaarder is dan hij.' },
+          { t: 'Hij zakt helemaal naar de bodem.', fb: 'Honing en siroop zijn zwaarder dan een druif. Daar zakt hij niet doorheen.' }
+        ]
+      },
+      zie: 'De vloeistoffen blijven als gekleurde laagjes liggen: honing onderop, dan siroop, afwasmiddel, water, olie en bovenop spiritus. Het kurkje drijft bovenop. Het kraaltje blijft op het water liggen, de druif op de siroop en de moer zakt naar de bodem.',
+      waarom: 'Elke vloeistof heeft een eigen dichtheid: hoe zwaar hij is voor zijn grootte. Eén kubusje honing (1 cm³) weegt ongeveer 1,4 gram, één kubusje water 1 gram en één kubusje olie maar 0,92 gram. De zwaarste vloeistof zakt naar beneden, de lichtste blijft bovenop. Een voorwerp zakt door alle lagen die lichter zijn dan het voorwerp, en blijft liggen op de eerste laag die zwaarder is.',
+      dieper: 'Dichtheid ρ = m : V, in g/cm³. Ongeveer: honing 1,4; limonadesiroop 1,3; afwasmiddel 1,05; water 1,0; zonnebloemolie 0,92; spiritus 0,80. Water en spiritus mengen goed met elkaar; daarom ligt de olie ertussen. Honing, siroop en afwasmiddel lossen ook in water op als je roert of te snel giet.',
+      misvatting: 'Vaak hoor je: "Dikke vloeistoffen liggen onderop." Dik (stroperig) en zwaar zijn niet hetzelfde. Olie is dikker dan water, maar ligt er toch bovenop.',
+      probeer: ['Roer voorzichtig in het water en de spiritus. Wat gebeurt er?', 'Laat een ijsblokje vallen. Waar blijft het?', 'Giet de lagen in een andere volgorde. Komen ze toch op dezelfde plek?'],
+      veilig: ['Spiritus is brandbaar en giftig. Doe dit met een volwassene of op school, ver van vuur.', 'Eet en drink niets uit het glas, ook de druif niet.', 'Gooi de olie en de spiritus bij het restafval, niet door de gootsteen.'],
+      past: [['Dichtheid', '../natuurkunde/dichtheid/index.html'], ['Drijven en zinken', '../natuurkunde/drijvenlab/index.html']],
+      docent: 'Klassieke dichtheidstoren. Waarden verschillen per merk; afwasmiddel en water liggen dicht bij elkaar, dus giet het water heel voorzichtig. Het lab Dichtheid heeft dezelfde toren om eerst te voorspellen.',
+      tek: {
+        voor: S(tafel + glas(120, 40, 80, 172) + '<rect x="123" y="182" width="74" height="27" style="fill:#f59e0b"/>' + tekst(250, 200, 'honing') + '<rect x="215" y="40" width="30" height="40" rx="4" style="fill:#ef6b6b;stroke:#16233b;stroke-width:2"/>' + pijl(215, 70, 180, 150) + tekst(250, 30, 'giet langzaam')),
+        na: S(tafel + '<rect x="123" y="182" width="74" height="27" style="fill:#f59e0b"/><rect x="123" y="155" width="74" height="27" style="fill:#ef6b6b"/><rect x="123" y="128" width="74" height="27" style="fill:#6ee7a0"/><rect x="123" y="101" width="74" height="27" style="fill:#93c5fd"/><rect x="123" y="74" width="74" height="27" style="fill:#fde047"/><rect x="123" y="50" width="74" height="24" style="fill:#c4b5fd"/>' + glas(120, 40, 80, 172) +
+          '<circle cx="140" cy="44" r="6" style="fill:#c99a66;stroke:#16233b;stroke-width:1.5"/><circle cx="160" cy="95" r="6" style="fill:#f472b6;stroke:#16233b;stroke-width:1.5"/><circle cx="178" cy="149" r="6" style="fill:#7c3aed;stroke:#16233b;stroke-width:1.5"/><circle cx="150" cy="202" r="6" style="fill:#64748b;stroke:#16233b;stroke-width:1.5"/>' +
+          tekst(235, 58, 'spiritus', 'start') + tekst(235, 92, 'olie', 'start') + tekst(235, 119, 'water', 'start') + tekst(235, 146, 'afwasmiddel', 'start') + tekst(235, 173, 'siroop', 'start') + tekst(235, 200, 'honing', 'start'))
+      },
+      alt: { voor: 'Een glas met onderin een laagje honing. Er wordt langzaam rode siroop bij gegoten.', na: 'Een glas met zes gekleurde laagjes. Het kurkje drijft bovenop, het kraaltje ligt op het water, de druif op de siroop en de moer op de bodem.' }
     }
   ];
 

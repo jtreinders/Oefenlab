@@ -1579,8 +1579,10 @@ function teelballenVoelenSvg() {
 /* Eigen zijdoorsnede voor tamponinstructie. Voorkant links, onderrug rechts.
    Beeldreferentie: Tsaitgaist/Sciencia58. De clitoris valt buiten dit vereenvoudigde
    beeld zodat de ingang en het kanaal van de vagina volledig zichtbaar zijn. */
-function tamponZijSvg() {
-  var s = svgOpen('0 0 720 510', 'Zijdoorsnede met de voorkant links. De vagina ligt tussen blaas en endeldarm. De pijl wijst schuin naar achteren, richting de onderrug. De tampon ligt in de vagina, vóór de baarmoederhals. Het touwtje hangt door de vaginale opening naar buiten.', 'vp-plaat vp-tamponzij');
+/* Zijdoorsnede van het onderlichaam van een vrouw (voorkant links), zonder vagina en baarmoeder.
+   Gebruikt door de tampon-tekening en door Geslachtsgemeenschap. */
+function vrouwZijBasis() {
+  var s = '';
   var voor = 'M202 43 C194 82 195 127 203 161 C211 197 228 235 242 268 C256 299 261 337 257 361 C253 386 242 433 244 504';
   var achter = 'M483 504 C483 481 482 457 486 440 C493 413 513 403 533 378 C559 346 564 315 561 282 C557 239 539 198 527 158 C514 119 508 79 490 43';
   s += '<path class="vp-tz-contour" d="' + voor + ' ' + achter.replace(/^M/, 'L') + 'Z" fill="#edc5a0"/>' +
@@ -1605,11 +1607,20 @@ function tamponZijSvg() {
     '<path d="M282 237 C302 224 325 229 341 243 C356 258 350 283 336 291 C318 303 283 280 277 260 C275 251 276 243 282 237Z" fill="#f8d875"/>' +
     '<path class="vp-tz-plasbuis" d="M321 296 C320 318 303 335 297 354 C294 365 292 374 287 381" stroke="#9c7027" stroke-width="6.4" fill="none" stroke-linecap="round"/>' +
     '<path d="M321 296 C320 318 303 335 297 354 C294 365 292 374 287 381" stroke="#f8dd88" stroke-width="3.3" fill="none" stroke-linecap="round"/>';
+  return s;
+}
+/* baarmoeder met slijmvlies, in dezelfde maat als vrouwZijBasis */
+function vrouwZijBaarmoeder() {
+  return '<path class="vp-tz-baarmoeder" d="M346 145 C367 146 389 160 400 177 C414 196 428 230 425 253 C424 269 414 280 405 285 C397 289 386 282 388 273 C389 267 390 260 387 252 C379 228 362 214 340 198 C321 184 309 166 321 153 C327 146 336 144 346 145Z" fill="#b94b60" stroke="#93394d" stroke-width="2"/>' +
+    '<path d="M341 160 C359 162 382 180 392 199 C403 218 412 242 406 264 Q404 271 401 275" stroke="#e99ea9" stroke-width="5.6" fill="none" stroke-linecap="round"/>';
+}
+function tamponZijSvg() {
+  var s = svgOpen('0 0 720 510', 'Zijdoorsnede met de voorkant links. De vagina ligt tussen blaas en endeldarm. De pijl wijst schuin naar achteren, richting de onderrug. De tampon ligt in de vagina, vóór de baarmoederhals. Het touwtje hangt door de vaginale opening naar buiten.', 'vp-plaat vp-tamponzij');
+  s += vrouwZijBasis();
   /* Open doorsnede van het kanaal: geen ander orgaan of label over de ingang. */
   s += '<path class="vp-tz-vagina" d="M294 405 C315 372 342 331 365 299 C378 280 393 267 400 258 C413 259 424 270 420 285 C415 297 400 309 389 325 C365 357 338 394 327 418 Q312 421 294 405Z" fill="#c56c7e" stroke="#9a4c5d" stroke-width="2"/>' +
     '<path class="vp-tz-kanaal" d="M309 408 C327 378 356 334 376 306 C390 286 400 278 407 270" stroke="#f9dbe1" stroke-width="18" fill="none" stroke-linecap="round"/>' +
-    '<path class="vp-tz-baarmoeder" d="M346 145 C367 146 389 160 400 177 C414 196 428 230 425 253 C424 269 414 280 405 285 C397 289 386 282 388 273 C389 267 390 260 387 252 C379 228 362 214 340 198 C321 184 309 166 321 153 C327 146 336 144 346 145Z" fill="#b94b60" stroke="#93394d" stroke-width="2"/>' +
-    '<path d="M341 160 C359 162 382 180 392 199 C403 218 412 242 406 264 Q404 271 401 275" stroke="#e99ea9" stroke-width="5.6" fill="none" stroke-linecap="round"/>' +
+    vrouwZijBaarmoeder() +
     '<path d="M270 374 C274 378 283 391 286 402 C290 414 295 420 305 421 M328 414 C342 415 350 423 361 424" fill="none" stroke="#b87968" stroke-width="1.7" stroke-linecap="round"/>';
   /* De tampon ligt in het kanaal, met ruimte tot de baarmoederhals.
      Het touwtje volgt datzelfde kanaal en komt uit de vaginale opening. */
@@ -1819,6 +1830,93 @@ F.vrouwencondoom = function (opt) {
   s += '<defs><marker id="vpPijlG3" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#17703f"/></marker></defs>';
   s += '</svg>';
   return {svg: s};
+};
+
+/* ======================================================================
+   Geslachtsgemeenschap in doorsnede (eigen tekening) met de zaadlozing:
+   alleen de zaadcellen bewegen. De vrouw ligt op haar rug, het hoofd rechts.
+   ====================================================================== */
+var GEM_ROUTE = 'M392 292 L404 272 C410 250 403 220 392 199 C380 178 360 163 341 158 C332 156 326 154 324 150 C318 118 336 92 364 88 L368 89';
+F.gemeenschap = function (opt) {
+  opt = opt || {};
+  var s = svgOpen('110 20 830 460', 'Doorsnede van opzij van geslachtsgemeenschap. De stijve penis zit in de vagina. Bij de zaadlozing komt het sperma bij de baarmoedermond. De zaadcellen zwemmen door de baarmoeder naar de eileider, waar een eicel kan zitten.', 'vp-plaat');
+  /* de man: dezelfde zijdoorsnede als bij Geslachtsorganen, met erectie, gespiegeld en gedraaid
+     zodat de eikel bovenin de vagina ligt */
+  var P = penisVorm(1), tip = P.pts[P.pts.length - 1], tp = P.pts[P.pts.length - 2];
+  var k = 0.72, doel = {x: 461, y: 294}, hoekDoel = Math.atan2(46, 138), hoekPenis = Math.atan2(tip.y - tp.y, -(tip.x - tp.x));
+  var r = (hoekDoel - hoekPenis) * 180 / Math.PI;
+  var tf = 'translate(' + doel.x + ' ' + doel.y + ') rotate(' + f1(r) + ') scale(' + (-k) + ' ' + k + ') translate(' + f1(-tip.x) + ' ' + f1(-tip.y) + ')';
+  function naar(x, y) { var dx = -(x - tip.x) * k, dy = (y - tip.y) * k, c = Math.cos(r * Math.PI / 180), sn = Math.sin(r * Math.PI / 180); return [doel.x + dx * c - dy * sn, doel.y + dx * sn + dy * c]; }
+
+  /* de vrouw: dezelfde zijdoorsnede als bij de tampon, maar liggend op haar rug.
+     Haar vagina ligt in het verlengde van de penis. */
+  var sw = 0.9, wtip = {x: 394, y: 288}, wr = 72.6;
+  var wtf = 'translate(' + doel.x + ' ' + doel.y + ') rotate(' + wr + ') scale(' + sw + ') translate(' + (-wtip.x) + ' ' + (-wtip.y) + ')';
+  function wnaar(x, y) { var dx = (x - wtip.x) * sw, dy = (y - wtip.y) * sw, c = Math.cos(wr * Math.PI / 180), sn = Math.sin(wr * Math.PI / 180); return [doel.x + dx * c - dy * sn, doel.y + dx * sn + dy * c]; }
+  var VAG = 'M300 420 L396 286';
+  s += '<defs><clipPath id="vpGemVrouw"><rect x="150" y="30" width="460" height="402"/></clipPath>' +
+    '<filter id="vpGemRand" x="-10%" y="-10%" width="120%" height="120%"><feMorphology in="SourceAlpha" operator="dilate" radius="2.2" result="dik"/><feFlood flood-color="#3b2a22"/><feComposite in2="dik" operator="in" result="rand"/><feMerge><feMergeNode in="rand"/><feMergeNode in="SourceGraphic"/></feMerge></filter>' +
+    '<clipPath id="vpGemClip"><path d="M299 456 L266 433 L382 271 L414 295 Z"/></clipPath></defs>';
+  /* eerst de man, daarna de vrouw eroverheen: zo blijft alleen zijn bekken zichtbaar */
+  s += '<g transform="' + tf + '">' + manSvg({e: 1}) + '</g>';
+  s += '<g transform="' + wtf + '"><g clip-path="url(#vpGemVrouw)">' + vrouwZijBasis();
+  /* eileider en eierstok (in werkelijkheid opzij van de baarmoeder) */
+  s += '<path d="M324 152 C318 118 336 92 364 88 C384 86 396 98 392 112" stroke="#9a4c5d" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M324 152 C318 118 336 92 364 88 C384 86 396 98 392 112" stroke="#e99ea9" stroke-width="6" fill="none" stroke-linecap="round"/>' +
+    '<path d="M392 112 l10 4 M392 112 l6 10 M392 112 l-2 12" stroke="#c56c7e" stroke-width="3.5" stroke-linecap="round"/>' +
+    '<ellipse cx="410" cy="132" rx="15" ry="10" transform="rotate(30 410 132)" fill="' + K.eierstok + '" stroke="' + K.eierstokRand + '" stroke-width="2"/>';
+  /* vagina, opgerekt rond de penis: donkere wand, lichte holte */
+  s += '<path d="' + VAG + '" stroke="#9a4c5d" stroke-width="58" stroke-linecap="round"/><path d="' + VAG + '" stroke="#c56c7e" stroke-width="54" stroke-linecap="round"/><path d="' + VAG + '" stroke="#f9dbe1" stroke-width="40" stroke-linecap="round"/>';
+  s += vrouwZijBaarmoeder() + '</g></g>';
+  /* de penis opnieuw, in de vagina, met een donkere rand zodat hij los staat van de vaginawand */
+  s += '<g transform="' + wtf + '"><g clip-path="url(#vpGemClip)"><g transform="translate(' + wtip.x + ' ' + wtip.y + ') scale(' + (1 / sw) + ') rotate(' + (-wr) + ') translate(' + (-doel.x) + ' ' + (-doel.y) + ')"><g filter="url(#vpGemRand)"><g transform="' + tf + '">' + penisSvg(1).svg + '</g></g></g></g></g>';
+  s += '<g transform="' + wtf + '"><path class="vp-route" d="' + GEM_ROUTE + '" fill="none" stroke="none"/><g class="vp-laag"></g>' +
+    '<circle cx="368" cy="89" r="7" fill="#fbe9d6" stroke="#c99a70" stroke-width="1.5"/></g>';
+  var pk = penisPunten(P), lp = naar(pk.penis.x, pk.penis.y), lb = naar(410, 440);
+  function wl(x, y, tekst, a, lx, ly) { var w = wnaar(lx, ly); return lbl(x, y, tekst, a, w[0], w[1]); }
+  s += '<g class="vp-namen">' +
+    lbl(190, 330, 'penis', 'end', lp[0], lp[1]) + lbl(190, 380, 'balzak', 'end', lb[0], lb[1]) +
+    wl(380, 470, 'vagina', 'middle', 350, 406) + wl(560, 80, 'blaas', 'start', 315, 262) + wl(700, 120, 'baarmoeder', 'start', 372, 190) +
+    wl(820, 210, 'eileider', 'start', 340, 100) + wl(820, 250, 'eierstok', 'start', 412, 134) + wl(820, 290, 'eicel', 'start', 368, 89) +
+    wl(620, 440, 'baarmoedermond', 'start', 404, 272) +
+    T(170, 70, 'man', 'start', 'k zacht') + T(820, 380, 'vrouw', 'start', 'k zacht') + '</g>';
+  s += '</svg>';
+  var STAP = [
+    [0, 'De stijve penis zit in de vagina. Het topje van de penis is vlak bij de baarmoedermond.'],
+    [2.2, 'Bij de zaadlozing komt het sperma uit de plasbuis. Het komt in de vagina, vlak bij de baarmoedermond.'],
+    [4.4, 'De zaadcellen zwemmen door de baarmoedermond de baarmoeder in.'],
+    [7.2, 'Verder zwemmen ze naar de eileiders. De meeste halen het niet.'],
+    [10.2, 'Zit er een eicel in de eileider, dan kan één zaadcel hem bevruchten. Zie ook: Bevruchting.']
+  ];
+  return {svg: s, start: function (root) {
+    var svg = q(root, 'svg'), laag = q(svg, '.vp-laag'), route = q(svg, '.vp-route'), L = route.getTotalLength(), cap = opt.bijschrift, vorige = -1;
+    var N = 14, cellen = [];
+    for (var i = 0; i < N; i++) {
+      var g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+      g.innerHTML = '<path d="M0 0 q-5 -3 -10 0 t-8 0" stroke="#4a5160" stroke-width="1.2" fill="none"/><ellipse cx="2" cy="0" rx="3" ry="2.2" fill="#fff" stroke="#4a5160" stroke-width="1.2"/>';
+      laag.appendChild(g); cellen.push(g);
+    }
+    var plas = document.createElementNS('http://www.w3.org/2000/svg', 'ellipse');
+    plas.setAttribute('fill', '#fffdf4'); plas.setAttribute('stroke', '#d9cfa8'); plas.setAttribute('transform', 'rotate(-54 394 286)');
+    laag.insertBefore(plas, laag.firstChild);
+    function tick(t) {
+      var stap = 0; STAP.forEach(function (x, k) { if (t >= x[0]) stap = k; });
+      if (stap !== vorige) { vorige = stap; if (cap) cap.textContent = (stap + 1) + '. ' + STAP[stap][1]; }
+      var sp = fase(t, 2.2, 3.6) * (1 - 0.6 * fase(t, 6, 9));
+      plas.setAttribute('cx', '394'); plas.setAttribute('cy', '286'); plas.setAttribute('rx', f1(2 + 12 * sp)); plas.setAttribute('ry', f1(1 + 6 * sp)); plas.setAttribute('opacity', sp > 0.01 ? '.95' : '0');
+      cellen.forEach(function (c, k) {
+        var ver = [1, 0.97, 0.9, 0.8, 0.72, 0.62, 0.55, 0.47, 0.4, 0.33, 0.28, 0.22, 0.16, 0.1][k];
+        var p = fase(t, 4.2 + k * 0.12, 11) * ver;
+        if (t < 3.4) { c.setAttribute('opacity', 0); return; }
+        var pt = route.getPointAtLength(p * L), pv = route.getPointAtLength(Math.max(0, p * L - 2));
+        var a = Math.atan2(pt.y - pv.y, pt.x - pv.x) * 180 / Math.PI;
+        var jx = p < 0.02 ? (k % 4 - 1.5) * 4 : 0, jy = p < 0.02 ? (k % 3 - 1) * 3 : 0;
+        c.setAttribute('opacity', 1);
+        c.setAttribute('transform', 'translate(' + f1(pt.x + jx) + ' ' + f1(pt.y + jy) + ') rotate(' + f1(a) + ') scale(.9)');
+      });
+    }
+    var sp = speler(root, tick, {duur: 13, stil: 11.5, knop: opt.knop});
+    return sp.stop;
+  }};
 };
 
 /* maakt id's in een tekening uniek (hier worden geen id's gebruikt, maar de app verwacht de functie) */

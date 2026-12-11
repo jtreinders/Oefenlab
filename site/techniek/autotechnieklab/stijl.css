@@ -1,0 +1,69 @@
+body[data-vak="techniek"] { --vak: #475569; --vak-soft: #e8eef5; }
+[hidden] { display: none !important; }
+.top .tabs { margin-left: auto; }
+.modulekeuze { margin-bottom: 16px; }
+.modulekeuze .pickrow { max-width: 37rem; }
+select { min-width: 0; max-width: 100%; padding: 6px 8px; }
+select, input[type="range"] { font: inherit; accent-color: var(--vak); }
+select { min-height: 44px; border: 1px solid var(--ol-veldrand); border-radius: var(--r); background: white; color: var(--ink); }
+input[type="range"] { min-width: 0; min-height: 44px; margin: 0; }
+.beeldtitel { margin: 10px 14px 0; font-size: 1.3rem; }
+.stage { height: auto; min-height: 0; padding: 0 8px; background: #f7f9fc; touch-action: auto; }
+.stage > svg { height: auto; }
+.bediening { flex-wrap: wrap; align-items: center; padding: 8px 12px 0; }
+.bediening .btn { padding-inline: 12px; }
+.tijdregel { display: grid; grid-template-columns: auto minmax(0, 1fr) 4.7rem; gap: 8px; align-items: center; padding: 0 12px; }
+.tijdregel output { text-align: right; font-variant-numeric: tabular-nums; }
+.caption { text-align: left; min-height: 3.65rem; }
+.waarden { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); margin: 0; gap: 6px; padding: 0 12px 12px; }
+.waarden div { background: var(--paper); border: 1px solid var(--line); padding: 4px 8px; border-radius: 6px; }
+.waarden dt { font-size: 0.88rem; }
+.waarden dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+.velden { display: grid; gap: 4px 16px; grid-template-columns: repeat(auto-fit, minmax(min(178px, 100%), 1fr)); margin: 12px 0; }
+.veld { display: flex; flex-direction: column; justify-content: flex-end; min-width: 0; }
+.veld label { font-weight: 700; }
+.veld output { color: var(--green); font-weight: 700; }
+.acties { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.acties button { white-space: normal; }
+.meetkaart { margin: 16px 0; }
+.grafieken { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.grafiek { min-width: 0; max-width: none; padding: 8px 10px; margin: 0; border: 1px solid var(--line); border-radius: var(--r); }
+.grafiek > svg { width: 100%; height: auto; display: block; cursor: crosshair; }
+.grafiek h3 { margin: 0; }
+.grafiek ul { display: flex; flex-wrap: wrap; gap: 4px 14px; padding: 0; margin: 3px 0; list-style: none; font-size: 0.91rem; }
+.grafiek li { display: flex; gap: 4px; align-items: center; }
+.spoor { display: inline-block; flex: 0 0 24px; border-top: 3px solid #165983; }
+.spoor-1 { border-top: 3px dashed #b13b12; }
+.spoor-2 { border-top: 3px dotted #166c52; }
+.proeflijst { display: grid; gap: 8px; padding-inline-start: 1.4rem; }
+.proeflijst li::marker { font-weight: 700; color: var(--vak); }
+.proeflijst small { display: block; font-size: 0.92rem; }
+.uitlegstippen { display: flex; gap: 4px; flex-wrap: wrap; margin-block: 8px; }
+.uitlegstippen .btn { min-width: 44px; padding: 0 8px; }
+.uitlegstippen [aria-current="step"] { background: var(--vak); color: white; }
+.oefenpad { display: grid; gap: 8px; padding: 0; }
+.oefenpad .lv { display: grid; grid-template-columns: auto 1fr auto; align-items: center; border: 1px solid var(--line); border-radius: var(--r); padding: 8px; gap: 8px; }
+.oefenpad .lv.next { border-color: var(--vak); background: var(--wash); }
+.oefenpad small { display: block; }
+.oefenvraag .btn { text-align: start; }
+.oefenvraag .keuzes { display: grid; gap: 7px; }
+.oefenvraag .keuzes button[aria-pressed="true"] { border-color: var(--vak); background: var(--wash); color: var(--ink); }
+.oefenvraag .keuzes button.correct { border-color: var(--good); }
+.oefenvraag .keuzes button.incorrect { border-color: var(--bad); }
+.oefenvraag .acties { margin-top: 10px; }
+#indeling.oefenen { display: block; max-width: 48rem; }
+#modelgrenzen dt { font-weight: 700; }
+#modelgrenzen dd { margin: 0 0 8px; }
+@media (max-width: 880px) {
+  .stage { height: auto; }
+  .viewer-card { margin-bottom: 0; }
+  .grafieken { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 520px) {
+  .wrap { padding-inline: 10px; }
+  header.top { gap: 6px; }
+  .top .tabs { margin-left: 0; }
+  nav.tabs button[role="tab"] { padding-inline: 8px; }
+  .oefenpad .lv { grid-template-columns: auto 1fr; }
+  .oefenpad .lv button { grid-column: 2; justify-self: start; }
+}

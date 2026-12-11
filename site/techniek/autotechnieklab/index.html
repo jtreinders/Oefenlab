@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Autotechnieklab</title>
+<meta name="description" content="Onderzoek hoe een auto remt, stuurt en veert. Vergelijk ABS en ESP en meet druk, krachten en beweging.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="stylesheet" href="stijl.css">
+<script src="../../gedeeld/animatie-bediening.js" defer></script>
+</head>
+<body data-vak="techniek">
+<div class="wrap">
+  <header class="top">
+    <h1 class="logo">Autotechnieklab <small>Remmen, sturen en veren</small></h1>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" id="tab-oefen" role="tab" data-tab="oefen" aria-controls="werkblad" aria-selected="false" tabindex="-1">Oefenen</button>
+      <button type="button" id="tab-vrij" role="tab" data-tab="vrij" aria-controls="werkblad" aria-selected="true">Vrij proberen</button>
+      <button type="button" id="tab-uitleg" role="tab" data-tab="uitleg" aria-controls="werkblad" aria-selected="false" tabindex="-1">Uitleg</button>
+    </nav>
+  </header>
+
+  <div class="pick modulekeuze">
+    <label class="picklabel" for="module">Kies een onderdeel <span>(7 modules)</span></label>
+    <div class="pickrow">
+      <button type="button" class="btn sec" id="vorige-module" aria-label="Vorig onderdeel">←</button>
+      <select id="module"></select>
+      <button type="button" class="btn sec" id="volgende-module" aria-label="Volgend onderdeel">→</button>
+    </div>
+  </div>
+
+  <main>
+    <div class="layout" id="indeling">
+      <section id="werkblad" class="left" role="tabpanel" aria-labelledby="tab-vrij"></section>
+      <aside class="viewer-card" id="viewer" aria-labelledby="beeldtitel">
+        <h2 id="beeldtitel" class="beeldtitel"></h2>
+        <div class="stage" id="stage">
+          <svg id="beeld" role="img" aria-labelledby="beeldtitel caption" viewBox="0 0 560 286"></svg>
+        </div>
+        <div class="vbar bediening" role="group" aria-label="Simulatie bedienen">
+          <button type="button" class="btn" id="afspelen">Afspelen</button>
+          <button type="button" class="btn sec" id="herstart">Opnieuw</button>
+          <button type="button" class="btn sec" id="stap" aria-label="Volgend meetmoment, 0,1 seconde verder">+0,1 s</button>
+          <label for="tempo">Tempo</label>
+          <select id="tempo">
+            <option value="0.25">¼×</option>
+            <option value="0.5">½×</option>
+            <option value="1" selected>1×</option>
+            <option value="2">2×</option>
+          </select>
+        </div>
+        <div class="tijdregel">
+          <label for="tijd">Tijd</label>
+          <input type="range" id="tijd" min="0" max="0" step="1" value="0">
+          <output id="tijdwaarde" for="tijd" aria-live="off"></output>
+        </div>
+        <div class="caption" id="caption" aria-live="polite"></div>
+        <dl id="waarden" class="waarden"></dl>
+      </aside>
+    </div>
+
+    <section class="card meetkaart" id="meten" aria-labelledby="meettitel">
+      <div class="kop"><h2 id="meettitel">Grafieken</h2>
+        <details class="info"><summary aria-label="Hulp bij de grafieken"><span aria-hidden="true">?</span></summary>
+          <div>De verticale lijn wijst het gekozen tijdstip aan. Versleep de tijdschuif of klik in een grafiek. De waarden bij elk spoor horen bij datzelfde tijdstip.</div>
+        </details>
+      </div>
+      <div class="grafieken" id="grafieken"></div>
+    </section>
+
+    <details class="card docent uitklap">
+      <summary>Voor de docent</summary>
+      <h2>Modelgrenzen per onderdeel</h2>
+      <dl id="modelgrenzen"></dl>
+      <p>Alle doorsneden zijn zelfgetekend. Onderdelen, voertuigen en uitslagen zijn schematisch weergegeven. De grafieken gebruiken de rekenwaarden van dezelfde proef.</p>
+      <h2>Vakinhoudelijke bronnen</h2>
+      <ul>
+        <li><a href="https://doi.org/10.1007/978-3-658-03975-2">Bosch, Automotive Mechatronics</a> voor remmen, ABS, ESP en stuurbekrachtiging (Robert Bosch GmbH, <i>Automotive Mechatronics</i>, 2015).</li>
+        <li><a href="https://www.bosch-mobility.com/en/solutions/braking-systems/antilock-braking-system/">Bosch Mobility over ABS</a> en <a href="https://www.bosch-mobility.com/en/solutions/braking-systems/electronic-stability-program/">Bosch Mobility over ESP</a> voor sensoren, drukregeling en de gerichte remingreep.</li>
+        <li><a href="https://doi.org/10.4271/R-114">Thomas D. Gillespie, Fundamentals of Vehicle Dynamics</a> voor gierbeweging, onder- en overstuur, rijcomfort en ophangingsgeometrie.</li>
+        <li><a href="https://ctms.engin.umich.edu/CTMS/index.php?example=Suspension&amp;section=SystemModeling">University of Michigan, Suspension: System Modeling</a> voor het model met twee massa’s, veer en demper.</li>
+        <li><a href="../hydraulieklab/">Hydrauliek</a> voor verdieping in druk en zuigerkracht. <a href="../../natuurkunde/verkeerslab.html">Verkeerslab</a> voor reactieafstand en totale stopafstand.</li>
+      </ul>
+    </details>
+  </main>
+</div>
+<script src="../../terug.js" defer></script>
+<script type="module" src="app.mjs"></script>
+</body>
+</html>

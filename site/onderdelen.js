@@ -1248,6 +1248,14 @@ window.ONDERDELEN = [
   },
   {
     vak: "natuurkunde", onderwerp: "basis",
+    titel: "Dichtheid", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Groot of zwaar? Vergelijk blokken, reken uit wat één kubusje weegt en bouw een laagjestoren.", zoektekst: "Ontdek wat dichtheid is, vanaf groep 7 en 8 tot klas 1. Vergelijk blokken op een weegschaal, kijk naar de deeltjes, reken uit hoeveel gram één kubusje weegt, laat blokken drijven of zinken en bouw een laagjestoren van honing, siroop, water en olie. In klas 1 reken je met ρ = m : V.",
+    plaatje: "img/dichtheid.jpg",
+    bestand: "natuurkunde/dichtheid/index.html"
+  },
+  {
+    vak: "natuurkunde", onderwerp: "basis",
     titel: "Rekenen met formules",
     schooltype: "beide", bouw: "beide",
     soort: "Lab",
@@ -1496,6 +1504,14 @@ window.ONDERDELEN = [
     tekst: "Stoffen herkennen, veilig werken, mengsels scheiden en dichtheid, voor de onderbouw.", zoektekst: "Stoffen herkennen, veilig werken, mengsels, oplossen en filtreren, massa en volume meten, eerlijk vergelijken en dichtheid. Het onderdeel Stoffen op niveau onderbouw.",
     plaatje: "img/stoffenlab-onderbouw.jpg",
     bestand: "scheikunde/stoffenlab.html?niveau=onder"
+  },
+  {
+    vak: "scheikunde", onderwerp: "stoffen",
+    titel: "Dichtheid", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Groot of zwaar? Vergelijk blokken, reken uit wat één kubusje weegt en bouw een laagjestoren.", zoektekst: "Ontdek wat dichtheid is, vanaf groep 7 en 8 tot klas 1. Vergelijk blokken op een weegschaal, kijk naar de deeltjes, reken uit hoeveel gram één kubusje weegt, laat blokken drijven of zinken en bouw een laagjestoren van honing, siroop, water en olie. In klas 1 reken je met ρ = m : V.",
+    plaatje: "img/dichtheid.jpg",
+    bestand: "natuurkunde/dichtheid/index.html"
   },
   {
     vak: "scheikunde", onderwerp: "stoffen",

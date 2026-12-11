@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elektriciteitsnetlab</title>
+<meta name="description" content="Onderzoek hoe transformatoren, hoogspanningslijnen, laadpalen en wijken samen een elektriciteitsnet vormen.">
+<link rel="icon" href="../../favicon.ico">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="stylesheet" href="lab.css">
+</head>
+<body data-vak="natuurkunde">
+<header class="wrap net-header">
+  <div class="top">
+    <h1 class="logo" id="lab-title">Elektriciteitsnetlab <small>Van opwek tot wijk</small></h1>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" id="tab-oefenen" role="tab" aria-selected="false" tabindex="-1" aria-controls="oefenen">Oefenen</button>
+      <button type="button" id="tab-vrij" role="tab" aria-selected="true" aria-controls="vrij">Vrij proberen</button>
+      <button type="button" id="tab-uitleg" role="tab" aria-selected="false" tabindex="-1" aria-controls="uitleg">Uitleg</button>
+    </nav>
+    <button type="button" class="btn sec" id="learn-toggle" aria-expanded="false" aria-controls="learn">Zo leer je dit</button>
+  </div>
+</header>
+<main class="wrap net-main">
+  <section class="card net-learn" id="learn" hidden>
+    <h2>Zo leer je dit</h2>
+    <ol>
+      <li>Voorspel wat er verandert als je één instelling aanpast.</li>
+      <li>Lees de uitkomst af en verklaar die met een formule of met het schema.</li>
+      <li>Oefen zonder het model. Leg bij een fout uit welke grootheid of eenheid je nodig had.</li>
+    </ol>
+  </section>
+  <div class="net-picker pick">
+    <label for="module"><strong>Onderdeel</strong></label>
+    <select id="module">
+      <option value="transformator">Transformator</option>
+      <option value="transport">Elektriciteitstransport</option>
+      <option value="driefasen">Driefasennet</option>
+      <option value="laadpalen">Laadpalen</option>
+      <option value="netbalancering">Netbalancering</option>
+      <option value="netcongestie">Netcongestie</option>
+    </select>
+  </div>
+  <div class="layout">
+    <div class="left">
+      <section id="oefenen" role="tabpanel" aria-labelledby="tab-oefenen" hidden></section>
+      <section id="vrij" role="tabpanel" aria-labelledby="tab-vrij"></section>
+      <section id="uitleg" role="tabpanel" aria-labelledby="tab-uitleg" hidden></section>
+    </div>
+    <aside class="card viewer-card" aria-label="Model en meetwaarden">
+      <div id="exercise-view" hidden>
+        <h2>Reken op papier</h2>
+        <p>Schrijf de grootheid, de formule en de eenheid op. Het model verschijnt weer bij Vrij proberen of Uitleg.</p>
+      </div>
+      <div id="model-view">
+        <div class="kop net-scenetop">
+          <h2 id="scene-title">Schema</h2>
+          <details class="info"><summary aria-label="Hulp bij het beeld"><span>?</span></summary><div><p id="scene-help"></p></div></details>
+        </div>
+        <div id="stage">
+          <canvas id="scene" width="520" height="208" role="img" aria-describedby="scene-caption"></canvas>
+          <div class="net-visual-bar">
+            <button type="button" id="play" class="btn sec" aria-pressed="false">Speel beweging af</button>
+            <span id="scene-key"></span>
+          </div>
+        </div>
+        <p id="scene-caption" class="caption"></p>
+        <details class="net-chart" id="chart-panel" open>
+          <summary><span id="chart-title"></span></summary>
+          <canvas id="chart" width="520" height="172" role="img" aria-labelledby="chart-title" aria-describedby="table-caption"></canvas>
+          <ul id="legend" class="net-legend"></ul>
+          <details>
+            <summary>Grafiek als tabel</summary>
+            <table class="net-table">
+              <caption id="table-caption"></caption>
+              <thead id="table-head"></thead>
+              <tbody id="table-body"></tbody>
+            </table>
+          </details>
+        </details>
+      </div>
+    </aside>
+  </div>
+  <details class="card docent uitklap net-teacher">
+    <summary>Voor de docent</summary>
+    <h2>Modelgrenzen</h2>
+    <p id="limits"></p>
+    <p>Gebruik vmbo voor verhoudingen en eenheden, mbo voor het doorrekenen van installaties en hbo voor de extra modelstap en de invloed van grenzen. De tekeningen zijn schematisch. De tempo’s en afmetingen zijn uitvergroot.</p>
+    <h3>Voorkennis op Oefenlab</h3>
+    <ul>
+      <li><a href="../schakelingenlab/schakelingenlab.html">Schakelingen bouwen</a> · spanning en stroom meten.</li>
+      <li><a href="../magnetismelab/">Magnetisme</a> · inductie en de ideale transformator.</li>
+      <li><a href="../../techniek/elektromotorlab/">Elektromotoren</a> · draaiveld en ster-driehoek bij een motor.</li>
+      <li><a href="../energielab/">Energie en vermogen</a> · vermogen, kWh en rendement.</li>
+    </ul>
+    <h3>Bronnen</h3>
+    <ul>
+      <li><a href="https://openstax.org/books/university-physics-volume-2/pages/15-6-transformers">OpenStax · University Physics 2 · Transformers</a> (inductie, verhouding en transportverlies).</li>
+      <li><a href="https://www.electrical-installation.org/enwiki/Definition_of_reactive_power">Schneider Electric · Electrical Installation Guide · Reactive power</a> (driefasenvermogen en arbeidsfactor).</li>
+      <li><a href="https://www.rvo.nl/onderwerpen/elektrisch-vervoer/laadpunten">RVO · Laadpunten</a> (praktijkcontext laden).</li>
+      <li><a href="https://www.tennet.eu/nl/de-elektriciteitsmarkt/nederlandse-markt/balanshandhaving">TenneT · Balanshandhaving</a> (praktijkcontext netbalans).</li>
+      <li><a href="https://www.netbeheernederland.nl/netcapaciteit-en-flexibiliteit">Netbeheer Nederland · Netcapaciteit en flexibiliteit</a> (transportcapaciteit).</li>
+    </ul>
+  </details>
+</main>
+<script type="module" src="app.mjs"></script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>

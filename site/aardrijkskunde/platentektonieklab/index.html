@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Platentektonieklab</title>
+  <meta name="description" content="Onderzoek plaatgrenzen, bewegende aardkorst, aardbevingen en tsunami’s in interactieve modellen.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+  <link rel="stylesheet" href="../../gedeeld/lab.css">
+  <link rel="stylesheet" href="stijl.css">
+  <script src="../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="aardrijkskunde">
+<div class="wrap">
+  <header class="top">
+    <div><h1 class="logo">Platentektonieklab <small>Van wereldkaart tot aardbeving</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button id="tab-oefen" type="button" role="tab" data-tab="oefen" aria-controls="werkblad" aria-selected="false" tabindex="-1">Oefenen</button>
+      <button id="tab-vrij" type="button" role="tab" data-tab="vrij" aria-controls="werkblad" aria-selected="true">Vrij proberen</button>
+      <button id="tab-uitleg" type="button" role="tab" data-tab="uitleg" aria-controls="werkblad" aria-selected="false" tabindex="-1">Uitleg</button>
+    </nav>
+  </header>
+  <main>
+    <div class="layout">
+      <section class="left" id="werkblad" role="tabpanel" aria-labelledby="tab-vrij"></section>
+      <aside class="viewer-card" id="beeld" aria-label="Onderzoeksbeeld">
+        <section id="kaartpaneel" class="kaartpaneel" aria-label="Wereldkaart met plaatgrenzen">
+          <h2>Wereldkaart</h2>
+          <div class="kaartvak">
+            <svg id="kaart" viewBox="0 0 720 360" role="img" aria-label="Wereldkaart van tektonische platen. Donkere lijnen geven plaatgrenzen aan."></svg>
+            <div id="kaartkeuzes" role="group" aria-label="Kies een locatie voor de doorsnede"></div>
+          </div>
+          <p id="kaartstatus"></p>
+        </section>
+        <div class="stage" id="stage" tabindex="-1"><svg id="doorsnede" viewBox="0 0 600 316" role="img"></svg></div>
+        <div class="vbar" id="afspelen" aria-label="Modeltijd">
+          <button type="button" class="chipbtn" id="speel">Afspelen</button>
+          <button type="button" class="chipbtn" id="stap">Tijdstap</button>
+          <button type="button" class="chipbtn" id="herstel">Opnieuw</button>
+        </div>
+        <dl id="meting" aria-label="Metingen"></dl>
+        <p class="caption" id="bijschrift" aria-live="polite"></p>
+      </aside>
+    </div>
+    <details class="card docent uitklap">
+      <summary>Voor de docent · modelgrenzen en bronnen</summary>
+      <p>Voor vmbo, havo en vwo. Begin met een plek op de kaart. Laat leerlingen één variabele kiezen, een uitkomst voorspellen en twee metingen vergelijken.</p>
+      <ul>
+        <li>Kaart: huidige plaatgrenzen volgens PB2002 met vereenvoudigde lijnen. De kleurvlakken delen platen in. De grondkleur toont land. De vijf locaties koppelen aan plaatselijke modellen. Eigen instellingen veranderen alleen de doorsnede.</li>
+        <li>Korst: typische diktes circa 7 km oceanisch en 35 km continentaal. De dichtheden in deze les zijn 3,0 en 2,7 g/cm³. Bij subductie bepaalt de hele lithosfeer, inclusief de mantel onder de korst, hoe de plaat wegzakt. De schets rekent met een vaste duikhoek. Strepen en bevingspunten geven patronen weer.</li>
+        <li>Beweging: tel de twee snelheden op. Bij schuine beweging geeft cosinus het loodrechte deel en sinus het deel langs de grens. Eén cm per jaar is 10 km per miljoen jaar. Hoogte en diepte van de doorsneden zijn uitvergroot en de tekening begrenst grote afstanden.</li>
+        <li>Aardbeving: één puntbron in homogeen gesteente. P en S gebruiken verschillende vaste snelheden. De afstand tot het meetstation volgt uit de diepte en de afstand vanaf het epicentrum.</li>
+        <li>Tsunami: twee zones met constante diepte. Gebruik c = √(g × diepte) en een vereenvoudigde Green-wet voor de golfhoogte boven het plat. Een verticale verplaatsing bepaalt de modelbron. De schets vergroot hoogtes sterk. Opstuwing en overstroming aan land vallen buiten het model.</li>
+      </ul>
+      <p>Kaartdata: Peter Bird (2003), PB2002, bewerkt door Hugo Ahlenius/Nordpil en csterling. <a href="https://doi.org/10.1029/2001GC000252">Artikel</a> · <a href="https://github.com/fraxen/tectonicplates/tree/339b0c56563c118307b1f4542703047f5f698fae">GeoJSON</a> · <a href="https://opendatacommons.org/licenses/by/1-0/">ODC-By 1.0</a>. Kustlijnen: <a href="https://www.naturalearthdata.com/about/terms-of-use/">Natural Earth, publiek domein</a>.</p>
+      <p>Vakinhoud: <a href="https://www.nps.gov/subjects/geology/plate-tectonics.htm">National Park Service over plaattektoniek</a> · <a href="https://www.bgs.ac.uk/discovering-geology/earth-hazards/earthquakes/">British Geological Survey over aardbevingen</a> · <a href="https://www.noaa.gov/jetstream/tsunamis">NOAA over tsunami’s</a>.</p>
+    </details>
+  </main>
+  <noscript>Schakel JavaScript in om het model te bedienen.</noscript>
+</div>
+<script src="../../terug.js" defer></script>
+<script type="module" src="app.mjs"></script>
+</body>
+</html>

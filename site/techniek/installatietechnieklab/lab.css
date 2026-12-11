@@ -1,0 +1,98 @@
+body[data-vak="techniek"] { --vak: #475569; --vak-soft: #e8eef4; }
+[hidden] { display: none !important; }
+.top h1 { margin: 0; }
+.installaties { display: flex; flex-wrap: wrap; gap: .45rem; margin-bottom: 14px; padding: 10px; }
+.installaties a { display: inline-flex; align-items: center; min-height: 44px; padding: .35rem .7rem; border: 1px solid var(--ol-veldrand); border-radius: 999px; color: var(--ol-ink); text-decoration: none; }
+.installaties a[aria-current] { background: var(--vak); border-color: var(--vak); color: white; font-weight: bold; }
+.beeldkop { justify-content: space-between; }
+.beeldkop h2 { font: 700 1.15rem/1.15 Kalam, cursive; margin: 0; }
+#stage { height: auto; min-height: 0; aspect-ratio: 56 / 31; background: linear-gradient(white, #eef3f8); }
+#doorsnede { width: 100%; height: 100%; display: block; }
+#doorsnede text, #grafiek svg text { fill: var(--ol-ink); font-family: inherit; font-size: 15px; font-weight: 700; }
+#doorsnede .middle { text-anchor: middle; }
+#doorsnede .end { text-anchor: end; }
+#doorsnede .compact { font-size: 13px; }
+.pipe-edge { fill: none; stroke: #34445a; stroke-width: 13; stroke-linejoin: round; stroke-linecap: round; }
+.pipe { fill: none; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+.inactive .pipe { opacity: .48; }
+.flow-arrow { fill: none; stroke: white; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.shell, .room, .chamber, .house, .window, .panel, .manifold, .tank-water, .hot-space, .cold-space { stroke: #425572; stroke-width: 1.7; }
+.shell, .house { fill: #edf2f7; }
+.room { fill: #fffaf0; }
+.chamber, .cold-space { fill: #dbeef9; }
+.window, .manifold { fill: #fff; }
+.hot-space { fill: #fbeddb; }
+.ground { fill: #eee8dd; }
+.grade, .roof { fill: none; stroke: #6d5947; stroke-width: 4; }
+.panel { fill: #526880; }
+.burner { fill: #d87528; stroke: #91401a; }
+.inactive .burner { fill: #d1d9e3; stroke: #747e8c; }
+.pump { fill: #eef5fb; stroke: #34445a; stroke-width: 2; }
+.rotor { fill: #42627c; }
+.shaft { fill: white; }
+.valve { fill: #f1e7d4; stroke: #46392c; stroke-width: 2; }
+.valve-stem { stroke: #46392c; stroke-width: 3; }
+.transfer { stroke: #a74b0e; stroke-width: 2.5; fill: none; stroke-dasharray: 4 3; marker-end: url(#heat-tip); }
+.transfer.cool { stroke: #225d85; }
+.transfer.loss { stroke: #876249; }
+.plate { stroke: #52657e; stroke-width: 3; fill: none; }
+.divider { stroke-width: 7; }
+.insulation { stroke: #afa393; stroke-width: 24; fill: none; stroke-linecap: round; }
+.tray { fill: #6f96b1; }
+.condensate { fill: #186c9a; display: none; }
+.condensing .condensate { display: inline; }
+.signal { fill: none; stroke: #655842; stroke-dasharray: 4 4; stroke-width: 2; }
+.sun { fill: #f5bb45; stroke: #a96a16; stroke-width: 2; }
+.highlight { fill: transparent; stroke: transparent; }
+.active-part .highlight { stroke: var(--vak); stroke-width: 3; stroke-dasharray: 7 4; }
+.temperatuurbalk { width: 55px; height: 10px; border-radius: 5px; background: linear-gradient(to right,#2269b1,#39a996,#e7a322,#bf4329); }
+.metingen { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(126px, 100%), 1fr)); gap: .55rem; margin: .6rem 0 0; }
+.metingen div { border: 1px solid var(--ol-line); border-radius: 8px; padding: .5rem; }
+.metingen dt { font-size: .88rem; line-height: 1.15; }
+.metingen dd { margin: .15rem 0 0; font-size: 1.16rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.instellingen { display: grid; gap: .5rem; }
+.instelling { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 7rem); gap: 0 .45rem; align-items: center; }
+.instelling input { grid-column: 1 / -1; width: 100%; margin: 0; min-height: 44px; accent-color: var(--vak); }
+.instelling output { text-align: right; font-weight: 700; }
+.instelling select { grid-column: 1 / -1; }
+select, input[type="text"] { min-height: 44px; max-width: 100%; border: 1px solid var(--ol-veldrand); border-radius: 8px; background: white; color: var(--ol-ink); padding: .35rem; font: inherit; }
+select { width: 100%; }
+#transport { flex-wrap: wrap; }
+#time { margin-left: auto; font-variant-numeric: tabular-nums; font-size: .87rem; }
+#bijschrift { margin: 0; }
+.actions { display: flex; flex-wrap: wrap; gap: .45rem; align-items: center; margin-top: .6rem; }
+.actions button, summary, .answer label { min-height: 44px; }
+summary { display: list-item; padding: .45rem 0; cursor: pointer; font-weight: bold; }
+.help summary { width: max-content; min-width: 44px; text-align: center; border: 1px solid var(--ol-veldrand); border-radius: 99px; list-style: none; }
+.help summary::-webkit-details-marker { display: none; }
+.help { margin-top: .6rem; }
+.docent { margin-top: 16px; }
+.walkdots { display: flex; flex-wrap: wrap; gap: .35rem; }
+.walkdots button { min-width: 44px; min-height: 44px; }
+.walkdots button[aria-current] { background: var(--vak); color: white; }
+.answer { border: 0; padding: 0; margin: 0; min-width: 0; }
+.answer label { display: flex; align-items: center; gap: .55rem; padding: .3rem .55rem; border: 1px solid var(--ol-veldrand); border-radius: 8px; margin: .35rem 0; }
+.answer input[type="radio"] { accent-color: var(--vak); }
+.number-answer { display: block; }
+#chart-wrap { padding: .6rem; }
+#chart-wrap svg { display: block; width: 100%; min-height: 145px; }
+.graph-grid { stroke: #d9e2ed; }
+.graph-line { fill: none; stroke-width: 2.8; }
+.graph-key { display: flex; flex-wrap: wrap; gap: .2rem .85rem; margin: 0; list-style: none; padding: 0; }
+.graph-key span { display: inline-block; width: 20px; margin-right: .25rem; border-top: 3px solid currentColor; vertical-align: middle; }
+.chart-data, .diagnose-data { width: 100%; table-layout: fixed; font-size: .93rem; border-collapse: collapse; }
+.chart-data th, .chart-data td, .diagnose-data th, .diagnose-data td { overflow-wrap: anywhere; padding: .25rem; text-align: left; border-bottom: 1px solid var(--ol-line); }
+.diagnose-data td { font-variant-numeric: tabular-nums; }
+.diagnose-data th:first-child { width: 49%; }
+@media (max-width: 879px) {
+  .viewer-card { position: relative; z-index: 1; }
+  .installaties { padding: 8px; }
+}
+@media (max-width: 880px) and (min-height: 640px) {
+  .viewer-card.show-flow { position: sticky; top: 0; }
+}
+@media (max-width: 480px) {
+  .wrap { width: calc(100% - 24px); }
+  #transport .btn, #views button { font-size: .87rem; }
+  .legend { flex-wrap: wrap; }
+}

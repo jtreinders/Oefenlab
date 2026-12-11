@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mijn voortgang · Rekenlab</title>
+<meta name="description" content="Bekijk en bewaar je lokale oefenoverzicht van Rekenlab.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="stylesheet" href="voortgang.css">
+</head>
+<body data-vak="wiskunde">
+<main class="ol-wrap">
+ <header class="ol-head"><div><h1 class="ol-title">Mijn voortgang in Rekenlab</h1><p id="indication" class="ol-lead"></p>
+ <a class="ol-btn-ghost" href="index.html?tab=oefenen">Terug naar Rekenlab</a></div></header>
+ <p id="read-status" role="status"></p>
+ <section class="ol-card" aria-labelledby="advice-title">
+  <h2 id="advice-title">Wat kan ik hierna oefenen?</h2>
+  <p id="advice-empty">Zodra je antwoorden laten zien waar herhaling kan helpen, verschijnen hier oefeningen.</p>
+  <ol id="advice"></ol>
+ </section>
+ <section aria-labelledby="domains-title">
+  <h2 id="domains-title">Per rekendomein</h2>
+  <p>Open een domein om je vaardigheden te bekijken. Een positieve oefenindicatie vraagt minstens twee verschillende sommen op stap 2 of hoger, goed bij de eerste poging zonder hulp.</p>
+  <div id="domains"></div>
+ </section>
+ <section class="ol-card" aria-labelledby="recent-title">
+  <h2 id="recent-title">Onlangs geoefend</h2>
+  <p id="recent-empty">Je hebt in deze browser nog geen opgaven beantwoord.</p>
+  <ul id="recent"></ul>
+ </section>
+ <section class="ol-card" aria-labelledby="export-title">
+  <h2 id="export-title">Bewaar je overzicht</h2>
+  <p>Download een bestand met dit overzicht. Jij bepaalt met wie je het deelt.</p>
+  <button id="progress-export" class="ol-btn-ghost" type="button" disabled>Download overzicht (JSON)</button>
+ </section>
+</main>
+<script type="module" src="browser/voortgang-pagina.js"></script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>
