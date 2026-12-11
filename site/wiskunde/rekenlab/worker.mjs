@@ -1,10 +1,10 @@
 // De UI ontvangt uitsluitend publicQuestion en beoordelingen, geen antwoordmodel.
 import {recover} from './recovery.mjs';
-import {Practice} from './session.mjs';
+import {LearningPractice} from './leerroute.mjs';
 import {generate,publicQuestion} from './generators.mjs';
 import {check} from './check.mjs';
 import {learnerHint,questionHint} from './language.mjs';
-let practice=new Practice();
+let practice=new LearningPractice();
 self.onmessage=({data:{id,method,args=[]}})=>{
  try{
   let value;

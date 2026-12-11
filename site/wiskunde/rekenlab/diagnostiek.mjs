@@ -15,8 +15,10 @@ const minimum = 10;
 export const diagnosticLimit = 2 * probes.length;
 
 export function firstAttempts(learner, skillId) {
- const history = learner?.skills?.[skillId]?.history;
- if (!Array.isArray(history)) return [];
+ const state = learner?.skills?.[skillId];
+ const training = Array.isArray(state?.history) ? state.history : [];
+ const observations = Array.isArray(state?.diagnosticHistory) ? state.diagnosticHistory : [];
+ const history = [...training, ...observations];
  const seen = new Set();
  return history.filter(row => {
   if (!row || row.first === false || typeof row.correct !== 'boolean' ||
@@ -26,13 +28,17 @@ export function firstAttempts(learner, skillId) {
   if (seen.has(row.questionId)) return false;
   seen.add(row.questionId);
   return true;
- });
+ }).sort((a,b) => a.at - b.at);
 }
 
 export function diagnosticSkills(learner) {
  return probes.map(pair => [...pair].sort((a, b) =>
   (firstAttempts(learner, a).at(-1)?.at ?? -1) - (firstAttempts(learner, b).at(-1)?.at ?? -1)
  )[0]);
+}
+
+export function validDiagnosticSelection(ids) {
+ return ids.length === probes.length && ids.every((id, index) => probes[index].includes(id));
 }
 
 const independent = row => row.correct && !row.helped;

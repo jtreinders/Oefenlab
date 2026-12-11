@@ -14,11 +14,15 @@ import {mountFields} from './structured-fields.mjs';
 import {mountPrecision} from './precision-ui.mjs';
 import {deliverResult} from './delivery.mjs';
 import {mountIntegerLine} from './integer-line.mjs';
-import {skills} from './skills.mjs';
+import {prerequisiteFor,skills} from './skills.mjs';
 import {parse} from './rational.mjs';
 import {labRoot} from './paths.mjs';
 import {heeftVakuitleg,uitlegPerVaardigheid,heeftStappenbeelden,stappenbeelden} from './uitleg/index.mjs';
 import {maakStappenspeler} from './uitleg/speler.mjs';
+import {diagnosticLimit,firstAttempts} from './diagnostiek.mjs';
+import {repetitionSkills} from './slimme-herhaling.mjs';
+import {describeEvidence,evidenceLabels} from './voortgang.mjs';
+const diagnosticSummary = summary => summary?.contractVersion === 'diagnostic-1';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const tabNames = new Map([['oefenen', 'practice'], ['vrij', 'free'], ['uitleg', 'explain']]);
 const tabParams = new Map(Array.from(tabNames, ([param, name]) => [name, param]));
@@ -31,6 +35,7 @@ const worker=new Worker(new URL('./worker.mjs',import.meta.url),{type:'module'})
 let initializing=true, workerFailed=false, navigationFailures=0, snapshotStored=false, deliveryPending=0, deliveryUnsafe=false;
 let callId=0,snapshot=null,q=null,answered=false,free=false,tab='practice',graph=null,lastSummary=null,busy=false;
 let disposeLine=()=>{},hintIndex=0,lastCheckedAnswer,structuredFields=null,statisticsFields=null,representationHelp=null;
+const inDiagnostic = () => !free && snapshot?.session?.mode === 'diagnostic';
 const readOnlyCalls = new Set(['preview', 'checkPreview', 'summary']);
 const changedSave = 'Je voortgang is gewijzigd op een andere pagina. Vernieuw deze pagina om verder te gaan.';
 let knownSave;
@@ -257,11 +262,22 @@ function updatePanels(){
  const practice = tab === 'practice';
  $('explain').hidden = tab !== 'explain';
  $('exercise').hidden = tab === 'explain' || !q;
- $('result').hidden = !practice || !!q || !lastSummary;
+ const diagnosticResult = diagnosticSummary(lastSummary);
+ $('result').hidden = !practice || !!q || !lastSummary || diagnosticResult;
+ $('diagnostic-result').hidden = !practice || !!q || !diagnosticResult;
  $('setup').hidden = tab === 'explain' || !!q || (practice && !!lastSummary);
  $('outside-practice').hidden = !practice || !outsidePractice;
  $('start').disabled = workerFailed || initializing || (practice && outsidePractice);
  $('start').textContent = practice ? 'Start tien opgaven' : 'Probeer een losse opgave';
+ $('learning-routes').hidden = Boolean(scope) || !practice || $('setup').hidden;
+ if(!$('learning-routes').hidden){
+  const hasRepetition = repetitionSkills(snapshot?.learner).length > 0;
+  $('start-diagnostic').disabled = $('start').disabled;
+  $('start-repetition').disabled = $('start').disabled || !hasRepetition;
+  $('repetition-info').textContent = hasRepetition
+   ? 'Oefen tien opgaven over onderwerpen waarbij je eerder een fout maakte of hulp gebruikte.'
+   : 'Na een fout of een antwoord met hulp kan Rekenlab opgaven voor je kiezen.';
+ }
 }
 async function setTab(next){
  tab = next;
@@ -296,6 +312,12 @@ for(const button of root.querySelectorAll('[data-tab]')){
   });
  };
 }
+function consumeAdviceLink(){
+ const url=new URL(location.href);
+ if(!url.searchParams.has('advies'))return;
+ url.searchParams.delete('advies');
+ history.replaceState(history.state,'',url);
+}
 $('start').onclick=()=>action(async()=>{
  if(!free){
   if(outsidePractice) return;
@@ -305,17 +327,33 @@ $('start').onclick=()=>action(async()=>{
  q=free
   ? await rpc('preview',{skillId:selected()[0],tier:1,seed})
   : await rpc('start',{skillIds:selected(),scope,mode:$('mode').value,seed});
+ if(!free)consumeAdviceLink();
  render();
  updatePanels();
 });
+for(const [id,mode] of [['start-diagnostic','diagnostic'],['start-repetition','repeat']]){
+ $(id).onclick=()=>action(async()=>{
+  if(scope || outsidePractice || tab!=='practice' || q || lastSummary)return;
+  const seed=crypto.getRandomValues(new Uint32Array(1))[0];
+  q=await rpc('start',{mode,seed});
+  consumeAdviceLink();
+  render();
+  updatePanels();
+ });
+}
 const displayNumber=value=>String(value).replace(/(\d)\.(\d)/g,'$1,$2');
 function table(xs,ys,editable){return `<div class="table-wrap"><table><caption>Tabel met x en y</caption><tbody><tr><th scope="row">x</th>${xs.map(x=>`<td>${displayNumber(x)}</td>`).join('')}</tr><tr><th scope="row">y</th>${ys.map((y,i)=>`<td>${editable||y===null?`<label><span class="ol-sr">y bij x = ${displayNumber(xs[i])}</span><input class="ol-input table-value" inputmode="decimal" data-index="${i}" autocomplete="off"></label>`:esc(displayNumber(y))}</td>`).join('')}</tr></tbody></table></div>`;}
 function render(){
  disposeLine();disposeLine=()=>{};structuredFields=null;statisticsFields=null;representationHelp=null;hintIndex=!free&&(q.skillId==='rk.m.010'||q.data?.fraction4o||['structured-fields','statistics-4q'].includes(q.presentation))?(snapshot.session?.pending?.hintLevel||0):0;lastCheckedAnswer=undefined;answered=false;graph=null;$('setup').hidden=true;$('exercise').hidden=false;$('feedback').hidden=true;$('next').hidden=true;$('next').classList.remove('ol-btn');$('next').classList.add('ol-btn-ghost');$('check').hidden=false;$('check').textContent='Controleer';$('visual').innerHTML='';$('inputs').innerHTML='';
  const results=snapshot.session?.results??[];
  const questionNumber=results.length+(results.at(-1)?.questionId===q.questionId?0:1);
- $('progress').textContent=free?'Vrij proberen · telt niet mee':`Opgave ${questionNumber} van 10`;
- $('bar').hidden=free;$('bar').value=snapshot.session?.results.length||0;
+ const diagnostic=inDiagnostic(),repeat=!free&&snapshot.session?.mode==='repeat';
+ $('progress').textContent=free?'Vrij proberen · telt niet mee':diagnostic
+  ?`Starttoets · opgave ${questionNumber} · maximaal ${diagnosticLimit}`
+  :`${repeat?'Slim herhalen · ':''}Opgave ${questionNumber} van 10`;
+ $('bar').hidden=free||diagnostic;$('bar').value=snapshot.session?.results.length||0;
+ $('reset').hidden=false;
+ $('abort').textContent=diagnostic?'Stop en bekijk je antwoorden':'Stop deze reeks';
  $('level').textContent=`${skills[q.skillId].label} · stap ${q.tier} van 5`+(!free&&snapshot.session?.pending?.diagnostic?' · voorvaardigheid':'');$('prompt').textContent=q.prompt;$('prompt').classList.toggle('is-short-calculation',q.prompt.trim().length<=32&&/[=?:×÷+−-]/.test(q.prompt));
  const p=q.presentation,d=q.data||{};
  if(p==='statistics-4q'){
@@ -582,18 +620,75 @@ function restoreRemainderDraft(){try{const draft=JSON.parse(localStorage.getItem
 function saveRatioDraft(){try{localStorage.setItem('rekenlab_ratio_draft',JSON.stringify({questionId:q.questionId,values:[...root.querySelectorAll('.ratio-value')].map(el=>el.value)}));}catch{}}
 function restoreRatioDraft(){try{const draft=JSON.parse(localStorage.getItem('rekenlab_ratio_draft')),fields=[...root.querySelectorAll('.ratio-value')];if(draft?.questionId===q.questionId&&Array.isArray(draft.values)&&draft.values.length===fields.length&&draft.values.every(v=>typeof v==='string'))fields.forEach((el,i)=>el.value=draft.values[i]);}catch{}}
 function answer(){if(statisticsFields)return statisticsFields.answer();if(structuredFields)return structuredFields.values();if(q.presentation==='unit-values')return [...root.querySelectorAll('.ratio-value')].map(el=>el.disabled?'':el.value.trim()).join(';');if(q.presentation==='ratio-table'){const values=[...root.querySelectorAll('.ratio-value')].map(el=>el.value.trim());return values.length===1?values[0]:values;}if(q.presentation==='remainder'){const groups=$('groups').value.trim(),rest=$('remainder').value.trim();return groups||rest?`${groups} rest ${rest}`.trim():'';}const vals=[...root.querySelectorAll('.table-value')].map(el=>el.value);if(q.presentation==='graph'){readScale();draw();return {values:vals,points:graph.points,line:graph.line,scale:graph.scale};}if(q.presentation==='points')return graph.points;if(q.presentation==='table-input')return vals;if(q.presentation==='table-fill')return vals[0];return $('answer').value;}
-function showAssessment(result){answered=true;statisticsFields?.showFeedback(result.components);structuredFields?.showFeedback(result.fieldFeedback);if(q.data?.measurementPrecision||q.data?.arithmetic4j||q.answerForm==='composite')root.querySelectorAll('.ratio-value').forEach((field,i)=>(field.type==='hidden'&&q.data?.placementLine?$('integer-line'):field).setAttribute('aria-invalid',String(result.components?.[q.data.fields[i].id]===false)));notice(result.feedback+(result.adaptation?.decision==='promote'?' De volgende keer oefen je een stap verder.':'')+(free?' Dit antwoord telt niet mee.':''),result.correct?'goed':'hint');$('check').textContent='Controleer verbeterd antwoord';$('check').hidden=Boolean(result.correct);$('next').hidden=false;$('next').classList.toggle('ol-btn',Boolean(result.correct));$('next').classList.toggle('ol-btn-ghost',!result.correct);}
+function showAssessment(result, improvement=false){answered=true;statisticsFields?.showFeedback(result.components);structuredFields?.showFeedback(result.fieldFeedback);if(q.data?.measurementPrecision||q.data?.arithmetic4j||q.answerForm==='composite')root.querySelectorAll('.ratio-value').forEach((field,i)=>(field.type==='hidden'&&q.data?.placementLine?$('integer-line'):field).setAttribute('aria-invalid',String(result.components?.[q.data.fields[i].id]===false)));notice(result.feedback+(result.adaptation?.decision==='promote'?' De volgende keer oefen je een stap verder.':'')+(free?' Dit antwoord telt niet mee.':'')+(improvement&&result.correct?' Je hebt je antwoord verbeterd. Je eerste poging blijft apart staan.':''),result.correct?'goed':'hint');$('check').textContent='Controleer verbeterd antwoord';$('check').hidden=inDiagnostic()||Boolean(result.correct);$('reset').hidden=inDiagnostic();
+ $('next').textContent=inDiagnostic()&&snapshot.session.status==='completed'?'Bekijk je oefenadvies':'Volgende';
+ $('next').hidden=false;$('next').classList.toggle('ol-btn',Boolean(result.correct));$('next').classList.toggle('ol-btn-ghost',!result.correct);}
 function bindExercise(){
-$('answer-form').onsubmit=e=>{e.preventDefault();action(async()=>{if(q.data?.options&&!answer()){notice('! Kies eerst een antwoord.','hint');root.querySelector('[data-choice]')?.focus();return;}if((q.answerForm==='line-position'&&answer()==='')||(q.data?.placementLine&&!$('inputs').querySelector('input[type="hidden"]').value)){notice('! Wijs eerst een streepje op de lijn aan.','hint');$('integer-line').focus();return;}if(q.data?.scale&&!free&&!answered)await rpc('representation',$('precision-representation').value);if(representationHelp)await representationHelp;const submittedAnswer=structuredClone(answer());const result=free?await rpc('checkPreview',q,submittedAnswer):answered?await rpc('retry',q,submittedAnswer):await rpc('submit',q.questionId,submittedAnswer);lastCheckedAnswer=submittedAnswer;showAssessment(result);});};
+$('answer-form').onsubmit=e=>{e.preventDefault();action(async()=>{if(inDiagnostic()&&answered)return;if(q.data?.options&&!answer()){notice('! Kies eerst een antwoord.','hint');root.querySelector('[data-choice]')?.focus();return;}if((q.answerForm==='line-position'&&answer()==='')||(q.data?.placementLine&&!$('inputs').querySelector('input[type="hidden"]').value)){notice('! Wijs eerst een streepje op de lijn aan.','hint');$('integer-line').focus();return;}if(q.data?.scale&&!free&&!answered)await rpc('representation',$('precision-representation').value);if(representationHelp)await representationHelp;const submittedAnswer=structuredClone(answer());const result=free?await rpc('checkPreview',q,submittedAnswer):answered?await rpc('retry',q,submittedAnswer):await rpc('submit',q.questionId,submittedAnswer);lastCheckedAnswer=submittedAnswer;showAssessment(result,answered&&!free);});};
 $('hint').onclick=()=>action(async()=>{const hint=free||answered?await rpc('hintPreview',q,hintIndex,lastCheckedAnswer):await rpc('hint');hintIndex=Math.min(2,hintIndex+1);notice('! '+hint+(answered?' Je eerste antwoord blijft voor de voortgang staan.':''),'hint');});
 $('reset').onclick=()=>{$('check').hidden=false;$('next').classList.remove('ol-btn');$('next').classList.add('ol-btn-ghost');disposeLine.reset?.();structuredFields?.reset();statisticsFields?.reset();for(const button of root.querySelectorAll('[data-choice]'))button.setAttribute('aria-pressed','false');if(graph&&!graph.readOnly){graph.points=[];graph.line=[];draw();}root.querySelectorAll('#answer-form input:not(.structured-fields input),#answer-form select:not(.structured-fields select),.table-value').forEach(input=>{if(!input.id.startsWith('scale-'))input.value='';});if(q.data?.fixedUnit)saveMeasurementDraft();if(q.presentation==='remainder')saveRemainderDraft();if(['ratio-table','unit-values'].includes(q.presentation)){root.querySelector('.ratio-value[data-index="1"]')?.dispatchEvent(new Event('input'));saveRatioDraft();}notice('! Probeer het opnieuw. '+(answered?'Je eerste antwoord blijft voor de voortgang staan.':''),'info');};
 $('next').onclick=()=>action(async()=>{if(free){q=await rpc('preview',{skillId:q.skillId,tier:q.tier,seed:(q.seed+1)>>>0});render();return;}if(snapshot.session.status==='completed'){showResults(await rpc('summary'));return;}q=await rpc('next');render();});
 $('abort').onclick=()=>action(async()=>{if(free){disposeLine();q=null;updatePanels();}else showResults(await rpc('abort'));});
 }
 bindExercise();
-function showResults(summary, focus=true){disposeLine();q=null;lastSummary=summary;$('exercise').hidden=true;$('result').hidden=false;$('setup').hidden=true;const correct=summary.results.filter(r=>r.correct).length;$('result-text').textContent=`${summary.completedTen?'Reeks afgerond':'Reeks afgebroken'}: ${correct} van ${summary.results.length} eerste antwoorden goed. Een verbeterd antwoord verandert deze telling niet.`;
+function adviceLink(id){
+ const link=document.createElement('a');
+ link.href=new URL(`index.html?tab=oefenen&vaardigheid=${encodeURIComponent(id)}&advies=1`,labRoot);
+ link.textContent=skillLabel(skills[id]);
+ return link;
+}
+function showDiagnosticResults(summary){
+ $('diagnostic-result-text').textContent=summary.results.length
+  ? `Je beantwoordde ${summary.results.length} opgaven. Dit is een eerste oefenindicatie. Open Mijn voortgang om ook je eerdere antwoorden te bekijken.`
+  : 'Je hebt in deze ronde nog geen opgaven beantwoord.';
+ const groups=new Map();
+ for(const row of summary.results){
+  if(!groups.has(row.skillId))groups.set(row.skillId,[]);
+  groups.get(row.skillId).push({...row,contentKey:row.features?.contentKey,coverageKey:row.features?.coverageKey});
+ }
+ const labeled=[...groups].map(([id,rows])=>({id,...describeEvidence(rows)}));
+ const target=$('diagnostic-evidence');
+ target.replaceChildren();
+ for(const [status,label] of Object.entries(evidenceLabels)){
+  const heading=document.createElement('h3');
+  heading.textContent=label;
+  target.append(heading);
+  const links=labeled.filter(entry=>entry.status===status);
+  if(links.length){
+   const list=document.createElement('ul');
+   for(const {id,lastDifficulty} of links){
+    const item=document.createElement('li');
+    const prerequisite=status==='practice'&&prerequisiteFor(id,lastDifficulty?.candidate);
+    if(prerequisite&&describeEvidence(firstAttempts(snapshot.learner,prerequisite)).status!=='good'){
+     item.append('Oefen eerst ',adviceLink(prerequisite),' en daarna ',adviceLink(id));
+    }else{
+     item.append(adviceLink(id));
+    }
+    list.append(item);
+   }
+   target.append(list);
+  }
+  const note=document.createElement('p');
+  if(status==='unknown'){
+   note.textContent='Voor alle overige vaardigheden is deze ronde te kort.';
+   target.append(note);
+  }else if(!links.length){
+   note.textContent='Voor deze ronde zijn hier nog geen aanwijzingen.';
+   target.append(note);
+  }
+ }
+}
+function showResults(summary, focus=true){disposeLine();q=null;lastSummary=summary;
+ if(diagnosticSummary(summary)){
+  showDiagnosticResults(summary);
+  updatePanels();
+  if(focus)$('diagnostic-result-title').focus();
+  return;
+ }
+$('exercise').hidden=true;$('result').hidden=false;$('setup').hidden=true;const correct=summary.results.filter(r=>r.correct).length;$('result-text').textContent=`${summary.completedTen?'Reeks afgerond':'Reeks afgebroken'}: ${correct} van ${summary.results.length} eerste antwoorden goed. Een verbeterd antwoord verandert deze telling niet.`;
  if(focus)$('result-title').focus();updateReward(summary);
- const ids=[...new Set(summary.results.map(r=>r.skillId))];$('result-skills').innerHTML=ids.map(id=>{const rows=summary.results.filter(r=>r.skillId===id),state=snapshot.learner.skills[id];return `<p><strong>${esc(skills[id].label)}</strong>: ${rows.filter(r=>r.correct).length}/${rows.length} goed · stap ${state.tier}/5 · ${state.mastered?'voorlopig beheerst':'nog oefenen'}.</p>`;}).join('');$('result-list').innerHTML=summary.results.map(r=>`<li>${esc(skills[r.skillId].label)}: ${r.correct?'✓ goed':'! verder oefenen'}${r.helped?' (met hulp)':''} · stap ${r.tier} · ${esc(r.variant)}</li>`).join('');}
+ const improved=new Set(snapshot.session.improvements?.filter(row=>row.result.correct).map(row=>row.questionId));
+ const ids=[...new Set(summary.results.map(r=>r.skillId))];$('result-skills').innerHTML=ids.map(id=>{const rows=summary.results.filter(r=>r.skillId===id),state=snapshot.learner.skills[id];return `<p><strong>${esc(skills[id].label)}</strong>: ${rows.filter(r=>r.correct).length}/${rows.length} goed · stap ${state.tier}/5 · ${state.mastered?'voorlopig beheerst':'nog oefenen'}.</p>`;}).join('');$('result-list').innerHTML=summary.results.map(r=>`<li>${esc(skills[r.skillId].label)}: ${r.correct?'✓ goed':'! verder oefenen'}${r.helped?' (met hulp)':''}${improved.has(r.questionId)&&!r.correct?' · daarna verbeterd':''} · stap ${r.tier} · ${esc(r.variant)}</li>`).join('');}
 let deliveryNumber=0;
 async function updateReward(summary){
  const number=++deliveryNumber;deliveryPending++;deliveryUnsafe=true;
@@ -614,7 +709,12 @@ async function updateReward(summary){
  }finally{deliveryPending--;}
 }
 $('reward-retry').onclick=()=>{if(lastSummary)updateReward(lastSummary);};
-$('again').onclick=()=>{++deliveryNumber;lastSummary=null;$('result').hidden=true;$('setup').hidden=false;};
+$('again').onclick=$('diagnostic-again').onclick=()=>{
+ ++deliveryNumber;
+ lastSummary=null;
+ updatePanels();
+ if(!scope)$('start').focus();
+};
 $('export').onclick=()=>{const blob=new Blob([JSON.stringify(lastSummary,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='rekenlab-resultaten.json';a.click();URL.revokeObjectURL(url);};
 // Navigatie leest uitsluitend UI-status; zij start of stopt nooit een reeks.
 window.RekenBouwNavigatie?.configure({
@@ -635,10 +735,10 @@ function preserveRecovery(){try{if(savedRaw)localStorage.setItem('rekenlab_recov
 if(parseFailed)preserveRecovery();
 async function resumeExercise(restored){
  const last=restored.summary.results.at(-1);
- if(!restored.question&&(['rekenlab.gegevens4q','rekenlab.opgaven4s','rekenlab.opgaven4t','rekenlab.opgaven4u','rekenlab.opgaven4v','rekenlab.opgaven4x'].includes(last?.generatorId)||last?.skillId==='rk.m.025')){
+ if(!restored.question&&last&&(snapshot.session.mode==='repeat'||['rekenlab.gegevens4q','rekenlab.opgaven4s','rekenlab.opgaven4t','rekenlab.opgaven4u','rekenlab.opgaven4v','rekenlab.opgaven4x'].includes(last?.generatorId)||last?.skillId==='rk.m.025')){
   q=await rpc('preview',last);render();
   const improvement=snapshot.session.improvements?.findLast(row=>row.questionId===q.questionId);
-  showAssessment(improvement?.result??last);
+  showAssessment(improvement?.result??last,Boolean(improvement));
  }else{q=restored.question||await rpc('next');render();}
 }
 $('start').disabled = true;
@@ -652,7 +752,11 @@ try {
   if(restored.summary?.status === 'active' && !outsidePractice){
    restoredPractice = restored;
   }else if(restored.summary?.status !== 'active' && restored.summary){
-   if(!scope || restored.summary.results.every(row => scope.includes(row.skillId))){
+   if(diagnosticSummary(restored.summary)){
+    if(!scope && !(requestedSkill && params.has('advies')))showResults(restored.summary, !params.has('tab') || params.get('tab') === 'oefenen');
+   }else if(requestedSkill && params.has('advies')){
+    if(restored.summary.completedTen)void transferOutsideResult(restored.summary);
+   }else if(!scope || restored.summary.results.every(row => scope.includes(row.skillId))){
     showResults(restored.summary, !params.has('tab') || params.get('tab') === 'oefenen');
    }else if(restored.summary.completedTen){
     // Laat ook een reeks die op de vorige pagina is afgerond nog ontvangen.
