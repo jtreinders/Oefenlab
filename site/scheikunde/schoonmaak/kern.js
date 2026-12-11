@@ -81,6 +81,16 @@ export const FUNCTIE_INGR=[
   ['het uv-filter in zonnebrandcrème','neemt uv-straling op of weerkaatst die'],
   ['het conserveermiddel','zorgt dat het product langer goed blijft'],
 ];
+// zelf maken (Vrij proberen › Zelf tandpasta / haargel maken)
+export const RECEPT_FUNCTIE=[
+  ['het krijt in zelfgemaakte tandpasta','schuurmiddel: poetst tandplak weg','tandpasta',2],
+  ['de sorbitol in zelfgemaakte tandpasta','zoetstof die ook vocht vasthoudt','tandpasta',1],
+  ['de glycerine in zelfgemaakte tandpasta','houdt vocht vast, zodat de pasta niet uitdroogt','tandpasta',3],
+  ['de xanthaan in zelfgemaakte tandpasta','bindmiddel: maakt de pasta dik','tandpasta',3],
+  ['de pepermuntolie in zelfgemaakte tandpasta','smaakstof','tandpasta',5],
+  ['de gelvormer in haargel','verdikker: maakt van water een gel','haargel',1],
+  ['het conserveermiddel in haargel','remt de groei van bacteriën en schimmels','haargel',5],
+];
 export const COSMETISCH=['handzeep','haargel','mascara','zonnebrandcrème','bodylotion','mondspoelmiddel','deodorant','shampoo','tandpasta','lippenstift'];
 export const NIET_COSMETISCH=['afwasmiddel','ontkalker','wasmiddel','ruitenreiniger','gootsteenontstopper','allesreiniger'];
 
@@ -91,7 +101,7 @@ export const LEVELS=[
   {id:3,title:'Zeep',ex:'kop in water · staart in vet',desc:'Hoe zeep vet loshaalt: het zeepmolecuul en de emulsie.'},
   {id:4,title:'Schoonmaken en ontsmetten',ex:'schoonmaken · desinfecteren · steriliseren',desc:'Het verschil tussen wegspoelen, veel micro-organismen onschadelijk maken en steriliseren.'},
   {id:5,title:'Hard en zacht water',ex:'veel kalk → kalkzeep',desc:'Hard water, kalkzeep en waarom je dan meer zeep nodig hebt.'},
-  {id:6,title:'Cosmetica',ex:'crème · shampoo · tandpasta',desc:'Cosmetische middelen, hun hoofdbestanddelen en hoe ze werken.'},
+  {id:6,title:'Cosmetica',ex:'crème · shampoo · tandpasta · haargel',desc:'Cosmetische middelen, hun hoofdbestanddelen, hoe ze werken en wat elke stof doet als je ze zelf maakt.'},
   {id:7,title:'Alles door elkaar',ex:'water, zeep of crème?',desc:'Vragen uit alle onderdelen.'},
 ];
 
@@ -195,7 +205,16 @@ function l5(){
 
 /* L6 cosmetica */
 function l6(){
-  const v=kies(['welke','wat','hoofd','hoofd','functie','functie','creme']);
+  const v=kies(['welke','wat','hoofd','hoofd','functie','functie','creme','recept','recept','krijt','gel','mengsel']);
+  if(v==='recept'){const [i,f,r,st]=kies(RECEPT_FUNCTIE);
+    return {tag:'zelf maken',ask:`Je maakt zelf ${r}.`,big:`Wat doet ${i}?`,beeld:{scene:'recept',r,stap:st,gedaan:false},
+      stappen:[keuze(`Wat doet ${i}?`,f,RECEPT_FUNCTIE.map(x=>x[1]),{kern:true,hint:'Kijk naar de stof in het beeld. Schuurt het, maakt het dik, geeft het smaak of houdt het iets tegen?',na:{gedaan:true,sinds:-99}})]};}
+  if(v==='krijt')return {tag:'krijt in water',ask:'Je roert krijt (calciumcarbonaat) door water.',big:'Wat ontstaat er?',beeld:{scene:'recept',r:'tandpasta',stap:2,gedaan:false},
+    stappen:[keuze('Wat ontstaat er als je krijt door water roert?','een suspensie: kleine korrels zweven in het water',['een suspensie: kleine korrels zweven in het water','een oplossing: het krijt lost op','een emulsie: oliedruppeltjes in water'],{kern:true,hint:'Krijt lost bijna niet op in water. Wat doen de korrels dan?',na:{gedaan:true,sinds:-99},fb:{'een oplossing: het krijt lost op':'Krijt lost bijna niet op. Het water wordt wit en troebel.'}})]};
+  if(v==='gel')return {tag:'een gel maken',ask:'Je roert gelvormer door water.',big:'Wat doen de lange ketenmoleculen?',beeld:{scene:'recept',r:'haargel',stap:2,gedaan:false},
+    stappen:[keuze('Wat gebeurt er met de ketens van de gelvormer als je roert?','Ze rollen uit, binden water en vormen samen een netwerk.',['Ze rollen uit, binden water en vormen samen een netwerk.','Ze breken in kleine stukjes en lossen op.','Ze reageren met water tot een nieuwe stof.'],{kern:true,hint:'In het poeder zijn de ketens opgerold. Een gel houdt water vast.',na:{gedaan:true,sinds:-99}})]};
+  if(v==='mengsel')return {tag:'mengsel of stof?',ask:'Je mengt water, sorbitol, krijt, glycerine, xanthaan, zeep en pepermuntolie tot een gladde pasta.',big:'Is tandpasta een zuivere stof?',beeld:{scene:'recept',r:'tandpasta',stap:6,gedaan:false},
+    stappen:[keuze('Wat is de zelfgemaakte tandpasta?','een mengsel: alle stoffen zijn er nog',['een mengsel: alle stoffen zijn er nog','een zuivere stof: er is een nieuwe stof ontstaan','een oplossing: alles is opgelost'],{kern:true,hint:'Is er een reactie geweest? Kijk ingezoomd naar de deeltjes.',na:{gedaan:true,sinds:-99},fb:{'een oplossing: alles is opgelost':'Krijt lost niet op: de korrels zitten nog in de pasta.'}})]};
   if(v==='welke'){const goed=kies(COSMETISCH),afl=hussel(NIET_COSMETISCH).slice(0,3);
     return {tag:'cosmetisch?',ask:'Cosmetische middelen gebruik je voor je eigen lichaam.',big:'Welk middel is cosmetisch?',beeld:{scene:'cosmetica',p:null},
       stappen:[keuze('Welk van deze middelen is een cosmetisch middel?',goed,afl,{kern:true,hint:'Wassen, reinigen, verzorgen en verfraaien van je lichaam. Niet van je huis of je kleding.'})]};}

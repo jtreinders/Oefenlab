@@ -1666,7 +1666,7 @@ window.ONDERDELEN = [
     titel: "Zeep en schoonmaken",
     schooltype: "vmbo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
     soort: "Lab",
-    tekst: "Water als oplosmiddel, zeep en vet, ontsmetten en hard water.", zoektekst: "Water als oplosmiddel en spoelmiddel, soorten water indampen, zeep en vet, ontsmetten, hard water en kalkzeep, en crème, shampoo en tandpasta.",
+    tekst: "Water als oplosmiddel, zeep en vet, ontsmetten en hard water.", zoektekst: "Water als oplosmiddel en spoelmiddel, soorten water indampen, zeep en vet, ontsmetten, hard water en kalkzeep, en crème, shampoo en tandpasta. Maak zelf tandpasta en haargel en zie wat de moleculen doen.",
     plaatje: "img/schoonmaaklab.jpg",
     bestand: "scheikunde/schoonmaak/"
   },

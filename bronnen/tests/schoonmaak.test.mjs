@@ -2,13 +2,15 @@
 import test from 'node:test';import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 const K=await import('../../site/scheikunde/schoonmaak/kern.js');
-const SCENES=new Set(['functies','afwas','indampen','zeep','hardheid','ontsmetten','cosmetica']);
+const RC=await import('../../site/scheikunde/schoonmaak/recepten.js');
+const SCENES=new Set(['functies','afwas','indampen','zeep','hardheid','ontsmetten','cosmetica','recept']);
 test('elke gegenereerde vraag is geldig (alle onderdelen, 400 keer)',()=>{
   for(const L of K.LEVELS)for(let i=0;i<400;i++){const q=K.maakVraag(L.id);
     assert.ok(q.ask&&q.big&&q.stappen.length,`L${L.id} leeg`);
     assert.ok(q.stappen.some(s=>s.kern),`L${L.id} ${q.tag}: geen kernstap`);
     assert.ok(SCENES.has(q.beeld.scene),`${q.tag}: onbekende scène ${q.beeld.scene}`);
     if(q.beeld.sel)assert.ok(K.soortWater(q.beeld.sel));if(q.beeld.p)assert.ok(K.product(q.beeld.p));
+    if(q.beeld.scene==='recept')assert.ok(RC.RECEPTEN[q.beeld.r]?.stappen[q.beeld.stap],`${q.tag}: onbekende receptstap`);
     for(const s of q.stappen){
       if(s.type==='keuze'){assert.ok(s.opties.length>=2);assert.equal(new Set(s.opties).size,s.opties.length,`${q.tag}: dubbele optie`);assert.ok(s.goed>=0&&s.goed<s.opties.length);}
       else assert.ok(K.controleerGetal(s,String(s.goed).replace('.',',')).ok,`${q.tag}: getal`);
@@ -102,4 +104,45 @@ test('ook de statische foto’s bij verzorging en hygiëne staan lokaal',()=>{
     assert.doesNotMatch(B.tekenCosmetica({p,etiket:false},K.PRODUCTEN),/conserveermiddel|keukenzout|emulgator/);
   }
   assert.match(readFileSync(new URL('index.html',map),'utf8'),/\.\/beeld\/indampopstelling[.]webp/);
+});
+
+test('recepten: elke stap tekent vóór en na, zonder externe bronnen',()=>{
+  for(const [id,r] of Object.entries(RC.RECEPTEN)){
+    assert.ok(r.stappen.length>=6,id);
+    r.stappen.forEach((st,i)=>{
+      assert.ok(st.doe&&st.functie&&st.wat&&st.stof,`${id} ${i}`);
+      if(st.voorspel)assert.ok(st.voorspel.goed>=0&&st.voorspel.goed<st.voorspel.opties.length);
+      for(const b of [{gedaan:false},{gedaan:true,sinds:0}]){
+        const svg=RC.tekenRecept({r:id,stap:i,...b},1);
+        assert.match(svg,/^<svg viewBox="0 0 404 298"/);
+        assert.doesNotMatch(svg,/NaN|undefined|https?:/,`${id} stap ${i+1}`);
+        assert.ok(RC.labelRecept({r:id,stap:i,...b}).includes(st.stof));
+      }
+    });
+  }
+});
+test('recepten: het beeld beweegt en de animatie loopt af',()=>{
+  const b={r:'tandpasta',stap:2,gedaan:true,sinds:0};
+  assert.notEqual(RC.tekenRecept(b,1),RC.tekenRecept(b,2));
+  assert.equal(RC.voortgang(b,0),0);assert.equal(RC.voortgang(b,99),1);
+  assert.equal(RC.voortgang({...b,sinds:-99},0),1,'minder beweging: meteen klaar');
+  assert.equal(RC.voortgang({...b,gedaan:false},99),0);
+});
+test('recepten: krijt lost niet op, gelvormer rolt uit, poetsen haalt plak weg',()=>{
+  const krijt=RC.lensSpec({r:'tandpasta',stap:2,gedaan:true},1);assert.ok(krijt.krijt>0&&krijt.water>0);
+  assert.equal(RC.lensSpec({r:'haargel',stap:2,gedaan:true},0).keten.u,.08);
+  assert.equal(RC.lensSpec({r:'haargel',stap:2,gedaan:true},1).keten.u,1);
+  assert.match(RC.tekenRecept({r:'tandpasta',stap:7,gedaan:false},0),/data-deeltje="plak"/);
+  assert.doesNotMatch(RC.tekenRecept({r:'tandpasta',stap:7,gedaan:true,sinds:-99},0),/data-deeltje="plak"/);
+  assert.match(RC.tekenRecept({r:'tandpasta',stap:5,gedaan:true,sinds:-99},0),/data-deeltje="micel"/);
+});
+test('recepten: de hoeveelheden volgen het handboek',()=>{
+  const tp=RC.RECEPTEN.tandpasta.stappen.map(s=>s.hoeveel).join(' | ');
+  for(const h of ['15 mL','8 mL','15 g','10 mL glycerine en 1,5 g xanthaan','5 mL zeep en 6 druppels'])assert.ok(tp.includes(h),h);
+  const hg=RC.RECEPTEN.haargel.stappen.map(s=>s.hoeveel).join(' | ');
+  for(const h of ['50 mL','1,5 g','4 druppels','10 druppels'])assert.ok(hg.includes(h),h);
+});
+test('kleurkeuze haargel: donker is donkerder en telt meer kleurstof',()=>{
+  const l=RC.lensSpec({r:'haargel',stap:3,gedaan:true,kleur:'licht'},1),d=RC.lensSpec({r:'haargel',stap:3,gedaan:true,kleur:'donker'},1);
+  assert.ok(d.kleur.n>l.kleur.n);
 });
