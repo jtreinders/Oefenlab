@@ -1391,6 +1391,14 @@ window.ONDERDELEN = [
     bestand: "natuurkunde/druk.html"
   },
   {
+    vak: "natuurkunde", onderwerp: "krachten",
+    titel: "Drijven en zinken", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Laat blokken los in water en kijk of ze drijven of zinken. Reken met dichtheid en waterdruk.", zoektekst: "Laat blokken los in water, zeewater of spiritus en kijk of ze drijven, zweven of zinken. Bedien een duikboot met een ballasttank. Reken met dichtheid, vloeistofdruk op diepte en de kracht van water op een duikbril. Voor havo/vwo ook de opwaartse kracht (wet van Archimedes) met een krachtmeter.",
+    plaatje: "img/drijvenlab.jpg",
+    bestand: "natuurkunde/drijvenlab/index.html"
+  },
+  {
     vak: "natuurkunde", onderwerp: "licht",
     titel: "Reflections",
     soort: "Spel",
