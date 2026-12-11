@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dichtheid</title>
+<link rel="canonical" href="https://jtreinders.nl/natuurkunde/dichtheid/index.html">
+<meta name="description" content="Ontdek wat dichtheid is: vergelijk blokken op een weegschaal, reken uit wat één kubusje weegt, laat blokken drijven of zinken en bouw een laagjestoren.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="icon" href="data:,">
+<style>
+/* Alleen opmaak die bij dit lab hoort. */
+.stage{background:#fff;padding:6px}
+.stage>svg{width:100%;height:100%;display:block}
+.kant{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.kant>div{display:grid;gap:6px;align-content:start;min-width:0}
+.kant select{width:100%}
+.teller{display:flex;align-items:center;gap:6px}
+.teller output{min-width:3.2em;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.teller .btn{min-width:44px;padding:0 .6em}
+.knoprij{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.giet{border-left:10px solid var(--kl,#ccc)}
+.vtabel{border-collapse:collapse;margin:8px 0;font-variant-numeric:tabular-nums}
+.vtabel td,.vtabel th{border:1px solid var(--line);padding:6px 12px;text-align:center;min-width:3.5em}
+.vtabel th{background:var(--wash);text-align:left}
+.vtabel .vraagteken{font-weight:700;color:var(--vak)}
+.klas1{display:inline-block;font-size:.8rem;font-weight:700;border:1.5px solid var(--vak);color:var(--vak);border-radius:999px;padding:0 .5em;margin-left:.4em;vertical-align:middle}
+.ref{margin-top:8px}
+.ref summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.wsub{font-weight:700;margin:4px 0 0}
+@media (max-width:880px){
+  body.vraag-actief .stage{height:220px}
+  body.vrij-actief .viewer-card{position:sticky;top:0;z-index:6;box-shadow:0 4px 10px rgba(0,0,0,.08)}
+  body.vrij-actief .stage{height:230px;min-height:0}
+  body.vrij-actief .caption,body.vrij-actief .legend{display:none}
+}
+@media (max-width:420px){.kant{grid-template-columns:1fr}}
+</style>
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="natuurkunde">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Dichtheid <small>zwaar voor je grootte</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite"></span>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+    </nav>
+  </header>
+
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="Beeld">
+      <div class="stage" id="stage"><svg id="beeld" viewBox="0 0 640 400" role="img" aria-label="Beeld"></svg></div>
+      <div class="vbar"><button type="button" class="chipbtn" id="pauze" aria-pressed="false">Pauzeren</button><span class="grow"></span></div>
+      <div class="legend plegend" id="legenda"></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: model en bronnen</summary>
+    <p><b>Doel.</b> Een instap in dichtheid voor groep 7–8 en klas 1, vóór het rekenen met de formule. De leerlijn gaat van concreet naar abstract: groot is niet hetzelfde als zwaar, eerlijk vergelijken, wat weegt één kubusje, deeltjes, drijven, laagjes. Pas in het laatste onderdeel (klas 1) komt ρ = m : V.</p>
+    <p><b>Kubusje.</b> Een kubusje is 1 cm bij 1 cm bij 1 cm (1 cm³ = 1 ml). "Gram per kubusje" is dus gram per cm³. Zo sluit het aan op inhoud bij rekenen (Maten omrekenen, Inhoud).</p>
+    <p><b>Waarden.</b> Ronde waarden in g/cm³: piepschuim 0,02; kurk 0,2; hout 0,5; ijs 0,92; water 1,0; pvc 1,4; aluminium 2,7; ijzer 7,9; koper 9,0; lood 11,3; goud 19,3. In Gram per kubusje rekenen leerlingen met hele getallen: ijzer ongeveer 8, koper 9, lood 11, goud 19. Vloeistoffen: honing 1,4; limonadesiroop 1,3; afwasmiddel 1,05; water 1,0; zonnebloemolie 0,92; spiritus 0,80. Echte waarden verschillen per merk en temperatuur.</p>
+    <p><b>Deeltjesmodel.</b> Het aantal stipjes en hoe donker ze zijn, laat alleen de volgorde zien: meer deeltjes in hetzelfde doosje of zwaardere deeltjes geeft een grotere dichtheid. Het is geen schaalmodel. Ijs heeft minder deeltjes per doosje dan water; daarom drijft ijs.</p>
+    <p><b>Laagjestoren.</b> Het model legt de vloeistoffen op volgorde van dichtheid. Water en spiritus mengen wel; staan ze tegen elkaar, dan toont het lab één gemengde laag. Honing, siroop en afwasmiddel lossen langzaam op in water als je roert: giet voorzichtig langs de rand. Zie ook het proefje Laagjestoren.</p>
+    <p><b>Vervolg.</b> Rekenen met ρ = m / V en opzoeken in de Binas oefen je in <a href="../../scheikunde/stoffenlab.html?niveau=onder">Stoffen (onderbouw)</a>, <a href="../drijvenlab/index.html">Drijven en zinken</a> en <a href="../rekenen-met-formules/">Rekenen met formules</a>.</p>
+  </details>
+</div>
+
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>Ontdek wat dichtheid is, vanaf groep 7 en 8 tot klas 1. Vergelijk blokken op een weegschaal, kijk naar de deeltjes, reken uit hoeveel gram één kubusje weegt, laat blokken drijven of zinken en bouw een laagjestoren van honing, siroop, water en olie. In klas 1 reken je met ρ = m : V.</p>
+<p>Natuurkunde · NaSk basis · beide</p>
+<p>Verwante onderdelen:</p>
+<ul><li><a href="../../natuurkunde/waterlab/index.html">Water</a></li><li><a href="../../natuurkunde/nask-startlab/index.html">Starten met NaSk</a></li><li><a href="../../natuurkunde/rekenen-met-formules/index.html">Rekenen met formules</a></li><li><a href="../../natuurkunde/oefenen-in-binas/index.html">Oefenen in Binas</a></li></ul>
+</details>
+<!-- /over-dit-onderdeel -->
+<script type="module">
+import * as K from './kern.js';
+
+/* ---------- hulpjes ---------- */
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const APP='dichtheid';
+const lees=(k,f)=>{try{return JSON.parse(localStorage.getItem(APP+'-'+k)||'null')??f;}catch(e){return f;}};
+const bewaar=(k,v)=>{try{localStorage.setItem(APP+'-'+k,JSON.stringify(v));}catch(e){}};
+const {STOFFEN,VLOEISTOFFEN,VOORWERPEN,komma,gram,dicht}=K;
+const INK='#16233b',GRIJS='#5b6b82',LIJN='#cbd5e1',VAK='#c2410c',WATER='#bfdbfe';
+const RUSTIG=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+const svg=$('#beeld');
+const hoofd=t=>t.charAt(0).toUpperCase()+t.slice(1);
+const f1=x=>Math.round(x*10)/10;
+const tekst=(x,y,t,kleur=INK,anker='middle',grootte=14,extra='')=>`<text x="${f1(x)}" y="${f1(y)}" fill="${kleur}" text-anchor="${anker}" font-size="${grootte}" font-family="Atkinson Hyperlegible, system-ui, sans-serif" ${extra}>${t}</text>`;
+const donker=k=>{const h=k.replace('#','');const [r,g,b]=[0,2,4].map(i=>parseInt(h.substr(i,2),16));return (r*299+g*587+b*114)/1000<120;};
+
+/* ---------- animatie (eigen pauze, stil bij minder beweging) ---------- */
+let PAUZE=false,LAATST=0,ANIM=null;
+const A={};   // lopende waarden: naam → {nu,doel}
+function zetDoel(naam,doel,direct=false){const a=A[naam];if(!a||direct||RUSTIG)A[naam]={nu:doel,doel};else a.doel=doel;start();}
+const waarde=n=>A[n]?.nu??0;
+function start(){if(ANIM)return;LAATST=performance.now();ANIM=requestAnimationFrame(stap);}
+function stap(t){
+  ANIM=null;const dt=Math.min(0.05,(t-LAATST)/1000);LAATST=t;
+  if(PAUZE){ANIM=requestAnimationFrame(stap);return;}
+  let bezig=false;
+  for(const a of Object.values(A)){const d=a.doel-a.nu;if(Math.abs(d)>0.002){a.nu+=d*Math.min(1,dt*4.5);bezig=true;}else a.nu=a.doel;}
+  if(SCENE.scene==='deeltjes'&&!RUSTIG)bezig=true;   // deeltjes trillen rustig
+  teken(t/1000);
+  if(bezig&&!document.hidden)ANIM=requestAnimationFrame(stap);
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)start();});
+$('#pauze').onclick=()=>{PAUZE=!PAUZE;$('#pauze').setAttribute('aria-pressed',String(PAUZE));$('#pauze').textContent=PAUZE?'Verder':'Pauzeren';if(!PAUZE)start();};
+if(RUSTIG)$('#pauze').hidden=true;
+
+/* ---------- het beeld ---------- */
+let SCENE={scene:'balans',l:{st:'piepschuim',n:8},r:{st:'ijzer',n:1}};
+function toon(sc,direct=false){
+  SCENE=sc;
+  if(sc.scene==='balans'){const mL=massaKant(sc.l),mR=massaKant(sc.r);const verschil=(mR-mL)/Math.max(mL,mR,1);zetDoel('kanteling',Math.max(-1,Math.min(1,verschil*3)),direct);}
+  if(sc.scene==='bak'){const m=bakMaat(sc);A.blokY=sc.los&&!direct&&!RUSTIG?{nu:m.hang,doel:m.eind}:{nu:sc.los?m.eind:m.hang,doel:sc.los?m.eind:m.hang};}
+  if(sc.scene==='toren'){const lg=K.laagjes(sc.lagen||[]);lg.forEach(l=>{if(!A['laag'+l.id])A['laag'+l.id]={nu:0,doel:1};else A['laag'+l.id].doel=1;});
+    Object.keys(A).filter(k=>k.startsWith('laag')&&!lg.some(l=>'laag'+l.id===k)).forEach(k=>delete A[k]);
+    (sc.voorwerpen||[]).forEach(v=>{if(!A['vw'+v])A['vw'+v]={nu:0,doel:1};});
+    Object.keys(A).filter(k=>k.startsWith('vw')&&!(sc.voorwerpen||[]).includes(k.slice(2))).forEach(k=>delete A[k]);
+    if(direct||RUSTIG)Object.keys(A).forEach(k=>{if(k.startsWith('laag')||k.startsWith('vw'))A[k].nu=A[k].doel;});}
+  legenda();teken(performance.now()/1000);start();
+}
+const massaKant=k=>k.g??(k.st?K.massa(k.st,k.n):0);
+const kleurVan=k=>k.kleur||(k.st?STOFFEN[k.st].kleur:'#e5e7eb');
+
+const breedVoor=(n,max)=>{if(n<=max)return n;for(let b=max;b>=3;b--)if(n%b===0)return b;return max;};
+function kubusjes(x,y,n,kleur,breed=4,z=22){breed=breedVoor(n,breed);   // blok uit kubusjes, (x,y) = midden onder
+  const k=Math.min(n,breed),rij=Math.ceil(n/breed);let g='';
+  for(let i=0;i<n;i++){const c=i%breed,r=Math.floor(i/breed);
+    const bx=x-k*z/2+c*z,by=y-(r+1)*z;g+=`<rect x="${f1(bx)}" y="${f1(by)}" width="${z}" height="${z}" fill="${kleur}" stroke="${INK}" stroke-width="1.3"/>`;}
+  return {g,h:rij*z,b:k*z};
+}
+function tekenBalans(){
+  const sc=SCENE,hoek=waarde('kanteling')*9,rad=hoek*Math.PI/180,cx=320,cy=110,L=200;
+  const dx=Math.cos(rad)*L,dy=Math.sin(rad)*L;
+  const pl={x:cx-dx,y:cy-dy},pr={x:cx+dx,y:cy+dy};
+  let g=`<rect x="0" y="0" width="640" height="400" fill="#fff"/>`;
+  g+=`<path d="M${cx} ${cy} L${cx-40} 360 L${cx+40} 360 Z" fill="#e2e8f0" stroke="${INK}" stroke-width="2"/><rect x="${cx-90}" y="360" width="180" height="14" rx="4" fill="#cbd5e1" stroke="${INK}" stroke-width="2"/>`;
+  g+=`<line x1="${f1(pl.x)}" y1="${f1(pl.y)}" x2="${f1(pr.x)}" y2="${f1(pr.y)}" stroke="${INK}" stroke-width="6" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="8" fill="${VAK}" stroke="${INK}" stroke-width="2"/>`;
+  for(const [p,k,kant] of [[pl,sc.l,'links'],[pr,sc.r,'rechts']]){
+    const schaalY=p.y+120;
+    g+=`<line x1="${f1(p.x-60)}" y1="${f1(schaalY)}" x2="${f1(p.x)}" y2="${f1(p.y)}" stroke="${GRIJS}" stroke-width="1.5"/><line x1="${f1(p.x+60)}" y1="${f1(schaalY)}" x2="${f1(p.x)}" y2="${f1(p.y)}" stroke="${GRIJS}" stroke-width="1.5"/>`;
+    g+=`<path d="M${f1(p.x-75)} ${f1(schaalY)} Q${f1(p.x)} ${f1(schaalY+22)} ${f1(p.x+75)} ${f1(schaalY)} Z" fill="#f1f5f9" stroke="${INK}" stroke-width="2"/>`;
+    if(k&&k.n){const z=k.n>10?16:20,b=kubusjes(p.x,schaalY+2,k.n,kleurVan(k),5,z);g+=b.g;
+      const naam=k.naam||(sc.namen!==false&&k.st?STOFFEN[k.st].naam:'');
+      if(naam)g+=tekst(p.x,schaalY-b.h-8,esc(naam),INK,'middle',14,'font-weight="700"');
+      if(sc.gram!==false)g+=`<rect x="${f1(p.x-46)}" y="${f1(schaalY+20)}" width="92" height="26" rx="6" fill="${INK}"/>`+tekst(p.x,schaalY+38,`${gram(massaKant(k))} g`,'#fff','middle',15,'font-weight="700"');
+      g+=tekst(p.x,schaalY+62,`${k.n} kubusje${k.n===1?'':'s'}`,GRIJS,'middle',13);
+    }
+  }
+  svg.innerHTML=g;
+  const mL=massaKant(sc.l),mR=massaKant(sc.r),zakt=Math.abs(mL-mR)<1e-9?'De weegschaal is in evenwicht':`De ${mL>mR?'linker':'rechter'} kant zakt`;
+  svg.setAttribute('aria-label',`Weegschaal. Links ${sc.l.n} kubusjes${sc.l.st&&sc.namen!==false?' '+STOFFEN[sc.l.st].naam:''}, rechts ${sc.r.n} kubusjes${sc.r.st&&sc.namen!==false?' '+STOFFEN[sc.r.st].naam:''}. ${zakt}.`);
+}
+function tekenWeeg(){
+  const sc=SCENE,kleur=sc.st?STOFFEN[sc.st].kleur:(sc.kleur||'#d1d5db');
+  let g=`<rect x="0" y="0" width="640" height="400" fill="#fff"/>`;
+  g+=`<rect x="150" y="300" width="340" height="60" rx="10" fill="#e2e8f0" stroke="${INK}" stroke-width="2"/><rect x="130" y="290" width="380" height="14" rx="6" fill="#cbd5e1" stroke="${INK}" stroke-width="2"/>`;
+  g+=`<rect x="250" y="312" width="140" height="38" rx="6" fill="${INK}"/>`+tekst(320,339,sc.verborgen?'? g':`${gram(sc.g)} g`,'#fff','middle',22,'font-weight="700" font-family="Share Tech Mono, monospace"');
+  const n=sc.n,breed=n>20?8:5,z=n>20?18:n>8?24:36,b=kubusjes(320,290,n,kleur,breed,z);g+=b.g;
+  const naam=sc.st?STOFFEN[sc.st].naam:(sc.naam||'');
+  g+=tekst(320,290-b.h-14,`${naam?esc(naam)+' · ':''}${sc.cm3?sc.cm3+' cm³':n+' kubusje'+(n===1?'':'s')}`,INK,'middle',16,'font-weight="700"');
+  if(sc.cm3&&sc.cm3>n)g+=tekst(320,385,'(getekend: een deel van de kubusjes)',GRIJS,'middle',12);
+  if(sc.uitvergroot){g+=`<rect x="520" y="60" width="60" height="60" fill="${kleur}" stroke="${INK}" stroke-width="2"/>`+tekst(550,140,'1 cm',GRIJS,'middle',13)+`<line x1="520" y1="128" x2="580" y2="128" stroke="${GRIJS}" stroke-width="1.5"/>`+tekst(550,50,'één kubusje',INK,'middle',13,'font-weight="700"');}
+  svg.innerHTML=g;
+  svg.setAttribute('aria-label',`Weegschaal met een blok van ${sc.cm3?sc.cm3+' cm³':n+' kubusjes'}${naam?' '+naam:''}. ${sc.verborgen?'De massa is nog verborgen.':'Het blok weegt '+gram(sc.g)+' gram.'}`);
+}
+const DOT=['#e2e8f0','#94a3b8','#475569','#1e293b'];
+function puntjes(id,x0,y0,maat,t){
+  const s=STOFFEN[id];let g='';const rij=6,stap=maat/rij;
+  // vaste plekken per stof: verspreid als er weinig deeltjes zijn
+  let seed=[...id].reduce((a,c)=>a*31+c.charCodeAt(0),7)>>>0;const rnd=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/2**32;};
+  const plekken=[];for(let i=0;i<36;i++)plekken.push(i);
+  for(let i=35;i>0;i--){const j=Math.floor(rnd()*(i+1));[plekken[i],plekken[j]]=[plekken[j],plekken[i]];}
+  const gekozen=plekken.slice(0,s.n).sort((a,b)=>a-b);
+  gekozen.forEach((p,i)=>{const c=p%rij,r=Math.floor(p/rij),tril=RUSTIG||PAUZE?0:1.6;
+    const jx=Math.sin(t*3+i*1.7)*tril,jy=Math.cos(t*2.6+i*2.3)*tril;
+    g+=`<circle cx="${f1(x0+stap*(c+.5)+jx)}" cy="${f1(y0+stap*(r+.5)+jy)}" r="${f1(stap*0.36)}" fill="${DOT[s.z-1]}" stroke="${INK}" stroke-width="1.3"/>`;});
+  return g;
+}
+function tekenDeeltjes(t){
+  const sc=SCENE;let g=`<rect x="0" y="0" width="640" height="400" fill="#fff"/>`;
+  [[sc.a,'A',60],[sc.b,'B',360]].forEach(([id,lt,x])=>{
+    g+=`<rect x="${x}" y="80" width="220" height="220" fill="#fff" stroke="${INK}" stroke-width="3"/>`+puntjes(id,x+6,86,208,t);
+    g+=tekst(x+110,60,`doosje ${lt}${sc.namen?': '+esc(STOFFEN[id].naam):''}`,INK,'middle',17,'font-weight="700"');
+  });
+  g+=tekst(320,340,'Even grote doosjes. Donkerder deeltjes zijn zwaarder.',GRIJS,'middle',14);
+  svg.innerHTML=g;
+  const z=['lichte','iets zwaardere','zware','heel zware'],bes=id=>`${STOFFEN[id].n} ${z[STOFFEN[id].z-1]} deeltjes`;
+  svg.setAttribute('aria-label',`Twee even grote doosjes. Doosje A${sc.namen?' ('+STOFFEN[sc.a].naam+')':''}: ${bes(sc.a)}. Doosje B${sc.namen?' ('+STOFFEN[sc.b].naam+')':''}: ${bes(sc.b)}.`);
+}
+const BAK={L:170,R:470,T:110,O:350,opp:180};
+function bakMaat(sc){
+  const breed=breedVoor(sc.n,5),z=sc.n>10?18:22,hb=Math.ceil(sc.n/breed)*z,rho=STOFFEN[sc.st].rho;
+  const hang=Math.max(30,BAK.T-hb-20);
+  const eind=rho<1?BAK.opp-hb+hb*rho:BAK.O-hb-2;
+  return {breed,z,hb,hang,eind};
+}
+function tekenBak(){
+  const sc=SCENE,{L,R,T,O,opp}=BAK,s=STOFFEN[sc.st],m=bakMaat(sc);
+  let g=`<rect x="0" y="0" width="640" height="400" fill="#fff"/>`;
+  g+=`<path d="M${L} ${T} L${L} ${O} L${R} ${O} L${R} ${T}" fill="none" stroke="${INK}" stroke-width="3"/>`;
+  const y=A.blokY?A.blokY.nu:m.hang;
+  const b=kubusjes(320,y+m.hb,sc.n,s.kleur,m.breed,m.z);g+=b.g;
+  g+=`<rect x="${L+1.5}" y="${opp}" width="${R-L-3}" height="${O-opp-1.5}" fill="${WATER}" opacity=".55"/><line x1="${L}" y1="${opp}" x2="${R}" y2="${opp}" stroke="#3b82f6" stroke-width="2"/>`;
+  g+=tekst(320,O+24,'water: 1 gram per kubusje',GRIJS,'middle',14);
+  if(y<=m.hang+1)g+=`<line x1="320" y1="0" x2="320" y2="${f1(y)}" stroke="${GRIJS}" stroke-width="2"/>`;
+  g+=tekst(560,60,esc(s.naam),INK,'middle',15,'font-weight="700"')+tekst(560,82,`${sc.n} kubusjes`,GRIJS,'middle',13)+tekst(560,102,`${gram(sc.g)} gram`,GRIJS,'middle',13);
+  svg.innerHTML=g;
+  const uit=K.drijft(s.rho);
+  svg.setAttribute('aria-label',`Bak met water. Een blok ${s.naam} van ${sc.n} kubusjes, ${gram(sc.g)} gram. ${sc.los?'Het blok '+uit+'.':'Het blok hangt boven het water.'}`);
+}
+function tekenToren(){
+  const sc=SCENE,lg=K.laagjes(sc.lagen||[]),L=230,R=410,T=40,O=370,hoogte=52;
+  let g=`<rect x="0" y="0" width="640" height="400" fill="#fff"/>`;
+  // laagjes van onder naar boven
+  let y=O;const randen=[];
+  [...lg].reverse().forEach(l=>{const h=hoogte*waarde('laag'+l.id);y-=h;randen.push({l,y,h});
+    g+=`<rect x="${L+3}" y="${f1(y)}" width="${R-L-6}" height="${f1(h)}" fill="${l.kleur}"/>`;
+    if(h>16)g+=`<line x1="${R+6}" y1="${f1(y+h/2)}" x2="${R+24}" y2="${f1(y+h/2)}" stroke="${GRIJS}" stroke-width="1.2"/>`+tekst(R+30,y+h/2+5,`${esc(l.naam)} (${dicht(l.rho)})`,INK,'start',14);});
+  g+=`<path d="M${L} ${T} L${L} ${O} Q${L} ${O+8} ${L+10} ${O+8} L${R-10} ${O+8} Q${R} ${O+8} ${R} ${O} L${R} ${T}" fill="none" stroke="${INK}" stroke-width="3"/>`;
+  if(!lg.length)g+=tekst(320,210,'Het glas is leeg.',GRIJS,'middle',16);
+  // voorwerpen
+  const vw=(sc.voorwerpen||[]);
+  vw.forEach((id,i)=>{const v=VOORWERPEN[id],p=K.plekVoorwerp(v.rho,lg);
+    const top=O-lg.reduce((a,l)=>a+hoogte*waarde('laag'+l.id),0);
+    let doelY;
+    if(!lg.length||p===lg.length)doelY=O-10;
+    else{const onder=randen.find(r=>r.l===lg[p]);doelY=onder?onder.y-(p===0?2:0):top;}
+    const yy=20+(doelY-20)*waarde('vw'+id),xx=L+30+i*38;
+    if(v.vorm==='moer')g+=`<polygon points="${[0,60,120,180,240,300].map(a=>`${f1(xx+11*Math.cos(a*Math.PI/180))},${f1(yy-9+11*Math.sin(a*Math.PI/180))}`).join(' ')}" fill="${v.kleur}" stroke="${INK}" stroke-width="1.5"/><circle cx="${xx}" cy="${f1(yy-9)}" r="4" fill="#fff" stroke="${INK}"/>`;
+    else g+=`<circle cx="${xx}" cy="${f1(yy-9)}" r="9" fill="${v.kleur}" stroke="${INK}" stroke-width="1.5"/>`;
+  });
+  if(vw.length)g+=tekst(L-12,O+28,vw.map(id=>VOORWERPEN[id].naam).join(' · '),GRIJS,'start',12);
+  svg.innerHTML=g;
+  svg.setAttribute('aria-label',lg.length?`Glas met laagjes, van boven naar onder: ${lg.map(l=>l.naam).join(', ')}.${vw.length?' '+vw.map(id=>`De ${VOORWERPEN[id].naam} ${K.plekTekst(VOORWERPEN[id],lg)}.`).join(' '):''}`:'Een leeg glas.');
+}
+function teken(t=0){({balans:tekenBalans,weeg:tekenWeeg,deeltjes:tekenDeeltjes,bak:tekenBak,toren:tekenToren})[SCENE.scene](t);}
+function legenda(){
+  const sc=SCENE;let h='';
+  if(sc.scene==='deeltjes')h=['licht','iets zwaarder','zwaar','heel zwaar'].map((t,i)=>`<span><i class="pk" style="background:${DOT[i]};border:1.3px solid ${INK}"></i>${t} deeltje</span>`).join('');
+  if(sc.scene==='weeg'||sc.scene==='balans')h='<span>1 kubusje = 1 cm × 1 cm × 1 cm = 1 cm³</span>';
+  if(sc.scene==='bak')h='<span>1 kubusje water weegt 1 gram</span>';
+  if(sc.scene==='toren')h='<span>getallen: gram per cm³</span>';
+  $('#legenda').innerHTML=h;
+}
+function caption(f,t){$('#caption').innerHTML=`<div class="f">${f}</div><div class="hand">${t}</div>`;}
+
+/* ---------- tabbladen ---------- */
+let TAB='vrij';
+document.querySelectorAll('nav.tabs button').forEach(b=>b.onclick=()=>{TAB=b.dataset.tab;
+  document.querySelectorAll('nav.tabs button').forEach(x=>x.setAttribute('aria-selected',String(x===b)));render();});
+document.querySelector('nav.tabs').addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight'].includes(e.key))return;const bs=[...document.querySelectorAll('nav.tabs button')],i=bs.indexOf(document.activeElement);if(i<0)return;const n=bs[(i+(e.key==='ArrowRight'?1:bs.length-1))%bs.length];n.focus();n.click();});
+function render(){
+  document.body.classList.toggle('vraag-actief',TAB==='oefen'&&!!Q);document.body.classList.toggle('vrij-actief',TAB==='vrij');
+  $('#score').hidden=!(TAB==='oefen'&&Q);({oefen:renderOefen,vrij:renderVrij,uitleg:renderUitleg})[TAB]();
+}
+
+/* ---------- tabellen ---------- */
+function tabelStoffen(rond){
+  const ids=rond?K.RONDE:Object.keys(STOFFEN).filter(k=>k!=='piepschuim');
+  return `<table class="telling"><thead><tr><th>Stof</th><th>${rond?'Gram per kubusje':'Dichtheid (g/cm³)'}</th></tr></thead><tbody>${ids.map(k=>`<tr><td>${esc(STOFFEN[k].naam)}</td><td>${rond?'ongeveer '+STOFFEN[k].rond:dicht(STOFFEN[k].rho)}</td></tr>`).join('')}</tbody></table>`;
+}
+const tabelVloei=()=>`<table class="telling"><thead><tr><th>Vloeistof</th><th>Dichtheid (g/cm³)</th></tr></thead><tbody>${Object.values(VLOEISTOFFEN).map(v=>`<tr><td>${esc(v.naam)}</td><td>${dicht(v.rho)}</td></tr>`).join('')}</tbody></table>`;
+const tabel=soort=>soort==='rond'?tabelStoffen(true):soort==='stoffen'?tabelStoffen(false):soort==='vloeistoffen'?tabelVloei():'';
+
+/* ---------- Oefenen ---------- */
+const LEVELS=K.LEVELS,ROUND_LEN=6,MASTER=5,SUPPORT=['full','medium','none'],SUP_LABEL={full:'Met hulp',medium:'Minder hulp',none:'Zelfstandig'};
+let PROG=lees('voortgang',{}),R=null,Q=null;
+function renderOefen(){
+  if(R&&R.klaar)return renderResultaat();
+  if(Q)return renderVraag();
+  const next=LEVELS.find(l=>!PROG[l.id]?.mastered)||LEVELS.at(-1);
+  toon({scene:'balans',l:{st:'hout',n:4},r:{st:'ijzer',n:4}});caption('Even groot, toch niet even zwaar','Kies een onderdeel. Begin bovenaan.');
+  $('#left').innerHTML=`<section class="card"><h2>Leerpad</h2>
+    <p class="hand">Werk van boven naar beneden. Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder. Maak je een fout, dan krijg je weer meer hulp.</p>
+    <ol class="path">${LEVELS.map((l,i)=>{const p=PROG[l.id]||{};return `<li class="${p.mastered?'mastered':''} ${l===next?'next':''}">
+      <span class="lvnum">${p.mastered?'✓':i+1}</span>
+      <div class="lvtxt"><strong>${l.titel}${l.klas1?'<span class="klas1">klas 1</span>':''}</strong><span class="small">${l.desc}</span><span class="ex">${l.ex}</span></div>
+      <div class="lvact"><button type="button" class="btn ${l===next?'':'sec'}" data-start="${l.id}">Start</button><span class="small">${p.mastered?'beheerst':p.best?`beste: ${p.best} van ${ROUND_LEN}`:'nog niet gedaan'}</span></div></li>`;}).join('')}</ol>
+    <p class="small">Je voortgang blijft bewaard in deze browser.</p></section>`;
+  $('#left').querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>startRonde(b.dataset.start));
+}
+function startRonde(id){R={level:id,i:0,goed:0,fout:0,hints:0,support:'full',streak:0,res:[]};nieuweVraag();}
+function nieuweVraag(){Q=K.maakVraag(R.level);Q.stap=0;Q.fout=false;toon(Q.beeld,true);caption(Q.titel,Q.vraag);render();window.scrollTo({top:0});}
+function supportDots(){const i=SUPPORT.indexOf(R.support);return `<span class="sup" title="Hoeveel hulp je krijgt">${[0,1,2].map(k=>`<i class="${k<=2-i?'on':''}"></i>`).join('')} ${SUP_LABEL[R.support]}</span>`;}
+function hint(t){
+  if(!t||R.support==='none')return '';
+  if(R.support==='medium')return `<div><button class="link hintbtn" type="button" data-hint>Hint</button><p class="hand" hidden>${t}</p></div>`;
+  return `<p class="hand">${t}</p>`;
+}
+function verhoudingstabel(m,n){
+  return `<table class="vtabel" aria-label="Verhoudingstabel"><tr><th scope="row">gram</th><td>${m}</td><td class="vraagteken">?</td></tr><tr><th scope="row">kubusjes</th><td>${n}</td><td>1</td></tr><tr><td></td><td colspan="2" class="small">${m} : ${n} = ?</td></tr></table>`;
+}
+function renderVraag(){
+  const L=LEVELS.find(l=>l.id===R.level),lvNr=LEVELS.indexOf(L)+1;
+  const kaarten=Q.stappen.map((s,i)=>{
+    if(i>Q.stap)return '';
+    const klaar=i<Q.stap,nr=i+1;
+    let inhoud='';
+    if(s.soort==='keuze'){
+      inhoud=`${!klaar?hint(s.hint):''}<div class="choices">${s.opties.map((o,k)=>`<button type="button" class="choice ${klaar&&k===s.goed?'ok':''}" data-s="${i}" data-k="${k}" ${klaar?'disabled':''}>${esc(o)}</button>`).join('')}</div>`;
+    }else{
+      inhoud=`${!klaar?hint(s.hint):''}${!klaar&&s.tabel&&R.support==='full'?verhoudingstabel(s.tabel.m,s.tabel.n):''}
+        <form class="inrow" data-f="${i}"><label class="small" for="in${i}" style="width:100%">${esc(s.vraag)}</label>
+        <input id="in${i}" inputmode="decimal" autocomplete="off" ${klaar?`disabled value="${dicht(s.antwoord)}"`:''}><span>${esc(s.eenheid)}</span><button class="btn" ${klaar?'disabled':''}>Controleer</button></form>`;
+    }
+    const ref=!klaar&&s.tabel&&typeof s.tabel==='string'?`<details class="ref" open><summary>Tabel</summary>${tabel(s.tabel)}</details>`:'';
+    return `<section class="card step ${klaar?'done':''}"><h3><span class="num">${nr}</span>${esc(s.vraag)}</h3>${inhoud}${ref}<div class="fb" id="fb${i}" aria-live="polite"></div>${i===Q.stappen.length-1?'<div id="nextwrap"></div>':''}</section>`;
+  }).join('');
+  $('#left').innerHTML=`<div class="qhead"><span>${lvNr}. ${esc(L.titel)} · vraag ${R.i+1} van ${ROUND_LEN}</span>${supportDots()}<span class="grow"></span><button type="button" class="link" id="stop">Stoppen</button></div>
+    <div class="prompt"><div class="ask">${esc(Q.vraag)}</div><div class="big" style="font-size:clamp(1.3rem,3.6vw,1.8rem)">${esc(Q.groot)}</div></div>${kaarten}`;
+  $('#stop').onclick=()=>{R=null;Q=null;render();};
+  $('#left').querySelectorAll('[data-hint]').forEach(b=>b.onclick=()=>{b.nextElementSibling.hidden=false;b.remove();R.hints++;});
+  $('#left').querySelectorAll('.choice:not([disabled])').forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.s,s=Q.stappen[i],k=+b.dataset.k;
+    if(k===s.goed){b.classList.add('ok');goedeStap(i,s.uitleg);}
+    else{b.classList.add('no');b.disabled=true;Q.fout=true;const fb=$('#fb'+i);fb.className='fb bad';fb.innerHTML=`<b>Niet goed.</b> ${esc(s.hint||'Kijk nog eens goed.')} Kies opnieuw.`;}
+  });
+  $('#left').querySelectorAll('form[data-f]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();
+    const i=+f.dataset.f,s=Q.stappen[i],inp=f.querySelector('input'),fb=$('#fb'+i),v=K.leesGetal(inp.value);
+    if(!Number.isFinite(v)){fb.className='fb hint';fb.textContent='Vul een getal in.';return;}
+    if(!K.juistGetal(inp.value,s.antwoord,s.tol)){Q.fout=true;fb.className='fb bad';fb.innerHTML=`<b>Niet goed.</b> ${esc(s.fout(v))}`;return;}
+    goedeStap(i,`${dicht(s.antwoord)} ${s.eenheid}.`);
+  }));
+  const open=$('#left').querySelector('.step:not(.done) input:not([disabled])');if(open&&Q.stap>0)open.focus();
+}
+function goedeStap(i,uitleg){
+  Q.stap=i+1;
+  if(Q.stap<Q.stappen.length){renderVraag();const fb=$('#fb'+i);fb.className='fb good';fb.innerHTML=`<b>Goed!</b> ${esc(uitleg||'')}`;return;}
+  const schoon=!Q.fout;R.res.push({ok:schoon,t:Q.vraag+' '+Q.groot});schoon?R.goed++:R.fout++;
+  if(Q.beeldNa)toon(Q.beeldNa);caption(Q.titel,uitleg||'');
+  const melding=adapt(schoon);renderVraag();
+  const fb=$('#fb'+i);fb.className='fb good';fb.innerHTML=`<b>Goed!</b> ${esc(uitleg||'')}`;
+  const laatste=R.i===ROUND_LEN-1;
+  $('#nextwrap').innerHTML=`${melding}<div class="actions" style="margin-top:10px"><button class="btn" id="verder">${laatste?'Bekijk je resultaat':'Volgende vraag →'}</button></div>`;
+  $('#verder').onclick=()=>{R.i++;if(R.i>=ROUND_LEN){R.klaar=true;Q=null;bewaarRonde();render();}else nieuweVraag();};$('#verder').focus();
+  $('#score').textContent=`${R.goed} van ${R.i+1} foutloos`;
+}
+function adapt(schoon){
+  const i=SUPPORT.indexOf(R.support);
+  if(schoon){R.streak++;const nodig=R.support==='full'?2:3;if(i<2&&R.streak>=nodig){R.support=SUPPORT[i+1];R.streak=0;return `<div class="fb good">Goed bezig! Bij de volgende vraag krijg je minder hulp: <b>${SUP_LABEL[R.support]}</b>.</div>`;}}
+  else{R.streak=0;if(i>0){R.support=SUPPORT[i-1];return `<div class="fb info">Bij de volgende vraag krijg je weer meer hulp: <b>${SUP_LABEL[R.support]}</b>.</div>`;}}
+  return '';
+}
+function bewaarRonde(){const p=PROG[R.level]||{};p.best=Math.max(p.best||0,R.goed);if(R.goed>=MASTER)p.mastered=true;PROG[R.level]=p;bewaar('voortgang',PROG);}
+function renderResultaat(){
+  $('#score').textContent='';
+  $('#left').innerHTML=`<section class="card"><h2>Resultaat</h2>
+    <div class="sumgrid"><div><b>${R.goed}</b>goed</div><div><b>${R.fout}</b>met een fout</div><div><b>${R.hints}</b>hints</div></div>
+    ${R.goed>=MASTER?`<div class="fb good"><b>Onderdeel beheerst.</b> Ga verder met het volgende onderdeel.</div>`:`<div class="fb bad"><b>Nog niet gehaald:</b> je hebt ${MASTER} van de ${ROUND_LEN} vragen foutloos nodig. Oefen dit onderdeel nog een keer.</div>`}
+    <ul class="reslist">${R.res.map(r=>`<li><span class="mk ${r.ok?'ok':'no'}">${r.ok?'✓':'✗'}</span>${esc(r.t)}</li>`).join('')}</ul>
+    <div class="actions"><button class="btn" id="terug">Naar het leerpad</button></div></section>`;
+  $('#terug').onclick=()=>{R=null;render();};
+}
+
+/* ---------- Vrij proberen ---------- */
+const MODI=[['weeg','Weegschaal'],['deeltjes','Deeltjes'],['bak','Drijft het?'],['toren','Laagjestoren']];
+let V=lees('vrij',null)||{modus:'weeg',l:{st:'piepschuim',n:8},r:{st:'ijzer',n:1},a:'hout',b:'ijzer',bak:{st:'hout',n:6,los:false},toren:{lagen:[],voorwerpen:[]}};
+const bewaarV=()=>bewaar('vrij',V);
+const opties=(ids,gekozen)=>ids.map(k=>`<option value="${k}" ${k===gekozen?'selected':''}>${esc(STOFFEN[k].naam)}</option>`).join('');
+function renderVrij(){
+  const kop=`<section class="card"><div class="kop"><h2>Vrij proberen</h2>
+      <details class="info"><summary aria-label="Wat doe je hier?"><span aria-hidden="true">?</span></summary><div><p>Dichtheid zegt hoe zwaar een stof is voor zijn grootte. Vergelijk daarom altijd even grote stukjes: bijvoorbeeld één kubusje van 1 cm bij 1 cm bij 1 cm.</p></div></details></div>
+    <p>Hier zijn geen opgaven en geen score. Kies wat je wilt proberen.</p>
+    <div class="vseg" role="group" aria-label="Wat wil je proberen?">${MODI.map(([id,t])=>`<button type="button" data-m="${id}" aria-pressed="${V.modus===id}">${t}</button>`).join('')}</div></section>`;
+  const panelen={weeg:vrijWeeg,deeltjes:vrijDeeltjes,bak:vrijBak,toren:vrijToren};
+  $('#left').innerHTML=kop+`<section class="card" id="paneel"></section>`;
+  $('#left').querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{V.modus=b.dataset.m;bewaarV();renderVrij();});
+  panelen[V.modus]();
+}
+function teller(id,waarde,min,max){return `<div class="teller"><button type="button" class="btn sec" data-min="${id}" aria-label="Minder kubusjes">−</button><output id="${id}" aria-live="polite">${waarde}</output><button type="button" class="btn sec" data-plus="${id}" aria-label="Meer kubusjes">+</button></div>`;}
+function vrijWeeg(){
+  const p=$('#paneel');
+  const rij=k=>{const m=K.massa(V[k].st,V[k].n);return `<tr><td>${k==='l'?'links':'rechts'}: ${esc(STOFFEN[V[k].st].naam)}</td><td>${V[k].n}</td><td>${gram(m)}</td><td><b>${dicht(STOFFEN[V[k].st].rho)}</b></td></tr>`;};
+  p.innerHTML=`<h2>Weegschaal</h2><p>Kies links en rechts een stof en hoeveel kubusjes. Welke kant zakt?</p>
+    <div class="kant">${['l','r'].map(k=>`<div><span class="wsub">${k==='l'?'Links':'Rechts'}</span><label class="small" for="st${k}">Stof</label><select id="st${k}">${opties(K.VASTE,V[k].st)}</select>
+      <span class="small">Kubusjes</span>${teller('n'+k,V[k].n)}</div>`).join('')}</div>
+    <div class="knoprij"><button type="button" class="btn sec" id="gelijk">Maak ze even groot</button></div>
+    <table class="telling" aria-live="polite"><thead><tr><th>Blok</th><th>Kubusjes</th><th>Gram</th><th>Gram per kubusje</th></tr></thead><tbody>${rij('l')}${rij('r')}</tbody></table>
+    <div class="fb info" id="wfb" aria-live="polite"></div>`;
+  const update=()=>{bewaarV();vrijWeeg();};
+  ['l','r'].forEach(k=>{$('#st'+k).onchange=e=>{V[k].st=e.target.value;update();};});
+  p.querySelectorAll('[data-min]').forEach(b=>b.onclick=()=>{const k=b.dataset.min.slice(1);V[k].n=Math.max(1,V[k].n-1);update();});
+  p.querySelectorAll('[data-plus]').forEach(b=>b.onclick=()=>{const k=b.dataset.plus.slice(1);V[k].n=Math.min(16,V[k].n+1);update();});
+  $('#gelijk').onclick=()=>{V.r.n=V.l.n;update();};
+  const mL=K.massa(V.l.st,V.l.n),mR=K.massa(V.r.st,V.r.n),rL=STOFFEN[V.l.st].rho,rR=STOFFEN[V.r.st].rho;
+  const zakt=Math.abs(mL-mR)<1e-9?'De weegschaal is in evenwicht.':`De ${mL>mR?'linker':'rechter'} kant zakt.`;
+  const welke=rL===rR?'Beide stoffen hebben dezelfde dichtheid.':`${hoofd(STOFFEN[rL>rR?V.l.st:V.r.st].naam)} heeft de grootste dichtheid: één kubusje weegt meer.`;
+  const misleid=(mL>mR)!==(rL>rR)&&Math.abs(mL-mR)>1e-9&&rL!==rR?' Let op: de zwaarste kant is níet de stof met de grootste dichtheid. Het blok is gewoon groter.':'';
+  $("#wfb").innerHTML=`${zakt} ${welke}${misleid}`;
+  toon({scene:'balans',l:{...V.l},r:{...V.r}});caption(zakt,welke);
+}
+function vrijDeeltjes(){
+  const p=$('#paneel');
+  p.innerHTML=`<h2>Deeltjes</h2><p>Alle stoffen bestaan uit heel kleine deeltjes. Kies twee stoffen. Je kijkt in twee even grote doosjes.</p>
+    <div class="kant">${[['a','Doosje A'],['b','Doosje B']].map(([k,t])=>`<div><label class="wsub" for="d${k}">${t}</label><select id="d${k}">${opties(Object.keys(STOFFEN),V[k])}</select></div>`).join('')}</div>
+    <div class="fb info" id="dfb" aria-live="polite"></div>
+    <p class="small">Meer deeltjes in hetzelfde doosje, of zwaardere deeltjes: dan is het doosje zwaarder. De stof heeft dan een grotere dichtheid.</p>`;
+  ['a','b'].forEach(k=>$('#d'+k).onchange=e=>{V[k]=e.target.value;bewaarV();vrijDeeltjes();});
+  const a=STOFFEN[V.a],b=STOFFEN[V.b];
+  const t=a.rho===b.rho?'Dezelfde stof: dezelfde deeltjes, even dicht op elkaar.':`${hoofd((a.rho>b.rho?a:b).naam)} heeft de grootste dichtheid. ${a.n===b.n?'Er zitten evenveel deeltjes in, maar ze zijn zwaarder.':'De deeltjes zitten dichter op elkaar'+((a.rho>b.rho?a:b).z>(a.rho>b.rho?b:a).z?' en ze zijn zwaarder.':'.')}`;
+  $('#dfb').textContent=t;
+  toon({scene:'deeltjes',a:V.a,b:V.b,namen:true});caption(`${hoofd(a.naam)} en ${b.naam}`,t);
+}
+function vrijBak(){
+  const p=$('#paneel'),B=V.bak,m=K.massa(B.st,B.n);
+  p.innerHTML=`<h2>Drijft het?</h2><p>Kies een stof en hoe groot het blok is. Voorspel eerst. Laat het blok dan los in het water.</p>
+    <div class="kant"><div><label class="wsub" for="bst">Stof</label><select id="bst">${opties(K.VASTE,B.st)}</select></div>
+      <div><span class="wsub">Kubusjes</span>${teller('bn',B.n)}</div></div>
+    <table class="telling"><tbody><tr><td>Het blok weegt</td><td><b>${gram(m)} gram</b></td></tr><tr><td>Evenveel water (${B.n} kubusjes) weegt</td><td><b>${B.n} gram</b></td></tr></tbody></table>
+    <label class="small" for="bvoor">Voorspel eerst (mag ook overslaan)</label>
+    <select id="bvoor"><option value="">Wat doet het blok?</option><option value="drijft">Het drijft</option><option value="zinkt">Het zinkt</option></select>
+    <div class="knoprij"><button type="button" class="btn" id="blos">Laat los</button><button type="button" class="btn sec" id="bop">Opnieuw</button></div>
+    <div class="fb" id="bfb" aria-live="polite"></div>`;
+  const opnieuw=()=>{B.los=false;bewaarV();vrijBak();};
+  $('#bst').onchange=e=>{B.st=e.target.value;opnieuw();};
+  p.querySelectorAll('[data-min]').forEach(b=>b.onclick=()=>{B.n=Math.max(1,B.n-1);opnieuw();});
+  p.querySelectorAll('[data-plus]').forEach(b=>b.onclick=()=>{B.n=Math.min(15,B.n+1);opnieuw();});
+  $('#bop').onclick=opnieuw;
+  $('#blos').onclick=()=>{const voor=$('#bvoor').value;B.los=true;bewaarV();toon({scene:'bak',...B,g:m});
+    const uit=K.drijft(STOFFEN[B.st].rho),fb=$('#bfb');fb.className='fb info';
+    fb.innerHTML=`Het blok <b>${uit}</b>. Het weegt ${gram(m)} gram; evenveel water weegt ${B.n} gram. ${uit==='drijft'?'Het blok is lichter dan evenveel water.':'Het blok is zwaarder dan evenveel water.'}${voor?(voor===uit?' Je voorspelling klopt.':' Je voorspelling klopte niet.'):''}`;
+    caption(`${hoofd(STOFFEN[B.st].naam)} ${uit}`,`${gram(m)} gram tegen ${B.n} gram water.`);};
+  toon({scene:'bak',...B,g:m},true);caption(`${hoofd(STOFFEN[B.st].naam)}: ${B.n} kubusjes`,B.los?`Het blok ${K.drijft(STOFFEN[B.st].rho)}.`:'Laat het blok los.');
+}
+function vrijToren(){
+  const p=$('#paneel'),T=V.toren,lg=K.laagjes(T.lagen);
+  p.innerHTML=`<h2>Laagjestoren</h2><p>Giet vloeistoffen in het glas. Kijk waar ze terechtkomen. Laat daarna voorwerpen vallen.</p>
+    <p class="wsub">Giet erbij</p><div class="knoprij">${Object.entries(VLOEISTOFFEN).map(([id,v])=>`<button type="button" class="btn sec giet" style="--kl:${v.kleur}" data-giet="${id}" ${T.lagen.includes(id)?'disabled':''}>+ ${esc(v.naam)}</button>`).join('')}</div>
+    <p class="wsub">Laat vallen</p><div class="knoprij">${Object.entries(VOORWERPEN).map(([id,v])=>`<button type="button" class="btn sec" data-val="${id}" ${T.voorwerpen.includes(id)?'disabled':''}>${esc(v.naam)}</button>`).join('')}</div>
+    <div class="knoprij"><button type="button" class="btn sec" id="leeg">Glas leeg</button></div>
+    <div class="fb" id="tfb" aria-live="polite"></div>
+    <details class="ref"><summary>Tabel: dichtheid van de vloeistoffen</summary>${tabelVloei()}<p class="small">Voorwerpen: kurkje 0,2 · plastic kraaltje 0,95 · druif 1,1 · ijzeren moer 7,9 g/cm³.</p></details>`;
+  const melding=t=>{const fb=$('#tfb');fb.className='fb info';fb.textContent=t;caption('Laagjestoren',t);};
+  p.querySelectorAll('[data-giet]').forEach(b=>b.onclick=()=>{const id=b.dataset.giet,voor=K.laagjes(T.lagen);T.lagen.push(id);bewaarV();vrijToren();
+    const na=K.laagjes(T.lagen),v=VLOEISTOFFEN[id];
+    if(na.some(l=>l.gemengd)&&!voor.some(l=>l.gemengd))melding('Water en spiritus mengen! Daarom giet je spiritus voorzichtig op de olie.');
+    else{const onder=voor.filter(l=>l.rho<v.rho);melding(onder.length?`De ${v.naam} zakt door ${onder.map(l=>l.naam).join(' en ')} heen: de dichtheid is groter.`:`De ${v.naam} blijft bovenop liggen: de dichtheid is het kleinst.`);}
+  });
+  p.querySelectorAll('[data-val]').forEach(b=>b.onclick=()=>{const id=b.dataset.val;T.voorwerpen.push(id);bewaarV();vrijToren();melding(`De ${VOORWERPEN[id].naam} ${K.plekTekst(VOORWERPEN[id],K.laagjes(T.lagen))}.`);});
+  $('#leeg').onclick=()=>{T.lagen=[];T.voorwerpen=[];bewaarV();vrijToren();};
+  toon({scene:'toren',lagen:[...T.lagen],voorwerpen:[...T.voorwerpen]});
+  caption('Laagjestoren',lg.length?`Van boven naar onder: ${lg.map(l=>l.naam).join(', ')}.`:'Giet een vloeistof in het glas.');
+}
+
+/* ---------- Uitleg: stap voor stap ---------- */
+const WALK=[
+  {t:'1. Groot of zwaar?',p:'Links ligt een groot blok <b>piepschuim</b>, rechts een klein blokje <b>ijzer</b>. Toch zakt de rechter kant. Groot betekent dus niet altijd zwaar.',s:{scene:'balans',l:{st:'piepschuim',n:12},r:{st:'ijzer',n:1}}},
+  {t:'2. Eerlijk vergelijken',p:'Wil je weten welke stof "zwaarder" is? Neem dan <b>even grote</b> stukjes. Hier allebei 3 kubusjes. Nu zie je het echte verschil tussen hout en ijzer.',s:{scene:'balans',l:{st:'hout',n:3},r:{st:'ijzer',n:3}}},
+  {t:'3. Eén kubusje',p:'Een kubusje is 1 cm lang, 1 cm breed en 1 cm hoog: <b>1 cm³</b>. Eén kubusje ijzer weegt bijna 8 gram. Wat één kubusje van een stof weegt, heet de <b>dichtheid</b>.',s:{scene:'weeg',st:'ijzer',n:1,g:7.9,uitvergroot:true}},
+  {t:'4. Hoe vol gepropt?',p:'Alles bestaat uit heel kleine <b>deeltjes</b>. In ijzer zitten de deeltjes dicht op elkaar en ze zijn zwaar. In hout zitten minder deeltjes in dezelfde ruimte. Daarom heeft ijzer een grotere dichtheid.',s:{scene:'deeltjes',a:'hout',b:'ijzer',namen:true}},
+  {t:'5. Uitrekenen',p:'Een blok ijzer van 5 kubusjes weegt ongeveer 40 gram. Eén kubusje weegt dan <b>40 : 5 = 8 gram</b>. Een verhoudingstabel helpt:<table class="vtabel"><tr><th>gram</th><td>40</td><td>8</td></tr><tr><th>kubusjes</th><td>5</td><td>1</td></tr></table>',s:{scene:'weeg',st:'ijzer',n:5,g:40}},
+  {t:'6. Drijft het?',p:'Eén kubusje water weegt <b>1 gram</b>. Een blok hout van 6 kubusjes weegt 3 gram. Evenveel water weegt 6 gram. Het hout is lichter dan evenveel water: het <b>drijft</b>.',s:{scene:'bak',st:'hout',n:6,g:3,los:true}},
+  {t:'7. Laagjestoren',p:'Vloeistoffen hebben ook een dichtheid. De vloeistof met de <b>grootste</b> dichtheid zakt naar de bodem. Een voorwerp zakt tot het een laag tegenkomt die zwaarder is dan het voorwerp.',s:{scene:'toren',lagen:['honing','siroop','afwas','water','olie'],voorwerpen:['kurk','kraal','druif','moer']}},
+  {t:'8. De formule (klas 1)',p:'In de natuurkunde schrijf je: <b>ρ = m : V</b>. ρ (spreek uit: rho) is de dichtheid, m is de massa in gram, V is het volume in cm³. Aluminium: 27 g : 10 cm³ = <b>2,7 g/cm³</b>.',s:{scene:'weeg',st:'aluminium',n:10,g:27,cm3:10}}
+];
+let W=0,speel=null;
+function renderUitleg(){
+  const w=WALK[W];
+  $('#left').innerHTML=`<section class="card walk"><h2>Stap voor stap</h2>
+    <div class="wprog">Stap ${W+1} van ${WALK.length}<span class="wdots">${WALK.map((_,i)=>`<button type="button" aria-label="Stap ${i+1}" class="${i<W?'done':''} ${i===W?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
+    <div class="wstep"><h3>${w.t}</h3><p>${w.p}</p></div>
+    <div class="actions"><button type="button" class="btn sec" id="wvor" ${W===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W===WALK.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">${speel?'⏸ Stop afspelen':'▶ Speel alles af'}</button></div></section>
+    <section class="card"><h2>Samengevat</h2>
+      <p><b>Dichtheid</b> zegt hoe zwaar een stof is voor zijn grootte: hoeveel gram één kubusje (1 cm³) weegt.</p>
+      <div class="decide"><div class="a"><b>Kleiner dan water</b><br>minder dan 1 gram per kubusje → drijft</div><div class="b"><b>Groter dan water</b><br>meer dan 1 gram per kubusje → zinkt</div></div>
+      <details class="ref"><summary>Tabel: dichtheid van stoffen</summary>${tabelStoffen(false)}</details></section>
+    <section class="card"><h2>Verder oefenen</h2><ul>
+      <li><a href="../../proefjes/#laagjestoren">Proefje: maak zelf een laagjestoren</a></li>
+      <li><a href="../../rekenen/maten-omrekenen.html">Maten omrekenen</a> (cm³, ml en liter)</li>
+      <li><a href="../../scheikunde/stoffenlab.html?niveau=onder">Stoffen (onderbouw)</a>: dichtheid opzoeken en uitrekenen</li>
+      <li><a href="../drijvenlab/index.html">Drijven en zinken</a>: drijven, zweven, zinken en waterdruk</li></ul></section>`;
+  toon(w.s,false);caption(w.t,w.p.replace(/<table[\s\S]*<\/table>/,'').replace(/<[^>]+>/g,''));
+  const ga=i=>{W=i;renderUitleg();};
+  $('#wvor').onclick=()=>{stopSpelen();ga(W-1);};$('#wvol').onclick=()=>{stopSpelen();ga(W+1);};
+  $('#left').querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{stopSpelen();ga(+b.dataset.w);});
+  $('#wspeel').onclick=()=>{if(speel){stopSpelen();renderUitleg();return;}speel=true;ga(0);volgende();};
+}
+function stopSpelen(){clearTimeout(speel);speel=null;}
+function volgende(){if(!speel)return;if(W>=WALK.length-1){speel=null;renderUitleg();return;}speel=setTimeout(function wacht(){if(PAUZE){speel=setTimeout(wacht,300);return;}if(TAB!=='uitleg'){speel=null;return;}W++;renderUitleg();volgende();},5000);}
+document.addEventListener('keydown',e=>{if(TAB!=='uitleg'||e.target.closest('input,select,textarea'))return;
+  if(e.key==='ArrowRight'&&W<WALK.length-1)$('#wvol').click();if(e.key==='ArrowLeft'&&W>0)$('#wvor').click();});
+
+/* ---------- start: Vrij proberen, of een tab uit de link ---------- */
+try{const t=new URLSearchParams(location.search).get('tab');if(['oefen','vrij','uitleg'].includes(t)){TAB=t;document.querySelectorAll('nav.tabs button').forEach(x=>x.setAttribute('aria-selected',String(x.dataset.tab===t)));}}catch(e){}
+window.OefenlabDichtheid={vraag:()=>Q};   // voor de browsertest
+render();
+</script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>
