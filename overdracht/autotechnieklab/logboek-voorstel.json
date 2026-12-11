@@ -1,0 +1,25 @@
+[
+  {
+    "id": "autotechnieklab-nieuw",
+    "publicatiedatum": null,
+    "titel": "Onderzoek hoe een auto remt, stuurt en veert",
+    "omschrijving": "Kijk in bewegende remmen, stuurhulp en wielophanging. Vergelijk remmen met en zonder ABS en meet wat wegdek, grip en demping veranderen.",
+    "vak": "techniek",
+    "lab": null,
+    "onderdeel": "Autotechnieklab",
+    "url": "techniek/autotechnieklab/",
+    "type": "nieuw",
+    "prs": [],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/autotechnieklab/index.html",
+      "techniek/autotechnieklab/app.mjs",
+      "techniek/autotechnieklab/model.mjs",
+      "techniek/autotechnieklab/beeld.mjs",
+      "techniek/autotechnieklab/lessen.mjs",
+      "techniek/autotechnieklab/vragen.mjs",
+      "techniek/autotechnieklab/meting.mjs"
+    ]
+  }
+]
