@@ -1,0 +1,164 @@
+import { newLock, lockAction, lockAt, soil, dike, pipeGrowth, newPolder, polderAt } from './model.mjs';
+import { lockView, dikeView, polderView, treatmentView, treatmentPosition } from './beeld.mjs';
+import { levels } from './vragen.mjs';
+export { levels };
+
+const range = (id,label,value,min,max,step,unit,reset=false)=>({id,label,value,min,max,step,unit,reset});
+const choice = (id,label,value,options,reset=false)=>({id,label,value,options,reset});
+
+const shipTarget = (p, ship) => ship === 'chamber' ? 300 :
+  (ship === 'start') === (p.direction === 'low') ? 83 : 517;
+const approach = (value, target, step) => value + Math.sign(target-value) * Math.min(Math.abs(target-value),step);
+
+function lockInit(p) {
+  return {...newLock(p), shipX:shipTarget(p,'start'), lowGate:0, highGate:0, phase:0};
+}
+
+function lockReady(p,s) {
+  return s.target !== null || s.shipX !== shipTarget(p,s.ship) ||
+    s.lowGate !== Number(s.gate==='low') || s.highGate !== Number(s.gate==='high');
+}
+
+const lock = {
+  id:'sluis',title:'Schutsluis · IJmuiden',
+  intro:'Breng het schip van laag naar hoog of andersom. Bedien de deuren en de schuiven. Een tijdstap verandert het peil over 45 modelseconden.',
+  research:'Voorspel wat een groter peilverschil doet met de schuttijd. Test daarna of je met dubbel debiet de vultijd kunt halveren.',
+  recap:'Een schip vaart een kolk in. Na het sluiten van de deur verandert het kolkpeil door instroom of uitstroom. De deur aan de andere kant gaat pas open bij gelijk peil.',
+  limit:'Schematische kolk met vaste oppervlakte van 2.500 m². Debiet blijft constant tot de niveaus gelijk zijn. Zout, getij, scheepsverdringing en bewegende wateroppervlakken ontbreken.',
+  fields:[
+    choice('direction','Vaarrichting','low',[['low','Laag → hoog'],['high','Hoog → laag']],true),
+    range('lift','Verschil buitenpeilen',3,1,6,.5,'m',true),
+    range('flow','Debiet bij geopende schuif',16,4,36,2,'m³/s'),
+  ],
+  controls:[
+    ['openLow','Open linkerdeur'],['openHigh','Open rechterdeur'],['close','Sluit deur'],
+    ['sail','Vaar schip'],['fill','Vul kolk'],['empty','Laat kolk leeglopen'],
+  ],
+  steps:[
+    ['Vaar naar de kolk','Bij de sluizen van IJmuiden gaan schepen tussen Noordzee en Noordzeekanaal. Welk buitenpeil hoger is, kan wisselen met het getij.'],
+    ['Sluit de deur','Na het invaren sluit de deur aan de lage kant. Het schip drijft in de kolk.'],
+    ['Breng water in de kolk','Met beide deuren dicht stroomt water uit de hoge kant door een kanaal naar de kolk. Het schip stijgt met het water.'],
+    ['Open bij gelijk peil','De schuif sluit bij gelijk peil. De deur aan de hoge kant kan open. Voor schutten naar laag loopt de kolk juist leeg.'],
+  ],
+  init:lockInit,ready:lockReady,view:lockView,
+  act(p,s,action) {
+    if (s.shipX !== shipTarget(p,s.ship) || s.lowGate !== Number(s.gate==='low') || s.highGate !== Number(s.gate==='high')) {
+      return {message:'Laat het schip of de deur eerst uitbewegen. Gebruik zo nodig Afspelen of Tijdstap.'};
+    }
+    const { message, ...change } = lockAction(p,s,action);
+    const sim = {...s,...change};
+    return {sim,message,play:lockReady(p,sim)};
+  },
+  tick(p,s,seconds) {
+    const { message, ...next } = lockAt(p,{...s,message:''},seconds*45);
+    const sim = {...next,
+      shipX:approach(s.shipX,shipTarget(p,s.ship),150*seconds),
+      lowGate:approach(s.lowGate,Number(s.gate==='low'),2.1*seconds),
+      highGate:approach(s.highGate,Number(s.gate==='high'),2.1*seconds),
+      phase:s.phase+seconds,
+    };
+    return {sim,message,done:!lockReady(p,sim)};
+  },
+  example(p,i) {
+    return [
+      {...lockInit(p),gate:'low',lowGate:1},
+      {...lockInit(p),ship:'chamber',shipX:300},
+      {...lockInit(p),ship:'chamber',shipX:300,level:p.lift*.62,target:'high',phase:.43},
+      {...lockInit(p),ship:'end',shipX:517,level:p.lift,gate:'high',highGate:1},
+    ][i];
+  },
+};
+
+const levee = {
+  id:'dijk',title:'Dijk · kwel langs de Lek',
+  intro:'Rivierwater drukt tegen de dijk. Een deel kan door een zandlaag onder de dijk naar de landzijde stromen. Dat heet kwel. Een tijdstap duurt één modeluur.',
+  research:'Zoek een situatie waarbij zand meekomen kan. Houd de rivierstand gelijk. Vergelijk een dieper scherm, een bredere dijk en een filter bij de uittrede.',
+  recap:'Het peilverschil drijft grondwaterstroming aan. Bij piping stroomt water met zand uit de dijk. In het model zie je het kanaaltje vanaf de uittrede terug naar de rivier groeien.',
+  limit:'De rekenkern gebruikt één laag, een vaste laagdikte van 4 m en een gemiddeld verhang. De grens 0,12 is alleen voor de les. Ook de groeisnelheid van het kanaaltje en de maximale getoonde lengte zijn gekozen voor de les. Piping hangt in het echt ook af van korrelgrootte, lokale druk en laagopbouw.',
+  fields:[
+    range('river','Waterdiepte rivier bij de teen',4.5,2,7,.25,'m'),
+    range('inside','Waterhoogte aan landzijde',.5,0,1.5,.1,'m'),
+    range('width','Afstand van rivier tot uittrede',32,25,60,1,'m'),
+    range('cutoff','Diepte kwelscherm',0,0,9,1,'m'),
+    choice('soil','Zandlaag','coarse',Object.entries(soil).map(([id,s])=>[id,s.label])),
+    choice('exit','Uittrede aan landzijde','open',[['open','Open zand'],['filter','Zandkerend filter']]),
+  ],
+  steps:[
+    ['Bekijk de druk','De waterdruk neemt toe met de diepte. De blauwe driehoek toont waar het water harder drukt.'],
+    ['Volg de kwel','Het water gaat langs een doorlatende laag naar de lage kant. Een langere weg verlaagt het gemiddelde verhang.'],
+    ['Zie het begin van zandtransport','Bij een open uittrede kan grondwater zand uittillen. In het echt is een zandmeevoerende wel een signaal om te onderzoeken.'],
+    ['Rem de grondwaterstroming','Een scherm verlengt de stromingsweg. Een zandkerend filter houdt korrels tegen, terwijl water nog kan uitstromen.'],
+  ],
+  init:()=>({phase:0,channelLength:0}),view:dikeView,
+  tick(p,s,seconds){
+    const speed=Math.min(.59,dike(p).discharge*1.35);
+    return {sim:{phase:(s.phase+seconds*speed)%1,channelLength:pipeGrowth(p,s.channelLength,seconds)}};
+  },
+  example(p,i){
+    p.river=[3,4,6,6][i];
+    p.cutoff=i===3?8:0;
+    p.exit=i===3?'filter':'open';
+    return {phase:[0,.12,.32,.54][i],channelLength:i===2?10:0};
+  },
+};
+
+const polder = {
+  id:'polder',title:'Polder · Haarlemmermeer',
+  intro:'Regen en kwel vullen het polderwater. Een gemaal slaat aan bij 5 cm boven het streefpeil en stopt bij 5 cm eronder. Een tijdstap is één uur.',
+  research:'Zoek eerst een bui waarbij het gemaal het peil kan herstellen. Verhoog daarna alleen de regen. Wanneer blijft het peil stijgen met alle pompen aan?',
+  recap:'Het gemaal verplaatst polderwater naar hoger boezemwater. Als toevoer langdurig groter is dan afvoer, loopt de waterstand op.',
+  limit:'Vast modelgebied van 2 km² met een constant deel van de regen dat direct bijdraagt aan de afvoer. Eén peil en één buffer, zonder bodemopslag, kanaalnetwerk, noodberging of wisselende boezemstand.',
+  fields:[
+    range('rain','Neerslag',4,0,12,.5,'mm/uur'),
+    range('catchment','Fractie regen die snel toestroomt',.4,.1,.8,.05,''),
+    range('seepage','Kwel',.15,0,1,.05,'m³/s'),
+    range('target','Streefpeil',-1.6,-1.9,-1.3,.05,'m NAP'),
+    range('pumps','Aantal beschikbare pompen',2,0,3,1,''),
+    range('capacity','Capaciteit per pomp',.95,.35,1.5,.05,'m³/s'),
+  ],
+  steps:[
+    ['Zoek het lage peil','In de Haarlemmermeer houden gemalen water op peil. De polder ligt lager dan het water waar het gemaal op loost.'],
+    ['Tel regen en kwel op','Een deel van de regen komt snel in het water. Kwel komt van onderen. Zolang de afvoer lager is, stijgt het peil.'],
+    ['Laat het gemaal aanslaan','Bij de bovengrens gaan de beschikbare pompen aan. Als hun gezamenlijke debiet groter is dan de toevoer, daalt het polderpeil.'],
+    ['Vergelijk een zwaardere bui','Bij veel regen kan zelfs met draaiende pompen de toevoer groter blijven. Het verschil tussen in en uit maakt de stijging zichtbaar.'],
+  ],
+  init:newPolder,view:polderView,onInput:(p,s)=>polderAt(p,s,0),ready:(_p,s)=>s.hours<24,
+  tick(p,s,seconds) {
+    const next=polderAt(p,s,Math.min(seconds,24-s.hours));
+    return {sim:next,done:next.hours>=24};
+  },
+  example(p,i){
+    if(i===3)p.rain=12;
+    return polderAt(p,newPolder(),[0,2,7,24][i]);
+  },
+};
+
+const wastewater = {
+  id:'zuivering',title:'Afvalwaterzuivering · van riool naar effluent',
+  intro:'Volg afvalwater door vier zuiveringsstappen zoals bij een Nederlandse rioolwaterzuivering. De stapgrootte is één modeluur.',
+  research:'Verdubbel het debiet en houd de vracht per liter gelijk. Wat gebeurt met de tijd voor beluchting? Onderzoek of extra lucht de uitstroom verbetert.',
+  recap:'Een rooster houdt grof vuil tegen. Bij bezinking zakken deeltjes. In de beluchting breken micro-organismen organisch materiaal af. Na bezinking gaat een deel van het slib terug.',
+  limit:'De waarden zijn gekozen voor de les. We rekenen met één organische vracht, vaste tankvolumes en een vereenvoudigde afbraak. Ziekteverwekkers, stikstof, fosfaat en microverontreinigingen ontbreken. Effluent is geen drinkwater.',
+  fields:[
+    range('flow','Instroomdebiet',700,350,1700,50,'m³/uur',true),
+    range('concentration','Organische stof in instroom',390,100,800,10,'mg/L'),
+    range('air','Luchttoevoer (verhouding)',1,0,1.5,.1,'×'),
+  ],
+  steps:[
+    ['Vang grof vuil af','Een rooster haalt bijvoorbeeld doekjes uit het water. Het voorkomt dat grof vuil de volgende installatieonderdelen verstopt.'],
+    ['Laat deeltjes bezinken','In de voorbezinktank stroomt het water rustig. Zwaarder materiaal zakt en wordt als slib afgevoerd.'],
+    ['Geef micro-organismen lucht','In de beluchting verbruiken micro-organismen zuurstof bij het afbreken van organische stoffen. Veel water in korte tijd betekent minder verblijftijd.'],
+    ['Scheid water en actief slib','In de nabezinking zakken vlokken naar de bodem. Een deel gaat als actief slib terug. Het behandelde water heet effluent.'],
+  ],
+  init:()=>({elapsed:0}),view:treatmentView,ready:(p,s)=>treatmentPosition(p,s.elapsed).index<4,
+  tick(p,s,seconds){
+    const { end } = treatmentPosition(p,s.elapsed);
+    const elapsed=Math.min(end,s.elapsed+seconds);
+    return {sim:{elapsed},done:elapsed>=end};
+  },
+  example(p,i){
+    return {elapsed:[.08,.2+420/p.flow,.2+2300/p.flow,.2+5850/p.flow][i]};
+  },
+};
+
+export const modules = [lock,levee,polder,wastewater];

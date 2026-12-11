@@ -1,0 +1,42 @@
+[
+  {
+    "id": "platentektonieklab",
+    "publicatiedatum": null,
+    "titel": "Platentektonieklab: van wereldkaart tot aardbeving",
+    "omschrijving": "Kies een plek op de wereldkaart en volg de platen in een doorsnede. Onderzoek hoe aardbevingsgolven en tsunami’s zich verplaatsen.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/platentektonieklab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "site/aardrijkskunde/platentektonieklab/index.html",
+      "site/aardrijkskunde/platentektonieklab/model.mjs",
+      "site/aardrijkskunde/platentektonieklab/beeld.mjs",
+      "site/aardrijkskunde/platentektonieklab/vragen.mjs"
+    ]
+  },
+  {
+    "id": "waterbouwlab",
+    "publicatiedatum": null,
+    "titel": "Waterbouwlab: bedien een sluis en beheer water",
+    "omschrijving": "Schut een schip, onderzoek water onder een dijk en houd een polder op peil. Volg afvalwater door een zuiveringsinstallatie.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/waterbouwlab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "site/aardrijkskunde/waterbouwlab/index.html",
+      "site/aardrijkskunde/waterbouwlab/model.mjs",
+      "site/aardrijkskunde/waterbouwlab/beeld.mjs",
+      "site/aardrijkskunde/waterbouwlab/vragen.mjs"
+    ]
+  }
+]

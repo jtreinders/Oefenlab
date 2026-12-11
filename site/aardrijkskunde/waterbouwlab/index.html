@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Waterbouwlab</title>
+  <meta name="description" content="Bedien een sluis en onderzoek dijken, polders, gemalen en afvalwaterzuivering.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+  <link rel="stylesheet" href="../../gedeeld/lab.css">
+  <link rel="stylesheet" href="stijl.css">
+  <script src="../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="aardrijkskunde">
+<div class="wrap">
+  <header class="top">
+    <div><h1 class="logo">Waterbouwlab <small>Peil, stroming en waterkwaliteit</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button id="tab-oefen" type="button" role="tab" data-tab="oefen" aria-controls="werkblad" aria-selected="false" tabindex="-1">Oefenen</button>
+      <button id="tab-vrij" type="button" role="tab" data-tab="vrij" aria-controls="werkblad" aria-selected="true">Vrij proberen</button>
+      <button id="tab-uitleg" type="button" role="tab" data-tab="uitleg" aria-controls="werkblad" aria-selected="false" tabindex="-1">Uitleg</button>
+    </nav>
+  </header>
+  <main>
+    <div class="layout">
+      <section class="left" id="werkblad" role="tabpanel" aria-labelledby="tab-vrij"></section>
+      <aside class="viewer-card" id="beeld" aria-label="Onderzoeksbeeld">
+        <div class="stage" id="stage" tabindex="-1"><svg id="doorsnede" viewBox="0 0 600 316" role="img"></svg></div>
+        <div class="vbar" id="afspelen" aria-label="Modeltijd">
+          <button type="button" class="chipbtn" id="speel">Afspelen</button>
+          <button type="button" class="chipbtn" id="stap">Tijdstap</button>
+          <button type="button" class="chipbtn" id="herstel">Opnieuw</button>
+        </div>
+        <div id="sluisbediening" role="group" aria-label="Sluisbediening" hidden></div>
+        <dl id="meting" aria-label="Metingen"></dl>
+        <p class="caption" id="bijschrift" aria-live="polite"></p>
+      </aside>
+    </div>
+    <details class="card docent uitklap">
+      <summary>Voor de docent · modelgrenzen en bronnen</summary>
+      <p>Voor vmbo, havo en vwo. Laat leerlingen een bediening of maatregel voorspellen. Laat ze één instelling tegelijk veranderen en metingen met elkaar vergelijken.</p>
+      <ul>
+        <li>Sluis: het volume verandert met kolkoppervlakte × peilverandering. Het model gebruikt een vast debiet en zet dit bij gelijk peil op nul. De bedienlogica werkt voor schutten in beide richtingen.</li>
+        <li>Dijk: waterdruk is ρgh aan de referentiediepte bij de buitenteen. Kwel per meter dijk volgt uit Darcy: doorlatendheid × 4 m laagdikte × gemiddeld verhang. Een scherm verlengt de modelweg met tweemaal zijn diepte. De lesdrempel voor zandtransport, de gekozen groeiregel en het ideale filter vormen geen dijktoets.</li>
+        <li>Polder: de toestroom bestaat uit neerslag × gebied × snelle afvoerfractie plus kwel. Het peil volgt uit de volumebalans op een vast oppervlak. Het gemaal heeft twee schakelpeilen en een constant debiet per pomp. Werkelijke peilen en pompgegevens verschillen per polder.</li>
+        <li>Zuivering: instroomvracht = debiet × concentratie. Tankinhoud / debiet geeft verblijftijd. Het model gebruikt gekozen afvangfracties en een eenvoudige exponentiële afbraak in de beluchting. De terugvoer van actief slib is schematisch. Voorbezinking is één mogelijke proceskeuze.</li>
+      </ul>
+      <p>Praktijk: <a href="https://www.rijkswaterstaat.nl/water/waterbeheer/bescherming-tegen-het-water/waterkeringen">Rijkswaterstaat over waterkeringen</a> · <a href="https://www.rijkswaterstaat.nl/water/vaarwegenoverzicht/noordzeekanaal">Noordzeekanaal en Zeesluis IJmuiden</a> · <a href="https://www.rijnland.net/over-rijnland/wat-doet-rijnland/">Rijnland over peilbeheer en zuivering</a> · <a href="https://iplo.nl/thema/water/afvalwater-activiteiten/">IPLO over afvalwater</a>.</p>
+    </details>
+  </main>
+  <noscript>Schakel JavaScript in om het model te bedienen.</noscript>
+</div>
+<script src="../../terug.js" defer></script>
+<script type="module" src="app.mjs"></script>
+</body>
+</html>
