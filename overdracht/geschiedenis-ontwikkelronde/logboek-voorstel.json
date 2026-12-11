@@ -1,0 +1,60 @@
+[
+  {
+    "id": "tijdreislab-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw in Geschiedenis: Tijdreislab",
+    "omschrijving": "Kies een peiljaar en vergelijk grenzen op historische kaarten. Volg ook handelsroutes en lees wat er bij belangrijke plaatsen gebeurde.",
+    "vak": "geschiedenis",
+    "lab": "geschiedenis/tijdreislab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "geschiedenis/tijdreislab/index.html",
+      "geschiedenis/tijdreislab/app.mjs",
+      "geschiedenis/tijdreislab/atlas.mjs"
+    ]
+  },
+  {
+    "id": "industriele-revolutie-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw in Geschiedenis: Industriële Revolutie",
+    "omschrijving": "Laat een industriestad groeien. Vergelijk wat woningen, machines, transport en toezicht doen met de stad en haar bewoners.",
+    "vak": "geschiedenis",
+    "lab": "geschiedenis/industriele-revolutie/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "geschiedenis/industriele-revolutie/index.html",
+      "geschiedenis/industriele-revolutie/app.mjs",
+      "geschiedenis/industriele-revolutie/model.mjs",
+      "geschiedenis/industriele-revolutie/stadsbeeld.mjs"
+    ]
+  },
+  {
+    "id": "handelslab-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw in Geschiedenis: Handelslab",
+    "omschrijving": "Volg historische handelsroutes en vergelijk goederenvervoer. Onderzoek ook koloniale macht, slavernij en de gevolgen voor verschillende groepen.",
+    "vak": "geschiedenis",
+    "lab": "geschiedenis/handelslab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "geschiedenis/handelslab/index.html",
+      "geschiedenis/handelslab/app.mjs",
+      "geschiedenis/handelslab/routes.mjs"
+    ]
+  }
+]

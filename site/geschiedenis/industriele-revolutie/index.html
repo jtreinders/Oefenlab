@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Industriële Revolutie</title>
+<meta name="description" content="Bouw een industriestad en onderzoek hoe fabrieken, woningen en wetten het leven veranderen.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="stylesheet" href="../lab.css">
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="geschiedenis" data-lab="industriele-revolutie">
+<div class="wrap">
+  <header class="top">
+    <div><h1 class="logo">Industriële Revolutie <small>Van fabriek naar industriestad</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <label class="nivwrap" for="niveau">Niveau <select id="niveau"><option value="basis">Vmbo</option><option value="verdieping">Havo/vwo</option></select></label>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" id="tab-oefen" data-tab="oefen" aria-controls="oefen" aria-selected="false" tabindex="-1">Oefenen</button>
+      <button type="button" role="tab" id="tab-vrij" data-tab="vrij" aria-controls="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" id="tab-uitleg" data-tab="uitleg" aria-controls="uitleg" aria-selected="false" tabindex="-1">Uitleg</button>
+    </nav>
+  </header>
+  <main>
+    <div class="layout">
+      <div>
+        <div class="left" id="oefen" role="tabpanel" aria-labelledby="tab-oefen" hidden></div>
+        <div class="left" id="vrij" role="tabpanel" aria-labelledby="tab-vrij"></div>
+        <div class="left" id="uitleg" role="tabpanel" aria-labelledby="tab-uitleg" hidden></div>
+      </div>
+      <figure class="viewer-card" id="viewer" style="margin:0">
+        <div class="stage" id="stage"><canvas id="beeld" width="780" height="438" role="img" aria-label="Van fabriek naar industriestad"></canvas></div>
+        <div class="vbar" id="beeldknoppen"></div>
+        <div class="legend lab-legend" id="legenda"></div>
+        <figcaption class="caption" id="caption" aria-live="polite"></figcaption>
+      </figure>
+    </div>
+    <details class="card docent uitklap" id="docent">
+      <summary>Voor de docent</summary>
+      <div id="bronnen"></div>
+    </details>
+  </main>
+  <nav class="linkregel" aria-label="Andere geschiedenislabs">
+    <a href="../tijdreislab/">Tijdreislab</a>
+    <a href="../handelslab/">Handelslab</a>
+  </nav>
+</div>
+<noscript>Schakel JavaScript in om dit lab te gebruiken.</noscript>
+<script type="module" src="./app.mjs"></script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>
