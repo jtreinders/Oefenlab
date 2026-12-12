@@ -1,0 +1,103 @@
+body[data-lab="bouwtechnieklab"] { --vak: #475569; --vak-soft: #e8eef4; }
+.bouw-keuze {
+  display: grid;
+  grid-template-columns: auto minmax(0, 20rem) minmax(0, 1fr);
+  gap: .6rem 1rem;
+  align-items: center;
+  margin-bottom: 1rem;
+  padding: .7rem .9rem;
+  background: var(--wash);
+  border-radius: var(--r);
+}
+.bouw-keuze label, .bouw-veld label { font-weight: 700; }
+.bouw-keuze p { margin: 0; font-size: .9rem; }
+select, input[type="text"] {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: .36rem .48rem;
+  border: 1px solid var(--ol-veldrand);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+}
+.bouw-regelaars { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem 1rem; }
+.bouw-veld label { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .15rem .4rem; }
+.bouw-veld output { color: var(--green); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.bouw-veld input[type="range"] { display: block; width: 100%; min-height: 44px; margin: 0; accent-color: var(--green); }
+.bouw-veld:has(select) { margin-bottom: .35rem; }
+.bouw-proefknoppen { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .8rem; }
+summary { min-height: 44px; align-content: center; cursor: pointer; }
+.bouw-viewer .stage { display: block; height: auto; min-height: 0; background: #e8f0f7; }
+.bouw-viewer svg { display: block; width: 100%; height: auto; font-size: 19px; font-family: inherit; }
+.bouw-viewer svg text { fill: #24374b; font-weight: 700; }
+.bouw-viewer svg .omlijnd { paint-order: stroke; stroke: #f8fbff; stroke-width: 4px; stroke-linejoin: round; }
+.bouw-viewer .vbar { justify-content: space-between; }
+#beeldnaam { font-weight: 700; }
+.bouw-viewer .caption { margin: 0; min-height: 0; font-size: .96rem; }
+.bouw-legenda:not(:empty) { display: flex; flex-wrap: wrap; gap: .2rem .85rem; }
+.bouw-legenda:not(:empty) span { display: inline-flex; gap: .25rem; align-items: center; }
+.bouw-legenda i { display: inline-grid; place-items: center; width: 1.15rem; height: 1.15rem; border-radius: 4px; color: white; font-style: normal; font-weight: 700; }
+.bouw-legenda .trek { background: #a22b54; }
+.bouw-legenda .druk { background: #126888; }
+.bouw-legenda .last { background: #814413; }
+.bouw-grens { margin: .25rem .7rem; padding: .35rem .55rem; background: #fff0e8; border-left: 4px solid var(--ol-bad); }
+.bouw-meetvak { padding: .25rem .75rem .45rem; }
+.bouw-meetvak dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .35rem; margin: .35rem 0; }
+.bouw-meetvak dl div { padding: .24rem .45rem; background: var(--ol-bg); border-left: 2px solid var(--line); }
+.bouw-meetvak dt { font-size: .84rem; color: var(--muted); line-height: 1.25; }
+.bouw-meetvak dd { margin: 0; font-size: 1.08rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.bouw-grafiek { margin-top: .25rem; border-top: 1px solid var(--line); }
+.bouw-grafiek label, .bouw-grafiek p { font-size: .84rem; margin: .2rem 0; }
+.bouw-grafiek svg { margin-top: .4rem; background: var(--ol-bg); border-radius: 6px; }
+.bouw-stappen { display: flex; flex-wrap: wrap; gap: .45rem; padding: 0; list-style: none; }
+.bouw-stappen button { min-width: 44px; }
+.bouw-stappen button[aria-current="step"] { border-color: var(--green); background: var(--wash); color: var(--green); }
+.bouw-feedback { margin: .7rem 0 0; }
+.bouw-feedback:empty { display: none; }
+.bouw-feedback::before { content: none !important; }
+.bouw-antwoord { display: grid; gap: .35rem; padding: 0; border: 0; margin: .6rem 0; min-width: 0; }
+.bouw-antwoord label:has(input[type="radio"]) { min-height: 44px; padding: .3rem .6rem; border: 1px solid var(--ol-veldrand); border-radius: 8px; align-content: center; }
+.bouw-antwoord input[type="radio"] { accent-color: var(--green); }
+[hidden] { display: none !important; }
+@media (max-width: 880px) {
+  .bouw-keuze { grid-template-columns: minmax(0, 1fr); gap: .18rem; }
+  .bouw-viewer { position: static; }
+  .bouw-viewer .stage { max-height: none; }
+  .bouw-meetvak { padding-bottom: .2rem; }
+}
+@media (max-width: 460px) {
+  .bouw-regelaars { grid-template-columns: minmax(0, 1fr); }
+  .bouw-viewer svg { font-size: 23px; }
+  .bouw-viewer #grafiek { font-size: 24px; }
+}
+#kernmeting { display: none; }
+.bouw-viewer .stage { touch-action: auto; }
+.bouw-viewer .stage > svg { height: auto; }
+#oefen-form { display: grid; gap: .45rem; }
+.bouw-feedback.good { border-left: 4px solid var(--ol-good); }
+.bouw-feedback.bad { border-left: 4px solid var(--ol-bad); }
+.bouw-feedback.hint { border-left: 4px solid var(--ol-hint); }
+@media (max-width: 880px) and (min-height: 540px) {
+  .bouw-viewer { display: contents; }
+  .bouw-scene {
+    order: -3;
+    position: sticky;
+    top: 0;
+    z-index: 4;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+    background: var(--card);
+  }
+  .bouw-viewer .stage > svg { max-height: 166px; }
+  .bouw-viewer .vbar { padding: .2rem .48rem; }
+  #beeldnaam { position: absolute; clip-path: inset(50%); }
+  #kernmeting { display: inline; font-size: .79rem; font-weight: 700; }
+  .bouw-viewer .vbar:has(#kernmeting:empty):not(:has(button:not([hidden]))) { display: none; }
+  .bouw-viewer .legend, .bouw-viewer .caption { order: -1; }
+  .bouw-viewer .bouw-grens { order: -1; }
+  .bouw-viewer .bouw-meetvak { border: 1px solid var(--line); border-radius: var(--r); background: var(--card); }
+  #werkblad :is(button, input, select, summary, [tabindex]) { scroll-margin-block: 250px 12px; }
+}
