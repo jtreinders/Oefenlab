@@ -1,0 +1,74 @@
+body[data-vak="techniek"] {
+  --vak: #475569;
+  --vak-soft: #e8edf2;
+}
+[hidden] { display: none !important; }
+.card h2:first-child, .card h3:first-child { margin-top: 0; }
+.modulekeuze { margin-bottom: 14px; }
+.modulekeuze label { display: block; font-weight: 700; margin-bottom: 6px; }
+.module-nav { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px; max-width: 46rem; }
+select, .inrow input {
+  width: 100%; min-width: 0; min-height: 44px; padding: 6px 9px;
+  border: 2px solid var(--ol-veldrand); border-radius: 8px; background: var(--card);
+}
+.viewer-title { padding: 4px 12px; display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+.viewer-title h2 { font-family: var(--font-hand); font-size: 1.22rem; margin: 0; }
+#beeld canvas { display: block; width: 100%; height: auto; }
+#detail { border-top: 1px solid var(--line); }
+#beeld.vergroot #woning { display: none; }
+#beeld.vergroot #detail { border-top: 0; }
+#bijschrift { min-height: 3.2em; }
+#bijschrift p { margin: 3px 0 0; }
+.vbar .air::before, .vbar .water::before, .vbar .heat::before {
+  content: ""; display: inline-block; vertical-align: middle; width: .75em; height: 3px; margin-right: .4em;
+}
+.vbar .air::before { background: #08756e; }
+.vbar .water::before { background: #1469ac; }
+.vbar .heat::before { background: #ad461e; }
+.vbar .move { margin-left: auto; }
+.inst { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-block: 12px; }
+.instelling { min-width: 0; border-top: 1px solid var(--line); padding-top: 6px; }
+.instelling label { display: block; font-weight: 700; }
+.instelling output { font-variant-numeric: tabular-nums; color: var(--vak); }
+.instelling input { display: block; width: 100%; min-height: 44px; margin: 0; accent-color: var(--vak); }
+.knoppen { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.lozingsklok { margin-top: 8px; }
+.meters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 8px 0; }
+.meter { padding: 8px 10px; background: var(--wash); border: 1px solid var(--line); border-radius: 8px; }
+.meter dt { font-size: .91rem; line-height: 1.23; }
+.meter dd { margin: 4px 0 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+.grafiekkaart { padding-block-start: 10px; }
+.grafiekkaart + .grafiekkaart { border-top: 1px solid var(--line); margin-block-start: 14px; }
+.grafiekkaart canvas { display: block; width: 100%; margin: 8px auto; }
+.grafiekkaart .legend { padding-left: 0; }
+.grafiekkaart .series { display: inline-block; width: 18px; border-top: 3px solid #086b62; margin-inline-end: 4px; vertical-align: middle; }
+.grafiekkaart .series.old { border-top: 3px dashed #76528d; }
+.tabel { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: .92rem; }
+.tabel th, .tabel td { text-align: left; padding: 6px 4px; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+.tabel th[scope="row"] { width: 48%; }
+details summary { cursor: pointer; min-height: 44px; align-content: center; }
+.card .hand { margin: 6px 0; }
+.wdots button { min-width: 44px; min-height: 44px; }
+.rondestap .choice { text-align: left; }
+.rondestap .inrow input { max-width: 12rem; }
+.uitklap { margin-top: 16px; }
+@media (max-width: 880px) {
+  .viewer-card { position: static; }
+  .vbar .move { margin-left: 0; }
+}
+@media (max-width: 480px) {
+  .inst { grid-template-columns: minmax(0, 1fr); }
+  .meter { padding-inline: 8px; }
+  .viewer-title .chipbtn { padding-inline: 8px; }
+  .viewer-title h2 { font-size: 1.05rem; }
+}
+.snelle-meters { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 13px; }
+.snelle-meters div { flex: 1 1 110px; background: var(--wash); border-radius: 6px; padding: 6px 9px; }
+.snelle-meters dt { font-size: .85rem; line-height: 1.2; }
+.snelle-meters dd { margin: 3px 0 0; font-size: 1.06rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.plotvlak { position: relative; }
+#grafiek-cursor { position: absolute; top: 13%; bottom: 20.7%; border-left: 2px dashed #aa591c; pointer-events: none; }
+.lozingsklok input { display: block; width: 100%; min-height: 44px; margin: 0; accent-color: var(--vak); }
+.rondestap { border: 0; padding: 0; margin: 0 0 12px; }
+.rondestap label { display: flex; gap: 10px; align-items: center; margin-top: 6px; }
+.rondestap input { flex: 0 0 auto; accent-color: var(--vak); }
