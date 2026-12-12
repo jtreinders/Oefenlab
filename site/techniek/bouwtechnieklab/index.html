@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bouwtechnieklab</title>
+  <meta name="description" content="Belast balken, funderingen en bruggen. Meet trek, druk, scheurvorming en vervorming in zes bouwtechnische proeven.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+  <link rel="stylesheet" href="../../gedeeld/lab.css">
+  <link rel="stylesheet" href="stijl.css">
+  <script src="../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="techniek" data-lab="bouwtechnieklab">
+  <div class="wrap">
+    <header class="top">
+      <div>
+        <h1 class="logo">Bouwtechnieklab <small>Van belasting tot vervorming</small></h1>
+        <oefenlab-visie></oefenlab-visie>
+      </div>
+      <nav class="tabs" role="tablist" aria-label="Werkvorm">
+        <button id="tab-oefen" type="button" role="tab" data-tab="oefen" aria-controls="werkblad" aria-selected="false" tabindex="-1">Oefenen</button>
+        <button id="tab-vrij" type="button" role="tab" data-tab="vrij" aria-controls="werkblad" aria-selected="true">Vrij proberen</button>
+        <button id="tab-uitleg" type="button" role="tab" data-tab="uitleg" aria-controls="werkblad" aria-selected="false" tabindex="-1">Uitleg</button>
+      </nav>
+    </header>
+    <div class="bouw-keuze">
+      <label for="module">Kies een module</label>
+      <select id="module"></select>
+      <p>Dit lab gebruikt vereenvoudigde onderwijsmodellen. Ze zijn ongeschikt voor werkelijke constructieberekeningen.</p>
+    </div>
+
+    <div class="layout">
+      <main class="left" id="werkblad" role="tabpanel" aria-labelledby="tab-vrij"></main>
+      <aside class="viewer-card bouw-viewer" aria-label="Doorsnede, grafiek en metingen">
+        <div class="bouw-scene">
+          <div class="stage" id="stage">
+            <svg id="constructie" viewBox="0 0 650 300" role="img" aria-labelledby="beeldnaam"></svg>
+          </div>
+          <div class="vbar">
+            <span id="beeldnaam"></span>
+            <span id="kernmeting" aria-hidden="true"></span>
+            <button type="button" id="pauze" class="chipbtn" aria-pressed="false" hidden>Pauzeren</button>
+          </div>
+        </div>
+        <div class="legend bouw-legenda" id="legenda"></div>
+        <p class="caption" id="caption" aria-live="polite"></p>
+        <p id="grens" class="bouw-grens" role="status" hidden></p>
+        <div class="bouw-meetvak" id="meetvak">
+          <dl id="metingen"></dl>
+          <details class="bouw-grafiek" open>
+            <summary>Meetgrafiek</summary>
+            <label for="grafiek-keuze">Grootheid</label>
+            <select id="grafiek-keuze"></select>
+            <svg id="grafiek" viewBox="0 0 650 178" role="img" aria-label="Meetgrafiek"></svg>
+            <p id="grafiek-tekst"></p>
+            <div class="bouw-veld" id="meetpunt-vak">
+              <label for="meetpunt">Meetpunt langs de horizontale as</label>
+              <input id="meetpunt" type="range" min="0" max="1" value="0" step="1" aria-describedby="meetpunt-tekst">
+              <p id="meetpunt-tekst"></p>
+            </div>
+          </details>
+        </div>
+      </aside>
+    </div>
+
+    <details class="card docent uitklap">
+      <summary>Voor de docent · model en bronnen</summary>
+      <div id="docent"></div>
+      <p>Vmbo: lees het beeld en vergelijk twee proeven. Mbo: verklaar veranderingen met de meetwaarden. Hbo: vergelijk de aannames met de formules en bespreek wanneer ze niet opgaan.</p>
+      <ul>
+        <li><a href="../../natuurkunde/constructielab/">Constructielab</a> voor het vakwerkmodel, materiaalgegevens en verwante oefeningen.</li>
+        <li><a href="https://eng.libretexts.org/Bookshelves/Civil_Engineering/Structural_Analysis_(Udoeyo)">Structural Analysis, Udoeyo</a> voor evenwicht, momentlijnen, vakwerken, bogen en kabels.</li>
+        <li><a href="https://ocw.mit.edu/courses/1-050-solid-mechanics-fall-2004/">MIT OpenCourseWare, Solid Mechanics</a> voor elastische buiging, staafvervorming en knik.</li>
+        <li><a href="https://eurocodes.jrc.ec.europa.eu/EN-Eurocodes/eurocode-2-design-concrete-structures">JRC, Eurocode 2</a> en <a href="https://eurocodes.jrc.ec.europa.eu/EN-Eurocodes/eurocode-7-geotechnical-design">JRC, Eurocode 7</a> voor de context van beton en funderingen.</li>
+      </ul>
+    </details>
+  </div>
+  <script src="../../terug.js" defer></script>
+  <script type="module" src="app.mjs"></script>
+</body>
+</html>
