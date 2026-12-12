@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Elektrische-voertuigenlab — Oefenlab Techniek</title>
+  <meta name="description" content="Volg energie door een elektrisch voertuig. Bouw een accupakket en onderzoek remenergie, actieradius en hybride aandrijving.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+  <link rel="stylesheet" href="../../gedeeld/lab.css">
+  <link rel="stylesheet" href="./stijl.css">
+</head>
+<body data-vak="techniek" data-lab="elektrische-voertuigenlab">
+  <main class="wrap">
+    <header class="top">
+      <h1 class="logo">Elektrische-voertuigenlab <small>Van accu tot wiel</small></h1>
+      <nav class="tabs" role="tablist" aria-label="Werkvorm">
+        <button id="tab-oefenen" role="tab" type="button" aria-controls="werkblad" aria-selected="false" tabindex="-1">Oefenen</button>
+        <button id="tab-vrij" role="tab" type="button" aria-controls="werkblad" aria-selected="true">Vrij proberen</button>
+        <button id="tab-uitleg" role="tab" type="button" aria-controls="werkblad" aria-selected="false" tabindex="-1">Uitleg</button>
+      </nav>
+    </header>
+    <div class="pick onderdeel">
+      <label for="module">Onderdeel</label>
+      <select id="module"></select>
+    </div>
+
+    <div class="layout">
+      <section id="werkblad" class="left" role="tabpanel" aria-labelledby="tab-vrij"></section>
+      <aside class="viewer-card" aria-labelledby="beeldtitel" id="viewer">
+        <div class="beeldkop">
+          <h2 id="beeldtitel">Voertuigdoorsnede</h2>
+          <button type="button" class="chipbtn" id="beweging" aria-pressed="false">Beeld stilzetten</button>
+        </div>
+        <div class="stage" id="stage">
+          <canvas id="doorsnede" role="img" aria-label="Doorsnede van elektrisch voertuig met accu, inverter, motor, overbrenging en wielen"></canvas>
+        </div>
+        <div class="vbar tijd" id="tijdknoppen">
+          <div class="actions">
+            <button type="button" class="btn" id="speel">Start rit</button>
+            <button type="button" class="btn sec" id="reset-tijd">Naar begin</button>
+            <label for="tempo">Tempo</label>
+            <select id="tempo"></select>
+          </div>
+          <div class="regel">
+            <label for="tijd">Meetmoment</label>
+            <span id="tijdtekst"></span>
+            <input id="tijd" type="range" min="0" max="120" value="0" step="1">
+          </div>
+        </div>
+        <div id="beeldlegenda" class="legend"></div>
+        <div class="caption" id="beeldtekst" aria-live="polite"></div>
+      </aside>
+    </div>
+    <details class="card docent uitklap">
+      <summary>Voor de docent</summary>
+      <p>Gebruik de doorsnede om eerst een energieroute te voorspellen. Laat leerlingen daarna één instelling per meting veranderen. De oefenronde loopt van begrippen op vmbo-niveau naar rekenvragen voor mbo en verdieping voor hbo.</p>
+      <h3 id="modeltitel">Modelgrenzen</h3>
+      <p id="modelgrens"></p>
+      <p>De rijcycli zijn korte lesprofielen. Het model gebruikt stappen van één seconde en vergelijkt de gevraagde snelheid met wat de auto met de beschikbare grip en het beschikbare vermogen haalt. Stopafstand, batterijgrenzen en actieradius gelden voor deze proeven.</p>
+      <ul>
+        <li>Energieroutes en onderdelen bij <a href="https://afdc.energy.gov/vehicles/how-do-all-electric-cars-work">U.S. DOE Alternative Fuels Data Center · elektrische auto</a>, <a href="https://afdc.energy.gov/vehicles/how-do-hybrid-electric-cars-work">hybride</a> en <a href="https://afdc.energy.gov/vehicles/how-do-plug-in-hybrid-electric-cars-work">plug-inhybride</a>.</li>
+        <li>Voertuigweerstanden en rijcyclusbenadering bij <a href="https://github.com/NREL/fastsim">NREL · FASTSim</a>.</li>
+        <li>Passieve celbalancering en het verschil met lading verplaatsen bij <a href="https://www.analog.com/en/resources/technical-articles/passive-battery-cell-balancing.html">Analog Devices · Passive Battery Cell Balancing</a>.</li>
+        <li>Elektromotor en tandwielen in <a href="../elektromotorlab/">Elektromotorlab</a> en <a href="../transmissielab/">Overbrengingen</a>. Remschijf en ABS in <a href="../autotechnieklab/">Autotechnieklab</a>.</li>
+      </ul>
+    </details>
+  </main>
+  <noscript>Schakel JavaScript in om de proeven te gebruiken.</noscript>
+  <script type="module" src="./app.mjs"></script>
+  <script src="../../terug.js" defer></script>
+</body>
+</html>

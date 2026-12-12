@@ -1,0 +1,21 @@
+[
+  {
+    "id": "elektrische-voertuigenlab-nieuw",
+    "publicatiedatum": null,
+    "titel": "Volg energie van accu tot wiel",
+    "omschrijving": "Kijk in de aandrijving van een elektrische auto. Bouw een accupakket en meet tijdens een virtuele rit hoeveel energie je gebruikt en terugwint.",
+    "vak": "techniek",
+    "lab": "techniek/elektrische-voertuigenlab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/elektrische-voertuigenlab/index.html",
+      "techniek/elektrische-voertuigenlab/model.mjs",
+      "techniek/elektrische-voertuigenlab/beeld.mjs"
+    ]
+  }
+]
