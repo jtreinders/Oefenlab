@@ -9,8 +9,11 @@ const detail = $('#detail');
 const chooser = $('#chooser');
 const close = $('#close');
 const status = $('#status');
-const canvas = $('#scene');
-const ctx = canvas.getContext('2d');
+const scale = $('#scale');
+const scaleValue = scale.appendChild(document.createTextNode(''));
+const scene = $('#scene');
+const textMetrics = document.createElement('canvas').getContext('2d');
+textMetrics.font = '14px "Atkinson Hyperlegible", sans-serif';
 const fullscreen = $('#fullscreen');
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const clamp = (value,min,max) => Math.max(min, Math.min(max,value));
@@ -20,9 +23,11 @@ const maxVisible = 20;
 const buttons = new Map();
 const labelWidths = new Map();
 const shown = new Map();
+const rules = new Map();
 let center = Number(zoom.value), target = center;
 let selectedId = null, cameraAnchorId = null, infoTrigger = null, anchor = null;
 let pending = false, candidates = [], layoutWidth = 0, layoutHeight = 0, tab = 'vrij';
+let viewportWidth = stage.clientWidth, viewportHeight = stage.clientHeight;
 let visibleItems = [], objects = [], byId = new Map(), favorites = new Set(), comparison = [];
 
 const opt = (value, label) => new Option(label, value);
@@ -37,6 +42,7 @@ function imageFor(o){
  let entry=imageCache.get(o.id);
  if(!entry){
    const img=new Image();
+   img.alt='';
    entry={img,state:'loading',fallbackUsed:false};
    const finish=state=>{
      entry.state=state;
@@ -58,7 +64,11 @@ function imageFor(o){
  // Map-volgorde geeft het minst recent gebruikte beeld als eerste.
  imageCache.delete(o.id);
  imageCache.set(o.id,entry);
- if(imageCache.size>maxImages)imageCache.delete(imageCache.keys().next().value);
+ if (imageCache.size>maxImages) {
+   const victim=imageCache.keys().next().value;
+   imageCache.get(victim).img.remove();
+   imageCache.delete(victim);
+ }
  return entry.state==='ready'?entry.img:null;
 }
 
@@ -81,7 +91,7 @@ function updateCandidates(w,h){
  candidates.sort((a,b)=>a.score-b.score);
 }
 function place(o,size,w,h,occupied){
- if(!labelWidths.has(o.id))labelWidths.set(o.id,Math.ceil(ctx.measureText(o.naam).width)+14);
+ if(!labelWidths.has(o.id))labelWidths.set(o.id,Math.ceil(textMetrics.measureText(o.naam).width)+14);
  const width=Math.min(w-24, Math.max(44,labelWidths.get(o.id)+8));
  const entry=imageCache.get(o.id);
  // De diameter ligt over de beeldbreedte. De natuurlijke verhouding bepaalt alleen de hoogte.
@@ -118,14 +128,13 @@ function place(o,size,w,h,occupied){
  return null;
 }
 function updateButton(p){
- const {o,x,y,label}=p;
+ const {o,label}=p;
  let button=buttons.get(o.id);
  if(!button){
    button=document.createElement('button');
    button.type='button';
    button.className='item';
    button.dataset.objectId=o.id;
-   button.style.width=label.width+'px';
    button.setAttribute('aria-label',o.naam+', toon informatie');
    button.setAttribute('aria-controls','detail');
    const text=document.createElement('span');
@@ -135,63 +144,57 @@ function updateButton(p){
      selectedId=o.id;
      if(visibleItems.includes(o)) chooser.value=o.id;
      cameraAnchorId=o.id;
-     anchor={x:Number(button.dataset.x)/stage.clientWidth,y:Number(button.dataset.y)/stage.clientHeight};
+     const current=shown.get(o.id);
+     anchor=current ? {x:current.x/layoutWidth,y:current.y/layoutHeight} : null;
      if (tab === 'vrij') show(o,button);
      else focusObject(o);
    };
    buttons.set(o.id,button);
    stage.append(button);
  }
- button.style.width=label.width+'px';
- button.style.left=label.left+'px';
- button.style.top=label.top+'px';
- button.dataset.x=x;
- button.dataset.y=y;
+ if (button.style.width!==label.width+'px') button.style.width=label.width+'px';
+ button.style.transform='translate('+Math.round(label.left)+'px,'+Math.round(label.top)+'px)';
  if(o.id===selectedId)button.setAttribute('aria-current','true');
  else button.removeAttribute('aria-current');
  button.setAttribute('aria-expanded',String(tab==='vrij'&&!detail.hidden&&o.id===selectedId));
 }
 function drawShape(p) {
- const {o,x,y,size,height,shape,vertical} = p;
+ const {o,x,y,size,shape,vertical} = p;
  const img = imageFor(o);
- if (img) ctx.drawImage(img,shape.left,shape.top,size,height);
- // De maatstreep blijft de referentie, ook bij een illustratie.
- ctx.strokeStyle = o.id === selectedId ? '#9a3412' : '#405372';
- ctx.lineWidth = 1.5;
- const left = vertical ? x : shape.left;
- const top = vertical ? shape.top : img ? shape.bottom + 3 : y;
- const endX = vertical ? x : shape.right;
- const endY = vertical ? shape.bottom : top;
- ctx.beginPath();
- ctx.moveTo(left,top);
- ctx.lineTo(endX,endY);
- const tick = Math.min(5,size/5);
- for (const [px,py] of [[left,top],[endX,endY]]) {
-   ctx.moveTo(px-(vertical?tick:0),py-(vertical?0:tick));
-   ctx.lineTo(px+(vertical?tick:0),py+(vertical?0:tick));
+ if (img) {
+   const layerWidth=Math.min(320,img.naturalWidth);
+   if (!img.isConnected) {
+     img.width=layerWidth;
+     img.height=Math.round(layerWidth*img.naturalHeight/img.naturalWidth);
+     scene.prepend(img);
+   }
+   img.style.transform='translate('+shape.left+'px,'+shape.top+'px) scale('+size/layerWidth+')';
  }
- ctx.stroke();
+ let line=rules.get(o.id);
+ if (!line) {
+   line=document.createElement('div');
+   line.className=vertical?'maatstreep verticaal':'maatstreep';
+   rules.set(o.id,line);
+   scene.append(line);
+ }
+ line.classList.toggle('gekozen',o.id===selectedId);
+ line.style[vertical?'height':'width']=size+'px';
+ const left=vertical ? x-5 : shape.left;
+ const top=vertical ? shape.top : img ? shape.bottom-2 : y-5;
+ line.style.transform='translate('+left+'px,'+top+'px)';
 }
 
 function draw() {
  pending = false;
- const w = stage.clientWidth, h = stage.clientHeight;
- const dpr = Math.min(devicePixelRatio || 1, 2);
+ const w = viewportWidth, h = viewportHeight;
  if (!w || !h || !objects.length) return;
  if (Math.abs(target-center) < .003) center = target;
  else center += (target-center)*.26;
- if (canvas.width !== Math.round(w*dpr) || canvas.height !== Math.round(h*dpr)) {
-   canvas.width = Math.round(w*dpr);
-   canvas.height = Math.round(h*dpr);
- }
- ctx.setTransform(dpr,0,0,dpr,0,0);
- ctx.clearRect(0,0,w,h);
- ctx.font = '14px "Atkinson Hyperlegible", sans-serif';
  updateCandidates(w,h);
  const meter = 10 ** center;
  const scaleText = measure(meter);
- if ($('#scale').textContent !== scaleText) {
-   $('#scale').textContent = scaleText;
+ if (scaleValue.data !== scaleText) {
+   scaleValue.data = scaleText;
    zoom.setAttribute('aria-valuetext', scaleText.replace(' · ', ', ') + ' per schaalbalk');
  }
  if (Math.abs(Number(zoom.value)-target)>.00501) zoom.value = target;
@@ -212,6 +215,9 @@ function draw() {
    if (document.activeElement===button) stage.focus({preventScroll:true});
    button.remove();
    buttons.delete(id);
+   rules.get(id)?.remove();
+   rules.delete(id);
+   imageCache.get(id)?.img.remove();
  }
  for (const p of placements) {
    drawShape(p);
@@ -221,7 +227,7 @@ function draw() {
  const message = (selectedId && !shown.has(selectedId) && tab === 'vrij' ? 'Gekozen object buiten beeld. ' : '') +
    (placements.length ? placements.length + ' maten in beeld. ' : 'Geen passende maat in beeld. ') +
    'De balk is 100 px. Tussenruimtes zijn vrij gekozen.' + leeg;
- if (status.textContent !== message) status.textContent = message;
+ if (status.firstChild.data !== message) status.firstChild.data = message;
  if (target !== center) render();
 }
 
@@ -422,6 +428,7 @@ function endPointer(event) {
  if (!pointers.delete(event.pointerId)) return;
  const [remaining] = pointers.values();
  gesture = remaining ? {x:remaining.x,start:center} : null;
+ render();
 }
 for (const event of ['pointerup','pointercancel','lostpointercapture']) stage.addEventListener(event,endPointer);
 stage.addEventListener('keydown', event => {
@@ -446,7 +453,11 @@ document.addEventListener('fullscreenchange', () => {
  fullscreen.setAttribute('aria-pressed',String(active));
  fullscreen.textContent = active ? 'Verlaat volledig scherm' : 'Volledig scherm';
 });
-new ResizeObserver(render).observe(stage);
+new ResizeObserver(([entry]) => {
+ viewportWidth=Math.floor(entry.contentRect.width);
+ viewportHeight=Math.floor(entry.contentRect.height);
+ render();
+}).observe(stage);
 
 try {
  const response = await fetch('catalogus.json');

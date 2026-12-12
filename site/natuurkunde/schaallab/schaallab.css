@@ -1,8 +1,18 @@
 #viewer { min-width: 0; overflow: hidden; }
 #stage { position: relative; height: clamp(330px,51dvh,520px); min-height: 0; overflow: hidden; touch-action: none; cursor: grab; background-color: #f7fafc; background-image: linear-gradient(#e3eaf3 1px, transparent 1px),linear-gradient(90deg,#e3eaf3 1px,transparent 1px); background-size: 24px 24px; }
 #stage:active { cursor: grabbing; }
-#scene { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.item { position: absolute; padding: 0 5px; background: transparent; border: 0; cursor: pointer; color: var(--ink); min-width: 44px; height: 44px; font-size: .83rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.item:focus-visible { z-index: 1; }
+#scene { position: absolute; inset: 0; pointer-events: none; contain: layout paint; }
+#scene img,.maatstreep { position: absolute; left: 0; top: 0; }
+#scene img { max-width: none; transform-origin: top left; will-change: transform; }
+.maatstreep { height: 10px; color: #405372; background: linear-gradient(currentColor,currentColor) center / 100% 1.5px no-repeat; }
+.maatstreep::before,.maatstreep::after { position: absolute; content: ''; width: 1.5px; height: 100%; background: currentColor; }
+.maatstreep::before { left: 0; top: 0; }
+.maatstreep::after { right: 0; bottom: 0; }
+.maatstreep.verticaal { width: 10px; background-size: 1.5px 100%; }
+.maatstreep.verticaal::before,.maatstreep.verticaal::after { width: 100%; height: 1.5px; }
+.maatstreep.gekozen { color: #9a3412; }
+.item { position: absolute; left: 0; top: 0; padding: 0 5px; background: transparent; border: 0; cursor: pointer; color: var(--ink); min-width: 44px; height: 44px; font-size: .83rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .item span { background: white; padding: 3px 4px; border-radius: 5px; }
 .item[aria-current] span { outline: 1px solid var(--vak); background: var(--vak-soft); }
 .schaalbediening { padding: 10px 12px; }
