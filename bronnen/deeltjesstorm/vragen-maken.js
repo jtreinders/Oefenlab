@@ -10,7 +10,8 @@ const WERELD = {
   5: ['cellen', 'hart-en-bloedvaten', 'ademhaling-en-verbranding'],
   6: ['magnetisme', 'schakelingen'],
   7: ['isotopen', 'atoombouw'],
-  8: ['heelal']
+  8: ['heelal'],
+  9: ['zouten']
 };
 global.window = global;
 const banks = {};
