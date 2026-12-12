@@ -10,7 +10,7 @@ const c = document.getElementById('c'), g = c.getContext('2d');
 const $ = id => document.getElementById(id);
 const RUSTIG_BEELD = SH.minderBeweging();
 const OPSLAG = 'zoutentetris_voortgang';
-const vg = Object.assign({ level: 0, open: 1, sterren: {} }, SH.lees(OPSLAG, {}));
+const vg = Object.assign({ level: 0, open: 1, sterren: {}, rustig: false }, SH.lees(OPSLAG, {}));
 const bewaarVg = () => SH.bewaar(OPSLAG, vg);
 
 /* Levels: welke ionen vallen, hoeveel zouten je moet maken en hoe snel het gaat. */
@@ -123,7 +123,7 @@ let snel = false;
 function update(dt) {
   S.t += dt;
   S.valKlok += dt;
-  const tempo = snel ? 0.05 : S.L.val;
+  const tempo = snel ? 0.05 : S.L.val * (vg.rustig ? 1.8 : 1);
   if (S.valKlok >= tempo) { S.valKlok = 0; zak(); }
   S.tekst.forEach(t => { t.t -= dt; t.y -= 18 * dt; }); S.tekst = S.tekst.filter(t => t.t > 0);
   S.flits.forEach(f => f.t -= dt); S.flits = S.flits.filter(f => f.t > 0);
@@ -154,7 +154,9 @@ function teken() {
   for (const f of S.flits) { g.fillStyle = `rgba(255,255,255,${f.t * 1.5})`; g.fillRect(BX + f.x * VAK, BY + f.y * VAK, VAK, VAK); }
   if (S.stuk) {
     const s = S.stuk; let gy = s.y; while (past(s.x, gy + 1, s.rot)) gy++;
-    cellen(s.x, gy, s.rot).forEach(([a, b], k) => tekenBlok(s.blok[k], BX + a * VAK, BY + b * VAK, 0.25));
+    const spook = cellen(s.x, gy, s.rot);
+    spook.forEach(([a, b], k) => tekenBlok(s.blok[k], BX + a * VAK, BY + b * VAK, 0.25));
+    tekenLading(spook, s.blok);
     cellen(s.x, s.y, s.rot).forEach(([a, b], k) => tekenBlok(s.blok[k], BX + a * VAK, BY + b * VAK));
   }
   // links: score, level, opdracht
@@ -175,16 +177,36 @@ function teken() {
   g.fillStyle = '#ffe14d'; g.font = '11px "Press Start 2P", monospace'; g.fillText('VOLGENDE', rx, 44);
   S.volgend.forEach((z, k) => tekenBlok(z, rx + k * VAK, 56));
   g.font = '700 14px "Atkinson Hyperlegible", sans-serif'; g.fillStyle = '#b9c3dd';
+  g.textAlign = 'left';
   ['Roze = positief ion', 'Blauw = negatief ion', 'Samen neutraal = zout'].forEach((r, k) => g.fillText(r, rx, 140 + k * 22));
   g.textAlign = 'center'; g.font = '700 17px "Atkinson Hyperlegible", sans-serif';
   for (const t of S.tekst) { g.globalAlpha = Math.min(1, t.t); g.lineWidth = 4; g.strokeStyle = 'rgba(7,6,15,.9)'; g.strokeText(t.tekst, t.x, t.y); g.fillStyle = t.kleur; g.fillText(t.tekst, t.x, t.y); }
   g.globalAlpha = 1;
 }
 
+/* Totale lading van de rij en de kolom waar het stuk zou landen (ionen die aan elkaar vast liggen). */
+function tekenLading(spook, blok) {
+  const bij = new Map(spook.map(([a, b], k) => [a + ',' + b, blok[k]]));
+  const op = (x, y) => bij.get(x + ',' + y) || (S.bord[y] && S.bord[y][x]);
+  const som = (x, y, dx, dy) => { let t = 0; for (let k = 1; ; k++) { const z = op(x + dx * k, y + dy * k); if (!z) break; t += z.q; } return t; };
+  const [x0, y0] = spook[0], [x1, y1] = spook[spook.length - 1];
+  const rijQ = op(x0, y0).q + (y0 === y1 && x1 !== x0 ? op(x1, y1).q : 0) + som(Math.min(x0, x1), y0, -1, 0) + som(Math.max(x0, x1), y0, 1, 0);
+  const onder = Math.max(y0, y1), xk = y0 === y1 ? x0 : x0;
+  let kolQ = 0; for (let y = onder; y < RIJ; y++) { const z = op(xk, y); if (!z) break; kolQ += z.q; }
+  for (let y = Math.min(y0, y1); y < onder; y++) { const z = op(xk, y); if (z) kolQ += z.q; }
+  const t = q => q === 0 ? '0 ✓' : (q > 0 ? '+' : '−') + Math.abs(q);
+  const rx = BX + KOL * VAK + 40;
+  g.textAlign = 'left'; g.fillStyle = '#ffe14d'; g.font = '11px "Press Start 2P", monospace'; g.fillText('LADING BIJ LANDEN', rx, 230);
+  g.font = '700 17px "Atkinson Hyperlegible", sans-serif';
+  g.fillStyle = rijQ === 0 ? '#5dff8f' : '#ecf3ff'; g.fillText('rij: ' + t(rijQ), rx, 258);
+  g.fillStyle = kolQ === 0 ? '#5dff8f' : '#ecf3ff'; g.fillText('kolom: ' + t(kolQ), rx, 282);
+
+}
+
 /* ---------- einde ---------- */
 function levelKlaar() {
   S.klaar = true;
-  const sterren = 1 + (S.t < 120 ? 1 : 0) + (S.herkansing ? 0 : 1);
+  const sterren = vg.rustig ? 1 : 1 + (S.t < 120 ? 1 : 0) + (S.herkansing ? 0 : 1);
   vg.sterren[S.i] = Math.max(vg.sterren[S.i] || 0, sterren); vg.open = Math.max(vg.open, Math.min(LEVELS.length, S.i + 2)); bewaarVg();
   eind('LEVEL GEHAALD!', `Je maakte ${S.zouten} zouten in ${Math.round(S.t)} seconden. Score: ${S.score}.`, sterren, true);
 }
@@ -241,6 +263,7 @@ function info(kop, tekst, tip) {
   $('melding').textContent = kop + '. ' + tekst; pas();
 }
 function vulMenu() {
+  $('rustig').setAttribute('aria-pressed', String(vg.rustig));
   const box = $('levelknoppen');
   box.innerHTML = LEVELS.map((L, i) => `<button class="keuze" data-level="${i}" aria-pressed="${i === vg.level}" ${i >= vg.open ? 'disabled' : ''}>${i + 1}. ${L.naam} ${'★'.repeat(vg.sterren[i] || 0)}${i >= vg.open ? ' (op slot)' : ''}</button>`).join('');
   box.querySelectorAll('[data-level]').forEach(b => b.onclick = () => { vg.level = +b.dataset.level; bewaarVg(); vulMenu(); });
@@ -276,6 +299,7 @@ c.addEventListener('pointerup', e => {
 });
 $('knopPauze').onclick = pauze; $('verder').onclick = pauze;
 $('stoppen').onclick = () => { S = null; vulMenu(); toon('menu'); };
+$('rustig').onclick = () => { vg.rustig = !vg.rustig; bewaarVg(); vulMenu(); };
 $('start').onclick = () => start(vg.level);
 $('opnieuw').onclick = () => start(S.i);
 $('volgende').onclick = () => start(S.i + 1);
