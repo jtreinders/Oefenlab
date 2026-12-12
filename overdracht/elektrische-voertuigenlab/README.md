@@ -43,7 +43,7 @@ Gebruik het bestaande techniekonderwerp `motoren`. De kaart gebruikt de status *
 }
 ```
 
-Neem bij integratie de sitemap en **Over dit onderdeel** mee via `tools/vindbaarheid_site.py` en `tools/over_onderdeel.py`. Neem [het logboekconcept](logboek-voorstel.json) over in `overdracht/logboek.json` met de implementatie-PR en integratie-PR bij `prs`. Registreer een eventuele *Zo leer je dit*-ingang pas wanneer de passende Toetslab-bank en leerdoelen bestaan.
+Genereer bij integratie de sitemap en de bijbehorende canonical voor deze labpagina, samen met **Over dit onderdeel**, via `tools/vindbaarheid_site.py` en `tools/over_onderdeel.py`. Neem [het logboekconcept](logboek-voorstel.json) over in `overdracht/logboek.json` met de implementatie-PR en integratie-PR bij `prs`. Registreer een eventuele *Zo leer je dit*-ingang pas wanneer de passende Toetslab-bank en leerdoelen bestaan.
 
 ## Verificatie
 
