@@ -636,13 +636,8 @@
   document.querySelectorAll('[data-niveau]').forEach(b => b.onclick = () => { inst.niveau = b.dataset.niveau; bewaarInst(); vulMenu(); });
 
   /* ---------- schermgrootte ---------- */
-  function pas() {
-    const klein = matchMedia('(max-height: 500px)').matches;
-    const bh = klein ? 0 : ($('bediening').offsetHeight || 60) + ($('info').offsetHeight || 70);
-    const bw = document.documentElement.clientWidth || innerWidth, hh = document.documentElement.clientHeight || innerHeight;
-    const s = Math.min(bw / W, (hh - bh - 8) / H);
-    c.style.width = Math.floor(W * s) + 'px'; c.style.height = Math.floor(H * s) + 'px';
-  }
+  function pas() { SH.pasAan(c, W, H, $('info'), $('bediening')); }
+
   addEventListener('resize', pas); addEventListener('load', pas); addEventListener('orientationchange', () => setTimeout(pas, 200));
   SH.draaiScherm();
   pas(); vulMenu(); toon('menu');
