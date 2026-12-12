@@ -5,11 +5,10 @@
    Alleen localStorage (prefix kwantumsprong_ en via speelhal.js). */
 (function () {
   'use strict';
-  const SH = window.Speelhal, VRAGEN = window.KS_VRAGEN || [];
+  const SH = window.Speelhal, M = window.Mooi, VRAGEN = window.KS_VRAGEN || [];
   const W = 960, H = 540, NMAX = 6, AX = 380, AY = 300;
   const c = document.getElementById('c'), g = c.getContext('2d');
   const $ = id => document.getElementById(id);
-  const RUSTIG_BEELD = SH.minderBeweging();
   const OPSLAG = 'kwantumsprong_voortgang';
   const vg = Object.assign({ level: 0, open: 1, sterren: {} }, SH.lees(OPSLAG, {}));
   const bewaarVg = () => SH.bewaar(OPSLAG, vg);
@@ -43,6 +42,7 @@
   const soortLicht = nm => nm < 380 ? 'UV' : nm > 750 ? 'IR' : 'zichtbaar';
 
   let S = null, fase = 'menu';
+  const deel = new M.Deeltjes(), schud = new M.Schud(), ringen = [];
 
   function nieuwLevel(i) {
     const L = LEVELS[i];
@@ -74,13 +74,14 @@
     if (m) {
       zweef(`Opgenomen: ${komma(f.e, 2)} eV → sprong n=${S.n} naar n=${m}`, AX, AY - 130, '#5dff8f');
       S.n = m; S.verval = 7; S.score += 100; S.sprongen++;
+      const kl = kleur(lambda(f.e)); deel.knal(AX, AY, kl, 26, 220, 0.8, 3); ringen.push({ x: AX, y: AY, r: 10, t: 0.6, kleur: kl });
       if (S.L.doel.soort === 'hoog' && m >= S.L.doel.n && S.sprongen >= 0) {
         S.gedaan.add('hoog' + S.gedaan.size);
         if (S.gedaan.size >= S.L.doel.keer) return levelKlaar();
         zweef(`Niveau ${S.L.doel.n} bereikt! (${S.gedaan.size}/${S.L.doel.keer})`, AX, AY - 160, '#ffe14d');
       }
     } else {
-      S.levens--; S.flits = 0.4;
+      S.levens--; S.flits = 0.25; schud.start(7, 0.3); deel.knal(f.x, f.y, '#ff5a6e', 20, 200, 0.6, 3);
       const past = []; for (let k = S.n + 1; k <= NMAX; k++) past.push(komma(dE(S.n, k), 2));
       zweef(`${komma(f.e, 2)} eV past niet! Vanaf n=${S.n}: ${past.slice(0, 3).join(' / ')} eV`, AX, AY - 130, '#ff8a8a');
       if (S.levens <= 0) gameOver();
@@ -90,6 +91,7 @@
     if (!S || fase !== 'spel' || naar >= S.n || naar < 1) return;
     const van = S.n, e = dE(van, naar), nm = lambda(e);
     S.uit.push({ e, nm, x: AX, y: AY, van, naar });
+    deel.knal(AX, AY, kleur(nm), 14, 160, 0.6, 2.5); ringen.push({ x: AX, y: AY, r: baan(van), t: 0.5, kleur: kleur(nm) });
     S.n = naar; S.verval = naar > 1 ? 7 : 0;
     const sleutel = van + '-' + naar;
     const tekstLijn = `${vanzelf ? 'Vanzelf terug' : 'Terugval'}: n=${van} → n=${naar}, ${komma(e, 2)} eV, λ = ${Math.round(nm)} nm (${soortLicht(nm)})`;
@@ -114,6 +116,8 @@
     // aangeslagen toestanden blijven niet lang: na een tijdje val je vanzelf terug
     if (S.n > 1) { S.verval -= dt; if (S.verval <= 0) val(1 + ((Math.random() * (S.n - 1)) | 0), true); }
     S.flits = Math.max(0, S.flits - dt);
+    deel.update(dt); ringen.forEach(r => { r.t -= dt; r.r += 260 * dt; }); for (let k = ringen.length - 1; k >= 0; k--) if (ringen[k].t <= 0) ringen.splice(k, 1);
+    for (const u of S.uit) if (Math.random() < 0.6) deel.spoor(u.x, u.y, kleur(u.nm), 2.5);
     S.tekst.forEach(t => { t.t -= dt; t.y -= 14 * dt; }); S.tekst = S.tekst.filter(t => t.t > 0);
   }
   const zweef = (tekst, x, y, kl) => S.tekst.push({ tekst, x, y, kleur: kl, t: 2.6 });
@@ -121,12 +125,14 @@
   /* ---------- tekenen ---------- */
   const niveauY = n => 500 - (E(n) + 13.6) / 13.6 * 400;   // energiediagram: n=1 onderaan
   const baan = n => 18 + n * n * 3.4;                     // straal van de Bohrbaan (∝ n²)
-  function teken() {
+  function teken(dt) {
     g.setTransform(1, 0, 0, 1, 0, 0);
-    g.fillStyle = '#05040f'; g.fillRect(0, 0, W, H);
+    g.save(); schud.toepassen(g, dt || 0);
+    M.achtergrond(g, W, H, S.t, '#0a0820', '#03020a', '#b38cff');
+    M.gloed(g, AX, AY, 260, '#6b4dff', 0.25);
     // spectrumbalk met de doellijnen
     const sx = 500, sw = 390, sy = 54;
-    for (let k = 0; k < sw; k++) { g.fillStyle = kleur(380 + k / sw * 370); g.globalAlpha = 0.25; g.fillRect(sx + k, sy, 1, 26); }
+    for (let k = 0; k < sw; k++) { g.fillStyle = kleur(380 + k / sw * 370); g.globalAlpha = M.isRetro() ? 0.8 : 0.4; g.fillRect(sx + k, sy, 1, 26); }
     g.globalAlpha = 1; g.strokeStyle = '#3a3160'; g.strokeRect(sx, sy, sw, 26);
     tekst('UV', sx - 26, sy + 19, '#c9a7ff', 13); tekst('IR', sx + sw + 22, sy + 19, '#ff8a66', 13);
     tekst('380 nm', sx, sy + 42, '#b9c3dd', 11); tekst('750 nm', sx + sw, sy + 42, '#b9c3dd', 11);
@@ -135,6 +141,7 @@
       const x = nm < 380 ? sx - 26 : nm > 750 ? sx + sw + 22 : sx + (nm - 380) / 370 * sw;
       const y = nm < 380 || nm > 750 ? sy - 14 - (k % 2) * 14 : sy;
       g.fillStyle = klaar ? kleur(nm) : 'rgba(255,255,255,.25)'; g.fillRect(x - 2, y, 4, nm < 380 || nm > 750 ? 10 : 26);
+      if (klaar) M.gloed(g, x, y + 13, 22, kleur(nm), 0.8);
       tekst(`${a}→${b}${klaar ? ' ✓' : ''}`, x, sy + 64 + (k % 2) * 16, klaar ? '#5dff8f' : '#b9c3dd', 12);
     });
     else tekst(`Doel: spring ${S.L.doel.keer}× naar n = ${S.L.doel.n} of hoger (${S.gedaan.size}/${S.L.doel.keer})`, sx + sw / 2, sy + 19, '#ffe14d', 15);
@@ -142,24 +149,31 @@
     g.textAlign = 'left';
     for (let n = 1; n <= NMAX; n++) {
       const y = niveauY(n);
-      g.strokeStyle = n === S.n ? '#ffe14d' : '#6f7a92'; g.lineWidth = n === S.n ? 3 : 1.5;
-      g.beginPath(); g.moveTo(40, y); g.lineTo(190, y); g.stroke();
+      const pad = new Path2D(); pad.moveTo(40, y); pad.lineTo(190, y);
+      if (n === S.n) M.neon(g, pad, '#ffe14d', 3); else { g.strokeStyle = '#6f7a92'; g.lineWidth = 1.5; g.stroke(pad); }
       g.font = '700 13px "Atkinson Hyperlegible", sans-serif'; g.fillStyle = n === S.n ? '#ffe14d' : '#b9c3dd';
       if (n <= 4 || n === NMAX) g.fillText(`n=${n}  ${komma(E(n), 2)} eV`, 198, y + 4);
     }
-    g.fillStyle = '#ffe14d'; g.beginPath(); g.arc(115, niveauY(S.n), 7, 0, 7); g.fill();
+    M.gloed(g, 115, niveauY(S.n), 22, '#ffe14d', 0.7); M.bol(g, 115, niveauY(S.n), 7, '#ffe14d');
     tekst('↑ energie', 80, 78, '#b9c3dd', 13);
     // atoom
-    for (let n = 1; n <= NMAX; n++) { g.strokeStyle = 'rgba(179,140,255,' + (n === S.n ? 0.8 : 0.18) + ')'; g.lineWidth = n === S.n ? 2 : 1; g.beginPath(); g.arc(AX, AY, baan(n), 0, 7); g.stroke(); }
-    g.fillStyle = '#ff6b6b'; g.beginPath(); g.arc(AX, AY, 8, 0, 7); g.fill();
+    for (let n = 1; n <= NMAX; n++) {
+      const pad = new Path2D(); pad.arc(AX, AY, baan(n), 0, 7);
+      if (n === S.n) M.neon(g, pad, '#b38cff', 2); else { g.strokeStyle = 'rgba(179,140,255,.18)'; g.lineWidth = 1; g.stroke(pad); }
+    }
+    for (const r of ringen) { g.globalAlpha = Math.max(0, r.t * 1.6); g.strokeStyle = r.kleur; g.lineWidth = 3; g.beginPath(); g.arc(r.x, r.y, r.r, 0, 7); g.stroke(); }
+    g.globalAlpha = 1;
+    M.gloed(g, AX, AY, 34, '#ff6b6b', 0.6); M.bol(g, AX, AY, 9, '#ff6b6b');
     const a = S.t * (3 / S.n), ex = AX + Math.cos(a) * baan(S.n), ey = AY + Math.sin(a) * baan(S.n);
-    if (!RUSTIG_BEELD) { g.shadowColor = '#3ee8ff'; g.shadowBlur = 12; }
-    g.fillStyle = '#3ee8ff'; g.beginPath(); g.arc(ex, ey, 7, 0, 7); g.fill(); g.shadowBlur = 0;
+    if (!M.isRetro()) for (let k = 1; k <= 8; k++) { const ak = a - k * 0.06 * (3 / S.n); g.globalAlpha = 0.3 * (1 - k / 9); g.fillStyle = '#3ee8ff'; g.beginPath(); g.arc(AX + Math.cos(ak) * baan(S.n), AY + Math.sin(ak) * baan(S.n), 6 - k * 0.5, 0, 7); g.fill(); }
+    g.globalAlpha = 1;
+    M.gloed(g, ex, ey, 30, '#3ee8ff', 0.8); M.bol(g, ex, ey, 7, '#3ee8ff');
     // vangcirkel
     g.strokeStyle = 'rgba(255,225,77,.35)'; g.setLineDash([6, 6]); g.beginPath(); g.arc(AX, AY, 70, 0, 7); g.stroke(); g.setLineDash([]);
     // inkomende fotonen (golfpakketjes)
     for (const f of S.fotonen) {
       const nm = lambda(f.e), kl = kleur(nm);
+      M.gloed(g, f.x, f.y, 40, kl, 0.45);
       g.strokeStyle = kl; g.lineWidth = 3; g.beginPath();
       for (let k = -30; k <= 30; k += 2) { const y = f.y + Math.sin(k * 0.45 + f.fase + S.t * 8) * 10 * Math.exp(-(k * k) / 400); k === -30 ? g.moveTo(f.x + k, y) : g.lineTo(f.x + k, y); }
       g.stroke();
@@ -167,7 +181,10 @@
       if (soortLicht(nm) !== 'zichtbaar') tekst(soortLicht(nm), f.x, f.y + 30, kl, 12);
     }
     // uitgezonden fotonen
-    for (const u of S.uit) { g.strokeStyle = kleur(u.nm); g.lineWidth = 3; g.beginPath(); g.moveTo(u.x - 20, u.y + 12); g.lineTo(u.x, u.y); g.stroke(); }
+    for (const u of S.uit) { const pad = new Path2D(); pad.moveTo(u.x - 28, u.y + 17); pad.lineTo(u.x, u.y); M.neon(g, pad, kleur(u.nm), 3); M.gloed(g, u.x, u.y, 18, kleur(u.nm), 0.8); }
+    deel.teken(g);
+    M.vignet(g, W, H, 0.5);
+    g.restore();
     // balk
     g.fillStyle = 'rgba(7,6,15,.9)'; g.fillRect(0, 0, W, 40);
     g.textAlign = 'left'; g.font = '12px "Press Start 2P", monospace'; g.fillStyle = '#ffe14d'; g.fillText(S.L.naam.toUpperCase(), 12, 26);
@@ -176,7 +193,8 @@
     if (S.n > 1) { g.fillStyle = '#ff9b3d'; g.textAlign = 'right'; g.fillText('AANGESLAGEN ' + Math.ceil(S.verval) + ' s', W - 12, 26); }
     for (const t of S.tekst) { g.globalAlpha = Math.min(1, t.t); tekst(t.tekst, Math.min(W - 230, Math.max(520, t.x + 160)), t.y, t.kleur, 16); }
     g.globalAlpha = 1;
-    if (S.flits > 0) { g.fillStyle = `rgba(255,60,60,${S.flits * 0.4})`; g.fillRect(0, 0, W, H); }
+    if (S.flits > 0) { g.fillStyle = `rgba(255,60,60,${S.flits * 0.5})`; g.fillRect(0, 0, W, H); }
+    M.naTeken(c);
   }
   function tekst(t, x, y, kl, px) {
     g.textAlign = 'center'; g.font = '700 ' + px + 'px "Atkinson Hyperlegible", sans-serif';
@@ -243,6 +261,7 @@
     const r = SH.ranglijst('kwantumsprong');
     $('records').innerHTML = r.length ? '<caption class="klein">Records op dit apparaat</caption>' +
       r.slice(0, 5).map((x, i) => `<tr><td>${i + 1}.</td><td>${x.naam}</td><td>${x.score}</td></tr>`).join('') : '';
+    M.lookKnoppen();
   }
   function start(i) { SH.groot(); vg.level = i; bewaarVg(); nieuwLevel(i); toon('spel'); }
   function pauze() { if (fase === 'spel') toon('pauze'); else if (fase === 'pauze') toon('spel'); }
@@ -271,7 +290,7 @@
   function lus(nu) {
     const dt = Math.min(0.05, (nu - vorige) / 1000 || 0); vorige = nu;
     if (fase === 'spel' && S && !S.klaar && !SH.draaiActief()) update(dt);
-    if (S) teken(); else { g.fillStyle = '#05040f'; g.fillRect(0, 0, W, H); }
+    if (S) teken(dt); else { g.fillStyle = '#05040f'; g.fillRect(0, 0, W, H); }
     requestAnimationFrame(lus);
   }
   function pas() { SH.pasAan(c, W, H, $('info'), $('bediening')); }
