@@ -9,7 +9,7 @@
   const c = document.getElementById('c'), g = c.getContext('2d');
   const $ = id => document.getElementById(id);
   const OPSLAG = 'elementenbreker_voortgang';
-  const vg = Object.assign({ level: 0, open: 1, sterren: {} }, SH.lees(OPSLAG, {}));
+  const vg = Object.assign({ level: 0, open: 1, sterren: {}, rustig: false }, SH.lees(OPSLAG, {}));
   const bewaarVg = () => SH.bewaar(OPSLAG, vg);
 
   /* ---------- elementen (Z 1 t/m 54) ---------- */
@@ -51,7 +51,7 @@
       const [p, gr] = plek(e.z);
       return { e, x: VX + (gr - 1) * BW + 1, y: VY + (p - 1) * BH + 1, w: BW - 2, h: BH - 2, hp: e.soort === 'edelgas' ? 3 : 1, flits: 0, weg: false };
     });
-    S = { i, L, t: 0, score: 0, levens: 3, stenen, ballen: [], caps: [], lasers: [], tekst: [], bat: { x: W / 2, w: 110, doel: W / 2 },
+    S = { i, L, t: 0, score: 0, levens: 3, stenen, ballen: [], caps: [], lasers: [], tekst: [], bat: { x: W / 2, w: vg.rustig ? 150 : 110, doel: W / 2 },
       macht: { plak: 0, laser: 0, breed: 0, koel: 0 }, groepKlaar: new Set(), klaar: false, verloren: false, herkansing: false,
       laatste: null, doorbraak: false, kogelKlok: 0, combo: 0 };
     nieuweBal(true);
@@ -60,7 +60,7 @@
   function nieuweBal(vast) {
     S.ballen = [{ x: S.bat.x, y: 488, vx: 0, vy: 0, vast: vast ? 0 : null, spoor: [] }];
   }
-  const snelheid = () => (S.L.snel + Math.min(140, S.t * 1.2)) * (S.macht.koel > 0 ? 0.65 : 1);
+  const snelheid = () => (vg.rustig ? 260 : S.L.snel + Math.min(140, S.t * 1.2)) * (S.macht.koel > 0 ? 0.65 : 1);
 
   /* ---------- acties ---------- */
   function actie() {
@@ -156,7 +156,7 @@
     S.t += dt;
     for (const k in S.macht) S.macht[k] = Math.max(0, S.macht[k] - dt);
     S.kogelKlok -= dt;
-    const bat = S.bat, doelW = S.macht.breed > 0 ? 170 : 110;
+    const bat = S.bat, doelW = S.macht.breed > 0 ? 190 : vg.rustig ? 150 : 110;
     bat.w += (doelW - bat.w) * Math.min(1, dt * 8);
     if (toets.l) bat.doel -= 620 * dt;
     if (toets.r) bat.doel += 620 * dt;
@@ -325,7 +325,7 @@
   function levelKlaar(viaDeur) {
     if (S.klaar) return;
     S.klaar = true;
-    const sterren = 1 + (S.levens >= 3 ? 1 : 0) + (S.t < 180 ? 1 : 0);
+    const sterren = vg.rustig ? 1 : 1 + (S.levens >= 3 ? 1 : 0) + (S.t < 180 ? 1 : 0);
     vg.sterren[S.i] = Math.max(vg.sterren[S.i] || 0, sterren); vg.open = Math.max(vg.open, Math.min(LEVELS.length, S.i + 2)); bewaarVg();
     eind(viaDeur ? 'DOORBRAAK!' : 'ALLES AFGEBROKEN!', `Klaar in ${Math.round(S.t)} s. Score: ${S.score}. Hele groepen leeg: ${S.groepKlaar.size} van 8.`, sterren, true);
   }
@@ -376,6 +376,7 @@
     $('melding').textContent = kop + '. ' + tekstI; pas();
   }
   function vulMenu() {
+    $('rustig').setAttribute('aria-pressed', String(vg.rustig));
     const box = $('levelknoppen');
     box.innerHTML = LEVELS.map((L, i) => `<button class="keuze" data-level="${i}" aria-pressed="${i === vg.level}" ${i >= vg.open ? 'disabled' : ''}>${i + 1}. ${L.naam} ${'★'.repeat(vg.sterren[i] || 0)}${i >= vg.open ? ' (op slot)' : ''}</button>`).join('');
     box.querySelectorAll('[data-level]').forEach(b => b.onclick = () => { vg.level = +b.dataset.level; bewaarVg(); vulMenu(); });
@@ -417,6 +418,7 @@
   $('knopActie').addEventListener('keydown', e => { if (e.key === 'Enter') actie(); });
   $('knopPauze').onclick = pauze; $('verder').onclick = pauze;
   $('stoppen').onclick = () => { S = null; vulMenu(); toon('menu'); };
+  $('rustig').onclick = () => { vg.rustig = !vg.rustig; bewaarVg(); vulMenu(); };
   $('start').onclick = () => start(vg.level);
   $('opnieuw').onclick = () => start(S.i);
   $('volgende').onclick = () => start(S.i + 1);
