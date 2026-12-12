@@ -1,0 +1,81 @@
+/* Techniek gebruikt de cataloguskleur die in oefenlab.css nog ontbreekt. */
+body[data-vak="techniek"] {--vak:#475569;--vak-soft:#e7edf4}
+[hidden] {display:none!important}
+.wrap {width:min(1240px,calc(100% - 32px))}
+.top > div {min-width:0}
+.logo {line-height:1.13}
+.logo small {line-height:1.4;margin-top:.3rem;white-space:normal}
+.selector {display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:10px 18px;
+  margin:12px 0 16px;padding:12px 16px;border:1px solid var(--ol-line);border-radius:10px;background:var(--vak-soft)}
+.selector p {grid-column:1/-1;margin:0;color:var(--ol-soft)}
+.selector label,.field {display:grid;gap:4px;min-width:0;font-weight:700}
+select,input:not([type=range],[type=radio]),textarea {max-width:100%;min-width:0;min-height:44px;
+  border:1px solid var(--ol-veldrand);border-radius:7px;background:white;color:var(--ol-ink);padding:5px 8px;font:inherit}
+.selector select,.field select {width:100%}
+.left,.viewer-card,.viewer-card > * {min-width:0}
+.viewer-heading {padding:10px 14px 0}
+.viewer-heading h2 {margin:0;font-size:1.35rem}
+.viewer-heading p {margin:.2rem 0 .45rem}
+.intro {margin:.2rem 0 .7rem}
+.stage {height:auto;min-height:0;padding:0;overflow:hidden;background:#e9f4f9}
+.stage svg {display:block;width:100%;height:auto;aspect-ratio:16/9}
+.stage text {font-family:inherit;font-weight:700;font-size:15px;fill:#223b50}
+.stage .diagram-label {paint-order:stroke;stroke:#f3f9fc;stroke-opacity:.9;stroke-width:3px;stroke-linejoin:round}
+.stage .hotspot {cursor:pointer}
+.stage .hotspot text {font-size:12px;fill:inherit}
+.stage .hotspot circle + text {fill:#842e17}
+.stage .hotspot circle[fill="#9e3717"] + text {fill:white}
+.scenario-row,.vbar {display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.scenario-row + .fields {margin-top:13px}
+.chipbtn,.btn {min-height:44px}
+.vbar .chipbtn {font-size:.86rem}
+.vbar {padding:7px 12px}
+.view-select {display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:center;padding:6px 12px}
+.view-select select {width:100%}
+.viewer-card details,.measurements,.comparison {padding:7px 12px}
+.viewer-card summary,.docent summary {min-height:44px;padding-block:9px;cursor:pointer}
+.caption {padding:8px 12px;font-size:.94rem;min-height:0}
+.caption + .measurements {border-top:1px solid var(--ol-line)}
+.measurements h3,.comparison h3 {margin:.2rem 0;font-size:1.18rem}
+.measurements dl {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:0}
+.measurements dl div {background:var(--ol-bg);border-radius:7px;padding:6px 8px}
+.measurements dt {font-size:.78rem;color:var(--ol-soft);line-height:1.2}
+.measurements dd {font-size:.9rem;font-weight:700;margin:3px 0 0;font-variant-numeric:tabular-nums}
+.fields {display:grid;gap:0 12px;grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:10px}
+.field {padding:6px 0}
+.field-top {display:flex;align-items:baseline;justify-content:space-between;gap:5px;font-size:.91rem}
+.field output {font-size:.78rem;white-space:nowrap;color:var(--ol-soft);font-variant-numeric:tabular-nums}
+.field input[type=range] {width:100%;height:44px;margin:0;accent-color:var(--vak)}
+.research {padding-inline-start:25px}
+.research li+li {margin-top:.45rem}
+.answer {display:flex;align-items:center;min-height:44px;gap:10px}
+.answer input {width:20px;height:20px;accent-color:var(--vak)}
+#exercise fieldset {border:1px solid var(--ol-line);border-radius:7px;margin:0 0 8px}
+.wstep {padding:8px 12px;margin:10px 0}
+#work .path li {min-width:0}
+#work .path .lvtxt {min-width:0}
+#work .path button {flex-shrink:0}
+#work .kop {display:flex;gap:6px;align-items:center}
+#work .kop h2 {margin:0}
+#work details.info {position:relative}
+#work details.info summary {min-width:44px;min-height:44px;display:grid;place-items:center}
+#work details.info p {margin:.35rem 0}
+.small {font-size:.85rem}
+.table-scroll {overflow-x:auto}
+table {border-collapse:collapse;font-size:.85rem;width:100%}
+th,td {padding:5px 6px;border-bottom:1px solid var(--ol-line);text-align:left}
+.docent {margin-top:18px}
+.visually-hidden {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:focus-visible {outline:3px solid var(--ol-ink);outline-offset:2px}
+@media (min-width:880px) {.viewer-card {position:sticky;top:10px}}
+@media (max-width:879px) {.viewer-card {order:-1;position:static}}
+@media (max-width:550px) {
+  .wrap {width:calc(100% - 20px)}
+  .selector {grid-template-columns:minmax(0,1fr)}
+  .fields {grid-template-columns:minmax(0,1fr)}
+  .measurements dl {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .viewer-heading {padding:8px 10px 0}
+  .view-select {grid-template-columns:minmax(0,1fr);gap:3px}
+  .top nav.tabs {margin-left:0}
+  .top nav.tabs button {padding-inline:8px;font-size:.86rem}
+}

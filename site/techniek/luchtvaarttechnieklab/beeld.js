@@ -1,0 +1,226 @@
+import {profiles} from './model.js';
+import {gasView} from '../turbinelab/beeld.js';
+import {bolt,shaft} from '../machines/beeld.js';
+import {repeat,frame,label,arrow,stream,group,hullFasteners,rotorDisk} from './tekenen.js';
+
+const rad = Math.PI/180;
+function wing(p,r,t,highLift=false) {
+  const pro = profiles[p.profile ?? 'Gewelfd'];
+  const height = pro.thickness*2.7;
+  const camber = pro.camber*2;
+  const flap=p.flap??0, slat=p.slat??0, spoiler=p.spoiler??0;
+  const x = 137, y=182;
+  const shape=`M0 0C3 ${-height*.56} 37 ${-height-camber} 139 ${-height*.64-camber}Q232 ${-height*.38-camber} 324 0Q216 ${height*.28} 142 ${height*.4-camber*.33}C65 ${height*.59} 12 ${height*.43} 0 0Z`;
+  const bend=18*r.cl;
+  const flow = repeat(10,i=>{
+    const yy=65+i*24;
+    const sign=i<5?-1:1;
+    const distance=Math.abs(i-4.5);
+    const open = i<5 ? 13+r.separation*30 : 11;
+    const offset=sign*(open+4/distance);
+    return stream(`M0 ${yy}Q68 ${yy} 136 ${yy+offset}C243 ${yy+offset-sign*-9} 407 ${yy+offset-p.alpha*.9} 485 ${yy+bend}S581 ${yy+bend*1.35} 640 ${yy+bend*1.4}`,t*(p.speed/45), i<5?'#327ba7':'#6f8d80');
+  });
+  const upper = r.cl>=0 ? '#3dabe0' : '#f0915f', lower = r.cl>=0 ? '#f0915f' : '#3dabe0';
+  return frame()+`<g transform="rotate(${p.alpha*.72} 307 181)">
+    <ellipse cx="306" cy="170" rx="211" ry="70" fill="url(#pressure)" opacity="${Math.min(.9, Math.abs(r.cl)*.48)}"
+      transform="${r.cl<0?'translate(0 340) scale(1 -1)':''}"/></g>${p.speed>0?flow:''}
+    <g transform="translate(${x} ${y}) rotate(${p.alpha*.72} 170 0)">
+    <path d="${shape}" fill="url(#white-metal)" stroke="#223b55" stroke-width="2.6"/>
+    <path d="M37 -15Q104 ${-height*.61-camber} 259 -8L299 -3 256 4Q109 ${height*.36} 38 8Z" fill="none" stroke="#688196" stroke-width="1.25"/>
+    <path d="M77 -8L113 4 144 -16 170 5 205 -11 231 3 260 -6" fill="none" stroke="#426981" stroke-opacity=".72"/>
+    <path d="M9 0H330" stroke="#547489" stroke-dasharray="7 5" opacity=".8"/>
+    ${hullFasteners(62,-5,9,23)}
+    ${highLift?`<path d="M7-17Q-20-19-24 0Q-16 13 3 11Q-8 1 7-17Z" transform="translate(${-slat*.46} ${-slat*.22})" fill="url(#white-metal)" stroke="#264e6b" stroke-width="2"/>
+      <path d="M285-8Q317-7 327 1L286 13Q274 9 277 2Z" transform="translate(${flap*.48} ${flap*.2}) rotate(${flap} 280 3)" fill="url(#white-metal)" stroke="#315572" stroke-width="2"/>
+      <path d="M219-19L265-12 266-7 219-13Z" transform="rotate(${-spoiler} 219 -14)" fill="#a86747" stroke="#664636" stroke-width="1.8"/>`:''}
+    </g>`+
+    (r.separation>.03&&p.speed>0?repeat(6,i=>{
+      const x=456+i*28, y=174+(i%2?1:-1)*15*(.5+r.separation);
+      return group(`rotate(${t*33+i*31} ${x} ${y})`,stream(`M${x-13} ${y-2}a13 10 0 1 0 14-8q-8 0-7 6`,t,'#713e71'));
+    }):'')+
+    (p.speed>0?arrow(308,172,308,172-Math.sign(r.lift)*Math.min(83,Math.abs(r.lift)*3),'#11647d'):'')+
+    label(30,35,'Stroomrichting →')+label(608,318,r.separation>.03?'Stroming laat los':'Zog buigt af','end')+
+    `<path d="M28 310h18" stroke="${upper}" stroke-width="5"/><path d="M28 331h18" stroke="${lower}" stroke-width="5"/>`+
+    label(55,315,r.cl>=0?'Boven · lagere druk':'Boven · hogere druk')+label(55,336,r.cl>=0?'Onder · hogere druk':'Onder · lagere druk');
+}
+
+function planeSide(cut=false) {
+  return `<path d="M65 193L100 180 128 177 89 108 112 106 174 167 373 158Q458 153 505 174L536 199Q537 210 519 214L467 222H143Q100 217 65 193Z"
+    fill="url(#white-metal)" stroke="#2e4a65" stroke-width="2"/>
+    <path d="M105 203Q177 209 274 206H516L528 202 517 213 466 219H151Z" fill="#326e89"/>
+    <path d="M133 174L101 187l57 11 66-6-5-7Z" fill="#98b9c9" stroke="#3a617a"/>
+    <path d="M299 189L260 190 190 241 212 247 351 210 375 197Z" fill="url(#staal)" stroke="#36546a" stroke-width="2"/>
+    <path d="M301 204L222 235 214 241 267 227" stroke="#4f6c81" fill="none"/>
+    <path d="M322 215h46q19 0 19 14t-18 17h-47q-17-1-18-15t18-16Z" fill="url(#white-metal)" stroke="#3b556c" stroke-width="2"/>
+    <ellipse cx="377" cy="230" rx="11" ry="13" fill="#314c63"/><ellipse cx="378" cy="230" rx="6" ry="9" fill="#6f94a8"/>
+    <path d="M482 169l32 17-11 0-27-10Z" fill="#25495f"/>
+    ${repeat(27,i=>`<path d="M${208+i*9} 174h4v6h-4Z" fill="#274960"/>`)}
+    <path d="M181 170h15v23h-15Z M456 165h16v26h-16Z" stroke="#64829a" fill="none"/>
+    ${cut?`<path d="M199 181H454Q475 181 476 194L468 206H201Z" fill="#cfeef4" stroke="#4e7e98"/> ${repeat(12,i=>`<path d="M${218+i*20} 186v12h10M${220+i*20} 196v6" stroke="#346483" stroke-width="2" fill="none"/>`)}`:''}`;
+}
+function flight(p,r,t) {
+  const length=(v)=>Math.min(105,12+Math.abs(v)*.28);
+  const x=322,y=184,a=-p.path*rad;
+  const vector=(value,angle,ch)=>value===0?'':arrow(x,y,x+Math.cos(angle)*length(value),y+Math.sin(angle)*length(value),ch,3.8);
+  const yShift=12*Math.sin(t*.7);
+  return frame()+repeat(5,i=>stream(`M15 ${78+i*54}H${96+i*9}M491 ${78+i*54}H626`,t*r.speed/50,'#497b99'))+
+    group(`translate(39 ${-6+yShift}) translate(300 188) rotate(${-p.path-p.alpha*.33}) scale(.87) translate(-300 -188)`,planeSide())+
+    vector(r.weight,Math.PI/2,'#9b3429')+vector(r.lift,a+(r.lift>=0?-1:1)*Math.PI/2,'#126585')+
+    vector(r.thrust,a,'#176c53')+vector(r.drag,a+Math.PI,'#823e73')+
+    label(331,62,'Lift')+label(511,167,'Stuwkracht')+label(128,166,'Weerstand','end')+label(333,300,'Gewicht')+
+    label(34,326,'Vliegbaan en krachten');
+}
+
+const aircraftMesh = [
+  ['#839eb3',[[-25,-15,3],[41,-150,-9],[64,-155,-9],[40,-65,5],[29,-15,9]]],
+  ['#a4bbcb',[[-25,15,3],[41,150,-9],[64,155,-9],[40,65,5],[29,15,9]]],
+  ['#7895ab',[[88,-6,9],[116,-58,7],[135,-61,7],[124,-13,15]]],
+  ['#9bb2c4',[[88,6,9],[116,58,7],[135,61,7],[124,13,15]]],
+  ['#b2c9d7',[[-135,0,8],[-95,-19,7],[55,-19,5],[122,-7,8],[149,0,15],[122,7,8],[55,19,5],[-95,19,7]]],
+  ['#dcebf1',[[-135,0,8],[-99,-15,16],[54,-15,19],[121,-6,15],[149,0,15],[121,6,15],[54,15,19],[-99,15,16]]],
+  ['#3b6b85',[[-135,0,8],[-105,-9,16],[-95,-13,19],[-89,-5,22],[-115,0,18]]],
+  ['#5b8399',[[-135,0,8],[-105,9,16],[-95,13,19],[-89,5,22],[-115,0,18]]],
+  ['#7497ad',[[84,0,16],[108,0,71],[123,0,75],[137,0,16]]],
+  ['#f1f5f7',[[105,0,62],[109,0,71],[122,0,75],[121,0,64]]]
+];
+function controls(p,r,t) {
+  const yaw=(r.yaw+22)*rad,pitch=r.pitch*rad,roll=r.roll*rad;
+  function project([x,y,z]) {
+    const yy=y*Math.cos(roll)-z*Math.sin(roll), zz=y*Math.sin(roll)+z*Math.cos(roll);
+    const xx=x*Math.cos(pitch)+zz*Math.sin(pitch), up=-x*Math.sin(pitch)+zz*Math.cos(pitch);
+    return [320+1.25*(xx*Math.cos(yaw)-yy*Math.sin(yaw)), 185+.64*(xx*Math.sin(yaw)+yy*Math.cos(yaw))-1.2*up];
+  }
+  const moving=[
+    ['#bf744b',[[54,-93,-3],[62,-149,-8],[74,-148,-8+p.aileron*.43],[69,-93,-3+p.aileron*.43]]],
+    ['#bf744b',[[54,93,-3],[62,149,-8],[74,148,-8-p.aileron*.43],[69,93,-3-p.aileron*.43]]],
+    ['#c48854',[[119,-18,13],[135,-60,7],[144,-60,7+p.elevator*.41],[146,-17,13+p.elevator*.41]]],
+    ['#c48854',[[119,18,13],[135,60,7],[144,60,7+p.elevator*.41],[146,17,13+p.elevator*.41]]],
+    ['#cb9863',[[122,0,74],[127,p.rudder*.66,70],[145,p.rudder*.66,18],[137,0,16]]]
+  ];
+  const skins=[...aircraftMesh.slice(0,4),...moving.slice(0,4),...aircraftMesh.slice(4),moving[4]];
+  const shell=skins.map(([color,points])=>`<polygon points="${points.map(project).join(' ')}" fill="${color}" stroke="#345067" stroke-width="1.45" stroke-linejoin="round"/>`).join('');
+  return frame()+`<ellipse cx="320" cy="253" rx="164" ry="50" fill="#6b8ca6" opacity=".13"/>
+    <path d="M0 215H640" stroke="#658aa4" stroke-dasharray="6 6" opacity=".65"/>
+    ${shell}
+    ${repeat(15,i=>{const [x,y]=project([-79+i*10,-13,20]);return `<ellipse cx="${x}" cy="${y}" rx="3.3" ry="2.3" fill="#2a4d64"/>`;})}
+    ${[-1,1].map(s=>{const [x,y]=project([15,s*43,-7]);return `<g transform="translate(${x} ${y})"><path d="M-18-9H13Q21-9 22 0T13 9H-18Z" fill="url(#staal)" stroke="#385670"/><ellipse cx="-18" rx="5" ry="9" fill="#345369"/></g>`;}).join('')}
+    ${arrow(...project([0,0,14]),...project([-170,0,14]),'#1d6684',2)}
+    ${arrow(...project([0,0,14]),...project([0,159,14]),'#81642a',2)}
+    ${arrow(...project([0,0,14]),...project([0,0,104]),'#7b4272',2)}
+    ${p.speed?stream('M28 246H150M489 289H610',t*p.speed/65):''}
+    ${label(34,40,'Langsas · rol')}${label(276,40,'Dwarsas · stamp','middle')}${label(605,40,'Topas · gier','end')}
+    ${label(320,327,'Oranje · beweegbare stuurvlakken','middle')}`;
+}
+function jet(p,r,t) {
+  const svg=gasView(p,r,t,{overlay:'Doorsnede',flow:true,labels:true},p.type==='Turboprop'?'prop':'jet');
+  return frame()+svg+label(38,334,'Lucht → compressie → warmte → expansie');
+}
+function propeller(p,r,t) {
+  const spin=p.rpm*t*.28;
+  return frame()+
+    (r.thrust>0?repeat(8,i=>{
+      const y=60+i*31;
+      return stream(`M13 ${y}Q164 ${y} 273 ${182+(y-182)*.83}T620 ${182+(y-182)*.65}`,t*(.6+r.induced/6));
+    }):'')+
+    `<path d="M303 128Q327 97 387 99H533L609 140 621 198 566 228H306Q282 186 303 128Z" fill="url(#white-metal)" stroke="#3f5b73" stroke-width="2.3"/>
+    <path d="M322 135H558Q588 143 588 180V213H321Z" fill="url(#snede)" stroke="#566f80" stroke-width="1.5"/>
+    <path d="M485 108l73 8 38 25h-115Z" fill="#355b75"/><path d="M529 115L519 140M552 118l-8 22" stroke="#b3c9d8" stroke-width="2"/>
+    ${shaft(268,182,290,16)}
+    ${repeat(5,i=>`<path d="M${358+i*34} 150l22 4v48l-22 4Z" fill="${p.type==='Turboprop'?'url(#gietwerk)':'url(#copper)'}" stroke="#445a70"/>
+    <path d="M${363+i*34} 156v44m6-42v40m5-39v37" stroke="#d4e4e9" opacity=".55"/>`)}
+    <path d="M266 169l-32 13 32 13h31v-26Z" fill="url(#staal)" stroke="#30495d"/>
+    ${rotorDisk(288,181,70+p.diameter*11,spin,p.blade,3,.94)}
+    ${r.thrust>0?arrow(196,286,88,286,'#146786'):''}
+    ${label(31,35,'Luchtstroming')}${label(471,272,p.type,'middle')}${label(88,311,'Stuwkracht')}`;
+}
+
+function heliBody(coax,t) {
+  return `<path d="M156 242L98 200 68 130 82 125 120 184 246 204Q272 169 339 160Q413 158 446 201Q477 242 432 271L294 281Q248 275 231 242Z"
+    fill="url(#white-metal)" stroke="#354d63" stroke-width="2.1"/>
+    <path d="M253 208Q268 179 315 170H365Q411 179 430 206L393 215H335Z" fill="#365b72" stroke="#456b87"/>
+    <path d="M323 171l-5 45m51-45 14 43m18-31 13 25" stroke="#a9c5d5" stroke-width="2.2"/>
+    <path d="M180 217L253 229H445L447 243 421 256H267Z" fill="#397f8a"/>
+    <path d="M274 274l-14 20m123-20-13 20M247 293h184q17 0 23-10M286 278v-25m107 15v-25" stroke="#31516a" stroke-width="4" fill="none"/>
+    ${coax?'':rotorDisk(108,186,32,t*225,24,3,.96)}`;
+}
+function helicopter(p,r,t) {
+  const phi=t*p.rpm*.026;
+  const tiltX=p.cyclic*.65, tiltZ=p.lateral*.65, lift=p.collective*2.1;
+  const cy=224-lift;
+  const ring = (a,rr,top=0)=>[329+rr*Math.cos(a),cy+.36*rr*Math.sin(a)-top+(tiltX*Math.cos(a)+tiltZ*Math.sin(a))*rr/48];
+  const loop = (rr,top) => repeat(49,i=>ring(i*Math.PI/24,rr,top).map(n=>n.toFixed(2)).join(',')+' ');
+  const rotor = (direction,z) => repeat(4,i=>{
+    const a=direction*phi+i*Math.PI/2, c=Math.cos(a),s=Math.sin(a);
+    const pitch=p.collective+p.cyclic*c+p.lateral*s;
+    const root=[329+27*c,112-z+11*s];
+    const tip=[329+183*c,112-z+65*s];
+    return `<path d="M329 ${112-z}L${root.join(' ')}L${tip[0]-s*8} ${tip[1]+c*5-pitch*.36}L${tip[0]+s*8} ${tip[1]-c*5+pitch*.36}L${root.join(' ')}Z" fill="url(#staal)" stroke="#304b5e" stroke-width="1.8"/>`;
+  });
+  const act = repeat(3,i=>{
+    const a=(i*.66+.1)*Math.PI,[x,y]=ring(a,50);
+    return `<path d="M${329+(x-329)*1.15} 269L${x} ${y}" stroke="#426078" stroke-width="7"/><path d="M${329+(x-329)*1.15} 269L${x} ${y}" stroke="#a7bac8" stroke-width="3"/>`;
+  });
+  const links=repeat(4,i=>{
+    const a=phi+i*Math.PI/2,[x,y]=ring(a,39,9);
+    const horn=[329+33*Math.cos(a),122+12*Math.sin(a)+(tiltX*Math.cos(a)+tiltZ*Math.sin(a))*.74];
+    return `<path d="M${x} ${y}L${horn.join(' ')}" stroke="#a66c3f" stroke-width="4"/><circle cx="${x}" cy="${y}" r="4" fill="#f3c084" stroke="#76563b"/>`;
+  });
+  const coax=p.layout==='Coaxiaal';
+  return frame()+group('translate(-14 57) scale(.72)',heliBody(coax,t))+
+    `<path d="M277 271H405L419 286H263Z" fill="url(#snede)" stroke="#587187"/>
+    <path d="M324 274V${coax?68:98}H334V274Z" fill="url(#gietwerk)" stroke="#344f63"/>
+    ${act}<polyline points="${loop(49,0)}" fill="none" stroke="#44637a" stroke-width="10"/>
+    <polyline points="${loop(39,9)}" fill="none" stroke="#a66c3f" stroke-width="8"/>
+    ${links}${rotor(1,0)}${coax?rotor(-1,37):''}${bolt(329,112,10)}
+    ${r.lift>0?arrow(334,104,334+p.cyclic*3,40,'#146d86'):''}
+    ${repeat(3,i=>stream(`M${460+i*24} ${p.mode==='Autorotatie'?262:150}v${p.mode==='Autorotatie'?-104:104}`,t,'#2b83a6'))}
+    ${label(594,286,p.mode==='Autorotatie'?'Opstroming':'Rotorzog','end')}
+    ${label(318,326,'Vaste ring · blauw')}${label(318,345,'Meedraaiende ring · brons')}`;
+}
+
+function landing(p,r,t) {
+  const angle=(1-r.deploy)*69;
+  const compression=r.land ? r.stroke*Math.exp(-r.elapsed*2.1)*Math.sin(Math.min(Math.PI*.5,r.elapsed*8))*63 : 0;
+  const rotation=r.distance*12;
+  const braking=r.land && r.speed>0;
+  return frame()+`<path d="M47 135Q129 91 199 92H537Q582 93 615 128L602 157H443L409 164H212L170 154H63Z" fill="url(#white-metal)" stroke="#385671" stroke-width="2.4"/>
+    <path d="M204 131H448V164H204Z" fill="url(#snede)" stroke="#46627a"/>
+    ${hullFasteners(235,143,12,16)}
+    <path d="M346 146l${(1-r.deploy)*68+32} 21" stroke="#3f5e73" stroke-width="9"/>
+    <path d="M234 145L${292+(1-r.deploy)*70} ${222-(1-r.deploy)*52}" stroke="#895835" stroke-width="11"/>
+    <path d="M234 145L${292+(1-r.deploy)*70} ${222-(1-r.deploy)*52}" stroke="#d5aa80" stroke-width="6"/>
+    ${bolt(234,145,8)}
+    ${group(`rotate(${-angle} 345 148)`,`
+      <path d="M337 147H354L353 225 345 241H337Z" fill="url(#gietwerk)" stroke="#314f69" stroke-width="2"/>
+      <path d="M340 161h10v45h-10Z" fill="#98cede"/><path d="M340 183h10v23h-10Z" fill="#d2a67f"/>
+      <path d="M344 203L349 ${267-compression}" stroke="#455c71" stroke-width="9"/>
+      <path d="M344 203L349 ${267-compression}" stroke="#dae7ec" stroke-width="3"/>
+      <path d="M331 220L361 236 348 254" fill="none" stroke="#93694f" stroke-width="4"/>
+      <ellipse cx="365" cy="${271-compression}" rx="24" ry="27" fill="#3c4b57" stroke="#233d52" stroke-width="2"/>
+      <circle cx="345" cy="${272-compression}" r="28" fill="#2b3c4c" stroke="#182d42" stroke-width="2"/>
+      <circle cx="345" cy="${272-compression}" r="18" fill="url(#staal)" stroke="#9eb1bf"/>
+      <g transform="rotate(${rotation} 345 ${272-compression})">${repeat(6,i=>`<circle cx="345" cy="${261-compression}" r="2" fill="#315671" transform="rotate(${i*60} 345 ${272-compression})"/>`)}</g>
+      <circle cx="345" cy="${272-compression}" r="6" fill="${braking?'#ae613f':'#3e5b72'}"/>`)}
+    ${r.deploy>.8?`<path d="M0 302H640V360H0Z" fill="#d2dbe1"/><path d="M0 302H640" stroke="#5b7286" stroke-width="2"/>
+      <path d="M0 325H640" stroke="#fff" stroke-dasharray="35 28" stroke-width="4" stroke-dashoffset="${-(r.distance*4)%63}"/>`:''}
+    ${braking?arrow(442,317,387,317,'#a34525',2.4):''}
+    ${label(84,205,'Hydraulische cilinder')}${label(384,209,'Gasveer en oliedemper')}${label(590,280,p.runway+' baan','end')}`;
+}
+function cabin(p,r,t) {
+  return frame()+group('translate(-20 -25) scale(1.13)',planeSide(true))+
+    `<path d="M42 60H598" stroke="#7392a9" stroke-dasharray="4 5"/>
+    ${repeat(7,i=>`<path d="M${80+i*79} 53V67" stroke="#395974"/>`)}
+    ${label(40,42,'Buitenlucht')}${label(598,42,`${Math.round(p.height/100)/10} km`,'end')}
+    <path d="M160 235h67v-52m250 1v52h62" stroke="#315b74" stroke-width="10" stroke-linejoin="round" fill="none"/>
+    <path d="M160 235h67v-52m250 1v52h62" stroke="#c0dfe8" stroke-width="6" stroke-linejoin="round" fill="none"/>
+    ${r.supply>0?stream('M160 235h67v-52h216',t,'#146b88',2):''}
+    ${r.outflow>0?stream('M471 181h6v55h62',t,'#8e4e2f',2):''}
+    <circle cx="481" cy="237" r="13" fill="#e1b88a" stroke="#644c3a" stroke-width="2"/>
+    <path d="M471 237h20" stroke="#553a2a" stroke-width="3" transform="rotate(${90*(1-r.opening)} 481 237)"/>
+    ${r.delta>0?repeat(5,i=>arrow(238+i*48,155,238+i*48,146-Math.min(25,r.delta/2),'#476f9d',2)):''}
+    ${label(144,271,'Luchttoevoer')}${label(543,270,'Uitstroomklep','end')}${label(320,317,'Uitwaartse drukbelasting op de romp','middle')}`;
+}
+
+const views={vleugelprofielen:wing,vliegtuigkrachten:flight,stuurvlakken:controls,'flaps-slats-spoilers':(p,r,t)=>wing(p,r,t,true),
+  straalmotoren:jet,propellervliegtuigen:propeller,helikoptertechniek:helicopter,landingsgestellen:landing,cabinedruk:cabin};
+export function draw(id,p,r,t) {return views[id](p,r,t);}

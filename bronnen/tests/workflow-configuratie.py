@@ -67,6 +67,8 @@ class Configuratie(unittest.TestCase):
         opnieuw = WORKFLOWS['publiceer-automatisch.yml']['jobs']['publiceren_opnieuw']
         self.assertEqual(opnieuw['needs'], ['publiceren'])
         self.assertIn("needs.publiceren.result == 'success'", opnieuw['if'])
+        # zonder always() wordt de job overgeslagen als een eerdere appcontrole is overgeslagen (run 49006130894)
+        self.assertTrue(opnieuw['if'].startswith('always() &&'))
         stappen = WORKFLOWS['publiceer-automatisch.yml']['jobs']['publiceren']['steps']
         upload = next(s for s in stappen if s.get('id') == 'upload')
         self.assertEqual(upload['continue-on-error'], 'true')

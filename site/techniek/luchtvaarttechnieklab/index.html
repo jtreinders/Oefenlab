@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Luchtvaarttechnieklab</title>
+  <meta name="description" content="Onderzoek lift, stuurvlakken, propellers en andere principes van luchtvaarttechniek.">
+  <link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+  <link rel="stylesheet" href="../../gedeeld/lab.css">
+  <link rel="stylesheet" href="./stijl.css">
+  <link rel="icon" href="data:,">
+</head>
+<body data-vak="techniek" data-lab="luchtvaarttechnieklab">
+<main class="wrap">
+  <header class="top">
+    <div><h1 class="logo">Luchtvaarttechnieklab <small>Vleugels, besturing en vliegtuigsystemen</small></h1></div>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button id="tab-oefen" type="button" role="tab" data-tab="oefen" aria-controls="work" aria-selected="false" tabindex="-1">Oefenen</button>
+      <button id="tab-vrij" type="button" role="tab" data-tab="vrij" aria-controls="work" aria-selected="true">Vrij proberen</button>
+      <button id="tab-uitleg" type="button" role="tab" data-tab="uitleg" aria-controls="work" aria-selected="false" tabindex="-1">Uitleg</button>
+    </nav>
+  </header>
+  <div class="selector">
+    <label for="module">Kies een onderdeel<select id="module"></select></label>
+    <label for="level">Niveau<select id="level" aria-describedby="levels"></select></label>
+    <p id="levels" class="small">Basis · vmbo en mbo 2–3. Gevorderd · havo/vwo en mbo 4. Verdieping · hbo.</p>
+  </div>
+  <div class="layout">
+    <section class="left" id="work" role="tabpanel" aria-labelledby="tab-vrij"></section>
+    <section class="viewer-card" aria-labelledby="module-title">
+      <header class="viewer-heading"><h2 id="module-title"></h2><p id="lead" class="small"></p></header>
+      <div id="stage" class="stage">
+        <div id="drawing"><svg id="scene" viewBox="0 0 640 360" role="img" aria-label="Luchtvaarttechnieklab"></svg></div>
+        <div id="graph" hidden><svg id="plot" viewBox="0 0 640 360" role="img" aria-label="Meetgrafiek"></svg></div>
+      </div>
+      <div class="vbar" id="transport" role="group" aria-label="Animatie">
+        <button type="button" class="chipbtn" id="pause" aria-pressed="false">Pauzeren</button>
+        <button type="button" class="chipbtn" id="slow" aria-pressed="false">Vertragen</button>
+        <button type="button" class="chipbtn" id="step">Stap door</button>
+        <button type="button" class="chipbtn" id="reset">Opnieuw</button>
+        <button type="button" class="chipbtn" id="zoom" aria-pressed="false">Inzoomen</button>
+      </div>
+      <label id="view-label" class="view-select" for="view">Beeldweergave<select id="view"></select></label>
+      <details id="graph-table" hidden><summary>Grafiekwaarden als tabel</summary>
+        <div id="points" class="table-scroll" tabindex="0" role="region" aria-label="Grafiekwaarden"></div>
+      </details>
+      <details id="componentos">
+        <summary>Onderdelen in de tekening</summary>
+        <div class="scenario-row" id="component-buttons"></div>
+        <p id="component-caption" class="small" role="status"></p>
+      </details>
+      <p id="caption" class="caption" aria-live="polite"></p>
+      <div class="measurements" id="measurements">
+        <h3>Meetwaarden</h3>
+        <dl id="readout"></dl>
+        <span id="snapshot" class="visually-hidden" role="status"></span>
+      </div>
+      <div class="comparison" id="compare" hidden></div>
+    </section>
+  </div>
+  <details class="card docent uitklap">
+    <summary>Voor de docent</summary>
+    <p>Onderwijsmodel voor het onderzoeken van natuurkundige en technische principes. Stroming en drukvelden zijn schematisch. Gebruik de uitkomsten uitsluitend voor onderwijs.</p>
+    <div id="sources"></div>
+  </details>
+</main>
+<script type="module" src="./werkbank.js"></script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>

@@ -219,3 +219,12 @@ Voor Codex, Claude en ChatGPT: stap 2 t/m 7 vragen een browser. Voer die lokaal 
   scrollen op een telefoon horizontaal; dat is bekend (bouwen gaat op een groot scherm).
 - `natuurkunde/straling/index.html` (de vraagpagina) heeft een eigen terug-link in plaats van `terug.js`.
 - Het onderdeel Engels staat er tijdelijk.
+- **Speelhal (besluit JT 12-12-2026):** `site/speelhal/` en `site/deeltjesstorm/` (en alles eronder) zijn verborgen spellen (paaseitjes).
+  Daar mag bewust worden afgeweken van §5 en §6: een eigen arcadestijl, donker, een eigen lettertype (lokaal in de map of in
+  `gedeeld/lettertypen/`), geen `oefenlab.css`, geen `terug.js` (wel een eigen link terug naar de startpagina), geen `data-vak`,
+  geen tegel of kaartplaatje in `onderdelen.js`, niet in de sitemap en geen bericht in het openbaar logboek (reden in de PR:
+  "paaseitje"). Het spel zelf (canvas) hoeft niet volledig met een schermlezer speelbaar te zijn; menu's en knoppen wel.
+  **Blijft wel gelden:** `<meta name="robots" content="noindex, nofollow">` (controleer.py eist dat), niets van buiten laden,
+  relatieve paden, geen accounts of analytics (alleen localStorage), alles met het toetsenbord, zichtbare focus,
+  tekstcontrast ≥ 4,5:1, niets dat vaker dan 3 keer per seconde flitst en `prefers-reduced-motion` respecteren.
+  Deeltjesstorm blijft in `site/deeltjesstorm/` (niet verplaatsen); de Speelhal linkt ernaar. Zie het Speelhal-voorstel.

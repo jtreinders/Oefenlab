@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Procesindustrielab | Oefenlab</title>
+<meta name="description" content="Bekijk industriële processen in doorsnede. Stel installaties in, volg stromen en onderzoek processtoringen.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="stylesheet" href="stijl.css">
+</head>
+<body data-vak="techniek" data-mode="vrij">
+<div class="wrap process">
+  <header class="top">
+    <div>
+      <h1 class="logo">Procesindustrielab</h1>
+      <p class="subtitle">Volg wat er door de installatie stroomt.</p>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" id="tab-oefenen" aria-controls="werkblad" data-mode="oefenen" aria-selected="false" tabindex="-1">Oefenen</button>
+      <button type="button" role="tab" id="tab-vrij" aria-controls="werkblad" data-mode="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" id="tab-uitleg" aria-controls="werkblad" data-mode="uitleg" aria-selected="false" tabindex="-1">Uitleg</button>
+    </nav>
+  </header>
+
+  <div class="selectbar">
+    <div class="module-picker">
+      <label for="module">Procesmodule</label>
+      <div class="selection">
+        <button type="button" class="btn sec icon" id="previous" aria-label="Vorige module">←</button>
+        <select id="module"></select>
+        <button type="button" class="btn sec icon" id="next" aria-label="Volgende module">→</button>
+      </div>
+    </div>
+    <div class="level-picker">
+      <label for="level">Niveau</label>
+      <select id="level">
+        <option value="0">Vmbo</option>
+        <option value="1">Mbo</option>
+        <option value="2">Hbo</option>
+      </select>
+    </div>
+  </div>
+
+  <main>
+    <div class="layout">
+      <section class="left" id="werkblad" role="tabpanel" aria-labelledby="tab-vrij" tabindex="0"></section>
+      <section class="viewer-card card" aria-labelledby="view-heading">
+        <div class="view-head">
+          <h2 id="view-heading">Doorsnede</h2>
+          <div class="view-actions">
+            <button type="button" class="btn sec" id="zoom">Vergroot</button>
+            <button type="button" class="btn sec" id="pause">Pauzeren</button>
+          </div>
+        </div>
+        <canvas id="stage" width="1520" height="880" role="img"></canvas>
+        <div class="legend" id="legend"></div>
+        <div id="timeline" hidden></div>
+        <p class="caption" id="caption" aria-live="polite"></p>
+        <dl id="key-readings" class="key-readings"></dl>
+      </section>
+    </div>
+
+    <section class="card process-data" id="dashboard" aria-labelledby="dashboard-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="dashboard-heading">Procesdashboard</h2>
+          <p>Vergelijk de stromen over de systeemgrens.</p>
+        </div>
+      </div>
+      <div class="dashboard-grid">
+        <div class="data-card">
+          <h3>Massabalans</h3>
+          <div id="mass"></div>
+        </div>
+        <div class="data-card">
+          <h3>Energiebalans</h3>
+          <div id="energy"></div>
+        </div>
+        <div class="data-card">
+          <h3>Procesmetingen</h3>
+          <dl id="readings" class="measurements"></dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="card process-data" id="plots" aria-labelledby="plots-heading">
+      <div class="section-head">
+        <h2 id="plots-heading">Grafiek</h2>
+        <div class="graph-options">
+          <label for="curve">Meetreeks</label>
+          <select id="curve"></select>
+        </div>
+      </div>
+      <p id="chart-range"></p>
+      <canvas id="graph" width="1200" height="450" role="img" aria-describedby="graph-key"></canvas>
+      <p id="graph-key"></p>
+      <details>
+        <summary>Bekijk de tabel bij de grafiek</summary>
+        <div id="graph-data"></div>
+      </details>
+    </section>
+
+    <section class="card process-data" id="log" aria-labelledby="log-heading">
+      <div class="section-head">
+        <h2 id="log-heading">Meetboek</h2>
+        <button type="button" id="save-measurement" class="btn">Bewaar meting</button>
+      </div>
+      <p id="log-info" aria-live="polite">Bewaar een beginmeting en vergelijk die met je volgende proef.</p>
+      <div id="log-data"></div>
+      <div id="log-actions" hidden>
+        <button type="button" id="download" class="btn sec">CSV downloaden</button>
+        <button type="button" id="clear" class="btn sec">Laatste meting verwijderen</button>
+      </div>
+    </section>
+
+    <details class="card docent uitklap" id="docent">
+      <summary>Voor de docent</summary>
+      <div id="docent-content"></div>
+    </details>
+  </main>
+</div>
+<dialog id="zoom-dialog" aria-labelledby="zoom-title">
+  <div class="view-head"><h2 id="zoom-title">Doorsnede vergroot</h2><button class="btn sec" id="zoom-close" type="button">Sluiten</button></div>
+  <div class="zoom-scroll" tabindex="0" role="region" aria-label="Vergrote doorsnede. Schuif op een smal scherm naar links of rechts.">
+    <canvas id="zoom-stage" width="1520" height="880" role="img"></canvas>
+  </div>
+</dialog>
+<script type="module" src="app.mjs"></script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>
