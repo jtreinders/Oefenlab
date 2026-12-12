@@ -129,7 +129,7 @@ const GLYPH = {
   '±':'00100001001111100100001000000011111','>':'10000010000010000010001000100010000','<':'00001000100010001000001000001000001',
   '★':'00100001001111101110010100100010001',' ':'00000000000000000000000000000000000'
 };
-const MAP = { '⁺': '+', '⁻': '-', '−': '-', '₀':'0','₁':'1','₂':'2','₃':'3','₄':'4','₅':'5','₆':'6','₇':'7','₈':'8','₉':'9', '×': 'X', '’': "'" };
+const MAP = { '⁺': '+', '⁻': '-', '−': '-', '₀':'0','₁':'1','₂':'2','₃':'3','₄':'4','₅':'5','₆':'6','₇':'7','₈':'8','₉':'9', '×': 'X', '’': "'", '–': '-', '—': '-', '⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9', 'γ': 'G' };
 function pixNorm(text) {
   return String(text).split('').map(c => MAP[c] || c).join('').normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase();
 }
@@ -210,6 +210,152 @@ function molecule(g, m, x, y, ang, s, flash) {
     g.restore();
   }
 }
+/* ---------- getekende vijanden (geen molecuulmodel) ---------- */
+function vul(g, x, y, r, c1, c2) {
+  if (retro) { g.fillStyle = c1; return; }
+  const gr = g.createRadialGradient(x - r * 0.4, y - r * 0.4, r * 0.1, x, y, r);
+  gr.addColorStop(0, '#ffffff'); gr.addColorStop(0.2, c1); gr.addColorStop(1, c2);
+  g.fillStyle = gr;
+}
+const RC = { groen: '#00e436', donkergroen: '#008751', paars: '#83769c', geel: '#ffec27', rood: '#ff004d', blauw: '#29adff', grijs: '#c2c3c7', donker: '#5f574f', oranje: '#ffa300', wit: '#fff1e8', bruin: '#ab5236' };
+const TEKEN = {
+  bacterie(g, e) {
+    const k = e.d.klein ? 0.6 : 1, L = 17 * k, R = 7.5 * k;
+    g.save(); g.translate(e.x, e.y); g.rotate(e.ang);
+    g.strokeStyle = retro ? RC.donkergroen : 'rgba(125,220,90,0.6)'; g.lineWidth = 1.2;
+    for (let i = -1; i <= 1; i++) { g.beginPath(); g.moveTo(L, i * 3); for (let j = 1; j <= 6; j++) g.lineTo(L + j * 3 * k, i * 3 + Math.sin(e.t * 10 + j + i) * 2.5 * k); g.stroke(); }
+    if (retro) { g.fillStyle = RC.groen; g.fillRect(-L, -R, L * 2, R * 2); g.fillStyle = RC.donkergroen; g.fillRect(-L * 0.4, -R * 0.4, L * 0.6, R * 0.6); }
+    else {
+      const gr = g.createLinearGradient(0, -R, 0, R); gr.addColorStop(0, '#b8f59a'); gr.addColorStop(0.4, '#6fcf4a'); gr.addColorStop(1, '#2a6e1c');
+      g.fillStyle = gr; g.beginPath(); g.roundRect(-L, -R, L * 2, R * 2, R); g.fill();
+      g.fillStyle = 'rgba(30,80,20,0.6)'; g.beginPath(); g.ellipse(-2 * k, 0, 6 * k, 3 * k, 0.3, 0, 7); g.fill();
+    }
+    if (e.flash > 0) { g.fillStyle = '#ffffff'; g.fillRect(-L, -R, L * 2, R * 2); }
+    g.restore();
+  },
+  virus(g, e) {
+    const r = 10;
+    g.strokeStyle = retro ? RC.paars : '#c9a8ff'; g.lineWidth = 2;
+    for (let i = 0; i < 10; i++) { const a = e.ang + i * Math.PI / 5, x2 = e.x + Math.cos(a) * (r + 6), y2 = e.y + Math.sin(a) * (r + 6);
+      g.beginPath(); g.moveTo(e.x + Math.cos(a) * r, e.y + Math.sin(a) * r); g.lineTo(x2, y2); g.stroke();
+      g.fillStyle = retro ? RC.rood : '#ff7ab0'; g.beginPath(); g.arc(x2, y2, 2.4, 0, 7); g.fill(); }
+    vul(g, e.x, e.y, r, '#b07cff', '#3a1a78'); if (retro) g.fillStyle = RC.paars;
+    g.beginPath(); g.arc(e.x, e.y, r, 0, 7); g.fill();
+    if (e.flash > 0) { g.fillStyle = '#ffffff'; g.beginPath(); g.arc(e.x, e.y, r, 0, 7); g.fill(); }
+  },
+  kok(g, e) {
+    for (let i = 0; i < 4; i++) {
+      const x = e.x + (i - 1.5) * 9 * Math.cos(e.ang), y = e.y + (i - 1.5) * 9 * Math.sin(e.ang) + Math.sin(e.t * 4 + i) * 2;
+      vul(g, x, y, 5.5, '#e6d84a', '#6e6008'); if (retro) g.fillStyle = RC.geel;
+      g.beginPath(); g.arc(x, y, 5.5, 0, 7); g.fill();
+      if (e.flash > 0) { g.fillStyle = '#ffffff'; g.beginPath(); g.arc(x, y, 5.5, 0, 7); g.fill(); }
+    }
+  },
+  magneet(g, e) {
+    g.save(); g.translate(e.x, e.y); g.rotate(e.ang);
+    g.fillStyle = retro ? RC.rood : '#e8453c'; g.fillRect(-18, -6, 18, 12);
+    g.fillStyle = retro ? RC.blauw : '#3a6ad8'; g.fillRect(0, -6, 18, 12);
+    if (!retro) { g.fillStyle = 'rgba(255,255,255,0.35)'; g.fillRect(-18, -6, 36, 3); }
+    if (e.flash > 0) { g.fillStyle = '#ffffff'; g.fillRect(-18, -6, 36, 12); }
+    g.restore();
+    label(g, 'N', e.x - Math.cos(e.ang) * 9, e.y - Math.sin(e.ang) * 9 + 1, 9, '#ffffff', 'center', 800);
+    label(g, 'Z', e.x + Math.cos(e.ang) * 9, e.y + Math.sin(e.ang) * 9 + 1, 9, '#ffffff', 'center', 800);
+  },
+  weerstand(g, e) {
+    g.save(); g.translate(e.x, e.y); g.rotate(e.ang * 0.3);
+    g.strokeStyle = retro ? RC.grijs : '#c2c8d4'; g.lineWidth = 2; g.beginPath(); g.moveTo(-22, 0); g.lineTo(22, 0); g.stroke();
+    g.fillStyle = retro ? RC.wit : '#e8d3a8'; if (retro) g.fillRect(-13, -6, 26, 12); else { g.beginPath(); g.roundRect(-13, -6, 26, 12, 5); g.fill(); }
+    ['#8a4a10', '#000000', '#ff3b2c', '#d8a520'].forEach((c, i) => { g.fillStyle = retro ? [RC.bruin, RC.donker, RC.rood, RC.oranje][i] : c; g.fillRect(-9 + i * 5.5, -6, 2.5, 12); });
+    if (e.flash > 0) { g.fillStyle = '#ffffff'; g.fillRect(-13, -6, 26, 12); }
+    g.restore();
+  },
+  lampje(g, e) {
+    glow(g, e.x, e.y - 2, 26, '#ffd84a', 0.5 + Math.sin(e.t * 8) * 0.15);
+    g.fillStyle = retro ? RC.grijs : '#9aa3b2'; g.fillRect(e.x - 5, e.y + 6, 10, 7);
+    if (retro) { g.fillStyle = RC.geel; g.beginPath(); g.arc(e.x, e.y - 2, 9, 0, 7); g.fill(); }
+    else { g.fillStyle = 'rgba(255,248,210,0.85)'; g.beginPath(); g.arc(e.x, e.y - 2, 9, 0, 7); g.fill(); g.strokeStyle = '#ffb020'; g.lineWidth = 1.2; g.beginPath(); g.moveTo(e.x - 3, e.y + 6); g.lineTo(e.x - 2, e.y - 3); g.lineTo(e.x, e.y - 1); g.lineTo(e.x + 2, e.y - 3); g.lineTo(e.x + 3, e.y + 6); g.stroke(); }
+    if (e.flash > 0) { g.fillStyle = '#ffffff'; g.beginPath(); g.arc(e.x, e.y - 2, 9, 0, 7); g.fill(); }
+  },
+  kompas(g, e) {
+    const a = P ? Math.atan2(P.y - e.y, P.x - e.x) : Math.PI / 2;
+    vul(g, e.x, e.y, 13, '#ffffff', '#8a94a8'); if (retro) g.fillStyle = RC.grijs;
+    g.beginPath(); g.arc(e.x, e.y, 13, 0, 7); g.fill();
+    g.fillStyle = retro ? '#000000' : '#1b2233'; g.beginPath(); g.arc(e.x, e.y, 10, 0, 7); g.fill();
+    g.save(); g.translate(e.x, e.y); g.rotate(a);
+    g.fillStyle = retro ? RC.rood : '#ff5a52'; g.beginPath(); g.moveTo(9, 0); g.lineTo(0, -3); g.lineTo(0, 3); g.fill();
+    g.fillStyle = retro ? RC.blauw : '#6a8cff'; g.beginPath(); g.moveTo(-9, 0); g.lineTo(0, -3); g.lineTo(0, 3); g.fill();
+    g.restore();
+    if (e.flash > 0) { g.fillStyle = '#ffffff'; g.beginPath(); g.arc(e.x, e.y, 13, 0, 7); g.fill(); }
+  },
+  alfa(g, e) {
+    [[-3.5, -3.5, 'p'], [3.5, 3.5, 'p'], [3.5, -3.5, 'n'], [-3.5, 3.5, 'n']].forEach(([dx, dy, t]) => {
+      const ca = Math.cos(e.ang), sa = Math.sin(e.ang), x = e.x + dx * ca - dy * sa, y = e.y + dx * sa + dy * ca;
+      vul(g, x, y, 5.5, t === 'p' ? '#ff5a52' : '#aab4c4', '#1b2030'); if (retro) g.fillStyle = t === 'p' ? RC.rood : RC.grijs;
+      g.beginPath(); g.arc(x, y, 5.5, 0, 7); g.fill();
+    });
+    if (e.flash > 0) { g.fillStyle = '#ffffff'; g.beginPath(); g.arc(e.x, e.y, 9, 0, 7); g.fill(); }
+  },
+  beta(g, e) {
+    if (!retro) { g.strokeStyle = 'rgba(127,212,255,0.5)'; g.lineWidth = 3; g.beginPath(); g.moveTo(e.x, e.y); g.lineTo(e.x - (e.vx || 0) * 0.08, e.y - (e.vy || e.d.spd) * 0.08); g.stroke(); }
+    glow(g, e.x, e.y, 14, '#7fd4ff', 0.9);
+    g.fillStyle = retro ? RC.blauw : '#e6f8ff'; g.beginPath(); g.arc(e.x, e.y, 4.5, 0, 7); g.fill();
+  },
+  gamma(g, e) {
+    glow(g, e.x, e.y, 18, '#d8ff6a', 0.7);
+    g.strokeStyle = retro ? RC.geel : '#eaff9a'; g.lineWidth = 2.2; g.beginPath();
+    for (let i = -12; i <= 12; i += 2) { const y = e.y + i, x = e.x + Math.sin(i * 0.7 + e.t * 30) * 5; i === -12 ? g.moveTo(x, y) : g.lineTo(x, y); }
+    g.stroke();
+  },
+  isotoop(g, e) {
+    const sp = e.d.verval ? Math.min(1, e.t / e.d.verval) : 0, tril = sp * 2.5;
+    glow(g, e.x, e.y, 30, '#c6ff4f', 0.2 + sp * 0.5 + Math.sin(e.t * (6 + sp * 20)) * 0.15);
+    for (let i = 0; i < 11; i++) {
+      const a = i * 2.4 + e.ang, rr = i === 0 ? 0 : 4 + (i % 3) * 3.2, x = e.x + Math.cos(a) * rr + (Math.random() - 0.5) * tril, y = e.y + Math.sin(a) * rr + (Math.random() - 0.5) * tril;
+      vul(g, x, y, 4.6, i % 2 ? '#ff5a52' : '#aab4c4', '#1b2030'); if (retro) g.fillStyle = i % 2 ? RC.rood : RC.grijs;
+      g.beginPath(); g.arc(x, y, 4.6, 0, 7); g.fill();
+    }
+    if (e.flash > 0) { g.fillStyle = '#ffffff'; g.beginPath(); g.arc(e.x, e.y, 14, 0, 7); g.fill(); }
+  },
+  planetoide(g, e) {
+    const k = e.d.klein ? 0.5 : 1;
+    if (!e.vorm) e.vorm = Array.from({ length: 9 }, () => 0.75 + Math.random() * 0.35);
+    g.beginPath();
+    e.vorm.forEach((f, i) => { const a = e.ang + i / e.vorm.length * Math.PI * 2, r = 19 * k * f; i ? g.lineTo(e.x + Math.cos(a) * r, e.y + Math.sin(a) * r) : g.moveTo(e.x + Math.cos(a) * r, e.y + Math.sin(a) * r); });
+    g.closePath(); vul(g, e.x, e.y, 19 * k, '#9a9088', '#2e2824'); if (retro) g.fillStyle = RC.donker; g.fill();
+    g.fillStyle = retro ? RC.grijs : 'rgba(0,0,0,0.25)';
+    [[5, -4, 4], [-6, 5, 3], [-3, -8, 2.5]].forEach(([dx, dy, r]) => { g.beginPath(); g.arc(e.x + dx * k, e.y + dy * k, r * k, 0, 7); g.fill(); });
+    if (e.flash > 0) { g.fillStyle = '#ffffff'; g.beginPath(); g.arc(e.x, e.y, 17 * k, 0, 7); g.fill(); }
+  },
+  komeet(g, e) {
+    const vx = e.vx || 0, vy = e.vy || e.d.spd, l = Math.hypot(vx, vy) || 1, tx = -vx / l, ty = -vy / l;
+    if (retro) { g.fillStyle = RC.blauw; for (let i = 1; i < 6; i++) g.fillRect(e.x + tx * i * 7 - 2, e.y + ty * i * 7 - 2, 4, 4); }
+    else { const gr = g.createLinearGradient(e.x, e.y, e.x + tx * 60, e.y + ty * 60); gr.addColorStop(0, 'rgba(160,220,255,0.7)'); gr.addColorStop(1, 'rgba(160,220,255,0)');
+      g.fillStyle = gr; g.beginPath(); g.moveTo(e.x - ty * 9, e.y + tx * 9); g.lineTo(e.x + tx * 60, e.y + ty * 60); g.lineTo(e.x + ty * 9, e.y - tx * 9); g.fill(); }
+    glow(g, e.x, e.y, 20, '#9fe8ff', 0.8);
+    vul(g, e.x, e.y, 8, '#e6f8ff', '#5a9ac8'); if (retro) g.fillStyle = RC.wit;
+    g.beginPath(); g.arc(e.x, e.y, 8, 0, 7); g.fill();
+  },
+  satelliet(g, e) {
+    g.save(); g.translate(e.x, e.y); g.rotate(e.ang * 0.4);
+    g.fillStyle = retro ? RC.blauw : '#2a4fb0'; g.fillRect(-24, -5, 14, 10); g.fillRect(10, -5, 14, 10);
+    if (!retro) { g.strokeStyle = '#7fa8ff'; g.lineWidth = 0.6; for (let i = 0; i < 3; i++) { g.strokeRect(-24 + i * 4.7, -5, 4.7, 10); g.strokeRect(10 + i * 4.7, -5, 4.7, 10); } }
+    g.fillStyle = retro ? RC.oranje : '#ffcc55'; g.fillRect(-8, -7, 16, 14);
+    g.strokeStyle = retro ? RC.grijs : '#e6ecf5'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(0, -7); g.lineTo(0, -13); g.stroke();
+    if (e.flash > 0) { g.fillStyle = '#ffffff'; g.fillRect(-24, -7, 48, 14); }
+    g.restore();
+  },
+  ster(g, e) {
+    const p = 1 + Math.sin(e.t * 5) * 0.08;
+    glow(g, e.x, e.y, 40 * p, '#ff7a3c', 0.7);
+    vul(g, e.x, e.y, 13 * p, '#ffd27a', '#c2300c'); if (retro) g.fillStyle = RC.oranje;
+    g.beginPath(); g.arc(e.x, e.y, 13 * p, 0, 7); g.fill();
+    if (e.flash > 0) { g.fillStyle = '#ffffff'; g.beginPath(); g.arc(e.x, e.y, 13, 0, 7); g.fill(); }
+  }
+};
+function tekenVijand(g, e, s) {
+  if (e.d.teken) { TEKEN[e.d.teken](g, e); return; }
+  molecule(g, MOL[e.d.mol], e.x, e.y, e.ang, s, e.flash);
+}
 function polCol(p) { return p > 0 ? (retro ? POS_R : POS) : (retro ? NEG_R : NEG); }
 function badge(g, x, y, pol, r) {
   if (!pol) return;
@@ -277,6 +423,12 @@ function tile(g, x, y, soort, t) {
   g.restore();
 }
 function ion(g, b) {
+  if (!b.pol) {
+    glow(g, b.x, b.y, 14, '#d8ff6a', 0.85);
+    if (retro) { g.fillStyle = RC.geel; g.fillRect(b.x - 3, b.y - 3, 6, 6); g.fillStyle = '#000000'; g.fillRect(b.x - 1, b.y - 1, 2, 2); return; }
+    g.fillStyle = '#f6ffd0'; g.beginPath(); g.arc(b.x, b.y, 3.8, 0, 7); g.fill(); g.strokeStyle = '#b8e02a'; g.lineWidth = 1.5; g.stroke();
+    return;
+  }
   const c = polCol(b.pol);
   glow(g, b.x, b.y, 14, b.pol > 0 ? POS : NEG, 0.85);
   if (b.pol > 0) {
@@ -291,7 +443,7 @@ function ion(g, b) {
 }
 
 /* ---------- toestand ---------- */
-let kaartPagina = 0, vraag = null;
+let kaartPagina = 0, boekPagina = 0, vraag = null;
 let scherm = 'titel', T = 0, run = null, P = null, boekKeuze = null, uitslag = null, standKeuze = save.stand;
 let bullets = [], ebullets = [], enemies = [], parts = [], items = [], rings = [], coins = [], floats = [], torens = [], boss = null, laser = null;
 let shake = 0, flashBom = 0, msg = null;
@@ -410,7 +562,7 @@ function druk(dt) {
 function spawn(type, x, y, pad, pol, frag) {
   const d = ENEMY[type];
   const e = { type, d, x, y, x0: x, pad, pol: pol || 0, hp: d.hp, max: d.hp, r: d.r, t: 0, ang: Math.random() * 6,
-              spin: (Math.random() - 0.5) * 3, flash: 0, cd: 0.8 + Math.random() * 1.2, vx: 0, vy: 0, stopY: 110 + Math.random() * 110, frag: !!d.frag };
+              spin: (Math.random() - 0.5) * 3, flash: 0, cd: 0.8 + Math.random() * 1.2, vx: 0, vy: 0, stopY: 110 + Math.random() * 110, frag: !!d.frag || !!frag };
   if (!e.frag) run.s.gespawnd++;
   enemies.push(e);
   return e;
@@ -419,6 +571,10 @@ function spawnBoss(soort) {
   const b = BOSS[soort];
   const hpMul = [0.75, 1, 1.25][save.stand];
   boss = { soort, def: b, x: W / 2, y: -90, hp: b.hp * hpMul, max: b.hp * hpMul, t: 0, ang: 0, flash: 0, cdA: 2, cdB: 1.2, cdC: 3, dood: false, polRing: 1, rot: 0, doelRot: 0, flipT: 5, herstelT: 6 };
+  if (soort === 'dna') { boss.paren = Array.from({ length: 12 }, (_, i) => ({ i, hp: 26 * hpMul, max: 26 * hpMul, x: 0, y1: 0, y2: 0, flash: 0, cd: 1 + Math.random() * 2, at: i % 3 !== 1 })); boss.hp = boss.max = boss.paren.reduce((a, p) => a + p.hp, 0); }
+  if (soort === 'spoel') { boss.aan = false; boss.schakelT = 3; }
+  if (soort === 'kern') { boss.fase = 0; boss.naam = 'Uranium-238'; boss.deeltjes = Array.from({ length: 46 }, (_, i) => ({ a: i * 2.39996, r: Math.sqrt(i / 46) * 40, p: i % 2 })); }
+  if (soort === 'zwartgat') { boss.straalT = 5; boss.straal = 0; }
   if (soort === 'ozon') boss.schild = Array.from({ length: 12 }, (_, i) => ({ i, hp: 6 * hpMul, max: 6 * hpMul, x: 0, y: 0, flash: 0, cd: 1 + Math.random() * 2 }));
 }
 
@@ -489,7 +645,7 @@ function bom() {
   ebullets = [];
   enemies.forEach(e => damage(e, 12, null));
   torens.forEach(tw => damageToren(tw, 6, null));
-  if (boss && !boss.dood && boss.y > 0) damageBoss(20, null);
+  if (boss && !boss.dood && boss.y > 0) { if (boss.soort === 'dna') boss.paren.filter(pa => pa.hp > 0).forEach(pa => dnaRaak(pa, 3)); else damageBoss(20, null); }
   rings.push({ x: P.x, y: P.y, t: 0, max: 400, c: '#c6ff4f' });
 }
 function stoot() {
@@ -515,8 +671,8 @@ function burst(x, y, cols, n, spd) {
     parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 0.4 + Math.random() * 0.5, t: 0, c: cols[i % cols.length], s: 1.5 + Math.random() * 2.5 });
   }
 }
-function explode(x, y, molId, big) {
-  const cols = MOL[molId].atoms.map(a => EL[a.el].c).concat(['#ffd27a', '#ffffff']);
+function explode(x, y, molId, big, kleuren) {
+  const cols = (kleuren || (MOL[molId] ? MOL[molId].atoms.map(a => EL[a.el].c) : ['#ffffff'])).concat(['#ffd27a', '#ffffff']);
   burst(x, y, cols, big ? 90 : 22, big ? 260 : 170);
   rings.push({ x, y, t: 0, max: big ? 130 : 36 });
   if (big) { shake = 0.6; sfx.big(); } else sfx.boom();
@@ -556,7 +712,7 @@ function kill(e) {
       const fe = spawn(f, e.x, e.y, 'brok', 0, true); fe.vx = Math.cos(a) * 170; fe.vy = Math.sin(a) * 120;
     });
   } else float(e.x, e.y, '+' + pts, '#c2c3c7');
-  explode(e.x, e.y, e.d.mol, false);
+  explode(e.x, e.y, e.d.mol, false, e.d.kleuren);
 }
 function damageToren(tw, amt, w) {
   if (tw.hp <= 0) return;
@@ -584,10 +740,11 @@ function killBoss() {
   run.s.baasTijd = run.t - run.baasStart;
   run.s.score += Math.round(8000 * run.stand.score);
   save.boek[b.soort] = 1;
-  explode(b.x, b.y, b.def.mol, true);
+  if (b.soort === 'kern') msg = { text: 'Na nog vele stappen: stabiel lood-206!', t: 2.5 };
+  explode(b.x, b.y, b.def.mol, true, b.def.kleuren);
   for (let i = 0; i < 40; i++) coins.push({ x: b.x + (Math.random() - 0.5) * 80, y: b.y + (Math.random() - 0.5) * 60, vx: (Math.random() - 0.5) * 160, vy: -60 - Math.random() * 100, t: 0 });
-  setTimeout(() => { if (boss) explode(boss.x - 30, boss.y + 20, boss.def.mol, true); }, 250);
-  setTimeout(() => { if (boss) { explode(boss.x + 25, boss.y - 15, boss.def.mol, true); boss = null; } }, 520);
+  setTimeout(() => { if (boss) explode(boss.x - 30, boss.y + 20, boss.def.mol, true, boss.def.kleuren); }, 250);
+  setTimeout(() => { if (boss) { explode(boss.x + 25, boss.y - 15, boss.def.mol, true, boss.def.kleuren); boss = null; } }, 520);
   ebullets = [];
   run.eind = run.t + 3;
 }
@@ -771,8 +928,18 @@ function stepWorld(dt, frozenPlayer) {
         const [pat, cd, n, sp] = e.d.vuur;
         e.cd = cd * (0.8 + Math.random() * 0.4);
         if (pat === 'mik') aimed(e.x, e.y + 8, 165, n, sp, e.pol || 1);
+        else if (pat === 'ring') ring(e.x, e.y, n, 110, e.t, e.pol || (i => i % 2 ? 1 : -1));
         else shoot(e.x, e.y + 8, Math.PI / 2, 150, e.pol || 1);
       }
+    }
+  });
+  enemies.forEach(e => {
+    if (e.d.verval && e.hp > 0 && e.t > e.d.verval && !frozenPlayer) {
+      e.hp = 0; r.s.verval = (r.s.verval || 0) + 1;
+      explode(e.x, e.y, null, false, e.d.kleuren); float(e.x, e.y, 'Vervallen!', '#c6ff4f');
+      const a = spawn('alfa', e.x, e.y, 'recht', 1, true); a.frag = true;
+      for (let k = 0; k < 2; k++) { const b = spawn('beta', e.x, e.y, 'brok', -1, true); b.frag = true; b.vx = (k ? 1 : -1) * 160; b.vy = 120; }
+      ring(e.x, e.y, 8, 100, 0, 0);
     }
   });
   enemies = enemies.filter(e => {
@@ -794,13 +961,27 @@ function stepWorld(dt, frozenPlayer) {
 
   if (boss && !boss.dood) bossStep(dt, frozenPlayer);
 
-  ebullets.forEach(b => { b.x += b.vx * dt; b.y += b.vy * dt; });
+  ebullets.forEach(b => { if (b.draai) { const c = Math.cos(b.draai * dt), sn = Math.sin(b.draai * dt), vx = b.vx * c - b.vy * sn; b.vy = b.vx * sn + b.vy * c; b.vx = vx; } b.x += b.vx * dt; b.y += b.vy * dt; });
   ebullets = ebullets.filter(b => b.y < H + 20 && b.y > -30 && b.x > -20 && b.x < W + 20);
   items.forEach(it => { it.t += dt; it.y += 70 * dt; });
   coins.forEach(c => { c.t += dt; c.x += c.vx * dt; c.y += c.vy * dt; c.vx *= 0.95; c.vy = c.vy * 0.95 + 70 * dt; });
 }
+function dnaRaak(pa, dmg) {
+  const a = Math.min(pa.hp, dmg); pa.hp -= dmg; pa.flash = 0.06; boss.hp -= a; run.s.score += Math.round(a * 4);
+  if (pa.hp <= 0) { burst(pa.x, (pa.y1 + pa.y2) / 2, ['#ff5a52', '#4a7cf0', '#7ddc5a', '#f2c12e'], 16, 150); sfx.boom(); float(pa.x, pa.y1, pa.at ? 'A–T' : 'C–G', '#ffffff'); }
+  else sfx.hit();
+  if (boss.paren.every(q => q.hp <= 0)) { boss.hp = 0; killBoss(); }
+}
 function bossRaak(b) {
   const B = boss;
+  if (B.soort === 'dna') {
+    for (const pa of B.paren) if (pa.hp > 0 && Math.abs(b.x - pa.x) < 9 && b.y > Math.min(pa.y1, pa.y2) - 7 && b.y < Math.max(pa.y1, pa.y2) + 7) { dnaRaak(pa, b.dmg); return true; }
+    return false;
+  }
+  if (B.soort === 'spoel') {
+    if (Math.abs(b.x - B.x) < 80 && Math.abs(b.y - B.y) < 24) { damageBoss(b.dmg, b.w); burst(b.x, b.y, ['#ffffff', '#ffb84a'], 2, 80); return true; }
+    return false;
+  }
   if (B.soort === 'ozon') {
     for (const sh of B.schild) if (sh.hp > 0 && Math.hypot(b.x - sh.x, b.y - sh.y) < 16) { sh.hp -= b.dmg; sh.flash = 0.06; run.s.score += 3; if (sh.hp <= 0) { burst(sh.x, sh.y, ['#ef4b45', '#ffffff'], 12, 140); sfx.boom(); } else sfx.hit(); return true; }
     if (Math.hypot(b.x - B.x, b.y - B.y) < B.def.r) { damageBoss(b.dmg, b.w); burst(b.x, b.y, ['#ffffff', '#9fd8ff'], 2, 80); return true; }
@@ -816,6 +997,8 @@ function bossRaak(b) {
 }
 function bossLaser(amt, bw) {
   const B = boss;
+  if (B.soort === 'dna') { const pa = B.paren.find(q => q.hp > 0 && Math.abs(q.x - P.x) < 9 + bw / 2); if (pa) dnaRaak(pa, amt); return; }
+  if (B.soort === 'spoel') { if (Math.abs(B.x - P.x) < 80 + bw / 2) damageBoss(amt, 'cl'); return; }
   if (B.soort === 'ozon') {
     let laag = null;
     B.schild.forEach(sh => { if (sh.hp > 0 && sh.y > B.y && sh.y < P.y && Math.abs(sh.x - P.x) < 14 + bw / 2 && (!laag || sh.y > laag.y)) laag = sh; });
@@ -828,6 +1011,9 @@ function bossLaser(amt, bw) {
 }
 function bossLijf() {
   const B = boss;
+  if (B.soort === 'dna') return Math.abs(P.y - B.y) < 28 && Math.abs(P.x - B.x) < 120;
+  if (B.soort === 'spoel') return Math.abs(P.x - B.x) < 78 && Math.abs(P.y - B.y) < 24;
+  if (B.soort === 'zwartgat') return Math.hypot(B.x - P.x, B.y - P.y) < 34 || (B.straal > 0 && B.straalAan && Math.abs(P.x - B.x) < 16 && P.y > B.y);
   if (B.soort === 'ozon') return Math.hypot(B.x - P.x, B.y - P.y) < B.def.r || B.schild.some(sh => sh.hp > 0 && Math.hypot(sh.x - P.x, sh.y - P.y) < 13);
   if (B.soort === 'batterij') return Math.abs(B.x - P.x) < 66 && Math.abs(B.y - P.y) < 30;
   return Math.hypot(B.x - P.x, B.y - P.y) < B.def.r * 0.75;
@@ -835,6 +1021,10 @@ function bossLijf() {
 function bossStep(dt, frozen) {
   if (boss.def.eigen === 'ozon') return ozonStep(dt, frozen);
   if (boss.def.eigen === 'batterij') return batterijStep(dt, frozen);
+  if (boss.def.eigen === 'dna') return dnaStep(dt, frozen);
+  if (boss.def.eigen === 'spoel') return spoelStep(dt, frozen);
+  if (boss.def.eigen === 'kern') return kernStep(dt, frozen);
+  if (boss.def.eigen === 'zwartgat') return gatStep(dt, frozen);
   const b = boss, st = run.stand, half = b.hp < b.max / 2;
   b.t += dt; b.flash = Math.max(0, b.flash - dt);
   b.ang += dt * (half ? 0.9 : 0.4);
@@ -890,6 +1080,76 @@ function batterijStep(dt, frozen) {
   if (b.cdB <= 0) { b.cdB = half ? 0.09 : 0.14; if (Math.floor(b.t * 1.5) % 3 !== 2) { const a = Math.PI / 2 + Math.sin(b.t * 3) * 0.9; shoot(pMin.x, pMin.y, a, 170, -1); } }
   if (half && b.cdC <= 0) { b.cdC = 2.2; ring(b.x, b.y, 18, 120, b.t, i => (i % 2 ? 1 : -1)); }
 }
+function dnaStep(dt, frozen) {
+  const b = boss, st = run.stand, half = b.hp < b.max / 2;
+  b.ang += dt * (half ? 2.2 : 1.2);
+  b.paren.forEach(pa => { const f = b.ang + pa.i * 0.55; pa.x = b.x + (pa.i - 5.5) * 20; pa.y1 = b.y + Math.sin(f) * 26; pa.y2 = b.y - Math.sin(f) * 26; pa.diep = Math.cos(f); pa.flash = Math.max(0, pa.flash - dt); });
+  if (intro(dt)) return;
+  b.x = W / 2 + Math.sin(b.t * 0.6) * 40;
+  if (frozen) return;
+  b.paren.forEach(pa => {
+    if (pa.hp <= 0) return;
+    pa.cd -= dt * st.vuur;
+    if (pa.cd <= 0) { pa.cd = (half ? 1.5 : 2.4) + Math.random(); const y = Math.max(pa.y1, pa.y2); aimed(pa.x, y, 150, half ? 2 : 1, 0.2, pa.at ? 1 : -1); }
+  });
+}
+function spoelStep(dt, frozen) {
+  const b = boss, st = run.stand, half = b.hp < b.max / 2;
+  if (intro(dt)) return;
+  b.x = W / 2 + Math.sin(b.t * 0.7) * 70;
+  if (frozen) return;
+  b.schakelT -= dt;
+  if (b.schakelT <= 0) { b.aan = !b.aan; b.schakelT = b.aan ? (half ? 3.5 : 2.8) : 3; if (b.aan) msg = { text: 'Stroom aan: de magneet trekt!', t: 1.2 }; }
+  b.cdA -= dt * st.vuur; b.cdB -= dt * st.vuur;
+  if (b.aan) {
+    if (P.y > b.y + 80) { const k = half ? 85 : 65; P.y = Math.max(b.y + 80, P.y - k * dt); P.x += (b.x - P.x) * 0.5 * dt; }
+    if (b.cdA <= 0) { b.cdA = 0.18; shoot(b.x - 80, b.y, Math.PI / 2 + Math.sin(b.t * 4) * 0.6, 160, 1); shoot(b.x + 80, b.y, Math.PI / 2 - Math.sin(b.t * 4) * 0.6, 160, -1); }
+  } else {
+    if (b.cdA <= 0) { b.cdA = half ? 1.1 : 1.6; ring(b.x, b.y, 16 + (save.stand === 2 ? 4 : 0), 115, b.t, i => (i % 2 ? 1 : -1)); }
+    if (b.cdB <= 0) { b.cdB = 1.2; aimed(b.x, b.y + 20, 210, 3, 0.2, Math.random() < 0.5 ? 1 : -1); }
+  }
+}
+function kernStep(dt, frozen) {
+  const b = boss, st = run.stand;
+  b.ang += dt * (0.5 + b.fase * 0.4);
+  if (intro(dt)) return;
+  b.x = W / 2 + Math.sin(b.t * 0.65) * 85;
+  const f = b.hp > b.max * 2 / 3 ? 0 : b.hp > b.max / 3 ? 1 : 2;
+  if (f !== b.fase) {
+    b.fase = f; b.naam = ['Uranium-238', 'Thorium-234', 'Protactinium-234'][f];
+    msg = { text: f === 1 ? 'Alfaverval! Uranium wordt thorium.' : 'Bètaverval! Thorium wordt protactinium.', t: 2 };
+    rings.push({ x: b.x, y: b.y, t: 0, max: 160, c: '#c6ff4f' }); shake = 0.5; sfx.big();
+    b.deeltjes.length = Math.max(20, b.deeltjes.length - 10);
+  }
+  if (frozen) return;
+  b.cdA -= dt * st.vuur; b.cdB -= dt * st.vuur; b.cdC -= dt * st.vuur;
+  if (b.fase === 0) {
+    if (b.cdA <= 0) { b.cdA = 1.3; aimed(b.x, b.y + 30, 130, 5, 0.22, 1); }
+    if (b.cdB <= 0) { b.cdB = 2.4; ring(b.x, b.y, 12, 90, b.t, 1); }
+  } else if (b.fase === 1) {
+    if (b.cdA <= 0) { b.cdA = 0.07; const a = b.t * 3.1; shoot(b.x, b.y, a, 190, -1); shoot(b.x, b.y, a + Math.PI, 190, -1); }
+    if (b.cdB <= 0) { b.cdB = 2; aimed(b.x, b.y + 30, 140, 3, 0.3, 1); }
+  } else {
+    if (b.cdA <= 0) { b.cdA = 0.9; aimed(b.x, b.y + 30, 300, 1, 0, 0); aimed(b.x, b.y + 30, 300, 2, 0.35, 0); }
+    if (b.cdB <= 0) { b.cdB = 1.4; ring(b.x, b.y, 18, 110, b.t, i => (i % 3 === 0 ? 0 : i % 3 === 1 ? 1 : -1)); }
+  }
+}
+function gatStep(dt, frozen) {
+  const b = boss, st = run.stand, half = b.hp < b.max / 2;
+  b.ang += dt * 1.5;
+  if (intro(dt)) return;
+  b.x = W / 2 + Math.sin(b.t * 0.5) * 60;
+  if (frozen) return;
+  // zwaartekracht trekt aan je
+  const dx = b.x - P.x, dy = b.y - P.y, d = Math.max(40, Math.hypot(dx, dy)), k = Math.min(95, (half ? 14000 : 10000) / d);
+  P.x += dx / d * k * dt; if (P.y > b.y + 70) P.y = Math.max(b.y + 70, P.y + dy / d * k * dt);
+  coins.forEach(c => { const ex = b.x - c.x, ey = b.y - c.y, dd = Math.max(30, Math.hypot(ex, ey)); c.vx += ex / dd * 120 * dt; c.vy += ey / dd * 120 * dt; });
+  b.cdA -= dt * st.vuur; b.cdB -= dt * st.vuur; b.straalT -= dt;
+  if (b.cdA <= 0) { b.cdA = half ? 0.9 : 1.3; const n = 14 + (save.stand === 2 ? 4 : 0); for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2 + b.t; const v = 100; ebullets.push({ x: b.x + Math.cos(a) * 40, y: b.y + Math.sin(a) * 40, vx: Math.cos(a) * v * st.kogel, vy: Math.sin(a) * v * st.kogel, pol: i % 2 ? 1 : -1, draai: half ? 0.9 : 0.6 }); } }
+  if (b.cdB <= 0) { b.cdB = 1.6; aimed(b.x, b.y + 36, 200, 3, 0.18, Math.random() < 0.5 ? 1 : -1); }
+  if (b.straalT <= 0 && !b.straal) { b.straal = 2.2; b.straalAan = false; }
+  if (b.straal) { b.straal -= dt; b.straalAan = b.straal < 1.1; if (b.straal <= 0) { b.straal = 0; b.straalAan = false; b.straalT = half ? 4 : 6; } }
+}
 function stepFx(dt) {
   parts.forEach(p => { p.t += dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vx *= 0.96; p.vy *= 0.96; });
   parts = parts.filter(p => p.t < p.life);
@@ -935,14 +1195,40 @@ const TINT = [
   ['#2b2008', '#0d0a03', '#f2c12e', '#ff6a2c'],
   ['#2a1a10', '#0c0705', '#ff8a3c', '#ffc27a'],
   ['#0d2a52', '#061226', '#4ac0ff', '#9fe8ff'],
-  ['#1a1050', '#080418', '#8a6cff', '#4ac0ff']
+  ['#1a1050', '#080418', '#8a6cff', '#4ac0ff'],
+  ['#4a0a14', '#1a0306', '#ff3b3b', '#ff8a6a'],
+  ['#06281c', '#020c08', '#2cff9a', '#ffd84a'],
+  ['#101812', '#040705', '#c6ff4f', '#7fd4ff'],
+  ['#05050f', '#000000', '#6a4cff', '#ff6ab0']
 ];
+const bloedcellen = Array.from({ length: 14 }, () => ({ x: Math.random() * W, y: Math.random() * H, z: 0.4 + Math.random() * 0.6, a: Math.random() * 6 }));
+const sporen = Array.from({ length: 8 }, () => ({ x: Math.random() * W, y: Math.random() * H, r: 40 + Math.random() * 120, a: Math.random() * 6, t: Math.random() * 3 }));
 const wolken = Array.from({ length: 9 }, () => ({ x: Math.random() * W, y: Math.random() * H, r: 30 + Math.random() * 50, z: 0.3 + Math.random() * 0.7 }));
 function background(g) {
   const L = run ? run.L : LEVEL[0], w = WERELD[L.wereld - 1], tint = TINT[L.tint || 0];
   const speed = scherm === 'spel' ? 1 : 0.4;
   if (retro) {
     g.fillStyle = w.achtergrond === 'lucht' ? '#1d2b53' : '#000000'; g.fillRect(0, 0, W, H);
+    if (w.achtergrond === 'bloed') {
+      g.fillStyle = '#7e2553'; g.fillRect(0, 0, 14, H); g.fillRect(W - 14, 0, 14, H);
+      bloedcellen.forEach(c => { const y = Math.round(((c.y + T * 70 * c.z * speed) % (H + 40) - 20) / 2) * 2; g.fillStyle = c.z > 0.7 ? '#ff004d' : '#7e2553'; g.fillRect(Math.round(c.x / 2) * 2 - 6, y - 4, 12, 8); g.fillStyle = '#7e2553'; g.fillRect(Math.round(c.x / 2) * 2 - 2, y - 2, 4, 4); });
+      return;
+    }
+    if (w.achtergrond === 'circuit') {
+      g.fillStyle = '#008751';
+      for (let x = 30; x < W; x += 60) g.fillRect(x, 0, 2, H);
+      const o = (T * 40 * speed) % 80; for (let y = -80 + o; y < H; y += 80) g.fillRect(0, Math.round(y / 2) * 2, W, 2);
+      dust.forEach((d, i) => { g.fillStyle = '#ffec27'; g.fillRect(30 + (i % 6) * 60 - 1, Math.round(((d.y + T * 150 * d.z) % H) / 2) * 2, 4, 4); });
+      return;
+    }
+    if (w.achtergrond === 'nevelvat') {
+      sporen.forEach(sp => { const k = ((T + sp.t) % 3) / 3; g.fillStyle = k < 0.5 ? '#c2c3c7' : '#5f574f'; for (let i = 0; i < 12; i++) { const a = sp.a + i * 0.08; g.fillRect(Math.round((sp.x + Math.cos(a) * sp.r * i / 12) / 2) * 2, Math.round((sp.y + Math.sin(a) * sp.r * i / 12) / 2) * 2, 2, 2); } });
+      return;
+    }
+    if (w.achtergrond === 'ruimte') {
+      dust.forEach(d => { g.fillStyle = d.z > 0.8 ? '#fff1e8' : d.z > 0.5 ? '#c2c3c7' : '#5f574f'; g.fillRect(Math.round(d.x / 2) * 2, Math.round(((d.y + T * 30 * d.z * speed) % H) / 2) * 2, 2, 2); });
+      return;
+    }
     if (w.achtergrond === 'metaal') {
       const o = (T * 30 * speed) % 40;
       for (let y = -40 + o; y < H; y += 40) for (let x = 20; x < W; x += 40) { g.fillStyle = '#5f574f'; g.fillRect(x - 4, Math.round(y / 2) * 2 - 4, 8, 8); g.fillStyle = '#ab5236'; g.fillRect(x - 2, Math.round(y / 2) * 2 - 2, 4, 4); }
@@ -965,6 +1251,43 @@ function background(g) {
   const gr = g.createLinearGradient(0, 0, 0, H);
   gr.addColorStop(0, tint[0]); gr.addColorStop(1, tint[1]);
   g.fillStyle = gr; g.fillRect(0, 0, W, H);
+  if (w.achtergrond === 'bloed') {
+    glow(g, W * 0.5, H * 0.4, 300, tint[2], 0.12);
+    const wand = (x0, dir) => { g.fillStyle = 'rgba(120,20,30,0.65)'; g.beginPath(); g.moveTo(x0, 0); for (let y = 0; y <= H; y += 20) g.lineTo(x0 + dir * (16 + Math.sin((y + T * 70 * speed) / 40) * 6), y); g.lineTo(x0, H); g.fill(); };
+    wand(0, 1); wand(W, -1);
+    bloedcellen.forEach(c => {
+      const y = (c.y + T * 70 * c.z * speed) % (H + 40) - 20; c.a += 0.005;
+      g.save(); g.translate(c.x, y); g.rotate(c.a); g.globalAlpha = 0.15 + c.z * 0.25;
+      g.fillStyle = '#d8283a'; g.beginPath(); g.ellipse(0, 0, 13 * c.z, 8 * c.z, 0, 0, 7); g.fill();
+      g.fillStyle = '#8a0f1e'; g.beginPath(); g.ellipse(0, 0, 6 * c.z, 3.5 * c.z, 0, 0, 7); g.fill();
+      g.restore();
+    });
+    return;
+  }
+  if (w.achtergrond === 'circuit') {
+    g.strokeStyle = 'rgba(44,255,154,0.12)'; g.lineWidth = 2;
+    const o = (T * 40 * speed) % 80;
+    for (let x = 30; x < W; x += 60) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, H); g.stroke(); }
+    for (let y = -80 + o; y < H; y += 80) { g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); g.fillStyle = 'rgba(44,255,154,0.2)'; for (let x = 30; x < W; x += 60) { g.beginPath(); g.arc(x, y, 3, 0, 7); g.fill(); } }
+    dust.forEach((d, i) => { const x = 30 + (i % 6) * 60, y = (d.y + T * 150 * d.z) % H; glow(g, x, y, 8, '#ffd84a', 0.6 * d.z); });
+    return;
+  }
+  if (w.achtergrond === 'nevelvat') {
+    glow(g, W * 0.5, H * 0.5, 300, tint[2], 0.06);
+    sporen.forEach(sp => {
+      sp.t += 0.004; const k = (sp.t % 3) / 3;
+      if (k < 0.02) { sp.x = Math.random() * W; sp.y = Math.random() * H; sp.a = Math.random() * 6; sp.r = 40 + Math.random() * 120; }
+      g.strokeStyle = `rgba(220,235,220,${0.35 * (1 - k)})`; g.lineWidth = 1.2; g.beginPath();
+      for (let i = 0; i <= 20; i++) { const a = sp.a + i * 0.05 * (sp.r > 100 ? 0.3 : 1), x = sp.x + Math.cos(a) * sp.r * i / 20, y = sp.y + Math.sin(a) * sp.r * i / 20; i ? g.lineTo(x, y) : g.moveTo(x, y); }
+      g.stroke();
+    });
+    return;
+  }
+  if (w.achtergrond === 'ruimte') {
+    glow(g, W * 0.3, H * 0.3, 260, tint[2], 0.14); glow(g, W * 0.75, H * 0.65, 240, tint[3], 0.1);
+    dust.forEach(d => { const y = (d.y + T * 30 * d.z * speed) % H; g.fillStyle = `rgba(255,255,255,${0.25 + d.z * 0.7})`; g.beginPath(); g.arc(d.x, y, d.z * 1.4, 0, 7); g.fill(); });
+    return;
+  }
   if (w.achtergrond === 'metaal') {
     const o = (T * 30 * speed) % 40;
     for (let y = -40 + o; y < H + 20; y += 40) for (let x = 20; x < W; x += 40) {
@@ -1072,7 +1395,7 @@ function drawPlayfield(g) {
   if (run) run.wacht.forEach(w => pijl(g, w));
   enemies.forEach(e => {
     if (e.pol) glow(g, e.x, e.y, e.r * 2.3, e.pol > 0 ? POS : NEG, 0.16);
-    molecule(g, MOL[e.d.mol], e.x, e.y, e.ang, e.frag ? 0.9 : 1, e.flash);
+    tekenVijand(g, e, e.frag ? 0.9 : 1);
     if (e.pol && !e.frag) badge(g, e.x + e.r * 0.75, e.y - e.r * 0.75, e.pol, 5);
   });
   if (boss) {
@@ -1084,6 +1407,10 @@ function drawPlayfield(g) {
         if (!retro) { g.strokeStyle = 'rgba(74,192,255,0.25)'; g.lineWidth = 2; g.beginPath(); g.arc(b.x, b.y, 72, 0, 7); g.stroke(); }
         b.schild.forEach(sh => { if (sh.hp > 0) { ball(g, sh.x, sh.y, 11, 'O'); if (sh.flash > 0) { g.fillStyle = '#ffffff'; g.beginPath(); g.arc(sh.x, sh.y, 11, 0, 7); g.fill(); } badge(g, sh.x + 8, sh.y - 8, sh.i % 2 ? 1 : -1, 4); } });
       } else if (b.def.eigen === 'batterij') drawBatterij(g, b);
+      else if (b.def.eigen === 'dna') drawDna(g, b);
+      else if (b.def.eigen === 'spoel') drawSpoel(g, b);
+      else if (b.def.eigen === 'kern') drawKern(g, b);
+      else if (b.def.eigen === 'zwartgat') drawGat(g, b);
       else molecule(g, MOL[b.def.mol], b.x, b.y, b.ang, b.def.s, b.flash);
     }
   }
@@ -1136,6 +1463,67 @@ function drawPlayfield(g) {
   if (flashBom > 0 && !reduce) { g.fillStyle = retro ? '#fff1e8' : `rgba(220,255,190,${flashBom * 0.6})`; if (!retro || flashBom > 0.5) g.fillRect(0, 0, W, H); }
 }
 
+function drawDna(g, b) {
+  const lijst = b.paren.slice().sort((p, q) => p.diep - q.diep);
+  // strengen
+  ['y1', 'y2'].forEach((k, n) => {
+    g.strokeStyle = retro ? (n ? RC.blauw : RC.rood) : (n ? 'rgba(120,160,255,0.9)' : 'rgba(255,120,120,0.9)'); g.lineWidth = 4; g.beginPath();
+    b.paren.forEach((pa, i) => i ? g.lineTo(pa.x, pa[k]) : g.moveTo(pa.x - 10, pa[k]));
+    g.stroke();
+  });
+  lijst.forEach(pa => {
+    if (pa.hp <= 0) return;
+    const c1 = pa.at ? (retro ? RC.rood : '#ff5a52') : (retro ? RC.groen : '#7ddc5a'), c2 = pa.at ? (retro ? RC.blauw : '#4a7cf0') : (retro ? RC.geel : '#f2c12e');
+    const m = (pa.y1 + pa.y2) / 2;
+    g.lineWidth = 5; g.strokeStyle = c1; g.beginPath(); g.moveTo(pa.x, pa.y1); g.lineTo(pa.x, m); g.stroke();
+    g.strokeStyle = c2; g.beginPath(); g.moveTo(pa.x, m); g.lineTo(pa.x, pa.y2); g.stroke();
+    if (pa.flash > 0) { g.strokeStyle = '#ffffff'; g.beginPath(); g.moveTo(pa.x, pa.y1); g.lineTo(pa.x, pa.y2); g.stroke(); }
+    glow(g, pa.x, m, 10, pa.at ? POS : NEG, 0.4);
+  });
+  b.paren.forEach(pa => { ball(g, pa.x, pa.y1, 4, 'O'); ball(g, pa.x, pa.y2, 4, 'N'); });
+}
+function drawSpoel(g, b) {
+  if (b.aan) {
+    g.strokeStyle = retro ? RC.oranje : 'rgba(255,184,74,0.35)'; g.lineWidth = 1.5;
+    for (let i = 1; i <= 4; i++) { g.beginPath(); g.ellipse(b.x, b.y, 80 + i * 10, 22 + i * 22, 0, 0, 7); g.stroke(); }
+    glow(g, b.x, b.y, 120, '#ff8a3c', 0.3);
+  }
+  g.fillStyle = retro ? RC.grijs : '#8b97ad'; g.fillRect(b.x - 90, b.y - 10, 180, 20);
+  for (let i = -70; i <= 70; i += 7) {
+    if (retro) { g.fillStyle = RC.oranje; g.fillRect(b.x + i - 2, b.y - 19, 4, 38); }
+    else { const gr = g.createLinearGradient(b.x + i - 3, 0, b.x + i + 3, 0); gr.addColorStop(0, '#6e3a12'); gr.addColorStop(0.5, '#ffb066'); gr.addColorStop(1, '#6e3a12'); g.fillStyle = gr; g.beginPath(); g.roundRect(b.x + i - 3, b.y - 19, 6, 38, 3); g.fill(); }
+  }
+  if (b.flash > 0) { g.fillStyle = 'rgba(255,255,255,0.7)'; g.fillRect(b.x - 90, b.y - 19, 180, 38); }
+  label(g, 'N', b.x - 82, b.y + 1, 13, '#ffffff', 'center', 800); label(g, 'Z', b.x + 82, b.y + 1, 13, '#ffffff', 'center', 800);
+  if (b.aan) label(g, 'AAN', b.x, b.y - 32, 11, '#ffd84a', 'center', 800);
+}
+function drawKern(g, b) {
+  glow(g, b.x, b.y, 110, '#c6ff4f', 0.25 + b.fase * 0.1);
+  const n = b.deeltjes.length, sc = Math.sqrt(n / 46);
+  b.deeltjes.forEach(d => {
+    const a = d.a + b.ang * (d.r > 20 ? 1 : -1), x = b.x + Math.cos(a) * d.r * sc, y = b.y + Math.sin(a) * d.r * sc;
+    vul(g, x, y, 6, d.p ? '#ff5a52' : '#aab4c4', '#1b2030'); if (retro) g.fillStyle = d.p ? RC.rood : RC.grijs;
+    g.beginPath(); g.arc(x, y, 6, 0, 7); g.fill();
+  });
+  if (b.flash > 0) { g.fillStyle = 'rgba(255,255,255,0.6)'; g.beginPath(); g.arc(b.x, b.y, 40 * sc, 0, 7); g.fill(); }
+}
+function drawGat(g, b) {
+  if (b.straal) {
+    const aan = b.straalAan;
+    if (retro) { g.fillStyle = aan ? RC.wit : RC.donker; g.fillRect(b.x - (aan ? 14 : 2), b.y, aan ? 28 : 4, H); }
+    else { g.fillStyle = aan ? 'rgba(220,200,255,0.75)' : 'rgba(255,255,255,0.18)'; g.fillRect(b.x - (aan ? 14 : 2), b.y, aan ? 28 : 4, H); if (aan) glow(g, b.x, b.y + 200, 120, '#a88cff', 0.4); }
+  }
+  glow(g, b.x, b.y, 120, '#ff9a3c', 0.35);
+  g.save(); g.translate(b.x, b.y);
+  for (let i = 0; i < 3; i++) {
+    g.strokeStyle = retro ? [RC.oranje, RC.geel, RC.wit][i] : ['rgba(255,140,50,0.8)', 'rgba(255,210,120,0.7)', 'rgba(255,255,230,0.6)'][i];
+    g.lineWidth = retro ? 3 : 6 - i * 1.5; g.beginPath(); g.ellipse(0, 0, 70 - i * 12, 16 - i * 3, -0.25, b.ang + i, b.ang + i + Math.PI * 1.6); g.stroke();
+  }
+  g.fillStyle = '#000000'; g.beginPath(); g.arc(0, 0, 30, 0, 7); g.fill();
+  g.strokeStyle = retro ? RC.geel : 'rgba(255,230,180,0.9)'; g.lineWidth = 2; g.beginPath(); g.arc(0, 0, 31, 0, 7); g.stroke();
+  if (b.flash > 0) { g.strokeStyle = '#ffffff'; g.lineWidth = 4; g.beginPath(); g.arc(0, 0, 32, 0, 7); g.stroke(); }
+  g.restore();
+}
 function drawBatterij(g, b) {
   g.save(); g.translate(b.x, b.y); g.rotate(b.rot);
   const w = 132, h = 52;
@@ -1241,7 +1629,7 @@ function hudSpel(g) {
   }
   if (boss && !boss.dood && boss.y > -40) {
     const w = W - 40, k = Math.max(0, boss.hp / boss.max);
-    label(g, `${boss.def.naam}  ${boss.def.formule}`, W / 2, 62, 12, '#ffd0dc', 'center', 700);
+    label(g, `${boss.naam || boss.def.naam}  ${boss.def.formule}`.trim(), W / 2, 62, 12, '#ffd0dc', 'center', 700);
     g.fillStyle = retro ? '#1d2b53' : 'rgba(255,255,255,0.12)'; g.fillRect(20, 72, w, 6);
     g.fillStyle = retro ? '#ff004d' : '#ff4f7a'; g.fillRect(20, 72, w * k, 6);
   }
@@ -1309,7 +1697,7 @@ function schermKaart(g) {
   for (let i = 0; i < pag; i++) { g.fillStyle = i === kaartPagina ? '#7fe3ff' : (retro ? '#5f574f' : 'rgba(255,255,255,0.25)'); g.beginPath(); g.arc(W / 2 - (pag - 1) * 9 + i * 18, 382, 4, 0, 7); g.fill(); }
   btn(g, 20, 400, 150, 44, '< Vorige', kaartPagina > 0 ? () => { kaartPagina--; } : null, { uit: kaartPagina === 0, sz: 14 });
   btn(g, 190, 400, 150, 44, 'Volgende >', kaartPagina < pag - 1 ? () => { kaartPagina++; } : null, { uit: kaartPagina >= pag - 1, sz: 14 });
-  if (kaartPagina >= 2) para(g, 'Deze werelden bouwen we nog. Speel intussen de uitdaging van de dag!', W / 2, 470, W - 60, 12, '#8fa0c4', 18);
+
   btn(g, 20, H - 62, 120, 44, 'Terug', () => { scherm = 'titel'; });
   const firstOpen = LEVEL.findIndex((L, i) => (i === 0 || save.klaar[LEVEL[i - 1].id]) && !save.klaar[L.id]);
   primary = () => startLevel(firstOpen >= 0 ? firstOpen : 0); back = () => { scherm = 'titel'; };
@@ -1374,20 +1762,36 @@ function schermWerkplaats(g) {
   btn(g, 20, H - 62, 120, 44, 'Terug', () => { scherm = 'titel'; });
   primary = null; back = () => { scherm = 'titel'; };
 }
+function boekIcoon(g, b, x, y, klein) {
+  const k = klein ? 1 : 2.2;
+  g.save(); g.translate(x, y); g.scale(klein ? 1 : 1, klein ? 1 : 1);
+  const nep = { x: 0, y: 0, ang: T * 0.6, t: T, flash: 0, vx: 0, vy: 60, rot: 0, aan: true, fase: 0, straal: 0 };
+  if (ENEMY[b.id] && ENEMY[b.id].teken) { g.scale(k * (klein ? 0.9 : 1), k * (klein ? 0.9 : 1)); TEKEN[ENEMY[b.id].teken](g, Object.assign(nep, { d: ENEMY[b.id] })); }
+  else if (b.id === 'batterij') { g.scale(klein ? 0.42 : 1, klein ? 0.42 : 1); drawBatterij(g, nep); }
+  else if (b.id === 'dna') { g.scale(klein ? 0.22 : 0.9, klein ? 0.5 : 1.2); nep.paren = Array.from({ length: 12 }, (_, i) => { const f = T + i * 0.55; return { i, hp: 1, x: (i - 5.5) * 20, y1: Math.sin(f) * 26, y2: -Math.sin(f) * 26, diep: Math.cos(f), flash: 0, at: i % 3 !== 1 }; }); drawDna(g, nep); }
+  else if (b.id === 'spoel') { g.scale(klein ? 0.3 : 1, klein ? 0.5 : 1); drawSpoel(g, nep); }
+  else if (b.id === 'kern') { g.scale(klein ? 0.55 : 1.3, klein ? 0.55 : 1.3); nep.ang = T * 0.5; nep.deeltjes = Array.from({ length: 46 }, (_, i) => ({ a: i * 2.39996, r: Math.sqrt(i / 46) * 40, p: i % 2 })); drawKern(g, nep); }
+  else if (b.id === 'zwartgat') { g.scale(klein ? 0.38 : 1.1, klein ? 0.38 : 1.1); nep.ang = T * 1.5; drawGat(g, nep); }
+  else { const m = MOL[b.baas ? BOSS[b.id].mol : b.id];
+    const sc = klein ? (b.id === 'c6h6' || b.id === 'h2so4' ? 0.45 : b.baas ? 0.8 : (b.id === 'rooster' || b.id === 'fe2o3' || b.id === 'cfk' ? 0.6 : 0.75)) : (b.id === 'c6h6' || b.id === 'h2so4' ? 1.1 : b.baas ? 1.6 : 2);
+    molecule(g, m, 0, 0, T * 0.6, sc, 0); }
+  g.restore();
+}
 function schermBoek(g) {
   dim(g, 0.6);
   header(g, 'Molecuulboek');
   const n = BOEK.filter(b => save.boek[b.id]).length;
   label(g, `${n} van ${BOEK.length} gevonden`, W / 2, 92, 12, '#8fa0c4', 'center', 500);
-  BOEK.forEach((b, i) => {
+  const PER = 20, pag = Math.ceil(BOEK.length / PER);
+  BOEK.slice(boekPagina * PER, boekPagina * PER + PER).forEach((b, i) => {
     const col = i % 5, row = Math.floor(i / 5), x = 12 + col * 68, y = 104 + row * 92, has = save.boek[b.id];
     btn(g, x, y, 64, 86, '', has ? () => { boekKeuze = b; } : null, { uit: !has });
-    if (has) {
-      if (b.id === 'batterij') { g.save(); g.translate(x + 32, y + 36); g.scale(0.45, 0.45); drawBatterij(g, { x: 0, y: 0, rot: 0, flash: 0 }); g.restore(); }
-      else molecule(g, MOL[b.baas ? BOSS[b.id].mol : b.id], x + 32, y + 36, T * 0.6 + i, b.id === 'c6h6' || b.id === 'h2so4' ? 0.45 : b.baas ? 0.8 : (b.id === 'rooster' || b.id === 'fe2o3' || b.id === 'cfk' ? 0.6 : 0.75), 0);
-      label(g, b.formule, x + 32, y + 74, 11, '#ffffff', 'center', 700);
-    } else label(g, '?', x + 32, y + 42, 24, '#3b4660', 'center', 700);
+    if (has) { boekIcoon(g, b, x + 32, y + 36, true); label(g, b.formule, x + 32, y + 74, 10, '#ffffff', 'center', 700); }
+    else label(g, '?', x + 32, y + 42, 24, '#3b4660', 'center', 700);
   });
+  btn(g, 150, H - 62, 92, 44, '<', boekPagina > 0 ? () => { boekPagina--; } : null, { uit: boekPagina === 0, sz: 16 });
+  btn(g, 248, H - 62, 92, 44, '>', boekPagina < pag - 1 ? () => { boekPagina++; } : null, { uit: boekPagina >= pag - 1, sz: 16 });
+  label(g, `${boekPagina + 1}/${pag}`, 195, H - 74, 10, '#8fa0c4', 'center', 600);
   btn(g, 20, H - 62, 120, 44, 'Terug', () => { scherm = 'titel'; });
   primary = null; back = () => { scherm = 'titel'; };
   if (boekKeuze) {
@@ -1397,8 +1801,7 @@ function schermBoek(g) {
     const x = 20, y = 110, w = W - 40, h = 400;
     g.fillStyle = retro ? '#000000' : 'rgba(12,20,40,0.96)'; g.strokeStyle = retro ? '#29adff' : 'rgba(127,227,255,0.5)'; g.lineWidth = 1.5;
     if (retro) { g.fillRect(x, y, w, h); g.strokeRect(x, y, w, h); } else { g.beginPath(); g.roundRect(x, y, w, h, 16); g.fill(); g.stroke(); }
-    if (b.id === 'batterij') drawBatterij(g, { x: W / 2, y: y + 90, rot: 0, flash: 0 });
-    else molecule(g, MOL[b.baas ? BOSS[b.id].mol : b.id], W / 2, y + 90, T * 0.5, b.id === 'c6h6' || b.id === 'h2so4' ? 1.1 : b.baas ? 1.6 : 2, 0);
+    boekIcoon(g, b, W / 2, y + 90, false);
     label(g, b.naam, W / 2, y + 180, 22, '#7fe3ff');
     label(g, b.formule, W / 2, y + 208, 16, '#ffffff', 'center', 700);
     para(g, b.weetje, W / 2, y + 240, w - 30, 13, '#dbe4f7', 19);
