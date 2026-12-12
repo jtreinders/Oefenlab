@@ -35,6 +35,8 @@ $('#terug-lab').textContent = '← ' + lab.terug[1];
 $('#intro').textContent = 'Hier zijn geen opgaven en geen score. ' + lab.intro;
 $('#onderzoek').textContent = lab.vraag;
 $('#model').textContent = lab.model;
+$('#drie-niveaus').innerHTML = ['Macroscopisch', 'Microscopisch', 'Symbolisch'].map((naam, i) =>
+  `<div><dt>${naam}</dt><dd>${lab.niveaus[i]}</dd></div>`).join('');
 $('#bronnen').innerHTML = lab.bronnen.map(([naam, url]) => `<li><a href="${url}">${naam}</a></li>`).join('');
 $('#werkpakket').innerHTML = Object.entries(LABS).map(([key, l]) =>
   `<option value="${key}" ${key === id ? 'selected' : ''}>${l.titel}</option>`).join('');

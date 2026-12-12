@@ -13,6 +13,11 @@ export const amfolyten = {
   intro: 'Onderzoek welk aminozuur naar welke elektrode zou bewegen. Vergelijk glycine met aminozuren die een extra zuurgroep of aminogroep hebben.',
   bronnen: [['IUPAC Gold Book · isoelectric point', 'https://goldbook.iupac.org/terms/view/I03275'],
     ['Amfolyten · water, fosfaat en koolzuur', '../amfolyten/'], ['Buffers · fosfaat en zuur-baseparen', '../buffers/']],
+  niveaus: [
+    'Bij elektroforese kun je zien welke kant een band op schuift.',
+    'De omgeving bepaalt welke protoneringstoestanden aanwezig zijn.',
+    'Het teken van Σ αᵢzᵢ bepaalt de richting. Bij pI is die som nul.',
+  ],
   model: 'Ideale concentraties bij 25 °C. De referentie-pKz-waarden staan bij de grafiek. De structuren tonen de overwegende protonverdeling per nettolading. De fracties tellen alle vormen met die lading samen. Controleer afronding tegen je eigen BINAS-editie.',
   vraag: 'Onderzoek of er een pH bestaat waarbij lysine en glutaminezuur allebei hoofdzakelijk als zwitterion voorkomen. Vergelijk ook hun gemiddelde nettolading bij pH 7.',
   invoer: [keuze('stof', 'Aminozuur', aminoKeuzes), schuif('x', 'pH van de omgeving', 0, 14, 0.01, 7),
@@ -69,6 +74,11 @@ export const titreren = {
   intro: 'Laat virtuele druppels vallen, volg de pH en vergelijk sterke, zwakke en meerwaardige stelsels.',
   bronnen: [['Titreerlab · buret aflezen en indicatoren', '../titreerlab.html'], ['Buffers · titratiepracticum', '../buffers/titreren.html'],
     ['OpenStax · Acid-Base Titrations', 'https://openstax.org/books/chemistry-2e/pages/14-7-acid-base-titrations']],
+  niveaus: [
+    'De buret geeft een volume en de oplossing kan van kleur veranderen.',
+    'Zuur- en basedeeltjes dragen protonen over in de kolf.',
+    'Uit de reactievergelijking volgt hoeveel mol titrant hoort bij één mol beginstof.',
+  ],
   model: '25 °C, ideaal en direct gemengd. Beginvolume 20,0 mL. Natronloog en zoutzuur in de buret zijn 0,100 mol/L. Het volume in de grafiek is toegevoegd volume. Streepjes markeren stoichiometrische equivalenties, ook bij een kleine of onzichtbare pH-sprong. Indicatorinterpolatie is schematisch.',
   vraag: 'Meet vlak voor en na elk equivalentiepunt van fosforzuur. Vergelijk het verschil in pH en onderbouw voor welk punt fenolftaleïne het best past.',
   invoer: [keuze('soort', 'Titratie', titratieKeuzes), keuze('ind', 'Indicator', indicatorKeuzes, 'bb'),
@@ -129,6 +139,11 @@ export const oplosbaarheid = {
   intro: 'Verander de pH of voeg een gemeenschappelijk ion toe. Volg welk zout uit de oplossing verdwijnt.',
   bronnen: [['Evenwicht · rekenopgaven met Ks', '../evenwicht/'],
     ['OpenStax · Precipitation and Dissolution', 'https://openstax.org/books/chemistry-2e/pages/15-1-precipitation-and-dissolution']],
+  niveaus: [
+    'Een neerslag kan de oplossing troebel maken en bezinken.',
+    'Opgeloste ionen kunnen samen een vast ionrooster vormen.',
+    'Vergelijk het ionenproduct Q met het oplosbaarheidsproduct Ks.',
+  ],
   model: 'Ideale concentraties bij 25 °C. Waarden gelden na mengen, bij vast eindvolume. De pH staat vast door een denkbeeldige buffer. Er is geen CO₂-uitwisseling, complexvorming of ander vast zout. Ioonpunten zijn een afgeronde weergave van de fractie per metaal, geen absolute deeltjestelling. Zilver- en loodzouten worden alleen virtueel gebruikt.',
   vraag: 'Vind bij 1,00 mmol/L van elk metaal een chloridegebied waarin minstens 99% van het zilver neerslaat terwijl lood volledig opgelost blijft.',
   logMeting: ['Proef', 'pH', 'Vrij anion (mmol/L)', 'Opgelost metaal (mmol/L)'],
@@ -158,8 +173,8 @@ export const oplosbaarheid = {
         groepen.map(([ion, , opgelost]) => ion + ' ' + fmt(opgelost * 1000)).join(' · ')],
       waarden: [['Vrij anion', concentratie(mix ? gekozen.vrij : gekozen.vrijAnion)],
         ...groepen.map(([, vast, vrij]) => [vast + ' neergeslagen', neergeslagen(vrij)]),
-        ...(!mix ? [['Ks van ' + z.f, fmt(z.Ks)], ['Q vóór neerslag / Ks', fmt(een.q / z.Ks)]]
-          : [['Ks AgCl / PbCl₂', fmt(zout('AgCl').Ks) + ' / ' + fmt(zout('PbCl₂').Ks)]])],
+        ...(!mix ? [['Ks van ' + z.f, fmt(z.Ks, 2)], ['Q vóór neerslag / Ks', fmt(een.q / z.Ks)]]
+          : [['Ks AgCl / PbCl₂', fmt(zout('AgCl').Ks, 2) + ' / ' + fmt(zout('PbCl₂').Ks, 2)]])],
       tekst: mix ? 'AgCl(s) ⇌ Ag⁺(aq) + Cl⁻(aq)  ·  PbCl₂(s) ⇌ Pb²⁺(aq) + 2 Cl⁻(aq)'
         : carbonaat ? 'CaCO₃(s) ⇌ Ca²⁺(aq) + CO₃²⁻(aq)' : 'PbCl₂(s) ⇌ Pb²⁺(aq) + 2 Cl⁻(aq)',
       grafiek: carbonaat

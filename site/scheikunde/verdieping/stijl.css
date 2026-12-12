@@ -101,3 +101,6 @@
 .stapkeuze { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 12px; }
 .stapkeuze .btn { min-width: 44px; padding-inline: 8px; }
 .stapkeuze .btn[aria-pressed="true"] { border-color: var(--vak); background: var(--vak-soft); }
+
+#drie-niveaus dt { font-weight: 700; }
+#drie-niveaus dd { margin: 0 0 10px; }

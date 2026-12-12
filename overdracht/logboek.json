@@ -5965,5 +5965,27 @@
       "biologie/ademhaling/temperatuurregeling.html",
       "biologie/ademhaling/temperatuur-model.mjs"
     ]
+  },
+  {
+    "id": "scheikunde-inhoudelijke-verdieping",
+    "publicatiedatum": null,
+    "titel": "Tien nieuwe onderzoeksproeven bij Scheikunde",
+    "omschrijving": "Vergelijk titratiecurven, onderzoek neerslag en herken stoffen met spectra. Oefen ook met aminozuren, polymeerketens, remming en Gibbsenergie.",
+    "vak": "scheikunde",
+    "lab": null,
+    "onderdeel": "Scheikunde verdiepen",
+    "url": "scheikunde/verdieping/",
+    "type": "verbeterd",
+    "prs": [
+      1315
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/verdieping/index.html",
+      "scheikunde/verdieping/zuur-en-zout.js",
+      "scheikunde/verdieping/organisch.js",
+      "scheikunde/verdieping/meten-en-rekenen.js"
+    ]
   }
 ]

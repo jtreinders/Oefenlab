@@ -12,7 +12,7 @@ function nulpunt(rest, laag, hoog) {
 }
 
 export const AMINOZUREN = {
-  glycine: { naam: 'Glycine', ...STELSELS.glycine,
+  glycine: { ...STELSELS.glycine, naam: 'Glycine',
     structuren: ['⁺H₃N–CH₂–COOH', '⁺H₃N–CH₂–COO⁻', 'H₂N–CH₂–COO⁻'] },
   glutamaat: { naam: 'Glutaminezuur', pKas: [2.19, 4.25, 9.67], ladingen: [1, 0, -1, -2],
     structuren: ['⁺H₃N–CH(COOH)–CH₂–CH₂–COOH', '⁺H₃N–CH(COO⁻)–CH₂–CH₂–COOH',
