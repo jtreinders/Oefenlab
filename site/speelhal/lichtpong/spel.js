@@ -9,7 +9,7 @@
   const c = document.getElementById('c'), g = c.getContext('2d');
   const $ = id => document.getElementById(id);
   const OPSLAG = 'lichtpong_voortgang';
-  const vg = Object.assign({ level: 0, open: 1, sterren: {}, modus: 1 }, SH.lees(OPSLAG, {}));
+  const vg = Object.assign({ level: 0, open: 1, sterren: {}, modus: 1, rustig: false }, SH.lees(OPSLAG, {}));
   const bewaarVg = () => SH.bewaar(OPSLAG, vg);
   const graden = r => Math.round(r * 180 / Math.PI);
 
@@ -35,7 +35,7 @@
     const hoek = (Math.random() - 0.5) * 0.9;
     // in level 3 start de straal in de lucht naast het glas (niet erin), zodat de eerste breking klopt
     const x0 = S.L.glas ? (richting > 0 ? GLAS.x2 + 14 : GLAS.x1 - 14) : W / 2;
-    S.straal = { x: x0, y: (BOVEN + ONDER) / 2, dx: Math.cos(hoek) * richting, dy: Math.sin(hoek), v: 360, inGlas: false };
+    S.straal = { x: x0, y: (BOVEN + ONDER) / 2, dx: Math.cos(hoek) * richting, dy: Math.sin(hoek), v: vg.rustig ? 240 : 360, inGlas: false };
     S.spoor = [{ x: S.straal.x, y: S.straal.y }]; S.wacht = 1;
   }
   /* Uiteinden van een spiegel: hij draait om zijn midden; a = 0 is rechtop. */
@@ -97,7 +97,7 @@
         if (hit && st.dx * m.kant < 0) {
           const tx = Math.sin(m.a), ty = Math.cos(m.a);
           kaats(st, ty, -tx, hit.x, hit.y); st.x = hit.x + st.dx; st.y = hit.y + st.dy;
-          st.v = Math.min(900, st.v * 1.05); S.wissels++;
+          st.v = Math.min(vg.rustig ? 420 : 900, st.v * (vg.rustig ? 1.02 : 1.05)); S.wissels++;
           return;
         }
       }
@@ -146,7 +146,7 @@
   function computer(dt) {
     const m = S.rechts, st = S.straal, komt = st.dx > 0;
     const doelY = komt ? st.y + st.dy / Math.max(0.2, st.dx) * (m.x - st.x) * 0.6 : (BOVEN + ONDER) / 2;
-    const fout = 18 + S.i * -4;
+    const fout = vg.rustig ? 60 : 18 + S.i * -4;
     m.y += Math.max(-300 * dt, Math.min(300 * dt, (doelY + Math.sin(S.t) * fout) - m.y));
     m.y = Math.max(BOVEN + LENGTE / 2 - 20, Math.min(ONDER - LENGTE / 2 + 20, m.y));
     m.a += ((Math.sin(S.t * 0.7) * 0.25) - m.a) * dt;
@@ -235,7 +235,7 @@
     let titel, tekstE, sterren = 0, score = 0;
     if (vg.modus === 2) { titel = (jijWint ? 'SPELER 1' : 'SPELER 2') + ' WINT!'; tekstE = `Eindstand ${a} – ${b}. De straal kaatste ${S.wissels} keer tegen een spiegel.`; }
     else if (jijWint) {
-      sterren = 1 + (b <= 2 ? 1 : 0) + (b === 0 ? 1 : 0); score = a * 200 + S.wissels * 20 - b * 100;
+      sterren = vg.rustig ? 1 : 1 + (b <= 2 ? 1 : 0) + (b === 0 ? 1 : 0); score = a * 200 + S.wissels * 20 - b * 100;
       vg.sterren[S.i] = Math.max(vg.sterren[S.i] || 0, sterren); vg.open = Math.max(vg.open, Math.min(LEVELS.length, S.i + 2)); bewaarVg();
       titel = 'GEWONNEN!'; tekstE = `Eindstand ${a} – ${b}. De straal kaatste ${S.wissels} keer tegen een spiegel. Score: ${score}.`;
     } else { titel = 'VERLOREN'; tekstE = `Eindstand ${a} – ${b}. Tip: kantel je spiegel om de straal schuin weg te sturen.`; }
@@ -263,6 +263,7 @@
     $('melding').textContent = kop + '. ' + tekstI; pas();
   }
   function vulMenu() {
+    $('rustig').setAttribute('aria-pressed', String(vg.rustig));
     const box = $('levelknoppen');
     box.innerHTML = LEVELS.map((L, i) => `<button class="keuze" data-level="${i}" aria-pressed="${i === vg.level}" ${i >= vg.open && vg.modus === 1 ? 'disabled' : ''}>${i + 1}. ${L.naam} ${'★'.repeat(vg.sterren[i] || 0)}${i >= vg.open && vg.modus === 1 ? ' (op slot)' : ''}</button>`).join('');
     box.querySelectorAll('[data-level]').forEach(b => b.onclick = () => { vg.level = +b.dataset.level; bewaarVg(); vulMenu(); });
@@ -302,6 +303,7 @@
   document.querySelectorAll('[data-modus]').forEach(b => b.onclick = () => { vg.modus = +b.dataset.modus; bewaarVg(); vulMenu(); });
   $('knopPauze').onclick = pauze; $('verder').onclick = pauze;
   $('stoppen').onclick = () => { S = null; vulMenu(); toon('menu'); };
+  $('rustig').onclick = () => { vg.rustig = !vg.rustig; bewaarVg(); vulMenu(); };
   $('start').onclick = () => start(vg.level);
   $('opnieuw').onclick = () => start(S.i);
   $('volgende').onclick = () => start(S.i + 1);

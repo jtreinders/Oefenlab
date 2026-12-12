@@ -7,7 +7,16 @@
 <meta name="description" content="Verborgen speelhal van Oefenlab met arcadespellen over NaSk, biologie en wiskunde.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="stylesheet" href="../gedeeld/lettertypen.css">
+<link rel="preload" href="lettertypen/press-start-2p-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../gedeeld/lettertypen/share-tech-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+  /* Tegen verspringen bij openen: toon de hal pas als de lettertypen geladen zijn en de kasten staan (hooguit 1,5 s wachten).
+     Zonder JavaScript is de pagina gewoon zichtbaar. */
+  document.documentElement.classList.add('laden');
+  setTimeout(function () { document.documentElement.classList.remove('laden'); }, 1500);
+</script>
 <style>
+  html.laden body { visibility: hidden; }
   /* Bewuste uitzondering (AGENTS.md §10, Speelhal): eigen arcadestijl, donker, eigen lettertype. */
   @font-face {
     font-family: 'Press Start 2P'; font-style: normal; font-weight: 400; font-display: swap;
@@ -139,27 +148,30 @@
     { id: 'deeltjesstorm', titel: 'DEELTJESSTORM', vak: 'Scheikunde · schietspel', neon: 'var(--cyaan)', pad: '../deeltjesstorm/',
       uitleg: 'Jij bent een atoom tussen moleculen en ionen. Wissel van lading en overleef negen werelden.', demo: 'storm' },
     { id: 'doorgeslikt', titel: 'DOORGESLIKT', vak: 'Biologie · spijsvertering', neon: 'var(--groen)', pad: 'doorgeslikt/',
-      uitleg: 'Kom heel door het spijsverteringskanaal. Bescherm je koolhydraten, eiwitten en vetten op de juiste plek.', icoon: 'darm' },
+      uitleg: 'Kom heel door het spijsverteringskanaal. Bescherm je koolhydraten, eiwitten en vetten op de juiste plek.', icoon: 'darm', demo: 'darm' },
     { id: 'brug-onder-vuur', titel: 'BRUG ONDER VUUR', vak: 'Natuurkunde · constructies', neon: 'var(--oranje)', pad: 'brug-onder-vuur/',
-      uitleg: 'Houd je brug overeind terwijl het verkeer steeds zwaarder wordt. Trek en druk beslissen.', icoon: 'brug' },
+      uitleg: 'Houd je brug overeind terwijl het verkeer steeds zwaarder wordt. Trek en druk beslissen.', icoon: 'brug', demo: 'brug' },
     { id: 'kwantumsprong', titel: 'KWANTUMSPRONG', vak: 'Natuurkunde · quantumwereld', neon: 'var(--paars)', pad: 'kwantumsprong/',
-      uitleg: 'Jij bent een elektron. Vang alleen fotonen met precies de juiste energie.', icoon: 'niveaus' },
+      uitleg: 'Jij bent een elektron. Vang alleen fotonen met precies de juiste energie.', icoon: 'niveaus', demo: 'niveaus' },
     { id: 'zoutentetris', titel: 'ZOUTENTETRIS', vak: 'Scheikunde · zouten', neon: 'var(--paars)', pad: 'zoutentetris/',
-      uitleg: 'Stapel ionen tot neutrale zouten. Leer ionnamen, ladingen en verhoudingsformules.', icoon: 'tetris' },
+      uitleg: 'Stapel ionen tot neutrale zouten. Leer ionnamen, ladingen en verhoudingsformules.', icoon: 'tetris', demo: 'tetris' },
     { id: 'bloedbaan-pac', titel: 'BLOEDBAAN-PAC', vak: 'Biologie · bloedsomloop', neon: 'var(--roze)', pad: 'bloedbaan-pac/',
-      uitleg: 'Breng als rode bloedcel zuurstof van de longen naar de organen. Ontwijk de bacteriën!', icoon: 'pac' },
+      uitleg: 'Breng als rode bloedcel zuurstof van de longen naar de organen. Ontwijk de bacteriën!', icoon: 'pac', demo: 'pac' },
     { id: 'lichtpong', titel: 'LICHTPONG', vak: 'Natuurkunde · licht', neon: 'var(--cyaan)', pad: 'lichtpong/',
-      uitleg: 'Pong met een lichtstraal. Kantel je spiegel: hoek van inval = hoek van terugkaatsing.', icoon: 'pong' },
+      uitleg: 'Pong met een lichtstraal. Kantel je spiegel: hoek van inval = hoek van terugkaatsing.', icoon: 'pong', demo: 'pong' },
     { id: 'grafiekpiloot', titel: 'GRAFIEKPILOOT', vak: 'Wiskunde · functies', neon: 'var(--cyaan)', pad: 'grafiekpiloot/',
-      uitleg: 'Je vliegroute is je grafiek. Stel de formule in en vlieg door alle poorten.', icoon: 'parabool' },
+      uitleg: 'Je vliegroute is je grafiek. Stel de formule in en vlieg door alle poorten.', icoon: 'parabool', demo: 'parabool' },
     { id: 'de-grote-race', titel: 'DE GROTE RACE', vak: 'Biologie · voortplanting', neon: 'var(--roze)', pad: 'de-grote-race/',
-      uitleg: 'Een race naar de eicel. Zoek de juiste eileider, en wie weet is er niet eens een eicel.', icoon: 'race' },
+      uitleg: 'Een race naar de eicel. Zoek de juiste eileider, en wie weet is er niet eens een eicel.', icoon: 'race', demo: 'race' },
     { id: 'elementenbreker', titel: 'ELEMENTENBREKER', vak: 'Scheikunde · periodiek systeem', neon: 'var(--geel)', pad: 'elementenbreker/',
-      uitleg: 'Breek het periodiek systeem af, element voor element. Edelgassen zijn taai. Pak de power-ups!', icoon: 'breker' }
+      uitleg: 'Breek het periodiek systeem af, element voor element. Edelgassen zijn taai. Pak de power-ups!', icoon: 'breker', demo: 'breker' },
+    { id: 'reactie-rush', titel: 'REACTIE RUSH', vak: 'Scheikunde · reactievergelijkingen', neon: 'var(--oranje)', pad: 'reactie-rush/',
+      uitleg: 'Vang moleculen en maak de reactie kloppend. Geen atoom mag verdwijnen!', icoon: 'reactie', demo: 'reactie' }
   ];
 
   /* Kleine pictogrammen voor de kasten die nog komen (geen echte spelbeelden). */
   const ICONEN = {
+    reactie: '<g font-family="sans-serif" font-weight="700" font-size="22" text-anchor="middle" fill="#ecf3ff"><text x="120" y="60"><tspan fill="#ffe14d">2</tspan> H₂ + O₂ → <tspan fill="#ffe14d">2</tspan> H₂O</text></g><circle cx="80" cy="120" r="12" fill="#ff4a4a"/><circle cx="96" cy="108" r="8" fill="#f2f5fb"/><circle cx="64" cy="108" r="8" fill="#f2f5fb"/><path d="M106 160 v20 l-30 40 h88 l-30 -40 v-20" fill="rgba(62,232,255,.15)" stroke="#bff6ff" stroke-width="4"/>',
     breker: '<g font-family="sans-serif" font-weight="700" font-size="16" text-anchor="middle"><rect x="20" y="40" width="44" height="30" rx="4" fill="#ff5a6e"/><text x="42" y="61" fill="#0b0a1e">Na</text><rect x="68" y="40" width="44" height="30" rx="4" fill="#f2c94c"/><text x="90" y="61" fill="#0b0a1e">Fe</text><rect x="128" y="40" width="44" height="30" rx="4" fill="#b38cff"/><text x="150" y="61" fill="#0b0a1e">Cl</text><rect x="176" y="40" width="44" height="30" rx="4" fill="#ff4fd8"/><text x="198" y="61" fill="#0b0a1e">Ne</text><rect x="20" y="74" width="44" height="30" rx="4" fill="#ff9b3d"/><text x="42" y="95" fill="#0b0a1e">Ca</text><rect x="176" y="74" width="44" height="30" rx="4" fill="#3ee8ff"/><text x="198" y="95" fill="#0b0a1e">O</text></g><circle cx="128" cy="150" r="9" fill="#e9f6ff"/><rect x="90" y="190" width="80" height="12" rx="6" fill="#c9d3e2"/>',
     darm: '<path d="M60 40 C150 40 150 90 60 90 S-30 140 60 140 S150 190 60 190" fill="none" stroke="#5dff8f" stroke-width="10" stroke-linecap="round"/>',
     brug: '<path d="M20 160 H220 M20 160 L60 110 L100 160 L140 110 L180 160 L220 110 M60 110 H220" fill="none" stroke="#ff9b3d" stroke-width="6"/><path d="M20 160 v40 M220 160 v40" stroke="#ff9b3d" stroke-width="10"/>',
@@ -236,16 +248,114 @@
     });
     st.vijanden = st.vijanden.filter(e => e.y < 260);
     g.fillStyle = '#3ee8ff'; g.beginPath(); g.moveTo(sx, sy - 12); g.lineTo(sx - 11, sy + 9); g.lineTo(sx + 11, sy + 9); g.closePath(); g.fill();
-    g.fillStyle = '#ffe14d'; g.font = '10px "Press Start 2P", monospace'; g.fillText('DEMO', 160, 18);
   }
 
+  /* Korte demo's van elk spel: geen echte spelcode, wel het herkenbare beeld en de spelregel. */
+  const tekst = (g, t, x, y, kl, px) => { g.font = '700 ' + (px || 12) + 'px "Atkinson Hyperlegible", sans-serif'; g.textAlign = 'center'; g.fillStyle = kl; g.fillText(t, x, y); };
+  const bol = (g, x, y, r, kl) => { const gr = g.createRadialGradient(x - r * .4, y - r * .4, r * .1, x, y, r); gr.addColorStop(0, '#fff'); gr.addColorStop(.25, kl); gr.addColorStop(1, '#0008'); g.fillStyle = gr; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); };
+  const gloed = (g, x, y, r, kl, a) => { const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, kl); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.globalAlpha = a || .5; g.fillStyle = gr; g.fillRect(x - r, y - r, r * 2, r * 2); g.globalAlpha = 1; };
+  const DEMOS = {
+    storm: (g, st, dt) => tekenStorm(g.canvas, st, dt),
+    darm(g, st) {
+      const t = st.t; g.fillStyle = '#2a0710'; g.fillRect(0, 0, 320, 240);
+      g.fillStyle = '#7a1d2e'; for (let x = -40; x < 360; x += 40) { const o = (x - t * 60) % 400; g.beginPath(); g.ellipse(((o % 400) + 400) % 400 - 40, 40 + Math.sin(x) * 6, 30, 22, 0, 0, 7); g.fill(); g.beginPath(); g.ellipse(((o % 400) + 400) % 400 - 40, 200, 30, 22, 0, 0, 7); g.fill(); }
+      const y = 120 + Math.sin(t * 2) * 30; ['#ff6b9a', '#5dff8f', '#ffe14d'].forEach((k, i) => bol(g, 90 + Math.cos(t * 3 + i * 2.1) * 12, y + Math.sin(t * 3 + i * 2.1) * 12, 9, k));
+      for (let i = 0; i < 3; i++) { const ex = ((260 - t * 80 + i * 110) % 330 + 330) % 330; tekst(g, 'enzym', ex, 90 + i * 40, '#ffd23f', 11); bol(g, ex, 100 + i * 40, 8, '#ffd23f'); }
+      tekst(g, 'K  E  V', 90, y + 32, '#ecf3ff', 11);
+    },
+    brug(g, st) {
+      const t = st.t, w = Math.min(1, (t % 6) / 5); g.fillStyle = '#0b1838'; g.fillRect(0, 0, 320, 240); g.fillStyle = '#1b4f8a'; g.fillRect(0, 190, 320, 50);
+      g.fillStyle = '#3a3f4b'; g.fillRect(0, 130, 60, 110); g.fillRect(260, 130, 60, 110);
+      const zak = Math.sin(w * Math.PI) * 6, pts = [[60, 130], [110, 130 + zak], [160, 130 + zak], [210, 130 + zak], [260, 130]], top = [[85, 95], [135, 95], [185, 95], [235, 95]];
+      g.lineWidth = 4;
+      for (let i = 0; i < 4; i++) { g.strokeStyle = '#ff4646'; g.beginPath(); g.moveTo(...pts[i]); g.lineTo(...top[i]); g.lineTo(...pts[i + 1]); g.stroke(); if (i < 3) { g.strokeStyle = '#3ea0ff'; g.beginPath(); g.moveTo(...top[i]); g.lineTo(...top[i + 1]); g.stroke(); } }
+      g.strokeStyle = '#8a90a2'; g.lineWidth = 6; g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(...p) : g.moveTo(...p)); g.stroke();
+      const ax = -30 + w * 380; g.fillStyle = '#ffe14d'; g.fillRect(ax - 16, 112 + zak, 32, 14); g.fillStyle = '#111'; g.beginPath(); g.arc(ax - 9, 127 + zak, 4, 0, 7); g.arc(ax + 9, 127 + zak, 4, 0, 7); g.fill();
+      tekst(g, 'druk', 110, 88, '#ff8a8a', 11); tekst(g, 'trek', 160, 84, '#8fc4ff', 11);
+    },
+    niveaus(g, st) {
+      const t = st.t; g.fillStyle = '#07051a'; g.fillRect(0, 0, 320, 240); gloed(g, 160, 120, 110, '#6b4dff', .3);
+      const fase = t % 4, n = fase < 1.5 ? 1 : fase < 3 ? 3 : 2;
+      [1, 2, 3].forEach(k => { g.strokeStyle = k === n ? '#b38cff' : 'rgba(179,140,255,.25)'; g.lineWidth = k === n ? 2 : 1; g.beginPath(); g.arc(160, 120, 14 + k * k * 9, 0, 7); g.stroke(); });
+      bol(g, 160, 120, 7, '#ff6b6b'); const a = t * 3, r = 14 + n * n * 9; gloed(g, 160 + Math.cos(a) * r, 120 + Math.sin(a) * r, 20, '#3ee8ff', .8); bol(g, 160 + Math.cos(a) * r, 120 + Math.sin(a) * r, 6, '#3ee8ff');
+      if (fase < 1.5) { const fx = 320 - fase * 110; g.strokeStyle = '#c9a7ff'; g.lineWidth = 3; g.beginPath(); for (let k = -20; k <= 20; k += 2) g.lineTo(fx + k, 120 + Math.sin(k * .6 + t * 9) * 7); g.stroke(); tekst(g, '12,09 eV', fx, 100, '#c9a7ff', 12); }
+      if (fase > 3) { const u = (fase - 3) * 200; g.strokeStyle = '#ff4646'; g.lineWidth = 3; g.beginPath(); g.moveTo(160 + u, 120 - u * .6); g.lineTo(140 + u, 132 - u * .6); g.stroke(); tekst(g, '656 nm', 200, 40, '#ff6b6b', 12); }
+    },
+    tetris(g, st) {
+      const t = st.t; g.fillStyle = '#120a2e'; g.fillRect(0, 0, 320, 240); g.strokeStyle = '#b38cff'; g.lineWidth = 2; g.strokeRect(90, 10, 140, 222);
+      const blok = (x, y, f, plus) => { g.fillStyle = plus ? '#ff6b9a' : '#3ee8ff'; g.beginPath(); g.roundRect(x, y, 32, 32, 5); g.fill(); tekst(g, f, x + 16, y + 21, plus ? '#fff' : '#07060f', 12); };
+      blok(96, 198, 'Na⁺', 1); blok(130, 198, 'Na⁺', 1); blok(96, 164, 'K⁺', 1);
+      const f = t % 3, y = Math.min(198, 14 + f * 110); blok(164, y, 'Cl⁻'); blok(198, y, 'Cl⁻');
+      if (f > 1.7) tekst(g, 'NaCl  natriumchloride', 160, 150, '#5dff8f', 13);
+    },
+    pac(g, st) {
+      const t = st.t; g.fillStyle = '#1a0710'; g.fillRect(0, 0, 320, 240); g.strokeStyle = '#ff4fd8'; g.lineWidth = 3;
+      g.strokeRect(20, 40, 280, 160); g.strokeRect(70, 90, 180, 60);
+      const p = (t * 70) % 560, x = p < 280 ? 45 + p * .82 : 275 - (p - 280) * .82, y = 65;
+      g.fillStyle = '#ffd23f'; for (let k = 50; k < 280; k += 22) if ((p < 280 ? k > x : k < x)) { g.beginPath(); g.arc(k, 65, 3, 0, 7); g.fill(); }
+      bol(g, x, y, 12, '#ff2d3d'); const bx = x + (p < 280 ? -60 : 60); g.fillStyle = '#7bd88f'; g.beginPath(); g.roundRect(bx - 12, y - 10, 24, 22, 10); g.fill();
+      g.fillStyle = '#fff'; g.beginPath(); g.arc(bx - 5, y - 3, 3, 0, 7); g.arc(bx + 5, y - 3, 3, 0, 7); g.fill();
+      tekst(g, 'longen → hart → organen', 160, 180, '#ffb3c8', 12); bol(g, 160, 120, 10, '#ff5a6e'); tekst(g, '♥', 160, 125, '#fff', 12);
+    },
+    pong(g, st) {
+      const t = st.t; g.fillStyle = '#05050f'; g.fillRect(0, 0, 320, 240); g.strokeStyle = '#8fa6d8'; g.lineWidth = 2; g.beginPath(); g.moveTo(0, 20); g.lineTo(320, 20); g.moveTo(0, 220); g.lineTo(320, 220); g.stroke();
+      const u = (t * .6) % 2, x = u < 1 ? 30 + u * 260 : 290 - (u - 1) * 260, y = 120 + Math.sin(u * Math.PI * 2) * 80;
+      g.strokeStyle = '#3ee8ff'; g.lineWidth = 4; g.beginPath(); g.moveTo(24, y - 30); g.lineTo(24, y + 30); g.stroke();
+      g.strokeStyle = '#ff4fd8'; g.beginPath(); g.moveTo(296, 240 - y - 30); g.lineTo(296, 240 - y + 30); g.stroke();
+      g.strokeStyle = '#ff4a3d'; g.lineWidth = 3; g.beginPath(); for (let k = 0; k <= 20; k++) { const uu = Math.max(0, u - .2 + k * .01), xx = uu < 1 ? 30 + uu * 260 : 290 - (uu - 1) * 260, yy = 120 + Math.sin(uu * Math.PI * 2) * 80; k ? g.lineTo(xx, yy) : g.moveTo(xx, yy); } g.stroke();
+      gloed(g, x, y, 22, '#ff4a3d', .8); tekst(g, 'i = r', 160, 40, '#ffe14d', 12);
+    },
+    parabool(g, st) {
+      const t = st.t; g.fillStyle = '#0b1d3a'; g.fillRect(0, 0, 320, 240); g.strokeStyle = 'rgba(255,255,255,.12)';
+      for (let x = 20; x <= 300; x += 28) { g.beginPath(); g.moveTo(x, 20); g.lineTo(x, 220); g.stroke(); }
+      const f = x => 200 - .006 * (x - 160) * (x - 160) * -1 - 150, gx = [76, 160, 244];
+      gx.forEach(x => { const y = 200 - (150 - .006 * (x - 160) ** 2); g.fillStyle = '#ffd23f'; g.fillRect(x - 4, 20, 8, y - 34); g.fillRect(x - 4, y + 14, 8, 220 - y - 14); });
+      const tot = 20 + ((t * 70) % 300); g.strokeStyle = '#3ee8ff'; g.lineWidth = 3; g.beginPath(); for (let x = 20; x <= tot; x += 4) { const y = 200 - (150 - .006 * (x - 160) ** 2); x === 20 ? g.moveTo(x, y) : g.lineTo(x, y); } g.stroke();
+      const py = 200 - (150 - .006 * (tot - 160) ** 2); g.fillStyle = '#ecf3ff'; g.beginPath(); g.moveTo(tot + 10, py); g.lineTo(tot - 8, py - 5); g.lineTo(tot - 8, py + 5); g.fill();
+      tekst(g, 'y = −0,25(x − 5)² + 6', 160, 236, '#ecf3ff', 12); void f;
+    },
+    race(g, st) {
+      const t = st.t; g.fillStyle = '#e8b896'; g.fillRect(0, 0, 320, 240); g.strokeStyle = '#2a2350'; g.lineWidth = 38; g.lineCap = 'round';
+      g.beginPath(); g.moveTo(-10, 200); g.bezierCurveTo(100, 200, 120, 60, 320, 70); g.stroke(); g.lineCap = 'butt';
+      g.strokeStyle = '#ff4fd8'; g.lineWidth = 4; g.beginPath(); g.arc(290, 70, 22, 0, 7); g.stroke();
+      for (let i = 0; i < 6; i++) { const u = ((t * .15 + i * .07) % 1), x = -10 + u * 300, y = 200 - Math.sin(Math.min(1, u * 1.3) * Math.PI / 2) * 130;
+        g.fillStyle = i === 0 ? '#ffe14d' : '#ecf3ff'; g.beginPath(); g.ellipse(x, y, 5, 4, 0, 0, 7); g.fill(); g.strokeStyle = g.fillStyle; g.lineWidth = 1.5; g.beginPath(); g.moveTo(x - 5, y); g.quadraticCurveTo(x - 10, y + Math.sin(t * 20 + i) * 4, x - 16, y); g.stroke(); }
+      tekst(g, 'eicel', 290, 104, '#5a1250', 12);
+    },
+    breker(g, st) {
+      const t = st.t; g.fillStyle = '#0b0a24'; g.fillRect(0, 0, 320, 240);
+      const kl = ['#ff5a6e', '#ff9b3d', '#f2c94c', '#f2c94c', '#4fd1a5', '#3ee8ff', '#b38cff', '#ff4fd8'], sym = ['Na', 'Mg', 'Fe', 'Cu', 'Si', 'O', 'Cl', 'Ne'];
+      if (!st.weg) st.weg = new Set();
+      const u = (t * .9) % 4, bx = 160 + Math.sin(t * 1.7) * 130, by = 120 + Math.cos(t * 2.3) * 70;
+      for (let r = 0; r < 3; r++) for (let k = 0; k < 8; k++) { const x = 10 + k * 38, y = 20 + r * 22, id = r * 8 + k; if (Math.abs(bx - x - 18) < 22 && Math.abs(by - y - 10) < 16) st.weg.add(id); if (st.weg.has(id)) continue; g.fillStyle = kl[k]; g.beginPath(); g.roundRect(x, y, 34, 18, 4); g.fill(); tekst(g, sym[k], x + 17, y + 13, '#0b0a1e', 11); }
+      if (u < .02) st.weg.clear();
+      gloed(g, bx, by, 18, '#9fe9ff', .7); bol(g, bx, by, 6, '#e9f6ff'); g.fillStyle = '#c9d3e2'; g.beginPath(); g.roundRect(bx - 34, 222, 68, 8, 4); g.fill();
+    },
+    reactie(g, st) {
+      const t = st.t; g.fillStyle = '#0d0a26'; g.fillRect(0, 0, 320, 240);
+      const n = Math.floor(t % 6), co = [Math.min(2, Math.ceil(n / 2)), Math.min(1, Math.floor(n / 3)), Math.min(2, Math.floor(n / 4) * 2)];
+      tekst(g, `${co[0] || '?'} H₂ + ${co[1] || '?'} O₂ → ${co[2] || '?'} H₂O`, 160, 34, n >= 5 ? '#ffe14d' : '#ecf3ff', 18);
+      const fx = 160 + Math.sin(t * 1.2) * 90; for (let i = 0; i < 3; i++) { const y = ((t * 60 + i * 70) % 190) + 50, x = 60 + i * 100; bol(g, x - 7, y, 7, '#f2f5fb'); bol(g, x + 7, y, 7, i === 1 ? '#ff4a4a' : '#f2f5fb'); }
+      g.strokeStyle = '#bff6ff'; g.lineWidth = 3; g.beginPath(); g.moveTo(fx - 8, 190); g.lineTo(fx - 8, 200); g.lineTo(fx - 30, 232); g.lineTo(fx + 30, 232); g.lineTo(fx + 8, 200); g.lineTo(fx + 8, 190); g.stroke();
+      if (n >= 5) gloed(g, 160, 34, 120, '#ffe14d', .35);
+    }
+  };
   let vorige = 0;
   function lus(nu) {
     const dt = Math.min(0.05, (nu - vorige) / 1000 || 0); vorige = nu;
-    if (demoAan) doeken.forEach((c, i) => tekenStorm(c, staat[i], dt));
+    if (demoAan) doeken.forEach((c, i) => { if (zichtbaar.has(c)) teken(c, i, dt); });
     requestAnimationFrame(lus);
   }
-  doeken.forEach((c, i) => tekenStorm(c, staat[i], 0.016));   /* altijd één stilstaand beeld */
+  /* Alleen kasten die in beeld zijn bewegen (scheelt rekenwerk op een telefoon). */
+  const zichtbaar = new Set();
+  if ('IntersectionObserver' in window) { const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? zichtbaar.add(e.target) : zichtbaar.delete(e.target))); doeken.forEach(c => io.observe(c)); }
+  else doeken.forEach(c => zichtbaar.add(c));
+  function teken(c, i, dt) {
+    const g = c.getContext('2d'), st = staat[i]; st.t = (st.t || 0) + (c.dataset.demo === 'storm' ? 0 : dt);
+    g.save(); (DEMOS[c.dataset.demo] || DEMOS.storm)(g, st, dt); g.restore();
+    g.fillStyle = '#ffe14d'; g.font = '10px "Press Start 2P", monospace'; g.textAlign = 'center'; g.fillText('DEMO', 160, 14);
+  }
+  doeken.forEach((c, i) => { staat[i].t = 1.7; teken(c, i, 0.016); });   /* altijd één stilstaand beeld */
   requestAnimationFrame(lus);
 
   /* ---------- Knoppen ---------- */
@@ -256,6 +366,8 @@
   function toonScan() { document.body.classList.toggle('scanlines', !!SH.instellingen.scanlines); kScan.setAttribute('aria-pressed', String(!!SH.instellingen.scanlines)); }
   kScan.addEventListener('click', () => { SH.zet('scanlines', !SH.instellingen.scanlines); toonScan(); });
   toonScan();
+  const klaar = () => document.documentElement.classList.remove('laden');
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(klaar); else klaar();
 })();
 </script>
 </body>
