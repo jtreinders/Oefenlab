@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hijstechnieklab</title>
+<meta name="description" content="Verplaats lasten met een kraan, takel, lier of lift en onderzoek krachten, stabiliteit en energie.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="stylesheet" href="stijl.css">
+<script src="../../gedeeld/animatie-bediening.js" defer></script>
+</head>
+<body data-vak="techniek">
+<header class="wrap page-header">
+  <div class="top">
+    <h1 class="logo">Hijstechnieklab <small>Lasten verplaatsen</small></h1>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" id="tab-oefen" role="tab" data-mode="oefen" aria-controls="werkblad">Oefenen</button>
+      <button type="button" id="tab-vrij" role="tab" data-mode="vrij" aria-controls="werkblad" aria-selected="true">Vrij proberen</button>
+      <button type="button" id="tab-uitleg" role="tab" data-mode="uitleg" aria-controls="werkblad">Uitleg</button>
+    </nav>
+  </div>
+
+  <div class="pick modulekeuze">
+    <label class="picklabel" for="module">Kies een onderdeel <span>(5 modules)</span></label>
+    <div class="pickrow">
+      <button class="btn sec" id="previous-module" type="button" aria-label="Vorig onderdeel">←</button>
+      <select id="module"></select>
+      <button class="btn sec" id="next-module" type="button" aria-label="Volgend onderdeel">→</button>
+    </div>
+  </div>
+
+</header>
+
+<main class="wrap">
+    <p class="safety"><strong>Alleen voor onderwijs.</strong> Gebruik de virtuele lastdiagrammen en berekeningen nooit voor echte hijswerkzaamheden.</p>
+    <div class="layout">
+      <section id="werkblad" class="left" role="tabpanel" aria-labelledby="tab-vrij"></section>
+      <aside class="viewer-card" aria-labelledby="beeldtitel">
+        <div class="beeldkop">
+          <h2 id="beeldtitel">Torenkraan</h2>
+          <button type="button" id="forces" class="btn sec" aria-pressed="true">Krachten</button>
+        </div>
+        <div class="stage">
+          <svg id="stage" role="img" aria-labelledby="beeldtitel caption" viewBox="0 0 680 420"></svg>
+        </div>
+        <div id="legend" class="legend"></div>
+        <p id="caption" class="caption" aria-live="polite"></p>
+        <div class="vbar bediening" id="motion-tools" role="group" aria-label="Animatiebediening">
+          <button id="pause" class="btn sec" type="button" disabled>Pauzeren</button>
+          <button id="restart" class="btn sec" type="button" disabled>Opnieuw afspelen</button>
+        </div>
+      </aside>
+    </div>
+    <div class="layout analyses">
+      <section class="card metingen" id="metingen" aria-labelledby="meetkop">
+        <div class="kop"><h2 id="meetkop">Metingen</h2>
+          <details class="info"><summary aria-label="Hulp bij de metingen">?</summary>
+            <div>De waarden horen bij de huidige stand van de opstelling. Sla een meting op vóór je een instelling verandert. Vergelijk daarna de waarden.</div>
+          </details>
+        </div>
+        <dl id="values" class="waarden"></dl>
+        <div class="actions" id="measure-controls">
+          <button id="capture" class="btn sec" type="button">Bewaar meting</button>
+          <button id="clear-capture" class="btn sec" type="button" hidden>Wis meting</button>
+        </div>
+        <p id="capture-status" role="status"></p>
+        <dl id="baseline" class="waarden baseline" hidden></dl>
+      </section>
+      <section class="card grafiekkaart" id="grafiekkaart" aria-labelledby="chart-title">
+        <h2 id="chart-title"></h2>
+        <svg id="graph" role="img" aria-labelledby="chart-title chart-caption" viewBox="0 0 630 226"></svg>
+        <p id="chart-caption"></p>
+        <p id="chart-warning" hidden>Gebruik dit diagram nooit voor echt hijswerk.</p>
+        <details id="chart-data">
+          <summary>Lees de grafiek als tabel</summary>
+          <table>
+            <thead id="table-head"></thead>
+            <tbody id="table-body"></tbody>
+          </table>
+        </details>
+      </section>
+    </div>
+    <details class="card docent uitklap">
+      <summary>Voor de docent</summary>
+      <p>Laat vmbo-leerlingen één instelling veranderen en de richting van het effect voorspellen. Laat mbo-leerlingen twee metingen vergelijken en een keuze onderbouwen. Laat hbo-studenten de reactie- of energiebalans narekenen en de gevoeligheid voor een aanname bespreken.</p>
+      <h3 id="limit-title"></h3>
+      <p id="limits"></p>
+      <p>De getallen voor de fictieve machines zijn gekozen om effecten zichtbaar te maken. Pijlen tonen de richting van krachten. Bij de kranen telt de horizontale positie van het zwaartepunt. De hoogte van Z is schematisch. Gebruik voor echt werk de werkelijke machinegegevens, werkinstructies en bevoegde begeleiding.</p>
+      <ul>
+        <li><a href="../../natuurkunde/hefbomen-katrollen.html">Hefbomen en katrollen in Oefenlab</a> voor ideale takels en momenten.</li>
+        <li><a href="../transmissielab/">Overbrengingen in Oefenlab</a> voor koppel, toerental en vermogen.</li>
+        <li><a href="https://openstax.org/books/university-physics-volume-1/pages/12-2-examples-of-static-equilibrium">OpenStax, University Physics I, §12.2</a> voor statisch evenwicht en reactiekrachten.</li>
+        <li><a href="https://openstax.org/books/university-physics-volume-1/pages/8-3-conservation-of-energy">OpenStax, University Physics I, §8.3</a> voor arbeid en energiebehoud.</li>
+      </ul>
+    </details>
+</main>
+<script src="../../terug.js" defer></script>
+<script type="module" src="app.mjs"></script>
+</body>
+</html>

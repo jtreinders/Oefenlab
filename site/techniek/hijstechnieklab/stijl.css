@@ -1,0 +1,125 @@
+body[data-vak="techniek"] { --vak: #475569; --vak-soft: #edf1f5; }
+.page-header { padding-bottom: 0; }
+.top { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-bottom: 14px; }
+main.wrap { padding-top: 0; }
+.modulekeuze select { min-width: 0; width: 100%; }
+.safety { max-width: none; padding: 8px 13px; border-left: 4px solid var(--vak); background: white; }
+.left { grid-column: 1; grid-row: 1; }
+.viewer-card { grid-column: 2; grid-row: 1; position: relative; }
+.analyses { margin-top: 20px; }
+.metingen { grid-column: 1; }
+.grafiekkaart { grid-column: 2; }
+.beeldkop { display: flex; padding: 10px 14px; gap: 8px; align-items: center; justify-content: space-between; }
+.beeldkop h2, .grafiekkaart h2 { margin: 0; }
+.beeldkop .btn { flex: none; }
+.beeldkop [aria-pressed="true"] { background: var(--wash); border-color: var(--vak); }
+.stage { height: auto; min-height: 0; touch-action: auto; background: #f5f8fa; border-block: 1px solid #c9d4df; }
+.stage > svg, #graph { display: block; width: 100%; height: auto; }
+.legend, .bediening { padding: 8px 14px; flex-wrap: wrap; }
+.legend { display: flex; gap: 4px 14px; min-height: 0; }
+.legend i { display: inline-block; vertical-align: middle; width: 1em; margin-right: .25em; border-bottom: 3px solid currentColor; }
+.legend .kracht { color: #a92c24; }
+.legend .steun { color: #075887; }
+.legend .kantel { color: #95500d; }
+.legend .beweging { color: #12684f; }
+.caption { margin: 0; min-height: 0; color: var(--ink); }
+.bediening { border-top: 1px solid var(--line); }
+.actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-block: 10px; }
+.actions:last-child { margin-bottom: 0; }
+.controls { display: grid; gap: 6px; margin-block: 12px; }
+.field { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 9px; }
+.field input, .field select { grid-column: 1 / -1; width: 100%; min-width: 0; min-height: 44px; margin: 0; }
+.field input[type="range"] { accent-color: var(--vak); }
+.field + .field { border-top: 1px solid var(--line); padding-top: 5px; }
+.field output { font-weight: 700; font-variant-numeric: tabular-nums; }
+.field select, .answer input { border: 1px solid var(--ol-veldrand); border-radius: 8px; font: inherit; color: var(--ink); background: white; padding: 7px 10px; }
+.target { background: var(--wash); border-radius: 8px; padding: 9px 12px; margin-top: 10px; }
+.waarden { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin: 12px 0 0; }
+.waarden > div { background: var(--wash); border-radius: 8px; padding: 7px 9px; overflow-wrap: anywhere; }
+.waarden dt { font-size: .92rem; color: var(--muted); line-height: 1.24; }
+.waarden dd { margin: 2px 0 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+#capture-status:empty { display: none; }
+.baseline > div { background: var(--paper); border: 1px solid var(--line); }
+.grafiekkaart svg { margin-block: 8px; }
+.grafiekkaart table { width: 100%; text-align: left; font-variant-numeric: tabular-nums; border-collapse: collapse; }
+.grafiekkaart th, .grafiekkaart td { padding: 6px 4px; border-bottom: 1px solid var(--line); }
+.grafiekkaart summary, .docent summary { min-height: 44px; align-content: center; cursor: pointer; }
+.answer { display: grid; gap: 8px; margin-block: 12px; }
+.answer input { width: min(100%, 16rem); min-height: 44px; }
+.progress { color: var(--muted); margin-block: 4px; }
+.wdots [aria-current="step"] { background: var(--vak); color: white; }
+.wex [aria-pressed="true"] { border-color: var(--vak); background: var(--wash); }
+[data-mode] { white-space: nowrap; }
+button:disabled { opacity: .58; cursor: default; }
+[hidden] { display: none !important; }
+.stage .grid { fill: url(#grid); }
+.grid-line { fill: none; stroke: #e2eaf0; }
+.ground { fill: url(#ground); }
+.ground-line { stroke: #9faeba; stroke-width: 1.5; }
+.seam, .truss, .truss-outline, .steel, .paint, .bolt, .tyre, .glass, .cable, .block, .cargo,
+.shaft, .wheel-rim, .shaft-cut, .shaft-line { stroke: #23384a; stroke-width: 2; }
+.truss, .truss-outline, .cable { fill: none; }
+.cable { stroke-width: 2.8; }
+.truss-fill { fill: #f3c06a; }
+.truss-outline { stroke-width: 4; }
+.steel { fill: url(#steel); }
+.paint { fill: url(#paint); }
+.bolt { fill: #4b6172; }
+.tyre { fill: #2a3845; }
+.glass { fill: #bbdce9; }
+.block { fill: #d7e3edc9; }
+.cargo { fill: #b38b62; }
+.cargo-line { stroke: #573b28; stroke-width: 1.4; }
+.wheel-rim { fill: none; stroke-width: 1.2; opacity: .8; }
+.spoke { stroke: #273f54; stroke-width: 2; }
+.shaft { fill: #a6b8c5; }
+.shaft-line, .hydraulic { stroke: #496476; stroke-width: 7; }
+.shaft-cut { fill: #e5eef5; }
+.winding { fill: none; stroke: #33495b; stroke-width: 2.3; }
+.strand { stroke: #12684f; stroke-width: 4.5; }
+.cable-ticks { fill: none; stroke: #faf4db; stroke-width: 1.5; stroke-dasharray: 4 14; }
+.vector { fill: none; stroke-width: 3.2; }
+.force { stroke: #aa3227; }
+.reaction { stroke: #075887; }
+.turn { stroke: #95500d; }
+.motion-arrow { stroke: #12684f; }
+.force.head { fill: #aa3227; }
+.reaction.head { fill: #075887; }
+.turn.head { fill: #95500d; }
+.motion-arrow.head { fill: #12684f; }
+.pivot { fill: #95500d; }
+.center { fill: #fff; stroke: #aa3227; stroke-width: 3; }
+.center-line, .axis { stroke: #aa3227; stroke-width: 1.5; stroke-dasharray: 5 4; }
+.axis { stroke: #617589; }
+.support-line { stroke: #075887; stroke-width: 2; }
+.dim { stroke: #526678; stroke-width: 1.5; fill: none; }
+.label, .dimension, .force-label, .center-label, .chart-label { font: 700 19px "Atkinson Hyperlegible", sans-serif; fill: #1d3145; }
+.dimension, .force-label, .center-label, .chart-label { font-size: 17px; }
+.force-label, .center-label { fill: #a92c24; }
+.stage .label { paint-order: stroke; stroke: #f5f8fa; stroke-width: 4px; stroke-linejoin: round; }
+.guide { stroke: #cbd9e3; stroke-width: 1; }
+.trace-line, .reference-line { fill: none; stroke: #075887; stroke-width: 3; }
+.reference-line { stroke: #95500d; stroke-dasharray: 9 6; }
+.trace-marker { fill: white; stroke: #075887; stroke-width: 3; }
+@media (min-width: 881px) {
+  .layout { grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr); }
+  .viewer-card { position: sticky; top: 10px; }
+}
+@media (max-width: 880px) {
+  .left, .viewer-card, .metingen, .grafiekkaart { grid-column: 1; grid-row: auto; }
+  .viewer-card { grid-row: 1; }
+  .layout .viewer-card { position: relative; top: auto; }
+}
+@media (max-width: 410px) {
+  .wrap { padding-inline: 10px; }
+  .top .tabs { gap: 4px; }
+  .top .tabs button { padding-inline: 9px; }
+  .beeldkop, .legend, .bediening { padding-inline: 9px; }
+}
+
+@media (max-width: 880px) and (min-height: 690px) {
+  .layout .viewer-card { position: sticky; top: 0; z-index: 2; }
+  .stage > svg { max-height: 210px; }
+  .left :is(button, input, select, summary) { scroll-margin-block-start: 400px; }
+  .left [tabindex="-1"] { scroll-margin-block-start: 400px; }
+}
