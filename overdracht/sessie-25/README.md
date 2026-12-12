@@ -17,7 +17,7 @@ De wijziging in #1314 bouwt een aparte logaritmische schaalverkenning en voegt a
 
 [#1342](https://github.com/jtreinders/Oefenlab/pull/1342) levert dertien proeven. De twaalf gevraagde onderwerpen zijn afgedekt door de modules `druk`, `temperatuur`, `debiet`, `niveau`, `kracht`, `positie`, `encoders`, `trilling`, `scope`, `signaal`, `kalibratie` en `pid`. Analyse levert aanvullend spectrofotometrie, pH, geleidbaarheid en optische afstand. Kalibratie berekent een voorbeeldbudget uit herhaalspreiding en resolutie. In P&ID kan de leerling de bestaande installatie onderzoeken en geen eigen diagram opbouwen.
 
-Op commit `1c34869a` slaagden hier de vijftien modeltests. De sessieoverdracht bevat bewijs voor de dertien modules, 33 instrumentkeuzes en Chromium op 1280, 390 en 320 px. Praktijkvalidatie van de onderwijsmodellen staat open. [Overdracht sessie 16](https://github.com/jtreinders/Oefenlab/blob/1c34869a53873ef29222c4da834df82424133a6e/overdracht/sessie-16-meettechniek/README.md)
+Op commit `1c34869a` slaagden hier de vijftien modeltests. De Chromium-hercontrole op 1280, 390 en 320 px slaagde voor de dertien modules, 33 instrumentkeuzes, registratie, P&ID en geblokkeerde opslag. Axe-core meldde bij Vrij proberen geen overtredingen. Praktijkvalidatie van de onderwijsmodellen staat open. [Overdracht sessie 16](https://github.com/jtreinders/Oefenlab/blob/1c34869a53873ef29222c4da834df82424133a6e/overdracht/sessie-16-meettechniek/README.md)
 
 ## Sessie 17 · Talen en NT2
 
