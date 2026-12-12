@@ -40,7 +40,7 @@ window.GR = {
       tip: 'Tik in een rustig ritme: één zweepslag tegelijk. Te snel tikken geeft kramp.' },
     zaadleider:    { naam: 'Zaadleider', wand: '#4f72c8', holte: '#1f2a52',
       weetje: 'De zaadleider gaat vanuit de balzak omhoog, met een boog over de blaas, en achter de blaas weer omlaag.',
-      tip: 'Pak de ?-bolletjes: daar zit een voorwerp in.' },
+      tip: 'Pak de ?-bolletjes: daar zit een sprint, fructose of een slijmbom in.' },
     zaadblaasje:   { naam: 'Zaadblaasje', wand: '#d4895a', holte: '#3d2618',
       weetje: 'De zaadblaasjes maken zaadvocht. Daarin zit suiker (fructose): brandstof voor je zweepstaart.',
       tip: 'Pitstop! Pak fructose om je energie aan te vullen.' },
@@ -71,14 +71,21 @@ window.GR = {
     eisprong: 'Eisprong! De eicel komt uit de eierstok en schuift de eileider in.',
     geenEisprong: 'Er kwam geen eisprong. Dan kan er ook geen bevruchting zijn: niemand wint.',
     bevruchting: 'Bevruchting! Eén zaadcel dringt de eicel binnen. Daarna sluit de eicel zich voor alle andere zaadcellen.',
-    condoom: 'Een condoom vangt het sperma op. Zo komen er geen zaadcellen bij de eicel (en het beschermt ook tegen soa’s).',
+    condoomLozing: 'Zaadlozing in een condoom. Alle zaadcellen schieten in het topje van het condoom.',
+    condoom: 'Het condoom vangt alle zaadcellen op. Er komt geen zaadcel bij de eicel: geen bevruchting. Een condoom beschermt ook tegen soa’s.',
+    geluk: 'In het echt wint niet automatisch de snelste zaadcel. Toeval telt mee: zit de eicel in de eileider die je kiest? Valt de eisprong op het goede moment? Kom je door het slijm? Ontloop je de witte bloedcellen?',
+    pechSlijm: 'blijft vooraan steken in een slijmprop. Pech!',
+    pechWbc: 'wordt vooraan opgeruimd door een witte bloedcel. Pech!',
     slijm: 'blijft steken in het slijm'
   },
 
+  /* ai: tempo van de anderen · wbc: aantal witte bloedcellen · schade: energie per botsing
+     pech: kans per seconde dat de koploper (als die vóór jou ligt) uitvalt door slijm of een witte bloedcel.
+     Rustig: trager, minder straf, je valt niet af door een witte bloedcel, hoogstens 1 ster. */
   standen: {
-    rustig:  { naam: 'Rustig',  ai: 0.78, condoomAi: 0,    wbc: 0.6 },
-    normaal: { naam: 'Normaal', ai: 0.9,  condoomAi: 0.25, wbc: 1.0 },
-    snel:    { naam: 'Turbo',   ai: 1.0,  condoomAi: 0.45, wbc: 1.4 }
+    rustig:  { naam: 'Rustig',  ai: 0.78, wbc: 0.6, schade: 15, pech: 0.06 },
+    normaal: { naam: 'Normaal', ai: 0.9,  wbc: 1.0, schade: 30, pech: 0.04 },
+    snel:    { naam: 'Turbo',   ai: 1.0,  wbc: 1.4, schade: 30, pech: 0.03 }
   },
 
   kleuren: ['#ffffff', '#ffd23f', '#3ee8ff', '#5dff8f', '#ff9b3d', '#b38cff', '#ff6b9a', '#9be15d'],
