@@ -1,0 +1,149 @@
+.powerlab .top h1 {
+  font-size: clamp(24px, 4vw, 36px);
+  overflow-wrap: anywhere;
+}
+.powerlab .layout { grid-template-columns: minmax(290px, .75fr) minmax(0, 1.25fr); }
+.powerlab h2 { margin: 0 0 10px; }
+.powerlab .panel-top h2 { margin: 0; }
+.module-select { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; }
+.module-select label { font-weight: 700; }
+.powerlab select, .powerlab input[type="text"] {
+  min-height: 44px;
+  max-width: 100%;
+  border: 1px solid var(--ol-veldrand, #69778a);
+  border-radius: 8px;
+  background: white;
+  color: var(--ol-ink);
+  font: inherit;
+  padding: 6px 9px;
+}
+.module-select select { flex: 1 1 230px; width: auto; min-width: 0; }
+.powerlab [hidden] { display: none !important; }
+.powerlab button:focus-visible, .powerlab select:focus-visible, .powerlab input:focus-visible {
+  outline: 3px solid var(--ol-ink);
+  outline-offset: 3px;
+}
+.buttons, .panel-top { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.panel-top { justify-content: space-between; margin-bottom: 9px; }
+.powerlab .buttons button, .powerlab .btn { min-height: 44px; }
+.powerlab button[aria-pressed="true"] { border-color: var(--vak); background: var(--vak-soft); color: var(--ol-ink); }
+.visuals { min-width: 0; display: grid; gap: 14px; }
+.powerlab #stage {
+  display: block;
+  background: #f1f6fa radial-gradient(#c6d3e1 1px, transparent 1px) 0 0 / 13px 13px;
+  border: 1px solid #cbd9e5;
+  border-radius: 9px;
+  overflow: hidden;
+  height: auto;
+  min-height: 0;
+}
+#circuit { display: block; width: 100%; max-height: 242px; }
+#circuit text {
+  fill: #182841;
+  font: 700 16px "Atkinson Hyperlegible", sans-serif;
+  text-anchor: middle;
+  paint-order: stroke;
+  stroke: #f1f6fa;
+  stroke-width: 2px;
+  stroke-linejoin: round;
+}
+#circuit .wire, #circuit .coil, #circuit .symbol {
+  stroke: #283e57;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#circuit .wire, #circuit .coil { fill: none; }
+#circuit .symbol { fill: #fff; }
+#circuit .node { fill: #283e57; }
+#circuit .frame { fill: url(#frame); stroke: #637b97; stroke-width: 2; }
+#circuit .metal { fill: #aec4d7; stroke: #46627c; }
+#circuit .copper { fill: url(#copper); stroke: #9c5129; }
+#circuit .p-type { fill: #f3c4b8; stroke: #b15d4e; }
+#circuit .n-type { fill: #add5e8; stroke: #477a95; }
+#circuit .depletion { fill: #f5f0ff; stroke: #746296; stroke-dasharray: 4 3; opacity: .8; }
+#circuit .insulator { fill: #ece5f6; stroke: #82749a; }
+#circuit .paper, #circuit .rotor-gap { fill: #f8fbff; stroke: #57718e; }
+#circuit .channel { fill: #317b99; stroke: #163f60; }
+#circuit .flux, #circuit .field-arrow { stroke: #17668c; stroke-width: 4; fill: none; }
+#circuit .flow {
+  stroke: #bb4613;
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  stroke-dasharray: 2 10;
+  fill: none;
+  pointer-events: none;
+  stroke-dashoffset: var(--flow-offset, 0);
+}
+#circuit .flow.reverse { stroke-dashoffset: calc(-1 * var(--flow-offset, 0)); }
+#circuit .flow.secondary { stroke: #15699e; }
+#circuit .flow-arrow { fill: #bb4613; pointer-events: none; }
+#circuit .flow-arrow.secondary { fill: #15699e; }
+.circuit-legend { margin: 5px 0; color: var(--ol-soft); font-size: .86rem; }
+.phase-picker { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 8px; }
+.phase-picker select { flex: 1 1 220px; min-width: 0; }
+.powerlab .mobile-jump { display: none; }
+.powerlab .scope-jumps { margin-top: 10px; }
+.powerlab[data-mode="uitleg"] [data-jump="bediening"] { display: none; }
+.powerlab #opdracht p, .powerlab .module-level { margin-block: 6px 12px; }
+.powerlab #opdracht h3 { margin-block: 8px 4px; }
+.powerlab #opdracht .lesson-step { margin: 4px 0 12px; }
+.powerlab .ol-animatie-bediening { padding-top: 0; }
+.powerlab .ol-animatie-bediening[hidden] { display: none; }
+.phase-picker label, .scope-label { font-weight: 700; font-size: .9rem; }
+.powerlab #phase { margin: 8px 0; min-height: 2em; padding: 5px 0; }
+#trap, #converter-onderdeel { margin-bottom: 6px; }
+#bediening { display: grid; gap: 12px; margin-bottom: 8px; }
+.setting { display: grid; gap: 3px; }
+.setting .setting-name { display: flex; justify-content: space-between; gap: 8px; }
+.setting .setting-name span, #tijdstip { font-weight: 700; white-space: nowrap; }
+.powerlab input[type="range"] { width: 100%; min-height: 44px; margin: 0; accent-color: var(--vak); cursor: pointer; }
+.measurements, .readings { display: grid; gap: 5px 10px; margin: 0; font-variant-numeric: tabular-nums; }
+.measurements { grid-template-columns: minmax(0, 1fr) auto; }
+.measurements > div, .readings > div { display: contents; }
+.measurements dt { border-bottom: 1px solid var(--ol-line); padding: 5px 0; }
+.measurements dd { border-bottom: 1px solid var(--ol-line); padding: 5px 0; margin: 0; text-align: right; font-weight: 700; white-space: nowrap; }
+.readings { grid-template-columns: repeat(auto-fit, minmax(106px, 1fr)); margin-top: 5px; font-size: .88rem; }
+.readings > div { display: block; border-left: 3px solid var(--trace, var(--ol-line)); padding-left: 6px; }
+.readings dd { margin: 0; font-weight: 700; }
+.scope-plot { margin: 0 0 8px; }
+.scope-plot svg { display: block; width: 100%; height: auto; background: #f0f5f8; border-radius: 7px; cursor: crosshair; }
+.scope-plot text { fill: #33475e; font: 700 15px "Atkinson Hyperlegible", sans-serif; }
+.scope-plot .grid { stroke: #c5d4df; stroke-width: 1; }
+.scope-plot .zero { stroke: #596e85; stroke-dasharray: 4 3; }
+.scope-plot .wave { fill: none; stroke-width: 2; }
+.scope-plot .cursor { stroke: #162a41; stroke-dasharray: 3 2; stroke-width: 1.5; pointer-events: none; }
+.trace-controls { margin-top: 2px; }
+.powerlab .trace-toggle { font-size: .88rem; padding: 3px 8px; }
+.trace-dot { display: inline-block; width: 9px; height: 9px; margin-right: 5px; border-radius: 50%; background: var(--trace); }
+.trace-toggle[aria-pressed="false"] .trace-dot { background: white; border: 1px solid currentColor; }
+.powerlab .module-level, .powerlab .muted { color: var(--ol-soft); font-size: .94rem; }
+.lesson-step { min-height: 5em; }
+.powerlab .task-answer { width: min(100%, 150px); }
+.powerlab .feedback:not(:empty) { margin-top: 8px; }
+.powerlab .docent { margin-top: 16px; }
+.over-onderdeel { max-width: 68ch; margin: 20px auto; padding: 0 16px; }
+@media (max-width: 879px) {
+  .powerlab .layout { grid-template-columns: minmax(0, 1fr); }
+  .powerlab .visuals, .powerlab .left { display: contents; }
+  .powerlab .visual-card { order: -2; }
+  .powerlab #opdracht { order: -1; }
+  .powerlab:not([data-mode="vrij"]) #opdracht { order: -3; }
+  .powerlab .mobile-jump { display: inline-block; }
+  .powerlab .scope-card { order: 2; }
+}
+@media (max-width: 420px) {
+  .powerlab .card { padding: 10px; }
+  .powerlab .tabs { margin-left: 0; }
+  .powerlab .readings { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .powerlab .panel-top { gap: 4px; }
+  .powerlab .module-select select { flex-basis: 100%; }
+}
+.powerlab .feedback:not(:empty) { padding: 8px 10px; border-left: 4px solid var(--vak); border-radius: 6px; background: var(--vak-soft); }
+.powerlab .feedback[data-state="good"] { border-color: var(--ol-good); background: var(--ol-good-bg); }
+.powerlab .feedback[data-state="bad"] { border-color: var(--ol-bad); background: var(--ol-bad-bg); }
+.powerlab .feedback[data-state="hint"] { border-color: var(--ol-hint); background: var(--ol-hint-bg); }
+@media (max-width: 520px) {
+  #circuit text { font-size: 19px; }
+  .scope-plot text { font-size: 21px; }
+}

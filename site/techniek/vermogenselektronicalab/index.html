@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vermogenselektronicalab — Oefenlab Techniek</title>
+  <meta name="description" content="Onderzoek diodes, PWM, H-bruggen, converters en een frequentieregelaar met bewegende schakelschema’s en een virtuele oscilloscoop.">
+  <link rel="icon" href="../../favicon.ico">
+  <link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+  <link rel="stylesheet" href="../../gedeeld/lab.css">
+  <link rel="stylesheet" href="./stijl.css">
+</head>
+<body data-vak="techniek" data-lab="vermogenselektronicalab">
+  <main class="wrap powerlab" data-mode="vrij">
+    <header class="top">
+      <h1 class="logo">Vermogenselektronicalab</h1>
+      <nav class="tabs" role="tablist" aria-label="Werkvorm">
+        <button id="tab-oefen" type="button" role="tab" data-tab="oefen" aria-controls="werkblad" aria-selected="false" tabindex="-1">Oefenen</button>
+        <button id="tab-vrij" type="button" role="tab" data-tab="vrij" aria-controls="werkblad" aria-selected="true">Vrij proberen</button>
+        <button id="tab-uitleg" type="button" role="tab" data-tab="uitleg" aria-controls="werkblad" aria-selected="false" tabindex="-1">Uitleg</button>
+      </nav>
+    </header>
+    <div class="module-select card">
+      <label for="module">Onderdeel</label>
+      <select id="module" class="pick"></select>
+      <div class="buttons" role="group" aria-label="Bladeren door de onderdelen">
+        <button class="btn sec" id="vorige-module" type="button" aria-label="Vorig onderdeel">←</button>
+        <button class="btn sec" id="volgende-module" type="button" aria-label="Volgend onderdeel">→</button>
+      </div>
+    </div>
+
+    <div class="layout">
+      <div id="werkblad" class="left" role="tabpanel" aria-labelledby="tab-vrij">
+        <section id="opdracht" class="card"></section>
+        <section id="instellingen" class="card">
+          <h2>Instellingen</h2>
+          <div id="bediening"></div>
+          <div class="buttons">
+            <button type="button" class="btn sec" id="herstel">Beginwaarden</button>
+            <button type="button" class="btn sec mobile-jump" data-jump="tijdwijzer">Naar oscilloscoop</button>
+          </div>
+        </section>
+        <section id="metingen" class="card">
+          <h2>Meetwaarden</h2>
+          <dl id="meetwaarden" class="measurements"></dl>
+        </section>
+      </div>
+
+      <div class="visuals">
+        <section class="card visual-card" aria-labelledby="beeldtitel">
+          <div class="panel-top">
+            <h2 id="beeldtitel">Schakeling</h2>
+            <div class="buttons" role="group" aria-label="Beeldweergave">
+              <button type="button" class="btn sec" id="schema" aria-pressed="true">Schema</button>
+              <button type="button" class="btn sec" id="doorsnede" aria-pressed="false">Doorsnede</button>
+            </div>
+          </div>
+          <div id="trap" class="buttons" role="group" aria-label="Deel van de frequentieregelaar" hidden>
+            <button type="button" class="btn sec" id="front" aria-pressed="true">Brug en tussenkring</button>
+            <button type="button" class="btn sec" id="output" aria-pressed="false">Inverter en motor</button>
+          </div>
+          <div id="converter-onderdeel" class="buttons" role="group" aria-label="Doorsnede converter" hidden>
+            <button type="button" class="btn sec" id="spoel" aria-pressed="true">Spoel</button>
+            <button type="button" class="btn sec" id="condensator" aria-pressed="false">Condensator</button>
+          </div>
+          <div id="stage">
+            <svg id="circuit" viewBox="0 0 500 249" role="img" aria-label="Schakelschema"></svg>
+          </div>
+          <p id="beeldlegenda" class="circuit-legend">De gekleurde pijltjes volgen de conventionele stroom.</p>
+          <p id="phase" class="caption"></p>
+          <div class="phase-picker">
+            <label for="fasekeuze">Schakelfase bekijken</label>
+            <select id="fasekeuze"></select>
+            <button type="button" class="btn sec mobile-jump" data-jump="tijdwijzer">Naar oscilloscoop</button>
+          </div>
+        </section>
+
+        <section class="card scope-card" aria-labelledby="scopetitel">
+          <div class="panel-top">
+            <h2 id="scopetitel">Oscilloscoop</h2>
+            <div>
+              <label for="tijdbasis" class="scope-label">Tijdbasis</label>
+              <select id="tijdbasis"></select>
+            </div>
+          </div>
+          <div id="plots"></div>
+          <label for="tijdwijzer">Tijdwijzer <span id="tijdstip"></span></label>
+          <input id="tijdwijzer" type="range" min="0" max="1000" value="0">
+          <dl id="cursorwaarden" class="readings"></dl>
+          <div class="buttons scope-jumps">
+            <button type="button" class="btn sec mobile-jump" data-jump="fasekeuze">Naar schakeling</button>
+            <button type="button" class="btn sec mobile-jump" data-jump="bediening">Naar instellingen</button>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <details class="card docent uitklap">
+      <summary>Voor de docent</summary>
+      <h2>Modelgrenzen per onderdeel</h2>
+      <p id="modelgrenzen"></p>
+      <p>Alle bronnen en belastingen zijn virtueel. De schakelschema’s en doorsneden zijn vereenvoudigde beelden. De cursor koppelt stroompaden aan hetzelfde sample als de grafiek. De animatie speelt de gekozen tijdbasis vertraagd af.</p>
+      <h3>Vakbronnen</h3>
+      <ul>
+        <li><a href="https://www.allaboutcircuits.com/textbook/semiconductors/chpt-3/rectifier-circuits/">All About Circuits — gelijkrichting en diodebruggen</a></li>
+        <li><a href="https://ocw.mit.edu/courses/6-622-power-electronics-spring-2023/">MIT OpenCourseWare 6.622 — schakelaars, converters en invertermodulatie</a></li>
+        <li><a href="../elektromotorlab/">Elektromotorlab — motorkoppel, tegen-EMK en draaiveld</a></li>
+        <li><a href="../../natuurkunde/schakelingenlab/schakelingenlab.html">Schakelingenlab — symbolen en onderdelen</a></li>
+      </ul>
+    </details>
+  </main>
+
+  <!-- over-dit-onderdeel: handmatig -->
+  <details class="over-onderdeel">
+    <summary>Over dit onderdeel</summary>
+    <p>Wissel tussen zeven virtuele schakelingen. Lees spanning, stroom en schakelstanden af. Voor vmbo, mbo en hbo.</p>
+    <p>Techniek · Mechatronica</p>
+  </details>
+  <!-- /over-dit-onderdeel -->
+  <script src="../../gedeeld/animatie-bediening.js" data-animatie-anchor="#stage" defer></script>
+  <script type="module" src="./app.js"></script>
+  <script src="../../terug.js" defer></script>
+</body>
+</html>
