@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scheikunde verdiepen · Oefenlab</title>
+  <meta name="description" content="Onderzoek titraties, aminozuren, polymeren, spectra en andere scheikundige modellen met virtuele proeven.">
+  <link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+  <link rel="stylesheet" href="../../gedeeld/lab.css">
+  <link rel="stylesheet" href="stijl.css">
+</head>
+<body data-vak="scheikunde">
+<div class="wrap verdieping">
+  <header class="top">
+    <div class="labkop">
+      <a id="terug-lab" href="../evenwicht/">← Scheikundelab</a>
+      <h1 class="logo">Scheikunde verdiepen</h1>
+      <p class="niveau" id="niveau"></p>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" id="tab-oefen" aria-controls="oefen" aria-selected="false" tabindex="-1">Oefenen</button>
+      <button type="button" role="tab" id="tab-vrij" aria-controls="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" id="tab-uitleg" aria-controls="uitleg" aria-selected="false" tabindex="-1">Uitleg</button>
+    </nav>
+  </header>
+  <main>
+    <label class="proefkiezer" for="werkpakket">Proef kiezen <select id="werkpakket"></select></label>
+    <div class="proefvlak">
+      <div>
+        <section id="vrij" role="tabpanel" aria-labelledby="tab-vrij">
+          <div class="card">
+            <div class="kop"><h2>Instellen</h2><details class="info"><summary aria-label="Hulp bij instellen">?</summary>
+              <p>Gebruik de schuiven of de pijltjestoetsen. Veranderingen zie je in het meetbeeld.</p>
+            </details></div>
+            <p id="intro"></p>
+            <div id="instellingen"></div>
+            <div id="proefknoppen" class="knoppen"></div>
+            <div id="proefkeuze"></div>
+          </div>
+        </section>
+        <section id="uitleg" role="tabpanel" aria-labelledby="tab-uitleg" hidden>
+          <div class="card walk" id="stappen"></div>
+          <details class="card onderzoek">
+            <summary>De drie niveaus</summary>
+            <dl id="drie-niveaus"></dl>
+          </details>
+        </section>
+        <section id="oefen" role="tabpanel" aria-labelledby="tab-oefen" hidden>
+          <div class="card" id="ronde"></div>
+        </section>
+      </div>
+      <aside class="card meting" aria-labelledby="meetkop">
+        <h2 id="meetkop">Meetbeeld</h2>
+        <div class="instrumenten"><div id="beeld"></div><div id="grafiek"></div></div>
+        <div class="caption" id="bijschrift" aria-live="polite"></div>
+        <dl class="meetwaarden" id="meetwaarden"></dl>
+        <div id="meetgegevens"></div>
+      </aside>
+    </div>
+    <div id="proefnotities">
+      <details class="card onderzoek"><summary>Onderzoeksopdracht</summary><p id="onderzoek"></p></details>
+      <section class="card" id="meetlog" hidden>
+        <h2>Opgeslagen metingen</h2>
+        <div id="meetlog-tabel"></div>
+        <button type="button" class="btn sec" id="meetlog-wis">Wis metingen</button>
+      </section>
+    </div>
+    <details class="card docent uitklap">
+      <summary>Voor de docent</summary>
+      <p id="model"></p>
+      <h3>Bronnen en vervolglabs</h3>
+      <ul id="bronnen"></ul>
+    </details>
+  </main>
+</div>
+<script src="../../terug.js" defer></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
