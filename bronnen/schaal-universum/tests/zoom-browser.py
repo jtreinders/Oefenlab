@@ -67,7 +67,12 @@ with sync_playwright() as playwright:
     mobile.touchscreen.tap(x, y)
     expect(caption).not_to_have_text("Het zonnestelsel in 3D")
     if args.beelden:
-        mobile.screenshot(path=args.beelden / "zonnestelsel-aanraken-390.jpg", quality=84)
+        mobile.locator("#v3kies").select_option("jupiter")
+        expect(caption).to_have_text("Jupiter")
+        mobile.wait_for_timeout(1600)  # Laat de camera uitvliegen voor het screenshot.
+        mobile.locator(".viewer-card").screenshot(
+            path=args.beelden / "zonnestelsel-aanraken-390.jpg", quality=84,
+        )
     browser.close()
 
 print("Chromium: toetsenbordzoom op 1280 px en knijpen gevolgd door aantikken op 390 px geslaagd.")

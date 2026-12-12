@@ -10,7 +10,7 @@ De wijziging in #1314 bouwt een aparte logaritmische schaalverkenning en voegt a
 
 - `node --test bronnen/schaal-universum/tests/aanwijzer.test.mjs` · vier gevallen geslaagd. Tik, slepen met terugkeer, beide loslaatvolgordes en annuleren.
 - `python3 bronnen/schaal-universum/tests/zoom-browser.py` · Chromium. Op 1280 px toetsenbordzoom in beide richtingen. Op 390 px een CDP-knijpgebaar met twee vingers, camerabeweging en vervolgens een losse tik met selectie. De browser simuleert een telefoon.
-- [Screenshot toetsenbordzoom op 1280 px](../../controles/sessie-25/afstanden-toetsenbord-1280.jpg) · [Screenshot na aantikken op 390 px](../../controles/sessie-25/zonnestelsel-aanraken-390.jpg).
+- [Screenshot toetsenbordzoom op 1280 px](../../controles/sessie-25/afstanden-toetsenbord-1280.jpg) · [Screenshot van Jupiter na de mobiele proef op 390 px](../../controles/sessie-25/zonnestelsel-aanraken-390.jpg).
 - Safari op fysieke hardware en handmatige schermlezertests staan nog open. Logboekconcept `schaal-universum-zoombediening`.
 
 ## Sessie 16 · Industriële meettechniek
@@ -35,7 +35,7 @@ Op `24c4ca8d` slaagden hier vijf modeltests en de Chromium-proef op 390 px, incl
 
 ## Centrale integratie en opvolging
 
-[#1343](https://github.com/jtreinders/Oefenlab/pull/1343) ging tijdens sessie 25 van concept naar gemerged op `212403e5`. De PR registreert 24 nieuwe tegels, voegt Geschiedenis en Lichamelijke opvoeding toe en maakt het mbo-aanbod filterbaar. De 24 routes hebben in de integratieversie een tegelbeeld en sitemapvermelding. De aardrijkskunde-, geschiedenis-, biologie-, techniek-, natuurkunde- en sportroutes werden in de eerdere liveversie `95c043f4` al rechtstreeks met HTTP 200 geleverd. De werkelijke HTML-bestanden kwamen overeen met de in `versie.json` opgeslagen SHA-256. De homepage op de samengevoegde versie is in Chromium op 1280 en 390 px beproefd via Tijdreislab, Trainingslab en Procesindustrielab. Per route zijn vak, zoeken, kaartbeeld en teruglink getest. Procesindustrielab is ook met Mbo-filter gevonden. Publicatie van de nieuwe catalogus wordt gevolgd via [run 49032787824](https://github.com/jtreinders/Oefenlab/actions/runs/49032787824).
+[#1343](https://github.com/jtreinders/Oefenlab/pull/1343) ging tijdens sessie 25 van concept naar gemerged op `212403e5`. De PR registreert 24 nieuwe tegels, voegt Geschiedenis en Lichamelijke opvoeding toe en maakt het mbo-aanbod filterbaar. De 24 routes hebben in de integratieversie een tegelbeeld en sitemapvermelding. De aardrijkskunde-, geschiedenis-, biologie-, techniek-, natuurkunde- en sportroutes werden in de eerdere liveversie `95c043f4` al rechtstreeks met HTTP 200 geleverd. De werkelijke HTML-bestanden kwamen overeen met de in `versie.json` opgeslagen SHA-256. De homepage op de samengevoegde versie is in Chromium op 1280 en 390 px beproefd via Tijdreislab, Trainingslab en Procesindustrielab. Per route zijn vak, zoeken, kaartbeeld en teruglink getest. Procesindustrielab is ook met Mbo-filter gevonden. De eerste cataloguspublicatie via [run 49032787824](https://github.com/jtreinders/Oefenlab/actions/runs/49032787824) is door een nieuwere main-commit vervangen. [Run 49033573711](https://github.com/jtreinders/Oefenlab/actions/runs/49033573711) bevat de integratie eveneens.
 
 ### Eerstvolgende catalogusstap
 
@@ -54,7 +54,7 @@ Voer één aansluitende registratie-PR uit zodra de betreffende inhoud op main s
 - **I-006**. Leg de bestaande routes Zon, maan en sterren en Schaal van het universum vast, aangevuld met `natuurkunde/schaal-universum/#kosmische-proeven` en Schaallab uit #1314. Houd de beelddekking van #622 en de beoordeling van #536 apart.
 - Neem de reeds geschreven logboekconcepten op of verwijs ernaar indien ze al bestaan. Controleer na de normale publicatie de vijf URL’s, nieuwe tegelbeelden, sitemap, zoekopdrachten en teruglinks. Leg publicatie pas vast na die livecontrole.
 
-De bestaande tegels Rekenen met formules en Oefenen in Binas werken live. [#1177](https://github.com/jtreinders/Oefenlab/issues/1177) staat nog open. De livecontrole bevestigt de routes en is geen verificatie van ieder syllabusdomein en iedere boekverwijzing.
+De tegels Rekenen met formules en Oefenen in Binas werken live. De 30 modeltests zijn geslaagd en het filter Alleen examenformules is aanwezig voor havo/vwo. [#1177](https://github.com/jtreinders/Oefenlab/issues/1177) blijft open: [#1264](https://github.com/jtreinders/Oefenlab/pull/1264) noemt nog gravitatie-energie en spectraallijnen van waterstof. De tabellen uit de fysieke boeken zijn in deze sessie niet opnieuw geverifieerd.
 
 ## Statusmatrix sessies 1 t/m 24
 
