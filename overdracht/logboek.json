@@ -5987,5 +5987,28 @@
       "scheikunde/verdieping/organisch.js",
       "scheikunde/verdieping/meten-en-rekenen.js"
     ]
+  },
+  {
+    "id": "procesindustrielab-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Procesindustrielab",
+    "omschrijving": "Kijk in reactoren, scheiders en een fabriek. Verander instellingen, meet materiaal- en warmtestromen en onderzoek storingen.",
+    "vak": "techniek",
+    "lab": null,
+    "onderdeel": "Procesindustrielab",
+    "url": "techniek/procesindustrielab/index.html",
+    "type": "nieuw",
+    "prs": [
+      1312
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/procesindustrielab/index.html",
+      "techniek/procesindustrielab/app.mjs",
+      "techniek/procesindustrielab/model.mjs",
+      "techniek/procesindustrielab/beeld.mjs",
+      "techniek/procesindustrielab/inhoud.mjs"
+    ]
   }
 ]
