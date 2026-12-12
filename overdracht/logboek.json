@@ -6076,5 +6076,47 @@
       "biologie/trainingslab/model.mjs",
       "biologie/trainingslab/inhoud.mjs"
     ]
+  },
+  {
+    "id": "schaallab-schaalreizen",
+    "publicatiedatum": null,
+    "titel": "Schaallab: van plancklengte tot heelal",
+    "omschrijving": "Zoek, zoom en vergelijk 336 afmetingen en afstanden. Bekijk hoe elke maat is bepaald en oefen met machten van tien.",
+    "vak": "natuurkunde",
+    "lab": null,
+    "onderdeel": "Schaallab",
+    "url": "natuurkunde/schaallab/index.html",
+    "type": "nieuw",
+    "prs": [
+      1314
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/schaallab/index.html",
+      "natuurkunde/schaallab/catalogus.json",
+      "natuurkunde/schaallab/schaallab.mjs"
+    ]
+  },
+  {
+    "id": "schaal-universum-beweging-tijd",
+    "publicatiedatum": null,
+    "titel": "Onderzoek beweging en tijd in het heelal",
+    "omschrijving": "Vergelijk mogelijke banen voor Andromeda en de Melkweg, bekijk getijdenstaarten en onderzoek hoeveel jaar het licht van verre sterrenstelsels onderweg is.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/schaal-universum/index.html",
+    "onderdeel": null,
+    "url": "natuurkunde/schaal-universum/index.html#kosmische-proeven",
+    "type": "verbeterd",
+    "prs": [
+      1314
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/schaal-universum/index.html",
+      "natuurkunde/schaal-universum/banen.mjs",
+      "natuurkunde/schaal-universum/kosmologie.mjs"
+    ]
   }
 ]

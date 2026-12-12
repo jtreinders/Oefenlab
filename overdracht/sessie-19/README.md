@@ -2,7 +2,7 @@
 
 Werkpakket R uit [#1290](https://github.com/jtreinders/Oefenlab/issues/1290) · [#622](https://github.com/jtreinders/Oefenlab/issues/622) · [#536](https://github.com/jtreinders/Oefenlab/issues/536) · branch `codex/schaallab-sterrenkunde-uitbreiding`.
 
-[Pull request #1314](https://github.com/jtreinders/Oefenlab/pull/1314) · startbasis `518bcc63`, herbaseerd op `11941ae6` vóór review.
+[Pull request #1314](https://github.com/jtreinders/Oefenlab/pull/1314) · startbasis `518bcc63`, herbaseerd op `11941ae6` en vóór review bijgewerkt met `95c043f4`.
 
 ## Leerlingroutes
 
@@ -66,5 +66,7 @@ De herkomst van de eerdere zoommotor en beeldpilot blijft traceerbaar via #624. 
 - `python3 tools/controleer.py` · geen fouten. Bestaande waarschuwing voor de pauzeknop van Stereolab.
 - `node bronnen/schaallab/tests/browser.cjs` · gerichte browserproeven vanaf een lokale server op poort 3000. De browserproef gebruikt Playwright en Chromium via `CHROMIUM` of `/usr/bin/chromium`. Kies WebKit met `SCHAALLAB_BROWSER=webkit`, één viewport met `SCHAALLAB_PROFIEL` en een screenshotmap met `SCHAALLAB_SCREENSHOTS`.
 - Getest in Chromium 156 op 1440 × 900, 768 × 1024 en 390 × 844. WebKit 26.5 is aanvullend op het tabletprofiel getest. Chromium gebruikt CDP-aanraakinput voor tweevingerzoom. De WebKit-proef gebruikt synthetische pointergebeurtenissen voor hetzelfde gebaar. De mobiele proeven omvatten rotatie en controle op overloop bij 320 px. Gemeten onderdelen zijn zoeken, favorieten na herladen, vergelijken, WebP-laden, schaalgrenzen, les en oefenfeedback, scenariowissel, tijd, tijdlijn en bestaande 3D-routering. Fysieke iPad- en telefoonhardware, schermlezers en piekgeheugen op echte toestellen vallen buiten deze tests.
+
+- Een gerichte proef met 120 zoomupdates rond de planeetschaal op DPR 2 haalde gemiddeld 60,0 fps in headless Chromium op telefoonformaat en 23,5 fps in headless WebKit op tabletformaat. WebKit registreerde een p95-frame-interval van 59 ms. Dat is een beperking van de gemeten tabletproef.
 
 [Schaallab desktop](schermen/schaallab-desktop.webp) · [Schaallab mobiel](schermen/schaallab-mobiel.webp) · [Banen en afstandsgrafiek](schermen/lokale-groep-desktop.webp) · [Getijdenstaarten](schermen/getijden-desktop.webp) · [Kosmische tijdlijn mobiel](schermen/tijdlijn-mobiel.webp).
