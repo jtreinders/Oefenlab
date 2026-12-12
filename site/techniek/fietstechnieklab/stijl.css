@@ -1,0 +1,77 @@
+[hidden] { display: none !important; }
+body[data-vak="techniek"] { --vak: #475569; --vak-soft: #e8eef5; }
+.wrap { max-width: 1370px; }
+.top .tabs { margin-left: auto; }
+.modulekeuze { display: grid; grid-template-columns: minmax(0, 3fr) minmax(104px, 1fr); gap: 12px; margin-bottom: 16px; }
+.modulekeuze > div { min-width: 0; }
+.modulekeuze label, .field label { display: block; font-weight: 700; }
+select, input[type="text"] {
+  min-height: 44px;
+  min-width: 0;
+  max-width: 100%;
+  border: 1px solid var(--ol-veldrand);
+  border-radius: var(--r);
+  background: white;
+  color: var(--ink);
+  padding: 5px 8px;
+  font: inherit;
+}
+.modulekeuze select, .field select, .field input { width: 100%; }
+#lab-layout { grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.16fr); }
+#lab-layout.practice { grid-template-columns: minmax(0, 48rem); }
+#stage { width: 100%; height: auto; display: block; }
+#visual-tools { display: grid; gap: 8px; padding: 11px 14px 0; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.actions .btn { white-space: normal; }
+.actions [aria-pressed="true"], #outside[aria-pressed="true"] { background: var(--vak); color: white; }
+.parts { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 14px; padding: 0 14px; list-style: none; }
+.legend li { display: flex; align-items: center; gap: 6px; font-size: 0.84rem; }
+.legend li::before { content: ''; width: 12px; height: 5px; border-radius: 2px; background: var(--legend); }
+.mechanical { --legend: #087568; } .force { --legend: #b6461c; }
+.electricity { --legend: #7046a8; } .air { --legend: #176caa; }
+.caption { margin: 0; padding: 10px 14px; text-align: left; }
+.meters { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); gap: 7px; padding: 0 14px 12px; margin: 0; }
+.meters > div { background: var(--paper); border: 1px solid var(--line); padding: 6px 9px; border-radius: 7px; }
+.meters dt, #plot-note { font-size: 0.9rem; }
+.meters dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+#chart-box { margin: 0 14px 14px; border-top: 1px solid var(--line); }
+#chart-box summary, .docent summary { min-height: 44px; padding-block: 9px; cursor: pointer; font-weight: 700; }
+#plot { display: block; width: 100%; height: auto; }
+.inputs { display: grid; gap: 6px 14px; grid-template-columns: repeat(auto-fit, minmax(min(196px, 100%), 1fr)); margin-block: 15px; }
+.field { display: flex; flex-direction: column; justify-content: flex-end; min-width: 0; }
+.field output { color: var(--vak); padding-left: 5px; font-variant-numeric: tabular-nums; }
+.field input { min-width: 0; height: 44px; margin: 0; accent-color: var(--vak); }
+.demotext { background: var(--wash); border-radius: var(--r); padding: 12px; margin-block: 12px; }
+.demotext h3 { margin-top: 0; }
+.path li { grid-template-columns: minmax(0, 1fr) auto; align-items: start; }
+.path li > :nth-child(2) { grid-row: 2; }
+.path li > :nth-child(3) { grid-row: 3; }
+.path li > button { grid-column: 2; grid-row: 1 / span 3; align-self: center; }
+.answer-choice { display: flex; align-items: center; gap: 8px; min-height: 44px; }
+.answer-choice input { accent-color: var(--vak); width: 20px; height: 20px; }
+#answer fieldset { border: 0; padding: 0; margin: 0 0 8px; }
+#answer .actions { margin-top: 10px; }
+#answer + .fb { margin-top: 10px; }
+@media (min-width: 881px) {
+  #viewer { max-height: calc(100dvh - 20px); overflow: auto; }
+}
+@media (max-width: 880px) {
+  #lab-layout { display: flex; flex-direction: column; }
+  #viewer { order: -1; position: static; width: 100%; }
+  #worksheet { width: 100%; }
+}
+@media (max-width: 520px) {
+  .wrap { padding-inline: 9px; }
+  header.top { gap: 6px; }
+  .top .tabs { margin-left: 0; }
+  nav.tabs button[role="tab"] { padding-inline: 8px; }
+  .modulekeuze { grid-template-columns: minmax(0, 1fr) 77px; gap: 7px; padding: 8px; }
+  #visual-tools { gap: 6px; padding-inline: 8px; }
+  .actions { gap: 6px; }
+  #visual-tools .btn { padding-inline: 10px; }
+  .meters { padding-inline: 8px; }
+}
+
+.no-score { font-size: 0.94rem; color: var(--muted); margin-block: 4px; }
+#teacher-content p { max-width: 68ch; }

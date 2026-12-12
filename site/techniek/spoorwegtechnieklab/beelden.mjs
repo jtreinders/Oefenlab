@@ -1,0 +1,339 @@
+import {zuigerweg} from '../motorenlab/kern.js';
+import {color} from '../fietstechnieklab/tekenen.mjs';
+import {traction,diesel,supply,contact,headway} from './proeven.mjs';
+import {clamp} from '../fietstechnieklab/model.mjs';
+const {ink,metal,dark,paper,motion,force,electric,air,gold}=color;
+const TAU=Math.PI*2;
+const steel='#7992a8';
+
+function rail(d,x1,y,x2){
+  for(let x=x1+12;x<x2;x+=31)d.stroke([[x-8,y+7],[x+10,y+7]],'#a29180',7);
+  d.stroke([[x1,y],[x2,y]],dark,5);
+  d.stroke([[x1,y-2],[x2,y-2]],metal,1.4);
+}
+function profile(d,x,y,w,h,body='#c5d8e6'){
+  const shape=[[x,y+h],[x,y+32],[x+25,y+5],[x+w-34,y+5],[x+w-16,y+17],[x+w,y+43],[x+w,y+h]];
+  d.stroke(shape,ink,3,true,body);
+  d.stroke([[x+2,y+h-14],[x+w-1,y+h-14]],motion,5);
+  d.stroke([[x+13,y+33],[x+32,y+13],[x+62,y+13],[x+62,y+33]],ink,2,true,'#d9f0f8');
+  d.stroke([[x+w-60,y+13],[x+w-34,y+13],[x+w-18,y+33],[x+w-60,y+33]],ink,2,true,'#d9f0f8');
+}
+function bogie(d,x,y,angle){
+  d.box(x-55,y-26,110,23,dark);
+  d.wheel(x-34,y,22,angle,true);d.wheel(x+34,y,22,angle,true);
+  d.box(x-26,y-11,52,10,metal);
+}
+function pantograph(d,x,y){
+  d.stroke([[x-30,y],[x-8,y-28],[x+8,y-43],[x+29,y]],dark,4,true);
+  d.stroke([[x-17,y-43],[x+32,y-43]],ink,5);
+}
+function batteryCabinet(d,x,y){
+  d.box(x,y,82,55,metal);
+  for(let i=0;i<5;i++){
+    d.stroke([[x+8+i*12,y+5],[x+8+i*12,y+49]],dark,3);
+  }
+  d.box(x+58,y+10,17,15,'#dec5ee',electric,2);
+}
+function trainTrack(d,x,y,angle,fill='#7c9eaf',length=52){
+  d.at(x,y,angle,()=>{
+    d.box(-length/2,-7,length,14,fill,ink,6);
+    d.box(length/2-13,-4,8,8,'#e1f4fb',ink,2);
+    d.stroke([[-9,-5],[-9,5]],paper,2);
+    d.stroke([[8,-5],[8,5]],paper,2);
+  });
+}
+function electricTrain(d,p,s,outside){
+  const a=traction(p);
+  rail(d,49,302,673);
+  d.stroke([[65,103],[653,103]],electric,2.4);
+  for(const x of [70,641]){
+    d.stroke([[x,299],[x,70],[x+29,83]],dark,4);
+    d.stroke([[x,79],[x+29,103]],dark,2);
+  }
+  profile(d,104,144,507,119,outside?'#bed5e2':'#eef4fa');
+  d.part(0,()=>{pantograph(d,336,147);d.label(346,103,399,78,'Stroomafnemer',electric);});
+  d.part(3,()=>{bogie(d,212,280,s.wheel);bogie(d,530,280,s.wheel);d.label(562,292,572,326,'Wielstel');});
+  if(outside){
+    for(let i=0;i<6;i++)d.box(187+i*61,184,39,26,'#d7eff8');
+    return;
+  }
+  d.part(1,()=>{batteryCabinet(d,293,179);d.label(372,191,401,179,'Omvormer',electric);});
+  d.part(2,()=>{d.motor(514,227,29,s.wheel*2);d.stroke([[514,252],[530,273]],motion,5);d.label(511,228,531,207,'Motor');});
+  if(a.electrical){
+    d.flow([[158,103],[334,103],[334,180],[334,211],[484,211],[514,227]],s.flow,electric);
+    if(a.electrical<0)d.arrow(290,103,238,103,electric);
+    else d.arrow(238,103,290,103,electric);
+  }
+  if(p.command<0&&a.heat>0)d.arrow(479,220,449,244,gold);
+  d.arrow(350,322,350+clamp(a.force/2000,-104,104),322,force);
+}
+function engine(d,x,y,angle){
+  d.box(x,y,175,84,metal);
+  d.box(x+7,y+49,161,29,'#c1d0dd');
+  for(let i=0;i<4;i++){
+    const cx=x+25+i*41;
+    const a=angle+i*Math.PI/2;
+    const rise=(zuigerweg(a*180/Math.PI)/86-0.5)*18;
+    d.box(cx-13,y+9,26,43,paper);
+    d.box(cx-11,y+17+rise,22,12,'#b3c9d6');
+    d.stroke([[cx,y+29+rise],[cx+Math.cos(a)*7,y+63+rise]],dark,4);
+    d.disk(cx+Math.cos(a)*7,y+63+rise,5,gold);
+    d.disk(cx,y+63,10,null,dark,2);
+  }
+}
+function dieselTrain(d,p,s,outside){
+  const a=diesel(p);
+  rail(d,49,303,673);
+  profile(d,82,128,547,133,outside?'#c2d5a5':'#edf2f8');
+  d.part(3,()=>{bogie(d,188,281,s.wheel);bogie(d,522,281,s.wheel);});
+  if(outside){
+    for(let i=0;i<6;i++)d.box(157+i*69,177,49,48,'#b8c5cc');
+    return;
+  }
+  d.part(0,()=>{engine(d,155,162,s.crank);d.box(174,245,88,21,'#dab48a');
+    d.label(185,167,155,106,'Dieselmotor');d.label(196,255,86,320,'Brandstoftank',gold);});
+  d.part(1,()=>{d.stroke([[329,210],[380,210]],motion,8);d.motor(383,210,35,s.crank);
+    d.label(383,175,350,105,'Generator',electric);});
+  d.part(2,()=>{d.motor(528,226,28,s.wheel*2);d.stroke([[527,255],[525,281]],motion,4);
+    d.label(533,197,494,109,'Tractiemotor');});
+  if(a.generator>0)d.flow([[412,211],[459,211],[459,178],[526,178],[526,198]],s.flow,electric);
+  d.arrow(386,323,386+clamp(a.force/3500,0,85),323,force);
+}
+
+function power(d,p,s,outside){
+  const a=supply(p),x=243,y=112;
+  d.part(0,()=>{
+    d.stroke([[85,263],[85,202],[115,176],[167,176],[190,204],[190,263]],ink,3,true,metal);
+    if(!outside){
+      for(const cx of [112,152])for(let i=0;i<5;i++)d.disk(cx,206+i*8,9,null,electric,2);
+      d.stroke([[109,211],[109,162],[187,162],[187,113]],electric,3);
+      d.stroke([[152,241],[152,281]],dark,3);
+    }
+    d.label(109,186,32,144,'Onderstation');
+  });
+  d.part(3,()=>{rail(d,49,281,677);d.label(372,282,381,319,'Retour via spoorstaven',electric);});
+  d.part(1,()=>{
+    d.stroke([[187,y],[679,y]],electric,2);
+    for(const xx of [207,667]){
+      d.stroke([[xx,281],[xx,72],[xx+12,82]],dark,3);
+      d.stroke([[xx,78],[xx+12,112]],dark,2);
+    }
+    d.label(350,112,369,82,'Bovenleiding',electric);
+  });
+  d.part(2,()=>{
+    for(let i=0;i<p.trains;i++){
+      const tx=x+i*85;
+      d.stroke([[tx,252],[tx,181],[tx+15,166],[tx+57,166],[tx+75,181],[tx+75,252]],ink,2,true,'#c3dbe6');
+      d.box(tx+9,188,23,20,'#dfedf5');
+      d.box(tx+41,188,23,20,'#dfedf5');
+      pantograph(d,tx+35,155);
+      d.wheel(tx+20,268,12,0,true);d.wheel(tx+56,268,12,0,true);
+      if(a.current>1&&!outside)d.flow([[187,y],[tx+38,y],[tx+38,239],[tx+38,281],[151,281],[151,245]],s.flow,electric,2.4);
+    }
+  });
+  d.text(208,334,p.system?'25 kV wisselspanning':'1,5 kV gelijkspanning',ink,15);
+}
+
+function pneumatic(d,p,s,outside){
+  const xs=[205,335,465,595];
+  d.part(0,()=>{
+    d.motor(62,228,18,s.phase);
+    d.stroke([[62,224],[77,211+Math.sin(s.phase)*5]],dark,3);
+    d.at(73,208,-Math.PI/2,()=>d.actuator(0,-9,24,7+Math.sin(s.phase)*5,air));
+    d.box(95,213,74,30,'#d9e8f4',air,14);
+    d.stroke([[84,227],[95,227],[169,227],[181,227],[181,123]],air,3);
+    d.label(69,211,36,181,'Compressor',air);
+    d.label(135,242,80,330,'Hoofdreservoir',air);
+  });
+  d.part(1,()=>{
+    s.pipe.forEach((value,i)=>{
+      const x=xs[i];
+      d.stroke([[i?x-130:180,123],[x,123]],'#c5dce9',16);
+      d.stroke([[i?x-130:180,123],[x,123]],air,2+value*2.35);
+      d.stroke([[x,123],[x,188]],air,2+value*0.8);
+      d.text(x-8,99,value.toLocaleString('nl',{maximumFractionDigits:1})+' bar',air,15);
+    });
+    d.label(387,123,378,68,'Doorgaande remleiding',air);
+  });
+  xs.forEach((x,i)=>{
+    if(outside){
+      d.box(x-22,149,112,102,'#c2d5e0');
+      d.box(x-10,162,28,21,paper);d.box(x+31,162,28,21,paper);
+    }else{
+      d.part(2,()=>{
+        d.box(x-15,178,38,38,metal,ink,5);
+        d.stroke([[x-8,196],[x+12,196-7*clamp((5-s.pipe[i])/2,0,1)]],air,4);
+        d.box(x+40,185,51,25,'#d9e8f4',air,12);
+        d.stroke([[x+23,197],[x+43,197]],air,2+0.6*s.tank[i]);
+        d.stroke([[x,215],[x,244]],air,2+s.cyl[i]);
+      });
+      d.part(3,()=>{d.actuator(x-10,244,42,s.cyl[i]*4.4);d.box(x+42+s.cyl[i]*1.8,243,10,24,'#c19c80');});
+    }
+    d.wheel(x+72,281,22,0,true);
+  });
+  rail(d,57,305,689);
+  if(!outside){d.label(332,198,301,155,'Verdeelklep');d.label(506,251,468,330,'Remcilinder');}
+}
+
+function wheelRail(d,p,s,outside){
+  const a=contact(p), shift=p.offset*4;
+  if(outside){
+    bogie(d,347+shift,235,s.angle);
+    rail(d,155,259,566);
+    d.arrow(346,161,346+shift*2,161,motion);
+    d.text(203,114,'Wielstel in het draaistel');
+    return;
+  }
+  d.stroke([[195+shift,170],[527+shift,170]],dark,14);
+  const x1=208+shift,x2=516+shift;
+  d.part(1,()=>{
+    d.stroke([[x1-55,109],[x1+21,109],[x1+35,139],[x1+37,243],[x1+25,251],[x1+17,221],[x1-52,213]],ink,3,true,metal);
+    d.stroke([[x2+55,109],[x2-21,109],[x2-35,139],[x2-37,243],[x2-25,251],[x2-17,221],[x2+52,213]],ink,3,true,metal);
+    [x1-18,x2+18].forEach((x,i)=>d.at(x,168,s.angle+i*Math.PI,()=>{d.disk(0,0,26,null,dark,2);d.stroke([[-18,0],[18,0]],dark,4);}));
+    d.label(x1-32,116,75,88,'Wielprofiel');
+  });
+  d.part(0,()=>{
+    for(const x of [194,530])d.stroke([[x-31,221],[x+31,221],[x+25,239],[x+9,245],[x+9,276],[x+35,286],
+      [x+35,295],[x-35,295],[x-35,286],[x-9,276],[x-9,245],[x-25,239]],ink,2.5,true,steel);
+    d.label(531,280,560,312,'Spoorstaaf');
+  });
+  d.part(2,()=>{
+    const dy=a.diff*1600;
+    d.disk(194,220-dy,6,force);d.disk(530,220+dy,6,force);
+    d.arrow(337,140,337+shift*2,140,motion);
+    d.arrow(340,250,340+clamp((a.limit-p.force*1000)/1000,-75,75),250,force);
+    d.text(298,278,a.slip>0?'Vraag boven grip':'Vraag binnen grip',force,14);
+  });
+  d.part(3,()=>{
+    d.stroke([[609,156],[609,192],[558,222]],gold,4);
+    if(p.sand)for(let i=0;i<8;i++){const f=(i+s.angle)%8/8;d.disk(581-26*f,208+20*f,2,gold,gold,1);}
+    d.label(606,191,595,141,'Zand');
+  });
+}
+
+function suspension(d,p,s,outside){
+  const ty=299-s.track*1000*2.3,frame=221-s.z1*1000*2.3,body=138-s.z2*1000*2.3;
+  const phase=s.x*p.speed/3.6/0.46;
+  d.part(0,()=>{
+    const points=Array.from({length:129},(_,i)=>{
+      const x=45+i*4.92;
+      const phaseOffset=(x-250)/216*TAU;
+      return [x,299-p.rough*2.3*Math.sin(s.x*p.speed/3.6/18*TAU+phaseOffset)];
+    });
+    d.stroke(points,dark,5);
+    d.wheel(250,ty-27,26,phase,true);d.wheel(466,ty-27,26,phase,true);
+    d.label(251,ty-22,113,302,'Wielstel');
+  });
+  d.box(171,frame,374,27,steel);
+  profile(d,95,body-67,523,72,outside?'#bfd5df':'#f0f4f8');
+  d.part(1,()=>{
+    for(const x of [215,283,433,499])d.spring(x,frame+27,ty-25,motion);
+    d.label(282,ty-38,301,309,'Primaire vering',motion);
+  });
+  d.part(2,()=>{
+    d.spring(296,body+5,frame,motion);d.spring(420,body+5,frame,motion);
+    d.label(297,(body+frame)/2,101,186,'Secundaire vering',motion);
+  });
+  d.part(3,()=>{
+    d.stroke([[358,body],[358,frame]],dark,5);
+    d.box(348,frame-43,20,43,'#a8c4db',air);
+    d.stroke([[358,body+4],[358,frame-37]],ink,4);
+    d.label(358,frame-22,470,176,'Schokdemper',air);
+  });
+  d.text(114,body-18,'Rijtuigbak');
+}
+
+function turnY(x){const t=clamp((x-202)/340,0,1);return 175+107*t*t;}
+function turnout(d,p,s,outside){
+  const y=175, routes=Array.from({length:52},(_,i)=>[170+i*9.7,turnY(170+i*9.7)]);
+  for(let x=45;x<687;x+=19){
+    d.stroke([[x,159],[x,193]],'#a89483',7);
+    if(x>296)d.stroke([[x,turnY(x)-17],[x,turnY(x)+17]],'#a89483',7);
+  }
+  for(const off of [-10,10]){
+    d.stroke([[44,y+off],[684,y+off]],dark,4);
+    d.stroke(routes.map(([x,y])=>[x,y+off]),dark,4);
+  }
+  d.part(0,()=>{
+    for(const off of [-8,8])d.stroke([[173,175+off+(s.blade-0.5)*15],[225,175+off],[280,175+off+(off>0?s.blade*8:0)]],motion,4);
+    d.label(225,183,100,121,'Wisseltongen',motion);
+  });
+  d.part(1,()=>{
+    d.stroke([[316,182],[368,182],[409,183]],ink,5);
+    d.stroke([[325,170],[405,170]],force,3.8);
+    d.stroke([[359,184],[385,194],[359,186]],ink,2,true,metal);
+    d.label(377,190,424,258,'Puntstuk en strijkregel');
+  });
+  if(!outside){
+    d.part(2,()=>{
+      d.box(182,204,62,31,metal);
+      d.stroke([[210,206],[210,190+(s.blade-0.5)*13]],gold,4);
+      d.text(147,260,'Wisselaandrijving',gold,14);
+    });
+    d.part(3,()=>{
+      const settled=s.blade===0||s.blade===1;
+      d.box(240,128,24,17,settled?'#b4dfcf':'#f0c58f');
+      d.label(265,136,283,111,settled?'Eindstand bevestigd':'Tussenstand');
+    });
+  }
+  if(s.moving){
+    const frac=s.direction?1-s.x:s.x,x=49+frac*635;
+    const yy=s.route?turnY(x):y;
+    const a=s.route?Math.atan2(turnY(x+1)-yy,1):0;
+    trainTrack(d,x,yy,a+(s.direction?Math.PI:0),'#a6cfe1',65);
+  }
+  d.text(566,146,'Spoor A');
+  d.text(568,315,'Spoor B');
+}
+
+function blocks(d,p,s,outside){
+  const cx=325,cy=193,rx=235,ry=105;
+  const pos=i=>[cx+rx*Math.cos(i*TAU/6),cy+ry*Math.sin(i*TAU/6)];
+  const occupied=new Set();
+  for(const t of s.trains.slice(0,p.count)){
+    occupied.add(Math.floor(t.x));
+    occupied.add(Math.floor((t.x-Math.min(0.65,80/p.block)+6)%6));
+  }
+  d.part(0,()=>{
+    for(let i=0;i<6;i++){
+      const points=Array.from({length:26},(_,j)=>pos(i+j/25));
+      d.stroke(points,'#b4c4d2',14);d.stroke(points,dark,5);
+      const [x,y]=pos(i);
+      if(!outside)d.text(x+13,y-12,'Vak '+(i+1),dark,13);
+    }
+  });
+  d.part(2,()=>{
+    for(const block of occupied){
+      d.stroke(Array.from({length:20},(_,j)=>pos(block+j/19)),'#bc6246',7);
+    }
+  });
+  d.part(1,()=>{
+    for(let i=0;i<6;i++){
+      const [x,y]=pos(i);
+      d.box(x-6,y-9,12,18,ink);
+      d.disk(x,y,4.3,occupied.has(i)?'#f48f7c':'#88d2b9');
+    }
+  });
+  d.part(3,()=>{
+    s.trains.slice(0,p.count).forEach((t,index)=>{
+      const [x,y]=pos(t.x),[x2,y2]=pos(t.x+0.01);
+      trainTrack(d,x,y,Math.atan2(y2-y,x2-x),['#a8d7e8','#e6c19a','#cad7a4'][index]);
+    });
+  });
+  d.text(246,180,['Vaste blokken','ATB: snelheidsbewaking','ERTMS: beeld in cabine'][p.system],ink,15);
+  d.text(246,203,'Remweg: '+Math.round(headway(p).distance)+' m',force,14);
+  d.text(246,227,'Oranje spoor = bezet',dark,14);
+  if(p.system===2){
+    const first=s.trains[0];
+    const end=first.x+Math.min(1.7,(first.v*first.v/(2*p.decel))/p.block);
+    d.stroke(Array.from({length:18},(_,i)=>{
+      const point=pos(first.x+(end-first.x)*i/17);
+      return [cx+(point[0]-cx)*0.89,cy+(point[1]-cy)*0.89];
+    }),electric,3);
+  }
+}
+
+export const scenes={
+  'elektrische-tractie':electricTrain,'diesel-elektrisch':dieselTrain,spoorvoeding:power,luchtrem:pneumatic,
+  'wiel-rail':wheelRail,draaistel:suspension,wissels:turnout,treinbeveiliging:blocks,
+};

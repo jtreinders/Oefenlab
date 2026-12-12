@@ -1,0 +1,161 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {defaults} from '../../site/techniek/fietstechnieklab/model.mjs';
+import {modules as bike, gearing, bikeBrake, resistance, ebike, hub, dynamics} from '../../site/techniek/fietstechnieklab/proeven.mjs';
+import {modules as rail, traction, diesel, supply, airInitial, airStep, contact, bogieInitial, bogieStep,
+  switchInitial,switchStep,headway,blockInitial,blockStep} from '../../site/techniek/spoorwegtechnieklab/proeven.mjs';
+
+const near=(a,b,tolerance=1e-6)=>assert.ok(Math.abs(a-b)<=tolerance, a+' verschilt van '+b);
+const byId=id=>[...bike,...rail].find(module=>module.id===id);
+const p=(id,change)=>({...defaults(byId(id)),...change});
+function loop(seconds,fn){
+  for(let n=0;n<seconds*50;n++)fn(0.02);
+}
+
+for(const module of [...bike,...rail]){
+  test(module.code+' · basis, elke bediening aan de grens en alle uitlegstanden',()=>{
+    assert.ok(module.sources.length&&module.limit&&module.research.length===3);
+    const base=defaults(module);
+    const cases=module.inputs.flatMap(input=>{
+      const endpoints=input.options?input.options.map((_,i)=>i):[input.min,input.max];
+      return endpoints.map(value=>({...base,[input.id]:value}));
+    });
+    for(const input of [base,...cases,...module.demo.map(([,params])=>({...base,...params}))]){
+      const state=module.init(input);
+      if(module.action)module.action[1](state);
+      loop(5,dt=>module.step(input,state,dt));
+      for(const {name,value} of module.read(input,state)){
+        assert.ok(value===null||typeof value==='string'||Number.isFinite(value),name+' heeft een geldige uitkomst');
+      }
+    }
+  });
+}
+
+test('overbrenging, kettingverliezen en naaf behouden de vermogensbalans',()=>{
+  const a=gearing(44,22,60,0.7,100,1);
+  near(a.speed,0.7*2*Math.PI);
+  near(a.torque*a.speed/0.35,100*0.17*2*Math.PI);
+  near(gearing(44,22,0,0.7,100).speed,0);
+  const chain=byId('ketting');
+  const good=chain.read(p('ketting',{lube:100,wear:0,angle:0}));
+  const worn=chain.read(p('ketting',{lube:0,wear:100,angle:6}));
+  assert.ok(good[0].value>worn[0].value&&good[1].value<worn[1].value);
+  near(hub({rpm:60,torque:30,mode:0}).rpm,45);
+  near(hub({rpm:60,torque:30,mode:2}).rpm,80);
+});
+
+test('fietsrem respecteert grip en het kwadraat van de beginsnelheid',()=>{
+  const dry=p('remmen',{speed:15,lever:65,wet:0});
+  const result=bikeBrake(dry);
+  near(bikeBrake({...dry,speed:30}).distance/result.distance,4);
+  assert.ok(bikeBrake({...dry,wet:1}).distance>result.distance);
+  assert.equal(bikeBrake({...dry,lever:0}).distance,null);
+  assert.ok(result.frontLoad>0.45*dry.mass*9.81);
+});
+
+test('fietsmodel houdt sensor, bocht en mee- of tegenwind uit elkaar',()=>{
+  const base=p('elektrische-fiets',{sensor:1,pedal:10});
+  assert.equal(ebike(base).target,ebike({...base,pedal:25}).target);
+  assert.ok(ebike({...base,sensor:0,pedal:5}).target<ebike({...base,sensor:0,pedal:25}).target);
+  assert.equal(ebike({...base,speed:25}).target,0);
+  assert.equal(ebike({...base,rpm:0}).target,0);
+  assert.ok(resistance(85,7,-9,0.6,0).drag<0);
+  assert.ok(resistance(85,7,0,0.6,-7).brakePower>0);
+  near(dynamics(p('dynamica',{mass:60})).lean,dynamics(p('dynamica',{mass:120})).lean);
+  const route=byId('rijweerstand'),settings=p(route.id,{speed:30});
+  const state=route.init(settings);
+  loop(30,dt=>route.step(settings,state,dt));
+  near(state.x,1000);assert.ok(state.work>0&&state.braked>0);
+  const energy=state.work;
+  route.step(settings,state,1);near(state.work,energy);
+});
+
+test('treintractie, regeneratie en diesel laten hun energiebalans sluiten',()=>{
+  const settings=p('elektrische-tractie',{command:100,speed:0});
+  assert.ok(traction(settings).force>0);
+  assert.equal(traction(settings).shaft,0);
+  const regen=traction({...settings,command:-100,speed:90,accept:70});
+  assert.ok(regen.force<0&&regen.returnPower>0);
+  near(regen.shaft,regen.heat+regen.returnPower);
+  const a=diesel(p('diesel-elektrisch',{speed:75,load:100}));
+  near(a.fuel/3600*35.8e6,a.wheel+a.waste);
+});
+
+test('voedingsmodel blijft eindig boven maximale vraag en bewaart energie',()=>{
+  const input=p('spoorvoeding',{trains:5,demand:4,length:12,system:0});
+  const dc=supply(input),ac=supply({...input,system:1});
+  assert.ok(dc.deficit>0);
+  assert.ok(ac.deficit<1e-6);
+  near(dc.nominal*dc.current,dc.delivered+dc.loss);
+  near(ac.nominal*ac.current,ac.delivered+ac.loss);
+});
+
+test('luchtrem gebruikt hulpreservoirs en reageert achteraan later',()=>{
+  const settings=p('luchtrem',{mode:1,length:300});
+  const state=airInitial();
+  loop(1,dt=>airStep(settings,state,dt));
+  assert.ok(state.pipe[0]<state.pipe[3]&&state.cyl[0]>state.cyl[3]);
+  loop(18,dt=>airStep({...settings,mode:2},state,dt));
+  assert.ok(state.pipe[3]<0.02&&state.cyl[3]>2);
+  assert.ok(state.tank[3]<5);
+  loop(45,dt=>airStep({...settings,mode:0},state,dt));
+  near(state.pipe[3],5,0.01);near(state.cyl[3],0,0.01);near(state.tank[3],5,0.01);
+});
+
+test('wielstel en vering reageren op contact, zand en spoorhoogte',()=>{
+  const wheel=p('wiel-rail',{offset:4,sand:0,surface:2});
+  const plain=contact(wheel);
+  near(contact({...wheel,offset:-4}).diff,-plain.diff);
+  assert.ok(contact({...wheel,sand:1}).limit>plain.limit);
+  const state=bogieInitial();
+  const rough=p('draaistel',{speed:180,rough:20,load:12,damping:0});
+  loop(25,dt=>bogieStep(rough,state,dt));
+  assert.ok(Math.abs(state.z2)>1e-7&&Math.abs(state.z2)<0.2);
+  const flat=bogieInitial();
+  loop(10,dt=>bogieStep({...rough,rough:0},flat,dt));near(flat.z2,0);
+});
+
+test('wissel houdt richting en ligging gedurende een treinpassage vast',()=>{
+  const state=switchInitial(), settings=p('wissels',{route:1,direction:1});
+  state.request=1;
+  loop(0.4,dt=>switchStep(settings,state,dt));
+  assert.equal(state.moving,false);
+  loop(1,dt=>switchStep(settings,state,dt));
+  assert.equal(state.moving,true);
+  loop(1,dt=>switchStep({...settings,route:0,direction:0},state,dt));
+  assert.equal(state.blade,1);assert.equal(state.route,1);assert.equal(state.direction,1);
+  loop(22,dt=>switchStep({...settings,route:0},state,dt));
+  assert.equal(state.blade,0);assert.equal(state.moving,false);
+});
+
+test('fictieve treinopvolging bewaart volgorde en afstand in alle drie weergaven',()=>{
+  for(const system of [0,1,2])for(const block of [150,850]){
+    const settings=p('treinbeveiliging',{system,speed:160,block,decel:0.3});
+    const state=blockInitial();
+    loop(160,dt=>{
+      blockStep(settings,state,dt*12);
+      for(let i=0;i<3;i++){
+        const a=state.trains[i],b=state.trains[(i+1)%3];
+        const gap=(b.x-a.x+6)%6;
+        assert.ok(gap>=80/block-1e-7&&gap<5);
+        assert.ok(a.v>=0&&a.v<=160/3.6+1e-7);
+      }
+    });
+    assert.ok(headway({...settings,speed:100}).distance<headway(settings).distance);
+  }
+});
+
+test('alle oefenrondes leveren zes beoordeelbare vragen',async()=>{
+  const {question}=await import('../../site/techniek/fietstechnieklab/werkbank.mjs');
+  for(const module of [...bike,...rail])for(const level of ['vmbo','mbo','hbo']){
+    const prompts=new Set();
+    for(let index=0;index<6;index++){
+      const q=question(module,level,index);
+      assert.ok(q.explanation&&q.hint);
+      if(q.options)assert.ok(q.options[q.correct],q.prompt);
+      else assert.ok(Number.isFinite(q.value)&&q.tolerance>0,q.prompt);
+      prompts.add(q.prompt);
+    }
+    assert.equal(prompts.size,6,module.code+' '+level);
+  }
+});

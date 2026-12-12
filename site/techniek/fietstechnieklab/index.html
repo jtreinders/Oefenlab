@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fietstechnieklab</title>
+<meta name="description" content="Onderzoek fietsversnellingen, kettingen, remmen, trapondersteuning en de krachten op een fiets.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="stylesheet" href="stijl.css">
+</head>
+<body data-vak="techniek">
+<main class="wrap">
+  <header class="top">
+    <h1 class="logo">Fietstechnieklab<small>Aandrijven, remmen en rijden</small></h1>
+    <nav id="tabs" class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" id="tab-oefenen" role="tab" data-mode="oefenen" aria-controls="work" aria-selected="false" tabindex="-1">Oefenen</button>
+      <button type="button" id="tab-vrij" role="tab" data-mode="vrij" aria-controls="work" aria-selected="true">Vrij proberen</button>
+      <button type="button" id="tab-uitleg" role="tab" data-mode="uitleg" aria-controls="work" aria-selected="false" tabindex="-1">Uitleg</button>
+    </nav>
+  </header>
+  <div class="pick modulekeuze">
+    <div><label class="picklabel" for="module">Kies een proef</label><select id="module"></select></div>
+    <div><label class="picklabel" for="level">Niveau</label><select id="level">
+      <option value="vmbo">vmbo</option><option value="mbo">mbo</option><option value="hbo">hbo</option>
+    </select></div>
+  </div>
+  <div class="layout" id="lab-layout">
+    <div class="left" id="worksheet">
+      <section id="work" role="tabpanel" aria-labelledby="tab-vrij"></section>
+      <details class="card docent uitklap" id="teacher">
+        <summary>Voor de docent</summary>
+        <div id="teacher-content"></div>
+      </details>
+    </div>
+    <aside class="viewer-card" id="viewer" aria-label="Technisch beeld en metingen">
+      <canvas id="stage" width="720" height="400" role="img" aria-label="Aandrijven, remmen en rijden"></canvas>
+      <div id="visual-tools">
+        <div class="actions">
+          <button type="button" class="btn" id="pause" data-action="pause">Pauzeren</button>
+          <button type="button" class="btn sec" data-action="step" title="Ga een tiende seconde verder">Stap +0,1 s</button>
+          <button type="button" class="btn sec" data-action="reset">Opnieuw</button>
+        </div>
+        <div class="actions">
+          <label for="speed">Tempo <select id="speed"><option value="normal">1×</option><option value="slow">¼×</option></select></label>
+          <label for="zoom">Zoom <select id="zoom"><option value="1">100%</option><option value="1.25">125%</option><option value="1.5">150%</option></select></label>
+          <button type="button" class="btn sec" id="outside" data-action="outside" aria-pressed="false">Buitenaanzicht</button>
+        </div>
+        <label class="parts" for="parts">Licht uit <select id="parts"></select></label>
+      </div>
+      <ul class="legend" id="legend" aria-label="Legenda">
+        <li class="mechanical">Beweging</li><li class="force">Kracht</li><li class="electricity">Elektrische energie</li><li class="air">Luchtdruk</li>
+      </ul>
+      <p class="caption" id="caption" aria-live="polite"></p>
+      <dl id="meters" class="meters"></dl>
+      <details id="chart-box">
+        <summary>Meetgrafiek</summary>
+        <svg id="plot" role="img" aria-label="Meetgrafiek van de proef" viewBox="0 0 720 164"></svg>
+        <p id="plot-note"></p>
+      </details>
+    </aside>
+  </div>
+  <noscript><p>Schakel JavaScript in om de proeven te gebruiken.</p></noscript>
+</main>
+<script src="../../terug.js" defer></script>
+<script type="module" src="app.mjs"></script>
+</body>
+</html>
