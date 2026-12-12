@@ -29,6 +29,8 @@
   .mat[aria-pressed="true"], #knopSloop[aria-pressed="true"], #knopKracht[aria-pressed="true"] { background: #fff; color: #111; }
   .mat[data-mat="weg"] { border-color: #8a90a2; } .mat[data-mat="hout"] { border-color: #d39a5a; }
   .mat[data-mat="staal"] { border-color: #c9d3e2; } .mat[data-mat="kabel"] { border-color: #e8d49a; }
+  .p2 { border-color: #ff4fd8; }
+  .p2[hidden] { display: none; }
   .slag { font-family: var(--pixel); font-size: 12px; border-color: var(--geel); color: var(--geel); }
 
   .scherm { position: fixed; inset: 0; z-index: 5; display: flex; align-items: center; justify-content: center; padding: 12px;
@@ -65,6 +67,7 @@
     #info b { display: block; margin: 0 0 4px; }
     .bediening { position: fixed; bottom: 0; left: 0; right: var(--zij, 170px); z-index: 3; padding: 4px; pointer-events: none; }
     .bediening button { min-width: 52px; pointer-events: auto; background: rgba(7,6,15,.55); }
+    .bediening button[hidden] { display: none; }
   }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 </style>
@@ -127,15 +130,20 @@
 
 <div id="info" aria-hidden="true"></div>
 <div class="bediening" id="bediening">
-  <button data-knop="omhoog" aria-label="Spiegel omhoog">▲</button>
-  <button data-knop="omlaag" aria-label="Spiegel omlaag">▼</button>
-  <button data-knop="links" aria-label="Spiegel kantelen naar links">⟲</button>
-  <button data-knop="rechts" aria-label="Spiegel kantelen naar rechts">⟳</button>
+  <button data-knop="omhoog" aria-label="Spiegel links omhoog">▲</button>
+  <button data-knop="omlaag" aria-label="Spiegel links omlaag">▼</button>
+  <button data-knop="links" aria-label="Spiegel links kantelen naar links">⟲</button>
+  <button data-knop="rechts" aria-label="Spiegel links kantelen naar rechts">⟳</button>
   <button id="knopPauze" aria-label="Pauze (P)">❚❚</button>
+  <button class="p2" hidden data-knop="links2" aria-label="Spiegel rechts kantelen naar links">⟲</button>
+  <button class="p2" hidden data-knop="rechts2" aria-label="Spiegel rechts kantelen naar rechts">⟳</button>
+  <button class="p2" hidden data-knop="omhoog2" aria-label="Spiegel rechts omhoog">▲</button>
+  <button class="p2" hidden data-knop="omlaag2" aria-label="Spiegel rechts omlaag">▼</button>
 </div>
 <p class="sr" id="melding" aria-live="polite"></p>
 
 <script src="../speelhal.js"></script>
+<script src="../mooi.js"></script>
 <script src="spel.js"></script>
 </body>
 </html>
