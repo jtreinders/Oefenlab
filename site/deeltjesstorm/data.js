@@ -722,6 +722,29 @@ window.DS = (function () {
       ] }
   ];
 
+  // Ionenjacht: namen en formules zoals in het Zouten-onderdeel en gedeeld/deeltjes.js (Binas-namen, zonder "-ion").
+  // familie = ionen die op elkaar lijken en daarom samen als afleiders verschijnen.
+  const ZOUTEN = LAB + 'scheikunde/zouten/';
+  const IONEN = [
+    { id: 'so4', naam: 'sulfaat', f: 'SO₄', q: '2−', familie: 'S', weetje: 'Sulfaat zit in gips (calciumsulfaat) en in kunstmest.' },
+    { id: 'so3', naam: 'sulfiet', f: 'SO₃', q: '2−', familie: 'S', weetje: 'Sulfiet wordt gebruikt om wijn en gedroogd fruit langer goed te houden.' },
+    { id: 's2', naam: 'sulfide', f: 'S', q: '2−', familie: 'S', weetje: 'Sulfide is een zwavelatoom met twee extra elektronen. Veel ertsen, zoals loodglans (PbS), zijn sulfiden.' },
+    { id: 'hso4', naam: 'waterstofsulfaat', f: 'HSO₄', q: '−', familie: 'S', weetje: 'Waterstofsulfaat ontstaat als zwavelzuur één H⁺ afstaat.' },
+    { id: 'no3', naam: 'nitraat', f: 'NO₃', q: '−', familie: 'N', weetje: 'Nitraat zit in kunstmest. Planten halen er stikstof uit.' },
+    { id: 'no2', naam: 'nitriet', f: 'NO₂', q: '−', familie: 'N', weetje: 'Nitriet wordt aan vleeswaren toegevoegd om ze langer goed te houden.' },
+    { id: 'nh4', naam: 'ammonium', f: 'NH₄', q: '+', familie: 'N', weetje: 'Ammonium is het enige positieve samengestelde ion in deze lijst. Het ontstaat als ammoniak een H⁺ opneemt.' },
+    { id: 'co3', naam: 'carbonaat', f: 'CO₃', q: '2−', familie: 'C', weetje: 'Kalksteen en marmer bestaan uit calciumcarbonaat.' },
+    { id: 'hco3', naam: 'waterstofcarbonaat', f: 'HCO₃', q: '−', familie: 'C', weetje: 'Natriumwaterstofcarbonaat is zuiveringszout. Het zit in bakpoeder.' },
+    { id: 'po4', naam: 'fosfaat', f: 'PO₄', q: '3−', familie: 'P', weetje: 'Fosfaat zit in kunstmest en in je botten (calciumfosfaat).' },
+    { id: 'hpo4', naam: 'waterstoffosfaat', f: 'HPO₄', q: '2−', familie: 'P', weetje: 'Waterstoffosfaat en diwaterstoffosfaat werken samen als buffer in je cellen.' },
+    { id: 'h2po4', naam: 'diwaterstoffosfaat', f: 'H₂PO₄', q: '−', familie: 'P', weetje: 'Diwaterstoffosfaat ontstaat als fosforzuur één H⁺ afstaat.' },
+    { id: 'oh', naam: 'hydroxide', f: 'OH', q: '−', familie: 'O', weetje: 'Hydroxide maakt een oplossing basisch. Een oplossing van natriumhydroxide heet natronloog.' },
+    { id: 'o', naam: 'oxide', f: 'O', q: '2−', familie: 'O', weetje: 'Oxide is een zuurstofatoom met twee extra elektronen. Magnesiumoxide bestaat uit Mg²⁺- en O²⁻-ionen.' }
+  ];
+  // afleiders voor kleine families: lijken op elkaar door dezelfde atomen of dezelfde lading
+  const VERWANT = { S: [], N: ['no3', 'no2', 'nh4', 'oh'], C: ['co3', 'hco3', 'oh', 'o'], P: [], O: ['oh', 'o', 'co3', 'hco3'] };
+  IONEN.forEach(i => BOEK.push({ id: 'ion-' + i.id, ion: i, naam: i.naam.charAt(0).toUpperCase() + i.naam.slice(1), formule: i.f + i.q.replace('−', '⁻').replace('+', '⁺').replace('2', '²').replace('3', '³'), weetje: i.weetje, lab: 'Zouten', url: ZOUTEN }));
+
   // Speelbare atomen: vrijspelen met sterren
   const ATOOM = [
     { id: 'C', naam: 'Koolstof', sterren: 0, uitleg: 'In balans: alles gemiddeld.', snel: 1, leven: 0, vuur: 1, schade: 1, magneet: 1, bom: 0, banen: 2, kern: 6, kleur: '#38c6ff' },
@@ -730,5 +753,5 @@ window.DS = (function () {
     { id: 'U', naam: 'Uranium', sterren: 18, uitleg: 'Zware schoten en een extra bom, maar instabiel: één leven minder.', snel: 0.95, leven: -1, vuur: 1, schade: 1.4, magneet: 1, bom: 1, banen: 6, kern: 14, kleur: '#c6ff4f' }
   ];
 
-  return { ATOOM, EL, MOL, ENEMY, BOSS, BOEK, TEGEL, WAPEN, XP_GRENS, UPGRADE, STAND, WERELD, LEVEL, deg };
+  return { IONEN, VERWANT, ATOOM, EL, MOL, ENEMY, BOSS, BOEK, TEGEL, WAPEN, XP_GRENS, UPGRADE, STAND, WERELD, LEVEL, deg };
 })();
