@@ -67,7 +67,7 @@ Voeg bij de integratie één item toe onder **Techniek → Energie en installati
 
 ## Registratievoorstel ideeën
 
-Gebruik bij de integratie de implementatie-PR en zet de link bij elke regel. De algemene lijst I-001–030 krijgt geen statuswijzigingen. I-008 blijft de bredere opdracht voor een reactiesnelheidslab. Voor de overige procesproeven zonder bestaand idee-ID zijn de deeplinks in de eerste tabel de voorgestelde registratie bij cluster N van [#1290](https://github.com/jtreinders/Oefenlab/issues/1290).
+Gebruik bij de integratie [PR #1312](https://github.com/jtreinders/Oefenlab/pull/1312) en zet de link bij elke regel. De algemene lijst I-001–030 krijgt geen statuswijzigingen. I-008 blijft de bredere opdracht voor een reactiesnelheidslab. Voor de overige procesproeven zonder bestaand idee-ID zijn de deeplinks in de eerste tabel de voorgestelde registratie bij cluster N van [#1290](https://github.com/jtreinders/Oefenlab/issues/1290).
 
 | ID | Statusvoorstel na integratie | Pad en dekking |
 | --- | --- | --- |
