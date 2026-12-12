@@ -1,7 +1,7 @@
 /* Deeltjesstorm — spelmotor. Inhoud staat in data.js. */
 (() => {
 'use strict';
-const { ATOOM, EL, MOL, ENEMY, BOSS, BOEK, TEGEL, WAPEN, XP_GRENS, UPGRADE, STAND, WERELD, LEVEL, deg } = window.DS;
+const { IONEN, VERWANT, ATOOM, EL, MOL, ENEMY, BOSS, BOEK, TEGEL, WAPEN, XP_GRENS, UPGRADE, STAND, WERELD, LEVEL, deg } = window.DS;
 const VRAGEN = window.DS_VRAGEN || {};
 const W = 360, H = 640;
 const cv = document.getElementById('c');
@@ -443,7 +443,7 @@ function ion(g, b) {
 }
 
 /* ---------- toestand ---------- */
-let kaartPagina = 0, boekPagina = 0, vraag = null;
+let kaartPagina = 0, boekPagina = 0, vraag = null, jacht = null;
 let scherm = 'titel', T = 0, run = null, P = null, boekKeuze = null, uitslag = null, standKeuze = save.stand;
 let bullets = [], ebullets = [], enemies = [], parts = [], items = [], rings = [], coins = [], floats = [], torens = [], boss = null, laser = null;
 let shake = 0, flashBom = 0, msg = null;
@@ -778,6 +778,7 @@ function ring(x, y, n, v, off, pol) { for (let i = 0; i < n; i++) shoot(x, y, i 
 function update(dt) {
   T += dt;
   stepFx(dt);
+  if (scherm === 'jacht' && jacht) { jachtStep(dt); coins.forEach(c => { c.t += dt; const a = Math.atan2(P.y - c.y, P.x - c.x); c.vx = Math.cos(a) * 320; c.vy = Math.sin(a) * 320; c.x += c.vx * dt; c.y += c.vy * dt; }); coins = coins.filter(c => Math.hypot(c.x - P.x, c.y - P.y) > 14); return; }
   if (scherm !== 'spel') return;
   const r = run, s = r.s, st = r.stand;
   r.t += dt;
@@ -1182,7 +1183,137 @@ function einde(gewonnen) {
   bewaar();
   uitslag = { gewonnen, s, stars, nieuw, bonus, isRecord, L: r.L, i: r.i, pct: s.gespawnd ? Math.round(s.gedood / s.gespawnd * 100) : 100, t: 0 };
   scherm = 'uitslag';
+  if (gewonnen && /-2$/.test(r.L.id)) startJacht();
   if (gewonnen) nieuw && setTimeout(sfx.ster, 300);
+}
+
+/* ---------- Ionenjacht (uitdagingsronde tussen de levels) ---------- */
+const ionF = i => i.f + i.q;
+function maakJachtVragen() {
+  const doelen = IONEN.slice().sort(() => Math.random() - 0.5).slice(0, 8);
+  return doelen.map((ion, n) => {
+    const fam = IONEN.filter(x => x.familie === ion.familie && x !== ion);
+    let pool = fam.slice().sort(() => Math.random() - 0.5);
+    (VERWANT[ion.familie] || []).forEach(id => { const x = IONEN.find(y => y.id === id); if (x !== ion && !pool.includes(x)) pool.push(x); });
+    const rest = IONEN.filter(x => x !== ion && !pool.includes(x)).sort(() => Math.random() - 0.5);
+    const opties = [ion].concat(pool.concat(rest).slice(0, 3)).sort(() => Math.random() - 0.5);
+    return { type: n < 4 ? 'naam' : 'formule', ion, opties };
+  });
+}
+function startJacht() {
+  jacht = { vragen: maakJachtVragen(), i: -1, fase: 'intro', t: 0, goed: 0, doelen: [], kogels: [], cd: 0, uitslag, perfect: false };
+  bullets = []; ebullets = []; enemies = []; torens = []; items = []; boss = null; laser = null; msg = null;
+  P.x = W / 2; P.y = H - 90; P.inv = 0;
+  scherm = 'jacht'; sfx.pick();
+}
+function volgendeJachtVraag() {
+  const j = jacht; j.i++; j.t = 0; j.kogels = [];
+  if (j.i >= j.vragen.length) { j.fase = 'klaar'; j.perfect = j.goed === j.vragen.length; const m = j.goed * 10 + (j.perfect ? 30 : 0); j.munten = m; save.munten += m; bewaar(); if (j.perfect) sfx.ster(); return; }
+  j.fase = 'vraag';
+  const v = j.vragen[j.i];
+  j.doelen = v.opties.map((ion, k) => {
+    const tekst = v.type === 'naam' ? null : ion.naam, w = v.type === 'naam' ? 84 : Math.max(96, textW(ctx, tekst, 15, 700) + 28);
+    const dir = k % 2 ? -1 : 1;
+    return { ion, w, h: 40, x: 40 + Math.random() * (W - 80), y: 150 + k * 62, vx: dir * (38 + Math.random() * 32), status: '' };
+  });
+}
+function jachtStep(dt) {
+  const j = jacht; j.t += dt;
+  // speler: bewegen en één rechte straal (zodat je precies kiest)
+  let mx = 0, my = 0;
+  if (keys['arrowleft'] || keys['a']) mx -= 1; if (keys['arrowright'] || keys['d']) mx += 1;
+  if (keys['arrowup'] || keys['w']) my -= 1; if (keys['arrowdown'] || keys['s']) my += 1;
+  if (mx || my) { const l = Math.hypot(mx, my); P.x += mx / l * 270 * dt; P.y += my / l * 270 * dt; }
+  P.x = Math.max(14, Math.min(W - 14, P.x)); P.y = Math.max(H * 0.62, Math.min(H - 24, P.y));
+  if (j.fase === 'intro') { if (j.t > 2.6) volgendeJachtVraag(); return; }
+  if (j.fase === 'klaar') return;
+  j.doelen.forEach(d => { d.x += d.vx * dt; if (d.x < -d.w / 2) d.x = W + d.w / 2; if (d.x > W + d.w / 2) d.x = -d.w / 2; });
+  if (j.fase === 'vraag') {
+    j.cd -= dt;
+    if (j.cd <= 0) { j.cd = 0.2; j.kogels.push({ x: P.x, y: P.y - 16 }); }
+    j.kogels.forEach(k => { k.y -= 620 * dt; });
+    j.kogels = j.kogels.filter(k => {
+      if (k.y < -10) return false;
+      const d = j.doelen.find(dd => Math.abs(k.x - dd.x) < dd.w / 2 && Math.abs(k.y - dd.y) < dd.h / 2);
+      if (!d) return true;
+      antwoordJacht(d); return false;
+    });
+    if (j.t > 14) antwoordJacht(null);
+  } else if (j.fase === 'feedback') {
+    j.kogels = [];
+    if (j.t > 2.2) volgendeJachtVraag();
+  }
+}
+function antwoordJacht(d) {
+  const j = jacht, v = j.vragen[j.i], goedD = j.doelen.find(x => x.ion === v.ion);
+  j.fase = 'feedback'; j.t = 0;
+  goedD.status = 'goed';
+  if (d && d.ion === v.ion) {
+    j.goed++; sfx.pick(); burst(d.x, d.y, ['#9dffb0', '#ffffff', '#7fe3ff'], 30, 200);
+    for (let i = 0; i < 4; i++) coins.push({ x: d.x, y: d.y, vx: (Math.random() - 0.5) * 120, vy: -60, t: 0 });
+    const id = 'ion-' + v.ion.id;
+    if (!save.boek[id]) { save.boek[id] = 1; float(d.x, d.y - 30, 'Nieuw in je molecuulboek!', '#9dffb0'); }
+    bewaar(); j.oordeel = true;
+  } else {
+    if (d) { d.status = 'fout'; burst(d.x, d.y, ['#8a94a8'], 10, 80); }
+    beep(300, 200, 0.15, 0.05, 'triangle'); j.oordeel = false; j.teLaat = !d;
+  }
+}
+function ionLabel(g, f, q, x, y, sz, col) {
+  const bw = textW(g, f, sz, 700), qw = textW(g, q, Math.round(sz * 0.7), 700), x0 = x - (bw + qw + 1) / 2;
+  label(g, f, x0, y, sz, col, 'left', 700);
+  label(g, retro ? q.replace('−', '-') : q, x0 + bw + 1, y - sz * 0.38, Math.round(sz * 0.7), col, 'left', 700);
+}
+function schermJacht(g) {
+  const j = jacht;
+  if (j.fase === 'intro') {
+    dim(g, 0.5);
+    label(g, 'IONENJACHT', W / 2, 220, 30, '#ffd84a');
+    para(g, 'Bonusronde! Bovenin staat een ion. Schiet het ion dat erbij hoort. Een fout kost niets.', W / 2, 262, W - 60, 14, '#dbe4f7', 20);
+    playerAtom(g, P.x, P.y, T, P.pol, false, 0);
+    return;
+  }
+  if (j.fase === 'klaar') {
+    dim(g, 0.7);
+    label(g, 'Ionenjacht', W / 2, 160, 26, '#ffd84a');
+    label(g, `${j.goed} van ${j.vragen.length} goed`, W / 2, 210, 22, '#ffffff');
+    if (j.perfect) label(g, 'Perfect! +30 extra', W / 2, 244, 14, '#9dffb0', 'center', 800);
+    coinIcon(g, W / 2 - 30, 280); label(g, '+' + j.munten, W / 2 - 18, 281, 16, '#bff3ff', 'left', 700);
+    para(g, 'Elk ion dat je goed had, staat nu in je molecuulboek. Oefen namen en formules in het onderdeel Zouten.', W / 2, 324, W - 60, 13, '#b9c6e4', 19);
+    const verder = () => { jacht = null; scherm = 'uitslag'; };
+    btn(g, 40, 440, W - 80, 50, 'Verder', verder, { hoofd: true, sz: 17 });
+    primary = verder;
+    return;
+  }
+  const v = j.vragen[j.i];
+  // opdracht bovenin
+  g.fillStyle = retro ? '#000000' : 'rgba(5,10,24,0.82)'; if (retro) g.fillRect(0, 44, W, 74); else g.fillRect(0, 44, W, 74);
+  label(g, retro ? `${j.i + 1}/${j.vragen.length} schiet de ${v.type === 'naam' ? 'formule' : 'naam'}` : `Ionenjacht ${j.i + 1}/${j.vragen.length} · ${v.type === 'naam' ? 'schiet de formule van' : 'schiet de naam van'}`, W / 2, 60, 11, '#8fa0c4', 'center', 600);
+  if (v.type === 'naam') label(g, v.ion.naam, W / 2, 92, 24, '#ffd84a');
+  else ionLabel(g, v.ion.f, v.ion.q, W / 2, 94, 26, '#ffd84a');
+  // tijdbalk
+  if (j.fase === 'vraag') { g.fillStyle = retro ? '#1d2b53' : 'rgba(255,255,255,0.12)'; g.fillRect(20, 112, W - 40, 3); g.fillStyle = '#ffd84a'; g.fillRect(20, 112, (W - 40) * Math.max(0, 1 - j.t / 14), 3); }
+  // doelen
+  j.doelen.forEach(d => {
+    const kleur = d.status === 'goed' ? '#9dffb0' : d.status === 'fout' ? '#ff8a8a' : null;
+    if (d.status === 'goed') glow(g, d.x, d.y, 60, '#9dffb0', 0.5 + Math.sin(T * 10) * 0.2);
+    g.fillStyle = retro ? '#000000' : 'rgba(12,20,40,0.92)'; g.strokeStyle = kleur || (retro ? '#c2c3c7' : 'rgba(191,232,255,0.6)'); g.lineWidth = 2;
+    const x0 = d.x - d.w / 2, y0 = d.y - d.h / 2;
+    if (retro) { g.fillRect(x0, y0, d.w, d.h); g.strokeRect(x0 + 1, y0 + 1, d.w - 2, d.h - 2); } else { g.beginPath(); g.roundRect(x0, y0, d.w, d.h, 10); g.fill(); g.stroke(); }
+    const tc = d.status === 'fout' ? '#7d89a8' : '#ffffff';
+    if (v.type === 'naam') ionLabel(g, d.ion.f, d.ion.q, d.x, d.y + 2, 17, tc); else label(g, d.ion.naam, d.x, d.y + 1, 15, tc, 'center', 700);
+    if (kleur) label(g, d.status === 'goed' ? (retro ? 'GOED' : '✓') : (retro ? 'FOUT' : '✗'), x0 + d.w - 4, y0 - 2, 12, kleur, 'right', 800);
+  });
+  j.kogels.forEach(k => { glow(g, k.x, k.y, 11, '#38c6ff', 0.75); g.fillStyle = retro ? '#ffec27' : '#e6fbff'; if (retro) g.fillRect(k.x - 2, k.y - 5, 4, 10); else { g.beginPath(); g.ellipse(k.x, k.y, 2.4, 6, 0, 0, 7); g.fill(); } });
+  playerAtom(g, P.x, P.y, T, P.pol, false, 0);
+  if (j.fase === 'feedback') {
+    const tekst = j.oordeel ? 'Goed!' : j.teLaat ? 'Te laat. Dit is het goede antwoord:' : 'Niet goed. Dit is het goede antwoord:';
+    g.fillStyle = retro ? '#000000' : 'rgba(5,10,24,0.85)'; g.fillRect(0, 372, W, 66);
+    label(g, tekst, W / 2, 390, 14, j.oordeel ? '#9dffb0' : '#ffb0b0', 'center', 800);
+    label(g, v.ion.naam + ' = ', W / 2 - 10, 416, 16, '#ffffff', 'right', 800);
+    ionLabel(g, v.ion.f, v.ion.q, W / 2 + 22, 418, 18, '#ffffff');
+  }
+  label(g, `Goed: ${j.goed}`, 12, 22, 15, '#ffffff', 'left');
 }
 
 /* ---------- achtergronden ---------- */
@@ -1766,6 +1897,7 @@ function boekIcoon(g, b, x, y, klein) {
   const k = klein ? 1 : 2.2;
   g.save(); g.translate(x, y); g.scale(klein ? 1 : 1, klein ? 1 : 1);
   const nep = { x: 0, y: 0, ang: T * 0.6, t: T, flash: 0, vx: 0, vy: 60, rot: 0, aan: true, fase: 0, straal: 0 };
+  if (b.ion) { g.restore(); ionLabel(g, b.ion.f, b.ion.q, x, y + (klein ? 2 : 0), klein ? 15 : 34, '#ffd84a'); return; }
   if (ENEMY[b.id] && ENEMY[b.id].teken) { g.scale(k * (klein ? 0.9 : 1), k * (klein ? 0.9 : 1)); TEKEN[ENEMY[b.id].teken](g, Object.assign(nep, { d: ENEMY[b.id] })); }
   else if (b.id === 'batterij') { g.scale(klein ? 0.42 : 1, klein ? 0.42 : 1); drawBatterij(g, nep); }
   else if (b.id === 'dna') { g.scale(klein ? 0.22 : 0.9, klein ? 0.5 : 1.2); nep.paren = Array.from({ length: 12 }, (_, i) => { const f = T + i * 0.55; return { i, hp: 1, x: (i - 5.5) * 20, y1: Math.sin(f) * 26, y2: -Math.sin(f) * 26, diep: Math.cos(f), flash: 0, at: i % 3 !== 1 }; }); drawDna(g, nep); }
@@ -1786,7 +1918,7 @@ function schermBoek(g) {
   BOEK.slice(boekPagina * PER, boekPagina * PER + PER).forEach((b, i) => {
     const col = i % 5, row = Math.floor(i / 5), x = 12 + col * 68, y = 104 + row * 92, has = save.boek[b.id];
     btn(g, x, y, 64, 86, '', has ? () => { boekKeuze = b; } : null, { uit: !has });
-    if (has) { boekIcoon(g, b, x + 32, y + 36, true); label(g, b.formule, x + 32, y + 74, 10, '#ffffff', 'center', 700); }
+    if (has) { boekIcoon(g, b, x + 32, y + 36, true); if (!b.ion) label(g, b.formule, x + 32, y + 74, 10, '#ffffff', 'center', 700); }
     else label(g, '?', x + 32, y + 42, 24, '#3b4660', 'center', 700);
   });
   btn(g, 150, H - 62, 92, 44, '<', boekPagina > 0 ? () => { boekPagina--; } : null, { uit: boekPagina === 0, sz: 16 });
@@ -1862,6 +1994,7 @@ function scene(g) {
   else if (scherm === 'boek') { schermBoek(g); if (!boekKeuze) iconBtns(g); }
   else if (scherm === 'uitslag') schermUitslag(g);
   else if (scherm === 'vraag') schermVraag(g);
+  else if (scherm === 'jacht' && jacht) { parts.forEach(p => { glow(g, p.x, p.y, p.s * 4, p.c, (1 - p.t / p.life) * 0.6); g.fillStyle = p.c; g.fillRect(p.x - 1.5, p.y - 1.5, 3, 3); }); coins.forEach(c => coinIcon(g, c.x, c.y)); floats.forEach(f => label(g, f.text, f.x, f.y, 11, f.col, 'center', 700)); schermJacht(g); }
 }
 
 function render() {
@@ -1890,7 +2023,7 @@ window.__ds = {
   get scherm() { return scherm; }, get run() { return run; }, get P() { return P; }, get save() { return save; },
   start: startLevel, step(dt, n) { for (let i = 0; i < (n || 1); i++) update(dt); render(); },
   set retro(v) { retro = v; }, set scherm(v) { scherm = v; }, toon(b) { boekKeuze = b; },
-  raak() { hurt(); }, jump(t) { while (run.q.length && run.q[0].t <= t) run.q.shift().f(); run.t = t; }, god() { P.inv = 1e9; }
+  raak() { hurt(); }, jacht() { if (!uitslag) uitslag = { gewonnen: true, s: run.s, stars: [0,0,0,0], nieuw: 0, bonus: 0, isRecord: false, L: run.L, i: run.i, pct: 100, t: 0 }; startJacht(); }, get jachtData() { return jacht; }, jump(t) { while (run.q.length && run.q[0].t <= t) run.q.shift().f(); run.t = t; }, god() { P.inv = 1e9; }
 };
 requestAnimationFrame(frame);
 })();
