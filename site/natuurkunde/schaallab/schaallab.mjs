@@ -1,0 +1,505 @@
+import { categorieen, statussen, pixels, begrens, pinchExponent, si, getal, macht, wetenschappelijk } from './metingen.mjs';
+import { beelden } from './beelden.mjs';
+import { maakWerkvormen } from './werkvormen.mjs';
+
+const $ = selector => document.querySelector(selector);
+const stage = $('#stage');
+const zoom = $('#zoom');
+const detail = $('#detail');
+const chooser = $('#chooser');
+const close = $('#close');
+const status = $('#status');
+const canvas = $('#scene');
+const ctx = canvas.getContext('2d');
+const fullscreen = $('#fullscreen');
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const clamp = (value,min,max) => Math.max(min, Math.min(max,value));
+const imageCache = new Map();
+const maxImages = 12;
+const maxVisible = 20;
+const buttons = new Map();
+const labelWidths = new Map();
+const shown = new Map();
+let center = Number(zoom.value), target = center;
+let selectedId = null, cameraAnchorId = null, infoTrigger = null, anchor = null;
+let pending = false, candidates = [], layoutWidth = 0, layoutHeight = 0, tab = 'vrij';
+let visibleItems = [], objects = [], byId = new Map(), favorites = new Set(), comparison = [];
+
+const opt = (value, label) => new Option(label, value);
+const fold = text => text.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'');
+const measure = meter => [si(meter), wetenschappelijk(meter) + ' m'].filter(Boolean).join(' · ');
+const currentList = () => tab === 'vrij' ? visibleItems : objects;
+const rangeLabel = o => o.bereik || 'Afgeronde referentiewaarde';
+
+function imageFor(o){
+ const asset=Object.hasOwn(beelden,o.id)?beelden[o.id]:null;
+ if(!asset || asset.foto)return null;
+ let entry=imageCache.get(o.id);
+ if(!entry){
+   const img=new Image();
+   entry={img,state:'loading',fallbackUsed:false};
+   const finish=state=>{
+     entry.state=state;
+     if(selectedId===o.id&&!detail.hidden)updateCredit(o);
+     render();
+   };
+   img.decoding='async';
+   img.onload=()=>finish('ready');
+   img.onerror=()=>{
+     if(!entry.fallbackUsed&&asset.fallback){
+       entry.fallbackUsed=true;
+       img.src=asset.fallback;
+       return;
+     }
+     finish('error');
+   };
+   img.src=asset.src;
+ }
+ // Map-volgorde geeft het minst recent gebruikte beeld als eerste.
+ imageCache.delete(o.id);
+ imageCache.set(o.id,entry);
+ if(imageCache.size>maxImages)imageCache.delete(imageCache.keys().next().value);
+ return entry.state==='ready'?entry.img:null;
+}
+
+function render(){
+ if(pending)return;
+ pending=true;
+ requestAnimationFrame(draw);
+}
+function updateCandidates(w,h){
+ if(w===layoutWidth&&h===layoutHeight)return;
+ layoutWidth=w;
+ layoutHeight=h;
+ candidates=[];
+ for(let row=0;row<14;row++){
+   for(let col=0;col<18;col++){
+     const x=(col+.5)*w/18, y=(row+.5)*h/14;
+     candidates.push({x,y,score:Math.hypot(x-w/2,y-(h-60)/2)});
+   }
+ }
+ candidates.sort((a,b)=>a.score-b.score);
+}
+function place(o,size,w,h,occupied){
+ if(!labelWidths.has(o.id))labelWidths.set(o.id,Math.ceil(ctx.measureText(o.naam).width)+14);
+ const width=Math.min(w-24, Math.max(44,labelWidths.get(o.id)+8));
+ const entry=imageCache.get(o.id);
+ // De diameter ligt over de beeldbreedte. De natuurlijke verhouding bepaalt alleen de hoogte.
+ const vertical = /^(hoogte|tophoogte|waterdiepte|architectonische)/.test(o.maat);
+ const height = entry?.state === 'ready' ? size * entry.img.naturalHeight / entry.img.naturalWidth : vertical ? size : 14;
+ const radius=(vertical?14:size)/2, halfHeight=height/2;
+ const halfWidth=4+Math.max(radius,width/2);
+ const edge=8;
+ const labelRoom=60;
+ const xMin=halfWidth+4, xMax=w-xMin;
+ const yMin=edge+halfHeight, yMax=h-halfHeight-56;
+ if(xMin>xMax||height+labelRoom+edge>h)return null;
+ const selected=o.id===cameraAnchorId;
+ const positions=selected
+   ? [{
+     x:clamp(anchor?anchor.x*w:w/2,xMin,xMax),
+     y:clamp(anchor?anchor.y*h:(h-labelRoom)/2,yMin,h-labelRoom-halfHeight)
+   }]
+   : candidates;
+ // Maak alleen geometrieobjecten voor een kandidaat die daadwerkelijk past.
+ candidate: for(const {x,y} of positions){
+   if(x<xMin||x>xMax||y<yMin||y>yMax)continue;
+   const left=x-halfWidth, right=x+halfWidth, top=y-halfHeight-4, bottom=y+halfHeight+52;
+   for(const {bounds} of occupied){
+     if(left<bounds.right&&right>bounds.left&&top<bounds.bottom&&bottom>bounds.top)continue candidate;
+   }
+   return {
+     o,x,y,size,height,vertical,
+     shape:{left:x-radius,right:x+radius,top:y-halfHeight,bottom:y+halfHeight},
+     label:{left:x-width/2,top:y+halfHeight+4,width},
+     bounds:{left,right,top,bottom}
+   };
+ }
+ return null;
+}
+function updateButton(p){
+ const {o,x,y,label}=p;
+ let button=buttons.get(o.id);
+ if(!button){
+   button=document.createElement('button');
+   button.type='button';
+   button.className='item';
+   button.dataset.objectId=o.id;
+   button.style.width=label.width+'px';
+   button.setAttribute('aria-label',o.naam+', toon informatie');
+   button.setAttribute('aria-controls','detail');
+   const text=document.createElement('span');
+   text.textContent=o.naam;
+   button.append(text);
+   button.onclick=()=>{
+     selectedId=o.id;
+     if(visibleItems.includes(o)) chooser.value=o.id;
+     cameraAnchorId=o.id;
+     anchor={x:Number(button.dataset.x)/stage.clientWidth,y:Number(button.dataset.y)/stage.clientHeight};
+     if (tab === 'vrij') show(o,button);
+     else focusObject(o);
+   };
+   buttons.set(o.id,button);
+   stage.append(button);
+ }
+ button.style.width=label.width+'px';
+ button.style.left=label.left+'px';
+ button.style.top=label.top+'px';
+ button.dataset.x=x;
+ button.dataset.y=y;
+ if(o.id===selectedId)button.setAttribute('aria-current','true');
+ else button.removeAttribute('aria-current');
+ button.setAttribute('aria-expanded',String(tab==='vrij'&&!detail.hidden&&o.id===selectedId));
+}
+function drawShape(p) {
+ const {o,x,y,size,height,shape,vertical} = p;
+ const img = imageFor(o);
+ if (img) ctx.drawImage(img,shape.left,shape.top,size,height);
+ // De maatstreep blijft de referentie, ook bij een illustratie.
+ ctx.strokeStyle = o.id === selectedId ? '#9a3412' : '#405372';
+ ctx.lineWidth = 1.5;
+ const left = vertical ? x : shape.left;
+ const top = vertical ? shape.top : img ? shape.bottom + 3 : y;
+ const endX = vertical ? x : shape.right;
+ const endY = vertical ? shape.bottom : top;
+ ctx.beginPath();
+ ctx.moveTo(left,top);
+ ctx.lineTo(endX,endY);
+ const tick = Math.min(5,size/5);
+ for (const [px,py] of [[left,top],[endX,endY]]) {
+   ctx.moveTo(px-(vertical?tick:0),py-(vertical?0:tick));
+   ctx.lineTo(px+(vertical?tick:0),py+(vertical?0:tick));
+ }
+ ctx.stroke();
+}
+
+function draw() {
+ pending = false;
+ const w = stage.clientWidth, h = stage.clientHeight;
+ const dpr = Math.min(devicePixelRatio || 1, 2);
+ if (!w || !h || !objects.length) return;
+ if (Math.abs(target-center) < .003) center = target;
+ else center += (target-center)*.26;
+ if (canvas.width !== Math.round(w*dpr) || canvas.height !== Math.round(h*dpr)) {
+   canvas.width = Math.round(w*dpr);
+   canvas.height = Math.round(h*dpr);
+ }
+ ctx.setTransform(dpr,0,0,dpr,0,0);
+ ctx.clearRect(0,0,w,h);
+ ctx.font = '14px "Atkinson Hyperlegible", sans-serif';
+ updateCandidates(w,h);
+ const meter = 10 ** center;
+ const scaleText = measure(meter);
+ if ($('#scale').textContent !== scaleText) {
+   $('#scale').textContent = scaleText;
+   zoom.setAttribute('aria-valuetext', scaleText.replace(' · ', ', ') + ' per schaalbalk');
+ }
+ if (Math.abs(Number(zoom.value)-target)>.00501) zoom.value = target;
+
+ const visible = currentList().map(o => ({o,size:pixels(o.meter,center)}))
+   .filter(p => p.size >= 3 && p.size <= w-22 && (!beelden[p.o.id] || p.size < h-66))
+   .sort((a,b) => Number(b.o.id===cameraAnchorId)-Number(a.o.id===cameraAnchorId) || b.size-a.size);
+ const placements = [];
+ for (const {o,size} of visible) {
+   if (placements.length >= maxVisible) break;
+   const placement = place(o,size,w,h,placements);
+   if (placement) placements.push(placement);
+ }
+ shown.clear();
+ for (const p of placements) shown.set(p.o.id,p);
+ for (const [id,button] of buttons) {
+   if (shown.has(id)) continue;
+   if (document.activeElement===button) stage.focus({preventScroll:true});
+   button.remove();
+   buttons.delete(id);
+ }
+ for (const p of placements) {
+   drawShape(p);
+   updateButton(p);
+ }
+ const leeg = center < -18 && !placements.length ? ' Hier staan nog geen gemeten objectmaten in de catalogus.' : '';
+ const message = (selectedId && !shown.has(selectedId) && tab === 'vrij' ? 'Gekozen object buiten beeld. ' : '') +
+   (placements.length ? placements.length + ' maten in beeld. ' : 'Geen passende maat in beeld. ') +
+   'De balk is 100 px. Tussenruimtes zijn vrij gekozen.' + leeg;
+ if (status.textContent !== message) status.textContent = message;
+ if (target !== center) render();
+}
+
+function set(value, direct = false) {
+ target = begrens(Number(value));
+ if (direct || reduceMotion.matches) center = target;
+ render();
+}
+
+function focusObject(o, direct = false) {
+ cameraAnchorId = o.id;
+ anchor = null;
+ const size = Math.min(160, stage.clientWidth-30, stage.clientHeight-85);
+ set(Math.log10(100*o.meter/Math.max(32,size)),direct);
+}
+
+function pinAt(clientX,clientY) {
+ const rect = stage.getBoundingClientRect();
+ const x = clientX - rect.left, y = clientY - rect.top;
+ const p = [...shown.values()].find(({bounds}) => x >= bounds.left && x <= bounds.right && y >= bounds.top && y <= bounds.bottom);
+ if (!p) return;
+ cameraAnchorId = p.o.id;
+ anchor = {x:p.x/rect.width,y:p.y/rect.height};
+}
+
+function updateCredit(o) {
+ const asset = beelden[o.id];
+ const entry = imageCache.get(o.id);
+ const credit = $('#credit');
+ if (!asset || entry?.state === 'error') {
+   credit.textContent = 'Beeldweergave: maatstreep.';
+   return;
+ }
+ if (entry?.fallbackUsed) {
+   credit.textContent = 'Afbeelding: oorspronkelijke schematische SVG van Oefenlab.';
+   return;
+ }
+ const source = document.createElement('a');
+ source.href = asset.bron;
+ source.textContent = asset.credit;
+ credit.replaceChildren(source);
+}
+
+function show(o,trigger) {
+ $('#name').textContent = o.naam;
+ $('#measure').textContent = statussen[o.meetstatus] + ' · ' + o.maat + ' · ' + measure(o.meter) + ' (' + rangeLabel(o) + ')';
+ $('#description').textContent = o.toelichting;
+ const source = $('#source');
+ [source.textContent,source.href] = o.bron;
+ const photos = $('#objectfoto');
+ photos.replaceChildren();
+ const asset = beelden[o.id];
+ if (asset?.foto) {
+   const photo = document.createElement('img');
+   photo.src = asset.src;
+   photo.alt = asset.alt;
+   photo.width = asset.width;
+   photo.height = asset.height;
+   photo.decoding = 'async';
+   photo.loading = 'lazy';
+   photos.append(photo);
+ }
+ updateCredit(o);
+ $('#favoriet').setAttribute('aria-pressed',String(favorites.has(o.id)));
+ infoTrigger = trigger;
+ detail.hidden = false;
+ if (trigger !== $('#zoek')) close.focus({preventScroll:!trigger.closest('#stage')});
+ render();
+}
+function hideInfo(restoreFocus = true) {
+ if (detail.hidden) return;
+ detail.hidden = true;
+ $('#objectfoto').replaceChildren();
+ if (restoreFocus) (infoTrigger?.isConnected ? infoTrigger : chooser).focus({preventScroll:true});
+ infoTrigger = null;
+ render();
+}
+
+function filter() {
+ const query = fold($('#zoek').value).trim().split(/\s+/);
+ const category = $('#categorie').value;
+ const kind = $('#meetstatus').value;
+ const onlyFavorite = $('#alleen-favorieten').checked;
+ visibleItems = objects.filter(o => (!category || o.categorie===category) && (!kind || o.meetstatus===kind) &&
+   (!onlyFavorite || favorites.has(o.id)) && query.every(term => o.zoektekst.includes(term)));
+ chooser.replaceChildren(opt('','Kies een object…'),...visibleItems.map(o=>opt(o.id,o.naam)));
+ chooser.disabled = !visibleItems.length;
+ if (visibleItems.some(o=>o.id===selectedId)) chooser.value = selectedId;
+ else if (selectedId) {
+   const focusInDetail = detail.contains(document.activeElement);
+   selectedId = null;
+   hideInfo(false);
+   if (focusInDetail) (chooser.disabled ? $('#zoek') : chooser).focus();
+ }
+ $('#gevonden').textContent = visibleItems.length+' van '+objects.length+' resultaten';
+ render();
+}
+function selectObject(id, trigger) {
+ const o = byId.get(id);
+ if (!o) return;
+ selectedId = id;
+ focusObject(o, true);
+ show(o,trigger);
+}
+function displayComparison() {
+ const panel = $('#vergelijking');
+ panel.hidden = !comparison.length;
+ const list = $('#vergelijk-inhoud');
+ list.replaceChildren();
+ const max = Math.max(...comparison.map(o=>o.meter));
+ for (const o of comparison) {
+   const p = document.createElement('p');
+   const line = document.createElement('hr');
+   p.textContent = o.naam+' · '+o.maat+' · '+measure(o.meter);
+   line.className = 'vergelijk-maat';
+   line.style.width = 100*o.meter/max+'%';
+   line.setAttribute('aria-hidden','true');
+   list.append(p,line);
+ }
+ const result = document.createElement('p');
+ if (comparison.length === 2) {
+   const [a,b] = [...comparison].sort((a,b)=>a.meter-b.meter);
+   result.textContent = 'De grotere maat is '+wetenschappelijk(b.meter/a.meter,3)+' keer de kleinere maat.'
+     + (a.maat===b.maat ? '' : ' De twee meetdefinities verschillen.');
+ } else result.textContent = 'Kies nog een object. De balken gebruiken straks dezelfde schaal.';
+ list.append(result);
+}
+
+$('#zoek').oninput = filter;
+$('#zoek').onkeydown = event => {
+ if (event.key === 'Enter' && visibleItems.length) {
+   event.preventDefault();
+   const id = visibleItems[0].id;
+   chooser.value = id;
+   selectObject(id,$('#zoek'));
+ }
+};
+for (const selector of ['#categorie','#meetstatus','#alleen-favorieten']) $(selector).onchange = filter;
+chooser.onchange = () => selectObject(chooser.value,chooser);
+close.onclick = () => hideInfo();
+$('#favoriet').onclick = () => {
+ if (favorites.has(selectedId)) favorites.delete(selectedId);
+ else favorites.add(selectedId);
+ try { localStorage.setItem('schaallab_favorieten',JSON.stringify([...favorites])); } catch {}
+ $('#favoriet').setAttribute('aria-pressed',String(favorites.has(selectedId)));
+ filter();
+};
+$('#vergelijk').onclick = () => {
+ const current = byId.get(selectedId);
+ if (!comparison.includes(current)) comparison = [...comparison.slice(-1),current];
+ displayComparison();
+};
+$('#wis-vergelijking').onclick = () => {
+ comparison = [];
+ displayComparison();
+ (detail.hidden ? chooser : $('#vergelijk')).focus();
+};
+$('#opnieuw-in-beeld').onclick = () => {
+ focusObject(byId.get(selectedId));
+ stage.focus({preventScroll:true});
+ $('#viewer').scrollIntoView({block:'nearest'});
+};
+
+$('#minus').onclick = () => set(target+1);
+$('#plus').onclick = () => set(target-1);
+zoom.oninput = () => set(zoom.value);
+stage.addEventListener('wheel', event => {
+ event.preventDefault();
+ pinAt(event.clientX,event.clientY);
+ const factor = event.deltaMode === 1 ? .045 : event.deltaMode === 2 ? .7 : .0025;
+ set(target+clamp(event.deltaY*factor,-.8,.8));
+},{passive:false});
+
+const pointers = new Map();
+let gesture = null;
+const distance = () => {
+ const [a,b] = pointers.values();
+ return Math.hypot(a.x-b.x,a.y-b.y);
+};
+stage.addEventListener('pointerdown', event => {
+ if (event.target.closest('button') || event.button!==0 || pointers.size===2) return;
+ pointers.set(event.pointerId,{x:event.clientX,y:event.clientY});
+ stage.setPointerCapture(event.pointerId);
+ if (pointers.size === 1) gesture = {x:event.clientX,start:center};
+ else {
+   const [a,b] = pointers.values();
+   pinAt((a.x+b.x)/2,(a.y+b.y)/2);
+   gesture = {initialDistance:Math.max(1,distance()),start:center};
+ }
+});
+stage.addEventListener('pointermove', event => {
+ if (!pointers.has(event.pointerId)) return;
+ pointers.set(event.pointerId,{x:event.clientX,y:event.clientY});
+ if (pointers.size === 2) set(pinchExponent(gesture.start,distance(),gesture.initialDistance),true);
+ else set(gesture.start-(event.clientX-gesture.x)/clamp(stage.clientWidth/5,70,160),true);
+});
+function endPointer(event) {
+ if (!pointers.delete(event.pointerId)) return;
+ const [remaining] = pointers.values();
+ gesture = remaining ? {x:remaining.x,start:center} : null;
+}
+for (const event of ['pointerup','pointercancel','lostpointercapture']) stage.addEventListener(event,endPointer);
+stage.addEventListener('keydown', event => {
+ if (['+','=','-','ArrowLeft','ArrowRight','Home','End'].includes(event.key)) {
+   event.preventDefault();
+   const moves = {'+':-.35,'=':-.35,'-':.35,ArrowLeft:-1,ArrowRight:1};
+   set(event.key==='Home' ? Number(zoom.min) : event.key==='End' ? Number(zoom.max) : target+moves[event.key]);
+ }
+});
+document.addEventListener('keydown', event => {
+ if (event.key==='Escape' && tab==='vrij') hideInfo();
+});
+fullscreen.hidden = !document.fullscreenEnabled;
+fullscreen.onclick = async () => {
+ try {
+   if (document.fullscreenElement) await document.exitFullscreen();
+   else await $('#viewer').requestFullscreen();
+ } catch { fullscreen.textContent = 'Volledig scherm niet beschikbaar'; }
+};
+document.addEventListener('fullscreenchange', () => {
+ const active = Boolean(document.fullscreenElement);
+ fullscreen.setAttribute('aria-pressed',String(active));
+ fullscreen.textContent = active ? 'Verlaat volledig scherm' : 'Volledig scherm';
+});
+new ResizeObserver(render).observe(stage);
+
+try {
+ const response = await fetch('catalogus.json');
+ if (!response.ok) throw new Error('Catalogus niet beschikbaar');
+ objects = (await response.json()).sort((a,b)=>a.meter-b.meter);
+} catch {
+ status.textContent = 'De catalogus kon niet laden. Herlaad deze pagina om opnieuw te proberen.';
+}
+if (objects.length) {
+ byId = new Map(objects.map(o=>[o.id,o]));
+ for (const o of objects) o.zoektekst = fold([o.naam,o.maat,categorieen[o.categorie],si(o.meter)].join(' '));
+ try {
+   const saved = JSON.parse(localStorage.getItem('schaallab_favorieten') || '[]');
+   if (Array.isArray(saved)) favorites = new Set(saved.filter(id=>byId.has(id)));
+ } catch {}
+ for (const [id,label] of Object.entries(categorieen)) $('#categorie').add(opt(id,label));
+ for (const [id,label] of Object.entries(statussen)) $('#meetstatus').add(opt(id,label));
+ filter();
+ const werkvormen = maakWerkvormen(byId, focusObject);
+ const tabs = [...document.querySelectorAll('[role=tab]')];
+ let vrijeSchaal = center;
+ let vrijeCamera = {id:cameraAnchorId,anchor};
+ function open(id, focus = false) {
+   if (id === tab) return;
+   if (tab === 'vrij') {
+     vrijeSchaal = target;
+     vrijeCamera = {id:cameraAnchorId,anchor};
+   }
+   tab = id;
+   for (const button of tabs) {
+     const active = button.getAttribute('aria-controls')===id;
+     button.setAttribute('aria-selected',String(active));
+     button.tabIndex = active ? 0 : -1;
+     document.getElementById(button.getAttribute('aria-controls')).hidden = !active;
+     if (active && focus) button.focus();
+   }
+   $('#viewer').hidden = id === 'oefenen';
+   werkvormen.open(id);
+   if (id === 'vrij') {
+     cameraAnchorId = vrijeCamera.id;
+     anchor = vrijeCamera.anchor;
+     set(vrijeSchaal,true);
+   }
+   render();
+ }
+ for (const [i,button] of tabs.entries()) {
+   button.onclick = () => open(button.getAttribute('aria-controls'));
+   button.onkeydown = event => {
+     if (!['ArrowLeft','ArrowRight','Home','End'].includes(event.key)) return;
+     event.preventDefault();
+     const index = event.key==='Home' ? 0 : event.key==='End' ? tabs.length-1 :
+       (i+(event.key==='ArrowRight' ? 1 : -1)+tabs.length)%tabs.length;
+     open(tabs[index].getAttribute('aria-controls'),true);
+   };
+ }
+}
