@@ -1,6 +1,6 @@
 # Sessie 16 · Industriële-meettechnieklab
 
-Werkpakket O uit [#1290](https://github.com/jtreinders/Oefenlab/issues/1290), op `codex/industriele-meettechniek`. Start in de [virtuele meetwerkplaats](../../site/techniek/industriele-meettechniek/index.html), via HTTP. De twaalf gevraagde modules en de aanvullende analyseproef zijn aanwezig. Vrij proberen is de startwerkvorm. Uitleg volgt per module de gekozen doorsneden. Oefenen heeft rondes van zes vragen, vakspecifieke feedback en niveaugebonden berekeningen voor vmbo, mbo en hbo.
+Werkpakket O uit [#1290](https://github.com/jtreinders/Oefenlab/issues/1290), in [PR #1342](https://github.com/jtreinders/Oefenlab/pull/1342) op `codex/industriele-meettechniek`. Start in de [virtuele meetwerkplaats](../../site/techniek/industriele-meettechniek/index.html), via HTTP. De twaalf gevraagde modules en de aanvullende analyseproef zijn aanwezig. Vrij proberen is de startwerkvorm. Uitleg volgt per module de gekozen doorsneden. Oefenen heeft rondes van zes vragen, vakspecifieke feedback en niveaugebonden berekeningen voor vmbo, mbo en hbo.
 
 ## Afbakening en hergebruik
 
