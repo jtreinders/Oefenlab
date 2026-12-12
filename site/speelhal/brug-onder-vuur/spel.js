@@ -71,8 +71,9 @@
   function ongedaan() {
     if (!S || S.fase !== 'bouw') return;
     const h = S.geschiedenis.pop(); if (!h) return;
-    if (S.w.staven.includes(h.st)) F.weg(S.w, h.st);
-    S.geld += h.kost; opruimen();
+    // alleen geld terug als de staaf er nog ligt; was hij al gesloopt, dan kreeg je het geld al terug
+    if (S.w.staven.includes(h.st) && !h.st.kapot) { F.weg(S.w, h.st); S.geld += h.kost; }
+    opruimen();
   }
   function opruimen() {   // losse knopen zonder staaf weg (alleen tijdens bouwen)
     if (S.fase !== 'bouw') return;

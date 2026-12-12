@@ -43,7 +43,9 @@
       let F = M.k * (L - s.L0) / s.L0;
       if (s.mat === 'kabel' && F < 0) F = 0;
       const rel = (b.vx - a.vx) * ux + (b.vy - a.vy) * uy;          // demping langs de staaf
-      const Fd = F + rel * 6 * Math.sqrt(M.k / 1000);
+      let Fd = F + rel * 6 * Math.sqrt(M.k / 1000);
+      // een kabel kan nooit duwen: slap = geen kracht, ook niet via de demping
+      if (s.mat === 'kabel') Fd = L <= s.L0 ? 0 : Math.max(0, Fd);
       s.F = F;
       a.fx += ux * Fd; a.fy += uy * Fd; b.fx -= ux * Fd; b.fy -= uy * Fd;
     }
