@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Deeltjesstorm</title>
+<meta name="description" content="Verborgen schietspel van Oefenlab: jij bent een atoom tussen moleculen en ionen.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="../gedeeld/oefenlab.css">
+<style>
+  /* Bewuste uitzondering: donker speelveld, net als de ruimtescènes in Gravitatie. */
+  html, body { margin: 0; padding: 0; height: 100%; background: #03060d; overflow: hidden; }
+  body { display: flex; align-items: center; justify-content: center; touch-action: none;
+         -webkit-user-select: none; user-select: none; max-width: none; }
+  canvas { display: block; touch-action: none; outline: none; }
+  canvas:focus-visible { outline: 3px solid #7fe3ff; outline-offset: -3px; }
+</style>
+</head>
+<body data-vak="scheikunde">
+<canvas id="c" tabindex="0" aria-label="Deeltjesstorm, een schietspel met atomen en moleculen. Bediening: pijltjes om te bewegen, spatie om van lading te wisselen, Q voor een bom, E voor de ionenstoot, P voor pauze."></canvas>
+<script src="data.js"></script>
+<script src="vragen.js"></script>
+<script src="spel.js"></script>
+<script src="../terug.js" data-plek="rechtsonder" defer></script>
+</body>
+</html>
