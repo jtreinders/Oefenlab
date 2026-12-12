@@ -7,7 +7,16 @@
 <meta name="description" content="Verborgen speelhal van Oefenlab met arcadespellen over NaSk, biologie en wiskunde.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="stylesheet" href="../gedeeld/lettertypen.css">
+<link rel="preload" href="lettertypen/press-start-2p-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../gedeeld/lettertypen/share-tech-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+  /* Tegen verspringen bij openen: toon de hal pas als de lettertypen geladen zijn en de kasten staan (hooguit 1,5 s wachten).
+     Zonder JavaScript is de pagina gewoon zichtbaar. */
+  document.documentElement.classList.add('laden');
+  setTimeout(function () { document.documentElement.classList.remove('laden'); }, 1500);
+</script>
 <style>
+  html.laden body { visibility: hidden; }
   /* Bewuste uitzondering (AGENTS.md §10, Speelhal): eigen arcadestijl, donker, eigen lettertype. */
   @font-face {
     font-family: 'Press Start 2P'; font-style: normal; font-weight: 400; font-display: swap;
@@ -155,11 +164,14 @@
     { id: 'de-grote-race', titel: 'DE GROTE RACE', vak: 'Biologie · voortplanting', neon: 'var(--roze)', pad: 'de-grote-race/',
       uitleg: 'Een race naar de eicel. Zoek de juiste eileider, en wie weet is er niet eens een eicel.', icoon: 'race' },
     { id: 'elementenbreker', titel: 'ELEMENTENBREKER', vak: 'Scheikunde · periodiek systeem', neon: 'var(--geel)', pad: 'elementenbreker/',
-      uitleg: 'Breek het periodiek systeem af, element voor element. Edelgassen zijn taai. Pak de power-ups!', icoon: 'breker' }
+      uitleg: 'Breek het periodiek systeem af, element voor element. Edelgassen zijn taai. Pak de power-ups!', icoon: 'breker' },
+    { id: 'reactie-rush', titel: 'REACTIE RUSH', vak: 'Scheikunde · reactievergelijkingen', neon: 'var(--oranje)', pad: 'reactie-rush/',
+      uitleg: 'Vang moleculen en maak de reactie kloppend. Geen atoom mag verdwijnen!', icoon: 'reactie' }
   ];
 
   /* Kleine pictogrammen voor de kasten die nog komen (geen echte spelbeelden). */
   const ICONEN = {
+    reactie: '<g font-family="sans-serif" font-weight="700" font-size="22" text-anchor="middle" fill="#ecf3ff"><text x="120" y="60"><tspan fill="#ffe14d">2</tspan> H₂ + O₂ → <tspan fill="#ffe14d">2</tspan> H₂O</text></g><circle cx="80" cy="120" r="12" fill="#ff4a4a"/><circle cx="96" cy="108" r="8" fill="#f2f5fb"/><circle cx="64" cy="108" r="8" fill="#f2f5fb"/><path d="M106 160 v20 l-30 40 h88 l-30 -40 v-20" fill="rgba(62,232,255,.15)" stroke="#bff6ff" stroke-width="4"/>',
     breker: '<g font-family="sans-serif" font-weight="700" font-size="16" text-anchor="middle"><rect x="20" y="40" width="44" height="30" rx="4" fill="#ff5a6e"/><text x="42" y="61" fill="#0b0a1e">Na</text><rect x="68" y="40" width="44" height="30" rx="4" fill="#f2c94c"/><text x="90" y="61" fill="#0b0a1e">Fe</text><rect x="128" y="40" width="44" height="30" rx="4" fill="#b38cff"/><text x="150" y="61" fill="#0b0a1e">Cl</text><rect x="176" y="40" width="44" height="30" rx="4" fill="#ff4fd8"/><text x="198" y="61" fill="#0b0a1e">Ne</text><rect x="20" y="74" width="44" height="30" rx="4" fill="#ff9b3d"/><text x="42" y="95" fill="#0b0a1e">Ca</text><rect x="176" y="74" width="44" height="30" rx="4" fill="#3ee8ff"/><text x="198" y="95" fill="#0b0a1e">O</text></g><circle cx="128" cy="150" r="9" fill="#e9f6ff"/><rect x="90" y="190" width="80" height="12" rx="6" fill="#c9d3e2"/>',
     darm: '<path d="M60 40 C150 40 150 90 60 90 S-30 140 60 140 S150 190 60 190" fill="none" stroke="#5dff8f" stroke-width="10" stroke-linecap="round"/>',
     brug: '<path d="M20 160 H220 M20 160 L60 110 L100 160 L140 110 L180 160 L220 110 M60 110 H220" fill="none" stroke="#ff9b3d" stroke-width="6"/><path d="M20 160 v40 M220 160 v40" stroke="#ff9b3d" stroke-width="10"/>',
@@ -256,6 +268,8 @@
   function toonScan() { document.body.classList.toggle('scanlines', !!SH.instellingen.scanlines); kScan.setAttribute('aria-pressed', String(!!SH.instellingen.scanlines)); }
   kScan.addEventListener('click', () => { SH.zet('scanlines', !SH.instellingen.scanlines); toonScan(); });
   toonScan();
+  const klaar = () => document.documentElement.classList.remove('laden');
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(klaar); else klaar();
 })();
 </script>
 </body>
