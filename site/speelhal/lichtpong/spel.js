@@ -1,0 +1,300 @@
+/* Lichtpong — verborgen arcadespel in de Speelhal van Oefenlab.
+   Pong met een lichtstraal. De batjes zijn kantelbare spiegels: de straal volgt de spiegelwet
+   (hoek van inval = hoek van terugkaatsing). Level 3: een glasblok waarin de straal breekt (wet van Snellius).
+   Alleen localStorage (prefix lichtpong_ en via speelhal.js). */
+(function () {
+  'use strict';
+  const SH = window.Speelhal;
+  const W = 960, H = 540, BOVEN = 60, ONDER = 520, LENGTE = 110, MAXKANT = 0.55, WINST = 5;
+  const c = document.getElementById('c'), g = c.getContext('2d');
+  const $ = id => document.getElementById(id);
+  const RUSTIG_BEELD = SH.minderBeweging();
+  const OPSLAG = 'lichtpong_voortgang';
+  const vg = Object.assign({ level: 0, open: 1, sterren: {}, modus: 1 }, SH.lees(OPSLAG, {}));
+  const bewaarVg = () => SH.bewaar(OPSLAG, vg);
+  const graden = r => Math.round(r * 180 / Math.PI);
+
+  const LEVELS = [
+    { naam: 'Vlakke spiegels', uitleg: 'Kantel je spiegel (A/D of ⟲ ⟳). De straal kaatst terug met dezelfde hoek als waarmee hij aankomt, gemeten vanaf de normaal.' },
+    { naam: 'Draaiende spiegel', uitleg: 'In het midden draait een tweezijdige spiegel. Ook daar geldt: hoek van inval = hoek van terugkaatsing.', draai: true },
+    { naam: 'Glasblok', uitleg: 'In het midden ligt glas. Licht gaat in glas langzamer en breekt naar de normaal toe. Bij het uittreden breekt het van de normaal af. Te schuin? Dan kaatst het binnen het glas terug (totale terugkaatsing).', glas: true }
+  ];
+
+  let S = null, fase = 'menu';
+  const toets = {};
+  const knop = { omhoog: false, omlaag: false, links: false, rechts: false };
+
+  function nieuwLevel(i) {
+    S = { i, L: LEVELS[i], t: 0, links: spiegel(70, 1), rechts: spiegel(W - 70, -1), punten: [0, 0], straal: null, inslag: [], spoor: [],
+      wissels: 0, klaar: false, draai: 0, wacht: 1.2 };
+    nieuweStraal(Math.random() < 0.5 ? 1 : -1);
+    info(S.L.naam, S.L.uitleg, 'De stippellijn is de normaal: loodrecht op de spiegel.');
+  }
+  function spiegel(x, kant) { return { x, y: (BOVEN + ONDER) / 2, a: 0, kant, v: 0 }; }
+  function nieuweStraal(richting) {
+    const hoek = (Math.random() - 0.5) * 0.9;
+    S.straal = { x: W / 2, y: (BOVEN + ONDER) / 2, dx: Math.cos(hoek) * richting, dy: Math.sin(hoek), v: 360, inGlas: false };
+    S.spoor = [{ x: S.straal.x, y: S.straal.y }]; S.wacht = 1;
+  }
+  /* Uiteinden van een spiegel: hij draait om zijn midden; a = 0 is rechtop. */
+  function uiteinden(m) {
+    const tx = Math.sin(m.a), ty = Math.cos(m.a);
+    return [[m.x - tx * LENGTE / 2, m.y - ty * LENGTE / 2], [m.x + tx * LENGTE / 2, m.y + ty * LENGTE / 2]];
+  }
+  function snijpunt(p, q, a, b) {   // lijnstuk p→q met lijnstuk a→b
+    const r = [q[0] - p[0], q[1] - p[1]], s = [b[0] - a[0], b[1] - a[1]], d = r[0] * s[1] - r[1] * s[0];
+    if (Math.abs(d) < 1e-9) return null;
+    const t = ((a[0] - p[0]) * s[1] - (a[1] - p[1]) * s[0]) / d, u = ((a[0] - p[0]) * r[1] - (a[1] - p[1]) * r[0]) / d;
+    return t >= 0 && t <= 1 && u >= 0 && u <= 1 ? { t, x: p[0] + r[0] * t, y: p[1] + r[1] * t } : null;
+  }
+  /* Spiegelwet: d' = d − 2 (d·n) n. Bewaar de hoeken voor in beeld. */
+  function kaats(st, nx, ny, x, y) {
+    const dn = st.dx * nx + st.dy * ny;
+    if (dn > 0) { nx = -nx; ny = -ny; }
+    const dn2 = st.dx * nx + st.dy * ny;
+    const i = Math.acos(Math.min(1, Math.abs(dn2)));
+    st.dx -= 2 * dn2 * nx; st.dy -= 2 * dn2 * ny;
+    S.inslag.push({ x, y, nx, ny, i, r: i, t: 1.6, soort: 'kaats' });
+    S.spoor.push({ x, y });
+  }
+  /* Breking (Snellius): n1 sin i = n2 sin r. */
+  function breek(st, nx, ny, n1, n2, x, y) {
+    let cosi = -(st.dx * nx + st.dy * ny);
+    if (cosi < 0) { nx = -nx; ny = -ny; cosi = -cosi; }
+    const k = n1 / n2, sin2r = k * k * (1 - cosi * cosi);
+    const i = Math.acos(Math.min(1, cosi));
+    if (sin2r > 1) { kaats(st, nx, ny, x, y); S.inslag[S.inslag.length - 1].soort = 'totaal'; return false; }
+    const cosr = Math.sqrt(1 - sin2r);
+    st.dx = k * st.dx + (k * cosi - cosr) * nx; st.dy = k * st.dy + (k * cosi - cosr) * ny;
+    const l = Math.hypot(st.dx, st.dy); st.dx /= l; st.dy /= l;
+    S.inslag.push({ x, y, nx: -nx, ny: -ny, i, r: Math.asin(Math.sqrt(sin2r)), t: 1.6, soort: 'breek', n1, n2 });
+    S.spoor.push({ x, y });
+    return true;
+  }
+  const GLAS = { x1: 400, y1: 210, x2: 560, y2: 330, n: 1.5 };
+  const inGlas = (x, y) => x > GLAS.x1 && x < GLAS.x2 && y > GLAS.y1 && y < GLAS.y2;
+
+  /* ---------- update ---------- */
+  function update(dt) {
+    S.t += dt;
+    stuurSpiegel(S.links, dt, links());
+    if (vg.modus === 2) stuurSpiegel(S.rechts, dt, rechts()); else computer(dt);
+    if (S.L.draai) S.draai += dt * 0.8;
+    S.inslag.forEach(x => x.t -= dt); S.inslag = S.inslag.filter(x => x.t > 0);
+    if (S.wacht > 0) { S.wacht -= dt; return; }
+    const st = S.straal, sub = 4;
+    for (let k = 0; k < sub; k++) {
+      const v = st.v / (st.inGlas ? GLAS.n : 1) * dt / sub;
+      const p = [st.x, st.y], q = [st.x + st.dx * v, st.y + st.dy * v];
+      // spiegels links en rechts
+      for (const m of [S.links, S.rechts]) {
+        const [a, b] = uiteinden(m), hit = snijpunt(p, q, a, b);
+        if (hit && st.dx * m.kant < 0) {
+          const tx = Math.sin(m.a), ty = Math.cos(m.a);
+          kaats(st, ty, -tx, hit.x, hit.y); st.x = hit.x + st.dx; st.y = hit.y + st.dy;
+          st.v = Math.min(900, st.v * 1.05); S.wissels++;
+          return;
+        }
+      }
+      // draaiende spiegel in het midden
+      if (S.L.draai) {
+        const L2 = 140, tx = Math.sin(S.draai), ty = Math.cos(S.draai);
+        const a = [W / 2 - tx * L2 / 2, (BOVEN + ONDER) / 2 - ty * L2 / 2], b = [W / 2 + tx * L2 / 2, (BOVEN + ONDER) / 2 + ty * L2 / 2];
+        const hit = snijpunt(p, q, a, b);
+        if (hit && Math.hypot(hit.x - st.x, hit.y - st.y) > 0.5) { kaats(st, ty, -tx, hit.x, hit.y); st.x = hit.x + st.dx; st.y = hit.y + st.dy; return; }
+      }
+      // glasblok
+      if (S.L.glas) {
+        const binnen = inGlas(q[0], q[1]);
+        if (binnen !== st.inGlas) {
+          const randen = [[[GLAS.x1, GLAS.y1], [GLAS.x2, GLAS.y1], 0, -1], [[GLAS.x1, GLAS.y2], [GLAS.x2, GLAS.y2], 0, 1], [[GLAS.x1, GLAS.y1], [GLAS.x1, GLAS.y2], -1, 0], [[GLAS.x2, GLAS.y1], [GLAS.x2, GLAS.y2], 1, 0]];
+          for (const [a, b, nx, ny] of randen) {
+            const hit = snijpunt(p, q, a, b);
+            if (!hit) continue;
+            const doorgelaten = st.inGlas ? breek(st, nx, ny, GLAS.n, 1, hit.x, hit.y) : breek(st, nx, ny, 1, GLAS.n, hit.x, hit.y);
+            if (doorgelaten) st.inGlas = !st.inGlas;
+            st.x = hit.x + st.dx; st.y = hit.y + st.dy;
+            return;
+          }
+        }
+      }
+      st.x = q[0]; st.y = q[1];
+      if (st.y < BOVEN) { st.y = BOVEN; kaats(st, 0, 1, st.x, BOVEN); }
+      if (st.y > ONDER) { st.y = ONDER; kaats(st, 0, -1, st.x, ONDER); }
+    }
+    if (S.spoor.length > 12) S.spoor.shift();
+    if (st.x < 0) punt(1); else if (st.x > W) punt(0);
+  }
+  function punt(wie) {
+    S.punten[wie]++;
+    if (S.punten[wie] >= WINST) return einde();
+    nieuweStraal(wie === 0 ? 1 : -1);
+  }
+  function stuurSpiegel(m, dt, s) {
+    m.y = Math.max(BOVEN + LENGTE / 2 - 20, Math.min(ONDER - LENGTE / 2 + 20, m.y + s.dy * 360 * dt));
+    m.a = Math.max(-MAXKANT, Math.min(MAXKANT, m.a + s.da * 1.6 * dt));
+  }
+  const links = () => ({ dy: ((toets.s || knop.omlaag || (vg.modus === 1 && toets.ArrowDown)) ? 1 : 0) - ((toets.w || knop.omhoog || (vg.modus === 1 && toets.ArrowUp)) ? 1 : 0),
+    da: ((toets.d || knop.rechts || (vg.modus === 1 && toets.ArrowRight)) ? 1 : 0) - ((toets.a || knop.links || (vg.modus === 1 && toets.ArrowLeft)) ? 1 : 0) });
+  const rechts = () => ({ dy: (toets.ArrowDown ? 1 : 0) - (toets.ArrowUp ? 1 : 0), da: (toets.ArrowRight ? 1 : 0) - (toets.ArrowLeft ? 1 : 0) });
+  function computer(dt) {
+    const m = S.rechts, st = S.straal, komt = st.dx > 0;
+    const doelY = komt ? st.y + st.dy / Math.max(0.2, st.dx) * (m.x - st.x) * 0.6 : (BOVEN + ONDER) / 2;
+    const fout = 18 + S.i * -4;
+    m.y += Math.max(-300 * dt, Math.min(300 * dt, (doelY + Math.sin(S.t) * fout) - m.y));
+    m.y = Math.max(BOVEN + LENGTE / 2 - 20, Math.min(ONDER - LENGTE / 2 + 20, m.y));
+    m.a += ((Math.sin(S.t * 0.7) * 0.25) - m.a) * dt;
+  }
+
+  /* ---------- tekenen ---------- */
+  function teken() {
+    g.setTransform(1, 0, 0, 1, 0, 0);
+    g.fillStyle = '#05050f'; g.fillRect(0, 0, W, H);
+    g.strokeStyle = 'rgba(62,232,255,.25)'; g.setLineDash([8, 10]); g.lineWidth = 2;
+    g.beginPath(); g.moveTo(W / 2, BOVEN); g.lineTo(W / 2, ONDER); g.stroke(); g.setLineDash([]);
+    g.strokeStyle = '#9aa6c2'; g.lineWidth = 4;
+    g.beginPath(); g.moveTo(0, BOVEN); g.lineTo(W, BOVEN); g.moveTo(0, ONDER); g.lineTo(W, ONDER); g.stroke();
+    if (S.L.glas) {
+      g.fillStyle = 'rgba(140,220,255,.18)'; g.strokeStyle = 'rgba(160,230,255,.8)'; g.lineWidth = 2;
+      g.fillRect(GLAS.x1, GLAS.y1, GLAS.x2 - GLAS.x1, GLAS.y2 - GLAS.y1); g.strokeRect(GLAS.x1, GLAS.y1, GLAS.x2 - GLAS.x1, GLAS.y2 - GLAS.y1);
+      tekst('glas (n = 1,5)', (GLAS.x1 + GLAS.x2) / 2, GLAS.y2 + 20, '#bfe8ff', 14);
+    }
+    if (S.L.draai) {
+      const L2 = 140, tx = Math.sin(S.draai), ty = Math.cos(S.draai);
+      g.strokeStyle = '#dfe7f5'; g.lineWidth = 6; g.beginPath(); g.moveTo(W / 2 - tx * L2 / 2, (BOVEN + ONDER) / 2 - ty * L2 / 2); g.lineTo(W / 2 + tx * L2 / 2, (BOVEN + ONDER) / 2 + ty * L2 / 2); g.stroke();
+    }
+    for (const m of [S.links, S.rechts]) tekenSpiegel(m);
+    // lichtstraal met spoor
+    const st = S.straal, pts = S.spoor.concat([{ x: st.x, y: st.y }]);
+    g.lineCap = 'round';
+    if (!RUSTIG_BEELD) { g.shadowColor = '#ff3b3b'; g.shadowBlur = 14; }
+    for (let k = 1; k < pts.length; k++) {
+      g.strokeStyle = `rgba(255,70,70,${0.25 + 0.75 * k / pts.length})`; g.lineWidth = 3;
+      g.beginPath(); g.moveTo(pts[k - 1].x, pts[k - 1].y); g.lineTo(pts[k].x, pts[k].y); g.stroke();
+    }
+    g.fillStyle = '#fff'; g.beginPath(); g.arc(st.x, st.y, 5, 0, 7); g.fill(); g.shadowBlur = 0;
+    // normaal en hoeken bij de laatste inslagen
+    for (const x of S.inslag) {
+      g.globalAlpha = Math.min(1, x.t);
+      g.strokeStyle = '#ffe14d'; g.setLineDash([5, 5]); g.lineWidth = 1.5;
+      g.beginPath(); g.moveTo(x.x - x.nx * 45, x.y - x.ny * 45); g.lineTo(x.x + x.nx * 45, x.y + x.ny * 45); g.stroke(); g.setLineDash([]);
+      const t = x.soort === 'breek' ? `i = ${graden(x.i)}°  r = ${graden(x.r)}°` : x.soort === 'totaal' ? `totale terugkaatsing (i = ${graden(x.i)}°)` : `i = ${graden(x.i)}° = r`;
+      tekst(t, Math.min(W - 110, Math.max(110, x.x + x.nx * 70)), Math.min(ONDER - 10, Math.max(BOVEN + 20, x.y + x.ny * 30)), '#ffe14d', 15);
+      g.globalAlpha = 1;
+    }
+    // stand
+    g.textAlign = 'center'; g.font = '30px "Press Start 2P", monospace'; g.fillStyle = '#3ee8ff';
+    g.fillText(S.punten[0] + '  ' + S.punten[1], W / 2, 45);
+    g.font = '11px "Press Start 2P", monospace'; g.fillStyle = '#b9c3dd';
+    g.textAlign = 'left'; g.fillText(vg.modus === 2 ? 'SPELER 1' : 'JIJ', 20, 40);
+    g.textAlign = 'right'; g.fillText(vg.modus === 2 ? 'SPELER 2' : 'COMPUTER', W - 20, 40);
+    if (S.wacht > 0) tekst('KLAAR?', W / 2, H / 2 - 40, '#ffe14d', 22);
+  }
+  function tekenSpiegel(m) {
+    const [a, b] = uiteinden(m), tx = Math.sin(m.a), ty = Math.cos(m.a);
+    g.strokeStyle = '#e9eef7'; g.lineWidth = 7; g.lineCap = 'round';
+    g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke();
+    // achterkant (arcering) aan de buitenkant
+    g.strokeStyle = '#6f7a92'; g.lineWidth = 2;
+    for (let k = -4; k <= 4; k++) {
+      const x = m.x + tx * k * 12, y = m.y + ty * k * 12;
+      g.beginPath(); g.moveTo(x, y); g.lineTo(x - m.kant * ty * 10 - tx * 6, y + m.kant * tx * 10 - ty * 6); g.stroke();
+    }
+    if (Math.abs(m.a) > 0.02) tekst(graden(m.a) + '°', m.x + m.kant * 30, m.y - LENGTE / 2 - 8, '#b9c3dd', 12);
+  }
+  function tekst(t, x, y, kleur, px) {
+    g.textAlign = 'center'; g.font = '700 ' + px + 'px "Atkinson Hyperlegible", sans-serif';
+    g.lineWidth = 4; g.strokeStyle = 'rgba(5,5,15,.9)'; g.strokeText(t, x, y); g.fillStyle = kleur; g.fillText(t, x, y);
+  }
+
+  /* ---------- einde ---------- */
+  function einde() {
+    S.klaar = true;
+    const [a, b] = S.punten, jijWint = a > b;
+    let titel, tekstE, sterren = 0, score = 0;
+    if (vg.modus === 2) { titel = (jijWint ? 'SPELER 1' : 'SPELER 2') + ' WINT!'; tekstE = `Eindstand ${a} – ${b}. De straal kaatste ${S.wissels} keer tegen een spiegel.`; }
+    else if (jijWint) {
+      sterren = 1 + (b <= 2 ? 1 : 0) + (b === 0 ? 1 : 0); score = a * 200 + S.wissels * 20 - b * 100;
+      vg.sterren[S.i] = Math.max(vg.sterren[S.i] || 0, sterren); vg.open = Math.max(vg.open, Math.min(LEVELS.length, S.i + 2)); bewaarVg();
+      titel = 'GEWONNEN!'; tekstE = `Eindstand ${a} – ${b}. De straal kaatste ${S.wissels} keer tegen een spiegel. Score: ${score}.`;
+    } else { titel = 'VERLOREN'; tekstE = `Eindstand ${a} – ${b}. Tip: kantel je spiegel om de straal schuin weg te sturen.`; }
+    $('eindTitel').textContent = titel; $('eindTekst').textContent = tekstE;
+    $('eindSterren').textContent = '★'.repeat(sterren) + '☆'.repeat(3 - sterren);
+    $('eindOpname').textContent = vg.modus === 1 ? 'Sterren: gewonnen · tegenstander hooguit 2 punten · tegenstander 0 punten.' : '';
+    $('volgende').hidden = !(vg.modus === 1 && jijWint && S.i + 1 < LEVELS.length);
+    S.eindScore = score; $('eindRecord').hidden = !(score > 0 && SH.isRecord('lichtpong', score));
+    $('bewaar').disabled = false; $('letters').value = '';
+    toon('eind'); $('melding').textContent = titel + '. ' + tekstE;
+  }
+
+  /* ---------- schermen en invoer ---------- */
+  const schermen = ['menu', 'pauze', 'vraag', 'eind'];
+  function toon(naam) {
+    fase = naam;
+    document.body.classList.toggle('speelt', naam === 'spel' || naam === 'pauze');
+    schermen.forEach(s => { $(s).hidden = s !== naam; });
+    $('bediening').style.visibility = naam === 'spel' || naam === 'pauze' ? 'visible' : 'hidden';
+    if (naam === 'spel') c.focus();
+    else { const f = $(naam).querySelector('.groot:not([hidden]), button:not([disabled]), input, a'); if (f) setTimeout(() => f.focus(), 30); }
+  }
+  function info(kop, tekstI, tip) {
+    $('info').innerHTML = '<b>' + kop.toUpperCase() + '</b>' + tekstI + (tip ? '<span class="tip">▶ ' + tip + '</span>' : '');
+    $('melding').textContent = kop + '. ' + tekstI; pas();
+  }
+  function vulMenu() {
+    const box = $('levelknoppen');
+    box.innerHTML = LEVELS.map((L, i) => `<button class="keuze" data-level="${i}" aria-pressed="${i === vg.level}" ${i >= vg.open && vg.modus === 1 ? 'disabled' : ''}>${i + 1}. ${L.naam} ${'★'.repeat(vg.sterren[i] || 0)}${i >= vg.open && vg.modus === 1 ? ' (op slot)' : ''}</button>`).join('');
+    box.querySelectorAll('[data-level]').forEach(b => b.onclick = () => { vg.level = +b.dataset.level; bewaarVg(); vulMenu(); });
+    document.querySelectorAll('[data-modus]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.modus === vg.modus)));
+    const r = SH.ranglijst('lichtpong');
+    $('records').innerHTML = r.length ? '<caption class="klein">Records op dit apparaat</caption>' +
+      r.slice(0, 5).map((x, i) => `<tr><td>${i + 1}.</td><td>${x.naam}</td><td>${x.score}</td></tr>`).join('') : '';
+  }
+  function start(i) { SH.groot(); vg.level = i; bewaarVg(); nieuwLevel(i); toon('spel'); }
+  function pauze() { if (fase === 'spel') toon('pauze'); else if (fase === 'pauze') toon('spel'); }
+  addEventListener('keydown', e => {
+    if (e.target === $('letters')) return;
+    const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+    if (fase === 'spel' && ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', ' '].includes(k)) e.preventDefault();
+    toets[k] = true;
+    if (k === 'p') pauze();
+  });
+  addEventListener('keyup', e => { const k = e.key.length === 1 ? e.key.toLowerCase() : e.key; toets[k] = false; });
+  addEventListener('blur', () => { Object.keys(toets).forEach(k => toets[k] = false); if (fase === 'spel') pauze(); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden && fase === 'spel') pauze(); });
+  document.querySelectorAll('[data-knop]').forEach(b => {
+    b.addEventListener('pointerdown', e => { e.preventDefault(); knop[b.dataset.knop] = true; });
+    ['pointerup', 'pointerleave', 'pointercancel'].forEach(n => b.addEventListener(n, () => { knop[b.dataset.knop] = false; }));
+  });
+  // slepen op je eigen helft verplaatst je spiegel
+  const vingers = new Map();
+  function naarSpel(e) { const r = c.getBoundingClientRect(); return { x: (e.clientX - r.left) * W / r.width, y: (e.clientY - r.top) * H / r.height }; }
+  c.addEventListener('pointerdown', e => { if (fase === 'spel') { c.setPointerCapture(e.pointerId); vingers.set(e.pointerId, naarSpel(e)); } });
+  c.addEventListener('pointermove', e => {
+    if (!vingers.has(e.pointerId) || !S) return;
+    const p = naarSpel(e), m = p.x < W / 2 ? S.links : (vg.modus === 2 ? S.rechts : null);
+    if (m) m.y = Math.max(BOVEN + LENGTE / 2 - 20, Math.min(ONDER - LENGTE / 2 + 20, p.y));
+  });
+  ['pointerup', 'pointercancel'].forEach(n => c.addEventListener(n, e => vingers.delete(e.pointerId)));
+  document.querySelectorAll('[data-modus]').forEach(b => b.onclick = () => { vg.modus = +b.dataset.modus; bewaarVg(); vulMenu(); });
+  $('knopPauze').onclick = pauze; $('verder').onclick = pauze;
+  $('stoppen').onclick = () => { S = null; vulMenu(); toon('menu'); };
+  $('start').onclick = () => start(vg.level);
+  $('opnieuw').onclick = () => start(S.i);
+  $('volgende').onclick = () => start(S.i + 1);
+  $('naarMenu').onclick = () => { S = null; vulMenu(); toon('menu'); };
+  $('bewaar').onclick = () => { SH.voegToe('lichtpong', $('letters').value || 'AAA', S.eindScore); $('bewaar').disabled = true; $('eindRecord').hidden = true; };
+
+  let vorige = 0;
+  function lus(nu) {
+    const dt = Math.min(0.05, (nu - vorige) / 1000 || 0); vorige = nu;
+    if (fase === 'spel' && S && !S.klaar && !SH.draaiActief()) update(dt);
+    if (S) teken(); else { g.fillStyle = '#05050f'; g.fillRect(0, 0, W, H); }
+    requestAnimationFrame(lus);
+  }
+  function pas() { SH.pasAan(c, W, H, $('info'), $('bediening')); }
+  addEventListener('resize', pas); addEventListener('load', pas); addEventListener('orientationchange', () => setTimeout(pas, 200));
+  SH.draaiScherm();
+  pas(); vulMenu(); toon('menu');
+  requestAnimationFrame(lus);
+})();
