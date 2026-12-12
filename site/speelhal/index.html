@@ -138,7 +138,7 @@
   const KASTEN = [
     { id: 'deeltjesstorm', titel: 'DEELTJESSTORM', vak: 'Scheikunde · schietspel', neon: 'var(--cyaan)', pad: '../deeltjesstorm/',
       uitleg: 'Jij bent een atoom tussen moleculen en ionen. Wissel van lading en overleef acht werelden.', demo: 'storm' },
-    { id: 'doorgeslikt', titel: 'DOORGESLIKT', vak: 'Biologie · spijsvertering', neon: 'var(--groen)',
+    { id: 'doorgeslikt', titel: 'DOORGESLIKT', vak: 'Biologie · spijsvertering', neon: 'var(--groen)', pad: 'doorgeslikt/',
       uitleg: 'Kom heel door het spijsverteringskanaal. Bescherm je koolhydraten, eiwitten en vetten op de juiste plek.', icoon: 'darm' },
     { id: 'brug-onder-vuur', titel: 'BRUG ONDER VUUR', vak: 'Natuurkunde · constructies', neon: 'var(--oranje)',
       uitleg: 'Houd je brug overeind terwijl het verkeer steeds zwaarder wordt. Trek en druk beslissen.', icoon: 'brug' },
@@ -179,7 +179,7 @@
     li.style.setProperty('--neon', k.neon);
     const scherm = k.demo
       ? `<canvas width="320" height="240" data-demo="${k.demo}" aria-hidden="true"></canvas>`
-      : `<svg viewBox="0 0 240 240" aria-hidden="true">${ICONEN[k.icoon] || ''}</svg><span class="label">BINNENKORT</span>`;
+      : `<svg viewBox="0 0 240 240" aria-hidden="true">${ICONEN[k.icoon] || ''}</svg>${k.pad ? '' : '<span class="label">BINNENKORT</span>'}`;
     const knop = k.pad
       ? `<a class="munt" href="${k.pad}" aria-label="Speel ${k.titel.toLowerCase()}">INSERT COIN ▶</a>`
       : `<span class="munt" aria-hidden="true">BINNENKORT</span>`;
