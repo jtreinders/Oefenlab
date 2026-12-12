@@ -6,13 +6,19 @@
   const D = window.DG, SH = window.Speelhal, VRAGEN = window.DG_VRAGEN || [];
   const W = 960, H = 540, MID = 280;           // spelruimte; MID = midden van de buis (onder de balk)
   const DELEN = ['K', 'E', 'V'];
-  const c = document.getElementById('c'), g = c.getContext('2d');
+  const c = document.getElementById('c'), HOOFD = c.getContext('2d');
+  let g = HOOFD;                                   // tekencontext: het echte doek, of het kleine doek voor Retro
+  const laag = document.createElement('canvas'); laag.width = 384; laag.height = 216;   // Retro: 40 % en grof opgeschaald
+  const LG = laag.getContext('2d');
   const $ = id => document.getElementById(id);
   const RUSTIG_BEELD = SH.minderBeweging();
 
   /* ---------- instellingen ---------- */
   const OPSLAG = 'doorgeslikt_instellingen';
-  const inst = Object.assign({ stand: 'normaal', niveau: 'eenvoudig' }, SH.lees(OPSLAG, {}));
+  const inst = Object.assign({ stand: 'normaal', niveau: 'eenvoudig', look: 'modern' }, SH.lees(OPSLAG, {}));
+  const retro = () => inst.look === 'retro';
+  const F = (px, dik) => retro() ? Math.round(px * 0.8) + 'px "Press Start 2P", monospace' : (dik === false ? '' : '700 ') + (px + 3) + 'px "Atkinson Hyperlegible", sans-serif';
+  const hash = n => { const x = Math.sin(n * 127.1) * 43758.5453; return x - Math.floor(x); };
   const bewaarInst = () => SH.bewaar(OPSLAG, inst);
 
   /* ---------- zones: begin- en eindpunten ---------- */
@@ -275,36 +281,72 @@
     S.zone = i;
     const z = ZONES[i], tekst = z.weetje[inst.niveau === 'havo' ? 'havo' : 'eenvoudig'];
     S.banner = { naam: z.naam, t: 2.5 };
-    $('info').innerHTML = '<b>' + z.naam.toUpperCase() + '</b>' + tekst + '<span class="tip">▶ ' + z.tip + '</span>';
-    pas();
+    const el = $('info');
+    el.innerHTML = '<b>' + z.naam.toUpperCase() + '</b>' + tekst + '<span class="tip">▶ ' + z.tip + '</span>';
+    pas(); el.classList.remove('weg'); clearTimeout(nieuweZone.klok); nieuweZone.klok = setTimeout(() => el.classList.add('weg'), 7000);
     if (z.id === 'maag') S.ent.forEach(e => { if (e.enz === 'amylase') e.dood = true; });
     meld(z.naam + '. ' + tekst + ' ' + z.tip);
   }
 
-  /* ---------- tekenen ---------- */
+  /* ---------- tekenen ----------
+     Modern: volle resolutie met verlopen, glans en diepte. Retro: de wereld op een klein doek, grof opgeschaald (echte pixels).
+     Tekst (namen, letters, balk) komt altijd scherp op het grote doek. */
   function teken() {
-    g.save();
-    if (S.schudden > 0) g.translate(rnd(-4, 4), rnd(-4, 4));
+    const r = retro(), sch = r ? 0.4 : 1;
+    let dx = 0, dy = 0; if (S.schudden > 0) { dx = rnd(-4, 4); dy = rnd(-4, 4); }
     const zi = zoneVan(S.cam + W / 2);
-    g.fillStyle = '#12040a'; g.fillRect(-10, -10, W + 20, H + 20);
+    g = r ? LG : HOOFD;
+    g.setTransform(sch, 0, 0, sch, dx * sch, dy * sch);
+    tekenWereld(r);
+    g = HOOFD;
+    if (r) { g.setTransform(1, 0, 0, 1, 0, 0); g.imageSmoothingEnabled = false; g.drawImage(laag, 0, 0, W, H); g.imageSmoothingEnabled = true; }
+    else {
+      g.setTransform(1, 0, 0, 1, 0, 0);
+      const v = g.createRadialGradient(S.p.x, S.p.y, 120, W / 2, H / 2, W * 0.75);
+      v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.45)');
+      g.fillStyle = v; g.fillRect(0, 0, W, H);
+    }
+    g.setTransform(1, 0, 0, 1, dx, dy);
+    tekenLabels(r);
+    g.setTransform(1, 0, 0, 1, 0, 0);
+    if (S.p.flits > 0) { g.fillStyle = 'rgba(255,60,60,' + (S.p.flits * 0.5) + ')'; g.fillRect(0, 0, W, H); }
+    tekenBalk(zi);
+    if (S.banner) tekenBanner();
+  }
 
-    // buis: binnenkant en wanden
+  function tekenWereld(r) {
+    g.fillStyle = '#12040a'; g.fillRect(-10, -10, W + 20, H + 20);
     const stap = 8, punten = [];
     for (let sx = -stap; sx <= W + stap; sx += stap) { const b = buis(S.cam + sx, S.t); punten.push([sx, b.m, b.w, zoneVan(S.cam + sx)]); }
     for (let i = 0; i < punten.length - 1; i++) {
       const [x, m, w, z] = punten[i], [x2, m2, w2] = punten[i + 1], zo = ZONES[z];
       g.fillStyle = zo.kleur;
-      g.beginPath(); g.moveTo(x, m - w); g.lineTo(x2 + 1, m2 - w2); g.lineTo(x2 + 1, m2 + w2); g.lineTo(x, m + w); g.fill();
+      g.beginPath(); g.moveTo(x, m - w); g.lineTo(x2 + 3, m2 - w2); g.lineTo(x2 + 3, m2 + w2); g.lineTo(x, m + w); g.fill();
       g.fillStyle = zo.wand;
-      g.fillRect(x, -10, stap + 1, m - w + 10);
-      g.fillRect(x, m + w, stap + 1, H - (m + w) + 10);
+      g.fillRect(x, -10, stap + 3, m - w + 10);
+      g.fillRect(x, m + w, stap + 3, H - (m + w) + 10);
     }
-    g.strokeStyle = 'rgba(255,255,255,.35)'; g.lineWidth = 3;
-    ['-', '+'].forEach(k => {
-      g.beginPath();
-      punten.forEach(([x, m, w], i) => { const y = k === '-' ? m - w : m + w; i ? g.lineTo(x, y) : g.moveTo(x, y); });
-      g.stroke();
-    });
+    if (!r) {
+      // weefsel: zachte celletjes in de wand en zwevende deeltjes in de holte (diepte)
+      const b0 = Math.floor(S.cam / 36);
+      for (let n = b0; n < b0 + W / 36 + 2; n++) {
+        const x = n * 36 - S.cam + hash(n) * 20, bb = buis(n * 36, S.t);
+        g.fillStyle = 'rgba(255,255,255,.07)';
+        g.beginPath(); g.arc(x, bb.m - bb.w - 14 - hash(n + 3) * 60, 6 + hash(n + 1) * 9, 0, 7); g.fill();
+        g.beginPath(); g.arc(x + 12, bb.m + bb.w + 14 + hash(n + 7) * 60, 6 + hash(n + 2) * 9, 0, 7); g.fill();
+      }
+      const p0 = Math.floor(S.cam * 0.6 / 50);
+      g.fillStyle = 'rgba(255,230,240,.10)';
+      for (let n = p0; n < p0 + W / 50 + 2; n++) {
+        const x = n * 50 - S.cam * 0.6, bb = buis(S.cam + x, S.t);
+        g.beginPath(); g.arc(x, bb.m + (hash(n + 11) - 0.5) * bb.w * 1.6, 2 + hash(n + 5) * 3, 0, 7); g.fill();
+      }
+      // binnenrand: glans
+      g.strokeStyle = 'rgba(255,255,255,.10)'; g.lineWidth = 14;
+      ['-', '+'].forEach(k => { g.beginPath(); punten.forEach(([x, m, w], i) => { const y = k === '-' ? m - w : m + w; i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.stroke(); });
+    }
+    g.strokeStyle = r ? 'rgba(255,255,255,.5)' : 'rgba(255,255,255,.4)'; g.lineWidth = r ? 4 : 2.5;
+    ['-', '+'].forEach(k => { g.beginPath(); punten.forEach(([x, m, w], i) => { const y = k === '-' ? m - w : m + w; i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.stroke(); });
     // darmvlokken
     punten.forEach(([x, m, w, z], i) => {
       if (!ZONES[z].vlokken || i % 3) return;
@@ -316,40 +358,46 @@
       g.beginPath(); g.moveTo(x, m - w); g.lineTo(x + golf, m - w + 15); g.stroke();
       g.beginPath(); g.moveTo(x, m + w); g.lineTo(x - golf, m + w - 15); g.stroke();
     });
-
-    // dingen
-    g.textAlign = 'center';
     for (const e of S.ent) {
       const sx = e.x - S.cam;
       if (sx > W + 60) continue;
       if (e.soort === 'tanden') tekenTanden(e, sx);
-      else if (e.soort === 'enzym') tekenEnzym(e, sx);
-      else if (e.soort === 'zuur') { g.fillStyle = '#d6ff3f'; druppel(sx, e.y, 8); g.fillStyle = '#12040a'; g.font = '10px "Share Tech Mono", monospace'; g.fillText('H⁺', sx, e.y + 6); }
+      else if (e.soort === 'enzym') tekenEnzym(e, sx, r);
+      else if (e.soort === 'zuur') { g.fillStyle = '#d6ff3f'; druppel(sx, e.y, 8); }
       else if (e.soort === 'gal') { g.fillStyle = '#7bc043'; druppel(sx, e.y, 9); }
-      else if (e.soort === 'slijm') { g.fillStyle = 'rgba(157,255,157,.85)'; g.beginPath(); g.arc(sx, e.y, 13, 0, 7); g.fill(); g.fillStyle = '#12040a'; g.font = '11px "Share Tech Mono", monospace'; g.fillText('slijm', sx, e.y + 4); }
+      else if (e.soort === 'slijm') { g.fillStyle = 'rgba(157,255,157,.85)'; g.beginPath(); g.arc(sx, e.y, 13, 0, 7); g.fill(); }
       else if (e.soort === 'water') { g.fillStyle = '#8fd3ff'; druppel(sx, e.y, 11); }
       else if (e.soort === 'bacterie') { g.fillStyle = '#c9a46b'; g.beginPath(); g.ellipse(sx, e.y, 14, 7, Math.sin(e.t) * 0.5, 0, 7); g.fill(); }
     }
-
-    // losse stukjes
     for (const k of S.bits) {
       g.fillStyle = D.delen[k.deel].kleur;
       if (k.deel === 'K') { zeshoek(k.x, k.y, 5); }
       else if (k.deel === 'E') { g.beginPath(); g.arc(k.x, k.y, 4, 0, 7); g.fill(); }
       else g.fillRect(k.x - 6, k.y - 1.5, 12, 3);
     }
+    tekenSpeler(r);
+  }
 
-    tekenSpeler();
-
-    // zwevende teksten
-    g.font = '15px "Share Tech Mono", monospace';
-    for (const t of S.tekst) { g.globalAlpha = Math.min(1, t.t); g.fillStyle = t.kleur; g.fillText(t.tekst, Math.min(W - 160, Math.max(160, t.x)), t.y); }
+  /* Alle tekst scherp op het grote doek. */
+  function tekenLabels(r) {
+    g.textAlign = 'center';
+    g.font = r ? '8px "Press Start 2P", monospace' : '700 13px "Atkinson Hyperlegible", sans-serif';
+    for (const e of S.ent) {
+      const sx = e.x - S.cam; if (sx > W + 60 || sx < -40) continue;
+      if (e.soort === 'enzym') { g.fillStyle = '#fff'; g.fillText(naamEnzym(e.enz), sx, e.y - 21); }
+      else if (e.soort === 'slijm') { g.fillStyle = '#12040a'; g.fillText('slijm', sx, e.y + 4); }
+      else if (e.soort === 'zuur') { g.fillStyle = '#12040a'; g.fillText('H⁺', sx, e.y + 6); }
+    }
+    const p = S.p, hoek = { K: -Math.PI / 2, E: Math.PI * 5 / 6, V: Math.PI / 6 };
+    g.font = r ? '9px "Press Start 2P", monospace' : '700 12px "Atkinson Hyperlegible", sans-serif';
+    DELEN.forEach(d => { if (p.hp[d] <= 0) return; g.fillStyle = '#12040a'; g.fillText(d, p.x + Math.cos(hoek[d]) * 19, p.y + Math.sin(hoek[d]) * 19 + 4); });
+    g.font = r ? '11px "Press Start 2P", monospace' : '700 16px "Atkinson Hyperlegible", sans-serif';
+    for (const t of S.tekst) {
+      g.globalAlpha = Math.min(1, t.t); const x = Math.min(W - 170, Math.max(170, t.x));
+      if (!r) { g.lineWidth = 4; g.strokeStyle = 'rgba(7,6,15,.8)'; g.strokeText(t.tekst, x, t.y); }
+      g.fillStyle = t.kleur; g.fillText(t.tekst, x, t.y);
+    }
     g.globalAlpha = 1;
-    g.restore();
-
-    if (S.p.flits > 0) { g.fillStyle = 'rgba(255,60,60,' + (S.p.flits * 0.5) + ')'; g.fillRect(0, 0, W, H); }
-    tekenBalk(zi);
-    if (S.banner) tekenBanner();
   }
 
   function druppel(x, y, r) { g.beginPath(); g.moveTo(x, y - r * 1.8); g.quadraticCurveTo(x + r, y - r * 0.3, x + r, y + r * 0.2); g.arc(x, y + r * 0.2, r, 0, Math.PI); g.quadraticCurveTo(x - r, y - r * 0.3, x, y - r * 1.8); g.fill(); }
@@ -362,17 +410,22 @@
     g.beginPath(); g.roundRect(sx - e.breed / 2, bovenY - 20, e.breed, l + 20, [0, 0, 14, 14]); g.fill(); g.stroke();
     g.beginPath(); g.roundRect(sx - e.breed / 2, onderY - l, e.breed, l + 20, [14, 14, 0, 0]); g.fill(); g.stroke();
   }
-  function tekenEnzym(e, sx) {
+  function tekenEnzym(e, sx, r) {
     const doel = D.enzymen[e.enz].doel, kleur = doel === '*' ? '#ffffff' : D.delen[doel].kleur;
     const bek = 0.35 + 0.2 * Math.sin(e.t * 8);
-    g.fillStyle = kleur;
+    if (r) g.fillStyle = kleur;
+    else {
+      g.fillStyle = 'rgba(0,0,0,.25)'; g.beginPath(); g.ellipse(sx + 3, e.y + 12, 13, 4, 0, 0, 7); g.fill();
+      const gr = g.createRadialGradient(sx - 5, e.y - 6, 2, sx, e.y, 16);
+      gr.addColorStop(0, '#ffffff'); gr.addColorStop(0.35, kleur); gr.addColorStop(1, 'rgba(0,0,0,.55)');
+      g.fillStyle = kleur; g.beginPath(); g.moveTo(sx, e.y); g.arc(sx, e.y, 14, Math.PI + bek, Math.PI - bek + 2 * Math.PI, false); g.closePath(); g.fill();
+      g.fillStyle = gr;
+    }
     g.beginPath(); g.moveTo(sx, e.y); g.arc(sx, e.y, 14, Math.PI + bek, Math.PI - bek + 2 * Math.PI, false); g.closePath(); g.fill();
     g.fillStyle = '#12040a'; g.beginPath(); g.arc(sx + 3, e.y - 7, 2.2, 0, 7); g.fill();
-    g.font = '12px "Share Tech Mono", monospace'; g.fillStyle = '#fff';
-    g.fillText(naamEnzym(e.enz), sx, e.y - 20);
   }
 
-  function tekenSpeler() {
+  function tekenSpeler(r) {
     const p = S.p;
     if (p.onkw > 0 && !RUSTIG_BEELD && ((p.onkw * 10) | 0) % 2) g.globalAlpha = 0.6;
     if (p.slijm > 0) { g.fillStyle = 'rgba(157,255,157,.25)'; g.beginPath(); g.arc(p.x, p.y, p.r + 12, 0, 7); g.fill(); }
@@ -383,12 +436,16 @@
     const hoek = { K: -Math.PI / 2, E: Math.PI * 5 / 6, V: Math.PI / 6 };
     DELEN.forEach(d => {
       const hp = p.hp[d]; if (hp <= 0) return;
-      const x = p.x + Math.cos(hoek[d]) * 19, y = p.y + Math.sin(hoek[d]) * 19, r = 5 + 8 * hp / p.max;
-      g.fillStyle = D.delen[d].kleur;
-      if (d === 'V' && p.emul) { for (let i = 0; i < 4; i++) { g.beginPath(); g.arc(x + Math.cos(i * 1.6) * r * 0.6, y + Math.sin(i * 1.6) * r * 0.6, r * 0.45, 0, 7); g.fill(); } }
-      else { g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); }
-      g.fillStyle = '#12040a'; g.font = '11px "Press Start 2P", monospace'; g.fillText(d, x, y + 5);
-      if (p.schild.includes(d)) { g.strokeStyle = '#fff'; g.lineWidth = 3; g.beginPath(); g.arc(x, y, r + 5, 0, 7); g.stroke(); }
+      const x = p.x + Math.cos(hoek[d]) * 19, y = p.y + Math.sin(hoek[d]) * 19, r0 = h => 5 + 8 * h / p.max, rr = r0(hp);
+      if (r) g.fillStyle = D.delen[d].kleur;
+      else { const gr = g.createRadialGradient(x - r0(hp) * 0.4, y - r0(hp) * 0.4, 1, x, y, r0(hp) + 2); gr.addColorStop(0, '#fff'); gr.addColorStop(0.3, D.delen[d].kleur); gr.addColorStop(1, 'rgba(0,0,0,.45)'); g.fillStyle = gr; }
+      if (d === 'V' && p.emul) { for (let i = 0; i < 4; i++) { g.beginPath(); g.arc(x + Math.cos(i * 1.6) * rr * 0.6, y + Math.sin(i * 1.6) * rr * 0.6, rr * 0.45, 0, 7); g.fill(); } }
+      else { g.beginPath(); g.arc(x, y, rr, 0, 7); g.fill(); }
+      if (p.schild.includes(d)) {
+        g.strokeStyle = '#fff'; g.lineWidth = 3;
+        if (!r) { g.shadowColor = D.delen[d].kleur; g.shadowBlur = 14; }
+        g.beginPath(); g.arc(x, y, rr + 5, 0, 7); g.stroke(); g.shadowBlur = 0;
+      }
     });
     g.globalAlpha = 1;
   }
@@ -396,20 +453,20 @@
   function tekenBalk(zi) {
     const p = S.p;
     g.fillStyle = 'rgba(7,6,15,.86)'; g.fillRect(0, 0, W, 46);
-    g.textAlign = 'left'; g.font = '12px "Press Start 2P", monospace'; g.fillStyle = '#ffe14d';
-    g.fillText(ZONES[zi].naam.toUpperCase(), 12, 28);
+    g.textAlign = 'left'; g.font = F(14); g.fillStyle = '#ffe14d';
+    g.fillText(retro() ? ZONES[zi].naam.toUpperCase() : ZONES[zi].naam, 12, 29);
     // voortgang
     const bx = 330, bw = 300, f = Math.min(1, (S.cam + p.x) / LENGTE);
     ZONES.forEach(z => { g.fillStyle = z.wand; g.fillRect(bx + bw * z.begin / LENGTE, 18, bw * z.lengte / LENGTE - 2, 10); });
     g.fillStyle = '#fff'; g.beginPath(); g.arc(bx + bw * f, 23, 7, 0, 7); g.fill();
     // onderdelen
-    g.font = '11px "Press Start 2P", monospace';
+    g.font = F(13);
     DELEN.forEach((d, i) => {
       const x = 660 + i * 70;
       g.fillStyle = D.delen[d].kleur; g.fillText(d, x, 28);
       for (let k = 0; k < p.max; k++) { g.fillStyle = k < p.hp[d] ? D.delen[d].kleur : '#3a3160'; g.fillRect(x + 16 + k * 9, 17, 7, 13); }
     });
-    g.textAlign = 'right'; g.fillStyle = '#ecf3ff'; g.font = '11px "Press Start 2P", monospace';
+    g.textAlign = 'right'; g.fillStyle = '#ecf3ff'; g.font = F(13);
     g.fillText(String(Math.round(S.score)).padStart(6, '0'), W - 10, 42);
     if (p.droog > 0.02) { g.textAlign = 'left'; g.fillStyle = '#8fd3ff'; g.font = '14px "Share Tech Mono", monospace'; g.fillText('uitgedroogd ' + Math.round(p.droog * 100) + '%', 12, H - 12); }
     g.textAlign = 'center';
@@ -418,7 +475,7 @@
   function tekenBanner() {
     const b = S.banner;
     g.globalAlpha = Math.min(1, b.t);
-    g.textAlign = 'center'; g.font = '28px "Press Start 2P", monospace';
+    g.textAlign = 'center'; g.font = retro() ? '28px "Press Start 2P", monospace' : '700 44px "Atkinson Hyperlegible", sans-serif';
     g.lineWidth = 6; g.strokeStyle = '#07060f'; g.strokeText(b.naam.toUpperCase(), W / 2, 110);
     g.fillStyle = '#ffe14d'; g.fillText(b.naam.toUpperCase(), W / 2, 110);
     g.globalAlpha = 1;
@@ -428,7 +485,7 @@
   let vorige = 0;
   function lus(nu) {
     const dt = Math.min(0.05, (nu - vorige) / 1000 || 0); vorige = nu;
-    if (fase === 'spel') update(dt);
+    if (fase === 'spel' && !SH.draaiActief()) update(dt);
     if (S) teken(); else tekenStil();
     requestAnimationFrame(lus);
   }
@@ -440,6 +497,7 @@
   const schermen = ['menu', 'pauze', 'vraag', 'eind'];
   function toon(naam) {
     vorigeFase = fase; fase = naam;
+    document.body.classList.toggle('speelt', naam === 'spel' || naam === 'pauze');
     schermen.forEach(s => { $(s).hidden = s !== naam; });
     $('bediening').style.visibility = naam === 'spel' || naam === 'pauze' ? 'visible' : 'hidden';
     if (naam === 'spel') c.focus();
@@ -449,12 +507,13 @@
   function vulMenu() {
     document.querySelectorAll('[data-stand]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.stand === inst.stand)));
     document.querySelectorAll('[data-niveau]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.niveau === inst.niveau)));
+    document.querySelectorAll('[data-look]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.look === inst.look)));
     const r = SH.ranglijst('doorgeslikt');
     $('records').innerHTML = r.length ? '<caption class="klein">Records op dit apparaat</caption>' +
       r.slice(0, 5).map((x, i) => `<tr><td>${i + 1}.</td><td>${x.naam}</td><td>${x.score}</td></tr>`).join('') : '';
   }
 
-  function start() { $('info').innerHTML = ''; nieuwSpel(); toon('spel'); }
+  function start() { SH.groot(); $('info').innerHTML = ''; nieuwSpel(); toon('spel'); }
   function pauze() { if (fase === 'spel') toon('pauze'); else if (fase === 'pauze') toon('spel'); }
 
   function gameOver() {
@@ -493,6 +552,7 @@
     const score = Math.round(S.score);
     // ster 1: uitgang gehaald · ster 2: minstens de helft heel · ster 3: geen onderdeel helemaal kwijt
     const sterren = gehaald ? 1 + (totaal >= 1.5 * p.max ? 1 : 0) + (DELEN.every(d => p.hp[d] > 0) ? 1 : 0) : 0;
+    $('eindBeeld').innerHTML = gehaald ? FINISH : '';
     $('eindTitel').textContent = gehaald ? 'JE BENT ERUIT!' : 'HELEMAAL VERTEERD';
     $('eindSterren').textContent = '★'.repeat(sterren) + '☆'.repeat(3 - sterren);
     $('eindTekst').textContent = gehaald
@@ -508,6 +568,31 @@
     toon('eind');
     meld($('eindTitel').textContent + '. ' + $('eindTekst').textContent);
   }
+
+  /* Eindbeeld: jij als drol in de wc, met finishvlag. */
+  const FINISH = `<svg viewBox="0 0 320 230" role="img" aria-label="Finish: een drol in de wc">
+    <rect x="0" y="0" width="320" height="230" rx="14" fill="#1b1538"/>
+    <g fill="#2a2346">${Array.from({ length: 8 }, (_, i) => `<rect x="${i * 40}" y="150" width="20" height="80"/>`).join('')}</g>
+    <rect x="70" y="40" width="150" height="60" rx="10" fill="#e9eef7" stroke="#9aa6c2" stroke-width="3"/>
+    <rect x="128" y="50" width="34" height="9" rx="4" fill="#9aa6c2"/>
+    <path d="M58 112 H232 Q232 190 160 200 Q88 190 58 112 Z" fill="#f4f7fc" stroke="#9aa6c2" stroke-width="3"/>
+    <rect x="120" y="196" width="80" height="26" rx="6" fill="#e2e8f3" stroke="#9aa6c2" stroke-width="3"/>
+    <ellipse cx="145" cy="112" rx="92" ry="16" fill="#cfd8ea" stroke="#9aa6c2" stroke-width="3"/>
+    <ellipse cx="145" cy="113" rx="72" ry="10" fill="#7fc8f2"/>
+    <g class="drol">
+      <ellipse cx="160" cy="112" rx="44" ry="13" fill="#7a4a21"/>
+      <ellipse cx="160" cy="98" rx="34" ry="12" fill="#8b5a2b"/>
+      <ellipse cx="160" cy="85" rx="24" ry="10" fill="#9a6633"/>
+      <path d="M152 77 Q160 58 170 70 Q164 72 166 78 Z" fill="#9a6633"/>
+      <circle cx="151" cy="95" r="6" fill="#fff"/><circle cx="169" cy="95" r="6" fill="#fff"/>
+      <circle cx="152" cy="96" r="3" fill="#12040a"/><circle cx="170" cy="96" r="3" fill="#12040a"/>
+      <path d="M150 106 Q160 114 170 106" fill="none" stroke="#12040a" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M112 104 l-8 -6 M208 104 l8 -6" stroke="#7fc8f2" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <rect x="258" y="38" width="5" height="150" fill="#b9c3dd"/>
+    <g class="vlag">${Array.from({ length: 12 }, (_, i) => `<rect x="${263 + (i % 4) * 11}" y="${40 + Math.floor(i / 4) * 11}" width="11" height="11" fill="${(i + Math.floor(i / 4)) % 2 ? '#12040a' : '#fff'}"/>`).join('')}</g>
+    <text x="160" y="32" text-anchor="middle" font-family="'Press Start 2P', monospace" font-size="26" fill="#ffe14d" stroke="#ff4fd8" stroke-width="1">FINISH</text>
+  </svg>`;
 
   /* ---------- invoer ---------- */
   const SCHILDTOETS = { '1': 'K', '2': 'E', '3': 'V', j: 'K', k: 'E', l: 'V' };
@@ -547,15 +632,19 @@
     $('bewaar').disabled = true; $('eindRecord').hidden = true; meld('Record bewaard.');
   };
   document.querySelectorAll('[data-stand]').forEach(b => b.onclick = () => { inst.stand = b.dataset.stand; bewaarInst(); vulMenu(); });
+  document.querySelectorAll('[data-look]').forEach(b => b.onclick = () => { inst.look = b.dataset.look; bewaarInst(); vulMenu(); });
   document.querySelectorAll('[data-niveau]').forEach(b => b.onclick = () => { inst.niveau = b.dataset.niveau; bewaarInst(); vulMenu(); });
 
   /* ---------- schermgrootte ---------- */
   function pas() {
-    const bh = ($('bediening').offsetHeight || 60) + ($('info').offsetHeight || 70);
-    const s = Math.min(innerWidth / W, (innerHeight - bh - 8) / H);
+    const klein = matchMedia('(max-height: 500px)').matches;
+    const bh = klein ? 0 : ($('bediening').offsetHeight || 60) + ($('info').offsetHeight || 70);
+    const bw = document.documentElement.clientWidth || innerWidth, hh = document.documentElement.clientHeight || innerHeight;
+    const s = Math.min(bw / W, (hh - bh - 8) / H);
     c.style.width = Math.floor(W * s) + 'px'; c.style.height = Math.floor(H * s) + 'px';
   }
-  addEventListener('resize', pas);
+  addEventListener('resize', pas); addEventListener('load', pas); addEventListener('orientationchange', () => setTimeout(pas, 200));
+  SH.draaiScherm();
   pas(); vulMenu(); toon('menu');
   requestAnimationFrame(lus);
 })();
