@@ -3,7 +3,7 @@
    en het vooraanzicht van de vrouw uit het onderdeel Voortplanting. Het spel vergroot ze met SCHAAL.
    Steunpunt: [x, y, halve breedte in de wereld (px), zone]. */
 window.GR = {
-  SCHAAL: 2.2,
+  SCHAAL: 5.5,      // 2,5× groter dan eerst: de race duurt nu ruim twee minuten
   VROUW_DX: 2600,     // de vrouw staat rechts naast de man in dezelfde wereld
 
   /* Man: bijbal → zaadleider (omhoog, met een boog over de blaas, achter de blaas weer omlaag)
@@ -25,9 +25,9 @@ window.GR = {
   /* Vrouw (vooraanzicht): vagina vlak voor de baarmoedermond → baarmoedermond → baarmoeder.
      Alle zaadcellen komen hier bijna tegelijk aan. */
   deel2: [
-    [555, 1610, 120, 'vagina'], [555, 1555, 120, 'vagina'], [555, 1500, 110, 'vagina'],
+    [555, 1610, 192, 'vagina'], [555, 1555, 192, 'vagina'], [555, 1500, 176, 'vagina'],
     [555, 1462, 30, 'baarmoedermond'], [555, 1410, 26, 'baarmoedermond'], [555, 1350, 26, 'baarmoedermond'],
-    [555, 1295, 70, 'baarmoeder'], [555, 1215, 150, 'baarmoeder'], [555, 1135, 220, 'baarmoeder'], [555, 1070, 250, 'baarmoeder']
+    [555, 1295, 126, 'baarmoeder'], [555, 1215, 270, 'baarmoeder'], [555, 1135, 396, 'baarmoeder'], [555, 1070, 450, 'baarmoeder']
   ],
   /* Eileiders: vanuit de hoeken van de baarmoeder naar buiten, met een boog omlaag naar de eierstok. */
   links: [[470, 1052, 60, 'eileider'], [395, 1000, 52, 'eileider'], [320, 948, 52, 'eileider'], [240, 918, 52, 'eileider'],
