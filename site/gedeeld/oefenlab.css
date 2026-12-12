@@ -116,6 +116,9 @@ img,svg{max-width:100%}
 :focus-visible{outline:3px solid var(--ol-ink);outline-offset:2px}
 .ol-tab:focus-visible,.ol-btn:focus-visible{outline:3px solid var(--ol-ink);outline-offset:2px}
 
+/* Verborgen ingang naar de Speelhal (besluit JT 12-12-2026): pixel-olifantje in de voettekst, valt bijna niet op */
+.paadje{display:inline-flex;align-items:center;justify-content:center;min-width:24px;min-height:24px;margin-left:2px;vertical-align:middle;color:var(--ol-soft);text-decoration:none}
+.paadje:hover,.paadje:focus-visible{color:#c026a8;filter:drop-shadow(0 0 3px #ff4fd8)}
 /* alleen voor schermlezers */
 .ol-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 
