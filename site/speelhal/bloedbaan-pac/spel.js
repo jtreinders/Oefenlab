@@ -1,19 +1,22 @@
 /* Bloedbaan-Pac — verborgen arcadespel in de Speelhal van Oefenlab.
-   Jij bent een rode bloedcel. Haal zuurstof op in de longen en breng die naar de organen die erom vragen.
-   Bacteriën zitten achter je aan; een witte bloedcel laat je ze opruimen (afweer).
+   Jij bent een rode bloedcel. Volg de bloedsomloop in de goede volgorde:
+   rechterhart → longen → linkerhart → orgaan → rechterhart. Alleen een hele ronde levert de grote punten op.
+   Bacteriën zitten achter je aan. Een witte bloedcel (power-up) roept witte bloedcellen op: die ruimen de bacteriën op.
    Alleen localStorage (prefix bloedbaanpac_ en via speelhal.js). */
 (function () {
   'use strict';
-  const SH = window.Speelhal, VRAGEN = window.BP_VRAGEN || [];
+  const SH = window.Speelhal, M = window.Mooi, VRAGEN = window.BP_VRAGEN || [];
   const W = 960, H = 540, VAK = 40, OX = 60, OY = 50;
   const c = document.getElementById('c'), g = c.getContext('2d');
   const $ = id => document.getElementById(id);
   const RUSTIG_BEELD = SH.minderBeweging();
   const OPSLAG = 'bloedbaanpac_voortgang';
-  const vg = Object.assign({ level: 0, open: 1, sterren: {} }, SH.lees(OPSLAG, {}));
+  const vg = Object.assign({ level: 0, open: 1, sterren: {}, rustig: false }, SH.lees(OPSLAG, {}));
   const bewaarVg = () => SH.bewaar(OPSLAG, vg);
 
-  /* # wand · . voedingsstof · o witte bloedcel · L longen · H hart (start) · G bacteriën · B hersenen · N nieren · S spieren · D darmen */
+  /* # wand · . voedingsstof · o witte bloedcel (power-up) · L longen · r rechterhart (start) · l linkerhart
+     G huis van de bacteriën · B hersenen · N nieren · S spieren · D darmen.
+     Het hart is van voren getekend: het rechterhart staat links in beeld. Het tussenschot (#) scheidt de helften. */
   const KAART = [
     '#####################',
     '#B.......#L#.......N#',
@@ -23,8 +26,8 @@
     '####.#.##GGG##.#.####',
     '    .............    ',
     '####.#.#######.#.####',
-    '#........#H#........#',
-    '#o##.###.#.#.###.##o#',
+    '#........r#l........#',
+    '#o##.###.###.###.##o#',
     '#S.................D#',
     '#####################'
   ];
@@ -33,16 +36,25 @@
     B: { naam: 'hersenen', kleur: '#f5a3c7', weetje: 'De hersenen gebruiken veel zuurstof: ongeveer een vijfde van alles wat je inademt.' },
     N: { naam: 'nieren', kleur: '#c26a5a', weetje: 'De nieren filteren je bloed. Ook daarvoor is zuurstof nodig.' },
     S: { naam: 'spieren', kleur: '#e0565b', weetje: 'Spieren gebruiken zuurstof voor de verbranding van glucose. Bij sporten nog meer!' },
-    D: { naam: 'darmen', kleur: '#e7a35c', weetje: 'In de darmen nemen bloedvaten voedingsstoffen op. De darmwand heeft zelf ook zuurstof nodig.' }
+    D: { naam: 'darmen', kleur: '#e7a35c', weetje: 'De darmen nemen voedingsstoffen op in het bloed. De darmwand heeft zelf ook zuurstof nodig.' }
   };
+  /* De route: elke stap heeft een doel en het bloedvat waar je doorheen gaat. */
+  const ROUTE = [
+    { tegel: 'L', vat: 'via de longslagader. Die vervoert zuurstofarm bloed.' },
+    { tegel: 'l', vat: 'via de longader. Die vervoert zuurstofrijk bloed.' },
+    { tegel: 'orgaan', vat: 'via de aorta en de slagaders. Die vervoeren zuurstofrijk bloed.' },
+    { tegel: 'r', vat: 'via de aders en de holle ader. Die vervoeren zuurstofarm bloed.' }
+  ];
   const LEVELS = [
-    { naam: 'Rustig bloed', bacterien: 2, v: 4.6, vb: 3.4, doel: 6 },
-    { naam: 'Infectie', bacterien: 3, v: 4.8, vb: 3.9, doel: 8 },
-    { naam: 'Koorts', bacterien: 4, v: 5.0, vb: 4.5, doel: 10 }
+    { naam: 'Rustig bloed', bacterien: 2, v: 4.6, vb: 3.4, rondes: 3 },
+    { naam: 'Infectie', bacterien: 3, v: 4.8, vb: 3.9, rondes: 4 },
+    { naam: 'Koorts', bacterien: 4, v: 5.0, vb: 4.5, rondes: 5 }
   ];
   const RICHT = { links: [-1, 0], rechts: [1, 0], boven: [0, -1], onder: [0, 1] };
-  const tegel = (x, y) => (KAART[y] || '')[((x % KOL) + KOL) % KOL] || '#';
+  const wrap = x => ((x % KOL) + KOL) % KOL;
+  const tegel = (x, y) => (KAART[y] || '')[wrap(x)] || '#';
   const vrij = (x, y, spook) => { const t = tegel(x, y); return t !== '#' && (spook || t !== 'G'); };
+  const deel = new M.Deeltjes(), schud = new M.Schud();
 
   let S = null, fase = 'menu';
 
@@ -51,22 +63,30 @@
     let start = null; const huis = [];
     KAART.forEach((r, y) => [...r].forEach((t, x) => {
       if (t === '.') stippen.add(x + ',' + y); if (t === 'o') witte.add(x + ',' + y);
-      if (t === 'H') start = [x, y]; if (t === 'G') huis.push([x, y]);
+      if (t === 'r') start = [x, y]; if (t === 'G') huis.push([x, y]);
     }));
-    S = { i, L, stippen, witte, start, huis, t: 0, score: 0, levens: 3, geleverd: 0, zuurstof: 0, bang: 0, herkansing: false, tekst: [], klaar: false,
-      vraag: {}, vraagKlok: 0, p: null, bact: [] };
+    S = { i, L, stippen, witte, start, huis, t: 0, score: 0, levens: 3, rondes: 0, stap: 0, rijk: false, orgaan: null,
+      bang: 0, wbc: [], herkansing: false, tekst: [], klaar: false, p: null, bact: [], vorige: '' };
+    kiesOrgaan();
     plaats();
-    ['B', 'S'].forEach(o => S.vraag[o] = true);
-    info(L.naam, 'Haal zuurstof in de longen (bovenin, midden). Breng het naar een orgaan met een knipperend O₂-teken.', 'Zuurstofrijk bloed is felrood, zuurstofarm bloed donkerrood.');
+    info(L.naam, 'Je start in het rechterhart. Je bent zuurstofarm (donkerrood). Ga eerst naar de longen.',
+      'Het hart zie je van voren. Daarom staat het rechterhart links in beeld.');
+  }
+  function kiesOrgaan() {
+    const opties = Object.keys(ORGANEN).filter(o => o !== S.orgaan);
+    S.orgaan = opties[(Math.random() * opties.length) | 0];
   }
   function plaats() {
-    S.p = { x: S.start[0], y: S.start[1], fx: S.start[0], fy: S.start[1], r: [0, 0], wil: [0, 1], v: S.L.v };
+    S.p = { x: S.start[0], y: S.start[1], fx: S.start[0], fy: S.start[1], r: [0, 0], wil: [-1, 0], v: S.L.v };
+    S.vorige = 'r'; S.stap = 0; S.rijk = false; S.bang = 0; S.wbc = [];
     S.bact = [];
     for (let k = 0; k < S.L.bacterien; k++) {
       const [x, y] = S.huis[k % S.huis.length];
       S.bact.push({ x, y, fx: x, fy: y, r: [0, 1], v: S.L.vb, wacht: 1 + k * 2.5, kleur: ['#7bd88f', '#a3e635', '#5eead4', '#bef264'][k], slim: k });
     }
   }
+  const snelBact = () => S.L.vb * (vg.rustig ? 0.7 : 1);
+  const doelNaam = st => ['longen', 'linkerhart', ORGANEN[S.orgaan].naam, 'rechterhart'][st == null ? S.stap : st];
 
   /* ---------- beweging op het raster ---------- */
   function stapVoor(o, dt, kies) {
@@ -83,17 +103,110 @@
     if (vrij(o.x + o.r[0], o.y + o.r[1])) return o.r;
     return null;
   }
+  const nietTerug = (o, r) => !(r[0] === -o.r[0] && r[1] === -o.r[1]);
   function kiesBacterie(b) {
-    const p = S.p, opties = Object.values(RICHT).filter(r => vrij(b.x + r[0], b.y + r[1], true) && !(r[0] === -b.r[0] && r[1] === -b.r[1]));
+    const p = S.p, opties = Object.values(RICHT).filter(r => vrij(b.x + r[0], b.y + r[1], true) && nietTerug(b, r));
     if (!opties.length) return [-b.r[0], -b.r[1]];
     const inHuis = tegel(b.x, b.y) === 'G';
     let doel = [p.x, p.y];
     if (inHuis) doel = [10, 6];
-    else if (S.bang > 0) return opties[(Math.random() * opties.length) | 0];
+    else if (S.bang > 0) {
+      // vluchten: zo ver mogelijk weg van de dichtstbijzijnde witte bloedcel
+      const afstand = (x, y) => Math.min(99, ...S.wbc.map(w => Math.hypot(w.fx - x, w.fy - y)));
+      opties.sort((a, c2) => afstand(b.x + c2[0], b.y + c2[1]) - afstand(b.x + a[0], b.y + a[1]));
+      return Math.random() < 0.2 ? opties[(Math.random() * opties.length) | 0] : opties[0];
+    }
     else if (b.slim === 1) doel = [p.x + p.r[0] * 4, p.y + p.r[1] * 4];
     else if (b.slim >= 2 && Math.random() < 0.35) return opties[(Math.random() * opties.length) | 0];
     opties.sort((a, c2) => Math.hypot(b.x + a[0] - doel[0], b.y + a[1] - doel[1]) - Math.hypot(b.x + c2[0] - doel[0], b.y + c2[1] - doel[1]));
     return opties[0];
+  }
+  /* Afstanden over het raster (BFS), voor de witte bloedcellen. Zij gaan niet het huis van de bacteriën in. */
+  function afstanden(sx, sy) {
+    const d = new Map(), rij = [[wrap(sx), sy]]; d.set(wrap(sx) + ',' + sy, 0);
+    while (rij.length) {
+      const [x, y] = rij.shift(), n = d.get(x + ',' + y);
+      for (const r of Object.values(RICHT)) {
+        const nx = wrap(x + r[0]), ny = y + r[1], k = nx + ',' + ny;
+        if (!d.has(k) && vrij(nx, ny)) { d.set(k, n + 1); rij.push([nx, ny]); }
+      }
+    }
+    return d;
+  }
+  function kiesWitte(w) {
+    const opties = Object.values(RICHT).filter(r => vrij(w.x + r[0], w.y + r[1]));
+    if (!opties.length) return null;
+    const vanMij = afstanden(w.x, w.y);
+    const doelen = S.bact.filter(b => b.wacht <= 0 && vanMij.has(wrap(b.x) + ',' + b.y));
+    if (!doelen.length) { const vrije = opties.filter(r => nietTerug(w, r)); const l = vrije.length ? vrije : opties; return l[(Math.random() * l.length) | 0]; }
+    doelen.sort((a, b) => vanMij.get(wrap(a.x) + ',' + a.y) - vanMij.get(wrap(b.x) + ',' + b.y));
+    const naarDoel = afstanden(doelen[0].x, doelen[0].y);
+    opties.sort((a, b) => (naarDoel.get(wrap(w.x + a[0]) + ',' + (w.y + a[1])) ?? 999) - (naarDoel.get(wrap(w.x + b[0]) + ',' + (w.y + b[1])) ?? 999));
+    return opties[0];
+  }
+
+  /* ---------- de route door de bloedsomloop ---------- */
+  function bezoek(t) {
+    const p = S.p, X = px(p.fx), Y = py(p.fy);
+    if (t === 'L') {
+      if (S.stap === 0) {
+        S.stap = 1; S.rijk = true;
+        deel.knal(X, Y, '#ff2d3d', 26, 170, 0.9, 3); deel.knal(X, Y, '#9fd0ff', 14, 120, 0.9, 2.5);
+        zweef('O₂ opgenomen: zuurstofrijk!', p.fx, p.fy, '#ff6b6b');
+        return info('Longen', 'Je neemt zuurstof op. Het hemoglobine in je cel bindt de zuurstof. Je bent nu felrood.', 'Ga naar: linkerhart, ' + ROUTE[1].vat);
+      }
+      return fout(S.stap === 3 ? 'Eerst terug naar het rechterhart. Het rechterhart pompt het bloed naar de longen.'
+        : 'Je hebt al zuurstof. Ga naar: ' + doelNaam() + '.');
+    }
+    if (t === 'l') {
+      if (S.stap === 1) {
+        S.stap = 2; deel.knal(X, Y, '#ff2d3d', 16, 140, 0.6, 3);
+        zweef('Linkerhart: pomp!', p.fx, p.fy, '#ff8a8f'); schud.start(3, 0.15);
+        return info('Linkerhart', 'Het linkerhart pompt zuurstofrijk bloed de aorta in. Dat is de grootste slagader.', 'Ga naar: ' + doelNaam() + ', ' + ROUTE[2].vat);
+      }
+      return fout(S.stap === 0 ? 'Eerst naar de longen: je hebt nog geen zuurstof.'
+        : S.stap === 2 ? 'Je bent al door het linkerhart. Ga naar: ' + doelNaam() + '.'
+        : 'Zuurstofarm bloed gaat terug naar het rechterhart, niet naar het linkerhart.');
+    }
+    if (ORGANEN[t]) {
+      const O = ORGANEN[t];
+      if (S.stap === 2 && t === S.orgaan) {
+        S.stap = 3; S.rijk = false;
+        deel.knal(X, Y, '#9fd0ff', 22, 150, 1, 3); deel.knal(X, Y, O.kleur, 14, 110, 0.8, 2.5);
+        zweef('O₂ afgegeven bij de ' + O.naam + '!', p.fx, p.fy, '#ffe14d');
+        return info(O.naam, O.weetje + ' Je geeft je zuurstof af. Nu ben je zuurstofarm (donkerrood).', 'Ga naar: rechterhart, ' + ROUTE[3].vat);
+      }
+      return fout(S.stap === 0 ? 'Eerst naar de longen: je hebt nog geen zuurstof.'
+        : S.stap === 1 ? 'Eerst naar het linkerhart. Dat pompt het bloed naar de organen.'
+        : S.stap === 2 ? 'De ' + O.naam + ' zijn nu niet aan de beurt. Ga naar: ' + doelNaam() + '.'
+        : 'Je zuurstof is al afgegeven. Ga terug naar het rechterhart.');
+    }
+    if (t === 'r') {
+      if (S.stap === 3) {
+        S.rondes++; const bonus = 500 + 100 * S.i; S.score += bonus; S.stap = 0;
+        deel.knal(X, Y, '#ffe14d', 34, 200, 1, 3); schud.start(4, 0.2);
+        zweef('Ronde rond! +' + bonus, p.fx, p.fy, '#ffe14d');
+        if (S.rondes >= S.L.rondes) return levelKlaar();
+        kiesOrgaan();
+        return info('Rechterhart', 'Hele ronde gemaakt! Nu vragen de ' + doelNaam(2) + ' om zuurstof.', 'Ga naar: longen, ' + ROUTE[0].vat);
+      }
+      if (S.stap === 0) return;
+      return fout(S.stap === 1 ? 'Zuurstofrijk bloed uit de longen gaat naar het linkerhart.'
+        : 'Eerst de zuurstof afgeven bij de ' + doelNaam() + '.');
+    }
+  }
+  function fout(uitleg) {
+    zweef('Verkeerde volgorde: geen punten', S.p.fx, S.p.fy, '#ff8a8a');
+    info('Verkeerde volgorde', uitleg, 'Ga naar: ' + doelNaam() + ', ' + ROUTE[S.stap].vat);
+  }
+  function roepWitte() {
+    S.bang = vg.rustig ? 10 : 8;
+    const [x, y] = [Math.round(S.p.fx), Math.round(S.p.fy)], n = Math.min(3, S.L.bacterien);
+    S.wbc = [];
+    for (let k = 0; k < n; k++) S.wbc.push({ x, y, fx: x, fy: y, r: [0, 0], v: S.L.vb * 1.25 });
+    deel.knal(px(x), py(y), '#ffffff', 24, 160, 0.8, 3);
+    zweef('Witte bloedcellen komen eraan!', x, y, '#ffffff');
+    info('Afweer', 'Witte bloedcellen jagen op de bacteriën en ruimen ze op. Jij kunt dat niet zelf.', 'De bacteriën vluchten nu. Ze zijn even niet gevaarlijk.');
   }
 
   /* ---------- update ---------- */
@@ -101,111 +214,159 @@
     S.t += dt;
     const p = S.p;
     stapVoor(p, dt, kiesSpeler);
-    const k = Math.round(p.fx) + ',' + Math.round(p.fy), t = tegel(Math.round(p.fx), Math.round(p.fy));
+    const rx = Math.round(p.fx), ry = Math.round(p.fy), k = wrap(rx) + ',' + ry, t = tegel(rx, ry);
     if (S.stippen.delete(k)) S.score += 10;
-    if (S.witte.delete(k)) { S.bang = 7; S.score += 50; zweef('Witte bloedcel! Ruim de bacteriën op', p.fx, p.fy, '#ffffff'); meldt('Witte bloedcellen ruimen bacteriën op: dat is je afweer.'); }
-    if (t === 'L' && S.zuurstof < 3) { S.zuurstof = 3; zweef('O₂ opgenomen: zuurstofrijk!', p.fx, p.fy, '#ff6b6b'); meldt('In de longen neemt het hemoglobine in je rode bloedcel zuurstof op.'); }
-    if (ORGANEN[t] && S.vraag[t] && S.zuurstof > 0) {
-      S.zuurstof--; S.vraag[t] = false; S.geleverd++; S.score += 200;
-      zweef('O₂ afgeleverd bij de ' + ORGANEN[t].naam + '! +200', p.fx, p.fy, '#ffe14d');
-      info(ORGANEN[t].naam, ORGANEN[t].weetje, S.zuurstof ? 'Je hebt nog ' + S.zuurstof + '× zuurstof.' : 'Je bent nu zuurstofarm (donkerrood): terug naar de longen!');
-      S.vraagKlok = 2.5;
-      if (S.geleverd >= S.L.doel) return levelKlaar();
-    }
-    S.vraagKlok -= dt;
-    const open = Object.keys(ORGANEN).filter(o => S.vraag[o]);
-    if (S.vraagKlok <= 0 && open.length < 2) {
-      const kandidaten = Object.keys(ORGANEN).filter(o => !S.vraag[o]);
-      S.vraag[kandidaten[(Math.random() * kandidaten.length) | 0]] = true; S.vraagKlok = 4;
-    }
+    if (S.witte.delete(k)) { S.score += 50; roepWitte(); }
+    if (t !== S.vorige) { S.vorige = t; if (t !== '.' && t !== ' ' && t !== 'o') bezoek(t); if (S.klaar) return; }
+    if (S.rijk && !RUSTIG_BEELD && Math.random() < 0.3) deel.spoor(px(p.fx), py(p.fy), '#ff4f6d', 2);
     if (!S.stippen.size) { S.score += 1000; zweef('Alle voedingsstoffen opgehaald! +1000', 10, 6, '#5dff8f'); KAART.forEach((r, y) => [...r].forEach((tt, x) => { if (tt === '.') S.stippen.add(x + ',' + y); })); }
+    const wasBang = S.bang > 0;
     S.bang = Math.max(0, S.bang - dt);
+    if (wasBang && S.bang <= 0) { S.wbc.forEach(w => deel.knal(px(w.fx), py(w.fy), '#ffffff', 10, 90, 0.6, 2)); S.wbc = []; }
+    for (const w of S.wbc) {
+      stapVoor(w, dt, kiesWitte);
+      for (const b of S.bact) if (b.wacht <= 0 && Math.hypot(b.fx - w.fx, b.fy - w.fy) < 0.6) {
+        S.score += 300; zweef('Opgeruimd door een witte bloedcel! +300', b.fx, b.fy, '#ffffff');
+        deel.knal(px(b.fx), py(b.fy), b.kleur, 20, 150, 0.7, 3);
+        const [hx, hy] = S.huis[1]; Object.assign(b, { x: hx, y: hy, fx: hx, fy: hy, r: [0, 1], wacht: 3 });
+      }
+    }
     for (const b of S.bact) {
       if (b.wacht > 0) { b.wacht -= dt; continue; }
-      b.v = S.bang > 0 ? S.L.vb * 0.55 : S.L.vb;
+      b.v = S.bang > 0 ? snelBact() * 0.55 : snelBact();
       stapVoor(b, dt, kiesBacterie);
-      if (Math.hypot(b.fx - p.fx, b.fy - p.fy) < 0.6) {
-        if (S.bang > 0) { S.score += 300; zweef('Opgeruimd! +300', b.fx, b.fy, '#ffffff'); const [hx, hy] = S.huis[1]; Object.assign(b, { x: hx, y: hy, fx: hx, fy: hy, wacht: 3 }); }
-        else return geraakt();
-      }
+      if (S.bang <= 0 && Math.hypot(b.fx - p.fx, b.fy - p.fy) < 0.6) return geraakt();
     }
     S.tekst.forEach(t2 => { t2.t -= dt; t2.y -= 0.6 * dt; }); S.tekst = S.tekst.filter(t2 => t2.t > 0);
   }
   function geraakt() {
+    schud.start(8, 0.35); deel.knal(px(S.p.fx), py(S.p.fy), '#7bd88f', 24, 180, 0.7, 3);
+    if (vg.rustig) {
+      // rustige stand: geen leven kwijt; de bacteriën gaan terug naar hun huis
+      S.bact.forEach((b, k) => { const [hx, hy] = S.huis[k % S.huis.length]; Object.assign(b, { x: hx, y: hy, fx: hx, fy: hy, r: [0, 1], wacht: 2 + k }); });
+      zweef('Geraakt! Rustige stand: geen leven kwijt', S.p.fx, S.p.fy, '#ff8a8a');
+      return;
+    }
     S.levens--;
     if (S.levens <= 0) return gameOver();
-    zweef('Geïnfecteerd! Nog ' + S.levens + ' levens', S.p.fx, S.p.fy, '#ff8a8a');
+    zweef('Geïnfecteerd! Nog ' + S.levens + ' levens', S.start[0], S.start[1], '#ff8a8a');
     plaats();
+    info('Geïnfecteerd', 'Een bacterie raakte je. Je begint de ronde opnieuw in het rechterhart.', 'Ga naar: longen, ' + ROUTE[0].vat);
   }
   const zweef = (tekst, x, y, kleur) => S.tekst.push({ tekst, x, y, kleur, t: 2 });
-  const meldt = t => { $('melding').textContent = t; };
 
   /* ---------- tekenen ---------- */
   const px = x => OX + x * VAK + VAK / 2, py = y => OY + y * VAK + VAK / 2;
-  function teken() {
+  const isDoel = t => t === (S.stap === 2 ? S.orgaan : ROUTE[S.stap].tegel);
+  function teken(dt) {
     g.setTransform(1, 0, 0, 1, 0, 0);
-    g.fillStyle = '#1a0710'; g.fillRect(0, 0, W, H);
+    g.save(); schud.toepassen(g, dt || 0);
+    M.achtergrond(g, W, H, S.t, '#2a0914', '#0d0308', '#ff4f6d');
     // bloedvaten: holte met een gloeiende wand
     for (let y = 0; y < RIJ; y++) for (let x = 0; x < KOL; x++) {
       if (tegel(x, y) === '#') continue;
-      g.fillStyle = y < 6 ? '#5a1426' : '#3b1d4f';       // boven: rijker aan zuurstof, onder: armer
+      g.fillStyle = y < 6 ? 'rgba(122,24,48,.75)' : 'rgba(70,32,96,.75)';       // boven: rijker aan zuurstof, onder: armer
       g.fillRect(OX + x * VAK, OY + y * VAK, VAK, VAK);
     }
-    g.strokeStyle = '#ff4f6d'; g.lineWidth = 2;
+    const wand = new Path2D();
     for (let y = 0; y < RIJ; y++) for (let x = 0; x < KOL; x++) {
       if (tegel(x, y) === '#') continue;
       const X = OX + x * VAK, Y = OY + y * VAK;
-      if (tegel(x, y - 1) === '#') { g.beginPath(); g.moveTo(X, Y); g.lineTo(X + VAK, Y); g.stroke(); }
-      if (tegel(x, y + 1) === '#') { g.beginPath(); g.moveTo(X, Y + VAK); g.lineTo(X + VAK, Y + VAK); g.stroke(); }
-      if (tegel(x - 1, y) === '#' && x > 0) { g.beginPath(); g.moveTo(X, Y); g.lineTo(X, Y + VAK); g.stroke(); }
-      if (tegel(x + 1, y) === '#' && x < KOL - 1) { g.beginPath(); g.moveTo(X + VAK, Y); g.lineTo(X + VAK, Y + VAK); g.stroke(); }
+      if (tegel(x, y - 1) === '#') { wand.moveTo(X, Y); wand.lineTo(X + VAK, Y); }
+      if (tegel(x, y + 1) === '#') { wand.moveTo(X, Y + VAK); wand.lineTo(X + VAK, Y + VAK); }
+      if (tegel(x - 1, y) === '#' && x > 0) { wand.moveTo(X, Y); wand.lineTo(X, Y + VAK); }
+      if (tegel(x + 1, y) === '#' && x < KOL - 1) { wand.moveTo(X + VAK, Y); wand.lineTo(X + VAK, Y + VAK); }
     }
+    M.neon(g, wand, '#ff4f6d', 2);
+    // doel van de route: een rustige gloed
+    const puls = RUSTIG_BEELD ? 0.8 : 0.6 + 0.3 * Math.sin(S.t * 3);
+    KAART.forEach((r, y) => [...r].forEach((t, x) => {
+      if (!isDoel(t) || (t === 'L' && y !== 1)) return;
+      const Y = t === 'L' ? py(y) + 20 : py(y);
+      M.gloed(g, px(x), Y, 46, '#ffe14d', 0.45 * puls);
+      g.strokeStyle = '#ffe14d'; g.globalAlpha = puls; g.lineWidth = 3; g.setLineDash([6, 5]);
+      g.beginPath(); g.arc(px(x), Y, t === 'L' ? 44 : 24, 0, 7); g.stroke(); g.setLineDash([]); g.globalAlpha = 1;
+    }));
     // longen, hart en organen
     g.textAlign = 'center';
+    tekenHart();
     KAART.forEach((r, y) => [...r].forEach((t, x) => {
-      if (t === 'L' && y === 1) { g.fillStyle = '#7fb8ff'; g.beginPath(); g.ellipse(px(x) - 34, py(y) + 18, 22, 32, 0.2, 0, 7); g.ellipse(px(x) + 34, py(y) + 18, 22, 32, -0.2, 0, 7); g.fill(); label('longen', px(x), py(y) - 26, '#bfe0ff'); }
-      if (t === 'L') { g.fillStyle = 'rgba(160,210,255,.8)'; for (let k = 0; k < 3; k++) { g.beginPath(); g.arc(px(x) - 8 + k * 8, py(y) + Math.sin(S.t * 3 + k) * 5, 4, 0, 7); g.fill(); } }
-      if (t === 'H') { g.fillStyle = '#c8102e'; hart(px(x), py(y) + 2, 13); label('hart', px(x), py(y) + 34, '#ffb3c0'); }
+      if (t === 'L' && y === 1) {
+        M.gloed(g, px(x), py(y) + 18, 70, '#7fb8ff', 0.35);
+        g.fillStyle = M.isRetro() ? '#7fb8ff' : 'rgba(127,184,255,.85)'; g.beginPath(); g.ellipse(px(x) - 34, py(y) + 18, 22, 32, 0.2, 0, 7); g.ellipse(px(x) + 34, py(y) + 18, 22, 32, -0.2, 0, 7); g.fill();
+        label('longen', px(x), py(y) - 26, '#bfe0ff');
+      }
+      if (t === 'L') for (let k = 0; k < 3; k++) M.bol(g, px(x) - 8 + k * 8, py(y) + (RUSTIG_BEELD ? 0 : Math.sin(S.t * 3 + k) * 5), 4, '#a0d2ff');
       if (ORGANEN[t]) {
-        const O = ORGANEN[t]; g.fillStyle = O.kleur; g.beginPath(); g.roundRect(px(x) - 17, py(y) - 17, 34, 34, 9); g.fill();
+        const O = ORGANEN[t];
+        M.gloed(g, px(x), py(y), 30, O.kleur, 0.4);
+        M.blok(g, px(x) - 17, py(y) - 17, 34, 34, O.kleur, 9);
         label(O.naam, px(x) + (x < 10 ? 34 : -34), py(y) + (y < 6 ? -24 : 34), '#fff');
-        if (S.vraag[t]) {
-          const knip = RUSTIG_BEELD ? 1 : 0.6 + 0.4 * Math.sin(S.t * 4);
-          g.globalAlpha = knip; g.fillStyle = '#ffe14d'; g.font = '700 15px "Atkinson Hyperlegible", sans-serif'; g.fillText('O₂?', px(x), py(y) + 5); g.globalAlpha = 1;
+        if (t === S.orgaan) {
+          const knip = RUSTIG_BEELD ? 1 : 0.7 + 0.3 * Math.sin(S.t * 4);
+          g.globalAlpha = knip; g.font = '700 15px "Atkinson Hyperlegible", sans-serif'; g.lineWidth = 4; g.strokeStyle = 'rgba(7,6,15,.9)';
+          g.strokeText('O₂?', px(x), py(y) + 5); g.fillStyle = '#ffe14d'; g.fillText('O₂?', px(x), py(y) + 5); g.globalAlpha = 1;
         }
       }
     }));
-    // voedingsstoffen en witte bloedcellen
+    // voedingsstoffen en power-ups (witte bloedcel)
     g.fillStyle = '#ffd23f';
     S.stippen.forEach(k => { const [x, y] = k.split(',').map(Number); g.beginPath(); g.arc(px(x), py(y), 3, 0, 7); g.fill(); });
-    S.witte.forEach(k => { const [x, y] = k.split(',').map(Number); g.fillStyle = '#f5f5ff'; g.beginPath(); g.arc(px(x), py(y), 10, 0, 7); g.fill(); g.fillStyle = '#9a8fd6'; g.beginPath(); g.arc(px(x) - 2, py(y) - 1, 4, 0, 7); g.fill(); });
+    S.witte.forEach(k => { const [x, y] = k.split(',').map(Number); witteCel(px(x), py(y), 10); });
     // bacteriën
     for (const b of S.bact) {
-      const X = OX + b.fx * VAK + VAK / 2, Y = OY + b.fy * VAK + VAK / 2;
-      g.fillStyle = S.bang > 0 ? '#4b6bff' : b.kleur;
-      g.beginPath(); g.roundRect(X - 15, Y - 10, 30, 20, 10); g.fill();
+      const X = px(b.fx), Y = py(b.fy), kl = S.bang > 0 ? '#4b6bff' : b.kleur;
+      M.gloed(g, X, Y, 26, kl, 0.35);
+      M.blok(g, X - 15, Y - 10, 30, 20, kl, 10);
       g.strokeStyle = S.bang > 0 ? '#a9b8ff' : '#2f6b3a'; g.lineWidth = 2;
-      for (let k = -1; k <= 1; k++) { g.beginPath(); g.moveTo(X + k * 8, Y + 10); g.lineTo(X + k * 8 + Math.sin(S.t * 8 + k) * 3, Y + 17); g.stroke(); }
+      for (let k = -1; k <= 1; k++) { g.beginPath(); g.moveTo(X + k * 8, Y + 10); g.lineTo(X + k * 8 + (RUSTIG_BEELD ? 0 : Math.sin(S.t * 8 + k) * 3), Y + 17); g.stroke(); }
       g.fillStyle = '#fff'; g.beginPath(); g.arc(X - 5, Y - 2, 4, 0, 7); g.arc(X + 5, Y - 2, 4, 0, 7); g.fill();
-      g.fillStyle = '#07060f'; g.beginPath(); g.arc(X - 5 + b.r[0] * 2, Y - 2 + b.r[1] * 2, 2, 0, 7); g.arc(X + 5 + b.r[0] * 2, Y - 2 + b.r[1] * 2, 2, 0, 7); g.fill();
+      const kijk = S.bang > 0 ? [-b.r[0], -b.r[1]] : b.r;
+      g.fillStyle = '#07060f'; g.beginPath(); g.arc(X - 5 + kijk[0] * 2, Y - 2 + kijk[1] * 2, 2, 0, 7); g.arc(X + 5 + kijk[0] * 2, Y - 2 + kijk[1] * 2, 2, 0, 7); g.fill();
     }
+    // witte bloedcellen die jagen
+    for (const w of S.wbc) { M.gloed(g, px(w.fx), py(w.fy), 30, '#dfe6ff', 0.5); witteCel(px(w.fx), py(w.fy), 13); }
     // speler: rode bloedcel (in het midden lichter: dubbelholle schijf)
-    const p = S.p, X = OX + p.fx * VAK + VAK / 2, Y = OY + p.fy * VAK + VAK / 2, rijk = S.zuurstof > 0;
-    g.fillStyle = rijk ? '#ff2d3d' : '#7a1a33'; g.beginPath(); g.arc(X, Y, 15, 0, 7); g.fill();
-    g.fillStyle = rijk ? '#ff8a8f' : '#a8455d'; g.beginPath(); g.arc(X, Y, 7, 0, 7); g.fill();
+    const p = S.p, X = px(p.fx), Y = py(p.fy), rijk = S.rijk;
+    const kern = rijk ? '#ff2d3d' : '#6b1f4a';
+    M.gloed(g, X, Y, 34, kern, rijk ? 0.7 : 0.4);
+    M.bol(g, X, Y, 15, kern);
+    g.fillStyle = rijk ? 'rgba(255,150,155,.75)' : 'rgba(150,70,110,.75)'; g.beginPath(); g.arc(X, Y, 6.5, 0, 7); g.fill();
     g.strokeStyle = '#fff'; g.lineWidth = 2; g.beginPath(); g.arc(X, Y, 18, 0, 7); g.stroke();
-    for (let k = 0; k < S.zuurstof; k++) { g.fillStyle = '#bfe0ff'; g.beginPath(); g.arc(X - 12 + k * 12, Y - 24, 5, 0, 7); g.fill(); }
-    // teksten en balk
+    if (rijk) for (let k = 0; k < 4; k++) M.bol(g, X - 15 + k * 10, Y - 25, 4, '#bfe0ff');   // vier O₂ per hemoglobine
+    // teksten
     g.font = '700 16px "Atkinson Hyperlegible", sans-serif';
     for (const t of S.tekst) { const x = Math.min(W - 170, Math.max(170, px(t.x))); g.globalAlpha = Math.min(1, t.t); g.lineWidth = 4; g.strokeStyle = 'rgba(7,6,15,.9)'; g.strokeText(t.tekst, x, py(t.y) - 22); g.fillStyle = t.kleur; g.fillText(t.tekst, x, py(t.y) - 22); }
     g.globalAlpha = 1;
-    g.fillStyle = 'rgba(7,6,15,.9)'; g.fillRect(0, 0, W, 40);
+    deel.teken(g);
+    M.vignet(g, W, H, 0.4);
+    g.restore();
+    // balk bovenin
+    g.fillStyle = 'rgba(7,6,15,.92)'; g.fillRect(0, 0, W, 40);
     g.textAlign = 'left'; g.font = '12px "Press Start 2P", monospace';
     g.fillStyle = '#ffe14d'; g.fillText(S.L.naam.toUpperCase(), 12, 26);
-    g.fillStyle = '#ecf3ff'; g.fillText(String(S.score).padStart(6, '0'), 270, 26);
-    g.fillStyle = '#ff6b9a'; g.fillText('♥ ' + S.levens, 430, 26);
-    g.fillStyle = '#bfe0ff'; g.fillText('O₂ ' + S.geleverd + '/' + S.L.doel, 530, 26);
-    g.fillStyle = rijk ? '#ff6b6b' : '#a8455d'; g.textAlign = 'right'; g.fillText(rijk ? 'ZUURSTOFRIJK' : 'ZUURSTOFARM', W - 12, 26);
+    g.fillStyle = '#ecf3ff'; g.fillText(String(S.score).padStart(6, '0'), 236, 26);
+    g.fillStyle = '#ff6b9a'; g.fillText(vg.rustig ? '♥ ∞' : '♥ ' + S.levens, 334, 26);
+    g.fillStyle = '#bfe0ff'; g.fillText('RONDE ' + S.rondes + '/' + S.L.rondes, 410, 26);
+    g.textAlign = 'right'; g.fillStyle = rijk ? '#ff6b6b' : '#c48ab0';
+    g.fillText('GA NAAR: ' + doelNaam().toUpperCase(), W - 12, 26);
+  }
+  function tekenHart() {
+    // Het hart van voren gezien: rechterhart links in beeld (zuurstofarm), linkerhart rechts (zuurstofrijk).
+    const x = px(10), y = py(8) + 4, r = 30;
+    for (const [kant, kleur] of [[-1, '#7a2050'], [1, '#d81e3a']]) {
+      g.save(); g.beginPath(); g.rect(kant < 0 ? x - 60 : x, y - 50, 60, 100); g.clip();
+      M.gloed(g, x + kant * 20, y, 50, kleur, 0.4);
+      g.fillStyle = kleur; hart(x, y, r);
+      g.restore();
+    }
+    g.strokeStyle = '#1a0710'; g.lineWidth = 4; g.beginPath(); g.moveTo(x, y - r * 0.5); g.lineTo(x, y + r - 2); g.stroke();
+    label('rechterhart', px(9) - 12, py(9) + 6, '#d9a3ff');
+    label('linkerhart', px(11) + 12, py(9) + 6, '#ffb3c0');
+  }
+  function witteCel(X, Y, r) {
+    M.bol(g, X, Y, r, '#eef0ff');
+    g.fillStyle = '#8f84d6'; g.beginPath(); g.arc(X - r * 0.25, Y - r * 0.1, r * 0.35, 0, 7); g.arc(X + r * 0.2, Y + r * 0.15, r * 0.3, 0, 7); g.fill();
   }
   function label(t, x, y, kleur) { g.font = '700 13px "Atkinson Hyperlegible", sans-serif'; g.lineWidth = 4; g.strokeStyle = 'rgba(7,6,15,.9)'; g.strokeText(t, x, y); g.fillStyle = kleur; g.fillText(t, x, y); }
   function hart(x, y, r) { g.beginPath(); g.moveTo(x, y + r); g.bezierCurveTo(x - r * 1.6, y - r * 0.2, x - r * 0.6, y - r * 1.4, x, y - r * 0.5); g.bezierCurveTo(x + r * 0.6, y - r * 1.4, x + r * 1.6, y - r * 0.2, x, y + r); g.fill(); }
@@ -213,18 +374,20 @@
   /* ---------- einde ---------- */
   function levelKlaar() {
     S.klaar = true;
-    const sterren = 1 + (S.levens === 3 ? 1 : 0) + (S.t < 90 ? 1 : 0);
+    const grens = S.L.rondes * 25;
+    const sterren = vg.rustig ? 1 : 1 + (S.levens === 3 ? 1 : 0) + (S.t < grens ? 1 : 0);
     vg.sterren[S.i] = Math.max(vg.sterren[S.i] || 0, sterren); vg.open = Math.max(vg.open, Math.min(LEVELS.length, S.i + 2)); bewaarVg();
-    eind('ORGANEN VOORZIEN!', `Je bracht ${S.geleverd}× zuurstof naar de organen in ${Math.round(S.t)} s. Score: ${S.score}.`, sterren, true);
+    eind('ORGANEN VOORZIEN!', `Je maakte ${S.rondes} hele rondes door de bloedsomloop in ${Math.round(S.t)} s. Score: ${S.score}.`, sterren, true,
+      vg.rustig ? 'Rustige stand: maximaal 1 ster.' : `Sterren: level gehaald · geen leven kwijt · binnen ${grens} seconden.`);
   }
   function gameOver() {
     if (!S.herkansing && VRAGEN.length) return stelVraag();
-    S.klaar = true; eind('GEÏNFECTEERD', `De bacteriën waren te snel. Je bracht ${S.geleverd}× zuurstof weg. Score: ${S.score}.`, 0, false);
+    S.klaar = true; eind('GEÏNFECTEERD', `De bacteriën waren te snel. Je maakte ${S.rondes} hele rondes. Score: ${S.score}.`, 0, false);
   }
-  function eind(titel, tekst, sterren, gehaald) {
+  function eind(titel, tekst, sterren, gehaald, opname) {
     $('eindTitel').textContent = titel; $('eindTekst').textContent = tekst;
     $('eindSterren').textContent = '★'.repeat(sterren) + '☆'.repeat(3 - sterren);
-    $('eindOpname').textContent = 'Sterren: level gehaald · geen leven kwijt · binnen 90 seconden.';
+    $('eindOpname').textContent = opname || 'Sterren: level gehaald · geen leven kwijt · snel genoeg.';
     $('volgende').hidden = !(gehaald && S.i + 1 < LEVELS.length);
     S.eindScore = S.score; $('eindRecord').hidden = !SH.isRecord('bloedbaan-pac', S.score);
     $('bewaar').disabled = false; $('letters').value = '';
@@ -239,7 +402,7 @@
       const b = document.createElement('button'); b.textContent = v.o[i];
       b.onclick = () => {
         box.querySelectorAll('button').forEach(x => x.disabled = true);
-        if (i === v.a) { $('vraagUitleg').innerHTML = '<span class="goed">✓ Goed!</span> ' + (v.u || ''); setTimeout(() => { S.levens = 1; plaats(); toon('spel'); }, 1600); }
+        if (i === v.a) { $('vraagUitleg').innerHTML = '<span class="goed">✓ Goed!</span> ' + (v.u || ''); setTimeout(() => { S.levens = 1; plaats(); info('Extra leven', 'Je begint opnieuw in het rechterhart.', 'Ga naar: longen, ' + ROUTE[0].vat); toon('spel'); }, 1600); }
         else { $('vraagUitleg').innerHTML = '<span class="fout">✗ Helaas.</span> Het goede antwoord is: <b>' + v.o[v.a] + '</b>. ' + (v.u || ''); $('vraagSla').textContent = 'Verder'; }
       };
       box.appendChild(b);
@@ -264,12 +427,14 @@
     $('melding').textContent = kop + '. ' + tekst + (tip ? ' ' + tip : ''); pas();
   }
   function vulMenu() {
+    $('rustig').setAttribute('aria-pressed', String(vg.rustig));
     const box = $('levelknoppen');
     box.innerHTML = LEVELS.map((L, i) => `<button class="keuze" data-level="${i}" aria-pressed="${i === vg.level}" ${i >= vg.open ? 'disabled' : ''}>${i + 1}. ${L.naam} ${'★'.repeat(vg.sterren[i] || 0)}${i >= vg.open ? ' (op slot)' : ''}</button>`).join('');
     box.querySelectorAll('[data-level]').forEach(b => b.onclick = () => { vg.level = +b.dataset.level; bewaarVg(); vulMenu(); });
     const r = SH.ranglijst('bloedbaan-pac');
     $('records').innerHTML = r.length ? '<caption class="klein">Records op dit apparaat</caption>' +
       r.slice(0, 5).map((x, i) => `<tr><td>${i + 1}.</td><td>${x.naam}</td><td>${x.score}</td></tr>`).join('') : '';
+    M.lookKnoppen();
   }
   function start(i) { SH.groot(); vg.level = i; bewaarVg(); nieuwLevel(i); toon('spel'); }
   function pauze() { if (fase === 'spel') toon('pauze'); else if (fase === 'pauze') toon('spel'); }
@@ -291,6 +456,7 @@
   });
   $('knopPauze').onclick = pauze; $('verder').onclick = pauze;
   $('stoppen').onclick = () => { S = null; vulMenu(); toon('menu'); };
+  $('rustig').onclick = () => { vg.rustig = !vg.rustig; bewaarVg(); vulMenu(); };
   $('start').onclick = () => start(vg.level);
   $('opnieuw').onclick = () => start(S.i);
   $('volgende').onclick = () => start(S.i + 1);
@@ -300,8 +466,9 @@
   let vorige = 0;
   function lus(nu) {
     const dt = Math.min(0.05, (nu - vorige) / 1000 || 0); vorige = nu;
-    if (fase === 'spel' && S && !S.klaar && !SH.draaiActief()) update(dt);
-    if (S) teken(); else { g.fillStyle = '#1a0710'; g.fillRect(0, 0, W, H); }
+    if (fase === 'spel' && S && !S.klaar && !SH.draaiActief()) { update(dt); deel.update(dt); }
+    if (S) teken(fase === 'spel' ? dt : 0); else { g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#1a0710'; g.fillRect(0, 0, W, H); }
+    M.naTeken(c);
     requestAnimationFrame(lus);
   }
   function pas() { SH.pasAan(c, W, H, $('info'), $('bediening')); }
