@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Duurzame-energielab</title>
+  <meta name="description" content="Onderzoek zonnepanelen, windturbines, elektrolyse, energieopslag en de energiebalans van een etmaal.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+  <link rel="stylesheet" href="../../gedeeld/lab.css">
+  <link rel="stylesheet" href="lab.css">
+  <script src="../../gedeeld/onderwijsvisie.js" defer></script>
+  <script src="../../terug.js" defer></script>
+  <script src="../../gedeeld/animatie-bediening.js" data-animatie-anchor="#stage" defer></script>
+  <script type="module" src="app.mjs"></script>
+</head>
+<body data-vak="techniek">
+<div class="wrap">
+  <header class="top">
+    <div><h1 class="logo">Duurzame-energielab <small>Van bron tot verbruik</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button id="tab-oefen" type="button" role="tab" data-tab="oefen" aria-controls="werkblad" aria-selected="false" tabindex="-1">Oefenen</button>
+      <button id="tab-vrij" type="button" role="tab" data-tab="vrij" aria-controls="werkblad" aria-selected="true">Vrij proberen</button>
+      <button id="tab-uitleg" type="button" role="tab" data-tab="uitleg" aria-controls="werkblad" aria-selected="false" tabindex="-1">Uitleg</button>
+    </nav>
+    <span class="score" id="score" aria-live="polite" hidden></span>
+  </header>
+
+  <div class="pick module-pick">
+    <label for="module">Onderdeel <span class="small">· 6 proeven</span></label>
+    <div class="picker">
+      <button class="btn sec" id="prev-module" type="button" aria-label="Vorig onderdeel">←</button>
+      <select id="module"></select>
+      <button class="btn sec" id="next-module" type="button" aria-label="Volgend onderdeel">→</button>
+    </div>
+  </div>
+
+  <div class="layout energy-layout">
+    <main class="left" id="werkblad" role="tabpanel" aria-labelledby="tab-vrij" tabindex="0"></main>
+    <aside class="viewer-card energy-view" aria-label="Doorsnede, grafieken en meetwaarden">
+      <div class="vbar view-buttons" id="views" role="group" aria-label="Benadering van de meting"></div>
+      <div class="stage" id="stage"></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+      <button type="button" class="btn sec mobile-control" id="to-settings">Naar instellingen ↓</button>
+      <div id="measurements"></div>
+    </aside>
+  </div>
+
+  <details class="card docent uitklap" id="teacher">
+    <summary>Voor de docent</summary>
+    <div id="teacher-body"></div>
+  </details>
+</div>
+<noscript>Schakel JavaScript in om de proeven te gebruiken.</noscript>
+</body>
+</html>
