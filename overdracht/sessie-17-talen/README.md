@@ -1,6 +1,6 @@
 # Ontwikkelmarathon sessie 17 · Talen
 
-Werkpakket P uit [#1290](https://github.com/jtreinders/Oefenlab/issues/1290), branch `codex/talen-nt2-ontwikkelronde`. [#859](https://github.com/jtreinders/Oefenlab/issues/859) vroeg om oefeningen over alle onderdelen van Grammatica: alles.
+Oplevering in [PR #1341](https://github.com/jtreinders/Oefenlab/pull/1341). Werkpakket P uit [#1290](https://github.com/jtreinders/Oefenlab/issues/1290), branch `codex/talen-nt2-ontwikkelronde`. [#859](https://github.com/jtreinders/Oefenlab/issues/859) vroeg om oefeningen over alle onderdelen van Grammatica: alles.
 
 ## Leerlingroutes
 
@@ -17,7 +17,7 @@ Start in **Vrij proberen**. Voorbeelden, antwoorden en lopende rondes blijven be
 
 De lessen behandelen alfabet en klank-tekenkoppeling, woordenschat, lidwoorden en meervoud, persoonlijke en bezittelijke voornaamwoorden, vervoeging, volgorde, vragen en ontkenningen, tijd, schooltaal, dagelijks taalgebruik, lezen en luisteren. Leerlingen kunnen zinsdelen ook zonder score verplaatsen. Oefenrondes kiezen zes vragen en geven voorrang aan maximaal drie lastige voorbeelden uit de vorige ronde.
 
-`lessen.mjs` bevat Nederlandstalige lesdata en stabiele les- en oefening-ID's. `arabisch.mjs` bevat een apart woordenboek met instructies, uitleg en vertalingen in Modern Standaardarabisch. De interface toont de Arabische tekst met `lang="ar"` en `dir="rtl"`. Ingebedde Nederlandse taalvormen staan in hun eigen leesvolgorde. Iedere vertaling toont **Menselijke controle nodig**. Een nieuwe steuntaal krijgt een eigen bestand met dezelfde sleutels en een eigen `lang`, schrijf­richting en revisiestatus.
+`lessen.mjs` bevat Nederlandstalige lesdata en stabiele les- en oefening-ID's. `arabisch.mjs` bevat een apart woordenboek met instructies, uitleg en vertalingen in Modern Standaardarabisch. De interface toont de Arabische tekst met `lang="ar"` en `dir="rtl"`. Ingebedde Nederlandse taalvormen staan in hun eigen leesvolgorde. Iedere vertaling toont **Menselijke controle nodig**. Een nieuwe steuntaal krijgt een eigen bestand met dezelfde sleutels en een eigen `lang`, schrijfrichting en revisiestatus.
 
 ### Gesprekken
 
@@ -48,7 +48,7 @@ De site gebruikt gewone modules en bestaande Oefenlab-opmaak. De drie nieuwe lab
 
 ## Controle
 
-Bij de start was `518bcc63` de actuele main. Eerst zijn #859, #1290, de ideeënregisters, de grammaticaoverdracht, de bestaande apps, open PR's en taalgerelateerde Claude- en Codex-branches gecontroleerd. De oudere Claude-branches betroffen bestaande deelonderwerpen, bundeling, Tatoeba en leerhulp. De later opgehaalde main bevatte geen wijzigingen in de aangepakte taalbestanden.
+Bij de start was `518bcc63` de actuele main. Eerst zijn #859, #1290, de ideeënregisters, de grammaticaoverdracht, de bestaande apps, open PR's en taalgerelateerde Claude- en Codex-branches gecontroleerd. De oudere Claude-branches betroffen bestaande deelonderwerpen, bundeling, Tatoeba en leerhulp. De branch is vóór review bijgewerkt naar main op `95c043f4`. De tussentijdse wijzigingen bevatten geen bewerkingen aan dezelfde taalbestanden.
 
 | Controle | Uitkomst |
 | --- | --- |

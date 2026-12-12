@@ -31,7 +31,6 @@
 .taal-poster .klankwoord{font-size:clamp(1.45rem,4vw,2.1rem);letter-spacing:.045em;font-weight:700}
 .klankwoord mark{background:var(--card);color:var(--vak);padding:0 .08em;border-radius:4px;border-block-end:3px solid var(--vak)}
 #opname audio{display:block;width:100%;margin-block:8px}
-#melding.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media(max-width:520px){.taal-instellingen label[for="situatie"],.taal-instellingen label[for="les"],.taal-instellingen label[for="voorbeeld"]{flex-basis:100%}}
 .taal-uitlegstappen{padding-block-start:12px}
 .taal-uitlegstappen .chipbtn{min-width:44px}
