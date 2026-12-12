@@ -1,10 +1,10 @@
 /* De Grote Race — verborgen arcadespel in de Speelhal van Oefenlab.
    Jij bent een zaadcel en racet tegen zeven andere zaadcellen van de bijbal naar de eicel.
-   Alleen localStorage (prefix degroterace_ en via speelhal.js). Niets naar een server. */
+   De route volgt de echte doorsnede (zie data.js). Alleen localStorage (prefix degroterace_ en via speelhal.js). */
 (function () {
   'use strict';
   const D = window.GR, SH = window.Speelhal, VRAGEN = window.GR_VRAGEN || [];
-  const W = 960, H = 540;
+  const W = 960, H = 540, ZOOM = 0.8;
   const c = document.getElementById('c'), g = c.getContext('2d');
   const $ = id => document.getElementById(id);
   const rnd = (a, b) => a + Math.random() * (b - a);
@@ -15,7 +15,10 @@
   const aanraakscherm = !!(window.matchMedia && matchMedia('(pointer: coarse)').matches);
   const inst = Object.assign({ stand: 'normaal', autoZwem: aanraakscherm, autoStuur: aanraakscherm }, SH.lees(OPSLAG, {}));
 
-  /* ---------- parcours: vloeiende paden uit de steunpunten ---------- */
+  /* ---------- parcours ---------- */
+  const K = D.SCHAAL, DX = D.VROUW_DX;
+  const omzet = (pt, dx) => pt.map(p => [(p[0] + dx) * K, p[1] * K, p[2], p[3]]);
+  const spiegel = pt => pt.map(p => [1110 - p[0], p[1], p[2], p[3]]);
   function bouwPad(pt) {
     const uit = [];
     for (let i = 0; i < pt.length - 1; i++) {
@@ -31,109 +34,133 @@
     let s = 0; uit.forEach((p, i) => { if (i) s += Math.hypot(p.x - uit[i - 1].x, p.y - uit[i - 1].y); p.s = s; });
     return uit;
   }
-  const eind2 = D.deel2[D.deel2.length - 1];
-  const PAD = { P1: bouwPad(D.deel1), P2: bouwPad(D.deel2), PL: bouwPad([eind2].concat(D.links)), PR: bouwPad([eind2].concat(D.rechts)) };
+  const deel2 = omzet(D.deel2, DX), e2 = deel2[deel2.length - 1], eind2 = [e2[0], e2[1], 70, 'eileider'];
+  const PAD = {
+    P1: bouwPad(omzet(D.deel1, 0)), P2: bouwPad(deel2),
+    PL: bouwPad([eind2].concat(omzet(D.links, DX))), PR: bouwPad([eind2].concat(omzet(spiegel(D.links), DX)))
+  };
+  const PENIS = bouwPad(D.penis.map(p => [p[0] * K, p[1] * K, 40, 'urinebuis']));
   const L1 = PAD.P1[PAD.P1.length - 1].s, L2 = PAD.P2[PAD.P2.length - 1].s;
   const laatste = pad => PAD[pad][PAD[pad].length - 1];
+  const ampullaIdx = k => Math.round((PAD[k].length - 1) * D.ampulla);
   const voortgang = r => r.pad === 'P1' ? PAD.P1[r.idx].s : r.pad === 'P2' ? L1 + PAD.P2[r.idx].s : L1 + L2 + PAD[r.pad][r.idx].s;
+  const MOND = PAD.P2.findIndex(p => p.zone === 'baarmoedermond');
 
   /* ---------- staat ---------- */
   let S = null, fase = 'menu';
   const toetsen = {};
-  let aanraak = null;
+  let aanraak = null, knopStuur = 0;
 
   function nieuweRace() {
     const st = D.standen[inst.stand];
-    const kans = Math.random();
-    const eicel = kans < 0.75 ? (Math.random() < 0.5 ? 'PL' : 'PR') : null;   // 1 op de 4: nog geen eisprong
+    const eicel = Math.random() < 0.75 ? (Math.random() < 0.5 ? 'PL' : 'PR') : null;   // 1 op de 4: nog geen eisprong
     S = {
-      st, t: 0, eicel, eisprongOp: null, wachtStart: null, geenEisprong: !eicel && Math.random() < 0.15,
+      st, t: 0, eicel, eicelPos: eicel ? PAD[eicel][ampullaIdx(eicel)] : null, eicelReis: null,
+      eisprongOp: null, wachtStart: null, geenEisprong: !eicel && Math.random() < 0.15,
       racers: [], dingen: [], kistjes: [], fructose: [], wbc: [], menigte: [], tekst: [],
-      zone: null, splash: null, uitslag: null, herkansing: false, gezien: {}, kantGekozen: null,
+      zone: null, splash: null, herkansing: false, gezien: {}, kantKeuze: null, eersteKistje: true,
+      lozing: null, eersteAankomst: null, slijmAf: 0,
       sterren: { nooitWbc: true, goedeKant: null }, cam: { x: 0, y: 0 }
     };
     for (let i = 0; i < 8; i++) {
-      const r = { id: i, naam: D.namen[i], kleur: D.kleuren[i], mens: i === 0, pad: 'P1', idx: 2,
-        x: PAD.P1[2].x - 40 - (i % 4) * 26, y: PAD.P1[2].y + ((i / 4) | 0 ? 24 : -24) + (i % 2) * 10, hoek: 0.6, v: 0,
-        energie: 100, vast: 0, kramp: 0, sprint: 0, slagT: 0, laatsteSlag: -9, item: null, af: false, staart: 0,
-        skill: i === 0 ? 1 : S.st.ai * rnd(0.9, 1.08), kant: null, terug: false, itemKlok: rnd(2, 6), onkw: 0 };
-      S.racers.push(r);
+      const b = PAD.P1[2 + (i % 4) * 2];
+      S.racers.push({ id: i, naam: D.namen[i], kleur: D.kleuren[i], mens: i === 0, pad: 'P1', idx: 2 + (i % 4) * 2,
+        x: b.x + (i < 4 ? -18 : 18), y: b.y, hoek: 1.0, v: 0,
+        energie: 100, vast: 0, kramp: 0, sprint: 0, laatsteSlag: -9, item: null, af: false,
+        skill: i === 0 ? 1 : st.ai * rnd(0.9, 1.08), kant: null, terug: false, itemKlok: rnd(2, 6), onkw: 0, wacht: false });
     }
     S.ik = S.racers[0];
-    // ?-kistjes en fructose langs het parcours
-    ['P1', 'P2'].forEach(p => { for (let i = 40; i < PAD[p].length - 20; i += 34) S.kistjes.push({ pad: p, idx: i, x: PAD[p][i].x, y: PAD[p][i].y + rnd(-20, 20), weg: 0 }); });
-    PAD.P1.forEach((p, i) => { if (p.zone === 'zaadblaasje' && i % 6 === 0) S.fructose.push({ x: p.x + rnd(-50, 50), y: p.y + rnd(-50, 50), weg: 0 }); });
-    PAD.P2.forEach((p, i) => { if (p.zone === 'vagina' && i % 14 === 0) S.fructose.push({ x: p.x + rnd(-60, 60), y: p.y + rnd(-40, 40), weg: 0 }); });
+    ['P1', 'P2'].forEach(p => { for (let i = 30; i < PAD[p].length - 10; i += 34) S.kistjes.push({ x: PAD[p][i].x + rnd(-15, 15), y: PAD[p][i].y + rnd(-15, 15), weg: 0 }); });
+    PAD.P1.forEach((p, i) => { if ((p.zone === 'zaadblaasje' || p.zone === 'prostaat') && i % 4 === 0) S.fructose.push({ x: p.x + rnd(-p.w * 0.5, p.w * 0.5), y: p.y + rnd(-p.w * 0.5, p.w * 0.5), weg: 0 }); });
     $('info').innerHTML = ''; toonItem();
   }
 
   /* ---------- hulp ---------- */
-  function zweef(tekst, x, y, kleur) { S.tekst.push({ tekst, x, y, kleur: kleur || '#fff', t: 1.6 }); }
+  function zweef(tekst, x, y, kleur) { S.tekst.push({ tekst, x, y, kleur: kleur || '#fff', t: 1.8 }); }
   function meld(t) { $('melding').textContent = t; }
   function info(kop, tekst, tip) {
     $('info').innerHTML = '<b>' + kop.toUpperCase() + '</b>' + tekst + (tip ? '<span class="tip">▶ ' + tip + '</span>' : '');
     meld(kop + '. ' + tekst + (tip ? ' ' + tip : '')); pas();
-    const el = $('info'); el.classList.remove('weg'); clearTimeout(info.klok); info.klok = setTimeout(() => el.classList.add('weg'), 7000);
   }
   const ITEMNAAM = { condoom: 'condoom', slijm: 'slijmbom', fructose: 'fructose', sprint: 'sprint' };
   function toonItem() { $('knopItem').textContent = 'Voorwerp: ' + (S && S.ik.item ? ITEMNAAM[S.ik.item] : '–'); }
+  const hoekNaar = (r, x, y) => { let dh = Math.atan2(y - r.y, x - r.x) - r.hoek; while (dh > Math.PI) dh -= 2 * Math.PI; while (dh < -Math.PI) dh += 2 * Math.PI; return dh; };
 
-  /* Zoek het dichtstbijzijnde punt op het pad en wissel van pad bij de overgangen. */
+  /* Zoek het dichtstbijzijnde punt op het pad, wissel van pad bij de splitsing en blijf binnen de wand. */
   function volg(r) {
     let pad = PAD[r.pad], best = r.idx, bd = 1e9;
     for (let i = Math.max(0, r.idx - 8); i < Math.min(pad.length, r.idx + 12); i++) {
       const d = (pad[i].x - r.x) ** 2 + (pad[i].y - r.y) ** 2; if (d < bd) { bd = d; best = i; }
     }
     r.idx = best;
-    if (r.pad === 'P1' && r.idx >= pad.length - 2) return zaadlozing(r);
-    if (r.pad === 'P2' && r.idx >= pad.length - 2) {
-      const dl = Math.hypot(PAD.PL[4].x - r.x, PAD.PL[4].y - r.y), dr = Math.hypot(PAD.PR[4].x - r.x, PAD.PR[4].y - r.y);
-      if (Math.min(dl, dr) < 140) {
-        r.pad = dl < dr ? 'PL' : 'PR'; r.idx = 1;
+    if (r.pad === 'P1' && r.idx >= pad.length - 2) aanBasis(r);
+    if (r.pad === 'P2' && r.idx >= pad.length - 3) {
+      const dl = Math.hypot(PAD.PL[5].x - r.x, PAD.PL[5].y - r.y), dr = Math.hypot(PAD.PR[5].x - r.x, PAD.PR[5].y - r.y);
+      if (Math.min(dl, dr) < 150) {
+        r.pad = dl < dr ? 'PL' : 'PR'; r.idx = 2;
         if (r.mens && S.sterren.goedeKant === null && S.eicel) S.sterren.goedeKant = r.pad === S.eicel;
         if (!S.wachtStart && !S.eicel) { S.wachtStart = S.t; if (r.mens) info('Geen eicel', D.weetjes.wachten, 'Ontwijk de witte bloedcellen en houd energie over.'); }
       }
     } else if ((r.pad === 'PL' || r.pad === 'PR') && r.idx <= 1) {
       const e = laatste('P2');
-      if (Math.hypot(e.x - r.x, e.y - r.y) < 40) { r.pad = 'P2'; r.idx = PAD.P2.length - 3; }
+      if (Math.hypot(e.x - r.x, e.y - r.y) < 60) { r.pad = 'P2'; r.idx = PAD.P2.length - 4; }
     }
-    // binnen de wand blijven
     pad = PAD[r.pad];
-    const p = pad[r.idx], d = Math.sqrt(bd), max = p.w - 9;
-    if (d > max) {
-      const f = (d - max) / d; r.x += (p.x - r.x) * f; r.y += (p.y - r.y) * f; r.v *= 0.9;
+    const p = pad[r.idx], d = Math.hypot(p.x - r.x, p.y - r.y), max = p.w - 9;
+    if (d > max) { const f = (d - max) / d; r.x += (p.x - r.x) * f; r.y += (p.y - r.y) * f; r.v *= 0.9; }
+  }
+
+  /* ---------- zaadlozing: alle zaadcellen tegelijk door de penis ---------- */
+  function aanBasis(r) {
+    if (S.lozing) return;
+    if (S.eersteAankomst === null) S.eersteAankomst = S.t;
+    if (r.mens) return startLozing();
+    r.wacht = true; r.v = 0;
+  }
+  function startLozing() {
+    const rij = S.racers.filter(r => !r.af).sort((a, b) => voortgang(b) - voortgang(a));
+    rij.forEach((r, i) => { r.rang = i; r.wacht = false; });
+    S.lozing = { t: 0, duur: 2.4 };
+    S.splash = { tekst: 'ZAADLOZING!', t: 2.4 };
+    info('Zaadlozing', D.weetjes.zaadlozing, 'Even niets doen: je schiet vanzelf de vagina in.');
+  }
+  function updateLozing(dt) {
+    const L = S.lozing; L.t += dt;
+    const lengte = PENIS[PENIS.length - 1].s, f = Math.min(1, L.t / L.duur);
+    for (const r of S.racers) {
+      if (r.af) continue;
+      const s = Math.max(0, Math.min(lengte, (f * 1.25 - r.rang * 0.03) * lengte));
+      const i = Math.max(0, PENIS.findIndex(p => p.s >= s)), p = PENIS[i], q = PENIS[Math.min(PENIS.length - 1, i + 1)];
+      r.x = p.x + Math.sin(S.t * 9 + r.id) * 10; r.y = p.y + Math.cos(S.t * 7 + r.id) * 8; r.hoek = Math.atan2(q.y - p.y, q.x - p.x);
     }
+    if (L.t >= L.duur) aankomstVagina();
+  }
+  function aankomstVagina() {
+    S.lozing = null;
+    for (const r of S.racers) {
+      if (r.af) continue;
+      const i = Math.max(0, 5 - Math.floor(r.rang / 2)), b = PAD.P2[i];
+      r.pad = 'P2'; r.idx = i; r.x = b.x + rnd(-b.w * 0.6, b.w * 0.6); r.y = b.y + rnd(-10, 25); r.hoek = -Math.PI / 2; r.v = 60; r.wacht = false;
+    }
+    const s = PAD.P2[2];
+    for (let i = 0; i < 90; i++) S.menigte.push({ x: s.x + rnd(-110, 110), y: s.y + rnd(-50, 90), hoek: -Math.PI / 2 + rnd(-1.2, 1.2), v: rnd(30, 70), leef: rnd(5, 18), dood: false, vast: false, door: false, idx: 0 });
+    S.cam = { x: S.ik.x, y: S.ik.y };
   }
 
-  function zaadlozing(r) {
-    const s = PAD.P2[3];
-    r.pad = 'P2'; r.idx = 3; r.x = s.x + rnd(-60, 60); r.y = s.y + rnd(0, 40); r.hoek = -Math.PI / 2; r.v = 120;
-    if (r.mens) { S.splash = { tekst: 'ZAADLOZING!', t: 2.2 }; zweef(D.weetjes.zaadlozing, r.x, r.y - 50, '#ffe14d'); spawnMenigte(); }
-  }
-  function spawnMenigte() {
-    const s = PAD.P2[3];
-    for (let i = 0; i < 60; i++) S.menigte.push({ x: s.x + rnd(-110, 110), y: s.y + rnd(-60, 80), hoek: -Math.PI / 2 + rnd(-1, 1), v: rnd(30, 80), dood: false, leef: rnd(3, 14) });
-  }
-
-  /* ---------- zweepslag ---------- */
+  /* ---------- zweepslag en voorwerpen ---------- */
   function slag(r) {
-    if (r.af || r.vast > 0) return;
+    if (r.af || r.vast > 0 || S.lozing || r.wacht) return;
     const dt = S.t - r.laatsteSlag; r.laatsteSlag = S.t;
     if (r.kramp > 0) return;
     let q;
     if (dt < 0.18) { q = 0; r.kramp = 0.6; if (r.mens) zweef('Kramp! Rustiger tikken', r.x, r.y - 34, '#ff8a8a'); }
-    else if (dt < 0.3) q = 0.55;
-    else if (dt <= 0.62) q = 1;
-    else if (dt <= 1.0) q = 0.7;
-    else q = 0.5;
+    else if (dt < 0.3) q = 0.55; else if (dt <= 0.62) q = 1; else if (dt <= 1.0) q = 0.7; else q = 0.5;
     if (r.energie <= 0) q *= 0.3;
     r.v = Math.min(r.sprint > 0 ? 460 : 300, r.v + 95 * q * (r.mens ? 1 : r.skill));
-    r.energie = Math.max(0, r.energie - (r.mens ? 0.6 : 0));
-    r.staart = 1; r.slagQ = q;
+    if (r.mens) r.energie = Math.max(0, r.energie - 0.6);
   }
-
   function gebruik(r) {
-    if (!r.item || r.af) return;
+    if (!r.item || r.af || S.lozing) return;
     const it = r.item; r.item = null; if (r.mens) toonItem();
     const achter = { x: r.x - Math.cos(r.hoek) * 34, y: r.y - Math.sin(r.hoek) * 34 };
     if (it === 'condoom') S.dingen.push({ soort: 'condoom', x: achter.x, y: achter.y, eigen: r.id, t: 0, leef: 14 });
@@ -143,10 +170,11 @@
   }
   function geefItem(r) {
     let it = pak(['condoom', 'slijm', 'fructose', 'sprint']);
+    if (r.mens && S.eersteKistje) { it = 'condoom'; S.eersteKistje = false; }
     if (!r.mens && it === 'condoom' && Math.random() > S.st.condoomAi) it = 'sprint';
-    r.item = it; if (r.mens) { toonItem(); zweef('Je hebt: ' + ITEMNAAM[it] + ' (X)', r.x, r.y - 34, '#ffe14d'); }
+    r.item = it;
+    if (r.mens) { toonItem(); zweef(it === 'condoom' ? 'Je hebt een condoom! Laat hem achter je vallen (X of Voorwerp).' : 'Je hebt: ' + ITEMNAAM[it] + ' (X)', r.x, r.y - 40, '#ffe14d'); }
   }
-
   function af(r, reden) {
     if (r.af) return;
     if (r.mens) {
@@ -159,38 +187,43 @@
   /* ---------- update ---------- */
   function update(dt) {
     S.t += dt;
+    if (S.splash) { S.splash.t -= dt; if (S.splash.t <= 0) S.splash = null; }
+    S.tekst.forEach(t => { t.t -= dt; t.y -= 22 * dt; }); S.tekst = S.tekst.filter(t => t.t > 0);
+    if (S.lozing) { updateLozing(dt); return; }
     const ik = S.ik;
-    // speler: sturen
     let stuur = 0;
     if (toetsen.ArrowLeft || toetsen.a || knopStuur === -1) stuur -= 1;
     if (toetsen.ArrowRight || toetsen.d || knopStuur === 1) stuur += 1;
-    if (aanraak) {
-      const doel = Math.atan2(aanraak.y - ik.y, aanraak.x - ik.x);
-      let dh = doel - ik.hoek; while (dh > Math.PI) dh -= 2 * Math.PI; while (dh < -Math.PI) dh += 2 * Math.PI;
-      stuur = Math.max(-1, Math.min(1, dh * 3));
-    }
+    if (aanraak) stuur = Math.max(-1, Math.min(1, hoekNaar(ik, aanraak.x, aanraak.y) * 3));
     ik.hoek += stuur * 3.3 * dt;
     if (!ik.af && !ik.vast) {
       if (inst.autoStuur && !stuur) autoStuur(ik, dt);
       if (inst.autoStuur && stuur && ik.pad === 'P2' && ik.idx > PAD.P2.length - 30) S.kantKeuze = (aanraak ? aanraak.x < ik.x : stuur < 0) ? 'PL' : 'PR';
       if (inst.autoZwem && S.t - ik.laatsteSlag >= 0.46 && ik.kramp <= 0) slag(ik);
     }
-
     for (const r of S.racers) beweeg(r, dt);
-    if (fase !== 'spel') return;
+    if (S.lozing) return;
+    // wachten de anderen al te lang bij de penis? Dan komt de zaadlozing toch.
+    if (S.eersteAankomst !== null && S.ik.pad === 'P1' && S.t - S.eersteAankomst > 6) return startLozing();
+    for (const r of S.racers) if (!r.mens && !r.af && !r.wacht) denk(r, dt);
 
-    // ai
-    for (const r of S.racers) if (!r.mens && !r.af) denk(r, dt);
-
-    // eisprong later
+    // eisprong later: de eicel schuift vanuit de eierstok de eileider in
     if (S.wachtStart && !S.eicel) {
       const w = S.t - S.wachtStart;
       if (!S.eisprongOp) S.eisprongOp = S.geenEisprong ? 1e9 : rnd(12, 22);
-      if (w > S.eisprongOp) { S.eicel = Math.random() < 0.5 ? 'PL' : 'PR'; info('Eisprong', D.weetjes.eisprong, 'Snel! Welke eileider?'); S.splash = { tekst: 'EISPRONG!', t: 2 }; }
-      else if (w > 38) return einde('geen', D.weetjes.geenEisprong);
+      if (w > S.eisprongOp) {
+        S.eicel = Math.random() < 0.5 ? 'PL' : 'PR'; S.eicelReis = { t: 0 };
+        info('Eisprong', D.weetjes.eisprong, 'Snel! Welke eileider?'); S.splash = { tekst: 'EISPRONG!', t: 2 };
+      } else if (w > 38) return einde('geen', D.weetjes.geenEisprong);
+    }
+    if (S.eicelReis) {
+      S.eicelReis.t += dt;
+      const pad = PAD[S.eicel], a = pad.length - 1, b = ampullaIdx(S.eicel), f = Math.min(1, S.eicelReis.t / 6);
+      S.eicelPos = pad[Math.round(a + (b - a) * f)];
+      if (f >= 1) S.eicelReis = null;
     }
 
-    // dingen
+    // condoom en slijm op de baan
     for (const d of S.dingen) {
       d.t += dt;
       for (const r of S.racers) {
@@ -198,38 +231,36 @@
         const dist = Math.hypot(r.x - d.x, r.y - d.y);
         if (d.soort === 'condoom' && dist < 24 && !d.vol) {
           d.vol = true; d.leef = d.t + 1.5;
-          if (r.mens) {
-            r.vast = 2.2; r.energie = Math.max(0, r.energie - 25); r.v = 0;
-            zweef('Opgevangen in een condoom… je wurmt je er net uit!', r.x, r.y - 40, '#ff8a8a');
-          } else if (Math.random() < 0.5) { r.vast = 1.5; d.vol = false; zweef(r.naam + ' ontwijkt net', r.x, r.y - 30, '#b9c3dd'); } else { af(r); if (!S.gezien.condoom) { S.gezien.condoom = 1; info('Condoom', D.weetjes.condoom); } zweef(r.naam + ' zit in een condoom: af!', r.x, r.y - 30, '#ff8a8a'); }
+          if (r.mens) { r.vast = 2.2; r.energie = Math.max(0, r.energie - 25); r.v = 0; zweef('Opgevangen in een condoom… je wurmt je er net uit!', r.x, r.y - 40, '#ff8a8a'); }
+          else if (Math.random() < 0.5) { r.vast = 1.5; d.vol = false; zweef(r.naam + ' ontwijkt net', r.x, r.y - 30, '#b9c3dd'); }
+          else { af(r); if (!S.gezien.condoom) { S.gezien.condoom = 1; info('Condoom', D.weetjes.condoom); } zweef(r.naam + ' zit in een condoom: af!', r.x, r.y - 30, '#ff8a8a'); }
         }
         if (d.soort === 'slijm' && dist < 40) r.v *= Math.pow(0.15, dt);
       }
     }
     S.dingen = S.dingen.filter(d => d.t < d.leef);
 
-    // kistjes en fructose
     for (const k of S.kistjes) {
       if (k.weg > 0) { k.weg -= dt; continue; }
-      for (const r of S.racers) if (!r.af && !r.item && Math.hypot(r.x - k.x, r.y - k.y) < 26) { geefItem(r); k.weg = 4; break; }
+      for (const r of S.racers) if (!r.af && !r.item && Math.hypot(r.x - k.x, r.y - k.y) < 28) { geefItem(r); k.weg = 4; break; }
     }
     for (const f of S.fructose) {
       if (f.weg > 0) { f.weg -= dt; continue; }
-      if (Math.hypot(ik.x - f.x, ik.y - f.y) < 26) { ik.energie = Math.min(100, ik.energie + 30); f.weg = 6; zweef('Fructose +30', ik.x, ik.y - 30, '#ffd23f'); }
+      if (Math.hypot(ik.x - f.x, ik.y - f.y) < 28) { ik.energie = Math.min(100, ik.energie + 30); f.weg = 6; zweef('Fructose +30', ik.x, ik.y - 30, '#ffd23f'); }
     }
 
     // witte bloedcellen in baarmoeder en eileiders
-    const nWbc = Math.round(4 * S.st.wbc);
-    if (S.wbc.length < nWbc && S.racers.some(r => !r.af && (r.pad !== 'P1') && PAD[r.pad][r.idx].zone !== 'vagina')) {
-      const bron = Math.random() < 0.6 ? pak(PAD.P2.filter(p => p.zone === 'baarmoeder')) : pak(PAD[pak(['PL', 'PR'])].slice(3));
-      const nb = { x: bron.x + rnd(-60, 60), y: bron.y + rnd(-40, 40), t: 0 };
+    const nWbc = Math.round(3 * S.st.wbc);
+    if (S.wbc.length < nWbc && S.racers.some(r => !r.af && r.pad !== 'P1' && (r.pad !== 'P2' || r.idx > MOND))) {
+      const bron = Math.random() < 0.6 ? pak(PAD.P2.filter((p, i) => p.zone === 'baarmoeder' && i > MOND + 12)) : pak(PAD[pak(['PL', 'PR'])].slice(4));
+      const nb = { x: bron.x + rnd(-40, 40), y: bron.y + rnd(-30, 30), t: 0 };
       if (Math.hypot(nb.x - ik.x, nb.y - ik.y) > 260) S.wbc.push(nb);
     }
     for (const b of S.wbc) {
       b.t += dt;
       let doel = null, bd = 380;
       for (const r of S.racers) { if (r.af) continue; const d = Math.hypot(r.x - b.x, r.y - b.y); if (d < bd) { bd = d; doel = r; } }
-      if (doel) { const a = Math.atan2(doel.y - b.y, doel.x - b.x); b.x += Math.cos(a) * 50 * dt; b.y += Math.sin(a) * 50 * dt; }
+      if (doel) { const a = Math.atan2(doel.y - b.y, doel.x - b.x); b.x += Math.cos(a) * 44 * dt; b.y += Math.sin(a) * 44 * dt; }
       for (const r of S.racers) {
         if (r.af || Math.hypot(r.x - b.x, r.y - b.y) > 30) continue;
         if (r.mens) {
@@ -237,24 +268,33 @@
           S.sterren.nooitWbc = false;
           if (r.energie < 12) return af(r, 'Een witte bloedcel heeft je opgeruimd.');
           r.energie = Math.max(0, r.energie - 30); r.onkw = 1.6; r.v = -170; zweef('Witte bloedcel! −30 energie', r.x, r.y - 34, '#ff8a8a');
-        } else if (Math.random() < 0.5) { af(r); zweef(r.naam + ' opgeruimd', r.x, r.y - 30, '#b9c3dd'); } else { r.v = -150; }
+        } else if (Math.random() < 0.3) { af(r); zweef(r.naam + ' opgeruimd', r.x, r.y - 30, '#b9c3dd'); } else r.v = -150;
       }
     }
 
-    // menigte in de vagina sterft door het zuur
+    // de menigte: sterft door het zuur, of blijft steken in het slijm van de baarmoedermond
+    const mond = PAD.P2[MOND], kansDoor = S.eicel ? 0.35 : 0.1;
     for (const m of S.menigte) {
-      if (m.dood) continue;
-      m.leef -= dt; if (m.leef <= 0) { m.dood = true; continue; }
-      m.hoek += rnd(-2, 2) * dt; m.x += Math.cos(m.hoek) * m.v * dt; m.y += Math.sin(m.hoek) * m.v * dt;
+      if (m.dood || m.vast) continue;
+      if (!m.door) {
+        m.leef -= dt; if (m.leef <= 0) { m.dood = true; continue; }
+        const a = Math.atan2(mond.y - m.y, mond.x - m.x); m.hoek += (a - m.hoek) * 0.6 * dt + rnd(-1.5, 1.5) * dt;
+        if (Math.hypot(mond.x - m.x, mond.y - m.y) < 34) { if (Math.random() < kansDoor) { m.door = true; m.idx = MOND; } else m.vast = true; }
+      } else {
+        m.idx = Math.min(PAD.P2.length - 1, m.idx + dt * 6); const p = PAD.P2[Math.floor(m.idx)];
+        m.hoek = Math.atan2(p.y - m.y, p.x - m.x) + rnd(-0.5, 0.5);
+        if (m.idx >= PAD.P2.length - 2) { m.leef -= dt * 0.3; if (m.leef <= 0) m.dood = true; }
+      }
+      m.x += Math.cos(m.hoek) * m.v * dt; m.y += Math.sin(m.hoek) * m.v * dt;
     }
 
     // eicel bereikt?
-    if (S.eicel) {
-      const e = laatste(S.eicel);
-      for (const r of S.racers) if (!r.af && r.pad === S.eicel && Math.hypot(r.x - e.x, r.y - e.y) < 46) return einde(r.mens ? 'win' : 'verloren', r);
+    if (S.eicel && !S.eicelReis) {
+      const e = S.eicelPos;
+      for (const r of S.racers) if (!r.af && r.pad === S.eicel && Math.hypot(r.x - e.x, r.y - e.y) < 50) return einde(r.mens ? 'win' : 'verloren', r);
     }
 
-    // zone en teksten
+    // zone-info
     const z = PAD[ik.pad][ik.idx].zone;
     if (z !== S.zone) {
       S.zone = z; const zz = D.zones[z];
@@ -262,22 +302,23 @@
       if (z === 'baarmoedermond') tip = (S.eicel ? 'Het slijm is dun: de eisprong is dichtbij!' : 'Het slijm is taai: er is nu waarschijnlijk geen eisprong.') + ' ' + zz.tip;
       info(zz.naam, zz.weetje, tip);
     }
-    if (ik.pad === 'PL' || ik.pad === 'PR') {
-      if (ik.pad !== S.eicel && ik.idx > PAD[ik.pad].length - 12 && !S.gezien[ik.pad]) { S.gezien[ik.pad] = 1; zweef(D.weetjes.geenEicel, ik.x, ik.y - 44, '#ffe14d'); }
-    }
-    S.tekst.forEach(t => { t.t -= dt; t.y -= 22 * dt; }); S.tekst = S.tekst.filter(t => t.t > 0);
-    if (S.splash) { S.splash.t -= dt; if (S.splash.t <= 0) S.splash = null; }
+    if ((ik.pad === 'PL' || ik.pad === 'PR') && ik.pad !== S.eicel && ik.idx > PAD[ik.pad].length - 12 && !S.gezien[ik.pad]) { S.gezien[ik.pad] = 1; zweef(D.weetjes.geenEicel, ik.x, ik.y - 44, '#ffe14d'); }
   }
 
   function beweeg(r, dt) {
-    if (r.af) return;
-    r.vast = Math.max(0, r.vast - dt); r.kramp = Math.max(0, r.kramp - dt); r.sprint = Math.max(0, r.sprint - dt);
-    r.onkw = Math.max(0, r.onkw - dt); r.staart = Math.max(0, r.staart - dt * 3);
+    if (r.af || r.wacht) return;
+    r.vast = Math.max(0, r.vast - dt); r.kramp = Math.max(0, r.kramp - dt); r.sprint = Math.max(0, r.sprint - dt); r.onkw = Math.max(0, r.onkw - dt);
     if (r.vast > 0) { r.v = 0; return; }
     r.v -= r.v * 1.15 * dt;
     const zone = PAD[r.pad][r.idx].zone;
-    if (zone === 'baarmoedermond' && !S.eicel) r.v = Math.min(r.v, 95);          // taai slijm
-    if (zone === 'vagina' && r.mens) r.energie = Math.max(0, r.energie - 2.5 * dt);    // zuur
+    if (zone === 'baarmoedermond') {
+      if (!S.eicel) r.v = Math.min(r.v, 95);   // taai slijm
+      if (!r.mens && !r.mondGezien) {           // een deel komt niet voorbij de baarmoedermond
+        r.mondGezien = true;
+        if (S.slijmAf < 2 && Math.random() < (S.eicel ? 0.12 : 0.35)) { S.slijmAf++; af(r); zweef(r.naam + ' ' + D.weetjes.slijm, r.x, r.y - 30, '#e9f0c8'); return; }
+      }
+    }
+    if (zone === 'vagina' && r.mens) r.energie = Math.max(0, r.energie - 2.5 * dt);
     if ((r.pad === 'PL' || r.pad === 'PR') && r.mens && !S.eicel) r.energie = Math.max(0, r.energie - 0.8 * dt);
     r.x += Math.cos(r.hoek) * r.v * dt; r.y += Math.sin(r.hoek) * r.v * dt;
     volg(r);
@@ -285,16 +326,17 @@
 
   /* De andere zaadcellen volgen het pad, tikken in een eigen ritme en kiezen bij de splitsing een eileider. */
   function denk(r, dt) {
-    let pad = PAD[r.pad], doelIdx = r.terug ? r.idx - 6 : r.idx + 7;
+    const pad = PAD[r.pad];
+    let doelIdx = r.terug ? r.idx - 6 : r.idx + 7;
     if (r.pad === 'P2' && r.idx > pad.length - 10) {
       if (!r.kant) r.kant = S.eicel ? (Math.random() < 0.6 ? S.eicel : (S.eicel === 'PL' ? 'PR' : 'PL')) : pak(['PL', 'PR']);
       if (r.terug) { r.terug = false; r.kant = r.kant === 'PL' ? 'PR' : 'PL'; }
-      const t = PAD[r.kant][4]; return stuurNaar(r, t.x, t.y, dt);
+      const t = PAD[r.kant][6]; return stuurNaar(r, t.x, t.y, dt);
     }
-    if ((r.pad === 'PL' || r.pad === 'PR')) {
-      if (r.pad !== S.eicel && r.idx > pad.length - 6 && S.eicel) r.terug = true;
-      if (!S.eicel && r.idx > pad.length - 8) doelIdx = r.idx;   // wachten bij het eind
-      if (r.terug && r.idx <= 2) { const e = laatste('P2'); return stuurNaar(r, e.x, e.y + 30, dt); }
+    if (r.pad === 'PL' || r.pad === 'PR') {
+      if (S.eicel && r.pad !== S.eicel && r.idx > pad.length - 6) r.terug = true;
+      if (!S.eicel && r.idx > pad.length - 8) doelIdx = r.idx;
+      if (r.terug && r.idx <= 3) { const e = laatste('P2'); return stuurNaar(r, e.x, e.y + 40, dt); }
     }
     doelIdx = Math.max(0, Math.min(pad.length - 1, doelIdx));
     stuurNaar(r, pad[doelIdx].x, pad[doelIdx].y, dt);
@@ -306,115 +348,151 @@
   }
   /* Hulp voor de speler: volgt het pad. Bij de splitsing kies jij met ◀ of ▶ (anders kiest het toeval). */
   function autoStuur(r, dt) {
-    let pad = PAD[r.pad], t;
+    const pad = PAD[r.pad]; let t;
     if (r.pad === 'P2' && r.idx > PAD.P2.length - 30 && !S.kantKeuze && !S.kantGevraagd) {
       S.kantGevraagd = true; zweef('Kies een eileider: ◀ links of rechts ▶', r.x, r.y - 50, '#ffe14d');
     }
-    if (r.pad === 'P2' && r.idx > pad.length - 10) {
-      if (!S.kantKeuze) S.kantKeuze = pak(['PL', 'PR']);
-      t = PAD[S.kantKeuze][4];
-    } else if ((r.pad === 'PL' || r.pad === 'PR') && S.eicel && r.pad !== S.eicel && r.idx > pad.length - 6) { S.autoTerug = true; t = pad[Math.max(0, r.idx - 6)]; }
+    if (r.pad === 'P2' && r.idx > pad.length - 10) { if (!S.kantKeuze) S.kantKeuze = pak(['PL', 'PR']); t = PAD[S.kantKeuze][6]; }
+    else if ((r.pad === 'PL' || r.pad === 'PR') && S.eicel && r.pad !== S.eicel && r.idx > pad.length - 6) { S.autoTerug = true; t = pad[Math.max(0, r.idx - 6)]; }
     else if ((r.pad === 'PL' || r.pad === 'PR') && S.autoTerug) {
-      if (r.idx <= 2) { S.autoTerug = false; S.kantKeuze = r.pad === 'PL' ? 'PR' : 'PL'; const e = laatste('P2'); t = { x: e.x, y: e.y + 30 }; }
+      if (r.idx <= 3) { S.autoTerug = false; S.kantKeuze = r.pad === 'PL' ? 'PR' : 'PL'; const e = laatste('P2'); t = { x: e.x, y: e.y + 40 }; }
       else t = pad[Math.max(0, r.idx - 6)];
     } else t = pad[Math.min(pad.length - 1, r.idx + 7)];
-    const doel = Math.atan2(t.y - r.y, t.x - r.x);
-    let dh = doel - r.hoek; while (dh > Math.PI) dh -= 2 * Math.PI; while (dh < -Math.PI) dh += 2 * Math.PI;
-    r.hoek += Math.max(-1, Math.min(1, dh * 4)) * 3.4 * dt;
+    r.hoek += Math.max(-1, Math.min(1, hoekNaar(r, t.x, t.y) * 4)) * 3.4 * dt;
   }
-
   function stuurNaar(r, x, y, dt) {
-    const doel = Math.atan2(y - r.y, x - r.x);
-    let dh = doel - r.hoek; while (dh > Math.PI) dh -= 2 * Math.PI; while (dh < -Math.PI) dh += 2 * Math.PI;
+    const dh = hoekNaar(r, x, y);
     r.hoek += Math.max(-1, Math.min(1, dh * 4)) * 3.6 * dt;
     if (S.t - r.laatsteSlag > 0.45 / r.skill + rnd(-0.04, 0.04) && Math.abs(dh) < 1.2) { r.laatsteSlag = S.t - 0.45; slag(r); }
   }
 
   /* ---------- tekenen ---------- */
+  const P = (x, y, dx) => [(x + (dx || 0)) * K, y * K];
+  function ellips(x, y, rx, ry, rot, vul, rand, dx) {
+    const [a, b] = P(x, y, dx); g.beginPath(); g.ellipse(a, b, rx * K, ry * K, rot || 0, 0, 7);
+    g.fillStyle = vul; g.fill(); if (rand) { g.strokeStyle = rand; g.lineWidth = 6; g.stroke(); }
+  }
+  function label(tekst, x, y, dx) {
+    const [a, b] = P(x, y, dx);
+    g.font = '700 26px "Share Tech Mono", monospace'; g.textAlign = 'center';
+    g.lineWidth = 6; g.strokeStyle = 'rgba(255,255,255,.75)'; g.strokeText(tekst, a, b); g.fillStyle = '#3a2418'; g.fillText(tekst, a, b);
+  }
+  function lijn(punten, breed, kleur, dx) {
+    g.beginPath(); punten.forEach((p, i) => { const [a, b] = P(p[0], p[1], dx); i ? g.lineTo(a, b) : g.moveTo(a, b); });
+    g.strokeStyle = kleur; g.lineWidth = breed; g.lineCap = 'round'; g.lineJoin = 'round'; g.stroke();
+  }
+  /* De organen rond het parcours, naar de platen uit Voortplanting. */
+  function tekenOrganen() {
+    // man (zijaanzicht, penis naar links)
+    lijn([[1060, 640], [1085, 820], [1060, 1000], [1010, 1200], [960, 1380]], 120, '#a77f68');
+    label('endeldarm', 1150, 1160);
+    ellips(450, 1065, 55, 112, -0.45, '#fff1cf', '#c9a66e'); label('schaambeen', 360, 940);
+    ellips(765, 840, 185, 160, 0, '#f6d56b', '#c9962e'); label('blaas', 765, 850);
+    lijn([[775, 990], [775, 1180]], 34, '#e8cf63');
+    ellips(1006, 950, 32, 72, -0.35, '#eaa57c', '#a8653f'); label('zaadblaasje', 1120, 930);
+    ellips(780, 1122, 100, 76, 0, '#c79bd3', '#7d4f8c'); label('prostaat', 700, 1060);
+    ellips(762, 1625, 175, 180, 0, '#e3ad8a', '#a0603e'); label('balzak', 1000, 1760);
+    ellips(745, 1615, 92, 118, 0.15, '#dcd6f2', '#7d72b8'); label('teelbal', 700, 1625);
+    lijn(D.penis, 110 * K, '#efc6a4'); lijn(D.penis, 92 * K, '#f3d2b6');
+    lijn(D.penis.slice(1, -1).map(p => [p[0] + 10, p[1] - 22]), 40 * K, '#b8304a');
+    lijn(D.penis, 22 * K, '#e8cf63');
+    ellips(70, 1060, 62, 52, -0.4, '#d98aa0', '#9c4f66'); label('eikel', 70, 975); label('penis', 420, 1300);
+    // vrouw (vooraanzicht)
+    ellips(555, 1110, 200, 190, 0, '#eaa5b0', '#b04a62', DX);
+    g.fillStyle = '#eaa5b0'; { const [a, b] = P(455, 1250, DX); g.fillRect(a, b, 200 * K, 260 * K); }
+    { const [a, b] = P(430, 1470, DX); g.fillRect(a, b, 250 * K, 330 * K); }
+    label('baarmoeder', 800, 1110, DX); label('baarmoedermond', 800, 1420, DX); label('vagina', 760, 1640, DX);
+    ellips(185, 1180, 92, 62, 0.1, '#f1cfac', '#b07a4f', DX); ellips(925, 1180, 92, 62, -0.1, '#f1cfac', '#b07a4f', DX);
+    label('eierstok', 185, 1290, DX); label('eierstok', 925, 1290, DX);
+    for (const [x, y] of [[76, 1100], [1034, 1100]]) for (let i = -2; i <= 2; i++) lijn([[x, y], [x + i * 14, y + 45]], 16, '#de8fa0', DX);
+  }
+
   function teken() {
     const ik = S.ik;
-    S.cam.x += (ik.x - S.cam.x) * 0.2; S.cam.y += (ik.y - S.cam.y) * 0.2;
-    const ox = W / 2 - S.cam.x, oy = H / 2 + 30 - S.cam.y;
-    const zone = D.zones[PAD[ik.pad][ik.idx].zone];
-    g.fillStyle = zone.wand; g.fillRect(0, 0, W, H);
-    g.save(); g.translate(ox, oy);
-    const zicht = p => p.x + ox > -260 && p.x + ox < W + 260 && p.y + oy > -260 && p.y + oy < H + 260;
-    // wanden en holte
+    let fx = ik.x, fy = ik.y;
+    if (S.lozing) { const r = S.racers.filter(q => !q.af).sort((a, b) => a.rang - b.rang)[0] || ik; fx = r.x; fy = r.y; }
+    S.cam.x += (fx - S.cam.x) * (S.lozing ? 0.35 : 0.2); S.cam.y += (fy - S.cam.y) * (S.lozing ? 0.35 : 0.2);
+    g.setTransform(1, 0, 0, 1, 0, 0);
+    g.fillStyle = '#f0cfa8'; g.fillRect(0, 0, W, H);
+    g.setTransform(ZOOM, 0, 0, ZOOM, W / 2 - S.cam.x * ZOOM, H / 2 + 30 - S.cam.y * ZOOM);
+    const zicht = p => Math.abs(p.x - S.cam.x) < W / ZOOM / 2 + 300 && Math.abs(p.y - S.cam.y) < H / ZOOM / 2 + 300;
+    tekenOrganen();
+    // buizen: gekleurde wand per orgaan, donkere holte en namen langs de wand
     for (const naam of ['P1', 'P2', 'PL', 'PR']) {
       const pad = PAD[naam];
-      for (const p of pad) if (zicht(p)) { g.fillStyle = 'rgba(255,255,255,.22)'; g.beginPath(); g.arc(p.x, p.y, p.w + 5, 0, 7); g.fill(); }
-      for (const p of pad) if (zicht(p)) { g.fillStyle = D.zones[p.zone].kleur; g.beginPath(); g.arc(p.x, p.y, p.w, 0, 7); g.fill(); }
+      for (const p of pad) if (zicht(p)) { g.fillStyle = D.zones[p.zone].wand; g.beginPath(); g.arc(p.x, p.y, p.w + 12, 0, 7); g.fill(); }
+      for (const p of pad) if (zicht(p)) { g.fillStyle = D.zones[p.zone].holte; g.beginPath(); g.arc(p.x, p.y, p.w, 0, 7); g.fill(); }
+      g.font = '700 15px "Share Tech Mono", monospace'; g.textAlign = 'center';
+      for (let i = 12; i < pad.length - 2; i += 28) {
+        const p = pad[i]; if (!zicht(p)) continue;
+        const q = pad[i + 1], a = Math.atan2(q.y - p.y, q.x - p.x), nx = -Math.sin(a), ny = Math.cos(a);
+        g.save(); g.translate(p.x + nx * (p.w + 24), p.y + ny * (p.w + 24)); g.rotate(Math.abs(a) > Math.PI / 2 ? a + Math.PI : a);
+        g.fillStyle = 'rgba(40,20,20,.75)'; g.fillText(D.zones[p.zone].naam.toLowerCase(), 0, 5); g.restore();
+      }
     }
-    // slijm bij de baarmoedermond
     PAD.P2.forEach((p, i) => {
       if (p.zone !== 'baarmoedermond' || !zicht(p)) return;
-      g.strokeStyle = S.eicel ? 'rgba(220,240,255,.25)' : 'rgba(230,240,200,.6)'; g.lineWidth = S.eicel ? 1.5 : 4;
-      for (let k = 0; k < (S.eicel ? 2 : 5); k++) { g.beginPath(); g.moveTo(p.x - p.w, p.y + k * 4); g.quadraticCurveTo(p.x, p.y + 10 + k * 3 + Math.sin(S.t + i) * 4, p.x + p.w, p.y + k * 4); g.stroke(); }
+      g.strokeStyle = S.eicel ? 'rgba(220,240,255,.3)' : 'rgba(235,245,205,.7)'; g.lineWidth = S.eicel ? 1.5 : 4;
+      for (let k = 0; k < (S.eicel ? 2 : 5); k++) { g.beginPath(); g.moveTo(p.x - p.w, p.y + k * 4); g.quadraticCurveTo(p.x, p.y + 8 + k * 3 + Math.sin(S.t + i) * 3, p.x + p.w, p.y + k * 4); g.stroke(); }
     });
-    // eicel
-    if (S.eicel) {
-      const e = laatste(S.eicel), puls = RUSTIG_BEELD ? 0 : Math.sin(S.t * 2) * 2;
-      g.fillStyle = 'rgba(255,240,200,.35)'; g.beginPath(); g.arc(e.x, e.y, 44 + puls, 0, 7); g.fill();
-      g.fillStyle = '#fff4d6'; g.beginPath(); g.arc(e.x, e.y, 34, 0, 7); g.fill();
-      g.fillStyle = '#e8b04a'; g.beginPath(); g.arc(e.x + 6, e.y - 4, 10, 0, 7); g.fill();
+    if (S.eicel && S.eicelPos) {
+      const e = S.eicelPos, puls = RUSTIG_BEELD ? 0 : Math.sin(S.t * 2) * 2;
+      g.fillStyle = 'rgba(255,240,200,.4)'; g.beginPath(); g.arc(e.x, e.y, 46 + puls, 0, 7); g.fill();
+      g.fillStyle = '#fff4d6'; g.beginPath(); g.arc(e.x, e.y, 36, 0, 7); g.fill();
+      g.fillStyle = '#e8b04a'; g.beginPath(); g.arc(e.x + 6, e.y - 4, 11, 0, 7); g.fill();
     }
-    // labels van de eileiders
-    g.font = '13px "Share Tech Mono", monospace'; g.textAlign = 'center'; g.fillStyle = 'rgba(255,255,255,.7)';
-    ['PL', 'PR'].forEach(k => { const p = PAD[k][6]; if (zicht(p)) g.fillText(k === 'PL' ? 'linker eileider' : 'rechter eileider', p.x, p.y - p.w - 8); });
-    // fructose en kistjes
-    for (const f of S.fructose) if (f.weg <= 0 && zicht(f)) { g.fillStyle = '#ffd23f'; zeshoek(f.x, f.y, 9); g.fillStyle = '#12040a'; g.font = '10px "Share Tech Mono", monospace'; g.fillText('F', f.x, f.y + 4); }
+    g.textAlign = 'center';
+    for (const f of S.fructose) if (f.weg <= 0 && zicht(f)) { g.fillStyle = '#ffd23f'; zeshoek(f.x, f.y, 10); g.fillStyle = '#12040a'; g.font = '700 11px "Share Tech Mono", monospace'; g.fillText('F', f.x, f.y + 4); }
     for (const k of S.kistjes) if (k.weg <= 0 && zicht(k)) {
-      g.fillStyle = 'rgba(255,225,77,.25)'; g.beginPath(); g.arc(k.x, k.y, 15, 0, 7); g.fill();
-      g.strokeStyle = '#ffe14d'; g.lineWidth = 2; g.stroke();
-      g.fillStyle = '#ffe14d'; g.font = '14px "Press Start 2P", monospace'; g.fillText('?', k.x + 1, k.y + 7);
+      g.fillStyle = 'rgba(255,225,77,.3)'; g.beginPath(); g.arc(k.x, k.y, 16, 0, 7); g.fill();
+      g.strokeStyle = '#ffe14d'; g.lineWidth = 2.5; g.stroke();
+      g.fillStyle = '#ffe14d'; g.font = '15px "Press Start 2P", monospace'; g.fillText('?', k.x + 1, k.y + 7);
     }
-    // dingen
     for (const d of S.dingen) {
       if (d.soort === 'condoom') {
-        g.strokeStyle = d.vol ? '#ff8a8a' : '#e9e3ff'; g.lineWidth = 3; g.fillStyle = 'rgba(233,227,255,.25)';
-        g.beginPath(); g.arc(d.x, d.y, 14, 0, 7); g.fill(); g.stroke();
-        g.beginPath(); g.arc(d.x, d.y, 6, 0, 7); g.stroke();
-      } else { g.fillStyle = 'rgba(200,230,140,.45)'; g.beginPath(); g.ellipse(d.x, d.y, 40, 28, 0, 0, 7); g.fill(); }
+        g.strokeStyle = d.vol ? '#ff8a8a' : '#e9e3ff'; g.lineWidth = 3; g.fillStyle = 'rgba(233,227,255,.3)';
+        g.beginPath(); g.arc(d.x, d.y, 15, 0, 7); g.fill(); g.stroke(); g.beginPath(); g.arc(d.x, d.y, 6, 0, 7); g.stroke();
+      } else { g.fillStyle = 'rgba(200,230,140,.5)'; g.beginPath(); g.ellipse(d.x, d.y, 40, 28, 0, 0, 7); g.fill(); }
     }
-    // menigte
-    for (const m of S.menigte) if (zicht(m)) tekenZaadcel(m.x, m.y, m.hoek, m.dood ? '#6f6a80' : 'rgba(255,255,255,.55)', 0.5, m.dood ? 0 : S.t * 6 + m.x);
-    // witte bloedcellen
+    for (const m of S.menigte) if (zicht(m)) tekenZaadcel(m.x, m.y, m.hoek, m.dood ? '#7d7690' : m.vast ? 'rgba(235,245,205,.8)' : 'rgba(255,255,255,.6)', 0.55, m.dood || m.vast ? 0 : S.t * 6 + m.x);
     for (const b of S.wbc) if (zicht(b)) {
-      g.fillStyle = 'rgba(240,240,255,.9)'; g.beginPath();
+      g.fillStyle = 'rgba(245,245,255,.95)'; g.beginPath();
       for (let i = 0; i <= 12; i++) { const a = i / 12 * Math.PI * 2, rr = 26 + Math.sin(a * 3 + b.t * 3) * 4; i ? g.lineTo(b.x + Math.cos(a) * rr, b.y + Math.sin(a) * rr) : g.moveTo(b.x + rr, b.y); }
       g.fill(); g.fillStyle = '#9a8fd6'; g.beginPath(); g.arc(b.x - 4, b.y - 2, 9, 0, 7); g.fill();
     }
-    // racers
     for (const r of S.racers) {
       if (r.af) continue;
       if (r.mens && r.onkw > 0 && !RUSTIG_BEELD && ((r.onkw * 8) | 0) % 2) g.globalAlpha = 0.5;
-      tekenZaadcel(r.x, r.y, r.hoek, r.kleur, 1, S.t * (6 + r.v / 30) + r.id);
+      tekenZaadcel(r.x, r.y, r.hoek, r.kleur, 1, S.t * (6 + r.v / 30) + r.id, true);
       g.globalAlpha = 1;
-      if (r.mens && !inst.autoZwem) {
-        // ritmering: groen = goed moment voor de volgende slag
-        const dt = S.t - r.laatsteSlag, goed = dt >= 0.3 && dt <= 0.62;
-        g.strokeStyle = r.kramp > 0 ? '#ff8a8a' : goed ? '#5dff8f' : 'rgba(255,255,255,.35)'; g.lineWidth = 3;
-        g.beginPath(); g.arc(r.x, r.y, 22, -Math.PI / 2, -Math.PI / 2 + Math.min(1, dt / 0.62) * Math.PI * 2); g.stroke();
-      } else { g.fillStyle = r.kleur; g.font = '11px "Share Tech Mono", monospace'; g.fillText(r.naam, r.x, r.y - 18); }
+      if (r.mens) {
+        g.strokeStyle = '#fff'; g.lineWidth = 2; g.beginPath(); g.arc(r.x, r.y, 26, 0, 7); g.stroke();
+        if (!inst.autoZwem && !S.lozing) {
+          const dt = S.t - r.laatsteSlag, goed = dt >= 0.3 && dt <= 0.62;
+          g.strokeStyle = r.kramp > 0 ? '#ff4a4a' : goed ? '#18c45a' : 'rgba(255,255,255,.4)'; g.lineWidth = 4;
+          g.beginPath(); g.arc(r.x, r.y, 32, -Math.PI / 2, -Math.PI / 2 + Math.min(1, dt / 0.62) * Math.PI * 2); g.stroke();
+        }
+      } else if (!S.lozing) { g.font = '700 13px "Share Tech Mono", monospace'; g.lineWidth = 4; g.strokeStyle = 'rgba(0,0,0,.6)'; g.strokeText(r.naam, r.x, r.y - 20); g.fillStyle = r.kleur; g.fillText(r.naam, r.x, r.y - 20); }
     }
-    g.font = '15px "Share Tech Mono", monospace';
-    for (const t of S.tekst) { g.globalAlpha = Math.min(1, t.t); g.fillStyle = t.kleur; g.fillText(t.tekst, t.x, t.y); }
+    g.font = '700 17px "Share Tech Mono", monospace';
+    for (const t of S.tekst) { g.globalAlpha = Math.min(1, t.t); g.lineWidth = 5; g.strokeStyle = 'rgba(7,6,15,.85)'; g.strokeText(t.tekst, t.x, t.y); g.fillStyle = t.kleur; g.fillText(t.tekst, t.x, t.y); }
     g.globalAlpha = 1;
-    g.restore();
+    g.setTransform(1, 0, 0, 1, 0, 0);
     tekenBalk(); tekenKaart();
     if (S.splash) {
       g.globalAlpha = Math.min(1, S.splash.t); g.textAlign = 'center'; g.font = '30px "Press Start 2P", monospace';
-      g.lineWidth = 6; g.strokeStyle = '#07060f'; g.strokeText(S.splash.tekst, W / 2, 140); g.fillStyle = '#ff4fd8'; g.fillText(S.splash.tekst, W / 2, 140);
+      g.lineWidth = 7; g.strokeStyle = '#07060f'; g.strokeText(S.splash.tekst, W / 2, 140); g.fillStyle = '#ff4fd8'; g.fillText(S.splash.tekst, W / 2, 140);
       g.globalAlpha = 1;
     }
   }
   function zeshoek(x, y, r) { g.beginPath(); for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3; g.lineTo(x + r * Math.cos(a), y + r * Math.sin(a)); } g.closePath(); g.fill(); }
-  function tekenZaadcel(x, y, hoek, kleur, schaal, fase) {
+  function tekenZaadcel(x, y, hoek, kleur, schaal, f, rand) {
     g.save(); g.translate(x, y); g.rotate(hoek); g.scale(schaal, schaal);
     g.strokeStyle = kleur; g.lineWidth = 2.5; g.beginPath(); g.moveTo(-8, 0);
-    for (let i = 1; i <= 10; i++) g.lineTo(-8 - i * 4, Math.sin(fase - i * 0.8) * (2 + i * 0.6));
+    for (let i = 1; i <= 10; i++) g.lineTo(-8 - i * 4, Math.sin(f - i * 0.8) * (2 + i * 0.6));
     g.stroke();
     g.fillStyle = kleur; g.beginPath(); g.ellipse(0, 0, 10, 7, 0, 0, 7); g.fill();
+    if (rand) { g.strokeStyle = 'rgba(0,0,0,.5)'; g.lineWidth = 1.5; g.stroke(); }
     g.fillStyle = 'rgba(0,0,0,.25)'; g.beginPath(); g.ellipse(4, 0, 4, 4, 0, 0, 7); g.fill();
     g.restore();
   }
@@ -424,31 +502,32 @@
   }
   function tekenBalk() {
     const ik = S.ik;
-    g.fillStyle = 'rgba(7,6,15,.86)'; g.fillRect(0, 0, W, 46);
+    g.fillStyle = 'rgba(7,6,15,.88)'; g.fillRect(0, 0, W, 46);
     g.textAlign = 'left'; g.font = '12px "Press Start 2P", monospace'; g.fillStyle = '#ffe14d';
-    g.fillText(D.zones[PAD[ik.pad][ik.idx].zone].naam.toUpperCase(), 12, 28);
+    g.fillText(S.lozing ? 'PENIS' : D.zones[PAD[ik.pad][ik.idx].zone].naam.toUpperCase(), 12, 28);
     const [p, n] = plek();
-    g.fillStyle = '#fff'; g.fillText('PLEK ' + p + '/' + n, 360, 28);
-    g.fillStyle = '#b9c3dd'; g.font = '13px "Share Tech Mono", monospace'; g.fillText('energie', 500, 27);
-    g.fillStyle = '#3a3160'; g.fillRect(570, 16, 140, 14);
-    g.fillStyle = ik.energie > 30 ? '#ffd23f' : '#ff6b6b'; g.fillRect(570, 16, 140 * ik.energie / 100, 14);
-    g.fillStyle = '#ecf3ff'; g.font = '13px "Share Tech Mono", monospace';
-    g.fillText('voorwerp: ' + (ik.item ? ITEMNAAM[ik.item] : '–'), 572, 42);
+    g.fillStyle = '#fff'; g.fillText('PLEK ' + p + '/' + n, 330, 28);
+    g.fillStyle = '#b9c3dd'; g.font = '13px "Share Tech Mono", monospace'; g.fillText('energie', 480, 27);
+    g.fillStyle = '#3a3160'; g.fillRect(550, 16, 140, 14);
+    g.fillStyle = ik.energie > 30 ? '#ffd23f' : '#ff6b6b'; g.fillRect(550, 16, 140 * ik.energie / 100, 14);
+    g.fillStyle = '#ecf3ff'; g.fillText('voorwerp: ' + (ik.item ? ITEMNAAM[ik.item] : '–'), 552, 42);
     if (S.wachtStart && !S.eicel) { g.fillStyle = '#ff9b3d'; g.fillText('wachten op eisprong… ' + Math.round(S.t - S.wachtStart) + ' s', 12, 42); }
   }
   function tekenKaart() {
     const kx = W - 196, ky = 54, kw = 186, kh = 110;
-    g.fillStyle = 'rgba(7,6,15,.7)'; g.fillRect(kx, ky, kw, kh);
-    const delen = [[['P1'], kx + 4, 86], [['P2', 'PL', 'PR'], kx + 96, 86]];
+    g.fillStyle = 'rgba(7,6,15,.75)'; g.fillRect(kx, ky, kw, kh);
+    const delen = [[['P1', 'PEN'], kx + 2, 92], [['P2', 'PL', 'PR'], kx + 96, 88]];
+    const pd = n => n === 'PEN' ? PENIS : PAD[n];
     for (const [paden, x0, bw] of delen) {
       let x1 = 1e9, x2 = -1e9, y1 = 1e9, y2 = -1e9;
-      paden.forEach(n => PAD[n].forEach(p => { x1 = Math.min(x1, p.x); x2 = Math.max(x2, p.x); y1 = Math.min(y1, p.y); y2 = Math.max(y2, p.y); }));
+      paden.forEach(n => pd(n).forEach(p => { x1 = Math.min(x1, p.x); x2 = Math.max(x2, p.x); y1 = Math.min(y1, p.y); y2 = Math.max(y2, p.y); }));
       const s = Math.min((bw - 8) / (x2 - x1), (kh - 10) / (y2 - y1));
       const tx = x => x0 + 4 + (x - x1) * s, ty = y => ky + 5 + (y - y1) * s;
-      g.strokeStyle = 'rgba(255,255,255,.4)'; g.lineWidth = 3;
-      paden.forEach(n => { g.beginPath(); PAD[n].forEach((p, i) => i ? g.lineTo(tx(p.x), ty(p.y)) : g.moveTo(tx(p.x), ty(p.y))); g.stroke(); });
+      g.lineWidth = 3;
+      paden.forEach(n => { g.strokeStyle = n === 'PEN' ? 'rgba(232,207,99,.6)' : 'rgba(255,255,255,.45)'; g.beginPath(); pd(n).forEach((p, i) => i ? g.lineTo(tx(p.x), ty(p.y)) : g.moveTo(tx(p.x), ty(p.y))); g.stroke(); });
       for (const r of S.racers) {
-        if (r.af || !paden.includes(r.pad)) continue;
+        if (r.af) continue;
+        if (!(S.lozing ? paden.includes('PEN') : paden.includes(r.pad))) continue;
         g.fillStyle = r.kleur; g.beginPath(); g.arc(tx(r.x), ty(r.y), r.mens ? 4 : 2.5, 0, 7); g.fill();
       }
     }
@@ -459,7 +538,7 @@
   function lus(nu) {
     const dt = Math.min(0.05, (nu - vorige) / 1000 || 0); vorige = nu;
     if (fase === 'spel' && !SH.draaiActief()) update(dt);
-    if (S) teken(); else { g.fillStyle = '#2a0f22'; g.fillRect(0, 0, W, H); }
+    if (S) teken(); else { g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#2a0f22'; g.fillRect(0, 0, W, H); }
     requestAnimationFrame(lus);
   }
   const schermen = ['menu', 'pauze', 'vraag', 'eind'];
@@ -525,7 +604,7 @@
     $('eindTekst').textContent = tekst;
     $('eindOpname').textContent = soort === 'win'
       ? 'Sterren: eicel als eerste bereikt' + (S.sterren.nooitWbc ? ' · nooit geraakt door een witte bloedcel' : '') + (S.sterren.goedeKant !== false ? ' · meteen de goede eileider' : '') + '.'
-      : 'Tip: tik in een rustig ritme (groene ring) en kijk bij de baarmoedermond naar het slijm.';
+      : 'Tip: kijk bij de baarmoedermond naar het slijm, en ontwijk de witte bloedcellen.';
     S.eindScore = score;
     if (soort === 'win' && sterren > SH.lees('degroterace_sterren', 0)) SH.bewaar('degroterace_sterren', sterren);
     $('eindRecord').hidden = !(soort === 'win' && SH.isRecord('de-grote-race', score));
@@ -534,7 +613,6 @@
   }
 
   /* ---------- invoer ---------- */
-  let knopStuur = 0;
   addEventListener('keydown', e => {
     if (e.target === $('letters')) return;
     const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
@@ -550,10 +628,9 @@
   addEventListener('blur', () => { Object.keys(toetsen).forEach(k => toetsen[k] = false); if (fase === 'spel') pauze(); });
   document.addEventListener('visibilitychange', () => { if (document.hidden && fase === 'spel') pauze(); });
 
-  // Tikken op het speelveld: zweepslag en sturen naar je vinger.
   function naarWereld(e) {
     const r = c.getBoundingClientRect(), sx = (e.clientX - r.left) * W / r.width, sy = (e.clientY - r.top) * H / r.height;
-    return { x: sx - W / 2 + S.cam.x, y: sy - (H / 2 + 30) + S.cam.y };
+    return { x: (sx - W / 2) / ZOOM + S.cam.x, y: (sy - (H / 2 + 30)) / ZOOM + S.cam.y };
   }
   c.addEventListener('pointerdown', e => { if (fase !== 'spel') return; c.setPointerCapture(e.pointerId); aanraak = naarWereld(e); if (!inst.autoZwem) slag(S.ik); });
   c.addEventListener('pointermove', e => { if (aanraak) aanraak = naarWereld(e); });
@@ -563,7 +640,7 @@
     ['pointerup', 'pointerleave', 'pointercancel'].forEach(n => b.addEventListener(n, () => { knopStuur = 0; }));
   });
   $('knopSlag').addEventListener('pointerdown', e => { e.preventDefault(); if (fase === 'spel') slag(S.ik); });
-  $('knopSlag').addEventListener('keydown', e => { if ((e.key === 'Enter') && fase === 'spel') slag(S.ik); });
+  $('knopSlag').addEventListener('keydown', e => { if (e.key === 'Enter' && fase === 'spel') slag(S.ik); });
   $('knopItem').onclick = () => { if (fase === 'spel') gebruik(S.ik); };
   $('knopPauze').onclick = pauze;
   $('verder').onclick = pauze;
@@ -576,13 +653,7 @@
   $('autoStuur').onchange = e => { inst.autoStuur = e.target.checked; SH.bewaar(OPSLAG, inst); };
   document.querySelectorAll('[data-stand]').forEach(b => b.onclick = () => { inst.stand = b.dataset.stand; SH.bewaar(OPSLAG, inst); vulMenu(); });
 
-  function pas() {
-    const klein = matchMedia('(max-height: 500px)').matches;
-    const bh = klein ? 0 : ($('bediening').offsetHeight || 60) + ($('info').offsetHeight || 70);
-    const bw = document.documentElement.clientWidth || innerWidth, hh = document.documentElement.clientHeight || innerHeight;
-    const s = Math.min(bw / W, (hh - bh - 8) / H);
-    c.style.width = Math.floor(W * s) + 'px'; c.style.height = Math.floor(H * s) + 'px';
-  }
+  function pas() { SH.pasAan(c, W, H, $('info'), $('bediening')); }
   addEventListener('resize', pas); addEventListener('load', pas); addEventListener('orientationchange', () => setTimeout(pas, 200));
   SH.draaiScherm();
   pas(); vulMenu(); toon('menu');

@@ -1,60 +1,78 @@
-/* De Grote Race — parcours, zones en weetjes. Tekst op taalniveau B1.
-   Het parcours bestaat uit twee delen: het lichaam van de man (bijbal → urinebuis) en het lichaam van de vrouw
-   (vagina → eileiders). De punten zijn ruwe steunpunten; het spel maakt er vloeiende bochten van.
-   p: [x, y, halve breedte, zone] */
+/* De Grote Race — parcours, organen en weetjes. Tekst op taalniveau B1.
+   Alle coördinaten zijn in "plaatcoördinaten": ze volgen de doorsnede van de man (zijaanzicht, penis naar links)
+   en het vooraanzicht van de vrouw uit het onderdeel Voortplanting. Het spel vergroot ze met SCHAAL.
+   Steunpunt: [x, y, halve breedte in de wereld (px), zone]. */
 window.GR = {
+  SCHAAL: 2.2,
+  VROUW_DX: 2600,     // de vrouw staat rechts naast de man in dezelfde wereld
+
+  /* Man: bijbal → zaadleider (omhoog, met een boog over de blaas, achter de blaas weer omlaag)
+     → langs de zaadblaasjes → door de prostaat → urinebuis tot de basis van de penis. */
   deel1: [
-    [0, 0, 70, 'bijbal'], [180, 120, 70, 'bijbal'], [360, -20, 70, 'bijbal'], [540, 130, 70, 'bijbal'],
-    [720, -10, 70, 'bijbal'], [900, 110, 70, 'bijbal'],
-    [1080, -60, 62, 'zaadleider'], [1250, -320, 62, 'zaadleider'], [1520, -560, 62, 'zaadleider'],
-    [1880, -600, 62, 'zaadleider'], [2200, -440, 62, 'zaadleider'],
-    [2420, -150, 120, 'zaadblaasje'], [2560, 120, 120, 'zaadblaasje'], [2620, 360, 90, 'zaadblaasje'],
-    [2640, 640, 58, 'urinebuis'], [2560, 960, 58, 'urinebuis'], [2620, 1300, 58, 'urinebuis'], [2600, 1600, 58, 'urinebuis']
+    [798, 1500, 46, 'bijbal'], [826, 1545, 46, 'bijbal'], [840, 1600, 46, 'bijbal'], [836, 1660, 46, 'bijbal'], [818, 1712, 46, 'bijbal'],
+    [850, 1742, 50, 'zaadleider'], [896, 1690, 50, 'zaadleider'], [908, 1590, 50, 'zaadleider'], [900, 1480, 50, 'zaadleider'],
+    [866, 1400, 50, 'zaadleider'], [790, 1340, 50, 'zaadleider'], [680, 1275, 50, 'zaadleider'], [590, 1205, 50, 'zaadleider'],
+    [540, 1100, 50, 'zaadleider'], [522, 980, 50, 'zaadleider'], [532, 860, 50, 'zaadleider'], [565, 750, 50, 'zaadleider'],
+    [630, 668, 50, 'zaadleider'], [730, 622, 50, 'zaadleider'], [832, 618, 50, 'zaadleider'], [925, 650, 50, 'zaadleider'],
+    [995, 712, 50, 'zaadleider'], [1030, 795, 50, 'zaadleider'],
+    [1022, 870, 56, 'zaadblaasje'], [992, 935, 56, 'zaadblaasje'], [958, 995, 56, 'zaadblaasje'], [920, 1050, 56, 'zaadblaasje'],
+    [868, 1092, 95, 'prostaat'], [810, 1118, 95, 'prostaat'], [782, 1160, 80, 'prostaat'],
+    [774, 1205, 48, 'urinebuis'], [770, 1250, 48, 'urinebuis']
   ],
+  /* Urinebuis door de penis: hier schieten alle zaadcellen vanzelf doorheen (zaadlozing). */
+  penis: [[770, 1250], [745, 1290], [650, 1302], [520, 1250], [380, 1192], [230, 1130], [110, 1080], [42, 1058]],
+
+  /* Vrouw (vooraanzicht): vagina vlak voor de baarmoedermond → baarmoedermond → baarmoeder.
+     Alle zaadcellen komen hier bijna tegelijk aan. */
   deel2: [
-    [6000, 1500, 120, 'vagina'], [5940, 1200, 125, 'vagina'], [6040, 900, 120, 'vagina'], [6000, 700, 90, 'vagina'],
-    [6000, 600, 40, 'baarmoedermond'], [6000, 500, 40, 'baarmoedermond'],
-    [6000, 380, 150, 'baarmoeder'], [6000, 180, 210, 'baarmoeder'], [6000, -20, 190, 'baarmoeder'], [6000, -140, 110, 'baarmoeder']
+    [555, 1610, 120, 'vagina'], [555, 1555, 120, 'vagina'], [555, 1500, 110, 'vagina'],
+    [555, 1462, 30, 'baarmoedermond'], [555, 1410, 26, 'baarmoedermond'], [555, 1350, 26, 'baarmoedermond'],
+    [555, 1295, 70, 'baarmoeder'], [555, 1215, 150, 'baarmoeder'], [555, 1135, 220, 'baarmoeder'], [555, 1070, 250, 'baarmoeder']
   ],
-  /* De twee eileiders beginnen bij het laatste punt van deel 2. */
-  links:  [[5880, -220, 60, 'eileider'], [5660, -300, 55, 'eileider'], [5420, -260, 55, 'eileider'], [5240, -120, 60, 'eileider']],
-  rechts: [[6120, -220, 60, 'eileider'], [6340, -300, 55, 'eileider'], [6580, -260, 55, 'eileider'], [6760, -120, 60, 'eileider']],
+  /* Eileiders: vanuit de hoeken van de baarmoeder naar buiten, met een boog omlaag naar de eierstok. */
+  links: [[470, 1052, 60, 'eileider'], [395, 1000, 52, 'eileider'], [320, 948, 52, 'eileider'], [240, 918, 52, 'eileider'],
+          [160, 918, 52, 'eileider'], [92, 958, 52, 'eileider'], [56, 1030, 56, 'eileider'], [76, 1100, 64, 'eileider']],
+  ampulla: 0.6,      // daar wacht de eicel (deel van de lengte van de eileider)
 
   zones: {
-    bijbal:        { naam: 'Bijbal', kleur: '#3b1a3f', wand: '#a35a9e',
-      weetje: 'Zaadcellen worden gemaakt in de teelballen. In de bijbal rijpen ze en worden ze bewaard.',
+    bijbal:        { naam: 'Bijbal', wand: '#8b7fd0', holte: '#2b2553',
+      weetje: 'Zaadcellen worden gemaakt in de teelbal. In de bijbal rijpen ze en worden ze bewaard.',
       tip: 'Tik in een rustig ritme: één zweepslag tegelijk. Te snel tikken geeft kramp.' },
-    zaadleider:    { naam: 'Zaadleider', kleur: '#2f1d47', wand: '#7d63c7',
-      weetje: 'De zaadleider brengt de zaadcellen naar de urinebuis. Hij loopt met een boog over de blaas heen.',
+    zaadleider:    { naam: 'Zaadleider', wand: '#4f72c8', holte: '#1f2a52',
+      weetje: 'De zaadleider gaat vanuit de balzak omhoog, met een boog over de blaas, en achter de blaas weer omlaag.',
       tip: 'Pak de ?-bolletjes: daar zit een voorwerp in.' },
-    zaadblaasje:   { naam: 'Zaadblaasje en prostaat', kleur: '#2a3350', wand: '#6f8fcf',
-      weetje: 'Zaadblaasjes en prostaat maken zaadvocht. Daarin zit suiker (fructose): brandstof voor je zweepstaart.',
+    zaadblaasje:   { naam: 'Zaadblaasje', wand: '#d4895a', holte: '#3d2618',
+      weetje: 'De zaadblaasjes maken zaadvocht. Daarin zit suiker (fructose): brandstof voor je zweepstaart.',
       tip: 'Pitstop! Pak fructose om je energie aan te vullen.' },
-    urinebuis:     { naam: 'Urinebuis', kleur: '#2d2440', wand: '#9a7fb8',
-      weetje: 'Via de urinebuis in de penis verlaat het sperma het lichaam. Bij een zaadlozing komen miljoenen zaadcellen vrij.',
-      tip: 'Rechtdoor! Maak snelheid.' },
-    vagina:        { naam: 'Vagina', kleur: '#4a1f2c', wand: '#d0607a',
+    prostaat:      { naam: 'Prostaat', wand: '#b383c4', holte: '#35213f',
+      weetje: 'De prostaat voegt ook zaadvocht toe. Hier komen zaadleider en urinebuis samen.',
+      tip: 'Bijna bij de penis. Daar gaat het vanzelf!' },
+    urinebuis:     { naam: 'Urinebuis', wand: '#e2c95a', holte: '#3b3416',
+      weetje: 'Via de urinebuis in de penis verlaat het sperma het lichaam. Bij een zaadlozing komen miljoenen zaadcellen tegelijk vrij.',
+      tip: 'Hou je vast… zaadlozing!' },
+    vagina:        { naam: 'Vagina', wand: '#d67d92', holte: '#4a1f2c',
       weetje: 'Het milieu in de vagina is zuur. Daardoor sterven veel zaadcellen. Zaadvocht beschermt even.',
-      tip: 'Het zuur kost energie. Snel door!' },
-    baarmoedermond:{ naam: 'Baarmoedermond', kleur: '#4a2a35', wand: '#c97d8e',
-      weetje: 'De baarmoedermond is afgesloten met slijm. Rond de eisprong is dat slijm dun. Daarbuiten is het taai.',
+      tip: 'Snel naar de smalle doorgang: de baarmoedermond!' },
+    baarmoedermond:{ naam: 'Baarmoedermond', wand: '#c25a72', holte: '#4a2a35',
+      weetje: 'De baarmoedermond is afgesloten met slijm. Rond de eisprong is dat slijm dun. Daarbuiten is het taai. Veel zaadcellen komen hier niet voorbij.',
       tip: 'Smalle doorgang! Kijk of het slijm dun of taai is.' },
-    baarmoeder:    { naam: 'Baarmoeder', kleur: '#3f1d2a', wand: '#b8526b',
+    baarmoeder:    { naam: 'Baarmoeder', wand: '#c7485f', holte: '#3f1d2a',
       weetje: 'In de baarmoeder ruimen witte bloedcellen zaadcellen op. Maar een paar honderd halen de eileiders.',
       tip: 'Ontwijk de witte bloedcellen. Kies daarna een eileider.' },
-    eileider:      { naam: 'Eileider', kleur: '#3a2440', wand: '#c27bb0',
+    eileider:      { naam: 'Eileider', wand: '#de8fa0', holte: '#3a2440',
       weetje: 'De bevruchting gebeurt in de eileider. Meestal komt er maar één eicel vrij, uit één van de twee eierstokken.',
       tip: 'Is de eicel hier? Zo niet: keer om!' }
   },
 
   weetjes: {
-    zaadlozing: 'Zaadlozing! Miljoenen zaadcellen beginnen aan de race.',
+    zaadlozing: 'Zaadlozing! Alle zaadcellen schieten met grote snelheid door de penis naar buiten.',
     geenEicel: 'Geen eicel in deze eileider. Keer om en probeer de andere!',
     wachten: 'Er is nog geen eicel. Zaadcellen kunnen een paar dagen in de eileider leven. Overleef tot de eisprong!',
-    eisprong: 'Eisprong! Een eicel komt de eileider in.',
+    eisprong: 'Eisprong! De eicel komt uit de eierstok en schuift de eileider in.',
     geenEisprong: 'Er kwam geen eisprong. Dan kan er ook geen bevruchting zijn: niemand wint.',
     bevruchting: 'Bevruchting! Eén zaadcel dringt de eicel binnen. Daarna sluit de eicel zich voor alle andere zaadcellen.',
-    condoom: 'Een condoom vangt het sperma op. Zo komen er geen zaadcellen bij de eicel (en het beschermt ook tegen soa’s).'
+    condoom: 'Een condoom vangt het sperma op. Zo komen er geen zaadcellen bij de eicel (en het beschermt ook tegen soa’s).',
+    slijm: 'blijft steken in het slijm'
   },
 
   standen: {

@@ -61,7 +61,25 @@
     } catch (e) {}
   }
 
+  /* Grootte van het speelveld. Liggend op een telefoon (lage hoogte): veld links zo groot mogelijk,
+     uitleg in een kolom rechts (breedte --zij), knoppen over de onderkant van het veld. */
+  function pasAan(c, W, H, info, bed) {
+    const de = document.documentElement, vw = de.clientWidth || innerWidth, vh = de.clientHeight || innerHeight;
+    let cw, ch;
+    if (window.matchMedia && matchMedia('(max-height: 500px)').matches) {
+      ch = vh; cw = ch * W / H; let zij = vw - cw;
+      if (zij < 170) { zij = 170; cw = vw - zij; ch = cw * H / W; }
+      de.style.setProperty('--zij', Math.floor(zij) + 'px');
+      de.style.setProperty('--veldtop', Math.max(0, Math.floor((vh - ch) / 2)) + 'px');
+    } else {
+      de.style.removeProperty('--zij'); de.style.removeProperty('--veldtop');
+      const bh = ((bed && bed.offsetHeight) || 60) + ((info && info.offsetHeight) || 70);
+      const s = Math.min(vw / W, (vh - bh - 8) / H); cw = W * s; ch = H * s;
+    }
+    c.style.width = Math.floor(cw) + 'px'; c.style.height = Math.floor(ch) + 'px';
+  }
+
   const minderBeweging = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
 
-  window.Speelhal = { lees, bewaar, instellingen, zet, ranglijst, isRecord, voegToe, minderBeweging, draaiScherm, draaiActief, groot };
+  window.Speelhal = { lees, bewaar, instellingen, zet, ranglijst, isRecord, voegToe, minderBeweging, draaiScherm, draaiActief, groot, pasAan };
 })();

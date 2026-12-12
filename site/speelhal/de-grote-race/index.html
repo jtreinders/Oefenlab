@@ -54,11 +54,13 @@
   #info .tip { color: var(--groen); display: block; }
   @media (max-width: 700px) { #info { font-size: 15px; } }
   @media (max-height: 500px) {
-    #info { position: fixed; top: 4px; left: 50%; transform: translateX(-50%); width: min(92vw, 760px); z-index: 3;
-            background: rgba(7,6,15,.85); border: 1px solid #3a3160; border-radius: 6px; font-size: 13px; min-height: 0;
-            padding: 4px 10px; pointer-events: none; transition: opacity .6s; }
-    #info.weg, #info:empty { opacity: 0; }
-    .bediening { position: fixed; bottom: 0; left: 0; right: 0; z-index: 3; padding: 4px; pointer-events: none; }
+    body { display: block; }
+    #veld { position: fixed; left: 0; top: var(--veldtop, 0); }
+    #info { position: fixed; top: 0; right: 0; bottom: 0; left: auto; width: var(--zij, 170px); max-width: none; transform: none; z-index: 3;
+            background: #07060f; border: 0; border-left: 1px solid #3a3160; border-radius: 0; font-size: 13px; line-height: 1.35;
+            min-height: 0; padding: 8px 10px; overflow-y: auto; pointer-events: auto; }
+    #info b { display: block; margin: 0 0 4px; }
+    .bediening { position: fixed; bottom: 0; left: 0; right: var(--zij, 170px); z-index: 3; padding: 4px; pointer-events: none; }
     .bediening button { pointer-events: auto; background: rgba(7,6,15,.55); }
   }
   .vinkjes { display: grid; gap: 6px; justify-content: center; text-align: left; margin: 8px auto; max-width: 560px; }
