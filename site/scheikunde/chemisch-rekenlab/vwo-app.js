@@ -177,8 +177,8 @@ const WALK = [
   {t: 'Het stappenplan', reactie: {id: 'octaan', gegeven: 'octaan', m: 1000}, p: '1. Geef de kloppende reactievergelijking. 2. Reken de gegeven stof om naar mol. 3. Reken met de molverhouding de gevraagde stof in mol uit. 4. Reken om naar de gevraagde grootheid. 5. Rond af. Voorbeeld: 1,00 kg octaan is 8,75 mol; nodig is 25/2 × 8,75 = 109 mol O₂ = 3,50 kg.'},
   {t: 'Overmaat en ondermaat', reactie: {id: 'nh3', overmaat: [100000, 50000]}, p: 'Vaak doe je van één stof meer dan nodig. Die stof is in <b>overmaat</b>; een deel blijft over. De andere stof is in <b>ondermaat</b> en bepaalt hoeveel product ontstaat. 100,0 kg N₂ en 50,0 kg H₂: N₂ is 3,57·10³ mol en heeft 1,07·10⁴ mol H₂ nodig. Er is 2,48·10⁴ mol H₂: waterstof is in overmaat.'},
   {t: 'De ideale gaswet', hbo: true, p: 'Voor een gas geldt pV = nRT, met p in Pa, V in m³, n in mol, T in K en R = 8,314 J mol⁻¹ K⁻¹. Bij 298 K en 1,013·10⁵ Pa neemt 1 mol gas 24,5 L in: het <b>molair volume</b>. De dichtheid van een gas hangt dus sterk af van druk en temperatuur.', geen: 'Bij deze stap hoort geen schema.'},
-  {t: 'Verdunnen', hbo: true, p: 'Bij verdunnen blijft de chemische hoeveelheid van de opgeloste stof gelijk: c₁ × V₁ = c₂ × V₂. 10,0 mL van 2,00 M aanvullen tot 250,0 mL geeft 2,00 × 10,0 : 250,0 = 0,0800 M.', geen: 'Bij deze stap hoort geen schema.'},
-  {t: 'Rendement', hbo: true, reactie: {id: 'kalk', gegeven: 'caco3', m: 100}, p: 'In de praktijk ontstaat minder product dan je uitrekent. Het <b>rendement</b> = werkelijke opbrengst : theoretische opbrengst × 100 %. Uit 100 g CaCO₃ ontstaat theoretisch 56,0 g CaO. Haal je er 50,4 g uit, dan is het rendement 90,0 %.'},
+  {t: 'Verdunnen', p: 'Bij verdunnen blijft de chemische hoeveelheid van de opgeloste stof gelijk: c₁ × V₁ = c₂ × V₂. 10,0 mL van 2,00 M aanvullen tot 250,0 mL geeft 2,00 × 10,0 : 250,0 = 0,0800 M.', geen: 'Bij deze stap hoort geen schema.'},
+  {t: 'Rendement', reactie: {id: 'kalk', gegeven: 'caco3', m: 100}, p: 'In de praktijk ontstaat minder product dan je uitrekent. Het <b>rendement</b> = werkelijke opbrengst : theoretische opbrengst × 100 %. Uit 100 g CaCO₃ ontstaat theoretisch 56,0 g CaO. Haal je er 50,4 g uit, dan is het rendement 90,0 %.'},
 ];
 const walk = () => WALK.filter(x => !x.hbo || NIV === 'hbo');
 let W = 0;
@@ -223,10 +223,10 @@ const LEVELS = [
   {id: 7, title: 'Molariteit', ex: '[A] = n : V', desc: 'Concentratie in mol per liter.', soort: ['molariteit']},
   {id: 8, title: 'Rekenen aan reacties', ex: 'het stappenplan', desc: 'Van de massa van de ene stof naar de massa van de andere.', soort: ['reactie']},
   {id: 9, title: 'Overmaat en ondermaat', ex: 'welke stof raakt op?', desc: 'Bepaal welke stof beperkend is en hoeveel er overblijft.', soort: ['overmaat']},
-  {id: 10, title: 'Alles door elkaar', ex: 'havo/vwo', desc: 'Vragen van alle onderdelen hierboven.', soort: ['massamol', 'deeltjes', 'dichtheid', 'sig', 'gehalte', 'molariteit', 'reactie', 'overmaat']},
+  {id: 12, title: 'Verdunnen', ex: 'c₁V₁ = c₂V₂', desc: 'De concentratie na verdunnen.', soort: ['verdunnen']},
+  {id: 13, title: 'Rendement', ex: 'werkelijk : theoretisch', desc: 'Bereken het rendement van een reactie.', soort: ['rendement']},
+  {id: 10, title: 'Alles door elkaar', ex: 'havo/vwo', desc: 'Vragen van alle onderdelen hierboven.', soort: ['massamol', 'deeltjes', 'dichtheid', 'sig', 'gehalte', 'molariteit', 'reactie', 'overmaat', 'verdunnen', 'rendement']},
   {id: 11, title: 'Ideale gaswet', ex: 'pV = nRT', desc: 'Volume of chemische hoeveelheid van een gas.', soort: ['gaswet'], hbo: true},
-  {id: 12, title: 'Verdunnen', ex: 'c₁V₁ = c₂V₂', desc: 'De concentratie na verdunnen.', soort: ['verdunnen'], hbo: true},
-  {id: 13, title: 'Rendement', ex: 'werkelijk : theoretisch', desc: 'Bereken het rendement van een reactie.', soort: ['rendement'], hbo: true},
   {id: 14, title: 'Alles door elkaar (hbo/wo)', ex: 'hbo/wo', desc: 'Vragen van alle onderdelen.', soort: ['dichtheid', 'molariteit', 'reactie', 'overmaat', 'gaswet', 'verdunnen', 'rendement'], hbo: true},
 ];
 const levels = () => LEVELS.filter(l => !l.hbo || NIV === 'hbo');
