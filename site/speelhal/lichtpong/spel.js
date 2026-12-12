@@ -22,7 +22,7 @@
   let S = null, fase = 'menu';
   const deel = new M.Deeltjes(), schud = new M.Schud();
   const toets = {};
-  const knop = { omhoog: false, omlaag: false, links: false, rechts: false };
+  const knop = { omhoog: false, omlaag: false, links: false, rechts: false, omhoog2: false, omlaag2: false, links2: false, rechts2: false };
 
   function nieuwLevel(i) {
     S = { i, L: LEVELS[i], t: 0, links: spiegel(70, 1), rechts: spiegel(W - 70, -1), punten: [0, 0], straal: null, inslag: [], spoor: [],
@@ -33,7 +33,9 @@
   function spiegel(x, kant) { return { x, y: (BOVEN + ONDER) / 2, a: 0, kant, v: 0 }; }
   function nieuweStraal(richting) {
     const hoek = (Math.random() - 0.5) * 0.9;
-    S.straal = { x: W / 2, y: (BOVEN + ONDER) / 2, dx: Math.cos(hoek) * richting, dy: Math.sin(hoek), v: 360, inGlas: false };
+    // in level 3 start de straal in de lucht naast het glas (niet erin), zodat de eerste breking klopt
+    const x0 = S.L.glas ? (richting > 0 ? GLAS.x2 + 14 : GLAS.x1 - 14) : W / 2;
+    S.straal = { x: x0, y: (BOVEN + ONDER) / 2, dx: Math.cos(hoek) * richting, dy: Math.sin(hoek), v: 360, inGlas: false };
     S.spoor = [{ x: S.straal.x, y: S.straal.y }]; S.wacht = 1;
   }
   /* Uiteinden van een spiegel: hij draait om zijn midden; a = 0 is rechtop. */
@@ -140,7 +142,7 @@
   }
   const links = () => ({ dy: ((toets.s || knop.omlaag || (vg.modus === 1 && toets.ArrowDown)) ? 1 : 0) - ((toets.w || knop.omhoog || (vg.modus === 1 && toets.ArrowUp)) ? 1 : 0),
     da: ((toets.d || knop.rechts || (vg.modus === 1 && toets.ArrowRight)) ? 1 : 0) - ((toets.a || knop.links || (vg.modus === 1 && toets.ArrowLeft)) ? 1 : 0) });
-  const rechts = () => ({ dy: (toets.ArrowDown ? 1 : 0) - (toets.ArrowUp ? 1 : 0), da: (toets.ArrowRight ? 1 : 0) - (toets.ArrowLeft ? 1 : 0) });
+  const rechts = () => ({ dy: (toets.ArrowDown || knop.omlaag2 ? 1 : 0) - (toets.ArrowUp || knop.omhoog2 ? 1 : 0), da: (toets.ArrowRight || knop.rechts2 ? 1 : 0) - (toets.ArrowLeft || knop.links2 ? 1 : 0) });
   function computer(dt) {
     const m = S.rechts, st = S.straal, komt = st.dx > 0;
     const doelY = komt ? st.y + st.dy / Math.max(0.2, st.dx) * (m.x - st.x) * 0.6 : (BOVEN + ONDER) / 2;
@@ -265,6 +267,7 @@
     box.innerHTML = LEVELS.map((L, i) => `<button class="keuze" data-level="${i}" aria-pressed="${i === vg.level}" ${i >= vg.open && vg.modus === 1 ? 'disabled' : ''}>${i + 1}. ${L.naam} ${'★'.repeat(vg.sterren[i] || 0)}${i >= vg.open && vg.modus === 1 ? ' (op slot)' : ''}</button>`).join('');
     box.querySelectorAll('[data-level]').forEach(b => b.onclick = () => { vg.level = +b.dataset.level; bewaarVg(); vulMenu(); });
     document.querySelectorAll('[data-modus]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.modus === vg.modus)));
+    document.querySelectorAll('.p2').forEach(b => { b.hidden = vg.modus !== 2; });
     const r = SH.ranglijst('lichtpong');
     $('records').innerHTML = r.length ? '<caption class="klein">Records op dit apparaat</caption>' +
       r.slice(0, 5).map((x, i) => `<tr><td>${i + 1}.</td><td>${x.naam}</td><td>${x.score}</td></tr>`).join('') : '';
