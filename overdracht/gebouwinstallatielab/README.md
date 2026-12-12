@@ -1,6 +1,6 @@
 # Gebouwinstallatielab
 
-Sessie 12, cluster L van [werkplan #1290](https://github.com/jtreinders/Oefenlab/issues/1290). [Leerlingingang](../../site/techniek/gebouwinstallatielab/index.html). Vervang `/vrij` in onderstaande links door `/uitleg` of `/oefenen` voor de andere werkvormen. De implementatie staat op `codex/gebouwinstallatielab`.
+Sessie 12, cluster L van [werkplan #1290](https://github.com/jtreinders/Oefenlab/issues/1290). [Leerlingingang](../../site/techniek/gebouwinstallatielab/index.html). Vervang `/vrij` in onderstaande links door `/uitleg` of `/oefenen` voor de andere werkvormen. De implementatie staat in [PR #1306](https://github.com/jtreinders/Oefenlab/pull/1306) op `codex/gebouwinstallatielab`.
 
 ## Modules en bewijs
 
@@ -70,5 +70,5 @@ Voeg bij de catalogusregistratie het concept `gebouwinstallatielab-nieuw` toe aa
 | onderdeel en url | `null` |
 | type en status | `nieuw` en `concept` |
 | publicatiedatum en publicatiebewijs | `null` |
-| prs | Nummer van de implementatie-PR en de integratie-PR. |
+| prs | `1306` en het nummer van de integratie-PR. |
 | bewijsbestanden | `techniek/gebouwinstallatielab/index.html`, `techniek/gebouwinstallatielab/app.mjs`, `techniek/gebouwinstallatielab/beeld.mjs`, `techniek/gebouwinstallatielab/model.mjs`, `techniek/gebouwinstallatielab/lessen.mjs` |
