@@ -125,7 +125,7 @@ window.DS = (function () {
     dna: { mol: 'o1', naam: 'DNA', formule: 'dubbele helix', hp: 300, s: 1, r: 40, kleur: '#7ddc5a', eigen: 'dna', kleuren: ['#ff5a52', '#4a7cf0', '#7ddc5a', '#f2c12e'] },
     spoel: { mol: 'o1', naam: 'Elektromagneet', formule: 'spoel + ijzer', hp: 360, s: 1, r: 50, kleur: '#ff8a3c', eigen: 'spoel', kleuren: ['#d98c4a', '#aab4c4', '#ffffff'] },
     kern: { mol: 'o1', naam: 'Uranium-238', formule: '²³⁸U', hp: 360, s: 1, r: 44, kleur: '#c6ff4f', eigen: 'kern', kleuren: ['#ff5a52', '#aab4c4', '#c6ff4f'] },
-    zwartgat: { mol: 'o1', naam: 'Zwart gat', formule: '', hp: 480, s: 1, r: 36, kleur: '#ff9a3c', eigen: 'zwartgat', kleuren: ['#ff9a3c', '#ffd27a', '#ffffff'] }
+    zwartgat: { mol: 'o1', naam: 'Zwart gat', formule: '', hp: 420, s: 1, r: 36, kleur: '#ff9a3c', eigen: 'zwartgat', kleuren: ['#ff9a3c', '#ffd27a', '#ffffff'] }
   };
 
   // Molecuulboek: naam, formule, één weetje en het lab waar je meer leert (pad vanaf de spelmap)

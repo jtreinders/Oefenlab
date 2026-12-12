@@ -14,10 +14,15 @@
          -webkit-user-select: none; user-select: none; max-width: none; }
   canvas { display: block; touch-action: none; outline: none; }
   canvas:focus-visible { outline: 3px solid #7fe3ff; outline-offset: -3px; }
+  /* Echte knoppen voor toetsenbord en schermlezer; het canvas tekent de focusrand. */
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
 </style>
 </head>
 <body data-vak="scheikunde">
+<h1 class="sr">Deeltjesstorm</h1>
+<p id="melding" class="sr" aria-live="polite"></p>
 <canvas id="c" tabindex="0" aria-label="Deeltjesstorm, een schietspel met atomen en moleculen. Bediening: pijltjes om te bewegen, spatie om van lading te wisselen, Q voor een bom, E voor de ionenstoot, P voor pauze."></canvas>
+<div id="knoppen" class="sr" role="group" aria-label="Knoppen van het spel"></div>
 <script src="data.js"></script>
 <script src="vragen.js"></script>
 <script src="spel.js"></script>
