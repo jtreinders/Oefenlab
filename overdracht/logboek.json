@@ -6010,5 +6010,71 @@
       "techniek/procesindustrielab/beeld.mjs",
       "techniek/procesindustrielab/inhoud.mjs"
     ]
+  },
+  {
+    "id": "bewegingsanalyselab",
+    "publicatiedatum": null,
+    "titel": "Sportbewegingen onder de loep",
+    "omschrijving": "Vertraag vijf sportbewegingen en meet hoeken, krachten en bewegingstrajecten. Vergelijk in het practicum de afstand en snelheid van drie bewegingen.",
+    "vak": "natuurkunde",
+    "lab": null,
+    "onderdeel": "Bewegingsanalyselab",
+    "url": "natuurkunde/bewegingsanalyselab/index.html",
+    "type": "nieuw",
+    "prs": [
+      1313
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/bewegingsanalyselab/index.html",
+      "natuurkunde/bewegingsanalyselab/app.mjs",
+      "natuurkunde/bewegingsanalyselab/model.mjs",
+      "natuurkunde/bewegingsanalyselab/inhoud.mjs"
+    ]
+  },
+  {
+    "id": "tactieklab",
+    "publicatiedatum": null,
+    "titel": "Teken een aanval of verdediging",
+    "omschrijving": "Versleep spelers op het veld, teken hun routes en speel een opname terug. Onderzoek tien spelsituaties bij vijf teamsporten.",
+    "vak": "natuurkunde",
+    "lab": null,
+    "onderdeel": "Tactieklab",
+    "url": "natuurkunde/tactieklab/index.html",
+    "type": "nieuw",
+    "prs": [
+      1313
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/tactieklab/index.html",
+      "natuurkunde/tactieklab/app.mjs",
+      "natuurkunde/tactieklab/model.mjs",
+      "natuurkunde/tactieklab/inhoud.mjs"
+    ]
+  },
+  {
+    "id": "trainingslab",
+    "publicatiedatum": null,
+    "titel": "Volg inspanning en herstel",
+    "omschrijving": "Verander de belasting van een fictieve sporter en volg wat er in het lesmodel gebeurt met energie, hartslag, herstel en vermoeidheid.",
+    "vak": "biologie",
+    "lab": null,
+    "onderdeel": "Trainingslab",
+    "url": "biologie/trainingslab/index.html",
+    "type": "nieuw",
+    "prs": [
+      1313
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/trainingslab/index.html",
+      "biologie/trainingslab/app.mjs",
+      "biologie/trainingslab/model.mjs",
+      "biologie/trainingslab/inhoud.mjs"
+    ]
   }
 ]
