@@ -94,7 +94,7 @@ button { padding: 7px 15px; cursor: pointer; font-weight: 700; }
 .filter-help p { padding-bottom: 4px; }
 .secondary:hover { background-color: var(--tool-card); }
 
-.subject-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 84px), 1fr)); gap: 7px; }
+.subject-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 90px), 1fr)); gap: 7px; }
 .vak-tegel {
   --tile-bg: var(--tool-card);
   position: relative;
