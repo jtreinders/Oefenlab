@@ -10,7 +10,7 @@
   const c = document.getElementById('c'), g = c.getContext('2d');
   const $ = id => document.getElementById(id);
   const OPSLAG = 'kwantumsprong_voortgang';
-  const vg = Object.assign({ level: 0, open: 1, sterren: {} }, SH.lees(OPSLAG, {}));
+  const vg = Object.assign({ level: 0, open: 1, sterren: {}, rustig: false }, SH.lees(OPSLAG, {}));
   const bewaarVg = () => SH.bewaar(OPSLAG, vg);
 
   const E = n => -13.6 / (n * n);
@@ -81,7 +81,7 @@
         zweef(`Niveau ${S.L.doel.n} bereikt! (${S.gedaan.size}/${S.L.doel.keer})`, AX, AY - 160, '#ffe14d');
       }
     } else {
-      S.levens--; S.flits = 0.25; schud.start(7, 0.3); deel.knal(f.x, f.y, '#ff5a6e', 20, 200, 0.6, 3);
+      if (!vg.rustig) S.levens--; S.flits = 0.25; schud.start(7, 0.3); deel.knal(f.x, f.y, '#ff5a6e', 20, 200, 0.6, 3);
       const past = []; for (let k = S.n + 1; k <= NMAX; k++) past.push(komma(dE(S.n, k), 2));
       zweef(`${komma(f.e, 2)} eV past niet! Vanaf n=${S.n}: ${past.slice(0, 3).join(' / ')} eV`, AX, AY - 130, '#ff8a8a');
       if (S.levens <= 0) gameOver();
@@ -107,8 +107,8 @@
   function update(dt) {
     S.t += dt;
     S.klok -= dt;
-    if (S.klok <= 0) { nieuwFoton(); S.klok = S.L.tempo * (0.8 + Math.random() * 0.5); }
-    const v = 150 + S.i * 20;
+    if (S.klok <= 0) { nieuwFoton(); S.klok = S.L.tempo * (vg.rustig ? 1.6 : 1) * (0.8 + Math.random() * 0.5); }
+    const v = (150 + S.i * 20) * (vg.rustig ? 0.6 : 1);
     for (const f of S.fotonen) f.x -= v * dt;
     S.fotonen = S.fotonen.filter(f => f.x > -60);
     for (const u of S.uit) { u.x += 420 * dt; u.y -= 260 * dt; }
@@ -152,7 +152,9 @@
       const pad = new Path2D(); pad.moveTo(40, y); pad.lineTo(190, y);
       if (n === S.n) M.neon(g, pad, '#ffe14d', 3); else { g.strokeStyle = '#6f7a92'; g.lineWidth = 1.5; g.stroke(pad); }
       g.font = '700 13px "Atkinson Hyperlegible", sans-serif'; g.fillStyle = n === S.n ? '#ffe14d' : '#b9c3dd';
-      if (n <= 4 || n === NMAX) g.fillText(`n=${n}  ${komma(E(n), 2)} eV`, 198, y + 4);
+      const ly = n === 4 ? y + 9 : n === 5 ? y + 1 : n === 6 ? y - 8 : y + 4;
+      if (ly !== y + 4) { g.strokeStyle = 'rgba(185,195,221,.5)'; g.lineWidth = 1; g.beginPath(); g.moveTo(190, y); g.lineTo(196, ly - 4); g.stroke(); }
+      g.fillText(`n=${n}  ${komma(E(n), 2)} eV`, 198, ly);
     }
     M.gloed(g, 115, niveauY(S.n), 22, '#ffe14d', 0.7); M.bol(g, 115, niveauY(S.n), 7, '#ffe14d');
     tekst('↑ energie', 80, 78, '#b9c3dd', 13);
@@ -177,7 +179,7 @@
       g.strokeStyle = kl; g.lineWidth = 3; g.beginPath();
       for (let k = -30; k <= 30; k += 2) { const y = f.y + Math.sin(k * 0.45 + f.fase + S.t * 8) * 10 * Math.exp(-(k * k) / 400); k === -30 ? g.moveTo(f.x + k, y) : g.lineTo(f.x + k, y); }
       g.stroke();
-      tekst(komma(f.e, 2) + ' eV', f.x, f.y - 22, kl, 15);
+      tekst(komma(f.e, 2) + ' eV', f.x, f.y - 22, nm >= 380 && nm < 480 ? '#a9b6ff' : kl, 15);   // donkerblauw is slecht leesbaar op zwart
       if (soortLicht(nm) !== 'zichtbaar') tekst(soortLicht(nm), f.x, f.y + 30, kl, 12);
     }
     // uitgezonden fotonen
@@ -190,6 +192,10 @@
     g.textAlign = 'left'; g.font = '12px "Press Start 2P", monospace'; g.fillStyle = '#ffe14d'; g.fillText(S.L.naam.toUpperCase(), 12, 26);
     g.fillStyle = '#ecf3ff'; g.fillText(String(S.score).padStart(6, '0'), 330, 26);
     g.fillStyle = '#ff6b9a'; g.fillText('♥ ' + S.levens, 480, 26);
+    { // welke fotonen passen nu? (energieverschil naar elk hoger niveau)
+      const past = []; for (let k = S.n + 1; k <= NMAX; k++) past.push(`n=${k}: ${komma(dE(S.n, k), 2)}`);
+      if (past.length) tekst('Past nu (eV) → ' + past.slice(0, 4).join(' · '), 700, 128, '#5dff8f', 14);
+    }
     if (S.n > 1) { g.fillStyle = '#ff9b3d'; g.textAlign = 'right'; g.fillText('AANGESLAGEN ' + Math.ceil(S.verval) + ' s', W - 12, 26); }
     for (const t of S.tekst) { g.globalAlpha = Math.min(1, t.t); tekst(t.tekst, Math.min(W - 230, Math.max(520, t.x + 160)), t.y, t.kleur, 16); }
     g.globalAlpha = 1;
@@ -204,7 +210,7 @@
   /* ---------- einde ---------- */
   function levelKlaar() {
     S.klaar = true;
-    const sterren = 1 + (S.levens === 3 ? 1 : 0) + (S.t < 75 ? 1 : 0);
+    const sterren = vg.rustig ? 1 : 1 + (S.levens === 3 ? 1 : 0) + (S.t < 75 ? 1 : 0);
     vg.sterren[S.i] = Math.max(vg.sterren[S.i] || 0, sterren); vg.open = Math.max(vg.open, Math.min(LEVELS.length, S.i + 2)); bewaarVg();
     eind('GEHAALD!', `Klaar in ${Math.round(S.t)} s. Score: ${S.score}.`, sterren, true);
   }
@@ -255,6 +261,7 @@
     $('melding').textContent = kop + '. ' + tekstI; pas();
   }
   function vulMenu() {
+    $('rustig').setAttribute('aria-pressed', String(vg.rustig));
     const box = $('levelknoppen');
     box.innerHTML = LEVELS.map((L, i) => `<button class="keuze" data-level="${i}" aria-pressed="${i === vg.level}" ${i >= vg.open ? 'disabled' : ''}>${i + 1}. ${L.naam} ${'★'.repeat(vg.sterren[i] || 0)}${i >= vg.open ? ' (op slot)' : ''}</button>`).join('');
     box.querySelectorAll('[data-level]').forEach(b => b.onclick = () => { vg.level = +b.dataset.level; bewaarVg(); vulMenu(); });
@@ -280,6 +287,7 @@
   c.addEventListener('pointerdown', () => vang());
   $('knopPauze').onclick = pauze; $('verder').onclick = pauze;
   $('stoppen').onclick = () => { S = null; vulMenu(); toon('menu'); };
+  $('rustig').onclick = () => { vg.rustig = !vg.rustig; bewaarVg(); vulMenu(); };
   $('start').onclick = () => start(vg.level);
   $('opnieuw').onclick = () => start(S.i);
   $('volgende').onclick = () => start(S.i + 1);
