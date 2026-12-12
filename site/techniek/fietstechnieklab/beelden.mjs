@@ -1,0 +1,294 @@
+import {color,bicycle} from './tekenen.mjs';
+import {bikeBrake,dynamics,ebike,elevation,ride} from './proeven.mjs';
+import {clamp} from './model.mjs';
+const {ink,metal,dark,paper,motion,force,electric,gold}=color;
+const TAU=Math.PI*2;
+
+function chainLoop(d, front, rear, phase, shift, derailleur){
+  const {ctx}=d;
+  const dx=270;
+  const tangent=Math.acos((rear-front)/dx);
+  const path=new Path2D();
+  const point=(x,y,r,a)=>[x+r*Math.cos(a),y+r*Math.sin(a)];
+  const a=-tangent,b=tangent;
+  path.moveTo(...point(490,185,front,a));
+  path.arc(490,185,front,a,b);
+  const end=point(220,185,rear,b);
+  if(derailleur){
+    path.lineTo(269,270+shift);
+    path.quadraticCurveTo(256,279+shift,253,257+shift);
+    path.lineTo(222,268+shift);
+    path.quadraticCurveTo(220,297+shift,200,282+shift);
+    path.lineTo(end[0],end[1]);
+  }else path.lineTo(end[0],end[1]);
+  path.arc(220,185,rear,b,TAU+a);
+  path.closePath();
+  ctx.strokeStyle=dark;ctx.lineWidth=8;ctx.stroke(path);
+  ctx.save();ctx.setLineDash([7,5]);ctx.lineDashOffset=-phase*3;
+  ctx.strokeStyle='#c9d6dd';ctx.lineWidth=4.5;ctx.stroke(path);
+  ctx.restore();
+}
+
+function drivetrain(d,p,s,outside,derailleur){
+  if(outside){
+    bicycle(d,160,247,1.42,s.wheel,s.wheel,s.angle);
+    d.part(3,()=>d.flow([[163,243],[320,230],[340,250],[161,256],[163,243]],s.chain,motion));
+    d.text(143,320,'Achterwiel');d.text(482,320,'Voorwiel');
+    return;
+  }
+  const front=41+s.front*0.65;
+  const rear=15+s.rear*1.12;
+  d.stroke([[154,185],[555,185]],'#adc0d0',2);
+  d.part(1,()=>{
+    if(derailleur){
+      d.gear(207,185,55,32,s.wheel,'#b5c7d6');
+      d.gear(214,185,44,24,s.wheel,'#c7d5e0');
+    }
+    d.gear(220,185,rear-4,Math.round(s.rear),s.wheel);
+    d.label(195,153,82,103,derailleur?'Cassette':'Achtertandwiel');
+  });
+  d.part(0,()=>{
+    d.gear(490,185,front-4,Math.round(s.front),s.angle);
+    d.at(490,185,s.angle,()=>{
+      d.stroke([[0,0],[83,0]],dark,9);
+      d.stroke([[83,-14],[83,14]],ink,8);
+    });
+    d.label(529,137,537,103,'Voorblad');
+  });
+  d.part(derailleur?2:3,()=>{
+    const shift=(s.rear-18)*1.05;
+    if(derailleur){
+      d.stroke([[176,207],[194,246],[213,278+shift],[266,258+shift]],dark,9);
+      d.gear(213,278+shift,12,11,-s.angle);
+      d.gear(266,258+shift,12,11,-s.angle);
+      d.label(214,283+shift,237,318,'Derailleur');
+      d.arrow(296,285,296,285+shift,motion);
+    }
+    d.label(349,derailleur?267+shift*0.6:244,376,309,'Retourzijde',motion);
+  });
+  d.part(derailleur?3:2,()=>{
+    chainLoop(d,front,rear,s.chain,derailleur?(s.rear-18)*1.05:0,derailleur);
+    d.arrow(305,106,300+clamp(p.pedal/6,0,90),106,force);
+    d.label(343,135,301,72,'Trekzijde',force);
+  });
+}
+
+function gearbox(d,p,s,outside){
+  if(outside){
+    bicycle(d,160,256,1.32,s.carrier,s.ring,s.carrier);
+    d.disk(160,256,26,null,motion,4);
+    d.label(149,246,84,108,'Naaf');
+    return;
+  }
+  const x=313,y=198;
+  d.part(2,()=>{d.gear(x,y,122,72,s.ring,metal,true);d.label(x+103,y-83,470,76,'Ringwiel');});
+  d.part(3,()=>{
+    d.at(x,y,s.carrier,()=>{
+      for(let i=0;i<3;i++)d.at(0,0,i*TAU/3,()=>d.stroke([[0,0],[82,0]],'#9bb2c4',17));
+    });
+    d.label(x+61,y+80,480,302,'Planeetdrager',motion);
+  });
+  d.part(1,()=>{
+    for(let i=0;i<3;i++){
+      const a=s.carrier+i*TAU/3;
+      d.gear(x+Math.cos(a)*80,y+Math.sin(a)*80,38,24,2*s.planet+i*TAU/3+(p.mode===1?s.carrier:0),'#bfded7');
+    }
+    d.label(x-65,y+44,100,300,'Planeetwielen');
+  });
+  d.part(0,()=>{
+    d.gear(x,y,38,24,p.mode===1?s.carrier:0,metal);
+    d.label(x,y,110,88,p.mode===1?'Zon draait mee':'Zon staat vast');
+  });
+  if(p.torque){
+    const a=0.85;
+    const marks=Array.from({length:18},(_,i)=>{
+      const phi=a+i*0.07;
+      return [x+132*Math.cos(phi),y-132*Math.sin(phi)];
+    });
+    if(p.mode===2)marks.reverse();
+    d.flow(marks,s.ring*5,force);
+    d.arrow(...marks.at(-3),...marks.at(-1),force);
+    d.arrow(p.mode===2?x+37:x+66,y+57,p.mode===2?x+66:x+37,y+57,motion);
+  }
+  d.arrow(480,159,480+Math.min(90,p.torque*1.2),159,force);
+  d.text(478,143,['Ring → drager','Directe koppeling','Drager → ring'][p.mode],force);
+}
+
+function freewheel(d,p,s,outside){
+  const delta=p.mode ? Math.max(0,s.inner-s.outer) : 0;
+  const climb=(delta*p.engagement/TAU)%1;
+  if(outside){
+    d.wheel(335,198,134,s.inner);
+    d.gear(335,198,50,p.engagement,s.outer);
+    d.label(368,229,475,286,'Cassette op vrijloop');
+    return;
+  }
+  const x=284,y=196;
+  d.part(0,()=>{d.gear(x,y,114,p.engagement,s.inner,'#bcccda',true,true);d.label(197,102,98,72,'Ratelring');});
+  d.part(2,()=>{
+    d.at(x,y,s.outer,()=>{d.disk(0,0,73,metal);d.disk(0,0,25,paper);d.stroke([[0,0],[65,0]],dark,5);});
+    d.label(275,230,106,306,'Vrijlooplichaam');
+  });
+  d.part(1,()=>{
+    if(!p.type){
+      for(let i=0;i<3;i++)d.at(x,y,s.outer+i*TAU/3,()=>{
+        d.disk(60,0,8,dark);d.stroke([[60,-8],[103-climb*14,4],[101-climb*14,12],[60,8]],ink,2,true,'#e2af6a');
+        d.spring(78,-18,0,gold);
+      });
+      d.label(337,222,462,263,'Geveerde pallen',gold);
+    }else{
+      d.gear(x,y,94,p.engagement,s.outer,'#dfba8a',true);
+      d.gear(x,y,68,p.engagement,s.inner,metal);
+      d.box(449,211,45,38,metal);
+      d.box(511+climb*18,211,45,38,'#dfba8a');
+      for(let i=0;i<4;i++){
+        const y=216+i*8;
+        d.stroke([[495,y],[505,y+3],[495,y+6]],ink,1.5,true,metal);
+        const x=511+climb*18;
+        d.stroke([[x,y],[x-10,y+3],[x,y+6]],ink,1.5,true,'#dfba8a');
+      }
+      d.arrow(553,266,521,266,motion);
+      d.text(443,290,'Axiale beweging',motion);
+    }
+  });
+  d.text(455,122,p.mode?'Relatieve beweging':'Ring en naaf gekoppeld',motion);
+}
+
+function brakes(d,p,s,outside){
+  const a=bikeBrake(p);
+  if(outside){
+    bicycle(d,134,250,1.38,s.angle,s.angle,0);
+    d.arrow(513,231,513,233+Math.min(80,a.frontLoad/11),force);
+    d.arrow(134,231,134,233+Math.min(80,(p.mass*9.81-a.frontLoad)/11),force);
+    d.label(514,205,490,123,'Rempunt');
+    return;
+  }
+  const travel=clamp(p.lever/30,0,1)*18;
+  d.part(1,()=>{
+    d.wheel(225,201,120,s.angle);
+    if(p.type){
+      d.disk(225,201,57,'#b7c8d6',dark,2);
+      if(s.started&&a.heat>0){
+        const warmed=a.heat*(1-(s.v/(p.speed/3.6))**2);
+        d.ctx.save();d.ctx.globalAlpha=clamp(warmed/140,0,0.8);
+        d.disk(225,201,51,null,force,5);d.ctx.restore();
+      }
+      d.at(225,201,s.angle,()=>{for(let i=0;i<10;i++)d.at(0,0,i*TAU/10,()=>d.disk(44,0,4,paper));});
+    }
+    d.label(276,p.type?196:103,372,104,p.type?'Remschijf':'Velgflank');
+  });
+  d.part(0,()=>{
+    d.box(476-travel,161,29,65,'#d7a66f');
+    d.box(406+travel,161,29,65,'#d7a66f');
+    d.box(439,134,31,119,metal);
+    d.stroke([[450,145],[450,238]],dark,2);
+    if(p.lever)d.arrow(389,187,426,187,force);
+    d.label(494-travel,219,535,255,'Remblok',force);
+  });
+  d.part(2,()=>{
+    if(p.type===2){
+      d.actuator(348,168,62,travel*2,gold);
+      d.ctx.save();d.ctx.translate(907,0);d.ctx.scale(-1,1);
+      d.actuator(348,168,62,travel*2,gold);d.ctx.restore();
+      d.stroke([[360,168],[360,137],[548,137],[548,168]],gold,4);
+      d.label(543,137,552,99,'Vloeistofdruk',gold);
+    }else{
+      d.stroke([[389,226],[388+travel,185],[399,124],[452,93],[508,124],[514-travel,185],[516,225]],dark,5);
+      d.stroke([[452,93],[452,56]],ink,3);
+      d.label(452,69,485,62,'Remkabel');
+    }
+  });
+  d.part(3,()=>{d.arrow(227,267,227,268+Math.min(59,a.frontLoad/15),force);d.text(315,316,'Belasting naar voren',force);});
+}
+
+function electricBike(d,p,s,outside){
+  const a=ebike(p);
+  d.ctx.save();d.ctx.translate(0,-14);
+  bicycle(d,134,262,1.39,s.wheel,s.wheel,s.angle);
+  d.part(0,()=>{
+    d.at(336,165,0.65,()=>{d.box(-53,-12,106,24,'#cbb7e9',electric);if(!outside)for(let i=-43;i<43;i+=15)d.box(i,-8,11,16,'#e7dcf6',electric,2);});
+    d.label(331,163,305,71,'Accu',electric);
+  });
+  d.part(1,()=>{
+    d.box(322,209,46,22,metal,electric);
+    if(a.target>0)d.flow([[339,162],[343,218],[p.motor?134:290,258]],s.flow,electric);
+    d.label(354,219,401,179,'Regelaar',electric);
+  });
+  d.part(2,()=>{
+    const x=p.motor?134:290;
+    if(outside)d.disk(x,262,30,metal,electric,4);
+    else d.motor(x,262,31,p.motor?s.wheel:s.angle);
+    d.label(x,278,x+30,320,p.motor?'Naafmotor':'Middenmotor');
+    if(a.target>0&&!p.motor)d.arrow(259,272,179,272,motion);
+  });
+  d.part(3,()=>{d.disk(313,257,8,paper,electric,3);d.label(313,257,385,279,p.sensor?'Rotatiesensor':'Koppelsensor');});
+  d.ctx.restore();
+}
+
+function lean(d,p,s,outside){
+  const a=dynamics(p);
+  const x=202,y=311;const h=p.height*139;
+  const gx=x+Math.sin(a.lean)*h,gy=y-Math.cos(a.lean)*h;
+  d.stroke([[62,y],[380,y]],dark,3);
+  d.at(x,y,a.lean,()=>{
+    d.box(-11,-h*0.50,22,h*0.50,ink);
+    d.stroke([[0,-h*0.43],[0,-h*0.79]],dark,8);
+    d.stroke([[-38,-h*0.76],[38,-h*0.76]],ink,5);
+    d.stroke([[0,-h*0.56],[0,-h*0.94]],ink,18);
+    d.disk(0,-h*1.08,13,'#edc0a3');
+  });
+  d.part(0,()=>{d.disk(gx,gy,7,gold,ink);d.label(gx,gy,59,101,'Zwaartepunt',gold);});
+  d.part(1,()=>{
+    d.arrow(gx,gy,gx,gy+49,force);
+    d.arrow(x,y,x+Math.min(95,a.force/12),y,force);
+    d.stroke([[gx,gy],[x,y]],'#9f8491',1.5);
+    d.text(54,334,'Zwaartekracht en bandkracht',force,14);
+  });
+  d.part(3,()=>{
+    const radius=48+1.6*p.radius;
+    const cx=534,cy=176;
+    d.disk(cx,cy,radius,null,'#91a7b9',18);
+    d.disk(cx,cy,radius,null,paper,1);
+    const angle=s.angle*0.62, px=cx+Math.cos(angle)*radius,py=cy+Math.sin(angle)*radius;
+    d.at(px,py,angle+Math.PI/2,()=>{d.box(-12,-5,24,10,motion,motion);d.stroke([[9,-8],[9,8]],ink,3);});
+    d.arrow(px,py,cx,cy,force,2);
+    d.text(459,289,'Bocht van boven',motion);
+  });
+  d.part(2,()=>{
+    if(outside)return;
+    const shift=p.trail*0.4;
+    d.stroke([[530,303],[496+shift,340],[577,340]],dark,2);
+    d.disk(496,340,4,motion);d.disk(496+shift,340,4,gold);
+    d.text(535,325,'Naloop',ink,14);
+  });
+}
+
+function road(d,p,s,outside){
+  const xy=x=>[58+0.60*x,284-elevation(p,x)*2.65];
+  const points=Array.from({length:81},(_,i)=>xy(i*12.5));
+  d.part(3,()=>{
+    d.stroke([[58,312],...points,[658,312]],'#86a99a',2,true,'#d5e8df');
+    d.stroke(points,motion,4);
+    for(let i=0;i<=4;i++)d.text(49+i*150,334,String(i*250)+' m',dark,14);
+  });
+  const [x,y]=xy(s.x);
+  const bx=clamp(x,82,632);
+  bicycle(d,bx-20,y-12,0.16,s.x,s.x,s.x,p.posture+1);
+  d.disk(x,y,5,gold);
+  if(outside)return;
+  const a=ride(p,s.x);
+  const parts=[['Lucht',a.drag,force],['Rol',a.roll,gold],['Helling',a.climb,motion]];
+  parts.forEach(([name,value,ink],i)=>d.part(i,()=>{
+    const x=105+i*220,y=76;
+    d.text(x-38,y-15,name,ink);
+    d.stroke([[x,y-8],[x,y+8]],dark);
+    d.arrow(x,y,x+clamp(-value*0.73,-80,80),y,ink);
+  }));
+}
+
+export const scenes={
+  derailleur:(d,p,s,o)=>drivetrain(d,p,s,o,true),
+  ketting:(d,p,s,o)=>drivetrain(d,p,s,o,false),
+  naaf:gearbox,vrijloop:freewheel,remmen:brakes,
+  'elektrische-fiets':electricBike,dynamica:lean,rijweerstand:road,
+};
