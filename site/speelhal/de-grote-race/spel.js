@@ -12,7 +12,8 @@
   const RUSTIG_BEELD = SH.minderBeweging();
 
   const OPSLAG = 'degroterace_instellingen';
-  const inst = Object.assign({ stand: 'normaal' }, SH.lees(OPSLAG, {}));
+  const aanraakscherm = !!(window.matchMedia && matchMedia('(pointer: coarse)').matches);
+  const inst = Object.assign({ stand: 'normaal', autoZwem: aanraakscherm, autoStuur: aanraakscherm }, SH.lees(OPSLAG, {}));
 
   /* ---------- parcours: vloeiende paden uit de steunpunten ---------- */
   function bouwPad(pt) {
@@ -169,6 +170,11 @@
       stuur = Math.max(-1, Math.min(1, dh * 3));
     }
     ik.hoek += stuur * 3.3 * dt;
+    if (!ik.af && !ik.vast) {
+      if (inst.autoStuur && !stuur) autoStuur(ik, dt);
+      if (inst.autoStuur && stuur && ik.pad === 'P2' && ik.idx > PAD.P2.length - 30) S.kantKeuze = (aanraak ? aanraak.x < ik.x : stuur < 0) ? 'PL' : 'PR';
+      if (inst.autoZwem && S.t - ik.laatsteSlag >= 0.46 && ik.kramp <= 0) slag(ik);
+    }
 
     for (const r of S.racers) beweeg(r, dt);
     if (fase !== 'spel') return;
@@ -298,6 +304,25 @@
       if (r.item !== 'condoom' || achter) { gebruik(r); r.itemKlok = rnd(3, 7); }
     }
   }
+  /* Hulp voor de speler: volgt het pad. Bij de splitsing kies jij met ◀ of ▶ (anders kiest het toeval). */
+  function autoStuur(r, dt) {
+    let pad = PAD[r.pad], t;
+    if (r.pad === 'P2' && r.idx > PAD.P2.length - 30 && !S.kantKeuze && !S.kantGevraagd) {
+      S.kantGevraagd = true; zweef('Kies een eileider: ◀ links of rechts ▶', r.x, r.y - 50, '#ffe14d');
+    }
+    if (r.pad === 'P2' && r.idx > pad.length - 10) {
+      if (!S.kantKeuze) S.kantKeuze = pak(['PL', 'PR']);
+      t = PAD[S.kantKeuze][4];
+    } else if ((r.pad === 'PL' || r.pad === 'PR') && S.eicel && r.pad !== S.eicel && r.idx > pad.length - 6) { S.autoTerug = true; t = pad[Math.max(0, r.idx - 6)]; }
+    else if ((r.pad === 'PL' || r.pad === 'PR') && S.autoTerug) {
+      if (r.idx <= 2) { S.autoTerug = false; S.kantKeuze = r.pad === 'PL' ? 'PR' : 'PL'; const e = laatste('P2'); t = { x: e.x, y: e.y + 30 }; }
+      else t = pad[Math.max(0, r.idx - 6)];
+    } else t = pad[Math.min(pad.length - 1, r.idx + 7)];
+    const doel = Math.atan2(t.y - r.y, t.x - r.x);
+    let dh = doel - r.hoek; while (dh > Math.PI) dh -= 2 * Math.PI; while (dh < -Math.PI) dh += 2 * Math.PI;
+    r.hoek += Math.max(-1, Math.min(1, dh * 4)) * 3.4 * dt;
+  }
+
   function stuurNaar(r, x, y, dt) {
     const doel = Math.atan2(y - r.y, x - r.x);
     let dh = doel - r.hoek; while (dh > Math.PI) dh -= 2 * Math.PI; while (dh < -Math.PI) dh += 2 * Math.PI;
@@ -365,7 +390,7 @@
       if (r.mens && r.onkw > 0 && !RUSTIG_BEELD && ((r.onkw * 8) | 0) % 2) g.globalAlpha = 0.5;
       tekenZaadcel(r.x, r.y, r.hoek, r.kleur, 1, S.t * (6 + r.v / 30) + r.id);
       g.globalAlpha = 1;
-      if (r.mens) {
+      if (r.mens && !inst.autoZwem) {
         // ritmering: groen = goed moment voor de volgende slag
         const dt = S.t - r.laatsteSlag, goed = dt >= 0.3 && dt <= 0.62;
         g.strokeStyle = r.kramp > 0 ? '#ff8a8a' : goed ? '#5dff8f' : 'rgba(255,255,255,.35)'; g.lineWidth = 3;
@@ -448,6 +473,7 @@
   }
   function vulMenu() {
     document.querySelectorAll('[data-stand]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.stand === inst.stand)));
+    $('autoZwem').checked = !!inst.autoZwem; $('autoStuur').checked = !!inst.autoStuur;
     const r = SH.ranglijst('de-grote-race');
     $('records').innerHTML = r.length ? '<caption class="klein">Records op dit apparaat</caption>' +
       r.slice(0, 5).map((x, i) => `<tr><td>${i + 1}.</td><td>${x.naam}</td><td>${x.score}</td></tr>`).join('') : '';
@@ -529,7 +555,7 @@
     const r = c.getBoundingClientRect(), sx = (e.clientX - r.left) * W / r.width, sy = (e.clientY - r.top) * H / r.height;
     return { x: sx - W / 2 + S.cam.x, y: sy - (H / 2 + 30) + S.cam.y };
   }
-  c.addEventListener('pointerdown', e => { if (fase !== 'spel') return; c.setPointerCapture(e.pointerId); aanraak = naarWereld(e); slag(S.ik); });
+  c.addEventListener('pointerdown', e => { if (fase !== 'spel') return; c.setPointerCapture(e.pointerId); aanraak = naarWereld(e); if (!inst.autoZwem) slag(S.ik); });
   c.addEventListener('pointermove', e => { if (aanraak) aanraak = naarWereld(e); });
   ['pointerup', 'pointercancel'].forEach(n => c.addEventListener(n, () => { aanraak = null; }));
   document.querySelectorAll('[data-stuur]').forEach(b => {
@@ -546,6 +572,8 @@
   $('opnieuw').onclick = start;
   $('naarMenu').onclick = () => { S = null; vulMenu(); toon('menu'); };
   $('bewaar').onclick = () => { SH.voegToe('de-grote-race', $('letters').value || 'AAA', S.eindScore); $('bewaar').disabled = true; $('eindRecord').hidden = true; meld('Record bewaard.'); };
+  $('autoZwem').onchange = e => { inst.autoZwem = e.target.checked; SH.bewaar(OPSLAG, inst); };
+  $('autoStuur').onchange = e => { inst.autoStuur = e.target.checked; SH.bewaar(OPSLAG, inst); };
   document.querySelectorAll('[data-stand]').forEach(b => b.onclick = () => { inst.stand = b.dataset.stand; SH.bewaar(OPSLAG, inst); vulMenu(); });
 
   function pas() {

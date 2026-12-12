@@ -61,6 +61,9 @@
     .bediening { position: fixed; bottom: 0; left: 0; right: 0; z-index: 3; padding: 4px; pointer-events: none; }
     .bediening button { pointer-events: auto; background: rgba(7,6,15,.55); }
   }
+  .vinkjes { display: grid; gap: 6px; justify-content: center; text-align: left; margin: 8px auto; max-width: 560px; }
+  .vinkjes label { display: grid; grid-template-columns: 24px 1fr; column-gap: 12px; align-items: center; min-height: 44px; cursor: pointer; line-height: 1.3; }
+  .vinkjes input { width: 24px; height: 24px; accent-color: #ff4fd8; flex: none; }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 </style>
 </head>
@@ -79,8 +82,12 @@
         <button class="keuze" data-stand="normaal" aria-pressed="true">Normaal</button>
         <button class="keuze" data-stand="snel" aria-pressed="false">Turbo</button>
       </div>
+      <div class="vinkjes">
+        <label><input type="checkbox" id="autoZwem"><span>Zwemmen gaat vanzelf<br><span class="klein">De zweepslag tikt zelf in het goede ritme.</span></span></label>
+        <label><input type="checkbox" id="autoStuur"><span>Sturen gaat vanzelf<br><span class="klein">Jij ontwijkt, kiest de eileider en gebruikt voorwerpen.</span></span></label>
+      </div>
       <div class="rij"><button class="groot" id="start">START ▶</button></div>
-      <p class="klein">Pijltjes links/rechts (of A/D): sturen · spatie of pijltje omhoog: zweepslag · X: voorwerp gebruiken · P: pauze. Op een tablet: tik op het scherm, dan zwem je naar je vinger.</p>
+      <p class="klein">Pijltjes links/rechts (of A/D): sturen · spatie of pijltje omhoog: zweepslag · X: voorwerp gebruiken · P: pauze. Op een telefoon of tablet: zet de vinkjes aan en houd je vinger op het scherm om bij te sturen.</p>
       <table class="records" id="records" aria-label="Records op dit apparaat"></table>
       <div class="rij"><a class="knop" href="../">← Terug naar de speelhal</a></div>
     </div>
