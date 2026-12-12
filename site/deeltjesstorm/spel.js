@@ -608,6 +608,10 @@ window.addEventListener('keydown', e => {
   if (keys[k]) return; keys[k] = true;
   if (k === 'r' && scherm !== 'spel') { retro = !retro; save.retro = retro; bewaar(); }
   if (k === 'm') { save.stil = !save.stil; bewaar(); }
+  if (scherm === 'jacht' && jacht && jacht.fase === 'vraag') {
+    const n = parseInt(k, 10);
+    if (n >= 1 && n <= jacht.doelen.length) { kiesJacht(jacht.doelen[n - 1]); return; }
+  }
   if (scherm === 'spel') {
     if (k === ' ' || k === 'j') wisselLading();
     if (k === 'q' || k === 'k' || k === 'b') bom();
@@ -1286,16 +1290,17 @@ function maakJachtVragen() {
   });
 }
 function startJacht() {
-  jacht = { vragen: maakJachtVragen(), i: -1, fase: 'intro', t: 0, goed: 0, doelen: [], kogels: [], cd: 0, uitslag, perfect: false };
+  jacht = { vragen: maakJachtVragen(), i: -1, fase: 'intro', t: 0, goed: 0, doelen: [], schot: null, uitslag, perfect: false };
   bullets = []; ebullets = []; enemies = []; torens = []; items = []; boss = null; laser = null; msg = null;
   P.x = W / 2; P.y = H - 90; P.inv = 0;
   scherm = 'jacht'; sfx.pick();
 }
 function volgendeJachtVraag() {
-  const j = jacht; j.i++; j.t = 0; j.kogels = [];
+  const j = jacht; j.i++; j.t = 0; j.schot = null;
   if (j.i >= j.vragen.length) { j.fase = 'klaar'; j.perfect = j.goed === j.vragen.length; const m = j.goed * 10 + (j.perfect ? 30 : 0); j.munten = m; save.munten += m; bewaar(); if (j.perfect) sfx.ster(); return; }
   j.fase = 'vraag';
   const v = j.vragen[j.i];
+  meld(`Ionenjacht vraag ${j.i + 1}: kies de ${v.type === 'naam' ? 'formule' : 'naam'} van ${v.type === 'naam' ? v.ion.naam : v.ion.f + v.ion.q}.`);
   j.doelen = v.opties.map((ion, k) => {
     const tekst = v.type === 'naam' ? null : ion.naam, w = v.type === 'naam' ? 84 : Math.max(96, textW(ctx, tekst, 15, 700) + 28);
     const dir = k % 2 ? -1 : 1;
@@ -1304,35 +1309,34 @@ function volgendeJachtVraag() {
 }
 function jachtStep(dt) {
   const j = jacht; j.t += dt;
-  // speler: bewegen en één rechte straal (zodat je precies kiest)
-  let mx = 0, my = 0;
-  if (keys['arrowleft'] || keys['a']) mx -= 1; if (keys['arrowright'] || keys['d']) mx += 1;
-  if (keys['arrowup'] || keys['w']) my -= 1; if (keys['arrowdown'] || keys['s']) my += 1;
-  if (mx || my) { const l = Math.hypot(mx, my); P.x += mx / l * 270 * dt; P.y += my / l * 270 * dt; }
-  P.x = Math.max(14, Math.min(W - 14, P.x)); P.y = Math.max(H * 0.62, Math.min(H - 24, P.y));
-  if (j.fase === 'intro') { if (j.t > 2.6) volgendeJachtVraag(); return; }
+  P.x += (W / 2 - P.x) * Math.min(1, dt * 6); P.y += (H - 90 - P.y) * Math.min(1, dt * 6);
+  if (j.fase === 'intro') { if (j.t > 3) volgendeJachtVraag(); return; }
   if (j.fase === 'klaar') return;
   j.doelen.forEach(d => { d.x += d.vx * dt; if (d.x < -d.w / 2) d.x = W + d.w / 2; if (d.x > W + d.w / 2) d.x = -d.w / 2; });
   if (j.fase === 'vraag') {
-    j.cd -= dt;
-    if (j.cd <= 0) { j.cd = 0.2; j.kogels.push({ x: P.x, y: P.y - 16 }); }
-    j.kogels.forEach(k => { k.y -= 620 * dt; });
-    j.kogels = j.kogels.filter(k => {
-      if (k.y < -10) return false;
-      const d = j.doelen.find(dd => Math.abs(k.x - dd.x) < dd.w / 2 && Math.abs(k.y - dd.y) < dd.h / 2);
-      if (!d) return true;
-      antwoordJacht(d); return false;
-    });
-    if (j.t > 14) antwoordJacht(null);
+    const sc = j.schot;
+    if (sc) {
+      // het schot gaat recht op het gekozen antwoord af, ook als dat beweegt
+      const dx = sc.doel.x - sc.x, dy = sc.doel.y - sc.y, l = Math.hypot(dx, dy), v = 760 * dt;
+      if (l <= v + 6) { j.schot = null; antwoordJacht(sc.doel); }
+      else { sc.x += dx / l * v; sc.y += dy / l * v; sc.a = Math.atan2(dy, dx); }
+    } else if (j.t > 14) antwoordJacht(null);
   } else if (j.fase === 'feedback') {
-    j.kogels = [];
     if (j.t > 2.2) volgendeJachtVraag();
   }
+}
+function kiesJacht(d) {
+  const j = jacht;
+  if (!j || j.fase !== 'vraag' || j.schot) return;
+  j.schot = { x: P.x, y: P.y - 16, doel: d, a: -Math.PI / 2 };
+  d.gekozen = true;
+  beep(700, 1100, 0.08, 0.05, 'triangle');
 }
 function antwoordJacht(d) {
   const j = jacht, v = j.vragen[j.i], goedD = j.doelen.find(x => x.ion === v.ion);
   j.fase = 'feedback'; j.t = 0;
   goedD.status = 'goed';
+  meld(d && d.ion === v.ion ? 'Goed!' : `Het goede antwoord is ${v.ion.naam}, ${v.ion.f}${v.ion.q}.`);
   if (d && d.ion === v.ion) {
     j.goed++; sfx.pick(); burst(d.x, d.y, ['#9dffb0', '#ffffff', '#7fe3ff'], 30, 200);
     for (let i = 0; i < 4; i++) coins.push({ x: d.x, y: d.y, vx: (Math.random() - 0.5) * 120, vy: -60, t: 0 });
@@ -1354,7 +1358,7 @@ function schermJacht(g) {
   if (j.fase === 'intro') {
     dim(g, 0.5);
     label(g, 'IONENJACHT', W / 2, 220, 30, '#ffd84a');
-    para(g, 'Bonusronde! Bovenin staat een ion. Schiet het ion dat erbij hoort. Een fout kost niets.', W / 2, 262, W - 60, 14, '#dbe4f7', 20);
+    para(g, touchUI ? 'Bonusronde! Bovenin staat een ion. Tik op het goede antwoord: je atoom schiet erop. Een fout kost niets.' : 'Bonusronde! Bovenin staat een ion. Klik op het goede antwoord of druk op 1 tot 4: je atoom schiet erop. Een fout kost niets.', W / 2, 262, W - 60, 14, '#dbe4f7', 20);
     playerAtom(g, P.x, P.y, T, P.pol, false, 0);
     return;
   }
@@ -1388,8 +1392,13 @@ function schermJacht(g) {
     const tc = d.status === 'fout' ? '#7d89a8' : '#ffffff';
     if (v.type === 'naam') ionLabel(g, d.ion.f, d.ion.q, d.x, d.y + 2, 17, tc); else label(g, d.ion.naam, d.x, d.y + 1, 15, tc, 'center', 700);
     if (kleur) label(g, d.status === 'goed' ? (retro ? 'GOED' : '✓') : (retro ? 'FOUT' : '✗'), x0 + d.w - 4, y0 - 2, 12, kleur, 'right', 800);
+    const nr = j.doelen.indexOf(d) + 1;
+    if (!touchUI) label(g, String(nr), x0 + 8, y0 + 9, 10, '#8fa0c4', 'left', 700);
+    if (d.gekozen && j.fase === 'vraag') focusRand(g, x0, y0, d.w, d.h);
+    if (j.fase === 'vraag' && !j.schot) hits.push({ x: x0 - 8, y: y0 - 8, w: d.w + 16, h: d.h + 16, fn: () => kiesJacht(d), stil: true, naam: `Antwoord ${nr}: ${v.type === 'naam' ? d.ion.f + d.ion.q : d.ion.naam}` });
   });
-  j.kogels.forEach(k => { glow(g, k.x, k.y, 11, '#38c6ff', 0.75); g.fillStyle = retro ? '#ffec27' : '#e6fbff'; if (retro) g.fillRect(k.x - 2, k.y - 5, 4, 10); else { g.beginPath(); g.ellipse(k.x, k.y, 2.4, 6, 0, 0, 7); g.fill(); } });
+  const k = j.schot;
+  if (k) { glow(g, k.x, k.y, 16, '#38c6ff', 0.9); g.fillStyle = retro ? '#ffec27' : '#e6fbff'; if (retro) g.fillRect(k.x - 3, k.y - 3, 6, 6); else { g.beginPath(); g.ellipse(k.x, k.y, 3, 7, k.a + Math.PI / 2, 0, 7); g.fill(); } }
   playerAtom(g, P.x, P.y, T, P.pol, false, 0);
   if (j.fase === 'feedback') {
     const tekst = j.oordeel ? 'Goed!' : j.teLaat ? 'Te laat. Dit is het goede antwoord:' : 'Niet goed. Dit is het goede antwoord:';
