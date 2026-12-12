@@ -223,7 +223,8 @@ jobs:
   # server onbereikbaar, probeer dan precies één keer opnieuw op een nieuwe computer.
   publiceren_opnieuw:
     needs: [publiceren]
-    if: needs.publiceren.result == 'success' && needs.publiceren.outputs.onbereikbaar == 'true'
+    # always(): anders slaat GitHub deze job over zodra een eerdere job (bijv. rekenlab) is overgeslagen.
+    if: always() && needs.publiceren.result == 'success' && needs.publiceren.outputs.onbereikbaar == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps: *publicatiestappen
