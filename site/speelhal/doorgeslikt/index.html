@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doorgeslikt – Speelhal</title>
+<meta name="description" content="Verborgen arcadespel: kom heel door het spijsverteringskanaal en ontwijk de enzymen.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="../../gedeeld/lettertypen.css">
+<style>
+  /* Speelhal-uitzondering (AGENTS.md §10): eigen arcadestijl, donker. */
+  @font-face { font-family: 'Press Start 2P'; font-style: normal; font-weight: 400; font-display: swap;
+    src: url(../lettertypen/press-start-2p-latin-400-normal.woff2) format('woff2'); }
+  :root { --tekst: #ecf3ff; --zacht: #b9c3dd; --geel: #ffe14d; --roze: #ff4fd8; --groen: #5dff8f; --cyaan: #3ee8ff;
+          --pixel: 'Press Start 2P', 'Share Tech Mono', monospace; --mono: 'Share Tech Mono', ui-monospace, monospace; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #07060f; color: var(--tekst); font: 18px/1.5 var(--mono); }
+  body { display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden;
+         -webkit-user-select: none; user-select: none; }
+  #veld { position: relative; }
+  canvas { display: block; touch-action: none; background: #1a0710; border-radius: 8px; outline: none; }
+  :focus-visible { outline: 3px solid var(--geel); outline-offset: 2px; }
+  canvas:focus-visible { outline: 2px solid rgba(62,232,255,.55); outline-offset: 2px; }
+  .bediening { display: flex; gap: 8px; align-items: center; justify-content: center; flex-wrap: wrap; padding: 8px; }
+  button, .knop { font: inherit; color: var(--tekst); background: rgba(62,232,255,.08); border: 2px solid var(--cyaan);
+         border-radius: 6px; min-height: 44px; min-width: 44px; padding: 6px 14px; cursor: pointer; text-decoration: none;
+         display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+  button:hover, .knop:hover { background: rgba(62,232,255,.2); }
+  .schild { font-family: var(--pixel); font-size: 14px; min-width: 64px; }
+  .schild[aria-pressed="true"] { background: #fff; color: #111; box-shadow: 0 0 10px #fff; }
+  .schild[data-deel="K"] { border-color: #ffd23f; } .schild[data-deel="E"] { border-color: #ff6b9a; } .schild[data-deel="V"] { border-color: #8fd3ff; }
+  .scherm { position: fixed; inset: 0; z-index: 5; display: flex; align-items: center; justify-content: center; padding: 12px;
+            background: rgba(7, 6, 15, .88); border-radius: 8px; overflow: auto; }
+  .scherm[hidden] { display: none; }
+  .paneel { max-width: 620px; width: 100%; text-align: center; }
+  h1 { font: 400 clamp(20px, 4.4vw, 40px)/1.3 var(--pixel); margin: 0 0 10px; color: #fff;
+       text-shadow: 0 0 6px var(--groen), 0 0 18px var(--groen); }
+  h2 { font: 400 clamp(14px, 2.6vw, 20px)/1.4 var(--pixel); margin: 0 0 12px; color: var(--geel); }
+  .paneel p { margin: 8px auto; max-width: 60ch; }
+  .rij { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin: 12px 0; }
+  .keuze[aria-pressed="true"] { background: var(--cyaan); color: #07060f; }
+  .groot { font-family: var(--pixel); font-size: 14px; border-color: var(--geel); color: var(--geel); background: rgba(255,225,77,.08); }
+  .klein { font-size: 15px; color: var(--zacht); }
+  .sterren { font-size: 34px; letter-spacing: 6px; color: var(--geel); }
+  .records { margin: 6px auto; border-collapse: collapse; font-size: 16px; }
+  .records td { padding: 2px 10px; }
+  .antwoorden { display: grid; gap: 8px; margin: 12px 0; }
+  .antwoorden button { justify-content: flex-start; text-align: left; }
+  .goed { color: var(--groen); } .fout { color: #ff8a8a; }
+  input.letters { font: 400 20px var(--pixel); width: 5.5em; text-align: center; text-transform: uppercase;
+                  background: #000; color: var(--geel); border: 2px solid var(--geel); border-radius: 6px; padding: 8px; }
+  #info { width: 100%; max-width: 960px; min-height: 4.6em; padding: 6px 12px; font-size: 16px; line-height: 1.45;
+          border-bottom: 1px solid #3a3160; }
+  #info b { font: 400 12px var(--pixel); color: var(--geel); margin-right: 8px; }
+  #info .tip { color: var(--groen); display: block; }
+  @media (max-width: 700px) { #info { font-size: 15px; } }
+  @media (max-height: 500px) { #info { font-size: 13px; min-height: 0; padding: 3px 10px; } .bediening { padding: 4px; } }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+</style>
+</head>
+<body>
+<div id="veld">
+  <canvas id="c" width="960" height="540" tabindex="0"
+    aria-label="Doorgeslikt. Speelveld. Pijltjes of WASD om te bewegen. 1, 2 en 3 zetten de schilden voor koolhydraat, eiwit en vet aan of uit. P is pauze."></canvas>
+
+  <section class="scherm" id="menu" aria-labelledby="menuTitel">
+    <div class="paneel">
+      <h1 id="menuTitel">DOORGESLIKT</h1>
+      <p>Jij bent een hap voedsel met drie onderdelen: <b style="color:#ffd23f">K</b> koolhydraat (zetmeel), <b style="color:#ff6b9a">E</b> eiwit en <b style="color:#8fd3ff">V</b> vet. In het midden zit een vezel.</p>
+      <p>Kom zo heel mogelijk door het spijsverteringskanaal. Elk enzym breekt maar één soort stof af. Zet op tijd het goede schild aan. Je hebt maar twee schilden tegelijk.</p>
+      <div class="rij" role="group" aria-label="Stand">
+        <button class="keuze" data-stand="rustig" aria-pressed="false">Rustig</button>
+        <button class="keuze" data-stand="normaal" aria-pressed="true">Normaal</button>
+        <button class="keuze" data-stand="vreetbui" aria-pressed="false">Vreetbui</button>
+      </div>
+      <div class="rij" role="group" aria-label="Namen van de enzymen">
+        <button class="keuze" data-niveau="eenvoudig" aria-pressed="true">Eenvoudige namen</button>
+        <button class="keuze" data-niveau="havo" aria-pressed="false">Havo/vwo-namen</button>
+      </div>
+      <div class="rij"><button class="groot" id="start">START ▶</button></div>
+      <p class="klein">Pijltjes of WASD: bewegen · 1 2 3 (of J K L): schild K E V · P: pauze. Op een tablet: sleep met je vinger en tik op de schildknoppen. Op een telefoon: houd hem dwars.</p>
+      <table class="records" id="records" aria-label="Records op dit apparaat"></table>
+      <div class="rij"><a class="knop" href="../">← Terug naar de speelhal</a></div>
+    </div>
+  </section>
+
+  <section class="scherm" id="pauze" hidden aria-labelledby="pauzeTitel">
+    <div class="paneel">
+      <h2 id="pauzeTitel">PAUZE</h2>
+      <div class="rij"><button class="groot" id="verder">VERDER ▶</button><button id="stoppen">Stoppen</button></div>
+    </div>
+  </section>
+
+  <section class="scherm" id="vraag" hidden aria-labelledby="vraagTitel">
+    <div class="paneel">
+      <h2 id="vraagTitel">HERKANSING</h2>
+      <p>Beantwoord deze vraag goed. Dan speel je verder en krijgt elk onderdeel weer twee stukjes.</p>
+      <p id="vraagTekst"></p>
+      <div class="antwoorden" id="antwoorden"></div>
+      <p id="vraagUitleg" aria-live="polite"></p>
+      <div class="rij"><button id="vraagSla">Overslaan</button></div>
+    </div>
+  </section>
+
+  <section class="scherm" id="eind" hidden aria-labelledby="eindTitel">
+    <div class="paneel">
+      <h2 id="eindTitel"></h2>
+      <p class="sterren" id="eindSterren" aria-hidden="true"></p>
+      <p id="eindTekst"></p>
+      <p id="eindOpname" class="klein"></p>
+      <div id="eindRecord" hidden>
+        <p><b>Nieuw record!</b> Typ drie letters.</p>
+        <div class="rij"><input class="letters" id="letters" maxlength="3" aria-label="Drie letters voor de ranglijst" autocomplete="off"><button id="bewaar">Bewaar</button></div>
+      </div>
+      <div class="rij"><button class="groot" id="opnieuw">OPNIEUW</button><button id="naarMenu">Menu</button></div>
+      <p class="klein"><a class="knop" href="../../biologie/spijsvertering/spijsverteringslab.html">Leer meer in Spijsvertering</a></p>
+    </div>
+  </section>
+</div>
+
+<div id="info" aria-hidden="true"></div>
+<div class="bediening" id="bediening">
+  <button class="schild" data-deel="K" aria-pressed="false" aria-label="Schild koolhydraat (1)">K</button>
+  <button class="schild" data-deel="E" aria-pressed="false" aria-label="Schild eiwit (2)">E</button>
+  <button class="schild" data-deel="V" aria-pressed="false" aria-label="Schild vet (3)">V</button>
+  <button id="knopPauze" aria-label="Pauze (P)">❚❚ Pauze</button>
+</div>
+<p class="sr" id="melding" aria-live="polite"></p>
+
+<script src="../speelhal.js"></script>
+<script src="data.js"></script>
+<script src="vragen.js"></script>
+<script src="spel.js"></script>
+</body>
+</html>
