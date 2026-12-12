@@ -1,6 +1,6 @@
 # Duurzame-energielab · sessie 7 van #1290
 
-[Open het lab](../../site/techniek/duurzame-energielab/) · [Werkplan #1290](https://github.com/jtreinders/Oefenlab/issues/1290) · branch `codex/duurzame-energielab`
+[Open het lab](../../site/techniek/duurzame-energielab/) · [Werkplan #1290](https://github.com/jtreinders/Oefenlab/issues/1290) · [Implementatie-PR #1301](https://github.com/jtreinders/Oefenlab/pull/1301) · branch `codex/duurzame-energielab`
 
 Alle zes proeven zijn gebouwd. Elke proef opent in **Vrij proberen** en heeft presets, een geanimeerde doorsnede of stroomschema, live meetwaarden, één of twee grafieken en een balans met afzonderlijke verliesposten. **Uitleg** heeft drie stappen en meetvoorbeelden. Het **Oefenen**-leerpad heeft zes gegenereerde concept-en-rekenvragen per module, met inhoudelijke feedback, afnemende hulp en lokaal bewaarde voortgang. De meetuitkomsten worden na het antwoord zichtbaar. De bedoeling is kwalitatief vergelijken en aflezen op vmbo, rekenen aan het schema op mbo, en werkpunten, modelaannames en energiebalansen analyseren op hbo.
 
@@ -27,7 +27,7 @@ python3 -m http.server 3000 --bind 0.0.0.0 --directory site
 python3 bronnen/duurzame-energielab/tests/browser.py
 ```
 
-De oefenronde controleert komma-invoer, herstel na een onjuist antwoord, het bewaren van een antwoord bij een werkvormwissel en blijvende beheersing na herladen. Chromium test op 1280, 390 en 320 px en met verminderde beweging en geblokkeerde lokale opslag. De sitecontrole rapporteert op deze basis één reeds aanwezige waarschuwing voor de animatiebediening van Stereolab. De verplichte CI draait op dezelfde workflow als overige labs. De modellen en vormgeving zijn nog niet in onderwijspraktijk, op een fysiek mobiel apparaat, in Safari of met een schermlezer beproefd. Praktijkbevindingen kunnen bij [#1290](https://github.com/jtreinders/Oefenlab/issues/1290) worden verzameld.
+Alle 12 modeltests zijn geslaagd. De oefenronde controleert komma-invoer, herstel na een onjuist antwoord, het bewaren van een antwoord bij een werkvormwissel en blijvende beheersing na herladen. Chromium test op 1280, 390 en 320 px en met verminderde beweging en geblokkeerde lokale opslag. De sitecontrole rapporteert op deze basis één reeds aanwezige waarschuwing voor de animatiebediening van Stereolab. De verplichte CI draait op dezelfde workflow als overige labs. De modellen en vormgeving zijn nog niet in onderwijspraktijk, op een fysiek mobiel apparaat, in Safari of met een schermlezer beproefd. Praktijkbevindingen kunnen bij [#1290](https://github.com/jtreinders/Oefenlab/issues/1290) worden verzameld.
 
 ## Registratievoorstel voor de integratie-PR
 
@@ -54,7 +54,7 @@ Plaats één tegel bij **Techniek → Energie en installaties**. Het beeld is ee
 | T-086 Brandstofcel | Deels. Het bestaande Elektrochemielab blijft de gedetailleerde celproef. Hier is de brandstofcel een opslagstap met vast rendement. | `#energieopslag/vrij`, route Waterstof |
 | T-087 Accu en batterijmanagement | Deels. De accu is als opslagroute en voorraad aanwezig. Batterijmanagement valt onder een ander werkpakket. | `#energieopslag/vrij`, `#energiesysteem/vrij` |
 
-De techniekregisterregels behouden hun ID en krijgen bij registratie de implementatie-PR als referentie. Pompaccumulatie is een opslagvergelijking naast T-081 (de bestaande waterkrachtcentrale). Het ideeënregister voor nieuwe labs bevat geen bestaand I-ID voor dit cluster. Voor de twee bredere opslag- en systeemproeven worden geen nummers gereserveerd.
+De techniekregisterregels behouden hun ID en krijgen bij registratie [#1301](https://github.com/jtreinders/Oefenlab/pull/1301) als implementatieverwijzing. Pompaccumulatie is een opslagvergelijking naast T-081 (de bestaande waterkrachtcentrale). Het ideeënregister voor nieuwe labs bevat geen bestaand I-ID voor dit cluster. Voor de twee bredere opslag- en systeemproeven worden geen nummers gereserveerd.
 
 ### Openbaar logboek
 
