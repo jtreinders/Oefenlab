@@ -1,0 +1,103 @@
+:root { color-scheme: light; }
+[hidden] { display: none !important; }
+.verdieping { max-width: 1220px; }
+.verdieping .top { align-items: flex-end; justify-content: space-between; gap: 12px 24px; }
+.verdieping .labkop { min-width: 0; }
+#terug-lab { display: inline-flex; min-height: 44px; align-items: center; color: var(--vak); }
+.verdieping .logo { font-size: clamp(2rem, 5vw, 3.3rem); overflow-wrap: anywhere; }
+.niveau { margin: 0.35rem 0 0; color: var(--ol-soft); font-weight: 700; }
+.verdieping p { max-width: 68ch; }
+.proefkiezer { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; font-weight: 700;
+  padding: 10px 16px; border: 1px solid var(--vak); background: var(--vak-soft); border-radius: 10px; margin: 0 0 14px; }
+.proefkiezer select { flex: 1 1 220px; max-width: 420px; }
+.proefvlak { display: grid; grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr); gap: 14px; align-items: start; }
+.verdieping .card { margin-bottom: 12px; }
+.verdieping .meting { position: sticky; top: 12px; }
+.verdieping main { padding-bottom: 26px; }
+.verdieping select, .verdieping input[type="text"] { min-height: 44px; border: 1px solid var(--ol-veldrand);
+  font: inherit; color: inherit; background: white; border-radius: 8px; padding: 7px 10px; min-width: 0; max-width: 100%; }
+.invoer { display: grid; grid-template-columns: minmax(0, 1fr) max-content; column-gap: 6px; align-items: center;
+  font-weight: 700; margin: 12px 0; }
+.invoer output { color: var(--vak); }
+.invoer select, .invoer input { grid-column: 1 / -1; width: 100%; }
+.invoer input { margin: 0; min-height: 44px; accent-color: var(--vak); }
+.knoppen { display: flex; flex-wrap: wrap; gap: 8px; }
+.verdieping :focus-visible { outline: 3px solid var(--ol-ink); outline-offset: 2px; }
+.onderzoek summary, .verdieping .docent summary { min-height: 44px; align-content: center; font-weight: 700; cursor: pointer; }
+.instrumenten { display: flex; gap: 4px; align-items: center; }
+#beeld:empty, #grafiek:empty { display: none; }
+.instrumenten > div { flex: 1; min-width: 0; }
+.instrumenten:has(#app) #beeld { flex: 0 0 29%; }
+.instrumenten:has(#app) #grafiek { flex: 1; }
+.instrumenten:has(.enzym-beeld) { display: grid; }
+.instrumenten svg { width: 100%; height: auto; display: block; overflow: visible; font-family: inherit; }
+.instrumenten svg text { fill: var(--ol-ink); font-size: 15px; }
+.instrumenten svg .as-titel { font-weight: 700; }
+.instrumenten svg .rooster { stroke: #ded7e4; stroke-width: 1; }
+.instrumenten svg .as-lijn { stroke: #383140; stroke-width: 1.5; }
+.instrumenten svg .cursor-lijn { stroke: #272238; stroke-width: 1.8; stroke-dasharray: 4 4; }
+.legenda { padding: 0; display: flex; gap: 2px 12px; flex-wrap: wrap; }
+.legenda li { list-style: none; overflow-wrap: anywhere; }
+.legenda span { display: inline-block; width: 12px; height: 4px; margin-right: 5px;
+  vertical-align: middle; background: var(--kleur); }
+.verdieping .caption { border-top: 2px dashed var(--ol-line); text-align: left; padding: 10px 0 4px;
+  font-weight: 700; overflow-wrap: anywhere; min-height: 0; }
+.meetwaarden { margin: 6px 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); gap: 6px; }
+.meetwaarden > div { padding: 6px 9px; background: #f7f3fa; border-radius: 8px; overflow-wrap: anywhere; }
+.meetwaarden dt { font-size: 0.9rem; }
+.meetwaarden dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+.meet-tabel { width: 100%; table-layout: auto; border-collapse: collapse; margin: 10px 0 0; font-variant-numeric: tabular-nums; }
+.meet-tabel td, .meet-tabel th { border-bottom: 1px solid var(--ol-line); padding: 5px; text-align: left; overflow-wrap: anywhere; }
+.meet-tabel th { font-size: 0.9rem; }
+.verdieping .path li { display: flex; justify-content: space-between; gap: 8px; }
+.verdieping .vraagtekst { padding: 12px; border-radius: 8px; background: var(--vak-soft); font-weight: 700; }
+.verdieping fieldset { border: 0; padding: 0; margin: 4px 0 12px; min-inline-size: 0; }
+.verdieping .antwoordoptie { display: flex; gap: 8px; align-items: center; min-height: 44px; border: 1px solid var(--ol-veldrand);
+  border-radius: 8px; margin: 6px 0; padding: 6px 10px; cursor: pointer; }
+.verdieping .antwoordoptie:has(input:checked) { background: var(--vak-soft); border-color: var(--vak); }
+.verdieping input[type="text"] { display: block; margin: 4px 0 10px; }
+.enzym-beeld { display: flex; align-items: center; gap: 8px; }
+.enzym-beeld img { width: 34%; max-height: 142px; object-fit: contain; }
+.enzym-beeld p { margin: 5px 0; }
+#app .stand { fill: #545968; }
+#app .glass { fill: #e4f2f7; fill-opacity: .55; stroke: #40677a; stroke-width: 2; }
+#app .naoh { fill: #a7dbe8; transition: y .28s, height .28s; }
+#app .flask { stroke: #40677a; stroke-width: 3; fill: none; }
+#app .kraan { fill: #6a528b; }
+#app .tk { stroke: #29434d; stroke-width: 1.4; }
+#app .tl { font-size: 17px; }
+#app .lbl { font-size: 19px; font-weight: 700; }
+#app .small2 { display: none; }
+#app #flaskLiq { transition: fill .25s, y .25s; }
+#app.druppelt #stream { stroke: #4a96b2; stroke-width: 4; stroke-dasharray: 11 158; animation: druppel .48s ease-in; }
+@keyframes druppel {
+  from { stroke-dashoffset: 13; opacity: 1; }
+  to { stroke-dashoffset: -107; opacity: 0; }
+}
+@media (max-width: 880px) {
+  .proefvlak { grid-template-columns: minmax(0, 1fr); }
+  .verdieping .meting { position: static; }
+  .instrumenten:has(#app) { flex-direction: column; }
+  .instrumenten #app { max-width: 144px; margin: 0 auto; }
+  .verdieping .top { align-items: start; }
+}
+@media (max-width: 520px) {
+  .instrumenten { flex-direction: column; align-items: stretch; }
+  .instrumenten:has(#app) { align-items: stretch; }
+  .verdieping .path li { flex-wrap: wrap; }
+  .meet-tabel { font-size: .89rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #app *, #app.druppelt #stream { transition: none; animation: none; }
+}
+
+#proefkeuze { margin-top: 16px; }
+#proefkeuze select { display: block; width: 100%; margin: 5px 0 10px; }
+
+#proefnotities { max-width: 760px; }
+#meetlog .meet-tabel { margin-bottom: 12px; }
+#meetlog th:nth-child(2) { white-space: nowrap; }
+
+.stapkeuze { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 12px; }
+.stapkeuze .btn { min-width: 44px; padding-inline: 8px; }
+.stapkeuze .btn[aria-pressed="true"] { border-color: var(--vak); background: var(--vak-soft); }
