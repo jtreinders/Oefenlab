@@ -1,0 +1,80 @@
+[
+  {
+    "id": "nt2-lab",
+    "publicatiedatum": null,
+    "titel": "Oefen Nederlands met Arabische taalsteun",
+    "omschrijving": "Luister naar letters en woorden, bouw zinnen en oefen Nederlands voor school en daarbuiten.",
+    "vak": "nederlands",
+    "lab": "nederlands/taallabs/nt2/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "site/nederlands/taallabs/nt2/index.html",
+      "site/nederlands/taallabs/nt2/lessen.mjs",
+      "site/nederlands/taallabs/nt2/arabisch.mjs"
+    ]
+  },
+  {
+    "id": "gesprekslab",
+    "publicatiedatum": null,
+    "titel": "Oefen gesprekken in vier talen",
+    "omschrijving": "Reageer in een winkel, klas of sollicitatiegesprek. Kies een reactie of vergelijk je eigen antwoord met een voorbeeld.",
+    "vak": "nederlands",
+    "lab": "nederlands/taallabs/gesprek/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "site/nederlands/taallabs/gesprek/index.html",
+      "site/nederlands/taallabs/gesprek/situaties.mjs"
+    ]
+  },
+  {
+    "id": "uitspraaklab",
+    "publicatiedatum": null,
+    "titel": "Luister, zeg na en bekijk de mondstand",
+    "omschrijving": "Vergelijk klanken, klemtoon en ritme en luister desgewenst naar je opname in dezelfde pagina.",
+    "vak": "nederlands",
+    "lab": "nederlands/taallabs/uitspraak/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "site/nederlands/taallabs/uitspraak/index.html",
+      "site/nederlands/taallabs/uitspraak/voorbeelden.mjs",
+      "site/nederlands/taallabs/uitspraak/mond.js"
+    ]
+  },
+  {
+    "id": "grammatica-mix-context",
+    "publicatiedatum": null,
+    "titel": "Meng grammatica en oefen met korte berichten",
+    "omschrijving": "Wissel zinsdelen, woordsoorten en werkwoordsvormen af. Oefen ook met een afspraak, uitnodiging of schoolbericht.",
+    "vak": "nederlands",
+    "lab": "nederlands/grammaticalab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "site/nederlands/grammaticalab/index.html",
+      "site/nederlands/grammaticalab/app.js",
+      "site/nederlands/taallabs/grammatica/context.mjs",
+      "site/engels/grammatica/index.html",
+      "site/duits/grammatica/index.html",
+      "site/frans/grammatica/index.html"
+    ]
+  }
+]

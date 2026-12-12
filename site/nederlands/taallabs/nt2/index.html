@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NT2-lab</title>
+<meta name="description" content="Oefen Nederlandse klanken, woorden, zinnen en schooltaal met Arabische steun.">
+<link rel="stylesheet" href="../../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../../gedeeld/lab.css">
+<link rel="stylesheet" href="../taal.css">
+<link rel="icon" href="../../../favicon.ico">
+<script src="../../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="nederlands">
+<div class="wrap">
+  <header class="top">
+    <div><h1 class="logo">NT2-lab <small>Nederlands leren</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button id="tab-oefen" type="button" role="tab" data-tab="oefen" aria-controls="werkblad">Oefenen</button>
+      <button id="tab-vrij" type="button" role="tab" data-tab="vrij" aria-controls="werkblad" aria-selected="true">Vrij proberen</button>
+      <button id="tab-uitleg" type="button" role="tab" data-tab="uitleg" aria-controls="werkblad">Uitleg</button>
+    </nav>
+  </header>
+  <div id="instellingen" class="pick taal-instellingen"></div>
+  <div class="layout">
+    <main class="left"><div id="werkblad" class="left" role="tabpanel" aria-labelledby="tab-vrij"></div></main>
+    <aside id="beeld" class="viewer-card taal-beeld" aria-label="Oefenbeeld"></aside>
+  </div>
+  <p id="melding" class="sr-only" role="status"></p>
+  <details class="card docent uitklap"><summary>Voor de docent</summary><div id="docent"></div></details>
+</div>
+<script src="../../../terug.js" defer></script>
+<script src="../../../gedeeld/animatie-bediening.js" data-animatie-anchor="#beeld" defer></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

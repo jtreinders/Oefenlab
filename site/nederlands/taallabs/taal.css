@@ -1,0 +1,39 @@
+.taal-instellingen{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:end;margin-bottom:14px}
+.taal-instellingen label,.taal-veld{display:grid;gap:3px;flex:1 1 11rem;min-width:0;font-weight:700}
+.taal-instellingen select,.taal-veld input,.taal-veld textarea{width:100%;min-width:0;min-height:44px;border:2px solid var(--ol-veldrand);border-radius:8px;background:var(--card);padding:6px 10px}
+.taal-veld textarea{resize:vertical;min-height:88px}
+.taal-beeld{background:linear-gradient(150deg,var(--wash),var(--card) 74%)}
+.taal-beeld[hidden]{display:none}
+.taal-paneel{padding:clamp(12px,3vw,26px);display:grid;gap:12px}
+.taal-paneel h2,.taal-paneel p,.taal-paneel figure{margin:0}
+.taal-rij{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.taal-keuzes{display:grid;gap:8px;margin-block:12px}
+.taal-keuzes button{text-align:start;white-space:normal;overflow-wrap:anywhere}
+.taal-keuzes button[aria-pressed=true]{border-color:var(--vak);background:var(--wash);color:var(--ink)}
+.taal-poster{display:grid;gap:8px;min-height:145px;align-content:center}
+.taal-poster strong{font-size:clamp(1.3rem,3vw,2.4rem);line-height:1.2}
+.taal-poster .letter{font-size:clamp(3rem,9vw,6rem);color:var(--vak)}
+.taal-vertaling{background:var(--wash);border-inline-start:4px solid var(--vak);padding:10px 12px;border-radius:6px}
+[lang=ar]{font-family:Arial,sans-serif;font-size:1.14rem;line-height:1.7}
+.taal-stroken{display:flex;gap:6px;flex-wrap:wrap;align-items:flex-end}
+.taal-strook{padding:8px 11px;background:var(--card);border-radius:8px;border-block-end:3px solid var(--vak);box-shadow:0 1px 3px #17243320}
+.taal-strook small{display:block;color:var(--muted)}
+.taal-dialoog{list-style:none;padding:0;margin:0;display:grid;gap:9px}
+.taal-dialoog li{padding:8px 12px;border:1px solid var(--line);border-radius:3px 14px 14px 14px;background:var(--card);width:fit-content;max-width:95%;overflow-wrap:anywhere}
+.taal-dialoog li.jij{justify-self:end;background:var(--wash);border-radius:14px 3px 14px 14px}
+.taal-dialoog small{display:block;color:var(--muted);font-weight:700}
+.taal-canvas{display:block;width:100%;height:auto;border-radius:8px;background:#fff}
+.taal-beeld audio{width:100%;max-width:100%}
+.taal-ritme span{display:inline-block;padding:6px 9px;border-bottom:3px solid var(--line)}
+.taal-ritme strong{display:inline-block;padding:6px 9px;border-bottom:5px solid var(--vak);color:var(--vak)}
+.taal-paneel .taal-dialoog{max-height:23rem;overflow:auto;overscroll-behavior:contain}
+@media(max-width:520px){.taal-instellingen label{flex-basis:7.7rem}.taal-paneel .taal-dialoog{max-height:14rem}}
+.taal-poster .klankwoord{font-size:clamp(1.45rem,4vw,2.1rem);letter-spacing:.045em;font-weight:700}
+.klankwoord mark{background:var(--card);color:var(--vak);padding:0 .08em;border-radius:4px;border-block-end:3px solid var(--vak)}
+#opname audio{display:block;width:100%;margin-block:8px}
+#melding.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:520px){.taal-instellingen label[for="situatie"],.taal-instellingen label[for="les"],.taal-instellingen label[for="voorbeeld"]{flex-basis:100%}}
+.taal-uitlegstappen{padding-block-start:12px}
+.taal-uitlegstappen .chipbtn{min-width:44px}
+.ol-animatie-kolom{position:sticky;top:10px}
+@media(max-width:880px){.ol-animatie-kolom{position:relative;top:0;order:-1}}
