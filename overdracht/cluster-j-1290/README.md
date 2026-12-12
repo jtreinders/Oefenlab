@@ -1,6 +1,6 @@
 # Cluster J · Bouwtechnieklab
 
-Sessie 10 van [werkplan #1290](https://github.com/jtreinders/Oefenlab/issues/1290) op `codex/bouwtechnieklab`, vanaf `a26cf6ed`. De leerlingroute staat in [Bouwtechnieklab](../../site/techniek/bouwtechnieklab/index.html) en opent in **Vrij proberen**. Gebruik bijvoorbeeld [`#balk/uitleg`](../../site/techniek/bouwtechnieklab/index.html#balk/uitleg) voor een directe link naar een werkvorm.
+Sessie 10 van [werkplan #1290](https://github.com/jtreinders/Oefenlab/issues/1290) op `codex/bouwtechnieklab`, vanaf `a26cf6ed`. Review via [PR #1304](https://github.com/jtreinders/Oefenlab/pull/1304). De leerlingroute staat in [Bouwtechnieklab](../../site/techniek/bouwtechnieklab/index.html) en opent in **Vrij proberen**. Gebruik bijvoorbeeld [`#balk/uitleg`](../../site/techniek/bouwtechnieklab/index.html#balk/uitleg) voor een directe link naar een werkvorm.
 
 ## Inventarisatie en hergebruik
 
