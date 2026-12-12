@@ -53,7 +53,7 @@ Voeg dit object toe aan `site/onderdelen.js` onder het bestaande onderwerp **Tec
 }
 ```
 
-Neem het bericht [`industriele-meettechniek-nieuw`](logboek-voorstel.json) bij de integratie op in de centrale redactiebron.
+Neem het bericht [`industriele-meettechniek-nieuw`](logboek-voorstel.json) bij de integratie op in de centrale redactiebron. Als deze ingang wordt geïndexeerd, voeg de canonical `https://jtreinders.nl/techniek/industriele-meettechniek/index.html` toe aan het lab en registreer die URL in `site/sitemap.xml` in dezelfde integratie-PR.
 
 ### Ideeënregister
 
