@@ -1,0 +1,114 @@
+body[data-vak="techniek"] { --vak: #475569; --vak-soft: #e8edf2; }
+.selectie {
+  display: grid;
+  grid-template-columns: minmax(0, 25rem) minmax(0, 13rem);
+  gap: 12px;
+  margin: 0 0 18px;
+}
+label { font-weight: 700; }
+select, input[type="text"] {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  border: 1px solid var(--ol-veldrand);
+  border-radius: 8px;
+  padding: 6px 10px;
+  color: var(--ol-ink);
+  background: #fff;
+  font: inherit;
+}
+.work-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 16px; }
+.work-grid label { min-width: 0; }
+input[type="range"] { display: block; width: 100%; margin: 0; min-height: 44px; accent-color: var(--vak); }
+.check-label { display: flex; gap: 10px; align-items: center; min-height: 44px; }
+.check-label input { width: 22px; height: 22px; accent-color: var(--vak); }
+fieldset { margin: 10px 0; padding: 12px; border: 1px solid var(--line); border-radius: 8px; min-width: 0; }
+fieldset legend { padding: 0 6px; font-weight: 700; }
+.card details { margin-top: 12px; border-top: 1px solid var(--line); }
+summary { cursor: pointer; min-height: 44px; padding-block: 8px; }
+.row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 10px; }
+.reading { font-variant-numeric: tabular-nums; }
+.card .field-value { color: var(--ol-soft); font-weight: 400; white-space: nowrap; }
+.beeldkop { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 11px 15px 0; }
+.beeldkop h2 { margin: 0; font-size: 24px; }
+.tag { color: var(--ol-soft); font: 700 14px "Share Tech Mono", monospace; white-space: nowrap; }
+.beeldkeuze, .simulatie { padding: 5px 12px; gap: 6px; }
+.vbar .chipbtn, .row button, .tabs button { min-height: 44px; }
+.meetbeeld { position: relative; margin-inline: 12px; border: 1px solid var(--line); border-radius: 7px; overflow: hidden; }
+#beeld { width: 100%; height: auto; display: block; }
+#diagramknoppen { position: absolute; inset: 0; pointer-events: none; }
+#diagramknoppen button {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  min-width: 44px;
+  min-height: 44px;
+  font-size: 14px;
+  padding: 4px 7px;
+  background: #fff;
+  color: var(--ol-ink);
+  border: 2px solid #53697b;
+  border-radius: 8px;
+  font-weight: 700;
+}
+#diagramknoppen button[aria-pressed="true"] { background: var(--vak); color: #fff; border-color: var(--vak); }
+.meetwaarden { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(126px, 100%), 1fr)); gap: 7px; margin: 10px 12px 0; }
+.meetwaarde { background: var(--paper); border: 1px solid var(--line); border-radius: 7px; margin: 0; padding: 5px 8px; }
+.meetwaarde dt { font-size: 14px; color: var(--ol-soft); overflow-wrap: anywhere; }
+.meetwaarde dd { margin: 0; font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.caption { min-height: 44px; }
+.simulatie { border-top: 1px solid var(--line); }
+.simtijd { color: var(--ol-soft); font-variant-numeric: tabular-nums; margin-left: auto; }
+.tabelvak { max-height: 16rem; overflow: auto; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { padding: 4px 8px; text-align: left; border-bottom: 1px solid var(--line); }
+.legenda { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 0; }
+.legenda span::before { content: ''; display: inline-block; width: 16px; margin-right: 5px; border-top: 3px solid #007466; vertical-align: middle; }
+.legenda .b::before { border-top: 3px dashed #a85428; }
+.legenda .ref::before { border-top: 3px dotted #526b82; }
+.keuzes { display: grid; gap: 4px; }
+.keuzes label { display: flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 400; }
+.keuzes input { min-width: 19px; min-height: 19px; accent-color: var(--vak); }
+.feedback[hidden], [hidden] { display: none !important; }
+.docent { margin-top: 18px; }
+.view-symbols { padding-left: 1.15em; }
+@media (max-width: 879px) {
+  .layout .viewer-card { order: -1; position: static; }
+  .beeldkeuze .chipbtn { flex: 1 1 auto; }
+  .viewer-card { width: 100%; min-width: 0; }
+  .beeldkop h2 { font-size: 21px; }
+  #diagramknoppen button { font-size: 12px; padding: 2px 3px; }
+}
+@media (max-width: 480px) {
+  .selectie { grid-template-columns: 1fr; gap: 6px; }
+  .selectie label { display: grid; grid-template-columns: minmax(5.5rem, 0.6fr) minmax(0, 1fr); align-items: center; gap: 7px; }
+  .work-grid { grid-template-columns: 1fr; gap: 4px; }
+  .meetbeeld { margin-inline: 6px; }
+  th, td { padding-inline: 3px; font-size: 14px; }
+}
+@media (max-width: 640px) {
+  #diagramknoppen button[data-symbol="TT-101"] { margin-left: -13px; }
+  #diagramknoppen button[data-symbol="LT-101"] { margin-left: 8px; }
+  #diagramknoppen button[data-symbol="FIC-101"] { margin-top: -12px; }
+  #diagramknoppen button[data-symbol="FT-101"] { margin-top: 8px; }
+  #diagramknoppen button[data-symbol="FV-101"] { margin-left: 5px; }
+}
+.mobielmeting { display: none; }
+@media (max-width: 879px) {
+  .mobielmeting {
+    display: block;
+    position: fixed;
+    right: 12px;
+    bottom: 12px;
+    z-index: 3;
+    background: var(--ol-surface);
+    border: 1px solid var(--vak);
+    border-radius: 999px;
+    color: var(--ol-ink);
+    padding: 5px 12px;
+    pointer-events: none;
+    box-shadow: 0 2px 6px #19304424;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+}
