@@ -5564,8 +5564,8 @@
     "url": null,
     "type": "verbeterd",
     "prs": [
-    1259
-  ],
+      1259
+    ],
     "status": "concept",
     "publicatiebewijs": null,
     "bewijsbestanden": [
@@ -5906,9 +5906,9 @@
     "titel": "Onderzoek osmose in cellen",
     "omschrijving": "Verander de concentratie buiten een cel. Volg het water en bekijk hoe een cel zwelt, krimpt of loskomt van de celwand.",
     "vak": "biologie",
-    "lab": null,
-    "onderdeel": "Osmoselab",
-    "url": "biologie/osmose/osmoselab.html",
+    "lab": "biologie/osmose/osmoselab.html",
+    "onderdeel": null,
+    "url": null,
     "type": "nieuw",
     "prs": [
       1296
@@ -5928,9 +5928,9 @@
     "titel": "Ontdek wat fotosynthese beperkt",
     "omschrijving": "Verander licht, CO₂ en temperatuur. Vergelijk de bruto en netto fotosynthese in een grafiek.",
     "vak": "biologie",
-    "lab": null,
-    "onderdeel": "Fotosyntheselab",
-    "url": "biologie/fotosynthese/fotosyntheselab.html",
+    "lab": "biologie/fotosynthese/fotosyntheselab.html",
+    "onderdeel": null,
+    "url": null,
     "type": "nieuw",
     "prs": [
       1296
@@ -5994,9 +5994,9 @@
     "titel": "Nieuw: Procesindustrielab",
     "omschrijving": "Kijk in reactoren, scheiders en een fabriek. Verander instellingen, meet materiaal- en warmtestromen en onderzoek storingen.",
     "vak": "techniek",
-    "lab": null,
-    "onderdeel": "Procesindustrielab",
-    "url": "techniek/procesindustrielab/index.html",
+    "lab": "techniek/procesindustrielab/",
+    "onderdeel": null,
+    "url": null,
     "type": "nieuw",
     "prs": [
       1312
@@ -6016,10 +6016,10 @@
     "publicatiedatum": null,
     "titel": "Sportbewegingen onder de loep",
     "omschrijving": "Vertraag vijf sportbewegingen en meet hoeken, krachten en bewegingstrajecten. Vergelijk in het practicum de afstand en snelheid van drie bewegingen.",
-    "vak": "natuurkunde",
-    "lab": null,
-    "onderdeel": "Bewegingsanalyselab",
-    "url": "natuurkunde/bewegingsanalyselab/index.html",
+    "vak": "lichamelijke-opvoeding",
+    "lab": "natuurkunde/bewegingsanalyselab/index.html",
+    "onderdeel": null,
+    "url": null,
     "type": "nieuw",
     "prs": [
       1313
@@ -6038,10 +6038,10 @@
     "publicatiedatum": null,
     "titel": "Teken een aanval of verdediging",
     "omschrijving": "Versleep spelers op het veld, teken hun routes en speel een opname terug. Onderzoek tien spelsituaties bij vijf teamsporten.",
-    "vak": "natuurkunde",
-    "lab": null,
-    "onderdeel": "Tactieklab",
-    "url": "natuurkunde/tactieklab/index.html",
+    "vak": "lichamelijke-opvoeding",
+    "lab": "natuurkunde/tactieklab/index.html",
+    "onderdeel": null,
+    "url": null,
     "type": "nieuw",
     "prs": [
       1313
@@ -6060,10 +6060,10 @@
     "publicatiedatum": null,
     "titel": "Volg inspanning en herstel",
     "omschrijving": "Verander de belasting van een fictieve sporter en volg wat er in het lesmodel gebeurt met energie, hartslag, herstel en vermoeidheid.",
-    "vak": "biologie",
-    "lab": null,
-    "onderdeel": "Trainingslab",
-    "url": "biologie/trainingslab/index.html",
+    "vak": "lichamelijke-opvoeding",
+    "lab": "biologie/trainingslab/index.html",
+    "onderdeel": null,
+    "url": null,
     "type": "nieuw",
     "prs": [
       1313
@@ -6075,6 +6075,372 @@
       "biologie/trainingslab/app.mjs",
       "biologie/trainingslab/model.mjs",
       "biologie/trainingslab/inhoud.mjs"
+    ]
+  },
+  {
+    "id": "platentektonieklab",
+    "publicatiedatum": null,
+    "titel": "Van wereldkaart tot aardbeving",
+    "omschrijving": "Kies een plek op de wereldkaart en volg de platen in een doorsnede. Onderzoek hoe aardbevingsgolven en tsunami’s zich verplaatsen.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/platentektonieklab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1300
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/platentektonieklab/index.html",
+      "aardrijkskunde/platentektonieklab/model.mjs",
+      "aardrijkskunde/platentektonieklab/beeld.mjs",
+      "aardrijkskunde/platentektonieklab/vragen.mjs"
+    ]
+  },
+  {
+    "id": "waterbouwlab",
+    "publicatiedatum": null,
+    "titel": "Schut een schip en beheer water",
+    "omschrijving": "Schut een schip, onderzoek water onder een dijk en houd een polder op peil. Volg afvalwater door een zuiveringsinstallatie.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/waterbouwlab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1300
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/waterbouwlab/index.html",
+      "aardrijkskunde/waterbouwlab/model.mjs",
+      "aardrijkskunde/waterbouwlab/beeld.mjs",
+      "aardrijkskunde/waterbouwlab/vragen.mjs"
+    ]
+  },
+  {
+    "id": "tijdreislab-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw in Geschiedenis: Tijdreislab",
+    "omschrijving": "Kies een peiljaar en vergelijk grenzen op historische kaarten. Volg ook handelsroutes en lees wat er bij belangrijke plaatsen gebeurde.",
+    "vak": "geschiedenis",
+    "lab": "geschiedenis/tijdreislab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1295
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "geschiedenis/tijdreislab/index.html",
+      "geschiedenis/tijdreislab/app.mjs",
+      "geschiedenis/tijdreislab/atlas.mjs"
+    ]
+  },
+  {
+    "id": "industriele-revolutie-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw in Geschiedenis: Industriële Revolutie",
+    "omschrijving": "Laat een industriestad groeien. Vergelijk wat woningen, machines, transport en toezicht doen met de stad en haar bewoners.",
+    "vak": "geschiedenis",
+    "lab": "geschiedenis/industriele-revolutie/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1295
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "geschiedenis/industriele-revolutie/index.html",
+      "geschiedenis/industriele-revolutie/app.mjs",
+      "geschiedenis/industriele-revolutie/model.mjs",
+      "geschiedenis/industriele-revolutie/stadsbeeld.mjs"
+    ]
+  },
+  {
+    "id": "handelslab-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw in Geschiedenis: Handelslab",
+    "omschrijving": "Volg historische handelsroutes en vergelijk goederenvervoer. Onderzoek ook koloniale macht, slavernij en de gevolgen voor verschillende groepen.",
+    "vak": "geschiedenis",
+    "lab": "geschiedenis/handelslab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1295
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "geschiedenis/handelslab/index.html",
+      "geschiedenis/handelslab/app.mjs",
+      "geschiedenis/handelslab/routes.mjs"
+    ]
+  },
+  {
+    "id": "installatietechnieklab-nieuw",
+    "publicatiedatum": null,
+    "titel": "Installatietechnieklab",
+    "omschrijving": "Kijk in een cv-ketel, warmtewisselaar, warmtenet, zonneboiler en airco.",
+    "type": "nieuw",
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/installatietechnieklab/index.html"
+    ],
+    "vak": "techniek",
+    "lab": "techniek/installatietechnieklab/",
+    "onderdeel": null,
+    "url": null,
+    "prs": [
+      1297
+    ]
+  },
+  {
+    "id": "autotechnieklab-nieuw",
+    "publicatiedatum": null,
+    "titel": "Onderzoek hoe een auto remt, stuurt en veert",
+    "omschrijving": "Kijk in bewegende remmen, stuurhulp en wielophanging. Vergelijk remmen met en zonder ABS en meet wat wegdek, grip en demping veranderen.",
+    "vak": "techniek",
+    "lab": "techniek/autotechnieklab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1298
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/autotechnieklab/index.html",
+      "techniek/autotechnieklab/app.mjs",
+      "techniek/autotechnieklab/model.mjs",
+      "techniek/autotechnieklab/beeld.mjs",
+      "techniek/autotechnieklab/lessen.mjs",
+      "techniek/autotechnieklab/vragen.mjs",
+      "techniek/autotechnieklab/meting.mjs"
+    ]
+  },
+  {
+    "id": "elektriciteitsnetlab-nieuw",
+    "publicatiedatum": null,
+    "titel": "Elektriciteitsnetlab",
+    "omschrijving": "Volg elektriciteit van centrale tot wijk. Onderzoek hoogspanning, laadpalen en een volle wijkkabel.",
+    "type": "nieuw",
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/elektriciteitsnetlab/index.html"
+    ],
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/elektriciteitsnetlab/",
+    "onderdeel": null,
+    "url": null,
+    "prs": [
+      1299
+    ]
+  },
+  {
+    "id": "duurzame-energielab-nieuw",
+    "publicatiedatum": null,
+    "titel": "Duurzame-energielab",
+    "omschrijving": "Meet zon, wind en waterstof en breng productie, opslag en verbruik in balans.",
+    "type": "nieuw",
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/duurzame-energielab/index.html"
+    ],
+    "vak": "techniek",
+    "lab": "techniek/duurzame-energielab/",
+    "onderdeel": null,
+    "url": null,
+    "prs": [
+      1301
+    ]
+  },
+  {
+    "id": "vermogenselektronicalab-nieuw",
+    "publicatiedatum": null,
+    "titel": "Vermogenselektronicalab",
+    "omschrijving": "Schakel met diodes, PWM en converters. Volg stroompaden en meet met een oscilloscoop.",
+    "type": "nieuw",
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/vermogenselektronicalab/index.html"
+    ],
+    "vak": "techniek",
+    "lab": "techniek/vermogenselektronicalab/",
+    "onderdeel": null,
+    "url": null,
+    "prs": [
+      1302
+    ]
+  },
+  {
+    "id": "bouwtechnieklab-nieuw",
+    "publicatiedatum": null,
+    "titel": "Bouwtechnieklab",
+    "omschrijving": "Belast beton, funderingen en bruggen. Meet trek, druk, scheuren en doorbuiging.",
+    "type": "nieuw",
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/bouwtechnieklab/index.html"
+    ],
+    "vak": "techniek",
+    "lab": "techniek/bouwtechnieklab/",
+    "onderdeel": null,
+    "url": null,
+    "prs": [
+      1304
+    ]
+  },
+  {
+    "id": "hijstechnieklab-nieuw",
+    "publicatiedatum": null,
+    "titel": "Verplaats een last in Hijstechnieklab",
+    "omschrijving": "Bedien een torenkraan, telescoopkraan, takel, lier of lift. Kijk hoe onderdelen bewegen en meet wat bereik, kabels en tegengewicht veranderen.",
+    "vak": "techniek",
+    "lab": "techniek/hijstechnieklab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1303
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/hijstechnieklab/index.html",
+      "techniek/hijstechnieklab/model.mjs",
+      "techniek/hijstechnieklab/drawing.mjs",
+      "techniek/hijstechnieklab/content.mjs"
+    ]
+  },
+  {
+    "id": "elektrische-voertuigenlab-nieuw",
+    "publicatiedatum": null,
+    "titel": "Volg energie van accu tot wiel",
+    "omschrijving": "Kijk in de aandrijving van een elektrische auto. Bouw een accupakket en meet tijdens een virtuele rit hoeveel energie je gebruikt en terugwint.",
+    "vak": "techniek",
+    "lab": "techniek/elektrische-voertuigenlab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1305
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/elektrische-voertuigenlab/index.html",
+      "techniek/elektrische-voertuigenlab/model.mjs",
+      "techniek/elektrische-voertuigenlab/beeld.mjs"
+    ]
+  },
+  {
+    "id": "gebouwinstallatielab-nieuw",
+    "publicatiedatum": null,
+    "titel": "Gebouwinstallatielab",
+    "omschrijving": "Volg lucht, water en warmte door een woning. Meet CO₂, afvoer en warmteverlies.",
+    "type": "nieuw",
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/gebouwinstallatielab/index.html"
+    ],
+    "vak": "techniek",
+    "lab": "techniek/gebouwinstallatielab/",
+    "onderdeel": null,
+    "url": null,
+    "prs": [
+      1306
+    ]
+  },
+  {
+    "id": "fietstechnieklab-nieuw",
+    "publicatiedatum": null,
+    "titel": "Fietstechnieklab",
+    "omschrijving": "Schakel, rem en fiets over een heuvel. Bekijk acht proeven van binnen.",
+    "type": "nieuw",
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/fietstechnieklab/index.html"
+    ],
+    "vak": "techniek",
+    "lab": "techniek/fietstechnieklab/",
+    "onderdeel": null,
+    "url": null,
+    "prs": [
+      1307
+    ]
+  },
+  {
+    "id": "spoorwegtechnieklab-nieuw",
+    "publicatiedatum": null,
+    "titel": "Spoorwegtechnieklab",
+    "omschrijving": "Kijk in een treinrem, laat een wissel bewegen en volg de stroom naar een tractiemotor.",
+    "type": "nieuw",
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/spoorwegtechnieklab/index.html"
+    ],
+    "vak": "techniek",
+    "lab": "techniek/spoorwegtechnieklab/",
+    "onderdeel": null,
+    "url": null,
+    "prs": [
+      1307
+    ]
+  },
+  {
+    "id": "scheepvaarttechnieklab-nieuw",
+    "publicatiedatum": null,
+    "titel": "Scheepvaarttechnieklab",
+    "omschrijving": "Belaad en stuur een schip. Onderzoek ballast, scheepsschroeven en rompvormen.",
+    "type": "nieuw",
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/scheepvaarttechnieklab/index.html"
+    ],
+    "vak": "techniek",
+    "lab": "techniek/scheepvaarttechnieklab/",
+    "onderdeel": null,
+    "url": null,
+    "prs": [
+      1311
+    ]
+  },
+  {
+    "id": "luchtvaarttechnieklab-nieuw",
+    "publicatiedatum": null,
+    "titel": "Luchtvaarttechnieklab",
+    "omschrijving": "Onderzoek hoe vleugels lift maken en hoe vliegtuigen en helikopters bewegen.",
+    "type": "nieuw",
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/luchtvaarttechnieklab/index.html"
+    ],
+    "vak": "techniek",
+    "lab": "techniek/luchtvaarttechnieklab/",
+    "onderdeel": null,
+    "url": null,
+    "prs": [
+      1311
     ]
   }
 ]
