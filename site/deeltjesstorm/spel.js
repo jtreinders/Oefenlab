@@ -344,6 +344,17 @@ const TEKEN = {
     if (e.flash > 0) { g.fillStyle = '#ffffff'; g.fillRect(-24, -7, 48, 14); }
     g.restore();
   },
+  ion(g, e) {
+    const d = e.d.ion, r = e.d.r - 1;
+    glow(g, e.x, e.y, r * 2.2, d.kleur, 0.3);
+    vul(g, e.x, e.y, r, d.kleur, '#141a28'); if (retro) g.fillStyle = '#1d2b53';
+    g.beginPath(); g.arc(e.x, e.y, r, 0, 7); g.fill();
+    g.strokeStyle = d.kleur; g.lineWidth = 2; g.stroke();
+    if (!retro) { g.fillStyle = 'rgba(5,10,24,0.55)'; g.beginPath(); g.arc(e.x, e.y, r - 3, 0, 7); g.fill(); }
+    if (retro) { const tw = textW(g, d.f + d.q, 10) + 6; g.fillStyle = '#000000'; g.fillRect(e.x - tw / 2, e.y - 8, tw, 16); }
+    ionLabel(g, d.f, d.q, e.x, e.y + 1, d.f.length > 2 ? 10 : 12, '#ffffff');
+    if (e.flash > 0) { g.fillStyle = 'rgba(255,255,255,0.8)'; g.beginPath(); g.arc(e.x, e.y, r, 0, 7); g.fill(); }
+  },
   ster(g, e) {
     const p = 1 + Math.sin(e.t * 5) * 0.08;
     glow(g, e.x, e.y, 40 * p, '#ff7a3c', 0.7);
@@ -458,7 +469,7 @@ function vandaag() { const d = new Date(); return d.getFullYear() + '-' + String
 function dagLevel() {
   const datum = vandaag(); let seed = 0; for (const c of datum) seed = seed * 31 + c.charCodeAt(0) | 0;
   const R = rng(seed), pick = a => a[Math.floor(R() * a.length)];
-  const pool = ['h2o', 'co2', 'ch4', 'nh3', 'c2h4', 'h3o', 'oh', 'hcl', 'nh4', 'na', 'cl', 'cu', 'zn', 'fe3', 'elek', 'fe2o3', 'o2', 'n2', 'o3', 'cfk'];
+  const pool = ['h2o', 'co2', 'ch4', 'nh3', 'c2h4', 'h3o', 'oh', 'hcl', 'nh4', 'na', 'cl', 'cu', 'zn', 'fe3', 'elek', 'fe2o3', 'o2', 'n2', 'o3', 'cfk', 'z-ca', 'z-so4', 'z-na', 'z-cl'];
   const typen = []; for (let i = 0; i < 6; i++) typen.push(pick(pool));
   const regels = [[0.5, 'tekst', { t: 'Uitdaging van de dag: iedereen speelt vandaag hetzelfde level.', d: 3 }]];
   const pads = ['recht', 'golf', 'stop', 'duik'];
@@ -576,6 +587,7 @@ function spawnBoss(soort) {
   if (soort === 'spoel') { boss.aan = false; boss.schakelT = 3; }
   if (soort === 'kern') { boss.fase = 0; boss.naam = 'Uranium-238'; boss.deeltjes = Array.from({ length: 46 }, (_, i) => ({ a: i * 2.39996, r: Math.sqrt(i / 46) * 40, p: i % 2 })); }
   if (soort === 'zwartgat') { boss.straalT = 5; boss.straal = 0; }
+  if (soort === 'kristal') { boss.cellen = []; for (let rij = 0; rij < 5; rij++) for (let k = 0; k < 7; k++) boss.cellen.push({ rij, k, na: (rij + k) % 2 === 0, hp: 5 * hpMul, x: 0, y: 0, flash: 0, cd: 1 + Math.random() * 3 }); boss.hp = boss.max = boss.cellen.reduce((a, c) => a + c.hp, 0); boss.losT = 3; }
   if (soort === 'ozon') boss.schild = Array.from({ length: 12 }, (_, i) => ({ i, hp: 6 * hpMul, max: 6 * hpMul, x: 0, y: 0, flash: 0, cd: 1 + Math.random() * 2 }));
 }
 
@@ -711,10 +723,11 @@ function kill(e) {
   if (!e.frag) {
     s.gedood++; s.typen[e.type] = (s.typen[e.type] || 0) + 1;
     run.combo++; run.comboT = 2.2; s.maxCombo = Math.max(s.maxCombo, run.combo);
-    const b = BOEK.find(x => x.id === e.type);
+    const b = BOEK.find(x => x.id === (e.d.boek || e.type));
     if (b && !save.boek[b.id]) { save.boek[b.id] = 1; float(e.x, e.y - 26, 'Nieuw in je molecuulboek!', '#9dffb0'); }
     float(e.x, e.y, '+' + pts + ' ' + (b ? b.formule : ''), '#ffffff');
-    if (e.pol && e.pol === -run.lastPol && run.t - run.lastKillT < 1.3) {
+    if (e.d.ion) zoutCheck(e);
+    else if (e.pol && e.pol === -run.lastPol && run.t - run.lastKillT < 1.3) {
       s.neutraal++; const bonus = Math.round(150 * st.score); s.score += bonus;
       float(e.x, e.y - 14, 'Neutraal! +' + bonus, '#9dffb0'); rings.push({ x: e.x, y: e.y, t: 0, max: 50, c: '#9dffb0' });
     }
@@ -727,6 +740,32 @@ function kill(e) {
     });
   } else float(e.x, e.y, '+' + pts, '#c2c3c7');
   explode(e.x, e.y, e.d.mol, false, e.d.kleuren);
+}
+/* ---------- zouten maken (wereld 9) ---------- */
+const SUBS = '₀₁₂₃₄₅₆₇₈₉', sub = n => n === 1 ? '' : String(n).split('').map(c => SUBS[c]).join('');
+const ggd = (a, b) => b ? ggd(b, a % b) : a;
+function zoutCheck(e) {
+  const r = run, s = r.s;
+  r.zout = (r.zout || []).filter(z => r.t - z.t < 3);
+  r.zout.push({ d: e.d.ion, t: r.t });
+  const som = r.zout.reduce((a, z) => a + z.d.l, 0);
+  if (som !== 0 || r.zout.length < 2) return;
+  const pos = r.zout.filter(z => z.d.l > 0), neg = r.zout.filter(z => z.d.l < 0);
+  const kat = [...new Set(pos.map(z => z.d.f))], an = [...new Set(neg.map(z => z.d.f))];
+  let naam, formule;
+  if (kat.length === 1 && an.length === 1) {
+    const g0 = ggd(pos.length, neg.length), np = pos.length / g0, nn = neg.length / g0, A = neg[0].d, K = pos[0].d;
+    const samengesteld = !/^[A-Z][a-z]?$/.test(A.f);
+    formule = K.f + sub(np) + (nn > 1 && samengesteld ? '(' + A.f + ')' + sub(nn) : A.f + sub(nn));
+    naam = K.naam + A.naam;
+  } else { formule = 'mengsel'; naam = 'neutraal mengsel'; }
+  const n = r.zout.length, zuiver = formule !== 'mengsel', bonus = Math.round((zuiver ? 120 : 40) * n * r.stand.score);
+  s.score += bonus; if (zuiver) { s.zouten = (s.zouten || 0) + 1; s.maxZout = Math.max(s.maxZout || 0, n); }
+  s.zoutTypen = s.zoutTypen || {}; s.zoutTypen[formule] = 1;
+  float(e.x, e.y - 18, zuiver ? `Zout! ${formule} +${bonus}` : `Neutraal +${bonus}`, '#9dffb0');
+  if (formule !== 'mengsel') meld(`Zout gemaakt: ${naam}, ${formule}.`);
+  rings.push({ x: e.x, y: e.y, t: 0, max: 60, c: '#9dffb0' }); sfx.pick();
+  r.zout = [];
 }
 function damageToren(tw, amt, w) {
   if (tw.hp <= 0) return;
@@ -987,8 +1026,18 @@ function dnaRaak(pa, dmg) {
   else sfx.hit();
   if (boss.paren.every(q => q.hp <= 0)) { boss.hp = 0; killBoss(); }
 }
+function kristalRaak(c, dmg) {
+  const a = Math.min(c.hp, dmg); c.hp -= dmg; flits(c); boss.hp -= a; run.s.score += Math.round(a * 4);
+  if (c.hp <= 0) { const e = { x: c.x, y: c.y, d: ENEMY[c.na ? 'z-na' : 'z-cl'] }; burst(c.x, c.y, [e.d.ion.kleur, '#ffffff'], 12, 140); sfx.boom(); zoutCheck(e); }
+  else sfx.hit();
+  if (boss.cellen.every(q => q.hp <= 0)) { boss.hp = 0; killBoss(); }
+}
 function bossRaak(b) {
   const B = boss;
+  if (B.soort === 'kristal') {
+    for (const c of B.cellen) if (c.hp > 0 && Math.hypot(b.x - c.x, b.y - c.y) < 12) { kristalRaak(c, b.dmg); return true; }
+    return false;
+  }
   if (B.soort === 'dna') {
     for (const pa of B.paren) if (pa.hp > 0 && Math.abs(b.x - pa.x) < 9 && b.y > Math.min(pa.y1, pa.y2) - 7 && b.y < Math.max(pa.y1, pa.y2) + 7) { dnaRaak(pa, b.dmg); return true; }
     return false;
@@ -1012,6 +1061,7 @@ function bossRaak(b) {
 }
 function bossLaser(amt, bw) {
   const B = boss;
+  if (B.soort === 'kristal') { let laag = null; B.cellen.forEach(c => { if (c.hp > 0 && Math.abs(c.x - P.x) < 11 + bw / 2 && c.y < P.y && (!laag || c.y > laag.y)) laag = c; }); if (laag) kristalRaak(laag, amt); return; }
   if (B.soort === 'dna') { const pa = B.paren.find(q => q.hp > 0 && Math.abs(q.x - P.x) < 9 + bw / 2); if (pa) dnaRaak(pa, amt); return; }
   if (B.soort === 'spoel') { if (Math.abs(B.x - P.x) < 80 + bw / 2) damageBoss(amt, 'cl'); return; }
   if (B.soort === 'ozon') {
@@ -1026,6 +1076,7 @@ function bossLaser(amt, bw) {
 }
 function bossLijf() {
   const B = boss;
+  if (B.soort === 'kristal') return B.cellen.some(c => c.hp > 0 && Math.hypot(c.x - P.x, c.y - P.y) < 12);
   if (B.soort === 'dna') return Math.abs(P.y - B.y) < 28 && Math.abs(P.x - B.x) < 120;
   if (B.soort === 'spoel') return Math.abs(P.x - B.x) < 78 && Math.abs(P.y - B.y) < 24;
   if (B.soort === 'zwartgat') return Math.hypot(B.x - P.x, B.y - P.y) < 34 || (B.straal > 0 && B.straalAan && Math.abs(P.x - B.x) < 16 && P.y > B.y);
@@ -1040,6 +1091,7 @@ function bossStep(dt, frozen) {
   if (boss.def.eigen === 'spoel') return spoelStep(dt, frozen);
   if (boss.def.eigen === 'kern') return kernStep(dt, frozen);
   if (boss.def.eigen === 'zwartgat') return gatStep(dt, frozen);
+  if (boss.def.eigen === 'kristal') return kristalStep(dt, frozen);
   const b = boss, st = run.stand, half = b.hp < b.max / 2;
   b.t += dt; b.flash = Math.max(0, b.flash - dt);
   b.ang += dt * (half ? 0.9 : 0.4);
@@ -1147,6 +1199,25 @@ function kernStep(dt, frozen) {
   } else {
     if (b.cdA <= 0) { b.cdA = 0.9; aimed(b.x, b.y + 30, 300, 1, 0, 0); aimed(b.x, b.y + 30, 300, 2, 0.35, 0); }
     if (b.cdB <= 0) { b.cdB = 1.4; ring(b.x, b.y, 18, 110, b.t, i => (i % 3 === 0 ? 0 : i % 3 === 1 ? 1 : -1)); }
+  }
+}
+function kristalStep(dt, frozen) {
+  const b = boss, st = run.stand, half = b.hp < b.max / 2;
+  b.cellen.forEach(c => { c.x = b.x + (c.k - 3) * 26; c.y = b.y + (c.rij - 2) * 26; c.flash = Math.max(0, c.flash - dt); });
+  if (intro(dt)) return;
+  b.x = W / 2 + Math.sin(b.t * 0.5) * 60;
+  if (frozen) return;
+  b.cellen.forEach(c => {
+    if (c.hp <= 0) return;
+    c.cd -= dt * st.vuur;
+    if (c.cd <= 0) { c.cd = (half ? 2.4 : 3.4) + Math.random() * 2; aimed(c.x, c.y, 140, 1, 0, c.na ? 1 : -1); }
+  });
+  // oplossen: in de tweede helft maken losse ionen zich los uit het rooster
+  b.losT -= dt;
+  if (half && b.losT <= 0) {
+    b.losT = 1.6;
+    const rand = b.cellen.filter(c => c.hp > 0 && (c.rij === 4 || c.k === 0 || c.k === 6 || !b.cellen.some(q => q.hp > 0 && q.k === c.k && q.rij === c.rij + 1)));
+    if (rand.length) { const c = rand[Math.floor(Math.random() * rand.length)]; const a = Math.min(c.hp, c.hp); c.hp = 0; b.hp -= a; spawn(c.na ? 'z-na' : 'z-cl', c.x, c.y, 'duik', c.na ? 1 : -1); msg = { text: 'Het kristal lost op: losse ionen!', t: 1.2 }; if (b.cellen.every(q => q.hp <= 0)) { b.hp = 0; killBoss(); } }
   }
 }
 function gatStep(dt, frozen) {
@@ -1344,7 +1415,8 @@ const TINT = [
   ['#4a0a14', '#1a0306', '#ff3b3b', '#ff8a6a'],
   ['#06281c', '#020c08', '#2cff9a', '#ffd84a'],
   ['#101812', '#040705', '#c6ff4f', '#7fd4ff'],
-  ['#05050f', '#000000', '#6a4cff', '#ff6ab0']
+  ['#05050f', '#000000', '#6a4cff', '#ff6ab0'],
+  ['#0e2236', '#050c14', '#9fd8ff', '#e8f4ff']
 ];
 const bloedcellen = Array.from({ length: 14 }, () => ({ x: Math.random() * W, y: Math.random() * H, z: 0.4 + Math.random() * 0.6, a: Math.random() * 6 }));
 const sporen = Array.from({ length: 8 }, () => ({ x: Math.random() * W, y: Math.random() * H, r: 40 + Math.random() * 120, a: Math.random() * 6, t: Math.random() * 3 }));
@@ -1591,7 +1663,7 @@ function drawPlayfield(g) {
   enemies.forEach(e => {
     if (e.pol) glow(g, e.x, e.y, e.r * 2.3, e.pol > 0 ? POS : NEG, 0.16);
     tekenVijand(g, e, e.frag ? 0.9 : 1);
-    if (e.pol && !e.frag) badge(g, e.x + e.r * 0.75, e.y - e.r * 0.75, e.pol, 5);
+    if (e.pol && !e.frag && !e.d.ion) badge(g, e.x + e.r * 0.75, e.y - e.r * 0.75, e.pol, 5);
   });
   if (boss) {
     const b = boss, half = b.hp < b.max / 2;
@@ -1606,6 +1678,7 @@ function drawPlayfield(g) {
       else if (b.def.eigen === 'spoel') drawSpoel(g, b);
       else if (b.def.eigen === 'kern') drawKern(g, b);
       else if (b.def.eigen === 'zwartgat') drawGat(g, b);
+      else if (b.def.eigen === 'kristal') drawKristal(g, b);
       else molecule(g, MOL[b.def.mol], b.x, b.y, b.ang, b.def.s, b.flash);
     }
   }
@@ -1702,6 +1775,19 @@ function drawKern(g, b) {
   });
   if (b.flash > 0) { g.fillStyle = 'rgba(255,255,255,0.6)'; g.beginPath(); g.arc(b.x, b.y, 40 * sc, 0, 7); g.fill(); }
 }
+function drawKristal(g, b) {
+  glow(g, b.x, b.y, 140, '#9fd8ff', 0.2);
+  g.strokeStyle = retro ? '#5f574f' : 'rgba(191,232,255,0.25)'; g.lineWidth = 1.5;
+  b.cellen.forEach(c => { if (c.hp <= 0) return; b.cellen.forEach(q => { if (q.hp > 0 && ((q.k === c.k + 1 && q.rij === c.rij) || (q.rij === c.rij + 1 && q.k === c.k))) { g.beginPath(); g.moveTo(c.x, c.y); g.lineTo(q.x, q.y); g.stroke(); } }); });
+  b.cellen.forEach(c => {
+    if (c.hp <= 0) return;
+    const d = ENEMY[c.na ? 'z-na' : 'z-cl'].ion, r = c.na ? 9 : 11.5;
+    vul(g, c.x, c.y, r, d.kleur, '#141a28'); if (retro) g.fillStyle = c.na ? '#83769c' : '#00e436';
+    g.beginPath(); g.arc(c.x, c.y, r, 0, 7); g.fill();
+    if (c.flash > 0) { g.fillStyle = 'rgba(255,255,255,0.8)'; g.beginPath(); g.arc(c.x, c.y, r, 0, 7); g.fill(); }
+    label(g, c.na ? '+' : '−', c.x, c.y + 1, 11, '#ffffff', 'center', 800);
+  });
+}
 function drawGat(g, b) {
   if (b.straal) {
     const aan = b.straalAan;
@@ -1779,6 +1865,10 @@ function pijl(g, w) {
 function hudSpel(g) {
   const s = run.s;
   label(g, retro ? String(s.score).padStart(7, '0') : s.score.toLocaleString('nl-NL'), 12, 22, 17, '#ffffff', 'left');
+  if (run.L.wereld === 9) {
+    const zl = (run.zout || []).filter(z => run.t - z.t < 3), som = zl.reduce((a, z) => a + z.d.l, 0);
+    label(g, 'Lading: ' + (som > 0 ? '+' + som : som < 0 ? '−' + (-som) : '0'), 12, 66, 13, som > 0 ? polCol(1) : som < 0 ? polCol(-1) : '#9dffb0', 'left', 800);
+  }
   if (run.combo >= 2) {
     const m = mult();
     label(g, `Combo ${run.combo} ×${m.toFixed(1).replace('.', ',')}`, 12, 44, 12, run.combo >= 20 ? '#ffd84a' : '#bfe8ff', 'left');
@@ -1871,6 +1961,7 @@ function schermKaart(g) {
   let y = 118;
   for (let w = kaartPagina * 2; w < kaartPagina * 2 + 2; w++) {
     const wd = WERELD[w];
+    if (!wd) break;
     label(g, `Wereld ${w + 1} · ${wd.naam}`, 20, y, 13, wd.later ? '#4b5a7c' : '#bfe8ff', 'left', 700);
     y += 14;
     for (let k = 0; k < 3; k++) {
@@ -1967,6 +2058,7 @@ function boekIcoon(g, b, x, y, klein) {
   else if (b.id === 'dna') { g.scale(klein ? 0.22 : 0.9, klein ? 0.5 : 1.2); nep.paren = Array.from({ length: 12 }, (_, i) => { const f = T + i * 0.55; return { i, hp: 1, x: (i - 5.5) * 20, y1: Math.sin(f) * 26, y2: -Math.sin(f) * 26, diep: Math.cos(f), flash: 0, at: i % 3 !== 1 }; }); drawDna(g, nep); }
   else if (b.id === 'spoel') { g.scale(klein ? 0.3 : 1, klein ? 0.5 : 1); drawSpoel(g, nep); }
   else if (b.id === 'kern') { g.scale(klein ? 0.55 : 1.3, klein ? 0.55 : 1.3); nep.ang = T * 0.5; nep.deeltjes = Array.from({ length: 46 }, (_, i) => ({ a: i * 2.39996, r: Math.sqrt(i / 46) * 40, p: i % 2 })); drawKern(g, nep); }
+  else if (b.id === 'kristal') { g.scale(klein ? 0.3 : 0.9, klein ? 0.3 : 0.9); const nep2 = { x: 0, y: 0, cellen: [] }; for (let rij = 0; rij < 5; rij++) for (let k = 0; k < 7; k++) nep2.cellen.push({ rij, k, na: (rij + k) % 2 === 0, hp: 1, x: (k - 3) * 26, y: (rij - 2) * 26, flash: 0 }); drawKristal(g, nep2); }
   else if (b.id === 'zwartgat') { g.scale(klein ? 0.38 : 1.1, klein ? 0.38 : 1.1); nep.ang = T * 1.5; drawGat(g, nep); }
   else { const m = MOL[b.baas ? BOSS[b.id].mol : b.id];
     const sc = klein ? (b.id === 'c6h6' || b.id === 'h2so4' ? 0.45 : b.baas ? 0.8 : (b.id === 'rooster' || b.id === 'fe2o3' || b.id === 'cfk' ? 0.6 : 0.75)) : (b.id === 'c6h6' || b.id === 'h2so4' ? 1.1 : b.baas ? 1.6 : 2);

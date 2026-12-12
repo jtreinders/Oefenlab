@@ -110,6 +110,19 @@ window.DS = (function () {
     steen:    { teken: 'planetoide', klein: true, frag: true, kleuren: ['#9a9088', '#5a524c'], pts: 40, spd: 60, r: 10, pol: 0, hpVast: 1 },
     komeet:   { teken: 'komeet', kleuren: ['#dff6ff', '#7fd4ff', '#ffffff'], pts: 170, spd: 210, r: 12, pol: 0, hpVast: 3, vuur: null },
     satelliet:{ teken: 'satelliet', kleuren: ['#ffcc55', '#3a6ad8', '#ffffff'], pts: 240, spd: 90, r: 20, pol: 0, hpVast: 5, vuur: ['mik', 1.5, 2, 0.2] },
+    // wereld 9: zouten. ion = formule en lading; boek = kaart in het molecuulboek
+    'z-na':  { teken: 'ion', ion: { f: 'Na', q: '+', l: 1, naam: 'natrium', kleur: '#a46bf2' }, boek: 'na', pts: 110, spd: 120, r: 13, pol: 1, hpVast: 2, vuur: null },
+    'z-k':   { teken: 'ion', ion: { f: 'K', q: '+', l: 1, naam: 'kalium', kleur: '#e07b9b' }, boek: 'z-k', pts: 110, spd: 130, r: 13, pol: 1, hpVast: 2, vuur: ['recht', 2.2, 1, 0] },
+    'z-ca':  { teken: 'ion', ion: { f: 'Ca', q: '2+', l: 2, naam: 'calcium', kleur: '#e3a63b' }, boek: 'z-ca', pts: 160, spd: 100, r: 15, pol: 1, hpVast: 3, vuur: ['mik', 2, 1, 0] },
+    'z-mg':  { teken: 'ion', ion: { f: 'Mg', q: '2+', l: 2, naam: 'magnesium', kleur: '#b9c6d3' }, boek: 'z-mg', pts: 160, spd: 110, r: 15, pol: 1, hpVast: 3, vuur: null },
+    'z-al':  { teken: 'ion', ion: { f: 'Al', q: '3+', l: 3, naam: 'aluminium', kleur: '#e9b3b3' }, boek: 'z-al', pts: 220, spd: 90, r: 16, pol: 1, hpVast: 4, vuur: ['mik', 1.8, 2, 0.25] },
+    'z-fe3': { teken: 'ion', ion: { f: 'Fe', q: '3+', l: 3, naam: 'ijzer(III)', kleur: '#d8743a' }, boek: 'fe3', pts: 220, spd: 90, r: 16, pol: 1, hpVast: 4, vuur: ['mik', 1.8, 1, 0] },
+    'z-cl':  { teken: 'ion', ion: { f: 'Cl', q: '−', l: -1, naam: 'chloride', kleur: '#3fcf55' }, boek: 'cl', pts: 110, spd: 120, r: 13, pol: -1, hpVast: 2, vuur: null },
+    'z-no3': { teken: 'ion', ion: { f: 'NO₃', q: '−', l: -1, naam: 'nitraat', kleur: '#4a7cf0' }, boek: 'ion-no3', pts: 120, spd: 130, r: 15, pol: -1, hpVast: 2, vuur: ['recht', 2, 1, 0] },
+    'z-oh':  { teken: 'ion', ion: { f: 'OH', q: '−', l: -1, naam: 'hydroxide', kleur: '#ef4b45' }, boek: 'ion-oh', pts: 110, spd: 140, r: 14, pol: -1, hpVast: 2, vuur: null },
+    'z-so4': { teken: 'ion', ion: { f: 'SO₄', q: '2−', l: -2, naam: 'sulfaat', kleur: '#f2c12e' }, boek: 'ion-so4', pts: 170, spd: 100, r: 16, pol: -1, hpVast: 3, vuur: ['mik', 2, 1, 0] },
+    'z-co3': { teken: 'ion', ion: { f: 'CO₃', q: '2−', l: -2, naam: 'carbonaat', kleur: '#9aa3b2' }, boek: 'ion-co3', pts: 170, spd: 100, r: 16, pol: -1, hpVast: 3, vuur: null },
+    'z-po4': { teken: 'ion', ion: { f: 'PO₄', q: '3−', l: -3, naam: 'fosfaat', kleur: '#ff9a3c' }, boek: 'ion-po4', pts: 230, spd: 85, r: 17, pol: -1, hpVast: 4, vuur: ['mik', 1.8, 2, 0.25] },
     rodedwerg:{ teken: 'ster', kleuren: ['#ff7a3c', '#ffd27a', '#ffffff'], pts: 260, spd: 60, r: 17, pol: 0, hpVast: 6, vuur: ['ring', 2.6, 10, 0] }
   };
   for (const k in ENEMY) {
@@ -125,6 +138,7 @@ window.DS = (function () {
     dna: { mol: 'o1', naam: 'DNA', formule: 'dubbele helix', hp: 300, s: 1, r: 40, kleur: '#7ddc5a', eigen: 'dna', kleuren: ['#ff5a52', '#4a7cf0', '#7ddc5a', '#f2c12e'] },
     spoel: { mol: 'o1', naam: 'Elektromagneet', formule: 'spoel + ijzer', hp: 360, s: 1, r: 50, kleur: '#ff8a3c', eigen: 'spoel', kleuren: ['#d98c4a', '#aab4c4', '#ffffff'] },
     kern: { mol: 'o1', naam: 'Uranium-238', formule: '²³⁸U', hp: 360, s: 1, r: 44, kleur: '#c6ff4f', eigen: 'kern', kleuren: ['#ff5a52', '#aab4c4', '#c6ff4f'] },
+    kristal: { mol: 'o1', naam: 'Zoutkristal', formule: 'NaCl', hp: 300, s: 1, r: 70, kleur: '#9fd8ff', eigen: 'kristal', kleuren: ['#a46bf2', '#3fcf55', '#ffffff'] },
     zwartgat: { mol: 'o1', naam: 'Zwart gat', formule: '', hp: 420, s: 1, r: 36, kleur: '#ff9a3c', eigen: 'zwartgat', kleuren: ['#ff9a3c', '#ffd27a', '#ffffff'] }
   };
 
@@ -174,6 +188,11 @@ window.DS = (function () {
     { id: 'satelliet', naam: 'Satelliet', formule: 'kunstmaan', weetje: 'Een satelliet valt steeds om de aarde heen. Hij gaat zo snel dat hij de grond nooit raakt.', lab: 'Schaal van het universum', url: LAB + 'natuurkunde/schaal-universum/index.html' },
     { id: 'rodedwerg', naam: 'Rode dwerg', formule: 'ster', weetje: 'Rode dwergen zijn kleine, koele sterren. Het zijn de meest voorkomende sterren in de Melkweg.', lab: 'Schaal van het universum', url: LAB + 'natuurkunde/schaal-universum/index.html' },
     { id: 'zwartgat', naam: 'Zwart gat', formule: '', weetje: 'Bij een zwart gat is de zwaartekracht zo sterk dat zelfs licht niet kan ontsnappen.', lab: 'Schaal van het universum', url: LAB + 'natuurkunde/schaal-universum/index.html', baas: true },
+    { id: 'z-k', naam: 'Kaliumion', formule: 'K⁺', weetje: 'Kalium zit in bananen en in kunstmest. Planten hebben het nodig om te groeien.', lab: 'Zouten', url: LAB + 'scheikunde/zouten/' },
+    { id: 'z-ca', naam: 'Calciumion', formule: 'Ca²⁺', weetje: 'Calciumionen maken water hard. Ze zitten ook in je botten en tanden.', lab: 'Zouten', url: LAB + 'scheikunde/zouten/' },
+    { id: 'z-mg', naam: 'Magnesiumion', formule: 'Mg²⁺', weetje: 'Magnesiumionen maken water ook hard, net als calciumionen.', lab: 'Zouten', url: LAB + 'scheikunde/zouten/' },
+    { id: 'z-al', naam: 'Aluminiumion', formule: 'Al³⁺', weetje: 'Aluminiumsulfaat wordt gebruikt om drinkwater te zuiveren: vuil klontert eraan vast.', lab: 'Zouten', url: LAB + 'scheikunde/zouten/' },
+    { id: 'kristal', naam: 'Zoutkristal', formule: 'NaCl', weetje: 'In een zoutkristal wisselen positieve en negatieve ionen elkaar af in een rooster. In water valt het rooster uiteen: het zout lost op.', lab: 'Zouten', url: LAB + 'scheikunde/zouten/', baas: true },
     { id: 'h2so4', naam: 'Zwavelzuur', formule: 'H₂SO₄', weetje: 'Zwavelzuur zit in de accu van een auto. Eén molecuul kan twee H⁺ afgeven.', lab: 'Zuren en basen', url: LAB + 'scheikunde/zuren-basen/', baas: true }
   ];
 
@@ -221,7 +240,8 @@ window.DS = (function () {
     { nr: 5, naam: 'Het lichaam', achtergrond: 'bloed' },
     { nr: 6, naam: 'Magnetisme en schakelingen', achtergrond: 'circuit' },
     { nr: 7, naam: 'Straling', achtergrond: 'nevelvat' },
-    { nr: 8, naam: 'Schaal van het universum', achtergrond: 'ruimte' }
+    { nr: 8, naam: 'Schaal van het universum', achtergrond: 'ruimte' },
+    { nr: 9, naam: 'Zouten', achtergrond: 'oplossing' }
   ];
 
   const LEVEL = [
@@ -719,6 +739,64 @@ window.DS = (function () {
         [21, 'willekeurig', { type: ['rodedwerg', 'komeet', 'satelliet'], n: 12, pad: 'golf', lading: 'toeval', gat: 0.35 }],
         [31, 'tekst', { t: 'Waarschuwing: een zwart gat! Blijf uit de buurt.', d: 3 }],
         [33, 'baas', { soort: 'zwartgat' }]
+      ] },
+    { id: '9-1', wereld: 9, naam: 'Keukenzout', duur: 72, tint: 11,
+      ster4: { tekst: 'Maak 8 zouten', test: s => (s.zouten || 0) >= 8 },
+      regels: [
+        [0.5, 'tekst', { t: 'Schiet kort na elkaar ionen kapot die samen neutraal zijn: dan maak je een zout!', d: 4 }],
+        [2, 'rij', { type: ['z-na', 'z-cl'], n: 6, pad: 'recht', gat: 0.3 }],
+        [5.5, 'tekst', { t: 'Na⁺ + Cl⁻ = NaCl, keukenzout. Let op de lading linksboven.', d: 3.5 }],
+        [7, 'kolom', { type: 'z-na', n: 5, x: 110, pad: 'golf', gat: 0.4 }],
+        [7.2, 'kolom', { type: 'z-cl', n: 5, x: 250, pad: 'golf', gat: 0.4 }],
+        [12, 'zwaai', { type: ['z-k', 'z-cl'], n: 10, kant: 'L', y: 140, gat: 0.2 }],
+        [15, 'geschut', { kant: 'R', lading: '-' }],
+        [17, 'tegel', { soort: 'na', x: 180 }],
+        [18, 'v', { type: ['z-na', 'z-cl', 'z-k'], n: 7, x: 180 }],
+        [23, 'onder', { type: ['z-cl', 'z-k'], n: 6, gat: 0.3 }],
+        [27, 'rij', { type: ['z-na', 'z-oh'], n: 8, pad: 'golf', gat: 0.25 }],
+        [32, 'willekeurig', { type: ['z-na', 'z-k', 'z-cl', 'z-oh'], n: 18, pad: 'recht', gat: 0.25 }],
+        [38, 'geschut', { kant: 'L', lading: '+' }],
+        [40, 'tegel', { soort: 'he', x: 260 }],
+        [42, 'zwaai', { type: ['z-k', 'z-no3'], n: 12, kant: 'R', y: 160, gat: 0.15 }],
+        [47, 'kolom', { type: ['z-na', 'z-cl'], n: 8, x: 180, pad: 'duik', gat: 0.25 }],
+        [52, 'onder', { type: ['z-na', 'z-no3'], n: 6, gat: 0.3 }],
+        [56, 'geschut', { kant: 'L', lading: '-' }], [56, 'geschut', { kant: 'R', lading: '+' }],
+        [58, 'willekeurig', { type: ['z-na', 'z-k', 'z-cl', 'z-no3', 'z-oh'], n: 20, pad: 'golf', gat: 0.22 }]
+      ] },
+    { id: '9-2', wereld: 9, naam: 'Kalk en gips', duur: 74, tint: 11,
+      ster4: { tekst: 'Maak een zout van 3 ionen', test: s => (s.maxZout || 0) >= 3 },
+      regels: [
+        [0.5, 'tekst', { t: 'Ca²⁺ heeft lading 2+. Daar horen twee Cl⁻ bij, of één CO₃²⁻.', d: 4 }],
+        [2, 'rij', { type: ['z-ca', 'z-co3'], n: 6, pad: 'recht', gat: 0.3 }],
+        [6, 'rij', { type: ['z-cl', 'z-ca', 'z-cl'], n: 6, pad: 'golf', gat: 0.3 }],
+        [10, 'geschut', { kant: 'L', lading: '+' }], [10, 'geschut', { kant: 'R', lading: '-' }],
+        [13, 'zwaai', { type: ['z-mg', 'z-so4'], n: 10, kant: 'L', y: 130, gat: 0.2 }],
+        [17, 'tegel', { soort: 'cl', x: 180 }],
+        [18, 'v', { type: ['z-ca', 'z-oh', 'z-oh'], n: 9, x: 180 }],
+        [23, 'onder', { type: ['z-mg', 'z-cl'], n: 6, gat: 0.3 }],
+        [27, 'rij', { type: ['z-ca', 'z-so4'], n: 6, pad: 'stop', gat: 0.3 }],
+        [32, 'willekeurig', { type: ['z-ca', 'z-mg', 'z-co3', 'z-so4', 'z-cl', 'z-oh'], n: 20, pad: 'recht', gat: 0.25 }],
+        [38, 'tegel', { soort: 'u', x: 100 }],
+        [40, 'geschut', { kant: 'L', lading: '-' }], [42, 'geschut', { kant: 'R', lading: '+' }],
+        [44, 'zwaai', { type: ['z-ca', 'z-no3', 'z-no3'], n: 12, kant: 'R', y: 150, gat: 0.15 }],
+        [49, 'kolom', { type: ['z-mg', 'z-oh', 'z-oh'], n: 9, x: 180, pad: 'duik', gat: 0.25 }],
+        [54, 'onder', { type: ['z-ca', 'z-co3'], n: 6, gat: 0.3 }],
+        [59, 'willekeurig', { type: ['z-ca', 'z-mg', 'z-so4', 'z-co3', 'z-oh', 'z-cl'], n: 20, pad: 'golf', gat: 0.22 }]
+      ] },
+    { id: '9-3', wereld: 9, naam: 'Zoutkristal', duur: 36, tint: 11, baas: 'kristal',
+      ster4: { tekst: 'Maak aluminiumsulfaat (5 ionen)', test: s => !!(s.zoutTypen && s.zoutTypen['Al₂(SO₄)₃']) },
+      regels: [
+        [0.5, 'tekst', { t: 'Al³⁺ en SO₄²⁻: hoeveel van elk heb je nodig?', d: 3.5 }],
+        [2, 'rij', { type: ['z-al', 'z-so4', 'z-so4'], n: 6, pad: 'recht', gat: 0.25 }],
+        [6, 'geschut', { kant: 'L', lading: '+' }], [6, 'geschut', { kant: 'R', lading: '-' }],
+        [8, 'rij', { type: ['z-fe3', 'z-cl', 'z-cl', 'z-cl'], n: 8, pad: 'golf', gat: 0.25 }],
+        [12, 'tegel', { soort: 'fe', x: 180 }],
+        [13, 'zwaai', { type: ['z-al', 'z-so4', 'z-so4'], n: 12, kant: 'L', y: 130, gat: 0.15 }],
+        [18, 'onder', { type: ['z-al', 'z-po4'], n: 6, gat: 0.3 }],
+        [22, 'tegel', { soort: 'he', x: 120 }],
+        [23, 'willekeurig', { type: ['z-al', 'z-fe3', 'z-so4', 'z-po4', 'z-cl'], n: 16, pad: 'golf', gat: 0.3 }],
+        [33, 'tekst', { t: 'Waarschuwing: een zoutkristal! Elk ion moet eruit.', d: 3 }],
+        [35, 'baas', { soort: 'kristal' }]
       ] }
   ];
 
