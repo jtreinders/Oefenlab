@@ -5,6 +5,7 @@
   'use strict';
   const D = window.GR, SH = window.Speelhal, VRAGEN = window.GR_VRAGEN || [];
   const W = 960, H = 540, ZOOM = 0.8;
+  let zoom = ZOOM;
   const c = document.getElementById('c'), g = c.getContext('2d');
   const $ = id => document.getElementById(id);
   const rnd = (a, b) => a + Math.random() * (b - a);
@@ -45,6 +46,11 @@
   const ampullaIdx = k => Math.round((PAD[k].length - 1) * D.ampulla);
   const voortgang = r => r.pad === 'P1' ? PAD.P1[r.idx].s : r.pad === 'P2' ? L1 + PAD.P2[r.idx].s : L1 + L2 + PAD[r.pad][r.idx].s;
   const MOND = PAD.P2.findIndex(p => p.zone === 'baarmoedermond');
+  /* Overzichtsbeelden voor de openingsshot: de hele man en de hele vrouw. */
+  const OVERZICHT = {
+    man: { x: 600 * K, y: 1180 * K, z: Math.min(W / (1250 * K), H / (1350 * K)) },
+    vrouw: { x: (555 + DX) * K, y: 1320 * K, z: Math.min(W / (1200 * K), H / (1000 * K)) }
+  };
 
   /* ---------- staat ---------- */
   let S = null, fase = 'menu';
@@ -59,7 +65,7 @@
       eisprongOp: null, wachtStart: null, geenEisprong: !eicel && Math.random() < 0.15,
       racers: [], dingen: [], kistjes: [], fructose: [], wbc: [], menigte: [], tekst: [],
       zone: null, splash: null, herkansing: false, gezien: {}, kantKeuze: null, eersteKistje: true,
-      lozing: null, eersteAankomst: null, slijmAf: 0,
+      lozing: null, eersteAankomst: null, slijmAf: 0, intro: { t: 0, duur: 4.5, deel: 'man' },
       sterren: { nooitWbc: true, goedeKant: null }, cam: { x: 0, y: 0 }
     };
     for (let i = 0; i < 8; i++) {
@@ -95,9 +101,13 @@
     r.idx = best;
     if (r.pad === 'P1' && r.idx >= pad.length - 2) aanBasis(r);
     if (r.pad === 'P2' && r.idx >= pad.length - 3) {
-      const dl = Math.hypot(PAD.PL[5].x - r.x, PAD.PL[5].y - r.y), dr = Math.hypot(PAD.PR[5].x - r.x, PAD.PR[5].y - r.y);
-      if (Math.min(dl, dr) < 150) {
-        r.pad = dl < dr ? 'PL' : 'PR'; r.idx = 2;
+      // in de bovenhoek van de baarmoeder: zit je in het begin van een eileider?
+      let keus = null, ki = 0, kd = 1e9;
+      for (const k of ['PL', 'PR']) for (let i = 8; i < Math.min(45, PAD[k].length); i++) {
+        const q = PAD[k][i], d = Math.hypot(q.x - r.x, q.y - r.y); if (d < q.w && d < kd) { kd = d; keus = k; ki = i; }
+      }
+      if (keus) {
+        r.pad = keus; r.idx = ki;
         if (r.mens && S.sterren.goedeKant === null && S.eicel) S.sterren.goedeKant = r.pad === S.eicel;
         if (!S.wachtStart && !S.eicel) { S.wachtStart = S.t; if (r.mens) info('Geen eicel', D.weetjes.wachten, 'Ontwijk de witte bloedcellen en houd energie over.'); }
       }
@@ -139,17 +149,17 @@
     S.lozing = null;
     for (const r of S.racers) {
       if (r.af) continue;
-      const i = Math.max(0, 5 - Math.floor(r.rang / 2)), b = PAD.P2[i];
+      const i = Math.max(0, MOND - 8 - Math.floor(r.rang / 2) * 3), b = PAD.P2[i];
       r.pad = 'P2'; r.idx = i; r.x = b.x + rnd(-b.w * 0.6, b.w * 0.6); r.y = b.y + rnd(-10, 25); r.hoek = -Math.PI / 2; r.v = 60; r.wacht = false;
     }
-    const s = PAD.P2[2];
+    const s = PAD.P2[Math.max(0, MOND - 14)];
     for (let i = 0; i < 90; i++) S.menigte.push({ x: s.x + rnd(-110, 110), y: s.y + rnd(-50, 90), hoek: -Math.PI / 2 + rnd(-1.2, 1.2), v: rnd(30, 70), leef: rnd(5, 18), dood: false, vast: false, door: false, idx: 0 });
-    S.cam = { x: S.ik.x, y: S.ik.y };
+    S.intro = { t: 0, duur: 3.2, deel: 'vrouw' };
   }
 
   /* ---------- zweepslag en voorwerpen ---------- */
   function slag(r) {
-    if (r.af || r.vast > 0 || S.lozing || r.wacht) return;
+    if (r.af || r.vast > 0 || S.lozing || S.intro || r.wacht) return;
     const dt = S.t - r.laatsteSlag; r.laatsteSlag = S.t;
     if (r.kramp > 0) return;
     let q;
@@ -157,7 +167,7 @@
     else if (dt < 0.3) q = 0.55; else if (dt <= 0.62) q = 1; else if (dt <= 1.0) q = 0.7; else q = 0.5;
     if (r.energie <= 0) q *= 0.3;
     r.v = Math.min(r.sprint > 0 ? 460 : 300, r.v + 95 * q * (r.mens ? 1 : r.skill));
-    if (r.mens) r.energie = Math.max(0, r.energie - 0.6);
+    if (r.mens) r.energie = Math.max(0, r.energie - 0.35);
   }
   function gebruik(r) {
     if (!r.item || r.af || S.lozing) return;
@@ -189,6 +199,7 @@
     S.t += dt;
     if (S.splash) { S.splash.t -= dt; if (S.splash.t <= 0) S.splash = null; }
     S.tekst.forEach(t => { t.t -= dt; t.y -= 22 * dt; }); S.tekst = S.tekst.filter(t => t.t > 0);
+    if (S.intro) { S.intro.t += dt; if (S.intro.t >= S.intro.duur) S.intro = null; return; }
     if (S.lozing) { updateLozing(dt); return; }
     const ik = S.ik;
     let stuur = 0;
@@ -331,7 +342,7 @@
     if (r.pad === 'P2' && r.idx > pad.length - 10) {
       if (!r.kant) r.kant = S.eicel ? (Math.random() < 0.6 ? S.eicel : (S.eicel === 'PL' ? 'PR' : 'PL')) : pak(['PL', 'PR']);
       if (r.terug) { r.terug = false; r.kant = r.kant === 'PL' ? 'PR' : 'PL'; }
-      const t = PAD[r.kant][6]; return stuurNaar(r, t.x, t.y, dt);
+      const t = PAD[r.kant][30]; return stuurNaar(r, t.x, t.y, dt);
     }
     if (r.pad === 'PL' || r.pad === 'PR') {
       if (S.eicel && r.pad !== S.eicel && r.idx > pad.length - 6) r.terug = true;
@@ -352,7 +363,7 @@
     if (r.pad === 'P2' && r.idx > PAD.P2.length - 30 && !S.kantKeuze && !S.kantGevraagd) {
       S.kantGevraagd = true; zweef('Kies een eileider: ◀ links of rechts ▶', r.x, r.y - 50, '#ffe14d');
     }
-    if (r.pad === 'P2' && r.idx > pad.length - 10) { if (!S.kantKeuze) S.kantKeuze = pak(['PL', 'PR']); t = PAD[S.kantKeuze][6]; }
+    if (r.pad === 'P2' && r.idx > pad.length - 10) { if (!S.kantKeuze) S.kantKeuze = pak(['PL', 'PR']); t = PAD[S.kantKeuze][30]; }
     else if ((r.pad === 'PL' || r.pad === 'PR') && S.eicel && r.pad !== S.eicel && r.idx > pad.length - 6) { S.autoTerug = true; t = pad[Math.max(0, r.idx - 6)]; }
     else if ((r.pad === 'PL' || r.pad === 'PR') && S.autoTerug) {
       if (r.idx <= 3) { S.autoTerug = false; S.kantKeuze = r.pad === 'PL' ? 'PR' : 'PL'; const e = laatste('P2'); t = { x: e.x, y: e.y + 40 }; }
@@ -370,12 +381,13 @@
   const P = (x, y, dx) => [(x + (dx || 0)) * K, y * K];
   function ellips(x, y, rx, ry, rot, vul, rand, dx) {
     const [a, b] = P(x, y, dx); g.beginPath(); g.ellipse(a, b, rx * K, ry * K, rot || 0, 0, 7);
-    g.fillStyle = vul; g.fill(); if (rand) { g.strokeStyle = rand; g.lineWidth = 6; g.stroke(); }
+    g.fillStyle = vul; g.fill(); if (rand) { g.strokeStyle = rand; g.lineWidth = 2.5 * K; g.stroke(); }
   }
   function label(tekst, x, y, dx) {
     const [a, b] = P(x, y, dx);
-    g.font = '700 26px "Share Tech Mono", monospace'; g.textAlign = 'center';
-    g.lineWidth = 6; g.strokeStyle = 'rgba(255,255,255,.75)'; g.strokeText(tekst, a, b); g.fillStyle = '#3a2418'; g.fillText(tekst, a, b);
+    const px = Math.max(9 * K, 15 / zoom);   // in het overzicht blijven de namen leesbaar
+    g.font = '700 ' + Math.round(px) + 'px "Share Tech Mono", monospace'; g.textAlign = 'center';
+    g.lineWidth = px / 3.5; g.strokeStyle = 'rgba(255,255,255,.75)'; g.strokeText(tekst, a, b); g.fillStyle = '#3a2418'; g.fillText(tekst, a, b);
   }
   function lijn(punten, breed, kleur, dx) {
     g.beginPath(); punten.forEach((p, i) => { const [a, b] = P(p[0], p[1], dx); i ? g.lineTo(a, b) : g.moveTo(a, b); });
@@ -384,11 +396,11 @@
   /* De organen rond het parcours, naar de platen uit Voortplanting. */
   function tekenOrganen() {
     // man (zijaanzicht, penis naar links)
-    lijn([[1060, 640], [1085, 820], [1060, 1000], [1010, 1200], [960, 1380]], 120, '#a77f68');
+    lijn([[1060, 640], [1085, 820], [1060, 1000], [1010, 1200], [960, 1380]], 55 * K, '#a77f68');
     label('endeldarm', 1150, 1160);
     ellips(450, 1065, 55, 112, -0.45, '#fff1cf', '#c9a66e'); label('schaambeen', 360, 940);
     ellips(765, 840, 185, 160, 0, '#f6d56b', '#c9962e'); label('blaas', 765, 850);
-    lijn([[775, 990], [775, 1180]], 34, '#e8cf63');
+    lijn([[775, 990], [775, 1180]], 16 * K, '#e8cf63');
     ellips(1006, 950, 32, 72, -0.35, '#eaa57c', '#a8653f'); label('zaadblaasje', 1120, 930);
     ellips(780, 1122, 100, 76, 0, '#c79bd3', '#7d4f8c'); label('prostaat', 700, 1060);
     ellips(762, 1625, 175, 180, 0, '#e3ad8a', '#a0603e'); label('balzak', 1000, 1760);
@@ -404,18 +416,26 @@
     label('baarmoeder', 800, 1110, DX); label('baarmoedermond', 800, 1420, DX); label('vagina', 760, 1640, DX);
     ellips(185, 1180, 92, 62, 0.1, '#f1cfac', '#b07a4f', DX); ellips(925, 1180, 92, 62, -0.1, '#f1cfac', '#b07a4f', DX);
     label('eierstok', 185, 1290, DX); label('eierstok', 925, 1290, DX);
-    for (const [x, y] of [[76, 1100], [1034, 1100]]) for (let i = -2; i <= 2; i++) lijn([[x, y], [x + i * 14, y + 45]], 16, '#de8fa0', DX);
+    for (const [x, y] of [[76, 1100], [1034, 1100]]) for (let i = -2; i <= 2; i++) lijn([[x, y], [x + i * 14, y + 45]], 7 * K, '#de8fa0', DX);
   }
 
   function teken() {
     const ik = S.ik;
     let fx = ik.x, fy = ik.y;
     if (S.lozing) { const r = S.racers.filter(q => !q.af).sort((a, b) => a.rang - b.rang)[0] || ik; fx = r.x; fy = r.y; }
-    S.cam.x += (fx - S.cam.x) * (S.lozing ? 0.35 : 0.2); S.cam.y += (fy - S.cam.y) * (S.lozing ? 0.35 : 0.2);
+    if (S.intro) {
+      // openingsshot: eerst het hele lichaam, dan inzoomen op jouw zaadcel
+      const o = OVERZICHT[S.intro.deel], f = Math.max(0, Math.min(1, (S.intro.t - 1.4) / (S.intro.duur - 1.6))), e = f * f * (3 - 2 * f);
+      zoom = Math.exp(Math.log(o.z) + (Math.log(ZOOM) - Math.log(o.z)) * e);
+      S.cam.x = o.x + (fx - o.x) * e; S.cam.y = o.y + (fy - o.y) * e;
+    } else {
+      zoom += (ZOOM - zoom) * 0.2;
+      S.cam.x += (fx - S.cam.x) * (S.lozing ? 0.35 : 0.2); S.cam.y += (fy - S.cam.y) * (S.lozing ? 0.35 : 0.2);
+    }
     g.setTransform(1, 0, 0, 1, 0, 0);
     g.fillStyle = '#f0cfa8'; g.fillRect(0, 0, W, H);
-    g.setTransform(ZOOM, 0, 0, ZOOM, W / 2 - S.cam.x * ZOOM, H / 2 + 30 - S.cam.y * ZOOM);
-    const zicht = p => Math.abs(p.x - S.cam.x) < W / ZOOM / 2 + 300 && Math.abs(p.y - S.cam.y) < H / ZOOM / 2 + 300;
+    g.setTransform(zoom, 0, 0, zoom, W / 2 - S.cam.x * zoom, H / 2 + 30 - S.cam.y * zoom);
+    const zicht = p => Math.abs(p.x - S.cam.x) < W / zoom / 2 + 300 && Math.abs(p.y - S.cam.y) < H / zoom / 2 + 300;
     tekenOrganen();
     // buizen: gekleurde wand per orgaan, donkere holte en namen langs de wand
     for (const naam of ['P1', 'P2', 'PL', 'PR']) {
@@ -477,8 +497,20 @@
     g.font = '700 17px "Share Tech Mono", monospace';
     for (const t of S.tekst) { g.globalAlpha = Math.min(1, t.t); g.lineWidth = 5; g.strokeStyle = 'rgba(7,6,15,.85)'; g.strokeText(t.tekst, t.x, t.y); g.fillStyle = t.kleur; g.fillText(t.tekst, t.x, t.y); }
     g.globalAlpha = 1;
+    if (S.intro) {
+      const ik2 = S.ik, s2 = 1 / zoom;
+      g.strokeStyle = '#ff4fd8'; g.lineWidth = 5 * s2; g.beginPath(); g.arc(ik2.x, ik2.y, 34 * s2, 0, 7); g.stroke();
+      g.font = '700 ' + Math.round(22 * s2) + 'px "Share Tech Mono", monospace'; g.textAlign = 'center';
+      g.lineWidth = 6 * s2; g.strokeStyle = '#07060f'; g.strokeText('JIJ', ik2.x, ik2.y - 46 * s2); g.fillStyle = '#ff4fd8'; g.fillText('JIJ', ik2.x, ik2.y - 46 * s2);
+    }
     g.setTransform(1, 0, 0, 1, 0, 0);
     tekenBalk(); tekenKaart();
+    if (S.intro && S.intro.deel === 'man') {
+      const rest = Math.ceil(S.intro.duur - S.intro.t);
+      g.textAlign = 'center'; g.font = '40px "Press Start 2P", monospace'; g.lineWidth = 8; g.strokeStyle = '#07060f';
+      const tk = rest > 3 ? 'KLAAR?' : rest > 0 ? String(rest) : 'START!';
+      g.strokeText(tk, W / 2, H - 70); g.fillStyle = '#ffe14d'; g.fillText(tk, W / 2, H - 70);
+    }
     if (S.splash) {
       g.globalAlpha = Math.min(1, S.splash.t); g.textAlign = 'center'; g.font = '30px "Press Start 2P", monospace';
       g.lineWidth = 7; g.strokeStyle = '#07060f'; g.strokeText(S.splash.tekst, W / 2, 140); g.fillStyle = '#ff4fd8'; g.fillText(S.splash.tekst, W / 2, 140);
@@ -557,7 +589,7 @@
     $('records').innerHTML = r.length ? '<caption class="klein">Records op dit apparaat</caption>' +
       r.slice(0, 5).map((x, i) => `<tr><td>${i + 1}.</td><td>${x.naam}</td><td>${x.score}</td></tr>`).join('') : '';
   }
-  function start() { SH.groot(); nieuweRace(); S.cam = { x: S.ik.x, y: S.ik.y }; toon('spel'); }
+  function start() { SH.groot(); nieuweRace(); S.cam = { x: OVERZICHT.man.x, y: OVERZICHT.man.y }; zoom = OVERZICHT.man.z; info('Start', 'Hier begin je: in de bijbal, naast de teelbal. Volg de route langs de zaadleider, over de blaas, naar de prostaat.', 'Kijk goed waar je bent!'); toon('spel'); }
   function pauze() { if (fase === 'spel') toon('pauze'); else if (fase === 'pauze') toon('spel'); }
 
   function stelVraag(reden) {
@@ -630,7 +662,7 @@
 
   function naarWereld(e) {
     const r = c.getBoundingClientRect(), sx = (e.clientX - r.left) * W / r.width, sy = (e.clientY - r.top) * H / r.height;
-    return { x: (sx - W / 2) / ZOOM + S.cam.x, y: (sy - (H / 2 + 30)) / ZOOM + S.cam.y };
+    return { x: (sx - W / 2) / zoom + S.cam.x, y: (sy - (H / 2 + 30)) / zoom + S.cam.y };
   }
   c.addEventListener('pointerdown', e => { if (fase !== 'spel') return; c.setPointerCapture(e.pointerId); aanraak = naarWereld(e); if (!inst.autoZwem) slag(S.ik); });
   c.addEventListener('pointermove', e => { if (aanraak) aanraak = naarWereld(e); });
