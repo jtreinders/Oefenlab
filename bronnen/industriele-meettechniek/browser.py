@@ -203,7 +203,7 @@ with sync_playwright() as pw:
             module(mobile, key)
             no_scroll(mobile)
         module(mobile, "pid")
-        for tag in ("LT-101", "FT-101", "FIC-101", "TT-101", "FV-101"):
+        for tag in ("LT-101", "FT-101", "FIC-101", "TT-101", "FV-101", "P-101"):
             button = mobile.locator(f'[data-symbol="{tag}"]')
             button.tap()
             expect(button).to_have_attribute("aria-pressed", "true")

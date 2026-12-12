@@ -51,6 +51,16 @@ summary { cursor: pointer; min-height: 44px; padding-block: 8px; }
   border-radius: 8px;
   font-weight: 700;
 }
+#diagramknoppen button[data-symbol^="PT"],
+#diagramknoppen button[data-symbol^="FT"],
+#diagramknoppen button[data-symbol^="LT"],
+#diagramknoppen button[data-symbol^="TT"] {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  font-size: 13px;
+  line-height: 1;
+}
 #diagramknoppen button[aria-pressed="true"] { background: var(--vak); color: #fff; border-color: var(--vak); }
 .meetwaarden { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(126px, 100%), 1fr)); gap: 7px; margin: 10px 12px 0; }
 .meetwaarde { background: var(--paper); border: 1px solid var(--line); border-radius: 7px; margin: 0; padding: 5px 8px; }
@@ -89,8 +99,8 @@ th, td { padding: 4px 8px; text-align: left; border-bottom: 1px solid var(--line
 @media (max-width: 640px) {
   #diagramknoppen button[data-symbol="TT-101"] { margin-left: -13px; }
   #diagramknoppen button[data-symbol="LT-101"] { margin-left: 8px; }
-  #diagramknoppen button[data-symbol="FIC-101"] { margin-top: -12px; }
-  #diagramknoppen button[data-symbol="FT-101"] { margin-top: 8px; }
+  #diagramknoppen button[data-symbol="FIC-101"] { margin-top: -8px; }
+  #diagramknoppen button[data-symbol="FT-101"] { margin-top: 12px; }
   #diagramknoppen button[data-symbol="FV-101"] { margin-left: 5px; }
 }
 .mobielmeting { display: none; }

@@ -39,7 +39,7 @@ const symbols = {
   'TT-101': ['Temperatuurtransmitter', 'TT zit op de tank. De voeler meet de vloeistoftemperatuur.', 'temperatuur', 83, 118],
   'FIC-101': ['Debietregelaar met weergave', 'FIC ontvangt de meting van FT. In automatisch bedrijf stuurt hij FV naar een andere opening.', '', 383, 72],
   'FV-101': ['Regelklep', 'FV verandert de doorlaat van de retourleiding. De gestippelde lijn eindigt bij de aandrijving boven de klep.', '', 500, 140],
-  'P-101': ['Pomp', 'P-101 zuigt aan uit V-101 en bouwt druk op. De pijlen tonen de stroomrichting.', 'encoders', 268, 253]
+  'P-101': ['Pomp', 'P-101 zuigt aan uit V-101 en bouwt druk op. De pijlen tonen de stroomrichting.', 'encoders', 268, 327]
 };
 
 let module = modules[0], mode = 'vrij';
@@ -368,7 +368,7 @@ function renderViews() {
   const diagram = $('#diagramknoppen');
   diagram.hidden = mode !== 'vrij' || st.view !== 'pid';
   diagram.innerHTML = Object.entries(symbols).map(([tag, data]) =>
-    `<button type="button" data-symbol="${tag}" aria-label="${tag}, ${data[0]}" aria-pressed="${st.symbol === tag}" style="left:${data[3] / 6.4}%;top:${data[4] / 3.88}%">${tag}</button>`).join('');
+    `<button type="button" data-symbol="${tag}" aria-label="${tag}, ${data[0]}" aria-pressed="${st.symbol === tag}" style="left:${data[3] / 6.4}%;top:${data[4] / 3.88}%">${tag.startsWith('P-') || tag.startsWith('FV-') || tag.startsWith('FIC-') ? tag : tag.replace('-', '<br>')}</button>`).join('');
   $('#simulatie').hidden = mode === 'oefen';
 }
 

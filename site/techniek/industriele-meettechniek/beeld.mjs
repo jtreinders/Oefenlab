@@ -168,7 +168,7 @@ function workshop(d, p, time, tag, schematic) {
     }
   }
   text('V-101  Tank', 48, 305);
-  text('P-101  Pomp', 225, 353);
+  text(schematic ? 'Pomp' : 'P-101  Pomp', schematic ? 314 : 225, schematic ? 332 : 358);
   if (!schematic) {
     text('M-101  Motor', 367, 353);
     text('Persleiding', 335, 211);
@@ -187,7 +187,8 @@ function workshop(d, p, time, tag, schematic) {
       text(label, x, y + 5, 'center', 14);
     }
   } else {
-    line([[383, 179], [383, 130], [383, 73], [467, 73], [470, 137]], '#53697b', 2, [6, 5]);
+    line([[383, 179], [383, 129]], ink, 2);
+    line([[383, 129], [383, 73], [467, 73], [470, 137]], '#53697b', 2, [6, 5]);
     line([[287, 179], [287, 127]], ink);
     line([[83, 171], [83, 118]], ink);
     line([[158, 168], [158, 119]], ink);
