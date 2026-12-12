@@ -44,6 +44,7 @@
       <button type="button" role="tab" data-tab="uitleg" aria-selected="false" tabindex="-1">Uitleg</button>
     </nav>
     <a class="leren-link" href="../../leren/index.html?lab=enzymen">Zo leer je dit</a>
+      <a class="leren-link" href="../verdieping/?proef=enzymen">Remming vergelijken</a>
   </header>
 
   <div class="layout">
@@ -931,7 +932,7 @@ function tekenVrijBeeld() {
   else if (V.view === 'echt') { toonEcht(); caption('Zo zien echte enzymen eruit', 'Elk bolletje is een atoom. Boven: adenylaatkinase sluit zich als het substraat bindt (induced fit). Onder: een remmer zit vast in het actieve centrum van HIV-protease.'); }
   else if (V.view === 'zijgroepen') { toonZijgroepen({ g1: V.g1, g2: V.g2, pH: vat.pH }); caption(`optimum ≈ pH ${fmt((ZIJGROEPEN[V.g1].pKz + ZIJGROEPEN[V.g2].pKz) / 2, 1)}`, 'Het enzym werkt als beide zijgroepen de goede lading hebben. Liggen de pKz-waarden ver uit elkaar, dan is het optimum vlak; dicht bij elkaar: scherp.'); }
   else if (V.view === 'verzadiging') { toonVerzadiging(); caption('v = Vmax·[S] / (Km + [S])', 'Bij veel substraat zijn alle actieve centra bezet: meer substraat helpt dan niet meer (verzadiging). Meer enzym verhoogt het maximum.'); }
-  else { const kapot = vat.telling().kapot > 0; toonStructuur({ stand: kapot ? 'gedenatureerd' : 'tertiair' }); caption('Een enzym is een eiwit', kapot ? 'In het vat zijn enzymen gedenatureerd: de vouwing is weg, de keten is nog heel.' : 'De vouwing van de keten maakt het actieve centrum.'); }
+  else { const kapot = vat.telling().kapot > 0; toonStructuur({ stand: kapot ? 'gedenatureerd' : 'tertiair' }); caption('De meeste enzymen zijn eiwitten', kapot ? 'In het vat zijn enzymen gedenatureerd: de vouwing is weg, de keten is nog heel.' : 'De vouwing van de keten maakt het actieve centrum.'); }
   BEELD.soort = V.view === 'vat' ? 'vat' : V.view;
   syncViews();
 }
@@ -948,14 +949,14 @@ const WALK = [
   { t: 'Veel enzymen tegelijk', p: 'In een oplossing werken veel enzymen tegelijk. Elk enzym zet steeds opnieuw substraat om. Kijk naar het gele kringetje en naar de grafiek met het product.', b: () => toonVat({ enzym: 'lactase', nE: 5, nS: 18 }) },
   { t: 'Lagere activeringsenergie', p: 'Een enzym geeft de reactie een andere route met een lagere <b>activeringsenergie</b>. Daardoor verloopt de reactie sneller. Het energieverschil tussen beginstoffen en producten verandert niet.', b: () => toonEnergie() },
   { t: 'Temperatuur', p: 'Bij hogere temperatuur bewegen deeltjes sneller en botsen ze vaker: de reactie gaat sneller. Boven het <b>optimum</b> gaat de activiteit steil omlaag: het enzym denatureert.', b: () => toonT({ enzym: 'amylase', alle: true }) },
-  { t: 'Denaturatie is blijvend', p: 'Bij hoge temperatuur gaan de zwakke bindingen in het eiwit kapot. De vorm van het actieve centrum is weg: <b>denaturatie</b>. Na afkoelen komt de vorm niet terug. Kijk: de enzymen worden grijs.', b: () => { toonVat({ enzym: 'amylase', nE: 6, nS: 14, T: 60 }); } },
+  { t: 'Denaturatie kan blijvend zijn', p: 'Bij hoge temperatuur gaan de zwakke bindingen in het eiwit kapot. De vorm van het actieve centrum is weg: <b>denaturatie</b>. In dit model komt de vorm na afkoelen niet terug. Kijk: de enzymen worden grijs.', b: () => { toonVat({ enzym: 'amylase', nE: 6, nS: 14, T: 60 }); } },
   { t: 'pH-optimum', p: 'Elk enzym heeft een <b>pH-optimum</b>. Pepsine werkt in de zure maag (pH ≈ 2), speekselamylase bij pH ≈ 7.', b: () => toonPh({ enzym: 'pepsine', alle: true }) },
   { t: 'Waarom de pH uitmaakt', p: 'Zijgroepen in het enzym nemen H⁺ op of staan H⁺ af. Bij een lage pH wordt –COO⁻ ongeladen –COOH; bij een hoge pH wordt –NH₃⁺ ongeladen –NH₂. Dan verdwijnen <b>ionbindingen</b> en verandert de vorm. Het enzym werkt tussen de twee <b>pKz</b>-waarden.', b: () => toonZijgroepen({ g1: 'asp', g2: 'lys', pH: 7 }) },
   { t: 'Remmers', p: 'Een <b>remmer</b> lijkt op het substraat en bezet het actieve centrum zonder te reageren. De reactie gaat trager. Meer substraat verdringt de remmer (competitieve remming).', b: () => toonVat({ enzym: 'amylase', nE: 5, nS: 10, nI: 8 }) },
   { t: 'Een echte remmer', p: 'Dit is een doorsnede van HIV-protease, een enzym van het hiv-virus. In het actieve centrum zit een <b>remmer</b> (geel): een medicijn dat precies in de holte past en het enzym blokkeert.', b: () => toonEcht({ welk: 'hiv' }) },
   { t: 'Reactiesnelheid', p: 'De snelheid is de helling van de grafiek van product tegen tijd. Meer enzym: steiler begin, evenveel product. Meer substraat: uiteindelijk meer product.', b: () => toonVerloop({ basis: { k: 0.06, eind: 10 }, krommen: [{ k: 0.12, eind: 10, label: 'A', ok: true }, { k: 0.06, eind: 20, label: 'B' }, { k: 0.025, eind: 10, label: 'C' }], onthuld: false }) },
   { t: 'Verzadiging', p: 'Bij veel substraat zijn alle actieve centra bezet. De snelheid kan dan niet verder stijgen: <b>verzadiging</b>. Met meer enzym ligt het maximum hoger.', b: () => toonVerzadiging() },
-  { t: 'Enzymen zijn eiwitten', p: 'De <b>primaire structuur</b> is de volgorde van aminozuren (peptidebindingen). De <b>secundaire structuur</b>: helix en plaat (waterstofbruggen). De <b>tertiaire structuur</b>: de 3D-vouwing (bindingen tussen zijketens). Bij denaturatie blijft alleen de primaire structuur over.', b: () => toonStructuur({ stand: 'tertiair' }) }
+  { t: 'Eiwitten als enzymen', p: 'De <b>primaire structuur</b> is de volgorde van aminozuren (peptidebindingen). De <b>secundaire structuur</b>: helix en plaat (waterstofbruggen). De <b>tertiaire structuur</b>: de 3D-vouwing (bindingen tussen zijketens). Bij denaturatie blijft alleen de primaire structuur over.', b: () => toonStructuur({ stand: 'tertiair' }) }
 ];
 const WK = { i: 0, speel: null, getekend: -1 };
 function renderUitleg() {
@@ -979,7 +980,7 @@ function renderUitleg() {
       <tr><td>specificiteit</td><td>Een enzym zet maar één (soort) substraat om.</td></tr>
       <tr><td>activeringsenergie</td><td>De energie die nodig is om een reactie op gang te brengen.</td></tr>
       <tr><td>optimum</td><td>De temperatuur of pH waarbij het enzym het snelst werkt.</td></tr>
-      <tr><td>denaturatie</td><td>Het blijvend verlies van de ruimtelijke vorm van een eiwit.</td></tr>
+      <tr><td>denaturatie</td><td>Het verlies van de ruimtelijke vorm en functie van een eiwit. Onder sommige omstandigheden kan een eiwit zich weer vouwen.</td></tr>
       <tr><td>remmer</td><td>Stof die de werking van een enzym vermindert.</td></tr>
       <tr><td>co-enzym</td><td>Klein organisch molecuul dat een enzym nodig heeft om te werken, zoals NAD⁺.</td></tr>
       <tr><td>stereospecifiek</td><td>Het enzym zet maar één van twee stereo-isomeren om (spiegelbeeld of cis-trans).</td></tr>

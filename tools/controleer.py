@@ -56,6 +56,9 @@ EIGEN_OPMAAK = {
     'scheikunde/reactielab.html',
     'scheikunde/titreerlab.html',
 }
+# Speelhal (besluit JT 12-12-2026): verborgen spellen met een eigen arcadestijl.
+# Hele map: eigen opmaak, donker, eigen lettertype, geen terug.js, geen tegel. Wel noindex en niets van buiten.
+SPEELHAL = re.compile(r'^(speelhal|deeltjesstorm)/')
 # Externe links die geen geladen bron zijn (gewone <a href> naar een andere site mag).
 EXTERN_TOEGESTAAN = re.compile(r'^https?://(www\.)?(w3\.org|wes\.casio\.com|input-entertainment\.de)')
 
@@ -159,10 +162,13 @@ for rel in alle_html:
         fout(rel, 'pad begint met / (gebruik relatieve paden, zoals ../gedeeld/...)')
 
     # gedeelde opmaak en terug-link
-    if rel not in EIGEN_OPMAAK:
+    if SPEELHAL.match(rel):
+        if 'noindex' not in kop:
+            fout(rel, 'speelhal: mist <meta name="robots" content="noindex, nofollow"> (verborgen pagina)')
+    if rel not in EIGEN_OPMAAK and not SPEELHAL.match(rel):
         if up + 'gedeeld/oefenlab.css' not in s:
             fout(rel, f'mist gedeelde opmaak: {up}gedeeld/oefenlab.css')
-    if rel != 'index.html' and not GEEN_TERUG.search(rel):
+    if rel != 'index.html' and not GEEN_TERUG.search(rel) and not SPEELHAL.match(rel):
         if not re.search(r'<script src="' + re.escape(up) + r'terug\.js"', s):
             fout(rel, f'mist <script src="{up}terug.js" defer></script> vlak boven </body>')
 
