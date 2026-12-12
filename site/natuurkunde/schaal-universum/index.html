@@ -54,6 +54,7 @@ body:not(.s3-zonnestelsel) .z-only,body:not(.s3-sterren) .s-only,body:not(.s3-me
 .viewer-card.groot{position:fixed;inset:0;z-index:60;border-radius:0;display:flex;flex-direction:column;overflow:auto}
 .viewer-card.groot .stage{height:auto;flex:1 1 auto;min-height:240px}
 </style>
+<link rel="stylesheet" href="kosmische-proeven.css">
 <script src="../../gedeeld/onderwijsvisie.js" defer></script>
 </head>
 <body data-vak="natuurkunde">
@@ -61,14 +62,16 @@ body:not(.s3-zonnestelsel) .z-only,body:not(.s3-sterren) .s-only,body:not(.s3-me
   <header class="top">
     <div style="min-width:0"><h1 class="logo">Schaal van het universum <small>steeds 10 × groter</small></h1><oefenlab-visie></oefenlab-visie></div>
     <span class="score" id="score" aria-live="polite" hidden></span>
-    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+    <nav id="schaal-tabs" class="tabs" role="tablist" aria-label="Werkvorm">
       <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
       <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
       <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
     </nav>
   </header>
 
-  <div class="layout">
+  <p class="kos-ingangen"><a href="../schaallab/">Schaallab · van plancklengte tot heelal</a><a href="#kosmische-proeven">Onderzoek beweging en tijd</a></p>
+
+  <div class="layout" id="schaalbeeld">
     <main class="left" id="left"></main>
     <aside class="viewer-card" aria-label="Beeld: het heelal op schaal">
       <div class="stage" id="stage" tabindex="0" aria-label="Beeld van het heelal. Gebruik + en − om in en uit te zoomen.">
@@ -144,6 +147,123 @@ body:not(.s3-zonnestelsel) .z-only,body:not(.s3-sterren) .s-only,body:not(.s3-me
       <div class="caption" id="caption" aria-live="polite"></div>
     </aside>
   </div>
+
+  <section class="card kosmos" id="kosmische-proeven" aria-labelledby="kosmos-kop">
+    <header class="top">
+      <h2 id="kosmos-kop">Beweging en tijd in het heelal</h2>
+      <nav class="tabs" role="tablist" aria-label="Werkvorm bij beweging en tijd">
+        <button type="button" role="tab" id="kos-tab-oefen" aria-controls="kos-oefen" aria-selected="false" tabindex="-1">Oefenen</button>
+        <button type="button" role="tab" id="kos-tab-vrij" aria-controls="kos-vrij" aria-selected="true">Vrij proberen</button>
+        <button type="button" role="tab" id="kos-tab-uitleg" aria-controls="kos-uitleg" aria-selected="false" tabindex="-1">Uitleg</button>
+      </nav>
+    </header>
+    <div id="kos-vrij" role="tabpanel" aria-labelledby="kos-tab-vrij">
+      <label class="kos-keuze">Kies een onderzoek
+        <select id="kos-proef">
+          <option value="groep">Toekomst van de Lokale Groep</option>
+          <option value="getij">Getijdenstaarten bij een ontmoeting</option>
+          <option value="expansie">Roodverschuiving en uitdijing</option>
+          <option value="tijdlijn">Kosmische tijdlijn</option>
+        </select>
+      </label>
+      <div id="kos-lokaal" class="kos-raster">
+        <div class="kos-bediening">
+          <h3 id="kos-lokale-titel">Toekomst van de Lokale Groep</h3>
+          <div id="kos-groep-opties">
+            <label>Scenario
+              <select id="kos-scenario"><option value="20">Nauwe passage (20 km/s zijwaarts)</option><option value="115">Wijde passage (115 km/s zijwaarts)</option><option value="eigen">Eigen scenario</option></select>
+            </label>
+            <label id="kos-eigen" hidden>Zijwaartse snelheid Andromeda <output id="kos-snelheid-getal">20 km/s</output>
+              <input id="kos-snelheid" type="range" min="0" max="140" step="1" value="20">
+            </label>
+            <label class="kos-check"><input id="kos-satellieten" type="checkbox" checked> Neem M33 en de Grote Magelhaense Wolk mee</label>
+            <label class="kos-check"><input id="kos-vergelijk" type="checkbox" checked> Vergelijk met de wijde of nauwe passage</label>
+            <p>Een samensmelting blijft onzeker. Studies schatten de kans binnen 10 miljard jaar op ongeveer 50% of 90%, afhankelijk van de gebruikte metingen. <a href="https://doi.org/10.1038/s41550-025-02563-1">Sawala e.a. (2025)</a> · <a href="https://doi.org/10.3847/2041-8213/ae5799">Wu e.a. (2026)</a>.</p>
+          </div>
+          <label>Tijd vanaf het begin <output id="kos-tijd-getal"></output><input id="kos-tijd" type="range" min="0" max="10" value="0" step=".01"></label>
+          <div class="kos-rij">
+            <button type="button" class="btn" id="kos-speel" aria-pressed="false">Start tijd</button>
+            <button type="button" class="btn sec" id="kos-reset">Opnieuw</button>
+            <label>Snelheid<select id="kos-tempo"><option value=".2">0,2 miljard jaar/s</option><option value=".65" selected>0,65 miljard jaar/s</option><option value="2">2 miljard jaar/s</option></select></label>
+          </div>
+          <div class="kos-hoeken">
+            <label>Perspectief<select id="kos-perspectief"><option value="schuin">Schuin 3D</option><option value="boven">Bovenaanzicht 2D</option><option value="zij">Zijaanzicht</option></select></label>
+            <label>Draaihoek<input type="range" id="kos-hoek" min="-180" max="180" value="-15"></label>
+          </div>
+          <details class="info"><summary aria-label="Wat betekenen afstanden en beelden?">?</summary><div id="kos-modelgrens"></div></details>
+          <p id="kos-lokale-tip"></p>
+          <div id="kos-metingen" class="kos-cijfers"></div>
+        </div>
+        <div>
+          <figure class="kos-fig">
+            <canvas id="kos-banen" role="img" aria-label="Banen van de sterrenstelsels in de Lokale Groep" aria-describedby="kos-banen-caption"></canvas>
+            <figcaption class="caption" id="kos-banen-caption"></figcaption>
+          </figure>
+          <figure id="kos-afstandgrafiek" class="kos-fig">
+            <canvas id="kos-grafiek" role="img" aria-label="Afstand Melkweg–Andromeda tegen tijd" aria-describedby="kos-grafiek-caption"></canvas>
+            <figcaption class="caption" id="kos-grafiek-caption" aria-live="polite"></figcaption>
+          </figure>
+          <figure class="kos-fig kos-foto" id="kos-antennestelsels" hidden>
+            <img src="antennestelsels.webp" loading="lazy" decoding="async" width="625" height="620" alt="Hubble-opname van twee vervormde sterrenstelsels met kromme banden van gas en jonge sterren">
+            <figcaption class="caption">De Antennestelsels vormen een echt paar in botsing. Vergelijk hun vervormde armen met de teststerren hierboven.<br>
+              Bron: NASA, ESA en Hubble Heritage Team (STScI/AURA)-ESA/Hubble Collaboration, met dank aan B. Whitmore (STScI) en James Long (ESA/Hubble). <a href="https://esahubble.org/images/heic0615a/">Waarneming</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · verkleind.</figcaption>
+          </figure>
+        </div>
+      </div>
+      <div id="kos-ver" class="kos-raster" hidden>
+        <div class="kos-bediening">
+          <h3 id="kos-ver-titel">Roodverschuiving en uitdijing</h3>
+          <div id="kos-epoch-wrap" hidden>
+            <label>Kies een tijdperk<select id="kos-epoch">
+              <option value="0">Nu</option><option value="1">Heelal rond half zo groot (z = 1)</option>
+              <option value="3">Tijd met veel stervorming (z ≈ 3)</option><option value="12">Vroege sterrenstelsels (z = 12)</option>
+              <option value="1100">Achtergrondstraling (z ≈ 1100)</option><option value="eigen">Eigen roodverschuiving</option>
+            </select></label>
+          </div>
+          <label>Roodverschuiving z <output id="kos-rood-getal"></output><input id="kos-rood" type="range" min="0" max="7.004" step=".001" value=".095"></label>
+          <p id="kos-rood-uitleg"></p>
+          <dl id="kos-uitvoer" class="kos-cijfers" aria-live="polite"></dl>
+          <details class="info"><summary aria-label="Verschil tussen afstand en terugkijktijd">?</summary><div>Terugkijktijd is de tijd tussen uitzending en ontvangst. Lichtreistijd betekent hier precies dat tijdsverschil. Lichtreistijd × lichtsnelheid is een rekenmaat. De afstand nu is groter bij grote roodverschuiving: de ruimte is gegroeid terwijl het licht onderweg was.</div></details>
+          <p><button class="btn sec" type="button" id="kos-web">Open het bestaande 3D-model van het kosmische web</button></p>
+        </div>
+        <div>
+          <figure class="kos-fig"><canvas id="kos-ver-grafiek" role="img" aria-label="Grafiek van roodverschuiving en kosmische afstand"></canvas>
+            <figcaption class="caption" id="kos-ver-caption"></figcaption>
+          </figure>
+          <div class="kos-spectrum" aria-label="Vergelijking van golflengtes">
+            <p id="kos-spectrum-tekst"></p>
+            <canvas id="kos-spectrum" role="img" aria-describedby="kos-spectrum-tekst" aria-label="Uitgezonden en ontvangen lichtgolven"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="kos-uitleg" role="tabpanel" aria-labelledby="kos-tab-uitleg" hidden>
+      <div class="walk"><h3 id="kos-les-titel"></h3><div class="wstep"><p id="kos-les-tekst" aria-live="polite"></p></div>
+        <p id="kos-les-stap"></p><div class="kos-rij">
+          <button type="button" class="btn sec" id="kos-les-vorige">← Vorige</button>
+          <button type="button" class="btn" id="kos-les-volgende">Volgende →</button>
+          <button type="button" class="btn sec" id="kos-les-open">Bekijk in Vrij proberen</button>
+        </div>
+      </div>
+    </div>
+    <div id="kos-oefen" role="tabpanel" aria-labelledby="kos-tab-oefen" hidden>
+      <form id="kos-form">
+        <label>Niveau<select id="kos-niveau"><option value="basis">Vmbo / havo</option><option value="plus">Havo / vwo</option></select></label>
+        <p id="kos-vraag-nr" class="small"></p>
+        <fieldset><legend id="kos-vraag"></legend><div id="kos-keuzes"></div></fieldset>
+        <div class="kos-rij"><button class="btn" type="submit" id="kos-controleer">Controleer</button><button type="button" class="btn sec" id="kos-hint">Hint</button><button type="button" class="btn sec" id="kos-nieuwe-ronde">Opnieuw</button><button class="btn sec" type="button" id="kos-volgende">Volgende</button></div>
+        <div class="fb" id="kos-feedback" aria-live="polite"></div>
+      </form>
+    </div>
+
+    <details class="card docent uitklap">
+      <summary>Voor de docent · modelgrenzen en bronnen</summary>
+      <p>De <b>Lokale Groep</b> omvat gebonden sterrenstelsels rond de Melkweg en Andromeda. De kaart gebruikt de huidige waarnemingen. Het baanexperiment gebruikt de kaartposities en een nadering van de Melkweg en Andromeda van 109 km/s langs de gezichtslijn. De dwarsbeweging is instelbaar. Voor M33 en de Grote Magelhaense Wolk worden vereenvoudigde snelheidsvectoren gekozen. De vier halo’s zijn verzachte puntmassa’s van 1,0, 1,3, 0,22 en 0,15 biljoen zonsmassa’s. De banen zijn voorbeelden, zonder gas en zonder dynamische wrijving. Ook een nauwe passage wordt daarom niet automatisch een samensmelting. Een nauwkeurige voorspelling vraagt metingen van massa en beweging en een uitgebreidere simulatie.</p>
+      <p><a href="https://doi.org/10.1038/s41550-025-02563-1">Sawala e.a. (2025)</a> vonden in hun model rond 50% kans op samensmelting van de Melkweg en Andromeda binnen 10 miljard jaar. De Melkweg en de Grote Magelhaense Wolk smolten vrijwel altijd samen in dat model, met een mediaan rond 1,9 miljard jaar. <a href="https://doi.org/10.3847/2041-8213/ae5799">Wu e.a. (2026)</a> vinden met andere Gaia-bewegingsschattingen rond 90% in hun voorkeursmodel, met circa 6,5 miljard jaar als mediaan onder de gevallen die samensmelten. De uitkomst blijft gevoelig voor de gekozen metingen. <a href="https://doi.org/10.3847/1538-4357/aebebe">Zhou e.a. (2026)</a> laten in geïdealiseerde modellen zien dat de kosmologische term vooral bij grote dwarsbeweging het resultaat kan beïnvloeden.</p>
+      <p>Op kleine schaal domineert de plaatselijke zwaartekracht. De wet van Hubble-Lemaître beschrijft de gemiddelde grootschalige stroming. Tel die snelheid niet zomaar op bij de snelheid van een gebonden buur. Kosmologie gebruikt een vlak ΛCDM-model met H₀ = 67,4 km/s/Mpc, Ω<sub>m</sub> = 0,315 en een stralingsbijdrage Ω<sub>r</sub> ≈ 0,000092. <a href="https://doi.org/10.1051/0004-6361/201833910">Planck 2018-resultaten VI</a>.</p>
+      <p>Het webmodel toont clusters, filamenten en leegtes. Zwaartekracht trekt materie samen, terwijl de afstanden op grote schaal gemiddeld toenemen. Het webmodel is schematisch. <a href="https://doi.org/10.1038/nature13674">Tully e.a. (2014), Laniakea</a> · <a href="https://github.com/apace7/local_volume_database">Pace, Local Volume Database</a> · <a href="https://doi.org/10.1086/151823">Toomre &amp; Toomre (1972), getijdeninteracties</a>.</p>
+    </details>
+  </section>
 
   <details class="card docent uitklap">
     <summary>Voor de docent: model, getallen en bronnen</summary>
@@ -721,9 +841,9 @@ function bijschrift3d(){
    ===================================================================== */
 let TAB='vrij';
 const hash=location.hash.replace('#','');if(['oefenen','uitleg','vrij'].includes(hash))TAB=hash==='oefenen'?'oefen':hash;
-function tabKnoppen(){document.querySelectorAll('nav.tabs button').forEach(x=>x.setAttribute('aria-selected',String(x.dataset.tab===TAB)));}
-document.querySelectorAll('nav.tabs button').forEach(b=>b.onclick=()=>{if(TAB===b.dataset.tab)return;stopSpeel();TAB=b.dataset.tab;tabKnoppen();render();});
-document.querySelector('nav.tabs').addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight'].includes(e.key))return;const bs=[...document.querySelectorAll('nav.tabs button')],i=bs.findIndex(b=>b.dataset.tab===TAB);const j=(i+(e.key==='ArrowRight'?1:-1)+bs.length)%bs.length;bs[j].click();bs[j].focus();});
+function tabKnoppen(){document.querySelectorAll('#schaal-tabs button').forEach(x=>x.setAttribute('aria-selected',String(x.dataset.tab===TAB)));}
+document.querySelectorAll('#schaal-tabs button').forEach(b=>b.onclick=()=>{if(TAB===b.dataset.tab)return;stopSpeel();TAB=b.dataset.tab;tabKnoppen();render();});
+document.querySelector('#schaal-tabs').addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight'].includes(e.key))return;const bs=[...document.querySelectorAll('#schaal-tabs button')],i=bs.findIndex(b=>b.dataset.tab===TAB);const j=(i+(e.key==='ArrowRight'?1:-1)+bs.length)%bs.length;bs[j].click();bs[j].focus();});
 function render(){document.body.classList.toggle('vraag-actief',TAB==='oefen'&&!!Q);$('#score').hidden=!(TAB==='oefen'&&Q);
   if(TAB!=='oefen'&&VIEW.slot)slot(false);
   ({oefen:renderOefen,vrij:renderVrij,uitleg:renderUitleg})[TAB]();}
@@ -842,7 +962,7 @@ function renderUitleg(){
   // het beeld loopt mee
   const x=WALK[WI];if(!ANIM&&VIEW.mode!=='3d'){if(x.mode==='afstand'&&(VIEW.mode!=='afstand'||Math.abs(VIEW.l-x.l)>.05))gaNaar(x.l,'afstand',3200);if(x.mode==='naast'&&(VIEW.mode!=='naast'||Math.abs(VIEW.f-x.f)>.05))gaNaar(x.f,'naast',3200);}
 }
-document.addEventListener('keydown',e=>{if(TAB!=='uitleg'||e.target.closest('input,select,textarea,#stage'))return;
+document.addEventListener('keydown',e=>{if(TAB!=='uitleg'||e.target.closest('input,select,textarea,#stage,#kosmische-proeven'))return;
   if(e.key==='ArrowRight'&&WI<WALK.length-1)$('#wvol').click();if(e.key==='ArrowLeft'&&WI>0)$('#wvor').click();});
 
 /* =====================================================================
@@ -993,5 +1113,6 @@ tabKnoppen();pauzeKnop();modeKnoppen();render();maat();sync();
 /* Vrij proberen begint direct in 3D (zonnestelsel). Kan dit apparaat geen 3D tonen, dan terug naar Afstanden. */
 if(TAB==='vrij'){zetMode('3d');renderVrij();laad3('zonnestelsel').catch(()=>{if(VIEW.mode==='3d'&&S3==='zonnestelsel'){zetMode('afstand');if(TAB==='vrij')renderVrij();}});}
 </script>
+<script type="module" src="kosmische-proeven.mjs"></script>
 </body>
 </html>

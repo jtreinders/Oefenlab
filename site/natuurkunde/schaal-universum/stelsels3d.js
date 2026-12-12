@@ -128,8 +128,8 @@ export async function maakLokaleGroep(houder, opties = {}) {
   const midden = MW.p.clone().lerp(M31.p, .5);
   const TEKST = {
     'Melkweg': 'Ons eigen sterrenstelsel, ongeveer 100 000 lichtjaar breed. Samen met Andromeda is het de grootste van de Lokale Groep.',
-    'Andromeda (M31)': 'Het grootste sterrenstelsel van de Lokale Groep, op 2,5 miljoen lichtjaar. Op een donkere plek zie je hem met het blote oog. Andromeda en de Melkweg naderen elkaar en botsen over een paar miljard jaar.',
-    'Driehoeksnevel (M33)': 'Het derde grote sterrenstelsel van de Lokale Groep, op 2,7 miljoen lichtjaar. Het draait waarschijnlijk om Andromeda.',
+    'Andromeda (M31)': 'Het grootste sterrenstelsel van de Lokale Groep, op 2,5 miljoen lichtjaar. Op een donkere plek zie je hem met het blote oog. Andromeda en de Melkweg naderen elkaar. Een nauwe passage of samensmelting hangt af van hun dwarsbeweging, massa’s en begeleiders.',
+    'Driehoeksnevel (M33)': 'Het derde grote sterrenstelsel van de Lokale Groep, op 2,7 miljoen lichtjaar. Het beweegt ten opzichte van Andromeda. Of M33 al eerder dicht langs Andromeda kwam, hangt af van het baanmodel.',
     'Grote Magelhaense Wolk': 'Het grootste begeleidende stelsel van de Melkweg, op 163 000 lichtjaar.',
     'Kleine Magelhaense Wolk': 'Een klein stelsel naast de Grote Magelhaense Wolk, op 200 000 lichtjaar.'
   };
