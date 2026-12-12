@@ -5911,7 +5911,8 @@
     "url": null,
     "type": "nieuw",
     "prs": [
-      1296
+      1296,
+      1343
     ],
     "status": "concept",
     "publicatiebewijs": null,
@@ -5919,7 +5920,9 @@
       "biologie/osmose/osmoselab.html",
       "biologie/osmose/osmose.mjs",
       "biologie/osmose/model.mjs",
-      "biologie/osmose/plasmolyse.webp"
+      "biologie/osmose/plasmolyse.webp",
+      "onderdelen.js",
+      "img/osmoselab.jpg"
     ]
   },
   {
@@ -5933,14 +5936,17 @@
     "url": null,
     "type": "nieuw",
     "prs": [
-      1296
+      1296,
+      1343
     ],
     "status": "concept",
     "publicatiebewijs": null,
     "bewijsbestanden": [
       "biologie/fotosynthese/fotosyntheselab.html",
       "biologie/fotosynthese/fotosynthese.mjs",
-      "biologie/fotosynthese/model.mjs"
+      "biologie/fotosynthese/model.mjs",
+      "onderdelen.js",
+      "img/fotosyntheselab.jpg"
     ]
   },
   {
@@ -5954,7 +5960,8 @@
     "url": null,
     "type": "verbeterd",
     "prs": [
-      1296
+      1296,
+      1343
     ],
     "status": "concept",
     "publicatiebewijs": null,
@@ -5963,7 +5970,8 @@
       "biologie/ademhaling/ademhaling-vwo.html",
       "biologie/ademhaling/vwo-model.mjs",
       "biologie/ademhaling/temperatuurregeling.html",
-      "biologie/ademhaling/temperatuur-model.mjs"
+      "biologie/ademhaling/temperatuur-model.mjs",
+      "onderdelen.js"
     ]
   },
   {
@@ -5977,7 +5985,8 @@
     "url": "scheikunde/verdieping/",
     "type": "verbeterd",
     "prs": [
-      1315
+      1315,
+      1343
     ],
     "status": "concept",
     "publicatiebewijs": null,
@@ -5985,7 +5994,8 @@
       "scheikunde/verdieping/index.html",
       "scheikunde/verdieping/zuur-en-zout.js",
       "scheikunde/verdieping/organisch.js",
-      "scheikunde/verdieping/meten-en-rekenen.js"
+      "scheikunde/verdieping/meten-en-rekenen.js",
+      "onderdelen.js"
     ]
   },
   {
@@ -5999,7 +6009,8 @@
     "url": null,
     "type": "nieuw",
     "prs": [
-      1312
+      1312,
+      1343
     ],
     "status": "concept",
     "publicatiebewijs": null,
@@ -6008,7 +6019,9 @@
       "techniek/procesindustrielab/app.mjs",
       "techniek/procesindustrielab/model.mjs",
       "techniek/procesindustrielab/beeld.mjs",
-      "techniek/procesindustrielab/inhoud.mjs"
+      "techniek/procesindustrielab/inhoud.mjs",
+      "onderdelen.js",
+      "img/procesindustrielab.jpg"
     ]
   },
   {
@@ -6022,7 +6035,8 @@
     "url": null,
     "type": "nieuw",
     "prs": [
-      1313
+      1313,
+      1343
     ],
     "status": "concept",
     "publicatiebewijs": null,
@@ -6030,7 +6044,9 @@
       "natuurkunde/bewegingsanalyselab/index.html",
       "natuurkunde/bewegingsanalyselab/app.mjs",
       "natuurkunde/bewegingsanalyselab/model.mjs",
-      "natuurkunde/bewegingsanalyselab/inhoud.mjs"
+      "natuurkunde/bewegingsanalyselab/inhoud.mjs",
+      "onderdelen.js",
+      "img/bewegingsanalyselab.jpg"
     ]
   },
   {
@@ -6044,7 +6060,8 @@
     "url": null,
     "type": "nieuw",
     "prs": [
-      1313
+      1313,
+      1343
     ],
     "status": "concept",
     "publicatiebewijs": null,
@@ -6052,7 +6069,9 @@
       "natuurkunde/tactieklab/index.html",
       "natuurkunde/tactieklab/app.mjs",
       "natuurkunde/tactieklab/model.mjs",
-      "natuurkunde/tactieklab/inhoud.mjs"
+      "natuurkunde/tactieklab/inhoud.mjs",
+      "onderdelen.js",
+      "img/tactieklab.jpg"
     ]
   },
   {
@@ -6066,7 +6085,8 @@
     "url": null,
     "type": "nieuw",
     "prs": [
-      1313
+      1313,
+      1343
     ],
     "status": "concept",
     "publicatiebewijs": null,
@@ -6074,7 +6094,9 @@
       "biologie/trainingslab/index.html",
       "biologie/trainingslab/app.mjs",
       "biologie/trainingslab/model.mjs",
-      "biologie/trainingslab/inhoud.mjs"
+      "biologie/trainingslab/inhoud.mjs",
+      "onderdelen.js",
+      "img/trainingslab.jpg"
     ]
   },
   {
@@ -6088,7 +6110,8 @@
     "url": null,
     "type": "nieuw",
     "prs": [
-      1300
+      1300,
+      1343
     ],
     "status": "concept",
     "publicatiebewijs": null,
@@ -6096,7 +6119,9 @@
       "aardrijkskunde/platentektonieklab/index.html",
       "aardrijkskunde/platentektonieklab/model.mjs",
       "aardrijkskunde/platentektonieklab/beeld.mjs",
-      "aardrijkskunde/platentektonieklab/vragen.mjs"
+      "aardrijkskunde/platentektonieklab/vragen.mjs",
+      "onderdelen.js",
+      "img/platentektonieklab.jpg"
     ]
   },
   {
@@ -6110,7 +6135,8 @@
     "url": null,
     "type": "nieuw",
     "prs": [
-      1300
+      1300,
+      1343
     ],
     "status": "concept",
     "publicatiebewijs": null,
@@ -6118,7 +6144,9 @@
       "aardrijkskunde/waterbouwlab/index.html",
       "aardrijkskunde/waterbouwlab/model.mjs",
       "aardrijkskunde/waterbouwlab/beeld.mjs",
-      "aardrijkskunde/waterbouwlab/vragen.mjs"
+      "aardrijkskunde/waterbouwlab/vragen.mjs",
+      "onderdelen.js",
+      "img/waterbouwlab.jpg"
     ]
   },
   {
@@ -6132,14 +6160,17 @@
     "url": null,
     "type": "nieuw",
     "prs": [
-      1295
+      1295,
+      1343
     ],
     "status": "concept",
     "publicatiebewijs": null,
     "bewijsbestanden": [
       "geschiedenis/tijdreislab/index.html",
       "geschiedenis/tijdreislab/app.mjs",
-      "geschiedenis/tijdreislab/atlas.mjs"
+      "geschiedenis/tijdreislab/atlas.mjs",
+      "onderdelen.js",
+      "img/tijdreislab.jpg"
     ]
   },
   {
@@ -6153,7 +6184,8 @@
     "url": null,
     "type": "nieuw",
     "prs": [
-      1295
+      1295,
+      1343
     ],
     "status": "concept",
     "publicatiebewijs": null,
@@ -6161,7 +6193,9 @@
       "geschiedenis/industriele-revolutie/index.html",
       "geschiedenis/industriele-revolutie/app.mjs",
       "geschiedenis/industriele-revolutie/model.mjs",
-      "geschiedenis/industriele-revolutie/stadsbeeld.mjs"
+      "geschiedenis/industriele-revolutie/stadsbeeld.mjs",
+      "onderdelen.js",
+      "img/industriele-revolutie.jpg"
     ]
   },
   {
@@ -6175,14 +6209,17 @@
     "url": null,
     "type": "nieuw",
     "prs": [
-      1295
+      1295,
+      1343
     ],
     "status": "concept",
     "publicatiebewijs": null,
     "bewijsbestanden": [
       "geschiedenis/handelslab/index.html",
       "geschiedenis/handelslab/app.mjs",
-      "geschiedenis/handelslab/routes.mjs"
+      "geschiedenis/handelslab/routes.mjs",
+      "onderdelen.js",
+      "img/handelslab.jpg"
     ]
   },
   {
@@ -6194,14 +6231,17 @@
     "status": "concept",
     "publicatiebewijs": null,
     "bewijsbestanden": [
-      "techniek/installatietechnieklab/index.html"
+      "techniek/installatietechnieklab/index.html",
+      "onderdelen.js",
+      "img/installatietechnieklab.jpg"
     ],
     "vak": "techniek",
     "lab": "techniek/installatietechnieklab/",
     "onderdeel": null,
     "url": null,
     "prs": [
-      1297
+      1297,
+      1343
     ]
   },
   {
@@ -6215,7 +6255,8 @@
     "url": null,
     "type": "nieuw",
     "prs": [
-      1298
+      1298,
+      1343
     ],
     "status": "concept",
     "publicatiebewijs": null,
@@ -6226,7 +6267,9 @@
       "techniek/autotechnieklab/beeld.mjs",
       "techniek/autotechnieklab/lessen.mjs",
       "techniek/autotechnieklab/vragen.mjs",
-      "techniek/autotechnieklab/meting.mjs"
+      "techniek/autotechnieklab/meting.mjs",
+      "onderdelen.js",
+      "img/autotechnieklab.jpg"
     ]
   },
   {
@@ -6238,14 +6281,17 @@
     "status": "concept",
     "publicatiebewijs": null,
     "bewijsbestanden": [
-      "natuurkunde/elektriciteitsnetlab/index.html"
+      "natuurkunde/elektriciteitsnetlab/index.html",
+      "onderdelen.js",
+      "img/elektriciteitsnetlab.jpg"
     ],
     "vak": "natuurkunde",
     "lab": "natuurkunde/elektriciteitsnetlab/",
     "onderdeel": null,
     "url": null,
     "prs": [
-      1299
+      1299,
+      1343
     ]
   },
   {
@@ -6257,14 +6303,17 @@
     "status": "concept",
     "publicatiebewijs": null,
     "bewijsbestanden": [
-      "techniek/duurzame-energielab/index.html"
+      "techniek/duurzame-energielab/index.html",
+      "onderdelen.js",
+      "img/duurzame-energielab.jpg"
     ],
     "vak": "techniek",
     "lab": "techniek/duurzame-energielab/",
     "onderdeel": null,
     "url": null,
     "prs": [
-      1301
+      1301,
+      1343
     ]
   },
   {
@@ -6276,14 +6325,17 @@
     "status": "concept",
     "publicatiebewijs": null,
     "bewijsbestanden": [
-      "techniek/vermogenselektronicalab/index.html"
+      "techniek/vermogenselektronicalab/index.html",
+      "onderdelen.js",
+      "img/vermogenselektronicalab.jpg"
     ],
     "vak": "techniek",
     "lab": "techniek/vermogenselektronicalab/",
     "onderdeel": null,
     "url": null,
     "prs": [
-      1302
+      1302,
+      1343
     ]
   },
   {
@@ -6295,14 +6347,17 @@
     "status": "concept",
     "publicatiebewijs": null,
     "bewijsbestanden": [
-      "techniek/bouwtechnieklab/index.html"
+      "techniek/bouwtechnieklab/index.html",
+      "onderdelen.js",
+      "img/bouwtechnieklab.jpg"
     ],
     "vak": "techniek",
     "lab": "techniek/bouwtechnieklab/",
     "onderdeel": null,
     "url": null,
     "prs": [
-      1304
+      1304,
+      1343
     ]
   },
   {
@@ -6316,7 +6371,8 @@
     "url": null,
     "type": "nieuw",
     "prs": [
-      1303
+      1303,
+      1343
     ],
     "status": "concept",
     "publicatiebewijs": null,
@@ -6324,7 +6380,9 @@
       "techniek/hijstechnieklab/index.html",
       "techniek/hijstechnieklab/model.mjs",
       "techniek/hijstechnieklab/drawing.mjs",
-      "techniek/hijstechnieklab/content.mjs"
+      "techniek/hijstechnieklab/content.mjs",
+      "onderdelen.js",
+      "img/hijstechnieklab.jpg"
     ]
   },
   {
@@ -6338,14 +6396,17 @@
     "url": null,
     "type": "nieuw",
     "prs": [
-      1305
+      1305,
+      1343
     ],
     "status": "concept",
     "publicatiebewijs": null,
     "bewijsbestanden": [
       "techniek/elektrische-voertuigenlab/index.html",
       "techniek/elektrische-voertuigenlab/model.mjs",
-      "techniek/elektrische-voertuigenlab/beeld.mjs"
+      "techniek/elektrische-voertuigenlab/beeld.mjs",
+      "onderdelen.js",
+      "img/elektrische-voertuigenlab.jpg"
     ]
   },
   {
@@ -6357,14 +6418,17 @@
     "status": "concept",
     "publicatiebewijs": null,
     "bewijsbestanden": [
-      "techniek/gebouwinstallatielab/index.html"
+      "techniek/gebouwinstallatielab/index.html",
+      "onderdelen.js",
+      "img/gebouwinstallatielab.jpg"
     ],
     "vak": "techniek",
     "lab": "techniek/gebouwinstallatielab/",
     "onderdeel": null,
     "url": null,
     "prs": [
-      1306
+      1306,
+      1343
     ]
   },
   {
@@ -6376,14 +6440,17 @@
     "status": "concept",
     "publicatiebewijs": null,
     "bewijsbestanden": [
-      "techniek/fietstechnieklab/index.html"
+      "techniek/fietstechnieklab/index.html",
+      "onderdelen.js",
+      "img/fietstechnieklab.jpg"
     ],
     "vak": "techniek",
     "lab": "techniek/fietstechnieklab/",
     "onderdeel": null,
     "url": null,
     "prs": [
-      1307
+      1307,
+      1343
     ]
   },
   {
@@ -6395,14 +6462,17 @@
     "status": "concept",
     "publicatiebewijs": null,
     "bewijsbestanden": [
-      "techniek/spoorwegtechnieklab/index.html"
+      "techniek/spoorwegtechnieklab/index.html",
+      "onderdelen.js",
+      "img/spoorwegtechnieklab.jpg"
     ],
     "vak": "techniek",
     "lab": "techniek/spoorwegtechnieklab/",
     "onderdeel": null,
     "url": null,
     "prs": [
-      1307
+      1307,
+      1343
     ]
   },
   {
@@ -6414,14 +6484,17 @@
     "status": "concept",
     "publicatiebewijs": null,
     "bewijsbestanden": [
-      "techniek/scheepvaarttechnieklab/index.html"
+      "techniek/scheepvaarttechnieklab/index.html",
+      "onderdelen.js",
+      "img/scheepvaarttechnieklab.jpg"
     ],
     "vak": "techniek",
     "lab": "techniek/scheepvaarttechnieklab/",
     "onderdeel": null,
     "url": null,
     "prs": [
-      1311
+      1311,
+      1343
     ]
   },
   {
@@ -6433,14 +6506,17 @@
     "status": "concept",
     "publicatiebewijs": null,
     "bewijsbestanden": [
-      "techniek/luchtvaarttechnieklab/index.html"
+      "techniek/luchtvaarttechnieklab/index.html",
+      "onderdelen.js",
+      "img/luchtvaarttechnieklab.jpg"
     ],
     "vak": "techniek",
     "lab": "techniek/luchtvaarttechnieklab/",
     "onderdeel": null,
     "url": null,
     "prs": [
-      1311
+      1311,
+      1343
     ]
   }
 ]
