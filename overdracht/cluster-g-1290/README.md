@@ -53,7 +53,7 @@ Plaats bij Techniek → Mechatronica, in de buurt van Elektromotorlab en Regelte
 }
 ```
 
-Neem de labroute mee in de sitemap en draai de bestaande catalogus- en broncontroles bij integratie. Voorstel openbaar logboek. ID `vermogenselektronicalab-nieuw`, vak `techniek`, lab `techniek/vermogenselektronicalab/`, type `nieuw`, status `concept`. Titel **Van diode tot frequentieregelaar**. Omschrijving **Laat een motor remmen of uitrollen. Volg hoe diodes, een H-brug en converters spanning en stroom sturen en lees de schakelgolven af op de oscilloscoop.** Bewijsbestanden `index.html`, `model.js`, `schema.js` en `lessen.js` in de labmap. Voeg de PR-nummers toe bij overname en bevestig de datum na vrijgave.
+Genereer na catalogusregistratie de sitemapregel en canonical samen met `python3 tools/vindbaarheid_site.py`. Draai daarna de bestaande catalogus- en broncontroles bij integratie. Voorstel openbaar logboek. ID `vermogenselektronicalab-nieuw`, vak `techniek`, lab `techniek/vermogenselektronicalab/`, type `nieuw`, status `concept`. Titel **Van diode tot frequentieregelaar**. Omschrijving **Laat een motor remmen of uitrollen. Volg hoe diodes, een H-brug en converters spanning en stroom sturen en lees de schakelgolven af op de oscilloscoop.** Bewijsbestanden `index.html`, `model.js`, `schema.js` en `lessen.js` in de labmap. Voeg de PR-nummers toe bij overname en bevestig de datum na vrijgave.
 
 ## Testcommando’s
 
