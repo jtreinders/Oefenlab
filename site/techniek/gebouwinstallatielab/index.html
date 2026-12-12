@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gebouwinstallatielab</title>
+<meta name="description" content="Onderzoek ventilatie, riolering en warmteverlies in een interactieve woningdoorsnede met meetproeven.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="stylesheet" href="stijl.css">
+<link rel="icon" href="data:,">
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="techniek">
+<div class="wrap">
+  <header class="top">
+    <div><h1 class="logo">Gebouwinstallatielab</h1><oefenlab-visie></oefenlab-visie></div>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" id="tab-oefenen" data-tab="oefenen" aria-controls="werkblad" aria-selected="false" tabindex="-1">Oefenen</button>
+      <button type="button" role="tab" id="tab-vrij" data-tab="vrij" aria-controls="werkblad" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" id="tab-uitleg" data-tab="uitleg" aria-controls="werkblad" aria-selected="false" tabindex="-1">Uitleg</button>
+    </nav>
+  </header>
+  <main>
+    <div class="pick modulekeuze">
+      <label for="module">Onderdeel in de woning</label>
+      <div class="module-nav">
+        <button id="vorige-module" class="btn sec" type="button" aria-label="Vorig onderdeel">←</button>
+        <select id="module"></select>
+        <button id="volgende-module" class="btn sec" type="button" aria-label="Volgend onderdeel">→</button>
+      </div>
+    </div>
+    <div class="layout">
+      <div class="left" id="werkblad" role="tabpanel" aria-labelledby="tab-vrij" tabindex="0"></div>
+      <aside class="viewer-card" aria-label="Woningdoorsnede en detail">
+        <div class="viewer-title"><h2>Woningdoorsnede</h2><button class="chipbtn" type="button" id="beeld-wissel" aria-pressed="false">Alleen detail</button></div>
+        <div id="beeld">
+          <canvas id="woning" role="img" aria-label="Woningdoorsnede met twee bouwlagen, zolder, keuken en badkamer"></canvas>
+          <canvas id="detail" role="img" aria-label="Technisch detail"></canvas>
+        </div>
+        <div class="vbar" role="group" aria-label="Stromen en animatie">
+          <button type="button" class="chipbtn air" data-layer="air" aria-pressed="true">Lucht</button>
+          <button type="button" class="chipbtn water" data-layer="water" aria-pressed="false">Water</button>
+          <button type="button" class="chipbtn heat" data-layer="heat" aria-pressed="false">Warmte</button>
+          <button type="button" class="chipbtn move" id="pauze" data-animatie-pauze aria-pressed="false">⏸ Pauzeren</button>
+        </div>
+        <div class="caption" id="bijschrift" aria-live="polite"></div>
+      </aside>
+    </div>
+    <details class="card docent uitklap">
+      <summary>Voor de docent</summary>
+      <div id="grenzen"></div>
+      <p>Vmbo volgt de routes en verklaart veranderingen. Mbo rekent met de metingen en vergelijkt instellingen. Voor hbo tonen de rekenkaarten de relaties en aannames achter de simulaties. De pijlen tonen richting en relatief tempo. Tekenmaten zijn schematisch. Extra lagen bij een ander onderdeel tonen een voorbeeldopstelling.</p>
+      <h3>Bronnen voor de modellen</h3>
+      <ul>
+        <li><a href="https://www.energy.gov/energysaver/whole-house-ventilation">U.S. Department of Energy, Whole-House Ventilation</a> voor systeemtypen en warmteterugwinning.</li>
+        <li><a href="https://www.nist.gov/publications/carbon-dioxide-generation-rates-building-occupants">NIST, Carbon Dioxide Generation Rates for Building Occupants</a> voor de orde van grootte van de CO₂-bron.</li>
+        <li><a href="https://www.epa.gov/water-research/storm-water-management-model-swmm">U.S. EPA, SWMM Reference Manuals</a> voor Manning en cirkelvormige afvoerdoorsneden. <a href="https://openstax.org/books/college-physics-2e/pages/11-4-variation-of-pressure-with-depth-in-a-fluid">OpenStax, druk en diepte</a> voor het waterslot.</li>
+        <li><a href="https://www.iso.org/standard/65708.html">ISO 6946</a> en <a href="https://www.iso.org/standard/65710.html">ISO 10211</a> als achtergrond bij laagweerstanden en 2D-warmtegeleiding. <a href="https://www.osti.gov/biblio/548871">Alduchov en Eskridge</a> voor de Magnus-benadering.</li>
+      </ul>
+    </details>
+  </main>
+</div>
+<noscript>Schakel JavaScript in voor de simulaties en metingen.</noscript>
+<script src="../../terug.js" defer></script>
+<script src="../../gedeeld/animatie-bediening.js" defer></script>
+<script type="module" src="app.mjs"></script>
+</body>
+</html>
