@@ -1,6 +1,6 @@
 # Sessie 18 · Lichamelijke opvoeding, sport en bewegingsonderwijs
 
-Werkpakket Q van [#1290](https://github.com/jtreinders/Oefenlab/issues/1290), branch `codex/lo-beweging-sport`. Begonnen vanaf `518bcc63` en vóór de eindcontrole bijgewerkt tot `11941ae6` van `main`.
+Werkpakket Q van [#1290](https://github.com/jtreinders/Oefenlab/issues/1290), branch `codex/lo-beweging-sport`. Begonnen vanaf `518bcc63` en vóór de eindcontrole bijgewerkt tot `11941ae6` van `main`. [PR #1313](https://github.com/jtreinders/Oefenlab/pull/1313).
 
 ## Ideeën en registratie
 
@@ -49,6 +49,8 @@ Kopieer voor iedere tegel het bestand `tegel.jpg` uit de appmap naar het bijbeho
   bestand: "biologie/trainingslab/index.html"
 }
 ```
+
+De drie openbare logboekconcepten staan in de [redactiebron](../logboek.json). Vul bij catalogusintegratie per concept `lab` met het voorgestelde bestandspad en zet `onderdeel` en `url` op `null`.
 
 ## Inhoud en lesgebruik
 
