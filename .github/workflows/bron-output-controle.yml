@@ -20,6 +20,7 @@ on:
       - 'bronnen/weerlab/**'
       - 'site/aardrijkskunde/weerlab/**'
       - 'bronnen/wiskundelab/**'
+      - 'bronnen/letterslab/**'
       - 'site/wiskunde/*lab.html'
       - 'bronnen/presentatielab/**'
       - 'site/presentatielab/**'
@@ -47,6 +48,9 @@ jobs:
         run: python3 bronnen/toetslab/wiskunde/varianten.py --check
       - name: Wiskundebanken inhoudelijk
         run: node bronnen/toetslab/tests/wiskunde-banken.cjs
+      # #841: de banktests zonder browser rekenen elk antwoord na. vlakke-figuren.cjs blijft lokaal: die test leest git-geschiedenis.
+      - name: Toetslab-banktests zonder browser
+        run: node --test $(ls bronnen/toetslab/tests/*.cjs | grep -v vlakke-figuren)
   vlakke-figuren:
     if: github.event_name != 'pull_request' || !github.event.pull_request.draft
     runs-on: ubuntu-24.04
@@ -83,6 +87,9 @@ jobs:
       - uses: actions/checkout@v4
       - name: Bron en site vergelijken
         run: python3 bronnen/wiskundelab/bouw.py --check
+      # #966: modeltests van Rekenen met letters (gegenereerde opgaven en nakijker).
+      - name: Modeltests Rekenen met letters
+        run: node --test bronnen/letterslab/tests/model.test.mjs
   presentatielab:
     if: github.event_name != 'pull_request' || !github.event.pull_request.draft
     runs-on: ubuntu-24.04
