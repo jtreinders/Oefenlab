@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trainingslab</title>
+<meta name="description" content="Onderzoek energiesystemen, hartslag, trainingsbelasting en herstel met fictieve sporters.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="stylesheet" href="../../lo/sportlab.css">
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="biologie">
+<div class="wrap">
+  <header class="top">
+    <div><h1 class="logo">Trainingslab<small>inspanning en herstel onderzoeken</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" id="oefen-tab" aria-controls="oefen" aria-selected="false">Oefenen</button>
+      <button type="button" role="tab" id="vrij-tab" aria-controls="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" id="uitleg-tab" aria-controls="uitleg" aria-selected="false">Uitleg</button>
+    </nav>
+  </header>
+  <div class="layout sport-layout">
+    <main class="left">
+      <section id="onderdeelkaart" class="card pick">
+        <label for="onderdeel"><strong>Kies een onderdeel</strong></label>
+        <div class="sport-pick">
+          <button type="button" class="btn sec" id="vorig-onderdeel" aria-label="Vorig onderdeel">←</button>
+          <select id="onderdeel"></select>
+          <button type="button" class="btn sec" id="volgend-onderdeel" aria-label="Volgend onderdeel">→</button>
+        </div>
+      </section>
+      <section role="tabpanel" id="vrij" aria-labelledby="vrij-tab"></section>
+      <section role="tabpanel" id="uitleg" aria-labelledby="uitleg-tab" hidden></section>
+      <section role="tabpanel" id="oefen" aria-labelledby="oefen-tab" hidden></section>
+    </main>
+    <aside class="viewer-card" aria-label="Inspanning en herstel onderzoeken">
+      <div id="beeld"></div>
+      <div id="meetwaarden" class="caption"></div>
+    </aside>
+  </div>
+  <details class="card docent uitklap" id="docent"><summary>Voor de docent</summary><div id="modelgrenzen"></div></details>
+</div>
+<script src="../../terug.js" defer></script>
+<script type="module" src="app.mjs"></script>
+</body>
+</html>
