@@ -9,6 +9,7 @@
    ===================================================================== */
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {bijTikOpBeeld} from './aanwijzer.mjs';
 import {maakMarkering} from './markering.js';
 
 const RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -88,10 +89,7 @@ export function basis(houder, opties, cfg) {
     controls.update(); teken(); id = requestAnimationFrame(stap);
   }
   controls.addEventListener('start', () => { T.afstDoel = null; vlucht = null; });
-  let neer = null;
-  canvas.addEventListener('pointerdown', e => { neer = [e.clientX, e.clientY]; });
-  canvas.addEventListener('pointerup', e => {
-    if (!neer || Math.hypot(e.clientX - neer[0], e.clientY - neer[1]) > 5) return;
+  bijTikOpBeeld(canvas, e => {
     const b = canvas.getBoundingClientRect(), mx = e.clientX - b.left, my = e.clientY - b.top; let best = null, bd = 16;
     for (const o of O) { v.copy(o.p).project(camera); if (v.z > 1) continue; const d = Math.hypot((v.x + 1) / 2 * W - mx, (1 - v.y) / 2 * H - my); if (d < bd) { bd = d; best = o.id; } }
     if (best) kies(best);
@@ -101,7 +99,7 @@ export function basis(houder, opties, cfg) {
     stop() { T.actief = false; cancelAnimationFrame(id); },
     kies, beginbeeld, info,
     lijst: O.map(o => ({i: o.id, naam: o.naam})),
-    zoom(f) { T.afstDoel = null; const off = camera.position.clone().sub(controls.target); camera.position.copy(controls.target).add(off.multiplyScalar(f)); },
+    zoom(f) { vlucht = null; T.afstDoel = null; const off = camera.position.clone().sub(controls.target); camera.position.copy(controls.target).add(off.multiplyScalar(f)); },
     zetNamen(a) { T.namen = a; }, zetRingen(a) { T.ringen = a; ringen.visible = a; },
     zetVorige(a) { mark.aan(a); if (!T.actief) teken(); },
     get focus() { return T.focus; }
@@ -128,8 +126,8 @@ export async function maakLokaleGroep(houder, opties = {}) {
   const midden = MW.p.clone().lerp(M31.p, .5);
   const TEKST = {
     'Melkweg': 'Ons eigen sterrenstelsel, ongeveer 100 000 lichtjaar breed. Samen met Andromeda is het de grootste van de Lokale Groep.',
-    'Andromeda (M31)': 'Het grootste sterrenstelsel van de Lokale Groep, op 2,5 miljoen lichtjaar. Op een donkere plek zie je hem met het blote oog. Andromeda en de Melkweg naderen elkaar en botsen over een paar miljard jaar.',
-    'Driehoeksnevel (M33)': 'Het derde grote sterrenstelsel van de Lokale Groep, op 2,7 miljoen lichtjaar. Het draait waarschijnlijk om Andromeda.',
+    'Andromeda (M31)': 'Het grootste sterrenstelsel van de Lokale Groep, op 2,5 miljoen lichtjaar. Op een donkere plek zie je hem met het blote oog. Andromeda en de Melkweg naderen elkaar. Een nauwe passage of samensmelting hangt af van hun dwarsbeweging, massa’s en begeleiders.',
+    'Driehoeksnevel (M33)': 'Het derde grote sterrenstelsel van de Lokale Groep, op 2,7 miljoen lichtjaar. Het beweegt ten opzichte van Andromeda. Of M33 al eerder dicht langs Andromeda kwam, hangt af van het baanmodel.',
     'Grote Magelhaense Wolk': 'Het grootste begeleidende stelsel van de Melkweg, op 163 000 lichtjaar.',
     'Kleine Magelhaense Wolk': 'Een klein stelsel naast de Grote Magelhaense Wolk, op 200 000 lichtjaar.'
   };

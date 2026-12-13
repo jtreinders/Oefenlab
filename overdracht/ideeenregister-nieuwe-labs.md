@@ -8,6 +8,9 @@ Centrale ideeënlijst voor ChatGPT, Claude en Codex. Voorkeur voor interactieve 
 
 Voorgestelde leerstructuur: *Kijken → Vrij proberen → Onderzoeken → Begrijpen*, waar passend binnen bestaande tabs **Oefenen · Vrij proberen · Uitleg**. Houd vakinhoudelijke modellen en hun beperkingen zichtbaar.
 
+Bijgewerkt voor [werkplan #1290](https://github.com/jtreinders/Oefenlab/issues/1290).
+**Gerealiseerd** betekent dat de leerlingroute is gebouwd en gemerged. Catalogusregistratie en livecontrole staan in het werkplan. De nieuwe tegels dragen **In ontwikkeling** tot JT ze inhoudelijk goedkeurt.
+
 ## Ideeën per vak
 
 ### Natuurkunde
@@ -25,22 +28,22 @@ Voorgestelde leerstructuur: *Kijken → Vrij proberen → Onderzoeken → Begrij
 
 | ID | Idee | Inventarisatiestatus | Overlap | Visualisatie / variabelen |
 |---|---|---|---|---|
-| I-007 | Evenwichtslab | uitbreiding | Buffers / Amfolyten | Dynamisch chemisch evenwicht; concentratie, temperatuur en bij gasreacties druk. |
-| I-008 | Reactiesnelheidslab | uitbreiding | Enzymen / Reactielab | Botsingsmodel; concentratie, temperatuur, contactoppervlak, katalysator. |
+| I-007 | Evenwichtslab | Gerealiseerd · [Chemisch evenwicht](../site/scheikunde/evenwicht/) met [neerslag](../site/scheikunde/verdieping/?proef=oplosbaarheid) en [Gibbsenergie](../site/scheikunde/verdieping/?proef=thermodynamica) · [#1315](https://github.com/jtreinders/Oefenlab/pull/1315) (verdieping) | Buffers / Amfolyten | Dynamisch chemisch evenwicht; concentratie, temperatuur en bij gasreacties druk. |
+| I-008 | Reactiesnelheidslab | Gerealiseerd · [Reactiesnelheid](../site/scheikunde/reactiesnelheid/) met [enzymatische verdieping](../site/scheikunde/verdieping/?proef=enzymen) · [#1315](https://github.com/jtreinders/Oefenlab/pull/1315) (verdieping) | Enzymen / Reactielab | Botsingsmodel; concentratie, temperatuur, contactoppervlak, katalysator. |
 
 ### Biologie
 
 | ID | Idee | Inventarisatiestatus | Overlap | Visualisatie / variabelen |
 |---|---|---|---|---|
-| I-009 | Osmoselab | nieuw | — | Watertransport, turgor en plasmolyse; concentraties en membraaneigenschappen. |
+| I-009 | Osmoselab | Gerealiseerd · [Osmoselab](../site/biologie/osmose/osmoselab.html) · [#1296](https://github.com/jtreinders/Oefenlab/pull/1296) | — | Watertransport, turgor en plasmolyse; concentraties en membraaneigenschappen. |
 | I-010 | Bloedsomlooplab | bestaand | Bloedsomlooplab | Bloedstromen, hartkleppen; hartfrequentie, slagvolume, vaatweerstand als mogelijke verdieping. |
-| I-011 | Fotosyntheselab | gedeeltelijke overlap | Ecosysteemlab | Fotosynthesesnelheid; lichtintensiteit, CO₂ en temperatuur, beperkende factor. |
+| I-011 | Fotosyntheselab | Gerealiseerd · [Fotosyntheselab](../site/biologie/fotosynthese/fotosyntheselab.html) · [#1296](https://github.com/jtreinders/Oefenlab/pull/1296) | Ecosysteemlab | Fotosynthesesnelheid; lichtintensiteit, CO₂ en temperatuur, beperkende factor. |
 
 ### Aardrijkskunde en wiskunde
 
 | ID | Idee | Inventarisatiestatus | Overlap | Visualisatie / variabelen |
 |---|---|---|---|---|
-| I-012 | Platentektonieklab | nieuw | — | Plaatgrenzen, subductie, vulkanisme en aardbevingen; plaatbeweging en dichtheid. |
+| I-012 | Platentektonieklab | Gerealiseerd · [Platentektonieklab](../site/aardrijkskunde/platentektonieklab/index.html) · [#1300](https://github.com/jtreinders/Oefenlab/pull/1300) | — | Plaatgrenzen, subductie, vulkanisme en aardbevingen; plaatbeweging en dichtheid. |
 | I-013 | Functielab | gedeeltelijke overlap | Vergelijkingen oplossen / Kwadratische vergelijkingen | Grafiekparameters, nulpunten, toppen, hellingen en goniometrie. |
 | I-014 | Kanslab | nieuw | — | Galtonbord, dobbelstenen, steekproeven; kansverdeling en aantal herhalingen. |
 
@@ -48,9 +51,9 @@ Voorgestelde leerstructuur: *Kijken → Vrij proberen → Onderzoeken → Begrij
 
 | ID | Idee | Inventarisatiestatus | Overlap | Visualisatie / variabelen |
 |---|---|---|---|---|
-| I-015 | Tijdreislab | nieuw | — | Historische kaartlagen, veranderende grenzen, handelsroutes en tijdlijn; tijd, regio en thema. |
-| I-016 | Industriële Revolutielab | nieuw | — | Simuleer groei van industriestad; fabrieken, lonen, huisvesting, arbeidswetgeving. Historisch model expliciet maken. |
-| I-017 | Handelslab | nieuw | — | Historische handelsroutes, kolonisatie, slavernij en economische gevolgen; tijd, transport en politieke macht. |
+| I-015 | Tijdreislab | Gerealiseerd · [Tijdreislab](../site/geschiedenis/tijdreislab/index.html) · [#1295](https://github.com/jtreinders/Oefenlab/pull/1295) | — | Historische kaartlagen, veranderende grenzen, handelsroutes en tijdlijn; tijd, regio en thema. |
+| I-016 | Industriële Revolutielab | Gerealiseerd · [Industriële Revolutie](../site/geschiedenis/industriele-revolutie/index.html) · [#1295](https://github.com/jtreinders/Oefenlab/pull/1295) | — | Simuleer groei van industriestad; fabrieken, lonen, huisvesting, arbeidswetgeving. Historisch model expliciet maken. |
+| I-017 | Handelslab | Gerealiseerd · [Handelslab](../site/geschiedenis/handelslab/index.html) · [#1295](https://github.com/jtreinders/Oefenlab/pull/1295) | — | Historische handelsroutes, kolonisatie, slavernij en economische gevolgen; tijd, transport en politieke macht. |
 
 ### Maatschappijleer
 
@@ -76,9 +79,9 @@ Voorgestelde leerstructuur: *Kijken → Vrij proberen → Onderzoeken → Begrij
 
 | ID | Idee | Inventarisatiestatus | Overlap | Visualisatie / variabelen |
 |---|---|---|---|---|
-| I-028 | Bewegingsanalyselab | nieuw | — | 2D/3D beweging en gewrichtshoeken; houding, snelheid, afzet en balans. |
-| I-029 | Tactieklab | nieuw | — | Spelers en looplijnen bij teamsport; opstelling, balbeweging en verdediging. |
-| I-030 | Trainingslab | nieuw | — | Trainingsbelasting, intensiteit, duur en herstel; model is geen individueel medisch advies. |
+| I-028 | Bewegingsanalyselab | Gerealiseerd · [Bewegingsanalyselab](../site/natuurkunde/bewegingsanalyselab/index.html) · [#1313](https://github.com/jtreinders/Oefenlab/pull/1313) | — | 2D/3D beweging en gewrichtshoeken; houding, snelheid, afzet en balans. |
+| I-029 | Tactieklab | Gerealiseerd · [Tactieklab](../site/natuurkunde/tactieklab/index.html) · [#1313](https://github.com/jtreinders/Oefenlab/pull/1313) | — | Spelers en looplijnen bij teamsport; opstelling, balbeweging en verdediging. |
+| I-030 | Trainingslab | Gerealiseerd · [Trainingslab](../site/biologie/trainingslab/index.html) · [#1313](https://github.com/jtreinders/Oefenlab/pull/1313) | — | Trainingsbelasting, intensiteit, duur en herstel; model is geen individueel medisch advies. |
 
 ## Prioritering (voorlopig)
 

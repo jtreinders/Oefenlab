@@ -80,6 +80,7 @@
       <p>Jij bent het elektron in een waterstofatoom. Er komen fotonen voorbij. Alleen een foton met <b>precies</b> het energieverschil naar een hoger niveau kun je opnemen: dan spring je omhoog.</p>
       <p>Val je terug, dan zend je zelf een foton uit. De kleur hangt af van de sprong. Maak de gevraagde spectraallijnen!</p>
       <div class="rij" role="group" aria-label="Kies een level" id="levelknoppen"></div>
+      <div class="rij"><button class="keuze" id="rustig" aria-pressed="false">Rustige oefenstand (trager, geen levens kwijt, max. 1 ster)</button></div>
       <div class="rij"><button class="groot" id="start">START ▶</button></div>
       <p class="klein">Spatie (of VANG): foton opnemen als het bij het atoom is · 1–5: terugvallen naar niveau n · P: pauze.</p>
       <table class="records" id="records" aria-label="Records op dit apparaat"></table>
@@ -128,11 +129,13 @@
   <button data-val="2">→ n=2</button>
   <button data-val="3">→ n=3</button>
   <button data-val="4">→ n=4</button>
+  <button data-val="5">→ n=5</button>
   <button id="knopPauze" aria-label="Pauze (P)">❚❚</button>
 </div>
 <p class="sr" id="melding" aria-live="polite"></p>
 
 <script src="../speelhal.js"></script>
+<script src="../mooi.js"></script>
 <script src="vragen.js"></script>
 <script src="spel.js"></script>
 </body>

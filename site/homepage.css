@@ -94,7 +94,7 @@ button { padding: 7px 15px; cursor: pointer; font-weight: 700; }
 .filter-help p { padding-bottom: 4px; }
 .secondary:hover { background-color: var(--tool-card); }
 
-.subject-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 84px), 1fr)); gap: 7px; }
+.subject-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 90px), 1fr)); gap: 7px; }
 .vak-tegel {
   --tile-bg: var(--tool-card);
   position: relative;
@@ -117,8 +117,8 @@ button { padding: 7px 15px; cursor: pointer; font-weight: 700; }
 }
 [data-vak-tegel="wiskunde"], [data-vak-tegel="rekenen"] { --tile-bg: var(--blue); }
 [data-vak-tegel="natuurkunde"], [data-vak-tegel="scheikunde"] { --tile-bg: var(--lilac); }
-[data-vak-tegel="biologie"], [data-vak-tegel="aardrijkskunde"] { --tile-bg: var(--green); }
-[data-vak-tegel="nederlands"], [data-vak-tegel="engels"], [data-vak-tegel="duits"], [data-vak-tegel="frans"] { --tile-bg: var(--yellow); }
+[data-vak-tegel="biologie"], [data-vak-tegel="aardrijkskunde"], [data-vak-tegel="lichamelijke-opvoeding"] { --tile-bg: var(--green); }
+[data-vak-tegel="geschiedenis"], [data-vak-tegel="nederlands"], [data-vak-tegel="engels"], [data-vak-tegel="duits"], [data-vak-tegel="frans"] { --tile-bg: var(--yellow); }
 [data-vak-tegel="techniek"], [data-vak-tegel="hoger-onderwijs"], [data-vak-tegel="maatschappijleer"] { --tile-bg: var(--rose); }
 .vak-tegel[aria-current="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
 .vak-tegel[aria-current="true"]::after { content: "✓"; position: absolute; top: 4px; right: 6px; font-size: .85rem; }
@@ -203,6 +203,7 @@ footer p + p { margin-top: 8px; }
 .niveau-havo { background:#0369a1; }
 .niveau-vwo { background:#6d28d9; }
 .niveau-alle { background:#15803d; }
+.niveau-mbo { background:#475569; }
 .niveau-hoger { background:#1f2937; }
 .bouw-label { font-weight:700; background:var(--paper); }
 .slot { font-weight:700; background:var(--ink); color:white; }

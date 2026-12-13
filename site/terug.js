@@ -23,9 +23,11 @@
   // Rekenen staat als zelfstandig vak in de catalogus; bestaande app-URL’s blijven onder wiskunde/.
   if (rest.split(/[?#]/)[0] === 'wiskunde/rekenmachine.html' ||
       /^wiskunde\/(?:rekenhuis|rekenlab)(?:\/|$)/.test(rest.split(/[?#]/)[0])) map = 'rekenen';
+  // De sportlabs behouden hun bestaande adressen onder Natuurkunde en Biologie.
+  if (document.body.dataset.vak === 'lichamelijke-opvoeding') map = 'lichamelijke-opvoeding';
   var a = document.createElement('a');
   a.href = start + 'index.html' + (map ? '#vak-' + encodeURIComponent(map) : '');
-  var vaknaam = { nederlands: 'Nederlands', rekenen: 'Rekenen', wiskunde: 'Wiskunde', natuurkunde: 'Natuurkunde', scheikunde: 'Scheikunde', biologie: 'Biologie', aardrijkskunde: 'Aardrijkskunde', engels: 'Engels', frans: 'Frans', duits: 'Duits', toetslab: 'Oefentoetsen', presentatielab: 'Presentaties', 'hoger-onderwijs': 'Hoger onderwijs', techniek: 'Techniek', proefjes: 'Proefjes', maatschappijleer: 'Maatschappijleer' }[map];
+  var vaknaam = { nederlands: 'Nederlands', rekenen: 'Rekenen', wiskunde: 'Wiskunde', natuurkunde: 'Natuurkunde', scheikunde: 'Scheikunde', biologie: 'Biologie', aardrijkskunde: 'Aardrijkskunde', geschiedenis: 'Geschiedenis', 'lichamelijke-opvoeding': 'Lichamelijke opvoeding', engels: 'Engels', frans: 'Frans', duits: 'Duits', toetslab: 'Oefentoetsen', presentatielab: 'Presentaties', 'hoger-onderwijs': 'Hoger onderwijs', techniek: 'Techniek', proefjes: 'Proefjes', maatschappijleer: 'Maatschappijleer' }[map];
   var terugtekst = vaknaam ? 'Terug naar ' + vaknaam : 'Terug naar alle vakken';
 
   var balk = document.querySelector('#bar .name');   // Schakelingenlab: knop in de onderbalk
