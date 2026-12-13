@@ -22,7 +22,7 @@ Bijgewerkt voor [werkplan #1290](https://github.com/jtreinders/Oefenlab/issues/1
 | I-003 | Bewegingslab | uitbreiding | Verkeerslab / krachtenapps | Kracht, massa, wrijving, beginsnelheid en lanceerhoek; beweging plus grafieken. |
 | I-004 | Gaslab | bestaand | Gaslab | Deeltjesmodel, gasdruk en gaswetten; temperatuur, volume en hoeveelheid gas. |
 | I-005 | Quantummechanicalab | nieuw | — | Golf-deeltje-dualiteit, interferentie, tunneling, waarschijnlijkheidsdichtheid; parameters en meetopstelling. Modellen zorgvuldig afbakenen. |
-| I-006 | Sterrenkundelab | nieuw | — | Planetenbanen, zwaartekracht, seizoenen, maanfasen, sterren en licht; massa, afstand, baanhelling en tijd. |
+| I-006 | Sterrenkundelab | Gerealiseerd · [Sterrenkunde en schaal](../site/natuurkunde/schaallab/index.html) · [#1314](https://github.com/jtreinders/Oefenlab/pull/1314) · [Schaal van het universum](../site/natuurkunde/schaal-universum/index.html), bediening [#1345](https://github.com/jtreinders/Oefenlab/pull/1345) | — | Planetenbanen, zwaartekracht, seizoenen, maanfasen, sterren en licht; massa, afstand, baanhelling en tijd. |
 
 ### Scheikunde
 
@@ -67,13 +67,13 @@ Bijgewerkt voor [werkplan #1290](https://github.com/jtreinders/Oefenlab/issues/1
 
 | ID | Idee | Inventarisatiestatus | Overlap | Visualisatie / variabelen |
 |---|---|---|---|---|
-| I-021 | Nederlandse grammatica / Zinsbouwlab NL | nieuw | — | Woordvolgorde, zinsdelen, werkwoordsvormen, hoofd- en bijzinnen; slepen en direct feedback. |
-| I-022 | Engelse grammatica / Zinsbouwlab EN | nieuw | Engelse literatuur (ander onderwerp) | Tijden, zinsbouw, vraagzinnen, ontkenning; grammaticale transformaties. |
-| I-023 | Duitse grammatica / Zinsbouwlab DE | nieuw | — | Naamvallen, lidwoorden, werkwoordplaatsing, bijzinnen; zichtbare zinsstructuur. |
-| I-024 | Franse grammatica / Zinsbouwlab FR | nieuw | — | Werkwoordstijden, ontkenning, vraagzinnen, voornaamwoorden en congruentie. |
-| I-025 | Nederlandse grammatica uitgelegd in het Arabisch | nieuw | — | Nederlandse grammatica met Arabischtalige instructie, contrastieve voorbeelden en optioneel tweetalige uitleg; expliciet doelgroep/niveau bepalen. |
-| I-026 | Gesprekslab (meertalig) | nieuw | — | Vertakkende gesprekken; situatie, taalniveau, formaliteit en woordkeuze. |
-| I-027 | Uitspraaklab (meertalig) | nieuw | — | Klankduur, klemtoon, toonhoogte en spectrogram; microfoon/spraakanalyse vraagt privacy- en kwaliteitscontrole. |
+| I-021 | Nederlandse grammatica / Zinsbouwlab NL | Gerealiseerd · [Grammatica Nederlands](../site/nederlands/grammaticalab/index.html) · [#1341](https://github.com/jtreinders/Oefenlab/pull/1341) | — | Woordvolgorde, zinsdelen, werkwoordsvormen, hoofd- en bijzinnen; slepen en direct feedback. |
+| I-022 | Engelse grammatica / Zinsbouwlab EN | Gerealiseerd · [Gemengde grammatica Engels](../site/engels/grammatica/index.html?onderdeel=alles-door-elkaar) · [#1341](https://github.com/jtreinders/Oefenlab/pull/1341) | Engelse literatuur (ander onderwerp) | Tijden, zinsbouw, vraagzinnen, ontkenning; grammaticale transformaties. |
+| I-023 | Duitse grammatica / Zinsbouwlab DE | Gerealiseerd · [Gemengde grammatica Duits](../site/duits/grammatica/index.html?onderdeel=alles-door-elkaar) · [#1341](https://github.com/jtreinders/Oefenlab/pull/1341) | — | Naamvallen, lidwoorden, werkwoordplaatsing, bijzinnen; zichtbare zinsstructuur. |
+| I-024 | Franse grammatica / Zinsbouwlab FR | Gerealiseerd · [Gemengde grammatica Frans](../site/frans/grammatica/index.html?onderdeel=alles-door-elkaar) · [#1341](https://github.com/jtreinders/Oefenlab/pull/1341) | — | Werkwoordstijden, ontkenning, vraagzinnen, voornaamwoorden en congruentie. |
+| I-025 | Nederlandse grammatica uitgelegd in het Arabisch | Gerealiseerd · [Nederlands leren (NT2)](../site/nederlands/taallabs/nt2/index.html) · [#1341](https://github.com/jtreinders/Oefenlab/pull/1341) | — | Nederlandse grammatica met Arabischtalige instructie, contrastieve voorbeelden en optioneel tweetalige uitleg; expliciet doelgroep/niveau bepalen. |
+| I-026 | Gesprekslab (meertalig) | Gerealiseerd · [Gesprekken voeren](../site/nederlands/taallabs/gesprek/index.html) · [#1341](https://github.com/jtreinders/Oefenlab/pull/1341) | — | Vertakkende gesprekken; situatie, taalniveau, formaliteit en woordkeuze. |
+| I-027 | Uitspraaklab (meertalig) | Gerealiseerd · [Uitspraak](../site/nederlands/taallabs/uitspraak/index.html) · [#1341](https://github.com/jtreinders/Oefenlab/pull/1341) | — | Klankduur, klemtoon, toonhoogte en spectrogram; microfoon/spraakanalyse vraagt privacy- en kwaliteitscontrole. |
 
 ### Lichamelijke opvoeding
 
