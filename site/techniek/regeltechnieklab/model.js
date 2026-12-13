@@ -30,7 +30,8 @@ function feedforward(p,d) {
 export function step(p,s) {
   const periodSteps=Math.max(1,Math.round(p.period/dt));
   const d=disturbanceAt(p,s.t);
-  const low=p.kind==='Aan-uit' || p.plant!=='heat'?0:-1;
+  const schakel=p.kind==='Aan-uit'||p.kind==='Thermostaat';
+  const low=schakel || p.plant!=='heat'?0:-1;
   if (s.n % periodSteps===0) {
     const sample=periodSteps*dt;
     const raw=s.y+p.noise*(0.62*Math.sin(23*s.t)+0.38*Math.sin(41*s.t));
@@ -43,14 +44,15 @@ export function step(p,s) {
     const candidate=s.sum+I*s.error*sample;
     const requested=P+candidate+D+F;
     if (!p.anti || (requested<=1 && requested>=low) || (requested>1 && s.error<0) || (requested<low && s.error>0)) s.sum=candidate;
-    s.terms=[p.kind==='Open'||p.kind==='Aan-uit'?0:P,s.sum,D,F];
+    s.terms=[p.kind==='Open'||schakel?0:P,s.sum,D,F];
     const oldU=s.u;
     if (p.kind==='Open') s.u=p.open;
-    else if (p.kind==='Aan-uit') {
+    else if (schakel) {
+      // Aan-uit verwarmt of koelt; een thermostaat thuis zet de kachel alleen aan of uit.
       if (s.measured<=p.target-p.hysteresis/2) s.u=1;
-      else if (s.measured>=p.target+p.hysteresis/2) s.u=-1;
+      else if (s.measured>=p.target+p.hysteresis/2) s.u=p.kind==='Thermostaat'?0:-1;
     } else s.u=clamp(s.terms.reduce((a,b)=>a+b,0),low,1);
-    if (p.kind==='Aan-uit'&&oldU!==s.u) s.switches++;
+    if (schakel&&oldU!==s.u) s.switches++;
   }
   let watts;
   switch (p.plant) {

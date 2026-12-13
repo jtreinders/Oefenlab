@@ -45,8 +45,8 @@ const heat=(p,s)=>{
     <path d="M180 123q18-12 0-22q-9-9 0-20m45 42q18-12 0-22q-9-9 0-20m45 42q18-12 0-22q-9-9 0-20"/></g>
     <path d="M371 118H457" stroke="#64788b" stroke-width="3" stroke-dasharray="6 4"/>
     <rect x="347" y="104" width="25" height="27" rx="4" fill="#e4ebf3" stroke="#536d80"/><circle cx="360" cy="112" r="3" fill="#387a72"/>
-    <text x="154" y="188">Warmtewisselaar</text><text x="318" y="95">Sensor</text>
-    ${display(462,89,'Ruimtetemperatuur',fmt(s.y)+' °C')}`;
+    <text x="154" y="188">${p.kind==='Thermostaat'?'Kachel '+(s.u>0?'AAN':'UIT'):'Warmtewisselaar'}</text><text x="318" y="95">${p.kind==='Thermostaat'?'Thermostaat':'Sensor'}</text>
+    ${display(462,89,'Ruimtetemperatuur',fmt(s.y)+' °C')}${p.kind==='Thermostaat'?display(462,155,'Gewenst',fmt(p.target)+' °C'):''}`;
 };
 const motor=(p,s)=>{
   const theta=s.angle;
