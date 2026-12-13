@@ -1,0 +1,254 @@
+// Leerstof en oefenvragen voor Industriële revolutie. Alleen gegevens: geen pagina-code.
+// Alle getallen in de vragen komen uit hetzelfde model als Vrij proberen (model.js).
+import {firstYear,presets,simulate} from './model.js';
+
+const controlKeys = ['mechanisation','investment','housing','transport','law'];
+const inputs = obj => Object.fromEntries(controlKeys.map(key => [key,obj[key]]));
+export const at = (year,settings=presets.basis,view='city',graph='growth',base,compareLabel) =>
+  ({...settings,year,view,graph,compareLabel,changes:[],
+    baseline:base ? simulate(base,year).slice(1).map(() => inputs(base)) : null});
+const end = (settings,year) => simulate(settings,year).at(-1);
+const fmt = new Intl.NumberFormat('nl-NL').format;
+const opt = (text,mis) => [text,mis];
+const years = (from,to,step=5) => Array.from({length:(to-from)/step+1},(_,i) => from+i*step);
+
+export const proef = {
+  weinigWonen:{...presets.spoor,housing:12}, veelWonen:{...presets.spoor,housing:90},
+  toezicht:{...presets.basis,law:'strict'}, spoor:{...presets.basis,transport:'rail'}, weg:{...presets.basis,transport:'road'},
+  veelMachines:{...presets.basis,mechanisation:85}, weinigMachines:{...presets.basis,mechanisation:15},
+  veelFabrieken:{...presets.basis,investment:90}, weinigFabrieken:{...presets.basis,investment:10}
+};
+
+/** Een onderzoek: eerst voorspellen, dan het model laten lopen, dan verklaren. */
+function onderzoek({title,setup,a,b,label,graph,from=firstYear,to=1870,predict,explain}) {
+  const frames = years(from,to).map(year => at(year,a,'chart',graph,b,label));
+  return {title,setup,state:frames[0],
+    steps:[{kind:'voorspel',prompt:predict.prompt,answers:predict.answers.map(text => [text]),correct:predict.correct,
+      run:{label:'Laat het model lopen',frames},result:predict.result},
+      {kind:'keuze',label:'Verklaar',...explain}]};
+}
+
+const W = end(proef.weinigWonen,1870), V = end(proef.veelWonen,1870);
+const T = end(proef.toezicht,1870), B = end(presets.basis,1870);
+const S = end(proef.spoor,1870), G = end(proef.weg,1870);
+const M = end(proef.veelMachines,1870), m = end(proef.weinigMachines,1870);
+const F = end(proef.veelFabrieken,1870), f = end(proef.weinigFabrieken,1870);
+const S1825 = end(proef.spoor,1825), S1850 = end(proef.spoor,1850), B1850 = end(presets.basis,1850);
+const C1830 = end(presets.basis,1830);
+const stadsdeel = Math.round(C1830.population/(C1830.population+C1830.rural)*100);
+
+const lezen = [
+  {title:'Van dorp naar fabrieksstad',setup:'Volg inwoners en fabrieksbanen tussen 1780 en 1850.',state:at(1850,presets.spoor,'chart'),
+    steps:[{kind:'keuze',prompt:'Welke ontwikkeling zie je?',
+      answers:[opt('Zowel het aantal inwoners als het aantal fabrieksbanen neemt toe.'),
+        opt('De stad loopt leeg.','Volg de lijn van de inwoners naar rechts. Gaat die omhoog of omlaag?'),
+        opt('Alle inwoners hebben een fabrieksbaan.','De lijn van de banen ligt veel lager dan die van de inwoners. Niet iedereen werkt in een fabriek.')],correct:0,
+      hint:'Volg beide lijnen van links naar rechts.',
+      why:`Tussen 1780 en 1850 groeit de stad van ${fmt(4200)} naar ${fmt(end(presets.spoor,1850).population)} inwoners. Dat heet urbanisatie.`}]},
+  {title:'Ruimte om te wonen',setup:'Vergelijk inwoners en woonplekken bij weinig woningbouw.',
+    state:at(1870,proef.weinigWonen,'chart','housing',proef.veelWonen,'veel woningbouw'),
+    alternate:{label:'Bekijk de proef met veel woningbouw',state:at(1870,proef.veelWonen,'chart','housing',proef.weinigWonen,'weinig woningbouw')},
+    steps:[{kind:'keuze',prompt:'Wat betekent de ruimte tussen de twee doorgetrokken lijnen?',
+      answers:[opt('Er zijn minder woonplekken dan inwoners: een woningtekort.'),
+        opt('Er komen meer fabrieken bij.','Deze grafiek gaat over wonen, niet over fabrieken. Lees de titel.'),
+        opt('De huur blijft gelijk.','Over huur gaat deze grafiek niet. Kijk naar de twee lijnen en hun namen.')],correct:0,
+      hint:'Lees eerst de legenda. De stippellijnen horen bij een andere proef.',
+      why:`In 1870 zijn er ${fmt(W.population)} inwoners en ${fmt(W.homes*5)} woonplekken. Er is een tekort voor ${W.overcrowding}% van de mensen.`}]},
+  {title:'Geldloon en huur',setup:'Bekijk geldloon, huur en loon na huurdruk in een stad met weinig woningen.',state:at(1890,proef.weinigWonen,'chart','income'),
+    steps:[{kind:'keuze',prompt:'Waarom ligt het loon na huurdruk lager dan het geldloon?',
+      answers:[opt('De huur stijgt, dus een arbeider houdt minder over.'),
+        opt('Het geldloon telt de fabrieken.','Het geldloon is wat een arbeider verdient. Het telt geen fabrieken.'),
+        opt('De huur verandert nooit.','Kijk naar de huurlijn: die stijgt flink.')],correct:0,
+      hint:'Zoek de huurlijn. Wat moet een gezin eerst betalen van het loon?',
+      why:'Een hoger loon helpt weinig als de huur nog harder stijgt. Daarom rekent het lab ook het loon na huurdruk uit.'}]},
+  {title:'Kijk in de stad',setup:'Bekijk het stadsbeeld in 1870 bij weinig woningbouw. Let op de huizen en de poppetjes.',state:at(1870,proef.weinigWonen,'city'),
+    alternate:{label:'Bekijk de stad met veel woningbouw',state:at(1870,proef.veelWonen,'city')},
+    steps:[{kind:'keuze',prompt:'Wat laat het stadsbeeld zien?',
+      answers:[opt('Veel mensen per huis: de woningen zijn overbewoond.'),
+        opt('Er zijn meer huizen dan nodig.','Tel de poppetjes bij een huis. Passen die er echt in?'),
+        opt('Er werken geen kinderen in de fabrieken.','Kijk naar de kleine poppetjes bij de fabrieken.')],correct:0,
+      hint:'Vergelijk met de stad met veel woningbouw. Hoeveel poppetjes staan er bij elk huis?',
+      why:`Bij weinig woningbouw is er een tekort voor ${W.overcrowding}% van de inwoners. Mensen wonen dan met te veel in één huis. Dat heet overbewoning.`}]}
+];
+
+const onderzoeken = [
+  onderzoek({title:'Proef 1: woningbouw',setup:'De doorgetrokken lijnen horen bij een stad met weinig woningbouw. De stippellijnen bij veel woningbouw. Al het andere is gelijk.',
+    a:proef.weinigWonen,b:proef.veelWonen,label:'veel woningbouw',graph:'income',
+    predict:{prompt:'Voorspel: hoe is het loon na huurdruk bij weinig woningbouw, vergeleken met veel woningbouw?',
+      answers:['Lager','Hoger','Even hoog'],correct:0,
+      result:`In 1870 is het loon na huurdruk ${W.realWage} bij weinig woningbouw en ${V.realWage} bij veel woningbouw. De huur is ${W.rent} tegen ${V.rent}.`},
+    explain:{prompt:'Verklaar: waarom is het loon na huurdruk lager bij weinig woningbouw?',
+      answers:[opt('Door het woningtekort stijgt de huur. Er blijft minder loon over.'),
+        opt('Het geldloon is lager.',`Kijk naar het geldloon: dat is in beide proeven ${W.wage}. Het verschil zit in de huur.`),
+        opt('Er zijn minder fabrieken.','Beide proeven hebben evenveel fabrieken. Alleen de woningbouw verschilt.')],correct:0,
+      hint:'Welke lijn loopt het meest uit elkaar tussen de twee proeven?',
+      why:'Weinig woningen betekent veel vraag naar huizen. De huur stijgt en drukt het loon.'}}),
+  onderzoek({title:'Proef 2: toezicht op fabrieken',setup:'De doorgetrokken lijnen horen bij een fabriekswet met sterk toezicht. De stippellijnen bij weinig toezicht.',
+    a:proef.toezicht,b:presets.basis,label:'weinig toezicht',graph:'labour',from:1800,
+    predict:{prompt:'Voorspel: wat gebeurt er na 1833 met het aantal kinderen in fabrieken bij sterk toezicht?',
+      answers:['Het daalt sterk','Het stijgt','Het blijft gelijk'],correct:0,
+      result:`In 1870 werken er ${fmt(T.children)} kinderen in fabrieken bij sterk toezicht, tegen ${fmt(B.children)} bij weinig toezicht.`},
+    explain:{prompt:'Verklaar: waarom begint het verschil pas na 1833?',
+      answers:[opt('Het model laat toezicht pas werken na de Britse fabriekswet van 1833.'),
+        opt('Na 1833 waren er geen kinderen meer in de stad.','Er wonen nog steeds kinderen in de stad. Alleen het werk in fabrieken verandert.'),
+        opt('Na 1833 kwamen er minder fabrieken.','Het aantal fabrieken is in beide proeven gelijk.')],correct:0,
+      hint:'Zoek bij Historische ijkpunten wat er in 1833 gebeurde.',
+      why:'De Factory Act van 1833 verbood werk door kinderen onder 9 in textielfabrieken. Inspecteurs moesten dat controleren.'}}),
+  onderzoek({title:'Proef 3: transport',setup:'De doorgetrokken lijn hoort bij een stad die vanaf 1830 een spoorlijn krijgt. De stippellijn bij vervoer met weg en wagen.',
+    a:proef.spoor,b:proef.weg,label:'weg en wagen',graph:'production',
+    predict:{prompt:'Voorspel: welke stad maakt in 1870 de meeste productie?',answers:['De stad met spoor','De stad met weg en wagen','Allebei evenveel'],correct:0,
+      result:`In 1870 is de productie-index ${fmt(S.output)} met spoor en ${fmt(G.output)} met weg en wagen.`},
+    explain:{prompt:'Verklaar: hoe verklaart het model het verschil?',
+      answers:[opt('Goedkoper en sneller vervoer maakt de fabrieken beter bereikbaar. Ze kunnen meer verkopen en maken.'),
+        opt('Met spoor werken er meer mensen in de fabrieken.',`Het aantal fabrieksbanen is in beide proeven ${fmt(S.jobs)}. Het verschil zit in de productie per baan.`),
+        opt('De trein maakt zelf textiel.','Een trein vervoert grondstoffen en producten. Hij maakt niets.')],correct:0,
+      hint:'Kijk bij Vrij proberen naar de vrachtkostenindex van beide vervoermiddelen.',
+      why:'Spoor verlaagt de vrachtkosten. Grondstoffen zoals katoen en kolen komen makkelijker binnen en producten makkelijker weg.'}}),
+  onderzoek({title:'Proef 4: machines',setup:'De doorgetrokken lijnen horen bij een stad met veel machines. De stippellijnen bij weinig machines.',
+    a:proef.veelMachines,b:proef.weinigMachines,label:'weinig machines',graph:'growth',
+    predict:{prompt:'Voorspel: wat gebeurt er met het aantal fabrieksbanen bij veel machines?',answers:['Er zijn minder banen','Er zijn meer banen','Evenveel banen'],correct:0,
+      result:`In 1870 zijn er ${fmt(M.jobs)} fabrieksbanen bij veel machines en ${fmt(m.jobs)} bij weinig machines. De productie is wel hoger: ${fmt(M.output)} tegen ${fmt(m.output)}.`},
+    explain:{prompt:'Verklaar: hoe kan de productie stijgen terwijl er minder banen zijn?',
+      answers:[opt('Met machines maakt één arbeider meer product.'),
+        opt('Er zijn meer fabrieken.','Het aantal fabrieken is in beide proeven gelijk. Alleen de machines verschillen.'),
+        opt('De arbeiders werken langer.','Het model rekent niet met werktijden. Het verschil komt door de machines.')],correct:0,
+      hint:'Mechanisatie betekent: werk met machines in plaats van met de hand.',
+      why:'Een spinmachine doet het werk van veel handspinners. De productie per arbeider stijgt; er zijn minder handen nodig.'}}),
+  onderzoek({title:'Proef 5: fabrieken bouwen',setup:'De doorgetrokken lijnen horen bij een stad die veel investeert in fabrieken. De stippellijnen bij weinig investeren.',
+    a:proef.veelFabrieken,b:proef.weinigFabrieken,label:'weinig investeren',graph:'growth',
+    predict:{prompt:'Voorspel: wat gebeurt er met het aantal fabrieksbanen bij veel investeren?',answers:['Er zijn meer banen','Er zijn minder banen','Evenveel banen'],correct:0,
+      result:`In 1870 zijn er ${fmt(F.jobs)} fabrieksbanen bij veel investeren en ${fmt(f.jobs)} bij weinig investeren.`},
+    explain:{prompt:'Verklaar: waarom trekken er mensen naar een stad met veel fabrieken?',
+      answers:[opt('Fabrieken bieden werk. Mensen van het platteland trekken naar de stad.'),
+        opt('Op het platteland was geen enkel werk meer.','Op het platteland was nog wel werk, maar de stad bood meer en vaak beter betaald werk.'),
+        opt('De stad had betere huizen.','De huizen waren vaak juist slecht en te vol. Werk was de belangrijkste reden.')],correct:0,
+      hint:'Wat heb je nodig om geld te verdienen?',
+      why:'Mensen trokken naar de stad voor werk. Daardoor groeide het deel van de bevolking dat in de stad woont: urbanisatie.'}}),
+  onderzoek({title:'Proef 6: woningnood en kinderarbeid',setup:'De doorgetrokken lijnen horen bij weinig woningbouw. De stippellijnen bij veel woningbouw. Het toezicht is in beide proeven zwak.',
+    a:proef.weinigWonen,b:proef.veelWonen,label:'veel woningbouw',graph:'labour',
+    predict:{prompt:'Voorspel: heeft woningbouw in dit model invloed op kinderarbeid?',
+      answers:['Ja: bij weinig woningen werken meer kinderen','Nee, er is geen verband','Ja: bij weinig woningen werken minder kinderen'],correct:0,
+      result:`In 1870 werken er ${fmt(W.children)} kinderen in fabrieken bij weinig woningbouw en ${fmt(V.children)} bij veel woningbouw.`},
+    explain:{prompt:'Verklaar: hoe legt het model dit verband?',
+      answers:[opt('Bij een woningtekort is de huur hoog. Gezinnen hebben dan extra inkomen nodig, ook van kinderen.'),
+        opt('Kinderen bouwen de nieuwe huizen.','In het model werken kinderen in fabrieken, niet in de bouw.'),
+        opt('Er zijn meer fabrieken.','Beide proeven hebben evenveel fabrieken.')],correct:0,
+      hint:'Denk aan het huishoudgeld van een arbeidersgezin.',
+      why:'Armoede en kinderarbeid hingen samen. Dat hoort bij de sociale kwestie: de slechte leef- en werkomstandigheden van arbeiders.'}})
+];
+
+const tijd = [
+  onderzoek({title:'Spoor vóór 1830?',setup:'De doorgetrokken lijn hoort bij een stad die al in 1780 voor spoor kiest. De stippellijn bij kanaalvaart.',
+    a:proef.spoor,b:presets.basis,label:'kanaalvaart',graph:'production',from:1800,to:1850,
+    predict:{prompt:'Voorspel: wat zie je vóór 1830?',answers:['Geen verschil met kanaalvaart','Meer productie met spoor','Minder productie met spoor'],correct:0,
+      result:`Tot 1830 lopen de lijnen gelijk (in 1825: ${fmt(S1825.output)}). In 1850 is de productie ${fmt(S1850.output)} met spoor en ${fmt(B1850.output)} met kanaalvaart.`},
+    explain:{prompt:'Verklaar: waarom is er vóór 1830 geen verschil?',
+      answers:[opt('De eerste spoorlijn voor goederen en reizigers, Liverpool–Manchester, ging pas in 1830 open.'),
+        opt('Treinen waren vóór 1830 te langzaam.','Het probleem was niet de snelheid: er was nog geen spoorlijn.'),
+        opt('Het model heeft een fout.','Het model doet dit expres. Het volgt de geschiedenis.')],correct:0,
+      hint:'Zoek bij Historische ijkpunten wanneer de spoorlijn openging.',
+      why:'Het model laat het spoor pas werken vanaf 1830. Tot dan rekent het met kanaalvaart.'}}),
+  {title:'Hoeveel procent woont in de stad?',setup:`In 1830 telt het model ${fmt(C1830.population)} inwoners in de stad en ${fmt(C1830.rural)} op het platteland eromheen.`,
+    state:at(1830,presets.basis,'city'),
+    steps:[
+      {kind:'getal',hulp:true,prompt:'Stap 1. Hoeveel mensen wonen er in totaal in stad en platteland?',unit:'mensen',answer:C1830.population+C1830.rural,
+        hint:'Tel de twee getallen bij elkaar op.',mis:'Tel de inwoners van de stad en van het platteland bij elkaar op.',why:`${fmt(C1830.population)} + ${fmt(C1830.rural)} = ${fmt(C1830.population+C1830.rural)}.`},
+      {kind:'getal',prompt:'Hoeveel procent van alle mensen woont in de stad? Rond af op een heel getal.',unit:'%',answer:stadsdeel,tol:1,
+        typical:[[Math.round(C1830.population/C1830.rural*100),'Je deelde door het platteland. Deel door het totaal van stad en platteland.'],[100-stadsdeel,'Dit is het deel dat op het platteland woont.']],
+        hint:'Deel de inwoners van de stad door het totaal. Vermenigvuldig met 100.',mis:'Deel de inwoners van de stad door het totaal en vermenigvuldig met 100.',
+        why:`${fmt(C1830.population)} : ${fmt(C1830.population+C1830.rural)} × 100 ≈ ${stadsdeel}%. In 1780 was dat nog 37%. Die groei heet urbanisatie.`}]},
+  {title:'Een wet tegen kinderarbeid',setup:'Lees het bronfragment over de Britse fabriekswet.',state:at(1840,proef.toezicht,'chart','labour',presets.basis,'weinig toezicht'),
+    source:{text:'Kinderen onder de 9 jaar mogen niet in textielfabrieken werken. Kinderen van 9 tot 13 jaar werken hoogstens 9 uur per dag. Inspecteurs controleren dat.',
+      cite:'In eigen woorden, naar UK Parliament: The 1833 Factory Act.'},
+    steps:[{kind:'keuze',prompt:'Wat kun je met deze wetstekst níet bewijzen?',
+      answers:[opt('Dat alle fabrieken zich aan de wet hielden.'),
+        opt('Dat er in 1833 een regel kwam voor kinderarbeid.','Dat staat juist in de wet. Dat kun je dus wel bewijzen.'),
+        opt('Dat er inspecteurs moesten komen.','De wet noemt de inspecteurs. Dat kun je dus wel bewijzen.')],correct:0,
+      hint:'Een wet zegt wat moet. Zegt hij ook wat er echt gebeurde?',
+      why:'Een wet laat de regel zien. Of fabrieken zich eraan hielden, lees je in andere bronnen.'}],
+    extra:[{kind:'keuze',prompt:'Welke bron helpt het best om te onderzoeken hoe de wet in de praktijk werkte?',
+      answers:[opt('Verslagen van de fabrieksinspecteurs.'),opt('Een tweede exemplaar van de wetstekst.','Dezelfde wet vertelt niets nieuws over de praktijk.'),
+        opt('Een modelgrafiek uit dit lab.','Het model is geen historische bron. Het rekent met eigen regels.')],correct:0,
+      hint:'Wie ging er kijken in de fabrieken?',why:'Inspecteurs schreven op wat ze zagen. Er waren er in het begin maar vier voor het hele land; dat maakt hun verslagen ook beperkt.'}]},
+  {title:'Een Nederlandse wet',setup:'Nederland kreeg later dan Groot-Brittannië wetten tegen kinderarbeid.',state:at(1880,presets.basis,'city'),
+    steps:[{kind:'keuze',prompt:'Welke Nederlandse wet verbood in 1874 veel fabrieksarbeid door kinderen onder de twaalf?',
+      answers:[opt('Het Kinderwetje van Van Houten'),opt('De Factory Act','De Factory Act is een Britse wet uit 1833.'),
+        opt('De Leerplichtwet','De Leerplichtwet kwam in 1900 en ging over naar school gaan.')],correct:0,
+      hint:'De wet is genoemd naar het Kamerlid dat hem voorstelde.',
+      why:'Het Kinderwetje van Samuel van Houten (1874) verbood fabrieksarbeid onder de twaalf. Werk op het land en in huis bleef toegestaan.'}]},
+  {title:'IJkpunten op volgorde',setup:'Je ziet vijf ijkpunten uit de tijd van de industriële revolutie.',state:at(1900,presets.spoor,'chart','production'),
+    steps:[{kind:'volgorde',prompt:'Zet de gebeurtenissen op volgorde van vroeg naar laat.',
+      items:['Spinmachines veranderen de Britse textielindustrie','Spoorlijn Liverpool–Manchester opent','Britse Factory Act','Kinderwetje van Van Houten','Nederlandse Leerplichtwet'],
+      ends:'Bovenaan staat de vroegste gebeurtenis.',reversed:'Je hebt de volgorde omgedraaid. Zet de vroegste bovenaan.',
+      mis:'Kijk bij Vrij proberen onder Historische ijkpunten naar de jaartallen.',hint:'De jaartallen zijn: eind 18e eeuw, 1830, 1833, 1874 en 1900.',
+      why:'Eerst machines (eind 18e eeuw), dan spoor (1830), dan de Britse wet (1833), daarna de Nederlandse wetten (1874 en 1900).'}]}
+];
+
+const model = [
+  {title:'Wat bewijst de simulatie?',setup:'Bekijk twee productielijnen. Alleen het transport verschilt.',
+    state:at(1865,presets.spoor,'chart','production',proef.weg,'weg en wagen'),
+    steps:[{kind:'keuze',prompt:'Wat laat de simulatie zien?',
+      answers:[opt('Welk effect de rekenregels van het model aan transport geven.'),
+        opt('Dat elke echte stad even snel groeide.','Het model is één fictieve stad. Echte steden verschilden sterk.'),
+        opt('De precieze productie van Manchester.','De lijnen zijn modelwaarden, geen metingen uit Manchester.')],correct:0,
+      hint:'De lijnen bestaan uit modelwaarden.',
+      why:'Een model laat gevolgen van aannames zien. Voor een uitspraak over Manchester heb je historische cijfers nodig.'}],
+    extra:[{kind:'keuze',prompt:'Kies de sterkste aanvullende bron om het verband rond Manchester te onderzoeken.',
+      answers:[opt('Vracht- en productiecijfers van vóór en na de opening van de spoorlijn.'),
+        opt('Eén moderne foto van een stoomtrein.','Een moderne foto zegt niets over vracht of productie in de 19e eeuw.'),
+        opt('Een modelgrafiek van een ander lab.','Een ander model is ook geen historische meting.')],correct:0,
+      hint:'Je zoekt historische metingen op meerdere momenten.',
+      why:'Met cijfers over vracht én productie kun je verbanden toetsen. Andere ontwikkelingen blijven een mogelijke verklaring.'}]},
+  {title:'Banen meten',setup:'Twee proeven verschillen alleen in mechanisatie. Je wilt weten of meer productie ook meer banen geeft.',
+    state:at(1870,proef.veelMachines,'chart','production',proef.weinigMachines,'weinig machines'),
+    alternate:{label:'Bekijk ook de fabrieksbanen',state:at(1870,proef.veelMachines,'chart','growth',proef.weinigMachines,'weinig machines')},
+    steps:[{kind:'keuze',prompt:'Welke meting heb je daarvoor nodig?',
+      answers:[opt('Het aantal fabrieksbanen in beide proeven.'),
+        opt('Alleen de titel van de grafiek.','De titel vertelt niets over banen.'),
+        opt('Alleen de productie in 1780.','In 1780 zijn beide proeven nog gelijk. En productie is iets anders dan banen.')],correct:0,
+      hint:'Productie en werkgelegenheid zijn twee verschillende dingen.',
+      why:`De banenreeks laat zien dat er bij veel machines juist minder banen zijn: ${fmt(M.jobs)} tegen ${fmt(m.jobs)}.`}]},
+  {title:'Een Britse stad, een Nederlandse vraag',setup:'Het model lijkt op een Britse textielstad. In Nederland begon de industrialisatie later, vooral na 1850, bijvoorbeeld in Twente en Tilburg.',
+    state:at(1850,presets.basis,'city'),
+    steps:[{kind:'keuze',prompt:'Wat moet je doen voordat je het model gebruikt om iets over Twente te zeggen?',
+      answers:[opt('Controleren of de startjaren en aannames ook voor Twente kloppen.'),
+        opt('Niets: alle steden groeiden hetzelfde.','Steden verschilden in tijd en tempo. Nederland industrialiseerde later dan Groot-Brittannië.'),
+        opt('Alleen het jaartal 1780 veranderen.','Ook andere aannames, zoals het spoor vanaf 1830, horen bij Groot-Brittannië.')],correct:0,
+      hint:'Het model is gemaakt met Britse ijkpunten.',
+      why:'Een model geldt alleen als de aannames passen. In Nederland reed de eerste trein pas in 1839 en groeide de industrie vooral na 1850.'}]}
+];
+
+export const levels = [
+  {id:'lezen',title:'Grafiek en stad lezen',text:'Lees de grafiek en het stadsbeeld. Wat zie je?',tasks:lezen},
+  {id:'onderzoek',title:'Onderzoeken',text:'Voorspel, laat het model lopen en verklaar wat je ziet.',tasks:onderzoeken},
+  {id:'tijd',title:'Tijd en wetten',text:'Wanneer gebeurde wat? Reken in stappen en lees een wetstekst.',tasks:tijd},
+  {id:'model',title:'Model en werkelijkheid',text:'Wat kan een model wel bewijzen, en wat niet?',tasks:model}
+];
+
+export const lessons = [
+  {short:'Machines',title:'Werken met machines',text:'Rond 1780 kwamen er in Groot-Brittannië spinmachines. Die deden het werk van veel handspinners. Machines kwamen samen in een <strong>fabriek</strong>.',
+    look:'Je ziet de stad in 1800. De fabrieken hebben een schoorsteen: daar staat een stoommachine. Meer machines betekent meer rook.',
+    term:['Mechanisatie','werk dat eerst met de hand ging, gaat nu met machines.'],state:at(1800,presets.basis,'city')},
+  {short:'Urbanisatie',title:'Fabrieken trekken mensen aan',text:'Fabrieken bieden werk. Mensen van het platteland trekken naar de stad. Het deel van de mensen dat in de stad woont, groeit.',
+    look:'De lijn van de inwoners stijgt snel. De fabrieksbanen groeien mee.',
+    term:['Urbanisatie','het deel van de bevolking dat in steden woont, wordt groter.'],state:at(1850,presets.spoor,'chart','growth'),
+    advanced:'Migratie is in dit model verhuizen uit het ommeland. Natuurlijke groei staat er los van.'},
+  {short:'Woningnood',title:'Te weinig huizen',text:'De stad groeit sneller dan er huizen bij komen. Gezinnen wonen dan met te veel mensen in één huis of kelder. Dat heet <strong>overbewoning</strong>.',
+    look:'Bij elk huis staan poppetjes. Bij weinig woningbouw zijn het er veel meer dan er passen.',
+    term:['Overbewoning','er wonen meer mensen in een huis dan er ruimte is.'],state:at(1870,proef.weinigWonen,'city')},
+  {short:'Loon en huur',title:'Meer loon, toch armer?',text:'Het <strong>geldloon</strong> stijgt in de groeiende stad. Maar door de woningnood stijgt de huur ook. Wat je overhoudt, heet hier het loon na huurdruk.',
+    look:'De doorgetrokken lijnen horen bij weinig woningbouw, de stippellijnen bij veel woningbouw. Het geldloon is gelijk; de huur niet.',
+    term:['Koopkracht','wat je echt kunt kopen van je loon, na vaste lasten zoals huur.'],state:at(1870,proef.weinigWonen,'chart','income',proef.veelWonen,'veel woningbouw'),
+    advanced:'Een woonplek is in dit model een vijfde woning. Echte huishoudens verschilden in grootte.'},
+  {short:'Kinderarbeid',title:'Kinderen in de fabriek',text:'Veel arbeidersgezinnen hadden het loon van hun kinderen nodig. Kinderen werkten lange dagen in fabrieken. De slechte leef- en werkomstandigheden van arbeiders heten de <strong>sociale kwestie</strong>.',
+    look:'De kleine poppetjes bij de fabrieken zijn kinderen. Het aantal groeit mee met de fabrieken.',
+    term:['Sociale kwestie','de vraag hoe je de armoede en slechte omstandigheden van arbeiders oplost.'],state:at(1830,presets.basis,'city')},
+  {short:'Wetten',title:'Wetten tegen kinderarbeid',text:'In 1833 kwam in Groot-Brittannië de <strong>Factory Act</strong>: geen kinderen onder 9 in textielfabrieken. Nederland volgde in 1874 met het <strong>Kinderwetje van Van Houten</strong>: geen fabriekswerk onder 12.',
+    look:'De doorgetrokken lijn toont een stad met sterk toezicht. Na 1833 daalt de kinderarbeid. De stippellijn toont weinig toezicht.',
+    term:['Toezicht','controle of mensen zich aan de wet houden, bijvoorbeeld door inspecteurs.'],state:at(1870,proef.toezicht,'chart','labour',presets.basis,'weinig toezicht'),
+    advanced:'Inspectieverslagen laten zien waarom een wet en de praktijk uit elkaar liepen.'},
+  {short:'Transport',title:'Kanaal en spoor',text:'Fabrieken hadden kolen en katoen nodig, en moesten hun producten verkopen. Eerst ging dat over kanalen. In 1830 opende de spoorlijn Liverpool–Manchester. Vervoer werd goedkoper en sneller.',
+    look:'De doorgetrokken lijn toont een stad met spoor, de stippellijn met weg en wagen. Met spoor groeit de productie sneller.',
+    term:['Spoorlijn','een weg met rails waarover treinen met een stoomlocomotief rijden.'],state:at(1870,proef.spoor,'chart','production',proef.weg,'weg en wagen'),
+    advanced:'In Nederland reed de eerste trein in 1839 (Amsterdam–Haarlem). De industrie groeide hier vooral na 1850, bijvoorbeeld in Twente en Tilburg.'}
+];

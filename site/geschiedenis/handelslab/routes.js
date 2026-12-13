@@ -1,7 +1,9 @@
+// Snelheid in km per reisdag (gemiddeld, inclusief rustige dagen) en lading in ton per vertrek.
+// Onderbouwing en bronnen: zie 'Transportmodel' in Voor de docent (app.js).
 export const means = {
-  kogge:{name:'Kogge onder zeil',speed:100,capacity:90},
-  caravan:{name:'Karavaan',speed:27,capacity:18},
-  zeilschip:{name:'Oceaanzeilschip',speed:160,capacity:350},
+  kogge:{name:'Kogge onder zeil',speed:100,capacity:100},
+  caravan:{name:'Karavaan (ongeveer 100 kamelen)',speed:27,capacity:18},
+  zeilschip:{name:'Oceaanzeilschip',speed:100,capacity:880},
   stoomschip:{name:'Stoomschip',speed:420,capacity:950}
 };
 

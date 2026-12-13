@@ -206,3 +206,149 @@ test('Belangrijke grenzen volgen de echte rivier',() => {
   const westFrancie=grenzen[1000][0][1];
   for (const punt of [[3.60,50.85],[4.10,51.03]]) assert.ok(afstand(punt,westFrancie)<0.02,`Schelde bij ${punt}`);
 });
+
+/* ---------- Oefenmotor en oefenvragen (vervolgronde december 2026) ---------- */
+import {readNumber,judgeNumber,judgeOrder,scramble,hitTarget,buildRound,visibleSteps,adapt,insidePolygon} from '../../site/geschiedenis/lab.mjs';
+import * as tijd from '../../site/geschiedenis/tijdreislab/oefenen.mjs';
+import * as handel from '../../site/geschiedenis/handelslab/oefenen.mjs';
+import * as industrie from '../../site/geschiedenis/industriele-revolutie/oefenen.mjs';
+
+const labs = {tijd,handel,industrie};
+const allSteps = task => [...task.steps,...(task.extra ?? [])];
+
+test('Oefenmotor leest getallen zoals leerlingen ze typen',() => {
+  assert.equal(readNumber('28'),28);
+  assert.equal(readNumber(' 16,8 dagen'),16.8);
+  assert.equal(readNumber('11.600'),11600);
+  assert.equal(readNumber('abc'),null);
+  const step = {answer:17,typical:[[34,'Twintig dagen erbij.']]};
+  assert.equal(judgeNumber('17',step).result,'goed');
+  assert.equal(judgeNumber('34',step).result,'denkfout');
+  assert.equal(judgeNumber('3',step).result,'fout');
+  assert.equal(judgeNumber('75,4',{answer:75,tol:1}).result,'goed');
+});
+
+test('Oefenmotor beoordeelt volgordes, schudt echt en kiest het aangeklikte doel',() => {
+  assert.equal(judgeOrder([0,1,2]).result,'goed');
+  assert.equal(judgeOrder([2,1,0]).result,'omgedraaid');
+  assert.deepEqual(judgeOrder([1,0,2]).wrong,[0,1]);
+  for (let i = 0; i < 50; i++) assert.notDeepEqual(scramble(3),[0,1,2]);
+  const targets = [{id:'a',at:[10,10],area:[[0,0],[50,0],[50,50],[0,50]]},{id:'b',at:[200,200]}];
+  assert.equal(hitTarget([40,40],targets),'a');
+  assert.equal(hitTarget([210,195],targets),'b');
+  assert.equal(hitTarget([120,120],targets),null);
+});
+
+test('Oefenmotor: rondes, hulpstappen en aanpassende hulp',() => {
+  const levels = [{tasks:Array(9).fill(0)},{tasks:Array(4).fill(0)}];
+  assert.equal(buildRound(levels,0).queue.length,6);
+  assert.equal(buildRound(levels,0).master,5);
+  assert.equal(buildRound(levels,1).master,4);
+  assert.equal(buildRound(levels,2).queue.length,10);
+  const task = {steps:[{hulp:true},{}],extra:[{}]};
+  assert.equal(visibleSteps(task,2,'basis').length,2);
+  assert.equal(visibleSteps(task,0,'basis').length,1);
+  assert.equal(visibleSteps(task,0,'verdieping').length,2);
+  assert.deepEqual(adapt(2,1,true),{support:1,streak:0,change:'minder'});
+  assert.deepEqual(adapt(1,0,false),{support:2,streak:0,change:'meer'});
+});
+
+test('Elk onderdeel heeft minstens 12 geldige oefenvragen met feedback per denkfout',() => {
+  for (const [name,lab] of Object.entries(labs)) {
+    const tasks = lab.levels.flatMap(level => level.tasks);
+    assert.ok(tasks.length >= 12,`${name}: ${tasks.length} vragen`);
+    assert.ok(lab.lessons.length >= 7,`${name}: ${lab.lessons.length} uitlegstappen`);
+    const kinds = new Set();
+    for (const task of tasks) {
+      assert.ok(task.title && task.setup && task.state,`${name}: ${task.title}`);
+      for (const step of allSteps(task)) {
+        kinds.add(step.kind);
+        assert.ok(step.prompt && step.why !== undefined || step.kind === 'voorspel',`${name}: ${task.title}`);
+        if (step.kind !== 'voorspel') assert.ok(step.hint,`${name}: hint bij ${task.title}`);
+        if (step.kind === 'keuze') {
+          assert.ok(step.correct >= 0 && step.correct < step.answers.length,task.title);
+          step.answers.forEach(([text,mis],index) => assert.ok(text && (index === step.correct || mis),`${task.title}: denkfout bij “${text}”`));
+        }
+        if (step.kind === 'voorspel') assert.ok(step.run.frames.length >= 2 && step.result && step.correct < step.answers.length,task.title);
+        if (step.kind === 'klik') {
+          assert.ok(step.targets.some(target => target.id === step.correct),task.title);
+          for (const target of step.targets) if (target.id !== step.correct) assert.ok(step.mis[target.id],`${task.title}: ${target.id}`);
+        }
+        if (step.kind === 'volgorde') assert.ok(step.items.length >= 3 && new Set(step.items).size === step.items.length,task.title);
+        if (step.kind === 'getal') assert.ok(Number.isFinite(step.answer),task.title);
+      }
+    }
+    assert.ok(kinds.size >= 3,`${name}: vraagtypen ${[...kinds]}`);
+  }
+});
+
+test('Grenzen door de tijd: klikdoelen liggen in het juiste gebied en in beeld',() => {
+  const klik = tijd.levels.flatMap(level => level.tasks).filter(task => task.steps[0].kind === 'klik');
+  assert.ok(klik.length >= 5);
+  for (const task of klik) {
+    const data = snapshots[task.state.index];
+    const [west,south,east,north] = views[task.state.view].bounds;
+    for (const target of task.steps[0].targets) {
+      const [lon,lat] = target.at;
+      assert.ok(lon > west && lon < east && lat > south && lat < north,`${task.title}: ${target.id} buiten beeld`);
+      if (target.area) assert.ok(insidePolygon(target.at,target.area),`${task.title}: ${target.id}`);
+    }
+    const correct = task.steps[0].targets.find(target => target.id === task.steps[0].correct);
+    if (!correct.area) {
+      const compare = snapshots[task.state.compare];
+      assert.ok(compare.regions.some(([,area]) => insidePolygon(correct.at,area)),`${task.title}: hoorde erbij`);
+      assert.ok(!data.regions.some(([name,area]) => name === 'Duitsland' && insidePolygon(correct.at,area)),`${task.title}: hoort er nu niet meer bij`);
+    }
+  }
+  const tijdvak = tijd.levels.find(level => level.id === 'tijd').tasks.filter(task => task.cover);
+  assert.ok(tijdvak.length >= snapshots.length,'elke kaart een tijdvakvraag');
+});
+
+test('Handelsroutes: rekenvragen gebruiken het rekenmodel',() => {
+  const tasks = handel.levels.flatMap(level => level.tasks);
+  const suez = tasks.find(task => task.title === 'Hoeveel sneller via Suez?').steps.at(-1);
+  const legs = routes.find(route => route.id === 'suez').legs;
+  assert.equal(suez.answer,estimate(legs[1],'stoomschip',0).days-estimate(legs[0],'stoomschip',0).days);
+  for (const task of tasks.filter(item => item.steps[0].kind === 'volgorde')) {
+    const route = routes[task.state.route];
+    const daysOf = label => estimate(route.legs.find(leg => leg.label === label),route.mode,0).days;
+    const list = task.steps[0].items.map(daysOf);
+    assert.deepEqual(list,[...list].sort((a,b) => a-b),task.title);
+  }
+  const hanze = tasks.find(task => task.title === 'Oponthoud in de Hanze').steps.at(-1);
+  assert.equal(hanze.answer,estimate(routes[0].legs[0],'kogge',20).days);
+  assert.ok(tasks.filter(task => task.source).length >= 4,'bronfragmenten');
+  for (const task of tasks.filter(item => item.source)) assert.ok(task.source.cite.length > 10,task.title);
+});
+
+test('Snelheid en lading liggen in de bandbreedte uit de bronnen',() => {
+  assert.ok(means.kogge.capacity >= 90 && means.kogge.capacity <= 130);
+  assert.ok(means.caravan.speed >= 16 && means.caravan.speed <= 40);
+  const voc = routes.find(route => route.id === 'voc').legs;
+  const outbound = estimate(voc[0],'zeilschip',0).days;
+  assert.ok(outbound >= 100 && outbound <= 135,`Amsterdam–Kaap ${outbound} dagen (echt: 127–129)`);
+  const suez = routes.find(route => route.id === 'suez').legs[0];
+  assert.ok(estimate(suez,'stoomschip',25).days <= 36,'Sin Nanzing 1870: 36 dagen met stops');
+});
+
+test('Industriële revolutie: elke voorspelling klopt met de uitkomst van het model',() => {
+  const proeven = industrie.levels.flatMap(level => level.tasks).filter(task => task.steps[0].kind === 'voorspel');
+  assert.ok(proeven.length >= 6);
+  for (const task of proeven) {
+    const frames = task.steps[0].run.frames;
+    assert.ok(frames.at(-1).year > frames[0].year,task.title);
+    for (const number of task.steps[0].result.match(/\d[\d.]*/g)) assert.ok(number,task.title);
+  }
+  const {proef} = industrie;
+  const end = settings => simulate(settings,1870).at(-1);
+  assert.ok(end(proef.weinigWonen).realWage < end(proef.veelWonen).realWage);
+  assert.equal(end(proef.weinigWonen).wage,end(proef.veelWonen).wage);
+  assert.ok(end(proef.toezicht).children < end(presets.basis).children/5);
+  assert.ok(end(proef.spoor).output > end(proef.weg).output);
+  assert.equal(end(proef.spoor).jobs,end(proef.weg).jobs);
+  assert.ok(end(proef.veelMachines).jobs < end(proef.weinigMachines).jobs);
+  assert.equal(end(proef.veelMachines).factories,end(proef.weinigMachines).factories);
+  assert.ok(end(proef.veelFabrieken).jobs > end(proef.weinigFabrieken).jobs);
+  assert.ok(end(proef.weinigWonen).children > end(proef.veelWonen).children);
+  assert.equal(simulate(proef.spoor,1825).at(-1).output,simulate(presets.basis,1825).at(-1).output);
+});

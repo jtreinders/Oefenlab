@@ -1,6 +1,7 @@
-import {mount,$,fmt,option,field,range,controls,button,head,tasks} from '../lab.js';
+import {mount,$,fmt,option,field,range,controls,button,head} from '../lab.js';
 import {firstYear,lastYear,presets,transports,laws,initialCity,grow,simulate,historical} from './model.js';
 import {graphs,series,value,paintTrend,trendLegend,paintCity} from './stadsbeeld.js';
+import {levels,lessons} from './oefenen.js';
 
 const sources = {
   'science-mill':['Britannica · Industrial Revolution','https://www.britannica.com/event/Industrial-Revolution'],
@@ -92,11 +93,11 @@ function caption(state) {
   if (state.view==='chart') {
     const start = history[0];
     const summary = series[state.graph].map(([key,label])=>`${label}: ${fmt(value(start,key))} in 1780, ${fmt(value(now,key))} in ${now.year}`).join('. ');
-    return [`${now.year} · ${graphs[state.graph]}`,summary+'. Modelwaarden.',trendLegend(state.graph,referenceHistory(state))];
+    return [`${now.year} · ${graphs[state.graph]}`,summary+'. Modelwaarden.',trendLegend(state.graph,referenceHistory(state),state.compareLabel)];
   }
   return [`${now.year} · Textielstad`,
     `${fmt(now.population)} inwoners, ${fmt(now.factories)} fabrieken, ${fmt(now.homes)} woningen en ${fmt(now.children)} kinderen in fabrieken. Modelwaarden.`,
-    '<span>Fabriekssymbool ≈ 3 fabrieken · maximaal 18 symbolen</span><span>Huissymbool ≈ 150 woningen · maximaal 48 symbolen</span>'];
+    '<span>Fabriekssymbool ≈ 3 fabrieken</span><span>Huissymbool ≈ 150 woningen</span><span>Poppetjes per huis: hoe vol de huizen zijn</span><span>Klein poppetje ≈ 100 kinderen in fabrieken</span>'];
 }
 
 function compareTable(current,baselineHistory) {
@@ -189,49 +190,13 @@ function bind(panel,api) {
   });
 }
 
-const at = (year,settings=presets.basis,view='city',graph='growth',base) =>
-  ({...settings,year,view,graph,baseline:base ? simulate(base,year).slice(1).map(()=>modelInputs(base)):null});
-const lowHouse = {...presets.spoor,housing:12};
-const highHouse = {...lowHouse,housing:90};
-const lowMachines = {...presets.basis,mechanisation:15};
-const highMachines = {...presets.basis,mechanisation:85};
-const strict = {...presets.basis,law:'strict'};
-const road = {...presets.spoor,transport:'road'};
-const lessons = [
-  {short:'Werk',title:'Fabrieken trekken mensen aan',text:'Fabrieken bieden werk. Meer mensen trekken naar de stad. Dat heet urbanisatie als ook het aandeel stadsbewoners groeit.',advanced:'Migratie is in dit model de verandering van woonplek binnen dezelfde streek. Natuurlijke groei staat er los van.',state:at(1850,presets.spoor)},
-  {short:'Wonen',title:'Volgt de woningbouw de groei?',text:'Vergelijk inwoners en woonplekken. Als de stad sneller groeit dan het aanbod, neemt de druk op woningen toe.',advanced:'Een plek betekent in dit model één vijfde woning. Werkelijke huishoudens verschilden in grootte en hadden ongelijke toegang tot huisvesting.',state:at(1870,lowHouse,'chart','housing',highHouse)},
-  {short:'Voorschriften',title:'Wet en toezicht beïnvloeden werk',text:'In 1833 nam het Britse parlement een fabriekswet aan. In deze proef daalt kinderarbeid naarmate toezicht sterker is.',advanced:'Inspectieverslagen kunnen laten zien waarom een wet en de werkelijke praktijk uit elkaar liepen.',state:at(1860,strict,'chart','labour',presets.basis)},
-  {short:'Transport',title:'Verbind haven en fabriek',text:'In 1830 opende de spoorlijn Liverpool–Manchester. In het model verlaagt spoor de vrachtkosten en groeit de productie sneller.',advanced:'In het echt konden aanlegkosten, kolenprijzen en vraag het voordeel van een spoorlijn veranderen.',state:at(1870,presets.spoor,'chart','production',road)}
-];
-
-const practice = tasks([
-  ['Van dorp naar fabriekswijk','Volg inwoners en fabrieksbanen tussen 1780 en 1850.',at(1850,presets.spoor,'chart'),
-    'Welke ontwikkeling zie je?', ['Zowel inwoners als fabrieksbanen nemen toe.','De stad raakt leeg.','Alle inwoners hebben een fabrieksbaan.'],0,
-    'Volg beide lijnen naar rechts.','Het model koppelt fabrieksbanen aan instroom en laat ook bevolkingsgroei zien.'],
-  ['Ruimte om te wonen','Vergelijk inwoners en woonplekken bij weinig woningbouw.',at(1870,lowHouse,'chart','housing',highHouse),
-    'Wat betekent de ruimte tussen de twee doorgetrokken lijnen?', ['Het rijtje fabrieken wordt langer.','Het model heeft minder woonplekken dan inwoners.','De huur blijft per definitie gelijk.'],1,
-    'Lees eerst de legenda. De stippellijnen horen bij een andere proef.','De afstand tussen inwoners en woonplekken laat zien hoe groot het tekort in het model is.'],
-  ['Mechanisatie vergelijken','In beide proeven zijn investeringen, transport en woningbouw gelijk. De doorgetrokken lijn gebruikt meer machines.',at(1870,highMachines,'chart','production',lowMachines),
-    'Welke uitkomst past bij de twee lijnen?', ['Machines verminderen de productie in deze proef.','De twee proeven hebben dezelfde productie.','Meer machines verhogen de productie in deze proef.'],2,'Vergelijk beide lijnen in hetzelfde jaar.','In de berekening levert elke baan bij meer mechanisatie meer productie op.',
-    {prompt:'Welke extra meting heb je nodig om te onderzoeken of meer productie ook meer fabrieksbanen betekent?',answers:['Het aantal fabrieksbanen per proef.','De titel van de grafiek.','Alleen de productiewaarde in 1780.'],correct:0,hint:'Productie per werknemer en totale werkgelegenheid zijn aparte grootheden.',why:'De banenreeks maakt het mogelijk de productiegroei naast de verandering in werkgelegenheid te leggen.'}],
-  ['Kinderarbeid en toezicht','Vergelijk kinderarbeid bij sterker en weinig toezicht.',at(1880,strict,'chart','labour',presets.basis),
-    'Waarom gaan de lijnen voor kinderarbeid na de jaren 1830 uiteen?', ['De proef met sterk toezicht gebruikt vanaf de eerste stap na 1833 een lagere kinderarbeidsfactor.','De wet verplicht kinderen vanaf 1833 tot fabriekswerk.','Woningen verdwijnen door inspecties.'],0,'Vergelijk wanneer het verschil begint.','Het model laat toezicht vanaf 1835 meewegen. In het echt hing naleving af van sector, plaats en controle.'],
-  ['Geldloon en huur','Bekijk de lijnen voor geldloon, huur en loon na huurdruk in een stad met weinig woningen.',at(1890,lowHouse,'chart','income'),
-    'Waarom kan het loon na huurdruk lager blijven dan het geldloon?', ['De loonindex telt fabrieken.','Bij stijgende huur houdt een arbeider minder over.','De huur verandert nooit.'],1,'Zoek de huurindex. Bedenk wat een huishouden aan huur kwijt is.','Een hoger geldloon leidt bij hoge woonlasten tot minder ruimte in het huishoudbudget.'],
-  ['Transport en bewijs','Bekijk twee productiecurves. Alleen het transport verschilt.',at(1865,presets.spoor,'chart','production',road),
-    'Wat bewijst de simulatie?', ['Elke werkelijke stad groeide even snel.','De precieze fabrieksopbrengst van Manchester is bekend.','Je kunt zien welk effect de gekozen rekenregels aan transport geven.'],2,'De lijnen bestaan uit modelwaarden.','Voor een uitspraak over Manchester heb je historische cijfers nodig.',
-    {prompt:'Kies de sterkste aanvullende bron om het verband rond Manchester te onderzoeken.',answers:['Vrachtstatistiek en productiegegevens van vóór en na de spooropening, met aandacht voor andere veranderingen.','Eén hedendaagse foto van een stoomtrein.','Een modelgrafiek van een ander lab.'],correct:0,hint:'Je zoekt historische metingen op meerdere datums.',why:'Met gegevens over vracht én productie kun je verbanden toetsen, terwijl andere ontwikkelingen een mogelijke verklaring blijven.'}]
-]);
-
-practice[1].alternate = {label:'Bekijk de proef met meer woningen',state:at(1870,highHouse,'chart','housing',lowHouse)};
-practice[2].alternate = {label:'Vergelijk ook de fabrieksbanen',state:at(1870,highMachines,'chart','growth',lowMachines)};
-
 $('#bronnen').innerHTML = `<p>Leerdoelen: urbanisatie verklaren, productie onderscheiden van werk en loon, wet en naleving onderscheiden. Vmbo leest stadsbeeld en grafiek. Havo/vwo vergelijkt gecontroleerde proeven en bronnen.</p>
   <p><strong>Aannames.</strong> Eén stap duurt vijf jaar. Investeringen en bereikbaarheid voegen fabrieken toe. Meer mechanisatie verhoogt de productie per baan, maar verlaagt de arbeidsvraag per fabriek. Banen trekken bewoners uit een ommeland. De bevolking groeit ook zonder verhuizing. Eén woning biedt vijf plaatsen. Een tekort verhoogt de huurindex. De loonmaat combineert geldloon en een vereenvoudigd huurgewicht van 34%. Voedselprijzen, ziekte, lonen per leeftijd en geslacht en de huishoudgrootte ontbreken.</p>
-  <p><strong>Tijd en grenzen.</strong> De transport- en toezichtinstellingen zijn zelfstandige scenario's. De spooroptie werkt vanaf 1830. Fabriekstoezicht werkt vanaf modeljaar 1835 als verwijzing naar de Britse Factory Act van 1833. Toezicht verlaagt in dit model alleen de kinderarbeid. Het loon verandert er niet door. De Nederlandse ijkpunten veranderen de stad niet. De fictieve textielstad en haar indexcijfers zijn geen historische statistiek. Origineel stadsbeeld.</p>
+  <p><strong>Tijd en grenzen.</strong> De transport- en toezichtinstellingen zijn zelfstandige scenario's. De spooroptie werkt vanaf 1830. Fabriekstoezicht werkt vanaf modeljaar 1835 als verwijzing naar de Britse Factory Act van 1833. Toezicht verlaagt in dit model alleen de kinderarbeid. Het loon verandert er niet door. Een woningtekort verhoogt in dit model ook de kinderarbeid (gezinnen hebben extra inkomen nodig); dat is een vereenvoudigde aanname, geen gemeten verband. De Nederlandse ijkpunten veranderen de stad niet. De fictieve textielstad en haar indexcijfers zijn geen historische statistiek. Origineel stadsbeeld: poppetjes per huis tonen de bezetting (5 = vol), kleine poppetjes bij de fabrieken staan elk voor ongeveer 100 kinderen, de rook groeit met mechanisatie.</p>
+  <p><strong>Oefenen.</strong> Vier niveaus en <em>Alles door elkaar</em>: grafiek en stad lezen, onderzoeken (eerst voorspellen, dan het model laten lopen, dan verklaren), tijd en wetten, en model en werkelijkheid. Een voorspelling telt niet mee voor de score; de verklaring wel. Kanttekening: het lab gaat over een Britse stad. Vmbo GS/K/6 gaat over Nederland; de Uitleg en twee vragen leggen die brug (Kinderwetje 1874, eerste spoorlijn 1839, industrialisatie vooral na 1850).</p>
   <ul>${Object.keys(sources).map(id=>`<li>${sourceLink(id)}</li>`).join('')}</ul>`;
 
 mount({
-  restore,paint,caption,explore,sync,bind,lessons,tasks:practice,
+  restore,paint,caption,explore,sync,bind,lessons,levels,
   reference:'<section class="card"><h2>Feiten en berekeningen</h2><p>Een wetstekst vertelt welke regel werd afgesproken. Een inspectieverslag kan vertellen hoe die regel in de praktijk werkte. De grafiek hoort bij jouw instellingen en de regels van dit model.</p></section>'
 });
