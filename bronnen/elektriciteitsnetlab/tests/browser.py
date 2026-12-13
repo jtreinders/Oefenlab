@@ -55,17 +55,17 @@ def smoke(browser, url, width, reduced=False):
         expect(page.get_by_role("heading", name="Stap voor stap")).to_be_visible()
         page.get_by_role("button", name="Volgende →").click()
         expect(page.get_by_role("button", name="Stap 2")).to_have_attribute("aria-current", "step")
+        # Oefenen op het model: het schema blijft staan, één meetwaarde is afgedekt bij de vraag.
         page.get_by_role("tab", name="Oefenen").click()
-        expect(page.locator("#model-view")).to_be_hidden()
-        page.get_by_role("button", name="Start ronde").click()
-        page.locator("#answer").fill("999999")
-        page.locator("#answer").press("Enter")
-        expect(page.get_by_role("status").filter(has_text="Nog niet goed")).to_be_visible()
+        expect(page.locator("#model-view")).to_be_visible()
+        page.locator(".path [data-start=voorspel]").click()
+        expect(page.locator("#scene")).to_be_visible()
+        expect(page.locator("#oefen-measures-wrap")).to_be_visible()
         page.get_by_role("tab", name="Vrij proberen").click()
         expect(page.locator(selector)).to_have_value(value)
         page.get_by_role("tab", name="Oefenen").click()
-        expect(page.locator("#answer")).to_have_value("999999")
-        page.get_by_role("button", name="Stoppen").click()
+        expect(page.locator(".oef-card .qhead")).to_be_visible()  # de lopende vraag blijft bewaard
+        page.locator("#oef-stop").click()
         page.get_by_role("tab", name="Oefenen").press("ArrowRight")
         expect(page.get_by_role("tab", name="Vrij proberen")).to_be_focused()
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (width, module, "na wisselen")
@@ -87,21 +87,34 @@ def smoke(browser, url, width, reduced=False):
         page.locator("#play").press("Enter")
         expect(page.locator("#play")).to_have_attribute("aria-pressed", "true")
         page.goto(f"{url}#transformator/oefenen")
-        page.get_by_role("button", name="Start ronde").click()
-        for index, value in enumerate(["115", "460", "115", "460", "115", "460"]):
-            page.locator("#answer").fill(value)
-            page.locator("#answer").press("Enter")
-            expect(page.get_by_role("status").filter(has_text="Goed!")).to_be_visible()
-            page.locator("#next-question").click()
-            if index == 1:
-                expect(page.locator(".net-score")).to_contain_text("Minder hulp")
-            if index == 4:
-                expect(page.locator(".net-score")).to_contain_text("Zelfstandig")
-        expect(page.locator(".net-score")).to_contain_text("6 van 6")
+        page.locator(".path [data-start=reken]").click()
+        for _ in range(6):
+            answer_question(page)
+            page.locator("#oef-volgende").click()
+        expect(page.locator(".sumgrid")).to_be_visible()
         page.reload()
-        expect(page.locator(".net-score")).to_contain_text("Beste ronde: 6 van 6")
+        expect(page.locator(".path")).to_contain_text("beste:")
     assert not errors, errors
     page.close()
+
+
+def answer_question(page):
+    """Speel één vraag van de oefenmotor: hint openen, eerste vrije keuze of een fout getal."""
+    for _ in range(12):
+        card = page.locator(".oef-actief")
+        if not card.count():
+            return
+        hint = card.locator(".oef-hintknop")
+        if hint.count():
+            expect(card.locator(".oef-hint")).to_be_hidden()
+            hint.click()
+            expect(card.locator(".oef-hint")).to_be_visible()
+        if card.locator(".choice:not(:disabled)").count():
+            card.locator(".choice:not(:disabled)").first.click()
+        else:
+            if not card.locator("input[type=range]").count():
+                card.locator("input").fill("123456")
+            card.get_by_role("button", name="Controleer", exact=True).click()
 
 
 def main():
@@ -117,8 +130,8 @@ def main():
         page = browser.new_page()
         page.add_init_script("Object.defineProperty(window, 'localStorage', { get() { throw Error('geblokkeerd'); } });")
         page.goto(f"{args.url}#transformator/oefenen")
-        page.get_by_role("button", name="Start ronde").click()
-        expect(page.locator("#answer")).to_be_visible()
+        page.locator(".path [data-start=kijk]").click()
+        expect(page.locator(".oef-actief")).to_be_visible()
         browser.close()
         print("Chromium: start oefenronde werkt met geblokkeerde lokale opslag.")
 

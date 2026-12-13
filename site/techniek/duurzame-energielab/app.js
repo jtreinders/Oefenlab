@@ -130,7 +130,8 @@ function draw() {
   const ov = tab === 'oefen' ? oefen.view() : null;
   $('#to-settings').hidden = tab !== 'vrij';
   const verberg = Boolean(ov?.dek.size);
-  const p = verberg ? { ...params(), _verberg: true } : params();
+  // Bij een vraag over de stand van het dak toont het beeld geen dak, anders verklapt het een antwoord.
+  const p = verberg ? { ...params(), _verberg: true, _zonderDak: ov.dek.has('Richtingsfactor') } : params();
   const r = modules[id].run(p);
   // Tijdens een vraag met afgedekte meetwaarden blijft de doorsnede staan; grafieken en balans tonen pas daarna.
   $('#views').hidden = verberg;

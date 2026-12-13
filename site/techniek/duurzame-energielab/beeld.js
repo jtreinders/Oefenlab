@@ -42,6 +42,7 @@ const ribbon = (x, y, width, text, color = C.ink) => `<rect x="${x}" y="${y}" wi
 
 // Klein dak rechtsboven: hellingshoek en richting (K/PIE/5.2).
 function roofInset(p) {
+  if (p._zonderDak) return '';
   const tilt = p.tilt ?? 35;
   const b = tilt * Math.PI / 180, x0 = 470, y0 = 92, len = 70;
   const x1 = x0 + len * Math.cos(b), y1 = y0 - len * Math.sin(b);

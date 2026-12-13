@@ -108,3 +108,26 @@ test('voorspelvragen: het goede antwoord volgt uit het model', () => {
   }
 });
 
+
+test('koudebrug: het snelle, geschaalde veld geeft dezelfde uitkomst als het volledige model', async () => {
+  const {veldSnel} = await import('../../site/techniek/gebouwinstallatielab/oefenmodel.js');
+  const {thermalField} = await import('../../site/techniek/gebouwinstallatielab/model.js');
+  for (const p of [{inside: 20, outside: -5, humidity: 75, detail: 'through'}, {inside: 23, outside: 3, humidity: 60, detail: 'break'},
+    {inside: 18, outside: 10, humidity: 90, detail: 'wrapped'}]) {
+    const a = veldSnel(p), b = thermalField(p);
+    for (const k of ['min', 'dew', 'margin', 'loss', 'extra']) assert.ok(Math.abs(a[k] - b[k]) < 0.02, `${p.detail}/${k}: ${a[k]} ≠ ${b[k]}`);
+  }
+});
+
+test('zonnepanelen: richtingsfactor volgt de ijkpunten (K/PIE/5.2)', async () => {
+  const {orientationFactor, solar} = await import('../../site/techniek/duurzame-energielab/model.js');
+  const bijna = (x, y, d = 0.015) => assert.ok(Math.abs(x - y) <= d, `${x} ≠ ${y}`);
+  bijna(orientationFactor(35, 'zuid'), 1);
+  bijna(orientationFactor(0, 'oost'), 0.87);
+  bijna(orientationFactor(90, 'zuid'), 0.73);
+  assert.ok(orientationFactor(35, 'oost') < orientationFactor(35, 'zuidoost'));
+  assert.ok(orientationFactor(35, 'noord') < orientationFactor(0, 'zuid'));
+  for (let t = 0; t <= 90; t += 5) assert.ok(orientationFactor(t, 'zuid') <= orientationFactor(35, 'zuid') + 1e-3);
+  const r = solar({sun: 1000, temperature: 25, shade: 50, area: 10, hours: 1, tilt: 35, facing: 'zuid'});
+  bijna(r.yearly, 10 * 0.21 * 900 * 0.5, 1);
+});

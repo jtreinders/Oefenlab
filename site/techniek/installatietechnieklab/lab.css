@@ -121,7 +121,8 @@ summary { display: list-item; padding: .45rem 0; cursor: pointer; font-weight: b
 #doorsnede .oef-punt-fout circle { stroke: #b3261e; stroke-dasharray: 4 3; }
 #doorsnede .oef-punt-fout text { fill: #b3261e; }
 @media (max-width: 880px) {
-  .viewer-card.oefent { position: sticky; top: 0; z-index: 3; }
+  /* Telefoon: in Oefenen staan beeld en meetwaarden boven de vraag, niet zwevend eroverheen. */
+  .viewer-card.oefent { order: -1; position: static; }
   .viewer-card.oefent #transport, .viewer-card.oefent .legend { display: none; }
   .viewer-card.oefent .oefenmeters .metingen { grid-template-columns: repeat(auto-fit, minmax(min(110px, 100%), 1fr)); gap: .3rem; }
   .viewer-card.oefent .oefenmeters dd { font-size: 1rem; }
