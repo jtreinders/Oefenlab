@@ -21,7 +21,7 @@
   canvas { display: block; touch-action: none; background: #05040f; border-radius: 8px; outline: none; }
   :focus-visible { outline: 3px solid var(--geel); outline-offset: 2px; }
   canvas:focus-visible { outline: 2px solid rgba(62,232,255,.55); outline-offset: 2px; }
-  .bediening { display: flex; gap: 8px; align-items: center; justify-content: center; flex-wrap: wrap; padding: 8px; }
+  .bediening { display: flex; gap: 6px; align-items: center; justify-content: center; flex-wrap: wrap; padding: 8px; }
   button, .knop { font: inherit; color: var(--tekst); background: rgba(62,232,255,.08); border: 2px solid var(--cyaan);
          border-radius: 6px; min-height: 44px; min-width: 44px; padding: 6px 14px; cursor: pointer; text-decoration: none;
          display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
@@ -56,6 +56,16 @@
   #info b { font: 400 12px var(--pixel); color: var(--geel); margin-right: 8px; }
   #info .tip { color: var(--groen); display: block; }
   @media (max-width: 700px) { #info { font-size: 15px; } }
+  @media (max-width: 500px) and (orientation: portrait) { #info { font-size: 14px; line-height: 1.35; min-height: 0; } }
+  /* Staand veld op een breed scherm (laptop, digibord): uitleg naast het veld. spel.js telt de uitleg dan niet mee in de hoogte. */
+  @media (min-width: 760px) and (min-height: 501px) and (min-aspect-ratio: 1/1) {
+    body:not(.vol) { display: grid; grid-template-columns: auto minmax(220px, 340px); grid-template-areas: "veld info" "bed info";
+           justify-content: center; align-content: center; column-gap: 16px; }
+    body:not(.vol) #veld { grid-area: veld; }
+    body:not(.vol) #info { grid-area: info; align-self: center; border: 1px solid #3a3160; border-radius: 8px; padding: 12px 14px; }
+    body:not(.vol) #info b { display: block; margin: 0 0 6px; }
+    body:not(.vol) .bediening { grid-area: bed; }
+  }
   @media (max-height: 500px) {
     body { display: block; }
     #veld { position: fixed; left: 0; top: var(--veldtop, 0); }
@@ -63,7 +73,11 @@
             background: #07060f; border: 0; border-left: 1px solid #3a3160; border-radius: 0; font-size: 13px; line-height: 1.35;
             min-height: 0; padding: 8px 10px; overflow-y: auto; pointer-events: auto; }
     #info b { display: block; margin: 0 0 4px; }
-    .bediening { position: fixed; bottom: 0; left: 0; right: var(--zij, 170px); z-index: 3; padding: 4px; pointer-events: none; }
+    #info { bottom: 64px; }
+    body:not(.speelt) #info { display: none; }   /* menu en eindscherm niet bedekken */
+    /* staand veld liggend: knoppen onder de uitleg in de kolom rechts, niet over het smalle veld */
+    .bediening { position: fixed; bottom: 0; left: auto; right: 0; width: var(--zij, 170px); z-index: 3; padding: 4px; pointer-events: none; background: #07060f; border-left: 1px solid #3a3160; }
+    body.vol .bediening { width: auto; border: 0; }
     .bediening button { min-width: 52px; pointer-events: auto; background: rgba(7,6,15,.55); }
   }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -71,18 +85,18 @@
 </head>
 <body>
 <div id="veld">
-  <canvas id="c" width="960" height="540" tabindex="0"
-    aria-label="Reactie Rush. Speelveld. Pijltjes of muis bewegen het reactievat. Pijl omlaag of Backspace haalt het laatst gevangen molecuul eruit. P is pauze."></canvas>
+  <canvas id="c" width="540" height="960" tabindex="0"
+    aria-label="Reactie Rush. Speelveld, rechtop. Bovenin de reactie, daaronder een weegschaal per atoomsoort. Moleculen vallen in golven van drie banen. Kies een baan met 1, 2 of 3, met pijl links en rechts, of tik op de baan. Pijl omhoog of spatie laat de golf sneller vallen. Pijl omlaag of Backspace haalt het laatst gevangen molecuul eruit. R begint de reactie opnieuw. P is pauze."></canvas>
 
   <section class="scherm" id="menu" aria-labelledby="menuTitel">
     <div class="paneel">
       <h1 id="menuTitel">REACTIE RUSH</h1>
-      <p>Bovenin staat een reactie zonder getallen ervoor. Vang de juiste moleculen met je reactievat. Elk gevangen molecuul telt één keer mee in de vergelijking.</p>
-      <p>De reactie gaat pas af als links en rechts <b>evenveel atomen van elke soort</b> staan. Geen atoom mag verdwijnen! Vang je een molecuul dat er niet bij hoort, dan kost dat een leven.</p>
+      <p>Bovenin staat een reactie zonder getallen ervoor. Er vallen steeds <b>drie moleculen</b> tegelijk, in drie banen. Kies de baan met het molecuul dat je nodig hebt. Dan vang je het met je reactievat. Elk gevangen molecuul telt één keer mee. Heb je er geen nodig? Laat ze vallen.</p>
+      <p>De <b>weegschaal</b> laat per atoomsoort zien hoeveel atomen links en rechts staan. De reactie gaat af als alle rijen gelijk zijn (✓). Geen atoom mag verdwijnen! Een molecuul dat er niet bij hoort, kost een leven.</p>
       <div class="rij" role="group" aria-label="Kies een level" id="levelknoppen"></div>
       <div class="rij"><button class="groot" id="start">START ▶</button></div>
-      <div class="rij"><button class="keuze" id="rustig" aria-pressed="false">Rustige instap (trager, geen tijdslimiet, max. 1 ster)</button></div>
-      <p class="klein">Muis, vinger of ← → : reactievat · ↓ of Backspace: laatste molecuul eruit (−50) · P: pauze.</p>
+      <div class="rij"><button class="keuze" id="rustig" aria-pressed="false">Rustige instap (trager, hulp, geen tijdslimiet, max. 1 ster)</button></div>
+      <p class="klein">Tik op een baan, of 1 2 3 / ← → : baan kiezen · nog eens tikken, ↑ of spatie: sneller vallen · ↓ of Backspace: laatste molecuul eruit (−50) · R: reactie opnieuw (−100) · P: pauze.</p>
       <table class="records" id="records" aria-label="Records op dit apparaat"></table>
       <div class="rij"><a class="knop" href="../">← Terug naar de speelhal</a></div>
     </div>
@@ -124,9 +138,8 @@
 
 <div id="info" aria-hidden="true"></div>
 <div class="bediening" id="bediening">
-  <button id="knopLinks" aria-label="Reactievat naar links">◀</button>
   <button class="slag" id="knopActie" aria-label="Laatste molecuul eruit (pijl omlaag)">ERUIT</button>
-  <button id="knopRechts" aria-label="Reactievat naar rechts">▶</button>
+  <button id="knopOpnieuw" aria-label="Deze reactie opnieuw: alles terug op 0 (R)">↺ Opnieuw</button>
   <button id="knopPauze" aria-label="Pauze (P)">❚❚</button>
 </div>
 <p class="sr" id="melding" aria-live="polite"></p>
