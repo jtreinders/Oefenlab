@@ -391,7 +391,7 @@ window.ONDERDELEN = [
     titel: "Tactiek bij teamsporten", soort: "Lab",
     schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
     tekst: "Waarom 4-4-2, 4-3-3 of 3-5-2? Zie waar overtal ontstaat en oefen tactiek op het speelbord.",
-    zoektekst: "LO, teamsport, tactiek, opstelling, formatie, 4-4-2, 4-3-3, 3-5-2, overtal, ondertal, teamfuncties aanvallen verdedigen omschakelen, rondo, positiespel, voetbal, basketbal zone en mandekking, volleybal 5-1 en 4-2, hockey, handbal 6-0 5-1 3-2-1, vrijlopen, druk zetten, screens, rotatie.",
+    zoektekst: "LO, teamsport, tactiek, opstelling, formatie, 4-4-2, 4-3-3, 3-5-2, overtal, ondertal, teamfuncties aanvallen verdedigen omschakelen, rondo, positiespel, voetbal, basketbal 5-out pass en snijd backdoor, mandekking, 2-3 zone, helpverdediging, volleybal 5-1 6-2 4-2, rotatie, opstellingsfout, verdedigingszones, hockey K-1-3-3-3 K-3-4-3, druk zetten naar de forehand, point, uitverdedigen, game line, handbal 6-0 5-1 3-2-1, vrijlopen, screens.",
     plaatje: "img/tactieklab.jpg",
     bestand: "natuurkunde/tactieklab/index.html"
   },

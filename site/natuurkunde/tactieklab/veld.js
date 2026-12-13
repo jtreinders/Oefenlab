@@ -238,6 +238,13 @@ export function makeField() {
       });
     }
     const pos = ref => typeof ref === 'string' ? from(actors[ref]) : from({x: ref[0] * l, y: ref[1] * w});
+    // Hulplijnen: {x} is een lijn dwars over het veld (bijvoorbeeld de grens van de druk), {y} een lijn in de lengte (de helplijn).
+    for (const h of extra.lijnen || []) {
+      const [a, b] = h.x != null ? [from({x: h.x * l, y: 0}), from({x: h.x * l, y: w})] : [from({x: 0, y: h.y * w}), from({x: l, y: h.y * w})];
+      line(ctx, [a, b], '#ffffffcc', 6 * Math.min(k, 1.6));
+      line(ctx, [a, b], '#3f245d', 2.5 * Math.min(k, 1.6), [12, 7]);
+      if (h.label) badge(h.label, h.x != null ? a[0] : a[0] + (b[0] - a[0]) * .3, h.x != null ? a[1] + 14 * Math.min(k, 1.6) : a[1] - 14 * Math.min(k, 1.6), '#3f245d', Math.min(k, 1.6));
+    }
     for (const group of extra.linies || []) {
       const pts = group.filter(key => actors[key]).map(key => from(actors[key])).sort((a, b) => a[1] - b[1]);
       if (pts.length > 1) { line(ctx, pts, '#ffffffaa', 8 * Math.min(k, 1.6)); line(ctx, pts, group[0][0] === 'A' ? '#164c84' : '#873b11', 3 * Math.min(k, 1.6), [10, 6]); }

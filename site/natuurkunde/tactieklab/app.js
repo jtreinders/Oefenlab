@@ -3,7 +3,7 @@ import {timeline} from '../../lo/sportbeeld.js';
 import {sports, formation, position, withScenario, rotate, positionOf, distance, routeScene, sceneAt, evidence} from './model.js';
 import {makeField} from './veld.js';
 import {modules, scenarios} from './inhoud.js';
-import {matchup, opties, shapes, zoneCounts, zoneZin, zoneOf, zoneLayout, rolnamen} from './opstellingen.js';
+import {matchup, opties, shapes, zoneCounts, zoneZin, zoneOf, zoneLayout, rolnamen, drukZetten, drukNiveaus, opstellingsfouten, vastePlekken} from './opstellingen.js';
 import {kaarten, drills, legenda} from './kaarten.js';
 import {vragen, rondes, bordVoor, beoordeel, husselen, correcteZones, correcteSpelers} from './vragen.js';
 
@@ -28,6 +28,20 @@ function zoneLijst(counts) {
 
 function rolAfkorting(roles) {
   return Object.fromEntries(Object.entries(roles).filter(([, r]) => rolnamen[r]));
+}
+
+// Tekst bij druk zetten (hockey): wie is het point, welke lijnen zijn dicht en welke is bewust open.
+function drukTekst(druk, niveau, toonPoint = true) {
+  if (!druk?.point) return '';
+  const nr = id => 'speler ' + id.slice(1);
+  return `<p class="tactiek-noot"><strong>${drukNiveaus[niveau].naam} door team A.</strong> De stippellijn is de grens waar de druk begint.${toonPoint ?
+    ` Point: ${nr(druk.point)} van A. Passlijnen dicht naar ${druk.dicht.map(nr).join(' en ')} van B. Bewust open: ${nr(druk.open)} van B, aan de forehandkant van A. Daar wachten ${druk.val.map(nr).join(' en ')} van A.` : ''}</p>`;
+}
+
+// Tekst bij volleybal: klopt de opstelling op het moment van de opslag?
+function foutTekst(fouten, team = 'A') {
+  return fouten.length ? `<p class="tactiek-noot"><strong>✗ Opstellingsfout bij team ${team}</strong> (als nu de opslag zou zijn). ${fouten.map(f => f.tekst).join(' ')}</p>` :
+    `<p class="tactiek-noot"><strong>✓ Team ${team} staat goed</strong> voor de opslag: geen opstellingsfout.</p>`;
 }
 
 function beschrijf(id, actors) {
@@ -71,14 +85,15 @@ function connect(viewer, measure, field) {
   const isMatch = () => current.scenario < 0;
 
   function base(extra) {
-    return {routes:{}, selected:'bal', drawing:false, recording:false, frames:[], duration:5, source:'edit', playTime:0, roles:{}, ...extra};
+    return {routes:{}, selected:'bal', drawing:false, recording:false, frames:[], duration:5, source:'edit', playTime:0, roles:{}, rot:{A:0, B:0}, druk:null, drukInfo:null, ...extra};
   }
-  function buildMatch(nameA, nameB) {
+  function buildMatch(nameA, nameB, druk = null) {
     const names = {A: opties(id, 'A'), B: opties(id, 'B')};
     const a = names.A.includes(nameA) ? nameA : names.A[id === 'voetbal' ? 1 : 0] ?? names.A[0];
     const b = names.B.includes(nameB) ? nameB : names.B.find(n => n !== a) || names.B[0];
-    const {actors, roles} = matchup(id, a, b);
-    return base({scenario:-1, layout:a, tegen:b, actors, roles});
+    let {actors, roles} = matchup(id, a, b), drukInfo = null;
+    if (id === 'hockey' && druk) ({actors} = drukInfo = drukZetten(actors, druk));
+    return base({scenario:-1, layout:a, tegen:b, actors, roles, druk: drukInfo ? druk : null, drukInfo});
   }
   function build(index, formationName) {
     if (index < 0) return buildMatch(formationName, current?.tegen);
@@ -104,6 +119,13 @@ function connect(viewer, measure, field) {
       linies: show.linies && isMatch() ? [...lijnen(id, current.layout, 'A', 'linies'), ...(id === 'basketbal' || id === 'handbal' ? [] : lijnen(id, current.tegen, 'B', 'linies'))] : [],
       rollen: id === 'volleybal' && show.rollen ? rolAfkorting(current.roles) : null
     };
+    const drukActief = id === 'hockey' && isMatch() && current.drukInfo && !previewing();
+    if (drukActief) {
+      extra.lijnen = [{x: current.drukInfo.grens / sport.length, label: drukNiveaus[current.druk].naam}];
+      extra.rollen = {[current.drukInfo.point]: 'point'};
+    }
+    const fouten = id === 'volleybal' && isMatch() ? {A: opstellingsfouten(actors, 'A', current.rot.A), B: opstellingsfouten(actors, 'B', current.rot.B)} : null;
+    if (fouten) extra.spelerMarks = Object.fromEntries([...fouten.A, ...fouten.B].flatMap(f => f.spelers).map(key => [key, 'fout']));
     field.draw(sport, id, actors, current.routes, current.selected, current.drawing, pass, extra);
     if (!announce) return;
     const p = actors[current.selected];
@@ -121,6 +143,8 @@ function connect(viewer, measure, field) {
     }
     const title = isMatch() ? `${current.layout} tegen ${current.tegen}` : scenario().name;
     metrics(measure, `${who} · ${title}`, values);
+    if (drukActief) measure.insertAdjacentHTML('beforeend', drukTekst(current.drukInfo, current.druk));
+    if (fouten) measure.insertAdjacentHTML('beforeend', foutTekst(fouten.A, 'A') + foutTekst(fouten.B, 'B'));
     if (show.zones) measure.insertAdjacentHTML('beforeend', `<p class="tactiek-noot"><strong>Overtal en ondertal voor team A</strong>${id === 'volleybal' ? ' (aanvallers van A tegen blokkers van B, aan het net)' : ' (keepers tellen niet mee)'}:</p>${zoneLijst(counts)}`);
     field.view.setAttribute('aria-label', `${modules.find(item => item.id === id).name}veld. ${who} op ${fmt(p.x)} meter vanaf links en ${fmt(p.y)} meter vanaf boven.`);
     if (focusReadout) focusReadout.textContent = `${who}: x ${fmt(p.x)} m, y ${fmt(p.y)} m`;
@@ -289,21 +313,37 @@ function connect(viewer, measure, field) {
     }));
     if (isMatch()) {
       root.append(selectField('Opstelling team A (blauw)', opties(id, 'A').map(n => [n, n]), current.layout, value => {
-        stateBySport[id] = current = buildMatch(value, current.tegen);
+        stateBySport[id] = current = buildMatch(value, current.tegen, current.druk);
         resetUI(`Team A speelt nu ${value}.`, 'Opstelling team A');
       }), selectField('Opstelling team B (oranje)', opties(id, 'B').map(n => [n, n]), current.tegen, value => {
-        stateBySport[id] = current = buildMatch(current.layout, value);
+        stateBySport[id] = current = buildMatch(current.layout, value, current.druk);
         resetUI(`Team B speelt nu ${value}.`, 'Opstelling team B');
       }));
       const card = document.createElement('details');
       card.className = 'card';
       card.open = true;
       card.innerHTML = `<summary>Onderzoek</summary><p>Elk vak toont het aantal spelers van A en B. <strong>+1</strong> betekent overtal voor A, <strong>−1</strong> ondertal.</p>
-        <ol><li>Kies voor team B een andere opstelling. Waar verandert overtal in ondertal?</li><li>Versleep een speler van A naar een vak met ondertal. Wat verandert er elders?</li>${id === 'volleybal' ? '<li>Roteer team A een paar keer. Wanneer heeft A maar twee aanvallers aan het net?</li>' : ''}</ol>
+        <ol><li>Kies voor team B een andere opstelling. Waar verandert overtal in ondertal?</li><li>Versleep een speler van A naar een vak met ondertal. Wat verandert er elders?</li>${id === 'volleybal' ? '<li>Roteer team A een paar keer. Wanneer heeft A maar twee aanvallers aan het net?</li><li>Versleep een speler van A. Wanneer krijg je een opstellingsfout?</li><li>Kies <strong>A naar vaste plekken</strong>. Waarom mag dat pas na de opslag?</li>' : ''}${id === 'hockey' ? '<li>Kies een vorm van druk. Wie wordt het point? Welke speler van B laat A bewust vrij?</li>' : ''}</ol>
+        ${id === 'hockey' ? `<div class="sport-actions tactiek-keuzes" role="group" aria-label="Druk zetten door team A">${[['', 'Geen druk'], ...Object.entries(drukNiveaus).map(([key, n]) => [key, n.naam])].map(([key, naam]) =>
+          `<button type="button" class="btn sec" data-druk="${key}" aria-pressed="${(current.druk || '') === key}">${naam}</button>`).join('')}</div>` : ''}
+        ${id === 'volleybal' ? '<button type="button" class="btn sec" id="vaste-plekken">A naar vaste plekken</button>' : ''}
         <button type="button" class="btn sec" id="scenario-herstel">Zet opstellingen terug</button>`;
       root.append(card);
+      card.querySelectorAll('[data-druk]').forEach(button => button.onclick = () => {
+        stateBySport[id] = current = buildMatch(current.layout, current.tegen, button.dataset.druk || null);
+        resetUI(current.druk ? `${drukNiveaus[current.druk].naam}: team A schuift naar de grens. Het point is speler ${current.drukInfo.point.slice(1)}.` : 'Geen druk: beide teams staan in hun opstelling.', button.textContent);
+      });
+      const vast = $('#vaste-plekken', card);
+      if (vast) vast.onclick = () => {
+        edit();
+        current.actors = vastePlekken(current.actors, current.roles, 'A', current.rot.A, current.layout);
+        updateButtons();
+        repaint();
+        const n = opstellingsfouten(current.actors, 'A', current.rot.A).length;
+        status(`Team A staat op de vaste plekken. Dat mag pas na de opslag: vóór de opslag ${n ? `geeft dit ${n} ${n === 1 ? 'opstellingsfout' : 'opstellingsfouten'}` : 'is het hier toevallig ook goed'}.`);
+      };
       $('#scenario-herstel').onclick = () => {
-        stateBySport[id] = current = buildMatch(current.layout, current.tegen);
+        stateBySport[id] = current = buildMatch(current.layout, current.tegen, current.druk);
         resetUI('Opstellingen teruggezet.', 'Zet opstellingen terug');
       };
     } else {
@@ -377,10 +417,12 @@ function connect(viewer, measure, field) {
     if (id === 'volleybal') for (const [button, team] of [['#rotatie','A'],['#rotatie-b','B']]) $(button).onclick = () => {
       edit();
       current.actors = rotate(current.actors, team);
+      current.rot[team] = (current.rot[team] + 1) % 6;
       // De rol hoort bij de speler en schuift dus mee; alleen de plek verandert.
       for (const key of Object.keys(current.routes)) if (key.startsWith(team)) current.routes[key][0] = current.actors[key];
       if (current.recording) addFrame(1);
-      status('Team ' + team + ' is één positie doorgeschoven.');
+      const n = isMatch() ? opstellingsfouten(current.actors, team, current.rot[team]).length : 0;
+      status('Team ' + team + ' is één positie doorgeschoven.' + (isMatch() ? n ? ` Let op: ${n} ${n === 1 ? 'opstellingsfout' : 'opstellingsfouten'}.` : ' Geen opstellingsfout.' : ''));
       updateButtons();
       repaint();
     };
@@ -528,13 +570,21 @@ function start() {
     automatic = null;
   }
 
-  function bordExtra(bord, actors, roles) {
-    const id = module.id;
-    const extra = {pijlen: bord.pijlen || [], nadruk: bord.nadruk || []};
+  function bordExtra(bord, actors, roles, druk = null, toonPoint = !!bord.toonPoint, id = module.id) {
+    const extra = {pijlen: bord.pijlen || [], nadruk: [...(bord.nadruk || [])], lijnen: [...(bord.lijnen || [])]};
     if (bord.zones) extra.zones = {counts: zoneCounts(id, actors, roles)};
     if (bord.linies && bord.A) extra.linies = lijnen(id, bord.A, 'A', 'linies');
     if (bord.driehoeken && bord.A) extra.driehoeken = lijnen(id, bord.A, 'A', 'driehoeken');
     if (bord.rollen) extra.rollen = rolAfkorting(roles);
+    if (druk?.grens != null) extra.lijnen.push({x: druk.grens / sports[id].length, label: drukNiveaus[bord.druk].naam});
+    if (druk?.point && toonPoint) {
+      extra.rollen = {...(extra.rollen || {}), [druk.point]: 'point'};
+      extra.nadruk.push(druk.point);
+    }
+    if (bord.fouten && id === 'volleybal') {
+      extra.fouten = opstellingsfouten(actors, 'A', bord.rotA || 0);
+      extra.spelerMarks = Object.fromEntries(extra.fouten.flatMap(f => f.spelers).map(key => [key, 'fout']));
+    }
     return extra;
   }
 
@@ -553,14 +603,14 @@ function start() {
       measure.insertAdjacentHTML('beforeend', `<p class="tactiek-noot">Schets: blauw = aanvallers, oranje = verdedigers, grijs = kaatsers of neutrale spelers, groen = keeper. Wit = doel.</p>`);
       return;
     }
-    const {actors, roles} = bordVoor(module.id, stap.bord);
-    const extra = bordExtra(stap.bord, actors, roles);
+    const {actors, roles, druk} = bordVoor(module.id, stap.bord);
+    const extra = bordExtra(stap.bord, actors, roles, druk);
     field.draw(sport, module.id, actors, {}, null, false, null, extra);
     const titel = [stap.bord.A && `team A ${stap.bord.A}`, stap.bord.B && `team B ${stap.bord.B}`].filter(Boolean).join(', ');
     field.view.setAttribute('aria-label', `Opstellingskaart ${module.name}: ${titel}.`);
     srText.textContent = beschrijf(module.id, actors);
     metrics(measure, `${kaart.naam} · ${stap.titel}`);
-    measure.insertAdjacentHTML('beforeend', `<p class="tactiek-noot">${legenda}</p>${extra.zones ? zoneLijst(extra.zones.counts) : ''}`);
+    measure.insertAdjacentHTML('beforeend', `<p class="tactiek-noot">${legenda}</p>${druk ? drukTekst(druk, stap.bord.druk, !!stap.bord.toonPoint) : ''}${extra.fouten ? foutTekst(extra.fouten) : ''}${extra.zones ? zoneLijst(extra.zones.counts) : ''}`);
   }
 
   function renderExplanation(focus) {
@@ -648,8 +698,8 @@ function start() {
 
   function loadQuestion() {
     const q = round.items[round.i];
-    const {actors, roles} = bordVoor(round.sport, q.bord);
-    Object.assign(round, {q, actors, roles, start:structuredClone(actors), picked:null, missed:false, solved:false, feedback:'', kind:'', hint:false,
+    const {actors, roles, druk} = bordVoor(round.sport, q.bord);
+    Object.assign(round, {q, actors, roles, druk, start:structuredClone(actors), picked:null, missed:false, solved:false, feedback:'', kind:'', hint:false,
       order: q.type === 'kies' ? husselen(q.opties.length) : null, drag:null, zoneMark:null});
   }
 
@@ -665,19 +715,20 @@ function start() {
       return;
     }
     const q = round.q;
-    const extra = {pijlen: q.bord.pijlen || []};
+    const extra = bordExtra(q.bord, round.actors, round.roles, round.druk, round.solved, round.sport);
+    delete extra.zones;
+    if (q.type !== 'kies' || !q.bord.fouten || !round.solved) { delete extra.fouten; delete extra.spelerMarks; }
     const needsZones = q.type === 'zone' || q.type === 'sleep' || q.bord.zones;
     if (needsZones) extra.zones = {namen: hulp === 0 && q.type !== 'kies', counts: (q.bord.zones || round.solved) ? zoneCounts(round.sport, round.actors, round.roles) : null};
     if (hulp === 0 && q.bord.A && (q.type === 'kies' || q.type === 'speler') && ['voetbal', 'hockey'].includes(round.sport)) extra.linies = lijnen(round.sport, q.bord.A, 'A', 'linies');
-    if (q.bord.rollen) extra.rollen = rolAfkorting(round.roles);
     if (q.type === 'zone' && round.picked != null) extra.zoneMarks = {[round.picked]: round.solved ? 'goed' : round.kind === 'bad' ? 'fout' : 'keuze'};
     if (q.type === 'speler' && round.picked) extra.spelerMarks = {[round.picked]: round.solved ? 'goed' : round.kind === 'bad' ? 'fout' : 'keuze'};
-    if (q.type === 'sleep') extra.nadruk = [q.speler];
+    if (q.type === 'sleep') extra.nadruk = [...extra.nadruk, q.speler];
     field.draw(sport, round.sport, round.actors, {}, q.type === 'speler' ? round.picked : null, false, null, extra);
     field.view.setAttribute('aria-label', `Speelbord bij vraag ${round.i + 1}.`);
     srText.textContent = beschrijf(round.sport, round.actors);
     metrics(measure, `Oefenen · ${module.name} · ronde ${round.ronde}`);
-    measure.insertAdjacentHTML('beforeend', `<p class="tactiek-noot">Blauw = team A, oranje = team B.${needsZones ? ' De stippellijnen verdelen het veld in vakken.' : ''}</p>${extra.zones?.counts ? zoneLijst(extra.zones.counts) : ''}`);
+    measure.insertAdjacentHTML('beforeend', `<p class="tactiek-noot">Blauw = team A, oranje = team B.${needsZones ? ' De stippellijnen verdelen het veld in vakken.' : ''}</p>${round.druk ? drukTekst(round.druk, q.bord.druk, round.solved) : ''}${extra.fouten ? foutTekst(extra.fouten) : ''}${extra.zones?.counts ? zoneLijst(extra.zones.counts) : ''}`);
   }
 
   function renderPractice() {
@@ -823,7 +874,7 @@ function start() {
       return;
     }
     const answer = q.type === 'sleep' ? null : round.picked;
-    const result = beoordeel(round.sport, q, answer, round.actors, round.roles);
+    const result = beoordeel(round.sport, q, answer, round.actors, round.roles, {druk: round.druk});
     if (result.goed) {
       round.solved = true;
       if (!round.missed) { round.correct++; round.streak++; } else round.streak = 0;
@@ -900,9 +951,11 @@ function start() {
 }
 
 const docent = `
-  <p><strong>Doel.</strong> Leerlingen leren de gedachte achter een opstelling: waarom je hem kiest, sterke en zwakke kanten, welke tactiek eruit volgt en hoe je dat traint. Voetbal (4-4-2, 4-3-3, 3-5-2) is volledig uitgewerkt met de KNVB-teamfuncties aanvallen, verdedigen en omschakelen. Basketbal, volleybal, hockey en handbal hebben een korte versie met één of twee kernideeën per opstelling.</p>
+  <p><strong>Doel.</strong> Leerlingen leren de gedachte achter een opstelling: waarom je hem kiest, sterke en zwakke kanten, welke tactiek eruit volgt en hoe je dat traint. Volledig uitgewerkt zijn voetbal (4-4-2, 4-3-3, 3-5-2, met de KNVB-teamfuncties), hockey (K-1-3-3-3, K-3-1-3-3, K-3-4-3, K-1-3-4-2, plus de kaarten <em>Druk zetten naar de forehand</em> en <em>Uitverdedigen met drie</em>), volleybal (5-1, 6-2, 4-2, rotatie, opstellingsfout en verdedigingszones) en basketbal (5 buiten, 4 buiten 1 binnen, mandekking, 2-3 zone en helpverdediging). Handbal heeft nog een korte versie.</p>
   <p><strong>Leerdoelen.</strong> Vmbo LO1/K/4 Spel (doelspelen en terugslagspelen, regelende taken). Havo/vwo BSM B1 Spelen en C2 begeleider/coach. Conceptkerndoel 43A beweegthema's doelspelen en wegspelen (SLO 2025, nog niet vastgesteld).</p>
   <p><strong>Overtal per zone.</strong> Het veld is verdeeld in vakken: voetbal en hockey 3 × 3 (lengte en breedte in drieën); basketbal en handbal alleen de aanvalshelft (basketbal: links, midden, rechts en binnen 4,9 m van de ring; handbal: links, midden, rechts, binnen of buiten 9 m van het doel); volleybal drie stroken aan het net. Het lab telt veldspelers per vak; keepers tellen niet mee. Bij volleybal telt het aanvallers van A (zonder spelverdeler) tegen blokkers van B aan het net. Dit is een vereenvoudiging: in een echte wedstrijd verschuift alles met de bal. De opstellingen staan in een "middenblok": beide teams compact rond het midden.</p>
+  <p><strong>Druk zetten (hockey).</strong> Team A zet druk op team B. De grens ligt bij volle druk 20 m voor de achterlijn van B, bij ¾-druk halverwege de 23-meterlijn en de middenlijn en bij halve druk op de middenlijn. Het model schuift het blok van A naar die grens, maakt het iets compacter en verschuift het naar de forehandkant (voor A rechts, onder in beeld). De speler van A die het dichtst bij de bal komt, wordt het point; twee spelers zetten de passlijnen naar de middenkant dicht; de dichtstbijzijnde ontvanger aan de forehandkant blijft bewust open, met twee spelers van A in de buurt (de val). Dit is een schematische weergave, geen exacte uitwerking van één bron.</p>
+  <p><strong>Opstellingsfout (volleybal).</strong> Het lab controleert de opstelling op het moment van de opslag volgens de FIVB-regels: elke voorspeler dichter bij het net dan de achterspeler achter hem (4–5, 3–6, 2–1) en in elke rij de goede volgorde van links naar rechts. In Vrij proberen geldt team A als ontvangend team (de opslaggever telt bij de serverende ploeg niet mee). <em>A naar vaste plekken</em> laat zien waar spelers na de opslag naartoe gaan; vóór de opslag geeft dat meestal een fout.</p>
   <p><strong>Modelgrenzen tactiekbord.</strong> Veldmaten in meter. Afstand tot druk is de afstand van de speler bij de bal tot de dichtstbijzijnde tegenstander; de dichtstbijzijnde speler geldt als balbezitter. Ruimte langs pass is de kortste afstand van een tegenstander tot het rechte lijnstuk naar de geselecteerde medespeler. Dat zegt niets over interceptietijd. Het bord past geen spelregels toe en rekent geen botsingen, balhoogte of automatische reacties. Routes duren samen vijf seconden; opnames verbinden posities lineair.</p>
   <p><strong>Oefenen.</strong> Drie rondes per sport (herkennen, overtal en ruimte, tactiek kiezen), ${Object.values(vragen).map(list => list.length).join(', ')} vragen voor voetbal, basketbal, volleybal, hockey en handbal. Zone- en sleepvragen worden door het model nagekeken, dus de feedback noemt de echte telling. De hulp past zich aan: twee keer achter elkaar goed geeft minder hulp, een fout geeft meer hulp. Voortgang staat alleen in deze browser (localStorage).</p>
   <p><strong>Bronnen en eerlijkheid.</strong> Alle teksten en schetsen zijn eigen formulering; er is niets letterlijk overgenomen.</p>
@@ -913,9 +966,18 @@ const docent = `
     <li><a href="https://www.knvb.nl/content/115a-3-tegen-3-met-2-kaatsers-positiespel">KNVB · Oefenvorm 3 tegen 3 met 2 kaatsers (positiespel)</a>; de vorm in het lab is in eigen woorden en met andere getallen beschreven.</li>
     <li>Bradley, P.S. e.a. (2011). The effect of playing formation on high-intensity running and technical profiles in English FA Premier League soccer matches. <em>Journal of Sports Sciences</em>, 29(8), 821–830. <a href="https://read.qxmd.com/read/21512949/the-effect-of-playing-formation-on-high-intensity-running-and-technical-profiles-in-english-fa-premier-league-soccer-matches">samenvatting</a>.</li>
     <li>Rondo: een algemeen bekende trainingsvorm. Ik vond geen openbare KNVB-pagina die de rondo als zodanig beschrijft; de beschrijving is daarom algemeen gehouden.</li>
-    <li>Basketbal: <a href="https://www.basketball.nl/documents/80/ReaderLesgevenBT3_versie220911.pdf">NBB · Reader Lesgeven BT3</a> behandelt mandekking, screens en give-and-go, maar niet de 2-3 zone. Voor de 2-3 zone (sterk bij de basket, zwak in hoeken en op vleugels) is gebruikgemaakt van <a href="https://www.breakthroughbasketball.com/defense/2-3zone">Breakthrough Basketball · 2-3 zone</a>, een trainerswebsite en geen bondsbron.</li>
-    <li>Volleybal: <a href="https://www.fivb.com/volleyball/the-game/official-volleyball-rules/">FIVB · spelregels</a> (posities, rotatie, achterspelers mogen niet blokkeren of vóór de aanvalslijn boven de netrand aanvallen). Systemen 5-1 en 4-2: <a href="https://www.fivb.com/wp-content/uploads/2024/03/FIVB_Coach_Manual_EN.pdf">FIVB Coach Manual</a> en Klein Lankhorst, LO Magazine okt. 2023 (KVLO). Een Nevobo-bron over spelsystemen vond ik niet.</li>
-    <li>Hockey: de KNHB heeft geen openbare bron over opstellingen die ik kon gebruiken. De hockeyteksten volgen hetzelfde linie-denken als voetbal en zijn bewust kort gehouden.</li>
+    <li>Hockey: <em>SAHA Level 1 Coaching Manual</em> (South African Hockey Association, ontwikkeld met de KNHB), deel 3 Game concepts: opstellingen K-1-3-3-3, K-3-1-3-3, K-3-4-3 en K-1-3-4-2 met voor- en nadelen, middenveldvormen, taken per positie met en zonder bal, begrippen bij verdedigen, volle, ¾- en halve druk met het point, en uitverdedigen onder druk. Aangeleverd door de docent; niet openbaar gelinkt.</li>
+    <li>Hockey: Hockeywerkt (We Are Hockey), <em>C-B-A training 9: Hoge druk op de forehand</em>. Opbouw van storen op de forehandkant en de taken van de drie drukzetters. De oefenvorm in het lab is een eigen variant. Aangeleverd door de docent.</li>
+    <li>Hockey: TheHockeySite, trainingsplan <em>Outletting with a back 3</em> (game line, passtechnieken en een partijvorm tegen verschillende vormen van druk). De beschrijving van de game line en de oefenvormen zijn in eigen woorden. Aangeleverd door de docent.</li>
+    <li>Volleybal: <em>Het 5-1 systeem</em> (clubdocument over positiespel, auteur niet vermeld): 5-1 naast 6-2 en 4-2, rotaties, vaste plekken na de opslag en opstellingsfouten. Aangeleverd door de docent.</li>
+    <li>Volleybal: Volley Vlaanderen, <em>Spelverdeling – de technische lijn omgezet in concrete oefenstof</em> (clinic bovenbouw 2018-2019): aanvalstempo's (hoog ongeveer 1,6 s, half 1,2 s, eerste tempo 0,5 s), spreiding en overload, inlopen van de spelverdeler. Aangeleverd door de docent.</li>
+    <li>Volleybal: technische lijn <em>Verdediging</em> (leerplandoelen; uitgever staat niet op het document, vermoedelijk Volley Vlaanderen): zones van lijn-, diagonaal- en middenverdediger, vrije blokker, tipballen en blokopties. Aangeleverd door de docent.</li>
+    <li>Volleybal: <a href="https://www.fivb.com/volleyball/the-game/official-volleyball-rules/">FIVB · spelregels</a> (posities, rotatie, opstellingsfout op het moment van de opslag, achterspelers mogen niet blokkeren of vóór de aanvalslijn boven de netrand aanvallen).</li>
+    <li>Basketbal: <em>De 5-out offense</em> (Nederlandstalig trainersdocument, auteur niet vermeld): vijf vaste plekken, pass en snijd, plek vullen, backdoor, de penetratiehoek, opspotten en de rebound-organisatie met safety. Aangeleverd door de docent.</li>
+    <li>Basketbal: WABC/FIBA, <em>Coaches Manual Level 1</em>, hoofdstukken Defensive tactics and strategies (mandekking, passes van de bal, ontzeggen en open houding, bewegen bij de pass, helplijn, helpen en herstellen, de helper helpen, waarom zone onder 15 jaar wordt afgeraden) en Offensive tactics (spacing, pass and cut, 5 out). Aangeleverd door de docent.</li>
+    <li>Basketbal: Vlaamse Basketballiga, <em>Basketbal: oefeningen en spelvormen voor kinderen tot 12 jaar</em> (2012, preview). Bekeken; de preview bevat vooral balvaardigheid en geen tactiek, dus er is niets uit overgenomen.</li>
+    <li>Basketbal: <a href="https://www.basketball.nl/documents/80/ReaderLesgevenBT3_versie220911.pdf">NBB · Reader Lesgeven BT3</a> (mandekking, screens, give-and-go).</li>
+    <li>Basketbal 2-3 zone (sterk bij de basket, zwak in hoeken en op vleugels): ook <a href="https://www.breakthroughbasketball.com/defense/2-3zone">Breakthrough Basketball · 2-3 zone</a>, een trainerswebsite.</li>
     <li>Handbal: verdedigingssystemen 6-0, 5-1 en 3-2-1 volgens <a href="https://de.wikibooks.org/wiki/Handball_%E2%80%93_Taktik_f%C3%BCr_Jugendliche:_Die_Systeme">Wikibooks · Handball – Taktik für Jugendliche</a> en de oefenvorm overgeven-overnemen (<a href="https://www.sportplan.net/drills/Handball/nl/548-6-0-dekking/overgeven-overnemen-611.jsp">Sportplan</a>). Een NHV-bron vond ik niet; dit is geen bondsbron.</li>
     <li>Veldmaten: <a href="https://www.theifab.com/laws/latest/the-field-of-play/">IFAB</a>, <a href="https://www.fiba.basketball/en/landing/official-basketball-rules">FIBA</a>, <a href="https://www.fih.hockey/about-fih/official-documents">FIH</a>, <a href="https://www.ihf.info/regulations-documents/361">IHF</a>.</li>
   </ul>
