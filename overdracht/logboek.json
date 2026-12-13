@@ -6730,5 +6730,25 @@
       "natuurkunde/schaallab/werkvormen.js",
       "techniek/machines/app.js"
     ]
+  },
+  {
+    "id": "techniek-oefenen-op-het-model",
+    "publicatiedatum": null,
+    "titel": "Techniek: oefenen op de tekening van de machine",
+    "omschrijving": "Oefenen bij Pompen, Turbines en centrales, Perslucht en pneumatiek, Draaien en frezen, Gieten en 3D-printen en Productielijn is vernieuwd. Je wijst onderdelen aan in de tekening, voorspelt wat er gebeurt, stelt een machine in en rekent in stappen. De vragen zijn steeds anders en de hulp past zich aan.",
+    "vak": "techniek",
+    "lab": null,
+    "onderdeel": "Oefenen op het model",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1463
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/oefenen/motor.js",
+      "techniek/oefenen/oefenen.js"
+    ]
   }
 ]
