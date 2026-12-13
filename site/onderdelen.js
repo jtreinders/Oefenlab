@@ -133,7 +133,9 @@ window.VAKKEN = [
     { id: "werkwoordspelling", naam: "Werkwoordspelling", icoon: "boek" },
     { id: "spelling", naam: "Spelling", icoon: "boek" },
     { id: "formuleren", naam: "Formuleren", icoon: "boek" },
-    { id: "stijl", naam: "Woorden en stijl", icoon: "boek" }
+    { id: "stijl", naam: "Woorden en stijl", icoon: "boek" },
+    { id: "spreken", naam: "Spreken en luisteren", icoon: "boek" },
+    { id: "nt2", naam: "Nederlands als tweede taal", icoon: "boek" }
   ]},
   { id: "engels", naam: "Engels", kleur: "#be185d", onderwerpen: [
     { id: "grammatica", naam: "Grammatica", icoon: "boek" },
@@ -442,6 +444,28 @@ window.ONDERDELEN = [
     tekst: "Vind echte teksten, van reclameaffiches tot verhalen en recepten. Zoek op tekstdoel.", zoektekst: "Vind echte teksten, van reclameaffiches tot verhalen en recepten. Zoek op tekstdoel en vergelijk oude kinderboekfragmenten met een versie in modern Nederlands.",
     plaatje: "img/tekstenbank.jpg",
     bestand: "nederlands/tekstenbank/index.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "nt2",
+    titel: "Nederlands leren (NT2)", soort: "Lab", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Leer Nederlands van pre-A1 tot B1: letters, klanken, woorden en zinnen, met Arabische steun.", zoektekst: "Nederlands als tweede taal voor nieuwkomers, van pre-A1 tot B1 in veertien lessen: het alfabet, klinkers, woorden, lidwoorden, werkwoorden, zinsbouw, schooltaal en luisteren. Met voorbeeldaudio en uitleg in het Arabisch.",
+    plaatje: "img/nt2.jpg",
+    bestand: "nederlands/taallabs/nt2/index.html"
+  },
+  {
+    vak: "nederlands", onderwerp: "spreken",
+    titel: "Gesprekken voeren", soort: "Lab", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Reageer in korte gesprekken, zoals in een winkel of bij de dokter. Ook voor Engels, Duits en Frans.", zoektekst: "Oefen gesprekken voeren in twaalf situaties van A1 tot B1, zoals in een restaurant, bij een loket of bij de dokter. Kies een reactie of schrijf je eigen antwoord. In het Nederlands, Engels, Duits en Frans.",
+    plaatje: "img/gesprek.jpg",
+    bestand: "nederlands/taallabs/gesprek/index.html"
+  },
+  {
+    vak: "nederlands", onderwerp: "spreken",
+    titel: "Uitspraak", soort: "Lab", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Hoor en zie hoe je klanken, klemtoon en zinsritme maakt. Neem jezelf op en luister terug.", zoektekst: "Oefen uitspraak met minimale paren, klemtoon, intonatie en zinsritme in het Nederlands, Engels, Duits en Frans. Een doorsnede van de mond laat zien hoe je een klank maakt. Neem jezelf op; de opname blijft op je eigen apparaat.",
+    plaatje: "img/uitspraak.jpg",
+    bestand: "nederlands/taallabs/uitspraak/index.html"
   },
 
   {
