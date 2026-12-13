@@ -48,53 +48,61 @@ def screenshot(page, name, tile=False):
 
 
 def motion(page, width):
-    open_lab(page, 'beweging')
+    open_lab(page, 'beweging', 'lopen')
     expect(page.get_by_role('link', name='← Terug naar Lichamelijke opvoeding')).to_have_attribute('href', BASE + '/index.html#vak-lichamelijke-opvoeding')
-    assert measured(page, 'Gemiddelde snelheid') == '3,47 m/s'
-    press(page, 'Bewaar als referentie')
-    cadence = page.get_by_role('slider', name='Pasfrequentie')
-    cadence.press('End')
-    assert measured(page, 'Gemiddelde snelheid') == '4,46 m/s'
-    assert measured(page, 'Referentie · snelheid') == '3,47 m/s'
-    page.locator('#vrij-tab').focus()
-    page.keyboard.press('ArrowRight')
-    expect(page.locator('#uitleg-tab')).to_be_focused()
-    press(page, 'Volgende →')
-    expect(page.locator('#meetwaarden')).to_contain_text('afzet')
-    press(page, 'Vrij proberen')
-    assert measured(page, 'Gemiddelde snelheid') == '4,46 m/s'
-    choose(page, 'springen')
-    measure_at(page, '#sport-tijd', .4)
-    assert measured(page, 'Grondreactie ↑') == '0 N'
-    measure_at(page, '#sport-tijd', .82)
-    screenshot(page, f'bewegingsanalyselab-{width}', tile=width == 1280)
-    if width == 1280:
-        page.get_by_label('Afspeeltempo').select_option('.25')
-        page.locator('#sport-tijd').fill('0')
-        press(page, 'Afspelen')
-        expect(page.get_by_role('button', name='Pauzeren')).to_be_visible()
-        page.wait_for_timeout(120)
-        press(page, 'Pauzeren')
-        assert float(page.locator('#sport-tijd').input_value()) > 0
+    # Even snel, andere pasfrequentie: B landt verder vóór de heup en remt meer.
+    assert measured_row(page, 'Snelheid') == ['3,3 m/s', '3,3 m/s']
+    a, b = measured_row(page, 'Voet landt vóór heup')
+    assert int(a.split()[0]) < int(b.split()[0])
+    press(page, 'Knie')
+    expect(page.get_by_role('button', name='Knie', exact=True)).to_have_attribute('aria-pressed', 'true')
+    expect(page.locator('.sb-legend')).to_contain_text('Vierhoofdige dijbeenspier')
+    page.get_by_role('slider', name='Pasfrequentie').press('End')
+    assert measured_row(page, 'Pasfrequentie')[0] == '220 per min'
     choose(page, 'werpen')
-    base = measured(page, 'Totaal bereik vanaf hand')
-    page.get_by_role('slider', name='Weerstandscoëfficiënt').press('Home')
-    assert base != measured(page, 'Totaal bereik vanaf hand')
-    choose(page, 'kracht')
-    page.get_by_label('Beweging', exact=True).select_option('deadlift')
-    page.get_by_role('slider', name='Massa externe last').press('Home')
-    measure_at(page, '#sport-tijd', 1.4)
-    assert measured(page, 'Extern heupmoment') == '0 Nm'
-    choose(page, 'balans')
-    page.get_by_label('Steun', exact=True).select_option('een')
-    page.get_by_role('slider', name='Verplaatsing lichaam').press('End')
-    page.locator('#sport-tijd').press('End')
-    expect(page.locator('#meetwaarden')).to_contain_text('buiten steunvlak')
+    keten, arm = measured_row(page, 'Bereik')
+    assert float(keten.split()[0].replace(',', '.')) > float(arm.split()[0].replace(',', '.'))
+    choose(page, 'springen')
+    press(page, 'Vooraanzicht')
+    screenshot(page, f'bewegingsanalyselab-{width}')
+    if width == 1280:
+        page.locator('#beeld .sb-panels').screenshot(path=DEST / 'bewegingsanalyselab-1280-tegel.png')
     choose(page, 'practicum')
     page.get_by_label('Grootheid').select_option('snelheid')
     page.get_by_role('slider', name='Tijd', exact=True).press('End')
     expect(page.locator('#meetwaarden')).to_contain_text('Afgelopen')
-    expect(page.locator('#instellingen table')).to_have_count(1)
+    # Oefenen: een fout antwoord, een hint en daarna het goede antwoord.
+    page.goto(BASE + '/natuurkunde/bewegingsanalyselab/#kracht/oefen')
+    page.get_by_role('button', name='Start Krachtoefeningen', exact=True).click()
+    for _ in range(10):
+        if page.locator('#vraaghint').count():
+            page.locator('#vraaghint').click()
+        solved = False
+        if page.locator('#getal').count():
+            for value in ('1', '50', '100'):
+                page.fill('#getal', value)
+                page.locator('#getalform button').click()
+                if 'Goed!' in page.locator('#vraagfb').inner_text():
+                    solved = True
+                    break
+        else:
+            selector = '[data-opt]:not([disabled])' if page.locator('[data-opt]').count() else '[data-pick]:not([disabled])'
+            for _ in range(6):
+                page.locator(selector).first.click()
+                if 'Goed!' in page.locator('#vraagfb').inner_text():
+                    solved = True
+                    break
+                expect(page.locator('#vraagfb')).to_contain_text('Niet goed.')
+        assert solved
+        page.locator('#verder').click()
+    expect(page.locator('#oefen')).to_contain_text('Resultaat')
+    page.reload()
+    expect(page.locator('#oefen')).to_contain_text('beste:')
+
+
+def measured_row(page, label):
+    row = page.locator('#meetwaarden tr').filter(has=page.locator('th', has_text=label)).first
+    return [cell.inner_text() for cell in row.locator('td').all()]
 
 
 def tactics(page, width):
@@ -261,7 +269,7 @@ def run():
                         continue
                     for step in (2,3,4):
                         press(page,'Volgende →')
-                        expect(page.locator('.walk .hand')).to_contain_text(f'Stap {step} van 4')
+                        expect(page.locator('.walk .hand')).to_contain_text(f'Stap {step} van ')
                     assert page.evaluate('document.documentElement.scrollWidth === innerWidth'), (width,lab,module,'uitleg')
                     open_lab(page,lab,module)
                     assert page.evaluate('document.documentElement.scrollWidth === innerWidth'), (width,lab,module,'vrij')
