@@ -1,118 +1,55 @@
 route,bestand of DOM-id,soort,advies,motivering
+/aardrijkskunde/bevolkingslab/index.html,"Bevolkingspiramide 2025, inwoners, mannen links en vrouwen rechts",DOM • svg,verbeteren,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
+/aardrijkskunde/bevolkingslab/index.html,"Bevolkingsstromen, modeljaar 2025",DOM • svg,verbeteren,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
+/aardrijkskunde/bevolkingslab/index.html,"Leeftijdsopbouw, modeljaar 2025",DOM • svg,verbeteren,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
+/aardrijkskunde/bevolkingslab/index.html,"Totale bevolking, modeljaar 2025",DOM • svg,verbeteren,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
+/aardrijkskunde/bevolkingslab/index.html,site/img/bevolkingslab.jpg,catalogusafbeelding,behouden,Controleer de 2:1-uitsnede en aansluiting op de kenmerkende leerlinghandeling.
+/aardrijkskunde/bevolkingslab/index.html,zonder herkenbaar id,DOM • svg,verbeteren,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
 /aardrijkskunde/platentektonieklab/index.html,doorsnede,DOM • svg,verbeteren,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
 /aardrijkskunde/platentektonieklab/index.html,kaart,DOM • svg,verbeteren,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
 /aardrijkskunde/platentektonieklab/index.html,site/aardrijkskunde/platentektonieklab/beeld.mjs,programmatisch beeld,verbeteren,"Behoud actuele parameters en dynamische gegevens. Beoordeel labels, schaal en herkenbaarheid."
 /aardrijkskunde/platentektonieklab/index.html,site/aardrijkskunde/platentektonieklab/kaartdata.mjs,programmatisch beeld,verbeteren,"Behoud actuele parameters en dynamische gegevens. Beoordeel labels, schaal en herkenbaarheid."
 /aardrijkskunde/platentektonieklab/index.html,site/aardrijkskunde/platentektonieklab/tegel.jpg,vast beeld of modelbestand,behouden in K0,"Controleer functie, leesbaarheid, herkomst en licentie per toepassing."
+/aardrijkskunde/platentektonieklab/index.html,site/img/platentektonieklab.jpg,catalogusafbeelding,behouden,Controleer de 2:1-uitsnede en aansluiting op de kenmerkende leerlinghandeling.
 /aardrijkskunde/waterbouwlab/index.html,doorsnede,DOM • svg,verbeteren,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
 /aardrijkskunde/waterbouwlab/index.html,site/aardrijkskunde/waterbouwlab/beeld.mjs,programmatisch beeld,verbeteren,"Behoud actuele parameters en dynamische gegevens. Beoordeel labels, schaal en herkenbaarheid."
 /aardrijkskunde/waterbouwlab/index.html,site/aardrijkskunde/waterbouwlab/tegel.jpg,vast beeld of modelbestand,behouden in K0,"Controleer functie, leesbaarheid, herkomst en licentie per toepassing."
+/aardrijkskunde/waterbouwlab/index.html,site/img/waterbouwlab.jpg,catalogusafbeelding,behouden,Controleer de 2:1-uitsnede en aansluiting op de kenmerkende leerlinghandeling.
+/aardrijkskunde/weerlab/index.html,landschap,DOM • svg,verbeteren,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
+/aardrijkskunde/weerlab/index.html,site/img/weerlab.jpg,catalogusafbeelding,behouden,Controleer de 2:1-uitsnede en aansluiting op de kenmerkende leerlinghandeling.
+/aardrijkskunde/weerlab/wereld.html,Interactieve wereldkaart. Pijltjes verplaatsen; plus en min zoomen; Home toont de hele wereld.,DOM • svg,verbeteren,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
+/aardrijkskunde/wereldcijferslab/index.html,Bevolking Nederland van 2016 tot 2025,DOM • svg,verbeteren,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
+/aardrijkskunde/wereldcijferslab/index.html,site/img/wereldcijferslab.jpg,catalogusafbeelding,behouden,Controleer de 2:1-uitsnede en aansluiting op de kenmerkende leerlinghandeling.
 /biologie/ademhaling/ademhalingslab.html,"Het ademhalingsstelsel. Bovenaan het hoofd van opzij, met de neusholte, de mondholte en de keelholte. Daaronder de luchtpijp. In de borst splitst de luchtpijp zich in twee bronchiën, die zich vertakken in de twee longen. Rechtsboven een vergroting van de longblaasjes met haarvaten. Onder de longen ligt het middenrif. Over de longen liggen de ribben met de tussenribspieren.",DOM • svg,verbeteren,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
+/biologie/ademhaling/ademhalingslab.html,site/img/ademhalingslab.jpg,catalogusafbeelding,behouden,Controleer de 2:1-uitsnede en aansluiting op de kenmerkende leerlinghandeling.
 /biologie/cellen/cellenlab.html,Tekening van een plantencel. Klik op een onderdeel.,DOM • svg,verbeteren,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
+/biologie/cellen/cellenlab.html,site/img/cellenlab.jpg,catalogusafbeelding,behouden,Controleer de 2:1-uitsnede en aansluiting op de kenmerkende leerlinghandeling.
+/biologie/fotosynthese/fotosyntheselab.html,site/img/fotosyntheselab.jpg,catalogusafbeelding,behouden,Controleer de 2:1-uitsnede en aansluiting op de kenmerkende leerlinghandeling.
 /biologie/osmose/osmoselab.html,site/biologie/osmose/plasmolyse.webp,vast beeld of modelbestand,behouden in K0,"Controleer functie, leesbaarheid, herkomst en licentie per toepassing."
+/biologie/osmose/osmoselab.html,site/img/osmoselab.jpg,catalogusafbeelding,behouden,Controleer de 2:1-uitsnede en aansluiting op de kenmerkende leerlinghandeling.
 /biologie/trainingslab/index.html,site/biologie/trainingslab/tegel.jpg,vast beeld of modelbestand,behouden in K0,"Controleer functie, leesbaarheid, herkomst en licentie per toepassing."
+/biologie/trainingslab/index.html,site/img/trainingslab.jpg,catalogusafbeelding,behouden,Controleer de 2:1-uitsnede en aansluiting op de kenmerkende leerlinghandeling.
 /biologie/voortplanting/voortplantingslab.html,"Vrouwelijke voortplantingsorganen, van voren gezien, in doorsnede.",DOM • svg,verbeteren,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
 /biologie/voortplanting/voortplantingslab.html,site/biologie/voortplanting/vp-tekeningen.js,programmatisch beeld,verbeteren,"Behoud actuele parameters en dynamische gegevens. Beoordeel labels, schaal en herkenbaarheid."
+/biologie/voortplanting/voortplantingslab.html,site/img/voortplantingslab.jpg,catalogusafbeelding,behouden,Controleer de 2:1-uitsnede en aansluiting op de kenmerkende leerlinghandeling.
 /deeltjesstorm/index.html,site/deeltjesstorm/spel.js,programmatisch beeld,verbeteren,"Behoud actuele parameters en dynamische gegevens. Beoordeel labels, schaal en herkenbaarheid."
+/duits/grammatica/index.html,site/img/duits-grammatica.jpg,catalogusafbeelding,behouden,Controleer de 2:1-uitsnede en aansluiting op de kenmerkende leerlinghandeling.
+/engels/grammatica/index.html,site/img/engels-grammatica.jpg,catalogusafbeelding,behouden,Controleer de 2:1-uitsnede en aansluiting op de kenmerkende leerlinghandeling.
+/frans/grammatica/index.html,site/img/frans-grammatica.jpg,catalogusafbeelding,behouden,Controleer de 2:1-uitsnede en aansluiting op de kenmerkende leerlinghandeling.
 /geschiedenis/handelslab/index.html,beeld,DOM • canvas,verbeteren,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
 /geschiedenis/handelslab/index.html,site/geschiedenis/handelslab/tegel.jpg,vast beeld of modelbestand,behouden in K0,"Controleer functie, leesbaarheid, herkomst en licentie per toepassing."
+/geschiedenis/handelslab/index.html,site/img/handelslab.jpg,catalogusafbeelding,behouden,Controleer de 2:1-uitsnede en aansluiting op de kenmerkende leerlinghandeling.
 /geschiedenis/industriele-revolutie/index.html,beeld,DOM • canvas,verbeteren,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
 /geschiedenis/industriele-revolutie/index.html,site/geschiedenis/industriele-revolutie/stadsbeeld.mjs,programmatisch beeld,verbeteren,"Behoud actuele parameters en dynamische gegevens. Beoordeel labels, schaal en herkenbaarheid."
 /geschiedenis/industriele-revolutie/index.html,site/geschiedenis/industriele-revolutie/tegel.jpg,vast beeld of modelbestand,behouden in K0,"Controleer functie, leesbaarheid, herkomst en licentie per toepassing."
+/geschiedenis/industriele-revolutie/index.html,site/img/industriele-revolutie.jpg,catalogusafbeelding,behouden,Controleer de 2:1-uitsnede en aansluiting op de kenmerkende leerlinghandeling.
 /geschiedenis/tijdreislab/index.html,beeld,DOM • canvas,verbeteren,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
+/geschiedenis/tijdreislab/index.html,site/geschiedenis/land.js,kaartondergrond en peiljaren,open gelicentieerd beeldmateriaal,Vergelijk labels en grenzen per peiljaar met passende open historische kaarten. Behoud de herleidbare Natural Earth-ondergrond.
 /geschiedenis/tijdreislab/index.html,site/geschiedenis/tijdreislab/tegel.jpg,vast beeld of modelbestand,behouden in K0,"Controleer functie, leesbaarheid, herkomst en licentie per toepassing."
-/index.html,img/additie.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/ademhalingslab.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
+/geschiedenis/tijdreislab/index.html,site/img/tijdreislab.jpg,catalogusafbeelding,behouden,Controleer de 2:1-uitsnede en aansluiting op de kenmerkende leerlinghandeling.
 /index.html,img/analyse.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/aromatische-substitutie.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/autotechnieklab.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/bestuurslagen.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/bevolkingslab.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/bewegingsanalyselab.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/bewegingslab.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/bindingen.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/bloedsomlooplab.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/boerenlab-groningen.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
 /index.html,img/boerenlab.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/bouwtechnieklab.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/cellenlab.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/conformaties.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/construeren.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/deeltjeslab.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/dichtheid.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/duits-bezittelijk.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/duits-dativ.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/duits-grammatica.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/duits-keuzevoorzetsels.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/duits-lidwoorden.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/duits-modale-werkwoorden.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/duits-nominativ-akkusativ.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/duits-perfekt.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/duits-persoonlijke-voornaamwoorden.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/duits-praesens.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/duits-praeteritum-sein-haben.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/duits-sein-haben.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/duits-sterke-werkwoorden.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/duits-voorzetsels-vaste-naamval.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/duurzame-energielab.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/ecosysteemlab.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/eenhedenlab.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/elektriciteitsnetlab.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/elektrische-voertuigenlab.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/elektromotorlab.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/energie.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/energielab.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/engels-a-an.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/engels-can-must-should.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/engels-grammatica.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/engels-have-got.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/engels-meervoud.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/engels-past-simple-onregelmatig.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/engels-past-simple-regelmatig.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/engels-present-continuous.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/engels-present-perfect.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/engels-present-simple-s.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/engels-present-simple-vragen.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/engels-simple-of-continuous.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/engels-to-be.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/engels-toekomst.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/engelse-literatuur.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/evenwicht.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/examentrainer-digitaal.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/examentrainer.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/fietstechnieklab.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/formulelab.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/fotosyntheselab.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/frans-aller-faire.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/frans-avoir.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/frans-bezittelijk.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/frans-bijvoeglijk-naamwoord.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/frans-delend-lidwoord.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/frans-etre.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/frans-futur-proche.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/frans-grammatica.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/frans-lidwoorden.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/frans-meervoud.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/frans-passe-compose-avoir.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/frans-passe-compose-etre.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/frans-wederkerend.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/frans-werkwoorden-er.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/gebouwinstallatielab.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/gemeente.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/geodriehoek.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/grammatica-bijvoeglijk-naamwoord.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/grammatica-lidwoord.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/grammatica-telwoord.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/grammatica-voegwoord.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/grammatica-voornaamwoord.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/grammatica-voorzetsel.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/grammatica-werkwoord.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/grammatica-zelfstandig-naamwoord.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/grammaticalab.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/handelslab.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
 /index.html,img/heelallab.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/herleidlab.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/hijstechnieklab.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
 /index.html,img/homepage/aardrijkskunde.svg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
 /index.html,img/homepage/alle-vakken.svg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
 /index.html,img/homepage/biologie.svg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
@@ -133,101 +70,28 @@ route,bestand of DOM-id,soort,advies,motivering
 /index.html,img/homepage/techniek.svg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
 /index.html,img/homepage/toetslab.svg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
 /index.html,img/homepage/wiskunde.svg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/hydraulieklab.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
 /index.html,img/industriele-chemie.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/industriele-revolutie.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/installatietechnieklab.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/kanslab.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/koershoekmeter.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/kracht-en-beweging.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/kwadratische-vergelijkingen.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/laslab.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/letterslab.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/lezen.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/lijnenlab.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/logische-schakelingen.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/luchtvaarttechnieklab.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/magnetismelab.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
 /index.html,img/materialen.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/motorenlab.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/nask-startlab.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/nederlands-soorten-werkwoorden.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/nieuws.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/oefenen-in-binas.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/ongelijkhedenlab.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/oppervlaktelab.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/orbitallab.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/osmoselab.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
 /index.html,img/parabolenlab.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/platentektonieklab.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/plclab.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/pompenlab.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/practicum.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/presentatielab.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/procentenlab.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/proefjeslab.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/pythagoraslab.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
 /index.html,img/reactielab.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
 /index.html,img/reactiemechanismen-vwo.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/reactiemechanismen.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/reactiesnelheidslab.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/reflections-kleur.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/reflections.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/rekenen-breuken.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/rekenen-delen.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/rekenen-delers-veelvouden.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/rekenen-hele-getallen.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/rekenen-kommagetallen.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/rekenen-met-formules.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/rekenen-optellen-aftrekken.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/rekenen-rekenen-met-breuken.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/rekenen-rekenregels.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/rekenen-tafels.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
 /index.html,img/rekenen.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/rekenhuis.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/rekenmachine.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/rijksbegroting.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/ruimtelab.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/schakelingenlab.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/scheepvaarttechnieklab.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/scheidingslab.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/schoonmaaklab.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/spectroscopie.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/spectrumlab.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
 /index.html,img/spijsvertering.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/spoorwegtechnieklab.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/statistieklab.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/stereolab.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/stoffenlab-onderbouw.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/stoffenlab.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/stoomlab.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/straling.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/taal-herkennen.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/tactieklab.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
 /index.html,img/tekstenbank.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/tekstverbanden.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/tijdreislab.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/toetslab.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/trainingslab.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/transmissielab.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/verbandenlab.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/vergelijkingen.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/verkeerslab.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
 /index.html,img/verkiezingen.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/vlakke-figuren.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/voortplantingslab.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/warmtepomplab.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/waterbouwlab.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/waterlab.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/weerlab.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/wereldcijferslab.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/wetgeving.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
-/index.html,img/zetels-verdelen.jpg,DOM • img,behouden,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
+/natuurkunde/bewegingsanalyselab/index.html,site/img/bewegingsanalyselab.jpg,catalogusafbeelding,behouden,Controleer de 2:1-uitsnede en aansluiting op de kenmerkende leerlinghandeling.
 /natuurkunde/bewegingsanalyselab/index.html,site/natuurkunde/bewegingsanalyselab/tegel.jpg,vast beeld of modelbestand,behouden in K0,"Controleer functie, leesbaarheid, herkomst en licentie per toepassing."
+/natuurkunde/dichtheid/index.html,site/img/dichtheid.jpg,catalogusafbeelding,behouden,Controleer de 2:1-uitsnede en aansluiting op de kenmerkende leerlinghandeling.
+/natuurkunde/drijvenlab/index.html,site/img/drijvenlab.jpg,catalogusafbeelding,behouden,Controleer de 2:1-uitsnede en aansluiting op de kenmerkende leerlinghandeling.
 /natuurkunde/elektriciteitsnetlab/index.html,chart,DOM • canvas,verbeteren,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
 /natuurkunde/elektriciteitsnetlab/index.html,scene,DOM • canvas,verbeteren,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
+/natuurkunde/elektriciteitsnetlab/index.html,site/img/elektriciteitsnetlab.jpg,catalogusafbeelding,behouden,Controleer de 2:1-uitsnede en aansluiting op de kenmerkende leerlinghandeling.
 /natuurkunde/elektriciteitsnetlab/index.html,site/natuurkunde/elektriciteitsnetlab/kaart.jpg,vast beeld of modelbestand,behouden in K0,"Controleer functie, leesbaarheid, herkomst en licentie per toepassing."
 /natuurkunde/elektriciteitsnetlab/index.html,site/natuurkunde/elektriciteitsnetlab/visuals.mjs,programmatisch beeld,verbeteren,"Behoud actuele parameters en dynamische gegevens. Beoordeel labels, schaal en herkenbaarheid."
+/natuurkunde/energielab/index.html,site/img/energielab.jpg,catalogusafbeelding,behouden,Controleer de 2:1-uitsnede en aansluiting op de kenmerkende leerlinghandeling.
+/natuurkunde/heelallab/index.html,site/img/heelallab.jpg,catalogusafbeelding,behouden,Controleer de 2:1-uitsnede en aansluiting op de kenmerkende leerlinghandeling.
+/natuurkunde/lenzenlab/index.html,site/img/lenzenlab.jpg,catalogusafbeelding,behouden,Controleer de 2:1-uitsnede en aansluiting op de kenmerkende leerlinghandeling.
+/natuurkunde/schaal-universum/index.html,site/img/schaal-universum.jpg,catalogusafbeelding,behouden,Controleer de 2:1-uitsnede en aansluiting op de kenmerkende leerlinghandeling.
 /natuurkunde/schaal-universum/index.html,site/natuurkunde/schaal-universum/antennestelsels.webp,vast beeld of modelbestand,behouden in K0,"Controleer functie, leesbaarheid, herkomst en licentie per toepassing."
 /natuurkunde/schaal-universum/index.html,site/natuurkunde/schaal-universum/kosmische-beelden.mjs,programmatisch beeld,verbeteren,"Behoud actuele parameters en dynamische gegevens. Beoordeel labels, schaal en herkenbaarheid."
 /natuurkunde/schaal-universum/index.html,site/natuurkunde/schaal-universum/melkweg3d.js,programmatisch beeld,verbeteren,"Behoud actuele parameters en dynamische gegevens. Beoordeel labels, schaal en herkenbaarheid."
@@ -255,18 +119,40 @@ route,bestand of DOM-id,soort,advies,motivering
 /natuurkunde/schaallab/index.html,site/natuurkunde/schaallab/assets/voetbal.webp,vast beeld of modelbestand,behouden in K0,"Controleer functie, leesbaarheid, herkomst en licentie per toepassing."
 /natuurkunde/schaallab/index.html,site/natuurkunde/schaallab/assets/zon.webp,vast beeld of modelbestand,behouden in K0,"Controleer functie, leesbaarheid, herkomst en licentie per toepassing."
 /natuurkunde/schaallab/index.html,site/natuurkunde/schaallab/beelden.mjs,programmatisch beeld,verbeteren,"Behoud actuele parameters en dynamische gegevens. Beoordeel labels, schaal en herkenbaarheid."
+/natuurkunde/tactieklab/index.html,site/img/tactieklab.jpg,catalogusafbeelding,behouden,Controleer de 2:1-uitsnede en aansluiting op de kenmerkende leerlinghandeling.
 /natuurkunde/tactieklab/index.html,site/natuurkunde/tactieklab/tegel.jpg,vast beeld of modelbestand,behouden in K0,"Controleer functie, leesbaarheid, herkomst en licentie per toepassing."
+/natuurkunde/warmtelab/index.html,site/img/warmtelab.jpg,catalogusafbeelding,behouden,Controleer de 2:1-uitsnede en aansluiting op de kenmerkende leerlinghandeling.
+/nederlands/grammaticalab/index.html,site/img/grammaticalab.jpg,catalogusafbeelding,behouden,Controleer de 2:1-uitsnede en aansluiting op de kenmerkende leerlinghandeling.
+/nederlands/spelling/index.html,site/img/nederlands-spelling.jpg,catalogusafbeelding,behouden,Controleer de 2:1-uitsnede en aansluiting op de kenmerkende leerlinghandeling.
 /nederlands/taallabs/uitspraak/index.html,site/nederlands/taallabs/uitspraak/voorbeelden.mjs,programmatisch beeld,verbeteren,"Behoud actuele parameters en dynamische gegevens. Beoordeel labels, schaal en herkenbaarheid."
+/proefjes/index.html,site/img/proefjeslab.jpg,catalogusafbeelding,behouden,Controleer de 2:1-uitsnede en aansluiting op de kenmerkende leerlinghandeling.
 /scheikunde/amfolyten/index.html,animCanvas,DOM • svg,verbeteren,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
 /scheikunde/amfolyten/index.html,deeltjes,DOM • svg,verbeteren,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
 /scheikunde/amfolyten/index.html,diagram,DOM • svg,verbeteren,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
+/scheikunde/amfolyten/index.html,site/img/amfolyten.jpg,catalogusafbeelding,behouden,Controleer de 2:1-uitsnede en aansluiting op de kenmerkende leerlinghandeling.
+/scheikunde/analyse/index.html,site/img/analyse.jpg,catalogusafbeelding,behouden,Controleer de 2:1-uitsnede en aansluiting op de kenmerkende leerlinghandeling.
 /scheikunde/buffers/titreren.html,Vergroting van de meniscus,DOM • svg,verbeteren,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
 /scheikunde/buffers/titreren.html,app,DOM • svg,verbeteren,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
+/scheikunde/energie/index.html,site/img/energie.jpg,catalogusafbeelding,behouden,Controleer de 2:1-uitsnede en aansluiting op de kenmerkende leerlinghandeling.
+/scheikunde/enzymen/index.html,site/img/enzymlab.jpg,catalogusafbeelding,behouden,Controleer de 2:1-uitsnede en aansluiting op de kenmerkende leerlinghandeling.
+/scheikunde/evenwicht/index.html,site/img/evenwicht.jpg,catalogusafbeelding,behouden,Controleer de 2:1-uitsnede en aansluiting op de kenmerkende leerlinghandeling.
+/scheikunde/naamgeving/index.html,site/img/naamgeving.jpg,catalogusafbeelding,behouden,Controleer de 2:1-uitsnede en aansluiting op de kenmerkende leerlinghandeling.
+/scheikunde/organische-reacties/index.html,site/img/organische-reacties.jpg,catalogusafbeelding,behouden,Controleer de 2:1-uitsnede en aansluiting op de kenmerkende leerlinghandeling.
+/scheikunde/polymeren/index.html,site/img/polymeren.jpg,catalogusafbeelding,behouden,Controleer de 2:1-uitsnede en aansluiting op de kenmerkende leerlinghandeling.
+/scheikunde/schoonmaak/index.html,site/img/schoonmaaklab.jpg,catalogusafbeelding,behouden,Controleer de 2:1-uitsnede en aansluiting op de kenmerkende leerlinghandeling.
+/scheikunde/titreerlab.html,site/img/titreerlab.jpg,catalogusafbeelding,behouden,Controleer de 2:1-uitsnede en aansluiting op de kenmerkende leerlinghandeling.
 /scheikunde/titreerlab.html,site/scheikunde/verdieping/beeld.js,programmatisch beeld,verbeteren,"Behoud actuele parameters en dynamische gegevens. Beoordeel labels, schaal en herkenbaarheid."
+/scheikunde/verdieping/index.html,Aandeel (%) tegen pH. Cursor bij 7.,DOM • svg,verbeteren,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
+/scheikunde/verdieping/index.html,Atoomgroepen met afnemende oranje en opkomende groene bindingen.,DOM • svg,verbeteren,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
 /scheikunde/verdieping/index.html,Bol-stokmodellen van butaan-1-ol en 2-methylpropaan-1-ol. Kijkhoek 25 graden.,DOM • svg,verbeteren,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
 /scheikunde/verdieping/index.html,Concentratie (mmol/L) tegen pH. Cursor bij 8.,DOM • svg,verbeteren,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
+/scheikunde/verdieping/index.html,Elektroden en richting op basis van de gemiddelde nettolading.,DOM • svg,verbeteren,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
+/scheikunde/verdieping/index.html,"Ketenmodel met 0 dwarsverbindingen, 5 procent rek.",DOM • svg,verbeteren,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
 /scheikunde/verdieping/index.html,"Massastaven van monster, zuiver calciumcarbonaat en beide productmassa’s.",DOM • svg,verbeteren,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
 /scheikunde/verdieping/index.html,Opgeloste kationen bovenin. Gekoppelde ionen van vast zout onderin. Dertig getekende kationen per metaal.,DOM • svg,verbeteren,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
+/scheikunde/verdieping/index.html,Relatieve spanning tegen Rek (%). Cursor bij 5.,DOM • svg,verbeteren,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
+/scheikunde/verdieping/index.html,app,DOM • svg,verbeteren,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
+/scheikunde/verdieping/index.html,pH tegen Toegevoegd volume (mL). Cursor bij 0.,DOM • svg,verbeteren,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
 /scheikunde/verdieping/index.html,site/scheikunde/verdieping/beeld.js,programmatisch beeld,verbeteren,"Behoud actuele parameters en dynamische gegevens. Beoordeel labels, schaal en herkenbaarheid."
 /speelhal/bloedbaan-pac/index.html,site/speelhal/bloedbaan-pac/spel.js,programmatisch beeld,verbeteren,"Behoud actuele parameters en dynamische gegevens. Beoordeel labels, schaal en herkenbaarheid."
 /speelhal/breukenbouwer/index.html,site/speelhal/breukenbouwer/spel.js,programmatisch beeld,verbeteren,"Behoud actuele parameters en dynamische gegevens. Beoordeel labels, schaal en herkenbaarheid."
@@ -297,48 +183,70 @@ route,bestand of DOM-id,soort,advies,motivering
 /techniek/autotechnieklab/index.html,"Wieltoerental in omw/min tegen de tijd, Testwiel",DOM • svg,verbeteren,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
 /techniek/autotechnieklab/index.html,"Wielvlucht en rol in ° tegen de tijd, Wiel links, Wiel rechts, Carrosserierol (+ rechts omhoog)",DOM • svg,verbeteren,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
 /techniek/autotechnieklab/index.html,beeld,DOM • svg,verbeteren,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
+/techniek/autotechnieklab/index.html,site/img/autotechnieklab.jpg,catalogusafbeelding,behouden,Controleer de 2:1-uitsnede en aansluiting op de kenmerkende leerlinghandeling.
+/techniek/autotechnieklab/index.html,site/techniek/autotechnieklab/beeld.js,wielophanging en onderdelen,hybride visualisatie,Vaste herkenbare doorsnede met een interactieve overlay voor de standen van draagarmen en wiel.
 /techniek/autotechnieklab/index.html,site/techniek/autotechnieklab/beeld.mjs,programmatisch beeld,verbeteren,"Behoud actuele parameters en dynamische gegevens. Beoordeel labels, schaal en herkenbaarheid."
 /techniek/autotechnieklab/index.html,site/techniek/autotechnieklab/tegel.jpg,vast beeld of modelbestand,behouden in K0,"Controleer functie, leesbaarheid, herkomst en licentie per toepassing."
+/techniek/bouwtechnieklab/index.html,site/img/bouwtechnieklab.jpg,catalogusafbeelding,behouden,Controleer de 2:1-uitsnede en aansluiting op de kenmerkende leerlinghandeling.
+/techniek/bouwtechnieklab/index.html,site/techniek/bouwtechnieklab/beeld.js,betonwapening en fundering,nieuwe afbeelding onderzoeken,Een nieuw technisch lesbeeld of gelicentieerd praktijkbeeld kan materiaal en schaal tonen. Laat details vakinhoudelijk aftekenen.
 /techniek/bouwtechnieklab/index.html,site/techniek/bouwtechnieklab/beeld.mjs,programmatisch beeld,verbeteren,"Behoud actuele parameters en dynamische gegevens. Beoordeel labels, schaal en herkenbaarheid."
 /techniek/bouwtechnieklab/index.html,site/techniek/bouwtechnieklab/tegel.jpg,vast beeld of modelbestand,behouden in K0,"Controleer functie, leesbaarheid, herkomst en licentie per toepassing."
+/techniek/duurzame-energielab/index.html,site/img/duurzame-energielab.jpg,catalogusafbeelding,behouden,Controleer de 2:1-uitsnede en aansluiting op de kenmerkende leerlinghandeling.
 /techniek/duurzame-energielab/index.html,site/techniek/duurzame-energielab/beeld.mjs,programmatisch beeld,verbeteren,"Behoud actuele parameters en dynamische gegevens. Beoordeel labels, schaal en herkenbaarheid."
 /techniek/duurzame-energielab/index.html,site/techniek/duurzame-energielab/tegel.jpg,vast beeld of modelbestand,behouden in K0,"Controleer functie, leesbaarheid, herkomst en licentie per toepassing."
 /techniek/elektrische-voertuigenlab/index.html,doorsnede,DOM • canvas,verbeteren,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
 /techniek/elektrische-voertuigenlab/index.html,grafiek,DOM • canvas,verbeteren,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
+/techniek/elektrische-voertuigenlab/index.html,site/img/elektrische-voertuigenlab.jpg,catalogusafbeelding,behouden,Controleer de 2:1-uitsnede en aansluiting op de kenmerkende leerlinghandeling.
 /techniek/elektrische-voertuigenlab/index.html,site/techniek/elektrische-voertuigenlab/beeld.mjs,programmatisch beeld,verbeteren,"Behoud actuele parameters en dynamische gegevens. Beoordeel labels, schaal en herkenbaarheid."
 /techniek/elektrische-voertuigenlab/index.html,site/techniek/elektrische-voertuigenlab/tegel.jpg,vast beeld of modelbestand,behouden in K0,"Controleer functie, leesbaarheid, herkomst en licentie per toepassing."
 /techniek/fietstechnieklab/index.html,plot,DOM • svg,verbeteren,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
+/techniek/fietstechnieklab/index.html,site/img/fietstechnieklab.jpg,catalogusafbeelding,behouden,Controleer de 2:1-uitsnede en aansluiting op de kenmerkende leerlinghandeling.
 /techniek/fietstechnieklab/index.html,site/techniek/fietstechnieklab/beelden.mjs,programmatisch beeld,verbeteren,"Behoud actuele parameters en dynamische gegevens. Beoordeel labels, schaal en herkenbaarheid."
 /techniek/fietstechnieklab/index.html,site/techniek/fietstechnieklab/tegel.jpg,vast beeld of modelbestand,behouden in K0,"Controleer functie, leesbaarheid, herkomst en licentie per toepassing."
 /techniek/fietstechnieklab/index.html,site/techniek/fietstechnieklab/tekenen.mjs,programmatisch beeld,verbeteren,"Behoud actuele parameters en dynamische gegevens. Beoordeel labels, schaal en herkenbaarheid."
 /techniek/fietstechnieklab/index.html,stage,DOM • canvas,verbeteren,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
+/techniek/gebouwinstallatielab/index.html,"CO₂ gedurende vier uur, Tijd (uur) tegenover CO₂ (ppm)",DOM • canvas,verbeteren,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
+/techniek/gebouwinstallatielab/index.html,"Luchtdruk in de standleiding, Tijd (s) tegenover Relatieve druk (Pa)",DOM • canvas,verbeteren,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
+/techniek/gebouwinstallatielab/index.html,"Temperatuur tussen de gevellagen, Vanaf binnenoppervlak (mm) tegenover Temperatuur (°C)",DOM • canvas,verbeteren,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
+/techniek/gebouwinstallatielab/index.html,"Vier meetpunten in de luchtunit, Meetpunt tegenover Temperatuur (°C)",DOM • canvas,verbeteren,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
+/techniek/gebouwinstallatielab/index.html,"Waterslot bij ongebruik, Tijd (dagen) tegenover Diepte (mm)",DOM • canvas,verbeteren,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
 /techniek/gebouwinstallatielab/index.html,detail,DOM • canvas,verbeteren,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
+/techniek/gebouwinstallatielab/index.html,site/img/gebouwinstallatielab.jpg,catalogusafbeelding,behouden,Controleer de 2:1-uitsnede en aansluiting op de kenmerkende leerlinghandeling.
+/techniek/gebouwinstallatielab/index.html,site/techniek/gebouwinstallatielab/beeld.js,"doorsneden sifon, ventilatie en gebouwschil",hoogwaardige SVG,Maak materiaalgrenzen en stroomrichting herkenbaar bij verschillende schaalniveaus.
 /techniek/gebouwinstallatielab/index.html,site/techniek/gebouwinstallatielab/beeld.mjs,programmatisch beeld,verbeteren,"Behoud actuele parameters en dynamische gegevens. Beoordeel labels, schaal en herkenbaarheid."
 /techniek/gebouwinstallatielab/index.html,site/techniek/gebouwinstallatielab/grafiek.mjs,programmatisch beeld,verbeteren,"Behoud actuele parameters en dynamische gegevens. Beoordeel labels, schaal en herkenbaarheid."
 /techniek/gebouwinstallatielab/index.html,site/techniek/gebouwinstallatielab/tegel.jpg,vast beeld of modelbestand,behouden in K0,"Controleer functie, leesbaarheid, herkomst en licentie per toepassing."
 /techniek/gebouwinstallatielab/index.html,woning,DOM • canvas,verbeteren,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
 /techniek/hijstechnieklab/index.html,graph,DOM • svg,verbeteren,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
+/techniek/hijstechnieklab/index.html,site/img/hijstechnieklab.jpg,catalogusafbeelding,behouden,Controleer de 2:1-uitsnede en aansluiting op de kenmerkende leerlinghandeling.
+/techniek/hijstechnieklab/index.html,site/techniek/hijstechnieklab/drawing.js,kraan en steunvlak,3D-model onderzoeken,"Ruimtelijk model kan steunvlak, uitslag en last beter samen laten zien. Behoud meetwaarden en overzicht in twee dimensies."
 /techniek/hijstechnieklab/index.html,site/techniek/hijstechnieklab/tegel.jpg,vast beeld of modelbestand,behouden in K0,"Controleer functie, leesbaarheid, herkomst en licentie per toepassing."
 /techniek/hijstechnieklab/index.html,stage,DOM • svg,verbeteren,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
+/techniek/industriele-meettechniek/index.html,beeld,DOM • canvas,verbeteren,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
 /techniek/industriele-meettechniek/index.html,site/techniek/industriele-meettechniek/beeld.mjs,programmatisch beeld,verbeteren,"Behoud actuele parameters en dynamische gegevens. Beoordeel labels, schaal en herkenbaarheid."
 /techniek/industriele-meettechniek/index.html,site/techniek/industriele-meettechniek/tegel.jpg,vast beeld of modelbestand,behouden in K0,"Controleer functie, leesbaarheid, herkomst en licentie per toepassing."
 /techniek/installatietechnieklab/index.html,doorsnede,DOM • svg,verbeteren,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
+/techniek/installatietechnieklab/index.html,site/img/installatietechnieklab.jpg,catalogusafbeelding,behouden,Controleer de 2:1-uitsnede en aansluiting op de kenmerkende leerlinghandeling.
 /techniek/installatietechnieklab/index.html,site/techniek/installatietechnieklab/beeld.js,programmatisch beeld,verbeteren,"Behoud actuele parameters en dynamische gegevens. Beoordeel labels, schaal en herkenbaarheid."
 /techniek/installatietechnieklab/index.html,site/techniek/installatietechnieklab/tegel.jpg,vast beeld of modelbestand,behouden in K0,"Controleer functie, leesbaarheid, herkomst en licentie per toepassing."
 /techniek/luchtvaarttechnieklab/index.html,scene,DOM • svg,verbeteren,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
+/techniek/luchtvaarttechnieklab/index.html,site/img/luchtvaarttechnieklab.jpg,catalogusafbeelding,behouden,Controleer de 2:1-uitsnede en aansluiting op de kenmerkende leerlinghandeling.
 /techniek/luchtvaarttechnieklab/index.html,site/techniek/luchtvaarttechnieklab/beeld.js,programmatisch beeld,verbeteren,"Behoud actuele parameters en dynamische gegevens. Beoordeel labels, schaal en herkenbaarheid."
 /techniek/luchtvaarttechnieklab/index.html,site/techniek/luchtvaarttechnieklab/tegel.jpg,vast beeld of modelbestand,behouden in K0,"Controleer functie, leesbaarheid, herkomst en licentie per toepassing."
 /techniek/luchtvaarttechnieklab/index.html,site/techniek/luchtvaarttechnieklab/tekenen.js,programmatisch beeld,verbeteren,"Behoud actuele parameters en dynamische gegevens. Beoordeel labels, schaal en herkenbaarheid."
 /techniek/procesindustrielab/index.html,graph,DOM • canvas,verbeteren,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
+/techniek/procesindustrielab/index.html,site/img/procesindustrielab.jpg,catalogusafbeelding,behouden,Controleer de 2:1-uitsnede en aansluiting op de kenmerkende leerlinghandeling.
 /techniek/procesindustrielab/index.html,site/techniek/procesindustrielab/beeld.mjs,programmatisch beeld,verbeteren,"Behoud actuele parameters en dynamische gegevens. Beoordeel labels, schaal en herkenbaarheid."
 /techniek/procesindustrielab/index.html,site/techniek/procesindustrielab/grafiek.mjs,programmatisch beeld,verbeteren,"Behoud actuele parameters en dynamische gegevens. Beoordeel labels, schaal en herkenbaarheid."
 /techniek/procesindustrielab/index.html,site/techniek/procesindustrielab/tegel.jpg,vast beeld of modelbestand,behouden in K0,"Controleer functie, leesbaarheid, herkomst en licentie per toepassing."
 /techniek/procesindustrielab/index.html,stage,DOM • canvas,verbeteren,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
 /techniek/scheepvaarttechnieklab/index.html,scene,DOM • svg,verbeteren,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
+/techniek/scheepvaarttechnieklab/index.html,site/img/scheepvaarttechnieklab.jpg,catalogusafbeelding,behouden,Controleer de 2:1-uitsnede en aansluiting op de kenmerkende leerlinghandeling.
 /techniek/scheepvaarttechnieklab/index.html,site/techniek/scheepvaarttechnieklab/beeld.js,programmatisch beeld,verbeteren,"Behoud actuele parameters en dynamische gegevens. Beoordeel labels, schaal en herkenbaarheid."
 /techniek/scheepvaarttechnieklab/index.html,site/techniek/scheepvaarttechnieklab/tegel.jpg,vast beeld of modelbestand,behouden in K0,"Controleer functie, leesbaarheid, herkomst en licentie per toepassing."
 /techniek/scheepvaarttechnieklab/index.html,site/techniek/scheepvaarttechnieklab/tekenen.js,programmatisch beeld,verbeteren,"Behoud actuele parameters en dynamische gegevens. Beoordeel labels, schaal en herkenbaarheid."
 /techniek/spoorwegtechnieklab/index.html,plot,DOM • svg,verbeteren,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
+/techniek/spoorwegtechnieklab/index.html,site/img/spoorwegtechnieklab.jpg,catalogusafbeelding,behouden,Controleer de 2:1-uitsnede en aansluiting op de kenmerkende leerlinghandeling.
 /techniek/spoorwegtechnieklab/index.html,site/techniek/spoorwegtechnieklab/beelden.mjs,programmatisch beeld,verbeteren,"Behoud actuele parameters en dynamische gegevens. Beoordeel labels, schaal en herkenbaarheid."
 /techniek/spoorwegtechnieklab/index.html,site/techniek/spoorwegtechnieklab/tegel.jpg,vast beeld of modelbestand,behouden in K0,"Controleer functie, leesbaarheid, herkomst en licentie per toepassing."
 /techniek/spoorwegtechnieklab/index.html,stage,DOM • canvas,verbeteren,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
@@ -360,4 +268,6 @@ route,bestand of DOM-id,soort,advies,motivering
 /techniek/vermogenselektronicalab/index.html,Grafiek in omw/min. Toerental.,DOM • svg,verbeteren,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
 /techniek/vermogenselektronicalab/index.html,"Grafiek in p.u.. Driehoekdraaggolf, Sinusreferentie U.",DOM • svg,verbeteren,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
 /techniek/vermogenselektronicalab/index.html,circuit,DOM • svg,verbeteren,Beoordeel dit beeld bij de actieve opdracht; zet schaal en legenda bij metingen.
+/techniek/vermogenselektronicalab/index.html,site/img/vermogenselektronicalab.jpg,catalogusafbeelding,behouden,Controleer de 2:1-uitsnede en aansluiting op de kenmerkende leerlinghandeling.
 /techniek/vermogenselektronicalab/index.html,site/techniek/vermogenselektronicalab/tegel.jpg,vast beeld of modelbestand,behouden in K0,"Controleer functie, leesbaarheid, herkomst en licentie per toepassing."
+/wiskunde/rekenlab/index.html,site/img/rekenen.jpg,catalogusafbeelding,behouden,Controleer de 2:1-uitsnede en aansluiting op de kenmerkende leerlinghandeling.

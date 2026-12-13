@@ -8,6 +8,8 @@ Bij Autotechniek staat in de oorspronkelijke [HTML](https://github.com/jtreinder
 
 Elektriciteitsnet heeft zes [opties in de HTML](https://github.com/jtreinders/Oefenlab/blob/712665fd4f58b642ae633a4ae39c734f20df65ee/site/natuurkunde/elektriciteitsnetlab/index.html#L37). Een keuze verandert live de geselecteerde waarde. Het werkblad en de metingen blijven leeg doordat het hoofdscript om dezelfde reden wordt geweigerd. Geschiedenis heeft statische niveauselecties, terwijl de inhoud en de modellen op JavaScript wachten. De aardrijkskundeproeven maken de selectie zelf aan, waardoor op de live pagina ook de keuzelijst ontbreekt.
 
+Voor Fiets- en Spoorwegtechniek ontbreekt de MIME-header in de browserregistratie. Chromium rapporteert daar een lege MIME-waarde en WebKit valt terug op `text/plain`.
+
 De browserhashes van de opgehaalde .mjs-responsen zijn vergeleken met actuele bronbestanden en de twee waargenomen live manifesten. Een gelijke bodyhash met een geweigerde MIME-header wijst op levering van de juiste bytes met een ongeschikt HTTP-type. De [publicatievergelijking](publicatievergelijking.csv) bevat de afzonderlijke URL's, MIME-types, statuscodes en hashes. [Bronvergelijking](bronvergelijking.csv) vergelijkt uitvoeringsbestanden met de individuele ontwikkelmerge. De [browserbevindingen](browserbevindingen.csv) bevatten console- en netwerkfouten per browserprofiel.
 
 ## Herstel
@@ -27,3 +29,13 @@ Incidentele HTTP 503 trof onder meer lettertypen, `voorlezen.js`, `tekenen.js` b
 De manifeste commit liep tijdens de controle achter op actuele main. Nieuwe bestanden van de latere merges zijn in die meetfase niet automatisch als verdwenen of nooit gebouwd geclassificeerd. De HTTP-respons, manifestvermelding en brontoestand moeten dezelfde meetfase beschrijven. Zie [PR-inventaris](pr-inventaris.csv) en [publicatievergelijking](publicatievergelijking.csv).
 
 Schone context en herladen in dezelfde context gaven dezelfde MIME-blokkade. Waar een proef zelf opslag schreef, registreert het browseroverzicht de sleutels vóór en na herladen. Dat is geen inventaris van opslag uit echte leerlingsessies. Geen bewijs voor CORS, CSP of relatieve paden als gedeelde oorzaak. De afwijzing vindt plaats bij de MIME-controle van de same-origin respons. Afzonderlijke netwerkproblemen blijven zichtbaar in de meetgegevens.
+
+## Herhaalbare gerichte regressie
+
+Draai [browserproef.cjs](browserproef.cjs) met Node en Playwright met Chromium en WebKit geïnstalleerd. Zet `K0_URL` op de lokale reparatieserver. Die serveert gewone .js-bestanden als JavaScript en .mjs als `application/octet-stream` voor de productiereproductie. De proef controleert de Autotechniek-selectie, werkvorm en hervatting, de getijdenworker en zichtbare fouten bij ontbrekende code en afgebroken initialisatie. Voor de werkertest opent de schaalpagina eerst in Uitleg om de kosmische proef afzonderlijk van de automatisch startende 3D-weergave te bedienen.
+
+Voor de omgezette implementaties zijn ook de oorspronkelijke teksten en de .js-bestanden mechanisch vergeleken na normalisatie van de letterlijke importpaden. Alle 113 implementaties kwamen overeen. De 196 gerichte reken-, inhouds- en modeltests zijn geslaagd. De basiscontrole meldt alleen de bestaande waarschuwing voor de pauzeknop bij Stereolab.
+
+Bij Autotechniek levert ook een apart browserbezoek met de headers `Cache-Control: no-cache` en `Pragma: no-cache` in beide engines HTTP 200, `application/octet-stream`, SHA256 `75d37d52f639de13f066f8d1092581b8eacd15574c1d2c1d478ff21d3f442bef` en nul opties. In Procesindustrie is in beide engines via de leerlinginterface Mbo gekozen en een meting bewaard. Na herladen in dezelfde context stonden het gekozen niveau en de opgeslagen meting nog in het meetboek.
+
+Chromium gaf in deze testruimte WebGL-prestatiewaarschuwingen bij Heelal en Schaal van het universum. Bij een hercontrole opende de lokale leerlinginterface. De aparte workerproef startte de getijdenanimatie in beide engines en beide schermbreedtes. De waarschuwingen vragen een prestatieproef op een schoolapparaat.
