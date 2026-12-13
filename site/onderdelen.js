@@ -250,7 +250,7 @@ window.ONDERDELEN = [
   },
   {
     vak: "techniek", onderwerp: "installaties",
-    titel: "Installatietechnieklab", soort: "Lab",
+    titel: "Verwarming en warm water", soort: "Lab",
     schooltype: "vmbo", bouw: "geen", mbo: true, hogeronderwijs: true, kwaliteitsstatus: "ontwikkeling",
     tekst: "Kijk in een cv-ketel, warmtewisselaar, warmtenet, zonneboiler en airco.",
     zoektekst: "Volg water en koudemiddel in vijf installaties voor gebouwen. Meet temperaturen en vermogens, lees grafieken en onderzoek storingen. Voor vmbo, mbo en hbo.",
@@ -268,7 +268,7 @@ window.ONDERDELEN = [
   },
   {
     vak: "natuurkunde", onderwerp: "elektriciteit",
-    titel: "Elektriciteitsnetlab", soort: "Lab",
+    titel: "Stroomnet en transformator", soort: "Lab",
     schooltype: "beide", bouw: "bovenbouw", mbo: true, hogeronderwijs: true, kwaliteitsstatus: "ontwikkeling",
     tekst: "Volg elektriciteit van centrale tot wijk. Onderzoek hoogspanning, laadpalen en een volle wijkkabel.",
     zoektekst: "Onderzoek transformatoren, transportverlies, driefasenspanning in ster en driehoek, laadvermogen, netbalancering en netcongestie.",
@@ -277,7 +277,7 @@ window.ONDERDELEN = [
   },
   {
     vak: "techniek", onderwerp: "installaties",
-    titel: "Duurzame-energielab", soort: "Lab",
+    titel: "Zonnepanelen, wind en waterstof", soort: "Lab",
     schooltype: "vmbo", bouw: "geen", mbo: true, hogeronderwijs: true, kwaliteitsstatus: "ontwikkeling",
     tekst: "Meet zon, wind en waterstof en breng productie, opslag en verbruik in balans.",
     zoektekst: "Onderzoek zonnepanelen, PV-schakelingen, MPPT, windturbines, PEM-elektrolyse, energieopslag en de energiebalans van een etmaal. Voor vmbo, mbo en hbo.",
@@ -286,7 +286,7 @@ window.ONDERDELEN = [
   },
   {
     vak: "techniek", onderwerp: "mechatronica",
-    titel: "Vermogenselektronicalab", soort: "Lab",
+    titel: "Gelijkrichten, PWM en omvormers", soort: "Lab",
     schooltype: "beide", bouw: "geen", mbo: true, hogeronderwijs: true, kwaliteitsstatus: "ontwikkeling",
     tekst: "Schakel met diodes, PWM en converters. Volg stroompaden en meet met een oscilloscoop.",
     zoektekst: "Gelijkrichting en rimpelspanning, transistor en MOSFET, PWM-motorregeling, H-brug, buck en boost, driefasige frequentieregelaar. Voor vmbo, mbo en hbo.",
@@ -322,7 +322,7 @@ window.ONDERDELEN = [
   },
   {
     vak: "techniek", onderwerp: "installaties",
-    titel: "Gebouwinstallatielab", soort: "Lab",
+    titel: "Ventilatie, riool en isolatie", soort: "Lab",
     schooltype: "vmbo", bouw: "geen", mbo: true, hogeronderwijs: true, kwaliteitsstatus: "ontwikkeling",
     tekst: "Volg lucht, water en warmte door een woning. Meet CO₂, afvoer en warmteverlies.",
     zoektekst: "Ventilatie, balansventilatie met warmteterugwinning (WTW), riolering, sifon, waterslot, gebouwisolatie, U-waarde, koudebrug en condensatie. Vergelijk energie en binnenklimaat. Voor vmbo, mbo en hbo.",
@@ -2051,8 +2051,8 @@ window.ONDERDELEN = [
   },
   {
     vak: "techniek", onderwerp: "installaties",
-    titel: "Pompenlab",
-    schooltype: "beide", mbo: true, hogeronderwijs: true, bouw: "bovenbouw",
+    titel: "Pompen",
+    schooltype: "beide", mbo: true, hogeronderwijs: true, bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
     soort: "Lab",
     tekst: "Vergelijk centrifugaal-, tandwiel-, zuiger- en membraanpompen.", zoektekst: "Vergelijk centrifugaal-, tandwiel-, zuiger- en membraanpompen. Onderzoek cavitatie, debiet, opvoerhoogte en het werkpunt van pompen in serie of parallel. Voor vmbo, havo/vwo, mbo en hbo.",
     plaatje: "img/pompenlab.jpg",
@@ -2060,8 +2060,8 @@ window.ONDERDELEN = [
   },
   {
     vak: "techniek", onderwerp: "automatisering",
-    titel: "Pneumatieklab",
-    schooltype: "beide", mbo: true, hogeronderwijs: true, bouw: "bovenbouw",
+    titel: "Perslucht en pneumatiek",
+    schooltype: "beide", mbo: true, hogeronderwijs: true, bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
     soort: "Lab",
     tekst: "Onderzoek compressoren, cilinders en ventielen. Bouw persluchtschakelingen.", zoektekst: "Onderzoek compressoren, cilinders, ventielen en vacuüm. Bouw persluchtschakelingen en lokaliseer storingen met druk- en debietmetingen. Voor vmbo, havo/vwo, mbo en hbo.",
     plaatje: "img/pneumatieklab.jpg",
@@ -2069,8 +2069,8 @@ window.ONDERDELEN = [
   },
   {
     vak: "techniek", onderwerp: "installaties",
-    titel: "Turbinelab",
-    schooltype: "beide", mbo: true, hogeronderwijs: true, bouw: "bovenbouw",
+    titel: "Turbines en centrales",
+    schooltype: "beide", mbo: true, hogeronderwijs: true, bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
     soort: "Lab",
     tekst: "Volg stoom, gas en water door een turbine en onderzoek de energiebalans van centrales.", zoektekst: "Volg stoom, gas en water door een turbine. Vergelijk turbojet, turbofan en turboprop en onderzoek de energiebalans en kringloop van centrales. Voor vmbo, havo/vwo, mbo en hbo.",
     plaatje: "img/turbinelab.jpg",

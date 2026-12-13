@@ -156,7 +156,7 @@ def run():
                 check_exercise(page)
                 page.emulate_media(reduced_motion="reduce")
                 page.goto(URL + "#windenergie/vrij")
-                assert page.locator("#stage .rotor").evaluate("el => getComputedStyle(el).animationName") == "none"
+                assert page.locator("#stage .rotor-zij").first.evaluate("el => getComputedStyle(el).animationName") == "none"
                 page.goto(URL + "#energiesysteem/vrij")
                 expect(page.locator("#day-play")).to_be_hidden()
             assert not issues, issues
