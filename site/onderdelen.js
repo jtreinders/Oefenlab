@@ -246,8 +246,8 @@ window.ONDERDELEN = [
     vak: "biologie", onderwerp: "cellen",
     titel: "Fotosynthese", soort: "Lab",
     schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
-    tekst: "Verander licht, CO₂ en temperatuur en ontdek welke factor fotosynthese beperkt.",
-    zoektekst: "Onderzoek chloroplasten, bruto en netto fotosynthese en beperkende factoren. Vergelijk responscurves voor licht, CO₂ en bladtemperatuur.",
+    tekst: "Hoe maakt een plant voedsel? Doe de belletjesproef met waterpest en bekijk huidmondjes.",
+    zoektekst: "Fotosynthese in woorden: koolstofdioxide + water → glucose + zuurstof, met licht en bladgroen. Huidmondjes, de belletjesproef met waterpest en het verschil met verbranding (dissimilatie). Verdieping voor havo/vwo: bruto en netto fotosynthese, beperkende factoren en responscurves.",
     plaatje: "img/fotosyntheselab.jpg",
     bestand: "biologie/fotosynthese/fotosyntheselab.html"
   },

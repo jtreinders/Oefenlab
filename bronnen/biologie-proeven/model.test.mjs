@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { osmoseStap, osmoseToestand, toniciteit, zwelgrens } from '../../site/biologie/osmose/model.mjs';
-import { fotosynthese } from '../../site/biologie/fotosynthese/model.mjs';
+import { belletjes, fotosynthese, lichtOpAfstand } from '../../site/biologie/fotosynthese/model.mjs';
 import { temperatuurStap, warmtebalans } from '../../site/biologie/ademhaling/temperatuur-model.mjs';
 import { diffusie, ventilatie, verzadiging, zuurstofinhoud } from '../../site/biologie/ademhaling/vwo-model.mjs';
 
@@ -51,6 +51,21 @@ test('beperkende factor kan wisselen; CO₂-plateau en temperatuuroptimum', () =
   assert.equal(foto(1000,300,27).bruto,foto(1600,300,27).bruto);
   assert.ok(foto(1600,900,27).bruto > foto(1600,300,27).bruto);
   assert.ok(foto(1600,1500,27).bruto > foto(1600,1500,45).bruto);
+});
+
+const bel = (afstand, extra = {}) => belletjes({ afstand, bicarbonaat:'veel', water:20, lamp:'aan', ...extra }).perMinuut;
+test('belletjesproef: lamp dichterbij, meer CO₂, lamp uit en te warm water', () => {
+  bijna(lichtOpAfstand(20), 400);
+  assert.equal(lichtOpAfstand(5), 1600);
+  assert.ok(bel(15) > bel(30) && bel(30) > bel(40) && bel(40) > 0);
+  assert.equal(bel(15, { lamp:'uit' }), 0);
+  assert.ok(bel(10, { bicarbonaat:'veel' }) > bel(10, { bicarbonaat:'weinig' }));
+  assert.ok(bel(10, { bicarbonaat:'weinig' }) > bel(10, { bicarbonaat:'geen' }));
+  assert.ok(bel(15, { water:40 }) < bel(15, { water:20 }));
+  assert.ok(Number.isInteger(bel(23)));
+  // Belletjes volgen netto, niet bruto: bij heel weinig licht geen belletjes, wel bruto > 0.
+  const zwak = belletjes({ afstand:1000, bicarbonaat:'veel', water:20, lamp:'aan' });
+  assert.ok(zwak.bruto > 0 && zwak.perMinuut === 0);
 });
 
 const warmte = (omgeving,inspanning,vocht) => ({omgeving,inspanning,vocht});
