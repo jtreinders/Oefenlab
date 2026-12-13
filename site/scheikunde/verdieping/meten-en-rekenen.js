@@ -5,7 +5,7 @@ import { calciumcarbonaat, remming, vrijeEnergie, licht, gaussian } from './mode
 import { fmt, keuze, schuif, reeks, les, getal, antwoord } from './hulpen.js';
 
 export const rekenen = {
-  titel: 'Rekenen aan een onzuiver monster', niveau: 'Vmbo NaSk2 / havo / vwo', terug: ['../chemisch-rekenlab/vwo.html', 'Chemisch Rekenlab havo/vwo'],
+  titel: 'Rekenen aan een onzuiver monster', niveau: 'Havo / vwo', terug: ['../chemisch-rekenlab/vwo.html', 'Chemisch Rekenlab havo/vwo'],
   intro: 'Volg de massa van een kalksteenmonster, via het aantal mol, tot het werkelijke rendement.',
   bronnen: [['Massalab · massa en massapercentage', '../massalab.html'], ['Chemisch Rekenlab · mol en verhoudingstabellen', '../chemisch-rekenlab/'],
     ['BINAS · periodiek systeem', '../../natuurkunde/oefenen-in-binas/']],
@@ -67,7 +67,7 @@ const nmrId = id => ({ ethanol: 'ethanol', propanon: 'aceton', ethylethanoaat: '
 const nmrPiek = signaal => (signaal.lo + signaal.hi) / 2;
 
 export const spectroscopie = {
-  titel: 'Van spectrum naar stof', niveau: 'Havo / vwo', terug: ['../analyse/', 'Analysemethoden'],
+  titel: 'Van spectrum naar stof', niveau: 'Vwo · verdieping (buiten de syllabus)', terug: ['../analyse/', 'Analysemethoden'],
   intro: 'Vergelijk spectra en verschuif de meetcursor. Alle spectra in deze uitbreiding zijn gesimuleerd.',
   bronnen: [['Analyse · IR, MS en ijklijnen', '../analyse/'], ['Spectroscopie · ¹H-NMR', '../../hoger-onderwijs/spectroscopie/'],
     ['NIST Chemistry WebBook · referentiespectra', 'https://webbook.nist.gov/chemistry/']],
@@ -161,7 +161,7 @@ export const spectroscopie = {
 };
 
 export const enzymen = {
-  titel: 'Remming vergelijken', niveau: 'Vwo', terug: ['../enzymen/', 'Enzymen'],
+  titel: 'Remming vergelijken', niveau: 'Vwo · verdieping (buiten de syllabus)', terug: ['../enzymen/', 'Enzymen'],
   intro: 'Verander de concentraties en vergelijk de beginsnelheid met een meting zonder remmer.',
   bronnen: [['Enzymen · induced fit, pH en denaturatie', '../enzymen/'], ['Biochemie · eiwitstructuur', '../biochemie/'],
     ['OpenStax · Enzymes', 'https://openstax.org/books/biology-2e/pages/6-5-enzymes']],
@@ -214,7 +214,7 @@ export const enzymen = {
 
 const thermoReacties = [['n2o4', '2 NO₂ ⇌ N₂O₄'], ['kalk', 'CaCO₃ ⇌ CaO + CO₂'], ['etheen', 'C₂H₄ + H₂ ⇌ C₂H₆']];
 export const thermodynamica = {
-  titel: 'Reactierichting en Gibbsenergie', niveau: 'Havo / vwo', terug: ['../energie/', 'Energie en verbranding'],
+  titel: 'Reactierichting en Gibbsenergie', niveau: 'Hoger onderwijs · verdieping (buiten de syllabus)', terug: ['../energie/', 'Energie en verbranding'],
   intro: 'Verander temperatuur en samenstelling. Meet hoe ΔG, K en Q samen aangeven welke kant een reactie op kan.',
   bronnen: [['Energie · Hess en vormingsenthalpieën', '../energie/'], ['Evenwicht · Q en K', '../evenwicht/'],
     ['OpenStax · Free Energy', 'https://openstax.org/books/chemistry-2e/pages/16-4-free-energy']],
