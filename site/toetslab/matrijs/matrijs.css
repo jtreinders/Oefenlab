@@ -2,12 +2,12 @@
 .matrijs-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);align-items:start;gap:1rem;margin:1rem 0}
 .werk-kolom{display:grid;gap:1rem;min-width:0}
 .werkbalk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;align-items:end}
-.werkbalk label,.ol-row>label{display:block;font-weight:bold}
+.werkbalk label,.ol-row>label{display:block;font-weight:bold;max-width:100%;min-width:0}
 .werkbalk label.ol-check{display:flex;align-items:center}
 .werkbalk .ol-input,.ol-row label select{width:100%;display:block;min-width:0;min-height:44px;font:inherit}
 .werkbalk textarea{resize:vertical}
 .werkbalk .breed{grid-column:1/-1}
-[type=file]{font:inherit;max-width:100%;display:block}
+[type=file]{font:inherit;width:100%;min-width:0;display:block}
 #vragen{display:grid;gap:.45rem}
 .vragenkaart{border:1px solid var(--ol-line);border-radius:8px;padding:.65rem;overflow-wrap:anywhere}
 .vragenkaart p{margin:.35rem 0;white-space:pre-wrap}
