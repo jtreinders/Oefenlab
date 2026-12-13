@@ -1,7 +1,7 @@
-import { $, esc, lab, kieslijst, talen, knop, acties, info, feedback, audioPlus, schud } from '../taal.mjs';
-import { voorbeelden } from './voorbeelden.mjs';
+import { $, esc, lab, kieslijst, talen, knop, acties, info, feedback, audioPlus, schud } from '../taal.js';
+import { voorbeelden } from './voorbeelden.js';
 import { mond } from './mond.js';
-import { analyseer, tekenSignaal } from './signaal.mjs';
+import { analyseer, tekenSignaal } from './signaal.js';
 import { recorder } from './opnemen.js';
 
 const s = {

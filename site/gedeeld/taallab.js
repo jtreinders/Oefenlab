@@ -3,7 +3,7 @@
 // Grammatica: alles = een html-bestand met <body data-labs="to-be,a-an:tatoeba,…"> en een keuzelijst #onderdeel:
 // dezelfde motor, met alle onderdelen van de taal. De voortgang per onderdeel is dezelfde als in het kleine lab.
 // Oefenvormen: klik (woorden aanklikken), kies (knoppen) en vul (typen). Niets wordt verstuurd; voortgang alleen in localStorage.
-import { meng, registreer } from '../nederlands/taallabs/grammatica/mengen.mjs';
+import { meng, registreer } from '../nederlands/taallabs/grammatica/mengen.js';
 const MIX = 'alles-door-elkaar';
 
 const $ = s => document.querySelector(s);
@@ -19,7 +19,7 @@ const bronLaadt = new Map();
 function laadBron(id, extra) {
   if (!bronLaadt.has(id)) {
     const laden = id === 'context'
-      ? import('../nederlands/taallabs/grammatica/context.mjs').then(m => ({ data: m.maakContext(taal), extra: null }))
+      ? import('../nederlands/taallabs/grammatica/context.js').then(m => ({ data: m.maakContext(taal), extra: null }))
       : Promise.all([import(new URL(`${id}.js`, location.href).href), extra ? import(new URL(`${id}.${extra}.js`, location.href).href) : null])
         .then(([d,e]) => ({ data: d.default, extra: e?.default || null }));
     bronLaadt.set(id,laden.catch(fout => { bronLaadt.delete(id); throw fout; }));

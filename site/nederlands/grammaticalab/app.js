@@ -1,7 +1,7 @@
 // Grammaticalab — bediening. Inhoud staat in uitleg.js, de zinnen in zinnen-<niveau>.js.
 import { ONDERWERPEN, PER_ID, VOORBEELDEN, VNSOORT, ROUTE, maakZin, antwoord, woorden, waarom, stappen,
   vraagOnderwerp, vraagLv, vraagMv, subtype } from './uitleg.js';
-import { meng, registreer } from '../taallabs/grammatica/mengen.mjs';
+import { meng, registreer } from '../taallabs/grammatica/mengen.js';
 import { UITLEG_NIVEAUS, NIVEAU_BESCHRIJVING, markeerHtml, zonderMarkering, controleVraag } from './uitleg-niveaus.js';
 
 const $ = s => document.querySelector(s);

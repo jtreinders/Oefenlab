@@ -1,5 +1,5 @@
-import { $, esc, lab, kieslijst, talen, knop, acties, info, feedback, audioPlus, norm, schud } from '../taal.mjs';
-import { gesprekken, vergelijk } from './situaties.mjs';
+import { $, esc, lab, kieslijst, talen, knop, acties, info, feedback, audioPlus, norm, schud } from '../taal.js';
+import { gesprekken, vergelijk } from './situaties.js';
 
 let taal = 'nl', situatie = gesprekken.nl[0].id;
 const bewaard = new Map();
