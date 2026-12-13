@@ -96,7 +96,7 @@ def proef(browser, basis, uitvoer):
     open_route(p, '/toetslab/matrijs/')
     p.get_by_role('button', name='Voeg de leerstrategieën-bank toe').click()
     expect(p.locator('#gevonden')).to_have_text('28 van 28 vragen')
-    p.get_by_label('Toon OBIT voor de docentpilot').check()
+    p.get_by_label('Toon ook de OBIT-indeling').check()
     p.get_by_role('button', name='Bewerk:', exact=False).first.click()
     p.locator('#vraagform [name=rtti]').select_option('T1')
     p.get_by_role('button', name='Bewaar vraag').click()

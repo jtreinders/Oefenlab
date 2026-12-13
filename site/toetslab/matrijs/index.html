@@ -3,24 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Toetsmatrijs · Toetslab</title>
+<title>Toets samenstellen (voor docenten) · Oefenlab</title>
 <link rel="canonical" href="https://jtreinders.nl/toetslab/matrijs/index.html">
 <meta name="description" content="Selecteer vragen, stel een toetsmatrijs op en bekijk de dekking, classificatie en punten.">
 <link rel="stylesheet" href="../../gedeeld/oefenlab.css">
 <link rel="stylesheet" href="matrijs.css">
 </head>
-<body data-vak="wiskunde">
+<body data-vak="toetslab">
 <main class="ol-wrap wrap">
   <header class="ol-head">
-    <div><h1 class="ol-title">Toetsmatrijs</h1>
-      <p class="ol-lead">Stel een toets samen en controleer leerdoelen, vraagtypen en punten.</p>
+    <div><h1 class="ol-title">Toets samenstellen <small>(voor docenten)</small></h1>
+      <p class="ol-lead">Voor docenten: stel een toets samen uit de vragenbanken en controleer leerdoelen, vraagtypen en punten in de toetsmatrijs.</p>
       <a href="../toetslab.html">Naar Oefentoetsen</a></div>
   </header>
   <section class="ol-card">
     <h2 class="ol-h2">Werkblad</h2>
     <div class="werkbalk">
       <label>Toetstitel<input class="ol-input" id="titel" maxlength="150" value="Mijn toets"></label>
-      <label class="ol-check"><input id="obit" type="checkbox"> Toon OBIT voor de docentpilot</label>
+      <label class="ol-check"><input id="obit" type="checkbox"> Toon ook de OBIT-indeling (Onthouden, Begrijpen, Integreren, Toepassen)</label>
     </div>
     <div class="ol-row">
       <button class="ol-btn-ghost" id="json" type="button">Werkblad downloaden</button>
@@ -130,7 +130,7 @@
   <details class="ol-card">
     <summary>Voor de docent</summary>
     <p><strong>RTTI.</strong> R = reproductie, T1 = toepassen in een bekende situatie, T2 = toepassen in een nieuwe situatie, I = inzicht. De regels van Toetslab geven bij ontbrekende labels een suggestie op basis van vraagvorm en context. Controleer het label met de lesstof die leerlingen al kennen.</p>
-    <p><strong>OBIT.</strong> Onthouden, Begrijpen, Integreren en Toepassen. Labels staan los van RTTI. De bank Leerstrategieën bevat docentvoorstellen voor een kleine pilot. De verdeling verschijnt alleen als alle vier categorieën in de selectie voorkomen. Dat garandeert geen representatieve dekking per leerdoel of niveau.</p>
+    <p><strong>OBIT.</strong> Onthouden, Begrijpen, Integreren en Toepassen. Labels staan los van RTTI. Alleen de bank Leerstrategieën heeft al OBIT-labels; dat is een eerste proef. De verdeling verschijnt alleen als alle vier categorieën in de selectie voorkomen. Dat garandeert geen representatieve dekking per leerdoel of niveau.</p>
     <p>De definitieve selectie is zichtbaar en kan worden aangepast. Toetsvragen, eigen wijzigingen en selectie staan lokaal. Importeer en exporteer het toetswerkblad als JSON om ze te bewaren.</p>
   </details>
 </main>
@@ -138,10 +138,10 @@
 <!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
 <details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
 <summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
-<p>Selecteer en bewerk vragen. Controleer RTTI, moeilijkheid en punten en exporteer toets plus correctiemodel.</p>
+<p>Voor docenten: toetsmatrijs. Selecteer en bewerk vragen. Controleer RTTI, moeilijkheid en punten en exporteer toets plus correctiemodel.</p>
 <p>Toetslab · Alle vakken · beide</p>
 <p>Verwante onderdelen:</p>
-<ul><li><a href="../../toetslab/toetslab.html">Oefentoetsen</a></li><li><a href="../../leren/strategie/index.html">Leerstrategieën</a></li><li><a href="../../leren/planner/index.html">Studieplanner</a></li></ul>
+<ul><li><a href="../../toetslab/toetslab.html">Oefentoetsen</a></li><li><a href="../../leren/strategie/index.html">Slim leren (leerstrategieën)</a></li><li><a href="../../leren/planner/index.html">Studieplanner</a></li></ul>
 </details>
 <!-- /over-dit-onderdeel -->
 <script type="module" src="matrijs.js"></script>

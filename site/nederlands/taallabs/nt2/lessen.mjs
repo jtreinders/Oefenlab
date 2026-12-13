@@ -7,7 +7,7 @@ const les = (id, niveau, titel, uitleg, tip, soort, regels) => ({
   }))
 });
 export const lessen = [
-  les('alfabet','pre-A1','Het alfabet','Het alfabet heeft 26 letters. Kies een letter, bekijk de hoofdletter en de kleine letter, en luister naar een voorbeeld. Een letter heeft een naam. In een woord hoor je een klank. Bij maan hoor je vooraan /m/. De naam van de letter is em.','Luister naar het begin van het woord. Denk aan de letters waarmee je dit woord schrijft.','luister',[
+  les('alfabet','pre-A1','Het alfabet','Het alfabet heeft 26 letters. Kies een letter, bekijk de hoofdletter en de kleine letter, en luister naar een voorbeeld. Een letter heeft een naam. In een woord hoor je een klank. Bij maan hoor je vooraan de klank m. De naam van de letter is em.','Luister naar het begin van het woord. Denk aan de letters waarmee je dit woord schrijft.','luister',[
     ['Met welke letter begint dit woord?','a','o','e','appel','A a'],
     ['Met welke letter begint dit woord?','b','d','p','boek','B b'],
     ['Met welke letter begint dit woord?','c','t','f','citroen','C c'],
@@ -58,7 +58,7 @@ export const lessen = [
     ['Wat trek je aan als het buiten koud is?','de jas','de tafel','het raam','Ik trek mijn jas aan.',''],
     ['Waar kijk je doorheen naar buiten?','het raam','de tas','de klok','Ik kijk door het raam.','']
   ]),
-  les('lidwoorden','A1','Lidwoorden en meervoud','Leer bij elk zelfstandig naamwoord de of het: de stoel, het raam. In het meervoud gebruik je de: de stoelen, de ramen. Een verkleinwoord begint met het.','Bepaal eerst of je één ding of meer dingen bedoelt.','kies',[
+  les('lidwoorden','A1','Lidwoorden en meervoud','Leer bij elk zelfstandig naamwoord de of het: de stoel, het raam. In het meervoud gebruik je de: de stoelen, de ramen. Een verkleinwoord krijgt altijd het: het stoeltje.','Bepaal eerst of je één ding of meer dingen bedoelt.','kies',[
     ['Maak af: Ik doe … raam open.','het','de','den','Ik doe het raam open.'],
     ['Maak af: … ramen staan open.','De','Het','Den','De ramen staan open.'],
     ['Meer dan één boek: twee …','boeken','boeks','booken','Ik lees twee boeken.'],

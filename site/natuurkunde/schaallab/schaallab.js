@@ -407,22 +407,34 @@ const distance = () => {
  const [a,b] = pointers.values();
  return Math.hypot(a.x-b.x,a.y-b.y);
 };
+let knijpKlik = false;
 stage.addEventListener('pointerdown', event => {
- if (event.target.closest('button') || event.button!==0 || pointers.size===2) return;
- pointers.set(event.pointerId,{x:event.clientX,y:event.clientY});
- stage.setPointerCapture(event.pointerId);
+ // Een vinger op een objectlabel telt mee voor knijpen; een losse tik blijft een klik op het label.
+ const opKnop = Boolean(event.target.closest('button'));
+ if (pointers.size === 0) knijpKlik = false;
+ if ((opKnop && event.pointerType!=='touch') || event.button!==0 || pointers.size===2) return;
+ pointers.set(event.pointerId,{x:event.clientX,y:event.clientY,knop:opKnop});
+ if (!opKnop) stage.setPointerCapture(event.pointerId);
  if (pointers.size === 1) gesture = {x:event.clientX,start:center};
  else {
    const [a,b] = pointers.values();
    pinAt((a.x+b.x)/2,(a.y+b.y)/2);
    gesture = {initialDistance:Math.max(1,distance()),start:center};
+   knijpKlik = true;
  }
 });
+stage.addEventListener('click', event => {
+ if (!knijpKlik || event.detail===0) return;
+ knijpKlik = false;
+ event.preventDefault();
+ event.stopPropagation();
+},true);
 stage.addEventListener('pointermove', event => {
  if (!pointers.has(event.pointerId)) return;
- pointers.set(event.pointerId,{x:event.clientX,y:event.clientY});
+ const vorige = pointers.get(event.pointerId);
+ pointers.set(event.pointerId,{x:event.clientX,y:event.clientY,knop:vorige.knop});
  if (pointers.size === 2) set(pinchExponent(gesture.start,distance(),gesture.initialDistance),true);
- else set(gesture.start-(event.clientX-gesture.x)/clamp(stage.clientWidth/5,70,160),true);
+ else if (!vorige.knop) set(gesture.start-(event.clientX-gesture.x)/clamp(stage.clientWidth/5,70,160),true);
 });
 function endPointer(event) {
  if (!pointers.delete(event.pointerId)) return;

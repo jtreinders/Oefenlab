@@ -22,3 +22,4 @@
 #controle p,#status,#vraagfout{overflow-wrap:anywhere}
 @media(max-width:900px){.matrijs-layout{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:440px){.werkbalk{grid-template-columns:minmax(0,1fr)}}
+.ol-title small{font-size:.6em;font-weight:400}
