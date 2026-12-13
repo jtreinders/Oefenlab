@@ -1,5 +1,3 @@
-/* Techniek gebruikt de cataloguskleur die in oefenlab.css nog ontbreekt. */
-body[data-vak="techniek"] {--vak:#475569;--vak-soft:#e7edf4}
 [hidden] {display:none!important}
 .wrap {width:min(1240px,calc(100% - 32px))}
 .top > div {min-width:0}
