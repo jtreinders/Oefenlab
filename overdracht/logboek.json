@@ -6899,7 +6899,7 @@
     "titel": "Robotica, Regeltechniek en Storingzoeken: oefenen op het model",
     "omschrijving": "Robotica, Regeltechniek en Storingzoeken hebben nu een leerpad met minstens twaalf vragen per onderdeel. Je voorspelt wat er gebeurt, stelt een schuif in en rekent in stappen; het model controleert je antwoord. Regeltechniek begint voor vmbo met een thermostaat thuis, en bij Storingzoeken los je in Oefenen casussen op en bouw je in Vrij proberen zelf een storing in.",
     "vak": "techniek",
-    "lab": "techniek/regeltechnieklab/index.html",
+    "lab": "techniek/regeltechnieklab/",
     "onderdeel": null,
     "url": null,
     "type": "verbeterd",
