@@ -270,7 +270,8 @@ function column(d, v, refinery) {
     d.pipe([[210, 274], [255, 274], [255, 310], [x + 5, 310]], C.orange, flow, 12);
     d.rect(156, 268, 64, 54, d.gradient(156, 268, 64), C.ink, 9);
     d.pipe([[87, 293], [165, 293], [174, 280], [195, 309], [211, 293]], C.orange, flow, 10);
-    d.tag('Koker', 96, 262, [174, 274], 'right');
+    d.tag('Verdamper', 128, 252, [174, 274], 'right');
+    d.label('(reboiler)', 128, 271, { align: 'right' });
   }
   return [[45, 187, 252, 138], [277, 84, 182, 245], [508, 23, 205, refinery ? 305 : 216]];
 }
