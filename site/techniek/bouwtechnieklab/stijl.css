@@ -1,4 +1,3 @@
-body[data-lab="bouwtechnieklab"] { --vak: #475569; --vak-soft: #e8eef4; }
 .bouw-keuze {
   display: grid;
   grid-template-columns: auto minmax(0, 20rem) minmax(0, 1fr);
