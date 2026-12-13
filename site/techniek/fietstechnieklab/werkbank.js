@@ -76,7 +76,7 @@ export function question(module,level,index){
   if(level==='vmbo'||(level==='mbo'&&index%2===0)){
     return {prompt:setup+' Wat doet de meting ‘'+first.name+'’ in het model?',
       options:['Ze daalt','Ze blijft gelijk','Ze stijgt'],correct:first.value===second.value?1:first.value<second.value?2:0,
-      explanation:proof,hint:module.demo[index%3][2]};
+      explanation:proof,hint:'Zet in Vrij proberen '+input.label.toLowerCase()+' op '+A+' en lees ‘'+first.name+'’ af. Zet de instelling daarna op '+B+' en vergelijk.'};
   }
   const places=Math.max(first.decimals,1);
   const multiplier=10**places;
