@@ -43,6 +43,8 @@ python3 -m http.server 3000 --directory site
 python3 bronnen/aardrijkskunde-verdieping/tests/browser.py
 ```
 
+De 83 model- en regressietests zijn geslaagd. De bron-outputcontrole vergelijkt 70 bestanden byte voor byte. De basiscontrole meldt één bestaande waarschuwing voor de pauzeknop van Stereolab. De bestaande A3-browserregressie is op 1280 en 390 px geslaagd, inclusief onafhankelijke pijlen en labels, tabbehoud en geblokkeerde opslag.
+
 De Chromium-proef gebruikt 1280 × 940 en 390 × 844. Naast de negen nieuwe proeven controleert deze de CBS-jaarvergelijking, 2D/3D-kaartnavigatie, de bestaande Amazonescène, de nieuwe klimaatdiagrammen, procesfocus, toetsenbordbediening, scorebeheer, verminderde beweging en horizontale overloop. De screenshots bij de PR staan in [controles](../../controles/aardrijkskunde-sessie23/).
 
 ## Grenzen en integratie
