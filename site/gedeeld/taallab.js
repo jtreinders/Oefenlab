@@ -3,6 +3,9 @@
 // Grammatica: alles = een html-bestand met <body data-labs="to-be,a-an:tatoeba,…"> en een keuzelijst #onderdeel:
 // dezelfde motor, met alle onderdelen van de taal. De voortgang per onderdeel is dezelfde als in het kleine lab.
 // Oefenvormen: klik (woorden aanklikken), kies (knoppen) en vul (typen). Niets wordt verstuurd; voortgang alleen in localStorage.
+import { meng, registreer } from '../nederlands/taallabs/grammatica/mengen.mjs';
+const MIX = 'alles-door-elkaar';
+
 const $ = s => document.querySelector(s);
 const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const vak = document.body.dataset.vak, taal = document.body.dataset.taal || 'en';
@@ -12,12 +15,36 @@ const KEUZE = `taallab_${vak}_alles`;
 let labId, LAB, EXTRA, SLEUTEL, STAPPEN;
 // Laadt het databestand (naast de pagina) en eventueel <lab>.tatoeba.js, met vertaling en bronvermelding per zin.
 let laadNr = 0;
+const bronLaadt = new Map();
+function laadBron(id, extra) {
+  if (!bronLaadt.has(id)) {
+    const laden = id === 'context'
+      ? import('../nederlands/taallabs/grammatica/context.mjs').then(m => ({ data: m.maakContext(taal), extra: null }))
+      : Promise.all([import(new URL(`${id}.js`, location.href).href), extra ? import(new URL(`${id}.${extra}.js`, location.href).href) : null])
+        .then(([d,e]) => ({ data: d.default, extra: e?.default || null }));
+    bronLaadt.set(id,laden.catch(fout => { bronLaadt.delete(id); throw fout; }));
+  }
+  return bronLaadt.get(id);
+}
+let bronnen = [];
+const mixStappen = [
+  { id: 'herkennen', nr: 1, naam: 'Herkennen', kort: 'Klik aan of kies een vorm.', vormen: ['klik','kies'] },
+  { id: 'toepassen', nr: 2, naam: 'Toepassen', kort: 'Vul in of zet in de goede volgorde.', vormen: ['vul','orden'] },
+  { id: 'mix', nr: 3, naam: 'Alles door elkaar', kort: 'Alle oefenvormen.', vormen: ['klik','kies','vul','orden'] }
+];
 async function laadLab(id, extra) {
   const nr = ++laadNr;
-  const [data, ex] = await Promise.all([import(new URL(`${id}.js`, location.href).href), extra ? import(new URL(`${id}.${extra}.js`, location.href).href) : null]);
-  if (nr !== laadNr) return false;                 // intussen is een ander onderdeel gekozen
-  labId = id; LAB = data.default; EXTRA = ex ? ex.default : null; SLEUTEL = `taallab_${vak}_${id}`;
-  STAPPEN = maakStappen(); S = leesStaat();
+  const gemengd = id === MIX;
+  const bron = gemengd ? { data: { titel: 'Alle onderdelen door elkaar', regels: {} }, extra: null } : await laadBron(id,extra);
+  const groep = gemengd ? await Promise.all(ALLES.filter(o => o.id !== MIX).map(async o => {
+    const b = await laadBron(o.id,o.extra);
+    return { id: o.id, titel: b.data.titel, stappen: maakStappen(b.data,b.extra,o.id) };
+  })) : [];
+  if (nr !== laadNr) return false;
+  labId = id; LAB = bron.data; EXTRA = bron.extra; SLEUTEL = `taallab_${vak}_${id}`;
+  bronnen = groep;
+  STAPPEN = gemengd ? mixStappen : maakStappen(LAB,EXTRA,id);
+  S = leesStaat();
   return true;
 }
 const RONDE = 10, GEHAALD = 8;
@@ -30,11 +57,11 @@ const VORMNAAM = { klik: 'aanklikken', kies: 'kiezen', vul: 'invullen', orden: '
 // orden (zet in volgorde): "She often plays tennis.||regel". Elk woord is een blokje; "in~the~park" blijft één blokje.
 // Een tweede goede volgorde staat in het tweede veld: "Zin één.|Zin twee.|regel".
 function maakItem(stap, ruw, nr) {
-  const [zin, antwoord, regel, opties] = ruw.split('|');
+  const [zin, antwoord, regel, opties, vraag] = ruw.split('|');
   if (stap.vorm === 'orden') {
     // Het leesteken aan het einde hoort niet bij een blokje: anders verraadt het welk blokje achteraan moet.
     const eind = (zin.match(/[.?!]$/) || [''])[0], kaal = t => t.trim().replace(/[.?!]$/, ''), los = t => kaal(t).split(' ').map(c => c.replace(/~/g, ' '));
-    return { id: `${stap.id}:${nr}`, woorden: [], doel: [], gaten: 0, eind, stukken: los(zin), antwoord: [zin, ...(antwoord ? antwoord.split('/') : [])].map(a => [los(a).join(' ')]), regel };
+    return { id: `${stap.id}:${nr}`, woorden: [], doel: [], gaten: 0, eind, stukken: los(zin), antwoord: [zin, ...(antwoord ? antwoord.split('/') : [])].map(a => [los(a).join(' ')]), regel, vraag };
   }
   const woorden = [], doel = []; let gaten = 0;
   for (const deel of zin.split(' ')) {
@@ -43,11 +70,12 @@ function maakItem(stap, ruw, nr) {
     else if (deel.includes('___')) { const g = deel.match(/^(.*?)___(.*?)([.,!?]*)$/); woorden.push({ w: '___', voor: g[1], achter: g[2], na: g[3], gat: true, gi: gaten++ }); }
     else { const n = deel.match(/^(.*?)([.,!?]*)$/); woorden.push({ w: n[1], na: n[2] }); }
   }
-  return { id: `${stap.id}:${nr}`, woorden, doel, gaten, antwoord: antwoord ? antwoord.split('/').map(a => a.split('+')) : [], regel, opties: opties ? opties.split(',') : stap.opties };
+  return { id: `${stap.id}:${nr}`, woorden, doel, gaten, antwoord: antwoord ? antwoord.split('/').map(a => a.split('+')) : [], regel, vraag, opties: opties ? opties.split(',') : stap.opties };
 }
-const maakStappen = () => LAB.stappen.map((s, i) => {
-  const st = { ...s, nr: i + 1 }; st.items = s.zinnen.map((z, k) => maakItem(s, z, k));
-  for (const [z, nl, nr, maker, nlNr] of EXTRA?.[s.id] || []) st.items.push({ ...maakItem(s, z, `t${nr}`), nl, bron: { nr, maker, nlNr } });
+const maakStappen = (lab, extra, id) => lab.stappen.map((s, i) => {
+  const st = { ...s, nr: i + 1, labId: id, titel: lab.titel, regels: lab.regels };
+  st.items = s.zinnen.map((z, k) => maakItem(s, z, k));
+  for (const [z, nl, nr, maker, nlNr] of extra?.[s.id] || []) st.items.push({ ...maakItem(s, z, `t${nr}`), nl, bron: { nr, maker, nlNr } });
   return st;
 });
 const bronRegel = b => `Zin: Tatoeba nr. ${b.nr}${b.maker ? ` (${esc(b.maker)})` : ''}, vertaling nr. ${b.nlNr}. Licentie CC BY 2.0 FR.`;
@@ -60,15 +88,18 @@ const schud = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.flo
 // ---------- toestand ----------
 let S;
 function leesStaat() {
-  let st = { tab: 'vrij', voortgang: {}, gezien: [], uitleg: 0 };
+  let st = { tab: 'vrij', voortgang: {}, gezien: [], uitleg: 0, herhaal: {}, mixGezien: [] };
   try { const o = JSON.parse(localStorage.getItem(SLEUTEL) || 'null'); if (o && typeof o === 'object') st = { ...st, ...o, voortgang: { ...(o.voortgang || {}) }, gezien: Array.isArray(o.gezien) ? o.gezien : [] }; } catch { /* zonder opslag werkt het lab ook */ }
+  if (!st.herhaal || typeof st.herhaal !== 'object') st.herhaal = {};
+  if (!Array.isArray(st.mixGezien)) st.mixGezien = [];
   if (!['oefen', 'vrij', 'uitleg'].includes(st.tab)) st.tab = 'vrij';
   return st;
 }
 let opslagWerkt = true;
 const bewaar = () => { try { localStorage.setItem(SLEUTEL, JSON.stringify(S)); opslagWerkt = true; } catch { opslagWerkt = false; } };
 const URLP = new URLSearchParams(location.search), tabUitUrl = URLP.get('tab');
-let R = { oefen: null, vrij: null };          // lopende ronde per werkvorm (niet bewaard)
+let R = { oefen: null, vrij: null };
+const rondes = new Map();          // lopende ronde per werkvorm (niet bewaard)
 
 function kiesItems(stap, aantal) {
   const gezien = new Set(S.gezien), vers = stap.items.filter(i => !gezien.has(i.id));
@@ -76,17 +107,35 @@ function kiesItems(stap, aantal) {
   S.gezien = [...S.gezien, ...pool.map(i => i.id)].slice(-150);
   return pool;
 }
+function gemengdeZinnen(vormen, aantal, adaptief) {
+  const gezien = new Set(S.mixGezien);
+  const lijst = meng(bronnen,aantal,adaptief ? S.herhaal : {},bron => {
+    return schud(bron.stappen.filter(s => vormen.includes(s.vorm)).flatMap(stap => stap.items.map(item => ({
+      stap, item, sleutel: `${bron.id}:${item.id}`
+    })))).sort((a,b) => Number(gezien.has(a.sleutel)) - Number(gezien.has(b.sleutel)));
+  },schud).map(b => b.item);
+  S.mixGezien = [...S.mixGezien,...lijst.map(b => b.sleutel)].slice(-240);
+  return lijst;
+}
 function nieuweVraag(r) {
-  r.q = { item: r.items[r.i], keuze: [], tekst: '', poging: 0, hint: 0, goed: null, fout: false, fb: null, volg: [] };
+  r.q = { item: r.items[r.i], keuze: [], tekst: '', poging: 0, hint: r.lijst && r.modus === 'oefen' && r.hulp === 0 ? 1 : 0, goed: null, fout: false, fb: null, volg: [] };
   const st = r.q.item.stukken;
   if (st) { let p; do { p = schud(st.map((_, i) => i)); } while (st.length > 1 && p.every((v, i) => v === i)); r.q.pool = p; }
 }
-function startOefen(nr) { const stap = STAPPEN[nr - 1]; R.oefen = { modus: 'oefen', stap, items: kiesItems(stap, RONDE), i: 0, res: [], hints: 0 }; nieuweVraag(R.oefen); render(); $('#left .prompt')?.focus(); }
-function startVrij() {
-  const items = schud(STAPPEN.flatMap(st => kiesItems(st, 4).map(item => ({ item, stap: st }))));
-  R.vrij = { modus: 'vrij', lijst: items, i: 0, res: [], hints: 0 };
-  R.vrij.stap = items[0].stap; R.vrij.items = items.map(x => x.item); nieuweVraag(R.vrij);
+function startOefen(nr) {
+  const stap = STAPPEN[nr - 1];
+  const lijst = labId === MIX ? gemengdeZinnen(stap.vormen,RONDE,true) : null;
+  const items = lijst ? lijst.map(x => x.item) : kiesItems(stap,RONDE);
+  R.oefen = { modus: 'oefen', stap, items, lijst, i: 0, res: [], hints: 0, hulp: 0, reeks: 0 };
+  nieuweVraag(R.oefen); render(); $('#left .prompt')?.focus();
 }
+function startVrij() {
+  const lijst = labId === MIX ? gemengdeZinnen(mixStappen[2].vormen,bronnen.length,false)
+    : schud(STAPPEN.flatMap(stap => kiesItems(stap,4).map(item => ({ item, stap }))));
+  R.vrij = { modus: 'vrij', lijst, i: 0, res: [], hints: 0, items: lijst.map(x => x.item) };
+  nieuweVraag(R.vrij);
+}
+const grens = lengte => Math.ceil(lengte * GEHAALD / RONDE);
 
 // ---------- het beeld: de zin ----------
 function tekenZin(item, stap, q) {
@@ -98,7 +147,7 @@ function tekenZin(item, stap, q) {
       : q.volg.length ? q.volg.map(i => `<span class="tokw"><span class="tokrij"><button type="button" class="tok" data-weg="${i}" aria-label="${esc(item.stukken[i])}: haal weg">${esc(item.stukken[i])}</button></span><span class="lab"></span></span>`).join('') + punt
       : '<span class="leeg">Klik hieronder de woorden aan, in de goede volgorde.</span>';
     $('#stage').innerHTML = `<div class="zin" lang="${taal}" role="group" aria-label="Jouw zin">${rij}</div>`;
-    $('#caption').innerHTML = klaar && LAB.regels[item.regel] ? `<div class="f">Regel</div><div class="hand">${LAB.regels[item.regel]}</div>` : '';
+    $('#caption').innerHTML = klaar && stap.regels?.[item.regel] ? `<div class="f">Regel</div><div class="hand">${stap.regels?.[item.regel]}</div>` : '';
     return;
   }
   const html = item.woorden.map((x, i) => {
@@ -115,7 +164,7 @@ function tekenZin(item, stap, q) {
     return `<span class="tokw"><span class="tokrij"><span class="tok">${esc(x.w)}</span>${na}</span><span class="lab"></span></span>`;
   }).join('');
   $('#stage').innerHTML = `<div class="zin" lang="${taal}" role="group" aria-label="De zin">${html}</div>`;
-  $('#caption').innerHTML = klaar && LAB.regels[item.regel] ? `<div class="f">Regel</div><div class="hand">${LAB.regels[item.regel]}</div>` : '';
+  $('#caption').innerHTML = klaar && stap.regels?.[item.regel] ? `<div class="f">Regel</div><div class="hand">${stap.regels?.[item.regel]}</div>` : '';
 }
 const hoofd = (t, i, x) => i === 0 && !x?.voor ? t[0].toUpperCase() + t.slice(1) : t;      // een antwoord vooraan in de zin krijgt een hoofdletter
 // Beslisboom in Uitleg (optioneel): LAB.uitleg.boom = { titel, start, knopen: { id: { vraag, uitleg?, opties: [[tekst, naar], …] } of { eind } } }.
@@ -142,9 +191,9 @@ function meld(t) { const m = $('#melding'); m.textContent = ''; setTimeout(() =>
 
 // ---------- vraag ----------
 const isGoed = (item, o) => item.antwoord.some(a => a.join('+') === o);
-function hints(item, stap) { return [stap.hint, LAB.regels[item.regel]].filter(Boolean); }
+function hints(item, stap) { return [stap.hint, stap.regels?.[item.regel]].filter(Boolean); }
 function renderVraag(r) {
-  const q = r.q, item = q.item, stap = r.modus === 'vrij' ? r.lijst[r.i].stap : r.stap, klaar = q.goed !== null, oef = r.modus === 'oefen';
+  const q = r.q, item = q.item, stap = r.lijst?.[r.i]?.stap || r.stap, klaar = q.goed !== null, oef = r.modus === 'oefen';
   tekenZin(item, stap, q);
   const h = hints(item, stap), toonHint = q.hint ? `<div class="fb hint"><b>Hint.</b> ${h.slice(0, q.hint).join(' ')}</div>` : '';
   const laatste = oef && r.i === r.items.length - 1;
@@ -155,8 +204,8 @@ function renderVraag(r) {
   if (stap.vorm === 'klik') invoer = `<p class="keuzeregel">Jouw keuze: <b lang="${taal}">${esc(q.keuze.map(i => item.woorden[i].w).join(', ')) || '–'}</b></p>`;
   const knoppen = klaar ? `<button type="button" class="btn" id="q-verder">${laatste ? 'Bekijk je resultaat' : 'Volgende zin →'}</button>`
     : `${stap.vorm === 'klik' || stap.vorm === 'orden' ? '<button type="button" class="btn" id="q-check">Controleer</button>' : ''}${stap.vorm === 'orden' && q.volg.length ? '<button type="button" class="btn sec" id="q-leeg">Opnieuw</button>' : ''}${q.hint < h.length ? `<button type="button" class="btn sec hintbtn" id="q-hint">${q.hint ? 'Meer hulp' : 'Hint'}</button>` : ''}`;
-  $('#left').innerHTML = `<div class="qhead"><span>${oef ? `${stap.nr}. ${esc(stap.naam)} · zin ${r.i + 1} van ${r.items.length}` : `Vrij proberen · zin ${r.res.length + 1}`}</span><span class="tag">${VORMNAAM[stap.vorm]}</span><span class="grow"></span>${oef ? '<button type="button" class="link" id="q-stop">Stoppen</button>' : ''}</div>
-    <section class="card step"><div class="prompt" tabindex="-1"><div class="ask">${esc(LAB.titel)}</div><div class="big vraagtekst">${stap.vraag}</div></div>${item.nl ? (q.vert ? `<p class="vertaling" id="q-vertaling" tabindex="-1"><span class="vlabel">Nederlands:</span> ${esc(item.nl)}</p>` : '<p class="vertknop"><button type="button" class="btn sec" id="q-vert">Toon de vertaling</button></p>') : ''}
+  $('#left').innerHTML = `<div class="qhead"><span>${oef ? `${r.stap.nr}. ${esc(r.stap.naam)} · zin ${r.i + 1} van ${r.items.length}` : `Vrij proberen · zin ${r.res.length + 1}`}</span><span class="tag">${VORMNAAM[stap.vorm]}</span>${r.lijst && oef ? `<span class="tag">${['Met hulp','Minder hulp','Zelfstandig'][r.hulp]}</span>` : ''}<span class="grow"></span>${oef ? '<button type="button" class="link" id="q-stop">Stoppen</button>' : ''}</div>
+    <section class="card step"><div class="prompt" tabindex="-1"><div class="ask">${esc(stap.titel)}</div><div class="big vraagtekst">${item.vraag ? esc(item.vraag) : stap.vraag}</div></div>${item.nl ? (q.vert ? `<p class="vertaling" id="q-vertaling" tabindex="-1"><span class="vlabel">Nederlands:</span> ${esc(item.nl)}</p>` : '<p class="vertknop"><button type="button" class="btn sec" id="q-vert">Toon de vertaling</button></p>') : ''}
     ${invoer}${toonHint}<div class="fb ${q.fb?.soort || ''}" id="q-fb">${q.fb?.html || ''}</div><div class="actions">${knoppen}</div>${klaar && item.bron ? `<p class="bronregel">${bronRegel(item.bron)}</p>` : ''}</section>`;
   document.querySelectorAll('#stage button.tok').forEach(b => b.onclick = () => { const i = +b.dataset.i, k = q.keuze.indexOf(i); if (k >= 0) q.keuze.splice(k, 1); else q.keuze.push(i); q.foutKeuze = []; render(); document.querySelector(`#stage button[data-i="${i}"]`)?.focus(); });
   document.querySelectorAll('[data-opt]').forEach(b => b.onclick = () => controleer(r, stap, b.dataset.opt));
@@ -196,7 +245,7 @@ function controleer(r, stap, invoer) {
     wat = `Jij typte: <b lang="${taal}">${esc(invoer.trim())}</b>.`;
   }
   q.poging++;
-  const regel = LAB.regels[item.regel] || '';
+  const regel = stap.regels?.[item.regel] || '';
   if (goed) { q.goed = true; q.fb = { soort: 'good', html: `<b>Goed!</b> ${regel}` }; }
   else if (q.poging < 2 && !(stap.vorm === 'kies' && item.opties.length <= 2)) {
     q.fout = true; q.hint = Math.max(q.hint, 1);
@@ -209,11 +258,17 @@ function controleer(r, stap, invoer) {
 }
 function verder(r) {
   const q = r.q; r.res.push({ zin: zinTekst(q.item, true), schoon: !q.fout });
+  if (r.lijst && r.modus === 'oefen') {
+    registreer(S.herhaal,r.lijst[r.i].stap.labId,!q.fout);
+    r.reeks = q.fout ? 0 : r.reeks + 1;
+    if (q.fout) r.hulp = Math.max(0,r.hulp-1);
+    else if (r.reeks >= (r.hulp === 0 ? 2 : 3)) { r.hulp = Math.min(2,r.hulp+1); r.reeks = 0; }
+  }
   r.i++;
   if (r.modus === 'vrij') { if (r.i >= r.lijst.length) { const res = r.res, hn = r.hints; startVrij(); R.vrij.res = res; R.vrij.hints = hn; } else nieuweVraag(r); render(); $('#left .prompt')?.focus(); return; }
   if (r.i >= r.items.length) {
     const schoon = r.res.filter(x => x.schoon).length, p = S.voortgang[r.stap.id] || { best: 0 };
-    p.best = Math.max(p.best, schoon); if (schoon >= GEHAALD) p.gehaald = true; S.voortgang[r.stap.id] = p; r.klaar = true;
+    p.best = Math.max(p.best, schoon); if (schoon >= grens(r.items.length)) p.gehaald = true; S.voortgang[r.stap.id] = p; r.klaar = true;
     render(); $('#left h2')?.focus(); return;
   }
   nieuweVraag(r); render(); $('#left .prompt')?.focus();
@@ -227,9 +282,9 @@ function renderOefen() {
     const volgende = STAPPEN[r.stap.nr];
     $('#left').innerHTML = `<section class="card"><h2 tabindex="-1">Resultaat</h2><p>${r.stap.nr}. ${esc(r.stap.naam)}</p>
       <div class="sumgrid"><div><b>${schoon}</b>zonder fout</div><div><b>${r.res.length - schoon}</b>met een fout</div><div><b>${r.hints}</b>hints</div></div>
-      ${schoon >= GEHAALD ? `<div class="fb good"><b>Gehaald!</b> ${volgende ? `Ga door met stap ${volgende.nr}: ${esc(volgende.naam.toLowerCase())}.` : 'Je hebt alle stappen van dit lab gedaan.'}</div>` : `<div class="fb bad"><b>Nog niet gehaald.</b> Je hebt ${GEHAALD} van de ${RONDE} zinnen zonder fout nodig. Bekijk de uitleg en oefen deze stap nog een keer.</div>`}
+      ${schoon >= grens(r.items.length) ? `<div class="fb good"><b>Gehaald!</b> ${volgende ? `Ga door met stap ${volgende.nr}: ${esc(volgende.naam.toLowerCase())}.` : 'Je hebt alle stappen van dit lab gedaan.'}</div>` : `<div class="fb bad"><b>Nog niet gehaald.</b> Je hebt ${grens(r.items.length)} van de ${r.items.length} zinnen zonder fout nodig. Bekijk de uitleg en oefen deze stap nog een keer.</div>`}
       <ul class="reslist" lang="${taal}">${r.res.map(x => `<li><span class="mk ${x.schoon ? 'ok' : 'no'}">${x.schoon ? '✓' : '✗'}</span>${esc(x.zin)}</li>`).join('')}</ul>
-      <div class="actions">${schoon >= GEHAALD && volgende ? `<button type="button" class="btn" id="r-volgende">Stap ${volgende.nr} →</button>` : ''}<button type="button" class="btn ${schoon >= GEHAALD && volgende ? 'sec' : ''}" id="r-opnieuw">Nog een ronde</button><button type="button" class="btn sec" id="r-terug">Naar het overzicht</button></div></section>`;
+      <div class="actions">${schoon >= grens(r.items.length) && volgende ? `<button type="button" class="btn" id="r-volgende">Stap ${volgende.nr} →</button>` : ''}<button type="button" class="btn ${schoon >= grens(r.items.length) && volgende ? 'sec' : ''}" id="r-opnieuw">Nog een ronde</button><button type="button" class="btn sec" id="r-terug">Naar het overzicht</button></div></section>`;
     $('#r-volgende') && ($('#r-volgende').onclick = () => startOefen(volgende.nr));
     $('#r-opnieuw').onclick = () => startOefen(r.stap.nr); $('#r-terug').onclick = () => { R.oefen = null; render(); };
     return;
@@ -237,13 +292,23 @@ function renderOefen() {
   if (r) return renderVraag(r);
   tekenZin(null);
   const eerste = STAPPEN.find(s => !S.voortgang[s.id]?.gehaald);
-  $('#left').innerHTML = `<section class="card"><h2>Oefenen</h2><p>${STAPPEN.length === 3 ? 'Drie' : STAPPEN.length} stappen, van makkelijk naar moeilijk. Een ronde is ${RONDE} zinnen. Met ${GEHAALD} zinnen zonder fout heb je de stap gehaald.</p>
-    <ol class="path">${STAPPEN.map(s => { const p = S.voortgang[s.id]; return `<li class="${s === eerste ? 'next' : ''} ${p?.gehaald ? 'mastered' : ''}"><span class="lvnum">${p?.gehaald ? '✓' : s.nr}</span><span class="lvtxt"><b>${esc(s.naam)}</b><span>${s.kort}</span><span class="ex" lang="${taal}">${esc(zinTekst(s.items[0], false))}</span></span><span class="lvact"><button type="button" class="btn sec" data-start="${s.nr}">Start</button><span class="small">${p?.gehaald ? 'gehaald' : p ? `beste: ${p.best} van ${RONDE}` : 'nog niet gedaan'}</span></span></li>`; }).join('')}</ol>
+  const lengte = labId === 'context' ? STAPPEN[0].items.length : RONDE;
+  const adaptief = labId === MIX ? '<p>Na een fout geeft de volgende vraag meer hulp. Onderdelen die je lastig vindt, krijgen voorrang in de volgende ronde.</p>' : '';
+  $('#left').innerHTML = `<section class="card"><h2>Oefenen</h2><p>${STAPPEN.length === 3 ? 'Drie' : STAPPEN.length} stappen, van makkelijk naar moeilijk. Een ronde is ${lengte} zinnen. Met ${grens(lengte)} zinnen zonder fout heb je de stap gehaald.</p>${adaptief}
+    <ol class="path">${STAPPEN.map(s => { const p = S.voortgang[s.id]; return `<li class="${s === eerste ? 'next' : ''} ${p?.gehaald ? 'mastered' : ''}"><span class="lvnum">${p?.gehaald ? '✓' : s.nr}</span><span class="lvtxt"><b>${esc(s.naam)}</b><span>${s.kort}</span><span class="ex" lang="${taal}">${s.items ? esc(zinTekst(s.items[0], false)) : ''}</span></span><span class="lvact"><button type="button" class="btn sec" data-start="${s.nr}">Start</button><span class="small">${p?.gehaald ? 'gehaald' : p ? `beste: ${p.best} van ${lengte}` : 'nog niet gedaan'}</span></span></li>`; }).join('')}</ol>
     <p class="small">Je voortgang blijft in deze browser.${opslagWerkt ? '' : ' <b>Let op: deze browser bewaart niets.</b>'}</p></section>`;
   document.querySelectorAll('[data-start]').forEach(b => b.onclick = () => startOefen(+b.dataset.start));
 }
 function renderVrij() { if (!R.vrij) startVrij(); renderVraag(R.vrij); }
 function renderUitleg() {
+  if (labId === MIX) {
+    tekenZin(null);
+    const links = bronnen.map(b => `<li><a href="?onderdeel=${b.id}&amp;tab=uitleg">${esc(b.titel)}</a></li>`).join('');
+    $('#left').innerHTML = `<section class="card"><h2>Alle onderdelen door elkaar</h2>
+      <p>Herken eerst wat de vraag vraagt. Zoek dan de regel voor tijd, woordsoort, zinsdeel of woordvolgorde.</p>
+      <p>Bekijk de uitleg van het onderdeel dat je wilt herhalen.</p><ul>${links}</ul></section>`;
+    return;
+  }
   const u = LAB.uitleg, vb = u.voorbeelden, k = Math.min(S.uitleg, vb.length - 1), v = vb[k];
   const item = maakItem({ id: 'vb' }, v.zin, k);
   tekenZin(item, { vorm: 'klik' }, { keuze: [], goed: true });
@@ -278,15 +343,26 @@ $('#wis-voortgang').onclick = () => {
   if (!(render.wis && nu - render.wis < 5000)) { render.wis = nu; st.textContent = 'Je voortgang wissen? Klik nog een keer om te bevestigen.'; return; }
   // Op Grammatica: alles wis je de voortgang van alle onderdelen (die is gedeeld met de kleine labs).
   for (const { id } of ALLES) try { localStorage.removeItem(`taallab_${vak}_${id}`); } catch { /* geen opslag */ }
-  render.wis = 0; S = { tab: S.tab, voortgang: {}, gezien: [], uitleg: 0 }; R = { oefen: null, vrij: null }; render(); st.textContent = 'Voortgang gewist.';
+  rondes.clear(); render.wis = 0; S = { tab: S.tab, voortgang: {}, gezien: [], uitleg: 0, herhaal: {}, mixGezien: [] }; R = { oefen: null, vrij: null }; render(); st.textContent = 'Voortgang gewist.';
 };
-const docentAantal = () => { $('#docent-aantal').textContent = STAPPEN.map(s => `${s.naam.toLowerCase()} ${s.items.length}`).join(', '); };
+const docentAantal = () => {
+  $('#docent-aantal').textContent = labId === MIX
+    ? String(bronnen.reduce((n,b) => n + b.stappen.reduce((t,s) => t + s.items.length,0),0))
+    : STAPPEN.map(s => `${s.naam.toLowerCase()} ${s.items.length}`).join(', ');
+};
 
 // ---------- Grammatica: alles: onderdeel kiezen ----------
 async function kiesOnderdeel(id, focus) {
-  const o = ALLES.find(x => x.id === id) || ALLES[0], tab = S.tab;
-  if (!await laadLab(o.id, o.extra)) return;
-  S.tab = tab; R = { oefen: null, vrij: null }; boomPad = null;
+  const o = ALLES.find(x => x.id === id) || ALLES[0];
+  rondes.set(labId,R);
+  try {
+    if (!await laadLab(o.id, o.extra)) return;
+  } catch {
+    $('#onderdeel').value = labId;
+    meld('Het onderdeel kon niet laden. Probeer het opnieuw.');
+    return;
+  }
+  S.tab = $('nav.tabs [aria-selected=true]').dataset.tab; R = rondes.get(o.id) || { oefen: null, vrij: null }; boomPad = null;
   try { localStorage.setItem(KEUZE, JSON.stringify({ lab: o.id })); } catch { /* geen opslag */ }
   try { const u = new URL(location.href); u.searchParams.set('onderdeel', o.id); u.searchParams.delete('tab'); history.replaceState(null, '', u); } catch { /* bijvoorbeeld file:// */ }
   $('#onderdeel').value = o.id;

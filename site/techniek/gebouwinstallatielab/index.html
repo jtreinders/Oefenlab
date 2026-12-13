@@ -22,6 +22,7 @@
       <button type="button" role="tab" id="tab-uitleg" data-tab="uitleg" aria-controls="werkblad" aria-selected="false" tabindex="-1">Uitleg</button>
     </nav>
   </header>
+  <p id="simulatie-startmelding" role="status">De simulatie wordt geladen. Laad de pagina opnieuw als dit bericht blijft staan.</p>
   <main>
     <div class="pick modulekeuze">
       <label for="module">Onderdeel in de woning</label>
@@ -75,6 +76,6 @@
 <!-- /over-dit-onderdeel -->
 <script src="../../terug.js" defer></script>
 <script src="../../gedeeld/animatie-bediening.js" defer></script>
-<script type="module" src="app.mjs"></script>
+<script src="../../simulatie-start.js" data-module="app.js" defer></script>
 </body>
 </html>

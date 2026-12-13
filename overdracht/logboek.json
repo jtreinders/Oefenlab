@@ -1396,6 +1396,26 @@
     ]
   },
   {
+    "id": "schaal-universum-zoombediening",
+    "publicatiedatum": null,
+    "titel": "Zoom met het toetsenbord of twee vingers",
+    "omschrijving": "Gebruik plus om in te zoomen en min om uit te zoomen. In het 3D-beeld kun je knijpen en daarna met een aparte tik een hemellichaam kiezen.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/schaal-universum/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "opgelost",
+    "prs": [
+      1345
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/schaal-universum/index.html",
+      "natuurkunde/schaal-universum/aanwijzer.mjs"
+    ]
+  },
+  {
     "id": "hist-natuurkunde-heelallab",
     "publicatiedatum": "2026-11-10",
     "titel": "Nieuw: Zon, maan en sterren",
@@ -6517,6 +6537,69 @@
     "prs": [
       1311,
       1343
+    ]
+  },
+  {
+    "id": "schaallab-schaalreizen",
+    "publicatiedatum": null,
+    "titel": "Schaallab: van plancklengte tot heelal",
+    "omschrijving": "Zoek, zoom en vergelijk 336 afmetingen en afstanden. Bekijk hoe elke maat is bepaald en oefen met machten van tien.",
+    "vak": "natuurkunde",
+    "lab": null,
+    "onderdeel": "Schaallab",
+    "url": "natuurkunde/schaallab/index.html",
+    "type": "nieuw",
+    "prs": [
+      1314
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/schaallab/index.html",
+      "natuurkunde/schaallab/catalogus.json",
+      "natuurkunde/schaallab/schaallab.mjs"
+    ]
+  },
+  {
+    "id": "schaal-universum-beweging-tijd",
+    "publicatiedatum": null,
+    "titel": "Onderzoek beweging en tijd in het heelal",
+    "omschrijving": "Vergelijk mogelijke banen voor Andromeda en de Melkweg, bekijk getijdenstaarten en onderzoek hoeveel jaar het licht van verre sterrenstelsels onderweg is.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/schaal-universum/index.html",
+    "onderdeel": null,
+    "url": "natuurkunde/schaal-universum/index.html#kosmische-proeven",
+    "type": "verbeterd",
+    "prs": [
+      1314
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/schaal-universum/index.html",
+      "natuurkunde/schaal-universum/banen.mjs",
+      "natuurkunde/schaal-universum/kosmologie.mjs"
+    ]
+  },
+  {
+    "id": "kwaliteitsronde-k0-simulaties-starten",
+    "publicatiedatum": null,
+    "titel": "Keuzemenu’s en simulaties laden weer",
+    "omschrijving": "Kies een onderwerp en open de uitleg, oefeningen en proeven. Als een simulatie niet kan starten, krijg je een melding in beeld.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Simulaties uit de ontwikkelmarathon",
+    "url": "techniek/autotechnieklab/index.html",
+    "type": "verbeterd",
+    "prs": [
+      1378
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "simulatie-start.js",
+      "techniek/autotechnieklab/index.html",
+      "techniek/autotechnieklab/app.js"
     ]
   }
 ]

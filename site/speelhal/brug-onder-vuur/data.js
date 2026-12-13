@@ -7,7 +7,7 @@ window.BR = {
     auto:    { naam: 'auto',        last: 140, lengte: 40, v: 80, geld: 90,  kleur: '#3ee8ff' },
     bus:     { naam: 'bus',         last: 260, lengte: 64, v: 62, geld: 150, kleur: '#ffd23f' },
     vracht:  { naam: 'vrachtwagen', last: 440, lengte: 76, v: 55, geld: 240, kleur: '#ff9b3d' },
-    tank:    { naam: 'tank',        last: 760, lengte: 70, v: 40, geld: 500, kleur: '#b38cff' }
+    tank:    { naam: 'zwaar transport',        last: 760, lengte: 70, v: 40, geld: 500, kleur: '#b38cff' }
   },
   levels: [
     {
@@ -29,7 +29,7 @@ window.BR = {
       ankers: [[200, 300], [200, 420], [760, 300], [760, 420], [200, 100], [760, 100]],
       golf: ['auto', 'bus', 'auto', 'vracht', 'bus', 'vracht', 'auto', 'vracht', 'tank'], wacht: 3.6,
       uitleg: 'Diep en breed, zonder pijler. Hoog op de rotsen zitten ankers voor kabels. Een kabel neemt alleen trek op: hang je wegdek eraan op, zoals bij een tuibrug.',
-      tip: 'Kabels mogen lang zijn (8 rastervakjes). Op het eind komt er een tank!'
+      tip: 'Kabels mogen lang zijn (8 rastervakjes). Op het eind komt er zwaar transport: een dieplader met een graafmachine!'
     }
   ]
 };

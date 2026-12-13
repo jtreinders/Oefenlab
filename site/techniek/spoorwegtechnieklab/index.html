@@ -21,6 +21,7 @@
       <button type="button" id="tab-uitleg" role="tab" data-mode="uitleg" aria-controls="work" aria-selected="false" tabindex="-1">Uitleg</button>
     </nav>
   </header>
+  <p id="simulatie-startmelding" role="status">De simulatie wordt geladen. Laad de pagina opnieuw als dit bericht blijft staan.</p>
   <div class="pick modulekeuze">
     <div><label class="picklabel" for="module">Kies een proef</label><select id="module"></select></div>
     <div><label class="picklabel" for="level">Niveau</label><select id="level">
@@ -75,6 +76,6 @@
 </details>
 <!-- /over-dit-onderdeel -->
 <script src="../../terug.js" defer></script>
-<script type="module" src="app.mjs"></script>
+<script src="../../simulatie-start.js" data-module="app.js" defer></script>
 </body>
 </html>

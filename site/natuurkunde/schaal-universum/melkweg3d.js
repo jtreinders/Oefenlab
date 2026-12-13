@@ -13,6 +13,7 @@
    ===================================================================== */
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {bijTikOpBeeld} from './aanwijzer.js';
 import {maakMarkering} from './markering.js';
 
 const RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -244,10 +245,7 @@ export async function maakMelkweg(houder, opties = {}) {
     controls.update(); teken(); id = requestAnimationFrame(stap);
   }
   controls.addEventListener('start', () => { T.afstDoel = null; vlucht = null; });
-  let neer = null;
-  canvas.addEventListener('pointerdown', e => { neer = [e.clientX, e.clientY]; });
-  canvas.addEventListener('pointerup', e => {
-    if (!neer || Math.hypot(e.clientX - neer[0], e.clientY - neer[1]) > 5) return;
+  bijTikOpBeeld(canvas, e => {
     const b = canvas.getBoundingClientRect(), mx = e.clientX - b.left, my = e.clientY - b.top; let best = null, bd = 18;
     for (const o of OBJECTEN) { v.copy(nuP(o)).project(camera); if (v.z > 1) continue; const d = Math.hypot((v.x + 1) / 2 * W - mx, (1 - v.y) / 2 * H - my); if (d < bd) { bd = d; best = o.id; } }
     if (best) kies(best);
@@ -258,7 +256,7 @@ export async function maakMelkweg(houder, opties = {}) {
     stop() { T.actief = false; cancelAnimationFrame(id); },
     kies, beginbeeld, info, zijaanzicht,
     lijst: OBJECTEN.map(o => ({i: o.id, naam: o.naam})),
-    zoom(f) { T.afstDoel = null; const off = camera.position.clone().sub(controls.target); camera.position.copy(controls.target).add(off.multiplyScalar(f)); },
+    zoom(f) { vlucht = null; T.afstDoel = null; const off = camera.position.clone().sub(controls.target); camera.position.copy(controls.target).add(off.multiplyScalar(f)); },
     zetNamen(a) { T.namen = a; }, zetRingen(a) { T.ringen = a; ringen.visible = a; },
     zetOog, oog,
     zetVorige(a) { mark.aan(a); if (!T.actief) teken(); },
