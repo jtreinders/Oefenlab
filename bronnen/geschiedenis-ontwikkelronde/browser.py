@@ -190,7 +190,7 @@ def main():
         expect(blocked.locator('[data-action="flow"]')).to_be_hidden()
         open_lab(blocked, LABS[0], "?werkvorm=uitleg")
         expect(tab(blocked, "Uitleg")).to_have_attribute("aria-selected", "true")
-        print("Alle labs: geblokkeerde opslag. Handelslab: minder beweging. Tijdreislab: uitlegdeeplink.")
+        print("Alle labs: geblokkeerde opslag. Handelsroutes: minder beweging. Grenzen door de tijd: uitlegdeeplink.")
         assert not errors, errors
         browser.close()
 

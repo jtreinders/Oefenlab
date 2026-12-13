@@ -205,7 +205,7 @@ window.ONDERDELEN = [
   },
   {
     vak: "geschiedenis", onderwerp: "geschiedenis",
-    titel: "Tijdreislab", soort: "Lab",
+    titel: "Grenzen door de tijd", soort: "Lab",
     schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
     tekst: "Vergelijk historische kaarten en ontdek hoe grenzen en handelsroutes veranderden.",
     zoektekst: "Reis door zes historische peiljaren. Vergelijk grenzen, bestuur en gebeurtenissen in Europa en de Lage Landen en volg wereldwijde handelsverbindingen.",
@@ -214,7 +214,7 @@ window.ONDERDELEN = [
   },
   {
     vak: "geschiedenis", onderwerp: "geschiedenis",
-    titel: "Industriële Revolutie", soort: "Simulatie",
+    titel: "Industriële revolutie", soort: "Lab",
     schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
     tekst: "Laat een textielstad groeien. Onderzoek banen, woningen, lonen en kinderarbeid.",
     zoektekst: "Vergelijk mechanisatie, stedelijke groei, woningbouw, transport en arbeidswetgeving in een fictieve industriestad tussen 1780 en 1900.",
@@ -223,7 +223,7 @@ window.ONDERDELEN = [
   },
   {
     vak: "geschiedenis", onderwerp: "geschiedenis",
-    titel: "Handelslab", soort: "Lab",
+    titel: "Handelsroutes", soort: "Lab",
     schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
     tekst: "Volg handelsroutes over land en zee en onderzoek koloniale macht en slavernij.",
     zoektekst: "Vergelijk vervoer op de Hanze, Zijderoutes, het VOC-netwerk, Atlantische routes en de Suezroute. Onderzoek goederenstromen, dwang en economische gevolgen.",
