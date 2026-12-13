@@ -117,6 +117,13 @@ function seek(next, announce = false) {
   }
   $('#stap').disabled = index === frames.length - 1;
   if (announce) announceFrame();
+  else {
+    // Tijdens het afspelen volgt het bijschrift het beeld, zonder elke stap voor te lezen.
+    const caption = $('#caption');
+    caption.setAttribute('aria-live', 'off');
+    const text = describe(id, frame);
+    if (caption.textContent !== text) caption.textContent = text;
+  }
 }
 
 function announceFrame() {
@@ -126,6 +133,7 @@ function announceFrame() {
       ? `${i ? 'Zonder' : 'Met'} ABS nog in beweging aan het einde van de meting.`
       : `${i ? 'Zonder' : 'Met'} ABS staat de auto na ${number(frame[key].x)} m stil.`).join(' ')
     : '');
+  $('#caption').setAttribute('aria-live', 'polite');
   if ($('#caption').textContent !== text) $('#caption').textContent = text;
 }
 
