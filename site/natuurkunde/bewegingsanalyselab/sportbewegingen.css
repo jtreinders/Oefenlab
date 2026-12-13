@@ -1,0 +1,56 @@
+/* Eigen opmaak van Sportbewegingen (naast oefenlab.css, lab.css en lo/sportlab.css). */
+@media (min-width:881px){.sport-layout.sb-wide{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr)}}
+.sb-panels{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;padding:6px}
+.sb-panels[data-count="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+.sb-panel{margin:0;min-width:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#f5f9fc}
+.sb-panel figcaption{padding:5px 8px;font-weight:700;font-size:.88rem;line-height:1.3;background:#fff;border-bottom:1px solid var(--line)}
+.sb-stage{position:relative}
+.sb-stage canvas,.sb-keten{display:block;width:100%}
+.sb-keten{border-top:1px dashed var(--line)}
+.sb-markers{position:absolute;inset:0;pointer-events:none}
+.sb-mark{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;width:36px;height:36px;min-height:0;padding:0;border-radius:50%;
+  border:2px solid var(--ink);background:#fff;color:var(--ink);font:700 1rem/1 "Atkinson Hyperlegible",sans-serif;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.sb-mark:hover{border-color:var(--vak);background:var(--wash)}
+.sb-mark.no{background:var(--badwash);border-color:var(--bad)}
+.sb-panels[data-count="2"] figcaption{min-height:3.3em}
+.sb-panels[data-count="2"] .sb-tag{display:table;margin:2px 0 0}
+.sb-tag{display:inline-block;margin-left:4px;padding:0 6px;border-radius:999px;font-size:.8rem;border:1px solid currentColor;white-space:nowrap}
+.sb-tag.goed{color:var(--good)}.sb-tag.minder{color:var(--bad)}.sb-tag.onzeker{color:var(--ol-hint)}
+.sb-bar{gap:6px 10px}
+.sb-barlabel{font-weight:700;font-size:.88rem}
+.sb-chips{display:flex;flex-wrap:wrap;gap:6px}
+.sb-chips .chipbtn{font-size:.86rem}
+.sb-time .sport-tools{padding:6px 10px}
+.sb-legend{padding:6px 12px 10px;font-size:.9rem;border-top:1px solid var(--line)}
+.sb-legend[hidden]{display:none}
+.sb-keys{display:flex;flex-wrap:wrap;gap:4px 14px;margin-bottom:4px;color:var(--muted);font-size:.84rem}
+.sb-keys span{display:inline-flex;align-items:center;gap:5px}
+.sw{display:inline-block;width:18px;height:12px;border-radius:3px;border:1px solid #5e130e}
+.sw.kort{background:#b3261e}
+.sw.lang{background:repeating-linear-gradient(135deg,#b3261e 0 3px,#f6cdc4 3px 6px)}
+.sw.vast{background:#d9725f;border-style:dashed}
+.sw.ring{width:14px;height:14px;border-radius:50%;border:4px solid #1f4e96;background:#fff}
+.sb-h{font-family:"Atkinson Hyperlegible",sans-serif!important;font-size:.95rem!important;margin:6px 0 2px}
+.sb-list{margin:0;padding-left:0;list-style:none;display:grid;gap:2px}
+.sb-num{display:inline-grid;place-items:center;min-width:1.4em;height:1.4em;border-radius:999px;border:1.5px solid #5e130e;color:#5e130e;font-weight:700;font-size:.8rem}
+.sb-measure{margin-top:4px}
+.sb-measure td{font-variant-numeric:tabular-nums}
+.sb-check{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:700}
+.sb-check input{width:20px;height:20px;accent-color:var(--vak)}
+.sb-seg{margin:4px 0 8px}
+.sb-verdict{margin:8px 0}
+.sb-cue{color:var(--muted)}
+.sb-choices .choice{flex:1 1 100%}
+.sb-tlist{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.sb-tlist li{display:grid;grid-template-columns:2em minmax(0,1fr);gap:8px;align-items:start}
+.sb-tlist p{margin:2px 0 0}
+.sb-tmark{display:grid;place-items:center;width:1.8em;height:1.8em;border-radius:50%;font-weight:700;border:2px solid}
+.sb-tlist .goed .sb-tmark{color:var(--good)}.sb-tlist .minder .sb-tmark{color:var(--bad)}.sb-tlist .onzeker .sb-tmark{color:var(--ol-hint)}
+.sb-sekse h3{margin-top:0}
+.sb-chart canvas{display:block;width:100%}
+@media (max-width:880px){
+  .sb-panels{padding:4px;gap:4px}
+  .sb-panel figcaption{font-size:.8rem;padding:4px 6px}
+  .sb-tag{display:block;margin:2px 0 0;width:max-content;max-width:100%;white-space:normal}
+}
+#meetwaarden:empty{display:none}
