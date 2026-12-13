@@ -6601,5 +6601,110 @@
       "techniek/autotechnieklab/index.html",
       "techniek/autotechnieklab/app.js"
     ]
+  },
+  {
+    "id": "sessie22-mechanismenlab",
+    "publicatiedatum": null,
+    "titel": "Onderzoek hoe mechanismen bewegen",
+    "omschrijving": "Bekijk lagers, koppelingen en stangen in doorsnede. Meet slip, toerental, trillingen en vermoeiing en vergelijk verschillende aandrijvingen.",
+    "vak": "techniek",
+    "lab": "techniek/mechanismenlab/",
+    "onderdeel": null,
+    "url": "techniek/mechanismenlab/#lager/vrij",
+    "type": "nieuw",
+    "prs": [
+      1392
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/mechanismenlab/index.html",
+      "techniek/mechanismenlab/modules.js",
+      "techniek/mechanismenlab/actuator.js",
+      "techniek/mechanismenlab/conditie.js",
+      "techniek/mechanismenlab/vermoeiing.js"
+    ]
+  },
+  {
+    "id": "sessie22-viercilinder",
+    "publicatiedatum": null,
+    "titel": "Volg vier cilinders op één krukas",
+    "omschrijving": "Bekijk de ontstekingsvolgorde en meet wat een defecte bougie doet met het koppel. Vergelijk ook twee kleptimingen.",
+    "vak": "techniek",
+    "lab": "techniek/motorenlab/",
+    "onderdeel": null,
+    "url": "techniek/motorenlab/index.html?motor=viercilinder",
+    "type": "verbeterd",
+    "prs": [
+      1392
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/motorenlab/index.html",
+      "techniek/motorenlab/meercilinder.js"
+    ]
+  },
+  {
+    "id": "sessie22-fabricage",
+    "publicatiedatum": null,
+    "titel": "Snijd plaat en test verbindingen",
+    "omschrijving": "Vergelijk een laser en een waterstraal. Test hoeveel last een bout, klinknagel, lijm- of soldeerverbinding kan dragen.",
+    "vak": "techniek",
+    "lab": "techniek/fabricagelab/",
+    "onderdeel": null,
+    "url": "techniek/fabricagelab/#straalsnijden/vrij",
+    "type": "verbeterd",
+    "prs": [
+      1392
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/fabricagelab/index.html",
+      "techniek/fabricagelab/straalsnijden.js",
+      "techniek/fabricagelab/verbinden.js"
+    ]
+  },
+  {
+    "id": "sessie22-productie",
+    "publicatiedatum": null,
+    "titel": "Test een sorteercel en machinecamera",
+    "omschrijving": "Onderzoek wanneer een beveiligde band weer mag starten. Stel de camera af zodat die brede en smalle doppen onderscheidt.",
+    "vak": "techniek",
+    "lab": "techniek/productielab/",
+    "onderdeel": null,
+    "url": "techniek/productielab/#sorteercel/vrij",
+    "type": "verbeterd",
+    "prs": [
+      1392
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/productielab/index.html",
+      "techniek/productielab/sorteercel.js",
+      "techniek/productielab/camera.js"
+    ]
+  },
+  {
+    "id": "sessie22-wkk",
+    "publicatiedatum": null,
+    "titel": "Haal bruikbare warmte uit rookgas",
+    "omschrijving": "Volg rookgas en retourwater door een warmtewisselaar. Meet wat warmtevraag en vervuiling doen met nuttig rendement.",
+    "vak": "techniek",
+    "lab": "techniek/turbinelab/",
+    "onderdeel": null,
+    "url": "techniek/turbinelab/#wkk/vrij",
+    "type": "verbeterd",
+    "prs": [
+      1392
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/turbinelab/index.html",
+      "techniek/turbinelab/wkk.js"
+    ]
   }
 ]

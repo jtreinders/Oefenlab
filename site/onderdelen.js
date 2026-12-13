@@ -2000,7 +2000,7 @@ window.ONDERDELEN = [
     titel: "Verbrandingsmotoren",
     schooltype: "geen", bouw: "geen", kwaliteitsstatus: "ontwikkeling",
     soort: "Lab",
-    tekst: "Kijk in een tweetakt-, viertakt- en dieselmotor en volg de slagen en de kleppen.", zoektekst: "Kijk in een tweetakt-, viertakt- en dieselmotor. Volg de slagen, de kleppen en de nokkenas, en reken aan slagvolume en compressieverhouding.",
+    tekst: "Kijk in een tweetakt-, viertakt- en dieselmotor en volg de slagen en de kleppen.", zoektekst: "Kijk in een tweetakt-, viertakt- en dieselmotor. Volg de slagen, de kleppen en de nokkenas, en reken aan slagvolume en compressieverhouding. Volg ook vier cilinders, ontstekingsvolgorde, sportieve kleptiming en gasdrukkoppel.",
     plaatje: "img/motorenlab.jpg",
     bestand: "techniek/motorenlab/"
   },
@@ -2041,6 +2041,16 @@ window.ONDERDELEN = [
     bestand: "techniek/transmissielab/"
   },
   {
+    vak: "techniek", onderwerp: "motoren",
+    titel: "Mechanismenlab",
+    schooltype: "beide", mbo: true, hogeronderwijs: true, bouw: "geen", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Laat lagers, koppelingen, stangen en een lineaire as bewegen.",
+    zoektekst: "Onderzoek lagers en smering, droge plaatkoppeling, vliegwiel, vierstangen, cardankoppeling, stappenmotor en servomotor. Meet trillingen, uitlijning, vermoeiing en onderhoudstrends.",
+    plaatje: "img/mechanismenlab.jpg",
+    bestand: "techniek/mechanismenlab/"
+  },
+  {
     vak: "techniek", onderwerp: "installaties",
     titel: "Warmtepomp en koelkast",
     schooltype: "geen", bouw: "geen", kwaliteitsstatus: "ontwikkeling",
@@ -2072,7 +2082,7 @@ window.ONDERDELEN = [
     titel: "Turbinelab",
     schooltype: "beide", mbo: true, hogeronderwijs: true, bouw: "bovenbouw",
     soort: "Lab",
-    tekst: "Volg stoom, gas en water door een turbine en onderzoek de energiebalans van centrales.", zoektekst: "Volg stoom, gas en water door een turbine. Vergelijk turbojet, turbofan en turboprop en onderzoek de energiebalans en kringloop van centrales. Voor vmbo, havo/vwo, mbo en hbo.",
+    tekst: "Volg stoom, gas en water door een turbine en onderzoek de energiebalans van centrales.", zoektekst: "Volg stoom, gas en water door een turbine. Vergelijk turbojet, turbofan en turboprop en onderzoek de energiebalans en kringloop van centrales. Voor vmbo, havo/vwo, mbo en hbo. Onderzoek warmteterugwinning en warmte-krachtkoppeling (WKK).",
     plaatje: "img/turbinelab.jpg",
     bestand: "techniek/turbinelab/"
   },
@@ -2090,7 +2100,7 @@ window.ONDERDELEN = [
     titel: "Fabricagelab",
     schooltype: "beide", mbo: true, hogeronderwijs: true, bouw: "geen", kwaliteitsstatus: "ontwikkeling",
     soort: "Lab",
-    tekst: "Volg spuitgieten, extrusie, metaalvormen en 3D-printen.", zoektekst: "Onderzoek spuitgieten, extrusie, gieten, smeden, walsen, plaatbewerking, FDM, SLA en SLS. Kies een productiemethode op basis van eisen. Voor vmbo, mbo, havo/vwo en hbo.",
+    tekst: "Volg spuitgieten, extrusie, metaalvormen en 3D-printen.", zoektekst: "Onderzoek spuitgieten, extrusie, gieten, smeden, walsen, plaatbewerking, FDM, SLA en SLS. Kies een productiemethode op basis van eisen. Voor vmbo, mbo, havo/vwo en hbo. Vergelijk lasersnijden, waterstraalsnijden, lasergraveren, bouten, klinken, lijmen en zachtsolderen.",
     plaatje: "img/fabricagelab.jpg",
     bestand: "techniek/fabricagelab/"
   },
@@ -2099,7 +2109,7 @@ window.ONDERDELEN = [
     titel: "Productielab",
     schooltype: "beide", mbo: true, hogeronderwijs: true, bouw: "geen", kwaliteitsstatus: "ontwikkeling",
     soort: "Lab",
-    tekst: "Bouw een productielijn, los knelpunten op en bereken OEE.", zoektekst: "Sorteer, vervoer, monteer en verpak producten. Onderzoek transportbanden, pick-and-place, wachtrijen, OEE en statistische kwaliteitscontrole. Voor vmbo, mbo, havo/vwo en hbo.",
+    tekst: "Bouw een productielijn, los knelpunten op en bereken OEE.", zoektekst: "Sorteer, vervoer, monteer en verpak producten. Onderzoek transportbanden, pick-and-place, wachtrijen, OEE en statistische kwaliteitscontrole. Voor vmbo, mbo, havo/vwo en hbo. Onderzoek machine vision en test de reset en start van een beveiligde PLC-sorteercel.",
     plaatje: "img/productielab.jpg",
     bestand: "techniek/productielab/"
   },
