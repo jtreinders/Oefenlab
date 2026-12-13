@@ -168,11 +168,17 @@
     { id: 'elementenbreker', titel: 'ELEMENTENBREKER', vak: 'Scheikunde · periodiek systeem', neon: 'var(--geel)', pad: 'elementenbreker/',
       uitleg: 'Breek het periodiek systeem af, element voor element. Edelgassen zijn taai. Pak de power-ups!', icoon: 'breker', demo: 'breker' },
     { id: 'reactie-rush', titel: 'REACTIE RUSH', vak: 'Scheikunde · reactievergelijkingen', neon: 'var(--oranje)', pad: 'reactie-rush/',
-      uitleg: 'Vang moleculen en maak de reactie kloppend. Geen atoom mag verdwijnen!', icoon: 'reactie', demo: 'reactie' }
+      uitleg: 'Vang moleculen en maak de reactie kloppend. Geen atoom mag verdwijnen!', icoon: 'reactie', demo: 'reactie' },
+    { id: 'breukenbouwer', titel: 'BREUKENBOUWER', vak: 'Rekenen · breuken', neon: 'var(--groen)', pad: 'breukenbouwer/',
+      uitleg: 'Vallende breukblokken verdwijnen als ze samen precies één geheel vormen. Ook met kommagetallen en procenten.', icoon: 'breuk', demo: 'breuk' },
+    { id: 'schakelpuzzel', titel: 'SCHAKELPUZZEL', vak: 'Natuurkunde · schakelingen', neon: 'var(--geel)', pad: 'schakelpuzzel/',
+      uitleg: 'Puzzelkamers vol draden, schakelaars en lampjes. Sluit de kring en de deur gaat open.', icoon: 'schakel', demo: 'schakel' }
   ];
 
   /* Kleine pictogrammen voor de kasten die nog komen (geen echte spelbeelden). */
   const ICONEN = {
+    breuk: '<g font-family="sans-serif" font-weight="700" font-size="22" text-anchor="middle"><rect x="20" y="170" width="100" height="40" rx="6" fill="#5dff8f"/><text x="70" y="198" fill="#07060f">½</text><rect x="120" y="170" width="50" height="40" rx="6" fill="#3ee8ff"/><text x="145" y="198" fill="#07060f">¼</text><rect x="170" y="80" width="50" height="40" rx="6" fill="#ffe14d"/><text x="195" y="108" fill="#07060f">25%</text></g>',
+    schakel: '<path d="M40 60 H200 V180 H40 Z" fill="none" stroke="#ffe14d" stroke-width="5"/><circle cx="120" cy="60" r="16" fill="#ffe14d"/><rect x="30" y="100" width="20" height="40" fill="#ff4fd8"/><text x="40" y="96" fill="#fff" font-size="16" text-anchor="middle">+</text>',
     reactie: '<g font-family="sans-serif" font-weight="700" font-size="22" text-anchor="middle" fill="#ecf3ff"><text x="120" y="60"><tspan fill="#ffe14d">2</tspan> H₂ + O₂ → <tspan fill="#ffe14d">2</tspan> H₂O</text></g><circle cx="80" cy="120" r="12" fill="#ff4a4a"/><circle cx="96" cy="108" r="8" fill="#f2f5fb"/><circle cx="64" cy="108" r="8" fill="#f2f5fb"/><path d="M106 160 v20 l-30 40 h88 l-30 -40 v-20" fill="rgba(62,232,255,.15)" stroke="#bff6ff" stroke-width="4"/>',
     breker: '<g font-family="sans-serif" font-weight="700" font-size="16" text-anchor="middle"><rect x="20" y="40" width="44" height="30" rx="4" fill="#ff5a6e"/><text x="42" y="61" fill="#0b0a1e">Na</text><rect x="68" y="40" width="44" height="30" rx="4" fill="#f2c94c"/><text x="90" y="61" fill="#0b0a1e">Fe</text><rect x="128" y="40" width="44" height="30" rx="4" fill="#b38cff"/><text x="150" y="61" fill="#0b0a1e">Cl</text><rect x="176" y="40" width="44" height="30" rx="4" fill="#ff4fd8"/><text x="198" y="61" fill="#0b0a1e">Ne</text><rect x="20" y="74" width="44" height="30" rx="4" fill="#ff9b3d"/><text x="42" y="95" fill="#0b0a1e">Ca</text><rect x="176" y="74" width="44" height="30" rx="4" fill="#3ee8ff"/><text x="198" y="95" fill="#0b0a1e">O</text></g><circle cx="128" cy="150" r="9" fill="#e9f6ff"/><rect x="90" y="190" width="80" height="12" rx="6" fill="#c9d3e2"/>',
     darm: '<path d="M60 40 C150 40 150 90 60 90 S-30 140 60 140 S150 190 60 190" fill="none" stroke="#5dff8f" stroke-width="10" stroke-linecap="round"/>',
@@ -332,6 +338,24 @@
       for (let r = 0; r < 3; r++) for (let k = 0; k < 8; k++) { const x = 10 + k * 38, y = 20 + r * 22, id = r * 8 + k; if (Math.abs(bx - x - 18) < 22 && Math.abs(by - y - 10) < 16) st.weg.add(id); if (st.weg.has(id)) continue; g.fillStyle = kl[k]; g.beginPath(); g.roundRect(x, y, 34, 18, 4); g.fill(); tekst(g, sym[k], x + 17, y + 13, '#0b0a1e', 11); }
       if (u < .02) st.weg.clear();
       gloed(g, bx, by, 18, '#9fe9ff', .7); bol(g, bx, by, 6, '#e9f6ff'); g.fillStyle = '#c9d3e2'; g.beginPath(); g.roundRect(bx - 34, 222, 68, 8, 4); g.fill();
+    },
+    breuk(g, st) {
+      const t = st.t; g.fillStyle = '#0a1a14'; g.fillRect(0, 0, 320, 240); g.strokeStyle = '#5dff8f'; g.lineWidth = 2; g.strokeRect(40, 20, 240, 200);
+      const blok = (x, y, w, txt, kl) => { g.fillStyle = kl; g.beginPath(); g.roundRect(x + 1, y, w - 2, 30, 5); g.fill(); tekst(g, txt, x + w / 2, y + 21, '#07060f', 14); };
+      const f = t % 3.5, y = Math.min(188, 24 + f * 120);
+      if (f < 2.6) { blok(40, 188, 120, '½', '#5dff8f'); blok(160, 188, 60, '¼', '#3ee8ff'); blok(220, y, 60, '0,25', '#ffe14d'); }
+      else { gloed(g, 160, 203, 120, '#5dff8f', .5); tekst(g, '½ + ¼ + 0,25 = 1', 160, 150, '#5dff8f', 16); }
+      blok(40, 158, 80, '⅓', '#ff9b3d');
+    },
+    schakel(g, st) {
+      const t = st.t; g.fillStyle = '#0d0b1e'; g.fillRect(0, 0, 320, 240);
+      const dicht = (t % 4) > 1.6, kl = dicht ? '#ffe14d' : '#4a4f66';
+      g.strokeStyle = kl; g.lineWidth = 5; g.beginPath(); g.moveTo(70, 60); g.lineTo(250, 60); g.lineTo(250, 190); g.lineTo(190, 190); g.moveTo(130, 190); g.lineTo(70, 190); g.lineTo(70, 60); g.stroke();
+      g.strokeStyle = '#ecf3ff'; g.beginPath(); g.moveTo(130, 190); g.lineTo(dicht ? 190 : 182, dicht ? 190 : 165); g.stroke();
+      g.fillStyle = '#ff4fd8'; g.fillRect(58, 105, 24, 40); tekst(g, '+', 70, 100, '#fff', 14);
+      if (dicht) { gloed(g, 160, 60, 50, '#ffe14d', .7); for (let k = 0; k < 6; k++) { const u = ((t * .5 + k / 6) % 1) * 560, px = u < 180 ? 70 + u : u < 310 ? 250 : u < 490 ? 250 - (u - 310) : 70; const py = u < 180 ? 60 : u < 310 ? 60 + (u - 180) : u < 490 ? 190 : 190 - (u - 490) * 1.86; g.fillStyle = '#fff'; g.beginPath(); g.arc(px, py, 3, 0, 7); g.fill(); } }
+      bol(g, 160, 60, 14, dicht ? '#ffe14d' : '#5f6478');
+      g.fillStyle = dicht ? '#5dff8f' : '#3a3f55'; g.fillRect(270, 90, 30, 70); tekst(g, dicht ? 'OPEN' : 'DICHT', 285, 178, dicht ? '#5dff8f' : '#9aa3b2', 11);
     },
     reactie(g, st) {
       const t = st.t; g.fillStyle = '#0d0a26'; g.fillRect(0, 0, 320, 240);
