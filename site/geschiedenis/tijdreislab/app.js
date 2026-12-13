@@ -1,8 +1,9 @@
-import {mount,$,option,field,controls,button,head,tasks} from '../lab.js';
+import {mount,$,option,field,controls,button,head} from '../lab.js';
 import {map,palette,point,text,path,routeLine,legendDot,clipToLand,projection} from '../kaart.js';
 import {snapshots,views,visiblePlaces} from './atlas.js';
 import {laagVoor,zichtbaar,tekenWater,tekenRivieren,historischeKust,kaartbronnen} from './ondergrond.js';
 import {camera,koppel} from './zoom.js';
+import {levels,lessons} from './oefenen.js';
 
 const cam = camera();
 let zoomStand = () => {};
@@ -24,13 +25,13 @@ const sources = {
   'eu-maastricht':['Europees Parlement · Het Verdrag van Maastricht','https://www.europarl.europa.eu/about-parliament/nl/in-the-past/the-parliament-and-the-treaties/maastricht-treaty'],
   'brit-berlin':['Britannica · Berlin Wall','https://www.britannica.com/topic/Berlin-Wall'],
   'canon-indonesie':['Canon van Nederland · Indonesië','https://www.canonvannederland.nl/nl/indonesie'],
-  'periods':['Canon van Nederland · Tijdvakken','https://www.canonvannederland.nl/nl/tijdvakken']
+  'periods':['Canon van Nederland · Tijdvakken','https://www.canonvannederland.nl/nl/tijdvakken'],
+  'syllabus':['CvTE · Syllabus geschiedenis vmbo GT/KB 2027 (GS/K/10)','https://www.examenblad.nl/']
 };
 const sourceLink = ([name,url]) => `<a class="bron" href="${url}">${name}</a>`;
 const yearOptions = snapshots.map(({year},index) => option(index,year)).join('');
 const themes = {all:'Alles',power:'Bestuur en grenzen',events:'Gebeurtenissen',trade:'Handelsroutes'};
 const base = {index:2,view:'europa',theme:'all',compare:-1,place:'Amsterdam',level:'basis'};
-const at = (index,view='europa',theme='all',compare=-1,place='') => ({index,view,theme,compare,place});
 const wrap = index => (index+snapshots.length)%snapshots.length;
 const legendLabel = (label,color) => legendDot(color,label);
 const compareLabel = year => `<span><strong>┄</strong> Omvang in ${year}</span>`;
@@ -196,39 +197,19 @@ function bind(panel,api) {
   });
 }
 
-const lessons = [
-  {short:'Romeinse grens',title:'Lees de grens en de bron',text:'Rond 125 liep een noordelijke grens van het Romeinse Rijk langs de Rijn. Kijk op de kaart bij Nijmegen. Daar lag een Romeinse legerplaats.',advanced:'Een grens kon tegelijk een verdedigingszone en een plek voor handel en contact zijn.',state:at(0,'lage','all',-1,'Nijmegen')},
-  {short:'Republiek',title:'Een verdrag verandert het bestuur',text:'De gekleurde gebieden tonen in 1648 de Republiek, de Spaanse Nederlanden en het prinsbisdom Luik. Luik was een apart gebied. In Münster erkende Spanje de Republiek.',advanced:'De kaart gebruikt vlakken voor gezag. Plaatselijke rechten en gedeelde macht pasten vaak niet in één vlak.',state:at(2,'lage','power',3)},
-  {short:'Koninkrijk',title:'Leg twee kaarten over elkaar',text:'In 1815 delen noord en zuid een koninkrijk. Vergelijk het gekleurde gebied met de streeplijn uit 1648.',advanced:'Vergelijk pas nadat je hetzelfde gebied op dezelfde schaal hebt bekeken.',state:at(3,'lage','power',2)},
-  {short:'Wereldroute',title:'Volg de verbinding naar Java',text:'Rond 1648 verbond de VOC Republiek en Azië over zee. De bocht rond zuidelijk Afrika laat zien hoe ver Java van Nederland ligt.',advanced:'De lijn staat voor een handelsnetwerk. De VOC controleerde sommige havens en productieregio’s met geweld.',state:at(2,'wereld','trade',-1,'Batavia')}
-];
-
-const practice = tasks([
-  ['Een grens bij de Rijn','Bekijk rond 125 de kleurvlakken en Nijmegen.',at(0,'lage','all',-1,'Nijmegen'),'Wat ondersteunt de kaart in combinatie met de bron bij Nijmegen?',
-    ['De Rijn lag in een Romeinse grenszone.','Rond 125 bestond het Koninkrijk der Nederlanden.','Romeinen gebruikten geen rivieren.'],0,'Zoek Nijmegen bij de noordrand van het Romeinse gebied.','De Rijn vormde een grenszone en Nijmegen had een legerplaats.'],
-  ['Gedeeld gezag rond 1000','Bekijk de laag Bestuur en grenzen rond 1000.',at(1,'europa','power'),'Welke conclusie past bij de kaart?',
-    ['Eén Nederlands koninkrijk bestuurde het hele gebied.','De huidige Lage Landen lagen in verschillende machtsgebieden.','West-Francië lag in Azië.'],1,'Vergelijk de twee namen in de legenda.','De grof getekende gebieden hebben verschillende bestuurders.'],
-  ['De Republiek en het koninkrijk','Leg 1648 over 1815 en let op het gebied bij Brussel.',at(3,'lage','all',2,'Brussel'),'Wat is veranderd in het bestuur?',
-    ['In 1815 werd al de Europese Unie gevormd.','Brussel was in beide peiljaren deel van de Republiek.','Noord en zuid liggen in 1815 in één koninkrijk.'],2,'De streeplijnen horen bij 1648. De kleurvlakken horen bij 1815.','De kaart van 1815 toont één koninkrijk waar in 1648 verschillend bestuur was.'],
-  ['Kies de passende schaal','Bekijk de verbinding Amsterdam–Java op de wereldkaart.',at(2,'wereld','trade',-1,'Batavia'),'Wat laat deze wereldkaart zien?',
-    ['Via welke continenten en zeeën de verbinding ongeveer liep.','Bij welk Amsterdams pakhuis het schip laadde.','Hoeveel mensen op Java onder dwang werkten.'],0,'De route buigt om Afrika. Bekijk het begin en einde.','De wereldkaart maakt de lange zeeverbinding zichtbaar. Lokale en sociale details vragen andere bronnen.',
-    {prompt:'Welke extra bron helpt om invloed van de VOC buiten Batavia te onderzoeken?',answers:['Een kaart van de huidige EU.','Een bron over de gedwongen productie van nootmuskaat op Banda.','De coördinaten van Amsterdam.'],correct:1,hint:'Zoek bewijs van lokale controle over productie.',why:'De productie op Banda maakt zichtbaar hoe handelsmacht en geweld ook buiten de havenstad samenhingen.'}],
-  ['Europa na de oorlog','Bekijk de gebieden in 1923. Lees de plaatsinformatie bij Warschau.',at(4,'europa','all',-1,'Warschau'),'Welke conclusie kun je verdedigen?',
-    ['Alle grenzen lagen in 1918 direct vast.','Polen was weer onafhankelijk. De grenzen ontstonden in verschillende stappen.','De oorlog veranderde nergens het bestuur.'],1,'Lees wat de bron vertelt over de periode ná 1918.','Verdragen en conflicten bepaalden samen de uiteindelijke grens.'],
-  ['Samenwerking en grenzen','Bekijk Maastricht en de grenzen in 1993.',at(5,'lage','all',-1,'Maastricht'),'Wat volgt uit het verdrag en de kaart?',
-    ['Nederland en België werden één land.','De landsgrenzen verdwenen uit Europa.','De EU ontstond terwijl lidstaten hun landsgrenzen behielden.'],2,'De gekleurde vlakken tonen afzonderlijke staten.','Politieke samenwerking kon toenemen terwijl de lidstaten bleven bestaan.',
-    {prompt:'Waarom geeft een kaart met staatsgrenzen een onvolledig beeld van de EU?',answers:['Staatsgrenzen geven geen informatie over gedeelde regels en bevoegdheden.','De kaart bewijst dat alle Europese landen in 1993 lid waren.','De kaart toont dat er geen regeringen meer waren.'],correct:0,hint:'Denk aan grensoverschrijdende afspraken.',why:'Een institutionele bron is nodig om te lezen welke regels en bevoegdheden landen deelden.'}]
-]);
-
-practice[2].alternate = {label:'Bekijk alleen 1648',state:at(2,'lage','power')};
-practice[3].alternate = {label:'Bekijk de route vanuit Europa',state:at(2,'europa','trade',-1,'Amsterdam')};
+// Rekent lengte en breedte om naar plekken op het beeld. Gebruikt dezelfde kaartfunctie als het beeld zelf.
+function project(state) {
+  cam.volg(state);
+  return projection($('#beeld'),cam.bounds());
+}
 
 $('#bronnen').innerHTML = `<p>Leerdoelen: perioden ordenen, twee kaarten vergelijken, verklaren wat schaal en bronkeuze veranderen. Vmbo leest kaart en legenda. Havo/vwo onderzoekt gezag, causaliteit en bronbeperkingen.</p>
+<p><strong>Oefenen.</strong> Vier niveaus en <em>Alles door elkaar</em>: kaart lezen (gebieden aanwijzen op de kaart), tijd herkennen (tijdvak of periode bij een kaart zonder jaartal, kaarten en tijdvakken ordenen), kaarten vergelijken (streeplijnen) en verklaren met bronnen. De vragen over de twintigste eeuw sluiten aan bij vmbo GS/K/10: de staatkundige kaart van Europa per periode herkennen. Het lab heeft daarvoor nu de peiljaren 1923 en 1993. Komen er peiljaren bij in de atlas, dan komen er vanzelf vragen bij. Havo/vwo krijgt bij sommige vragen een extra bronvraag. Een ronde heeft 6 vragen; 5 in één keer goed is beheerst. De hulp past zich aan: na een fout komt er een hulpstap of meer hulp bij.</p>
 <p><strong>Kaartmodel.</strong> De jaartallen zijn peiljaren. De kaart tekent slechts geselecteerde machtsgebieden. Een oningekleurd gebied had ook bestuur en geschiedenis. Grenzen van 1815, 1923 en 1993 volgen grotendeels de moderne landsgrenzen; de oudere grenzen zijn een benadering in eigen intekening (zie hieronder). Enclaves, rechtsvormen en lokale machtsverhoudingen zijn beperkt weergegeven. De routes geven verbindingen aan. Ze geven geen reislogboeken of gemeten volumes. Historische inhoud is samengevat in eigen woorden.</p>
 ${kaartbronnen}<ul>${Object.values(sources).map(source=>`<li>${sourceLink(source)}</li>`).join('')}</ul>`;
 
 mount({
-  restore,paint,caption,explore,sync,bind,lessons,tasks:practice,
+  restore,paint,caption,explore,sync,bind,lessons,levels,project,
   attach(api) { zoomStand = koppel(api,cam); },
   reference:'<section class="card"><h2>Zo vergelijk je kaarten</h2><ol class="onderzoekspad"><li>Kies hetzelfde gebied en dezelfde schaal.</li><li>Zoek de datum en lees de legenda.</li><li>Beschrijf de verandering en gebruik een bron om haar te verklaren.</li></ol></section>'
 });

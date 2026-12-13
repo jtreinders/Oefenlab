@@ -110,7 +110,7 @@ def industry(page):
     expect(page.get_by_role("table")).to_contain_text("Vergelijking in 1845")
     page.get_by_role("button", name="Grafiek", exact=True).click()
     page.locator('[name="graph"]').select_option("housing")
-    expect(page.locator("#legenda")).to_contain_text("Bewaard scenario")
+    expect(page.locator("#legenda")).to_contain_text("Vergelijking: bewaarde proef")
     select(page, "law", "strict")
     expect(page.locator("#caption strong")).to_contain_text("1845")
     action(page, "reset")
@@ -130,7 +130,7 @@ def trade(page):
     expect(page.locator("#caption")).to_contain_text("rond de Kaap")
     select(page, "mode", "zeilschip")
     page.locator('[name="delay"]').fill("50")
-    expect(page.locator("#caption")).to_contain_text("188 dagen")
+    expect(page.locator("#caption")).to_contain_text("300 dagen")
     action(page, "flow")
     expect(page.locator('[data-action="flow"]')).to_have_attribute("aria-pressed", "true")
     action(page, "flow")
@@ -147,49 +147,95 @@ def trade(page):
     expect(page.locator('[name="perspective"]')).to_have_value("2")
 
 
+SOLVE = """async ({title, prompt, labels}) => {
+  const m = await import(new URL('./oefenen.js', location.href).href);
+  const hits = [];
+  for (const level of m.levels) for (const task of level.tasks) if (task.title === title)
+    for (const step of [...task.steps, ...(task.extra ?? [])])
+      if (step.prompt === prompt && (!step.answers || !labels.length || step.answers.every(a => labels.includes(a[0]))))
+        hits.push({kind: step.kind, answer: step.answers ? step.answers[step.correct][0]
+          : step.kind === 'getal' ? step.answer : step.items ?? null});
+  return hits.length ? {kind: hits[0].kind, all: hits.map(h => h.answer)} : null;
+}"""
+
+
+def solve_step(page, wrong_first):
+    """Beantwoordt de actieve stap. Zoekt het goede antwoord op in oefenen.js; klikvragen worden geprobeerd."""
+    index = page.locator("#oefen [data-stap]").count() - 1
+    card = lambda: page.locator("#oefen [data-stap]").nth(index)
+    labels = [text.strip() for text in card().locator("label.choice").all_inner_texts()]
+    prompt = card().locator("legend, .getal-veld").first.inner_text().split("\n")[0].strip()
+    title = page.locator("#oefen section.card h2").first.inner_text()
+    info = page.evaluate(SOLVE, {"title": title, "prompt": prompt, "labels": labels})
+    assert info, (title, prompt)
+    submit = lambda: card().locator("button[type=submit]").click()
+    if info["kind"] in ("keuze", "voorspel"):
+        if wrong_first and info["kind"] == "keuze":
+            wrong = next(i for i, text in enumerate(labels) if text not in info["all"])
+            card().locator("label.choice").nth(wrong).locator("input").check()
+            submit()
+            expect(card().locator(".fb.bad")).to_contain_text("Nog niet goed")
+            card().locator("[data-action=hint]").click()
+            expect(card().locator(".fb.hint")).to_contain_text("Hint")
+        for answer in info["all"]:
+            card().locator("label.choice").filter(has_text=answer).first.locator("input").check()
+            submit()
+            if info["kind"] == "voorspel":
+                expect(page.locator("#oefen [data-stap='1'], #oefen [data-action=next]").first).to_be_visible(timeout=20000)
+                break
+            if card().locator(".fb.good").count():
+                break
+    elif info["kind"] == "klik":
+        for option in range(card().locator("input[type=radio]").count()):
+            card().locator("input[type=radio]").nth(option).check()
+            submit()
+            if card().locator(".fb.good").count():
+                break
+    elif info["kind"] == "getal":
+        card().locator("input[type=text]").fill(str(info["all"][0]).replace(".", ","))
+        submit()
+    elif info["kind"] == "volgorde":
+        for target, text in enumerate(info["all"][0]):
+            while True:
+                texts = card().locator(".volgorde-tekst").all_inner_texts()
+                position = texts.index(text)
+                if position == target:
+                    break
+                card().locator(f'[data-move="{position}"][data-dir="-1"]').click()
+        submit()
+    expect(card().locator(".fb.good, .fb.hint").last).to_be_visible()
+
+
 def workforms(page, lab):
     open_lab(page, lab)
     tab(page, "Vrij proberen").focus()
     page.keyboard.press("ArrowRight")
     expect(tab(page, "Uitleg")).to_be_focused()
     expect(page.get_by_role("heading", name="Stap voor stap")).to_be_visible()
+    steps = page.locator("#uitleg [data-step]").count()
+    assert steps >= 7, (lab, steps)
     before = page.locator("#caption strong").inner_text()
     action(page, "lesson-next")
     assert page.locator("#caption strong").inner_text() != before
-    page.keyboard.press("Tab")
     tab(page, "Oefenen").click()
-    action(page, "start")
-    answers = {
-        "tijdreislab": [0, 1, 2, 0, 1, 2],
-        "industriele-revolutie": [0, 1, 2, 0, 1, 2],
-        "handelslab": [0, 1, 2, 0, 1, 2],
-    }[lab]
-    for index, answer in enumerate(answers):
-        action(page, "inspect")
-        if index == 2 and page.locator('[data-action="inspect-alternate"]').count():
-            display = page.locator("#caption").inner_text()
-            action(page, "inspect-alternate")
-            assert page.locator("#caption").inner_text() != display
-        option = lambda value: page.locator(f'#oefen input[name="answer"][value="{value}"]')
-        if index == 0:
-            option((answer + 1) % 3).check()
-            page.get_by_role("button", name="Controleer").click()
-            expect(page.locator("#oefen .fb")).to_contain_text("Probeer opnieuw")
-            tab(page, "Vrij proberen").click()
-            tab(page, "Oefenen").click()
-            expect(page.locator("#oefen .fb")).to_contain_text("Probeer opnieuw")
-        option(answer).check()
-        page.get_by_role("button", name="Controleer").click()
-        expect(page.locator("#oefen .fb")).to_contain_text("Goed.")
-        action(page, "practice-next")
-    expect(page.locator("#oefen")).to_contain_text("5 van 6 in één keer goed.")
+    expect(page.locator("#oefen .path > li")).to_have_count(5)
+    page.locator('#oefen [data-action=start][data-level="0"]').click()
+    expect(page.locator("#oefen .qhead")).to_contain_text("Met hulp")
+    question = 0
+    while not page.locator("#oefen h2", has_text="Je resultaat").count():
+        if page.locator("#oefen [data-action=next]").count():
+            page.locator("#oefen [data-action=next]").click()
+            question += 1
+            continue
+        solve_step(page, wrong_first=question == 0 and page.locator("#oefen [data-stap]").count() == 1)
+    expect(page.locator("#oefen")).to_contain_text("in één keer goed")
     page.reload()
     tab(page, "Oefenen").click()
-    expect(page.locator("#oefen")).to_contain_text("Beste resultaat op dit niveau: 5")
+    expect(page.locator("#oefen .path > li").first).not_to_contain_text("Beste: 0")
     page.locator("#niveau").select_option("verdieping")
-    expect(page.locator("#oefen")).to_contain_text("Beste resultaat op dit niveau: 0")
+    expect(page.locator("#oefen .path > li").first).to_contain_text("Beste: 0")
+    page.locator("#niveau").select_option("basis")
     tab(page, "Vrij proberen").click()
-    expect(page.locator('[id$="-deep"]:visible')).to_be_visible()
 
 
 def main():
@@ -215,7 +261,7 @@ def main():
                                        ".map(v => [v.id,v.nodes.map(n => n.target)])")
             assert not violations, (lab, violations)
             workforms(page, lab)
-            print(f"{lab}: drie breedtes, toetsenbordtabs, uitleg, oefenronde, opslag en axe")
+            print(f"{lab}: drie breedtes, toetsenbordtabs, uitleg, oefenronde met fout en hint, opslag en axe")
         page.set_viewport_size({"width": 390, "height": 900})
         for check in (atlas, zoom, industry, trade):
             check(page)
@@ -226,7 +272,8 @@ def main():
         for lab in LABS:
             open_lab(blocked, lab)
             tab(blocked, "Oefenen").click()
-            action(blocked, "start")
+            blocked.locator('#oefen [data-action=start][data-level="0"]').click()
+            expect(blocked.locator("#oefen .qhead")).to_be_visible()
         open_lab(blocked, LABS[2])
         expect(blocked.locator('[data-action="flow"]')).to_be_hidden()
         open_lab(blocked, LABS[0], "?werkvorm=uitleg")

@@ -7,8 +7,102 @@ export const button = (action, label, primary = false) => `<button class="btn${p
 export const help = (label, text) => `<details class="info"><summary aria-label="${label}">?</summary><p>${text}</p></details>`;
 export const head = (title, helpLabel, helpText) => `<div class="kop"><h2>${title}</h2>${help(helpLabel,helpText)}</div>`;
 export const range = (name,title,min,max,step=1) => `<label class="veld">${title} <output data-value="${name}"></output><input name="${name}" type="range" min="${min}" max="${max}" step="${step}"></label>`;
-export const tasks = entries => entries.map(([title,setup,state,prompt,answers,correct,hint,why,advanced]) =>
-  ({title,setup,state,prompt,answers,correct,hint,why,advanced}));
+
+/* ---------- Oefenmotor: losse rekenregels (ook in node te testen) ---------- */
+
+export const letters = 'ABCDEFGH';
+export const ROUND = 6;
+export const MASTER = 5;
+export const MIX_ROUND = 10;
+export const MIX_MASTER = 8;
+
+export function shuffle(list, random = Math.random) {
+  const copy = [...list];
+  for (let i = copy.length-1; i > 0; i--) {
+    const j = Math.floor(random()*(i+1));
+    [copy[i],copy[j]] = [copy[j],copy[i]];
+  }
+  return copy;
+}
+
+/** Schudt een volgorde zo dat hij niet al goed staat (bij twee of meer items). */
+export function scramble(count, random = Math.random) {
+  const order = [...Array(count).keys()];
+  if (count < 2) return order;
+  let mixed = shuffle(order,random);
+  for (let tries = 0; mixed.every((value,index) => value === index) && tries < 20; tries++) mixed = shuffle(order,random);
+  if (mixed.every((value,index) => value === index)) mixed = [...order.slice(1),order[0]];
+  return mixed;
+}
+
+/** Leest een getal zoals leerlingen het typen: met komma of punt, spaties en een eenheid erachter. */
+export function readNumber(text) {
+  const clean = String(text ?? '').trim().replace(/\s/g,'').replace(/\.(?=\d{3}(\D|$))/g,'').replace(',','.');
+  const match = clean.match(/^-?\d+(\.\d+)?/);
+  return match ? Number(match[0]) : null;
+}
+
+/** Beoordeelt een getalantwoord. Geeft 'goed', een bekende denkfout of 'fout'. */
+export function judgeNumber(text, step) {
+  const value = readNumber(text);
+  if (value === null) return {result:'leeg'};
+  const tolerance = step.tol ?? 0;
+  if (Math.abs(value-step.answer) <= tolerance) return {result:'goed',value};
+  const known = (step.typical ?? []).find(([wrong]) => Math.abs(value-wrong) <= tolerance);
+  return known ? {result:'denkfout',value,text:known[1]} : {result:'fout',value};
+}
+
+/** Beoordeelt een volgorde. `order` bevat de indexen van de items zoals de leerling ze heeft gezet. */
+export function judgeOrder(order) {
+  const wrong = order.map((value,index) => value === index ? -1 : index).filter(index => index >= 0);
+  if (!wrong.length) return {result:'goed'};
+  const reversed = order.every((value,index) => value === order.length-1-index);
+  return {result:reversed ? 'omgedraaid' : 'fout',wrong};
+}
+
+export function insidePolygon([x,y], polygon) {
+  let inside = false;
+  for (let i = 0, j = polygon.length-1; i < polygon.length; j = i++) {
+    const [xi,yi] = polygon[i];
+    const [xj,yj] = polygon[j];
+    if ((yi > y) !== (yj > y) && x < (xj-xi)*(y-yi)/(yj-yi)+xi) inside = !inside;
+  }
+  return inside;
+}
+
+/** Kiest het aangeklikte doel: eerst een gebied waarin je klikt, anders het dichtstbijzijnde punt. */
+export function hitTarget(point, targets, radius = 46) {
+  const area = targets.find(target => target.area && insidePolygon(point,target.area));
+  if (area) return area.id;
+  const near = targets.map(target => [target.id,Math.hypot(point[0]-target.at[0],point[1]-target.at[1])])
+    .sort((a,b) => a[1]-b[1])[0];
+  return near && near[1] <= radius ? near[0] : null;
+}
+
+/** Stelt een ronde samen: losse vragen uit één niveau, of uit alle niveaus bij 'Alles door elkaar'. */
+export function buildRound(levels, levelIndex, random = Math.random) {
+  const mix = levelIndex === levels.length;
+  const pool = mix ? levels.flatMap((level,l) => level.tasks.map((_,t) => [l,t]))
+    : levels[levelIndex].tasks.map((_,t) => [levelIndex,t]);
+  const length = Math.min(mix ? MIX_ROUND : ROUND,pool.length);
+  const master = mix ? Math.min(MIX_MASTER,Math.ceil(length*.8)) : Math.min(MASTER,Math.ceil(length*.8));
+  return {queue:shuffle(pool,random).slice(0,length),master};
+}
+
+/** Welke stappen ziet de leerling? Hulpstappen vallen weg bij Zelfstandig; extra stappen horen bij havo/vwo. */
+export function visibleSteps(task, support, level) {
+  return [...task.steps,...(level === 'verdieping' ? task.extra ?? [] : [])]
+    .filter(step => !step.hulp || support > 0);
+}
+
+export function adapt(support, streak, correctFirstTime) {
+  if (!correctFirstTime) return {support:Math.min(2,support+1),streak:0,change:support<2?'meer':''};
+  const next = streak+1;
+  if (next >= (support === 2 ? 2 : 3) && support > 0) return {support:support-1,streak:0,change:'minder'};
+  return {support,streak:next,change:''};
+}
+
+/* ---------- Opslag ---------- */
 
 function read(key, fallback) {
   try { return JSON.parse(localStorage.getItem(key)) ?? fallback; }
@@ -20,6 +114,9 @@ function write(key, value) {
   catch { /* Het lab werkt ook zonder opslag. */ }
 }
 
+const supportNames = ['Zelfstandig','Minder hulp','Met hulp'];
+const esc = text => String(text).replace(/[&<>"]/g,c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
 export function mount(app) {
   const tabs = [...document.querySelectorAll('[role=tab]')];
   const panels = Object.fromEntries(tabs.map(tab => [tab.dataset.tab,document.getElementById(tab.getAttribute('aria-controls'))]));
@@ -30,8 +127,12 @@ export function mount(app) {
   const key = document.body.dataset.lab;
   const settings = key+'-instellingen';
   const progress = key+'-voortgang';
-  const best = read(progress,{});
+  const stored = read(progress,{});
+  const best = stored && stored.v === 2 ? stored : {v:2};
+  best.basis ??= {};
+  best.verdieping ??= {};
   const free = app.restore(read(settings,{}));
+  const levels = app.levels;
   let level = free.level;
   let mode = '';
   let step = 0;
@@ -42,7 +143,6 @@ export function mount(app) {
   let frame = null;
   let motion = null;
 
-
   const api = {
     free, canvas, ctx,
     get level() { return level; },
@@ -50,7 +150,10 @@ export function mount(app) {
     get playing() { return activeAnimation; },
     get reduced() { return reduced.matches; },
     repaint(phase) {
-      app.paint(ctx,displayState(),phase,api);
+      const state = displayState();
+      if (!state) return;
+      app.paint(ctx,state,phase,api);
+      paintOverlay(state);
     },
     refresh() {
       if (mode === 'vrij') {
@@ -112,24 +215,93 @@ export function mount(app) {
   document.addEventListener('visibilitychange',() => { if (document.hidden) stop(); });
   reduced.addEventListener('change',() => { if (reduced.matches) stop(); api.refresh(); });
 
+  /* ---------- Wat staat er in beeld? ---------- */
+
+  const currentTask = () => round && !round.done ? levels[round.queue[round.index][0]].tasks[round.queue[round.index][1]] : null;
+  const currentSteps = () => round?.steps ?? [];
+  const activeStep = () => currentSteps()[round?.stepIndex] ?? null;
+
   function displayState() {
     if (mode === 'uitleg') return app.lessons[step].state;
     if (mode === 'oefen') {
-      if (!round?.inspected || round.done) return null;
-      const task = app.tasks[round.index];
-      return round.view ? task.alternate.state : task.state;
+      const task = currentTask();
+      if (!task) return null;
+      if (round.frames) return round.frames[round.frame];
+      if (round.view && task.alternate) return task.alternate.state;
+      return activeStep()?.state ?? task.state;
     }
     return free;
+  }
+
+  function klikStep() {
+    const current = activeStep();
+    return mode === 'oefen' && current?.kind === 'klik' && !round.frames && !round.view ? current : null;
+  }
+
+  function projectedTargets(current, state) {
+    const project = app.project(state);
+    return current.targets.map((target,index) => ({
+      id:target.id, letter:letters[index],
+      at:project(target.at),
+      area:target.area ? target.area.map(project) : null
+    }));
+  }
+
+  function paintOverlay(state) {
+    if (mode !== 'oefen') return;
+    const task = currentTask();
+    if (task?.cover && !round.frames) {
+      const {x,y,w,h,text} = task.cover;
+      ctx.save();
+      ctx.fillStyle = '#ffffff';
+      ctx.strokeStyle = '#263950';
+      ctx.lineWidth = 2;
+      ctx.fillRect(x,y,w,h);
+      ctx.strokeRect(x,y,w,h);
+      ctx.fillStyle = '#203443';
+      ctx.font = '700 22px "Atkinson Hyperlegible", sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText(text,x+12,y+h/2+8);
+      ctx.restore();
+    }
+    const current = klikStep();
+    if (!current) return;
+    const state_ = round.answers[round.stepIndex];
+    for (const target of projectedTargets(current,state)) {
+      const chosen = state_?.value === target.id;
+      const [x,y] = target.at;
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(x,y,chosen?19:16,0,Math.PI*2);
+      ctx.fillStyle = chosen ? '#263950' : '#ffffff';
+      ctx.fill();
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = '#263950';
+      ctx.stroke();
+      ctx.fillStyle = chosen ? '#ffffff' : '#263950';
+      ctx.font = '700 21px "Atkinson Hyperlegible", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(target.letter,x,y+7);
+      ctx.restore();
+    }
   }
 
   function show() {
     const state = displayState();
     viewer.hidden = !state;
+    document.body.classList.toggle('vraag-actief',mode === 'oefen' && Boolean(currentTask()));
+    document.body.classList.toggle('vraag-klik',Boolean(klikStep()));
     for (const toolbar of viewer.querySelectorAll('[data-free-toolbar]')) toolbar.hidden = mode !== 'vrij';
     if (!state) return;
     api.repaint();
-    const [title, description, legend] = app.caption(state,api);
-    $('#beeld').setAttribute('aria-label',title);
+    let [title, description, legend] = app.caption(state,api);
+    const task = currentTask();
+    if (mode === 'oefen' && task?.blind && !round.frames) {
+      title = task.title;
+      description = klikStep() ? 'Kies een letter op de kaart of in de lijst.' : 'Gebruik wat je op de kaart ziet.';
+      legend = '';
+    }
+    canvas.setAttribute('aria-label',title);
     $('#legenda').innerHTML = legend ?? '';
     $('#caption').replaceChildren(Object.assign(document.createElement('strong'),{textContent:title}),
       document.createElement('br'),document.createTextNode(description));
@@ -177,16 +349,20 @@ export function mount(app) {
     api.refresh();
   });
 
+  /* ---------- Uitleg ---------- */
+
   function renderLesson() {
     const lesson = app.lessons[step];
     const panel = panels.uitleg;
+    const term = lesson.term ? `<p class="perspectief"><strong>${lesson.term[0]}</strong>: ${lesson.term[1]}</p>` : '';
     panel.innerHTML = `<section class="card walk" aria-label="Stap voor stap">
       <h2>Stap voor stap</h2>
-      <div class="lab-controls" role="group" aria-label="Kies een voorbeeld">
-      ${app.lessons.map((item,index) => `<button class="chipbtn" type="button" data-step="${index}" aria-pressed="${index===step}">${item.short}</button>`).join('')}
+      <div class="lab-controls" role="group" aria-label="Kies een stap">
+      ${app.lessons.map((item,index) => `<button class="chipbtn" type="button" data-step="${index}" aria-pressed="${index===step}">${index+1}. ${item.short}</button>`).join('')}
       </div>
       <p class="small">Stap ${step+1} van ${app.lessons.length}</p>
-      <div class="wstep"><h3>${lesson.title}</h3><p>${lesson.text}</p>
+      <div class="wstep"><h3>${lesson.title}</h3><p>${lesson.text}</p>${term}
+      ${lesson.look ? `<p class="hand"><strong>Kijk in het beeld:</strong> ${lesson.look}</p>` : ''}
       ${level === 'verdieping' && lesson.advanced ? `<p><strong>Verdieping.</strong> ${lesson.advanced}</p>` : ''}</div>
       <div class="lab-controls">${button('lesson-prev','← Vorige')}${button('lesson-next','Volgende →',true)}
       <button type="button" class="btn sec" data-action="lesson-play" data-play="lesson" data-label="Speel alles af">Speel alles af</button></div>
@@ -213,143 +389,366 @@ export function mount(app) {
       go(+control.dataset.step,`[data-step="${control.dataset.step}"]`);
     } else if (control.dataset.action === 'lesson-play') {
       if (activeAnimation !== 'lesson' && step === app.lessons.length-1) go(0,'[data-play=lesson]');
-      api.sequence('lesson',3500,() => {
+      api.sequence('lesson',6000,() => {
         const focus = document.activeElement?.dataset.play === 'lesson' ? '[data-play=lesson]' : null;
         go(Math.min(app.lessons.length-1,step+1),focus);
         if (step === app.lessons.length-1) stop();
       });
-    } else {
+    } else if (control.dataset.action) {
       stop();
       go(step+(control.dataset.action==='lesson-next'?1:-1),`[data-action="${control.dataset.action}"]`);
     }
   });
 
-  function renderPractice() {
-    const panel = panels.oefen;
-    if (!round || round.done) {
-      panel.innerHTML = `<section class="card"><h2>${round?.done?'Je resultaat':'Leerpad'}</h2>
-        ${round?.done ? `<p><strong>${round.first} van ${app.tasks.length} in één keer goed.</strong>
-        ${round.first>=5?'Je beheerst deze onderzoeksronde.':'Herhaal de ronde en gebruik de aanwijzingen.'}</p>`
-        : '<p>Onderzoek het beeld en kies welke conclusie bij je waarneming past. De hulp past zich aan je antwoorden aan.</p>'}
-        <ol class="onderzoekspad">${app.tasks.map((task,index) => `<li>${task.title}${round?.done ? (round.results[index]?' · ✓ in één keer goed':' · verbeterd na feedback') : ''}</li>`).join('')}</ol>
-        <p class="small">Beste resultaat op dit niveau: ${best[level] ?? 0} van ${app.tasks.length} in één keer goed.</p>
-        <div>${button('start',round?.done?'Opnieuw':'Start',true)}</div></section>`;
-      return;
-    }
+  panels.uitleg.addEventListener('keydown',event => {
+    if (!['ArrowLeft','ArrowRight'].includes(event.key) || event.target.closest('select,input')) return;
+    const next = step+(event.key==='ArrowRight'?1:-1);
+    if (next < 0 || next >= app.lessons.length) return;
+    event.preventDefault();
+    stop();
+    go(next,'[data-action="lesson-next"]');
+  });
 
-    const task = app.tasks[round.index];
-    const question = level === 'verdieping' && task.advanced ? task.advanced : task;
-    const hint = round.hint || round.support === 2;
-    panel.innerHTML = `<div class="qhead"><span>Opdracht ${round.index+1} van ${app.tasks.length}</span>
-      <span class="sup"><span aria-hidden="true">${'●'.repeat(round.support+1)}${'○'.repeat(2-round.support)}</span> ${['Zelfstandig','Minder hulp','Met hulp'][round.support]}</span>
-      ${button('stop','Stoppen')}</div>
-      <section class="card step ${round.inspected?'done':''}">
-      <h3><span class="num">1</span> ${task.title}</h3><p>${task.setup}</p>
-      ${round.inspected ? `<div class="lab-controls">
-        ${task.alternate ? `<button class="btn sec" type="button" data-action="inspect-alternate">${round.view ? 'Terug naar eerste beeld' : task.alternate.label}</button>` : ''}
-        <a class="bron" href="#viewer">Bekijk het beeld ↑</a></div>` : `<div>${button('inspect','Toon het beeld',true)}</div>`}</section>
-      ${round.inspected ? `<section class="card step"><h3><span class="num">2</span> Trek een conclusie</h3>
-      <form class="exercise-form">
-        <fieldset><legend>${question.prompt}</legend>
-        ${(round.order ?? question.answers.map((_,index)=>index)).filter(index=>index<question.answers.length).map(index => [question.answers[index],index]).map(([answer,index]) => `<label class="choice fact-choice"><input type="radio" name="answer" value="${index}" ${round.answer===index?'checked':''} ${round.correct?'disabled':''}> <span>${answer}</span></label>`).join('')}
-        </fieldset>
-        <div class="lab-controls"><button class="btn" ${round.correct?'disabled':''}>Controleer</button>
-        ${round.support===1&&!round.correct&&!hint?button('hint','Hint'):''}
-        ${round.correct?button('practice-next',round.index===app.tasks.length-1?'Bekijk je resultaat':'Volgende opdracht →'):''}</div>
-      </form>
-      ${hint&&!round.correct?`<p class="hand">${question.hint}</p>`:''}
-      <div class="fb ${round.correct?'good':round.attempted?'bad':''}" role="status">${round.correct?`<b>Goed.</b> ${question.why}`:round.attempted?`<b>Probeer opnieuw.</b> ${question.hint}`:''}</div>
-      </section>` : ''}`;
+  /* ---------- Oefenen ---------- */
+
+  const progressOf = index => best[level]?.[index < levels.length ? levels[index].id : 'mix'] ?? {best:0,mastered:false};
+  const levelName = index => index < levels.length ? levels[index].title : 'Alles door elkaar';
+
+  function renderPath() {
+    const panel = panels.oefen;
+    const all = [...levels.map((item,index) => [item,index]),[{title:'Alles door elkaar',text:'Vragen uit alle niveaus. 10 vragen, 8 in één keer goed = beheerst.'},levels.length]];
+    const next = all.findIndex(([,index]) => !progressOf(index).mastered);
+    panel.innerHTML = `<section class="card"><h2>Leerpad</h2>
+      <p>Werk van boven naar beneden. Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder. Maak je een fout, dan krijg je weer meer hulp.</p>
+      <ol class="path">${all.map(([item,index],position) => {
+        const done = progressOf(index);
+        const size = index < levels.length ? Math.min(ROUND,item.tasks.length) : MIX_ROUND;
+        return `<li class="${done.mastered?'mastered':''} ${position===next?'next':''}">
+          <span class="lvnum" aria-hidden="true">${done.mastered?'✓':position+1}</span>
+          <span class="lvtxt"><strong>${item.title}</strong><span class="small">${item.text}</span></span>
+          <span class="lvact"><span class="small">${done.mastered?'Beheerst · ':''}Beste: ${done.best} van ${size}</span>
+          <button class="btn sec" type="button" data-action="start" data-level="${index}" aria-label="Start ${esc(item.title)}">${done.best?'Opnieuw':'Start'}</button></span>
+        </li>`;}).join('')}</ol></section>`;
   }
 
-  function newTask() {
-    const order = [0,1,2,3,4,5];
-    for (let i=order.length-1;i>0;i--) { const j=Math.floor(Math.random()*(i+1)); [order[i],order[j]]=[order[j],order[i]]; }
-    Object.assign(round,{inspected:false,attempted:false,correct:false,hint:false,answer:null,view:false,order});
-    renderPractice();
+  function renderResult() {
+    const panel = panels.oefen;
+    const total = round.queue.length;
+    const mastered = round.first >= round.master;
+    panel.innerHTML = `<section class="card"><h2>Je resultaat</h2>
+      <p><strong>${round.first} van ${total} in één keer goed.</strong>
+      ${mastered ? `Je beheerst ${esc(levelName(round.level))}.` : `Voor beheersen heb je ${round.master} van ${total} nodig. Herhaal de ronde en gebruik de hint als je vastzit.`}</p>
+      <ol class="reslist">${round.queue.map(([l,t],index) => `<li>${round.results[index]?'✓':'✗'} ${levels[l].tasks[t].title} <span class="small">${round.results[index]?'in één keer goed':'verbeterd na feedback'}</span></li>`).join('')}</ol>
+      <p class="small">Beste resultaat op dit niveau: ${progressOf(round.level).best} van ${total}.</p>
+      <div class="lab-controls"><button class="btn" type="button" data-action="start" data-level="${round.level}">Opnieuw</button>${button('path','Naar het leerpad')}</div></section>`;
+  }
+
+  function choiceInput(current, state, locked, kind) {
+    const order = state.order;
+    const name = `antwoord-${round.stepIndex}`;
+    const items = kind === 'klik'
+      ? order.map(index => [index,`${letters[index]}${current.targets[index].name ? ` · ${current.targets[index].name}` : ''}`])
+      : order.map(index => [index,current.answers[index][0]]);
+    return `<fieldset><legend>${current.prompt}</legend>
+      ${items.map(([index,label]) => `<label class="choice fact-choice"><input type="radio" name="${name}" value="${index}" ${state.value===(kind==='klik'?current.targets[index].id:index)?'checked':''} ${locked?'disabled':''}> <span>${kind==='klik'?`<strong>${label}</strong>`:label}</span></label>`).join('')}
+      </fieldset>`;
+  }
+
+  function orderInput(current, state, locked) {
+    return `<fieldset><legend>${current.prompt}</legend>
+      <ol class="volgorde">${state.order.map((item,position) => `<li><span class="volgorde-tekst">${current.items[item]}</span>
+      <span class="volgorde-knoppen"><button class="btn sec" type="button" data-move="${position}" data-dir="-1" aria-label="${esc(current.items[item])} omhoog" ${position===0||locked?'disabled':''}>↑</button>
+      <button class="btn sec" type="button" data-move="${position}" data-dir="1" aria-label="${esc(current.items[item])} omlaag" ${position===state.order.length-1||locked?'disabled':''}>↓</button></span></li>`).join('')}</ol>
+      <p class="small">${current.ends ?? 'Bovenaan staat de eerste.'}</p></fieldset>`;
+  }
+
+  function numberInput(current, state, locked) {
+    return `<label class="veld getal-veld">${current.prompt}
+      <span class="getal-rij"><input type="text" inputmode="decimal" autocomplete="off" name="getal-${round.stepIndex}" value="${esc(state.value ?? '')}" ${locked?'disabled':''}> ${current.unit ?? ''}</span></label>`;
+  }
+
+  function stepCard(current, index) {
+    const state = round.answers[index];
+    const locked = state.done;
+    const isActive = index === round.stepIndex;
+    let input = '';
+    if (current.kind === 'keuze' || current.kind === 'voorspel') input = choiceInput(current,state,locked || state.ran,'keuze');
+    if (current.kind === 'klik') input = choiceInput(current,state,locked,'klik');
+    if (current.kind === 'volgorde') input = orderInput(current,state,locked);
+    if (current.kind === 'getal') input = numberInput(current,state,locked);
+    const label = current.label ?? (current.kind === 'voorspel' ? 'Voorspel eerst' : current.kind === 'klik' ? 'Wijs aan op de kaart' : current.kind === 'volgorde' ? 'Zet op volgorde' : current.kind === 'getal' ? 'Reken uit' : 'Kies');
+    let buttons = '';
+    if (isActive && !locked) {
+      if (current.kind === 'voorspel') {
+        buttons = state.ran ? '' : `<button class="btn" type="submit">${current.run.label}</button>`;
+      } else buttons = '<button class="btn" type="submit">Controleer</button>';
+      if (!state.hint && current.hint) buttons += button('hint','Hint');
+    }
+    return `<section class="card step ${locked?'done':''}" data-stap="${index}">
+      <h3><span class="num">${index+1}</span> ${label}${current.hulp?' <span class="small">(hulpstap)</span>':''}</h3>
+      <form class="exercise-form" data-form="${index}">${input}
+        ${buttons?`<div class="lab-controls">${buttons}</div>`:''}
+      </form>
+      ${state.hint && !locked ? `<p class="fb hint"><b>Hint.</b> ${current.hint}</p>` : ''}
+      <div class="fb ${state.feedback?.kind ?? ''}" role="status">${state.feedback?.html ?? ''}</div>
+      </section>`;
+  }
+
+  function renderTask() {
+    const panel = panels.oefen;
+    const task = currentTask();
+    const steps = currentSteps();
+    const visible = steps.slice(0,round.stepIndex+1);
+    const finished = round.stepIndex >= steps.length;
+    panel.innerHTML = `<div class="qhead"><span>${esc(levelName(round.level))} · vraag ${round.index+1} van ${round.queue.length}</span>
+      <span class="grow"></span>
+      <span class="sup" title="Hoeveel hulp je krijgt">${[0,1,2].map(n => `<i class="${n<=round.support?'on':''}"></i>`).join('')} ${supportNames[round.support]}</span>
+      ${button('stop','Stoppen')}</div>
+      <section class="card"><h2>${task.title}</h2><p>${task.setup}</p>
+      ${task.source ? `<blockquote class="bronfragment"><p>${task.source.text}</p><footer class="small">${task.source.cite}</footer></blockquote>` : ''}
+      ${task.alternate ? `<div class="lab-controls"><button class="btn sec" type="button" data-action="alternate" aria-pressed="${Boolean(round.view)}">${round.view ? 'Terug naar het eerste beeld' : task.alternate.label}</button></div>` : ''}
+      <a class="bron" href="#viewer">Bekijk het beeld</a></section>
+      ${visible.map((current,index) => stepCard(current,index)).join('')}
+      ${finished ? `<section class="card"><p class="fb ${round.results[round.index]?'good':'info'}">${round.results[round.index]
+          ? '<b>Vraag in één keer goed.</b> '+(round.message ?? '')
+          : '<b>Vraag afgerond.</b> Je hebt hem verbeterd na feedback. '+(round.message ?? '')}</p>
+        <div class="lab-controls">${button('next',round.index===round.queue.length-1?'Bekijk je resultaat':'Volgende vraag →',true)}</div></section>` : ''}`;
+  }
+
+  function renderPractice() {
+    const pending = activeStep();
+    if (pending?.kind === 'voorspel' && round.answers[round.stepIndex].ran && activeAnimation !== 'model') {
+      completePrediction(pending,round.answers[round.stepIndex]);
+    }
+    if (!round) renderPath();
+    else if (round.done) renderResult();
+    else renderTask();
     show();
-    $('[data-action=inspect]')?.focus();
+  }
+
+  function prepareTask() {
+    const task = currentTask();
+    round.steps = visibleSteps(task,round.support,level)
+      .map(current => current.kind === 'klik' ? {...current,targets:shuffle(current.targets)} : current);
+    round.stepIndex = 0;
+    round.frames = null;
+    round.view = false;
+    round.wrong = false;
+    round.message = '';
+    round.answers = round.steps.map(current => ({
+      order: current.kind === 'volgorde' ? scramble(current.items.length)
+        : current.kind === 'klik' ? [...current.targets.keys()]
+        : current.answers ? shuffle([...current.answers.keys()]) : null,
+      value:null,hint:false,done:false,feedback:null,ran:false
+    }));
+  }
+
+  function startRound(index) {
+    const {queue,master} = buildRound(levels,index);
+    round = {level:index,queue,master,index:0,support:2,streak:0,first:0,results:[],done:false};
+    prepareTask();
+    renderPractice();
+    focusStep();
+  }
+
+  function focusStep() {
+    const card = $(`[data-stap="${round?.stepIndex}"]`,panels.oefen);
+    (card?.querySelector('input:not([disabled]),button:not([disabled])') ?? $('[data-action=next]',panels.oefen))?.focus();
+  }
+
+  function feedbackWrong(text) {
+    return {kind:'bad',html:`<b>Nog niet goed.</b> ${text} <span class="volgende">Probeer het opnieuw. Zit je vast? Klik op Hint.</span>`};
+  }
+
+  function finishStep(current, state, extraHtml = '') {
+    state.done = true;
+    state.feedback = {kind:'good',html:`<b>Goed.</b> ${current.why ?? ''}${extraHtml}`};
+    round.stepIndex++;
+    if (round.stepIndex >= round.steps.length) finishTask();
+  }
+
+  function finishTask() {
+    const firstTime = !round.wrong;
+    round.results[round.index] = firstTime;
+    if (firstTime) round.first++;
+    const before = round.support;
+    const next = adapt(round.support,round.streak,firstTime);
+    round.support = next.support;
+    round.streak = next.streak;
+    round.message = next.support < before ? `Goed bezig! Bij de volgende vraag krijg je minder hulp: ${supportNames[next.support]}.`
+      : next.support > before ? `Bij de volgende vraag krijg je weer meer hulp: ${supportNames[next.support]}.` : '';
+  }
+
+  function check(index) {
+    const current = round.steps[index];
+    const state = round.answers[index];
+    if (state.done) return;
+    const form = $(`[data-form="${index}"]`,panels.oefen);
+    if (current.kind === 'getal') state.value = $('input',form).value;
+    if (current.kind === 'voorspel') {
+      if (state.value === null) { state.feedback = {kind:'hint',html:'<b>Kies eerst een voorspelling.</b> Er is geen fout antwoord: je test straks zelf.'}; return; }
+      return runModel(current,state);
+    }
+    if (current.kind !== 'volgorde' && (state.value === null || state.value === '')) {
+      state.feedback = {kind:'hint',html:`<b>Nog geen antwoord.</b> ${current.kind==='klik'?'Klik op een letter op de kaart of kies er een in de lijst.':current.kind==='getal'?'Typ eerst een getal.':'Kies eerst een antwoord.'}`};
+      return;
+    }
+    if (current.kind === 'keuze') {
+      if (state.value === current.correct) return finishStep(current,state);
+      round.wrong = true;
+      state.feedback = feedbackWrong(current.answers[state.value][1] ?? 'Lees de vraag nog eens.');
+    }
+    if (current.kind === 'klik') {
+      if (state.value === current.correct) return finishStep(current,state);
+      round.wrong = true;
+      state.feedback = feedbackWrong(current.mis?.[state.value] ?? 'Dit is een ander gebied.');
+    }
+    if (current.kind === 'volgorde') {
+      const verdict = judgeOrder(state.order);
+      if (verdict.result === 'goed') return finishStep(current,state);
+      round.wrong = true;
+      state.feedback = feedbackWrong(verdict.result === 'omgedraaid' ? (current.reversed ?? 'Je hebt de volgorde precies omgedraaid. Kijk wat bovenaan moet.')
+        : `${verdict.wrong.length} van de ${state.order.length} staan nog niet op de goede plek. ${current.mis ?? ''}`);
+    }
+    if (current.kind === 'getal') {
+      const verdict = judgeNumber(state.value,current);
+      if (verdict.result === 'leeg') { state.feedback = {kind:'hint',html:'<b>Dit is geen getal.</b> Typ alleen een getal, bijvoorbeeld 28.'}; return; }
+      if (verdict.result === 'goed') return finishStep(current,state);
+      round.wrong = true;
+      state.feedback = feedbackWrong(verdict.result === 'denkfout' ? verdict.text : (current.mis ?? 'Reken het nog eens na, stap voor stap.'));
+    }
+    round.support = Math.min(2,round.support+1);
+    round.streak = 0;
+  }
+
+  function completePrediction(current, state) {
+    round.frames = current.run.frames;
+    round.frame = round.frames.length-1;
+    const right = state.value === current.correct;
+    const chosen = current.answers[state.value][0];
+    state.done = true;
+    state.feedback = right
+      ? {kind:'good',html:`<b>Je voorspelling klopt.</b> ${current.result}`}
+      : {kind:'hint',html:`<b>Het model laat iets anders zien.</b> Je voorspelde: “${chosen}”. ${current.result} Dat is niet erg: van een verkeerde voorspelling leer je juist veel.`};
+    round.stepIndex++;
+    if (round.stepIndex >= round.steps.length) finishTask();
+  }
+
+  function runModel(current, state) {
+    state.ran = true;
+    state.feedback = {kind:'info',html:'<b>Het model loopt.</b> Kijk naar het beeld. Je ziet de jaren voorbijgaan.'};
+    const frames = current.run.frames;
+    round.frames = frames;
+    round.frame = 0;
+    const done = () => {
+      stop(false);
+      completePrediction(current,state);
+      renderPractice();
+      focusStep();
+    };
+    if (reduced.matches || document.hidden || frames.length < 2) { done(); return 'async'; }
+    api.sequence('model',450,() => {
+      if (round?.frames !== frames) { stop(false); return; }
+      round.frame++;
+      if (round.frame >= frames.length-1) done();
+      else show();
+    });
+    renderPractice();
+    return 'async';
   }
 
   const practice = panels.oefen;
   practice.addEventListener('click',event => {
-    const action = event.target.closest('[data-action]')?.dataset.action;
-    if (action === 'start') {
-      round = {index:0,support:2,streak:0,first:0,results:[],done:false};
-      newTask();
+    const control = event.target.closest('button');
+    if (!control) return;
+    const action = control.dataset.action;
+    if (control.hasAttribute('data-move')) {
+      const state = round.answers[round.stepIndex];
+      const from = +control.dataset.move;
+      const to = from + +control.dataset.dir;
+      [state.order[from],state.order[to]] = [state.order[to],state.order[from]];
+      renderPractice();
+      const target = $(`[data-move="${to}"][data-dir="${control.dataset.dir}"]`,practice) ?? $(`[data-move="${to}"]`,practice);
+      target?.focus();
+      return;
     }
-    if (action === 'stop') {
+    if (action === 'start') { stop(); startRound(+control.dataset.level); return; }
+    if (action === 'path' || action === 'stop') {
+      stop();
       round = null;
       renderPractice();
-      show();
-      $('[data-action=start]')?.focus();
+      $('[data-action=start]',practice)?.focus();
+      return;
     }
-    if (action === 'inspect') {
-      round.inspected = true;
-      renderPractice();
-      show();
-      $('input[name=answer]',practice)?.focus();
-    }
-    if (action === 'inspect-alternate') {
+    if (action === 'alternate') {
       round.view = !round.view;
       renderPractice();
-      show();
-      $('[data-action=inspect-alternate]',practice)?.focus();
+      $('[data-action=alternate]',practice)?.focus();
+      return;
     }
     if (action === 'hint') {
-      round.hint = true;
+      round.answers[round.stepIndex].hint = true;
       renderPractice();
-      $('input[name=answer]:checked',practice)?.focus();
-      if (round.answer===null) $('input[name=answer]',practice)?.focus();
+      $(`[data-stap="${round.stepIndex}"] .fb.hint`,practice)?.setAttribute('tabindex','-1');
+      $(`[data-stap="${round.stepIndex}"] .fb.hint`,practice)?.focus();
+      return;
     }
-    if (action === 'practice-next') {
-      if (round.index === app.tasks.length-1) {
+    if (action === 'next') {
+      if (round.index === round.queue.length-1) {
         round.done = true;
-        best[level] = Math.max(best[level] ?? 0,round.first);
+        const id = round.level < levels.length ? levels[round.level].id : 'mix';
+        const old = best[level][id] ?? {best:0,mastered:false};
+        best[level][id] = {best:Math.max(old.best,round.first),mastered:old.mastered || round.first >= round.master};
         write(progress,best);
         renderPractice();
-        viewer.hidden = true;
-        $('[data-action=start]')?.focus();
+        $('[data-action=start]',practice)?.focus();
       } else {
         round.index++;
-        newTask();
+        prepareTask();
+        renderPractice();
+        focusStep();
       }
     }
   });
 
   practice.addEventListener('change',event => {
-    if (event.target.name === 'answer') round.answer = +event.target.value;
+    const form = event.target.closest('[data-form]');
+    if (!form || event.target.type !== 'radio') return;
+    const index = +form.dataset.form;
+    const current = round.steps[index];
+    round.answers[index].value = current.kind === 'klik' ? current.targets[+event.target.value].id : +event.target.value;
+    if (current.kind === 'klik') show();
   });
 
   practice.addEventListener('submit',event => {
     event.preventDefault();
-    if (!round || round.correct) return;
-    const task = app.tasks[round.index];
-    const question = level === 'verdieping' && task.advanced ? task.advanced : task;
-    if (round.answer === null) {
-      const feedback = $('.fb',practice);
-      feedback.className = 'fb hint';
-      feedback.textContent = 'Kies eerst een conclusie.';
-      return;
-    }
-    if (round.answer !== question.correct) {
-      round.attempted = true;
-      round.streak = 0;
-      round.support = Math.min(2,round.support+1);
-    } else {
-      round.correct = true;
-      round.results.push(!round.attempted);
-      if (!round.attempted) {
-        round.first++;
-        round.streak++;
-        if (round.streak >= (round.support === 2 ? 2 : 3)) {
-          round.support = Math.max(0,round.support-1);
-          round.streak = 0;
-        }
-      }
-    }
+    const index = +event.target.dataset.form;
+    if (!round || index !== round.stepIndex) return;
+    const result = check(index);
+    if (result === 'async') return;
     renderPractice();
-    (round.correct ? $('[data-action=practice-next]',practice) : $('input[name=answer]:checked',practice))?.focus();
+    const card = $(`[data-stap="${index}"]`,practice);
+    const done = round.answers[index].done;
+    if (done) focusStep();
+    else card?.querySelector('input:checked,input[type=text]')?.focus();
+  });
+
+  canvas.addEventListener('click',event => {
+    const current = klikStep();
+    if (!current) return;
+    const state = round.answers[round.stepIndex];
+    if (state.done) return;
+    const rect = canvas.getBoundingClientRect();
+    const scale = Math.min(rect.width/canvas.width,rect.height/canvas.height);
+    const x = (event.clientX-rect.left-(rect.width-canvas.width*scale)/2)/scale;
+    const y = (event.clientY-rect.top-(rect.height-canvas.height*scale)/2)/scale;
+    const hit = hitTarget([x,y],projectedTargets(current,displayState()));
+    if (!hit) return;
+    state.value = hit;
+    state.feedback = null;
+    renderPractice();
+    const index = current.targets.findIndex(target => target.id === hit);
+    $(`[data-form="${round.stepIndex}"] input[value="${index}"]`,practice)?.focus();
   });
 
   panels.vrij.innerHTML = app.explore;

@@ -2,7 +2,7 @@ import {fmt} from '../lab.js';
 import {path,text,point} from '../tekenen.js';
 
 const ink = '#263d4a';
-const colors = ['#7a4c24','#146771'];
+const colors = ['#8a4826','#146771'];
 
 export const series = {
   growth: [['population','Inwoners'],['jobs','Fabrieksbanen']],
@@ -52,26 +52,51 @@ export function paintTrend(ctx,history,graph,baseline) {
   });
 }
 
-export function trendLegend(graph,baseline) {
-  return series[graph].map(([,label],i) =>
-    `<span><i class="dot" style="background:${seriesColors[i]}"></i>${label}</span>`).join('')
-    +(baseline ? '<span><strong>┄</strong> Bewaard scenario</span>' : '');
+export function trendLegend(graph,baseline,label='bewaarde proef') {
+  return series[graph].map(([,name],i) =>
+    `<span><i class="dot" style="background:${seriesColors[i]}"></i>${name}</span>`).join('')
+    +(baseline ? `<span><strong>┄</strong> Vergelijking: ${label}</span>` : '');
 }
 
-function roof(ctx,x,y,w,h,body,cap) {
+function roof(ctx,x,y,w,h,body,cap,people) {
   ctx.fillStyle=body;
   ctx.fillRect(x,y,w,h);
   path(ctx,[[x-3,y],[x+w/2,y-w*.33],[x+w+3,y]],{closed:true,color:ink,fill:cap,width:1.6});
   ctx.strokeStyle=ink;
   ctx.lineWidth=1.6;
   ctx.strokeRect(x,y,w,h);
-  ctx.fillStyle='#fff5c9';
-  ctx.fillRect(x+4,y+5,Math.min(w-8,10),8);
-  ctx.fillStyle='#415358';
-  ctx.fillRect(x+w-8,y+h-10,5,10);
+  // Bewoners: een stip per bewoner. Vanaf de zesde bewoner is het huis te vol (rode stippen).
+  for (let i=0;i<people;i++) {
+    ctx.beginPath();
+    ctx.arc(x+4.5+(i%3)*7,y+4.5+Math.floor(i/3)*5.5,2.4,0,Math.PI*2);
+    ctx.fillStyle = i>=5 ? '#b3261e' : ink;
+    ctx.fill();
+  }
 }
 
-function factory(ctx,x,y) {
+function child(ctx,x,y) {
+  ctx.beginPath();
+  ctx.arc(x,y,3,0,Math.PI*2);
+  ctx.fillStyle=ink;
+  ctx.fill();
+  path(ctx,[[x,y+3],[x,y+10]],{color:ink,width:2.2});
+  path(ctx,[[x-3,y+14],[x,y+10],[x+3,y+14]],{color:ink,width:1.6});
+  path(ctx,[[x-3.5,y+6],[x+3.5,y+6]],{color:ink,width:1.6});
+}
+
+function smoke(ctx,x,y,amount) {
+  ctx.save();
+  for (let i=0;i<amount;i++) {
+    ctx.beginPath();
+    ctx.arc(x+3+i*5,y-6-i*7,4+i*1.6,0,Math.PI*2);
+    ctx.fillStyle=`rgba(90,96,100,${.42-i*.07})`;
+    ctx.fill();
+  }
+  ctx.restore();
+}
+
+function factory(ctx,x,y,puffs=0) {
+  smoke(ctx,x+42,y-40,puffs);
   ctx.fillStyle='#a47660';
   ctx.fillRect(x+37,y-40,10,40);
   ctx.strokeStyle=ink;
@@ -95,13 +120,17 @@ export function paintCity(ctx,city,settings) {
     ctx.fillStyle='#d5cfb2';
     ctx.fillRect(x,y,w,h);
   }
+  const puffs = 1+Math.round((settings.mechanisation ?? 45)/100*3);
   for(let i=0;i<Math.min(18,Math.ceil(city.factories/3));i++){
-    factory(ctx,47+(i%9)*77,217+(i>=9?42:0));
+    factory(ctx,47+(i%9)*77,217+(i>=9?42:0),puffs);
   }
+  const kids = Math.min(48,Math.round(city.children/100));
+  for (let i=0;i<kids;i++) child(ctx,150+i*12.5,160);
+  const people = Math.max(1,Math.min(9,Math.round(city.population/Math.max(1,city.homes))));
   for(let i=0;i<Math.min(48,Math.ceil(city.homes/150));i++){
     const x = 33+(i%24)*30;
     const y = 304+(i>=24?40:0);
-    roof(ctx,x,y,23,20,'#ebc19b','#98664f');
+    roof(ctx,x,y,23,20,'#ebc19b','#98664f',people);
   }
   ctx.fillStyle='#96c4cf';
   ctx.fillRect(0,384,780,54);
@@ -113,6 +142,17 @@ export function paintCity(ctx,city,settings) {
     path(ctx,[[0,371],[780,371]],{color:ink,width:2});
     path(ctx,[[0,379],[780,379]],{color:ink,width:2});
     for(let i=0;i<780;i+=13) path(ctx,[[i,366],[i,383]],{color:'#735242',width:2.5});
+    // Een goederentrein met balen katoen.
+    ctx.fillStyle=ink;
+    ctx.fillRect(560,352,34,17);
+    ctx.fillRect(586,342,8,10);
+    for (let w=0;w<3;w++) {
+      ctx.fillStyle='#915e40';
+      ctx.fillRect(500-w*46,356,40,13);
+      ctx.fillStyle='#f3ead8';
+      ctx.fillRect(505-w*46,348,13,8);
+      ctx.fillRect(521-w*46,348,13,8);
+    }
   } else if (canal) {
     path(ctx,[[572,407],[644,407],[636,420],[585,420]],{closed:true,color:ink,fill:'#915e40',width:2});
     ctx.fillStyle='#dcb977';
