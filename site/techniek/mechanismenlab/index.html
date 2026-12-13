@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mechanismenlab — Oefenlab Techniek</title>
+  <meta name="description" content="Onderzoek hoe assen, lagers, koppelingen en stangen krachten en beweging overbrengen.">
+  <link rel="canonical" href="https://jtreinders.nl/techniek/mechanismenlab/index.html">
+  <link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+  <link rel="stylesheet" href="../../gedeeld/lab.css">
+  <link rel="stylesheet" href="../machines/stijl.css">
+  <link rel="stylesheet" href="../productietechniek/stijl.css">
+</head>
+<body data-vak="techniek" data-lab="mechanismenlab">
+  <main class="wrap">
+    <header class="top">
+      <h1 class="logo">Mechanismenlab <small>Draaien, koppelen en lageren</small></h1>
+      <nav class="tabs" role="tablist" aria-label="Werkvorm">
+        <button id="tab-oefen" type="button" role="tab" data-tab="oefen" aria-controls="work" aria-selected="false">Oefenen</button>
+        <button id="tab-vrij" type="button" role="tab" data-tab="vrij" aria-controls="work" aria-selected="true">Vrij proberen</button>
+        <button id="tab-uitleg" type="button" role="tab" data-tab="uitleg" aria-controls="work" aria-selected="false">Uitleg</button>
+      </nav>
+    </header>
+    <div class="machine-selector">
+      <label for="module">Onderdeel<select id="module"></select></label>
+      <label for="level">Niveau voor oefenen<select id="level" aria-describedby="level-help"></select></label>
+      <span class="small" id="level-help">Basis · vmbo en mbo 2–3. Gevorderd · mbo 4 en havo/vwo. Verdieping · hbo.</span>
+    </div>
+    <div class="layout">
+      <div id="work" class="left machine-work" role="tabpanel" aria-labelledby="tab-vrij"></div>
+      <section class="viewer-card" aria-labelledby="module-title">
+        <div class="machine-heading">
+          <h2 id="module-title">Mechanismenlab</h2>
+          <p id="machine-summary" class="small">Onderzoek hoe assen, lagers, koppelingen en stangen krachten en beweging overbrengen.</p>
+        </div>
+        <div class="machine-visual">
+          <svg id="machine" viewBox="0 0 640 362" role="img" aria-label="Mechanismenlab"></svg>
+          <p id="machine-snapshot" class="machine-snapshot" hidden></p>
+        </div>
+        <div id="machine-controls" class="vbar machine-controls">
+          <button type="button" id="play" class="chipbtn">Pauzeer</button>
+          <button type="button" id="slow" class="chipbtn" aria-pressed="false">Vertraag</button>
+          <button type="button" id="step" class="chipbtn">Stap</button>
+          <button type="button" id="reset" class="chipbtn">Reset</button>
+          <button type="button" id="labels" class="chipbtn" aria-pressed="true">Labels</button>
+          <button type="button" id="flow" class="chipbtn" aria-pressed="true">Beweging</button>
+          <button type="button" id="zoom" class="chipbtn" aria-pressed="false">Inzoomen</button>
+        </div>
+        <label class="machine-overlay" for="overlay">Beeldweergave<select id="overlay"></select></label>
+        <div class="legend machine-legend"><span>Wissel naar Grafiek om de beweging of het trillingssignaal over een hele cyclus te bekijken.</span></div>
+        <div class="machine-measure">
+          <h3>Meetwaarden</h3>
+          <dl id="meting"></dl>
+        </div>
+      </section>
+    </div>
+    <details class="card machine-docent"><summary>Voor de docent</summary>
+      <p>In ontwikkeling voor vmbo, mbo 2–4, havo/vwo en hbo-techniek. Leerlingen bekijken een proces, wijzigen instellingen en gebruiken de metingen om hun verklaring te controleren.</p>
+      <p>De animaties vertragen de echte beweging. De lagerproef gebruikt een relatieve smeerfilm en een voorbeeldtrilling. De grafiek toont de tijd binnen het huidige meetvenster. Met de meetwaarden kun je oorzaken vergelijken.</p>
+      <p>De droge koppeling heeft een vaste wrijvingscoëfficiënt en een vast ingangstoerental. De slipproef start elke zes modelseconden opnieuw. Het vliegwiel begint met een ingestelde bewegingsenergie. Het gemiddelde aandrijfkoppel en het lastkoppel zijn gelijk.</p>
+      <p>De vierstang toont één montagetak. Buiten bereik zie je waar de afmetingen geen gesloten stangenketen opleveren. De cardan gebruikt de ideale geometrie van één kruisstuk.</p>
+      <p>Bij de lineaire as voorspelt een transparante voorbeeldregel gemiste stappen en de beperkte volgsnelheid van de servo. De 1,8° per stap en de ingestelde spoed bepalen de afstand per stap. Er is geen dynamisch stroom- of PID-model. Achtergrond: Kenjo en Sugawara, <cite>Stepping Motors and Their Microprocessor Controls</cite>.</p>
+      <p>De onderhoudsproef gebruikt fictieve trillingswaarden en een lineaire fit door maximaal zes metingen. De voorbeeldgrens van 4,5 mm/s is een gekozen proefwaarde. Ze hangt in de praktijk af van machine, opstelling, meetrichting en normklasse. Achtergrond: <cite>ISO 20816-1</cite> over meten en beoordelen van machinetrillingen.</p>
+      <p>Het vermoeiingsmodel gebruikt fictieve S–N-krommen en volledig wisselende buigspanning. De scheur is een schematische weergave van de benaderde levensduur. De proef berekent geen scheurgroeisnelheid. Achtergrond: <cite>ASTM E466</cite> voor cyclische materiaalproeven.</p>
+      <p>Bronnen voor de modellen: Norton, <cite>Design of Machinery</cite>, hoofdstukken over kinematica en vliegwielen. Budynas en Nisbett, <cite>Shigley’s Mechanical Engineering Design</cite>, hoofdstukken over lagers en koppelingen. Gebruik voor echte machines fabrikantgegevens en werkplaatsprocedures.</p>
+      <p><a href="../transmissielab/index.html">Overbrengingen</a> · <a href="../storingsdiagnoselab/#trillingen/vrij">Trillingsdiagnose</a></p>
+    </details>
+  </main>
+
+<script type="module">
+    import {start} from '../machines/app.js';
+    import {modules} from './modules.js';
+    start(modules);
+  </script>
+  <script src="../../terug.js" defer></script>
+</body>
+</html>

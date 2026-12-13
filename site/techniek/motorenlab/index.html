@@ -36,6 +36,13 @@
   body.vrij-actief .stage{height:230px;min-height:0}
   body.vrij-actief .caption,body.vrij-actief .legend{display:none}
 }
+.motor-kijker-meer .stage{height:auto;min-height:0;aspect-ratio:2.24}
+#koppel{width:100%;display:block}
+#meermetingen{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 14px;padding-left:22px}
+@media (max-width:880px){
+  body.vrij-actief .motor-kijker-meer .stage{height:auto}
+  body.vrij-actief .motor-kijker-meer{position:static}
+}
 </style>
 <script src="../../gedeeld/onderwijsvisie.js" defer></script>
 </head>
@@ -65,6 +72,10 @@
       </div>
       <div class="paneel" id="paneelDiag" hidden><p class="ptitel" id="diagTitel">Wanneer staan de kleppen open?</p><svg id="diag" viewBox="0 0 400 112" role="img" aria-label="Kleppendiagram met de krukhoek"></svg></div>
       <div class="paneel" id="paneelPv" hidden><p class="ptitel">pV-diagram (vereenvoudigd model, zonder schaal)</p><svg id="pv" viewBox="0 0 400 150" role="img" aria-label="Druk tegen volume in de cilinder"></svg></div>
+      <div class="paneel" id="paneelKoppel" hidden>
+        <p class="ptitel">Gasdrukkoppel op de krukas (Nm)</p>
+        <svg id="koppel" viewBox="0 0 400 150" role="img" aria-label="Koppel tegen krukhoek"></svg>
+      </div>
       <div class="legend plegend" id="legenda"></div>
       <div class="caption" id="caption" aria-live="polite"></div>
     </aside>
@@ -79,8 +90,9 @@
     <p><b>Tweetakt.</b> Carterspoeling met een uitlaatpoort en een spoelpoort die de zuiger opent en sluit. De inlaat van het carter is in dit lab een <b>membraanklep</b> onder in het carter. Bij oudere motoren opent de zuigerrok de inlaat. Dat past in een platte doorsnede niet naast de spoelpoort en de uitlaat.</p>
     <p><b>Compressieverhouding.</b> Benzinemotoren hebben meestal ε ≈ 9 tot 11. Hoger geeft kans op klop (pingelen). Dieselmotoren met directe inspuiting hebben ε ≈ 12 tot 18. Met een voorkamer is ε hoger, voor de koude start. Het lab rekent met de ruimere grenzen 8 tot 12 en 12 tot 22.</p>
     <p><b>Tweetakt en viertakt vergelijken.</b> In Vrij proberen en in Uitleg stap 11 draaien beide motoren naast elkaar op dezelfde krukhoek (0–720°). De tweetakt heeft zo zichtbaar twee arbeidsslagen tegen één van de viertakt. Bij Oefenen niveau 2 gaat ongeveer een derde van de vragen over het beeld van de tweetakt (boven de zuiger en in het carter).</p>
-    <p><b>Storingen.</b> Negen storingen, per motor alleen de storingen die daar kunnen voorkomen: geen vonk, diesel in een benzinemotor, benzine in een diesel, pingelen, te weinig olie, tweetakt zonder mengsmering, versleten zuigerveren, een lekkende uitlaatklep en een verstopt luchtfilter. Het beeld laat het mechanisme zien: geen vonk of vlam, onverbrande brandstof of rook in de uitlaat (kleur), gas dat langs de zuiger of de klep lekt, rode plekken bij droog lopen, en een lagere of grillige drukpiek in het pV-diagram (de gestippelde lijn is de gezonde motor). Het patroon van haperen (bijvoorbeeld één op de drie keer ontbranden) is een modelkeuze en geen meetwaarde. Het lab toont één cilinder. Bij een echte meercilindermotor loopt de motor bij één defecte bougie meestal nog wel, maar onrustig. De beschrijvingen van wat je merkt en wat je doet komen uit algemene vakkennis. Laat ze controleren door een collega techniek (issue #677).</p>
+    <p><b>Storingen.</b> Negen storingen, per motor alleen de storingen die daar kunnen voorkomen: geen vonk, diesel in een benzinemotor, benzine in een diesel, pingelen, te weinig olie, tweetakt zonder mengsmering, versleten zuigerveren, een lekkende uitlaatklep en een verstopt luchtfilter. Het beeld laat het mechanisme zien: geen vonk of vlam, onverbrande brandstof of rook in de uitlaat (kleur), gas dat langs de zuiger of de klep lekt, rode plekken bij droog lopen, en een lagere of grillige drukpiek in het pV-diagram (de gestippelde lijn is de gezonde motor). Het patroon van haperen (bijvoorbeeld één op de drie keer ontbranden) is een modelkeuze en geen meetwaarde. In de viercilinderproef vallen bij een defecte bougie alleen de verbrandingspieken van die cilinder weg. De beschrijvingen van wat je merkt en wat je doet komen uit algemene vakkennis. Laat ze controleren door een collega techniek (issue #677).</p>
     <p><b>Modelgrenzen.</b> Het pV-diagram is een vereenvoudigd model (polytroop met n = 1,35, verbranding over een paar graden verdeeld) en heeft daarom geen getallen op de assen. De eindtemperatuur na compressie (T₁ = 320 K, n = 1,35) is een indicatie, geen meetwaarde. De bolletjes laten zien of er vers mengsel, lucht of verbrand gas in de cilinder zit. Het aantal bolletjes geeft de hoeveelheid gas grofweg weer.</p>
+    <p><b>Viercilinder.</b> Gelijke cilinders werken op één krukas met ontstekingsvolgorde 1–3–4–2. Beginsituatie 0° is de eerste vonk, 15° voor het bovenste dode punt van cilinder 1. Koppel volgt uit (cilinderdruk − carterdruk) × volumeverandering per radiaal. Het model houdt de snelheid vast. Het laat massatraagheid, wrijvingsverliezen en belasting van de uitgaande as weg. De sportieve kleptijden zijn illustratieve modelwaarden.</p>
     <p><b>Bronnen (alleen als leerlijn, niets overgenomen).</b> C.R. Ferguson &amp; A.T. Kirkpatrick, <i>Internal Combustion Engines: Applied Thermosciences</i>, 3e druk (Wiley). R. Stone, <i>Introduction to Internal Combustion Engines</i>, 2e druk (Macmillan). E. Tawil, <i>Internal Combustion Engine</i>, cursus M02-052 (CED), op basis van <i>Basic Machines</i>, hoofdstuk 12 (US Navy).</p>
   </details>
 </div>
@@ -98,6 +110,7 @@
 <!-- /over-dit-onderdeel -->
 <script type="module">
 import * as K from './kern.js';
+import * as M from './meercilinder.js';
 
 /* ---------- hulpjes ---------- */
 const $=s=>document.querySelector(s);
@@ -110,13 +123,15 @@ const komma=K.komma;
 
 /* ---------- toestand van het beeld ---------- */
 const INST=lees('instellingen',{});
-const A={motor:K.motor(INST.motor||'viertakt-benzine'),hoek:0,eps:INST.eps||null,speelt:!MINDER,snelheid:INST.snelheid||90,
+const link=new URLSearchParams(location.search);
+const meer=link.get('motor')==='viercilinder';
+const A={motor:meer?M.BENZINE:K.motor(INST.motor||'viertakt-benzine'),hoek:0,eps:INST.eps||null,speelt:!MINDER,snelheid:INST.snelheid||90,
   namen:!!INST.namen,diag:!!INST.diag,pv:!!INST.pv,markeer:null,pijl:false,maten:false,doel:null,lus:null,verberg:false,
-  vergelijk:false,storing:'geen',cyc:0,wrijving:0,vast:false};
+  vergelijk:false,meer:meer||INST.meer===true,storing:'geen',cyc:0,wrijving:0,vast:false};
 if(!A.eps)A.eps=A.motor.epsStd;
-function bewaarInst(){bewaar('instellingen',{motor:A.motor.id,eps:A.eps,snelheid:A.snelheid,namen:A.namen,diag:A.diag,pv:A.pv});}
+function bewaarInst(){bewaar('instellingen',{motor:A.motor.id,eps:A.eps,snelheid:A.snelheid,namen:A.namen,diag:A.diag,pv:A.pv,meer:A.meer});}
 /** De storing die nu werkt: alleen als hij bij de gekozen motor past. */
-function storingNu(m=A.motor){if(A.vergelijk)return 'geen';const st=K.storing(A.storing);return st.motoren.includes(m.id)?st.id:'geen';}
+function storingNu(m=A.motor){if(A.vergelijk||A.meer)return 'geen';const st=K.storing(A.storing);return st.motoren.includes(m.id)?st.id:'geen';}
 function resetStoring(){A.cyc=0;A.wrijving=0;A.vast=false;}
 
 /* ---------- tekenen ---------- */
@@ -138,12 +153,12 @@ function filter(x,y,h,vuil){let s=`<g aria-hidden="true"><rect x="${x}" y="${y}"
   for(let i=1;i<6;i++)s+=`<line x1="${x+i*5}" y1="${y+2}" x2="${x+i*5}" y2="${y+h-2}" stroke="${vuil?'#2a2a2a':'#c9b98a'}" stroke-width="1.5"/>`;return s+'</g>';}
 
 /** Eén motor als SVG-tekst. st = storing, id = uniek achtervoegsel voor clip en verloop. */
-function motorSvg(m,th,eps,st,id){
+function motorSvg(m,th,eps,st,id,kleppen=K.KLEPPEN){
   const hb=pTop(0)-K.GEOM.S*KS/(eps-1);               // onderkant cilinderkop
   const top=pTop(th),bodem=pTop(180)+76;              // onderkant cilinder
   const pin=pinY(th),kx=CX+RK*Math.sin(th*Math.PI/180),ky=CY-RK*Math.cos(th*Math.PI/180);
   const ink='#16233b',metaal='#c9ced6',metaal2='#aab2bd',wand='#dfe3ea';
-  const cyc=A.cyc,inh=K.inhoud(m,th,eps,st,cyc),x=K.verbrand(m,th,st,cyc);
+  const cyc=A.cyc,inh=K.inhoud(m,th,eps,st,cyc,kleppen),x=K.verbrand(m,th,st,cyc);
   const twee=m.takt===2,beweeg=A.speelt&&!MINDER&&!A.vast;
   let s='';
   // carter
@@ -200,8 +215,8 @@ function motorSvg(m,th,eps,st,id){
     s+=`<path d="M${CX-96} ${hb-42} L${CX+96} ${hb-42} L${CX+96} ${hb} L${CX-96} ${hb} Z" fill="${metaal}" stroke="${ink}" stroke-width="2.5"/>`;
     uitOpen=K.poortOpen('uitlaat',th);uitPad=[[CX+70,(yE+yPb)/2],[396,(yE+yPb)/2]];
   }else{
-    const io=K.klepOpen('inlaat',th),uo=K.klepOpen('uitlaat',th);
-    const vi=K.lichting('inlaat',th)*12,ve=Math.max(K.lichting('uitlaat',th)*12,st==='klep'?2.5:0);
+    const io=K.klepOpen('inlaat',th,kleppen),uo=K.klepOpen('uitlaat',th,kleppen);
+    const vi=K.lichting('inlaat',th,kleppen)*12,ve=Math.max(K.lichting('uitlaat',th,kleppen)*12,st==='klep'?2.5:0);
     s+=`<path d="M2 ${hb-46} L${CX-96} ${hb-46} L${CX-96} ${hb-20} L2 ${hb-20}" fill="${io?'#d7eaf8':'#eef2f7'}" stroke="${ink}" stroke-width="2"/>`+filter(4,hb-46,26,st==='luchtfilter');
     s+=`<path d="M398 ${hb-46} L${CX+96} ${hb-46} L${CX+96} ${hb-20} L398 ${hb-20}" fill="${uo?'#ddd6cf':'#eef2f7'}" stroke="${ink}" stroke-width="2"/>`;
     s+=`<path d="M${CX-96} ${hb-62} L${CX+96} ${hb-62} L${CX+96} ${hb} L${CX-96} ${hb} Z" fill="${metaal}" stroke="${ink}" stroke-width="2.5"/>`;
@@ -210,13 +225,13 @@ function motorSvg(m,th,eps,st,id){
     if(io)s+=`<path d="M${CX-92} ${hb-33} l26 6 m-9 -8 l9 8 l-11 3" fill="none" stroke="#2b6ca3" stroke-width="2.5"/>`;
     const klep=(naam,xv,l)=>{const y=hb+l;return `<g data-deel="${naam}klep"><rect x="${xv-3}" y="${hb-66+l}" width="6" height="${66}" fill="${metaal2}" stroke="${ink}" stroke-width="1.5"/><path d="M${xv-21} ${y} L${xv+21} ${y} L${xv+6} ${y-7} L${xv-6} ${y-7} Z" fill="${metaal2}" stroke="${ink}" stroke-width="2"/><rect x="${xv-9}" y="${hb-72+l}" width="18" height="8" rx="2" fill="${metaal2}" stroke="${ink}" stroke-width="1.5"/></g>`;};
     s+=klep('inlaat',CX-30,vi)+klep('uitlaat',CX+30,ve);
-    const nok=(naam,xv)=>{const cy=hb-86;let d='';for(let i=0;i<=72;i++){const psi=i*5,rho=14+12*K.lichting(naam,-2*psi),a=(psi+th/2)*Math.PI/180;d+=(i?'L':'M')+(xv-rho*Math.sin(a)).toFixed(1)+' '+(cy+rho*Math.cos(a)).toFixed(1);}
+    const nok=(naam,xv)=>{const cy=hb-86;let d='';for(let i=0;i<=72;i++){const psi=i*5,rho=14+12*K.lichting(naam,-2*psi,kleppen),a=(psi+th/2)*Math.PI/180;d+=(i?'L':'M')+(xv-rho*Math.sin(a)).toFixed(1)+' '+(cy+rho*Math.cos(a)).toFixed(1);}
       return `<path d="${d}Z" fill="#b9c2cd" stroke="${ink}" stroke-width="2"/><circle cx="${xv}" cy="${cy}" r="4" fill="${ink}"/>`;};
     s+=`<g data-deel="nokkenas">${nok('inlaat',CX-30)}${nok('uitlaat',CX+30)}</g>`;
     uitOpen=uo||(st==='klep'&&dicht&&x<1);uitPad=[[CX+30,hb-4],[CX+72,hb-30],[CX+97,hb-33],[396,hb-33]];
   }
   // gas door de uitlaat (de kleur laat zien wat er misgaat)
-  if(uitOpen&&uitPad){const r=K.rook(m,st,th,cyc),n=st==='klep'&&!(twee||K.klepOpen('uitlaat',th))?3:9;
+  if(uitOpen&&uitPad){const r=K.rook(m,st,th,cyc),n=st==='klep'&&!(twee||K.klepOpen('uitlaat',th,kleppen))?3:9;
     for(let i=0;i<n;i++){const [px,py]=langs(uitPad,(tijd*0.7+i/n)%1),k=r==='onverbrand'?(i%3===2?KL.brandstof:KL.vers):r==='normaal'?KL.verbrand:KL[r];s+=bol(px,py+(i%3-1)*5,k,3);}
     s+=`<path d="M${uitPad.at(-1)[0]-46} ${uitPad.at(-1)[1]} h36 m-8 -6 l8 6 l-8 6" fill="none" stroke="#6b625b" stroke-width="2.5"/>`;}
   // bougie of verstuiver
@@ -251,6 +266,7 @@ function motorSvg(m,th,eps,st,id){
 
 function tekenMotor(){
   const svg=$('#motor');
+  if(A.meer){tekenViercilinder(svg);return;}
   if(A.vergelijk){
     const h=K.mod(A.hoek,720),t=K.motor('tweetakt'),v=K.motor('viertakt-benzine');
     svg.setAttribute('viewBox','0 -64 820 636');
@@ -322,6 +338,8 @@ function tekenPv(){
     `<path d="${$('#pv').dataset.pad}" fill="none" stroke="#c2410c" stroke-width="2.5"/><circle cx="${X(K.volume(t,eps))}" cy="${Y(K.druk(m,t,eps,st,A.cyc))}" r="6" fill="#facc15" stroke="#16233b" stroke-width="2"/>`;
 }
 function legenda(){
+  $('#legenda').hidden=A.meer;
+  if(A.meer)return;
   const m=A.motor,st=storingNu(),r=st==='geen'?'normaal':K.rook(m,st,600%m.cyclus,0);
   const it=[[KL.vers,m.brandstof==='diesel'?'lucht':'vers mengsel (lucht)'],[KL.brandstof,m.brandstof==='diesel'?'dieselolie':'benzine'],[KL.verbrand,'verbrand gas'],['#f59e0b','verbranding']];
   if(st==='luchtfilter'||st==='diesel-in-benzine')it.push([KL.zwart,'zwarte rook (roet)']);
@@ -332,10 +350,15 @@ function legenda(){
 }
 let capNu='';
 function caption(f,t){const h=`<div class="f">${f}</div><div class="hand">${t}</div>`;if(h!==capNu){capNu=h;$('#caption').innerHTML=h;}}
-function tekenAlles(){tekenMotor();$('#paneelDiag').hidden=!A.diag;$('#paneelPv').hidden=!A.pv||A.vergelijk;if(A.diag)tekenDiagram();if(A.pv&&!A.vergelijk)tekenPv();if(TAB==='vrij')statusBij();}
+function tekenAlles(){
+  $('#paneelKoppel').hidden=!A.meer;
+  document.querySelector('.viewer-card').classList.toggle('motor-kijker-meer',A.meer);
+  tekenMotor();
+  if(A.meer){$('#paneelDiag').hidden=true;$('#paneelPv').hidden=true;tekenKoppel();statusViercilinder();return;}
+$('#paneelDiag').hidden=!A.diag;$('#paneelPv').hidden=!A.pv||A.vergelijk;if(A.diag)tekenDiagram();if(A.pv&&!A.vergelijk)tekenPv();if(TAB==='vrij')statusBij();}
 
 /* ---------- animatie ---------- */
-let laatst=null;
+let laatst=null, laatsteTekening=-Infinity;
 /** Hoe snel de krukas nu draait (graden per seconde), met het effect van een storing. */
 function snelheidNu(){
   if(A.vast)return 0;
@@ -348,25 +371,31 @@ function snelheidNu(){
 function stap(ts){
   const dt=laatst==null?0:Math.min(0.1,(ts-laatst)/1000);laatst=ts;
   if(!document.hidden){
-    const c=A.vergelijk?720:A.motor.cyclus;
+    const c=A.vergelijk||A.meer?720:A.motor.cyclus;
     if(A.doel!=null){const rest=A.doel-A.hoek,d=Math.sign(rest)*Math.min(Math.abs(rest),Math.max(240,A.snelheid*2)*dt);A.hoek+=d;if(Math.abs(A.doel-A.hoek)<0.01){A.hoek=A.doel;A.doel=null;doelKlaar&&doelKlaar();}tijd+=dt;tekenAlles();}
     else if(A.speelt&&!A.vast){tijd+=dt;A.hoek+=snelheidNu()*dt;
       if(K.smeerstoring(storingNu())){A.wrijving=Math.min(1,A.wrijving+dt*0.05);if(A.wrijving>=1){A.vast=true;if(TAB==='vrij')renderVrij();}}
       if(A.lus){if(A.hoek>A.lus[1]){A.hoek=A.lus[0];A.cyc++;}}
       else if(A.hoek>=c){A.hoek-=c;A.cyc++;}
-      tekenAlles();}
+      if(!A.meer||ts-laatsteTekening>=50){tekenAlles();laatsteTekening=ts;}}
   }
   requestAnimationFrame(stap);
 }
 let doelKlaar=null;
 function ga(hoek,klaar){if(MINDER){A.hoek=hoek;A.doel=null;tekenAlles();klaar&&klaar();return;}A.doel=hoek;doelKlaar=klaar||null;}
-function zetSpelen(aan){A.speelt=aan;$('#speel').setAttribute('aria-pressed',String(!aan));$('#speel').textContent=aan?'Pauzeren':'Afspelen';}
+function zetSpelen(aan){
+  A.speelt=aan;
+  $('#speel').setAttribute('aria-pressed',String(!aan));
+  $('#speel').textContent=aan?'Pauzeren':'Afspelen';
+  const knop=$('#vspeel');
+  if(knop)knop.textContent=aan?'Pauzeren':'▶ Afspelen';
+}
 $('#speel').onclick=()=>{zetSpelen(!A.speelt);};
 const chip=(id,sleutel)=>{const b=$(id);b.setAttribute('aria-pressed',String(A[sleutel]));b.onclick=()=>{A[sleutel]=!A[sleutel];b.setAttribute('aria-pressed',String(A[sleutel]));if(TAB==='vrij')bewaarInst();tekenAlles();};};
 function syncChips(){['namen','diag','pv'].forEach((k,i)=>$(['#chipNamen','#chipDiag','#chipPv'][i]).setAttribute('aria-pressed',String(A[k])));$('#chipDiag').textContent=A.vergelijk?'Slagen':A.motor.takt===4?'Kleppen':'Poorten';
-  const vraag=TAB==='oefen'&&!!Q;$('#chipNamen').hidden=vraag||A.vergelijk;$('#chipPv').hidden=vraag||A.vergelijk;$('#chipDiag').hidden=vraag;}
+  const vraag=TAB==='oefen'&&!!Q;$('#chipNamen').hidden=vraag||A.vergelijk||A.meer;$('#chipPv').hidden=vraag||A.vergelijk||A.meer;$('#chipDiag').hidden=vraag||A.meer;}
 chip('#chipNamen','namen');chip('#chipDiag','diag');chip('#chipPv','pv');
-function zetMotor(id){A.vergelijk=false;A.motor=K.motor(id);A.eps=A.motor.epsStd;A.lus=null;pvCache='';A.hoek=K.mod(A.hoek,A.motor.cyclus);resetStoring();syncChips();legenda();bewaarInst();tekenAlles();}
+function zetMotor(id){A.meer=false;A.vergelijk=false;A.motor=K.motor(id);A.eps=A.motor.epsStd;A.lus=null;pvCache='';A.hoek=K.mod(A.hoek,A.motor.cyclus);resetStoring();syncChips();legenda();bewaarInst();tekenAlles();}
 
 /* ---------- tabbladen ---------- */
 let TAB='vrij';
@@ -375,12 +404,12 @@ tabs.forEach((b,i)=>{b.onclick=()=>kiesTab(b.dataset.tab);b.onkeydown=e=>{if(e.k
 let bewaardBeeld=null;
 function kiesTab(t){
   if(t===TAB)return;
-  if(TAB==='vrij')bewaardBeeld={motor:A.motor.id,eps:A.eps,hoek:A.hoek,namen:A.namen,diag:A.diag,pv:A.pv,speelt:A.speelt,vergelijk:A.vergelijk,storing:A.storing};
+  if(TAB==='vrij')bewaardBeeld={motor:A.motor.id,eps:A.eps,hoek:A.hoek,namen:A.namen,diag:A.diag,pv:A.pv,speelt:A.speelt,vergelijk:A.vergelijk,meer:A.meer,storing:A.storing};
   TAB=t;tabs.forEach(x=>x.setAttribute('aria-selected',String(x.dataset.tab===t)));
-  A.markeer=null;A.pijl=false;A.maten=false;A.lus=null;A.verberg=false;A.doel=null;A.vergelijk=false;A.storing='geen';resetStoring();clearTimeout(walkTimer);
-  if(t==='vrij'&&bewaardBeeld){const b=bewaardBeeld;A.motor=K.motor(b.motor);A.eps=b.eps;A.hoek=b.hoek;A.namen=b.namen;A.diag=b.diag;A.pv=b.pv;A.vergelijk=b.vergelijk;A.storing=b.storing;pvCache='';zetSpelen(b.speelt);}
+  A.markeer=null;A.pijl=false;A.maten=false;A.lus=null;A.verberg=false;A.doel=null;A.vergelijk=false;A.meer=false;A.storing='geen';resetStoring();clearTimeout(walkTimer);
+  if(t==='vrij'&&bewaardBeeld){const b=bewaardBeeld;A.motor=K.motor(b.motor);A.eps=b.eps;A.hoek=b.hoek;A.namen=b.namen;A.diag=b.diag;A.pv=b.pv;A.vergelijk=b.vergelijk;A.meer=b.meer;A.storing=b.storing;pvCache='';zetSpelen(b.speelt);}
   if(t==='uitleg')zetWalkBeeld();
-  if(t==='oefen'&&Q&&!Q.klaar)beeldVoorVraag();
+  if(t==='oefen'&&Q){beeldVoorVraag();if(Q.klaar)beeldNaAntwoord();}
   if(t==='oefen'&&!Q){A.namen=false;A.diag=false;A.pv=false;}
   render();
 }
@@ -451,25 +480,26 @@ function statusBij(){
   caption(A.vast?'Vastgelopen':n,t+storingZin(m,th));
 }
 function renderVrij(){
-  const m=A.motor;A.markeer=null;A.pijl=true;A.verberg=false;
-  const oord=K.epsOordeel(m,A.eps),opties=[...K.MOTOREN.map(x=>[x.id,x.naam]),['vergelijk','Tweetakt en viertakt naast elkaar']],gekozen=A.vergelijk?'vergelijk':m.id;
+  const m=A.motor;A.markeer=null;A.pijl=!A.meer;A.verberg=false;
+  const oord=K.epsOordeel(m,A.eps),opties=[...K.MOTOREN.map(x=>[x.id,x.naam]),['vergelijk','Tweetakt en viertakt naast elkaar'],['viercilinder','Viercilinder-benzinemotor']];
+  const gekozen=A.meer?'viercilinder':A.vergelijk?'vergelijk':m.id;
   const sts=K.storingenVan(m),st=K.storing(storingNu());
   $('#left').innerHTML=`<section class="card"><div class="kop"><h2>Vrij proberen</h2>
       <details class="info"><summary aria-label="Wat doe je hier?"><span aria-hidden="true">?</span></summary><div><p>Kies een motor. Laat hem draaien of ga slag voor slag. Zet <b>Namen</b>, <b>Kleppen</b> of het <b>pV-diagram</b> aan onder het beeld. Kies <b>Tweetakt en viertakt naast elkaar</b> om ze te vergelijken.</p></div></details></div>
     <p>Hier zijn geen opgaven en geen score. Kies een motor en kijk wat er in de cilinder gebeurt.</p>
-    <div class="pick"><div class="picklabel">Kies een motor <span>(${K.MOTOREN.length} motoren, of vergelijk)</span></div>
+    <div class="pick"><div class="picklabel">Kies een motor <span>(${K.MOTOREN.length+1} motoren, of vergelijk)</span></div>
       <div class="pickrow"><button type="button" class="btn sec" id="vvor" aria-label="Vorige keuze">←</button>
         <select id="vkies" aria-label="Motor">${opties.map(([id,n])=>`<option value="${id}" ${id===gekozen?'selected':''}>${n}</option>`).join('')}</select>
         <button type="button" class="btn sec" id="vvol" aria-label="Volgende keuze">→</button></div></div>
-    <div class="knoprij"><button type="button" class="btn" id="vslag">Volgende slag →</button><button type="button" class="btn sec" id="vspeel">${A.speelt?'Pauzeren':'▶ Afspelen'}</button><button type="button" class="btn sec" id="vbdp">Naar 0° (BDP)</button></div>
-    ${m.takt===4&&!A.vergelijk?`<label class="small" for="vpred">Voorspel eerst (mag ook overslaan)</label>
+    <div class="knoprij"><button type="button" class="btn" id="vslag">${A.meer?'Volgend vonkmoment':'Volgende slag →'}</button><button type="button" class="btn sec" id="vspeel">${A.speelt?'Pauzeren':'▶ Afspelen'}</button><button type="button" class="btn sec" id="vbdp">Naar 0°${A.meer?'':' (BDP)'}</button></div>
+    ${m.takt===4&&!A.vergelijk&&!A.meer?`<label class="small" for="vpred">Voorspel eerst (mag ook overslaan)</label>
     <select id="vpred"><option value="">Welke slag komt hierna?</option>${K.SLAGEN4.map(s=>`<option value="${s}" ${VOORSPEL===s?'selected':''}>${K.SLAGNAAM[s]}</option>`).join('')}</select>`:''}
     <div class="fb" id="vfb" aria-live="polite"></div>
     <div class="schuif"><label for="vsnel">Snelheid <span class="waarde" id="vsnelw">${Math.round(360/A.snelheid*10)/10} s per omwenteling</span></label>
       <input type="range" id="vsnel" min="20" max="360" step="10" value="${A.snelheid}"></div>
-    <table class="telling status"><tbody id="vstatus"></tbody></table>
+    ${A.meer?'':'<table class="telling status"><tbody id="vstatus"></tbody></table>'}
   </section>
-  ${A.vergelijk?`<section class="card"><h2>Tweetakt en viertakt</h2>
+  ${A.meer?viercilinderKaart():A.vergelijk?`<section class="card"><h2>Tweetakt en viertakt</h2>
     <p>Beide krukassen draaien even snel. Kijk wanneer elke motor een <b>arbeidsslag</b> heeft. De tweetakt heeft er twee keer zo veel. Zet <b>Slagen</b> aan onder het beeld.</p>${VERGELIJK}</section>`:`
   <section class="card"><div class="kop"><h2>Storing zoeken</h2>
       <details class="info"><summary aria-label="Hoe zoek je een storing?"><span aria-hidden="true">?</span></summary><div><p>Kies een storing. Kijk naar het beeld en lees wat je merkt. Bedenk zelf wat er in de motor misgaat: in welke slag, bij welk onderdeel? Klik daarna pas op <b>Toon wat er in de motor gebeurt</b>.</p></div></details></div>
@@ -486,14 +516,15 @@ function renderVrij(){
     <p>Na het samenpersen is ${m.brandstof==='diesel'?'de lucht':'het mengsel'} ongeveer <b id="vtemp">${Math.round(K.eindtemperatuur(A.eps)/10)*10} °C</b> <span class="small">(model)</span>.</p>
     <div class="fb ${oord.soort}" id="vepsfb" aria-live="polite"><b>${oord.soort==='good'?'Gebruikelijk.':'Let op.'}</b> ${oord.tekst}</div>
   </section>`}`;
-  const kies=id=>{if(id==='vergelijk'){A.vergelijk=true;A.motor=K.motor('viertakt-benzine');A.eps=A.motor.epsStd;A.lus=null;A.hoek=K.mod(A.hoek,720);resetStoring();}else zetMotor(id);
+  const kies=id=>{if(id==='viercilinder'){zetMotor(M.BENZINE.id);A.meer=true;A.hoek=0;A.pijl=false;bewaarInst();}else if(id==='vergelijk'){A.vergelijk=true;A.meer=false;A.motor=K.motor('viertakt-benzine');A.eps=A.motor.epsStd;A.lus=null;A.hoek=K.mod(A.hoek,720);resetStoring();}else zetMotor(id);
     if(!K.storing(A.storing).motoren.includes(A.motor.id))A.storing='geen';VZAAK=false;renderVrij();syncChips();legenda();tekenAlles();};
   $('#vkies').onchange=e=>kies(e.target.value);
   const i=opties.findIndex(o=>o[0]===gekozen);$('#vvor').onclick=()=>kies(opties[(i+opties.length-1)%opties.length][0]);$('#vvol').onclick=()=>kies(opties[(i+1)%opties.length][0]);
-  $('#vspeel').onclick=()=>{zetSpelen(!A.speelt);$('#vspeel').textContent=A.speelt?'Pauzeren':'▶ Afspelen';};
-  $('#vbdp').onclick=()=>{zetSpelen(false);$('#vspeel').textContent='▶ Afspelen';A.hoek=0;tekenAlles();};
+  $('#vspeel').onclick=()=>{zetSpelen(!A.speelt);};
+  $('#vbdp').onclick=()=>{zetSpelen(false);A.hoek=0;tekenAlles();};
   $('#vpred')&&($('#vpred').onchange=e=>{VOORSPEL=e.target.value;});
-  $('#vslag').onclick=()=>{zetSpelen(false);$('#vspeel').textContent='▶ Afspelen';
+  $('#vslag').onclick=()=>{zetSpelen(false);
+    if(A.meer){A.hoek=K.mod((Math.floor(A.hoek/180)+1)*180,720);tekenAlles();return;}
     const c=A.vergelijk?720:m.cyclus,nu=K.mod(A.hoek,c),doel=(Math.floor(nu/180+1e-6)+1)*180+90;
     A.hoek=nu;ga(doel,()=>{if(A.hoek>=c){A.hoek-=c;A.cyc++;}tekenAlles();
       if(m.takt===4&&!A.vergelijk&&VOORSPEL){const s=K.slag(m,A.hoek),fb=$('#vfb');fb.className='fb info';fb.textContent=VOORSPEL===s?`Je voorspelling klopt: de ${K.SLAGNAAM[s]}.`:`Je voorspelling klopte niet. Na de ${K.SLAGNAAM[K.slag(m,A.hoek-180)]} komt de ${K.SLAGNAAM[s]}.`;VOORSPEL='';$('#vpred').value='';}});};
@@ -503,6 +534,7 @@ function renderVrij(){
   if($('#vstor'))$('#vstor').onchange=e=>{A.storing=e.target.value;resetStoring();VZAAK=false;pvCache='';if(A.storing!=='geen'&&!MINDER)zetSpelen(true);renderVrij();legenda();tekenAlles();};
   if($('#vzaakk'))$('#vzaakk').onclick=()=>{VZAAK=!VZAAK;$('#vzaak').hidden=!VZAAK;$('#vzaakk').setAttribute('aria-expanded',String(VZAAK));$('#vzaakk').textContent=VZAAK?'Verberg de oorzaak':'Toon wat er in de motor gebeurt';};
   if($('#vherstart'))$('#vherstart').onclick=()=>{resetStoring();if(!MINDER)zetSpelen(true);renderVrij();tekenAlles();};
+  if(A.meer)bindViercilinder();
   statusBij();
 }
 
@@ -521,13 +553,14 @@ const WALK=[
   {t:'11. Tweetakt en viertakt naast elkaar',vergelijk:true,lus:[0,720],diag:true,p:'De krukassen draaien even snel. De <b>tweetakt</b> heeft bij elke omwenteling een arbeidsslag, de <b>viertakt</b> maar bij één op de twee. Toch levert een tweetakt geen dubbel vermogen: bij het spoelen gaat vers mengsel verloren en de cilinder wordt minder goed gevuld. De tabel hieronder zet de verschillen op een rij.'},
   {t:'12. Rekenen aan de cilinder',m:'viertakt-benzine',hoek:180,maten:true,p:`Het <b>slagvolume</b> is Vs = π/4 · D² · S. Hier: D = 8,0 cm en S = 8,6 cm, dus Vs = ${komma(K.slagvolume(80,86))} cm³. De <b>cilinderinhoud</b> van de motor is Vs × het aantal cilinders. De <b>compressieverhouding</b> is ε = (Vs + Vc) : Vc. Bij ε = 10 is Vc = Vs : 9 = ${komma(K.slagvolume(80,86)/9)} cm³.`},
   {t:'13. Storingen zoeken',m:'viertakt-benzine',lus:[0,720],storing:'bougie',pv:true,p:'Een storing zoek je stap voor stap. <b>1. Wat merk je?</b> Start hij niet, hapert hij, rookt hij, tikt hij? <b>2. Welke slag of welk onderdeel?</b> Hier: de motor zuigt aan en perst samen, maar er komt geen vonk. In het pV-diagram blijft de drukpiek weg. <b>3. Wat is de oorzaak?</b> De bougie. <b>4. Wat doe je?</b> Bougie controleren of vervangen. In Vrij proberen en bij Oefenen vind je meer storingen.'},
+  {t:'14. Vier cilinders op één krukas',m:'viertakt-benzine',meer:true,p:'De bougies vonken in de volgorde <b>1–3–4–2</b>. Tussen twee vonken draait de krukas 180°. Cilinders 1 en 4 bewegen tegelijk op en neer, maar zijn in een andere slag. De arbeidsslagen volgen elkaar op. In Vrij proberen kun je één bougie uitschakelen en de ontbrekende koppelpiek zoeken.'},
 ];
 let W=0,walkTimer=null;
 function zetWalkBeeld(){
-  const w=WALK[W];A.vergelijk=!!w.vergelijk;A.motor=K.motor(w.vergelijk?'viertakt-benzine':w.m);A.eps=A.motor.epsStd;pvCache='';
+  const w=WALK[W];A.meer=!!w.meer;A.vergelijk=!!w.vergelijk;A.motor=K.motor(w.vergelijk?'viertakt-benzine':w.m);A.eps=A.motor.epsStd;pvCache='';
   A.storing=w.storing||'geen';resetStoring();
   A.namen=!!w.namen;A.diag=!!w.diag;A.pv=!!w.pv;A.maten=!!w.maten;A.pijl=true;A.markeer=null;A.verberg=false;
-  if(w.lus){A.lus=w.lus;A.hoek=w.lus[0];zetSpelen(!MINDER);}else{A.lus=null;A.hoek=w.hoek;zetSpelen(false);}
+  if(w.lus){A.lus=w.lus;A.hoek=w.lus[0];zetSpelen(!MINDER);}else{A.lus=null;A.hoek=w.hoek??0;zetSpelen(false);}
   caption(w.t.replace(/^\d+\.\s*/,''),w.p.replace(/<[^>]+>/g,'').split('. ')[0]+'.');syncChips();legenda();
 }
 function renderUitleg(){
@@ -559,13 +592,13 @@ document.addEventListener('keydown',e=>{if(TAB!=='uitleg'||e.target.closest('inp
 const ROUND_LEN=10,MASTER=8,SUPPORT=['full','medium','none'],SUP_LABEL={full:'Met hulp',medium:'Minder hulp',none:'Zelfstandig'};
 let PROG=lees('voortgang',{}),R=null,Q=null;
 function beeldVoorVraag(){
-  const b=Q.beeld;A.vergelijk=false;A.motor=K.motor(b.motor);A.eps=A.motor.epsStd;pvCache='';A.lus=null;A.doel=null;A.storing=b.storing||'geen';resetStoring();
+  const b=Q.beeld;A.meer=false;A.vergelijk=false;A.motor=K.motor(b.motor);A.eps=A.motor.epsStd;pvCache='';A.lus=null;A.doel=null;A.storing=b.storing||'geen';resetStoring();
   A.namen=false;A.diag=false;A.pv=false;A.maten=!!b.maten;A.pijl=!!b.pijl;A.markeer=b.markeer||null;A.hoek=b.hoek||0;A.verberg=false;
   zetSpelen(!!b.speel&&!MINDER);syncChips();
   caption(`Vraag ${R.i+1} van ${ROUND_LEN}`,b.wachten?'Het beeld laat het antwoord zien als je klaar bent.':b.voorAntwoord?'Kijk goed naar het beeld.':'');
 }
 function beeldNaAntwoord(){
-  const n=Q.beeld.naAntwoord;if(!n)return;A.diag=!!n.diag;A.pijl=true;ga(n.hoek);
+  const n=Q.beeld.naAntwoord;if(!n)return;A.meer=!!n.meer;A.diag=!!n.diag;A.pijl=!n.meer;ga(n.hoek);
 }
 function renderOefen(){
   if(R&&R.klaar)return renderResultaat();
@@ -668,11 +701,94 @@ function renderResultaat(){
   $('#terug').onclick=()=>{R=null;A.storing='geen';resetStoring();render();};
 }
 
+/* ---------- Viercilinderproef ---------- */
+const vier={timing:'standaard',defect:0,eps:10};
+let koppelCache;
+function proefInstellingen(){
+  return TAB==='vrij'?vier:{timing:'standaard',defect:0,eps:10};
+}
+function viercilinderKaart(){
+  return `<section class="card">
+    <h2>Ontsteking en koppel</h2>
+    <p>Vier zuigers drijven dezelfde krukas aan. Onderzoek waar de volgende koppelpiek ontstaat.</p>
+    <label for="vierHoek">Krukhoek (°)</label>
+    <input id="vierHoek" type="range" min="0" max="719" value="${Math.floor(K.mod(A.hoek,720))}">
+    <label for="vierTiming">Kleptiming</label>
+    <select id="vierTiming">
+      <option value="standaard">Standaard</option><option value="sportief" ${vier.timing==='sportief'?'selected':''}>Sportief</option>
+    </select>
+    <label for="vierDefect">Bougiestoring</label>
+    <select id="vierDefect"><option value="0">Alle bougies werken</option>
+    ${[1,2,3,4].map(n=>`<option value="${n}" ${n===vier.defect?'selected':''}>Cilinder ${n} vonkt niet</option>`).join('')}</select>
+    <label for="vierEps">Compressieverhouding <output id="vierEpsUit" for="vierEps">${vier.eps} : 1</output></label>
+    <input id="vierEps" type="range" min="8" max="12" value="${vier.eps}">
+    <h3>Metingen</h3>
+    <ul id="meermetingen"></ul>
+    <p id="koppelwaarden"></p>
+    <details><summary>Onderzoek de ontbrekende piek</summary>
+      <p>Ga naar 0°. Voorspel bij welke hoek cilinder 4 vonkt. Ga per vonkmoment vooruit en controleer je voorspelling. Schakel daarna bougie 4 uit. Vergelijk met de streeplijn van de gezonde motor.</p>
+      <p>Vergelijk standaard en sportieve kleptiming. Hoeveel graden langer staan beide kleppen tegelijk open?</p>
+    </details>
+  </section>`;
+}
+function bindViercilinder(){
+  $('#vierHoek').oninput=e=>{zetSpelen(false);A.hoek=+e.target.value;tekenAlles();};
+  $('#vierTiming').onchange=e=>{vier.timing=e.target.value;tekenAlles();};
+  $('#vierDefect').onchange=e=>{vier.defect=+e.target.value;tekenAlles();};
+  $('#vierEps').oninput=e=>{vier.eps=+e.target.value;$('#vierEpsUit').value=vier.eps+' : 1';tekenAlles();};
+}
+function tekenViercilinder(svg){
+  const p=proefInstellingen(),hoek=K.mod(A.hoek,720);
+  svg.setAttribute('viewBox','40 -52 1190 600');
+  svg.setAttribute('aria-label','Vier cilinders in lijn met bewegende kleppen, zuigers en drijfstangen op één krukas');
+  svg.innerHTML=M.cilinders(hoek,p.defect).map(c=>{
+    const positie=(c.nummer-1)*290;
+    const kleppen=M.TIMING[p.timing];
+    return `<g transform="translate(${positie} 0)">${motorSvg(M.BENZINE,c.fase,p.eps,c.storing,'vier'+c.nummer,kleppen)}
+      <text x="200" y="-24" text-anchor="middle" font-size="35" class="mtxt" font-weight="700">${c.nummer} · ${c.slag}${c.storing==='bougie'?' *':''}</text></g>`;
+  }).join('')+`<path d="M75 455H1200" fill="none" stroke="#16233b" stroke-width="8" opacity=".55"/>`;
+}
+function statusViercilinder(){
+  const p=proefInstellingen(),hoek=K.mod(A.hoek,720),cs=M.cilinders(hoek,p.defect);
+  const laatste=M.VOLGORDE[Math.floor(hoek/180)],volgende=M.VOLGORDE[(Math.floor(hoek/180)+1)%4];
+  caption('Vier cilinders op één krukas',`Laatste vonkmoment: cilinder ${laatste}${laatste===p.defect?' (vonk ontbreekt)':''}. Volgende: cilinder ${volgende}.`);
+  const metingen=$('#meermetingen');
+  if(!metingen)return;
+  const tekst=cs.map(c=>`<li>Cilinder ${c.nummer}: ${K.SLAGNAAM[c.slag]}${c.storing==='bougie'?' (geen vonk)':''}</li>`).join('');
+  if(metingen.innerHTML!==tekst)metingen.innerHTML=tekst;
+  if(document.activeElement!==$('#vierHoek'))$('#vierHoek').value=Math.floor(hoek);
+  const {totaal}=M.koppels(hoek,p.eps,p.defect,M.TIMING[p.timing]);
+  $('#koppelwaarden').textContent=`${Math.floor(hoek)}° · ${komma(totaal,0)} Nm nu · ${komma(koppelCache.gemiddeld,0)} Nm gemiddeld · ${M.overlap(M.TIMING[p.timing])}° klepoverlap`;
+}
+function tekenKoppel(){
+  const p=proefInstellingen(),kleppen=M.TIMING[p.timing],sleutel=`${p.eps}/${p.defect}/${p.timing}`;
+  if(koppelCache?.sleutel!==sleutel){
+    const werkelijk=M.koppelreeks(p.eps,p.defect,kleppen);
+    const normaal=p.defect?M.koppelreeks(p.eps,0,kleppen).reeks:werkelijk.reeks;
+    const waarden=[...normaal,...werkelijk.reeks].map(punt=>punt.totaal);
+    const max=Math.ceil(Math.max(0,...waarden)/50)*50;
+    const min=Math.floor(Math.min(0,...waarden)/50)*50;
+    const x=hoek=>45+335*hoek/720,y=nm=>114-98*(nm-min)/(max-min||1);
+    const pad=reeks=>[...reeks,reeks[0]].map((punt,i)=>`${i?'L':'M'}${x(i*2).toFixed(1)} ${y(punt.totaal).toFixed(1)}`).join('');
+    const grenzen=[...new Set([min,0,max])].map(nm=>`<text x="40" y="${y(nm)+4}" text-anchor="end">${nm}</text><path d="M45 ${y(nm)}H380" stroke="#b3bfce"/>`).join('');
+    const vonken=[0,180,360,540,720].map((gr,i)=>`<path d="M${x(gr)} 16V114" stroke="#d6dde8"/><text x="${x(gr)}" y="130" text-anchor="middle">${gr}°</text><text x="${x(gr)}" y="12" text-anchor="middle">${M.VOLGORDE[i%4]}${M.VOLGORDE[i%4]===p.defect?'*':''}</text>`).join('');
+    $('#koppel').innerHTML=`<g class="mtxt" fill="#16233b" font-size="11">${grenzen}${vonken}<text x="212" y="145" text-anchor="middle">Krukhoek · cilinders boven de vonkmomenten</text></g>
+      ${p.defect?`<path d="${pad(normaal)}" fill="none" stroke="#455468" stroke-width="1.5" stroke-dasharray="5 4"/>`:''}
+      <path d="${pad(werkelijk.reeks)}" fill="none" stroke="#c2410c" stroke-width="2"/>
+      <circle id="koppelPunt" r="4" fill="#16233b"/>`;
+    $('#koppel').setAttribute('aria-label',`Gasdrukkoppel in newtonmeter over 720 graden. Gemiddeld ${komma(werkelijk.gemiddeld,0)} newtonmeter.${p.defect?' Streeplijn: referentie met alle bougies werkend.':''}`);
+    koppelCache={sleutel,x,y,gemiddeld:werkelijk.gemiddeld};
+  }
+  const hoek=K.mod(A.hoek,720),punt=$('#koppelPunt');
+  punt.setAttribute('cx',koppelCache.x(hoek));
+  punt.setAttribute('cy',koppelCache.y(M.koppels(hoek,p.eps,p.defect,kleppen).totaal));
+}
+
 /* ---------- start ---------- */
 $('#chipDiag').textContent=A.motor.takt===4?'Kleppen':'Poorten';
 zetSpelen(A.speelt);render();requestAnimationFrame(stap);
 // Deeplink vanuit Zo leer je dit: ?tab=oefen of ?tab=uitleg
-{const t=new URLSearchParams(location.search).get('tab'),b=document.querySelector(`nav.tabs button[data-tab="${t}"]`);if(b&&b.getAttribute('aria-selected')!=='true')b.click();}
+{const t=link.get('tab'),b=document.querySelector(`nav.tabs button[data-tab="${t}"]`);if(b&&b.getAttribute('aria-selected')!=='true')b.click();}
 </script>
 <script src="../../terug.js" defer></script>
 </body>

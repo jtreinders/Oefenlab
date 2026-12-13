@@ -1,6 +1,8 @@
 import {les, choice as k, range as s, metric as m} from '../productietechniek/les.js';
 import * as model from './model.js';
 import * as beeld from './beeld.js';
+import {verbindingModule} from './verbinden.js';
+import {straalmodule} from './straalsnijden.js';
 import {vragen} from './vragen.js';
 
 const definitie = [
@@ -85,4 +87,5 @@ const definitie = [
       ['Afwegen','Een andere prioriteit kan een andere eerste keuze geven. De waarden zijn fictieve onderwijswaarden. Praktijkkosten hangen ook af van uitval, nabewerking en machinebezetting.',0,null,{prioriteit:'Materiaalverlies'}]]}
 ];
 
-export const modules=definitie.map(item=>les(item,vragen[item.id]));
+export const modules = definitie.map(item=>les(item,vragen[item.id]));
+modules.splice(modules.findIndex(module=>module.id==='fdm'),0,straalmodule,verbindingModule);
