@@ -66,7 +66,10 @@ with sync_playwright() as pw:
                         else:
                             page.get_by_role('radio',name=vraag['correct'],exact=True).check()
                         page.get_by_role('button',name='Controleer',exact=True).click()
-                        assert '✓ Goed.' in page.locator('#question-feedback').inner_text(),(lab,module,prompt)
+                        # Het ✓ komt uit gedeeld/lab.css (.fb.good::before); de tekst zelf heeft geen tweede vinkje.
+                        feedback=page.locator('#question-feedback')
+                        assert 'good' in feedback.get_attribute('class') and feedback.inner_text().startswith('Goed.'),(lab,module,prompt)
+                        assert page.evaluate("getComputedStyle(document.querySelector('#question-feedback'),'::before').content")=='"✓ "',(lab,module)
                         page.locator('#next-question').click()
                 page.locator('#tab-uitleg').click()
                 assert page.locator('#explain-next').is_enabled()
