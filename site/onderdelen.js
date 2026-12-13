@@ -389,8 +389,8 @@ window.ONDERDELEN = [
     vak: "lichamelijke-opvoeding", onderwerp: "lichamelijke-opvoeding",
     titel: "Tactiek bij teamsporten", soort: "Lab",
     schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
-    tekst: "Teken loop- en passlijnen en speel spelsituaties in vijf teamsporten af.",
-    zoektekst: "LO, teamsport, voetbal, basketbal, volleybal, hockey, handbal, opstelling, vrijlopen, druk zetten, screens, rotatie en omschakeling.",
+    tekst: "Waarom 4-4-2, 4-3-3 of 3-5-2? Zie waar overtal ontstaat en oefen tactiek op het speelbord.",
+    zoektekst: "LO, teamsport, tactiek, opstelling, formatie, 4-4-2, 4-3-3, 3-5-2, overtal, ondertal, teamfuncties aanvallen verdedigen omschakelen, rondo, positiespel, voetbal, basketbal zone en mandekking, volleybal 5-1 en 4-2, hockey, handbal 6-0 5-1 3-2-1, vrijlopen, druk zetten, screens, rotatie.",
     plaatje: "img/tactieklab.jpg",
     bestand: "natuurkunde/tactieklab/index.html"
   },
