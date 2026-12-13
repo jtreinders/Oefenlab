@@ -28,41 +28,95 @@ function twoLinks(from,target,a,b) {
 }
 
 function body({hip,lean,feet,arms=[[2,-69],[-17,-83]],toes=[10,-3]}) {
-  const shoulder = segment(hip,-.49,-lean);
+  const shoulder = segment(hip,-.52,-lean);
   const neck = segment(shoulder,-.12,-lean*.7);
   const head = segment(neck,-.115,-lean*.4);
   const legs = feet.map((foot,i) => {
-    const {knee,ankle} = twoLinks(hip,foot,.46,.455);
+    const {knee,ankle} = twoLinks(hip,foot,.44,.44);
     return {knee,ankle,toe:segment(ankle,.18,90-toes[i]),heel:p(ankle.x-.075,ankle.y-.043)};
   });
   const upper = arms.map(([upperAngle,lowerAngle]) => {
-    const elbow = segment(shoulder,.305,upperAngle);
-    return {elbow,hand:segment(elbow,.28,lowerAngle)};
+    const elbow = segment(shoulder,.335,upperAngle);
+    return {elbow,hand:segment(elbow,.265,lowerAngle)};
   });
   const angle = jointAngle(hip,legs[0].knee,legs[0].ankle);
   return {hip,shoulder,neck,head,legs,arms:upper,knee:angle,hipAngle:jointAngle(shoulder,hip,legs[0].knee),
     ankleAngle:jointAngle(legs[0].knee,legs[0].ankle,legs[0].toe)};
 }
 
+/* Hardlopen. Instellingen: snelheid (m/s), pasfrequentie (passen per minuut), voetlanding en romphelling.
+   Bij dezelfde snelheid geeft een hogere pasfrequentie een kortere pas. De voet landt dan dichter onder het
+   lichaam (Heiderscheit e.a. 2011). De steunfase hangt af van het tempo: hoe sneller, hoe korter de voet op de grond
+   staat (Novacheck 1998). De getallen zijn een eenvoudig lesmodel, geen meting. */
+const HIP_CONTACT = .92;
+export function runMetrics(c) {
+  const v = c.speed, stepTime = 60/c.cadence, step = v*stepTime;
+  const land = clamp(.35*step-.22,.04,.4);
+  const off = .5+.004*v;
+  const contact = Math.min((land+off)/v,.85*stepTime);
+  const flight = stepTime-contact;
+  const reach = land+off;
+  const sink = .55*(.95-Math.sqrt(Math.max(0,.95**2-(reach/2)**2)))+.015;
+  const bounce = sink+g*flight*flight/8;
+  const peak = Math.PI*stepTime/(2*contact);
+  const brake = .7*peak*(land/2)/.9;
+  return {speed:v,cadence:c.cadence,step,stepTime,stride:2*stepTime,land,off,contact,flight,
+    stance:contact/(2*stepTime),sink,bounce,peak,brake};
+}
+
+const strikeToe = {hiel:-14,midvoet:3,voorvoet:17};
+
+function runFoot(f,m,c,hipY) {
+  const s = m.contact/m.stride;
+  const T = m.stride;
+  if (f <= s) {
+    const u = f/s;
+    const x = m.land-m.speed*f*T;
+    let ankle = p(x,.075);
+    const dy = hipY-ankle.y, dist = Math.hypot(x,dy), max = .875;
+    if (dist > max && Math.abs(x) < max) ankle = p(x,hipY-Math.sqrt(max*max-x*x));
+    const startToe = strikeToe[c.strike] ?? 3;
+    let toe = lerp(startToe,3,clamp(u/.25,0,1));
+    if (ankle.y > .076) toe = Math.asin(clamp((ankle.y-.03)/.18,0,1))/rad;
+    return {ankle,toe,ground:true};
+  }
+  const d = (f-s)/(1-s);
+  const lift = .25+.07*m.speed;
+  const startY = Math.max(.075,hipY-Math.sqrt(Math.max(0,.875**2-m.off**2)));
+  const x = lerp(-m.off,m.land,ease(d))-(.12+.04*m.speed)*Math.sin(Math.PI*d);
+  const y = lerp(startY,.075,ease(d))+lift*Math.sin(Math.PI*Math.min(1,d*1.15))**1.4;
+  const toe = d < .8 ? 22 : lerp(22,strikeToe[c.strike] ?? 3,(d-.8)/.2);
+  return {ankle:p(x,y),toe,ground:false};
+}
+
+function runHip(f,m) {
+  const s = m.contact/m.stride;
+  const half = ((f%.5)+.5)%.5;
+  const sStep = m.contact/m.stepTime*.5;
+  if (half <= sStep) return HIP_CONTACT-m.sink*Math.sin(Math.PI*half/sStep);
+  const tau = (half-sStep)*m.stride;
+  return HIP_CONTACT+.5*g*tau*(m.flight-tau);
+}
+
 export function running(t,c) {
-  const stride = 120/c.cadence;
-  const speed = c.step*c.cadence/60;
-  const fraction = ((t/stride)%1+1)%1;
-  const stance = .39;
-  const strideLength = speed*stride;
-  const feet = [fraction,(fraction+.5)%1].map(f => {
-    const d = (f-stance)/(1-stance);
-    const reach = strideLength*stance/2;
-    return f <= stance ? p(reach-speed*f*stride,.075) :
-      p(lerp(-reach,reach,ease(d))-.23*Math.sin(Math.PI*d), .075 + .43*Math.sin(Math.PI*d)**1.55);
-  });
-  const reachHeight = Math.min(...feet.map(foot => foot.y + Math.sqrt(.908**2 - foot.x**2)));
-  const hip = p(0, Math.min(reachHeight,.912 - .055*(c.step/1.7)**2 + .029*Math.sin(4*Math.PI*(fraction-.11))));
-  const arm = Math.sin(2*Math.PI*fraction);
-  const pose = body({hip,lean:c.lean,feet,arms:[[30*arm,30*arm+83],[-30*arm,-30*arm+83]],toes:[9,10]});
-  const phase = fraction < .17 ? 'Steun · opvang' : fraction < stance ? 'Steun · afzet' :
-    fraction < .69 ? 'Zwaai · voet komt los' : 'Zwaai · voorbereiding contact';
-  return {pose,phase,speed,distance:speed*t, stride, airborne: fraction > stance && fraction < .5 || fraction > .5+stance};
+  const m = runMetrics(c);
+  const fraction = ((t/m.stride)%1+1)%1;
+  const s = m.contact/m.stride;
+  const hipY = runHip(fraction,m);
+  const hip = p(0,hipY);
+  const feet = [fraction,(fraction+.5)%1].map(f => runFoot(f,m,c,hipY));
+  const arm = Math.sin(2*Math.PI*(fraction-s/2));
+  const pose = body({hip,lean:c.lean ?? 8,feet:feet.map(f=>f.ankle),
+    arms:[[-32*arm,-32*arm+88],[32*arm,32*arm+88]],toes:feet.map(f=>f.toe)});
+  const phaseKey = fraction < s/2 ? 'opvang' : fraction < s ? 'afzet' : fraction < s+(1-s)*.5 ? 'zwaai' : 'voorbereiding';
+  const phase = {opvang:'Landen en opvangen',afzet:'Afzetten',zwaai:'Zwaaien: been naar voren',voorbereiding:'Zwaaien: klaar voor de landing'}[phaseKey];
+  return {pose,phase,phaseKey,speed:m.speed,distance:m.speed*t,stride:m.stride,metrics:m,fraction,
+    airborne:!feet.some(f=>f.ground),stanceFoot:feet[0].ground?0:feet[1].ground?1:-1};
+}
+
+/* Kniehoek van het voorste been op het moment dat de voet landt. */
+export function landingKnee(c) {
+  return running(0,c).pose.knee;
 }
 
 export function jumpTiming(c) {
@@ -97,23 +151,63 @@ export function jumping(t,c) {
   }
   const grounded = t < takeoff || t >= landing;
   const footY = grounded ? .075 : Math.max(.075, .075 + (y-.9) + .13*bend);
-  const pose=body({hip:p(-.07*bend,y),lean:8+17*bend,feet:[p(.01,footY),p(-.09,footY)],
+  // Hoe ver het lichaam zakt, volgt uit de remtijd: zakken = v × remtijd / 2.
+  const depth = t >= landing ? clamp(velocity*brake/2/.36,.2,1.15) : 1;
+  const pose=body({hip:p(-.07*bend*depth,y),lean:8+20*bend*depth,feet:[p(.01,footY),p(-.09,footY)],
     arms:[[115-81*bend,124-63*bend],[96-88*bend,103-70*bend]],toes:[18,15]});
-  return {pose,phase,com:p(pose.hip.x,y+.17),groundForce:c.mass*(g+accel),gravity:c.mass*g,vy,landing,velocity,
-    rising:t<takeoff+velocity/g};
+  const phaseKey = t < takeoff ? 'afzet' : t < landing ? 'zweef' : t < landing+brake ? 'landen' : 'stil';
+  return {pose,phase,phaseKey,com:p(pose.hip.x,y+.17),groundForce:c.mass*(g+accel),gravity:c.mass*g,vy,landing,velocity,
+    rising:t<takeoff+velocity/g,bend,kneeIn:c.knie==='binnen'?bend:0,
+    landingPeak:c.mass*(g+velocity/brake),sink:velocity*brake/2};
 }
 
-export function throwPose(t) {
-  const swing = ease(t/.58);
-  const after = ease((t-.58)/.28);
-  const hip = p(lerp(-.15,.06,swing)+.18*after,.86-.06*after);
-  return body({hip,lean:lerp(-13,15,swing)+20*after,feet:[p(.37,.075),p(-.34+.16*swing,.075+.035*after)],
-    arms:[[-118+232*swing-66*after, -130+237*swing-86*after],[54-84*swing,115-147*swing]],toes:[12,10]});
+/* Werpen. Twee uitvoeringen:
+   keten = afzetten met de benen, eerst de heup draaien, dan de romp, dan schouder, elleboog en pols (Seroyer e.a. 2010);
+   arm   = de voeten naast elkaar en geen heup- of rompdraai: alleen de arm werkt.
+   De tijd loopt van 0 tot 1 s; de bal laat los op 0,62 s. */
+export const release = .62;
+export const throwSpeed = {keten:20,arm:14};
+const bump = (u,at,width) => Math.exp(-(((u-at)/width)**2));
+
+export function throwPose(t,style='keten') {
+  const u = clamp(t,0,1.1);
+  const chain = style !== 'arm';
+  const stride = chain ? ease(u/.35) : 0;
+  const drive = chain ? ease((u-.3)/.32) : 0;
+  const after = ease((u-release)/.3);
+  const hip = chain ? p(lerp(-.05,.22,stride)+.14*drive+.06*after,.9-.05*stride+.02*drive-.03*after) : p(0,.92);
+  const lean = chain ? lerp(-12,-4,stride)+30*drive+16*after : 4+8*after;
+  // De werparm: eerst naar achteren en omhoog, dan over de top naar voren (hoeken in graden vanaf recht omlaag).
+  const cock = ease(u/.45);
+  const whip = ease((u-.45)/(release-.45));
+  const upper = -40-75*cock-95*whip-100*after;
+  const lower = upper-(1-whip)*cock*72-(1-cock)*20+12*after;
+  const otherArm = chain ? [lerp(30,100,cock)-120*whip-20*after,lerp(50,105,cock)-140*whip] : [20,40];
+  const feet = chain ? [p(-.32+.06*after,.075+.04*after),p(lerp(.05,.62,stride),.075+.10*Math.sin(Math.PI*clamp(u/.35,0,1)))]
+    : [p(.02,.075),p(-.04,.075)];
+  const pose = body({hip,lean,feet,arms:[[upper,lower],otherArm],toes:chain?[8+30*after,8]:[8,8]});
+  return pose;
 }
 
-export const release = .58;
+export function throwChain(t,style='keten') {
+  const u = clamp(t,0,1.1);
+  const chain = style !== 'arm';
+  const rot = (from,to,start,end) => lerp(from,to,ease((u-start)/(end-start)));
+  return {
+    // relatieve snelheid van elk lichaamsdeel (hand bij keten = 1)
+    heup: chain ? .3*bump(u,.4,.07) : 0,
+    romp: chain ? .5*bump(u,.5,.07) : .04*bump(u,.52,.08),
+    elleboog: (chain ? .72 : .7)*bump(u,.58,.05),
+    hand: (chain ? 1 : .7)*bump(u,release,.04),
+    // draaihoek van heup en schouders in bovenaanzicht: 90° = zijwaarts naar het doel, 0° = met de borst naar het doel
+    heupHoek: chain ? rot(90,0,.3,.48) : 25,
+    schouderHoek: chain ? rot(100,-10,.4,.6) : 25
+  };
+}
+
+
 export function trajectory(c) {
-  const {x,y} = throwPose(release).arms[0].hand;
+  const {x,y} = throwPose(release,c.style).arms[0].hand;
   const angle=c.angle*rad;
   const drag=c.drag;
   const points=[{t:0,x,y,vx:c.speed*Math.cos(angle),vy:c.speed*Math.sin(angle),distance:0}];
@@ -148,14 +242,28 @@ export function lifting(t,c) {
   const squat=c.lift==='squat';
   const lunge=c.lift==='uitvalpas';
   const hip=p(-f*(squat?.25:lunge?.12:.29),.956-f*(c.depth/100)*(squat?.51:lunge?.43:.34));
-  const angle=8+f*(squat?26:lunge?9:60);
+  const worse=c.techniek==='minder';
+  const angle=8+f*(squat?26:lunge?9:60)+(worse&&c.lift!=='deadlift'?f*24:0);
   const feet=lunge?[p(.39,.075),p(-.40+.25*f,.075+.17*f)]:[p(.05,.075),p(-.04,.075)];
   const pose=body({hip,lean:angle,feet,arms:squat?[[136,160],[133,166]]:lunge?[[21,156],[25,152]]:[[5,4],[5,4]],toes:[12,13]});
+  if (worse && c.lift==='deadlift') {
+    // De stang hangt ver voor de voeten: de armen staan schuin naar voren.
+    for (const arm of pose.arms) {
+      const target=p(arm.hand.x+.24,arm.hand.y);
+      const d=length(pose.shoulder,target);
+      const dir=p((target.x-pose.shoulder.x)/d,(target.y-pose.shoulder.y)/d);
+      arm.elbow=p(pose.shoulder.x+dir.x*.335,pose.shoulder.y+dir.y*.335);
+      arm.hand=p(pose.shoulder.x+dir.x*.6,pose.shoulder.y+dir.y*.6);
+    }
+  }
   const bar=squat?p(pose.shoulder.x-.09,pose.shoulder.y+.02):lunge?pose.arms[0].hand:p(pose.arms[0].hand.x+.03,Math.max(.115,pose.arms[0].hand.y));
   const force=c.mass*g;
   const hipArm=Math.abs(bar.x-pose.hip.x);
   const kneeArm=Math.abs(bar.x-pose.legs[0].knee.x);
-  return {pose,bar,force,hipArm,kneeArm,hipTorque:force*hipArm,kneeTorque:force*kneeArm,
+  const back=between(pose.hip,pose.shoulder,.12);
+  const backArm=Math.abs(bar.x-back.x);
+  return {pose,bar,force,hipArm,kneeArm,hipTorque:force*hipArm,kneeTorque:force*kneeArm,backArm,backTorque:force*backArm,
+    phaseKey:t<1.4?'zakken':t===1.4?'keerpunt':'omhoog',
     phase:t===0?'Beginstand':t<1.4?'Zakken':t===1.4?'Keerpunt':t<2.8?'Omhoog':'Eindstand'};
 }
 
@@ -175,20 +283,27 @@ export function balancing(t,c) {
   const com=p(centers.reduce((sum,[w,q])=>sum+w*q.x,0),centers.reduce((sum,[w,q])=>sum+w*q.y,0));
   const support=[Math.min(footA,footB)-.075,Math.max(footA,footB)+.17];
   const margin=Math.min(com.x-support[0],support[1]-com.x);
-  return {pose,com,support,margin,phase:margin>=0?'Projectie binnen steunvlak':'Projectie buiten steunvlak'};
+  return {pose,com,support,margin,phaseKey:margin>=0?'binnen':'buiten',lean,phase:margin>=0?'Zwaartepunt boven het steunvlak':'Zwaartepunt buiten het steunvlak'};
 }
 
 export const motionDefaults = {
-  lopen:{step:1.24,cadence:168,lean:10}, springen:{height:.35,land:.19,mass:68},
-  werpen:{angle:38,speed:14,drag:.025}, kracht:{lift:'squat',depth:72,mass:25},
+  lopen:{speed:3.3,cadence:180,strike:'hiel',lean:8}, springen:{height:.35,land:.24,mass:60,knie:'recht'},
+  werpen:{style:'keten',angle:38,speed:20,drag:.02}, kracht:{lift:'squat',techniek:'goed',depth:72,mass:25},
   balans:{support:'twee',width:54,shift:68,arms:23}
 };
 
 export const motion = {
-  lopen:{sample:running,end:c=>120/c.cadence},
+  lopen:{sample:running,end:c=>runMetrics(c).stride},
   springen:{sample:jumping,end:c=>{const j=jumpTiming(c);return j.takeoff+j.air+j.brake+.12;}},
-  werpen:{sample:(t,c,path)=>({pose:throwPose(t),ball:t<release?throwPose(t).arms[0].hand:ballAt(t-release,path),
-    phase:t<.24?'Voorbereiding':t<release?'Versnellen':t-release>=path.at(-1).t?'Neerkomen':'Balvlucht'}),end:(c,path)=>release+path.at(-1).t},
+  werpen:{sample:(t,c,path)=>{
+    const pose=throwPose(t,c.style);
+    const flight=t-release;
+    const u=clamp(t,0,1.1);
+    const phaseKey=c.style==='arm'?(u<.45?'klaar':u<release?'versnellen':'uitzwaaien'):(u<.35?'pas':u<.48?'opspannen':u<release?'versnellen':'uitzwaaien');
+    const names={pas:'Pas naar voren',klaar:'Arm naar achteren',opspannen:'Heup draait, arm naar achteren',versnellen:'Versnellen en loslaten',uitzwaaien:'Afremmen en uitzwaaien'};
+    return {pose,chain:throwChain(t,c.style),ball:t<release?pose.arms[0].hand:ballAt(flight,path),phaseKey,
+      phase:t>=release&&flight>=path.at(-1).t?'Bal is geland':names[phaseKey]};
+  },end:(c,path)=>release+Math.max(.5,path.at(-1).t)},
   kracht:{sample:lifting,end:()=>2.8},
   balans:{sample:balancing,end:()=>1.6}
 };
@@ -206,6 +321,22 @@ export function practicum(kind,c) {
       return {distance:t<=top?height:2*c.height-height,speed:Math.abs(velocity-g*t)};
     }};
   }
-  const v=running(0,c).speed;
+  const v=c.speed;
   return {end:3,value:t=>({distance:v*t,speed:v})};
+}
+
+/* Het moment (in s) dat bij een fase hoort; gebruikt door Uitleg en Oefenen. */
+export function phaseTime(id, c, key) {
+  if (typeof key === 'number') return key;
+  if (id === 'lopen') {
+    const m = runMetrics(c), s = m.contact/m.stride;
+    return ({contact:0, opvang:.4*s, afzet:.8*s, zwaai:s + .28*(1 - s), voorbereiding:s + .82*(1 - s)}[key] ?? 0)*m.stride;
+  }
+  if (id === 'springen') {
+    const j = jumpTiming(c), land = j.takeoff + j.air;
+    return {afzet:.1, zweef:j.takeoff + j.air/2, landen:land + j.brake*.65, stil:land + j.brake + .1}[key] ?? 0;
+  }
+  if (id === 'werpen') return {pas:.2, opspannen:.44, versnellen:.57, loslaten:release, uitzwaaien:.82}[key] ?? .5;
+  if (id === 'kracht') return {zakken:.75, keerpunt:1.4, omhoog:2.05}[key] ?? 1.4;
+  return {begin:0, eind:1.6}[key] ?? 1.6;
 }
