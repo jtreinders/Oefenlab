@@ -151,3 +151,58 @@ test('De Hanzeroute naar Lübeck vaart om Jutland heen',() => {
     }
   }
 });
+
+// ---------- Kaart: ondergrond, historische kust en grenzen (#1432) ----------
+const {laagVoor,waterIn,historischeKust} = await import('../../site/geschiedenis/tijdreislab/ondergrond.mjs');
+const {gebieden:grenzen} = await import('../../site/geschiedenis/tijdreislab/grenzen.mjs');
+const inWater=(jaar,punt,laag=laagVoor(views.lage.bounds))=>waterIn(jaar,laag).some(vlak=>vlak.filter(ring=>binnen(punt,ring)).length%2===1);
+const afstand=([px,py],ring)=>{
+  let kleinste=Infinity;
+  for (let i=0;i<ring.length;i++) {
+    const [a,b]=ring[i],[c,d]=ring[(i+1)%ring.length],dx=c-a,dy=d-b;
+    const t=Math.max(0,Math.min(1,((px-a)*dx+(py-b)*dy)/(dx*dx+dy*dy||1)));
+    kleinste=Math.min(kleinste,Math.hypot(px-a-t*dx,py-b-t*dy));
+  }
+  return kleinste;
+};
+
+test('Het detailniveau van de ondergrond past bij de uitsnede',() => {
+  assert.equal(laagVoor([3,51,7,53.5]).schaal,'1:10m');
+  assert.equal(laagVoor(views.europa.bounds).schaal,'1:50m');
+  assert.equal(laagVoor(views.wereld.bounds).schaal,'1:110m');
+  assert.equal(laagVoor([20,40,24,43]).schaal,'1:50m');
+});
+
+test('De historische kust hoort bij het peiljaar',() => {
+  const flevoland=[5.5,52.45], noordoostpolder=[5.75,52.72], zuiderzeeNoord=[5.25,52.95], haarlemmermeer=[4.68,52.30];
+  for (const jaar of [1648,1815,1923]) {
+    assert.ok(historischeKust(jaar).includes('Zuiderzee'),`${jaar}`);
+    for (const punt of [flevoland,noordoostpolder,zuiderzeeNoord]) assert.ok(inWater(jaar,punt),`${jaar} ${punt}`);
+  }
+  assert.ok(inWater(1648,haarlemmermeer) && inWater(1815,haarlemmermeer) && !inWater(1923,haarlemmermeer));
+  assert.ok(!inWater(1993,flevoland) && !inWater(1993,noordoostpolder) && inWater(1993,zuiderzeeNoord));
+  assert.ok(inWater(1935,noordoostpolder) && !inWater(1950,noordoostpolder) && inWater(1950,flevoland));
+  assert.ok(!inWater(1923,[5.598,52.662]),'Urk blijft een eiland');
+  for (const jaar of [125,1000]) {
+    assert.deepEqual(historischeKust(jaar),['Flevomeer en Almere']);
+    assert.ok(inWater(jaar,[5.4,52.5]) && !inWater(jaar,zuiderzeeNoord.map((v,i)=>v+(i?-.05:-.1))),`${jaar}`);
+  }
+});
+
+test('Grenzen in de Lage Landen hebben genoeg punten',() => {
+  const lage=([x,y])=>x>1&&x<9&&y>48.9&&y<54.6;
+  for (const jaar of [125,1000,1648,1815,1993]) {
+    for (const [naam,ring] of grenzen[jaar]) {
+      if (ring.some(lage)) assert.ok(ring.filter(lage).length>=40,`${jaar} ${naam}`);
+    }
+  }
+});
+
+test('Belangrijke grenzen volgen de echte rivier',() => {
+  const rijk=grenzen[125][0][1];
+  for (const [naam,punt] of [['Wijk bij Duurstede',[5.34,51.97]],['Arnhem',[5.9,51.975]],['Keulen',[6.975,50.94]],['Düsseldorf',[6.77,51.23]]]) {
+    assert.ok(afstand(punt,rijk)<0.02,`limes bij ${naam}`);
+  }
+  const westFrancie=grenzen[1000][0][1];
+  for (const punt of [[3.60,50.85],[4.10,51.03]]) assert.ok(afstand(punt,westFrancie)<0.02,`Schelde bij ${punt}`);
+});

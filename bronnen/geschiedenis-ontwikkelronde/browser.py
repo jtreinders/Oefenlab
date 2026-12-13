@@ -57,6 +57,47 @@ def atlas(page):
     expect(page.locator('[name="view"]')).to_have_value("wereld")
 
 
+def zoom(page):
+    open_lab(page, LABS[0])
+    select(page, "view", "lage")
+    stand = page.locator(".kaartzoom-stand")
+    expect(stand).to_contain_text("Zoom 1×")
+    expect(page.get_by_role("button", name="Uitzoomen")).to_be_disabled()
+    page.get_by_role("button", name="Inzoomen").click()
+    expect(stand).to_contain_text("Zoom 1.6×")
+    expect(stand).to_contain_text("1:10m")
+    page.locator("#beeld").focus()
+    page.keyboard.press("+")
+    page.keyboard.press("ArrowUp")
+    expect(stand).to_contain_text("Zoom 2.6×")
+    page.keyboard.press("0")
+    expect(stand).to_contain_text("Zoom 1×")
+    # Knijpen met twee vingers (aanraking nagebootst met pointer-events).
+    page.evaluate("""() => {
+      const c = document.getElementById('beeld');
+      const r = c.getBoundingClientRect();
+      const mx = r.left + r.width / 2, my = r.top + r.height / 2;
+      const ev = (type, id, x) => c.dispatchEvent(new PointerEvent(type, {pointerId: id, pointerType: 'touch',
+        clientX: x, clientY: my, bubbles: true, isPrimary: id === 1}));
+      ev('pointerdown', 1, mx - 20); ev('pointerdown', 2, mx + 20);
+      for (let i = 1; i <= 5; i++) { ev('pointermove', 1, mx - 20 - i * 12); ev('pointermove', 2, mx + 20 + i * 12); }
+      ev('pointerup', 1, mx - 80); ev('pointerup', 2, mx + 80);
+    }""")
+    assert "Zoom 1×" not in stand.inner_text(), stand.inner_text()
+    # Slepen met de muis verschuift de kaart en kiest geen plaats.
+    before = page.locator('#vrij [name="place"]').input_value()
+    box = page.locator("#beeld").bounding_box()
+    page.mouse.move(box["x"] + box["width"] / 2, box["y"] + box["height"] / 2)
+    page.mouse.down()
+    page.mouse.move(box["x"] + box["width"] / 2 + 80, box["y"] + box["height"] / 2 + 30, steps=6)
+    page.mouse.up()
+    assert page.locator('#vrij [name="place"]').input_value() == before
+    # Een ander gebied begint weer passend.
+    select(page, "view", "europa")
+    expect(stand).to_contain_text("Zoom 1×")
+    expect(stand).to_contain_text("1:50m")
+
+
 def industry(page):
     open_lab(page, LABS[1])
     select(page, "preset", "spoor")
@@ -176,7 +217,7 @@ def main():
             workforms(page, lab)
             print(f"{lab}: drie breedtes, toetsenbordtabs, uitleg, oefenronde, opslag en axe")
         page.set_viewport_size({"width": 390, "height": 900})
-        for check in (atlas, industry, trade):
+        for check in (atlas, zoom, industry, trade):
             check(page)
             print(f"{check.__name__}: mobiele bediening en labspecifieke waarden")
         blocked = browser.new_page(viewport={"width": 390, "height": 900}, reduced_motion="reduce")
