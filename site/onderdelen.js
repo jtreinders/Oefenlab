@@ -2438,7 +2438,7 @@ window.ONDERDELEN = [
 
   {
     vak: "toetslab", onderwerp: "toetsen",
-    titel: "Leerstrategieën", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
+    titel: "Slim leren (leerstrategieën)", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
     soort: "Lab",
     tekst: "Probeer zeven leerstrategieën en ontdek het verschil tussen herkennen en zelf ophalen.", zoektekst: "Actief ophalen, gespreid leren, afwisselend oefenen, zelfuitleg, conceptmaps, uitgewerkte voorbeelden en leren van fouten.",
     plaatje: "img/leerstrategieen.jpg",
@@ -2454,9 +2454,9 @@ window.ONDERDELEN = [
   },
   {
     vak: "toetslab", onderwerp: "toetsen",
-    titel: "Toetsmatrijs", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
+    titel: "Toets samenstellen (voor docenten)", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
     soort: "Hulpmiddel",
-    tekst: "Maak een toets met vaste vragen en controleer leerdoelen, classificatie en punten.", zoektekst: "Selecteer en bewerk vragen. Controleer RTTI, moeilijkheid en punten en exporteer toets plus correctiemodel.",
+    tekst: "Voor docenten: stel een toets samen uit de vragenbanken, met matrijs en correctiemodel.", zoektekst: "Voor docenten: toetsmatrijs. Selecteer en bewerk vragen. Controleer RTTI, moeilijkheid en punten en exporteer toets plus correctiemodel.",
     plaatje: "img/toetsmatrijs.jpg",
     bestand: "toetslab/matrijs/index.html"
   },

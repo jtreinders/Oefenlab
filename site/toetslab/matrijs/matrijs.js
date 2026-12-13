@@ -178,8 +178,8 @@ function tekenToets(pool) {
   if (!gekozen.length) return;
   blok.append(beschrijf('RTTI', controle.rtti, {}), beschrijf('Moeilijkheid', controle.moeilijk, MOEILIJK));
   if (werk.obit) {
-    blok.append(controle.obitDekking === 4 ? beschrijf('OBIT · pilot', controle.obit, OBIT) :
-      maak('p', 'OBIT-pilot: ' + controle.obitDekking + ' van 4 categorieën vertegenwoordigd. Nog geen verdeling.'));
+    blok.append(controle.obitDekking === 4 ? beschrijf('OBIT', controle.obit, OBIT) :
+      maak('p', 'OBIT: ' + controle.obitDekking + ' van de 4 categorieën komen voor in je selectie. De verdeling verschijnt als alle vier voorkomen.'));
   }
   if (controle.onbeoordeeld) blok.append(maak('p', controle.onbeoordeeld + ' vraag of vragen met ontbrekend of nog te beoordelen RTTI-label.'));
   if (controle.verschillen.length) blok.append(maak('p', controle.verschillen.length + ' matrijscel(len) wijken af van het gewenste aantal.'));
