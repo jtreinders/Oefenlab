@@ -5922,7 +5922,7 @@
   },
   {
     "id": "osmoselab-nieuw",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-13",
     "titel": "Onderzoek osmose in cellen",
     "omschrijving": "Verander de concentratie buiten een cel. Volg het water en bekijk hoe een cel zwelt, krimpt of loskomt van de celwand.",
     "vak": "biologie",
@@ -5934,20 +5934,13 @@
       1296,
       1343
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "biologie/osmose/osmoselab.html",
-      "biologie/osmose/osmose.mjs",
-      "biologie/osmose/model.mjs",
-      "biologie/osmose/plasmolyse.webp",
-      "onderdelen.js",
-      "img/osmoselab.jpg"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Eerste SFTP-publicatie in run 49038797509 (712665fd4f58b642ae633a4ae39c734f20df65ee). Live hashes van 7ce52ccf3adcbfb956cfb97fc940c6160b65515e op jtreinders.nl en www.jtreinders.nl gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "fotosyntheselab-nieuw",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-13",
     "titel": "Ontdek wat fotosynthese beperkt",
     "omschrijving": "Verander licht, CO₂ en temperatuur. Vergelijk de bruto en netto fotosynthese in een grafiek.",
     "vak": "biologie",
@@ -5959,19 +5952,13 @@
       1296,
       1343
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "biologie/fotosynthese/fotosyntheselab.html",
-      "biologie/fotosynthese/fotosynthese.mjs",
-      "biologie/fotosynthese/model.mjs",
-      "onderdelen.js",
-      "img/fotosyntheselab.jpg"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Eerste SFTP-publicatie in run 49038797509 (712665fd4f58b642ae633a4ae39c734f20df65ee). Live hashes van 7ce52ccf3adcbfb956cfb97fc940c6160b65515e op jtreinders.nl en www.jtreinders.nl gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "ademhaling-temperatuur-vwo",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-13",
     "titel": "Temperatuurregeling en vwo-verdieping bij Ademhaling",
     "omschrijving": "Onderzoek hoe je lichaam op kou en warmte reageert. Volg bij de vwo-verdieping zuurstof van het longblaasje naar het bloed.",
     "vak": "biologie",
@@ -5983,20 +5970,13 @@
       1296,
       1343
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "biologie/ademhaling/ademhalingslab.html",
-      "biologie/ademhaling/ademhaling-vwo.html",
-      "biologie/ademhaling/vwo-model.mjs",
-      "biologie/ademhaling/temperatuurregeling.html",
-      "biologie/ademhaling/temperatuur-model.mjs",
-      "onderdelen.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Eerste SFTP-publicatie in run 49038797509 (712665fd4f58b642ae633a4ae39c734f20df65ee). Live hashes van 7ce52ccf3adcbfb956cfb97fc940c6160b65515e op jtreinders.nl en www.jtreinders.nl gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "scheikunde-inhoudelijke-verdieping",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-13",
     "titel": "Tien nieuwe onderzoeksproeven bij Scheikunde",
     "omschrijving": "Vergelijk titratiecurven, onderzoek neerslag en herken stoffen met spectra. Oefen ook met aminozuren, polymeerketens, remming en Gibbsenergie.",
     "vak": "scheikunde",
@@ -6008,19 +5988,13 @@
       1315,
       1343
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "scheikunde/verdieping/index.html",
-      "scheikunde/verdieping/zuur-en-zout.js",
-      "scheikunde/verdieping/organisch.js",
-      "scheikunde/verdieping/meten-en-rekenen.js",
-      "onderdelen.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Eerste SFTP-publicatie in run 49038797509 (712665fd4f58b642ae633a4ae39c734f20df65ee). Live hashes van 7ce52ccf3adcbfb956cfb97fc940c6160b65515e op jtreinders.nl en www.jtreinders.nl gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "procesindustrielab-nieuw",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-13",
     "titel": "Nieuw: Procesindustrielab",
     "omschrijving": "Kijk in reactoren, scheiders en een fabriek. Verander instellingen, meet materiaal- en warmtestromen en onderzoek storingen.",
     "vak": "techniek",
@@ -6032,21 +6006,13 @@
       1312,
       1343
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "techniek/procesindustrielab/index.html",
-      "techniek/procesindustrielab/app.mjs",
-      "techniek/procesindustrielab/model.mjs",
-      "techniek/procesindustrielab/beeld.mjs",
-      "techniek/procesindustrielab/inhoud.mjs",
-      "onderdelen.js",
-      "img/procesindustrielab.jpg"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Eerste SFTP-publicatie in run 49038797509 (712665fd4f58b642ae633a4ae39c734f20df65ee). Live hashes van 7ce52ccf3adcbfb956cfb97fc940c6160b65515e op jtreinders.nl en www.jtreinders.nl gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "bewegingsanalyselab",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-13",
     "titel": "Sportbewegingen onder de loep",
     "omschrijving": "Vertraag vijf sportbewegingen en meet hoeken, krachten en bewegingstrajecten. Vergelijk in het practicum de afstand en snelheid van drie bewegingen.",
     "vak": "lichamelijke-opvoeding",
@@ -6058,20 +6024,13 @@
       1313,
       1343
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "natuurkunde/bewegingsanalyselab/index.html",
-      "natuurkunde/bewegingsanalyselab/app.mjs",
-      "natuurkunde/bewegingsanalyselab/model.mjs",
-      "natuurkunde/bewegingsanalyselab/inhoud.mjs",
-      "onderdelen.js",
-      "img/bewegingsanalyselab.jpg"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Eerste SFTP-publicatie in run 49038797509 (712665fd4f58b642ae633a4ae39c734f20df65ee). Live hashes van 7ce52ccf3adcbfb956cfb97fc940c6160b65515e op jtreinders.nl en www.jtreinders.nl gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "tactieklab",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-13",
     "titel": "Teken een aanval of verdediging",
     "omschrijving": "Versleep spelers op het veld, teken hun routes en speel een opname terug. Onderzoek tien spelsituaties bij vijf teamsporten.",
     "vak": "lichamelijke-opvoeding",
@@ -6083,20 +6042,13 @@
       1313,
       1343
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "natuurkunde/tactieklab/index.html",
-      "natuurkunde/tactieklab/app.mjs",
-      "natuurkunde/tactieklab/model.mjs",
-      "natuurkunde/tactieklab/inhoud.mjs",
-      "onderdelen.js",
-      "img/tactieklab.jpg"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Eerste SFTP-publicatie in run 49038797509 (712665fd4f58b642ae633a4ae39c734f20df65ee). Live hashes van 7ce52ccf3adcbfb956cfb97fc940c6160b65515e op jtreinders.nl en www.jtreinders.nl gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "trainingslab",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-13",
     "titel": "Volg inspanning en herstel",
     "omschrijving": "Verander de belasting van een fictieve sporter en volg wat er in het lesmodel gebeurt met energie, hartslag, herstel en vermoeidheid.",
     "vak": "lichamelijke-opvoeding",
@@ -6108,20 +6060,13 @@
       1313,
       1343
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "biologie/trainingslab/index.html",
-      "biologie/trainingslab/app.mjs",
-      "biologie/trainingslab/model.mjs",
-      "biologie/trainingslab/inhoud.mjs",
-      "onderdelen.js",
-      "img/trainingslab.jpg"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Eerste SFTP-publicatie in run 49038797509 (712665fd4f58b642ae633a4ae39c734f20df65ee). Live hashes van 7ce52ccf3adcbfb956cfb97fc940c6160b65515e op jtreinders.nl en www.jtreinders.nl gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "platentektonieklab",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-13",
     "titel": "Van wereldkaart tot aardbeving",
     "omschrijving": "Kies een plek op de wereldkaart en volg de platen in een doorsnede. Onderzoek hoe aardbevingsgolven en tsunami’s zich verplaatsen.",
     "vak": "aardrijkskunde",
@@ -6133,20 +6078,13 @@
       1300,
       1343
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "aardrijkskunde/platentektonieklab/index.html",
-      "aardrijkskunde/platentektonieklab/model.mjs",
-      "aardrijkskunde/platentektonieklab/beeld.mjs",
-      "aardrijkskunde/platentektonieklab/vragen.mjs",
-      "onderdelen.js",
-      "img/platentektonieklab.jpg"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Eerste SFTP-publicatie in run 49038797509 (712665fd4f58b642ae633a4ae39c734f20df65ee). Live hashes van 7ce52ccf3adcbfb956cfb97fc940c6160b65515e op jtreinders.nl en www.jtreinders.nl gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "waterbouwlab",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-13",
     "titel": "Schut een schip en beheer water",
     "omschrijving": "Schut een schip, onderzoek water onder een dijk en houd een polder op peil. Volg afvalwater door een zuiveringsinstallatie.",
     "vak": "aardrijkskunde",
@@ -6158,20 +6096,13 @@
       1300,
       1343
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "aardrijkskunde/waterbouwlab/index.html",
-      "aardrijkskunde/waterbouwlab/model.mjs",
-      "aardrijkskunde/waterbouwlab/beeld.mjs",
-      "aardrijkskunde/waterbouwlab/vragen.mjs",
-      "onderdelen.js",
-      "img/waterbouwlab.jpg"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Eerste SFTP-publicatie in run 49038797509 (712665fd4f58b642ae633a4ae39c734f20df65ee). Live hashes van 7ce52ccf3adcbfb956cfb97fc940c6160b65515e op jtreinders.nl en www.jtreinders.nl gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "tijdreislab-nieuw",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-13",
     "titel": "Nieuw in Geschiedenis: Tijdreislab",
     "omschrijving": "Kies een peiljaar en vergelijk grenzen op historische kaarten. Volg ook handelsroutes en lees wat er bij belangrijke plaatsen gebeurde.",
     "vak": "geschiedenis",
@@ -6183,19 +6114,13 @@
       1295,
       1343
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "geschiedenis/tijdreislab/index.html",
-      "geschiedenis/tijdreislab/app.mjs",
-      "geschiedenis/tijdreislab/atlas.mjs",
-      "onderdelen.js",
-      "img/tijdreislab.jpg"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Eerste SFTP-publicatie in run 49038797509 (712665fd4f58b642ae633a4ae39c734f20df65ee). Live hashes van 7ce52ccf3adcbfb956cfb97fc940c6160b65515e op jtreinders.nl en www.jtreinders.nl gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "industriele-revolutie-nieuw",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-13",
     "titel": "Nieuw in Geschiedenis: Industriële Revolutie",
     "omschrijving": "Laat een industriestad groeien. Vergelijk wat woningen, machines, transport en toezicht doen met de stad en haar bewoners.",
     "vak": "geschiedenis",
@@ -6207,20 +6132,13 @@
       1295,
       1343
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "geschiedenis/industriele-revolutie/index.html",
-      "geschiedenis/industriele-revolutie/app.mjs",
-      "geschiedenis/industriele-revolutie/model.mjs",
-      "geschiedenis/industriele-revolutie/stadsbeeld.mjs",
-      "onderdelen.js",
-      "img/industriele-revolutie.jpg"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Eerste SFTP-publicatie in run 49038797509 (712665fd4f58b642ae633a4ae39c734f20df65ee). Live hashes van 7ce52ccf3adcbfb956cfb97fc940c6160b65515e op jtreinders.nl en www.jtreinders.nl gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "handelslab-nieuw",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-13",
     "titel": "Nieuw in Geschiedenis: Handelslab",
     "omschrijving": "Volg historische handelsroutes en vergelijk goederenvervoer. Onderzoek ook koloniale macht, slavernij en de gevolgen voor verschillende groepen.",
     "vak": "geschiedenis",
@@ -6232,29 +6150,19 @@
       1295,
       1343
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "geschiedenis/handelslab/index.html",
-      "geschiedenis/handelslab/app.mjs",
-      "geschiedenis/handelslab/routes.mjs",
-      "onderdelen.js",
-      "img/handelslab.jpg"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Eerste SFTP-publicatie in run 49038797509 (712665fd4f58b642ae633a4ae39c734f20df65ee). Live hashes van 7ce52ccf3adcbfb956cfb97fc940c6160b65515e op jtreinders.nl en www.jtreinders.nl gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "installatietechnieklab-nieuw",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-13",
     "titel": "Installatietechnieklab",
     "omschrijving": "Kijk in een cv-ketel, warmtewisselaar, warmtenet, zonneboiler en airco.",
     "type": "nieuw",
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "techniek/installatietechnieklab/index.html",
-      "onderdelen.js",
-      "img/installatietechnieklab.jpg"
-    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Eerste SFTP-publicatie in run 49038797509 (712665fd4f58b642ae633a4ae39c734f20df65ee). Live hashes van 7ce52ccf3adcbfb956cfb97fc940c6160b65515e op jtreinders.nl en www.jtreinders.nl gecontroleerd.",
+    "bewijsbestanden": [],
     "vak": "techniek",
     "lab": "techniek/installatietechnieklab/",
     "onderdeel": null,
@@ -6266,7 +6174,7 @@
   },
   {
     "id": "autotechnieklab-nieuw",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-13",
     "titel": "Onderzoek hoe een auto remt, stuurt en veert",
     "omschrijving": "Kijk in bewegende remmen, stuurhulp en wielophanging. Vergelijk remmen met en zonder ABS en meet wat wegdek, grip en demping veranderen.",
     "vak": "techniek",
@@ -6278,33 +6186,19 @@
       1298,
       1343
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "techniek/autotechnieklab/index.html",
-      "techniek/autotechnieklab/app.mjs",
-      "techniek/autotechnieklab/model.mjs",
-      "techniek/autotechnieklab/beeld.mjs",
-      "techniek/autotechnieklab/lessen.mjs",
-      "techniek/autotechnieklab/vragen.mjs",
-      "techniek/autotechnieklab/meting.mjs",
-      "onderdelen.js",
-      "img/autotechnieklab.jpg"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Eerste SFTP-publicatie in run 49038797509 (712665fd4f58b642ae633a4ae39c734f20df65ee). Live hashes van 7ce52ccf3adcbfb956cfb97fc940c6160b65515e op jtreinders.nl en www.jtreinders.nl gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "elektriciteitsnetlab-nieuw",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-13",
     "titel": "Elektriciteitsnetlab",
     "omschrijving": "Volg elektriciteit van centrale tot wijk. Onderzoek hoogspanning, laadpalen en een volle wijkkabel.",
     "type": "nieuw",
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "natuurkunde/elektriciteitsnetlab/index.html",
-      "onderdelen.js",
-      "img/elektriciteitsnetlab.jpg"
-    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Eerste SFTP-publicatie in run 49038797509 (712665fd4f58b642ae633a4ae39c734f20df65ee). Live hashes van 7ce52ccf3adcbfb956cfb97fc940c6160b65515e op jtreinders.nl en www.jtreinders.nl gecontroleerd.",
+    "bewijsbestanden": [],
     "vak": "natuurkunde",
     "lab": "natuurkunde/elektriciteitsnetlab/",
     "onderdeel": null,
@@ -6316,17 +6210,13 @@
   },
   {
     "id": "duurzame-energielab-nieuw",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-13",
     "titel": "Duurzame-energielab",
     "omschrijving": "Meet zon, wind en waterstof en breng productie, opslag en verbruik in balans.",
     "type": "nieuw",
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "techniek/duurzame-energielab/index.html",
-      "onderdelen.js",
-      "img/duurzame-energielab.jpg"
-    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Eerste SFTP-publicatie in run 49038797509 (712665fd4f58b642ae633a4ae39c734f20df65ee). Live hashes van 7ce52ccf3adcbfb956cfb97fc940c6160b65515e op jtreinders.nl en www.jtreinders.nl gecontroleerd.",
+    "bewijsbestanden": [],
     "vak": "techniek",
     "lab": "techniek/duurzame-energielab/",
     "onderdeel": null,
@@ -6338,17 +6228,13 @@
   },
   {
     "id": "vermogenselektronicalab-nieuw",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-13",
     "titel": "Vermogenselektronicalab",
     "omschrijving": "Schakel met diodes, PWM en converters. Volg stroompaden en meet met een oscilloscoop.",
     "type": "nieuw",
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "techniek/vermogenselektronicalab/index.html",
-      "onderdelen.js",
-      "img/vermogenselektronicalab.jpg"
-    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Eerste SFTP-publicatie in run 49038797509 (712665fd4f58b642ae633a4ae39c734f20df65ee). Live hashes van 7ce52ccf3adcbfb956cfb97fc940c6160b65515e op jtreinders.nl en www.jtreinders.nl gecontroleerd.",
+    "bewijsbestanden": [],
     "vak": "techniek",
     "lab": "techniek/vermogenselektronicalab/",
     "onderdeel": null,
@@ -6360,17 +6246,13 @@
   },
   {
     "id": "bouwtechnieklab-nieuw",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-13",
     "titel": "Bouwtechnieklab",
     "omschrijving": "Belast beton, funderingen en bruggen. Meet trek, druk, scheuren en doorbuiging.",
     "type": "nieuw",
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "techniek/bouwtechnieklab/index.html",
-      "onderdelen.js",
-      "img/bouwtechnieklab.jpg"
-    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Eerste SFTP-publicatie in run 49038797509 (712665fd4f58b642ae633a4ae39c734f20df65ee). Live hashes van 7ce52ccf3adcbfb956cfb97fc940c6160b65515e op jtreinders.nl en www.jtreinders.nl gecontroleerd.",
+    "bewijsbestanden": [],
     "vak": "techniek",
     "lab": "techniek/bouwtechnieklab/",
     "onderdeel": null,
@@ -6382,7 +6264,7 @@
   },
   {
     "id": "hijstechnieklab-nieuw",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-13",
     "titel": "Verplaats een last in Hijstechnieklab",
     "omschrijving": "Bedien een torenkraan, telescoopkraan, takel, lier of lift. Kijk hoe onderdelen bewegen en meet wat bereik, kabels en tegengewicht veranderen.",
     "vak": "techniek",
@@ -6394,20 +6276,13 @@
       1303,
       1343
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "techniek/hijstechnieklab/index.html",
-      "techniek/hijstechnieklab/model.mjs",
-      "techniek/hijstechnieklab/drawing.mjs",
-      "techniek/hijstechnieklab/content.mjs",
-      "onderdelen.js",
-      "img/hijstechnieklab.jpg"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Eerste SFTP-publicatie in run 49038797509 (712665fd4f58b642ae633a4ae39c734f20df65ee). Live hashes van 7ce52ccf3adcbfb956cfb97fc940c6160b65515e op jtreinders.nl en www.jtreinders.nl gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "elektrische-voertuigenlab-nieuw",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-13",
     "titel": "Volg energie van accu tot wiel",
     "omschrijving": "Kijk in de aandrijving van een elektrische auto. Bouw een accupakket en meet tijdens een virtuele rit hoeveel energie je gebruikt en terugwint.",
     "vak": "techniek",
@@ -6419,29 +6294,19 @@
       1305,
       1343
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "techniek/elektrische-voertuigenlab/index.html",
-      "techniek/elektrische-voertuigenlab/model.mjs",
-      "techniek/elektrische-voertuigenlab/beeld.mjs",
-      "onderdelen.js",
-      "img/elektrische-voertuigenlab.jpg"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Eerste SFTP-publicatie in run 49038797509 (712665fd4f58b642ae633a4ae39c734f20df65ee). Live hashes van 7ce52ccf3adcbfb956cfb97fc940c6160b65515e op jtreinders.nl en www.jtreinders.nl gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "gebouwinstallatielab-nieuw",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-13",
     "titel": "Gebouwinstallatielab",
     "omschrijving": "Volg lucht, water en warmte door een woning. Meet CO₂, afvoer en warmteverlies.",
     "type": "nieuw",
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "techniek/gebouwinstallatielab/index.html",
-      "onderdelen.js",
-      "img/gebouwinstallatielab.jpg"
-    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Eerste SFTP-publicatie in run 49038797509 (712665fd4f58b642ae633a4ae39c734f20df65ee). Live hashes van 7ce52ccf3adcbfb956cfb97fc940c6160b65515e op jtreinders.nl en www.jtreinders.nl gecontroleerd.",
+    "bewijsbestanden": [],
     "vak": "techniek",
     "lab": "techniek/gebouwinstallatielab/",
     "onderdeel": null,
@@ -6453,17 +6318,13 @@
   },
   {
     "id": "fietstechnieklab-nieuw",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-13",
     "titel": "Fietstechnieklab",
     "omschrijving": "Schakel, rem en fiets over een heuvel. Bekijk acht proeven van binnen.",
     "type": "nieuw",
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "techniek/fietstechnieklab/index.html",
-      "onderdelen.js",
-      "img/fietstechnieklab.jpg"
-    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Eerste SFTP-publicatie in run 49038797509 (712665fd4f58b642ae633a4ae39c734f20df65ee). Live hashes van 7ce52ccf3adcbfb956cfb97fc940c6160b65515e op jtreinders.nl en www.jtreinders.nl gecontroleerd.",
+    "bewijsbestanden": [],
     "vak": "techniek",
     "lab": "techniek/fietstechnieklab/",
     "onderdeel": null,
@@ -6475,17 +6336,13 @@
   },
   {
     "id": "spoorwegtechnieklab-nieuw",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-13",
     "titel": "Spoorwegtechnieklab",
     "omschrijving": "Kijk in een treinrem, laat een wissel bewegen en volg de stroom naar een tractiemotor.",
     "type": "nieuw",
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "techniek/spoorwegtechnieklab/index.html",
-      "onderdelen.js",
-      "img/spoorwegtechnieklab.jpg"
-    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Eerste SFTP-publicatie in run 49038797509 (712665fd4f58b642ae633a4ae39c734f20df65ee). Live hashes van 7ce52ccf3adcbfb956cfb97fc940c6160b65515e op jtreinders.nl en www.jtreinders.nl gecontroleerd.",
+    "bewijsbestanden": [],
     "vak": "techniek",
     "lab": "techniek/spoorwegtechnieklab/",
     "onderdeel": null,
@@ -6497,17 +6354,13 @@
   },
   {
     "id": "scheepvaarttechnieklab-nieuw",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-13",
     "titel": "Scheepvaarttechnieklab",
     "omschrijving": "Belaad en stuur een schip. Onderzoek ballast, scheepsschroeven en rompvormen.",
     "type": "nieuw",
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "techniek/scheepvaarttechnieklab/index.html",
-      "onderdelen.js",
-      "img/scheepvaarttechnieklab.jpg"
-    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Eerste SFTP-publicatie in run 49038797509 (712665fd4f58b642ae633a4ae39c734f20df65ee). Live hashes van 7ce52ccf3adcbfb956cfb97fc940c6160b65515e op jtreinders.nl en www.jtreinders.nl gecontroleerd.",
+    "bewijsbestanden": [],
     "vak": "techniek",
     "lab": "techniek/scheepvaarttechnieklab/",
     "onderdeel": null,
@@ -6519,17 +6372,13 @@
   },
   {
     "id": "luchtvaarttechnieklab-nieuw",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-13",
     "titel": "Luchtvaarttechnieklab",
     "omschrijving": "Onderzoek hoe vleugels lift maken en hoe vliegtuigen en helikopters bewegen.",
     "type": "nieuw",
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "techniek/luchtvaarttechnieklab/index.html",
-      "onderdelen.js",
-      "img/luchtvaarttechnieklab.jpg"
-    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Eerste SFTP-publicatie in run 49038797509 (712665fd4f58b642ae633a4ae39c734f20df65ee). Live hashes van 7ce52ccf3adcbfb956cfb97fc940c6160b65515e op jtreinders.nl en www.jtreinders.nl gecontroleerd.",
+    "bewijsbestanden": [],
     "vak": "techniek",
     "lab": "techniek/luchtvaarttechnieklab/",
     "onderdeel": null,
