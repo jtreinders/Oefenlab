@@ -376,7 +376,7 @@ window.ONDERDELEN = [
   },
   {
     vak: "lichamelijke-opvoeding", onderwerp: "lichamelijke-opvoeding",
-    titel: "Bewegingsanalyselab", soort: "Simulatie",
+    titel: "Sportbewegingen", soort: "Lab",
     schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
     tekst: "Vertraag sportbewegingen en meet gewrichtshoeken, krachten en bewegingstrajecten.",
     zoektekst: "Hardlopen, pasfrequentie, springen, afzet, grondreactie, werpen, squat, deadlift, uitvalpas, balans, afstand-tijdgrafiek en snelheid-tijdgrafiek.",
@@ -385,7 +385,7 @@ window.ONDERDELEN = [
   },
   {
     vak: "lichamelijke-opvoeding", onderwerp: "lichamelijke-opvoeding",
-    titel: "Tactieklab", soort: "Simulatie",
+    titel: "Tactiek bij teamsporten", soort: "Lab",
     schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
     tekst: "Teken loop- en passlijnen en speel spelsituaties in vijf teamsporten af.",
     zoektekst: "LO, teamsport, voetbal, basketbal, volleybal, hockey, handbal, opstelling, vrijlopen, druk zetten, screens, rotatie en omschakeling.",
@@ -394,7 +394,7 @@ window.ONDERDELEN = [
   },
   {
     vak: "lichamelijke-opvoeding", onderwerp: "lichamelijke-opvoeding",
-    titel: "Trainingslab", soort: "Simulatie",
+    titel: "Trainen en conditie", soort: "Lab",
     schooltype: "beide", bouw: "beide", mbo: true, kwaliteitsstatus: "ontwikkeling",
     tekst: "Onderzoek energie, hartslag, trainingsbelasting en herstel met fictieve sporters.",
     zoektekst: "LO, sportopleiding, mbo, ATP-CP, anaerobe glycolyse, aerobe energie, hartslagreserve, interval, vermoeidheid, adaptatie en supercompensatie.",
