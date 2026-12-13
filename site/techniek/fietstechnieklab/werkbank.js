@@ -62,7 +62,12 @@ function measurementCase(module,index){
 
 export function question(module,level,index){
   const [prompt,options,correct,explanation]=module.question;
-  if(index===0)return {prompt,options,correct,explanation,hint:module.demo[0][2]};
+  if(index===0){
+    // Hussel de keuzes vast per proef en niveau, zodat het goede antwoord niet steeds bovenaan staat.
+    const shift=([...module.id].reduce((sum,c)=>sum+c.charCodeAt(0),0)+levels.indexOf(level))%options.length;
+    const order=options.map((_,i)=>(i+shift)%options.length);
+    return {prompt,options:order.map(i=>options[i]),correct:order.indexOf(correct),explanation,hint:module.demo[0][2]};
+  }
   const test=measurementCase(module,index);
   const {input,first,second}=test;
   const A=unit(test.a[input.id],input.unit,2), B=unit(test.b[input.id],input.unit,2);
@@ -339,10 +344,10 @@ export function startLab({id,modules,scenes}){
       '<label for="number-answer">Je antwoord '+(q.unit?'in '+q.unit:'')+'</label><input id="number-answer" type="text" name="value" inputmode="decimal" required value="'+
       attr(round.draft)+'"'+(mark?.valid?' disabled':'')+'>')+
       '<div class="actions"><button type="submit" class="btn"'+(mark?.valid?' disabled':'')+'>Controleer</button>'+
-      (help===1?btn('Hint','practice-hint'):'')+btn('Stoppen','practice-stop')+'</div></form>'+
-      (help===2||round.hint?'<p class="fb hint">! '+q.hint+'</p>':'')+
+      (help>0&&!round.hint&&!mark?btn('Hint','practice-hint'):'')+btn('Stoppen','practice-stop')+'</div></form>'+
+      (round.hint&&!mark?'<p class="fb hint">'+q.hint+'</p>':'')+
       '<div id="feedback" role="status" class="fb '+(mark?(mark.valid?'good':'bad'):'')+'">'+
-      (mark?(mark.valid?'✓ <strong>Goed!</strong> ':'✗ <strong>Probeer opnieuw.</strong> ')+mark.text:'')+'</div>'+
+      (mark?(mark.valid?'<strong>Goed!</strong> ':'<strong>Probeer opnieuw.</strong> ')+mark.text:'')+'</div>'+
       (mark?.valid?btn(round.index===5?'Bekijk je resultaat':'Volgende vraag →','practice-next',''):'')+'</section>';
   }
   function demonstrate(i){

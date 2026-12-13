@@ -375,7 +375,7 @@ function practicePanel() {
       ${options}
       <div class="scenario-row">${round.done?button(round.index===5?'Bekijk je resultaat':'Volgende vraag →','advance',false):
       '<button class="btn" type="submit">Controleer</button>'}${button('Stoppen','stop')}</div>
-      ${!round.done&&round.help<2?`<details ${round.help===0?'open':''}><summary>Hint</summary><p>${esc(question.hint)}</p></details>`:''}
+      ${!round.done&&round.help<2?`<details><summary>Hint</summary><p>${esc(question.hint)}</p></details>`:''}
       <div class="fb ${round.feedback?.good?'good':'bad'}" role="status">${round.feedback?`<strong>${round.feedback.good?'Goed!':'Kijk nog eens.'}</strong> ${esc(round.feedback.text)}`:''}</div>
     </form></section>`;
   const form=$('exercise');
