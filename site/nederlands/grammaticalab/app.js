@@ -1,11 +1,15 @@
 // Grammaticalab — bediening. Inhoud staat in uitleg.js, de zinnen in zinnen-<niveau>.js.
 import { ONDERWERPEN, PER_ID, VOORBEELDEN, VNSOORT, ROUTE, maakZin, antwoord, woorden, waarom, stappen,
   vraagOnderwerp, vraagLv, vraagMv, subtype } from './uitleg.js';
+import { meng, registreer } from '../taallabs/grammatica/mengen.mjs';
 import { UITLEG_NIVEAUS, NIVEAU_BESCHRIJVING, markeerHtml, zonderMarkering, controleVraag } from './uitleg-niveaus.js';
 
 const $ = s => document.querySelector(s);
 const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const APP = 'grammaticalab';
+const MIX = 'mix';
+const mixOnderwerp = { id: MIX, naam: 'Alle onderdelen door elkaar' };
+const onderwerp = id => id === MIX ? mixOnderwerp : PER_ID[id];
 const lees = (k, f) => { try { return JSON.parse(localStorage.getItem(`${APP}-${k}`) || 'null') ?? f; } catch { return f; } };
 const bewaar = (k, v) => { try { localStorage.setItem(`${APP}-${k}`, JSON.stringify(v)); return true; } catch { return false; } };
 const NIVEAUS = ['1F', '2F', '3F'];
@@ -18,7 +22,7 @@ const ROLNAAM = { pv: 'persoonsvorm', wg: 'werkwoordelijk gezegde', og: 'onderwe
 
 // ---------- toestand ----------
 const standaard = () => ({ tab: 'vrij', oefen: { onderwerp: 'zn', niveau: '1F' }, vrij: { onderwerp: 'zn', niveau: '1F', aantal: 10, ongezien: false },
-  uitleg: { onderwerp: 'zn', vb: 0, stap: 0, niveau: '1F', open: {}, antw: {} }, voortgang: {}, gezien: [], ronde: { oefen: null, vrij: null } });
+  uitleg: { onderwerp: 'zn', vb: 0, stap: 0, niveau: '1F', open: {}, antw: {} }, voortgang: {}, herhaal: {}, gezien: [], ronde: { oefen: null, vrij: null } });
 // Deellab: <body data-onderwerp="zn"> zet één onderwerp vast. Het hele Grammaticalab heeft dat attribuut niet.
 const VAST = PER_ID[document.body.dataset.onderwerp] ? document.body.dataset.onderwerp : null;
 const STAAT = VAST ? `staat-${VAST}` : 'staat';
@@ -42,7 +46,7 @@ function voegSamen(a, b) {
   if (a.gehaald || b.gehaald) uit.gehaald = true;
   return uit;
 }
-const mijnOnderwerpen = () => VAST ? [PER_ID[VAST]] : ONDERWERPEN;
+const mijnOnderwerpen = () => VAST ? [PER_ID[VAST]] : [...ONDERWERPEN,mixOnderwerp];
 let opslagWerkt = bewaar('test', 1);
 const opslaan = () => { opslagWerkt = bewaar(STAAT, S); };
 let demo = null, speel = null;
@@ -55,8 +59,7 @@ async function laad(niveau) {
 }
 function bevat(r, doel) { return (' ' + r.k + ' ').includes(' ' + doel + ' '); }
 function schud(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
-function kies(recs, doel, aantal, metOngezien) {
-  const gezien = new Set(S.gezien);
+function kies(recs, doel, aantal, metOngezien, gezien) {
   let pool = recs.filter(r => bevat(r, doel) && (r.n || metOngezien));
   const vers = pool.filter(r => !gezien.has(r.t));
   if (vers.length >= aantal) pool = vers;
@@ -68,9 +71,19 @@ function kies(recs, doel, aantal, metOngezien) {
     const nMet = Math.min(met.length, Math.ceil(aantal * 0.65));
     pool = schud([...met.slice(0, nMet), ...zonder.slice(0, aantal - nMet), ...met.slice(nMet)]);
   }
-  const uit = pool.slice(0, aantal);
-  S.gezien = [...S.gezien, ...uit.map(r => r.t)].slice(-400);
-  return uit;
+  return pool.slice(0,aantal);
+}
+function kiesZinnen(recs, doel, aantal, metOngezien, niveau, modus) {
+  const gezien = new Set(S.gezien);
+  let zinnen;
+  if (doel === MIX) {
+    const historie = modus === 'oefen' ? (S.herhaal[niveau] || {}) : {};
+    // Een zin mag in verschillende categorieën zitten. Gebruik die in deze ronde één keer.
+    zinnen = meng(ONDERWERPEN,aantal,historie,bron => kies(recs,bron.id,aantal,metOngezien,gezien),schud,
+      r => r.t).map(({bron,item}) => ({ ...item, mixDoel: bron.id }));
+  } else zinnen = kies(recs,doel,aantal,metOngezien,gezien);
+  S.gezien = [...S.gezien, ...zinnen.map(r => r.t)].slice(-400);
+  return zinnen;
 }
 
 // ---------- het beeld: de zin ----------
@@ -128,12 +141,13 @@ function kiesUit(e, zet) {
 }
 function scoreRegel() {
   const R = S.ronde[S.tab];
-  $('#score').textContent = R && !R.klaar && S.tab !== 'uitleg' && R.res.length
+  $('#score').textContent = R && !R.klaar && S.tab !== 'uitleg' && (R.modus === 'oefen' || R.onderwerp !== MIX) && R.res.length
     ? (R.modus === 'oefen' ? `${R.res.filter(x => x.schoon).length} van ${R.res.length} foutloos` : `${R.res.filter(x => x.goed).length} van ${R.res.length} goed`) : '';
 }
-const opties = sel => {
+const opties = (sel, gemengd = true) => {
   const groepen = [...new Set(ONDERWERPEN.map(o => o.groep))];
-  return groepen.map(g => `<optgroup label="${g}">${ONDERWERPEN.filter(o => o.groep === g).map(o => `<option value="${o.id}" ${o.id === sel ? 'selected' : ''}>${o.naam}</option>`).join('')}</optgroup>`).join('');
+  const mix = gemengd ? `<option value="${MIX}" ${sel === MIX ? 'selected' : ''}>${mixOnderwerp.naam}</option>` : '';
+  return mix + groepen.map(g => `<optgroup label="${g}">${ONDERWERPEN.filter(o => o.groep === g).map(o => `<option value="${o.id}" ${o.id === sel ? 'selected' : ''}>${o.naam}</option>`).join('')}</optgroup>`).join('');
 };
 const nivKnoppen = (id, sel) => `<span class="seg nivseg" role="group" aria-label="Niveau" id="${id}">${NIVEAUS.map(n => `<button type="button" data-niv="${n}" aria-pressed="${n === sel}">${n}</button>`).join('')}</span>`;
 
@@ -143,14 +157,14 @@ function renderOefen() {
   if (demo) return renderDemo();
   if (R && R.klaar) return renderResultaat(R);
   if (R) return renderVraag(R);
-  const o = PER_ID[S.oefen.onderwerp], vg = S.voortgang;
+  const o = onderwerp(S.oefen.onderwerp), vg = S.voortgang;
   tekenZin(null); bijschrift('', VAST ? 'Kies een niveau. Bekijk eerst een voorbeeld, of begin meteen.' : 'Kies een onderwerp en een niveau. Bekijk eerst een voorbeeld, of begin meteen.');
   $('#legenda').innerHTML = '';
   $('#left').innerHTML = `<section class="card"><h2>Oefenen</h2>
-    <p>Je oefent tien zinnen. Je begint met veel hulp: je zoekt het antwoord in kleine stappen. Gaat het goed, dan wordt de hulp minder. Maak je een fout, dan krijg je weer meer hulp.</p>
+    <p>Je oefent tien zinnen. ${o.id === MIX ? 'Onderwerpen die je lastig vindt, krijgen voorrang in de volgende mixronde. ' : ''}Je begint met veel hulp: je zoekt het antwoord in kleine stappen. Gaat het goed, dan wordt de hulp minder. Maak je een fout, dan krijg je weer meer hulp.</p>
     <div class="pick keuze">${VAST ? '' : `<label for="o-ond">Onderwerp<select id="o-ond">${opties(o.id)}</select></label>`}
       <div><span class="picklabel">Niveau</span> <span class="small">(${NIVEAU_UITLEG[S.oefen.niveau]})</span><br>${nivKnoppen('o-niv', S.oefen.niveau)}</div></div>
-    <div class="actions"><button type="button" class="btn sec" id="o-demo">▶ Eerst voordoen</button><button type="button" class="btn" id="o-start">Start oefenen</button></div>
+    <div class="actions">${o.id === MIX ? '' : '<button type="button" class="btn sec" id="o-demo">▶ Eerst voordoen</button>'}<button type="button" class="btn" id="o-start">Start oefenen</button></div>
     <p class="small" id="o-info"></p></section>
     <section class="card"><h2>Jouw voortgang</h2>
     <table class="voortgang"><thead><tr><th>Onderwerp</th>${NIVEAUS.map(n => `<th class="c">${n}</th>`).join('')}</tr></thead><tbody>
@@ -159,15 +173,16 @@ function renderOefen() {
   $('#o-ond') && ($('#o-ond').onchange = e => kiesUit(e, () => { S.oefen.onderwerp = e.target.value; }));
   $('#o-niv').querySelectorAll('button').forEach(b => b.onclick = () => { S.oefen.niveau = b.dataset.niv; render(); $(`#o-niv [data-niv="${b.dataset.niv}"]`)?.focus(); });
   $('#o-start').onclick = () => start('oefen');
-  $('#o-demo').onclick = () => startDemo();
+  if ($('#o-demo')) $('#o-demo').onclick = () => startDemo();
 }
 async function start(modus) {
-  const c = S[modus];
+  const c = { ...S[modus] };
   const info = t => { const el = $(modus === 'oefen' ? '#o-info' : '#v-info'); if (el) el.textContent = t; };
   info('Zinnen laden…');
   const recs = await laad(c.niveau);
+  if (c.niveau !== S[modus].niveau || c.onderwerp !== S[modus].onderwerp || S.ronde[modus]) return;
   const aantal = modus === 'oefen' ? RONDE : (c.aantal || 400);
-  const zinnen = kies(recs, c.onderwerp, aantal, modus === 'vrij' && c.ongezien);
+  const zinnen = kiesZinnen(recs,c.onderwerp,aantal,modus === 'vrij' && c.ongezien,c.niveau,modus);
   if (!zinnen.length) { info('Er zijn nu geen zinnen voor deze keuze.'); return; }
   S.ronde[modus] = { modus, onderwerp: c.onderwerp, niveau: c.niveau, zinnen, i: 0, hulp: 0, reeks: 0, res: [], hints: 0, onbeperkt: modus === 'vrij' && !c.aantal };
   nieuweZin(S.ronde[modus]);
@@ -175,8 +190,9 @@ async function start(modus) {
   $('#left .prompt')?.focus();
 }
 function route(R) {
-  const volledig = ROUTE[R.onderwerp];
-  if (R.modus === 'vrij' || R.hulp === 2) return [R.onderwerp];
+  const doel = R.zinnen[R.i].mixDoel || R.onderwerp;
+  const volledig = ROUTE[doel];
+  if (R.modus === 'vrij' || R.hulp === 2) return [doel];
   if (R.hulp === 1) return volledig.slice(-2);
   return volledig;
 }
@@ -187,7 +203,7 @@ function nieuweZin(R) {
   return s;
 }
 function renderVraag(R) {
-  const q = R.q, s = maakZin(q.s), doel = q.route[q.stap], o = PER_ID[doel], hoofd = PER_ID[R.onderwerp];
+  const q = R.q, s = maakZin(q.s), doel = q.route[q.stap], o = PER_ID[doel], hoofd = onderwerp(R.onderwerp);
   const ans = antwoord(s, doel), keuze = new Set(q.keuze);
   const klaarMark = {}; for (const d of q.klaar) klaarMark[d === 'pv' ? 'pv' : d] = antwoord(s, d);
   // hint 2: laat de tussenstappen zien (zinsdelen) of het gebied (woordsoorten)
@@ -205,7 +221,7 @@ function renderVraag(R) {
   const stapTekst = q.route.length > 1 ? `Stap ${q.stap + 1} van ${q.route.length} · ` : '';
   const dots = R.modus === 'oefen' ? `<span class="sup" title="Hoeveel hulp je krijgt">${[0, 1, 2].map(k => `<i class="${k >= R.hulp ? 'on' : ''}"></i>`).join('')} ${HULP[R.hulp]}</span>` : '';
   const totaal = R.onbeperkt ? '' : ` van ${R.zinnen.length}`;
-  const hintTeksten = hintsVoor(s, doel);
+  const hintTeksten = hintsVoor(s,doel,R.niveau);
   const toonHint = q.hint > 0 ? `<div class="fb hint"><b>Hint.</b> ${hintTeksten.slice(0, q.hint).join(' ')}</div>` : '';
   const magHint = !beantwoord && q.hint < hintTeksten.length && !(R.modus === 'oefen' && R.hulp === 2);
   const leegKnop = ['lv', 'mv'].includes(doel) && !beantwoord ? `<button type="button" class="btn sec" id="q-geen">Er is geen ${o.naam.toLowerCase()}</button>` : '';
@@ -246,12 +262,14 @@ function renderVraag(R) {
     nieuweZin(R); render(); meld('Bedankt. Je melding staat in deze browser. Hier is een andere zin.');
   };
 }
-function hintsVoor(s, doel) {
+function hintsVoor(s, doel, niveau) {
   const o = PER_ID[doel], h = [...o.hint];
   if (doel === 'og') h[0] = `Vraag: <i>${esc(vraagOnderwerp(s))}</i>`;
   if (doel === 'lv') h[0] = `Vraag: <i>${esc(vraagLv(s))}</i>`;
   if (doel === 'mv') h[0] = `Wie krijgt iets? Vraag: <i>${esc(vraagMv(s))}</i>`;
   h[1] = ['lv', 'mv', 'og', 'wg'].includes(doel) ? `${h[1]} In het beeld zie je de stappen die je al nodig hebt.` : ['lw', 'bn'].includes(doel) ? `${h[1]} De zelfstandige naamwoorden zijn gestippeld omlijnd.` : ['pv'].includes(doel) ? `${h[1]} De werkwoorden zijn gestippeld omlijnd.` : h[1];
+  if (niveau === '1F' && ['zn','lw','bn','vn','ww','vz','tw','vg'].includes(doel)) h[0] = o.hint[0] + ' Lees de zin hardop en bekijk de woorden één voor één.';
+  if (niveau === '3F' && ['og','lv','mv'].includes(doel)) h[1] += ' Woorden die bij elkaar horen, vormen samen één zinsdeel.';
   const n = antwoord(s, doel).length;
   h.push(n ? `Het antwoord bestaat uit ${n} ${n === 1 ? 'woord' : 'woorden'}.` : `In deze zin is er geen ${o.naam.toLowerCase()}.`);
   return h;
@@ -292,12 +310,17 @@ function verder(R) {
   R.res.push({ zin: s.t.join(' ').replace(/ ([.?!])$/, '$1'), goed: !!(q.goed), schoon, hulp: R.hulp });
   let bericht = '';
   if (R.modus === 'oefen') {
+    if (q.s.mixDoel) registreer(S.herhaal[R.niveau] ||= {},q.s.mixDoel,schoon);
     if (schoon) { R.reeks++; if (R.hulp < 2 && R.reeks >= (R.hulp === 0 ? 2 : 3)) { R.hulp++; R.reeks = 0; bericht = `Goed bezig! Bij de volgende zin krijg je minder hulp: ${HULP[R.hulp]}.`; } }
     else { R.reeks = 0; if (R.hulp > 0) { R.hulp--; bericht = `Bij de volgende zin krijg je weer meer hulp: ${HULP[R.hulp]}.`; } }
   }
   R.i++;
   if (R.onbeperkt && R.i >= R.zinnen.length - 2) {
-    laad(R.niveau).then(recs => { R.zinnen.push(...kies(recs, R.onderwerp, 30, S.vrij.ongezien)); opslaan(); });
+    laad(R.niveau).then(recs => {
+      if (S.ronde[R.modus] !== R || R.klaar || R.i < R.zinnen.length - 2) return;
+      R.zinnen.push(...kiesZinnen(recs,R.onderwerp,30,S.vrij.ongezien,R.niveau,R.modus));
+      opslaan();
+    });
   }
   if (R.i >= R.zinnen.length) { R.klaar = true; bewaarRonde(R); R.bewaard = true; render(); $('#left h2')?.focus(); return; }
   nieuweZin(R); render();
@@ -316,8 +339,15 @@ function renderResultaat(R) {
   const schoon = R.res.filter(x => x.schoon).length, goed = R.res.filter(x => x.goed).length;
   tekenZin(null); bijschrift('', ''); $('#legenda').innerHTML = '';
   const oef = R.modus === 'oefen';
+  if (!oef && R.onderwerp === MIX) {
+    $('#left').innerHTML = `<section class="card"><h2 tabindex="-1">Ronde afgerond</h2><p>Probeer andere onderwerpen of wissel van niveau.</p>
+      <div class="actions"><button type="button" class="btn" id="r-opnieuw">Nog een ronde</button><button type="button" class="btn sec" id="r-terug">Ander onderwerp kiezen</button></div></section>`;
+    $('#r-opnieuw').onclick = () => { S.ronde.vrij = null; start('vrij'); };
+    $('#r-terug').onclick = () => { S.ronde.vrij = null; render(); };
+    return;
+  }
   $('#left').innerHTML = `<section class="card"><h2 tabindex="-1">Resultaat</h2>
-    <p>${PER_ID[R.onderwerp].naam} · ${R.niveau}</p>
+    <p>${onderwerp(R.onderwerp).naam} · ${R.niveau}</p>
     <div class="sumgrid"><div><b>${oef ? schoon : goed}</b>${oef ? 'zonder fout' : 'goed'}</div><div><b>${R.res.length - (oef ? schoon : goed)}</b>${oef ? 'met een fout' : 'niet goed'}</div><div><b>${R.hints}</b>hints</div></div>
     ${oef ? (schoon >= GEHAALD ? `<div class="fb good"><b>Gehaald!</b> ${VAST ? 'Kies een hoger niveau, of oefen een ander onderdeel.' : 'Kies een volgend onderwerp of een hoger niveau.'}</div>` : `<div class="fb bad"><b>Nog niet gehaald.</b> Je hebt ${GEHAALD} van de ${RONDE} zinnen zonder fout nodig. Oefen dit onderwerp nog een keer.</div>`) : ''}
     <ul class="reslist">${R.res.map(r => `<li><span class="mk ${(oef ? r.schoon : r.goed) ? 'ok' : 'no'}">${(oef ? r.schoon : r.goed) ? '✓' : '✗'}</span>${esc(r.zin)}</li>`).join('')}</ul>
@@ -409,7 +439,7 @@ function renderUitleg() {
   const s = maakZin(vb[Math.min(u.vb, vb.length - 1)]), st = stappen(s, o.id), k = Math.min(u.stap, st.length - 1);
   tekenZin(s, { markeer: st[k].markeer, soorten: st[k].soorten }); bijschrift(st[k].titel, '');
   $('#left').innerHTML = `<section class="card"><h2>Uitleg</h2>
-      ${VAST ? '' : `<div class="pick keuze"><label for="u-ond">Welk onderwerp wil je uitgelegd krijgen?<select id="u-ond">${opties(o.id)}</select></label></div>`}
+      ${VAST ? '' : `<div class="pick keuze"><label for="u-ond">Welk onderwerp wil je uitgelegd krijgen?<select id="u-ond">${opties(o.id,false)}</select></label></div>`}
       <span class="tag" style="justify-self:start">${o.soort === 'woordsoort' ? 'Woordsoort: je benoemt losse woorden' : 'Zinsdeel: je benoemt een woord of een groep woorden'}</span>
       <h3>${o.naam}</h3><p>${o.def}</p></section>
     <section class="card walk"><h2>Stap voor stap</h2>
