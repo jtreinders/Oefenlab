@@ -259,7 +259,7 @@ window.ONDERDELEN = [
   },
   {
     vak: "techniek", onderwerp: "mobiliteit",
-    titel: "Autotechnieklab", soort: "Lab",
+    titel: "Auto: remmen, sturen en veren", soort: "Lab",
     schooltype: "vmbo", bouw: "beide", mbo: true, kwaliteitsstatus: "ontwikkeling",
     tekst: "Kijk in remmen, stuurhuis en wielophanging. Vergelijk remmen met en zonder ABS.",
     zoektekst: "Onderzoek schijfrem, trommelrem, ABS, ESP, stuurbekrachtiging, vering, schokdempers en wielophanging. Geschikt voor vmbo en mbo.",
@@ -295,7 +295,7 @@ window.ONDERDELEN = [
   },
   {
     vak: "techniek", onderwerp: "bouwtechniek",
-    titel: "Bouwtechnieklab", soort: "Lab",
+    titel: "Beton, balken en bruggen", soort: "Lab",
     schooltype: "vmbo", bouw: "beide", mbo: true, hogeronderwijs: true, kwaliteitsstatus: "ontwikkeling",
     tekst: "Belast beton, funderingen en bruggen. Meet trek, druk, scheuren en doorbuiging.",
     zoektekst: "Onderzoek betonwapening, voorspanning, strook-, plaat- en paalfunderingen, balken, vakwerken, liggerbruggen, boogbruggen en hangbruggen. Voor vmbo, mbo en hbo.",
@@ -304,7 +304,7 @@ window.ONDERDELEN = [
   },
   {
     vak: "techniek", onderwerp: "bouwtechniek",
-    titel: "Hijstechnieklab", soort: "Lab",
+    titel: "Kranen, takels en liften", soort: "Lab",
     schooltype: "vmbo", bouw: "beide", mbo: true, hogeronderwijs: true, kwaliteitsstatus: "ontwikkeling",
     tekst: "Verplaats lasten met een kraan, takel, lier of lift. Meet kracht, stabiliteit en energie.",
     zoektekst: "Onderzoek torenkraan, telescoopkraan, stempels, zwaartepunt, lastmoment, katrollen, lieren, bouwlift en personenlift. Voor vmbo, mbo en verdieping op hbo-niveau.",
@@ -313,7 +313,7 @@ window.ONDERDELEN = [
   },
   {
     vak: "techniek", onderwerp: "mobiliteit",
-    titel: "Elektrische-voertuigenlab", soort: "Lab",
+    titel: "Elektrische auto", soort: "Lab",
     schooltype: "vmbo", bouw: "beide", mbo: true, hogeronderwijs: true, kwaliteitsstatus: "ontwikkeling",
     tekst: "Volg energie van accu tot wiel en onderzoek remenergie, actieradius en hybride aandrijving.",
     zoektekst: "Onderzoek elektrische aandrijving, serie-parallel accupakketten, batterijmanagement, regeneratief remmen, actieradius en hybride topologieën. Voor vmbo, mbo en verdieping op hbo-niveau.",
@@ -331,7 +331,7 @@ window.ONDERDELEN = [
   },
   {
     vak: "techniek", onderwerp: "mobiliteit",
-    titel: "Fietstechnieklab", soort: "Lab",
+    titel: "Fiets", soort: "Lab",
     schooltype: "vmbo", bouw: "beide", mbo: true, hogeronderwijs: true, kwaliteitsstatus: "ontwikkeling",
     tekst: "Schakel, rem en fiets over een heuvel. Bekijk acht proeven van binnen.",
     zoektekst: "Onderzoek derailleur, ketting, naafversnelling, vrijloop, fietsremmen, e-bike, fietsdynamica en rijweerstand. Voor vmbo, mbo en hbo.",
@@ -340,7 +340,7 @@ window.ONDERDELEN = [
   },
   {
     vak: "techniek", onderwerp: "mobiliteit",
-    titel: "Spoorwegtechnieklab", soort: "Lab",
+    titel: "Trein en spoor", soort: "Lab",
     schooltype: "vmbo", bouw: "beide", mbo: true, hogeronderwijs: true, kwaliteitsstatus: "ontwikkeling",
     tekst: "Kijk in een treinrem, laat een wissel bewegen en volg de stroom naar een tractiemotor.",
     zoektekst: "Onderzoek elektrische en diesel-elektrische treintractie, spoorvoeding, pneumatische treinremmen, wiel-railcontact, draaistellen, wissels, blokbeveiliging, ATB en ERTMS. Voor vmbo, mbo en hbo.",
@@ -349,7 +349,7 @@ window.ONDERDELEN = [
   },
   {
     vak: "techniek", onderwerp: "mobiliteit",
-    titel: "Scheepvaarttechnieklab", soort: "Lab",
+    titel: "Schepen: drijven en varen", soort: "Lab",
     schooltype: "beide", bouw: "bovenbouw", mbo: true, hogeronderwijs: true, kwaliteitsstatus: "ontwikkeling",
     tekst: "Belaad en stuur een schip. Onderzoek ballast, scheepsschroeven en rompvormen.",
     zoektekst: "Onderzoek drijfvermogen, stabiliteit, ballast, scheepsschroeven, cavitatie, roeren, scheepsaandrijving, rompweerstand en een civiele onderzeeër. Voor vmbo, havo/vwo, mbo en hbo.",
@@ -358,7 +358,7 @@ window.ONDERDELEN = [
   },
   {
     vak: "techniek", onderwerp: "mobiliteit",
-    titel: "Luchtvaarttechnieklab", soort: "Lab",
+    titel: "Vliegtuig en helikopter", soort: "Lab",
     schooltype: "beide", bouw: "bovenbouw", mbo: true, hogeronderwijs: true, kwaliteitsstatus: "ontwikkeling",
     tekst: "Onderzoek hoe vleugels lift maken en hoe vliegtuigen en helikopters bewegen.",
     zoektekst: "Onderzoek lift, stuurvlakken, flaps, slats, spoilers, straalmotoren, propellers, helikopters, landingsgestel, antiskid en cabinedruk. Voor vmbo, havo/vwo, mbo en hbo.",

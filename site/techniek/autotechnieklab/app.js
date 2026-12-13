@@ -117,6 +117,13 @@ function seek(next, announce = false) {
   }
   $('#stap').disabled = index === frames.length - 1;
   if (announce) announceFrame();
+  else {
+    // Tijdens het afspelen volgt het bijschrift het beeld, zonder elke stap voor te lezen.
+    const caption = $('#caption');
+    caption.setAttribute('aria-live', 'off');
+    const text = describe(id, frame);
+    if (caption.textContent !== text) caption.textContent = text;
+  }
 }
 
 function announceFrame() {
@@ -126,6 +133,7 @@ function announceFrame() {
       ? `${i ? 'Zonder' : 'Met'} ABS nog in beweging aan het einde van de meting.`
       : `${i ? 'Zonder' : 'Met'} ABS staat de auto na ${number(frame[key].x)} m stil.`).join(' ')
     : '');
+  $('#caption').setAttribute('aria-live', 'polite');
   if ($('#caption').textContent !== text) $('#caption').textContent = text;
 }
 
@@ -409,7 +417,7 @@ function renderPractice() {
   const r = state().round;
   if (!r) {
     const next = ids.find(key => !progress[key]);
-    work.innerHTML = `<section class="card"><h2>Leerpad Autotechnieklab</h2>
+    work.innerHTML = `<section class="card"><h2>Leerpad</h2>
       <p>Kies een onderdeel. Je oefent zes vragen. Bij vijf goede antwoorden beheers je het onderdeel.</p>
       <ol class="path oefenpad">${ids.map((key, i) =>
         `<li class="lv${key === next ? ' next' : ''}"><span class="lvnum" aria-hidden="true">${progress[key] ? '✓' : i + 1}</span>

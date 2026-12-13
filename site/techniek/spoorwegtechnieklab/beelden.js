@@ -58,9 +58,10 @@ function electricTrain(d,p,s,outside){
     return;
   }
   d.part(1,()=>{batteryCabinet(d,293,179);d.label(372,191,401,179,'Omvormer',electric);});
-  d.part(2,()=>{d.motor(514,227,29,s.wheel*2);d.stroke([[514,252],[530,273]],motion,5);d.label(511,228,531,207,'Motor');});
+  // Tractiemotor in het draaistel, tussen de wielstellen; een tandwielkast drijft de as aan.
+  d.part(2,()=>{d.stroke([[530,268],[564,280]],motion,5);d.motor(530,268,13,s.wheel*2);d.label(530,256,428,236,'Tractiemotor');});
   if(a.electrical){
-    d.flow([[158,103],[334,103],[334,180],[334,211],[484,211],[514,227]],s.flow,electric);
+    d.flow([[158,103],[334,103],[334,180],[334,211],[530,211],[530,255]],s.flow,electric);
     if(a.electrical<0)d.arrow(290,103,238,103,electric);
     else d.arrow(238,103,290,103,electric);
   }
@@ -94,9 +95,10 @@ function dieselTrain(d,p,s,outside){
     d.label(185,167,155,106,'Dieselmotor');d.label(196,255,86,320,'Brandstoftank',gold);});
   d.part(1,()=>{d.stroke([[329,210],[380,210]],motion,8);d.motor(383,210,35,s.crank);
     d.label(383,175,350,105,'Generator',electric);});
-  d.part(2,()=>{d.motor(528,226,28,s.wheel*2);d.stroke([[527,255],[525,281]],motion,4);
-    d.label(533,197,494,109,'Tractiemotor');});
-  if(a.generator>0)d.flow([[412,211],[459,211],[459,178],[526,178],[526,198]],s.flow,electric);
+  // Tractiemotor in het draaistel, tussen de wielstellen; een tandwielkast drijft de as aan.
+  d.part(2,()=>{d.stroke([[522,269],[556,281]],motion,5);d.motor(522,269,13,s.wheel*2);
+    d.label(522,257,494,109,'Tractiemotor');});
+  if(a.generator>0)d.flow([[412,211],[459,211],[459,236],[522,236],[522,256]],s.flow,electric);
   d.arrow(386,323,386+clamp(a.force/3500,0,85),323,force);
 }
 
