@@ -1,0 +1,21 @@
+{
+  "id": "industriele-meettechniek-nieuw",
+  "publicatiedatum": null,
+  "titel": "Nieuw in Techniek: Industriële-meettechnieklab",
+  "omschrijving": "Sluit sensoren aan op een virtuele installatie. Vergelijk metingen, bedien een oscilloscoop en volg een regelkring in het P&ID.",
+  "vak": "techniek",
+  "lab": "techniek/industriele-meettechniek/",
+  "onderdeel": null,
+  "url": null,
+  "type": "nieuw",
+  "prs": [1342],
+  "status": "concept",
+  "publicatiebewijs": null,
+  "bewijsbestanden": [
+    "techniek/industriele-meettechniek/index.html",
+    "techniek/industriele-meettechniek/app.mjs",
+    "techniek/industriele-meettechniek/beeld.mjs",
+    "techniek/industriele-meettechniek/model.mjs",
+    "techniek/industriele-meettechniek/lessen.mjs"
+  ]
+}
