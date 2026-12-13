@@ -7,7 +7,7 @@
    ===================================================================== */
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
-import {bijTikOpBeeld} from './aanwijzer.mjs';
+import {bijTikOpBeeld} from './aanwijzer.js';
 
 const D2R = Math.PI / 180, AU_KM = 149597870.7;
 const RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;

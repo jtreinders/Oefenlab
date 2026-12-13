@@ -6580,5 +6580,26 @@
       "natuurkunde/schaal-universum/banen.mjs",
       "natuurkunde/schaal-universum/kosmologie.mjs"
     ]
+  },
+  {
+    "id": "kwaliteitsronde-k0-simulaties-starten",
+    "publicatiedatum": null,
+    "titel": "Keuzemenu’s en simulaties laden weer",
+    "omschrijving": "Kies een onderwerp en open de uitleg, oefeningen en proeven. Als een simulatie niet kan starten, krijg je een melding in beeld.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Simulaties uit de ontwikkelmarathon",
+    "url": "techniek/autotechnieklab/index.html",
+    "type": "verbeterd",
+    "prs": [
+      1378
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "simulatie-start.js",
+      "techniek/autotechnieklab/index.html",
+      "techniek/autotechnieklab/app.js"
+    ]
   }
 ]

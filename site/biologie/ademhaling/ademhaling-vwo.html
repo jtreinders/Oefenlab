@@ -22,6 +22,7 @@
       <button type="button" role="tab" id="tab-uitleg" aria-controls="werkblad" data-tab="uitleg" tabindex="-1" aria-selected="false">Uitleg</button>
     </nav>
   </header>
+  <p id="simulatie-startmelding" role="status">De simulatie wordt geladen. Laad de pagina opnieuw als dit bericht blijft staan.</p>
   <nav class="proef-links" aria-label="Verwante labs"><a class="leren-link" href="ademhalingslab.html">← Ademhaling</a><a class="leren-link" href="temperatuurregeling.html">Temperatuurregeling</a></nav>
   <div class="layout">
     <main>
@@ -42,7 +43,7 @@
   </div>
   <details class="card docent uitklap" id="docent"><summary>Voor de docent</summary><div id="docent-inhoud"></div></details>
 </div>
-<script type="module" src="vwo.mjs"></script>
+<script src="../../simulatie-start.js" data-module="vwo.js" defer></script>
 <script src="../../terug.js" defer></script>
 </body>
 </html>

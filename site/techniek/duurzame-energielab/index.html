@@ -13,7 +13,7 @@
   <script src="../../gedeeld/onderwijsvisie.js" defer></script>
   <script src="../../terug.js" defer></script>
   <script src="../../gedeeld/animatie-bediening.js" data-animatie-anchor="#stage" defer></script>
-  <script type="module" src="app.mjs"></script>
+  <script src="../../simulatie-start.js" data-module="app.js" defer></script>
 </head>
 <body data-vak="techniek">
 <div class="wrap">
@@ -26,6 +26,7 @@
     </nav>
     <span class="score" id="score" aria-live="polite" hidden></span>
   </header>
+  <p id="simulatie-startmelding" role="status">De simulatie wordt geladen. Laad de pagina opnieuw als dit bericht blijft staan.</p>
 
   <div class="pick module-pick">
     <label for="module">Onderdeel <span class="small">· 6 proeven</span></label>

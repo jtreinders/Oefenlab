@@ -20,6 +20,7 @@
         <button id="tab-uitleg" type="button" role="tab" data-tab="uitleg" aria-controls="werkblad" aria-selected="false" tabindex="-1">Uitleg</button>
       </nav>
     </header>
+    <p id="simulatie-startmelding" role="status">De simulatie wordt geladen. Laad de pagina opnieuw als dit bericht blijft staan.</p>
 
     <div class="selectie">
       <label for="module">Meetmodule <select id="module"></select></label>
@@ -63,7 +64,7 @@
     </details>
   </main>
   <noscript>Schakel JavaScript in om de meetwerkplaats te bedienen.</noscript>
-  <script type="module" src="app.mjs"></script>
+  <script src="../../simulatie-start.js" data-module="app.js" defer></script>
   <script src="../../terug.js" defer></script>
 </body>
 </html>
