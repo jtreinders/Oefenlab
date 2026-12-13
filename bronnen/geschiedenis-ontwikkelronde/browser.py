@@ -129,15 +129,15 @@ def workforms(page, lab):
             display = page.locator("#caption").inner_text()
             action(page, "inspect-alternate")
             assert page.locator("#caption").inner_text() != display
-        options = page.get_by_role("radio")
+        option = lambda value: page.locator(f'#oefen input[name="answer"][value="{value}"]')
         if index == 0:
-            options.nth(1).check()
+            option((answer + 1) % 3).check()
             page.get_by_role("button", name="Controleer").click()
             expect(page.locator("#oefen .fb")).to_contain_text("Probeer opnieuw")
             tab(page, "Vrij proberen").click()
             tab(page, "Oefenen").click()
             expect(page.locator("#oefen .fb")).to_contain_text("Probeer opnieuw")
-        options.nth(answer).check()
+        option(answer).check()
         page.get_by_role("button", name="Controleer").click()
         expect(page.locator("#oefen .fb")).to_contain_text("Goed.")
         action(page, "practice-next")
