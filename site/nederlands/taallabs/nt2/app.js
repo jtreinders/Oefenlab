@@ -13,7 +13,7 @@ const vraagStaat = kaart => ({
   kaart, opties: schud(kaart.opties),
   pool: kaart.blokken ? schud(kaart.blokken) : [], zin: [], resultaat: null, fout: false
 });
-const steunBlok = (steun, tekst) => steun && tekst ? `<div class="taal-vertaling"><p lang="${steun.lang}" dir="${steun.dir}">${esc(tekst)}</p><small>${steun.status}</small></div>` : '';
+const steunBlok = (steun, tekst) => steun && tekst ? `<div class="taal-vertaling"><p lang="${steun.lang}" dir="${steun.dir}">${esc(tekst)}</p></div>` : '';
 const positie = (zin, blok) => ` ${zin.replace(/\.$/,'')} `.indexOf(` ${blok} `);
 function markeerKlank(kaart) {
   const doel = kaart.antwoord.toLowerCase();
@@ -24,7 +24,7 @@ function markeerKlank(kaart) {
 const getLes = () => lessen.find(l => l.id === s.les);
 
 lab({
-  docent: `<p>De ERK-indeling is een didactische ordening. De Arabische steun is in Modern Standaardarabisch geschreven en gemarkeerd voor menselijke revisie. De audio is lokaal beschikbare, synthetische Nederlandse spraak. De letter- en klanklessen zijn een eerste selectie. De opdrachten gebruiken alleen geredigeerde keuzemogelijkheden en zinsblokken.</p>
+  docent: `<p>De ERK-indeling is een didactische ordening. De Arabische steun is in Modern Standaardarabisch geschreven. Status: menselijke controle nodig. Een moedertaalspreker moet de vertalingen nog nakijken; leerlingen zien deze melding niet. De audio is lokaal beschikbare, synthetische Nederlandse spraak. De letter- en klanklessen zijn een eerste selectie. De opdrachten gebruiken alleen geredigeerde keuzemogelijkheden en zinsblokken.</p>
   <ul><li><a href="https://www.coe.int/en/web/common-european-framework-reference-languages">Raad van Europa · ERK</a></li><li><a href="https://e-ans.ivdnt.org/">e-ANS · Nederlandse grammatica</a></li><li><a href="https://espeak-ng.github.io/espeak-ng/">eSpeak NG · voorbeeldspraak</a></li></ul>`,
   kies(id, waarde) {
     if (id === 'niveau') {
