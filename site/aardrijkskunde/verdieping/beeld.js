@@ -279,7 +279,9 @@ function kust(ctx, r, input, time) {
   background(ctx, '#41899f', '#91ccd2');
   const wy = 193 - (r.west - 22000) / 270;
   const ey = 193 - (r.east - 22000) / 270;
-  polygon(ctx, [[0, wy], [230, wy + 8], [360, (wy + ey) / 2], [535, ey + 11], [720, ey],
+  // Bij een strandhoofd springt de strandlijn bij de dam: aanwas aan de ene, afslag aan de andere kant.
+  const midden = input.bescherming === 'strandhoofd' ? [[355, wy + 4], [367, ey + 6]] : [[360, (wy + ey) / 2]];
+  polygon(ctx, [[0, wy], [230, wy + 8], ...midden, [535, ey + 11], [720, ey],
     [720, 388], [0, 388]], '#e6cf9e');
   polygon(ctx, [[0, 300], [82, 272], [182, 288], [292, 262], [395, 285], [520, 262],
     [638, 294], [720, 274], [720, 388], [0, 388]], '#a4a770');

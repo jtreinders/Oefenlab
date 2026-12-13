@@ -95,6 +95,16 @@ test('Kust: zandbalans, richting en twee typen bescherming', () => {
     }
   }
   assert.ok(run('kust', { bescherming: 'strandhoofd' }).transport < run('kust').transport);
+  // Strandhoofd: aanwas aan de aanvoerzijde (stroomopwaarts), afslag aan de lijzijde.
+  for (const hoek of [10, 26, 45]) {
+    for (const golf of [.8, 1.8, 3.5]) {
+      const oost = run('kust', { hoek, golf, bescherming: 'strandhoofd' });
+      assert.ok(oost.west > 22000 && oost.east < 22000, `hoek ${hoek}: west moet aangroeien`);
+      assert.ok(oost.west > run('kust', { hoek, golf }).west);
+      const west = run('kust', { hoek: -hoek, golf, bescherming: 'strandhoofd' });
+      assert.ok(west.east > 22000 && west.west < 22000, `hoek ${-hoek}: oost moet aangroeien`);
+    }
+  }
 });
 
 test('Gletsjer: positieve en negatieve balans, terugtrekken en verdwijnen', () => {
