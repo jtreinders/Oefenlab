@@ -6604,7 +6604,7 @@
   },
   {
     "id": "leerstrategieen-proeven",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-13",
     "titel": "Probeer zeven leerstrategieën",
     "omschrijving": "Ervaar het verschil tussen een antwoord herkennen en zelf ophalen. Probeer ook gespreid leren, afwisselen en leren van fouten.",
     "vak": null,
@@ -6615,16 +6615,13 @@
     "prs": [
       1381
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "leren/strategie/index.html",
-      "leren/strategie/strategie.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "SFTP en HTTP-rooktest geslaagd in GitHub Actions-run 49118045821 (dc8b00fb3c2158ab7189b295dd559654eca4b59d); actuele bewijsbestanden op beide live domeinen bytegelijk gecontroleerd tegen 7ce52ccf3adcbfb956cfb97fc940c6160b65515e.",
+    "bewijsbestanden": []
   },
   {
     "id": "tekstenbank-leesopdrachten",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-13",
     "titel": "150 leesfragmenten met opdrachten",
     "omschrijving": "Kies een tekst op weg naar 1F, op 1F of op 2F. Oefen met onder meer signaalwoorden, hoofd- en bijzaken of argumenten, en vergelijk je antwoord met het voorbeeld.",
     "vak": "nederlands",
@@ -6635,16 +6632,13 @@
     "prs": [
       1381
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "nederlands/tekstenbank/index.html",
-      "nederlands/tekstenbank/data/tekstenbank.json"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "SFTP en HTTP-rooktest geslaagd in GitHub Actions-run 49118045821 (dc8b00fb3c2158ab7189b295dd559654eca4b59d); actuele bewijsbestanden op beide live domeinen bytegelijk gecontroleerd tegen 7ce52ccf3adcbfb956cfb97fc940c6160b65515e.",
+    "bewijsbestanden": []
   },
   {
     "id": "toetslab-matrijs",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-13",
     "titel": "Maak en controleer een toetsmatrijs",
     "omschrijving": "Kies vaste toetsvragen, controleer hoe de leerdoelen en punten zijn verdeeld en download een toets met een apart correctiemodel.",
     "vak": null,
@@ -6655,16 +6649,13 @@
     "prs": [
       1381
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "toetslab/matrijs/index.html",
-      "toetslab/matrijs/matrijs.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "SFTP en HTTP-rooktest geslaagd in GitHub Actions-run 49118045821 (dc8b00fb3c2158ab7189b295dd559654eca4b59d); actuele bewijsbestanden op beide live domeinen bytegelijk gecontroleerd tegen 7ce52ccf3adcbfb956cfb97fc940c6160b65515e.",
+    "bewijsbestanden": []
   },
   {
     "id": "studieplanner-studiesessies",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-13",
     "titel": "Verdeel je studietijd vóór een toets",
     "omschrijving": "Maak een planning met eigen leerdoelen, beschikbare tijd en oefendagen. Vink je sessies af en download je planning om die mee te nemen.",
     "vak": null,
@@ -6675,16 +6666,13 @@
     "prs": [
       1381
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "leren/planner/index.html",
-      "leren/planner/model.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "SFTP en HTTP-rooktest geslaagd in GitHub Actions-run 49118045821 (dc8b00fb3c2158ab7189b295dd559654eca4b59d); actuele bewijsbestanden op beide live domeinen bytegelijk gecontroleerd tegen 7ce52ccf3adcbfb956cfb97fc940c6160b65515e.",
+    "bewijsbestanden": []
   },
   {
     "id": "presentatielab-klasvragen",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-13",
     "titel": "Klassikale vragen en presentatie-export",
     "omschrijving": "Toon een vraag aan de klas, tel desgewenst opgestoken handen en laat het antwoord zien. Download gekozen dia’s als HTML voor gebruik in een browser of om af te drukken.",
     "vak": "presentatielab",
@@ -6695,12 +6683,9 @@
     "prs": [
       1381
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "presentatielab/index.html",
-      "presentatielab/dias/leerstrategieen.dias.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "SFTP en HTTP-rooktest geslaagd in GitHub Actions-run 49118045821 (dc8b00fb3c2158ab7189b295dd559654eca4b59d); actuele bewijsbestanden op beide live domeinen bytegelijk gecontroleerd tegen 7ce52ccf3adcbfb956cfb97fc940c6160b65515e.",
+    "bewijsbestanden": []
   },
   {
     "id": "kwaliteitsronde-nieuwe-labs-december",

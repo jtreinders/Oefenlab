@@ -1,5 +1,55 @@
 [
   {
+    "id": "presentatielab-klasvragen",
+    "publicatiedatum": "2026-12-13",
+    "vak": "presentatielab",
+    "type": "verbeterd",
+    "titel": "Klassikale vragen en presentatie-export",
+    "omschrijving": "Toon een vraag aan de klas, tel desgewenst opgestoken handen en laat het antwoord zien. Download gekozen dia’s als HTML voor gebruik in een browser of om af te drukken.",
+    "onderdeel": "Presentaties",
+    "url": "presentatielab/index.html"
+  },
+  {
+    "id": "studieplanner-studiesessies",
+    "publicatiedatum": "2026-12-13",
+    "vak": null,
+    "type": "nieuw",
+    "titel": "Verdeel je studietijd vóór een toets",
+    "omschrijving": "Maak een planning met eigen leerdoelen, beschikbare tijd en oefendagen. Vink je sessies af en download je planning om die mee te nemen.",
+    "onderdeel": "Studieplanner",
+    "url": "leren/planner/index.html"
+  },
+  {
+    "id": "toetslab-matrijs",
+    "publicatiedatum": "2026-12-13",
+    "vak": null,
+    "type": "nieuw",
+    "titel": "Maak en controleer een toetsmatrijs",
+    "omschrijving": "Kies vaste toetsvragen, controleer hoe de leerdoelen en punten zijn verdeeld en download een toets met een apart correctiemodel.",
+    "onderdeel": "Toetsmatrijs",
+    "url": "toetslab/matrijs/index.html"
+  },
+  {
+    "id": "tekstenbank-leesopdrachten",
+    "publicatiedatum": "2026-12-13",
+    "vak": "nederlands",
+    "type": "verbeterd",
+    "titel": "150 leesfragmenten met opdrachten",
+    "omschrijving": "Kies een tekst op weg naar 1F, op 1F of op 2F. Oefen met onder meer signaalwoorden, hoofd- en bijzaken of argumenten, en vergelijk je antwoord met het voorbeeld.",
+    "onderdeel": "Tekstenbank",
+    "url": "nederlands/tekstenbank/index.html?selectie=met-opdracht"
+  },
+  {
+    "id": "leerstrategieen-proeven",
+    "publicatiedatum": "2026-12-13",
+    "vak": null,
+    "type": "nieuw",
+    "titel": "Probeer zeven leerstrategieën",
+    "omschrijving": "Ervaar het verschil tussen een antwoord herkennen en zelf ophalen. Probeer ook gespreid leren, afwisselen en leren van fouten.",
+    "onderdeel": "Leerstrategieën",
+    "url": "leren/strategie/index.html"
+  },
+  {
     "id": "2026-12-reactiemechanismen-vwo",
     "publicatiedatum": "2026-12-08",
     "vak": "scheikunde",
