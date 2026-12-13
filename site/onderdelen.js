@@ -246,8 +246,8 @@ window.ONDERDELEN = [
     vak: "biologie", onderwerp: "cellen",
     titel: "Fotosynthese", soort: "Lab",
     schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
-    tekst: "Verander licht, CO₂ en temperatuur en ontdek welke factor fotosynthese beperkt.",
-    zoektekst: "Onderzoek chloroplasten, bruto en netto fotosynthese en beperkende factoren. Vergelijk responscurves voor licht, CO₂ en bladtemperatuur.",
+    tekst: "Hoe maakt een plant voedsel? Doe de belletjesproef met waterpest en bekijk huidmondjes.",
+    zoektekst: "Fotosynthese in woorden: koolstofdioxide + water → glucose + zuurstof, met licht en bladgroen. Huidmondjes, de belletjesproef met waterpest en het verschil met verbranding (dissimilatie). Verdieping voor havo/vwo: bruto en netto fotosynthese, beperkende factoren en responscurves.",
     plaatje: "img/fotosyntheselab.jpg",
     bestand: "biologie/fotosynthese/fotosyntheselab.html"
   },
@@ -1223,42 +1223,42 @@ window.ONDERDELEN = [
 
   {
     vak: "rekenen", onderwerp: "klassiek",
-    titel: "Staartdelen", soort: "Lab", schooltype: "beide", bouw: "beide",
+    titel: "Staartdelen", soort: "Lab", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
     tekst: "De staartdeling stap voor stap op ruitjespapier, met de hapmethode van nu ernaast.", zoektekst: "Delen zoals veel ouders het leerden: de staartdeling, stap voor stap op ruitjespapier. Met de hapmethode van nu ernaast. Elke afgemaakte som telt mee voor munten in je Rekenhuis.",
     plaatje: "img/rekenen-staartdelen.jpg", bestand: "rekenen/staartdelen.html"
   },
 
   {
     vak: "rekenen", onderwerp: "klassiek",
-    titel: "Priemgetallen en ontbinden", soort: "Lab", schooltype: "beide", bouw: "beide",
+    titel: "Priemgetallen en ontbinden", soort: "Lab", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
     tekst: "Zeef van Eratosthenes, factorboom, ggd en kgv en het algoritme van Euclides.", zoektekst: "Deelbaarheidskenmerken, de zeef van Eratosthenes, factorboom en ladder, ggd en kgv via priemfactoren en het algoritme van Euclides. Met de rijtjesmethode van nu ernaast.",
     plaatje: "img/rekenen-priemgetallen.jpg", bestand: "rekenen/priemgetallen.html"
   },
 
   {
     vak: "rekenen", onderwerp: "klassiek",
-    titel: "Cijferen", soort: "Lab", schooltype: "beide", bouw: "beide",
+    titel: "Cijferen", soort: "Lab", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
     tekst: "Tel op, trek af en vermenigvuldig op ruitjespapier. Onderzoek onthouden en lenen.", zoektekst: "Tel op, trek af en vermenigvuldig op ruitjespapier. Onderzoek onthouden, lenen over nullen en de plaats van elk deelproduct.",
     plaatje: "img/rekenen-klassiek-cijferen.jpg", bestand: "rekenen/klassiek-cijferen.html"
   },
 
   {
     vak: "rekenen", onderwerp: "klassiek",
-    titel: "Negenproef en elfproef", soort: "Lab", schooltype: "beide", bouw: "beide",
+    titel: "Negenproef en elfproef", soort: "Lab", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
     tekst: "Test een berekening met de negenproef en de elfproef. Welke fouten vinden ze niet?", zoektekst: "Test een eigen berekening met de negenproef en de elfproef. Zoek uit welke fouten de proeven vinden en wanneer ze allebei een fout missen.",
     plaatje: "img/rekenen-getalproeven.jpg", bestand: "rekenen/getalproeven.html"
   },
 
   {
     vak: "rekenen", onderwerp: "klassiek",
-    titel: "Klassiek rekenen met breuken", soort: "Lab", schooltype: "beide", bouw: "beide",
+    titel: "Klassiek rekenen met breuken", soort: "Lab", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
     tekst: "Maak breuken gelijknamig, reken met het omgekeerde en probeer de regel van drieën.", zoektekst: "Maak breuken gelijknamig, reken met het omgekeerde en onderzoek kruisproducten. Probeer ook de regel van drieën bij een vaste stukprijs.",
     plaatje: "img/rekenen-klassieke-breuken.jpg", bestand: "rekenen/klassieke-breuken.html"
   },
 
   {
     vak: "rekenen", onderwerp: "klassiek",
-    titel: "Worteltrekken op papier", soort: "Lab", schooltype: "beide", bouw: "beide",
+    titel: "Worteltrekken op papier", soort: "Lab", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
     tekst: "Trek een wortel op ruitjespapier, cijfer voor cijfer, en controleer door te kwadrateren.", zoektekst: "Trek een wortel op ruitjespapier. Haal cijferparen bij, bepaal de wortel cijfer voor cijfer en controleer door terug te kwadrateren.",
     plaatje: "img/rekenen-worteltrekken.jpg", bestand: "rekenen/worteltrekken.html"
   },

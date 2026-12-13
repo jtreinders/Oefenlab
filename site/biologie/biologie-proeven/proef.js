@@ -30,14 +30,20 @@ function hussel(aantal) {
   return volgorde;
 }
 
+// Twee manieren van Oefenen:
+// - lab.vragen: één vaste reeks vragen (Osmose, Ademhaling vwo, Temperatuurregeling).
+// - lab.routes: een leerpad met meerdere onderdelen. Dan krijgt de leerling ook een hulpkeuze,
+//   een hint pas na een klik, feedback per fout antwoord (vraag[7].feedback) en eventueel
+//   het beeld al vóór het antwoord (vraag[7].vooraf).
 export function startProef(lab) {
-  const sleutel = `${lab.id}-proef-v1`;
+  const metRoutes = Array.isArray(lab.routes);
+  const sleutel = `${lab.id}-proef-${metRoutes ? 'v2' : 'v1'}`;
   function lees() {
     try { return JSON.parse(localStorage.getItem(sleutel)) || {}; }
     catch { return {}; }
   }
   function bewaar() {
-    try { localStorage.setItem(sleutel, JSON.stringify({ tab, toestand, afgerond, les, stap, ronde })); }
+    try { localStorage.setItem(sleutel, JSON.stringify({ tab, toestand, afgerond, les, stap, ronde, beheerst, hulpStart })); }
     catch { /* De proef blijft in het geheugen beschikbaar. */ }
   }
 
@@ -47,6 +53,12 @@ export function startProef(lab) {
   let les = lab.lessen[opgeslagen.les] ? opgeslagen.les : 0;
   let stap = lab.lessen[les].stappen[opgeslagen.stap] ? opgeslagen.stap : 0;
   let ronde = opgeslagen.ronde ?? null;
+  let beheerst = metRoutes && Array.isArray(opgeslagen.beheerst) ? opgeslagen.beheerst : [];
+  let hulpStart = [0, 1, 2].includes(opgeslagen.hulpStart) ? opgeslagen.hulpStart : 0;
+  const routeVan = r => (metRoutes && lab.routes[r?.route] ? r.route : 0);
+  const vragenVan = r => (metRoutes ? lab.routes[routeVan(r)].vragen : lab.vragen);
+  const grensVan = totaal => (metRoutes ? Math.ceil(totaal * 0.8) : totaal - 1);
+  if (ronde && ronde.positie > vragenVan(ronde).length) ronde = null;
   let timer = null;
   const linkTab = () => {
     const keuze = location.hash.slice(1) || new URLSearchParams(location.search).get('tab');
@@ -89,10 +101,10 @@ export function startProef(lab) {
   function renderVrij() {
     werkblad.innerHTML = `<section class="card proef-kaart">
       <div class="kop"><h2>${lab.proef}</h2><details class="info"><summary aria-label="Hulp bij de proef"><span aria-hidden="true">?</span></summary><div>${lab.tip}</div></details></div>
-      <p>Hier zijn geen opgaven en geen score. ${lab.instructie}</p>
+      <p>Hier zijn geen opgaven en geen score. ${typeof lab.instructie === 'function' ? lab.instructie(toestand) : lab.instructie}</p>
       ${lab.bediening(toestand)}
     </section>
-    <section class="card"><h3>Voorspel en onderzoek</h3>${lab.onderzoek}</section>`;
+    <section class="card"><h3>Voorspel en onderzoek</h3>${typeof lab.onderzoek === 'function' ? lab.onderzoek(toestand) : lab.onderzoek}</section>`;
     vrijBeeld();
   }
 
@@ -113,12 +125,28 @@ export function startProef(lab) {
     toonBeeld(lab.beeld({ ...lab.begin(), ...instellingen }));
   }
 
-  function renderOefenen() {
-    const totaal = lab.vragen.length;
-    const grens = totaal - 1;
-    const vraag = ronde && lab.vragen[ronde.positie];
+  function renderLeerpad() {
+    const eerste = Math.max(0, lab.routes.findIndex((_, i) => !beheerst[i]));
+    werkblad.innerHTML = `<section class="card"><h2>Leerpad</h2>
+      <p>Werk van boven naar beneden. Gaat het goed, dan wordt de hulp minder. Maak je een fout, dan krijg je weer meer hulp.</p>
+      <label class="proef-keuze proef-hulpkeuze"><span>Hoeveel hulp wil je bij de start?</span>
+        <select name="hulp">${hulp.map((naam, i) => `<option value="${i}" ${i === hulpStart ? 'selected' : ''}>${naam}</option>`).join('')}</select></label>
+      <p class="proef-hulpuitleg">Met hulp: de knop Hint staat er altijd. Minder hulp: de knop Hint komt na een fout. Zelfstandig: je werkt zonder hint. Bij een fout krijg je weer meer hulp.</p>
+      <ol class="path">${lab.routes.map((route, i) => `<li class="${beheerst[i] ? 'mastered' : i === eerste ? 'next' : ''}">
+        <span class="lvnum">${beheerst[i] ? '✓' : i + 1}</span>
+        <div class="lvtxt"><strong>${route.naam}</strong><p>${route.doel} ${route.vragen.length} vragen.</p></div>
+        ${knop(`start-${i}`, 'Start', i === eerste)}</li>`).join('')}</ol></section>`;
+  }
 
-    if (!ronde) {
+  function renderOefenen() {
+    const vragen = vragenVan(ronde);
+    const totaal = vragen.length;
+    const grens = grensVan(totaal);
+    const vraag = ronde && vragen[ronde.positie];
+
+    if (!ronde && metRoutes) {
+      renderLeerpad();
+    } else if (!ronde) {
       werkblad.innerHTML = `<section class="card"><h2>Leerpad</h2>
         <p>Je maakt ${totaal} vragen. Je krijgt minder hulp als het goed gaat. Bij een fout krijg je weer meer hulp.</p>
         <ol class="path"><li class="${afgerond ? 'mastered' : 'next'}"><span class="lvnum">${afgerond ? '✓' : 1}</span>
@@ -126,14 +154,20 @@ export function startProef(lab) {
           ${knop('start', 'Start', true)}</li></ol></section>`;
     } else if (!vraag) {
       const score = ronde.resultaten.filter(Boolean).length;
+      const volgendeRoute = metRoutes && score >= grens && lab.routes[routeVan(ronde) + 1] ? routeVan(ronde) + 1 : null;
       werkblad.innerHTML = `<section class="card"><h2 id="stap-titel" tabindex="-1">Ronde klaar</h2>
         <p><strong>${score} van ${totaal} in één keer goed.</strong>
         ${score >= grens ? 'Je beheerst dit onderdeel.' : `Oefen nog een keer. Probeer ${grens} vragen in één keer goed te doen.`}</p>
-        <ol>${lab.vragen.map((v,i) => `<li>${ronde.resultaten[i] ? '✓ In één keer goed' : '✗ Met herkansing'} · ${v[0]}</li>`).join('')}</ol>
-        <div class="actions">${knop('start', 'Opnieuw', true)} ${knop('stop', 'Naar het leerpad')}</div></section>`;
+        <ol>${vragen.map((v,i) => `<li>${ronde.resultaten[i] ? '✓ In één keer goed' : '✗ Met herkansing'} · ${v[0]}</li>`).join('')}</ol>
+        <div class="actions">${volgendeRoute !== null ? knop(`start-${volgendeRoute}`, 'Volgend onderdeel →', true) : ''}
+          ${knop('start', 'Opnieuw', volgendeRoute === null)} ${knop('stop', 'Naar het leerpad')}</div></section>`;
     } else {
-      const [titel, context, opties, juist, hint, verklaring, instellingen] = vraag;
+      const [titel, context, opties, juist, hint, verklaring, instellingen, extra = {}] = vraag;
       const { gekozen, antwoord, niveau, toonHint } = ronde;
+      if (metRoutes) {
+        renderRouteVraag(vraag, vragen);
+        return;
+      }
       const volgorde = ronde.volgorde?.[ronde.positie]?.length === opties.length ? ronde.volgorde[ronde.positie] : opties.map((_,i) => i);
       werkblad.innerHTML = `<section class="card">
         <div class="qhead"><strong>Vraag ${ronde.positie + 1} van ${totaal}</strong>
@@ -158,6 +192,40 @@ export function startProef(lab) {
       }
     }
     toonBeeld({ beeld: '<div class="stage-msg">Bekijk het model na je antwoord.</div>', tekst: vraag ? 'Denk eerst zelf na.' : lab.doel });
+  }
+
+  function renderRouteVraag(vraag, vragen) {
+    const [titel, context, opties, juist, hint, verklaring, instellingen, extra = {}] = vraag;
+    const { gekozen, antwoord, niveau, toonHint, fout, melding } = ronde;
+    const totaal = vragen.length;
+    const klaar = antwoord === juist;
+    const volgorde = ronde.volgorde?.[ronde.positie]?.length === opties.length ? ronde.volgorde[ronde.positie] : opties.map((_,i) => i);
+    const hintKnop = !klaar && !toonHint && (niveau === 0 || (niveau === 1 && fout));
+    const uitleg = antwoord === null || klaar ? '' : extra.feedback?.[antwoord] || 'Dit antwoord past niet bij de vraag.';
+    const feedback = klaar
+      ? `<strong>Goed!</strong> ${verklaring}${melding ? ` <span class="proef-melding">${melding}</span>` : ''}`
+      : antwoord !== null ? `<strong>Nog niet goed.</strong> ${uitleg} <span class="proef-volgende">Kies daarna opnieuw.</span>` : '';
+    werkblad.innerHTML = `<section class="card">
+      <div class="qhead"><strong>${lab.routes[routeVan(ronde)].naam} · vraag ${ronde.positie + 1} van ${totaal}</strong>
+        <span class="sup"><span aria-hidden="true">${['●●●','●●○','●○○'][niveau]}</span> ${hulp[niveau]}</span>
+        ${knop('stop', 'Stoppen')}</div>
+      <h2 id="stap-titel" tabindex="-1">${titel}</h2><p>${context}</p>
+      <form class="left">
+        <fieldset class="proef-antwoorden"><legend>Kies je antwoord</legend>${volgorde.map(i =>
+          `<label><input type="radio" name="antwoord" value="${i}" ${i === gekozen ? 'checked' : ''} ${klaar ? 'disabled' : ''}>${opties[i]}</label>`).join('')}</fieldset>
+        ${toonHint && !klaar ? `<p class="fb hint"><strong>Hint:</strong> ${hint}</p>` : ''}
+        <div class="actions">
+          <button type="submit" class="btn" ${klaar ? 'disabled' : ''}>Controleer</button>
+          ${hintKnop ? knop('hint', 'Hint') : ''}
+          ${klaar ? knop('verder', ronde.positie + 1 === totaal ? 'Bekijk je resultaat' : 'Volgende vraag →', true) : ''}
+        </div>
+        <div class="fb ${klaar ? 'good' : antwoord === null ? '' : 'bad'}" id="feedback" aria-live="polite" tabindex="-1">${feedback}</div>
+      </form></section>`;
+    if (instellingen && (klaar || extra.vooraf)) {
+      toonBeeld(lab.beeld({ ...lab.begin(), ...instellingen }));
+      return;
+    }
+    toonBeeld({ beeld: '<div class="stage-msg">Bekijk het model na je antwoord.</div>', tekst: 'Denk eerst zelf na. Voorspel wat er gebeurt.' });
   }
 
   function stopSpelen() {
@@ -202,6 +270,11 @@ export function startProef(lab) {
 
   werkblad.addEventListener('input', e => {
     const veld = e.target;
+    if (tab === 'oefenen' && veld.name === 'hulp') {
+      hulpStart = Number(veld.value);
+      bewaar();
+      return;
+    }
     if (tab === 'oefenen' && veld.name === 'antwoord') {
       ronde.gekozen = Number(veld.value);
       bewaar();
@@ -225,7 +298,12 @@ export function startProef(lab) {
     } else {
       toestand[instelling] = veld.value;
     }
-    lab.instelling?.(toestand, instelling);
+    if (lab.instelling?.(toestand, instelling) === 'opnieuw') {
+      // De bediening hangt af van deze keuze (bijvoorbeeld een andere weergave): teken alles opnieuw.
+      render();
+      werkblad.querySelector(`[data-instelling="${instelling}"]`)?.focus();
+      return;
+    }
     vrijBeeld();
     bewaar();
   });
@@ -251,7 +329,7 @@ export function startProef(lab) {
       } else {
         stopSpelen();
         if (actie === 'beginwaarden') {
-          toestand = lab.begin();
+          toestand = { ...lab.begin(), ...(lab.behoud?.(toestand) ?? {}) };
           render();
           werkblad.querySelector('[data-actie="beginwaarden"]').focus();
         } else {
@@ -284,16 +362,18 @@ export function startProef(lab) {
       return;
     }
 
-    if (actie === 'start') {
-      ronde = { positie: 0, niveau: 0, reeks: 0, resultaten: [], gekozen: null, antwoord: null, fout: false, toonHint: false,
-        volgorde: lab.vragen.map(v => hussel(v[2].length)) };
+    if (actie === 'start' || actie.startsWith('start-')) {
+      const route = actie === 'start' ? routeVan(ronde) : Number(actie.slice(6));
+      const nieuw = { route };
+      ronde = { route, positie: 0, niveau: metRoutes ? hulpStart : 0, reeks: 0, resultaten: [], gekozen: null, antwoord: null, fout: false,
+        toonHint: false, melding: '', volgorde: vragenVan(nieuw).map(v => hussel(v[2].length)) };
     } else if (actie === 'stop') {
       ronde = null;
     } else if (actie === 'hint') {
       ronde.toonHint = true;
     } else if (actie === 'verder') {
       ronde.positie++;
-      Object.assign(ronde, { gekozen: null, antwoord: null, fout: false, toonHint: false });
+      Object.assign(ronde, { gekozen: null, antwoord: null, fout: false, toonHint: false, melding: '' });
     }
     render();
     ($('#stap-titel') || werkblad.querySelector('[data-actie="start"]'))?.focus();
@@ -308,7 +388,8 @@ export function startProef(lab) {
       feedback.focus();
       return;
     }
-    const juist = lab.vragen[ronde.positie][3];
+    const vragen = vragenVan(ronde);
+    const juist = vragen[ronde.positie][3];
     if (ronde.antwoord === juist) return;
     ronde.antwoord = ronde.gekozen;
     if (ronde.antwoord === juist) {
@@ -318,16 +399,20 @@ export function startProef(lab) {
         if (ronde.niveau < 2 && ronde.reeks >= ronde.niveau + 2) {
           ronde.niveau++;
           ronde.reeks = 0;
+          if (metRoutes) ronde.melding = `Goed bezig! Bij de volgende vraag krijg je minder hulp: ${hulp[ronde.niveau]}.`;
         }
       }
-      if (ronde.resultaten.length === lab.vragen.length) {
-        afgerond ||= ronde.resultaten.filter(Boolean).length >= lab.vragen.length - 1;
+      if (ronde.resultaten.length === vragen.length) {
+        const goed = ronde.resultaten.filter(Boolean).length >= grensVan(vragen.length);
+        if (metRoutes) beheerst[routeVan(ronde)] ||= goed;
+        else afgerond ||= goed;
       }
     } else {
       ronde.fout = true;
       ronde.reeks = 0;
       ronde.niveau = Math.max(0, ronde.niveau - 1);
-      ronde.toonHint = true;
+      // Zonder routes verschijnt de hint meteen; met routes pas na een klik op Hint.
+      if (!metRoutes) ronde.toonHint = true;
     }
     render();
     $('#feedback').focus();

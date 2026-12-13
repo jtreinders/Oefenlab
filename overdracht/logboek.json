@@ -6853,5 +6853,25 @@
       "geschiedenis/lab.js",
       "geschiedenis/industriele-revolutie/oefenen.js"
     ]
+  },
+  {
+    "id": "fotosynthese-basisstof",
+    "publicatiedatum": null,
+    "titel": "Fotosynthese: basisstof met de belletjesproef",
+    "omschrijving": "Fotosynthese begint nu met de basis: de reactie in woorden, huidmondjes en de belletjesproef met waterpest, en het verschil met verbranding. In Oefenen wijs je aan, voorspel je en reken je in drie stappen. De oude verdieping over beperkende factoren blijft voor havo en vwo.",
+    "vak": "biologie",
+    "lab": "biologie/fotosynthese/fotosyntheselab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1474
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/fotosynthese/fotosynthese.js",
+      "biologie/fotosynthese/model.js"
+    ]
   }
 ]
