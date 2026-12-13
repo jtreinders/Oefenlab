@@ -42,7 +42,7 @@ export const modules = [
       'Elke fractie bestaat uit meerdere stoffen. Als kooktrajecten overlappen, kan een ruimere kerosinesnede meer materiaal opleveren met een lagere zuiverheid.'
     ],
     formula: 'Verdeel elke pseudofractie uniform over haar kooktraject. Qᵥ = ṁ cₚ ΔT en Qₗ = ṁᵈ λ. De balans van de oven gebruikt de netto warmte na terugwinning.',
-    limit: 'Fictieve ruwe olie. Uniforme verdeling binnen vijf overlappende kooktrajecten, één verdampingswarmte. Alleen atmosferische fractionering. Koken, kraken en nabehandeling vormen in een raffinaderij verschillende operaties.',
+    limit: 'Fictieve ruwe olie. Uniforme verdeling binnen vijf overlappende kooktrajecten, één verdampingswarmte. Alleen atmosferische fractionering. Destilleren, kraken en nabehandeling (zoals ontzwavelen) zijn in een raffinaderij verschillende bewerkingen.',
     task: ['Verhoog de bovengrens van de kerosinesnede boven 250 °C. Volg het kerosinedebiet en de kerosinefamilie daarin.', 'Het debiet groeit en de zuiverheid daalt.', 'Boven 250 °C levert het model geen extra kerosinefamilie. Er komt wel meer gasolie in de snede.'],
     concept: ['Waarom heeft een aardoliefractie een kooktraject?', 'De fractie bevat verschillende stoffen.', 'Een zuivere stof heeft altijd vijf kookpunten.', 'De kolom houdt de druk overal op nul.'],
     measure: ['Warmteterugwinning', 'Ovenuitlaat'],

@@ -330,7 +330,7 @@ function renderPractice(focus = false) {
     <p>${q.prompt.replace(/\d+\.\d+/g, value => format(Number(value), 4))}</p>
     <form id="antwoordformulier">
       ${type}
-      ${r.help > 0 || r.showHint ? `<p id="tip" class="hintline"><strong>Hint.</strong> ${q.hint}</p>` : ''}
+      ${r.showHint ? `<p id="tip" class="hintline"><strong>Hint.</strong> ${q.hint}</p>` : ''}
       <div class="row">
         <button class="btn primary" type="submit" ${r.correct ? 'disabled' : ''}>Controleer</button>
         <button class="btn" type="button" data-action="hint" ${r.correct ? 'disabled' : ''}>Hint</button>
@@ -775,7 +775,8 @@ work.addEventListener('submit', event => {
   }
   r.correct = q.options ? q.correct === value : Math.abs(q.correct - value) <= Math.max(0.002, Math.abs(q.correct) * 0.015);
   r.attempts += 1;
-  r.showHint = !r.correct;
+  // De hint staat na een fout al in de feedback; het hintblok verschijnt alleen via de knop Hint.
+  if (r.correct) r.showHint = false;
   r.showAnswer = !r.correct && r.attempts >= 2;
   if (r.correct) {
     if (r.attempts === 1) r.score += 1;

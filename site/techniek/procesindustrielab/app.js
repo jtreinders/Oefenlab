@@ -293,7 +293,7 @@ function makeQuestions(m, difficulty) {
     round.push(
       options('Welke werkwijze laat het effect van één instelling zien?', [
         'Verander één instelling en vergelijk met de beginmeting.', 'Verander alle instellingen tegelijk.', 'Meet alleen wanneer alle waarden weer op nul staan.'
-      ], 'Houd de andere instellingen gelijk.', m.task[2], rotate(3)),
+      ], 'Houd de andere instellingen gelijk.', 'Verander je maar één instelling, dan weet je dat het verschil met de beginmeting door die instelling komt.', rotate(3)),
       options(`Wat beschrijft deze meetwaarde: ‘${first.label}’ in ${M}?`, [
         M === 'kg/h' ? 'De massa die per uur in deze stroom passeert.' : 'De totale massa die tijdens de proef is afgevoerd.',
         'De temperatuur die in de installatie is ingesteld.', 'Het deel van de energie dat verloren gaat.'
@@ -558,7 +558,7 @@ function showTeacher() {
     <p>De pijlen laten richting en relatieve intensiteit zien. De getekende merktekens staan voor proceszones en illustratieve relatieve concentraties, zonder vaste omzetting naar aantallen moleculen.</p>
     <ul><li><a href="${source[1]}">${source[0]}</a></li>
     ${separations.includes(module.id) ? '<li><a href="../../scheikunde/scheidingslab.html">Scheidingslab · scheidingsprincipes op labschaal</a></li>' : ''}
-    ${module.id === 'fabriek' ? '<li><a href="../pompenlab/#pompkarakteristieken/vrij">Pompenlab</a> · <a href="../installatietechnieklab/#wisselaar/vrij">Warmtewisselaars</a> · <a href="../regeltechnieklab/#niveau/vrij">Regeltechnieklab</a></li><li><a href="../../aardrijkskunde/waterbouwlab/#zuivering/vrij">Waterbouwlab · afvalwaterzuivering</a></li>' : ''}
+    ${module.id === 'fabriek' ? '<li><a href="../pompenlab/#pompkarakteristieken/vrij">Pompenlab</a> · <a href="../installatietechnieklab/#wisselaar/vrij">Warmtewisselaars</a> · <a href="../regeltechnieklab/#niveau/vrij">Regeltechniek</a></li><li><a href="../../aardrijkskunde/waterbouwlab/#zuivering/vrij">Waterbouwlab · afvalwaterzuivering</a></li>' : ''}
     ${module.id === 'indampen' ? '<li><a href="https://webbook.nist.gov/cgi/cbook.cgi?ID=C7732185&amp;Mask=4">NIST Chemistry WebBook · dampdruk van water</a></li>' : ''}
     ${module.id === 'appelsap' ? '<li><a href="../installatietechnieklab/#wisselaar/vrij">Installatietechnieklab · platenwisselaar</a></li>' : ''}</ul>`;
 }

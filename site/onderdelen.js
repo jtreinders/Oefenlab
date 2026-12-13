@@ -367,7 +367,7 @@ window.ONDERDELEN = [
   },
   {
     vak: "techniek", onderwerp: "procesindustrie",
-    titel: "Procesindustrielab", soort: "Lab",
+    titel: "Procestechniek", soort: "Lab",
     schooltype: "vmbo", bouw: "geen", mbo: true, hogeronderwijs: true, kwaliteitsstatus: "ontwikkeling",
     tekst: "Bedien reactoren, scheiders en een fabriek. Meet processtromen en onderzoek storingen.",
     zoektekst: "Dertien interactieve procesproeven voor vmbo, mbo en hbo. Destillatie, raffinage, mengreactor, buisreactor, batchreactor, centrifuge, filtratie, kristallisatie, indampen, drogen, gaswassing, extractie, geïntegreerde procesinstallatie en appelsaplijn. Met massa- en energiebalansen, opbrengst, zuiverheid en rendement.",
@@ -2078,7 +2078,7 @@ window.ONDERDELEN = [
   },
   {
     vak: "techniek", onderwerp: "productietechniek",
-    titel: "Verspaningslab",
+    titel: "Draaien, frezen en CNC",
     schooltype: "beide", mbo: true, hogeronderwijs: true, bouw: "geen", kwaliteitsstatus: "ontwikkeling",
     soort: "Lab",
     tekst: "Bedien een draaibank, freesmachine en virtuele CNC.", zoektekst: "Bewerk materiaal door te draaien, frezen, boren, tappen en slijpen. Onderzoek spanen en reken met snijsnelheid, voeding en tijd. Voor vmbo, mbo, havo/vwo en hbo.",
@@ -2087,7 +2087,7 @@ window.ONDERDELEN = [
   },
   {
     vak: "techniek", onderwerp: "productietechniek",
-    titel: "Fabricagelab",
+    titel: "Gieten, vormen en 3D-printen",
     schooltype: "beide", mbo: true, hogeronderwijs: true, bouw: "geen", kwaliteitsstatus: "ontwikkeling",
     soort: "Lab",
     tekst: "Volg spuitgieten, extrusie, metaalvormen en 3D-printen.", zoektekst: "Onderzoek spuitgieten, extrusie, gieten, smeden, walsen, plaatbewerking, FDM, SLA en SLS. Kies een productiemethode op basis van eisen. Voor vmbo, mbo, havo/vwo en hbo.",
@@ -2096,7 +2096,7 @@ window.ONDERDELEN = [
   },
   {
     vak: "techniek", onderwerp: "productietechniek",
-    titel: "Productielab",
+    titel: "Productielijn en kwaliteit",
     schooltype: "beide", mbo: true, hogeronderwijs: true, bouw: "geen", kwaliteitsstatus: "ontwikkeling",
     soort: "Lab",
     tekst: "Bouw een productielijn, los knelpunten op en bereken OEE.", zoektekst: "Sorteer, vervoer, monteer en verpak producten. Onderzoek transportbanden, pick-and-place, wachtrijen, OEE en statistische kwaliteitscontrole. Voor vmbo, mbo, havo/vwo en hbo.",
@@ -2105,7 +2105,7 @@ window.ONDERDELEN = [
   },
   {
     vak: "techniek", onderwerp: "mechatronica",
-    titel: "Roboticalab",
+    titel: "Robotica",
     schooltype: "beide", mbo: true, hogeronderwijs: true, bouw: "geen", kwaliteitsstatus: "ontwikkeling",
     soort: "Lab",
     tekst: "Bedien een robotarm. Vergelijk robottypen en programmeer virtuele trajecten.", zoektekst: "Robottechniek, robottypen, voorwaartse en inverse kinematica, grijpers, trajectplanning en botsingsdetectie. Voor vmbo, mbo, havo/vwo en hbo.",
@@ -2114,7 +2114,7 @@ window.ONDERDELEN = [
   },
   {
     vak: "techniek", onderwerp: "mechatronica",
-    titel: "Regeltechnieklab",
+    titel: "Regeltechniek",
     schooltype: "beide", mbo: true, hogeronderwijs: true, bouw: "geen", kwaliteitsstatus: "ontwikkeling",
     soort: "Lab",
     tekst: "Regel temperatuur, vloeistofniveau en motortoerental. Vergelijk P, PI en PID.", zoektekst: "Onderzoek open en gesloten regelkringen, aan-uitregeling, staprespons, Bodeplot, sampletijd, meetruis en regelaarontwerp. Voor vmbo, mbo, havo/vwo en hbo.",
@@ -2123,12 +2123,21 @@ window.ONDERDELEN = [
   },
   {
     vak: "techniek", onderwerp: "mechatronica",
-    titel: "Storingsdiagnoselab",
+    titel: "Storingzoeken",
     schooltype: "beide", mbo: true, hogeronderwijs: true, bouw: "geen", kwaliteitsstatus: "ontwikkeling",
     soort: "Lab",
     tekst: "Meet aan defecte installaties, sluit oorzaken uit en controleer virtueel herstel.", zoektekst: "Storingen in schakelingen, elektromotoren, pneumatiek, hydrauliek, sensoren, PLC en warmtepompen. Analyseer trillingen en thermografie. Voor vmbo, mbo, havo/vwo en hbo.",
     plaatje: "img/storingsdiagnoselab.jpg",
     bestand: "techniek/storingsdiagnoselab/"
+  },
+  {
+    vak: "techniek", onderwerp: "automatisering",
+    titel: "Sensoren en meettechniek",
+    schooltype: "vmbo", mbo: true, hogeronderwijs: true, bouw: "geen", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Meet druk, temperatuur, debiet en niveau met sensoren. Vergelijk instrumenten en zoek meetfouten.", zoektekst: "Virtuele meetwerkplaats met dertien meetmodules: druk, temperatuur (Pt100, thermokoppel), debiet (Coriolis), niveau, kracht en massa, positie, encoders, trillingen, oscilloscoop, 4-20 mA-meetsignalen, meetonzekerheid en kalibratie, P&ID en meetkringen, analyse en optische afstand. Simuleer offset, drift, ruis en hysterese. Industriële meettechniek voor vmbo, mbo en hbo.",
+    plaatje: "img/industriele-meettechniek.jpg",
+    bestand: "techniek/industriele-meettechniek/"
   },
   {
     vak: "techniek", onderwerp: "automatisering",

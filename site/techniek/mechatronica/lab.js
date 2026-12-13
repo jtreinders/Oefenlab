@@ -232,9 +232,13 @@ function exercises(card, module, active, level, saved, save) {
         state.index++; draw(true);
       });
       next.hidden = !answer.correct;
+      // Eerste fout: alleen een aanwijzing. Vanaf de tweede fout: het goede antwoord met uitleg.
+      const response = () => answer.correct ? 'Goed. ' + q.feedback
+        : answer.tries < 2 ? 'Nog niet goed. Lees de vraag en de keuzes nog eens. Kies Hint als je vastloopt, en probeer opnieuw.'
+        : 'Nog niet goed. Het goede antwoord is: ' + q.correct + '. ' + q.feedback;
       if (answer.tries) {
         feedback.classList.add(answer.correct?'good':'bad');
-        feedback.textContent = answer.correct ? 'Goed. ' + q.feedback : 'Probeer opnieuw. ' + q.feedback;
+        feedback.textContent = response();
       }
       form.onsubmit = event => {
         event.preventDefault();
@@ -242,7 +246,7 @@ function exercises(card, module, active, level, saved, save) {
         answer.tries++;
         answer.correct = answer.selected === q.correct;
         feedback.className = 'fb ' + (answer.correct ? 'good' : 'bad');
-        feedback.textContent = (answer.correct ? 'Goed. ' : 'Probeer opnieuw. ') + q.feedback;
+        feedback.textContent = response();
         if (answer.correct) {
           field.disabled = true;
           check.disabled = true;
