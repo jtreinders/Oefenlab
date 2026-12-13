@@ -50,6 +50,266 @@
     "url": "leren/strategie/index.html"
   },
   {
+    "id": "luchtvaarttechnieklab-nieuw",
+    "publicatiedatum": "2026-12-13",
+    "vak": "techniek",
+    "type": "nieuw",
+    "titel": "Luchtvaarttechnieklab",
+    "omschrijving": "Onderzoek hoe vleugels lift maken en hoe vliegtuigen en helikopters bewegen.",
+    "onderdeel": "Vliegtuig en helikopter",
+    "url": "techniek/luchtvaarttechnieklab/"
+  },
+  {
+    "id": "scheepvaarttechnieklab-nieuw",
+    "publicatiedatum": "2026-12-13",
+    "vak": "techniek",
+    "type": "nieuw",
+    "titel": "Scheepvaarttechnieklab",
+    "omschrijving": "Belaad en stuur een schip. Onderzoek ballast, scheepsschroeven en rompvormen.",
+    "onderdeel": "Schepen: drijven en varen",
+    "url": "techniek/scheepvaarttechnieklab/"
+  },
+  {
+    "id": "spoorwegtechnieklab-nieuw",
+    "publicatiedatum": "2026-12-13",
+    "vak": "techniek",
+    "type": "nieuw",
+    "titel": "Spoorwegtechnieklab",
+    "omschrijving": "Kijk in een treinrem, laat een wissel bewegen en volg de stroom naar een tractiemotor.",
+    "onderdeel": "Trein en spoor",
+    "url": "techniek/spoorwegtechnieklab/"
+  },
+  {
+    "id": "fietstechnieklab-nieuw",
+    "publicatiedatum": "2026-12-13",
+    "vak": "techniek",
+    "type": "nieuw",
+    "titel": "Fietstechnieklab",
+    "omschrijving": "Schakel, rem en fiets over een heuvel. Bekijk acht proeven van binnen.",
+    "onderdeel": "Fiets",
+    "url": "techniek/fietstechnieklab/"
+  },
+  {
+    "id": "gebouwinstallatielab-nieuw",
+    "publicatiedatum": "2026-12-13",
+    "vak": "techniek",
+    "type": "nieuw",
+    "titel": "Gebouwinstallatielab",
+    "omschrijving": "Volg lucht, water en warmte door een woning. Meet CO₂, afvoer en warmteverlies.",
+    "onderdeel": "Ventilatie, riool en isolatie",
+    "url": "techniek/gebouwinstallatielab/"
+  },
+  {
+    "id": "elektrische-voertuigenlab-nieuw",
+    "publicatiedatum": "2026-12-13",
+    "vak": "techniek",
+    "type": "nieuw",
+    "titel": "Volg energie van accu tot wiel",
+    "omschrijving": "Kijk in de aandrijving van een elektrische auto. Bouw een accupakket en meet tijdens een virtuele rit hoeveel energie je gebruikt en terugwint.",
+    "onderdeel": "Elektrische auto",
+    "url": "techniek/elektrische-voertuigenlab/"
+  },
+  {
+    "id": "hijstechnieklab-nieuw",
+    "publicatiedatum": "2026-12-13",
+    "vak": "techniek",
+    "type": "nieuw",
+    "titel": "Verplaats een last in Hijstechnieklab",
+    "omschrijving": "Bedien een torenkraan, telescoopkraan, takel, lier of lift. Kijk hoe onderdelen bewegen en meet wat bereik, kabels en tegengewicht veranderen.",
+    "onderdeel": "Kranen, takels en liften",
+    "url": "techniek/hijstechnieklab/"
+  },
+  {
+    "id": "bouwtechnieklab-nieuw",
+    "publicatiedatum": "2026-12-13",
+    "vak": "techniek",
+    "type": "nieuw",
+    "titel": "Bouwtechnieklab",
+    "omschrijving": "Belast beton, funderingen en bruggen. Meet trek, druk, scheuren en doorbuiging.",
+    "onderdeel": "Beton, balken en bruggen",
+    "url": "techniek/bouwtechnieklab/"
+  },
+  {
+    "id": "vermogenselektronicalab-nieuw",
+    "publicatiedatum": "2026-12-13",
+    "vak": "techniek",
+    "type": "nieuw",
+    "titel": "Vermogenselektronicalab",
+    "omschrijving": "Schakel met diodes, PWM en converters. Volg stroompaden en meet met een oscilloscoop.",
+    "onderdeel": "Gelijkrichten, PWM en omvormers",
+    "url": "techniek/vermogenselektronicalab/"
+  },
+  {
+    "id": "duurzame-energielab-nieuw",
+    "publicatiedatum": "2026-12-13",
+    "vak": "techniek",
+    "type": "nieuw",
+    "titel": "Duurzame-energielab",
+    "omschrijving": "Meet zon, wind en waterstof en breng productie, opslag en verbruik in balans.",
+    "onderdeel": "Zonnepanelen, wind en waterstof",
+    "url": "techniek/duurzame-energielab/"
+  },
+  {
+    "id": "elektriciteitsnetlab-nieuw",
+    "publicatiedatum": "2026-12-13",
+    "vak": "natuurkunde",
+    "type": "nieuw",
+    "titel": "Elektriciteitsnetlab",
+    "omschrijving": "Volg elektriciteit van centrale tot wijk. Onderzoek hoogspanning, laadpalen en een volle wijkkabel.",
+    "onderdeel": "Stroomnet en transformator",
+    "url": "natuurkunde/elektriciteitsnetlab/"
+  },
+  {
+    "id": "autotechnieklab-nieuw",
+    "publicatiedatum": "2026-12-13",
+    "vak": "techniek",
+    "type": "nieuw",
+    "titel": "Onderzoek hoe een auto remt, stuurt en veert",
+    "omschrijving": "Kijk in bewegende remmen, stuurhulp en wielophanging. Vergelijk remmen met en zonder ABS en meet wat wegdek, grip en demping veranderen.",
+    "onderdeel": "Auto: remmen, sturen en veren",
+    "url": "techniek/autotechnieklab/"
+  },
+  {
+    "id": "installatietechnieklab-nieuw",
+    "publicatiedatum": "2026-12-13",
+    "vak": "techniek",
+    "type": "nieuw",
+    "titel": "Installatietechnieklab",
+    "omschrijving": "Kijk in een cv-ketel, warmtewisselaar, warmtenet, zonneboiler en airco.",
+    "onderdeel": "Verwarming en warm water",
+    "url": "techniek/installatietechnieklab/"
+  },
+  {
+    "id": "handelslab-nieuw",
+    "publicatiedatum": "2026-12-13",
+    "vak": "geschiedenis",
+    "type": "nieuw",
+    "titel": "Nieuw in Geschiedenis: Handelslab",
+    "omschrijving": "Volg historische handelsroutes en vergelijk goederenvervoer. Onderzoek ook koloniale macht, slavernij en de gevolgen voor verschillende groepen.",
+    "onderdeel": "Handelsroutes",
+    "url": "geschiedenis/handelslab/index.html"
+  },
+  {
+    "id": "industriele-revolutie-nieuw",
+    "publicatiedatum": "2026-12-13",
+    "vak": "geschiedenis",
+    "type": "nieuw",
+    "titel": "Nieuw in Geschiedenis: Industriële Revolutie",
+    "omschrijving": "Laat een industriestad groeien. Vergelijk wat woningen, machines, transport en toezicht doen met de stad en haar bewoners.",
+    "onderdeel": "Industriële revolutie",
+    "url": "geschiedenis/industriele-revolutie/index.html"
+  },
+  {
+    "id": "tijdreislab-nieuw",
+    "publicatiedatum": "2026-12-13",
+    "vak": "geschiedenis",
+    "type": "nieuw",
+    "titel": "Nieuw in Geschiedenis: Tijdreislab",
+    "omschrijving": "Kies een peiljaar en vergelijk grenzen op historische kaarten. Volg ook handelsroutes en lees wat er bij belangrijke plaatsen gebeurde.",
+    "onderdeel": "Grenzen door de tijd",
+    "url": "geschiedenis/tijdreislab/index.html"
+  },
+  {
+    "id": "waterbouwlab",
+    "publicatiedatum": "2026-12-13",
+    "vak": "aardrijkskunde",
+    "type": "nieuw",
+    "titel": "Schut een schip en beheer water",
+    "omschrijving": "Schut een schip, onderzoek water onder een dijk en houd een polder op peil. Volg afvalwater door een zuiveringsinstallatie.",
+    "onderdeel": "Sluizen, dijken en polders",
+    "url": "aardrijkskunde/waterbouwlab/index.html"
+  },
+  {
+    "id": "platentektonieklab",
+    "publicatiedatum": "2026-12-13",
+    "vak": "aardrijkskunde",
+    "type": "nieuw",
+    "titel": "Van wereldkaart tot aardbeving",
+    "omschrijving": "Kies een plek op de wereldkaart en volg de platen in een doorsnede. Onderzoek hoe aardbevingsgolven en tsunami’s zich verplaatsen.",
+    "onderdeel": "Platentektoniek en aardbevingen",
+    "url": "aardrijkskunde/platentektonieklab/index.html"
+  },
+  {
+    "id": "trainingslab",
+    "publicatiedatum": "2026-12-13",
+    "vak": "lichamelijke-opvoeding",
+    "type": "nieuw",
+    "titel": "Volg inspanning en herstel",
+    "omschrijving": "Verander de belasting van een fictieve sporter en volg wat er in het lesmodel gebeurt met energie, hartslag, herstel en vermoeidheid.",
+    "onderdeel": "Trainen en conditie",
+    "url": "biologie/trainingslab/index.html"
+  },
+  {
+    "id": "tactieklab",
+    "publicatiedatum": "2026-12-13",
+    "vak": "lichamelijke-opvoeding",
+    "type": "nieuw",
+    "titel": "Teken een aanval of verdediging",
+    "omschrijving": "Versleep spelers op het veld, teken hun routes en speel een opname terug. Onderzoek tien spelsituaties bij vijf teamsporten.",
+    "onderdeel": "Tactiek bij teamsporten",
+    "url": "natuurkunde/tactieklab/index.html"
+  },
+  {
+    "id": "bewegingsanalyselab",
+    "publicatiedatum": "2026-12-13",
+    "vak": "lichamelijke-opvoeding",
+    "type": "nieuw",
+    "titel": "Sportbewegingen onder de loep",
+    "omschrijving": "Vertraag vijf sportbewegingen en meet hoeken, krachten en bewegingstrajecten. Vergelijk in het practicum de afstand en snelheid van drie bewegingen.",
+    "onderdeel": "Sportbewegingen",
+    "url": "natuurkunde/bewegingsanalyselab/index.html"
+  },
+  {
+    "id": "procesindustrielab-nieuw",
+    "publicatiedatum": "2026-12-13",
+    "vak": "techniek",
+    "type": "nieuw",
+    "titel": "Nieuw: Procesindustrielab",
+    "omschrijving": "Kijk in reactoren, scheiders en een fabriek. Verander instellingen, meet materiaal- en warmtestromen en onderzoek storingen.",
+    "onderdeel": "Procestechniek",
+    "url": "techniek/procesindustrielab/"
+  },
+  {
+    "id": "scheikunde-inhoudelijke-verdieping",
+    "publicatiedatum": "2026-12-13",
+    "vak": "scheikunde",
+    "type": "verbeterd",
+    "titel": "Tien nieuwe onderzoeksproeven bij Scheikunde",
+    "omschrijving": "Vergelijk titratiecurven, onderzoek neerslag en herken stoffen met spectra. Oefen ook met aminozuren, polymeerketens, remming en Gibbsenergie.",
+    "onderdeel": "Scheikunde verdiepen",
+    "url": "scheikunde/verdieping/"
+  },
+  {
+    "id": "ademhaling-temperatuur-vwo",
+    "publicatiedatum": "2026-12-13",
+    "vak": "biologie",
+    "type": "verbeterd",
+    "titel": "Temperatuurregeling en vwo-verdieping bij Ademhaling",
+    "omschrijving": "Onderzoek hoe je lichaam op kou en warmte reageert. Volg bij de vwo-verdieping zuurstof van het longblaasje naar het bloed.",
+    "onderdeel": "Ademhaling",
+    "url": "biologie/ademhaling/ademhalingslab.html"
+  },
+  {
+    "id": "fotosyntheselab-nieuw",
+    "publicatiedatum": "2026-12-13",
+    "vak": "biologie",
+    "type": "nieuw",
+    "titel": "Ontdek wat fotosynthese beperkt",
+    "omschrijving": "Verander licht, CO₂ en temperatuur. Vergelijk de bruto en netto fotosynthese in een grafiek.",
+    "onderdeel": "Fotosynthese",
+    "url": "biologie/fotosynthese/fotosyntheselab.html"
+  },
+  {
+    "id": "osmoselab-nieuw",
+    "publicatiedatum": "2026-12-13",
+    "vak": "biologie",
+    "type": "nieuw",
+    "titel": "Onderzoek osmose in cellen",
+    "omschrijving": "Verander de concentratie buiten een cel. Volg het water en bekijk hoe een cel zwelt, krimpt of loskomt van de celwand.",
+    "onderdeel": "Osmose",
+    "url": "biologie/osmose/osmoselab.html"
+  },
+  {
     "id": "2026-12-reactiemechanismen-vwo",
     "publicatiedatum": "2026-12-08",
     "vak": "scheikunde",
