@@ -1,6 +1,11 @@
 import {mount,$,option,field,controls,button,head,tasks} from '../lab.js';
-import {map,palette,point,text,path,routeLine,legendDot,naturalEarth,clipToLand} from '../kaart.js';
+import {map,palette,point,text,path,routeLine,legendDot,clipToLand,projection} from '../kaart.js';
 import {snapshots,views,visiblePlaces} from './atlas.js';
+import {laagVoor,zichtbaar,tekenWater,tekenRivieren,historischeKust,kaartbronnen} from './ondergrond.js';
+import {camera,koppel} from './zoom.js';
+
+const cam = camera();
+let zoomStand = () => {};
 
 const sources = {
   'canon-limes':['Canon van Nederland · De Romeinse Limes','https://www.canonvannederland.nl/nl/romeinselimes'],
@@ -45,10 +50,13 @@ function restore(saved) {
 function paint(ctx,state,phase) {
   const {index,view,theme,compare,place} = state;
   const data = snapshots[index];
-  const project = map(ctx,views[view].bounds);
+  cam.volg(state);
+  const bounds = cam.bounds();
+  const laag = laagVoor(zichtbaar(ctx.canvas,bounds));
+  const project = map(ctx,bounds,{land:laag.land});
   if (theme === 'all' || theme === 'power') {
     ctx.save();
-    clipToLand(ctx,project);
+    clipToLand(ctx,project,laag.land);
     data.regions.forEach(([,outline,shade],i) => {
       const color = palette[shade ?? i];
       path(ctx,outline.map(project),{closed:true,color,fill:color+'40',width:3});
@@ -59,15 +67,19 @@ function paint(ctx,state,phase) {
     }
     ctx.restore();
   }
+  tekenWater(ctx,project,data.year,laag);
+  tekenRivieren(ctx,project,laag);
   if (theme === 'all' || theme === 'trade') routeLine(ctx,data.route.points.map(project),{phase});
   if (theme !== 'power') {
     const labels = [];
     for (const [name,lon,lat] of visiblePlaces(data,view)) {
       const [x,y] = project([lon,lat]);
+      if (x < -20 || y < -20 || x > ctx.canvas.width+20 || y > ctx.canvas.height+20) continue;
+      const onderTekst = y > ctx.canvas.height-46 && x < 330;
       const selected = name === place;
       point(ctx,[x,y],selected?8:5,selected?'#823d19':'#263950');
       if (view === 'wereld' && !selected) continue;
-      if (labels.some(([lx,ly])=>Math.abs(lx-x)<135&&Math.abs(ly-y)<24) && !selected) continue;
+      if ((onderTekst || labels.some(([lx,ly])=>Math.abs(lx-x)<135&&Math.abs(ly-y)<24)) && !selected) continue;
       labels.push([x,y]);
       const align = x > ctx.canvas.width*.71 ? 'right' : 'left';
       text(ctx,name,x+(align==='left'?12:-12),y<36?y+26:y-10,{align,size:22});
@@ -75,6 +87,7 @@ function paint(ctx,state,phase) {
   }
   text(ctx,`${data.year}   ·   ${views[view].label}`,19,31,{size:25});
   text(ctx,'Schematische kaart',19,ctx.canvas.height-16,{size:20});
+  zoomStand();
 }
 
 function caption(state) {
@@ -86,6 +99,8 @@ function caption(state) {
   const parts = [data.period+'.'];
   if (power) parts.push(`Getoonde gebieden: ${data.regions.map(([name])=>name).join(', ')}.`);
   if (power && compare!==-1 && index!==compare) parts.push(`De streeplijnen tonen ${snapshots[compare].year}: ${snapshots[compare].regions.map(r=>r[0]).join(', ')}.`);
+  const kust = historischeKust(data.year);
+  if (kust.length && view !== 'wereld') parts.push(`Het water toont de kust van toen, bijvoorbeeld: ${kust.slice(0,2).join(' en ')}.`);
   if (trade) parts.push(`${data.route.name}. ${data.route.context}`);
   if (event && theme !== 'power') parts.push(`${event[0]}. ${event[3]}`);
   const markers = [
@@ -170,7 +185,8 @@ function bind(panel,api) {
     const rect = api.canvas.getBoundingClientRect();
     const x = (event.clientX-rect.left)/rect.width*api.canvas.width;
     const y = (event.clientY-rect.top)/rect.height*api.canvas.height;
-    const project = map(api.ctx,views[state.view].bounds);
+    cam.volg(state);
+    const project = projection(api.canvas,cam.bounds());
     const target = visiblePlaces(snapshots[state.index],state.view).map(([name,lon,lat])=>{
       const [px,py] = project([lon,lat]);
       return [name,Math.hypot(x-px,y-py)];
@@ -208,10 +224,11 @@ practice[2].alternate = {label:'Bekijk alleen 1648',state:at(2,'lage','power')};
 practice[3].alternate = {label:'Bekijk de route vanuit Europa',state:at(2,'europa','trade',-1,'Amsterdam')};
 
 $('#bronnen').innerHTML = `<p>Leerdoelen: perioden ordenen, twee kaarten vergelijken, verklaren wat schaal en bronkeuze veranderen. Vmbo leest kaart en legenda. Havo/vwo onderzoekt gezag, causaliteit en bronbeperkingen.</p>
-<p><strong>Kaartmodel.</strong> De jaartallen zijn peiljaren. De kaart tekent slechts geselecteerde machtsgebieden met eigen, grove contouren. Een oningekleurd gebied had ook bestuur en geschiedenis. De kustlijn op de ondergrond is modern. Rivieren, enclaves, rechtsvormen en lokale machtsverhoudingen zijn beperkt weergegeven. De routes geven verbindingen aan. Ze geven geen reislogboeken of gemeten volumes. Historische inhoud is samengevat in eigen woorden.</p>
-<p>${sourceLink(naturalEarth)}</p><ul>${Object.values(sources).map(source=>`<li>${sourceLink(source)}</li>`).join('')}</ul>`;
+<p><strong>Kaartmodel.</strong> De jaartallen zijn peiljaren. De kaart tekent slechts geselecteerde machtsgebieden. Een oningekleurd gebied had ook bestuur en geschiedenis. Grenzen van 1815, 1923 en 1993 volgen grotendeels de moderne landsgrenzen; de oudere grenzen zijn een benadering in eigen intekening (zie hieronder). Enclaves, rechtsvormen en lokale machtsverhoudingen zijn beperkt weergegeven. De routes geven verbindingen aan. Ze geven geen reislogboeken of gemeten volumes. Historische inhoud is samengevat in eigen woorden.</p>
+${kaartbronnen}<ul>${Object.values(sources).map(source=>`<li>${sourceLink(source)}</li>`).join('')}</ul>`;
 
 mount({
   restore,paint,caption,explore,sync,bind,lessons,tasks:practice,
+  attach(api) { zoomStand = koppel(api,cam); },
   reference:'<section class="card"><h2>Zo vergelijk je kaarten</h2><ol class="onderzoekspad"><li>Kies hetzelfde gebied en dezelfde schaal.</li><li>Zoek de datum en lees de legenda.</li><li>Beschrijf de verandering en gebruik een bron om haar te verklaren.</li></ol></section>'
 });

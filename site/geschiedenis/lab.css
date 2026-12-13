@@ -66,3 +66,11 @@ body[data-vak="geschiedenis"] { --vak:#7a4c24; --vak-soft:#f5e9d8; }
 #city-facts .fact-passed summary { font-weight:700; color:var(--vak); }
 .vbar:not(:has(> :not([hidden]))) { display:none; }
 .city-toolbar .veld { flex:1 1 190px; }
+/* Zoomen op de kaart (Grenzen door de tijd) */
+.kaartzoom { display:flex; flex-wrap:wrap; align-items:center; gap:6px; width:100%; }
+.kaartzoom .btn { min-width:44px; }
+.kaartzoom-stand { flex:1 1 auto; color:var(--muted); font-variant-numeric:tabular-nums; }
+.kaartzoom > .info > summary { min-width:44px; min-height:44px; }
+.kaartzoom > .info[open] { flex-basis:100%; }
+#beeld[tabindex] { cursor:grab; }
+#beeld[tabindex]:active { cursor:grabbing; }
