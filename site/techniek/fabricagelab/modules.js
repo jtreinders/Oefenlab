@@ -2,6 +2,7 @@ import {les, choice as k, range as s, metric as m} from '../productietechniek/le
 import * as model from './model.js';
 import * as beeld from './beeld.js';
 import {vragen} from './vragen.js';
+import {oefenvragen} from './oefenvragen.js';
 
 const definitie = [
   {id:'spuitgieten',title:'Spuitgieten',summary:'Volg granulaat door de verwarmde cilinder tot een uitgeworpen product.',
@@ -86,3 +87,5 @@ const definitie = [
 ];
 
 export const modules=definitie.map(item=>les(item,vragen[item.id]));
+// Oefenen op het model (zie ../oefenen/LEESMIJ.md).
+modules.forEach(module=>{module.oefenen=oefenvragen[module.id];});

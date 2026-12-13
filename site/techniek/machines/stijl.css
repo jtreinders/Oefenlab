@@ -68,7 +68,6 @@
   .machine-row .btn {font-size:.92rem}
   .machine-visual svg text {font-size:17px}
 }
-body[data-vak="techniek"][data-lab] {--vak:#475569;--vak-soft:#e8eef4}
 .machine-question input[inputmode] {min-height:44px;padding:4px 10px;border:1px solid #879cab;border-radius:7px;width:100%}
 .machine-snapshot {display:none;margin:0;padding:4px 10px;background:#fff;color:var(--ink);font-size:.82rem;font-weight:700}
 @media (max-width:880px) {
