@@ -84,7 +84,7 @@ export function polderFlows(p) {
 }
 
 export function newPolder() {
-  return { level: -1.65, pumping: false, hours: 0, drained: 0 };
+  return { level: -6.05, pumping: false, hours: 0, drained: 0 };
 }
 
 // Split a time step at the switch levels so the result does not depend on frame rate.
