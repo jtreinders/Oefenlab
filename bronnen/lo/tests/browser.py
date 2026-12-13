@@ -11,7 +11,6 @@ DEST.mkdir(parents=True, exist_ok=True)
 LABS = {
     'beweging': ('natuurkunde/bewegingsanalyselab/', ['lopen','springen','werpen','kracht','balans','practicum']),
     'tactiek': ('natuurkunde/tactieklab/', ['voetbal','basketbal','volleybal','hockey','handbal']),
-    'training': ('biologie/trainingslab/', ['energiesystemen','hartslag','belasting','interval','adaptatie']),
 }
 
 
@@ -190,53 +189,7 @@ def tactics(page, width):
     press(page, 'Stoppen')
 
 
-def training(page, width):
-    open_lab(page,'training')
-    expect(page.get_by_role('link', name='← Terug naar Lichamelijke opvoeding')).to_be_visible()
-    assert page.locator('#meetwaarden dt').count() == 3
-    page.get_by_role('slider',name='Meetmoment').press('End')
-    assert measured(page,'Aeroob') != '9%'
-    choose(page,'hartslag')
-    press(page,'Bewaar als referentie')
-    page.get_by_label('Fictieve sporter').select_option('sam')
-    assert measured(page,'Sporter') == 'Sam'
-    assert measured(page,'Referentie · Hartslag') == '65 bpm'
-    choose(page,'belasting')
-    base = measured(page,'Week totaal')
-    peak = measured(page,'Hoogste restbelasting')
-    page.get_by_label('Verdeling').select_option('cluster')
-    assert measured(page,'Week totaal') == base
-    assert measured(page,'Hoogste restbelasting') != peak
-    choose(page,'interval')
-    measure_at(page,'#beeld input',35)
-    assert measured(page,'Fase') == 'Herstel'
-    assert measured(page,'Geleverd') == '0 W'
-    page.get_by_label('Herstelvorm').select_option('true')
-    assert measured(page,'Geleverd') != '0 W'
-    screenshot(page,f'trainingslab-{width}', tile=width == 1280)
-    choose(page,'adaptatie')
-    page.get_by_role('slider',name='Meetmoment').press('End')
-    expect(page.locator('#meetwaarden')).to_contain_text('Netto-index')
-    press(page,'Oefenen')
-    page.get_by_role('button',name='Start Trainingsadaptatie',exact=True).press('Enter')
-    page.get_by_role('radio',name='100 + aanpassing + vermoeidheid',exact=True).press('Space')
-    press(page,'Controleer')
-    expect(page.locator('#vraagfb')).to_contain_text('Probeer opnieuw')
-    press(page,'Vrij proberen')
-    assert measured(page,'Doel') == 'Kracht'
-    press(page,'Oefenen')
-    expect(page.locator('#vraagfb')).to_contain_text('Probeer opnieuw')
-    answers = ['100 + aanpassing − vermoeidheid','De index komt tijdelijk boven 100','Vermoeidheid',
-               'Bijdragen van beide prikkels kunnen overlappen','De gekozen modelparameters verschillen',
-               'Wat de gekozen aannames doen met een fictieve herstelcurve']
-    for index, answer in enumerate(answers):
-        page.get_by_role('radio',name=answer,exact=True).press('Space')
-        press(page,'Controleer')
-        expect(page.locator('#vraagfb')).to_contain_text('Goed.')
-        press(page,'Bekijk je resultaat' if index==5 else 'Volgende vraag →')
-    expect(page.locator('#oefen')).to_contain_text('5 van 6 foutloos')
-    page.reload()
-    expect(page.locator('#oefen')).to_contain_text('Beste ronde: 5 van 6 foutloos')
+# Trainen en conditie heeft sinds de ombouw een eigen route: zie trainen_browser.py.
 
 
 def run():
@@ -252,7 +205,7 @@ def run():
             page.on('console', lambda message: errors.append(message.text) if message.type=='error' else None)
             page.on('response', lambda response: errors.append(f'{response.status} · {response.url}') if response.status >= 400 else None)
             page.on('request', lambda request: errors.append(f'Extern verzoek · {request.url}') if not request.url.startswith(BASE + '/') else None)
-            for lab, exercise in [('beweging',motion),('tactiek',tactics),('training',training)]:
+            for lab, exercise in [('beweging',motion),('tactiek',tactics)]:
                 if width != 320:
                     exercise(page,width)
                 for module in LABS[lab][1]:
@@ -276,11 +229,6 @@ def run():
                 print(f'Chromium {width} px · {lab} geslaagd',flush=True)
             assert not errors, errors
             context.close()
-        blocking = browser.new_page()
-        blocking.add_init_script("Object.defineProperty(window, 'localStorage', { get(){ throw Error('opslag geblokkeerd') } });")
-        open_lab(blocking,'training')
-        expect(blocking.locator('#meetwaarden')).to_contain_text('ATP-CP')
-        print('Geblokkeerde lokale opslag · geslaagd')
 
 
 if __name__ == '__main__':
