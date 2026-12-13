@@ -8,6 +8,7 @@
    ===================================================================== */
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {bijTikOpBeeld} from './aanwijzer.mjs';
 import {maakMarkering} from './markering.js';
 
 const RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -245,10 +246,7 @@ export async function maakSterren(houder, opties = {}) {
   controls.addEventListener('start', () => { T.afstDoel = null; vlucht = null; });
 
   /* klikken: dichtstbijzijnde zichtbare ster op het scherm */
-  let neer = null;
-  canvas.addEventListener('pointerdown', e => { neer = [e.clientX, e.clientY]; });
-  canvas.addEventListener('pointerup', e => {
-    if (!neer || Math.hypot(e.clientX - neer[0], e.clientY - neer[1]) > 5) return;
+  bijTikOpBeeld(canvas, e => {
     const r = canvas.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top;
     let best = null, bd = 16;
     for (const s of S0) { if (!zicht[s.i]) continue; plek(s.i, v).project(camera); if (v.z > 1) continue;
@@ -267,7 +265,7 @@ export async function maakSterren(houder, opties = {}) {
     get tijd() { return T.tijd; },
     beginbeeld, info, vanafZon, telling,
     lijst: [...VOY.map(x => ({i: x.id, naam: x.naam, d: 0, ver: false})), ...S0.filter(s => s.naam).map(s => ({i: s.i, naam: s.naam, d: s.d, ver: s.ver}))],
-    zoom(f) { T.afstDoel = null; const off = camera.position.clone().sub(controls.target); camera.position.copy(controls.target).add(off.multiplyScalar(f)); },
+    zoom(f) { vlucht = null; T.afstDoel = null; const off = camera.position.clone().sub(controls.target); camera.position.copy(controls.target).add(off.multiplyScalar(f)); },
     zetNamen(a) { T.namen = a; }, zetRingen(a) { T.ringen = a; zichtbaarheid(); }, zetLijnen(a) { T.lijnen = a; zichtbaarheid(); },
     zetVer(a) { T.ver = a; zichtbaarheid(); if (a && T.focus === null) vlieg(BEGIN.t.clone(), new THREE.Vector3(0, 900, 1700)); },
     zetOog(a) { T.oog = a; zichtbaarheid(); },

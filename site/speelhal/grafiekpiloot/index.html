@@ -78,12 +78,22 @@
     <div class="paneel">
       <h1 id="menuTitel">GRAFIEKPILOOT</h1>
       <p>Je vliegroute <b>is</b> je grafiek. Stel de getallen in de formule in zodat de grafiek door alle poorten gaat. Druk dan op VLIEG.</p>
-      <p>Hoe sneller je de goede formule vindt, hoe meer punten. Mis je een poort, dan kost dat een leven.</p>
+      <p>Hoe sneller je de goede formule vindt, hoe meer punten. Mis je een poort, dan kost dat een leven. Voor je vliegt, voorspel je of het lukt.</p>
       <div class="rij" role="group" aria-label="Kies een wereld" id="levelknoppen"></div>
+      <div class="rij"><button class="keuze" id="rustig" aria-pressed="false">Rustig: zonder tijdslimiet (max. 1 ster)</button></div>
       <div class="rij"><button class="groot" id="start">START ▶</button></div>
       <p class="klein">← →: kies een getal · ↑ ↓: maak het groter of kleiner · Enter: vlieg · P: pauze. Op een tablet: de knoppen onder het veld.</p>
       <table class="records" id="records" aria-label="Records op dit apparaat"></table>
       <div class="rij"><a class="knop" href="../">← Terug naar de speelhal</a></div>
+    </div>
+  </section>
+
+  <section class="scherm" id="voorspel" hidden aria-labelledby="voorspelTitel">
+    <div class="paneel">
+      <h2 id="voorspelTitel">VOORSPEL EERST</h2>
+      <p>Kijk naar je formule en de poorten. Gaat jouw grafiek door <b>alle</b> poorten?</p>
+      <p class="klein">Klopt je voorspelling, dan krijg je 100 punten extra.</p>
+      <div class="rij"><button class="groot" id="voorspelJa">JA, ER DOORHEEN</button><button class="groot" id="voorspelNee">NEE, IK MIS ER EEN</button></div>
     </div>
   </section>
 
@@ -133,6 +143,7 @@
 <p class="sr" id="melding" aria-live="polite"></p>
 
 <script src="../speelhal.js"></script>
+<script src="../mooi.js"></script>
 <script src="vragen.js"></script>
 <script src="spel.js"></script>
 </body>

@@ -52,6 +52,7 @@ VAKNAAM = {'wiskunde': 'Wiskunde', 'natuurkunde': 'Natuurkunde', 'scheikunde': '
            'biologie': 'Biologie', 'aardrijkskunde': 'Aardrijkskunde', 'engels': 'Engels',
            'nederlands': 'Nederlands', 'frans': 'Frans', 'duits': 'Duits',
            'maatschappijleer': 'Maatschappijleer', 'rekenen': 'Rekenen', 'techniek': 'Techniek',
+           'geschiedenis': 'Geschiedenis', 'lichamelijke-opvoeding': 'Lichamelijke opvoeding',
            'hoger-onderwijs': 'Hoger onderwijs'}
 
 LADER = r"""

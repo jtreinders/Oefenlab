@@ -1,5 +1,6 @@
 /* Doorgeslikt — verborgen arcadespel in de Speelhal van Oefenlab.
-   Jij bent een hap voedsel (koolhydraat K, eiwit E, vet V en een vezel) en reist door het spijsverteringskanaal.
+   Stand 'hap': jij bent een hap voedsel (koolhydraat K, eiwit E, vet V en een vezel) en reist door het spijsverteringskanaal.
+   Stand 'stelsel': jij bent de spijsvertering en zet op de goede plek het goede middel in.
    Alleen localStorage (prefix doorgeslikt_ en via speelhal.js). Niets naar een server. */
 (function () {
   'use strict';
@@ -15,11 +16,13 @@
 
   /* ---------- instellingen ---------- */
   const OPSLAG = 'doorgeslikt_instellingen';
-  const inst = Object.assign({ stand: 'normaal', niveau: 'eenvoudig', look: 'modern' }, SH.lees(OPSLAG, {}));
+  const inst = Object.assign({ stand: 'normaal', niveau: 'eenvoudig', look: 'modern', modus: 'hap' }, SH.lees(OPSLAG, {}));
   const retro = () => inst.look === 'retro';
   const F = (px, dik) => retro() ? Math.round(px * 0.8) + 'px "Press Start 2P", monospace' : (dik === false ? '' : '700 ') + (px + 3) + 'px "Atkinson Hyperlegible", sans-serif';
   const hash = n => { const x = Math.sin(n * 127.1) * 43758.5453; return x - Math.floor(x); };
   const bewaarInst = () => SH.bewaar(OPSLAG, inst);
+  const stelsel = () => !!S && S.modus === 'stelsel';
+  const recordSleutel = () => inst.modus === 'stelsel' ? 'doorgeslikt_stelsel' : 'doorgeslikt';
 
   /* ---------- zones: begin- en eindpunten ---------- */
   let pos = 0;
@@ -56,11 +59,12 @@
       p: { x: 200, y: MID, r: 26, hp: { K: st.hp, E: st.hp, V: st.hp }, max: st.hp, schild: [], emul: false,
            onkw: 0, slijm: 0, droog: 0, stoot: 0, flits: 0 },
       ent: [], bits: [], tekst: [], opgenomen: { bloed: 0, lymfe: 0 }, timers: {},
-      banner: null, herkansing: false, gal: 0, verloren: [], schudden: 0
+      banner: null, herkansing: false, gal: 0, verloren: [], schudden: 0, modus: inst.modus === 'stelsel' ? 'stelsel' : 'hap'
     };
     // Voor de docent: ?start=maag begint bij dat orgaan (handig om in de les één deel te laten zien).
     const startZone = ZONES.findIndex(z => z.id === new URLSearchParams(location.search).get('start'));
     if (startZone > 0) { S.cam = ZONES[startZone].begin - 200; S.oefenstart = true; }
+    if (S.modus === 'stelsel') { if (startZone > 0) S.cam = ZONES[startZone].begin - W / 2; nieuwStelsel(); return; }
     // Tanden staan op vaste plekken in de mond.
     const mond = ZONES[0];
     for (let x = mond.begin + 700; x < mond.eind - 300; x += 620)
@@ -144,6 +148,7 @@
 
   /* ---------- update ---------- */
   function update(dt) {
+    if (S.modus === 'stelsel') return updateStelsel(dt);
     const p = S.p;
     S.t += dt;
     const zi = zoneVan(S.cam + p.x), z = ZONES[zi];
@@ -282,10 +287,11 @@
     const z = ZONES[i], tekst = z.weetje[inst.niveau === 'havo' ? 'havo' : 'eenvoudig'];
     S.banner = { naam: z.naam, t: 2.5 };
     const el = $('info');
-    el.innerHTML = '<b>' + z.naam.toUpperCase() + '</b>' + tekst + '<span class="tip">▶ ' + z.tip + '</span>';
+    const tip = stelsel() ? z.opdracht : z.tip;
+    el.innerHTML = '<b>' + z.naam.toUpperCase() + '</b>' + tekst + '<span class="tip">▶ ' + tip + '</span>';
     pas(); el.classList.remove('weg'); clearTimeout(nieuweZone.klok); nieuweZone.klok = setTimeout(() => el.classList.add('weg'), 7000);
     if (z.id === 'maag') S.ent.forEach(e => { if (e.enz === 'amylase') e.dood = true; });
-    meld(z.naam + '. ' + tekst + ' ' + z.tip);
+    meld(z.naam + '. ' + tekst + ' ' + tip);
   }
 
   /* ---------- tekenen ----------
@@ -294,7 +300,7 @@
   function teken() {
     const r = retro(), sch = r ? 0.4 : 1;
     let dx = 0, dy = 0; if (S.schudden > 0) { dx = rnd(-4, 4); dy = rnd(-4, 4); }
-    const zi = zoneVan(S.cam + W / 2);
+    const zi = zoneVan(S.cam + (stelsel() ? W / 2 : S.p.x));
     g = r ? LG : HOOFD;
     g.setTransform(sch, 0, 0, sch, dx * sch, dy * sch);
     tekenWereld(r);
@@ -310,7 +316,7 @@
     tekenLabels(r);
     g.setTransform(1, 0, 0, 1, 0, 0);
     if (S.p.flits > 0) { g.fillStyle = 'rgba(255,60,60,' + (S.p.flits * 0.5) + ')'; g.fillRect(0, 0, W, H); }
-    tekenBalk(zi);
+    if (stelsel()) tekenBalkStelsel(zi); else tekenBalk(zi);
     if (S.banner) tekenBanner();
   }
 
@@ -375,7 +381,7 @@
       else if (k.deel === 'E') { g.beginPath(); g.arc(k.x, k.y, 4, 0, 7); g.fill(); }
       else g.fillRect(k.x - 6, k.y - 1.5, 12, 3);
     }
-    tekenSpeler(r);
+    if (stelsel()) tekenBrokken(r); else tekenSpeler(r);
   }
 
   /* Alle tekst scherp op het grote doek. */
@@ -390,7 +396,9 @@
     }
     const p = S.p, hoek = { K: -Math.PI / 2, E: Math.PI * 5 / 6, V: Math.PI / 6 };
     g.font = r ? '9px "Press Start 2P", monospace' : '700 12px "Atkinson Hyperlegible", sans-serif';
-    DELEN.forEach(d => { if (p.hp[d] <= 0) return; g.fillStyle = '#12040a'; g.fillText(d, p.x + Math.cos(hoek[d]) * 19, p.y + Math.sin(hoek[d]) * 19 + 4); });
+    if (stelsel()) tekenBrokLabels(r);
+    else DELEN.forEach(d => { if (p.hp[d] <= 0) return; g.fillStyle = '#12040a'; g.fillText(d, p.x + Math.cos(hoek[d]) * 19, p.y + Math.sin(hoek[d]) * 19 + 4); });
+    g.textAlign = 'center';
     g.font = r ? '11px "Press Start 2P", monospace' : '700 16px "Atkinson Hyperlegible", sans-serif';
     for (const t of S.tekst) {
       g.globalAlpha = Math.min(1, t.t); const x = Math.min(W - 170, Math.max(170, t.x));
@@ -508,12 +516,23 @@
     document.querySelectorAll('[data-stand]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.stand === inst.stand)));
     document.querySelectorAll('[data-niveau]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.niveau === inst.niveau)));
     document.querySelectorAll('[data-look]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.look === inst.look)));
-    const r = SH.ranglijst('doorgeslikt');
+    document.querySelectorAll('[data-modus]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.modus === inst.modus)));
+    document.querySelectorAll('[data-uitleg]').forEach(el => { el.hidden = el.dataset.uitleg !== inst.modus; });
+    const r = SH.ranglijst(recordSleutel());
     $('records').innerHTML = r.length ? '<caption class="klein">Records op dit apparaat</caption>' +
       r.slice(0, 5).map((x, i) => `<tr><td>${i + 1}.</td><td>${x.naam}</td><td>${x.score}</td></tr>`).join('') : '';
   }
 
-  function start() { SH.groot(); $('info').innerHTML = ''; nieuwSpel(); toon('spel'); }
+  function start() {
+    SH.groot(); $('info').innerHTML = ''; nieuwSpel();
+    const st = stelsel();
+    document.querySelectorAll('.schild').forEach(b => { b.hidden = st; });
+    document.querySelectorAll('.middel').forEach(b => { b.hidden = !st; });
+    c.setAttribute('aria-label', st
+      ? 'Doorgeslikt, jij bent de spijsvertering. Speelveld. Pijltjes kiezen een andere hap. 1 kauwen, 2 speeksel, 3 maagsap, 4 gal, 5 alvleessap. P is pauze.'
+      : 'Doorgeslikt. Speelveld. Pijltjes of WASD om te bewegen. 1, 2 en 3 zetten de schilden voor koolhydraat, eiwit en vet aan of uit. P is pauze.');
+    pas(); toon('spel');
+  }
   function pauze() { if (fase === 'spel') toon('pauze'); else if (fase === 'pauze') toon('spel'); }
 
   function gameOver() {
@@ -562,7 +581,7 @@
     if (S.oefenstart) $('eindOpname').textContent += ' Je begon halverwege: deze score telt niet mee voor records.';
     const sb = SH.lees('doorgeslikt_sterren', 0);
     if (!S.oefenstart && sterren > sb) SH.bewaar('doorgeslikt_sterren', sterren);
-    $('eindRecord').hidden = S.oefenstart || !SH.isRecord('doorgeslikt', score);
+    $('eindRecord').hidden = S.oefenstart || !SH.isRecord(recordSleutel(), score);
     $('bewaar').disabled = false; $('letters').value = '';
     S.eindScore = score;
     toon('eind');
@@ -594,12 +613,316 @@
     <text x="160" y="32" text-anchor="middle" font-family="'Press Start 2P', monospace" font-size="26" fill="#ffe14d" stroke="#ff4fd8" stroke-width="1">FINISH</text>
   </svg>`;
 
+
+  /* ================= Stand 2: Jij bent de spijsvertering =================
+     Happen (brokken) met K, E en V trekken mee door het kanaal. De speler kiest een hap en zet een middel in.
+     Elke hap zit in zijn eigen orgaan (op zijn eigen plek in beeld): rechts gaat eerder de volgende zone in. */
+  const MIDDELEN = D.middelen;
+  const havo = () => inst.niveau === 'havo';
+  const NAAR = { K: 'glucose', E: 'aminozuren', V: 'vetzuren en glycerol' };
+
+  function nieuwStelsel() {
+    S.brokken = []; S.kies = -1; S.wacht = 0.4; S.teMaken = S.st.brokken; S.koel = 0;
+    S.totaal = 0; S.opg = 0; S.onverteerd = 0; S.uitleg = null; S.fouten = 0; S.bactDood = 0; S.bactLeeft = 0;
+    S.p.x = W / 2;
+    if (S.oefenstart) while (S.teMaken > 0) maakBrok(true);
+  }
+
+  function maakBrok(direct) {
+    const n = S.st.brokken, i = n - S.teMaken; S.teMaken--;
+    const v = pak(D.voedsel), plek = W - 150 - (n > 1 ? i * (W - 300) / (n - 1) : 0);
+    const b = {
+      naam: v.naam, vezel: !!v.vezel, hoev: { K: v.K, E: v.E, V: v.V }, st: { K: 0, E: 0, V: 0 }, alv: {},
+      emul: false, fijn: false, bact: Math.random() < 0.35, gehad: {}, rest: 0,
+      x: direct ? plek : -40, doelX: plek, off: (i % 2 ? 0.45 : -0.45) + rnd(-0.15, 0.15), t: rnd(0, 6),
+      zone: -1, opnTimer: 0.3, droog: 0, uit: false, groot: false
+    };
+    S.totaal += v.K + v.E + v.V;
+    S.brokken.push(b);
+    if (S.kies < 0) S.kies = 0;
+  }
+
+  function brokY(b) { const bb = buis(S.cam + b.x, S.t); return bb.m + b.off * Math.max(10, bb.w - 36); }
+  const kiesbaar = () => S.brokken.filter(b => !b.uit && b.x > 0);
+  function gekozen() {
+    let b = S.brokken[S.kies];
+    if (!b || b.uit || b.x <= 0) {
+      const k = kiesbaar(); if (!k.length) return null;
+      b = k.reduce((a, c) => c.x > a.x ? c : a); S.kies = S.brokken.indexOf(b);   // de meest rechtse is het meest dringend
+    }
+    return b;
+  }
+  function kiesVolgende(richting) {
+    const k = kiesbaar().sort((a, c) => a.x - c.x); if (!k.length) return;
+    const nu = gekozen(), i = k.indexOf(nu);
+    S.kies = S.brokken.indexOf(k[(i + richting + k.length) % k.length]);
+  }
+  function kiesBij(x, y) {
+    let best = null, afst = 70;
+    for (const b of kiesbaar()) { const d = Math.hypot(b.x - x, brokY(b) - y); if (d < afst) { afst = d; best = b; } }
+    if (best) S.kies = S.brokken.indexOf(best);
+    return !!best;
+  }
+
+  /* Waarom werkt dit middel hier niet? null = het werkt wel. */
+  function waaromNiet(m, z, b) {
+    const H = havo();
+    if (m.id === 'kauwen') {
+      if (z.id !== 'mond') return 'Kauwen kan alleen in de mond. Daar zitten je tanden.';
+      if (b.fijn) return 'Deze hap is al fijngekauwd.';
+      return null;
+    }
+    if (z.id !== m.plek) {
+      if (m.id === 'speeksel') return z.id === 'maag'
+        ? (H ? 'Amylase uit speeksel werkt niet in de zure maag. Speeksel hoort bij de mond.' : 'Het enzym uit speeksel werkt niet in de zure maag. Speeksel hoort bij de mond.')
+        : 'Speeksel maak je in de mond. Hier komt geen speeksel.';
+      if (m.id === 'maagsap') return (H ? 'Pepsine en zoutzuur maak je' : 'Maagsap maak je') + ' alleen in de maag.';
+      if (m.id === 'gal') return 'Gal komt pas in de twaalfvingerige darm. Het komt uit de galblaas.';
+      return 'Alvleessap komt pas in de twaalfvingerige darm. Het komt uit de alvleesklier.';
+    }
+    if (m.id === 'speeksel') {
+      if (!b.hoev.K) return (H ? 'Amylase breekt zetmeel af.' : 'Speeksel breekt zetmeel af.') + ' In ' + b.naam + ' zit geen zetmeel.';
+      if (!b.fijn) return 'Eerst kauwen (1)! Dan komt het speeksel overal bij.';
+      if (b.gehad.speeksel) return 'Deze hap heeft al speeksel gehad.';
+    }
+    if (m.id === 'maagsap') {
+      if (b.gehad.maagsap) return 'Deze hap heeft al maagsap gehad.';
+      if (!b.hoev.E && !b.bact) return (H ? 'Pepsine' : 'Het enzym in maagsap') + ' werkt op eiwit, niet op ' + (b.hoev.V ? 'vet' : 'zetmeel') + '. In ' + b.naam + ' zit geen eiwit.';
+    }
+    if (m.id === 'gal') {
+      if (!b.hoev.V) return 'Gal werkt alleen op vet. In ' + b.naam + ' zit geen vet.';
+      if (b.emul) return 'Het vet van deze hap is al in kleine druppeltjes.';
+    }
+    if (m.id === 'alvleessap') {
+      const nog = DELEN.filter(d => b.hoev[d] > 0 && !b.alv[d]);
+      if (!nog.length) return 'Deze hap heeft al alvleessap gehad.';
+      if (nog.length === 1 && nog[0] === 'V' && !b.emul)
+        return (H ? 'Lipase' : 'Het vet-enzym') + ' kan niet bij de grote vetdruppels. Geef eerst gal (4).';
+    }
+    return null;
+  }
+
+  function zetIn(i) {
+    if (!S || fase !== 'spel' || S.modus !== 'stelsel') return;
+    const m = MIDDELEN[i], b = gekozen(); if (!m || !b) return;
+    if (S.koel > 0) return; S.koel = 0.18;
+    const z = ZONES[zoneVan(S.cam + b.x)], y = brokY(b);
+    const fout = waaromNiet(m, z, b);
+    if (fout) { S.combo = 0; S.fouten++; S.uitleg = { tekst: '✗ ' + m.naam + ': ' + fout, kleur: '#ff9a9a', t: 4 }; zweef('✗', b.x, y - 44, '#ff8a8a'); meld(fout); return; }
+    const H = havo(); let tekst = '';
+    if (m.id === 'kauwen') { b.fijn = true; tekst = 'Kauwen maakt de hap klein: mechanische vertering. Nu kan speeksel er beter bij.'; zweef('fijngekauwd', b.x, y - 44, '#f6f1e4'); }
+    else if (m.id === 'speeksel') { b.gehad.speeksel = true; b.st.K = 1; tekst = H ? 'Amylase breekt zetmeel af tot kleinere suikers.' : 'Speeksel breekt zetmeel af tot kleinere stukjes.'; zweef('K half', b.x, y - 44, D.delen.K.kleur); }
+    else if (m.id === 'maagsap') {
+      b.gehad.maagsap = true; const delen = [];
+      if (b.hoev.E) { b.st.E = 1; delen.push(H ? 'Pepsine breekt eiwit af tot kleinere stukken.' : 'Het enzym breekt eiwit af tot kleinere stukken.'); zweef('E half', b.x, y - 44, D.delen.E.kleur); }
+      if (b.bact) { b.bact = false; S.bactDood++; delen.push('Het zoutzuur doodt de bacterie.'); zweef('bacterie dood', b.x, y - 64, '#b5e655'); }
+      tekst = delen.join(' ');
+    } else if (m.id === 'gal') { b.emul = true; tekst = 'Gal maakt het vet tot kleine druppeltjes: emulgeren. Gal is geen enzym.'; zweef('vet in druppels', b.x, y - 44, D.delen.V.kleur); }
+    else {
+      const klaar = [];
+      DELEN.forEach(d => {
+        if (!b.hoev[d] || b.alv[d] || (d === 'V' && !b.emul)) return;
+        b.alv[d] = true; b.st[d] = d === 'V' ? 2 : Math.min(2, b.st[d] + 1); klaar.push(d);
+      });
+      tekst = (H ? 'Amylase, trypsine en lipase uit alvleessap werken op ' : 'Alvleessap werkt op ') + klaar.join(', ') + '.';
+      if (b.hoev.V && !b.emul) tekst += ' Het vet nog niet: dat heeft eerst gal nodig.';
+      zweef(klaar.join(' ') + ' afgebroken', b.x, y - 44, '#ffffff');
+    }
+    S.combo++;
+    S.uitleg = { tekst: '✓ ' + tekst, kleur: '#9dffb8', t: 3.5 };
+    meld(tekst);
+    // Niets meer te doen voor deze hap hier? Kies dan vanzelf de volgende die nog iets nodig heeft.
+    const nuttig = h => MIDDELEN.some(mm => !waaromNiet(mm, ZONES[zoneVan(S.cam + h.x)], h));
+    if (!nuttig(b)) {
+      const k = kiesbaar().sort((a, c) => c.x - a.x).find(h => h !== b && nuttig(h));
+      if (k) S.kies = S.brokken.indexOf(k);
+    }
+  }
+
+  function brokNaarZone(b, zi) {
+    b.zone = zi; const z = ZONES[zi], y = brokY(b);
+    if (z.id === 'twaalfvinger' && b.bact) {
+      b.bact = false; S.bactLeeft++; S.score = Math.max(0, S.score - 20);
+      zweef('Bacterie overleeft! −20', b.x, y - 44, '#ff8a8a');
+      S.uitleg = { tekst: '! Een bacterie kwam levend door de maag. Het zoutzuur in maagsap had hem gedood.', kleur: '#ffd27a', t: 4 };
+    }
+    if (z.id === 'dunnedarm') {
+      // darmsap maakt half afgebroken zetmeel en eiwit nog voor een deel af
+      ['K', 'E'].forEach(d => {
+        if (b.hoev[d] > 0 && b.st[d] === 1) { const kwijt = Math.ceil(b.hoev[d] / 2); b.hoev[d] -= kwijt; b.rest += kwijt; b.st[d] = 2; }
+      });
+    }
+    if (z.id === 'dikkedarm') {
+      const over = DELEN.reduce((a, d) => a + b.hoev[d], 0) + b.rest;
+      DELEN.forEach(d => { b.hoev[d] = 0; });
+      S.onverteerd += over;
+      if (over) zweef(b.naam + ': ' + over + ' niet opgenomen', b.x, y - 44, '#ffb38a');
+      else if (b.vezel) zweef('alleen vezels over', b.x, y - 44, '#a5e6a7');
+    }
+  }
+
+  function neemOp(b, y) {
+    const d = DELEN.find(k => b.hoev[k] > 0 && b.st[k] >= 2);
+    if (!d) {
+      if (!b.groot && DELEN.some(k => b.hoev[k] > 0)) {
+        b.groot = true; zweef('te groot om op te nemen', b.x, y - 44, '#b9c3dd');
+        S.uitleg = { tekst: '! Niet afgebroken stoffen zijn te groot. Ze gaan niet door de wand van de darmvlokken.', kleur: '#ffd27a', t: 4 };
+      }
+      return;
+    }
+    b.hoev[d]--; S.opg++; S.score += 10;
+    const naar = D.delen[d].naar; S.opgenomen[naar]++;
+    const bk = buis(S.cam + b.x, S.t), boven = y < bk.m;
+    S.bits.push({ deel: d, x: b.x, y, vx: -30, vy: boven ? -240 : 240, weg: true, t: 0.7 });
+    zweef('+10 ' + NAAR[d], b.x, y - 44, D.delen[d].kleur);
+  }
+
+  function updateStelsel(dt) {
+    S.t += dt; S.koel = Math.max(0, S.koel - dt);
+    const zi = zoneVan(S.cam + W / 2), z0 = ZONES[zi];
+    if (zi !== S.zone) nieuweZone(zi);
+    S.cam += 120 * S.st.stelsel * (z0.snel || 1) * dt;
+    if (S.teMaken > 0) { S.wacht -= dt; if (S.wacht <= 0) { maakBrok(false); S.wacht = S.st.tussen; } }
+    for (const b of S.brokken) {
+      b.t += dt;
+      if (b.uit) { b.x += 260 * dt; continue; }
+      if (b.x < b.doelX) b.x = Math.min(b.doelX, b.x + 300 * dt);
+      const wx = S.cam + b.x;
+      if (wx >= LENGTE - 20) { b.uit = true; continue; }
+      const bz = zoneVan(wx);
+      if (bz !== b.zone) brokNaarZone(b, bz);
+      const z = ZONES[bz];
+      if (z.kneden && !b.fijn) { b.fijn = true; zweef('maag kneedt hem fijn', b.x, brokY(b) - 44, '#f6f1e4'); }
+      if (z.vlokken) { b.opnTimer -= dt; if (b.opnTimer <= 0) { b.opnTimer = 0.4; neemOp(b, brokY(b)); } }
+      if (z.water) b.droog = Math.min(1, b.droog + dt * 0.12);
+    }
+    for (const k of S.bits) { k.x += k.vx * dt; k.y += k.vy * dt; k.t -= dt; }
+    S.bits = S.bits.filter(k => k.t > 0);
+    S.tekst.forEach(t => { t.t -= dt; t.y -= 24 * dt; });
+    S.tekst = S.tekst.filter(t => t.t > 0);
+    if (S.banner) { S.banner.t -= dt; if (S.banner.t <= 0) S.banner = null; }
+    if (S.uitleg) { S.uitleg.t -= dt; if (S.uitleg.t <= 0) S.uitleg = null; }
+    if (S.teMaken === 0 && S.brokken.every(b => b.uit && b.x > W + 40)) eindeStelsel();
+  }
+
+  /* ---------- tekenen: brokken ---------- */
+  function mixHex(a, b, f) {
+    const p = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+    const A = p(a), B = p(b); return 'rgb(' + A.map((v, i) => Math.round(v + (B[i] - v) * f)).join(',') + ')';
+  }
+  const HOEK = { K: -Math.PI / 2, E: Math.PI * 5 / 6, V: Math.PI / 6 };
+  function tekenBrokken(r) {
+    const sel = gekozen();
+    for (const b of S.brokken) {
+      if (b.x < -60 || b.x > W + 60) continue;
+      const x = b.x, y = brokY(b) + Math.sin(b.t * 2) * 2, R = b.fijn ? 26 : 32;
+      const kleur = mixHex('#d8b07a', '#6b4423', b.droog);
+      if (!r) { g.fillStyle = 'rgba(0,0,0,.28)'; g.beginPath(); g.ellipse(x + 4, y + R * 0.8, R, 6, 0, 0, 7); g.fill(); }
+      g.fillStyle = kleur;
+      if (b.fijn) { for (let i = 0; i < 6; i++) { g.beginPath(); g.arc(x + Math.cos(i * 1.05 + 0.4) * R * 0.5, y + Math.sin(i * 1.05 + 0.4) * R * 0.5, R * 0.48, 0, 7); g.fill(); } }
+      else { g.beginPath(); g.arc(x, y, R, 0, 7); g.fill(); }
+      if (!r) { g.fillStyle = 'rgba(255,255,255,.18)'; g.beginPath(); g.arc(x - R * 0.35, y - R * 0.35, R * 0.35, 0, 7); g.fill(); }
+      if (b.vezel) {
+        g.strokeStyle = '#2e7d32'; g.lineWidth = 3;
+        g.beginPath(); g.moveTo(x - 10, y + 4); g.quadraticCurveTo(x, y - 6, x + 10, y + 6); g.stroke();
+      }
+      DELEN.forEach(d => {
+        const n = b.hoev[d]; if (n <= 0) return;
+        const px = x + Math.cos(HOEK[d]) * 16, py = y + Math.sin(HOEK[d]) * 16, kl = D.delen[d].kleur;
+        g.fillStyle = kl;
+        if (b.st[d] >= 2) {
+          for (let i = 0; i < n + 1; i++) {
+            const qx = px + Math.cos(i * 2.3) * 6, qy = py + Math.sin(i * 2.3) * 6;
+            if (d === 'K') zeshoek(qx, qy, 3.5); else if (d === 'E') { g.beginPath(); g.arc(qx, qy, 3, 0, 7); g.fill(); } else g.fillRect(qx - 5, qy - 1.5, 10, 3);
+          }
+        } else if (b.st[d] === 1 || (d === 'V' && b.emul)) {
+          for (let i = 0; i < 3; i++) { g.beginPath(); g.arc(px + Math.cos(i * 2.1) * 5, py + Math.sin(i * 2.1) * 5, 2.5 + n, 0, 7); g.fill(); }
+        } else { g.beginPath(); g.arc(px, py, 5 + 2 * n, 0, 7); g.fill(); }
+      });
+      if (b.bact) { g.fillStyle = '#b5e655'; g.strokeStyle = '#12040a'; g.lineWidth = 1.5; g.beginPath(); g.ellipse(x + R * 0.9, y + R * 0.5, 9, 5, 0.6, 0, 7); g.fill(); g.stroke(); }
+      if (b === sel) {
+        g.strokeStyle = '#fff'; g.lineWidth = r ? 4 : 3;
+        if (!r) { g.shadowColor = '#3ee8ff'; g.shadowBlur = 14; }
+        g.beginPath(); g.arc(x, y, R + 9, 0, 7); g.stroke(); g.shadowBlur = 0;
+      }
+    }
+    // uitgang
+    const ux = LENGTE - S.cam;
+    if (ux < W + 20) {
+      const bb = buis(LENGTE, S.t);
+      for (let k = 0; k * 14 < bb.w * 2; k++) for (let j = 0; j < 2; j++) {
+        g.fillStyle = (k + j) % 2 ? '#12040a' : '#fff'; g.fillRect(ux + j * 14, bb.m - bb.w + k * 14, 14, Math.min(14, bb.m + bb.w - (bb.m - bb.w + k * 14)));
+      }
+    }
+  }
+  function tekenBrokLabels(r) {
+    const sel = gekozen();
+    g.textAlign = 'center';
+    for (const b of S.brokken) {
+      if (b.x < -60 || b.x > W + 60) continue;
+      const y = brokY(b), R = b.fijn ? 26 : 32;
+      g.font = r ? '8px "Press Start 2P", monospace' : '700 14px "Atkinson Hyperlegible", sans-serif';
+      if (!r) { g.lineWidth = 4; g.strokeStyle = 'rgba(7,6,15,.85)'; g.strokeText(b.naam, b.x, y - R - 12); }
+      g.fillStyle = b === sel ? '#ffe14d' : '#ecf3ff'; g.fillText((b === sel ? '▼ ' : '') + b.naam, b.x, y - R - 12);
+      g.font = r ? '7px "Press Start 2P", monospace' : '700 11px "Atkinson Hyperlegible", sans-serif';
+      DELEN.forEach(d => { if (b.hoev[d] > 0 && b.st[d] === 0 && !(d === 'V' && b.emul)) { g.fillStyle = '#12040a'; g.fillText(d, b.x + Math.cos(HOEK[d]) * 16, y + Math.sin(HOEK[d]) * 16 + 4); } });
+    }
+  }
+  function tekenBalkStelsel(zi) {
+    g.fillStyle = 'rgba(7,6,15,.86)'; g.fillRect(0, 0, W, 46);
+    g.textAlign = 'left'; g.font = F(14); g.fillStyle = '#ffe14d';
+    g.fillText(retro() ? ZONES[zi].naam.toUpperCase() : ZONES[zi].naam, 12, 29);
+    const bx = 330, bw = 300, f = Math.min(1, (S.cam + W / 2) / LENGTE);
+    ZONES.forEach(z => { g.fillStyle = z.wand; g.fillRect(bx + bw * z.begin / LENGTE, 18, bw * z.lengte / LENGTE - 2, 10); });
+    g.fillStyle = '#fff'; g.beginPath(); g.arc(bx + bw * f, 23, 7, 0, 7); g.fill();
+    g.font = F(13); g.fillStyle = '#9dffb8';
+    g.fillText('opgenomen ' + S.opg + '/' + S.totaal, 660, 29);
+    g.textAlign = 'right'; g.fillStyle = '#ecf3ff';
+    g.fillText(String(Math.round(S.score)).padStart(6, '0'), W - 10, 42);
+    if (S.uitleg) {
+      g.globalAlpha = Math.min(1, S.uitleg.t * 2);
+      g.fillStyle = 'rgba(7,6,15,.88)'; g.fillRect(0, 46, W, 36);   // onder de balk: onderaan staan op een telefoon de knoppen
+      g.textAlign = 'center'; g.fillStyle = S.uitleg.kleur; g.font = F(retro() ? 11 : 14);
+      g.fillText(S.uitleg.tekst, W / 2, 70, W - 20);
+      g.globalAlpha = 1;
+    }
+    g.textAlign = 'center';
+  }
+
+  function eindeStelsel() {
+    if (fase !== 'spel') return;
+    const score = Math.round(S.score), pct = S.totaal ? S.opg / S.totaal : 0;
+    const sterren = pct >= 0.85 ? 3 : pct >= 0.65 ? 2 : pct >= 0.4 ? 1 : 0;
+    $('eindBeeld').innerHTML = FINISH;
+    $('eindTitel').textContent = 'MAALTIJD VERTEERD!';
+    $('eindSterren').textContent = '★'.repeat(sterren) + '☆'.repeat(3 - sterren);
+    $('eindTekst').textContent = `Je nam ${S.opg} van de ${S.totaal} voedingsstoffen op (${Math.round(pct * 100)}%). Score: ${score}. ${sterren}/3 sterren.`;
+    $('eindOpname').textContent = `In het bloed: ${S.opgenomen.bloed} (glucose en aminozuren). In de lymfe: ${S.opgenomen.lymfe} (vetzuren en glycerol). ` +
+      `Niet opgenomen: ${S.onverteerd}; dat werd samen met de vezels ontlasting. Bacteriën gedood: ${S.bactDood}.`;
+    if (S.oefenstart) $('eindOpname').textContent += ' Je begon halverwege: deze score telt niet mee voor records.';
+    const sb = SH.lees('doorgeslikt_sterren', 0);
+    if (!S.oefenstart && sterren > sb) SH.bewaar('doorgeslikt_sterren', sterren);
+    $('eindRecord').hidden = S.oefenstart || !SH.isRecord(recordSleutel(), score);
+    $('bewaar').disabled = false; $('letters').value = '';
+    S.eindScore = score;
+    toon('eind');
+    meld($('eindTitel').textContent + '. ' + $('eindTekst').textContent);
+  }
+
   /* ---------- invoer ---------- */
   const SCHILDTOETS = { '1': 'K', '2': 'E', '3': 'V', j: 'K', k: 'E', l: 'V' };
   addEventListener('keydown', e => {
     if (fase === 'eind' && e.target === $('letters')) return;
     const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
-    if (fase === 'spel') {
+    if (fase === 'spel' && stelsel()) {
+      if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', ' '].includes(k)) e.preventDefault();
+      if (!e.repeat) {
+        if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'a' || k === 'w') kiesVolgende(-1);
+        if (k === 'ArrowRight' || k === 'ArrowDown' || k === 'd' || k === 's') kiesVolgende(1);
+        if (/^[1-5]$/.test(k)) zetIn(+k - 1);
+      }
+      if (k === 'Enter' && S.banner) S.banner.t = Math.min(S.banner.t, 0.4);
+    } else if (fase === 'spel') {
       if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', ' '].includes(k)) e.preventDefault();
       if (SCHILDTOETS[k]) schakel(SCHILDTOETS[k]);
       if (k === 'Enter' && S.banner) S.banner.t = Math.min(S.banner.t, 0.4);
@@ -615,11 +938,17 @@
     const r = c.getBoundingClientRect();
     return { x: (e.clientX - r.left) * W / r.width, y: (e.clientY - r.top) * H / r.height };
   }
-  c.addEventListener('pointerdown', e => { if (fase !== 'spel') return; c.setPointerCapture(e.pointerId); aanraak = naarSpel(e); });
+  c.addEventListener('pointerdown', e => {
+    if (fase !== 'spel') return;
+    if (stelsel()) { const q = naarSpel(e); kiesBij(q.x, q.y); return; }
+    c.setPointerCapture(e.pointerId); aanraak = naarSpel(e);
+  });
   c.addEventListener('pointermove', e => { if (aanraak) aanraak = naarSpel(e); });
   ['pointerup', 'pointercancel'].forEach(n => c.addEventListener(n, () => { aanraak = null; }));
 
   document.querySelectorAll('.schild').forEach(b => b.addEventListener('click', () => schakel(b.dataset.deel)));
+  document.querySelectorAll('.middel').forEach(b => b.addEventListener('click', () => { zetIn(+b.dataset.m); c.focus(); }));
+  document.querySelectorAll('[data-modus]').forEach(b => b.onclick = () => { inst.modus = b.dataset.modus; bewaarInst(); vulMenu(); });
   $('knopPauze').onclick = pauze;
   $('verder').onclick = pauze;
   $('stoppen').onclick = () => { S = null; vulMenu(); toon('menu'); };
@@ -628,7 +957,7 @@
   $('naarMenu').onclick = () => { S = null; vulMenu(); toon('menu'); };
   $('vraagSla').onclick = () => einde(false);
   $('bewaar').onclick = () => {
-    SH.voegToe('doorgeslikt', $('letters').value || 'AAA', S.eindScore);
+    SH.voegToe(recordSleutel(), $('letters').value || 'AAA', S.eindScore);
     $('bewaar').disabled = true; $('eindRecord').hidden = true; meld('Record bewaard.');
   };
   document.querySelectorAll('[data-stand]').forEach(b => b.onclick = () => { inst.stand = b.dataset.stand; bewaarInst(); vulMenu(); });

@@ -11,7 +11,7 @@
 
 window.SITE = {
   titel: "Oefenlab",
-  ondertitel: "Oefenen en ontdekken voor alle vakken in het voortgezet onderwijs. Alles werkt direct in je browser.",
+  ondertitel: "Oefenen en ontdekken voor vmbo, havo, vwo, mbo en hoger onderwijs. Alles werkt direct in je browser.",
   voettekst: "Reflections is oorspronkelijk gemaakt door www.input-entertainment.de en bewerkt door Jan Tiemen Reinders. Boer in de Sahel is geïnspireerd op 3rd World Farmer (3rd World Farmer Team)."
 };
 
@@ -83,15 +83,26 @@ window.VAKKEN = [
   { id: "aardrijkskunde", naam: "Aardrijkskunde", kleur: "#7a5a12", onderwerpen: [
     { id: "landbouw", naam: "Landbouw", icoon: "plant" },
     { id: "weer",     naam: "Weer en klimaat", icoon: "druppel" },
-    { id: "bevolking", naam: "Bevolking", icoon: "grafiek" }
+    { id: "bevolking", naam: "Bevolking", icoon: "grafiek" },
+    { id: "platentektoniek", naam: "Platentektoniek", icoon: "wereldbol" },
+    { id: "waterbeheer", naam: "Waterbeheer", icoon: "druppel" }
+  ]},
+  { id: "geschiedenis", naam: "Geschiedenis", kleur: "#8a4826", onderwerpen: [
+    { id: "geschiedenis", naam: "Tijd, samenleving en handel", icoon: "boek" }
+  ]},
+  { id: "lichamelijke-opvoeding", naam: "Lichamelijke opvoeding", kleur: "#0f6b54", onderwerpen: [
+    { id: "lichamelijke-opvoeding", naam: "Bewegen, tactiek en trainen", icoon: "pijl" }
   ]},
   { id: "techniek", naam: "Techniek", kleur: "#475569", onderwerpen: [
     { id: "motoren", naam: "Motoren en aandrijving", icoon: "bliksem" },
+    { id: "mobiliteit", naam: "Voertuigen en mobiliteit", icoon: "pijl" },
+    { id: "bouwtechniek", naam: "Bouwen en hijsen", icoon: "hoek" },
     { id: "installaties", naam: "Energie en installaties", icoon: "druppel" },
     { id: "automatisering", naam: "Regeltechniek en automatisering", icoon: "rekenmachine" },
     { id: "mechatronica", naam: "Mechatronica", icoon: "rekenmachine" },
     { id: "verbinden", naam: "Lassen en verbinden", icoon: "ster" },
-    { id: "productietechniek", naam: "Productietechniek", icoon: "rekenmachine" }
+    { id: "productietechniek", naam: "Productietechniek", icoon: "rekenmachine" },
+    { id: "procesindustrie", naam: "Procesindustrie", icoon: "kolf" }
   ]},
   { id: "hoger-onderwijs", naam: "Hoger onderwijs", kleur: "#16233b", onderwerpen: [
     { id: "organische-chemie", naam: "Organische chemie", icoon: "kolf" },
@@ -154,7 +165,8 @@ window.VAKKEN = [
    zoektekst        (mag weg) langere omschrijving: niet op de kaart, wel voor
                     zoeken en voor het blok "Over dit onderdeel" in de app
    schooltype       vmbo, havo, vwo, havo/vwo, beide (toont "Alle niveaus"),
-                    hoger (alleen hoger onderwijs) of geen
+                    mbo, hoger (alleen hoger onderwijs) of geen
+   mbo: true             (mag weg) is ook geschikt voor mbo
    hogeronderwijs: true  (mag weg) heeft ook een niveau voor hbo/wo
    bouw             onderbouw, bovenbouw, beide of geen; alleen onderbouw of
                     bovenbouw komt als label op de kaart
@@ -172,6 +184,224 @@ window.VAKKEN = [
    slot: true       (mag weg) toont een slotje: er is een vraag nodig
    --------------------------------------------------------------------- */
 window.ONDERDELEN = [
+  /* ================= Ontwikkelmarathon ================= */
+  {
+    vak: "aardrijkskunde", onderwerp: "platentektoniek",
+    titel: "Platentektonieklab", soort: "Simulatie",
+    schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Kies een plek op de kaart. Onderzoek plaatgrenzen, aardbevingen en tsunami’s.",
+    zoektekst: "Onderzoek plaattektoniek, divergentie, convergentie, transformbreuken, subductie, gebergtevorming, vulkanisme, P- en S-golven en tsunami’s.",
+    plaatje: "img/platentektonieklab.jpg",
+    bestand: "aardrijkskunde/platentektonieklab/index.html"
+  },
+  {
+    vak: "aardrijkskunde", onderwerp: "waterbeheer",
+    titel: "Waterbouwlab", soort: "Simulatie",
+    schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Bedien een sluis. Onderzoek dijkkwel, polderpeil en afvalwaterzuivering.",
+    zoektekst: "Schut een schip. Onderzoek waterdruk, grondwater, kwel, piping, polders, gemalen, peilbeheer en de stappen in een rioolwaterzuivering.",
+    plaatje: "img/waterbouwlab.jpg",
+    bestand: "aardrijkskunde/waterbouwlab/index.html"
+  },
+  {
+    vak: "geschiedenis", onderwerp: "geschiedenis",
+    titel: "Tijdreislab", soort: "Lab",
+    schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Vergelijk historische kaarten en ontdek hoe grenzen en handelsroutes veranderden.",
+    zoektekst: "Reis door zes historische peiljaren. Vergelijk grenzen, bestuur en gebeurtenissen in Europa en de Lage Landen en volg wereldwijde handelsverbindingen.",
+    plaatje: "img/tijdreislab.jpg",
+    bestand: "geschiedenis/tijdreislab/index.html"
+  },
+  {
+    vak: "geschiedenis", onderwerp: "geschiedenis",
+    titel: "Industriële Revolutie", soort: "Simulatie",
+    schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Laat een textielstad groeien. Onderzoek banen, woningen, lonen en kinderarbeid.",
+    zoektekst: "Vergelijk mechanisatie, stedelijke groei, woningbouw, transport en arbeidswetgeving in een fictieve industriestad tussen 1780 en 1900.",
+    plaatje: "img/industriele-revolutie.jpg",
+    bestand: "geschiedenis/industriele-revolutie/index.html"
+  },
+  {
+    vak: "geschiedenis", onderwerp: "geschiedenis",
+    titel: "Handelslab", soort: "Lab",
+    schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Volg handelsroutes over land en zee en onderzoek koloniale macht en slavernij.",
+    zoektekst: "Vergelijk vervoer op de Hanze, Zijderoutes, het VOC-netwerk, Atlantische routes en de Suezroute. Onderzoek goederenstromen, dwang en economische gevolgen.",
+    plaatje: "img/handelslab.jpg",
+    bestand: "geschiedenis/handelslab/index.html"
+  },
+  {
+    vak: "biologie", onderwerp: "cellen",
+    titel: "Osmoselab", soort: "Lab",
+    schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Laat cellen zwellen of krimpen en ontdek hoe osmose, turgor en plasmolyse werken.",
+    zoektekst: "Verander de concentratie buiten een plantencel of dierlijke cel. Volg watertransport en vergelijk turgor en plasmolyse met microscoopbeelden. Instap vanaf vmbo-t en havo, met verdieping over waterpotentiaal.",
+    plaatje: "img/osmoselab.jpg",
+    bestand: "biologie/osmose/osmoselab.html"
+  },
+  {
+    vak: "biologie", onderwerp: "cellen",
+    titel: "Fotosyntheselab", soort: "Lab",
+    schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Verander licht, CO₂ en temperatuur en ontdek welke factor fotosynthese beperkt.",
+    zoektekst: "Onderzoek chloroplasten, bruto en netto fotosynthese en beperkende factoren. Vergelijk responscurves voor licht, CO₂ en bladtemperatuur.",
+    plaatje: "img/fotosyntheselab.jpg",
+    bestand: "biologie/fotosynthese/fotosyntheselab.html"
+  },
+  {
+    vak: "techniek", onderwerp: "installaties",
+    titel: "Installatietechnieklab", soort: "Lab",
+    schooltype: "vmbo", bouw: "geen", mbo: true, hogeronderwijs: true, kwaliteitsstatus: "ontwikkeling",
+    tekst: "Kijk in een cv-ketel, warmtewisselaar, warmtenet, zonneboiler en airco.",
+    zoektekst: "Volg water en koudemiddel in vijf installaties voor gebouwen. Meet temperaturen en vermogens, lees grafieken en onderzoek storingen. Voor vmbo, mbo en hbo.",
+    plaatje: "img/installatietechnieklab.jpg",
+    bestand: "techniek/installatietechnieklab/"
+  },
+  {
+    vak: "techniek", onderwerp: "mobiliteit",
+    titel: "Autotechnieklab", soort: "Lab",
+    schooltype: "vmbo", bouw: "beide", mbo: true, kwaliteitsstatus: "ontwikkeling",
+    tekst: "Kijk in remmen, stuurhuis en wielophanging. Vergelijk remmen met en zonder ABS.",
+    zoektekst: "Onderzoek schijfrem, trommelrem, ABS, ESP, stuurbekrachtiging, vering, schokdempers en wielophanging. Geschikt voor vmbo en mbo.",
+    plaatje: "img/autotechnieklab.jpg",
+    bestand: "techniek/autotechnieklab/"
+  },
+  {
+    vak: "natuurkunde", onderwerp: "elektriciteit",
+    titel: "Elektriciteitsnetlab", soort: "Lab",
+    schooltype: "beide", bouw: "bovenbouw", mbo: true, hogeronderwijs: true, kwaliteitsstatus: "ontwikkeling",
+    tekst: "Volg elektriciteit van centrale tot wijk. Onderzoek hoogspanning, laadpalen en een volle wijkkabel.",
+    zoektekst: "Onderzoek transformatoren, transportverlies, driefasenspanning in ster en driehoek, laadvermogen, netbalancering en netcongestie.",
+    plaatje: "img/elektriciteitsnetlab.jpg",
+    bestand: "natuurkunde/elektriciteitsnetlab/"
+  },
+  {
+    vak: "techniek", onderwerp: "installaties",
+    titel: "Duurzame-energielab", soort: "Lab",
+    schooltype: "vmbo", bouw: "geen", mbo: true, hogeronderwijs: true, kwaliteitsstatus: "ontwikkeling",
+    tekst: "Meet zon, wind en waterstof en breng productie, opslag en verbruik in balans.",
+    zoektekst: "Onderzoek zonnepanelen, PV-schakelingen, MPPT, windturbines, PEM-elektrolyse, energieopslag en de energiebalans van een etmaal. Voor vmbo, mbo en hbo.",
+    plaatje: "img/duurzame-energielab.jpg",
+    bestand: "techniek/duurzame-energielab/"
+  },
+  {
+    vak: "techniek", onderwerp: "mechatronica",
+    titel: "Vermogenselektronicalab", soort: "Lab",
+    schooltype: "beide", bouw: "geen", mbo: true, hogeronderwijs: true, kwaliteitsstatus: "ontwikkeling",
+    tekst: "Schakel met diodes, PWM en converters. Volg stroompaden en meet met een oscilloscoop.",
+    zoektekst: "Gelijkrichting en rimpelspanning, transistor en MOSFET, PWM-motorregeling, H-brug, buck en boost, driefasige frequentieregelaar. Voor vmbo, mbo en hbo.",
+    plaatje: "img/vermogenselektronicalab.jpg",
+    bestand: "techniek/vermogenselektronicalab/"
+  },
+  {
+    vak: "techniek", onderwerp: "bouwtechniek",
+    titel: "Bouwtechnieklab", soort: "Lab",
+    schooltype: "vmbo", bouw: "beide", mbo: true, hogeronderwijs: true, kwaliteitsstatus: "ontwikkeling",
+    tekst: "Belast beton, funderingen en bruggen. Meet trek, druk, scheuren en doorbuiging.",
+    zoektekst: "Onderzoek betonwapening, voorspanning, strook-, plaat- en paalfunderingen, balken, vakwerken, liggerbruggen, boogbruggen en hangbruggen. Voor vmbo, mbo en hbo.",
+    plaatje: "img/bouwtechnieklab.jpg",
+    bestand: "techniek/bouwtechnieklab/"
+  },
+  {
+    vak: "techniek", onderwerp: "bouwtechniek",
+    titel: "Hijstechnieklab", soort: "Lab",
+    schooltype: "vmbo", bouw: "beide", mbo: true, hogeronderwijs: true, kwaliteitsstatus: "ontwikkeling",
+    tekst: "Verplaats lasten met een kraan, takel, lier of lift. Meet kracht, stabiliteit en energie.",
+    zoektekst: "Onderzoek torenkraan, telescoopkraan, stempels, zwaartepunt, lastmoment, katrollen, lieren, bouwlift en personenlift. Voor vmbo, mbo en verdieping op hbo-niveau.",
+    plaatje: "img/hijstechnieklab.jpg",
+    bestand: "techniek/hijstechnieklab/"
+  },
+  {
+    vak: "techniek", onderwerp: "mobiliteit",
+    titel: "Elektrische-voertuigenlab", soort: "Lab",
+    schooltype: "vmbo", bouw: "beide", mbo: true, hogeronderwijs: true, kwaliteitsstatus: "ontwikkeling",
+    tekst: "Volg energie van accu tot wiel en onderzoek remenergie, actieradius en hybride aandrijving.",
+    zoektekst: "Onderzoek elektrische aandrijving, serie-parallel accupakketten, batterijmanagement, regeneratief remmen, actieradius en hybride topologieën. Voor vmbo, mbo en verdieping op hbo-niveau.",
+    plaatje: "img/elektrische-voertuigenlab.jpg",
+    bestand: "techniek/elektrische-voertuigenlab/"
+  },
+  {
+    vak: "techniek", onderwerp: "installaties",
+    titel: "Gebouwinstallatielab", soort: "Lab",
+    schooltype: "vmbo", bouw: "geen", mbo: true, hogeronderwijs: true, kwaliteitsstatus: "ontwikkeling",
+    tekst: "Volg lucht, water en warmte door een woning. Meet CO₂, afvoer en warmteverlies.",
+    zoektekst: "Ventilatie, balansventilatie met warmteterugwinning (WTW), riolering, sifon, waterslot, gebouwisolatie, U-waarde, koudebrug en condensatie. Vergelijk energie en binnenklimaat. Voor vmbo, mbo en hbo.",
+    plaatje: "img/gebouwinstallatielab.jpg",
+    bestand: "techniek/gebouwinstallatielab/"
+  },
+  {
+    vak: "techniek", onderwerp: "mobiliteit",
+    titel: "Fietstechnieklab", soort: "Lab",
+    schooltype: "vmbo", bouw: "beide", mbo: true, hogeronderwijs: true, kwaliteitsstatus: "ontwikkeling",
+    tekst: "Schakel, rem en fiets over een heuvel. Bekijk acht proeven van binnen.",
+    zoektekst: "Onderzoek derailleur, ketting, naafversnelling, vrijloop, fietsremmen, e-bike, fietsdynamica en rijweerstand. Voor vmbo, mbo en hbo.",
+    plaatje: "img/fietstechnieklab.jpg",
+    bestand: "techniek/fietstechnieklab/"
+  },
+  {
+    vak: "techniek", onderwerp: "mobiliteit",
+    titel: "Spoorwegtechnieklab", soort: "Lab",
+    schooltype: "vmbo", bouw: "beide", mbo: true, hogeronderwijs: true, kwaliteitsstatus: "ontwikkeling",
+    tekst: "Kijk in een treinrem, laat een wissel bewegen en volg de stroom naar een tractiemotor.",
+    zoektekst: "Onderzoek elektrische en diesel-elektrische treintractie, spoorvoeding, pneumatische treinremmen, wiel-railcontact, draaistellen, wissels, blokbeveiliging, ATB en ERTMS. Voor vmbo, mbo en hbo.",
+    plaatje: "img/spoorwegtechnieklab.jpg",
+    bestand: "techniek/spoorwegtechnieklab/"
+  },
+  {
+    vak: "techniek", onderwerp: "mobiliteit",
+    titel: "Scheepvaarttechnieklab", soort: "Lab",
+    schooltype: "beide", bouw: "bovenbouw", mbo: true, hogeronderwijs: true, kwaliteitsstatus: "ontwikkeling",
+    tekst: "Belaad en stuur een schip. Onderzoek ballast, scheepsschroeven en rompvormen.",
+    zoektekst: "Onderzoek drijfvermogen, stabiliteit, ballast, scheepsschroeven, cavitatie, roeren, scheepsaandrijving, rompweerstand en een civiele onderzeeër. Voor vmbo, havo/vwo, mbo en hbo.",
+    plaatje: "img/scheepvaarttechnieklab.jpg",
+    bestand: "techniek/scheepvaarttechnieklab/"
+  },
+  {
+    vak: "techniek", onderwerp: "mobiliteit",
+    titel: "Luchtvaarttechnieklab", soort: "Lab",
+    schooltype: "beide", bouw: "bovenbouw", mbo: true, hogeronderwijs: true, kwaliteitsstatus: "ontwikkeling",
+    tekst: "Onderzoek hoe vleugels lift maken en hoe vliegtuigen en helikopters bewegen.",
+    zoektekst: "Onderzoek lift, stuurvlakken, flaps, slats, spoilers, straalmotoren, propellers, helikopters, landingsgestel, antiskid en cabinedruk. Voor vmbo, havo/vwo, mbo en hbo.",
+    plaatje: "img/luchtvaarttechnieklab.jpg",
+    bestand: "techniek/luchtvaarttechnieklab/"
+  },
+  {
+    vak: "techniek", onderwerp: "procesindustrie",
+    titel: "Procesindustrielab", soort: "Lab",
+    schooltype: "vmbo", bouw: "geen", mbo: true, hogeronderwijs: true, kwaliteitsstatus: "ontwikkeling",
+    tekst: "Bedien reactoren, scheiders en een fabriek. Meet processtromen en onderzoek storingen.",
+    zoektekst: "Dertien interactieve procesproeven voor vmbo, mbo en hbo. Destillatie, raffinage, mengreactor, buisreactor, batchreactor, centrifuge, filtratie, kristallisatie, indampen, drogen, gaswassing, extractie, geïntegreerde procesinstallatie en appelsaplijn. Met massa- en energiebalansen, opbrengst, zuiverheid en rendement.",
+    plaatje: "img/procesindustrielab.jpg",
+    bestand: "techniek/procesindustrielab/"
+  },
+  {
+    vak: "lichamelijke-opvoeding", onderwerp: "lichamelijke-opvoeding",
+    titel: "Bewegingsanalyselab", soort: "Simulatie",
+    schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Vertraag sportbewegingen en meet gewrichtshoeken, krachten en bewegingstrajecten.",
+    zoektekst: "Hardlopen, pasfrequentie, springen, afzet, grondreactie, werpen, squat, deadlift, uitvalpas, balans, afstand-tijdgrafiek en snelheid-tijdgrafiek.",
+    plaatje: "img/bewegingsanalyselab.jpg",
+    bestand: "natuurkunde/bewegingsanalyselab/index.html"
+  },
+  {
+    vak: "lichamelijke-opvoeding", onderwerp: "lichamelijke-opvoeding",
+    titel: "Tactieklab", soort: "Simulatie",
+    schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Teken loop- en passlijnen en speel spelsituaties in vijf teamsporten af.",
+    zoektekst: "LO, teamsport, voetbal, basketbal, volleybal, hockey, handbal, opstelling, vrijlopen, druk zetten, screens, rotatie en omschakeling.",
+    plaatje: "img/tactieklab.jpg",
+    bestand: "natuurkunde/tactieklab/index.html"
+  },
+  {
+    vak: "lichamelijke-opvoeding", onderwerp: "lichamelijke-opvoeding",
+    titel: "Trainingslab", soort: "Simulatie",
+    schooltype: "beide", bouw: "beide", mbo: true, kwaliteitsstatus: "ontwikkeling",
+    tekst: "Onderzoek energie, hartslag, trainingsbelasting en herstel met fictieve sporters.",
+    zoektekst: "LO, sportopleiding, mbo, ATP-CP, anaerobe glycolyse, aerobe energie, hartslagreserve, interval, vermoeidheid, adaptatie en supercompensatie.",
+    plaatje: "img/trainingslab.jpg",
+    bestand: "biologie/trainingslab/index.html"
+  },
+
   {
     vak: "natuurkunde", onderwerp: "materie",
     titel: "Warmte", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
@@ -1536,7 +1766,7 @@ window.ONDERDELEN = [
     titel: "Analysetechnieken",
     schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
     soort: "Lab",
-    tekst: "Welke stof is het, en hoeveel? Lees massaspectra en IR-spectra en gebruik een ijklijn.", zoektekst: "Welke stof is het, en hoeveel zit erin? Lees massaspectra en IR-spectra, gebruik een ijklijn en bereken een gehalte uit een titratie.",
+    tekst: "Welke stof is het, en hoeveel? Lees massaspectra en IR-spectra en gebruik een ijklijn.", zoektekst: "Welke stof is het, en hoeveel zit erin? Lees massaspectra en IR-spectra, gebruik een ijklijn en bereken een gehalte uit een titratie. Vergelijk UV/VIS, fluorescentie en NMR.",
     plaatje: "img/analyse.jpg",
     bestand: "scheikunde/analyse/"
   },
@@ -1599,7 +1829,7 @@ window.ONDERDELEN = [
     titel: "Chemisch evenwicht",
     schooltype: "havo/vwo", hogeronderwijs: true, bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
     soort: "Lab",
-    tekst: "Zie hoe heen- en terugreactie een evenwicht maken. Oefen met K en de reactietabel.", zoektekst: "Zie hoe heen- en terugreactie samen een evenwicht maken. Oefen met de evenwichtsvoorwaarde, K uitrekenen, de reactietabel en verschuiven. Met een niveau voor hbo/wo.",
+    tekst: "Zie hoe heen- en terugreactie een evenwicht maken. Oefen met K en de reactietabel.", zoektekst: "Zie hoe heen- en terugreactie samen een evenwicht maken. Oefen met de evenwichtsvoorwaarde, K uitrekenen, de reactietabel en verschuiven. Met een niveau voor hbo/wo. Onderzoek het oplosbaarheidsproduct en selectieve neerslag.",
     plaatje: "img/evenwicht.jpg",
     bestand: "scheikunde/evenwicht/"
   },
@@ -1608,7 +1838,7 @@ window.ONDERDELEN = [
     titel: "Energie bij reacties",
     schooltype: "havo/vwo", hogeronderwijs: true, bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
     soort: "Lab",
-    tekst: "Exotherm of endotherm? Lees energiediagrammen en bereken de reactiewarmte.", zoektekst: "Exotherm of endotherm? Lees energiediagrammen en reken de reactiewarmte uit met vormingswarmten. Met specifieke CO₂-emissie, calorimeter, rendement en een niveau voor hbo/wo.",
+    tekst: "Exotherm of endotherm? Lees energiediagrammen en bereken de reactiewarmte.", zoektekst: "Exotherm of endotherm? Lees energiediagrammen en reken de reactiewarmte uit met vormingswarmten. Met specifieke CO₂-emissie, calorimeter, rendement en een niveau voor hbo/wo. Oefen ook met Gibbsenergie en bindingsenergie.",
     plaatje: "img/energie.jpg",
     bestand: "scheikunde/energie/"
   },
@@ -1671,7 +1901,7 @@ window.ONDERDELEN = [
     titel: "Chemisch rekenen",
     schooltype: "beide", bouw: "bovenbouw",
     soort: "Lab",
-    tekst: "Chemisch rekenen stap voor stap: met de verhoudingstabel of met de mol.", zoektekst: "Chemisch rekenen stap voor stap: vmbo met de verhoudingstabel, havo/vwo met de mol, het rekenschema, molariteit, significante cijfers en overmaat.",
+    tekst: "Chemisch rekenen stap voor stap: met de verhoudingstabel of met de mol.", zoektekst: "Chemisch rekenen stap voor stap: vmbo met de verhoudingstabel, havo/vwo met de mol, het rekenschema, molariteit, significante cijfers en overmaat. Oefen in de vwo-verdieping met zuiverheid, rendement en verdunnen.",
     plaatje: "img/chemisch-rekenlab.jpg",
     bestand: "scheikunde/chemisch-rekenlab/"
   },
@@ -1725,7 +1955,7 @@ window.ONDERDELEN = [
     titel: "Organische naamgeving",
     schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
     soort: "Lab",
-    tekst: "Bouw een molecuul en zie de systematische naam ontstaan: hoofdketen en nummering.", zoektekst: "Bouw zelf een molecuul en zie de systematische naam ontstaan: hoofdketen, nummering en voorvoegsels. Oefen met alkanen, alkenen, alkanolen, zuren, esters en isomeren; vwo ook cis-trans en spiegelbeeld.",
+    tekst: "Bouw een molecuul en zie de systematische naam ontstaan: hoofdketen en nummering.", zoektekst: "Bouw zelf een molecuul en zie de systematische naam ontstaan: hoofdketen, nummering en voorvoegsels. Oefen met alkanen, alkenen, alkanolen, zuren, esters en isomeren; vwo ook cis-trans en spiegelbeeld. Oefen ook met E/Z en chiraliteit.",
     plaatje: "img/naamgeving.jpg",
     bestand: "scheikunde/naamgeving/"
   },
@@ -1734,7 +1964,7 @@ window.ONDERDELEN = [
     titel: "Organische reacties",
     schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
     soort: "Lab",
-    tekst: "Substitutie, additie, eliminatie en kraken: kies een stof en zie welke producten ontstaan.", zoektekst: "Substitutie, additie, eliminatie, kraken en verbranding: kies een stof en zie welke producten ontstaan. Vwo: oxidatie van alkanolen.",
+    tekst: "Substitutie, additie, eliminatie en kraken: kies een stof en zie welke producten ontstaan.", zoektekst: "Substitutie, additie, eliminatie, kraken en verbranding: kies een stof en zie welke producten ontstaan. Vwo: oxidatie van alkanolen. Volg de bindingsanimatie bij hydrolyse.",
     plaatje: "img/organische-reacties.jpg",
     bestand: "scheikunde/organische-reacties/"
   },
@@ -1752,7 +1982,7 @@ window.ONDERDELEN = [
     titel: "Polymeren",
     schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
     soort: "Lab",
-    tekst: "Maak esters, bouw additie- en condensatiepolymeren en koppel aminozuren tot een eiwit.", zoektekst: "Maak esters en splits ze weer met water. Bouw additie- en condensatiepolymeren, ontdek waarom een thermoharder niet smelt en koppel aminozuren tot een eiwit.",
+    tekst: "Maak esters, bouw additie- en condensatiepolymeren en koppel aminozuren tot een eiwit.", zoektekst: "Maak esters en splits ze weer met water. Bouw additie- en condensatiepolymeren, ontdek waarom een thermoharder niet smelt en koppel aminozuren tot een eiwit. Onderzoek elastomeren en recycling.",
     plaatje: "img/polymeren.jpg",
     bestand: "scheikunde/polymeren/"
   },
@@ -1822,7 +2052,7 @@ window.ONDERDELEN = [
   {
     vak: "techniek", onderwerp: "installaties",
     titel: "Pompenlab",
-    schooltype: "beide", hogeronderwijs: true, bouw: "bovenbouw",
+    schooltype: "beide", mbo: true, hogeronderwijs: true, bouw: "bovenbouw",
     soort: "Lab",
     tekst: "Vergelijk centrifugaal-, tandwiel-, zuiger- en membraanpompen.", zoektekst: "Vergelijk centrifugaal-, tandwiel-, zuiger- en membraanpompen. Onderzoek cavitatie, debiet, opvoerhoogte en het werkpunt van pompen in serie of parallel. Voor vmbo, havo/vwo, mbo en hbo.",
     plaatje: "img/pompenlab.jpg",
@@ -1831,7 +2061,7 @@ window.ONDERDELEN = [
   {
     vak: "techniek", onderwerp: "automatisering",
     titel: "Pneumatieklab",
-    schooltype: "beide", hogeronderwijs: true, bouw: "bovenbouw",
+    schooltype: "beide", mbo: true, hogeronderwijs: true, bouw: "bovenbouw",
     soort: "Lab",
     tekst: "Onderzoek compressoren, cilinders en ventielen. Bouw persluchtschakelingen.", zoektekst: "Onderzoek compressoren, cilinders, ventielen en vacuüm. Bouw persluchtschakelingen en lokaliseer storingen met druk- en debietmetingen. Voor vmbo, havo/vwo, mbo en hbo.",
     plaatje: "img/pneumatieklab.jpg",
@@ -1840,7 +2070,7 @@ window.ONDERDELEN = [
   {
     vak: "techniek", onderwerp: "installaties",
     titel: "Turbinelab",
-    schooltype: "beide", hogeronderwijs: true, bouw: "bovenbouw",
+    schooltype: "beide", mbo: true, hogeronderwijs: true, bouw: "bovenbouw",
     soort: "Lab",
     tekst: "Volg stoom, gas en water door een turbine en onderzoek de energiebalans van centrales.", zoektekst: "Volg stoom, gas en water door een turbine. Vergelijk turbojet, turbofan en turboprop en onderzoek de energiebalans en kringloop van centrales. Voor vmbo, havo/vwo, mbo en hbo.",
     plaatje: "img/turbinelab.jpg",
@@ -1849,7 +2079,7 @@ window.ONDERDELEN = [
   {
     vak: "techniek", onderwerp: "productietechniek",
     titel: "Verspaningslab",
-    schooltype: "beide", hogeronderwijs: true, bouw: "geen", kwaliteitsstatus: "ontwikkeling",
+    schooltype: "beide", mbo: true, hogeronderwijs: true, bouw: "geen", kwaliteitsstatus: "ontwikkeling",
     soort: "Lab",
     tekst: "Bedien een draaibank, freesmachine en virtuele CNC.", zoektekst: "Bewerk materiaal door te draaien, frezen, boren, tappen en slijpen. Onderzoek spanen en reken met snijsnelheid, voeding en tijd. Voor vmbo, mbo, havo/vwo en hbo.",
     plaatje: "img/verspaningslab.jpg",
@@ -1858,7 +2088,7 @@ window.ONDERDELEN = [
   {
     vak: "techniek", onderwerp: "productietechniek",
     titel: "Fabricagelab",
-    schooltype: "beide", hogeronderwijs: true, bouw: "geen", kwaliteitsstatus: "ontwikkeling",
+    schooltype: "beide", mbo: true, hogeronderwijs: true, bouw: "geen", kwaliteitsstatus: "ontwikkeling",
     soort: "Lab",
     tekst: "Volg spuitgieten, extrusie, metaalvormen en 3D-printen.", zoektekst: "Onderzoek spuitgieten, extrusie, gieten, smeden, walsen, plaatbewerking, FDM, SLA en SLS. Kies een productiemethode op basis van eisen. Voor vmbo, mbo, havo/vwo en hbo.",
     plaatje: "img/fabricagelab.jpg",
@@ -1867,7 +2097,7 @@ window.ONDERDELEN = [
   {
     vak: "techniek", onderwerp: "productietechniek",
     titel: "Productielab",
-    schooltype: "beide", hogeronderwijs: true, bouw: "geen", kwaliteitsstatus: "ontwikkeling",
+    schooltype: "beide", mbo: true, hogeronderwijs: true, bouw: "geen", kwaliteitsstatus: "ontwikkeling",
     soort: "Lab",
     tekst: "Bouw een productielijn, los knelpunten op en bereken OEE.", zoektekst: "Sorteer, vervoer, monteer en verpak producten. Onderzoek transportbanden, pick-and-place, wachtrijen, OEE en statistische kwaliteitscontrole. Voor vmbo, mbo, havo/vwo en hbo.",
     plaatje: "img/productielab.jpg",
@@ -1876,7 +2106,7 @@ window.ONDERDELEN = [
   {
     vak: "techniek", onderwerp: "mechatronica",
     titel: "Roboticalab",
-    schooltype: "beide", hogeronderwijs: true, bouw: "geen", kwaliteitsstatus: "ontwikkeling",
+    schooltype: "beide", mbo: true, hogeronderwijs: true, bouw: "geen", kwaliteitsstatus: "ontwikkeling",
     soort: "Lab",
     tekst: "Bedien een robotarm. Vergelijk robottypen en programmeer virtuele trajecten.", zoektekst: "Robottechniek, robottypen, voorwaartse en inverse kinematica, grijpers, trajectplanning en botsingsdetectie. Voor vmbo, mbo, havo/vwo en hbo.",
     plaatje: "img/roboticalab.jpg",
@@ -1885,7 +2115,7 @@ window.ONDERDELEN = [
   {
     vak: "techniek", onderwerp: "mechatronica",
     titel: "Regeltechnieklab",
-    schooltype: "beide", hogeronderwijs: true, bouw: "geen", kwaliteitsstatus: "ontwikkeling",
+    schooltype: "beide", mbo: true, hogeronderwijs: true, bouw: "geen", kwaliteitsstatus: "ontwikkeling",
     soort: "Lab",
     tekst: "Regel temperatuur, vloeistofniveau en motortoerental. Vergelijk P, PI en PID.", zoektekst: "Onderzoek open en gesloten regelkringen, aan-uitregeling, staprespons, Bodeplot, sampletijd, meetruis en regelaarontwerp. Voor vmbo, mbo, havo/vwo en hbo.",
     plaatje: "img/regeltechnieklab.jpg",
@@ -1894,7 +2124,7 @@ window.ONDERDELEN = [
   {
     vak: "techniek", onderwerp: "mechatronica",
     titel: "Storingsdiagnoselab",
-    schooltype: "beide", hogeronderwijs: true, bouw: "geen", kwaliteitsstatus: "ontwikkeling",
+    schooltype: "beide", mbo: true, hogeronderwijs: true, bouw: "geen", kwaliteitsstatus: "ontwikkeling",
     soort: "Lab",
     tekst: "Meet aan defecte installaties, sluit oorzaken uit en controleer virtueel herstel.", zoektekst: "Storingen in schakelingen, elektromotoren, pneumatiek, hydrauliek, sensoren, PLC en warmtepompen. Analyseer trillingen en thermografie. Voor vmbo, mbo, havo/vwo en hbo.",
     plaatje: "img/storingsdiagnoselab.jpg",
@@ -2004,7 +2234,7 @@ window.ONDERDELEN = [
     titel: "Titreren",
     schooltype: "vmbo", bouw: "bovenbouw",
     soort: "Lab",
-    tekst: "Zoek op welke kleur een indicator heeft bij elke pH en voer zelf een titratie uit.",
+    tekst: "Zoek op welke kleur een indicator heeft bij elke pH en voer zelf een titratie uit.", zoektekst: "Zoek op welke kleur een indicator heeft bij elke pH en voer zelf een titratie uit. Onderzoek in de verdieping ook de equivalentiepunten bij fosforzuur en de titratie van een zwakke base.",
     plaatje: "img/titreerlab.jpg",
     bestand: "scheikunde/titreerlab.html"
   },
@@ -2014,7 +2244,7 @@ window.ONDERDELEN = [
     titel: "Buffers",
     schooltype: "havo/vwo", bouw: "bovenbouw",
     soort: "Lab",
-    tekst: "Onderzoek hoe buffers werken. Verander concentraties en oefen met pH-berekeningen.", zoektekst: "Onderzoek hoe buffers werken. Verander concentraties, bekijk deeltjes en grafieken en oefen met pH-berekeningen op 6-vwo-niveau.",
+    tekst: "Onderzoek hoe buffers werken. Verander concentraties en oefen met pH-berekeningen.", zoektekst: "Onderzoek hoe buffers werken. Verander concentraties, bekijk deeltjes en grafieken en oefen met pH-berekeningen op 6-vwo-niveau. Onderzoek in het titratielab ook fosforzuur en de titratie van een zwakke base.",
     plaatje: "img/buffers.jpg",
     bestand: "scheikunde/buffers/"
   },
@@ -2024,7 +2254,7 @@ window.ONDERDELEN = [
     titel: "Amfolyten",
     schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
     soort: "Lab",
-    tekst: "Oefen hoe een amfolyt als zuur en als base reageert, met pH-berekeningen.", zoektekst: "Oefen hoe een amfolyt als zuur en als base reageert. Onderzoek protonoverdracht, fosfaatverdelingen en pH-berekeningen.",
+    tekst: "Oefen hoe een amfolyt als zuur en als base reageert, met pH-berekeningen.", zoektekst: "Oefen hoe een amfolyt als zuur en als base reageert. Onderzoek protonoverdracht, fosfaatverdelingen en pH-berekeningen. Bekijk aminozuren, het iso-elektrisch punt (pI) en het zwitterion.",
     plaatje: "img/amfolyten.jpg",
     bestand: "scheikunde/amfolyten/"
   },
@@ -2052,7 +2282,7 @@ window.ONDERDELEN = [
     titel: "Enzymen",
     schooltype: "havo/vwo", bouw: "bovenbouw",
     soort: "Lab",
-    tekst: "Kijk hoe enzymen substraat omzetten. Verander temperatuur en pH en voeg een remmer toe.", zoektekst: "Kijk hoe enzymen substraat omzetten. Verander temperatuur en pH, voeg een remmer toe en oefen met energiediagrammen, grafieken en examenopgaven.",
+    tekst: "Kijk hoe enzymen substraat omzetten. Verander temperatuur en pH en voeg een remmer toe.", zoektekst: "Kijk hoe enzymen substraat omzetten. Verander temperatuur en pH, voeg een remmer toe en oefen met energiediagrammen, grafieken en examenopgaven. Vergelijk competitieve en niet-competitieve remming.",
     plaatje: "img/enzymlab.jpg",
     bestand: "scheikunde/enzymen/"
   },
@@ -2143,9 +2373,9 @@ window.ONDERDELEN = [
   {
     vak: "biologie", onderwerp: "ademhaling",
     titel: "Ademhaling",
-    schooltype: "beide", bouw: "onderbouw",
+    schooltype: "beide", bouw: "beide",
     soort: "Lab",
-    tekst: "Volg de lucht van je neus tot in je longblaasjes. Ontdek gaswisseling en verbranding.", zoektekst: "Volg de lucht van je neus tot in je longblaasjes, in een tekening of een 3D-lichaam. Ontdek gaswisseling en verbranding, wat roken met je longen doet en hoe dieren ademen.",
+    tekst: "Volg de lucht van je neus tot in je longblaasjes. Ontdek gaswisseling en verbranding.", zoektekst: "Volg de lucht van je neus tot in je longblaasjes, in een tekening of een 3D-lichaam. Ontdek gaswisseling en verbranding, wat roken met je longen doet en hoe dieren ademen. Met temperatuurregeling en vwo-verdieping over ventilatie, diffusie, partiële druk en hemoglobine.",
     plaatje: "img/ademhalingslab.jpg",
     bestand: "biologie/ademhaling/ademhalingslab.html"
   },
