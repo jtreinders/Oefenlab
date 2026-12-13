@@ -6873,5 +6873,24 @@
       "biologie/fotosynthese/fotosynthese.js",
       "biologie/fotosynthese/model.js"
     ]
+  },
+  {
+    "id": "techniek-werkbank-oefenen",
+    "publicatiedatum": null,
+    "titel": "Fiets, trein, schip en vliegtuig: oefenen op de tekening",
+    "omschrijving": "Oefenen bij Fiets, Trein en spoor, Schepen en Vliegtuig en helikopter gebeurt nu op de tekening zelf: wijs onderdelen aan, voorspel wat er gebeurt, stel iets in en reken in stappen. De vragen zijn in gewone taal en de hint komt pas als je erom vraagt.",
+    "vak": "techniek",
+    "lab": null,
+    "onderdeel": "Oefenen op het model (werkbank-labs)",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1476
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/oefenen/adapter-werkbank.js"
+    ]
   }
 ]
