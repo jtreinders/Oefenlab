@@ -1,5 +1,5 @@
 import {mount,$,option,field,controls,button,head,tasks} from '../lab.js';
-import {map,palette,point,text,path,routeLine,legendDot,naturalEarth} from '../kaart.js';
+import {map,palette,point,text,path,routeLine,legendDot,naturalEarth,clipToLand} from '../kaart.js';
 import {snapshots,views,visiblePlaces} from './atlas.js';
 
 const sources = {
@@ -47,6 +47,8 @@ function paint(ctx,state,phase) {
   const data = snapshots[index];
   const project = map(ctx,views[view].bounds);
   if (theme === 'all' || theme === 'power') {
+    ctx.save();
+    clipToLand(ctx,project);
     data.regions.forEach(([,outline,shade],i) => {
       const color = palette[shade ?? i];
       path(ctx,outline.map(project),{closed:true,color,fill:color+'40',width:3});
@@ -55,6 +57,7 @@ function paint(ctx,state,phase) {
       snapshots[compare].regions.forEach(([,outline]) =>
         path(ctx,outline.map(project),{closed:true,color:'#283645',dash:[8,5],width:2.5}));
     }
+    ctx.restore();
   }
   if (theme === 'all' || theme === 'trade') routeLine(ctx,data.route.points.map(project),{phase});
   if (theme !== 'power') {

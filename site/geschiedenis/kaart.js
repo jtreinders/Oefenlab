@@ -36,6 +36,14 @@ export function map(ctx, bounds) {
   return project;
 }
 
+export function clipToLand(ctx, project) {
+  ctx.beginPath();
+  for (const polygon of land) {
+    for (const ring of polygon) { trace(ctx,ring.map(project)); ctx.closePath(); }
+  }
+  ctx.clip('evenodd');
+}
+
 export function routeLine(ctx, points, {color='#17656b',dash=[],phase}={}) {
   path(ctx,points,{color,width:4,dash});
   const lengths = points.slice(1).map(([x,y],index) => Math.hypot(x-points[index][0],y-points[index][1]));

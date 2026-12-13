@@ -31,7 +31,7 @@ def check_layout(page, width, lab):
     open_lab(page, lab)
     expect(tab(page, "Vrij proberen")).to_have_attribute("aria-selected", "true")
     assert page.evaluate("document.documentElement.scrollWidth") == width
-    expect(page.get_by_role("link", name="Terug naar alle vakken")).to_have_attribute(
+    expect(page.get_by_role("link", name="Terug naar Geschiedenis")).to_have_attribute(
         "href", f"{BASE}/index.html#vak-geschiedenis"
     )
 
