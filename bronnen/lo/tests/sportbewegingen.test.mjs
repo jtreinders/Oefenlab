@@ -1,7 +1,7 @@
 /* Modeltests voor Sportbewegingen: techniekvergelijkingen, anatomie en de vragenbank. */
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {runMetrics, running, landingKnee, jumping, jumpTiming, trajectory, throwChain, throwSpeed, lifting, phaseTime, motion} from '../../../site/natuurkunde/bewegingsanalyselab/model.mjs';
+import {runMetrics, running, landingKnee, jumping, jumpTiming, trajectory, throwChain, throwSpeed, lifting, phaseTime, motion, measures, directionTable, versus, balancing} from '../../../site/natuurkunde/bewegingsanalyselab/model.mjs';
 import {modules} from '../../../site/natuurkunde/bewegingsanalyselab/inhoud.mjs';
 import {muscles, joints, activity} from '../../../site/natuurkunde/bewegingsanalyselab/anatomie.mjs';
 
@@ -104,6 +104,44 @@ test('vragenbank: minstens 12 vragen per onderdeel, één goed antwoord en geldi
     assert.equal(prompts.size, m.vragen.length, `${m.id}: dubbele vragen`);
     for (const s of m.steps) if (s.scene) for (const key of [s.scene.a, s.scene.b].filter(Boolean)) assert.ok(m.presets[key], `${m.id}: stap ${s.title}`);
   }
+});
+
+test('meetwaarden: alleen een richting, geen getallen in de tabel', () => {
+  const kort = {speed:3.3, cadence:180, strike:'hiel', lean:8}, lang = {speed:3.3, cadence:150, strike:'hiel', lean:4};
+  const rows = Object.fromEntries(directionTable([measures('lopen', running(0, kort), kort), measures('lopen', running(0, lang), lang)]).map(([k, ...v]) => [k, v]));
+  assert.deepEqual(rows['Snelheid'], ['gelijk', 'gelijk']);
+  assert.deepEqual(rows['Voet landt vóór heup'], ['dichter onder', 'verder vóór']);
+  assert.deepEqual(rows['Remkracht'], ['minder', 'meer']);
+  const keten = {style:'keten', angle:38, speed:throwSpeed.keten, drag:.02}, arm = {style:'arm', angle:38, speed:throwSpeed.arm, drag:.02};
+  const worp = c => measures('werpen', null, c, trajectory(c));
+  const w = Object.fromEntries(directionTable([worp(keten), worp(arm)]).map(([k, ...v]) => [k, v]));
+  assert.deepEqual(w['Balsnelheid bij loslaten'], ['hoger', 'lager']);
+  assert.deepEqual(w['Bereik'], ['verder', 'minder ver']);
+  // Eén uitvoering: vergeleken met een referentie; zonder referentie een streepje.
+  const solo = directionTable([worp(arm)], worp(keten));
+  assert.equal(solo.find(r => r[0] === 'Balsnelheid bij loslaten')[1], 'lager');
+  assert.equal(directionTable([worp(arm)])[0][1], '–');
+  // Geen enkel getal in de tabel, voor alle bewegingen en alle voorbeelduitvoeringen.
+  for (const m of modules.filter(x => x.id !== 'practicum')) {
+    const keys = Object.keys(m.presets);
+    for (const at of [.1, .5, 1]) {
+      const lists = keys.slice(0, 2).map(k => { const c = m.presets[k].config, path = m.id === 'werpen' ? trajectory(c) : null;
+        const end = m.id === 'lopen' ? running(0, c).stride : motion[m.id].end(c, path);
+        return measures(m.id, motion[m.id].sample(end*at, c, path), c, path); });
+      for (const row of directionTable(lists)) for (const cell of row) assert.doesNotMatch(String(cell), /\d/, `${m.id}: ${row.join(' | ')}`);
+    }
+  }
+  // Springen: de kracht van de vloer wordt vergeleken met de zwaartekracht.
+  const soft = {height:.35, land:.26, mass:60};
+  assert.equal(measures('springen', jumping(phaseTime('springen', soft, 'zweef'), soft), soft)[0].text, 'geen: je raakt de vloer niet');
+  assert.equal(measures('springen', jumping(phaseTime('springen', soft, 'landen'), soft), soft)[0].text, 'groter dan de zwaartekracht');
+  assert.equal(versus(100, 101, ['meer', 'minder']), 'gelijk');
+  assert.ok(balancing(1.6, {support:'een', width:54, shift:68, arms:23}));
+});
+
+test('vragenbank: geen vraag leunt op de lesgetallen van het model', () => {
+  const tekst = JSON.stringify(modules.filter(m => m.id !== 'practicum').map(m => m.vragen));
+  assert.doesNotMatch(tekst, /3,3 m\/s|20 m\/s|14 m\/s/);
 });
 
 function near(a, b, tol = 1e-9) { assert.ok(Math.abs(a - b) < tol, `${a} ≈ ${b}`); }

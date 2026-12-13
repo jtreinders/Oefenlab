@@ -1,7 +1,7 @@
 // Modeltests voor "Trainen en conditie": schemabouwer, hartslag en oefenopgaven.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {analyseer, leegSchema, samenvatting, karvonen, zoneVan, procentReserve, schatMax, ZONES, load, belasting} from '../../../site/biologie/trainingslab/model.mjs';
+import {analyseer, leegSchema, samenvatting, karvonen, zoneVan, procentReserve, schatMax, ONZEKER_MAX, ZONES, load, belasting} from '../../../site/biologie/trainingslab/model.mjs';
 import {maakSchema, SCHEMA_OPGAVEN, HERKENNEN, VOORBEELDEN, UITLEG} from '../../../site/biologie/trainingslab/inhoud.mjs';
 
 const status = (schema, id) => analyseer(schema).find(p => p.id === id);
@@ -17,17 +17,32 @@ test('karvonen: rekenvoorbeeld uit de uitleg en zones', () => {
   for (let i = 1; i < ZONES.length; i++) assert.equal(ZONES[i].van, ZONES[i - 1].tot);
 });
 
-test('maximale hartslag: geen formule voor jongeren, onzekerheid voor volwassenen', () => {
+test('maximale hartslag: overal 220 − leeftijd, met onzekerheid', () => {
   for (const age of [12, 14, 17]) {
     const s = schatMax(age);
-    assert.equal(s.formule, null);
-    assert.equal(s.schatting, 197);
+    assert.equal(s.formule, '220 − leeftijd');
+    assert.equal(s.schatting, 220 - age);
+    assert.equal(s.jong, true);
     assert.ok(s.hoog - s.laag >= 30);
   }
   const adult = schatMax(40);
-  assert.equal(adult.oud, 180);
   assert.equal(adult.schatting, 180);
+  assert.equal(adult.jong, false);
   assert.ok(adult.laag < adult.schatting && adult.hoog > adult.schatting);
+  assert.match(ONZEKER_MAX, /onzeker/);
+  assert.match(ONZEKER_MAX, /jongeren bestaat geen betrouwbare formule/);
+});
+
+test('leerlingtekst noemt geen Tanaka of 208 − 0,7 × leeftijd', async () => {
+  const {readFile} = await import('node:fs/promises');
+  const map = new URL('../../../site/biologie/trainingslab/', import.meta.url);
+  const inhoud = await readFile(new URL('inhoud.js', map), 'utf8');
+  assert.doesNotMatch(inhoud, /Tanaka|208 − 0,7/);
+  const app = await readFile(new URL('app.js', map), 'utf8');
+  const docent = app.indexOf("$('#modelgrenzen').innerHTML");
+  assert.ok(docent > 0);
+  assert.match(app.slice(docent), /Tanaka/);
+  assert.doesNotMatch(app.slice(0, docent), /Tanaka|208 − 0,7/);
 });
 
 test('sessiebelasting: minuten × RPE', () => {

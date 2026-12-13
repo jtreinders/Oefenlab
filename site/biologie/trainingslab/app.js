@@ -2,7 +2,7 @@
 import {$, fmt} from '../../lo/sportlab.js';
 import {canvas, chart, legend, palette} from '../../lo/sportbeeld.js';
 import {DAGEN, DAGKORT, SOORTEN, DOELEN, NIVEAUS, PRINCIPES, ZONES, leegSchema, analyseer, samenvatting, belasting,
-  karvonen, zoneVan, procentReserve, schatMax, energy, adaptation, sample} from './model.js';
+  karvonen, zoneVan, procentReserve, schatMax, ONZEKER_MAX, energy, adaptation, sample} from './model.js';
 import {modules as grafiekModules, UITLEG, VOORBEELDEN, HERKENNEN, SCHEMA_OPGAVEN, PRINCIPE_UITLEG} from './inhoud.js';
 import {maakGrafieken} from './grafieken.js';
 import {esc, weekHTML, legendaHTML, zonesHTML, fittHTML, lichaamSVG, verhoogTekst, dagTekst} from './beeld.js';
@@ -237,8 +237,7 @@ function hartslagHTML() {
     const s = schatMax(leeftijd);
     const max = gemeten && gemeten > rust + 40 && gemeten < 240 ? gemeten : s.schatting;
     const noot = gemeten && max === gemeten ? 'Je gebruikt je eigen gemeten maximum.' :
-      s.formule ? `Geschat maximum: ${s.schatting} (${s.formule}). Dat kan er wel 10 of meer naast zitten. De oude formule 220 − leeftijd geeft ${s.oud}.` :
-      `Voor jongeren bestaat geen betrouwbare formule. Gemiddeld is het maximum ongeveer ${s.schatting}, maar het ligt meestal tussen ${s.laag} en ${s.hoog}. Hier rekenen we met ${s.schatting}. Let dus vooral op RPE en de praattest.`;
+      `Geschat maximum: 220 − ${leeftijd} = ${s.schatting}. ${ONZEKER_MAX}${s.jong ? ` Bij jou kan het maximum ergens tussen ${s.laag} en ${s.hoog} liggen.` : ''} Let dus vooral op RPE en de praattest.`;
     uit = `<p class="small">${noot}</p>${zonesHTML(rust, max)}`;
   }
   return uit;
@@ -738,7 +737,7 @@ function vraagMax(v, r) {
     prompt:`Een docent LO is ${v.leeftijd} jaar. Hij schat zijn maximale hartslag met 220 − leeftijd.`,
     hintTekst:r.stap === 0 ? `Reken 220 − ${v.leeftijd}.` : 'Een formule geeft een gemiddelde van veel mensen.',
     stappen,
-    beeld:{html:`<div class="tw-leeg"><b aria-hidden="true">${r.stap > 0 ? oud : '?'}</b>${r.stap > 0 ? `220 − ${v.leeftijd} = ${oud}. Een andere formule (208 − 0,7 × leeftijd) geeft ${schatMax(v.leeftijd).schatting}.` : 'Maximale hartslag schatten'}</div>`, tekst:'Maximale hartslag schatten met een formule.'},
+    beeld:{html:`<div class="tw-leeg"><b aria-hidden="true">${r.stap > 0 ? oud : '?'}</b>${r.stap > 0 ? `220 − ${v.leeftijd} = ${oud}. ${ONZEKER_MAX}` : 'Maximale hartslag schatten'}</div>`, tekst:'Maximale hartslag schatten met een formule.'},
     na(root) {
       koppelInvoer(root, 'in-max', x => {
         if (dichtbij(x, oud, 0)) return volgendeStap(`220 − ${v.leeftijd} = ${oud}.`);
@@ -751,9 +750,10 @@ function vraagMax(v, r) {
 }
 
 function vraagJong(v, r) {
-  v.lijst ||= husselen([[0, 'Gemiddeld ongeveer 197, maar bij jou kan het 15 tot 20 slagen hoger of lager zijn', true, 'Voor jongeren bestaat geen betrouwbare formule. Daarom gebruik je ook RPE en de praattest.'],
-    [1, `Precies ${220 - v.leeftijd}, want 220 − ${v.leeftijd} = ${220 - v.leeftijd}`, false, 'De formule 220 − leeftijd werkt niet goed voor jongeren. Bij jongeren hangt het maximum nauwelijks af van de leeftijd.'],
-    [2, 'Precies 197', false, '197 is een gemiddelde van veel jongeren. Jouw maximum kan flink hoger of lager zijn.']]);
+  const ruw = 220 - v.leeftijd;
+  v.lijst ||= husselen([[0, `220 − ${v.leeftijd} geeft ongeveer ${ruw}, maar bij jou kan het 15 tot 20 slagen hoger of lager zijn`, true, 'Voor jongeren bestaat geen betrouwbare formule. 220 − leeftijd is alleen een ruwe schatting. Daarom gebruik je ook RPE en de praattest.'],
+    [1, `Precies ${ruw}, want 220 − ${v.leeftijd} = ${ruw}`, false, 'Zo precies is de formule niet. Voor jongeren bestaat geen betrouwbare formule. Het echte maximum kan flink hoger of lager zijn.'],
+    [2, 'Dat kun je alleen met een formule weten, dus de uitkomst klopt', false, 'Een formule geeft een gemiddelde van veel mensen. Je echte maximum kun je alleen zeker weten door het te meten bij een heel zware inspanning.']]);
   return {
     prompt:`Je bent ${v.leeftijd} jaar. Wat kun je zeggen over je maximale hartslag?`,
     hintTekst:'Is er voor jongeren een formule die goed werkt?',
@@ -866,7 +866,7 @@ $('#modelgrenzen').innerHTML = `
   <li><strong>Beweegrichtlijn</strong>: gemiddeld bewegen per dag in het schema en het aantal keer kracht of sport met RPE ≥ 5, vergeleken met de richtlijn voor jongeren (elke dag een uur, 3 × per week spier- en botversterkend).</li>
   <li><strong>Belasting</strong> = minuten × RPE (sessie-RPE volgens Foster).</li></ul>
   <h3>Hartslag</h3>
-  <p>Zones als percentage van de hartslagreserve volgens de ACSM-indeling (10e editie): licht 30–39 %, matig 40–59 %, zwaar 60–84 %, zeer zwaar 85–100 %. De RPE-waarden op de schaal 1–10 en de praattest zijn een benadering; ACSM gebruikt de Borg-schaal 6–20. 220 − leeftijd is onzeker; voor volwassenen rekent de app met 208 − 0,7 × leeftijd (Tanaka) en meldt de onzekerheid. Voor jongeren onder 18 rekent de app met 197 (spreiding ongeveer 180–215) en zegt dat er geen betrouwbare formule is.</p>
+  <p>Zones als percentage van de hartslagreserve volgens de ACSM-indeling (10e editie): licht 30–39 %, matig 40–59 %, zwaar 60–84 %, zeer zwaar 85–100 %. De RPE-waarden op de schaal 1–10 en de praattest zijn een benadering; ACSM gebruikt de Borg-schaal 6–20. De app schat de maximale hartslag overal met 220 − leeftijd (bewuste keuze voor één bekende formule, ook in de calculator). Bij elke uitkomst staat dat die onzeker is en dat er voor jongeren geen betrouwbare formule bestaat. De spreiding bij volwassenen is ongeveer 10–12 slagen (Roy &amp; McCrory). Voor volwassenen is 208 − 0,7 × leeftijd (Tanaka e.a., 2001) iets nauwkeuriger; die formule staat bewust niet in de leerlingtekst. Bij jongeren onder 18 hangt het maximum nauwelijks af van de leeftijd: gemiddeld ongeveer 197, met een spreiding van ongeveer 180–215 (Gelbart e.a., 2017). De calculator toont voor jongeren daarom een marge van 20 slagen rond 220 − leeftijd.</p>
   <h3>Voorbeeldschema's</h3>
   <p>Het cardioschema (wandelen en joggen afwisselen) is een eigen uitwerking van de beweegrichtlijn, geen bronschema. Het krachtschema volgt de richtlijnen van de NSCA voor jongeren: toezicht, warming-up, eerst techniek, 1–3 series van 6–15 herhalingen, 2–3 keer per week op niet-opeenvolgende dagen.</p>
   <h3>Grafieken</h3>
@@ -883,6 +883,7 @@ $('#modelgrenzen').innerHTML = `
   <li><a href="https://dxpprod.nsca.com/globalassets/about/position-statements/position_stand_youth_resistance_training---2009.pdf">NSCA (2009) · Youth resistance training</a></li>
   <li><a href="https://sfu.ca/~ryand/kin343/ACSMresistance.pdf">ACSM (2009) · Progression models in resistance training</a></li>
   <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8581515/">Overzicht intensiteitsindelingen ACSM en ESSA (tabel 1)</a></li>
+  <li><a href="https://doi.org/10.1016/S0735-1097(00)01054-8">Tanaka, Monahan &amp; Seals (2001) · leeftijd en maximale hartslag</a></li>
   <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4831892">Roy &amp; McCrory (2015) · formules voor de maximale hartslag</a></li>
   <li><a href="https://ore.exeter.ac.uk/repository/handle/10871/22287">Gelbart e.a. (2017) · maximale hartslag bij kinderen en jongeren</a></li>
   <li><a href="https://doi.org/10.2165/00007256-200131100-00003">Gastin (2001) · samenwerking van de energiesystemen</a></li>

@@ -49,18 +49,22 @@ def screenshot(page, name, tile=False):
 def motion(page, width):
     open_lab(page, 'beweging', 'lopen')
     expect(page.get_by_role('link', name='← Terug naar Lichamelijke opvoeding')).to_have_attribute('href', BASE + '/index.html#vak-lichamelijke-opvoeding')
-    # Even snel, andere pasfrequentie: B landt verder vóór de heup en remt meer.
-    assert measured_row(page, 'Snelheid') == ['3,3 m/s', '3,3 m/s']
-    a, b = measured_row(page, 'Voet landt vóór heup')
-    assert int(a.split()[0]) < int(b.split()[0])
+    # Even snel, andere pasfrequentie: B landt verder vóór de heup en remt meer. Alleen richtingen, geen getallen.
+    assert measured_row(page, 'Snelheid') == ['gelijk', 'gelijk']
+    assert measured_row(page, 'Voet landt vóór heup') == ['dichter onder', 'verder vóór']
+    assert measured_row(page, 'Remkracht') == ['minder', 'meer']
+    assert not any(ch.isdigit() for ch in page.locator('#meetwaarden table').inner_text())
     press(page, 'Knie')
     expect(page.get_by_role('button', name='Knie', exact=True)).to_have_attribute('aria-pressed', 'true')
     expect(page.locator('.sb-legend')).to_contain_text('Vierhoofdige dijbeenspier')
     page.get_by_role('slider', name='Pasfrequentie').press('End')
-    assert measured_row(page, 'Pasfrequentie')[0] == '220 per min'
+    assert measured_row(page, 'Pasfrequentie') == ['hoger', 'lager']
     choose(page, 'werpen')
-    keten, arm = measured_row(page, 'Bereik')
-    assert float(keten.split()[0].replace(',', '.')) > float(arm.split()[0].replace(',', '.'))
+    assert measured_row(page, 'Bereik') == ['verder', 'minder ver']
+    assert measured_row(page, 'Balsnelheid bij loslaten') == ['hoger', 'lager']
+    page.get_by_label('Vergelijk twee uitvoeringen naast elkaar').uncheck()
+    expect(page.locator('#meetwaarden')).to_contain_text('Vergeleken met:')
+    page.get_by_label('Vergelijk twee uitvoeringen naast elkaar').check()
     choose(page, 'springen')
     press(page, 'Vooraanzicht')
     screenshot(page, f'bewegingsanalyselab-{width}')

@@ -1,6 +1,6 @@
 import {$, fmt, range, selectField, clamp} from '../../lo/sportlab.js';
 import {chart, legend as chartLegend, palette, timeline} from '../../lo/sportbeeld.js';
-import {motion, trajectory, landingKnee, practicum, throwChain, throwSpeed, phaseTime} from './model.js';
+import {motion, trajectory, practicum, throwChain, throwSpeed, phaseTime, measures, directionTable} from './model.js';
 import {paintScene, paintChain, chainColors, zoomNames, line as drawLine} from './figuur.js';
 import {modules, verdictText, verdictMark, sexDifferences} from './inhoud.js';
 import {muscles, joints, activity, workNames, loadNames} from './anatomie.js';
@@ -31,24 +31,12 @@ function sample(id, c, t) {
   return {r:motion[id].sample(clamp(t, 0, end), c, path), path};
 }
 
-function rows(id, r, c, path) {
-  if (id === 'lopen') {
-    const m = r.metrics;
-    return [['Snelheid', n(m.speed, 'm/s', 1)], ['Pasfrequentie', n(m.cadence, 'per min', 0)], ['Paslengte', n(m.step, 'm', 2)],
-      ['Voet landt vóór heup', n(m.land*100, 'cm', 0)], ['Kniehoek bij landen', n(landingKnee(c), '°', 0)],
-      ['Contacttijd', n(m.contact, 's', 2)], ['Steunfase', n(m.stance*100, '% van de cyclus', 0)],
-      ['Op en neer', n(m.bounce*100, 'cm', 1)], ['Remkracht (schatting)', n(m.brake, '× gewicht', 2)]];
-  }
-  if (id === 'springen') return [['Kracht van de vloer nu', n(r.groundForce, 'N', 0)], ['Grootste kracht bij landen', n(r.landingPeak, 'N', 0)],
-    ['Zwaartekracht', n(r.gravity, 'N', 0)], ['Remtijd', n(c.land, 's', 2)], ['Zakken bij landen', n(r.sink*100, 'cm', 0)],
-    ['Kniehoek nu', n(r.pose.knee, '°', 0)], ['Knieën', c.knie === 'binnen' ? 'naar binnen' : 'boven de voeten']];
-  if (id === 'werpen') return [['Balsnelheid bij loslaten', n(c.speed, 'm/s', 1)], ['Afwerphoek', n(c.angle, '°', 0)],
-    ['Bereik', n(path.at(-1).x - path[0].x, 'm', 1)], ['Vluchtduur', n(path.at(-1).t, 's', 2)],
-    ['Heupdraai', c.style === 'arm' ? 'geen' : 'ja'], ['Rompdraai', c.style === 'arm' ? 'geen' : 'ja']];
-  if (id === 'kracht') return [['Last', n(r.force, 'N', 0)], ['Momentarm heup', n(r.hipArm*100, 'cm', 0)], ['Moment op heup', n(r.hipTorque, 'Nm', 0)],
-    ['Momentarm knie', n(r.kneeArm*100, 'cm', 0)], ['Moment op knie', n(r.kneeTorque, 'Nm', 0)], ['Moment op onderrug', n(r.backTorque, 'Nm', 0)]];
-  return [['Marge tot de rand', n(r.margin*100, 'cm', 0)], ['Steunvlak voor–achter', n((r.support[1] - r.support[0])*100, 'cm', 0)],
-    ['Zwaartepunt', r.margin >= 0 ? 'boven het steunvlak' : 'buiten het steunvlak']];
+/* Eén uitvoering in beeld: de meetwaarden worden vergeleken met een andere uitvoering van dezelfde beweging. */
+function referenceFor(id, c) {
+  const m = modules.find(x => x.id === id);
+  const [first, second] = m.pair.map(k => m.presets[k]);
+  const same = Object.keys(first.config).every(k => first.config[k] === c[k]);
+  return same ? second : first;
 }
 
 /* ---------- het beeld ---------- */
@@ -177,10 +165,20 @@ function createViewer(root, measure) {
     legendBox.hidden = !html;
     let m = '';
     if (spec.showMeasure !== false) {
-      const table = results.map(({r, path}, i) => rows(id, r, spec.configs[i], path));
+      const lists = results.map(({r, path}, i) => measures(id, r, spec.configs[i], path));
+      let ref = null, refLabel = '';
+      if (count === 1) {
+        const other = referenceFor(id, spec.configs[0]);
+        const {r, path} = sample(id, other.config, staticTimes ? staticTimes[0] : t);
+        ref = measures(id, r, other.config, path);
+        refLabel = other.label;
+      }
+      const table = directionTable(lists, ref);
+      const head = count > 1 ? spec.labels.map((_, i) => `<th scope="col">${i ? 'B' : 'A'}</th>`).join('') : '<th scope="col">Vergeleken</th>';
       m = `<p class="sport-caption">${results.map(({r}, i) => (count > 1 ? (i ? 'B' : 'A') + ': ' : '') + r.phase).join(' · ')}</p>
-        <table class="sport-table sb-measure"><thead><tr><th scope="col">Meetwaarde</th>${spec.labels.map((_, i) => `<th scope="col">${count > 1 ? (i ? 'B' : 'A') : 'Waarde'}</th>`).join('')}</tr></thead>
-        <tbody>${table[0].map(([k], row) => `<tr><th scope="row">${k}</th>${table.map(tb => `<td>${tb[row][1]}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+        <p class="small sb-richting">${count > 1 ? 'Elke cel vergelijkt die uitvoering met de andere.' : `Vergeleken met: ${esc(refLabel)}.`} Je ziet alleen een richting, geen precieze getallen.</p>
+        <table class="sport-table sb-measure"><thead><tr><th scope="col">Meetwaarde</th>${head}</tr></thead>
+        <tbody>${table.map(([k, ...cells]) => `<tr><th scope="row">${k}</th>${cells.map(v => `<td>${v}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
     }
     if (m !== lastMeasure) { measure.innerHTML = m; lastMeasure = m; }
   }
@@ -476,7 +474,7 @@ function questionSpec(after = false) {
   const configs = keys.map(k => ({...m.presets[k].config}));
   return {id:m.id, configs, labels:keys.map((_, i) => keys.length > 1 ? `Uitvoering ${i ? 'B' : 'A'}` : 'Het beeld'), tags:after ? keys.map(k => m.presets[k].verdict) : null,
     times:configs.map(c => phaseTime(m.id, c, scene.at)), zoom:scene.zoom || 'heel', muscles:after ? true : !!scene.spieren, joints:after, lines:!!scene.lijnen,
-    front:!!scene.voor, act:after, chain:!!scene.keten || after, lockLayers:!after, showMeasure:after || !!scene.lijnen,
+    front:!!scene.voor, act:after, chain:!!scene.keten || after, lockLayers:!after, showMeasure:after || (!!scene.lijnen && keys.length > 1),
     markers:!after && v.type === 'wijs' ? {soort:v.soort, items:Q.marks, tried:Q.tried, onPick:pickMark} : null};
 }
 
@@ -604,9 +602,10 @@ function renderResult(root) {
 
 /* ---------- Voor de docent ---------- */
 $('#modelgrenzen').innerHTML = `
-  <p>Voor vmbo-TL en havo bovenbouw (LO2, BSM, biologie, NaSk). Per beweging zie je een goede en een minder goede uitvoering naast elkaar, met spieren die oplichten en gewrichten die belast worden. Oefenen bevat vragen op het beeld: fase herkennen, spiergroep kiezen, uitvoeringen vergelijken, aanwijzen en rekenen.</p>
+  <p>Voor vmbo-TL en havo bovenbouw (LO2, BSM, biologie, NaSk). Per beweging zie je een goede en een minder goede uitvoering naast elkaar, met spieren die oplichten en gewrichten die belast worden. Oefenen bevat vragen op het beeld: fase herkennen, spiergroep kiezen, uitvoeringen vergelijken, voorspellen, aanwijzen en rekenen. Rekenvragen geven hun eigen getallen in de vraag; ze lezen niets af uit het model.</p>
   <h3>Wat het beeld wel en niet is</h3>
-  <ul><li><strong>Figuur.</strong> Een zelfgetekende sporter in zijaanzicht, met lengtes van de lichaamsdelen volgens de verhoudingen van Winter (lengte ongeveer 1,80 m). Spieren zijn vereenvoudigde vlakken op de plek van de spiergroep, geen anatomische tekening. Alleen de spieren aan de kant van de kijker worden getoond.</li>
+  <ul><li><strong>Meetwaarden als richting.</strong> De tabel en het beeld tonen geen getallen meer, alleen een richting: hoger of lager, meer of minder, langer of korter, of gelijk (een verschil onder 2 % telt als gelijk). Twee uitvoeringen worden met elkaar vergeleken. Bij één uitvoering vergelijkt de tabel met de eerste voorbeelduitvoering van die beweging, of met de tweede als je de eerste al bekijkt. Het model rekent intern wel met getallen. Die getallen zijn <strong>lesaannames</strong> om het verschil zichtbaar te maken, geen metingen aan echte sporters; daarom staan ze niet in beeld. De schuifregelaars bij Vrij proberen en de grafieken bij <em>Grafieken van bewegingen</em> tonen nog wel getallen: dat zijn instellingen en natuurkundige grootheden die de leerling zelf kiest.</li>
+  <li><strong>Figuur.</strong> Een zelfgetekende sporter in zijaanzicht, met lengtes van de lichaamsdelen volgens de verhoudingen van Winter (lengte ongeveer 1,80 m). Spieren zijn vereenvoudigde vlakken op de plek van de spiergroep, geen anatomische tekening. Alleen de spieren aan de kant van de kijker worden getoond.</li>
   <li><strong>Spieren en gewrichten.</strong> Welke spier in welke fase werkt komt uit Novacheck (1998) voor lopen en Seroyer e.a. (2010) voor werpen. Volle kleur = spier verkort (concentrisch), strepen = spier remt af (excentrisch), gestippelde rand = houdt vast (isometrisch). De dikte van de ring bij een gewricht is een grove indeling in licht, middel en zwaar, geen gemeten kracht.</li>
   <li><strong>Hardlopen.</strong> Paslengte = snelheid : passen per seconde. De voet landt in het model 0,35 × paslengte − 0,22 m vóór de heup (minimaal 4 cm, maximaal 40 cm), en komt los 0,5 m achter de heup. De contacttijd is die afstand gedeeld door de snelheid. Zo wordt de steunfase korter bij een hoger tempo: van ongeveer 33 % bij langzaam joggen tot ongeveer 21 % bij 8 m/s. Novacheck noemt ongeveer 39 % bij hardlopen, 36 % bij sprinten en 22 % bij topsprinters: het model zit bij joggen dus wat lager. De remkracht is een schatting: de kracht van de vloer wijst ongeveer langs het been, met een piek volgens een halve sinus. Gebruik de getallen om te vergelijken, niet als meetwaarde.</li>
   <li><strong>Pasfrequentie.</strong> Heiderscheit e.a. (2011, 45 recreatieve lopers op een loopband) vonden bij +5 % en +10 % passen bij gelijke snelheid: minder op-en-neer gaan van het zwaartepunt, minder remimpuls, een kleinere afstand tussen voet en zwaartepunt bij de landing en minder energieopname in de knie (ongeveer 20 % en 34 % minder). Het gaat om een kort effect bij gezonde lopers.</li>

@@ -255,10 +255,15 @@ export function zoneVan(rust, max, hartslag) {
   return {procent:p, zone:ZONES.find(z => p < z.tot) || ZONES.at(-1)};
 }
 
-// Schatting van de maximale hartslag. Voor jongeren onder 18 bestaat geen betrouwbare formule:
-// gemiddeld ongeveer 197 slagen/min, de meeste jongeren tussen 180 en 215 (Gelbart e.a.).
+// Schatting van de maximale hartslag met 220 − leeftijd (besluit JT: overal dezelfde, bekende formule).
+// De uitkomst is onzeker: bij volwassenen zit hij er vaak 10 slagen of meer naast. Voor jongeren onder 18
+// bestaat geen betrouwbare formule; daar is de spreiding nog groter (15 tot 20 slagen, Gelbart e.a.).
 export function schatMax(leeftijd) {
-  if (leeftijd < 18) return {schatting:197, laag:180, hoog:215, formule:null};
-  const schatting = Math.round(208 - .7 * leeftijd);
-  return {schatting, laag:schatting - 12, hoog:schatting + 12, formule:'208 − 0,7 × leeftijd', oud:220 - leeftijd};
+  const schatting = 220 - leeftijd;
+  const jong = leeftijd < 18;
+  const marge = jong ? 20 : 12;
+  return {schatting, laag:schatting - marge, hoog:schatting + marge, formule:'220 − leeftijd', jong};
 }
+
+// Vaste waarschuwing bij elke uitkomst van 220 − leeftijd.
+export const ONZEKER_MAX = 'Deze uitkomst is onzeker: je echte maximum kan 10 slagen of meer hoger of lager zijn. Voor jongeren bestaat geen betrouwbare formule.';
