@@ -80,14 +80,80 @@ window.GR = {
   },
 
   /* ai: tempo van de anderen · wbc: aantal witte bloedcellen · schade: energie per botsing
+     wbcAi: kans dat een ander bij een botsing met een witte bloedcel uitvalt.
+     slagKost: energie per zweepslag van jou.
      pech: kans per seconde dat de koploper (als die vóór jou ligt) uitvalt door slijm of een witte bloedcel.
+     aantal: aantal zaadcellen met een naam · massa: extra zaadcellen zonder naam (alleen beeld) · slim: kans dat een ander de goede eileider kiest.
      Rustig: trager, minder straf, je valt niet af door een witte bloedcel, hoogstens 1 ster. */
   standen: {
-    rustig:  { naam: 'Rustig',  ai: 0.78, wbc: 0.6, schade: 15, pech: 0.06 },
-    normaal: { naam: 'Normaal', ai: 0.9,  wbc: 1.0, schade: 30, pech: 0.04 },
-    snel:    { naam: 'Turbo',   ai: 1.0,  wbc: 1.4, schade: 30, pech: 0.03 }
+    rustig:   { naam: 'Rustig',   ai: 0.78, wbc: 0.6, wbcAi: 0.3, slagKost: 0.2, schade: 15, pech: 0.06,  aantal: 8,  massa: 0,   slim: 0.5 },
+    normaal:  { naam: 'Normaal',  ai: 0.88, wbc: 1.0, wbcAi: 0.2, slagKost: 0.22, schade: 30, pech: 0.04,  aantal: 8,  massa: 0,   slim: 0.5 },
+    snel:     { naam: 'Turbo',    ai: 0.96, wbc: 1.4, wbcAi: 0.15, slagKost: 0.3, schade: 30, pech: 0.03,  aantal: 8,  massa: 0,   slim: 0.6 },
+    moeilijk: { naam: 'Moeilijk', ai: 1.02, wbc: 1.7, wbcAi: 0.1, slagKost: 0.32, schade: 35, pech: 0.015, aantal: 16, massa: 300, slim: 0.75 }
   },
 
   kleuren: ['#ffffff', '#ffd23f', '#3ee8ff', '#5dff8f', '#ff9b3d', '#b38cff', '#ff6b9a', '#9be15d'],
-  namen: ['Jij', 'Snelle Sjaak', 'Zwiep', 'Kwik', 'Turbo Tim', 'Flits', 'Zoef', 'Spurt']
+  /* In Moeilijk ben jij geel; de anderen krijgen dan geen geel. */
+  kleurenMoeilijk: ['#ffffff', '#3ee8ff', '#5dff8f', '#ff9b3d', '#b38cff', '#ff6b9a', '#9be15d', '#8fd3ff', '#ffb3d9', '#c9f2ff'],
+  namen: ['Jij', 'Snelle Sjaak', 'Zwiep', 'Kwik', 'Turbo Tim', 'Flits', 'Zoef', 'Spurt',
+          'Raket', 'Bliksem', 'Schicht', 'Komeet', 'Pijl', 'Storm', 'Wervel', 'Vlam'],
+
+  /* Spelvorm "Niet zwanger worden": keuze vlak voor de zaadlozing. Teksten voor het eindscherm. */
+  methoden: {
+    geen: { naam: 'Geen anticonceptie', soaVeilig: false,
+      uitleg: 'Zonder anticonceptie kan de vrouw zwanger worden. Er is ook geen bescherming tegen soa’s.' },
+    condoom: { naam: 'Condoom', soaVeilig: true,
+      afloop: 'Het condoom vangt alle zaadcellen op, in het topje. Er komt geen zaadcel bij de eicel: geen bevruchting.',
+      uitleg: 'Een condoom zit om de penis. Het vangt het sperma op. Een condoom beschermt tegen zwangerschap én tegen soa’s.' },
+    vrouwencondoom: { naam: 'Vrouwencondoom', soaVeilig: true,
+      afloop: 'Het vrouwencondoom vangt alle zaadcellen op in de vagina. Ze komen niet bij de baarmoedermond: geen bevruchting.',
+      uitleg: 'Een vrouwencondoom is een zakje dat de vagina bekleedt. De ring binnenin houdt het op zijn plek. De ring bij de ingang blijft buiten de vagina. Het sperma blijft in het zakje. Een vrouwencondoom beschermt tegen zwangerschap én tegen soa’s.' },
+    pessarium: { naam: 'Pessarium', soaVeilig: false,
+      afloop: 'De zaadcellen komen tot de baarmoedermond. Daar houdt het pessarium ze tegen: geen bevruchting.',
+      uitleg: 'Een pessarium is een rubberen kapje vóór de baarmoedermond. Meestal gebruik je het met een zaaddodende gel. Een pessarium is minder betrouwbaar dan een condoom of de pil. Het wordt nog maar weinig gebruikt.' },
+    spiraal: { naam: 'Spiraal', soaVeilig: false,
+      uitleg: 'Een arts plaatst een spiraal in de baarmoeder. Een koperspiraal maakt zaadcellen minder beweeglijk. Zo voorkomt hij de bevruchting. Lukt een bevruchting toch, dan voorkomt hij de innesteling in de baarmoeder. Een hormoonspiraal maakt het slijm in de baarmoederhals dikker. Dan komen zaadcellen er moeilijk door. In dit spel zit er een koperspiraal: in de baarmoeder zwemmen alle zaadcellen trager.' },
+    pil: { naam: 'De pil', soaVeilig: false,
+      uitleg: 'De pil bevat hormonen. Die houden de eisprong tegen. Zonder eisprong is er geen eicel, dus ook geen bevruchting. De pil werkt alleen als je hem goed slikt. Ben je een pil vergeten of heb je overgegeven? Dan werkt hij misschien niet.' }
+  },
+  geenSoaBescherming: 'Beschermt níet tegen soa’s.',
+
+  /* Optie "Kans op soa". Kort en feitelijk (bronnen: Soa Aids Nederland, sense.info, RIVM). */
+  soaKans: 0.4,
+  soas: [
+    { naam: 'Chlamydia', wat: 'Een bacterie.',
+      klachten: 'Vaak geen klachten. Soms branderig plassen of meer afscheiding.',
+      doen: 'Laat je testen bij de huisarts of het Centrum Seksuele Gezondheid van de GGD. Chlamydia is te genezen met antibiotica. Zonder behandeling kun je onvruchtbaar worden.' },
+    { naam: 'Gonorroe (druiper)', wat: 'Een bacterie.',
+      klachten: 'Branderig plassen en afscheiding uit penis of vagina. Soms geen klachten.',
+      doen: 'Laat je testen. Gonorroe is te genezen met antibiotica.' },
+    { naam: 'Syfilis', wat: 'Een bacterie.',
+      klachten: 'Eerst een pijnloos zweertje op de plek van besmetting. Zonder behandeling kan syfilis later ernstige schade geven.',
+      doen: 'Laat je testen. Syfilis is te genezen met antibiotica.' },
+    { naam: 'Herpes genitalis', wat: 'Een virus.',
+      klachten: 'Pijnlijke blaasjes bij de geslachtsdelen. De blaasjes kunnen steeds terugkomen.',
+      doen: 'Herpes is niet te genezen. Medicijnen helpen wel tegen de klachten. Ga naar de huisarts.' },
+    { naam: 'Hiv', wat: 'Een virus. Het tast je afweersysteem aan.',
+      klachten: 'Vaak eerst geen klachten, of klachten als bij griep.',
+      doen: 'Hiv is niet te genezen. Met medicijnen kun je goed leven en geef je hiv niet meer door. Na een risico: binnen 72 uur PEP-medicijnen halen bij de huisarts, de GGD of de spoedeisende hulp. Laat je testen.' },
+    { naam: 'Hpv (genitale wratten)', wat: 'Een virus.',
+      klachten: 'Sommige typen geven wratjes bij de geslachtsdelen. Andere typen kunnen later kanker geven, zoals baarmoederhalskanker.',
+      doen: 'Wratten zijn te behandelen. Er is een vaccin tegen hpv.' },
+    { naam: 'Trichomonas', wat: 'Een eencellige parasiet.',
+      klachten: 'Jeuk en afscheiding. Mannen hebben vaak geen klachten.',
+      doen: 'Laat je testen. Trichomonas is te behandelen met medicijnen.' },
+    { naam: 'Hepatitis B', wat: 'Een virus. Het geeft een ontsteking van de lever.',
+      klachten: 'Vaak geen klachten. Soms moe, misselijk of een gele huid.',
+      doen: 'Laat je testen. Er is een vaccin tegen hepatitis B.' }
+  ],
+  soaAlgemeen: 'Veel soa’s geven geen klachten. Laat je testen als je onveilig seks hebt gehad: bij de huisarts of gratis en anoniem bij het Centrum Seksuele Gezondheid van de GGD (onder de 25). Info: sense.info.',
+  soaGeen: 'Deze keer geen soa, maar zonder condoom is er altijd een kans. Alleen een condoom (of vrouwencondoom) beschermt tegen soa’s.',
+  soaVeilig: 'Goed gedaan: je hebt geen soa opgelopen. Een condoom beschermt tegen zwangerschap én soa’s.',
+  soaVeiligKlein: 'Tegen herpes en hpv beschermt een condoom niet helemaal: die gaan ook over via huidcontact.',
+
+  /* Spelvorm "Wel zwanger worden": cyclus van 28 dagen. */
+  cyclus: {
+    eisprongVan: 11, eisprongTot: 17, kansGeen: 0.05,
+    disclaimer: 'Je weet nooit precies wanneer de eisprong is. Cycli verschillen en kunnen per maand verschuiven. Ook buiten de ‘vruchtbare dagen’ kun je zwanger raken.'
+  }
 };
