@@ -1,7 +1,8 @@
 // Vragenbank voor Oefenen. Drie rondes per sport: 1 herkennen, 2 overtal en ruimte, 3 tactiek kiezen.
 // Typen: kies (meerkeuze; de eerste optie is goed), zone (klik een vak), speler (klik een speler),
 // sleep (verplaats een speler; het model controleert de nieuwe stand).
-import {matchup, zoneCounts, zoneZin, zoneOf, passLane, lijnAfstand} from './opstellingen.js';
+import {matchup, zoneCounts, zoneZin, zoneOf, passLane, lijnAfstand, drukZetten, opstellingsfouten, vastePlekken} from './opstellingen.js';
+import {hulpStand, verdedigStand, gameLine} from './kaarten.js';
 import {sports, rotate} from './model.js';
 
 const vakNamen = ['het eigen derde', 'het middenveld', 'het laatste derde'];
@@ -13,6 +14,20 @@ const vrijeLijnen = (van, grens = 3) => actors => Object.keys(actors)
   .filter(id => id !== van && id !== 'bal' && id[0] === van[0] && id.slice(1) !== '1' && passLane(actors, van, id) >= grens);
 
 export const rondes = ['Opstellingen herkennen', 'Overtal en ruimte', 'Tactiek kiezen'];
+
+const afstand = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+// De speler van een team die het dichtst bij de bal staat (bij druk zetten: het point).
+const dichtstBijBal = team => actors => [Object.keys(actors).filter(id => id[0] === team && id.slice(1) !== '1')
+  .sort((a, b) => afstand(actors[a], actors.bal) - afstand(actors[b], actors.bal))[0]];
+// De speler van B met de bal.
+const houder = actors => dichtstBijBal('B')(actors)[0];
+// Game line (hockey): speler 3 staat boven spits 10 van B, minstens 2 m dieper, en beide passlijnen zijn vrij.
+const gameLineOk = actors => actors.A3.y < actors.B10.y && actors.A3.x < actors.B10.x - 2 &&
+  passLane(actors, 'A4', 'A3') >= 3 && passLane(actors, 'A3', 'A2') >= 3;
+// Basketbal: de top-spot en de ring (FIBA: 1,575 m van de achterlijn), vanuit team A gezien.
+const topSpot = {x: .68 * 28, y: 7.5};
+const ring = {x: 28 - 1.575, y: 7.5};
+const zoneGat = actors => Math.min(...Object.keys(actors).filter(id => id[0] === 'B').map(id => afstand(actors.A1, actors[id])));
 
 export const vragen = {
   voetbal: [
@@ -103,7 +118,61 @@ export const vragen = {
       hint:'De verdediger moet om de screener heen lopen.', uitleg:'Door het screen raakt de verdediger zijn aanvaller even kwijt. Zo ontstaat overtal.'},
     {ronde:3, type:'kies', vraag:'Welke oefenvorm traint aanvallen tegen een zone?', bord:{},
       opties:[['5 tegen 5: de bal moet drie keer van kant wisselen'], ['1 tegen 1 vanaf de vleugel','Dat traint de 1-tegen-1, niet het laten schuiven van een zone.'], ['Vrije worpen','Daar speelt geen verdediging mee.']],
-      hint:'Een zone moet je laten schuiven.', uitleg:'Door de bal snel van kant te wisselen moet de zone steeds mee. Dan ontstaat er een vrije man.'}
+      hint:'Een zone moet je laten schuiven.', uitleg:'Door de bal snel van kant te wisselen moet de zone steeds mee. Dan ontstaat er een vrije man.'},
+    {ronde:1, type:'speler', vraag:'Team A speelt 5 buiten. Klik op de speler op de top.', bord:{A:'5 buiten'},
+      goed:['A1'], fout:{A2:'Dat is een vleugel.', A3:'Dat is een vleugel.', A4:'Dat is een hoek.', A5:'Dat is een hoek.'},
+      hint:'De top is de plek recht voor de basket, buiten de driepuntslijn.', uitleg:'Speler 1 staat op de top.'},
+    {ronde:1, type:'speler', vraag:'Speler 2 heeft de bal. Klik op de aanvaller die drie passes van de bal staat.', bord:{A:'5 buiten', zet:{bal:[.8,.83]}},
+      goed:['A5'], fout:{A1:'Eén pass: van 2 naar de top.', A4:'Eén pass: van 2 naar de hoek.', A3:'Twee passes: via de top.'},
+      hint:'Tel korte passes langs de plekken: vleugel, top, vleugel, hoek.', uitleg:'Van 2 naar 1, naar 3, naar 5: drie passes. Zijn verdediger mag het verst van hem af staan.'},
+    {ronde:1, type:'kies', vraag:'Wat is een backdoor?', bord:{A:'5 buiten', B:'Mandekking', zet:{B3:[.78,.2]}},
+      opties:[['Achter je verdediger langs naar de basket snijden'], ['Een pass achter je rug','Dat is een techniek, geen snijbeweging.'], ['Terugdribbelen naar de top','Dan ga je juist weg van de basket.']],
+      hint:'Back-door: de achterdeur.', uitleg:'Staat je verdediger in de passlijn, dan snijd je achter hem langs.'},
+    {ronde:1, type:'kies', vraag:'Wat is de helplijn?', bord:{A:'5 buiten', B:'Mandekking', zet:hulpStand},
+      opties:[['Een denkbeeldige lijn van basket naar basket door het midden'], ['De driepuntslijn','Die lijn gaat over punten, niet over helpen.'], ['De lijn tussen jou en je eigen man','Dat is de passlijn naar je man.']],
+      hint:'Waar staan de verdedigers die ver van de bal zijn?', uitleg:'Vanaf de helplijn kun je snel helpen als iemand naar de basket dribbelt.'},
+    {ronde:1, type:'speler', vraag:'Klik op de verdediger van B die op de helplijn het dichtst bij de basket staat.', bord:{A:'5 buiten', B:'Mandekking', zet:hulpStand},
+      goed:['B5'], team:'B', fout:{B3:'Speler 3 staat ook bij de helplijn, maar verder van de basket.', B2:'Die verdedigt de bal.', B4:'Die ontzegt de pass naar de hoek.', B1:'Die staat één pass van de bal.'},
+      hint:'Zoek de verdediger van de aanvaller die het verst van de bal staat.', uitleg:'Speler 5 dekt de man die drie passes van de bal staat. Hij kan het verst helpen.'},
+    {ronde:2, type:'sleep', vraag:'Speler 1 passte naar 2 en snijdt naar de basket. Sleep speler 3 naar de lege plek op de top.', bord:{A:'5 buiten', B:'Mandekking', zet:{A1:[.9,.52], bal:[.8,.83]}},
+      speler:'A3', check:(counts, actors) => afstand(actors.A3, topSpot) < 1.8,
+      foutTekst:actors => `Speler 3 staat ${fmt(afstand(actors.A3, topSpot))} meter van de top. Ga recht voor de basket staan, buiten de driepuntslijn.`,
+      hint:'De top ligt recht voor de basket. Daar stond speler 1.', uitleg:'Speler 3 vult de plek. Zo blijven alle plekken gevuld en blijft er ruimte.'},
+    {ronde:2, type:'speler', vraag:'Speler 3 heeft de top gevuld. Welke speler vult nu de vleugel van speler 3?', bord:{A:'5 buiten', zet:{A1:[.9,.52], A3:[.68,.5], bal:[.8,.83]}},
+      goed:['A5'], fout:{A4:'Speler 4 staat aan de balkant. De lege plek ligt aan de andere kant.', A2:'Speler 2 heeft de bal.', A1:'Speler 1 is de snijder. Hij loopt straks door naar de lege hoek.'},
+      hint:'Wie staat het dichtst bij de lege vleugel?', uitleg:'De speler uit de hoek schuift door naar de vleugel. Daarna loopt de snijder naar de lege hoek.'},
+    {ronde:2, type:'sleep', vraag:'Speler 2 heeft de bal op de rechtervleugel. Sleep verdediger 3 naar de helplijn, dicht bij de basket.', bord:{A:'5 buiten', B:'Mandekking', zet:{bal:[.8,.83]}},
+      speler:'B3', check:(counts, actors) => Math.abs(actors.B3.y - sports.basketbal.width / 2) < 1.3 && actors.B3.x > sports.basketbal.length * .72,
+      foutTekst:actors => Math.abs(actors.B3.y - sports.basketbal.width / 2) >= 1.3 ? `Verdediger 3 staat ${fmt(Math.abs(actors.B3.y - sports.basketbal.width / 2))} meter naast de helplijn. Ga naar het midden.` : 'Je staat op de helplijn, maar te ver van de basket.',
+      hint:'De helplijn loopt door het midden van het veld, van basket naar basket.', uitleg:'Van hieruit kan verdediger 3 helpen én zijn eigen man zien.'},
+    {ronde:2, type:'speler', vraag:'Speler 2 dribbelt langs zijn verdediger naar de basket. Klik op de verdediger die het best kan helpen.', bord:{A:'5 buiten', B:'Mandekking', zet:{...hulpStand, A2:[.86,.66], B2:[.8,.78], bal:[.87,.64]}},
+      goed:['B5'], team:'B', fout:{B1:'Speler 1 staat boven de lijn van de bal. Hij komt van de zijkant en is te laat.', B4:'Dan staat de hoek vrij voor een makkelijke pass.', B3:'Speler 3 staat verder weg. Hij helpt de helper.', B2:'Die is net gepasseerd.'},
+      hint:'Help werkt het best tussen de bal en de basket.', uitleg:'Speler 5 staat op de helplijn, onder de bal. Hij stapt in de weg van de dribbelaar.'},
+    {ronde:2, type:'sleep', vraag:'B speelt een 2-3 zone. Sleep speler 1 naar een gat in de zone: minstens 2,5 meter van elke verdediger en binnen 7 meter van de ring.', bord:{A:'5 buiten', B:'2-3 zone'},
+      speler:'A1', check:(counts, actors) => zoneGat(actors) >= 2.5 && afstand(actors.A1, ring) <= 7,
+      foutTekst:actors => afstand(actors.A1, ring) > 7 ? `Speler 1 staat ${fmt(afstand(actors.A1, ring))} meter van de ring. Kom dichterbij.` : `De dichtstbijzijnde verdediger staat ${fmt(zoneGat(actors))} meter van je. Zoek een plek tussen twee verdedigers in.`,
+      hint:'Kijk naar de ruimte tussen de voorste twee en de achterste drie verdedigers.', uitleg:'Tussen de verdedigers in moeten er twee kiezen wie jou neemt. Zo maak je de zone onrustig.'},
+    {ronde:3, type:'kies', vraag:'Wanneer dribbel je in 5 buiten naar de basket?', bord:{A:'5 buiten', B:'Mandekking'},
+      opties:[['Als je verdediger uit positie is, bijvoorbeeld na vijf passes'], ['Meteen als je de bal krijgt','Dan staat de verdediging nog goed. Laat eerst de bal bewegen.'], ['Nooit: in 5 buiten wordt alleen gepast','Dribbelen mag wel, maar op het goede moment.']],
+      hint:'Wanneer is de verdediging het zwakst?', uitleg:'Na veel passes of als je verdediger op je af komt rennen, staat hij uit positie.'},
+    {ronde:3, type:'kies', vraag:'Speler 2 schiet. Wat doet de speler op de top?', bord:{A:'5 buiten', B:'Mandekking'},
+      opties:[['Hij loopt terug als safety'], ['Hij gaat ook voor de rebound','Dan staat er niemand terug tegen een snelle tegenaanval.'], ['Hij blijft op de top staan','Hij moet terug, zodat hij een tegenaanval kan stoppen.']],
+      hint:'Wie houdt een snelle tegenaanval tegen?', uitleg:'De topspeler is de safety. Drie anderen gaan voor de rebound.'},
+    {ronde:3, type:'kies', vraag:'Een medespeler dribbelt naar de basket. Wat doen de drie andere aanvallers zonder bal?', bord:{A:'5 buiten', B:'Mandekking'},
+      opties:[['Ze spotten op achter de driepuntslijn'], ['Ze snijden allemaal naar de basket','Dan wordt het vak te vol. Eén speler snijdt mee, drie staan klaar om te schieten.'], ['Ze lopen naar de bal toe','Dan nemen ze hun verdedigers mee naar de bal.']],
+      hint:'Eén speler snijdt mee. En de rest?', uitleg:'Opspotten: klaarstaan om te schieten als jouw verdediger gaat helpen.'},
+    {ronde:3, type:'kies', vraag:'Je verdediger staat in de passlijn. Wat doe je?', bord:{A:'5 buiten', B:'Mandekking', zet:{B3:[.78,.2]}},
+      opties:[['Een backdoor: achter hem langs naar de basket'], ['Blijven staan en om de bal vragen','Hij onderschept dan de pass.'], ['Een screen zetten voor jezelf','Een screen zet je voor een medespeler.']],
+      hint:'Hij staat vóór je. Wat ligt er achter hem?', uitleg:'Achter je verdediger is ruimte. Snijd snel naar de basket.'},
+    {ronde:3, type:'kies', vraag:'Je helpt tegen een dribbelaar. Wanneer ga je terug naar je eigen man?', bord:{},
+      opties:[['Als de dribbelaar stopt of zijn eigen verdediger terug is'], ['Pas als er geschoten is','Dan staat je eigen man al lang vrij.'], ['Nooit: je neemt de dribbelaar over','Dat is wisselen. Bij helpen en herstellen ga je terug.']],
+      hint:'Helpen en … ?', uitleg:'Helpen en herstellen: zodra de dreiging weg is, ga je terug naar je eigen man.'},
+    {ronde:3, type:'kies', vraag:'Waarom raden bonden een zone af voor spelers onder de 15 jaar?', bord:{},
+      opties:[['Jonge spelers leren dan minder aanvallen en verdedigen'], ['Een zone is te makkelijk te verslaan','Voor jonge spelers is een zone juist moeilijk te verslaan.'], ['Een zone is in alle wedstrijden verboden','Niet in alle wedstrijden. Sommige jeugdcompetities verbieden het wel.']],
+      hint:'Denk aan wat spelers leren bij mandekking: helpen, herstellen, naar de basket gaan.', uitleg:'Tegen een zone kunnen jonge spelers moeilijk naar de basket. Verdedigers leren minder helpen.'},
+    {ronde:3, type:'kies', vraag:'Welke oefenvorm traint de helplijn?', bord:{},
+      opties:[['Vier tegen vier: verschuiven bij elke pass'], ['Vrije worpen','Daar speelt geen verdediging mee.'], ['Vijf plekken en twintig passes','Daar spelen nog geen verdedigers mee.']],
+      hint:'Zoek een vorm met verdedigers die bij elke pass bewegen.', uitleg:'Bij elke pass schuift iedereen naar zijn nieuwe plek: bij de bal, één pass weg of op de helplijn.'}
   ],
   volleybal: [
     {ronde:1, type:'speler', vraag:'Klik op de speler van team A die op positie 1 staat.', bord:{A:'5-1'},
@@ -130,7 +199,7 @@ export const vragen = {
     {ronde:2, type:'zone', vraag:'Team A speelt 5-1 en heeft drie keer geroteerd. Klik op het deel van het net waar A nu ondertal heeft.', bord:{A:'5-1', B:'5-1', rotA:3, rollen:true},
       goed:ondertal(), hint:'Zoek waar de spelverdeler nu staat.', uitleg:'De spelverdeler staat nu voor. Dan heb je ook in 5-1 maar twee aanvallers aan het net.'},
     {ronde:3, type:'kies', vraag:'Je team is beginner. Je wilt eenvoudige afspraken: er staat altijd een spelverdeler voor aan het net. Welk systeem past?', bord:{},
-      opties:[['4-2'], ['5-1','Daar moet de spelverdeler soms van achteren naar voren lopen. Dat is lastiger.'], ['6-0','Dat systeem bestaat niet in dit lab. Iemand moet de bal klaarleggen.']],
+      opties:[['4-2'], ['5-1','Daar moet de spelverdeler soms van achteren naar voren lopen. Dat is lastiger.'], ['6-2','Daar moet de spelverdeler in elke rotatie van achteren naar voren lopen. Dat is het lastigst.']],
       hint:'In welk systeem heb je twee spelverdelers?', uitleg:'In 4-2 staat altijd een van de twee spelverdelers voor.'},
     {ronde:3, type:'kies', vraag:'Je hebt één heel goede spelverdeler en wilt zo vaak mogelijk drie aanvallers aan het net. Welk systeem past?', bord:{},
       opties:[['5-1'], ['4-2','Dan heb je altijd maar twee aanvallers aan het net.'], ['Allebei even goed','In 4-2 staat er altijd een spelverdeler aan het net, dus maar twee aanvallers.']],
@@ -140,39 +209,143 @@ export const vragen = {
       hint:'Wat doet de spelverdeler met de tweede bal?', uitleg:'De spelverdeler kiest de aanvaller en legt de bal precies klaar.'},
     {ronde:3, type:'kies', vraag:'Welke oefenvorm traint de route pass, set-up, aanval?', bord:{},
       opties:[['3 tegen 3: de tweede bal moet naar midvoor'], ['Opslaan in tweetallen','Daar oefen je alleen de opslag.'], ['Blokkeren zonder bal','Daar oefen je de verdediging aan het net.']],
-      hint:'Zoek een vorm met drie aanrakingen.', uitleg:'In deze vorm moet de tweede bal altijd via de spelverdeler.'}
+      hint:'Zoek een vorm met drie aanrakingen.', uitleg:'In deze vorm moet de tweede bal altijd via de spelverdeler.'},
+    {ronde:1, type:'speler', vraag:'Team A speelt 6-2. Klik op de spelverdeler die nu de bal klaarlegt.', bord:{A:'6-2', rollen:true},
+      goed:['A1'], fout:{A4:'Deze S/D staat voor aan het net. In 6-2 valt hij dan aan.'},
+      hint:'In 6-2 legt de spelverdeler klaar die áchter staat.', uitleg:'Speler 1 staat achter. Hij loopt na de opslag naar het net en legt klaar.'},
+    {ronde:1, type:'kies', vraag:'Hoeveel aanvallers heeft team A in 6-2 aan het net?', bord:{A:'6-2', B:'5-1', rollen:true},
+      opties:[['Drie'], ['Twee','Dat is 4-2: daar legt de voorste spelverdeler klaar.'], ['Eén','Aan het net staan drie spelers. In 6-2 vallen ze alle drie aan.']],
+      hint:'Wie legt in 6-2 klaar: de voorste of de achterste spelverdeler?', uitleg:'De achterste spelverdeler legt klaar. Alle drie de netspelers kunnen aanvallen.'},
+    {ronde:1, type:'speler', vraag:'Team A speelt 5-1 en speler 1 is de spelverdeler. Klik op de diagonaal: de speler die in de rotatie tegenover hem staat.', bord:{A:'5-1'},
+      goed:['A4'], fout:{A2:'Speler 2 staat naast de spelverdeler, niet tegenover hem.', A6:'Speler 6 staat naast de spelverdeler. Tegenover betekent drie plekken verder.', A3:'Speler 3 staat twee plekken verder.', A5:'Speler 5 staat twee plekken verder.'},
+      hint:'Tegenover = drie plekken verder in de volgorde 1-2-3-4-5-6.', uitleg:'Speler 4 is de diagonaal. Staat de spelverdeler achter, dan staat de diagonaal voor, en andersom.'},
+    {ronde:1, type:'kies', vraag:'Wanneer mag de spelverdeler naar zijn vaste plek aan het net lopen?', bord:{A:'5-1', rollen:true},
+      opties:[['Zodra de opslag geslagen is'], ['Al vóór de opslag','Dan maakt hij een opstellingsfout als hij langs een buurman loopt.'], ['Pas na de eerste aanraking van zijn team','Dan is hij te laat om de tweede bal te spelen.']],
+      hint:'Op welk moment telt de opstelling?', uitleg:'De opstelling telt alleen op het moment van de opslag. Daarna mag iedereen naar zijn plek.'},
+    {ronde:2, type:'kies', vraag:'Staat team A goed opgesteld voor de opslag van B?', bord:{A:'5-1', B:'5-1', rollen:true, fouten:true, zet:{A3:[.11,.42]}},
+      opties:[['Nee: speler 3 staat achter speler 6'], ['Ja, iedereen staat goed','Kijk naar het midden. Speler 3 staat voor, dus moet hij dichter bij het net staan dan speler 6.'], ['Nee: speler 2 staat links van speler 3','Speler 2 staat rechts van speler 3. Dat klopt.']],
+      hint:'Vergelijk elke voorspeler met de achterspeler achter hem: 4 en 5, 3 en 6, 2 en 1.', uitleg:'Speler 3 (midvoor) staat verder van het net dan speler 6 (midachter). Dat is een opstellingsfout.'},
+    {ronde:2, type:'kies', vraag:'Speler 6 staat schuin rechts achter speler 3. Staat team A goed voor de opslag?', bord:{A:'5-1', B:'5-1', rollen:true, fouten:true, zet:{A6:[.2,.64]}},
+      opties:[['Ja, er is geen opstellingsfout'], ['Nee: speler 6 staat te ver naar rechts','Speler 6 moet alleen links van speler 1 blijven. Dat doet hij nog.'], ['Nee: speler 6 staat naast speler 2','Speler 2 is geen buurman van speler 6. Voor speler 6 tellen alleen 5, 1 en 3.']],
+      hint:'Welke spelers zijn de buren van speler 6? Alleen die tellen.', uitleg:'Speler 6 staat achter 3, rechts van 5 en links van 1. Dat mag.'},
+    {ronde:2, type:'speler', vraag:'Klik op een speler van team A die een opstellingsfout maakt.', bord:{A:'5-1', B:'5-1', zet:{A4:[.41,.56]}},
+      goed:actors => [...new Set(opstellingsfouten(actors, 'A', 0).flatMap(f => f.spelers))], team:'A',
+      foutTekst:id => `Speler ${id.slice(1)} staat goed ten opzichte van zijn buren.`,
+      hint:'Kijk naar de voorste rij: staat 4 links van 3, en 3 links van 2?', uitleg:'Speler 4 staat rechts van speler 3. In de voorste rij hoort 4 links te staan.'},
+    {ronde:2, type:'sleep', vraag:'Speler 3 staat achter speler 6. Sleep speler 3 naar een plek zonder opstellingsfout.', bord:{A:'5-1', B:'5-1', rollen:true, zet:{A3:[.11,.42]}},
+      speler:'A3', check:(counts, actors) => opstellingsfouten(actors, 'A', 0).length === 0,
+      foutTekst:actors => opstellingsfouten(actors, 'A', 0).map(f => f.tekst).join(' '),
+      hint:'Speler 3 is midvoor: vóór speler 6, tussen speler 4 en 2.', uitleg:'Nu staat iedereen goed voor de opslag.'},
+    {ronde:2, type:'sleep', vraag:'Speler 1 is de spelverdeler op positie 1. Sleep hem zo ver mogelijk naar voren, minstens 5,5 meter van je achterlijn, zonder opstellingsfout.', bord:{A:'5-1', B:'5-1', rollen:true},
+      speler:'A1', check:(counts, actors) => actors.A1.x >= 5.5 && opstellingsfouten(actors, 'A', 0).length === 0,
+      foutTekst:actors => actors.A1.x < 5.5 ? `De spelverdeler staat ${fmt(actors.A1.x)} meter van de achterlijn. Dat is nog te ver weg.` : opstellingsfouten(actors, 'A', 0).map(f => f.tekst).join(' '),
+      hint:'Hij moet achter speler 2 blijven en rechts van speler 6.', uitleg:'Zo staat de spelverdeler dicht bij het net, maar nog achter speler 2. Na de opslag is hij snel op zijn plek.'},
+    {ronde:3, type:'speler', vraag:'B valt aan via zijn positie 4. Klik op de lijnverdediger van team A.', bord:{A:'5-1', B:'5-1', zet:verdedigStand},
+      goed:['A1'], fout:{A5:'Die verdedigt de lange schuine bal.', A6:'Die staat diep in het midden.', A4:'Dat is de vrije blokker.', A2:'Die blokt.', A3:'Die blokt.'},
+      hint:'De lijnverdediger staat langs de zijlijn aan de kant van de aanval.', uitleg:'Speler 1 staat langs de lijn, ongeveer 6 meter van het net.'},
+    {ronde:3, type:'speler', vraag:'B valt aan via zijn positie 4. Klik op de vrije blokker van team A.', bord:{A:'5-1', B:'5-1', zet:verdedigStand},
+      goed:['A4'], fout:{A2:'Die blokt.', A3:'Die blokt.', A1:'Dat is de lijnverdediger.', A5:'Die verdedigt de lange schuine bal.'},
+      hint:'De vrije blokker is een voorspeler die niet blokt. Hij staat bij de 3-meterlijn.', uitleg:'Speler 4 blokt niet. Hij dekt de korte schuine bal en tipballen.'},
+    {ronde:3, type:'kies', vraag:'Het blok sluit de lijn af. Wat doet de lijnverdediger?', bord:{A:'5-1', B:'5-1', zet:verdedigStand},
+      opties:[['Hij komt kort voor tipballen'], ['Hij zakt diep naar de achterlijn','Dat doe je als het blok de schuine bal afsluit.'], ['Hij gaat ook blokken','Een achterspeler mag niet blokken.']],
+      hint:'Een harde bal langs de lijn kan niet meer. Wat blijft er over?', uitleg:'Langs de lijn kan alleen nog een zacht balletje. Daarom komt hij kort.'},
+    {ronde:3, type:'kies', vraag:'Wat is een eerste tempo-aanval?', bord:{},
+      opties:[['Een snelle, korte set-up naar de middenaanvaller'], ['Een hoge bal naar buiten','Dat is een hoge set-up. Die duurt het langst.'], ['De eerste bal na de opslag','Dat is de pass of receptie.']],
+      hint:'Tempo gaat over tijd: hoe snel komt de bal bij de aanvaller?', uitleg:'Bij een eerste tempo springt de middenaanvaller al als de spelverdeler de bal speelt.'},
+    {ronde:3, type:'kies', vraag:'Wat is overload?', bord:{},
+      opties:[['Twee aanvallers dicht bij elkaar, zodat de blokkers moeten kiezen'], ['De bal zo hard mogelijk slaan','Dat gaat over kracht, niet over de verdeling van aanvallers.'], ['Spelen naar de kant met de minste blokkers','Dat heet spreiding.']],
+      hint:'Over-load = te veel op één plek.', uitleg:'Twee aanvallers op één plek geven het blok een keuze. Eén van hen komt vrij.'},
+    {ronde:3, type:'kies', vraag:'Je hebt twee spelers die goed klaarleggen én goed aanvallen. Je wilt altijd drie aanvallers aan het net. Welk systeem past?', bord:{},
+      opties:[['6-2'], ['4-2','Daar legt de voorste spelverdeler klaar. Dan heb je maar twee aanvallers.'], ['5-1','Dan heb je in drie van de zes rotaties maar twee aanvallers aan het net.']],
+      hint:'In welk systeem legt de achterste spelverdeler klaar?', uitleg:'In 6-2 legt steeds de achterste klaar. De voorste valt aan.'}
   ],
   hockey: [
-    {ronde:1, type:'kies', vraag:'Welke opstelling speelt team A?', bord:{A:'4-4-2'},
-      opties:[['4-4-2'], ['4-3-3','Tel de middelste rij: vier spelers.'], ['3-4-3','Tel de achterste rij: vier spelers.']],
-      hint:'Tel per rij van achter naar voren, zonder keeper.', uitleg:'4 verdedigers, 4 middenvelders, 2 spitsen.'},
-    {ronde:1, type:'kies', vraag:'Welke opstelling speelt team A?', bord:{A:'3-4-3'},
-      opties:[['3-4-3'], ['4-3-3','Tel de achterste rij: drie verdedigers.'], ['4-4-2','Voorin staan drie aanvallers.']],
-      hint:'Tel eerst de verdedigers.', uitleg:'3 verdedigers, 4 middenvelders, 3 aanvallers.'},
-    {ronde:1, type:'kies', vraag:'Wat is verleggen?', bord:{A:'4-3-3', B:'4-4-2'},
-      opties:[['De bal via een steunspeler naar de andere kant spelen'], ['De bal hard naar voren slaan','Dat is een lange bal, geen verleggen.'], ['Een tegenstander passeren met de bal','Dat is een actie, geen verleggen.']],
-      hint:'Denk aan de vrije kant van het veld.', uitleg:'Verleggen = de bal snel naar de andere kant spelen, vaak via een steunspeler.'},
-    {ronde:1, type:'speler', vraag:'Team A speelt 4-3-3. Klik op een speler die in de aanval de breedte geeft.', bord:{A:'4-3-3'},
+    {ronde:1, type:'kies', vraag:'Welke opstelling speelt team A (blauw)?', bord:{A:'K-1-3-3-3'},
+      opties:[['K-1-3-3-3'], ['K-3-1-3-3','Kijk waar de vrije verdediger staat: achter de drie verdedigers, niet ervoor.'], ['K-3-4-3','Tel de middelste rij: daar staan drie middenvelders, geen vier.']],
+      hint:'Kijk naar de speler vlak voor de keeper. Staat hij achter of vóór de andere verdedigers?', uitleg:'Keeper, één laatste man, drie verdedigers, drie middenvelders en drie aanvallers: K-1-3-3-3.'},
+    {ronde:1, type:'kies', vraag:'Welke opstelling speelt team A (blauw)?', bord:{A:'K-3-1-3-3'},
+      opties:[['K-3-1-3-3'], ['K-1-3-3-3','De vrije verdediger staat hier vóór de verdedigers, niet erachter.'], ['K-3-4-3','Voorin staan drie aanvallers, maar het middenveld heeft er drie. De vrije man staat daarachter.']],
+      hint:'Zoek de speler tussen de achterlijn en het middenveld.', uitleg:'Drie verdedigers, één vrije man ervoor, drie middenvelders en drie aanvallers.'},
+    {ronde:1, type:'kies', vraag:'Welke opstelling speelt team A (blauw)?', bord:{A:'K-1-3-4-2'},
+      opties:[['K-1-3-4-2'], ['K-3-4-3','Tel de aanvallers voorin: twee, niet drie.'], ['K-1-3-3-3','Tel het middenveld: vier spelers.']],
+      hint:'Tel eerst de spelers voorin. Tel daarna het middenveld.', uitleg:'Laatste man, drie verdedigers, vier middenvelders en twee spitsen.'},
+    {ronde:1, type:'speler', vraag:'Team A speelt K-1-3-3-3. Klik op de laatste man: de vrije verdediger achter de verdedigers.', bord:{A:'K-1-3-3-3'},
+      goed:['A2'], fout:{A1:'Dat is de keeper.', A4:'Dat is de centrale verdediger. De laatste man staat nog verder naar achteren.', A3:'Dat is een buitenste verdediger.', A5:'Dat is een buitenste verdediger.'},
+      hint:'De laatste man staat tussen de keeper en de rij van drie verdedigers.', uitleg:'Speler 2 is de laatste man. Hij geeft dekking aan alle verdedigers.'},
+    {ronde:1, type:'speler', vraag:'Team A speelt K-3-1-3-3. Klik op de vrije verdediger die vóór de achterlijn speelt.', bord:{A:'K-3-1-3-3'},
+      goed:['A5'], fout:{A3:'Dat is de centrale verdediger in de achterlijn.', A7:'Dat is de centrale middenvelder. De vrije man staat tussen achterlijn en middenveld.'},
+      hint:'Zoek in het midden, tussen de rij verdedigers en de rij middenvelders.', uitleg:'Speler 5 is de vrije man vóór de achterlijn. Hij helpt bij opbouwen.'},
+    {ronde:1, type:'speler', vraag:'Team A speelt K-3-4-3 met een ruit op het middenveld. Klik op de aanvallende middenvelder: de voorste punt van de ruit.', bord:{A:'K-3-4-3'},
+      goed:['A7'], fout:{A5:'Dat is de verdedigende middenvelder: de achterste punt van de ruit.', A10:'Dat is de midvoor, een aanvaller.', A6:'Dat is een buitenste middenvelder.', A8:'Dat is een buitenste middenvelder.'},
+      hint:'Een ruit heeft vier punten: achter, links, rechts en voor.', uitleg:'Speler 7 is de voorste punt van de ruit. Hij zoekt de ruimte tussen de linies.'},
+    {ronde:1, type:'speler', vraag:'Team A speelt K-1-3-3-3. Klik op een aanvaller die in de aanval de breedte geeft.', bord:{A:'K-1-3-3-3'},
       goed:['A9','A11'], fout:{A10:'De midvoor staat in het midden. Breedte krijg je langs de zijlijn.'},
       hint:'Breedte = langs de zijlijn, zo ver mogelijk naar voren.', uitleg:'De buitenspelers 9 en 11 maken het veld breed.'},
-    {ronde:2, type:'zone', vraag:'A speelt 4-3-3, B speelt 4-4-2. Klik op het vak op het middenveld waar A overtal heeft.', bord:{A:'4-3-3', B:'4-4-2'},
-      goed:overtal(1), hint:'Tel de centrale middenvelders.', uitleg:'Centraal staat het 3 tegen 2.'},
-    {ronde:2, type:'zone', vraag:'A speelt 3-4-3, B speelt 4-3-3. Klik op een vak in het eigen derde van A waar A ondertal heeft.', bord:{A:'3-4-3', B:'4-3-3'},
-      goed:ondertal(0), hint:'Waar staan de buitenspelers van B?', uitleg:'Op de vleugels in je eigen derde staat het 0 tegen 1. Dat is het risico van 3-4-3.'},
-    {ronde:2, type:'sleep', vraag:'A speelt 3-4-3 tegen 4-3-3 en heeft op links in het eigen derde ondertal. Sleep linkermiddenvelder 5 terug zodat het daar gelijk staat.', bord:{A:'3-4-3', B:'4-3-3'},
-      speler:'A5', vak:0, check:counts => counts[0].verschil >= 0,
-      hint:'Links is boven in beeld. Het eigen derde ligt bij je eigen doel.', uitleg:'Zakt de middenvelder terug, dan verdedig je met vier. Op het middenveld heb je dan wel een speler minder.'},
+    {ronde:1, type:'kies', vraag:'Wat is dubbele verdediging?', bord:{A:'K-1-3-3-3', B:'K-3-4-3'},
+      opties:[['De eerste verdediger stuurt, de tweede pakt de bal af'], ['Twee verdedigers dekken de hele wedstrijd samen één spits','Dat is geen dubbele verdediging. Daarbij werken twee verdedigers samen op het moment dat een aanvaller de bal heeft.'], ['Een verdediger staat schuin achter een medespeler','Dat is dekking geven. Bij dubbele verdediging stuurt de eerste verdediger de aanvaller ook naar de tweede.']],
+      hint:'Denk aan sturen naar de forehandkant van een medespeler.', uitleg:'De eerste verdediger stuurt de aanvaller naar de forehandkant van de tweede. Die pakt de bal af.'},
+    {ronde:1, type:'kies', vraag:'Wat is verleggen?', bord:{A:'K-1-3-3-3', B:'K-3-4-3'},
+      opties:[['De bal via een steunspeler naar de andere kant spelen'], ['De bal hard naar voren slaan','Dat is een lange bal, geen verleggen.'], ['Een tegenstander passeren met de bal','Dat is een actie, geen verleggen.']],
+      hint:'Denk aan de vrije kant van het veld.', uitleg:'Verleggen = de bal snel naar de andere kant spelen, vaak via een steunspeler.'},
+
+    {ronde:2, type:'zone', vraag:'A speelt K-3-4-3, B speelt K-1-3-3-3. Klik op het vak op het middenveld waar A overtal heeft.', bord:{A:'K-3-4-3', B:'K-1-3-3-3'},
+      goed:overtal(1), hint:'Tel in de middelste strook. Waar staan de twee middenvelders van de ruit?', uitleg:'Centraal op het middenveld staat het 2 tegen 1: de ruit geeft een extra man.'},
+    {ronde:2, type:'zone', vraag:'A speelt K-1-3-4-2, B speelt K-1-3-3-3. Klik op een vak in het laatste derde waar A ondertal heeft.', bord:{A:'K-1-3-4-2', B:'K-1-3-3-3'},
+      goed:ondertal(2), hint:'Met twee spitsen staat er niemand van A op de vleugels voorin.', uitleg:'Op de vleugels voorin staat het 0 tegen 1. Dat is de prijs van maar twee spitsen.'},
+    {ronde:2, type:'zone', vraag:'A speelt K-1-3-3-3, B speelt K-3-4-3. Klik op het vak in het eigen derde waar A overtal heeft.', bord:{A:'K-1-3-3-3', B:'K-3-4-3'},
+      goed:overtal(0), hint:'Waar staat de laatste man?', uitleg:'In het centrum staat het 2 tegen 1: de laatste man en de centrale verdediger tegen de midvoor.'},
+    {ronde:2, type:'sleep', vraag:'A speelt K-1-3-3-3 en heeft centraal op het middenveld ondertal tegen de ruit van B. Sleep laatste man 2 zo dat het daar minstens gelijk staat.', bord:{A:'K-1-3-3-3', B:'K-3-4-3'},
+      speler:'A2', vak:4, check:counts => counts[4].verschil >= 0,
+      hint:'Laat de laatste man doorschuiven naar het middenveld, in het centrum.', uitleg:'Schuift de laatste man door, dan heb je op het middenveld een extra man. Achterin heb je dan geen dekking meer.'},
+    {ronde:2, type:'speler', vraag:'Team A zet volle druk. Klik op het point: de eerste speler die druk zet op de bal.', bord:{A:'K-1-3-3-3', B:'K-3-4-3', druk:'vol'},
+      goed:(actors, info) => info.druk?.point ? [info.druk.point] : dichtstBijBal('A')(actors), team:'A', foutTekst:(id, actors) => `Speler ${id.slice(1)} staat ${fmt(afstand(actors[id], actors.bal))} meter van de bal. Het point staat het dichtst bij de bal.`,
+      hint:'Het point staat het dichtst bij de bal, aan de kant van het midden.', uitleg:'Dit is het point. Alle andere spelers kiezen hun plek vanuit hem.'},
+    {ronde:2, type:'speler', vraag:'Team A zet volle druk naar de forehandkant. Klik op de speler van B die A bewust vrij laat.', bord:{A:'K-1-3-3-3', B:'K-3-4-3', druk:'vol'},
+      goed:(actors, info) => info.druk?.open ? [info.druk.open] : [], team:'B',
+      foutTekst:(id, actors, info) => info.druk?.dicht?.includes(id) ? `Naar speler ${id.slice(1)} is de passlijn dicht: er staat een speler van A op.` : id === info.druk?.houder ? 'Die speler heeft de bal.' : `Speler ${id.slice(1)} staat te ver weg voor een korte pass.`,
+      hint:'De forehandkant van A is onder in beeld. Kijk welke ontvanger daar staat.', uitleg:'De pass naar de forehandkant blijft open. Daar wachten twee spelers van A om de bal te onderscheppen.'},
+    {ronde:2, type:'speler', vraag:'Team A zet ¾-druk. Klik op de speler van B naar wie speler 11 van A de passlijn dichtzet.', bord:{A:'K-1-3-3-3', B:'K-3-4-3', druk:'driekwart'},
+      goed:actors => { const h = houder(actors); return [Object.keys(actors).filter(id => id[0] === 'B' && id !== h && id !== 'B1').sort((a, b) => lijnAfstand(actors.A11, actors[h], actors[a]) - lijnAfstand(actors.A11, actors[h], actors[b]))[0]]; },
+      team:'B', foutTekst:(id, actors) => `Speler 11 staat ${fmt(lijnAfstand(actors.A11, actors[houder(actors)], actors[id]))} meter van de lijn naar speler ${id.slice(1)}. Die lijn zet hij dus niet dicht.`,
+      hint:'Trek een lijn van de bal naar elke speler van B. Op welke lijn staat speler 11?', uitleg:'Speler 11 staat op die passlijn. Zo kan B de bal niet terugspelen.'},
+    {ronde:2, type:'sleep', vraag:'B3 heeft de bal. Sleep spits 10 naar de plek van het point: binnen 4 meter van de bal, aan de kant van het midden (boven de bal).', bord:{A:'K-1-3-3-3', B:'K-3-4-3', zet:{bal:[.8,.5]}},
+      speler:'A10', check:(counts, actors) => afstand(actors.A10, actors.bal) < 4 && actors.A10.y < actors.bal.y,
+      foutTekst:actors => afstand(actors.A10, actors.bal) >= 4 ? `Spits 10 staat ${fmt(afstand(actors.A10, actors.bal))} meter van de bal. Ga dichterbij: binnen 4 meter.` : 'Je staat dichtbij, maar aan de verkeerde kant. Kom van boven: de kant van het midden.',
+      hint:'Ga vlak bij de bal staan, iets erboven. Dan kan B alleen nog naar onderen spelen.', uitleg:'Vanaf deze plek stuur je de bal naar de forehandkant van A.'},
+    {ronde:2, type:'sleep', vraag:'De bal gaat van rechtsachter 4 naar linksachter 2. Sleep de middelste verdediger 3 naar de game line: naast de spits van B aan de kant waar de bal heen gaat, en dieper dan hij.', bord:{A:'K-3-4-3', B:'K-1-3-3-3', zet:{A3:[.19,.66], bal:[.225,.77]}},
+      speler:'A3', check:(counts, actors) => gameLineOk(actors),
+      foutTekst:actors => actors.A3.y >= actors.B10.y ? 'Je staat aan de verkeerde kant van de spits. De bal gaat naar boven, dus sta boven de spits.' : actors.A3.x > actors.B10.x - 2 ? 'Je staat niet diep genoeg. Ga verder achter de spits staan.' : 'Een passlijn loopt te dicht langs een tegenstander. Zoek een plek waar beide lijnen vrij zijn.',
+      hint:'Kijk eerst waar spits 10 van B staat. Ga boven hem staan, een stuk dichter bij je eigen doel.', uitleg:'Nu kan de bal via jou naar links, zonder dat de spits hem kan onderscheppen.'},
     {ronde:2, type:'speler', vraag:'A2 heeft de bal langs de zijlijn en krijgt druk. Klik op een medespeler die A2 veilig kan aanspelen.',
-      bord:{A:'4-3-3', B:'4-4-2', zet:{A2:[.30,.08], B10:[.36,.10], B7:[.40,.22], bal:[.31,.09]}},
+      bord:{A:'K-3-4-3', B:'K-1-3-3-3', zet:{A2:[.30,.08], B11:[.36,.1], B7:[.40,.22], bal:[.31,.09]}},
       goed:vrijeLijnen('A2'), team:'A', foutTekst:(id, actors) => `Die pass is niet veilig: een speler van B staat ${fmt(passLane(actors, 'A2', id))} meter van de lijn.`,
       hint:'Een pass is veilig als er geen tegenstander dicht bij de lijn staat. Kijk ook naar achteren.', uitleg:'Een pass terug of breed naar een vrije medespeler is veilig. Daarna kun je verleggen.'},
-    {ronde:3, type:'kies', vraag:'Je wilt hoog druk zetten met drie aanvallers. Je neemt achterin wat risico. Welke opstelling past?', bord:{},
-      opties:[['3-4-3'], ['4-4-2','Daar heb je maar twee spitsen.'], ['4-3-3','Ook drie aanvallers, maar met vier verdedigers neem je juist weinig risico.']],
-      hint:'Zoek drie aanvallers en weinig verdedigers.', uitleg:'3-4-3: drie aanvallers en maar drie verdedigers.'},
-    {ronde:3, type:'kies', vraag:'Je wilt compact verdedigen en via twee spitsen counteren. Welke opstelling past?', bord:{},
-      opties:[['4-4-2'], ['3-4-3','Dat is aanvallend en minder compact.'], ['4-3-3','Daar speel je met drie aanvallers en breedte.']],
-      hint:'Twee rijen van vier.', uitleg:'4-4-2 is compact en heeft twee spitsen.'},
-    {ronde:3, type:'kies', vraag:'Waarom speel je na druk langs de zijlijn de bal terug naar een steunspeler?', bord:{A:'4-3-3', B:'4-4-2'},
+
+    {ronde:3, type:'kies', vraag:'Je wilt dat je verdedigers altijd dekking hebben, en je wilt drie aanvallers. Welke opstelling past?', bord:{},
+      opties:[['K-1-3-3-3'], ['K-3-1-3-3','De vrije man staat daar vóór de verdedigers. Achterin speel je dan 1 tegen 1, zonder dekking.'], ['K-3-4-3','Daar heb je achterin geen laatste man.']],
+      hint:'Zoek een opstelling met een laatste man achter de verdedigers.', uitleg:'K-1-3-3-3: de laatste man geeft dekking, voorin staan drie aanvallers.'},
+    {ronde:3, type:'kies', vraag:'Je wilt dekking achterin én een extra middenvelder. Je neemt op de koop toe dat je maar twee spitsen hebt. Welke opstelling past?', bord:{},
+      opties:[['K-1-3-4-2'], ['K-1-3-3-3','Daar heb je drie aanvallers en geen extra middenvelder.'], ['K-3-4-3','Daar heb je achterin geen laatste man.']],
+      hint:'Zoek een 1 achteraan, een 4 in het midden en een 2 voorin.', uitleg:'K-1-3-4-2: laatste man, vier middenvelders en twee spitsen.'},
+    {ronde:3, type:'kies', vraag:'Wat is het grootste risico van K-3-1-3-3?', bord:{A:'K-3-1-3-3', B:'K-1-3-3-3'},
+      opties:[['Achterin speel je 1 tegen 1 zonder dekking'], ['Je hebt te weinig aanvallers','Je hebt drie aanvallers, net als bij K-1-3-3-3.'], ['Je hebt geen keeper','Elke opstelling heeft een keeper: de K.']],
+      hint:'Kijk wat er achter de drie verdedigers staat.', uitleg:'Er staat niemand achter de verdedigers. Wordt er één gepasseerd, dan ligt de cirkel open.'},
+    {ronde:3, type:'kies', vraag:'Waarom stuur je bij druk zetten de bal naar de forehandkant?', bord:{A:'K-1-3-3-3', B:'K-3-4-3', druk:'vol'},
+      opties:[['Daar kun je met je forehand afpakken en helpt de zijlijn'], ['Omdat daar de keeper van de tegenstander staat','De keeper staat in het midden van zijn doel.'], ['Omdat je daar zelf sneller kunt scoren','Het doel van druk zetten is eerst de bal winnen.']],
+      hint:'Denk aan de kant van je stick en aan de zijlijn.', uitleg:'Aan de forehandkant kun je de bal goed afpakken. De zijlijn werkt als extra verdediger.'},
+    {ronde:3, type:'kies', vraag:'Je staat voor. De tegenstander speelt rustig en goed onder druk. Welke druk kies je?', bord:{},
+      opties:[['Halve druk: wachten bij de middenlijn'], ['Volle druk in hun 23-metergebied','Tegen een team dat goed uitverdedigt loop je dan veel risico. Achter je drukzetters ontstaat ruimte.'], ['Geen druk en iedereen in de cirkel','Dan geef je de tegenstander alle tijd en ruimte.']],
+      hint:'Denk aan de stand en aan hoe goed de tegenstander onder druk speelt.', uitleg:'Met halve druk sta je compact en loop je weinig risico. Win je de bal, dan is er ruimte voor een counter.'},
+    {ronde:3, type:'kies', vraag:'Wat is het risico van halve druk?', bord:{A:'K-1-3-3-3', B:'K-3-4-3', druk:'half'},
+      opties:[['De tegenstander komt dichter bij je cirkel'], ['Je verliest de bal dicht bij het doel van de tegenstander','Bij halve druk win je de bal juist op je eigen helft.'], ['Je mag niet over de middenlijn','Die regel bestaat niet.']],
+      hint:'Waar begint de druk bij halve druk?', uitleg:'De tegenstander mag tot de middenlijn komen. Daardoor is hij dichter bij jouw cirkel.'},
+    {ronde:3, type:'kies', vraag:'De tegenstander zet hoog druk langs de zijlijn. Welke route speelt om de druk heen?', bord:{A:'K-3-4-3', B:'K-1-3-3-3'},
+      opties:[['Terug naar de diepste verdediger, die verlegt'], ['Een luchtbal over de druk','Dat is óver de druk heen.'], ['Een harde pass tussen twee tegenstanders door','Dat is dóór de druk heen.']],
+      hint:'Om iets heen = eromheen lopen, niet erdoor of eroverheen.', uitleg:'Via een diepe speler bereik je de andere kant. Daar is ruimte.'},
+    {ronde:3, type:'kies', vraag:'Welke oefenvorm traint druk zetten naar de forehand?', bord:{},
+      opties:[['Drie drukzetters tegen twee opbouwers met doeltjes op de middenlijn'], ['Game line in viertallen','Die vorm traint uitverdedigen, niet druk zetten.'], ['Dribbelen om pionnen','Daar is geen tegenstander.']],
+      hint:'Zoek een vorm met drukzetters en opbouwers.', uitleg:'Het point stuurt, de twee anderen zetten passlijnen dicht.'},
+    {ronde:3, type:'kies', vraag:'Waarom speel je na druk langs de zijlijn de bal terug naar een steunspeler?', bord:{A:'K-3-4-3', B:'K-1-3-3-3'},
       opties:[['Om daarna naar de vrije kant te verleggen'], ['Om tijd te rekken','Tijd rekken is niet het doel. Je zoekt ruimte.'], ['Omdat vooruit spelen niet mag','Vooruit spelen mag altijd.']],
       hint:'Waar is ruimte als de tegenstander aan één kant staat?', uitleg:'Via de steunspeler bereik je de vrije kant.'},
     {ronde:3, type:'kies', vraag:'Welke oefenvorm traint verleggen?', bord:{},
@@ -220,12 +393,13 @@ export const vragen = {
 const fmtNl = new Intl.NumberFormat('nl-NL', {maximumFractionDigits: 1});
 function fmt(n) { return fmtNl.format(n); }
 
-// Bouwt het bord voor een vraag: opstellingen, rotaties en losse posities (fracties).
+// Bouwt het bord voor een vraag: opstellingen, rotaties, druk en losse posities (fracties).
+// Geeft {actors, roles, druk}; druk is de uitkomst van drukZetten (point, dichte en open passlijnen) of null.
 export function bordVoor(sportId, bord = {}) {
   const sport = sports[sportId];
-  if (!bord.A && !bord.B) return {actors: {}, roles: {}};
-  let actors, roles;
-  if (bord.A) ({actors, roles} = matchup(sportId, bord.A, bord.B, {rotA: bord.rotA || 0}));
+  if (!bord.A && !bord.B) return {actors: {}, roles: {}, druk: null};
+  let actors, roles, druk = null;
+  if (bord.A) ({actors, roles} = matchup(sportId, bord.A, bord.B, {rotA: bord.rotA || 0, rotB: bord.rotB || 0}));
   else {
     // Alleen een tegenstander: spiegel die opstelling naar team B.
     const m = matchup(sportId, bord.B, null);
@@ -235,10 +409,16 @@ export function bordVoor(sportId, bord = {}) {
       roles['B' + id.slice(1)] = m.roles[id];
     }
   }
+  // Volleybal: na de opslag staan de spelers op hun vaste plek (spelverdeler rechts aan het net, enzovoort).
+  if (bord.vast && sportId === 'volleybal' && bord.A) actors = vastePlekken(actors, roles, 'A', bord.rotA || 0, bord.A);
+  if (bord.druk && sportId === 'hockey') {
+    druk = drukZetten(actors, bord.druk);
+    actors = druk.actors;
+  }
   // De bal staat alleen op het bord als de vraag hem nodig heeft.
-  if (!bord.zet?.bal) delete actors.bal;
+  if (!bord.zet?.bal && !druk) delete actors.bal;
   for (const [id, [x, y]] of Object.entries(bord.zet || {})) actors[id] = {x: x * sport.length, y: y * sport.width};
-  return {actors, roles};
+  return {actors, roles, druk};
 }
 
 export function correcteZones(sportId, vraag, actors, roles) {
@@ -246,12 +426,13 @@ export function correcteZones(sportId, vraag, actors, roles) {
   return counts.filter((c, i) => vraag.goed(c, i, counts)).map(c => c.index);
 }
 
-export function correcteSpelers(vraag, actors) {
-  return typeof vraag.goed === 'function' ? vraag.goed(actors) : vraag.goed;
+// info bevat extra uitkomsten van het model bij dit bord, zoals {druk} bij hockey.
+export function correcteSpelers(vraag, actors, info = {}) {
+  return typeof vraag.goed === 'function' ? vraag.goed(actors, info) : vraag.goed;
 }
 
 // Beoordeelt een antwoord. Geeft {goed, tekst}; tekst is specifiek voor de gemaakte denkfout.
-export function beoordeel(sportId, vraag, antwoord, actors, roles = {}) {
+export function beoordeel(sportId, vraag, antwoord, actors, roles = {}, info = {}) {
   if (vraag.type === 'kies') {
     if (antwoord === 0) return {goed:true, tekst:vraag.uitleg};
     return {goed:false, tekst:vraag.opties[antwoord]?.[1] || 'Dat klopt niet.'};
@@ -270,19 +451,19 @@ export function beoordeel(sportId, vraag, antwoord, actors, roles = {}) {
     return {goed:false, tekst:`${zoneZin(c)} Dat is niet het vak dat de vraag zoekt.`};
   }
   if (vraag.type === 'speler') {
-    if (correcteSpelers(vraag, actors).includes(antwoord)) return {goed:true, tekst:vraag.uitleg};
+    if (correcteSpelers(vraag, actors, info).includes(antwoord)) return {goed:true, tekst:vraag.uitleg};
     if (vraag.team && antwoord[0] !== vraag.team) return {goed:false, tekst:`Die speler hoort bij team ${antwoord[0]}. Kies een speler van team ${vraag.team}.`};
-    const tekst = vraag.fout?.[antwoord] || vraag.foutTekst?.(antwoord, actors) || `Speler ${antwoord.slice(1)} van team ${antwoord[0]} is het niet.`;
+    const tekst = vraag.fout?.[antwoord] || vraag.foutTekst?.(antwoord, actors, info) || `Speler ${antwoord.slice(1)} van team ${antwoord[0]} is het niet.`;
     return {goed:false, tekst};
   }
   if (vraag.type === 'sleep') {
     const counts = zoneCounts(sportId, actors, roles);
     const zone = vraag.vak ?? zoneOf(sportId, actors[vraag.speler]);
-    if (vraag.check(counts, actors, zone)) {
+    if (vraag.check(counts, actors, zone, info)) {
       const zin = zone >= 0 && counts[zone] ? zoneZin(counts[zone]) + ' ' : '';
       return {goed:true, tekst:zin + vraag.uitleg};
     }
-    if (vraag.foutTekst) return {goed:false, tekst:vraag.foutTekst(actors)};
+    if (vraag.foutTekst) return {goed:false, tekst:vraag.foutTekst(actors, info)};
     if (zone >= 0 && counts[zone]) return {goed:false, tekst:`${zoneZin(counts[zone])} Dat is nog niet genoeg.`};
     return {goed:false, tekst:'Op die plek telt de speler in geen enkel vak mee.'};
   }
