@@ -72,18 +72,20 @@
 <body>
 <div id="veld">
   <canvas id="c" width="960" height="540" tabindex="0"
-    aria-label="De Grote Race. Speelveld. Pijltjes links en rechts om te sturen. Spatie of pijltje omhoog is een zweepslag. X gebruikt je voorwerp. P is pauze."></canvas>
+    aria-label="De Grote Race. Speelveld. Pijltjes links en rechts om te sturen. Spatie of pijltje omhoog is een zweepslag. X gebruikt je voorwerp: sprint, fructose of slijmbom. P is pauze. Vlak voor de zaadlozing kies je: met of zonder condoom."></canvas>
 
   <section class="scherm" id="menu" aria-labelledby="menuTitel">
     <div class="paneel">
       <h1 id="menuTitel">DE GROTE RACE</h1>
       <p>Jij bent een zaadcel. Race van de bijbal naar de eicel, tegen zeven andere zaadcellen. Maar in welke eileider zit de eicel? En is er wel een eicel?</p>
-      <p>Je zweepstaart duwt je vooruit. Tik in een rustig ritme: te snel tikken geeft kramp. Elke slag kost energie; fructose vult aan.</p>
+      <p>Je zweepstaart duwt je vooruit. Tik in een rustig ritme: te snel tikken geeft kramp. Elke slag kost energie; fructose vult aan. In de ?-bolletjes zit een sprint, fructose of een slijmbom.</p>
+      <p>Vlak voor de zaadlozing kies je: met of zonder condoom. En let op: de snelste wint niet altijd. Geluk telt mee.</p>
       <div class="rij" role="group" aria-label="Stand">
         <button class="keuze" data-stand="rustig" aria-pressed="false">Rustig</button>
         <button class="keuze" data-stand="normaal" aria-pressed="true">Normaal</button>
         <button class="keuze" data-stand="snel" aria-pressed="false">Turbo</button>
       </div>
+      <p class="klein">Rustig: de anderen zwemmen trager, een witte bloedcel kost minder energie en je valt er niet door af. Je haalt hoogstens 1 ster.</p>
       <div class="vinkjes">
         <label><input type="checkbox" id="autoZwem"><span>Zwemmen gaat vanzelf<br><span class="klein">De zweepslag tikt zelf in het goede ritme.</span></span></label>
         <label><input type="checkbox" id="autoStuur"><span>Sturen gaat vanzelf<br><span class="klein">Jij ontwijkt, kiest de eileider en gebruikt voorwerpen.</span></span></label>
@@ -99,6 +101,15 @@
     <div class="paneel">
       <h2 id="pauzeTitel">PAUZE</h2>
       <div class="rij"><button class="groot" id="verder">VERDER ▶</button><button id="stoppen">Stoppen</button></div>
+    </div>
+  </section>
+
+  <section class="scherm" id="keuze" hidden aria-labelledby="keuzeTitel">
+    <div class="paneel">
+      <h2 id="keuzeTitel">VLAK VOOR DE ZAADLOZING</h2>
+      <p>Gebruikt de man een condoom?</p>
+      <div class="rij"><button class="groot" id="metCondoom">Met condoom</button><button class="groot" id="zonderCondoom">Zonder condoom</button></div>
+      <p class="klein">Met condoom eindigt de race in het condoom. Zonder condoom gaat de race verder naar de eicel.</p>
     </div>
   </section>
 
@@ -118,12 +129,13 @@
       <h2 id="eindTitel"></h2>
       <p class="sterren" id="eindSterren" aria-hidden="true"></p>
       <p id="eindTekst"></p>
+      <p id="eindGeluk" class="klein"></p>
       <p id="eindOpname" class="klein"></p>
       <div id="eindRecord" hidden>
         <p><b>Nieuw record!</b> Typ drie letters.</p>
         <div class="rij"><input class="letters" id="letters" maxlength="3" aria-label="Drie letters voor de ranglijst" autocomplete="off"><button id="bewaar">Bewaar</button></div>
       </div>
-      <div class="rij"><button class="groot" id="opnieuw">OPNIEUW</button><button id="naarMenu">Menu</button></div>
+      <div class="rij"><button class="groot" id="nuZonder" hidden>Speel zonder condoom</button><button class="groot" id="opnieuw">OPNIEUW</button><button id="naarMenu">Menu</button></div>
       <p class="klein"><a class="knop" href="../../biologie/voortplanting/voortplantingslab.html">Leer meer in Voortplanting</a></p>
     </div>
   </section>
@@ -140,6 +152,7 @@
 <p class="sr" id="melding" aria-live="polite"></p>
 
 <script src="../speelhal.js"></script>
+<script src="../mooi.js"></script>
 <script src="data.js"></script>
 <script src="vragen.js"></script>
 <script src="spel.js"></script>

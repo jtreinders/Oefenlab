@@ -1939,6 +1939,7 @@ function roundBtn(g, x, y, r, text, col, fn, gloei) {
 
 function schermTitel(g) {
   dim(g, 0.45);
+  btn(g, 10, 10, 104, 28, '← Speelhal', () => { location.href = '../speelhal/'; }, { sz: 12, naam: 'Terug naar de Speelhal' });
   playerAtom(g, W / 2, 140, T, 0, false, 0);
   label(g, 'DEELTJESSTORM', W / 2, 204, 32, '#7fe3ff');
   label(g, retro ? 'Verborgen in Oefenlab' : 'Een verborgen spel van Oefenlab', W / 2, 232, 12, '#b9c6e4', 'center', 500);
@@ -2144,6 +2145,7 @@ function schermPauze(g) {
   para(g, touchUI ? 'Sleep = bewegen · ± = lading wisselen · rond knopje = bom · ster = ionenstoot · dubbeltik = rol'
                   : 'Pijltjes of WASD = bewegen · spatie = lading wisselen · Q = kernreactie · E = ionenstoot · Shift = rol · P = pauze',
        W / 2, 450, W - 50, 12, '#9fb0d0', 18);
+  para(g, 'Let op: dat je ionen met dezelfde lading opvangt, is een spelregel. In het echt stoten gelijke ladingen elkaar af.', W / 2, 520, W - 50, 12, '#ffd84a', 18);
   iconBtns(g);
 }
 

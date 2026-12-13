@@ -1,7 +1,7 @@
 /* Speelhal — gedeelde afwerking voor alle verborgen spellen.
    Modern: gloed, glanzende bollen en blokken, deeltjes, bewegende achtergrond, vignet, schudden.
-   Retro: het hele beeld wordt na het tekenen grof gemaakt (halve resolutie) en teruggebracht tot
-   16 kleuren (PICO-8-palet), net als de Retro-stand van Deeltjesstorm.
+   Retro: geen gloed of verloop, en het hele beeld wordt na het tekenen teruggebracht tot
+   16 kleuren (PICO-8-palet), zoals de Retro-stand van Deeltjesstorm.
    De keuze geldt voor de hele speelhal en staat in localStorage (via speelhal.js: speelhal_instellingen.look). */
 (function () {
   'use strict';
@@ -124,7 +124,7 @@
     if (this.t > 0) g.translate((Math.random() - 0.5) * this.k * 2, (Math.random() - 0.5) * this.k * 2); else this.k = 0;
   };
 
-  /* ---------- retro: halve resolutie en 16 kleuren ---------- */
+  /* ---------- retro: 16 kleuren ---------- */
   const PAL = [[0,0,0],[29,43,83],[126,37,83],[0,135,81],[171,82,54],[95,87,79],[194,195,199],[255,241,232],[255,0,77],[255,163,0],[255,236,39],[0,228,54],[41,173,255],[131,118,156],[255,119,168],[255,204,170]];
   const lut = new Uint8Array(4096);
   for (let i = 0; i < 4096; i++) {
@@ -132,16 +132,13 @@
     PAL.forEach((p, k) => { const d = (p[0] - r) ** 2 * 0.3 + (p[1] - gg) ** 2 * 0.59 + (p[2] - b) ** 2 * 0.11; if (d < bd) { bd = d; best = k; } });
     lut[i] = best;
   }
-  let klein = null, kg = null;
+  /* Op volle resolutie: zo blijven kleine cijfers en letters leesbaar (bij halve resolutie werd 0,85 als 8,65 gelezen). */
   function naTeken(c) {
     if (!isRetro()) return;
-    const W = c.width, H = c.height, w = W >> 1, h = H >> 1;
-    if (!klein || klein.width !== w) { klein = document.createElement('canvas'); klein.width = w; klein.height = h; kg = klein.getContext('2d', { willReadFrequently: true }); }
-    kg.imageSmoothingEnabled = true; kg.drawImage(c, 0, 0, w, h);
-    const img = kg.getImageData(0, 0, w, h), d = img.data;
+    const g = c.getContext('2d', { willReadFrequently: true });
+    const img = g.getImageData(0, 0, c.width, c.height), d = img.data;
     for (let i = 0; i < d.length; i += 4) { const p = PAL[lut[((d[i] >> 4) << 8) | ((d[i + 1] >> 4) << 4) | (d[i + 2] >> 4)]]; d[i] = p[0]; d[i + 1] = p[1]; d[i + 2] = p[2]; }
-    kg.putImageData(img, 0, 0);
-    const g = c.getContext('2d'); g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.imageSmoothingEnabled = false; g.drawImage(klein, 0, 0, W, H); g.restore();
+    g.putImageData(img, 0, 0);
   }
 
   window.Mooi = { look, isRetro, zetLook, lookKnoppen, gloed, bol, blok, neon, mix, Deeltjes, achtergrond, vignet, Schud, naTeken };

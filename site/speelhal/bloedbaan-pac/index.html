@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bloedbaan-Pac – Speelhal</title>
-<meta name="description" content="Verborgen arcadespel: breng als rode bloedcel zuurstof van de longen naar de organen en ontwijk de bacteriën.">
+<meta name="description" content="Verborgen arcadespel: volg als rode bloedcel de bloedsomloop van hart naar longen en organen en ontwijk de bacteriën.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="stylesheet" href="../../gedeeld/lettertypen.css">
 <style>
@@ -72,14 +72,17 @@
 <body>
 <div id="veld">
   <canvas id="c" width="960" height="540" tabindex="0"
-    aria-label="Bloedbaan-Pac. Speelveld. Pijltjes of WASD om door de bloedvaten te bewegen. P is pauze."></canvas>
+    aria-label="Bloedbaan-Pac. Speelveld. Pijltjes of WASD om door de bloedvaten te bewegen. Volg de route rechterhart, longen, linkerhart, orgaan, rechterhart. P is pauze."></canvas>
 
   <section class="scherm" id="menu" aria-labelledby="menuTitel">
     <div class="paneel">
       <h1 id="menuTitel">BLOEDBAAN-PAC</h1>
-      <p>Jij bent een rode bloedcel. Haal zuurstof op in de <b>longen</b> (bovenin): je kleurt felrood. Breng de zuurstof naar de organen die erom vragen: hersenen, nieren, spieren en darmen.</p>
-      <p>Pas op voor de bacteriën! Pak een <b>witte bloedcel</b>: dan kun je ze even opruimen.</p>
+      <p>Jij bent een rode bloedcel. Volg de bloedsomloop:<br><b>rechterhart → longen → linkerhart → orgaan → rechterhart</b>.</p>
+      <p>In de longen neem je zuurstof op: je wordt felrood. Bij het orgaan met <b>O₂?</b> geef je die af: je wordt donkerrood. Alleen een hele ronde in de goede volgorde geeft punten.</p>
+      <p class="klein">Het hart zie je van voren, zoals in je boek. Daarom staat het rechterhart links in beeld.</p>
+      <p>Pas op voor de bacteriën! Pak een <b>witte bloedcel</b> (wit bolletje). Dan ruimen witte bloedcellen de bacteriën op. Jij kunt dat niet zelf.</p>
       <div class="rij" role="group" aria-label="Kies een level" id="levelknoppen"></div>
+      <div class="rij"><button class="keuze" id="rustig" aria-pressed="false">Rustige stand (tragere bacteriën, geen levens kwijt, max. 1 ster)</button></div>
       <div class="rij"><button class="groot" id="start">START ▶</button></div>
       <p class="klein">Pijltjes of WASD: bewegen · P: pauze. Op een tablet: veeg in de richting die je op wilt, of gebruik de knoppen.</p>
       <table class="records" id="records" aria-label="Records op dit apparaat"></table>
@@ -132,6 +135,7 @@
 <p class="sr" id="melding" aria-live="polite"></p>
 
 <script src="../speelhal.js"></script>
+<script src="../mooi.js"></script>
 <script src="vragen.js"></script>
 <script src="spel.js"></script>
 </body>
