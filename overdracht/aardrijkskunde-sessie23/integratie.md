@@ -19,7 +19,7 @@ Voeg bij vak Aardrijkskunde het onderwerp `{ id: "landschappen", naam: "Landscha
 }
 ```
 
-Maak het 480 × 240-kaartbeeld uit het meanderbeeld en voeg de canonieke URL toe aan `site/sitemap.xml`. De CBS-werkstand blijft vindbaar via Bevolking, de klimaatzones en waterkringloop via Weer en klimaat. Na registratie genereert `tools/over_onderdeel.py` het blok onder de nieuwe werkplaats.
+Maak het 480 × 240-kaartbeeld uit het meanderbeeld en voeg de canonical-tag en de bijbehorende regel in `site/sitemap.xml` samen toe. De CBS-werkstand blijft vindbaar via Bevolking, de klimaatzones en waterkringloop via Weer en klimaat. Na registratie genereert `tools/over_onderdeel.py` het blok onder de nieuwe werkplaats.
 
 ## Ideeënregister
 
