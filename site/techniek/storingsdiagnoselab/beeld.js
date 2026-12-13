@@ -54,7 +54,6 @@ function electric(values){
   <path d="M341 71h33m-16 18v12" stroke="#405b70" stroke-width="3"/>
   <circle cx="496" cy="135" r="20" fill="#dfe8ef" stroke="#506c7d" stroke-width="3"/><circle cx="496" cy="135" r="17" fill="#ffcc55" opacity="${light}"/>
   <path d="M484 123l24 24m0-24l-24 24" stroke="#506c7d" stroke-width="2"/>
-  <path d="M391 183v-15m-12 0h24m-20 5h16" stroke="#526d80" stroke-width="2"/>
   <text x="200" y="110">Schakelaar</text><text x="339" y="125">Relais</text><text x="528" y="140">Lamp</text>`;
 }
 function drivetrain(values,t){
