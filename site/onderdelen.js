@@ -1724,7 +1724,7 @@ window.ONDERDELEN = [
   {
     vak: "natuurkunde", onderwerp: "heelal",
     titel: "Schaal van het universum",
-    schooltype: "beide", bouw: "beide",
+    schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
     soort: "Lab",
     tekst: "Zoom steeds tien keer verder uit: van jezelf tot het hele waarneembare heelal.", zoektekst: "Zoom steeds tien keer verder uit: van jezelf via de aarde, de zon en de Melkweg naar Laniakea en het hele waarneembare heelal. Met schaalmodellen, reistijden en lichttijd.",
     plaatje: "img/schaal-universum.jpg",
