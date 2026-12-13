@@ -51,7 +51,8 @@ with sync_playwright() as pw:
   catalogus=page.evaluate('window.ONDERDELEN')
   school={'vmbo':['Vmbo'],'havo':['Havo'],'vwo':['Vwo'],'havo/vwo':['Havo','Vwo'],'beide':['Alle niveaus'],'hoger':['Hoger onderwijs']}
   bouw={'onderbouw':['Onderbouw'],'bovenbouw':['Bovenbouw']}
-  def niveaus(o):return school.get(o.get('schooltype'),[])+(['Hoger onderwijs'] if o.get('hogeronderwijs') is True and o.get('schooltype')!='hoger' else [])
+  school['mbo']=['Mbo']
+  def niveaus(o):return school.get(o.get('schooltype'),[])+(['Mbo'] if o.get('mbo') is True and o.get('schooltype')!='mbo' else [])+(['Hoger onderwijs'] if o.get('hogeronderwijs') is True and o.get('schooltype')!='hoger' else [])
   actual=page.locator('.niveau-label').all_text_contents()
   verwacht=[label for o in catalogus for label in niveaus(o)]
   assert sorted(actual)==sorted(verwacht),(actual,verwacht)

@@ -4,7 +4,7 @@
    Alleen localStorage (prefix brugondervuur_ en via speelhal.js). */
 (function () {
   'use strict';
-  const D = window.BR, F = window.BrugFysica, SH = window.Speelhal, VRAGEN = window.BR_VRAGEN || [];
+  const D = window.BR, F = window.BrugFysica, SH = window.Speelhal, M = window.Mooi, VRAGEN = window.BR_VRAGEN || [];
   const W = 960, H = 540, RASTER = 40, WATER = 470;
   const c = document.getElementById('c'), g = c.getContext('2d');
   const $ = id => document.getElementById(id);
@@ -14,16 +14,25 @@
   const bewaarVg = () => SH.bewaar(OPSLAG, vg);
 
   let S = null, fase = 'menu';
+  const deel = new M.Deeltjes(), schud = new M.Schud(), ringen = [];
+  /* Rustige stand: meer geld, geen bouwtijd, meer tijd tussen voertuigen en het verkeer wordt langzaam zwaarder. */
+  const RUSTIG = { budget: 1.5, wacht: 1.5 };
+  const rustig = () => vg.stand === 'rustig';
   let mat = 'weg', sloop = false, krachten = false;
   let sleep = null;              // { van: knoop, x, y } tijdens het slepen
   let cursor = { x: 480, y: 320, van: null };   // toetsenbordbediening
 
   /* ---------- level opzetten ---------- */
   function nieuwLevel(i) {
-    const L = D.levels[i], W0 = F.nieuw();
-    S = { i, L, w: W0, fase: 'bouw', t: 0, bouwklok: vg.stand === 'rustig' ? Infinity : L.bouwtijd, geld: L.budget,
-      levens: 3, verloren: 0, over: 0, golf: L.golf.slice(), spawnKlok: 1, auto: [], deeltjes: [], tekst: [],
-      geschiedenis: [], herkansing: false, ingestort: false, schudden: 0 };
+    const L = D.levels[i], W0 = F.nieuw(), r = rustig();
+    // rustig: lichtste voertuigen eerst (stabiel gesorteerd), zodat het verkeer stap voor stap zwaarder wordt
+    const golf = r ? L.golf.map((v, k) => [v, k]).sort((a, b) => D.voertuigen[a[0]].last - D.voertuigen[b[0]].last || a[1] - b[1]).map(x => x[0]) : L.golf.slice();
+    const budget = r ? Math.round(L.budget * RUSTIG.budget / 10) * 10 : L.budget;
+    S = { i, L, w: W0, fase: 'bouw', t: 0, bouwklok: r ? Infinity : L.bouwtijd, geld: budget, budget, rustig: r,
+      wacht: L.wacht * (r ? RUSTIG.wacht : 1),
+      levens: 3, verloren: 0, over: 0, golf, spawnKlok: 1, auto: [], tekst: [],
+      geschiedenis: [], herkansing: false, ingestort: false };
+    deel.l.length = 0; ringen.length = 0;
     S.ankers = L.ankers.map(([x, y]) => F.knoop(W0, x, y, true));
     $('info').innerHTML = '<b>' + L.naam.toUpperCase() + '</b>' + L.uitleg + '<span class="tip">▶ ' + L.tip + '</span>';
     meld(L.naam + '. ' + L.uitleg + ' ' + L.tip);
@@ -71,8 +80,9 @@
   function ongedaan() {
     if (!S || S.fase !== 'bouw') return;
     const h = S.geschiedenis.pop(); if (!h) return;
-    if (S.w.staven.includes(h.st)) F.weg(S.w, h.st);
-    S.geld += h.kost; opruimen();
+    // alleen geld terug als de staaf er nog ligt; was hij al gesloopt, dan kreeg je het geld al terug
+    if (S.w.staven.includes(h.st) && !h.st.kapot) { F.weg(S.w, h.st); S.geld += h.kost; }
+    opruimen();
   }
   function opruimen() {   // losse knopen zonder staaf weg (alleen tijdens bouwen)
     if (S.fase !== 'bouw') return;
@@ -109,7 +119,7 @@
     if (S.spawnKlok <= 0 && S.golf.length) {
       const soort = S.golf.shift(), V = D.voertuigen[soort];
       S.auto.push({ soort, V, x: -V.lengte, y: S.L.dek, vy: 0, valt: false });
-      S.spawnKlok = S.L.wacht;
+      S.spawnKlok = S.wacht;
       if (soort === 'tank') zweef('Een TANK! Houd vast!', 480, 120, '#b38cff');
     }
     for (const a of S.auto) {
@@ -137,8 +147,26 @@
   function plons(a) {
     S.levens--; S.verloren++;
     zweef('Plons! ' + a.V.naam + ' in het water', a.x, WATER - 30, '#ff8a8a');
-    for (let i = 0; i < 18; i++) S.deeltjes.push({ x: a.x, y: WATER, vx: (Math.random() - 0.5) * 160, vy: -Math.random() * 220, t: 1 });
+    spat(a.x, a.V.last);
     if (S.levens <= 0) gameOver();
+  }
+
+  /* Plons: waterdruppels omhoog, een kring op het water en een kleine schok (zwaarder voertuig = grotere plons). */
+  function spat(x, last) {
+    const n = Math.round(16 + Math.min(30, last / 25)) / (SH.minderBeweging() ? 3 : 1);
+    for (let i = 0; i < n; i++) {
+      const v = 120 + Math.random() * 200, hoek = -Math.PI / 2 + (Math.random() - 0.5) * 1.3;
+      deel.l.push({ x: x + (Math.random() - 0.5) * 30, y: WATER, vx: Math.cos(hoek) * v, vy: Math.sin(hoek) * v, t: 0.9 + Math.random() * 0.4, t0: 1.2, r: 2 + Math.random() * 2.5, kleur: Math.random() < 0.5 ? '#bfe8ff' : '#ffffff', zw: 520 });
+    }
+    ringen.push({ x, r: 8, t: 1 });
+    schud.start(3 + Math.min(4, last / 200), 0.25);
+  }
+  /* Breuk: vonken (staal, kabel) of splinters (hout, wegdek), in de kleur van trek of druk erbij. */
+  function breuk(st, mx, my) {
+    const vonk = st.mat === 'staal' || st.mat === 'kabel';
+    deel.knal(mx, my, vonk ? '#ffd23f' : (st.mat === 'hout' ? '#d39a5a' : '#a9afbd'), 18, vonk ? 260 : 170, vonk ? 0.5 : 0.9, vonk ? 2 : 3.2, vonk ? 120 : 420);
+    deel.knal(mx, my, st.F > 0 ? '#60a5fa' : '#ff6b6b', 8, 140, 0.6, 3);
+    schud.start(5, 0.3);
   }
 
   /* ---------- update ---------- */
@@ -157,36 +185,42 @@
         for (const s of gebroken) {
           const mx = (s.a.x + s.b.x) / 2, my = (s.a.y + s.b.y) / 2;
           zweef(s.F > 0 ? 'Gebroken op trek!' : 'Geknikt op druk!', mx, my - 10, s.F > 0 ? '#60a5fa' : '#ff6b6b');
-          for (let i = 0; i < 8; i++) S.deeltjes.push({ x: mx, y: my, vx: (Math.random() - 0.5) * 120, vy: -Math.random() * 120, t: 0.8 });
-          if (!RUSTIG_BEELD) S.schudden = 0.25;
+          breuk(s, mx, my);
         }
       }
       // knopen die in het water vallen, laten we liggen
       for (const n of S.w.knopen) if (n.y > WATER + 60) { n.vast = true; n.y = WATER + 60; }
     }
-    for (const d of S.deeltjes) { d.vy += 300 * dt; d.x += d.vx * dt; d.y += d.vy * dt; d.t -= dt; }
-    S.deeltjes = S.deeltjes.filter(d => d.t > 0);
+    deel.update(dt);
+    for (const r of ringen) { r.t -= dt; r.r += 70 * dt; }
+    for (let k = ringen.length - 1; k >= 0; k--) if (ringen[k].t <= 0) ringen.splice(k, 1);
     S.tekst.forEach(t => { t.t -= dt; t.y -= 20 * dt; }); S.tekst = S.tekst.filter(t => t.t > 0);
-    S.schudden = Math.max(0, S.schudden - dt);
   }
 
   /* ---------- tekenen ---------- */
-  function teken() {
+  function teken(dt) {
     g.setTransform(1, 0, 0, 1, 0, 0);
-    if (S.schudden > 0) g.translate((Math.random() - 0.5) * 6, (Math.random() - 0.5) * 6);
-    const L = S.L;
-    // lucht
-    const lucht = g.createLinearGradient(0, 0, 0, H);
-    lucht.addColorStop(0, '#120a2e'); lucht.addColorStop(0.6, '#3b1d5e'); lucht.addColorStop(1, '#ff7a59');
-    g.fillStyle = lucht; g.fillRect(-10, -10, W + 20, H + 20);
+    g.save(); schud.toepassen(g, dt || 0);
+    const L = S.L, retro = M.isRetro();
+    // lucht: verloop van nacht naar avondrood, met zwevende lichtjes en een gloed boven de horizon
+    if (retro) {
+      const lucht = g.createLinearGradient(0, 0, 0, H);
+      lucht.addColorStop(0, '#120a2e'); lucht.addColorStop(0.6, '#3b1d5e'); lucht.addColorStop(1, '#ff7a59');
+      g.fillStyle = lucht; g.fillRect(-10, -10, W + 20, H + 20);
+    } else {
+      g.fillStyle = '#120a2e'; g.fillRect(-10, -10, W + 20, H + 20);
+      M.achtergrond(g, W, H, S.t, '#120a2e', '#3b1d5e', '#ff4fd8');
+      const rood = g.createLinearGradient(0, H * 0.45, 0, WATER);
+      rood.addColorStop(0, 'rgba(255,122,89,0)'); rood.addColorStop(1, 'rgba(255,122,89,.85)');
+      g.fillStyle = rood; g.fillRect(-10, H * 0.45, W + 20, WATER - H * 0.45);
+      M.gloed(g, 480, WATER, 260, '#ff9b3d', 0.35);
+    }
     // neonraster op de achtergrond
     g.strokeStyle = 'rgba(255,79,216,.10)'; g.lineWidth = 1;
     for (let x = 0; x <= W; x += RASTER) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, WATER); g.stroke(); }
     for (let y = 0; y <= WATER; y += RASTER) { g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); }
-    // water
-    g.fillStyle = '#0b4d7a'; g.fillRect(0, WATER, W, H - WATER);
-    g.strokeStyle = 'rgba(160,220,255,.5)'; g.lineWidth = 2;
-    for (let x = 0; x < W; x += 24) { const y = WATER + 6 + Math.sin(S.t * 2 + x * 0.05) * 2; g.beginPath(); g.moveTo(x, y); g.lineTo(x + 12, y); g.stroke(); }
+    // water (modern: verloop, glinsteringen en de weerspiegeling van de avondlucht)
+    tekenWater();
     // oevers en rots
     g.fillStyle = '#2b2440'; g.strokeStyle = '#ff9b3d'; g.lineWidth = 3;
     g.beginPath(); g.moveTo(0, L.dek); g.lineTo(L.links, L.dek); g.lineTo(L.links - 30, H); g.lineTo(0, H); g.closePath(); g.fill(); g.stroke();
@@ -202,11 +236,25 @@
       g.fillStyle = 'rgba(255,255,255,.25)';
       for (let x = 0; x <= W; x += RASTER) for (let y = RASTER; y < WATER; y += RASTER) if (!inGrond(x, y)) g.fillRect(x - 1, y - 1, 2, 2);
     }
+    // gloed onder staven die bijna breken (blauw = trek, rood = druk)
+    // De gloed volgt de belasting met wat vertraging, zodat een trillende brug niet gaat flikkeren.
+    for (const s of S.w.staven) {
+      const doel = S.fase === 'bouw' || s.kapot ? 0 : Math.max(0, Math.min(1, ((s.belast || 0) - 0.6) / 0.4));
+      const v = s.gloedV || 0; s.gloedV = v + (doel - v) * Math.min(1, (dt || 0) * (doel > v ? 5 : 1.2));
+      if (doel > 0) s.gloedTeken = s.F > 0 ? '#3c8cff' : '#ff4646';
+    }
+    if (!retro) for (const s of S.w.staven) {
+      if (s.kapot || !(s.gloedV > 0.03)) continue;
+      const f = s.gloedV, kl = s.gloedTeken || '#3c8cff';
+      g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = 0.75 * f; g.strokeStyle = kl; g.lineCap = 'round';
+      g.lineWidth = F.MAT[s.mat].dik + 6 + 8 * f; g.beginPath(); g.moveTo(s.a.x, s.a.y); g.lineTo(s.b.x, s.b.y); g.stroke(); g.restore();
+      M.gloed(g, (s.a.x + s.b.x) / 2, (s.a.y + s.b.y) / 2, 18 + 22 * f, kl, 0.7 * f);
+    }
     // staven
     for (const s of S.w.staven) {
       if (s.kapot) continue;
-      const M = F.MAT[s.mat];
-      g.lineCap = 'round'; g.lineWidth = M.dik; g.strokeStyle = kleurStaaf(s);
+      const Mt = F.MAT[s.mat];
+      g.lineCap = 'round'; g.lineWidth = Mt.dik; g.strokeStyle = kleurStaaf(s);
       g.beginPath(); g.moveTo(s.a.x, s.a.y); g.lineTo(s.b.x, s.b.y); g.stroke();
       if (s.mat === 'weg') { g.strokeStyle = 'rgba(255,255,255,.35)'; g.lineWidth = 1; g.setLineDash([6, 6]); g.beginPath(); g.moveTo(s.a.x, s.a.y); g.lineTo(s.b.x, s.b.y); g.stroke(); g.setLineDash([]); }
       if (krachten && s.belast > 0.05) {
@@ -226,13 +274,48 @@
     if (S.toetsen) { g.strokeStyle = '#ffe14d'; g.lineWidth = 2; g.strokeRect(cursor.x - 9, cursor.y - 9, 18, 18); }
     // voertuigen
     for (const a of S.auto) tekenVoertuig(a);
-    for (const d of S.deeltjes) { g.globalAlpha = Math.max(0, d.t); g.fillStyle = '#bfe8ff'; g.fillRect(d.x, d.y, 4, 4); }
+    deel.teken(g);
     g.globalAlpha = 1;
     g.font = '700 16px "Share Tech Mono", monospace'; g.textAlign = 'center';
     for (const t of S.tekst) { g.globalAlpha = Math.min(1, t.t); g.lineWidth = 4; g.strokeStyle = 'rgba(7,6,15,.85)'; g.strokeText(t.tekst, t.x, t.y); g.fillStyle = t.kleur; g.fillText(t.tekst, t.x, t.y); }
     g.globalAlpha = 1;
+    M.vignet(g, W, H, 0.4);
+    g.restore();
     g.setTransform(1, 0, 0, 1, 0, 0);
     tekenBalk();
+    M.naTeken(c);
+  }
+  function tekenWater() {
+    const retro = M.isRetro(), stil = SH.minderBeweging();
+    if (retro) { g.fillStyle = '#0b4d7a'; g.fillRect(-10, WATER, W + 20, H - WATER + 10); }
+    else {
+      const wg = g.createLinearGradient(0, WATER, 0, H);
+      wg.addColorStop(0, '#1d6fa8'); wg.addColorStop(0.35, '#0b4d7a'); wg.addColorStop(1, '#052440');
+      g.fillStyle = wg; g.fillRect(-10, WATER, W + 20, H - WATER + 10);
+      // weerspiegeling van de avondgloed
+      g.save(); g.globalCompositeOperation = 'lighter';
+      for (let k = 0; k < 7; k++) {
+        const y = WATER + 8 + k * 9, b = 180 - k * 20, x = 480 + Math.sin((stil ? 0 : S.t) * 1.3 + k) * 10;
+        g.globalAlpha = 0.28 - k * 0.03; g.fillStyle = '#ff9b3d'; g.fillRect(x - b / 2, y, b, 2);
+      }
+      // glinsteringen die langzaam meedrijven
+      g.fillStyle = '#e8f6ff';
+      for (let k = 0; k < 22; k++) {
+        const x = ((k * 97 + (stil ? 0 : S.t) * 14) % (W + 40)) - 20, y = WATER + 10 + ((k * 37) % (H - WATER - 16));
+        g.globalAlpha = 0.18 + 0.18 * Math.sin(S.t * 1.5 + k);
+        g.fillRect(x, y, 10 + (k % 3) * 6, 1.5);
+      }
+      g.restore();
+    }
+    g.strokeStyle = 'rgba(160,220,255,.5)'; g.lineWidth = 2;
+    for (let x = 0; x < W; x += 24) { const y = WATER + 6 + Math.sin(S.t * 2 + x * 0.05) * 2; g.beginPath(); g.moveTo(x, y); g.lineTo(x + 12, y); g.stroke(); }
+    if (!retro) { g.strokeStyle = 'rgba(255,255,255,.35)'; g.lineWidth = 1; g.beginPath(); g.moveTo(0, WATER + 0.5); g.lineTo(W, WATER + 0.5); g.stroke(); }
+    // kringen van een plons
+    for (const r of ringen) {
+      g.globalAlpha = Math.max(0, r.t) * 0.8; g.strokeStyle = '#d8f1ff'; g.lineWidth = 2;
+      g.beginPath(); g.ellipse(r.x, WATER + 4, r.r, r.r * 0.22, 0, 0, 7); g.stroke();
+    }
+    g.globalAlpha = 1;
   }
   /* Kleur: materiaalkleur zonder last, naar blauw (trek) of rood (druk) als de belasting stijgt. */
   function kleurStaaf(s) {
@@ -289,18 +372,19 @@
     if (S.fase === 'einde') return;
     S.fase = 'einde';
     const gehaald = S.levens > 0;
-    const sterren = gehaald ? 1 + (S.verloren === 0 ? 1 : 0) + (S.geld >= S.L.budget * 0.3 ? 1 : 0) : 0;
+    const sterren = !gehaald ? 0 : S.rustig ? 1 : 1 + (S.verloren === 0 ? 1 : 0) + (S.geld >= S.L.budget * 0.3 ? 1 : 0);
     if (gehaald) {
       vg.sterren[S.i] = Math.max(vg.sterren[S.i] || 0, sterren);
       vg.open = Math.max(vg.open, Math.min(D.levels.length, S.i + 2)); bewaarVg();
     }
-    const score = gehaald ? S.over * 100 + S.geld + sterren * 500 : 0;
+    // het extra startgeld van de rustige stand telt niet mee voor de score
+    const score = gehaald ? S.over * 100 + Math.max(0, S.geld - (S.budget - S.L.budget)) + sterren * 500 : 0;
     $('eindTitel').textContent = gehaald ? 'DE BRUG HOUDT!' : 'INGESTORT';
     $('eindSterren').textContent = '★'.repeat(sterren) + '☆'.repeat(3 - sterren);
     $('eindTekst').textContent = gehaald
       ? `${S.over} voertuigen kwamen over, ${S.verloren} in het water. Je houdt € ${S.geld} over. Score: ${score}.`
       : `Drie voertuigen in het water. Kijk welke staven rood (druk) of blauw (trek) kleurden, en versterk ze.`;
-    $('eindOpname').textContent = 'Sterren: level gehaald · niemand in het water · minstens 30 % van het budget over.';
+    $('eindOpname').textContent = S.rustig ? 'Rustige stand: maximaal 1 ster. Kies Normaal voor 3 sterren.' : 'Sterren: level gehaald · niemand in het water · minstens 30 % van het budget over.';
     $('volgende').hidden = !(gehaald && S.i + 1 < D.levels.length);
     S.eindScore = score;
     $('eindRecord').hidden = !(gehaald && SH.isRecord('brug-onder-vuur', score));
@@ -346,6 +430,7 @@
     else { const f = $(naam).querySelector('.groot:not([hidden]), button:not([disabled]), input, a'); if (f) setTimeout(() => f.focus(), 30); }
   }
   function vulMenu() {
+    M.lookKnoppen();
     const box = $('levelknoppen');
     box.innerHTML = D.levels.map((L, i) => `<button class="keuze" data-level="${i}" aria-pressed="${i === vg.level}" ${i >= vg.open ? 'disabled' : ''}>${i + 1}. ${L.naam} ${'★'.repeat(vg.sterren[i] || 0)}${i >= vg.open ? ' 🔒' : ''}</button>`).join('');
     box.querySelectorAll('[data-level]').forEach(b => b.onclick = () => { vg.level = +b.dataset.level; bewaarVg(); vulMenu(); });
@@ -415,7 +500,7 @@
   function lus(nu) {
     const dt = Math.min(0.033, (nu - vorige) / 1000 || 0); vorige = nu;
     if (fase === 'spel' && S && !SH.draaiActief()) { update(dt); if (S.fase === 'verkeer') toonMatEens(); }
-    if (S) teken(); else { g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#120a2e'; g.fillRect(0, 0, W, H); }
+    if (S) teken(dt); else { g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#120a2e'; g.fillRect(0, 0, W, H); }
     requestAnimationFrame(lus);
   }
   let matGezien = null;

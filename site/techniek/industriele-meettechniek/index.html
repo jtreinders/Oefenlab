@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Industriële-meettechnieklab — Oefenlab Techniek</title>
+  <meta name="description" content="Sluit sensoren aan in een virtuele meetwerkplaats. Vergelijk metingen, simuleer storingen en volg meetkringen.">
+  <link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+  <link rel="stylesheet" href="../../gedeeld/lab.css">
+  <link rel="stylesheet" href="stijl.css">
+  <link rel="icon" href="data:,">
+</head>
+<body data-vak="techniek" data-lab="industriele-meettechniek">
+  <main class="wrap">
+    <header class="top">
+      <h1 class="logo">Industriële-meettechnieklab <small>Sensoren en meetkringen in één werkplaats</small></h1>
+      <nav class="tabs" role="tablist" aria-label="Werkvorm">
+        <button id="tab-oefen" type="button" role="tab" data-tab="oefen" aria-controls="werkblad" aria-selected="false" tabindex="-1">Oefenen</button>
+        <button id="tab-vrij" type="button" role="tab" data-tab="vrij" aria-controls="werkblad" aria-selected="true">Vrij proberen</button>
+        <button id="tab-uitleg" type="button" role="tab" data-tab="uitleg" aria-controls="werkblad" aria-selected="false" tabindex="-1">Uitleg</button>
+      </nav>
+    </header>
+
+    <div class="selectie">
+      <label for="module">Meetmodule <select id="module"></select></label>
+      <label for="niveau">Onderwijsniveau
+        <select id="niveau"><option value="0">Vmbo</option><option value="1">Mbo</option><option value="2">Hbo</option></select>
+      </label>
+    </div>
+
+    <div class="layout">
+      <div id="werkblad" class="left" role="tabpanel" aria-labelledby="tab-vrij"></div>
+      <section class="viewer-card" aria-labelledby="beeldtitel">
+        <div class="beeldkop"><h2 id="beeldtitel">Meetopstelling</h2><span class="tag" id="tag"></span></div>
+        <div class="vbar beeldkeuze" id="beeldkeuze" role="group" aria-label="Weergave"></div>
+        <div class="meetbeeld">
+          <canvas id="beeld" width="1280" height="776" role="img"></canvas>
+          <div id="diagramknoppen" role="group" aria-label="Instrumenttags in het P&ID" hidden></div>
+        </div>
+        <div id="meetwaarden" class="meetwaarden"></div>
+        <div class="caption" id="caption" aria-live="polite"></div>
+        <div id="simulatie" class="vbar simulatie">
+          <button type="button" class="chipbtn" id="pauze" aria-pressed="false">Pauzeren</button>
+          <button type="button" class="chipbtn" id="stap">Stap +1 s</button>
+          <span class="simtijd" id="tijd"></span>
+        </div>
+      </section>
+    </div>
+
+    <div id="mobielmeting" class="mobielmeting" hidden></div>
+
+    <details class="card docent uitklap">
+      <summary>Voor de docent</summary>
+      <div id="modelgrenzen"></div>
+      <p>De werkplaats is een open tank met een recirculatiepomp en retourklep. Het waterpeil, de dichtheid, het toerental en de temperatuur zijn ingestelde proefcondities. Voor een verandering in tankpeil door instroom en afvoer gebruik je het Regeltechnieklab.</p>
+      <p>De ruis is een benadering van witte ruis. Offset, drift en hysterese zijn percentages van het nominale bereik. De trend toont maximaal de laatste 24 s. Uitslagen buiten het bereik blijven zichtbaar voor onderzoek.</p>
+      <ul class="verwant">
+        <li><a href="../../scheikunde/meetlab.html">Meetlab · meten en verwerken</a></li>
+        <li><a href="../plclab/index.html">PLC-lab · in- en uitgangen</a></li>
+        <li><a href="../../natuurkunde/schakelingenlab/schakelingenlab.html">Schakelingenlab · stroom en spanning</a></li>
+        <li><a href="../regeltechnieklab/index.html#niveau/vrij">Regeltechnieklab · dynamische tank</a></li>
+      </ul>
+    </details>
+  </main>
+  <noscript>Schakel JavaScript in om de meetwerkplaats te bedienen.</noscript>
+  <script type="module" src="app.mjs"></script>
+  <script src="../../terug.js" defer></script>
+</body>
+</html>
