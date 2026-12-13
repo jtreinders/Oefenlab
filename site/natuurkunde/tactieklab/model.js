@@ -46,11 +46,11 @@ export function formation(sportId, name) {
     // 5 buiten: alle vijf buiten de driepuntslijn (twee hoeken, twee vleugels, één bovenaan).
     // 4 buiten, 1 binnen: twee hoeken en twee spelers bovenaan buiten de lijn, speler 5 bij de bucket.
     if (sportId === 'basketbal' && name === '5 buiten') {
-      [[.06,.04],[.22,.14],[.33,.5],[.22,.86],[.06,.96]]
+      [[.10,.055],[.22,.14],[.33,.5],[.22,.86],[.10,.945]]
         .forEach(([x, y], i) => { values[i] = point(x * length, y * width); });
     }
     if (sportId === 'basketbal' && name === '4 buiten, 1 binnen') {
-      [[.06,.04],[.30,.30],[.30,.70],[.06,.96],[.21,.66]]
+      [[.10,.055],[.30,.30],[.30,.70],[.10,.945],[.21,.66]]
         .forEach(([x, y], i) => { values[i] = point(x * length, y * width); });
     }
   }
