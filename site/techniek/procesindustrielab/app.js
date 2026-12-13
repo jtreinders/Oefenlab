@@ -558,9 +558,9 @@ function showTeacher() {
     <p>De pijlen laten richting en relatieve intensiteit zien. De getekende merktekens staan voor proceszones en illustratieve relatieve concentraties, zonder vaste omzetting naar aantallen moleculen.</p>
     <ul><li><a href="${source[1]}">${source[0]}</a></li>
     ${separations.includes(module.id) ? '<li><a href="../../scheikunde/scheidingslab.html">Scheidingslab · scheidingsprincipes op labschaal</a></li>' : ''}
-    ${module.id === 'fabriek' ? '<li><a href="../pompenlab/#pompkarakteristieken/vrij">Pompenlab</a> · <a href="../installatietechnieklab/#wisselaar/vrij">Warmtewisselaars</a> · <a href="../regeltechnieklab/#niveau/vrij">Regeltechniek</a></li><li><a href="../../aardrijkskunde/waterbouwlab/#zuivering/vrij">Waterbouwlab · afvalwaterzuivering</a></li>' : ''}
+    ${module.id === 'fabriek' ? '<li><a href="../pompenlab/#pompkarakteristieken/vrij">Pompen</a> · <a href="../installatietechnieklab/#wisselaar/vrij">Warmtewisselaars</a> · <a href="../regeltechnieklab/#niveau/vrij">Regeltechniek</a></li><li><a href="../../aardrijkskunde/waterbouwlab/#zuivering/vrij">Sluizen, dijken en polders · afvalwaterzuivering</a></li>' : ''}
     ${module.id === 'indampen' ? '<li><a href="https://webbook.nist.gov/cgi/cbook.cgi?ID=C7732185&amp;Mask=4">NIST Chemistry WebBook · dampdruk van water</a></li>' : ''}
-    ${module.id === 'appelsap' ? '<li><a href="../installatietechnieklab/#wisselaar/vrij">Installatietechnieklab · platenwisselaar</a></li>' : ''}</ul>`;
+    ${module.id === 'appelsap' ? '<li><a href="../installatietechnieklab/#wisselaar/vrij">Verwarming en warm water · platenwisselaar</a></li>' : ''}</ul>`;
 }
 
 function activeParameters() {
