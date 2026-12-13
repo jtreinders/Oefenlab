@@ -14,6 +14,32 @@
   const bewaarVg = () => SH.bewaar(OPSLAG, vg);
 
   let S = null, fase = 'menu';
+
+  /* ---------- beelden voor de Modern-stand (Retro tekent alles zelf) ---------- */
+  const BEELD = {}, NAMEN = ['bg-beek.jpg', 'bg-rivier.jpg', 'bg-kloof.jpg', 'mid-beek.webp', 'mid-rivier.webp', 'mid-kloof.webp',
+    'tex-gras-aarde.jpg', 'tex-kademuur.jpg', 'tex-rots.jpg', 'tex-beton.jpg', 'rand-gras.webp', 'pijlerrots.webp',
+    'balk-hout.webp', 'balk-staal.webp', 'balk-wegdek.webp', 'balk-kabel.webp',
+    'voertuig-fiets.webp', 'voertuig-auto.webp', 'voertuig-bus.webp', 'voertuig-vrachtwagen.webp', 'voertuig-zwaar.webp',
+    'hulp-wijst.webp', 'hulp-duim.webp', 'hulp-schrik.webp'];
+  let geladen = 0;
+  NAMEN.forEach(n => { const im = new Image(); im.onload = () => { geladen++; }; im.src = 'beelden/' + n; BEELD[n.split('.')[0]] = im; });
+  const beeldenKlaar = () => geladen === NAMEN.length;
+  /* Per level: achtergrond, middenlaag, oever en de hoogte (in beeldpunten van het origineel) waar de waterband begint. */
+  const DECOR = [
+    { bg: 'bg-beek', mid: 'mid-beek', tex: 'tex-gras-aarde', gras: true, band: 622 },
+    { bg: 'bg-rivier', mid: 'mid-rivier', tex: 'tex-kademuur', gras: false, band: 640 },
+    { bg: 'bg-kloof', mid: 'mid-kloof', tex: 'tex-rots', gras: false, band: 613 }
+  ];
+  const patroon = {};
+  function pat(naam, schaal) {
+    const k = naam + schaal; if (patroon[k]) return patroon[k];
+    const p = g.createPattern(BEELD[naam], 'repeat'); p.setTransform(new DOMMatrix().scale(schaal)); return (patroon[k] = p);
+  }
+  const AUTO_BEELD = { fiets: 'voertuig-fiets', auto: 'voertuig-auto', bus: 'voertuig-bus', vracht: 'voertuig-vrachtwagen', tank: 'voertuig-zwaar' };
+  const BALK = { weg: ['balk-wegdek', 20], hout: ['balk-hout', 11], staal: ['balk-staal', 13], kabel: ['balk-kabel', 5] };
+  let hulp = null;   // { beeld, tekst, t }
+  const zegHulp = (beeld, tekst, t) => { hulp = { beeld, tekst, t: t || 4 }; };
+  let banier = 0;
   const deel = new M.Deeltjes(), schud = new M.Schud(), ringen = [];
   /* Rustige stand: meer geld, geen bouwtijd, meer tijd tussen voertuigen en het verkeer wordt langzaam zwaarder. */
   const RUSTIG = { budget: 1.5, wacht: 1.5 };
@@ -32,7 +58,8 @@
       wacht: L.wacht * (r ? RUSTIG.wacht : 1),
       levens: 3, verloren: 0, over: 0, golf, spawnKlok: 1, auto: [], tekst: [],
       geschiedenis: [], herkansing: false, ingestort: false };
-    deel.l.length = 0; ringen.length = 0;
+    deel.l.length = 0; ringen.length = 0; banier = 2.6;
+    zegHulp('hulp-wijst', L.uitleg.split('. ')[0] + '.', 6);
     S.ankers = L.ankers.map(([x, y]) => F.knoop(W0, x, y, true));
     $('info').innerHTML = '<b>' + L.naam.toUpperCase() + '</b>' + L.uitleg + '<span class="tip">▶ ' + L.tip + '</span>';
     meld(L.naam + '. ' + L.uitleg + ' ' + L.tip);
@@ -98,6 +125,7 @@
     if (!S || S.fase !== 'bouw') return;
     S.fase = 'verkeer'; S.spawnKlok = 1.5;
     zweef('Daar komt het verkeer!', 480, 120, '#ffe14d');
+    zegHulp('hulp-duim', 'Daar komt het verkeer! Let op de kleuren: blauw = trek, rood = druk.', 4);
     meld('Het verkeer start. Je kunt nog bijbouwen met het geld dat je verdient.');
   }
   /* Hoogte van de weg op plek x, en welke staaf (met welk deel) het voertuig draagt. */
@@ -120,7 +148,7 @@
       const soort = S.golf.shift(), V = D.voertuigen[soort];
       S.auto.push({ soort, V, x: -V.lengte, y: S.L.dek, vy: 0, valt: false });
       S.spawnKlok = S.wacht;
-      if (soort === 'tank') zweef('Een TANK! Houd vast!', 480, 120, '#b38cff');
+      if (soort === 'tank') zweef('Zwaar transport! Houd vast!', 480, 120, '#b38cff');
     }
     for (const a of S.auto) {
       if (a.klaar) continue;
@@ -171,6 +199,8 @@
 
   /* ---------- update ---------- */
   function update(dt) {
+    if (hulp) { hulp.t -= dt; if (hulp.t <= 0) hulp = null; }
+    banier = Math.max(0, banier - dt);
     S.t += dt;
     if (S.fase === 'bouw') {
       S.bouwklok -= dt;
@@ -186,6 +216,7 @@
           const mx = (s.a.x + s.b.x) / 2, my = (s.a.y + s.b.y) / 2;
           zweef(s.F > 0 ? 'Gebroken op trek!' : 'Geknikt op druk!', mx, my - 10, s.F > 0 ? '#60a5fa' : '#ff6b6b');
           breuk(s, mx, my);
+          zegHulp('hulp-schrik', s.F > 0 ? 'Die staaf is uitgerekt tot hij brak: te veel trek!' : 'Die staaf is geknikt: te veel druk!', 3);
         }
       }
       // knopen die in het water vallen, laten we liggen
@@ -202,36 +233,40 @@
     g.setTransform(1, 0, 0, 1, 0, 0);
     g.save(); schud.toepassen(g, dt || 0);
     const L = S.L, retro = M.isRetro();
+    const modern = !retro && beeldenKlaar();
+    if (modern) tekenDecorModern(L);
+    else {
     // lucht: verloop van nacht naar avondrood, met zwevende lichtjes en een gloed boven de horizon
-    if (retro) {
-      const lucht = g.createLinearGradient(0, 0, 0, H);
-      lucht.addColorStop(0, '#120a2e'); lucht.addColorStop(0.6, '#3b1d5e'); lucht.addColorStop(1, '#ff7a59');
-      g.fillStyle = lucht; g.fillRect(-10, -10, W + 20, H + 20);
-    } else {
-      g.fillStyle = '#120a2e'; g.fillRect(-10, -10, W + 20, H + 20);
-      M.achtergrond(g, W, H, S.t, '#120a2e', '#3b1d5e', '#ff4fd8');
-      const rood = g.createLinearGradient(0, H * 0.45, 0, WATER);
-      rood.addColorStop(0, 'rgba(255,122,89,0)'); rood.addColorStop(1, 'rgba(255,122,89,.85)');
-      g.fillStyle = rood; g.fillRect(-10, H * 0.45, W + 20, WATER - H * 0.45);
-      M.gloed(g, 480, WATER, 260, '#ff9b3d', 0.35);
+      if (retro) {
+        const lucht = g.createLinearGradient(0, 0, 0, H);
+        lucht.addColorStop(0, '#120a2e'); lucht.addColorStop(0.6, '#3b1d5e'); lucht.addColorStop(1, '#ff7a59');
+        g.fillStyle = lucht; g.fillRect(-10, -10, W + 20, H + 20);
+      } else {
+        g.fillStyle = '#120a2e'; g.fillRect(-10, -10, W + 20, H + 20);
+        M.achtergrond(g, W, H, S.t, '#120a2e', '#3b1d5e', '#ff4fd8');
+        const rood = g.createLinearGradient(0, H * 0.45, 0, WATER);
+        rood.addColorStop(0, 'rgba(255,122,89,0)'); rood.addColorStop(1, 'rgba(255,122,89,.85)');
+        g.fillStyle = rood; g.fillRect(-10, H * 0.45, W + 20, WATER - H * 0.45);
+        M.gloed(g, 480, WATER, 260, '#ff9b3d', 0.35);
+      }
+      // neonraster op de achtergrond
+      g.strokeStyle = 'rgba(255,79,216,.10)'; g.lineWidth = 1;
+      for (let x = 0; x <= W; x += RASTER) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, WATER); g.stroke(); }
+      for (let y = 0; y <= WATER; y += RASTER) { g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); }
+      // water (modern: verloop, glinsteringen en de weerspiegeling van de avondlucht)
+      tekenWater();
+      // oevers en rots
+      g.fillStyle = '#2b2440'; g.strokeStyle = '#ff9b3d'; g.lineWidth = 3;
+      g.beginPath(); g.moveTo(0, L.dek); g.lineTo(L.links, L.dek); g.lineTo(L.links - 30, H); g.lineTo(0, H); g.closePath(); g.fill(); g.stroke();
+      g.beginPath(); g.moveTo(W, L.dek); g.lineTo(L.rechts, L.dek); g.lineTo(L.rechts + 30, H); g.lineTo(W, H); g.closePath(); g.fill(); g.stroke();
+      if (L.ankers.some(a => a[1] < L.dek)) {    // masten op de rotsen
+        for (const [x, y] of L.ankers) if (y < L.dek) { g.fillStyle = '#3a3160'; g.fillRect(x - (x < 480 ? 26 : 0), y, 26, L.dek - y); }
+      }
+      for (const [x, y] of L.ankers) if (y > L.dek + 100) { g.fillStyle = '#2b2440'; g.beginPath(); g.moveTo(x - 50, H); g.lineTo(x - 18, y); g.lineTo(x + 18, y); g.lineTo(x + 50, H); g.fill(); g.stroke(); }
+      // weg op de oevers
+      g.fillStyle = '#4b4f5c'; g.fillRect(0, L.dek - 4, L.links, 8); g.fillRect(L.rechts, L.dek - 4, W - L.rechts, 8);
     }
-    // neonraster op de achtergrond
-    g.strokeStyle = 'rgba(255,79,216,.10)'; g.lineWidth = 1;
-    for (let x = 0; x <= W; x += RASTER) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, WATER); g.stroke(); }
-    for (let y = 0; y <= WATER; y += RASTER) { g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); }
-    // water (modern: verloop, glinsteringen en de weerspiegeling van de avondlucht)
-    tekenWater();
-    // oevers en rots
-    g.fillStyle = '#2b2440'; g.strokeStyle = '#ff9b3d'; g.lineWidth = 3;
-    g.beginPath(); g.moveTo(0, L.dek); g.lineTo(L.links, L.dek); g.lineTo(L.links - 30, H); g.lineTo(0, H); g.closePath(); g.fill(); g.stroke();
-    g.beginPath(); g.moveTo(W, L.dek); g.lineTo(L.rechts, L.dek); g.lineTo(L.rechts + 30, H); g.lineTo(W, H); g.closePath(); g.fill(); g.stroke();
-    if (L.ankers.some(a => a[1] < L.dek)) {    // masten op de rotsen
-      for (const [x, y] of L.ankers) if (y < L.dek) { g.fillStyle = '#3a3160'; g.fillRect(x - (x < 480 ? 26 : 0), y, 26, L.dek - y); }
-    }
-    for (const [x, y] of L.ankers) if (y > L.dek + 100) { g.fillStyle = '#2b2440'; g.beginPath(); g.moveTo(x - 50, H); g.lineTo(x - 18, y); g.lineTo(x + 18, y); g.lineTo(x + 50, H); g.fill(); g.stroke(); }
-    // weg op de oevers
-    g.fillStyle = '#4b4f5c'; g.fillRect(0, L.dek - 4, L.links, 8); g.fillRect(L.rechts, L.dek - 4, W - L.rechts, 8);
-    // bouwraster
+        // bouwraster
     if (S.fase === 'bouw' || sleep || krachten) {
       g.fillStyle = 'rgba(255,255,255,.25)';
       for (let x = 0; x <= W; x += RASTER) for (let y = RASTER; y < WATER; y += RASTER) if (!inGrond(x, y)) g.fillRect(x - 1, y - 1, 2, 2);
@@ -254,9 +289,12 @@
     for (const s of S.w.staven) {
       if (s.kapot) continue;
       const Mt = F.MAT[s.mat];
+      if (modern) tekenStaafModern(s);
+      else {
       g.lineCap = 'round'; g.lineWidth = Mt.dik; g.strokeStyle = kleurStaaf(s);
       g.beginPath(); g.moveTo(s.a.x, s.a.y); g.lineTo(s.b.x, s.b.y); g.stroke();
-      if (s.mat === 'weg') { g.strokeStyle = 'rgba(255,255,255,.35)'; g.lineWidth = 1; g.setLineDash([6, 6]); g.beginPath(); g.moveTo(s.a.x, s.a.y); g.lineTo(s.b.x, s.b.y); g.stroke(); g.setLineDash([]); }
+      }
+      if (!modern && s.mat === 'weg') { g.strokeStyle = 'rgba(255,255,255,.35)'; g.lineWidth = 1; g.setLineDash([6, 6]); g.beginPath(); g.moveTo(s.a.x, s.a.y); g.lineTo(s.b.x, s.b.y); g.stroke(); g.setLineDash([]); }
       if (krachten && s.belast > 0.05) {
         g.font = '700 12px "Share Tech Mono", monospace'; g.textAlign = 'center'; g.fillStyle = '#fff';
         g.fillText((s.F > 0 ? 'T ' : 'D ') + Math.round(s.belast * 100) + '%', (s.a.x + s.b.x) / 2, (s.a.y + s.b.y) / 2 - 6);
@@ -264,6 +302,11 @@
     }
     // knopen
     for (const n of S.w.knopen) {
+      if (modern) {
+        if (n.vast && S.ankers.includes(n)) { M.blok(g, n.x - 9, n.y - 9, 18, 18, '#8d97a8', 3); M.bol(g, n.x, n.y, 4, '#dfe5ee'); }
+        else { g.fillStyle = '#2a0d0d'; g.beginPath(); g.arc(n.x, n.y, 7, 0, 7); g.fill(); M.bol(g, n.x, n.y, 5.5, '#e2332f'); }
+        continue;
+      }
       g.fillStyle = n.vast ? '#ff4fd8' : '#ecf3ff';
       if (n.vast && S.ankers.includes(n)) { g.fillRect(n.x - 7, n.y - 7, 14, 14); g.strokeStyle = '#fff'; g.lineWidth = 2; g.strokeRect(n.x - 7, n.y - 7, 14, 14); }
       else { g.beginPath(); g.arc(n.x, n.y, 5, 0, 7); g.fill(); }
@@ -279,11 +322,98 @@
     g.font = '700 16px "Share Tech Mono", monospace'; g.textAlign = 'center';
     for (const t of S.tekst) { g.globalAlpha = Math.min(1, t.t); g.lineWidth = 4; g.strokeStyle = 'rgba(7,6,15,.85)'; g.strokeText(t.tekst, t.x, t.y); g.fillStyle = t.kleur; g.fillText(t.tekst, t.x, t.y); }
     g.globalAlpha = 1;
+    if (modern) tekenHulp();
     M.vignet(g, W, H, 0.4);
     g.restore();
     g.setTransform(1, 0, 0, 1, 0, 0);
+    if (banier > 0) tekenBanier();
     tekenBalk();
     M.naTeken(c);
+  }
+  /* ---------- Modern: beelden ---------- */
+  function tekenDecorModern(L) {
+    const dc = DECOR[S.i] || DECOR[0], bg = BEELD[dc.bg], sc = WATER / dc.band, bw = bg.width * sc;
+    g.drawImage(bg, (W - bw) / 2, 0, bw, bg.height * sc);
+    // middenlaag: iets kleiner en lichtjes waziger dan de voorgrond (diepte)
+    const mid = BEELD[dc.mid], ms = 0.5, mw = mid.width * ms, mh = mid.height * ms;
+    g.globalAlpha = 0.95; g.drawImage(mid, (W - mw) / 2, WATER - mh + 4, mw, mh); g.globalAlpha = 1;
+    // een lichte waas, zodat de brug duidelijk blijft
+    g.fillStyle = 'rgba(12,20,40,.18)'; g.fillRect(-10, -10, W + 20, WATER + 10);
+    tekenWater();
+    // oevers met textuur
+    const oever = (pad) => {
+      g.save(); g.fillStyle = pat(dc.tex, 0.5); g.fill(pad);
+      const sch = g.createLinearGradient(0, L.dek, 0, H); sch.addColorStop(0, 'rgba(0,0,0,0)'); sch.addColorStop(1, 'rgba(0,0,0,.45)');
+      g.fillStyle = sch; g.fill(pad);
+      g.strokeStyle = 'rgba(0,0,0,.55)'; g.lineWidth = 2; g.stroke(pad); g.restore();
+    };
+    const pl = new Path2D(); pl.moveTo(-10, L.dek); pl.lineTo(L.links, L.dek); pl.lineTo(L.links - 30, H + 10); pl.lineTo(-10, H + 10); pl.closePath();
+    const pr = new Path2D(); pr.moveTo(W + 10, L.dek); pr.lineTo(L.rechts, L.dek); pr.lineTo(L.rechts + 30, H + 10); pr.lineTo(W + 10, H + 10); pr.closePath();
+    oever(pl); oever(pr);
+    // betonnen landhoofd aan de rand van elke oever
+    const hoofd = (x0, x1) => { g.fillStyle = pat('tex-beton', 0.35); g.fillRect(x0, L.dek, x1 - x0, 46); g.fillStyle = 'rgba(0,0,0,.35)'; g.fillRect(x0, L.dek + 42, x1 - x0, 4); };
+    hoofd(L.links - 34, L.links); hoofd(L.rechts, L.rechts + 34);
+    // masten op de rotsen (kloof) en de rotspijler (rivier)
+    for (const [x, y] of L.ankers) if (y < L.dek) {
+      const x0 = x - (x < 480 ? 26 : 0); g.fillStyle = pat('tex-beton', 0.35); g.fillRect(x0, y, 26, L.dek - y);
+      g.fillStyle = 'rgba(0,0,0,.3)'; g.fillRect(x0 + (x < 480 ? 20 : 0), y, 6, L.dek - y);
+    }
+    for (const [x, y] of L.ankers) if (y > L.dek + 100 && x > L.links + 1 && x < L.rechts - 1) {   // alleen een pijler midden in het water
+      const im = BEELD['pijlerrots'], w = 120, h = w * im.height / im.width;
+      g.drawImage(im, x - w / 2, y - 14, w, Math.max(h, H - y + 14));
+    }
+    // weg op de oevers
+    const wg = BEELD['balk-wegdek'], wh = 16;
+    for (const [x0, x1] of [[-10, L.links], [L.rechts, W + 10]]) {
+      for (let x = x0; x < x1; x += 256) g.drawImage(wg, 0, 0, Math.min(1024, (x1 - x) * 4), wg.height, x, L.dek - wh / 2, Math.min(256, x1 - x), wh);
+    }
+    if (dc.gras) {   // grasrand op de oevers (achter de weg)
+      const gr = BEELD['rand-gras'];
+      for (const [x0, x1] of [[-10, L.links - 34], [L.rechts + 34, W + 10]]) for (let x = x0; x < x1; x += 200) g.drawImage(gr, 0, 0, Math.min(1024, (x1 - x) * 5.12), gr.height, x, L.dek + 6, Math.min(200, x1 - x), 18);
+    }
+  }
+  /* Een staaf als echte balk: de textuur wordt langs de staaf herhaald. Belasting kleurt hem blauw (trek) of rood (druk). */
+  function tekenStaafModern(s) {
+    const [naam, dik] = BALK[s.mat], im = BEELD[naam];
+    const dx = s.b.x - s.a.x, dy = s.b.y - s.a.y, L = Math.hypot(dx, dy);
+    g.save(); g.translate(s.a.x, s.a.y); g.rotate(Math.atan2(dy, dx));
+    g.fillStyle = 'rgba(0,0,0,.45)'; g.fillRect(-1, -dik / 2 - 1.5, L + 2, dik + 3);
+    const stuk = dik * im.width / im.height;   // lengte van één herhaling bij deze dikte
+    for (let x = 0; x < L; x += stuk) { const w = Math.min(stuk, L - x); g.drawImage(im, 0, 0, im.width * w / stuk, im.height, x, -dik / 2, w, dik); }
+    const b = Math.min(1, s.belast || 0);
+    if (S.fase !== 'bouw' && b > 0.05) { g.globalAlpha = Math.min(0.85, 0.25 + b * 0.7); g.fillStyle = s.F > 0 ? '#3c8cff' : '#ff4646'; g.fillRect(0, -dik / 2, L, dik); g.globalAlpha = 1; }
+    g.restore();
+  }
+  function tekenHulp() {
+    if (!hulp || S.fase === 'eind') return;
+    const im = BEELD[hulp.beeld]; if (!im) return;
+    const a = Math.min(1, hulp.t * 2, (6 - hulp.t + 0.4) * 3), h = 120, w = h * im.width / im.height, x = 8, y = 46;   // linksboven: op een telefoon liggen de knoppen onderin
+    g.globalAlpha = Math.max(0, Math.min(1, a));
+    g.drawImage(im, x, y, w, h);
+    // tekstwolkje
+    g.font = '700 15px "Atkinson Hyperlegible", sans-serif'; g.textAlign = 'left';
+    const woorden = hulp.tekst.split(' '), regels = []; let r = '';
+    for (const wd of woorden) { if (g.measureText(r + ' ' + wd).width > 300 && r) { regels.push(r); r = wd; } else r = r ? r + ' ' + wd : wd; }
+    regels.push(r);
+    const bx = x + w + 6, bh = regels.length * 19 + 14, by = y + 10;
+    g.fillStyle = 'rgba(255,255,255,.95)'; g.beginPath(); g.roundRect(bx, by, 324, bh, 10); g.fill();
+    g.beginPath(); g.moveTo(bx, by + 20); g.lineTo(bx - 10, by + 28); g.lineTo(bx, by + 32); g.fill();
+    g.fillStyle = '#14223a'; regels.forEach((t, k) => g.fillText(t, bx + 12, by + 23 + k * 19));
+    g.globalAlpha = 1;
+  }
+  /* Levelbanier met waarschuwingsstrepen bij de start. */
+  function tekenBanier() {
+    const a = Math.min(1, banier * 2, (2.6 - banier) * 4), y = 190, h = 90;
+    g.save(); g.globalAlpha = Math.max(0, a);
+    g.fillStyle = '#16120a'; g.fillRect(0, y, W, h);
+    g.save(); g.beginPath(); g.rect(0, y, W, 12); g.rect(0, y + h - 12, W, 12); g.clip();
+    for (let x = -40; x < W + 40; x += 28) { g.fillStyle = '#ffd23f'; g.beginPath(); g.moveTo(x, y + h); g.lineTo(x + 14, y + h); g.lineTo(x + 14 + h, y); g.lineTo(x + h, y); g.fill(); }
+    g.restore();
+    g.textAlign = 'center'; g.fillStyle = '#ffd23f'; g.font = '22px "Press Start 2P", monospace';
+    g.fillText('LEVEL ' + (S.i + 1) + ': ' + S.L.naam.toUpperCase(), W / 2, y + 52);
+    g.font = '700 16px "Atkinson Hyperlegible", sans-serif'; g.fillStyle = '#ecf3ff';
+    g.fillText('Budget € ' + S.geld + (isFinite(S.bouwklok) ? ' · bouwtijd ' + Math.ceil(S.bouwklok) + ' s' : ''), W / 2, y + 76);
+    g.restore();
   }
   function tekenWater() {
     const retro = M.isRetro(), stil = SH.minderBeweging();
@@ -337,6 +467,11 @@
   function tekenVoertuig(a) {
     const V = a.V, l = V.lengte;
     g.save(); g.translate(a.x, a.y); if (a.hoek) g.rotate(a.hoek);
+    const bn = AUTO_BEELD[a.soort], im = bn && BEELD[bn];
+    if (!M.isRetro() && beeldenKlaar() && im) {
+      const w = l * (a.soort === 'fiets' ? 1.5 : 1.35), h = w * im.height / im.width;
+      g.drawImage(im, -w / 2, -h + 1, w, h); g.restore(); return;
+    }
     g.fillStyle = V.kleur; g.strokeStyle = '#07060f'; g.lineWidth = 2;
     if (a.soort === 'fiets') {
       g.beginPath(); g.arc(-8, -6, 6, 0, 7); g.arc(8, -6, 6, 0, 7); g.stroke();
@@ -500,6 +635,7 @@
   function lus(nu) {
     const dt = Math.min(0.033, (nu - vorige) / 1000 || 0); vorige = nu;
     if (fase === 'spel' && S && !SH.draaiActief()) { update(dt); if (S.fase === 'verkeer') toonMatEens(); }
+    document.body.classList.toggle('modern', !M.isRetro());
     if (S) teken(dt); else { g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#120a2e'; g.fillRect(0, 0, W, H); }
     requestAnimationFrame(lus);
   }
