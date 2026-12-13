@@ -6892,5 +6892,25 @@
     "bewijsbestanden": [
       "techniek/oefenen/adapter-werkbank.js"
     ]
+  },
+  {
+    "id": "techniek-mechatronica-oefenen",
+    "publicatiedatum": null,
+    "titel": "Robotica, Regeltechniek en Storingzoeken: oefenen op het model",
+    "omschrijving": "Regeltechniek begint nu met een thermostaat in huis, zonder moeilijke regelaars. Robotica heeft vragen per niveau en Storingzoeken laat je eerst voorspellen, dan gericht meten en daarna een storing oplossen. In Vrij proberen bouw je zelf een storing in.",
+    "vak": "techniek",
+    "lab": null,
+    "onderdeel": "Oefenen op het model (mechatronica)",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1477
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/regeltechnieklab/oefenvragen.js",
+      "techniek/storingsdiagnoselab/oefenvragen.js"
+    ]
   }
 ]

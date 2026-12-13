@@ -1,9 +1,12 @@
-import {start, node, select, button, readings, fmt, reducedMotion} from '../mechatronica/lab.js';
+import {start, node, select, button, readings, fmt, reducedMotion, oefenReadings} from '../mechatronica/lab.js';
 import {chart} from '../mechatronica/grafiek.js';
 import {investigation,measure,compatible,diagnose,repair,quality} from '../mechatronica/diagnose.js';
 import {machine, ladderDrawing} from './beeld.js';
 import {vibrations} from './scenario-model.js';
 import {systems} from './scenarios.js';
+import {oefenvragenVoor, storingStappen, waarde} from './oefenvragen.js';
+
+storingStappen();
 
 const labels=['Basis','Gevorderd','Verdieping'];
 const textValue=(value,point)=>(typeof value==='number'?fmt(value):value)+(point.unit?' '+point.unit:'');
@@ -14,7 +17,9 @@ const details=(summary,body)=>{
 };
 function mount(system,{controls,stage,meter,status,actions,plots}){
   let mode='vrij',level=0,elapsed=0,playing=false,animationFrame,lastTime=0,thermal=false;
-  const attempts={vrij:investigation(system,system.cases[0]),oefen:investigation(system,system.cases[0])};
+  // Vrij proberen: zelf een storing inbouwen (of geen) en meten, zonder score.
+  const normaal={...system.cases[0],id:'normaal',cause:'Geen storing',complaint:'De installatie werkt normaal.',values:{...system.normal},evidence:[],animation:{harmonics:system.harmonics}};
+  const attempts={vrij:investigation(system,normaal),oefen:investigation(system,system.cases[0])};
   let active=attempts.vrij, storedPoint={}, storedMode={}, lastMeasurement={};
   const ladder=system.id==='plc'?ladderDrawing(stage):null;
   let scope,spectrum;
@@ -34,7 +39,7 @@ function mount(system,{controls,stage,meter,status,actions,plots}){
   actions.append(button('Testcyclus',play),button('Stap +0,5 s',()=>{pause();elapsed=Math.min(9,elapsed+.5);draw();}),button('Pauzeer',pause));
   let pointField, instrument;
   function resetCase(id){
-    const c=system.cases.find(item=>item.id===id);
+    const c=id==='normaal'?normaal:system.cases.find(item=>item.id===id);
     attempts[mode]=investigation(system,c);
     active=attempts[mode];lastMeasurement[mode]=null;status.textContent='';elapsed=0;thermal=false;
     pause();render();draw();clearCharts();
@@ -86,10 +91,10 @@ function mount(system,{controls,stage,meter,status,actions,plots}){
     resultCard.replaceChildren(node('strong',last?textValue(last.result.value,last.point):'—'),
       node('span',last?last.point.label:'Virtueel meetinstrument'),
       node('small',last?'Normale referentie: '+textValue(last.result.reference,last.point):'Voer een meting uit.'));
-    const rows=[['Meetpunt','Meting','Normaal','Toestand']];
+    const rows=[['Meetpunt','Meting','Normaal',mode==='vrij'?'Ingebouwde storing':'Toestand']];
     for(const entry of active.history.slice().reverse()){
       const point=system.points.find(p=>p.id===entry.id);
-      rows.push([point.label,textValue(entry.value,point),textValue(active.current.normal[point.id],point),entry.after?'Na herstel':'Voor herstel']);
+      rows.push([point.label,textValue(entry.value,point),textValue(active.current.normal[point.id],point),entry.after?'Na herstel':mode==='vrij'?active.current.cause:'Voor herstel']);
     }
     table?.replaceChildren(...rows.map((row,i)=>{
       const tr=node('tr');
@@ -108,7 +113,29 @@ function mount(system,{controls,stage,meter,status,actions,plots}){
       ['Onjuiste diagnoses',String(active.wrong)],['Onderzoeksmethode',review.filter(([,ok])=>ok).length+' / '+review.length]]
       :[['Metingen',String(active.measurements)]]);
   }
+  function renderVrij(){
+    controls.replaceChildren();
+    const current=active.current;
+    select(controls,'Bouw een storing in',[['normaal','Geen storing (alles werkt)'],...system.cases.slice().sort((a,b)=>a.cause.localeCompare(b.cause,'nl')).map(c=>[c.id,c.cause])],current.id,resetCase);
+    controls.append(node('p',current.id==='normaal'?'Meet hoe de installatie werkt als alles goed is. Bouw daarna een storing in en kijk welke metingen veranderen.':
+      'Klacht bij deze storing: '+current.complaint+' Meet op verschillende plekken. Welke meting verandert, en welke niet?',{className:'prompt'}));
+    const rack=node('fieldset');
+    rack.append(node('legend','Virtueel meten'));
+    const locations=node('div',undefined,{className:'mc-grid'});
+    const modes=[...new Set(system.points.map(p=>p.mode))].sort();
+    pointField=select(locations,'Meetpunt',system.points.map(p=>[p.id,(p.location+1)+'. '+p.label]),storedPoint[mode]??system.points[0].id,value=>{storedPoint[mode]=value;});
+    instrument=select(locations,'Meetstand',modes.map(m=>[m,m]),storedMode[mode]??modes[0],value=>{storedMode[mode]=value;});
+    rack.append(locations,resultCard,button('Meet',read,true));controls.append(rack);
+    const history=node('div',undefined,{className:'mc-table',tabIndex:0,ariaLabel:'Meetlogboek'});
+    table=node('table');history.append(table);
+    const historyDetails=details('Meetlogboek',history);
+    historyDetails.open=true;controls.append(historyDetails);
+    if(current.id!=='normaal')controls.append(button('Haal de storing weg',()=>resetCase('normaal')));
+    repairButton=null;checkButton=null;score=null;
+    update();
+  }
   function render(){
+    if(mode==='vrij')return renderVrij();
     controls.replaceChildren();
     const current=active.current;
     const cases=system.cases.map((c,i)=>[c.id,'Casus '+(i+1)+' · '+labels[c.difficulty]]);
@@ -168,7 +195,23 @@ function mount(system,{controls,stage,meter,status,actions,plots}){
     update();
   }
   const ladderHelp=system.id==='plc'?' In het normale contactplan sturen Start, Afscherming, Product en Lucht samen een inschakelvertraging van 0,8 s. Het klaarbit T0 schakelt Q0.0.':'';
-  return {practice:true,pause,redraw:draw,
+  // Oefenen op het model: teken de casus van de vraag met de metingen die erbij horen.
+  let oefenActief=false;
+  function oefenBeeld(ov){
+    if(!ov){if(oefenActief){oefenActief=false;draw();update();}return;}
+    oefenActief=true;pause();
+    const c=system.cases.find(k=>k.id===ov.params.casus);
+    const hersteld=!c||ov.params.hersteld;
+    const values=hersteld?system.normal:c.values;
+    const state={repaired:hersteld,current:c??normaal,history:[]};
+    drawMachine(system,values,0,state,false);
+    if(ladder)ladder(new Map((ov.params.meet??[]).map(id=>[id,values[id]])));
+    const punten=(ov.params.meet??[]).map(id=>system.points.find(p=>p.id===id));
+    resultCard.replaceChildren(node('strong','—'),node('span','Virtueel meetinstrument'),node('small','In Oefenen staan de metingen bij de vraag.'));
+    status.textContent='';
+    oefenReadings(meter,punten.map(p=>[p.label,waarde(values[p.id],p)+(hersteld?'':' · normaal '+waarde(system.normal[p.id],p))]),ov.dek,ov.markeer);
+  }
+  return {practice:true,pause,redraw:draw,oefenBeeld,
     mode(tab,newLevel){
       mode=tab;level=newLevel;active=attempts[mode]??attempts.vrij;
       thermal=lastMeasurement[mode]?.point.mode==='Thermografie';
@@ -188,7 +231,8 @@ function mount(system,{controls,stage,meter,status,actions,plots}){
   };
 }
 start(systems.map(system=>({
-  ...system,mount:ctx=>mount(system,ctx),action:'Onderzoek de klacht',
+  ...system,...oefenvragenVoor(system),practiceTitle:'Open onderzoek: zoek zelf de storing (met beoordeling van je methode)',
+  mount:ctx=>mount(system,ctx),action:'Bouw een storing in en meet',
   steps:[
     ['Volg de installatie',system.summary+' Begin bij de klacht en bepaal welke onderdelen normaal samenwerken.'],
     ['Leg hypotheses naast elkaar','Meet eerst bij een punt dat twee mogelijke oorzaken verschillend zou laten reageren. Vergelijk met de normale referentie. Noteer een hypothese en sluit een alternatief uit zodra je meetbewijs hebt.'],
