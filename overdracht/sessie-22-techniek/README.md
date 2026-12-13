@@ -26,7 +26,7 @@ De getoonde snelheden zijn didactisch vertraagd. Het viercilindermodel berekent 
 
 ## Registratie
 
-De afzonderlijke integratiestap vermeldt Mechanismenlab bij **Techniek → Motoren en aandrijving**, met de status **In ontwikkeling**, doelgroep vmbo/mbo/havo/vwo en hoger onderwijs. Hij voegt de tegel en sitemap-URL toe en actualiseert vindtermen bij de vier bestaande labs. Canonical en leerlingroutes staan bij de implementatie.
+De afzonderlijke integratiestap vermeldt Mechanismenlab bij **Techniek → Motoren en aandrijving**, met de status **In ontwikkeling**, doelgroep vmbo/mbo/havo/vwo en hoger onderwijs. Hij voegt de tegel, canonical en sitemap-URL toe en actualiseert vindtermen bij de vier bestaande labs. De leerlingroutes staan bij de implementatie.
 
 Gebruik de kolom **Na** in [de audit](dekking.md) voor de zestien veranderde IDs. T-002 en T-027 houden hun bestaande inhoudelijke status en krijgen de uitbreiding als aanvullende verwijzing. T-272 houdt zijn bestaande spectrale diagnosedekking. De meetproeven uit #1342 hebben een eigen herkomst en tellen mee op main. De audit blijft per ID leesbaar naast de centrale registers.
 
