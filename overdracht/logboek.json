@@ -6801,6 +6801,68 @@
     ]
   },
   {
+    "id": "tactiek-opstellingen-uitgelegd",
+    "publicatiedatum": null,
+    "titel": "Tactiek: de gedachte achter een opstelling",
+    "omschrijving": "In Tactiek bij teamsporten leer je nu waarom een team 4-4-2, 4-3-3 of 3-5-2 speelt, met sterke en zwakke kanten, tactiek en oefenvormen op een opstellingskaart. In Vrij proberen zie je per vak waar overtal ontstaat. In Oefenen klik en sleep je op het bord.",
+    "vak": "lichamelijke-opvoeding",
+    "lab": "natuurkunde/tactieklab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1460
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/tactieklab/opstellingen.js",
+      "natuurkunde/tactieklab/vragen.js"
+    ]
+  },
+  {
+    "id": "sportbewegingen-spieren-en-techniek",
+    "publicatiedatum": null,
+    "titel": "Sportbewegingen: goede en minder goede techniek",
+    "omschrijving": "Per beweging zie je nu een goede en een minder goede techniek naast elkaar, met de reden erbij. De sporter is groter getekend; je kunt inzoomen en spieren en gewrichten laten oplichten. In Oefenen beantwoord je vragen op het beeld.",
+    "vak": "lichamelijke-opvoeding",
+    "lab": "natuurkunde/bewegingsanalyselab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1461,
+      1465
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/bewegingsanalyselab/anatomie.js",
+      "natuurkunde/bewegingsanalyselab/lichaam.js"
+    ]
+  },
+  {
+    "id": "trainen-eigen-schema",
+    "publicatiedatum": null,
+    "titel": "Trainen en conditie: maak je eigen trainingsschema",
+    "omschrijving": "Je maakt nu zelf een weekschema en krijgt meteen feedback per trainingsprincipe, en je kunt het afdrukken. De uitleg behandelt in acht stappen waarom trainen werkt, FITT en hartslagzones. In Oefenen beoordeel en verbeter je schema's en reken je met de Karvonen-formule.",
+    "vak": "lichamelijke-opvoeding",
+    "lab": "biologie/trainingslab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1462,
+      1465
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/trainingslab/beeld.js",
+      "biologie/trainingslab/model.js"
+    ]
+  },
+  {
     "id": "nt2-lab",
     "publicatiedatum": null,
     "titel": "Oefen Nederlands met Arabische taalsteun",
@@ -6895,7 +6957,8 @@
       "engels/grammatica/index.html",
       "duits/grammatica/index.html",
       "frans/grammatica/index.html",
-      "gedeeld/taallab.js"
+      "gedeeld/taallab.js",
+      "nederlands/taallabs/grammatica/mengen.js"
     ]
   }
 ]

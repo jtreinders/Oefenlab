@@ -381,8 +381,8 @@ window.ONDERDELEN = [
     vak: "lichamelijke-opvoeding", onderwerp: "lichamelijke-opvoeding",
     titel: "Sportbewegingen", soort: "Lab",
     schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
-    tekst: "Vertraag sportbewegingen en meet gewrichtshoeken, krachten en bewegingstrajecten.",
-    zoektekst: "Hardlopen, pasfrequentie, springen, afzet, grondreactie, werpen, squat, deadlift, uitvalpas, balans, afstand-tijdgrafiek en snelheid-tijdgrafiek.",
+    tekst: "Vergelijk goede en minder goede techniek en zie welke spieren en gewrichten werken.",
+    zoektekst: "Sporttechniek vergelijken bij hardlopen, werpen, springen en landen, squat, deadlift, uitvalpas en balans. Pasfrequentie, voetlanding, kinetische keten, spieren, gewrichten, kruisband, mannen en vrouwen, afstand-tijdgrafiek en snelheid-tijdgrafiek.",
     plaatje: "img/bewegingsanalyselab.jpg",
     bestand: "natuurkunde/bewegingsanalyselab/index.html"
   },
@@ -399,8 +399,8 @@ window.ONDERDELEN = [
     vak: "lichamelijke-opvoeding", onderwerp: "lichamelijke-opvoeding",
     titel: "Trainen en conditie", soort: "Lab",
     schooltype: "beide", bouw: "beide", mbo: true, kwaliteitsstatus: "ontwikkeling",
-    tekst: "Onderzoek energie, hartslag, trainingsbelasting en herstel met fictieve sporters.",
-    zoektekst: "LO, sportopleiding, mbo, ATP-CP, anaerobe glycolyse, aerobe energie, hartslagreserve, interval, vermoeidheid, adaptatie en supercompensatie.",
+    tekst: "Leer hoe trainen werkt en maak je eigen trainingsschema met feedback per principe.",
+    zoektekst: "LO, BSM, biologie, trainingsschema, schemabouwer, trainingsprincipes, overload, progressie, specificiteit, herstel, supercompensatie, FITT, RPE, hartslagzones, Karvonen, hartslagreserve, beweegrichtlijn, ATP-CP, anaerobe glycolyse en aerobe energie.",
     plaatje: "img/trainingslab.jpg",
     bestand: "biologie/trainingslab/index.html"
   },

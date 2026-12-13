@@ -34,9 +34,11 @@ export function sessionDays(frequency, pattern) {
   return Array.from({length:frequency}, (_, i) => pattern === 'cluster' ? i : Math.floor(i * 7 / frequency));
 }
 
+// Sessiebelasting volgens de sessie-RPE-methode (Foster): minuten × RPE (1–10).
+// Oudere aanroepen met intensity (%) blijven werken: minuten × intensiteit als breuk.
 export function load(t, config) {
-  const {duration, intensity, frequency, pattern} = config;
-  const one = duration * intensity / 100;
+  const {duration, intensity, rpe, frequency, pattern} = config;
+  const one = rpe != null ? duration * rpe : duration * intensity / 100;
   const days = sessionDays(frequency, pattern);
   let cumulative = 0, residue = 0;
   for (const day of days) {
@@ -88,4 +90,175 @@ export function sample(model, config, end, changes = []) {
   const times = Array.from({length:181}, (_, i) => i * end / 180);
   for (const change of changes) if (change > 0 && change <= end) times.push(change - .00001, change);
   return [...new Set(times)].sort((a,b) => a-b).map(t => [t, model(t, config)]);
+}
+
+/* ---------- Schemabouwer: trainingsprincipes ---------- */
+
+export const DAGEN = ['Maandag','Dinsdag','Woensdag','Donderdag','Vrijdag','Zaterdag','Zondag'];
+export const DAGKORT = ['Ma','Di','Wo','Do','Vr','Za','Zo'];
+
+export const SOORTEN = {
+  rust:{naam:'Rust', kort:'Rust', training:false},
+  licht:{naam:'Licht bewegen (wandelen, rustig fietsen)', kort:'Licht', training:false},
+  duur:{naam:'Duurtraining (joggen, fietsen, zwemmen)', kort:'Duur', training:true, groep:'cardio'},
+  interval:{naam:'Intervaltraining (hard en rustig om de beurt)', kort:'Interval', training:true, groep:'cardio'},
+  kracht:{naam:'Krachttraining (hele lichaam)', kort:'Kracht', training:true, groep:'kracht'},
+  sport:{naam:'Sporttraining of wedstrijd', kort:'Sport', training:true, groep:'sport'}
+};
+
+export const DOELEN = {
+  conditie:'Betere conditie (uithoudingsvermogen)',
+  kracht:'Sterker worden',
+  sport:'Beter worden in mijn sport'
+};
+
+// "nu" = ongeveer hoeveel minuten training per week je nu al doet (vuistregel voor de les).
+export const NIVEAUS = {
+  weinig:{naam:'Ik sport bijna niet', nu:30},
+  regelmatig:{naam:'Ik sport 1 tot 3 uur per week', nu:120},
+  veel:{naam:'Ik sport meer dan 3 uur per week', nu:240}
+};
+
+export const PRINCIPES = {
+  overload:'Overload',
+  specificiteit:'Specificiteit',
+  herstel:'Herstel',
+  progressie:'Progressie',
+  richtlijn:'Beweegrichtlijn'
+};
+
+export const ZWAAR = 7;
+
+export function leegSchema(doel = 'conditie', niveau = 'weinig') {
+  return {doel, niveau, dagen:DAGEN.map(() => ({soort:'rust', minuten:0, rpe:1})), verhoog:{duur:false, keer:false, zwaarte:false}};
+}
+
+const isTraining = dag => !!SOORTEN[dag.soort]?.training;
+const isRust = dag => !isTraining(dag);
+const isZwaar = dag => isTraining(dag) && dag.rpe >= ZWAAR;
+
+export function belasting(dag) {
+  return isTraining(dag) ? dag.minuten * dag.rpe : 0;
+}
+
+export function samenvatting(schema) {
+  const s = {training:0, cardio:0, kracht:0, sport:0, minuten:0, beweegminuten:0, punten:0, zwaar:0, rustdagen:0, sessies:{cardio:0, kracht:0, sport:0}};
+  for (const dag of schema.dagen) {
+    const soort = SOORTEN[dag.soort];
+    s.beweegminuten += dag.soort === 'rust' ? 0 : dag.minuten;
+    if (!soort.training) { s.rustdagen++; continue; }
+    s.training++;
+    s.minuten += dag.minuten;
+    s[soort.groep] += dag.minuten;
+    s.sessies[soort.groep]++;
+    s.punten += belasting(dag);
+    if (isZwaar(dag)) s.zwaar++;
+  }
+  return s;
+}
+
+const naam = i => DAGEN[(i + 7) % 7].toLowerCase();
+
+function overload(schema, s) {
+  const nu = NIVEAUS[schema.niveau].nu;
+  const actief = schema.dagen.map((d, i) => i).filter(i => isTraining(schema.dagen[i]));
+  if (!s.training) return ['fout', 'Je hebt nog geen training ingevuld. Kies bij een paar dagen een soort training.', []];
+  if (!schema.dagen.some(d => isTraining(d) && d.rpe >= 5))
+    return ['fout', 'Al je trainingen zijn licht (RPE 4 of lager). Dan krijgt je lichaam te weinig prikkel om zich aan te passen. Maak minstens één training matig zwaar (RPE 5 of 6).', actief];
+  if (s.minuten <= nu)
+    return ['fout', `Je schema (${s.minuten} minuten) is niet zwaarder dan wat je nu al doet (ongeveer ${nu} minuten). Je lichaam hoeft zich dan niet aan te passen. Train iets langer of één keer vaker.`, actief];
+  if (s.minuten > 2 * nu + 90)
+    return ['let-op', `Je schema (${s.minuten} minuten) is veel zwaarder dan wat je nu doet (ongeveer ${nu} minuten). Zo'n grote sprong geeft meer kans op blessures. Begin lichter en bouw elke week een beetje op.`, actief];
+  return ['goed', `Je schema (${s.minuten} minuten) is net iets zwaarder dan wat je nu doet. Dat is een goede prikkel.`, []];
+}
+
+function specificiteit(schema, s) {
+  const dagenVan = groep => schema.dagen.map((d, i) => SOORTEN[d.soort].groep === groep ? i : -1).filter(i => i >= 0);
+  if (!s.training) return ['fout', 'Vul eerst trainingen in. Dan kijk ik of ze bij je doel passen.', []];
+  if (schema.doel === 'conditie') {
+    if (!s.sessies.cardio && !s.sessies.sport) return ['fout', 'Je doel is conditie, maar je hebt geen duur-, interval- of sporttraining. Conditie train je door lang of vaak achter elkaar te bewegen.', dagenVan('kracht')];
+    if (s.kracht > s.cardio + s.sport) return ['fout', 'Je doel is conditie, maar je traint vooral kracht. Vervang een krachttraining door duur- of intervaltraining.', dagenVan('kracht')];
+    return ['goed', 'Je doel is conditie en de meeste trainingen zijn duur-, interval- of sporttraining. Dat past.', []];
+  }
+  if (schema.doel === 'kracht') {
+    if (!s.sessies.kracht) return ['fout', 'Je doel is sterker worden, maar je hebt geen krachttraining. Spieren worden sterker als je ze tegen weerstand laat werken.', []];
+    if (s.sessies.kracht < 2) return ['let-op', 'Je hebt één krachttraining per week. Om sterker te worden train je 2 tot 3 keer per week.', dagenVan('kracht')];
+    if (s.cardio > 2 * s.kracht) return ['fout', 'Je doel is kracht, maar je traint vooral conditie. Maak van een duurtraining een krachttraining.', dagenVan('cardio')];
+    return ['goed', `Je doel is kracht en je traint ${s.sessies.kracht} keer kracht. Dat past.`, []];
+  }
+  if (!s.sessies.sport) return ['fout', 'Je doel is beter worden in je sport, maar je traint je sport zelf niet. Oefen ook de bewegingen van je sport.', []];
+  return ['goed', 'Je traint je sport zelf. Extra duur- of krachttraining kan helpen, als je genoeg hersteltijd houdt.', []];
+}
+
+function herstel(schema) {
+  const d = schema.dagen;
+  const at = i => d[(i + 7) % 7];
+  if (!d.some(isTraining)) return ['fout', 'Vul eerst trainingen in.', []];
+  if (!d.some(isRust)) return ['fout', 'Je hebt geen rustdag. Je lichaam wordt sterker tijdens het herstel, niet tijdens de training. Maak van minstens één dag een rustdag.', [0,1,2,3,4,5,6]];
+  for (let i = 0; i < 7; i++) {
+    if (isZwaar(at(i)) && isZwaar(at(i + 1)) && !isRust(at(i + 2)))
+      return ['fout', `Je hebt geen hersteldag na twee zware dagen (${naam(i)} en ${naam(i + 1)}). Maak van ${naam(i + 2)} een rustdag of een dag met licht bewegen.`, [(i + 2) % 7]];
+  }
+  for (let i = 0; i < 7; i++) {
+    if (at(i).soort === 'kracht' && at(i + 1).soort === 'kracht' && at(i).rpe >= 5 && at(i + 1).rpe >= 5)
+      return ['fout', `Je traint ${naam(i)} en ${naam(i + 1)} allebei kracht. In een beginnersschema train je steeds het hele lichaam. Je spieren hebben dan minstens één dag rust nodig. Laat een dag tussen twee krachttrainingen.`, [(i + 1) % 7]];
+  }
+  const zwaar = d.filter(isZwaar).length;
+  if (zwaar >= 4) return ['let-op', `Je hebt ${zwaar} zware dagen (RPE 7 of hoger). Dat is veel. Maak een paar trainingen rustiger.`, d.map((x, i) => isZwaar(x) ? i : -1).filter(i => i >= 0)];
+  return ['goed', 'Na zware dagen heb je genoeg tijd om te herstellen.', []];
+}
+
+function progressie(schema) {
+  const n = Object.values(schema.verhoog).filter(Boolean).length;
+  if (n === 0) return ['let-op', 'Je verhoogt volgende week niets. Na een paar weken went je lichaam aan je schema en word je niet meer beter. Kies één ding om te verhogen.', ['blok']];
+  if (n > 1) return ['fout', 'Je verhoogt meer dan één ding tegelijk. Verhoog per week één ding: de duur, het aantal keer of de zwaarte.', ['blok']];
+  return ['goed', 'Je verhoogt één ding per week. Zo bouw je rustig op. Bij kracht maak je het pas zwaarder als je alle herhalingen goed kunt doen.', []];
+}
+
+function richtlijn(schema, s) {
+  const perDag = Math.round(s.beweegminuten / 7);
+  const spierBot = schema.dagen.filter(d => (d.soort === 'kracht' || d.soort === 'sport') && d.rpe >= 5).length;
+  const tekst = `Je schema geeft gemiddeld ${perDag} minuten bewegen per dag. De richtlijn voor jongeren is elke dag minstens een uur. Fietsen naar school, buitenspelen en gym tellen ook mee.`;
+  if (spierBot < 3) return ['let-op', `${tekst} Je doet ${spierBot} keer per week iets voor spieren en botten (kracht of sport). De richtlijn is minstens 3 keer per week.`, []];
+  return ['goed', `${tekst} Je doet ${spierBot} keer per week iets voor spieren en botten. Dat past bij de richtlijn.`, []];
+}
+
+export function analyseer(schema) {
+  const s = samenvatting(schema);
+  const uitkomst = {overload:overload(schema, s), specificiteit:specificiteit(schema, s), herstel:herstel(schema), progressie:progressie(schema), richtlijn:richtlijn(schema, s)};
+  return Object.entries(uitkomst).map(([id, [status, tekst, dagen]]) => ({id, naam:PRINCIPES[id], status, tekst, dagen}));
+}
+
+/* ---------- Hartslag ---------- */
+
+// Zones als percentage van de hartslagreserve (indeling ACSM, 10e editie), met RPE 1–10 en de praattest.
+export const ZONES = [
+  {id:'licht', naam:'Licht', van:30, tot:40, rpe:'3–4', praat:'Je kunt makkelijk praten en zingen.', doel:'herstel en opwarmen'},
+  {id:'matig', naam:'Matig', van:40, tot:60, rpe:'5–6', praat:'Je kunt praten, maar niet zingen.', doel:'basisconditie, lang volhouden'},
+  {id:'zwaar', naam:'Zwaar', van:60, tot:85, rpe:'7–8', praat:'Je kunt nog maar een paar woorden zeggen.', doel:'betere conditie, tempo, intervallen'},
+  {id:'maximaal', naam:'Zeer zwaar', van:85, tot:100, rpe:'9–10', praat:'Praten lukt niet meer.', doel:'korte sprints, alleen heel kort'}
+];
+
+export function karvonen(rust, max, procent) {
+  const reserve = max - rust;
+  const deel = reserve * procent / 100;
+  return {reserve, deel, doel:rust + deel};
+}
+
+export function procentReserve(rust, max, hartslag) {
+  return 100 * (hartslag - rust) / (max - rust);
+}
+
+export function zoneVan(rust, max, hartslag) {
+  const p = procentReserve(rust, max, hartslag);
+  if (p < 30) return {procent:p, zone:null};
+  return {procent:p, zone:ZONES.find(z => p < z.tot) || ZONES.at(-1)};
+}
+
+// Schatting van de maximale hartslag. Voor jongeren onder 18 bestaat geen betrouwbare formule:
+// gemiddeld ongeveer 197 slagen/min, de meeste jongeren tussen 180 en 215 (Gelbart e.a.).
+export function schatMax(leeftijd) {
+  if (leeftijd < 18) return {schatting:197, laag:180, hoog:215, formule:null};
+  const schatting = Math.round(208 - .7 * leeftijd);
+  return {schatting, laag:schatting - 12, hoog:schatting + 12, formule:'208 − 0,7 × leeftijd', oud:220 - leeftijd};
 }

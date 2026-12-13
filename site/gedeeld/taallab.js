@@ -3,7 +3,7 @@
 // Grammatica: alles = een html-bestand met <body data-labs="to-be,a-an:tatoeba,…"> en een keuzelijst #onderdeel:
 // dezelfde motor, met alle onderdelen van de taal. De voortgang per onderdeel is dezelfde als in het kleine lab.
 // Oefenvormen: klik (woorden aanklikken), kies (knoppen) en vul (typen). Niets wordt verstuurd; voortgang alleen in localStorage.
-import { meng, registreer } from '../nederlands/taallabs/grammatica/mengen.mjs';
+import { meng, registreer } from '../nederlands/taallabs/grammatica/mengen.js';
 const MIX = 'alles-door-elkaar';
 
 const $ = s => document.querySelector(s);
