@@ -13,8 +13,12 @@
   const inp = $('invoer');
   const SPEL = 'vervoegingsinvasie', OPSLAG = 'vervoegingsinvasie_voortgang';
   const TALEN = Object.keys(VI.TALEN);
-  const vg = Object.assign({ taal: 'frans', level: {}, open: {}, sterren: {}, rustig: false }, SH.lees(OPSLAG, {}));
-  TALEN.forEach(t => { vg.level[t] = vg.level[t] || 0; vg.open[t] = vg.open[t] || 1; vg.sterren[t] = vg.sterren[t] || {}; });
+  const vg = Object.assign({ taal: 'frans', wijze: 'typen', level: {}, open: {}, sterren: {}, sterrenK: {}, rustig: false }, SH.lees(OPSLAG, {}));
+  TALEN.forEach(t => { vg.level[t] = vg.level[t] || 0; vg.open[t] = vg.open[t] || 1; vg.sterren[t] = vg.sterren[t] || {}; vg.sterrenK[t] = vg.sterrenK[t] || {}; });
+  if (vg.wijze !== 'kiezen') vg.wijze = 'typen';
+  /* Sterren en records apart per invoerwijze. */
+  const sterrenVan = (w, t) => (w === 'kiezen' ? vg.sterrenK : vg.sterren)[t];
+  const spelId = w => w === 'kiezen' ? SPEL + '-kiezen' : SPEL;
   if (!VI.TALEN[vg.taal]) vg.taal = 'frans';
   const bewaarVg = () => SH.bewaar(OPSLAG, vg);
   const zacht = () => SH.minderBeweging();
@@ -57,13 +61,13 @@
     const items = VI.maakItems(taal, i);
     // nadruk: personen met de lastige vorm komen vaker
     const pool = items.concat(L.nadruk ? items.filter(x => L.nadruk.includes(x.p)) : []);
-    S = { taal, T, L, i, pool, stapel: [], ufoPool: schud_(VI.maakUfo(taal, i)), golf: -1, inv: [], ufo: null, schoten: [], bommen: [],
+    S = { wijze: vg.wijze, opties: [], keuzeSleutel: null, keuzeDoel: null, taal, T, L, i, pool, stapel: [], ufoPool: schud_(VI.maakUfo(taal, i)), golf: -1, inv: [], ufo: null, schoten: [], bommen: [],
       schilden: maakSchilden(), kanon: { x: W / 2, doel: W / 2, hapert: 0 }, score: 0, levens: 3, levensKwijt: 0, combo: 0, maxCombo: 0,
       eersteGoed: 0, totaal: 0, fouten: new Map(), tekst: [], toast: null, banner: null, t: 0, flits: 0, klaar: false, herkansing: false,
       wacht: false, golfPauze: 0, ufoKlok: 14 + Math.random() * 6, bomKlok: 4, fx: 0, fy: 0 };
-    zetTekens();
+    zetTekens(); zetWijze();
     inp.lang = T.lang; inp.value = '';
-    info(`${T.naam} ${i + 1}: ${L.naam}`, L.uitleg, `Tijd: ${L.tijd}. Typ de vorm en druk op Enter.`);
+    info(`${T.naam} ${i + 1}: ${L.naam}`, S.wijze === 'kiezen' ? L.uitleg.replace(/Typ alleen de vorm van het werkwoord\. ?/, '').replace(/ Bij je · avoir typ je ai \(j’ai mag ook\)\./, '') : L.uitleg, `Tijd: ${L.tijd}. ` + (S.wijze === 'kiezen' ? 'Kies de goede vorm met een knop of de cijfertoetsen 1–4.' : 'Typ de vorm en druk op Enter.'));
     volgendeGolf();
   }
   function trekItem(gebruikt) {
@@ -129,11 +133,12 @@
     if (r.ss) { toast(`Goed! Schrijf wel ß: ${r.ss}`, '#5dff8f'); melding(`Goed: ${zin}. Let op: in het Duits schrijf je hier ß: ${r.ss}.`); }
     else melding(`Goed: ${zin}.`);
   }
-  function mis(tekst, kand) {
+  function mis(tekst, kand, vast) {
     const t = VI.normaliseer(tekst, S.taal);
     let doel = null, accent = null;
-    for (const v of kand) { const r = VI.vergelijk(tekst, v.it, S.taal); if (r.accent !== undefined) { doel = v; accent = r; break; } }
-    if (!doel) {
+    if (vast && !vast.dood) { doel = vast; const r = VI.vergelijk(tekst, vast.it, S.taal); if (r.accent !== undefined) accent = r; }
+    if (!doel) for (const v of kand) { const r = VI.vergelijk(tekst, v.it, S.taal); if (r.accent !== undefined) { doel = v; accent = r; break; } }
+    if (!doel && !vast) {
       let best = null, bd = 1e9;
       for (const v of kand) for (const a of v.it.a) { const d = VI.afstand(t, a.toLowerCase()); if (d < bd) { bd = d; best = v; } }
       if (best && bd <= Math.max(1, Math.floor(t.length / 3))) doel = best;
@@ -143,7 +148,7 @@
     S.kanon.hapert = vg.rustig ? 0.5 : 0.9;
     schud.start(3, 0.2);
     deel.knal(S.kanon.x, lay.kanonY - 30, '#ff6b6b', 10, 120, 0.4, 2.5);
-    inp.select();
+    if (S.wijze === 'typen') inp.select();
     if (!doel) { toast('✗ Geen invaller met deze vorm.', '#ff8a8a'); melding('Niet goed: geen invaller met deze vorm.'); return; }
     doel.fout = true; doel.hint = vg.rustig ? Infinity : 2.6;
     noteerFout(doel.it, tekst.trim());
@@ -208,6 +213,56 @@
     if (!levend().length) golfKlaar();
   }
 
+  /* ---------- kiezen ---------- */
+  function kies(k) {
+    if (fase !== 'spel' || !S || S.klaar || S.wijze !== 'kiezen') return;
+    if (S.wacht) return volgendeGolf();
+    if (S.golfPauze > 0 || S.einde) return;
+    const o = S.opties[k];
+    if (!o || o.uit) return;
+    if (S.kanon.hapert > 0) { toast('Het kanon hapert nog even…', '#ffb35a'); return; }
+    const kand = levend().filter(v => !v.doel).sort((a, b) => b.y - a.y);
+    for (const v of kand) if (VI.vergelijk(o.v, v.it, S.taal).ok) { raak(v, { ok: true }, o.v); return verversKeuzes(); }
+    if (S.ufo && !S.ufo.doel && VI.vergelijk(o.v, S.ufo.it, S.taal).ok) { raak(S.ufo, { ok: true }, o.v); return verversKeuzes(); }
+    o.uit = true; tekenKeuzes();
+    mis(o.v, kand, S.keuzeDoel);
+  }
+  /* Knoppen: de goede vorm van de laagste invaller + 2 of 3 geloofwaardige foute vormen (en bij een UFO zijn vorm). */
+  function verversKeuzes() {
+    if (!S || S.wijze !== 'kiezen') return;
+    if (S.wacht) {
+      if (S.keuzeSleutel !== 'wacht') { S.keuzeSleutel = 'wacht'; S.opties = [{ v: 'Volgende golf ▶', golf: true }]; tekenKeuzes(); }
+      return;
+    }
+    const doel = levend().filter(v => !v.doel).sort((a, b) => b.y - a.y)[0];
+    const ufoNu = S.ufo && !S.ufo.doel ? S.ufo : null;
+    const sleutel = doel ? S.golf + '|' + S.inv.indexOf(doel) + (ufoNu ? '|u' : '') : 'leeg';
+    if (sleutel === S.keuzeSleutel) return;
+    S.keuzeSleutel = sleutel; S.keuzeDoel = doel || null;
+    if (!doel) { S.opties = []; tekenKeuzes(); return; }
+    const goed = doel.it.a[(Math.random() * doel.it.a.length) | 0];
+    const anderGoed = f => levend().some(v => v !== doel && VI.vergelijk(f.v, v.it, S.taal).ok) ? 1 : 0;
+    const fout = schud_(VI.foutVormen(S.taal, S.i, doel.it)).sort((a, b) => anderGoed(a) - anderGoed(b));
+    const gekozen = [], soorten = new Set();
+    for (const f of fout) if (gekozen.length < 3 && !soorten.has(f.soort)) { gekozen.push(f); soorten.add(f.soort); }
+    for (const f of fout) if (gekozen.length < 3 && !gekozen.includes(f)) gekozen.push(f);
+    if (ufoNu && !gekozen.some(f => VI.vergelijk(f.v, ufoNu.it, S.taal).ok)) { if (gekozen.length >= 3) gekozen.pop(); gekozen.push({ v: ufoNu.it.a[0] }); }
+    S.opties = schud_([{ v: goed }].concat(gekozen)).map(o => ({ v: o.v }));
+    tekenKeuzes();
+  }
+  function tekenKeuzes() {
+    const knoppen = $('keuzes').querySelectorAll('button');
+    knoppen.forEach((b, k) => {
+      const o = S && S.opties[k];
+      b.hidden = !o;
+      if (!o) return;
+      b.querySelector('.nr').textContent = o.golf ? '⏎' : String(k + 1);
+      const v = b.querySelector('.vorm'); v.textContent = o.v; v.lang = o.golf ? 'nl' : S.T.lang;
+      b.setAttribute('aria-disabled', String(!!o.uit));
+      b.setAttribute('aria-label', o.golf ? 'Volgende golf' : `${k + 1}: ${o.v}${o.uit ? ' (fout)' : ''}`);
+    });
+  }
+
   /* ---------- update ---------- */
   function update(dt) {
     S.t += dt;
@@ -226,6 +281,7 @@
       if (Math.abs(s.x - m.x) < 2 && Math.abs(s.y - m.y) < 2) { s.weg = true; if (!d.dood && (d.ufo ? S.ufo === d : true)) treffer(d); }
     }
     S.schoten = S.schoten.filter(s => !s.weg);
+    verversKeuzes();
     if (S.einde) { S.golfPauze -= dt; if (S.golfPauze <= 0) levelKlaar(); return; }
     if (S.wacht) return;
     if (S.golfPauze > 0) { S.golfPauze -= dt; if (S.golfPauze <= 0) volgendeGolf(); return; }
@@ -435,7 +491,7 @@
     const pct = S.totaal ? S.eersteGoed / S.totaal : 0;
     const sterren = vg.rustig ? 1 : 1 + (S.levensKwijt === 0 ? 1 : 0) + (pct >= 0.9 ? 1 : 0);
     const t = S.taal;
-    vg.sterren[t][S.i] = Math.max(vg.sterren[t][S.i] || 0, sterren);
+    const st = sterrenVan(S.wijze, t); st[S.i] = Math.max(st[S.i] || 0, sterren);
     vg.open[t] = Math.max(vg.open[t], Math.min(S.T.levels.length, S.i + 2)); bewaarVg();
     eind('LEVEL GEHAALD!', `Alle golven verslagen. Score: ${S.score}. Langste combo: ${S.maxCombo}.`, sterren, true);
   }
@@ -449,9 +505,9 @@
     $('eindTitel').textContent = titel;
     $('eindTekst').textContent = `${tekstE} In één keer goed: ${S.eersteGoed} van ${S.totaal} (${pct} %).`;
     $('eindSterren').textContent = '★'.repeat(sterren) + '☆'.repeat(3 - sterren);
-    $('eindOpname').textContent = vg.rustig ? 'Rustige instap: maximaal 1 ster.' : 'Sterren: level gehaald · geen leven kwijt · minstens 90 % in één keer goed.';
+    $('eindOpname').textContent = (S.wijze === 'kiezen' ? 'Invoer: Kiezen. ' : 'Invoer: Typen. ') + (vg.rustig ? 'Rustige instap: maximaal 1 ster.' : 'Sterren: level gehaald · geen leven kwijt · minstens 90 % in één keer goed.');
     $('volgende').hidden = !(gehaald && S.i + 1 < S.T.levels.length);
-    S.eindScore = S.score; $('eindRecord').hidden = !(S.score > 0 && SH.isRecord(SPEL, S.score));
+    S.eindScore = S.score; $('eindRecord').hidden = !(S.score > 0 && SH.isRecord(spelId(S.wijze), S.score));
     $('bewaar').disabled = false; $('letters').value = '';
     const lijst = [...S.fouten.values()];
     $('eindFoutBlok').hidden = !lijst.length;
@@ -502,8 +558,9 @@
     schermen.forEach(s => { $(s).hidden = s !== naam; });
     const speelt = naam === 'spel';
     inp.disabled = !speelt; $('vuur').disabled = !speelt;
+    $('keuzes').querySelectorAll('button').forEach(b => { b.disabled = !speelt; });
     document.querySelectorAll('#tekens button').forEach(b => { b.disabled = !speelt; });
-    if (speelt) { setTimeout(() => { inp.focus(); pas(); }, 30); }
+    if (speelt) { setTimeout(() => { if (S && S.wijze === 'kiezen') { const b = $('keuzes').querySelector('button:not([hidden])'); if (b) b.focus(); } else inp.focus(); pas(); }, 30); }
     else { const f = $(naam).querySelector('.groot:not([hidden]), button:not([disabled]), input, a'); if (f) setTimeout(() => f.focus(), 30); }
     pas();
   }
@@ -523,7 +580,7 @@
   function zetTekens() {
     const box = $('tekens'), lijst = VI.TALEN[vg.taal].tekens;
     box.innerHTML = '';
-    box.hidden = !lijst.length;
+    box.hidden = !lijst.length || vg.wijze === 'kiezen';
     lijst.forEach(ch => {
       const b = document.createElement('button'); b.type = 'button'; b.textContent = ch; b.setAttribute('aria-label', 'Voeg ' + ch + ' in');
       b.addEventListener('pointerdown', e => e.preventDefault());   // focus blijft in het invoerveld (telefoontoetsenbord blijft open)
@@ -534,16 +591,28 @@
       box.append(b);
     });
   }
+  function zetWijze() {
+    const kiezen = S && S.wijze === 'kiezen';
+    inp.hidden = kiezen; $('vuur').hidden = kiezen; $('keuzes').hidden = !kiezen;
+    if (kiezen) $('tekens').hidden = true;
+    if (kiezen) { S.keuzeSleutel = null; } else { S && (S.opties = []); }
+    if (S) tekenKeuzes();
+    pas();
+  }
   function vulMenu() {
     $('rustig').setAttribute('aria-pressed', String(vg.rustig));
     const tb = $('talen');
     tb.innerHTML = TALEN.map(t => `<button class="keuze" data-taal="${t}" aria-pressed="${t === vg.taal}">${VI.TALEN[t].naam}</button>`).join('');
     tb.querySelectorAll('[data-taal]').forEach(b => b.onclick = () => { vg.taal = b.dataset.taal; bewaarVg(); vulMenu(); b2focus('[data-taal="' + vg.taal + '"]'); });
-    const T = VI.TALEN[vg.taal], box = $('levelknoppen'), open = vg.open[vg.taal], st = vg.sterren[vg.taal];
+    const wb = $('wijzen');
+    wb.innerHTML = [['typen', 'Typen'], ['kiezen', 'Kiezen (makkelijker)']].map(([w, n]) => `<button class="keuze" data-wijze="${w}" aria-pressed="${w === vg.wijze}">${n}</button>`).join('');
+    wb.querySelectorAll('[data-wijze]').forEach(b => b.onclick = () => { vg.wijze = b.dataset.wijze; bewaarVg(); vulMenu(); b2focus('[data-wijze="' + vg.wijze + '"]'); });
+    $('wijzeUitleg').textContent = vg.wijze === 'kiezen' ? 'Kiezen: klik op de goede vorm of druk op 1, 2, 3 of 4. Geen toetsenbord nodig.' : 'Typen: typ de vorm en druk op Enter.';
+    const T = VI.TALEN[vg.taal], box = $('levelknoppen'), open = vg.open[vg.taal], st = sterrenVan(vg.wijze, vg.taal);
     box.innerHTML = T.levels.map((L, i) => `<button class="keuze" data-level="${i}" aria-pressed="${i === vg.level[vg.taal]}" ${i >= open ? 'disabled' : ''}>${i + 1}. ${L.naam} ${'★'.repeat(st[i] || 0)}${i >= open ? ' (op slot)' : ''}</button>`).join('');
     box.querySelectorAll('[data-level]').forEach(b => b.onclick = () => { vg.level[vg.taal] = +b.dataset.level; bewaarVg(); vulMenu(); b2focus('[data-level="' + b.dataset.level + '"]'); });
-    const r = SH.ranglijst(SPEL);
-    $('records').innerHTML = r.length ? '<caption class="klein">Records op dit apparaat</caption>' +
+    const r = SH.ranglijst(spelId(vg.wijze));
+    $('records').innerHTML = r.length ? `<caption class="klein">Records op dit apparaat (${vg.wijze === 'kiezen' ? 'Kiezen' : 'Typen'})</caption>` +
       r.slice(0, 5).map((x, i) => `<tr><td>${i + 1}.</td><td>${x.naam}</td><td>${x.score}</td></tr>`).join('') : '';
     M.lookKnoppen();
   }
@@ -559,9 +628,14 @@
   $('invoerRij').addEventListener('submit', e => { e.preventDefault(); vuur(); });
   addEventListener('keydown', e => {
     if (e.key === 'Escape' && (fase === 'spel' || fase === 'pauze')) { e.preventDefault(); pauze(); }
+    if (fase === 'spel' && S && S.wijze === 'kiezen' && !e.ctrlKey && !e.altKey && !e.metaKey) {
+      if (/^[1-4]$/.test(e.key)) { e.preventDefault(); kies(+e.key - 1); }
+      else if (e.key === 'Enter' && S.wacht) { e.preventDefault(); kies(0); }
+    }
   });
   document.addEventListener('visibilitychange', () => { if (document.hidden && fase === 'spel') pauze(); });
-  c.addEventListener('pointerdown', e => { if (fase === 'spel') { e.preventDefault(); if (S && S.wacht) vuur(); inp.focus(); } });
+  c.addEventListener('pointerdown', e => { if (fase === 'spel') { e.preventDefault(); if (S && S.wacht) { if (S.wijze === 'kiezen') kies(0); else vuur(); } if (S && S.wijze === 'typen') inp.focus(); } });
+  $('keuzes').querySelectorAll('button').forEach((b, k) => b.addEventListener('click', () => kies(k)));
   $('knopPauze').addEventListener('pointerdown', e => e.preventDefault());
   $('knopPauze').onclick = pauze; $('verder').onclick = pauze;
   $('vuur').addEventListener('pointerdown', e => e.preventDefault());
@@ -571,7 +645,7 @@
   $('opnieuw').onclick = () => start(S.i);
   $('volgende').onclick = () => start(S.i + 1);
   $('naarMenu').onclick = () => { S = null; vulMenu(); toon('menu'); };
-  $('bewaar').onclick = () => { SH.voegToe(SPEL, $('letters').value || 'AAA', S.eindScore); $('bewaar').disabled = true; $('eindRecord').hidden = true; };
+  $('bewaar').onclick = () => { SH.voegToe(spelId(S.wijze), $('letters').value || 'AAA', S.eindScore); $('bewaar').disabled = true; $('eindRecord').hidden = true; };
 
   let vorige = 0;
   function lus(nu) {

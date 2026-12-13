@@ -6,6 +6,7 @@
 //    werkwoord van hetzelfde onderwerp staat, is geen fout; maar een vorm die de labs nergens noemen en
 //    die ook geen regel bevestigt, wordt getoond in de lijst "met de hand nagekeken".
 // 3. Nakijkregels: hoofdletters, spaties, accenten (Frans), ß/ss en umlaut (Duits).
+// 4. Kiezen: elke opdracht heeft minstens 2 foute vormen en geen foute vorm wordt goed gerekend.
 'use strict';
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '../..');
@@ -150,6 +151,24 @@ gelijk(zoekPc('je', 'aller'), 'suis allé/suis allée', 'je · aller');
 gelijk(zoekPc('elles', 'partir'), 'sont parties', 'elles · partir');
 gelijk(zoekPc('il', 'manger'), 'a mangé', 'il · manger');
 
+/* ---------- 4. Kiezen: foute vormen ---------- */
+let foutTotaal = 0;
+for (const taal of Object.keys(T)) T[taal].levels.forEach((L, i) => VI.maakItems(taal, i).forEach(it => {
+  const f = VI.foutVormen(taal, i, it);
+  if (f.length < 2) fout(`kiezen ${taal} L${i + 1} ${it.o} · ${it.w}: maar ${f.length} foute vormen`);
+  f.forEach(x => { if (VI.vergelijk(x.v, it, taal).ok) fout(`kiezen ${taal} ${it.o} · ${it.w}: "${x.v}" wordt goed gerekend`); });
+  foutTotaal += f.length;
+}));
+// de Engelse tabel voor foute keuzes moet kloppen met de controle hierboven
+for (const w in ENG_ONR) if (VI.ENG[w] && JSON.stringify(VI.ENG[w]) !== JSON.stringify(ENG_ONR[w])) fout('ENG-tabel ' + w + ': ' + VI.ENG[w]);
+for (const w of REGELMATIG.engelsEd) if (VI.ENG[w] && VI.ENG[w][0] !== regels.engelsEd(w)) fout('ENG-tabel ' + w);
+// voorbeelden van typische fouten
+const heeft = (taal, i, o, w, v) => { const it = VI.maakItems(taal, i).find(x => x.o === o && x.w === w); if (!VI.foutVormen(taal, i, it).some(x => x.v === v)) fout(`kiezen: ${o} · ${w} mist foute vorm ${v}`); };
+heeft('engels', 2, 'I', 'go', 'goed'); heeft('engels', 2, 'I', 'see', 'seen'); heeft('duits', 2, 'er', 'fahren', 'fahrt');
+heeft('duits', 2, 'er', 'sprechen', 'sprecht'); heeft('frans', 0, 'nous', 'être', 'sont'); heeft('frans', 3, 'elle', 'aller', 'est allé');
+heeft('engels', 3, 'she', 'go', 'has went'); heeft('duits', 3, 'ich', 'fahren', 'habe gefahren');
+
+console.log(`Kiezen: ${foutTotaal} foute vormen gemaakt, geen enkele wordt goed gerekend.`);
 console.log(`${totaal} opdrachten (levels + UFO).`);
 console.log(`Bevestigd door een vervoegingsregel: ${regelOk} vormen.`);
 console.log(`Gevonden in de grammaticalabs (tweede bron): Frans ${bevestigd.frans}, Duits ${bevestigd.duits}, Engels ${bevestigd.engels}.`);

@@ -214,6 +214,63 @@
     return d[a.length][b.length];
   }
 
-  const VI = { TALEN, maakItems, maakUfo, normaliseer, vergelijk, afstand, zonderAccent };
+  /* ---------- Kiezen: geloofwaardige foute vormen ---------- */
+  /* Engels: [past simple, voltooid deelwoord] (voor de foute keuzes "I seen", "has went"). */
+  const ENG = { go: ['went', 'gone'], see: ['saw', 'seen'], buy: ['bought', 'bought'], eat: ['ate', 'eaten'], have: ['had', 'had'], make: ['made', 'made'],
+    take: ['took', 'taken'], come: ['came', 'come'], write: ['wrote', 'written'], drink: ['drank', 'drunk'], think: ['thought', 'thought'], get: ['got', 'got'],
+    find: ['found', 'found'], swim: ['swam', 'swum'], do: ['did', 'done'], be: ['was', 'been'], break: ['broke', 'broken'], speak: ['spoke', 'spoken'],
+    play: ['played', 'played'], walk: ['walked', 'walked'], watch: ['watched', 'watched'], live: ['lived', 'lived'], stop: ['stopped', 'stopped'],
+    study: ['studied', 'studied'], visit: ['visited', 'visited'] };
+  const derde = w => /(s|sh|ch|x|o)$/.test(w) ? w + 'es' : /[^aeiou]y$/.test(w) ? w.slice(0, -1) + 'ies' : w + 's';
+  const ing = w => w === 'be' ? 'being' : /ie$/.test(w) ? w.slice(0, -2) + 'ying' : /[^e]e$/.test(w) ? w.slice(0, -1) + 'ing'
+    : /^[^aeiou]*[aeiou][^aeiouwxy]$/.test(w) ? w + w.slice(-1) + 'ing' : w + 'ing';
+  /* Foute vormen voor een opdracht, met soort: persoon, tijd, hulp(werkwoord), uitgang, accent, regel (onregelmatig regelmatig gemaakt), infinitief.
+     Een vorm die het spel goed zou rekenen, komt er nooit in. */
+  function foutVormen(taal, i, it) {
+    const T = TALEN[taal], L = T.levels[i], p = it.p, w = it.w, goed = it.a[0], uit = [];
+    const add = (v, soort) => { if (v && !uit.some(x => x.v === v)) uit.push({ v, soort }); };
+    if (L.vervoeg && L.vervoeg[w]) L.vervoeg[w].forEach((f, k) => { if (k !== p) add(f, 'persoon'); });
+    if (L.pc && L.pc.met[w]) {
+      const [h, dw] = L.pc.met[w], hulpen = Object.keys(L.pc).filter(k => k !== 'met');
+      L.pc[h].forEach((f, k) => { if (k !== p) add(f + ' ' + dw + (h === 'être' ? (T.uitgang[it.o] || [''])[0] : ''), 'persoon'); });
+      hulpen.filter(k => k !== h).forEach(k => add(L.pc[k][p] + ' ' + dw, 'hulp'));
+      if (taal === 'frans' && h === 'être') ['', 'e', 's', 'es'].forEach(e => add(L.pc[h][p] + ' ' + dw + e, 'uitgang'));
+      if (taal === 'duits' && /en$/.test(dw)) add(L.pc[h][p] + ' ge' + w.slice(0, -2) + 't', 'regel');
+      if (taal === 'engels') {
+        if (ENG[w]) add(L.pc.have[p] + ' ' + ENG[w][0], 'tijd');
+        add(L.pc.have[p] + ' ' + w, 'tijd');
+        if (ENG[w]) add(ENG[w][1], 'hulp');
+      }
+    }
+    if (taal !== 'engels') add(zonderAccent(goed), 'accent');
+    if (L.vervoeg) {
+      if (taal === 'frans' && !['être', 'avoir'].includes(w)) {
+        const st = w.slice(0, -2), uitg = { er: ['e', 'es', 'e', 'ons', 'ez', 'ent'], re: ['s', 's', 't', 'ons', 'ez', 'ent'], ir: ['is', 'is', 'it', 'issons', 'issez', 'issent'] }[w.slice(-2)];
+        if (uitg) add(st + uitg[p], 'regel');
+        if (/(g|c)er$/.test(w) && p === 3) add(st + 'ons', 'regel');   // mangons, commencons
+      }
+      if (taal === 'duits' && !['sein', 'haben'].includes(w)) {
+        const st = w.slice(0, -2);
+        add(st + ['e', 'st', 't', 'en', 't', 'en'][p], 'regel');   // er sprecht, du fahrst
+        if (/[td]$/.test(st) && p === 1) add(st + 'st', 'regel');   // du arbeitst
+      }
+      if (taal === 'engels' && !(i === 0 && ['be', 'have'].includes(w))) {
+        if (L.tijd === 'present simple') { add(p === 2 ? w : w + 's', 'persoon'); add(w + 's', 'regel'); if (ENG[w]) add(ENG[w][0], 'tijd'); }
+        if (L.tijd === 'past simple') {
+          add(/e$/.test(w) ? w + 'd' : w + 'ed', 'regel');   // goed, buyed, maked, stoped, studyed
+          if (ENG[w]) add(ENG[w][1], 'tijd');            // I seen
+          add(w, 'tijd');
+          add(derde(w), 'tijd');                         // walks
+          add('have ' + (ENG[w] ? ENG[w][1] : w + 'ed'), 'tijd');
+        }
+      }
+      if (taal === 'engels') add(ing(w), 'tijd');      // we swimming
+      if (taal === 'engels' && w === 'be') add('be', 'infinitief');
+    }
+    if (taal !== 'engels' || !L.pc) add(w, 'infinitief');
+    return uit.filter(x => x.v !== goed && !vergelijk(x.v, it, taal).ok);
+  }
+
+  const VI = { TALEN, ENG, foutVormen, maakItems, maakUfo, normaliseer, vergelijk, afstand, zonderAccent };
   if (typeof module !== 'undefined' && module.exports) module.exports = VI; else wereld.VI = VI;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -33,6 +33,14 @@
   .invoerrij input:focus-visible { outline: 3px solid var(--cyaan); outline-offset: 1px; }
   .invoerrij input:disabled { border-color: #6b6580; }
   .vuur { font-family: var(--pixel); font-size: 12px; border-color: var(--geel); color: var(--geel); background: rgba(255,225,77,.1); }
+  .invoerrij input[hidden], .invoerrij button[hidden] { display: none; }
+  .keuzes { flex: 1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; min-width: 0; }
+  .keuzes[hidden] { display: none; }
+  .keuzes button { min-height: 52px; justify-content: flex-start; padding: 4px 10px; border-color: var(--geel);
+         font: 700 20px/1.15 'Atkinson Hyperlegible', sans-serif; text-align: left; overflow-wrap: anywhere; }
+  .keuzes button[aria-disabled="true"] { opacity: .4; text-decoration: line-through; border-color: #ff8a8a; }
+  .keuzes .nr { font: 400 11px var(--pixel); color: var(--geel); flex: 0 0 auto; }
+  @media (max-width: 520px) { .keuzes { grid-template-columns: repeat(2, minmax(0, 1fr)); } .keuzes button { font-size: 18px; } }
   .tekens { display: flex; gap: 4px; overflow-x: auto; width: 100%; max-width: 960px; padding: 0 0 6px; scrollbar-width: thin; }
   .tekens[hidden] { display: none; }
   .tekens button { flex: 0 0 auto; min-width: 44px; padding: 4px 8px; font: 700 20px 'Atkinson Hyperlegible', sans-serif; text-transform: none; }
@@ -81,6 +89,12 @@
   <input id="invoer" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"
     enterkeyhint="send" aria-describedby="doelen" disabled>
   <button type="submit" class="vuur" id="vuur" aria-label="Vuur (Enter)">VUUR ⏎</button>
+  <div class="keuzes" id="keuzes" role="group" aria-label="Kies de goede vorm (toets 1 tot 4)" hidden>
+    <button type="button"><span class="nr" aria-hidden="true">1</span><span class="vorm"></span></button>
+    <button type="button"><span class="nr" aria-hidden="true">2</span><span class="vorm"></span></button>
+    <button type="button"><span class="nr" aria-hidden="true">3</span><span class="vorm"></span></button>
+    <button type="button"><span class="nr" aria-hidden="true">4</span><span class="vorm"></span></button>
+  </div>
   <button type="button" id="knopPauze" aria-label="Pauze (Escape)">❚❚</button>
 </form>
 <div class="tekens" id="tekens" role="group" aria-label="Lastige tekens invoegen"></div>
@@ -95,11 +109,14 @@
     <p>Typ de juiste vorm (<i lang="fr">sommes</i>) en druk op <b>Enter</b>. Je kanon schiet op de laagste invaller bij die vorm. Haalt een invaller de grond, dan ben je een leven kwijt.</p>
     <h3 id="taalKop">Taal</h3>
     <div class="rij" role="group" aria-labelledby="taalKop" id="talen"></div>
+    <h3 id="wijzeKop">Invoer</h3>
+    <div class="rij" role="group" aria-labelledby="wijzeKop" id="wijzen"></div>
+    <p class="klein" id="wijzeUitleg"></p>
     <h3 id="levelKop">Level</h3>
     <div class="rij" role="group" aria-labelledby="levelKop" id="levelknoppen"></div>
     <div class="rij"><button class="groot" id="start">START ▶</button></div>
     <div class="rij"><button class="keuze" id="rustig" aria-pressed="false">Rustige instap (trager, geen haast tussen golven, hint na één fout, max. 1 ster)</button></div>
-    <p class="klein">Typen + Enter: schieten · Esc: pauze · knoppen onder het invoerveld: tekens als é, ç, ä en ß. Op een telefoon: houd hem rechtop.</p>
+    <p class="klein">Typen + Enter of kiezen met 1–4: schieten · Esc: pauze · knoppen onder het invoerveld: tekens als é, ç, ä en ß. Op een telefoon: houd hem rechtop.</p>
     <table class="records" id="records" aria-label="Records op dit apparaat"></table>
     <div class="rij"><a class="knop" href="../">← Terug naar de speelhal</a></div>
   </div>
