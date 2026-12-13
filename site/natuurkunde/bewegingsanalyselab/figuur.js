@@ -1,7 +1,6 @@
 /* Tekent één beeldvlak van Sportbewegingen: vloer, sporter, meetlijnen en hulpbeelden.
    paintScene geeft de schermposities van gewrichten en spieren terug, voor de aanwijsvragen. */
-import {fmt} from '../../lo/sportlab.js';
-import {jointAngle, release} from './model.js';
+import {release} from './model.js';
 import {drawAthlete, drawFront, jointPoint, muscleShape, label} from './lichaam.js';
 import {muscles, joints} from './anatomie.js';
 
@@ -47,8 +46,7 @@ function angleMark(ctx, F, a, b, c, scale) {
   ctx.beginPath(); ctx.arc(x, y, r, start, start+diff, diff < 0);
   ctx.strokeStyle = '#fff'; ctx.lineWidth = 6; ctx.stroke();
   ctx.strokeStyle = warm; ctx.lineWidth = 2.5; ctx.stroke();
-  const turn = start + diff/2;
-  text(ctx, fmt(jointAngle(a, b, c), 0) + '°', x + (r+16*K)*Math.cos(turn), y + (r+16*K)*Math.sin(turn) + 5*K, warm, 15, 'center');
+  // Alleen de boog: het beeld toont geen exacte lesgetallen (besluit JT 13-12-2026).
 }
 
 const fitHeight = {lopen:2.05, springen:2.75, werpen:2.45, kracht:2.1, balans:2.1, voor:1.95};
@@ -158,7 +156,7 @@ export function paintScene(scene, id, r, opts) {
         const [fx] = F(foot);
         line(ctx, [[hx, gy - 14], [fx, gy - 14]], blue, 2.5);
         line(ctx, [[fx, gy - 22], [fx, gy - 6]], blue, 2.5);
-        if (!hideLabels) text(ctx, fmt(foot.x*100, 0) + ' cm', (hx + fx)/2, gy - 22, blue, 14, 'center');
+        if (!hideLabels) text(ctx, 'voet vóór heup', (hx + fx)/2, gy - 26, blue, 13, 'center');
         if (r.phaseKey === 'opvang' || ahead[0].i === 1) {
           const len = Math.min(110, 30 + r.metrics.brake*260);
           arrow(ctx, [fx + 6, gy + 12], [fx + 6 - len, gy + 12], warm, 3);
@@ -212,7 +210,6 @@ export function paintScene(scene, id, r, opts) {
     const M = p => [mx + 6 + (p.x/xmax)*(mw - 12), my + mh - 6 - (p.y/ymax)*(mh - 16)];
     line(ctx, path.map(M), blue, 2, [4, 3]);
     if (opts.time >= release) { const [x, y] = M(r.ball); dot(ctx, x, y, 3.5, warm); }
-    text(ctx, fmt(path.at(-1).x, 0) + ' m', mx + mw - 6, my + mh - 8, ink, 12, 'right');
   }
   if (!hideLabels) text(ctx, r.phase, 10, 22, ink, 15);
   // posities voor aanwijzen

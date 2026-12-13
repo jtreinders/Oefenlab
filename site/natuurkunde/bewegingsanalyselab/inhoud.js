@@ -8,7 +8,7 @@ export const modules = [
     id:'lopen', name:'Hardlopen',
     intro:'Vergelijk twee lopers die even snel lopen. Kijk waar de voet landt, hoe lang hij op de grond staat en welke spieren werken.',
     help:'Een pas is de afstand van de ene voet tot de volgende voet. Pasfrequentie = aantal passen per minuut. Snelheid = paslengte × passen per seconde.',
-    task:'Zet A en B op dezelfde snelheid. Geef B een lagere pasfrequentie. Zoom in op de voet. Waar landt de voet van B? Lees de remkracht af en verklaar het verschil.',
+    task:'Zet A en B op dezelfde snelheid. Geef B een lagere pasfrequentie. Zoom in op de voet. Waar landt de voet van B? Vergelijk de remkracht in de meetwaarden en verklaar het verschil.',
     pair:['kort','lang'],
     presets:{
       kort:{label:'Kleine, snelle passen',verdict:'goed',reden:'De voet landt dicht onder je heup. Je remt minder en de knie vangt minder op.',config:{speed:3.3,cadence:180,strike:'hiel',lean:8}},
@@ -70,7 +70,7 @@ export const modules = [
         {t:'Ze duwen je omhoog',fb:'Omhoog duwen gebeurt bij de afzet, met kuit en bilspieren.'},
         {t:'Ze tillen je voet op',fb:'Dat doet de voorste scheenbeenspier.'}],
         hint:'Het onderbeen zwaait snel naar voren. Wat moet er vlak voor de landing gebeuren?',uitleg:'Het onderbeen zwaait snel naar voren. De hamstrings remmen het af. Ze worden langer terwijl ze spannen.'},
-      {type:'mc',vraag:'Beide lopers lopen 3,3 m/s. Welke uitvoering is beter, en waarom?',scene:{a:'kort',b:'lang',at:'contact',lijnen:true,wissel:true},opties:[
+      {type:'mc',vraag:'Beide lopers lopen even snel. Welke uitvoering is beter, en waarom?',scene:{a:'kort',b:'lang',at:'contact',lijnen:true,wissel:true},opties:[
         {t:'{goed}: de voet landt dichter onder de heup, dus je remt minder',ok:true},
         {t:'{minder}: grote passen zijn zuiniger bij dezelfde snelheid',fb:'Bij dezelfde snelheid gaat het om waar je voet landt. Bij {minder} landt hij ver vóór de heup. Dan rem je meer.'},
         {t:'{minder}: een gestrekte knie vangt de klap beter op',fb:'Een gestrekte knie veert juist weinig. De klap gaat harder door je knie.'},
@@ -251,9 +251,11 @@ export const modules = [
         hint:'Tussen bovenarm en onderarm.',uitleg:'De elleboog verbindt bovenarm en onderarm.'},
       {type:'wijs',vraag:'Wijs de grote borstspier aan.',soort:'spier',kandidaten:['borstspier','buikspieren','deltaspier','triceps','rugspieren'],goed:'borstspier',scene:{a:'keten',at:'versnellen',spieren:true},
         hint:'Bovenaan de voorkant van de romp.',uitleg:'De grote borstspier trekt de arm naar voren.'},
-      {type:'getal',vraag:'Met het hele lichaam gaat de bal 20 m/s. Met alleen de arm 14 m/s. Hoeveel procent langzamer is dat?',eenheid:'%',antwoord:30,marge:1,scene:{a:'keten',b:'arm',at:'uitzwaaien'},
-        fouten:[{waarde:70,marge:1,fb:'14 m/s is 70 % van 20 m/s. De vraag is hoeveel procent langzamer.'},{waarde:6,marge:.5,fb:'Dat is het verschil in m/s. Reken om naar procent van 20 m/s.'}],
-        hint:'Het verschil is 6 m/s. Hoeveel procent is 6 van 20?',uitleg:'6 : 20 × 100 % = 30 % langzamer.'},
+      {type:'mc',vraag:'Voorspel: A gooit met het hele lichaam, B alleen met de arm. Hoe is de balsnelheid bij het loslaten van B, vergeleken met A?',scene:{a:'keten',b:'arm',at:'uitzwaaien'},opties:[
+        {t:'Lager',ok:true},
+        {t:'Hoger',fb:'Bij B geven heup en romp geen snelheid door. De arm moet alles alleen doen. Vergelijk de balsnelheid in de meetwaarden.'},
+        {t:'Gelijk',fb:'De arm alleen maakt de snelheid van benen en romp niet helemaal goed. Vergelijk de balsnelheid in de meetwaarden.'}],
+        hint:'Welke lichaamsdelen geven bij B géén snelheid door aan de bal?',uitleg:'Bij B doen heup en romp niet mee. De bal gaat bij het loslaten minder hard en komt minder ver.'},
       {type:'mc',vraag:'Waarom ligt de beste afwerphoek hier onder 45°?',scene:{a:'keten',at:'uitzwaaien'},opties:[
         {t:'Je laat de bal hoger los dan hij landt, en er is luchtweerstand',ok:true},
         {t:'Omdat de bal zwaar is',fb:'Het gewicht verandert de baan zonder luchtweerstand niet. Het gaat om de hoogte van loslaten en de lucht.'},

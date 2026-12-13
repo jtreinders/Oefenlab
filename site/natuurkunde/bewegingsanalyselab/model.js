@@ -340,3 +340,52 @@ export function phaseTime(id, c, key) {
   if (id === 'kracht') return {zakken:.75, keerpunt:1.4, omhoog:2.05}[key] ?? 1.4;
   return {begin:0, eind:1.6}[key] ?? 1.6;
 }
+
+/* ---------- Meetwaarden als richting ----------
+   Besluit JT (13-12-2026): het beeld toont geen exacte lesgetallen, alleen een richting.
+   Het model rekent intern met getallen; hier worden die omgezet naar woorden als hoger/lager.
+   Elke meetwaarde: {label, value, pair:[woord als groter, woord als kleiner]} of {label, text} (vaste tekst). */
+const SAME = 'gelijk';
+export function measures(id, r, c, path) {
+  const q = (label, value, up = 'hoger', down = 'lager') => ({label, value, pair:[up, down]});
+  if (id === 'lopen') {
+    const m = r.metrics;
+    return [q('Snelheid', m.speed), q('Pasfrequentie', m.cadence), q('Paslengte', m.step, 'langer', 'korter'),
+      q('Voet landt vóór heup', m.land, 'verder vóór', 'dichter onder'), q('Kniehoek bij landen', landingKnee(c), 'groter (rechter)', 'kleiner (meer gebogen)'),
+      q('Contacttijd', m.contact, 'langer', 'korter'), q('Steunfase', m.stance, 'langer', 'korter'),
+      q('Op en neer', m.bounce, 'meer', 'minder'), q('Remkracht', m.brake, 'meer', 'minder')];
+  }
+  if (id === 'springen') {
+    const air = r.phaseKey === 'zweef';
+    const floor = air ? 'geen: je raakt de vloer niet' : versus(r.groundForce, r.gravity, ['groter dan de zwaartekracht', 'kleiner dan de zwaartekracht'], 'even groot als de zwaartekracht');
+    return [{label:'Kracht van de vloer nu', text:floor}, q('Grootste kracht bij landen', r.landingPeak, 'groter', 'kleiner'),
+      q('Zwaartekracht', r.gravity, 'groter', 'kleiner'), q('Remtijd', c.land, 'langer', 'korter'), q('Zakken bij landen', r.sink, 'dieper', 'minder diep'),
+      q('Kniehoek nu', r.pose.knee, 'groter', 'kleiner'), {label:'Knieën', text:c.knie === 'binnen' ? 'naar binnen' : 'boven de voeten'}];
+  }
+  if (id === 'werpen') return [q('Balsnelheid bij loslaten', c.speed), q('Afwerphoek', c.angle, 'groter', 'kleiner'),
+    q('Bereik', path.at(-1).x - path[0].x, 'verder', 'minder ver'), q('Vluchtduur', path.at(-1).t, 'langer', 'korter'),
+    {label:'Heupdraai', text:c.style === 'arm' ? 'geen' : 'ja'}, {label:'Rompdraai', text:c.style === 'arm' ? 'geen' : 'ja'}];
+  if (id === 'kracht') return [q('Last', r.force, 'zwaarder', 'lichter'), q('Momentarm heup', r.hipArm, 'langer', 'korter'), q('Moment op heup', r.hipTorque, 'groter', 'kleiner'),
+    q('Momentarm knie', r.kneeArm, 'langer', 'korter'), q('Moment op knie', r.kneeTorque, 'groter', 'kleiner'), q('Moment op onderrug', r.backTorque, 'groter', 'kleiner')];
+  return [q('Marge tot de rand', r.margin, 'groter', 'kleiner'), q('Steunvlak voor–achter', r.support[1] - r.support[0], 'groter', 'kleiner'),
+    {label:'Zwaartepunt', text:r.margin >= 0 ? 'boven het steunvlak' : 'buiten het steunvlak'}];
+}
+
+/* Vergelijk a met b: het woord voor groter, kleiner of gelijk. Verschillen onder 2 % tellen als gelijk. */
+export function versus(a, b, [up, down], same = SAME) {
+  const tol = Math.max(1e-6, .02*Math.max(Math.abs(a), Math.abs(b)));
+  return Math.abs(a - b) <= tol ? same : a > b ? up : down;
+}
+
+/* Zet de meetwaarden van één of twee uitvoeringen om naar richtingen.
+   Twee uitvoeringen: elke cel zegt hoe die uitvoering zich verhoudt tot de andere.
+   Eén uitvoering: vergeleken met de referentie (ref, dezelfde meetwaarden van een andere uitvoering). */
+export function directionTable(lists, ref = null) {
+  const others = lists.length > 1 ? lists.map((_, i) => lists[1 - i]) : [ref];
+  return lists[0].map((row, k) => [row.label, ...lists.map((list, i) => {
+    const item = list[k];
+    if ('text' in item) return item.text;
+    const other = others[i]?.[k];
+    return other && 'value' in other ? versus(item.value, other.value, item.pair) : '–';
+  })]);
+}
