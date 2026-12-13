@@ -5,7 +5,7 @@ const arch = ['OpenStax · Archimedes','https://openstax.org/books/physics/pages
 const ittc = ['ITTC · Recommended procedures','https://www.ittc.info/quality-systems/'];
 const stability = ['FAO · Safety practices related to small fishing vessel stability','https://www.fao.org/4/i0625e/i0625e00.htm'];
 const fluid = ['OpenStax · Fluids, density and pressure','https://openstax.org/books/physics/pages/11-1-fluids-density-and-pressure'];
-const pumps = ['Pompenlab · Cavitatie','../pompenlab/#cavitatie/vrij'];
+const pumps = ['Pompen · Cavitatie','../pompenlab/#cavitatie/vrij'];
 const engines = ['Motorenlab · Motortypen en krukmechanisme','../motorenlab/'];
 
 export const modules = [
@@ -47,7 +47,7 @@ export const modules = [
     steps:[['Handmatig vullen','Een positieve klepstand voert water naar de tank.',{mode:'Handmatig',fore:70,aft:0},{fore:.45,aft:.3}],['Ongelijke lading','Lading richting de boeg geeft positieve trim.',{cargo:7000,offset:6},{fore:.35,aft:.35}],['Terugkoppeling','De regeling vraagt meer ballast achterin om het langsmoment te verkleinen.',{mode:'Automatisch',cargo:7000,offset:6},{fore:.04,aft:1}]],
     research:['Pomp alleen de voortank vol. Noteer de richting van de trimverandering.','Meet de tijd voor 200 t extra ballast bij een constant debiet.','Zoek een lading die de regeling niet kan compenseren. Verklaar hoe de tankgrenzen dit veroorzaken.'],
     quiz:['De boeg ligt door lading te diep. Welke verandering helpt het meest?','Ballast achterin toevoegen','Ballast voorin toevoegen','Beide tanks evenveel vullen','Ballast achterin geeft een moment tegengesteld aan dat van de lading voorin.'],
-    limits:'Twee ballasttanks van elk 850 t en een constant modeldebiet. Een P-regelaar vergelijkt vulling met begrensde doelen die uit het langsmoment volgen. Geen pompcurven, leidingsverliezen of verbinding met echte installaties.',sources:[stability,['Regeltechnieklab · Niveauregeling','../regeltechnieklab/#niveau/vrij']]
+    limits:'Twee ballasttanks van elk 850 t en een constant modeldebiet. Een P-regelaar vergelijkt vulling met begrensde doelen die uit het langsmoment volgen. Geen pompcurven, leidingsverliezen of verbinding met echte installaties.',sources:[stability,['Regeltechniek · Niveauregeling','../regeltechnieklab/#niveau/vrij']]
   },
   {
     id:'scheepsschroef',code:'S4',title:'Scheepsschroeven',

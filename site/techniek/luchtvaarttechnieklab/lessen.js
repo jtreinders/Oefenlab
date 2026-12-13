@@ -4,7 +4,7 @@ import {range as r,choice as c,measure as k,line as l,series as g} from './lesbo
 const nasa = ['NASA Glenn · Beginner’s Guide to Aeronautics','https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/'];
 const faa = ['FAA · Pilot’s Handbook of Aeronautical Knowledge','https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak'];
 const heli = ['FAA · Helicopter Flying Handbook','https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/helicopter_flying_handbook'];
-const turbine = ['Turbinelab · Straalmotor en Braytonkring','../turbinelab/#straalmotor/vrij'];
+const turbine = ['Turbines en centrales · Straalmotor en Braytonkring','../turbinelab/#straalmotor/vrij'];
 const wingMetrics = [k('lift','Liftkracht','kN',2),k('drag','Luchtweerstand','kN',2),k('cl','Liftcoëfficiënt Cₗ','',2),k('cd','Weerstandscoëfficiënt Cᴅ','',3),k('posStall','Positieve modelgrens voor overtrek','°')];
 const wingGraphs = [
   g('Invalshoek','°',-20,32,'alpha',l('Liftcoëfficiënt Cₗ','',p=>m.aero(p).cl)),
@@ -88,7 +88,7 @@ export const modules = [
     steps:[['Comprimeren','De compressor verhoogt zowel druk als temperatuur. Bekijk toestand 1 en 2.',{type:'Turbojet',ratio:15}],['Verwarmen en expanderen','Warmtetoevoer volgt op de compressie. De turbine onttrekt asarbeid aan het hete gas.',{type:'Turbofan',bypass:6,hot:1325}],['Kern en bypass','De fan geeft een tweede luchtstroom impuls. De turboprop draagt het meeste nuttige vermogen via zijn propeller over.',{type:'Turboprop'}]],
     research:['Vergelijk de kern- en tweede uitstroom bij de drie typen.','Houd totale inlaatmassastroom gelijk. Verander bypass en controleer de kernmassastroom met ṁkern = ṁtotaal/(1+B).','Leg met toestandspunten uit wat een grotere drukverhouding doet met ideale compressorarbeid en Braytonrendement.'],
     quiz:['Welk onderdeel drijft de compressor aan?','De turbine via de as','De uitlaat via tegendruk','De inlaat zonder as','De turbine haalt vermogen uit het hete stromende gas om de compressor via de as aan te drijven.'],
-    limits:'Hergebruikt Turbinelab-impulsbalans en luchtstandaard-Braytonmodel met constante cₚ. Kring en stuwkracht zijn twee parallelle benaderingen. Geen componentkaarten, toerentalregeling, drukstuwkracht of motorprestaties voor echte vliegtuigen.',sources:[turbine,['Stoom en warmte · thermische processen','../stoomlab/'],nasa]
+    limits:'Hergebruikt de impulsbalans uit Turbines en centrales en luchtstandaard-Braytonmodel met constante cₚ. Kring en stuwkracht zijn twee parallelle benaderingen. Geen componentkaarten, toerentalregeling, drukstuwkracht of motorprestaties voor echte vliegtuigen.',sources:[turbine,['Stoom en warmte · thermische processen','../stoomlab/'],nasa]
   },
   {
     id:'propellervliegtuigen',code:'L6',title:'Propellervliegtuigen',
@@ -147,6 +147,6 @@ export const modules = [
     steps:[['Buitenlucht wordt ijler','Bij grotere vlieghoogte daalt de buitenluchtdruk.',{height:10800},{pressure:81,temperature:22}],['Drukverschil','De overdruk belast de romp. Bij een grotere overdruk stijgt de omtrekspanning.',{height:10000},{pressure:83,temperature:22}],['Terugkoppeling','Bij een druk boven het doel geeft de regeling meer uitstroom. De klep is begrensd tussen dicht en open.',{height:10000,mode:'Automatisch',target:2500},{pressure:94,temperature:22}]],
     research:['Meet buitenluchtdruk op 0, 5 en 10 km en beschrijf de vorm van de grafiek.','Vergelijk de drukrespons van automatische en handmatige stand na dezelfde hoogtestap.','Vergelijk cabine-overdruk en omtrekspanning op twee hoogtes met gelijk drukdoel. Onderzoek een doel dat door de overdrukgrens onbereikbaar wordt.'],
     quiz:['Wat doet de automatische uitstroomklep bij te hoge cabinedruk?','Verder openen als dat kan','Altijd dicht gaan','De buitenluchtdruk verhogen','Een grotere opening laat meer lucht uitstromen en verlaagt de cabinedruk.'],
-    limits:'Standaardatmosfeer tot 13 km. Cabine als één volume met genormaliseerde drukstromen, lekkage en thermische eerste orde. Begrensd drukdoel en P-correctie. Spanningsschatting Δp·r/t voor een dunne cilindrische schaal met r = 2,15 m en t = 3,2 mm. Geen rompcertificering, gasmengsel, vocht of decomp­ressi­edynamica.',sources:[faa,['Regeltechnieklab · Terugkoppeling','../regeltechnieklab/']]
+    limits:'Standaardatmosfeer tot 13 km. Cabine als één volume met genormaliseerde drukstromen, lekkage en thermische eerste orde. Begrensd drukdoel en P-correctie. Spanningsschatting Δp·r/t voor een dunne cilindrische schaal met r = 2,15 m en t = 3,2 mm. Geen rompcertificering, gasmengsel, vocht of decomp­ressi­edynamica.',sources:[faa,['Regeltechniek · Terugkoppeling','../regeltechnieklab/']]
   }
 ];

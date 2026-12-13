@@ -178,7 +178,7 @@ export const modules = [
       'De damp verlaat de verdamper. De droge stof blijft in het concentraat. Verdampen vraagt veel energie door de faseovergang.',
       'De band voert concentraat door verwarmde lucht. Het product verliest nog meer water en koelt later af buiten het model.'
     ],
-    formula: 'Q = UAΔT. De Antoine-relatie uit Pompenlab geeft de waterdampdruk. Voor verdamping geldt ṁᵥ = Qₗ/λ.',
+    formula: 'Q = UAΔT. De Antoine-relatie uit Pompen geeft de waterdampdruk. Voor verdamping geldt ṁᵥ = Qₗ/λ.',
     limit: 'Kookpunt van zuiver water, vaste latente warmte en vaste beschikbare fractie van het drogervermogen. Geen kookpuntsverhoging, condensorkring of droogcurve.',
     task: ['Verlaag de absolute druk. Bekijk de kooktemperatuur en de waterdamp uit de verdamper.', 'De kooktemperatuur daalt. In dit model kan de verdamper meer water afvoeren.', 'Bij een lagere kooktemperatuur is het temperatuurverschil met de buizen groter en kost de voorverwarming minder warmte.'],
     concept: ['Welke massa blijft bij beide stappen in het product?', 'De droge stof uit de voeding', 'Al het voedingswater', 'Alle damp uit de verdamper'],
