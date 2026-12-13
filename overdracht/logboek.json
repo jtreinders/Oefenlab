@@ -6735,5 +6735,69 @@
       "techniek/oefenen/motor.js",
       "techniek/oefenen/oefenen.js"
     ]
+  },
+  {
+    "id": "bevolking-cbs-werkstand",
+    "publicatiedatum": null,
+    "titel": "Vergelijk Nederlandse bevolkingspiramides",
+    "omschrijving": "Kies een peildatum en vergelijk de leeftijdsopbouw van Nederland. Bekijk ook hoeveel mensen in het voorafgaande jaar geboren werden, overleden, immigreerden en emigreerden.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/bevolkingslab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1361
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/bevolkingslab/index.html",
+      "aardrijkskunde/bevolkingslab/gemeten.html",
+      "aardrijkskunde/bevolkingslab/cbs.json"
+    ]
+  },
+  {
+    "id": "weerlab-procesfocus-klimaatdiagrammen",
+    "publicatiedatum": null,
+    "titel": "Volg waterstromen en vergelijk klimaten",
+    "omschrijving": "Licht één proces in de waterkringloop uit. Vergelijk in de klimaatatlas temperatuur en neerslag door het jaar voor twee regio’s.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/weerlab/index.html",
+    "onderdeel": null,
+    "url": "aardrijkskunde/weerlab/index.html?proef=landschap",
+    "type": "verbeterd",
+    "prs": [
+      1361
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/weerlab/index.html",
+      "aardrijkskunde/weerlab/waterkringloop.js",
+      "aardrijkskunde/weerlab/wereld.html",
+      "aardrijkskunde/weerlab/klimaatdiagram.js"
+    ]
+  },
+  {
+    "id": "aardrijkskunde-onderzoeken",
+    "publicatiedatum": null,
+    "titel": "Negen aardrijkskundeproeven",
+    "omschrijving": "Verander de omstandigheden en zie wat er gebeurt met een stadsrand, rivier, gletsjer of handelsketen. Bij elke proef kun je vrij proberen, uitleg volgen en oefenen.",
+    "vak": "aardrijkskunde",
+    "lab": null,
+    "onderdeel": "Aardrijkskunde onderzoeken",
+    "url": "aardrijkskunde/verdieping/index.html",
+    "type": "nieuw",
+    "prs": [
+      1361
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/verdieping/index.html",
+      "aardrijkskunde/verdieping/model.js",
+      "aardrijkskunde/verdieping/inhoud.js"
+    ]
   }
 ]
