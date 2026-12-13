@@ -5,7 +5,10 @@
 import { pos, neg, ionF, formule, zoutNaam } from '../../scheikunde/zouten/kern.js';
 
 const SH = window.Speelhal, M = window.Mooi, VRAGEN = window.ZT_VRAGEN || [];
-const W = 960, H = 540, KOL = 8, RIJ = 11, VAK = 46, BX = 300, BY = 24;
+/* Staand speelveld (rechtop): smal bord met grote vakken, zijkolom rechts voor score, opdracht en uitleg. */
+const W = 600, H = 960, KOL = 6, RIJ = 14, VAK = 64, BX = 16, BY = 32;
+const ZX = BX + KOL * VAK + 18, ZB = W - ZX - 10;   // zijkolom: begin en breedte
+SH.staand = true;   // vóór draaiScherm() en groot(): niet om draaien vragen, staand vastzetten
 const c = document.getElementById('c'), g = c.getContext('2d');
 const $ = id => document.getElementById(id);
 const RUSTIG_BEELD = SH.minderBeweging();
@@ -46,7 +49,7 @@ function maakStuk(L) {
   return [ion(plus ? '+' : '-', a), ion(plus ? '+' : '-', b)];
 }
 function nieuwStuk() {
-  S.stuk = { blok: S.volgend, x: 3, y: 0, rot: 0 };   // rot 0: naast elkaar, 1: boven elkaar
+  S.stuk = { blok: S.volgend, x: (KOL / 2 | 0) - 1, y: 0, rot: 0 };   // rot 0: naast elkaar, 1: boven elkaar
   S.volgend = maakStuk(S.L);
   if (!past(S.stuk.x, S.stuk.y, S.stuk.rot)) gameOver();
 }
@@ -125,7 +128,7 @@ function losOp() {
 }
 
 /* Zwevende zoutnaam. Staat er al een tekst op die plek, dan komt de nieuwe erboven (of eronder). */
-const ZWEEF_FONT = '700 17px "Atkinson Hyperlegible", sans-serif', REGEL = 24;
+const ZWEEF_FONT = '700 20px "Atkinson Hyperlegible", sans-serif', REGEL = 28;
 function zweef(tekst, x, y, kleur) {
   g.font = ZWEEF_FONT; const b = g.measureText(tekst).width + 12;
   x = Math.max(b / 2 + 4, Math.min(W - b / 2 - 4, x));
@@ -153,10 +156,27 @@ function tekenBlok(z, px, py, alfa) {
   g.beginPath(); g.roundRect(px + 2.5, py + 2.5, VAK - 5, VAK - 5, 7); g.stroke();
   g.globalAlpha = alfa || 1;
   g.fillStyle = '#fff'; g.textAlign = 'center';
-  g.font = '700 ' + (z.tekst.length > 4 ? 13 : 16) + 'px "Atkinson Hyperlegible", "Share Tech Mono", sans-serif';
-  g.lineWidth = 3; g.strokeStyle = 'rgba(0,0,0,.45)'; g.strokeText(z.tekst, px + VAK / 2, py + VAK / 2 + 6); g.fillText(z.tekst, px + VAK / 2, py + VAK / 2 + 6);
+  g.font = passend(z.tekst, VAK - 10, 26, 700, 14);
+  g.lineWidth = 4; g.strokeStyle = 'rgba(0,0,0,.5)'; g.strokeText(z.tekst, px + VAK / 2, py + VAK / 2 + 8); g.fillText(z.tekst, px + VAK / 2, py + VAK / 2 + 8);
   g.globalAlpha = 1;
 }
+/* Grootste lettergrootte (van basis naar min) waarbij de tekst binnen maxB past. Gemeten waarden worden onthouden. */
+const MAAT = new Map();
+try { document.fonts.addEventListener('loadingdone', () => MAAT.clear()); } catch (e) {}
+function passend(tekst, maxB, basis, gewicht, min, fam) {
+  fam = fam || '"Atkinson Hyperlegible", "Share Tech Mono", sans-serif';
+  const sleutel = tekst + '|' + maxB + '|' + basis + '|' + gewicht + '|' + fam;
+  let f = MAAT.get(sleutel);
+  if (!f) {
+    let s = basis;
+    for (; s > min; s--) { g.font = gewicht + ' ' + s + 'px ' + fam; if (g.measureText(tekst).width <= maxB) break; }
+    f = gewicht + ' ' + s + 'px ' + fam; MAAT.set(sleutel, f);
+  }
+  return f;
+}
+const PIX = '"Press Start 2P", monospace';
+function kop(tekst, y) { g.fillStyle = '#ffe14d'; g.font = passend(tekst, ZB, 11, 400, 7, PIX); g.fillText(tekst, ZX, y); }
+function regel(tekst, y, kleur, basis) { g.fillStyle = kleur; g.font = passend(tekst, ZB, basis || 16, 700, 11); g.fillText(tekst, ZX, y); }
 function teken(dt) {
   g.setTransform(1, 0, 0, 1, 0, 0);
   g.save(); schud.toepassen(g, dt || 0);
@@ -182,26 +202,21 @@ function teken(dt) {
   M.vignet(g, W, H, 0.45);
   g.restore();
   if (spook) tekenLading(spook, S.stuk.blok);
-  // links: score, level, opdracht
+  // zijkolom rechts: level, score, opdracht, volgende, legenda en gemaakte zouten
   const L = S.L; g.textAlign = 'left';
-  g.font = '13px "Press Start 2P", monospace'; g.fillStyle = '#ffe14d'; g.fillText('LEVEL ' + (S.i + 1), 24, 44);
-  g.fillStyle = '#ecf3ff'; g.fillText(String(S.score).padStart(6, '0'), 24, 74);
-  g.font = '700 16px "Atkinson Hyperlegible", sans-serif'; g.fillStyle = '#b9c3dd';
-  g.fillText('Zouten: ' + S.zouten + ' / ' + L.doel, 24, 104);
-  g.fillStyle = '#3a3160'; g.fillRect(24, 114, 240, 10); g.fillStyle = '#5dff8f'; g.fillRect(24, 114, 240 * Math.min(1, S.zouten / L.doel), 10);
-  g.fillStyle = '#ffe14d'; g.font = '11px "Press Start 2P", monospace'; g.fillText('MAAK (×3):', 24, 160);
-  g.font = '700 19px "Atkinson Hyperlegible", sans-serif'; g.fillStyle = '#fff'; g.fillText(S.doelZout.naam, 24, 188);
-  g.font = '700 14px "Atkinson Hyperlegible", sans-serif'; g.fillStyle = '#b9c3dd'; g.fillText('Welke ionen heb je nodig?', 24, 210);
-  g.fillStyle = '#ffe14d'; g.font = '11px "Press Start 2P", monospace'; g.fillText('GEMAAKT:', 24, 250);
-  g.font = '700 15px "Atkinson Hyperlegible", sans-serif';
-  S.lijst.forEach((z, k) => { g.fillStyle = k ? '#b9c3dd' : '#5dff8f'; g.fillText(z.f + '  ' + z.naam, 24, 276 + k * 24); });
-  // rechts: volgende
-  const rx = BX + KOL * VAK + 40;
-  g.fillStyle = '#ffe14d'; g.font = '11px "Press Start 2P", monospace'; g.fillText('VOLGENDE', rx, 44);
-  S.volgend.forEach((z, k) => tekenBlok(z, rx + k * VAK, 56));
-  g.font = '700 14px "Atkinson Hyperlegible", sans-serif'; g.fillStyle = '#b9c3dd';
+  g.font = '13px ' + PIX; g.fillStyle = '#ffe14d'; g.fillText('LEVEL ' + (S.i + 1), ZX, 44);
+  g.fillStyle = '#ecf3ff'; g.font = '15px ' + PIX; g.fillText(String(S.score).padStart(6, '0'), ZX, 76);
+  regel('Zouten: ' + S.zouten + ' / ' + L.doel, 108, '#b9c3dd', 17);
+  g.fillStyle = '#3a3160'; g.fillRect(ZX, 118, ZB, 10); g.fillStyle = '#5dff8f'; g.fillRect(ZX, 118, ZB * Math.min(1, S.zouten / L.doel), 10);
+  kop('MAAK (×3):', 166);
+  regel(S.doelZout.naam, 194, '#fff', 20);
+  regel('Welke ionen nodig?', 220, '#b9c3dd', 17);
+  kop('VOLGENDE', 260);
+  S.volgend.forEach((z, k) => tekenBlok(z, ZX + k * VAK, 270));
   g.textAlign = 'left';
-  ['Roze = positief ion', 'Blauw = negatief ion', 'Samen neutraal = zout'].forEach((r, k) => g.fillText(r, rx, 140 + k * 22));
+  ['Roze = positief', 'Blauw = negatief', 'Neutraal = zout'].forEach((r, k) => regel(r, 482 + k * 26, '#b9c3dd', 18));
+  kop('GEMAAKT:', 582);
+  S.lijst.slice(0, 5).forEach((z, k) => { const kl = k ? '#b9c3dd' : '#5dff8f'; regel(z.f, 612 + k * 54, kl, 20); regel(z.naam, 634 + k * 54, kl, 16); });
   g.textAlign = 'center'; g.font = ZWEEF_FONT;
   for (const t of S.tekst) { g.globalAlpha = Math.min(1, t.t); g.lineWidth = 4; g.strokeStyle = 'rgba(7,6,15,.9)'; g.strokeText(t.tekst, t.x, t.y); g.fillStyle = t.kleur; g.fillText(t.tekst, t.x, t.y); }
   g.globalAlpha = 1;
@@ -219,11 +234,9 @@ function tekenLading(spook, blok) {
   let kolQ = 0; for (let y = onder; y < RIJ; y++) { const z = op(xk, y); if (!z) break; kolQ += z.q; }
   for (let y = Math.min(y0, y1); y < onder; y++) { const z = op(xk, y); if (z) kolQ += z.q; }
   const t = q => q === 0 ? '0 ✓' : (q > 0 ? '+' : '−') + Math.abs(q);
-  const rx = BX + KOL * VAK + 40;
-  g.textAlign = 'left'; g.fillStyle = '#ffe14d'; g.font = '11px "Press Start 2P", monospace'; g.fillText('LADING BIJ LANDEN', rx, 230);
-  g.font = '700 17px "Atkinson Hyperlegible", sans-serif';
-  g.fillStyle = rijQ === 0 ? '#5dff8f' : '#ecf3ff'; g.fillText('rij: ' + t(rijQ), rx, 258);
-  g.fillStyle = kolQ === 0 ? '#5dff8f' : '#ecf3ff'; g.fillText('kolom: ' + t(kolQ), rx, 282);
+  g.textAlign = 'left'; kop('LADING BIJ', 372); kop('LANDEN', 388);
+  regel('rij: ' + t(rijQ), 416, rijQ === 0 ? '#5dff8f' : '#ecf3ff', 19);
+  regel('kolom: ' + t(kolQ), 442, kolQ === 0 ? '#5dff8f' : '#ecf3ff', 19);
 
 }
 
@@ -338,7 +351,16 @@ function lus(nu) {
   if (S) teken(dt); else { g.fillStyle = '#120a2e'; g.fillRect(0, 0, W, H); }
   requestAnimationFrame(lus);
 }
-function pas() { SH.pasAan(c, W, H, $('info'), $('bediening')); }
+/* Breed scherm (laptop, digibord): uitleg naast het veld in plaats van eronder, dan wordt het staande veld hoger. */
+const NEP_INFO = { offsetHeight: 1 };
+function pas() {
+  const de = document.documentElement, vw = de.clientWidth || innerWidth, vh = de.clientHeight || innerHeight, b = document.body;
+  const bedH = $('bediening').offsetHeight || 60, cw = (vh - bedH - 9) * W / H;
+  const naast = vh > 500 && !b.classList.contains('vol') && (vw - cw) / 2 >= 200;
+  b.classList.toggle('naast', naast);
+  SH.pasAan(c, W, H, naast ? NEP_INFO : $('info'), $('bediening'));
+  de.style.setProperty('--veldb', c.style.width || '0px');
+}
 addEventListener('resize', pas); addEventListener('load', pas); addEventListener('orientationchange', () => setTimeout(pas, 200));
 SH.draaiScherm();
 pas(); vulMenu(); toon('menu');
