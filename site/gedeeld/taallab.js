@@ -19,7 +19,7 @@ const bronLaadt = new Map();
 function laadBron(id, extra) {
   if (!bronLaadt.has(id)) {
     const laden = id === 'context'
-      ? import('../nederlands/taallabs/grammatica/context.mjs').then(m => ({ data: m.maakContext(taal), extra: null }))
+      ? import('../nederlands/taallabs/grammatica/context.js').then(m => ({ data: m.maakContext(taal), extra: null }))
       : Promise.all([import(new URL(`${id}.js`, location.href).href), extra ? import(new URL(`${id}.${extra}.js`, location.href).href) : null])
         .then(([d,e]) => ({ data: d.default, extra: e?.default || null }));
     bronLaadt.set(id,laden.catch(fout => { bronLaadt.delete(id); throw fout; }));
