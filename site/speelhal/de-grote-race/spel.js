@@ -61,7 +61,7 @@
   let aanraak = null, knopStuur = 0;
 
   /* Wanneer is er een eicel? Spelvorm "Wel zwanger worden": volgt uit de gekozen dag en de (toevallige) eisprong.
-     Een zaadcel leeft ongeveer 5 dagen, een eicel 12 tot 24 uur. Vruchtbare dagen: 5 dagen vóór de eisprong t/m de eisprongdag. */
+     Een zaadcel leeft ongeveer 5 dagen, een eicel 12 tot 24 uur. Vruchtbare dagen: 5 dagen vóór de eisprong t/m de dag erna (dan is de eicel er soms nog). */
   function bepaalEicel(st) {
     const kant = () => Math.random() < 0.5 ? 'PL' : 'PR';
     if (inst.vorm !== 'wel') {
@@ -73,6 +73,8 @@
     const delta = ep === null ? null : ep - dag;
     const cyclus = { dag, eisprong: ep, delta };
     if (delta === 0 || delta === 1) return { eicel: kant(), geenEisprong: false, wachtDagen: 0, cyclus, vruchtbaar: true };
+    // eisprong was gisteren: een eicel leeft 12 tot 24 uur, dus soms is hij er nog (hier: de helft van de keren)
+    if (delta === -1) { cyclus.gisteren = true; if (Math.random() < 0.5) return { eicel: kant(), geenEisprong: false, wachtDagen: 0, cyclus, vruchtbaar: true }; return { eicel: null, geenEisprong: true, wachtDagen: 0, cyclus, vruchtbaar: true }; }
     if (delta !== null && delta >= 2 && delta <= 5) return { eicel: null, geenEisprong: false, wachtDagen: delta, cyclus, vruchtbaar: true };
     return { eicel: null, geenEisprong: true, wachtDagen: 0, cyclus, vruchtbaar: false };
   }
@@ -875,6 +877,7 @@
   /* Tekst bij "geen eicel" in de spelvorm Wel zwanger worden. */
   function cyclusTekst(c) {
     if (c.eisprong === null) return 'Deze maand kwam er geen eisprong. Dat gebeurt soms. Zonder eicel geen bevruchting.';
+    if (c.delta === -1) return 'De eisprong was gisteren, op dag ' + c.eisprong + '. Een eicel leeft maar 12 tot 24 uur. Deze keer was hij net weg. Soms is hij er nog wel: dan kun je toch zwanger raken.';
     if (c.delta < 0) return 'De eisprong was al op dag ' + c.eisprong + '. Een eicel leeft maar 12 tot 24 uur. Toen de zaadcellen kwamen, was de eicel er niet meer.';
     if (c.delta > 5) return 'De eisprong kwam pas op dag ' + c.eisprong + '. Een zaadcel leeft ongeveer 5 dagen. Zo lang hielden de zaadcellen het niet vol.';
     return '';
@@ -942,7 +945,7 @@
     $('eindCyclus').hidden = !c;
     if (!c) return '';
     const box = $('eindBalk'); box.innerHTML = '';
-    const vVan = c.eisprong === null ? 0 : c.eisprong - 5, vTot = c.eisprong === null ? 0 : c.eisprong;
+    const vVan = c.eisprong === null ? 0 : c.eisprong - 5, vTot = c.eisprong === null ? 0 : c.eisprong + 1;   // de dag na de eisprong kan de eicel er nog zijn
     for (let d = 1; d <= 28; d++) {
       const li = document.createElement('li'); cyclusVakje(li, d); li.classList.remove('verwacht');
       const vrucht = d >= vVan && d <= vTot;
