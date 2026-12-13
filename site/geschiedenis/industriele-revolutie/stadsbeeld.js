@@ -1,5 +1,6 @@
 import {fmt} from '../lab.js';
 import {path,text,point} from '../tekenen.js';
+import {transports} from './model.js';
 
 const ink = '#263d4a';
 const colors = ['#8a4826','#146771'];
@@ -135,8 +136,9 @@ export function paintCity(ctx,city,settings) {
   ctx.fillStyle='#96c4cf';
   ctx.fillRect(0,384,780,54);
   path(ctx,[[0,385],[780,385]],{color:'#407b85',width:3});
-  const rail = settings.transport==='rail' && city.year>=1830;
-  const canal = settings.transport!=='road' && !rail;
+  // Het vervoer dat echt werkt, volgt uit de vrachtkosten van het model (spoor pas vanaf het spoorjaar van de stad).
+  const rail = city.shipping===transports.rail.cost;
+  const canal = city.shipping===transports.canal.cost && (city.year>1780 || settings.transport!=='road');
   const track = rail ? {name:'Spoor',y:375} : canal ? {name:'Kanaal',y:416} : {name:'Weg',y:374};
   if (rail) {
     path(ctx,[[0,371],[780,371]],{color:ink,width:2});

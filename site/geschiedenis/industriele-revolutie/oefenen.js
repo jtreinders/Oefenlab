@@ -6,8 +6,11 @@ const controlKeys = ['mechanisation','investment','housing','transport','law'];
 const inputs = obj => Object.fromEntries(controlKeys.map(key => [key,obj[key]]));
 export const at = (year,settings=presets.basis,view='city',graph='growth',base,compareLabel) =>
   ({...settings,year,view,graph,compareLabel,changes:[],
-    baseline:base ? simulate(base,year).slice(1).map(() => inputs(base)) : null});
+    baseline:base ? simulate(base,year).slice(1).map(() => inputs(base)) : null,
+    baselineStad:base ? (base.stad ?? 'brits') : undefined});
 const end = (settings,year) => simulate(settings,year).at(-1);
+// Enschede in Twente: zelfde instellingen als de Britse basis, maar zonder kanaal en met de Twentse ijkjaren (model.js).
+export const twente = {...presets.basis,name:'Enschede',transport:'road',stad:'twente'};
 const fmt = new Intl.NumberFormat('nl-NL').format;
 const opt = (text,mis) => [text,mis];
 const years = (from,to,step=5) => Array.from({length:(to-from)/step+1},(_,i) => from+i*step);
@@ -16,7 +19,8 @@ export const proef = {
   weinigWonen:{...presets.spoor,housing:12}, veelWonen:{...presets.spoor,housing:90},
   toezicht:{...presets.basis,law:'strict'}, spoor:{...presets.basis,transport:'rail'}, weg:{...presets.basis,transport:'road'},
   veelMachines:{...presets.basis,mechanisation:85}, weinigMachines:{...presets.basis,mechanisation:15},
-  veelFabrieken:{...presets.basis,investment:90}, weinigFabrieken:{...presets.basis,investment:10}
+  veelFabrieken:{...presets.basis,investment:90}, weinigFabrieken:{...presets.basis,investment:10},
+  twenteSpoor:{...twente,transport:'rail'}, twenteWet:{...twente,law:'strict'}
 };
 
 /** Een onderzoek: eerst voorspellen, dan het model laten lopen, dan verklaren. */
@@ -36,6 +40,14 @@ const F = end(proef.veelFabrieken,1870), f = end(proef.weinigFabrieken,1870);
 const S1825 = end(proef.spoor,1825), S1850 = end(proef.spoor,1850), B1850 = end(presets.basis,1850);
 const C1830 = end(presets.basis,1830);
 const stadsdeel = Math.round(C1830.population/(C1830.population+C1830.rural)*100);
+const E1840 = end(twente,1840), B1840 = end(presets.basis,1840), E1850 = end(twente,1850), E1900 = end(twente,1900);
+const ES1860 = end(proef.twenteSpoor,1860), ES1890 = end(proef.twenteSpoor,1890), ER1890 = end(twente,1890), ER1860 = end(twente,1860);
+const EW1880 = end(proef.twenteWet,1880), EZ1880 = end(twente,1880), EW1895 = end(proef.twenteWet,1895), EZ1895 = end(twente,1895);
+const E1870 = end(twente,1870), B1870 = end(presets.basis,1870);
+const B1850p = end(presets.basis,1850);
+const eks = {mannen:79,vrouwen:5,jongens:77,meisjes:73};
+const eksTotaal = eks.mannen+eks.vrouwen+eks.jongens+eks.meisjes;
+const eksJong = Math.round((eks.jongens+eks.meisjes)/eksTotaal*100);
 
 const lezen = [
   {title:'Van dorp naar fabrieksstad',setup:'Volg inwoners en fabrieksbanen tussen 1780 en 1850.',state:at(1850,presets.spoor,'chart'),
@@ -68,7 +80,23 @@ const lezen = [
         opt('Er zijn meer huizen dan nodig.','Tel de poppetjes bij een huis. Passen die er echt in?'),
         opt('Er werken geen kinderen in de fabrieken.','Kijk naar de kleine poppetjes bij de fabrieken.')],correct:0,
       hint:'Vergelijk met de stad met veel woningbouw. Hoeveel poppetjes staan er bij elk huis?',
-      why:`Bij weinig woningbouw is er een tekort voor ${W.overcrowding}% van de inwoners. Mensen wonen dan met te veel in één huis. Dat heet overbewoning.`}]}
+      why:`Bij weinig woningbouw is er een tekort voor ${W.overcrowding}% van de inwoners. Mensen wonen dan met te veel in één huis. Dat heet overbewoning.`}]},
+  {title:'Twee steden in 1840',setup:'Je ziet Enschede in Twente in 1840. Vergelijk met de Britse textielstad in hetzelfde jaar. Tel de fabrieken.',
+    state:at(1840,twente,'city'),alternate:{label:'Bekijk de Britse stad in 1840',state:at(1840,presets.basis,'city')},
+    steps:[{kind:'keuze',prompt:'Wat zie je als je de twee steden vergelijkt?',
+      answers:[opt('Enschede heeft nog maar een paar fabrieken. De Britse stad heeft er al veel.'),
+        opt('Enschede heeft meer fabrieken dan de Britse stad.','Tel de fabrieksgebouwen in beide beelden. Eén symbool staat voor ongeveer 3 fabrieken.'),
+        opt('Beide steden hebben evenveel fabrieken.','Kijk nog eens naar het tweede beeld. Daar staan veel meer fabrieken.')],correct:0,
+      hint:'Klik op de knop boven het beeld om naar de Britse stad te wisselen.',
+      why:`In 1840 heeft Enschede in het model ${E1840.factories} fabrieken en de Britse stad ${B1840.factories}. In Nederland begon de industrialisatie later. Veel Twentse wevers werkten nog thuis.`}]},
+  {title:'Een index lezen',setup:'Bekijk de productie van de Britse stad tot 1850. De grafiek gebruikt een index: 1780 = 100.',
+    state:at(1850,presets.basis,'chart','production'),
+    steps:[{kind:'keuze',prompt:`In 1850 is de productie-index ${fmt(B1850p.output)}. Wat betekent dat?`,
+      answers:[opt(`De stad maakt ongeveer ${fmt(Math.round(B1850p.output/100))} keer zoveel als in 1780.`),
+        opt(`Er staan ${fmt(B1850p.output)} fabrieken.`,`Een index telt geen fabrieken. Hij vergelijkt met 1780. In 1850 zijn er ${B1850p.factories} fabrieken.`),
+        opt(`De stad maakt ${fmt(B1850p.output)} ton textiel.`,'Een index heeft geen eenheid zoals ton. Hij zegt alleen hoeveel keer meer of minder dan in 1780.')],correct:0,
+      hint:'Index 100 hoort bij 1780. Hoeveel keer past 100 in het getal van 1850?',
+      why:`${fmt(B1850p.output)} : 100 ≈ ${fmt(Math.round(B1850p.output/100))}. Een index laat zien hoeveel keer zoveel het is als in het beginjaar.`}]}
 ];
 
 const onderzoeken = [
@@ -148,6 +176,17 @@ const tijd = [
         opt('Het model heeft een fout.','Het model doet dit expres. Het volgt de geschiedenis.')],correct:0,
       hint:'Zoek bij Historische ijkpunten wanneer de spoorlijn openging.',
       why:'Het model laat het spoor pas werken vanaf 1830. Tot dan rekent het met kanaalvaart.'}}),
+  onderzoek({title:'Spoor naar Enschede',setup:'De doorgetrokken lijn hoort bij Enschede als de stad voor spoor kiest. De stippellijn bij Enschede zonder spoor. Al het andere is gelijk.',
+    a:proef.twenteSpoor,b:twente,label:'zonder spoor',graph:'production',from:1840,to:1890,
+    predict:{prompt:'Voorspel: vanaf wanneer maakt Enschede met spoor meer productie dan zonder spoor?',
+      answers:['Pas na 1866','Al na 1830, net als in Groot-Brittannië','Nooit: spoor maakt niets uit'],correct:0,
+      result:`In 1860 is de productie in beide proeven ${fmt(ES1860.output)}. In 1890 is het ${fmt(ES1890.output)} met spoor en ${fmt(ER1890.output)} zonder spoor.`},
+    explain:{prompt:'Verklaar: waarom helpt spoor Enschede pas zo laat?',
+      answers:[opt('De spoorlijn naar Enschede ging pas in 1866 open.'),
+        opt('Treinen konden in Nederland niet rijden.','In Nederland reed al in 1839 een trein, tussen Amsterdam en Haarlem. Twente kreeg pas later spoor.'),
+        opt('Enschede had geen fabrieken.',`Enschede had wel fabrieken, in 1860 al ${ER1860.factories} in het model. Het spoor ontbrak.`)],correct:0,
+      hint:'Zoek bij Vrij proberen onder Historische ijkpunten het spoor naar Enschede.',
+      why:'De lijn Zutphen–Hengelo–Enschede opende in 1866. Kolen en katoen kwamen daarna goedkoper binnen. Ook dit hoort bij de late industrialisatie van Nederland.'}}),
   {title:'Hoeveel procent woont in de stad?',setup:`In 1830 telt het model ${fmt(C1830.population)} inwoners in de stad en ${fmt(C1830.rural)} op het platteland eromheen.`,
     state:at(1830,presets.basis,'city'),
     steps:[
@@ -215,7 +254,43 @@ const model = [
         opt('Niets: alle steden groeiden hetzelfde.','Steden verschilden in tijd en tempo. Nederland industrialiseerde later dan Groot-Brittannië.'),
         opt('Alleen het jaartal 1780 veranderen.','Ook andere aannames, zoals het spoor vanaf 1830, horen bij Groot-Brittannië.')],correct:0,
       hint:'Het model is gemaakt met Britse ijkpunten.',
-      why:'Een model geldt alleen als de aannames passen. In Nederland reed de eerste trein pas in 1839 en groeide de industrie vooral na 1850.'}]}
+      why:'Een model geldt alleen als de aannames passen. In Nederland reed de eerste trein pas in 1839 en groeide de industrie vooral na 1850.'}]},
+  onderzoek({title:'Een wet zonder controle',setup:'Je kijkt naar Enschede. De doorgetrokken lijnen horen bij een strenge wet tegen kinderarbeid. De stippellijnen bij weinig toezicht.',
+    a:proef.twenteWet,b:twente,label:'weinig toezicht',graph:'labour',from:1860,to:1900,
+    predict:{prompt:'Voorspel: wat gebeurt er na het Kinderwetje van 1874 met de kinderarbeid bij een strenge wet?',
+      answers:['Ze daalt eerst een beetje, en pas na 1890 sterk','Ze daalt meteen naar bijna nul','Er verandert niets'],correct:0,
+      result:`In 1880 werken er ${fmt(EW1880.children)} kinderen in fabrieken met de wet en ${fmt(EZ1880.children)} zonder. In 1895 is dat ${fmt(EW1895.children)} tegen ${fmt(EZ1895.children)}.`},
+    explain:{prompt:'Verklaar: waarom daalt de kinderarbeid pas na 1890 sterk?',
+      answers:[opt('Pas vanaf 1890 controleerde een arbeidsinspectie of fabrieken zich aan de wet hielden.'),
+        opt('Na 1890 waren er geen fabrieken meer.','Er zijn na 1890 juist meer fabrieken. Kijk naar wat er met het toezicht gebeurde.'),
+        opt('Het Kinderwetje gold pas vanaf 1890.','Het Kinderwetje gold al vanaf 1874. Maar niemand controleerde het.')],correct:0,
+      hint:'Een wet werkt beter als iemand controleert. Zoek bij Historische ijkpunten wat er in 1889 en 1890 gebeurde.',
+      why:'Het Kinderwetje had geen inspecteurs. Veel fabrieken bleven kinderen inzetten. De Arbeidswet van 1889 bracht in 1890 een arbeidsinspectie.'}}),
+  {title:'Kinderen in een Enschedese spinnerij',setup:'Lees de bron. Reken uit hoe groot het deel jonge arbeiders was.',state:at(1855,twente,'city'),
+    source:{text:`In 1854 werkten bij de Enschedese katoenspinnerij ${eks.mannen} mannen, ${eks.vrouwen} vrouwen, ${eks.jongens} jongens en ${eks.meisjes} meisjes.`,
+      cite:'Naar het Monumenten Inventarisatie Project (MIP) Overijssel, beschrijving Enschede.'},
+    steps:[
+      {kind:'getal',hulp:true,prompt:'Stap 1. Hoeveel mensen werkten er in totaal?',unit:'mensen',answer:eksTotaal,
+        typical:[[eks.jongens+eks.meisjes,'Dit zijn alleen de jongens en meisjes. Tel ook de mannen en vrouwen mee.']],
+        hint:'Tel de vier getallen bij elkaar op.',mis:'Tel mannen, vrouwen, jongens en meisjes bij elkaar op.',why:`${eks.mannen} + ${eks.vrouwen} + ${eks.jongens} + ${eks.meisjes} = ${eksTotaal}.`},
+      {kind:'getal',prompt:'Hoeveel procent van alle arbeiders waren jongens en meisjes? Rond af op een heel getal.',unit:'%',answer:eksJong,tol:1,
+        typical:[[Math.round(eks.jongens/eksTotaal*100),'Je telde alleen de jongens. Tel de meisjes erbij.'],
+          [Math.round((eks.jongens+eks.meisjes)/(eks.mannen+eks.vrouwen)*100),'Je deelde door de volwassenen. Deel door het totaal.']],
+        hint:`Deel ${eks.jongens+eks.meisjes} door ${eksTotaal}. Vermenigvuldig met 100.`,mis:'Deel het aantal jongens en meisjes door het totaal en vermenigvuldig met 100.',
+        why:`${eks.jongens+eks.meisjes} : ${eksTotaal} × 100 ≈ ${eksJong}%. Bijna twee op de drie arbeiders waren jong.`}],
+    extra:[{kind:'keuze',prompt:'Kun je met deze bron zeggen hoeveel kinderen jonger dan twaalf waren?',
+      answers:[opt('Nee. De bron noemt jongens en meisjes, maar geen leeftijden.'),
+        opt('Ja, alle jongens en meisjes waren jonger dan twaalf.','De bron geeft geen leeftijden. Ook tieners heetten jongens en meisjes.'),
+        opt('Ja, want het Kinderwetje gold al in 1854.','Het Kinderwetje kwam pas in 1874.')],correct:0,
+      hint:'Staat er ergens een leeftijd in de bron?',
+      why:'Een telling per groep is nuttig, maar je weet de leeftijden niet. Daarom rekent het model voorzichtig met 30% kinderen.'}]},
+  {title:'Wat zit er niet in het model?',setup:'Het model verklaart kinderarbeid met fabrieksbanen, woningnood en toezicht.',state:at(1850,presets.basis,'chart','labour'),
+    steps:[{kind:'keuze',prompt:'Welke oorzaak van kinderarbeid zit níet in dit model?',
+      answers:[opt('Hoge voedselprijzen of ziekte in het gezin.'),
+        opt('Woningnood en hoge huur.','Die zit er wel in: bij een woningtekort werken er in het model meer kinderen.'),
+        opt('Toezicht op de wet.','Dat zit er wel in: kies bij Vrij proberen een fabriekswet met toezicht.')],correct:0,
+      hint:'Lees bij Voor de docent of in de Uitleg welke aannames het model maakt.',
+      why:'Het model laat voedselprijzen, ziekte en huishoudgrootte weg. Een echte historicus zoekt daarvoor andere bronnen, zoals verslagen van artsen of armenzorg.'}]}
 ];
 
 export const levels = [
@@ -250,5 +325,9 @@ export const lessons = [
   {short:'Transport',title:'Kanaal en spoor',text:'Fabrieken hadden kolen en katoen nodig, en moesten hun producten verkopen. Eerst ging dat over kanalen. In 1830 opende de spoorlijn Liverpool–Manchester. Vervoer werd goedkoper en sneller.',
     look:'De doorgetrokken lijn toont een stad met spoor, de stippellijn met weg en wagen. Met spoor groeit de productie sneller.',
     term:['Spoorlijn','een weg met rails waarover treinen met een stoomlocomotief rijden.'],state:at(1870,proef.spoor,'chart','production',proef.weg,'weg en wagen'),
-    advanced:'In Nederland reed de eerste trein in 1839 (Amsterdam–Haarlem). De industrie groeide hier vooral na 1850, bijvoorbeeld in Twente en Tilburg.'}
+    advanced:'In Nederland reed de eerste trein in 1839 (Amsterdam–Haarlem). De industrie groeide hier vooral na 1850, bijvoorbeeld in Twente en Tilburg.'},
+  {short:'Twente',title:'Nederland komt later: Enschede',text:'In Twente werkten lang veel wevers thuis. Dat heet <strong>huisnijverheid</strong>. De eerste stoomspinnerij kwam in 1830. Fabrieken groeiden vooral na 1850. Spoor kwam in 1866. Het Kinderwetje van 1874 had geen controleurs; pas vanaf 1890 was er een arbeidsinspectie.',
+    look:`De doorgetrokken lijnen horen bij Enschede, de stippellijnen bij de Britse stad. In 1870 heeft Enschede ${fmt(E1870.jobs)} fabrieksbanen, de Britse stad ${fmt(B1870.jobs)}.`,
+    term:['Huisnijverheid','werk dat mensen thuis doen, zoals weven aan een eigen weefgetouw.'],state:at(1870,twente,'chart','growth',presets.basis,'Britse stad'),
+    advanced:'Kies bij Vrij proberen de stad Enschede. Bewaar een proef met de Britse stad en vergelijk.'}
 ];

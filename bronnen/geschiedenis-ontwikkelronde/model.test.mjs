@@ -352,3 +352,98 @@ test('Industriële revolutie: elke voorspelling klopt met de uitkomst van het mo
   assert.ok(end(proef.weinigWonen).children > end(proef.veelWonen).children);
   assert.equal(simulate(proef.spoor,1825).at(-1).output,simulate(presets.basis,1825).at(-1).output);
 });
+
+/* ---------- Ronde 3: besluiten JT (Maastricht, ondergrond Handelsroutes, niveaus, Twente, citaten) ---------- */
+import {knooppunten} from '../../site/geschiedenis/handelslab/routes.mjs';
+import {steden,activeTransport,enforcementIn,transports} from '../../site/geschiedenis/industriele-revolutie/model.mjs';
+
+test('Elk oefenniveau heeft minstens 6 vragen',() => {
+  for (const [name,lab] of Object.entries(labs)) {
+    for (const level of lab.levels) assert.ok(level.tasks.length >= 6,`${name} · ${level.id}: ${level.tasks.length}`);
+  }
+});
+
+test('Maastricht 1648 heeft een eigen vlak voor gedeeld bestuur',() => {
+  const regio = snapshots.find(({year}) => year === 1648).regions;
+  const gedeeld = regio.filter(([,,shade]) => shade === 'gedeeld');
+  assert.equal(gedeeld.length,1);
+  assert.deepEqual(gebiedenBij(1648,[5.69,50.85]),['Maastricht (gedeeld bestuur)']);
+  assert.deepEqual(gebiedenBij(1648,[5.57,50.63]),['Prinsbisdom Luik']);
+  for (const jaar of [1000,1815,1923,1993]) assert.ok(!grenzen[jaar].some(([,,shade]) => shade === 'gedeeld'),`${jaar}`);
+});
+
+// Zeeroutes blijven op zee. Gecontroleerd op het fijnste detailniveau dat het punt bevat, met de historische kust
+// van het netwerk. Uitzondering: het Suezkanaal en de laatste kilometers naar een haven aan een rivier.
+const {lagen} = await import('../../site/geschiedenis/tijdreislab/ondergrond.mjs');
+const inVlak = (punt,vlak) => vlak.filter(ring => binnen(punt,ring)).length%2 === 1;
+function opLand(punt,jaar) {
+  const laag = lagen.find(({bereik:[w,s,e,n]}) => punt[0]>w && punt[0]<e && punt[1]>s && punt[1]<n);
+  return laag.land.some(vlak => inVlak(punt,vlak)) && !waterIn(jaar,laag).some(vlak => inVlak(punt,vlak));
+}
+// Straal in graden rond een haven waarbinnen de lijn over een rivier of een grove kust (1:110m) mag lopen.
+const haven = {'-0.12,51.5':0.8,'10.69,53.87':0.3,'-55.2,5.83':0.35,'3.61,51.5':0.2,'4.9,52.37':0.25,'129.9,-4.5':0.2,
+  '18.4,-34':0.3,'18.65,54.35':0.1,'5.9,52.56':0.15,'106.82,-6.12':0.25,'-1.35,5.08':0.25};
+const suezkanaal = ([x,y]) => x>32.2 && x<32.65 && y>29.9 && y<31.35;
+
+test('Zeeroutes van Handelsroutes lopen niet over land',() => {
+  for (const route of routes.filter(({id}) => id !== 'zijde')) {
+    assert.ok(Number.isInteger(route.year),route.id);
+    for (const leg of route.legs) {
+      const p = leg.points;
+      for (let i = 0; i < p.length-1; i++) {
+        const stappen = Math.ceil(Math.hypot(p[i+1][0]-p[i][0],p[i+1][1]-p[i][1])/0.02);
+        for (let k = 0; k <= stappen; k++) {
+          const punt = [p[i][0]+(p[i+1][0]-p[i][0])*k/stappen,p[i][1]+(p[i+1][1]-p[i][1])*k/stappen];
+          if (suezkanaal(punt) || [p[0],p.at(-1)].some(q => Math.hypot(punt[0]-q[0],punt[1]-q[1]) < (haven[q.join()] ?? 0.15))) continue;
+          assert.ok(!opLand(punt,route.year),`${leg.label}: punt ${punt.map(v => v.toFixed(2))} ligt op land`);
+        }
+      }
+    }
+  }
+});
+
+test('Hanze: om Hel en Bornholm heen, Kampen via de Zuiderzee, Gdańsk heeft een naam',() => {
+  const hanze = routes.find(({id}) => id === 'hanze');
+  const [kampen,oostzee] = hanze.legs;
+  // De punt van Hel ligt bij 18,80° OL; de route komt van oostelijker binnen in de Zatoka Gdańska.
+  assert.ok(oostzee.points.some(([x,y]) => x > 18.8 && y > 54.55),'route rond de punt van Hel');
+  assert.ok(kampen.points.some(([x,y]) => x < 5.2 && y > 53.2),'Kampen via het Vlie');
+  const namen = knooppunten(hanze.legs,kampen);
+  assert.deepEqual(namen.map(({name}) => name),['Kampen','Lübeck','Gdańsk']);
+  assert.deepEqual(namen.filter(({focus}) => focus).map(({name}) => name),['Kampen','Lübeck']);
+});
+
+test('Twente: late industrialisatie, spoor vanaf 1866 en een wet zonder inspectie',() => {
+  const twente = {...presets.basis,transport:'road',stad:'twente'};
+  const end = (settings,year) => simulate(settings,year).at(-1);
+  // Afgesteld op 11.750 inwoners in 1850 (MIP Enschede, huidige gemeentegrenzen).
+  assert.ok(Math.abs(end(twente,1850).population-11750) < 600,`${end(twente,1850).population}`);
+  assert.equal(simulate(twente,1825).at(-1).factories,0,'geen fabrieken voor de eerste stoomspinnerij (1830)');
+  assert.ok(end(twente,1840).factories*4 < end(presets.basis,1840).factories,'veel later dan de Britse stad');
+  const spoor = {...twente,transport:'rail'};
+  assert.equal(activeTransport(spoor,1865),transports.road);
+  assert.equal(activeTransport(spoor,1870),transports.rail);
+  assert.deepEqual(end(spoor,1865),end(twente,1865));
+  assert.ok(end(spoor,1890).output > end(twente,1890).output);
+  const wet = {...twente,law:'strict'};
+  assert.equal(enforcementIn(wet,1870),0);
+  assert.equal(enforcementIn(wet,1880),steden.twente.lawCap);
+  assert.equal(enforcementIn(wet,1890),.9);
+  const kinderen = (settings,year) => end(settings,year).children;
+  assert.ok(kinderen(wet,1880) < kinderen(twente,1880) && kinderen(wet,1880) > kinderen(twente,1880)/2,'Kinderwetje: beperkt effect');
+  assert.ok(kinderen(wet,1895) < kinderen(twente,1895)/5,'arbeidsinspectie: sterk effect');
+  // De Britse stad is niet veranderd.
+  assert.deepEqual(simulate(presets.basis,1900),simulate({...presets.basis,stad:'brits'},1900));
+  assert.equal(enforcementIn({...presets.basis,law:'strict'},1835),.9);
+});
+
+test('Citaten van Coen en Equiano: hoogstens één zin, met exacte vindplaats',() => {
+  const tasks = handel.levels.flatMap(level => level.tasks).filter(task => task.source?.quote);
+  assert.equal(tasks.length,2);
+  for (const {source:{quote}} of tasks) {
+    assert.ok(quote.text.replace(/^…\s*/,'').split(/[.!?](\s|$)/).filter(part => part && part.trim()).length === 1,quote.text);
+    assert.match(quote.cite,/\d{4}/);
+  }
+  assert.match(tasks.find(t => /Coen/.test(t.setup)).source.quote.cite,/27 december 1614.*deel I.*p\. 98/);
+  assert.match(tasks.find(t => /Equiano/.test(t.setup)).source.quote.cite,/1789.*hoofdstuk 2/);
+});
