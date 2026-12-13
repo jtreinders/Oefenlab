@@ -128,7 +128,7 @@ window.SF_DATA = (function () {
       routes: {
         magneet: { p: ['aan de magneet: ijzer', 'blijft liggen: zand'], kl: ['#5a606c', '#e0b25e'] } },
       tip: 'IJzer is magnetisch: gebruik de magneet!',
-      fout: { filter: 'Er zit geen vloeistof in. Ijzer en zand blijven allebei op het filter.',
+      fout: { filter: 'Er zit geen vloeistof in. IJzer en zand blijven allebei op het filter.',
               bezink: 'Er zit geen vloeistof in: er valt niets af te schenken.',
               indamp: 'Er zit geen water in om te verdampen.',
               destil: 'Er zit geen vloeistof in om te destilleren.' } },
@@ -199,8 +199,8 @@ window.SF_DATA = (function () {
         filter: { p: ['residu: ijzer + zand', 'filtraat: water'], kl: ['#8a7a5a', WATER], terug: 'ijzerzand',
                   noot: 'Het water is eruit. IJzer en zand gaan droog terug op de band.' } },
       tip: 'Haal het ijzer eruit met de magneet, of filtreer eerst het water eraf.',
-      fout: { indamp: 'Ijzer en zand zijn niet opgelost. Filtreer ze eruit of gebruik de magneet.',
-              destil: 'Ijzer en zand zijn niet opgelost. Destilleren is veel te veel werk.' } },
+      fout: { indamp: 'IJzer en zand zijn niet opgelost. Filtreer ze eruit of gebruik de magneet.',
+              destil: 'IJzer en zand zijn niet opgelost. Destilleren is veel te veel werk.' } },
 
     oliezandwater: { naam: 'Olie, water en zand', soort: 'twee lagen + korrels', teken: { lagen: ['#f2c94c', WATER], a: 0.75, korrels: '#e0b25e' },
       routes: {
