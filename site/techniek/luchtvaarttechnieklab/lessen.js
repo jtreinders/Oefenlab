@@ -17,6 +17,7 @@ const wingParts = [['Neuslijst','De afgeronde voorkant verdeelt de aankomende st
 export const modules = [
   {
     id:'vleugelprofielen',code:'L1',title:'Vleugelprofielen en liftkracht',
+    bijschrift:'De lijnen met stippen tonen hoe de lucht langs de vleugel stroomt.',
     summary:'Verander profiel en invalshoek. Kijk hoe de vleugel de lucht afbuigt en wanneer de stroming loslaat.',
     model:m.aero,inputs:[c('profile','Profiel','Gewelfd','Symmetrisch','Dun gewelfd'),r('alpha','Invalshoek',-20,32,1,7,'°'),r('speed','Luchtsnelheid',0,120,1,44,'m/s'),r('rho','Luchtdichtheid',.45,1.35,.025,1.225,'kg/m³'),r('area','Vleugeloppervlak',8,95,1,32,'m²')],
     metrics:wingMetrics,graphs:wingGraphs,parts:wingParts,
@@ -59,6 +60,7 @@ export const modules = [
   },
   {
     id:'flaps-slats-spoilers',code:'L4',title:'Flaps, slats en spoilers',
+    bijschrift:'De lijnen met stippen tonen hoe de lucht langs de vleugel stroomt.',
     summary:'Bouw een start- of landingsconfiguratie en lees de wijziging in lift, weerstand en overtrekgrens.',
     model:p=>m.aero({...p,profile:'Gewelfd',area:46,rho:1.225}),
     inputs:[r('alpha','Invalshoek',-18,32,1,8,'°'),r('speed','Luchtsnelheid',0,88,1,46,'m/s'),r('flap','Flapuitslag',0,40,1,18,'°'),r('slat','Slatstand',0,25,1,12,'°'),r('spoiler','Spoileruitslag',0,60,1,0,'°')],
@@ -92,6 +94,7 @@ export const modules = [
   },
   {
     id:'propellervliegtuigen',code:'L6',title:'Propellervliegtuigen',
+    bijschrift:'De lijnen met stippen tonen hoe de lucht langs de propeller stroomt.',
     summary:'Stem bladhoek op snelheid af. Vergelijk de aandrijving door een zuigermotor, turboprop en straalreferentie.',
     model:m.propeller,
     inputs:[c('type','Motortype','Zuigermotor','Turboprop'),r('rpm','Toerental propeller',0,2600,50,1750,'omw/min'),r('blade','Bladhoek op 72% straal',5,46,1,29,'°'),r('diameter','Diameter',1.6,4.2,.1,2.7,'m'),r('speed','Vliegsnelheid',0,145,1,48,'m/s'),r('throttle','Vermogensvraag',0,100,5,75,'%'),r('height','Hoogte',0,10000,250,1000,'m')],

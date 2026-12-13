@@ -66,15 +66,18 @@ with sync_playwright() as pw:
             expect(page.locator("#plot-note")).not_to_be_empty()
             page.get_by_text("Meetgrafiek", exact=True).click()
             page.get_by_role("tab", name="Uitleg").click()
-            expect(page.get_by_text("Stap 1 van 3")).to_be_visible()
+            expect(page.get_by_text("Stap 1 van", exact=False)).to_be_visible()
             page.get_by_role("button", name="Volgende →").click()
-            expect(page.get_by_text("Stap 2 van 3")).to_be_visible()
+            expect(page.get_by_text("Stap 2 van", exact=False)).to_be_visible()
             page.get_by_role("tab", name="Oefenen").click()
-            page.get_by_role("button", name="Start vmbo").click()
-            expect(page.get_by_role("heading", name="Vraag 1 van 6")).to_be_visible()
-            page.get_by_role("radio").first.check()
-            page.get_by_role("button", name="Controleer").click()
-            expect(page.locator("#feedback")).not_to_be_empty()
+            page.locator(".path [data-start]").first.click()
+            expect(page.locator("#stage")).to_be_visible()
+            kaart = page.locator(".oef-actief")
+            if kaart.locator(".choice:not(:disabled)").count():
+                kaart.locator(".choice:not(:disabled)").first.click()
+            else:
+                kaart.get_by_role("button", name="Controleer", exact=True).click()
+            assert page.locator("#work .fb:not(:empty)").count()
             page.get_by_role("tab", name="Vrij proberen").click()
             if module == "luchtrem":
                 page.select_option("#param-mode", "1")
@@ -115,30 +118,28 @@ with sync_playwright() as pw:
     if args.screenshots:
         page.screenshot(path=args.screenshots / "desktop-derailleur.png", full_page=True, scale="css")
 
+    # Oefenen op het model (uitgebreid getest in bronnen/tests/techniek-werkbank-oefenen-browser.py):
+    # een hele ronde met steeds het eerste antwoord, daarna blijft de voortgang na herladen staan.
     page.get_by_role("tab", name="Oefenen").click()
-    page.get_by_role("button", name="Start hbo").click()
-    for index in range(6):
-        answer = page.evaluate("""async index => {
-          const [{question}, {modules}] = await Promise.all([
-            import('./werkbank.mjs'), import('./proeven.mjs')
-          ]);
-          return question(modules[0], 'hbo', index);
-        }""", index)
-        if "options" in answer:
-            page.get_by_role("radio").nth(answer["correct"]).check()
+    page.locator(".path [data-start]").first.click()
+    expect(page.locator("#stage")).to_be_visible()
+    for _ in range(80):
+        if page.locator(".sumgrid").count():
+            break
+        if page.locator("#oef-volgende").count():
+            page.locator("#oef-volgende").click()
+            continue
+        kaart = page.locator(".oef-actief")
+        if kaart.locator(".choice:not(:disabled)").count():
+            kaart.locator(".choice:not(:disabled)").first.click()
+        elif kaart.locator("input:not([type=range])").count():
+            kaart.locator("input").fill("1")
+            kaart.get_by_role("button", name="Controleer", exact=True).click()
         else:
-            page.locator("#number-answer").fill(str(answer["value"]).replace(".", ","))
-        if index == 1:
-            draft = page.locator("#number-answer").input_value()
-            page.get_by_role("tab", name="Vrij proberen").click()
-            page.get_by_role("tab", name="Oefenen").click()
-            expect(page.locator("#number-answer")).to_have_value(draft)
-        page.get_by_role("button", name="Controleer").click()
-        expect(page.locator("#feedback")).to_contain_text("Goed!")
-        page.get_by_role("button", name="Bekijk je resultaat" if index == 5 else "Volgende vraag →").click()
-    expect(page.get_by_text("6 van de 6 vragen meteen goed.", exact=False)).to_be_visible()
+            kaart.get_by_role("button", name="Controleer", exact=True).click()
+    expect(page.locator(".reslist li")).to_have_count(6)
     page.reload()
-    expect(page.get_by_text("✓ Eerder beheerst")).to_be_visible()
+    expect(page.locator("#work .path")).to_contain_text("beste:")
     assert not errors, errors
     assert not network, network
 
@@ -154,11 +155,13 @@ with sync_playwright() as pw:
             assert stage.bounding_box()["y"] < phone.locator("#work").bounding_box()["y"]
             phone.get_by_role("button", name="Stap +0,1 s").tap()
             phone.get_by_role("tab", name="Uitleg").tap()
-            expect(phone.get_by_text("Stap 1 van 3")).to_be_visible()
+            expect(phone.get_by_text("Stap 1 van", exact=False)).to_be_visible()
             fit(phone)
             phone.get_by_role("tab", name="Oefenen").tap()
-            phone.get_by_role("button", name="Start hbo").tap()
-            expect(phone.get_by_role("heading", name="Vraag 1 van 6")).to_be_visible()
+            phone.locator(".path [data-start]").first.tap()
+            expect(phone.locator(".qhead")).to_contain_text("vraag 1 van 6")
+            phone.evaluate("scrollTo(0, 0)")
+            assert stage.bounding_box()["y"] < phone.locator(".oef-card").bounding_box()["y"], "beeld niet boven de vraag"
             fit(phone)
         if args.screenshots and size["width"] == 390:
             go(phone, "spoorwegtechnieklab", "#luchtrem/vrij")

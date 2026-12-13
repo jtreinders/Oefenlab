@@ -16,6 +16,8 @@ export const modules = [
     metrics:[k('draft','Diepgang','m',2),k('displaced','Waterverplaatsing','m³',0),k('lift','Opwaartse kracht','MN',2),k('weight','Gewicht','MN',2),k('margin','Massamarge tot dek','t',0)],
     graphs:[g('Lading','t',0,22000,'cargo',l('Zoet water','m',p=>m.flotation({...p,rho:1000}).draft),l('Zout water','m',p=>m.flotation({...p,rho:1025}).draft))],
     presets:[['Zoet water',{rho:1000}],['Zout water',{rho:1025}],['Romp overbelast',{volume:14000,cargo:13000}]],
+    // De romp zakt mee met de diepgang; de punten bewegen mee (zelfde verschuiving als flotation() in beeld.js).
+    partPositions:(p,r)=>{const shift=235-171-82*(1-r.draft/r.height);return [[470,235],[350,202+shift],[300,Math.round((235+254+shift)/2)+3]];},
     parts:[['Waterlijn','Op deze hoogte kruist het wateroppervlak de romp.',392,214],['Laadruim','Extra lading verhoogt het gewicht. De waterlijn komt hoger op de romp te liggen.',310,145],['Onderwaterschip','Het volume onder water bepaalt de opwaartse kracht.',420,259]],
     steps:[['Drijvend evenwicht','Bij evenwicht zijn opwaartse kracht en gewicht even groot.',{rho:1000,cargo:5000}],['Zout water','Elke kubieke meter zout water heeft meer massa. Voor hetzelfde schip is minder volume onder water nodig.',{rho:1025,cargo:5000}],['Dekrand bereikt','Als de volledige modelromp onder water zou zitten, kan de opwaartse kracht niet verder groeien.',{volume:14000,cargo:13000}]],
     research:['Houd alle massa’s gelijk. Meet het verschil in diepgang tussen zoet en zout water.','Bereken V = m/ρ voor twee ladingen. Vergelijk met de meetkaart.','Verklein het rompvolume tot de massamarge nul kruist. Verklaar het plateau in de grafiek.'],
@@ -29,6 +31,10 @@ export const modules = [
     metrics:[k('kg','Zwaartepunthoogte KG','m',2),k('kb','Drukkingspunthoogte KB','m',2),k('km','Metacentrumhoogte KM','m',2),k('fsc','Vrije-vloeistofcorrectie','m',2),k('gm','Effectieve GM','m',2),k('gz','Oprichtende arm GZ','m',2),k('moment','Tegenmoment bij positieve helling','MN·m',2)],
     graphs:[g('Helling','°',-30,30,'heel',l('Oprichtende arm','m',p=>m.stability(p).gz)),g('Helling','°',-30,30,'heel',l('Oprichtend moment','MN·m',p=>m.stability(p).moment))],
     presets:[['Lege tank',{fill:0}],['Brede slappe tank',{fill:50}],['Lading verschuift',{offset:3.5,heel:8,height:12}]],
+    // G, B en M liggen waar stability() in beeld.js ze tekent, inclusief de helling.
+    partPositions:(p,r)=>{const a=p.heel*Math.PI/180,rot=(x,y)=>[320+(x-320)*Math.cos(a)-(y-205)*Math.sin(a),205+(x-320)*Math.sin(a)+(y-205)*Math.cos(a)];
+      const zy=283-r.kg*12,my=283-r.km*12,by=283-r.kb*12,bx=320+(by-my)*Math.tan(a);
+      return [rot(320+r.shift*25,zy),rot(bx,by),rot(320,my),rot(395,248)].map(([x,y])=>[Math.round(x),Math.round(y)]);},
     parts:[['Zwaartepunt G','Hier grijpt het gewicht aan. Hoge lading verhoogt G.',310,138],['Drukkingspunt B','Het midden van het verdrongen volume verschuift bij helling.',345,242],['Metacentrum M','Bij kleine helling snijdt de nieuwe werklijn van de opwaartse kracht de oorspronkelijke middenlijn in M.',330,104],['Vrije vloeistof','Een horizontaal wateroppervlak verschuift binnen de tank naar de lage zijde.',380,249]],
     steps:[['Oprichtende arm','De werklijnen van gewicht en opwaartse kracht liggen bij helling uit elkaar.',{heel:14,fill:0,offset:0}],['Vrij vloeistofoppervlak','Water schuift naar de lage zijde. Daardoor daalt de effectieve GM.',{heel:14,fill:50,offset:0}],['Verschuivende lading','De lading verplaatst G zijwaarts en veroorzaakt al bij nul graden een moment.',{heel:0,fill:50,offset:3}]],
     research:['Vergelijk hoge en lage lading bij gelijke massa en helling.','Vergelijk een lege, halfvolle en volle tank. Welke termen in GM veranderen?','Zoek met verschoven lading de nuldoorgang van GZ. Interpreteer die als evenwichtsstand binnen dit model.'],
@@ -51,6 +57,7 @@ export const modules = [
   },
   {
     id:'scheepsschroef',code:'S4',title:'Scheepsschroeven',
+    bijschrift:'De lijnen met stippen tonen hoe het water langs de schroef stroomt.',
     summary:'Bekijk het draaiende blad en verander de spoed. Meet stuwkracht, koppel en vermogen.',
     model:m.screw, inputs:[c('pitchMode','Schroeftype','Verstelbare spoed','Vaste spoed'),c('direction','Gevraagde vaarrichting','Vooruit','Achteruit'),r('pitch','Bladhoek bij verstelbare spoed',0,40,1,24,'°'),r('rpm','Toerental',0,170,5,105,'omw/min'),r('diameter','Diameter',2,7,.1,4.7,'m'),r('speed','Vaarsnelheid',0,12,.2,4.4,'m/s')],
     metrics:[k('thrust','Stuwkracht','kN'),k('torque','Koppelgrootte','kN·m'),k('power','Asvermogen','kW'),k('efficiency','Voortstuwingsrendement','%'),k('pitch','Effectieve bladhoek','°'),k('rotation','Getekend toerental','omw/min'),k('j','Voortgangsgetal J','',2)],
