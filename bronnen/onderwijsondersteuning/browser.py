@@ -22,7 +22,7 @@ def proef(browser, basis, uitvoer):
     def open_route(p, route):
         p.goto(basis + route)
         expect(p.locator('h1')).to_be_visible()
-        assert p.evaluate('document.documentElement.scrollWidth <= innerWidth'), route
+        assert p.evaluate('document.documentElement.scrollWidth') <= p.viewport_size['width'], route
     def foto(p, naam):
         p.screenshot(path=str(uitvoer / (naam + '.png')), animations='disabled')
     def download(p, knop):
@@ -71,7 +71,7 @@ def proef(browser, basis, uitvoer):
     expect(kaart.locator('.tb-model')).to_be_visible()
     kaart.locator('.tb-opdracht').scroll_into_view_if_needed()
     foto(page, '02-tekstenbank-390')
-    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+    assert page.evaluate('document.documentElement.scrollWidth') <= page.viewport_size['width']
 
     open_route(page, '/leren/planner/?lab=stoffenlab')
     expect(page.get_by_label('Oefenen in een Oefenlab')).to_have_value('stoffenlab')
@@ -128,7 +128,7 @@ def proef(browser, basis, uitvoer):
     page.locator('#bronbank').select_option('nederlands-lezen')
     page.get_by_role('button', name='Neem vragen over').tap()
     expect(page.locator('#status')).to_contain_text('toegevoegd')
-    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+    assert page.evaluate('document.documentElement.scrollWidth') <= page.viewport_size['width']
 
     open_route(p, '/presentatielab/#leerstrategieen')
     p.get_by_text('Presentatie exporteren', exact=True).click()
