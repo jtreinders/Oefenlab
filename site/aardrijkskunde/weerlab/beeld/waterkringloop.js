@@ -5,7 +5,8 @@ const el = (tag,attrs={},text='') => {const e=document.createElementNS(NS,tag);f
 // Routes zijn beeldcoördinaten, geen berekende waterbalans.
 export function routes(res) {
   const wolk=res.punten.find(p=>p.c>0||p.regen>0);
-  const regen=res.punten.find(p=>p.regen>0);
+  const regenpunten=res.punten.filter(p=>p.regen>0);
+  const regen=regenpunten.filter((p,i)=>i===0||i%Math.max(1,Math.ceil(regenpunten.length/4))===0);
   const x=p=>modelPunt(p).x,y=p=>modelPunt(p).y;
   const rivier=rivierRoute(res.invoer.berghoogte);
   const water=rivier[Math.floor(rivier.length*.72)].beeld;
@@ -14,7 +15,7 @@ export function routes(res) {
     verdamping:['M 170 740 C 150 650 190 580 190 515',`M ${water.x} ${water.y} C ${water.x-15} ${water.y-45} ${water.x+10} ${water.y-90} ${water.x+10} ${water.y-125}`],
     // Lokale vorming in de wolk; geen opstijgende luchtpijl vanaf het water.
     condensatie:wolk?[`M ${x(wolk)-85} ${y(wolk)-80} Q ${x(wolk)-40} ${y(wolk)-105} ${x(wolk)+5} ${y(wolk)-80}`]:[],
-    neerslag:regen?[`M ${x(regen)+25} ${y(regen)-95} L ${x(regen)+25} ${y(regen)-5}`]:[],
+    neerslag:regen.map(p=>`M ${x(p)+25} ${y(p)-95} L ${x(p)+25} ${y(p)-5}`),
     afstroming:res.invoer.berghoogte>0?[rivierPad]:[],
     infiltratie:['M 1150 800 L 1150 846','M 690 800 L 690 846'],
     grondwater:['M 1100 866 Q 760 863 400 870 L 290 870'],
@@ -25,7 +26,8 @@ export function tekenKringloop(svg,res,keuzes) {
   const bestaand=svg.querySelector('[data-kringloop]');
   const prefix=svg.id==='scene'?'a3-scene':'a3-schema';
   const g=el('g',{'data-kringloop':'', 'aria-hidden':'true'}),defs=el('defs');
-  for(const [id,kleur] of [['water','#176080'],['plant','#276040']]) {
+  const kleuren={water:'#176080',plant:'#276040',lucht:'#813c75',bodem:'#76521c'};
+  for(const [id,kleur] of Object.entries(kleuren)) {
     const m=el('marker',{id:`${prefix}-${id}`,viewBox:'0 0 10 10',refX:8,refY:5,markerWidth:6,markerHeight:6,orient:'auto-start-reverse'});
     m.append(el('path',{d:'M 0 0 L 10 5 L 0 10 Z',fill:kleur}));defs.append(m);
   }
@@ -34,10 +36,10 @@ export function tekenKringloop(svg,res,keuzes) {
   const plekken={verdamping:[70,410],afstroming:[300,600],infiltratie:[910,715],grondwater:[690,838],transpiratie:[1110,480]};
   for(const p of PROCESSEN) {
     const groep=el('g',{'data-proces':p.id,visibility:keuzes[p.id].pijl?'visible':'hidden'});
-    const groen=p.id==='transpiratie';
+    const type=p.id==='transpiratie'?'plant':['verdamping','condensatie'].includes(p.id)?'lucht':['infiltratie','grondwater'].includes(p.id)?'bodem':'water';
     for(const d of paden[p.id]) {
       groep.append(el('path',{d,fill:'none',stroke:'#fff','stroke-width':12,opacity:.85}));
-      groep.append(el('path',{d,fill:'none',stroke:groen?'#276040':'#176080','stroke-width':6,'marker-end':`url(#${prefix}-${groen?'plant':'water'})`,class:'wl-waterpijl','stroke-dasharray':'12 6'}));
+      groep.append(el('path',{d,fill:'none',stroke:kleuren[type],'stroke-width':6,'marker-end':`url(#${prefix}-${type})`,class:'wl-waterpijl','stroke-dasharray':'12 6'}));
     }
     g.append(groep);
     // Labels apart van pijlen; berekende processen uitsluitend bij modelaanwezigheid.
