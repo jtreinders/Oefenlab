@@ -1,0 +1,24 @@
+[hidden]{display:none!important}
+.matrijs-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);align-items:start;gap:1rem;margin:1rem 0}
+.werk-kolom{display:grid;gap:1rem;min-width:0}
+.werkbalk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;align-items:end}
+.werkbalk label,.ol-row>label{display:block;font-weight:bold;max-width:100%;min-width:0}
+.werkbalk label.ol-check{display:flex;align-items:center}
+.werkbalk .ol-input,.ol-row label select{width:100%;display:block;min-width:0;min-height:44px;font:inherit}
+.werkbalk textarea{resize:vertical}
+.werkbalk .breed{grid-column:1/-1}
+[type=file]{font:inherit;width:100%;min-width:0;display:block}
+#vragen{display:grid;gap:.45rem}
+.vragenkaart{border:1px solid var(--ol-line);border-radius:8px;padding:.65rem;overflow-wrap:anywhere}
+.vragenkaart p{margin:.35rem 0;white-space:pre-wrap}
+.vragenkaart summary{min-height:44px;cursor:pointer}
+.tabel-rol{overflow:auto;max-width:100%}
+.tabel-rol table{border-collapse:collapse;width:100%}
+.tabel-rol th,.tabel-rol td{border-bottom:1px solid var(--ol-line);padding:.4rem .3rem;text-align:left}
+.tabel-rol th:first-child{min-width:8.5rem}
+.tabel-rol td{vertical-align:top}
+#selectie{padding-inline-start:1.55rem}
+#selectie li{margin-bottom:.55rem;overflow-wrap:anywhere}
+#controle p,#status,#vraagfout{overflow-wrap:anywhere}
+@media(max-width:900px){.matrijs-layout{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:440px){.werkbalk{grid-template-columns:minmax(0,1fr)}}

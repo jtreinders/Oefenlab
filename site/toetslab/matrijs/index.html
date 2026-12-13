@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toetsmatrijs · Toetslab</title>
+<meta name="description" content="Selecteer vragen, stel een toetsmatrijs op en bekijk de dekking, classificatie en punten.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="matrijs.css">
+</head>
+<body data-vak="wiskunde">
+<main class="ol-wrap wrap">
+  <header class="ol-head">
+    <div><h1 class="ol-title">Toetsmatrijs</h1>
+      <p class="ol-lead">Stel een toets samen en controleer leerdoelen, vraagtypen en punten.</p>
+      <a href="../toetslab.html">Naar Oefentoetsen</a></div>
+  </header>
+  <section class="ol-card">
+    <h2 class="ol-h2">Werkblad</h2>
+    <div class="werkbalk">
+      <label>Toetstitel<input class="ol-input" id="titel" maxlength="150" value="Mijn toets"></label>
+      <label class="ol-check"><input id="obit" type="checkbox"> Toon OBIT voor de docentpilot</label>
+    </div>
+    <div class="ol-row">
+      <button class="ol-btn-ghost" id="json" type="button">Werkblad downloaden</button>
+      <label>Werkblad importeren<input id="import" type="file" accept=".json,application/json"></label>
+    </div>
+    <div id="importkeuze" hidden>
+      <p id="importinfo"></p>
+      <div class="ol-row">
+        <button class="ol-btn" id="vervang" type="button">Vervang huidig werkblad</button>
+        <button class="ol-btn-ghost" id="behoud" type="button">Annuleer import</button>
+      </div>
+    </div>
+    <p role="status" id="status"></p>
+  </section>
+  <div class="matrijs-layout">
+    <div class="werk-kolom">
+      <section class="ol-card" aria-labelledby="bankkop">
+        <h2 class="ol-h2" id="bankkop">Vragenbank</h2>
+        <div class="ol-row">
+          <button class="ol-btn-ghost" type="button" id="pilot">Voeg de leerstrategieën-bank toe</button>
+          <button class="ol-btn-ghost" type="button" id="banken">Kies een bestaande Oefenlab-bank</button>
+        </div>
+        <div class="ol-row" id="bankkeuze" hidden>
+          <label>Oefenlab-bank<select class="ol-input" id="bronbank"></select></label>
+          <button class="ol-btn-ghost" type="button" id="overneem">Neem vragen over</button>
+        </div>
+        <p>Vaste meerkeuzevragen en open vragen zonder figuur zijn bewerkbaar. Elk werkblad blijft in je browser.</p>
+        <details id="filtervlak">
+          <summary>Zoeken en filteren</summary>
+          <form id="filters" class="werkbalk">
+            <label>Zoekterm<input class="ol-input" name="zoek" type="search"></label>
+            <label>Leerdoel<select class="ol-input" name="leerdoel"></select></label>
+            <label>Moeilijkheid<select class="ol-input" name="moeilijkheid"></select></label>
+            <label>RTTI<select class="ol-input" name="rtti"></select></label>
+            <label id="filterobit" hidden>OBIT<select class="ol-input" name="obit"></select></label>
+            <label>Vraagtype<select class="ol-input" name="type"></select></label>
+            <label>Niveau<select class="ol-input" name="niveau"></select></label>
+            <label>Leerjaar<select class="ol-input" name="jaar"></select></label>
+            <button type="reset" class="ol-btn-ghost">Wis filters</button>
+          </form>
+        </details>
+        <div class="ol-row"><button class="ol-btn" type="button" id="nieuw">Nieuwe vraag</button><span id="gevonden"></span></div>
+        <div id="vragen"></div>
+        <nav class="ol-row" id="paginas" aria-label="Pagina’s van de vragenbank" hidden>
+          <button class="ol-btn-ghost" id="vorige" type="button">Vorige pagina</button><span id="paginas-telling"></span>
+          <button class="ol-btn-ghost" id="volgende" type="button">Volgende pagina</button>
+        </nav>
+      </section>
+      <section class="ol-card" id="bewerker" hidden>
+        <h2 class="ol-h2" id="bewerk-kop" tabindex="-1">Vraag bewerken</h2>
+        <form id="vraagform" class="werkbalk">
+          <label>Leerdoel<input class="ol-input" name="leerdoel" maxlength="210" required list="leerdoelen"></label>
+          <datalist id="leerdoelen"></datalist>
+          <label>Vraagtype<select class="ol-input" name="type"><option value="mc">Meerkeuze</option><option value="open">Open</option></select></label>
+          <label class="breed">Bron of eigen materiaal<input class="ol-input" name="bron" maxlength="230" required></label>
+          <label class="breed">Inleiding of leestekst<textarea class="ol-input" name="context" rows="3" maxlength="8000"></textarea></label>
+          <label class="breed">Vraag<textarea class="ol-input" name="vraag" rows="3" maxlength="4000" required></textarea></label>
+          <div class="breed werkbalk" id="mcvelden">
+            <label class="breed">Antwoordopties (één per regel)<textarea class="ol-input" name="opties" rows="4"></textarea></label>
+            <label>Nummer juiste optie<input class="ol-input" name="juist" type="number" min="1" max="8" value="1"></label>
+          </div>
+          <div class="breed werkbalk" id="openvelden" hidden>
+            <label class="breed">Modelantwoord<textarea class="ol-input" name="model" rows="3" maxlength="5000"></textarea></label>
+            <label class="breed">Beoordelingspunten (één per regel, bijvoorbeeld 1: benoemt de oorzaak)
+              <textarea class="ol-input" name="criteria" rows="4"></textarea></label>
+          </div>
+          <label>Punten<input class="ol-input" name="punten" type="number" min="1" max="50" value="1" required></label>
+          <label>Moeilijkheid<select class="ol-input" name="moeilijkheid"></select></label>
+          <label>RTTI<select class="ol-input" name="rtti"></select></label>
+          <label id="editobit" hidden>OBIT<select class="ol-input" name="obit"></select></label>
+          <label class="breed ol-check"><input name="gecontroleerd" type="checkbox"> RTTI beoordeeld door docent</label>
+          <div class="breed ol-row"><button class="ol-btn" type="submit">Bewaar vraag</button>
+            <button class="ol-btn-ghost" type="button" id="annuleer">Annuleer</button>
+          </div>
+          <p class="breed" id="vraagfout" role="status"></p>
+        </form>
+      </section>
+    </div>
+    <div class="werk-kolom">
+      <section class="ol-card" aria-labelledby="matrijskop">
+        <h2 class="ol-h2" id="matrijskop">Matrijs per leerdoel</h2>
+        <form id="doelform" class="werkbalk">
+          <label class="breed">Leerdoel<input class="ol-input" name="leerdoel" maxlength="210" required list="leerdoelen"></label>
+          <label>Moeilijkheid<select class="ol-input" name="moeilijkheid"></select></label>
+          <label>Gewenst aantal vragen<input class="ol-input" name="aantal" type="number" min="0" max="50" value="1" required></label>
+          <button class="ol-btn-ghost" type="submit">Bewaar gewenst aantal</button>
+        </form>
+        <p>Gebruik 0 om een gewenst aantal te wissen. Beschikbaar telt vraagfamilies binnen de huidige filters.</p>
+        <div class="tabel-rol" tabindex="0" role="region" aria-label="Toetsmatrijs per leerdoel en moeilijkheid">
+          <table><thead><tr><th scope="col">Leerdoel</th><th scope="col">Moeilijkheid</th><th scope="col">Gewenst</th><th scope="col">Beschikbaar</th><th scope="col">Gekozen</th><th scope="col">Punten</th></tr></thead><tbody id="matrix"></tbody></table>
+        </div>
+        <div class="ol-row"><button class="ol-btn" id="vullen" type="button">Vul aan uit gefilterde vragen</button>
+          <button class="ol-btn-ghost" id="csv" type="button">Download matrijs als CSV</button></div>
+      </section>
+      <section class="ol-card" aria-labelledby="toetskop">
+        <h2 class="ol-h2" id="toetskop">Geselecteerde toets</h2>
+        <p id="punten"></p><ol id="selectie"></ol>
+        <div id="controle"></div>
+        <div class="ol-row">
+          <button class="ol-btn" type="button" id="toets">Download toets</button>
+          <button class="ol-btn-ghost" type="button" id="correctie">Download correctiemodel</button>
+        </div>
+        <p class="ol-muted">De HTML-bestanden zijn afdrukbaar en kunnen in de browser worden opgeslagen als PDF.</p>
+      </section>
+    </div>
+  </div>
+  <details class="ol-card">
+    <summary>Voor de docent</summary>
+    <p><strong>RTTI.</strong> R = reproductie, T1 = toepassen in een bekende situatie, T2 = toepassen in een nieuwe situatie, I = inzicht. De regels van Toetslab geven bij ontbrekende labels een suggestie op basis van vraagvorm en context. Controleer het label met de lesstof die leerlingen al kennen.</p>
+    <p><strong>OBIT.</strong> Onthouden, Begrijpen, Integreren en Toepassen. Labels staan los van RTTI. De bank Leerstrategieën bevat docentvoorstellen voor een kleine pilot. De verdeling verschijnt alleen als alle vier categorieën in de selectie voorkomen. Dat garandeert geen representatieve dekking per leerdoel of niveau.</p>
+    <p>De definitieve selectie is zichtbaar en kan worden aangepast. Toetsvragen, eigen wijzigingen en selectie staan lokaal. Importeer en exporteer het toetswerkblad als JSON om ze te bewaren.</p>
+  </details>
+</main>
+<script type="module" src="matrijs.js"></script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>

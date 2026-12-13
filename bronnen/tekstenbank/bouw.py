@@ -20,7 +20,7 @@ SITEVELDEN = ('id', 'titel', 'tekst', 'primair_tekstdoel', 'secundair_tekstdoel'
               'doel_motivering', 'herkomst', 'variant_van', 'tijdvak', 'tekstsoort',
               'tekstvorm', 'onderwerp', 'tekstlocatie', 'referentieniveau_inschatting', 'leesselectie', 'woordsteun', 'tussenkopjes',
               'oorspronkelijke_titel', 'brontaal', 'oorspronkelijke_taal', 'auteur_overleden', 'sterfjaar_bron',
-              'brondatering', 'rechten_basis', 'bron_rechten_url')
+              'brondatering', 'rechten_basis', 'bron_rechten_url', 'oefening')
 
 
 def eisen(ok, msg):
@@ -36,8 +36,50 @@ def hashtekst(tekst):
     return hashlib.sha256(tekst.encode('utf-8')).hexdigest()
 
 
+
+VAARDIGHEDEN = {
+    'hoofd-bijzaken', 'signaalwoorden', 'tekstverbanden', 'woordraden',
+    'feit-mening', 'argumentatie', 'register', 'tekstdoelen',
+}
+
+
+def sessie21():
+    """Lees de apart geredigeerde oefenfragmenten met stabiele titel-ID's."""
+    for bestand, niveau in [('op-weg-1f', None), ('1f', '1F'), ('2f', '2F')]:
+        pad = BRON.parent / 'sessie-21' / (bestand + '.txt')
+        bron = 'https://github.com/jtreinders/Oefenlab/blob/main/bronnen/tekstenbank/sessie-21/' + pad.name
+        for nr, rij in enumerate(pad.read_text(encoding='utf-8').splitlines(), 1):
+            if not rij or rij.startswith('#'):
+                continue
+            velden = [x.strip() for x in rij.split('|')]
+            eisen(len(velden) == (8 if niveau is None else 7) and all(velden),
+                  f'{pad.name}:{nr}: onvolledig oefenfragment')
+            titel, doel, soort, vaardigheid, tekst, opdracht, model, *woordsteun = velden
+            eisen(vaardigheid in VAARDIGHEDEN, f'{pad.name}:{nr}: onbekende vaardigheid')
+            woordenaantal = len(re.findall(r"[^\W_]+(?:[’'\-][^\W_]+)*", tekst))
+            yield {
+                'id': 'NL-' + hashtekst(f'sessie21/{bestand}/{titel}')[:14],
+                'titel': titel, 'tekst': tekst, 'tekst_sha256': hashtekst(tekst),
+                'primair_tekstdoel': doel, 'secundair_tekstdoel': None,
+                'tekstsoort': soort, 'referentieniveau_inschatting': niveau,
+                'leesselectie': 'oefenteksten-' + bestand,
+                'woordsteun': woordsteun[0] if woordsteun else None,
+                'oefening': {'vaardigheid': vaardigheid, 'opdracht': opdracht, 'modelantwoord': model},
+                'auteur': 'Oefenlab (AI-ondersteund)', 'bron': 'Oefenlab',
+                'bron_url': bron, 'tekstlocatie': f'{pad.name}, regel {nr}',
+                'licentie': 'CC0-1.0', 'licentie_url': 'https://creativecommons.org/publicdomain/zero/1.0/',
+                'licentie_bewijs_url': 'https://github.com/jtreinders/Oefenlab/tree/main/bronnen/tekstenbank#oefenfragmenten-sessie-21',
+                'auteursvermelding': f'{titel} · Oefenlab · CC0 1.0',
+                'rechten_gecontroleerd': True, 'attributie_verplicht': False,
+                'woorden': woordenaantal, 'lengteklasse': 'zeer kort' if woordenaantal < 50 else 'kort',
+                'herkomst': 'originele oefentekst', 'tijdvak': 'hedendaags',
+                'onderwijsstatus': 'docentreview nodig', 'variant_van': None,
+                'publiceren_op_site': True, 'afbeelding': None,
+            }
+
 def bouw():
     bron = [json.loads(r) for r in BRON.read_text(encoding='utf-8').splitlines() if r.strip()]
+    bron.extend(sessie21())
     ids = {x['id']: x for x in bron}
     eisen(len(ids) == len(bron), 'Dubbele tekst-ID')
     eisen(len({x['tekst_sha256'] for x in bron}) == len(bron), 'Dubbele tekst')
@@ -86,7 +128,7 @@ def bouw():
                   f'{id_}: klassieke vertaling mist niveau, bron, sterfjaar of hergebruikbewijs')
         elif r['tijdvak'] == 'historisch' and r['primair_tekstdoel'] == 'amuseren':
             eisen(bool(r['variant_van']) == r['publiceren_op_site'], f'{id_}: oude fictie alleen als taalbewerking')
-        if r.get('leesselectie') == 'op-weg-1f':
+        if r.get('leesselectie') in {'op-weg-1f', 'oefenteksten-op-weg-1f'}:
             eisen(r['referentieniveau_inschatting'] is None and r.get('woordsteun'),
                   f'{id_}: op weg naar 1F is een leesroute, geen niveau')
         if r.get('leesselectie') == 'leerjaar-1-informatief':
