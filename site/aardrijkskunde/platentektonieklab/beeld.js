@@ -6,7 +6,7 @@ export const sites = [
   ['andes', 29.5, 64.5, 'Andes', '⟶⟵'],
   ['himalaya', 73.8, 33.4, 'Himalaya', '⟶⟵'],
   ['san-andreas', 16.9, 29.3, 'San Andreas', '⇅'],
-  ['japan', 90.5, 28.7, 'Japan', '⟶⟵'],
+  ['japan', 91.0, 41.0, 'Marianen', '⟶⟵'],
 ];
 
 const labels = [

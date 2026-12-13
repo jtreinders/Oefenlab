@@ -82,12 +82,12 @@ export const modules = [
     ],
   }),
   plateCase({
-    id:'japan', title:'Japan · subductie bij een eilandboog', boundary:'close', left:'oceaan', right:'oceaan', speeds:[1,7], older:'right', dip:40,
-    intro:'Bij de Japantrog duikt de Pacifische plaat onder de rand aan de kant van Japan. De doorsnede gebruikt twee oceanische modelplaten als voorbeeld van een eilandboog.',
+    id:'japan', title:'Marianen · subductie bij een eilandboog', boundary:'close', left:'oceaan', right:'oceaan', speeds:[1,7], older:'right', dip:40,
+    intro:'Bij de Marianentrog duikt de oude Pacifische plaat onder de Filipijnse Plaat. Beide platen bestaan hier uit oceaankorst. Zo ontstaat een boog van vulkanische eilanden.',
     research:'Kies eerst de rechterplaat en dan de linkerplaat als oudste. Wat verandert in de plaats van de trog, de bevingen en de vulkanische boog?',
     recap:'Ook twee oceanische platen kunnen convergeren. Een oudere, koudere plaat duikt in dit model onder. Door opstijgend magma kan een keten van vulkanische eilanden ontstaan.',
     exampleTimes:[0,2,5,9], steps:[
-      ['Kies Japan op de kaart','Langs de Japantrog bewegen platen naar elkaar toe. Het echte gebied heeft meerdere kleine platen en complexe randen.'],
+      ['Kies de Marianen op de kaart','Langs de Marianentrog bewegen twee oceaanplaten naar elkaar toe. Daar ligt het diepste punt van de oceaan. Het echte gebied heeft ook kleine platen.'],
       ['Kies de duikende plaat','Bij twee oceaanplaten gebruiken we de oudste als model voor de plaat die dieper wegzakt. Oud materiaal is gemiddeld kouder en zwaarder.'],
       ['Volg de eilandboog','Water uit de dalende plaat bevordert smelten erboven. Magma kan door de bovenliggende plaat naar het oppervlak stijgen.'],
       ['Verbind met het gevaar','Een plotselinge beweging bij ondiepe subductie kan de zeebodem verticaal verplaatsen. Onderzoek het gevolg bij Tsunami.'],
