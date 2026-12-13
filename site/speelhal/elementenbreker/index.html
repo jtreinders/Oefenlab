@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Elementenbreker – Speelhal</title>
-<meta name="description" content="Verborgen arcadespel: breek het periodiek systeem af, element voor element, met de klassieke power-ups.">
+<meta name="description" content="Verborgen arcadespel: breek in zeven levels het periodiek systeem, atomen, ionen, moleculen en een reactievat af, met de klassieke power-ups.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="stylesheet" href="../../gedeeld/lettertypen.css">
 <style>
@@ -66,6 +66,7 @@
     .bediening { position: fixed; bottom: 0; left: 0; right: var(--zij, 170px); z-index: 3; padding: 4px; pointer-events: none; }
     .bediening button { min-width: 52px; pointer-events: auto; background: rgba(7,6,15,.55); }
   }
+  [hidden] { display: none !important; }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 </style>
 </head>
@@ -77,8 +78,8 @@
   <section class="scherm" id="menu" aria-labelledby="menuTitel">
     <div class="paneel">
       <h1 id="menuTitel">ELEMENTENBREKER</h1>
-      <p>Het periodiek systeem staat als muur voor je. Kaats de bal terug en breek alle elementen weg. Elk element dat je raakt, krijg je met naam te zien.</p>
-      <p>Edelgassen reageren bijna nergens mee: die moet je <b>drie keer</b> raken. Maak je een hele groep leeg (alle alkalimetalen, alle halogenen …), dan krijg je een bonus.</p>
+      <p>Kaats de bal terug en breek de muur af. Zeven levels, elk met een eigen regel uit de scheikunde: periodiek systeem, atoombouw, ionrooster, moleculen, groepen, metaalrooster en als eindbaas het reactievat.</p>
+      <p>Haal je een level, dan gaat het volgende open. Elk level begint met een korte uitleg bovenaan.</p>
       <div class="rij" role="group" aria-label="Kies een level" id="levelknoppen"></div>
       <div class="rij"><button class="keuze" id="rustig" aria-pressed="false">Rustige instap (trage bal, breed batje, max. 1 ster)</button></div>
       <div class="rij"><button class="groot" id="start">START ▶</button></div>
