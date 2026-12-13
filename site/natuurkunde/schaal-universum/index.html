@@ -58,6 +58,7 @@ body:not(.s3-zonnestelsel) .z-only,body:not(.s3-sterren) .s-only,body:not(.s3-me
 <script src="../../gedeeld/onderwijsvisie.js" defer></script>
 </head>
 <body data-vak="natuurkunde">
+<p id="simulatie-startmelding" role="status">De kosmische proeven worden geladen. Laad de pagina opnieuw als dit bericht blijft staan.</p>
 <div class="wrap">
   <header class="top">
     <div style="min-width:0"><h1 class="logo">Schaal van het universum <small>steeds 10 × groter</small></h1><oefenlab-visie></oefenlab-visie></div>
@@ -1117,6 +1118,6 @@ tabKnoppen();pauzeKnop();modeKnoppen();render();maat();sync();
 /* Vrij proberen begint direct in 3D (zonnestelsel). Kan dit apparaat geen 3D tonen, dan terug naar Afstanden. */
 if(TAB==='vrij'){zetMode('3d');renderVrij();laad3('zonnestelsel').catch(()=>{if(VIEW.mode==='3d'&&S3==='zonnestelsel'){zetMode('afstand');if(TAB==='vrij')renderVrij();}});}
 </script>
-<script type="module" src="kosmische-proeven.mjs"></script>
+<script src="../../simulatie-start.js" data-module="kosmische-proeven.js" defer></script>
 </body>
 </html>

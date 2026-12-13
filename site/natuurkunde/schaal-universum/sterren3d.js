@@ -8,7 +8,7 @@
    ===================================================================== */
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
-import {bijTikOpBeeld} from './aanwijzer.mjs';
+import {bijTikOpBeeld} from './aanwijzer.js';
 import {maakMarkering} from './markering.js';
 
 const RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
