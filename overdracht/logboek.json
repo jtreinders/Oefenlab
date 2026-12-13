@@ -6912,5 +6912,25 @@
       "techniek/regeltechnieklab/oefenvragen.js",
       "techniek/storingsdiagnoselab/oefenvragen.js"
     ]
+  },
+  {
+    "id": "tactiek-hockey-volleybal-basketbal",
+    "publicatiedatum": null,
+    "titel": "Tactiek: hockey, volleybal en basketbal uitgewerkt",
+    "omschrijving": "Hockey heeft nu echte hockeyopstellingen, drukzetten naar de forehand en uitverdedigen met drie. Bij volleybal zie je 5-1, 6-2 en 4-2 en meldt het lab een opstellingsfout. Basketbal heeft 5-out, mandekking, de 2-3 zone en helpverdediging. Elke sport heeft nieuwe klik- en sleepvragen op het bord.",
+    "vak": "lichamelijke-opvoeding",
+    "lab": "natuurkunde/tactieklab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1478
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/tactieklab/opstellingen.js",
+      "natuurkunde/tactieklab/kaarten.js"
+    ]
   }
 ]
