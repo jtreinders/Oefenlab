@@ -49,7 +49,7 @@ def screenshot(page, name, tile=False):
 
 def motion(page, width):
     open_lab(page, 'beweging')
-    expect(page.get_by_role('link', name='← Terug naar Natuurkunde')).to_have_attribute('href', BASE + '/index.html#vak-natuurkunde')
+    expect(page.get_by_role('link', name='← Terug naar Lichamelijke opvoeding')).to_have_attribute('href', BASE + '/index.html#vak-lichamelijke-opvoeding')
     assert measured(page, 'Gemiddelde snelheid') == '3,47 m/s'
     press(page, 'Bewaar als referentie')
     cadence = page.get_by_role('slider', name='Pasfrequentie')
@@ -153,7 +153,7 @@ def tactics(page, width):
 
 def training(page, width):
     open_lab(page,'training')
-    expect(page.get_by_role('link', name='← Terug naar Biologie')).to_be_visible()
+    expect(page.get_by_role('link', name='← Terug naar Lichamelijke opvoeding')).to_be_visible()
     assert page.locator('#meetwaarden dt').count() == 3
     page.get_by_role('slider',name='Meetmoment').press('End')
     assert measured(page,'Aeroob') != '9%'
