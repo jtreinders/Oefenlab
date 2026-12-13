@@ -3,6 +3,7 @@ import {range as R,choice as C,metric as M} from '../machines/gegevens.js';
 import {steam,brayton,propulsion,water,plant} from './model.js';
 import {steamView,gasView,waterView,cycleChart,plantView} from './beeld.js';
 import {questions} from './vragen.js';
+import {oefenvragen} from './oefenvragen.js';
 
 const ratio=R('ratio','Drukverhouding','',9,3,18,0.5);
 const cycle=C('cycle','Kringloopmodel',['Werkelijk','Ideaal']);
@@ -106,4 +107,4 @@ export const modules = [
     draw:plantView
   }
 ];
-modules.forEach((module,index)=>{module.questions=questions[index];module.calculate=turbineCalculations[module.id];});
+modules.forEach((module,index)=>{module.questions=questions[index];module.calculate=turbineCalculations[module.id];module.oefenen=oefenvragen[module.id];});

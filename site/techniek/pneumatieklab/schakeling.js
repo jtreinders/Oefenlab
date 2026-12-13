@@ -15,6 +15,9 @@ const exercises = [
   ['Begrens de druk en blokkeer terugstroming naar de bron. Gebruik 2 voor A, 4 voor B en plaats de eindstandsensor.', ['Persluchtbron','Terugslagventiel','Drukregelaar','5/2-ventiel','Cilinder','Eindstandsensor'], [['0:1','1:1'],['1:2','2:1'],['2:2','3:1'],['3:2','4:A'],['3:4','4:B']]]
 ];
 
+// De bouwopdrachten; Oefenen gebruikt ze ook (oefenvragen.js).
+export const opdrachten = exercises;
+
 function linksFor(parts, wires) {
   const links = wires.map(([from,to])=>[from,to,0,false]);
   parts.forEach(({type,on},id)=>{
