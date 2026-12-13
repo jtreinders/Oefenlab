@@ -48,6 +48,10 @@ def proef(browser, basis, uitvoer):
     expect(page.get_by_role('heading', name='Stap 2 van 4')).to_be_visible()
     page.get_by_role('tab', name='Vrij proberen').click()
     expect(page.get_by_label('Hart … bloed')).to_have_value('pompt')
+    page.locator('.tekenopdracht select').select_option('Atoom')
+    expect(page.get_by_text('Protonen en neutronen', exact=False)).to_have_count(0)
+    page.get_by_role('button', name='Bekijk de tekencheck').click()
+    expect(page.get_by_text('Protonen en neutronen', exact=False)).to_be_visible()
     page.get_by_role('tab', name='Oefenen').click()
     page.get_by_role('button', name='Start', exact=True).first.click()
     for i in range(6):
