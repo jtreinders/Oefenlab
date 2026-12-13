@@ -12,11 +12,12 @@ export const modules = {
   cv: {
     title: 'Cv-ketel',
     goal: 'Volg het cv-water van de ketel naar de radiator en terug.',
+    terms: '<strong>Rendement</strong> zegt welk deel van de energie uit het gas nuttig in het cv-water komt. Een HR-ketel (hoog rendement) haalt ook warmte uit de waterdamp in het rookgas.',
     prediction: 'Vergelijk 45 °C met 75 °C aanvoer. Bij welke instelling verwacht je meer condensatie?',
     help: 'Laat de ketel draaien en lees aanvoer en retour af. Bij dezelfde kamerstand kun je zien wat het debiet en de radiatorkraan doen met de retour.',
     defaults: { hr: true, supply: 65, flow: 0.18, target: 21, outside: 5, valve: 0.9 },
     controls: [
-      select('hr', 'Type ketel', [[true, 'HR-ketel'], [false, 'Referentieketel zonder condensatiewinst']]),
+      select('hr', 'Type ketel', [[true, 'HR-ketel'], [false, 'Oude ketel (geen HR)']]),
       slider('supply', 'Ingestelde aanvoer', '°C', 35, 75),
       slider('flow', 'Pompdebiet', 'kg/s', 0.06, 0.32, 0.01),
       slider('valve', 'Radiatorkraan open', '%', 0, 1, 0.05),
@@ -26,7 +27,7 @@ export const modules = {
     presets: [['Gewone winterdag', {}], ['Lage aanvoer', { supply: 45 }], ['Hoge retour', { supply: 75, flow: 0.31 }]],
     meters: [meter('supply', 'Aanvoerwater', '°C'), meter('ret', 'Retourwater', '°C'), meter('room', 'Kamer', '°C'),
       meter('flow', 'Werkelijk debiet', 'kg/s', 2), meter('heat', 'Radiatorwarmte', 'kW'), meter('gas', 'Gasvermogen', 'kW'),
-      meter('loss', 'Verlies kamer', 'kW'), meter('efficiency', 'Rendement op bovenwaarde', '%')],
+      meter('loss', 'Verlies kamer', 'kW'), meter('efficiency', 'Rendement', '%')],
     charts: [
       { title: 'Cv-water en kamer', y: 'Temperatuur (°C)', curves: [series('supply', 'Aanvoer'), series('ret', 'Retour'), series('room', 'Kamer')] },
       { title: 'Warmte en verlies', y: 'Vermogen (kW)', curves: [series('heat', 'Radiator'), series('loss', 'Verlies kamer'), series('gas', 'Gas')] },
@@ -183,7 +184,7 @@ export const modules = {
   },
   airco: {
     title: 'Airconditioning',
-    goal: 'Bekijk hoe een split-airco warmte uit de kamer naar buiten brengt.',
+    goal: 'Bekijk hoe een split-airco warmte uit de kamer naar buiten brengt. Hoe de kringloop van het koudemiddel werkt, leer je stap voor stap bij <a href="../warmtepomplab/index.html">Warmtepomp en koelkast</a>.',
     prediction: 'Verhoog de buitentemperatuur. Kan de airco bij hetzelfde elektrische vermogen meer of minder warmte afvoeren?',
     help: 'Volg het koudemiddel met de pijlen. De ventilatoren laten lucht over de twee warmtewisselaars stromen. Bekijk binnenkoeling en buitenafgifte in de vermogensgrafiek.',
     defaults: { outside: 33, target: 22, power: 0.8, load: 0.8 },
@@ -194,8 +195,8 @@ export const modules = {
     ],
     presets: [['Zomerdag', {}], ['Hete dag', { outside: 40 }], ['Drukke kamer', { load: 2.3 }]],
     meters: [meter('room', 'Kamer', '°C'), meter('evaporator', 'Verdamping', '°C'), meter('condenser', 'Condensatie', '°C'),
-      meter('heatIn', 'Koelvermogen kamer', 'kW'), meter('heatOut', 'Warmteafgifte buiten', 'kW'), meter('power', 'Elektrisch vermogen', 'kW'),
-      meter('load', 'Warmtelast kamer', 'kW'), meter('cop', 'COP koelen bij draaiende compressor', '', 2),
+      meter('heatIn', 'Koelvermogen kamer', 'kW', 2), meter('heatOut', 'Warmteafgifte buiten', 'kW', 2), meter('power', 'Elektrisch vermogen', 'kW', 2),
+      meter('load', 'Warmtelast kamer', 'kW'), meter('cop', 'Koel-COP (compressor aan)', '', 2),
       meter('maxCop', 'Ideale COP-grens', '', 2)],
     charts: [
       { title: 'Kamer en koudemiddel', y: 'Temperatuur (°C)', curves: [series('room', 'Kamer'), series('evaporator', 'Verdamper'), series('condenser', 'Condensor')] },

@@ -6308,9 +6308,9 @@
     "publicatiebewijs": "Eerste SFTP-publicatie in run 49038797509 (712665fd4f58b642ae633a4ae39c734f20df65ee). Live hashes van 7ce52ccf3adcbfb956cfb97fc940c6160b65515e op jtreinders.nl en www.jtreinders.nl gecontroleerd.",
     "bewijsbestanden": [],
     "vak": "techniek",
-    "lab": "techniek/gebouwinstallatielab/",
-    "onderdeel": null,
-    "url": null,
+    "lab": null,
+    "onderdeel": "Ventilatie, riool en isolatie",
+    "url": "techniek/gebouwinstallatielab/",
     "prs": [
       1306,
       1343

@@ -99,8 +99,7 @@ window.VAKKEN = [
     { id: "mobiliteit", naam: "Voertuigen en mobiliteit", icoon: "pijl" },
     { id: "bouwtechniek", naam: "Bouwen en hijsen", icoon: "hoek" },
     { id: "installaties", naam: "Energie en installaties", icoon: "druppel" },
-    { id: "automatisering", naam: "Regeltechniek en automatisering", icoon: "rekenmachine" },
-    { id: "mechatronica", naam: "Mechatronica", icoon: "rekenmachine" },
+    { id: "automatisering", naam: "Automatiseren en regelen", icoon: "rekenmachine" },
     { id: "verbinden", naam: "Lassen en verbinden", icoon: "ster" },
     { id: "productietechniek", naam: "Productietechniek", icoon: "rekenmachine" },
     { id: "procesindustrie", naam: "Procesindustrie", icoon: "kolf" }
@@ -253,10 +252,10 @@ window.ONDERDELEN = [
   },
   {
     vak: "techniek", onderwerp: "installaties",
-    titel: "Verwarming en warm water", soort: "Lab",
+    titel: "Installaties in huis", soort: "Lab",
     schooltype: "vmbo", bouw: "geen", mbo: true, hogeronderwijs: true, kwaliteitsstatus: "ontwikkeling",
-    tekst: "Kijk in een cv-ketel, warmtewisselaar, warmtenet, zonneboiler en airco.",
-    zoektekst: "Volg water en koudemiddel in vijf installaties voor gebouwen. Meet temperaturen en vermogens, lees grafieken en onderzoek storingen. Voor vmbo, mbo en hbo.",
+    tekst: "Cv-ketel, warm water, ventilatie, riool en isolatie. Meet, voorspel en zoek storingen.",
+    zoektekst: "Volg water, lucht en warmte door een woning. Verwarming en warm water: cv-ketel, HR-ketel, warmtewisselaar, warmtenet, zonneboiler en airco. Ventilatie, riool en isolatie: balansventilatie met warmteterugwinning (WTW), riolering, sifon, waterslot, gebouwisolatie, U-waarde, koudebrug en condensatie. Meet temperaturen en vermogens, oefen op het model en zoek storingen. Voor vmbo, mbo en hbo.",
     plaatje: "img/installatietechnieklab.jpg",
     bestand: "techniek/installatietechnieklab/"
   },
@@ -288,7 +287,7 @@ window.ONDERDELEN = [
     bestand: "techniek/duurzame-energielab/"
   },
   {
-    vak: "techniek", onderwerp: "mechatronica",
+    vak: "techniek", onderwerp: "automatisering",
     titel: "Gelijkrichten, PWM en omvormers", soort: "Lab",
     schooltype: "beide", bouw: "geen", mbo: true, hogeronderwijs: true, kwaliteitsstatus: "ontwikkeling",
     tekst: "Schakel met diodes, PWM en converters. Volg stroompaden en meet met een oscilloscoop.",
@@ -322,15 +321,6 @@ window.ONDERDELEN = [
     zoektekst: "Onderzoek elektrische aandrijving, serie-parallel accupakketten, batterijmanagement, regeneratief remmen, actieradius en hybride topologieën. Voor vmbo, mbo en verdieping op hbo-niveau.",
     plaatje: "img/elektrische-voertuigenlab.jpg",
     bestand: "techniek/elektrische-voertuigenlab/"
-  },
-  {
-    vak: "techniek", onderwerp: "installaties",
-    titel: "Ventilatie, riool en isolatie", soort: "Lab",
-    schooltype: "vmbo", bouw: "geen", mbo: true, hogeronderwijs: true, kwaliteitsstatus: "ontwikkeling",
-    tekst: "Volg lucht, water en warmte door een woning. Meet CO₂, afvoer en warmteverlies.",
-    zoektekst: "Ventilatie, balansventilatie met warmteterugwinning (WTW), riolering, sifon, waterslot, gebouwisolatie, U-waarde, koudebrug en condensatie. Vergelijk energie en binnenklimaat. Voor vmbo, mbo en hbo.",
-    plaatje: "img/gebouwinstallatielab.jpg",
-    bestand: "techniek/gebouwinstallatielab/"
   },
   {
     vak: "techniek", onderwerp: "mobiliteit",
@@ -2138,7 +2128,7 @@ window.ONDERDELEN = [
     bestand: "techniek/productielab/"
   },
   {
-    vak: "techniek", onderwerp: "mechatronica",
+    vak: "techniek", onderwerp: "automatisering",
     titel: "Robotica",
     schooltype: "beide", mbo: true, hogeronderwijs: true, bouw: "geen", kwaliteitsstatus: "ontwikkeling",
     soort: "Lab",
@@ -2147,7 +2137,7 @@ window.ONDERDELEN = [
     bestand: "techniek/roboticalab/"
   },
   {
-    vak: "techniek", onderwerp: "mechatronica",
+    vak: "techniek", onderwerp: "automatisering",
     titel: "Regeltechniek",
     schooltype: "beide", mbo: true, hogeronderwijs: true, bouw: "geen", kwaliteitsstatus: "ontwikkeling",
     soort: "Lab",
@@ -2156,7 +2146,7 @@ window.ONDERDELEN = [
     bestand: "techniek/regeltechnieklab/"
   },
   {
-    vak: "techniek", onderwerp: "mechatronica",
+    vak: "techniek", onderwerp: "automatisering",
     titel: "Storingzoeken",
     schooltype: "beide", mbo: true, hogeronderwijs: true, bouw: "geen", kwaliteitsstatus: "ontwikkeling",
     soort: "Lab",

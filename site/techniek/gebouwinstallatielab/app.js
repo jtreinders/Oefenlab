@@ -1,6 +1,9 @@
 import { modules, fmt } from './lessen.js';
 import { createDrawing } from './beeld.js';
 import { plot } from './grafiek.js';
+import { maakOefenen } from '../oefenen/oefenen.js';
+import { oefenmodules, naarLab, oplossen } from './oefenmodel.js';
+import { keuzeHtml } from '../installatietechnieklab/installaties.js';
 
 const $ = selector => document.querySelector(selector);
 const keys = Object.keys(modules);
@@ -12,10 +15,8 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const motionButton = $('#pauze');
 const paint = createDrawing($('#woning'), $('#detail'));
 const work = $('#werkblad');
-const storageKey = 'gebouwinstallatielab-voortgang';
-const progress = readProgress();
 const experiments = Object.fromEntries(keys.map(id => [id, {
-  params: { ...modules[id].defaults }, saved: null, step: 0, example: null, round: null, summary: null
+  params: { ...modules[id].defaults }, saved: null, step: 0, example: null
 }]));
 const viewLayers = {
   ventilatie: { air: true }, wtw: { air: true, heat: true }, riolering: { air: true, water: true },
@@ -34,16 +35,6 @@ let lastPhase = -1;
 const lesson = () => modules[id];
 const experiment = () => experiments[id];
 
-function readProgress() {
-  try {
-    const value = JSON.parse(localStorage.getItem(storageKey));
-    return Object.fromEntries(keys.filter(key => Number.isInteger(value?.[key]) && value[key] >= 0 && value[key] <= 6)
-      .map(key => [key, value[key]]));
-  } catch { return {}; }
-}
-function saveProgress() {
-  try { localStorage.setItem(storageKey, JSON.stringify(progress)); } catch {}
-}
 function route() {
   const [chapter, tab] = location.hash.slice(1).split('/');
   return [keys.includes(chapter) ? chapter : keys[0], tabs.some(b => b.dataset.tab === tab) ? tab : 'vrij'];
@@ -76,6 +67,8 @@ function chosenPreset(i) {
   return { ...lesson().defaults, ...lesson().presets[i][1] };
 }
 function render() {
+  $('#modules').innerHTML = keuzeHtml('gebouwinstallatielab', id, mode);
+  if (mode !== 'oefenen') $('#oefenmeters').hidden = true;
   if (mode === 'vrij') renderFree();
   if (mode === 'uitleg') renderLesson();
   if (mode === 'oefenen') renderPractice();
@@ -353,181 +346,56 @@ function updateLesson(reset) {
   showScene(p, lesson().solve(p), step, reset);
 }
 
-const help = ['●●● Met hulp', '●●○ Minder hulp', '●○○ Zelfstandig'];
+// ---------- Oefenen op het model (gedeelde techniekmotor, zie ../oefenen/LEESMIJ.md) ----------
+const NIVEAUS = [['0', 'Basis (vmbo)'], ['1', 'Gevorderd (mbo)'], ['2', 'Verdieping (hbo)']];
+let niveau = 0;
+try { niveau = Math.min(2, Math.max(0, Number(localStorage.getItem('gebouwinstallatielab-niveau')) || 0)); } catch {}
+// Eén paneel en één motor: een lopende ronde blijft bewaard bij wisselen van tab of onderdeel.
+const oefenpaneel = document.createElement('div');
+const oefen = maakOefenen({ panel: oefenpaneel, lab: 'gebouwinstallatielab', niveau: () => niveau, vernieuw: () => { if (mode === 'oefenen') showPracticeScene(); } });
 
-function shuffle(items) {
-  for (let i = items.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [items[i], items[j]] = [items[j], items[i]];
-  }
-  return items;
-}
-function startRound() {
-  const quiz = lesson();
-  const choices = quiz.questions.map(([prompt, answer, wrong, hint]) =>
-    ({ prompt, answer, options: shuffle([answer, ...wrong]), hint }));
-  const variants = shuffle(Array.from({ length: 10 }, (_, n) => n + 1)).slice(0, 3);
-  const calculations = variants.map(variant => {
-    const [prompt, answer, unit, hint, [approach, ...alternatives]] = quiz.calculation(variant);
-    return { prompt, answer, unit, hint, approach, options: shuffle([approach, ...alternatives]) };
-  });
-  // De keuzevragen controleren begrip. Rekenopgaven vragen eerst een aanpak bij veel hulp.
-  experiment().round = { questions: choices.flatMap((q, i) => [q, calculations[i]]),
-    index: 0, results: [], hintLevel: 0, streak: 0, phase: 0, solved: false, error: false, hintOpen: false, entry: '', selection: '' };
-  experiment().summary = null;
-  renderPractice();
-  $('#vraag').focus();
-}
 function renderPractice() {
-  const data = experiment();
-  const lab = lesson();
   graphData = [];
-  if (!data.round) {
-    const next = keys.find(k => (progress[k] ?? 0) < 5);
-    work.innerHTML = `<section class="card"><h2 tabindex="-1" id="oefenkop">Leerpad</h2>
-      <p>Elke ronde heeft zes vragen. Bij vijf foutloos beheers je het onderdeel. Gaat het goed, dan krijg je minder hulp.</p>
-      ${data.summary ? `<div class="fb info" role="status"><strong>${data.summary.filter(Boolean).length} van 6 foutloos.</strong>
-        <p>${data.summary.filter(Boolean).length >= 5 ? 'Onderdeel beheerst.' : 'Bekijk de uitleg en probeer het nog eens.'}</p>
-        <ol>${data.summary.map(ok => '<li>' + (ok ? '✓ Foutloos' : '✗ Na verbetering') + '</li>').join('')}</ol></div>` : ''}
-      <ol class="path">${keys.map((key, i) => {
-        const best = progress[key];
-        return `<li class="${next === key ? 'next' : ''} ${best >= 5 ? 'mastered' : ''}">
-          <span class="lvnum">${best >= 5 ? '✓' : i + 1}</span><div class="lvtxt"><strong>${modules[key].title}</strong>
-          <span class="small">${best === undefined ? 'Nog niet gedaan' : 'Beste ronde ' + best + ' van 6 foutloos'}</span></div>
-          <div class="lvact"><button class="btn sec" type="button" data-practice="${key}" aria-label="Start ${modules[key].title}">Start</button></div>
-        </li>`;
-      }).join('')}</ol></section>`;
-    work.querySelectorAll('[data-practice]').forEach(b => b.onclick = () => {
-      setRoute(b.dataset.practice, 'oefenen');
-      startRound();
-    });
-    const p = { ...lab.defaults };
-    showScene(p, lab.solve(p), null, true);
-    return;
-  }
-  const r = data.round;
-  const q = r.questions[r.index];
-  const approach = Boolean(q.unit) && r.hintLevel === 0 && r.phase === 0;
-  const numeric = Boolean(q.unit) && !approach;
-  const score = r.results.filter(Boolean).length;
-  const input = numeric ? `<label for="antwoord">Antwoord in ${q.unit}</label><div class="inrow"><input id="antwoord" inputmode="decimal" autocomplete="off"></div>`
-    : `<fieldset class="rondestap"><legend>${approach ? 'Kies eerst je aanpak' : 'Kies je antwoord'}</legend>
-        ${q.options.map((o, i) => `<label class="choice"><input type="radio" name="antwoord" value="${i}"> ${o}</label>`).join('')}</fieldset>`;
-  work.innerHTML = `<section class="card">
-    <div class="qhead"><span class="tag">Vraag ${r.index + 1} van 6</span><span class="sup">${help[r.hintLevel]}</span>
-      <span class="score" aria-live="polite">${score} foutloos</span><button class="btn sec" id="stop" type="button">Stoppen</button></div>
-    <h2 tabindex="-1" id="vraag">${lab.title}</h2><p class="prompt">${q.prompt}</p>
-    <form id="antwoordformulier">
-      ${input}
-      <p class="hand" id="oefenhint" ${r.hintOpen ? '' : 'hidden'}>${approach ? 'Let op welke bewerking of redenering de vraag vraagt.' : q.hint}</p>
-      <div class="knoppen">
-        <button class="btn" type="submit" id="controleer" ${r.solved ? 'hidden' : ''}>Controleer</button>
-        ${r.hintLevel < 2 && !r.solved ? '<button class="btn sec" id="hint" type="button">Hint</button>' : ''}
-        <button class="btn sec" type="button" id="volgendevraag" ${r.solved ? '' : 'hidden'}>${r.index === 5 ? 'Bekijk je resultaat' : 'Volgende vraag →'}</button>
-      </div>
-      <div class="fb ${r.feedbackType ?? 'info'}" id="antwoordfeedback" role="status"></div>
-    </form></section>`;
-  const form = $('#antwoordformulier');
-  const fb = $('#antwoordfeedback');
-  if (r.feedback) fb.textContent = r.feedback;
-  if (numeric) $('#antwoord').value = r.entry;
-  else if (r.selection !== '') form.elements.antwoord.value = r.selection;
-  if (r.solved) form.querySelectorAll('input').forEach(e => { e.disabled = true; });
-  form.oninput = () => {
-    if (numeric) r.entry = $('#antwoord').value;
-    else r.selection = form.elements.antwoord.value;
+  work.innerHTML = `<div class="oef-niveaukeuze card"><label for="oef-niveau">Niveau</label>
+      <select id="oef-niveau">${NIVEAUS.map(([v, t]) => `<option value="${v}" ${Number(v) === niveau ? 'selected' : ''}>${t}</option>`).join('')}</select>
+      <details class="info"><summary aria-label="Uitleg over het niveau">?</summary><p>Bij Basis oefen je met kijken, voorspellen en instellen. Bij Gevorderd en Verdieping reken je ook met de meetwaarden.</p></details></div>`;
+  work.append(oefenpaneel);
+  $('#oef-niveau').onchange = event => {
+    niveau = Number(event.target.value);
+    try { localStorage.setItem('gebouwinstallatielab-niveau', String(niveau)); } catch {}
+    oefen.toon(oefenmodules[id]);
   };
-  if ($('#hint')) $('#hint').onclick = () => { r.hintOpen = true; $('#oefenhint').hidden = false; };
-  form.onsubmit = event => {
-    event.preventDefault();
-    if (r.solved) return;
-    const raw = numeric ? r.entry.trim() : r.selection;
-    const number = raw ? Number(raw.replace('−', '-').replace(',', '.')) : NaN;
-    if (!raw || (numeric && !Number.isFinite(number))) {
-      fb.className = 'fb info';
-      fb.textContent = numeric ? 'Vul een getal in.' : 'Kies een antwoord.';
-      return;
-    }
-    const option = q.options[Number(raw)];
-    const correct = numeric ? Math.abs(number - q.answer) <= Math.max(0.0051, Math.abs(q.answer) * 0.015)
-      : approach ? option === q.approach : option === q.answer;
-    if (correct && approach) {
-      r.phase = 1;
-      r.selection = '';
-      r.hintOpen = true;
-      r.feedback = '✓ Goed gekozen. Reken je antwoord uit.';
-      r.feedbackType = 'good';
-      renderPractice();
-      $('#antwoord').focus();
-      return;
-    }
-    r.feedbackType = correct ? 'good' : 'bad';
-    r.feedback = (correct ? '✓ Goed! ' : '✗ Probeer het opnieuw. ') + q.hint
-      + (correct && numeric ? ' De uitkomst is ' + fmt(q.answer, 3) + ' ' + q.unit + '.' : '');
-    if (correct) {
-      r.solved = true;
-      r.results.push(!r.error);
-    } else {
-      r.error = true;
-      r.hintOpen = true;
-    }
-    renderPractice();
-    if (correct) $('#volgendevraag').focus();
-    else if (numeric) $('#antwoord').focus();
-    else formFocus();
-  };
-  $('#stop').onclick = () => {
-    data.round = null;
-    renderPractice();
-    $('#oefenkop').focus();
-  };
-  $('#volgendevraag').onclick = () => {
-    if (r.index === 5) {
-      data.summary = r.results;
-      progress[id] = Math.max(progress[id] ?? 0, r.results.filter(Boolean).length);
-      saveProgress();
-      data.round = null;
-      renderPractice();
-      $('#oefenkop').focus();
-      return;
-    }
-    r.streak = r.error ? 0 : r.streak + 1;
-    const before = r.hintLevel;
-    if (r.error) r.hintLevel = Math.max(0, r.hintLevel - 1);
-    else if (r.hintLevel < 2 && r.streak >= (r.hintLevel === 0 ? 2 : 3)) {
-      r.hintLevel++;
-      r.streak = 0;
-    }
-    Object.assign(r, { index: r.index + 1, phase: 0, solved: false, error: false,
-      hintOpen: false, entry: '', selection: '', feedbackType: 'info',
-      feedback: r.hintLevel !== before ? 'De hoeveelheid hulp verandert. ' + help[r.hintLevel] : '' });
-    renderPractice();
-    $('#vraag').focus();
-  };
-  showPracticeScene();
-}
-function formFocus() {
-  const checked = work.querySelector('input:checked') ?? work.querySelector('input');
-  checked?.focus();
+  oefen.toon(oefenmodules[id]);
 }
 
+// Het beeld blijft staan. De meetwaarde die het antwoord geeft, is afgedekt.
+let laatsteOefenbeeld = '';
 function showPracticeScene() {
-  $('#beeld').hidden = true;
-  $('.vbar').hidden = true;
-  $('#beeld-wissel').hidden = true;
-  $('#bijschrift').textContent = 'De doorsnede met metingen staat bij Vrij proberen en Uitleg.';
-  $('#grenzen').innerHTML = '<h3>' + lesson().title + '</h3><p>' + lesson().limit + '</p>';
-  $('#grenzen').dataset.module = id;
-  cancelAnimationFrame(frame);
+  const ov = oefen.view();
+  const lab = lesson();
+  const p = naarLab(lab, ov ? ov.params : oefenmodules[id].inputs.reduce((a, f) => ({ ...a, [f.id]: f.value }), {}));
+  const m = oplossen(id, p);
+  const sleutel = JSON.stringify(p) + id;
+  const verberg = Boolean(ov?.dek.size);
+  $('#oefenmeters').hidden = false;
+  $('#oefenmeters').innerHTML = '<h3>Meetwaarden</h3><dl class="meters">' + lab.metrics(m, p).map(([naam, tekst, eenheid]) => {
+    const dek = ov?.dek.has(naam);
+    return `<div class="meter ${dek ? 'oef-dek' : ''} ${ov?.markeer === naam ? 'oef-markeer' : ''}"><dt>${naam}</dt><dd>${dek
+      ? '<span aria-hidden="true">?</span><span class="oef-sr">afgedekt</span>' : (tekst + ' ' + eenheid).trim()}</dd></div>`;
+  }).join('') + '</dl>';
+  if (sleutel === laatsteOefenbeeld && scene?.verberg === verberg) return;
+  laatsteOefenbeeld = sleutel;
+  showScene(p, m, null, true, verberg);
 }
 
-function showScene(p, m, step, reset) {
+function showScene(p, m, step, reset, verberg = false) {
+  if (mode !== 'oefenen') $('#oefenmeters').hidden = true;
   $('#beeld').hidden = false;
   $('.vbar').hidden = false;
   $('#beeld-wissel').hidden = false;
   const caption = $('#bijschrift');
   // Houd de tekst synchroon met het beeld, zonder meldingen tijdens elke animatiestap.
-  const note = lesson().caption(m, p);
+  const note = verberg ? 'Beantwoord de vraag. Daarna zie je alle meetwaarden.' : lesson().caption(m, p);
   if (caption.dataset.note !== note || caption.firstElementChild?.textContent !== labels[id]) {
     caption.replaceChildren();
     const title = document.createElement('strong');
@@ -542,7 +410,7 @@ function showScene(p, m, step, reset) {
     $('#grenzen').innerHTML = '<h3>' + lesson().title + '</h3><p>' + lesson().limit + '</p>';
     $('#grenzen').dataset.module = id;
   }
-  scene = { id, p, m, layers: viewLayers[id], step };
+  scene = { id, p, m, layers: viewLayers[id], step, verberg };
   if (reset) {
     startTime = clock.now();
     manualTime = null;

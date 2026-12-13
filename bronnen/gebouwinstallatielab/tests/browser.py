@@ -112,10 +112,10 @@ def run():
         slider(page, "opening", 0)
         metric(page, "Luchtdebiet", "0 m³/h")
         page.select_option("#scenario", "2")
-        co2 = metric(page, "CO₂ na 4 uur")
+        co2 = metric(page, "Gehalte CO₂ na 4 uur")
         page.locator("#koppeling").click()
         expect(page.locator("#inst-flow")).to_have_value("90")
-        assert metric(page, "CO₂ na 4 uur") == co2
+        assert metric(page, "Gehalte CO₂ na 4 uur") == co2
         page.select_option("#scenario", "1")
         page.locator("#bewaar").click()
         page.select_option("#inst-bypass", "false")
@@ -142,9 +142,9 @@ def run():
         metric(page, "Gasbarrière", "Gesloten")
 
         change(page, "isolatie")
-        original = metric(page, "U-waarde")
+        original = metric(page, "Warmtedoorgang (U-waarde)")
         slider(page, "thickness", 0)
-        assert metric(page, "U-waarde") != original
+        assert metric(page, "Warmtedoorgang (U-waarde)") != original
         page.get_by_role("tab", name="Uitleg").click()
         page.locator("#volgendestap").click()
         expect(page.locator("#uitlegnummer")).to_have_text("Stap 2 van 4")

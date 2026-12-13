@@ -95,3 +95,34 @@ summary { display: list-item; padding: .45rem 0; cursor: pointer; font-weight: b
   #transport .btn, #views button { font-size: .87rem; }
   .legend { flex-wrap: wrap; }
 }
+/* Installaties in huis: keuze in twee delen */
+.installaties { flex-direction: column; gap: .6rem; }
+.installaties .deel { display: grid; gap: .3rem; }
+.installaties .deelkop { margin: 0; font: 700 1rem/1.2 Kalam, cursive; }
+.installaties .deelknoppen { display: flex; flex-wrap: wrap; gap: .45rem; }
+/* Oefenen op het model */
+.oef-niveaukeuze { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-bottom: 12px; padding: 10px 12px; }
+.oef-niveaukeuze select { width: auto; flex: 1 1 12rem; }
+.oefenmeters { padding: 8px 12px 12px; }
+.oefenmeters h3 { margin: 0; font: 700 1.05rem/1.2 Kalam, cursive; }
+.oefenmeters .oef-dek { background: repeating-linear-gradient(135deg, #eef2f6 0 8px, #e2e8f0 8px 16px); }
+.oefenmeters .oef-markeer { outline: 3px solid var(--vak); outline-offset: 1px; background: var(--vak-soft); }
+.oef-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.oef-tabel { border-collapse: collapse; margin: .6rem 0; font-size: .95rem; width: 100%; }
+.oef-tabel caption { text-align: left; font-weight: 700; }
+.oef-tabel th, .oef-tabel td { border: 1px solid var(--ol-line); padding: .25rem .4rem; text-align: left; }
+#doorsnede.oef-zonder-labels text { display: none; }
+#doorsnede .oef-punt { cursor: pointer; }
+#doorsnede .oef-punt circle { fill: #fff; stroke: var(--vak); stroke-width: 3; }
+#doorsnede .oef-punt text { display: inline; font-size: 16px; fill: var(--vak); text-anchor: middle; pointer-events: none; }
+#doorsnede .oef-punt:hover circle, #doorsnede .oef-punt:focus-visible circle { fill: var(--vak-soft); stroke-width: 4; }
+#doorsnede .oef-punt:focus { outline: none; }
+#doorsnede .oef-punt:focus-visible circle { stroke: #111; stroke-width: 4; }
+#doorsnede .oef-punt-fout circle { stroke: #b3261e; stroke-dasharray: 4 3; }
+#doorsnede .oef-punt-fout text { fill: #b3261e; }
+@media (max-width: 880px) {
+  .viewer-card.oefent { position: sticky; top: 0; z-index: 3; }
+  .viewer-card.oefent #transport, .viewer-card.oefent .legend { display: none; }
+  .viewer-card.oefent .oefenmeters .metingen { grid-template-columns: repeat(auto-fit, minmax(min(110px, 100%), 1fr)); gap: .3rem; }
+  .viewer-card.oefent .oefenmeters dd { font-size: 1rem; }
+}
