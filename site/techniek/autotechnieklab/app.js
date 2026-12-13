@@ -409,7 +409,7 @@ function renderPractice() {
   const r = state().round;
   if (!r) {
     const next = ids.find(key => !progress[key]);
-    work.innerHTML = `<section class="card"><h2>Leerpad Autotechnieklab</h2>
+    work.innerHTML = `<section class="card"><h2>Leerpad</h2>
       <p>Kies een onderdeel. Je oefent zes vragen. Bij vijf goede antwoorden beheers je het onderdeel.</p>
       <ol class="path oefenpad">${ids.map((key, i) =>
         `<li class="lv${key === next ? ' next' : ''}"><span class="lvnum" aria-hidden="true">${progress[key] ? '✓' : i + 1}</span>
