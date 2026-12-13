@@ -1,4 +1,4 @@
-import { doelen, lengtes, brontalen, filtervelden, indexeer, ontsluitGedichten, zoek, versie, versieLabel, bronLink, beeldLink } from './model.js';
+import { doelen, lengtes, brontalen, leesvaardigheden, filtervelden, indexeer, ontsluitGedichten, zoek, versie, versieLabel, bronLink, beeldLink } from './model.js';
 
 const el = id => document.getElementById(id);
 const form = el('zoeken');
@@ -62,12 +62,13 @@ function bouwKaart(r, openen) {
   const tel = Number.isFinite(r.woorden) ? r.woorden + ' woorden' : '';
   const sub = maak('span', '', 'tb-item-bijschrift');
   if (versie(r) === 'bewerkt') sub.append(maak('span', versieLabel(r), 'tb-badge'));
+  if (r.oefening) sub.append(maak('span', leesvaardigheden[r.oefening.vaardigheid], 'tb-badge'));
   if (r.herkomst === 'originele oefentekst') sub.append(maak('span', 'Oefentekst', 'tb-badge'));
   if (r.leesselectie === 'klassieke-kinderboeken') sub.append(maak('span', 'Klassieker · uit het ' + r.oorspronkelijke_taal, 'tb-badge'));
   else if (r.brontaal === 'en') sub.append(maak('span', 'Vertaald uit het Engels', 'tb-badge'));
   const isGedicht = r.leesselectie === 'gedichten';
   sub.append(document.createTextNode((isGedicht ? r.auteur + ' · ' : '') + genre + tel));
-  if (r.leesselectie === 'op-weg-1f') sub.append(document.createTextNode(' · Op weg naar 1F'));
+  if (['op-weg-1f', 'oefenteksten-op-weg-1f'].includes(r.leesselectie)) sub.append(document.createTextNode(' · Op weg naar 1F'));
   if (r.referentieniveau_inschatting) sub.append(document.createTextNode(' · ' + r.referentieniveau_inschatting + ' (inschatting)'));
   if (r.afbeelding) sub.append(document.createTextNode(' · Met afbeelding'));
   sam.append(sub);
@@ -98,6 +99,8 @@ function bouwKaart(r, openen) {
       hulp.append(maak('summary', 'Extra leeshulp'), maak('p', r.woordsteun, 'tb-details'));
       lezer.append(hulp);
     }
+    if (r.oefening) voegOpdrachtToe(lezer, r);
+
     const oud = r.origineel;
     if (typeof oud?.tekst === 'string' && oud.tekst.trim()) {
       const origineel = maak('details', '', 'tb-origineel');
@@ -119,7 +122,8 @@ function bouwKaart(r, openen) {
     const makers = [r.auteur, r.bron, r.brondatering || r.publicatiejaar].filter(Boolean).join(' · ');
     if (makers) metadata.append(maak('p', makers, 'tb-details'));
     if (versie(r) !== 'hedendaags') metadata.append(maak('p', versieLabel(r), 'tb-details'));
-    if (r.herkomst === 'originele oefentekst') metadata.append(maak('p', 'Zelfstandig geschreven voor Oefenlab. De feitenbron is niet de auteur van deze tekst.', 'tb-details'));
+    if (r.oefening) metadata.append(maak('p', 'Geschreven voor Oefenlab. Situaties, namen en metingen zijn fictief. Niveau en opdracht zijn voorlopig ingeschaald.', 'tb-details'));
+    else if (r.herkomst === 'originele oefentekst') metadata.append(maak('p', 'Zelfstandig geschreven voor Oefenlab. De feitenbron is niet de auteur van deze tekst.', 'tb-details'));
     if (r.oorspronkelijke_titel) {
       const regel = maak('p', 'Titel van de brontekst: ', 'tb-details');
       const titel = maak('bdi', r.oorspronkelijke_titel);
@@ -136,9 +140,9 @@ function bouwKaart(r, openen) {
     if (r.auteursvermelding) metadata.append(maak('p', 'Naamsvermelding: ' + r.auteursvermelding, 'tb-details'));
     const bronnen = maak('ul', '', 'tb-bronnen');
     for (const [url, label] of [
-      [r.versie_url || r.bron_url, r.herkomst === 'originele oefentekst' ? 'Open de feitenbron' : r.brontaal === 'en' ? 'Open de Engelstalige brontekst' : 'Open de brontekst'],
+      [r.versie_url || r.bron_url, r.oefening ? 'Open het oefenmateriaal' : r.herkomst === 'originele oefentekst' ? 'Open de feitenbron' : r.brontaal === 'en' ? 'Open de Engelstalige brontekst' : 'Open de brontekst'],
       [r.licentie_url, r.leesselectie === 'klassieke-kinderboeken' ? 'Publiek domein: oorspronkelijk werk' : licentieLabel(r.licentie) || 'Licentie'],
-      [r.leesselectie === 'gedichten' ? r.licentie_bewijs_url : null, 'Hergebruikbewijs voor deze bron'],
+      [r.leesselectie === 'gedichten' || r.oefening ? r.licentie_bewijs_url : null, 'Hergebruikbewijs voor deze bron'],
       [r.bewerkers_url, 'Bekijk de bijdragers'],
       [r.sterfjaar_bron, 'Bron van het sterfjaar van de auteur'],
       [r.bron_rechten_url, 'Historische uitgave en hergebruik']
@@ -160,6 +164,33 @@ function bouwKaart(r, openen) {
   kaart.addEventListener('toggle', () => { if (kaart.open) uitvouwen(); });
   if (openen) uitvouwen();
   return kaart;
+}
+
+function voegOpdrachtToe(lezer, record) {
+  const { opdracht, modelantwoord } = record.oefening;
+  const vak = maak('section', '', 'tb-opdracht');
+  const kop = maak('h3', 'Leesopdracht', 'ol-h2');
+  kop.id = 'opdracht-' + record.id;
+  vak.setAttribute('aria-labelledby', kop.id);
+  const label = maak('label', opdracht);
+  const antwoord = maak('textarea', '', 'ol-input');
+  antwoord.rows = 3;
+  antwoord.placeholder = 'Schrijf je antwoord in je eigen woorden';
+  label.append(antwoord);
+  const knop = maak('button', 'Vergelijk met het voorbeeldantwoord', 'ol-btn-ghost');
+  knop.type = 'button';
+  const feedback = maak('p', '', 'tb-model');
+  feedback.setAttribute('role', 'status');
+  knop.setAttribute('aria-expanded', 'false');
+  feedback.hidden = true;
+  knop.onclick = () => {
+    feedback.hidden = !feedback.hidden;
+    knop.setAttribute('aria-expanded', String(!feedback.hidden));
+    knop.textContent = feedback.hidden ? 'Vergelijk met het voorbeeldantwoord' : 'Verberg het voorbeeldantwoord';
+    feedback.textContent = feedback.hidden ? '' : modelantwoord + ' Vergelijk de inhoud met je eigen antwoord.';
+  };
+  vak.append(kop, label, knop, feedback);
+  lezer.append(vak);
 }
 
 function renders(gekozen = '') {
@@ -239,8 +270,14 @@ async function laad() {
     const hoofd = s => s[0].toLocaleUpperCase('nl') + s.slice(1);
     opties('doel', doelen, hoofd);
     opties('lengte', lengtes, hoofd);
-    const gewensteSelectie = new URLSearchParams(location.search).get('selectie');
-    if (['leerjaar-1-informatief', 'korte-1f', 'op-weg-1f', 'vertaald-uit-engels', 'klassieke-kinderboeken', 'gedichten'].includes(gewensteSelectie)) {
+    const parameters = new URLSearchParams(location.search);
+    const gewensteSelectie = parameters.get('selectie');
+    opties('vaardigheid', Object.keys(leesvaardigheden), x => leesvaardigheden[x]);
+    if (Object.hasOwn(leesvaardigheden, parameters.get('vaardigheid'))) {
+      el('vaardigheid').value = parameters.get('vaardigheid');
+      el('meer-filters').open = true;
+    }
+    if (gewensteSelectie && [...el('selectie').options].some(o => o.value === gewensteSelectie)) {
       el('selectie').value = gewensteSelectie;
       el('meer-filters').open = true;
     }

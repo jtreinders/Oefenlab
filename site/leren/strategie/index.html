@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leerstrategieën · Oefenlab</title>
+<meta name="description" content="Ervaar het verschil tussen herkennen en zelf ophalen. Probeer zeven manieren om te leren.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="stylesheet" href="strategie.css">
+</head>
+<body data-vak="wiskunde">
+<main class="wrap">
+  <header class="top">
+    <div><h1 class="logo">Leerstrategieën</h1><p class="ondertitel">Ontdek wat je al uit je hoofd kunt en wat je nog wilt oefenen.</p></div>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button id="tab-oefenen" role="tab" aria-selected="false" aria-controls="oefenen" tabindex="-1">Oefenen</button>
+      <button id="tab-vrij" role="tab" aria-selected="true" aria-controls="vrij">Vrij proberen</button>
+      <button id="tab-uitleg" role="tab" aria-selected="false" aria-controls="uitleg" tabindex="-1">Uitleg</button>
+    </nav>
+  </header>
+  <div class="layout">
+    <div class="left">
+      <section id="oefenen" class="card" role="tabpanel" aria-labelledby="tab-oefenen" hidden></section>
+      <section id="vrij" class="card" role="tabpanel" aria-labelledby="tab-vrij">
+        <p>Hier zijn geen opgaven met een score. Probeer uit hoe elke strategie werkt.</p>
+        <div class="pick"><label for="strategie">Kies een leerstrategie</label><select id="strategie"></select></div>
+        <div id="proef"></div>
+      </section>
+      <section id="uitleg" class="card walk" role="tabpanel" aria-labelledby="tab-uitleg" hidden></section>
+    </div>
+    <aside class="card viewer-card" aria-labelledby="beeldkop">
+      <h2 id="beeldkop">Je aanpak in beeld</h2>
+      <div id="beeld" class="leerbeeld"></div>
+      <p class="caption" id="bijschrift" aria-live="polite"></p>
+    </aside>
+  </div>
+  <p class="uitproberen-actions"><a href="../../toetslab/toetslab.html?toets=leerstrategieen">Maak de oefentoets</a>
+    <a href="../planner/">Plan je leertijd</a></p>
+  <details class="card docent uitklap">
+    <summary>Voor de docent</summary>
+    <p>Geschikt vanaf de onderbouw van het voortgezet onderwijs. Laat leerlingen een aanpak uitproberen en toepassen op vakinhoud. De proeven zijn illustraties. Ze meten geen leereffect, geheugensterkte of individueel leervermogen. Zelfbeoordeling helpt bij vergelijken en kan afwijken van docentbeoordeling.</p>
+    <ul>
+      <li><a href="https://doi.org/10.1177/1529100612453266">Dunlosky e.a. (2013), Improving Students’ Learning With Effective Learning Techniques</a>. Over oefentoetsen, spreiding, afwisseling en zelfuitleg.</li>
+      <li><a href="https://doi.org/10.1126/science.1199327">Karpicke &amp; Blunt (2011), Retrieval Practice Produces More Learning than Elaborative Studying with Concept Mapping</a>. Onderscheid tussen een kaart maken met de bron erbij en uit het geheugen ophalen.</li>
+      <li><a href="https://doi.org/10.1207/s1532690xci0201_3">Sweller &amp; Cooper (1985), The Use of Worked Examples as a Substitute for Problem Solving in Learning Algebra</a>. Uitgewerkte voorbeelden als startpunt bij nieuwe opgaven.</li>
+      <li><a href="https://doi.org/10.1146/annurev-psych-010416-044022">Metcalfe (2017), Learning from Errors</a>. Fouten bespreken met corrigerende feedback.</li>
+    </ul>
+  </details>
+</main>
+<script type="module" src="strategie.js"></script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>

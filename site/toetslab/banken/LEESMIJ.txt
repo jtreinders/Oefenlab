@@ -202,3 +202,12 @@ Eigen voorbeelden; geen geïmporteerde grammatica-annotaties of methodevragen.
 Nederlands gebruikt de schoolgrammatica van Grammaticalab en linkt ernaar.
 Duits en Frans staan als vakken binnen het onderdeel Oefentoetsen; er zijn geen nieuwe
 losse taalapps of homepagekaarten toegevoegd. Zie overdracht/toetslab-talen-onderbouw.md.
+
+TOETSMATRIJS VOOR DOCENTEN (sessie 21)
+De bank leerstrategieen is een beperkte inhoudelijke pilot voor de
+optionele docentindeling obit:'O'|'B'|'I'|'T'. O = Onthouden,
+B = Begrijpen, I = Integreren, T = Toepassen. RTTI blijft apart.
+OBIT wordt niet afgeleid uit RTTI en speelt geen rol bij leerlingselectie.
+Het werkblad onder toetslab/matrijs/ neemt vaste meerkeuzevragen en open
+vragen zonder figuren over en bewaart docentwijzigingen in een eigen
+werkdocument. Het bestaande bankformaat wordt niet omgezet.

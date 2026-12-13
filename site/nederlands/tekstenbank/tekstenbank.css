@@ -43,3 +43,7 @@
   .tb-zoeken-rij,.tb-extra{grid-template-columns:minmax(0,1fr)}
 }
 .tb-poezie p{white-space:pre-wrap;overflow-wrap:anywhere}
+.tb-opdracht{border-block:1px solid var(--ol-line);padding-block:1rem;margin-block:1rem}
+.tb-opdracht label{display:block;max-width:68ch}
+.tb-opdracht textarea{display:block;width:100%;margin:.5rem 0;resize:vertical}
+.tb-model{border-left:4px solid var(--vak);padding:.55rem .75rem;background:var(--vak-soft);max-width:68ch}

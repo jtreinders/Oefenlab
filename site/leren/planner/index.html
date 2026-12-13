@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studieplanner · Oefenlab</title>
+<meta name="description" content="Plan je leerdoelen en toetsdata, verdeel je leertijd en vink je studiesessies af.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="planner.css">
+</head>
+<body data-vak="wiskunde">
+<main class="ol-wrap wrap">
+  <header class="ol-head">
+    <div><h1 class="ol-title">Studieplanner</h1>
+    <p class="ol-lead">Verdeel je leerdoelen over de dagen vóór je toetsen.</p>
+    <a href="../index.html">Zo leer je dit</a></div>
+  </header>
+  <div class="planner">
+    <div class="instellingen">
+      <section class="ol-card">
+        <h2 class="ol-h2" id="doelkop">Leerdoel toevoegen</h2>
+        <form id="doelform" class="velden" aria-labelledby="doelkop">
+          <label>Wat wil je kunnen?<input class="ol-input" name="titel" required maxlength="150"></label>
+          <label>Toetsdatum<input class="ol-input" name="toets" type="date" required></label>
+          <label>Minuten per sessie<input class="ol-input" name="minuten" type="number" min="5" max="120" value="15" required></label>
+          <label>Sessies op verschillende dagen<select class="ol-input" name="herhalingen"><option>1</option><option>2</option><option selected>3</option><option>4</option></select></label>
+          <label>Oefenen in een Oefenlab<select class="ol-input" name="lab"><option value="">Geen koppeling</option></select></label>
+          <div class="ol-row"><button class="ol-btn">Bewaar leerdoel</button><button type="button" class="ol-btn-ghost" id="annuleer" hidden>Annuleren</button></div>
+        </form>
+        <ul class="doellijst" id="doelen"></ul>
+      </section>
+      <section class="ol-card">
+        <h2 class="ol-h2">Beschikbare tijd</h2>
+        <p>Vul minuten per weekdag in. Gebruik 0 voor een vrije dag.</p>
+        <form id="tijdform">
+          <div class="week" id="tijd"></div>
+          <button class="ol-btn">Plan studiesessies</button>
+        </form>
+      </section>
+      <section class="ol-card">
+        <h2 class="ol-h2">Eigen planning meenemen</h2>
+        <p>De planning wordt in deze browser bewaard. Sla een bestand op voor een ander apparaat of als back-up.</p>
+        <button class="ol-btn-ghost" id="export" type="button">Planning downloaden</button>
+        <label>Planning openen<input id="import" type="file" accept=".json,application/json"></label>
+        <div id="importkeuze" hidden>
+          <p id="importinfo"></p>
+          <button class="ol-btn" id="vervang" type="button">Vervang mijn planning</button>
+          <button class="ol-btn-ghost" id="behoud" type="button">Annuleer import</button>
+        </div>
+      </section>
+    </div>
+    <section class="ol-card" aria-labelledby="agendakop">
+      <h2 class="ol-h2" id="agendakop">Studiesessies</h2>
+      <p id="status" role="status"></p>
+      <label id="voortganglabel" for="voortgang">0 van 0 sessies klaar</label>
+      <progress id="voortgang" value="0" max="1"></progress>
+      <div id="agenda"></div>
+    </section>
+  </div>
+</main>
+<script src="../labs.js"></script>
+<script type="module" src="planner.js"></script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>
