@@ -36,9 +36,11 @@ summary { cursor: pointer; align-content: center; }
 .rotor { animation: rotor 5s linear infinite; }
 @keyframes stream { to { stroke-dashoffset: -18; } }
 @keyframes rotor { to { transform: rotate(360deg); } }
-.out-of-view .stream, .out-of-view .rotor, .page-hidden .stream, .page-hidden .rotor { animation-play-state: paused; }
+.rotor-zij { animation: rotor-zij 5s ease-in-out infinite; }
+@keyframes rotor-zij { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(-1); } }
+.out-of-view .stream, .out-of-view .rotor, .out-of-view .rotor-zij, .page-hidden .stream, .page-hidden .rotor, .page-hidden .rotor-zij { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) {
-  .stream, .rotor { animation: none !important; }
+  .stream, .rotor, .rotor-zij { animation: none !important; }
 }
 .meter-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr)); gap: .4rem; margin: .65rem 0; }
 .meter-grid > div { background: var(--wash); border: 1px solid var(--line); padding: .42rem .6rem; border-radius: 8px; }
