@@ -17,7 +17,7 @@ const situaties = [
 // een vormfout die leerlingen tegenkomen en feedback bij die vorm.
 const teksten = {
   nl: [
-    ['Hoi! Ik ben Alex. En jij?','Ik heet Noor.','Leuk je te ontmoeten! Waar woon je?','Ik woon in Leiden.','Ik woon hier in de buurt.','Hoe heet jij van je achternaam?','Mijn achternaam is De Vries.','Ik Noor heet.','In een gewone hoofdzin staat de persoonsvorm hier vlak na het onderwerp: ik heet.'],
+    ['Hoi! Ik ben Alex. En jij?','Ik heet Noor.','Leuk je te ontmoeten! Waar woon je?','Ik woon in Leiden.','Ik woon hier in de buurt.','Wat is je achternaam?','Mijn achternaam is De Vries.','Ik Noor heet.','In een gewone hoofdzin staat de persoonsvorm hier vlak na het onderwerp: ik heet.'],
     ['Waarmee kan ik je helpen?','Ik begrijp vraag twee niet.','Wat vind je moeilijk?','Ik begrijp het laatste woord niet.','Kunt u een voorbeeld geven?','Bij welke opdracht?','Bij opdracht drie, alstublieft.','Ik niet vraag twee begrijp.','Zet de persoonsvorm begrijp op de tweede plaats. Niet staat hier achter vraag twee.'],
     ['Goedemiddag. Kan ik u helpen?','Heeft u deze trui in maat M?','Wilt u hem passen?','Ja, graag. Waar is de paskamer?','Heeft u deze trui ook in het blauw?','Ja. Welke maat draagt u?','Ik draag maat M.','Heeft u deze trui in blauw het?','De vaste combinatie is in het blauw. Met een zelfstandig naamwoord kan ook: een blauwe trui.'],
     ['Wat wilt u bestellen?','Ik wil graag de soep.','Wilt u er brood bij?','Ja, graag.','Voor mij een glas water, alstublieft.','Met of zonder prik?','Zonder prik, graag.','Ik wil graag een water glas.','Zeg een glas water. Het woord glas noemt de hoeveelheid of verpakking.'],
