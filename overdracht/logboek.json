@@ -6813,5 +6813,45 @@
       "gedeeld/taallab.js",
       "nederlands/taallabs/grammatica/mengen.js"
     ]
+  },
+  {
+    "id": "grenzen-fijnere-kaart-en-zoom",
+    "publicatiedatum": null,
+    "titel": "Grenzen door de tijd: fijnere kaart en inzoomen",
+    "omschrijving": "De grenzen volgen nu de Rijn, de Maas en de Schelde, en vóór 1932 zie je de Zuiderzee in plaats van Flevoland. Je kunt inzoomen met de knoppen, het toetsenbord of door te knijpen; op de Lage Landen krijg je extra detail.",
+    "vak": "geschiedenis",
+    "lab": "geschiedenis/tijdreislab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1467
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "geschiedenis/tijdreislab/grenzen.js",
+      "geschiedenis/tijdreislab/zoom.js"
+    ]
+  },
+  {
+    "id": "geschiedenis-oefenen-leerpad",
+    "publicatiedatum": null,
+    "titel": "Geschiedenis: oefenen op de kaart en in het model",
+    "omschrijving": "Grenzen door de tijd, Industriële revolutie en Handelsroutes hebben nu een leerpad met minstens twaalf vragen. Je wijst gebieden aan op de kaart, herkent het tijdvak bij een kaart zonder jaartal, voorspelt wat er in de fabrieksstad gebeurt en rekent reistijden uit in stappen.",
+    "vak": "geschiedenis",
+    "lab": "geschiedenis/industriele-revolutie/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1468
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "geschiedenis/lab.js",
+      "geschiedenis/industriele-revolutie/oefenen.js"
+    ]
   }
 ]
