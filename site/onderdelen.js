@@ -187,7 +187,7 @@ window.ONDERDELEN = [
   /* ================= Ontwikkelmarathon ================= */
   {
     vak: "aardrijkskunde", onderwerp: "platentektoniek",
-    titel: "Platentektonieklab", soort: "Simulatie",
+    titel: "Platentektoniek en aardbevingen", soort: "Lab",
     schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
     tekst: "Kies een plek op de kaart. Onderzoek plaatgrenzen, aardbevingen en tsunami’s.",
     zoektekst: "Onderzoek plaattektoniek, divergentie, convergentie, transformbreuken, subductie, gebergtevorming, vulkanisme, P- en S-golven en tsunami’s.",
@@ -196,7 +196,7 @@ window.ONDERDELEN = [
   },
   {
     vak: "aardrijkskunde", onderwerp: "waterbeheer",
-    titel: "Waterbouwlab", soort: "Simulatie",
+    titel: "Sluizen, dijken en polders", soort: "Lab",
     schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
     tekst: "Bedien een sluis. Onderzoek dijkkwel, polderpeil en afvalwaterzuivering.",
     zoektekst: "Schut een schip. Onderzoek waterdruk, grondwater, kwel, piping, polders, gemalen, peilbeheer en de stappen in een rioolwaterzuivering.",
@@ -232,16 +232,16 @@ window.ONDERDELEN = [
   },
   {
     vak: "biologie", onderwerp: "cellen",
-    titel: "Osmoselab", soort: "Lab",
-    schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
+    titel: "Osmose", soort: "Lab",
+    schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
     tekst: "Laat cellen zwellen of krimpen en ontdek hoe osmose, turgor en plasmolyse werken.",
-    zoektekst: "Verander de concentratie buiten een plantencel of dierlijke cel. Volg watertransport en vergelijk turgor en plasmolyse met microscoopbeelden. Instap vanaf vmbo-t en havo, met verdieping over waterpotentiaal.",
+    zoektekst: "Verander de concentratie buiten een plantencel of dierlijke cel. Volg watertransport en vergelijk turgor en plasmolyse met microscoopbeelden. Voor havo en vwo, met verdieping over waterpotentiaal.",
     plaatje: "img/osmoselab.jpg",
     bestand: "biologie/osmose/osmoselab.html"
   },
   {
     vak: "biologie", onderwerp: "cellen",
-    titel: "Fotosyntheselab", soort: "Lab",
+    titel: "Fotosynthese", soort: "Lab",
     schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
     tekst: "Verander licht, CO₂ en temperatuur en ontdek welke factor fotosynthese beperkt.",
     zoektekst: "Onderzoek chloroplasten, bruto en netto fotosynthese en beperkende factoren. Vergelijk responscurves voor licht, CO₂ en bladtemperatuur.",
@@ -2387,6 +2387,24 @@ window.ONDERDELEN = [
     tekst: "Volg de lucht van je neus tot in je longblaasjes. Ontdek gaswisseling en verbranding.", zoektekst: "Volg de lucht van je neus tot in je longblaasjes, in een tekening of een 3D-lichaam. Ontdek gaswisseling en verbranding, wat roken met je longen doet en hoe dieren ademen. Met temperatuurregeling en vwo-verdieping over ventilatie, diffusie, partiële druk en hemoglobine.",
     plaatje: "img/ademhalingslab.jpg",
     bestand: "biologie/ademhaling/ademhalingslab.html"
+  },
+  {
+    vak: "biologie", onderwerp: "ademhaling",
+    titel: "Gaswisseling en hemoglobine (vwo)", soort: "Lab",
+    schooltype: "vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Onderzoek ventilatie, diffusie in de longblaasjes en hoe hemoglobine zuurstof bindt.",
+    zoektekst: "Verander teugvolume, ademfrequentie en partiële druk. Onderzoek dode ruimte, diffusie in het longblaasje, de verzadigingscurve van hemoglobine en het Bohr-effect.",
+    plaatje: "img/ademhaling-vwo.jpg",
+    bestand: "biologie/ademhaling/ademhaling-vwo.html"
+  },
+  {
+    vak: "biologie", onderwerp: "ademhaling",
+    titel: "Temperatuurregeling", soort: "Lab",
+    schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Ontdek hoe je lichaam warm blijft bij kou en afkoelt bij warmte en sporten.",
+    zoektekst: "Volg de regelkring van de hypothalamus. Onderzoek rillen, zweten, doorbloeding van de huid, de warmtebalans en negatieve terugkoppeling.",
+    plaatje: "img/temperatuurregeling.jpg",
+    bestand: "biologie/ademhaling/temperatuurregeling.html"
   },
   {
     vak: "biologie", onderwerp: "ecologie",
