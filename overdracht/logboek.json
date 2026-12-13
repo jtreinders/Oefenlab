@@ -6701,5 +6701,34 @@
       "presentatielab/index.html",
       "presentatielab/dias/leerstrategieen.dias.js"
     ]
+  },
+  {
+    "id": "kwaliteitsronde-nieuwe-labs-december",
+    "publicatiedatum": null,
+    "titel": "Kwaliteitsronde: nieuwe onderdelen beter vindbaar en fouten hersteld",
+    "omschrijving": "Ruim veertig nieuwe onderdelen hebben een duidelijke naam zonder ‘lab’ gekregen. Zes onderdelen hebben nu een eigen tegel, zoals Sensoren en meettechniek, Uitspraak en Temperatuurregeling. Fouten zijn hersteld: grenzen op de historische kaart, het polderpeil van de Haarlemmermeer, een antwoord bij Van atoom tot heelal, opstellingen bij Tactiek en enkele technische tekeningen. Antwoorden staan nu in wisselende volgorde en hints verklappen het antwoord niet meer.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Nieuwe onderdelen december",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1451,
+      1452,
+      1453,
+      1454,
+      1455,
+      1456,
+      1457,
+      1458
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "onderdelen.js",
+      "geschiedenis/tijdreislab/atlas.js",
+      "natuurkunde/schaallab/werkvormen.js",
+      "techniek/machines/app.js"
+    ]
   }
 ]
