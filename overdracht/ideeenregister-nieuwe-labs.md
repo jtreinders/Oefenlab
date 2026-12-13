@@ -93,3 +93,19 @@ Bijgewerkt voor [werkplan #1290](https://github.com/jtreinders/Oefenlab/issues/1
 ## Intake bij verdere uitwerking
 
 Noteer per idee: doelgroep/schoolniveau, leerdoelen, wat de leerling ziet, welke variabelen instelbaar zijn, welke feedback en grafieken verschijnen, aansluiting op bestaande labs, wetenschappelijke/didactische modelgrenzen, toegankelijkheid en technische complexiteit. Wijzig de website pas na een apart ontwikkelbesluit. Werk bij voorkeur via eigen branch en PR.
+
+
+## Onderwijsondersteuning · #1290, werkpakket T
+
+De bestaande I-ID's blijven van toepassing op de oorspronkelijke ideeën.
+Dit werkpakket gebruikt de deelletters uit de opdracht voor sessie 21
+en verwijst naar de [implementatie-PR #1381](https://github.com/jtreinders/Oefenlab/pull/1381)
+en de [overdracht](onderwijsondersteuning-sessie-21.md).
+
+| Werkpakket | Status | Pad |
+| --- | --- | --- |
+| A · Leerstrategieën (#545, #987) | In ontwikkeling. Zeven leerproeven, oefenrondes en tekenchecks. | `leren/strategie/index.html` |
+| B · Tekstenbank | Gerealiseerd in de bestaande Tekstenbank. 150 geschreven fragmenten met opdrachten. | `nederlands/tekstenbank/index.html?selectie=met-opdracht` |
+| C · Toetslab (#647, #841, #843) | In ontwikkeling. Toetsmatrijs en 28 leerstrategievragen. OBIT is deels gerealiseerd als pilot. | `toetslab/matrijs/index.html` |
+| D · Studieplanner | In ontwikkeling. Lokale planning, import en export. | `leren/planner/index.html` |
+| E · Presentatielab | Gerealiseerd in het bestaande Presentatielab. Klasvragen, bediening en statische export. | `presentatielab/index.html#leerstrategieen` |

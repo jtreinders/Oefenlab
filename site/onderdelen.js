@@ -2400,6 +2400,31 @@ window.ONDERDELEN = [
     bestand: "toetslab/toetslab.html"
   },
 
+  {
+    vak: "toetslab", onderwerp: "toetsen",
+    titel: "Leerstrategieën", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Probeer zeven leerstrategieën en ontdek het verschil tussen herkennen en zelf ophalen.", zoektekst: "Actief ophalen, gespreid leren, afwisselend oefenen, zelfuitleg, conceptmaps, uitgewerkte voorbeelden en leren van fouten.",
+    plaatje: "img/leerstrategieen.jpg",
+    bestand: "leren/strategie/index.html"
+  },
+  {
+    vak: "toetslab", onderwerp: "toetsen",
+    titel: "Studieplanner", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
+    soort: "Hulpmiddel",
+    tekst: "Verdeel je leertaken over de dagen vóór je toetsen en vink af wat af is.", zoektekst: "Plan leerdoelen en gespreide herhaling met een weekbudget. Vink je sessies af en download je planning.",
+    plaatje: "img/studieplanner.jpg",
+    bestand: "leren/planner/index.html"
+  },
+  {
+    vak: "toetslab", onderwerp: "toetsen",
+    titel: "Toetsmatrijs", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
+    soort: "Hulpmiddel",
+    tekst: "Maak een toets met vaste vragen en controleer leerdoelen, classificatie en punten.", zoektekst: "Selecteer en bewerk vragen. Controleer RTTI, moeilijkheid en punten en exporteer toets plus correctiemodel.",
+    plaatje: "img/toetsmatrijs.jpg",
+    bestand: "toetslab/matrijs/index.html"
+  },
+
   /* ================= Presentaties (alle vakken) ================= */
   {
     vak: "presentatielab", onderwerp: "presentaties",
