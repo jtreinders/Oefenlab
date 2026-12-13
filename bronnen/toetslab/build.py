@@ -22,7 +22,7 @@ def bouw(out,stil=False):
     shell=lees(d/'shell.html')
     (out/'site/toetslab/banken').mkdir(parents=True,exist_ok=True)
     # losse versie (alles in één bestand)
-    solo=shell.replace('/*CSS*/',css).replace('/*JS*/',eng).replace('<!--BANKS-->','\n'.join(f'<script>\n{lees(d/"banken"/b)}\n</script>' for b in banks)).replace('<!--TERUG-->','')
+    solo=shell.replace('/*CSS*/',css).replace('/*JS*/',eng).replace('<!--BANKS-->','\n'.join(f'<script>\n{lees(d/"banken"/b)}\n</script>' for b in banks)).replace('<!--TERUG-->','').replace('<!--MATRIJS-->','')
     solo=solo.replace('<!--CSSLINK-->','<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Kalam:wght@700&display=swap">')
     # losse versie: plaatjes van de site als data-URI (op de site staan ze al)
     for pad,f in [('../biologie/spijsvertering/spijsvertering-plaat.jpg','spijsvertering-plaat.jpg')]:
@@ -30,6 +30,7 @@ def bouw(out,stil=False):
     schrijf(out/'toetslab.html',solo)
     # siteversie: motor in de pagina, banken als losse bestanden
     site=shell.replace('/*CSS*/',lees(d/'style.css')).replace('/*JS*/',eng).replace('<!--CSSLINK-->','<link rel="stylesheet" href="../gedeeld/oefenlab.css">')
+    site=site.replace('<!--MATRIJS-->','<p><a href="matrijs/">Toetsmatrijs voor docenten</a></p>')
     site=site.replace('</head>','  <link rel="canonical" href="https://jtreinders.nl/toetslab/toetslab.html">\n</head>',1)  # onafhankelijk van overige head-componenten
     site=site.replace('<!--BANKS-->','\n'.join(f'<script src="banken/{b}"></script>' for b in banks)).replace('<!--TERUG-->','<script src="../terug.js" defer></script>')
     schrijf(out/'site/toetslab/toetslab.html',over_onderdeel('toetslab/toetslab.html',site))

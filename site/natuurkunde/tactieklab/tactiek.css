@@ -1,0 +1,16 @@
+/* Aanvullingen voor Tactiek bij teamsporten, bovenop lo/sportlab.css. */
+.tactiek-zones{margin:4px 0 0;padding-left:1.2em;text-align:left;font-size:.9rem}
+.tactiek-zones li{margin:2px 0}
+.tactiek-zones li.overtal{color:var(--good)}
+.tactiek-zones li.ondertal{color:var(--bad)}
+.tactiek-oefen{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 12px;margin:6px 0 0}
+.tactiek-oefen dt{font-weight:700}
+.tactiek-oefen dd{margin:0}
+.wstep ul{margin:0;padding-left:1.2em}
+.wstep li{margin:3px 0}
+.tactiek-kaarten .btn,.tactiek-keuzes .btn{flex:1 1 auto}
+.tactiek-kaarten .btn[aria-pressed=true],.tactiek-keuzes .btn[aria-pressed=true]{background:var(--wash);border-color:var(--vak);color:var(--ink);box-shadow:inset 0 0 0 1px var(--vak)}
+@media(max-width:520px){.tactiek-oefen{grid-template-columns:1fr}.tactiek-oefen dd{margin-bottom:6px}}
+.nw{white-space:nowrap}
+.sport-layout #oefen .step h2{font-size:clamp(1.15rem,1rem + 1vw,1.5rem);line-height:1.3}
+.tactiek-noot{margin:0 0 6px;text-align:left;font-size:.92rem}

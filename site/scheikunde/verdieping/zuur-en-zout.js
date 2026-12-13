@@ -9,7 +9,7 @@ const zoutKeuzes = [['carbonaat', 'CaCO₃ en pH'], ['lood', 'PbCl₂ en het gem
   ['selectief', 'AgCl en PbCl₂ selectief neerslaan']];
 
 export const amfolyten = {
-  titel: 'Aminozuren en hun lading', niveau: 'Vwo', terug: ['../amfolyten/', 'Amfolyten'],
+  titel: 'Aminozuren en hun lading', niveau: 'Vwo · verdieping (buiten de syllabus)', terug: ['../amfolyten/', 'Amfolyten'],
   intro: 'Onderzoek welk aminozuur naar welke elektrode zou bewegen. Vergelijk glycine met aminozuren die een extra zuurgroep of aminogroep hebben.',
   bronnen: [['IUPAC Gold Book · isoelectric point', 'https://goldbook.iupac.org/terms/view/I03275'],
     ['Amfolyten · water, fosfaat en koolzuur', '../amfolyten/'], ['Buffers · fosfaat en zuur-baseparen', '../buffers/']],

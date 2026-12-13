@@ -101,20 +101,22 @@ function pvImage(p, r) {
   `);
 }
 function windImage(p, r) {
-  const blade = '<path d="M204 145 Q195 104 204 47 Q207 34 213 37 Q219 67 219 96 L214 145Z" fill="url(#metal)" stroke="#18334e" stroke-width="2"/>';
-  return svg('Doorsnede van windrotor, gondel, tandwielkast, generator en verstelbare bladhoek', `
+  // Zijaanzicht: de rotor staat dwars op de wind, dus de bladen zie je van opzij als smalle staven.
+  // Draaien = een blad wordt korter en langer (cosinus); drie bladen 120° uit fase.
+  const blade = '<path d="M205 145 L203 44 Q209 34 215 44 L215 145Z" fill="url(#metal)" stroke="#18334e" stroke-width="2"/>';
+  const turn = r.rpm ? Math.max(1.6, 90 / r.rpm) : 0;
+  const side = (phase, still) => `<g class="${turn ? 'rotor-zij' : ''}" style="transform-origin:210px 145px;transform:scaleY(${still});${turn ? `animation-duration:${turn}s;animation-delay:${-phase * turn}s` : ''}">${blade}</g>`;
+  return svg('Zijaanzicht in doorsnede van windrotor, gondel, tandwielkast, generator en verstelbare bladhoek', `
     <path d="M477 170h33l18 140h-68z" fill="url(#metal)" stroke="${C.ink}" stroke-width="2"/>
-    <circle cx="210" cy="145" r="109" fill="#c5e4f2" fill-opacity=".4" stroke="#7397af" stroke-width="2" stroke-dasharray="6 6"/>
+    <ellipse cx="210" cy="145" rx="9" ry="109" fill="#c5e4f2" fill-opacity=".4" stroke="#7397af" stroke-width="2" stroke-dasharray="6 6"/>
     ${[89, 140, 191].map(y => flow(`M32 ${y}h62`, C.water, p.speed / 30)).join('')}
     ${label(30, 55, 'Wind')}
     ${rect(310, 97, 275, 97, 'url(#metal)', 24)}
     ${rect(322, 108, 252, 72, '#eff7fa', 15)}
     ${line('M208 145H484', C.ink, 13)}
     ${flow('M218 145H464', C.sun, r.shaft / r.rated)}
-    <g class="${r.rpm ? 'rotor' : ''}" style="transform-origin:210px 145px;animation-duration:${r.rpm ? Math.max(1.6, 90 / r.rpm) : 1}s">
-      ${blade}<g transform="rotate(120 210 145)">${blade}</g><g transform="rotate(240 210 145)">${blade}</g>
-    </g>
-    <circle cx="210" cy="145" r="15" fill="url(#metal)" stroke="${C.ink}" stroke-width="2"/>
+    ${side(0, 1)}${side(1 / 3, -0.5)}${side(2 / 3, -0.5)}
+    <path d="M214 128 Q184 132 182 145 Q184 158 214 162Z" fill="url(#metal)" stroke="${C.ink}" stroke-width="2"/>
     ${[369, 400].map((x, i) => `<circle cx="${x}" cy="${i ? 150 : 135}" r="${i ? 13 : 20}" fill="url(#hatch)" stroke="${C.ink}" stroke-width="3"/>`).join('')}
     ${rect(447, 122, 91, 47, '#c6d9e3')}
     ${[465, 477, 489, 501, 513].map(x => line(`M${x} 126v39`, C.hot, 3)).join('')}

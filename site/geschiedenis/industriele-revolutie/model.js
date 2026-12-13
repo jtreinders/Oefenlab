@@ -44,7 +44,7 @@ export function grow(city, settings) {
   const homes = city.homes + Math.round(10 + settings.housing * (1 + factories / 32));
   const overcrowding = Math.max(0, Math.round((1 - homes * 5 / population) * 100));
   const rent = Math.round(100 + overcrowding * 2.2);
-  const wage = Math.round(100 + clamp((jobs / population - .10) * 410, -25, 115) + 10 * enforcement);
+  const wage = Math.round(100 + clamp((jobs / population - .10) * 410, -25, 115));
   const realWage = Math.round(wage / (.66 + .34 * rent / 100));
   const children = Math.round(jobs * (.25 + overcrowding / 380) * (1 - enforcement));
   return {year,population,rural,urbanisation:Math.round(population/(population+rural)*100),

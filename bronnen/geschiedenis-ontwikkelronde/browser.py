@@ -31,7 +31,7 @@ def check_layout(page, width, lab):
     open_lab(page, lab)
     expect(tab(page, "Vrij proberen")).to_have_attribute("aria-selected", "true")
     assert page.evaluate("document.documentElement.scrollWidth") == width
-    expect(page.get_by_role("link", name="Terug naar alle vakken")).to_have_attribute(
+    expect(page.get_by_role("link", name="Terug naar Geschiedenis")).to_have_attribute(
         "href", f"{BASE}/index.html#vak-geschiedenis"
     )
 
@@ -129,15 +129,15 @@ def workforms(page, lab):
             display = page.locator("#caption").inner_text()
             action(page, "inspect-alternate")
             assert page.locator("#caption").inner_text() != display
-        options = page.get_by_role("radio")
+        option = lambda value: page.locator(f'#oefen input[name="answer"][value="{value}"]')
         if index == 0:
-            options.nth(1).check()
+            option((answer + 1) % 3).check()
             page.get_by_role("button", name="Controleer").click()
             expect(page.locator("#oefen .fb")).to_contain_text("Probeer opnieuw")
             tab(page, "Vrij proberen").click()
             tab(page, "Oefenen").click()
             expect(page.locator("#oefen .fb")).to_contain_text("Probeer opnieuw")
-        options.nth(answer).check()
+        option(answer).check()
         page.get_by_role("button", name="Controleer").click()
         expect(page.locator("#oefen .fb")).to_contain_text("Goed.")
         action(page, "practice-next")
@@ -190,7 +190,7 @@ def main():
         expect(blocked.locator('[data-action="flow"]')).to_be_hidden()
         open_lab(blocked, LABS[0], "?werkvorm=uitleg")
         expect(tab(blocked, "Uitleg")).to_have_attribute("aria-selected", "true")
-        print("Alle labs: geblokkeerde opslag. Handelslab: minder beweging. Tijdreislab: uitlegdeeplink.")
+        print("Alle labs: geblokkeerde opslag. Handelsroutes: minder beweging. Grenzen door de tijd: uitlegdeeplink.")
         assert not errors, errors
         browser.close()
 

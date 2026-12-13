@@ -55,7 +55,7 @@ test('Darcy discharge, pressure and filter are distinct responses', () => {
 });
 
 test('polder conserves volume and switches independently of step size', () => {
-  const p={rain:4,catchment:.4,seepage:.15,target:-1.6,pumps:2,capacity:.95};
+  const p={rain:4,catchment:.4,seepage:.15,target:-6,pumps:2,capacity:.95};
   const first=newPolder();
   const next=polderAt(p,first,24);
   let split=first;

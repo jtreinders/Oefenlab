@@ -31,12 +31,14 @@ const oefeningen = {
    ['voetbal',-1], ['eiffeltoren',2], ['rode-bloedcel',-6], ['dna',-9], ['aarde',7], ['waarneembare-heelal',26],
  ],
  ratio: [
-   ['voetbal','mens',8], ['blauwe-vinvis','eiffeltoren',13], ['rode-bloedcel','dna',4000],
+   ['voetbal','mens',8], ['blauwe-vinvis','eiffeltoren',13], ['dna','rode-bloedcel',4000],
    ['aarde','jupiter',11], ['aarde','aarde-maan',30], ['melkweg','waarneembare-heelal',930000],
  ],
 };
 const $ = selector => document.querySelector(selector);
 const label = waarde => wetenschappelijk(waarde,3);
+// Vier opeenvolgende tienmachten rond het goede antwoord; het goede antwoord staat op een willekeurige plek.
+const tienmachten = () => { const start = -Math.floor(Math.random()*4); return [start,start+1,start+2,start+3]; };
 
 export function maakWerkvormen(ids,focusObject) {
  let stap = 0, speler = null, nummer = 0, beoordeeld = false, foutloos = 0, hadFout = false, hulp = 2;
@@ -113,15 +115,15 @@ export function maakWerkvormen(ids,focusObject) {
    let opties, toon;
    if (soort === 'schat') {
      correct = b;
-     opties = [b-2,b-1,b,b+1];
+     opties = tienmachten().map(k => b+k);
      toon = waarde => macht(waarde)+' m';
-     $('#vraag').textContent = 'Met welke macht van tien begint de maat van '+a.naam+' in wetenschappelijke notatie? ('+a.maat+')';
+     $('#vraag').textContent = 'Welke macht van tien hoort bij de maat van '+a.naam+' in wetenschappelijke notatie? ('+a.maat+')';
      tip = 'Zet om naar meter. Schrijf daarna een getal tussen 1 en 10, gevolgd door een macht van tien.';
      uitleg = 'De maat is '+(si(a.meter) || label(a.meter)+' m')+' = '+label(a.meter)+' m.';
    } else {
      const tweede = ids.get(b);
      correct = c;
-     opties = [c/10,c,c*10,c*100];
+     opties = tienmachten().map(k => k===0 ? c : c*10**k);
      toon = waarde => label(waarde)+' keer';
      $('#vraag').textContent = a.naam+' · '+label(a.meter)+' m. '+tweede.naam+' · '+label(tweede.meter)+' m. Hoeveel keer zo groot is de tweede maat ongeveer?';
      tip = 'Beide maten staan in meter. Deel de tweede maat door de eerste.';

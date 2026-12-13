@@ -1,0 +1,18 @@
+.planner{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:1rem;align-items:start}
+.instellingen,.velden,.doellijst,#agenda{display:grid;gap:.8rem}
+.planner label{display:block;font-weight:bold}
+.planner input:not([type=checkbox]),.planner select,.planner progress{display:block;width:100%;min-width:0}
+.planner input,.planner select{min-height:44px;font:inherit}
+.planner [type=file]{font:inherit;margin-top:.4rem}
+.week{display:grid;grid-template-columns:repeat(auto-fit,minmax(5.8rem,1fr));gap:.5rem;margin-bottom:.8rem}
+.doellijst,.dag ul{list-style:none;padding:0;margin:0}
+.doellijst li,.studietaak{border-top:1px solid var(--ol-line);padding:.6rem 0;overflow-wrap:anywhere}
+.dag{border:1px solid var(--ol-line);border-radius:10px;padding:.7rem 1rem}
+.dag h3{margin:0;color:var(--vak);font-size:1.05rem}
+.dag h3 span{font-weight:normal;color:var(--ol-soft)}
+.studietaak label{display:flex;align-items:center;gap:.55rem;min-height:44px}
+.studietaak input{width:1.2em;height:1.2em;flex:none;accent-color:var(--vak)}
+.studietaak div,.studietaak a{margin-left:1.85rem}
+#voortgang{accent-color:var(--vak);margin:.35rem 0 1rem}
+[hidden]{display:none!important}
+@media(max-width:780px){.planner{grid-template-columns:minmax(0,1fr)}}

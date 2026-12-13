@@ -20,6 +20,16 @@ export function knop(actie, tekst, primair = false, uit = false) {
   return `<button type="button" class="btn${primair ? '' : ' sec'}" data-actie="${actie}" ${uit ? 'disabled' : ''}>${tekst}</button>`;
 }
 
+// Husselt de volgorde van de antwoorden, zodat het goede antwoord niet steeds op dezelfde plek staat.
+function hussel(aantal) {
+  const volgorde = [...Array(aantal).keys()];
+  for (let i = aantal - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [volgorde[i], volgorde[j]] = [volgorde[j], volgorde[i]];
+  }
+  return volgorde;
+}
+
 export function startProef(lab) {
   const sleutel = `${lab.id}-proef-v1`;
   function lees() {
@@ -124,13 +134,14 @@ export function startProef(lab) {
     } else {
       const [titel, context, opties, juist, hint, verklaring, instellingen] = vraag;
       const { gekozen, antwoord, niveau, toonHint } = ronde;
+      const volgorde = ronde.volgorde?.[ronde.positie]?.length === opties.length ? ronde.volgorde[ronde.positie] : opties.map((_,i) => i);
       werkblad.innerHTML = `<section class="card">
         <div class="qhead"><strong>Vraag ${ronde.positie + 1} van ${totaal}</strong>
           <span class="sup"><span aria-hidden="true">${['●●●','●●○','●○○'][niveau]}</span> ${hulp[niveau]}</span>
           ${knop('stop', 'Stoppen')}</div>
         <h2 id="stap-titel" tabindex="-1">${titel}</h2><p>${context}</p>
         <form class="left">
-          <fieldset class="proef-antwoorden"><legend>Kies je antwoord</legend>${opties.map((optie,i) =>
+          <fieldset class="proef-antwoorden"><legend>Kies je antwoord</legend>${volgorde.map(i => [opties[i], i]).map(([optie,i]) =>
             `<label><input type="radio" name="antwoord" value="${i}" ${i === gekozen ? 'checked' : ''} ${antwoord === juist ? 'disabled' : ''}>${optie}</label>`).join('')}</fieldset>
           ${niveau === 0 || toonHint ? `<p class="hand">${hint}</p>` : ''}
           <div class="actions">
@@ -274,7 +285,8 @@ export function startProef(lab) {
     }
 
     if (actie === 'start') {
-      ronde = { positie: 0, niveau: 0, reeks: 0, resultaten: [], gekozen: null, antwoord: null, fout: false, toonHint: false };
+      ronde = { positie: 0, niveau: 0, reeks: 0, resultaten: [], gekozen: null, antwoord: null, fout: false, toonHint: false,
+        volgorde: lab.vragen.map(v => hussel(v[2].length)) };
     } else if (actie === 'stop') {
       ronde = null;
     } else if (actie === 'hint') {

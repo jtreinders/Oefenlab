@@ -1,5 +1,4 @@
 [hidden] { display: none !important; }
-body[data-vak="techniek"] { --vak: #475569; --vak-soft: #e8eef5; }
 .wrap { max-width: 1370px; }
 .top .tabs { margin-left: auto; }
 .modulekeuze { display: grid; grid-template-columns: minmax(0, 3fr) minmax(104px, 1fr); gap: 12px; margin-bottom: 16px; }

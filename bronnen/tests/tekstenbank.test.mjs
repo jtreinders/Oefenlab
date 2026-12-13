@@ -76,7 +76,9 @@ test('leerjaar 1 heeft een eigen, passende leesselectie en sluit beschouwen uit'
   const selectie = zoek(index, {selectie:'leerjaar-1-informatief'});
   assert.equal(selectie.length, 30);
   assert.deepEqual(new Set(selectie.map(x => x.id)), new Set(oefeningen.leestekst_ids));
-  assert.equal(zoek(index, {doel:'informeren'}).filter(x => !x.referentieniveau_inschatting && x.leesselectie !== 'op-weg-1f').length, 0);
+  const opstaproutes = new Set(['op-weg-1f', 'oefenteksten-op-weg-1f']);
+  assert(zoek(index, {doel:'informeren'}).every(x => x.referentieniveau_inschatting ||
+    (opstaproutes.has(x.leesselectie) && x.woordsteun)));
   assert(selectie.every(x => x.primair_tekstdoel === 'informeren' && x.woorden >= 150 && x.woorden <= 350));
   assert(zoek(index, {selectie:'leerjaar-1-informatief', niveau:'1F'}).some(x => x.referentieniveau_inschatting === '1F–2F'));
   assert.equal(zoek(index, {selectie:'leerjaar-1-informatief', niveau:'3F'}).length, 0);

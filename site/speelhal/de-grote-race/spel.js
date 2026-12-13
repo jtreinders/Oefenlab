@@ -15,7 +15,9 @@
 
   const OPSLAG = 'degroterace_instellingen';
   const aanraakscherm = !!(window.matchMedia && matchMedia('(pointer: coarse)').matches);
-  const inst = Object.assign({ stand: 'normaal', autoZwem: aanraakscherm, autoStuur: aanraakscherm }, SH.lees(OPSLAG, {}));
+  const inst = Object.assign({ stand: 'normaal', autoZwem: aanraakscherm, autoStuur: aanraakscherm, vorm: 'niet', soa: false, dag: null }, SH.lees(OPSLAG, {}));
+  if (!D.standen[inst.stand]) inst.stand = 'normaal';
+  if (inst.vorm !== 'wel') inst.vorm = 'niet';
 
   /* ---------- parcours ---------- */
   const K = D.SCHAAL, DX = D.VROUW_DX;
@@ -58,29 +60,53 @@
   const toetsen = {};
   let aanraak = null, knopStuur = 0;
 
+  /* Wanneer is er een eicel? Spelvorm "Wel zwanger worden": volgt uit de gekozen dag en de (toevallige) eisprong.
+     Een zaadcel leeft ongeveer 5 dagen, een eicel 12 tot 24 uur. Vruchtbare dagen: 5 dagen vóór de eisprong t/m de dag erna (dan is de eicel er soms nog). */
+  function bepaalEicel(st) {
+    const kant = () => Math.random() < 0.5 ? 'PL' : 'PR';
+    if (inst.vorm !== 'wel') {
+      const eicel = Math.random() < 0.75 ? kant() : null;   // 1 op de 4: nog geen eisprong
+      return { eicel, geenEisprong: !eicel && Math.random() < 0.15, wachtDagen: 0, cyclus: null, vruchtbaar: null };
+    }
+    const C = D.cyclus, dag = inst.dag || 14;
+    const ep = Math.random() < C.kansGeen ? null : C.eisprongVan + Math.floor(Math.random() * (C.eisprongTot - C.eisprongVan + 1));
+    const delta = ep === null ? null : ep - dag;
+    const cyclus = { dag, eisprong: ep, delta };
+    if (delta === 0 || delta === 1) return { eicel: kant(), geenEisprong: false, wachtDagen: 0, cyclus, vruchtbaar: true };
+    // eisprong was gisteren: een eicel leeft 12 tot 24 uur, dus soms is hij er nog (hier: de helft van de keren)
+    if (delta === -1) { cyclus.gisteren = true; if (Math.random() < 0.5) return { eicel: kant(), geenEisprong: false, wachtDagen: 0, cyclus, vruchtbaar: true }; return { eicel: null, geenEisprong: true, wachtDagen: 0, cyclus, vruchtbaar: true }; }
+    if (delta !== null && delta >= 2 && delta <= 5) return { eicel: null, geenEisprong: false, wachtDagen: delta, cyclus, vruchtbaar: true };
+    return { eicel: null, geenEisprong: true, wachtDagen: 0, cyclus, vruchtbaar: false };
+  }
   function nieuweRace() {
-    const st = D.standen[inst.stand];
-    const eicel = Math.random() < 0.75 ? (Math.random() < 0.5 ? 'PL' : 'PR') : null;   // 1 op de 4: nog geen eisprong
+    const st = D.standen[inst.stand], moeilijk = inst.stand === 'moeilijk';
+    const E = bepaalEicel(st), eicel = E.eicel;
     S = {
       st, t: 0, eicel, eicelPos: eicel ? PAD[eicel][ampullaIdx(eicel)] : null, eicelReis: null,
-      eisprongOp: null, wachtStart: null, geenEisprong: !eicel && Math.random() < 0.15,
-      racers: [], dingen: [], kistjes: [], fructose: [], wbc: [], menigte: [], tekst: [],
-      zone: null, splash: null, herkansing: false, gezien: {}, kantKeuze: null, condoom: null, pech: [], pechKlok: 0,
+      eisprongOp: null, wachtStart: null, geenEisprong: E.geenEisprong, wachtDagen: E.wachtDagen, cyclus: E.cyclus, vruchtbaar: E.vruchtbaar,
+      basis: E, methode: inst.vorm === 'wel' ? 'geen' : null, blokY: 0, blokT: 0, blokGeraakt: false,
+      racers: [], dingen: [], kistjes: [], fructose: [], wbc: [], menigte: [], stroom: [], tekst: [],
+      zone: null, splash: null, herkansing: false, gezien: {}, kantKeuze: null, pech: [], pechKlok: 0,
       lozing: null, eersteAankomst: null, slijmAf: 0, intro: { t: 0, duur: 4.5, deel: 'man' },
       sterren: { nooitWbc: true, goedeKant: null }, cam: { x: 0, y: 0 }
     };
-    for (let i = 0; i < 8; i++) {
-      const b = PAD.P1[2 + (i % 4) * 2];
-      S.racers.push({ id: i, naam: D.namen[i], kleur: D.kleuren[i], mens: i === 0, pad: 'P1', idx: 2 + (i % 4) * 2,
-        x: b.x + (i < 4 ? -18 : 18), y: b.y, hoek: 1.0, v: 0,
+    const kleuren = moeilijk ? D.kleurenMoeilijk : D.kleuren;
+    for (let i = 0; i < st.aantal; i++) {
+      const rij = Math.floor(i / 2), b = PAD.P1[2 + rij * 2];
+      S.racers.push({ id: i, naam: D.namen[i], kleur: i === 0 && moeilijk ? '#ffe14d' : kleuren[i % kleuren.length], mens: i === 0, pad: 'P1', idx: 2 + rij * 2,
+        x: b.x + (i % 2 ? 18 : -18), y: b.y, hoek: 1.0, v: 0,
         energie: 100, kramp: 0, sprint: 0, laatsteSlag: -9, item: null, af: false,
         skill: i === 0 ? 1 : st.ai * rnd(0.9, 1.08), kant: null, terug: false, itemKlok: rnd(2, 6), onkw: 0, wacht: false });
     }
     S.ik = S.racers[0];
+    // Moeilijk: honderden zaadcellen zonder naam zwemmen mee (alleen beeld, eenvoudig getekend)
+    for (let i = 0; i < st.massa; i++) S.stroom.push({ s: rnd(0, 260), i: 0, off: rnd(-0.8, 0.8), v: rnd(120, 230), x: 0, y: 0, hoek: 1, lag: rnd(0, 0.35) });
     ['P1', 'P2'].forEach(p => { for (let i = 30; i < PAD[p].length - 10; i += 34) S.kistjes.push({ x: PAD[p][i].x + rnd(-15, 15), y: PAD[p][i].y + rnd(-15, 15), weg: 0 }); });
     PAD.P1.forEach((p, i) => { if ((p.zone === 'zaadblaasje' || p.zone === 'prostaat') && i % 4 === 0) S.fructose.push({ x: p.x + rnd(-p.w * 0.5, p.w * 0.5), y: p.y + rnd(-p.w * 0.5, p.w * 0.5), weg: 0 }); });
     $('info').innerHTML = ''; toonItem();
   }
+  /* Is het slijm in de baarmoedermond dun (rond de eisprong) of taai? */
+  const slijmDun = () => S.vruchtbaar === null ? !!S.eicel : S.vruchtbaar;
 
   /* ---------- hulp ---------- */
   function zweef(tekst, x, y, kleur) { S.tekst.push({ tekst, x, y, kleur: kleur || '#fff', t: 1.8 }); }
@@ -128,21 +154,24 @@
     if (r.mens) return startLozing();
     r.wacht = true; r.v = 0;
   }
-  /* Vlak voor de zaadlozing: met of zonder condoom? */
+  /* Spelvorm "Niet zwanger worden": vlak voor de zaadlozing kies je een voorbehoedsmiddel. */
   function startLozing() {
     if (S.lozing) return;
-    if (S.condoom === null) { toon('keuze'); return; }
+    if (S.methode === null) { toon('keuze'); meld('Vlak voor de zaadlozing. Welke anticonceptie gebruikt het stel? Kies: geen, condoom, vrouwencondoom, pessarium, spiraal of de pil.'); return; }
     const rij = S.racers.filter(r => !r.af).sort((a, b) => voortgang(b) - voortgang(a));
     rij.forEach((r, i) => { r.rang = i; r.wacht = false; });
     S.lozing = { t: 0, duur: 2.4 };
     S.splash = { tekst: 'ZAADLOZING!', t: 2.4 };
     schud.start(6, 0.5);
-    if (S.condoom) info('Zaadlozing', D.weetjes.condoomLozing, 'Kijk waar de zaadcellen blijven.');
+    if (S.methode === 'condoom') info('Zaadlozing', D.weetjes.condoomLozing, 'Kijk waar de zaadcellen blijven.');
     else info('Zaadlozing', D.weetjes.zaadlozing, 'Even niets doen: je schiet vanzelf de vagina in.');
   }
-  function kiesCondoom(met) {
-    if (!S || S.lozing) return;
-    S.condoom = met; toon('spel'); startLozing();
+  function kiesMethode(m) {
+    if (!S || S.lozing || !D.methoden[m]) return;
+    S.methode = m;
+    if (m === 'pil') { S.eicel = null; S.eicelPos = null; S.eicelReis = null; S.geenEisprong = true; S.wachtDagen = 0; S.vruchtbaar = false; }
+    toon('spel'); startLozing();
+    if (m !== 'condoom') meld('Gekozen: ' + D.methoden[m].naam.toLowerCase() + '. ' + D.weetjes.zaadlozing);
   }
   /* Het topje van het condoom, vlak voor de eikel (plaatcoördinaten → wereld). */
   const TOPJE = { x: -28 * K, y: 1050 * K, rx: 34 * K, ry: 28 * K };
@@ -155,7 +184,12 @@
       const i = Math.max(0, PENIS.findIndex(p => p.s >= s)), p = PENIS[i], q = PENIS[Math.min(PENIS.length - 1, i + 1)];
       r.x = p.x + Math.sin(S.t * 9 + r.id) * 10; r.y = p.y + Math.cos(S.t * 7 + r.id) * 8; r.hoek = Math.atan2(q.y - p.y, q.x - p.x);
     }
-    if (S.condoom) {
+    for (const m of S.stroom) {   // Moeilijk: de massa schiet mee door de penis
+      const s = Math.max(0, Math.min(lengte, (f * 1.25 - m.lag) * lengte));
+      const i = Math.max(0, PENIS.findIndex(p => p.s >= s)), p = PENIS[i], q = PENIS[Math.min(PENIS.length - 1, i + 1)];
+      m.hoek = Math.atan2(q.y - p.y, q.x - p.x); m.x = p.x - Math.sin(m.hoek) * m.off * 30; m.y = p.y + Math.cos(m.hoek) * m.off * 30;
+    }
+    if (S.methode === 'condoom') {
       // alle zaadcellen blijven in het topje van het condoom
       if (f >= 0.8) {
         const k = Math.min(1, (f - 0.8) / 0.2 + (L.t - L.duur) / 0.6);
@@ -163,6 +197,10 @@
           if (r.af) continue;
           const a = r.id * 0.8 + S.t * 0.6, dx = Math.cos(a) * TOPJE.rx * 0.5, dy = Math.sin(a * 1.3) * TOPJE.ry * 0.5;
           r.x += (TOPJE.x + dx - r.x) * Math.min(1, k); r.y += (TOPJE.y + dy - r.y) * Math.min(1, k); r.hoek = a + Math.PI / 2;
+        }
+        for (const m of S.stroom) {
+          const a = m.off * 9 + S.t * 0.5;
+          m.x += (TOPJE.x + Math.cos(a) * TOPJE.rx * 0.6 - m.x) * Math.min(1, k); m.y += (TOPJE.y + Math.sin(a * 1.3) * TOPJE.ry * 0.6 - m.y) * Math.min(1, k); m.hoek = a;
         }
         if (!L.vol) {
           L.vol = true; deel.knal(TOPJE.x, TOPJE.y, '#ffffff', 30, 160, 0.9, 3);
@@ -175,16 +213,39 @@
     }
     if (L.t >= L.duur) aankomstVagina();
   }
+  /* Waar de zaadcellen worden tegengehouden (wereld-y): het gesloten eind van het vrouwencondoom,
+     of het kapje (pessarium) vóór de baarmoedermond. */
+  const BLOK = { vrouwencondoom: 1508 * K, pessarium: 1486 * K };
+  const VAG_I = PAD.P2.findIndex(p => p.y <= 1560 * K);
   function aankomstVagina() {
-    S.lozing = null;
+    S.lozing = null; S.stroom = [];
+    const vc = S.methode === 'vrouwencondoom';
+    S.blokY = BLOK[S.methode] || 0; S.blokT = 0;
     for (const r of S.racers) {
       if (r.af) continue;
-      const i = Math.max(0, MOND - 8 - Math.floor(r.rang / 2) * 3), b = PAD.P2[i];
+      const i = vc ? Math.floor(rnd(0, VAG_I)) : Math.max(0, MOND - 8 - Math.floor(r.rang / 2) * 3), b = PAD.P2[i];
       r.pad = 'P2'; r.idx = i; r.x = b.x + rnd(-b.w * 0.6, b.w * 0.6); r.y = b.y + rnd(-10, 25); r.hoek = -Math.PI / 2; r.v = 60; r.wacht = false;
     }
-    const s = PAD.P2[Math.max(0, MOND - 14)];
-    for (let i = 0; i < 90; i++) S.menigte.push({ x: s.x + rnd(-110, 110), y: s.y + rnd(-50, 90), hoek: -Math.PI / 2 + rnd(-1.2, 1.2), v: rnd(30, 70), leef: rnd(5, 18), dood: false, vast: false, door: false, idx: 0 });
+    const s = PAD.P2[vc ? Math.floor(VAG_I / 2) : Math.max(0, MOND - 14)];
+    const n = inst.stand === 'moeilijk' ? 320 : 90;
+    for (let i = 0; i < n; i++) S.menigte.push({ x: s.x + rnd(-110, 110), y: s.y + rnd(vc ? -20 : -50, 90), hoek: -Math.PI / 2 + rnd(-1.2, 1.2), v: rnd(30, 70), leef: rnd(5, 18), dood: false, vast: false, door: false, idx: 0 });
     S.intro = { t: 0, duur: 3.2, deel: 'vrouw' };
+    if (vc) info('Vrouwencondoom', 'Het sperma komt in het vrouwencondoom: een zakje dat de vagina bekleedt.', 'Kom je bij de baarmoedermond?');
+    else if (S.methode === 'pessarium') info('Pessarium', 'Vóór de baarmoedermond zit een rubberen kapje: het pessarium.', 'Zwem naar de baarmoedermond en kijk wat er gebeurt.');
+    else if (S.methode === 'spiraal') info('Spiraal', 'In de baarmoeder zit een koperspiraal. Het koper maakt zaadcellen minder beweeglijk.', 'De race gaat door, maar in de baarmoeder zwemt iedereen trager.');
+    else if (S.methode === 'pil') info('De pil', 'De vrouw slikt de pil. De hormonen houden de eisprong tegen.', 'De race gaat door. Is er een eicel?');
+  }
+
+  /* Moeilijk: de massa zaadcellen zonder naam volgt het pad door het lichaam van de man (alleen beeld). */
+  function updateStroom(dt) {
+    const pad = PAD.P1;
+    for (const m of S.stroom) {
+      m.s = Math.min(L1 - 40 - m.lag * 500, m.s + m.v * dt * (0.8 + 0.4 * Math.sin(S.t * 2 + m.off * 7)));
+      while (m.i < pad.length - 2 && pad[m.i + 1].s < m.s) m.i++;
+      const p = pad[m.i], q = pad[m.i + 1], hoek = Math.atan2(q.y - p.y, q.x - p.x);
+      m.hoek = hoek + Math.sin(S.t * 5 + m.off * 11) * 0.3;
+      m.x = p.x - Math.sin(hoek) * m.off * (p.w - 10); m.y = p.y + Math.cos(hoek) * m.off * (p.w - 10);
+    }
   }
 
   /* ---------- zweepslag en voorwerpen ---------- */
@@ -197,7 +258,7 @@
     else if (dt < 0.3) q = 0.55; else if (dt <= 0.62) q = 1; else if (dt <= 1.0) q = 0.7; else q = 0.5;
     if (r.energie <= 0) q *= 0.3;
     r.v = Math.min(r.sprint > 0 ? 460 : 300, r.v + 95 * q * (r.mens ? 1 : r.skill));
-    if (r.mens) r.energie = Math.max(0, r.energie - 0.35);
+    if (r.mens) r.energie = Math.max(0, r.energie - S.st.slagKost);
   }
   function gebruik(r) {
     if (!r.item || r.af || S.lozing) return;
@@ -242,6 +303,17 @@
     }
     for (const r of S.racers) beweeg(r, dt);
     if (S.lozing) return;
+    if (S.stroom.length) updateStroom(dt);
+    // energie te lang op? Dan sterft je zaadcel (en blijft het spel niet eindeloos doorgaan)
+    if (!ik.af && ik.pad !== 'P1' && !S.blokY) {
+      if (ik.energie <= 0) { S.leegT = (S.leegT || 0) + dt; if (S.leegT > 20) { S.leegT = 0; return af(ik, 'Je energie was op. Zonder energie sterft een zaadcel.'); } }
+      else S.leegT = 0;
+    }
+    if (S.blokY) {   // vrouwencondoom of pessarium: de race stopt hier
+      S.blokT += dt;
+      const grens = S.methode === 'vrouwencondoom' ? 4.5 : S.blokGeraakt ? S.blokGeraaktT + 2.2 : 12;
+      if (S.blokT > grens) return einde(S.methode);
+    }
     // wachten de anderen al te lang bij de penis? Dan komt de zaadlozing toch.
     if (S.eersteAankomst !== null && S.ik.pad === 'P1' && S.t - S.eersteAankomst > 6) return startLozing();
     for (const r of S.racers) if (!r.mens && !r.af && !r.wacht) denk(r, dt);
@@ -249,11 +321,11 @@
     // eisprong later: de eicel schuift vanuit de eierstok de eileider in
     if (S.wachtStart && !S.eicel) {
       const w = S.t - S.wachtStart;
-      if (!S.eisprongOp) S.eisprongOp = S.geenEisprong ? 1e9 : rnd(12, 22);
+      if (!S.eisprongOp) S.eisprongOp = S.geenEisprong ? 1e9 : S.wachtDagen ? 4 + S.wachtDagen * 5 : rnd(12, 22);   // 2 tot 5 dagen wachten: 14 tot 29 s
       if (w > S.eisprongOp) {
         S.eicel = Math.random() < 0.5 ? 'PL' : 'PR'; S.eicelReis = { t: 0 };
         info('Eisprong', D.weetjes.eisprong, 'Snel! Welke eileider?'); S.splash = { tekst: 'EISPRONG!', t: 2 };
-      } else if (w > 38) return einde('geen', D.weetjes.geenEisprong);
+      } else if (w > (S.geenEisprong && (S.methode === 'pil' || S.cyclus) ? 16 : 38)) return einde('geen', D.weetjes.geenEisprong);
     }
     if (S.eicelReis) {
       S.eicelReis.t += dt;
@@ -301,17 +373,21 @@
           if (r.energie < 12 && inst.stand !== 'rustig') return af(r, 'Een witte bloedcel heeft je opgeruimd.');
           r.energie = Math.max(0, r.energie - S.st.schade); r.onkw = 1.6; r.v = -170; zweef('Witte bloedcel! −' + S.st.schade + ' energie', r.x, r.y - 34, '#ff8a8a');
           schud.start(5, 0.3); deel.knal(r.x, r.y, '#f5f5ff', 16, 150, 0.6, 3);
-        } else if (Math.random() < 0.3) { af(r); zweef(r.naam + ' opgeruimd', r.x, r.y - 30, '#b9c3dd'); } else r.v = -150;
+        } else if (r.onkw <= 0) {   // de anderen: één botsing per keer, met een kans om opgeruimd te worden
+          r.onkw = 1.6; r.v = -150;
+          if (Math.random() < S.st.wbcAi) { af(r); zweef(r.naam + ' opgeruimd', r.x, r.y - 30, '#b9c3dd'); }
+        }
       }
     }
 
     // de menigte: sterft door het zuur, of blijft steken in het slijm van de baarmoedermond
-    const mond = PAD.P2[MOND], kansDoor = S.eicel ? 0.35 : 0.1;
+    const mond = PAD.P2[MOND], kansDoor = S.blokY ? 0 : slijmDun() ? 0.35 : 0.1;
     for (const m of S.menigte) {
       if (m.dood || m.vast) continue;
       if (!m.door) {
         m.leef -= dt; if (m.leef <= 0) { m.dood = true; continue; }
         const a = Math.atan2(mond.y - m.y, mond.x - m.x); m.hoek += (a - m.hoek) * 0.6 * dt + rnd(-1.5, 1.5) * dt;
+        if (S.blokY && m.y < S.blokY) { m.y = S.blokY + rnd(0, 20); m.vast = true; continue; }
         if (Math.hypot(mond.x - m.x, mond.y - m.y) < 34) { if (Math.random() < kansDoor) { m.door = true; m.idx = MOND; } else m.vast = true; }
       } else {
         m.idx = Math.min(PAD.P2.length - 1, m.idx + dt * 6); const p = PAD.P2[Math.floor(m.idx)];
@@ -339,7 +415,7 @@
     // eicel bereikt?
     if (S.eicel && !S.eicelReis) {
       const e = S.eicelPos;
-      for (const r of S.racers) if (!r.af && r.pad === S.eicel && Math.hypot(r.x - e.x, r.y - e.y) < 50) { deel.knal(e.x, e.y, '#fff4d6', 40, 200, 1, 3.5); return einde(r.mens ? 'win' : 'verloren', r); }
+      for (const r of S.racers) if (!r.af && r.pad === S.eicel && Math.hypot(r.x - e.x, r.y - e.y) < 50) { deel.knal(e.x, e.y, '#fff4d6', 40, 200, 1, 3.5); return einde(S.methode === 'spiraal' ? 'spiraal' : r.mens ? 'win' : 'verloren', r); }
     }
 
     // zone-info
@@ -347,7 +423,9 @@
     if (z !== S.zone) {
       S.zone = z; const zz = D.zones[z];
       let tip = zz.tip;
-      if (z === 'baarmoedermond') tip = (S.eicel ? 'Het slijm is dun: de eisprong is dichtbij!' : 'Het slijm is taai: er is nu waarschijnlijk geen eisprong.') + ' ' + zz.tip;
+      if (z === 'baarmoedermond' && S.methode === 'pessarium') tip = 'Hier zit het pessarium: een kapje over de baarmoedermond.';
+      else if (z === 'baarmoedermond') tip = (slijmDun() ? 'Het slijm is dun: de eisprong is dichtbij!' : 'Het slijm is taai: er is nu waarschijnlijk geen eisprong.') + ' ' + zz.tip;
+      if (z === 'baarmoeder' && S.methode === 'spiraal') tip = 'Hier zit de koperspiraal: alle zaadcellen zwemmen trager. ' + tip;
       info(zz.naam, zz.weetje, tip);
     }
     if ((ik.pad === 'PL' || ik.pad === 'PR') && ik.pad !== S.eicel && ik.idx > PAD[ik.pad].length - 12 && !S.gezien[ik.pad]) { S.gezien[ik.pad] = 1; zweef(D.weetjes.geenEicel, ik.x, ik.y - 44, '#ffe14d'); }
@@ -359,16 +437,25 @@
     r.v -= r.v * 1.15 * dt;
     const zone = PAD[r.pad][r.idx].zone;
     if (zone === 'baarmoedermond') {
-      if (!S.eicel) r.v = Math.min(r.v, 95);   // taai slijm
+      if (!slijmDun()) r.v = Math.min(r.v, 95);   // taai slijm
       if (!r.mens && !r.mondGezien) {           // een deel komt niet voorbij de baarmoedermond
         r.mondGezien = true;
-        if (S.slijmAf < 2 && Math.random() < (S.eicel ? 0.12 : 0.35)) { S.slijmAf++; af(r); zweef(r.naam + ' ' + D.weetjes.slijm, r.x, r.y - 30, '#e9f0c8'); return; }
+        if (S.slijmAf < 2 && Math.random() < (slijmDun() ? 0.12 : 0.35)) { S.slijmAf++; af(r); zweef(r.naam + ' ' + D.weetjes.slijm, r.x, r.y - 30, '#e9f0c8'); return; }
       }
     }
     if (zone === 'vagina' && r.mens) r.energie = Math.max(0, r.energie - 2.5 * dt);
-    if ((r.pad === 'PL' || r.pad === 'PR') && r.mens && !S.eicel) r.energie = Math.max(0, r.energie - 0.8 * dt);
+    if ((r.pad === 'PL' || r.pad === 'PR') && r.mens && !S.eicel) r.energie = Math.max(0, r.energie - (0.8 + S.wachtDagen * 0.15) * dt);
+    if (S.methode === 'spiraal' && zone === 'baarmoeder') { r.v -= r.v * 1.2 * dt; r.v = Math.min(r.v, 190); }   // koper: minder beweeglijk
     r.x += Math.cos(r.hoek) * r.v * dt; r.y += Math.sin(r.hoek) * r.v * dt;
     volg(r);
+    if (S.blokY && r.pad === 'P2' && r.y < S.blokY) {
+      r.y = S.blokY; if (r.v > 0) r.v = -40;
+      if (r.mens && !S.blokGeraakt) {
+        S.blokGeraakt = true; S.blokGeraaktT = S.blokT;
+        zweef(S.methode === 'pessarium' ? 'Het pessarium houdt je tegen!' : 'Het zakje is dicht!', r.x, r.y + 50, '#ffe14d');
+        meld(S.methode === 'pessarium' ? 'Het pessarium houdt je tegen bij de baarmoedermond.' : 'Het vrouwencondoom houdt je tegen.');
+      }
+    }
   }
 
   /* De andere zaadcellen volgen het pad, tikken in een eigen ritme en kiezen bij de splitsing een eileider. */
@@ -376,7 +463,7 @@
     const pad = PAD[r.pad];
     let doelIdx = r.terug ? r.idx - 6 : r.idx + 7;
     if (r.pad === 'P2' && r.idx > pad.length - 10) {
-      if (!r.kant) r.kant = S.eicel ? (Math.random() < 0.6 ? S.eicel : (S.eicel === 'PL' ? 'PR' : 'PL')) : pak(['PL', 'PR']);
+      if (!r.kant) r.kant = S.eicel ? (Math.random() < S.st.slim ? S.eicel : (S.eicel === 'PL' ? 'PR' : 'PL')) : pak(['PL', 'PR']);
       if (r.terug) { r.terug = false; r.kant = r.kant === 'PL' ? 'PR' : 'PL'; }
       const t = PAD[r.kant][30]; return stuurNaar(r, t.x, t.y, dt);
     }
@@ -386,7 +473,12 @@
       if (r.terug && r.idx <= 3) { const e = laatste('P2'); return stuurNaar(r, e.x, e.y + 40, dt); }
     }
     doelIdx = Math.max(0, Math.min(pad.length - 1, doelIdx));
-    stuurNaar(r, pad[doelIdx].x, pad[doelIdx].y, dt);
+    let tx = pad[doelIdx].x, ty = pad[doelIdx].y;
+    for (const b of S.wbc) {   // de anderen ontwijken witte bloedcellen ook
+      const d = Math.hypot(b.x - r.x, b.y - r.y);
+      if (d < 150 && d > 1) { tx += (r.x - b.x) / d * 110; ty += (r.y - b.y) / d * 110; }
+    }
+    stuurNaar(r, tx, ty, dt);
     r.itemKlok -= dt;
     if (r.item && r.itemKlok <= 0) {
       const achter = S.racers.some(o => o !== r && !o.af && Math.hypot(o.x - r.x, o.y - r.y) < 160 && voortgang(o) < voortgang(r));
@@ -489,8 +581,8 @@
     }
     PAD.P2.forEach((p, i) => {
       if (p.zone !== 'baarmoedermond' || !zicht(p)) return;
-      g.strokeStyle = S.eicel ? 'rgba(220,240,255,.3)' : 'rgba(235,245,205,.7)'; g.lineWidth = S.eicel ? 1.5 : 4;
-      for (let k = 0; k < (S.eicel ? 2 : 5); k++) { g.beginPath(); g.moveTo(p.x - p.w, p.y + k * 4); g.quadraticCurveTo(p.x, p.y + 8 + k * 3 + Math.sin(S.t + i) * 3, p.x + p.w, p.y + k * 4); g.stroke(); }
+      const dun = slijmDun(); g.strokeStyle = dun ? 'rgba(220,240,255,.3)' : 'rgba(235,245,205,.7)'; g.lineWidth = dun ? 1.5 : 4;
+      for (let k = 0; k < (dun ? 2 : 5); k++) { g.beginPath(); g.moveTo(p.x - p.w, p.y + k * 4); g.quadraticCurveTo(p.x, p.y + 8 + k * 3 + Math.sin(S.t + i) * 3, p.x + p.w, p.y + k * 4); g.stroke(); }
     });
     if (S.eicel && S.eicelPos) {
       const e = S.eicelPos, puls = RUSTIG_BEELD ? 0 : Math.sin(S.t * 2) * 2;
@@ -513,8 +605,16 @@
         g.fillStyle = '#9a8fd6'; g.beginPath(); g.arc(d.x - 4, d.y - 2, 10, 0, 7); g.fill(); g.globalAlpha = 1;
       } else { g.fillStyle = 'rgba(200,230,140,.5)'; g.beginPath(); g.ellipse(d.x, d.y, 40, 28, 0, 0, 7); g.fill(); }
     }
-    if (S.condoom && S.lozing) tekenCondoom(false);
-    for (const m of S.menigte) if (zicht(m)) tekenZaadcel(m.x, m.y, m.hoek, m.dood ? '#7d7690' : m.condoom ? 'rgba(255,255,255,.75)' : m.vast ? 'rgba(235,245,205,.8)' : 'rgba(255,255,255,.6)', 0.55, m.dood || (m.vast && !m.condoom) ? 0 : S.t * 6 + m.x);
+    if (S.methode === 'condoom' && S.lozing) tekenCondoom(false);
+    if (S.methode === 'spiraal') tekenSpiraal();
+    if (S.methode === 'vrouwencondoom') tekenVrouwencondoom(false);
+    if (S.menigte.length > 150) {   // Moeilijk: honderden zaadcellen, eenvoudig en in één keer getekend
+      tekenMassa(S.menigte.filter(m => m.dood), '#7d7690', zicht, true);
+      tekenMassa(S.menigte.filter(m => !m.dood && m.vast), 'rgba(235,245,205,.8)', zicht, true);
+      tekenMassa(S.menigte.filter(m => !m.dood && !m.vast), 'rgba(255,255,255,.6)', zicht, false);
+    } else for (const m of S.menigte) if (zicht(m)) tekenZaadcel(m.x, m.y, m.hoek, m.dood ? '#7d7690' : m.condoom ? 'rgba(255,255,255,.75)' : m.vast ? 'rgba(235,245,205,.8)' : 'rgba(255,255,255,.6)', 0.55, m.dood || (m.vast && !m.condoom) ? 0 : S.t * 6 + m.x);
+    if (S.stroom.length) tekenMassa(S.stroom, 'rgba(255,255,255,.7)', zicht, false);
+    if (S.methode === 'pessarium' && !S.lozing) tekenPessarium();
     for (const b of S.wbc) if (zicht(b)) {
       g.fillStyle = 'rgba(245,245,255,.95)'; g.beginPath();
       for (let i = 0; i <= 12; i++) { const a = i / 12 * Math.PI * 2, rr = 26 + Math.sin(a * 3 + b.t * 3) * 4; i ? g.lineTo(b.x + Math.cos(a) * rr, b.y + Math.sin(a) * rr) : g.moveTo(b.x + rr, b.y); }
@@ -522,12 +622,17 @@
     }
     for (const r of S.racers) {
       if (r.af) continue;
-      if (r.mens) M.gloed(g, r.x, r.y, 46, '#ffffff', 0.3);
+      if (r.mens) M.gloed(g, r.x, r.y, inst.stand === 'moeilijk' ? 70 : 46, inst.stand === 'moeilijk' ? '#ffe14d' : '#ffffff', inst.stand === 'moeilijk' ? 0.55 : 0.3);
       if (r.mens && r.onkw > 0 && !RUSTIG_BEELD && ((r.onkw * 8) | 0) % 2) g.globalAlpha = 0.5;
       tekenZaadcel(r.x, r.y, r.hoek, r.kleur, 1, S.t * (6 + r.v / 30) + r.id, true);
       g.globalAlpha = 1;
       if (r.mens) {
-        g.strokeStyle = '#fff'; g.lineWidth = 2; g.beginPath(); g.arc(r.x, r.y, 26, 0, 7); g.stroke();
+        g.strokeStyle = inst.stand === 'moeilijk' ? '#ffe14d' : '#fff'; g.lineWidth = 2; g.beginPath(); g.arc(r.x, r.y, 26, 0, 7); g.stroke();
+        if (!S.intro) {   // pijltje boven jouw zaadcel
+          const py = r.y - 40 - (RUSTIG_BEELD ? 0 : Math.sin(S.t * 3) * 3);
+          g.fillStyle = '#ffe14d'; g.strokeStyle = '#07060f'; g.lineWidth = 2;
+          g.beginPath(); g.moveTo(r.x - 9, py - 12); g.lineTo(r.x + 9, py - 12); g.lineTo(r.x, py); g.closePath(); g.fill(); g.stroke();
+        }
         if (!inst.autoZwem && !S.lozing) {
           const dt = S.t - r.laatsteSlag, goed = dt >= 0.3 && dt <= 0.62;
           g.strokeStyle = r.kramp > 0 ? '#ff4a4a' : goed ? '#18c45a' : 'rgba(255,255,255,.4)'; g.lineWidth = 4;
@@ -535,7 +640,8 @@
         }
       } else if (!S.lozing) { g.font = '700 13px "Share Tech Mono", monospace'; g.lineWidth = 4; g.strokeStyle = 'rgba(0,0,0,.6)'; g.strokeText(r.naam, r.x, r.y - 20); g.fillStyle = r.kleur; g.fillText(r.naam, r.x, r.y - 20); }
     }
-    if (S.condoom && S.lozing) tekenCondoom(true);
+    if (S.methode === 'condoom' && S.lozing) tekenCondoom(true);
+    if (S.methode === 'vrouwencondoom') tekenVrouwencondoom(true);
     deel.teken(g);
     g.font = '700 17px "Share Tech Mono", monospace';
     for (const t of S.tekst) { g.globalAlpha = Math.min(1, t.t); g.lineWidth = 5; g.strokeStyle = 'rgba(7,6,15,.85)'; g.strokeText(t.tekst, t.x, t.y); g.fillStyle = t.kleur; g.fillText(t.tekst, t.x, t.y); }
@@ -579,6 +685,56 @@
       g.lineWidth = 6 * s2; g.strokeStyle = '#07060f'; g.strokeText('condoom', TOPJE.x, TOPJE.y - TOPJE.ry - 14 * s2);
       g.fillStyle = '#ffffff'; g.fillText('condoom', TOPJE.x, TOPJE.y - TOPJE.ry - 14 * s2);
     }
+  }
+  /* Vrouwencondoom: een zakje dat de vagina bekleedt, met een ring binnenin en een ring bij de ingang. */
+  function tekenVrouwencondoom(rand) {
+    const xm = (555 + DX) * K, boven = BLOK.vrouwencondoom - 14, onder = 1665 * K, bb = 150, ob = 205;
+    const zak = new Path2D();
+    zak.moveTo(xm - ob, onder); zak.lineTo(xm - bb, boven + 40); zak.quadraticCurveTo(xm, boven - 40, xm + bb, boven + 40); zak.lineTo(xm + ob, onder);
+    if (!rand) { g.fillStyle = 'rgba(235,240,255,.22)'; g.fill(zak); return; }
+    g.strokeStyle = 'rgba(255,255,255,.85)'; g.lineWidth = 4; g.stroke(zak);
+    g.lineWidth = 7; g.strokeStyle = 'rgba(255,255,255,.9)';
+    g.beginPath(); g.ellipse(xm, boven + 60, bb - 10, 22, 0, 0, 7); g.stroke();     // ring binnenin
+    g.beginPath(); g.ellipse(xm, onder, ob + 20, 26, 0, 0, 7); g.stroke();          // ring bij de ingang
+    if (!S.intro && !S.lozing) {
+      g.font = '700 18px "Share Tech Mono", monospace'; g.textAlign = 'left'; g.lineWidth = 5; g.strokeStyle = '#07060f';
+      g.strokeText('vrouwencondoom', xm + ob + 30, boven + 120); g.fillStyle = '#fff'; g.fillText('vrouwencondoom', xm + ob + 30, boven + 120);
+    }
+  }
+  /* Pessarium: een rubberen kapje vóór de baarmoedermond. */
+  function tekenPessarium() {
+    const xm = (555 + DX) * K, y = BLOK.pessarium - 4;
+    g.fillStyle = 'rgba(214,170,120,.75)'; g.strokeStyle = '#7a5530'; g.lineWidth = 4;
+    g.beginPath(); g.moveTo(xm - 112, y); g.quadraticCurveTo(xm, y - 100, xm + 112, y); g.closePath(); g.fill(); g.stroke();
+    g.lineWidth = 8; g.beginPath(); g.moveTo(xm - 116, y); g.lineTo(xm + 116, y); g.stroke();
+    if (!S.intro) {
+      g.font = '700 18px "Share Tech Mono", monospace'; g.textAlign = 'left'; g.lineWidth = 5; g.strokeStyle = '#07060f';
+      g.strokeText('pessarium', xm + 130, y - 10); g.fillStyle = '#fff'; g.fillText('pessarium', xm + 130, y - 10);
+    }
+  }
+  /* Koperspiraal in de baarmoeder: een T met koperdraad en twee draadjes door de baarmoedermond. */
+  function tekenSpiraal() {
+    const [x0, y0] = P(555, 1245, DX), [, y1] = P(555, 1140, DX), arm = 75 * K;
+    g.lineCap = 'round'; g.strokeStyle = 'rgba(245,245,250,.9)'; g.lineWidth = 16;
+    g.beginPath(); g.moveTo(x0, y0); g.lineTo(x0, y1); g.moveTo(x0 - arm, y1 + 40); g.quadraticCurveTo(x0, y1 - 20, x0 + arm, y1 + 40); g.stroke();
+    g.strokeStyle = '#c87533'; g.lineWidth = 5;
+    for (let y = y1 + 30; y < y0 - 20; y += 16) { g.beginPath(); g.moveTo(x0 - 10, y); g.lineTo(x0 + 10, y + 8); g.stroke(); }
+    g.strokeStyle = 'rgba(40,30,30,.6)'; g.lineWidth = 2;
+    g.beginPath(); g.moveTo(x0 - 3, y0); g.lineTo(x0 - 6, P(0, 1490)[1]); g.moveTo(x0 + 3, y0); g.lineTo(x0 + 6, P(0, 1490)[1]); g.stroke();
+    g.font = '700 18px "Share Tech Mono", monospace'; g.textAlign = 'left'; g.lineWidth = 5; g.strokeStyle = '#07060f';
+    g.strokeText('koperspiraal', x0 + arm + 20, y1 + 30); g.fillStyle = '#fff'; g.fillText('koperspiraal', x0 + arm + 20, y1 + 30);
+  }
+  /* Veel zaadcellen tegelijk: één pad voor alle koppen en één voor alle staarten. */
+  function tekenMassa(lijst, kleur, zicht, stil) {
+    const kop = new Path2D(), staart = new Path2D(), golf = RUSTIG_BEELD || stil ? 0 : 1;
+    for (const m of lijst) {
+      if (!zicht(m)) continue;
+      const cx = Math.cos(m.hoek), sy = Math.sin(m.hoek), w = golf * Math.sin(S.t * 8 + m.x * 0.05) * 4;
+      kop.moveTo(m.x + 5, m.y); kop.arc(m.x, m.y, 5, 0, 6.3);
+      staart.moveTo(m.x - cx * 5, m.y - sy * 5);
+      staart.quadraticCurveTo(m.x - cx * 13 - sy * w, m.y - sy * 13 + cx * w, m.x - cx * 22, m.y - sy * 22);
+    }
+    g.fillStyle = kleur; g.fill(kop); g.strokeStyle = kleur; g.lineWidth = 2; g.stroke(staart);
   }
   function zeshoek(x, y, r) { g.beginPath(); for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3; g.lineTo(x + r * Math.cos(a), y + r * Math.sin(a)); } g.closePath(); g.fill(); }
   function tekenZaadcel(x, y, hoek, kleur, schaal, f, rand) {
@@ -636,7 +792,7 @@
     if (S) teken(fase === 'spel' ? dt : 0); else { g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#2a0f22'; g.fillRect(0, 0, W, H); }
     requestAnimationFrame(lus);
   }
-  const schermen = ['menu', 'pauze', 'keuze', 'vraag', 'eind'];
+  const schermen = ['menu', 'pauze', 'keuze', 'dag', 'vraag', 'eind'];
   function toon(naam) {
     fase = naam;
     document.body.classList.toggle('speelt', naam === 'spel' || naam === 'pauze');
@@ -645,15 +801,53 @@
     if (naam === 'spel') c.focus();
     else { const f = $(naam).querySelector('.groot:not([hidden]), button:not([disabled]):not([hidden]), input, a'); if (f) setTimeout(() => f.focus(), 30); }
   }
+  const VORM_UITLEG = {
+    niet: 'Vlak voor de zaadlozing kies je een voorbehoedsmiddel. Wat gebeurt er dan met de zaadcellen?',
+    wel: 'Je kiest eerst een dag uit de menstruatiecyclus. Is er die dag een eicel?'
+  };
+  const STAND_UITLEG = {
+    rustig: 'Rustig: de anderen zwemmen trager. Een witte bloedcel kost minder energie en je valt er niet door af. Hoogstens 1 ster.',
+    normaal: 'Normaal: een eerlijke race tegen zeven andere zaadcellen.',
+    snel: 'Turbo: de anderen zijn net zo snel als jij en er zijn meer witte bloedcellen.',
+    moeilijk: 'Moeilijk: honderden zaadcellen en vijftien echte concurrenten. Jij bent de gele zaadcel met het pijltje.'
+  };
   function vulMenu() {
     document.querySelectorAll('[data-stand]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.stand === inst.stand)));
-    $('autoZwem').checked = !!inst.autoZwem; $('autoStuur').checked = !!inst.autoStuur;
+    document.querySelectorAll('[data-vorm]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.vorm === inst.vorm)));
+    $('vormUitleg').textContent = VORM_UITLEG[inst.vorm];
+    $('standUitleg').textContent = STAND_UITLEG[inst.stand];
+    $('autoZwem').checked = !!inst.autoZwem; $('autoStuur').checked = !!inst.autoStuur; $('soa').checked = !!inst.soa;
     const r = SH.ranglijst('de-grote-race');
     $('records').innerHTML = r.length ? '<caption class="klein">Records op dit apparaat</caption>' +
       r.slice(0, 5).map((x, i) => `<tr><td>${i + 1}.</td><td>${x.naam}</td><td>${x.score}</td></tr>`).join('') : '';
     M.lookKnoppen();
   }
-  function start() { SH.groot(); nieuweRace(); S.cam = { x: OVERZICHT.man.x, y: OVERZICHT.man.y }; zoom = OVERZICHT.man.z; info('Start', 'Hier begin je: in de bijbal, naast de teelbal. Volg de route langs de zaadleider, over de blaas, naar de prostaat.', 'Kijk goed waar je bent!'); toon('spel'); }
+  /* Spelvorm "Wel zwanger worden": eerst een dag kiezen. De balk verraadt niet welke dagen vruchtbaar zijn. */
+  function cyclusVakje(el, dag) {
+    el.textContent = String(dag);
+    if (dag <= 5) el.classList.add('mens');
+    if (dag === 14) el.classList.add('verwacht');
+  }
+  function vulDag() {
+    const box = $('dagBalk'); box.innerHTML = '';
+    for (let d = 1; d <= 28; d++) {
+      const b = document.createElement('button');
+      cyclusVakje(b, d);
+      b.setAttribute('aria-pressed', String(d === inst.dag));
+      b.setAttribute('aria-label', 'Dag ' + d + (d <= 5 ? ', menstruatie' : '') + (d === 14 ? ', rond deze dag verwacht je de eisprong' : ''));
+      b.onclick = () => { inst.dag = d; SH.bewaar(OPSLAG, inst); vulDag(); const k = box.children[d - 1]; if (k) k.focus(); };
+      box.appendChild(b);
+    }
+    $('dagStart').disabled = !inst.dag;
+    $('dagGekozen').textContent = inst.dag ? 'Gekozen: dag ' + inst.dag + '.' : 'Kies eerst een dag.';
+  }
+  function start() {
+    if (inst.vorm === 'wel' && fase !== 'dag') { vulDag(); toon('dag'); return; }
+    if (inst.vorm === 'wel' && !inst.dag) return;
+    SH.groot(); nieuweRace(); S.cam = { x: OVERZICHT.man.x, y: OVERZICHT.man.y }; zoom = OVERZICHT.man.z;
+    info('Start', 'Hier begin je: in de bijbal, naast de teelbal. Volg de route langs de zaadleider, over de blaas, naar de prostaat.' + (inst.vorm === 'wel' ? ' Ze hebben seks op dag ' + inst.dag + ' van de cyclus.' : ''), 'Kijk goed waar je bent!');
+    toon('spel');
+  }
   function pauze() { if (fase === 'spel') toon('pauze'); else if (fase === 'pauze') toon('spel'); }
 
   function stelVraag(reden) {
@@ -680,51 +874,130 @@
     toon('vraag');
   }
 
+  /* Tekst bij "geen eicel" in de spelvorm Wel zwanger worden. */
+  function cyclusTekst(c) {
+    if (c.eisprong === null) return 'Deze maand kwam er geen eisprong. Dat gebeurt soms. Zonder eicel geen bevruchting.';
+    if (c.delta === -1) return 'De eisprong was gisteren, op dag ' + c.eisprong + '. Een eicel leeft maar 12 tot 24 uur. Deze keer was hij net weg. Soms is hij er nog wel: dan kun je toch zwanger raken.';
+    if (c.delta < 0) return 'De eisprong was al op dag ' + c.eisprong + '. Een eicel leeft maar 12 tot 24 uur. Toen de zaadcellen kwamen, was de eicel er niet meer.';
+    if (c.delta > 5) return 'De eisprong kwam pas op dag ' + c.eisprong + '. Een zaadcel leeft ongeveer 5 dagen. Zo lang hielden de zaadcellen het niet vol.';
+    return '';
+  }
   function einde(soort, info2) {
     if (fase === 'eind') return;
-    const ik = S.ik, tijd = S.t, rustig = inst.stand === 'rustig';
+    const ik = S.ik, tijd = S.t, rustig = inst.stand === 'rustig', m = S.methode || 'geen', MD = D.methoden[m];
+    const stop = soort === 'condoom' || soort === 'vrouwencondoom' || soort === 'pessarium';
     let titel, tekst, sterren = 0, score = 0, geluk = D.weetjes.geluk;
     const pech = S.pech.length ? ' Onderweg vielen ' + S.pech.join(' en ') + ' vooraan uit door pech.' : '';
     const kant = S.sterren.goedeKant === false ? ' Jij koos eerst de verkeerde eileider.' : '';
-    if (soort === 'condoom') {
+    if (stop) {
       titel = 'GEEN BEVRUCHTING';
-      tekst = D.weetjes.condoom;
-      geluk = 'Wil je de race naar de eicel zien? Speel zonder condoom.';
+      tekst = MD.afloop;
+      geluk = 'Wil je de race naar de eicel zien? Speel zonder anticonceptie.';
+    } else if (soort === 'spiraal') {
+      titel = 'GEEN ZWANGERSCHAP';
+      tekst = (info2.mens ? 'Jij was als eerste bij de eicel.' : info2.naam + ' was als eerste bij de eicel.') +
+        ' Toch komt er geen zwangerschap. Door het koper is een zaadcel te zwak om de eicel binnen te dringen. En lukt dat toch, dan nestelt het embryo zich niet in de baarmoeder.';
+      geluk = '';
     } else if (soort === 'win') {
       titel = 'BEVRUCHTING!';
       score = Math.max(500, Math.round(12000 - tijd * 60 + ik.energie * 20));
       sterren = 1 + (S.sterren.nooitWbc ? 1 : 0) + (S.sterren.goedeKant !== false ? 1 : 0);
       if (rustig) sterren = Math.min(1, sterren);
-      tekst = `Jij was als eerste bij de eicel, na ${Math.round(tijd)} seconden. ${D.weetjes.bevruchting} Score: ${score}.`;
+      tekst = `Jij was als eerste bij de eicel, na ${Math.round(tijd)} seconden. ${D.weetjes.bevruchting} Score: ${score}.` +
+        (inst.vorm === 'wel' ? ' De vrouw is zwanger.' : ' Zonder anticonceptie kan de vrouw zwanger worden.');
       geluk = 'Goed gezwommen, maar je had ook geluk.' + pech + ' ' + D.weetjes.geluk;
     } else if (soort === 'verloren') {
       titel = 'NET NIET…';
-      tekst = `${info2.naam} was eerder bij de eicel. ${D.weetjes.bevruchting} Jij werd ${plek()[0]}e.`;
+      tekst = `Een andere zaadcel was je voor. Er is maar één zaadcel nodig. ${info2.naam} bevruchtte de eicel.` + (plek()[0] > 1 ? ` Jij werd ${plek()[0]}e.` : '') +
+        (inst.vorm === 'wel' ? ' Voor het stel is het doel wel gehaald: de vrouw is zwanger.' : ' Zonder anticonceptie kan de vrouw zwanger worden.');
       geluk = 'Pech hoort erbij.' + kant + pech + ' ' + D.weetjes.geluk;
     } else if (soort === 'geen') {
-      titel = 'GEEN EISPRONG'; tekst = info2 + ' Grap van de natuur: deze keer wint niemand.';
-      geluk = 'Hoe snel je ook zwemt: zonder eisprong op het goede moment is er geen bevruchting. ' + D.weetjes.geluk;
+      if (m === 'pil') { titel = 'GEEN EICEL'; tekst = 'De pil hield de eisprong tegen. Er kwam geen eicel, dus niemand wint.'; geluk = 'Hoe snel je ook zwemt: zonder eicel geen bevruchting.'; }
+      else if (S.cyclus) { titel = 'GEEN EICEL'; tekst = cyclusTekst(S.cyclus) || info2; geluk = 'Hoe snel je ook zwemt: zonder eicel op het goede moment geen bevruchting.'; }
+      else { titel = 'GEEN EISPRONG'; tekst = info2 + ' Grap van de natuur: deze keer wint niemand.'; geluk = 'Hoe snel je ook zwemt: zonder eisprong op het goede moment is er geen bevruchting. ' + D.weetjes.geluk; }
     } else { titel = 'AF!'; tekst = info2 + ' De meeste zaadcellen halen de eicel nooit.'; geluk = D.weetjes.geluk; }
     $('eindTitel').textContent = titel;
-    $('eindSterren').textContent = soort === 'condoom' ? '' : '★'.repeat(sterren) + '☆'.repeat(3 - sterren);
+    $('eindSterren').textContent = stop || soort === 'spiraal' ? '' : '★'.repeat(sterren) + '☆'.repeat(3 - sterren);
     $('eindTekst').textContent = tekst;
     $('eindGeluk').textContent = geluk;
-    $('eindOpname').textContent = soort === 'condoom' ? ''
+    $('eindOpname').textContent = stop || soort === 'spiraal' ? ''
       : soort === 'win'
       ? 'Sterren: eicel als eerste bereikt' + (S.sterren.nooitWbc ? ' · nooit geraakt door een witte bloedcel' : '') + (S.sterren.goedeKant !== false ? ' · meteen de goede eileider' : '') + '.' + (rustig ? ' In de rustige stand haal je hoogstens 1 ster.' : '')
       : 'Tip: kijk bij de baarmoedermond naar het slijm, en ontwijk de witte bloedcellen.';
-    $('nuZonder').hidden = soort !== 'condoom';
+    // uitleg bij de gekozen anticonceptie (spelvorm Niet zwanger worden)
+    let methodeTekst = '';
+    if (inst.vorm === 'niet') {
+      methodeTekst = MD.naam + ': ' + MD.uitleg + (m !== 'geen' && !MD.soaVeilig ? ' ' + D.geenSoaBescherming : '');
+      $('eindMethode').innerHTML = '<p class="methode"><b>' + MD.naam + '.</b> ' + MD.uitleg + (m !== 'geen' && !MD.soaVeilig ? ' <b>' + D.geenSoaBescherming + '</b>' : '') + '</p>';
+    } else $('eindMethode').innerHTML = '';
+    const cyc = toonCyclus();
+    const soaTekst = toonSoa(MD.soaVeilig);
+    $('nuZonder').hidden = !stop;
     S.eindScore = score;
     if (soort === 'win' && sterren > SH.lees('degroterace_sterren', 0)) SH.bewaar('degroterace_sterren', sterren);
     $('eindRecord').hidden = !(soort === 'win' && SH.isRecord('de-grote-race', score));
     $('bewaar').disabled = false; $('letters').value = '';
-    toon('eind'); meld(titel + '. ' + tekst + ' ' + geluk);
+    toon('eind'); meld([titel + '.', tekst, methodeTekst, cyc, soaTekst, geluk].filter(Boolean).join(' '));
   }
-  /* Na het condoom: dezelfde race, nu zonder condoom vanaf de zaadlozing. */
+  /* Eindscherm Wel zwanger worden: jouw dag, de echte eisprong en de vruchtbare dagen op de cyclusbalk. */
+  function toonCyclus() {
+    const c = S.cyclus;
+    $('eindCyclus').hidden = !c;
+    if (!c) return '';
+    const box = $('eindBalk'); box.innerHTML = '';
+    const vVan = c.eisprong === null ? 0 : c.eisprong - 5, vTot = c.eisprong === null ? 0 : c.eisprong + 1;   // de dag na de eisprong kan de eicel er nog zijn
+    for (let d = 1; d <= 28; d++) {
+      const li = document.createElement('li'); cyclusVakje(li, d); li.classList.remove('verwacht');
+      const vrucht = d >= vVan && d <= vTot;
+      if (vrucht) li.classList.add('vrucht');
+      if (d === c.dag) li.classList.add('gekozen');
+      if (d === c.eisprong) li.classList.add('ep');
+      li.setAttribute('aria-label', 'Dag ' + d + (d <= 5 ? ', menstruatie' : '') + (vrucht ? ', vruchtbaar' : '') + (d === c.eisprong ? ', eisprong' : '') + (d === c.dag ? ', jouw dag' : ''));
+      box.appendChild(li);
+    }
+    const t = 'Jij koos dag ' + c.dag + '. ' + (c.eisprong === null
+      ? 'Deze maand was er geen eisprong, dus ook geen vruchtbare dagen.'
+      : 'De eisprong was op dag ' + c.eisprong + '. Vruchtbaar waren dag ' + vVan + ' tot en met ' + vTot + ': een zaadcel leeft ongeveer 5 dagen, een eicel 12 tot 24 uur.');
+    $('eindCyclusTekst').textContent = t;
+    $('eindDisclaimer').textContent = D.cyclus.disclaimer;
+    return t + ' ' + D.cyclus.disclaimer;
+  }
+  /* Optie Kans op soa: los van de race. Soa's gaan over via contact, niet via de race. */
+  function toonSoa(veilig) {
+    const box = $('eindSoa'); box.innerHTML = '';
+    if (!inst.soa) return '';
+    const kaart = document.createElement('div'); kaart.className = 'soakaart';
+    const p = (tekst, vet) => { const e = document.createElement('p'); if (vet) { const b = document.createElement('b'); b.textContent = vet + ' '; e.appendChild(b); } e.appendChild(document.createTextNode(tekst)); kaart.appendChild(e); return e; };
+    const kop = document.createElement('h3'); kaart.appendChild(kop);
+    let uit;
+    if (veilig) {
+      kaart.classList.add('veilig'); kop.textContent = 'GEEN SOA';
+      p(D.soaVeilig); p(D.soaVeiligKlein).className = 'klein';
+      uit = 'Geen soa. ' + D.soaVeilig + ' ' + D.soaVeiligKlein;
+    } else if (Math.random() < D.soaKans) {
+      const z = pak(D.soas); kop.textContent = 'SOA: ' + z.naam.toUpperCase();
+      p('Je hebt een soa opgelopen: ' + z.naam + '.');
+      p(z.wat, 'Wat is het?'); p(z.klachten, 'Klachten:'); p(z.doen, 'Wat kun je doen?');
+      p(D.soaAlgemeen).className = 'klein';
+      uit = 'Je hebt een soa opgelopen: ' + z.naam + '. Wat is het? ' + z.wat + ' Klachten: ' + z.klachten + ' Wat kun je doen? ' + z.doen + ' ' + D.soaAlgemeen;
+    } else {
+      kop.textContent = 'GEEN SOA (DEZE KEER)';
+      p(D.soaGeen); p(D.soaAlgemeen).className = 'klein';
+      uit = D.soaGeen + ' ' + D.soaAlgemeen;
+    }
+    box.appendChild(kaart);
+    return uit;
+  }
+  /* Na een methode die de race stopt: dezelfde race, nu zonder anticonceptie vanaf de zaadlozing. */
   function nuZonder() {
     if (!S) return start();
-    S.condoom = false; S.lozing = null; S.menigte = []; S.splash = null;
-    for (const r of S.racers) { r.af = false; r.v = 0; }
+    const E = S.basis;
+    Object.assign(S, { methode: 'geen', lozing: null, menigte: [], splash: null, blokY: 0, blokT: 0, blokGeraakt: false,
+      eicel: E.eicel, eicelPos: E.eicel ? PAD[E.eicel][ampullaIdx(E.eicel)] : null, eicelReis: null, geenEisprong: E.geenEisprong,
+      wachtDagen: E.wachtDagen, vruchtbaar: E.vruchtbaar, eisprongOp: null, wachtStart: null, wbc: [], dingen: [],
+      kantKeuze: null, kantGevraagd: false, autoTerug: false, gezien: {}, slijmAf: 0, zone: null });
+    S.sterren.goedeKant = null;
+    for (const r of S.racers) { r.af = false; r.v = 0; r.kant = null; r.terug = false; r.mondGezien = false; }
     toon('spel'); startLozing();
   }
 
@@ -762,10 +1035,13 @@
   $('verder').onclick = pauze;
   $('stoppen').onclick = () => { S = null; vulMenu(); toon('menu'); };
   $('start').onclick = start;
-  $('metCondoom').onclick = () => kiesCondoom(true);
-  $('zonderCondoom').onclick = () => kiesCondoom(false);
+  document.querySelectorAll('[data-methode]').forEach(b => b.onclick = () => kiesMethode(b.dataset.methode));
+  document.querySelectorAll('[data-vorm]').forEach(b => b.onclick = () => { inst.vorm = b.dataset.vorm; SH.bewaar(OPSLAG, inst); vulMenu(); });
+  $('soa').onchange = e => { inst.soa = e.target.checked; SH.bewaar(OPSLAG, inst); };
+  $('dagStart').onclick = start;
+  $('dagMenu').onclick = () => { S = null; vulMenu(); toon('menu'); };
   $('nuZonder').onclick = nuZonder;
-  $('opnieuw').onclick = start;
+  $('opnieuw').onclick = () => { fase = 'menu'; start(); };
   $('naarMenu').onclick = () => { S = null; vulMenu(); toon('menu'); };
   $('bewaar').onclick = () => { SH.voegToe('de-grote-race', $('letters').value || 'AAA', S.eindScore); $('bewaar').disabled = true; $('eindRecord').hidden = true; meld('Record bewaard.'); };
   $('autoZwem').onchange = e => { inst.autoZwem = e.target.checked; SH.bewaar(OPSLAG, inst); };

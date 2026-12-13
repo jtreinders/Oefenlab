@@ -54,3 +54,13 @@ Elke dia:
 Paden zijn gezien vanuit presentatielab/index.html, dus beginnen met ../
 Controleer na het toevoegen of elke link werkt: tools/controleer.py ziet paden in
 .js-bestanden niet.
+
+  klasvraag {vraag:'…', opties:['…','…','…'], juist:1, uitleg:'…'}
+             gebruik vraag óf klasvraag op een dia. juist telt vanaf 0.
+             Docentbediening kan handopsteken per optie tellen. Tellingen zijn
+             zichtbaar op het presentatiescherm en worden nergens opgeslagen.
+
+De presentatiekeuze exporteert het gekozen niveau en de gekozen leerdoelen
+als HTML, optioneel met antwoorden. Tekst, tabellen en ingebouwde figuren
+blijven leesbaar. Live labs worden links naar de gepubliceerde site.
+Open het bestand in een browser om het af te drukken of op te slaan als PDF.

@@ -1,0 +1,20 @@
+[hidden]{display:none!important}
+.uitproberen-actions,.leerbeeld,.keuzes{display:flex;flex-wrap:wrap;gap:.55rem;align-items:center}
+.leerbeeld{min-height:120px;padding:1rem;background:var(--vak-soft);border-radius:10px}
+.leerbeeld .knoop{flex:1 1 7rem;max-width:100%;padding:.55rem;border:1px solid var(--vak);background:white;border-radius:8px;overflow-wrap:anywhere}
+.leerbeeld .actief{color:white;background:var(--vak)}
+.leerbeeld.dagen{display:grid;grid-template-columns:repeat(auto-fit,minmax(5rem,1fr))}
+.leerbeeld.dagen .knoop{display:grid;gap:.3rem}
+.leerbeeld progress{width:100%;accent-color:var(--vak)}
+#strategie,.strategie-invoer{font:inherit;min-height:44px;width:100%;max-width:100%;border:1px solid var(--ol-veldrand);padding:.5rem;border-radius:8px}
+#proef,#oefenen,#uitleg{overflow-wrap:anywhere}
+.onthuld{background:var(--vak-soft);border-left:4px solid var(--vak);padding:.55rem .75rem;margin:.75rem 0}
+.keuzes{align-items:stretch}
+.keuzes button{flex:1 1 9rem}
+.antwoordoptie{display:flex;align-items:center;gap:.5rem;min-height:44px}
+#oefenen fieldset{margin:.65rem 0;border:1px solid var(--ol-line);border-radius:8px}
+.docent{margin-top:1rem}
+.ondertitel{margin:0}
+@media(max-width:880px){.viewer-card{position:static}.leerbeeld{min-height:0;padding:.6rem}}
+
+.tekenopdracht{margin-top:1rem;padding-top:1rem;border-top:1px solid var(--ol-line)}

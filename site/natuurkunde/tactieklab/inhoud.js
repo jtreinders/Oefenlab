@@ -52,78 +52,14 @@ export const scenarios = {
 };
 
 const data = {
-  voetbal: {
-    name:'Voetbal', steps:[
-      ['Bekijk de formatie','4-3-3 telt vier verdedigers, drie middenvelders en drie aanvallers. De keeper komt daar nog bij.'],
-      ['Maak een driehoek','Eén speler blijft breed. Een tweede speler komt schuin los. Zo ontstaan twee verschillende lijnen vanaf de bal.'],
-      ['Lees de druk','Een verdediger die uitstapt, verkleint de tijd aan de bal. De ruimte achter die verdediger kan groeien.'],
-      ['Schakel om','Na balverlies veranderen de rollen. Vergelijk meteen druk geven met terugzakken en de as sluiten.']],
-    questions:[
-      ['Hoeveel middenvelders staan in een 4-3-3?', 'Drie', 'Vier', 'Twee', 'Lees de middelste groep in de formatie.', 'De drie getallen tellen veldspelers per linie.'],
-      ['Wat levert een driehoek op aan de bal?', 'Twee schuine passrichtingen', 'Een extra speler op het veld', 'Een kortere doellijn', 'Kijk vanuit de speler met de bal.', 'Spelers op verschillende hoeken openen verschillende lijnen.'],
-      ['Wat verandert bij balverlies?', 'Aanvallen gaat over in verdedigen', 'De keeper wisselt van ploeg', 'De veldafmetingen veranderen', 'Wie heeft vanaf dat moment de bal?', 'Het team zonder bal moet nieuwe ruimtes afdekken.'],
-      ['Waarom biedt een speler zich schuin aan?', 'Om uit de bestaande dekkingslijn te komen', 'Om op dezelfde lijn te blijven', 'Om de bal buiten te laten gaan', 'Trek een denkbeeldige lijn van bal naar verdediger.', 'Een andere hoek kan de pass vrijmaken.'],
-      ['Wat betekent de as sluiten?', 'Doorgang door het midden beperken', 'De zijlijn verplaatsen', 'De bal op de middenstip leggen', 'De as is de strook door het midden.', 'Wie de as afdekt, stuurt de aanval vaak naar buiten.'],
-      ['Waar kan ruimte ontstaan bij uitstappen?', 'Achter de uitstappende verdediger', 'Altijd in de voeten van die verdediger', 'Alleen buiten de lijnen', 'Welke ruimte verlaat de verdediger?', 'Een tweede verdediger kan die ruimte overnemen.']]
-  },
-  basketbal: {
-    name:'Basketbal', steps:[
-      ['Maak spacing','Spacing is ruimte tussen aanvallers. Geef de speler met de bal zowel een vrije rijlijn als een passoptie.'],
-      ['Zet een screen','Een aanvaller kiest een stilstaande positie die een verdediger om moet lopen. De balbezitter kan langs het screen bewegen.'],
-      ['Lees de hulpverdediging','Als een tweede verdediger helpt, kan een andere aanvaller vrijkomen. Teken een pass naar die speler.'],
-      ['Laat een zone bewegen','Verplaats de bal snel van kant. Een zoneverdediging moet haar ruimtes opnieuw afdekken.']],
-    questions:[
-      ['Wat betekent spacing?', 'Ruimte tussen aanvallers', 'Meer punten voor een verre pass', 'Dicht bij dezelfde verdediger staan', 'Vergelijk een lege en volle rijlijn.', 'Goede onderlinge afstand kan rij- en passlijnen openen.'],
-      ['Wat doet de speler die een screen zet?', 'Neemt een stilstaande positie in', 'Duwt de verdediger opzij', 'Pakt altijd zelf de bal', 'Denk aan ruimte zonder duwen.', 'Het screen verandert de route van de verdediger.'],
-      ['Wat kan hulpverdediging vrijlaten?', 'De aanvaller bij wie de helper wegstapt', 'Altijd de eigen basket', 'Alleen de middenlijn', 'Volg de helper achteruit naar de vorige plek.', 'Een pass naar die vrijkomende aanvaller kan de hulp benutten.'],
-      ['Waarop richt een zoneverdediging zich eerst?', 'Afgesproken ruimtes', 'Eenzelfde speler over het hele veld', 'Alleen de bal buiten het veld', 'Zone betekent gebied.', 'De verdedigers schuiven mee als de bal beweegt.'],
-      ['Wat vergelijk je bij twee passlijnen?', 'Afstand tot de verdedigers langs de lijn', 'Kleur van de shirts', 'Aantal lijnen op het veld', 'Kijk ook tussen passer en ontvanger.', 'Een verdediger kan de bal onderweg onderscheppen.'],
-      ['Wat kan een snelle kantwissel uitlokken?', 'De zone moet zijwaarts opschuiven', 'Het veld wordt breder', 'Alle verdedigers zitten automatisch vast', 'Volg waar de bal heen gaat.', 'Het opschuiven kan tijdelijk andere ruimtes openen.']]
-  },
-  volleybal: {
-    name:'Volleybal', steps:[
-      ['Lees de posities','Aan het net staan posities 4, 3 en 2. Achterin staan 5, 6 en 1, gezien vanaf je eigen achterlijn.'],
-      ['Bouw een aanval','De eerste pass gaat vaak naar de spelverdeler. De tweede aanraking kan de bal klaarleggen voor een aanvaller.'],
-      ['Lees blok en veldverdediging','Spelers aan het net kunnen blokkeren. De verdedigers achter het blok zoeken ruimte waar de bal langs of over het blok kan komen.'],
-      ['Volg de rotatie','Wint de ontvangende ploeg het recht op opslag, dan schuift zij één positie door. De speler op positie 2 gaat naar 1 en serveert.']],
-    questions:[
-      ['Waar staat positie 1?', 'Rechtsachter', 'Linksvoor', 'Middenvoor', 'Kijk vanaf de eigen achterlijn.', 'Rechtsachter is de opslagpositie.'],
-      ['Wie maakt doorgaans de tweede aanraking?', 'De spelverdeler', 'De scheidsrechter', 'Altijd de achterste verdediger', 'Wie legt de bal klaar voor de aanval?', 'De spelverdeler kiest een aanvaller en richting voor de set-up.'],
-      ['Wanneer roteert de ontvangende ploeg?', 'Als ze het recht op opslag wint', 'Voor iedere aanraking', 'Alleen als de bal uitgaat op eigen opslag', 'Kijk of de opslag van kant wisselt.', 'De ontvangende ploeg schuift dan één positie door.'],
-      ['Waarheen roteert de speler op positie 2?', 'Naar positie 1', 'Naar positie 3', 'Naar positie 5', 'Volg rechtsvoor naar rechtsachter.', 'De speler schuift naar de opslagpositie.'],
-      ['Wat doet de verdediging achter een blok?', 'Ruimte dekken waar de bal langs kan', 'Allemaal direct tegen het net staan', 'Altijd dezelfde vierkante meter dekken', 'Welke ruimte beschermt het blok al?', 'Achterspelers vullen ruimte buiten de blokkering aan.'],
-      ['Wat blijft bij dezelfde speler na rotatie?', 'Het shirtnummer', 'De rotatiepositie', 'De plek op de middellijn', 'Maak onderscheid tussen speler en plek.', 'Het nummer in het veld blijft bij de speler, de positie verandert.']]
-  },
-  hockey: {
-    name:'Hockey', steps:[
-      ['Bezet de breedte','Spelers aan weerskanten maken een kantwissel mogelijk. Spelers op verschillende dieptes geven ook opties vooruit en terug.'],
-      ['Kom uit de dekking','Vanuit de bal gezien kan een verdediger een passlijn afdekken. Een schuine looproute kan de ontvangende speler zichtbaar maken.'],
-      ['Verleg via een steunspeler','Een pass terug kan de hoek voor een pass naar de andere kant vergroten.'],
-      ['Benut de omschakeling','Na een onderschepping is de tegenpartij onderweg naar haar verdedigende positie. Vergelijk breed opbouwen met snel richting cirkel spelen.']],
-    questions:[
-      ['Wat geeft een ploeg breedte?', 'Spelers aan beide kanten van het veld', 'Alle spelers in de cirkel', 'Iedereen op de bal af', 'Kijk dwars over het veld.', 'Een vrije kant biedt ruimte om het spel te verleggen.'],
-      ['Wat kan een pass terug opleveren?', 'Een andere passhoek naar de vrije kant', 'Automatisch een strafcorner', 'Een kleiner veld', 'De bal vertrekt na die pass vanuit een nieuwe plek.', 'De steungever kan een lijn zien die eerst afgedekt was.'],
-      ['Wat is vrijlopen?', 'Bewegen naar een plek waar je aanspeelbaar bent', 'Alleen recht naar het doel rennen', 'Van het veld weglopen', 'Kijk of een pass je kan bereiken.', 'Een schuine route kan je uit de dekking brengen.'],
-      ['Wat begint na een onderschepping?', 'Omschakelen naar aanvallen', 'Dezelfde verdedigende taak', 'Een opslag zoals bij volleybal', 'Wie bezit nu de bal?', 'Medespelers kunnen meteen steun, breedte en diepte aanbieden.'],
-      ['Waarmee onderzoek je een pass onder druk?', 'De dichtstbijzijnde verdediger én de passlijn', 'Alleen de afstand tot het doel', 'Alleen de zijlijn', 'Bekijk het begin en de weg van de bal.', 'Druk kan de passkeuze beperken en de lijn kan afgedekt zijn.'],
-      ['Wat doet een speler die diepte biedt?', 'Maakt een aanspeelpunt verder vooruit', 'Blijft altijd naast de bal', 'Verplaatst de achterlijn', 'Kijk in de richting van het aanvalsdoel.', 'Diepte kan terrein winnen als de route en passlijn open zijn.']]
-  },
-  handbal: {
-    name:'Handbal', steps:[
-      ['Lees de verdediging','Bij 6-0 staan zes veldverdedigers dicht bij het doelgebied. Bij 5-1 staat één speler verder naar voren.'],
-      ['Maak een kruisbeweging','Twee opbouwspelers kruisen van looprichting. De verdedigers moeten afspreken wie welke speler overneemt.'],
-      ['Bekijk de ruimte aan de cirkel','De cirkelspeler kan aanspeelbaar worden als een verdediger uitstapt. Een hoekspeler kan juist profiteren als de verdediging naar binnen trekt.'],
-      ['Vergelijk twee kansen','Teken een patroon door het midden en een patroon via de hoek. Kijk waar en wanneer er ruimte ontstaat.']],
-    questions:[
-      ['Wat betekent de 1 in 5-1 verdediging?', 'Eén veldverdediger staat verder naar voren', 'Eén aanvaller heeft de bal', 'Eén speler staat buiten het veld', 'Lees de groepen verdedigers.', 'De voorste speler kan opbouw en passlijnen verstoren.'],
-      ['Wat gebeurt bij kruisen?', 'Twee aanvallers wisselen hun looprichting langs elkaar', 'De bal wordt over de zijlijn gegooid', 'Alle zes verdedigers lopen naar achteren', 'Volg de routes van twee spelers.', 'De routes vragen om afspraken voor het overnemen van de spelers.'],
-      ['Wie zoekt ruimte dicht bij het doelgebied?', 'De cirkelspeler', 'Altijd de speler op de middenlijn', 'De scheidsrechter', 'Kijk naar de boog rond het doel.', 'Vanuit de cirkel kan een speler een opening achter de verdediging benutten.'],
-      ['Waar staan zes veldverdedigers bij 6-0?', 'Dicht bij het doelgebied', 'Zes op de middenlijn', 'Allemaal buiten het speelveld', 'De nul telt de vooruitgeschoven verdedigers.', 'De verdedigers schermen gezamenlijk de ruimte rond hun doel af.'],
-      ['Wat kan een brede aanval doen?', 'Verdedigers zijwaarts laten opschuiven', 'De werphoek altijd groter maken', 'De doelcirkel verplaatsen', 'Kijk waar de verdedigers heen moeten.', 'Bij meeschuiven kan elders een nieuwe opening ontstaan.'],
-      ['Wanneer is een pass naar de cirkel kwetsbaar?', 'Als een verdediger dicht bij de passlijn staat', 'Zodra een aanvaller beweegt', 'Alleen als er publiek zit', 'Kijk langs de lijn van bal naar ontvanger.', 'De verdediger kan in de lijn stappen of de bal aantikken.']]
-  }
+  voetbal: {name:'Voetbal'},
+  basketbal: {name:'Basketbal'},
+  volleybal: {name:'Volleybal'},
+  hockey: {name:'Hockey'},
+  handbal: {name:'Handbal'}
 };
 
+// De uitleg staat in kaarten.js en de oefenvragen in vragen.js.
 export const modules = Object.entries(data).map(([id, value]) => ({
   id, ...value,
   intro:'Versleep een speler of de bal. Teken daarna een route of leg een opeenvolging van momenten vast.',
