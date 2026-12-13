@@ -46,6 +46,18 @@ Bijgewerkt voor [werkplan #1290](https://github.com/jtreinders/Oefenlab/issues/1
 | I-012 | Platentektonieklab | Gerealiseerd · [Platentektonieklab](../site/aardrijkskunde/platentektonieklab/index.html) · [#1300](https://github.com/jtreinders/Oefenlab/pull/1300) | — | Plaatgrenzen, subductie, vulkanisme en aardbevingen; plaatbeweging en dichtheid. |
 | I-013 | Functielab | gedeeltelijke overlap | Vergelijkingen oplossen / Kwadratische vergelijkingen | Grafiekparameters, nulpunten, toppen, hellingen en goniometrie. |
 | I-014 | Kanslab | nieuw | — | Galtonbord, dobbelstenen, steekproeven; kansverdeling en aantal herhalingen. |
+| I-031 | Gemeten bevolking · CBS | In ontwikkeling · [route](../site/aardrijkskunde/bevolkingslab/gemeten.html) · [#1361](https://github.com/jtreinders/Oefenlab/pull/1361) | Bevolkingslab | Piramides, peildata en jaarstromen voor Nederland. |
+| I-032 | Demografische transitie | In ontwikkeling · [route](../site/aardrijkskunde/verdieping/index.html?proef=transitie) · [#1361](https://github.com/jtreinders/Oefenlab/pull/1361) | Bevolkingslab | Geboorte, sterfte, cohortveroudering en bevolkingsgroei. |
+| I-033 | Migratie en verstedelijking | In ontwikkeling · [route](../site/aardrijkskunde/verdieping/index.html?proef=migratie) · [#1361](https://github.com/jtreinders/Oefenlab/pull/1361) | Bevolkingslab / Wereld in cijfers | Push, pull, woningruimte, stadsrand en pendel. |
+| I-034 | Waterkringloop · procesbeeld | In ontwikkeling · [route](../site/aardrijkskunde/weerlab/index.html?proef=landschap) · [#1361](https://github.com/jtreinders/Oefenlab/pull/1361) | Weerlab | Procesfocus in het bestaande landschap. |
+| I-035 | Weersystemen | In ontwikkeling · [route](../site/aardrijkskunde/verdieping/index.html?proef=weer) · [#1361](https://github.com/jtreinders/Oefenlab/pull/1361) | Weerlab | Koufront, warmtefront, hoge druk en wolkenvorming. |
+| I-036 | Klimaatzones en klimaatdiagrammen | In ontwikkeling · [route](../site/aardrijkskunde/weerlab/wereld.html#regio=amazone) · [#1361](https://github.com/jtreinders/Oefenlab/pull/1361) | Weerlab | Maandgemiddelden, seizoenen, breedteligging en modelhoogte. |
+| I-037 | Klimaatverandering | In ontwikkeling · [route](../site/aardrijkskunde/verdieping/index.html?proef=klimaat) · [#1361](https://github.com/jtreinders/Oefenlab/pull/1361) | Weerlab / Duurzame-energielab | Stralingsbalans, terugkoppeling en zeeniveau. |
+| I-038 | Rivierenlandschappen | In ontwikkeling · [route](../site/aardrijkskunde/verdieping/index.html?proef=rivier) · [#1361](https://github.com/jtreinders/Oefenlab/pull/1361) | Waterbouwlab | Sedimentbalans, meander en delta. |
+| I-039 | Kustvorming | In ontwikkeling · [route](../site/aardrijkskunde/verdieping/index.html?proef=kust) · [#1361](https://github.com/jtreinders/Oefenlab/pull/1361) | Waterbouwlab | Golven, langstransport, duinen en maatregelen. |
+| I-040 | Gletsjers en ijstijden | In ontwikkeling · [route](../site/aardrijkskunde/verdieping/index.html?proef=gletsjer) · [#1361](https://github.com/jtreinders/Oefenlab/pull/1361) | Platentektonieklab / Weerlab | Massabalans, ijsstroming, tonglengte en morene. |
+| I-041 | Bodem en landbouw | In ontwikkeling · [route](../site/aardrijkskunde/verdieping/index.html?proef=bodem) · [#1361](https://github.com/jtreinders/Oefenlab/pull/1361) | Boerenlab / Waterbouwlab | Bodemlagen, infiltratie, waterberging en bodembedekking. |
+| I-042 | Grondstoffen en wereldhandel | In ontwikkeling · [route](../site/aardrijkskunde/verdieping/index.html?proef=handel) · [#1361](https://github.com/jtreinders/Oefenlab/pull/1361) | Handelslab / Duurzame-energielab | Voorbeeldketens, afhankelijkheid, routes en hergebruik. |
 
 ### Geschiedenis
 

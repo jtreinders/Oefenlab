@@ -84,6 +84,7 @@ window.VAKKEN = [
     { id: "landbouw", naam: "Landbouw", icoon: "plant" },
     { id: "weer",     naam: "Weer en klimaat", icoon: "druppel" },
     { id: "bevolking", naam: "Bevolking", icoon: "grafiek" },
+    { id: "landschappen", naam: "Landschappen", icoon: "plant" },
     { id: "platentektoniek", naam: "Platentektoniek", icoon: "wereldbol" },
     { id: "waterbeheer", naam: "Waterbeheer", icoon: "druppel" }
   ]},
@@ -2353,7 +2354,7 @@ window.ONDERDELEN = [
     titel: "Weer en klimaat",
     schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
     soort: "Simulatie",
-    tekst: "Volg de lucht van zee over een berg. Waarom is het achter de berg droog?", zoektekst: "Volg de lucht van zee over een berg. Ontdek waar de regen valt en waarom het achter de berg droog is.",
+    tekst: "Volg de lucht van zee over een berg. Waarom is het achter de berg droog?", zoektekst: "Volg de lucht van zee over een berg. Ontdek waar de regen valt. Onderzoek de waterkringloop en vergelijk vijf regio’s in de klimaatatlas, met klimaatdiagrammen en Köppen-klimaten.",
     plaatje: "img/weerlab.jpg",
     bestand: "aardrijkskunde/weerlab/index.html"
   },
@@ -2362,7 +2363,7 @@ window.ONDERDELEN = [
     titel: "Bevolking",
     schooltype: "beide", bouw: "beide",
     soort: "Lab",
-    tekst: "Verander geboorte, sterfte en migratie en volg de bevolkingspiramide.", zoektekst: "Verander geboorte, sterfte en migratie. Volg leeftijdsgroepen in de bevolkingspiramide en vergelijk fictieve scenario’s.",
+    tekst: "Verander geboorte, sterfte en migratie en volg de bevolkingspiramide.", zoektekst: "Verander geboorte, sterfte en migratie. Volg leeftijdsgroepen in de bevolkingspiramide. Vergelijk fictieve scenario’s of bekijk gemeten CBS-bevolking op acht peildata tot en met 1 januari 2026.",
     plaatje: "img/bevolkingslab.jpg",
     bestand: "aardrijkskunde/bevolkingslab/index.html"
   },
@@ -2374,6 +2375,16 @@ window.ONDERDELEN = [
     tekst: "Bekijk cijfers over Nederland, de EU en de wereld. Vergelijk grafieken en bronnen.", zoektekst: "Bekijk cijfers over Nederland, de EU-27 en de wereld. Vergelijk grafieken, controleer bronnen en onderzoek hoe tellers werken.",
     plaatje: "img/wereldcijferslab.jpg",
     bestand: "aardrijkskunde/wereldcijferslab/index.html"
+  },
+  {
+    vak: "aardrijkskunde", onderwerp: "landschappen",
+    titel: "Aardrijkskunde onderzoeken",
+    schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Onderzoek rivieren, kust, gletsjers, bodem, bevolking, weer, klimaat en grondstoffen.",
+    zoektekst: "Verken demografische transitie, migratie en verstedelijking, weersystemen, klimaatverandering, rivieren, kustvorming, gletsjers en ijstijden, bodem en landbouw en grondstoffen en wereldhandel. Verander de omstandigheden en vergelijk de uitkomsten.",
+    plaatje: "img/aardrijkskunde-verdieping.jpg",
+    bestand: "aardrijkskunde/verdieping/index.html"
   },
   /* ================= Biologie ================= */
   {
