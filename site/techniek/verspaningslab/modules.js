@@ -4,6 +4,7 @@ import * as beeld from './beeld.js';
 import {cncBeeld, cncEditor} from './cnc-beeld.js';
 import {simuleerCnc, voorbeeld} from './cnc.js';
 import {vragen} from './vragen.js';
+import {oefenvragen} from './oefenvragen.js';
 
 const diameter = (waarde,min,max) => s('diameter','Diameter','mm',waarde,min,max);
 const toeren = (waarde,max) => s('toeren','Toerental','omw/min',waarde,100,max,50);
@@ -72,3 +73,5 @@ const definities = [
 ];
 
 export const modules = definities.map(definitie=>les(definitie,vragen[definitie.id]));
+// Oefenen op het model (zie ../oefenen/LEESMIJ.md).
+modules.forEach(module=>{module.oefenen=oefenvragen[module.id];});

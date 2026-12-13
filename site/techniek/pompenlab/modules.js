@@ -3,6 +3,7 @@ import {range as R, choice as C, metric as M} from '../machines/gegevens.js';
 import {centrifugal, gear, reciprocating, cavitation} from './model.js';
 import {centrifugalView, gearView, pistonView, pumpChart, pulseChart} from './beeld.js';
 import {questions} from './vragen.js';
+import {oefenvragen} from './oefenvragen.js';
 
 const rpm=R('n','Toerental','omw/min',1500,0,2400,50);
 const resistance=R('k','Leidingweerstand','m/(m³/h)²',0.033,0.008,0.1,0.001);
@@ -98,4 +99,4 @@ export const modules = [
     draw:(p,r,t,v)=>pumpChart(p,r,v)
   }
 ];
-modules.forEach((module,index)=>{module.questions=questions[index];module.calculate=pumpCalculations[module.id];});
+modules.forEach((module,index)=>{module.questions=questions[index];module.calculate=pumpCalculations[module.id];module.oefenen=oefenvragen[module.id];});
