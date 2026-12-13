@@ -56,22 +56,34 @@
   #info b { font: 400 12px var(--pixel); color: var(--geel); margin-right: 8px; }
   #info .tip { color: var(--groen); display: block; }
   @media (max-width: 700px) { #info { font-size: 15px; } }
+  /* Laptop/digibord: staand veld in het midden, uitleg ernaast (klasse 'naast' komt uit spel.js). */
+  body.naast #info { position: fixed; top: 50%; transform: translateY(-50%); left: calc(50vw + var(--veldb, 400px) / 2 + 20px);
+            width: auto; right: 16px; max-width: 360px; border: 1px solid #3a3160; border-radius: 8px; background: #07060f; }
+  body.naast #info b { display: block; margin: 0 0 4px; }
+  /* Liggende telefoon (lage hoogte): veld in het midden op volle hoogte, knoppen links, uitleg rechts.
+     --zij (uit speelhal.js) is alle ruimte naast het veld; die wordt in tweeën gedeeld. */
   @media (max-height: 500px) {
     body { display: block; }
-    #veld { position: fixed; left: 0; top: var(--veldtop, 0); }
-    #info { position: fixed; top: 0; right: 0; bottom: 0; left: auto; width: var(--zij, 170px); max-width: none; transform: none; z-index: 3;
+    #veld { position: fixed; left: calc(var(--zij, 170px) / 2); top: var(--veldtop, 0); }
+    #info { position: fixed; top: 0; right: 0; bottom: 0; left: auto; width: calc(var(--zij, 170px) / 2); max-width: none; transform: none; z-index: 3;
             background: #07060f; border: 0; border-left: 1px solid #3a3160; border-radius: 0; font-size: 13px; line-height: 1.35;
             min-height: 0; padding: 8px 10px; overflow-y: auto; pointer-events: auto; }
     #info b { display: block; margin: 0 0 4px; }
-    .bediening { position: fixed; bottom: 0; left: 0; right: var(--zij, 170px); z-index: 3; padding: 4px; pointer-events: none; }
-    .bediening button { min-width: 52px; pointer-events: auto; background: rgba(7,6,15,.55); }
+    .bediening { position: fixed; top: 0; bottom: 0; left: 0; right: auto; width: calc(var(--zij, 170px) / 2); z-index: 3; padding: 6px;
+                 align-content: center; border-right: 1px solid #3a3160; }
+    .bediening button { min-width: 56px; min-height: 52px; }
+  }
+  /* Volledig scherm op een breed scherm: knoppen in een kolom rechts naast het veld, niet over het bord. */
+  @media (min-aspect-ratio: 1/1) {
+    html body.vol #bediening { left: auto !important; top: 0 !important; bottom: 0 !important; right: 0 !important;
+           width: calc(50vw - 31.25vh) !important; flex-direction: column; flex-wrap: nowrap; justify-content: center; }
   }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 </style>
 </head>
 <body>
 <div id="veld">
-  <canvas id="c" width="960" height="540" tabindex="0"
+  <canvas id="c" width="600" height="960" tabindex="0"
     aria-label="Zoutentetris. Speelveld. Pijltjes links en rechts schuiven, pijltje omhoog draait, pijltje omlaag laat sneller vallen, spatie laat meteen vallen, P is pauze."></canvas>
 
   <section class="scherm" id="menu" aria-labelledby="menuTitel">
