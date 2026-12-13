@@ -47,8 +47,8 @@ function paint(ctx,state,phase) {
   const data = snapshots[index];
   const project = map(ctx,views[view].bounds);
   if (theme === 'all' || theme === 'power') {
-    data.regions.forEach(([,outline],i) => {
-      const color = palette[i];
+    data.regions.forEach(([,outline,shade],i) => {
+      const color = palette[shade ?? i];
       path(ctx,outline.map(project),{closed:true,color,fill:color+'40',width:3});
     });
     if (compare !== -1 && compare !== index) {
@@ -86,10 +86,10 @@ function caption(state) {
   if (trade) parts.push(`${data.route.name}. ${data.route.context}`);
   if (event && theme !== 'power') parts.push(`${event[0]}. ${event[3]}`);
   const markers = [
-    ...(power ? data.regions.map(([name],i)=>legendLabel(name,palette[i])):[]),
+    ...(power ? data.regions.map(([name,,shade],i)=>shade===undefined?legendLabel(name,palette[i]):'').filter(Boolean):[]),
     ...(power && compare!==-1 && index!==compare ? [compareLabel(snapshots[compare].year)]:[]),
     ...(trade ? ['<span><strong>→</strong> Handelsverbinding</span>']:[]),
-    ...(theme!=='power' ? [legendLabel('white','Gebeurtenis of plaats')]:[])
+    ...(theme!=='power' ? [legendLabel('Gebeurtenis of plaats','#263950')]:[])
   ];
   return [`${data.year} · ${views[view].label} · ${data.title}`,parts.join(' '),markers.join('')];
 }
@@ -179,7 +179,7 @@ function bind(panel,api) {
 
 const lessons = [
   {short:'Romeinse grens',title:'Lees de grens en de bron',text:'Rond 125 liep een noordelijke grens van het Romeinse Rijk langs de Rijn. Kijk op de kaart bij Nijmegen. Daar lag een Romeinse legerplaats.',advanced:'Een grens kon tegelijk een verdedigingszone en een plek voor handel en contact zijn.',state:at(0,'lage','all',-1,'Nijmegen')},
-  {short:'Republiek',title:'Een verdrag verandert het bestuur',text:'De gekleurde gebieden tonen in 1648 de Republiek en de Spaanse Nederlanden. In Münster erkende Spanje de Republiek.',advanced:'De kaart gebruikt vlakken voor gezag. Plaatselijke rechten en gedeelde macht pasten vaak niet in één vlak.',state:at(2,'lage','power',3)},
+  {short:'Republiek',title:'Een verdrag verandert het bestuur',text:'De gekleurde gebieden tonen in 1648 de Republiek, de Spaanse Nederlanden en het prinsbisdom Luik. Luik was een apart gebied. In Münster erkende Spanje de Republiek.',advanced:'De kaart gebruikt vlakken voor gezag. Plaatselijke rechten en gedeelde macht pasten vaak niet in één vlak.',state:at(2,'lage','power',3)},
   {short:'Koninkrijk',title:'Leg twee kaarten over elkaar',text:'In 1815 delen noord en zuid een koninkrijk. Vergelijk het gekleurde gebied met de streeplijn uit 1648.',advanced:'Vergelijk pas nadat je hetzelfde gebied op dezelfde schaal hebt bekeken.',state:at(3,'lage','power',2)},
   {short:'Wereldroute',title:'Volg de verbinding naar Java',text:'Rond 1648 verbond de VOC Republiek en Azië over zee. De bocht rond zuidelijk Afrika laat zien hoe ver Java van Nederland ligt.',advanced:'De lijn staat voor een handelsnetwerk. De VOC controleerde sommige havens en productieregio’s met geweld.',state:at(2,'wereld','trade',-1,'Batavia')}
 ];
