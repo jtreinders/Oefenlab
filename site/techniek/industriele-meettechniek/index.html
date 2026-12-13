@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Industriële-meettechnieklab — Oefenlab Techniek</title>
+  <title>Sensoren en meettechniek — Oefenlab Techniek</title>
+<link rel="canonical" href="https://jtreinders.nl/techniek/industriele-meettechniek/index.html">
   <meta name="description" content="Sluit sensoren aan in een virtuele meetwerkplaats. Vergelijk metingen, simuleer storingen en volg meetkringen.">
   <link rel="stylesheet" href="../../gedeeld/oefenlab.css">
   <link rel="stylesheet" href="../../gedeeld/lab.css">
@@ -13,7 +14,7 @@
 <body data-vak="techniek" data-lab="industriele-meettechniek">
   <main class="wrap">
     <header class="top">
-      <h1 class="logo">Industriële-meettechnieklab <small>Sensoren en meetkringen in één werkplaats</small></h1>
+      <h1 class="logo">Sensoren en meettechniek <small>Meetkringen in één werkplaats</small></h1>
       <nav class="tabs" role="tablist" aria-label="Werkvorm">
         <button id="tab-oefen" type="button" role="tab" data-tab="oefen" aria-controls="werkblad" aria-selected="false" tabindex="-1">Oefenen</button>
         <button id="tab-vrij" type="button" role="tab" data-tab="vrij" aria-controls="werkblad" aria-selected="true">Vrij proberen</button>
@@ -53,18 +54,28 @@
     <details class="card docent uitklap">
       <summary>Voor de docent</summary>
       <div id="modelgrenzen"></div>
-      <p>De werkplaats is een open tank met een recirculatiepomp en retourklep. Het waterpeil, de dichtheid, het toerental en de temperatuur zijn ingestelde proefcondities. Voor een verandering in tankpeil door instroom en afvoer gebruik je het Regeltechnieklab.</p>
+      <p>De werkplaats is een open tank met een recirculatiepomp en retourklep. Het waterpeil, de dichtheid, het toerental en de temperatuur zijn ingestelde proefcondities. Voor een verandering in tankpeil door instroom en afvoer gebruik je Regeltechniek.</p>
       <p>De ruis is een benadering van witte ruis. Offset, drift en hysterese zijn percentages van het nominale bereik. De trend toont maximaal de laatste 24 s. Uitslagen buiten het bereik blijven zichtbaar voor onderzoek.</p>
       <ul class="verwant">
         <li><a href="../../scheikunde/meetlab.html">Meetlab · meten en verwerken</a></li>
         <li><a href="../plclab/index.html">PLC-lab · in- en uitgangen</a></li>
         <li><a href="../../natuurkunde/schakelingenlab/schakelingenlab.html">Schakelingenlab · stroom en spanning</a></li>
-        <li><a href="../regeltechnieklab/index.html#niveau/vrij">Regeltechnieklab · dynamische tank</a></li>
+        <li><a href="../regeltechnieklab/index.html#niveau/vrij">Regeltechniek · dynamische tank</a></li>
       </ul>
     </details>
   </main>
   <noscript>Schakel JavaScript in om de meetwerkplaats te bedienen.</noscript>
-  <script src="../../simulatie-start.js" data-module="app.js" defer></script>
+  
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>Virtuele meetwerkplaats met dertien meetmodules: druk, temperatuur (Pt100, thermokoppel), debiet (Coriolis), niveau, kracht en massa, positie, encoders, trillingen, oscilloscoop, 4-20 mA-meetsignalen, meetonzekerheid en kalibratie, P&amp;ID en meetkringen, analyse en optische afstand. Simuleer offset, drift, ruis en hysterese. Industriële meettechniek voor vmbo, mbo en hbo.</p>
+<p>Techniek · Regeltechniek en automatisering · vmbo</p>
+<p>Verwante onderdelen:</p>
+<ul><li><a href="../../techniek/pneumatieklab/index.html">Perslucht en pneumatiek</a></li><li><a href="../../techniek/plclab/index.html">Besturen met een PLC</a></li><li><a href="../../techniek/logische-schakelingen/index.html">Logische schakelingen</a></li></ul>
+</details>
+<!-- /over-dit-onderdeel -->
+<script src="../../simulatie-start.js" data-module="app.js" defer></script>
   <script src="../../terug.js" defer></script>
 </body>
 </html>
