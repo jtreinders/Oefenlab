@@ -205,6 +205,8 @@ test('Belangrijke grenzen volgen de echte rivier',() => {
   }
   const westFrancie=grenzen[1000][0][1];
   for (const punt of [[3.60,50.85],[4.10,51.03]]) assert.ok(afstand(punt,westFrancie)<0.02,`Schelde bij ${punt}`);
+});
+
 /* ---------- Oefenmotor en oefenvragen (vervolgronde december 2026) ---------- */
 import {readNumber,judgeNumber,judgeOrder,scramble,hitTarget,buildRound,visibleSteps,adapt,insidePolygon} from '../../site/geschiedenis/lab.mjs';
 import * as tijd from '../../site/geschiedenis/tijdreislab/oefenen.mjs';
