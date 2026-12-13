@@ -32,7 +32,9 @@ export function formation(sportId, name) {
       .forEach(([x, y]) => values.push(point(x * length, y * width)));
   } else {
     rows.forEach((count, row) => {
-      let x = sportId === 'handbal' && row ? .22 + (row - 1) * .075 : .065 + row * .142;
+      // Vier linies tot x = 0,44: de voorste linie blijft zo duidelijk vóór de middenlijn
+      // en overlapt niet met de gespiegelde voorste linie van team B.
+      let x = sportId === 'handbal' && row ? .22 + (row - 1) * .075 : .065 + row * .125;
       if (sportId === 'basketbal') x = .13 + row * .13;
       for (let i = 0; i < count; i++) {
         const y = count === 1 ? .5 : .12 + i * .76 / (count - 1);
@@ -40,7 +42,17 @@ export function formation(sportId, name) {
         values.push(point(depth * length, y * width));
       }
     });
-    if (sportId === 'basketbal' && name === '4 buiten, 1 binnen') values[4] = point(.21 * length, .66 * width);
+    // Basketbal: team A staat rond de linkerbasket (FIBA: ring op 1,575 m, driepuntslijn 6,75 m).
+    // 5 buiten: alle vijf buiten de driepuntslijn (twee hoeken, twee vleugels, één bovenaan).
+    // 4 buiten, 1 binnen: twee hoeken en twee spelers bovenaan buiten de lijn, speler 5 bij de bucket.
+    if (sportId === 'basketbal' && name === '5 buiten') {
+      [[.10,.055],[.22,.14],[.33,.5],[.22,.86],[.10,.945]]
+        .forEach(([x, y], i) => { values[i] = point(x * length, y * width); });
+    }
+    if (sportId === 'basketbal' && name === '4 buiten, 1 binnen') {
+      [[.10,.055],[.30,.30],[.30,.70],[.10,.945],[.21,.66]]
+        .forEach(([x, y], i) => { values[i] = point(x * length, y * width); });
+    }
   }
   const players = {};
   values.forEach((p, index) => {

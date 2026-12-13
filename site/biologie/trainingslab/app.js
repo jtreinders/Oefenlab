@@ -53,9 +53,9 @@ const configurations = {
     defaults:{type:'kracht',load:55,spacing:4,sessions:1}, model:adaptation,
     presets:[['Eén krachtprikkel',{type:'kracht',sessions:1}],['Drie duurprikkels',{type:'duur',sessions:3,spacing:3}]],
     knobs:{type:['Trainingsdoel',Object.entries(protocols).map(([id,p])=>[id,p.name])],
-      load:['Prikkelgrootte',10,100,5,'eenh.'],spacing:['Tussenpoos',1,8,1,'dagen'],sessions:['Aantal prikkels',1,4,1,'prikkels']},
+      load:['Prikkelgrootte',10,100,5,'eenh.'],spacing:['Tussenpoos',1,8,1,'fictieve dagen'],sessions:['Aantal prikkels',1,4,1,'prikkels']},
     end:c=>(c.sessions-1)*c.spacing+16, groups:[['Netto-index','Index',null,['capacity','baseline']],['Bijdragen','Indexpunten',null,['gain','fatigue']]],
-    labels:{capacity:'Netto-index',baseline:'Basisindex',gain:'Aanpassingsbijdrage',fatigue:'Vermoeidheidsbijdrage'},time:'dagen',
+    labels:{capacity:'Netto-index',baseline:'Basisindex',gain:'Aanpassingsbijdrage',fatigue:'Vermoeidheidsbijdrage'},time:'fictieve dagen',
     bands:c=>Array.from({length:c.sessions},(_,i)=>[i*c.spacing,i*c.spacing+.18]),
     changes:c=>configurations.adaptatie.bands(c).map(([t])=>t),
     stats:(t,r,c)=>[['Doel',protocols[c.type].name],['Netto-index',fmt(r.capacity)],['Aanpassing','+'+fmt(r.gain)],['Vermoeidheid','−'+fmt(r.fatigue)]]

@@ -73,13 +73,13 @@ export const modules = [
   },
   {
     id:'adaptatie', name:'Trainingsadaptatie',
-    intro:'Vergelijk vereenvoudigde herstelcurves voor kracht, snelheid en uithoudingsvermogen.',
+    intro:'Vergelijk vereenvoudigde herstelcurves voor kracht, snelheid en uithoudingsvermogen. Let op: de tijdas is fictief. Het zijn geen echte dagen. Je kunt hier niet aflezen na hoeveel dagen jij het sterkst bent.',
     help:'Het diagram gebruikt een basisindex van 100. Het model telt een langzame aanpassingsbijdrage op en trekt een sneller afnemende vermoeidheidsbijdrage af.',
     task:'Begin met één prikkel en zoek de eerste kruising van index 100. Voeg daarna twee prikkels toe met korte of lange tussenpozen. Leg uit welke aannames het verschil veroorzaken.',
     steps:[
       ['Geef een prikkel','Vlak na de prikkel groeit in dit voorbeeld de vermoeidheidsbijdrage sterker dan de aanpassingsbijdrage.',0],
       ['Volg twee bijdragen','De vermoeidheidsbijdrage daalt sneller dan de aanpassingsbijdrage. Daardoor kan de netto-index herstellen.',1],
-      ['Bekijk supercompensatie','Supercompensatie is in dit model de periode waarin de netto-index boven 100 ligt na herstel.',3],
+      ['Bekijk supercompensatie','Supercompensatie is in dit model de periode waarin de netto-index boven 100 ligt na herstel. De dagen op de tijdas zijn fictief. Bij echte sporters kan dat moment veel eerder of later komen.',3],
       ['Vergelijk het doel','Kracht, snelheid en duur gebruiken elk andere lesparameters. De uitkomst hangt af van die gekozen aannames.',10]],
     questions:[
       ['Hoe ontstaat de netto-index in dit model?', '100 + aanpassing − vermoeidheid', '100 + aanpassing + vermoeidheid', 'Vermoeidheid gedeeld door aanpassing', 'Vermoeidheid verlaagt de uitkomst.', 'De twee bijdragen hebben tegengestelde tekens.'],
