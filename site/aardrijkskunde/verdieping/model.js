@@ -106,11 +106,15 @@ export function rivier({ debiet, sediment, helling, zone }) {
 export function kust({ golf, hoek, zand, bescherming }) {
   const angle = hoek * Math.PI / 180;
   const net = Math.round(240 * golf ** 2.5 * Math.sin(2 * angle));
-  // Een krib remt uitwisseling, een suppletie voegt volume toe aan het strand.
-  const transport = Math.round(net * (bescherming === 'strandhoofd' ? .35 : 1));
+  // Een strandhoofd houdt een deel van het langstransport tegen: aan de aanvoerzijde
+  // hoopt dat zand zich op, aan de lijzijde komt minder aan en slaat het strand af.
+  // Een suppletie voegt volume toe aan het strand.
+  const strandhoofd = bescherming === 'strandhoofd';
+  const transport = Math.round(net * (strandhoofd ? .35 : 1));
+  const vast = strandhoofd ? net - transport : 0;
   const supply = bescherming === 'suppletie' ? zand : 0;
-  const west = 22000 + supply - transport;
-  const east = 22000 + transport;
+  const west = strandhoofd ? 22000 + vast : 22000 + supply - transport;
+  const east = strandhoofd ? 22000 - vast : 22000 + transport;
   const dune = Math.round(.13 * Math.max(0, supply - Math.abs(transport) / 4));
   return { transport, west: west - dune, east, supply, dune };
 }
