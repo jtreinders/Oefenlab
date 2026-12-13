@@ -1708,6 +1708,15 @@ window.ONDERDELEN = [
   },
   {
     vak: "natuurkunde", onderwerp: "heelal",
+    titel: "Van atoom tot heelal",
+    schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Zoom met machten van tien van atoomkern en cel tot planeten en het hele heelal.", zoektekst: "Zoom op één liniaal met machten van tien van de plancklengte via atoomkernen, atomen, cellen, mensen en planeten tot het waarneembare heelal. Met meer dan driehonderd maten met bron, wetenschappelijke notatie en schaalroutes.",
+    plaatje: "img/schaallab.jpg",
+    bestand: "natuurkunde/schaallab/index.html"
+  },
+  {
+    vak: "natuurkunde", onderwerp: "heelal",
     titel: "Zon, maan en sterren",
     schooltype: "beide", bouw: "onderbouw",
     soort: "Lab",
