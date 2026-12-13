@@ -49,7 +49,7 @@ def screenshot(page, name, tile=False):
 
 def motion(page, width):
     open_lab(page, 'beweging')
-    expect(page.get_by_role('link', name='← Terug naar Natuurkunde')).to_have_attribute('href', BASE + '/index.html#vak-natuurkunde')
+    expect(page.get_by_role('link', name='← Terug naar Lichamelijke opvoeding')).to_have_attribute('href', BASE + '/index.html#vak-lichamelijke-opvoeding')
     assert measured(page, 'Gemiddelde snelheid') == '3,47 m/s'
     press(page, 'Bewaar als referentie')
     cadence = page.get_by_role('slider', name='Pasfrequentie')
@@ -99,8 +99,13 @@ def motion(page, width):
 
 def tactics(page, width):
     open_lab(page, 'tactiek')
+    # Start: opstelling tegen opstelling met overtal per zone (4-3-3 tegen 4-4-2).
+    expect(page.locator('#meetwaarden')).to_contain_text('Centrum · middenveld: A 3 tegen 2 B, overtal voor A.')
+    page.get_by_label('Opstelling team B (oranje)').select_option('4-3-3')
+    expect(page.locator('#meetwaarden')).to_contain_text('Centrum · middenveld: A 3 tegen 3 B, gelijk.')
+    page.get_by_label('Startsituatie').select_option('0')
     press(page, 'Opname starten')
-    board = page.locator('canvas')
+    board = page.locator('#beeld canvas')
     board.scroll_into_view_if_needed()
     box = board.bounding_box()
     # Scenario start: team A's bal staat op (24%, 50%) van het veld.
@@ -135,25 +140,51 @@ def tactics(page, width):
     page.locator('#sport-tijd').press('End')
     expect(page.locator('#meetwaarden')).to_contain_text('Speler A4')
     choose(page,'hockey')
-    page.get_by_label('Scenario', exact=True).select_option('1')
+    page.get_by_label('Startsituatie').select_option('1')
     press(page, 'Laad voorbeeldroutes')
     screenshot(page,f'tactieklab-{width}', tile=width == 1280)
     choose(page,'volleybal')
+    expect(page.locator('#meetwaarden')).to_contain_text('Links aan het net (positie 4): A 1 tegen 1 B')
+    for _ in range(3):
+        press(page,'Roteer team A')
+    expect(page.locator('#meetwaarden')).to_contain_text('Links aan het net (positie 4): A 0 tegen 1 B')
+    page.get_by_label('Startsituatie').select_option('0')
     page.get_by_label('Speler of bal').select_option('A2')
     assert measured(page,'Dichtstbijzijnde startplek') == '2'
     press(page,'Roteer team A')
     assert measured(page,'Dichtstbijzijnde startplek') == '1'
     choose(page,'handbal')
-    press(page,'Oefenen')
-    press(page,'Pass naar de cirkelspeler')
-    expect(page.locator('#oefen .fb')).to_contain_text('opening')
+    page.get_by_label('Startsituatie').select_option('0')
+    press(page, 'Pass naar de cirkelspeler')
+    expect(page.locator('#vrij .fb')).to_contain_text('opening')
     if width == 390:
         expect(page.get_by_role('button',name='Afspelen')).to_be_hidden()
+    # Oefenen: een vakvraag op het bord, eerst fout, dan een hint en dan goed.
+    page.goto(BASE + '/natuurkunde/tactieklab/index.html#voetbal/oefen')
+    for _ in range(30):
+        page.get_by_role('button', name='Start ronde 2', exact=True).press('Enter')
+        index = int(page.locator('#oefen [data-vraag]').get_attribute('data-vraag'))
+        if page.evaluate('async i => (await import("./vragen.js")).vragen.voetbal[i].type', index) == 'zone':
+            break
+        press(page, 'Stoppen')
+    good = page.evaluate('async i => { const v = await import("./vragen.js"); const q = v.vragen.voetbal[i];'
+                         ' const b = v.bordVoor("voetbal", q.bord); return v.correcteZones("voetbal", q, b.actors, b.roles); }', index)
+    wrong = next(i for i in range(9) if i not in good)
+    page.locator(f'[data-zone="{wrong}"]').click()
+    press(page, 'Controleer')
+    expect(page.locator('#vraagfb')).to_contain_text('Nog niet')
+    press(page, 'Hint')
+    expect(page.locator('#vraagfb')).to_contain_text('Hint')
+    page.locator(f'[data-zone="{good[0]}"]').click()
+    press(page, 'Controleer')
+    expect(page.locator('#vraagfb')).to_contain_text('Goed.')
+    expect(page.locator('#meetwaarden')).to_contain_text('tegen')
+    press(page, 'Stoppen')
 
 
 def training(page, width):
     open_lab(page,'training')
-    expect(page.get_by_role('link', name='← Terug naar Biologie')).to_be_visible()
+    expect(page.get_by_role('link', name='← Terug naar Lichamelijke opvoeding')).to_be_visible()
     assert page.locator('#meetwaarden dt').count() == 3
     page.get_by_role('slider',name='Meetmoment').press('End')
     assert measured(page,'Aeroob') != '9%'
@@ -218,6 +249,16 @@ def run():
                     exercise(page,width)
                 for module in LABS[lab][1]:
                     open_lab(page,lab,module,'uitleg')
+                    if lab == 'tactiek':
+                        # Elke opstellingskaart helemaal doorbladeren.
+                        for kaart in range(page.locator('[data-kaart]').count()):
+                            page.locator(f'[data-kaart="{kaart}"]').click()
+                            while page.locator('#stap-verder').is_enabled():
+                                press(page,'Volgende →')
+                            assert page.evaluate('document.documentElement.scrollWidth === innerWidth'), (width,lab,module,kaart)
+                        open_lab(page,lab,module)
+                        assert page.evaluate('document.documentElement.scrollWidth === innerWidth'), (width,lab,module,'vrij')
+                        continue
                     for step in (2,3,4):
                         press(page,'Volgende →')
                         expect(page.locator('.walk .hand')).to_contain_text(f'Stap {step} van 4')

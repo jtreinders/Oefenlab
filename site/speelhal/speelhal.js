@@ -31,7 +31,7 @@
   /* Telefoon rechtop? Vraag om te kantelen (liggend is het speelveld veel groter).
      Zichtbaar zolang <body> de klasse 'speelt' heeft, het scherm smal en staand is en niet voor 'rechtop' is gekozen. */
   function draaiScherm() {
-    if (document.getElementById('draai')) return;
+    if (document.getElementById('draai') || window.Speelhal.staand) return;   // staande spellen vragen niet om te draaien
     const st = document.createElement('style');
     st.textContent = '#draai{display:none;position:fixed;inset:0;z-index:20;background:rgba(7,6,15,.95);color:#ecf3ff;' +
       'align-items:center;justify-content:center;text-align:center;padding:24px;font:18px/1.5 "Share Tech Mono",monospace}' +
@@ -56,17 +56,56 @@
       if (!(window.matchMedia && matchMedia('(pointer: coarse)').matches)) return;
       const el = document.documentElement;
       if (!document.fullscreenElement && el.requestFullscreen) {
-        el.requestFullscreen().then(() => screen.orientation && screen.orientation.lock && screen.orientation.lock('landscape').catch(() => {})).catch(() => {});
+        el.requestFullscreen().then(() => screen.orientation && screen.orientation.lock && screen.orientation.lock(window.Speelhal.staand ? 'portrait' : 'landscape').catch(() => {})).catch(() => {});
       }
     } catch (e) {}
+  }
+
+  /* Volledig scherm: verbergt de uitleg (#info), het speelveld wordt zo groot mogelijk en de knoppen liggen over de onderkant.
+     Gebruikt ook de Fullscreen-API waar die bestaat (niet op iPhone; daar werkt alleen het verbergen). Keuze wordt onthouden. */
+  let laatste = null;
+  function volKnop(bed) {
+    if (document.getElementById('volKnop')) return;
+    const st = document.createElement('style');
+    st.textContent = '#volKnop{position:fixed;top:8px;right:8px;z-index:6;min-width:44px;' + '}.bediening #volKnop{position:static;' + '}#volKnop{min-height:44px;padding:4px 10px;border-radius:8px;' +
+      'border:2px solid #3ee8ff;background:rgba(7,6,15,.7);color:#ecf3ff;font:700 14px/1 "Atkinson Hyperlegible",sans-serif;cursor:pointer;display:none}' +
+      'body.speelt #volKnop,body.vol #volKnop{display:block}#volKnop:focus-visible{outline:3px solid #ffe14d;outline-offset:2px}' +
+      'body.vol #info{display:none!important}' +
+      'body.vol #veld{position:fixed!important;left:50%!important;top:50%!important;right:auto!important;transform:translate(-50%,-50%)!important;margin:0!important}' +
+      'body.vol .bediening{position:fixed!important;left:0!important;right:0!important;bottom:0!important;z-index:5;padding:4px!important;pointer-events:none;background:none!important}' +
+      'body.vol .bediening button,body.vol .bediening input,body.vol .bediening label{pointer-events:auto}' +
+      'body.vol .bediening button{background:rgba(7,6,15,.6)}';
+    document.head.appendChild(st);
+    const k = document.createElement('button');
+    k.id = 'volKnop'; k.type = 'button';
+    const tekst = () => { const v = document.body.classList.contains('vol'); k.textContent = v ? '✕ Klein' : '⛶ Groot'; k.setAttribute('aria-pressed', String(v)); k.setAttribute('aria-label', v ? 'Volledig scherm uit: uitleg weer tonen' : 'Volledig scherm: alleen het spel, zonder uitleg'); };
+    const zetVol = (v) => {
+      document.body.classList.toggle('vol', v); zet('vol', v); tekst();
+      try {
+        const el = document.documentElement;
+        if (v && !document.fullscreenElement && el.requestFullscreen) el.requestFullscreen().catch(() => {});
+        if (!v && document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
+      } catch (e) {}
+      if (laatste) pasAan(...laatste);
+      setTimeout(() => { if (laatste) pasAan(...laatste); dispatchEvent(new Event('resize')); }, 250);
+    };
+    k.onclick = () => zetVol(!document.body.classList.contains('vol'));
+    document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && document.body.classList.contains('vol') && laatste) setTimeout(() => pasAan(...laatste), 100); });
+    (bed || document.body).appendChild(k);   // in de knoppenbalk van het spel, anders rechtsboven
+    if (instellingen.vol) document.body.classList.add('vol');
+    tekst();
   }
 
   /* Grootte van het speelveld. Liggend op een telefoon (lage hoogte): veld links zo groot mogelijk,
      uitleg in een kolom rechts (breedte --zij), knoppen over de onderkant van het veld. */
   function pasAan(c, W, H, info, bed) {
+    laatste = [c, W, H, info, bed]; volKnop(bed);
     const de = document.documentElement, vw = de.clientWidth || innerWidth, vh = de.clientHeight || innerHeight;
     let cw, ch;
-    if (window.matchMedia && matchMedia('(max-height: 500px)').matches) {
+    if (document.body.classList.contains('vol')) {
+      de.style.setProperty('--zij', '0px'); de.style.setProperty('--veldtop', '0px');
+      const s = Math.min(vw / W, vh / H); cw = W * s; ch = H * s;
+    } else if (window.matchMedia && matchMedia('(max-height: 500px)').matches) {
       ch = vh; cw = ch * W / H; let zij = vw - cw;
       if (zij < 170) { zij = 170; cw = vw - zij; ch = cw * H / W; }
       de.style.setProperty('--zij', Math.floor(zij) + 'px');
@@ -81,5 +120,5 @@
 
   const minderBeweging = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
 
-  window.Speelhal = { lees, bewaar, instellingen, zet, ranglijst, isRecord, voegToe, minderBeweging, draaiScherm, draaiActief, groot, pasAan };
+  window.Speelhal = { staand: false, lees, bewaar, instellingen, zet, ranglijst, isRecord, voegToe, minderBeweging, draaiScherm, draaiActief, groot, pasAan };
 })();

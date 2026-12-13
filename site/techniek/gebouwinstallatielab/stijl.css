@@ -1,7 +1,3 @@
-body[data-vak="techniek"] {
-  --vak: #475569;
-  --vak-soft: #e8edf2;
-}
 [hidden] { display: none !important; }
 .card h2:first-child, .card h3:first-child { margin-top: 0; }
 .modulekeuze { margin-bottom: 14px; }

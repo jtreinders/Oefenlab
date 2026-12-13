@@ -182,3 +182,21 @@ vooraf rechtmatig openbaar gemaakt gedicht kan onder [artikel 15a Auteurswet](ht
 soms functioneel worden geciteerd: alleen zoveel als nodig voor een concrete
 bespreking, met maker en bron. Op zichzelf staande lesteksten of illustratieve
 citaten zijn niet op die grond vrij. Zie [uitleg over citeren](https://www.auteursrecht.nl/Ik-wil-jouw-werk-gebruiken/Citeren).
+
+### Oefenfragmenten sessie 21
+
+De 150 regels in `sessie-21/*.txt` zijn speciaal voor Oefenlab geschreven
+oefenteksten met AI-ondersteuning. Situaties, personen, brieven, metingen en
+berichten zijn fictief; er is geen externe tekst overgenomen. Oefenlab biedt
+de teksten en bijbehorende opdrachten aan onder
+[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). De bestaande
+authentieke bronnen, vertalingen en bewerkingen houden hun eigen herkomst en
+licentie. Het getoonde niveau is een didactische inschatting. Op weg naar 1F
+is een leesroute met optionele woordsteun.
+
+De teksten staan per leesroute in losse bronbestanden die de gewone
+`bouw.py` meeneemt. Verander bestaande titels in deze bron alleen als een
+nieuwe tekst-ID wenselijk is. Bij een inhoudelijke correctie zonder nieuwe
+titel blijft de deellink geldig. Leerlingen vergelijken zelf hun antwoord
+met een voorbeeldantwoord. De opdrachten zijn niet bedoeld voor automatische
+beoordeling van vrije tekst.

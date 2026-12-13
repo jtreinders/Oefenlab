@@ -6601,5 +6601,134 @@
       "techniek/autotechnieklab/index.html",
       "techniek/autotechnieklab/app.js"
     ]
+  },
+  {
+    "id": "leerstrategieen-proeven",
+    "publicatiedatum": null,
+    "titel": "Probeer zeven leerstrategieën",
+    "omschrijving": "Ervaar het verschil tussen een antwoord herkennen en zelf ophalen. Probeer ook gespreid leren, afwisselen en leren van fouten.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Leerstrategieën",
+    "url": "leren/strategie/index.html",
+    "type": "nieuw",
+    "prs": [
+      1381
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "leren/strategie/index.html",
+      "leren/strategie/strategie.js"
+    ]
+  },
+  {
+    "id": "tekstenbank-leesopdrachten",
+    "publicatiedatum": null,
+    "titel": "150 leesfragmenten met opdrachten",
+    "omschrijving": "Kies een tekst op weg naar 1F, op 1F of op 2F. Oefen met onder meer signaalwoorden, hoofd- en bijzaken of argumenten, en vergelijk je antwoord met het voorbeeld.",
+    "vak": "nederlands",
+    "lab": "nederlands/tekstenbank/index.html",
+    "onderdeel": null,
+    "url": "nederlands/tekstenbank/index.html?selectie=met-opdracht",
+    "type": "verbeterd",
+    "prs": [
+      1381
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/tekstenbank/index.html",
+      "nederlands/tekstenbank/data/tekstenbank.json"
+    ]
+  },
+  {
+    "id": "toetslab-matrijs",
+    "publicatiedatum": null,
+    "titel": "Maak en controleer een toetsmatrijs",
+    "omschrijving": "Kies vaste toetsvragen, controleer hoe de leerdoelen en punten zijn verdeeld en download een toets met een apart correctiemodel.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Toetsmatrijs",
+    "url": "toetslab/matrijs/index.html",
+    "type": "nieuw",
+    "prs": [
+      1381
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "toetslab/matrijs/index.html",
+      "toetslab/matrijs/matrijs.js"
+    ]
+  },
+  {
+    "id": "studieplanner-studiesessies",
+    "publicatiedatum": null,
+    "titel": "Verdeel je studietijd vóór een toets",
+    "omschrijving": "Maak een planning met eigen leerdoelen, beschikbare tijd en oefendagen. Vink je sessies af en download je planning om die mee te nemen.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Studieplanner",
+    "url": "leren/planner/index.html",
+    "type": "nieuw",
+    "prs": [
+      1381
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "leren/planner/index.html",
+      "leren/planner/model.js"
+    ]
+  },
+  {
+    "id": "presentatielab-klasvragen",
+    "publicatiedatum": null,
+    "titel": "Klassikale vragen en presentatie-export",
+    "omschrijving": "Toon een vraag aan de klas, tel desgewenst opgestoken handen en laat het antwoord zien. Download gekozen dia’s als HTML voor gebruik in een browser of om af te drukken.",
+    "vak": "presentatielab",
+    "lab": "presentatielab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1381
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "presentatielab/index.html",
+      "presentatielab/dias/leerstrategieen.dias.js"
+    ]
+  },
+  {
+    "id": "kwaliteitsronde-nieuwe-labs-december",
+    "publicatiedatum": null,
+    "titel": "Kwaliteitsronde: nieuwe onderdelen beter vindbaar en fouten hersteld",
+    "omschrijving": "Ruim veertig nieuwe onderdelen hebben een duidelijke naam zonder ‘lab’ gekregen. Zes onderdelen hebben nu een eigen tegel, zoals Sensoren en meettechniek, Uitspraak en Temperatuurregeling. Fouten zijn hersteld: grenzen op de historische kaart, het polderpeil van de Haarlemmermeer, een antwoord bij Van atoom tot heelal, opstellingen bij Tactiek en enkele technische tekeningen. Antwoorden staan nu in wisselende volgorde en hints verklappen het antwoord niet meer.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Nieuwe onderdelen december",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1451,
+      1452,
+      1453,
+      1454,
+      1455,
+      1456,
+      1457,
+      1458
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "onderdelen.js",
+      "geschiedenis/tijdreislab/atlas.js",
+      "natuurkunde/schaallab/werkvormen.js",
+      "techniek/machines/app.js"
+    ]
   }
 ]

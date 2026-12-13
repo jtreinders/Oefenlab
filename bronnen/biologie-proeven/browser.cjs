@@ -11,6 +11,8 @@ const labs = [
   ['ademhaling/ademhaling-vwo.html', [1,2,0,1,2,0]]
 ];
 
+// De antwoorden worden gehusseld: kies op waarde (index in de vragenlijst), niet op plek.
+const optie = (page,n) => page.locator(`input[name="antwoord"][value="${n}"]`);
 const veld = (page,id) => page.locator(`[data-instelling="${id}"]`);
 const druk = (page,naam) => page.getByRole('button',{name:naam,exact:true}).click();
 const caption = page => page.locator('#proef-caption').innerText();
@@ -132,13 +134,13 @@ async function run() {
       assert.equal(await page.locator('#proef-stadium svg').count(),0);
       await druk(page,'Controleer');
       await page.getByText('Kies eerst een antwoord.').waitFor();
-      await page.getByRole('radio').nth((antwoorden[0]+1)%3).check();
+      await optie(page,(antwoorden[0]+1)%3).check();
       await druk(page,'Controleer');
       await page.getByText('Nog niet goed.',{exact:false}).waitFor();
       await page.reload();
       await page.getByText('Nog niet goed.',{exact:false}).waitFor();
       for (const [i, antwoord] of antwoorden.entries()) {
-        await page.getByRole('radio').nth(antwoord).focus();
+        await optie(page,antwoord).focus();
         await page.keyboard.press('Space');
         await page.getByRole('button',{name:'Controleer',exact:true}).focus();
         await page.keyboard.press('Enter');

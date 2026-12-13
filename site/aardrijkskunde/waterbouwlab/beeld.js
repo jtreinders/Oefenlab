@@ -95,7 +95,7 @@ export function dikeView(p, sim, fmt) {
 
 export function polderView(p, sim, fmt) {
   const r = polderFlows(p);
-  const y = Math.min(219,201-(sim.level+1.6)*73);
+  const y = Math.min(219,201-(sim.level+6)*73);
   const labelY = Math.max(100, y-18);
   const pump = sim.pumping ? r.capacity : 0;
   const rain = Array.from({length:Math.min(16,Math.round(p.rain*2.5))},(_,i)=>{
@@ -117,7 +117,7 @@ export function polderView(p, sim, fmt) {
     ${pump ? arrow('M274 205H379V154H519')+circle(402+(sim.hours*190)%110,154,4,blue):''}
     ${p.seepage ? arrow('M141 251V227') : ''}
     ${text(40,74,'Neerslag',17)}${text(147,labelY,'Polderpeil',16)}${text(391,66,'Gemaal',18,'middle')}${text(545,100,'Boezem',16,'middle')}
-    ${path(`M96 ${201-(p.target+1.6)*73}H254`,'none','#674c24',2,'stroke-dasharray="6 4"')}
+    ${path(`M96 ${201-(p.target+6)*73}H254`,'none','#674c24',2,'stroke-dasharray="6 4"')}
     ${text(41,249,'kwel',15)}</g>${text(18,291,'Stippellijn · streefpeil',16)}${text(583,291,sim.pumping?'Gemaal draait':'Gemaal staat stil',16,'end')}`,
     caption:`Regen en kwel vullen de polder. ${sim.pumping?'Het gemaal pompt naar de boezem.':'Het gemaal staat stil.'}`,
     metrics:[['Polderpeil',fmt(sim.level,3)+' m NAP'],['Toevoer',fmt(r.input,2)+' m³/s'],['Afvoer',fmt(pump,2)+' m³/s'],

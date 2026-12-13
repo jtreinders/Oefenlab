@@ -42,7 +42,7 @@ export const modules = [
       'Elke fractie bestaat uit meerdere stoffen. Als kooktrajecten overlappen, kan een ruimere kerosinesnede meer materiaal opleveren met een lagere zuiverheid.'
     ],
     formula: 'Verdeel elke pseudofractie uniform over haar kooktraject. Qᵥ = ṁ cₚ ΔT en Qₗ = ṁᵈ λ. De balans van de oven gebruikt de netto warmte na terugwinning.',
-    limit: 'Fictieve ruwe olie. Uniforme verdeling binnen vijf overlappende kooktrajecten, één verdampingswarmte. Alleen atmosferische fractionering. Koken, kraken en nabehandeling vormen in een raffinaderij verschillende operaties.',
+    limit: 'Fictieve ruwe olie. Uniforme verdeling binnen vijf overlappende kooktrajecten, één verdampingswarmte. Alleen atmosferische fractionering. Destilleren, kraken en nabehandeling (zoals ontzwavelen) zijn in een raffinaderij verschillende bewerkingen.',
     task: ['Verhoog de bovengrens van de kerosinesnede boven 250 °C. Volg het kerosinedebiet en de kerosinefamilie daarin.', 'Het debiet groeit en de zuiverheid daalt.', 'Boven 250 °C levert het model geen extra kerosinefamilie. Er komt wel meer gasolie in de snede.'],
     concept: ['Waarom heeft een aardoliefractie een kooktraject?', 'De fractie bevat verschillende stoffen.', 'Een zuivere stof heeft altijd vijf kookpunten.', 'De kolom houdt de druk overal op nul.'],
     measure: ['Warmteterugwinning', 'Ovenuitlaat'],
@@ -178,7 +178,7 @@ export const modules = [
       'De damp verlaat de verdamper. De droge stof blijft in het concentraat. Verdampen vraagt veel energie door de faseovergang.',
       'De band voert concentraat door verwarmde lucht. Het product verliest nog meer water en koelt later af buiten het model.'
     ],
-    formula: 'Q = UAΔT. De Antoine-relatie uit Pompenlab geeft de waterdampdruk. Voor verdamping geldt ṁᵥ = Qₗ/λ.',
+    formula: 'Q = UAΔT. De Antoine-relatie uit Pompen geeft de waterdampdruk. Voor verdamping geldt ṁᵥ = Qₗ/λ.',
     limit: 'Kookpunt van zuiver water, vaste latente warmte en vaste beschikbare fractie van het drogervermogen. Geen kookpuntsverhoging, condensorkring of droogcurve.',
     task: ['Verlaag de absolute druk. Bekijk de kooktemperatuur en de waterdamp uit de verdamper.', 'De kooktemperatuur daalt. In dit model kan de verdamper meer water afvoeren.', 'Bij een lagere kooktemperatuur is het temperatuurverschil met de buizen groter en kost de voorverwarming minder warmte.'],
     concept: ['Welke massa blijft bij beide stappen in het product?', 'De droge stof uit de voeding', 'Al het voedingswater', 'Alle damp uit de verdamper'],

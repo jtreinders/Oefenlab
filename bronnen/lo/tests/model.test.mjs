@@ -161,3 +161,21 @@ test('adaptatie: dip, supercompensatie en terugkeer naar de basisindex', () => {
     near(adaptation(500,c).capacity,100,.00001);
   }
 });
+
+test('formaties: geen overlappende spelers en verschillende basketbalopstellingen', () => {
+  for (const id of ['voetbal','hockey']) {
+    for (const name of Object.keys(sports[id].formations)) {
+      const actors=formation(id,name);
+      const ids=Object.keys(actors).filter(key=>key!=='bal');
+      for (const a of ids) for (const b of ids) {
+        if (a<b) assert.ok(Math.hypot(actors[a].x-actors[b].x,actors[a].y-actors[b].y)>5,`${id} ${name}: ${a} en ${b} overlappen`);
+      }
+    }
+  }
+  const out=formation('basketbal','5 buiten'), inside=formation('basketbal','4 buiten, 1 binnen');
+  assert.notDeepEqual(out,inside);
+  const ring={x:1.575,y:7.5};
+  const outside=p=>Math.hypot(p.x-ring.x,p.y-ring.y)>6.75 || Math.abs(p.y-ring.y)>6.6;
+  assert.equal(['A1','A2','A3','A4','A5'].filter(k=>outside(out[k])).length,5);
+  assert.equal(['A1','A2','A3','A4','A5'].filter(k=>outside(inside[k])).length,4);
+});

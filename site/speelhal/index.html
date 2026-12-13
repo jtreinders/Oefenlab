@@ -85,6 +85,7 @@
              background: linear-gradient(180deg, color-mix(in srgb, var(--neon) 30%, #000), #120d26); text-align: center; }
   .marquee h2 { margin: 0; font: 400 15px/1.5 var(--pixel); color: #fff;
                 text-shadow: 0 0 6px var(--neon), 0 0 14px var(--neon); }
+  .marquee h2.lang { font-size: clamp(10px, 3.4vw, 12px); }   /* lange titels passen zo in de kast */
   .binnenkort .marquee h2 { text-shadow: none; color: var(--zacht); }
   .scherm { position: relative; margin: 14px 4px 10px; aspect-ratio: 4 / 3; border-radius: 14px / 18px;
             background: #000; border: 6px solid #2a2346; overflow: hidden; box-shadow: inset 0 0 26px rgba(62,232,255,.15);
@@ -172,11 +173,17 @@
     { id: 'breukenbouwer', titel: 'BREUKENBOUWER', vak: 'Rekenen · breuken', neon: 'var(--groen)', pad: 'breukenbouwer/',
       uitleg: 'Vallende breukblokken verdwijnen als ze samen precies één geheel vormen. Ook met kommagetallen en procenten.', icoon: 'breuk', demo: 'breuk' },
     { id: 'schakelpuzzel', titel: 'SCHAKELPUZZEL', vak: 'Natuurkunde · schakelingen', neon: 'var(--geel)', pad: 'schakelpuzzel/',
-      uitleg: 'Puzzelkamers vol draden, schakelaars en lampjes. Sluit de kring en de deur gaat open.', icoon: 'schakel', demo: 'schakel' }
+      uitleg: 'Puzzelkamers vol draden, schakelaars en lampjes. Sluit de kring en de deur gaat open.', icoon: 'schakel', demo: 'schakel' },
+    { id: 'scheidingsfabriek', titel: 'SCHEIDINGSFABRIEK', vak: 'Scheikunde · scheidingsmethoden', neon: 'var(--cyaan)', pad: 'scheidingsfabriek/',
+      uitleg: 'Mengsels op de lopende band. Filtreren, indampen of destilleren? Stuur elk mengsel naar de juiste machine.', icoon: 'fabriek', demo: 'fabriek' },
+    { id: 'vervoegingsinvasie', titel: 'VERVOEGINGSINVASIE', vak: 'Frans · Duits · Engels', neon: 'var(--roze)', pad: 'vervoegingsinvasie/',
+      uitleg: 'Werkwoorden vallen aan! Typ of kies de juiste vorm en schiet ze neer. Être, haben, went …', icoon: 'invasie', demo: 'invasie' }
   ];
 
   /* Kleine pictogrammen voor de kasten die nog komen (geen echte spelbeelden). */
   const ICONEN = {
+    fabriek: '<rect x="20" y="170" width="200" height="14" fill="#5f6478"/><rect x="40" y="130" width="36" height="40" rx="6" fill="#3ee8ff"/><rect x="150" y="110" width="50" height="60" rx="6" fill="#8d97a8"/>',
+    invasie: '<g font-family="sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#ff4fd8"><text x="70" y="60">nous · être</text><text x="170" y="90">er · haben</text></g><path d="M120 200 l-18 14 h36 z" fill="#5dff8f"/>',
     breuk: '<g font-family="sans-serif" font-weight="700" font-size="22" text-anchor="middle"><rect x="20" y="170" width="100" height="40" rx="6" fill="#5dff8f"/><text x="70" y="198" fill="#07060f">½</text><rect x="120" y="170" width="50" height="40" rx="6" fill="#3ee8ff"/><text x="145" y="198" fill="#07060f">¼</text><rect x="170" y="80" width="50" height="40" rx="6" fill="#ffe14d"/><text x="195" y="108" fill="#07060f">25%</text></g>',
     schakel: '<path d="M40 60 H200 V180 H40 Z" fill="none" stroke="#ffe14d" stroke-width="5"/><circle cx="120" cy="60" r="16" fill="#ffe14d"/><rect x="30" y="100" width="20" height="40" fill="#ff4fd8"/><text x="40" y="96" fill="#fff" font-size="16" text-anchor="middle">+</text>',
     reactie: '<g font-family="sans-serif" font-weight="700" font-size="22" text-anchor="middle" fill="#ecf3ff"><text x="120" y="60"><tspan fill="#ffe14d">2</tspan> H₂ + O₂ → <tspan fill="#ffe14d">2</tspan> H₂O</text></g><circle cx="80" cy="120" r="12" fill="#ff4a4a"/><circle cx="96" cy="108" r="8" fill="#f2f5fb"/><circle cx="64" cy="108" r="8" fill="#f2f5fb"/><path d="M106 160 v20 l-30 40 h88 l-30 -40 v-20" fill="rgba(62,232,255,.15)" stroke="#bff6ff" stroke-width="4"/>',
@@ -215,7 +222,7 @@
     const knop = k.pad
       ? `<a class="munt" href="${k.pad}" aria-label="Speel ${k.titel.toLowerCase()}">INSERT COIN ▶</a>`
       : `<span class="munt" aria-hidden="true">BINNENKORT</span>`;
-    li.innerHTML = `<div class="marquee"><h2>${k.titel}</h2></div>
+    li.innerHTML = `<div class="marquee"><h2${k.titel.length > 15 ? ' class="lang"' : ''}>${k.titel}</h2></div>
       <div class="scherm">${scherm}</div>
       <p class="vak">${k.vak}</p>
       <p class="uitleg">${k.uitleg}</p>
@@ -356,6 +363,26 @@
       if (dicht) { gloed(g, 160, 60, 50, '#ffe14d', .7); for (let k = 0; k < 6; k++) { const u = ((t * .5 + k / 6) % 1) * 560, px = u < 180 ? 70 + u : u < 310 ? 250 : u < 490 ? 250 - (u - 310) : 70; const py = u < 180 ? 60 : u < 310 ? 60 + (u - 180) : u < 490 ? 190 : 190 - (u - 490) * 1.86; g.fillStyle = '#fff'; g.beginPath(); g.arc(px, py, 3, 0, 7); g.fill(); } }
       bol(g, 160, 60, 14, dicht ? '#ffe14d' : '#5f6478');
       g.fillStyle = dicht ? '#5dff8f' : '#3a3f55'; g.fillRect(270, 90, 30, 70); tekst(g, dicht ? 'OPEN' : 'DICHT', 285, 178, dicht ? '#5dff8f' : '#9aa3b2', 11);
+    },
+    fabriek(g, st) {
+      const t = st.t; g.fillStyle = '#0a1420'; g.fillRect(0, 0, 320, 240);
+      g.fillStyle = '#3a3f55'; g.fillRect(0, 168, 320, 12); g.strokeStyle = '#5f6478'; for (let x = -((t * 40) % 20); x < 320; x += 20) { g.beginPath(); g.moveTo(x, 168); g.lineTo(x + 10, 180); g.stroke(); }
+      const m = [['filtreren', '#3ee8ff', 60], ['indampen', '#ff9b3d', 160], ['destilleren', '#b38cff', 260]];
+      m.forEach(([n, k, x]) => { g.fillStyle = '#20263a'; g.beginPath(); g.roundRect(x - 40, 60, 80, 70, 8); g.fill(); g.strokeStyle = k; g.lineWidth = 2; g.stroke(); tekst(g, n, x, 150, k, 11); });
+      for (let k = 0; k < 6; k++) { const y = 64 - ((t * 30 + k * 13) % 50); gloed(g, 160 + Math.sin(k + t) * 12, y, 10, '#ffffff', .25); }
+      const fx = ((t * 60) % 360) - 20; g.fillStyle = '#c9a36b'; g.beginPath(); g.roundRect(fx - 10, 146, 20, 22, 4); g.fill(); tekst(g, 'zout water', fx, 140, '#ecf3ff', 11);
+      for (let k = 0; k < 4; k++) { const y = 95 + ((t * 40 + k * 10) % 30); g.fillStyle = '#b38cff'; g.beginPath(); g.arc(282, y, 2.5, 0, 7); g.fill(); }
+    },
+    invasie(g, st) {
+      const t = st.t; g.fillStyle = '#0a0618'; g.fillRect(0, 0, 320, 240);
+      const woorden = ['je · avoir', 'du · sein', 'they · go', 'nous · faire', 'er · fahren', 'she · have'];
+      const dal = (t * 6) % 60, raak = Math.floor(t / 2) % 6;
+      woorden.forEach((w, k) => { if (k === raak && (t % 2) > 1.4) return; const x = 60 + (k % 3) * 100, y = 40 + Math.floor(k / 3) * 40 + dal; g.fillStyle = '#ff4fd8'; g.beginPath(); g.roundRect(x - 40, y - 12, 80, 22, 6); g.fill(); tekst(g, w, x, y + 4, '#0a0618', 12); });
+      const kx = 60 + (raak % 3) * 100, ky = 40 + Math.floor(raak / 3) * 40 + dal;
+      if ((t % 2) > 1 && (t % 2) < 1.4) { g.strokeStyle = '#5dff8f'; g.lineWidth = 3; g.beginPath(); g.moveTo(kx, 206); g.lineTo(kx, ky + 12); g.stroke(); }
+      if ((t % 2) > 1.4) gloed(g, kx, ky, 30, '#5dff8f', .7);
+      g.fillStyle = '#5dff8f'; g.beginPath(); g.moveTo(kx, 206); g.lineTo(kx - 18, 222); g.lineTo(kx + 18, 222); g.fill();
+      tekst(g, ['ai', 'bist', 'went', 'faisons', 'fährt', 'has'][raak], 160, 238, '#ffe14d', 13);
     },
     reactie(g, st) {
       const t = st.t; g.fillStyle = '#0d0a26'; g.fillRect(0, 0, 320, 240);

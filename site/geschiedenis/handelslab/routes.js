@@ -12,7 +12,7 @@ export const routes = [
     fact:'Hanzesteden maakten afspraken over handel en bescherming van kooplieden. Kampen hoorde bij dit netwerk.',
     sources:['canon-hanze','hansemuseum'],
     legs:[
-      {label:'Kampen → Lübeck',points:[[5.9,52.56],[4.3,53.35],[7.9,54.5],[10.6,57.7],[12.7,55.55],[10.69,53.87]],km:1250,cargo:'Laken en zout',flow:'goederen'},
+      {label:'Kampen → Lübeck',points:[[5.9,52.56],[5.3,52.85],[4.75,53],[4.3,53.35],[7.5,54.2],[7.6,55.6],[7.9,57.1],[10.6,57.95],[11.4,57.2],[12.65,56.05],[12.8,55.4],[12.6,54.9],[11.3,54.3],[10.69,53.87]],km:1400,cargo:'Laken en zout',flow:'goederen'},
       {label:'Lübeck → Gdańsk',points:[[10.69,53.87],[11.52,54.48],[13.2,55.04],[17.6,55.1],[18.65,54.35]],km:650,cargo:'Zout en laken oostwaarts. Graan en hout voeren ook westwaarts.',flow:'goederen'}
     ],
     perspectives:[

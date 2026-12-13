@@ -84,12 +84,16 @@ const aircraftMesh = [
   ['#f1f5f7',[[105,0,62],[109,0,71],[122,0,75],[121,0,64]]]
 ];
 function controls(p,r,t) {
-  const yaw=(r.yaw+22)*rad,pitch=r.pitch*rad,roll=r.roll*rad;
-  function project([x,y,z]) {
+  // Orthografische camera: schuin van boven (28°), zodat het toestel niet vervormt.
+  const yaw=(r.yaw-35)*rad,pitch=r.pitch*rad,roll=r.roll*rad,elev=26*rad,k=1.12;
+  function view([x,y,z]) {
     const yy=y*Math.cos(roll)-z*Math.sin(roll), zz=y*Math.sin(roll)+z*Math.cos(roll);
     const xx=x*Math.cos(pitch)+zz*Math.sin(pitch), up=-x*Math.sin(pitch)+zz*Math.cos(pitch);
-    return [320+1.25*(xx*Math.cos(yaw)-yy*Math.sin(yaw)), 185+.64*(xx*Math.sin(yaw)+yy*Math.cos(yaw))-1.2*up];
+    const across=xx*Math.cos(yaw)-yy*Math.sin(yaw), deep=xx*Math.sin(yaw)+yy*Math.cos(yaw);
+    return [320+k*across, 190+k*(deep*Math.sin(elev)-up*Math.cos(elev)), deep*Math.cos(elev)+up*Math.sin(elev)];
   }
+  const project=point=>view(point).slice(0,2);
+  const depth=points=>points.reduce((sum,point)=>sum+view(point)[2],0)/points.length;
   const moving=[
     ['#bf744b',[[54,-93,-3],[62,-149,-8],[74,-148,-8+p.aileron*.43],[69,-93,-3+p.aileron*.43]]],
     ['#bf744b',[[54,93,-3],[62,149,-8],[74,148,-8-p.aileron*.43],[69,93,-3-p.aileron*.43]]],
@@ -97,18 +101,27 @@ function controls(p,r,t) {
     ['#c48854',[[119,18,13],[135,60,7],[144,60,7+p.elevator*.41],[146,17,13+p.elevator*.41]]],
     ['#cb9863',[[122,0,74],[127,p.rudder*.66,70],[145,p.rudder*.66,18],[137,0,16]]]
   ];
-  const skins=[...aircraftMesh.slice(0,4),...moving.slice(0,4),...aircraftMesh.slice(4),moving[4]];
-  const shell=skins.map(([color,points])=>`<polygon points="${points.map(project).join(' ')}" fill="${color}" stroke="#345067" stroke-width="1.45" stroke-linejoin="round"/>`).join('');
+  // Teken van achter naar voor: de verre vleugel en motor achter de romp, de nabije ervoor.
+  const polygon=(color,points)=>`<polygon points="${points.map(project).join(' ')}" fill="${color}" stroke="#345067" stroke-width="1.45" stroke-linejoin="round"/>`;
+  const [ox,oy]=project([0,0,0]),[nx,ny]=project([-100,0,0]);
+  const nose=Math.atan2(ny-oy,nx-ox)/rad+180;
+  const fuselage=depth(aircraftMesh[5][1]);
+  const items=[
+    ...[...aircraftMesh,...moving].map(([color,points],i)=>[depth(points)+(i>=aircraftMesh.length?.5:0),polygon(color,points)]),
+    [fuselage+.2,repeat(15,i=>{const [x,y]=project([-79+i*10,14,15]);return `<ellipse cx="${x}" cy="${y}" rx="3.3" ry="2.3" fill="#2a4d64"/>`;})],
+    ...[-1,1].map(s=>{const [x,y]=project([15,s*43,-7]);return [view([15,s*43,-7])[2]+1,
+      `<g transform="translate(${x} ${y}) rotate(${nose.toFixed(1)})"><path d="M-18-9H13Q21-9 22 0T13 9H-18Z" fill="url(#staal)" stroke="#385670"/><ellipse cx="-18" rx="5" ry="9" fill="#345369"/></g>`];})
+  ].sort((a,b)=>a[0]-b[0]);
   return frame()+`<ellipse cx="320" cy="253" rx="164" ry="50" fill="#6b8ca6" opacity=".13"/>
     <path d="M0 215H640" stroke="#658aa4" stroke-dasharray="6 6" opacity=".65"/>
-    ${shell}
-    ${repeat(15,i=>{const [x,y]=project([-79+i*10,-13,20]);return `<ellipse cx="${x}" cy="${y}" rx="3.3" ry="2.3" fill="#2a4d64"/>`;})}
-    ${[-1,1].map(s=>{const [x,y]=project([15,s*43,-7]);return `<g transform="translate(${x} ${y})"><path d="M-18-9H13Q21-9 22 0T13 9H-18Z" fill="url(#staal)" stroke="#385670"/><ellipse cx="-18" rx="5" ry="9" fill="#345369"/></g>`;}).join('')}
+    ${items.map(item=>item[1]).join('')}
     ${arrow(...project([0,0,14]),...project([-170,0,14]),'#1d6684',2)}
-    ${arrow(...project([0,0,14]),...project([0,159,14]),'#81642a',2)}
+    ${arrow(...project([0,0,14]),...project([0,175,14]),'#81642a',2)}
     ${arrow(...project([0,0,14]),...project([0,0,104]),'#7b4272',2)}
     ${p.speed?stream('M28 246H150M489 289H610',t*p.speed/65):''}
-    ${label(34,40,'Langsas · rol')}${label(276,40,'Dwarsas · stamp','middle')}${label(605,40,'Topas · gier','end')}
+    ${(([x,y])=>label(x-6,y-8,'Langsas · rol','end'))(project([-170,0,14]))}
+    ${(([x,y])=>label(x-10,y+18,'Dwarsas · stamp','end'))(project([0,175,14]))}
+    ${(([x,y])=>label(x+8,y-6,'Topas · gier'))(project([0,0,104]))}
     ${label(320,327,'Oranje · beweegbare stuurvlakken','middle')}`;
 }
 function jet(p,r,t) {
@@ -166,8 +179,9 @@ function helicopter(p,r,t) {
     return `<path d="M${x} ${y}L${horn.join(' ')}" stroke="#a66c3f" stroke-width="4"/><circle cx="${x}" cy="${y}" r="4" fill="#f3c084" stroke="#76563b"/>`;
   });
   const coax=p.layout==='Coaxiaal';
-  return frame()+group('translate(-14 57) scale(.72)',heliBody(coax,t))+
-    `<path d="M277 271H405L419 286H263Z" fill="url(#snede)" stroke="#587187"/>
+  // Romp onder de rotormast: het dak (romp-x 339, y 160) valt op de mast (x 329) bij de tandwielkast.
+  return frame()+group('translate(142.5 195) scale(.55)',heliBody(coax,t))+
+    `<path d="M287 271H395L405 286H277Z" fill="url(#snede)" stroke="#587187"/>
     <path d="M324 274V${coax?68:98}H334V274Z" fill="url(#gietwerk)" stroke="#344f63"/>
     ${act}<polyline points="${loop(49,0)}" fill="none" stroke="#44637a" stroke-width="10"/>
     <polyline points="${loop(39,9)}" fill="none" stroke="#a66c3f" stroke-width="8"/>
@@ -175,7 +189,7 @@ function helicopter(p,r,t) {
     ${r.lift>0?arrow(334,104,334+p.cyclic*3,40,'#146d86'):''}
     ${repeat(3,i=>stream(`M${460+i*24} ${p.mode==='Autorotatie'?262:150}v${p.mode==='Autorotatie'?-104:104}`,t,'#2b83a6'))}
     ${label(594,286,p.mode==='Autorotatie'?'Opstroming':'Rotorzog','end')}
-    ${label(318,326,'Vaste ring · blauw')}${label(318,345,'Meedraaiende ring · brons')}`;
+    ${label(24,326,'Vaste ring · blauw')}${label(24,345,'Meedraaiende ring · brons')}`;
 }
 
 function landing(p,r,t) {

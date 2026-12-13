@@ -207,7 +207,7 @@ export const modules=[
       'Zoek het maximum van P = U × (Ubron − U) / R in deze proef. Vergelijk met de eerste onvervulde vraag.'],
     formula:'Utrein = Ubron − IR. Pvraag = Utrein I. Boven het maximum begrenst het model op de top van deze parabool.',
     limit:'Enkelzijdig gevoed traject, alle treinen bij elkaar. De lijnweerstand bevat aanvoer en retour. AC is een effectieve éénfasevergelijking met arbeidsfactor 1. De stippellijnen tonen de vermogensrichting. Impedantie, secties en beveiliging vallen buiten het model.',
-    sources:[powerRef,railway,['Elektriciteitsnetlab · Oefenlab','../../natuurkunde/elektriciteitsnetlab/']],
+    sources:[powerRef,railway,['Stroomnet en transformator · Oefenlab','../../natuurkunde/elektriciteitsnetlab/']],
   },
   {
     id:'luchtrem',code:'S4',title:'Pneumatische treinrem',
@@ -226,7 +226,7 @@ export const modules=[
       'Verdubbel bijna de diameter van de remzuiger. Onderzoek waarom de kracht sterker toeneemt dan de diameter.'],
     formula:'De buisdelen en cilinders volgen elk een exponentieel overgangsmodel. Zuigerkracht = gemeten overdruk × zuigeroppervlak.',
     limit:'Educatieve druk-in-tijdschets met vier rekenpunten. De waarden zijn voorbeeldinstellingen. Werkelijke propagatie, ventieltiming, bedrijfshandelingen en toelatingscriteria worden niet nagebootst.',
-    sources:[brakeRef,physics,['Pneumatieklab · Oefenlab','../pneumatieklab/']],
+    sources:[brakeRef,physics,['Perslucht en pneumatiek · Oefenlab','../pneumatieklab/']],
   },
   {
     id:'wiel-rail',code:'S5',title:'Wiel-railcontact',
@@ -312,6 +312,6 @@ export const modules=[
       'Leg uit waarom de capaciteitsschatting bij langere remweg kan dalen als de gekozen snelheid stijgt.'],
     formula:'srem = v² / (2a). Capaciteitsindicator = 3600 × v / geschatte opvolgafstand. De indicator telt voor vaste blokken afgeronde remblokken en een marge. De positieproef gebruikt de remweg en een afstandsmarge.',
     limit:'Uitsluitend educatieve simulatie. De fictieve lijn gebruikt een eigen regel. ATB- en ERTMS-weergaven illustreren principes. Werkelijke seinbeelden, systeemvarianten, codes, remcurves, vrijgave en bedieningsprocedures vallen buiten de proef.',
-    sources:[ertms,railway,physics,['Regeltechnieklab · Oefenlab','../regeltechnieklab/']],
+    sources:[ertms,railway,physics,['Regeltechniek · Oefenlab','../regeltechnieklab/']],
   },
 ];

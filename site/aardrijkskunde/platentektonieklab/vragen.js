@@ -11,7 +11,7 @@ const processen = [
   ['Wat helpt magma vormen boven een dalende plaat?', 'Water dat uit de plaat vrijkomt', 'Een hogere waterstand in de oceaan', 'Het afkoelen van de mantel erboven', 'Water uit de dalende plaat maakt smelten in de mantel erboven gemakkelijker.', 'Bekijk welke stof in het gesteente vrijkomt.'],
   ['Wat ontstaat bij een botsing van twee continentale platen?', 'Een dikkere, geplooide korst', 'Een mid-oceanische rug', 'Een oceaan tussen de platen', 'Samendrukken en overschuiven verdikken de continentale korst.', 'Denk aan India en Eurazië.'],
   ['Waarom kunnen bevingen dieper liggen verder van een trog?', 'De dalende plaat ligt daar dieper', 'De zee boven de trog loopt leeg', 'Seismische golven draaien daar om', 'De bron kan op grotere diepte langs de dalende plaat ontstaan.', 'Volg de duikrichting vanaf de trog.'],
-  ['Welke kustvorm hoort bij een duikende oceaanplaat?', 'Een diepzeetrog', 'Een rug midden op de oceaan', 'Een keten van meanders', 'De zeebodem buigt omlaag bij de subductiezone.', 'Kijk hoe de zeebodem verandert waar de plaat naar beneden buigt.'],
+  ['Welke vorm op de zeebodem hoort bij een duikende oceaanplaat?', 'Een diepzeetrog', 'Een rug midden op de oceaan', 'Een keten van meanders', 'De zeebodem buigt omlaag bij de subductiezone.', 'Kijk hoe de zeebodem verandert waar de plaat naar beneden buigt.'],
   ['Waarom kan San Andreas aardbevingen geven?', 'Stukken breuk kunnen vastzitten en plots loskomen', 'De platen vormen daar steeds nieuwe korst', 'Water uit de breuk stolt tot basalt', 'De aanhoudende plaatbeweging bouwt spanning op in vastzittend gesteente.', 'Een beweging van centimeters per jaar kan spanning langzaam opbouwen.'],
 ];
 const golven = [

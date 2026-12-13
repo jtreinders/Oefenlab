@@ -13,7 +13,7 @@ Welke robot heeft bovenin drie vaste servo’s met parallelle stangen? | Delta-r
 Welke robot is handig voor snelle plaatsing van onderdelen in één horizontaal vlak? | SCARA | Cartesische robot met één as | Een draaiplateau zonder arm | SCARA heeft twee rotaties in het horizontale vlak en een korte verticale slag.
 Hoeveel onafhankelijke gewrichten heeft de zesassige arm hier? | Zes | Drie | Twee | De basis, twee armgewrichten en drie polsassen kunnen los bewegen.
 Hoe ziet het basiswerkbereik van een cartesische robot eruit? | Een rechthoekig volume | Een cirkelvlak zonder hoogte | Een halve bol | De onafhankelijke lineaire slagen vormen de zijden van een volume.
-Waarin verschilt de afgebeelde cobot van de industriële arm? | Afgeronde gewrichten en compacte behuizing | Uitsluitend een X-slede | Geen draaiassen | Een cobot kan dezelfde kinematische structuur hebben. Samenwerking vereist in werkelijkheid risicobeoordeling.
+Wat maakt een cobot anders dan een gewone industriële arm? | Hij werkt naast mensen met begrensde kracht en snelheid | Hij heeft alleen een X-slede | Hij heeft geen draaiassen | Een cobot kan dezelfde opbouw hebben als een industriële arm. Het verschil: begrensde kracht en snelheid, en stoppen bij aanraking. Samenwerken vraagt ook een risicobeoordeling.
 Waarom passen werkbereik en vrijheidsgraden niet één-op-één? | Limieten en armlengtes bepalen welk deel van de ruimte haalbaar is | Elke as geeft overal in de ruimte toegang | Alleen de kleur bepaalt het bereik | Vrijheidsgraden tellen onafhankelijke bewegingen. Afmetingen en grenzen bepalen waar die kunnen komen.
 `),
 lesson('bedienen','Robotarm bedienen','Bedien de zes gewrichten en open of sluit de grijper.',[

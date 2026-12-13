@@ -103,10 +103,7 @@ export function paintBase(ctx, title, mode){
   for(let x=0;x<720;x+=24){ctx.moveTo(x,0);ctx.lineTo(x,400);}
   for(let y=0;y<400;y+=24){ctx.moveTo(0,y);ctx.lineTo(720,y);}
   ctx.stroke();
-  const d=drawing(ctx,-1);
-  d.text(22,27,title,color.ink,16);
-  d.text(22,377,mode,color.dark,14);
-  d.stroke([[22,353],[698,353]],'#b2c4d6',1);
+  // Geen kop- en voettekst in het beeld: de proefnaam staat al in de keuzelijst erboven.
 }
 
 export function bicycle(d,x,y,scale,frontAngle,rearAngle,crank,posture=0){

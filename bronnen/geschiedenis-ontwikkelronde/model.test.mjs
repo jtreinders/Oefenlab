@@ -106,3 +106,48 @@ test('Handelsnetwerken hebben minstens twee trajecten, bronnen en meerdere persp
     }
   }
 });
+
+const binnen=([x,y],vlak)=>{
+  let raak=false;
+  for (let i=0,j=vlak.length-1;i<vlak.length;j=i++) {
+    const [xi,yi]=vlak[i],[xj,yj]=vlak[j];
+    if ((yi>y)!==(yj>y) && x<(xj-xi)*(y-yi)/(yj-yi)+xi) raak=!raak;
+  }
+  return raak;
+};
+const gebiedenBij=(jaar,punt)=>snapshots.find(({year})=>year===jaar).regions.filter(([,vlak])=>binnen(punt,vlak)).map(([naam])=>naam);
+
+test('Plaatsen liggen in het gebied waar de tekst ze plaatst',() => {
+  const gevallen=[
+    [125,'Nijmegen',[5.86,51.84],['Romeinse Rijk']],[125,'Utrecht',[5.12,52.09],['Romeinse Rijk']],
+    [125,'Keulen',[6.96,50.94],['Romeinse Rijk']],[125,'Groningen',[6.57,53.22],[]],
+    [1000,'Brugge',[3.22,51.21],['West-Francië']],[1000,'Utrecht',[5.12,52.09],['Ottoonse rijk']],
+    [1648,'Luik',[5.57,50.63],['Prinsbisdom Luik']],[1648,'Brussel',[4.35,50.85],['Spaanse Nederlanden']],
+    [1648,'Antwerpen',[4.4,51.22],['Spaanse Nederlanden']],[1648,'Amsterdam',[4.9,52.37],['Republiek']],
+    [1815,'Brussel',[4.35,50.85],['Verenigd Koninkrijk der Nederlanden']],
+    [1923,'Warschau',[21.01,52.23],['Polen']],[1923,'Lwów',[24.03,49.84],['Polen']],[1923,'Wilno',[25.28,54.69],['Polen']],
+    [1923,'Danzig',[18.65,54.35],[]],[1923,'Breslau',[17.03,51.11],['Duitsland']],
+    [1923,'Königsberg',[20.51,54.71],['Oost-Pruisen (Duitsland)']],
+    [1993,'Maastricht',[5.69,50.85],['Nederland']],[1993,'Luik',[5.57,50.63],['België']],[1993,'Aken',[6.08,50.78],['Duitsland']]
+  ];
+  for (const [jaar,naam,punt,verwacht] of gevallen) assert.deepEqual(gebiedenBij(jaar,punt),verwacht,`${naam} in ${jaar}`);
+});
+
+test('Gebieden in hetzelfde peiljaar overlappen niet',() => {
+  for (const data of snapshots) {
+    for (let x=-12;x<32;x+=.1) for (let y=34;y<60;y+=.1) {
+      assert.ok(data.regions.filter(([,vlak])=>binnen([x,y],vlak)).length<=1,`${data.year} bij ${x.toFixed(1)},${y.toFixed(1)}`);
+    }
+  }
+});
+
+test('De Hanzeroute naar Lübeck vaart om Jutland heen',() => {
+  const [{points}]=routes.find(({id})=>id==='hanze').legs;
+  for (let i=0;i<points.length-1;i++) {
+    const [[x1,y1],[x2,y2]]=[points[i],points[i+1]];
+    for (let t=0;t<=1;t+=.02) {
+      const [x,y]=[x1+(x2-x1)*t,y1+(y2-y1)*t];
+      assert.ok(!(x>8.6&&x<9.9&&y>55.3&&y<56.9),`traject ${i} raakt Jutland`);
+    }
+  }
+});

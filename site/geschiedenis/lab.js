@@ -251,7 +251,7 @@ export function mount(app) {
       ${round.inspected ? `<section class="card step"><h3><span class="num">2</span> Trek een conclusie</h3>
       <form class="exercise-form">
         <fieldset><legend>${question.prompt}</legend>
-        ${question.answers.map((answer,index) => `<label class="choice fact-choice"><input type="radio" name="answer" value="${index}" ${round.answer===index?'checked':''} ${round.correct?'disabled':''}> <span>${answer}</span></label>`).join('')}
+        ${(round.order ?? question.answers.map((_,index)=>index)).filter(index=>index<question.answers.length).map(index => [question.answers[index],index]).map(([answer,index]) => `<label class="choice fact-choice"><input type="radio" name="answer" value="${index}" ${round.answer===index?'checked':''} ${round.correct?'disabled':''}> <span>${answer}</span></label>`).join('')}
         </fieldset>
         <div class="lab-controls"><button class="btn" ${round.correct?'disabled':''}>Controleer</button>
         ${round.support===1&&!round.correct&&!hint?button('hint','Hint'):''}
@@ -263,7 +263,9 @@ export function mount(app) {
   }
 
   function newTask() {
-    Object.assign(round,{inspected:false,attempted:false,correct:false,hint:false,answer:null,view:false});
+    const order = [0,1,2,3,4,5];
+    for (let i=order.length-1;i>0;i--) { const j=Math.floor(Math.random()*(i+1)); [order[i],order[j]]=[order[j],order[i]]; }
+    Object.assign(round,{inspected:false,attempted:false,correct:false,hint:false,answer:null,view:false,order});
     renderPractice();
     show();
     $('[data-action=inspect]')?.focus();

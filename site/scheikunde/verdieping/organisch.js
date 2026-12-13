@@ -16,7 +16,7 @@ const ez = {
 };
 
 export const organisch = {
-  titel: 'Isomeren naast elkaar', niveau: 'Havo / vwo', terug: ['../naamgeving/', 'Organische naamgeving'],
+  titel: 'Isomeren naast elkaar', niveau: 'Vwo · verdieping (buiten de syllabus)', terug: ['../naamgeving/', 'Organische naamgeving'],
   intro: 'Draai twee moleculen tegelijk. Vergelijk vertakking, spiegelbeelden en de groepen aan een dubbele binding.',
   bronnen: [['Naamgeving · karakteristieke groepen', '../naamgeving/'], ['Koolstof · koolwaterstoffen', '../koolstof/'],
     ['Stereolab · CIP-prioriteit en R/S', '../../hoger-onderwijs/stereolab/'],

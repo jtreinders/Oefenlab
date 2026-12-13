@@ -103,8 +103,10 @@ function mount(system,{controls,stage,meter,status,actions,plots}){
     if(checkButton)checkButton.disabled=active.diagnosed;
     const review=quality(active);
     score?.replaceChildren(...review.map(([name,ok])=>node('li',(ok?'✓ ':'○ ')+name)));
-    readings(meter,[['Metingen',String(active.measurements)],['Onnodige handelingen',String(active.unnecessary)],
-      ['Onjuiste diagnoses',String(active.wrong)],['Onderzoeksmethode',review.filter(([,ok])=>ok).length+' / '+review.length]]);
+    // Vrij proberen heeft geen score (LABSTIJL §6): daar alleen het aantal metingen.
+    readings(meter,mode==='oefen'?[['Metingen',String(active.measurements)],['Onnodige handelingen',String(active.unnecessary)],
+      ['Onjuiste diagnoses',String(active.wrong)],['Onderzoeksmethode',review.filter(([,ok])=>ok).length+' / '+review.length]]
+      :[['Metingen',String(active.measurements)]]);
   }
   function render(){
     controls.replaceChildren();
@@ -158,8 +160,11 @@ function mount(system,{controls,stage,meter,status,actions,plots}){
     });
     row.append(checkButton,repairButton);
     controls.append(row);
-    score=node('ul');
-    controls.append(details('Beoordeling onderzoeksmethode',score));
+    score=null;
+    if(mode==='oefen'){
+      score=node('ul');
+      controls.append(details('Beoordeling onderzoeksmethode',score));
+    }
     update();
   }
   const ladderHelp=system.id==='plc'?' In het normale contactplan sturen Start, Afscherming, Product en Lucht samen een inschakelvertraging van 0,8 s. Het klaarbit T0 schakelt Q0.0.':'';
