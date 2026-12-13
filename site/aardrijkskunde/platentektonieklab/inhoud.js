@@ -83,7 +83,7 @@ export const modules = [
   }),
   plateCase({
     id:'japan', title:'Marianen · subductie bij een eilandboog', boundary:'close', left:'oceaan', right:'oceaan', speeds:[1,7], older:'right', dip:40,
-    intro:'Bij de Marianentrog duikt de oude Pacifische plaat onder de Filipijnse Plaat. Beide platen bestaan hier uit oceaankorst. Zo ontstaat een boog van vulkanische eilanden.',
+    intro:'Bij de Marianentrog duikt de oude Pacifische plaat onder de Filipijnse plaat. Beide platen bestaan hier uit oceaankorst. Zo ontstaat een boog van vulkanische eilanden.',
     research:'Kies eerst de rechterplaat en dan de linkerplaat als oudste. Wat verandert in de plaats van de trog, de bevingen en de vulkanische boog?',
     recap:'Ook twee oceanische platen kunnen convergeren. Een oudere, koudere plaat duikt in dit model onder. Door opstijgend magma kan een keten van vulkanische eilanden ontstaan.',
     exampleTimes:[0,2,5,9], steps:[
