@@ -191,8 +191,16 @@ export function start(modules) {
     }
     const q=sequence[session.index];
     const numeric=q.options===undefined;
-    const idx=numeric?0:(q.id*2+modules.indexOf(active))%q.options.length;
-    const options=numeric?[]:q.options.slice(idx).concat(q.options.slice(0,idx));
+    // Husselen: de volgorde blijft gelijk zolang de leerling bij deze vraag is.
+    if(!numeric&&(session.orderFor!==q.id||session.order?.length!==q.options.length)){
+      const order=q.options.map((_,i)=>i);
+      for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];}
+      Object.assign(session,{order,orderFor:q.id});
+    }
+    const options=numeric?[]:session.order.map(i=>q.options[i]);
+    // De hint verklapt het antwoord niet: bij rekenen de werkwijze, bij meerkeuze valt één fout antwoord af.
+    const wrong=numeric?[]:options.filter(option=>option!==q.correct);
+    const hint=numeric?q.feedback:`Dit antwoord klopt in elk geval niet: <em>${wrong[0]}</em>. Kijk naar de doorsnede en kies tussen de andere twee.`;
     const completed=progress[active.id]??[];
     const good=sequence.filter(question=>completed.includes(question.id)).length;
     panel.innerHTML=`<section class="card"><h2>Oefenen met ${active.title.toLowerCase()}</h2>
@@ -200,8 +208,8 @@ export function start(modules) {
       <form class="machine-question"><fieldset><legend>${q.prompt}</legend>
       ${numeric?`<label class="machine-field">Antwoord in ${q.unit}<input name="answer" inputmode="decimal" value="${escape(session.choice??'')}" required></label>`:options.map((option,i)=>`<label class="machine-answer"><input type="radio" name="answer" value="${i}" ${session.choice===option?'checked':''} required> ${option}</label>`).join('')}</fieldset>
       <div class="machine-row"><button class="btn">Controleer</button><button type="button" class="btn sec" id="hint" aria-expanded="${session.hinted}">Hint</button><button type="button" class="btn sec" id="again">Opnieuw</button><button type="button" class="btn sec" id="next-question">Volgende</button></div></form>
-      <p class="fb ${session.verdict===true?'good':session.verdict===false?'bad':''}" id="question-feedback" role="status">${session.verdict===null?'':session.verdict?`<strong>✓ Goed.</strong> ${q.feedback}`:'<strong>✗ Nog niet goed.</strong> Bekijk de doorsnede of kies Hint en probeer opnieuw.'}</p>
-      <p class="hand" id="question-hint" ${!session.hinted?'hidden':''}>${q.feedback}</p></section>`;
+      <p class="fb ${session.verdict===true?'good':session.verdict===false?'bad':''}" id="question-feedback" role="status">${session.verdict===null?'':session.verdict?`<strong>Goed.</strong> ${q.feedback}`:'<strong>Nog niet goed.</strong> Bekijk de doorsnede of kies Hint en probeer opnieuw.'}</p>
+      <p class="hand" id="question-hint" ${!session.hinted?'hidden':''}>${hint}</p></section>`;
     const form=$('form',panel);
     form.onchange=()=>{session.choice=numeric?form.elements.answer.value:options[+form.elements.answer.value];session.verdict=null;$('#question-feedback').textContent='';};
     form.onsubmit=event=>{
