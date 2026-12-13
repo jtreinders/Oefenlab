@@ -1396,6 +1396,26 @@
     ]
   },
   {
+    "id": "schaal-universum-zoombediening",
+    "publicatiedatum": null,
+    "titel": "Zoom met het toetsenbord of twee vingers",
+    "omschrijving": "Gebruik plus om in te zoomen en min om uit te zoomen. In het 3D-beeld kun je knijpen en daarna met een aparte tik een hemellichaam kiezen.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/schaal-universum/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "opgelost",
+    "prs": [
+      1345
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/schaal-universum/index.html",
+      "natuurkunde/schaal-universum/aanwijzer.mjs"
+    ]
+  },
+  {
     "id": "hist-natuurkunde-heelallab",
     "publicatiedatum": "2026-11-10",
     "titel": "Nieuw: Zon, maan en sterren",
