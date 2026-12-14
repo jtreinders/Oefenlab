@@ -23,22 +23,14 @@ Dit maakt `boerenlab-sahel.html` en `boerenlab-groningen.html` in dezelfde map.
 
 ## Klaarmaken voor de site
 
-Voor de site komt er vlak boven `</body>` nog één regel bij:
+De shells bevatten de lokale lettertypen, canonical en terugknop van de site. Na het bouwen kun je de twee HTML-bestanden rechtstreeks kopiëren:
 
 ```
-<script src="../terug.js" defer></script>
+cp boerenlab-sahel.html boerenlab-groningen.html ../../site/aardrijkskunde/
+python3 tests/beeldlagen.py
 ```
 
-Bijvoorbeeld zo:
-
-```
-sed 's#</body>#<script src="../terug.js" defer></script>\n</body>#' boerenlab-sahel.html > ../../site/aardrijkskunde/boerenlab-sahel.html
-sed 's#</body>#<script src="../terug.js" defer></script>\n</body>#' boerenlab-groningen.html > ../../site/aardrijkskunde/boerenlab-groningen.html
-```
-
-Gecontroleerd op 16-10-2026:
-- `build.py` geeft precies dezelfde html als in deze zip, op die ene `terug.js`-regel na.
-- De terug-knop komt linksboven. De kopbalk laat daarvoor 48 px ruimte.
+De nieuwe spelbeelden (14 december 2026) zijn als lokale WebP-bestanden opgebouwd uit eigen AI-illustraties in de door JT goedgekeurde stijl. Ze bevinden zich in `site/aardrijkskunde/boerenlab-sahel-beeld/` en `site/aardrijkskunde/boerenlab-beeld/groningen/`. Ze hebben geen effect op het rekenhart of op opgeslagen spellen. De SVG-interactie, perceelvormen, labels en aan het model gekoppelde objecten blijven afzonderlijke lagen. Een gekocht object verschijnt alleen in de bijbehorende speltoestand. De afbeeldingen zijn ook lokaal beschikbaar voor de winkel en groeifasen; er wordt geen externe bron aangeroepen. Test via de uiteindelijke bestanden in `site/aardrijkskunde/` zodat relatieve afbeeldings- en lettertypepaden kloppen.
 
 ## Tests (map `tests/`)
 
