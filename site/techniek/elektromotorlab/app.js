@@ -82,7 +82,14 @@ function stap(dtw) {
 }
 function frame(nu) {
   const dtw = Math.min(64, nu - laatste) / 1000; laatste = nu;
-  if (!gepauzeerd && !document.hidden) { stap(dtw); teken(); werkMetersBij(); }
+  if (!gepauzeerd && !document.hidden) {
+    // De meters in het beeld en de tabel Meetwaarden lopen gelijk: allebei hoogstens 4 keer per seconde nieuw.
+    const vers = performance.now() - meterKlok >= 250;
+    houdMeters = !vers;
+    stap(dtw); teken();
+    houdMeters = false;
+    if (vers) werkMetersBij(true);
+  }
   requestAnimationFrame(frame);
 }
 
@@ -186,7 +193,13 @@ function commutatorInzet(st, pr) {
   if (vonk > 0) for (let i = 0; i < 5; i++) { const h = i * 1.25; s += `<line x1="${cx + r + 2}" y1="${cy}" x2="${cx + r + 2 + 16 * Math.cos(h)}" y2="${cy - 16 * Math.sin(h) - 4}" stroke="#eab308" stroke-width="3"/>`; }
   return s;
 }
+// Tijdens het afspelen houdt het beeld de meterstanden vast tot de tabel ook ververst (zie frame).
+let houdMeters = false;
+const meterGeheugen = new Map();
 function meterInzet(rijen, titelTekst = 'meters') {
+  const sleutel = titelTekst + '|' + rijen.map(r => r[0]).join('|');
+  if (houdMeters && meterGeheugen.has(sleutel)) rijen = meterGeheugen.get(sleutel);
+  else meterGeheugen.set(sleutel, rijen);
   let s = `<rect x="330" y="368" width="296" height="160" rx="12" fill="#f8fafc" stroke="${KLEUR.ijzer}"/><text x="344" y="392" font-size="16" font-weight="700" fill="${KLEUR.grijs}">${titelTekst}</text>`;
   rijen.forEach(([k, v, alarm], i) => {
     const y = 422 + i * 30;
