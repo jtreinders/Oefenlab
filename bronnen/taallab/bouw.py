@@ -124,6 +124,7 @@ LABS = [
     ('nederlands', 'beeldspraak', 'Woorden en stijl', 'Beeldspraak', 'vergelijking, metafoor, personificatie', 'Oefen beeldspraak: herken een vergelijking, metafoor of personificatie, zoek het beeld en zeg wat er bedoeld wordt. Leerjaar 2. Met uitleg en drie stappen.'),
     ('nederlands', 'stijlfiguren', 'Woorden en stijl', 'Stijlfiguren', 'opsomming, climax, tegenstelling', 'Oefen stijlfiguren: opsomming, opsomming in drieën, drieslag, climax, overdrijving en tegenstelling. Leerjaar 2. Met uitleg en drie stappen.'),
     ('nederlands', 'stijlfouten', 'Woorden en stijl', 'Stijlfouten', 'pleonasme, tautologie, contaminatie', 'Oefen stijlfouten: pleonasme, tautologie en contaminatie herkennen, en het verschil met een stijlfiguur. Leerjaar 2. Met uitleg en drie stappen.'),
+    ('nederlands', 'bronnen-en-reclame', 'Lezen en media', 'Bronnen en reclame', 'betrouwbare bron, reclametruc, feit of claim', 'Oefen mediawijsheid: is een bron betrouwbaar, welke reclametruc zie je en is het een feit of een reclameclaim? Leerjaar 1 en 2. Met uitleg en drie stappen.'),
     ('nederlands', 'de-het', 'Formuleren', 'De- en het-woorden', 'mannelijk, vrouwelijk of onzijdig', 'Oefen de- en het-woorden: woordgeslacht, meervoud, verkleinwoorden en woorden op -ing en -heid. Met uitleg en drie stappen.'),
     ('nederlands', 'verwijswoorden', 'Formuleren', 'Verwijswoorden', 'die, dat, deze, dit', 'Oefen de verwijswoorden die, dat, deze en dit: waar wijst het woord naar terug? Met uitleg en drie stappen.'),
     ('nederlands', 'trappen-van-vergelijking', 'Formuleren', 'Trappen van vergelijking', 'groter dan, even groot als', 'Oefen de trappen van vergelijking en het gebruik van als en dan. Met uitleg en drie stappen.'),
@@ -132,7 +133,7 @@ LABS = [
     ('nederlands', 'beter-formuleren', 'Formuleren', 'Beter formuleren', 'synoniemen, voorbeelden, wat bij elkaar hoort', 'Oefen beter formuleren: synoniemen, voorbeelden aankondigen en woorden die bij elkaar horen bij elkaar zetten. Leerjaar 2. Met uitleg en drie stappen.'),
     ('nederlands', 'zakelijke-email', 'Formuleren', 'Zakelijke e-mail', 'aanhef, groet, u of jij', 'Oefen de zakelijke e-mail: aanhef en afsluiting, u of jij, de onderdelen in de goede volgorde en formeel of informeel. Met uitleg en drie stappen.'),
 ]
-GROEPEN = ['Werkwoorden', 'Werkwoordspelling', 'Spelling', 'Formuleren', 'Woordsoorten', 'Zinsbouw', 'Woorden en stijl']
+GROEPEN = ['Werkwoorden', 'Werkwoordspelling', 'Spelling', 'Formuleren', 'Woordsoorten', 'Zinsbouw', 'Woorden en stijl', 'Lezen en media']
 
 
 def heeft_tatoeba(vak, lab):

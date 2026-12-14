@@ -7004,5 +7004,24 @@
       "img/nederlands-schooltaalwoorden.jpg",
       "toetslab/banken/nederlands-stijl.vragen.js"
     ]
+  },
+  {
+    "id": "nederlands-bronnen-en-reclame",
+    "publicatiedatum": null,
+    "titel": "Bronnen en reclame",
+    "omschrijving": "Nieuw lab voor leerjaar 1 en 2: ontdek of een bron betrouwbaar is, herken reclametrucs zoals schaarste of een bekend gezicht, en zie het verschil tussen een feit en een reclameclaim.",
+    "vak": "nederlands",
+    "lab": "nederlands/spelling/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1490
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/spelling/bronnen-en-reclame.html"
+    ]
   }
 ]
