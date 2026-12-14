@@ -7074,5 +7074,26 @@
       "lo/basketbal/inhoud.js",
       "lo/basketbal/regels.js"
     ]
+  },
+  {
+    "id": "handbal-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw: handbal vanaf het begin",
+    "omschrijving": "Leer drie passen en drie seconden, de regels van het doelgebied en waar je een vrije worp neemt. Beslis als scheidsrechter bij Fluit jij?",
+    "vak": "lichamelijke-opvoeding",
+    "lab": "lo/handbal/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1494
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "lo/handbal/index.html",
+      "lo/handbal/inhoud.js",
+      "lo/handbal/regels.js"
+    ]
   }
 ]
