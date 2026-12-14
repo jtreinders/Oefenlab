@@ -39,6 +39,8 @@
 .docent h3 { margin-top:1em; }
 @media (max-width:880px) {
   body.vraag-actief .viewer-card { position:sticky; top:0; z-index:6; box-shadow:0 4px 10px rgba(0,0,0,.08); }
-  body.vraag-actief .stage { height:min(300px,42vh); min-height:200px; }
+  /* Tijdens een vraag: kaart klein (LABSTIJL, zoals #1565/#1589), maar groot genoeg om aan te wijzen; zoomen kan met + en −. */
+  body.vraag-actief .stage { height:min(210px,30vh); min-height:150px; }
+  body.vraag-actief #oefen :is(input,button,select) { scroll-margin-top:290px; }
   body.vraag-actief .caption { display:none; }
 }

@@ -509,7 +509,16 @@ function startRonde() {
   cam.passend();
   maakVraag();
   render();
-  document.querySelector('#oefen .prompt')?.focus();
+  document.querySelector('#oefen .prompt')?.focus({preventScroll:true});
+  vraagInBeeld();
+}
+/* Telefoon: de kaart plakt bovenaan tijdens een vraag. Schuif de vraag net onder de kaart, zodat je vraag en kaart samen ziet (zoals #1565/#1589). */
+function vraagInBeeld() {
+  if (!matchMedia('(max-width:880px)').matches) return;
+  const p = document.querySelector('#oefen .prompt'), v = document.getElementById('viewer');
+  if (!p || !v) return;
+  const d = p.getBoundingClientRect().top - v.getBoundingClientRect().height - 8;
+  if (d < 0 || p.getBoundingClientRect().top > innerHeight * .6) window.scrollBy(0, d);
 }
 function stopRonde() {
   state.ronde = null;
@@ -623,7 +632,7 @@ function toonHint() {
   r.hints++;
   const doel = itemVan(v.id);
   let t;
-  if (v.vorm === 'aanwijzen') t = `${doel.naam} ligt ${M.ligging(v.richting)} van de kaart, vergeleken met de andere plekken uit deze lijst.`;
+  if (v.vorm === 'aanwijzen') t = `${inZin(doel,true)} ligt ${M.ligging(v.richting)} van de kaart, vergeleken met de andere plekken uit deze lijst.`;
   else if (v.vorm === 'benoemen') t = `De naam begint met een ${v.juist[0] === "'" ? v.juist.slice(0,3) : v.juist[0]}.`;
   else t = `Het antwoord begint met een ${v.juist[0]}.`;
   v.fb = {soort:'hint', html:`<strong>Hint.</strong> ${esc(t)}`};
@@ -641,9 +650,9 @@ function beantwoordAanwijzen(lonlat) {
   rond(uit.goed,uit.goed ? doel.naam : (uit.gekozen?.naam ?? 'een lege plek'));
   if (!r.toets) {
     v.fb = uit.goed
-      ? {soort:'good', html:`<strong>Goed!</strong> Dit is ${esc(doel.naam)}.${doel.feit ? ' ' + esc(doel.feit) : ''}`}
-      : {soort:'bad', html:`<strong>Niet goed.</strong> ${uit.gekozen ? `Je wees ${esc(uit.gekozen.naam)} aan.` : 'Daar ligt geen plek uit deze lijst.'}
-         ${esc(doel.naam)} ligt ${M.ligging(v.richting)}: kijk naar de groene markering. Deze plek komt straks terug.`};
+      ? {soort:'good', html:`<strong>Goed!</strong> Dit is ${esc(inZin(doel))}.${doel.feit ? ' ' + esc(doel.feit) : ''}`}
+      : {soort:'bad', html:`<strong>Niet goed.</strong> ${uit.gekozen ? `Je wees ${esc(inZin(uit.gekozen))} aan.` : 'Daar ligt geen plek uit deze lijst.'}
+         ${esc(inZin(doel,true))} ligt ${M.ligging(v.richting)}: kijk naar de groene markering. Deze plek komt straks terug.`};
     if (!uit.goed) inBeeld(doel);
   }
   naAntwoord();
@@ -657,8 +666,8 @@ function beantwoordKeuze(waarde) {
     const goed = waarde === v.richting;
     rond(goed,M.ligging(waarde));
     if (!r.toets) v.fb = goed
-      ? {soort:'good', html:`<strong>Goed!</strong> ${esc(doel.naam)} ligt ${M.ligging(v.richting)}.`}
-      : {soort:'bad', html:`<strong>Niet goed.</strong> ${esc(doel.naam)} ligt ${M.ligging(v.richting)}. Deze plek komt straks terug.`};
+      ? {soort:'good', html:`<strong>Goed!</strong> ${esc(inZin(doel,true))} ligt ${M.ligging(v.richting)}.`}
+      : {soort:'bad', html:`<strong>Niet goed.</strong> ${esc(inZin(doel,true))} ligt ${M.ligging(v.richting)}. Deze plek komt straks terug.`};
   } else {
     const goed = waarde === v.juist;
     rond(goed,waarde);
@@ -676,15 +685,22 @@ function beantwoordTyp(tekst) {
   v.fb = feedbackNaam(goed,v,doel);
   naAntwoord();
 }
+/* Landnamen met een lidwoord in een lopende zin ("het Verenigd Koninkrijk"). Zelfde lijst als LAND_LIDWOORD in bronnen/topografie/namen.py. */
+const LIDWOORD = {'Verenigd Koninkrijk':'het', 'Verenigde Staten':'de', 'Filipijnen':'de'};
+function inZin(item, begin = false) {
+  const l = LIDWOORD[item.naam];
+  if (!l) return item.naam;
+  return (begin ? l[0].toUpperCase() + l.slice(1) : l) + ' ' + item.naam;
+}
 function feedbackNaam(goed, v, doel) {
   if (v.vorm === 'koppelen') {
     const a = itemVan(v.vraagId), b = itemVan(v.antwoordId);
-    const zin = v.omgedraaid ? `${a.naam} is de hoofdstad van ${b.naam}.` : `De hoofdstad van ${a.naam} is ${b.naam}.`;
+    const zin = v.omgedraaid ? `${a.naam} is de hoofdstad van ${inZin(b)}.` : `De hoofdstad van ${inZin(a)} is ${b.naam}.`;
     return goed ? {soort:'good', html:`<strong>Goed!</strong> ${esc(zin)}`}
       : {soort:'bad', html:`<strong>Niet goed.</strong> ${esc(zin)} Op de kaart zie je ze allebei. Deze vraag komt straks terug.`};
   }
-  return goed ? {soort:'good', html:`<strong>Goed!</strong> Dit is ${esc(doel.naam)}.${doel.feit ? ' ' + esc(doel.feit) : ''}`}
-    : {soort:'bad', html:`<strong>Niet goed.</strong> Dit is ${esc(doel.naam)}. Kijk goed waar het ligt. Deze plek komt straks terug.`};
+  return goed ? {soort:'good', html:`<strong>Goed!</strong> Dit is ${esc(inZin(doel))}.${doel.feit ? ' ' + esc(doel.feit) : ''}`}
+    : {soort:'bad', html:`<strong>Niet goed.</strong> Dit is ${esc(inZin(doel))}. Kijk goed waar het ligt. Deze plek komt straks terug.`};
 }
 
 function rond(goed, antwoord) {
@@ -721,7 +737,8 @@ function volgende() {
   r.index++;
   maakVraag();
   render();
-  document.querySelector('#oefen .prompt')?.focus();
+  document.querySelector('#oefen .prompt')?.focus({preventScroll:true});
+  vraagInBeeld();
 }
 
 function renderResultaat() {

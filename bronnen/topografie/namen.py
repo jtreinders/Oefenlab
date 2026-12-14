@@ -72,6 +72,10 @@ LAND_ALIAS = {
     'MKD': ['Macedonië'], 'BIH': ['Bosnië-Herzegovina', 'Bosnië'],
 }
 
+# Landnamen die in een lopende zin een lidwoord krijgen ("Hoofdstad van het Verenigd Koninkrijk").
+# Zelfde lijst als LIDWOORD in site/aardrijkskunde/topografie/app.js.
+LAND_LIDWOORD = {'Verenigd Koninkrijk': 'het', 'Verenigde Staten': 'de', 'Filipijnen': 'de'}
+
 # Hoofdsteden: Natural Earth (Admin-0 capital) -> Nederlandse naam (exoniem waar dat gebruikelijk is).
 HOOFDSTAD_NAAM = {
     'London': 'Londen', 'Kyiv': 'Kyiv', 'Belgrade': 'Belgrado', 'Moscow': 'Moskou', 'Bucharest': 'Boekarest',
