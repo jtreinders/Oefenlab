@@ -766,7 +766,7 @@
     "type": "nieuw",
     "titel": "Nieuw bij Hoger onderwijs: Reactiemechanismen",
     "omschrijving": "Bij Hoger onderwijs staat een nieuw lab over SN1, SN2, E1 en E2. Kies een alkylhalogenide en een reagens, voorspel wat er gebeurt en bekijk het mechanisme en het energiediagram stap voor stap. Met uitleg en een leerpad.",
-    "onderdeel": "Reactiemechanismen",
+    "onderdeel": "Substitutie en eliminatie (SN1, SN2, E1, E2)",
     "url": "hoger-onderwijs/reactiemechanismen/"
   },
   {
@@ -796,7 +796,7 @@
     "type": "nieuw",
     "titel": "Oefentoets en Zo leer je dit bij Orbitalen",
     "omschrijving": "Bij het Orbitallab kun je nu met Zo leer je dit je leren plannen. In het Toetslab staat een nieuwe oefentoets over kwantumgetallen, de vulvolgorde, elektronenconfiguraties, de regel van Hund en ionen.",
-    "onderdeel": "Orbitalen",
+    "onderdeel": "Orbitalen en elektronenconfiguratie",
     "url": "hoger-onderwijs/orbitallab/"
   },
   {
@@ -1106,7 +1106,7 @@
     "type": "nieuw",
     "titel": "Nieuw: Orbitalen",
     "omschrijving": "Bouw atomen en ionen op, elektron voor elektron, en draai de orbitalen in 3D. Oefen met kwantumgetallen, de vulvolgorde, de regel van Hund en de edelgasnotatie. Voor het eerste jaar hbo/wo.",
-    "onderdeel": "Orbitalen",
+    "onderdeel": "Orbitalen en elektronenconfiguratie",
     "url": "hoger-onderwijs/orbitallab/"
   },
   {

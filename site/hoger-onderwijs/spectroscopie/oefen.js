@@ -32,7 +32,7 @@ function vraagSignalen(r){
   return {niveau:'signalen',m:m.id,titel:m.naam,formule:m.cond,stappen:[
     {id:'n',vraag:`Hoeveel signalen geeft ${m.naam} (${m.cond}) in het ¹H-NMR-spectrum?`,hint:'Gelijkwaardige H-atomen (zelfde omgeving, bijvoorbeeld door symmetrie) geven samen één signaal. De H van O–H telt ook mee.',
       opties:uniek(r,opt(String(n),true,'Klopt.'),fout.map(x=>opt(String(x),false,x===nH?'Je telt nu alle H-atomen. Gelijkwaardige H-atomen geven samen één signaal.':`Zoek de groepen gelijkwaardige H-atomen. ${m.naam} heeft er ${n}.`)))},
-  ],uitleg:`${m.naam}: ${S(m).map(s=>`${s.n} H (${s.gebied.naam})`).join(', ')}. Dat zijn ${n} signalen.`};
+  ],uitleg:`${m.naam}: ${S(m).map(s=>`${s.n} H (${s.gebied.naam})`).join(', ')}. Dat ${n===1?'is 1 signaal':`zijn ${n} signalen`}.`};
 }
 /* ---------- 2. integratie ---------- */
 function vraagIntegratie(r){
@@ -88,12 +88,14 @@ function vraagStructuur(r){
   const m=kies(r,ALLE()),sl=K.nmrSleutel(m);
   const zelf=ALLE().filter(x=>x.id!==m.id&&x.formule===m.formule&&K.nmrSleutel(x)!==sl);
   const rest=ALLE().filter(x=>x.id!==m.id&&x.formule!==m.formule&&K.nmrSleutel(x)!==sl);
+  // Geen molecuulformule in de vraag: die verraadt het antwoord als de afleiders een andere formule hebben
+  // (audit r3). Isomeren (zelfde formule, ander spectrum) gaan als afleider voor.
   const afl=[...schud(r,zelf),...schud(r,rest)].slice(0,3);
   const metIR=r()<0.5;
-  return {niveau:'structuur',titel:m.formule,formule:m.formule,tabel:nmrTabel(m),ir:metIR?K.irTekst(m):null,antwoord:m.id,stappen:[
-    {id:'groep',hulp:[0],vraag:`Welke soort stof past bij deze gegevens?`,hint:'Kijk naar de formule en de hoogste ppm: 9,7–10 is een aldehyde, 11–12 een carbonzuur, 6,5–8 een benzeenring, 3,3–4,5 H naast O.',
+  return {niveau:'structuur',titel:'Onbekende stof',formule:m.formule,tabel:nmrTabel(m),ir:metIR?K.irTekst(m):null,antwoord:m.id,stappen:[
+    {id:'groep',hulp:[0],vraag:`Welke soort stof past bij deze gegevens?`,hint:'Kijk naar de hoogste ppm: 9,7–10 is een aldehyde, 11–12 een carbonzuur, 6,5–8 een benzeenring, 3,3–4,5 H naast O.',
       opties:uniek(r,opt(K.groep(m),true,'Klopt.'),K.GROEPEN.filter(x=>x!==K.groep(m)).map(x=>opt(x,false,`De gegevens passen bij een ${K.groep(m)}.`)))},
-    {id:'stof',vraag:`Welk molecuul (${m.formule}) geeft dit spectrum?`,hint:'Tel de signalen, vergelijk de integratie en kijk naar de splitsing: een triplet en een kwartet samen wijzen op een ethylgroep (CH₃CH₂–).',
+    {id:'stof',vraag:'Welk molecuul geeft dit spectrum?',hint:'Tel de signalen, vergelijk de integratie en kijk naar de splitsing: een triplet en een kwartet samen wijzen op een ethylgroep (CH₃CH₂–).',
       opties:schud(r,[opt(`${m.naam} (${m.cond})`,true,'Klopt.'),...afl.map(x=>opt(`${x.naam} (${x.cond})`,false,waarom(m,x)))])},
   ],uitleg:`${m.naam}: ${S(m).map(s=>`${s.n} H ${s.mult} (${s.gebied.naam})`).join('; ')}.`};
 }
@@ -103,7 +105,17 @@ function waarom(m,x){const a=S(m),b=S(x);
   return `${x.naam} geeft andere splitsingen of liggingen: ${b.map(s=>s.mult).join(', ')}.`;}
 
 const MAKER={signalen:vraagSignalen,integratie:vraagIntegratie,splitsing:vraagSplitsing,ligging:vraagLigging,ir:vraagIR,structuur:vraagStructuur};
-export function maakVraag(niveau,r=Math.random){return MAKER[niveau==='mix'?kies(r,['signalen','integratie','splitsing','splitsing','ligging','ir','structuur','structuur']):niveau](r);}
+function maakEen(niveau,r){return MAKER[niveau==='mix'?kies(r,['signalen','integratie','splitsing','splitsing','ligging','ir','structuur','structuur']):niveau](r);}
+/* Geen herhaling (zoals Stereochemie en #1566): de app geeft {vorige, gezien} mee.
+   Dezelfde vraag komt nooit direct terug; binnen een ronde liefst ook niet. */
+const sleutelDeel=x=>x==null?'':typeof x==='object'?(x.id??JSON.stringify(x)):String(x);
+export function vraagSleutel(v){return [v.niveau,v.titel,v.m,v.phi,v.ring,v.markeer,v.a,v.r,v.antwoord,v.stappen.at(-1).vraag].map(sleutelDeel).join('|');}
+export function maakVraag(niveau,r=Math.random,vermijd){
+  if(!vermijd)return maakEen(niveau,r);
+  let v,reserve=null;
+  for(let k=0;k<40;k++){v=maakEen(niveau,r);const s=vraagSleutel(v);if(s===vermijd.vorige)continue;if(!vermijd.gezien||!vermijd.gezien.has(s))return v;reserve??=v;}
+  return reserve||v;
+}
 export const stappenBij=(v,hulp)=>v.stappen.filter((s,i)=>i===v.stappen.length-1||!s.hulp||s.hulp.includes(hulp));
 export function pasHulpAan(hulp,reeks,goed){
   if(!goed)return {hulp:Math.max(0,hulp-1),reeks:0};

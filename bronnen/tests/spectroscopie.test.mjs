@@ -61,3 +61,13 @@ test('oefenvragen: precies één goed antwoord, unieke opties, geen benaderingen
     if(v.niveau==='splitsing')assert.ok(['singlet','doublet','triplet','kwartet','kwintet','septet','breed singlet'].includes(v.stappen.at(-1).opties.find(o=>o.goed).t));
   }
 });
+test('audit r3: ether heeft een C–O-band, benzylisch 2,3–3,0 ppm, structuurvraag zonder formule, enkelvoud',async()=>{
+  const O=await import('../../site/hoger-onderwijs/spectroscopie/oefen.js');
+  for(const id of ['ether','mtbe']){const t=K.irTekst(K.molecuul(id));assert.match(t,/C–O \(ether\) 1050–1150/);assert.ok(!t.startsWith('alleen'));}
+  assert.ok(!K.ir(K.molecuul('methylacetaat')).some(b=>b.id==='co_ether'),'een ester is geen ether');
+  assert.ok(!K.ir(K.molecuul('ethanol')).some(b=>b.id==='co_ether'));
+  assert.deepEqual([K.GEBIED.benzylisch.lo,K.GEBIED.benzylisch.hi],[2.3,3.0]);
+  for(let i=0;i<200;i++){const v=O.maakVraag('structuur');
+    const tekst=JSON.stringify([v.titel,v.stappen.map(s=>s.vraag)]);assert.ok(!tekst.includes(v.formule),`formule ${v.formule} staat in de vraag`);}
+  for(let i=0;i<300;i++){const v=O.maakVraag('signalen');assert.ok(!/\b1 signalen/.test(v.uitleg));}
+});

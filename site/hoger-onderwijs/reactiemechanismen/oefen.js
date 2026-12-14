@@ -19,7 +19,8 @@ const kies=(r,l)=>l[Math.floor(r()*l.length)];
 function schud(r,l){const a=[...l];for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 const opt=(t,goed,uitleg='')=>({t,goed,uitleg});
 const KLASSEN=['methyl','primair','secundair','tertiair'],AANTAL={methyl:0,primair:1,secundair:2,tertiair:3};
-const ZEKER=()=>K.COMBI.filter(c=>{const v=K.voorspel(c.s,c.r);return v.zeker&&v.mech.length;});
+let zekerLijst=null;const stereoLijst={};/* één keer uitrekenen: voorspel() is duur */
+const ZEKER=()=>zekerLijst??=K.COMBI.filter(c=>{const v=K.voorspel(c.s,c.r);return v.zeker&&v.mech.length;});
 const mechTekst=m=>m[0]==='SN1'&&m.includes('E1')?'SN1 en E1 samen':m[0];
 const naamVan=s=>s.kort||s.naam;
 
@@ -87,7 +88,7 @@ function vraagProduct(r){
         opties:[opt(`${z.hoofd} (${z.hoofdF})`,true,'Klopt: dit alkeen heeft meer alkylgroepen aan de C=C.'),opt(`${z.neven} (${z.nevenF})`,false,'Dit alkeen ontstaat ook, maar minder: er zitten minder alkylgroepen aan de C=C.'),opt('Beide evenveel',false,'Eliminatie geeft meestal een mengsel, maar volgens Zaitsev overheerst het meer gesubstitueerde alkeen.')]},
     ],uitleg:`Hoofdproduct: ${z.hoofd}.`};
   }
-  const lijst=ZEKER().filter(c=>{const v=K.voorspel(c.s,c.r);return v.stereo&&(soort==='sn2'?v.mech[0]==='SN2':v.mech[0]==='SN1');});
+  const lijst=(stereoLijst[soort]??=ZEKER().filter(c=>{const v=K.voorspel(c.s,c.r);return v.stereo&&(soort==='sn2'?v.mech[0]==='SN2':v.mech[0]==='SN1');}));
   const c=kies(r,lijst),s=K.substraat(c.s),g=K.reagens(c.r),v=K.voorspel(c.s,c.r),st=v.stereo,hoofd=v.p.find(p=>p.hoofd);
   const opties=soort==='sn2'?['R','S','racemisch (R en S)']:['R','S','racemisch (R en S)'];
   const juist=st.na==='racemisch'?'racemisch (R en S)':st.na;
@@ -101,7 +102,17 @@ function vraagProduct(r){
   ],uitleg:`${s.naam} → ${hoofd.naam}: ${st.na==='racemisch'?'vooral racemisch':st.na+' (inversie)'}.`};
 }
 const MAKER={klasse:vraagKlasse,reagens:vraagReagens,mech:vraagMech,snelheid:vraagSnelheid,product:vraagProduct};
-export function maakVraag(niveau,r=Math.random){return MAKER[niveau==='mix'?kies(r,['mech','mech','snelheid','product','klasse','reagens']):niveau](r);}
+function maakEen(niveau,r){return MAKER[niveau==='mix'?kies(r,['mech','mech','snelheid','product','klasse','reagens']):niveau](r);}
+/* Geen herhaling (zoals Stereochemie en #1566): de app geeft {vorige, gezien} mee.
+   Dezelfde vraag komt nooit direct terug; binnen een ronde liefst ook niet. */
+const sleutelDeel=x=>x==null?'':typeof x==='object'?(x.id??JSON.stringify(x)):String(x);
+export function vraagSleutel(v){return [v.niveau,v.titel,v.m,v.phi,v.ring,v.markeer,v.a,v.r,v.antwoord,v.stappen.at(-1).vraag].map(sleutelDeel).join('|');}
+export function maakVraag(niveau,r=Math.random,vermijd){
+  if(!vermijd)return maakEen(niveau,r);
+  let v,reserve=null;
+  for(let k=0;k<40;k++){v=maakEen(niveau,r);const s=vraagSleutel(v);if(s===vermijd.vorige)continue;if(!vermijd.gezien||!vermijd.gezien.has(s))return v;reserve??=v;}
+  return reserve||v;
+}
 export const stappenBij=(v,hulp)=>v.stappen.filter((s,i)=>i===v.stappen.length-1||!s.hulp||s.hulp.includes(hulp));
 export function pasHulpAan(hulp,reeks,goed){
   if(!goed)return {hulp:Math.max(0,hulp-1),reeks:0};

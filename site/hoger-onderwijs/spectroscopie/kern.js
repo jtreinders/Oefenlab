@@ -82,7 +82,7 @@ export const GEBIED={
   tertiair:{naam:'alkyl, CH',lo:1.4,hi:1.8},
   allylisch:{naam:'allylisch (naast C=C)',lo:1.6,hi:2.2},
   carbonyl:{naam:'naast C=O',lo:2.0,hi:2.4},
-  benzylisch:{naam:'naast een benzeenring',lo:2.4,hi:2.7},
+  benzylisch:{naam:'naast een benzeenring',lo:2.3,hi:3.0},
   alkynyl:{naam:'alkynyl (≡C–H)',lo:2.5,hi:3.0},
   halogenide:{naam:'naast Cl, Br of I',lo:2.5,hi:4.0},
   alcohol:{naam:'O–H van een alcohol',lo:2.5,hi:5.0},
@@ -156,6 +156,7 @@ export const BAND={
   ring:{naam:'aromatische ring',lo:1450,hi:1600,sterk:'middel'},
   oh_alc:{naam:'O–H (alcohol)',lo:3400,hi:3650,sterk:'sterk',breed:true},
   co_alc:{naam:'C–O (alcohol)',lo:1050,hi:1150,sterk:'sterk'},
+  co_ether:{naam:'C–O (ether)',lo:1050,hi:1150,sterk:'sterk'},
   oh_zuur:{naam:'O–H (carbonzuur)',lo:2500,hi:3100,sterk:'sterk',breed:true},
   co_aldehyde:{naam:'C=O (aldehyde)',lo:1730,hi:1730,sterk:'sterk'},
   co_aromald:{naam:'C=O (aromatisch aldehyde)',lo:1705,hi:1705,sterk:'sterk'},
@@ -184,6 +185,8 @@ export function ir(m){
         else uit.add('co_keton');}
       if(z.some(j=>A[j].e==='Cl'))uit.add('c_cl');if(z.some(j=>A[j].e==='Br'))uit.add('c_br');
     }
+    // ether: O tussen twee C-atomen, geen van beide met C=O (dat is een ester)
+    if(a.e==='O'&&!nH(m,i)&&zwaar(m,i).length===2&&zwaar(m,i).every(j=>A[j].e==='C'&&!A[j].buren.some(x=>A[x].e==='O'&&orde(m,j,x)===2)))uit.add('co_ether');
     if(a.e==='O'&&nH(m,i)&&!zwaar(m,i).some(j=>A[j].buren.some(x=>A[x].e==='O'&&orde(m,j,x)===2)))uit.add('oh_alc').add('co_alc');
   });
   if(m.arom.size)uit.add('ring');
@@ -193,7 +196,7 @@ export const kenmerkend=m=>ir(m).filter(b=>KENMERKEND.includes(b.id));
 // korte samenvatting van wat IR zegt (voor afleiders en uitleg)
 export function irSleutel(m){const b=new Set(ir(m).map(x=>x.id));
   const co=['co_aldehyde','co_aromald','co_keton','co_ester','co_zuur'].find(x=>b.has(x));
-  return [co||'geen C=O',b.has('oh_zuur')?'O–H zuur':b.has('oh_alc')?'O–H':'geen O–H',b.has('ring')?'ring':'',b.has('cc_dubbel')?'C=C':'',b.has('cc_drie')?'C≡C':''].filter(Boolean).join(',');}
+  return [co||'geen C=O',b.has('oh_zuur')?'O–H zuur':b.has('oh_alc')?'O–H':'geen O–H',b.has('ring')?'ring':'',b.has('co_ether')?'C–O–C':'',b.has('cc_dubbel')?'C=C':'',b.has('cc_drie')?'C≡C':''].filter(Boolean).join(',');}
 
 export const komma=x=>String(x).replace('.',',');
 export const ppmTekst=s=>`${komma(s.lo.toFixed(1))}–${komma(s.hi.toFixed(1))} ppm`;
@@ -214,6 +217,7 @@ export function irTekst(m){const k=kenmerkend(m).filter(b=>b.id!=='ch_aryl'&&b.i
   const t=k.map(b=>`${b.naam} ${bandTekst(b)}${b.breed?' (breed)':''}`);
   const b=new Set(ir(m).map(x=>x.id));
   if(b.has('ring'))t.push(`aromatische ring ${bandTekst(BAND.ring)}`);
+  if(!t.length&&b.has('co_ether'))t.push(`C–H (2850–2960 cm⁻¹) en ${BAND.co_ether.naam} ${bandTekst(BAND.co_ether)} (sterk), geen O–H en geen C=O`);
   if(!t.length)t.push(b.has('c_cl')?`alleen C–H en C–Cl (${bandTekst(BAND.c_cl)})`:b.has('c_br')?`alleen C–H en C–Br (${bandTekst(BAND.c_br)})`:'alleen C–H (2850–2960 cm⁻¹), geen O–H en geen C=O');
   else if(!b.has('oh_alc')&&!b.has('oh_zuur')&&(b.has('co_keton')||b.has('co_ester')||b.has('co_aldehyde')||b.has('co_aromald')))t.push('geen O–H');
   return t.join('; ');}

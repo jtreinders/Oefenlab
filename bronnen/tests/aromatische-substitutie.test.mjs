@@ -45,3 +45,11 @@ test('oefenvragen: precies één goed antwoord, unieke opties',()=>{
   for(const n of O.NIVEAUS.map(x=>x.id))for(let k=0;k<300;k++){const v=O.maakVraag(n,r);
     for(const s of v.stappen){assert.equal(s.opties.filter(o=>o.goed).length,1,`${n}/${s.id}`);assert.equal(new Set(s.opties.map(o=>o.t)).size,s.opties.length);assert.ok(s.opties.length>=2);}}
 });
+test('audit r3: anisool + acylering geeft vooral para; geen nitreringscijfers bij methylbenzoaat',()=>{
+  const v=K.voorspel('anisool','acyl');assert.equal(v.reactie,true);assert.equal(v.plek,'ortho en para');assert.match(v.reden,/4-methoxyacetofenon/);
+  assert.ok(K.mechanisme('anisool','acyl').length>=4);
+  assert.equal(K.voorspel('anisool','alk').reactie,null,'alkylering van anisool: geen voorspelling');
+  assert.equal(K.voorspel('fenol','acyl').reactie,null);
+  assert.equal(K.substraat('methylbenzoaat').nitro,null);assert.equal(K.voorspel('methylbenzoaat','nitr').tabel,null);
+  assert.equal(K.voorspel('methylbenzoaat','nitr').plek,'meta');
+});

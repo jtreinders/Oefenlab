@@ -80,7 +80,7 @@ input[type=range]{accent-color:var(--vak);min-height:44px}
 <p>Wat je hier leert:</p>
 <ul><li>Je kunt in een Newman-projectie de standen herkennen: verspringend, eclips, anti en gauche.</li><li>Je kunt de spanning van een stand uitrekenen uit de interacties.</li><li>Je kunt in de stoel van cyclohexaan axiale en equatoriale posities herkennen en zeggen wat een ringflip doet.</li><li>Je kunt bij één groep aan de ring de stabielste stoel kiezen en het energieverschil berekenen.</li><li>Je kunt bij twee groepen aan de ring (cis of trans) de stabielste stoel bepalen.</li></ul>
 <p>Verwante onderdelen:</p>
-<ul><li><a href="../../hoger-onderwijs/stereolab/index.html">Stereochemie</a></li><li><a href="../../hoger-onderwijs/reactiemechanismen/index.html">Reactiemechanismen</a></li><li><a href="../../hoger-onderwijs/spectroscopie/index.html">Spectroscopie</a></li><li><a href="../../hoger-onderwijs/additie/index.html">Additie aan alkenen</a></li><li><a href="../../hoger-onderwijs/aromatische-substitutie/index.html">Aromatische substitutie</a></li></ul>
+<ul><li><a href="../../hoger-onderwijs/stereolab/index.html">Stereochemie</a></li><li><a href="../../hoger-onderwijs/reactiemechanismen/index.html">Substitutie en eliminatie (SN1, SN2, E1, E2)</a></li><li><a href="../../hoger-onderwijs/spectroscopie/index.html">Spectroscopie</a></li><li><a href="../../hoger-onderwijs/additie/index.html">Additie aan alkenen</a></li><li><a href="../../hoger-onderwijs/aromatische-substitutie/index.html">Aromatische substitutie</a></li></ul>
 </details>
 <!-- /over-dit-onderdeel -->
 <script type="importmap">
@@ -202,6 +202,9 @@ Beeld.prototype.molecuul=function(m,{sym=true,axKleur=false,markeer=null,voorAch
   return g;
 };
 Beeld.prototype.toon=function(m,opt){this.root.clear();this.klikbaar=[];this.root.add(this.molecuul(m,opt));const r=Math.max(...m.pos.map(p=>Math.hypot(...p)))+.7;this.half=[r,r];};
+/* Stoel: kijk loodrecht op de as C1–C4 en iets van boven. Dan staan C1 en C4 links en rechts,
+   de axiale bindingen verticaal en vallen groepen op C1 en C4 niet achter de ring weg (audit r3). */
+const STOEL_RICHTING=[0.25,1,0.35];
 Beeld.prototype.begin=function(direct,richting=[0.35,0.55,1],op=[0,1,0]){const d=new THREE.Vector3(...richting).normalize().multiplyScalar(this.afstand());this.naar(d,new THREE.Vector3(...op),direct);};
 // langs de binding b→c kijken: Newman in 3D
 Beeld.prototype.langsBinding=function(m,direct){
@@ -268,7 +271,7 @@ function teken(camera){
   const m=molecuulNu();
   if(newman){svg.setAttribute('viewBox','-180 -200 360 395');svg.innerHTML=tekenNewman(K.keten(S.keten),S.phi);}
   else{beeld.toon(m,{sym:S.sym,axKleur:S.modus==='ring'&&S.axKleur,voorAchter:S.modus==='keten'});
-    if(camera==='begin')S.modus==='keten'?beeld.begin(true,[1,.35,.4]):beeld.begin(true,[1,0.32,0.3],[0,0,1]);
+    if(camera==='begin')S.modus==='keten'?beeld.begin(true,[1,.35,.4]):beeld.begin(true,STOEL_RICHTING,[0,0,1]);
     if(camera==='langs')beeld.langsBinding(m,false);}
   $('#tip').textContent=newman?'Voorste C in het midden; de cirkel is het achterste C-atoom.':'Sleep om te draaien. Knijp of scroll om te zoomen.';
   legenda(m);bijschrift();
@@ -302,7 +305,7 @@ function klapOm(klaar){ // stoel omklappen (schematische overgang)
    TABBLADEN
    ============================================================ */
 let TAB='vrij';
-document.querySelectorAll('nav.tabs button').forEach(b=>b.onclick=()=>{const was=TAB;TAB=b.dataset.tab;if(was===TAB)return;stopAnim();clearTimeout(speel);
+document.querySelectorAll('nav.tabs button').forEach(b=>b.onclick=()=>{const was=TAB;TAB=b.dataset.tab;if(was===TAB)return;stopAnim();clearTimeout(speel);speel=null;
   if(was==='vrij')vrijS={...S};
   document.querySelectorAll('nav.tabs button').forEach(x=>x.setAttribute('aria-selected',String(x===b)));
   if(TAB==='uitleg'){zetStap(W,WV);return;}
@@ -377,8 +380,8 @@ const WALK=[
  {t:'Twee groepen: cis en trans',b:{modus:'ring',ring:'trans12',axKleur:true,s:1},p:()=>'Bij twee groepen tel je alle spanning op, voor allebei de stoelen. <b>trans-1,2-dimethylcyclohexaan</b>: in de ene stoel staan beide CH₃ axiaal (4 × 3,8 = 15,2 kJ/mol), in de andere beide equatoriaal, met alleen een gauche-interactie tussen de CH₃-groepen (3,8). Verschil 11,4 kJ/mol: bijna alles is diequatoriaal. Bij <b>cis</b>-1,2 staat in beide stoelen één groep axiaal: ze zijn even stabiel.'},
 ];
 let W=0,WV=0,speel=null,vrijS=null;
-function zetStap(i){
-  stopAnim();clearTimeout(speel);W=i;const b=WALK[W].b;
+function zetStap(i,auto=false){
+  stopAnim();if(!auto){clearTimeout(speel);speel=null;}W=i;const b=WALK[W].b;
   Object.assign(S,{modus:b.modus,weergave:b.weergave||'3d',axKleur:!!b.axKleur,s:b.s||1,t:0});
   if(b.keten){S.keten=b.keten;S.phi=b.phi;}if(b.ring)S.ring=b.ring;
   renderUitleg();teken('begin');if(b.klap)setTimeout(()=>{if(TAB==='uitleg'&&W===i)klapOm(()=>renderUitleg());},STIL?0:500);
@@ -388,7 +391,7 @@ function renderUitleg(){
   $('#left').innerHTML=`<section class="card walk"><div class="kop"><h2>Stap voor stap</h2></div>
     <div class="wprog">Stap ${W+1} van ${WALK.length}<span class="wdots">${WALK.map((x,i)=>`<button type="button" aria-label="Stap ${i+1}: ${esc(x.t)}" class="${i<W?'done':''} ${i===W?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
     <div class="wstep" aria-live="polite"><h3>${W+1}. ${esc(w.t)}</h3><p>${w.p()}</p>${b.grafiek?grafiek(K.keten(S.keten),S.phi):''}${b.modus==='ring'&&K.ring(S.ring).sub.length?ringTabel():''}</div>
-    <div class="actions"><button type="button" class="btn sec" id="wvor" ${W===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W===WALK.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">▶ Speel alles af</button>
+    <div class="actions"><button type="button" class="btn sec" id="wvor" ${W===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W===WALK.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel" aria-pressed="${!!speel}">${speel?'⏸ Pauzeren':'▶ Speel alles af'}</button>
     ${b.modus==='ring'&&b.ring!=='cyclohexaan'?'<button type="button" class="btn sec" id="wklap">Klap om</button>':''}</div></section>
   <section class="card naslag"><h2>Tabel 3.5 · kosten per interactie</h2><div class="tabelvak"><table><tbody>
     <tr><td>H ↔ H verduisterd</td><td>4,0 kJ/mol</td><td>torsiespanning</td></tr><tr><td>H ↔ CH₃ verduisterd</td><td>6,0 kJ/mol</td><td>vooral torsiespanning</td></tr>
@@ -398,7 +401,10 @@ function renderUitleg(){
   $('#wvor').onclick=()=>zetStap(W-1);$('#wvol').onclick=()=>zetStap(W+1);
   $('#left').querySelectorAll('[data-w]').forEach(x=>x.onclick=()=>zetStap(+x.dataset.w));
   $('#wklap')?.addEventListener('click',()=>klapOm(()=>renderUitleg()));
-  $('#wspeel').onclick=()=>{zetStap(0);const door=()=>{if(W<WALK.length-1)speel=setTimeout(()=>{zetStap(W+1);door();},9000);};door();};
+  /* Speel alles af is een schakelaar: nog eens klikken pauzeert (WCAG 2.2.2). */
+  $('#wspeel').onclick=()=>{if(speel){clearTimeout(speel);speel=null;renderUitleg();$('#wspeel').focus();return;}
+    const door=()=>{if(W<WALK.length-1){speel=setTimeout(()=>{zetStap(W+1,true);door();},9000);}else speel=null;renderUitleg();};
+    zetStap(W===WALK.length-1?0:W,true);door();$('#wspeel').focus();};
 }
 document.addEventListener('keydown',e=>{if(TAB!=='uitleg'||e.target.closest('input,select,textarea,[role=tab]'))return;
   if(e.key==='ArrowRight'&&W<WALK.length-1)zetStap(W+1);if(e.key==='ArrowLeft'&&W>0)zetStap(W-1);});
@@ -422,11 +428,11 @@ function renderOefen(){
     <p class="small">Een ronde is ${O.RONDE} vragen. Met ${O.BEHEERST} foutloos beheers je het niveau. Je voortgang blijft bewaard in deze browser.</p></section>`;
   $('#left').querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>{R={niveau:b.dataset.start,i:0,goed:0,fout:0,hints:0,hulp:0,reeks:0,res:[]};nieuweVraag();});
 }
-function nieuweVraag(){const v=O.maakVraag(R.niveau);Q={v,stappen:O.stappenBij(v,R.hulp),stap:0,fout:false,gekozen:{},klaar:false};render();tekenOefen('begin');window.scrollTo({top:0});}
+function nieuweVraag(){if(!(R.gezien instanceof Set))R.gezien=new Set();const v=O.maakVraag(R.niveau,Math.random,R);R.vorige=O.vraagSleutel(v);R.gezien.add(R.vorige);Q={v,stappen:O.stappenBij(v,R.hulp),stap:0,fout:false,gekozen:{},klaar:false};render();tekenOefen('begin');window.scrollTo({top:0});}
 function tekenOefen(camera){
   const svg=$('#newman');
   document.querySelectorAll('.vseg button').forEach(b=>{b.disabled=!!Q;b.setAttribute('aria-pressed',String(Q?b.dataset.w===(Q.v.soort==='keten'?'newman':'3d'):b.dataset.w==='3d'));});
-  if(!Q){svg.style.display='none';beeld.r.domElement.style.display='block';beeld.toon(K.ringMolecuul(K.ring('cyclohexaan'),1),{axKleur:false});beeld.begin(true,[1,0.32,0.3],[0,0,1]);$('#caption').innerHTML='<div class="f">Kies een niveau</div>';$('#legenda').innerHTML='';$('#tip').textContent='';return;}
+  if(!Q){svg.style.display='none';beeld.r.domElement.style.display='block';beeld.toon(K.ringMolecuul(K.ring('cyclohexaan'),1),{axKleur:false});beeld.begin(true,STOEL_RICHTING,[0,0,1]);$('#caption').innerHTML='<div class="f">Kies een niveau</div>';$('#legenda').innerHTML='';$('#tip').textContent='';return;}
   const v=Q.v;
   if(v.soort==='keten'){beeld.r.domElement.style.display='none';svg.style.display='block';svg.setAttribute('viewBox','-180 -200 360 395');svg.innerHTML=tekenNewman(v.m,v.phi);
     $('#caption').innerHTML=`<div class="f">${esc(v.m.naam)} · ${v.m.binding}</div><div class="hand">${Q.klaar?standTekst(v.m,v.phi):'Newman-projectie langs '+v.m.binding+'.'}</div>`;$('#legenda').innerHTML='';$('#tip').textContent='Voorste C in het midden; de cirkel is het achterste C-atoom.';return;}
@@ -434,7 +440,7 @@ function tekenOefen(camera){
   const m=K.ringMolecuul(v.ring,v.s,Q.t||0);
   const mk=v.markeer?m.atomen.findIndex(a=>a.rol!=='ring'&&a.k===v.markeer.k&&a.kant===v.markeer.kant):null;
   beeld.toon(m,{axKleur:Q.klaar&&v.niveau!=='axiaal'?true:false,markeer:mk});
-  if(camera==='begin')beeld.begin(true,[1,0.32,0.3],[0,0,1]);
+  if(camera==='begin')beeld.begin(true,STOEL_RICHTING,[0,0,1]);
   const e=K.stoelEnergie(v.ring,v.s);
   $('#caption').innerHTML=`<div class="f">${esc(v.ring.naam)}</div><div class="hand">${v.markeer?'De gekleurde bol is de positie van de vraag.':Q.klaar?e.posities.map(p=>`${K.GROEP_TEKST[p.g]}: ${p.axiaal?'axiaal':'equatoriaal'}`).join(' · ')+' in deze stoel':'Draai de stoel om hem goed te bekijken.'}</div>`;
   legenda(m);$('#tip').textContent='Sleep om te draaien.';
@@ -481,7 +487,7 @@ function renderResultaat(){
 /* ---------- beeldknoppen en start ---------- */
 document.querySelectorAll('.vseg button').forEach(b=>b.onclick=()=>{if(TAB==='oefen'||S.modus!=='keten')return;S.weergave=b.dataset.w;teken('begin');});
 $('#cSym').onclick=()=>{S.sym=!S.sym;$('#cSym').setAttribute('aria-pressed',String(S.sym));teken();};
-$('#cBegin').onclick=()=>{if(TAB==='oefen'){tekenOefen('begin');return;}S.modus==='keten'?beeld.begin(false,[1,.35,.4]):beeld.begin(false,[1,0.32,0.3],[0,0,1]);};
+$('#cBegin').onclick=()=>{if(TAB==='oefen'){tekenOefen('begin');return;}S.modus==='keten'?beeld.begin(false,[1,.35,.4]):beeld.begin(false,STOEL_RICHTING,[0,0,1]);};
 if(!K.KETENS.some(k=>k.id===S.keten))S.keten='butaan';if(!K.RINGEN.some(r=>r.id===S.ring))S.ring='methyl';
 S.phi=K.hoek(K.keten(S.keten));
 render();teken('begin');

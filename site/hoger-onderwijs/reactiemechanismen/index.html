@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Reactiemechanismen – SN1, SN2, E1 en E2 | Oefenlab</title>
+<title>Substitutie en eliminatie (SN1, SN2, E1, E2) | Oefenlab</title>
 <link rel="canonical" href="https://jtreinders.nl/hoger-onderwijs/reactiemechanismen/index.html">
 <meta name="description" content="SN1, SN2, E1 en E2: kies een alkylhalogenide en een reagens, voorspel het mechanisme en bekijk het stap voor stap. Voor het eerste jaar hbo/wo.">
 <link rel="stylesheet" href="../../gedeeld/oefenlab.css">
@@ -11,6 +11,7 @@
 <link rel="icon" href="data:,">
 <style>
 /* Alleen opmaak die bij dit lab hoort. */
+.mn{white-space:nowrap} /* SN1/SN2 nooit over twee regels (audit r3) */
 .stage{background:#fff}
 .stage>svg{position:absolute;inset:0;width:100%;height:100%}
 .vseg button:disabled{opacity:.45;cursor:not-allowed}
@@ -38,7 +39,7 @@
 <body data-vak="scheikunde">
 <div class="wrap">
   <header class="top">
-    <div style="min-width:0"><h1 class="logo">Reactiemechanismen <small>S<sub>N</sub>1, S<sub>N</sub>2, E1, E2</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <div style="min-width:0"><h1 class="logo">Substitutie en eliminatie <small><span class="mn">S<sub>N</sub>1</span>, <span class="mn">S<sub>N</sub>2</span>, E1, E2</small></h1><oefenlab-visie></oefenlab-visie></div>
     <span class="score" id="score" aria-live="polite"></span>
     <nav class="tabs" role="tablist" aria-label="Werkvorm">
       <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
@@ -62,7 +63,7 @@
   <details class="card docent uitklap">
     <summary>Voor de docent: model en bronnen</summary>
     <p>De voorspellingen volgen de samenvatting in McMurry, <i>Organic Chemistry</i> (OpenStax), §11.12. Het boek zegt daar zelf dat er geen harde regels zijn, alleen trends. Combinaties waarvoor het boek geen duidelijke voorspelling geeft (bijvoorbeeld gewoon secundair in ethanol zonder base, of tertiair met NaI in aceton), toont het lab als "geen duidelijke voorspelling", met de reden. Die combinaties komen niet in Oefenen.</p>
-    <p>De stereochemie bij S<sub>N</sub>2 (inversie) wordt per product uitgerekend met de CIP-kern van Stereochemie: inversie is een ruimtelijke omklap, het label R/S volgt daarna uit de prioriteiten. Voorbeeld uit het boek (11.1): (R)-1-broom-1-fenylethaan + CN⁻ → (S)-2-fenylpropaannitril. Bij S<sub>N</sub>1 meldt het lab "vooral racemisch"; volgens het boek is de racemisatie meestal niet volledig (ionparen).</p>
+    <p>De stereochemie bij <span class="mn">S<sub>N</sub>2</span> (inversie) wordt per product uitgerekend met de CIP-kern van Stereochemie: inversie is een ruimtelijke omklap, het label R/S volgt daarna uit de prioriteiten. Voorbeeld uit het boek (11.1): (R)-1-broom-1-fenylethaan + CN⁻ → (S)-2-fenylpropaannitril. Bij <span class="mn">S<sub>N</sub>1</span> meldt het lab "vooral racemisch"; volgens het boek is de racemisatie meestal niet volledig (ionparen).</p>
     <p>Bij E2 met een grote, gehinderde base (KOC(CH₃)₃) en 2-broombutaan voorspelt het lab geen hoofdproduct: de regel van Zaitsev geldt "meestal, niet altijd". De mechanismen zijn geanimeerd (kromme pijlen, elektronenparen, bindingen die breken en vormen; met afspelen, pauzeren en stap voor stap) en schematisch: R¹ tot R⁴ voor de groepen, Br als vertrekkende groep. Bij <i>prefers-reduced-motion</i> springt het beeld zonder beweging. In de animatie staat Et voor CH₃CH₂ en tBu voor (CH₃)₃C. De animatiemodule is dezelfde als in Additie aan alkenen. De energiediagrammen zijn schematisch. E1cB valt buiten dit lab.</p>
     <p>Alle regels staan als test vast in <code>bronnen/tests/reactiemechanismen.test.mjs</code>. Sluit aan bij McMurry, hoofdstuk 11. Het boek is alleen gebruikt als leerlijn; er is geen tekst of figuur overgenomen.</p>
   </details>
@@ -91,7 +92,7 @@ const APP='reactiemechanismen';
 const lees=(k,f)=>{try{return JSON.parse(localStorage.getItem(APP+'-'+k)||'null')??f;}catch(e){return f;}};
 const bewaar=(k,v)=>{try{localStorage.setItem(APP+'-'+k,JSON.stringify(v));}catch(e){}};
 const VAK=getComputedStyle(document.body).getPropertyValue('--vak').trim()||'#6d28d9';
-const sub=t=>esc(t).replace(/SN([12])/g,'S<sub>N</sub>$1').replace(/E([12])\b/g,'E$1');
+const sub=t=>esc(t).replace(/SN([12])/g,'<span class="mn">S<sub>N</sub>$1</span>').replace(/E([12])\b/g,'E$1');
 
 /* ============================================================
    MECHANISME IN STAPPEN (SVG)
@@ -196,14 +197,14 @@ function renderVrij(){
 /* ---------- Uitleg ---------- */
 const WALK=[
  {t:'Substitutie of eliminatie',m:'SN2',stap:0,p:'In een alkylhalogenide (R–X) is de C–X-binding polair: het C-atoom is een beetje positief (δ+). Een <b>nucleofiel</b> (<i>nucleophile</i>, een deeltje met een vrij elektronenpaar) kan dat C-atoom aanvallen en X vervangen: <b>substitutie</b>. Een <b>base</b> kan ook een H⁺ weghalen van het C-atoom ernaast (het β-C). Dan vertrekt X en ontstaat een C=C: <b>eliminatie</b>. Veel deeltjes zijn allebei: OH⁻ is een nucleofiel én een base.'},
- {t:'SN2: in één stap',m:'SN2',stap:1,p:'Bij <b>S<sub>N</sub>2</b> komt het nucleofiel van de achterkant, tegenover X. De nieuwe binding vormt zich terwijl C–X breekt: één stap. De snelheid hangt af van beide deeltjes: <b>v = k[RX][Nu⁻]</b>. Daarom heet het bimoleculair (de 2). Het C-atoom moet goed bereikbaar zijn: methyl > primair > secundair; bij tertiair gaat het niet.'},
+ {t:'SN2: in één stap',m:'SN2',stap:1,p:'Bij <b><span class="mn">S<sub>N</sub>2</span></b> komt het nucleofiel van de achterkant, tegenover X. De nieuwe binding vormt zich terwijl C–X breekt: één stap. De snelheid hangt af van beide deeltjes: <b>v = k[RX][Nu⁻]</b>. Daarom heet het bimoleculair (de 2). Het C-atoom moet goed bereikbaar zijn: methyl > primair > secundair; bij tertiair gaat het niet.'},
  {t:'SN2: inversie',m:'SN2',stap:2,p:'Omdat het nucleofiel van de achterkant komt, klappen de drie andere groepen om, als een paraplu in de wind: <b>inversie</b> van configuratie. Uit (R)-2-broombutaan en I⁻ ontstaat (S)-2-joodbutaan. Let op: R/S bepaal je daarna opnieuw met de CIP-regels. Na inversie kan het label gelijk blijven als de prioriteiten veranderen.'},
- {t:'SN1: via een carbokation',m:'SN1',stap:1,p:'Bij <b>S<sub>N</sub>1</b> vertrekt X eerst. Er ontstaat een vlak <b>carbokation</b> (C⁺). Dat is de langzaamste stap, en daarin doet alleen het substraat mee: <b>v = k[RX]</b>. Daarna valt het nucleofiel het kation aan, van twee kanten. Dat geeft vooral <b>racemisatie</b>, vaak met iets meer inversie. S<sub>N</sub>1 werkt alleen als het kation stabiel genoeg is: tertiair, of allylisch/benzylisch.'},
- {t:'Energiediagrammen',m:'SN1',weergave:'energie',p:'S<sub>N</sub>2 heeft één overgangstoestand (‡). S<sub>N</sub>1 heeft er twee, met het carbokation als tussenproduct in het dal. De eerste top is het hoogst: die stap bepaalt de snelheid. Wissel rechts tussen <b>Mechanisme</b> en <b>Energie</b>.'},
- {t:'Oplosmiddel en vertrekkende groep',m:'SN1',stap:0,p:'Een <b>protisch</b> oplosmiddel (met O–H of N–H, zoals water en ethanol) omringt negatieve ionen en maakt een nucleofiel trager: slecht voor S<sub>N</sub>2. Het stabiliseert wel het carbokation: goed voor S<sub>N</sub>1. Een <b>polair aprotisch</b> oplosmiddel (aceton, DMSO, DMF) versnelt S<sub>N</sub>2. Een goede <b>vertrekkende groep</b> is een zwakke base: I⁻, Br⁻ en tosylaat vertrekken makkelijk, F⁻ slecht.'},
+ {t:'SN1: via een carbokation',m:'SN1',stap:1,p:'Bij <b><span class="mn">S<sub>N</sub>1</span></b> vertrekt X eerst. Er ontstaat een vlak <b>carbokation</b> (C⁺). Dat is de langzaamste stap, en daarin doet alleen het substraat mee: <b>v = k[RX]</b>. Daarna valt het nucleofiel het kation aan, van twee kanten. Dat geeft vooral <b>racemisatie</b>, vaak met iets meer inversie. <span class="mn">S<sub>N</sub>1</span> werkt alleen als het kation stabiel genoeg is: tertiair, of allylisch/benzylisch.'},
+ {t:'Energiediagrammen',m:'SN1',weergave:'energie',p:'<span class="mn">S<sub>N</sub>2</span> heeft één overgangstoestand (‡). <span class="mn">S<sub>N</sub>1</span> heeft er twee, met het carbokation als tussenproduct in het dal. De eerste top is het hoogst: die stap bepaalt de snelheid. Wissel rechts tussen <b>Mechanisme</b> en <b>Energie</b>.'},
+ {t:'Oplosmiddel en vertrekkende groep',m:'SN1',stap:0,p:'Een <b>protisch</b> oplosmiddel (met O–H of N–H, zoals water en ethanol) omringt negatieve ionen en maakt een nucleofiel trager: slecht voor <span class="mn">S<sub>N</sub>2</span>. Het stabiliseert wel het carbokation: goed voor <span class="mn">S<sub>N</sub>1</span>. Een <b>polair aprotisch</b> oplosmiddel (aceton, DMSO, DMF) versnelt <span class="mn">S<sub>N</sub>2</span>. Een goede <b>vertrekkende groep</b> is een zwakke base: I⁻, Br⁻ en tosylaat vertrekken makkelijk, F⁻ slecht.'},
  {t:'E2: in één stap',m:'E2',stap:0,p:'Bij <b>E2</b> haalt een sterke base een H weg van het β-C, terwijl X vertrekt: één stap, <b>v = k[RX][B⁻]</b>. H en X staan daarbij tegenover elkaar: <b>anti-periplanair</b>. Ontstaan er meerdere alkenen, dan is het hoofdproduct meestal het meer gesubstitueerde alkeen (<b>regel van Zaitsev</b>), maar niet altijd.'},
- {t:'E1: samen met SN1',m:'E1',stap:1,p:'<b>E1</b> begint zoals S<sub>N</sub>1: X vertrekt en er ontstaat een carbokation (<b>v = k[RX]</b>). Daarna neemt het oplosmiddel of een zwakke base een H⁺ weg naast C⁺. E1 en S<sub>N</sub>1 gaan meestal samen, bijvoorbeeld als een tertiair halogenide in zuivere ethanol of water staat.'},
- {t:'Overzicht (§11.12)',m:null,p:'Er zijn geen harde regels, wel deze trends uit McMurry §11.12. <b>Primair:</b> S<sub>N</sub>2 met een goed nucleofiel; E2 met een sterke, gehinderde base. <b>Secundair:</b> S<sub>N</sub>2 met een zwak basisch nucleofiel in een polair aprotisch oplosmiddel; E2 met een sterke base; allylisch of benzylisch ook S<sub>N</sub>1/E1 in een protisch oplosmiddel. <b>Tertiair:</b> E2 met een base; S<sub>N</sub>1 en E1 samen onder neutrale omstandigheden. <b>Methyl:</b> alleen S<sub>N</sub>2 (geen β-H).'},
+ {t:'E1: samen met SN1',m:'E1',stap:1,p:'<b>E1</b> begint zoals <span class="mn">S<sub>N</sub>1</span>: X vertrekt en er ontstaat een carbokation (<b>v = k[RX]</b>). Daarna neemt het oplosmiddel of een zwakke base een H⁺ weg naast C⁺. E1 en <span class="mn">S<sub>N</sub>1</span> gaan meestal samen, bijvoorbeeld als een tertiair halogenide in zuivere ethanol of water staat.'},
+ {t:'Overzicht (§11.12)',m:null,p:'Er zijn geen harde regels, wel deze trends uit McMurry §11.12. <b>Primair:</b> <span class="mn">S<sub>N</sub>2</span> met een goed nucleofiel; E2 met een sterke, gehinderde base. <b>Secundair:</b> <span class="mn">S<sub>N</sub>2</span> met een zwak basisch nucleofiel in een polair aprotisch oplosmiddel; E2 met een sterke base; allylisch of benzylisch ook <span class="mn">S<sub>N</sub>1</span>/E1 in een protisch oplosmiddel. <b>Tertiair:</b> E2 met een base; <span class="mn">S<sub>N</sub>1</span> en E1 samen onder neutrale omstandigheden. <b>Methyl:</b> alleen <span class="mn">S<sub>N</sub>2</span> (geen β-H).'},
 ];
 let W=0,speel=null;
 function zetStap(i){clearTimeout(speel);W=i;const w=WALK[W];S.weergave=w.weergave||'mech';S.naarBeeld=w.stap||0;zetMech(w.m,'Nu⁻',w.m==='E1'?'B':'B⁻');renderUitleg();
@@ -214,7 +215,7 @@ function renderUitleg(){
     <div class="wprog">Stap ${W+1} van ${WALK.length}<span class="wdots">${WALK.map((x,i)=>`<button type="button" aria-label="Stap ${i+1}: ${esc(x.t)}" class="${i<W?'done':''} ${i===W?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
     <div class="wstep" aria-live="polite"><h3>${W+1}. ${sub(w.t)}</h3><p>${w.p}</p></div>
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${W===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W===WALK.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">▶ Speel alles af</button></div></section>
-  <section class="card naslag"><h2>Vergelijking</h2><div class="tabelvak"><table><thead><tr><th></th><th>S<sub>N</sub>2</th><th>S<sub>N</sub>1</th><th>E2</th><th>E1</th></tr></thead><tbody>
+  <section class="card naslag"><h2>Vergelijking</h2><div class="tabelvak"><table><thead><tr><th></th><th><span class="mn">S<sub>N</sub>2</span></th><th><span class="mn">S<sub>N</sub>1</span></th><th>E2</th><th>E1</th></tr></thead><tbody>
     <tr><th>Stappen</th><td>1</td><td>2 (kation)</td><td>1</td><td>2 (kation)</td></tr>
     <tr><th>Snelheid</th><td>k[RX][Nu⁻]</td><td>k[RX]</td><td>k[RX][B⁻]</td><td>k[RX]</td></tr>
     <tr><th>Substraat</th><td>methyl, primair, secundair</td><td>tertiair, allylisch, benzylisch</td><td>vooral secundair en tertiair; primair met gehinderde base</td><td>tertiair, allylisch, benzylisch</td></tr>
@@ -248,7 +249,7 @@ function renderOefen(){
     <p class="small">Een ronde is ${O.RONDE} vragen. Met ${O.BEHEERST} foutloos beheers je het niveau. Vragen gaan alleen over combinaties waarvoor het boek een duidelijke voorspelling geeft.</p></section>`;
   $('#left').querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>{R={niveau:b.dataset.start,i:0,goed:0,fout:0,hints:0,hulp:0,reeks:0,res:[]};nieuweVraag();});
 }
-function nieuweVraag(){const v=O.maakVraag(R.niveau);Q={v,stappen:O.stappenBij(v,R.hulp),stap:0,fout:false,gekozen:{},klaar:false};zetMech(null);
+function nieuweVraag(){if(!(R.gezien instanceof Set))R.gezien=new Set();const v=O.maakVraag(R.niveau,Math.random,R);R.vorige=O.vraagSleutel(v);R.gezien.add(R.vorige);Q={v,stappen:O.stappenBij(v,R.hulp),stap:0,fout:false,gekozen:{},klaar:false};zetMech(null);
   $('#caption').innerHTML=`<div class="f">${Q.v.s?esc(Q.v.s.formule)+' + '+esc(Q.v.g.deeltje):esc(Q.v.formule||Q.v.titel||'')}</div><div class="hand">Na je antwoord zie je hier het mechanisme.</div>`;render();window.scrollTo({top:0});}
 const titelVan=v=>v.s?`${v.s.kort||v.s.naam} + ${v.g.naam}`:v.titel;
 function hintHtml(s){if(R.hulp===2||!s.hint)return '';if(R.hulp===1&&!Q.hintGezien?.[s.id])return `<div><button class="link hintbtn" type="button" data-hint="${s.id}">Hint</button></div>`;return `<p class="hand">${sub(s.hint)}</p>`;}

@@ -63,7 +63,7 @@
     <summary>Voor de docent: model en bronnen</summary>
     <p><b>¹H-NMR.</b> Gelijkwaardige H-atomen bepaalt het lab uit de structuur (topologische symmetrie). Alleen moleculen zonder stereocentrum en zonder diastereotope H staan in de lijst. De ligging is het gebied uit tabel 13.3 van McMurry; de piek staat in het midden van dat gebied, niet op de echte waarde. Echte waarden kunnen een paar tienden ppm anders zijn (2-broompropaan: CH bij 4,28 ppm, net boven het tabelgebied 2,5–4,0). Signalen in hetzelfde gebied schuift het lab een stukje uit elkaar; hun volgorde zegt dan niets.</p>
     <p><b>Splitsing</b> volgt de n+1-regel (§13.6, tabel 13.4): n = H-atomen op naburige C-atomen die niet gelijkwaardig zijn. O–H splitst niet en is een breed singlet (§17.11). Zijn de buren niet gelijkwaardig (zoals bij de middelste CH₂ van 1-broompropaan), dan noemt het lab n+1 met een sterretje: een benadering. Aromatische H tekent het lab als één multiplet, behalve als ze allemaal gelijkwaardig zijn (benzeen, p-xyleen: singlet). Zwakke koppeling over een π-binding (bijvoorbeeld in 2-methylpropeen) laat het lab weg.</p>
-    <p><b>IR.</b> Banden uit tabel 12.1 en, voor C=O, tabel 19.2 en 21.3 (keton 1715, aldehyde 1730, aromatisch aldehyde 1705, ester 1735, carbonzuur 1710 cm⁻¹). Het IR-spectrum is een schets: dalen op de tabelwaarden, met een diepte naar de opgegeven sterkte. C–O van ethers en esters (1050–1150, vingerafdrukgebied) laat het lab weg.</p>
+    <p><b>IR.</b> Banden uit tabel 12.1 en, voor C=O, tabel 19.2 en 21.3 (keton 1715, aldehyde 1730, aromatisch aldehyde 1705, ester 1735, carbonzuur 1710 cm⁻¹). Het IR-spectrum is een schets: dalen op de tabelwaarden, met een diepte naar de opgegeven sterkte. C–O van esters (vingerafdrukgebied) laat het lab weg. Bij een ether noemt het lab de sterke C–O-band (1050–1150 cm⁻¹) wel: dat is daar de enige kenmerkende band.</p>
     <p>In Oefenen komen alleen vragen die eenduidig uit de tabellen volgen: geen sextet-benaderingen, en geen tellen van overlappende aromatische signalen. Alle regels staan als test vast in <code>bronnen/tests/spectroscopie.test.mjs</code>. Sluit aan bij McMurry, <i>Organic Chemistry</i> (OpenStax), H12–13. Het boek is alleen gebruikt als leerlijn en voor de tabelwaarden; er is geen tekst of figuur overgenomen. Massaspectrometrie en ¹³C-NMR vallen buiten dit lab.</p>
   </details>
 </div>
@@ -76,7 +76,7 @@
 <p>Wat je hier leert:</p>
 <ul><li>Je kunt tellen hoeveel signalen een molecuul in het ¹H-NMR-spectrum geeft.</li><li>Je kunt uit de integratie afleiden hoeveel H-atomen bij elk signaal horen.</li><li>Je kunt de splitsing van een signaal voorspellen met de n+1-regel.</li><li>Je kunt zeggen waar een signaal ongeveer ligt (ppm) en waarom.</li><li>Je kunt in een IR-spectrum de banden van O–H, C=O, C≡C en C–H herkennen.</li><li>Je kunt met de spectra kiezen welk molecuul bij de gegevens past.</li></ul>
 <p>Verwante onderdelen:</p>
-<ul><li><a href="../../hoger-onderwijs/stereolab/index.html">Stereochemie</a></li><li><a href="../../hoger-onderwijs/conformaties/index.html">Conformaties</a></li><li><a href="../../hoger-onderwijs/reactiemechanismen/index.html">Reactiemechanismen</a></li><li><a href="../../hoger-onderwijs/additie/index.html">Additie aan alkenen</a></li><li><a href="../../hoger-onderwijs/aromatische-substitutie/index.html">Aromatische substitutie</a></li></ul>
+<ul><li><a href="../../hoger-onderwijs/stereolab/index.html">Stereochemie</a></li><li><a href="../../hoger-onderwijs/conformaties/index.html">Conformaties</a></li><li><a href="../../hoger-onderwijs/reactiemechanismen/index.html">Substitutie en eliminatie (SN1, SN2, E1, E2)</a></li><li><a href="../../hoger-onderwijs/additie/index.html">Additie aan alkenen</a></li><li><a href="../../hoger-onderwijs/aromatische-substitutie/index.html">Aromatische substitutie</a></li></ul>
 </details>
 <!-- /over-dit-onderdeel -->
 <script type="importmap">
@@ -362,14 +362,14 @@ function renderOefen(){
 }
 function tekenVraagBeeld(){
   const v=Q.v;$('#tip').style.display='none';
-  if(v.niveau==='structuur'&&!Q.klaar){verbergMolecuul('Welk molecuul is het?');$('#caption').innerHTML=`<div class="f">${esc(v.formule)}</div><div class="hand">Na je antwoord zie je hier het molecuul.</div>`;return;}
+  if(v.niveau==='structuur'&&!Q.klaar){verbergMolecuul('Welk molecuul is het?');$('#caption').innerHTML=`<div class="f">Onbekende stof</div><div class="hand">Na je antwoord zie je hier het molecuul.</div>`;return;}
   const m=K.molecuul(v.m||v.antwoord);
   if(Q.klaar)toonMolecuul(m,signalen(m),null,'direct');
   else if(v.markeer){const kl={},lt={};v.markeer.forEach(h=>{kl[h]=VAK;lt[h]='?';});beeld.toonM(m,{kleur:kl,letter:lt});beeld.begin(true,[0.35,0.55,1]);}
   else toonMolecuul(m,null,null,'direct');
   $('#caption').innerHTML=`<div class="f">${esc(m.naam)} · ${esc(m.cond)}</div><div class="hand">${Q.klaar?'Kleur en letter: één signaal.':v.markeer?'De vraag gaat over de paarse H-atomen (?).':'Draai het model om de symmetrie te zien.'}</div>`;
 }
-function nieuweVraag(){const v=O.maakVraag(R.niveau);Q={v,stappen:O.stappenBij(v,R.hulp),stap:0,fout:false,gekozen:{},klaar:false};render();tekenVraagBeeld();window.scrollTo({top:0});}
+function nieuweVraag(){if(!(R.gezien instanceof Set))R.gezien=new Set();const v=O.maakVraag(R.niveau,Math.random,R);R.vorige=O.vraagSleutel(v);R.gezien.add(R.vorige);Q={v,stappen:O.stappenBij(v,R.hulp),stap:0,fout:false,gekozen:{},klaar:false};render();tekenVraagBeeld();window.scrollTo({top:0});}
 function hintHtml(s){if(R.hulp===2||!s.hint)return '';if(R.hulp===1&&!Q.hintGezien?.[s.id])return `<div><button class="link hintbtn" type="button" data-hint="${s.id}">Hint</button></div>`;return `<p class="hand">${esc(s.hint)}</p>`;}
 function gegevensHtml(v){
   if(v.niveau!=='structuur')return '';
@@ -381,7 +381,7 @@ function gegevensHtml(v){
 function renderVraag(){
   const v=Q.v,n=NIV(R.niveau);
   let html=`<div class="qhead"><span>${NR(R.niveau)}. ${esc(n.titel)} · vraag ${R.i+1} van ${O.RONDE}</span>${R.niveau==='mix'?`<span class="tag">${esc(NIV(v.niveau).titel)}</span>`:''}<span class="sup">${[0,1,2].map(q=>`<i class="${q<=2-R.hulp?'on':''}"></i>`).join('')} ${HULP[R.hulp]}</span><span class="grow"></span><button type="button" class="link" id="stop">Stoppen</button></div>
-    <div class="prompt"><div class="ask">${v.niveau==='structuur'?'Molecuulformule':'Molecuul'}</div><div class="big">${esc(v.niveau==='structuur'?v.formule:`${v.titel} · ${v.formule}`)}</div>${gegevensHtml(v)}</div>`;
+    <div class="prompt"><div class="ask">${v.niveau==='structuur'?'Spectrum':'Molecuul'}</div><div class="big">${esc(v.niveau==='structuur'?'Welke stof geeft dit spectrum?':`${v.titel} · ${v.formule}`)}</div>${gegevensHtml(v)}</div>`;
   Q.stappen.forEach((s,q)=>{if(q>Q.stap)return;const af=q<Q.stap||Q.klaar;
     html+=`<section class="card step ${af?'done':''}"><h3><span class="num">${q+1}</span>${esc(s.vraag)}</h3>${af?'':hintHtml(s)}
       <div class="choices">${s.opties.map((o,j)=>{const g=Q.gekozen[s.id]||[];const st=g.includes(j)?(o.goed?'ok':'no'):(af&&o.goed?'ok':'');return `<button type="button" class="choice ${st}" data-s="${q}" data-o="${j}" ${af||g.includes(j)?'disabled':''}>${esc(o.t)}</button>`;}).join('')}</div>
