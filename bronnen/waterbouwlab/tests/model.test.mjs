@@ -84,7 +84,7 @@ test('treatment uses loading, residence time and aeration', () => {
   close(treatment({...p,flow:1400}).hours[2],3);
 });
 
-test('all lesson snapshots and six-item practice banks are complete', () => {
+test('all lesson snapshots and practice banks are complete', () => {
   for (const module of modules) {
     for (let i=0;i<module.steps.length;i++) {
       const params=Object.fromEntries(module.fields.map(f=>[f.id,f.value]));
@@ -94,7 +94,44 @@ test('all lesson snapshots and six-item practice banks are complete', () => {
     }
   }
   for (const level of levels) {
-    assert.equal(level.questions().length,6);
-    for(const q of level.questions()) assert.equal(new Set(q.slice(1,4)).size,3);
+    const pool = level.vragen();
+    assert.ok(pool.length >= 10, level.title + ' heeft minstens tien vragen');
+    assert.equal(new Set(pool.map(q => q.id)).size, pool.length);
+    for (const q of pool) {
+      assert.ok(q.v && q.uitleg && q.hint, q.id);
+      if (q.soort === 'getal') {
+        assert.ok(Number.isFinite(q.antwoord), q.id);
+        for (const [fout] of q.fouten || []) assert.ok(Math.abs(fout - q.antwoord) > Math.abs(q.antwoord) * 0.05, q.id);
+      } else {
+        assert.equal(new Set([q.goed, ...q.fout.map(([o]) => o)]).size, 3, q.id);
+        for (const [, feedback] of q.fout) assert.ok(feedback.length > 20, q.id);
+      }
+      if (q.beeld) {
+        const module = modules.find(m => m.id === q.beeld.module);
+        assert.ok(module, q.id);
+        const p = { ...Object.fromEntries(module.fields.map(f=>[f.id,f.value])), ...(q.beeld.p || {}) };
+        const sim = q.beeld.sim ? { ...module.init(p), ...q.beeld.sim } : module.example(p, q.beeld.stap || 0);
+        assert.doesNotMatch(module.view(p, sim, String).svg, /NaN|undefined|Infinity/, q.id);
+      }
+    }
+  }
+});
+
+test('rooster haalt weinig organische stof weg, voorbezinking ongeveer een derde', () => {
+  const t = treatment({ flow:700, concentration:390, air:1 });
+  assert.ok(t.fractions[1] >= 0.95);
+  const voor = 1 - t.fractions[2] / t.fractions[1];
+  assert.ok(voor > 0.25 && voor < 0.4);
+});
+
+test('rekenvragen: vultijd en vracht', () => {
+  for (let i = 0; i < 20; i++) {
+    const pool = levels.at(-1).vragen();
+    const vul = pool.find(q => q.id === 'r-vul');
+    const [, h, q] = vul.v.match(/vult (\d+) m bij met (\d+) m/).map(Number);
+    close(chamberArea * h / q, vul.antwoord);
+    const vr = pool.find(q => q.id === 'r-vracht');
+    const [, c, d] = vr.v.match(/(\d+) mg\/L .* bij (\d+) m/).map(Number);
+    close(treatment({ flow:d, concentration:c, air:1 }).inlet, vr.antwoord);
   }
 });

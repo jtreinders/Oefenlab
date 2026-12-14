@@ -120,7 +120,9 @@ export const treatmentSteps = ['Rooster', 'Voorbezinking', 'Beluchting', 'Nabezi
 export const tankVolumes = [0, 900, 4200, 1600];
 
 export function treatment(p) {
-  const fractions = [1, 0.85, 0.6];
+  // Modelkeuze: het rooster vangt vooral grof vuil en haalt weinig organische stof weg (3%).
+  // De voorbezinking haalt daarna ongeveer een derde van de rest weg.
+  const fractions = [1, 0.97, 0.65];
   const inlet = p.concentration * p.flow / 1000;
   const hours = tankVolumes.map(volume => volume / p.flow);
   const bio = 1 - Math.exp(-0.45 * p.air * hours[2]);
