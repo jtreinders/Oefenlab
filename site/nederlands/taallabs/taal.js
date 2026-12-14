@@ -21,23 +21,32 @@ export function schud(rij) {
   return kopie;
 }
 
-// Stemkeuze voor Nederlandse voorbeelden: drie Piper-stemmen (bronnen/taallabs/bouw-audio.mjs).
+// Stemkeuze per taal: Piper-stemmen (bronnen/taallabs/bouw-audio.mjs). De eerste stem per taal is de standaard.
 // Welke voorbeelden een bestand per stem hebben, staat in audio/stemmen.mjs; de rest speelt de standaardaudio.
-export const STEMMEN = [['pim', 'Pim (Nederlands)'], ['ronnie', 'Ronnie (Nederlands)'], ['nathalie', 'Nathalie (Vlaams)']];
-const STEM_SLEUTEL = 'taallabs_stem';
-let gekozenStem = 'pim';
-try { const s = localStorage.getItem(STEM_SLEUTEL); if (STEMMEN.some(([id]) => id === s)) gekozenStem = s; } catch { /* zonder opslag: standaardstem */ }
-export const stem = () => gekozenStem;
-export function kiesStem(id) {
-  if (!STEMMEN.some(([s]) => s === id)) return;
-  gekozenStem = id;
-  try { localStorage.setItem(STEM_SLEUTEL, id); } catch { /* zonder opslag werkt het ook */ }
+export const STEMMEN = {
+  nl: [['pim', 'Pim (Nederlands)'], ['ronnie', 'Ronnie (Nederlands)'], ['nathalie', 'Nathalie (Vlaams)']],
+  en: [['cori', 'Cori (Brits)'], ['alba', 'Alba (Schots)']],
+  fr: [['siwis', 'Siwis'], ['jessica', 'Jessica']],
+  de: [['thorsten', 'Thorsten'], ['kerstin', 'Kerstin']]
+};
+const STEM_LABEL = { nl: 'Nederlandse stem', en: 'Engelse stem', fr: 'Franse stem', de: 'Duitse stem' };
+const stemSleutel = taal => taal === 'nl' ? 'taallabs_stem' : `taallabs_stem_${taal}`;
+const gekozenStem = {};
+for (const [taal, lijst] of Object.entries(STEMMEN)) {
+  gekozenStem[taal] = lijst[0][0];
+  try { const s = localStorage.getItem(stemSleutel(taal)); if (lijst.some(([id]) => id === s)) gekozenStem[taal] = s; } catch { /* zonder opslag: standaardstem */ }
+}
+export const stem = (taal = 'nl') => gekozenStem[taal];
+export function kiesStem(taal, id) {
+  if (!STEMMEN[taal]?.some(([s]) => s === id)) return;
+  gekozenStem[taal] = id;
+  try { localStorage.setItem(stemSleutel(taal), id); } catch { /* zonder opslag werkt het ook */ }
 }
 
 export function voorlezer(map) {
   const audio = new Audio();
-  let metStem = new Set();
-  import(new URL(`${map}/stemmen.mjs`, location.href).href).then(m => { metStem = m.metStem; }).catch(() => { /* geen stemmen: standaardaudio */ });
+  let stemtaal = new Map();
+  import(new URL(`${map}/stemmen.mjs`, location.href).href).then(m => { if (m.stemtaal) stemtaal = m.stemtaal; }).catch(() => { /* geen stemmen: standaardaudio */ });
   const status = tekst => { $('#melding').textContent = tekst; };
   let verzoek = 0;
   function stop() {
@@ -49,7 +58,8 @@ export function voorlezer(map) {
   async function speel(id, tempo) {
     stop();
     const nr = verzoek;
-    audio.src = new URL(metStem.has(id) ? `${map}/${gekozenStem}/${id}.mp3` : `${map}/${id}.mp3`, location.href).href;
+    const taal = stemtaal.get(id);
+    audio.src = new URL(taal ? `${map}/${gekozenStem[taal]}/${id}.mp3` : `${map}/${id}.mp3`, location.href).href;
     audio.playbackRate = tempo;
     try {
       await audio.play();
@@ -97,7 +107,9 @@ export function lab(weergave) {
     const paneel = $('#werkblad');
     paneel.setAttribute('aria-labelledby', `tab-${tab}`);
     const inhoud = weergave.teken(context);
-    inhoud.instellingen = (inhoud.instellingen || '') + kieslijst('stem', 'Nederlandse stem', STEMMEN, gekozenStem);
+    // De stemkeuze hoort bij de taal die het lab nu laat horen (NT2: Nederlands).
+    const stemtaal = STEMMEN[inhoud.stemtaal] ? inhoud.stemtaal : 'nl';
+    inhoud.instellingen = (inhoud.instellingen || '') + kieslijst(`stem-${stemtaal}`, STEM_LABEL[stemtaal], STEMMEN[stemtaal], gekozenStem[stemtaal]);
     const instellingen = $('#instellingen');
     // Alleen vervangen als de opties wijzigen. Zo blijft de native select onder focus.
     if (instellingen.dataset.inhoud !== inhoud.instellingen) {
@@ -169,11 +181,12 @@ export function lab(weergave) {
     const id = e.target.id;
     stopUitleg();
     audio.stop();
-    if (id === 'stem') {
-      kiesStem(e.target.value);
-      context.meld(`Stem gekozen: ${STEMMEN.find(([s]) => s === e.target.value)?.[1] || ''}.`);
+    if (id.startsWith('stem-')) {
+      const taal = id.slice(5);
+      kiesStem(taal, e.target.value);
+      context.meld(`Stem gekozen: ${STEMMEN[taal]?.find(([s]) => s === e.target.value)?.[1] || ''}.`);
       teken();
-      $('#stem')?.focus();
+      document.getElementById(id)?.focus();
       return;
     }
     weergave.kies(id, e.target.value, context);
