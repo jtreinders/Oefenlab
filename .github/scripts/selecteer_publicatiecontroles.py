@@ -2,7 +2,7 @@
 """Selecteer bestaande controleworkflows op een volledige git-diff."""
 import sys
 
-GROEPEN = ('basisbrowser', 'rekenlab', 'rekenhuis', 'nask', 'leerinhoud')
+GROEPEN = ('basisbrowser', 'basisregressies', 'rekenlab', 'rekenhuis', 'nask', 'leerinhoud')
 
 
 def selecteer(paden=None):
@@ -22,6 +22,16 @@ def selecteer(paden=None):
         if (pad.startswith('site/') or pad.startswith(('bronnen/tests/', 'tools/browsertest')) or
                 pad == '.github/workflows/controle-en-zip.yml'):
             uit['basisbrowser'] = True
+        # De bestaande zware regressies zijn niet nieuw nodig bij uitsluitend
+        # apps die al hun eigen browserregressies hebben; de kleine homepage- en
+        # paginarooktest hierboven blijft wel draaien.
+        app_met_eigen_browser = pad.startswith((
+            'site/wiskunde/rekenlab/', 'site/wiskunde/rekenhuis/',
+            'site/natuurkunde/nask-startlab/')) or pad == 'site/scheikunde/stoffenlab.html'
+        if ((pad.startswith('site/') and not app_met_eigen_browser) or
+                pad.startswith(('bronnen/tests/', 'tools/browsertest')) or
+                pad == '.github/workflows/controle-en-zip.yml'):
+            uit['basisregressies'] = True
         if pad.startswith(('bronnen/rekenlab/', 'site/wiskunde/rekenlab/')) or pad == '.github/workflows/rekenlab.yml':
             uit['rekenlab'] = uit['rekenhuis'] = True  # Echte koppeling tussen beide apps.
         if pad.startswith(('bronnen/rekenhuis/', 'site/wiskunde/rekenhuis/')) or pad == '.github/workflows/rekenhuis.yml':

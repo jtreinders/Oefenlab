@@ -20,6 +20,10 @@ on:
       browsertests:
         type: boolean
         default: false
+      basisregressies:
+        description: Draai ook de bestaande algemene bedieningsregressies
+        type: boolean
+        default: true
       browserbasis:
         description: Bewezen eerdere publicatiecommit; leeg betekent volledige browsercontrole
         type: string
@@ -105,6 +109,7 @@ jobs:
           python: 'true'
           node: 'true'
       - name: Bedienings- en auditregressies en homepage
+        if: github.event_name == 'workflow_dispatch' || inputs.basisregressies
         run: |
           python3 -m http.server 8766 --bind 127.0.0.1 --directory site >/tmp/oefenlab-http.log 2>&1 &
           SERVER_PID=$!

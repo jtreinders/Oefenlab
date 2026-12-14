@@ -44,6 +44,7 @@ jobs:
     timeout-minutes: 3
     outputs:
       basisbrowser: ${{ steps.selectie.outputs.basisbrowser }}
+      basisregressies: ${{ steps.selectie.outputs.basisregressies }}
       browserbasis: ${{ steps.selectie.outputs.browserbasis }}
       rekenlab: ${{ steps.selectie.outputs.rekenlab }}
       rekenhuis: ${{ steps.selectie.outputs.rekenhuis }}
@@ -112,6 +113,7 @@ jobs:
     uses: ./.github/workflows/controle-en-zip.yml
     with:
       browserbasis: ${{ needs.wijzigingen.outputs.browserbasis }}
+      basisregressies: ${{ needs.wijzigingen.outputs.basisregressies == 'true' }}
       browsertests: ${{ needs.wijzigingen.outputs.basisbrowser == 'true' && (github.event_name != 'workflow_dispatch' || inputs.browsertests == true) }}
 
   rekenlab:

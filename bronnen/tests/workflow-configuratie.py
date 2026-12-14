@@ -135,6 +135,7 @@ class Configuratie(unittest.TestCase):
 
     def test_browserbasis_is_een_workflow_input_en_nacht_blijft_volledig(self):
         w = WORKFLOWS['publiceer-automatisch.yml']
+        self.assertIn('basisregressies', w['jobs']['basiscontrole']['with'])
         self.assertEqual(w['jobs']['basiscontrole']['with']['browserbasis'], '${{ needs.wijzigingen.outputs.browserbasis }}')
         basis = WORKFLOWS['controle-en-zip.yml']
         self.assertEqual(basis['on']['workflow_call']['inputs']['browserbasis']['default'], '')
@@ -287,6 +288,7 @@ class Configuratie(unittest.TestCase):
         self.assertEqual({k for k, v in n.items() if v}, {'nask', 'leerinhoud'})
         n = selectie.selecteer(['site/natuurkunde/nask-startlab/index.html'])
         self.assertTrue(n['basisbrowser'])
+        self.assertFalse(n['basisregressies'])
 
     def test_selectie_gedeeld_en_herstel_en_meerdere_commits(self):
         for pad in ('site/gedeeld/lab.css', 'site/terug.js', '.github/workflows/publiceer-automatisch.yml'):
@@ -296,6 +298,7 @@ class Configuratie(unittest.TestCase):
         self.assertTrue(r['rekenhuis'] and r['leerinhoud'])
         self.assertFalse(r['rekenlab'] or r['nask'])
         self.assertTrue(selectie.selecteer(['site/wiskunde/geodriehoek.html'])['basisbrowser'])
+        self.assertTrue(selectie.selecteer(['site/wiskunde/geodriehoek.html'])['basisregressies'])
 
 
 if __name__ == '__main__':
