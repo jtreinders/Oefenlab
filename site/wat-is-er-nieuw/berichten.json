@@ -1,5 +1,85 @@
 [
   {
+    "id": "industriele-meettechniek-nieuw",
+    "publicatiedatum": "2026-12-13",
+    "vak": "techniek",
+    "type": "nieuw",
+    "titel": "Bekijk hoe sensoren meten",
+    "omschrijving": "Sluit sensoren aan op een virtuele installatie. Vergelijk metingen, bedien een oscilloscoop en volg een regelkring in het P&ID.",
+    "onderdeel": "Sensoren en meettechniek",
+    "url": "techniek/industriele-meettechniek/"
+  },
+  {
+    "id": "grammatica-mix-context",
+    "publicatiedatum": "2026-12-13",
+    "vak": "nederlands",
+    "type": "verbeterd",
+    "titel": "Meng grammatica en oefen met korte berichten",
+    "omschrijving": "Wissel zinsdelen, woordsoorten en werkwoordsvormen af. Oefen ook met een afspraak, uitnodiging of schoolbericht.",
+    "onderdeel": "Grammatica: alles",
+    "url": "nederlands/grammaticalab/index.html"
+  },
+  {
+    "id": "uitspraaklab",
+    "publicatiedatum": "2026-12-13",
+    "vak": "nederlands",
+    "type": "nieuw",
+    "titel": "Luister, zeg na en bekijk de mondstand",
+    "omschrijving": "Vergelijk klanken, klemtoon en ritme en luister desgewenst naar je opname in dezelfde pagina.",
+    "onderdeel": "Uitspraak",
+    "url": "nederlands/taallabs/uitspraak/index.html"
+  },
+  {
+    "id": "gesprekslab",
+    "publicatiedatum": "2026-12-13",
+    "vak": "nederlands",
+    "type": "nieuw",
+    "titel": "Oefen gesprekken in vier talen",
+    "omschrijving": "Reageer in een winkel, klas of sollicitatiegesprek. Kies een reactie of vergelijk je eigen antwoord met een voorbeeld.",
+    "onderdeel": "Gesprekken voeren",
+    "url": "nederlands/taallabs/gesprek/index.html"
+  },
+  {
+    "id": "nt2-lab",
+    "publicatiedatum": "2026-12-13",
+    "vak": "nederlands",
+    "type": "nieuw",
+    "titel": "Oefen Nederlands met Arabische taalsteun",
+    "omschrijving": "Luister naar letters en woorden, bouw zinnen en oefen Nederlands voor school en daarbuiten.",
+    "onderdeel": "Nederlands leren (NT2)",
+    "url": "nederlands/taallabs/nt2/index.html"
+  },
+  {
+    "id": "aardrijkskunde-onderzoeken",
+    "publicatiedatum": "2026-12-13",
+    "vak": "aardrijkskunde",
+    "type": "nieuw",
+    "titel": "Negen aardrijkskundeproeven",
+    "omschrijving": "Verander de omstandigheden en zie wat er gebeurt met een stadsrand, rivier, gletsjer of handelsketen. Bij elke proef kun je vrij proberen, uitleg volgen en oefenen.",
+    "onderdeel": "Aardrijkskunde onderzoeken",
+    "url": "aardrijkskunde/verdieping/index.html"
+  },
+  {
+    "id": "weerlab-procesfocus-klimaatdiagrammen",
+    "publicatiedatum": "2026-12-13",
+    "vak": "aardrijkskunde",
+    "type": "verbeterd",
+    "titel": "Volg waterstromen en vergelijk klimaten",
+    "omschrijving": "Licht één proces in de waterkringloop uit. Vergelijk in de klimaatatlas temperatuur en neerslag door het jaar voor twee regio’s.",
+    "onderdeel": "Weer en klimaat",
+    "url": "aardrijkskunde/weerlab/index.html?proef=landschap"
+  },
+  {
+    "id": "bevolking-cbs-werkstand",
+    "publicatiedatum": "2026-12-13",
+    "vak": "aardrijkskunde",
+    "type": "verbeterd",
+    "titel": "Vergelijk Nederlandse bevolkingspiramides",
+    "omschrijving": "Kies een peildatum en vergelijk de leeftijdsopbouw van Nederland. Bekijk ook hoeveel mensen in het voorafgaande jaar geboren werden, overleden, immigreerden en emigreerden.",
+    "onderdeel": "Bevolking",
+    "url": "aardrijkskunde/bevolkingslab/index.html"
+  },
+  {
     "id": "presentatielab-klasvragen",
     "publicatiedatum": "2026-12-13",
     "vak": "presentatielab",
@@ -48,6 +128,26 @@
     "omschrijving": "Ervaar het verschil tussen een antwoord herkennen en zelf ophalen. Probeer ook gespreid leren, afwisselen en leren van fouten.",
     "onderdeel": "Leerstrategieën",
     "url": "leren/strategie/index.html"
+  },
+  {
+    "id": "schaal-universum-beweging-tijd",
+    "publicatiedatum": "2026-12-13",
+    "vak": "natuurkunde",
+    "type": "verbeterd",
+    "titel": "Onderzoek beweging en tijd in het heelal",
+    "omschrijving": "Vergelijk sterrenstelsels en onderzoek roodverschuiving, terugkijktijd en de kosmische tijdlijn. Zoom met het toetsenbord of twee vingers.",
+    "onderdeel": "Schaal van het universum",
+    "url": "natuurkunde/schaal-universum/index.html#kosmische-proeven"
+  },
+  {
+    "id": "schaallab-schaalreizen",
+    "publicatiedatum": "2026-12-13",
+    "vak": "natuurkunde",
+    "type": "nieuw",
+    "titel": "Schaallab: van plancklengte tot heelal",
+    "omschrijving": "Zoek, zoom en vergelijk 336 afmetingen en afstanden. Bekijk hoe elke maat is bepaald en oefen met machten van tien.",
+    "onderdeel": "Schaallab",
+    "url": "natuurkunde/schaallab/index.html"
   },
   {
     "id": "luchtvaarttechnieklab-nieuw",
