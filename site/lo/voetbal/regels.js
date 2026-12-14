@@ -46,7 +46,7 @@ export function balUit(p, laatst) {
   return {uit: true, hervatting: 'ingooi', voor: ander(laatst), tekst: `Ingooi voor ${kleurNaam(ander(laatst))}. ${cap(kleurNaam(laatst))} raakte de bal het laatst en die ging over de zijlijn.`};
 }
 
-// Een overtreding op plek p door team door. soort: 'direct' (met contact, of hands) of 'indirect' (zonder contact).
+// Een overtreding op plek p door team door. soort: 'direct' (tegen de tegenstander, ook een poging, of hands) of 'indirect' (bijv. gevaarlijk spel, versperren zonder contact, keeperfout, buitenspel).
 export function vrijeTrap(p, door, soort) {
   const voor = ander(door);
   if (!inVeld(p)) return {hervatting: 'geen', voor, tekst: 'Leg de plek van de overtreding in het veld.'};
