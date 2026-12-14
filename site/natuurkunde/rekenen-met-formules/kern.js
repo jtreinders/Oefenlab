@@ -900,18 +900,25 @@ const rond=(x,d=3)=>Math.round(x*10**d)/10**d;
 
 const BEWEGERS=[
   {wie:'Een fietser',naam:'Sem',voor:'hij',werk:'fietst',v:[4,7],dis:['De fiets heeft een massa van {k}.',12,18],
+    vr:{s:'Bereken hoe ver Sem naar school fietst',v:'Bereken de gemiddelde snelheid van Sem op weg naar school',t:'Bereken hoe lang Sem deze keer over de rit naar school doet'},
     intro:'Sem fietst elke ochtend naar school.',sterk:[['De vorige keer deed {voor} er {k} over.','min',14,30],['Van school fietst {voor} daarna nog {k} door naar de sporthal.','km',1.5,4,0.5]]},
   {wie:'Een wandelaar',naam:'Lotte',voor:'ze',werk:'loopt',v:[1,2],dis:['In de rugzak zit {k}.',4,9],
-    intro:'Lotte maakt een wandeling door de duinen.',sterk:[['Na de wandeling rust {voor} {k} uit op een bankje.','min',10,25,5],['De hele route is {k} lang.','km',12,20]]},
+    vr:{s:'Bereken hoe ver Lotte loopt tijdens de wandeling',v:'Bereken de gemiddelde snelheid van Lotte tijdens de wandeling',t:'Bereken hoe lang Lotte over de wandeling doet'},
+    intro:'Lotte maakt een wandeling door de duinen.',sterk:[['Na de wandeling rust {voor} {k} uit op een bankje.','min',10,25,5],['Een andere route door de duinen is {k} lang.','km',12,20]]},
   {wie:'Een trein',naam:'De intercity',voor:'hij',werk:'rijdt',v:[25,40],dis:['De trein heeft {k} wagons.',4,9,true],
+    vr:{s:'Bereken de afstand tussen Utrecht en Amersfoort',v:'Bereken de gemiddelde snelheid van de intercity tussen Utrecht en Amersfoort',t:'Bereken hoe lang de intercity over de rit van Utrecht naar Amersfoort doet'},
     intro:'Een intercity rijdt van Utrecht naar Amersfoort.',sterk:[['De trein is {k} lang.','m',160,260,20],['In Amersfoort staat de trein {k} stil.','min',2,6],['Op dit traject mag hij maximaal {k} rijden.','km/h',160,160]]},
   {wie:'Een auto',naam:'De auto',voor:'hij',werk:'rijdt',v:[20,32],dis:['De auto heeft een massa van {k}.',900,1400,false,50],
+    vr:{s:'Bereken hoe ver de auto over de A28 rijdt',v:'Bereken de gemiddelde snelheid van de auto op de A28',t:'Bereken hoe lang de auto over dat stuk van de A28 doet'},
     intro:'Een auto rijdt over de A28.',sterk:[['De maximumsnelheid op deze weg is {k}.','km/h',130,130],['Daarna rijdt de auto nog {k} over een provinciale weg.','km',8,20]]},
   {wie:'Een hardloper',naam:'Daan',voor:'hij',werk:'rent',v:[3,6],dis:['Het is {k}.',12,24,false,1,'T'],
+    vr:{s:'Bereken hoe ver Daan rent',v:'Bereken de gemiddelde snelheid van Daan bij het rennen',t:'Bereken hoe lang Daan deze keer over het rennen doet'},
     intro:'Daan traint voor een hardloopwedstrijd.',sterk:[['Voor de training doet {voor} {k} aan rekoefeningen.','min',5,15,5],['Zijn record op deze afstand is {k}.','min',10,40]]},
   {wie:'Een scooter',naam:'Mila',voor:'ze',werk:'rijdt',v:[8,12],dis:['De scooter heeft een massa van {k}.',80,110,false,5],
+    vr:{s:'Bereken hoe ver Mila naar haar werk rijdt',v:'Bereken de gemiddelde snelheid van Mila op weg naar haar werk',t:'Bereken hoe lang Mila over de rit naar haar werk doet'},
     intro:'Mila rijdt op haar scooter naar haar werk.',sterk:[['Een scooter mag hier maximaal {k} rijden.','km/h',45,45],['Haar werk ligt nog {k} verder dan haar oude school.','km',2,6]]},
   {wie:'Een schaatser',naam:'De schaatser',voor:'hij',werk:'schaatst',v:[9,13],dis:['Het ijs is {k}.',-6,-1,false,1,'T'],
+    vr:{s:'Bereken hoe ver de schaatser schaatst',v:'Bereken de gemiddelde snelheid van de schaatser op de baan',t:'Bereken hoe lang de schaatser over deze rit op de baan doet'},
     intro:'Een schaatser rijdt een training op de 400 m-baan.',sterk:[['Na de training fietst {voor} nog {k} naar huis.','km',3,9],['Tussen twee ritten rust {voor} {k}.','min',3,8]]},
 ];
 const SNELHEID_SETS=[
@@ -974,7 +981,8 @@ function genSnelheid(nv,onb){
   const sterk=sterkeAfleider(nv,data,zin,wie.sterk,{voor:wie.voor});
   const d=sterk?null:verstoorder(nv,wie.dis);
   if(d){const [tpl,lo,hi,heel,stap=1,g='m']=d,k=tussen(lo,hi,stap);data.push({w:k,e:g==='T'?'°C':heel?'':'kg',g:null,los:true});zin.push(tpl.replace('{k}',`{${data.length-1}}`));}
-  const vraag={s:`Bereken de afstand die ${lang?wie.naam.replace(/^De /,'de '):wie.wie.toLowerCase().replace(/^een /,'de ')} aflegt`,v:'Bereken de gemiddelde snelheid',t:'Bereken hoe lang dat duurt'}[onb];
+  // vanaf kader kan er een afleider met dezelfde grootheid in staan: noem dan in de vraag precies welke beweging bedoeld is
+  const vraag=lang&&wie.vr?wie.vr[onb]:{s:`Bereken de afstand die ${lang?wie.naam.replace(/^De /,'de '):wie.wie.toLowerCase().replace(/^een /,'de ')} aflegt`,v:'Bereken de gemiddelde snelheid',t:'Bereken hoe lang dat duurt'}[onb];
   return maakOpgave({familie:'snelheid',nv,zin,data,onb,vraagzin:vraag,gevraagdE:vals[onb].e,keten:[{f:'snelheid',onb}],invul:{}});
 }
 
