@@ -2,7 +2,8 @@
 // Coördinaten in meter: x langs het veld (0 = doellijn van blauw, 105 = doellijn van oranje), y dwars (0 = bovenkant in beeld).
 // Blauw (team A) speelt naar rechts, oranje (team B) naar links.
 // Bron: KNVB, Voetbalregels – vereenvoudigde spelregels (versie 1-7-2026) en IFAB Laws of the Game 2026/27.
-import {passLane} from '../../natuurkunde/tactieklab/opstellingen.js';
+import {vrijeLijnen} from '../sportbord.js';
+export {vrijeLijnen};
 
 export const VELD = {lengte: 105, breedte: 68, doelHalf: 3.66, strafschopDiep: 16.5, strafschopHalf: 20.16, doelgebiedDiep: 5.5, doelgebiedHalf: 9.16};
 export const GELIJK = 0.25; // binnen 25 cm geldt een speler als "gelijk" met de lijn (geen buitenspel)
@@ -88,13 +89,6 @@ export const redenTekst = {
   'achter de bal': 'staat achter de bal',
   'buitenspelpositie': 'staat in buitenspelpositie'
 };
-
-// Welke medespelers zijn vrij aanspeelbaar? Vrij = geen tegenstander binnen grens meter van de passlijn.
-export function vrijeLijnen(actors, van, grens = 3) {
-  return Object.keys(actors).filter(id => id !== van && id !== 'bal' && id[0] === van[0])
-    .map(id => ({id, ruimte: passLane(actors, van, id)}))
-    .map(r => ({...r, vrij: r.ruimte >= grens}));
-}
 
 // Van fracties [x, y] naar meters, voor borden in de inhoud.
 export function stand(posities) {
