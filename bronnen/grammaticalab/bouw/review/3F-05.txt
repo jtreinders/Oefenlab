@@ -33,7 +33,7 @@
 3F.333	Door de storm zijn we niet op de voorziene tijd kunnen aankomen. | PV=zijn | zn=storm,tijd | lw=de,de | bn=voorziene | vn=we
 3F.334	In de Egyptische militaire kringen werden deze ontwikkelingen met lede ogen aangezien. | PV=werden | zn=kringen,ontwikkelingen,ogen | lw=de | bn=Egyptische,militaire,lede | vn=deze
 3F.335	Alle huizen in onze straat zijn versierd met oranje vlaggetjes vanwege het WK. | PV=zijn | zn=huizen,straat,vlaggetjes,WK | lw=het | bn=oranje | vn=Alle,onze
-3F.336	De financiele middelen hiervoor zullen op zijn begroting moeten worden gevonden. | PV=zullen | zn=middelen,begroting | lw=De | bn=financiele | vn=zijn
+3F.336	De financiële middelen hiervoor zullen op zijn begroting moeten worden gevonden. | PV=zullen | zn=middelen,begroting | lw=De | bn=financiële | vn=zijn
 3F.337	Aan het begin van het schooljaar wordt hij herenigd met zijn beste vrienden Harry en Hermelien. | PV=wordt | zn=begin,schooljaar,vrienden,Harry,Hermelien | lw=het,het | bn=beste | vn=hij,zijn
 3F.338	De Parijse crack Marty wordt vergezeld door zijn landgenoot Dufetedde. | PV=wordt | zn=crack,Marty,landgenoot,Dufetedde | lw=De | bn=Parijse | vn=zijn
 3F.339	Ik werd verblind door de koplampen van een naderende auto. | PV=werd | zn=koplampen,auto | lw=de,een | bn=naderende | vn=Ik
@@ -58,7 +58,7 @@
 3F.358	Hij wordt gezien als belangrijkste schilder van het Vlaamse expressionisme. | PV=wordt | zn=schilder,expressionisme | lw=het | bn=belangrijkste,Vlaamse | vn=Hij
 3F.359	Eerst en vooral dienen ze een voldoende hoge marktkapitalisatie te bezitten. | PV=dienen | zn=marktkapitalisatie | lw=een | bn=voldoende,hoge | vn=ze
 3F.360	Wij lijden allemaal met betrekking tot de sluipende inflatie aan een soort gewenning. | PV=lijden | zn=betrekking,inflatie,soort,gewenning | lw=de | bn=sluipende | vn=Wij
-3F.361	De Israelische kranten beperken zich ertoe in grote opmaak de internationale persbureaus te citeren. | PV=beperken | zn=kranten,opmaak,persbureaus | lw=De,de | bn=Israelische,grote,internationale | vn=zich
+3F.361	De Israëlische kranten beperken zich ertoe in grote opmaak de internationale persbureaus te citeren. | PV=beperken | zn=kranten,opmaak,persbureaus | lw=De,de | bn=Israëlische,grote,internationale | vn=zich
 3F.362	De uitdroging van het meer wordt beschouwd als een van de grootste milieurampen van onze tijd. | PV=wordt | zn=uitdroging,meer,milieurampen,tijd | lw=De,het,de | bn=grootste | vn=onze
 3F.363	Deze tentoonstelling kon mede gerealiseerd worden door bijdragen van het comite kulturele betrekkingen Nederland-Tsjechoslowakije. | PV=kon | zn=tentoonstelling,bijdragen,comite,betrekkingen,Nederland-Tsjechoslowakije | lw=het | bn=kulturele | vn=Deze
 3F.364	Welke plaats in Frankrijk bezit een openbare school voor alpinisme? | PV=bezit | zn=plaats,Frankrijk,school,alpinisme | lw=een | bn=openbare | vn=Welke
