@@ -71,6 +71,16 @@ async function meet(page, pad) {
     await veld(page,'zicht').selectOption('korrel');
     await page.getByRole('img',{name:/Sterk uitvergrote chloroplast/}).waitFor();
   } else if (pad.endsWith('temperatuurregeling.html')) {
+    // Basislaag: situatie, vet en kleding, zonder watt.
+    await veld(page,'situatie').selectOption('koud');
+    await veld(page,'kleding').selectOption('geen');
+    await druk(page,'Eén minuut');
+    await wacht(page,'kippenvel');
+    await veld(page,'kleding').selectOption('winter');
+    assert.doesNotMatch(await caption(page),/ W\b/);
+    await veld(page,'niveau').selectOption('verdieping');
+    await veld(page,'kleding').selectOption('zomer');
+    await druk(page,'Opnieuw');
     await veld(page,'omgeving').fill('5');
     await druk(page,'Eén minuut');
     await wacht(page,'vernauwen');
@@ -139,6 +149,29 @@ async function oefenRoutes(page) {
   await page.locator('.path li.mastered').first().waitFor();
 }
 
+// Temperatuurregeling: drie onderdelen; in Warm en koud is het goede antwoord steeds index 0.
+async function oefenTemperatuur(page) {
+  await page.locator('select[name="hulp"]').selectOption('0');
+  await page.getByRole('button',{name:'Start',exact:true}).first().click();
+  await page.getByText('Warm en koud · vraag 1 van 10',{exact:true}).waitFor();
+  await optie(page,2).check();
+  await druk(page,'Controleer');
+  await page.locator('#feedback').getByText(/levensgevaarlijk/).waitFor();
+  await page.reload();
+  await page.locator('#feedback').getByText('Nog niet goed.').waitFor();
+  for (let i = 0; i < 10; i++) {
+    await optie(page,0).check();
+    await druk(page,'Controleer');
+    await page.getByText('Goed!',{exact:true}).waitFor();
+    await druk(page,i === 9 ? 'Bekijk je resultaat' : 'Volgende vraag →');
+  }
+  await page.getByText('9 van 10 in één keer goed.',{exact:true}).waitFor();
+  await druk(page,'Volgend onderdeel →');
+  await page.getByText('De regelkring · vraag 1 van 8',{exact:true}).waitFor();
+  await druk(page,'Stoppen');
+  await page.locator('.path li.mastered').first().waitFor();
+}
+
 async function passen(page,breedte) {
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `Geen overloop bij ${breedte}px op ${page.url()}`);
 }
@@ -186,6 +219,7 @@ async function run() {
       if (process.env.BIOLAB_CAPTURES) await page.screenshot({path:`${process.env.BIOLAB_CAPTURES}/smal-${pad.split('/').at(-1)}.png`,fullPage:true});
       await tab(page,'Oefenen');
       if (pad.startsWith('fotosynthese/')) await oefenRoutes(page);
+      else if (pad.endsWith('temperatuurregeling.html')) await oefenTemperatuur(page);
       else {
       await druk(page,'Start');
       assert.equal(await page.locator('#proef-stadium svg').count(),0);

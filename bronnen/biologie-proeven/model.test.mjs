@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { osmoseStap, osmoseToestand, toniciteit, zwelgrens } from '../../site/biologie/osmose/model.mjs';
 import { belletjes, fotosynthese, lichtOpAfstand } from '../../site/biologie/fotosynthese/model.mjs';
-import { temperatuurStap, warmtebalans } from '../../site/biologie/ademhaling/temperatuur-model.mjs';
+import { temperatuurStap, warmtebalans, isolatieFactor } from '../../site/biologie/ademhaling/temperatuur-model.mjs';
 import { diffusie, ventilatie, verzadiging, zuurstofinhoud } from '../../site/biologie/ademhaling/vwo-model.mjs';
 
 const bijna = (a,b,tolerantie = 0.001) => assert.ok(Math.abs(a-b) < tolerantie, `${a} ≈ ${b}`);
@@ -81,6 +81,15 @@ test('warmteboekhouding en negatieve terugkoppeling bij kou en warmte', () => {
   assert.ok(warm.opslag < warmtebalans(37,droog).opslag);
   bijna(warm.opslag,warm.productie - warm.droog - warm.verdamping);
   bijna((temperatuurStap(37.4,droog) - 37.4)*245000/60,warm.opslag);
+});
+
+test('vet en kleding isoleren; gemiddeld vet met zomerkleding verandert niets', () => {
+  assert.equal(isolatieFactor(), 1);
+  const kou = { omgeving:5, inspanning:0, vocht:50 };
+  assert.equal(warmtebalans(37,kou).droog, warmtebalans(37,{...kou,vet:'gemiddeld',kleding:'zomer'}).droog);
+  assert.ok(warmtebalans(37,{...kou,kleding:'winter'}).droog < warmtebalans(37,kou).droog);
+  assert.ok(warmtebalans(37,{...kou,vet:'dik'}).droog < warmtebalans(37,{...kou,vet:'dun'}).droog);
+  assert.ok(warmtebalans(37,{...kou,kleding:'geen'}).opslag < warmtebalans(37,{...kou,kleding:'winter'}).opslag);
 });
 
 test('vocht remt verdamping en lucht boven kerntemperatuur levert droge warmte', () => {
