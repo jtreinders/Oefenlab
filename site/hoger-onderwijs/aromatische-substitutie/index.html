@@ -66,7 +66,7 @@
     <summary>Voor de docent: model en bronnen</summary>
     <p>Leerlijn en gegevens: McMurry, <i>Organic Chemistry</i> (OpenStax), H16. §16.1–16.3: bromering, chlorering, nitrering, sulfonering en Friedel-Crafts. Figuur 16.9: geen Friedel-Crafts bij een sterk elektronenzuigende groep. §16.4 en figuur 16.12: de drie groepen substituenten. Tabel 16.1: de verdeling ortho/meta/para bij nitrering (gemeten percentages). De snelheidsfactoren (–OH ongeveer 1000× sneller, –NO₂ meer dan 10⁷× langzamer bij nitrering) staan ook in §16.4.</p>
     <p>De animatie gebruikt skeletnotatie. Een ortho/para-sturende groep staat para ten opzichte van de aanval, een meta-sturende groep meta: zo zie je het product dat echt ontstaat (bij o/p-groepen ontstaat ook het ortho-product). Bij groepen met een vrij elektronenpaar (OH, OCH₃, NHCOCH₃, halogenen) toont de animatie de extra resonantievorm met C=Y⁺. De vorming van het elektrofiel staat als tekst, niet als aparte animatie.</p>
-    <p>Buiten dit lab: Friedel-Crafts op fenol, anisool en acetanilide (het lab geeft daar geen voorspelling), anilines (protonering), omleggingen bij alkylering (alleen genoemd), meervoudig gesubstitueerde aromaten, nucleofiele aromatische substitutie en benzyn. Bij de percentages: alleen stoffen uit tabel 16.1.</p>
+    <p>Buiten dit lab: Friedel-Crafts op fenol en acetanilide en de alkylering van anisool (het lab geeft daar geen voorspelling; de acylering van anisool tot 4-methoxyacetofenon wel), anilines (protonering), omleggingen bij alkylering (alleen genoemd), meervoudig gesubstitueerde aromaten, nucleofiele aromatische substitutie en benzyn. Bij de percentages: alleen stoffen uit tabel 16.1.</p>
     <p>Alle regels staan als test vast in <code>bronnen/tests/aromatische-substitutie.test.mjs</code>. De animatiemodule is dezelfde als in Additie aan alkenen en Reactiemechanismen. Het boek is alleen gebruikt als leerlijn en voor de tabelwaarden; er is geen tekst of figuur overgenomen.</p>
   </details>
 </div>
@@ -181,7 +181,7 @@ function renderUitleg(){
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${W===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W===WALK.length-1?'disabled':''}>Volgende →</button></div></section>
   <section class="card naslag"><h2>Overzicht substituenten</h2><div class="tabelvak"><table><thead><tr><th>groep</th><th>soort</th><th>o / m / p (%) bij nitrering</th></tr></thead><tbody>
     ${K.SUBSTRATEN.filter(s=>s.y).map(s=>`<tr><td>${esc(s.y)}</td><td>${esc(K.KLASSE_TEKST[s.klasse])}</td><td>${s.nitro?s.nitro.join(' / '):'–'}</td></tr>`).join('')}</tbody></table></div>
-    <p class="small">Percentages: tabel 16.1. Indeling: figuur 16.12.</p></section>`;
+    <p class="small">Percentages: tabel 16.1. Indeling: figuur 16.12. Bij methylbenzoaat staan (nog) geen percentages: die staan niet in tabel 16.1.</p></section>`;
   $('#wvor').onclick=()=>zetStap(W-1);$('#wvol').onclick=()=>zetStap(W+1);
   $('#left').querySelectorAll('[data-w]').forEach(x=>x.onclick=()=>zetStap(+x.dataset.w));
 }

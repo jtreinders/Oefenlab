@@ -24,7 +24,9 @@ export const SUBSTRATEN=[
   {id:'benzaldehyde',naam:'benzaldehyde',y:'CHO',yNaam:'formyl',klasse:'m-deact',vp:false,nitro:[19,72,9]},
   {id:'acetofenon',naam:'1-fenylethanon (acetofenon)',y:'COCH₃',yNaam:'acetyl',klasse:'m-deact',vp:false,nitro:[26,72,2]},
   {id:'benzoezuur',naam:'benzeencarbonzuur (benzoëzuur)',y:'CO₂H',yNaam:'carboxy',klasse:'m-deact',vp:false,nitro:[22,76,2]},
-  {id:'methylbenzoaat',naam:'methylbenzoaat',y:'CO₂CH₃',yNaam:'methoxycarbonyl',klasse:'m-deact',vp:false,nitro:[28,66,6]},
+  {id:'methylbenzoaat',naam:'methylbenzoaat',y:'CO₂CH₃',yNaam:'methoxycarbonyl',klasse:'m-deact',vp:false,nitro:null},
+  // nitro:null: de cijfers 28/66/6 staan in McMurry tabel 16.1 bij –CO₂CH₂CH₃ (ethylbenzoaat), niet bij
+  // methylbenzoaat. Tot JT dit heeft nagekeken: geen getallen, alleen 'vooral meta' (audit r3).
 ];
 SUBSTRATEN.forEach(s=>{if(s.y)s.cond=`C₆H₅${s.y}`;});
 export const substraat=id=>SUBSTRATEN.find(s=>s.id===id);
@@ -54,7 +56,9 @@ export function voorspel(sid,rid){
   if(r.fc&&s.klasse==='m-deact')return {s,r,reactie:false,
     reden:`Geen reactie. Friedel-Crafts lukt niet als de ring een sterk elektronenzuigende groep heeft (hier ${s.y}): de ring is te elektronenarm (figuur 16.9).`};
   // OH, OCH₃ en NHCOCH₃ binden met hun vrije elektronenpaar aan AlCl₃; daar zegt dit lab niets over
-  if(r.fc&&s.vp&&s.klasse==='op-act')return {s,r,reactie:null,
+  // Uitzondering: de acylering van anisool tot 4-methoxyacetofenon is een standaardvoorbeeld (Clayden).
+  const anisoolAcyl=sid==='anisool'&&rid==='acyl';
+  if(r.fc&&s.vp&&s.klasse==='op-act'&&!anisoolAcyl)return {s,r,reactie:null,
     reden:`Geen voorspelling in dit lab. ${s.y} heeft een vrij elektronenpaar dat zich aan AlCl₃ kan binden; dat maakt Friedel-Crafts hier lastig.`};
   const plek=!s.klasse?'overal gelijk (alle zes posities zijn gelijk)':s.klasse==='m-deact'?'meta':'ortho en para';
   const snelheid=!s.klasse?'—':s.klasse==='op-act'?'sneller dan benzeen':'langzamer dan benzeen';
@@ -63,6 +67,7 @@ export function voorspel(sid,rid){
   let extra='';
   if(rid==='alk')extra=' Let op: het product reageert sneller dan de uitgangsstof, dus er treedt vaak polyalkylering op. Bij langere alkylgroepen kan het carbokation omleggen.';
   if(rid==='acyl')extra=' Het product (een keton) is deactiverend: er komt maar één acylgroep op.';
+  if(anisoolAcyl)extra+=' Bij anisool ontstaat vooral het para-product, 4-methoxyacetofenon: de grote acylgroep komt moeilijk op ortho.';
   if(rid==='sulf')extra=' Sulfonering is omkeerbaar.';
   const tabel=rid==='nitr'&&s.nitro?{o:s.nitro[0],m:s.nitro[1],p:s.nitro[2]}:null;
   return {s,r,reactie:true,plek,snelheid,prod,naam,tabel,

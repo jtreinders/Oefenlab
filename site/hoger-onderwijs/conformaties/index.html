@@ -202,6 +202,9 @@ Beeld.prototype.molecuul=function(m,{sym=true,axKleur=false,markeer=null,voorAch
   return g;
 };
 Beeld.prototype.toon=function(m,opt){this.root.clear();this.klikbaar=[];this.root.add(this.molecuul(m,opt));const r=Math.max(...m.pos.map(p=>Math.hypot(...p)))+.7;this.half=[r,r];};
+/* Stoel: kijk loodrecht op de as C1–C4 en iets van boven. Dan staan C1 en C4 links en rechts,
+   de axiale bindingen verticaal en vallen groepen op C1 en C4 niet achter de ring weg (audit r3). */
+const STOEL_RICHTING=[0.25,1,0.35];
 Beeld.prototype.begin=function(direct,richting=[0.35,0.55,1],op=[0,1,0]){const d=new THREE.Vector3(...richting).normalize().multiplyScalar(this.afstand());this.naar(d,new THREE.Vector3(...op),direct);};
 // langs de binding b→c kijken: Newman in 3D
 Beeld.prototype.langsBinding=function(m,direct){
@@ -268,7 +271,7 @@ function teken(camera){
   const m=molecuulNu();
   if(newman){svg.setAttribute('viewBox','-180 -200 360 395');svg.innerHTML=tekenNewman(K.keten(S.keten),S.phi);}
   else{beeld.toon(m,{sym:S.sym,axKleur:S.modus==='ring'&&S.axKleur,voorAchter:S.modus==='keten'});
-    if(camera==='begin')S.modus==='keten'?beeld.begin(true,[1,.35,.4]):beeld.begin(true,[1,0.32,0.3],[0,0,1]);
+    if(camera==='begin')S.modus==='keten'?beeld.begin(true,[1,.35,.4]):beeld.begin(true,STOEL_RICHTING,[0,0,1]);
     if(camera==='langs')beeld.langsBinding(m,false);}
   $('#tip').textContent=newman?'Voorste C in het midden; de cirkel is het achterste C-atoom.':'Sleep om te draaien. Knijp of scroll om te zoomen.';
   legenda(m);bijschrift();
@@ -429,7 +432,7 @@ function nieuweVraag(){if(!(R.gezien instanceof Set))R.gezien=new Set();const v=
 function tekenOefen(camera){
   const svg=$('#newman');
   document.querySelectorAll('.vseg button').forEach(b=>{b.disabled=!!Q;b.setAttribute('aria-pressed',String(Q?b.dataset.w===(Q.v.soort==='keten'?'newman':'3d'):b.dataset.w==='3d'));});
-  if(!Q){svg.style.display='none';beeld.r.domElement.style.display='block';beeld.toon(K.ringMolecuul(K.ring('cyclohexaan'),1),{axKleur:false});beeld.begin(true,[1,0.32,0.3],[0,0,1]);$('#caption').innerHTML='<div class="f">Kies een niveau</div>';$('#legenda').innerHTML='';$('#tip').textContent='';return;}
+  if(!Q){svg.style.display='none';beeld.r.domElement.style.display='block';beeld.toon(K.ringMolecuul(K.ring('cyclohexaan'),1),{axKleur:false});beeld.begin(true,STOEL_RICHTING,[0,0,1]);$('#caption').innerHTML='<div class="f">Kies een niveau</div>';$('#legenda').innerHTML='';$('#tip').textContent='';return;}
   const v=Q.v;
   if(v.soort==='keten'){beeld.r.domElement.style.display='none';svg.style.display='block';svg.setAttribute('viewBox','-180 -200 360 395');svg.innerHTML=tekenNewman(v.m,v.phi);
     $('#caption').innerHTML=`<div class="f">${esc(v.m.naam)} · ${v.m.binding}</div><div class="hand">${Q.klaar?standTekst(v.m,v.phi):'Newman-projectie langs '+v.m.binding+'.'}</div>`;$('#legenda').innerHTML='';$('#tip').textContent='Voorste C in het midden; de cirkel is het achterste C-atoom.';return;}
@@ -437,7 +440,7 @@ function tekenOefen(camera){
   const m=K.ringMolecuul(v.ring,v.s,Q.t||0);
   const mk=v.markeer?m.atomen.findIndex(a=>a.rol!=='ring'&&a.k===v.markeer.k&&a.kant===v.markeer.kant):null;
   beeld.toon(m,{axKleur:Q.klaar&&v.niveau!=='axiaal'?true:false,markeer:mk});
-  if(camera==='begin')beeld.begin(true,[1,0.32,0.3],[0,0,1]);
+  if(camera==='begin')beeld.begin(true,STOEL_RICHTING,[0,0,1]);
   const e=K.stoelEnergie(v.ring,v.s);
   $('#caption').innerHTML=`<div class="f">${esc(v.ring.naam)}</div><div class="hand">${v.markeer?'De gekleurde bol is de positie van de vraag.':Q.klaar?e.posities.map(p=>`${K.GROEP_TEKST[p.g]}: ${p.axiaal?'axiaal':'equatoriaal'}`).join(' · ')+' in deze stoel':'Draai de stoel om hem goed te bekijken.'}</div>`;
   legenda(m);$('#tip').textContent='Sleep om te draaien.';
@@ -484,7 +487,7 @@ function renderResultaat(){
 /* ---------- beeldknoppen en start ---------- */
 document.querySelectorAll('.vseg button').forEach(b=>b.onclick=()=>{if(TAB==='oefen'||S.modus!=='keten')return;S.weergave=b.dataset.w;teken('begin');});
 $('#cSym').onclick=()=>{S.sym=!S.sym;$('#cSym').setAttribute('aria-pressed',String(S.sym));teken();};
-$('#cBegin').onclick=()=>{if(TAB==='oefen'){tekenOefen('begin');return;}S.modus==='keten'?beeld.begin(false,[1,.35,.4]):beeld.begin(false,[1,0.32,0.3],[0,0,1]);};
+$('#cBegin').onclick=()=>{if(TAB==='oefen'){tekenOefen('begin');return;}S.modus==='keten'?beeld.begin(false,[1,.35,.4]):beeld.begin(false,STOEL_RICHTING,[0,0,1]);};
 if(!K.KETENS.some(k=>k.id===S.keten))S.keten='butaan';if(!K.RINGEN.some(r=>r.id===S.ring))S.ring='methyl';
 S.phi=K.hoek(K.keten(S.keten));
 render();teken('begin');
