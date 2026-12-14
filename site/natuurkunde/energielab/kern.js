@@ -47,7 +47,7 @@ export function komma(x,dec){
 }
 const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
 const sup=n=>String(n).split('').map(c=>SUP[c]).join('');
-export const euro=x=>'€ '+komma(Math.round(x*100)/100,2);
+export const euro=x=>'€ '+komma(Math.round(x*100+1e-6)/100,2);
 // Leest "1,5", "1.5", "3 600 000", "3,6e6", "3,6 × 10^6", "3,6·10⁶", "€ 2,40".
 export function leesGetal(t){
   let s=String(t).trim().replace(/€/g,'').replace(/\s+/g,'').replace(/−/g,'-');
@@ -60,6 +60,8 @@ export function leesGetal(t){
   return Number(s);
 }
 export const klopt=(gegeven,goed,rel=0.02)=>Number.isFinite(gegeven)&&Math.abs(gegeven-goed)<=Math.max(Math.abs(goed)*rel,1e-12);
+// Bedragen: ook goed als het op hele centen is afgerond (€ 0,0256 → € 0,03).
+export const kloptEuro=(gegeven,goed)=>klopt(gegeven,goed)||Number.isFinite(gegeven)&&gegeven>0&&Math.abs(gegeven-goed)<=0.005+1e-9;
 
 /* ---------- natuurkunde ---------- */
 export const NET=230;              // V, stopcontact
@@ -113,7 +115,7 @@ export const LEVELS=[
   {id:'elvermogen',titel:'Spanning, stroom en vermogen',ex:'P = U × I',desc:'Reken met het vermogen en de stroomsterkte. Past het op één groep?',min:'bb'},
   {id:'rendement',titel:'Rendement',ex:'η = nuttig : totaal × 100%',desc:'Welk deel van de energie is nuttig?',min:'bb'},
   {id:'extra',titel:'Windvermogen en spanning',ex:'P = ½ · ρ · A · v³',desc:'Windmolens en de spanning als energie per lading.',min:'hv'},
-  {id:'mix',titel:'Alles door elkaar',ex:'alles van dit lab',desc:'Vragen uit alle onderdelen van jouw niveau.',min:'bb'},
+  {id:'mix',titel:'Alles door elkaar',ex:'alle onderdelen',desc:'Vragen uit alle onderdelen van jouw niveau.',min:'bb'},
 ];
 export const levelsVoor=nv=>LEVELS.filter(l=>vanaf(nv,l.min)).map(l=>nv==='bb'?l:{...l,ex:l.ex.replace(/ × /g,' · ').replace(' : ',' / ')});
 
@@ -126,12 +128,12 @@ const tijd=u=>u>=1?`${komma(u)} uur`:`${komma(Math.round(u*60))} minuten`;
 /* 1. Energie omzetten */
 const OMZET=[
   {d:'een ledlamp',in:'elektrische energie',nut:'licht',verlies:'warmte'},
-  {d:'een waterkoker',in:'elektrische energie',nut:'warmte',verlies:'warmte die naar de lucht gaat'},
+  {d:'een waterkoker',in:'elektrische energie',nut:'warmte in het water',verlies:'warmte naar de omgeving'},
   {d:'een elektrische fiets',in:'elektrische energie',nut:'bewegingsenergie',verlies:'warmte'},
   {d:'een benzinemotor',in:'chemische energie',nut:'bewegingsenergie',verlies:'warmte'},
   {d:'een zonnepaneel',in:'stralingsenergie',nut:'elektrische energie',verlies:'warmte'},
   {d:'een windmolen',in:'bewegingsenergie van de wind',nut:'elektrische energie',verlies:'warmte'},
-  {d:'een telefoonlader',in:'elektrische energie',nut:'chemische energie',verlies:'warmte'},
+  {d:'een telefoon die je oplaadt',in:'elektrische energie',nut:'chemische energie in de accu',verlies:'warmte'},
   {d:'een gascentrale',in:'chemische energie',nut:'elektrische energie',verlies:'warmte'},
   {d:'een luidspreker',in:'elektrische energie',nut:'geluid',verlies:'warmte'},
 ];
@@ -139,12 +141,12 @@ const SOORTEN=['elektrische energie','chemische energie','bewegingsenergie','str
 function genOmzetting(r,nv){
   const o=kies(r,OMZET);
   const st=[keuze(r,`Welke energie gaat ${o.d} in?`,o.in,schud(r,SOORTEN.filter(s=>s!==o.in)).slice(0,2),{hint:'Waar werkt het apparaat op: stroom, brandstof, zonlicht of wind?',toon:{in:true}}),
-    keuze(r,'Welke energie is nuttig?',o.nut,schud(r,['warmte','licht','bewegingsenergie','elektrische energie','geluid','chemische energie'].filter(s=>s!==o.nut&&s!==o.in)).slice(0,2),
+    keuze(r,'Welke energie is nuttig?',o.nut,schud(r,['warmte','licht','bewegingsenergie','elektrische energie','geluid','chemische energie'].filter(s=>!o.nut.startsWith(s)&&s!==o.in)).slice(0,2),
       {hint:'Nuttig is de energie waarvoor je het apparaat gebruikt.',toon:{nut:true}})];
-  if(vanaf(nv,'kb'))st.push(keuze(r,'Waar gaat de rest van de energie heen?',o.verlies.startsWith('warmte')?'naar warmte':'naar '+o.verlies,['het verdwijnt','het wordt opgeslagen in het apparaat'],
+  if(vanaf(nv,'kb'))st.push(keuze(r,'Waar gaat de rest van de energie heen?',o.verlies==='warmte'?'naar warmte':o.verlies.startsWith('warmte')?'als '+o.verlies:'naar '+o.verlies,['het verdwijnt','het wordt opgeslagen in het apparaat'],
     {hint:'Energie gaat nooit verloren. Wat niet nuttig is, wordt meestal warmte.',toon:{verlies:true}}));
   return {tag:'omzetting',prompt:`Kijk naar ${o.d}.`,groot:'Welke energie gaat erin en eruit?',beeld:{scene:'stroom',stroom:{naam:o.d,in:o.in,nut:o.nut,verlies:o.verlies,eta:null},verberg:true},
-    stappen:st,samen:`${o.d}: ${o.in} → ${o.nut} + warmte`};
+    stappen:st,samen:`${o.d}: ${o.in} → ${o.nut} + ${o.verlies}`};
 }
 
 /* 2. Vermogen */
@@ -205,8 +207,10 @@ function genOmrekenen(r,nv){
 
 /* 5. Kosten */
 function genKosten(r,nv){
-  const a=kies(r,APPARATEN),prijs=kies(r,[0.25,0.3,0.35,0.4]);
+  let a=kies(r,APPARATEN);const prijs=kies(r,[0.25,0.3,0.35,0.4]);
   const jaar=vanaf(nv,'kb')&&r()<.45;
+  // geen bedrag van minder dan een cent: kleine apparaten alleen per jaar
+  if(!jaar&&a.P<60)a=kies(r,APPARATEN.filter(x=>x.P>=60));
   const uren=kies(r,[1,2,3,4,5,8]),E=kwh(a.P,uren),dagen=jaar?365:1,K=E*dagen*prijs;
   const st=[getal(`Hoeveel kWh gebruikt de ${a.naam} ${jaar?'per dag':'in die tijd'}?`,E,'kWh',{hint:`E = ${komma(a.P/1000)} kW${maal(nv)}${komma(uren)} h`})];
   if(jaar)st.push(getal('Hoeveel kWh is dat per jaar (365 dagen)?',E*365,'kWh',{hint:'Vermenigvuldig met 365.',toon:{meter:true}}));
