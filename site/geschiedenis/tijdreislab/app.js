@@ -1,7 +1,7 @@
 import {mount,$,option,field,controls,button,head} from '../lab.js';
 import {map,palette,point,text,path,routeLine,legendDot,clipToLand,projection} from '../kaart.js';
 import {snapshots,views,visiblePlaces} from './atlas.js';
-import {laagVoor,zichtbaar,tekenWater,tekenRivieren,historischeKust,kaartbronnen} from './ondergrond.js';
+import {laagVoor,zichtbaar,tekenWater,tekenRivieren,tekenRelief,opReliefGeladen,routeInBeeld,historischeKust,kaartbronnen} from './ondergrond.js';
 import {camera,koppel} from './zoom.js';
 import {levels,lessons} from './oefenen.js';
 import {heeftOudeKaart,openOudeKaart} from './kaartvenster.js';
@@ -59,6 +59,7 @@ function paint(ctx,state,phase) {
   const bounds = cam.bounds();
   const laag = laagVoor(zichtbaar(ctx.canvas,bounds));
   const project = map(ctx,bounds,{land:laag.land});
+  tekenRelief(ctx,project,laag);
   if (theme === 'all' || theme === 'power') {
     ctx.save();
     clipToLand(ctx,project,laag.land);
@@ -75,7 +76,7 @@ function paint(ctx,state,phase) {
   }
   tekenWater(ctx,project,data.year,laag);
   tekenRivieren(ctx,project,laag);
-  if (theme === 'all' || theme === 'trade') routeLine(ctx,data.route.points.map(project),{phase});
+  const routeRand = theme === 'all' || theme === 'trade' ? tekenRoute(ctx,data.route,project,phase) : [];
   if (theme !== 'power') {
     const labels = [];
     for (const [name,lon,lat] of visiblePlaces(data,view)) {
@@ -91,9 +92,50 @@ function paint(ctx,state,phase) {
       text(ctx,name,x+(align==='left'?12:-12),y<36?y+26:y-10,{align,size:22});
     }
   }
+  routeRand.forEach(label => label());
   text(ctx,`${data.year}   ·   ${views[view].label}`,19,31,{size:25});
   text(ctx,'Schematische kaart',19,ctx.canvas.height-16,{size:20});
   zoomStand();
+}
+
+// Een route die buiten beeld loopt, wordt aan de rand afgeknipt. Waar hij het beeld verlaat staat een
+// kleine pijlpunt met "naar <bestemming>"; waar hij binnenkomt "van <begin>". Geeft de labels terug,
+// zodat die als laatste (boven de plaatsnamen) getekend kunnen worden.
+const routeKleur = '#17656b';
+function tekenRoute(ctx,route,project,phase) {
+  const {width,height} = ctx.canvas;
+  const {stukken,uit,in:binnen} = routeInBeeld(route.points.map(project),width,height,7);
+  const langste = stukken.reduce((best,stuk) => lengte(stuk) > lengte(best) ? stuk : best,stukken[0] ?? []);
+  for (const stuk of stukken) {
+    if (stuk === langste) routeLine(ctx,stuk,{phase,color:routeKleur});
+    else path(ctx,stuk,{color:routeKleur,width:4});
+  }
+  for (const {punt:[x,y],richting} of uit) {
+    ctx.save();
+    ctx.translate(x,y);
+    ctx.rotate(richting);
+    path(ctx,[[1,0],[-11,-7],[-11,7]],{color:'#fff',width:1.6,closed:true,fill:routeKleur});
+    ctx.restore();
+  }
+  const labels = [];
+  if (route.naar && uit.length) labels.push(() => randLabel(ctx,`naar ${route.naar}`,uit.at(-1).punt));
+  if (route.van && binnen.length) labels.push(() => randLabel(ctx,`van ${route.van}`,binnen[0].punt));
+  return labels;
+}
+const lengte = stuk => stuk.slice(1).reduce((som,[x,y],i) => som+Math.hypot(x-stuk[i][0],y-stuk[i][1]),0);
+function randLabel(ctx,label,[x,y]) {
+  const {width,height} = ctx.canvas;
+  const size = 19;
+  ctx.font = `700 ${size}px "Atkinson Hyperlegible", sans-serif`;
+  const breed = ctx.measureText(label).width;
+  const align = x > width/2 ? 'right' : 'left';
+  let tx = align === 'left' ? Math.max(x+14,12) : Math.min(x-14,width-12);
+  let ty = y < height/2 ? Math.max(y+28,58) : y-14;
+  // Niet over de titel (linksboven) of "Schematische kaart" (linksonder) heen.
+  const links = align === 'left' ? tx : tx-breed;
+  if (links < 330 && ty > height-46) ty = height-58;
+  if (links < 420 && ty < 58) ty = 62;
+  text(ctx,label,tx,ty,{size,color:routeKleur});
 }
 
 // Gedeeld bestuur (Maastricht 1648): arcering in de kleuren van beide machthebbers.
@@ -255,6 +297,9 @@ ${kaartbronnen}<ul>${Object.values(sources).map(source=>`<li>${sourceLink(source
 
 mount({
   restore,paint,caption,explore,sync,bind,lessons,levels,project,
-  attach(api) { zoomStand = koppel(api,cam); },
+  attach(api) {
+    zoomStand = koppel(api,cam);
+    opReliefGeladen(() => api.repaint());
+  },
   reference:'<section class="card"><h2>Zo vergelijk je kaarten</h2><ol class="onderzoekspad"><li>Kies hetzelfde gebied en dezelfde schaal.</li><li>Zoek de datum en lees de legenda.</li><li>Beschrijf de verandering en gebruik een bron om haar te verklaren.</li></ol></section>'
 });
