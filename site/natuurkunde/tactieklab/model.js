@@ -12,6 +12,8 @@ export const sports = {
   hockey: {length: 91.4, width: 55, formations: {
     'K-1-3-3-3': [1, 1, 3, 3, 3], 'K-3-1-3-3': [1, 3, 1, 3, 3], 'K-3-4-3': [1, 3, 4, 3], 'K-1-3-4-2': [1, 1, 3, 4, 2]
   }},
+  // Korfbal (IKF 2024): 40 × 20 m, twee vakken, palen op een zesde van de lengte. Alleen gebruikt door lo/korfbal.
+  korfbal: {length: 40, width: 20, formations: {'2 + 2 per vak': [2, 2, 2, 2]}},
   handbal: {length: 40, width: 20, formations: {
     '6-0 verdediging': [1, 6], '5-1 verdediging': [1, 5, 1], '3-2-1 verdediging': [1, 3, 2, 1]
   }}
