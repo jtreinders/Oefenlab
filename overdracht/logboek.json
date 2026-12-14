@@ -7763,5 +7763,27 @@
       "biologie/ademhaling/temperatuur.js",
       "natuurkunde/schaallab/werkvormen.js"
     ]
+  },
+  {
+    "id": "fix-techniek-20261214",
+    "publicatiedatum": null,
+    "titel": "Techniek: oefenen met het beeld bij zes labs",
+    "omschrijving": "Bij Auto: remmen, sturen en veren wijs je onderdelen aan in de doorsnede, voorspel je en reken je met het model; de wielen hebben nu band, velg en sensorwiel. Elektrische auto heeft een niveaukeuze en bij elke vraag het beeld. Kranen begint met instellen en voorspellen, met tussenstappen bij rekenen. Procestechniek heeft een operatorronde: zoek de storing. Sensoren heeft afwisselender rekenvragen. Robotica heeft voor vmbo een pak-en-plaatsmissie.",
+    "vak": "techniek",
+    "lab": null,
+    "onderdeel": "Techniek-labs",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/autotechnieklab/oefenmodel.js",
+      "techniek/elektrische-voertuigenlab/oefenbeeld.js",
+      "techniek/hijstechnieklab/content.js",
+      "techniek/procesindustrielab/oefenmodel.js",
+      "techniek/industriele-meettechniek/oefeningen.js",
+      "techniek/roboticalab/oefenvragen.js"
+    ]
   }
 ]
