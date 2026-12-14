@@ -3,11 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ventilatie, riool en isolatie</title>
+<title>Ventilatie, riool en isolatie · Installaties in huis</title>
 <link rel="canonical" href="https://jtreinders.nl/techniek/gebouwinstallatielab/index.html">
 <meta name="description" content="Onderzoek ventilatie, riolering en warmteverlies in een interactieve woningdoorsnede met meetproeven.">
 <link rel="stylesheet" href="../../gedeeld/oefenlab.css">
 <link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="stylesheet" href="../oefenen/oefenen.css">
 <link rel="stylesheet" href="stijl.css">
 <link rel="icon" href="data:,">
 <script src="../../gedeeld/onderwijsvisie.js" defer></script>
@@ -15,7 +16,7 @@
 <body data-vak="techniek">
 <div class="wrap">
   <header class="top">
-    <div><h1 class="logo">Ventilatie, riool en isolatie</h1><oefenlab-visie></oefenlab-visie></div>
+    <div><h1 class="logo">Installaties in huis <small>Ventilatie, riool en isolatie</small></h1><oefenlab-visie></oefenlab-visie></div>
     <nav class="tabs" role="tablist" aria-label="Werkvorm">
       <button type="button" role="tab" id="tab-oefenen" data-tab="oefenen" aria-controls="werkblad" aria-selected="false" tabindex="-1">Oefenen</button>
       <button type="button" role="tab" id="tab-vrij" data-tab="vrij" aria-controls="werkblad" aria-selected="true">Vrij proberen</button>
@@ -23,8 +24,9 @@
     </nav>
   </header>
   <p id="simulatie-startmelding" role="status">De simulatie wordt geladen. Laad de pagina opnieuw als dit bericht blijft staan.</p>
+  <nav class="installaties card" aria-label="Kies een installatie" id="modules"></nav>
   <main>
-    <div class="pick modulekeuze">
+    <div class="pick modulekeuze" hidden>
       <label for="module">Onderdeel in de woning</label>
       <div class="module-nav">
         <button id="vorige-module" class="btn sec" type="button" aria-label="Vorig onderdeel">←</button>
@@ -47,6 +49,7 @@
           <button type="button" class="chipbtn move" id="pauze" data-animatie-pauze aria-pressed="false">⏸ Pauzeren</button>
         </div>
         <div class="caption" id="bijschrift" aria-live="polite"></div>
+        <div id="oefenmeters" class="oefenmeters" aria-live="polite" hidden></div>
       </aside>
     </div>
     <details class="card docent uitklap">

@@ -6308,9 +6308,9 @@
     "publicatiebewijs": "Eerste SFTP-publicatie in run 49038797509 (712665fd4f58b642ae633a4ae39c734f20df65ee). Live hashes van 7ce52ccf3adcbfb956cfb97fc940c6160b65515e op jtreinders.nl en www.jtreinders.nl gecontroleerd.",
     "bewijsbestanden": [],
     "vak": "techniek",
-    "lab": "techniek/gebouwinstallatielab/",
-    "onderdeel": null,
-    "url": null,
+    "lab": null,
+    "onderdeel": "Ventilatie, riool en isolatie",
+    "url": "techniek/gebouwinstallatielab/",
     "prs": [
       1306,
       1343
@@ -6931,6 +6931,65 @@
     "bewijsbestanden": [
       "natuurkunde/tactieklab/opstellingen.js",
       "natuurkunde/tactieklab/kaarten.js"
+    ]
+  },
+  {
+    "id": "installaties-in-huis-samen",
+    "publicatiedatum": null,
+    "titel": "Installaties in huis: verwarming, ventilatie en isolatie samen",
+    "omschrijving": "Verwarming en warm water en Ventilatie, riool en isolatie zijn nu één onderdeel: Installaties in huis. Oefenen heeft per installatie een leerpad met minstens twaalf vragen bij de tekening: wijs onderdelen aan, voorspel wat er gebeurt, stel de installatie in, reken in stappen en zoek een storing. Oude links blijven werken.",
+    "vak": "techniek",
+    "lab": "techniek/installatietechnieklab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1479
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/installatietechnieklab/oefenmodel.js",
+      "techniek/gebouwinstallatielab/oefenmodel.js"
+    ]
+  },
+  {
+    "id": "zonnepanelen-oefenen-dakstand",
+    "publicatiedatum": null,
+    "titel": "Zonnepanelen: oefenen op het model en de stand van het dak",
+    "omschrijving": "Bij Zonnepanelen kies je nu de hellingshoek en de richting van het dak en zie je de jaaropbrengst. Oefenen werkt met een leerpad bij de proef: bij een fout krijg je eerst een hint en een tweede kans.",
+    "vak": "techniek",
+    "lab": "techniek/duurzame-energielab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1479
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/duurzame-energielab/oefenmodel.js",
+      "techniek/duurzame-energielab/model.js"
+    ]
+  },
+  {
+    "id": "stroomnet-oefenen-schema",
+    "publicatiedatum": null,
+    "titel": "Stroomnet en transformator: oefenen bij het schema",
+    "omschrijving": "In Oefenen blijft het schema nu staan. Je kijkt eerst naar de spoelen en voorspelt, daarna reken je in stappen. Draai je de verhouding om of vergeet je kV om te rekenen, dan zegt de feedback dat precies.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/elektriciteitsnetlab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1479
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/elektriciteitsnetlab/oefenmodel.js"
     ]
   }
 ]
