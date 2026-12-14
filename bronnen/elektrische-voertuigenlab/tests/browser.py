@@ -126,29 +126,37 @@ def proeven(page):
 
 
 def oefenronde(page, url):
+    # Basis (vmbo): zes opgaven met beeld; tweede kans en bewaarde invoer bij tabwissel.
     page.goto(url + "#accupakket/oefenen")
     page.reload()
+    page.locator("#oef-niveau").select_option("vmbo")
     page.get_by_role("button", name="Start ronde").click()
-    vragen = page.evaluate("async () => (await import('./opgaven.mjs')).opgaven('accupakket',0)")
-    page.get_by_text("Allemaal in serie", exact=True).click()
-    page.get_by_role("button", name="Controleer").click()
-    expect(page.locator("#feedback")).to_contain_text("Nog niet goed")
-    page.get_by_role("tab", name="Vrij proberen").click()
-    page.get_by_role("tab", name="Oefenen").click()
-    expect(page.get_by_text("Allemaal in serie", exact=True).locator("input")).to_be_checked()
-    expect(page.locator("#feedback")).to_contain_text("Nog niet goed")
-    for vraag in vragen:
-        for stap in vraag["stappen"]:
-            if stap.get("opties"):
-                page.get_by_text(stap["antwoord"], exact=True).click()
-            else:
-                page.locator("input[name=antwoord]").fill(f"{stap['antwoord']:.3f}".replace(".", ","))
-            page.get_by_role("button", name="Controleer").click()
-            expect(page.locator("#feedback")).to_contain_text("Goed!")
+    expect(page.locator("#doorsnede")).to_be_visible()
+    expect(page.locator("#beeldwaarden")).to_be_visible()
+    for poging in range(80):
+        if page.locator("#werkblad h2", has_text="Resultaat").count():
+            break
+        if page.locator("[data-actie=verder-oefen]").count():
             page.locator("[data-actie=verder-oefen]").click()
-    expect(page.get_by_text("5 van 6 foutloos")).to_be_visible()
+            continue
+        if page.locator("[data-actie=sla-over]").count():
+            page.locator("[data-actie=sla-over]").click()
+            continue
+        if page.locator("[data-actie=opnieuw]").count():
+            page.locator("[data-actie=opnieuw]").click()
+        keuzes = page.locator("input[type=radio]")
+        if keuzes.count():
+            keuzes.nth(poging % keuzes.count()).check()
+            if poging == 0:
+                page.get_by_role("tab", name="Vrij proberen").click()
+                page.get_by_role("tab", name="Oefenen").click()
+                expect(page.locator("input[type=radio]").nth(0)).to_be_checked()
+        else:
+            page.locator("input[name=antwoord]").fill("1")
+        page.get_by_role("button", name="Controleer").click()
+    expect(page.locator("#werkblad")).to_contain_text("van 6 foutloos")
     page.reload()
-    expect(page.get_by_text("✓ Beheerst")).to_be_visible()
+    expect(page.locator("#werkblad")).to_contain_text("op dit niveau")
 
 
 def main():

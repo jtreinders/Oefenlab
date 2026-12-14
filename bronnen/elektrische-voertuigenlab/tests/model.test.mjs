@@ -163,3 +163,27 @@ test('Elke uitlegstand levert een geldig meetmoment, bruikbare grafieken en zes 
     }
   }
 });
+
+test('Oefenen op het model: genoeg vragen per niveau, met een geldig beeld en eerlijke antwoorden', async () => {
+  const { modelopgaven } = await import('../../../site/techniek/elektrische-voertuigenlab/oefenbeeld.js');
+  const { bereken, moment } = await import('../../../site/techniek/elektrische-voertuigenlab/meten.js');
+  const { standaard } = await import('../../../site/techniek/elektrische-voertuigenlab/lessen.js');
+  for (const id of Object.keys(lessen)) {
+    for (const seed of [0.05, 0.5, 0.95]) {
+      const vragen = [...opgaven(id, Math.round(seed * 10)), ...modelopgaven(id, () => seed)];
+      assert.ok(vragen.filter(q => q.niveau === 'vmbo').length >= 6, `${id}: minstens zes vmbo-opgaven`);
+      for (const q of modelopgaven(id, () => seed)) {
+        const model = bereken(id, { ...standaard(id), ...q.beeld.instellingen });
+        const namen = moment(id, model, model.frames?.[Math.min(model.frames.length - 1, q.beeld.tijd)]).map(([k]) => k);
+        for (const d of q.beeld.dek) assert.ok(namen.includes(d), `${id}: afgedekte meetwaarde ${d} bestaat niet`);
+        for (const s of q.stappen) {
+          if (s.opties) {
+            assert.equal(new Set(s.opties).size, s.opties.length, `${id}: dubbele opties bij ${s.vraag}`);
+            assert.ok(s.opties.includes(s.antwoord));
+            assert.ok(!s.hint.includes(s.antwoord), `${id}: hint verklapt het antwoord bij ${s.vraag}`);
+          } else assert.ok(Number.isFinite(s.antwoord) && s.antwoord !== 0, `${id}: ${s.vraag}`);
+        }
+      }
+    }
+  }
+});
