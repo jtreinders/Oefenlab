@@ -7653,5 +7653,25 @@
       "proefjes/index.html",
       "img/elektromotorlab.jpg"
     ]
+  },
+  {
+    "id": "nt2-taalsteun-talen",
+    "publicatiedatum": null,
+    "titel": "NT2: uitleg in meer talen",
+    "omschrijving": "Bij Nederlands leren (NT2) kies je nu ook taalsteun in het Syrisch Arabisch, Oekraïens, Russisch, Engels of Spaans. Je keuze blijft bewaard.",
+    "vak": "nederlands",
+    "lab": "nederlands/taallabs/nt2/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1601
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/taallabs/nt2/index.html",
+      "nederlands/taallabs/nt2/app.js"
+    ]
   }
 ]
