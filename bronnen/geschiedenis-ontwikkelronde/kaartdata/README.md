@@ -42,6 +42,39 @@ python3 bouw.py --data /pad/naar/kaartbron --alleen grenzen
 Daarna: `node --test bronnen/geschiedenis-ontwikkelronde/model.test.mjs` (punt-in-polygoon, geen overlap,
 historische kust, detail en rivieren).
 
+## Reliëf (schaduw in de bergen)
+
+`relief.py` maakt drie beelden in `site/geschiedenis/`, één per detailniveau van de ondergrond. Elk beeld heeft precies
+het bereik van het bijbehorende landbestand. De app (`tijdreislab/ondergrond.js`, `tekenRelief`) tekent het beeld op het land,
+onder de gebiedskleuren, met `multiply`: wit verandert niets, alleen de schaduwkant kleurt mee. Het beeld laadt pas na de
+eerste tekening; laadt het niet, dan werkt de kaart gewoon zonder reliëf.
+
+| Bestand in `site/geschiedenis/` | Bereik | Grootte |
+|---|---|---|
+| `relief-lage-landen.webp` | −4,5…14,5° OL, 46,5…57,2° NB | 1140 × 642, ± 21 KB |
+| `relief-europa.webp` | −34…68° OL, 20…74° NB | 2040 × 1080, ± 73 KB |
+| `relief-wereld.webp` | hele wereld | 2160 × 1080, ± 38 KB |
+
+**Bron:** Natural Earth *Shaded Relief Basic*, `SR_LR` (1:10m, versie 2.0.0, 16200 × 8100, grijswaarden, WGS84),
+**publiek domein**, uit de GitHub-repository `nvkelso/natural-earth-raster` (commit `f04832c`, sha256 van `SR_LR.tif`:
+`a1eff0fa…bfce54711`). naturalearthdata.com zelf was vanuit de bouwomgeving niet bereikbaar.
+
+```sh
+mkdir reliefbron && cd reliefbron
+git clone --filter=blob:none --no-checkout --depth 1 https://github.com/nvkelso/natural-earth-raster repo
+cd repo && git checkout HEAD -- 10m_rasters/SR_LR      # ± 130 MB
+cd ../..   # terug naar deze map
+python3 relief.py --bron /pad/naar/reliefbron/repo/10m_rasters/SR_LR/SR_LR.tif           # schrijft de drie beelden (enkele seconden)
+python3 relief.py --bron /pad/naar/reliefbron/repo/10m_rasters/SR_LR/SR_LR.tif --check   # meldt verouderde beelden
+```
+
+Nodig: Python 3 met Pillow (met WebP) en numpy. Bewerking: de schaduw wordt op de volle resolutie van de bron berekend
+(alleen grijswaarden onder het vlakke niveau 206, kleine verschillen tot 8 weggelaten), daarna verkleind (Lanczos) en
+gekleurd als warm grijsbruin `#786854` met hoogstens 55 % dekking. WebP kwaliteit 80. De projectie van de app is een gewone
+lengte-breedteprojectie (zie `kaart.js`), net als de bron; een uitsnede is dus alleen knippen en verkleinen.
+`--check` vergelijkt de beeldinhoud (gemiddeld verschil onder 1 grijswaarde), niet de bytes: een andere libwebp-versie geeft
+andere bytes.
+
 ## Hoe de gebieden ontstaan
 
 - `handwerk.py` beschrijft per peiljaar een **vorm op het land**:

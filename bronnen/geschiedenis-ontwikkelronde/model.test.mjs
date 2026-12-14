@@ -207,6 +207,37 @@ test('Belangrijke grenzen volgen de echte rivier',() => {
   for (const punt of [[3.60,50.85],[4.10,51.03]]) assert.ok(afstand(punt,westFrancie)<0.02,`Schelde bij ${punt}`);
 });
 
+// ---------- Reliëf en routes aan de rand ----------
+const {routeInBeeld} = await import('../../site/geschiedenis/tijdreislab/ondergrond.mjs');
+const {projection} = await import('../../site/geschiedenis/kaart.mjs');
+const {existsSync} = await import('node:fs');
+
+test('Elke laag van de ondergrond heeft een lokaal reliëfbeeld',() => {
+  for (const laag of lagen) {
+    assert.match(laag.relief,/^relief-[a-z-]+\.webp$/);
+    assert.ok(existsSync(new URL(`../../site/geschiedenis/${laag.relief}`,import.meta.url)),laag.relief);
+  }
+});
+
+test('Een route die buiten beeld loopt, wordt afgeknipt met een uitgang naar de bestemming',() => {
+  const binnen=routeInBeeld([[10,10],[50,50]],100,100);
+  assert.ok(binnen.heel && binnen.uit.length===0 && binnen.in.length===0);
+  const weg=routeInBeeld([[50,50],[150,50]],100,100,5);
+  assert.deepEqual(weg.stukken,[[[50,50],[95,50]]]);
+  assert.deepEqual(weg.uit.map(({punt})=>punt),[[95,50]]);
+  const erin=routeInBeeld([[-50,50],[50,50]],100,100);
+  assert.deepEqual(erin.in.map(({punt})=>punt),[[0,50]]);
+  // VOC-route in de Lage Landen (1648): verlaat het beeld, dus pijlpunt en label 'naar Java'.
+  const voc=snapshots.find(({year})=>year===1648).route;
+  assert.equal(voc.naar,'Java');
+  const canvas={width:780,height:438};
+  const project=projection(canvas,views.lage.bounds);
+  const {stukken,uit}=routeInBeeld(voc.points.map(project),canvas.width,canvas.height,7);
+  assert.equal(uit.length,1);
+  assert.ok(stukken.flat().every(([x,y])=>x>=7&&x<=773&&y>=7&&y<=431));
+  for (const {route} of snapshots) assert.ok(route.van && route.naar,route.name);
+});
+
 /* ---------- Oefenmotor en oefenvragen (vervolgronde december 2026) ---------- */
 import {readNumber,judgeNumber,judgeOrder,scramble,hitTarget,buildRound,visibleSteps,adapt,insidePolygon} from '../../site/geschiedenis/lab.mjs';
 import * as tijd from '../../site/geschiedenis/tijdreislab/oefenen.mjs';

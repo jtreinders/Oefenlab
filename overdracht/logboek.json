@@ -7401,5 +7401,25 @@
       "geschiedenis/tijdreislab/kaartvenster.js",
       "geschiedenis/tijdreislab/oude-kaarten.js"
     ]
+  },
+  {
+    "id": "tijdreis-relief",
+    "publicatiedatum": null,
+    "titel": "Bergen zie je nu op de kaart",
+    "omschrijving": "De kaart in Grenzen door de tijd heeft een lichte schaduw in de bergen, zoals in een schoolatlas. Een route die buiten beeld loopt, krijgt een pijl en een label, zoals 'naar Java'.",
+    "vak": "geschiedenis",
+    "lab": "geschiedenis/tijdreislab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1551
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "geschiedenis/tijdreislab/ondergrond.js",
+      "geschiedenis/relief-europa.webp"
+    ]
   }
 ]
