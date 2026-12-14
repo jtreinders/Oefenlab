@@ -7491,5 +7491,26 @@
       "natuurkunde/krachten/beeld/kracht-boot-romp.webp",
       "natuurkunde/krachten/beeld/kracht-slee.webp"
     ]
+  },
+  {
+    "id": "taallabs-stemkeuze",
+    "publicatiedatum": null,
+    "titel": "Nieuwe stemmen bij NT2, Gesprekken en Uitspraak",
+    "omschrijving": "De Nederlandse voorbeeldzinnen klinken natuurlijker. Je kiest zelf een stem: Pim of Ronnie (Nederlands) of Nathalie (Vlaams).",
+    "vak": "nederlands",
+    "lab": "nederlands/taallabs/nt2/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1562
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/taallabs/nt2/index.html",
+      "nederlands/taallabs/gesprek/index.html",
+      "nederlands/taallabs/uitspraak/index.html"
+    ]
   }
 ]

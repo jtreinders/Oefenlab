@@ -21,8 +21,23 @@ export function schud(rij) {
   return kopie;
 }
 
+// Stemkeuze voor Nederlandse voorbeelden: drie Piper-stemmen (bronnen/taallabs/bouw-audio.mjs).
+// Welke voorbeelden een bestand per stem hebben, staat in audio/stemmen.mjs; de rest speelt de standaardaudio.
+export const STEMMEN = [['pim', 'Pim (Nederlands)'], ['ronnie', 'Ronnie (Nederlands)'], ['nathalie', 'Nathalie (Vlaams)']];
+const STEM_SLEUTEL = 'taallabs_stem';
+let gekozenStem = 'pim';
+try { const s = localStorage.getItem(STEM_SLEUTEL); if (STEMMEN.some(([id]) => id === s)) gekozenStem = s; } catch { /* zonder opslag: standaardstem */ }
+export const stem = () => gekozenStem;
+export function kiesStem(id) {
+  if (!STEMMEN.some(([s]) => s === id)) return;
+  gekozenStem = id;
+  try { localStorage.setItem(STEM_SLEUTEL, id); } catch { /* zonder opslag werkt het ook */ }
+}
+
 export function voorlezer(map) {
   const audio = new Audio();
+  let metStem = new Set();
+  import(new URL(`${map}/stemmen.mjs`, location.href).href).then(m => { metStem = m.metStem; }).catch(() => { /* geen stemmen: standaardaudio */ });
   const status = tekst => { $('#melding').textContent = tekst; };
   let verzoek = 0;
   function stop() {
@@ -34,7 +49,7 @@ export function voorlezer(map) {
   async function speel(id, tempo) {
     stop();
     const nr = verzoek;
-    audio.src = new URL(`${map}/${id}.mp3`, location.href).href;
+    audio.src = new URL(metStem.has(id) ? `${map}/${gekozenStem}/${id}.mp3` : `${map}/${id}.mp3`, location.href).href;
     audio.playbackRate = tempo;
     try {
       await audio.play();
@@ -82,6 +97,7 @@ export function lab(weergave) {
     const paneel = $('#werkblad');
     paneel.setAttribute('aria-labelledby', `tab-${tab}`);
     const inhoud = weergave.teken(context);
+    inhoud.instellingen = (inhoud.instellingen || '') + kieslijst('stem', 'Nederlandse stem', STEMMEN, gekozenStem);
     const instellingen = $('#instellingen');
     // Alleen vervangen als de opties wijzigen. Zo blijft de native select onder focus.
     if (instellingen.dataset.inhoud !== inhoud.instellingen) {
@@ -153,6 +169,13 @@ export function lab(weergave) {
     const id = e.target.id;
     stopUitleg();
     audio.stop();
+    if (id === 'stem') {
+      kiesStem(e.target.value);
+      context.meld(`Stem gekozen: ${STEMMEN.find(([s]) => s === e.target.value)?.[1] || ''}.`);
+      teken();
+      $('#stem')?.focus();
+      return;
+    }
     weergave.kies(id, e.target.value, context);
     teken();
     if (document.activeElement === document.body) $(`#${id}`)?.focus();
