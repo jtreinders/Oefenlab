@@ -1,11 +1,20 @@
 import { $, esc, lab, kieslijst, niveaus, knop, acties, info, feedback, audioPlus, norm, schud } from '../taal.js';
 import { lessen } from './lessen.js';
 import arabisch from './arabisch.js';
+import syrisch from './syrisch.js';
+import oekraiens from './oekraiens.js';
+import russisch from './russisch.js';
+import engels from './engels.js';
+import spaans from './spaans.js';
 
-const steuntalen = { ar: arabisch };
+const steuntalen = { ar: arabisch, 'ar-sy': syrisch, uk: oekraiens, ru: russisch, en: engels, es: spaans };
+// De gekozen taalsteun blijft bewaard op dit apparaat.
+const STEUN_SLEUTEL = 'taallabs_nt2_steun';
+let bewaardeSteun = 'ar';
+try { const t = localStorage.getItem(STEUN_SLEUTEL); if (t === '' || steuntalen[t]) bewaardeSteun = t; } catch { /* zonder opslag: Arabisch */ }
 const RONDE = 6;
 const s = {
-  niveau: 'pre-A1', les: 'alfabet', steun: 'ar',
+  niveau: 'pre-A1', les: 'alfabet', steun: bewaardeSteun,
   vrij: {}, bouw: {}, uitleg: {}, oefenen: {}, gezien: {}
 };
 const selecties = kaarten => kaarten.map((k, i) => [String(i), k.beeld && k.id.startsWith('alfabet-') ? `${k.beeld} · ${k.voorbeeld}` : k.voorbeeld]);
@@ -24,7 +33,7 @@ function markeerKlank(kaart) {
 const getLes = () => lessen.find(l => l.id === s.les);
 
 lab({
-  docent: `<p>De ERK-indeling is een didactische ordening. De Arabische steun is in Modern Standaardarabisch geschreven. Status: menselijke controle nodig. Een moedertaalspreker moet de vertalingen nog nakijken; leerlingen zien deze melding niet. De audio is lokaal beschikbare, synthetische Nederlandse spraak. De letter- en klanklessen zijn een eerste selectie. De opdrachten gebruiken alleen geredigeerde keuzemogelijkheden en zinsblokken.</p>
+  docent: `<p>De ERK-indeling is een didactische ordening. Taalsteun is er in Arabisch (Modern Standaardarabisch), Syrisch Arabisch (Levantijnse spreektaal in Arabisch schrift), Oekraïens, Russisch, Engels en Spaans. De keuze blijft bewaard op het apparaat. Status: menselijke controle nodig. Een moedertaalspreker moet de vertalingen nog nakijken; leerlingen zien deze melding niet. De audio is lokaal beschikbare, synthetische Nederlandse spraak. De letter- en klanklessen zijn een eerste selectie. De opdrachten gebruiken alleen geredigeerde keuzemogelijkheden en zinsblokken.</p>
   <ul><li><a href="https://www.coe.int/en/web/common-european-framework-reference-languages">Raad van Europa · ERK</a></li><li><a href="https://e-ans.ivdnt.org/">e-ANS · Nederlandse grammatica</a></li><li><a href="https://espeak-ng.github.io/espeak-ng/">eSpeak NG · voorbeeldspraak</a></li><li><a href="https://github.com/rhasspy/piper">Piper · Nederlandse stemmen Pim, Ronnie en Nathalie (open stemdata, CC0)</a></li></ul>`,
   kies(id, waarde) {
     if (id === 'niveau') {
@@ -32,7 +41,10 @@ lab({
       s.les = lessen.find(l => l.niveau === waarde).id;
     }
     if (id === 'les') s.les = waarde;
-    if (id === 'steun') s.steun = waarde;
+    if (id === 'steun') {
+      s.steun = waarde;
+      try { localStorage.setItem(STEUN_SLEUTEL, waarde); } catch { /* zonder opslag werkt het ook */ }
+    }
     if (id === 'kaart') s.vrij[s.les] = Number(waarde);
   },
   teken(ctx) {
