@@ -88,7 +88,18 @@ function vragenVoor(stap) {
   return uit.slice(0, 10).map(x => maakVraag(x.f, x.v));
 }
 let R = { oefen: null };
-function startOefen(id) { const st = STAPPEN.find(s => s.id === id); R.oefen = { stap: st, vragen: vragenVoor(id), i: 0, res: [] }; nieuweVraag(R.oefen); render(); $('#left .prompt')?.focus(); }
+function startOefen(id) { const st = STAPPEN.find(s => s.id === id); R.oefen = { stap: st, vragen: vragenVoor(id), i: 0, res: [] }; nieuweVraag(R.oefen); render(); toonVraag(); }
+// Telefoon: het fragment plakt bovenin (zie verhalen.css). Zet de gemarkeerde zin in beeld en de vraag net onder het fragment.
+function toonVraag() {
+  $('#left .prompt')?.focus({ preventScroll: true });
+  const st = $('#stage'), m = st?.querySelector('.zin.mark');
+  if (st) st.scrollTop = m ? Math.max(0, m.getBoundingClientRect().top - st.getBoundingClientRect().top + st.scrollTop - 40) : 0;
+  if (!matchMedia('(max-width:880px)').matches) return;
+  const l = $('#left'), v = document.querySelector('.viewer-card');
+  if (!l || !v) return;
+  const d = l.getBoundingClientRect().top - v.getBoundingClientRect().height - 8;
+  if (d < 0) window.scrollBy(0, d);
+}
 function nieuweVraag(r) { r.q = { poging: 0, hint: false, goed: null, fout: false, gekozen: null, fouteOpties: [], fout_keuzes: [], fb: null }; }
 function controleer(r, keuze) {
   const v = r.vragen[r.i], q = r.q;
@@ -110,7 +121,7 @@ function verder(r) {
     p.best = Math.max(p.best || 0, schoon); if (schoon >= r.stap.gehaald) p.gehaald = true; S.voortgang[r.stap.id] = p;
     r.klaar = true; render(); $('#left h2')?.focus(); return;
   }
-  nieuweVraag(r); render(); $('#left .prompt')?.focus();
+  nieuweVraag(r); render(); toonVraag();
 }
 function renderVraag(r) {
   const v = r.vragen[r.i], q = r.q, klaar = q.goed !== null;
@@ -223,6 +234,7 @@ function render() {
   document.querySelectorAll('nav.tabs button').forEach(b => { b.setAttribute('aria-selected', String(b.dataset.tab === S.tab)); b.tabIndex = b.dataset.tab === S.tab ? 0 : -1; });
   ({ oefen: renderOefen, vrij: renderVrij, uitleg: renderUitleg })[S.tab]();
   const r = R.oefen;
+  document.body.classList.toggle('vraag-actief', S.tab === 'oefen' && !!r && !r.klaar);
   $('#score').textContent = S.tab === 'oefen' && r && !r.klaar && r.res.length ? `${r.res.filter(x => x.schoon).length} van ${r.res.length} foutloos` : '';
   bewaar();
 }

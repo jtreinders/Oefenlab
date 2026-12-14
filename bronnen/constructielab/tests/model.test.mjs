@@ -90,3 +90,19 @@ test('vragen zijn intern consistent', () => {
     if (v.constructie) assert.ok(M.constructieVan(v.constructie).staven.length > 0);
   }
 });
+
+// Bronregel-controle (de schermcode heeft een DOM nodig): een nieuwe ronde begint zonder oude score.
+test('score wordt gewist bij een nieuwe ronde (ook na Stoppen)', async () => {
+  const {readFileSync} = await import('node:fs');
+  const src = readFileSync(new URL('../../../site/natuurkunde/constructielab/app.js', import.meta.url), 'utf8');
+  const start = src.match(/function startRonde\([^)]*\)\s*\{[^\n]*\}/);
+  assert.ok(start, 'startRonde gevonden');
+  assert.match(start[0], /\$\('#score'\)\.textContent\s*=\s*''/, 'startRonde wist #score');
+});
+
+test('trek of druk: tijdens de vraag zijn alle staven grijs', async () => {
+  const {readFileSync} = await import('node:fs');
+  const src = readFileSync(new URL('../../../site/natuurkunde/constructielab/app.js', import.meta.url), 'utf8');
+  assert.match(src, /const kleur = S\.vraagteken \? \(S\.markeer === n \? KL\.inkt : KL\.geen\) : KL\[soort\]/);
+  assert.match(src, /const dik = S\.vraagteken \? 5 :/, 'ook de dikte verklapt niets');
+});

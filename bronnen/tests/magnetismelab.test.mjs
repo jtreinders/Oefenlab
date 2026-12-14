@@ -1,5 +1,5 @@
 // Tests voor de kern van het Magnetismelab. Draai: node --test bronnen/tests/magnetismelab.test.mjs
-import test from 'node:test';import assert from 'node:assert/strict';
+import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';
 const K=await import('../../site/natuurkunde/magnetismelab/kern.js');
 function rng(seed){let s=seed>>>0;return()=>{s=(s*1664525+1013904223)>>>0;return s/2**32;};}
 
@@ -91,4 +91,33 @@ test('vragen: 3000 stuks, elke stap heeft één goed antwoord dat klopt',()=>{
 test('getallen lezen',()=>{
   assert.equal(K.leesGetal('11,5'),11.5);assert.equal(K.leesGetal('0.052'),0.052);assert.ok(Number.isNaN(K.leesGetal('twaalf')));
   const s={antwoord:0.052,tol:0.02};assert.ok(K.getalGoed(s,0.05));assert.ok(!K.getalGoed(s,0.1),'0,1 is te ruim voor 0,052');
+});
+
+test('primaire stroom Ip: een goed afgerond antwoord (2 decimalen) is goed',()=>{
+  // Alle presets en secundaire stromen uit vraagTrafo. Voorbeeld uit de audit: 230 V → 12 V, Is = 0,5 A geeft Ip = 0,026 A; 0,03 moet goed zijn.
+  const presets=[[230,1000,50],[230,1150,60],[230,460,24],[12,100,500],[230,2300,90],[10000,1000,23],[230,920,48],[6,200,1000]];
+  let gezien=0;
+  for(let seed=1;seed<4000;seed++){
+    const q=K.maakVraag(6,rng(seed));if(q.tag!=='ideale transformator')continue;
+    const s=q.stappen.at(-1);gezien++;
+    const r2=Math.round(s.antwoord*100)/100,r3=Math.round(s.antwoord*1000)/1000;
+    if(r2>0)assert.ok(K.getalGoed(s,K.leesGetal(K.komma(s.antwoord,2))),`${q.vraag}: ${K.komma(s.antwoord,2)} A moet goed zijn`);
+    assert.ok(K.getalGoed(s,r3),`${q.vraag}: ${r3} A moet goed zijn`);
+    assert.ok(!K.getalGoed(s,s.antwoord*10),`${q.vraag}: factor 10 ernaast mag niet goed zijn`);
+    if(s.antwoord<0.1)assert.ok(!K.getalGoed(s,s.antwoord+0.02),`${q.vraag}: 0,02 A ernaast mag niet goed zijn`);
+  }
+  assert.ok(gezien>20,`te weinig Ip-vragen getest (${gezien})`);
+  // Rechtstreeks: alle 40 combinaties van preset en Is.
+  for(const [Up,Np,Ns] of presets)for(const Is of [0.5,1,2,2.5,4]){
+    const Ip=Up*Ns/Np*Is/Up,s={antwoord:Ip,tol:0.02,afrond:2};
+    if(Math.round(Ip*100)>0)assert.ok(K.getalGoed(s,Math.round(Ip*100)/100),`Ip = ${Ip}: ${Math.round(Ip*100)/100} moet goed zijn`);
+  }
+  assert.ok(K.getalGoed({antwoord:0.026,tol:0.02,afrond:2},0.03));
+  assert.ok(K.getalGoed({antwoord:0.023,tol:0.02,afrond:2},0.02));
+  assert.ok(!K.getalGoed({antwoord:0.026,tol:0.02,afrond:2},0),'0 is geen afgerond antwoord');
+});
+
+test('transformator: het onderschrift verklapt de hoogste spanning niet vóór het antwoord',()=>{
+  const src=readFileSync(new URL('../../site/natuurkunde/magnetismelab/index.html',import.meta.url),'utf8');
+  assert.match(src,/if\(!M\.verbergUs\)s\+=tekst\(300,392,/,'de zin over meer/minder windingen staat alleen in beeld als Us niet verborgen is');
 });

@@ -468,7 +468,7 @@ window.ONDERDELEN = [
   },
   {
     vak: "natuurkunde", onderwerp: "quantum",
-    titel: "Spectrum van waterstof", schooltype: "havo/vwo", hogeronderwijs: true, bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Spectrum van waterstof", schooltype: "vwo", hogeronderwijs: true, bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
     soort: "Lab",
     tekst: "Laat het elektron in een waterstofatoom springen en zie welke spectraallijn ontstaat.", zoektekst: "Laat het elektron in een waterstofatoom springen en zie welke spectraallijn ontstaat. Reken met energieniveaus, fotonenergie, golflengte en frequentie. Met een niveau voor hbo/wo.",
     bestand: "natuurkunde/spectrumlab/",
@@ -1636,7 +1636,7 @@ window.ONDERDELEN = [
     titel: "Elektromotoren",
     schooltype: "geen", bouw: "geen", kwaliteitsstatus: "ontwikkeling",
     soort: "Lab",
-    tekst: "Hoe draait een elektromotor? Zie de krachten op de spoel, de commutator en het draaiveld.", zoektekst: "Hoe draait een elektromotor? Zie de krachten op de spoel, de commutator en het draaiveld. Met de rechterhandregel en het zoeken van storingen.",
+    tekst: "Verdieping, geen examenstof NaSk1. Hoe draait een elektromotor? Zie de krachten op de spoel.", zoektekst: "Hoe draait een elektromotor? Zie de krachten op de spoel, de commutator en het draaiveld. Met de rechterhandregel en het zoeken van storingen.",
     plaatje: "img/elektromotorlab.jpg",
     bestand: "techniek/elektromotorlab/"
   },

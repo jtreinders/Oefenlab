@@ -28,3 +28,8 @@
 .begrippen{border-collapse:collapse;font-size:.95rem;margin-top:8px}
 .begrippen th,.begrippen td{border-bottom:1px solid var(--line);padding:4px 8px;text-align:left;vertical-align:top}
 .path .jaar{display:inline-block;font-size:.8rem;font-weight:700;color:var(--vak);margin-left:6px}
+/* Telefoon: tijdens een vraag plakt het fragment bovenin en scrolt het zelf, zodat fragment en vraag samen in beeld staan. */
+@media (max-width:880px){
+  body.vraag-actief .stage.leesvak{height:auto;min-height:0;max-height:44vh;padding:10px 14px}
+  body.vraag-actief .leestitel{font-size:1.2rem;margin-bottom:6px}
+}
