@@ -7,19 +7,19 @@ import {sports} from '../natuurkunde/tactieklab/model.js';
 export const maat = sportId => ({L: sports[sportId].length, W: sports[sportId].width});
 
 // Spelers blijven in het veld; de bal mag er tot marge meter buiten (bal uit).
-export function opBord(sportId, p, isBal = false, marge = 3) {
-  const {L, W} = maat(sportId), m = isBal ? marge : 0;
+export function opBord(sportId, p, isBal = false, marge = 3, spelerMarge = 0) {
+  const {L, W} = maat(sportId), m = isBal ? marge : spelerMarge;
   return {x: Math.min(L + m, Math.max(-m, p.x)), y: Math.min(W + m, Math.max(-m, p.y))};
 }
 
-export function bordVoor(sportId, bord = {}, marge = 3) {
+export function bordVoor(sportId, bord = {}, marge = 3, spelerMarge = 0) {
   const {L, W} = maat(sportId);
   let actors = {};
   if (bord.opstelling) {
     actors = matchup(sportId, bord.opstelling, bord.B, {rotA: bord.rotA || 0, rotB: bord.rotB || 0}).actors;
     if (!bord.metBal) delete actors.bal;
   }
-  for (const [id, [x, y]] of Object.entries(bord.stand || {})) actors[id] = opBord(sportId, {x: x * L, y: y * W}, id === 'bal', marge);
+  for (const [id, [x, y]] of Object.entries(bord.stand || {})) actors[id] = opBord(sportId, {x: x * L, y: y * W}, id === 'bal', marge, spelerMarge);
   return actors;
 }
 

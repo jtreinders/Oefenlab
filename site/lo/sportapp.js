@@ -18,9 +18,10 @@ export function startSportApp(cfg) {
   const sport = sports[sportId];
   const {L, W} = maat(sportId);
   const marge = cfg.balMarge ?? 3;
+  const sMarge = cfg.spelerMarge ?? 0; // spelers mogen zo ver buiten het veld (bijvoorbeeld de opslaggever)
   const stap = cfg.stap ?? Math.max(.5, L / 50); // pijlknop: zoveel meter per klik
   const legenda = cfg.legenda || 'Blauw speelt naar rechts, oranje naar links.';
-  const bordVoor = bord => basisBord(sportId, bord, marge);
+  const bordVoor = bord => basisBord(sportId, bord, marge, sMarge);
   const kleur = team => team === 'A' ? 'blauw' : 'oranje';
   const spelerNaam = id => id === 'bal' ? 'de bal' : `${kleur(id[0])} ${id.slice(1)}`;
   const opslag = {
@@ -57,7 +58,7 @@ export function startSportApp(cfg) {
 
   // ---------- zoom en groot beeld ----------
   // Op een smal scherm zoomt het bord in op de spelers die ertoe doen; de knop Heel veld zet dat uit.
-  const smal = () => (field.view.clientWidth || 800) < 600 || document.body.classList.contains('sa-groot') && innerHeight < 500;
+  const smal = () => (field.view.clientWidth || 800) < 480 || document.body.classList.contains('sa-groot') && innerHeight < 500;
   function zoomVoor(punten, {altijd = false} = {}) {
     if (heelVeld || !punten.length || !(altijd || smal())) return null;
     const xs = punten.map(p => p.x), ys = punten.map(p => p.y);
@@ -232,7 +233,7 @@ export function startSportApp(cfg) {
   // ---------- Vrij proberen ----------
   const vrij = {tool: null, standen: {}, keuzes: {}, gekozen: 'bal', drag: null, zoom: null};
   const tool = () => tools[vrij.tool];
-  const vrijStand = () => vrij.standen[vrij.tool] ||= bordVoor({stand: tool().start});
+  const vrijStand = () => vrij.standen[vrij.tool] ||= tool().beginBord ? tool().beginBord() : bordVoor({stand: tool().start});
   const keuzeWaarde = c => vrij.keuzes[vrij.tool + '.' + c.id] ?? c.opties[0][0];
 
   function renderFree(focus) {
@@ -269,7 +270,7 @@ export function startSportApp(cfg) {
     sel.onchange = () => { vrij.gekozen = sel.value; paintFree(true); };
     root.querySelectorAll('[data-dx]').forEach(b => b.onclick = () => {
       const p = actors[vrij.gekozen];
-      actors[vrij.gekozen] = opBord(sportId, {x: p.x + +b.dataset.dx * stap, y: p.y + +b.dataset.dy * stap}, vrij.gekozen === 'bal', marge);
+      actors[vrij.gekozen] = opBord(sportId, {x: p.x + +b.dataset.dx * stap, y: p.y + +b.dataset.dy * stap}, vrij.gekozen === 'bal', marge, sMarge);
       paintFree(true);
     });
     $('#beginstand', root).onclick = () => { delete vrij.standen[vrij.tool]; vrij.zoom = null; renderFree('#beginstand'); };
@@ -456,7 +457,7 @@ export function startSportApp(cfg) {
     if (pk) pk.onchange = () => { if (pk.value !== '') kiesPlek(plekken[+pk.value][1]); };
     root.querySelectorAll('[data-dx]').forEach(b => b.onclick = () => {
       const p = round.actors[q.speler];
-      round.actors[q.speler] = opBord(sportId, {x: p.x + +b.dataset.dx * stap, y: p.y + +b.dataset.dy * stap});
+      round.actors[q.speler] = opBord(sportId, {x: p.x + +b.dataset.dx * stap, y: p.y + +b.dataset.dy * stap}, false, marge, sMarge);
       round.picked = true;
       clearBad();
       announceDrag();
@@ -579,11 +580,11 @@ export function startSportApp(cfg) {
   field.view.addEventListener('pointermove', event => {
     const p = naarVeld(event);
     if (tab === 'vrij' && vrij.drag?.pointer === event.pointerId) {
-      vrijStand()[vrij.gekozen] = opBord(sportId, {x: p.x - vrij.drag.dx, y: p.y - vrij.drag.dy}, vrij.gekozen === 'bal', marge);
+      vrijStand()[vrij.gekozen] = opBord(sportId, {x: p.x - vrij.drag.dx, y: p.y - vrij.drag.dy}, vrij.gekozen === 'bal', marge, sMarge);
       paintFree();
     }
     if (tab === 'oefen' && round?.drag?.pointer === event.pointerId) {
-      round.actors[round.q.speler] = opBord(sportId, {x: p.x - round.drag.dx, y: p.y - round.drag.dy});
+      round.actors[round.q.speler] = opBord(sportId, {x: p.x - round.drag.dx, y: p.y - round.drag.dy}, false, marge, sMarge);
       round.picked = true;
       paintPractice();
     }
