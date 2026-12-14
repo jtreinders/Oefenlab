@@ -7774,7 +7774,9 @@
     "onderdeel": "Techniek-labs",
     "url": null,
     "type": "verbeterd",
-    "prs": [],
+    "prs": [
+      1626
+    ],
     "status": "concept",
     "publicatiebewijs": null,
     "bewijsbestanden": [
