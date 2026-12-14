@@ -296,7 +296,8 @@ function qk() {
 function zetGrafiek(m) { GM = m; document.querySelectorAll('#gm button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.gm === m))); grafiek(); }
 document.querySelectorAll('#gm button').forEach(b => b.onclick = () => zetGrafiek(b.dataset.gm));
 function caption(f, t) { $('#caption').innerHTML = `<div class="f">${f}</div><div class="hand">${t}</div>`; }
-function kies(id, opt) { lab.start(id, opt); legenda(); }
+function neutraal(aan) { document.querySelector('.viewer-card').classList.toggle('neutraal', aan); $('#rekenkaart').hidden = !aan; }
+function kies(id, opt) { neutraal(false); lab.start(id, opt); legenda(); }
 $('#pauze').onclick = () => { const aan = !lab.gepauzeerd; lab.pauzeer(aan); $('#pauze').setAttribute('aria-pressed', String(aan)); $('#pauze').textContent = aan ? 'Verder' : 'Pauzeren'; };
 
 /* =====================================================================
@@ -313,7 +314,7 @@ function zetTab(t) {
 const bij = {
   vrij: () => { lab.toonGetallen = true; kies(V.id, {van: V.van}); },
   uitleg: () => { lab.toonGetallen = true; gaStap(Math.min(W, walk().length - 1)); },
-  oefen: () => { if (!Q) { lab.toonGetallen = true; kies('no2', {van: 'evenwicht'}); caption(lab.r.vgl, 'Kies een onderdeel van het leerpad.'); } },
+  oefen: () => { if (!Q) { lab.toonGetallen = true; kies('no2', {van: 'evenwicht'}); caption(lab.r.vgl, 'Kies een onderdeel van het leerpad.'); } else if (Q.neutraalBeeld) neutraal(true); },
 };
 function zetNiveau(n) {
   NIV = n; bewaar('instellingen', {...lees('instellingen', {}), niveau: n});
@@ -493,9 +494,9 @@ const LEVELS = [
   {id: 3, title: 'K uitrekenen', ex: 'concentraties invullen', desc: 'Reken K uit met de concentraties bij evenwicht.', soort: ['krekenen']},
   {id: 4, title: 'Concentratiebreuk', ex: 'Q < K → naar rechts', desc: 'Reken Q uit. Is het mengsel in evenwicht, en zo niet: welke kant reageert het op?', soort: ['q']},
   {id: 5, title: 'Omzettingstabel', ex: 'begin · omgezet · evenwicht', desc: 'Reken K uit met de beginhoeveelheden en één hoeveelheid bij evenwicht.', soort: ['tabel']},
-  {id: 6, title: 'Ks en Kv', ex: 'Ks = [Ba²⁺]·[SO₄²⁻]', desc: 'Reken met het oplosbaarheidsproduct en met de verdelingsconstante.', soort: ['ks', 'ks', 'kv']},
+  {id: 6, title: 'Ks en Kv', markering: 'vwo', ex: 'Ks = [Ba²⁺]·[SO₄²⁻]', desc: 'Reken met het oplosbaarheidsproduct en met de verdelingsconstante.', soort: ['ks', 'ks', 'kv']},
   {id: 7, title: 'Evenwichtsbeschouwing', ex: 'welke kant op?', desc: 'Er verandert iets. Welke kant verschuift het evenwicht op?', soort: ['verschuiving']},
-  {id: 8, title: 'Alles door elkaar', ex: 'havo/vwo', desc: 'Vragen van alle onderdelen hierboven.', soort: ['uitspraak', 'ligging', 'voorwaarde', 'krekenen', 'q', 'tabel', 'ks', 'kv', 'verschuiving', 'verschuiving']},
+  {id: 8, title: 'Alles door elkaar', markering: 'deels vwo', ex: 'havo/vwo', desc: 'Vragen van alle onderdelen hierboven.', soort: ['uitspraak', 'ligging', 'voorwaarde', 'krekenen', 'q', 'tabel', 'ks', 'kv', 'verschuiving', 'verschuiving']},
   {id: 9, title: 'ΔG° en K', ex: 'ΔG° = −RT·ln K', desc: 'Reken van K naar ΔG° en terug.', soort: ['dg'], hbo: true},
   {id: 10, title: "Van 't Hoff", ex: 'K bij een andere temperatuur', desc: 'Reken K uit bij een andere temperatuur met ΔH°.', soort: ['vanthoff'], hbo: true},
   {id: 11, title: 'Alles door elkaar (hbo/wo)', ex: 'hbo/wo', desc: 'Vragen van alle onderdelen.', soort: ['voorwaarde', 'krekenen', 'q', 'tabel', 'ks', 'verschuiving', 'dg', 'vanthoff'], hbo: true},
@@ -510,9 +511,10 @@ function renderOefen() {
   const L = levels(), next = L.find(l => !PROG[l.id]?.mastered) || L.at(-1);
   $('#left').innerHTML = `<section class="card"><h2>Leerpad</h2>
     <p class="hand">Werk van boven naar beneden. Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder. Maak je een fout, dan krijg je weer meer hulp.</p>
+    <p class="small"><b>Examenstof?</b> Op havo is chemisch evenwicht alleen schoolexamen (geen centraal examen). Ks en Kv (onderdeel 6) zijn alleen vwo-stof.</p>
     <ol class="path">${L.map(l => { const p = PROG[l.id] || {}; return `${l.id === 9 ? '<li class="groep">Verder voor hbo/wo</li>' : ''}<li class="${p.mastered ? 'mastered' : ''} ${l === next ? 'next' : ''}">
       <span class="lvnum">${p.mastered ? '✓' : l.id}</span>
-      <div class="lvtxt"><strong>${l.title}</strong><span class="small">${l.desc}</span><span class="ex">${l.ex}</span></div>
+      <div class="lvtxt"><strong>${l.title}${l.markering ? ` <span class="tag">${l.markering}</span>` : ''}</strong><span class="small">${l.desc}</span><span class="ex">${l.ex}</span></div>
       <div class="lvact"><button type="button" class="btn sec" data-start="${l.id}">Start</button><span class="small">${p.mastered ? 'beheerst' : p.best ? `beste: ${p.best} van ${ROUND_LEN}` : 'nog niet gedaan'}</span></div></li>`; }).join('')}</ol>
     <p class="small">Je voortgang blijft bewaard in deze browser.</p></section>`;
   $('#left').querySelectorAll('[data-start]').forEach(b => b.onclick = () => startRonde(+b.dataset.start));
@@ -528,13 +530,16 @@ function nieuweVraag() {
   R.vorige = sleutelVraag(g);
   Q = bouwVraag(g); Q.g = g; Q.stap = 0; Q.fout = false;
   Q.stappen = Q.stappen.filter(s => s.toon === 'altijd' || (s.toon === 'medium' ? R.support !== 'none' : R.support === 'full'));
-  // het beeld: bij een verschuivingsvraag het juiste evenwicht, verder het NO₂-vat zonder getallen
+  // het beeld: bij een verschuivingsvraag het juiste evenwicht; bij een vraag over een reactie uit het vat (zonder eigen volume)
+  // dat vat zonder getallen; anders een neutraal beeld, zodat er nooit een vat staat dat niet bij de vraag hoort
   if (g.soort === 'verschuiving' && g.reactie) { lab.toonGetallen = true; kies(g.reactie, {van: 'evenwicht', V: g.reactie === 'fescn' ? 0.1 : undefined}); caption(g.vgl, 'Het evenwicht is ingesteld. Wat gebeurt er na de verandering?'); }
-  else {
+  else if (g.rx && M.REACTIES[g.rx.id] && g.V === undefined) {
     lab.toonGetallen = false;
-    const zelfde = g.rx && M.REACTIES[g.rx.id] ? g.rx.id : 'no2';   // reactie uit de databank die ook in het vat zit
-    if (lab.id !== zelfde) kies(zelfde, {van: 'evenwicht'});
+    if (lab.id !== g.rx.id || document.querySelector('.viewer-card.neutraal')) kies(g.rx.id, {van: 'evenwicht'});
     caption(lab.r.vgl, 'Het beeld geeft geen antwoord. Na je antwoord kun je verder kijken.');
+  } else {
+    lab.toonGetallen = false; neutraal(true); Q.neutraalBeeld = true;
+    caption(g.vgl || '', 'Bij deze vraag hoort geen deeltjesvat. Reken met de gegevens uit de vraag.');
   }
   render();
 }
@@ -673,7 +678,7 @@ function renderVraag() {
     html += `<section class="card step ${af ? 'done' : ''}"><h3><span class="num">${nr}</span>${s.titel}</h3>${af ? '' : hint(s.hint)}`;
     if (s.soort === 'keuze') html += `<div class="choices">${s.opties.map((o, k) => `<button type="button" class="choice ${af && k === s.goed ? 'ok' : ''} ${(s.fouteKeuzes || []).includes(k) ? 'no' : ''}" data-s="${i}" data-k="${k}" ${af || (s.fouteKeuzes || []).includes(k) ? 'disabled' : ''}>${o}</button>`).join('')}</div>`;
     else html += `<form class="inrow" data-f="${i}"><label class="small" for="in${i}" style="width:100%">${s.eenheid ? `Antwoord (${s.eenheid})` : 'Antwoord'}</label><input id="in${i}" inputmode="decimal" autocomplete="off" ${af ? `disabled value="${esc(s.ingevuld || '')}"` : ''}><button class="btn" ${af ? 'disabled' : ''}>Controleer</button></form>`;
-    html += `<div class="fb ${af ? 'good' : ''}" id="fb${i}" aria-live="polite">${af ? `<b>Goed!</b> ${s.goedTekst || ''}` : ''}</div>`;
+    html += `<div class="fb ${af ? (s.toonFout ? 'bad' : 'good') : ''}" id="fb${i}" aria-live="polite">${af ? (s.toonFout ? `<b>Het goede antwoord:</b> ${s.antwoord || fmt(s.juist, 3)}. Kijk hoe je daarop komt en ga verder.` : `<b>Goed!</b> ${s.goedTekst || ''}`) : ''}</div>`;
     if (i === Q.stappen.length - 1) html += `<div id="nextwrap"></div>`;
     html += `</section>`;
   });
@@ -688,7 +693,12 @@ function renderVraag() {
   $('#left').querySelectorAll('form[data-f]').forEach(f => f.addEventListener('submit', e => {
     e.preventDefault(); const i = +f.dataset.f, s = Q.stappen[i], inp = $('#in' + i), fb = $('#fb' + i), v = M.leesGetal(inp.value);
     if (!Number.isFinite(v)) { fb.className = 'fb hint'; fb.textContent = 'Vul een getal in. Je mag ook 1,7e-5 of 1,7 × 10^-5 typen.'; return; }
-    if (!M.isGoed(v, s.juist, s.marge)) { Q.fout = true; fb.className = 'fb bad'; fb.innerHTML = `<b>Niet goed.</b> ${s.fout ? s.fout(v) : ''} Probeer het nog eens.`; return; }
+    if (!M.isGoed(v, s.juist, s.marge)) {
+      Q.fout = true; s.pogingen = (s.pogingen || 0) + 1;
+      // na 3 fouten het goede antwoord laten zien, zoals in de referentielabs (analyse/app.js)
+      if (s.pogingen >= 3) { s.toonFout = true; s.ingevuld = inp.value; stapGoed(i); return; }
+      fb.className = 'fb bad'; fb.innerHTML = `<b>Niet goed.</b> ${s.fout ? s.fout(v) : ''} ${s.pogingen === 2 ? 'Nog één poging; daarna zie je het goede antwoord.' : 'Probeer het nog eens.'}`; return;
+    }
     s.ingevuld = inp.value; s.goedTekst = s.antwoord || ''; stapGoed(i);
   }));
   if (!klaar) { const eerste = $('#left').querySelector(`[data-s="${Q.stap}"]:not(:disabled)`) || $(`#in${Q.stap}`); if (Q.focus) eerste?.focus(); }

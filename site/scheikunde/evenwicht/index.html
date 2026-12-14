@@ -45,6 +45,9 @@
 .gwrap .seg{margin-bottom:4px}.gwrap .seg button{min-height:40px;font-size:.85rem;padding:.1em .8em}
 .formule{font-size:1.15rem;font-weight:700;text-align:center;padding:6px;background:var(--wash);border-radius:8px}
 @media (max-width:880px){body.vraag-actief .gwrap,body.vraag-actief .qk,body.vraag-actief .tempo{display:none}body.vraag-actief .stage canvas{height:100%;width:auto;margin:0 auto}}
+/* neutraal beeld bij een vraag zonder bijpassend vat */
+.rekenkaart{display:grid;place-items:center;text-align:center;min-height:180px;padding:20px;color:var(--muted);font-size:1.1rem}.rekenkaart[hidden]{display:none}.rekenkaart b{display:block;font-size:3.4rem;line-height:1;color:var(--line)}
+.viewer-card.neutraal #vat,.viewer-card.neutraal .vbar,.viewer-card.neutraal #legenda,.viewer-card.neutraal .gwrap,.viewer-card.neutraal .qk{display:none}
 </style>
 <script src="../../gedeeld/onderwijsvisie.js" defer></script>
 </head>
@@ -66,7 +69,7 @@
   <div class="layout">
     <main class="left" id="left"></main>
     <aside class="viewer-card" aria-label="Deeltjes in het vat, grafiek en concentratiebreuk">
-      <div class="stage" id="stage"><canvas id="vat" role="img" aria-label="Bewegende deeltjes in een gesloten vat"></canvas></div>
+      <div class="stage" id="stage"><canvas id="vat" role="img" aria-label="Bewegende deeltjes in een gesloten vat"></canvas><div class="rekenkaart" id="rekenkaart" hidden><b aria-hidden="true">?</b>Bij deze vraag hoort geen deeltjesvat.<br>Reken op je werkblad. Alle gegevens staan in de vraag.</div></div>
       <div class="vbar">
         <span class="toestand" id="toestand"></span>
         <span class="grow"></span>

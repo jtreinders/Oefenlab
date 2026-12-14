@@ -244,11 +244,11 @@ const LEVELS = [
   {id: 1, title: 'Exotherm of endotherm?', ex: 'ΔE < 0 of ΔE > 0', desc: 'Komt er energie vrij, of is er energie nodig?', soort: ['exoendo']},
   {id: 2, title: 'Energiediagram', ex: 'Eₐ, ΔE, geactiveerde toestand', desc: 'Lees een energiediagram af.', soort: ['diagram']},
   {id: 3, title: 'Reactiewarmte berekenen', ex: 'ΔE = ΣEf(prod) − ΣEf(begin)', desc: 'Reken de reactiewarmte uit met vormingswarmten.', soort: ['reactiewarmte']},
-  {id: 4, title: 'Vormingswarmte terugrekenen', ex: 'uit de verbrandingswarmte', desc: 'Reken de vormingswarmte van een brandstof uit.', soort: ['vorming']},
+  {id: 4, title: 'Vormingswarmte terugrekenen', markering: 'vwo', ex: 'uit de verbrandingswarmte', desc: 'Reken de vormingswarmte van een brandstof uit.', soort: ['vorming']},
   {id: 5, title: 'Specifieke CO₂-emissie', ex: 'g CO₂ per MJ', desc: 'Hoeveel CO₂ komt er vrij per MJ energie?', soort: ['co2']},
   {id: 6, title: 'Calorimeter', ex: 'Q = c · m · ΔT', desc: 'Reken uit een temperatuurmeting de reactiewarmte uit.', soort: ['calorimeter']},
   {id: 7, title: 'Rendement', ex: 'η = nuttig / theoretisch', desc: 'Reken met het rendement van een energieomzetting.', soort: ['rendement']},
-  {id: 8, title: 'Alles door elkaar', ex: 'havo/vwo', desc: 'Vragen van alle onderdelen hierboven.', soort: ['exoendo', 'diagram', 'reactiewarmte', 'vorming', 'co2', 'calorimeter', 'rendement']},
+  {id: 8, title: 'Alles door elkaar', markering: 'deels vwo', ex: 'havo/vwo', desc: 'Vragen van alle onderdelen hierboven.', soort: ['exoendo', 'diagram', 'reactiewarmte', 'vorming', 'co2', 'calorimeter', 'rendement']},
   {id: 9, title: 'Wet van Hess met deelreacties', ex: 'reacties optellen en omdraaien', desc: 'Combineer reacties met bekende ΔH° tot de gevraagde reactie.', soort: ['hess'], hbo: true},
   {id: 10, title: 'ΔG° = ΔH° − TΔS°', ex: 'verloopt het vanzelf?', desc: 'Reken ΔG° uit en beslis of de reactie vanzelf verloopt.', soort: ['gibbs'], hbo: true},
   {id: 11, title: 'Alles door elkaar (hbo/wo)', ex: 'hbo/wo', desc: 'Vragen van alle onderdelen.', soort: ['reactiewarmte', 'vorming', 'co2', 'calorimeter', 'rendement', 'hess', 'gibbs'], hbo: true},
@@ -264,9 +264,10 @@ function renderOefen() {
   const L = levels(), next = L.find(l => !PROG[l.id]?.mastered) || L.at(-1);
   $('#left').innerHTML = `<section class="card"><h2>Leerpad</h2>
     <p class="hand">Werk van boven naar beneden. Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder. Maak je een fout, dan krijg je weer meer hulp.</p>
+    <p class="small"><b>Examenstof?</b> Vormingswarmte terugrekenen (onderdeel 4) is alleen vwo-stof.</p>
     <ol class="path">${L.map(l => { const p = PROG[l.id] || {}; return `${l.id === 9 ? '<li class="groep">Verder voor hbo/wo</li>' : ''}<li class="${p.mastered ? 'mastered' : ''} ${l === next ? 'next' : ''}">
       <span class="lvnum">${p.mastered ? '✓' : l.id}</span>
-      <div class="lvtxt"><strong>${l.title}</strong><span class="small">${l.desc}</span><span class="ex">${l.ex}</span></div>
+      <div class="lvtxt"><strong>${l.title}${l.markering ? ` <span class="tag">${l.markering}</span>` : ''}</strong><span class="small">${l.desc}</span><span class="ex">${l.ex}</span></div>
       <div class="lvact"><button type="button" class="btn sec" data-start="${l.id}">Start</button><span class="small">${p.mastered ? 'beheerst' : p.best ? `beste: ${p.best} van ${ROUND_LEN}` : 'nog niet gedaan'}</span></div></li>`; }).join('')}</ol>
     <p class="small">Je voortgang blijft bewaard in deze browser.</p></section>`;
   $('#left').querySelectorAll('[data-start]').forEach(b => b.onclick = () => startRonde(+b.dataset.start));
@@ -388,7 +389,7 @@ function renderVraag() {
     html += `<section class="card step ${af ? 'done' : ''}"><h3><span class="num">${i + 1}</span>${s.titel}</h3>${af ? '' : hint(s.hint)}`;
     if (s.soort === 'keuze') html += `<div class="choices">${s.opties.map((o, k) => `<button type="button" class="choice ${af && k === s.goed ? 'ok' : ''} ${(s.fouteKeuzes || []).includes(k) ? 'no' : ''}" data-s="${i}" data-k="${k}" ${af || (s.fouteKeuzes || []).includes(k) ? 'disabled' : ''}>${o}</button>`).join('')}</div>`;
     else html += `<form class="inrow" data-f="${i}"><label class="small" for="in${i}" style="width:100%">${s.eenheid ? `Antwoord (${s.eenheid})` : 'Antwoord'}</label><input id="in${i}" inputmode="decimal" autocomplete="off" ${af ? `disabled value="${esc(s.ingevuld || '')}"` : ''}><button class="btn" ${af ? 'disabled' : ''}>Controleer</button></form>`;
-    html += `<div class="fb ${af ? 'good' : ''}" id="fb${i}" aria-live="polite">${af ? `<b>Goed!</b> ${s.goedTekst || ''}` : ''}</div>`;
+    html += `<div class="fb ${af ? (s.toonFout ? 'bad' : 'good') : ''}" id="fb${i}" aria-live="polite">${af ? (s.toonFout ? `<b>Het goede antwoord:</b> ${s.antwoord || M.fmt(s.juist, 3)}. Kijk hoe je daarop komt en ga verder.` : `<b>Goed!</b> ${s.goedTekst || ''}`) : ''}</div>`;
     if (i === Q.stappen.length - 1) html += `<div id="nextwrap"></div>`;
     html += `</section>`;
   });
@@ -403,7 +404,12 @@ function renderVraag() {
   $('#left').querySelectorAll('form[data-f]').forEach(f => f.addEventListener('submit', e => {
     e.preventDefault(); const i = +f.dataset.f, s = Q.stappen[i], inp = $('#in' + i), fb = $('#fb' + i), v = M.leesGetal(inp.value);
     if (!Number.isFinite(v)) { fb.className = 'fb hint'; fb.textContent = 'Vul een getal in. Je mag ook −8,90e5 of −8,90 × 10^5 typen.'; return; }
-    if (!M.isGoed(v, s.juist, s.marge)) { Q.fout = true; fb.className = 'fb bad'; fb.innerHTML = `<b>Niet goed.</b> ${s.fout ? s.fout(v) : ''} Probeer het nog eens.`; return; }
+    if (!M.isGoed(v, s.juist, s.marge)) {
+      Q.fout = true; s.pogingen = (s.pogingen || 0) + 1;
+      // na 3 fouten het goede antwoord laten zien, zoals in de referentielabs (analyse/app.js)
+      if (s.pogingen >= 3) { s.toonFout = true; s.ingevuld = inp.value; stapGoed(i); return; }
+      fb.className = 'fb bad'; fb.innerHTML = `<b>Niet goed.</b> ${s.fout ? s.fout(v) : ''} ${s.pogingen === 2 ? 'Nog één poging; daarna zie je het goede antwoord.' : 'Probeer het nog eens.'}`; return;
+    }
     s.ingevuld = inp.value; s.goedTekst = s.antwoord || ''; stapGoed(i);
   }));
   if (!klaar && Q.focus) ($('#left').querySelector(`[data-s="${Q.stap}"]:not(:disabled)`) || $(`#in${Q.stap}`))?.focus();
