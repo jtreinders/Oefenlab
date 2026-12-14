@@ -242,3 +242,12 @@
 11104012 werkwoord met voorzetsel (step in)
 611996 vertaling niet letterlijk
 6116218 typfout in de vertaling
+11760871 bijwoord op de plek van het werkwoord (will forever)
+7767809 hoofdletter ontbreekt (French fries)
+8738961 hoofdletter bij nationaliteit (italien)
+7204266 vreemde zin
+332664 hoofdletter fout (d'histoire)
+1785559 vertaling klopt niet (dich = jou, niet u)
+306607 vertaling krom
+9922226 vertaling klopt niet (change = omkleden)
+2285013 vertaling niet letterlijk (marcher = lopen)

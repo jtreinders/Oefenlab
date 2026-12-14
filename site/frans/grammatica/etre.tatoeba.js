@@ -11,7 +11,6 @@ export default {
     ["Nous [sommes] étudiants.||nous", "We zijn studenten.", 331125, "TRANG", 1111249],
     ["Nous [sommes] seules.||nous", "We zijn alleen.", 4775603, "sacredceltic", 7914831],
     ["Vous [êtes] utile.||vous", "U bent behulpzaam.", 8719026, "Micsmithel", 7798969],
-    ["Vous [êtes] Italien.||vous", "U bent Italiaans.", 8738961, "Micsmithel", 7906593],
     ["Elles [sont] petites.||ils", "Ze zijn klein.", 4729868, "sacredceltic", 9207986],
     ["Elles [sont] au jardin.||ils", "Zij zijn in de tuin.", 1366924, "sacredceltic", 632793]
   ],

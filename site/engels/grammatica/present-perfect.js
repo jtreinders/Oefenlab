@@ -11,7 +11,7 @@ export default {
     wat: 'De <b>present perfect</b> maak je met <b>have</b> of <b>has</b> en het <b>voltooid deelwoord</b>. Je gebruikt hem als iets gebeurd is, maar het moment er niet toe doet, of als het net klaar is.',
     tabel: [['I, you, we, they', '<b>have</b> finish<b>ed</b>'], ['he, she, it', '<b>has</b> finish<b>ed</b>'], ['see', '<b>seen</b>'], ['do', '<b>done</b>'], ['go', '<b>gone</b>'], ['eat', '<b>eaten</b>']],
     stappen: ['Zoek het onderwerp: <b>have</b> of <b>has</b>?', 'Regelmatig werkwoord: zet er <b>-ed</b> achter.', 'Onregelmatig werkwoord: gebruik de derde vorm.'],
-    letop: ['Signaalwoorden: <i lang="en">just, already, ever, never, yet</i>.', 'Noem je een moment in het verleden (<i lang="en">yesterday, last week</i>)? Dan gebruik je de past simple.', 'Kort mag ook: <i lang="en">I\'ve finished, she\'s gone</i>.'],
+    letop: ['Signaalwoorden: <i lang="en">just, already, ever, never, yet</i>.', 'Noem je een moment in het verleden (<i lang="en">yesterday, last week</i>)? Dan gebruik je de past simple.', 'Kort mag ook: <i lang="en">I\'ve finished, she\'s gone</i>. In de oefeningen typ je de lange vorm.'],
     voorbeelden: [
       { zin: 'I [have] [finished] my homework.', tekst: 'Bij <b>I</b>: <b>have</b>. <i>Finish</i> is regelmatig: <b>finished</b>.' },
       { zin: 'She [has] [seen] that film.', tekst: 'Bij <b>she</b>: <b>has</b>. <i>See</i> is onregelmatig: <b>seen</b>.' },

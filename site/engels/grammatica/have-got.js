@@ -9,7 +9,7 @@ export default {
     wat: '<i>Have got</i> betekent <b>hebben</b>. Je gebruikt het om te zeggen wat iemand heeft of bezit. Bij he, she en it wordt <i>have</i>: <b>has</b>.',
     tabel: [['I, you, we, they', '<b>have got</b>', 'I have got a bike.'], ['he, she, it', '<b>has got</b>', 'She has got a bike.'], ['vraag', '<b>Have</b> you <b>got</b> …?', '<b>Has</b> he <b>got</b> …?'], ['ontkenning', '<b>haven\'t got</b>', '<b>hasn\'t got</b>']],
     stappen: ['Zoek het onderwerp van de zin.', 'Is het he, she, it of één persoon of ding? Kies <b>has got</b>.', 'Anders kies je <b>have got</b>.'],
-    letop: ['In een vraag staat <i>have</i> of <i>has</i> vooraan: <i lang="en">Have you got a pen?</i>', '<i>Got</i> verandert nooit.', 'Kort mag ook: <i lang="en">I\'ve got, she\'s got</i>.'],
+    letop: ['In een vraag staat <i>have</i> of <i>has</i> vooraan: <i lang="en">Have you got a pen?</i>', '<i>Got</i> verandert nooit.', 'Kort mag ook: <i lang="en">I\'ve got, she\'s got</i>. In de oefeningen typ je de lange vorm.'],
     voorbeelden: [
       { zin: 'I [have] [got] two brothers.', tekst: 'Het onderwerp is <b>I</b>. Dus <b>have got</b>.' },
       { zin: 'My sister [has] [got] a cat.', tekst: '<i>My sister</i> is één persoon (she). Dus <b>has got</b>.' },
