@@ -1,5 +1,5 @@
 import { newLock, lockAction, lockAt, soil, dike, pipeGrowth, newPolder, polderAt } from './model.js';
-import { lockView, dikeView, polderView, treatmentView, treatmentPosition } from './beeld.js';
+import { lockView, dikeView, polderView, treatmentView, treatmentPosition, overviewView, delen } from './beeld.js';
 import { levels } from './vragen.js';
 export { levels };
 
@@ -20,11 +20,11 @@ function lockReady(p,s) {
 }
 
 const lock = {
-  id:'sluis',title:'Schutsluis · IJmuiden',
+  id:'sluis',title:'Schutsluis · van peil naar peil',
   intro:'Breng het schip van laag naar hoog of andersom. Bedien de deuren en de schuiven. Een tijdstap verandert het peil over 45 modelseconden.',
   research:'Voorspel wat een groter peilverschil doet met de schuttijd. Test daarna of je met dubbel debiet de vultijd kunt halveren.',
   recap:'Een schip vaart een kolk in. Na het sluiten van de deur verandert het kolkpeil door instroom of uitstroom. De deur aan de andere kant gaat pas open bij gelijk peil.',
-  limit:'Schematische kolk met vaste oppervlakte van 2.500 m². Debiet blijft constant tot de niveaus gelijk zijn. Zout, getij, scheepsverdringing en bewegende wateroppervlakken ontbreken.',
+  limit:'Schematische kolk met vaste oppervlakte van 2.500 m². Echte zeesluizen zijn vaak veel groter. Debiet blijft constant tot de niveaus gelijk zijn. Zout, getij, scheepsverdringing en bewegende wateroppervlakken ontbreken.',
   fields:[
     choice('direction','Vaarrichting','low',[['low','Laag → hoog'],['high','Hoog → laag']],true),
     range('lift','Verschil buitenpeilen',3,1,6,.5,'m',true),
@@ -35,7 +35,7 @@ const lock = {
     ['sail','Vaar schip'],['fill','Vul kolk'],['empty','Laat kolk leeglopen'],
   ],
   steps:[
-    ['Vaar naar de kolk','Bij de sluizen van IJmuiden gaan schepen tussen Noordzee en Noordzeekanaal. Welk buitenpeil hoger is, kan wisselen met het getij.'],
+    ['Vaar naar de kolk','Een schutsluis verbindt twee wateren met een verschillend peil. Bij een zeesluis kan wisselen welk peil hoger is, door eb en vloed.'],
     ['Sluit de deur','Na het invaren sluit de deur aan de lage kant. Het schip drijft in de kolk.'],
     ['Breng water in de kolk','Met beide deuren dicht stroomt water uit de hoge kant door een kanaal naar de kolk. Het schip stijgt met het water.'],
     ['Open bij gelijk peil','De schuif sluit bij gelijk peil. De deur aan de hoge kant kan open. Voor schutten naar laag loopt de kolk juist leeg.'],
@@ -134,7 +134,7 @@ const polder = {
 };
 
 const wastewater = {
-  id:'zuivering',title:'Afvalwaterzuivering · van riool naar effluent',
+  id:'zuivering',title:'Verdieping · afvalwaterzuivering',
   intro:'Volg afvalwater door vier zuiveringsstappen zoals bij een Nederlandse rioolwaterzuivering. De stapgrootte is één modeluur.',
   research:'Verdubbel het debiet en houd de vracht per liter gelijk. Wat gebeurt met de tijd voor beluchting? Onderzoek of extra lucht de uitstroom verbetert.',
   recap:'Een rooster houdt grof vuil tegen. Bij bezinking zakken deeltjes. In de beluchting breken micro-organismen organisch materiaal af. Na bezinking gaat een deel van het slib terug.',
@@ -161,4 +161,21 @@ const wastewater = {
   },
 };
 
-export const modules = [lock,levee,polder,wastewater];
+const overview = {
+  id:'overzicht',title:'Waarom loopt Nederland niet onder? · start hier',
+  intro:'Een groot deel van Nederland ligt onder zeeniveau. Bekijk de doorsnede van zee tot rivier. Kies een onderdeel om te zien wat het doet.',
+  research:'Zoek alle delen die onder de stippellijn van NAP liggen. Welke delen houden het water tegen? Welk deel brengt water omhoog?',
+  recap:'Duinen en dijken houden zee en rivier tegen. Gemalen pompen water uit de lage polders naar de hogere boezem. Daarna kan het naar rivier of zee.',
+  limit:'Schematische doorsnede. De hoogtes zijn voorbeelden; elke polder en dijk is anders. De breedte is niet op schaal.',
+  fields:[choice('deel','Bekijk een onderdeel','polder',Object.entries(delen).map(([id,[naam]])=>[id,naam]))],
+  steps:[
+    ['Nederland ligt laag','De stippellijn is NAP: de nullijn voor hoogtes in Nederland. De zee staat gemiddeld rond NAP. Veel polders liggen eronder.'],
+    ['Water tegenhouden','Aan de kust houden duinen de zee tegen. Langs rivieren liggen dijken. Bij hoog water staat de rivier hoger dan het land.'],
+    ['Water wegpompen','In een polder komt water bij door regen en kwel. Het stroomt niet vanzelf omhoog. Een gemaal pompt het naar de boezem.'],
+    ['Verder onderzoeken','Kies daarna Schutsluis, Dijk of Polder. Daar bedien je zelf een sluis, onderzoek je kwel en houd je het polderpeil op orde.'],
+  ],
+  init:()=>({}),view:overviewView,
+  example(_p,i){ return {focus:['polder','dijk','gemaal',''][i]}; },
+};
+
+export const modules = [overview,lock,levee,polder,wastewater];

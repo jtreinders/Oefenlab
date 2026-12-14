@@ -54,7 +54,7 @@ test('tsunami source, depth and two-zone travel time', () => {
   assert.ok(tsunamiAt({...withLift,shelf:40},0).arrival>a.arrival);
 });
 
-test('all lesson snapshots and six-item practice banks are complete', () => {
+test('all lesson snapshots and practice banks are complete', () => {
   for (const module of modules) {
     for (let i=0;i<module.steps.length;i++) {
       const params=Object.fromEntries(module.fields.map(f=>[f.id,f.value]));
@@ -63,8 +63,45 @@ test('all lesson snapshots and six-item practice banks are complete', () => {
       assert.ok(picture.caption && picture.metrics.length>=3);
     }
   }
+  const plekken = ['IJsland','Andes','Himalaya','San Andreas','Marianen'];
   for (const level of levels) {
-    assert.equal(level.questions().length,6);
-    for(const q of level.questions()) assert.equal(new Set(q.slice(1,4)).size,3);
+    const pool = level.vragen();
+    assert.ok(pool.length >= 10, level.title + ' heeft minstens tien vragen');
+    assert.equal(new Set(pool.map(q => q.id)).size, pool.length);
+    for (const q of pool) {
+      assert.ok(q.v && q.uitleg && q.hint, q.id);
+      if (q.soort === 'getal') {
+        assert.ok(Number.isFinite(q.antwoord), q.id);
+        for (const [fout] of q.fouten || []) assert.ok(Math.abs(fout - q.antwoord) > Math.abs(q.antwoord) * 0.05, q.id + ' fout ligt te dicht bij het goede antwoord');
+      } else if (q.soort === 'kaart') {
+        assert.ok(plekken.includes(q.goed), q.id);
+        for (const plek of plekken.filter(p => p !== q.goed)) assert.ok(q.fout[plek], q.id + ' feedback voor ' + plek);
+      } else {
+        assert.equal(new Set([q.goed, ...q.fout.map(([o]) => o)]).size, 3, q.id);
+        for (const [, feedback] of q.fout) assert.ok(feedback.length > 20, q.id);
+      }
+      if (q.beeld) {
+        const module = modules.find(m => m.id === q.beeld.module);
+        assert.ok(module, q.id + ' beeld');
+        const p = { ...Object.fromEntries(module.fields.map(f=>[f.id,f.value])), ...(q.beeld.p || {}) };
+        assert.doesNotMatch(module.view(p, { time: q.beeld.t || 0 }, String).svg, /NaN|undefined|Infinity/);
+      }
+    }
+  }
+});
+
+test('rekenvragen kloppen met het model', () => {
+  for (let i = 0; i < 30; i++) {
+    const pool = levels.at(-1).vragen();
+    const pyth = pool.find(q => q.id === 'r-pyth');
+    const { depth, station } = pyth.beeld.p;
+    close(quakeAt({ depth, station }, 0).distance, pyth.antwoord);
+    const sp = pool.find(q => q.id === 'r-sp');
+    const d = Number(sp.v.match(/ligt (\d+) km/)[1]);
+    close(d / waveSpeeds.s - d / waveSpeeds.p, sp.antwoord);
+    const nad = pool.find(q => q.id === 'r-nadering');
+    const { leftSpeed, rightSpeed } = nad.beeld.p;
+    const t = Number(nad.v.match(/in (\d+) miljoen/)[1]);
+    close(platesAt({ ...p, leftSpeed, rightSpeed, boundary:'close' }, t).normalDistance, nad.antwoord);
   }
 });

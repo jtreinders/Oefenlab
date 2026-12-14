@@ -1,5 +1,6 @@
 import { modules, levels } from './inhoud.js';
-import { mapContext } from './beeld.js';
+import { mapContext, drawMap, sites } from './beeld.js';
+import { maakOefenen } from '../oefenmotor.js';
 
 const $ = selector => document.querySelector(selector);
 const tabs = [...document.querySelectorAll('[data-tab]')];
@@ -7,15 +8,9 @@ const names = tabs.map(button => button.dataset.tab);
 const panel = $('#werkblad');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const fmt = (n, digits = 1) => n.toLocaleString('nl-NL', { maximumFractionDigits: digits });
-const key = document.title.toLowerCase() + '-voortgang';
 const states = new Map();
 const seen = new Map();
-let progress = {};
-try {
-  const saved = JSON.parse(localStorage.getItem(key));
-  if (saved && typeof saved === 'object' && !Array.isArray(saved)) progress = saved;
-} catch {}
-let mode, active, state, round, playing = false, auto = false;
+let mode, active, state, playing = false, auto = false;
 let frame = 0, previous = 0, accumulated = 0;
 let visible = true;
 
@@ -52,9 +47,10 @@ function render() {
   panel.setAttribute('aria-labelledby', 'tab-' + mode);
   $('#beeld').hidden = mode === 'oefen';
   $('#afspelen').hidden = mode !== 'vrij';
+  for (const id of ['#stage', '#meting', '#bijschrift', '#legenda']) $(id).hidden = false;
   if (mode === 'vrij') renderFree();
   if (mode === 'uitleg') renderLesson();
-  if (mode === 'oefen') renderExercise();
+  if (mode === 'oefen') oefenen.render();
   draw();
 }
 
@@ -232,13 +228,10 @@ function draw() {
   const p = mode === 'vrij' ? state.p : params(active);
   const sim = mode === 'vrij' ? state.sim : active.example(p, seen.get(active));
   const result = active.view(p, sim, fmt);
-  const picture = $('#doorsnede');
-  picture.innerHTML = result.svg;
+  showPicture(result);
   const caption = $('#bijschrift');
-  if (caption.textContent !== result.caption) {
-    picture.setAttribute('aria-label', result.caption);
-    caption.textContent = result.caption;
-  }
+  $('#doorsnede').setAttribute('aria-label', result.caption);
+  if (caption.textContent !== result.caption) caption.textContent = result.caption;
   const metrics = result.metrics.map(([label, value]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`).join('');
   if ($('#meting').innerHTML !== metrics) $('#meting').innerHTML = metrics;
   mapContext(p, mode, navigate, active, modules);
@@ -299,107 +292,52 @@ document.addEventListener('visibilitychange', () => {
 });
 new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; }).observe($('#beeld'));
 
-const support = ['Met hulp', 'Minder hulp', 'Zelfstandig'];
-const roundSize = 6;
-function shuffled(items) {
-  const copy = [...items];
-  for (let i = copy.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [copy[i], copy[j]] = [copy[j], copy[i]];
-  }
-  return copy;
+function showPicture(result) {
+  const picture = $('#doorsnede');
+  picture.innerHTML = result.svg;
+  picture.setAttribute('viewBox', `0 0 600 ${result.height || 316}`);
+  const legend = (result.legend || []).map(([color, label]) =>
+    `<li><span class="kleur" style="background:${color}" aria-hidden="true"></span>${label}</li>`).join('');
+  if ($('#legenda').innerHTML !== legend) $('#legenda').innerHTML = legend;
+  $('#legenda').hidden = !legend;
 }
 
-function renderExercise(focus = false) {
-  if (!round) {
-    panel.innerHTML = `<section class="card"><div class="kop"><h2 id="vraagkop" tabindex="-1">Leerpad</h2>
-      <details class="info"><summary aria-label="Hulp bij oefenen">?</summary><p>Een ronde telt zes vragen. Vijf vragen in één keer goed zonder gevraagde hint betekent beheerst.</p></details></div>
-      <p>Begin met de basis. Kies daarna een niveau om verder te oefenen. Na een reeks goede antwoorden krijg je minder hulp.</p>
-      <ol class="levels">${levels.map((level, i) => `<li><span class="lvnum">${i + 1}</span><div>
-      <strong>${level.title}</strong><p>${level.desc}</p><p>${progress[i] ? '✓ Beheerst' : 'Nog te beheersen'}</p></div>
-      <button type="button" class="btn ${i === levels.findIndex((_, n) => !progress[n]) ? '' : 'sec'}" data-level="${i}" aria-label="Start ${level.title}">Start</button></li>`).join('')}</ol></section>`;
-    panel.querySelectorAll('[data-level]').forEach(button => button.onclick = () => {
-      const level = Number(button.dataset.level);
-      const qs = shuffled(levels[level].questions()).slice(0, roundSize);
-      round = { level, qs, index: 0, results: [], assistance: level > 1 ? 1 : 0, streak: 0 };
-      initQuestion();
-      renderExercise(true);
-    });
-  } else if (round.index === round.qs.length) {
-    const score = round.results.filter(item => item.clean).length;
-    panel.innerHTML = `<section class="card"><h2 id="vraagkop" tabindex="-1">Je resultaat</h2>
-      <p class="fb ${score >= 5 ? 'good' : 'info'}"><strong>${score} van ${roundSize} foutloos.</strong>
-      ${score >= 5 ? 'Dit niveau is beheerst.' : 'Bekijk de vragen en probeer het niveau nog eens.'}</p>
-      <ol>${round.results.map(({ prompt, clean }) => `<li>${clean ? '✓' : '◇'} ${prompt}</li>`).join('')}</ol>
-      <button type="button" class="btn" id="stop">Terug naar het leerpad</button></section>`;
-  } else {
-    const { q, index, level } = round;
-    const [prompt, correct, , , explanation, hint] = round.qs[index];
-    panel.innerHTML = `<section class="card">
-      <div class="qhead"><strong>${levels[level].title} · Vraag ${index + 1} van ${roundSize}</strong>
-      <span class="sup">${['●●●', '●●○', '●○○'][round.assistance]} ${support[round.assistance]}</span>
-      <button class="btn sec" type="button" id="stop">Stoppen</button></div>
-      <h2 id="vraagkop" tabindex="-1">${prompt}</h2>
-      <form id="antwoord"><div class="card step"><h3><span class="num">1</span> Denk na</h3>
-      <p>${q.hint || round.assistance === 0 ? hint : 'Bepaal welke regel je nodig hebt.'}</p></div>
-      <div class="card step"><h3><span class="num">2</span> Kies je antwoord</h3>
-      <div role="group" aria-label="Antwoordkeuzes">${q.options.map((option, i) => `<label class="answer">
-        <input type="radio" name="keuze" value="${i}" ${q.choice === i ? 'checked' : ''} ${q.done ? 'disabled' : ''}> ${option}</label>`).join('')}</div>
-      <div class="antwoordknoppen">
-        <button class="btn" type="submit" ${q.done ? 'disabled' : ''}>Controleer</button>
-        ${!q.done && round.assistance === 1 && !q.hint ? '<button class="btn sec" type="button" id="hint">Hint</button>' : ''}
-        ${q.done ? `<button class="btn sec" type="button" id="next">${index === roundSize - 1 ? 'Bekijk je resultaat' : 'Volgende vraag →'}</button>` : ''}
-      </div><div class="fb ${q.status}" id="feedback" aria-live="polite" tabindex="-1">${q.feedback}</div></div></form></section>`;
-    const form = $('#antwoord');
-    form.onchange = event => { q.choice = Number(event.target.value); };
-    form.onsubmit = event => {
-      event.preventDefault();
-      if (q.done) return;
-      if (q.choice === null) {
-        q.status = 'info'; q.feedback = '<strong>Kies eerst een antwoord.</strong>';
-      } else if (q.options[q.choice] === correct) {
-        q.done = true;
-        q.status = 'good';
-        q.feedback = '<strong>Goed!</strong> ' + explanation;
-      } else {
-        q.clean = false;
-        q.hint = true;
-        q.status = 'bad';
-        q.feedback = '<strong>Niet goed.</strong> Lees stap 1 nog eens. Kies daarna een ander antwoord.';
-      }
-      renderExercise();
-      $('#feedback').focus();
-    };
-    if ($('#hint')) $('#hint').onclick = () => {
-      q.hint = true; q.clean = false;
-      q.status = 'hint'; q.feedback = '<strong>Hint.</strong> Bekijk stap 1.';
-      renderExercise();
-      $('#feedback').focus();
-    };
-    if ($('#next')) $('#next').onclick = () => {
-      round.results.push({ prompt, clean: q.clean });
-      round.streak = q.clean ? round.streak + 1 : 0;
-      if (!q.clean) round.assistance = Math.max(0, round.assistance - 1);
-      else if (round.assistance < 2 && round.streak >= round.assistance + 2) {
-        round.assistance += 1;
-        round.streak = 0;
-      }
-      round.index++;
-      if (round.index < round.qs.length) initQuestion();
-      else if (round.results.filter(item => item.clean).length >= 5) {
-        progress[round.level] = true;
-        try { localStorage.setItem(key, JSON.stringify(progress)); } catch {}
-      }
-      renderExercise(true);
-    };
+// Oefenen: het beeld toont het model bij de vraag, of de wereldkaart als je een plek moet kiezen.
+function questionPicture(vraag, kies, q) {
+  const beeld = $('#beeld');
+  if (!vraag || (!vraag.beeld && vraag.soort !== 'kaart')) { beeld.hidden = true; return; }
+  beeld.hidden = false;
+  $('#afspelen').hidden = true;
+  const panel = $('#kaartpaneel');
+  const map = vraag.soort === 'kaart';
+  panel.hidden = !map;
+  for (const id of ['#stage', '#meting', '#bijschrift', '#legenda']) $(id).hidden = map;
+  if (map) {
+    drawMap();
+    panel.dataset.mode = 'oefen-kaart';
+    $('#kaartstatus').textContent = 'Kies een plek op de kaart';
+    for (const button of panel.querySelectorAll('[data-site]')) {
+      const name = sites.find(([id]) => id === button.dataset.site)[3];
+      button.setAttribute('aria-pressed', String(q.keuze === name));
+      button.onclick = () => {
+        kies(name);
+        if (!q.klaar) panel.querySelectorAll('[data-site]').forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+      };
+    }
+    return;
   }
-  if ($('#stop')) $('#stop').onclick = () => { round = null; renderExercise(true); };
-  if (focus) $('#vraagkop')?.focus();
+  const module = modules.find(m => m.id === vraag.beeld.module);
+  const p = { ...params(module), ...(vraag.beeld.p || {}) };
+  const result = module.view(p, { time: vraag.beeld.t || 0 }, fmt);
+  showPicture(result);
+  const toon = Boolean(vraag.beeld.metingen);
+  $('#meting').hidden = !toon;
+  $('#meting').innerHTML = toon ? result.metrics.map(([label, value]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`).join('') : '';
+  $('#bijschrift').hidden = !toon;
+  $('#bijschrift').textContent = toon ? result.caption : '';
+  $('#doorsnede').setAttribute('aria-label', toon ? result.caption : 'Beeld bij de vraag: ' + (p.verbergNaam ? 'doorsnede van een plaatgrens met pijlen voor de bewegingsrichting.' : result.caption));
 }
 
-function initQuestion() {
-  round.q = { options: shuffled(round.qs[round.index].slice(1, 4)), choice: null, clean: true,
-    done: false, hint: false, status: '', feedback: '' };
-}
+const oefenen = maakOefenen({ panel, levels, sleutel: 'platentektoniek-oefenen-v2', toonBeeld: questionPicture });
 
 route();

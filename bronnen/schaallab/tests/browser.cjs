@@ -76,9 +76,22 @@ async function scenario(browser,{name,viewport,mobile}) {
     await page.click('#route-verder');
     assert.match(await page.locator('#route-naam').innerText(),/Aarde–Maan/);
     await page.click('#tab-oefenen');
-    await page.check('#antwoorden input[value="-1"]');
-    await page.click('#controleer');
+    // De vraag komt uit de bekende dingen; probeer de opties tot het goede antwoord.
+    const opties=await page.locator('#antwoorden input').count();
+    for (let i=0;i<opties;i++) {
+      await page.locator('#antwoorden input').nth(i).check();
+      await page.click('#controleer');
+      if (/Goed!/.test(await page.locator('#feedback').innerText())) break;
+      assert.match(await page.locator('#feedback').innerText(),/Nog niet goed\..*te (groot|klein)/);
+    }
     assert.match(await page.locator('#feedback').innerText(),/Goed!/);
+    await page.selectOption('#soort-opgave','aflezen');
+    assert.equal(await page.locator('#viewer').isHidden(),false);
+    await page.selectOption('#soort-opgave','schrijf');
+    assert.equal(await page.locator('#viewer').isHidden(),true);
+    await page.fill('#open-antwoord','abc');
+    await page.click('#controleer');
+    assert.match(await page.locator('#feedback').innerText(),/Typ eerst een getal/);
     await page.click('#tab-vrij');
     await locate('voetbal');
     await page.waitForFunction(()=>performance.getEntriesByType('resource').some(r=>r.name.endsWith('voetbal.webp')));

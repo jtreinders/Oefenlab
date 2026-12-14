@@ -81,7 +81,7 @@ export function dikeView(p, sim, fmt) {
     ${path(`M14 ${river}H${141+(177-river)*.92}`,'none',blue,2)}
     ${path(`M${exit-9} 177Q${exit} ${inland-4} ${exit+11} 177Z`,water,blue)}
     ${path(`M29 ${river}V172H98Z`,'#5295ae88',blue,2)}
-    ${arrow('M35 165H88')}${text(29,190,'waterdruk',14)}
+    ${arrow('M35 165H88')}${text(104,170,'waterdruk',14)}
     ${p.cutoff ? rect(269,148,9,cutoff-148,steel,ink) : ''}
     ${channel}${path(pipePath,'none',blue,2,'stroke-dasharray="5 6"')}${particles}
     ${arrow(`M${exit} 194V${inland+4}`)}${blocked ? rect(exit-13,inland+3,28,8,'#dedccb',ink,2):''}
@@ -174,4 +174,45 @@ export function treatmentView(p, sim, fmt) {
       `Het pakketje water bereikt de stap ${treatmentSteps[index].toLowerCase()}. De percentages geven de gemodelleerde organische vracht aan die na elke stap over is.`,
     metrics:[['Modeltijd',fmt(sim.elapsed,2)+' uur'],['Vracht in',fmt(r.inlet,0)+' kg/uur'],
       ['Vracht uit',fmt(r.effluent,0)+' kg/uur'],['Concentratie uit',fmt(r.concentration,0)+' mg/L']] };
+}
+
+// Overzichtsplaat: doorsnede van zee tot rivier, met hoogtes ten opzichte van NAP.
+// Schematisch: 6 px per meter in de hoogte, de breedte is niet op schaal.
+export const delen = {
+  zee: ['Zee', 'De zee staat gemiddeld rond NAP. Bij storm en vloed kan het water meters hoger komen.'],
+  duin: ['Duinen', 'Duinen zijn hoge zandruggen langs de kust. Ze houden de zee tegen, net als een dijk.'],
+  polder: ['Polder', 'Een polder is laag land met een eigen waterpeil. Veel polders liggen onder NAP. De diepste liggen bijna 7 meter onder NAP.'],
+  gemaal: ['Gemaal', 'Een gemaal pompt water uit de polder omhoog naar de boezem. Zonder gemaal loopt de polder vol met regen en kwel.'],
+  boezem: ['Boezem', 'De boezem is een stelsel van vaarten en kanalen boven het polderpeil. Het water gaat daarna naar rivier of zee.'],
+  dijk: ['Dijk', 'Een dijk is een wal van zand en klei. Hij houdt het rivierwater tegen als de rivier hoger staat dan het land.'],
+  rivier: ['Rivier', 'Bij hoog water staat de rivier boven NAP en boven het land ernaast. Dan is de dijk nodig.'],
+};
+const nap = 150, m = h => nap - h * 6;
+export function overviewView(p, sim, fmt) {
+  const focus = 'focus' in sim ? sim.focus : p.deel;
+  const sea = m(0), dune = m(12), polder = m(-5), ditch = m(-5.6), boezem = m(-0.6), dike = m(8), river = m(3);
+  const bottom = 262;
+  const ground = `M14 ${sea+26} L96 ${sea+4} Q122 ${dune} 150 ${dune+4} Q178 ${dune} 200 ${polder} H300 L304 ${ditch+8} H322 L326 ${polder} H372
+    V${boezem-10} H382 V${boezem+24} H424 V${boezem-10} H440 L470 ${dike} H490 L516 ${river+30} H586 V${bottom} H14Z`;
+  const zones = { zee:[14,96], duin:[96,200], polder:[200,372], gemaal:[340,382], boezem:[382,424], dijk:[440,516], rivier:[516,586] };
+  const [x1, x2] = zones[focus] || [0, 0];
+  const pump = `${rect(340,polder-42,32,42,'#f1dfb8',ink,2)}${path(`M336 ${polder-40}L356 ${polder-58} 376 ${polder-40}Z`,'#a45a39',ink)}
+    ${path(`M313 ${ditch+4} V${polder+10} H356 V${boezem+6} H398`,'none','#415c69',5)}`;
+  const label = (id, x, y, anchor = 'middle') => text(x, y, delen[id][0], 15, anchor, focus === id ? '#5c430d' : ink);
+  return { svg: frame('Waarom loopt Nederland niet onder?')+`<g clip-path="url(#bak)">
+    ${rect(14,46,572,220,'#e8f2f4')}
+    ${waterBlock(14,sea,120,bottom)}${waterBlock(372,boezem,52,bottom)}${waterBlock(500,river,86,bottom)}${waterBlock(300,ditch,26,polder+14)}
+    ${path(ground,'url(#zand)',ink,2)}
+    ${path(`M440 ${dike+1} L470 ${dike} H490 L516 ${river+30}`,'none',clay,7)}
+    ${path(`M200 ${polder} H300 M326 ${polder} H372`,'none',grass,5)}
+    ${pump}
+    ${path(`M14 ${nap}H586`,'none','#3b4c58',1.6,'stroke-dasharray="7 5"')}
+    ${text(214,nap-6,'NAP (0 m)',14,'start')}
+    ${focus ? rect(x1,50,x2-x1,212,'none','#7a5a12',0).replace('stroke=','stroke-width="4" stroke-dasharray="9 5" stroke=') : ''}
+    ${label('zee',52,sea-14)}${label('duin',150,dune-12)}${label('polder',250,polder-12)}${label('gemaal',356,polder-64)}
+    ${label('boezem',403,boezem+44)}${label('dijk',480,dike-12)}${label('rivier',550,river-10)}</g>
+    ${text(18,291,'Hoogtes schematisch, breedte niet op schaal',15)}`,
+    height: 300,
+    caption: focus ? `${delen[focus][0]}: ${delen[focus][1]}` : 'Doorsnede van zee, duinen, polder, gemaal, boezem, dijk en rivier. De stippellijn is NAP.',
+    metrics:[['Zee (gemiddeld)','ongeveer 0 m NAP'],['Duintop','ongeveer +12 m NAP'],['Polder','ongeveer −5 m NAP'],['Rivier bij hoog water','ongeveer +3 m NAP']] };
 }

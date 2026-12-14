@@ -89,3 +89,15 @@ h2[tabindex="-1"]:focus-visible { outline-offset: 4px; }
 @media (max-width: 880px) {
   .model-link { display: inline-flex; align-items: center; min-height: 44px; margin-top: 9px; }
 }
+
+.legenda { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 0; padding: 6px 14px; font-size: .9rem; font-weight: 700; border-bottom: 1px solid var(--line); }
+.legenda li { display: flex; align-items: center; gap: 7px; }
+.legenda .kleur { width: 14px; height: 14px; border: 1px solid var(--ink); flex-shrink: 0; }
+.beeldwijzer { color: var(--muted); margin: .2rem 0 .6rem; }
+.getalveld { display: block; font-weight: 700; }
+.getalrij { display: flex; align-items: center; gap: 8px; margin-top: 4px; font-weight: 400; }
+.getalrij input { font: inherit; width: min(100%, 11rem); min-height: 44px; padding: 6px 10px; border: 1px solid var(--ol-veldrand); border-radius: 8px; }
+.gekozen { font-weight: 700; color: var(--vak); }
+@media (max-width: 520px) {
+  .kaartlabels { display: none; }
+}

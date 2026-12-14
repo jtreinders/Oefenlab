@@ -1,7 +1,7 @@
-import { categorieen, statussen, pixels, begrens, pinchExponent, si, getal, macht, wetenschappelijk } from './metingen.js';
+import { categorieen, statussen, pixels, begrens, pinchExponent, si, getal, macht, wetenschappelijk, alsDiameter } from './metingen.js';
 import { beelden } from './beelden.js';
 import { detailbeeldenVoor, detailAtlas } from './detailbeelden.js';
-import { maakWerkvormen } from './werkvormen.js';
+import { maakWerkvormen, bekend } from './werkvormen.js';
 
 const $ = selector => document.querySelector(selector);
 const stage = $('#stage');
@@ -381,9 +381,11 @@ function filter() {
  const kind = $('#meetstatus').value;
  const onlyFavorite = $('#alleen-favorieten').checked;
  const onlyImage = $('#alleen-beelden').checked;
+ // Standaard alleen bekende dingen; met een zoekterm of een filter zoek je in alle maten.
+ const onlyKnown = $('#selectie').value === 'bekend' && !query.join('') && !category && !kind && !onlyFavorite;
  const heeftBeeld = o => Object.hasOwn(beelden,o.id) || detailbeeldenVoor(o.id).length>0;
  visibleItems = objects.filter(o => (!category || o.categorie===category) && (!kind || o.meetstatus===kind) &&
-   (!onlyFavorite || favorites.has(o.id)) && (!onlyImage || heeftBeeld(o)) && query.every(term => o.zoektekst.includes(term)));
+   (!onlyFavorite || favorites.has(o.id)) && (!onlyImage || heeftBeeld(o)) && (!onlyKnown || bekend.includes(o.id)) && query.every(term => o.zoektekst.includes(term)));
  chooser.replaceChildren(opt('','Kies een object…'),...visibleItems.map(o=>opt(o.id,o.naam)));
  chooser.disabled = !visibleItems.length;
  if (visibleItems.some(o=>o.id===selectedId)) chooser.value = selectedId;
@@ -440,7 +442,7 @@ $('#zoek').onkeydown = event => {
    selectObject(id,$('#zoek'));
  }
 };
-for (const selector of ['#categorie','#meetstatus','#alleen-favorieten','#alleen-beelden']) $(selector).onchange = filter;
+for (const selector of ['#selectie','#categorie','#meetstatus','#alleen-favorieten','#alleen-beelden']) $(selector).onchange = filter;
 chooser.onchange = () => selectObject(chooser.value,chooser);
 close.onclick = () => hideInfo();
 $('#favoriet').onclick = () => {
@@ -549,7 +551,7 @@ new ResizeObserver(([entry]) => {
 try {
  const response = await fetch('catalogus.json');
  if (!response.ok) throw new Error('Catalogus niet beschikbaar');
- objects = (await response.json()).sort((a,b)=>a.meter-b.meter);
+ objects = (await response.json()).map(alsDiameter).sort((a,b)=>a.meter-b.meter);
 } catch {
  status.textContent = 'De catalogus kon niet laden. Herlaad deze pagina om opnieuw te proberen.';
 }
@@ -563,7 +565,7 @@ if (objects.length) {
  for (const [id,label] of Object.entries(categorieen)) $('#categorie').add(opt(id,label));
  for (const [id,label] of Object.entries(statussen)) $('#meetstatus').add(opt(id,label));
  filter();
- const werkvormen = maakWerkvormen(byId, focusObject);
+ const werkvormen = maakWerkvormen(byId, focusObject, zichtbaar => { $('#viewer').hidden = !zichtbaar; render(); });
  const tabs = [...document.querySelectorAll('[role=tab]')];
  let vrijeSchaal = center;
  let vrijeCamera = {id:cameraAnchorId,anchor};

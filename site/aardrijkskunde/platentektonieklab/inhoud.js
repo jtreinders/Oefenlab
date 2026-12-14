@@ -33,6 +33,18 @@ function plateCase({ id, title, intro, research, recap, steps, exampleTimes, bou
 }
 
 export const modules = [
+  {...plateCase({
+    id:'basis', title:'Waarom beeft de aarde? · start hier', boundary:'close', left:'oceaan', right:'land', speeds:[6,1],
+    intro:'De buitenste laag van de aarde is in stukken gebroken: de platen. Ze drijven heel langzaam over de hete mantel. Kies een plek op de kaart, of speel de doorsnede af.',
+    research:'Druk een paar keer op Tijdstap. Waar komen de paarse bevingspunten? Waar ontstaat de vulkaan?',
+    recap:'Platen bewegen een paar centimeter per jaar. Waar ze elkaar raken, beeft de aarde en ontstaan vulkanen.',
+    exampleTimes:[0,3,6,9], steps:[
+      ['De aarde in stukken','De buitenste laag van de aarde is geen hele schil. Hij bestaat uit grote stukken: de platen. Op de kaart heeft elke plaat een eigen kleur.'],
+      ['Platen bewegen','Onder de platen ligt de mantel: heet gesteente dat heel langzaam stroomt. De platen bewegen mee, een paar centimeter per jaar. Zo snel groeien ook je nagels.'],
+      ['Aardbevingen op de grens','Waar twee platen elkaar raken, haken ze vast. De spanning groeit. Schiet het gesteente plots los, dan trilt de grond: een aardbeving. De paarse punten zijn plekken waar het kan beven.'],
+      ['Vulkanen op de grens','Hier duikt een zware oceaanplaat onder een continent. Diep in de aarde smelt gesteente tot magma. Dat stijgt op en vormt vulkanen. Kies daarna een plek op de kaart om verder te kijken.'],
+    ],
+  }), kaart:true },
   plateCase({
     id:'ijsland', title:'IJsland · mid-oceanische rug', boundary:'open', left:'oceaan', right:'oceaan', speeds:[1,1],
     intro:'Op IJsland komt de Mid-Atlantische Rug boven zee. Kies een plek op de kaart. Verander daarna de modelplaten in de doorsnede. Een tijdstap duurt 0,8 miljoen jaar.',

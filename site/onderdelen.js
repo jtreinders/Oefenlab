@@ -194,7 +194,7 @@ window.ONDERDELEN = [
   {
     vak: "aardrijkskunde", onderwerp: "platentektoniek",
     titel: "Platentektoniek en aardbevingen", soort: "Lab",
-    schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
+    schooltype: "havo/vwo", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
     tekst: "Kies een plek op de kaart. Onderzoek plaatgrenzen, aardbevingen en tsunami’s.",
     zoektekst: "Onderzoek plaattektoniek, divergentie, convergentie, transformbreuken, subductie, gebergtevorming, vulkanisme, P- en S-golven en tsunami’s.",
     plaatje: "img/platentektonieklab.jpg",
@@ -2593,9 +2593,9 @@ window.ONDERDELEN = [
   {
     vak: "biologie", onderwerp: "ademhaling",
     titel: "Temperatuurregeling", soort: "Lab",
-    schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    schooltype: "beide", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
     tekst: "Ontdek hoe je lichaam warm blijft bij kou en afkoelt bij warmte en sporten.",
-    zoektekst: "Volg de regelkring van de hypothalamus. Onderzoek rillen, zweten, doorbloeding van de huid, de warmtebalans en negatieve terugkoppeling.",
+    zoektekst: "Volg de regelkring van de hypothalamus. Onderzoek rillen, zweten, doorbloeding van de huid, vet en kleding, de warmtebalans en negatieve terugkoppeling.",
     plaatje: "img/temperatuurregeling.jpg",
     bestand: "biologie/ademhaling/temperatuurregeling.html"
   },
