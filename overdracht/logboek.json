@@ -6979,9 +6979,10 @@
     "status": "concept",
     "publicatiebewijs": null,
     "bewijsbestanden": [
-      "site/nederlands/spelling/schooltaalwoorden.js",
-      "site/nederlands/spelling/schooltaalwoorden.html",
-      "site/img/nederlands-schooltaalwoorden.jpg"
+      "nederlands/spelling/schooltaalwoorden.html",
+      "nederlands/spelling/schooltaalwoorden.js",
+      "img/nederlands-schooltaalwoorden.jpg",
+      "toetslab/banken/nederlands-stijl.vragen.js"
     ]
   }
 ]
