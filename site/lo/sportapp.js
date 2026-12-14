@@ -59,7 +59,8 @@ export function startSportApp(cfg) {
   // ---------- zoom en groot beeld ----------
   // Op een smal scherm zoomt het bord in op de spelers die ertoe doen; de knop Heel veld zet dat uit.
   const smal = () => (field.view.clientWidth || 800) < 480 || document.body.classList.contains('sa-groot') && innerHeight < 500;
-  function zoomVoor(punten, {altijd = false} = {}) {
+  // cfg.zoomAltijd: ook op een breed scherm inzoomen (korfbal: bijna alles gebeurt in één vak, rond de paal).
+  function zoomVoor(punten, {altijd = !!cfg.zoomAltijd} = {}) {
     if (heelVeld || !punten.length || !(altijd || smal())) return null;
     const xs = punten.map(p => p.x), ys = punten.map(p => p.y);
     const pad = Math.max(L, W) * .07;
@@ -128,7 +129,8 @@ export function startSportApp(cfg) {
   function teken(actors, extra = {}, overlay = {}, selected = null, zoom = undefined) {
     const {passen, ...rest} = extra;
     if (zoom === undefined) zoom = zoomVoor(puntenVan(actors, extra, overlay));
-    field.draw(sport, sportId, actors, {}, selected, false, null, {...rest, zoom: zoom || undefined});
+    // cfg.versier(actors, extra): sportregels die op elk bord terugkomen (korfbal: D/H bij elke speler).
+    field.draw(sport, sportId, actors, {}, selected, false, null, {...rest, ...(cfg.versier?.(actors, rest) || {}), zoom: zoom || undefined});
     const ctx = field.ctx, r = field.rect(), k = field.factor();
     if (!r) return;
     const from = p => [r.left + p.x * r.scale, r.top + p.y * r.scale];

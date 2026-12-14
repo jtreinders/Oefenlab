@@ -423,6 +423,15 @@ window.ONDERDELEN = [
   },
   {
     vak: "lichamelijke-opvoeding", onderwerp: "lichamelijke-opvoeding",
+    titel: "Korfbal", soort: "Lab",
+    schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Leer korfbal vanaf het begin: twee vakken, verdedigd schieten, vrije worp en strafworp.",
+    zoektekst: "LO, korfbal, spelregels, IKF 2024, KNKV, scheidsrechter, fluit jij, vakken, aanvalsvak, verdedigingsvak, vakwissel, dames en heren, paal, korf, 3,5 meter, strafworppunt, vrije-worpgebied, uitworp, lijn is uit, lopen met de bal, draaivoet, alleen spelen, uit handen slaan, verdedigd schieten, armlengte, schotklok 25 seconden, spelhervatting, vrije worp, strafworp, gele kaart, schutter, aangever, rebounder, doorloopbal, afstandsschot, voorverdedigen.",
+    plaatje: "img/korfbal.jpg",
+    bestand: "lo/korfbal/index.html"
+  },
+  {
+    vak: "lichamelijke-opvoeding", onderwerp: "lichamelijke-opvoeding",
     titel: "Tactiek bij teamsporten", soort: "Lab",
     schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
     tekst: "Waarom 4-4-2, 4-3-3 of 3-5-2? Zie waar overtal ontstaat en oefen tactiek op het speelbord.",

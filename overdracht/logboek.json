@@ -7421,5 +7421,26 @@
       "geschiedenis/tijdreislab/ondergrond.js",
       "geschiedenis/relief-europa.webp"
     ]
+  },
+  {
+    "id": "korfbal-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw: korfbal vanaf het begin",
+    "omschrijving": "Leer hoe het spel met twee vakken werkt, wanneer je verdedigd staat en wanneer je een spelhervatting, vrije worp of strafworp krijgt.",
+    "vak": "lichamelijke-opvoeding",
+    "lab": "lo/korfbal/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1555
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "lo/korfbal/index.html",
+      "lo/korfbal/inhoud.js",
+      "lo/korfbal/regels.js"
+    ]
   }
 ]
