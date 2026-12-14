@@ -135,7 +135,7 @@ function renderUitleg() {
     <div class="wstep" aria-live="polite"><h3>${W + 1}. ${w.t}</h3><p>${w.p}</p></div>
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${W === 0 ? 'disabled' : ''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W === L.length - 1 ? 'disabled' : ''}>Volgende →</button></div></section>
   <section class="card uitleg"><h2>Griekse telwoorden</h2><p>${M.GRIEKS.slice(1).map((g, i) => `${i + 1} = ${g}`).join(', ')}.</p>
-    <p class="small">Ionen, formules, de oplosbaarheidstabel en neerslagreacties zonder rekenwerk oefen je in de <a href="index.html">vmbo-versie</a>. Molaire massa en mol oefen je in het <a href="../massalab.html">Massalab</a>.</p></section>`;
+    <p class="small">Ionen, formules, de oplosbaarheidstabel en neerslagreacties zonder rekenwerk oefen je in de <a href="index.html">vmbo-versie</a>. Molaire massa en de mol oefen je bij <a href="../chemisch-rekenlab/vwo.html?niveau=havo">Chemisch rekenen</a>.</p></section>`;
   $('#wvor').onclick = () => { gaStap(W - 1); renderUitleg(); };
   $('#wvol').onclick = () => { gaStap(W + 1); renderUitleg(); };
   $('#left').querySelectorAll('[data-w]').forEach(b => b.onclick = () => { gaStap(+b.dataset.w); renderUitleg(); });

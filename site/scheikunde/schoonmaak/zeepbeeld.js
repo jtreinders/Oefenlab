@@ -140,7 +140,7 @@ export function tekenAfwas(b){
     ${e(202,214,164,42,'url(#z-bord)',S,1.8)}${e(202,204,115,24,'#edf5f8','#a6c4d2',1.1)}
     ${p('M46 214Q70 242 202 242Q333 242 358 214','none','#fcffff',2.7)}
     ${types.map(plek).join('')}
-    ${types.length>1?types.map((k,i)=>tx(202+(i-1)*87,256,k,{b:true,n:14})).join(''):''}
+    ${types.length>1?types.map((k,i)=>tx(202+(i-1)*87,244,k,{b:true,n:14})).join(''):''}
     ${p('M84 178V100Q84 61 123 61H180Q213 61 213 87V101','none',S,20)}
     ${p('M84 178V100Q84 61 123 61H180Q213 61 213 87V101','none','url(#z-metaal)',16)}
     ${p('M80 166V101Q80 66 117 66H170','none','#f2f7fa',2.2)}

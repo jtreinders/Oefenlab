@@ -325,7 +325,7 @@ function renderOefen(){
 }
 function startRonde(id){R={level:id,i:0,goed:0,fout:0,hints:0,support:'full',streak:0,res:[]};nieuweVraag();}
 function nieuweVraag(){
-  Q=K.maakVraag(R.level);Q.stap=0;Q.fout=false;Q.toep=Q.beeld.toepassing||null;Q.st=K.stappenBijHulp(Q,R.support);
+  Q=K.maakVraag(R.level,R.vorige);R.vorige=K.vraagSleutel(Q);Q.stap=0;Q.fout=false;Q.toep=Q.beeld.toepassing||null;Q.st=K.stappenBijHulp(Q,R.support);
   zetBeeld(Q.beeld);caption(esc(Q.big),esc(Q.tag));render();
 }
 function supportDots(){const i=SUPPORT.indexOf(R.support);return `<span class="sup" title="Hoeveel hulp je krijgt">${[0,1,2].map(k=>`<i class="${k<=2-i?'on':''}"></i>`).join('')} ${SUP_LABEL[R.support]}</span>`;}

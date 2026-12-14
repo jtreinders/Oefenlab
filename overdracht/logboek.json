@@ -7582,5 +7582,31 @@
       "natuurkunde/constructielab/app.js",
       "nederlands/verhalen-lezen/verhalen.js"
     ]
+  },
+  {
+    "id": "scheikunde-r3-herstel-20261214",
+    "publicatiedatum": null,
+    "titel": "Minder herhaling en hulp bij rekenvragen in acht scheikundelabs",
+    "omschrijving": "Dezelfde vraag komt niet meer direct terug. Bij Chemisch evenwicht en Energie bij reacties zie je na drie fouten het goede antwoord. Metalen en Broeikaseffect hebben meer vragen, en vwo- en schoolexamenstof is gemarkeerd.",
+    "vak": "scheikunde",
+    "lab": null,
+    "onderdeel": "Scheikundelabs",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1566
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/evenwicht/app.js",
+      "scheikunde/energie/app.js",
+      "scheikunde/metalen/kern.js",
+      "scheikunde/broeikaseffect/kern.js",
+      "scheikunde/zuren-basen/vwo-app.js",
+      "scheikunde/amfolyten/index.html",
+      "img/zuren-basenlab.jpg",
+      "img/koolstoflab.jpg"
+    ]
   }
 ]
