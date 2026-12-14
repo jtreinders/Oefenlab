@@ -387,6 +387,15 @@ window.ONDERDELEN = [
   },
   {
     vak: "lichamelijke-opvoeding", onderwerp: "lichamelijke-opvoeding",
+    titel: "Volleybal", soort: "Lab",
+    schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Leer volleybal vanaf het begin: punten tellen, opslag en rotatie, de regels aan het net.",
+    zoektekst: "LO, volleybal, spelregels, Nevobo, FIVB 2025-2028, scheidsrechter, fluit jij, veld, net, antenne, aanvalslijn, posities, rally point, set, opslag, doordraaien, rotatie, opstellingsfout, drie keer spelen, dubbel raken, vangen, in of uit, middenlijn, blok, achterspeler, smash, pass, set-up, spelverdeler.",
+    plaatje: "img/volleybal.jpg",
+    bestand: "lo/volleybal/index.html"
+  },
+  {
+    vak: "lichamelijke-opvoeding", onderwerp: "lichamelijke-opvoeding",
     titel: "Tactiek bij teamsporten", soort: "Lab",
     schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
     tekst: "Waarom 4-4-2, 4-3-3 of 3-5-2? Zie waar overtal ontstaat en oefen tactiek op het speelbord.",
