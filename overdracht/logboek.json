@@ -7149,5 +7149,26 @@
       "lo/hockey/inhoud.js",
       "lo/hockey/regels.js"
     ]
+  },
+  {
+    "id": "voetbal-spelregels-2026-27",
+    "publicatiedatum": null,
+    "titel": "Voetbal: spelregels bijgewerkt",
+    "omschrijving": "De regels over hands, directe en indirecte vrije trappen en rood bij een grote kans kloppen nu met seizoen 2026/27. Onder de titel staat welk seizoen de app volgt.",
+    "vak": "lichamelijke-opvoeding",
+    "lab": "lo/voetbal/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "opgelost",
+    "prs": [
+      1497
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "lo/voetbal/index.html",
+      "lo/voetbal/inhoud.js",
+      "lo/voetbal/app.js"
+    ]
   }
 ]
