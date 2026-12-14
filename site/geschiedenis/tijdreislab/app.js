@@ -30,6 +30,15 @@ const sources = {
   'periods':['Canon van Nederland · Tijdvakken','https://www.canonvannederland.nl/nl/tijdvakken'],
   'tweeherigheid':['DBNL · Monumenten in Nederland: Limburg, Maastricht (Rijksdienst voor de Monumentenzorg)','https://dbnl.org/tekst/sten009monu08_01/sten009monu08_01_0090.php'],
   'maastricht-grensstad':['Gemeente Maastricht · Maastricht tweehonderd jaar aan de grens (2015, via Parlement.com)','https://www.parlement.com/9353000/1/j4nvih7l3kb91rw_j9vvknrezmh4csi/vjxxev4t59hy/f=/boekje_maastricht_grensstad_20_september_2015.pdf'],
+  'canon-karel':['Canon van Nederland · Karel de Grote','https://www.canonvannederland.nl/nl/kareldegrote'],
+  'canon-beemster':['Canon van Nederland · De Beemster','https://www.canonvannederland.nl/nl/beemster'],
+  'canon-slavernij':['Canon van Nederland · Slavernij','https://www.canonvannederland.nl/nl/slavernij'],
+  'canon-atlasmaior':['Canon van Nederland · De Atlas Maior van Blaeu','https://www.canonvannederland.nl/nl/atlasmaior'],
+  'canon-napoleon':['Canon van Nederland · Napoleon Bonaparte','https://www.canonvannederland.nl/nl/napoleon'],
+  'canon-europa':['Canon van Nederland · Europa','https://www.canonvannederland.nl/nl/europa'],
+  'canon-rotterdam':['Canon van Nederland · Haven van Rotterdam','https://www.canonvannederland.nl/nl/havenvanrotterdam'],
+  'canon-caribisch':['Canon van Nederland · Het Caribisch gebied','https://www.canonvannederland.nl/nl/caribischgebied'],
+  'canon-srebrenica':['Canon van Nederland · Srebrenica','https://www.canonvannederland.nl/nl/srebrenica'],
   'syllabus':['CvTE · Syllabus geschiedenis vmbo GT/KB 2027 (GS/K/10)','https://www.examenblad.nl/']
 };
 const sourceLink = ([name,url]) => `<a class="bron" href="${url}">${name}</a>`;
@@ -213,6 +222,10 @@ const explore = `<section class="card">
     <div id="atlas-place" class="perspectief" aria-live="polite"></div>
     <div class="hand" id="atlas-route"></div>
     <p id="atlas-deep" class="small"></p>
+  </section>
+  <section class="card">
+    <h2>Canon van Nederland</h2>
+    <div id="atlas-canon"></div>
   </section>`;
 
 function sync(panel,state,api) {
@@ -235,6 +248,7 @@ function sync(panel,state,api) {
   select.value=state.place;
   select.disabled=!selected;
   $('#atlas-place',panel).innerHTML = selected ? `<strong>${selected[0]}</strong><p>${selected[3]}</p>${sourceLink(sources[selected[4]])}` : 'Geen bronpunten in deze uitsnede. Kies Europa of Wereld.';
+  $('#atlas-canon',panel).innerHTML = `<p>Canonvensters bij ${data.year}:</p><ul>${data.canon.map(key=>`<li>${sourceLink(sources[key]).replace('Canon van Nederland · ','')}</li>`).join('')}</ul>`;
   $('#atlas-route',panel).innerHTML = `<p><strong>${data.route.name}.</strong> ${data.route.context}</p>`;
   $('#atlas-deep',panel).textContent = api.level === 'verdieping'
     ? 'Onderzoek welke verandering de gekleurde vlakken tonen. Lees daarna de bron bij een plaats en noteer welke informatie je uit de kaart alleen niet kunt afleiden.' : '';
@@ -295,11 +309,32 @@ $('#bronnen').innerHTML = `<p>Leerdoelen: perioden ordenen, twee kaarten vergeli
 <p><strong>Oude kaarten.</strong> Bij 125, 1000 en 1648 opent <em>Bekijk de oude kaart</em> een scan uit W.R. Shepherd, <em>Historical Atlas</em> (uitgave 1926, publiek domein), via de ${sourceLink(atlasBron)}; lokaal opgeslagen en verkleind tot 2000 px breed.</p>
 ${kaartbronnen}<ul>${Object.values(sources).map(source=>`<li>${sourceLink(source)}</li>`).join('')}</ul>`;
 
+// De tien tijdvakken van de Canon van Nederland, met de peiljaren die in dit lab een kaart hebben.
+const tijdvakken = [
+  ['Tijd van jagers en boeren','tot 3000 v.Chr.'],
+  ['Tijd van Grieken en Romeinen','3000 v.Chr. – 500'],
+  ['Tijd van monniken en ridders','500 – 1000'],
+  ['Tijd van steden en staten','1000 – 1500'],
+  ['Tijd van ontdekkers en hervormers','1500 – 1600'],
+  ['Tijd van regenten en vorsten','1600 – 1700'],
+  ['Tijd van pruiken en revoluties','1700 – 1800'],
+  ['Tijd van burgers en stoommachines','1800 – 1900'],
+  ['Tijd van wereldoorlogen','1900 – 1950'],
+  ['Tijd van televisie en computer','1950 – nu']
+];
+const tijdbalk = `<section class="card"><h2>De tien tijdvakken</h2>
+  <p>Historici delen de geschiedenis op in tien tijdvakken. Bij elk tijdvak zie je of dit lab er een kaart van heeft.</p>
+  <ol class="onderzoekspad">${tijdvakken.map(([naam,periode]) => {
+    const jaren = snapshots.filter(({period}) => period === naam).map(({year}) => year);
+    return `<li><strong>${naam}</strong> <span class="small">(${periode})</span><br>${jaren.length ? `Kaart: ${jaren.join(', ')}` : '<span class="small">Nog geen kaart</span>'}</li>`;
+  }).join('')}</ol>
+  <p class="small">Bron: ${sourceLink(sources.periods)}. Een peiljaar hoort bij het tijdvak waarin het valt.</p></section>`;
+
 mount({
   restore,paint,caption,explore,sync,bind,lessons,levels,project,
   attach(api) {
     zoomStand = koppel(api,cam);
     opReliefGeladen(() => api.repaint());
   },
-  reference:'<section class="card"><h2>Zo vergelijk je kaarten</h2><ol class="onderzoekspad"><li>Kies hetzelfde gebied en dezelfde schaal.</li><li>Zoek de datum en lees de legenda.</li><li>Beschrijf de verandering en gebruik een bron om haar te verklaren.</li></ol></section>'
+  reference:tijdbalk+'<section class="card"><h2>Zo vergelijk je kaarten</h2><ol class="onderzoekspad"><li>Kies hetzelfde gebied en dezelfde schaal.</li><li>Zoek de datum en lees de legenda.</li><li>Beschrijf de verandering en gebruik een bron om haar te verklaren.</li></ol></section>'
 });

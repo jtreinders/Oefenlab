@@ -12,13 +12,14 @@ test('Atlaspeiljaren staan oplopend en bevatten kaart, route en bronpunten',() =
       assert.ok(name && Math.abs(lon)<=180 && Math.abs(lat)<=90 && description && source);
     }
     assert.equal(visiblePlaces(data,'wereld').length,data.places.length);
+    assert.ok(data.canon.length>0 && data.canon.every(key=>key.startsWith('canon-')),`canonvensters bij ${data.year}`);
     assert.ok(Object.values(views).every(({bounds:[w,s,e,n]})=>w<e&&s<n));
   }
 });
 
 test('Nederlandse focus en wereldcontext geven verschillende selectie van bronpunten',() => {
   const republic=snapshots.find(({year})=>year===1648);
-  assert.deepEqual(visiblePlaces(republic,'lage').map(([name])=>name),['Amsterdam','Münster']);
+  assert.deepEqual(visiblePlaces(republic,'lage').map(([name])=>name),['Amsterdam','Münster','Beemster']);
   assert.ok(visiblePlaces(republic,'wereld').some(([name])=>name==='Batavia'));
 });
 
