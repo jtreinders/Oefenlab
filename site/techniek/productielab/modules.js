@@ -1,3 +1,5 @@
+import {cameraModule} from './camera.js';
+import {sorteercel} from './sorteercel.js';
 import {les, choice as k, range as s, metric as m} from '../productietechniek/les.js';
 import * as model from './model.js';
 import * as beeld from './beeld.js';
@@ -96,6 +98,6 @@ const definities=[
       ['Drift','Een maat kan systematisch veranderen, bijvoorbeeld door slijtage of temperatuur. Grijp een patroon aan voor onderzoek. Procesgrenzen en productspecificaties hebben elk een eigen doel.',23,'Controlekaart',{drift:'Aan'}]]}
 ];
 
-export const modules=definities.map(item=>les(item,vragen[item.id]));
+export const modules=[...definities.map(item=>les(item,vragen[item.id])),sorteercel,cameraModule];
 // Oefenen op het model (zie ../oefenen/LEESMIJ.md).
-modules.forEach(module=>{module.oefenen=oefenvragen[module.id];});
+modules.forEach(module=>{module.oefenen=oefenvragen[module.id]??module.oefenen;});

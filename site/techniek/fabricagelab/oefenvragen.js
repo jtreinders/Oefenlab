@@ -24,6 +24,33 @@ const procesSjablonen = (module) => ['Materiaal', 'Nauwkeurigheid (relatief)', '
   }
 }));
 
+// Verbinden (sessie 22): rekenen aan de wrijvingsgrens van een bout en de proeflast voorspellen.
+const MU = {Schoon: 0.23, Vervuild: 0.09};
+const verbindenOefenen = {
+  vragen: [{
+    id: 'bout-wrijvingsgrens', stap: 'reken', soort: 'reken', niveau: 1,
+    maak: (rng, ctx) => {
+      const p = {...ctx.standaard, type: 'Bout', oppervlak: kies(rng, ['Schoon', 'Vervuild']), kracht: kies(rng, [6, 8, 10, 12, 15, 18, 20])};
+      const s = ctx.module.model(p, ctx.t), mu = MU[p.oppervlak];
+      return {
+        tag: 'reken in stappen', params: p, t: ctx.t, dek: ['Grens voor slip of loslaten'],
+        vraag: `Een bout klemt twee platen met een voorspanning van <b>${fmt(s.voorspanning, 0)} N</b>. Het oppervlak is ${p.oppervlak.toLowerCase()}: de wrijvingscoëfficiënt is <b>${fmt(mu, 2)}</b>.`,
+        groot: 'Bij welke afschuiflast gaan de platen glijden?',
+        na: {params: p, t: ctx.t, tekst: `Getest met het model: de grens is ${fmt(s.capaciteit, 0)} N.`, markeer: 'Grens voor slip of loslaten'},
+        stappen: [
+          keuzeStap('Kies de formule', 'Welke formule geeft de wrijvingsgrens?', 'F = μ × voorspanning',
+            [['F = voorspanning ÷ μ', 'Dan wordt de grens groter dan de klemkracht. Wrijving is altijd een deel van de klemkracht.'],
+              ['F = μ + voorspanning', 'Een coëfficiënt tel je niet op bij een kracht. Je vermenigvuldigt.']], {minHulp: 1}),
+          getalStap('Reken uit', 'Geef de grens in N.', s.capaciteit, 'N', {digits: 0, tol: Math.max(2, s.capaciteit * 0.02),
+            fouten: [{waarde: s.voorspanning / mu, tekst: 'Je deelt door μ. Vermenigvuldig de voorspanning met μ.'},
+              {waarde: s.voorspanning, tekst: 'Dit is de klemkracht zelf. Alleen een deel daarvan wordt wrijving.'}],
+            hint: 'Vermenigvuldig de klemkracht met de wrijvingscoëfficiënt.'})
+        ]
+      };
+    }
+  }]
+};
+
 export const oefenvragen = {
   spuitgieten: {},
   extrusie: {
@@ -126,5 +153,6 @@ export const oefenvragen = {
     fouten: [[g => 100 * g.spleet / g.invoer, 'Dit is de dikte die overblijft. Trek die af van 100%.']]
   }]},
   'sla-sls': {vragen: procesSjablonen()},
-  fdm: {}
+  fdm: {},
+  verbinden: verbindenOefenen
 };

@@ -97,6 +97,103 @@ const bouwSjablonen = BOUW.map(([naam, knopen, verbindingen]) => ({
   }
 }));
 
+// Machine vision (sessie 22): eigen vragen op het cameramodel. De tijd kiest een moment waarop de dop midden in het meetvenster staat.
+const CAMERA_VELDEN = {product: ['Brede dop', 'Smalle dop'], lens: ['Schoon', 'Vuil']};
+const camT = band => 29 / (band * 0.31);
+const camStart = rng => ({product: kies(rng, CAMERA_VELDEN.product), licht: kies(rng, [50, 60, 65, 70, 80, 90]),
+  drempel: kies(rng, [95, 105, 115, 125]), band: kies(rng, [20, 30, 40, 50]), lens: 'Schoon'});
+const camMeet = (ctx, p) => ctx.module.model(p, camT(p.band));
+const richting = (a, b) => Math.abs(b - a) < 1e-9 ? 'Blijft gelijk' : b > a ? 'Neemt toe' : 'Neemt af';
+const RICHTING_FOUT = {
+  'Neemt toe': 'Het model laat dit niet zien. Vergelijk de grijswaarden van de dop met de drempel.',
+  'Neemt af': 'Het model laat dit niet zien. Kijk welke pixels de drempel nog halen.',
+  'Blijft gelijk': 'Er verandert wel iets: een pixel telt alleen mee als hij de drempel haalt.'
+};
+const voorspelBox = (id, veld, naar, uitleg, hint) => ({
+  id: `camera-${id}`, stap: 'voorspel', soort: 'voorspel', niveau: 0,
+  maak: probeer((rng, ctx) => {
+    const p = camStart(rng), q = {...p, [veld]: naar(p)};
+    if (q[veld] === p[veld]) return null;
+    const a = camMeet(ctx, p), b = camMeet(ctx, q);
+    if (!a.box) return null;
+    const goed = richting(a.box.pixels, b.box ? b.box.pixels : 0);
+    return {
+      tag: 'voorspel en test', params: p, t: camT(p.band), dek: ['Detectiebox', 'Classificatie'],
+      vraag: `De camera ziet een ${p.product.toLowerCase()}. ${uitleg(p, q)}`,
+      groot: 'Wat gebeurt er met het aantal pixels in de detectiebox?',
+      na: {params: q, t: camT(q.band), tekst: `Getest met het model: de detectiebox gaat van ${a.box.pixels} naar ${b.box ? b.box.pixels : 0} pixels.`, markeer: 'Detectiebox'},
+      stappen: [keuzeStap('Voorspel', 'Kies wat het model laat zien.', goed,
+        Object.keys(RICHTING_FOUT).filter(w => w !== goed).map(w => [w, RICHTING_FOUT[w]]), {hint})]
+    };
+  })
+});
+
+// Probeer een paar startwaarden: niet elke combinatie geeft een goede vraag.
+const probeer = maak => (rng, ctx) => { for (let i = 0; i < 30; i++) { const v = maak(rng, ctx); if (v) return v; } return null; };
+const cameraOefenen = {
+  vragen: [
+    voorspelBox('drempel-hoger', 'drempel', p => p.drempel + 40,
+      (p, q) => `Je verhoogt de grijsdrempel van ${p.drempel} naar ${q.drempel}.`,
+      'Een hogere drempel stelt een strengere eis aan elke pixel.'),
+    voorspelBox('drempel-lager', 'drempel', p => p.drempel - 30,
+      (p, q) => `Je verlaagt de grijsdrempel van ${p.drempel} naar ${q.drempel}.`,
+      'Met een lagere drempel halen meer of minder pixels de eis?'),
+    voorspelBox('licht-meer', 'licht', p => Math.min(100, p.licht + 20),
+      (p, q) => `Je zet de belichting van ${p.licht}% naar ${q.licht}%.`,
+      'Meer licht maakt elke pixel van de dop helderder.'),
+    voorspelBox('licht-minder', 'licht', p => Math.max(20, p.licht - 25),
+      (p, q) => `Je zet de belichting van ${p.licht}% naar ${q.licht}%.`,
+      'Minder licht maakt de grijswaarden lager. Vergelijk ze met de drempel.'),
+    {
+      id: 'camera-tellen', stap: 'reken', soort: 'reken', niveau: 0,
+      maak: probeer((rng, ctx) => {
+        const p = camStart(rng), s = camMeet(ctx, p);
+        const start = kies(rng, [8, 12, 16, 20, 24]);
+        const rij = s.pixels.slice(10 * 40 + start, 10 * 40 + start + 6);
+        const goed = rij.filter(g => g >= p.drempel).length, groter = rij.filter(g => g > p.drempel).length;
+        if (goed === 0 || goed === 6) return null;
+        const fouten = [{waarde: 6 - goed, tekst: 'Je telt de pixels onder de drempel. Tel de pixels die de drempel halen.'}];
+        if (groter !== goed) fouten.push({waarde: groter, tekst: 'Een pixel die precies gelijk is aan de drempel telt ook mee.'});
+        return {
+          tag: 'reken in stappen', params: p, t: camT(p.band), dek: [],
+          vraag: `Zes pixels op de middelste rij hebben de grijswaarden <b>${rij.join(', ')}</b>. De grijsdrempel is <b>${p.drempel}</b>.`,
+          groot: 'Hoeveel van deze pixels worden wit in het masker?',
+          na: {params: p, t: camT(p.band), tekst: `Getest met het model: ${goed} van de 6 pixels halen de drempel.`},
+          stappen: [getalStap('Tel', 'Geef het aantal pixels.', goed, 'pixels', {digits: 0, tol: 0.4, fouten,
+            hint: 'Vergelijk elke grijswaarde met de drempel. Gelijk aan de drempel telt mee.'})]
+        };
+      })
+    },
+    {
+      id: 'camera-breedte', stap: 'reken', soort: 'reken', niveau: 0,
+      maak: probeer((rng, ctx) => {
+        const p = camStart(rng), s = camMeet(ctx, p);
+        if (!s.valid) return null;
+        const breedte = s.box.rechts - s.box.links + 1;
+        const klasse = breedte >= 11 ? 'Brede dop' : 'Smalle dop';
+        return {
+          tag: 'reken in stappen', params: p, t: camT(p.band), dek: ['Breedte van volledig object', 'Classificatie'],
+          vraag: `De detectiebox begint bij pixelkolom <b>${s.box.links}</b> en eindigt bij pixelkolom <b>${s.box.rechts}</b>. Beide kolommen horen bij de dop. De software noemt een dop breed vanaf 11 pixels.`,
+          groot: 'Hoe breed is de dop in pixels, en welke dop herkent de camera?',
+          na: {params: p, t: camT(p.band), tekst: `Getest met het model: ${breedte} pixels, dus ${klasse.toLowerCase()}.`, markeer: 'Classificatie'},
+          stappen: [
+            getalStap('Reken uit', 'Geef de breedte in pixels.', breedte, 'pixels', {digits: 0, tol: 0.4,
+              fouten: [{waarde: breedte - 1, tekst: 'Je vergeet een kolom. De eerste en de laatste kolom tellen allebei mee: tel er 1 bij op.'}],
+              hint: 'Trek de kolomnummers van elkaar af. Beide randkolommen horen bij de dop.'}),
+            keuzeStap('Kies', 'Welke dop herkent de camera?', klasse,
+              [[klasse === 'Brede dop' ? 'Smalle dop' : 'Brede dop', 'Vergelijk de breedte met de grens van 11 pixels.'],
+                ['Geen kandidaat', 'Er is wel een wit gebied gevonden: de detectiebox bestaat.']],
+              {hint: 'Ligt de breedte onder of op en boven de grens?'})
+          ]
+        };
+      })
+    },
+    voorspelBox('lens-vuil', 'lens', () => 'Vuil',
+      () => 'Je laat de belichting en de drempel staan. Daarna raakt de lens vuil.',
+      'Een vuile lens geeft ruis: sommige pixels worden lichter, andere donkerder.')
+  ]
+};
+
 export const oefenvragen = {
   transportband: {
     uitsluiten: ['Uitgevoerd'],
@@ -194,5 +291,6 @@ export const oefenvragen = {
       invullen: g => `B = (${fmt(g.plan, 0)} − ${fmt(g.stil, 0)}) ÷ ${fmt(g.plan, 0)} × 100%`,
       fouten: [[g => 100 * g.stil / g.plan, 'Dit is het deel stilstand. Trek het af van 100%.']]
     }]
-  }
+  },
+  camera: cameraOefenen
 };

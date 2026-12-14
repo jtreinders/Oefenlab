@@ -34,7 +34,7 @@ Elke regel is een mogelijke animatiemodule, niet automatisch een afzonderlijke w
 | ID | Module | Zichtbaar / te onderzoeken |
 |---|---|---|
 | T-001 | Tweetakt-benzinemotor | Bewegende componenten, doorsnede, procesverloop en relevante grootheden; exacte modelscope bij intake. |
-| T-002 | Viertakt-benzinemotor | Bewegende componenten, doorsnede, procesverloop en relevante grootheden; exacte modelscope bij intake. |
+| T-002 | Viertakt-benzinemotor | [Proef](../site/techniek/motorenlab/index.html?motor=viercilinder) · Gerealiseerd in Motorenlab. Uitgebreid met vier cilinders en ontstekingsvolgorde 1–3–4–2. · [#1392](https://github.com/jtreinders/Oefenlab/pull/1392) |
 | T-003 | Viertakt-dieselmotor | Bewegende componenten, doorsnede, procesverloop en relevante grootheden; exacte modelscope bij intake. |
 | T-004 | Wankelmotor | Bewegende componenten, doorsnede, procesverloop en relevante grootheden; exacte modelscope bij intake. |
 | T-005 | Stirlingmotor | Bewegende componenten, doorsnede, procesverloop en relevante grootheden; exacte modelscope bij intake. |
@@ -48,7 +48,7 @@ Elke regel is een mogelijke animatiemodule, niet automatisch een afzonderlijke w
 | T-013 | Elektromotor DC | Bewegende componenten, doorsnede, procesverloop en relevante grootheden; exacte modelscope bij intake. |
 | T-014 | Borstelloze DC-motor | Bewegende componenten, doorsnede, procesverloop en relevante grootheden; exacte modelscope bij intake. |
 | T-015 | Asynchrone draaistroommotor | Bewegende componenten, doorsnede, procesverloop en relevante grootheden; exacte modelscope bij intake. |
-| T-016 | Stappenmotor | Bewegende componenten, doorsnede, procesverloop en relevante grootheden; exacte modelscope bij intake. |
+| T-016 | Stappenmotor | [Proef](../site/techniek/mechanismenlab/#actuator/vrij) · In ontwikkeling. Stappenmotor en gemiste stappen bij tegenkracht. · [#1392](https://github.com/jtreinders/Oefenlab/pull/1392) |
 | T-017 | Hybride aandrijflijn | Gerealiseerd · [Elektrische-voertuigenlab](../site/techniek/elektrische-voertuigenlab/#hybride/vrij) · [#1305](https://github.com/jtreinders/Oefenlab/pull/1305). |
 | T-018 | Regeneratief remmen | Gerealiseerd · [Elektrische-voertuigenlab](../site/techniek/elektrische-voertuigenlab/#regen/vrij) · [#1305](https://github.com/jtreinders/Oefenlab/pull/1305). |
 
@@ -61,15 +61,15 @@ Elke regel is een mogelijke animatiemodule, niet automatisch een afzonderlijke w
 | T-021 | Handgeschakelde versnellingsbak | Bewegende componenten, doorsnede, procesverloop en relevante grootheden; exacte modelscope bij intake. |
 | T-022 | Automatische transmissie | Bewegende componenten, doorsnede, procesverloop en relevante grootheden; exacte modelscope bij intake. |
 | T-023 | Differentieel | Bewegende componenten, doorsnede, procesverloop en relevante grootheden; exacte modelscope bij intake. |
-| T-024 | Koppeling | Bewegende componenten, doorsnede, procesverloop en relevante grootheden; exacte modelscope bij intake. |
+| T-024 | Koppeling | [Proef](../site/techniek/mechanismenlab/#koppeling/vrij) · In ontwikkeling. Plaatkoppeling met slip, synchronisatie en warmte. · [#1392](https://github.com/jtreinders/Oefenlab/pull/1392) |
 | T-025 | CVT-transmissie | Bewegende componenten, doorsnede, procesverloop en relevante grootheden; exacte modelscope bij intake. |
 | T-026 | Kettingen en riemen | Deels · [Fietstechnieklab](../site/techniek/fietstechnieklab/#ketting/vrij) · [#1307](https://github.com/jtreinders/Oefenlab/pull/1307). |
-| T-027 | Nokkenas en klepbediening | Bewegende componenten, doorsnede, procesverloop en relevante grootheden; exacte modelscope bij intake. |
+| T-027 | Nokkenas en klepbediening | [Proef](../site/techniek/motorenlab/index.html?motor=viercilinder) · Gerealiseerd in Motorenlab. De viercilinderproef vergelijkt twee kleptimingen. · [#1392](https://github.com/jtreinders/Oefenlab/pull/1392) |
 | T-028 | Kruk-drijfstangmechanisme | Bewegende componenten, doorsnede, procesverloop en relevante grootheden; exacte modelscope bij intake. |
-| T-029 | Vierstangenmechanisme | Bewegende componenten, doorsnede, procesverloop en relevante grootheden; exacte modelscope bij intake. |
-| T-030 | Cardankoppeling | Bewegende componenten, doorsnede, procesverloop en relevante grootheden; exacte modelscope bij intake. |
-| T-031 | Lagers en smering | Bewegende componenten, doorsnede, procesverloop en relevante grootheden; exacte modelscope bij intake. |
-| T-032 | Vliegwiel | Bewegende componenten, doorsnede, procesverloop en relevante grootheden; exacte modelscope bij intake. |
+| T-029 | Vierstangenmechanisme | [Proef](../site/techniek/mechanismenlab/#vierstang/vrij) · In ontwikkeling. Vierstang met montagetak, lengtes en schommelhoek. · [#1392](https://github.com/jtreinders/Oefenlab/pull/1392) |
+| T-030 | Cardankoppeling | [Proef](../site/techniek/mechanismenlab/#cardan/vrij) · In ontwikkeling. Cardankoppeling met knikhoek en snelheidsvariatie. · [#1392](https://github.com/jtreinders/Oefenlab/pull/1392) |
+| T-031 | Lagers en smering | [Proef](../site/techniek/mechanismenlab/#lager/vrij) · In ontwikkeling. Kogellager met smeerfilm, belasting en periodieke buitenringfout. · [#1392](https://github.com/jtreinders/Oefenlab/pull/1392) |
+| T-032 | Vliegwiel | [Proef](../site/techniek/mechanismenlab/#vliegwiel/vrij) · In ontwikkeling. Vliegwiel met draai-energie en variatie in toerental. · [#1392](https://github.com/jtreinders/Oefenlab/pull/1392) |
 | T-033 | Remschijf en remklauw | Gerealiseerd · [Autotechnieklab](../site/techniek/autotechnieklab/#schijfrem/vrij) · [#1298](https://github.com/jtreinders/Oefenlab/pull/1298). |
 | T-034 | Trommelrem | Gerealiseerd · [Autotechnieklab](../site/techniek/autotechnieklab/#trommelrem/vrij) · [#1298](https://github.com/jtreinders/Oefenlab/pull/1298). |
 | T-035 | Vering en schokdemper | Gerealiseerd · [Autotechnieklab](../site/techniek/autotechnieklab/#vering/vrij) · [#1298](https://github.com/jtreinders/Oefenlab/pull/1298). |
@@ -87,7 +87,7 @@ Elke regel is een mogelijke animatiemodule, niet automatisch een afzonderlijke w
 | T-042 | Autogeen lassen | Bewegende componenten, doorsnede, procesverloop en relevante grootheden; exacte modelscope bij intake. |
 | T-043 | Onderpoederlassen | Bewegende componenten, doorsnede, procesverloop en relevante grootheden; exacte modelscope bij intake. |
 | T-044 | Wrijvingsroerlassen | Bewegende componenten, doorsnede, procesverloop en relevante grootheden; exacte modelscope bij intake. |
-| T-045 | Soldeerprocessen | Bewegende componenten, doorsnede, procesverloop en relevante grootheden; exacte modelscope bij intake. |
+| T-045 | Soldeerprocessen | [Proef](../site/techniek/fabricagelab/#verbinden/vrij) · In ontwikkeling. Capillaire bevochtiging en afkoeling bij zachtsolderen. Hardsolderen staat open. · [#1392](https://github.com/jtreinders/Oefenlab/pull/1392) |
 | T-046 | Snijbranden | Bewegende componenten, doorsnede, procesverloop en relevante grootheden; exacte modelscope bij intake. |
 | T-047 | Plasmasnijden | Bewegende componenten, doorsnede, procesverloop en relevante grootheden; exacte modelscope bij intake. |
 | T-048 | Lasnaadfouten en inspectie | Bewegende componenten, doorsnede, procesverloop en relevante grootheden; exacte modelscope bij intake. |
@@ -136,7 +136,7 @@ Elke regel is een mogelijke animatiemodule, niet automatisch een afzonderlijke w
 | T-081 | Waterkrachtcentrale | [Proefversie](../site/techniek/turbinelab/#centrales/vrij). Zie [Turbinelab](turbinelab.md). |
 | T-082 | Gasturbinecentrale | [Proefversie](../site/techniek/turbinelab/#centrales/vrij). Zie [Turbinelab](turbinelab.md). |
 | T-083 | Stoomcyclus Rankine | [Deels, vaste Rankine-referentiekring](../site/techniek/turbinelab/#centrales/vrij). Zie [Turbinelab](turbinelab.md). |
-| T-084 | WKK-installatie | Bewegende componenten, doorsnede, procesverloop en relevante grootheden; exacte modelscope bij intake. |
+| T-084 | WKK-installatie | [Proef](../site/techniek/turbinelab/#wkk/vrij) · In ontwikkeling. Warmtewisselaar, warmtevraag en nuttige energiebalans. · [#1392](https://github.com/jtreinders/Oefenlab/pull/1392) |
 | T-085 | Waterstofelektrolyser | Gerealiseerd · [Duurzame-energielab](../site/techniek/duurzame-energielab/#elektrolyse/vrij) · [#1301](https://github.com/jtreinders/Oefenlab/pull/1301). |
 | T-086 | Brandstofcel | Deels · [Duurzame-energielab](../site/techniek/duurzame-energielab/#energieopslag/vrij) · [#1301](https://github.com/jtreinders/Oefenlab/pull/1301). |
 | T-087 | Accu en batterijmanagement | Gerealiseerd · [Elektrische-voertuigenlab](../site/techniek/elektrische-voertuigenlab/#bms/vrij) · [#1305](https://github.com/jtreinders/Oefenlab/pull/1305). |
@@ -198,11 +198,11 @@ Elke regel is een mogelijke animatiemodule, niet automatisch een afzonderlijke w
 | T-128 | 3D-printen resin  [In ontwikkeling](../site/techniek/fabricagelab/#sla-sls/vrij). Zie [Fabricagelab](fabricagelab.md). |
 | T-129 | Spuitgieten  [In ontwikkeling](../site/techniek/fabricagelab/#spuitgieten/vrij). Zie [Fabricagelab](fabricagelab.md). |
 | T-130 | Extrusie  [In ontwikkeling](../site/techniek/fabricagelab/#extrusie/vrij). Zie [Fabricagelab](fabricagelab.md). |
-| T-131 | Lasergraveren | Bewegende componenten, doorsnede, procesverloop en relevante grootheden; exacte modelscope bij intake. |
+| T-131 | Lasergraveren | [Proef](../site/techniek/fabricagelab/#straalsnijden/vrij) · In ontwikkeling. Lasergraveren, lasersnijden en abrasief waterstraalsnijden. · [#1392](https://github.com/jtreinders/Oefenlab/pull/1392) |
 | T-132 | Digitale tweeling productielijn  [Deels, virtuele lijnbouwer](../site/techniek/productielab/#lijnbouwer/vrij). Zie [Productielab](productielab.md). |
 | T-133 | OEE en bottlenecks  [In ontwikkeling](../site/techniek/productielab/#knelpunten/vrij). Zie [Productielab](productielab.md). |
-| T-134 | Machineveiligheid | [Deels, virtuele zones en botsingscontrole](../site/techniek/roboticalab/#robotcel/vrij). Zie [Roboticalab](roboticalab.md). |
-| T-135 | Predictief onderhoud | [Deels, diagnose op conditiegegevens zonder levensduurvoorspelling](../site/techniek/storingsdiagnoselab/#thermografie/vrij). Zie [Storingsdiagnoselab](storingsdiagnoselab.md). |
+| T-134 | Machineveiligheid | [Deels, virtuele zones en botsingscontrole](../site/techniek/roboticalab/#robotcel/vrij). Zie [Roboticalab](roboticalab.md). [Proef](../site/techniek/productielab/#sorteercel/vrij) · Aanvullend in ontwikkeling. Hek, noodstop, vergrendelde reset en start van de sorteercel. · [#1392](https://github.com/jtreinders/Oefenlab/pull/1392) |
+| T-135 | Predictief onderhoud | [Deels, diagnose op conditiegegevens zonder levensduurvoorspelling](../site/techniek/storingsdiagnoselab/#thermografie/vrij). Zie [Storingsdiagnoselab](storingsdiagnoselab.md). [Proef](../site/techniek/mechanismenlab/#conditie/vrij) · Aanvullend in ontwikkeling. Schatting uit conditiemetingen met instelbaar meetinterval en uitlijning. · [#1392](https://github.com/jtreinders/Oefenlab/pull/1392) |
 
 ### Voertuigen en mobiliteit
 

@@ -126,8 +126,9 @@ test('alle vrije modules geven bij standaard- en grenswaarden geldige metingen e
       if(module.draw)assert.doesNotMatch(module.draw(params,r,step,{overlay:module.overlays[0],flow:true}),/NaN|Infinity|undefined/,`SVG ${module.id}`);
     }
     assert.equal(module.questions.length,8);
-    for(const {prompt,options,feedback} of module.questions){
-      assert.ok(prompt&&feedback&&options.every(Boolean)&&new Set(options).size===3);
+    for(const {prompt,options,feedback,answer,unit} of module.questions){
+      // Meerkeuze, of een rekenvraag uit productietechniek/les.js (zoals bij warmte-krachtkoppeling).
+      assert.ok(prompt&&feedback&&(options?options.every(Boolean)&&new Set(options).size===3:Number.isFinite(answer)&&unit),module.id);
       assert.ok(!titles.has(prompt));titles.add(prompt);
     }
     if(module.calculate)for(let i=0;i<5;i++){

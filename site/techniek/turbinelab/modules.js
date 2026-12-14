@@ -1,3 +1,4 @@
+import {wkkModule} from './wkk.js';
 import {turbineCalculations} from '../machines/rekenvragen.js';
 import {range as R,choice as C,metric as M} from '../machines/gegevens.js';
 import {steam,brayton,propulsion,water,plant} from './model.js';
@@ -108,3 +109,5 @@ export const modules = [
   }
 ];
 modules.forEach((module,index)=>{module.questions=questions[index];module.calculate=turbineCalculations[module.id];module.oefenen=oefenvragen[module.id];});
+
+modules.push(wkkModule);
