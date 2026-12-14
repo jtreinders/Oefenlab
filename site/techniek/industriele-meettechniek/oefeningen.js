@@ -123,11 +123,32 @@ const prompts = {
   ]
 };
 
+// Terugrekenen of een eenheid omzetten: een andere denkstap dan de rekenvragen hierboven (#1408).
+const extra = {
+  druk: i => number(`Een sensor meet ${100 + 30 * i} kPa absolute druk. De luchtdruk is 100 kPa. Hoe groot is de overdruk?`, 30 * i, 'kPa', 'Reken terug: trek de luchtdruk eraf.', 'p overdruk = p absoluut − p atmosfeer.'),
+  temperatuur: i => number(`Een sensor geeft ${283 + 10 * i} K. Hoeveel °C is dat?`, 10 + 10 * i, '°C', 'Trek 273 af van de temperatuur in kelvin.', 'T in °C = T in K − 273.'),
+  debiet: i => number(`Het debiet is ${i} L/s. Hoeveel m³ per uur is dat?`, 3.6 * i, 'm³/h', 'Een uur heeft 3600 s. 1000 L is 1 m³.', 'Q = L/s × 3600 / 1000 = L/s × 3,6.'),
+  niveau: i => number(`Het water in een open tank staat ${(0.3 * i).toFixed(1)} m hoog. Gebruik ρ = 1000 kg/m³ en g = 10 m/s². Hoeveel kPa overdruk meet de sensor onderin?`, 3 * i, 'kPa', 'p = ρ × g × h geeft Pa. Deel door 1000 voor kPa.', 'p = 1000 × 10 × h. Elke meter water geeft 10 kPa.'),
+  kracht: i => number(`Een weegcel meet ${30 * i} N. Gebruik g = 10 N/kg. Hoe groot is de massa?`, 3 * i, 'kg', 'Reken terug met m = F / g.', 'm = F / g.'),
+  positie: i => number(`Een potentiometer van 100 mm geeft ${i} V bij 5 V voeding. Waar staat de loper?`, 20 * i, 'mm', 'Welk deel van 5 V is dat? Neem hetzelfde deel van 100 mm.', 'x = Vuit / 5 V × 100 mm.'),
+  encoders: i => number(`Een as draait ${60 * i} omw/min. De encoder geeft 16 pulsen per omwenteling. Welke frequentie meet je op kanaal A?`, 16 * i, 'Hz', 'Reken eerst om naar omwentelingen per seconde.', 'f = n/60 × N.'),
+  trilling: i => number(`Een trilling heeft een frequentie van ${5 * i} Hz. Hoe lang duurt één periode in ms?`, 200 / i, 'ms', 'T = 1/f geeft seconden. Vermenigvuldig met 1000.', 'T = 1/f.'),
+  scope: i => number(`Een signaal heeft ${50 * i} Hz. Hoeveel ms duurt één periode?`, 20 / i, 'ms', 'T = 1/f in seconden. Reken om naar ms.', 'T = 1/f.'),
+  signaal: i => number(`Een 4–20 mA-zender geeft ${4 + 4 * i} mA. Hoeveel procent van het bereik is dat?`, 25 * i, '%', 'Trek eerst 4 mA af. Het bereik is 16 mA.', '(I − 4) / 16 × 100%.'),
+  kalibratie: i => number(`Een drukzender met een bereik van 200 kPa wijkt ${i} kPa af. Hoeveel procent van het bereik is dat?`, i / 2, '%', 'Deel de afwijking door het bereik en vermenigvuldig met 100.', 'Afwijking / bereik × 100%.'),
+  pid: i => number(`FIC vraagt 2 L/s. De regelafwijking is ${(0.2 * i).toFixed(1)} L/s. Wat meet FT?`, 2 - 0.2 * i, 'L/s', 'Reken terug: regelafwijking = gewenst − gemeten.', 'gemeten = gewenst − regelafwijking.'),
+  analyse: i => number(`De transmissie is ${10 * i}%. Er vallen 200 lichteenheden op het monster. Hoeveel komen erdoor?`, 20 * i, 'lichteenheden', 'Neem het percentage van 200.', 'Doorgelaten = transmissie × invallend licht.')
+};
+
+// Een ronde: twee begripsvragen en vier rekenvragen van drie soorten. Nooit twee keer dezelfde soort na elkaar.
+// Basis: eenvoudige berekening, terugrekenen/omzetten, nog een eenvoudige en één stap moeilijker.
+// Gevorderd en Verdieping: eerst één niveau lager, dan het eigen niveau, terugrekenen en weer het eigen niveau.
 export function roundFor(id, level, rotation = 0) {
   const values = [1, 2, 3, 4].map((_, i) => (i + rotation) % 4 + 1);
   const [a, b] = concepts[id];
-  const calc = prompts[id][level];
-  return [a, calc(values[0]), calc(values[1]), b, calc(values[2]), calc(values[3])].map((q, index) => {
+  const t = prompts[id];
+  const rekensoorten = level === 0 ? [t[0], extra[id], t[0], t[1]] : [t[level - 1], t[level], extra[id], t[level]];
+  return [a, rekensoorten[0](values[0]), rekensoorten[1](values[1]), b, rekensoorten[2](values[2]), rekensoorten[3](values[3])].map((q, index) => {
     if (!q.other) return q;
     const options = [...q.other];
     options.splice((index + rotation + level) % 3, 0, q.correct);
