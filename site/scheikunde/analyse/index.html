@@ -16,6 +16,8 @@
 .an-beeld{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:10px}
 .an-beeld[hidden]{display:none}
 .an-svg{width:100%;height:100%}
+/* Smal scherm: de knoppen lopen door op een tweede regel; minder ronde hoeken, zodat geen knop wordt afgesneden. */
+@media (max-width:520px){.an-modus{border-radius:12px}}
 .an-svg text{font-family:"Atkinson Hyperlegible",sans-serif}
 .an-raster{stroke:#e5e7eb;stroke-width:1}.an-ax{stroke:#1b1b1b;stroke-width:2}
 .an-as{font-size:15px;fill:#374151}.an-at{font-size:17px;font-weight:700;fill:#1b1b1b}

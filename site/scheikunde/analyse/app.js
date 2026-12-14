@@ -61,7 +61,7 @@ function renderVrij() {
       <div><label for="vV">Volume ${esc((M.titratie(V.tit) || M.TITRATIES[0]).titrant)} bij het omslagpunt: <output id="vVo">${K(V.Vt, 2)} mL</output></label><input type="range" id="vV" min="5" max="35" step="0.05" value="${V.Vt}"></div>`;
   $('#left').innerHTML = `<section class="card"><div class="kop"><h2>Vrij proberen</h2>
       <details class="info"><summary aria-label="Wat doe je hier?"><span aria-hidden="true">?</span></summary><div><p>Bekijk massaspectra en IR-spectra van bekende stoffen. Lees een ijklijn af of bereken een gehalte uit een titratie. Verander de stof of de meetwaarde en kijk wat er gebeurt.</p></div></details></div>
-    <div class="seg" role="group" aria-label="Welke techniek?">${[['ms', 'Massaspectrum'], ['ir', 'IR'], ['ijk', 'Ijklijn'], ['tit', 'Titratie']].map(([k, n]) => `<button type="button" data-m="${k}" aria-pressed="${V.mode === k}">${n}</button>`).join('')}</div>
+    <div class="seg an-modus" role="group" aria-label="Welke techniek?">${[['ms', 'Massaspectrum'], ['ir', 'IR'], ['ijk', 'Ijklijn'], ['tit', 'Titratie']].map(([k, n]) => `<button type="button" data-m="${k}" aria-pressed="${V.mode === k}">${n}</button>`).join('')}</div>
     <div class="vrijform" style="margin-top:12px">${f}</div></section>
     <section class="card"><h3>Wat zie je?</h3><div id="uitw" class="uitwerking" aria-live="polite"></div></section>`;
   $('#left').querySelectorAll('[data-m]').forEach(b => b.onclick = () => { V.mode = b.dataset.m; bewaar('vrij', V); renderVrij(); });
