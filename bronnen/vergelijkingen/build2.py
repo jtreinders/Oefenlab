@@ -117,7 +117,10 @@ open(OUT+'index.html','w').write(index)
 shutil.copy(root/'balansmethode.html',OUT+'balansmethode.html')
 for bestand in [p['f'] for p in SITE] + ['index.html', 'balansmethode.html']:
     pad = uit / bestand
-    pad.write_text(over_onderdeel('wiskunde/vergelijkingen/' + bestand, maak_site(pad.read_text())))
+    html = maak_site(pad.read_text())
+    if 'rel="canonical"' not in html:   # eigen adres voor zoekmachines (sitemap)
+        html = re.sub(r'</title>\n', lambda m: m.group(0) + '<link rel="canonical" href="https://jtreinders.nl/wiskunde/vergelijkingen/' + bestand + '">\n', html, count=1)
+    pad.write_text(over_onderdeel('wiskunde/vergelijkingen/' + bestand, html))
 if CHECK:
     site = root.parents[1] / 'site/wiskunde/vergelijkingen'
     fout = [b for b in sorted(os.listdir(uit)) if not (site / b).exists() or not filecmp.cmp(uit / b, site / b, shallow=False)]
