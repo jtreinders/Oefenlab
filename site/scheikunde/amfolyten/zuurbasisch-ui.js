@@ -10,7 +10,7 @@ if(typeof document!=='undefined'&&document.getElementById('zbKeuze')){
  let voorspelling=null;
  function reset(){voorspelling=null;$('zbUitkomst').hidden=true;$('zbFb').textContent='Voorspel eerst: wordt de oplossing zuur of basisch?';document.querySelectorAll('[data-zb]').forEach(b=>{b.setAttribute('aria-pressed','false');b.disabled=false})}
  function toon(){
-  const id=$('zbKeuze').value,c=Number($('zbC').value);
+  const id=$('zbKeuze').value,c=Number(String($('zbC').value).trim().replace(',','.'));
   let r;try{if(!Number.isFinite(c)||c<.001||c>1)throw RangeError();r=amfolytOplossing(id,c)}catch{$('zbFb').textContent='Hint. Kies een concentratie van 0,001 tot en met 1 mol/L.';return}
   const k=constanten(id),a=AMFOLYTEN.find(x=>x.id===id),zuur=r.pH<7,b=benadering(id);
   $('zbK').textContent=`Kz (${a.formule} staat H⁺ af) = ${wet(k.kz)} · Kb (${a.formule} neemt H⁺ op) = ${wet(k.kb)} → ${k.overheerst==='zuur'?'Kz is groter: zuurgedrag wint.':'Kb is groter: basegedrag wint.'}`;
