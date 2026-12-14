@@ -4,10 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Boer in Groningen | Oefenlab</title>
+<link rel="canonical" href="https://jtreinders.nl/aardrijkskunde/boerenlab-groningen.html">
 <meta name="description" content="Serious game: run een gemengd boerenbedrijf op de Groninger klei. Weer, prijzen, bank, stikstof en nieuwe regels – 25 jaar lang.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Kalam:wght@400;700&display=swap">
+<link rel="stylesheet" href="../gedeeld/lettertypen.css">
 <style>
 /* Vormgeving in de stijl van Oefenlab (Reactielab, Formulelab): papier, inktlijnen, Kalam als handschrift */
 :root{
@@ -128,6 +127,7 @@ button.item:hover:not(:disabled){border-color:var(--accent)}
 
 /* scène */
 .akker{cursor:pointer}
+.akker > :not(.vlak){pointer-events:none}
 .akker .vlak{transition:stroke-width .15s}
 .akker:hover .vlak{stroke:var(--accent);stroke-width:5}
 .akker.dicht{cursor:not-allowed}
@@ -138,6 +138,13 @@ svg.geoogst .plant.mis{transform:scale(.6) rotate(-14deg);opacity:.75}
 svg.geoogst .opbrengst{opacity:1;transform:none}
 .figuur{cursor:pointer}
 .figuur:hover .lijf{stroke-width:4}
+.figuur:hover image{filter:drop-shadow(0 0 3px #f5e085)}
+.plant.mis image{filter:saturate(.45) sepia(.35)}
+#scene .plant.beeldplant{transform:none}
+.scheut{transform-box:fill-box;transform-origin:50% 100%;transform:scale(.7);transition:transform 1.6s cubic-bezier(.2,.8,.3,1)}
+svg.groeit .scheut,svg.geoogst .scheut{transform:scale(1)}
+svg.geoogst .mis .scheut{transform:scale(.65) rotate(-13deg);opacity:.77}
+@media (prefers-reduced-motion:reduce){.scheut{transition:none}}
 .weer{opacity:0;transition:opacity 1s;pointer-events:none}
 svg.groeit .weer,svg.geoogst .weer{opacity:1}
 .druppel{animation:val .7s linear infinite}
@@ -229,5 +236,7 @@ table.t tr.som td{border-top:2px solid var(--ink);font-weight:700}
 <script>
 /*__UI_GR__*/
 </script>
+
+<script src="../terug.js" data-plek="linksonder" defer></script>
 </body>
 </html>
