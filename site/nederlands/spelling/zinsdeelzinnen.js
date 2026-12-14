@@ -12,7 +12,7 @@ export default {
   uitleg: {
     wat: '<b>Leerjaar 2, vooral havo.</b> In een samengestelde zin is de bijzin vaak een <b>zinsdeel</b> van de hoofdzin. Dan heet hij een <b>zinsdeelzin</b>. <i>Hij vertelde <b>verrassend nieuws</b></i> (lv) wordt <i>Hij vertelde <b>dat hij gaat verhuizen</b></i> (lv-zin).',
     tabel: [['ow-zin', 'onderwerp', 'Wie het eerst komt, mag kiezen.'], ['lv-zin', 'lijdend voorwerp', 'Hij vertelde dat hij gaat verhuizen.'], ['mv-zin', 'meewerkend voorwerp', 'Wie nieuw is, geven we een rondleiding.'], ['bwb-zin', 'bijwoordelijke bepaling', 'Als het vriest, drinken we chocolademelk.']],
-    stappen: ['Maak de zin vragend: de hoofdzin komt vooraan.', 'Geef het begin en het einde van de bijzin aan.', 'Vervang de bijzin door een woord of woordgroep.', 'Ontleed de hoofdzin: welk zinsdeel is dat woord?', 'De bijzin is hetzelfde zinsdeel: ow-zin, lv-zin, mv-zin of bwb-zin.'],
+    stappen: ['Zoek de persoonsvorm van de hoofdzin.', 'Geef het begin en het einde van de bijzin aan.', 'Vervang de bijzin door een woord of woordgroep.', 'Ontleed de hoofdzin: welk zinsdeel is dat woord?', 'De bijzin is hetzelfde zinsdeel: ow-zin, lv-zin, mv-zin of bwb-zin.'],
     letop: ['Een bijzin met <i>dat</i> of <i>of</i> na <i>zeggen, weten, hopen, vragen</i> is meestal een lv-zin.', 'Een bijzin met <i>als, toen, omdat, doordat, nadat, zodra, terwijl</i> is meestal een bwb-zin.', 'Een bijzin met <i>wie</i> of <i>wat</i> vooraan kan een ow-zin, lv-zin of mv-zin zijn: ontleed de hoofdzin.'],
     voorbeelden: [
       { zin: '[Wie] [het] [eerst] [komt], mag kiezen.', tekst: 'De eerste mag kiezen: de bijzin is het onderwerp (ow-zin).' },
