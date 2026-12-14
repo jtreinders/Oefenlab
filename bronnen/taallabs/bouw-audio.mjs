@@ -89,14 +89,14 @@ for (const [lab, voorbeelden] of bronnen) {
         if (a.equals(b)) throw new Error(`Gelijke audio in een paar: ${lab}/${bestand} en ${tweede}`);
       }
     }
-    // Stemkeuze: per stem precies de voorbeelden in die taal zonder eigen spraakbron, en een kloppende stemmen.mjs.
+    // Stemkeuze: per stem precies de voorbeelden in die taal zonder eigen spraakbron, en een kloppende stemmen.js.
     for (const naam of labStemmen(voorbeelden)) {
       const verwachtStem = metStem(voorbeelden,stemTaal[naam]).map(([id]) => `${id}.mp3`).sort();
       const lijst = (await readdir(join(map,naam)).catch(() => [])).filter(f=>f.endsWith('.mp3')).sort();
       if (JSON.stringify(lijst) !== JSON.stringify(verwachtStem)) throw new Error(`Stembestanden wijken af voor ${lab}/${naam}`);
     }
-    const manifest = await readFile(join(map,'stemmen.mjs'),'utf8').catch(() => '');
-    if (manifest !== stemManifest(voorbeelden)) throw new Error(`stemmen.mjs is niet actueel voor ${lab}`);
+    const manifest = await readFile(join(map,'stemmen.js'),'utf8').catch(() => '');
+    if (manifest !== stemManifest(voorbeelden)) throw new Error(`stemmen.js is niet actueel voor ${lab}`);
   } else if (alleenStemmen) {
     // eSpeak overslaan
   } else {
@@ -134,7 +134,7 @@ for (const [lab, voorbeelden] of bronnen) {
         process.stdout.write(`${lab}/${naam}: ${stdout}`);
       } finally { await rm(temp,{ recursive:true,force:true }); }
     }
-    await writeFile(join(map,'stemmen.mjs'),stemManifest(voorbeelden));
+    await writeFile(join(map,'stemmen.js'),stemManifest(voorbeelden));
   }
   console.log(`${lab}: ${voorbeelden.length} lokale audiovoorbeelden`);
 }

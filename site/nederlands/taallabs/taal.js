@@ -39,7 +39,7 @@ export function schud(rij) {
 }
 
 // Stemkeuze per taal: Piper-stemmen (bronnen/taallabs/bouw-audio.mjs). De eerste stem per taal is de standaard.
-// Welke voorbeelden een bestand per stem hebben, staat in audio/stemmen.mjs; de rest speelt de standaardaudio.
+// Welke voorbeelden een bestand per stem hebben, staat in audio/stemmen.js (geen .mjs: de webserver geeft .mjs niet als JavaScript door).
 export const STEMMEN = {
   nl: [['pim', 'Pim (Nederlands)'], ['ronnie', 'Ronnie (Nederlands)'], ['nathalie', 'Nathalie (Vlaams)']],
   en: [['cori', 'Cori (Brits)'], ['alba', 'Alba (Schots)']],
@@ -63,7 +63,7 @@ export function kiesStem(taal, id) {
 export function voorlezer(map) {
   const audio = new Audio();
   let stemtaal = new Map();
-  import(new URL(`${map}/stemmen.mjs`, location.href).href).then(m => { if (m.stemtaal) stemtaal = m.stemtaal; }).catch(() => { /* geen stemmen: standaardaudio */ });
+  import(new URL(`${map}/stemmen.js`, location.href).href).then(m => { if (m.stemtaal) stemtaal = m.stemtaal; }).catch(() => { /* geen stemmen: standaardaudio */ });
   const status = tekst => { $('#melding').textContent = tekst; };
   let verzoek = 0;
   function stop() {
