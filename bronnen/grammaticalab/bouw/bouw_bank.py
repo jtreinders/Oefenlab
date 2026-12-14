@@ -176,8 +176,12 @@ def vg_ok(r):
     return True
 
 
+TAAL_WEG = set()   # 'x taal: …' in ww-vz.txt of tw-vg.txt: geen goed taalvoorbeeld, ook niet in Vrij proberen
+
+
 def extra_review():
     ok = {t: set() for t in EXTRA}
+    TAAL_WEG.clear()
     for naam in ('ww-vz.txt', 'tw-vg.txt'):
         pad = HIER / 'review' / naam
         if pad.exists():
@@ -185,6 +189,8 @@ def extra_review():
                 d = regel.split()
                 if len(d) >= 3 and not d[0].startswith('#') and d[2] == 'ok':
                     ok[d[1]].add(d[0])
+                elif len(d) >= 4 and not d[0].startswith('#') and d[2] == 'x' and d[3] == 'taal:':
+                    TAAL_WEG.add(d[0])
     return ok
 
 
@@ -260,8 +266,19 @@ def compact(r, topics, nagekeken, alleen_extra=False):
     return rec
 
 
+def corrigeer(K):
+    """Herstel bekende labelfouten in het corpus (audit 14-12-2026)."""
+    for r in K:
+        toks = r['tokens']
+        for j in range(1, len(toks)):
+            # 'een enkele weigering': enkel = 'één, los' (bijvoeglijk naamwoord), geen onbepaald telwoord
+            if toks[j][0].lower() in ('enkel', 'enkele') and toks[j][1] == 'tw' and toks[j - 1][0].lower() == 'een':
+                toks[j] = [toks[j][0], 'bn', '']
+
+
 def bouw():
     K = json.load(gzip.open(HIER / 'kandidaten.json.gz', 'rt', encoding='utf-8'))
+    corrigeer(K)
     per_id = {r['id']: r for r in K}
     WWVZ.update(extra_review())
     vul_namen(K)
@@ -271,6 +288,7 @@ def bouw():
     nagekeken = {}
     eigen_extra = (WWVZ['tw'] | WWVZ['vg']) - gezien   # zinnen uit review/tw-vg.txt die niet in de oude rondes zaten
     gezien |= eigen_extra
+    gezien |= TAAL_WEG   # bekende slechte taalvoorbeelden: niet als ongeziene zin in Vrij proberen
     for sleutel, ident in idx.items():
         if sleutel in weg or ident not in per_id:
             continue
