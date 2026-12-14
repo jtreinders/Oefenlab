@@ -194,7 +194,7 @@ window.ONDERDELEN = [
   {
     vak: "aardrijkskunde", onderwerp: "platentektoniek",
     titel: "Platentektoniek en aardbevingen", soort: "Lab",
-    schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
+    schooltype: "havo/vwo", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
     tekst: "Kies een plek op de kaart. Onderzoek plaatgrenzen, aardbevingen en tsunami’s.",
     zoektekst: "Onderzoek plaattektoniek, divergentie, convergentie, transformbreuken, subductie, gebergtevorming, vulkanisme, P- en S-golven en tsunami’s.",
     plaatje: "img/platentektonieklab.jpg",
