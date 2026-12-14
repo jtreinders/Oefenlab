@@ -414,6 +414,7 @@ body.leerpad-actief #pijl,body.leerpad-actief #tray,body.leerpad-actief #traytek
 <!-- /over-dit-onderdeel -->
 <script src="krachten-optellen.js"></script>
 <script src="krachten-beeldlaag.js"></script>
+<script src="krachten-veerunster.js"></script>
 <script>
 (function(){
 "use strict";
@@ -526,7 +527,18 @@ function sPara(){return '<g transform="translate(0 95)"><path class="f-rood rand
 function sLiftmens(){return '<path class="f-staal rand" d="M495 150H705V410H495Z"/><rect class="f-canvas rand" x="505" y="160" width="190" height="240"/><circle class="f-karton rand" cx="600" cy="245" r="18"/><path class="f-rood rand" d="M582 265H618V330H582Z"/><path class="lijn" d="M582 276L570 325 M618 276L630 325 M590 330V400H580 M610 330V400H620"/>'}
 
 // Het vectorbeeld blijft beschikbaar als de realistische beeldlaag niet laadt.
+if(window.KrachtenVeerunster){
+  sKrachtmeter=function(){return window.KrachtenVeerunster(S?.modus==='vrij')};
+}
 if(window.KrachtenBeeldlaag){
+  const b=window.KrachtenBeeldlaag;
+  const slee=sSlee,auto=sSleepauto,hellingVoor=sHelling,bootVoor=sBoot,bol=sBal,para=sPara;
+  sSlee=al=>b.sleep('slee',slee(al),al);
+  sSleepauto=al=>b.sleep('sleepauto',auto(al),al);
+  sHelling=al=>b.helling(hellingVoor(al),al,helling(al));
+  sBoot=mass=>b.boot(bootVoor(mass),(bootState(mass).draft-.44)*50);
+  sBal=()=>b.waterbol(bol());
+  sPara=()=>b.parachute(para());
   const beeld=(naam,orig)=>function(){return window.KrachtenBeeldlaag.omhul(naam,orig.apply(this,arguments))};
   sDoos=beeld('doos',sDoos);sLamp=beeld('lamp',sLamp);sBoek=beeld('boek',sBoek);sPot=beeld('bloempot',sPot);
   sLiftmens=beeld('lift',sLiftmens);sKar=beeld('kar',sKar);sWagen=beeld('winkelwagen',sWagen);sKist=beeld('kist',sKist);
@@ -678,7 +690,7 @@ function maakPool(){
     uitleg=gelijk?'Gelijke ladingen stoten elkaar af.':'Een positieve en een negatieve lading trekken elkaar aan.';soort='elektrische kracht'}
   var o=mengOpties(soort,KRACHTSOORTEN.filter(function(x){return x!=='zwaartekracht'||Math.random()<0.5}),4);
   if(o.indexOf(soort)<0)o[0]=soort;
-  return{herken:'pool',scene:sc,punt:null,hoek:0,mm:0,label:'',tekst:tekst,pijlen:'',
+  return{herken:'pool',scene:window.KrachtenBeeldlaag?window.KrachtenBeeldlaag.polen(sc,mag,L,R):sc,punt:null,hoek:0,mm:0,label:'',tekst:tekst,pijlen:'',
     vragen:[{vraag:'Trekken ze elkaar aan of stoten ze elkaar af?',opties:['ze trekken elkaar aan','ze stoten elkaar af'],goed:gelijk?1:0,uitleg:uitleg},
             {vraag:'Welke kracht werkt hier?',opties:o,goed:o.indexOf(soort),uitleg:KRACHTUITLEG[soort]}]};
 }
@@ -772,7 +784,7 @@ function maakHerken(){
   if(soort==='effect'){
     var e=kies(EFFECTEN),v=[{vraag:'Waaraan zie je dat hier een kracht werkt?',opties:EFFECT.slice(),goed:e.goed,uitleg:e.uitleg}];
     if(e.kracht){var o=mengOpties(e.kracht,KRACHTSOORTEN,4);v.push({vraag:'Welke kracht zorgt hiervoor?',opties:o,goed:o.indexOf(e.kracht),uitleg:KRACHTUITLEG[e.kracht]})}
-    return{herken:'effect',scene:e.scene(),punt:null,hoek:0,mm:0,label:'',tekst:e.tekst,vragen:v,pijlen:''};
+    return{herken:'effect',scene:window.KrachtenBeeldlaag?window.KrachtenBeeldlaag.beeldenEffect(EFFECTEN.indexOf(e),e.scene()):e.scene(),punt:null,hoek:0,mm:0,label:'',tekst:e.tekst,vragen:v,pijlen:''};
   }
   if(soort==='evenwicht'){
     var q=kies(EVENWICHT),z=maak(q[0]),o2=mengOpties(q[2],KRACHTSOORTEN.filter(function(x){return x!=='zwaartekracht'}),4);

@@ -7467,5 +7467,29 @@
       "natuurkunde/schaallab/assets/schaarse-waarnemingen/sirius-b.webp",
       "natuurkunde/schaallab/assets/extra/eso-42-planetoiden.jpg"
     ]
+  },
+  {
+    "id": "krachten-tekenen-resterende-realistische-beelden",
+    "publicatiedatum": null,
+    "titel": "Krachten tekenen met vernieuwde beelden",
+    "omschrijving": "Gebruik ook de vernieuwde boot, slee, helling, herkenbeelden en een duidelijk afleesbare veerunster. De krachtpijlen blijven op schaal en grijpen aan op de juiste plek.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/krachten/krachten-tekenen.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1557
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "img/krachten-tekenen.jpg",
+      "natuurkunde/krachten/krachten-tekenen.html",
+      "natuurkunde/krachten/krachten-beeldlaag.js",
+      "natuurkunde/krachten/krachten-veerunster.js",
+      "natuurkunde/krachten/beeld/kracht-boot-romp.webp",
+      "natuurkunde/krachten/beeld/kracht-slee.webp"
+    ]
   }
 ]
