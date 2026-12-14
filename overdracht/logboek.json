@@ -7924,5 +7924,25 @@
       "aardrijkskunde/boerenlab-sahel-beeld/volwassen-man.webp",
       "aardrijkskunde/boerenlab-sahel-beeld/volwassen-vrouw.webp"
     ]
+  },
+  {
+    "id": "grenzen-canonvensters",
+    "publicatiedatum": null,
+    "titel": "Grenzen door de tijd: canonvensters en de tien tijdvakken",
+    "omschrijving": "Bij elk peiljaar staan nu de canonvensters die erbij horen, met een link naar de Canon van Nederland. Er zijn zes plaatsen bij gekomen: Aken, de Beemster, Elmina, Waterloo, Srebrenica en Willemstad. Bij Uitleg zie je de tien tijdvakken en welke daarvan een kaart hebben.",
+    "vak": "geschiedenis",
+    "lab": "geschiedenis/tijdreislab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1620
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "geschiedenis/tijdreislab/atlas.js",
+      "geschiedenis/tijdreislab/app.js"
+    ]
   }
 ]
