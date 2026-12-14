@@ -86,3 +86,20 @@ test('vragen zijn intern consistent', () => {
     if (v.soort === 'regel') assert.equal(M.lorentz(v.regel.I, v.regel.B), v.regel.F);
   }
 });
+
+// Bronregel-controle (de schermcode heeft een DOM nodig): een nieuwe ronde begint zonder oude score.
+test('score wordt gewist bij een nieuwe ronde (ook na Stoppen)', async () => {
+  const {readFileSync} = await import('node:fs');
+  const src = readFileSync(new URL('../../../site/techniek/elektromotorlab/app.js', import.meta.url), 'utf8');
+  const start = src.match(/function startRonde\([^)]*\)\s*\{[^\n]*\}/);
+  assert.ok(start, 'startRonde gevonden');
+  assert.match(start[0], /\$\('#score'\)\.textContent\s*=\s*''/, 'startRonde wist #score');
+});
+
+test('polen heten N en Z (zoals in Magnetisme), niet S', async () => {
+  const {readFileSync} = await import('node:fs');
+  for (const f of ['app.js', 'model.js', 'index.html']) {
+    const src = readFileSync(new URL('../../../site/techniek/elektromotorlab/' + f, import.meta.url), 'utf8');
+    assert.doesNotMatch(src, /'S'|>S<|N naar S|KLEUR\.S\b/, f);
+  }
+});

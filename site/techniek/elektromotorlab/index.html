@@ -29,7 +29,13 @@
 .formules b{display:block;font-size:1.15rem}
 .eenheid{font-weight:700;color:var(--muted);align-self:center}
 body.vraag-actief #motorkeuze,body.vraag-actief #chipKracht{display:none}
-@media (max-width:880px){.stage{height:360px}body.vraag-actief .stage{height:250px}}
+@media (max-width:880px){.stage{height:360px}body.vraag-actief .stage{height:150px}}
+@media (max-width:880px){
+  /* Tijdens een vraag: beeld 150 px (LABSTIJL), alleen de pauzeknop blijft, klein in de hoek van het beeld. */
+  body.vraag-actief .viewer-card .vbar{position:absolute;top:4px;right:4px;padding:0;border:0;z-index:1}
+  body.vraag-actief .viewer-card .vbar>:not(#pauze){display:none}
+  body.vraag-actief .viewer-card .vbar #pauze{background:var(--card)}
+}
 </style>
 <script src="../../gedeeld/onderwijsvisie.js" defer></script>
 </head>
@@ -65,7 +71,7 @@ body.vraag-actief #motorkeuze,body.vraag-actief #chipKracht{display:none}
   <details class="card docent uitklap">
     <summary>Voor de docent: model en bronnen</summary>
     <p><b>Doelgroep.</b> Techniek (mbo-niveau) en als verdieping bij natuurkunde. Eén niveau, zonder niveauknop. De basis (veldlijnen, elektromagneet, dynamo, transformator) staat in het lab <a href="../../natuurkunde/magnetismelab/">Magnetisme</a>; de transformator komt in een eigen lab.</p>
-    <p><b>Rechterhandregel.</b> Strek je rechterhand: vingers langs het magneetveld B (van N naar S), duim langs de stroom I; de kracht F komt loodrecht uit de handpalm (F = I × B). ⊙ is stroom naar je toe, ⊗ van je af.</p>
+    <p><b>Rechterhandregel.</b> Strek je rechterhand: vingers langs het magneetveld B (van N naar Z), duim langs de stroom I; de kracht F komt loodrecht uit de handpalm (F = I × B). ⊙ is stroom naar je toe, ⊗ van je af.</p>
     <p><b>Gelijkstroommotor.</b> Eén spoel in een homogeen veld, van voren gezien, met een commutator van twee halve ringen. Het model rekent met echte waarden van een kleine 6 V-motor (wikkeling 2 Ω, motorconstante 0,015 V s/rad) en met de tegenspanning (de motor werkt ook als dynamo): I = (U − E<sub>tegen</sub>) / R. Daardoor daalt de stroom als de motor op toeren komt, en stijgt hij bij belasting. Het beeld draait 40 keer vertraagd; het toerental in de tabel is het echte. De temperatuur loopt versneld op.</p>
     <p><b>Stroom.</b> Voor de tegenspanning rekent het model met het gemiddelde van een anker met veel spoelen; het beeld toont één spoel. De temperatuur volgt de gemiddelde stroom van de laatste seconden.</p>
     <p><b>Borstelloze motor.</b> Vereenvoudigd: zes statorpolen, telkens één spoelpaar aan, 60° tot 120° vóór de rotor uit. Echte regelaars zetten vaak twee fasen tegelijk aan.</p>
