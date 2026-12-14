@@ -73,6 +73,23 @@ export function startSportApp(cfg) {
     const cy = Math.min(W + marge - h / 2, Math.max(-marge + h / 2, (y0 + y1) / 2));
     return {x0: cx - w / 2, x1: cx + w / 2, y0: cy - h / 2, y1: cy + h / 2};
   }
+  // De zoom volgt wat ertoe doet: ligt een punt buiten het kader, dan schuift het kader mee (zonder in of uit te zoomen).
+  // rand (in meter) houdt het punt iets van de rand. Tijdens het slepen is rand 0: dan schuift het bord alleen mee
+  // als je tot aan de rand sleept, zodat een speler niet vanzelf wegloopt onder je vinger.
+  function volg(z, punten, rand = null) {
+    if (!z) return z;
+    const w = z.x1 - z.x0, h = z.y1 - z.y0, r = rand ?? Math.min(w, h) * .12;
+    let x0 = z.x0, y0 = z.y0;
+    for (const p of punten.filter(Boolean)) {
+      if (p.x < x0 + r) x0 = p.x - r; else if (p.x > x0 + w - r) x0 = p.x + r - w;
+      if (p.y < y0 + r) y0 = p.y - r; else if (p.y > y0 + h - r) y0 = p.y + r - h;
+    }
+    x0 = Math.min(L + marge - w, Math.max(-marge, x0));
+    y0 = Math.min(W + marge - h, Math.max(-marge, y0));
+    return x0 === z.x0 && y0 === z.y0 ? z : {x0, x1: x0 + w, y0, y1: y0 + h};
+  }
+  // Is de bal uit, dan hoort ook de lijn waar hij overheen ging in beeld: het dichtstbijzijnde punt op die lijn.
+  const lijnBij = b => b && (b.x < 0 || b.x > L || b.y < 0 || b.y > W) ? {x: Math.min(L, Math.max(0, b.x)), y: Math.min(W, Math.max(0, b.y))} : null;
   const puntenVan = (actors, extra = {}, overlay = {}) => {
     const pts = Object.values(actors);
     const ref = r => typeof r === 'string' ? actors[r] : r && {x: r[0] * L, y: r[1] * W};
@@ -287,8 +304,11 @@ export function startSportApp(cfg) {
     const u = tool().uitkomst(actors, keuzes());
     const extra = {pijlen: [], lijnen: [], ...(u.extra || {}), nadruk: [...(u.extra?.nadruk || []), vrij.gekozen].filter(id => id !== 'bal')};
     const overlay = u.overlay || {};
-    // In Vrij proberen ligt de zoom vast zolang je sleept; hij wordt opnieuw bepaald bij een nieuw hulpmiddel of de beginstand.
+    // In Vrij proberen ligt de grootte van de zoom vast; hij wordt opnieuw bepaald bij een nieuw hulpmiddel of de beginstand.
+    // Het kader schuift wel mee met de bal, de lijn waar de bal overheen gaat en de gekozen speler (die als laatste, die gaat voor).
     if (vrij.zoom === null) vrij.zoom = zoomVoor([...puntenVan(actors), ...(tool().zoomExtra || [])]) || false;
+    const gekozen = actors[vrij.gekozen];
+    vrij.zoom = volg(vrij.zoom, vrij.gekozen === 'bal' ? [lijnBij(actors.bal), gekozen] : [actors.bal, lijnBij(actors.bal), gekozen], vrij.drag ? 0 : null);
     teken(actors, extra, overlay, vrij.gekozen === 'bal' ? null : vrij.gekozen, vrij.zoom || null);
     field.view.setAttribute('aria-label', `Speelbord: ${tool().naam}.`);
     onderschrift(`Vrij proberen · ${tool().naam}`, u.noot ? ' ' + u.noot : '');
@@ -380,6 +400,7 @@ export function startSportApp(cfg) {
     if (q.type === 'plek' && round.picked) overlay.punt = {...round.picked, kleur: round.solved ? '#17703f' : round.kind === 'bad' ? '#b3261e' : '#16233b'};
     // De zoom ligt vast per vraag, zodat het bord niet verspringt tijdens het slepen. Plekvragen tonen altijd het hele veld.
     if (round.zoom === undefined) round.zoom = q.type === 'plek' || bord.heelVeld ? null : zoomVoor(puntenVan(round.actors, extra, overlay));
+    if (q.type === 'sleep') round.zoom = volg(round.zoom, [round.actors[q.speler]], round.drag ? 0 : null);
     teken(round.actors, extra, overlay, q.type === 'speler' ? round.picked : null, round.zoom);
     field.view.setAttribute('aria-label', `Speelbord bij vraag ${round.i + 1}: ${q.alt}`);
     srText.textContent = q.alt;
@@ -593,7 +614,7 @@ export function startSportApp(cfg) {
   });
   const stopDrag = event => {
     if (vrij.drag?.pointer === event.pointerId) { vrij.drag = null; paintFree(true); }
-    if (round?.drag?.pointer === event.pointerId) { round.drag = null; clearBad(); announceDrag(); }
+    if (round?.drag?.pointer === event.pointerId) { round.drag = null; clearBad(); announceDrag(); paintPractice(); }
   };
   for (const type of ['pointerup', 'pointercancel']) field.view.addEventListener(type, stopDrag);
 

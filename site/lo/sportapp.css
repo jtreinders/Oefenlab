@@ -14,6 +14,11 @@
 .sa-beeld .btn{min-height:44px;padding-block:4px;font-size:.92rem}
 .sa-beeld .btn[aria-pressed=true]{background:var(--wash);border-color:var(--vak);color:var(--ink)}
 
+/* Telefoon rechtop: het bord gebruikt de hele schermbreedte (geen witrand en rand opzij), zodat het zo groot mogelijk is. */
+@media (max-width:560px){
+  body:not(.sa-groot) .sport-layout .viewer-card{margin-inline:-16px;border-inline:0;border-radius:0}
+}
+
 /* Groot beeld: het bord vult het scherm (ook als volledig scherm niet kan, zoals op een iPhone). */
 body.sa-groot{overflow:hidden}
 body.sa-groot .sport-layout .viewer-card,.sport-layout .viewer-card:fullscreen{position:fixed!important;inset:0;z-index:60;margin:0;border-radius:0;max-width:none;width:100%;height:100%;
