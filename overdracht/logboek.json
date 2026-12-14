@@ -7740,5 +7740,26 @@
       "hoger-onderwijs/conformaties/index.html",
       "hoger-onderwijs/reactiemechanismen/oefen.js"
     ]
+  },
+  {
+    "id": "fix-ak-bio-nk-20261214",
+    "publicatiedatum": null,
+    "titel": "Oefenen bij het model: platentektoniek, waterbeheer, temperatuurregeling en schaal",
+    "omschrijving": "Vier labs hebben een nieuw Oefenen. De vragen gebruiken het beeld: je kiest een plek op de wereldkaart, leest een doorsnede af of leest de schaalbalk af. Elk fout antwoord krijgt eigen uitleg, en dezelfde vraag komt niet direct terug. Platentektoniek begint met \"Waarom beeft de aarde?\" en Sluizen, dijken en polders met \"Waarom loopt Nederland niet onder?\". Temperatuurregeling heeft een basislaag zonder watt, met vet en kleding. Van atoom tot heelal toont eerst bekende dingen en zet atomen en kernen als middellijn op de liniaal.",
+    "vak": "aardrijkskunde",
+    "lab": null,
+    "onderdeel": "Platentektoniek, Sluizen, dijken en polders, Temperatuurregeling en Van atoom tot heelal",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/oefenmotor.js",
+      "aardrijkskunde/platentektonieklab/vragen.js",
+      "aardrijkskunde/waterbouwlab/vragen.js",
+      "biologie/ademhaling/temperatuur.js",
+      "natuurkunde/schaallab/werkvormen.js"
+    ]
   }
 ]
