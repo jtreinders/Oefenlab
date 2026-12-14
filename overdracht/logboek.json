@@ -7536,5 +7536,28 @@
       "duits/grammatica/dativ.js",
       "duits/grammatica/meervoud.js"
     ]
+  },
+  {
+    "id": "topografie-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw: topografie oefenen",
+    "omschrijving": "Oefen provincies, steden, landen, hoofdsteden, zeeën, rivieren en gebergten van Nederland, Europa en de wereld. Wijs aan op een blinde kaart, benoem een plek, koppel een land aan de hoofdstad of maak een toets. Je docent kan een eigen lijst als link delen.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/topografie/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1564
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/topografie/index.html",
+      "aardrijkskunde/topografie/app.js",
+      "aardrijkskunde/topografie/data-nederland.js",
+      "aardrijkskunde/topografie/data-europa.js",
+      "aardrijkskunde/topografie/data-wereld.js"
+    ]
   }
 ]
