@@ -476,7 +476,7 @@ window.ONDERDELEN = [
 
   {
     vak: "nederlands", onderwerp: "lezen",
-    titel: "Tekstenbank", soort: "Hulpmiddel", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
+    titel: "Tekstenbank", soort: "Hulpmiddel", schooltype: "beide", bouw: "beide",
     tekst: "Vind echte teksten, van reclameaffiches tot verhalen en recepten. Zoek op tekstdoel.", zoektekst: "Vind echte teksten, van reclameaffiches tot verhalen en recepten. Zoek op tekstdoel en vergelijk oude kinderboekfragmenten met een versie in modern Nederlands.",
     plaatje: "img/tekstenbank.jpg",
     bestand: "nederlands/tekstenbank/index.html"
