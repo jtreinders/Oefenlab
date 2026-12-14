@@ -893,6 +893,14 @@ window.ONDERDELEN = [
 
   {
     vak: "nederlands", onderwerp: "stijl",
+    titel: "Schooltaalwoorden", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Verklaar, vergelijk of noem? Leer wat een toetsvraag van je vraagt en wat oorzaak en gevolg zijn.", zoektekst: "Schooltaalwoorden voor alle vakken: opdrachtwoorden (noem, beschrijf, verklaar, vergelijk, leg uit, vat samen, onderbouw, bereken) en begrippen (oorzaak, gevolg, kenmerk, hypothese, conclusie, criterium). Leerjaar 1.",
+    plaatje: "img/nederlands-schooltaalwoorden.jpg",
+    bestand: "nederlands/spelling/schooltaalwoorden.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "stijl",
     titel: "Woordvorming", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
     tekst: "Zonnebril of schoonheid: samenstelling of afleiding? Oefen met voor- en achtervoegsels.", zoektekst: "Zonnebril of schoonheid: samenstelling of afleiding? Oefen morfemen, voor- en achtervoegsels. Leerjaar 2.",
     plaatje: "img/nederlands-woordvorming.jpg",
