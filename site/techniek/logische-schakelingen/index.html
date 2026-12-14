@@ -51,6 +51,8 @@
 <script src="../../gedeeld/onderwijsvisie.js" defer></script>
 </head>
 <body data-vak="techniek">
+<script>/* Niveau 3 (Digitale techniek) staat bij Hoger onderwijs: de terug-link gaat daarheen (besluit JT). */
+if (new URLSearchParams(location.search).get('niveau') === '3') document.body.dataset.terug = 'hoger-onderwijs';</script>
 <div class="wrap">
   <header class="top">
     <div style="min-width:0"><h1 class="logo">Logische schakelingen <small>poorten, systeembord en digitale techniek</small></h1><oefenlab-visie></oefenlab-visie></div>
