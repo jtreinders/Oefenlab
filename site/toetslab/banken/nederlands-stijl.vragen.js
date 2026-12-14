@@ -1,6 +1,6 @@
 /* Vragenbank: Nederlands, woorden en stijl (leerjaar 2)
    Eigen vragen bij de labs Schooltaalwoorden (leerjaar 1), Woordvorming, Beeldspraak, Stijlfiguren en Stijlfouten in nederlands/spelling/.
-   Eén leerdoel per lab (ook Stijlfiguren in gedichten in nederlands/stijlfiguren-in-gedichten/), zodat Zo leer je dit per leerdoel naar het juiste lab kan linken.
+   Eén leerdoel per lab (ook Stijlfiguren in gedichten in nederlands/stijlfiguren-in-gedichten/). Schooltaalwoorden (leerjaar 1) staat in nederlands-woordenschat. zodat Zo leer je dit per leerdoel naar het juiste lab kan linken.
    Begrippen volgen de uitleg in die labs (vergelijking met of zonder als; metafoor = alleen het beeld).
    Velden: zie banken/LEESMIJ.txt. Geen tekst uit een methode. */
 (function(){
@@ -15,7 +15,6 @@ TOETSLAB.add({
   object:{t:'Je haalt vergelijking en metafoor door elkaar',tip:'Staat het echte ding (het object) er ook bij? Dan is het een vergelijking, ook zonder als.'},
  },
  leerdoelen:[
-  {id:'schooltaal',t:'Je weet wat schooltaalwoorden betekenen: wat een opdrachtwoord als verklaar of vergelijk van je vraagt, en wat begrippen als oorzaak en hypothese zijn.',lab:L('schooltaalwoorden','Schooltaalwoorden')},
   {id:'woordvorming',t:'Je kunt samenstellingen en afleidingen herkennen en weet wat morfemen, voorvoegsels en achtervoegsels zijn.',lab:L('woordvorming','Woordvorming')},
   {id:'beeldspraak',t:'Je kunt een vergelijking, metafoor en personificatie herkennen en uitleggen wat er bedoeld wordt.',lab:L('beeldspraak','Beeldspraak')},
   {id:'stijlfiguren',t:'Je kunt opsomming, opsomming in drieën, drieslag, climax, overdrijving en tegenstelling herkennen.',lab:L('stijlfiguren','Stijlfiguren')},
@@ -24,13 +23,6 @@ TOETSLAB.add({
   {id:'taalvarianten',t:'Je kunt taalvarianten (dialect, vaktaal, jongerentaal, straattaal, fantasietaal) en soorten neologismen herkennen.',lab:L('nieuwe-taal','Nieuwe taal')},
  ],
  vragen:[
- /* ---------- schooltaalwoorden (leerjaar 1) ---------- */
- {id:'sw1',rtti:'R',ld:'schooltaal',type:'mc',q:'Wat moet je doen bij de vraag: “<b>Verklaar</b> waarom ijs op water drijft.”?',opts:['De oorzaak of reden geven.','Een korte opsomming geven.','Beschrijven hoe ijs eruitziet.'],a:0,uitleg:'Verklaren is de oorzaak of reden geven. In je antwoord staat vaak doordat of omdat.'},
- {id:'sw2',rtti:'T1',ld:'schooltaal',type:'koppel',q:'Koppel elk opdrachtwoord aan wat je dan doet.',paren:[['noem','een korte opsomming geven'],['vergelijk','overeenkomsten en verschillen geven'],['vat samen','kort de hoofdzaken vertellen']],p:2,uitleg:'Noem: alleen opsommen. Vergelijk: wat is hetzelfde en wat is anders. Vat samen: kort de belangrijkste punten.'},
- {id:'sw3',rtti:'R',ld:'schooltaal',type:'mc',q:'Wat is een <b>hypothese</b>?',opts:['Een verwachting die je nog moet testen.','De uitkomst aan het eind van een proef.','De plek waar je informatie vandaan hebt.'],a:0,uitleg:'Een hypothese schrijf je op vóór de proef. De uitkomst na de proef is de conclusie. De plek waar je informatie vandaan hebt is de bron.'},
- W('sw4','T1','schooltaal','Door de regen is de straat nat. De regen is de … van de natte straat. Typ het woord.','oorzaak','De oorzaak is waardoor iets gebeurt. De natte straat is het gevolg.'),
- {id:'sw5',rtti:'T2',ld:'schooltaal',type:'mm',q:'Bij welke vragen moet je in je antwoord een <b>reden</b> geven?',opts:['Verklaar waarom metaal koud aanvoelt.','Noem drie metalen.','Beargumenteer of mobieltjes in de klas mogen.','Bereken de snelheid van de trein.'],a:[0,2],p:2,uitleg:'Bij verklaar geef je de oorzaak of reden. Bij beargumenteer geef je je mening met redenen. Bij noem en bereken geef je geen reden.'},
- {id:'sw6',rtti:'I',ld:'schooltaal',type:'mc',q:'De toetsvraag is: “<b>Vergelijk</b> een kikker met een pad.” Sem schrijft: “Een pad heeft een ruwe huid en een kikker een gladde huid.” Wat ontbreekt er nog in zijn antwoord?',opts:['Een overeenkomst.','Een verschil.','Een berekening.'],a:0,uitleg:'Sem noemt een verschil (de huid). Bij vergelijken geef je ook een overeenkomst, bijvoorbeeld: het zijn allebei amfibieën.'},
  /* ---------- woordvorming ---------- */
  {id:'st1',rtti:'R',ld:'woordvorming',type:'mc',q:'Wat is een <b>morfeem</b>?',opts:['Het kleinste stukje van een woord met een eigen betekenis.','Een letter die je niet uitspreekt.','Een woord van twee lettergrepen.'],a:0,uitleg:'Een morfeem is het kleinste woorddeel met een eigen betekenis, zoals on-, vriend en -elijk in onvriendelijk.'},
  {id:'st2',rtti:'T1',ld:'woordvorming',type:'koppel',q:'Koppel elk woord aan de soort.',paren:[['boekenkast','samenstelling'],['schoonheid','afleiding']],p:1,uitleg:'Boek en kast kunnen allebei los staan: samenstelling. -heid kan niet los staan: afleiding.'},
