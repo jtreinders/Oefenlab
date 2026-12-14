@@ -296,7 +296,7 @@ function vraagTrafo(rnd) {
     const Is = kies(rnd, [0.5, 1, 2, 2.5, 4]), P = Us * Is;
     return {niveau: 6, tag: 'ideale transformator', vraag: `Ideale transformator. Up = ${Up} V, Us = ${komma(Us)} V. De secundaire stroom is ${komma(Is)} A.`, groot: 'Bereken de primaire stroom Ip.', beeld: {...beeld, verbergUs: false},
       stappen: [getal('Vermogen aan de secundaire kant (P = U × I)', P, {tussen: true, eenheid: 'W', hint: `P = ${komma(Us)} × ${komma(Is)}`}),
-        getal('Primaire stroom Ip', P / Up, {eenheid: 'A', tol: 0.02, hint: 'Bij een ideale transformator is Pp = Ps. Dus Ip = P : Up.'})],
+        getal('Primaire stroom Ip', P / Up, {eenheid: 'A', tol: 0.02, afrond: 2, hint: 'Bij een ideale transformator is Pp = Ps. Dus Ip = P : Up.'})],
       uitleg: `Ps = ${komma(Us)} × ${komma(Is)} = ${komma(P)} W. Ideaal: Pp = Ps, dus Ip = ${komma(P)} : ${Up} = ${komma(P / Up, 3)} A.`, kort: `Ip = ${komma(P / Up, 3)} A`};
   }
   if (soort === 'gelijk') return {niveau: 6, tag: 'gelijkspanning', vraag: 'Je sluit een transformator aan op een batterij (gelijkspanning).', groot: 'Welke spanning levert de secundaire spoel?', beeld: {...beeld, wissel: false},
@@ -319,6 +319,8 @@ export function maakVraag(niveau, rnd = Math.random) {
 }
 export function getalGoed(stap, waarde) {
   if (!Number.isFinite(waarde)) return false;
+  // Kleine antwoorden (zoals Ip): ook goed als het netjes op `afrond` decimalen is afgerond (0,026 A → 0,03 A).
+  if (stap.afrond != null && waarde > 0 && Math.abs(waarde - stap.antwoord) <= 0.5 * 10 ** -stap.afrond + 1e-9) return true;
   const a = Math.abs(stap.antwoord);
   const marge = stap.tol === 0 ? 0.001 : Math.max(a * (stap.tol ?? 0.01), Math.min(0.05, a * 0.1));
   return Math.abs(waarde - stap.antwoord) <= marge;
