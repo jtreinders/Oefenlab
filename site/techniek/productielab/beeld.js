@@ -24,9 +24,11 @@ export function band(p,s,t,v) {
     r(447,130,10,89,matrijs)+r(429,125,43,20,frame)+c(459,134,4,s.sensor?'#86d689':'#db7c42')+
     lijn('M448 147V209',s.sensor?'#8d551d':'#4c8291',1)+
     s.producten.map(a=>doos(80+445*a.positie,216,['#347aa6','#bf693d','#3d886a'][a.id%3])).join('')+
+    // Wachtzone: hier wachten producten die de band nog niet op kunnen. Het vlak is altijd zichtbaar, ook als de wachtrij leeg is.
+    '<rect x="44" y="136" width="148" height="32" rx="5" fill="#e6eef4" stroke="#5f7d91" stroke-width="1.5" stroke-dasharray="6 4"/>'+
     repeat(Math.min(6,s.wachtrij),i=>doos(52+i*22,163,'#c8af95',.72))+
     stroom(v,'M116 250H455',t)+
-    metLabels([['Transportband',127,91,183,224],['Fotocel',452,86,450,133],['Aandrijving',564,313,527,255,'end'],['Wachtzone',37,127,82,163]]);
+    metLabels([['Transportband',127,91,183,224],['Fotocel',452,86,450,133],['Aandrijving',564,313,527,255,'end'],['Wachtzone',46,118,86,136]]);
 }
 
 export function sorteer(p,s,t,v) {
@@ -80,7 +82,7 @@ function machine(x,y,n) {
   return r(x-32,y-70,64,69,kap,6)+r(x-24,y-55,48,55,'#e3eff4',2)+gereedschap+
     bolt(x-22,y-63,3)+bolt(x+22,y-63,3)+c(x+22,y-62,3,stil?'#b74526':'#83c590');
 }
-export function stroomlijn(s,verbindingen,t,v) {
+export function stroomlijn(s,verbindingen,t,v,{nummers=false}={}) {
   const aantal=s.stations.length;
   const stap=aantal<=1?0:508/(aantal-1);
   const xy=new Map(s.stations.map((n,i)=>[n.id,[66+i*stap,n.laan===1?255:171]]));
@@ -108,6 +110,8 @@ export function stroomlijn(s,verbindingen,t,v) {
             (a.basis?r(px,py-5,16,5,staal,1):'')+
             (a.gemonteerd||a.gesloten?pad(`M${px} ${py-15}l9 -7h16l-9 7Z`,staal):'');
         }).join('')+
+        // In de lijnbouwer staat het nummer uit de keuzelijsten Van en Naar in een rondje boven de naam.
+        (nummers?c(x,y-101,11,'#fff')+text(n.id+1,x,y-96):'')+
         text(symbolen[n.soort]??n.soort,x,y-79)+
         (n.soort==='Productbron'?text(`${s.voorBron} wacht`,x,y+58):n.soort==='Productuitvoer'?text(`${s.uitgangen?.[n.id]??0} gereed`,x,y+58):
           text(station.stil?'Storing':n.soort==='Buffer'?`${n.items.length}/${n.capaciteit} in buffer`:`${Math.round(n.bezetting*100)}% bezet`,
