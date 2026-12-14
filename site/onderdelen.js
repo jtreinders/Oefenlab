@@ -2154,7 +2154,7 @@ window.ONDERDELEN = [
   {
     vak: "techniek", onderwerp: "motoren",
     titel: "Verbrandingsmotoren",
-    schooltype: "geen", bouw: "geen", kwaliteitsstatus: "ontwikkeling",
+    schooltype: "vmbo", mbo: true, bouw: "geen", kwaliteitsstatus: "ontwikkeling",
     soort: "Lab",
     tekst: "Kijk in een tweetakt-, viertakt- en dieselmotor en volg de slagen en de kleppen.", zoektekst: "Kijk in een tweetakt-, viertakt- en dieselmotor. Volg de slagen, de kleppen en de nokkenas, en reken aan slagvolume en compressieverhouding. Volg ook vier cilinders, ontstekingsvolgorde, sportieve kleptiming en gasdrukkoppel.",
     plaatje: "img/motorenlab.jpg",
@@ -2163,7 +2163,7 @@ window.ONDERDELEN = [
   {
     vak: "techniek", onderwerp: "motoren",
     titel: "Elektromotoren",
-    schooltype: "geen", bouw: "geen", kwaliteitsstatus: "ontwikkeling",
+    schooltype: "vmbo", mbo: true, bouw: "geen", kwaliteitsstatus: "ontwikkeling",
     soort: "Lab",
     tekst: "Kijk in een gelijkstroommotor, een borstelloze motor en een draaistroommotor.", zoektekst: "Kijk in een gelijkstroommotor, een borstelloze motor en een draaistroommotor. Oefen met de rechterhandregel, de commutator, vermogen en rendement, en zoek storingen.",
     plaatje: "img/elektromotorlab.jpg",
@@ -2172,7 +2172,7 @@ window.ONDERDELEN = [
   {
     vak: "techniek", onderwerp: "motoren",
     titel: "Stoom en warmte",
-    schooltype: "geen", bouw: "geen", kwaliteitsstatus: "ontwikkeling",
+    schooltype: "beide", mbo: true, bouw: "geen", kwaliteitsstatus: "ontwikkeling",
     soort: "Lab",
     tekst: "Kijk in een stoommachine, een Stirlingmotor en een centrale. Hoe wordt warmte arbeid?", zoektekst: "Kijk in een stoommachine, een Stirlingmotor en een centrale met stoomturbine. Ontdek hoe warmte arbeid wordt en reken met de energiebalans, het rendement en Carnot.",
     plaatje: "img/stoomlab.jpg",
@@ -2181,7 +2181,7 @@ window.ONDERDELEN = [
   {
     vak: "techniek", onderwerp: "motoren",
     titel: "Hydrauliek",
-    schooltype: "geen", bouw: "geen", kwaliteitsstatus: "ontwikkeling",
+    schooltype: "vmbo", mbo: true, bouw: "geen", kwaliteitsstatus: "ontwikkeling",
     soort: "Lab",
     tekst: "Pomp een hydraulische krik op en reken met druk, kracht, debiet en snelheid.", zoektekst: "Pomp een hydraulische krik op en bedien een hefplatform met pomp, overdrukventiel, stuurventiel en cilinder. Reken met druk, kracht, debiet en snelheid.",
     plaatje: "img/hydraulieklab.jpg",
@@ -2190,7 +2190,7 @@ window.ONDERDELEN = [
   {
     vak: "techniek", onderwerp: "motoren",
     titel: "Overbrengingen",
-    schooltype: "geen", bouw: "geen", kwaliteitsstatus: "ontwikkeling",
+    schooltype: "beide", mbo: true, bouw: "geen", kwaliteitsstatus: "ontwikkeling",
     soort: "Lab",
     tekst: "Laat tandwielen, een versnellingsbak en een differentieel draaien.", zoektekst: "Laat tandwielen, een versnellingsbak en een differentieel draaien. Reken met de overbrengingsverhouding, het toerental, het koppel en de snelheid van een auto.",
     plaatje: "img/transmissielab.jpg",
@@ -2198,7 +2198,7 @@ window.ONDERDELEN = [
   },
   {
     vak: "techniek", onderwerp: "motoren",
-    titel: "Mechanismenlab",
+    titel: "Lagers, koppelingen en mechanismen",
     schooltype: "beide", mbo: true, hogeronderwijs: true, bouw: "geen", kwaliteitsstatus: "ontwikkeling",
     soort: "Lab",
     tekst: "Laat lagers, koppelingen, stangen en een lineaire as bewegen.",
@@ -2209,7 +2209,7 @@ window.ONDERDELEN = [
   {
     vak: "techniek", onderwerp: "installaties",
     titel: "Warmtepomp en koelkast",
-    schooltype: "geen", bouw: "geen", kwaliteitsstatus: "ontwikkeling",
+    schooltype: "vmbo", mbo: true, bouw: "geen", kwaliteitsstatus: "ontwikkeling",
     soort: "Lab",
     tekst: "Volg het koudemiddel door een warmtepomp, een koelkast en een airco.", zoektekst: "Volg het koudemiddel door een warmtepomp, een koelkast en een airco. Ontdek hoe warmte van koud naar warm gaat en reken met de energiebalans en de COP.",
     plaatje: "img/warmtepomplab.jpg",
@@ -2308,7 +2308,7 @@ window.ONDERDELEN = [
   {
     vak: "techniek", onderwerp: "automatisering",
     titel: "Besturen met een PLC",
-    schooltype: "geen", bouw: "geen", kwaliteitsstatus: "ontwikkeling",
+    schooltype: "vmbo", mbo: true, bouw: "geen", kwaliteitsstatus: "ontwikkeling",
     soort: "Lab",
     tekst: "Bedien een transportband, een tank en een pers met een PLC en zoek storingen.", zoektekst: "Bedien een transportband, een tank met pomp en een pers met een PLC. Lees het contactplan, leer zelfhouding en timers, en zoek storingen met de LED's.",
     plaatje: "img/plclab.jpg",
@@ -2326,7 +2326,7 @@ window.ONDERDELEN = [
   {
     vak: "techniek", onderwerp: "verbinden",
     titel: "Lassen",
-    schooltype: "geen", bouw: "geen", kwaliteitsstatus: "ontwikkeling",
+    schooltype: "vmbo", mbo: true, bouw: "geen", kwaliteitsstatus: "ontwikkeling",
     soort: "Lab",
     tekst: "Bekijk MIG/MAG-, TIG-, elektrode- en puntlassen. Leer veilig lassen.", zoektekst: "Bekijk MIG/MAG-lassen, TIG-lassen, elektrodelassen en puntlassen. Herken de methodes, reken met de warmte-inbreng en leer veilig lassen en lasfouten herkennen.",
     plaatje: "img/laslab.jpg",

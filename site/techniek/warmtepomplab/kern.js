@@ -170,8 +170,8 @@ function vraagCarnot(rnd) {
   const c = warm ? Tw / (Tw - Tk) : Tk / (Tw - Tk);
   return {niveau: 5, tag: warm ? 'hoogste COP verwarmen' : 'hoogste COP koelen', vraag: p.z, groot: 'Wat is de hoogst haalbare COP?',
     beeld: {toestel: t.id, naCop: true},
-    stappen: [getal('T_w (warme kant)', Tw, {eenheid: 'K', tol: 0, tussen: true, hint: 'T = t + 273'}),
-      getal('T_k (koude kant)', Tk, {eenheid: 'K', tol: 0, tussen: true, hint: 'T = t + 273'}),
+    stappen: [getal('T_w (warme kant)', Tw, {eenheid: 'K', tol: 0, tussen: true, hint: 'T = t + 273 (of + 273,15)'}),
+      getal('T_k (koude kant)', Tk, {eenheid: 'K', tol: 0, tussen: true, hint: 'T = t + 273 (of + 273,15)'}),
       getal('Hoogste COP', c, {tol: 0.02, hint: warm ? `COP_max = T_w : (T_w − T_k) = ${Tw} : ${Tw - Tk}` : `COP_max = T_k : (T_w − T_k) = ${Tk} : ${Tw - Tk}`})],
     uitleg: `${warm ? `${Tw} : (${Tw} − ${Tk})` : `${Tk} : (${Tw} − ${Tk})`} = ${komma(c)}. Een echt toestel haalt minder.`, kort: `COP_max = ${komma(c)}`};
 }
@@ -221,12 +221,8 @@ function vraagBegrip(rnd) {
 }
 const MAKERS = {1: vraagOnderdeel, 2: vraagGebeurt, 3: vraagBalans, 4: vraagCop, 5: vraagCarnot, 6: vraagKosten, 7: vraagBegrip};
 export function maakVraag(niveau, rnd = Math.random) { const n = niveau === 8 ? 1 + Math.floor(rnd() * 7) : niveau; return MAKERS[n](rnd); }
-export function getalGoed(stap, waarde) {
-  if (!Number.isFinite(waarde)) return false;
-  const a = Math.abs(stap.antwoord), tol = stap.tol ?? 0.01;
-  const marge = tol === 0 ? 0.001 : a < 1 ? a * Math.max(tol, 0.01) : Math.max(a * tol, 0.05);
-  return Math.abs(waarde - stap.antwoord) <= marge;
-}
+// Getalcontrole: gedeeld met de andere techniek-labs (afrondingsbewust, kelvin met 273 of 273,15).
+export {getalGoed} from '../oefenen/getal.js';
 export function leesGetal(t) {
   let s = String(t).trim().replace(/\s/g, '').replace(/^≈/, '').replace(/^€/, '').replace(/%$/, '');
   if (s.includes('.') && s.includes(',')) s = s.replace(/\./g, '');

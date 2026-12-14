@@ -2,15 +2,26 @@
 // Maakt vragen uit het model van een proef (module), kijkt antwoorden na,
 // houdt rondes bij en past de hulp aan. Zie LEESMIJ.md in deze map.
 
+import {afgerondGoed} from './getal.js';
+
 export const HULP = ['Zelfstandig', 'Minder hulp', 'Met hulp'];
 export const RONDE = {kort: {lengte: 6, beheerst: 5}, lang: {lengte: 10, beheerst: 8}};
 
+// De voorbeeldzin bij een stap is per lab en per onderdeel verschillend: zie voorbeeldVoor().
+// Hier staat alleen een neutrale terugval die bij elk onderdeel past.
+export const NEUTRAAL = {
+  kijk: 'Zoek een onderdeel in de tekening en leg uit wat het doet.',
+  voorspel: 'Je zet één instelling hoger. Wordt een meetwaarde groter, kleiner of blijft hij gelijk?',
+  stel: 'Zet een schuif zo dat een meetwaarde precies op het doel komt.',
+  reken: 'Kies de formule, vul de meetwaarden in en reken het antwoord uit.',
+  mix: 'Wijs aan, voorspel, stel in en reken.'
+};
 export const STAPPEN = [
-  {id: 'kijk', titel: 'Kijk en benoem', zin: 'Wijs onderdelen aan in de tekening en leg uit wat ze doen.', voorbeeld: 'Klik op het punt bij de persklep.', soorten: ['wijs', 'begrip'], ronde: 'kort'},
-  {id: 'voorspel', titel: 'Voorspel en test', zin: 'Je verandert één instelling. Voorspel wat een meetwaarde doet. Daarna test het model je voorspelling.', voorbeeld: 'Het toerental gaat omhoog. Wat doet het debiet?', soorten: ['voorspel', 'categorie'], ronde: 'kort'},
-  {id: 'stel', titel: 'Stel in', zin: 'Zet een schuif zo dat de meting op het doel komt, net als een operator.', voorbeeld: 'Zet de leidingweerstand zo dat het debiet 18 m³/h wordt.', soorten: ['stel'], ronde: 'kort'},
-  {id: 'reken', titel: 'Reken in stappen', zin: 'Kies de formule, vul de meetwaarden in en reken uit.', voorbeeld: 'Bereken het hydraulisch vermogen uit druk en debiet.', soorten: ['reken'], ronde: 'kort'},
-  {id: 'mix', titel: 'Alles door elkaar', zin: 'Alle soorten vragen van dit onderdeel gemengd.', voorbeeld: 'Wijs aan, voorspel, stel in en reken.', soorten: '*', ronde: 'lang'}
+  {id: 'kijk', titel: 'Kijk en benoem', zin: 'Wijs onderdelen aan in de tekening en leg uit wat ze doen.', voorbeeld: NEUTRAAL.kijk, soorten: ['wijs', 'begrip'], ronde: 'kort'},
+  {id: 'voorspel', titel: 'Voorspel en test', zin: 'Je verandert één instelling. Voorspel wat een meetwaarde doet. Daarna test het model je voorspelling.', voorbeeld: NEUTRAAL.voorspel, soorten: ['voorspel', 'categorie'], ronde: 'kort'},
+  {id: 'stel', titel: 'Stel in', zin: 'Zet een schuif zo dat de meting op het doel komt, net als een operator.', voorbeeld: NEUTRAAL.stel, soorten: ['stel'], ronde: 'kort'},
+  {id: 'reken', titel: 'Reken in stappen', zin: 'Kies de formule, vul de meetwaarden in en reken uit.', voorbeeld: NEUTRAAL.reken, soorten: ['reken'], ronde: 'kort'},
+  {id: 'mix', titel: 'Alles door elkaar', zin: 'Alle soorten vragen van dit onderdeel gemengd.', voorbeeld: NEUTRAAL.mix, soorten: '*', ronde: 'lang'}
 ];
 
 // ---------- hulpjes ----------
@@ -485,7 +496,7 @@ export function controleer(stap, antwoord) {
   if (stap.soort === 'getal') {
     const x = leesGetal(antwoord);
     if (!Number.isFinite(x)) return {goed: false, leeg: true, tekst: 'Typ een getal. Gebruik een komma voor decimalen.'};
-    if (Math.abs(x - stap.antwoord) <= stap.tol) return {goed: true, tekst: stap.goedTekst ?? ''};
+    if (Math.abs(x - stap.antwoord) <= stap.tol || afgerondGoed(stap.antwoord, x)) return {goed: true, tekst: stap.goedTekst ?? ''};
     for (const f of stap.fouten ?? []) {
       if (Number.isFinite(f.waarde) && Math.abs(x - f.waarde) <= Math.max(stap.tol, Math.abs(f.waarde) * 0.02)) return {goed: false, tekst: f.tekst};
     }
@@ -526,6 +537,33 @@ export function pool(module, stapId, niveau = 2) {
 }
 export function beschikbareStappen(module, niveau = 2) {
   return STAPPEN.filter(s => s.id === 'mix' ? pool(module, 'mix', niveau).length >= 3 : pool(module, s.id, niveau).length > 0);
+}
+// Voorbeeldzin bij een stap van het leerpad, passend bij dit lab en dit onderdeel.
+// Volgorde: module.oefenen.voorbeelden[stap] → een tekst die het lab zelf zette (stapTeksten)
+// → een zin uit het model van dit onderdeel → de neutrale tekst.
+const aanhaling = s => `‘${String(s).trim()}’`;
+export function voorbeeldVoor(module, stapId) {
+  const eigen = module?.oefenen?.voorbeelden?.[stapId];
+  if (eigen) return eigen;
+  const stap = STAPPEN.find(s => s.id === stapId);
+  if (stap && stap.voorbeeld !== NEUTRAAL[stapId]) return stap.voorbeeld;
+  let a = null;
+  try { a = module ? analyseer(module) : null; } catch { a = null; }
+  const veld = id => (module?.inputs ?? []).find(f => f.id === id);
+  if (a && stapId === 'kijk' && a.labels.length >= 3) return `Waar zit ${aanhaling(a.labels[0].naam)} in de tekening?`;
+  if (a && stapId === 'voorspel') {
+    const r = a.relaties.find(x => ['stijgt', 'daalt'].includes(x.soort) && !x.keuze && veld(x.veld));
+    if (r) return `Je zet ${aanhaling(veld(r.veld).name)} hoger. Wat doet ${aanhaling(r.meting)}?`;
+  }
+  if (a && stapId === 'stel') {
+    const r = a.relaties.find(x => ['stijgt', 'daalt'].includes(x.soort) && !x.keuze && veld(x.veld));
+    if (r) return `Zet ${aanhaling(veld(r.veld).name)} zo dat ${aanhaling(r.meting)} op het doel komt.`;
+  }
+  if (stapId === 'reken') {
+    const r = (module?.oefenen?.reken ?? [])[0];
+    if (r?.doel) return `Bereken ${aanhaling(r.doel)} uit de gegeven meetwaarden.`;
+  }
+  return NEUTRAAL[stapId] ?? stap?.voorbeeld ?? '';
 }
 export function nieuweRonde(module, stapId, niveau, rng) {
   const stap = STAPPEN.find(s => s.id === stapId);

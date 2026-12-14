@@ -2,7 +2,7 @@
 // Gebruik: const oefen = maakOefenen({panel, lab, niveau, vernieuw}); oefen.toon(module);
 // De app vraagt bij het tekenen oefen.view() op en roept oefen.decoreer(svg) aan.
 import {HULP, STAPPEN, RONDE, beschikbareStappen, nieuweRonde, maakVraag, controleer, juistAntwoord,
-  pasHulpAan, uitslag, esc, fmt, tijdVan, standaard} from './motor.js';
+  pasHulpAan, uitslag, esc, fmt, tijdVan, standaard, voorbeeldVoor} from './motor.js';
 
 const HULPMODI = [['adapt', 'Past zich aan (aanbevolen)'], ['2', 'Altijd met hulp'], ['1', 'Altijd minder hulp'], ['0', 'Altijd zelfstandig']];
 const NS = 'http://www.w3.org/2000/svg';
@@ -41,7 +41,7 @@ export function maakOefenen({panel, lab, niveau = () => 2, vernieuw = () => {}})
       ${stappen.length ? `<ol class="path">${stappen.map((s, i) => {
         const p = voortgang(s.id), r = RONDE[s.ronde];
         return `<li class="${p.beheerst ? 'mastered' : ''} ${s === volgende ? 'next' : ''}"><span class="lvnum">${p.beheerst ? '✓' : i + 1}</span>
-          <div class="lvtxt"><b>${esc(s.titel)}</b><div class="small">${esc(s.zin)}</div><div class="ex">${esc(s.voorbeeld)}</div></div>
+          <div class="lvtxt"><b>${esc(s.titel)}</b><div class="small">${esc(s.zin)}</div><div class="ex">${esc(voorbeeldVoor(module, s.id))}</div></div>
           <div class="lvact"><button type="button" class="btn ${s === volgende ? '' : 'sec'}" data-start="${s.id}">${p.beste != null ? 'Opnieuw' : 'Start'}</button>
           <span class="small">${p.beste != null ? `beste: ${p.beste} van ${r.lengte}` : 'nog niet gedaan'}</span></div></li>`;
       }).join('')}</ol>` : '<p>Voor dit onderdeel zijn nog geen oefenvragen. Gebruik Vrij proberen en Uitleg.</p>'}

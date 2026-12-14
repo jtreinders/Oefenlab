@@ -8,6 +8,7 @@ is afgedekt.
 |---|---|
 | `motor.js` | Rekenkern zonder DOM: vragen maken, nakijken, rondes, aanpassende hulp. Getest met `node --test bronnen/tests/oefenen-techniek.test.mjs`. |
 | `oefenen.js` | Het tabblad: leerpad, vraag in stappen, hint, tweede kans, resultaat, genummerde punten in de tekening. |
+| `getal.js` | Gedeelde, afrondingsbewuste getalcontrole (ook voor de kern.js-labs). Getest met `node --test bronnen/tests/techniek-getal.test.mjs`. |
 | `oefenen.css` | Alleen wat `gedeeld/lab.css` nog niet heeft (punten in de tekening, afgedekte meetwaarde, telefoon). |
 
 De motor is techniekcode; hij staat bewust niet in `site/gedeeld/`.
@@ -94,6 +95,7 @@ export const oefenvragen = {
     vast: ['aanvoer'],          // schuiven die niet willekeurig mogen variëren
     waarom: {'n:Debiet': 'Uitleg na een goede voorspelling.'},   // veld-id:meetwaarde
     hints: {n: 'Eigen hint bij voorspelvragen over deze schuif.'},
+    voorbeelden: {kijk: 'Waar zit de persklep?'},  // optioneel: eigen voorbeeldzin per leerpadstap; anders maakt de motor er een uit dit onderdeel
     reken: [ /* rekensjablonen */ ],
     vragen: [ /* eigen sjablonen */ ],
     beeld: () => '<g>…</g>'     // tekening voor vragen zonder eigen beeld (alleen als de module geen draw heeft)

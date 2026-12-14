@@ -40,3 +40,13 @@ body.sa-gedraaid .sa-beeld{position:absolute;top:4px;right:4px;z-index:2}
   .sport-layout .viewer-card .sport-stage{max-height:calc(100dvh - 110px);width:auto;max-width:100%;margin:0 auto}
   .sport-layout .sport-naar-beeld{display:none!important}
 }
+
+/* Telefoon rechtop, tijdens een vraag: het bord blijft bovenin in beeld (de vraag zegt vaak "hier").
+   Het onderschrift onder het bord herhaalt de vraag; dat valt weg. De legenda staat dan in de vraagkaart. */
+.sa-telefoon{display:none}
+@media (max-width:880px) and (orientation:portrait){
+  body.sa-vraag:not(.sa-groot) .sport-layout .viewer-card{position:sticky;top:0;z-index:6;box-shadow:0 4px 10px rgba(0,0,0,.08)}
+  body.sa-vraag .sport-layout #meetwaarden{display:none}
+  body.sa-vraag .sport-layout .sa-telefoon{display:block}
+  body.sa-vraag .sport-layout #oefen :is(input,select,button){scroll-margin-top:300px}
+}

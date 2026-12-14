@@ -132,7 +132,8 @@ export function makeField() {
       });
     } else {
       stroke([[mx,0],[mx,w]]);
-      arc(mx,my,id === 'voetbal' ? 9.15 : id === 'hockey' || id === 'korfbal' ? .4 : 1.8);
+      // Middencirkel: voetbal 9,15 m; basketbal 1,8 m; handbal: de aftrapcirkel van de IHF (4 m doorsnede, dus straal 2 m).
+      arc(mx,my,id === 'voetbal' ? 9.15 : id === 'hockey' || id === 'korfbal' ? .4 : id === 'handbal' ? 2 : 1.8);
       for (const sign of [1,-1]) {
         const gx = sign === 1 ? 0 : l;
         const x = delta => gx + delta * sign;
@@ -169,6 +170,10 @@ export function makeField() {
               arc(gx,my+half,9,Math.PI-delta,Math.PI,dash);
             }
             stroke([[x(9),my-half],[x(9),my+half]],mark,2,dash);
+            // 7-meterlijn: 1 m lang, op 7 m van de doellijn, midden voor het doel.
+            stroke([[x(7),my-.5],[x(7),my+.5]],mark,3);
+            // 4-meterstreep van de keeper: in het echt 15 cm; iets langer getekend (0,6 m) zodat hij zichtbaar is.
+            stroke([[x(4),my-.3],[x(4),my+.3]],mark,3);
           }
         }
         if (id === 'korfbal') {

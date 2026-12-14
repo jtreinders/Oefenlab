@@ -441,7 +441,7 @@ export const KENMERKEN = [
   {t: 'Zuigt alleen lucht aan, zonder brandstof.', goed: 'dieselmotor', fout: 'benzinemotor', w: 'De diesel spuit de brandstof pas in als de lucht heet is.'},
   {t: 'De brandstof ontbrandt vanzelf in hete lucht.', goed: 'dieselmotor', fout: 'benzinemotor', w: 'Dat heet zelfontbranding (compressieontsteking).'},
   {t: 'Compressieverhouding van ongeveer 18.', goed: 'dieselmotor', fout: 'benzinemotor', w: 'Een diesel moet de lucht heel sterk samenpersen om hem heet genoeg te maken.'},
-  {t: 'Compressieverhouding van ongeveer 10.', goed: 'benzinemotor', fout: 'dieselmotor', w: 'Hoger kan niet: dan ontbrandt het mengsel vanzelf en gaat de motor pingelen.'},
+  {t: 'Compressieverhouding van ongeveer 10.', goed: 'benzinemotor', fout: 'dieselmotor', w: 'Veel hoger gaat bij benzine niet: dan ontbrandt het mengsel vanzelf en gaat de motor pingelen. Moderne benzinemotoren met directe inspuiting halen ongeveer 11 tot 14.'},
   {t: 'Heeft een verstuiver in de cilinderkop.', goed: 'dieselmotor', fout: 'benzinemotor', w: 'De verstuiver spuit dieselolie direct in de cilinder.'},
   {t: 'Eén arbeidsslag per omwenteling van de krukas.', goed: 'tweetakt', fout: 'viertakt', w: 'Bij een viertakt is dat één arbeidsslag per twee omwentelingen.'},
   {t: 'Heeft kleppen en een nokkenas.', goed: 'viertakt', fout: 'tweetakt', w: 'Een eenvoudige tweetakt heeft poorten in de cilinderwand in plaats van kleppen.'},
@@ -511,12 +511,8 @@ export function maakVraag(niveau, rnd = Math.random) {
   const n = niveau === 8 ? 1 + Math.floor(rnd() * 7) : niveau;
   return MAKERS[n](rnd);
 }
-/** Is een getal goed? Vergevingsgezind voor afronding: 1% (of de opgegeven tolerantie), minimaal 0,05. */
-export function getalGoed(stap, waarde) {
-  if (!Number.isFinite(waarde)) return false;
-  const marge = stap.tol === 0 ? 0.001 : Math.max(Math.abs(stap.antwoord) * (stap.tol ?? 0.01), 0.05);
-  return Math.abs(waarde - stap.antwoord) <= marge;
-}
+// Getalcontrole: gedeeld met de andere techniek-labs (afrondingsbewust, kelvin met 273 of 273,15).
+export {getalGoed} from '../oefenen/getal.js';
 /** Lees een getal zoals een leerling het typt: komma of punt, spaties. */
 export function leesGetal(t) {
   let s = String(t).trim().replace(/\s/g, '').replace(/^≈/, '');

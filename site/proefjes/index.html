@@ -15,10 +15,11 @@
 .filters label{display:grid;gap:4px;font-weight:700;font-size:.95rem;flex:1 1 200px}
 .filters input,.filters select{min-height:44px;border:2px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--card)}
 .proefgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:14px}
-.ptegel{display:grid;grid-template-rows:auto 1fr;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);text-decoration:none;overflow:hidden}
+.ptegel{display:grid;grid-template-rows:auto 1fr;grid-template-columns:minmax(0,1fr);min-width:0;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);text-decoration:none;overflow:hidden}
 .ptegel:hover{border-color:var(--vak)}
 .ptegel .thumb{background:var(--ol-bg);border-bottom:1px solid var(--line);aspect-ratio:2/1;display:flex;align-items:center;justify-content:center}
 .ptegel .thumb svg{width:100%;height:100%}
+.ptegel .thumb,.ptegel .tek{width:100%;min-width:0}
 .ptegel .tt{padding:10px 12px 12px;display:grid;gap:6px;align-content:start}
 .ptegel strong{font-size:1.08rem}
 .ptegel span.small{color:var(--muted)}
