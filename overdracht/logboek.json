@@ -7065,5 +7065,26 @@
       "lo/voetbal/inhoud.js",
       "lo/voetbal/regels.js"
     ]
+  },
+  {
+    "id": "volleybal-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw: volleybal vanaf het begin",
+    "omschrijving": "Leer punten tellen, opslaan en doordraaien en de regels aan het net. Speel een set na op het bord en zoek opstellingsfouten.",
+    "vak": "lichamelijke-opvoeding",
+    "lab": "lo/volleybal/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1487
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "lo/volleybal/index.html",
+      "lo/volleybal/inhoud.js",
+      "lo/volleybal/regels.js"
+    ]
   }
 ]
