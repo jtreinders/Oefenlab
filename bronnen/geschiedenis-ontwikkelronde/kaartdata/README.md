@@ -90,3 +90,27 @@ enkele kilometers zijn normaal; de grenzen van 1000 en 1648 buiten de Lage Lande
 hoorden in 1000 bij Bourgondië, niet bij West-Francië. Bewust zo gelaten: West-Artois in 1648 (door Frankrijk bezet,
 pas in 1659 afgestaan).
 Er is geen gegevens uit beschermde atlassen of datasets (Euratlas, historical-basemaps, CShapes) gebruikt.
+
+## Oude kaarten in de app (Shepherd)
+
+Bij 125, 1000 en 1648 opent de knop *Bekijk de oude kaart* een scan uit Shepherd (uitgave 1926, publiek domein) in een venster
+met zoomen en schuiven (`tijdreislab/kaartvenster.js`, teksten in `tijdreislab/oude-kaarten.js`).
+
+| Bestand in `site/geschiedenis/tijdreislab/` | Scan (Perry-Castañeda Library) | Pagina's | Grootte |
+|---|---|---|---|
+| `oude-kaarten/shepherd-125.jpg` | `european_provinces_rome.jpg` (2301 × 1798) | p. 38-39 | 2000 × 1563, ± 727 KB |
+| `oude-kaarten/shepherd-1000.jpg` | `europe_byzantine_empires.jpg` (2332 × 1788) | p. 58-59 | 2000 × 1533, ± 559 KB |
+| `oude-kaarten/shepherd-1648.jpg` | `central_europe_1648.jpg` (2314 × 1880) | p. 122-123 | 2000 × 1625, ± 761 KB |
+
+Bron: <https://maps.lib.utexas.edu/maps/historical/history_shepherd_1923.html>. De hele kaart blijft staan, met legenda en
+bijkaartjes (het kaartje van het Rijngebied bij 125 is juist handig voor de Lage Landen). Bewerking met Pillow:
+Gaussiaanse vervaging 0,45 px (minder papierkorrel, kleiner bestand), verkleinen tot 2000 px breed (Lanczos),
+JPEG kwaliteit 74, progressief. Twee bestanden zijn groter dan 600 KB; scherper comprimeren maakte de kleine letters
+onleesbaar. De app laadt een scan pas als de leerling op de knop drukt.
+
+```python
+from PIL import Image, ImageFilter
+src = Image.open('central_europe_1648.jpg').convert('RGB')
+im = src.filter(ImageFilter.GaussianBlur(0.45)).resize((2000, round(src.height * 2000 / src.width)), Image.LANCZOS)
+im.save('shepherd-1648.jpg', 'JPEG', quality=74, optimize=True, progressive=True)
+```

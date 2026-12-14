@@ -98,6 +98,51 @@ def zoom(page):
     expect(stand).to_contain_text("1:50m")
 
 
+def oude_kaart(page):
+    open_lab(page, LABS[0])
+    knop = page.get_by_role("button", name="Bekijk de oude kaart")
+    page.get_by_role("button", name="1815", exact=True).click()
+    expect(knop).to_be_hidden()
+    page.get_by_role("button", name="1648", exact=True).click()
+    expect(page.locator("dialog.oude-kaart")).to_have_count(0)  # geen venster bij het openen
+    knop.click()
+    venster = page.get_by_role("dialog", name="Oude kaart van 1648")
+    expect(venster).to_be_visible()
+    expect(venster).to_contain_text("Central Europe about 1648")
+    expect(venster).to_contain_text("p. 122-123")
+    expect(venster.locator("img")).to_have_js_property("complete", True)
+    assert venster.locator("img").evaluate("i => i.naturalWidth") == 2000
+    stand = venster.locator(".kaartzoom-stand")
+    expect(stand).to_contain_text("Zoom 1×")
+    venster.get_by_role("button", name="Inzoomen").click()
+    expect(stand).to_contain_text("Zoom 1.6×")
+    beeld = venster.locator(".ok-beeld")
+    beeld.focus()
+    page.keyboard.press("+")
+    page.keyboard.press("ArrowRight")
+    expect(stand).to_contain_text("Zoom 2.6×")
+    before = venster.locator("img").evaluate("i => i.style.transform")
+    box = beeld.bounding_box()
+    page.mouse.move(box["x"] + box["width"] / 2, box["y"] + box["height"] / 2)
+    page.mouse.down()
+    page.mouse.move(box["x"] + box["width"] / 2 - 60, box["y"] + box["height"] / 2 - 20, steps=5)
+    page.mouse.up()
+    assert venster.locator("img").evaluate("i => i.style.transform") != before
+    page.keyboard.press("0")
+    expect(stand).to_contain_text("Zoom 1×")
+    assert page.evaluate("document.documentElement.scrollWidth") <= page.viewport_size["width"]
+    assert page.evaluate("document.querySelector('dialog.oude-kaart').scrollWidth <= "
+                         "document.querySelector('dialog.oude-kaart').clientWidth")
+    page.keyboard.press("Escape")
+    expect(venster).to_be_hidden()
+    expect(knop).to_be_focused()
+    page.get_by_role("button", name="125", exact=True).click()
+    knop.click()
+    expect(page.get_by_role("dialog", name="Oude kaart van 125")).to_contain_text("Noviomagus")
+    page.get_by_role("button", name="Sluiten").click()
+    expect(knop).to_be_focused()
+
+
 def industry(page):
     open_lab(page, LABS[1])
     select(page, "preset", "spoor")
@@ -294,7 +339,7 @@ def main():
             workforms(page, lab)
             print(f"{lab}: drie breedtes, toetsenbordtabs, uitleg, oefenronde met fout en hint, opslag en axe")
         page.set_viewport_size({"width": 390, "height": 900})
-        for check in (atlas, zoom, industry, trade, twente, trade_zoom):
+        for check in (atlas, zoom, oude_kaart, industry, trade, twente, trade_zoom):
             check(page)
             print(f"{check.__name__}: mobiele bediening en labspecifieke waarden")
         blocked = browser.new_page(viewport={"width": 390, "height": 900}, reduced_motion="reduce")
