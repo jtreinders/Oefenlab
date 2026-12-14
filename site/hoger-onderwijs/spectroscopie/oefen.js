@@ -83,26 +83,26 @@ function vraagIR(r){
   ],uitleg:`${m.naam} (${gr}): ${goed}.`};
 }
 /* ---------- 6. structuur uit spectra ---------- */
-export function nmrTabel(m){return S(m).map(s=>({ppm:s.ppm,int:s.int,mult:s.mult,breed:s.breed}));}
+export function nmrTabel(m){return S(m).map(s=>({ppm:s.ppm,int:s.int,mult:K.multTekst(s),breed:s.breed}));}
+/* Besluit JT: de molecuulformule staat in de vraag. Alle afleiders hebben dezelfde formule
+   (isomeren) en een ander spectrum. Een formule met minder dan 4 van zulke stoffen doet niet mee. */
+export const AFLEIDERS=3;
+export function isomeren(m){const sl=K.tabelSleutel(m);return ALLE().filter(x=>x.id!==m.id&&x.formule===m.formule&&K.tabelSleutel(x)!==sl);}
+export const structuurStoffen=()=>ALLE().filter(m=>isomeren(m).length>=AFLEIDERS);
 function vraagStructuur(r){
-  const m=kies(r,ALLE()),sl=K.nmrSleutel(m);
-  const zelf=ALLE().filter(x=>x.id!==m.id&&x.formule===m.formule&&K.nmrSleutel(x)!==sl);
-  const rest=ALLE().filter(x=>x.id!==m.id&&x.formule!==m.formule&&K.nmrSleutel(x)!==sl);
-  // Geen molecuulformule in de vraag: die verraadt het antwoord als de afleiders een andere formule hebben
-  // (audit r3). Isomeren (zelfde formule, ander spectrum) gaan als afleider voor.
-  const afl=[...schud(r,zelf),...schud(r,rest)].slice(0,3);
+  const m=kies(r,structuurStoffen()),afl=schud(r,isomeren(m)).slice(0,AFLEIDERS);
   const metIR=r()<0.5;
   return {niveau:'structuur',titel:'Onbekende stof',formule:m.formule,tabel:nmrTabel(m),ir:metIR?K.irTekst(m):null,antwoord:m.id,stappen:[
-    {id:'groep',hulp:[0],vraag:`Welke soort stof past bij deze gegevens?`,hint:'Kijk naar de hoogste ppm: 9,7–10 is een aldehyde, 11–12 een carbonzuur, 6,5–8 een benzeenring, 3,3–4,5 H naast O.',
+    {id:'groep',hulp:[0],vraag:`Welke soort stof met formule ${m.formule} past bij deze gegevens?`,hint:'Kijk naar de hoogste ppm: 9,7–10 is een aldehyde, 11–12 een carbonzuur, 6,5–8 een benzeenring, 3,3–4,5 H naast O.',
       opties:uniek(r,opt(K.groep(m),true,'Klopt.'),K.GROEPEN.filter(x=>x!==K.groep(m)).map(x=>opt(x,false,`De gegevens passen bij een ${K.groep(m)}.`)))},
-    {id:'stof',vraag:'Welk molecuul geeft dit spectrum?',hint:'Tel de signalen, vergelijk de integratie en kijk naar de splitsing: een triplet en een kwartet samen wijzen op een ethylgroep (CH₃CH₂–).',
+    {id:'stof',vraag:`Welk molecuul met formule ${m.formule} geeft dit spectrum?`,hint:'Alle keuzes hebben dezelfde formule. Tel de signalen, vergelijk de integratie en kijk naar de splitsing: een triplet en een kwartet samen wijzen op een ethylgroep (CH₃CH₂–).',
       opties:schud(r,[opt(`${m.naam} (${m.cond})`,true,'Klopt.'),...afl.map(x=>opt(`${x.naam} (${x.cond})`,false,waarom(m,x)))])},
-  ],uitleg:`${m.naam}: ${S(m).map(s=>`${s.n} H ${s.mult} (${s.gebied.naam})`).join('; ')}.`};
+  ],uitleg:`${m.naam}: ${S(m).map(s=>`${s.n} H ${K.multTekst(s)} (${s.gebied.naam})`).join('; ')}.`};
 }
 function waarom(m,x){const a=S(m),b=S(x);
   if(a.length!==b.length)return `${x.naam} geeft ${b.length} signalen; het spectrum heeft er ${a.length}.`;
   if(K.verhouding(a)!==K.verhouding(b))return `${x.naam} geeft de verhouding ${K.verhouding(b)}; het spectrum heeft ${K.verhouding(a)}.`;
-  return `${x.naam} geeft andere splitsingen of liggingen: ${b.map(s=>s.mult).join(', ')}.`;}
+  return `${x.naam} geeft andere splitsingen of liggingen: ${b.map(s=>K.multTekst(s)).join(', ')}.`;}
 
 const MAKER={signalen:vraagSignalen,integratie:vraagIntegratie,splitsing:vraagSplitsing,ligging:vraagLigging,ir:vraagIR,structuur:vraagStructuur};
 function maakEen(niveau,r){return MAKER[niveau==='mix'?kies(r,['signalen','integratie','splitsing','splitsing','ligging','ir','structuur','structuur']):niveau](r);}
