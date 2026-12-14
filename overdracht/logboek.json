@@ -7628,5 +7628,28 @@
       "onderdelen.js",
       "nederlands/taallabs/taal.js"
     ]
+  },
+  {
+    "id": "techniek-r3-herstel-20261214",
+    "publicatiedatum": null,
+    "titel": "Techniek en sport: eerlijker nakijken en beter op de telefoon",
+    "omschrijving": "In de techniek-labs telt een netjes afgerond antwoord nu als goed, en bij kelvin mag je met 273 of 273,15 rekenen. Op de telefoon blijft het beeld klein, zodat je de vraag met de gegevens ziet. Bij de sport-apps blijft het bord in beeld tijdens een vraag. Het handbalveld heeft nu de 7-meterlijn en de 4-meterstreep. De lijst van Proefjes is niet meer afgesneden.",
+    "vak": "techniek",
+    "lab": null,
+    "onderdeel": "Techniek-labs, sport-apps en Proefjes",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/oefenen/getal.js",
+      "techniek/oefenen/motor.js",
+      "techniek/motorenlab/index.html",
+      "lo/sportapp.js",
+      "natuurkunde/tactieklab/veld.js",
+      "proefjes/index.html",
+      "img/elektromotorlab.jpg"
+    ]
   }
 ]
