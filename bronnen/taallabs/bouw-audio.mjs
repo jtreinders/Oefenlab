@@ -46,7 +46,8 @@ const lesspraak = {
 };
 const bronnen = [
   ['nt2',lessen.flatMap(les => les.kaarten.map(k => [k.id,'nl',k.voorbeeld]))],
-  ['gesprek',gesprekken().filter(([id]) => !id.endsWith('-slot'))],
+  // Ook de tweede reactie van de leerling (-slot) krijgt audio: de leerling kan zijn eigen antwoord laten voorlezen.
+  ['gesprek',gesprekken()],
   ['uitspraak',uitspraak()]
 ];
 

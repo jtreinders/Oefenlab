@@ -7693,5 +7693,25 @@
       "nederlands/taallabs/uitspraak/index.html",
       "img/uitspraak.jpg"
     ]
+  },
+  {
+    "id": "gesprek-voorlezen",
+    "publicatiedatum": null,
+    "titel": "Gesprekken voeren: luister naar je eigen zin",
+    "omschrijving": "Bij Gesprekken voeren kun je elke zin uit het gesprek opnieuw beluisteren, ook je eigen antwoord. Een zelfgeschreven antwoord laat je voorlezen door een stem op je eigen apparaat.",
+    "vak": "nederlands",
+    "lab": "nederlands/taallabs/gesprek/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1605
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/taallabs/gesprek/index.html",
+      "nederlands/taallabs/gesprek/app.js"
+    ]
   }
 ]

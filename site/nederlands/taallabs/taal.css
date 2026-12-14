@@ -36,3 +36,6 @@
 .taal-uitlegstappen .chipbtn{min-width:44px}
 .ol-animatie-kolom{position:sticky;top:10px}
 @media(max-width:880px){.ol-animatie-kolom{position:relative;top:0;order:-1}}
+/* Gesprekken: luisterknop in een tekstballon en een korte toelichting onder het invoerveld. */
+.taal-dialoog .taal-luister{display:block;margin-top:6px;font-size:.85rem}
+.taal-klein{font-size:.9rem;color:var(--muted);margin:.4em 0 0}
