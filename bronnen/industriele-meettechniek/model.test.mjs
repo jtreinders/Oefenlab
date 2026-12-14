@@ -161,3 +161,18 @@ test('alle proefrondes hebben zes geldige vragen op elk niveau', () => {
     }
   }
 });
+
+test('Oefenen (#1408): drie soorten rekenvragen per ronde, nooit dezelfde soort na elkaar', () => {
+  for (const id of ['druk', 'temperatuur', 'debiet', 'niveau', 'kracht', 'positie', 'encoders', 'trilling', 'scope', 'signaal', 'kalibratie', 'pid', 'analyse']) {
+    for (const level of [0, 1, 2]) {
+      for (let rot = 0; rot < 4; rot++) {
+        const r = roundFor(id, level, rot);
+        const soort = q => q.prompt.replace(/[\d.,−-]+/g, '#');
+        const reken = r.filter(q => !q.options);
+        assert.ok(new Set(reken.map(soort)).size >= 3, `${id}/${level}: te weinig verschillende rekenvragen`);
+        for (let i = 1; i < r.length; i++) assert.notEqual(soort(r[i]), soort(r[i - 1]), `${id}/${level}: twee keer dezelfde soort na elkaar`);
+        for (const q of reken) assert.ok(Number.isFinite(q.correct), `${id}: ${q.prompt}`);
+      }
+    }
+  }
+});

@@ -2,6 +2,7 @@ import { lessen, standaard, uitlegStand } from './lessen.js';
 import { bereken, grafiekMeting, moment, ritmeter, vergelijkHybride } from './meten.js';
 import { bmsBeeld, grafiek, grafiekLegenda, pakketBeeld, voertuigBeeld } from './beeld.js';
 import { opgaven } from './opgaven.js';
+import { modelopgaven } from './oefenbeeld.js';
 import { formatteer as n } from './taal.js';
 import { klopt, leesGetal } from '../elektromotorlab/model.js';
 
@@ -13,7 +14,7 @@ const voorkeur = matchMedia('(prefers-reduced-motion: reduce)');
 const voortgangSleutel = 'elektrische-voertuigenlab-voortgang';
 const startenOp = { aandrijving:8, regen:27, actieradius:20, hybride:22 };
 const states = Object.fromEntries(moduleIds.map(id => [id, {
-  vrij: { instellingen:standaard(id), tijd:startenOp[id] ?? 0, grafiek:0, tempo:id==='bms'?60:4, meting:null },
+  vrij: { instellingen:standaard(id), tijd:startenOp[id] ?? 0, grafiek:0, tempo:id==='bms'?60:1, meting:null },
   uitleg: { voorbeeld:0, stap:0, grafiek:0 }, oefenen: { ronde:null, variant:0 }
 }]));
 
@@ -28,6 +29,11 @@ const vrij = () => states[id].vrij;
 const uitleg = () => states[id].uitleg;
 const oefeningen = () => states[id].oefenen;
 const oefenHulp = ['●●● Met hulp','●●○ Minder hulp','●○○ Zelfstandig'];
+const NIVEAUS = [['vmbo','Basis (vmbo)'],['mbo','Gevorderd (mbo)'],['hbo','Verdieping (hbo)']];
+let niveau = 'vmbo';
+try { niveau = NIVEAUS.some(([k]) => k === localStorage.getItem('elektrische-voertuigenlab-niveau')) ? localStorage.getItem('elektrische-voertuigenlab-niveau') : 'vmbo'; } catch { /* Opslag kan uitstaan. */ }
+// Tekenafspraken bij de meetwaarden (staan ook in de Uitleg).
+const TEKENAFSPRAAK = 'Tekenafspraak: bij <b>Accu (+ = levert)</b> betekent een plus dat de accu energie afgeeft en een min dat de accu wordt geladen. Bij <b>(+ = aandrijven)</b> betekent een plus dat de motor de auto aandrijft en een min dat hij remt als generator.';
 
 const opties = (items, waarde) => items.map(([v,label]) =>
   `<option value="${v}"${String(v)===String(waarde)?' selected':''}>${label}</option>`).join('');
@@ -35,6 +41,18 @@ const knop = (actie, tekst, extra = '', soort = 'sec') =>
   `<button type="button" class="btn ${soort}" data-actie="${actie}" ${extra}>${tekst}</button>`;
 const meetlijst = metingen => `<dl class="meetwaarden">${metingen.map(([k,v]) =>
   `<div class="meetwaarde"><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
+// Vrij proberen: vier meetwaarden in beeld, de rest achter Meer meetwaarden. Oefenen: alles, met afgedekte waarden vooraan.
+function waardenHtml(m, stand, open = false) {
+  if (stand) {
+    const dek = new Set(stand.dek ?? []);
+    const rijen = [...m.filter(([k]) => dek.has(k)), ...m.filter(([k]) => !dek.has(k))];
+    return `<h3 class="small">Meetwaarden</h3><dl class="meetwaarden">${rijen.map(([k,v]) => dek.has(k)
+      ? `<div class="meetwaarde oef-dek"><dt>${k}</dt><dd><span aria-hidden="true">?</span><span class="oef-sr">afgedekt</span></dd></div>`
+      : `<div class="meetwaarde"><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
+  }
+  if (m.length <= 5) return meetlijst(m);
+  return meetlijst(m.slice(0,4)) + `<details class="meer"${open?' open':''}><summary>Meer meetwaarden (${m.length-4})</summary>${meetlijst(m.slice(4))}</details>`;
+}
 const tabel = (naam, kolommen, rijen) => `<div class="tabelvak" role="region" aria-label="${naam}" tabindex="0"><table class="metingen">
   <caption>${naam}</caption><thead><tr>${kolommen.map(th=>`<th scope="col">${th}</th>`).join('')}</tr></thead>
   <tbody>${rijen.map(([kop,...cellen])=>`<tr><th scope="row">${kop}</th>${cellen.map(td=>`<td>${td}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
@@ -57,19 +75,35 @@ function navigeer(deel, werkvorm, geschiedenis = true) {
     b.tabIndex=t===tab?0:-1;
   }
   werk.setAttribute('aria-labelledby',`tab-${tab}`);
+  document.body.dataset.werkvorm = tab;
   $('modeltitel').textContent = `Modelgrenzen · ${les().titel}`;
   $('modelgrens').textContent = les().grens;
   verrijk();
   render();
 }
 
+// Het beeld bij de huidige oefenvraag. Na het antwoord toont het beeld de situatie na de verandering (voorspel en test).
+function oefenStand() {
+  const r = oefeningen().ronde;
+  const q = r?.vragen[r.index];
+  const basis = { instellingen:{}, tijd:startenOp[id] ?? 0, dek:[] };
+  if (!q) return basis;
+  const beeld = q.beeld ?? basis;
+  const klaar = r.feedback==='goed' && r.stap===q.stappen.length-1 || r.pogingen>=2 && r.stap===q.stappen.length-1;
+  return klaar ? { ...(q.na ?? beeld), dek:[], klaar:true } : beeld;
+}
+
 function tijdNu() {
+  if (tab==='oefenen') return oefenStand().tijd;
   if (tab==='uitleg') return les().voorbeelden[uitleg().voorbeeld].stappen[uitleg().stap][0];
   return vrij().tijd;
 }
 
 function verrijk() {
-  if (tab==='oefenen') return;
+  if (tab==='oefenen') {
+    model = bereken(id, { ...standaard(id), ...oefenStand().instellingen });
+    return;
+  }
   const instellingen = tab==='vrij' ? vrij().instellingen : uitlegStand(id,uitleg().voorbeeld,uitleg().stap);
   model = bereken(id, instellingen);
   if (tab==='vrij' && model.frames) vrij().tijd = Math.min(vrij().tijd,model.frames.at(-1).t);
@@ -87,7 +121,7 @@ function veld(v) {
 function meetkaart() {
   const index = (tab==='vrij' ? vrij() : uitleg()).grafiek;
   return `<section class="card" aria-labelledby="meettitel">
-    <h2 id="meettitel">Meetwaarden</h2><div id="waarden"></div>
+    <div class="kop"><h2 id="meettitel">Meetwaarden</h2>${['accupakket','bms'].includes(id)?'':help('Tekenafspraken bij de meetwaarden',TEKENAFSPRAAK)}</div><div id="waarden"></div>
     <div class="regel"><label for="grafiekkeuze">Grafiek</label><select id="grafiekkeuze">${opties(model.grafieken.map((g,i)=>[i,g.titel]), index)}</select></div>
     <canvas class="grafiekvlak" id="grafiek" role="img"></canvas><div class="grafiek-legenda" id="grafieklegenda"></div>
     <p class="small" id="grafiekmeting"></p>
@@ -125,6 +159,7 @@ function renderUitleg() {
       <h3>${titel}</h3>
       <p>${tekst}</p>
     </div>
+    ${['accupakket','bms'].includes(id)?'':`<p class="small">${TEKENAFSPRAAK}</p>`}
     <div class="actions">
       ${knop('vorige','← Vorige',u.stap===0?'disabled':'')}
       ${knop('volgende','Volgende →',u.stap===stappen.length-1?'disabled':'','')}
@@ -133,13 +168,15 @@ function renderUitleg() {
   </section>${meetkaart()}`;
 }
 
-function renderOefenen() {
+function renderOefenKaart() {
   const oef=oefeningen(), ronde=oef.ronde;
   if (!ronde) {
+    const best = progress[id]?.[niveau] ?? (niveau==='vmbo' && progress[id]?.goed != null ? { goed: progress[id].goed } : null);
     werk.innerHTML = `<section class="card"><h2>Leerpad · ${les().titel}</h2>
-      <p>Maak zes opgaven. Je begint op vmbo-niveau en rekent daarna door op mbo- en hbo-niveau. Er zijn twee opgaven per niveau.</p>
-      <ol class="path"><li><div class="lvtxt"><b>Vmbo</b> · onderdelen en begrippen</div></li><li><div class="lvtxt"><b>Mbo</b> · meten en rekenen</div></li><li><div class="lvtxt"><b>Hbo</b> · model en energiebalans</div></li></ol>
-      <p>${progress[id]?.goed>=5?'✓ Beheerst':progress[id]?`Beste ronde: ${progress[id].goed} van 6 foutloos`:'Beheerst bij vijf van de zes foutloze opgaven.'}</p>
+      <div class="regel"><label for="oef-niveau">Niveau</label><select id="oef-niveau">${opties(NIVEAUS,niveau)}</select></div>
+      <p>Maak zes opgaven op het gekozen niveau. Je begint makkelijk en het wordt steeds moeilijker. Bij elke opgave zie je het beeld van die situatie. Bij een voorspelling is de meetwaarde afgedekt; na je antwoord laat het model zien wat er gebeurt.</p>
+      <ol class="path"><li class="${niveau==='vmbo'?'next':''}"><div class="lvtxt"><b>Basis (vmbo)</b> · onderdelen, energieroute, voorspellen en aflezen</div></li><li class="${niveau==='mbo'?'next':''}"><div class="lvtxt"><b>Gevorderd (mbo)</b> · meten en rekenen</div></li><li class="${niveau==='hbo'?'next':''}"><div class="lvtxt"><b>Verdieping (hbo)</b> · model en energiebalans</div></li></ol>
+      <p>${best?.goed>=5?'✓ Beheerst op dit niveau':best?`Beste ronde op dit niveau: ${best.goed} van 6 foutloos`:'Beheerst bij vijf van de zes foutloze opgaven.'}</p>
       <div class="actions">${knop('start-ronde','Start ronde','','')}</div></section>`;
     return;
   }
@@ -183,10 +220,20 @@ function renderOefenen() {
 }
 
 function render() {
-  $('viewer').hidden = tab==='oefenen';
-  if (tab==='oefenen') return renderOefenen();
-  if (tab==='vrij') renderVrij();
+  if (tab==='oefenen') renderOefenKaart();
+  else if (tab==='vrij') renderVrij();
   else renderUitleg();
+  toonBeeld();
+}
+
+// Oefenen: de vraag links en het beeld van die vraag rechts (telefoon: erboven).
+function renderOefenen() {
+  renderOefenKaart();
+  verrijk();
+  toonBeeld();
+}
+
+function toonBeeld() {
   const naam = { accupakket:'Schema van seriegroepen', bms:'Doorsnede van accu en BMS' }[id] ?? 'Voertuigdoorsnede';
   $('beeldtitel').textContent=naam;
   $('doorsnede').setAttribute('aria-label', {
@@ -216,10 +263,17 @@ function meetmoment() {
 function update() {
   const f = meetmoment();
   const m = moment(id,model,f);
-  $('waarden').innerHTML=meetlijst(m);
-  if (id==='bms') $('tabel-detail').innerHTML=tabel('Groepen op het meetmoment',['Groep','SOC','Spanning','Temperatuur','Balanceertak'],
+  if (tab==='oefenen') {
+    $('beeldwaarden').hidden=false;
+    $('beeldwaarden').innerHTML=waardenHtml(m, oefenStand());
+  } else {
+    $('beeldwaarden').hidden=true;
+    $('waarden').innerHTML=waardenHtml(m, null, $('waarden').querySelector('details')?.open);
+  }
+  if (!$('tabel-detail')) { /* Oefenen: geen tabellen */ }
+  else if (id==='bms') $('tabel-detail').innerHTML=tabel('Groepen op het meetmoment',['Groep','SOC','Spanning','Temperatuur','Balanceertak'],
     f.cellen.map((c,i)=>[`G${i+1}`,`${n(c.soc*100,2)}%`,`${n(c.v,3)} V`,`${n(c.temp,1)} °C`,`${n(c.bleed,2)} A`]));
-  if (id==='hybride') $('tabel-detail').innerHTML=tabel('Drie aandrijvingen op hetzelfde meetmoment',
+  if (id==='hybride' && $('tabel-detail')) $('tabel-detail').innerHTML=tabel('Drie aandrijvingen op hetzelfde meetmoment',
     ['Aandrijving','Accu','Brandstof','Netto uit accu','Eind-SOC','Afstand'],vergelijkHybride(model,f.t));
   if ($('ritwaarden')) $('ritwaarden').innerHTML=meetlijst(ritmeter(f));
   if (f && tab==='vrij') {
@@ -268,7 +322,6 @@ function toonVergelijking() {
 }
 
 function tekenBeeld() {
-  if (tab==='oefenen') return;
   const canvas=$('doorsnede');
   const f=meetmoment();
   const klok=stil || voorkeur.matches || (id==='accupakket' && tab==='vrij' && afspeel!=='stroom') ? 0 : fase;
@@ -338,9 +391,31 @@ function zetUitlegstap(stap, focus = true) {
   if (focus) $('staptekst').focus();
 }
 
+// Een ronde: zes opgaven van het gekozen niveau, van makkelijk naar moeilijk. Bij Gevorderd en Verdieping
+// komen eerst twee opgaven van het niveau eronder. Elke opgave komt één keer voor; zonder beeld krijgt hij de doorsnede.
+function schud(lijst) {
+  const a=[...lijst];
+  for (let i=a.length-1;i>0;i--) { const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; }
+  return a;
+}
+function maakRonde(variant) {
+  const alle=[...opgaven(id,variant), ...modelopgaven(id)];
+  const volgorde=NIVEAUS.map(([k])=>k), plek=volgorde.indexOf(niveau);
+  const per=k=>schud(alle.filter(q=>q.niveau===k)).sort((a,b)=>Number(a.stappen.some(s=>!s.opties))-Number(b.stappen.some(s=>!s.opties)));
+  const eigen=per(niveau), lager=plek>0?per(volgorde[plek-1]):[], nogLager=plek>1?per(volgorde[plek-2]):[];
+  let keus;
+  if (plek===0) keus=eigen.slice(0,6);
+  else {
+    const n=Math.min(eigen.length,4);
+    keus=[...lager.slice(0,6-n), ...eigen.slice(0,n)];
+    if (keus.length<6) keus=[...nogLager.slice(0,6-keus.length), ...keus];
+  }
+  return keus.slice(0,6).map(q=>({ ...q, beeld: q.beeld ?? { instellingen:{}, tijd:startenOp[id] ?? 0, dek:[] } }));
+}
+
 function startRonde() {
   const oef=oefeningen();
-  const vragen=opgaven(id,oef.variant++);
+  const vragen=maakRonde(oef.variant++);
   oef.ronde={ vragen, index:0, stap:0, hulp:0, reeks:0, hints:0, hint:false, fout:false, pogingen:0, invoer:'', resultaten:[], feedback:'' };
   renderOefenen();
   werk.querySelector('input[name=antwoord]')?.focus();
@@ -358,7 +433,8 @@ function volgendeOefen(slaOver = false) {
     r.fout=false;
     if (r.index===6) {
       const score=r.resultaten.filter(Boolean).length;
-      progress[id]={goed:Math.max(score,progress[id]?.goed ?? 0)};
+      const oud = progress[id] && typeof progress[id] === 'object' ? progress[id] : {};
+      progress[id]={...oud,[niveau]:{goed:Math.max(score,oud[niveau]?.goed ?? 0)}};
       try { localStorage.setItem(voortgangSleutel,JSON.stringify(progress)); } catch { /* Opslag kan uitstaan. */ }
     }
   } else r.stap++;
@@ -455,6 +531,12 @@ werk.addEventListener('input',e=>{
 });
 
 werk.addEventListener('change',e=>{
+  if (e.target.id==='oef-niveau') {
+    niveau=e.target.value;
+    try { localStorage.setItem('elektrische-voertuigenlab-niveau',niveau); } catch { /* Opslag kan uitstaan. */ }
+    renderOefenen();
+    $('oef-niveau').focus();
+  }
   if (e.target.id==='voorbeeld') {
     uitleg().voorbeeld=Number(e.target.value);
     zetUitlegstap(0,false);
@@ -538,7 +620,8 @@ voorkeur.addEventListener('change',()=>{
   tekenBeeld();
 });
 new ResizeObserver(()=>{
-  if (tab!=='oefenen') { tekenBeeld(); tekenGrafiek(); }
+  tekenBeeld();
+  if (tab!=='oefenen') tekenGrafiek();
 }).observe($('stage'));
 
 routeLezen();

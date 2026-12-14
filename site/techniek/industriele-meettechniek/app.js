@@ -13,7 +13,9 @@ const canvas = $('#beeld');
 const idMap = new Map(modules.map(m => [m.id, m]));
 const format = (n, digits = 3) => Number.isFinite(n)
   ? n.toLocaleString('nl-NL', { maximumFractionDigits: digits, useGrouping: false }) : '—';
-const quantity = (n, unit, digits) => [format(n, digits), Number.isFinite(n) ? unit : ''].filter(Boolean).join(' ');
+// Meetwaarden zonder schijnnauwkeurigheid: standaard drie significante cijfers (90,4 kPa, 678 mm), hoogstens drie decimalen.
+const significant = n => !Number.isFinite(n) || n === 0 ? 3 : Math.min(3, Math.max(0, 2 - Math.floor(Math.log10(Math.abs(n)))));
+const quantity = (n, unit, digits) => [format(n, digits ?? significant(n)), Number.isFinite(n) ? unit : ''].filter(Boolean).join(' ');
 const storageKey = 'industriele-meettechniek';
 function read(key, fallback) {
   try { return JSON.parse(localStorage.getItem(storageKey + '-' + key)) ?? fallback; }
@@ -342,6 +344,17 @@ function renderPractice(focus = false) {
     </section>`;
   if (!q.options) $('#answer').value = r.answer;
   if (focus) $('#vraagnummer').focus();
+}
+
+// Gerichte feedback op veelgemaakte rekenfouten: verkeerde eenheid (factor 10, 60, 100, 1000, 3600) of verkeerd teken.
+function denkfout(goed, x) {
+  if (!goed) return '';
+  if (Math.abs(x + goed) <= Math.abs(goed) * 0.015) return 'Je hebt het goede getal, maar het teken klopt niet. ';
+  for (const f of [1000, 3600, 100, 60, 10]) {
+    if (Math.abs(x - goed * f) <= Math.abs(goed * f) * 0.015) return `Je antwoord is ${f} keer te groot. Controleer de eenheden. `;
+    if (Math.abs(x - goed / f) <= Math.abs(goed / f) * 0.015) return `Je antwoord is ${f} keer te klein. Controleer de eenheden. `;
+  }
+  return '';
 }
 
 function tile(label, value) {
@@ -784,7 +797,7 @@ work.addEventListener('submit', event => {
   } else if (r.showAnswer) {
     r.feedback = '✗ <strong>Nog niet goed.</strong> Het antwoord is ' + (q.options ? q.correct : quantity(q.correct, q.unit)) + '. ' + q.feedback;
   } else {
-    r.feedback = '✗ <strong>Nog niet goed.</strong> ' + q.hint + ' Probeer opnieuw.';
+    r.feedback = '✗ <strong>Nog niet goed.</strong> ' + (q.options ? '' : denkfout(q.correct, value)) + q.hint + ' Probeer opnieuw.';
   }
   renderPractice();
   work.querySelector(r.correct || r.showAnswer ? '[data-action="next-question"]' : '[name="answer"]').focus();

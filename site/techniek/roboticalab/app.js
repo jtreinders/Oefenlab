@@ -30,6 +30,7 @@ function lab(module,{controls,stage,meter,status,actions,plots}){
   let basis=false;
   let q=[...home], type='six',tool='parallel',closed=false,camera='iso',reach=false,target,path,blockedPath,part,hit;
   const cell=module.id==='robotcel';
+  let celInBeeld=false; // Oefenen: de pak-en-plaatsmissie toont werktafel en opslagbak
   let view, axisKey;
   const planar=module.id==='direct';
   let side=planar, picture, projection, updateJointControls;
@@ -60,7 +61,7 @@ function lab(module,{controls,stage,meter,status,actions,plots}){
       }
       spatial.hidden=false;
       view??=robotViewer(spatial);
-      view({q,type,tool,closed,camera,target,path,blockedPath,cell,reach,part,hit});
+      view({q,type,tool,closed,camera,target,path,blockedPath,cell:cell||celInBeeld,reach,part,hit});
     }
     const {tcp,rotation}=forward(q);
     const rows=['six','cobot'].includes(type)&&basis?[
@@ -236,13 +237,14 @@ function lab(module,{controls,stage,meter,status,actions,plots}){
   let eigen=null;
   function oefenBeeld(ov){
     if(!ov){
-      if(eigen){({q,type,tool,closed,part,target,path,blockedPath,hit,reach}=eigen);eigen=null;paint();}
+      if(eigen){({q,type,tool,closed,part,target,path,blockedPath,hit,reach}=eigen);eigen=null;celInBeeld=false;paint();}
       return;
     }
     motion.stop();
     eigen??={q:[...q],type,tool,closed,part,target,path,blockedPath,hit,reach};
     const s={...eigen,target:undefined,path:undefined,blockedPath:undefined,hit:undefined,...stand(module,ov.params)};
     ({q,type,tool,closed,part,target,path,blockedPath,hit,reach}=s);
+    celInBeeld=Boolean(s.cell);
     paint();
     status.textContent='';
     oefenReadings(meter,module.model?metricEntries(module,ov.params,ov.t):[],ov.dek,ov.markeer);

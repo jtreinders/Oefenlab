@@ -1,4 +1,8 @@
-import { toerental, koppel, vermogen } from '../transmissielab/kern.js';
+// Overbrengingsformules (dezelfde als in Overbrengingen), hier lokaal zodat dit lab niet van een andere labmap afhangt.
+const toerental = (n1, i) => n1 / i;                        // n₂ = n₁ / i
+const koppel = (M1, i, eta = 1) => M1 * i * eta;            // M₂ = M₁ · i · η
+const vermogen = (n, M) => 2 * Math.PI * n / 60 * M;        // P = 2π · n/60 · M
+const hoeksnelheid = n => 2 * Math.PI * n / 60;             // ω in rad/s bij n in omw/min
 
 export const G = 9.81;
 export const clamp = (x, min, max) => Math.min(max, Math.max(min, x));
@@ -56,7 +60,7 @@ export function winch({ mass, ratio, radius, layer, rpm, efficiency, torque, hei
   const weight = mass * G;
   const drumTorque = weight * effective;
   const motorTorque = drumTorque / koppel(1, ratio, efficiency);
-  const drumOmega = vermogen(toerental(rpm, ratio), 1);
+  const drumOmega = hoeksnelheid(toerental(rpm, ratio));
   const speed = drumOmega * effective;
   return {
     effective, weight, drumTorque, motorTorque, drumOmega, speed,
