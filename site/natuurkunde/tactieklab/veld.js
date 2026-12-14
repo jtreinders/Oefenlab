@@ -85,9 +85,12 @@ export function makeField() {
   function draw(sport, id, actors, routes, selected, editing, pass, extra = {}) {
     if (extra.drill) return drawDrill(extra.drill);
     const k = factor();
-    const scale = Math.min((width - 72) / sport.length, (height - 75) / sport.width);
-    const left = (width - sport.length * scale) / 2;
-    const top = (height - sport.width * scale) / 2;
+    // extra.zoom = {x0, y0, x1, y1} in meter: alleen dat deel van het veld in beeld. Shirts en tekst blijven even groot,
+    // zodat spelers die dicht bij elkaar staan uit elkaar komen. Zonder zoom: het hele veld.
+    const z = extra.zoom || {x0: 0, y0: 0, x1: sport.length, y1: sport.width};
+    const scale = Math.min((width - 72) / (z.x1 - z.x0), (height - 75) / (z.y1 - z.y0));
+    const left = (width - (z.x1 - z.x0) * scale) / 2 - z.x0 * scale;
+    const top = (height - (z.y1 - z.y0) * scale) / 2 - z.y0 * scale;
     const from = ({x, y}) => [left + x * scale, top + y * scale];
     rectangle = {left, top, scale};
     const warm = ['basketbal','handbal'].includes(id);
@@ -180,8 +183,10 @@ export function makeField() {
         }
       }
     }
-    text(ctx,'TEAM A',left,top-12,'#17436e',Math.round(19 * Math.min(k, 1.5)));
-    text(ctx,'TEAM B',left + l * scale,top-12,'#813806',Math.round(19 * Math.min(k, 1.5)),'right');
+    if (!extra.zoom) {
+      text(ctx,'TEAM A',left,top-12,'#17436e',Math.round(19 * Math.min(k, 1.5)));
+      text(ctx,'TEAM B',left + l * scale,top-12,'#813806',Math.round(19 * Math.min(k, 1.5)),'right');
+    }
     if (extra.zones) {
       const layout = zoneLayout(id);
       const dashColor = warm || id === 'volleybal' ? '#16233b99' : '#ffffffcc';
@@ -345,7 +350,7 @@ export function makeField() {
     if (editing) text(ctx, 'Route tekenen', left, height - 11, '#16233b', 20);
   }
 
-  return {...stage, draw, factor, toField(event) {
+  return {...stage, draw, factor, rect: () => rectangle, toField(event) {
     const rect = view.getBoundingClientRect();
     if (!rectangle) return {x: NaN, y: NaN, hitRadius: 0};
     const {left, top, scale} = rectangle;

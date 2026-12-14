@@ -7044,5 +7044,26 @@
       "nederlands/verhalen-lezen/verhalen.js",
       "nederlands/verhalen-lezen/data.js"
     ]
+  },
+  {
+    "id": "voetbal-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw: voetbal vanaf het begin",
+    "omschrijving": "Leer het veld, de spelregels en buitenspel kennen. Beslis als scheidsrechter bij Fluit jij? en oefen samenspelen op het speelbord.",
+    "vak": "lichamelijke-opvoeding",
+    "lab": "lo/voetbal/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1482
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "lo/voetbal/index.html",
+      "lo/voetbal/inhoud.js",
+      "lo/voetbal/regels.js"
+    ]
   }
 ]
