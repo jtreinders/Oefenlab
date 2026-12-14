@@ -35,8 +35,8 @@ const ROLVRAAG = {
 };
 const ROLHINT = {
   standpunt: 'Het standpunt staat vaak aan het begin of aan het eind. Er staan vaak woorden in als <i>moet</i>, <i>moeten</i> of <i>daarom vind ik</i>.',
-  argument: 'Een argument geeft een reden. Je kunt er vaak <i>want</i> of <i>omdat</i> voor zetten. Woorden als <i>ten eerste</i> en <i>bovendien</i> helpen ook.',
-  feit: 'Een feit kun je nagaan: een tijd, een getal, een plaats of een regel. Er staat geen mening in.',
+  argument: 'Een argument geeft een reden. Je kunt er vaak <i>want</i> of <i>omdat</i> voor zetten. Woorden als <i>ten eerste</i> en <i>bovendien</i> helpen ook. Een zin met <i>dus</i> na een feit kan ook een argument zijn: uit het feit volgt een reden voor het standpunt.',
+  feit: 'Een feit kun je nagaan: een tijd, een getal, een plaats of een regel. Er staat geen mening in. Ook een zin die niet klopt, is een feit als je hem kunt controleren.',
   mening: 'Zoek een zin waarin de schrijver iets vindt (mooi, lelijk, ouderwets), maar die niets met het standpunt te maken heeft.'
 };
 
@@ -175,7 +175,7 @@ function vragenRegister(p) {
 function vraagZin(r) {
   const onwaar = r.antwoord === 'feit' && r.waar === false;
   return { ask: 'Feit of mening', vraag: 'Is dit een <b>feit</b> of een <b>mening</b>?', opties: ['feit', 'mening'], goed: r.antwoord,
-    hint: 'Een feit kun je controleren: meten, tellen, opzoeken. Een mening is wat iemand ergens van vindt. Daar kun je het mee oneens zijn.',
+    hint: 'Een feit kun je controleren: meten, tellen, opzoeken. Ook als de zin niet klopt, is het een feit. Een mening is wat iemand ergens van vindt. Daar kun je het mee oneens zijn.',
     uitleg: `${r.antwoord === 'feit' ? 'Een feit.' : `Een mening. Let op het woord <b>${esc(r.signaalwoord)}</b>.`} ${esc(r.uitleg)}${onwaar ? ' Deze bewering klopt niet, maar je kunt hem wel controleren. Daarom is het toch een feit.' : ''}`,
     beeld: klaar => tekenZin(r, { toon: klaar, caption: ['Feit of mening', 'Kun je het controleren, of vindt iemand iets?'] }) };
 }

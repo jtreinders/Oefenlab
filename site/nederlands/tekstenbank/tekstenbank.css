@@ -1,8 +1,8 @@
 .tb-kop,.tb-resultaten-kop{display:flex;justify-content:space-between;align-items:flex-start;gap:.45rem 1rem;flex-wrap:wrap}
 .tb-kop{background:var(--vak-soft);border-radius:10px;padding:clamp(1rem,3vw,2rem);border-top:4px solid var(--vak)}
 .tb-kop h1{font-family:"Bricolage Grotesque",var(--ol-font);font-weight:800;font-size:clamp(2rem,4vw,3rem)}
-.tb-vak,.tb-proef{margin:0 0 .45rem;font-weight:700;color:var(--vak)}
-.tb-proef,.tb-badge{align-self:flex-start;border-radius:20px;padding:.2rem .65rem;background:var(--ol-surface);border:1px solid var(--ol-line);font-size:.86rem}
+.tb-vak{margin:0 0 .45rem;font-weight:700;color:var(--vak)}
+.tb-badge{align-self:flex-start;border-radius:20px;padding:.2rem .65rem;background:var(--ol-surface);border:1px solid var(--ol-line);font-size:.86rem}
 .tb-badge{display:inline-block;background:var(--vak-soft);border-color:transparent;color:var(--vak);margin-inline-end:.4rem;line-height:1.35}
 .tb-zoeken{gap:.65rem}
 .tb-zoeken-rij,.tb-extra{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.15fr) minmax(0,1.1fr) max-content;gap:.6rem;align-items:end}

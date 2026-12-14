@@ -58,7 +58,7 @@ function tekenFragment(f, v = {}) {
 function maakVraag(f, v) {
   const regel = v.stap === 'regel';
   return { f, v, ask: { beeld: 'Beeldspraak', regel: 'Regel zoeken', figuur: 'Stijlfiguur' }[v.stap], opties: regel ? null : schud(v.opties), klik: regel,
-    check: k => regel ? v.goed.includes(k) : k === v.goed,
+    check: k => regel ? v.goed.includes(k) : k === v.goed || (v.ook || []).includes(k),   // ook: tweede vorm die methodes ook goed rekenen
     uitleg: `${v.uitleg}${!regel && BEGRIP[v.goed] ? ` <span class="small">(${esc(v.goed)}: ${BEGRIP[v.goed]})</span>` : ''}`,
     beeld: (klaar, q) => tekenFragment(f, { markeer: v.markeer || [], klik: regel && !klaar, gekozen: q?.gekozen, goed: klaar && regel ? v.goed : [], fout: regel ? q?.fout_keuzes : [],
       caption: [esc(f.titel), regel ? (klaar ? 'De goede regel is groen.' : 'Klik een regel aan in de strofe.') : (v.markeer?.length ? 'Let op de gemarkeerde regel.' : 'Lees de hele strofe.')] }) };
@@ -82,7 +82,7 @@ function controleer(r, keuze) {
   const v = r.vragen[r.i], q = r.q;
   if (keuze === null || keuze === undefined) { q.fb = { soort: 'info', html: v.klik ? 'Klik eerst een regel aan in de strofe.' : 'Kies eerst een antwoord.' }; render(); return; }
   q.poging++;
-  if (v.check(keuze)) { q.goed = true; q.fb = { soort: 'good', html: `<b>Goed!</b> ${v.uitleg}` }; }
+  if (v.check(keuze)) { q.goed = true; if (!v.klik) q.gekozen = keuze; q.fb = { soort: 'good', html: `<b>Goed!</b> ${v.uitleg}` }; }
   else {
     q.fout = true;
     if (v.klik) q.fout_keuzes = [...q.fout_keuzes, keuze]; else q.fouteOpties = [...q.fouteOpties, keuze];
@@ -104,7 +104,7 @@ function renderVraag(r) {
   const v = r.vragen[r.i], q = r.q, klaar = q.goed !== null;
   v.beeld(klaar, q);
   let invoer = v.opties
-    ? `<div class="choices" role="group" aria-label="Kies een antwoord">${v.opties.map((o, i) => { const fout = q.fouteOpties.includes(o); return `<button type="button" class="choice ${klaar && o === v.v.goed ? 'ok' : ''} ${fout ? 'no' : ''}" data-opt="${i}" ${klaar || fout ? 'disabled' : ''}>${esc(o)}</button>`; }).join('')}</div>`
+    ? `<div class="choices" role="group" aria-label="Kies een antwoord">${v.opties.map((o, i) => { const fout = q.fouteOpties.includes(o); return `<button type="button" class="choice ${klaar && (o === v.v.goed || (q.goed && o === q.gekozen)) ? 'ok' : ''} ${fout ? 'no' : ''}" data-opt="${i}" ${klaar || fout ? 'disabled' : ''}>${esc(o)}</button>`; }).join('')}</div>`
     : `<p class="small">Jouw keuze: ${q.gekozen !== null ? `regel ${q.gekozen + 1}` : '–'}</p>`;
   const laatste = r.i === r.vragen.length - 1;
   const knoppen = klaar ? `<button type="button" class="btn" id="q-verder">${laatste ? 'Bekijk je resultaat' : 'Volgende vraag →'}</button>`
@@ -164,7 +164,7 @@ function dias() {
   return [
     { kop: 'Beeldspraak in gedichten', tekst: `Dichters zeggen iets vaak met een <b>beeld</b>: woorden die je niet letterlijk moet nemen. Er zijn drie soorten beeldspraak.<table class="begrippen"><tr><th>vergelijking</th><td>${BEGRIP.vergelijking}</td></tr><tr><th>metafoor</th><td>${BEGRIP.metafoor}</td></tr><tr><th>personificatie</th><td>${BEGRIP.personificatie}</td></tr></table>`,
       beeld: () => tekenFragment(vind('maan-appel'), { markeer: [2], caption: ['Vergelijking', 'De maan als een appel van goud.'] }) },
-    { kop: 'Vergelijking: met of zonder als', tekst: '<i>Haar lokken als de nacht</i> is een vergelijking met <i>als</i>. <i>Haar mondje was een roosje</i> is ook een vergelijking: het object (haar mondje) en het beeld (een roosje) staan er allebei. In oude gedichten staat vaak <i>gelijk</i>: dat betekent <i>zoals</i>.',
+    { kop: 'Vergelijking: met of zonder als', tekst: '<i>Haar lokken als de nacht</i> is een vergelijking met <i>als</i>. <i>Haar mondje was een roosje</i> is ook een vergelijking: het object (haar mondje) en het beeld (een roosje) staan er allebei. Sommige methodes noemen dit een metafoor; in de oefening is dat ook goed. In oude gedichten staat vaak <i>gelijk</i>: dat betekent <i>zoals</i>.',
       beeld: () => tekenFragment(vind('mondje-roosje'), { markeer: [0], caption: ['Vergelijking zonder als', 'Object en beeld staan er allebei.'] }) },
     { kop: 'Metafoor', tekst: 'Bij een metafoor staat <b>alleen het beeld</b>. Je moet zelf bedenken wat er bedoeld wordt. <i>Een parel van liefde op uw aanschijn</i> is een traan op een gezicht.',
       beeld: () => tekenFragment(vind('parel-van-liefde'), { markeer: [3], caption: ['Metafoor', 'Alleen het beeld: een parel.'] }) },

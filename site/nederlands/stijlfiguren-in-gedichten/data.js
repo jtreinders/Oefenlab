@@ -123,7 +123,10 @@ export default [
      "personificatie"
     ],
     "goed": "vergelijking",
-    "uitleg": "Het object (haar mondje) en het beeld (een roosje) staan er allebei. Het is een vergelijking zonder <i>als</i>."
+    "ook": [
+     "metafoor"
+    ],
+    "uitleg": "Het object (haar mondje) en het beeld (een roosje) staan er allebei. In dit lab is dat een vergelijking zonder <i>als</i>. Veel methodes noemen dit een metafoor. Daarom is <i>metafoor</i> hier ook goed."
    },
    {
     "stap": "figuur",
@@ -768,6 +771,20 @@ export default [
     ],
     "goed": "het donker tussen de stenen in het water",
     "uitleg": "Het is overdag (er is zonlicht). <i>Nacht</i> is een beeld voor het donkere plekje tussen de stenen waar de forel zich verstopt."
+   },
+   {
+    "stap": "beeld",
+    "markeer": [
+     1
+    ],
+    "vraag": "Welke beeldspraak is <i>den zwarten nacht der stenen</i>?",
+    "opties": [
+     "vergelijking",
+     "metafoor",
+     "personificatie"
+    ],
+    "goed": "metafoor",
+    "uitleg": "Er staat alleen het beeld: de nacht. Het object, het donker tussen de stenen, moet je zelf bedenken. Er is geen <i>als</i> en de stenen doen niets menselijks. Dat is een metafoor."
    }
   ]
  },
@@ -1173,6 +1190,20 @@ export default [
     ],
     "goed": "de hemel",
     "uitleg": "De hemel lijkt een grote blauwe boog boven de aarde. De dichter noemt alleen het beeld: een metafoor."
+   },
+   {
+    "stap": "beeld",
+    "markeer": [
+     1
+    ],
+    "vraag": "<i>De sterren glanzen aan de blauwe bogen</i>. Welke beeldspraak is <i>de blauwe bogen</i>?",
+    "opties": [
+     "vergelijking",
+     "metafoor",
+     "personificatie"
+    ],
+    "goed": "metafoor",
+    "uitleg": "Alleen het beeld staat er: de blauwe bogen. Het object, de hemel, moet je zelf bedenken. Dat is een metafoor."
    }
   ]
  },
@@ -1596,6 +1627,20 @@ export default [
     ],
     "goed": "een traan",
     "uitleg": "Een traan glinstert en is rond, net als een parel. De dichter noemt alleen het beeld: een metafoor. In regel 2 staat het woord traan al."
+   },
+   {
+    "stap": "beeld",
+    "markeer": [
+     3
+    ],
+    "vraag": "Welke beeldspraak is <i>een parel van liefde</i> in de gemarkeerde regel?",
+    "opties": [
+     "vergelijking",
+     "metafoor",
+     "personificatie"
+    ],
+    "goed": "metafoor",
+    "uitleg": "In de regel staat alleen het beeld: een parel. Het object, de traan, staat er niet bij. Dat is een metafoor."
    }
   ]
  },
@@ -1763,18 +1808,14 @@ export default [
    },
    {
     "stap": "figuur",
-    "markeer": [
-     2,
-     3
-    ],
-    "vraag": "<i>Buiten</i> en <i>binnen</i>: welk stijlfiguur is dat?",
+    "vraag": "Het eten, het drinken, buiten, binnen en de kleren: alles was slecht. Welk stijlfiguur is dat?",
     "opties": [
-     "tegenstelling",
      "opsomming",
-     "overdrijving"
+     "tegenstelling",
+     "climax"
     ],
-    "goed": "tegenstelling",
-    "uitleg": "Buiten staat tegenover binnen: buiten is het guur, en binnen is er ook bijna geen warmte."
+    "goed": "opsomming",
+    "uitleg": "De dichter zet een rij dingen achter elkaar die allemaal slecht waren. Dat is een opsomming. Het is geen tegenstelling: buiten is het guur en binnen is het ook koud. En het wordt niet steeds erger, dus het is geen climax."
    }
   ]
  },

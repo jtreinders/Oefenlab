@@ -7228,5 +7228,24 @@
     "bewijsbestanden": [
       "natuurkunde/energielab/index.html"
     ]
+  },
+  {
+    "id": "lezen-herstel-20261214",
+    "publicatiedatum": null,
+    "titel": "Lezen en taal: eerlijker oefenen",
+    "omschrijving": "De hoofdgedachte is niet meer te raden aan de lengte. Bij Stijlfiguren oefen je ook de metafoor en Tekstverbanden verklapt het antwoord niet meer in Vrij proberen.",
+    "vak": "nederlands",
+    "lab": "nederlands/stijlfiguren-in-gedichten/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1501
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/stijlfiguren-in-gedichten/index.html"
+    ]
   }
 ]
