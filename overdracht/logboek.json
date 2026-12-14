@@ -6962,5 +6962,22 @@
     "status": "gepubliceerd",
     "publicatiebewijs": "SFTP-run 49165005411 (dd41d25f96d032b390f94960bdb0473d9aa9d1d1). Live bestandsinhoud op beide hostnamen geverifieerd met commit eb8cc98fca87e2a988423abd00cb0b85c06571e3.",
     "bewijsbestanden": []
+  },
+  {
+    "id": "nederlands-bronnen-en-reclame",
+    "publicatiedatum": null,
+    "titel": "Bronnen en reclame",
+    "omschrijving": "Nieuw lab voor leerjaar 1 en 2: ontdek of een bron betrouwbaar is, herken reclametrucs zoals schaarste of een bekend gezicht, en zie het verschil tussen een feit en een reclameclaim.",
+    "vak": "nederlands",
+    "lab": "nederlands/spelling/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/spelling/bronnen-en-reclame.html"
+    ]
   }
 ]
