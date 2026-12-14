@@ -235,7 +235,7 @@ function stapHtml(R, s, j) {
   } else if (s.soort === 'kmap') {
     invoer = kmapInvoer(s, q.inv[j], klaar, j) + (klaar ? '' : `<div class="actions"><button type="button" class="btn" data-check="${j}">Controleer</button></div>`);
   }
-  return `<section class="card step ${klaar ? 'done' : ''}"><h3><span class="num">${klaar ? '✓' : j + 1}</span>${esc(s.titel)}</h3>
+  return `<section class="card step ${klaar ? 'done' : ''}"><h3><span class="num">${klaar ? (q.pog?.[j] >= 3 ? '!' : '✓') : j + 1}</span>${esc(s.titel)}</h3>
     ${nu ? hintHtml(R, s.hint, j) : ''}${invoer}<div class="fb ${fb ? fb.c : ''}" id="fb${j}" aria-live="polite">${fb ? fb.h : ''}</div>${j === q.stappen.length - 1 ? '<div id="nextwrap"></div>' : ''}</section>`;
 }
 function renderVraag() {
@@ -288,7 +288,13 @@ function antwoord(R, j, invoer) {
   if (!r.ok) {
     q.fout = true;
     if (s.soort === 'keuze') q.uit[j].add(invoer);
-    q.fb[j] = {c: 'bad', h: `<b>Niet goed.</b> ${esc(r.melding || '')} ${esc(s.hint ? 'Tip: ' + s.hint : 'Probeer het nog eens.')}`};
+    else {
+      // Invoerstap: na 3 foute pogingen zie je het goede antwoord en ga je verder (zoals #1566). De vraag telt niet als foutloos.
+      q.pog = q.pog || {}; q.pog[j] = (q.pog[j] || 0) + 1;
+      if (q.pog[j] >= 3) { toonAntwoord(R, j); return; }
+    }
+    const laatsteKans = s.soort !== 'keuze' && q.pog[j] === 2 ? ' Nog één poging; daarna zie je het goede antwoord.' : '';
+    q.fb[j] = {c: 'bad', h: `<b>Niet goed.</b> ${esc(r.melding || '')} ${esc(s.hint ? 'Tip: ' + s.hint : 'Probeer het nog eens.')}${laatsteKans}`};
     renderVraag();
     if (s.soort === 'tabel' || s.soort === 'kmap') {
       // markeer foute vakjes
@@ -298,6 +304,16 @@ function antwoord(R, j, invoer) {
     return;
   }
   q.fb[j] = {c: 'good', h: `<b>Goed!</b>${s.soort === 'formule' ? ' ' + esc(K.schrijf(K.leesFormule(invoer))) : ''}`};
+  verder(R, j);
+}
+function toonAntwoord(R, j) {
+  const q = R.q, s = q.stappen[j], g = Q.goedeInvoer(s);
+  q.inv[j] = g;
+  q.fb[j] = {c: 'bad', h: `<b>Het goede antwoord:</b> ${Array.isArray(g) ? 'zie de ingevulde ' + (s.soort === 'kmap' ? 'vakjes' : 'tabel') : esc(g)}. Kijk hoe je daarop komt en ga verder.`};
+  verder(R, j);
+}
+function verder(R, j) {
+  const q = R.q;
   q.stap = j + 1;
   if (q.stap >= q.stappen.length) {
     q.klaar = true;
