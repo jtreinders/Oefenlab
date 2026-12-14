@@ -82,7 +82,13 @@ export const LEVELS=[
 ];
 
 function l1(){
-  const g=kies(BROEIKASGASSEN),v=kies(['welk','bron','bron']);
+  const g=kies(BROEIKASGASSEN),v=kies(['welk','bron','bron','formule','niet','waterdamp']);
+  if(v==='formule')return {tag:'broeikasgas',ask:`De formule van een broeikasgas is ${g.f}.`,big:'Hoe heet dit gas?',beeld:{modus:'model',co2:1},
+    stappen:[keuze('Kies de naam.',g.naam,[...BROEIKASGASSEN.map(x=>x.naam),'zuurstof'],{kern:true,hint:'CO₂ = koolstofdioxide, CH₄ = methaan, N₂O = lachgas.'})]};
+  if(v==='niet'){const n=kies(GEEN_BROEIKASGAS);return {tag:'broeikasgas',ask:'De lucht bestaat uit veel verschillende gassen.',big:'Welk gas is géén broeikasgas?',beeld:{modus:'model',co2:1},
+    stappen:[keuze('Kies het gas dat géén broeikasgas is.',n,BROEIKASGASSEN.map(x=>x.naam),{kern:true,hint:'Drie broeikasgassen: koolstofdioxide, methaan en lachgas.'})]};}
+  if(v==='waterdamp')return {tag:'waterdamp',ask:'Waterdamp is ook een broeikasgas.',big:'Waarom noem je waterdamp meestal niet bij het versterkte broeikaseffect?',beeld:{modus:'model',co2:1},
+    stappen:[keuze('Kies de uitleg.','Waterdamp komt vooral uit de natuur: water verdampt uit zee, meren en planten.',['Waterdamp neemt geen warmte op.','Er zit geen waterdamp in de lucht.','Waterdamp maakt de ozonlaag dunner.'],{kern:true,hint:'Het versterkte broeikaseffect gaat over gassen die de mens extra uitstoot.'})]};
   if(v==='welk')return {tag:'broeikasgas',ask:'De dampkring bevat veel verschillende gassen.',big:'Welk gas is een broeikasgas?',beeld:{modus:'model',co2:1},
     stappen:[keuze('Kies het broeikasgas.',g.naam,hussel(GEEN_BROEIKASGAS).slice(0,3),{kern:true,hint:'Drie broeikasgassen: koolstofdioxide, methaan en lachgas.'}),
       keuze('Wat doet een broeikasgas?','Het absorbeert warmte die de aarde uitstraalt.',['Het absorbeert warmte die de aarde uitstraalt.','Het houdt het zonlicht tegen.','Het maakt de ozonlaag dunner.'],{hint:'Broeikasgassen houden warmte vast.'})]};
@@ -90,7 +96,13 @@ function l1(){
     stappen:[keuze('Kies de belangrijkste bron.',g.bron,BROEIKASGASSEN.map(x=>x.bron),{kern:true,hint:'CO₂: verbranden van fossiele brandstoffen. Methaan: koeien en vertering. Lachgas: landbouw en kunstmest.'})]};
 }
 function l2(){
-  const v=kies(['volgorde','versterkt','natuurlijk','co2']);
+  const v=kies(['volgorde','volgorde','versterkt','natuurlijk','co2','ir','zonder','richting']);
+  if(v==='ir')return {tag:'hoe het werkt',ask:'Het warme aardoppervlak straalt energie uit naar de ruimte.',big:'Welke straling is dat?',beeld:{modus:'model',co2:1,stap:2},
+    stappen:[keuze('Kies de straling.','infrarode straling (warmte)',['uv-straling','zichtbaar licht','radioactieve straling'],{kern:true,hint:'Je voelt deze straling als warmte, maar je ziet hem niet.'})]};
+  if(v==='zonder')return {tag:'hoe het werkt',ask:'Stel: er zitten helemaal geen broeikasgassen in de dampkring.',big:'Wat gebeurt er met de temperatuur op aarde?',beeld:{modus:'model',co2:0,ch4:false,n2o:false},
+    stappen:[keuze('Kies het antwoord.','Het wordt veel kouder: gemiddeld ongeveer −18 °C.',['Het wordt veel warmer.','Er verandert niets.','Het wordt overal precies 0 °C.'],{kern:true,hint:'Zonder broeikasgassen gaat bijna alle warmte de ruimte in. Nu is het gemiddeld 15 °C.'})]};
+  if(v==='richting')return {tag:'hoe het werkt',ask:'Broeikasgassen nemen warmte op en zenden die even later weer uit.',big:'In welke richting gaat die warmte?',beeld:{modus:'model',co2:1,stap:3},
+    stappen:[keuze('Kies het antwoord.','In alle richtingen: een deel gaat terug naar de aarde.',['Alleen naar de ruimte.','Alleen naar de zon.','Nergens heen: de warmte verdwijnt.'],{kern:true,hint:'Het deel dat terug naar de aarde gaat, houdt de aarde warm.'})]};
   if(v==='volgorde'){const i=1+Math.floor(RNG()*3);
     return {tag:'hoe het werkt',ask:`Stap ${i}: ${WERKING[i-1].p}`,big:'Wat is de volgende stap?',beeld:{modus:'model',co2:1,stap:i},
       stappen:[keuze('Kies de volgende stap.',WERKING[i].t,WERKING.map(w=>w.t),{kern:true,hint:'Zon → aardoppervlak warm → aarde straalt warmte uit → broeikasgassen houden een deel vast.',na:{stap:i+1}})]};}
@@ -103,7 +115,20 @@ function l2(){
       keuze('Wat is de belangrijkste oorzaak?','het verbranden van fossiele brandstoffen',['het verbranden van fossiele brandstoffen','vulkanen','ademhaling van mensen','planten'],{hint:'Aardgas, aardolie, steenkool en benzine.'})]};
 }
 function l3(){
-  if(RNG()<.35)return {tag:'ijs',ask:'Zee-ijs op de noordpool is wit. Als het smelt, komt er donker zeewater voor in de plaats.',big:'Wat is het gevolg?',beeld:{modus:'ijs',stap:1},
+  const v=kies(['ijs','gevolg','gevolg','niet','zeespiegel','zeeijs','ozon','oorzaak','droogte']);
+  if(v==='niet'){const n=kies(GEEN_GEVOLG);return {tag:'gevolg',ask:'Door het versterkte broeikaseffect verandert het klimaat.',big:'Welke is géén gevolg van het versterkte broeikaseffect?',beeld:{modus:'model',co2:2,stap:2},
+    stappen:[keuze('Kies wat géén gevolg is.',n,hussel(GEVOLGEN.map(g=>g.t)).slice(0,3),{kern:true,hint:'Zure regen en het gat in de ozonlaag zijn andere milieuproblemen.'})]};}
+  if(v==='zeespiegel')return {tag:'gevolg',ask:'Een groot deel van Nederland ligt onder de zeespiegel.',big:'Waarom is het versterkte broeikaseffect een risico voor Nederland?',beeld:{modus:'model',co2:2,stap:2},
+    stappen:[keuze('Kies de uitleg.','De zeespiegel stijgt: warm water zet uit en landijs smelt.',['Het gat in de ozonlaag wordt groter.','Er valt meer zure regen.','De zon gaat feller schijnen.'],{kern:true,hint:'Wat gebeurt er met water als het warmer wordt? En met ijs op land?'})]};
+  if(v==='zeeijs')return {tag:'gevolg',ask:'Als zee-ijs smelt, stijgt de zeespiegel bijna niet. Als landijs smelt, stijgt hij wel.',big:'Hoe komt dat?',beeld:{modus:'ijs',stap:1},
+    stappen:[keuze('Kies de uitleg.','Zee-ijs drijft al in het water. Landijs komt er als extra water bij.',['Zee-ijs verdampt als het smelt.','Landijs is kouder dan zee-ijs.','Zee-ijs is van zout water.'],{kern:true,hint:'Denk aan een ijsblokje in een vol glas water: als het smelt, loopt het glas niet over.'})]};
+  if(v==='ozon')return {tag:'gevolg',ask:'Iemand zegt: “Het versterkte broeikaseffect komt door het gat in de ozonlaag.”',big:'Klopt dat?',beeld:{modus:'model',co2:2,stap:4},
+    stappen:[keuze('Kies het antwoord.','Nee. Het gat in de ozonlaag is een ander milieuprobleem. Het broeikaseffect komt door broeikasgassen.',['Ja. Door het gat komt meer warmte binnen.','Ja. Ozon is het enige broeikasgas.','Nee. Er bestaat geen gat in de ozonlaag.'],{kern:true,hint:'De ozonlaag houdt uv-straling tegen. Broeikasgassen houden warmte (infrarood) vast.'})]};
+  if(v==='oorzaak')return {tag:'gevolg',ask:'De gemiddelde temperatuur op aarde is sinds 1850 ruim 1 °C gestegen.',big:'Wat is de belangrijkste oorzaak?',beeld:{modus:'model',co2:2,stap:4},
+    stappen:[keuze('Kies de oorzaak.','Er zitten meer broeikasgassen in de lucht, vooral CO₂.',['Het gat in de ozonlaag.','De aarde staat dichter bij de zon.','Er zijn meer vulkaanuitbarstingen.'],{kern:true,hint:'Sinds 1850 verbranden mensen steeds meer fossiele brandstoffen.'})]};
+  if(v==='droogte')return {tag:'gevolg',ask:'Door het versterkte broeikaseffect is er vaker langdurige droogte.',big:'Hoe komt dat?',beeld:{modus:'model',co2:2,stap:2},
+    stappen:[keuze('Kies de uitleg.','Door de hogere temperatuur verdampt er meer water.',['Er is minder water op aarde.','Broeikasgassen nemen het water op.','De zon schijnt minder vaak.'],{kern:true,hint:'Wat gebeurt er met water als het warmer is?'})]};
+  if(v==='ijs')return {tag:'ijs',ask:'Zee-ijs op de noordpool is wit. Als het smelt, komt er donker zeewater voor in de plaats.',big:'Wat is het gevolg?',beeld:{modus:'ijs',stap:1},
     stappen:[keuze('Kies het gevolg.','Het water neemt meer zonlicht op, dus het wordt nog warmer.',['Het water neemt meer zonlicht op, dus het wordt nog warmer.','Het water weerkaatst meer zonlicht, dus het wordt kouder.','Er verandert niets.'],{kern:true,hint:'Wit ijs weerkaatst zonlicht. Dit proces versterkt zichzelf.',na:{stap:3}})]};
   const g=kies(GEVOLGEN);
   return {tag:'gevolg',ask:'Door het versterkte broeikaseffect verandert het klimaat.',big:'Welke is een gevolg van het versterkte broeikaseffect?',beeld:{modus:g.t.includes('IJs')?'ijs':'model',co2:2,stap:2},
@@ -125,10 +150,14 @@ function l5(){
       keuze('Bereken de massa CO₂.',`${fmt(uit)} kg`,fout.map(x=>x+' kg'),{kern:true,hint:`massa CO₂ = ${kg} × ${fmt(v.rechts,0)} : ${fmt(v.links,0)}.`,na:{toon:2}})]};
 }
 function l6(){
-  const BK=['co2','h2o','ch4','n2o'],nm=m=>`${MOLECULEN[m].naam} (${MOLECULEN[m].f})`,v=kies(['welk','welk','zichtbaar','richting','uv','n2o2','microgolf']);
+  const BK=['co2','h2o','ch4','n2o'],nm=m=>`${MOLECULEN[m].naam} (${MOLECULEN[m].f})`,v=kies(['welk','welk','zichtbaar','richting','uv','n2o2','microgolf','water','methaan']);
+  if(v==='water')return {tag:'infrarood',ask:'Waterdamp (H₂O) is een molecuul van drie atomen.',big:'Neemt waterdamp infrarood op?',beeld:{modus:'mol',straling:'ir',mol:'h2o'},
+    stappen:[keuze('Kies het antwoord.','Ja. Waterdamp is ook een broeikasgas.',['Nee. Alleen CO₂ neemt infrarood op.','Nee. Water is altijd een vloeistof.'],{kern:true,hint:'Kijk naar het beeld: wat doet het molecuul met het golfje infrarood?'})]};
+  if(v==='methaan')return {tag:'infrarood',ask:'Een golfje infrarood raakt een methaanmolecuul (CH₄).',big:'Wat gebeurt er?',beeld:{modus:'mol',straling:'ir',mol:'ch4'},
+    stappen:[keuze('Kies wat er gebeurt.','Het molecuul neemt de energie op en gaat trillen.',['Het infrarood gaat er dwars doorheen.','Het molecuul valt uit elkaar.','Het molecuul maakt er zichtbaar licht van.'],{kern:true,hint:'Methaan is een broeikasgas. Kijk naar het beeld.'})]};
   if(v==='welk'){const g=kies(BK),niet=kies(['n2','o2']);
     return {tag:'infrarood',ask:'Infrarood is de warmte die de aarde uitstraalt.',big:'Welk molecuul neemt infrarood op?',beeld:{modus:'mol',straling:'ir',mol:niet},
-      stappen:[keuze('Kies het molecuul.',nm(g),[nm('n2'),nm('o2'),'argon (Ar)'],{kern:true,hint:'Moleculen van drie of meer atomen nemen infrarood op. Stikstof en zuurstof bestaan uit twee gelijke atomen.',fb:{[nm(niet)]:'Kijk naar het beeld: dit molecuul laat het infrarood door.'},na:{mol:g}}),
+      stappen:[keuze('Kies het molecuul.',nm(g),[nm('n2'),nm('o2'),'argon (Ar)'],{kern:true,hint:'Moleculen van twee gelijke atomen, zoals stikstof en zuurstof, nemen geen infrarood op. Moleculen van drie of meer atomen wel.',fb:{[nm(niet)]:'Kijk naar het beeld: dit molecuul laat het infrarood door.'},na:{mol:g}}),
         keuze('Wat doet het molecuul met die energie?','Het trilt even en zendt dan een nieuw golfje infrarood uit.',['Het trilt even en zendt dan een nieuw golfje infrarood uit.','Het houdt de energie voor altijd vast.','Het valt uit elkaar.'],{hint:'Kijk naar het beeld: het molecuul gloeit even en zendt dan weer uit.'})]};}
   if(v==='zichtbaar')return {tag:'zonlicht',ask:'Zonlicht (zichtbaar licht) schijnt door de dampkring, langs koolstofdioxide en waterdamp.',big:'Wat gebeurt er met het zonlicht?',beeld:{modus:'mol',straling:'zichtbaar',mol:kies(['co2','h2o'])},
     stappen:[keuze('Kies het antwoord.','Het gaat erdoorheen, dus het komt bij het aardoppervlak.',['Het gaat erdoorheen, dus het komt bij het aardoppervlak.','Het wordt opgenomen door de broeikasgassen.','Het wordt teruggekaatst naar de zon.'],{kern:true,hint:'Broeikasgassen nemen infrarood op, geen zichtbaar licht.'})]};

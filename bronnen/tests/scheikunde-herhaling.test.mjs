@@ -11,6 +11,12 @@ function meet(K,level){
     if(dubbel)metHerhaling++;}
   return {pct:100*metHerhaling/RONDES,verschillend:verschillend.size};
 }
+// Labs en niveaus die in de herstelronde van 14-12-2026 zijn aangevuld tot minstens 8 verschillende vragen.
+const MINSTENS8={broeikaseffect:[1,2,3,4,5,6],metalen:[3]};
+for(const [lab,lvs] of Object.entries(MINSTENS8))test(`${lab}: minstens 8 verschillende vragen per aangevuld niveau`,async()=>{
+  const K=await import(`../../site/scheikunde/${lab}/kern.js`);
+  for(const lv of lvs){const m=meet(K,lv);assert.ok(m.verschillend>=8,`${lab} niveau ${lv}: maar ${m.verschillend} verschillende vragen`);}
+});
 for(const lab of LABS)test(`${lab}: geen directe herhaling van een vraag`,async()=>{
   const K=await import(`../../site/scheikunde/${lab}/kern.js`);
   assert.equal(typeof K.vraagSleutel,'function');
