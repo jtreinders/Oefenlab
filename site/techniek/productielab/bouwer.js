@@ -26,7 +26,8 @@ export function bouwer(panel, wijzig) {
     <div class="machine-row"><label>Onderdeel <select id="bouw-soort">${componenten.map(n=>`<option>${n}</option>`).join('')}</select></label>
     <button type="button" class="btn sec" id="bouw-plaats">Plaats</button></div>
     <div id="bouw-knopen"></div>
-    <div class="machine-row"><label>Van <select id="bouw-van"></select></label><label>Naar <select id="bouw-naar"></select></label>
+    <p id="bouw-verbind-uitleg">Verbind twee onderdelen. Kies bij <strong>Van</strong> het onderdeel waar de producten uit komen en bij <strong>Naar</strong> het onderdeel waar ze heen gaan. Het nummer staat ook in de tekening.</p>
+    <div class="machine-row"><label>Van <select id="bouw-van" aria-describedby="bouw-verbind-uitleg"></select></label><label>Naar <select id="bouw-naar" aria-describedby="bouw-verbind-uitleg"></select></label>
     <button type="button" class="btn sec" id="bouw-verbind">Verbind</button></div>
     <ul id="bouw-links" aria-label="Verbindingen"></ul>
     <div class="machine-row"><button type="button" class="btn" id="bouw-test">Test 60 s</button>
@@ -37,7 +38,7 @@ export function bouwer(panel, wijzig) {
   const status=tekst=>{$('bouw-status').textContent=tekst;};
   const verander=()=>{tijdlijn=null;$('bouw-waarden').textContent='';wijzig();};
   function render() {
-    const opties=knopen.map(n=>`<option value="${n.id}">${n.id+1}. ${n.soort}</option>`).join('');
+    const opties=knopen.length?knopen.map(n=>`<option value="${n.id}">${n.id+1}. ${n.soort}</option>`).join(''):'<option value="">Plaats eerst onderdelen</option>';
     for(const kant of ['van','naar']) {
       const select=$('bouw-'+kant), voor=select.value;
       select.innerHTML=opties;
@@ -115,7 +116,7 @@ export function bouwer(panel, wijzig) {
         const tekst=`Tijd ${Math.floor(s.tijd)} s · ${s.uitvoer} goed · ${s.afkeur} afkeur · ${s.voorBron} wachtend`;
         if($('bouw-waarden').textContent!==tekst)$('bouw-waarden').textContent=tekst;
       }
-      return stroomlijn(beeldToestand,links,t,v);
+      return stroomlijn(beeldToestand,links,t,v,{nummers:true});
     },
     reset(){laatst=0;start=0;wijzig();}
   };
