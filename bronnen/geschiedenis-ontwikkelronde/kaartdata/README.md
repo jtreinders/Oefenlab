@@ -56,7 +56,7 @@ historische kust, detail en rivieren).
     `'gedeeld'` (cirkel van 0,035° rond de stad); de app tekent het gearceerd in de kleuren van de Republiek en Luik. Prinsbisdom Luik in twee delen. Spaanse Nederlanden = rest van België,
     Luxemburg, Limburg en Spaanse delen in het huidige Frankrijk en Duitsland (grof).
   - **1000**: grens West-Francië/rijk langs de Schelde (rivierlijn Natural Earth), Antwerpen en Kamerijk bij het rijk;
-    West-Francië tot Saône en Rhône; het koninkrijk Bourgondië, Moravië en de Slavische gebieden ten oosten van
+    West-Francië tot Saône en Rhône, behalve Lyon en het Lyonnais (bij Bourgondië); het koninkrijk Bourgondië, Moravië en de Slavische gebieden ten oosten van
     de Elbe vallen erbuiten.
   - **125**: limes langs de Oude Rijn (Katwijk–Utrecht–Wijk bij Duurstede), de Nederrijn en de Rijn
     (rivierlijnen Natural Earth) tot Rheinbrohl, dan Taunus/Wetterau, Main, Odenwald, Neckar, Alb en de Donau;
@@ -83,4 +83,10 @@ De eigen lijnen zijn **getekend uit historische kennis met plaatsen als ijkpunt*
 gescande kaart: de scans van Shepherd (Perry-Castañeda Library, Wikimedia) waren vanuit de bouwomgeving niet
 bereikbaar. Shepherd, *Historical Atlas* (1911/1923, publiek domein) is de bedoelde controlebron. Afwijkingen van
 enkele kilometers zijn normaal; de grenzen van 1000 en 1648 buiten de Lage Landen zijn grof.
+
+**Controle 14-12-2026.** De lijnen van 125, 1000 en 1648 zijn vergeleken met Shepherd (Perry-Castañeda Library):
+*Reference Map of the European Provinces of the Roman Empire* (p. 38-39), *Europe and the Byzantine Empire about 1000*
+(p. 58-59) en *Central Europe about 1648* (p. 122-123). Ze kloppen in hoofdlijnen. Aangepast: Lyon en het Lyonnais
+hoorden in 1000 bij Bourgondië, niet bij West-Francië. Bewust zo gelaten: West-Artois in 1648 (door Frankrijk bezet,
+pas in 1659 afgestaan).
 Er is geen gegevens uit beschermde atlassen of datasets (Euratlas, historical-basemaps, CShapes) gebruikt.

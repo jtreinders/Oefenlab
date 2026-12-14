@@ -132,9 +132,12 @@ def jaar1000(bron):
             (4.9, 48.75), (5.0, 48.45), (5.15, 48.2), (5.35, 47.95), (5.45, 47.70)]
     gedeeld = westerschelde + schelde[1:] + zuid
     # West-Francië: oostgrens langs Saône en Rhône (daarachter het koninkrijk Bourgondië).
+    # Uitzondering: Lyon en het Lyonnais ten westen van de Saône hoorden rond 1000 bij Bourgondië
+    # (Shepherd, Historical Atlas 1926, p. 58-59). De grens buigt daarom om Lyon heen naar Givors.
     saone = [(5.45, 47.70), (5.59, 47.44), (5.39, 47.19), (5.26, 47.10), (5.15, 46.99), (5.02, 46.90),
-             (4.85, 46.78), (4.91, 46.56), (4.83, 46.31), (4.73, 45.99), (4.77, 45.94), (4.83, 45.76)]
-    rhone = _ketting(bron, ['Rhône'], (4.83, 45.76), (4.62, 43.71))
+             (4.85, 46.78), (4.91, 46.56), (4.83, 46.31), (4.73, 45.99), (4.70, 45.95), (4.55, 45.92),
+             (4.45, 45.82), (4.43, 45.68), (4.55, 45.58), (4.72, 45.55), (4.77, 45.59)]
+    rhone = _ketting(bron, ['Rhône'], (4.77, 45.59), (4.62, 43.71))
     westfrankisch = vorm(gedeeld, saone, rhone, [(4.40, 43.45), (4.4, 42.9), (3.3, 42.45), (2.5, 42.35),
                          (1.7, 42.5), (0.7, 42.75), (-0.5, 42.85), (-1.4, 43.2), (-1.8, 43.38), (-2.5, 44),
                          (-6, 44.6), (-6, 48.5), (-3, 50), (1.5, 51.2)])
