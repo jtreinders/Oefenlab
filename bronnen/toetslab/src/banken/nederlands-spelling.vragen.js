@@ -9,7 +9,7 @@ const W=(id,rtti,ld,q,a,uitleg,extra)=>({id,rtti,ld,type:'woord',q,a:Array.isArr
 
 TOETSLAB.add({
  id:'nederlands-spelling', vak:'nederlands', titel:'Nederlands: werkwoordspelling, spelling en formuleren', jaren:[1,2], niveaus:['vmbo-bk','vmbo-gt','havo'],
- omschrijving:'Persoonsvorm, sterke en zwakke werkwoorden, verleden tijd, voltooid deelwoord, d of t, meervoud, verkleinwoord, bijvoeglijk naamwoord, hoofdletters, de/het, verwijswoorden, als/dan, volledige zinnen, zinsopbouw en beter formuleren.',
+ omschrijving:'Persoonsvorm, sterke en zwakke werkwoorden, verleden tijd, voltooid deelwoord, d of t, meervoud, verkleinwoord, bijvoeglijk naamwoord, hoofdletters, de/het, verwijswoorden, als/dan, volledige zinnen, zinsopbouw, beter formuleren en de zakelijke e-mail.',
  foutsoorten:{
   gehoor:{t:'Je schrijft wat je hoort',tip:'Aan het eind van een woord hoor je vaak een t. Maak het woord langer of gebruik het schema om te weten wat je schrijft.'},
   jijachter:{t:'Je vergeet de regel voor jij achter de persoonsvorm',tip:'Staat jij of je achter de persoonsvorm, dan komt er geen t achter de ik-vorm: Loop jij mee?'},
@@ -33,6 +33,7 @@ TOETSLAB.add({
   {id:'volledig',t:'Je kunt een volledige zin schrijven met een onderwerp en een persoonsvorm.',lab:L('volledige-zinnen','Volledige zinnen')},
   {id:'zinsopbouw',t:'Je kunt variëren in zinsopbouw (OPA, APO, POA, PA) en in zinslengte (enkelvoudige en samengestelde zinnen).',lab:L('zinsopbouw','Zinsopbouw en zinslengte')},
   {id:'formuleren',t:'Je kunt synoniemen en voorbeelden gebruiken en woorden die bij elkaar horen bij elkaar zetten.',lab:L('beter-formuleren','Beter formuleren')},
+  {id:'email',t:'Je kunt een zakelijke e-mail schrijven: met de goede aanhef, groet en opbouw, formeel en met u waar dat hoort.',lab:L('zakelijke-email','Zakelijke e-mail')},
  ],
  vragen:[
  /* ---------- persoonsvorm tegenwoordige tijd ---------- */
@@ -132,6 +133,13 @@ TOETSLAB.add({
  {id:'ns66',rtti:'I',ld:'volledig',type:'mc',q:'Wat ontbreekt er in “Morgen naar de bioscoop.”?',opts:['Een onderwerp en een persoonsvorm.','Alleen een lidwoord.','Een bijvoeglijk naamwoord.','Niets, de zin is volledig.'],a:0,uitleg:'Volledig wordt het bijvoorbeeld: Morgen gaan wij naar de bioscoop.'},
 
 
+ /* ---------- leerjaar 1: zakelijke e-mail ---------- */
+ {id:'em1',rtti:'R',ld:'email',type:'mc',q:'Je mailt meneer Jansen van een garage. Je kent hem niet. Welke aanhef past?',opts:['Geachte heer Jansen,','Hoi Jansen,','Hallo meneer,'],a:0,uitleg:'Iemand die je niet kent, mail je formeel: Geachte heer of Geachte mevrouw met de achternaam.'},
+ {id:'em2',rtti:'R',ld:'email',type:'mc',q:'Welke groet past onder een zakelijke e-mail?',opts:['Met vriendelijke groet','Groetjes','Doei!'],a:0,uitleg:'Een zakelijke e-mail sluit je af met Met vriendelijke groet. Groetjes en Doei zijn informeel.'},
+ {id:'em3',rtti:'T1',ld:'email',type:'koppel',q:'Koppel elke zin aan het onderdeel van de e-mail.',paren:[['Aanvraag snuffelstage 9 tot 13 maart','onderwerpregel'],['Ik mail u omdat ik een snuffelstage zoek.','aanleiding (eerste zin)'],['Ik hoor graag van u.','afsluitende zin']],p:2,uitleg:'De onderwerpregel zegt waar de mail over gaat. De eerste zin zegt waarom je mailt. De afsluitende zin staat vlak voor de groet.'},
+ {id:'em4',rtti:'T1',ld:'email',type:'mc',q:'Wat is de goede volgorde van een zakelijke e-mail?',opts:['onderwerpregel – aanhef – aanleiding – kern – afsluitende zin – groet – naam','aanhef – onderwerpregel – kern – aanleiding – groet – naam – afsluitende zin','onderwerpregel – aanhef – kern – groet – aanleiding – naam – afsluitende zin'],a:0,vast:1,uitleg:'Eerst de onderwerpregel en de aanhef. Dan zeg je waarom je mailt, daarna de details. Je eindigt met een afsluitende zin, de groet en je naam.'},
+ {id:'em5',rtti:'T2',ld:'email',type:'mm',q:'Je mailt een bedrijf. Welke zinnen zijn <b>te informeel</b>? Kies er twee.',opts:['Ik wil ff vragen of ik stage mag lopen.','Mijn pakket is nog steeds niet binnen!!!','Kunt u mij laten weten of dat mogelijk is?','Alvast bedankt voor uw antwoord.'],a:[0,1],uitleg:'ff is een afkorting en een rij uitroeptekens komt boos over. De andere twee zinnen zijn netjes en gebruiken u.'},
+ {id:'em6',rtti:'I',ld:'email',type:'mc',q:'Je stagebegeleider mevrouw Visser schrijft terug: “Zeg maar jij hoor.” Wat doe je in je volgende mail?',opts:['Je schrijft jij en je, maar blijft netjes schrijven.','Je blijft u schrijven, want dat moet altijd.','Je schrijft voortaan Hoi en Groetjes, net als aan een vriend.'],a:0,uitleg:'Als iemand zelf jij aanbiedt, mag je jij schrijven. De mail blijft wel netjes: geen emoji of afkortingen.'},
  /* ---------- leerjaar 2: zinsopbouw en zinslengte ---------- */
  {id:'nf1',rtti:'R',ld:'zinsopbouw',type:'mc',q:'Welke zinsvolgorde heeft: “Om acht uur vertrekt de bus.”?',opts:['APO','OPA','POA','PA'],a:0,uitleg:'De zin begint met een ander zinsdeel (om acht uur), dan de persoonsvorm (vertrekt), dan het onderwerp (de bus): APO.'},
  {id:'nf2',rtti:'T1',ld:'zinsopbouw',type:'koppel',q:'Koppel elke zin aan de zinsvolgorde.',paren:[['Mijn broer speelt voetbal.','OPA'],['Speelt jouw broer ook voetbal?','POA'],['Pak je sporttas in!','PA']],p:2,uitleg:'OPA begint met het onderwerp, POA is een vraag met de persoonsvorm vooraan, PA is de gebiedende wijs zonder onderwerp.'},
