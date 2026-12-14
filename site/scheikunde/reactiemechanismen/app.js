@@ -223,12 +223,12 @@ function bouwVraag(soort) {
   }
   if (soort === 'veertien') {
     const v = M.kies([
-      {v: 'Op welke C-atomen kan de positieve lading in het carbokation zitten?', g: 'op C2 en op C4', f: ['alleen op C2', 'op C1 en C3', 'alleen op C4'], s: 1},
-      {v: 'Welke producten ontstaan bij de additie van Br₂ aan buta-1,3-dieen?', g: '3,4-dibroombut-1-een en 1,4-dibroombut-2-een', f: ['alleen 3,4-dibroombut-1-een', 'alleen 1,4-dibroombutaan', '1,2,3,4-tetrabroombutaan'], s: 2},
-      {v: 'Waar zit de dubbele binding na een 1,4-additie?', g: 'tussen C2 en C3', f: ['tussen C1 en C2', 'tussen C3 en C4', 'er is geen dubbele binding meer'], s: 2},
+      {v: 'Op welke C-atomen kan de positieve lading in het carbokation zitten?', g: 'op C2 en op C4', f: ['alleen op C2', 'op C1 en C3', 'alleen op C4'], s: 1, b: 1},
+      {v: 'Welke producten ontstaan bij de additie van Br₂ aan buta-1,3-dieen?', g: '3,4-dibroombut-1-een en 1,4-dibroombut-2-een', f: ['alleen 3,4-dibroombut-1-een', 'alleen 1,4-dibroombutaan', '1,2,3,4-tetrabroombutaan'], s: 2, b: 0},
+      {v: 'Waar zit de dubbele binding na een 1,4-additie?', g: 'tussen C2 en C3', f: ['tussen C1 en C2', 'tussen C3 en C4', 'er is geen dubbele binding meer'], s: 2, b: 0},
     ]);
-    const st = M.mech('additie-14').stappen[v.s];
-    return {...een('v' + v.v, '1,4-additie', esc(v.v), v.g, v.f, 'Bekijk hoe het elektronenpaar van de tweede dubbele binding kan opschuiven.', `${v.g}. ${st.tekst.replace(/<[^>]+>/g, '')}`), beeld: () => beeld(T.stap(st)), cap: '1,4-additie'};
+    const stappen14 = M.mech('additie-14').stappen, st = stappen14[v.s];
+    return {...een('v' + v.v, '1,4-additie', esc(v.v), v.g, v.f, 'Bekijk hoe het elektronenpaar van de tweede dubbele binding kan opschuiven.', `${v.g}. ${st.tekst.replace(/<[^>]+>/g, '')}`), beeld: na => beeld(na ? T.stap(st) : T.stap(stappen14[v.b], {zonderNa: true})), cap: '1,4-additie'};
   }
   // snelheid
   const s = M.kies([

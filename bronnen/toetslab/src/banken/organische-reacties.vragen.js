@@ -7,7 +7,7 @@ const L=['../scheikunde/organische-reacties/','Oefen dit bij Organische reacties
 
 TOETSLAB.add({
  foutsoorten:{
-  type:{t:'Je verwart additie, substitutie en eliminatie',tip:'Additie: C=C verdwijnt, één product. Substitutie: H vervangen, ook HX. Eliminatie: C=C ontstaat.'},
+  type:{t:'Je verwart additie, substitutie en eliminatie',tip:'Additie: C=C verdwijnt, twee moleculen worden één. Substitutie: H vervangen, ook HX. Eliminatie: C=C ontstaat.'},
   kloppend:{t:'Je maakt de verbranding niet goed kloppend',tip:'Eerst C met CO₂, dan H met H₂O, dan O met O₂.'},
  },
  id:'organische-reacties', vak:'scheikunde', titel:'Organische reacties', jaren:[4,5], niveaus:['havo'], niveauNamen:{'havo':'havo/vwo'},

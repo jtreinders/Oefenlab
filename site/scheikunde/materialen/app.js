@@ -60,7 +60,7 @@ function renderVrij() {
     <div><label for="vf">Volumefractie vezel: <output id="vfo">${K(V.f * 100, 0)} %</output></label><input type="range" id="vf" min="0" max="0.7" step="0.05" value="${V.f}"></div>`;
   $('#left').innerHTML = `<section class="card"><div class="kop"><h2>Vrij proberen</h2>
       <details class="info"><summary aria-label="Wat doe je hier?"><span aria-hidden="true">?</span></summary><div><p>Zoek materialen op de materiaalkaart, bekijk hoe metalen, keramiek, kunststoffen en composieten zijn opgebouwd, of ontwerp zelf een composiet met vezels.</p></div></details></div>
-    <div class="seg" role="group" aria-label="Wat wil je zien?">${[['kaart', 'Materiaalkaart'], ['opbouw', 'Opbouw'], ['comp', 'Composiet']].map(([k, n]) => `<button type="button" data-m="${k}" aria-pressed="${V.mode === k}">${n}</button>`).join('')}</div>
+    <div class="seg ma-modus" role="group" aria-label="Wat wil je zien?">${[['kaart', 'Materiaalkaart'], ['opbouw', 'Opbouw'], ['comp', 'Composiet']].map(([k, n]) => `<button type="button" data-m="${k}" aria-pressed="${V.mode === k}">${n}</button>`).join('')}</div>
     <div class="vrijform" style="margin-top:12px">${f}</div></section>
     <section class="card"><h3>Wat zie je?</h3><div id="uitw" class="uitwerking" aria-live="polite"></div></section>`;
   $('#left').querySelectorAll('[data-m]').forEach(b => b.onclick = () => { V.mode = b.dataset.m; bewaar('vrij', V); renderVrij(); });
@@ -145,12 +145,12 @@ const LEVELS = [
   {id: 1, title: 'Welke soort materiaal?', ex: 'bros, isoleert, hoog smeltpunt', desc: 'Herken de soort aan de eigenschappen.', soort: ['klasse']},
   {id: 2, title: 'Opbouw verklaart eigenschap', ex: 'waarom geleidt een metaal?', desc: 'Verklaar een eigenschap uit de opbouw.', soort: ['waarom']},
   {id: 3, title: 'Kunststoffen', ex: 'thermoplast of thermoharder', desc: 'Thermoplast, thermoharder of elastomeer?', soort: ['kunst']},
-  {id: 4, title: 'Materiaalkaart lezen', ex: 'stijf en licht', desc: 'Vergelijk materialen op de kaart.', soort: ['kaart']},
+  {id: 4, title: 'Materiaalkaart lezen', ex: 'stijf en licht · verdieping, geen examenstof', desc: 'Vergelijk materialen op de kaart.', soort: ['kaart']},
   {id: 5, title: 'Materiaal kiezen', ex: 'voor een pannengreep', desc: 'Kies het materiaal dat aan de eisen voldoet.', soort: ['kies']},
-  {id: 6, title: 'Composiet: mengregel', ex: 'f · E + (1 − f) · E', desc: 'Bereken de dichtheid of stijfheid van een composiet.', soort: ['meng']},
+  {id: 6, title: 'Composiet: mengregel', ex: 'f · E + (1 − f) · E · verdieping, geen examenstof', desc: 'Bereken de dichtheid of stijfheid van een composiet.', soort: ['meng']},
   {id: 7, title: 'Alles door elkaar', ex: 'havo/vwo', desc: 'Vragen van alle onderdelen.', soort: ['klasse', 'waarom', 'kunst', 'kaart', 'kies', 'meng']},
-  {id: 8, title: 'Stijfheid per gram', ex: 'E / ρ', desc: 'Vergelijk een composiet met een metaal.', soort: ['spec'], vwo: true},
-  {id: 9, title: 'Vezelfractie berekenen', ex: 'f = (E − Em) / (Ev − Em)', desc: 'Hoeveel vezel heb je nodig?', soort: ['frac'], vwo: true},
+  {id: 8, title: 'Stijfheid per gram', ex: 'E / ρ · verdieping, geen examenstof', desc: 'Vergelijk een composiet met een metaal.', soort: ['spec'], vwo: true},
+  {id: 9, title: 'Vezelfractie berekenen', ex: 'f = (E − Em) / (Ev − Em) · verdieping, geen examenstof', desc: 'Hoeveel vezel heb je nodig?', soort: ['frac'], vwo: true},
   {id: 10, title: 'Alles door elkaar (vwo)', ex: 'vwo', desc: 'Vragen van alle onderdelen.', soort: ['klasse', 'waarom', 'kunst', 'kaart', 'kies', 'meng', 'spec', 'frac'], vwo: true},
 ];
 const levels = () => LEVELS.filter(l => !l.vwo || isVwo());

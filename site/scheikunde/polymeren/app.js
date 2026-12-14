@@ -222,7 +222,7 @@ function bouwVraag(soort) {
   if (soort === 'ester') {
     const v = M.genVerestering();
     const w = mixKeuze('water', ['waterstof', 'koolstofdioxide', 'zuurstof']);
-    return {sleutel: 'e' + v.ester, label: 'verestering', resTekst: `${v.zuur} + ${v.alkanol} → ${v.ester}`, beeld: () => beeldEster(v.n, v.k), cap: 'Het zuur en het alkanol koppelen; de gestippelde atomen vormen samen water.',
+    return {sleutel: 'e' + v.ester, label: 'verestering', resTekst: `${v.zuur} + ${v.alkanol} → ${v.ester}`, beeld: na => na ? beeldEster(v.n, v.k) : toon([[{rij: M.zuurRij(v.n)}, P('+'), {rij: M.alkanolRij(v.k)}]], `${v.zuur} en ${v.alkanol}`), cap: 'Het zuur en het alkanol koppelen. Kijk naar de gestippelde atomen.',
       prompt: `<div class="ask">Welke ester ontstaat uit deze stoffen?</div><div class="mid">${esc(v.zuur)} + ${esc(v.alkanol)}</div>`,
       stappen: [
         keuze('Welk klein molecuul komt vrij?', 'Het zuur verliest OH, het alkanol H.', 'full', w.o, w.g, w.o.map(() => 'OH + H vormen samen H₂O.')),

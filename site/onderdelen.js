@@ -1867,7 +1867,7 @@ window.ONDERDELEN = [
     titel: "Analysetechnieken",
     schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
     soort: "Lab",
-    tekst: "Welke stof is het, en hoeveel? Lees massaspectra en IR-spectra en gebruik een ijklijn.", zoektekst: "Welke stof is het, en hoeveel zit erin? Lees massaspectra en IR-spectra, gebruik een ijklijn en bereken een gehalte uit een titratie. Vergelijk UV/VIS, fluorescentie en NMR.",
+    tekst: "Welke stof is het, en hoeveel? Lees massa- en IR-spectra, gebruik een ijklijn, reken aan titraties.", zoektekst: "Welke stof is het, en hoeveel zit erin? Lees massaspectra (vwo) en IR-spectra (verdieping), gebruik een ijklijn en bereken een gehalte uit een titratie. Chromatografie zit hier nog niet in.",
     plaatje: "img/analyse.jpg",
     bestand: "scheikunde/analyse/"
   },
