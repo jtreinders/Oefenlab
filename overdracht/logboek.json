@@ -6962,5 +6962,23 @@
     "status": "gepubliceerd",
     "publicatiebewijs": "SFTP-run 49165005411 (dd41d25f96d032b390f94960bdb0473d9aa9d1d1). Live bestandsinhoud op beide hostnamen geverifieerd met commit eb8cc98fca87e2a988423abd00cb0b85c06571e3.",
     "bewijsbestanden": []
+  },
+  {
+    "id": "nederlands-zakelijke-email",
+    "publicatiedatum": null,
+    "titel": "Nieuw lab: Zakelijke e-mail",
+    "omschrijving": "Oefen hoe je een nette e-mail schrijft aan een bedrijf of docent: de goede aanhef en groet, u of jij, de onderdelen in de goede volgorde en formeel of informeel. Voor leerjaar 1, met uitleg, drie stappen en toetsvragen.",
+    "vak": "nederlands",
+    "lab": "nederlands/spelling/zakelijke-email.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/spelling/zakelijke-email.html",
+      "nederlands/spelling/zakelijke-email.js"
+    ]
   }
 ]

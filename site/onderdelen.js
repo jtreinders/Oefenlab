@@ -884,6 +884,14 @@ window.ONDERDELEN = [
   },
 
   {
+    vak: "nederlands", onderwerp: "formuleren",
+    titel: "Zakelijke e-mail", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Geachte of hoi? u of jij? Schrijf een nette e-mail aan een bedrijf of docent.", zoektekst: "Geachte of hoi? u of jij? Oefen de zakelijke e-mail: aanhef, groet, onderwerpregel, opbouw en formeel schrijven. Leerjaar 1.",
+    plaatje: "img/nederlands-zakelijke-email.jpg",
+    bestand: "nederlands/spelling/zakelijke-email.html"
+  },
+
+  {
     vak: "nederlands", onderwerp: "stijl",
     titel: "Woordvorming", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
     tekst: "Zonnebril of schoonheid: samenstelling of afleiding? Oefen met voor- en achtervoegsels.", zoektekst: "Zonnebril of schoonheid: samenstelling of afleiding? Oefen morfemen, voor- en achtervoegsels. Leerjaar 2.",
