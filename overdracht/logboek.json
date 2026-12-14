@@ -7639,7 +7639,9 @@
     "onderdeel": "Techniek-labs, sport-apps en Proefjes",
     "url": null,
     "type": "verbeterd",
-    "prs": [],
+    "prs": [
+      1589
+    ],
     "status": "concept",
     "publicatiebewijs": null,
     "bewijsbestanden": [
