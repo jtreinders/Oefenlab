@@ -56,7 +56,9 @@
 
   <details class="card docent uitklap">
     <summary>Voor de docent: model en bronnen</summary>
-    <p><b>Leerstof.</b> Syllabus NaSk1 vmbo (dichtheid, druk) en de Binas van elk niveau. Vmbo-basis: ρ = m : V en p = F : A (tabel 7), geen vloeistofdruk. Vmbo-kgt: tabel 9 nr. 1 en nr. 3 (p = ρ · h · g) en tabel 7 nr. 10 (p = F / A); ρ in g/cm³, dus voor vloeistofdruk eerst omrekenen naar kg/m³. Havo/vwo: tabel 35C1 en 35C2 (p = ρ · g · h; F<sub>opw</sub> = ρ · g · V in de kolom <i>overige</i>), g = 9,81 N/kg. Vmbo rekent met g = 10 N/kg.</p>
+    <p><b>Leerstof.</b> Syllabus NaSk1 vmbo (dichtheid, druk) en de Binas van elk niveau. Vmbo-basis: ρ = m : V en p = F : A (tabel 7), geen vloeistofdruk.</p>
+    <p><b>Verdieping.</b> Vloeistofdruk (p = ρ · h · g) is geen examenstof NaSk1 (besluit JT, 14-12-2026). Op vmbo-kader en gl/tl staan de onderdelen <i>Vloeistofdruk berekenen</i> en <i>Kracht door druk</i>, de berekening bij <i>Druk en diepte</i> en de bijbehorende uitlegstappen er daarom met het label <i>Verdieping, geen examenstof NaSk1</i>. Het kwalitatieve onderdeel <i>Dieper is meer druk</i> heeft geen label.</p>
+    <p> Vmbo-kgt: tabel 9 nr. 1 en nr. 3 (p = ρ · h · g) en tabel 7 nr. 10 (p = F / A); ρ in g/cm³, dus voor vloeistofdruk eerst omrekenen naar kg/m³. Havo/vwo: tabel 35C1 en 35C2 (p = ρ · g · h; F<sub>opw</sub> = ρ · g · V in de kolom <i>overige</i>), g = 9,81 N/kg. Vmbo rekent met g = 10 N/kg.</p>
     <p><b>Waarden.</b> Metalen, water en zeewater zoals in Rekenen met formules (basis tabel 13, kgt 15 en 16, havo/vwo 8 en 11). Kurk, hout, kaarsvet, ijs, pvc en spiritus zijn ronde voorbeeldwaarden; in opgaven staat hun dichtheid in de vraag.</p>
     <p><b>Model.</b> Een drijvend blok zakt tot het deel onder de vloeistof gelijk is aan ρ<sub>voorwerp</sub> / ρ<sub>vloeistof</sub>. De duikboot zweeft als zijn gemiddelde dichtheid binnen 0,5% van die van water ligt.</p>
   </details>
@@ -225,6 +227,11 @@ function kiesScene(i){V.i=i;V.legUit=false;POS={};bewaar('vrij',V);renderVrij();
 const seg=(naam,lijst,huidig,attr)=>`<span class="seg" role="group" aria-label="${naam}">${lijst.map(([w,t])=>`<button type="button" data-${attr}="${w}" aria-pressed="${huidig===w}">${t}</button>`).join('')}</span>`;
 const schuif=(id,label,min,max,stap)=>`<div class="schuif"><label for="${id}">${label}: <span class="waarde" id="${id}w"></span></label><input type="range" id="${id}" min="${min}" max="${max}" step="${stap}"></div>`;
 const rhoT=w=>isHV()?`${komma(w*1000)} kg/m³`:`${komma(w)} g/cm³`;
+// dichtheid van een vloeistof: op havo/vwo de waarde uit Binas tabel 11 (water 998,2 kg/m³)
+const flT=fl=>isHV()?`${komma(K.VLOEISTOFFEN[fl].b)} kg/m³`:rhoT(K.VLOEISTOFFEN[fl].k);
+// vloeistofdruk is op vmbo geen examenstof NaSk1 (besluit JT 14-12-2026)
+const VERDIEPING='<span class="tag" style="justify-self:start;margin-top:2px">Verdieping, geen examenstof NaSk1</span>';
+const verdiepingTag=()=>isHV()?'':VERDIEPING;
 function renderVrij(){
   const s=SCENES[V.i],zicht=SCENES.map((x,i)=>i).filter(i=>!SCENES[i].min||K.vanaf(NIV,SCENES[i].min));
   const vl=[['water','water'],['zeewater','zeewater'],['spiritus','spiritus']];
@@ -233,7 +240,7 @@ function renderVrij(){
     <div class="knoprij"><button type="button" class="btn" id="laatlos">Laat los</button></div>`;
   if(s.id==='duikboot')bed=`${schuif('sbal','Ballasttank gevuld',0,1,0.01)}<div class="knoprij">${seg('Vloeistof',vl.slice(0,2),V.vloeistof==='spiritus'?'water':V.vloeistof,'vl')}</div>`;
   if(s.id==='druk')bed=`${schuif('sdu','Diepte van de duiker',0,30,0.5)}<div class="knoprij">${seg('Vloeistof',vl.slice(0,2),V.vloeistof==='spiritus'?'water':V.vloeistof,'vl')}</div>
-    <div class="knoprij"><button type="button" class="chipbtn" id="gaatjes" aria-pressed="${V.gaatjes}">Gaatjes in de bak</button></div>${reken()?`<p class="formule">${K.formule('vloeistofdruk',NIV)}</p>`:''}`;
+    <div class="knoprij"><button type="button" class="chipbtn" id="gaatjes" aria-pressed="${V.gaatjes}">Gaatjes in de bak</button></div>${reken()?`<p class="formule">${K.formule('vloeistofdruk',NIV)}</p>${verdiepingTag()}`:''}`;
   if(s.id==='meter')bed=`<div class="knoprij">${seg('Metaal',[['aluminium','aluminium'],['ijzer','ijzer'],['koper','koper']],V.metaal,'met')}</div>${schuif('svc','Volume van het blok',50,400,10)}${schuif('sdi','Onder water',0,1,0.05)}
     <p class="formule">${K.formule('archimedes',NIV)}</p><p class="small">Binas tabel 35C2 (kolom overige).</p>`;
   $('#left').innerHTML=`<section class="card"><div class="kop"><h2>Vrij proberen</h2>
@@ -266,17 +273,17 @@ function vrijBij(){
   if(s.id==='bak'){
     const rv=K.VOORWERPEN[V.voorwerp].rho,rf=K.VLOEISTOFFEN[V.vloeistof].k,u=K.drijft(rv,rf);
     const oud={...POS};zetBeeld({scene:'bak',voorwerp:V.voorwerp,vloeistof:V.vloeistof,los:!!V.los,krachten:isHV()});POS=oud;tekenBak();
-    rijen=[['Dichtheid blok',rhoT(rv)],[`Dichtheid ${V.vloeistof}`,rhoT(rf)],['Resultaat',V.los?u:'nog niet losgelaten']];
+    rijen=[['Dichtheid blok',rhoT(rv)],[`Dichtheid ${V.vloeistof}`,flT(V.vloeistof)],['Resultaat',V.los?u:'nog niet losgelaten']];
     if(V.los&&u==='drijft')rijen.push(['Deel onder de vloeistof',`${Math.round(K.deelOnder(rv,rf)*100)}%`]);
     $('#laatlos').textContent=V.los?'Pak het blok weer op':'Laat los';
     cap=[V.los?`Het blok ${u}`:'Laat het blok los',V.los?(u==='drijft'?'Kleinere dichtheid dan de vloeistof: het blok drijft.':'Grotere dichtheid dan de vloeistof: het blok zinkt.'):'Voorspel eerst: drijft of zinkt het?'];
-    uit=`Een voorwerp <b>drijft</b> als zijn dichtheid kleiner is dan die van de vloeistof, en <b>zinkt</b> als die groter is. Is hij even groot, dan <b>zweeft</b> het. ${K.VOORWERPEN[V.voorwerp].naam} heeft ${rhoT(rv)}, ${V.vloeistof} ${rhoT(rf)}.${u==='drijft'?` Het blok zakt tot ${Math.round(K.deelOnder(rv,rf)*100)}% onder de vloeistof zit: dat is ${rhoT(rv)} gedeeld door ${rhoT(rf)}.`:''}${isHV()?' De opwaartse kracht is even groot als het gewicht van de verplaatste vloeistof (Archimedes).':''}`;
+    uit=`Een voorwerp <b>drijft</b> als zijn dichtheid kleiner is dan die van de vloeistof, en <b>zinkt</b> als die groter is. Is hij even groot, dan <b>zweeft</b> het. ${K.VOORWERPEN[V.voorwerp].naam} heeft ${rhoT(rv)}, ${V.vloeistof} ${flT(V.vloeistof)}.${u==='drijft'?` Het blok zakt tot ${Math.round(K.deelOnder(rv,rf)*100)}% onder de vloeistof zit: dat is ${rhoT(rv)} gedeeld door ${rhoT(rf)}.`:''}${isHV()?' De opwaartse kracht is even groot als het gewicht van de verplaatste vloeistof (Archimedes).':''}`;
     legenda(isHV()?[[VAK,'zwaartekracht'],[BLAUW,'opwaartse kracht']]:[]);
   }
   if(s.id==='duikboot'){
     if(V.vloeistof==='spiritus')V.vloeistof='water';
     const rho=0.85+0.3*V.ballast,oud={...POS};zetBeeld({scene:'bak',duikboot:true,rhoEigen:rho,vloeistof:V.vloeistof,los:true});POS=oud;tekenBak();
-    const u=zwevenTekst();rijen=[['Gemiddelde dichtheid',rhoT(rho)],[`Dichtheid ${V.vloeistof}`,rhoT(K.VLOEISTOFFEN[V.vloeistof].k)],['De duikboot',u]];
+    const u=zwevenTekst();rijen=[['Gemiddelde dichtheid',rhoT(rho)],[`Dichtheid ${V.vloeistof}`,flT(V.vloeistof)],['De duikboot',u]];
     cap=[`De duikboot ${u}`,'Meer water in de ballasttank maakt de duikboot zwaarder, maar niet groter.'];
     uit='Een duikboot verandert zijn <b>gemiddelde dichtheid</b>. Laat hij water in de ballasttank, dan wordt hij zwaarder bij hetzelfde volume: de dichtheid stijgt en hij zinkt. Pompt hij het water eruit, dan stijgt hij. Precies even groot: hij zweeft.';
     legenda([]);
@@ -288,7 +295,7 @@ function vrijBij(){
     rijen=V.gaatjes?[['Gaatjes','op 6, 15 en 24 m']]:[['Diepte',`${komma(V.duiker)} m`]].concat(reken()?[['Vloeistofdruk',`${komma(Math.round(p))} Pa`]]:[]);
     if(isHV()&&!V.gaatjes)rijen.push(['Met de luchtdruk erbij',`${komma(Math.round(p+K.LUCHTDRUK))} Pa`]);
     cap=V.gaatjes?['Gaatjes','Uit het onderste gaatje spuit het water het verst.']:[`${komma(V.duiker)} m diep`,'Hoe dieper, hoe groter de druk.'];
-    uit=`De druk in een vloeistof komt van het gewicht van de vloeistof erboven. Hoe <b>dieper</b>, hoe groter de druk. ${reken()?`${K.formule('vloeistofdruk',NIV)}: ${komma(rho)} · ${K.gVan(NIV)} · ${komma(V.duiker)} = <b>${komma(Math.round(p))} Pa</b>.${NIV!=='hv'?' Let op: zet ρ eerst om naar kg/m³ (× 1000).':''}`:''} Elke 10 m water geeft ongeveer 1 bar extra.`;
+    uit=`De druk in een vloeistof komt van het gewicht van de vloeistof erboven. Hoe <b>dieper</b>, hoe groter de druk. ${reken()?`${K.formule('vloeistofdruk',NIV)}: ${isHV()?`${komma(rho)} · ${komma(K.gVan(NIV))} · ${komma(V.duiker)}`:`${komma(rho)} · ${komma(V.duiker)} · ${komma(K.gVan(NIV))}`} = <b>${komma(Math.round(p))} Pa</b>.${NIV!=='hv'?' Let op: zet ρ eerst om naar kg/m³ (× 1000).':''}`:''} Elke 10 m water geeft ongeveer 1 bar extra.`;
     legenda([]);
   }
   if(s.id==='meter'){
@@ -313,8 +320,8 @@ const WALK=[
   {t:'Zout water',p:'Zeewater heeft een grotere dichtheid dan zoet water. Daarom drijf je in zee iets makkelijker.',b:{scene:'bak',voorwerp:'kaars',vloeistof:'zeewater',los:true}},
   {t:'De duikboot',p:'Een duikboot laat water in zijn ballasttank. Dan wordt zijn gemiddelde dichtheid groter en zinkt hij. Pompt hij het water eruit, dan stijgt hij weer.',b:{scene:'bak',duikboot:true,rhoEigen:1.0,vloeistof:'water',los:true}},
   {t:'Druk en diepte',p:'In een vloeistof is de druk groter naarmate je <b>dieper</b> komt. Daarom spuit het water uit het onderste gaatje het verst.',b:{scene:'druk',gaatjes:true}},
-  {t:'Vloeistofdruk berekenen',min:'kb',p:'',b:{scene:'druk',duiker:10,toonP:true}},
-  {t:'Kracht door druk',min:'kb',p:'Een druk op een oppervlak geeft een kracht: <b>F = p · A</b>. Op 10 m diepte drukt het water op een duikbril van 0,01 m² met 1000 N.',b:{scene:'druk',duiker:10,toonP:true}},
+  {t:'Vloeistofdruk berekenen',min:'kb',verdieping:true,p:'',b:{scene:'druk',duiker:10,toonP:true}},
+  {t:'Kracht door druk',min:'kb',verdieping:true,p:'Een druk op een oppervlak geeft een kracht: <b>F = p · A</b>. Op 10 m diepte drukt het water op een duikbril van 0,01 m² met 1000 N.',b:{scene:'druk',duiker:10,toonP:true}},
   {t:'Opwaartse kracht',min:'hv',p:'Water duwt een voorwerp omhoog met de <b>opwaartse kracht</b>: <b>F<sub>opw</sub> = ρ · g · V</b>, met V het volume onder water (Archimedes, Binas 35C2). Een krachtmeter wijst in water daardoor minder aan.',b:{scene:'meter',metaal:'aluminium',Vcm:200,diep:1}},
   {t:'Drijven met krachten',min:'hv',p:'Een drijvend blok is in evenwicht: <b>F<sub>opw</sub> = F<sub>z</sub></b>. Het zakt tot het genoeg water wegduwt.',b:{scene:'bak',voorwerp:'hout',vloeistof:'water',los:true,krachten:true}},
 ];
@@ -326,9 +333,9 @@ function renderUitleg(){
   const L=walk();if(WS>=L.length)WS=0;const w=L[WS];
   $('#left').innerHTML=`<section class="card walk"><h2>Stap voor stap</h2>
     <div class="wprog">Stap ${WS+1} van ${L.length}<span class="wdots">${L.map((_,i)=>`<button type="button" aria-label="Stap ${i+1}" class="${i<WS?'done':''} ${i===WS?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
-    <div class="wstep"><h3>${WS+1}. ${w.t}</h3><p>${pTekst(w)}</p></div>
+    <div class="wstep"><h3>${WS+1}. ${w.t}</h3>${w.verdieping?verdiepingTag():''}<p>${pTekst(w)}</p></div>
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${WS===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${WS===L.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">▶ Speel alles af</button></div></section>
-    <section class="card"><h2>Formules</h2><p class="formule">${K.formule('dichtheid',NIV)}</p><p class="formule">${K.formule('druk',NIV)}</p>${reken()?`<p class="formule">${K.formule('vloeistofdruk',NIV)}</p>`:''}${isHV()?`<p class="formule">${K.formule('archimedes',NIV)}</p>`:''}
+    <section class="card"><h2>Formules</h2><p class="formule">${K.formule('dichtheid',NIV)}</p><p class="formule">${K.formule('druk',NIV)}</p>${reken()?`<p class="formule">${K.formule('vloeistofdruk',NIV)}</p>${verdiepingTag()}`:''}${isHV()?`<p class="formule">${K.formule('archimedes',NIV)}</p>`:''}
       <p class="small">g = ${komma(K.gVan(NIV))} N/kg. ${reken()?`Vloeistofdruk: Binas ${K.BINAS.vloeistofdruk[NIV]}.`:''}</p></section>`;
   const ga=i=>{clearTimeout(SPEEL);WS=i;toonStap();renderUitleg();};
   $('#wvor').onclick=()=>ga(WS-1);$('#wvol').onclick=()=>ga(WS+1);
@@ -355,7 +362,7 @@ function renderOefen(){
     <p class="hand">Werk van boven naar beneden. Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder. Maak je een fout, dan krijg je weer meer hulp.</p>
     <ol class="path">${LV.map((l,i)=>{const p=PROG[sleutel(l.id)]||{};return `<li class="${p.mastered?'mastered':''} ${l===next?'next':''}">
       <span class="lvnum">${p.mastered?'✓':i+1}</span>
-      <div class="lvtxt"><strong>${l.titel}</strong><span class="small">${l.desc}</span><span class="ex">${l.ex}</span></div>
+      <div class="lvtxt"><strong>${l.titel}</strong><span class="small">${l.desc}</span><span class="ex">${l.ex}</span>${l.verdieping?verdiepingTag():''}</div>
       <div class="lvact"><button type="button" class="btn ${l===next?'':'sec'}" data-start="${l.id}">Start</button><span class="small">${p.mastered?'beheerst':p.best?`beste: ${p.best} van ${ROUND_LEN}`:'nog niet gedaan'}</span></div></li>`;}).join('')}</ol>
     <p class="small">Je voortgang blijft bewaard in deze browser, per niveau.</p></section>`;
   $('#left').querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>startRonde(b.dataset.start));
@@ -375,7 +382,7 @@ function hint(t){if(!t||R.support==='none')return '';
   return `<p class="hand">${esc(t)}</p>`;}
 function renderVraag(){
   const L=K.levelsVoor(NIV).find(l=>l.id===R.level);
-  let html=`<div class="qhead"><span>${L.titel} · vraag ${R.i+1} van ${ROUND_LEN}</span><span class="tag">${esc(Q.tag)}</span>${supportDots()}<span class="grow"></span><button type="button" class="link" id="stop">Stoppen</button></div>
+  let html=`<div class="qhead"><span>${L.titel} · vraag ${R.i+1} van ${ROUND_LEN}</span><span class="tag">${esc(Q.tag)}</span>${K.LEVELS.find(l=>l.id===Q.level)?.verdieping?verdiepingTag():''}${supportDots()}<span class="grow"></span><button type="button" class="link" id="stop">Stoppen</button></div>
     <div class="prompt"><div class="ask">${esc(Q.prompt)}</div>${Q.groot?`<div class="big" style="font-size:clamp(1.3rem,3.4vw,1.9rem)">${esc(Q.groot)}</div>`:''}</div>`;
   Q.stappen.forEach((st,i)=>{if(i>Q.stap)return;const klaar=i<Q.stap;
     html+=`<section class="card step ${klaar?'done':''}"><h3><span class="num">${i+1}</span>${esc(st.vraag)}</h3>${!klaar?hint(st.hint):''}`;
