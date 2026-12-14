@@ -82,17 +82,18 @@ function tekenConstructie() {
   c.staven.forEach(([i, j], n) => {
     const a = pos[i], b = pos[j], f = res.krachten[n];
     const soort = res.stabiel ? soortKracht(f, max) : 'geen';
-    const dik = 3 + 7 * Math.min(1, Math.abs(f) / max);
+    // Tijdens een trek-of-druk-vraag zijn alle staven grijs en even dik: het beeld verklapt het antwoord niet.
+    const dik = S.vraagteken ? 5 : 3 + 7 * Math.min(1, Math.abs(f) / max);
     const kapot = res.stabiel && c.soort === 'vakwerk' && benutting(f, S.mat) > 1;
     if (kapot) breuk.push({n, f});
     if (S.markeer === n) s += `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${KL.markeer}" stroke-width="${dik + 12}" stroke-linecap="round"/>`;
-    const kleur = S.markeer === n && S.vraagteken ? KL.inkt : KL[soort];
+    const kleur = S.vraagteken ? (S.markeer === n ? KL.inkt : KL.geen) : KL[soort];
     const kabel = c.soort === 'tuibrug' && c.namen[n] === 'kabel';
     s += `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${kleur}" stroke-width="${kabel ? Math.max(2, dik * .6) : dik}" stroke-linecap="round" ${kapot ? 'stroke-dasharray="8 6"' : ''}/>`;
     const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
     if (kapot) s += `<text x="${mx}" y="${my + 7}" font-size="22" font-weight="700" text-anchor="middle" fill="${KL.fout}" ${halo}>✗</text>`;
     if (S.markeer === n && S.vraagteken) s += `<text x="${mx}" y="${my + 8}" font-size="24" font-weight="700" text-anchor="middle" fill="${KL.inkt}" ${halo}>?</text>`;
-    else if (S.getallen && res.stabiel && soort !== 'geen') s += `<text x="${mx}" y="${my + 5}" font-size="14" font-weight="700" text-anchor="middle" fill="${KL[soort]}" ${halo}>${soort === 'trek' ? 'T' : 'D'} ${nl(Math.abs(f))}</text>`;
+    else if (S.getallen && !S.vraagteken && res.stabiel && soort !== 'geen') s += `<text x="${mx}" y="${my + 5}" font-size="14" font-weight="700" text-anchor="middle" fill="${KL[soort]}" ${halo}>${soort === 'trek' ? 'T' : 'D'} ${nl(Math.abs(f))}</text>`;
   });
   c.knopen.forEach((k, i) => { s += `<circle cx="${pos[i].x}" cy="${pos[i].y}" r="5" fill="#fff" stroke="${KL.inkt}" stroke-width="2"/>`; if (!mode) s += steun(k); });
   if (mode) c.knopen.forEach(k => { s += steun(k); });
@@ -322,7 +323,7 @@ function renderOefen() {
     <p class="small">Je voortgang blijft bewaard in deze browser.</p></section>`;
   $('#left').querySelectorAll('[data-start]').forEach(b => b.onclick = () => startRonde(+b.dataset.start));
 }
-function startRonde(id) { R = {level: id, i: 0, goed: 0, fout: 0, hints: 0, support: 'full', streak: 0, res: []}; nieuweVraag(); }
+function startRonde(id) { R = {level: id, i: 0, goed: 0, fout: 0, hints: 0, support: 'full', streak: 0, res: []}; $('#score').textContent = ''; nieuweVraag(); }
 function zetVraagScene(v) {
   S.markeer = null; S.vraagteken = false; S.rijden = false;
   if (v.soort === 'constructie') {
@@ -342,9 +343,19 @@ function nieuweVraag() {
   const v = maakVraag(R.level);
   Q = {...v, stap: 0, fout: false, invoer: []};
   zetVraagScene(v);
-  caption(esc(v.onderwerp), v.level === 1 ? 'De gemarkeerde staaf heeft nog geen kleur. Die zie je na je antwoord.' : 'Werk de stappen links uit.');
+  caption(esc(v.onderwerp), v.level === 1 ? 'De staven hebben nog geen kleur. Die zie je na je antwoord.' : 'Werk de stappen links uit.');
   render();
-  ($('#left input') || $('#left .choice'))?.focus();
+  ($('#left input') || $('#left .choice'))?.focus({preventScroll: true});
+  vraagInBeeld();
+}
+
+/* Telefoon: het plakkende beeld (150 px) mag de vraag niet bedekken. Schuif de vraag net onder het beeld. */
+function vraagInBeeld() {
+  if (!matchMedia('(max-width:880px)').matches) return;
+  const l = document.getElementById('left'), v = document.querySelector('.viewer-card');
+  if (!l || !v) return;
+  const d = l.getBoundingClientRect().top - v.getBoundingClientRect().height - 8;
+  if (d < 0) window.scrollBy(0, d);
 }
 function supportDots() { const i = SUPPORT.indexOf(R.support); return `<span class="sup" title="Hoeveel hulp je krijgt">${[0, 1, 2].map(k => `<i class="${k <= 2 - i ? 'on' : ''}"></i>`).join('')} ${SUP_LABEL[R.support]}</span>`; }
 function hint(tekst) {
@@ -451,7 +462,7 @@ function renderUitleg() {
     <div class="wprog">Stap ${W + 1} van ${WALK.length}<span class="wdots">${WALK.map((_, i) => `<button type="button" aria-label="Stap ${i + 1}" class="${i < W ? 'done' : ''} ${i === W ? 'on' : ''}" data-w="${i}"></button>`).join('')}</span></div>
     <div class="wstep"><h3>${w.t}</h3><p>${w.p}</p></div>
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${W === 0 ? 'disabled' : ''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W === WALK.length - 1 ? 'disabled' : ''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">▶ Speel alles af</button></div></section>
-    <section class="card"><h2>Trek of druk?</h2><div class="decide"><div class="a"><b>Trek</b><br>uitgerekt · kabel, touw, onderrand van een brug</div><div class="b"><b>Druk</b><br>ingedrukt · pilaar, pyloon, bovenrand van een brug</div></div>
+    <section class="card"><h2>Trek of druk?</h2><div class="decide trekdruk"><div class="a"><b>Trek</b><br>uitgerekt · kabel, touw, onderrand van een brug</div><div class="b"><b>Druk</b><br>ingedrukt · pilaar, pyloon, bovenrand van een brug</div></div>
     <p class="small">Tip: denk de staaf weg. Gaan de uiteinden uit elkaar? Dan hield de staaf ze bij elkaar: trek. Gaan ze naar elkaar toe? Dan duwde de staaf ze uit elkaar: druk.</p></section>`;
   const ga = i => { clearTimeout(speelUit); W = i; WALK[W].doe(); $('#chipGetal').setAttribute('aria-pressed', String(S.getallen)); caption(WALK[W].t, WALK[W].p.replace(/<[^>]+>/g, '')); renderUitleg(); legenda(); tekenKlik(); teken(); };
   $('#wvor').onclick = () => ga(W - 1); $('#wvol').onclick = () => ga(W + 1);

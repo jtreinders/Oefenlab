@@ -210,13 +210,15 @@ function vraagTrekDruk(r) {
     if (soort !== 'geen' && Math.abs(f) < 0.12 * max) continue;      // te klein om te 'zien'
     if (soort === 'geen' && r() < 0.7) continue;                     // nulstaven niet te vaak
     const naam = staafNaam(c, s);
+    // De tip staat bij "Met hulp" meteen in beeld: hij mag het antwoord niet verklappen. De tuibrug-regel komt in de uitleg na het antwoord.
+    const tuiregel = 'Een kabel kan alleen trekken. De pyloon wordt door de kabels omlaag gedrukt. Het dek wordt door de schuine kabels in elkaar geduwd.';
     const tip = c.soort === 'tuibrug'
-      ? 'Een kabel kan alleen trekken. De pyloon wordt door de kabels omlaag gedrukt. Het dek wordt door de schuine kabels in elkaar geduwd.'
+      ? 'Denk de staaf weg. Gaan de uiteinden dan uit elkaar (trek) of naar elkaar toe (druk)? Kan zo\'n deel eigenlijk wel duwen?'
       : 'Een brug buigt door: de bovenkant wordt ingedrukt, de onderkant uitgerekt. Denk de staaf weg: gaan de knopen uit elkaar (trek) of naar elkaar toe (druk)?';
     return {level: 1, soort: 'constructie', constructie: welke, pos, kN, staaf: s, onderwerp: naam,
       ask: `Een vrachtwagen (${kN} kN) staat op de brug. De gemarkeerde staaf is een ${naam}.`, big: 'Wordt deze staaf op trek of op druk belast?',
       stappen: [{label: 'Trek of druk?', keuze: [SOORT_TEKST.trek, SOORT_TEKST.druk, SOORT_TEKST.geen], antwoord: SOORT_TEKST[soort], hint: tip,
-        uitleg: soort === 'geen' ? 'Deze staaf draagt bij deze last niets: een nulstaaf. Bij een andere stand van de vrachtwagen kan dat anders zijn.' : `De ${naam} wordt ${soort === 'trek' ? 'uitgerekt: trek' : 'ingedrukt: druk'} (${nl(Math.abs(f))} kN).`}]};
+        uitleg: (soort === 'geen' ? 'Deze staaf draagt bij deze last niets: een nulstaaf. Bij een andere stand van de vrachtwagen kan dat anders zijn.' : `De ${naam} wordt ${soort === 'trek' ? 'uitgerekt: trek' : 'ingedrukt: druk'} (${nl(Math.abs(f))} kN).`) + (c.soort === 'tuibrug' ? ' ' + tuiregel : '')}]};
   }
   return vraagTrekDruk(() => 0.5);
 }

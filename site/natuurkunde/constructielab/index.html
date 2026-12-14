@@ -34,7 +34,14 @@
 .mattabel th{color:var(--muted);font-weight:700}
 .mattabel td:first-child{font-weight:700;white-space:nowrap}
 .eenheid{font-weight:700;color:var(--muted);align-self:center}
-@media (max-width:880px){body.vraag-actief .stage{height:240px;aspect-ratio:auto}.vakken{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.decide.trekdruk .a{background:#dbeafe;border-color:#2563eb}.decide.trekdruk .b{background:#fde2df;border-color:#c0392b}
+@media (max-width:880px){body.vraag-actief .stage{height:150px;aspect-ratio:auto}.vakken{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:880px){
+  /* Tijdens een vraag: beeld 150 px (LABSTIJL), alleen de pauzeknop blijft, klein in de hoek van het beeld. */
+  body.vraag-actief .viewer-card .vbar{position:absolute;top:4px;left:4px;padding:0;border:0;z-index:1}
+  body.vraag-actief .viewer-card .vbar>:not(#pauze){display:none}
+  body.vraag-actief .viewer-card .vbar #pauze{background:var(--card)}
+}
 </style>
 <script src="../../gedeeld/onderwijsvisie.js" defer></script>
 </head>
