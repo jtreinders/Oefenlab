@@ -230,8 +230,9 @@ function renderOefen(){
   zetBeeld({modus:'corrosie',metaal:'fe',omg:'vochtig',tijd:1});caption('Metalen','Kies een onderdeel. In het beeld zie je het metaal, de legering of het proces.');
   $('#left').innerHTML=`<section class="card"><h2>Leerpad</h2>
     <p class="hand">Werk van boven naar beneden. Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder. Maak je een fout, dan krijg je weer meer hulp.</p>
+    <p class="small"><b>Examenstof?</b> Legeringen horen bij het centraal examen NaSk2. Karaat, corrosie, ertsen en de hoogoven zijn schoolexamenstof.</p>
     <ol class="path">${K.LEVELS.map(l=>{const p=PROG[l.id]||{};return `<li class="${p.mastered?'mastered':''} ${l===next?'next':''}"><span class="lvnum">${p.mastered?'✓':l.id}</span>
-      <div class="lvtxt"><strong>${esc(l.title)}</strong><span class="small">${esc(l.desc)}</span><span class="ex">${esc(l.ex)}</span></div>
+      <div class="lvtxt"><strong>${esc(l.title)}${l.markering?` <span class="tag">${esc(l.markering)}</span>`:''}</strong><span class="small">${esc(l.desc)}</span><span class="ex">${esc(l.ex)}</span></div>
       <div class="lvact"><button type="button" class="btn sec" data-start="${l.id}">Start</button><span class="small">${p.mastered?'beheerst':p.best?`beste: ${p.best} van ${ROUND_LEN}`:'nog niet gedaan'}</span></div></li>`;}).join('')}</ol>
     <p class="small">Je voortgang blijft bewaard in deze browser. Klaar? Maak de <a href="../../toetslab/toetslab.html?toets=metalen">oefentoets Metalen</a>.</p></section>`;
   $('#left').querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>startRonde(+b.dataset.start));
@@ -329,12 +330,12 @@ const WALK=[
   {t:'2. Edel en onedel',reactie:'na-water',p:'Een <b>edelmetaal</b> reageert niet met lucht en water: goud, zilver, platina. Een <b>onedel</b> metaal wordt aangetast door zuurstof en water, zoals ijzer. <b>Zeer onedele</b> metalen zoals natrium reageren heftig met water.',b:{modus:'corrosie',metaal:'na',omg:'water',tijd:1},f:'natrium + water: heftig'},
   {t:'3. Legeringen',p:'Samengesmolten metalen vormen een <b>legering</b>: een homogeen mengsel. Brons (koper en tin) is harder dan de losse metalen. Messing is koper en zink.',b:{modus:'legering',legering:'brons'},f:'brons: koper + tin'},
   {t:'4. Karaat',p:'Zuiver goud is <b>24 karaat</b>. 14-karaats goud bevat 14 : 24 × 100% = 58% goud. De rest is zilver en koper.',b:{modus:'legering',karaat:14},f:'14 : 24 × 100% = 58%'},
-  {t:'5. Zware metalen',p:'<b>Cadmium, kwik, lood en tin</b> zijn zware metalen: ze hebben een grote dichtheid en zijn giftig. Ze hopen zich op, bijvoorbeeld kwik in vis.',b:{modus:'corrosie',metaal:'pb',omg:'water',tijd:0},f:'cadmium · kwik · lood · tin'},
+  {t:'5. Zware metalen',p:'<b>Cadmium, kwik en lood</b> zijn zware metalen: ze hebben een grote dichtheid en zijn giftig. Ze hopen zich op, bijvoorbeeld kwik in vis.',b:{modus:'corrosie',metaal:'pb',omg:'water',tijd:0},f:'cadmium · kwik · lood'},
   {t:'6. Corrosie',reactie:'ox-fe',p:'<b>Corrosie</b> is het aantasten van een metaal door een chemische reactie. Een metaal reageert met zuurstof tot een <b>metaaloxide</b>. Bij ijzer heet dat <b>roesten</b>.',b:{modus:'corrosie',metaal:'fe',omg:'zee',tijd:0},na:{tijd:1},f:'4 Fe + 3 O₂ → 2 Fe₂O₃'},
   {t:'7. Beschermen',p:'Verf of vet sluit het metaal af van lucht en water. <b>Rvs</b> is ijzer met chroom en nikkel. <b>Gegalvaniseerd ijzer</b> heeft een laagje zink, <b>blik</b> is ijzer met een laagje tin. Aluminium beschermt zichzelf met een dun oxidelaagje.',b:{modus:'corrosie',metaal:'fe',omg:'vochtig',besch:'zink'},na:{tijd:1},f:'gegalvaniseerd ijzer'},
   {t:'8. De hoogoven',reactie:'hoog-fe',p:'In de hoogoven maak je ijzer uit <b>ijzererts</b> en <b>cokes</b>. Hete lucht maakt koolstofmonoxide. Dat haalt de zuurstof uit het ijzeroxide. Onderin tap je <b>ruwijzer</b> en <b>slak</b> af.',b:{modus:'hoogoven',stap:2},f:'Fe₂O₃(s) + 3 CO(g) → 2 Fe(l) + 3 CO₂(g)'},
   {t:'9. Van ruwijzer naar staal',reactie:'staal',p:'Ruwijzer bevat ongeveer 4% koolstof: hard en breekbaar. Blaas je er zuurstof door, dan gaat koolstof eruit. <b>Constructiestaal</b> bevat nog 0,3% koolstof.',b:{modus:'hoogoven',stap:4},f:'ruwijzer → staal'},
-  {t:'10. Aluminium',reactie:'elektrolyse',p:'<b>Bauxiet</b> is aluminiumoxide met roest. Na het scheiden smelt je het aluminiumoxide en ontleed je het met stroom: <b>elektrolyse</b>. Dat kost veel energie.',b:{modus:'aluminium',stap:4},f:'2 Al₂O₃(l) → 4 Al(l) + 3 O₂(g)'},
+  {t:'10. Aluminium',reactie:'elektrolyse',p:'<b>Bauxiet</b> is aluminiumoxide met andere stoffen, vooral ijzeroxide. Bij het scheiden blijft <b>rode modder</b> over. Daarna smelt je het aluminiumoxide en ontleed je het met stroom: <b>elektrolyse</b>. Dat kost veel energie.',b:{modus:'aluminium',stap:4},f:'2 Al₂O₃(l) → 4 Al(l) + 3 O₂(g)'},
   {t:'11. Recycling',p:'Ertsen zijn <b>niet-hernieuwbaar</b>. Metalen recyclen bespaart energie (vooral bij aluminium), voorkomt tekorten en vervuiling bij mijnbouw. Zo maak je een <b>gesloten kringloop</b>.',b:{modus:'aluminium',stap:0},f:'gesloten kringloop'},
 ];
 const ILLUSTRATIES=[['corrosie','IJzer roest: nieuw, een beetje en sterk gecorrodeerd.','Drie ijzeren plaatjes: blank, met roestvlekken en helemaal verroest.'],
@@ -352,13 +353,13 @@ function renderUitleg(){const w=WALK[W];
     <div class="wstep"><h3>${esc(w.t)}</h3><p>${w.p}</p>${deeltjesKnop(w.reactie)}</div>
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${W===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W===WALK.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">▶ Speel alles af</button></div></section>
   <section class="card uitleg"><h2>Edel en onedel</h2><table><thead><tr><th>edel</th><th>onedel</th><th>zeer onedel</th></tr></thead><tbody><tr><td>goud, zilver, platina</td><td>ijzer, lood, aluminium, koper, zink</td><td>natrium, kalium, barium, calcium</td></tr></tbody></table>
-    <p class="small">Zware metalen: cadmium, kwik, lood en tin.</p></section>
+    <p class="small">Giftige zware metalen: cadmium, kwik en lood.</p></section>
   <section class="card uitleg"><h2>Legeringen</h2><table><thead><tr><th>legering</th><th>bestanddelen</th><th>toepassing</th></tr></thead><tbody>${K.LEGERINGEN.map(l=>`<tr><td>${esc(l.naam)}</td><td>${esc(l.delen.map(d=>d[0]).join(', '))}</td><td>${esc(l.toepassing)}</td></tr>`).join('')}</tbody></table>
     <p><b>Karaat:</b> massapercentage goud = karaat : 24 × 100%.</p></section>
   <section class="card uitleg"><h2>Corrosie: vergelijking opstellen</h2><ol><li>Schrijf het metaal en zuurstof (O₂) voor de pijl.</li><li>Schrijf het metaaloxide na de pijl. IJzeroxide = Fe₂O₃, aluminiumoxide = Al₂O₃.</li><li>Maak kloppend: begin met de O-atomen.</li></ol>
     <p>${K.METALEN.filter(m=>['fe','al','cu','zn','ca'].includes(m.id)).map(m=>esc(K.oxidatieVgl(m))).join('<br>')}</p></section>
   <section class="card uitleg"><h2>Productie</h2>
-    <h3>Aluminium</h3><div class="schema">${K.ALUMINIUM.map(a=>`<span>${esc(a.blok)}</span>`).join('<i>→</i>')}</div><p class="small">Afvoer: roest (bij scheiden) en CO₂ (bij de elektrolyse). ${esc(K.VGL.elektrolyse)}</p>
+    <h3>Aluminium</h3><div class="schema">${K.ALUMINIUM.map(a=>`<span>${esc(a.blok)}</span>`).join('<i>→</i>')}</div><p class="small">Afvoer: rode modder (bij scheiden) en CO₂ (bij de elektrolyse). ${esc(K.VGL.elektrolyse)}</p>
     <h3>IJzer</h3><p class="small">${esc(K.VGL.co)}<br>${esc(K.VGL.hoogoven)}</p>
     <table><thead><tr><th>staalsoort</th><th>ijzer</th><th>koolstof</th><th>kenmerk</th></tr></thead><tbody>${K.STAAL.map(s=>`<tr><td>${esc(s.naam)}</td><td>${esc(s.fe)}</td><td>${esc(s.c)}</td><td>${esc(s.eig)}</td></tr>`).join('')}</tbody></table>
     <p class="small">Een <b>blokschema</b> lees je van links naar rechts (of van boven naar beneden): in een blok staat een proces, bij de pijlen de stoffen.</p></section>
