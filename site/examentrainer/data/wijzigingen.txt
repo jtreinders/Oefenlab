@@ -17582,3 +17582,5 @@ waarschuwing: aardrijkskunde-vwo: 2152 vragen hebben herkomststatus "geëxtrahee
 waarschuwing: nederlands-vwo: 1422 vragen hebben herkomststatus "geëxtraheerd" (nog niet geverifieerd tegen Examenblad)
 
 Afbeeldingen omgezet naar WebP (kwaliteit 85) met bronnen/examentrainer/webp.py: 10460 bestanden, 985.1 MB -> 331.4 MB
+
+Plaatjes bij meerkeuzevragen hersteld met bronnen/examentrainer/plaatjes.py (#993): 61 herstelpunten, 28 plaatjes aangevuld, 52 losse plaatjes verwijderd
