@@ -342,7 +342,7 @@ function volgendeSub(){
   melding('good','<b>Goed!</b>');
 }
 function controleerEind(){
-  const sd=Q.sd,uit=leesGetal($('#in-uit').value),juist=leesGetal(sd.quotientTekst);
+  const sd=Q.sd,juist=leesGetal(sd.quotientTekst),uit=leesGetal($('#in-uit').value,juist);
   if(uit===null){melding('hint','Vul de uitkomst in als getal, bijvoorbeeld 176 of 0,875.');return;}
   if(uit!==juist){
     const zonderNul=juist.replace(/0/g,''),cijfers=t=>t.replace(',','');

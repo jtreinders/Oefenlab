@@ -115,8 +115,13 @@ export function decimalenTotExact(deeltal, deler, max = 3){
 }
 
 // Lees een antwoord van een leerling: "176", "176 rest 2", "0,875", "0.875".
-export function leesGetal(tekst){
- const t = String(tekst).trim().replace(/\s+/g, '').replace('.', ',');
+// Een punt is een komma, behalve als 'verwacht' gegeven is en de punten duizendtallen scheiden
+// ("1.234" met verwacht "1234", of "12.345,6"): dan telt de punt als duizendtalpunt.
+export function leesGetal(tekst, verwacht){
+ let t = String(tekst).trim().replace(/\s+/g, '');
+ if(/^[1-9]\d{0,2}(\.\d{3})+,\d+$/.test(t)) t = t.replace(/\./g, '');
+ else if(verwacht !== undefined && /^[1-9]\d{0,2}(\.\d{3})+$/.test(t) && leesGetal(t.replace(/\./g, '')) === verwacht) t = t.replace(/\./g, '');
+ t = t.replace('.', ',');
  if(!/^\d+(,\d+)?$/.test(t)) return null;
  return t.replace(/^0+(?=\d)/, '').replace(/(,\d*?)0+$/, '$1').replace(/,$/, '');
 }
