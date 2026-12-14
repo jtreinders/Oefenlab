@@ -282,6 +282,7 @@ let TAB = 'vrij';
 function kiesTab(t) {
   TAB = t; document.querySelectorAll('nav.tabs button').forEach(x => x.setAttribute('aria-selected', String(x.dataset.tab === t)));
   try { history.replaceState(null, '', location.pathname + location.search + '#' + t); } catch (e) {}
+  if (t === 'uitleg') $('#caption').innerHTML = '';   // bijschrift van Oefenen of Vrij proberen niet laten doorlekken
   render();
 }
 document.querySelectorAll('nav.tabs button').forEach(b => b.onclick = () => kiesTab(b.dataset.tab));
@@ -419,7 +420,7 @@ function renderOefen() {
     <p class="small">Getallen mag je typen als 4,57e14 of 4,57 × 10^14. Je voortgang blijft bewaard in deze browser.</p></section>`;
   $('#left').querySelectorAll('[data-start]').forEach(b => b.onclick = () => startRonde(+b.dataset.start));
 }
-function startRonde(id) { R = {level: id, i: 0, goed: 0, fout: 0, hints: 0, support: 'full', streak: 0, res: []}; nieuweVraag(); }
+function startRonde(id) { R = {level: id, i: 0, goed: 0, fout: 0, hints: 0, support: 'full', streak: 0, res: []}; $('#score').textContent = ''; nieuweVraag(); }
 function nieuweVraag() {
   const v = maakVraag(R.level, Math.random, NIV);
   Q = {...v, stap: 0, fout: false, invoer: []};
@@ -432,7 +433,16 @@ function nieuweVraag() {
   else { B.pijl = null; }
   caption(esc(v.onderwerp), v.overgang ? 'De kleur van het foton zie je pas na je antwoord.' : 'Werk de stappen links uit.');
   render();
-  $('#left input')?.focus();
+  $('#left input')?.focus({preventScroll: true});
+  vraagInBeeld();
+}
+/* Telefoon: het plakkende beeld (150 px) mag de vraag niet bedekken. Schuif de vraag net onder het beeld. */
+function vraagInBeeld() {
+  if (!matchMedia('(max-width:880px)').matches) return;
+  const l = document.getElementById('left'), v = document.querySelector('.viewer-card');
+  if (!l || !v) return;
+  const d = l.getBoundingClientRect().top - v.getBoundingClientRect().height - 8;
+  if (d < 0) window.scrollBy(0, d);
 }
 function supportDots() { const i = SUPPORT.indexOf(R.support); return `<span class="sup" title="Hoeveel hulp je krijgt">${[0, 1, 2].map(k => `<i class="${k <= 2 - i ? 'on' : ''}"></i>`).join('')} ${SUP_LABEL[R.support]}</span>`; }
 function hint(tekst) {
@@ -481,7 +491,7 @@ function beoordeel(i, waarde, knop) {
   if (klopt(v, s.antwoord)) { Q.invoer[i] = waarde; Q.stap = i + 1; return volgendeStap(); }
   Q.fout = true; fb.className = 'fb bad';
   let extra = '';
-  if (klopt(-v, s.antwoord)) extra = 'Let op het minteken. ';
+  if (klopt(-v, s.antwoord)) extra = /minteken/i.test(s.hint) ? '' : 'Let op het minteken. ';
   else if (klopt(v * 1e9, s.antwoord) || klopt(v / 1e9, s.antwoord)) extra = 'Je zit er een factor 10⁹ naast: reken nm en m goed om. ';
   else if (klopt(v * EV, s.antwoord) || klopt(v / EV, s.antwoord)) extra = 'Haal joule en elektronvolt niet door elkaar. ';
   else if (s.antwoord !== 0 && Math.abs(Math.log10(Math.abs(v / s.antwoord)) - Math.round(Math.log10(Math.abs(v / s.antwoord)))) < 0.01 && Math.abs(v / s.antwoord) > 5) extra = 'Het getal klopt bijna, maar de macht van tien niet. ';
