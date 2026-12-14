@@ -128,25 +128,52 @@ with sync_playwright() as pw:
     page.get_by_role("tab", name="Oefenen").click()
     page.get_by_role("button", name="Start Torenkraan").click()
     expect(page.locator("#metingen")).to_be_hidden()
-    page.get_by_label("Je antwoord", exact=False).fill("12")
+    # Opdracht 1 is "stel in" (#1423). Eerst fout, dan bewaard bij tabwissel, dan goed.
+    expect(page.locator(".qhead")).to_contain_text("stel in")
+    range_value(page, "reach", 9)
     page.get_by_role("button", name="Controleer").click()
-    expect(page.locator("#feedback")).to_contain_text("Probeer opnieuw")
+    expect(page.locator("#feedback")).to_contain_text("Nog niet goed")
     free_tab.click()
     expect(page.get_by_label("Positie loopkat")).to_have_value("22")
     page.get_by_role("tab", name="Oefenen").click()
-    expect(page.get_by_label("Je antwoord", exact=False)).to_have_value("12")
-    for key, value in [("answer", "196,2"), ("reach", 6), ("ballast", 5), ("answer", "549,4"), ("reach", 5), ("ballast", 4.5)]:
+    expect(page.get_by_label("Positie loopkat")).to_have_value("9")
+    range_value(page, "reach", 5)
+    page.get_by_role("button", name="Controleer").click()
+    expect(page.locator("#feedback")).to_contain_text("Goed!")
+    page.locator("#next-task").click()
+    # Opdracht 2: voorspellen, met feedback per fout antwoord.
+    expect(page.locator(".qhead")).to_contain_text("voorspel")
+    page.get_by_label("Nee, hij blijft staan").check()
+    page.get_by_role("button", name="Controleer").click()
+    expect(page.locator("#feedback")).to_contain_text("zwaartepunt")
+    page.get_by_label("Ja, hij kantelt over de rechter steun").check()
+    page.get_by_role("button", name="Controleer").click()
+    expect(page.locator("#feedback")).to_contain_text("Goed!")
+    page.locator("#next-task").click()
+    # Opdracht 3: rekenen met een tussenstap (Met hulp) en gerichte feedback op een denkfout.
+    page.get_by_label("Stap 1", exact=False).fill("29,43")
+    page.get_by_label("Stap 1", exact=False).press("Enter")
+    expect(page.locator("#feedback")).to_contain_text("Goed: 29,43")
+    page.get_by_label("Je antwoord", exact=False).fill("42")
+    page.get_by_label("Je antwoord", exact=False).press("Enter")
+    expect(page.locator("#feedback")).to_contain_text("9,81")
+    for key, value in [("answer", "412,0"), ("ballast", 5.5), ("choice", "Wordt groter"), ("answer", "294,3")]:
         if key == "answer":
             page.get_by_label("Je antwoord", exact=False).fill(value)
             page.get_by_label("Je antwoord", exact=False).press("Enter")
+        elif key == "choice":
+            page.get_by_label(value).check()
+            page.get_by_role("button", name="Controleer").click()
         else:
             range_value(page, key, value)
             page.get_by_role("button", name="Controleer").click()
         expect(page.locator("#feedback")).to_contain_text("Goed!")
         page.locator("#next-task").click()
-    expect(page.locator("#result-title")).to_have_text("Onderdeel beheerst")
+    # Drie opdrachten gingen bewust eerst fout: dus 3 van de 6 in één keer goed, nog niet beheerst.
+    expect(page.locator("#result-title")).to_have_text("Ronde afgerond")
+    expect(page.locator("#werkblad, main").first).to_contain_text("3 van de 6 in één keer goed")
     page.reload()
-    expect(page.locator(".path .next")).to_contain_text("Beheerst")
+    expect(page.locator(".path .next")).to_contain_text("Nog te beheersen")
     assert not errors, errors
     assert not failures, failures
     page.close()

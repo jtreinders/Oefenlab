@@ -105,6 +105,14 @@ function craneDrawing(id, c, r, motion, show) {
       ${dim(base, x, tower ? 197 : 55, 'Bereik')}
       ${!r.stable ? text(645, 29, 'Kantelen', 'force-label', 'end') : ''}
     `;
+  } else {
+    // Zonder krachten (ook in Oefenen vóór het antwoord): maatlijn voor de arm en het kantelpunt bij de rechter steun.
+    overlay = `
+      ${line(base, axisY + (tower ? 18 : -16), base, tower ? 196 : 55, 'axis')}
+      ${dim(base, x, tower ? 197 : 55, `Bereik ${number(r.reach, 1)} m`)}
+      ${path(`M${bx} ${floor - 2}l-8 14h16z`, 'pivot')}
+      ${text(bx + 12, floor + 26, 'Kantelpunt', 'label', 'start')}
+    `;
   }
   return `${ground(floor)}${machine}
     ${[ax, bx].map(s => rect(s - 4, 334, 8, 26, 'steel') + rect(s - 15, 358, 30, 7, 'steel')).join('')}

@@ -13,7 +13,14 @@
 .stage{height:min(58vh,480px);min-height:280px}
 .stage canvas{cursor:default}
 .stage canvas.klikbaar{cursor:pointer}
-@media (max-width:880px){.stage{height:300px}body.vraag-actief .stage{height:230px}}
+@media (max-width:880px){.stage{height:300px}}
+@media (max-width:880px){
+  /* Tijdens een vraag: beeld 150 px (LABSTIJL, zoals #1565 en #1589); alleen de pauzeknop blijft, klein in de hoek van het beeld. */
+  body.vraag-actief .viewer-card .vbar{position:absolute;top:4px;right:4px;padding:0;border:0;z-index:1}
+  body.vraag-actief .viewer-card .vbar>:not(#pauze){display:none}
+  body.vraag-actief .viewer-card .vbar #pauze{background:var(--card)}
+  body.vraag-actief #left :is(input,.choice,button){scroll-margin-top:170px}
+}
 .inrow .unit{align-self:center;font-weight:700;font-size:1.1rem;min-width:2.5em}
 .ctlgrid{display:grid;gap:10px}
 .ctlgrid label{font-weight:700}
@@ -885,6 +892,15 @@ function nieuweVraag(){
   const [n,p,ti,cap]=q.view;beeld(n,p,ti,cap||'',q.kind?q.kind:'');
   render();
   const f=$('#left .step:last-of-type input, #left .step:last-of-type .choice');if(f)f.focus({preventScroll:true});
+  vraagInBeeld();
+}
+/* Telefoon: het plakkende beeld (150 px) mag de vraag niet bedekken. Schuif de vraag net onder het beeld. */
+function vraagInBeeld(){
+  if(!matchMedia('(max-width:880px)').matches)return;
+  const l=document.getElementById('left'),v=document.querySelector('.viewer-card');
+  if(!l||!v)return;
+  const d=l.getBoundingClientRect().top-v.getBoundingClientRect().height-8;
+  if(d<0)window.scrollBy(0,d);
 }
 function supportDots(){const i=SUPPORT.indexOf(R.support);return `<span class="sup" title="Hoeveel hulp je krijgt">${[0,1,2].map(k=>`<i class="${k<=2-i?'on':''}"></i>`).join('')} ${SUP_LABEL[R.support]}</span>`;}
 function hintHtml(t){if(!t||R.support==='none')return '';if(R.support==='medium')return `<div><button class="link hintbtn" type="button" data-hint>Hint</button><p class="hand" hidden>${t}</p></div>`;return `<p class="hand">${t}</p>`;}

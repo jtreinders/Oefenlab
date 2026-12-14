@@ -7765,6 +7765,56 @@
     ]
   },
   {
+    "id": "fix-techniek-20261214",
+    "publicatiedatum": null,
+    "titel": "Techniek: oefenen met het beeld bij zes labs",
+    "omschrijving": "Bij Auto: remmen, sturen en veren wijs je onderdelen aan in de doorsnede, voorspel je en reken je met het model; de wielen hebben nu band, velg en sensorwiel. Elektrische auto heeft een niveaukeuze en bij elke vraag het beeld. Kranen begint met instellen en voorspellen, met tussenstappen bij rekenen. Procestechniek heeft een operatorronde: zoek de storing. Sensoren heeft afwisselender rekenvragen. Robotica heeft voor vmbo een pak-en-plaatsmissie.",
+    "vak": "techniek",
+    "lab": null,
+    "onderdeel": "Techniek-labs",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1626
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/autotechnieklab/oefenmodel.js",
+      "techniek/elektrische-voertuigenlab/oefenbeeld.js",
+      "techniek/hijstechnieklab/content.js",
+      "techniek/procesindustrielab/oefenmodel.js",
+      "techniek/industriele-meettechniek/oefeningen.js",
+      "techniek/roboticalab/oefenvragen.js"
+    ]
+  },
+  {
+    "id": "fix-r4-20261214",
+    "publicatiedatum": null,
+    "titel": "Natuurkunde, biologie, aardrijkskunde en Nederlands: kleine verbeteringen",
+    "omschrijving": "Bij Materiaaleigenschappen gaan de vragen over de E-modulus niet meer over een draad die eigenlijk al zou breken. Gassen en druk en Materiaaleigenschappen beginnen in Vrij proberen; bij Gassen en druk zie je nu de waarden bij de schuifjes. Bij Ecosystemen staat een fout antwoord in een rood blok en begint het lab in Vrij proberen. Bij Topografie en Geluid blijft op de telefoon de vraag in beeld onder de kaart of het beeld. Topografie zegt nu \"het Verenigd Koninkrijk\" en \"de Verenigde Staten\". Bij Schooltaalwoorden gaat het voorbeeld over ijs nu over dichtheid. Ecosystemen, Gassen en druk en Materiaaleigenschappen hebben een blok Voor de docent.",
+    "vak": "natuurkunde",
+    "lab": null,
+    "onderdeel": "Materiaaleigenschappen, Gassen en druk, Ecosystemen, Geluid, Topografie, Schooltaalwoorden en Zakelijke e-mail",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1631
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/materialenlab.html",
+      "natuurkunde/gaslab.html",
+      "biologie/ecosysteemlab.html",
+      "natuurkunde/geluidlab.html",
+      "aardrijkskunde/topografie/app.js",
+      "aardrijkskunde/topografie/data-wereld.js",
+      "nederlands/spelling/schooltaalwoorden.js",
+      "nederlands/spelling/zakelijke-email.html"
+    ]
+  },
+  {
     "id": "klankmaker",
     "publicatiedatum": null,
     "titel": "Nieuw: de Klankmaker",

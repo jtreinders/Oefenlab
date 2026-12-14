@@ -35,6 +35,24 @@ TALEN = {
                    'invullen': 'Extra spaties tellen niet mee. Hoofdletters tellen niet mee, behalve bij het onderdeel Hoofdletters en leestekens. Een spelfout telt als fout; de feedback laat het goede antwoord en de regel zien.'},
 }
 
+# Onderdelen die geen spelling of grammatica zijn en alleen keuzevragen hebben (kwaliteitsronde r4, 14-12-2026):
+# een eigen onderwerp in de kop en een docenttekst die beschrijft wat er echt in zit.
+# Bronnen en reclame hoort hier later ook bij; dat onderdeel wordt omgebouwd.
+EIGEN = {
+    ('nederlands', 'zakelijke-email'): {
+        'sub': 'Schrijven',
+        'opbouw': 'Eén onderdeel over schrijven, voor leerjaar 1. Uitleg geeft de onderdelen van een zakelijke e-mail en een stappenplan. '
+                  'Oefenen heeft drie stappen, alle drie met keuzevragen: aanhef en afsluiting, onderdelen en volgorde, en formeel of informeel. '
+                  'De leerling schrijft of ordent hier zelf nog geen e-mail. Een ronde is tien zinnen; acht zonder fout is <i>gehaald</i>. '
+                  'Na een fout krijgt de leerling een hint en één nieuwe poging (niet bij een keuze uit twee). Vrij proberen geeft dezelfde soort vragen, zonder beoordeling.'},
+    ('nederlands', 'schooltaalwoorden'): {
+        'sub': 'Woordenschat en schooltaal',
+        'opbouw': 'Eén onderdeel over schooltaal, voor leerjaar 1. Uitleg geeft de opdrachtwoorden en begrippen met voorbeelden. '
+                  'Oefenen heeft drie stappen, alle drie met keuzevragen: wat betekent het woord, wat vraagt de toetsvraag, en welk woord past. '
+                  'Een ronde is tien zinnen; acht zonder fout is <i>gehaald</i>. '
+                  'Na een fout krijgt de leerling een hint en één nieuwe poging (niet bij een keuze uit twee). Vrij proberen geeft dezelfde soort vragen, zonder beoordeling.'},
+}
+
 # vak, bestandsnaam, groep, korte titel (kop en navigatie), ondertitel, beschrijving
 LABS = [
     ('engels', 'to-be', 'Werkwoorden', 'to be', 'am, is, are', 'Oefen de vormen van to be: kies en typ am, is of are in Engelse zinnen. Met uitleg en drie stappen.'),
@@ -148,6 +166,11 @@ def per_groep(vak):
 
 def pagina(vak, lab, kop, onder, beschrijving):
     t = TALEN[vak]
+    eigen = EIGEN.get((vak, lab))
+    if eigen:
+        t = {**t, 'sub': eigen['sub']}
+    opbouw = eigen['opbouw'] if eigen else (f"Eén onderdeel van {t['van']}, voor de onderbouw. Uitleg geeft de regel met voorbeelden. Oefenen heeft drie stappen: herkennen (aanklikken), kiezen en zelf invullen. Een ronde is tien zinnen; acht zonder fout is <i>gehaald</i>. Na een fout krijgt de leerling een hint en één nieuwe poging (niet bij een keuze uit twee). Vrij proberen mengt de drie vormen, zonder beoordeling.")
+    invullen = '' if eigen else f"\n    <p><b>Invullen.</b> {t['invullen']}</p>"
     extra = ' data-extra="tatoeba"' if heeft_tatoeba(vak, lab) else ''
     delen = []
     for groep in GROEPEN:
@@ -199,9 +222,8 @@ def pagina(vak, lab, kop, onder, beschrijving):
 
   <details class="card docent uitklap">
     <summary>Voor de docent: aanpak, zinnen en grenzen</summary>
-    <p><b>Opbouw.</b> Eén onderdeel van {t['van']}, voor de onderbouw. Uitleg geeft de regel met voorbeelden. Oefenen heeft drie stappen: herkennen (aanklikken), kiezen en zelf invullen. Een ronde is tien zinnen; acht zonder fout is <i>gehaald</i>. Na een fout krijgt de leerling een hint en één nieuwe poging (niet bij een keuze uit twee). Vrij proberen mengt de drie vormen, zonder beoordeling.</p>
-    <p><b>Zinnen.</b> De zinnen zijn voor Oefenlab geschreven met een AI-assistent (Claude) en nog niet door een docent {t['naam']} nagekeken. Aantal zinnen: <span id="docent-aantal"></span>. Ziet u een fout? Geef die door aan de maker van de site.</p>
-    <p><b>Invullen.</b> {t['invullen']}</p>
+    <p><b>Opbouw.</b> {opbouw}</p>
+    <p><b>Zinnen.</b> De zinnen zijn voor Oefenlab geschreven met een AI-assistent (Claude) en nog niet door een docent {t['naam']} nagekeken. Aantal zinnen: <span id="docent-aantal"></span>. Ziet u een fout? Geef die door aan de maker van de site.</p>{invullen}
     <p><b>Privacy.</b> De voortgang staat alleen in deze browser (localStorage). Er wordt niets verstuurd.</p>
     <div class="actions"><button type="button" class="btn sec" id="wis-voortgang">Wis mijn voortgang</button></div>
     <p class="small" id="docent-status" role="status"></p>

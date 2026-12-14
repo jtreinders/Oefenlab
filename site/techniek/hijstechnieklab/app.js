@@ -247,6 +247,8 @@ function prepareTask(config) {
   round.hinted = round.help === 0;
   round.missed = false;
   round.solved = false;
+  round.sub = 0;
+  round.choice = null;
   config.settings = { ...round.task.settings };
   config.motion = emptyMotion(id);
   config.target = round.task.target ?? START_TARGET[id];
@@ -305,13 +307,20 @@ function renderPractice() {
   }
   const task = round.task;
   const field = lab().fields.find(f => f.key === task.key);
+  // Met hulp: eerst de tussenstappen van een rekenopdracht (#1423).
+  const sub = !round.solved && round.help === 0 && task.tussen && round.sub < task.tussen.length ? task.tussen[round.sub] : null;
+  const soort = field ? 'stel in' : task.choices ? 'voorspel' : 'reken';
+  const antwoordveld = field ? fieldHtml(field, config.settings[field.key])
+    : task.choices ? `<div class="keuzes" role="radiogroup" aria-labelledby="question">${task.choices.map((keuze, i) =>
+      `<label class="keuze"><input type="radio" name="keuze" value="${i}"${round.choice === i ? ' checked' : ''}${round.solved ? ' disabled' : ''}> ${keuze}</label>`).join('')}</div>`
+    : `<label for="answer">${sub ? sub.text : 'Je antwoord'} (${sub ? sub.unit || 'getal' : task.unit})</label><input id="answer" type="text" inputmode="decimal" autocomplete="off">`;
   sheet.innerHTML = `<div class="card step">
-    <div class="qhead"><strong>Opdracht ${round.index + 1} van 6</strong><span class="sup">${'●'.repeat(3 - round.help)} <span>${helpNames[round.help]}</span></span></div>
+    <div class="qhead"><strong>Opdracht ${round.index + 1} van 6 · ${soort}</strong><span class="sup">${'●'.repeat(3 - round.help)} <span>${helpNames[round.help]}</span></span></div>
     <h2 id="question" tabindex="-1">${task.text}</h2>
     <dl class="waarden">${givens(config, task)}</dl>
+    ${task.tussen && round.help === 0 && !round.solved ? `<p class="small">Tussenstap ${Math.min(round.sub + 1, task.tussen.length + 1)} van ${task.tussen.length + 1}${sub ? '' : ': nu de hele opdracht'}</p>` : ''}
     <form class="answer" novalidate>
-      ${field ? fieldHtml(field, config.settings[field.key]) :
-      `<label for="answer">Je antwoord (${task.unit})</label><input id="answer" type="text" inputmode="decimal" autocomplete="off">`}
+      ${antwoordveld}
       ${round.help === 0 && !round.solved ? `<p class="hand">${task.hint}</p>` : ''}
       <div class="actions">
         <button type="submit" class="btn"${round.solved ? ' disabled' : ''}>Controleer</button>
@@ -323,11 +332,14 @@ function renderPractice() {
     <div id="feedback" class="fb ${round.kind}" role="status"></div>
     <div id="transport-status" class="fb info" role="status"></div>
   </div>`;
+  if (task.choices) {
+    sheet.querySelectorAll('input[name=keuze]').forEach(input => { input.onchange = () => { round.choice = Number(input.value); }; });
+  }
   if (field) {
     const input = $('#field-' + field.key);
     input.disabled = round.solved;
     bindField(input, field, value => updateParameters(config, field.key, value));
-  } else {
+  } else if (!task.choices) {
     $('#answer').value = round.value;
     $('#answer').disabled = round.solved;
     $('#answer').oninput = event => { round.value = event.target.value; };
@@ -374,17 +386,43 @@ function feedback(round, kind, message) {
 function check(round, config, field) {
   const task = round.task;
   const value = round.value.trim().replace(',', '.');
-  if (!field && !/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(value)) {
+  if (task.choices) {
+    if (round.choice === null) {
+      feedback(round, 'info', 'Kies eerst een antwoord.');
+      return;
+    }
+    const keuze = task.choices[round.choice];
+    if (keuze !== task.answer) {
+      round.missed = true;
+      feedback(round, 'bad', 'Nog niet goed. ' + (task.wrongs[keuze] ?? task.hint) + (round.hinted ? '' : ' Kies opnieuw.'));
+      return;
+    }
+  } else if (!field && !/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(value)) {
     feedback(round, 'info', 'Vul een getal in. De eenheid staat er al bij.');
     $('#answer').focus();
     return;
   }
-  const solved = field ? task.check(config.settings[task.key]) : Math.abs(Number(value) - task.answer) <= task.tolerance;
-  if (!solved) {
-    round.missed = true;
-    feedback(round, 'bad', 'Probeer opnieuw. ' + task.hint);
+  const sub = !field && !task.choices && round.help === 0 && task.tussen && round.sub < task.tussen.length ? task.tussen[round.sub] : null;
+  if (sub) {
+    if (Math.abs(Number(value) - sub.answer) <= sub.tolerance) {
+      round.sub++;
+      round.value = '';
+      renderPractice();
+      feedback(round, 'good', `Goed: ${number(sub.answer, 2)} ${sub.unit}. ${round.sub < task.tussen.length ? 'Op naar de volgende stap.' : 'Reken nu de hele opdracht uit.'}`);
+      $('#answer').focus();
+    } else feedback(round, 'bad', `Nog niet goed. ${task.hint}`);
     return;
   }
+  if (!task.choices) {
+    const solved = field ? task.check(config.settings[task.key]) : Math.abs(Number(value) - task.answer) <= task.tolerance;
+    if (!solved) {
+      round.missed = true;
+      const denkfout = !field && (task.fouten ?? []).find(([w]) => Math.abs(Number(value) - w) <= Math.max(task.tolerance, Math.abs(w) * 0.02));
+      feedback(round, 'bad', 'Nog niet goed. ' + (denkfout ? denkfout[1] : task.hint));
+      return;
+    }
+  }
+  if (task.after) config.settings = { ...task.after };
   round.solved = true;
   if (!round.missed) round.correct++;
   if (!round.missed && !round.hinted) round.independent++;

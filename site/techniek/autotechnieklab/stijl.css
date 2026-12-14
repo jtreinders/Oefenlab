@@ -50,11 +50,18 @@ input[type="range"] { min-width: 0; min-height: 44px; margin: 0; }
 .oefenvraag .keuzes button.correct { border-color: var(--good); }
 .oefenvraag .keuzes button.incorrect { border-color: var(--bad); }
 .oefenvraag .acties { margin-top: 10px; }
-#indeling.oefenen { display: block; max-width: 48rem; }
+/* Oefenen op het model: het beeld van de vraag staat naast (telefoon: boven) de vraag. */
+.oef-niveaukeuze { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-bottom: 12px; padding: 10px 12px; }
+.oef-niveaukeuze select { width: auto; flex: 1 1 12rem; }
+.waarden div.oef-dek { background: repeating-linear-gradient(135deg, #eef2f6 0 8px, #e2e8f0 8px 16px); }
+.waarden div.oef-markeer { outline: 3px solid var(--vak); outline-offset: 1px; background: var(--vak-soft); }
+.oef-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 #modelgrenzen dt { font-weight: 700; }
 #modelgrenzen dd { margin: 0 0 8px; }
 @media (max-width: 880px) {
   .stage { height: auto; }
+  #indeling.oefenen { display: flex; flex-direction: column; }
+  #indeling.oefenen #viewer { order: -1; }
   .viewer-card { margin-bottom: 0; }
   .grafieken { grid-template-columns: minmax(0, 1fr); }
 }

@@ -217,9 +217,113 @@ export function calculate(id, settings, motion) {
 export const START_TARGET = { tower: 7, mobile: 2, hoist: 0.8, winch: 1, lift: 2 };
 export const START_HEIGHT = { tower: 1, mobile: 0.5, hoist: 0, winch: 0, lift: 0 };
 
+// Volgorde van een ronde (#1423): eerst instellen, dan voorspellen, dan pas rekenen.
+// T = een opdracht uit basisTaak (0, 1 of 2), V = een voorspelvraag uit voorspelTaak.
+const VOLGORDE = {
+  tower: ['T1', 'V0', 'T0', 'T2', 'V1', 'T0'],
+  mobile: ['T1', 'V0', 'T0', 'T2', 'V1', 'T0'],
+  hoist: ['T2', 'V0', 'T1', 'V1', 'T0', 'T1'],
+  winch: ['T2', 'V0', 'T0', 'V1', 'T1', 'T0'],
+  lift: ['T1', 'V0', 'T0', 'V1', 'T2', 'T0'],
+};
+
 export function makeTask(id, index, variation) {
-  const type = index % 3;
+  const soort = VOLGORDE[id][index % 6];
   const v = (index + variation) % 4;
+  return soort[0] === 'V' ? voorspelTaak(id, Number(soort[1]), v) : basisTaak(id, Number(soort[1]), v);
+}
+
+// Voorspelvraag: de leerling kiest wat er gebeurt; daarna laat het model de nieuwe opstelling zien (after).
+function voorspelTaak(id, nr, v) {
+  const base = labs[id].initial;
+  // De plaats van het goede antwoord wisselt per variant en per vraag.
+  const draai = (lijst, n) => lijst.map((_, i) => lijst[(i + n) % lijst.length]);
+  const keuze = (text, settings, after, answer, wrong, hint, reason) =>
+    ({ text, settings, after, answer, choices: draai([answer, ...wrong.map(([t]) => t)], v + nr * 2 + Math.floor(Math.random() * 3)), wrongs: Object.fromEntries(wrong), hint, reason });
+  const richting = (a, b) => Math.abs(b - a) < 1e-9 ? 'Blijft gelijk' : b > a ? 'Wordt groter' : 'Wordt kleiner';
+  const drie = (a, b, fout) => {
+    const goed = richting(a, b);
+    return [goed, ['Wordt groter', 'Wordt kleiner', 'Blijft gelijk'].filter(k => k !== goed).map(k => [k, fout(k)])];
+  };
+  if (id === 'tower' && nr === 0) {
+    const reach = [20, 22, 24, 26][v];
+    const c = { ...base, mass: [3, 3.5, 4, 4.5][v], reach, ballast: [2, 2, 3, 3][v] };
+    const stable = crane(id, c).stable;
+    return keuze(`De loopkat staat op ${reach} m met ${number(c.mass)} t aan de haak. Valt de kraan om?`, c, c,
+      stable ? 'Nee, hij blijft staan' : 'Ja, hij kantelt over de rechter steun',
+      [[stable ? 'Ja, hij kantelt over de rechter steun' : 'Nee, hij blijft staan', stable
+        ? 'Het contragewicht en het eigen gewicht houden het zwaartepunt nog tussen de steunen.'
+        : 'Het zwaartepunt Z ligt rechts van de rechter steun. Dan kantelt de kraan om die steun.'],
+      ['Ja, hij kantelt over de linker steun', 'De last hangt rechts. Een kraan kantelt naar de kant van de last, om de rechter steun.']],
+      'Kijk waar het zwaartepunt komt: tussen de steunen of erbuiten?',
+      stable ? 'Het zwaartepunt Z blijft tussen de steunen. De kraan blijft staan.' : 'Het zwaartepunt Z ligt buiten het steunvlak. De kraan kantelt om de rechter steun.');
+  }
+  if (id === 'tower') {
+    const c = { ...base, mass: 2 + v / 2, reach: 10 + 2 * v };
+    const verder = { ...c, reach: c.reach + 6 };
+    const [goed, fout] = drie(crane(id, c).payloadMoment, crane(id, verder).payloadMoment,
+      k => k === 'Blijft gelijk' ? 'De massa blijft gelijk, maar de arm wordt langer. Moment = kracht × arm.' : 'Een langere arm geeft juist een groter moment.');
+    return keuze(`Je schuift de loopkat ${6} m verder naar buiten. Wat doet het lastmoment?`, c, verder, goed, fout,
+      'Moment = kracht × arm. Welke van de twee verandert?', 'De arm wordt langer, dus het lastmoment wordt groter. De kraan komt dichter bij kantelen.');
+  }
+  if (id === 'mobile' && nr === 0) {
+    const c = { ...base, length: 16 + 2 * v, angle: [30, 35, 40, 45][v] };
+    const steil = { ...c, angle: c.angle + 20 };
+    const [goed, fout] = drie(crane(id, c).reach, crane(id, steil).reach,
+      k => k === 'Wordt groter' ? 'Een steilere giek wijst meer omhoog. De last komt dan dichter bij de kraan.' : 'Als de hoek verandert, verandert ook hoe ver de punt naar buiten steekt.');
+    return keuze(`Je zet de giek ${20}° steiler. De lengte blijft gelijk. Wat doet het horizontale bereik?`, c, steil, goed, fout,
+      'Stel je een ladder voor die steeds rechter tegen een muur staat.', 'Een steilere giek heeft een kleiner horizontaal bereik. Het lastmoment wordt ook kleiner.');
+  }
+  if (id === 'mobile') {
+    const c = { ...base, length: 24, angle: 30, mass: [3.4, 3.8, 4.2, 4.6][v], span: 3.2 };
+    const stable = crane(id, c).stable;
+    return keuze(`De stempels staan maar ${number(c.span)} m uit elkaar. Er hangt ${number(c.mass)} t aan de haak. Blijft de kraan staan?`, c, c,
+      stable ? 'Ja, hij blijft staan' : 'Nee, hij kantelt',
+      [[stable ? 'Nee, hij kantelt' : 'Ja, hij blijft staan', stable ? 'Het zwaartepunt ligt nog net tussen de stempels.' : 'Het zwaartepunt komt buiten de stempels. Dan kantelt de kraan.']],
+      'Hoe verder de stempels uit elkaar staan, hoe stabieler. Waar ligt het zwaartepunt?',
+      stable ? 'Het zwaartepunt ligt binnen de stempels.' : 'Het zwaartepunt ligt buiten de stempels: de kraan kantelt. Zet de stempels verder uit.');
+  }
+  if (id === 'hoist') {
+    const c = { ...base, mass: 80 + 20 * v, parts: 2, efficiency: 0.8 };
+    const meer = { ...c, parts: 4 };
+    if (nr === 0) {
+      const [goed, fout] = drie(hoist(c).pull, hoist(meer).pull, k => k === 'Wordt groter' ? 'Meer dragende delen verdelen het gewicht. Elk deel draagt minder.' : 'Het gewicht wordt over meer kabeldelen verdeeld. Dat scheelt kracht.');
+      return keuze('Je gaat van 2 naar 4 dragende kabeldelen. Wat doet de trekkracht?', c, meer, goed, fout,
+        'Hoeveel kabeldelen dragen samen de last?', 'Met 4 delen draagt elk deel een kwart van het gewicht. De trekkracht halveert ongeveer.');
+    }
+    const h = 0.6;
+    const [goed, fout] = drie(hoist({ ...c, height: h }).rope, hoist({ ...meer, height: h }).rope, k => k === 'Wordt kleiner' ? 'Minder kracht betaal je met meer kabel. Elk deel wordt korter.' : 'Elk dragend deel moet even veel korter worden als de hijshoogte.');
+    return keuze(`Je gaat van 2 naar 4 dragende delen en hijst ${number(h)} m. Wat doet de lengte kabel die je trekt?`, c, meer, goed, fout,
+      'Elk dragend kabeldeel wordt één hijshoogte korter.', 'Met 4 delen trek je 4 × de hijshoogte aan kabel. Minder kracht, meer weg: de arbeid blijft gelijk.');
+  }
+  if (id === 'winch') {
+    const c = { ...base, mass: 100 + v * 20, layer: 1, ratio: 12, radius: 0.12 };
+    if (nr === 0) {
+      const vol = { ...c, layer: 4 };
+      const [goed, fout] = drie(winch(c).drumTorque, winch(vol).drumTorque, k => k === 'Wordt kleiner' ? 'Een dikkere trommel is een langere arm. Dat geeft meer koppel.' : 'De straal van de trommel groeit met elke laag. Koppel = kracht × straal.');
+      return keuze('De kabel wikkelt zich in vier lagen op de trommel. Wat doet het koppel op de trommel bij dezelfde last?', c, vol, goed, fout,
+        'Koppel = kracht × straal. Wat doet een extra laag kabel met de straal?', 'Elke laag maakt de straal 2 cm groter. Bij dezelfde kracht wordt het koppel groter.');
+    }
+    const snel = { ...c, ratio: 20 };
+    const [goed, fout] = drie(winch(c).speed, winch(snel).speed, k => k === 'Wordt groter' ? 'Een grotere overbrenging laat de trommel juist langzamer draaien.' : 'Bij een andere overbrenging draait de trommel anders snel.');
+    return keuze('Je verandert de overbrenging van 12 : 1 naar 20 : 1. Wat doet de kabelsnelheid?', c, snel, goed, fout,
+      'Bij 20 : 1 draait de motor 20 keer voor één trommelomwenteling.', 'De trommel draait langzamer, dus de kabel ook. In ruil daarvoor is minder motorkoppel nodig.');
+  }
+  // lift
+  const c = { ...base, drive: 'traction', counter: 1000, mass: 200 + 25 * v };
+  if (nr === 0) {
+    const meer = { ...c, counter: 800 + c.mass };
+    const [goed, fout] = drie(Math.abs(lift(c, 0, 2, 999).potential), Math.abs(lift(meer, 0, 2, 999).potential),
+      k => k === 'Wordt groter' ? 'Het tegengewicht gaat omlaag als de kooi omhoog gaat. Dat helpt juist.' : 'Kooi en tegengewicht wisselen hoogte. Hoe dichter hun massa\'s bij elkaar, hoe minder verschil.');
+    return keuze(`De kooi weegt 800 kg plus ${c.mass} kg lading. Je maakt het tegengewicht ${800 + c.mass} kg. Wat doet de energie die de motor bij stijgen moet leveren?`, c, meer, goed, fout,
+      'Wat de kooi aan hoogte wint, verliest het tegengewicht.', 'Als kooi en tegengewicht even zwaar zijn, verandert de zwaarte-energie bijna niet. De motor hoeft dan weinig te tillen.');
+  }
+  const [goed, fout] = drie(lift(c, 0, 1, 999).duration, lift(c, 0, 3, 999).duration, k => k === 'Blijft gelijk' ? 'Een langere rit duurt langer, ook al is de topsnelheid gelijk.' : 'Een langere afstand kost meer tijd.');
+  return { ...keuze('De lift gaat niet naar de 1e maar naar de 3e verdieping. Wat doet de ritduur?', c, c, goed, fout,
+    'De lift versnelt en remt even lang. Wat verandert er dan?', 'Het stuk op topsnelheid wordt langer. De ritduur wordt groter.'), target: 3 };
+}
+
+function basisTaak(id, type, v) {
   const base = labs[id].initial;
   let c;
   let r;
@@ -312,5 +416,69 @@ export function makeTask(id, index, variation) {
     ][type]();
     task.target = floor;
   }
-  return { ...task, settings: c };
+  const hulp = rekenhulp(id, type, c, r, v);
+  // Een denkfout die toevallig hetzelfde getal geeft (sin 45° = cos 45°), valt weg.
+  if (hulp.fouten) hulp.fouten = hulp.fouten.filter(([w]) => Math.abs(w - task.answer) > 2 * task.tolerance);
+  return { ...task, ...hulp, settings: c };
+}
+
+// Bij Met hulp: tussenstappen vóór een rekenopdracht. Bij een fout: gerichte feedback op veelgemaakte denkfouten.
+// tussen = [{text, answer, unit, tolerance}]; fouten = [[waarde, uitleg]].
+function rekenhulp(id, type, c, r, v) {
+  const tol = (x, d) => Math.max(Math.abs(x) * 0.005, 0.5 * 10 ** -d + 1e-9);
+  if (id === 'tower' && type === 0) {
+    const F = c.mass * 9.81;
+    return {
+      tussen: [{ text: `Stap 1. Hoe groot is het gewicht van de last in kN? (${number(c.mass)} t, 1 t geeft 9,81 kN)`, answer: F, unit: 'kN', tolerance: tol(F, 1) + 0.05 }],
+      fouten: [[c.mass * c.reach, 'Je vermenigvuldigt de massa met de arm. Reken eerst de massa om naar gewicht: × 9,81.'],
+        [F, 'Dit is alleen het gewicht. Vermenigvuldig nog met de arm (het bereik).'],
+        [c.mass * 1000 * 9.81 * c.reach, 'Je rekent in N·m. Het antwoord moet in kN·m: deel door 1000.']],
+    };
+  }
+  if (id === 'mobile' && type === 0) {
+    const cos = Math.cos(c.angle * Math.PI / 180);
+    return {
+      tussen: [{ text: `Stap 1. Hoe groot is cos(${c.angle}°)? Rond af op twee decimalen.`, answer: cos, unit: '', tolerance: 0.006 }],
+      fouten: [[c.length * Math.sin(c.angle * Math.PI / 180), 'Je gebruikt de sinus. Die geeft de hoogte. Voor het horizontale bereik gebruik je de cosinus.'],
+        [c.length * Math.cos(c.angle), 'Je rekenmachine staat op radialen. Zet hem op graden (DEG).']],
+    };
+  }
+  if (id === 'hoist' && type === 1) {
+    const W = c.mass * 9.81;
+    return {
+      tussen: [{ text: `Stap 1. Hoe groot is het gewicht van ${c.mass} kg in N?`, answer: W, unit: 'N', tolerance: 0.6 },
+        { text: `Stap 2. Hoeveel N draagt één kabeldeel zonder verlies? (${c.parts} dragende delen)`, answer: W / c.parts, unit: 'N', tolerance: 0.6 }],
+      fouten: [[W / c.parts, 'Dit is de kracht zonder verlies. Deel nog door het rendement: dan wordt de kracht groter.'],
+        [W / c.parts * c.efficiency, 'Je vermenigvuldigt met het rendement. Door verlies moet je juist harder trekken: deel door het rendement.'],
+        [W, 'Dit is het hele gewicht. Deel door het aantal dragende delen.']],
+    };
+  }
+  if (id === 'hoist' && type === 0) {
+    return { fouten: [[r.rope / c.parts, 'Dit is de hijshoogte. Elk dragend deel wordt zo veel korter: vermenigvuldig met het aantal delen.']] };
+  }
+  if (id === 'winch' && type === 0) {
+    return {
+      tussen: [{ text: `Stap 1. Hoe groot is de straal tot het midden van laag ${c.layer} in m? (eerste laag ${number(c.radius)} m, elke laag +0,02 m)`, answer: r.effective, unit: 'm', tolerance: 0.0006 },
+        { text: `Stap 2. Hoe groot is de kabelkracht (het gewicht van ${c.mass} kg) in N?`, answer: r.weight, unit: 'N', tolerance: 0.6 }],
+      fouten: [[r.weight * c.radius, 'Je rekent met de straal van de eerste laag. Tel 0,02 m per extra laag op.'],
+        [c.mass * r.effective, 'Je vermenigvuldigt de massa. Reken eerst om naar gewicht: × 9,81.']],
+    };
+  }
+  if (id === 'winch' && type === 1) {
+    return {
+      tussen: [{ text: 'Stap 1. Lees het koppel op de trommel af of reken het uit (gewicht × straal) in N·m.', answer: r.drumTorque, unit: 'N·m', tolerance: tol(r.drumTorque, 1) + 0.05 }],
+      fouten: [[r.drumTorque / c.ratio, 'Je vergeet het rendement. Deel door verhouding × rendement.'],
+        [r.drumTorque * c.ratio, 'De overbrenging vergroot het koppel naar de trommel toe. Het motorkoppel is dus kleiner: deel.']],
+    };
+  }
+  if (id === 'lift' && type === 0) {
+    return {
+      tussen: [{ text: 'Stap 1. Hoeveel kg is de beladen kooi zwaarder dan het tegengewicht?', answer: r.deltaMass, unit: 'kg', tolerance: 0.5 }],
+      fouten: [[r.potential, 'Je antwoord is in J. Deel door 1000 voor kJ.'], [r.moving * 9.81 * r.distance / 1000, 'Je vergeet het tegengewicht. Dat gaat omlaag terwijl de kooi stijgt.']],
+    };
+  }
+  if (id === 'lift' && type === 2) {
+    return { tussen: [{ text: 'Stap 1. Hoe lang duurt het optrekken tot topsnelheid in s? (topsnelheid ÷ 0,8 m/s²)', answer: r.peak / 0.8, unit: 's', tolerance: 0.06 }] };
+  }
+  return {};
 }
