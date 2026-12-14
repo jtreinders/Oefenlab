@@ -2352,7 +2352,7 @@ window.ONDERDELEN = [
   },
   {
     vak: "hoger-onderwijs", onderwerp: "organische-chemie",
-    titel: "Reactiemechanismen",
+    titel: "Substitutie en eliminatie (SN1, SN2, E1, E2)",
     schooltype: "hoger", bouw: "geen", kwaliteitsstatus: "ontwikkeling",
     soort: "Lab",
     tekst: "SN1, SN2, E1 of E2? Voorspel wat er gebeurt en bekijk het mechanisme stap voor stap.", zoektekst: "SN1, SN2, E1 of E2? Kies een alkylhalogenide en een reagens, voorspel wat er gebeurt en bekijk het mechanisme stap voor stap. Voor het eerste jaar hbo/wo.",
@@ -2388,7 +2388,7 @@ window.ONDERDELEN = [
   },
   {
     vak: "hoger-onderwijs", onderwerp: "atoombouw",
-    titel: "Orbitalen",
+    titel: "Orbitalen en elektronenconfiguratie",
     schooltype: "hoger", bouw: "geen", kwaliteitsstatus: "ontwikkeling",
     soort: "Lab",
     tekst: "Bouw atomen op, elektron voor elektron, en draai de orbitalen in 3D.", zoektekst: "Bouw atomen en ionen op, elektron voor elektron, en draai de orbitalen in 3D. Oefen met kwantumgetallen, de vulvolgorde, de regel van Hund en de edelgasnotatie. Voor het eerste jaar hbo/wo.",

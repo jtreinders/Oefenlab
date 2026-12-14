@@ -302,7 +302,7 @@ function klapOm(klaar){ // stoel omklappen (schematische overgang)
    TABBLADEN
    ============================================================ */
 let TAB='vrij';
-document.querySelectorAll('nav.tabs button').forEach(b=>b.onclick=()=>{const was=TAB;TAB=b.dataset.tab;if(was===TAB)return;stopAnim();clearTimeout(speel);
+document.querySelectorAll('nav.tabs button').forEach(b=>b.onclick=()=>{const was=TAB;TAB=b.dataset.tab;if(was===TAB)return;stopAnim();clearTimeout(speel);speel=null;
   if(was==='vrij')vrijS={...S};
   document.querySelectorAll('nav.tabs button').forEach(x=>x.setAttribute('aria-selected',String(x===b)));
   if(TAB==='uitleg'){zetStap(W,WV);return;}
@@ -377,8 +377,8 @@ const WALK=[
  {t:'Twee groepen: cis en trans',b:{modus:'ring',ring:'trans12',axKleur:true,s:1},p:()=>'Bij twee groepen tel je alle spanning op, voor allebei de stoelen. <b>trans-1,2-dimethylcyclohexaan</b>: in de ene stoel staan beide CH₃ axiaal (4 × 3,8 = 15,2 kJ/mol), in de andere beide equatoriaal, met alleen een gauche-interactie tussen de CH₃-groepen (3,8). Verschil 11,4 kJ/mol: bijna alles is diequatoriaal. Bij <b>cis</b>-1,2 staat in beide stoelen één groep axiaal: ze zijn even stabiel.'},
 ];
 let W=0,WV=0,speel=null,vrijS=null;
-function zetStap(i){
-  stopAnim();clearTimeout(speel);W=i;const b=WALK[W].b;
+function zetStap(i,auto=false){
+  stopAnim();if(!auto){clearTimeout(speel);speel=null;}W=i;const b=WALK[W].b;
   Object.assign(S,{modus:b.modus,weergave:b.weergave||'3d',axKleur:!!b.axKleur,s:b.s||1,t:0});
   if(b.keten){S.keten=b.keten;S.phi=b.phi;}if(b.ring)S.ring=b.ring;
   renderUitleg();teken('begin');if(b.klap)setTimeout(()=>{if(TAB==='uitleg'&&W===i)klapOm(()=>renderUitleg());},STIL?0:500);
@@ -388,7 +388,7 @@ function renderUitleg(){
   $('#left').innerHTML=`<section class="card walk"><div class="kop"><h2>Stap voor stap</h2></div>
     <div class="wprog">Stap ${W+1} van ${WALK.length}<span class="wdots">${WALK.map((x,i)=>`<button type="button" aria-label="Stap ${i+1}: ${esc(x.t)}" class="${i<W?'done':''} ${i===W?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
     <div class="wstep" aria-live="polite"><h3>${W+1}. ${esc(w.t)}</h3><p>${w.p()}</p>${b.grafiek?grafiek(K.keten(S.keten),S.phi):''}${b.modus==='ring'&&K.ring(S.ring).sub.length?ringTabel():''}</div>
-    <div class="actions"><button type="button" class="btn sec" id="wvor" ${W===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W===WALK.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">▶ Speel alles af</button>
+    <div class="actions"><button type="button" class="btn sec" id="wvor" ${W===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W===WALK.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel" aria-pressed="${!!speel}">${speel?'⏸ Pauzeren':'▶ Speel alles af'}</button>
     ${b.modus==='ring'&&b.ring!=='cyclohexaan'?'<button type="button" class="btn sec" id="wklap">Klap om</button>':''}</div></section>
   <section class="card naslag"><h2>Tabel 3.5 · kosten per interactie</h2><div class="tabelvak"><table><tbody>
     <tr><td>H ↔ H verduisterd</td><td>4,0 kJ/mol</td><td>torsiespanning</td></tr><tr><td>H ↔ CH₃ verduisterd</td><td>6,0 kJ/mol</td><td>vooral torsiespanning</td></tr>
@@ -398,7 +398,10 @@ function renderUitleg(){
   $('#wvor').onclick=()=>zetStap(W-1);$('#wvol').onclick=()=>zetStap(W+1);
   $('#left').querySelectorAll('[data-w]').forEach(x=>x.onclick=()=>zetStap(+x.dataset.w));
   $('#wklap')?.addEventListener('click',()=>klapOm(()=>renderUitleg()));
-  $('#wspeel').onclick=()=>{zetStap(0);const door=()=>{if(W<WALK.length-1)speel=setTimeout(()=>{zetStap(W+1);door();},9000);};door();};
+  /* Speel alles af is een schakelaar: nog eens klikken pauzeert (WCAG 2.2.2). */
+  $('#wspeel').onclick=()=>{if(speel){clearTimeout(speel);speel=null;renderUitleg();$('#wspeel').focus();return;}
+    const door=()=>{if(W<WALK.length-1){speel=setTimeout(()=>{zetStap(W+1,true);door();},9000);}else speel=null;renderUitleg();};
+    zetStap(W===WALK.length-1?0:W,true);door();$('#wspeel').focus();};
 }
 document.addEventListener('keydown',e=>{if(TAB!=='uitleg'||e.target.closest('input,select,textarea,[role=tab]'))return;
   if(e.key==='ArrowRight'&&W<WALK.length-1)zetStap(W+1);if(e.key==='ArrowLeft'&&W>0)zetStap(W-1);});

@@ -225,7 +225,7 @@ window.LEREN_LABS = [
     banken: [{ bank: 'lassen', ld: ['methode', 'onderdelen', 'vermogen', 'inbreng', 'punt', 'veilig', 'fouten'] }] },
 
   /* ---------- hoger onderwijs ---------- */
-  { id: 'orbitallab', titel: 'Orbitalen', vak: 'hoger-onderwijs', bestand: '../hoger-onderwijs/orbitallab/index.html', oefen: 'tab',
+  { id: 'orbitallab', titel: 'Orbitalen en elektronenconfiguratie', vak: 'hoger-onderwijs', bestand: '../hoger-onderwijs/orbitallab/index.html', oefen: 'tab',
     banken: [{ bank: 'atoombouw', ld: ['kwantumgetallen', 'vormen', 'vulvolgorde', 'configuratie', 'edelgas', 'hund', 'ionen'] }] },
 
   { id: 'stereolab', titel: 'Stereochemie', vak: 'hoger-onderwijs', bestand: '../hoger-onderwijs/stereolab/index.html', oefen: 'tab',
@@ -233,7 +233,7 @@ window.LEREN_LABS = [
 
   { id: 'conformaties', titel: 'Conformaties', vak: 'hoger-onderwijs', bestand: '../hoger-onderwijs/conformaties/', oefen: 'hash',
     banken: [{ bank: 'conformaties', ld: ['newman', 'spanning', 'stoel', 'eengroep', 'cistrans'] }] },
-  { id: 'reactiemechanismen', titel: 'Reactiemechanismen', vak: 'hoger-onderwijs', bestand: '../hoger-onderwijs/reactiemechanismen/', oefen: 'hash',
+  { id: 'reactiemechanismen', titel: 'Substitutie en eliminatie (SN1, SN2, E1, E2)', vak: 'hoger-onderwijs', bestand: '../hoger-onderwijs/reactiemechanismen/', oefen: 'hash',
     banken: [{ bank: 'reactiemechanismen', ld: ['substraat', 'reagens', 'mechanisme', 'snelheid', 'product'] }] },
   { id: 'spectroscopie', titel: 'Spectroscopie', vak: 'hoger-onderwijs', bestand: '../hoger-onderwijs/spectroscopie/', oefen: 'hash',
     banken: [{ bank: 'spectroscopie', ld: ['tellen', 'integratie', 'splitsing', 'ligging', 'ir', 'structuur'] }] },
