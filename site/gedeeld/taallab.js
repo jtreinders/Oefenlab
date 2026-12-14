@@ -70,7 +70,7 @@ function maakItem(stap, ruw, nr) {
     else if (deel.includes('___')) { const g = deel.match(/^(.*?)___(.*?)([.,!?]*)$/); woorden.push({ w: '___', voor: g[1], achter: g[2], na: g[3], gat: true, gi: gaten++ }); }
     else { const n = deel.match(/^(.*?)([.,!?]*)$/); woorden.push({ w: n[1], na: n[2] }); }
   }
-  return { id: `${stap.id}:${nr}`, woorden, doel, gaten, antwoord: antwoord ? antwoord.split('/').map(a => a.split('+')) : [], regel, vraag, opties: opties ? opties.split(',') : stap.opties };
+  return { id: `${stap.id}:${nr}`, woorden, doel, gaten, antwoord: antwoord ? antwoord.split('/').map(a => a.split('+')) : [], regel, vraag, opties: opties ? opties.split(',') : stap.opties, eigenOpties: !!opties };
 }
 const maakStappen = (lab, extra, id) => lab.stappen.map((s, i) => {
   const st = { ...s, nr: i + 1, labId: id, titel: lab.titel, regels: lab.regels };
@@ -119,6 +119,9 @@ function gemengdeZinnen(vormen, aantal, adaptief) {
 }
 function nieuweVraag(r) {
   r.q = { item: r.items[r.i], keuze: [], tekst: '', poging: 0, hint: r.lijst && r.modus === 'oefen' && r.hulp === 0 ? 1 : 0, goed: null, fout: false, fb: null, volg: [] };
+  // Keuzes die per zin in het bestand staan, worden elke keer gehusseld: anders staat het goede antwoord steeds op dezelfde plek.
+  // Vaste keuzes per stap (zoals vergelijking / metafoor / personificatie) houden hun volgorde.
+  if (r.q.item.eigenOpties && r.q.item.opties) r.q.opties = schud([...r.q.item.opties]);
   const st = r.q.item.stukken;
   if (st) { let p; do { p = schud(st.map((_, i) => i)); } while (st.length > 1 && p.every((v, i) => v === i)); r.q.pool = p; }
 }
@@ -198,7 +201,7 @@ function renderVraag(r) {
   const h = hints(item, stap), toonHint = q.hint ? `<div class="fb hint"><b>Hint.</b> ${h.slice(0, q.hint).join(' ')}</div>` : '';
   const laatste = oef && r.i === r.items.length - 1;
   let invoer = '';
-  if (stap.vorm === 'kies') invoer = `<div class="opts" role="group" aria-label="Kies">${item.opties.map(o => `<button type="button" class="opt ${klaar && isGoed(item, o) ? 'ok' : ''} ${q.gekozen === o && !isGoed(item, o) ? 'no' : ''}" data-opt="${esc(o)}" lang="${taal}" ${klaar || (q.fouteOpties || []).includes(o) ? 'disabled' : ''}>${esc(o.replace('+', ' … '))}</button>`).join('')}</div>`;
+  if (stap.vorm === 'kies') invoer = `<div class="opts" role="group" aria-label="Kies">${(q.opties || item.opties).map(o => `<button type="button" class="opt ${klaar && isGoed(item, o) ? 'ok' : ''} ${q.gekozen === o && !isGoed(item, o) ? 'no' : ''}" data-opt="${esc(o)}" lang="${taal}" ${klaar || (q.fouteOpties || []).includes(o) ? 'disabled' : ''}>${esc(o.replace('+', ' … '))}</button>`).join('')}</div>`;
   if (stap.vorm === 'vul') invoer = `<form id="q-form" class="inrow" autocomplete="off"><label class="sr-only" for="q-in">Jouw antwoord</label><input id="q-in" lang="${taal}" autocapitalize="off" autocorrect="off" spellcheck="false" value="${esc(q.tekst)}" ${klaar ? 'disabled' : ''}>${klaar ? '' : '<button class="btn" id="q-check">Controleer</button>'}</form>${item.gaten > 1 && !klaar ? '<p class="small">Typ de twee woorden achter elkaar, met een spatie ertussen.</p>' : ''}${TEKENS.length && !klaar ? `<div class="tekens" role="group" aria-label="Bijzondere tekens">${TEKENS.map(c => `<button type="button" class="teken" data-teken="${c}" lang="${taal}" aria-label="Teken ${c}">${c}</button>`).join('')}</div>` : ''}`;
   if (stap.vorm === 'orden') invoer = klaar ? '' : `<div class="opts blokjes" role="group" aria-label="Woorden om te plaatsen">${q.pool.filter(i => !q.volg.includes(i)).map(i => `<button type="button" class="opt" data-stuk="${i}" lang="${taal}">${esc(item.stukken[i])}</button>`).join('') || '<span class="small">Alle woorden staan in de zin. Klik in de zin op een woord om het terug te zetten.</span>'}</div>`;
   if (stap.vorm === 'klik') invoer = `<p class="keuzeregel">Jouw keuze: <b lang="${taal}">${esc(q.keuze.map(i => item.woorden[i].w).join(', ')) || '–'}</b></p>`;
