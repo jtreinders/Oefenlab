@@ -82,7 +82,8 @@ HEAD='''<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{title}</title>
+<title>{title} | Oefenlab</title>
+<meta name="description" content="{desc}">
 <link rel="stylesheet" href="../../gedeeld/oefenlab.css">
 <style>
 {css}</style>
@@ -90,8 +91,10 @@ HEAD='''<!DOCTYPE html>
 </head>
 <body data-vak="wiskunde">
 '''
+# Korte omschrijving per les voor zoekmachines (meta description).
+BESCHRIJVING={'namen.html': 'Leer de namen van vlakke figuren: driehoeken, vierhoeken en andere veelhoeken. Herken ze aan hun zijden en hoeken.', 'driehoeken-tekenen.html': 'Teken driehoeken uit gegeven zijden en hoeken, stap voor stap met hulp.', 'vlieger-trapezium.html': 'Herken een vlieger en een trapezium aan hun zijden en hoeken, en reken hoeken uit.', 'hoeken-vierhoek.html': 'Reken ontbrekende hoeken uit in vierhoeken. De hoeken van een vierhoek zijn samen 360°.', 'parallellogram-ruit.html': 'Herken een parallellogram en een ruit aan hun zijden en hoeken, en reken hoeken uit.', 'hoeken-driehoek.html': 'Reken ontbrekende hoeken uit in een driehoek. De hoeken van een driehoek zijn samen 180°.', 'door-elkaar.html': 'Alle opgaven over vlakke figuren door elkaar: herken de figuur, noem de naam en reken hoeken uit.'}
 def page(p):
-    return HEAD.format(title='Vlakke figuren · '+p['t'],css=css)+f'''<main class="wrap">
+    return HEAD.format(title='Vlakke figuren · '+p['t'],desc=BESCHRIJVING[p['f']],css=css)+f'''<main class="wrap">
   <nav class="top" aria-label="Navigatie"><a href="index.html#oefen">← Vlakke figuren: overzicht</a><span class="nr" id="lesnr"></span></nav>
   <header><h1>{p['t']}</h1><oefenlab-visie></oefenlab-visie><p>{p['lead']}</p><p><a class="navbtn" href="../../leren/index.html?lab=vlakke-figuren">Zo leer je dit</a></p></header>
   <nav class="views" id="views" aria-label="Delen van dit onderdeel">

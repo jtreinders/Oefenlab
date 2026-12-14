@@ -22,7 +22,7 @@ if(isVoorbeeld){
  get('landgoed-demo').textContent='Dit is een ontwerpvoorbeeld. Je eigen huis, aankopen en munten blijven ongewijzigd.';
  get('landgoed-voorbeeld').href='landgoed.html';
  get('landgoed-voorbeeld').textContent='← Naar mijn landgoed';
- document.title='Voorbeeldlandgoed · Rekenhuis';
+ document.title='Voorbeeldlandgoed · Rekenhuis | Oefenlab';
 }
 function choices(el,rows,selected){
  el.replaceChildren(...rows.map(p=>{const o=document.createElement('option');o.value=p.id;o.textContent=p.name;return o;}));

@@ -12,8 +12,12 @@ Regels:
 - Doorverwijzingen, pagina's met noindex, ontwerp/ en natuurkunde/straling/
   worden overgeslagen.
 - Bij de Reflections-paren (Nederlands/Engels) komen hreflang-links.
+- Elke pagina die geïndexeerd mag worden heeft een <title> met "Oefenlab" erin
+  (patroon: "Onderwerp – wat je oefent | Oefenlab") en een meta description van
+  hoogstens 160 tekens. Titels zijn uniek. Dit wordt alleen gemeld, niet hersteld.
 Alleen standaard-Python en node (voor onderdelen.js).
 """
+import html
 import json
 import re
 import subprocess
@@ -107,6 +111,37 @@ def voeg_in(tekst, tags):
     return tekst.replace('</head>', blok + '</head>', 1)
 
 
+MAX_BESCHRIJVING = 160
+
+
+def titel_problemen():
+    """Titel en description van alle indexeerbare pagina's (alleen melden)."""
+    problemen, titels = [], {}
+    for pad in sorted(SITE.rglob('*.html')):
+        rel = pad.relative_to(SITE).as_posix()
+        if not mag_in_index(rel):
+            continue
+        tekst = pad.read_text(encoding='utf-8', errors='replace')
+        kop = tekst[:tekst.lower().find('</head>')] if '</head>' in tekst.lower() else tekst[:6000]
+        t = re.search(r'<title>(.*?)</title>', kop, re.S)
+        titel = html.unescape(t.group(1)).strip() if t else ''
+        if not titel:
+            problemen.append(f'{rel} mist een <title>')
+        elif 'oefenlab' not in titel.lower():
+            problemen.append(f'{rel}: titel "{titel}" mist "| Oefenlab" (patroon: "Onderwerp – wat je oefent | Oefenlab")')
+        if titel:
+            titels.setdefault(titel, []).append(rel)
+        d = re.search(r'<meta\s+name=["\']description["\']\s+content="([^"]*)"', kop)
+        if not d or not d.group(1).strip():
+            problemen.append(f'{rel} mist <meta name="description" content="Eén zin over wat de leerling hier oefent.">')
+        elif len(html.unescape(d.group(1))) > MAX_BESCHRIJVING:
+            problemen.append(f'{rel}: description is {len(html.unescape(d.group(1)))} tekens; maximaal {MAX_BESCHRIJVING} (zoekmachines kappen af)')
+    for titel, pagina in titels.items():
+        if len(pagina) > 1:
+            problemen.append(f'dezelfde titel "{titel}" op ' + ', '.join(pagina))
+    return problemen
+
+
 def main():
     controle = '--check' in sys.argv
     problemen = []
@@ -124,12 +159,16 @@ def main():
             problemen.append(f'{rel} mist: ' + ', '.join(t.split(' href')[0] + '>' for t in tags))
             if not controle:
                 pad.write_text(voeg_in(tekst, tags), encoding='utf-8')
+    titelfouten = titel_problemen()
+    problemen += titelfouten
     if controle:
         for p in problemen:
             print('FOUT', p)
-        print(f'{len(problemen)} vindbaarheidsprobleem/problemen' if problemen else 'Sitemap en canonicals in orde.')
+        print(f'{len(problemen)} vindbaarheidsprobleem/problemen' if problemen else 'Sitemap, canonicals, titels en descriptions in orde.')
         return 1 if problemen else 0
-    print(f'{len(nieuw)} adressen aan de sitemap toegevoegd, {len(problemen) - len(nieuw)} pagina\'s bijgewerkt.')
+    for p in titelfouten:
+        print('LET OP', p, '(zelf herstellen)')
+    print(f'{len(nieuw)} adressen aan de sitemap toegevoegd, {len(problemen) - len(nieuw) - len(titelfouten)} pagina\'s bijgewerkt.')
     return 0
 
 
