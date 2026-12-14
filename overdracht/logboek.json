@@ -6962,5 +6962,24 @@
     "status": "gepubliceerd",
     "publicatiebewijs": "SFTP-run 49165005411 (dd41d25f96d032b390f94960bdb0473d9aa9d1d1). Live bestandsinhoud op beide hostnamen geverifieerd met commit eb8cc98fca87e2a988423abd00cb0b85c06571e3.",
     "bewijsbestanden": []
+  },
+  {
+    "id": "nederlands-schooltaalwoorden",
+    "publicatiedatum": null,
+    "titel": "Oefen schooltaalwoorden",
+    "omschrijving": "Verklaar, vergelijk of noem? Leer wat een toetsvraag van je vraagt en wat woorden als oorzaak, kenmerk en hypothese betekenen. Die woorden kom je in alle vakken tegen.",
+    "vak": "nederlands",
+    "lab": "nederlands/spelling/schooltaalwoorden.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "site/nederlands/spelling/schooltaalwoorden.js",
+      "site/nederlands/spelling/schooltaalwoorden.html",
+      "site/img/nederlands-schooltaalwoorden.jpg"
+    ]
   }
 ]
