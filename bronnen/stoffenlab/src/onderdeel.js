@@ -99,4 +99,5 @@ document.addEventListener('keydown',e=>{ if(tab!=='uitleg'||/INPUT|SELECT|TEXTAR
 /* rechtstreeks openen vanuit een ander lab of het Toetslab: ?onderdeel=fa&tab=uitleg */
 (()=>{ const U=new URLSearchParams(location.search), o=U.get('onderdeel'), t=U.get('tab');
   if(o&&LEVELS.some(l=>l.id===o)){ const L=LEVELS.find(l=>l.id===o); if(!L.niv.includes(NIV)) NIV=L.niv[0]; CUR=o; saveJ(APPID+'-onderdeel',o); STAP.i=0; }
+  if(o&&!t&&APPCFG.start) tab='oefen';
   if(['oefen','verken','uitleg'].includes(t)){ tab=t; document.querySelectorAll('nav.tabs button').forEach(b=>b.setAttribute('aria-selected',b.id==='tab-'+t)); } })();

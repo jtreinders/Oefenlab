@@ -129,17 +129,22 @@ function labFase(ui){
 let gSt={V:.8,T:293,n:30};
 function labGas(ui){
   const havo=NIV==='havo';
+  // Waarden bij de schuifjes: dezelfde omrekening als in de havo-terugkoppeling (zuiger 1 = 2,0 L; 30 deeltjes = 0,083 mol).
+  const waarden=()=>{ const Vl=gSt.V*2.0, nmol=gSt.n/30*0.083;
+    $('#gVv').textContent=`${nl(Vl,1)} L`;
+    $('#gTv').textContent=havo?`${Math.round(gSt.T)} K (${Math.round(gSt.T-273)} °C)`:`${Math.round(gSt.T-273)} °C`;
+    $('#gnv').textContent=havo?`${nl(nmol,3)} mol`:`${gSt.n} deeltjes`; };
   ui.innerHTML=`<div class="sliders">
-    <label>Volume (zuiger) <input type="range" id="gV" min="0.3" max="1" step="0.01" value="${gSt.V}"></label>
-    <label>Temperatuur <input type="range" id="gT" min="150" max="700" step="1" value="${gSt.T}"></label>
-    <label>Hoeveelheid gas <input type="range" id="gn" min="5" max="70" step="1" value="${gSt.n}"></label></div>
-    <div class="fb good" id="gfb"></div>`;
+    <label>Volume (zuiger): <b id="gVv"></b> <input type="range" id="gV" min="0.3" max="1" step="0.01" value="${gSt.V}"></label>
+    <label>Temperatuur: <b id="gTv"></b> <input type="range" id="gT" min="150" max="700" step="1" value="${gSt.T}"></label>
+    <label>Hoeveelheid gas: <b id="gnv"></b> <input type="range" id="gn" min="5" max="70" step="1" value="${gSt.n}"></label></div>
+    <div class="fb meet" id="gfb" role="status"></div>`;
   let g=null; const p0=30*293/.8;
   showView({html:'<canvas class="gcan"></canvas>',cap:cap('Druk ontstaat doordat de deeltjes tegen de wand botsen.'),after:el=>{ g=new GasBox(el.querySelector('canvas'),gSt); upd(); }});
-  const upd=()=>{ if(g) g.set(gSt); const p=gSt.n*gSt.T/gSt.V, rel=p/p0;
+  const upd=()=>{ if(g) g.set(gSt); waarden(); const p=gSt.n*gSt.T/gSt.V, rel=p/p0;
     const Vl=gSt.V*2.0, nmol=gSt.n/30*0.083, P=nmol*Rgas*gSt.T/(Vl*1e-3);
     $('#gfb').innerHTML=havo?`V = ${nl(Vl,2)} L · T = ${Math.round(gSt.T)} K (${Math.round(gSt.T-273)} °C) · n = ${nl(nmol,3)} mol → <b>p = ${sci(P,3)} Pa</b><br><span class="small">p = n · R · T / V</span>`
-      :`Druk: <b>${rel>1.15?'hoger':rel<.87?'lager':'ongeveer gelijk'}</b> dan aan het begin (×${nl(rel,1)}). Temperatuur: ${Math.round(gSt.T-273)} °C. <span class="small">Warmer → deeltjes sneller → vaker en harder botsen.</span>`; };
+      :`Druk: <b>${rel>1.15?'hoger dan':rel<.87?'lager dan':'ongeveer even groot als'}</b> aan het begin (×${nl(rel,1)}). Temperatuur: ${Math.round(gSt.T-273)} °C. <span class="small">Warmer → deeltjes sneller → vaker en harder botsen.</span>`; };
   for(const [id,k] of [['gV','V'],['gT','T'],['gn','n']]) $('#'+id).oninput=e=>{ gSt[k]=+e.target.value; upd(); };
   upd();
 }
@@ -154,7 +159,7 @@ function labTrek(ui){
     <div class="fb" id="tfb"></div><p class="small" style="margin:0">Lengte zonder kracht: ℓ₀ = 2,0 m. Afgeronde waarden voor E en treksterkte.</p>`;
   const upd=()=>{ const [E,Rm,c]=TMET[tSt.m], A=Math.PI*(tSt.d/2000)**2, F=tSt.mass*G, s=F/A, eps=s/E, dl=eps*tSt.l0, br=s>Rm;
     showView(vSVG(wireSVG({l0:'2,0 m',dl:br?'gebroken!':nl(dl*1000,2)+' mm',m:tSt.mass+' kg',stretch:br?.6:Math.min(.5,eps*800)}).replace(/#c98a4a/g,c),cap(`σ = F / A = ${sci(s,2)} Pa`,`treksterkte ${tSt.m}: ${sci(Rm,2)} Pa`)));
-    fbSet($('#tfb'),br?'bad':'good',br?`<b>De draad breekt!</b> De spanning (${sci(s,2)} Pa) is groter dan de treksterkte (${sci(Rm,2)} Pa).`:`F = ${nl(F,1)} N · A = ${sci(A,2)} m² · σ = ${sci(s,2)} Pa · ε = σ / E = ${sci(eps,2)} · Δℓ = ${nl(dl*1000,3)} mm`);
+    fbSet($('#tfb'),br?'bad':'meet',br?`<b>De draad breekt!</b> De spanning (${sci(s,2)} Pa) is groter dan de treksterkte (${sci(Rm,2)} Pa).`:`F = ${nl(F,1)} N · A = ${sci(A,2)} m² · σ = ${sci(s,2)} Pa · ε = σ / E = ${sci(eps,2)} · Δℓ = ${nl(+(dl*1000).toPrecision(2))} mm`);
     $('#td').textContent=nl(tSt.d,1)+' mm'; $('#tm').textContent=tSt.mass+' kg'; };
   wireSeg('tmet',v=>{ tSt.m=v; upd(); });
   $('#tdi').oninput=e=>{ tSt.d=+e.target.value; upd(); }; $('#tma').oninput=e=>{ tSt.mass=+e.target.value; upd(); };
@@ -256,7 +261,7 @@ function labDeeltjes(ui){
 let cSt={liq:'water',d:2};
 function labCap(ui){
   ui.innerHTML=`<div><div class="small">Vloeistof</div>${segHTML('cliq',[['water','water'],['kwik','kwik']],cSt.liq)}</div>
-   <div class="sliders"><label>Diameter van het buisje: <b id="cd"></b><input type="range" id="cdi" min="0.5" max="5" step="0.1" value="${cSt.d}"></label></div><div class="fb good" id="cfb"></div>`;
+   <div class="sliders"><label>Diameter van het buisje: <b id="cd"></b><input type="range" id="cdi" min="0.5" max="5" step="0.1" value="${cSt.d}"></label></div><div class="fb meet" id="cfb" role="status"></div>`;
   const upd=()=>{ $('#cd').textContent=nl(cSt.d,1)+' mm'; showView(vSVG(capSVG(cSt.d,cSt.liq),cap(cSt.liq==='water'?'Water: veel adhesie met glas → het stijgt.':'Kwik: veel cohesie → het zakt en krijgt een bolle rand.')));
     $('#cfb').innerHTML=cSt.liq==='water'?`Hoe dunner het buisje, hoe hoger het water stijgt. <span class="small">Adhesie trekt het water langs het glas omhoog, cohesie trekt de rest mee.</span>`:`Kwik trekt zich terug van het glas: hoe dunner het buisje, hoe lager. <span class="small">De cohesie is groter dan de adhesie.</span>`; };
   wireSeg('cliq',v=>{ cSt.liq=v; upd(); }); $('#cdi').oninput=e=>{ cSt.d=+e.target.value; upd(); }; upd();
