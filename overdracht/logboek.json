@@ -6964,6 +6964,48 @@
     "bewijsbestanden": []
   },
   {
+    "id": "nederlands-zakelijke-email",
+    "publicatiedatum": null,
+    "titel": "Nieuw lab: Zakelijke e-mail",
+    "omschrijving": "Oefen hoe je een nette e-mail schrijft aan een bedrijf of docent: de goede aanhef en groet, u of jij, de onderdelen in de goede volgorde en formeel of informeel. Voor leerjaar 1, met uitleg, drie stappen en toetsvragen.",
+    "vak": "nederlands",
+    "lab": "nederlands/spelling/zakelijke-email.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1488
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/spelling/zakelijke-email.html",
+      "nederlands/spelling/zakelijke-email.js"
+    ]
+  },
+  {
+    "id": "nederlands-schooltaalwoorden",
+    "publicatiedatum": null,
+    "titel": "Oefen schooltaalwoorden",
+    "omschrijving": "Verklaar, vergelijk of noem? Leer wat een toetsvraag van je vraagt en wat woorden als oorzaak, kenmerk en hypothese betekenen. Die woorden kom je in alle vakken tegen.",
+    "vak": "nederlands",
+    "lab": "nederlands/spelling/schooltaalwoorden.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1489
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/spelling/schooltaalwoorden.html",
+      "nederlands/spelling/schooltaalwoorden.js",
+      "img/nederlands-schooltaalwoorden.jpg",
+      "toetslab/banken/nederlands-stijl.vragen.js"
+    ]
+  },
+  {
     "id": "nederlands-bronnen-en-reclame",
     "publicatiedatum": null,
     "titel": "Bronnen en reclame",

@@ -118,6 +118,7 @@ LABS = [
     ('nederlands', 'samengestelde-zin', 'Zinsbouw', 'Samengestelde zin', 'hoofdzin, bijzin en voegwoord', 'Oefen de samengestelde zin: de bijzin, nevenschikkende en onderschikkende voegwoorden en de persoonsvorm in de bijzin. Leerjaar 2. Met uitleg en drie stappen.'),
     ('nederlands', 'bijvoeglijke-bijzin', 'Zinsbouw', 'Bijvoeglijke bijzin', 'de hond die blaft', 'Oefen de bijvoeglijke bijzin: zoek hem, zoek de kern en zie het verschil met een bijvoeglijke bepaling. Leerjaar 2. Met uitleg en drie stappen.'),
     ('nederlands', 'zinsdeelzinnen', 'Zinsbouw', 'Zinsdeelzinnen', 'ow-zin, lv-zin, mv-zin, bwb-zin', 'Oefen zinsdeelzinnen: zoek de bijzin, vervang hem door een woordgroep en bepaal welk zinsdeel het is. Leerjaar 2, vooral havo. Met uitleg en drie stappen.'),
+    ('nederlands', 'schooltaalwoorden', 'Woorden en stijl', 'Schooltaalwoorden', 'analyseren, verklaren, vergelijken', 'Oefen schooltaalwoorden die in alle vakken voorkomen: opdrachtwoorden zoals verklaar en vergelijk, en begrippen zoals oorzaak en kenmerk. Leerjaar 1. Met uitleg en drie stappen.'),
     ('nederlands', 'woordvorming', 'Woorden en stijl', 'Woordvorming', 'samenstelling en afleiding', 'Oefen woordvorming: morfemen, samenstellingen en afleidingen met voor- en achtervoegsels. Leerjaar 2. Met uitleg en drie stappen.'),
     ('nederlands', 'nieuwe-taal', 'Woorden en stijl', 'Nieuwe taal', 'dialect, jongerentaal, neologismen', 'Oefen taalvarianten (dialect, vaktaal, jongerentaal, straattaal, fantasietaal) en neologismen: samenstelling, afleiding, ontlening of nieuwe betekenis. Leerjaar 2. Met uitleg en drie stappen.'),
     ('nederlands', 'beeldspraak', 'Woorden en stijl', 'Beeldspraak', 'vergelijking, metafoor, personificatie', 'Oefen beeldspraak: herken een vergelijking, metafoor of personificatie, zoek het beeld en zeg wat er bedoeld wordt. Leerjaar 2. Met uitleg en drie stappen.'),
@@ -130,6 +131,7 @@ LABS = [
     ('nederlands', 'volledige-zinnen', 'Formuleren', 'Volledige zinnen', 'onderwerp en persoonsvorm', 'Oefen het schrijven van volledige zinnen met een onderwerp en een persoonsvorm. Met uitleg en drie stappen.'),
     ('nederlands', 'zinsopbouw', 'Formuleren', 'Zinsopbouw en zinslengte', 'OPA, APO, POA, PA', 'Oefen variatie in zinnen: herken de zinsvolgorde OPA, APO, POA of PA, enkelvoudige en samengestelde zinnen, en verbind korte zinnen. Leerjaar 2. Met uitleg en drie stappen.'),
     ('nederlands', 'beter-formuleren', 'Formuleren', 'Beter formuleren', 'synoniemen, voorbeelden, wat bij elkaar hoort', 'Oefen beter formuleren: synoniemen, voorbeelden aankondigen en woorden die bij elkaar horen bij elkaar zetten. Leerjaar 2. Met uitleg en drie stappen.'),
+    ('nederlands', 'zakelijke-email', 'Formuleren', 'Zakelijke e-mail', 'aanhef, groet, u of jij', 'Oefen de zakelijke e-mail: aanhef en afsluiting, u of jij, de onderdelen in de goede volgorde en formeel of informeel. Met uitleg en drie stappen.'),
 ]
 GROEPEN = ['Werkwoorden', 'Werkwoordspelling', 'Spelling', 'Formuleren', 'Woordsoorten', 'Zinsbouw', 'Woorden en stijl', 'Lezen en media']
 
