@@ -4,6 +4,7 @@ import {geheel, toeval, werkstap} from './klassiek-rekenblad.js';
 const tekens = {kgv:'en', op:'+', af:'−', keer:'×', deel:':', vergelijk:'?', drie:'→'};
 const breuk = (n, d) => `${n}/${d}`;
 const toon = (n, d) => d === 1 ? String(n) : breuk(n, d);
+const euro = centen => `€ ${Math.floor(centen / 100)},${String(centen % 100).padStart(2, '0')}`;
 const vaardigheden = {kgv:'rk.g.023', op:'rk.g.032', af:'rk.g.032', keer:'rk.g.034', deel:'rk.g.035', vergelijk:'rk.g.029', drie:'rk.v.004'};
 
 export function breukenwerk(waarden) {
@@ -20,6 +21,11 @@ export function breukenwerk(waarden) {
   const voegToe = (vraag, antwoord, regel, hint, opties) => stappen.push(werkstap(vraag, antwoord, regel, hint, opties));
   let begin, slot, nu, uitkomst;
   function rondBreukAf(n, deler, eenheid = '') {
+    if (n === 0) {
+      uitkomst = [0, 1];
+      slot = `Uitkomst: 0${eenheid}.`;
+      return;
+    }
     const factor = ggd(n, deler);
     const teller = n / factor, noemer = deler / factor;
     if (factor > 1) {
@@ -85,10 +91,17 @@ export function breukenwerk(waarden) {
     voegToe('Met welk aantal vermenigvuldig je de bekende prijs bij kruislings rekenen?', c,
       `${a}/${b} = x/${c}, dus ${b} × x = ${a} × ${c}.`, 'Vermenigvuldig de bekende prijs met het nieuwe aantal aan de overkant.');
     voegToe(`Wat is ${a} × ${c}?`, a*c, `${b} × x = ${a*c}.`, 'Bereken het bekende kruisproduct.');
-    voegToe('Door welk aantal deel je om x te vinden?', b, `x = (${a} × ${c}) : ${b} = ${breuk(a*c,b)} euro.`, `Deel door het bekende aantal ${b}.`);
-    rondBreukAf(a*c, b, ' euro');
-    const factor = ggd(a,b);
-    nu = `Gebruik een verhoudingstabel. Ga eerst van ${b} stuks naar 1 stuk: dat kost ${toon(a/factor,b/factor)} euro. Ga daarna van 1 naar ${c} stuks: ${toon(...uitkomst)} euro.`;
+    voegToe('Door welk aantal deel je om x te vinden?', b, `x = (${a} × ${c}) : ${b} = ${a*c} : ${b}.`, `Deel door het bekende aantal ${b}.`);
+    const centen = Math.round(100 * a * c / b), precies = (100 * a * c) % b === 0;
+    const bedrag = euro(centen).slice(2);
+    voegToe('Hoeveel euro kosten ze? Schrijf het bedrag in euro en centen, bijvoorbeeld 12,50.', bedrag,
+      `${a*c} : ${b} = ${precies ? bedrag : `${bedrag} (afgerond op hele centen)`}. Dat is ${euro(centen)}.`,
+      `Deel ${a*c} door ${b}. Schrijf twee cijfers achter de komma${precies ? '' : ' en rond af op hele centen'}.`, {modus:'decimal'});
+    const factor = ggd(a*c, b);
+    uitkomst = [a*c/factor, b/factor];
+    slot = `Uitkomst: ${precies ? '' : 'ongeveer '}${euro(centen)}.`;
+    const stukCenten = Math.round(100 * a / b), stukPrecies = (100 * a) % b === 0;
+    nu = `Gebruik een verhoudingstabel. Ga eerst van ${b} stuks naar 1 stuk: dat kost ${stukPrecies ? euro(stukCenten) : `ongeveer ${euro(stukCenten)}; reken verder met ${a} : ${b} en rond pas aan het eind af`}. Ga daarna van 1 naar ${c} stuks: ${precies ? '' : 'ongeveer '}${euro(centen)}.`;
   }
   return {titel, begin, stappen, slot, nu, uitkomst, skill:vaardigheden[soort]};
 }
@@ -114,8 +127,15 @@ export const lab = {
   nu:'Een breukenstrook laat zien waarom gelijke noemers handig zijn. Bij verhoudingen is een verhoudingstabel met een tussenstap naar 1 vaak overzichtelijk. Welke aanpak kinderen leren verschilt per school.',
   oefen(les, beurt) {
     const [b,d] = [[6,8],[4,6],[9,12],[5,7],[6,9]][beurt % 5];
-    const a = toeval(1,b-1), c = toeval(1,d-1);
-    if (les === 'drie') return {soort:les, a:toeval(3,27), b:toeval(2,9), c:toeval(10,20)};
-    return {soort:les === 'op' && beurt % 2 ? 'af' : les, a,b,c,d};
+    let a = toeval(1,b-1), c = toeval(1,d-1);
+    if (les === 'drie') {
+      let prijs, aantal, gevraagd;
+      do { prijs = toeval(3,27); aantal = toeval(2,9); gevraagd = toeval(10,20); } while ((100 * prijs * gevraagd) % aantal !== 0);
+      return {soort:les, a:prijs, b:aantal, c:gevraagd};
+    }
+    const soort = les === 'op' && beurt % 2 ? 'af' : les;
+    if (soort !== 'af') return {soort, a,b,c,d};
+    while (a * d === c * b) { a = toeval(1,b-1); c = toeval(1,d-1); }
+    return a * d > c * b ? {soort, a,b,c,d} : {soort, a:c, b:d, c:a, d:b};
   }
 };

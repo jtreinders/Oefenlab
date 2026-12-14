@@ -3,14 +3,31 @@ import { chainEfficiency, convertEnergy, efficiency } from '../../scheikunde/ele
 export const clamp = (x, min, max) => Math.min(max, Math.max(min, x));
 const sum = values => values.reduce((total, x) => total + x, 0);
 
+// Richting van het dak: afwijking van het zuiden in graden.
+export const RICHTING = { zuid: 0, zuidoost: 45, zuidwest: 45, oost: 90, west: 90, noordoost: 135, noordwest: 135, noord: 180 };
+// Jaaropbrengst per kWp bij de beste stand (zuid, ongeveer 35°). Afgerond op het CBS-kengetal voor zuid (888 kWh/kWp).
+export const JAAR_PER_KWP = 900;
+// Richtingsfactor: benadering van de jaarlijkse instraling op een schuin vlak in Nederland, als deel van de beste stand.
+// Ijkpunten: plat 0,87, zuid 35° 1,00, zuid 90° 0,73 (Leefmilieu Brussel); oost of west ≈ 0,85 en zuidoost ≈ 0,94 (CBS,
+// bij gangbare daken). Een steile gevel op het noorden krijgt bijna alleen diffuus licht (≈ 0,35). Onderwijsbenadering, geen PVGIS.
+export function orientationFactor(tilt, facing) {
+  const b = tilt * Math.PI / 180;
+  const g = (RICHTING[facing] ?? 0) * Math.PI / 180;
+  const steil = 0.14 + 0.38 * ((1 - Math.cos(g)) / 2) ** 2;
+  return 0.87 + 0.1874 * Math.sin(2 * b) * Math.cos(g) - steil * Math.sin(b) ** 2;
+}
+
 // G is irradiance in the plane of the modules. Temperature is cell temperature.
-export function solar({ sun, temperature, shade, area, hours }) {
+export function solar({ sun, temperature, shade, area, hours, tilt = 35, facing = 'zuid' }) {
   const incident = sun * area;
   const exposed = incident * (1 - shade / 100);
   const eta = 0.21 * (1 - 0.0038 * (temperature - 25));
   const power = exposed * eta;
+  const peak = area * 0.21; // kWp: vermogen bij 1000 W/m² en 25 °C
+  const factor = orientationFactor(tilt, facing);
   return { incident, exposed, eta, power, energy: power * hours / 1000,
-    shadeLoss: incident - exposed, conversionLoss: exposed - power };
+    shadeLoss: incident - exposed, conversionLoss: exposed - power,
+    peak, factor, yearly: peak * JAAR_PER_KWP * factor * (1 - shade / 100) };
 }
 
 export const PV_GROUPS = 3;

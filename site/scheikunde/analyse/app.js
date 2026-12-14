@@ -61,7 +61,7 @@ function renderVrij() {
       <div><label for="vV">Volume ${esc((M.titratie(V.tit) || M.TITRATIES[0]).titrant)} bij het omslagpunt: <output id="vVo">${K(V.Vt, 2)} mL</output></label><input type="range" id="vV" min="5" max="35" step="0.05" value="${V.Vt}"></div>`;
   $('#left').innerHTML = `<section class="card"><div class="kop"><h2>Vrij proberen</h2>
       <details class="info"><summary aria-label="Wat doe je hier?"><span aria-hidden="true">?</span></summary><div><p>Bekijk massaspectra en IR-spectra van bekende stoffen. Lees een ijklijn af of bereken een gehalte uit een titratie. Verander de stof of de meetwaarde en kijk wat er gebeurt.</p></div></details></div>
-    <div class="seg" role="group" aria-label="Welke techniek?">${[['ms', 'Massaspectrum'], ['ir', 'IR'], ['ijk', 'Ijklijn'], ['tit', 'Titratie']].map(([k, n]) => `<button type="button" data-m="${k}" aria-pressed="${V.mode === k}">${n}</button>`).join('')}</div>
+    <div class="seg an-modus" role="group" aria-label="Welke techniek?">${[['ms', 'Massaspectrum'], ['ir', 'IR'], ['ijk', 'Ijklijn'], ['tit', 'Titratie']].map(([k, n]) => `<button type="button" data-m="${k}" aria-pressed="${V.mode === k}">${n}</button>`).join('')}</div>
     <div class="vrijform" style="margin-top:12px">${f}</div></section>
     <section class="card"><h3>Wat zie je?</h3><div id="uitw" class="uitwerking" aria-live="polite"></div></section>`;
   $('#left').querySelectorAll('[data-m]').forEach(b => b.onclick = () => { V.mode = b.dataset.m; bewaar('vrij', V); renderVrij(); });
@@ -178,6 +178,7 @@ function renderOefen() {
   const L = levels(), next = L.find(l => !PROG[l.id]?.mastered) || L.at(-1);
   $('#left').innerHTML = `<section class="card"><h2>Leerpad</h2>
     <p class="hand">Werk van boven naar beneden. Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder. Maak je een fout, dan krijg je weer meer hulp.</p>
+    ${isVwo() ? '<p class="small"><b>Examenstof?</b> Massaspectrometrie, ijklijn en titratie horen bij het vwo-examen. IR-spectra (onderdeel 4 en 5) staan niet in de examensyllabus: dat is verdieping of schoolexamen.</p>' : '<p class="small"><b>Examenstof?</b> Voor havo horen ijklijn en titratie (onderdeel 6 en 7) bij het examen. Massaspectra (1 t/m 3) zijn vwo-stof en IR-spectra (4 en 5) staan in geen examensyllabus: dat is verdieping of schoolexamen.</p>'}
     <ol class="path">${L.map((l, k) => { const p = PROG[l.id] || {}; return `${l.vwo && !L[k - 1].vwo ? '<li class="groep">Verder voor vwo</li>' : ''}<li class="${p.mastered ? 'mastered' : ''} ${l === next ? 'next' : ''}">
       <span class="lvnum">${p.mastered ? '✓' : k + 1}</span>
       <div class="lvtxt"><strong>${l.title}</strong><span class="small">${l.desc}</span><span class="ex">${l.ex}</span></div>

@@ -9,10 +9,11 @@ function near(actual, expected, tolerance = 1e-8) {
 }
 
 test('loopcyclus: snelheid, paslengte, pasfrequentie en gewrichtshoeken', () => {
-  for (const [step,cadence] of [[.6,112],[1.7,216]]) {
-    const config={...motionDefaults.lopen,step,cadence};
+  for (const [speed,cadence] of [[2,140],[3.3,180],[8,220]]) {
+    const config={...motionDefaults.lopen,speed,cadence};
     const start=running(0,config);
-    near(start.speed*start.stride,2*step);
+    near(start.metrics.step*cadence/60,speed);
+    near(start.stride,120/cadence);
     const end=running(start.stride,config);
     near(start.pose.knee,end.pose.knee);
     for (let i=0;i<100;i++) {
@@ -77,10 +78,11 @@ test('practicum: snelheid op de top nul, afgelegde weg bij landing tweemaal hoog
   near(trial.value(trial.end).distance,2*config.height);
   const run=practicum('lopen',motionDefaults.lopen);
   near(run.value(2).distance,2*run.value(0).speed);
+  near(run.value(0).speed,motionDefaults.lopen.speed);
 });
 
 test('formaties: alle spelers en bal op het veld, inclusief grenzen bij slepen', () => {
-  const counts={voetbal:11,basketbal:5,volleybal:6,hockey:11,handbal:7};
+  const counts={voetbal:11,basketbal:5,volleybal:6,hockey:11,handbal:7,korfbal:8};
   for (const [id,sport] of Object.entries(sports)) {
     assert.deepEqual(position(sport,-4,999),{x:0,y:sport.width});
     for (const name of Object.keys(sport.formations)) {

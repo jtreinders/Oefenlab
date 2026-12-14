@@ -1,8 +1,9 @@
-import {start, node, range, select, button, readings, fmt, reducedMotion} from '../mechatronica/lab.js';
+import {start, node, range, select, button, readings, fmt, reducedMotion, oefenReadings, metricEntries, stapTeksten} from '../mechatronica/lab.js';
 import {chart} from '../mechatronica/grafiek.js';
 import {defaults, initial, step, dt, rpm, flows, disturbanceAt, targetFor, targetUnit, response, frequency, margins} from './model.js';
 import {processDrawing} from './procesbeeld.js';
 import {modules} from './lessen.js';
+import {koppel, simuleer, naarModel} from './oefenvragen.js';
 
 const fields={
   kp:['Kp',0,4,.01],ki:['Ki (per s)',0,2,.005],kd:['Kd (s)',0,3,.01], ambient:['Omgevingstemperatuur',5,30,.5,'°C'],
@@ -67,6 +68,13 @@ function session(module,{controls,stage,meter,status,actions,plots}) {
     output(rows);
     actionGraph(rows);
     const settled=s.t>=5 && s.t-s.lastOutside>=5;
+    if (module.simple) {
+      // Thermostaat-instap: alleen wat een vmbo-leerling nodig heeft, in woorden.
+      readings(meter,[['Tijd',fmt(s.t)+' s'],['Gewenste temperatuur',fmt(p.target)+' °C'],['Kamertemperatuur',fmt(s.y)+' °C'],
+        ['Kachel',s.u>0?'Aan':'Uit'],['Kachel gaat aan onder',fmt(p.target-p.hysteresis/2)+' °C'],['Kachel gaat uit boven',fmt(p.target+p.hysteresis/2)+' °C'],
+        ['Keer geschakeld',String(s.switches)]]);
+      return;
+    }
     const entries=[['Tijd',fmt(s.t)+' s'],['Doel',fmt(p.target)+' '+unit],['Werkelijk',fmt(s.y)+' '+unit],
       ['Gemeten',fmt(s.measured??s.y)+' '+unit],['Regelafwijking',fmt(s.measured===null?p.target-s.y:s.error)+' '+unit],['Actuator',fmt(100*s.u,1)+'%'],
       ['Overshoot',fmt(100*s.peak,1)+'%'],['Insteltijd ±2%',settled?fmt(s.lastOutside+dt)+' s':'nog niet vastgesteld'],
@@ -143,12 +151,12 @@ function session(module,{controls,stage,meter,status,actions,plots}) {
   function buildKnobs() {
     knobs.replaceChildren();
     const [min,max,increment]=({heat:[10,45,.5],tank:[.1,1.3,.01],motor:[30,275,1],second:[.1,1.2,.01]})[p.plant];
-    range(knobs,'Gewenste waarde',min,max,increment,p.target,v=>changed('target',v),targetUnit[p.plant]);
+    range(knobs,module.simple?'Gewenste temperatuur':'Gewenste waarde',min,max,increment,p.target,v=>changed('target',v),targetUnit[p.plant]);
     const energyLimit={heat:'140.000 J',tank:'7.800 J',motor:'3.000 J',second:'55 index·s'}[p.plant];
     if(module.id==='tuners') knobs.append(node('p','Inzetbudget: '+energyLimit));
     for (const id of module.fields) {
       const [label,min,max,increment,unit]=fields[id];
-      range(knobs,label,min,max,increment,p[id],v=>changed(id,v),unit);
+      range(knobs,module.labels?.[id]??label,min,max,increment,p[id],v=>changed(id,v),unit);
     }
     if(samplingGraph) range(knobs,'Frequentie van de testsinus',.1,10,.1,samplingFrequency,v=>{samplingFrequency=v;paint();},'Hz');
     for(const [id,label] of (module.toggles??[])) {
@@ -161,13 +169,23 @@ function session(module,{controls,stage,meter,status,actions,plots}) {
   buildKnobs();
   restart();
   reducedMotion.addEventListener('change',event=>{if(event.matches)pause();});
-  return {pause,redraw:paint,mode(tab){if(tab!=='vrij')pause();},explain(i){
+  // Oefenen op het model: teken de situatie van de vraag; zonder vraag weer de eigen simulatie.
+  let oefenBeeldActief=false;
+  function oefenBeeld(ov){
+    if(!ov){if(oefenBeeldActief){oefenBeeldActief=false;paint();}return;}
+    oefenBeeldActief=true;pause();
+    const pp=naarModel(module,ov.params), r=simuleer(pp);
+    drawMachine(pp,r.s);output(r.rows);actionGraph(r.rows);
+    status.textContent='';
+    oefenReadings(meter,metricEntries(module,ov.params,ov.t),ov.dek,ov.markeer);
+  }
+  return {pause,redraw:paint,oefenBeeld,mode(tab){if(tab!=='vrij')pause();},explain(i){
     if (!s.n) status.textContent=i===0?'Het proces staat in de uitgangstoestand.':'Gebruik Stap +1 s om het effect te bekijken.';
   }};
 }
 
-function stepResponse({controls,stage,meter}) {
-  const p={order:'2',tau:4,omega:.8,damping:.37,delay:0};
+function stepResponse(module,{controls,stage,meter}) {
+  let p={order:'2',tau:4,omega:.8,damping:.37,delay:0};
   const output=chart(stage,'Staprespons van nul naar één',[
     {key:'y',label:'Respons'},{key:'goal',label:'Eindwaarde'},{key:'band',label:'63,2%'}
   ],{height:310,yLabel:'Genormaliseerde uitgang'});
@@ -186,9 +204,20 @@ function stepResponse({controls,stage,meter}) {
   for(const [key,label,a,b,inc] of [['tau','Tijdconstante (s)',.5,12,.1],['omega','Eigenfrequentie (rad/s)',.2,3,.05],['damping','Dempingsfactor',-.45,1.8,.01],['delay','Dode tijd (s)',0,10,.1]])
     range(controls,label,a,b,inc,p[key],v=>{p[key]=v;draw();});
   draw();
+  return {redraw:draw,oefenBeeld:oefenVoor(module,meter,()=>p,v=>{p=v;},draw,params=>({...params,order:params.order==='Eerste orde'?'1':'2'}))};
 }
-function bode({controls,stage,meter}) {
-  const p={gain:3,tau:1.5,delay:.35,w:1.2};
+// Teken met de waarden van de oefenvraag en zet daarna de eigen instellingen terug.
+function oefenVoor(module,meter,lees,zet,draw,omzet){
+  let eigen=null;
+  return ov=>{
+    if(!ov){if(eigen){zet(eigen);eigen=null;draw();}return;}
+    eigen??=lees();
+    zet({...eigen,...omzet(ov.params)});draw();zet({...eigen,...omzet(ov.params)});
+    oefenReadings(meter,metricEntries(module,ov.params,ov.t),ov.dek,ov.markeer);
+  };
+}
+function bode(module,{controls,stage,meter}) {
+  let p={gain:3,tau:1.5,delay:.35,w:1.2};
   const amp=chart(stage,'Bode amplitude',[{key:'db',label:'Open-lusversterking'},{key:'zero',label:'0 dB'}],{yLabel:'dB',xLabel:'ω (rad/s)',log:true});
   const phase=chart(stage,'Bode fase',[{key:'deg',label:'Fase'},{key:'cross',label:'−180°'}],{yLabel:'graden',xLabel:'ω (rad/s)',log:true});
   const sin=chart(stage,'Sinus in stationaire toestand',[{key:'in',label:'Ingang'},{key:'out',label:'Uitgang'}]);
@@ -205,5 +234,17 @@ function bode({controls,stage,meter}) {
     ['gain','Lusversterking',.1,12,.1],['delay','Dode tijd (s)',0,1.5,.01]])
     range(controls,label,a,b,inc,p[key],v=>{p[key]=v;draw();});
   draw();
+  return {redraw:draw,oefenBeeld:oefenVoor(module,meter,()=>p,v=>{p=v;},draw,params=>params)};
 }
-start(modules.map(module=>({...module,mount:ctx=>module.id==='staprespons'?stepResponse(ctx):module.id==='bode'?bode(ctx):session(module,ctx)})));
+stapTeksten({
+  kijk:['Benoem de delen van de regelkring en lees de grafiek.','Welk deel van de kamer is de sensor?','Kijk en benoem'],
+  voorspel:['Je verandert één instelling. Voorspel wat een meetwaarde na 60 s doet. Daarna test het model je voorspelling.','De schakelband wordt breder. Wat doet het aantal keer schakelen?'],
+  stel:['Zet een schuif zo dat de meting op het doel komt.','Zet de schakelband zo dat de kachel ongeveer 8 keer schakelt.'],
+  reken:['Kies de formule, vul de waarden in en reken uit.','Bij welke temperatuur gaat de kachel aan?'],
+  mix:['Alle soorten vragen van dit onderdeel gemengd.','Benoem, voorspel, stel in en reken.']
+});
+start(modules.map(lesson=>{
+  const module=koppel({...lesson});
+  module.mount=ctx=>module.id==='staprespons'?stepResponse(module,ctx):module.id==='bode'?bode(module,ctx):session(module,ctx);
+  return module;
+}));

@@ -1,7 +1,10 @@
 import {les, choice as k, range as s, metric as m} from '../productietechniek/les.js';
 import * as model from './model.js';
 import * as beeld from './beeld.js';
+import {verbindingModule} from './verbinden.js';
+import {straalmodule} from './straalsnijden.js';
 import {vragen} from './vragen.js';
+import {oefenvragen} from './oefenvragen.js';
 
 const definitie = [
   {id:'spuitgieten',title:'Spuitgieten',summary:'Volg granulaat door de verwarmde cilinder tot een uitgeworpen product.',
@@ -86,3 +89,7 @@ const definitie = [
 ];
 
 export const modules=definitie.map(item=>les(item,vragen[item.id]));
+// Proeven uit sessie 22: straalsnijden en verbinden staan vóór FDM.
+modules.splice(modules.findIndex(module=>module.id==='fdm'),0,straalmodule,verbindingModule);
+// Oefenen op het model (zie ../oefenen/LEESMIJ.md).
+modules.forEach(module=>{module.oefenen=oefenvragen[module.id]??module.oefenen;});

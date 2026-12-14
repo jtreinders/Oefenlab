@@ -26,7 +26,8 @@ def metric(page, name, value=None):
 
 
 def change(page, module):
-    page.select_option("#module", module)
+    # De keuze bovenaan (Installaties in huis) vervangt de oude keuzelijst; die blijft verborgen bijgewerkt.
+    page.locator(f"#modules a[data-deel=gebouwinstallatielab][data-id={module}]").click()
     expect(page.locator("#module")).to_have_value(module)
 
 
@@ -40,47 +41,37 @@ def start_issues(page):
     return issues
 
 
-def practice(page):
-    page.get_by_role("tab", name="Oefenen").click()
-    page.get_by_role("button", name="Start Natuurlijke en mechanische ventilatie").click()
-    page.locator("#controleer").click()
-    expect(page.locator("#antwoordfeedback")).to_have_text("Kies een antwoord.")
-    page.get_by_text("Hoog naar binnen, laag naar buiten", exact=True).click()
-    page.locator("#controleer").click()
-    expect(page.locator("#antwoordfeedback")).to_contain_text("Probeer het opnieuw")
-    page.get_by_text("Laag naar binnen, hoog naar buiten", exact=True).click()
-    page.keyboard.press("Enter")
-    if page.locator("#volgendevraag").is_hidden():
-        page.locator("#controleer").click()
-    expect(page.locator("#beeld")).to_be_hidden()
-    page.locator("#volgendevraag").click()
-
-    answers = iter([
-        "Het stijgt lineair in dit model",
-        "Het warmteverlies neemt toe"
-    ])
-    for index in range(1, 6):
-        if index % 2:
-            if page.locator("#antwoord").count() == 0:
-                page.get_by_text("Debiet ÷ volume", exact=True).click()
-                page.locator("#controleer").click()
-            question = page.locator(".prompt").inner_text()
-            flow, volume = map(float, re.findall(r"\d+(?= m³)", question))
-            text = f"{flow / volume:.2f}".replace(".", ",")
-            page.locator("#antwoord").fill(text)
-            if index == 1:
-                page.get_by_role("tab", name="Vrij proberen").click()
-                page.get_by_role("tab", name="Oefenen").click()
-                expect(page.locator("#antwoord")).to_have_value(text)
-            page.locator("#antwoord").press("Enter")
+def answer_question(page):
+    """Speel één vraag van de oefenmotor: hint openen, eerste vrije keuze of een fout getal."""
+    for _ in range(12):
+        card = page.locator(".oef-actief")
+        if not card.count():
+            return
+        hint = card.locator(".oef-hintknop")
+        if hint.count():
+            expect(card.locator(".oef-hint")).to_be_hidden()
+            hint.click()
+            expect(card.locator(".oef-hint")).to_be_visible()
+        if card.locator(".choice:not(:disabled)").count():
+            card.locator(".choice:not(:disabled)").first.click()
         else:
-            page.get_by_text(next(answers), exact=True).click()
-            page.locator("#controleer").click()
-        expect(page.locator("#antwoordfeedback")).to_contain_text("Goed!")
-        page.locator("#volgendevraag").click()
-    expect(page.get_by_role("status").filter(has_text="van 6 foutloos")).to_contain_text("5 van 6 foutloos")
+            if not card.locator("input[type=range]").count():
+                card.locator("input").fill("123456")
+            card.get_by_role("button", name="Controleer", exact=True).click()
+
+
+def practice(page):
+    # Oefenen op het model: het beeld blijft staan, met meetwaarden eronder.
+    page.get_by_role("tab", name="Oefenen").click()
+    page.locator(".path [data-start=voorspel]").click()
+    expect(page.locator("#beeld")).to_be_visible()
+    expect(page.locator("#oefenmeters")).to_be_visible()
+    for _ in range(6):
+        answer_question(page)
+        page.locator("#oef-volgende").click()
+    expect(page.locator(".sumgrid")).to_be_visible()
     page.reload()
-    expect(page.get_by_text("Beste ronde 5 van 6 foutloos")).to_be_visible()
+    expect(page.locator(".path")).to_contain_text("beste:")
 
 
 def run():
@@ -112,10 +103,10 @@ def run():
         slider(page, "opening", 0)
         metric(page, "Luchtdebiet", "0 m³/h")
         page.select_option("#scenario", "2")
-        co2 = metric(page, "CO₂ na 4 uur")
+        co2 = metric(page, "Gehalte CO₂ na 4 uur")
         page.locator("#koppeling").click()
         expect(page.locator("#inst-flow")).to_have_value("90")
-        assert metric(page, "CO₂ na 4 uur") == co2
+        assert metric(page, "Gehalte CO₂ na 4 uur") == co2
         page.select_option("#scenario", "1")
         page.locator("#bewaar").click()
         page.select_option("#inst-bypass", "false")
@@ -142,9 +133,9 @@ def run():
         metric(page, "Gasbarrière", "Gesloten")
 
         change(page, "isolatie")
-        original = metric(page, "U-waarde")
+        original = metric(page, "Warmtedoorgang (U-waarde)")
         slider(page, "thickness", 0)
-        assert metric(page, "U-waarde") != original
+        assert metric(page, "Warmtedoorgang (U-waarde)") != original
         page.get_by_role("tab", name="Uitleg").click()
         page.locator("#volgendestap").click()
         expect(page.locator("#uitlegnummer")).to_have_text("Stap 2 van 4")
@@ -181,7 +172,7 @@ def run():
                 expect(mobile.locator("#uitlegnummer")).to_have_text("Stap 1 van 4")
                 assert mobile.evaluate("document.documentElement.scrollWidth <= innerWidth")
             mobile.get_by_role("tab", name="Oefenen").tap()
-            mobile.get_by_role("button", name="Start Koudebruggen en condensatie").tap()
+            mobile.locator(".path [data-start=voorspel]").tap()
             assert mobile.evaluate("document.documentElement.scrollWidth <= innerWidth")
             if width == 390:
                 for mode in ("vrij", "uitleg", "oefenen"):

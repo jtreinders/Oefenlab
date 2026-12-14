@@ -25,6 +25,8 @@
       /^wiskunde\/(?:rekenhuis|rekenlab)(?:\/|$)/.test(rest.split(/[?#]/)[0])) map = 'rekenen';
   // De sportlabs behouden hun bestaande adressen onder Natuurkunde en Biologie.
   if (document.body.dataset.vak === 'lichamelijke-opvoeding') map = 'lichamelijke-opvoeding';
+  // Leerstrategieën, studieplanner en toetsmatrijs (data-vak="toetslab") horen bij Oefentoetsen.
+  if (document.body.dataset.vak === 'toetslab') map = 'toetslab';
   var a = document.createElement('a');
   a.href = start + 'index.html' + (map ? '#vak-' + encodeURIComponent(map) : '');
   var vaknaam = { nederlands: 'Nederlands', rekenen: 'Rekenen', wiskunde: 'Wiskunde', natuurkunde: 'Natuurkunde', scheikunde: 'Scheikunde', biologie: 'Biologie', aardrijkskunde: 'Aardrijkskunde', geschiedenis: 'Geschiedenis', 'lichamelijke-opvoeding': 'Lichamelijke opvoeding', engels: 'Engels', frans: 'Frans', duits: 'Duits', toetslab: 'Oefentoetsen', presentatielab: 'Presentaties', 'hoger-onderwijs': 'Hoger onderwijs', techniek: 'Techniek', proefjes: 'Proefjes', maatschappijleer: 'Maatschappijleer' }[map];

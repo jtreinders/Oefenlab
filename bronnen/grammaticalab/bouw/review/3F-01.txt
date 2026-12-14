@@ -63,7 +63,7 @@
 3F.63	Onze Britse verbindingsofficier Overste Stevens en ik kregen een plekje achterin. | O=Onze Britse verbindingsofficier Overste Stevens en ik | WG=kregen | LV=een plekje achterin | MV=∅ | zn=verbindingsofficier,Overste,Stevens,plekje | lw=een | bn=Britse | vn=Onze,ik
 3F.64	De nog kaarsrechte oude Phil weet alles over en van de draver af. | O=De nog kaarsrechte oude Phil | WG=weet | LV=alles | MV=∅ | zn=Phil,draver | lw=De,de | bn=kaarsrechte,oude | vn=alles
 3F.65	Hij wil de stadsmens weer tot de natuur brengen op vrije kampeerplaatsen bij Nederlandse boeren. | O=Hij | WG=wil brengen | LV=de stadsmens | MV=∅ | zn=stadsmens,natuur,kampeerplaatsen,boeren | lw=de,de | bn=vrije,Nederlandse | vn=Hij
-3F.66	De drie opperbevelhebbers installeerden zich daarna in het presidentiele paleis. | O=De drie opperbevelhebbers | WG=installeerden | LV=zich | MV=∅ | zn=opperbevelhebbers,paleis | lw=De,het | bn=presidentiele | vn=zich
+3F.66	De drie opperbevelhebbers installeerden zich daarna in het presidentiële paleis. | O=De drie opperbevelhebbers | WG=installeerden | LV=zich | MV=∅ | zn=opperbevelhebbers,paleis | lw=De,het | bn=presidentiële | vn=zich
 3F.67	De jonge koninginnen zoeken al in augustus hun winterverblijfplaats op. | O=De jonge koninginnen | WG=zoeken op | LV=hun winterverblijfplaats | MV=∅ | zn=koninginnen,augustus,winterverblijfplaats | lw=De | bn=jonge | vn=hun
 3F.68	Je zou het me moeten zeggen. | O=Je | WG=zou moeten zeggen | LV=het | MV=me | vn=Je,het,me
 3F.69	Zou je het mij kunnen geven? | O=je | WG=Zou kunnen geven | LV=het | MV=mij | vn=je,het,mij

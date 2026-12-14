@@ -9,6 +9,7 @@
 <link rel="icon" href="../../favicon.ico">
 <link rel="stylesheet" href="../../gedeeld/oefenlab.css">
 <link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="stylesheet" href="../../techniek/oefenen/oefenen.css">
 <link rel="stylesheet" href="lab.css">
 </head>
 <body data-vak="natuurkunde">
@@ -51,10 +52,6 @@
       <section id="uitleg" role="tabpanel" aria-labelledby="tab-uitleg" hidden></section>
     </div>
     <aside class="card viewer-card" aria-label="Model en meetwaarden">
-      <div id="exercise-view" hidden>
-        <h2>Reken op papier</h2>
-        <p>Schrijf de grootheid, de formule en de eenheid op. Het model verschijnt weer bij Vrij proberen of Uitleg.</p>
-      </div>
       <div id="model-view">
         <div class="kop net-scenetop">
           <h2 id="scene-title">Schema</h2>
@@ -68,6 +65,7 @@
           </div>
         </div>
         <p id="scene-caption" class="caption"></p>
+        <div id="oefen-measures-wrap" class="oefenmeters" hidden><h3>Meetwaarden</h3><dl class="net-measures" id="oefen-measures" aria-live="polite"></dl></div>
         <details class="net-chart" id="chart-panel" open>
           <summary><span id="chart-title"></span></summary>
           <canvas id="chart" width="520" height="172" role="img" aria-labelledby="chart-title" aria-describedby="table-caption"></canvas>

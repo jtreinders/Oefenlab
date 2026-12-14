@@ -3,7 +3,7 @@
 // Grammatica: alles = een html-bestand met <body data-labs="to-be,a-an:tatoeba,…"> en een keuzelijst #onderdeel:
 // dezelfde motor, met alle onderdelen van de taal. De voortgang per onderdeel is dezelfde als in het kleine lab.
 // Oefenvormen: klik (woorden aanklikken), kies (knoppen) en vul (typen). Niets wordt verstuurd; voortgang alleen in localStorage.
-import { meng, registreer } from '../nederlands/taallabs/grammatica/mengen.mjs';
+import { meng, registreer } from '../nederlands/taallabs/grammatica/mengen.js';
 const MIX = 'alles-door-elkaar';
 
 const $ = s => document.querySelector(s);
@@ -19,7 +19,7 @@ const bronLaadt = new Map();
 function laadBron(id, extra) {
   if (!bronLaadt.has(id)) {
     const laden = id === 'context'
-      ? import('../nederlands/taallabs/grammatica/context.mjs').then(m => ({ data: m.maakContext(taal), extra: null }))
+      ? import('../nederlands/taallabs/grammatica/context.js').then(m => ({ data: m.maakContext(taal), extra: null }))
       : Promise.all([import(new URL(`${id}.js`, location.href).href), extra ? import(new URL(`${id}.${extra}.js`, location.href).href) : null])
         .then(([d,e]) => ({ data: d.default, extra: e?.default || null }));
     bronLaadt.set(id,laden.catch(fout => { bronLaadt.delete(id); throw fout; }));
@@ -70,7 +70,7 @@ function maakItem(stap, ruw, nr) {
     else if (deel.includes('___')) { const g = deel.match(/^(.*?)___(.*?)([.,!?]*)$/); woorden.push({ w: '___', voor: g[1], achter: g[2], na: g[3], gat: true, gi: gaten++ }); }
     else { const n = deel.match(/^(.*?)([.,!?]*)$/); woorden.push({ w: n[1], na: n[2] }); }
   }
-  return { id: `${stap.id}:${nr}`, woorden, doel, gaten, antwoord: antwoord ? antwoord.split('/').map(a => a.split('+')) : [], regel, vraag, opties: opties ? opties.split(',') : stap.opties };
+  return { id: `${stap.id}:${nr}`, woorden, doel, gaten, antwoord: antwoord ? antwoord.split('/').map(a => a.split('+')) : [], regel, vraag, opties: opties ? opties.split(',') : stap.opties, eigenOpties: !!opties };
 }
 const maakStappen = (lab, extra, id) => lab.stappen.map((s, i) => {
   const st = { ...s, nr: i + 1, labId: id, titel: lab.titel, regels: lab.regels };
@@ -119,6 +119,9 @@ function gemengdeZinnen(vormen, aantal, adaptief) {
 }
 function nieuweVraag(r) {
   r.q = { item: r.items[r.i], keuze: [], tekst: '', poging: 0, hint: r.lijst && r.modus === 'oefen' && r.hulp === 0 ? 1 : 0, goed: null, fout: false, fb: null, volg: [] };
+  // Keuzes die per zin in het bestand staan, worden elke keer gehusseld: anders staat het goede antwoord steeds op dezelfde plek.
+  // Vaste keuzes per stap (zoals vergelijking / metafoor / personificatie) houden hun volgorde.
+  if (r.q.item.eigenOpties && r.q.item.opties) r.q.opties = schud([...r.q.item.opties]);
   const st = r.q.item.stukken;
   if (st) { let p; do { p = schud(st.map((_, i) => i)); } while (st.length > 1 && p.every((v, i) => v === i)); r.q.pool = p; }
 }
@@ -198,7 +201,7 @@ function renderVraag(r) {
   const h = hints(item, stap), toonHint = q.hint ? `<div class="fb hint"><b>Hint.</b> ${h.slice(0, q.hint).join(' ')}</div>` : '';
   const laatste = oef && r.i === r.items.length - 1;
   let invoer = '';
-  if (stap.vorm === 'kies') invoer = `<div class="opts" role="group" aria-label="Kies">${item.opties.map(o => `<button type="button" class="opt ${klaar && isGoed(item, o) ? 'ok' : ''} ${q.gekozen === o && !isGoed(item, o) ? 'no' : ''}" data-opt="${esc(o)}" lang="${taal}" ${klaar || (q.fouteOpties || []).includes(o) ? 'disabled' : ''}>${esc(o.replace('+', ' … '))}</button>`).join('')}</div>`;
+  if (stap.vorm === 'kies') invoer = `<div class="opts" role="group" aria-label="Kies">${(q.opties || item.opties).map(o => `<button type="button" class="opt ${klaar && isGoed(item, o) ? 'ok' : ''} ${q.gekozen === o && !isGoed(item, o) ? 'no' : ''}" data-opt="${esc(o)}" lang="${taal}" ${klaar || (q.fouteOpties || []).includes(o) ? 'disabled' : ''}>${esc(o.replace('+', ' … '))}</button>`).join('')}</div>`;
   if (stap.vorm === 'vul') invoer = `<form id="q-form" class="inrow" autocomplete="off"><label class="sr-only" for="q-in">Jouw antwoord</label><input id="q-in" lang="${taal}" autocapitalize="off" autocorrect="off" spellcheck="false" value="${esc(q.tekst)}" ${klaar ? 'disabled' : ''}>${klaar ? '' : '<button class="btn" id="q-check">Controleer</button>'}</form>${item.gaten > 1 && !klaar ? '<p class="small">Typ de twee woorden achter elkaar, met een spatie ertussen.</p>' : ''}${TEKENS.length && !klaar ? `<div class="tekens" role="group" aria-label="Bijzondere tekens">${TEKENS.map(c => `<button type="button" class="teken" data-teken="${c}" lang="${taal}" aria-label="Teken ${c}">${c}</button>`).join('')}</div>` : ''}`;
   if (stap.vorm === 'orden') invoer = klaar ? '' : `<div class="opts blokjes" role="group" aria-label="Woorden om te plaatsen">${q.pool.filter(i => !q.volg.includes(i)).map(i => `<button type="button" class="opt" data-stuk="${i}" lang="${taal}">${esc(item.stukken[i])}</button>`).join('') || '<span class="small">Alle woorden staan in de zin. Klik in de zin op een woord om het terug te zetten.</span>'}</div>`;
   if (stap.vorm === 'klik') invoer = `<p class="keuzeregel">Jouw keuze: <b lang="${taal}">${esc(q.keuze.map(i => item.woorden[i].w).join(', ')) || '–'}</b></p>`;
@@ -231,10 +234,10 @@ function controleer(r, stap, invoer) {
     goed = item.antwoord.some(a => a[0] === invoer.map(i => item.stukken[i]).join(' '));
     wat = 'De volgorde klopt nog niet.';
   } else if (stap.vorm === 'klik') {
+    if (!invoer.length) { q.fb = { soort: 'info', html: 'Klik eerst een woord aan in de zin.' }; render(); document.querySelector('#stage button.tok:not(:disabled)')?.focus(); meld(q.fb.html); return; }
     const mist = item.doel.filter(i => !invoer.includes(i)), teveel = invoer.filter(i => !item.doel.includes(i));
     goed = !mist.length && !teveel.length; q.foutKeuze = teveel;
     wat = [mist.length ? `Je mist ${mist.length} ${mist.length === 1 ? 'woord' : 'woorden'}.` : '', teveel.length ? `Dit hoort er niet bij: <span lang="${taal}">${esc(teveel.map(i => item.woorden[i].w).join(', '))}</span>.` : ''].join(' ');
-    if (!invoer.length) wat = 'Klik eerst een woord aan in de zin.';
   } else if (stap.vorm === 'kies') {
     goed = isGoed(item, invoer); q.gekozen = invoer; if (!goed) q.fouteOpties = [...(q.fouteOpties || []), invoer];
     wat = `<span lang="${taal}">${esc(invoer.replace('+', ' … '))}</span> past hier niet.`;

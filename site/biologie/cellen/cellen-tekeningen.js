@@ -14,6 +14,8 @@ var D = {
   bladgroenkorrel: {lw: 'de', naam: 'bladgroenkorrel', tekst: 'Bevat bladgroen. Daardoor is de cel groen. Met energie uit zonlicht maken bladgroenkorrels glucose en zuurstof. Dat heet fotosynthese.'},
   mitochondrium: {lw: 'het', naam: 'mitochondrium', th: true, tekst: 'Hier maakt de cel energie vrij uit glucose. Dat heet verbranding. Cellen die veel energie gebruiken, zoals spiercellen, hebben veel mitochondriën. Planten- en dierlijke cellen hebben ze allebei.'},
   dna: {lw: 'het', naam: 'DNA', tekst: 'Een bacterie heeft geen celkern. Het DNA ligt los in het cytoplasma, als een opgerolde draad.'},
+  zetmeelkorrel: {lw: 'de', naam: 'zetmeelkorrel', tekst: 'Een korrel waarin de plant zetmeel opslaat. Zetmeel is een voorraad voedsel. Een aardappel zit vol cellen met zetmeelkorrels.'},
+  kleurstofkorrel: {lw: 'de', naam: 'kleurstofkorrel', tekst: 'Een korrel met kleurstof. Kleurstofkorrels geven veel bloemen en vruchten hun kleur, bijvoorbeeld het oranje van een wortel (peen) en het rood van een tomaat.'},
   zweepdraad: {lw: 'de', naam: 'zweepdraad', tekst: 'Een lange draad die ronddraait. Daarmee zwemmen sommige bacteriën vooruit.'},
   bcelwand: {lw: 'de', naam: 'celwand', tekst: 'Ook een bacterie heeft een celwand om het celmembraan. Hij is anders gebouwd dan de celwand van een plant.'}
 };
@@ -76,6 +78,35 @@ function diercel(o) {
   if (ex) s += lbl(276, 206, 318, 186, 'mitochondrium', 'l', 'mitochondrium', K);
   s += lbl(552, 108, 462, 126, 'celkern', 'r', 'celkern', K);
   s += lbl(552, 226, 500, 214, 'cytoplasma', 'r', 'cytoplasma', K);
+  s += '</g></svg>';
+  return s;
+}
+
+/* ---------- zetmeelkorrels en kleurstofkorrels (eigen tekening) ---------- */
+function korrels(o) {
+  o = o || {};
+  NR = 0;
+  function cel(x, titel) {
+    return '<rect x="' + x + '" y="46" width="270" height="250" rx="16" fill="#fffbe8" stroke="#8a6a3a" stroke-width="10"/>' +
+      '<text x="' + (x + 135) + '" y="28" text-anchor="middle" class="vet">' + titel + '</text>' +
+      '<circle cx="' + (x + 205) + '" cy="96" r="24" fill="#d9cbe8" stroke="#6a4aa5" stroke-width="2.5"/>';
+  }
+  var s = '<svg class="cd-svg' + (o.namen === false ? ' zonder-namen' : '') + '" viewBox="0 0 760 360" role="group" aria-label="Tekening van een cel uit een aardappel met zetmeelkorrels en een cel uit een wortel met kleurstofkorrels. Klik op een onderdeel.">';
+  s += cel(40, 'cel uit een aardappel') + cel(450, 'cel uit een wortel (peen)');
+  var zm = [[90, 110, 22, 16], [150, 160, 26, 19], [95, 200, 20, 15], [210, 200, 24, 18], [150, 250, 22, 16], [235, 255, 18, 14], [180, 105, 16, 12], [85, 262, 16, 12]];
+  s += deel('zetmeelkorrel', 'zetmeelkorrels', zm.map(function (k) {
+    return '<ellipse cx="' + k[0] + '" cy="' + k[1] + '" rx="' + k[2] + '" ry="' + k[3] + '" fill="#ffffff" stroke="#9a8f7a" stroke-width="2"/>' +
+      '<ellipse cx="' + (k[0] - 3) + '" cy="' + (k[1] - 2) + '" rx="' + Math.round(k[2] * 0.55) + '" ry="' + Math.round(k[3] * 0.55) + '" fill="none" stroke="#c2b8a3" stroke-width="1.5"/>';
+  }).join('') + stip(zm.map(function (k) { return [k[0], k[1], k[2] + 4]; })));
+  var ks = [[500, 120], [540, 170], [500, 220], [580, 230], [620, 180], [540, 265], [610, 270], [660, 230], [575, 125], [655, 150]];
+  s += deel('kleurstofkorrel', 'kleurstofkorrels', ks.map(function (k, i) {
+    return '<ellipse cx="' + k[0] + '" cy="' + k[1] + '" rx="13" ry="7" transform="rotate(' + (i * 37 % 180) + ' ' + k[0] + ' ' + k[1] + ')" fill="#f28c28" stroke="#9a4f0a" stroke-width="1.5"/>';
+  }).join('') + stip(ks.map(function (k) { return [k[0], k[1], 15]; })));
+  s += deel('celwand', 'celwand', '<rect class="cd-hit" x="40" y="46" width="270" height="250" rx="16" stroke-width="14"/><rect class="cd-hit" x="450" y="46" width="270" height="250" rx="16" stroke-width="14"/>');
+  s += deel('celkern', 'celkern', '<circle class="cd-hit vlak" cx="245" cy="96" r="24"/><circle class="cd-hit vlak" cx="655" cy="96" r="24"/>');
+  s += '<g class="cd-namen">';
+  s += lbl(130, 336, 150, 268, 'zetmeelkorrel', 'r', 'zetmeelkorrel');
+  s += lbl(540, 336, 540, 278, 'kleurstofkorrel', 'r', 'kleurstofkorrel');
   s += '</g></svg>';
   return s;
 }
@@ -334,5 +365,5 @@ function legenda(doos, opKlik) {
 function metLw(id) { var d = D[id] || MDELEN[id]; return (d.lw ? d.lw + ' ' : '') + d.naam; }
 
 window.CT = {legenda: legenda, metLw: metLw, D: D, MDELEN: MDELEN, NIVEAUS: NIVEAUS, GROOT: GROOT, FASEN: FASEN, maat: maat,
-  plantcel: plantcel, diercel: diercel, bacterie: bacterie, inzoom: inzoom, grootte: grootte, deling: deling, microscoop: microscoop, klikbaar: klikbaar};
+  plantcel: plantcel, diercel: diercel, bacterie: bacterie, korrels: korrels, inzoom: inzoom, grootte: grootte, deling: deling, microscoop: microscoop, klikbaar: klikbaar};
 })();

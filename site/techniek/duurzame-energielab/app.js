@@ -1,25 +1,20 @@
-import { assessCalculation, parseDutchNumber } from '../../scheikunde/elektrochemielab/energiekern.js';
 import { storage, STORE } from './model.js';
-import { fmt, modules, makeQuestion } from './lessen.js';
+import { fmt, modules } from './lessen.js';
+import { maakOefenen } from '../oefenen/oefenen.js';
+import { oefenmodules, naarLab } from './oefenmodel.js';
 import { chart, drawings, lossData, metrics, reactions } from './beeld.js';
 
 const $ = selector => document.querySelector(selector);
 const ids = Object.keys(modules);
 const tabs = ['oefen', 'vrij', 'uitleg'];
-const ROUND_LENGTH = 6;
-const MASTER = 5;
-const progressKey = 'duurzame-energielab-voortgang';
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const clock = window.OefenlabAnimatie;
 const free = Object.fromEntries(ids.map(id => [id, { ...modules[id].defaults }]));
 const lessons = Object.fromEntries(ids.map(id => [id, { step: 0, example: null }]));
 const views = Object.fromEntries(ids.map(id => [id, 'Doorsnede']));
-let progress = {};
-try { progress = JSON.parse(localStorage.getItem(progressKey)) ?? {}; } catch { /* Storage is optional. */ }
 let id = ids[0];
 let tab = 'vrij';
 let playback = null;
-let questionRound = null;
 let visible = true;
 
 
@@ -39,7 +34,10 @@ function go(nextId, nextTab, focus) {
 }
 
 function params() {
-  if (tab === 'oefen' && questionRound?.current && !questionRound.done) return questionRound.current.params;
+  if (tab === 'oefen') {
+    const ov = oefen.view();
+    return ov ? naarLab(modules[id], ov.params) : { ...modules[id].defaults };
+  }
   if (tab === 'uitleg') {
     const lesson = lessons[id];
     const mod = modules[id];
@@ -62,9 +60,12 @@ function updateViews() {
     `<button type="button" class="chipbtn" data-view="${view}" aria-pressed="${view === active}">${view}</button>`).join('');
 }
 
-function metricList(rows) {
-  return `<dl class="meter-grid">${rows.map(([name, value, units, digits]) =>
-    `<div><dt>${name}</dt><dd>${fmt(value, digits)} <span>${units}</span></dd></div>`).join('')}</dl>`;
+function metricList(rows, ov = null) {
+  return `<dl class="meter-grid">${rows.map(([name, value, units, digits]) => {
+    const dek = ov?.dek.has(name);
+    return `<div class="${dek ? 'oef-dek' : ''} ${ov?.markeer === name ? 'oef-markeer' : ''}"><dt>${name}</dt><dd>${dek
+      ? '<span aria-hidden="true">?</span><span class="oef-sr">afgedekt</span>' : `${fmt(value, digits)} <span>${units}</span>`}</dd></div>`;
+  }).join('')}</dl>`;
 }
 
 function breakdown(id, p, r) {
@@ -126,19 +127,15 @@ function draw() {
   const stage = $('#stage');
   const box = $('#measurements');
   const oldDetails = [...box.querySelectorAll('details')].map((element) => element.open);
-  const showMeasurements = tab !== 'oefen' || !questionRound || questionRound.current.solved || questionRound.done;
-  $('#views').hidden = !showMeasurements;
+  const ov = tab === 'oefen' ? oefen.view() : null;
   $('#to-settings').hidden = tab !== 'vrij';
-  if (!showMeasurements) {
-    // The scenario inputs stay visible in the exercise, while all computed outputs stay covered.
-    stage.innerHTML = '<div class="covered"><strong>Meetwaarden afgedekt</strong><p>Los de vraag op. Daarna kun je de proef nameten.</p></div>';
-    $('#caption').textContent = 'Open Vrij proberen om zelf waarden te meten.';
-    box.replaceChildren();
-    return;
-  }
-  const p = params();
+  const verberg = Boolean(ov?.dek.size);
+  // Bij een vraag over de stand van het dak toont het beeld geen dak, anders verklapt het een antwoord.
+  const p = verberg ? { ...params(), _verberg: true, _zonderDak: ov.dek.has('Richtingsfactor') } : params();
   const r = modules[id].run(p);
-  const active = $('#views [aria-pressed=true]')?.dataset.view ?? 'Doorsnede';
+  // Tijdens een vraag met afgedekte meetwaarden blijft de doorsnede staan; grafieken en balans tonen pas daarna.
+  $('#views').hidden = verberg;
+  const active = verberg ? 'Doorsnede' : $('#views [aria-pressed=true]')?.dataset.view ?? 'Doorsnede';
   stage.innerHTML = active === 'Doorsnede' ? drawings[id](p, r) : active === 'Energiebalans'
     ? breakdown(id, p, r) : chart(id, p, r, active);
   const firstMetric = metrics(id, p, r)[0];
@@ -147,11 +144,12 @@ function draw() {
     const [label, value, unit, digits] = firstMetric;
     mobile.textContent = `${label} · ${fmt(value, digits)} ${unit}`;
   }
-  const message = caption(id, p, r);
+  // Tijdens een vraag kan het bijschrift het antwoord noemen; dan staat er een korte opdracht.
+  const message = ov?.dek.size ? 'Beantwoord de vraag. Daarna zie je alle meetwaarden.' : caption(id, p, r);
   if ($('#caption').textContent !== message) $('#caption').textContent = message;
-  box.innerHTML = `${metricList(metrics(id, p, r))}
+  box.innerHTML = `${metricList(metrics(id, p, r), ov)}
     ${id === 'elektrolyse' ? `<dl class="reactions">${reactions.map(([where, reaction]) => `<div><dt>${where}</dt><dd>${reaction}</dd></div>`).join('')}</dl>` : ''}
-    ${id === 'energieopslag' ? comparison(p) : id === 'energiesysteem' ? systemTable(r, p.hour) : ''}`;
+    ${verberg ? '' : id === 'energieopslag' ? comparison(p) : id === 'energiesysteem' ? systemTable(r, p.hour) : ''}`;
   [...box.querySelectorAll('details')].forEach((element, index) => { element.open = oldDetails[index] ?? false; });
 }
 
@@ -326,152 +324,26 @@ function renderLesson() {
   };
 }
 
+// ---------- Oefenen op het model (gedeelde techniekmotor, zie ../oefenen/LEESMIJ.md) ----------
+const NIVEAUS = [['0', 'Basis (vmbo)'], ['1', 'Gevorderd (mbo)'], ['2', 'Verdieping (hbo)']];
+let niveau = 0;
+try { niveau = Math.min(2, Math.max(0, Number(localStorage.getItem('duurzame-energielab-niveau')) || 0)); } catch { /* Opslag is optioneel. */ }
+// Eén paneel en één motor: een lopende ronde blijft bewaard bij wisselen van tab of onderdeel.
+const oefenpaneel = document.createElement('div');
+const oefen = maakOefenen({ panel: oefenpaneel, lab: 'duurzame-energielab', niveau: () => niveau, vernieuw: () => { if (tab === 'oefen') draw(); } });
+
 function renderExercise() {
   const worksheet = $('#werkblad');
-  if (!questionRound) {
-    const next = ids.find(key => !(progress[key]?.best >= MASTER));
-    worksheet.innerHTML = `<section class="card"><h2>Leerpad</h2>
-      <p>Voorspel wat er gebeurt en reken daarna met de proef. Gaat het goed, dan krijg je minder hulp.</p>
-      <ol class="path">${ids.map((key, index) => {
-        const best = progress[key]?.best ?? 0;
-        return `<li class="${key === next ? 'next' : ''} ${best >= MASTER ? 'mastered' : ''}">
-          <span class="lvnum">${best >= MASTER ? '✓' : index + 1}</span><div class="lvtxt">
-          <strong>${modules[key].title}</strong><span class="small">${modules[key].goal}</span></div>
-          <div class="lvact"><button class="btn sec" data-start="${key}" aria-label="Start ${modules[key].title}">Start</button>
-          <span class="small">${best >= MASTER ? 'beheerst' : best ? `beste: ${best} van ${ROUND_LENGTH}` : 'nog niet gedaan'}</span></div></li>`;
-      }).join('')}</ol></section>`;
-    worksheet.querySelectorAll('[data-start]').forEach(button => button.onclick = () => {
-      questionRound = { id: button.dataset.start, index: 0, good: 0, streak: 0, help: 0, done: false,
-        variant: Math.floor(Math.random() * 8), result: [] };
-      newQuestion();
-      go(questionRound.id, 'oefen', '#vraag-titel');
-    });
-    return;
-  }
-  const round = questionRound;
-  if (round.done) {
-    worksheet.innerHTML = `<section class="card"><h2 id="vraag-titel" tabindex="-1">Resultaat · ${modules[round.id].title}</h2>
-      <p><strong>${round.good} van ${ROUND_LENGTH} foutloos.</strong> ${round.good >= MASTER ? 'Onderdeel beheerst.' : 'Oefen dit onderdeel nog een keer.'}</p>
-      <ol>${round.result.map(([prompt, good]) => `<li>${good ? '✓' : '✗'} ${prompt}</li>`).join('')}</ol>
-      <button class="btn" id="stop">Terug naar leerpad</button></section>`;
-    $('#stop').onclick = stopRound;
-    return;
-  }
-  const q = round.current;
-  const assistance = ['Met hulp', 'Minder hulp', 'Zelfstandig'][round.help];
-  worksheet.innerHTML = `<section class="card">
-    <div class="qhead"><strong>${modules[id].title} · vraag ${round.index + 1} van ${ROUND_LENGTH}</strong>
-      <span class="support">${['●●●', '●●○', '●○○'][round.help]} ${assistance}</span>
-      <button class="btn sec" id="stop">Stoppen</button></div>
-    <h2 tabindex="-1" id="vraag-titel">${q.concept}</h2>
-    <div class="answers">${q.options.map((option, i) => `<button class="choice" type="button" data-answer="${i}"
-      ${q.conceptDone ? 'disabled' : ''}>${option}</button>`).join('')}</div>
-    <div id="concept-feedback" class="fb" role="status"></div>
-    <section id="calculation" ${q.conceptDone ? '' : 'hidden'}>
-      <h3>Reken met de proef</h3>
-      <dl class="scenario">${modules[id].settings.filter(s => s.key !== 'voltage' || q.params.tracking === 'vast').map(s =>
-        `<div><dt>${s.label}</dt><dd>${paramValue(s, q.params[s.key])}</dd></div>`).join('')}</dl>
-      <form id="answer-form"><label for="answer">${q.prompt} <strong>(${q.unit})</strong></label>
-        <p class="small">Rond zo nodig af op ${q.digits} decimalen.</p>
-        <div class="actions"><input id="answer" class="answer-input" type="text" inputmode="decimal" autocomplete="off"
-          aria-describedby="numeric-feedback" ${q.solved ? 'disabled' : ''}><button class="btn" ${q.solved ? 'disabled' : ''}>Controleer</button>
-          ${round.help === 1 ? '<button type="button" class="btn sec" id="hint">Hint</button>' : ''}</div>
-        <p id="calc-hint" class="hand" ${round.help === 0 || q.hintOpen ? '' : 'hidden'}>${q.hint}</p>
-      </form>
-      <div id="numeric-feedback" class="fb" role="status"></div>
-      <button class="btn" id="next-question" ${q.solved ? '' : 'hidden'}>${round.index + 1 === ROUND_LENGTH ? 'Bekijk je resultaat' : 'Volgende vraag →'}</button>
-    </section>
-  </section>`;
-  worksheet.querySelectorAll('[data-answer]').forEach(button => button.onclick = () => {
-    const chosen = Number(button.dataset.answer);
-    if (chosen !== q.correct) q.error = true;
-    q.conceptDone = true;
-    q.chosen = chosen;
-    updateExercise();
-    $('#answer').focus();
-  });
-  $('#answer-form').onsubmit = event => {
-    event.preventDefault();
-    if (q.solved) return;
-    q.input = $('#answer').value;
-    const value = parseDutchNumber(q.input);
-    const tolerance = Math.max(0.5 * 10 ** -q.digits + 1e-10, Math.abs(q.answer) * 0.0075);
-    q.solved = value !== null && (assessCalculation(value, q.answer, { relativeTolerance: 0.0075 }).correct
-      || Math.abs(value - q.answer) <= tolerance);
-    if (q.solved) {
-      if (!q.error) round.good++;
-      round.result.push([q.prompt, !q.error]);
-      q.feedback = ['good', `Goed! ${q.explain} Uitkomst: ${fmt(q.answer, q.digits)} ${q.unit}.`];
-      updateViews();
-      draw();
-    } else {
-      if (value !== null) q.error = true;
-      q.feedback = ['bad', value === null ? 'Vul een getal in, bijvoorbeeld 2,5.' : `Controleer je berekening. ${q.hint}`];
-    }
-    updateExercise();
-    (q.solved ? $('#next-question') : $('#answer')).focus();
+  worksheet.innerHTML = `<div class="oef-niveaukeuze card"><label for="oef-niveau">Niveau</label>
+      <select id="oef-niveau">${NIVEAUS.map(([v, t]) => `<option value="${v}" ${Number(v) === niveau ? 'selected' : ''}>${t}</option>`).join('')}</select>
+      <details class="info"><summary aria-label="Uitleg over het niveau">?</summary><p>Bij Basis oefen je met kijken, voorspellen en instellen. Bij Gevorderd en Verdieping reken je ook met de meetwaarden.</p></details></div>`;
+  worksheet.append(oefenpaneel);
+  $('#oef-niveau').onchange = event => {
+    niveau = Number(event.target.value);
+    try { localStorage.setItem('duurzame-energielab-niveau', String(niveau)); } catch { /* Opslag is optioneel. */ }
+    oefen.toon(oefenmodules[id]);
   };
-  if ($('#hint')) $('#hint').onclick = () => {
-    q.hintOpen = true;
-    $('#calc-hint').hidden = false;
-  };
-  $('#next-question').onclick = () => {
-    if (q.error) {
-      round.help = Math.max(0, round.help - 1);
-      round.streak = 0;
-    } else if (++round.streak >= (round.help === 0 ? 2 : 3)) {
-      round.help = Math.min(2, round.help + 1);
-      round.streak = 0;
-    }
-    round.index++;
-    if (round.index === ROUND_LENGTH) {
-      round.done = true;
-      progress[round.id] = { best: Math.max(progress[round.id]?.best ?? 0, round.good) };
-      try { localStorage.setItem(progressKey, JSON.stringify(progress)); } catch { /* Storage is optional. */ }
-    } else newQuestion();
-    render();
-    $('#vraag-titel').focus();
-  };
-  $('#stop').onclick = stopRound;
-  $('#answer').oninput = () => { q.input = $('#answer').value; };
-  updateExercise();
-}
-
-function updateExercise() {
-  const round = questionRound;
-  const q = round.current;
-  $('#score').textContent = `${round.good} foutloos`;
-  if (q.conceptDone) {
-    const correct = q.chosen === q.correct;
-    $('#concept-feedback').className = 'fb ' + (correct ? 'good' : 'bad');
-    $('#concept-feedback').textContent = correct ? `Goed. ${q.conceptFeedback}`
-      : `Het juiste antwoord is ${q.options[q.correct]}. ${q.conceptFeedback}`;
-    $('#werkblad').querySelectorAll('[data-answer]').forEach(button => {
-      button.disabled = true;
-      if (Number(button.dataset.answer) === q.correct) button.classList.add('ok');
-      if (!correct && Number(button.dataset.answer) === q.chosen) button.classList.add('no');
-    });
-    $('#calculation').hidden = false;
-  }
-  $('#answer').value = q.input ?? '';
-  $('#answer').disabled = q.solved;
-  $('#answer').setAttribute('aria-invalid', String(q.feedback?.[0] === 'bad'));
-  $('#answer-form button').disabled = q.solved;
-  $('#next-question').hidden = !q.solved;
-  if (q.feedback) {
-    $('#numeric-feedback').className = 'fb ' + q.feedback[0];
-    $('#numeric-feedback').textContent = q.feedback[1];
-  }
-}
-
-function newQuestion() {
-  const round = questionRound;
-  round.current = { ...makeQuestion(round.id, round.index, round.variant), solved: false, error: false };
-}
-function stopRound() {
-  questionRound = null;
-  render();
-  $('[data-start]')?.focus();
+  oefen.toon(oefenmodules[id]);
 }
 
 function render() {
@@ -487,7 +359,7 @@ function render() {
   worksheet.setAttribute('aria-labelledby', 'tab-' + tab);
   worksheet.oninput = null;
   worksheet.onkeydown = null;
-  $('#score').hidden = !(tab === 'oefen' && questionRound && !questionRound.done);
+  $('#score').hidden = true;
   const m = modules[id];
   $('#teacher-body').innerHTML = `<h3>${m.title}</h3><p>${m.limits}</p>
     <p>De doorsnede is schematisch. Bewegende streepjes geven richting en activiteit aan. Het zijn geen aantallen deeltjes of metingen van stroomsnelheid.</p>
@@ -503,7 +375,6 @@ function render() {
 
 $('#module').innerHTML = ids.map(key => `<option value="${key}">${modules[key].title}</option>`).join('');
 function changeModule(nextId) {
-  if (tab === 'oefen' && questionRound?.id !== nextId) questionRound = null;
   go(nextId, tab);
 }
 $('#to-settings').onclick = () => $('#werkblad').focus();
@@ -512,7 +383,7 @@ $('#prev-module').onclick = () => changeModule(ids[ids.indexOf(id) - 1]);
 $('#next-module').onclick = () => changeModule(ids[ids.indexOf(id) + 1]);
 $('.tabs').onclick = event => {
   const next = event.target.dataset.tab;
-  if (next) go(next === 'oefen' && questionRound ? questionRound.id : id, next);
+  if (next) go(id, next);
 };
 $('.tabs').onkeydown = event => {
   const key = event.key;
@@ -521,7 +392,7 @@ $('.tabs').onkeydown = event => {
   if (!Object.hasOwn(options, key)) return;
   event.preventDefault();
   const next = tabs[options[key]];
-  go(next === 'oefen' && questionRound ? questionRound.id : id, next, `#tab-${next}`);
+  go(id, next, `#tab-${next}`);
 };
 $('#views').onclick = event => {
   const view = event.target.dataset.view;
@@ -534,7 +405,6 @@ $('#views').onclick = event => {
 function restoreRoute() {
   stopPlayback();
   ({ id, tab } = route());
-  if (tab === 'oefen' && questionRound?.id !== id) questionRound = null;
   render();
 }
 addEventListener('popstate', restoreRoute);

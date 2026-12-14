@@ -67,7 +67,7 @@ const nmrId = id => ({ ethanol: 'ethanol', propanon: 'aceton', ethylethanoaat: '
 const nmrPiek = signaal => (signaal.lo + signaal.hi) / 2;
 
 export const spectroscopie = {
-  titel: 'Van spectrum naar stof', niveau: 'Vwo · verdieping (buiten de syllabus)', terug: ['../analyse/', 'Analysemethoden'],
+  titel: 'Van spectrum naar stof', niveau: 'Vwo · verdieping (buiten de syllabus)', terug: ['../analyse/', 'Analysetechnieken'],
   intro: 'Vergelijk spectra en verschuif de meetcursor. Alle spectra in deze uitbreiding zijn gesimuleerd.',
   bronnen: [['Analyse · IR, MS en ijklijnen', '../analyse/'], ['Spectroscopie · ¹H-NMR', '../../hoger-onderwijs/spectroscopie/'],
     ['NIST Chemistry WebBook · referentiespectra', 'https://webbook.nist.gov/chemistry/']],

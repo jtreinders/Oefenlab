@@ -145,17 +145,18 @@ test('fictieve treinopvolging bewaart volgorde en afstand in alle drie weergaven
   }
 });
 
-test('alle oefenrondes leveren zes beoordeelbare vragen',async()=>{
-  const {question}=await import('../../site/techniek/fietstechnieklab/werkbank.mjs');
-  for(const module of [...bike,...rail])for(const level of ['vmbo','mbo','hbo']){
-    const prompts=new Set();
-    for(let index=0;index<6;index++){
-      const q=question(module,level,index);
-      assert.ok(q.explanation&&q.hint);
-      if(q.options)assert.ok(q.options[q.correct],q.prompt);
-      else assert.ok(Number.isFinite(q.value)&&q.tolerance>0,q.prompt);
-      prompts.add(q.prompt);
+test('Oefenen op het model: elke proef geeft een volledige leerpadronde (zie ook bronnen/tests/oefenen-werkbank.test.mjs)',async()=>{
+  const {oefenModule}=await import('../../site/techniek/fietstechnieklab/werkbank.mjs');
+  const {scenes:bikeScenes}=await import('../../site/techniek/fietstechnieklab/beelden.mjs');
+  const {scenes:railScenes}=await import('../../site/techniek/spoorwegtechnieklab/beelden.mjs');
+  const {oefenvragen:bikeOef}=await import('../../site/techniek/fietstechnieklab/oefenvragen.js');
+  const {oefenvragen:railOef}=await import('../../site/techniek/spoorwegtechnieklab/oefenvragen.js');
+  const {nieuweRonde,maakVraag,maakRng,beschikbareStappen}=await import('../../site/techniek/oefenen/motor.js');
+  for(const [list,scenes,oef] of [[bike,bikeScenes,bikeOef],[rail,railScenes,railOef]])for(const module of list){
+    const om=oefenModule(module,scenes[module.id],oef[module.id]);
+    for(const stap of beschikbareStappen(om)){
+      const ronde=nieuweRonde(om,stap.id,2,maakRng(7));
+      for(const id of ronde.reeks)assert.ok(maakVraag(om,id,2,maakRng(3)),module.code+' '+id);
     }
-    assert.equal(prompts.size,6,module.code+' '+level);
   }
 });

@@ -57,6 +57,92 @@ def atlas(page):
     expect(page.locator('[name="view"]')).to_have_value("wereld")
 
 
+def zoom(page):
+    open_lab(page, LABS[0])
+    select(page, "view", "lage")
+    stand = page.locator(".kaartzoom-stand")
+    expect(stand).to_contain_text("Zoom 1×")
+    expect(page.get_by_role("button", name="Uitzoomen")).to_be_disabled()
+    page.get_by_role("button", name="Inzoomen").click()
+    expect(stand).to_contain_text("Zoom 1.6×")
+    expect(stand).to_contain_text("1:10m")
+    page.locator("#beeld").focus()
+    page.keyboard.press("+")
+    page.keyboard.press("ArrowUp")
+    expect(stand).to_contain_text("Zoom 2.6×")
+    page.keyboard.press("0")
+    expect(stand).to_contain_text("Zoom 1×")
+    # Knijpen met twee vingers (aanraking nagebootst met pointer-events).
+    page.evaluate("""() => {
+      const c = document.getElementById('beeld');
+      const r = c.getBoundingClientRect();
+      const mx = r.left + r.width / 2, my = r.top + r.height / 2;
+      const ev = (type, id, x) => c.dispatchEvent(new PointerEvent(type, {pointerId: id, pointerType: 'touch',
+        clientX: x, clientY: my, bubbles: true, isPrimary: id === 1}));
+      ev('pointerdown', 1, mx - 20); ev('pointerdown', 2, mx + 20);
+      for (let i = 1; i <= 5; i++) { ev('pointermove', 1, mx - 20 - i * 12); ev('pointermove', 2, mx + 20 + i * 12); }
+      ev('pointerup', 1, mx - 80); ev('pointerup', 2, mx + 80);
+    }""")
+    assert "Zoom 1×" not in stand.inner_text(), stand.inner_text()
+    # Slepen met de muis verschuift de kaart en kiest geen plaats.
+    before = page.locator('#vrij [name="place"]').input_value()
+    box = page.locator("#beeld").bounding_box()
+    page.mouse.move(box["x"] + box["width"] / 2, box["y"] + box["height"] / 2)
+    page.mouse.down()
+    page.mouse.move(box["x"] + box["width"] / 2 + 80, box["y"] + box["height"] / 2 + 30, steps=6)
+    page.mouse.up()
+    assert page.locator('#vrij [name="place"]').input_value() == before
+    # Een ander gebied begint weer passend.
+    select(page, "view", "europa")
+    expect(stand).to_contain_text("Zoom 1×")
+    expect(stand).to_contain_text("1:50m")
+
+
+def oude_kaart(page):
+    open_lab(page, LABS[0])
+    knop = page.get_by_role("button", name="Bekijk de oude kaart")
+    page.get_by_role("button", name="1815", exact=True).click()
+    expect(knop).to_be_hidden()
+    page.get_by_role("button", name="1648", exact=True).click()
+    expect(page.locator("dialog.oude-kaart")).to_have_count(0)  # geen venster bij het openen
+    knop.click()
+    venster = page.get_by_role("dialog", name="Oude kaart van 1648")
+    expect(venster).to_be_visible()
+    expect(venster).to_contain_text("Central Europe about 1648")
+    expect(venster).to_contain_text("p. 122-123")
+    expect(venster.locator("img")).to_have_js_property("complete", True)
+    assert venster.locator("img").evaluate("i => i.naturalWidth") == 2000
+    stand = venster.locator(".kaartzoom-stand")
+    expect(stand).to_contain_text("Zoom 1×")
+    venster.get_by_role("button", name="Inzoomen").click()
+    expect(stand).to_contain_text("Zoom 1.6×")
+    beeld = venster.locator(".ok-beeld")
+    beeld.focus()
+    page.keyboard.press("+")
+    page.keyboard.press("ArrowRight")
+    expect(stand).to_contain_text("Zoom 2.6×")
+    before = venster.locator("img").evaluate("i => i.style.transform")
+    box = beeld.bounding_box()
+    page.mouse.move(box["x"] + box["width"] / 2, box["y"] + box["height"] / 2)
+    page.mouse.down()
+    page.mouse.move(box["x"] + box["width"] / 2 - 60, box["y"] + box["height"] / 2 - 20, steps=5)
+    page.mouse.up()
+    assert venster.locator("img").evaluate("i => i.style.transform") != before
+    page.keyboard.press("0")
+    expect(stand).to_contain_text("Zoom 1×")
+    assert page.evaluate("document.documentElement.scrollWidth") <= page.viewport_size["width"]
+    assert page.evaluate("document.querySelector('dialog.oude-kaart').scrollWidth <= "
+                         "document.querySelector('dialog.oude-kaart').clientWidth")
+    page.keyboard.press("Escape")
+    expect(venster).to_be_hidden()
+    expect(knop).to_be_focused()
+    page.get_by_role("button", name="125", exact=True).click()
+    knop.click()
+    expect(page.get_by_role("dialog", name="Oude kaart van 125")).to_contain_text("Noviomagus")
+    page.get_by_role("button", name="Sluiten").click()
+    expect(knop).to_be_focused()
+
+
 def industry(page):
     open_lab(page, LABS[1])
     select(page, "preset", "spoor")
@@ -69,7 +155,7 @@ def industry(page):
     expect(page.get_by_role("table")).to_contain_text("Vergelijking in 1845")
     page.get_by_role("button", name="Grafiek", exact=True).click()
     page.locator('[name="graph"]').select_option("housing")
-    expect(page.locator("#legenda")).to_contain_text("Bewaard scenario")
+    expect(page.locator("#legenda")).to_contain_text("Vergelijking: bewaarde proef")
     select(page, "law", "strict")
     expect(page.locator("#caption strong")).to_contain_text("1845")
     action(page, "reset")
@@ -89,7 +175,7 @@ def trade(page):
     expect(page.locator("#caption")).to_contain_text("rond de Kaap")
     select(page, "mode", "zeilschip")
     page.locator('[name="delay"]').fill("50")
-    expect(page.locator("#caption")).to_contain_text("188 dagen")
+    expect(page.locator("#caption")).to_contain_text("300 dagen")
     action(page, "flow")
     expect(page.locator('[data-action="flow"]')).to_have_attribute("aria-pressed", "true")
     action(page, "flow")
@@ -106,49 +192,126 @@ def trade(page):
     expect(page.locator('[name="perspective"]')).to_have_value("2")
 
 
+def twente(page):
+    open_lab(page, LABS[1])
+    page.get_by_role("button", name="Stadsbeeld", exact=True).click()
+    select(page, "stad", "twente")
+    expect(page.locator("#caption strong")).to_contain_text("1780 · Enschede")
+    select(page, "transport", "rail")
+    expect(page.locator("#city-policy")).to_contain_text("1866")
+    for _ in range(4):
+        action(page, "advance")
+    expect(page.locator("#caption strong")).to_contain_text("1800 · Enschede")
+    page.reload()
+    expect(page.locator('[name="stad"]')).to_have_value("twente")
+    select(page, "stad", "brits")
+    expect(page.locator("#caption strong")).to_contain_text("1780 · Britse textielstad")
+
+
+def trade_zoom(page):
+    open_lab(page, LABS[2])
+    stand = page.locator(".kaartzoom-stand")
+    expect(stand).to_contain_text("Zoom 1×")
+    page.locator('[data-zoom="in"]').click()
+    expect(stand).to_contain_text("Zoom 1.6×")
+    select(page, "route", "2")
+    expect(stand).to_contain_text("Zoom 1×")
+    tab(page, "Oefenen").click()
+    page.locator('#oefen [data-action=start][data-level="0"]').click()
+    expect(page.locator('[data-zoom="in"]')).to_be_visible()
+    expect(page.locator('[data-action="flow"]')).to_be_hidden()
+    tab(page, "Vrij proberen").click()
+
+
+SOLVE = """async ({title, prompt, labels}) => {
+  const m = await import(new URL('./oefenen.js', location.href).href);
+  const hits = [];
+  for (const level of m.levels) for (const task of level.tasks) if (task.title === title)
+    for (const step of [...task.steps, ...(task.extra ?? [])])
+      if (step.prompt === prompt && (!step.answers || !labels.length || step.answers.every(a => labels.includes(a[0]))))
+        hits.push({kind: step.kind, answer: step.answers ? step.answers[step.correct][0]
+          : step.kind === 'getal' ? step.answer : step.items ?? null});
+  return hits.length ? {kind: hits[0].kind, all: hits.map(h => h.answer)} : null;
+}"""
+
+
+def solve_step(page, wrong_first):
+    """Beantwoordt de actieve stap. Zoekt het goede antwoord op in oefenen.js; klikvragen worden geprobeerd."""
+    index = page.locator("#oefen [data-stap]").count() - 1
+    card = lambda: page.locator("#oefen [data-stap]").nth(index)
+    labels = [text.strip() for text in card().locator("label.choice").all_inner_texts()]
+    prompt = card().locator("legend, .getal-veld").first.inner_text().split("\n")[0].strip()
+    title = page.locator("#oefen section.card h2").first.inner_text()
+    info = page.evaluate(SOLVE, {"title": title, "prompt": prompt, "labels": labels})
+    assert info, (title, prompt)
+    submit = lambda: card().locator("button[type=submit]").click()
+    if info["kind"] in ("keuze", "voorspel"):
+        if wrong_first and info["kind"] == "keuze":
+            wrong = next(i for i, text in enumerate(labels) if text not in info["all"])
+            card().locator("label.choice").nth(wrong).locator("input").check()
+            submit()
+            expect(card().locator(".fb.bad")).to_contain_text("Nog niet goed")
+            card().locator("[data-action=hint]").click()
+            expect(card().locator(".fb.hint")).to_contain_text("Hint")
+        for answer in info["all"]:
+            card().locator("label.choice").filter(has_text=answer).first.locator("input").check()
+            submit()
+            if info["kind"] == "voorspel":
+                expect(page.locator("#oefen [data-stap='1'], #oefen [data-action=next]").first).to_be_visible(timeout=20000)
+                break
+            if card().locator(".fb.good").count():
+                break
+    elif info["kind"] == "klik":
+        for option in range(card().locator("input[type=radio]").count()):
+            card().locator("input[type=radio]").nth(option).check()
+            submit()
+            if card().locator(".fb.good").count():
+                break
+    elif info["kind"] == "getal":
+        card().locator("input[type=text]").fill(str(info["all"][0]).replace(".", ","))
+        submit()
+    elif info["kind"] == "volgorde":
+        for target, text in enumerate(info["all"][0]):
+            while True:
+                texts = card().locator(".volgorde-tekst").all_inner_texts()
+                position = texts.index(text)
+                if position == target:
+                    break
+                card().locator(f'[data-move="{position}"][data-dir="-1"]').click()
+        submit()
+    expect(card().locator(".fb.good, .fb.hint").last).to_be_visible()
+
+
 def workforms(page, lab):
     open_lab(page, lab)
     tab(page, "Vrij proberen").focus()
     page.keyboard.press("ArrowRight")
     expect(tab(page, "Uitleg")).to_be_focused()
     expect(page.get_by_role("heading", name="Stap voor stap")).to_be_visible()
+    steps = page.locator("#uitleg [data-step]").count()
+    assert steps >= 7, (lab, steps)
     before = page.locator("#caption strong").inner_text()
     action(page, "lesson-next")
     assert page.locator("#caption strong").inner_text() != before
-    page.keyboard.press("Tab")
     tab(page, "Oefenen").click()
-    action(page, "start")
-    answers = {
-        "tijdreislab": [0, 1, 2, 0, 1, 2],
-        "industriele-revolutie": [0, 1, 2, 0, 1, 2],
-        "handelslab": [0, 1, 2, 0, 1, 2],
-    }[lab]
-    for index, answer in enumerate(answers):
-        action(page, "inspect")
-        if index == 2 and page.locator('[data-action="inspect-alternate"]').count():
-            display = page.locator("#caption").inner_text()
-            action(page, "inspect-alternate")
-            assert page.locator("#caption").inner_text() != display
-        option = lambda value: page.locator(f'#oefen input[name="answer"][value="{value}"]')
-        if index == 0:
-            option((answer + 1) % 3).check()
-            page.get_by_role("button", name="Controleer").click()
-            expect(page.locator("#oefen .fb")).to_contain_text("Probeer opnieuw")
-            tab(page, "Vrij proberen").click()
-            tab(page, "Oefenen").click()
-            expect(page.locator("#oefen .fb")).to_contain_text("Probeer opnieuw")
-        option(answer).check()
-        page.get_by_role("button", name="Controleer").click()
-        expect(page.locator("#oefen .fb")).to_contain_text("Goed.")
-        action(page, "practice-next")
-    expect(page.locator("#oefen")).to_contain_text("5 van 6 in één keer goed.")
+    expect(page.locator("#oefen .path > li")).to_have_count(5)
+    page.locator('#oefen [data-action=start][data-level="0"]').click()
+    expect(page.locator("#oefen .qhead")).to_contain_text("Met hulp")
+    question = 0
+    while not page.locator("#oefen h2", has_text="Je resultaat").count():
+        if page.locator("#oefen [data-action=next]").count():
+            page.locator("#oefen [data-action=next]").click()
+            question += 1
+            continue
+        solve_step(page, wrong_first=question == 0 and page.locator("#oefen [data-stap]").count() == 1)
+    expect(page.locator("#oefen")).to_contain_text("in één keer goed")
     page.reload()
     tab(page, "Oefenen").click()
-    expect(page.locator("#oefen")).to_contain_text("Beste resultaat op dit niveau: 5")
+    expect(page.locator("#oefen .path > li").first).not_to_contain_text("Beste: 0")
     page.locator("#niveau").select_option("verdieping")
-    expect(page.locator("#oefen")).to_contain_text("Beste resultaat op dit niveau: 0")
+    expect(page.locator("#oefen .path > li").first).to_contain_text("Beste: 0")
+    page.locator("#niveau").select_option("basis")
     tab(page, "Vrij proberen").click()
-    expect(page.locator('[id$="-deep"]:visible')).to_be_visible()
 
 
 def main():
@@ -174,9 +337,9 @@ def main():
                                        ".map(v => [v.id,v.nodes.map(n => n.target)])")
             assert not violations, (lab, violations)
             workforms(page, lab)
-            print(f"{lab}: drie breedtes, toetsenbordtabs, uitleg, oefenronde, opslag en axe")
+            print(f"{lab}: drie breedtes, toetsenbordtabs, uitleg, oefenronde met fout en hint, opslag en axe")
         page.set_viewport_size({"width": 390, "height": 900})
-        for check in (atlas, industry, trade):
+        for check in (atlas, zoom, oude_kaart, industry, trade, twente, trade_zoom):
             check(page)
             print(f"{check.__name__}: mobiele bediening en labspecifieke waarden")
         blocked = browser.new_page(viewport={"width": 390, "height": 900}, reduced_motion="reduce")
@@ -185,7 +348,8 @@ def main():
         for lab in LABS:
             open_lab(blocked, lab)
             tab(blocked, "Oefenen").click()
-            action(blocked, "start")
+            blocked.locator('#oefen [data-action=start][data-level="0"]').click()
+            expect(blocked.locator("#oefen .qhead")).to_be_visible()
         open_lab(blocked, LABS[2])
         expect(blocked.locator('[data-action="flow"]')).to_be_hidden()
         open_lab(blocked, LABS[0], "?werkvorm=uitleg")

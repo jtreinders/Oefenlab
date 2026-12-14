@@ -10,8 +10,10 @@ export const sports = {
   }},
   volleybal: {length: 18, width: 9, formations: {'Posities 1 t/m 6': [3, 3]}},
   hockey: {length: 91.4, width: 55, formations: {
-    '4-3-3': [1, 4, 3, 3], '4-4-2': [1, 4, 4, 2], '3-4-3': [1, 3, 4, 3]
+    'K-1-3-3-3': [1, 1, 3, 3, 3], 'K-3-1-3-3': [1, 3, 1, 3, 3], 'K-3-4-3': [1, 3, 4, 3], 'K-1-3-4-2': [1, 1, 3, 4, 2]
   }},
+  // Korfbal (IKF 2024): 40 × 20 m, twee vakken, palen op een zesde van de lengte. Alleen gebruikt door lo/korfbal.
+  korfbal: {length: 40, width: 20, formations: {'2 + 2 per vak': [2, 2, 2, 2]}},
   handbal: {length: 40, width: 20, formations: {
     '6-0 verdediging': [1, 6], '5-1 verdediging': [1, 5, 1], '3-2-1 verdediging': [1, 3, 2, 1]
   }}
@@ -32,9 +34,9 @@ export function formation(sportId, name) {
       .forEach(([x, y]) => values.push(point(x * length, y * width)));
   } else {
     rows.forEach((count, row) => {
-      // Vier linies tot x = 0,44: de voorste linie blijft zo duidelijk vóór de middenlijn
+      // Linies tot x = 0,44: de voorste linie blijft zo duidelijk vóór de middenlijn
       // en overlapt niet met de gespiegelde voorste linie van team B.
-      let x = sportId === 'handbal' && row ? .22 + (row - 1) * .075 : .065 + row * .125;
+      let x = sportId === 'handbal' && row ? .22 + (row - 1) * .075 : .065 + row * .375 / (rows.length - 1);
       if (sportId === 'basketbal') x = .13 + row * .13;
       for (let i = 0; i < count; i++) {
         const y = count === 1 ? .5 : .12 + i * .76 / (count - 1);

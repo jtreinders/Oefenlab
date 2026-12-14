@@ -5,6 +5,7 @@ import {compressor,treatment,cylinder,valve,vacuum,objects,faults,diagnoseMotion
 import {compressorView,treatmentView,cylinderView,valveView,vacuumView} from './beeld.js';
 import {builder} from './schakeling.js';
 import {questions} from './vragen.js';
+import {oefenvragen} from './oefenvragen.js';
 
 const supply=R('supply','Toevoerdruk','bar overdruk',6,0,10,0.1);
 const pressure=R('pressure','Luchtdruk','bar overdruk',6,0,10,0.1);
@@ -152,4 +153,4 @@ export const modules = [
     }
   }
 ];
-modules.forEach((module,index)=>{module.questions=questions[index];module.calculate=airCalculations[module.id];});
+modules.forEach((module,index)=>{module.questions=questions[index];module.calculate=airCalculations[module.id];module.oefenen=oefenvragen[module.id];});

@@ -85,3 +85,9 @@ summary { cursor: pointer; align-content: center; }
     padding: .4rem .6rem; border: 1px solid var(--line); border-radius: 6px; font-weight: 700;
   }
 }
+/* Oefenen op het model */
+.oef-niveaukeuze { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-bottom: 12px; padding: 10px 12px; }
+.oef-niveaukeuze select { width: auto; flex: 1 1 12rem; min-height: 44px; }
+.meter-grid .oef-dek { background: repeating-linear-gradient(135deg, #eef2f6 0 8px, #e2e8f0 8px 16px); }
+.meter-grid .oef-markeer { outline: 3px solid var(--vak); outline-offset: 1px; background: var(--vak-soft); }
+.oef-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

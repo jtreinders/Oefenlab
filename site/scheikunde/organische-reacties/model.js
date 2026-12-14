@@ -43,7 +43,14 @@ export function additie(s, R) {
     if (a.g[0]) t.groepen.push({p: x, g: a.g[0]}); if (a.g[1]) t.groepen.push({p: y, g: a.g[1]});
     uit.push(t);
   }
-  return {type: 'additie', start: s, reagens: a.mol, bij: null, producten: uniek(uit), voorwaarde: R === 'H2' ? 'met een katalysator (platina of nikkel)' : R === 'H2O' ? 'met een zuur als katalysator' : ''};
+  const producten = uniek(uit);
+  /* Hoofdproduct (regel van Markovnikov): bij HX en H₂O komt X of OH vooral op het C-atoom met de meeste C-buren. Gelijk aantal buren: geen hoofdproduct. */
+  let hoofd = null;
+  if (producten.length > 1 && a.g[0] && !a.g[1]) {
+    const buren = c => (c > 1 ? 1 : 0) + (c < s.n ? 1 : 0);
+    if (buren(p) !== buren(p + 1)) { const x = buren(p) > buren(p + 1) ? p : p + 1; hoofd = producten.find(t => t.groepen.some(g => g.p === x && g.g === a.g[0])) || null; }
+  }
+  return {type: 'additie', start: s, reagens: a.mol, bij: null, producten, hoofd, voorwaarde: R === 'H2' ? 'met een katalysator (platina of nikkel)' : R === 'H2O' ? 'met een zuur als katalysator' : ''};
 }
 /* ---------- eliminatie: alkanol → alkeen + H₂O ---------- */
 export function eliminatie(s) {
@@ -88,7 +95,7 @@ export function oxidatie(s) {
 /* ---------- beschrijving van een reactie in woorden en formules ---------- */
 export const TYPES = {
   substitutie: 'Een H-atoom wordt vervangen door een ander atoom (hier een halogeen). Er ontstaat ook een waterstofhalogenide.',
-  additie: 'Een molecuul wordt aan de dubbele binding gekoppeld. De C=C wordt een enkele binding; er ontstaat één product.',
+  additie: 'Een molecuul wordt aan de dubbele binding gekoppeld. De C=C wordt een enkele binding; de twee moleculen worden samen één molecuul.',
   eliminatie: 'Uit een molecuul wordt een klein molecuul (hier H₂O) afgesplitst. Er ontstaat een dubbele binding.',
   kraken: 'Een lang molecuul wordt in kleinere moleculen gesplitst. Er ontstaat altijd ook een alkeen.',
   verbranding: 'Reactie met zuurstof. Bij volledige verbranding ontstaan CO₂ en H₂O.',

@@ -79,10 +79,10 @@ export const LEVELS=[
   {id:'drijven',titel:'Drijven, zweven of zinken',ex:'ρ voorwerp ↔ ρ vloeistof',desc:'Vergelijk de dichtheid van het voorwerp met die van de vloeistof.',min:'bb'},
   {id:'dichtheid',titel:'Dichtheid berekenen',ex:'ρ = m : V',desc:'Bereken de dichtheid. Drijft het voorwerp?',min:'bb'},
   {id:'diepte',titel:'Dieper is meer druk',ex:'druk en diepte',desc:'Hoe hangt de druk in een vloeistof af van de diepte?',min:'bb'},
-  {id:'vloeistofdruk',titel:'Vloeistofdruk berekenen',ex:'p = ρ · h · g',desc:'Bereken de druk op een bepaalde diepte.',min:'kb'},
-  {id:'kracht',titel:'Kracht door druk',ex:'F = p · A',desc:'Hoe groot is de kracht van het water op een duikbril of een luik?',min:'kb'},
+  {id:'vloeistofdruk',titel:'Vloeistofdruk berekenen',ex:'p = ρ · h · g',desc:'Bereken de druk op een bepaalde diepte.',min:'kb',verdieping:true},
+  {id:'kracht',titel:'Kracht door druk',ex:'F = p · A',desc:'Hoe groot is de kracht van het water op een duikbril of een luik?',min:'kb',verdieping:true},
   {id:'archimedes',titel:'Opwaartse kracht',ex:'F opw = ρ · g · V',desc:'De wet van Archimedes en drijven.',min:'hv'},
-  {id:'mix',titel:'Alles door elkaar',ex:'alles van dit lab',desc:'Vragen uit alle onderdelen van jouw niveau.',min:'bb'},
+  {id:'mix',titel:'Alles door elkaar',ex:'alle onderdelen',desc:'Vragen uit alle onderdelen van jouw niveau.',min:'bb'},
 ];
 export const levelsVoor=nv=>LEVELS.filter(l=>vanaf(nv,l.min)).map(l=>{
   if(l.id==='dichtheid'&&nv!=='bb')return {...l,ex:'ρ = m / V'};
@@ -95,6 +95,10 @@ const tussen=(r,a,b,s)=>+(a+s*Math.floor(r()*((b-a)/s+1))).toFixed(6);
 function keuze(r,vraag,goed,fout,extra={}){const o=[goed,...fout.filter((x,i,a)=>x!==goed&&a.indexOf(x)===i)];return {soort:'keuze',vraag,opties:schud(r,o),goed,...extra};}
 function getal(vraag,antwoord,eenheid,extra={}){return {soort:'getal',vraag,antwoord,eenheid,rel:0.02,...extra};}
 const rhoTekst=(w,nv)=>HV(nv)?`${komma(w*1000)} kg/m³`:`${komma(w)} g/cm³`;
+// vloeistof: op havo/vwo de waarde uit Binas tabel 11 (water 998,2 kg/m³), net als bij vloeistofdruk
+const flTekst=(fl,nv)=>HV(nv)?`${komma(VLOEISTOFFEN[fl].b)} kg/m³`:`${komma(VLOEISTOFFEN[fl].k)} g/cm³`;
+// getal precies zoals het in de opgave staat (geen extra afronding), bijvoorbeeld 113,5
+const precies=x=>komma(x,(String(x).split('.')[1]||'').length);
 
 /* 1. Drijven, zweven of zinken */
 function genDrijven(r,nv){
@@ -102,10 +106,10 @@ function genDrijven(r,nv){
   if(soort==='een'){
     const vw=kies(r,Object.keys(VOORWERPEN)),fl=kies(r,['water','water','zeewater','spiritus']);
     const rv=VOORWERPEN[vw].rho,rf=VLOEISTOFFEN[fl].k,uit=drijft(rv,rf);
-    return {tag:'drijven',prompt:`Een blok ${VOORWERPEN[vw].naam} (${rhoTekst(rv,nv)}) gaat in ${fl} (${rhoTekst(rf,nv)}).`,groot:'Drijft, zweeft of zinkt het?',
+    return {tag:'drijven',prompt:`Een blok ${VOORWERPEN[vw].naam} (${rhoTekst(rv,nv)}) gaat in ${fl} (${flTekst(fl,nv)}).`,groot:'Drijft, zweeft of zinkt het?',
       beeld:{scene:'bak',voorwerp:vw,vloeistof:fl,los:false},
       stappen:[keuze(r,'Wat doet het blok?',uit,['drijft','zweeft','zinkt'],{hint:'Kleinere dichtheid dan de vloeistof: drijven. Groter: zinken. Even groot: zweven.',toon:{los:true}})],
-      samen:`${rhoTekst(rv,nv)} ${rv<rf?'<':'>'} ${rhoTekst(rf,nv)}: ${uit}`};
+      samen:`${rhoTekst(rv,nv)} ${rv<rf?'<':'>'} ${flTekst(fl,nv)}: ${uit}`};
   }
   const [a,b]=schud(r,Object.keys(VOORWERPEN).filter(x=>VOORWERPEN[x].rho<1)).slice(0,2),ra=VOORWERPEN[a].rho,rb=VOORWERPEN[b].rho,diep=ra>rb?a:b;
   return {tag:'hoe diep',prompt:`Een blok ${VOORWERPEN[a].naam} (${rhoTekst(ra,nv)}) en een even groot blok ${VOORWERPEN[b].naam} (${rhoTekst(rb,nv)}) drijven in water.`,groot:'Welk blok steekt het diepst in het water?',
@@ -123,11 +127,11 @@ function genDichtheid(r,nv){
   const V=kies(r,[10,20,25,40,50,80,100,125,200]),m=+(rho*V).toPrecision(4);
   const d=nv==='bb'?' : ':' / ';
   const st=[keuze(r,'Welke formule gebruik je?',formule('dichtheid',nv),[`ρ = V${d}m`,nv==='bb'?'ρ = m × V':'ρ = m · V'],{hint:`Binas ${BINAS.dichtheid[nv]}.`}),
-    getal('Bereken de dichtheid in g/cm³.',rho,'g/cm³',{rel:0.015,hint:`ρ = ${komma(m)} g${d}${komma(V)} cm³`})];
+    getal('Bereken de dichtheid in g/cm³.',rho,'g/cm³',{rel:0.015,hint:`ρ = ${precies(m)} g${d}${komma(V)} cm³`})];
   st.push(keuze(r,'Drijft dit blok in water (1,00 g/cm³)?',rho<1?'Ja, het drijft.':'Nee, het zinkt.',[rho<1?'Nee, het zinkt.':'Ja, het drijft.'],{hint:'Vergelijk met de dichtheid van water.',toon:{los:true}}));
-  if(metaal&&vanaf(nv,'kb'))st.push(keuze(r,'Van welk metaal is het blok gemaakt? Kijk in Binas.',naam,schud(r,Object.keys(METALEN).filter(x=>x!==naam)).slice(0,2),{hint:`Zoek ${komma(rho)} g/cm³ op in Binas ${nv==='bb'?'tabel 13':'tabel 15'}.`}));
-  return {tag:'dichtheid',prompt:`Een blok heeft een massa van ${komma(m)} g en een volume van ${komma(V)} cm³.`,groot:'Bereken de dichtheid',
-    beeld:{scene:'bak',voorwerp:metaal?(naam==='aluminium'?'aluminium':'ijzer'):naam,vloeistof:'water',los:false,naamVerborgen:true},stappen:st,samen:`ρ = ${komma(m)} : ${komma(V)} = ${komma(rho)} g/cm³`};
+  if(metaal&&vanaf(nv,'kb'))st.push(keuze(r,'Van welk metaal is het blok gemaakt? Kijk in Binas.',naam,schud(r,Object.keys(METALEN).filter(x=>x!==naam)).slice(0,2),{hint:`Zoek ${precies(rho)} g/cm³ op in Binas ${nv==='bb'?'tabel 13':'tabel 15'}.`}));
+  return {tag:'dichtheid',prompt:`Een blok heeft een massa van ${precies(m)} g en een volume van ${komma(V)} cm³.`,groot:'Bereken de dichtheid',
+    beeld:{scene:'bak',voorwerp:metaal?(naam==='aluminium'?'aluminium':'ijzer'):naam,vloeistof:'water',los:false,naamVerborgen:true},stappen:st,samen:`ρ = ${precies(m)}${d}${komma(V)} = ${precies(rho)} g/cm³`};
 }
 
 /* 3. Dieper is meer druk */
@@ -153,10 +157,10 @@ function genVloeistofdruk(r,nv){
   st.push(getal(`Zoek de dichtheid van ${P.fl} op (${rho.e}).`,rho.w,rho.e,{rel:0.01,hint:`Binas ${rho.tabel}: ${komma(rho.w)} ${rho.e}.`}));
   if(!HV(nv))st.push(getal('Reken de dichtheid om naar kg/m³.',rhoSI,'kg/m³',{hint:'1 g/cm³ = 1000 kg/m³. Vermenigvuldig met 1000.'}));
   st.push(keuze(r,'Welke formule gebruik je?',formule('vloeistofdruk',nv).replace(/<[^>]+>/g,''),HV(nv)?['p = ρ · g / h','p = ρ / (g · h)']:['p = ρ · g / h','p = h / (ρ · g)'],{hint:`Binas ${BINAS.vloeistofdruk[nv]}.`}));
-  st.push(getal('Bereken de vloeistofdruk in Pa.',p,'Pa',{hint:HV(nv)?`p = ${komma(rhoSI)} · ${g} · ${komma(h)}`:`p = ${komma(rhoSI)} · ${komma(h)} · ${g}`,toon:{toonP:true}}));
+  st.push(getal('Bereken de vloeistofdruk in Pa.',p,'Pa',{hint:HV(nv)?`p = ${komma(rhoSI)} · ${komma(g)} · ${komma(h)}`:`p = ${komma(rhoSI)} · ${komma(h)} · ${komma(g)}`,toon:{toonP:true}}));
   if(vanaf(nv,'gt')&&r()<.4)st.push(getal('Hoeveel kPa is dat?',p/1000,'kPa',{hint:'1 kPa = 1000 Pa.'}));
   return {tag:'vloeistofdruk',prompt:P.zin.replace('{h}',`${komma(h)} m`),groot:'Bereken de vloeistofdruk',beeld:{scene:'druk',vloeistof:P.fl,duiker:Math.min(h,30),toonP:false},
-    stappen:st,samen:`p = ${komma(rhoSI)} · ${g} · ${komma(h)} = ${komma(p)} Pa`};
+    stappen:st,samen:HV(nv)?`p = ${komma(rhoSI)} · ${komma(g)} · ${komma(h)} = ${komma(p)} Pa`:`p = ${komma(rhoSI)} · ${komma(h)} · ${komma(g)} = ${komma(p)} Pa`};
 }
 
 /* 5. Kracht door druk: F = p · A */

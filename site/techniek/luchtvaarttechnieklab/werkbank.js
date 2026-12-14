@@ -1,9 +1,11 @@
 import {modules} from './lessen.js';
 import {draw} from './beeld.js';
-import {calculations} from './rekenvragen.js';
-import {readMetric,makeQuestion,plot} from './werkvormen.js';
+import {readMetric,plot} from './werkvormen.js';
 import {values} from './lesbouw.js';
-import {defs, repeat} from './tekenen.js';
+import {defs} from './tekenen.js';
+import {oefenvragen} from './oefenvragen.js';
+import {maakOefenen} from '../oefenen/oefenen.js';
+import {svgModule} from '../oefenen/adapter-werkbank.js';
 
 const $ = id=>document.getElementById(id);
 const esc = value=>String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[char]);
@@ -13,7 +15,6 @@ const motion = matchMedia('(prefers-reduced-motion: reduce)');
 const storageKey = document.body.dataset.lab+'-voortgang';
 const tabs = ['oefen','vrij','uitleg'];
 const levels=['Basis','Gevorderd','Verdieping'];
-const helpNames=['Met hulp','Minder hulp','Zelfstandig'];
 const button = (text,id,secondary=true)=>`<button id="${id}" type="button" class="btn${secondary?' sec':''}">${text}</button>`;
 let saved={};
 try {saved=JSON.parse(localStorage.getItem(storageKey)) || {};} catch {}
@@ -30,6 +31,10 @@ let level=[0,1,2].includes(saved.level)?saved.level:0;
 let state, paused=motion.matches, slow=false, zoom=false, visible=false;
 let pending=0, previous=null, painted=0, sampleTime=0, noteTime=0, explanationTimer=0;
 let cachedResult;
+// Oefenen op het model (zie ../oefenen/LEESMIJ.md): dezelfde tekening als in Vrij proberen, met vragen uit het model.
+const oefenModules=new Map(modules.map(module=>[module.id,svgModule(module,{draw,readMetric,cfg:oefenvragen[module.id]??{}})]));
+const oefen=maakOefenen({panel:work,lab:document.body.dataset.lab,niveau:()=>level,vernieuw:()=>paint(true)});
+drawing.classList.add('machine-visual','oef-beeld');
 
 function initialState(module,p) {
   return module.initial ? module.initial(p) : {};
@@ -42,17 +47,14 @@ function stateFor(module) {
     if(field.values?.includes(value)||Number.isFinite(value)&&value>=field.min&&value<=field.max) p[field.id]=value;
   }
   const created={p,simulation:initialState(module,p),time:0,phase:0,history:[],part:0,view:'scene',step:0,
-    progress:saved.progress?.[module.id]??{}, rounds:new Map(), baseline:null, note:''};
+    baseline:null, note:''};
   states.set(module.id,created);
   return created;
 }
 function persist() {
-  const params={...saved.params}, progress={...saved.progress};
-  for(const [id,s] of states) {
-    params[id]=s.p;
-    progress[id]=s.progress;
-  }
-  try {localStorage.setItem(storageKey,JSON.stringify({module:active.id,level,params,progress}));} catch {}
+  const params={...saved.params};
+  for(const [id,s] of states) params[id]=s.p;
+  try {localStorage.setItem(storageKey,JSON.stringify({module:active.id,level,params}));} catch {}
 }
 function route() {
   history.replaceState(null,'',`#${active.id}/${mode}`);
@@ -62,10 +64,6 @@ function modelState() {
     const step=active.steps[state.step];
     const p={...defaults(active),...step[2]};
     return [p,step[3]??initialState(active,p),.45+state.step*.31];
-  }
-  if(mode==='oefen') {
-    const p=defaults(active);
-    return [p,initialState(active,p),0];
   }
   return [state.p,state.simulation,state.phase];
 }
@@ -161,14 +159,14 @@ function show() {
   $('view-label').hidden=mode!=='vrij';
   $('transport').hidden=mode!=='vrij';
   $('componentos').hidden=mode==='oefen';
-  measurements.hidden=mode==='oefen';
   compare.hidden=true;
-  $('caption').textContent=mode==='uitleg'?active.steps[state.step][0]:
-    'Gestippelde lijnen tonen stroming. Kies een genummerd onderdeel voor uitleg.';
+  // Het bijschrift past bij het onderdeel: alleen waar stippellijnen echt stroming tonen, staat dat erbij (#1420).
+  $('caption').textContent=mode==='uitleg'?active.steps[state.step][0]:mode==='oefen'?'':
+    (active.bijschrift?active.bijschrift+' ':'')+'Kies een genummerd onderdeel voor uitleg.';
   paintPart();
   if(mode==='vrij') freePanel();
   if(mode==='uitleg') explainPanel();
-  if(mode==='oefen') practicePanel();
+  if(mode==='oefen') oefen.toon(oefenModules.get(active.id));
   syncMotion();
   paint(true);
   enqueue();
@@ -196,7 +194,31 @@ function showPart(index) {
 function measureMarkup(result,picked=active.metrics) {
   return picked.map(metric=>`<div><dt>${esc(metric.name)}</dt><dd>${fmt(readMetric(metric,result),metric.digits)} ${esc(metric.unit)}</dd></div>`).join('');
 }
+function paintPractice() {
+  // In Oefenen bepaalt de vraag welke situatie het beeld laat zien en welke meetwaarde is afgedekt.
+  const om=oefenModules.get(active.id);
+  const ov=oefen.view();
+  const params=ov?.params??Object.fromEntries(om.inputs.map(f=>[f.id,f.value]));
+  const res=om.model(params,ov?.t??0);
+  drawing.hidden=false;graph.hidden=true;$('graph-table').hidden=true;$('transport').hidden=true;
+  svg.setAttribute('viewBox','0 0 640 360');
+  svg.setAttribute('role','img');
+  svg.setAttribute('aria-label',active.title+'. '+active.summary);
+  svg.innerHTML=defs+om.draw(params,res,ov?.t??.45);
+  oefen.decoreer(svg);
+  drawing.classList.toggle('oef-wijs',Boolean(ov?.punten));
+  const dek=ov?.dek??new Set();
+  const listing=om.metrics(res).map(m=>dek.has(m.name)
+    ?`<div class="oef-dek"><dt>${esc(m.name)}</dt><dd>? <span class="small">afgedekt</span></dd></div>`
+    :`<div${ov?.markeer===m.name?' class="oef-markeer"':''}><dt>${esc(m.name)}</dt><dd>${typeof m.value==='number'?fmt(m.value,m.digits):esc(m.value)} ${esc(m.unit)}</dd></div>`).join('');
+  if(listing!==cachedResult) {$('readout').innerHTML=listing;cachedResult=listing;}
+  measurements.hidden=!listing;
+  $('caption').textContent=ov?.punten?'Kies het genummerde punt in de tekening.':ov?'Het beeld toont de situatie uit de vraag.':'';
+}
 function paint(force) {
+  if(mode==='oefen') return paintPractice();
+  drawing.classList.remove('oef-wijs');
+  measurements.hidden=false;
   const {p,s,time,result}=viewModel();
   const onScene=mode!=='vrij'||state.view==='scene';
   drawing.hidden=!onScene;
@@ -207,7 +229,7 @@ function paint(force) {
     svg.setAttribute('viewBox',zoom?'59 31 522 298':'0 0 640 360');
     svg.setAttribute('aria-label',active.title+'. '+(mode==='uitleg'?active.steps[state.step][0]:active.summary));
     svg.innerHTML=defs+draw(active.id,p,result,time)+(
-      mode==='oefen'?'':active.parts.map(([name,,x,y],i)=>`<g class="hotspot" data-part="${i}" opacity="${i===state.part?1:.84}">
+      active.parts.map(([name,,px,py],i)=>[name,...(active.partPositions?.(p,result)?.[i]??[px,py])]).map(([name,x,y],i)=>`<g class="hotspot" data-part="${i}" opacity="${i===state.part?1:.84}">
         <title>${esc(name)}</title><circle cx="${x}" cy="${y}" r="22" fill="transparent"/>
         <circle cx="${x}" cy="${y}" r="10" fill="${i===state.part?'#9e3717':'#ffffff'}" stroke="#a34327" stroke-width="2.1"/>
         <text x="${x}" y="${y+4}" text-anchor="middle" fill="${i===state.part?'#fff':'#842e17'}">${i+1}</text></g>`).join(''));
@@ -218,7 +240,7 @@ function paint(force) {
     $('plot').setAttribute('aria-label',descriptor.lines.map(l=>l.name).join(', ')+' per '+descriptor.x);
     if(force||!$('graph-table').open) $('points').innerHTML=table;
   }
-  if(mode!=='oefen'&&(force||state.time>=noteTime+.6)) {
+  if(force||state.time>=noteTime+.6) {
     const listing=measureMarkup(result);
     if(listing!==cachedResult) {
       $('readout').innerHTML=listing;
@@ -341,68 +363,6 @@ function explainPanel() {
       explanationTimer=setTimeout(progress,3900);
     }
     show(); $('play-guide').focus();
-  };
-}
-
-function practicePanel() {
-  const round=state.rounds.get(level);
-  if(!round) {
-    work.innerHTML=`<section class="card"><h2>Leerpad</h2><p>Beantwoord zes vragen. Vijf vragen in één keer goed betekent dat je dit niveau beheerst.</p>
-      <ol class="path">${levels.map((name,i)=>`<li><span class="lvnum">${state.progress[i]?'✓':i+1}</span><div class="lvtxt"><strong>${name}</strong><br>${['Herken het principe en lees cijfers af.','Bereken een meetwaarde in een nieuwe situatie.','Kwantificeer verschillen tussen twee situaties.'][i]}</div><button type="button" class="btn ${level===i?'':'sec'}" data-start="${i}">${state.progress[i]?'Herhaal':'Start'} <span class="visually-hidden">${name}</span></button></li>`).join('')}</ol></section>`;
-    for(const b of work.querySelectorAll('[data-start]')) b.onclick=()=>{
-      level=Number(b.dataset.start);levelChooser.value=level;
-      const questions=Array.from({length:6},(_,i)=>makeQuestion(active,level,i,Math.floor(Math.random()*17),calculations[active.id]));
-      state.rounds.set(level,{questions,index:0,correct:0,streak:0,help:0,miss:false,value:'',feedback:null,done:false});
-      practicePanel();$('q-title').focus();persist();
-    };
-    return;
-  }
-  if(round.index===6) {
-    work.innerHTML=`<section class="card"><h2 id="q-title" tabindex="-1">Resultaat</h2>
-      <p role="status"><strong>${round.correct} van 6</strong> in één keer goed. ${round.correct>=5?'Je beheerst dit niveau.':'Oefen deze meetproef nog een keer.'}</p>
-      ${button('Terug naar leerpad','stop',false)}</section>`;
-    $('stop').onclick=()=>{state.rounds.delete(level);practicePanel();};
-    return;
-  }
-  const question=round.questions[round.index];
-  const options=question.options
-    ? `<fieldset><legend>Kies een antwoord</legend>${question.options.map((o,i)=>`<label class="answer"><input name="answer" type="radio" value="${i}" ${String(i)===round.value?'checked':''} ${round.done?'disabled':''}>${esc(o)}</label>`).join('')}</fieldset>`
-    : `<label class="field" for="answer">Antwoord ${esc(question.unit?'in '+question.unit:'')}<input type="text" inputmode="decimal" id="answer" value="${esc(round.value)}" ${round.done?'disabled':''}></label>`;
-  work.innerHTML=`<section class="card"><h2 id="q-title" tabindex="-1">Vraag ${round.index+1} van 6</h2>
-    <p>${['●●●','●●○','●○○'][round.help]} ${helpNames[round.help]} · ${levels[level]}</p>
-    <div class="card step"><h3>1. Lees de situatie</h3><p>${esc(question.context)}</p></div>
-    <form id="exercise" class="card step"><h3>2. Geef je antwoord</h3><p>${esc(question.prompt)}</p>
-      ${options}
-      <div class="scenario-row">${round.done?button(round.index===5?'Bekijk je resultaat':'Volgende vraag →','advance',false):
-      '<button class="btn" type="submit">Controleer</button>'}${button('Stoppen','stop')}</div>
-      ${!round.done&&round.help<2?`<details><summary>Hint</summary><p>${esc(question.hint)}</p></details>`:''}
-      <div class="fb ${round.feedback?.good?'good':'bad'}" role="status">${round.feedback?`<strong>${round.feedback.good?'Goed!':'Kijk nog eens.'}</strong> ${esc(round.feedback.text)}`:''}</div>
-    </form></section>`;
-  const form=$('exercise');
-  form.oninput=event=>{round.value=event.target.value;};
-  form.onsubmit=event=>{
-    event.preventDefault();
-    if(round.done) return;
-    if(!round.value.trim()) {round.feedback={good:false,text:'Kies of typ eerst een antwoord.'};practicePanel();$('exercise').querySelector('input')?.focus();return;}
-    const given=Number(round.value.trim().replace(',','.'));
-    const good=question.options?given===question.answer:Number.isFinite(given)&&
-      Math.abs(given-question.answer)<=question.tolerance;
-    round.feedback={good,text:good?question.feedback:question.hint+' Probeer opnieuw.'};
-    if(good) {
-      round.done=true;
-      if(!round.miss) {
-        round.correct++;round.streak++;
-        if(round.streak>=(round.help===0?2:3)) {round.streak=0;round.help=Math.min(2,round.help+1);}
-      }
-    } else {round.miss=true;round.streak=0;round.help=Math.max(0,round.help-1);}
-    practicePanel();
-    ($('advance')??$('exercise').querySelector('input'))?.focus();
-  };
-  $('stop').onclick=()=>{state.rounds.delete(level);practicePanel();};
-  if($('advance')) $('advance').onclick=()=>{
-    round.index++;round.miss=false;round.value='';round.feedback=null;round.done=false;
-    if(round.index===6&&round.correct>=5) state.progress[level]=true;
-    practicePanel();$('q-title').focus();persist();
   };
 }
 

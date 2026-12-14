@@ -38,7 +38,7 @@ Datum: 2026-11-22. Status: **voorstellen, geen bouwopdrachten**. Aanvulling op `
 | T-165 | Knik van kolommen |
 | T-166 | Spanningsconcentratie rond gaten |
 | T-167 | Mohr-cirkel |
-| T-168 | Vermoeiingsbreuk en S-N kromme |
+| T-168 | Vermoeiingsbreuk en S-N kromme [Proef](../site/techniek/mechanismenlab/#vermoeiing/vrij) · In ontwikkeling. Wisselende asbuiging, kerf en voorbeeld-S–N-kromme. · [#1392](https://github.com/jtreinders/Oefenlab/pull/1392) |
 | T-169 | Contactspanningen in lagers |
 | T-170 | Thermische uitzettingsspanningen |
 | T-171 | Trillingsisolatie ontwerp |
@@ -97,9 +97,9 @@ Datum: 2026-11-22. Status: **voorstellen, geen bouwopdrachten**. Aanvulling op `
 | T-209 | Anti-windup regeling. [In ontwikkeling](../site/techniek/regeltechnieklab/#tuners/vrij). Zie [Regeltechnieklab](regeltechnieklab.md). |
 | T-210 | Toestandsruimte simulatie |
 | T-211 | Discrete regeling en sampletijd. [In ontwikkeling](../site/techniek/regeltechnieklab/#digitaal/vrij). Zie [Regeltechnieklab](regeltechnieklab.md). |
-| T-212 | PLC sequentiële functiegrafiek |
+| T-212 | PLC sequentiële functiegrafiek [Proef](../site/techniek/productielab/#sorteercel/vrij) · In ontwikkeling. Vaste processtappen met transities en signaaltijdlijn. Eigen sequenties programmeren staat open. · [#1392](https://github.com/jtreinders/Oefenlab/pull/1392) |
 | T-213 | PLC foutzoeken met I/O. [In ontwikkeling](../site/techniek/storingsdiagnoselab/#plc/vrij). Zie [Storingsdiagnoselab](storingsdiagnoselab.md). |
-| T-214 | Veiligheidsinterlock logica. [Deels, onderwijsmodel contactvoorwaarde](../site/techniek/storingsdiagnoselab/#plc/vrij). Zie [Storingsdiagnoselab](storingsdiagnoselab.md). |
+| T-214 | Veiligheidsinterlock logica. [Deels, onderwijsmodel contactvoorwaarde](../site/techniek/storingsdiagnoselab/#plc/vrij). Zie [Storingsdiagnoselab](storingsdiagnoselab.md). [Proef](../site/techniek/productielab/#sorteercel/vrij) · Aanvullend in ontwikkeling. Opeenvolgende vrijgave, reset en start. · [#1392](https://github.com/jtreinders/Oefenlab/pull/1392) |
 | T-215 | Sensorruis en filtering. [In ontwikkeling](../site/techniek/regeltechnieklab/#digitaal/vrij). Zie [Regeltechnieklab](regeltechnieklab.md). |
 | T-216 | Kalibratie en meetonzekerheid |
 
@@ -171,7 +171,7 @@ Datum: 2026-11-22. Status: **voorstellen, geen bouwopdrachten**. Aanvulling op `
 | T-263 | UART SPI I2C signaalverloop |
 | T-264 | Real-time taakplanning |
 | T-265 | Embedded interrupt en timing |
-| T-266 | Machine vision objectdetectie |
+| T-266 | Machine vision objectdetectie [Proef](../site/techniek/productielab/#camera/vrij) · In ontwikkeling. Grijswaarden, drempelmasker en grootste verbonden component. · [#1392](https://github.com/jtreinders/Oefenlab/pull/1392) |
 
 ### Onderhoud en diagnose
 
@@ -185,7 +185,7 @@ Datum: 2026-11-22. Status: **voorstellen, geen bouwopdrachten**. Aanvulling op `
 | T-272 | Trillingsdiagnose lager. [In ontwikkeling](../site/techniek/storingsdiagnoselab/#trillingen/vrij). Zie [Storingsdiagnoselab](storingsdiagnoselab.md). |
 | T-273 | Thermografie foutdiagnose. [In ontwikkeling](../site/techniek/storingsdiagnoselab/#thermografie/vrij). Zie [Storingsdiagnoselab](storingsdiagnoselab.md). |
 | T-274 | Conditiebewaking motor. [Deels, metingen in afzonderlijke toestanden](../site/techniek/storingsdiagnoselab/#thermografie/vrij). Zie [Storingsdiagnoselab](storingsdiagnoselab.md). |
-| T-275 | Onderhoudsinterval optimaliseren |
+| T-275 | Onderhoudsinterval optimaliseren [Proef](../site/techniek/mechanismenlab/#conditie/vrij) · In ontwikkeling. Effect van meetinterval op detectie en prognose. Kostenoptimalisatie staat open. · [#1392](https://github.com/jtreinders/Oefenlab/pull/1392) |
 | T-276 | Root cause analysis simulator. [Deels, diagnose van directe oorzaak zonder RCA-methoden](../site/techniek/storingsdiagnoselab/#systematisch/vrij). Zie [Storingsdiagnoselab](storingsdiagnoselab.md). |
 
 

@@ -145,3 +145,8 @@
 .wl-kringloop-stil .wl-weerbeeld,.ol-animatie-pauze .wl-weerbeeld,
 .wl-kringloop-stil .wl-begroeiing,.ol-animatie-pauze .wl-begroeiing{animation:none}
 @media(prefers-reduced-motion:reduce){.wl-proef .wl-weerbeeld,.wl-proef .wl-begroeiing{animation:none}}
+.wl-procesfocus { display: grid; gap: .3rem; padding: 8px; margin-bottom: 8px; background: var(--vak-soft); border-radius: 8px; }
+.wl-procesfocus > label { font-weight: 700; }
+.wl-procesfocus > div { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 6px; }
+.wl-procesfocus select { width: 100%; min-height: 44px; }
+.wl-procesfocus p { margin: 0; font-size: .9rem; }

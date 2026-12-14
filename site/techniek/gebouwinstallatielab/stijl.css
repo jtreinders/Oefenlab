@@ -68,3 +68,18 @@ details summary { cursor: pointer; min-height: 44px; align-content: center; }
 .rondestap { border: 0; padding: 0; margin: 0 0 12px; }
 .rondestap label { display: flex; gap: 10px; align-items: center; margin-top: 6px; }
 .rondestap input { flex: 0 0 auto; accent-color: var(--vak); }
+/* Installaties in huis: keuze in twee delen (zelfde opbouw als in installatietechnieklab/lab.css) */
+.installaties { display: flex; flex-direction: column; gap: .6rem; margin-bottom: 14px; padding: 10px; }
+.installaties .deel { display: grid; gap: .3rem; }
+.installaties .deelkop { margin: 0; font: 700 1rem/1.2 var(--font-hand, Kalam), cursive; }
+.installaties .deelknoppen { display: flex; flex-wrap: wrap; gap: .45rem; }
+.installaties a { display: inline-flex; align-items: center; min-height: 44px; padding: .35rem .7rem; border: 1px solid var(--ol-veldrand); border-radius: 999px; color: var(--ol-ink); text-decoration: none; }
+.installaties a[aria-current] { background: var(--vak); border-color: var(--vak); color: white; font-weight: bold; }
+/* Oefenen op het model */
+.oef-niveaukeuze { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-bottom: 12px; padding: 10px 12px; }
+.oef-niveaukeuze select { width: auto; flex: 1 1 12rem; }
+.oefenmeters { padding: 8px 12px 12px; }
+.oefenmeters h3 { margin: 0; font: 700 1.05rem/1.2 var(--font-hand, Kalam), cursive; }
+.oefenmeters .meter.oef-dek { background: repeating-linear-gradient(135deg, #eef2f6 0 8px, #e2e8f0 8px 16px); }
+.oefenmeters .meter.oef-markeer { outline: 3px solid var(--vak); outline-offset: 1px; background: var(--vak-soft); }
+.oef-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

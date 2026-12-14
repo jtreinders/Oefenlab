@@ -157,7 +157,7 @@ zc-5b11a8c2c3 vg ok
 zc-2a34cd8e84 vg ok
 zc-06192cf142 vg ok
 zc-09b73ceb5f vg ok
-zc-08d3629dda vg ok
+zc-08d3629dda vg x taal: Belgisch (met drie), audit 14-12-2026
 zc-f585c2ad03 vg ok
 zc-28c296bfc7 vg ok
 zc-bd61026290 vg ok
@@ -165,7 +165,6 @@ zc-e0bbddad91 vg x twijfel, spreektaal of inhoud
 zc-765a9b2990 vg ok
 zc-936f793394 vg ok
 zc-d5d08a125a vg ok
-zc-29f7504356 vg x twijfel, spreektaal of inhoud
 zc-524385ac1b vg ok
 zc-fd458db063 vg ok
 zc-41a3a6e8b1 vg ok
@@ -173,7 +172,7 @@ zc-c016da99a4 vg ok
 zc-33fb5268c2 vg ok
 zc-431b308b18 vg ok
 zc-fc25d46bcc vg ok
-zc-4ff71a7898 vg ok
+zc-4ff71a7898 vg x taal: Belgisch (naar hier), audit 14-12-2026
 zc-cec4901bdc vg ok
 zc-03227c5d63 vg ok
 zc-1ab58ab16c vg ok
@@ -182,7 +181,7 @@ zc-4d7ebebb17 vg ok
 zc-454e822899 vg ok
 zc-f8d8beb406 vg ok
 zc-bc799c2e43 vg ok
-zc-28f3ffb8c6 vg ok
+zc-28f3ffb8c6 vg x taal: onnatuurlijk (liever en liever), audit 14-12-2026
 zc-16aba6c609 vg ok
 zc-a3e7a4438b vg x twijfel, spreektaal of inhoud
 zc-8cf55f729c vg ok
@@ -200,7 +199,7 @@ zc-0f9810e701 vg ok
 zc-1854c00c55 vg ok
 zc-c8548d22a4 vg ok
 zc-09d5346e86 vg ok
-zc-3bb5ead9b6 vg ok
+zc-3bb5ead9b6 vg x taal: noch ... noch met meervoud (werken), audit 14-12-2026
 zc-fe49276b65 vg ok
 zc-c0e2355fe8 vg ok
 zc-60fa583149 vg ok

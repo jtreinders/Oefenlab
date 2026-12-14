@@ -6,10 +6,11 @@
 const LZ=naam=>['../nederlands/lezen/index.html?tab=uitleg','Oefen dit in Teksten lezen: '+naam];
 const TV=naam=>['../nederlands/tekstverbanden/index.html?tab=uitleg','Oefen dit in Tekstverbanden: '+naam];
 const TH=naam=>['../nederlands/taal-herkennen/index.html?tab=uitleg','Oefen dit in Taal herkennen: '+naam];
+const BR=['../nederlands/spelling/bronnen-en-reclame.html?tab=uitleg','Oefen dit in het lab Bronnen en reclame'];
 
 TOETSLAB.add({
  id:'nederlands-lezen', vak:'nederlands', titel:'Nederlands: lezen en taal herkennen', jaren:[1,2], niveaus:['vmbo-bk','vmbo-gt','havo'],
- omschrijving:'Woorden raden, tekstdoel, stappenplan lezen, kernzin, letterlijk en figuurlijk, formeel en informeel, feit, mening en argument.',
+ omschrijving:'Woorden raden, tekstdoel, stappenplan lezen, kernzin, letterlijk en figuurlijk, formeel en informeel, feit, mening en argument, bronnen en reclame.',
  foutsoorten:{
   letterlijk:{t:'Je neemt figuurlijke taal letterlijk',tip:'Vraag je af: gebeurt het echt zo? Is dat raar of onmogelijk, dan zijn de woorden een beeld voor iets anders.'},
   feitmening:{t:'Je haalt feit en mening door elkaar',tip:'Een feit kun je controleren, ook als het niet klopt. Een mening is wat iemand vindt; let op woorden als mooi, beste en moet.'},
@@ -24,6 +25,7 @@ TOETSLAB.add({
   {id:'feitmening',t:'Je kunt feiten, meningen, standpunten en argumenten herkennen.',lab:TH('feit, mening en argument')},
   {id:'tekstverband',t:'Je kunt tekstverbanden herkennen aan signaalwoorden, en het verschil tussen oorzaak en reden uitleggen.',lab:TV('tekstverbanden')},
   {id:'hoofdbij',t:'Je kunt hoofdzaken en bijzaken in een tekst onderscheiden.',lab:TV('hoofd- en bijzaken')},
+  {id:'media',t:'Je kunt beoordelen of een bron betrouwbaar is, reclametrucs herkennen en een feit onderscheiden van een reclameclaim.',lab:BR},
  ],
  vragen:[
  /* ---------- woorden raden ---------- */
@@ -79,6 +81,14 @@ TOETSLAB.add({
  {id:'nl35',rtti:'R',ld:'hoofdbij',type:'mc',q:'Wat is een <b>bijzaak</b> in een tekst?',opts:['Een detail of voorbeeld dat je kunt weglaten zonder dat de boodschap verandert.','De belangrijkste informatie van de tekst.','De titel van de tekst.','De laatste zin van de tekst.'],a:0,uitleg:'Laat je een bijzaak weg, dan blijft de boodschap hetzelfde.'},
  {id:'nl36',rtti:'T2',ld:'hoofdbij',type:'mc',q:'“Morgen is de gymzaal dicht, omdat de vloer wordt vervangen. De gymles is daarom in het park. De nieuwe vloer is lichtblauw.” Welke zin is een bijzaak?',opts:['De nieuwe vloer is lichtblauw.','De gymles is daarom in het park.','Morgen is de gymzaal dicht, omdat de vloer wordt vervangen.'],a:0,vast:1,uitleg:'De kleur van de vloer verandert niets aan wat je moet weten: de les is in het park.'},
  {id:'nl37',rtti:'R',ld:'hoofdbij',type:'jo',q:'Juist of onjuist?',rij:[['In een samenvatting zet je alleen de hoofdzaken.',true],['Een voorbeeld is meestal een hoofdzaak.',false],['Je vindt de hoofdzaak door je af te vragen wat de lezer moet weten of doen.',true]],p:3,uitleg:'Een voorbeeld is meestal een bijzaak: het licht de hoofdzaak toe.'},
+
+ /* ---------- bronnen en reclame (mediawijsheid, leerjaar 1 en 2; merknamen verzonnen) ---------- */
+ {id:'bm1',rtti:'R',ld:'media',type:'mc',q:'Je controleert of een bron betrouwbaar is. Welke vraag hoort daar <b>niet</b> bij?',opts:['Hoe mooi ziet de website eruit?','Wie is de schrijver?','Is de informatie actueel?','Zit er een belang achter?'],a:0,uitleg:'Een mooie website zegt niets over de informatie. Kijk naar de schrijver, of hij deskundig is, de datum, het belang en andere bronnen.'},
+ {id:'bm2',rtti:'T1',ld:'media',type:'koppel',q:'Koppel elke reclametruc aan een voorbeeld.',paren:[['schaarste of tijdsdruk','Nog maar 2 op voorraad!'],['iedereen doet het','Al een miljoen mensen gingen je voor.'],['deskundige','Een vrouw in een witte jas raadt de crème aan.'],['mooie belofte','In één week tien kilo lichter!']],p:3,uitleg:'Schaarste: je bent bang dat je iets mist. Iedereen doet het: je wilt erbij horen. Deskundige: je vertrouwt een expert. Mooie belofte: je hoopt dat het waar is.'},
+ {id:'bm3',rtti:'T1',ld:'media',type:'mm',q:'Welke zinnen uit een advertentie zijn controleerbare feiten? Kies alle goede antwoorden.',opts:['Het blikje bevat 330 milliliter.','De lekkerste cola van het land!','De fles kost € 1,50.','Je voelt je meteen fitter.','Het sap is gemaakt van appels uit Nederland.'],a:[0,2,4],uitleg:'Inhoud, prijs en herkomst kun je controleren. Lekkerste en meteen fitter zijn reclameclaims: een mening of belofte van de maker.'},
+ {id:'bm4',rtti:'T2',ld:'media',type:'mc',q:'Je wilt weten of energiedrank slecht is voor je slaap. Welke bron is het betrouwbaarst?',opts:['een artikel van een slaaponderzoeker op de site van een universiteit, van dit jaar','de website van het energiedrankmerk Zoemr','een filmpje van een bekende gamer die elke dag energiedrank drinkt','een bericht zonder schrijver in een groepsapp'],a:0,uitleg:'De onderzoeker is deskundig, de tekst is actueel en de universiteit verkoopt geen energiedrank. Het merk heeft een belang, de gamer is geen deskundige en bij het bericht weet je niet wie de schrijver is.'},
+ {id:'bm5',rtti:'I',ld:'media',type:'mc',q:'Een vlogger zegt dat ze haar nieuwe koptelefoon “gewoon heel goed” vindt. In beeld staat: <i>in samenwerking met Pixo</i>. Wat betekent dat?',opts:['Pixo betaalt de vlogger of gaf haar de koptelefoon: het is reclame.','De vlogger heeft de koptelefoon zelf gekocht en getest.','Het is een nieuwsbericht over koptelefoons.','De koptelefoon is vandaag in de aanbieding.'],a:0,uitleg:'In samenwerking met betekent gesponsorde content. Het merk heeft betaald, dus het is reclame, ook al lijkt het een gewone mening.'},
+ {id:'bm6',rtti:'R',ld:'media',type:'jo',q:'Juist of onjuist?',rij:[['Een advertorial ziet eruit als een gewoon artikel, maar het is reclame.',true],['Een fabrikant is een onafhankelijke bron over zijn eigen product.',false],['Reclame speelt vaak op je gevoel, zodat je snel beslist.',true]],p:3,uitleg:'Een fabrikant wil zijn product verkopen. Hij heeft dus een belang en is niet onafhankelijk.'},
  ]
 });
 })();

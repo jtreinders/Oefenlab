@@ -1,5 +1,6 @@
 const cijfers = new Intl.NumberFormat('nl-NL', { maximumFractionDigits: 2 });
-export const getal = n => cijfers.format(n);
+// Een echt minteken (−) in plaats van een koppelteken, ook voor schermlezers duidelijker.
+export const getal = n => cijfers.format(n).replace('-', '−');
 export const svg = (label, inhoud, breedte = 560, hoogte = 340) =>
   `<svg viewBox="0 0 ${breedte} ${hoogte}" role="img" aria-label="${label}">${inhoud}</svg>`;
 

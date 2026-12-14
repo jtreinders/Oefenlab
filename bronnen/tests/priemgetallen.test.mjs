@@ -58,3 +58,9 @@ test('de beelden hebben een label en geen lege waarden', () => {
  for(const s of svgs){assert.match(s,/role="img" aria-label="[^"]+"/);assert.ok(!/undefined|NaN/.test(s));}
  assert.match(B.euclidesTabel(K.euclides(1071,462)),/ggd is de laatste deler: <b>21<\/b>/);
 });
+
+test('leesOntbinding leest exponenten van meer cijfers in superscript', () => {
+ assert.deepEqual(K.leesOntbinding('2¹⁰'),Array(10).fill(2));
+ assert.deepEqual(K.leesOntbinding('2¹¹ × 3'),[...Array(11).fill(2),3]);
+ assert.deepEqual(K.leesOntbinding('2³ · 5²'),[2,2,2,5,5]);
+});

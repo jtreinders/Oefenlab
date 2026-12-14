@@ -16,8 +16,17 @@ const isVwo = () => NIV === 'vwo';
 
 function caption(f, t) { $('#caption').innerHTML = `<div class="f">${f}</div><div class="hand">${t}</div>`; }
 const STIL = matchMedia('(prefers-reduced-motion: reduce)').matches;
-function toonAnim(b) { $('#leeg').hidden = true; $('#beeld').hidden = false; A.start($('#beeld'), b.ox, b.red, b.tot, {stil: STIL}); }
-function toonTabel(o) { A.stop(); $('#leeg').hidden = true; $('#beeld').hidden = false; $('#beeld').innerHTML = T.tabel(o); }
+function toonAnim(b) { $('#beeld').classList.remove('rx-scroll'); $('#beeld').removeAttribute('tabindex'); $('#leeg').hidden = true; $('#beeld').hidden = false; A.start($('#beeld'), b.ox, b.red, b.tot, {stil: STIL}); }
+/* Op een smal scherm: de smalle redoxtabel op leesbare grootte, in een vak dat je kunt scrollen (ook met de pijltjestoetsen). */
+const SMAL = matchMedia('(max-width: 880px)');
+let laatsteTabel = null;
+function toonTabel(o) {
+  A.stop(); laatsteTabel = o; const b = $('#beeld'), smal = SMAL.matches;
+  $('#leeg').hidden = true; b.hidden = false; b.classList.toggle('rx-scroll', smal);
+  if (smal) { b.tabIndex = 0; b.setAttribute('aria-label', 'Redoxtabel, scroll om alle rijen te zien'); } else { b.removeAttribute('tabindex'); b.removeAttribute('aria-label'); }
+  b.innerHTML = T.tabel({...o, smal});
+}
+SMAL.addEventListener?.('change', () => { if (laatsteTabel && !$('#beeld').hidden && !$('#beeld').querySelector('.rx-animwrap')) toonTabel(laatsteTabel); });
 function geenBeeld(t) { A.stop(); $('#beeld').hidden = true; $('#leeg').hidden = false; $('#leegtekst').textContent = t; }
 
 /* =====================================================================
@@ -97,7 +106,7 @@ const d = ids => M.deeltjesVan(ids), bo = ids => M.beoordeel(d(ids));
 const WALK = [
   {t: 'Elektronenoverdracht', anim: ['cuso4', 'zn'], b: () => ({aanwezig: d(['cuso4', 'zn']), ox: bo(['cuso4', 'zn']).ox, red: bo(['cuso4', 'zn']).red}), p: 'Bij een <b>redoxreactie</b> gaan elektronen van het ene deeltje naar het andere. Een <b>reductor</b> staat elektronen af, een <b>oxidator</b> neemt ze op. Zet je zink in een kopersulfaatoplossing, dan geeft Zn elektronen aan Cu²⁺: er slaat koper neer en het zink lost op.'},
   {t: 'Halfreacties', b: () => ({aanwezig: d(['cuso4', 'zn']), ox: bo(['cuso4', 'zn']).ox, red: bo(['cuso4', 'zn']).red}), p: 'Je schrijft de reactie op in twee <b>halfreacties</b>. Oxidator: Cu²⁺ + 2 e⁻ → Cu. Reductor: Zn → Zn²⁺ + 2 e⁻. Bij de oxidator staan de elektronen links, bij de reductor rechts. Atomen en lading moeten links en rechts gelijk zijn.'},
-  {t: 'De redoxtabel', b: () => ({alles: true}), p: 'In de <b>redoxtabel</b> staan halfreacties met hun <b>standaardelektrodepotentiaal V₀</b>. Links staan de oxidatoren: hoe hoger, hoe sterker. Rechts de reductoren: hoe lager, hoe sterker. F₂ is de sterkste oxidator, K de sterkste reductor. De letter z betekent: alleen in zuur milieu (met H⁺); b: alleen in neutraal of basisch milieu.'},
+  {t: 'De redoxtabel', b: () => ({alles: true}), p: 'In de <b>redoxtabel</b> staan halfreacties met hun <b>standaardelektrodepotentiaal V₀</b>. Links staan de oxidatoren: hoe hoger, hoe sterker. Rechts de reductoren: hoe lager, hoe sterker. In deze tabel is F₂ de sterkste oxidator en K de sterkste reductor. In de Binas staan nog meer halfreacties, bijvoorbeeld Li (−3,04 V) onder K. De letter z betekent: alleen in zuur milieu (met H⁺); b: alleen in neutraal of basisch milieu.'},
   {t: 'Welke deeltjes zijn er?', b: () => ({aanwezig: d(['kmno4z', 'fe2'])}), p: 'Stap 1: schrijf alle deeltjes op die aanwezig zijn, ook water. Een aangezuurde kaliumpermanganaatoplossing bevat K⁺, MnO₄⁻, H⁺ en SO₄²⁻. Een ijzer(II)sulfaatoplossing bevat Fe²⁺ en SO₄²⁻. In de tabel zie je ze vet.'},
   {t: 'Sterkste oxidator en reductor', b: () => ({aanwezig: d(['kmno4z', 'fe2']), ox: bo(['kmno4z', 'fe2']).ox, red: bo(['kmno4z', 'fe2']).red}), p: 'Stap 2: zoek de <b>sterkste oxidator</b> (het hoogst in de linkerkolom) en de <b>sterkste reductor</b> (het laagst in de rechterkolom). Hier: MnO₄⁻ (met H⁺) en Fe²⁺. Let op: Fe²⁺ staat twee keer in de tabel, als oxidator en als reductor.'},
   {t: 'Verloopt de reactie?', b: () => ({aanwezig: d(['hcl', 'cu']), ox: bo(['hcl', 'cu']).ox, red: bo(['hcl', 'cu']).red, pijl: false}), p: 'Stap 3: een redoxreactie verloopt als de oxidator <b>hoger</b> in de tabel staat dan de reductor (V₀ oxidator > V₀ reductor). Koper in zoutzuur: H⁺ (0,00 V) staat lager dan Cu (+0,34 V). Er gebeurt niets. Zink in zoutzuur reageert wel.'},

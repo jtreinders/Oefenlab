@@ -52,10 +52,15 @@ def check_page(page, base, lab, size):
         assert "Stap 2" in page.locator("#work").inner_text()
         page.get_by_role("tab", name="Uitleg").press("ArrowRight")
         assert page.get_by_role("tab", name="Oefenen").get_attribute("aria-selected") == "true"
-        page.locator("[data-start]").first.click()
-        page.locator("#exercise input").first.check()
-        page.get_by_role("button", name="Controleer").click()
-        assert page.locator("#exercise [role=status]").inner_text()
+        # Oefenen op het model (uitgebreid getest in bronnen/tests/techniek-werkbank-oefenen-browser.py).
+        page.locator(".path [data-start]").first.click()
+        assert page.locator("#scene").is_visible()
+        kaart = page.locator(".oef-actief")
+        if kaart.locator(".choice:not(:disabled)").count():
+            kaart.locator(".choice:not(:disabled)").first.click()
+        else:
+            kaart.get_by_role("button", name="Controleer", exact=True).click()
+        assert page.locator("#work .fb:not(:empty)").count()
         no_overflow(page)
         page.get_by_role("tab", name="Vrij proberen").click()
         assert field.input_value() == field.get_attribute("min")
@@ -63,23 +68,26 @@ def check_page(page, base, lab, size):
 
 
 def exercise_round(page, base, lab):
-    page.add_init_script("Math.random=()=>.25")
+    """Speel een hele ronde in Oefenen (steeds het eerste antwoord) en controleer de voortgang na herladen."""
     page.goto(url_for(base, lab, OVERVIEWS[lab][0]+"/oefen"))
-    page.locator("[data-start]").first.click()
-    answers = page.evaluate("""
-    async () => {
-      const {modules} = await import('./lessen.js');
-      const {makeQuestion} = await import('./werkvormen.js');
-      return Array.from({length:6}, (_, i)=>makeQuestion(modules[0],0,i,4).answer);
-    }""")
-    for answer in answers:
-        page.locator(f'input[name=answer][value="{answer}"]').check()
-        page.get_by_role("button", name="Controleer").click()
-        assert "Goed!" in page.locator("#exercise [role=status]").inner_text()
-        page.locator("#advance").click()
-    assert "6 van 6" in page.locator("#work").inner_text()
+    page.locator(".path [data-start]").first.click()
+    for _ in range(80):
+        if page.locator(".sumgrid").count():
+            break
+        if page.locator("#oef-volgende").count():
+            page.locator("#oef-volgende").click()
+            continue
+        kaart = page.locator(".oef-actief")
+        if kaart.locator(".choice:not(:disabled)").count():
+            kaart.locator(".choice:not(:disabled)").first.click()
+        elif kaart.locator("input:not([type=range])").count():
+            kaart.locator("input").fill("1")
+            kaart.get_by_role("button", name="Controleer", exact=True).click()
+        else:
+            kaart.get_by_role("button", name="Controleer", exact=True).click()
+    assert page.locator(".reslist li").count() == 6
     page.reload()
-    assert "✓" in page.locator("#work .path").inner_text()
+    assert "beste:" in page.locator("#work .path").inner_text()
 
 
 def animation(page, base):
