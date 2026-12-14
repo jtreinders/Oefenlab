@@ -1845,7 +1845,7 @@ window.ONDERDELEN = [
   {
     vak: "natuurkunde", onderwerp: "materie",
     titel: "Materiaaleigenschappen",
-    schooltype: "havo/vwo", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
+    schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
     soort: "Lab",
     tekst: "Cohesie, adhesie en capillaire werking. Voor havo/vwo ook rek, spanning en elasticiteitsmodulus.",
     plaatje: "img/materialenlab.jpg",

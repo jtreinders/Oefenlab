@@ -128,3 +128,10 @@ span.vtk,span.vta{padding:0 4px;border-radius:4px}
 .ob-droog .ol-afbeelding img,.ob-kijk .ol-afbeelding img{max-height:360px;object-fit:contain}
 
 .ob-kijk [data-afbeelding-onderwerp]+[data-afbeelding-onderwerp]{margin-top:.65rem}
+
+/* meetwaarden in Vrij proberen: geen oordeel, dus geen ✓ en geen groene rand */
+.fb.meet{background:var(--ol-bg,#f6f7fb);border:1px solid var(--ol-line,#c9d4e5);color:var(--ol-ink,#16233b)}
+/* Voor de docent (LABSTIJL), ingeklapt onder het lab */
+details.docent.uitklap{margin-top:16px}
+details.docent.uitklap>summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+details.docent.uitklap .theory p{max-width:68ch;margin:.5em 0}

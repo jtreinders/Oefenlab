@@ -219,7 +219,7 @@ def land_items(ne_landen, codes, hoofdsteden, kader, tol, k, min_opp, dekking=No
                           feit, namen.LAND_ALIAS.get(code)))
         if hs_naam:
             hid = 'hs-' + slug(hs_naam)
-            items.append(item(hid, hs_naam, 'hoofdsteden', 'punt', hs[1], hs[1], f'Hoofdstad van {naam}.',
+            items.append(item(hid, hs_naam, 'hoofdsteden', 'punt', hs[1], hs[1], f'Hoofdstad van {(namen.LAND_LIDWOORD[naam] + " ") if naam in namen.LAND_LIDWOORD else ""}{naam}.',
                               namen.HOOFDSTAD_ALIAS.get(hs_naam)))
             paren.append([lid, hid])
     return items, paren, weg
