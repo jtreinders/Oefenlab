@@ -143,19 +143,22 @@ window.VAKKEN = [
     { id: "werkwoorden", naam: "Werkwoorden", icoon: "boek" },
     { id: "woordsoorten", naam: "Woordsoorten", icoon: "boek" },
     { id: "zinsbouw", naam: "Zinsbouw", icoon: "boek" },
-    { id: "literatuur", naam: "Literatuur", icoon: "boek" }
+    { id: "literatuur", naam: "Literatuur", icoon: "boek" },
+    { id: "spreken", naam: "Spreken en luisteren", icoon: "boek" }
   ]},
   { id: "frans", naam: "Frans", kleur: "#3730a3", onderwerpen: [
     { id: "grammatica", naam: "Grammatica", icoon: "boek" },
     { id: "werkwoorden", naam: "Werkwoorden", icoon: "boek" },
     { id: "woordsoorten", naam: "Woordsoorten", icoon: "boek" },
-    { id: "zinsbouw", naam: "Zinsbouw", icoon: "boek" }
+    { id: "zinsbouw", naam: "Zinsbouw", icoon: "boek" },
+    { id: "spreken", naam: "Spreken en luisteren", icoon: "boek" }
   ]},
   { id: "duits", naam: "Duits", kleur: "#4d7c0f", onderwerpen: [
     { id: "grammatica", naam: "Grammatica", icoon: "boek" },
     { id: "werkwoorden", naam: "Werkwoorden", icoon: "boek" },
     { id: "woordsoorten", naam: "Woordsoorten", icoon: "boek" },
-    { id: "zinsbouw", naam: "Zinsbouw", icoon: "boek" }
+    { id: "zinsbouw", naam: "Zinsbouw", icoon: "boek" },
+    { id: "spreken", naam: "Spreken en luisteren", icoon: "boek" }
   ]}
 ];
 
@@ -512,6 +515,48 @@ window.ONDERDELEN = [
     tekst: "Hoor en zie hoe je klanken, klemtoon en zinsritme maakt. Neem jezelf op en luister terug.", zoektekst: "Oefen uitspraak met minimale paren, klemtoon, intonatie en zinsritme in het Nederlands, Engels, Duits en Frans. Een doorsnede van de mond laat zien hoe je een klank maakt. Neem jezelf op; de opname blijft op je eigen apparaat.",
     plaatje: "img/uitspraak.jpg",
     bestand: "nederlands/taallabs/uitspraak/index.html"
+  },
+  {
+    vak: "engels", onderwerp: "spreken",
+    titel: "Gesprekken voeren", soort: "Lab", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Reageer in korte Engelse gesprekken, zoals in een winkel of bij de dokter.", zoektekst: "Oefen gesprekken voeren in het Engels in twaalf situaties van A1 tot B1, zoals in een restaurant, bij een loket of bij de dokter. Kies een reactie of schrijf je eigen antwoord. Met voorbeeldaudio.",
+    plaatje: "img/gesprek.jpg",
+    bestand: "nederlands/taallabs/gesprek/index.html?taal=en"
+  },
+  {
+    vak: "engels", onderwerp: "spreken",
+    titel: "Uitspraak", soort: "Lab", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Hoor en zie hoe je Engelse klanken, klemtoon en zinsritme maakt. Neem jezelf op.", zoektekst: "Oefen de uitspraak van het Engels: minimale paren, klemtoon, intonatie en zinsritme. Een doorsnede van de mond laat zien hoe je een klank maakt. Neem jezelf op; de opname blijft op je eigen apparaat.",
+    plaatje: "img/uitspraak.jpg",
+    bestand: "nederlands/taallabs/uitspraak/index.html?taal=en"
+  },
+  {
+    vak: "frans", onderwerp: "spreken",
+    titel: "Gesprekken voeren", soort: "Lab", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Reageer in korte Franse gesprekken, zoals in een winkel of bij de dokter.", zoektekst: "Oefen gesprekken voeren in het Frans in twaalf situaties van A1 tot B1, zoals in een restaurant, bij een loket of bij de dokter. Kies een reactie of schrijf je eigen antwoord. Met voorbeeldaudio.",
+    plaatje: "img/gesprek.jpg",
+    bestand: "nederlands/taallabs/gesprek/index.html?taal=fr"
+  },
+  {
+    vak: "frans", onderwerp: "spreken",
+    titel: "Uitspraak", soort: "Lab", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Hoor en zie hoe je Franse klanken, klemtoon en zinsritme maakt. Neem jezelf op.", zoektekst: "Oefen de uitspraak van het Frans: minimale paren, klemtoon, intonatie en zinsritme. Een doorsnede van de mond laat zien hoe je een klank maakt. Neem jezelf op; de opname blijft op je eigen apparaat.",
+    plaatje: "img/uitspraak.jpg",
+    bestand: "nederlands/taallabs/uitspraak/index.html?taal=fr"
+  },
+  {
+    vak: "duits", onderwerp: "spreken",
+    titel: "Gesprekken voeren", soort: "Lab", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Reageer in korte Duitse gesprekken, zoals in een winkel of bij de dokter.", zoektekst: "Oefen gesprekken voeren in het Duits in twaalf situaties van A1 tot B1, zoals in een restaurant, bij een loket of bij de dokter. Kies een reactie of schrijf je eigen antwoord. Met voorbeeldaudio.",
+    plaatje: "img/gesprek.jpg",
+    bestand: "nederlands/taallabs/gesprek/index.html?taal=de"
+  },
+  {
+    vak: "duits", onderwerp: "spreken",
+    titel: "Uitspraak", soort: "Lab", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Hoor en zie hoe je Duitse klanken, klemtoon en zinsritme maakt. Neem jezelf op.", zoektekst: "Oefen de uitspraak van het Duits: minimale paren, klemtoon, intonatie en zinsritme. Een doorsnede van de mond laat zien hoe je een klank maakt. Neem jezelf op; de opname blijft op je eigen apparaat.",
+    plaatje: "img/uitspraak.jpg",
+    bestand: "nederlands/taallabs/uitspraak/index.html?taal=de"
   },
 
   {

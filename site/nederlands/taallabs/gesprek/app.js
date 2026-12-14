@@ -1,7 +1,7 @@
-import { $, esc, lab, kieslijst, talen, knop, acties, info, feedback, audioPlus, norm, schud } from '../taal.js';
+import { $, esc, lab, kieslijst, talen, knop, acties, info, feedback, audioPlus, norm, schud, startTaal } from '../taal.js';
 import { gesprekken, vergelijk } from './situaties.js';
 
-let taal = 'nl', situatie = gesprekken.nl[0].id;
+let taal = startTaal(), situatie = gesprekken[taal][0].id;
 const bewaard = new Map();
 const nieuw = () => ({ beurt: 0, tak: null, tekst: '', vrij: false, regels: [], feedback: '', beurtFout: false, foutloos: 0, vergeleken: 0, klaar: false, opties: schud([0,1,2]), uitleg: 0 });
 const gesprek = () => gesprekken[taal].find(g => g.id === situatie);

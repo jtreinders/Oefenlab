@@ -7504,7 +7504,7 @@
     "type": "verbeterd",
     "prs": [
       1562,
-   1567
+      1567
     ],
     "status": "concept",
     "publicatiebewijs": null,
@@ -7607,6 +7607,26 @@
       "scheikunde/amfolyten/index.html",
       "img/zuren-basenlab.jpg",
       "img/koolstoflab.jpg"
+    ]
+  },
+  {
+    "id": "taallabs-spreken-talen",
+    "publicatiedatum": null,
+    "titel": "Gesprekken en Uitspraak nu ook bij Engels, Frans en Duits",
+    "omschrijving": "Bij Engels, Frans en Duits staat een nieuw onderwerp Spreken en luisteren. Gesprekken voeren en Uitspraak openen daar meteen in de goede taal.",
+    "vak": "engels",
+    "lab": "nederlands/taallabs/gesprek/index.html?taal=en",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1588
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "onderdelen.js",
+      "nederlands/taallabs/taal.js"
     ]
   }
 ]

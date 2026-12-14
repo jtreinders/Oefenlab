@@ -1,4 +1,4 @@
-import { $, esc, lab, kieslijst, talen, knop, acties, info, feedback, audioPlus, schud } from '../taal.js';
+import { $, esc, lab, kieslijst, talen, knop, acties, info, feedback, audioPlus, schud, startTaal } from '../taal.js';
 import { voorbeelden } from './voorbeelden.js';
 import { mond } from './mond.js';
 import { analyseer, tekenSignaal } from './signaal.js';
@@ -14,6 +14,8 @@ const rondeId = () => `${s.taal}:${s.soort}`;
 const audioId = (v, i) => `${s.taal}-${v.id}-${i}`;
 const fmt = n => n.toLocaleString('nl-NL',{maximumFractionDigits:2});
 let verwerkOpname = () => {};
+s.taal = startTaal();
+if (!item()) s.item = items()[0].id;
 const mic = recorder(opname => verwerkOpname(opname));
 
 function opnameBediening() {
