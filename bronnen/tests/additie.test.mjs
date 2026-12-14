@@ -51,3 +51,13 @@ test('oefenvragen: precies één goed antwoord en unieke opties',()=>{
     for(const s of v.stappen){assert.equal(s.opties.filter(o=>o.goed).length,1,`${n}/${s.id}`);assert.equal(new Set(s.opties.map(o=>o.t)).size,s.opties.length,`${n}/${s.id}`);assert.ok(s.opties.length>=2);}
     if(v.niveau==='reagens'){const g=v.stappen.at(-1).opties.find(o=>o.goed).t;assert.equal(K.reagens(v.r).naam,g);}}
 });
+test('toevoeging is volgorde-onafhankelijk: water en BH₃ voegen allebei "H en OH" toe (audit r3)',()=>{
+  assert.equal(K.toevoeging(K.reagens('water')),'H en OH');
+  assert.equal(K.toevoeging(K.reagens('bh3')),'H en OH');
+  const r=rng(5);
+  for(let i=0;i<400;i++){const v=O.maakVraag('product',r);const st=v.stappen.find(s=>s.id==='wat');if(!st)continue;
+    const t=st.opties.map(o=>o.t);assert.ok(!t.includes('OH en H'),'"OH en H" mag geen optie meer zijn');
+    assert.equal(new Set(t).size,t.length,'geen dubbele opties');
+    assert.equal(st.opties.filter(o=>o.goed).length,1);
+    assert.equal(st.opties.find(o=>o.goed).t,K.toevoeging(K.reagens(v.r)));}
+});

@@ -422,7 +422,7 @@ function renderOefen(){
     <p class="small">Een ronde is ${O.RONDE} vragen. Met ${O.BEHEERST} foutloos beheers je het niveau. Je voortgang blijft bewaard in deze browser.</p></section>`;
   $('#left').querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>{R={niveau:b.dataset.start,i:0,goed:0,fout:0,hints:0,hulp:0,reeks:0,res:[]};nieuweVraag();});
 }
-function nieuweVraag(){const v=O.maakVraag(R.niveau);Q={v,stappen:O.stappenBij(v,R.hulp),stap:0,fout:false,gekozen:{},klaar:false};render();tekenOefen('begin');window.scrollTo({top:0});}
+function nieuweVraag(){if(!(R.gezien instanceof Set))R.gezien=new Set();const v=O.maakVraag(R.niveau,Math.random,R);R.vorige=O.vraagSleutel(v);R.gezien.add(R.vorige);Q={v,stappen:O.stappenBij(v,R.hulp),stap:0,fout:false,gekozen:{},klaar:false};render();tekenOefen('begin');window.scrollTo({top:0});}
 function tekenOefen(camera){
   const svg=$('#newman');
   document.querySelectorAll('.vseg button').forEach(b=>{b.disabled=!!Q;b.setAttribute('aria-pressed',String(Q?b.dataset.w===(Q.v.soort==='keten'?'newman':'3d'):b.dataset.w==='3d'));});

@@ -248,7 +248,7 @@ function renderOefen(){
     <p class="small">Een ronde is ${O.RONDE} vragen. Met ${O.BEHEERST} foutloos beheers je het niveau. Vragen gaan alleen over combinaties waarvoor het boek een duidelijke voorspelling geeft.</p></section>`;
   $('#left').querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>{R={niveau:b.dataset.start,i:0,goed:0,fout:0,hints:0,hulp:0,reeks:0,res:[]};nieuweVraag();});
 }
-function nieuweVraag(){const v=O.maakVraag(R.niveau);Q={v,stappen:O.stappenBij(v,R.hulp),stap:0,fout:false,gekozen:{},klaar:false};zetMech(null);
+function nieuweVraag(){if(!(R.gezien instanceof Set))R.gezien=new Set();const v=O.maakVraag(R.niveau,Math.random,R);R.vorige=O.vraagSleutel(v);R.gezien.add(R.vorige);Q={v,stappen:O.stappenBij(v,R.hulp),stap:0,fout:false,gekozen:{},klaar:false};zetMech(null);
   $('#caption').innerHTML=`<div class="f">${Q.v.s?esc(Q.v.s.formule)+' + '+esc(Q.v.g.deeltje):esc(Q.v.formule||Q.v.titel||'')}</div><div class="hand">Na je antwoord zie je hier het mechanisme.</div>`;render();window.scrollTo({top:0});}
 const titelVan=v=>v.s?`${v.s.kort||v.s.naam} + ${v.g.naam}`:v.titel;
 function hintHtml(s){if(R.hulp===2||!s.hint)return '';if(R.hulp===1&&!Q.hintGezien?.[s.id])return `<div><button class="link hintbtn" type="button" data-hint="${s.id}">Hint</button></div>`;return `<p class="hand">${sub(s.hint)}</p>`;}

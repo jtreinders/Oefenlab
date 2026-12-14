@@ -369,7 +369,7 @@ function tekenVraagBeeld(){
   else toonMolecuul(m,null,null,'direct');
   $('#caption').innerHTML=`<div class="f">${esc(m.naam)} · ${esc(m.cond)}</div><div class="hand">${Q.klaar?'Kleur en letter: één signaal.':v.markeer?'De vraag gaat over de paarse H-atomen (?).':'Draai het model om de symmetrie te zien.'}</div>`;
 }
-function nieuweVraag(){const v=O.maakVraag(R.niveau);Q={v,stappen:O.stappenBij(v,R.hulp),stap:0,fout:false,gekozen:{},klaar:false};render();tekenVraagBeeld();window.scrollTo({top:0});}
+function nieuweVraag(){if(!(R.gezien instanceof Set))R.gezien=new Set();const v=O.maakVraag(R.niveau,Math.random,R);R.vorige=O.vraagSleutel(v);R.gezien.add(R.vorige);Q={v,stappen:O.stappenBij(v,R.hulp),stap:0,fout:false,gekozen:{},klaar:false};render();tekenVraagBeeld();window.scrollTo({top:0});}
 function hintHtml(s){if(R.hulp===2||!s.hint)return '';if(R.hulp===1&&!Q.hintGezien?.[s.id])return `<div><button class="link hintbtn" type="button" data-hint="${s.id}">Hint</button></div>`;return `<p class="hand">${esc(s.hint)}</p>`;}
 function gegevensHtml(v){
   if(v.niveau!=='structuur')return '';

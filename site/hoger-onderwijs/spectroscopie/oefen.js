@@ -103,7 +103,17 @@ function waarom(m,x){const a=S(m),b=S(x);
   return `${x.naam} geeft andere splitsingen of liggingen: ${b.map(s=>s.mult).join(', ')}.`;}
 
 const MAKER={signalen:vraagSignalen,integratie:vraagIntegratie,splitsing:vraagSplitsing,ligging:vraagLigging,ir:vraagIR,structuur:vraagStructuur};
-export function maakVraag(niveau,r=Math.random){return MAKER[niveau==='mix'?kies(r,['signalen','integratie','splitsing','splitsing','ligging','ir','structuur','structuur']):niveau](r);}
+function maakEen(niveau,r){return MAKER[niveau==='mix'?kies(r,['signalen','integratie','splitsing','splitsing','ligging','ir','structuur','structuur']):niveau](r);}
+/* Geen herhaling (zoals Stereochemie en #1566): de app geeft {vorige, gezien} mee.
+   Dezelfde vraag komt nooit direct terug; binnen een ronde liefst ook niet. */
+const sleutelDeel=x=>x==null?'':typeof x==='object'?(x.id??JSON.stringify(x)):String(x);
+export function vraagSleutel(v){return [v.niveau,v.titel,v.m,v.phi,v.ring,v.markeer,v.a,v.r,v.antwoord,v.stappen.at(-1).vraag].map(sleutelDeel).join('|');}
+export function maakVraag(niveau,r=Math.random,vermijd){
+  if(!vermijd)return maakEen(niveau,r);
+  let v,reserve=null;
+  for(let k=0;k<40;k++){v=maakEen(niveau,r);const s=vraagSleutel(v);if(s===vermijd.vorige)continue;if(!vermijd.gezien||!vermijd.gezien.has(s))return v;reserve??=v;}
+  return reserve||v;
+}
 export const stappenBij=(v,hulp)=>v.stappen.filter((s,i)=>i===v.stappen.length-1||!s.hulp||s.hulp.includes(hulp));
 export function pasHulpAan(hulp,reeks,goed){
   if(!goed)return {hulp:Math.max(0,hulp-1),reeks:0};
