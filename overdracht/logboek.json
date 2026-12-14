@@ -7128,5 +7128,26 @@
       "lo/handbal/inhoud.js",
       "lo/handbal/regels.js"
     ]
+  },
+  {
+    "id": "hockey-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw: hockey vanaf het begin",
+    "omschrijving": "Leer wanneer een doelpunt telt, wat mag met stick en bal en wanneer je een lange corner, strafcorner of strafbal krijgt.",
+    "vak": "lichamelijke-opvoeding",
+    "lab": "lo/hockey/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1495
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "lo/hockey/index.html",
+      "lo/hockey/inhoud.js",
+      "lo/hockey/regels.js"
+    ]
   }
 ]

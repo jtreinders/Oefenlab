@@ -3,7 +3,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {sports} from '../../../site/natuurkunde/tactieklab/model.mjs';
 
-const APPS = ['voetbal', 'volleybal', 'basketbal', 'handbal'];
+const APPS = ['voetbal', 'volleybal', 'basketbal', 'handbal', 'hockey'];
 const laad = async sport => ({...(await import(`../../../site/lo/${sport}/inhoud.mjs`)), ...(await import(`../../../site/lo/${sport}/bord.mjs`))});
 
 for (const sport of APPS) {
