@@ -130,9 +130,15 @@ button.item:hover:not(:disabled){border-color:var(--accent)}
 .akker .vlak{transition:stroke-width .15s}
 .akker:hover .vlak{stroke:var(--accent);stroke-width:5}
 .akker.dicht{cursor:not-allowed}
-.plant{transform-box:fill-box;transform-origin:50% 100%;transform:scale(.55);transition:transform 1.6s cubic-bezier(.2,.8,.3,1)}
-svg.groeit .plant,svg.geoogst .plant{transform:scale(1)}
-svg.geoogst .plant.mis{transform:scale(.6) rotate(-14deg);opacity:.75}
+.plant{pointer-events:none}
+.plant .volgroeid{opacity:.93}
+.plant .jong,.plant .eindoogst,.plant:has(.jong) .volgroeid{opacity:0}
+.plant:has(.jong) .jong{opacity:1}
+svg.groeit .plant .jong,svg.geoogst .plant .jong,svg.geoogst .plant .volgroeid{opacity:0}
+svg.groeit .plant .volgroeid,svg.geoogst .plant .eindoogst{opacity:1}
+svg.groeit .plant image{transition:opacity 1.2s ease}
+svg.groeit .plant.mis .volgroeid{opacity:.65;filter:saturate(.62)}
+@media(prefers-reduced-motion:reduce){svg.groeit .plant image{transition:none}}
 .opbrengst{font-family:var(--font-hand);font-weight:700;opacity:0;transition:opacity .4s, transform .8s;transform:translateY(8px);pointer-events:none}
 svg.geoogst .opbrengst{opacity:1;transform:none}
 .figuur{cursor:pointer}
@@ -197,7 +203,7 @@ table.t tr.som td{border-top:2px solid var(--ink);font-weight:700}
       <div class="info" id="info"></div>
     </aside>
     <section class="scene" aria-label="De boerderij">
-      <svg id="scene" viewBox="0 40 1400 840" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Tekening van de boerderij met akkers, huizen, vee en familie"></svg>
+      <svg id="scene" viewBox="0 40 1400 840" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Spelwereld van de boerderij met akkers, huizen, vee en familie"></svg>
     </section>
     <aside class="rechts" aria-label="Familie">
       <div class="rij" style="justify-content:space-between"><h2 id="famTitel">Familie</h2><span class="muted small" id="famSub"></span></div>
@@ -886,78 +892,76 @@ function wis() { try { localStorage.removeItem(OPSLAG); } catch (e) {} }
 const KLEUR = {
   gierst: '#a07a3c', sorghum: '#a8452f', mais: '#e2b93b', pinda: '#5c9a45', katoen: '#ffffff', groente: '#d2452f', jatropha: '#3f6b3a'
 };
-function plantSVG(g, x, y, k) {
-  k = k || 1;
-  const st = `stroke="${INK}" stroke-width="${1.6}" stroke-linecap="round" stroke-linejoin="round"`;
-  const T = `transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${k.toFixed(3)})"`;
-  switch (g) {
-    case 'gierst': return `<g ${T}><path d="M-6 0 Q-7 -22 -9 -40 M0 0 V-46 M6 0 Q7 -22 9 -38" fill="none" stroke="#5d7f2f" stroke-width="2.4"/>
-      <path d="M-2 -10 q-10 -4 -14 -12 M2 -18 q10 -3 13 -12" fill="none" stroke="#6f9a3a" stroke-width="2.2"/>
-      <rect x="-12" y="-58" width="6" height="18" rx="3" fill="#a07a3c" ${st} transform="rotate(-8 -9 -49)"/>
-      <rect x="-3" y="-66" width="6" height="21" rx="3" fill="#b08844" ${st}/>
-      <rect x="6" y="-54" width="6" height="16" rx="3" fill="#a07a3c" ${st} transform="rotate(9 9 -46)"/></g>`;
-    case 'sorghum': return `<g ${T}><path d="M-5 0 Q-6 -24 -8 -40 M5 0 Q6 -24 8 -42" fill="none" stroke="#5d7f2f" stroke-width="2.6"/>
-      <path d="M-4 -12 q-12 -2 -16 -12 M4 -20 q12 -2 15 -12" fill="none" stroke="#6f9a3a" stroke-width="2.2"/>
-      <g ${st} fill="#a8452f"><circle cx="-8" cy="-46" r="4.5"/><circle cx="-11" cy="-51" r="4"/><circle cx="-5" cy="-52" r="4"/><circle cx="-8" cy="-57" r="3.6"/>
-      <circle cx="8" cy="-48" r="4.5"/><circle cx="5" cy="-53" r="4"/><circle cx="11" cy="-53" r="4"/><circle cx="8" cy="-59" r="3.6"/></g></g>`;
-    case 'mais': return `<g ${T}><path d="M0 0 V-62" stroke="#4f8a32" stroke-width="3.2" fill="none"/>
-      <path d="M0 -14 q-16 -2 -22 -14 q12 2 22 6 M0 -26 q16 -4 22 -16 q-10 4 -22 8 M0 -40 q-14 -4 -18 -16 M0 -48 q12 -4 14 -16" fill="#6aa843" ${st}/>
-      <path d="M2 -30 q9 -6 7 -18 q-8 2 -9 14 z" fill="#e2b93b" ${st}/>
-      <path d="M0 -62 l-4 -8 M0 -62 l4 -8 M0 -62 v-9" stroke="#b08a3a" stroke-width="1.8"/></g>`;
-    case 'pinda': return `<g ${T}><g ${st} fill="#5c9a45"><ellipse cx="-11" cy="-8" rx="10" ry="8"/><ellipse cx="10" cy="-8" rx="10" ry="8"/><ellipse cx="0" cy="-15" rx="11" ry="9"/></g>
-      <g fill="#f2d24b" stroke="${INK}" stroke-width="1"><circle cx="-6" cy="-16" r="2.3"/><circle cx="7" cy="-12" r="2.3"/></g></g>`;
-    case 'katoen': return `<g ${T}><path d="M0 0 V-26 M0 -12 l-12 -10 M0 -16 l12 -10" stroke="#5a4a2f" stroke-width="2.4" fill="none"/>
-      <g ${st} fill="#5f8f42"><ellipse cx="-12" cy="-22" rx="7" ry="5"/><ellipse cx="12" cy="-26" rx="7" ry="5"/></g>
-      <g ${st} fill="#fff"><circle cx="-13" cy="-30" r="6"/><circle cx="0" cy="-34" r="7"/><circle cx="13" cy="-34" r="6"/><circle cx="-5" cy="-22" r="5"/></g></g>`;
-    case 'groente': return `<g ${T}><g ${st}><ellipse cx="-10" cy="-8" rx="10" ry="8" fill="#7fb04a"/><ellipse cx="8" cy="-9" rx="9" ry="8" fill="#6aa843"/>
-      <circle cx="-2" cy="-17" r="5" fill="#d2452f"/><circle cx="12" cy="-18" r="4.5" fill="#d2452f"/><circle cx="-14" cy="-17" r="4" fill="#e0723a"/></g></g>`;
-    case 'jatropha': return `<g ${T}><path d="M0 0 V-24" stroke="#5a4a2f" stroke-width="3"/><g ${st} fill="#3f6b3a"><circle cx="-10" cy="-28" r="10"/><circle cx="9" cy="-30" r="11"/><circle cx="0" cy="-40" r="10"/></g>
-      <g fill="#d6d24b" stroke="${INK}" stroke-width="1"><circle cx="-4" cy="-30" r="3"/><circle cx="8" cy="-36" r="3"/></g></g>`;
-  }
-  return '';
+const SAHEL_BEELD = './boerenlab-sahel-beeld/';
+const OOGST_BEELD = { gierst: 'gierst-oogst', sorghum: 'sorghum-oogst', mais: 'mais-oogst', pinda: 'pinda-oogst', katoen: 'katoen-oogst', groente: 'groente-oogst' };
+const GRAAN_BEELD = new Set(['gierst','sorghum','mais']);
+const GEWAS_BEELD = new Set(['gierst','sorghum','mais','pinda','katoen','groente','jatropha']);
+const GEWAS_HOOGTE = {gierst:62, sorghum:56, mais:68, pinda:28, katoen:48, groente:37, jatropha:44};
+const BEELD_UITGEVALLEN = new Set();
+const BEELD_SYMBOOL = {
+  gierst:'🌾',sorghum:'🌾',mais:'🌽',pinda:'🥜',katoen:'✿',groente:'🍅',jatropha:'🌿',
+  'jong-graan':'🌱','jong-blad':'🌱','droog-graan':'╱','droog-blad':'╱',
+  geit:'🐐',koe:'🐂',kip:'🐓',hut:'⌂',schuur:'⌂',put:'◉',compost:'▲',hakken:'⚒',kar:'⌑',ploeg:'⌑',
+  baobab:'🌳',school:'⌂',kliniek:'✚',coop:'⌂',veearts:'⌂',telefoon:'▏',steen:'●',
+  'volwassen-man':'●','volwassen-vrouw':'●','jongen-ouder':'●','jongen-jong':'●',meisje:'●'
+};
+const reserveSymbool = id => BEELD_SYMBOOL[id.replace(/-oogst$/, '')] || '';
+function reserveBeeld(id, x, y, w, h, extra = '') {
+  return `<text x="${x+w/2}" y="${y+h*.9}" text-anchor="middle" font-size="${Math.min(w,h)*.8}" fill="#653918" aria-hidden="true" ${extra}>${reserveSymbool(id)}</text>`;
 }
+function gameBeeld(id, x, y, w, h, extra = '') {
+  return BEELD_UITGEVALLEN.has(id) ? reserveBeeld(id,x,y,w,h,extra)
+   : `<image href="${SAHEL_BEELD}${id}.webp" data-sahel-art="${id}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="xMidYMax meet" aria-hidden="true" ${extra}/>`;
+}
+document.addEventListener('error', event => {
+  const img = event.target;
+  const id = img.dataset?.sahelArt;
+  if (!id) return;
+  BEELD_UITGEVALLEN.add(id);
+  const el = document.createElementNS('http://www.w3.org/2000/svg','text');
+  const [x,y,w,h] = ['x','y','width','height'].map(k => Number(img.getAttribute(k)));
+  const attrs = {x:x+w/2,y:y+h*.9,'text-anchor':'middle','font-size':Math.min(w,h)*.8,fill:'#653918','aria-hidden':'true'};
+  if (img.hasAttribute('class')) attrs.class = img.getAttribute('class');
+  Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,v));
+  el.textContent = reserveSymbool(id);
+  img.replaceWith(el);
+}, true);
+function plantSVG(g, x, y, k = 1, uitslag = null) {
+  if (!GEWAS_BEELD.has(g)) return '';
+  const graan = GRAAN_BEELD.has(g);
+  const hoogte = GEWAS_HOOGTE[g] * k, breedte = (graan ? 44 : 53) * k;
+  const sprite = (id, w, h, cls) => gameBeeld(id, x - w / 2, y - h, w, h, `class="${cls}"`);
+  if (!uitslag) return sprite(g, breedte, hoogte, 'volgroeid');
+  const mislukt = uitslag.kg < SC.gewassen[g].kg * 0.6 * 0.5;
+  const jong = sprite(graan ? 'jong-graan' : 'jong-blad', breedte * .66, hoogte * .45, 'jong');
+  const volwassen = sprite(g, breedte, hoogte, 'volgroeid');
+  const eind = sprite(mislukt ? (graan ? 'droog-graan' : 'droog-blad') : (OOGST_BEELD[g] || g),
+    breedte, hoogte * (mislukt ? .8 : .58), 'eindoogst');
+  return jong + volwassen + eind;
+}
+
+const DIER_MAAT = {koe: [88,58], geit: [57,48], kip: [30,28]};
 function dierSVG(soort, x, y, k, flip) {
-  const st = `stroke="${INK}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"`;
-  const T = `transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${(flip ? -k : k).toFixed(3)} ${k.toFixed(3)})"`;
-  if (soort === 'kip') return `<g ${T}><path d="M-10 -8 q0 -12 12 -12 q10 0 10 10 q0 9 -12 9 q-10 0 -10 -7z" fill="#f4efe2" ${st}/>
-    <circle cx="9" cy="-19" r="5" fill="#f4efe2" ${st}/><path d="M7 -25 l2 -4 l2 4 l2 -3" fill="#d2452f" stroke="#d2452f" stroke-width="2"/>
-    <path d="M14 -19 l4 1 l-4 2z" fill="#e2b93b" stroke="${INK}" stroke-width="1"/><path d="M-2 1 v6 M4 1 v6" ${st}/></g>`;
-  if (soort === 'geit') return `<g ${T}><path d="M-22 -18 q0 -10 12 -10 h18 q10 0 10 10 v6 q0 6 -8 6 h-24 q-8 0 -8 -6z" fill="#e9e0cf" ${st}/>
-    <path d="M-16 -6 v14 M-8 -6 v14 M6 -6 v14 M13 -6 v14" ${st}/>
-    <path d="M14 -24 q4 -8 12 -6 l4 10 q-2 6 -8 5 q-6 -1 -8 -9z" fill="#e9e0cf" ${st}/>
-    <path d="M20 -30 q-2 -10 -10 -12 M24 -30 q2 -9 -2 -14" fill="none" ${st}/><path d="M28 -14 l-1 6" ${st}/>
-    <path d="M-22 -20 l-6 -4" ${st}/><circle cx="23" cy="-23" r="1.4" fill="${INK}"/><path d="M-6 -24 q6 3 12 0" fill="none" stroke="#8a7a62" stroke-width="2"/></g>`;
-  if (soort === 'koe') return `<g ${T}><path d="M-36 -36 q0 -10 12 -10 h40 q12 0 12 10 v18 q0 8 -10 8 h-44 q-10 0 -10 -8z" fill="#f2ebe0" ${st}/>
-    <path d="M-20 -46 q6 10 -2 18 q-8 4 -10 -6 M6 -34 q10 -4 12 6 q-2 8 -12 6z" fill="#5a3b28" stroke="none"/>
-    <path d="M-28 -10 v18 M-16 -10 v18 M14 -10 v18 M24 -10 v18" ${st}/>
-    <path d="M26 -42 q4 -10 16 -8 q8 2 8 12 v8 q0 8 -10 8 q-10 0 -12 -8z" fill="#f2ebe0" ${st}/>
-    <path d="M30 -48 q-4 -8 -12 -8 M44 -48 q4 -8 12 -6" fill="none" ${st}/><ellipse cx="44" cy="-24" rx="6" ry="4" fill="#e7b9a6" ${st}/>
-    <circle cx="38" cy="-36" r="1.6" fill="${INK}"/><path d="M-36 -34 q-8 4 -6 16" fill="none" ${st}/></g>`;
-  return '';
+  if (!Object.hasOwn(DIER_MAAT, soort)) return '';
+  const [w,h] = DIER_MAAT[soort];
+  return `<g transform="translate(${x} ${y}) scale(${flip ? -k : k} ${k})">${gameBeeld(soort,-w/2,-h,w,h)}</g>`;
 }
-const PKLEUR = ['#3a5a9a', '#c8553d', '#4f8a4b', '#e0b23c', '#3a9a9a', '#8a4fa0', '#b07a2a'];
+
 function persoonSVG(p, x, y, k, label) {
-  const h = p.leeftijd >= 16 ? 1 : p.leeftijd >= 12 ? 0.85 : p.leeftijd >= 8 ? 0.7 : 0.58;
+  const h = p.leeftijd >= 16 ? 1 : p.leeftijd >= 12 ? .85 : p.leeftijd >= 8 ? .7 : .58;
   const kk = (k || 1) * h;
-  const kleur = PKLEUR[p.id % PKLEUR.length];
-  const st = `stroke="${INK}" stroke-width="${(2.4 / kk).toFixed(2)}" stroke-linejoin="round" stroke-linecap="round"`;
-  const huid = '#6b4429';
+  const vasteFamilie = ['volwassen-man','volwassen-vrouw','jongen-ouder','meisje','jongen-jong'];
+  const id = vasteFamilie[p.id] || (p.leeftijd >= 16 ? (p.m ? 'volwassen-man' : 'volwassen-vrouw')
+    : p.m ? (p.leeftijd >= 12 ? 'jongen-ouder' : 'jongen-jong') : 'meisje');
   const ziek = p.gezondheid < 35;
-  let lijf;
-  if (p.m) lijf = `<path class="lijf" d="M-15 -62 q15 -8 30 0 l6 46 h-42z" fill="${kleur}" ${st}/>
-      <path d="M-6 -16 v24 M6 -16 v24" ${st}/>`;
-  else lijf = `<path class="lijf" d="M-13 -62 q13 -8 26 0 l12 62 h-50z" fill="${kleur}" ${st}/>
-      <path d="M-14 -40 q14 6 28 0" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="${(3 / kk).toFixed(2)}"/>`;
-  const armen = `<path d="M-15 -58 q-10 16 -8 30 M15 -58 q10 16 8 30" fill="none" ${st}/>`;
-  const hoofd = `<circle cx="0" cy="-76" r="12" fill="${huid}" ${st}/>` +
-    (p.m ? '' : `<path d="M-13 -80 q13 -18 26 0 q-4 -5 -13 -6 q-9 1 -13 6z" fill="${kleur}" ${st}/>`);
-  const tas = p.taak === 'school' ? `<rect x="-24" y="-56" width="12" height="18" rx="3" fill="#e2b93b" ${st}/>` : '';
-  const zweet = ziek ? `<path d="M16 -88 q4 6 0 9 q-4 -3 0 -9z" fill="#7fb7e0" stroke="${INK}" stroke-width="1.2"/>` : '';
   return `<g class="figuur" data-p="${p.id}" transform="translate(${x} ${y})"><title>${esc(p.naam)} (${p.leeftijd})</title>
-    <ellipse cx="0" cy="8" rx="${22 * kk}" ry="${5 * kk}" fill="#000" opacity=".15"/>
-    <g transform="scale(${kk.toFixed(3)})">${armen}${lijf}${tas}${hoofd}${zweet}</g>
-    ${label ? `<text x="0" y="${28}" text-anchor="middle" font-family="Kalam,cursive" font-weight="700" font-size="19" fill="${INK}" stroke="#f6ecd2" stroke-width="5" paint-order="stroke">${esc(p.naam)}</text>` : ''}</g>`;
+    <ellipse cx="0" cy="3" rx="${17*kk}" ry="${4*kk}" fill="#46220d" opacity=".23"/>
+    <g transform="scale(${kk})">${gameBeeld(id,-34,-98,68,101)}
+    ${p.taak === 'school' ? '<circle cx="18" cy="-47" r="5" fill="#ffda59" stroke="#432a15"/>' : ''}
+    ${ziek ? '<path d="M16 -88 q4 6 0 9 q-4 -3 0 -9z" fill="#7fb7e0" stroke="#432a15" stroke-width="1.2"/>' : ''}</g>
+    ${label ? `<text x="0" y="23" text-anchor="middle" font-family="Kalam,cursive" font-weight="700" font-size="19" fill="${INK}" stroke="#f6ecd2" stroke-width="5" paint-order="stroke">${esc(p.naam)}</text>` : ''}</g>`;
 }
+
 function persoonIcoon(p) {
   const q = Object.assign({}, p);
   return `<svg viewBox="-34 -100 68 122" aria-hidden="true">${persoonSVG(q, 0, 0, 1, false)}</svg>`;
@@ -978,13 +982,15 @@ function bodemKleur(b) {
   const a = [232, 211, 158], z = [118, 78, 44];
   return `rgb(${a.map((v, i) => Math.round(v + (z[i] - v) * t)).join(',')})`;
 }
-function vakSVG(q, i, veld, tuin) {
+function vakSVG(q, i, veld, tuin, uitslag) {
   const h = vakHoeken(q, i);
   const d = 'M' + h.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' L') + 'Z';
   const dicht = tuin && !s.bezit.put;
   let out = `<g class="akker${dicht || veld.gewas === 'jatropha' ? ' dicht' : ''}" data-tuin="${tuin ? 1 : 0}" data-i="${i}">`;
   out += `<path class="vlak" d="${d}" fill="${dicht ? '#efe4c8' : bodemKleur(veld.bodem)}" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round" ${dicht ? 'stroke-dasharray="8 7" opacity=".7"' : ''}/>`;
-  if (!dicht) {           // ploegvoren
+  if (!dicht) {
+    out += `<path d="${d}" fill="url(#sahel-bodem)" opacity=".36" pointer-events="none"/>`;
+    // ploegvoren
     for (let f = 1; f < 5; f++) {
       const a = lerp(h[0], h[3], f / 5), b = lerp(h[1], h[2], f / 5);
       out += `<path d="M${a[0].toFixed(1)} ${a[1].toFixed(1)} L${b[0].toFixed(1)} ${b[1].toFixed(1)}" stroke="${INK}" stroke-opacity=".18" stroke-width="1.5"/>`;
@@ -994,10 +1000,10 @@ function vakSVG(q, i, veld, tuin) {
     const midY = (h[0][1] + h[3][1]) / 2;
     const k = (0.62 + (midY - 400) / 450 * 0.55) * 1.4;
     const pl = [];
-    for (let r = 0; r < 2; r++) for (let c = 0; c < 3; c++) {
+    for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) {
       const top = lerp(h[0], h[1], (c + 0.5) / 3), bot = lerp(h[3], h[2], (c + 0.5) / 3);
-      const p = lerp(top, bot, 0.38 + r * 0.42);
-      pl.push(plantSVG(veld.gewas, p[0] + (r ? 6 : -4), p[1], k * (r ? 1.04 : 0.92)));
+      const p = lerp(top, bot, 0.28 + r * 0.29);
+      pl.push(plantSVG(veld.gewas, p[0] + (r ? 6 : -4), p[1], k * (r ? 1.04 : 0.92), uitslag));
     }
     out += `<g class="plant" data-tuin="${tuin ? 1 : 0}" data-i="${i}">${pl.join('')}</g>`;
   }
@@ -1007,94 +1013,53 @@ function vakSVG(q, i, veld, tuin) {
 
 /* ---------- vaste achtergrond ---------- */
 function achtergrond() {
-  const st = `stroke="${INK}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"`;
-  return `
-  <defs>
-    <filter id="ruw" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter>
-    <pattern id="korrel" width="34" height="22" patternUnits="userSpaceOnUse"><path d="M4 6 l6 -2 M20 14 l7 -1 M12 19 l4 1 M28 4 l3 2" stroke="#b99a62" stroke-width="1.6" stroke-linecap="round"/></pattern>
-    <pattern id="gras" width="40" height="26" patternUnits="userSpaceOnUse"><path d="M6 20 l2 -7 l2 7 M24 12 l2 -6 l2 6" fill="none" stroke="#9b9a52" stroke-width="1.4"/></pattern>
-    <linearGradient id="lucht" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe0ec"/><stop offset="1" stop-color="#eaf3ea"/></linearGradient>
-  </defs>
-  <rect x="-400" y="-300" width="2200" height="560" fill="url(#lucht)"/>
-  <g filter="url(#ruw)">
-    <circle cx="225" cy="150" r="60" fill="#f8d65a" ${st}/>
-    <g stroke="#e6b93a" stroke-width="5" stroke-linecap="round">${Array.from({ length: 12 }, (_, i) => { const a = i * Math.PI / 6; return `<path d="M${(225 + Math.cos(a) * 76).toFixed(1)} ${(150 + Math.sin(a) * 76).toFixed(1)} L${(225 + Math.cos(a) * 96).toFixed(1)} ${(150 + Math.sin(a) * 96).toFixed(1)}"/>`; }).join('')}</g>
-    <path d="M-400 252 L-400 205 Q-200 170 40 214 Q200 150 380 206 Q560 132 760 198 Q930 160 1080 205 Q1240 150 1420 210 Q1600 186 1800 214 L1800 252Z" fill="#d6c08f" ${st}/>
-    <path d="M150 200 q30 -14 60 -6 M600 180 q40 -18 80 -4 M1150 186 q30 -12 60 0" fill="none" stroke="${INK}" stroke-opacity=".35" stroke-width="2"/>
-  </g>
-  <rect x="-400" y="250" width="2200" height="900" fill="#ead7a4"/>
-  <rect x="-400" y="250" width="2200" height="900" fill="url(#korrel)"/>
-  <path d="M-400 250 H1800" ${st}/>
+  return `<defs><pattern id="sahel-bodem" width="172" height="120" patternUnits="userSpaceOnUse">
+    ${gameBeeld('grond',0,0,172,120)}
+  </pattern></defs>
+  <rect x="-400" y="-300" width="2200" height="1450" fill="#bf8750"/>
+  <image href="${SAHEL_BEELD}landschap.webp" x="0" y="-470" width="1400" height="1860" preserveAspectRatio="none" aria-hidden="true"/>
   <g id="weg"></g>
-  <g filter="url(#ruw)">
-    <!-- baobab -->
-    <path d="M1300 420 q-8 -60 -2 -110 q-30 -20 -50 -50 M1310 310 q4 -40 -10 -70 M1318 312 q24 -30 56 -36 M1326 330 q30 -6 52 10 M1322 420 q10 -60 0 -110" fill="none" ${st}/>
-    <path d="M1282 424 q10 -64 4 -116 q22 -12 44 0 q-6 60 10 116z" fill="#9b7d5d" ${st}/>
-    <g fill="#7f9a4a" ${st}><ellipse cx="1238" cy="252" rx="34" ry="20"/><ellipse cx="1290" cy="232" rx="30" ry="18"/><ellipse cx="1380" cy="268" rx="34" ry="18"/><ellipse cx="1360" cy="320" rx="26" ry="15"/></g>
-    <!-- struikjes -->
-    <g fill="#a3a557" ${st}><ellipse cx="900" cy="300" rx="26" ry="12"/><ellipse cx="60" cy="330" rx="30" ry="12"/><ellipse cx="1350" cy="520" rx="24" ry="10"/><ellipse cx="560" cy="300" rx="22" ry="9"/></g>
-    <!-- muurtje om het erf -->
-    <path d="M845 455 Q860 300 1060 290 Q1260 296 1270 455" fill="none" stroke="#b58d5c" stroke-width="10" stroke-linecap="round" opacity=".55"/>
-    <!-- hutten -->
-    <g id="hut1">
-      <path d="M940 440 v-74 h120 v74z" fill="#c98c55" ${st}/>
-      <path d="M925 372 L1000 300 L1075 372 Q1000 386 925 372z" fill="#d8b15e" ${st}/>
-      <path d="M940 372 l-6 10 M960 376 l-4 10 M980 378 l-2 10 M1000 379 v10 M1020 378 l2 10 M1040 376 l4 10 M1060 373 l6 10" stroke="${INK}" stroke-width="2"/>
-      <path d="M988 440 v-40 q12 -10 24 0 v40" fill="#5a3b28" ${st}/>
-    </g>
-    <g id="hut2">
-      <path d="M1100 420 v-62 h100 v62z" fill="#d49a63" ${st}/>
-      <path d="M1088 364 L1150 302 L1212 364 Q1150 376 1088 364z" fill="#cfa653" ${st}/>
-      <path d="M1140 420 v-32 q10 -8 20 0 v32" fill="#5a3b28" ${st}/>
-    </g>
-  </g>`;
+  ${gameBeeld('baobab',1183,155,213,289)}
+  ${gameBeeld('hut',1080,278,139,145)}
+  ${gameBeeld('hut',918,271,162,171)}`;
 }
 
-/* ---------- dorpsprojecten aan de horizon ---------- */
+const DORPSBEELDEN = {
+  telefoon: [122,209,76,131,'telefoonmast'], school: [322,265,142,75,'school'],
+  kliniek: [506,287,112,53,'gezondheidspost'], coop: [650,277,110,63,'coöperatie'],
+  veearts: [1157,292,91,48,'veearts']
+};
 function dorpSVG() {
-  const st = `stroke="${INK}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"`;
-  const lab = (x, y, t) => `<text x="${x}" y="${y}" text-anchor="middle" font-family="Kalam,cursive" font-size="17" fill="${INK}" opacity=".8">${t}</text>`;
-  let o = '';
-  if (s.bezit.telefoon) o += `<g ${st} fill="none"><path d="M140 250 L160 140 L180 250 M146 220 h28 M151 190 h18 M155 165 h10 M146 220 L169 190 M174 220 L151 190"/><path d="M160 140 v-14"/><path d="M146 128 q14 -12 28 0 M138 120 q22 -20 44 0" stroke-width="1.8"/></g>` + lab(160, 274, 'telefoonmast');
-  if (s.bezit.school) o += `<g ${st}><path d="M330 250 v-46 h96 v46z" fill="#e7d2b0"/><path d="M322 206 L378 182 L434 206z" fill="#b5523a"/><rect x="346" y="218" width="16" height="14" fill="#9ccbe0"/><rect x="394" y="218" width="16" height="14" fill="#9ccbe0"/><path d="M440 250 v-56"/><path d="M440 194 h22 v14 h-22" fill="#2f7d45"/></g>` + lab(380, 274, 'school');
-  if (s.bezit.kliniek) o += `<g ${st}><path d="M520 250 v-42 h84 v42z" fill="#f4efe6"/><path d="M514 210 h96 v-8 h-96z" fill="#cfd6d8"/><path d="M556 216 h12 v8 h8 v12 h-8 v8 h-12 v-8 h-8 v-12 h8z" fill="#d2452f"/></g>` + lab(562, 274, 'gezondheidspost');
-  if (s.bezit.coop) o += `<g ${st}><path d="M660 250 v-38 h90 v38z" fill="#d8c08f"/><path d="M652 214 L705 192 L758 214z" fill="#8a8f96"/><rect x="676" y="222" width="58" height="16" fill="#fff"/></g><text x="705" y="235" text-anchor="middle" font-family="Kalam,cursive" font-size="13" font-weight="700" fill="${INK}">COOP</text>` + lab(705, 274, 'coöperatie');
-  if (s.bezit.veearts) o += `<g ${st}><path d="M1170 250 v-30 h64 v30z" fill="#e8e0d0"/><path d="M1164 222 h76 l-8 -14 h-60z" fill="#4f8a4b"/><path d="M1194 244 v-14 h10 v14" fill="#5a3b28"/></g>` + lab(1202, 274, 'veearts');
-  return o;
+  return Object.entries(DORPSBEELDEN).filter(([id]) => s.bezit[id]).map(([id,[x,y,w,h,label]]) =>
+    gameBeeld(id,x,y,w,h) + `<text x="${x+w/2}" y="360" text-anchor="middle" font-family="Kalam,cursive" font-size="17" fill="${INK}" stroke="#f6ecd2" stroke-width="4" paint-order="stroke">${label}</text>`
+  ).join('');
 }
+
 function wegSVG() {
-  if (s.bezit.weg) return `<path d="M1000 452 Q930 380 760 300 L700 252 L716 252 L790 300 Q980 370 1052 452z" fill="#cdb488" stroke="${INK}" stroke-width="2"/>
-    <path d="M1026 450 Q950 380 774 300 L708 252" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="10 10" opacity=".7"/>`;
-  return `<path d="M1020 452 Q960 380 800 310 Q760 290 720 252" fill="none" stroke="#d9c08b" stroke-width="10" stroke-linecap="round"/>`;
+  if (s.bezit.weg) return `<path d="M1000 452 Q930 410 760 365 L700 344 L716 344 L790 365 Q980 394 1052 452z" fill="#cdb488" stroke="${INK}" stroke-width="2"/>
+    <path d="M1026 450 Q950 401 774 365 L708 344" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="10 10" opacity=".7"/>`;
+  return `<path d="M1020 452 Q960 401 800 370 Q760 356 720 344" fill="none" stroke="#d9c08b" stroke-width="10" stroke-linecap="round"/>`;
 }
 
 /* ---------- erf: eigen bezit ---------- */
+const ERFBEELDEN = {
+  schuur: [848,333,88,111], compost: [1214,413,76,36], put: [1260,529,80,101],
+  hakken: [1058,370,42,73], kar: [877,461,128,81], ploeg: [869,697,128,83]
+};
 function erfSVG() {
-  const st = `stroke="${INK}" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"`;
-  let o = '';
-  if (s.bezit.schuur) o += `<g ${st}><path d="M866 438 v-14 M914 438 v-14 M890 440 v-16" /><path d="M860 426 v-40 q30 -10 60 0 v40 q-30 8 -60 0z" fill="#c98c55"/>
-    <path d="M852 392 L890 334 L928 392 Q890 402 852 392z" fill="#d8b15e"/><path d="M884 410 h12 v14 h-12z" fill="#5a3b28"/></g>`;
-  if (s.bezit.compost) o += `<g ${st}><path d="M1214 448 q12 -30 40 -32 q26 2 36 32z" fill="#6b5233"/><path d="M1230 432 l8 -4 M1252 424 l6 4 M1268 436 l6 -3" stroke="#9fbf5a" stroke-width="3"/></g>`;
-  if (s.bezit.put) o += `<g ${st}><ellipse cx="1300" cy="600" rx="40" ry="14" fill="#9aa0a6"/><path d="M1260 600 v22 q40 16 80 0 v-22" fill="#b6b9bb"/>
-    <path d="M1270 616 h10 M1296 622 h12 M1322 616 h8" stroke-width="1.6"/><path d="M1268 600 v-56 M1332 600 v-56 M1262 544 h76" fill="none" stroke="#7a5638" stroke-width="5"/>
-    <path d="M1300 544 v26" stroke-width="1.6"/><path d="M1292 570 h16 l-2 12 h-12z" fill="#7a5638"/></g>`;
-  if (s.bezit.hakken) o += `<g ${st}><path d="M1066 440 l18 -60 M1074 442 l12 -56" fill="none" stroke="#7a5638" stroke-width="4"/><path d="M1076 382 l14 -2 l-2 10z M1082 388 l12 0 l-3 9z" fill="#8a8f96"/></g>`;
-  if (s.bezit.kar) o += `<g ${st} transform="translate(880 540)"><path d="M0 0 h70 v-26 h-70z" fill="#b5834e"/><circle cx="35" cy="6" r="15" fill="none" stroke-width="3"/><path d="M35 -9 v30 M20 6 h30" stroke-width="1.6"/>
-    <path d="M70 -12 h30"/><path d="M100 -24 q4 -14 24 -14 h18 q10 0 10 12 v10 h-50z" fill="#9a9590"/><path d="M106 -14 v18 M116 -14 v18 M136 -14 v18 M146 -14 v18"/>
-    <path d="M150 -28 q8 -14 18 -10 l2 16 q-6 6 -14 2z" fill="#9a9590"/><path d="M156 -38 l-2 -12 M162 -38 l2 -12"/></g>`;
-  if (s.bezit.ploeg) o += `<g ${st} transform="translate(870 780)"><path d="M-6 -6 l40 -20 l10 8 l-30 22z" fill="#8a8f96"/><path d="M30 -24 l40 -24" stroke="#7a5638" stroke-width="5"/>
-    <path d="M60 -60 q0 -12 14 -12 h44 q12 0 12 12 v16 q0 6 -8 6 h-54 q-8 0 -8 -6z" fill="#c4a27a"/><path d="M70 -38 v20 M82 -38 v20 M110 -38 v20 M122 -38 v20"/>
-    <path d="M128 -66 q6 -12 18 -8 q8 4 6 18 q-4 10 -14 6z" fill="#c4a27a"/><path d="M134 -74 q-6 -10 -14 -8 M146 -76 q8 -8 14 -4" fill="none"/></g>`;
-  if (s.bezit.zai) {     // stenen wallen langs de akkerrijen
+  let o = Object.entries(ERFBEELDEN).filter(([id]) => s.bezit[id]).map(([id,maat]) => gameBeeld(id,...maat)).join('');
+  if (s.bezit.zai) {
     for (let r = 1; r < AKKER.rij; r++) {
       const a = punt(AKKER, 0, r / AKKER.rij), b = punt(AKKER, 1, r / AKKER.rij);
-      for (let t = 0.02; t < 1; t += 0.035) { const p = lerp(a, b, t); o += `<ellipse cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" rx="${(7 + r * 1.5).toFixed(1)}" ry="${(4 + r).toFixed(1)}" fill="#a39a8c" stroke="${INK}" stroke-width="1.4"/>`; }
+      for (let t = .02; t < 1; t += .035) {
+        const [x,y] = lerp(a,b,t);
+        o += gameBeeld('steen',x-11,y-7,22,13);
+      }
     }
   }
   return o;
 }
 
-/* ---------- kraal met vee ---------- */
 function veeSVG() {
   const cx = 1120, cy = 810, rx = 230, ry = 66;
   let o = `<ellipse cx="${cx}" cy="${cy + 6}" rx="${rx}" ry="${ry}" fill="#dcc48e" opacity=".7"/>`;
@@ -1138,10 +1103,10 @@ function weerSVG(regen) {
   if (regen == null) return '';
   if (regen <= 1) {
     const sterk = regen === 0;
-    return `<g class="weer"><rect x="-400" y="-300" width="2200" height="550" fill="#f2b84a" opacity="${sterk ? 0.38 : 0.22}"/>
-      <rect x="-400" y="250" width="2200" height="700" fill="#e9a94a" opacity="${sterk ? 0.18 : 0.08}"/>
-      <circle cx="225" cy="150" r="${sterk ? 120 : 96}" fill="#f8d65a" opacity=".45"/>
-      ${sterk ? '<path d="M100 600 q40 -20 80 0 t80 0 M500 660 q40 -20 80 0 t80 0 M300 520 q30 -14 60 0 t60 0" fill="none" stroke="#b46a2a" stroke-width="3" opacity=".5"/>' : ''}</g>`;
+    return `<g class="weer"><defs>
+      <linearGradient id="sahel-hitte" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#f8bd56" stop-opacity=".08"/><stop offset="1" stop-color="#f6ad4d" stop-opacity="${sterk ? '.32' : '.19'}"/></linearGradient>
+      </defs><rect x="0" y="40" width="1400" height="840" fill="url(#sahel-hitte)"/>
+      ${sterk ? '<path d="M92 736l25-9 12 4 22-11m-34 7-5-13 13-8m422 40 14-9 21 3 21-18m-43 15 6-14" fill="none" stroke="#573018" stroke-width="2.4" opacity=".69"/>' : ''}</g>`;
   }
   const nDruppels = regen === 2 ? 40 : regen === 3 ? 80 : 130;
   let dr = '';
@@ -1149,9 +1114,9 @@ function weerSVG(regen) {
     const x = (i * 137) % 1500 - 40, y = (i * 61) % 820;
     dr += `<path class="druppel" style="animation-delay:-${(i % 7) / 10}s" d="M${x} ${y} l-6 18" stroke="#5a86b8" stroke-width="2.2" stroke-linecap="round" opacity=".55"/>`;
   }
-  const wolk = (x, y, k) => `<path transform="translate(${x} ${y}) scale(${k})" d="M-60 20 q-30 0 -30 -22 q0 -22 30 -22 q8 -30 42 -28 q24 -26 56 -6 q38 -6 42 26 q26 4 22 26 q-4 26 -30 26z" fill="${regen === 4 ? '#9aa4ad' : '#e9eef2'}" stroke="${INK}" stroke-width="2.4"/>`;
-  return `<g class="weer"><rect x="-400" y="-300" width="2200" height="550" fill="#7f97a8" opacity="${regen === 4 ? 0.45 : 0.25}"/>
-    ${wolk(260, 110, 1.1)}${wolk(700, 80, 0.9)}${wolk(1100, 120, 1)}
+  return `<g class="weer"><defs>
+    <linearGradient id="sahel-regennevel" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#102c44" stop-opacity="${regen === 4 ? '.68' : '.37'}"/><stop offset="1" stop-color="#284e69" stop-opacity=".16"/></linearGradient>
+    </defs><rect x="0" y="40" width="1400" height="840" fill="url(#sahel-regennevel)"/>
     ${regen === 4 ? '<path d="M24 840 q200 -30 420 -10 q200 18 420 -6 v40 h-840z" fill="#7fa9cf" opacity=".55" stroke="#2a2622" stroke-width="2"/>' : ''}
     <g>${dr}</g></g>`;
 }
@@ -1161,10 +1126,11 @@ let vasteAchtergrond = null;
 function tekenScene(R) {
   const svg = $('scene');
   if (!vasteAchtergrond) vasteAchtergrond = achtergrond();
+  const resultaten = new Map((R ? R.velden : []).map(r => [`${r.tuin ? 1 : 0}:${r.i}`,r]));
   let akkers = '';
-  s.velden.forEach((v, i) => akkers += vakSVG(AKKER, i, v, false));
+  s.velden.forEach((v, i) => akkers += vakSVG(AKKER, i, v, false, resultaten.get(`0:${i}`)));
   let tuin = '';
-  s.tuin.forEach((v, i) => tuin += vakSVG(TUIN, i, v, true));
+  s.tuin.forEach((v, i) => tuin += vakSVG(TUIN, i, v, true, resultaten.get(`1:${i}`)));
   const tuinLabel = s.bezit.put ? '' :
     `<text x="1122" y="728" text-anchor="middle" font-family="Kalam,cursive" font-size="19" fill="${INK}" opacity=".7">moestuin (eerst een waterput)</text>`;
   let opbr = '';
@@ -1176,12 +1142,13 @@ function tekenScene(R) {
     opbr += `<text class="opbrengst" x="${m[0].toFixed(0)}" y="${(m[1] - 10).toFixed(0)}" text-anchor="middle" font-size="26" fill="${r.kg < verw * 0.5 ? '#c3303a' : '#1f6b34'}" stroke="#fffaf0" stroke-width="6" paint-order="stroke">${r.kg} kg</text>`;
   }
   svg.innerHTML = vasteAchtergrond.replace('<g id="weg"></g>', `<g id="weg">${wegSVG()}</g>`) +
-    `<g filter="url(#ruw)">${dorpSVG()}</g>` +
+    weerSVG(R ? R.regen : null) +
+    `<g>${dorpSVG()}</g>` +
     `<g>${akkers}</g><g>${tuin}${tuinLabel}</g>` +
-    `<g filter="url(#ruw)">${erfSVG()}</g>` +
+    `<g>${erfSVG()}</g>` +
     `<g>${veeSVG()}</g>` +
     `<g>${mensenSVG()}</g>` +
-    weerSVG(R ? R.regen : null) + `<g>${opbr}</g>`;
+    `<g>${opbr}</g>`;
   if (R) {
     R.velden.forEach(r => {
       if (!r.gewas) return;
@@ -1216,7 +1183,11 @@ const ICOON_SPUL = {
   gum: '<path d="M8 30 l14 -18 l14 10 l-14 18z" fill="#f2b6c0" stroke="#2a2622" stroke-width="2"/><path d="M8 30 l8 6" stroke="#2a2622" stroke-width="2"/>',
   geld: '<circle cx="22" cy="22" r="16" fill="#e2b93b" stroke="#2a2622" stroke-width="2"/><text x="22" y="29" text-anchor="middle" font-size="18" font-weight="700" fill="#2a2622">€</text>'
 };
-function icoonSpul(id) { return `<svg class="ico" viewBox="0 0 52 44" aria-hidden="true">${ICOON_SPUL[id] || ''}</svg>`; }
+function icoonSpul(id) {
+  if (Object.hasOwn(ERFBEELDEN,id) || Object.hasOwn(DORPSBEELDEN,id) || id === 'zai') {
+    return `<svg class="ico" viewBox="0 0 52 44" aria-hidden="true">${gameBeeld(id === 'zai' ? 'steen' : id,1,1,50,42)}</svg>`;
+  }
+  return `<svg class="ico" viewBox="0 0 52 44" aria-hidden="true">${ICOON_SPUL[id] || ''}</svg>`; }
 
 const TABS = [['akker', 'Akker'], ['vee', 'Vee'], ['werktuig', 'Werktuigen'], ['erf', 'Erf'], ['dorp', 'Dorp'], ['geld', 'Geld']];
 function tekenTabs() {
