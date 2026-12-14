@@ -26,6 +26,8 @@ const sources = {
   'brit-berlin':['Britannica · Berlin Wall','https://www.britannica.com/topic/Berlin-Wall'],
   'canon-indonesie':['Canon van Nederland · Indonesië','https://www.canonvannederland.nl/nl/indonesie'],
   'periods':['Canon van Nederland · Tijdvakken','https://www.canonvannederland.nl/nl/tijdvakken'],
+  'tweeherigheid':['DBNL · Monumenten in Nederland: Limburg, Maastricht (Rijksdienst voor de Monumentenzorg)','https://dbnl.org/tekst/sten009monu08_01/sten009monu08_01_0090.php'],
+  'maastricht-grensstad':['Gemeente Maastricht · Maastricht tweehonderd jaar aan de grens (2015, via Parlement.com)','https://www.parlement.com/9353000/1/j4nvih7l3kb91rw_j9vvknrezmh4csi/vjxxev4t59hy/f=/boekje_maastricht_grensstad_20_september_2015.pdf'],
   'syllabus':['CvTE · Syllabus geschiedenis vmbo GT/KB 2027 (GS/K/10)','https://www.examenblad.nl/']
 };
 const sourceLink = ([name,url]) => `<a class="bron" href="${url}">${name}</a>`;
@@ -58,7 +60,8 @@ function paint(ctx,state,phase) {
   if (theme === 'all' || theme === 'power') {
     ctx.save();
     clipToLand(ctx,project,laag.land);
-    data.regions.forEach(([,outline,shade],i) => {
+    data.regions.forEach(([name,outline,shade],i) => {
+      if (shade === 'gedeeld') { arceer(ctx,outline.map(project),gedeeldeKleuren(data,name)); return; }
       const color = palette[shade ?? i];
       path(ctx,outline.map(project),{closed:true,color,fill:color+'40',width:3});
     });
@@ -91,6 +94,37 @@ function paint(ctx,state,phase) {
   zoomStand();
 }
 
+// Gedeeld bestuur (Maastricht 1648): arcering in de kleuren van beide machthebbers.
+const gedeeldDoor = {'Maastricht (gedeeld bestuur)':['Republiek','Prinsbisdom Luik']};
+function gedeeldeKleuren(data,name) {
+  return (gedeeldDoor[name] ?? []).map(other => palette[data.regions.findIndex(([label]) => label === other)] ?? '#283645');
+}
+function arceer(ctx,points,[a='#283645',b=a]) {
+  ctx.save();
+  ctx.beginPath();
+  points.forEach(([x,y],index) => index ? ctx.lineTo(x,y) : ctx.moveTo(x,y));
+  ctx.closePath();
+  ctx.fillStyle = '#ffffff';
+  ctx.fill();
+  ctx.clip();
+  const xs = points.map(([x]) => x), ys = points.map(([,y]) => y);
+  const [x0,x1,y0,y1] = [Math.min(...xs),Math.max(...xs),Math.min(...ys),Math.max(...ys)];
+  ctx.lineWidth = 2.5;
+  for (let k = 0, d = x0-(y1-y0); d < x1; k++, d += 3.5) {
+    ctx.strokeStyle = k%2 ? b : a;
+    ctx.beginPath();
+    ctx.moveTo(d,y1);
+    ctx.lineTo(d+(y1-y0),y0);
+    ctx.stroke();
+  }
+  ctx.restore();
+  path(ctx,points,{closed:true,color:'#283645',width:1.5});
+}
+const gedeeldLabel = (data,name) => {
+  const [a,b] = gedeeldeKleuren(data,name);
+  return `<span><i class="dot" style="background:repeating-linear-gradient(45deg,${a} 0 3px,${b} 3px 6px)"></i>${name.replace(' (gedeeld bestuur)','')}: gedeeld bestuur</span>`;
+};
+
 function caption(state) {
   const {index,view,theme,compare,place} = state;
   const data = snapshots[index];
@@ -98,14 +132,15 @@ function caption(state) {
   const trade = theme === 'all' || theme === 'trade';
   const event = data.places.find(item=>item[0]===place);
   const parts = [data.period+'.'];
-  if (power) parts.push(`Getoonde gebieden: ${data.regions.map(([name])=>name).join(', ')}.`);
+  if (power) parts.push(`Getoonde gebieden: ${data.regions.filter(([,,shade])=>shade!=='gedeeld').map(([name])=>name).join(', ')}.`);
+  if (power && data.regions.some(([,,shade])=>shade==='gedeeld')) parts.push('Maastricht is gearceerd: de stad had twee heren, de Staten-Generaal van de Republiek en de prinsbisschop van Luik. Zoom in om het te zien.');
   if (power && compare!==-1 && index!==compare) parts.push(`De streeplijnen tonen ${snapshots[compare].year}: ${snapshots[compare].regions.map(r=>r[0]).join(', ')}.`);
   const kust = historischeKust(data.year);
   if (kust.length && view !== 'wereld') parts.push(`Het water toont de kust van toen, bijvoorbeeld: ${kust.slice(0,2).join(' en ')}.`);
   if (trade) parts.push(`${data.route.name}. ${data.route.context}`);
   if (event && theme !== 'power') parts.push(`${event[0]}. ${event[3]}`);
   const markers = [
-    ...(power ? data.regions.map(([name,,shade],i)=>shade===undefined?legendLabel(name,palette[i]):'').filter(Boolean):[]),
+    ...(power ? data.regions.map(([name,,shade],i)=>shade===undefined?legendLabel(name,palette[i]):shade==='gedeeld'?gedeeldLabel(data,name):'').filter(Boolean):[]),
     ...(power && compare!==-1 && index!==compare ? [compareLabel(snapshots[compare].year)]:[]),
     ...(trade ? ['<span><strong>→</strong> Handelsverbinding</span>']:[]),
     ...(theme!=='power' ? [legendLabel('Gebeurtenis of plaats','#263950')]:[])
@@ -206,6 +241,7 @@ function project(state) {
 $('#bronnen').innerHTML = `<p>Leerdoelen: perioden ordenen, twee kaarten vergelijken, verklaren wat schaal en bronkeuze veranderen. Vmbo leest kaart en legenda. Havo/vwo onderzoekt gezag, causaliteit en bronbeperkingen.</p>
 <p><strong>Oefenen.</strong> Vier niveaus en <em>Alles door elkaar</em>: kaart lezen (gebieden aanwijzen op de kaart), tijd herkennen (tijdvak of periode bij een kaart zonder jaartal, kaarten en tijdvakken ordenen), kaarten vergelijken (streeplijnen) en verklaren met bronnen. De vragen over de twintigste eeuw sluiten aan bij vmbo GS/K/10: de staatkundige kaart van Europa per periode herkennen. Het lab heeft daarvoor nu de peiljaren 1923 en 1993. Komen er peiljaren bij in de atlas, dan komen er vanzelf vragen bij. Havo/vwo krijgt bij sommige vragen een extra bronvraag. Een ronde heeft 6 vragen; 5 in één keer goed is beheerst. De hulp past zich aan: na een fout komt er een hulpstap of meer hulp bij.</p>
 <p><strong>Kaartmodel.</strong> De jaartallen zijn peiljaren. De kaart tekent slechts geselecteerde machtsgebieden. Een oningekleurd gebied had ook bestuur en geschiedenis. Grenzen van 1815, 1923 en 1993 volgen grotendeels de moderne landsgrenzen; de oudere grenzen zijn een benadering in eigen intekening (zie hieronder). Enclaves, rechtsvormen en lokale machtsverhoudingen zijn beperkt weergegeven. De routes geven verbindingen aan. Ze geven geen reislogboeken of gemeten volumes. Historische inhoud is samengevat in eigen woorden.</p>
+<p><strong>Maastricht in 1648.</strong> Maastricht is gearceerd in de kleuren van de Republiek en het prinsbisdom Luik. De stad had sinds de middeleeuwen twee heren: de hertog van Brabant en de prinsbisschop van Luik. In 1284 werd dat vastgelegd in de <em>Alde Caerte</em>. Na de verovering door Frederik Hendrik (1632) namen de Staten-Generaal de rechten van de Habsburgers (als hertog van Brabant) over. Dit gedeelde bestuur heet <em>tweeherigheid</em> en duurde tot 1794. Het vlak is een cirkel van ongeveer 3 km rond de stad; de werkelijke rechtsgebieden (stad, voorsteden en enkele dorpen) waren ingewikkelder. Bronnen: ${sourceLink(sources['tweeherigheid'])}, ${sourceLink(sources['maastricht-grensstad'])}.</p>
 ${kaartbronnen}<ul>${Object.values(sources).map(source=>`<li>${sourceLink(source)}</li>`).join('')}</ul>`;
 
 mount({

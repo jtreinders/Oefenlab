@@ -9,7 +9,8 @@ de uitkomst staat als gewone JavaScript-bestanden in `site/`.
 | `geschiedenis/land-lage-landen.js` | Natural Earth 1:10m land, meren en rivieren, uitsnede −4,5…14,5° OL, 46,5…57,2° NB | ± 57 KB |
 | `geschiedenis/tijdreislab/grenzen.js` | gebieden per peiljaar en de historische kust | ± 70 KB |
 
-`geschiedenis/land.js` (1:110m, hele wereld) blijft ongewijzigd; Handelsroutes gebruikt die nog.
+`geschiedenis/land.js` (1:110m, hele wereld) blijft ongewijzigd. Handelsroutes gebruikt sinds ronde 3 dezelfde drie
+detailniveaus, historische kust en zoom als Grenzen door de tijd (`tijdreislab/ondergrond.js` en `tijdreislab/zoom.js`).
 De punten staan compact opgeslagen (eerste punt, daarna verschillen in 1/1000 of 1/100 graad);
 het bestand pakt ze zelf uit bij het laden.
 
@@ -51,7 +52,8 @@ historische kust, detail en rivieren).
     waren al overgedragen) plus een eigen intekening van het oosten; Polen en Oost-Pruisen eigen intekening.
     Danzig valt in geen enkel gebied (Vrije Stad).
   - **1648**: Republiek = Nederland zonder het huidige Limburg (Opper-Gelre en Overmaas bleven Spaans) en zonder
-    Maastricht (tweeherig bestuur). Prinsbisdom Luik in twee delen. Spaanse Nederlanden = rest van België,
+    Maastricht (tweeherig bestuur). Maastricht is een eigen vlak `Maastricht (gedeeld bestuur)` met de schaduw
+    `'gedeeld'` (cirkel van 0,035° rond de stad); de app tekent het gearceerd in de kleuren van de Republiek en Luik. Prinsbisdom Luik in twee delen. Spaanse Nederlanden = rest van België,
     Luxemburg, Limburg en Spaanse delen in het huidige Frankrijk en Duitsland (grof).
   - **1000**: grens West-Francië/rijk langs de Schelde (rivierlijn Natural Earth), Antwerpen en Kamerijk bij het rijk;
     West-Francië tot Saône en Rhône; het koninkrijk Bourgondië, Moravië en de Slavische gebieden ten oosten van

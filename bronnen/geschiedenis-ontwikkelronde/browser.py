@@ -147,6 +147,37 @@ def trade(page):
     expect(page.locator('[name="perspective"]')).to_have_value("2")
 
 
+def twente(page):
+    open_lab(page, LABS[1])
+    page.get_by_role("button", name="Stadsbeeld", exact=True).click()
+    select(page, "stad", "twente")
+    expect(page.locator("#caption strong")).to_contain_text("1780 · Enschede")
+    select(page, "transport", "rail")
+    expect(page.locator("#city-policy")).to_contain_text("1866")
+    for _ in range(4):
+        action(page, "advance")
+    expect(page.locator("#caption strong")).to_contain_text("1800 · Enschede")
+    page.reload()
+    expect(page.locator('[name="stad"]')).to_have_value("twente")
+    select(page, "stad", "brits")
+    expect(page.locator("#caption strong")).to_contain_text("1780 · Britse textielstad")
+
+
+def trade_zoom(page):
+    open_lab(page, LABS[2])
+    stand = page.locator(".kaartzoom-stand")
+    expect(stand).to_contain_text("Zoom 1×")
+    page.locator('[data-zoom="in"]').click()
+    expect(stand).to_contain_text("Zoom 1.6×")
+    select(page, "route", "2")
+    expect(stand).to_contain_text("Zoom 1×")
+    tab(page, "Oefenen").click()
+    page.locator('#oefen [data-action=start][data-level="0"]').click()
+    expect(page.locator('[data-zoom="in"]')).to_be_visible()
+    expect(page.locator('[data-action="flow"]')).to_be_hidden()
+    tab(page, "Vrij proberen").click()
+
+
 SOLVE = """async ({title, prompt, labels}) => {
   const m = await import(new URL('./oefenen.js', location.href).href);
   const hits = [];
@@ -263,7 +294,7 @@ def main():
             workforms(page, lab)
             print(f"{lab}: drie breedtes, toetsenbordtabs, uitleg, oefenronde met fout en hint, opslag en axe")
         page.set_viewport_size({"width": 390, "height": 900})
-        for check in (atlas, zoom, industry, trade):
+        for check in (atlas, zoom, industry, trade, twente, trade_zoom):
             check(page)
             print(f"{check.__name__}: mobiele bediening en labspecifieke waarden")
         blocked = browser.new_page(viewport={"width": 390, "height": 900}, reduced_motion="reduce")

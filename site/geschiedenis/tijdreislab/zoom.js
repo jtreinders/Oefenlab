@@ -6,13 +6,16 @@ import {laagVoor,zichtbaar} from './ondergrond.js';
 export const maxZoom = {europa:8, lage:8, wereld:8};
 const stap = 1.6;
 
-export function camera() {
+// basisVan geeft de passende uitsnede bij een toestand; sleutelVan bepaalt wanneer de kaart weer passend begint.
+// Standaard: de regio's van Grenzen door de tijd. Handelsroutes geeft per netwerk een eigen uitsnede mee.
+export function camera(basisVan = state => views[state.view].bounds, sleutelVan = state => state.view) {
   let ref = null;
   let view = null;
+  let uitsnede = null;
   let zoom = 1;
   let midden = [0,0];
 
-  function basis() { return views[view].bounds; }
+  function basis() { return uitsnede; }
 
   function begrens() {
     const [w,s,e,n] = basis();
@@ -26,9 +29,10 @@ export function camera() {
     get view() { return view; },
     // Een andere kaart (ander gebied, andere uitlegstap of opdracht) begint weer passend.
     volg(state) {
-      if (state === ref && state.view === view) return;
+      if (state === ref && sleutelVan(state) === view) return;
       ref = state;
-      view = state.view;
+      view = sleutelVan(state);
+      uitsnede = basisVan(state);
       cam.passend();
     },
     passend() {
@@ -77,7 +81,7 @@ export function koppel(api, cam) {
   balk.insertAdjacentHTML('beforeend','<span id="kaartzoom-hulp" hidden>Zoom met plus en min, schuif met de pijltjestoetsen.</span>');
 
   function bijwerken() {
-    if (!cam.view) return;
+    if (cam.view === null) return;
     const laag = laagVoor(zichtbaar(canvas,cam.bounds()));
     stand.textContent = `Zoom ${Math.round(cam.zoom*10)/10}× · ondergrond ${laag.schaal}`;
     balk.querySelector('[data-zoom=in]').disabled = cam.zoom >= (maxZoom[cam.view] ?? 8);

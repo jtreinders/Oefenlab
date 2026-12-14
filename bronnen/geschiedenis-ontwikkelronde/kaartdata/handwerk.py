@@ -184,8 +184,11 @@ def jaar1648(bron, landen):
     prinsbisdom = be.intersection(luik).difference(maastricht)
     spaans = unary_union([be, lu, nl.intersection(limburg), fr.intersection(frans), fr.intersection(thionville),
                           de.intersection(duits)]).difference(maastricht)
-    return [('Republiek', republiek), ('Prinsbisdom Luik', prinsbisdom), ('Spaanse Nederlanden', spaans)], \
-        ['Republiek', 'Spaanse Nederlanden', 'Prinsbisdom Luik']
+    # Maastricht krijgt een eigen vlak met de schaduw 'gedeeld': de app tekent het gearceerd in de kleuren
+    # van de Republiek en Luik (tweeherigheid: Staten-Generaal en prinsbisschop van Luik, 1632-1794).
+    return [('Republiek', republiek), ('Prinsbisdom Luik', prinsbisdom), ('Spaanse Nederlanden', spaans),
+            ('Maastricht (gedeeld bestuur)', maastricht, 'gedeeld')], \
+        ['Republiek', 'Spaanse Nederlanden', 'Prinsbisdom Luik', 'Maastricht (gedeeld bestuur)']
 
 
 def jaar1815(landen):

@@ -206,10 +206,46 @@ const vergelijken = [
         opt('Er lijkt geen enkele grens op elkaar.','Kijk naar de streeplijn ten noorden van Antwerpen. Ligt daar in 1993 ook een grens?')],correct:0,
       hint:'Volg de streeplijn ten noorden van Antwerpen en vergelijk die met de rand van Nederland.',
       why:'De grens tussen noord en zuid uit de Tachtigjarige Oorlog is grotendeels de grens tussen Nederland en België gebleven.'}]
+  },
+  has(1000,1648) && {
+    title:'Wat gebeurde er met de grens bij de Schelde?',setup:'De gekleurde vlakken tonen 1648. De streeplijnen tonen het jaar 1000. Zoek de rivier de Schelde bij Gent en Antwerpen.',
+    state:at(find(1648),'lage','power',find(1000)),alternate:{label:'Bekijk alleen het jaar 1000',state:at(find(1000),'lage','power')},
+    steps:[{kind:'keuze',prompt:'In 1000 lag er een grens langs de Schelde. Wat zie je in 1648 op die plek?',
+      answers:[opt('Daar ligt geen grens meer: beide oevers horen bij de Spaanse Nederlanden.'),
+        opt('De grens van de Republiek volgt precies de Schelde.','De Republiek ligt noordelijker. Bij Gent en Antwerpen hebben beide oevers dezelfde kleur.'),
+        opt('Het Ottoonse rijk bestaat in 1648 nog steeds.','Het Ottoonse rijk staat niet in de legenda van 1648. De streeplijn hoort bij het jaar 1000.')],correct:0,
+      hint:'Zoek de streeplijn bij Gent en Antwerpen. Welke kleur hebben de vlakken aan beide kanten?',
+      why:'Een oude grens kan verdwijnen. In 1648 vielen Vlaanderen en Brabant aan beide kanten van de Schelde onder de Spaanse koning.'}]
   }
 ].filter(Boolean);
 
 const verklaren = [
+  has(1648) && region(1648,'Maastricht (gedeeld bestuur)') && {
+    title:'Twee heren in Maastricht',setup:'Bekijk de Lage Landen in 1648. Maastricht is gearceerd. Zoom in met + om het goed te zien.',
+    state:at(find(1648),'lage','power'),
+    steps:[{kind:'keuze',prompt:'Wat betekent de arcering in twee kleuren bij Maastricht?',
+      answers:[opt('De Republiek en de prinsbisschop van Luik bestuurden de stad samen.'),
+        opt('Maastricht hoorde alleen bij de Republiek.','Kijk naar de legenda: in de arcering zitten twee kleuren. Eén ervan hoort bij Luik.'),
+        opt('Maastricht hoorde bij de Spaanse Nederlanden.','De kleur van de Spaanse Nederlanden zit niet in de arcering. Lees de legenda.')],correct:0,
+      hint:'Lees de legenda onder de kaart. Welke twee kleuren zie je in de strepen?',
+      why:'Maastricht had twee heren. Na 1632 deelden de Staten-Generaal van de Republiek en de prinsbisschop van Luik het bestuur. Dat heet tweeherigheid.'}],
+    extra:[{kind:'keuze',prompt:'Waarom past gedeeld bestuur slecht op een kaart met gekleurde vlakken?',
+      answers:[opt('Een vlak geeft één heer per gebied. Gedeelde rechten en rechtspraak passen daar niet in.'),
+        opt('Maastricht was te klein om te besturen.','De grootte is niet het probleem. Het gaat om wie de macht had.'),
+        opt('In 1648 bestonden er nog geen kaarten.','Er waren in 1648 wel kaarten. Het probleem zit in hoe je macht tekent.')],correct:0,
+      hint:'Hoeveel heren kan één kleurvlak laten zien?',
+      why:'Een kaart vereenvoudigt. Voor gedeelde macht heb je een aparte arcering of een tekst nodig.'}]
+  },
+  has(1648) && {
+    title:'Waar is Flevoland?',setup:'Bekijk de Lage Landen in 1648. Lees het bijschrift onder de kaart.',
+    state:at(find(1648),'lage','all',-1,'Amsterdam'),alternate:{label:'Bekijk 1993',state:at(find(1993),'lage','all')},
+    steps:[{kind:'keuze',prompt:'Waarom staat Flevoland niet op de kaart van 1648?',
+      answers:[opt('Flevoland was toen nog water: de Zuiderzee. Het land is pas in de twintigste eeuw drooggelegd.'),
+        opt('De kaartmaker is Flevoland vergeten.','Het bijschrift zegt dat het water de kust van toen toont. Flevoland bestond nog niet.'),
+        opt('Flevoland hoorde in 1648 bij een ander land.','Er was daar helemaal geen land. Kijk naar de kleur: het is zee.')],correct:0,
+      hint:'Vergelijk met 1993. Wat is er tussen Amsterdam en Urk veranderd?',
+      why:'Tot de Afsluitdijk (1932) lag hier de Zuiderzee. De Flevopolders vielen droog in 1957 en 1968.'}]
+  },
   has(125) && {
     title:'Een grens bij de Rijn',setup:'Bekijk de kaart van rond 125 en lees de informatie bij Nijmegen.',
     state:at(find(125),'lage','all',-1,'Nijmegen'),
@@ -287,7 +323,7 @@ export const lessons = [
     advanced:'Een grens kon tegelijk een verdedigingszone en een plek voor handel en contact zijn.'},
   {short:'Republiek',title:'Een verdrag verandert het bestuur',
     text:'In 1648 erkende Spanje bij de Vrede van Münster de <strong>Republiek</strong>. Het zuiden bleef Spaans. Luik was een apart gebied: een <strong>prinsbisdom</strong>.',
-    look:'Je ziet drie gekleurde vlakken: de Republiek in het noorden, de Spaanse Nederlanden en het prinsbisdom Luik.',
+    look:'Je ziet drie gekleurde vlakken: de Republiek in het noorden, de Spaanse Nederlanden en het prinsbisdom Luik. Maastricht is gearceerd: die stad had twee heren tegelijk.',
     term:['Prinsbisdom','een gebied waar een bisschop ook de wereldlijke vorst was.'],state:at(Math.max(0,find(1648)),'lage','power'),
     advanced:'De kaart gebruikt vlakken voor gezag. Plaatselijke rechten en gedeelde macht pasten vaak niet in één vlak.'},
   {short:'Vergelijken',title:'Leg twee kaarten over elkaar',

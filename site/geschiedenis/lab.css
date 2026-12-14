@@ -84,6 +84,8 @@
 .bronfragment { margin:10px 0 0; padding:10px 14px; border-left:4px solid var(--vak); background:var(--wash); border-radius:0 10px 10px 0; }
 .bronfragment p { margin:0 0 6px; font-style:italic; }
 .bronfragment footer { font-style:normal; }
+.bronfragment .origineel { margin:10px 0 4px; padding-top:8px; border-top:1px solid var(--ol-line, #d6d0c4); font-style:normal; }
+.bronfragment .origineel q { font-style:italic; }
 .fb .volgende { display:block; margin-top:4px; }
 @media (max-width:880px) {
   body.vraag-actief .stage > canvas { max-height:150px; }

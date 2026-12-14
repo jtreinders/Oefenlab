@@ -505,7 +505,8 @@ export function mount(app) {
       <span class="sup" title="Hoeveel hulp je krijgt">${[0,1,2].map(n => `<i class="${n<=round.support?'on':''}"></i>`).join('')} ${supportNames[round.support]}</span>
       ${button('stop','Stoppen')}</div>
       <section class="card"><h2>${task.title}</h2><p>${task.setup}</p>
-      ${task.source ? `<blockquote class="bronfragment"><p>${task.source.text}</p><footer class="small">${task.source.cite}</footer></blockquote>` : ''}
+      ${task.source ? `<blockquote class="bronfragment"><p>${task.source.text}</p><footer class="small">${task.source.cite}</footer>
+        ${task.source.quote ? `<p class="origineel"><span class="small">Origineel citaat:</span> <q lang="${task.source.quote.lang ?? 'nl'}">${task.source.quote.text}</q></p><footer class="small">${task.source.quote.cite}</footer>` : ''}</blockquote>` : ''}
       ${task.alternate ? `<div class="lab-controls"><button class="btn sec" type="button" data-action="alternate" aria-pressed="${Boolean(round.view)}">${round.view ? 'Terug naar het eerste beeld' : task.alternate.label}</button></div>` : ''}
       <a class="bron" href="#viewer">Bekijk het beeld</a></section>
       ${visible.map((current,index) => stepCard(current,index)).join('')}

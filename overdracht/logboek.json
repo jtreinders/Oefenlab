@@ -6991,5 +6991,25 @@
     "bewijsbestanden": [
       "natuurkunde/elektriciteitsnetlab/oefenmodel.js"
     ]
+  },
+  {
+    "id": "geschiedenis-twente-en-kaart",
+    "publicatiedatum": null,
+    "titel": "Geschiedenis: Enschede, Maastricht en een fijnere handelskaart",
+    "omschrijving": "Bij Industriële revolutie kies je nu ook Enschede in Twente, met het Kinderwetje van Van Houten. Handelsroutes heeft dezelfde fijne kaart en zoom als Grenzen door de tijd, en de routes varen echt over zee. Maastricht is in 1648 gearceerd voor het gedeelde bestuur, en bij Coen en Equiano staat een kort origineel citaat.",
+    "vak": "geschiedenis",
+    "lab": "geschiedenis/industriele-revolutie/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1480
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "geschiedenis/industriele-revolutie/index.html",
+      "geschiedenis/handelslab/index.html"
+    ]
   }
 ]
