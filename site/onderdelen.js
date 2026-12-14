@@ -2198,11 +2198,11 @@ window.ONDERDELEN = [
   },
   {
     vak: "techniek", onderwerp: "motoren",
-    titel: "Mechanismenlab",
+    titel: "Lagers, koppelingen en mechanismen",
     schooltype: "beide", mbo: true, hogeronderwijs: true, bouw: "geen", kwaliteitsstatus: "ontwikkeling",
     soort: "Lab",
     tekst: "Laat lagers, koppelingen, stangen en een lineaire as bewegen.",
-    zoektekst: "Onderzoek lagers en smering, droge plaatkoppeling, vliegwiel, vierstangen, cardankoppeling, stappenmotor en servomotor. Meet trillingen, uitlijning, vermoeiing en onderhoudstrends.",
+    zoektekst: "Mechanismen. Onderzoek lagers en smering, droge plaatkoppeling, vliegwiel, vierstangen, cardankoppeling, stappenmotor en servomotor. Meet trillingen, uitlijning, vermoeiing en onderhoudstrends.",
     plaatje: "img/mechanismenlab.jpg",
     bestand: "techniek/mechanismenlab/"
   },
