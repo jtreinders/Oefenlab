@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Topografie</title>
+<link rel="canonical" href="https://jtreinders.nl/aardrijkskunde/topografie/index.html">
+<meta name="description" content="Oefen topografie van Nederland, Europa en de wereld: aanwijzen, benoemen, koppelen en een toets.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="stylesheet" href="app.css">
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="aardrijkskunde">
+<div class="wrap">
+  <header class="top">
+    <div class="kopblok"><h1 class="logo">Topografie <small>Nederland, Europa en de wereld</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite"></span>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" id="tab-oefen" data-tab="oefen" aria-controls="oefen" aria-selected="false" tabindex="-1">Oefenen</button>
+      <button type="button" role="tab" id="tab-vrij" data-tab="vrij" aria-controls="vrij" aria-selected="true">Vrij proberen</button>
+    </nav>
+  </header>
+  <p id="simulatie-startmelding" role="status">De kaart wordt geladen. Laad de pagina opnieuw als dit bericht blijft staan.</p>
+  <main>
+    <div class="layout">
+      <div>
+        <div class="card gebiedkaart">
+          <div class="kop">
+            <h2 id="gebied-kop">Kies een gebied</h2>
+            <details class="info" id="kaartlezen"><summary aria-label="Hoe lees je een kaart?"><span>?</span></summary><div>
+              <p><strong>Windrichtingen.</strong> Boven op de kaart is het noorden, onder het zuiden. Rechts is het oosten, links het westen. De pijl met de N wijst naar het noorden.</p>
+              <p><strong>Ankers.</strong> Leer eerst een paar plekken die je zeker weet, bijvoorbeeld Amsterdam, de Waddeneilanden of Italië (de laars). Zoek een nieuwe plek op vanaf zo'n anker: "Zwolle ligt ten noorden van Apeldoorn."</p>
+              <p><strong>Schaal.</strong> De streep linksonder laat zien hoeveel kilometer in het echt een stuk kaart is. Zoom je in, dan verandert de streep mee.</p>
+              <p><strong>Tekens.</strong> Een vierkantje is een hoofdstad, een rondje een andere stad. Rivieren zijn blauwe lijnen. Gebergten en gebieden hebben een stippellijn.</p>
+            </div></details>
+          </div>
+          <div class="seg" role="group" aria-labelledby="gebied-kop" id="gebieden"></div>
+        </div>
+        <div class="left" id="vrij" role="tabpanel" aria-labelledby="tab-vrij"></div>
+        <div class="left" id="oefen" role="tabpanel" aria-labelledby="tab-oefen" hidden></div>
+      </div>
+      <figure class="viewer-card" id="viewer">
+        <div class="stage" id="stage"><canvas id="kaart" width="780" height="520" tabindex="0" role="img" aria-label="Kaart" aria-describedby="kaart-hulp"></canvas></div>
+        <span id="kaart-hulp" hidden>Zoom met plus en min, schuif met de pijltjestoetsen. Met 0 staat de kaart weer passend.</span>
+        <div class="vbar" id="beeldknoppen">
+          <div class="kaartzoom" role="group" aria-label="Zoomen">
+            <button type="button" class="btn sec" data-zoom="in" aria-label="Inzoomen">+</button>
+            <button type="button" class="btn sec" data-zoom="uit" aria-label="Uitzoomen">−</button>
+            <button type="button" class="btn sec" data-zoom="passend">Passend</button>
+            <details class="info"><summary aria-label="Hoe zoom je?"><span>?</span></summary><div><p>Zoom met + en −, met Ctrl en het scrollwiel,
+            met dubbelklikken of door te knijpen met twee vingers. Schuif de kaart door te slepen. Met het toetsenbord:
+            ga met Tab naar de kaart en gebruik + en − en de pijltjestoetsen. Met 0 staat de kaart weer passend.</p></div></details>
+          </div>
+          <button type="button" class="chipbtn" id="namen" aria-pressed="false">Namen verbergen</button>
+        </div>
+        <figcaption class="caption" id="caption" aria-live="polite"></figcaption>
+      </figure>
+    </div>
+    <details class="card docent uitklap" id="docent">
+      <summary>Voor de docent</summary>
+      <div id="docentinhoud"></div>
+    </details>
+  </main>
+</div>
+<noscript>Schakel JavaScript in om dit onderdeel te gebruiken.</noscript>
+
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>Oefen topografie met een blinde kaart: provincies en hoofdsteden, grote steden, wateren, rivieren en Waddeneilanden van Nederland; landen, hoofdsteden, zeeën, rivieren en gebergten van Europa; werelddelen, oceanen, grote landen en rivieren van de wereld. Aanwijzen, benoemen, koppelen en een toets. De docent maakt een eigen lijst als link.</p>
+<p>Aardrijkskunde · Topografie · beide</p>
+</details>
+<!-- /over-dit-onderdeel -->
+<script src="../../simulatie-start.js" data-module="./app.js" defer></script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>

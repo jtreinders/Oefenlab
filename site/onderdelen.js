@@ -81,6 +81,7 @@ window.VAKKEN = [
     { id: "ecologie",       naam: "Ecologie",       icoon: "plant" }
   ]},
   { id: "aardrijkskunde", naam: "Aardrijkskunde", kleur: "#7a5a12", onderwerpen: [
+    { id: "topografie", naam: "Topografie", icoon: "wereldbol" },
     { id: "landbouw", naam: "Landbouw", icoon: "plant" },
     { id: "weer",     naam: "Weer en klimaat", icoon: "druppel" },
     { id: "bevolking", naam: "Bevolking", icoon: "grafiek" },
@@ -2417,6 +2418,16 @@ window.ONDERDELEN = [
   },
 
   /* ================= Aardrijkskunde ================= */
+  {
+    vak: "aardrijkskunde", onderwerp: "topografie",
+    titel: "Topografie",
+    schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
+    soort: "Oefenen",
+    tekst: "Wijs aan, benoem en koppel plekken in Nederland, Europa en de wereld.",
+    zoektekst: "Oefen topografie met een blinde kaart: provincies en hoofdsteden, grote steden, wateren, rivieren en Waddeneilanden van Nederland; landen, hoofdsteden, zeeën, rivieren en gebergten van Europa; werelddelen, oceanen, grote landen en rivieren van de wereld. Aanwijzen, benoemen, koppelen en een toets. De docent maakt een eigen lijst als link.",
+    plaatje: "img/topografie.jpg",
+    bestand: "aardrijkskunde/topografie/index.html"
+  },
   {
     vak: "aardrijkskunde", onderwerp: "landbouw",
     titel: "Boer in de Sahel",
