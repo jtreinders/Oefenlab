@@ -233,10 +233,13 @@ function l6(){
 }
 
 const GEN={1:l1,2:l2,3:l3,4:l4,5:l5,6:l6};
-export function maakVraag(level){
+function maakEen(level){
   const id=level===7?kies([1,2,3,4,5,6]):level;
   const q=GEN[id]();q.level=id;return q;
 }
+/* Geen directe herhaling: dezelfde vraag komt niet twee keer achter elkaar (zoals R.vorige in evenwicht/app.js). */
+export const vraagSleutel=q=>JSON.stringify([q.level,q.tag,q.ask,q.big]);
+export function maakVraag(level,vorige){let q,n=0;do{q=maakEen(level);n++;}while(n<20&&vorige&&vraagSleutel(q)===vorige);return q;}
 export function stappenBijHulp(q,hulp){return hulp==='none'?q.stappen.filter(s=>s.kern):q.stappen;}
 
 /* ---------- vrij proberen: hoeveel schuim en kalkzeep? (model) ---------- */
