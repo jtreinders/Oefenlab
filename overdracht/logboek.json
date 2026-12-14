@@ -7496,14 +7496,15 @@
     "id": "taallabs-stemkeuze",
     "publicatiedatum": null,
     "titel": "Nieuwe stemmen bij NT2, Gesprekken en Uitspraak",
-    "omschrijving": "De Nederlandse voorbeeldzinnen klinken natuurlijker. Je kiest zelf een stem: Pim of Ronnie (Nederlands) of Nathalie (Vlaams).",
+    "omschrijving": "De voorbeeldzinnen in het Nederlands, Engels, Frans en Duits klinken natuurlijker. Je kiest per taal zelf een stem, bijvoorbeeld Pim of Nathalie (Vlaams) voor Nederlands en Cori of Alba (Schots) voor Engels.",
     "vak": "nederlands",
     "lab": "nederlands/taallabs/nt2/index.html",
     "onderdeel": null,
     "url": null,
     "type": "verbeterd",
     "prs": [
-      1562
+      1562,
+   1567
     ],
     "status": "concept",
     "publicatiebewijs": null,
