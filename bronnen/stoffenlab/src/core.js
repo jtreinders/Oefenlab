@@ -70,7 +70,7 @@ GEN.door=(sup,niv)=>{ const L=LEVELS.filter(l=>l.id!=='door'&&!l.extra&&l.niv.in
 const lvls=()=>LEVELS.filter(l=>l.niv.includes(NIV));
 const lvNum=l=>lvls().indexOf(l)+1;
 let MIX=Object.assign({types:LEVELS.filter(l=>l.id!=='door'&&l.niv.some(n=>n!=='onder')).slice(0,3).map(l=>l.id),support:'adapt',count:6},loadJ(APPID+'-mix',{}));
-let tab='oefen', round=null, Q=null; const tally={ok:0,tot:0};
+let tab=APPCFG.start||'oefen', round=null, Q=null; const tally={ok:0,tot:0};
 
 /* ============================================================
    KLEINE BOUWSTENEN
@@ -284,7 +284,7 @@ function renderOefen(){
   $('#reset').onclick=()=>{ if(confirmReset()){ PROG[NIV]={}; saveJ(APPID+'-voortgang',PROG); renderOefen(); } };
   showView(homeView());
 }
-function relatedLabs(){ const A=Object.keys(APPS).filter(a=>a!==APPID); return `<section class="card" style="display:grid;gap:8px"><h3 style="margin:0">Andere labs</h3><div class="morelabs">${A.map(a=>`<a class="morelink" href="${APP_HREF(a)}"><span>${APPS[a].desc}</span><b>${APPS[a].title} →</b></a>`).join('')}</div></section>`; }
+function relatedLabs(){ const A=Object.keys(APPS).filter(a=>a!==APPID&&(APPCFG.vak==='scheikunde'||APPS[a].vak===APPCFG.vak||a==='stoffenlab')); return `<section class="card" style="display:grid;gap:8px"><h3 style="margin:0">Andere labs</h3><div class="morelabs">${A.map(a=>`<a class="morelink" href="${APP_HREF(a)}"><span>${APPS[a].desc}</span><b>${APPS[a].title} →</b></a>`).join('')}</div></section>`; }
 let resetArm=0; function confirmReset(){ const b=$('#reset'); if(Date.now()-resetArm<4000) return true; resetArm=Date.now(); b.textContent='Klik nog een keer om te wissen'; return false; }
 function homeView(){ const h=APPCFG.home;
   if(h==='scheid') return {html:`<div class="methgrid">${Object.keys(METH).map(k=>`<figure><div class="mini">${APP[k]({t:.7})}</div><figcaption>${k}</figcaption></figure>`).join('')}</div>`,cap:`<div class="hand">Een mengsel kun je scheiden omdat de stoffen verschillen in een eigenschap. Zeven methoden.</div>`};

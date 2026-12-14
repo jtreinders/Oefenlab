@@ -194,7 +194,7 @@ window.ONDERDELEN = [
   {
     vak: "aardrijkskunde", onderwerp: "platentektoniek",
     titel: "Platentektoniek en aardbevingen", soort: "Lab",
-    schooltype: "havo/vwo", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
+    schooltype: "havo/vwo", bouw: "beide",
     tekst: "Kies een plek op de kaart. Onderzoek plaatgrenzen, aardbevingen en tsunami’s.",
     zoektekst: "Onderzoek plaattektoniek, divergentie, convergentie, transformbreuken, subductie, gebergtevorming, vulkanisme, P- en S-golven en tsunami’s.",
     plaatje: "img/platentektonieklab.jpg",
@@ -203,7 +203,7 @@ window.ONDERDELEN = [
   {
     vak: "aardrijkskunde", onderwerp: "waterbeheer",
     titel: "Sluizen, dijken en polders", soort: "Lab",
-    schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
+    schooltype: "beide", bouw: "beide",
     tekst: "Bedien een sluis. Onderzoek dijkkwel, polderpeil en afvalwaterzuivering.",
     zoektekst: "Schut een schip. Onderzoek waterdruk, grondwater, kwel, piping, polders, gemalen, peilbeheer en de stappen in een rioolwaterzuivering.",
     plaatje: "img/waterbouwlab.jpg",
@@ -1845,7 +1845,7 @@ window.ONDERDELEN = [
   {
     vak: "natuurkunde", onderwerp: "materie",
     titel: "Materiaaleigenschappen",
-    schooltype: "havo/vwo", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
+    schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
     soort: "Lab",
     tekst: "Cohesie, adhesie en capillaire werking. Voor havo/vwo ook rek, spanning en elasticiteitsmodulus.",
     plaatje: "img/materialenlab.jpg",
@@ -1863,7 +1863,7 @@ window.ONDERDELEN = [
   {
     vak: "natuurkunde", onderwerp: "heelal",
     titel: "Van atoom tot heelal",
-    schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
+    schooltype: "beide", bouw: "beide",
     soort: "Lab",
     tekst: "Zoom met machten van tien van atoomkern en cel tot planeten en het hele heelal.", zoektekst: "Zoom op één liniaal met machten van tien van de plancklengte via atoomkernen, atomen, cellen, mensen en planeten tot het waarneembare heelal. Met meer dan driehonderd maten met bron, wetenschappelijke notatie en schaalroutes.",
     plaatje: "img/schaallab.jpg",
@@ -2593,7 +2593,7 @@ window.ONDERDELEN = [
   {
     vak: "biologie", onderwerp: "ademhaling",
     titel: "Temperatuurregeling", soort: "Lab",
-    schooltype: "beide", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    schooltype: "beide", bouw: "bovenbouw",
     tekst: "Ontdek hoe je lichaam warm blijft bij kou en afkoelt bij warmte en sporten.",
     zoektekst: "Volg de regelkring van de hypothalamus. Onderzoek rillen, zweten, doorbloeding van de huid, vet en kleding, de warmtebalans en negatieve terugkoppeling.",
     plaatje: "img/temperatuurregeling.jpg",
@@ -2660,7 +2660,7 @@ window.ONDERDELEN = [
   {
     vak: "examentrainer", onderwerp: "examens",
     titel: "Examentrainer",
-    schooltype: "vmbo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    schooltype: "vmbo", bouw: "bovenbouw",
     soort: "Oefentoets",
     tekst: "Oefen met echte examenvragen of maak een heel examen. Kijk zelf na.", zoektekst: "Oefen met echte examenvragen per onderwerp of maak een heel examen. Je kijkt zelf na met het correctievoorschrift.",
     plaatje: "img/examentrainer.jpg",

@@ -4,6 +4,22 @@
 const G=9.81, Rgas=8.31, NA=6.02e23;
 const EMOD={lood:1.6e10,aluminium:7.0e10,koper:1.2e11,ijzer:2.1e11,wolfraam:4.1e11};
 const TREK={koper:2.1e8,messing:4.9e8,staal:5.0e8,aluminium:9.0e7};
+/* Treksterkte (Pa) bij de metalen van de E-modulustabel. Koper en aluminium gelijk aan TREK en Vrij proberen;
+   lood, ijzer en wolfraam zijn voorzichtige richtwaarden (zacht/gegloeid materiaal). Alleen om de E-modulusvragen
+   fysisch kloppend te houden: de draad mag niet breken en moet ruim in het elastische gebied blijven. */
+const TREK_E={lood:1.5e7,aluminium:9.0e7,koper:2.1e8,ijzer:2.1e8,wolfraam:1.0e9};
+const EMOD_VEILIG=.5;   // σ blijft onder de helft van de treksterkte
+/* Alle combinaties (lengte, dikte, massa) voor een E-modulusvraag over dit metaal waarbij de draad heel blijft
+   (σ ≤ 0,5 · treksterkte) en de uitrekking nog goed te meten is (Δℓ tussen 0,5 en 30 mm). */
+function emodCombis(met,soort){
+  const E=EMOD[met], uit=[];
+  const L=soort==='wie'?[2.00,3.00,4.00,5.00]:[2.0,4.0,5.0], D=soort==='wie'?[1.00,2.00,3.00,4.00]:[1.0,2.0,3.0,5.0], M=[2.0,5.0,10,20,50,80,113];
+  for(const l0 of L) for(const d of D) for(const m of M){
+    const A=Math.PI*(d/2000)**2, s=m*G/A, dl=s/E*l0*1000;
+    if(s<=EMOD_VEILIG*TREK_E[met]&&dl>=.5&&dl<=30) uit.push({l0,d,m,s,dl});
+  }
+  return uit;
+}
 const eTable=()=>`<table class="ctab"><thead><tr><th>metaal</th><th>E (Pa)</th></tr></thead><tbody>${Object.entries(EMOD).map(([k,v])=>`<tr><td>${k}</td><td class="num2">${sciHTML(v,2)}</td></tr>`).join('')}</tbody></table><p class="small" style="margin:4px 0 0">Afgeronde waarden. In Binas (tabel 8: metalen) kunnen ze iets afwijken.</p>`;
 const sciF=(id,pre,want,unit,o={})=>Object.assign({id,pre,want,unit,rel:.02,w:'9em',show:sci(want,3)},o);
 const pctF=(id,want,o={})=>Object.assign({id,want,unit:'%',tol:Math.max(.051,want*.01),msg:x=>near(x,want/100,want/100*.02)?'Je antwoord is een decimaal getal. Gevraagd is in %: doe × 100%.':null},o);
@@ -51,7 +67,7 @@ GEN.spa=(sup,niv)=>{
 GEN.emod=(sup,niv)=>{
   const v=pick(['wie','wie','dl']);
   const met=pick(Object.keys(EMOD)), E=EMOD[met];
-  if(v==='wie'){ const l0=pick([2.00,3.00,4.00,5.00]), d=pick([1.00,2.00,3.00]), m=pick([20,50,80,113]), F=m*G, A=Math.PI*(d/2000)**2, s=F/A, eps=s/E, dl=eps*l0;
+  if(v==='wie'){ const {l0,d,m}=pick(emodCombis(met,'wie')), F=m*G, A=Math.PI*(d/2000)**2, s=F/A, eps=s/E, dl=eps*l0;
     const dlmm=+(dl*1000).toPrecision(3), eps2=dlmm/1000/l0, E2=s/eps2;
     const steps=[]; if(sup!=='none') steps.push(nf('Bereken de spanning σ',[sciF('s','σ =',s,'Pa',{aria:'spanning'})],{hint:`F = m · g, A = π r², σ = F / A. ${sciTip}`,why:`F = ${nl(F,1)} N, A = ${sci(A,3)} m², σ = ${sci(s,3)} Pa`}),
       nf('Bereken de rek ε',[sciF('e','ε =',eps2,'',{aria:'rek'})],{hint:'ε = Δℓ / ℓ₀ (Δℓ in meter!)',why:`ε = ${nl(dlmm/1000,6)} / ${nl(l0)} = ${sci(eps2,3)}`}));
@@ -59,7 +75,7 @@ GEN.emod=(sup,niv)=>{
     steps.push(ch('Van welk metaal is de draad?',Object.keys(EMOD).map(x=>({v:x})),met,{hint:'Zoek E op in de tabel.',why:`${met}: E = ${sci(E,2)} Pa.`}));
     return {key:'w'+met+l0+d+m,label:`Welk metaal (E): ${met}`,prompt:`<div class="ask">Een draad van ${nl(l0,2)} m met een dikte van ${nl(d,2)} mm rekt ${nl(dlmm)} mm uit als je er ${m} kg aan hangt.</div><div class="big">Van welk metaal is de draad?</div>`,steps,table:{t:'Tabel: elasticiteitsmodulus',h:eTable()},
       view:()=>vSVG(wireSVG({l0:nl(l0,2)+' m',dl:nl(dlmm)+' mm',m:m+' kg',stretch:.15}),cap('E = σ / ε'))}; }
-  const l0=pick([2.0,4.0,5.0]), d=pick([1.0,2.0,5.0]), m=pick([5.0,10,20,50]), F=m*G, A=Math.PI*(d/2000)**2, s=F/A, eps=s/E, dl=eps*l0;
+  const {l0,d,m}=pick(emodCombis(met,'dl')), F=m*G, A=Math.PI*(d/2000)**2, s=F/A, eps=s/E, dl=eps*l0;
   const steps=[]; if(sup!=='none') steps.push(nf('Bereken σ',[sciF('s','σ =',s,'Pa',{aria:'spanning'})],{hint:`σ = F / A met F = m · g en A = π r². ${sciTip}`,why:`σ = ${nl(F,1)} / ${sci(A,3)} = ${sci(s,3)} Pa`}),nf('Bereken ε',[sciF('e','ε =',eps,'',{aria:'rek'})],{hint:`ε = σ / E, E(${met}) = ${sci(E,2)} Pa`,why:`ε = ${sci(s,3)} / ${sci(E,2)} = ${sci(eps,3)}`}));
   steps.push(nf('Hoeveel rekt de draad uit?',[sciF('d','Δℓ =',dl*1000,'mm',{rel:.03,aria:'verlenging',show:nl(+(dl*1000).toPrecision(2)),msg:x=>nearRel(x,dl,.03)?'Dat is in meter; gevraagd in mm.':null})],{hint:'Δℓ = ε · ℓ₀',why:`Δℓ = ${sci(eps,3)} · ${nl(l0)} = ${sci(dl,2)} m = ${nl(+(dl*1000).toPrecision(2))} mm`}));
   return {key:'d'+met+l0+d+m,label:`Uitrekken ${met}draad`,prompt:`<div class="ask">Een ${met}draad van ${nl(l0,1)} m met een diameter van ${nl(d,1)} mm. Je hangt er ${nl(m)} kg aan.</div><div class="big">Hoeveel mm rekt de draad uit?</div>`,steps,table:{t:'Tabel: elasticiteitsmodulus',h:eTable()},

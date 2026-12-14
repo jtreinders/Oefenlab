@@ -135,5 +135,5 @@ export const types={
   scara:{name:'SCARA',axes:['Schouderrotatie','Elleboogrotatie','Z-slede','Gereedschapsrotatie'],range:'Ringvormig werkbereik met beperkte Z-slag',drive:'Roterende servo’s en lineaire spindel'},
   delta:{name:'Delta',axes:['X verplaatsen','Y verplaatsen','Z verplaatsen'],range:'Beperkt ruimtelijk volume onder drie aandrijvingen',drive:'Drie vaste servo’s met parallelle stangen'},
   six:{name:'Zesassig industrieel',axes:['Basis','Schouder','Elleboog','Polsrol','Polsknik','Flensrol'],range:'Ruimtelijk bereik rond de voet met limieten',drive:'Zes ingebouwde roterende servo’s'},
-  cobot:{name:'Collaboratief',axes:['Basis','Schouder','Elleboog','Polsrol','Polsknik','Flensrol'],range:'Ruimtelijk bereik rond de voet met limieten',drive:'Compacte servo’s in afgeronde gewrichten'}
+  cobot:{name:'Collaboratief',axes:['Basis','Schouder','Elleboog','Polsrol','Polsknik','Flensrol'],range:'Ruimtelijk bereik rond de voet met limieten',drive:'Compacte servo’s met kracht- en snelheidsbegrenzing; stopt bij aanraking'}
 };

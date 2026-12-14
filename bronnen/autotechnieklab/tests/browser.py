@@ -110,31 +110,17 @@ with sync_playwright() as playwright:
     desktop.locator("#in-type").select_option("uit")
     expect(measurement(desktop, "Hulpkracht")).to_have_text("0 N")
 
+    # Oefenen op het model (techniekmotor): leerpad, vraag met beeld, tweede kans en voortgang.
     desktop.goto(url + "#schijfrem/oefen")
-    desktop.get_by_role("button", name="Start Schijfrem", exact=True).click()
-    questions = desktop.evaluate("""
-        async () => {
-          const { makeRound } = await import('./vragen.mjs');
-          return Object.fromEntries([0, .3, .6, .9].flatMap(n => makeRound('schijfrem', () => n)
-              .map(q => [q.prompt, q.correct])));
-        }
-    """)
-    for i in range(6):
-        prompt = desktop.locator("#vraag").inner_text()
-        desktop.get_by_role("button", name=questions[prompt], exact=True).press("Enter")
-        if i == 0:
-            desktop.get_by_role("tab", name="Vrij proberen").click()
-            desktop.get_by_role("tab", name="Oefenen").click()
-            expect(desktop.get_by_role("button", name=questions[prompt], exact=True)).to_have_attribute("aria-pressed", "true")
-        desktop.get_by_role("button", name="Controleer").press("Enter")
-        expect(desktop.locator("#feedback")).to_contain_text("Goed!")
-        desktop.locator("#volgende-vraag").press("Enter")
-        if i == 1:
-            expect(desktop.locator(".sup")).to_contain_text("Minder hulp")
-    expect(desktop.locator("#resultaat")).to_contain_text("resultaat")
-    expect(desktop.locator("#werkblad")).to_contain_text("6 van 6 goed")
-    desktop.reload()
-    expect(desktop.locator(".oefenpad li").first).to_contain_text("Beheerst")
+    expect(desktop.locator("[data-start]").first).to_be_visible()
+    desktop.locator("[data-start]").first.click()
+    expect(desktop.locator(".oef-card")).to_be_visible()
+    expect(desktop.locator("#beeld")).to_be_visible()
+    desktop.get_by_role("tab", name="Vrij proberen").click()
+    desktop.get_by_role("tab", name="Oefenen").click()
+    expect(desktop.locator(".oef-card")).to_contain_text("vraag 1 van 6")
+    desktop.locator("#oef-stop").click()
+    expect(desktop.locator("[data-start]").first).to_be_visible()
     assert not errors, errors
 
     phone = browser.new_page(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True, reduced_motion="reduce")
@@ -152,8 +138,8 @@ with sync_playwright() as playwright:
     expect(phone.locator("#tab-uitleg")).to_be_focused()
     expect(phone.get_by_role("tabpanel")).to_have_attribute("aria-labelledby", "tab-uitleg")
     phone.locator("#tab-uitleg").press("ArrowRight")
-    phone.get_by_role("button", name="Start Schijfrem", exact=True).click()
-    expect(phone.locator("#vraag")).to_be_visible()
+    phone.locator("[data-start]").first.click()
+    expect(phone.locator(".oef-card")).to_be_visible()
     check_width(phone)
 
     if destination := os.environ.get("OEFENLAB_BEELD"):

@@ -101,3 +101,14 @@ input[type="range"] {
 .left, .left > .card { grid-template-columns: minmax(0, 1fr); }
 .card h2 { min-width: 0; overflow-wrap: anywhere; hyphens: auto; }
 #beweging { text-align: center; }
+/* Meer meetwaarden (Vrij proberen) en het beeld bij Oefenen */
+details.meer { margin-top: 8px; }
+details.meer > summary { cursor: pointer; padding: 10px 0; font-weight: 700; }
+.beeldwaarden { padding: 0 12px 12px; }
+.beeldwaarden h3 { margin: 4px 0; }
+.meetwaarde.oef-dek { background: repeating-linear-gradient(135deg, #eef2f6 0 8px, #e2e8f0 8px 16px); }
+.oef-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 880px) {
+  body[data-werkvorm="oefenen"] .layout { display: flex; flex-direction: column; }
+  body[data-werkvorm="oefenen"] #viewer { order: -1; }
+}

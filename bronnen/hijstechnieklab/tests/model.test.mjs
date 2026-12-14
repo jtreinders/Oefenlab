@@ -115,6 +115,10 @@ test('alle opdrachtvarianten zijn eindig of via het invoerbereik oplosbaar', () 
         const motion = { height: START_HEIGHT[id], from: 0, to: 0, elapsed: 0 };
         const r = calculate(id, task.settings, motion);
         assert.ok(lab.report(task.settings, r).every(m => typeof m.value === 'string' || Number.isFinite(m.value)));
+        if (task.choices) {
+          assert.ok(task.choices.includes(task.answer));
+          continue;
+        }
         if (!task.key) {
           assert.ok(Number.isFinite(task.answer));
           continue;
@@ -126,6 +130,26 @@ test('alle opdrachtvarianten zijn eindig of via het invoerbereik oplosbaar', () 
         );
         assert.ok(values.some(task.check), `${id}, ${index}, ${variant}`);
         assert.ok(!task.check(task.initial));
+      }
+    }
+  }
+});
+
+test('Oefenen (#1423): eerst instellen, dan voorspellen, dan rekenen; voorspellingen kloppen met het model', () => {
+  for (const id of Object.keys(labs)) {
+    for (let variant = 0; variant < 4; variant++) {
+      const soorten = [0, 1, 2, 3, 4, 5].map(i => { const t = makeTask(id, i, variant); return t.key ? 'stel' : t.choices ? 'voorspel' : 'reken'; });
+      assert.equal(soorten[0], 'stel', `${id}: begint met instellen`);
+      assert.equal(soorten[1], 'voorspel', `${id}: daarna voorspellen`);
+      for (let i = 0; i < 6; i++) {
+        const t = makeTask(id, i, variant), volgende = makeTask(id, i + 1, variant);
+        if (i < 5) assert.ok(t.text !== volgende.text || t.answer !== volgende.answer, `${id}: twee keer dezelfde vraag na elkaar`);
+        if (t.choices) {
+          assert.equal(t.choices.filter(k => k === t.answer).length, 1);
+          for (const k of t.choices.filter(k => k !== t.answer)) assert.ok(t.wrongs[k], `${id}: geen feedback bij ${k}`);
+        }
+        for (const s of t.tussen ?? []) assert.ok(Number.isFinite(s.answer) && s.tolerance > 0);
+        for (const [w] of t.fouten ?? []) assert.ok(Math.abs(w - t.answer) > t.tolerance, `${id}: denkfout valt samen met het goede antwoord`);
       }
     }
   }
