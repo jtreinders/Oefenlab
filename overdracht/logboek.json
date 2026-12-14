@@ -7053,5 +7053,26 @@
       "lo/volleybal/inhoud.js",
       "lo/volleybal/regels.js"
     ]
+  },
+  {
+    "id": "basketbal-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw: basketbal vanaf het begin",
+    "omschrijving": "Leer punten tellen, dribbelen zonder te lopen, de tijdregels en wat er volgt na een fout. Beslis als scheidsrechter bij Fluit jij?",
+    "vak": "lichamelijke-opvoeding",
+    "lab": "lo/basketbal/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1492
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "lo/basketbal/index.html",
+      "lo/basketbal/inhoud.js",
+      "lo/basketbal/regels.js"
+    ]
   }
 ]
