@@ -7559,5 +7559,25 @@
       "aardrijkskunde/topografie/data-europa.js",
       "aardrijkskunde/topografie/data-wereld.js"
     ]
+  },
+  {
+    "id": "natuurkunde-r3-herstel-20261214",
+    "publicatiedatum": null,
+    "titel": "Magnetisme, Water en meer: eerlijker nakijken",
+    "omschrijving": "Bij Magnetisme telt een goed afgeronde primaire stroom nu als goed. Bij Magnetisme, Water en Bruggen en constructies verklapt het beeld het antwoord niet meer. Op de telefoon blijft het beeld klein, zodat je de vraag ziet. Bij Verhalen lezen staan fragment en vraag samen in beeld.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/magnetismelab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/magnetismelab/kern.js",
+      "natuurkunde/waterlab/waterlab.js",
+      "natuurkunde/constructielab/app.js",
+      "nederlands/verhalen-lezen/verhalen.js"
+    ]
   }
 ]
