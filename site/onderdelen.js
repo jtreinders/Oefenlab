@@ -2335,7 +2335,7 @@ window.ONDERDELEN = [
   {
     vak: "hoger-onderwijs", onderwerp: "organische-chemie",
     titel: "Stereochemie",
-    schooltype: "hoger", bouw: "geen", kwaliteitsstatus: "ontwikkeling",
+    schooltype: "hoger", bouw: "geen",
     soort: "Lab",
     tekst: "Draai moleculen in 3D en ontdek of een stereocentrum R of S is.", zoektekst: "Draai moleculen in 3D, geef de groepen een prioriteit en ontdek of een stereocentrum R of S is. Met spiegelbeelden en wig-streeptekeningen. Voor het eerste jaar hbo/wo.",
     plaatje: "img/stereolab.jpg",
@@ -2344,7 +2344,7 @@ window.ONDERDELEN = [
   {
     vak: "hoger-onderwijs", onderwerp: "organische-chemie",
     titel: "Conformaties",
-    schooltype: "hoger", bouw: "geen", kwaliteitsstatus: "ontwikkeling",
+    schooltype: "hoger", bouw: "geen",
     soort: "Lab",
     tekst: "Draai om een C–C-binding en zie de Newman-projectie. Klap de stoel van cyclohexaan om.", zoektekst: "Draai om een C–C-binding en zie de Newman-projectie en de energie meelopen. Klap de stoel van cyclohexaan om: axiaal, equatoriaal en 1,3-diaxiale spanning. Voor het eerste jaar hbo/wo.",
     plaatje: "img/conformaties.jpg",
@@ -2353,7 +2353,7 @@ window.ONDERDELEN = [
   {
     vak: "hoger-onderwijs", onderwerp: "organische-chemie",
     titel: "Substitutie en eliminatie (SN1, SN2, E1, E2)",
-    schooltype: "hoger", bouw: "geen", kwaliteitsstatus: "ontwikkeling",
+    schooltype: "hoger", bouw: "geen",
     soort: "Lab",
     tekst: "SN1, SN2, E1 of E2? Voorspel wat er gebeurt en bekijk het mechanisme stap voor stap.", zoektekst: "SN1, SN2, E1 of E2? Kies een alkylhalogenide en een reagens, voorspel wat er gebeurt en bekijk het mechanisme stap voor stap. Voor het eerste jaar hbo/wo.",
     plaatje: "img/reactiemechanismen.jpg",
@@ -2362,7 +2362,7 @@ window.ONDERDELEN = [
   {
     vak: "hoger-onderwijs", onderwerp: "organische-chemie",
     titel: "Spectroscopie",
-    schooltype: "hoger", bouw: "geen", kwaliteitsstatus: "ontwikkeling",
+    schooltype: "hoger", bouw: "geen",
     soort: "Lab",
     tekst: "¹H-NMR en IR: voorspel de signalen uit de structuur, en welk molecuul past bij een spectrum?", zoektekst: "¹H-NMR en IR: voorspel uit de structuur de signalen, integratie, splitsing en IR-banden. Daarna andersom: welk molecuul past bij het spectrum? Voor het eerste jaar hbo/wo.",
     plaatje: "img/spectroscopie.jpg",
@@ -2371,7 +2371,7 @@ window.ONDERDELEN = [
   {
     vak: "hoger-onderwijs", onderwerp: "organische-chemie",
     titel: "Additie aan alkenen",
-    schooltype: "hoger", bouw: "geen", kwaliteitsstatus: "ontwikkeling",
+    schooltype: "hoger", bouw: "geen",
     soort: "Lab",
     tekst: "Voorspel het product van een additie aan een alkeen en bekijk het mechanisme als animatie.", zoektekst: "HBr, water, Br₂, H₂ of BH₃ aan een alkeen: voorspel het product, Markovnikov of niet, syn of anti. Bekijk het mechanisme als animatie, stap voor stap. Voor het eerste jaar hbo/wo.",
     plaatje: "img/additie.jpg",
@@ -2380,7 +2380,7 @@ window.ONDERDELEN = [
   {
     vak: "hoger-onderwijs", onderwerp: "organische-chemie",
     titel: "Aromatische substitutie",
-    schooltype: "hoger", bouw: "geen", kwaliteitsstatus: "ontwikkeling",
+    schooltype: "hoger", bouw: "geen",
     soort: "Lab",
     tekst: "Bromeren, nitreren en Friedel-Crafts aan benzeen. Waarom ortho/para of meta?", zoektekst: "Bromeren, nitreren en Friedel-Crafts aan benzeen. Bekijk het σ-complex als animatie en ontdek waarom een groep naar ortho/para of naar meta stuurt. Voor het eerste jaar hbo/wo.",
     plaatje: "img/aromatische-substitutie.jpg",
@@ -2389,7 +2389,7 @@ window.ONDERDELEN = [
   {
     vak: "hoger-onderwijs", onderwerp: "atoombouw",
     titel: "Orbitalen en elektronenconfiguratie",
-    schooltype: "hoger", bouw: "geen", kwaliteitsstatus: "ontwikkeling",
+    schooltype: "hoger", bouw: "geen",
     soort: "Lab",
     tekst: "Bouw atomen op, elektron voor elektron, en draai de orbitalen in 3D.", zoektekst: "Bouw atomen en ionen op, elektron voor elektron, en draai de orbitalen in 3D. Oefen met kwantumgetallen, de vulvolgorde, de regel van Hund en de edelgasnotatie. Voor het eerste jaar hbo/wo.",
     plaatje: "img/orbitallab.jpg",
@@ -2398,7 +2398,7 @@ window.ONDERDELEN = [
   {
     vak: "hoger-onderwijs", onderwerp: "digitale-techniek",
     titel: "Digitale techniek",
-    schooltype: "hoger", bouw: "geen", kwaliteitsstatus: "ontwikkeling",
+    schooltype: "hoger", bouw: "geen",
     soort: "Lab",
     tekst: "Talstelsels, Karnaugh-diagrammen, flipflops, tellers en toestandsdiagrammen.", zoektekst: "Talstelsels, Karnaugh-diagrammen, flipflops, tellers en toestandsdiagrammen. Vereenvoudig zelf en zie de groepen. Voor het eerste jaar hbo/wo.",
     plaatje: "img/logische-schakelingen.jpg",
