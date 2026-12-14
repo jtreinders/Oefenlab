@@ -173,7 +173,7 @@ function tekenAluminium(){
   let s=SVG0;
   K.ALUMINIUM.forEach((A,i)=>{const y=10+i*49,zicht=i<=st;s+=`<rect x="100" y="${y}" width="160" height="34" rx="6" fill="${zicht&&i===st?'#ede4fb':'#fff'}" stroke="#1d211c" stroke-width="1.6"/>`+T(180,y+22,zicht?A.blok:'?',{a:'middle',w:700});
     if(i<4)s+=`<path d="M180 ${y+34} V${y+49}" stroke="#1d211c" stroke-width="1.6"/>`;
-    if(A.uit&&zicht)s+=`<path d="M260 ${y+17} H300" stroke="#1d211c" stroke-width="1.6"/><path d="M300 ${y+17} l-6 -4 v8 z" fill="#1d211c"/>`+T(304,y+21,A.uit,{s:12});});
+    if(A.uit&&zicht)s+=`<path d="M260 ${y+17} H282" stroke="#1d211c" stroke-width="1.6"/><path d="M282 ${y+17} l-6 -4 v8 z" fill="#1d211c"/>`+T(285,y+21,A.uit,{s:12});});
   if(st>=3)s+=T(40,10+3*49+22,'stroom',{a:'middle',s:12,c:'#c2410c',w:700})+`<path class="gloed" d="M60 ${10+3*49+17} H98" stroke="#c2410c" stroke-width="3"/>`;
   return [s+'</svg>',`Blokschema aluminiumproductie, stap ${Math.min(st,4)+1}: ${K.ALUMINIUM[Math.min(st,4)].p}`];
 }

@@ -539,7 +539,7 @@ function nieuweVraag() {
     caption(lab.r.vgl, 'Het beeld geeft geen antwoord. Na je antwoord kun je verder kijken.');
   } else {
     lab.toonGetallen = false; neutraal(true); Q.neutraalBeeld = true;
-    caption(g.vgl || '', 'Bij deze vraag hoort geen deeltjesvat. Reken met de gegevens uit de vraag.');
+    caption(g.vgl || '', 'Reken met de gegevens uit de vraag.');
   }
   render();
 }
