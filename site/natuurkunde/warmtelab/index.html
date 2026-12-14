@@ -61,8 +61,9 @@
   <details class="card docent uitklap">
     <summary>Voor de docent: model en bronnen</summary>
     <p><b>Leerstof.</b> Syllabus NaSk1 vmbo (warmte) en de Binas van elk niveau. Vmbo-basis heeft geen warmteformule: op basisniveau oefen je begrippen, warmtetransport, isoleren en smelten zonder te rekenen. Vmbo-kgt: tabel 10 nr. 1 (Q = m · c · (T<sub>e</sub> − T<sub>b</sub>)) en nr. 2 (Q<sub>op</sub> = Q<sub>af</sub>), c in J/(g·K) uit tabel 15 en 16. Havo/vwo: tabel 35C4 (Q = c · m · ΔT, warmtestroom P = λ · A · ΔT / d alleen havo, smeltwarmte in kolom <i>overige</i>), 35A4 (E<sub>ch</sub> = r<sub>V</sub> · V), c uit tabel 8 en 11, smeltwarmte van ijs 334 · 10³ J/kg (tabel 11), Gronings aardgas 32 · 10⁶ J/m³ (tabel 28B). Dezelfde waarden als in Rekenen met formules.</p>
+    <p><b>Verdieping.</b> Soortelijke warmte (en dus Q = m · c · ΔT en Q<sub>op</sub> = Q<sub>af</sub>) is geen examenstof NaSk1 (besluit JT, 14-12-2026). Op vmbo staan de onderdelen <i>Opwarmen</i>, <i>Warmte berekenen</i>, <i>Terugrekenen</i> en <i>Warmte uitwisselen</i>, de rekenregels in Vrij proberen en de bijbehorende uitlegstappen er daarom met het label <i>Verdieping, geen examenstof NaSk1</i>.</p>
     <p><b>Model.</b> Opwarmen zonder warmteverlies: T = T<sub>b</sub> + P · t / (m · c). Water kookt bij 100 °C, alcohol bij 78 °C. Mengen zonder verlies. De warmtegeleidingscoëfficiënten (glas 0,93, baksteen 0,6, piepschuim 0,035 W/(m·K)) staan in de opgave, zoals in Rekenen met formules.</p>
-    <p><b>Deeltjes.</b> De snelheid van de deeltjes is een overdreven model: het verschil tussen 20 °C en 100 °C is in het echt kleiner. De gedeelde deeltjesmodule (<code>gedeeld/deeltjes.js</code>) heeft geen temperatuurknop; daarom tekent dit lab zijn eigen eenvoudige deeltjes.</p>
+    <p><b>Deeltjes.</b> In een vaste stof trillen de deeltjes op een vaste plek, in een vloeistof zitten ze dicht op elkaar en schuiven ze langs elkaar, in een gas bewegen ze vrij door het hele vak. De snelheid van de deeltjes is een overdreven model: het verschil tussen 20 °C en 100 °C is in het echt kleiner. De gedeelde deeltjesmodule (<code>gedeeld/deeltjes.js</code>) heeft geen temperatuurknop; daarom tekent dit lab zijn eigen eenvoudige deeltjes.</p>
     <p><b>Isoleren.</b> De percentages warmteverlies per deel van het huis zijn ronde voorbeeldwaarden.</p>
   </details>
 </div>
@@ -90,6 +91,8 @@ const svg=$('#beeld'),W=640,H=360;
 const MINDER=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let NIV=lees('niveau','gt');
 const isHV=()=>NIV==='hv',reken=()=>K.vanaf(NIV,'kb');
+// soortelijke warmte is op vmbo geen examenstof NaSk1 (besluit JT 14-12-2026)
+const verdiepingTag=()=>isHV()?'':'<span class="tag" style="justify-self:start;margin-top:2px">Verdieping, geen examenstof NaSk1</span>';
 const f1=n=>Math.round(n*10)/10;
 function tekst(x,y,t,k=INK,a='middle',s=13,extra=''){return `<text x="${f1(x)}" y="${f1(y)}" text-anchor="${a}" font-size="${s}" fill="${k}" font-family="Atkinson Hyperlegible, sans-serif" ${extra}>${t}</text>`;}
 // kleur van koud (blauw) naar warm (rood)
@@ -102,8 +105,12 @@ const DEEL={vakken:[]};
 // vak: {x,y,w,h,n,fase,T,kleur}
 function deeltjesVak(id,x,y,w,h,fase,T,kleur,n=24){
   let v=DEEL.vakken.find(z=>z.id===id);
-  if(!v||v.n!==n||v.w!==w){v={id,x,y,w,h,n,p:[]};const kol=Math.ceil(Math.sqrt(n*w/h)),rij=Math.ceil(n/kol);
-    for(let i=0;i<n;i++){const cx=x+(i%kol+0.5)*w/kol,cy=y+h-(Math.floor(i/kol)+0.5)*Math.min(h/rij,16);v.p.push({hx:cx,hy:cy,x:cx,y:cy,vx:Math.random()-.5,vy:Math.random()-.5});}
+  if(!v||v.n!==n||v.w!==w||v.fase!==fase){v={id,x,y,w,h,n,p:[]};
+    // vast en vloeibaar: deeltjes dicht op elkaar onderin; gas: verspreid over het hele vak
+    const S=12,kol=fase==='gas'?Math.ceil(Math.sqrt(n*w/h)):Math.max(1,Math.floor((w-6)/S)),rij=Math.ceil(n/kol);
+    const dx=fase==='gas'?w/kol:S,dy=fase==='gas'?Math.min(h/rij,16):S,x0=x+(w-kol*dx)/2;
+    for(let i=0;i<n;i++){const cx=x0+(i%kol+0.5)*dx,cy=y+h-(Math.floor(i/kol)+0.5)*dy-(fase==='gas'?0:3);v.p.push({hx:cx,hy:cy,x:cx,y:cy,vx:Math.random()-.5,vy:Math.random()-.5});}
+    v.laag=rij*S+8;   // hoogte van de vloeistoflaag: net genoeg ruimte om langs elkaar te schuiven
     DEEL.vakken=DEEL.vakken.filter(z=>z.id!==id);DEEL.vakken.push(v);}
   Object.assign(v,{x,y,fase,T,kleur});
   return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="#fff" stroke="${GRIJS}" stroke-width="1.5"/><g id="dv-${id}">${v.p.map(p=>`<circle cx="${f1(p.x)}" cy="${f1(p.y)}" r="5" fill="${kleur}" stroke="${INK}" stroke-width="1"/>`).join('')}</g>`;
@@ -112,12 +119,22 @@ function deeltjesStap(dt){
   for(const v of DEEL.vakken){
     const g=document.getElementById('dv-'+v.id);if(!g)continue;
     const snel=(0.5+Math.max(-20,v.T+20)/45)*(v.fase==='gas'?3:1);
-    const cs=g.children;
-    v.p.forEach((p,i)=>{
+    const cs=g.children,vl=v.fase==='vloeibaar';
+    v.p.forEach(p=>{
       if(v.fase==='vast'){const a=1+snel*1.1;p.x=p.hx+(Math.random()-.5)*a;p.y=p.hy+(Math.random()-.5)*a;}
-      else{p.vx+=(Math.random()-.5)*snel*0.9;p.vy+=(Math.random()-.5)*snel*0.9;const s=Math.hypot(p.vx,p.vy),mx=snel*1.6;if(s>mx){p.vx*=mx/s;p.vy*=mx/s;}
-        p.x+=p.vx*dt*40;p.y+=p.vy*dt*40;
-        const top=v.fase==='vloeibaar'?v.y+v.h*0.25:v.y;
+      else{const k=vl?0.5:1;p.vx+=(Math.random()-.5)*snel*0.9*k;p.vy+=(Math.random()-.5)*snel*0.9*k;const s=Math.hypot(p.vx,p.vy),mx=snel*1.6*k;if(s>mx){p.vx*=mx/s;p.vy*=mx/s;}
+        p.x+=p.vx*dt*40;p.y+=p.vy*dt*40;}
+    });
+    if(vl){
+      // vloeistof: deeltjes raken elkaar bijna en duwen elkaar opzij, dus ze schuiven langs elkaar
+      for(let k=0;k<3;k++)for(let i=0;i<v.p.length;i++)for(let j=i+1;j<v.p.length;j++){
+        const a=v.p[i],b=v.p[j];let dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy);
+        if(d<11){if(d<0.01){dx=Math.random()-.5;dy=Math.random()-.5;d=Math.hypot(dx,dy);}const duw=(11-d)/2;dx/=d;dy/=d;a.x-=dx*duw;a.y-=dy*duw;b.x+=dx*duw;b.y+=dy*duw;}
+      }
+    }
+    v.p.forEach((p,i)=>{
+      if(v.fase!=='vast'){
+        const top=vl?v.y+v.h-v.laag:v.y;
         if(p.x<v.x+6){p.x=v.x+6;p.vx=Math.abs(p.vx);}if(p.x>v.x+v.w-6){p.x=v.x+v.w-6;p.vx=-Math.abs(p.vx);}
         if(p.y<top+6){p.y=top+6;p.vy=Math.abs(p.vy);}if(p.y>v.y+v.h-6){p.y=v.y+v.h-6;p.vy=-Math.abs(p.vy);}}
       if(cs[i]){cs[i].setAttribute('cx',f1(p.x));cs[i].setAttribute('cy',f1(p.y));}
@@ -166,8 +183,9 @@ function tekenOpwarmen(){
     // grafiek T(t)
     const gx=440,gy=300,gw=170,gh=200,tmax=Math.max(60,B.tmax||300),Tmax=Math.max(110,B.Tb+B.P*tmax/(B.m*K.STOFFEN[B.stof].c)*0.6);
     g+=`<path d="M${gx} ${gy-gh} L${gx} ${gy} L${gx+gw} ${gy}" stroke="${INK}" stroke-width="1.5" fill="none"/>`;
-    if(B.toonT){let pad='';for(let i=0;i<=40;i++){const t=tmax*i/40,T=Tvan(B.stof,t);pad+=`${i?'L':'M'}${f1(gx+gw*i/40)} ${f1(gy-Math.min(1,(T+10)/(Tmax+10))*gh)} `;}
-      g+=`<path d="${pad}" stroke="${VAK}" stroke-width="2.5" fill="none" opacity=".35"/>`;
+    // de lijn groeit mee tijdens het verwarmen: vóór het verwarmen staat er nog geen lijn
+    if(B.toonT){let pad='';const tNu=Math.min(B.t,tmax);for(let i=0;i<=40;i++){const t=tNu*i/40,T=Tvan(B.stof,t);pad+=`${i?'L':'M'}${f1(gx+gw*t/tmax)} ${f1(gy-Math.min(1,(T+10)/(Tmax+10))*gh)} `;}
+      if(tNu>0)g+=`<path d="${pad}" stroke="${VAK}" stroke-width="2.5" fill="none"/>`;
       g+=`<circle cx="${f1(gx+gw*Math.min(1,B.t/tmax))}" cy="${f1(gy-Math.min(1,(T1+10)/(Tmax+10))*gh)}" r="6" fill="${VAK}"/>`;}
     g+=tekst(gx+gw,gy+18,'tijd',GRIJS,'end',12)+tekst(gx-4,gy-gh-8,'T (°C)',GRIJS,'start',12);
   }
@@ -256,21 +274,24 @@ function tekenSmelten(){
   if(B.fase&&!B.speelt){t={vast:20,smelten:(m*2.1*20+m*334*0.5)/P,koken:(m*2.1*20+m*334+m*4.18*100+m*2260*0.3)/P}[B.fase];}
   const tEind=(m*2.1*20+m*334+m*4.18*100+m*2260)/P*1.08;
   const c=K.ijsCurve(P,t,m);B.tEind=tEind;
+  const dicht=B.verberg&&!B.klaar;   // bij een vraag: niets in beeld dat het antwoord verklapt
   let g='';
   const gx=60,gy=300,gw=340,gh=240,Tmin=-30,Tmax=130,yT=T=>gy-(T-Tmin)/(Tmax-Tmin)*gh;
   g+=`<path d="M${gx} ${gy-gh} L${gx} ${gy} L${gx+gw} ${gy}" stroke="${INK}" stroke-width="1.5" fill="none"/>`;
   for(const T of [0,100])g+=`<line x1="${gx}" y1="${yT(T)}" x2="${gx+gw}" y2="${yT(T)}" stroke="#cbd5e1" stroke-dasharray="4 4"/>`+tekst(gx-6,yT(T)+4,`${T} °C`,GRIJS,'end',12);
-  let pad='';for(let i=0;i<=120;i++){const tt=tEind*i/120;pad+=`${i?'L':'M'}${f1(gx+gw*i/120)} ${f1(yT(Math.min(Tmax,K.ijsCurve(P,tt,m).T)))} `;}
-  g+=`<path d="${pad}" stroke="${VAK}" stroke-width="2.5" fill="none" opacity=".4"/>`;
-  g+=`<circle cx="${f1(gx+gw*Math.min(1,t/tEind))}" cy="${f1(yT(Math.min(Tmax,c.T)))}" r="7" fill="${VAK}"/>`;
+  // de lijn groeit mee tijdens het verwarmen: vóór het verwarmen staat er nog geen lijn
+  const tNu=Math.min(t,tEind);
+  if(!dicht&&tNu>0){let pad='';for(let i=0;i<=120;i++){const tt=tNu*i/120;pad+=`${i?'L':'M'}${f1(gx+gw*tt/tEind)} ${f1(yT(Math.min(Tmax,K.ijsCurve(P,tt,m).T)))} `;}
+    g+=`<path d="${pad}" stroke="${VAK}" stroke-width="2.5" fill="none"/>`;}
+  if(!dicht)g+=`<circle cx="${f1(gx+gw*Math.min(1,t/tEind))}" cy="${f1(yT(Math.min(Tmax,c.T)))}" r="7" fill="${VAK}"/>`;
   g+=tekst(gx+gw,gy+20,'tijd (verwarmen)',GRIJS,'end',12)+tekst(gx,gy-gh-10,'T (°C)',GRIJS,'start',12);
-  g+=tekst(gx+gw*0.22,yT(0)-10,'smelten',INK,'middle',12,'font-weight="700"')+tekst(gx+gw*0.75,yT(100)-10,'koken',INK,'middle',12,'font-weight="700"');
+  if(!dicht&&tNu>0)g+=tekst(gx+gw*0.22,yT(0)-10,'smelten',INK,'middle',12,'font-weight="700"')+(c.fase==='koken'||c.fase==='gas'?tekst(gx+gw*0.75,yT(100)-10,'koken',INK,'middle',12,'font-weight="700"'):'');
   const fase=c.fase==='smelten'?'vast':c.fase==='koken'?'vloeibaar':c.fase;
-  g+=tekst(530,40,{vast:'vast (ijs)',smelten:'smelten',vloeibaar:'vloeibaar (water)',koken:'koken',gas:'gas (stoom)'}[c.fase],INK,'middle',15,'font-weight="700"');
+  g+=tekst(530,40,dicht?'deeltjes':{vast:'vast (ijs)',smelten:'smelten',vloeibaar:'vloeibaar (water)',koken:'koken',gas:'gas (stoom)'}[c.fase],INK,'middle',15,'font-weight="700"');
   g+=deeltjesVak('s',450,55,160,150,fase,c.T,'#93c5fd',20);
-  g+=tekst(530,240,`${komma(Math.round(c.T))} °C`,INK,'middle',22,'font-weight="700"');
-  if(c.fase==='smelten'||c.fase==='koken')g+=tekst(530,268,'temperatuur blijft gelijk',VAK,'middle',13,'font-weight="700"');
-  svg.innerHTML=g;svg.setAttribute('aria-label',`Grafiek van de temperatuur van ijs dat verwarmd wordt. Nu: ${c.fase}, ${komma(Math.round(c.T))} °C.`);
+  g+=tekst(530,240,dicht?'? °C':`${komma(Math.round(c.T))} °C`,INK,'middle',22,'font-weight="700"');
+  if(!dicht&&(c.fase==='smelten'||c.fase==='koken'))g+=tekst(530,268,'temperatuur blijft gelijk',VAK,'middle',13,'font-weight="700"');
+  svg.innerHTML=g;svg.setAttribute('aria-label',dicht?'Grafiek van de temperatuur van ijs dat verwarmd wordt, met de deeltjes.':`Grafiek van de temperatuur van ijs dat verwarmd wordt. Nu: ${c.fase}, ${komma(Math.round(c.T))} °C.`);
   return c;
 }
 
@@ -354,13 +375,13 @@ function renderVrij(){
   if(s.id==='opwarmen')bed=`<div class="schuif"><label for="vstof">Stof</label><select id="vstof">${stoffen}</select></div>
     <div class="knoprij"><button type="button" class="chipbtn" id="vverg" aria-pressed="${V.vergelijk}">Vergelijk met een tweede stof</button></div>
     ${V.vergelijk?`<div class="schuif"><label for="vstof2">Tweede stof</label><select id="vstof2">${stoffen}</select></div>`:''}
-    ${schuif('sm','Massa',100,2000,50)}${schuif('sp','Vermogen van de plaat',200,2000,100)}
+    ${schuif('sm','Massa',100,2000,50)}${schuif('sp','Vermogen van de plaat',200,2000,100)}${reken()?verdiepingTag():''}
     <div class="knoprij"><button type="button" class="btn" id="speel">▶ Verwarm</button><button type="button" class="btn sec" id="reset">Opnieuw</button></div>`;
   if(s.id==='transport')bed=`<div class="knoprij">${seg('Soort',[['geleiding','geleiding'],['stroming','stroming'],['straling','straling'],['isoleren','isoleren']],V.modus,'mod')}</div>
     ${V.modus==='geleiding'?`<div class="knoprij">${seg('Materiaal',[['koper','koper'],['aluminium','aluminium'],['ijzer','ijzer'],['glas','glas'],['hout','hout']],V.materiaal,'mat')}</div><div class="knoprij"><button type="button" class="btn sec" id="reset">Opnieuw verwarmen</button></div>`:''}
     ${V.modus==='isoleren'?`<div class="knoprij">${[['dak','Dakisolatie'],['muur','Spouwmuurisolatie'],['glas','Dubbel glas']].map(([k,t])=>`<button type="button" class="chipbtn" data-iso="${k}" aria-pressed="${V.iso[k]}">${t}</button>`).join('')}</div>`:''}`;
   if(s.id==='mengen')bed=`<div class="knoprij">${seg('Blok',[['koper','koper'],['aluminium','aluminium'],['ijzer','ijzer']],V.blok,'blok')}</div>
-    ${schuif('sm1','Massa van het blok',50,1000,50)}${schuif('st1','Temperatuur van het blok',40,100,5)}${schuif('sm2','Massa van het water',100,1000,50)}${schuif('st2','Temperatuur van het water',5,30,1)}
+    ${schuif('sm1','Massa van het blok',50,1000,50)}${schuif('st1','Temperatuur van het blok',40,100,5)}${schuif('sm2','Massa van het water',100,1000,50)}${schuif('st2','Temperatuur van het water',5,30,1)}${reken()?verdiepingTag():''}
     <div class="knoprij"><button type="button" class="btn" id="speel">▶ Blok in het water</button><button type="button" class="btn sec" id="reset">Opnieuw</button></div>`;
   if(s.id==='smelten')bed=`${schuif('sms','Massa ijs',50,500,50)}<div class="knoprij"><button type="button" class="btn" id="speel">▶ Verwarm</button><button type="button" class="btn sec" id="reset">Opnieuw</button></div>
     ${isHV()?`<p class="formule">${K.formule('smelten',NIV)}</p><p class="small">Smeltwarmte van ijs: 334 · 10³ J/kg (Binas tabel 11).</p>`:''}`;
@@ -469,9 +490,9 @@ const WALK=[
   {t:'Stroming',p:'Bij <b>stroming</b> beweegt de warme stof zelf mee. Warme lucht stijgt op en koude lucht zakt. Zo verwarmt een radiator de hele kamer.',b:{scene:'transport',modus:'stroming'}},
   {t:'Straling',p:'<b>Straling</b> heeft geen stof nodig. Zo bereikt de warmte van de zon de aarde, en voel je de warmte van een kampvuur.',b:{scene:'transport',modus:'straling'}},
   {t:'Isoleren',p:'Met <b>isoleren</b> rem je het warmtetransport af. Isolatiemateriaal en dubbel glas bevatten stilstaande lucht. Die geleidt slecht en stroomt niet.',b:{scene:'transport',modus:'isoleren',iso:{dak:true,muur:true,glas:false}}},
-  {t:'Soortelijke warmte',p:'De ene stof wordt sneller warm dan de andere. De <b>soortelijke warmte c</b> zegt hoeveel energie 1 gram nodig heeft om 1 graad warmer te worden. Water heeft een grote c: water wordt langzaam warm.',b:{scene:'opwarmen',stof:'water',stof2:'olijfolie',vergelijk:true,m:500,P:1000,t:150,tmax:300}},
-  {t:'Warmte berekenen',min:'kb',p:'',b:{scene:'opwarmen',stof:'water',m:500,P:1000,t:200,tmax:300}},
-  {t:'Q op = Q af',min:'kb',p:'Doe je een warm blok in koud water, dan geeft het blok warmte af en neemt het water warmte op. Zonder verlies geldt: <b>Q<sub>op</sub> = Q<sub>af</sub></b>.',b:{scene:'mengen',blok:'koper',m1:300,T1:90,m2:400,T2:20,f:1}},
+  {t:'Soortelijke warmte',verdieping:true,p:'De ene stof wordt sneller warm dan de andere. De <b>soortelijke warmte c</b> zegt hoeveel energie 1 gram nodig heeft om 1 graad warmer te worden. Water heeft een grote c: water wordt langzaam warm.',b:{scene:'opwarmen',stof:'water',stof2:'olijfolie',vergelijk:true,m:500,P:1000,t:150,tmax:300}},
+  {t:'Warmte berekenen',min:'kb',verdieping:true,p:'',b:{scene:'opwarmen',stof:'water',m:500,P:1000,t:200,tmax:300}},
+  {t:'Q op = Q af',min:'kb',verdieping:true,p:'Doe je een warm blok in koud water, dan geeft het blok warmte af en neemt het water warmte op. Zonder verlies geldt: <b>Q<sub>op</sub> = Q<sub>af</sub></b>.',b:{scene:'mengen',blok:'koper',m1:300,T1:90,m2:400,T2:20,f:1}},
   {t:'Smelten en koken',p:'Tijdens het <b>smelten</b> en het <b>koken</b> blijft de temperatuur gelijk. De energie gaat dan naar het losmaken van de deeltjes.',b:{scene:'smelten',m:100,fase:'smelten'}},
   {t:'Smeltwarmte',min:'hv',p:'Om 1 kg ijs van 0 °C te smelten is 334 · 10³ J nodig: de <b>soortelijke smeltwarmte</b> r<sub>s</sub>. <b>Q<sub>s</sub> = r<sub>s</sub> · m</b> (Binas tabel 11 en 35C4).',b:{scene:'smelten',m:100,fase:'smelten'}},
   {t:'Warmtestroom',min:'hv',p:'Door een muur lekt warmte: <b>P = λ · A · ΔT / d</b> (Binas 35C4, havo). λ is de warmtegeleidingscoëfficiënt: hoe kleiner, hoe beter het materiaal isoleert.',b:{scene:'wand',wand:'baksteen',A:10,d:0.25,dT:15}},
@@ -484,7 +505,7 @@ function renderUitleg(){
   const L=walk();if(WS>=L.length)WS=0;const w=L[WS];
   $('#left').innerHTML=`<section class="card walk"><h2>Stap voor stap</h2>
     <div class="wprog">Stap ${WS+1} van ${L.length}<span class="wdots">${L.map((_,i)=>`<button type="button" aria-label="Stap ${i+1}" class="${i<WS?'done':''} ${i===WS?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
-    <div class="wstep"><h3>${WS+1}. ${w.t}</h3><p>${pTekst(w)}</p></div>
+    <div class="wstep"><h3>${WS+1}. ${w.t}</h3>${w.verdieping?verdiepingTag():''}<p>${pTekst(w)}</p></div>
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${WS===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${WS===L.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">▶ Speel alles af</button></div></section>
     ${reken()?`<section class="card"><h2>Formules</h2><p class="formule">${K.formule('warmte',NIV)}</p><p class="formule">${K.formule('balans',NIV)}</p>${isHV()?`<p class="formule">${K.formule('smelten',NIV)}</p><p class="formule">${K.formule('warmtestroom',NIV)} (havo)</p><p class="formule">${K.formule('chemisch',NIV)}</p>`:''}
       <p class="small">Binas ${K.BINAS.warmte[NIV]}; soortelijke warmte in ${isHV()?'tabel 8 en 11 (J/(kg·K))':'tabel 15 en 16 (J/(g·K))'}.</p></section>`:''}`;
@@ -513,12 +534,12 @@ function renderOefen(){
     <p class="hand">Werk van boven naar beneden. Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder. Maak je een fout, dan krijg je weer meer hulp.</p>
     <ol class="path">${LV.map((l,i)=>{const p=PROG[sleutel(l.id)]||{};return `<li class="${p.mastered?'mastered':''} ${l===next?'next':''}">
       <span class="lvnum">${p.mastered?'✓':i+1}</span>
-      <div class="lvtxt"><strong>${l.titel}</strong><span class="small">${l.desc}</span><span class="ex">${l.ex}</span></div>
+      <div class="lvtxt"><strong>${l.titel}</strong><span class="small">${l.desc}</span><span class="ex">${l.ex}</span>${l.verdieping?verdiepingTag():''}</div>
       <div class="lvact"><button type="button" class="btn ${l===next?'':'sec'}" data-start="${l.id}">Start</button><span class="small">${p.mastered?'beheerst':p.best?`beste: ${p.best} van ${ROUND_LEN}`:'nog niet gedaan'}</span></div></li>`;}).join('')}</ol>
     <p class="small">Je voortgang blijft bewaard in deze browser, per niveau.</p></section>`;
   $('#left').querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>startRonde(b.dataset.start));
 }
-function startRonde(id){R={level:id,i:0,goed:0,fout:0,hints:0,support:'full',streak:0,res:[]};nieuweVraag();}
+function startRonde(id){R={level:id,i:0,goed:0,fout:0,hints:0,support:'full',streak:0,res:[]};$('#score').textContent='';nieuweVraag();}
 function nieuweVraag(){Q=K.maakVraag(R.level,NIV);Q.stap=0;Q.fout=false;zetBeeld(vraagBeeld());legenda([]);caption(Q.groot||Q.tag,Q.prompt);render();}
 function vraagBeeld(){
   const b={...Q.beeld};
@@ -537,7 +558,7 @@ function hint(t){if(!t||R.support==='none')return '';
   return `<p class="hand">${esc(t)}</p>`;}
 function renderVraag(){
   const L=K.levelsVoor(NIV).find(l=>l.id===R.level);
-  let html=`<div class="qhead"><span>${L.titel} · vraag ${R.i+1} van ${ROUND_LEN}</span><span class="tag">${esc(Q.tag)}</span>${supportDots()}<span class="grow"></span><button type="button" class="link" id="stop">Stoppen</button></div>
+  let html=`<div class="qhead"><span>${L.titel} · vraag ${R.i+1} van ${ROUND_LEN}</span><span class="tag">${esc(Q.tag)}</span>${K.LEVELS.find(l=>l.id===Q.level)?.verdieping?verdiepingTag():''}${supportDots()}<span class="grow"></span><button type="button" class="link" id="stop">Stoppen</button></div>
     <div class="prompt"><div class="ask">${esc(Q.prompt)}</div>${Q.groot?`<div class="big" style="font-size:clamp(1.3rem,3.4vw,1.9rem)">${esc(Q.groot)}</div>`:''}</div>`;
   Q.stappen.forEach((st,i)=>{if(i>Q.stap)return;const klaar=i<Q.stap;
     html+=`<section class="card step ${klaar?'done':''}"><h3><span class="num">${i+1}</span>${esc(st.vraag)}</h3>${!klaar?hint(st.hint):''}`;

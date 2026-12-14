@@ -177,6 +177,17 @@ function brakes(d,p,s,outside){
     }
     d.label(276,p.type?196:103,372,104,p.type?'Remschijf':'Velgflank');
   });
+  // De rem op het wiel (#1418): het remblok zit op de velg of de klauw op de schijf.
+  // Een gestippelde cirkel en lijnen verbinden die plek met de doorsnede rechts.
+  const [rx,ry]=p.type?[279,201]:[225,84];
+  d.part(0,()=>{
+    if(p.type)d.box(rx-9,ry-17,18,34,'#d7a66f');
+    else d.box(rx-15,ry-16,30,12,'#d7a66f');
+  });
+  d.ctx.save();d.ctx.setLineDash([5,5]);
+  d.disk(rx,ry,26,null,dark,1.6);
+  d.stroke([[rx+24,ry-10],[406,140]],dark,1.4);d.stroke([[rx+24,ry+10],[406,248]],dark,1.4);
+  d.ctx.restore();
   d.part(0,()=>{
     d.box(476-travel,161,29,65,'#d7a66f');
     d.box(406+travel,161,29,65,'#d7a66f');
@@ -198,7 +209,7 @@ function brakes(d,p,s,outside){
       d.label(452,69,485,62,'Remkabel');
     }
   });
-  d.part(3,()=>{d.arrow(227,267,227,268+Math.min(59,a.frontLoad/15),force);d.text(315,316,'Belasting naar voren',force);});
+  d.part(3,()=>{d.arrow(227,267,227,268+Math.min(59,a.frontLoad/15),force);d.text(242,342,'Remmen: meer gewicht op het voorwiel',force);});
 }
 
 function electricBike(d,p,s,outside){

@@ -106,4 +106,5 @@ Wat gebeurt er met reset zolang het hek open is?|De reset wordt geweigerd|De lij
 Wat veroorzaakt de ingestelde vastzittende productsensor?|De aanvoerstap loopt tegen een time-out aan|Het hek gaat fysiek open|De stoter beweegt sneller|De volgende processtap wacht op een detectiesignaal.
 Waarom staan band en stoter in aparte stappen?|Elke uitgaande beweging krijgt eigen voorwaarden|Om geen sensor te hoeven gebruiken|Om beide motoren altijd tegelijk te laten lopen|Opeenvolgende stappen leggen de gewenste volgorde vast.
 Het hek gaat open bij 6 s, blijft 4 s open en reset komt op 12 s. Op welke vroegste hele seconde ná reset kun je hervatten?|#13|s|0.1|Het hek is dicht en de reset is op 12 s. De nieuwe startpuls moet volgen.
+Waarom start de lijn na een reset niet vanzelf?|Een machine mag niet onverwacht opnieuw starten|De productsensor is na een reset altijd defect|De band moet eerst afkoelen|Iemand kan nog bij de machine staan. Een bewuste startpuls voorkomt dat de lijn onverwacht gaat lopen.
 `);

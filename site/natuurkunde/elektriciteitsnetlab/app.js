@@ -1,16 +1,20 @@
 import { modules, defaults } from './modules.js';
-import { correctAnswer, makeQuestion, number } from './questions.js';
+import { number } from './questions.js';
+import { maakOefenen } from '../../techniek/oefenen/oefenen.js';
+import { oefenmodules, naarLab } from './oefenmodel.js';
 import { paintScene, paintGraph, graphData, graphLegend } from './visuals.js';
 import { phaseInstant } from './model.js';
+import { readings } from './metingen.js';
 
 const $ = id => document.getElementById(id);
 const modes = ['oefenen', 'vrij', 'uitleg'];
 const levels = ['vmbo', 'mbo', 'hbo'];
+const levelNames = { vmbo: 'Basis (vmbo)', mbo: 'Gevorderd (mbo)', hbo: 'Verdieping (hbo)' };
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-let progress = {};
-try { progress = JSON.parse(localStorage.getItem('elektriciteitsnetlab-voortgang')) ?? {}; } catch {}
+let savedLevel = 'vmbo';
+try { savedLevel = levels.includes(localStorage.getItem('elektriciteitsnetlab-niveau')) ? localStorage.getItem('elektriciteitsnetlab-niveau') : 'vmbo'; } catch {}
 const states = Object.fromEntries(Object.entries(modules).map(([id, module]) => [id, {
-  free: defaults(module), example: 0, step: 0, level: levels[0], round: null,
+  free: defaults(module), example: 0, step: 0,
 }]));
 const [initialModule, initialMode] = location.hash.slice(1).split('/');
 let id = Object.hasOwn(modules, initialModule) ? initialModule : 'transformator';
@@ -29,67 +33,10 @@ const dayModules = ['netbalancering', 'netcongestie'];
 const state = () => states[id];
 const module = () => modules[id];
 const hasDay = () => dayModules.includes(id);
-const measure = (label, value, unit = '', alert = false) => ({ label, value, unit, alert });
 const timeLabel = (index, offset = 0) => {
   const hour = String((Math.floor(index / 4) + offset) % 24).padStart(2, '0');
   return `${hour}:${String((index % 4) * 15).padStart(2, '0')}`;
 };
-
-function readings(a, r) {
-  switch (id) {
-    case 'transformator': return [
-      measure('Wikkelverhouding N₂/N₁', r.ratio), measure('Uitgangsspanning', r.u2, 'V'),
-      measure('Primaire stroom (effectief)', r.i1, 'A'), measure('Secundaire stroom (effectief)', r.i2, 'A'),
-      measure('Piekflux', r.flux * 1000, 'mWb'), measure('Ingangsvermogen', r.input, 'W'),
-      measure('Uitgangsvermogen', r.output, 'W'), measure('Koperverlies', r.copperLoss, 'W'),
-      measure('Kernverlies', r.coreLoss, 'W'), measure('Rendement', r.efficiency === null ? '—' : r.efficiency * 100, '%'),
-    ];
-    case 'transport': return [
-      measure('Lijnstroom', r.current, 'A'), measure('Weerstand per lijn', r.resistance, 'Ω'),
-      measure('Vermogen aan de ingang', r.supply, 'MW'), measure('Vermogen bij ontvangst', a.power, 'MW'),
-      measure('Zendspanning', r.sendingVoltage, 'kV'), measure('Lijnverlies', r.loss, 'MW'),
-      measure('Verlies per uur', r.loss, 'MWh'), measure('Verliesdeel van opwek', 100 * r.loss / r.supply, '%'),
-    ];
-    case 'driefasen': return [
-      measure('Takspanning (effectief)', r.windingVoltage, 'V'), measure('Takstroom (effectief)', r.windingCurrent, 'A'),
-      measure('Lijnstroom (effectief)', r.lineCurrent, 'A'), measure('Totaal vermogen', r.power / 1000, 'kW'),
-      ...phaseInstant(a.time, a.voltage).map((u, i) => measure(`L${i + 1} op ${number(a.time, 3)} ms`, u, 'V')),
-    ];
-    case 'laadpalen': return [
-      measure('Gevraagd per auto', r.requested, 'kW'), measure('Uit net per auto', r.perCar, 'kW'),
-      measure('Naar accu per auto', r.perCar * a.efficiency, 'kW'), measure('Alle auto’s uit het net', r.total, 'kW'),
-      measure('Stroom per gebruikte aansluitfase', r.lineCurrent, 'A'), measure('Laadtijd per auto', r.hours, 'uur'),
-      measure('Totaal omzettingsverlies', r.loss, 'kW'),
-    ];
-    case 'netbalancering': {
-      const s = r[a.time];
-      const residual = Math.abs(s.residual) < 1e-8 ? 0 : s.residual;
-      return [
-        measure('Productie', s.production, 'MW'), measure('Vraag', s.load, 'MW'),
-        measure('Verschil vóór regeling (vraag − productie)', s.gap, 'MW'),
-        measure(s.storage.power > 0 ? 'Opslag levert' : 'Opslag neemt op', Math.abs(s.storage.power), 'MW'),
-        measure('Voorraad einde kwartier', s.storage.stored, 'MWh'),
-        measure(s.transfer >= 0 ? 'Import' : 'Export', Math.abs(s.transfer), 'MW'),
-        measure(residual > 0 ? 'Resttekort' : residual < 0 ? 'Restoverschot' : 'In balans', Math.abs(residual), 'MW', residual !== 0),
-      ];
-    }
-    case 'netcongestie': {
-      const s = r.samples[a.time];
-      const overload = s.current - a.limit > 1e-8;
-      return [
-        measure('Woningen', s.housePower, 'kW'), measure('Warmtepompen', s.heat, 'kW'),
-        measure('Zonnepanelen', s.sun, 'kW'), measure('Auto’s', s.carPower, 'kW'),
-        measure(s.storage.power > 0 ? 'Opslag levert' : 'Opslag neemt op', Math.abs(s.storage.power), 'kW'),
-        measure('Voorraad einde kwartier', s.storage.stored, 'kWh'),
-        measure(s.grid >= 0 ? 'Import via kabel' : 'Teruglevering via kabel', Math.abs(s.grid), 'kW'),
-        measure(overload ? 'Kabelstroom · boven grens' : 'Kabelstroom · binnen grens', s.current, 'A', overload),
-        measure('Kabelgrens', a.limit, 'A'), measure('Dagsmaximum (absolute waarde)', r.peak, 'kW'),
-        measure('Tijd boven kabelgrens', r.overloadHours, 'uur'),
-        measure('Ontbrekende auto-energie bij vertrek', r.remaining, 'kWh', r.remaining > 1e-8),
-      ];
-    }
-  }
-}
 
 function timeField() {
   if (id === 'driefasen') return { key: 'time', label: 'Tijd in de periode', unit: 'ms', min: 0, max: 20, step: 0.1 };
@@ -146,56 +93,19 @@ function renderLesson() {
   <article class="card"><h2>Rekenregels</h2><ul>${module().formulas.map(rule => `<li>${rule}</li>`).join('')}</ul></article></div>`;
 }
 
-function exerciseLevel() {
-  return `<label class="net-level">Niveau <select id="level">
-    ${levels.map(level => `<option ${level === state().level ? 'selected' : ''}>${level}</option>`).join('')}
-    </select></label>`;
-}
+// ---------- Oefenen op het model (gedeelde techniekmotor, zie ../../techniek/oefenen/LEESMIJ.md) ----------
+// Eén paneel en één motor: een lopende ronde blijft bewaard bij wisselen van tab of onderdeel.
+let level = savedLevel;
+const oefenpaneel = document.createElement('div');
+const oefen = maakOefenen({ panel: oefenpaneel, lab: 'elektriciteitsnetlab', niveau: () => levels.indexOf(level),
+  vernieuw: () => { if (mode === 'oefenen') updateModel(); } });
 
-function renderExercise(focus) {
-  const round = state().round;
-  const level = state().level;
-  let html;
-  if (!round) {
-    const best = progress[id]?.[level];
-    html = `<article class="card"><h2>Leerpad · ${module().title}</h2>${exerciseLevel()}
-      <p>Begin met vmbo voor de basis, kies mbo om een installatie door te rekenen of oefen met de extra modelstap op hbo-niveau.</p>
-      <p>Je krijgt zes vragen. Bij vijf foutloze antwoorden beheers je deze ronde. Na goede antwoorden krijg je minder hulp.</p>
-      ${Number.isInteger(best) ? `<p class="net-score">Beste ronde: ${best} van 6 foutloos.</p>` : ''}
-      <button class="btn" id="start-round">Start ronde</button></article>`;
-  } else if (round.index === 6) {
-    const mastered = round.score >= 5;
-    html = `<article class="card"><h2 tabindex="-1">Resultaat</h2>
-      <p class="net-score">${round.score} van 6 foutloos · ${round.hints} hints gebruikt</p>
-      <p>${mastered ? 'Je beheerst deze ronde.' : 'Bekijk de vragen waarbij je een tweede poging nodig had.'}</p>
-      <ol>${round.results.map((ok, i) => `<li>${ok ? '✓ Foutloos' : '✗ Meer pogingen'} · ${makeQuestion(id, level, i).prompt}</li>`).join('')}</ol>
-      <button class="btn" id="stop-round">Naar het leerpad</button></article>`;
-  } else {
-    const q = makeQuestion(id, level, round.index);
-    const showHint = round.help === 0 || round.hint;
-    html = `<div class="net-work"><article class="card">
-      <div class="qhead"><h2 tabindex="-1">${module().title} · ${level}</h2></div>
-      <p class="net-score" aria-live="polite">Vraag ${round.index + 1} van 6 · ${['Met hulp', 'Minder hulp', 'Zelfstandig'][round.help]}</p>
-      <button class="btn sec" id="stop-round">Stoppen</button>
-      </article>
-      <article class="card step"><h3><span class="num">1</span> Lees de gegevens</h3><p>${q.given}</p></article>
-      <article class="card step"><h3><span class="num">2</span> Bereken je antwoord</h3>
-      <form id="answer-form"><label for="answer">${q.prompt}</label>
-        <div class="net-answer"><input id="answer" type="text" inputmode="decimal" autocomplete="off" aria-describedby="answer-unit answer-rounding" ${round.done ? 'readonly' : ''}>
-        <span id="answer-unit">${q.unit}</span></div>
-        <p id="answer-rounding">Rond zo nodig af op twee decimalen.</p>
-        <div class="net-actions">
-          <button class="btn" ${round.done ? 'disabled' : ''}>Controleer</button>
-          ${round.help === 1 && !round.hint && !round.done ? '<button class="btn sec" id="hint" type="button">Hint</button>' : ''}
-          ${round.done ? `<button class="btn sec" id="next-question" type="button">${round.index === 5 ? 'Bekijk je resultaat' : 'Volgende vraag →'}</button>` : ''}
-        </div>
-      </form>
-      ${showHint ? `<p class="net-hint">${q.hint}</p>` : ''}
-      <p class="fb ${round.done ? 'good' : 'bad'}" role="status">${round.feedback}</p></article></div>`;
-  }
-  $('oefenen').innerHTML = html;
-  if ($('answer')) $('answer').value = round.answer;
-  if (focus) ($('oefenen').querySelector(focus) ?? $('answer'))?.focus();
+function renderExercise() {
+  $('oefenen').innerHTML = `<div class="card oef-niveaukeuze"><label for="level">Niveau</label>
+    <select id="level">${levels.map(l => `<option value="${l}" ${l === level ? 'selected' : ''}>${levelNames[l]}</option>`).join('')}</select>
+    <details class="info"><summary aria-label="Uitleg over het niveau"><span>?</span></summary><div><p>Bij Basis kijk je eerst naar het schema en voorspel je. Daarna reken je. Bij Gevorderd en Verdieping reken je meer en met moeilijkere formules.</p></div></details></div>`;
+  $('oefenen').append(oefenpaneel);
+  oefen.toon(oefenmodules[id]);
 }
 
 function syncControls() {
@@ -227,12 +137,21 @@ function updateTable() {
 }
 
 function updateModel() {
-  current = mode === 'uitleg' ? lessonSettings() : state().free;
+  const ov = mode === 'oefenen' ? oefen.view() : null;
+  current = mode === 'uitleg' ? lessonSettings() : mode === 'oefenen' ? (ov ? naarLab(id, ov.params) : defaults(module())) : state().free;
   result = module().solve(current);
   graph = graphData(id, current, result);
-  const data = readings(current, result);
-  $(mode).querySelector('.net-measures').innerHTML = data.map(({ label, value, unit, alert }) =>
-    `<div ${alert ? 'class="net-alert"' : ''}><dt>${label}</dt><dd>${typeof value === 'number' ? number(value) : value}${unit && value !== '—' ? ' ' + unit : ''}</dd></div>`).join('');
+  const data = readings(id, current, result);
+  const measures = mode === 'oefenen' ? $('oefen-measures') : $(mode).querySelector('.net-measures');
+  measures.innerHTML = data.map(({ label, value, unit, alert }) => {
+    const dek = ov?.dek.has(label);
+    const cls = [alert && !dek ? 'net-alert' : '', dek ? 'oef-dek' : '', ov?.markeer === label ? 'oef-markeer' : ''].filter(Boolean).join(' ');
+    return `<div ${cls ? `class="${cls}"` : ''}><dt>${label}</dt><dd>${dek ? '<span aria-hidden="true">?</span><span class="oef-sr">afgedekt</span>'
+      : `${typeof value === 'number' ? number(value) : value}${unit && value !== '—' ? ' ' + unit : ''}`}</dd></div>`;
+  }).join('');
+  // Tijdens een vraag met afgedekte meetwaarden kan de grafiek het antwoord tonen; dan staat hij dicht.
+  $('chart-panel').hidden = Boolean(ov?.dek.size);
+  $('oefen-measures-wrap').hidden = mode !== 'oefenen';
   $('chart-title').textContent = graph.title;
   $('legend').innerHTML = graphLegend(graph).map(({ label, color, style }) =>
     `<li><span style="border-color:${color};border-top-style:${style}" aria-hidden="true"></span>${label}</li>`).join('');
@@ -313,14 +232,12 @@ function show(nextId, nextMode, initial = false) {
     $(`tab-${name}`).setAttribute('aria-selected', String(active));
     $(`tab-${name}`).tabIndex = active ? 0 : -1;
   });
-  $('exercise-view').hidden = mode !== 'oefenen';
-  $('model-view').hidden = mode === 'oefenen';
   if (mode === 'oefenen') renderExercise();
   if (mode === 'vrij') renderFree();
   if (mode === 'uitleg') renderLesson();
+  phase = 0;
+  updateModel();
   if (mode !== 'oefenen') {
-    phase = 0;
-    updateModel();
     if (!reduced.matches && mode === 'vrij' && id !== 'driefasen' && !hasDay()) play(true);
   }
   const route = `#${id}/${mode}`;
@@ -350,7 +267,7 @@ window.addEventListener('hashchange', () => {
 $('play').addEventListener('click', () => play(!playing));
 reduced.addEventListener('change', event => {
   if (event.matches) play(false);
-  if (mode !== 'oefenen') updateModel();
+  updateModel();
 });
 
 $('vrij').addEventListener('input', event => {
@@ -414,71 +331,12 @@ $('uitleg').addEventListener('keydown', event => {
 });
 
 $('oefenen').addEventListener('change', event => {
-  if (event.target.id === 'level') {
-    state().level = event.target.value;
-    renderExercise('#level');
-  }
-});
-$('oefenen').addEventListener('input', event => {
-  if (event.target.id === 'answer') state().round.answer = event.target.value;
-});
-$('oefenen').addEventListener('click', event => {
-  const s = state();
-  switch (event.target.id) {
-    case 'start-round':
-      s.round = { index: 0, score: 0, mistakes: 0, hints: 0, help: 0, streak: 0, feedback: '', answer: '', results: [] };
-      renderExercise('h2'); break;
-    case 'stop-round': s.round = null; renderExercise('#start-round'); break;
-    case 'hint':
-      s.round.hint = true;
-      s.round.hints++;
-      renderExercise('#answer');
-      break;
-    case 'next-question': {
-      const r = s.round;
-      r.index++;
-      Object.assign(r, { mistakes: 0, done: false, hint: false, feedback: '', answer: '' });
-      if (r.index === 6) {
-        try {
-          progress[id] ??= {};
-          progress[id][s.level] = Math.max(r.score, progress[id][s.level] ?? 0);
-          localStorage.setItem('elektriciteitsnetlab-voortgang', JSON.stringify(progress));
-        } catch {}
-      }
-      renderExercise('h2');
-      break;
-    }
-  }
-});
-$('oefenen').addEventListener('submit', event => {
-  event.preventDefault();
-  const s = state();
-  const r = s.round;
-  if (r.done) return;
-  const q = makeQuestion(id, s.level, r.index);
-  if (correctAnswer(r.answer, q.answer)) {
-    r.done = true;
-    const clean = r.mistakes === 0;
-    r.results.push(clean);
-    r.score += Number(clean);
-    r.streak += Number(clean);
-    const lift = clean && r.help < 2 && r.streak >= r.help + 2;
-    if (lift) { r.help++; r.streak = 0; }
-    r.feedback = `Goed! ${number(q.answer)} ${q.unit}. ${q.feedback}${lift ? ' Bij de volgende vraag krijg je minder hulp.' : ''}`;
-    renderExercise('#next-question');
-  } else {
-    const filled = r.answer.trim();
-    if (filled) {
-      r.mistakes++;
-      r.help = Math.max(0, r.help - 1);
-      r.hint = true;
-      r.streak = 0;
-    }
-    r.feedback = filled ? 'Nog niet goed. Controleer je berekening met de hint en probeer opnieuw.' : 'Vul eerst een getal in.';
-    renderExercise('#answer');
-  }
+  if (event.target.id !== 'level') return;
+  level = event.target.value;
+  try { localStorage.setItem('elektriciteitsnetlab-niveau', level); } catch {}
+  oefen.toon(oefenmodules[id]);
 });
 
 if (matchMedia('(max-width: 879px)').matches) $('chart-panel').open = false;
 show(id, mode, true);
-document.fonts.ready.then(() => { if (mode !== 'oefenen') draw(); });
+document.fonts.ready.then(() => draw());

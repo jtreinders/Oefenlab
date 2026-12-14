@@ -237,12 +237,12 @@ function house(d, scene, time) {
   d.circle(x, y, 4, '#a7441c', '#fff', 1);
 }
 
-function ventilationDetail(d, { m, p, layers }, time) {
+function ventilationDetail(d, { m, p, layers, verberg }, time) {
   d.rect(169, 50, 304, 119, '#fffaf0');
   d.hatch(169, 50, 17, 119, '#e8bda2', '#a96f54');
   d.hatch(456, 50, 17, 119, '#e8bda2', '#a96f54');
   d.label('Gemengde binnenlucht', 319, 79);
-  d.badge(fmt(m.flow, 0) + ' m³/h', 320, 57, air);
+  if (!verberg) d.badge(fmt(m.flow, 0) + ' m³/h', 320, 57, air);
   d.rect(169, 130, 17, 22, '#d6ebe8');
   d.rect(456, 76, 17, 22, '#d6ebe8');
   if (p.system === 'fan') fan(d, 465, 87, 12, m.flow && layers.air ? time : 0);
@@ -253,7 +253,7 @@ function ventilationDetail(d, { m, p, layers }, time) {
   d.label('Binnen ' + fmt(p.inside) + ' °C', 319, 195, 16);
 }
 
-function wtwDetail(d, { m, p, layers }, time) {
+function wtwDetail(d, { m, p, layers, verberg }, time) {
   const x = 213, w = 214;
   d.rect(x, 55, w, 114, '#f6f1e4');
   d.hatch(x + 54, 66, 104, 91, '#f8ead0', '#aa9273');
@@ -274,12 +274,12 @@ function wtwDetail(d, { m, p, layers }, time) {
   fan(d, 135, 135, 13, p.flow && layers.air ? time : 0);
   d.label('Buiten', 82, 25, 16); d.label('Woning', 555, 25, 16);
   const port = (n, t) => n + (p.flow ? ' · ' + fmt(t) + ' °C' : '');
-  d.badge(port(1, p.outside), 79, 69, air); d.badge(port(2, m.supply), 561, 69, air);
-  d.badge(port(4, m.exhaust), 79, 159, exhaust); d.badge(port(3, p.inside), 561, 159, exhaust);
+  d.badge(port(1, p.outside), 79, 69, air); if (!verberg) d.badge(port(2, m.supply), 561, 69, air);
+  if (!verberg) d.badge(port(4, m.exhaust), 79, 159, exhaust); d.badge(port(3, p.inside), 561, 159, exhaust);
   d.label(p.bypass ? 'Bypass open · platen omzeild' : 'Platenpakket · tegenstroom', 320, 204, 16);
 }
 
-function drainDetail(d, { m, p, layers }, time) {
+function drainDetail(d, { m, p, layers, verberg }, time) {
   const phase = time;
   const active = phase < m.pulseSeconds;
   const endY = 137 + p.slope * 9;
@@ -304,7 +304,7 @@ function drainDetail(d, { m, p, layers }, time) {
     }
   }
   d.label('Beluchting', 243, 22, 16); d.label('Lozing', 71, 41, 16);
-  d.badge(fmt(m.pressure(phase), 0) + ' Pa', 313, 75, gas);
+  if (!verberg) d.badge(fmt(m.pressure(phase), 0) + ' Pa', 313, 75, gas);
   d.label('Afschot ' + fmt(p.slope) + '%', 337, 108, 17);
   const cx = 543, cy = 98, r = 20 + p.diameter / 11;
   d.circle(cx, cy, r, '#e6e9e8');
@@ -319,7 +319,7 @@ function drainDetail(d, { m, p, layers }, time) {
   d.label(fmt(phase, 1) + ' s · ' + (active ? 'lozingsfase' : 'drukherstel'), 318, 202, 16);
 }
 
-function trapDetail(d, { m, p, layers }, time) {
+function trapDetail(d, { m, p, layers, verberg }, time) {
   const route = [[127, 48], [127, 137], [133, 162], [150, 178],
     [176, 184], [207, 184], [233, 178], [250, 162], [256, 137], [256, 54], [426, 54]];
   d.line(route, '#4b5964', 42);
@@ -346,8 +346,9 @@ function trapDetail(d, { m, p, layers }, time) {
   }
   d.label('Kamer', 127, 22); d.label('Riool', 481, 54);
   d.badge(fmt(p.pressure, 0) + ' Pa t.o.v. kamer', 486, 114, gas);
-  d.label(m.depth ? 'Waterslot ' + fmt(m.depth) + ' mm' : 'Droog waterslot', 476, 164, 17);
-  d.label(m.broken ? 'Gas kan passeren' : 'Gas blijft tegengehouden', 477, 190, 16, gas);
+  // In Oefenen kan de diepte het antwoord zijn; dan staat er alleen 'Waterslot'.
+  d.label(verberg ? 'Waterslot' : m.depth ? 'Waterslot ' + fmt(m.depth) + ' mm' : 'Droog waterslot', 476, 164, 17);
+  if (!verberg) d.label(m.broken ? 'Gas kan passeren' : 'Gas blijft tegengehouden', 477, 190, 16, gas);
 }
 
 function wallDetail(d, { m, p, layers }, time) {
@@ -375,14 +376,16 @@ function wallDetail(d, { m, p, layers }, time) {
   d.label('Isolatiedikte ' + fmt(p.thickness) + ' mm', 330, 204, 15);
 }
 
-function bridgeDetail(d, { m, p, layers }, time) {
+function bridgeDetail(d, { m, p, layers, verberg }, time) {
   const left = 232, top = 23, dx = 10.2, dy = 5.3;
   const w = dx * m.nx, h = dy * m.ny;
   const lower = Math.min(p.inside, p.outside);
   const warmer = Math.max(p.inside, p.outside);
   d.label('Binnen', 98, 29); d.label('Buiten', 535, 29);
-  d.label(fmt(m.min) + ' °C koudste plek', 105, 77, 16);
-  d.badge('Dauwpunt ' + fmt(m.dew) + ' °C', 113, 111);
+  if (!verberg) {
+    d.label(fmt(m.min) + ' °C koudste plek', 105, 77, 16);
+    d.badge('Dauwpunt ' + fmt(m.dew) + ' °C', 113, 111);
+  }
   m.t.forEach((t, n) => d.rect(left + n % m.nx * dx, top + Math.floor(n / m.nx) * dy,
     dx + 0.3, dy + 0.3, tint(warmer === lower ? 0.5 : (t - lower) / (warmer - lower)), ink, 0));
   d.rect(left, top, w, h, null);

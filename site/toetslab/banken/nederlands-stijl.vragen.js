@@ -1,6 +1,6 @@
 /* Vragenbank: Nederlands, woorden en stijl (leerjaar 2)
-   Eigen vragen bij de labs Woordvorming, Beeldspraak, Stijlfiguren en Stijlfouten in nederlands/spelling/.
-   Eén leerdoel per lab (ook Stijlfiguren in gedichten in nederlands/stijlfiguren-in-gedichten/), zodat Zo leer je dit per leerdoel naar het juiste lab kan linken.
+   Eigen vragen bij de labs Schooltaalwoorden (leerjaar 1), Woordvorming, Beeldspraak, Stijlfiguren en Stijlfouten in nederlands/spelling/.
+   Eén leerdoel per lab (ook Stijlfiguren in gedichten in nederlands/stijlfiguren-in-gedichten/). Schooltaalwoorden (leerjaar 1) staat in nederlands-woordenschat. zodat Zo leer je dit per leerdoel naar het juiste lab kan linken.
    Begrippen volgen de uitleg in die labs (vergelijking met of zonder als; metafoor = alleen het beeld).
    Velden: zie banken/LEESMIJ.txt. Geen tekst uit een methode. */
 (function(){
@@ -9,7 +9,7 @@ const W=(id,rtti,ld,q,a,uitleg)=>({id,rtti,ld,type:'woord',q,a:Array.isArray(a)?
 
 TOETSLAB.add({
  id:'nederlands-stijl', vak:'nederlands', titel:'Nederlands: woorden en stijl (leerjaar 2)', jaren:[2], niveaus:['vmbo-gt','havo'],
- omschrijving:'Woordvorming (samenstelling en afleiding), beeldspraak, stijlfiguren, stijlfouten, stijlfiguren in gedichten en nieuwe taal.',
+ omschrijving:'Schooltaalwoorden, woordvorming (samenstelling en afleiding), beeldspraak, stijlfiguren, stijlfouten, stijlfiguren in gedichten en nieuwe taal.',
  foutsoorten:{
   letterlijk:{t:'Je neemt beeldspraak letterlijk',tip:'Vraag je af wat het beeld en het echte ding gemeen hebben.'},
   object:{t:'Je haalt vergelijking en metafoor door elkaar',tip:'Staat het echte ding (het object) er ook bij? Dan is het een vergelijking, ook zonder als.'},

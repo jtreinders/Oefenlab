@@ -9,6 +9,7 @@ import {scenesVoor} from './beeld/scenes.js';
 import {tekenRegio,tekenJaar,zetJaarstand,zetLagen,aanwezigeLagen} from './beeld/regiobeeld.js';
 import {simuleerJaar,MAANDNAMEN} from './kern/sneeuw.js';
 import {NORMALEN} from './klimaatnormalen.js';
+import { klimaatdiagramHTML, koppelKlimaatdiagram } from './klimaatdiagram.js';
 import {PROCESNAMEN,STATUSTEKST,SEIZOENNAAM,GRENS} from './didactiek/regio.js';
 import {koppelMoleculen} from './moleculair.js';
 const $=s=>document.querySelector(s);
@@ -117,6 +118,7 @@ function route(){
  selecteer(id);
  regio.innerHTML=regioHTML(p);
  koppelRegio(p);
+ koppelKlimaatdiagram(p);
  regio.focus();
 }
 // ---------- regionaal landschap (A4b.3) ----------
@@ -146,6 +148,7 @@ function regioHTML(p){
  ${!waterproef&&WATERPROFIELEN[p.id]?`<p class="atlas-onderzoeklink"><a href="?onderzoek=regio#regio=${p.id}">Onderzoek dit landschap: verander zelf de variabelen →</a> <span>${soort('Berekend onderwijsmodel')} Regen, verdamping, bodemwater en afvoer over 30 dagen.</span></p>`:''}
  ${waterproef?`<p><a href="wereld.html#regio=${p.id}">← Alleen het getekende landschap, zonder model</a></p>`:''}
  ${jaarModus(p.id)&&!waterproef?jaarHTML(p):''}
+ ${klimaatdiagramHTML}
  <details class="atlas-regiolagen"><summary>Lagen in het landschap</summary><div id="regio-lagen"></div></details>
  <div class="atlas-grens"><strong>${waterproef?'Het landschap is schematisch. De afzonderlijke waterbalans rekent met onderwijskeuzes; wolken en stroomroutes zijn getekend.':GRENS}</strong></div>
  <h3>Begroeiing</h3><p id="regio-begroeiing"></p>

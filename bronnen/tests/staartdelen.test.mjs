@@ -60,3 +60,9 @@ test('het beeld verklapt de uitkomst niet vóór de stap', () => {
  const svg=B.tekenSvg(sd,{stap:9,fase:0});
  assert.match(svg,/role="img"/);assert.ok(!svg.includes('undefined')&&!svg.includes('NaN'));
 });
+
+test('leesGetal: punt als komma, of als duizendtalpunt als dat het verwachte getal geeft', () => {
+ assert.equal(K.leesGetal('0.875'),'0,875');assert.equal(K.leesGetal('2.125','2,125'),'2,125');
+ assert.equal(K.leesGetal('1.234','1234'),'1234');assert.equal(K.leesGetal('1.234.567','1234567'),'1234567');
+ assert.equal(K.leesGetal('1.234,5'),'1234,5');assert.equal(K.leesGetal('1.234'),'1,234');
+});

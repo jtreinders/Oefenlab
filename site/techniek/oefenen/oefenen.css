@@ -1,0 +1,43 @@
+/* Oefenen op het model: alleen wat lab.css nog niet heeft. */
+.oef-card {display:grid;gap:12px}
+.oef-card .prompt .ask {font-weight:400;color:var(--ink)}
+.oef-card .prompt .oef-groot {font-size:clamp(1.3rem,3.6vw,1.9rem);overflow-wrap:anywhere}
+.oef-card .step {margin:0}
+.oef-card .step .actions {margin-top:8px}
+.oef-keuzes {display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
+.oef-keuzes .choice {min-height:44px}
+.oef-hulp {display:grid;gap:4px;font-weight:700;max-width:320px}
+.oef-hulp select {min-height:44px;padding:4px 10px;border-radius:7px;border:1px solid #879cab;background:var(--card)}
+.oef-form .inrow {display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.oef-form .inrow input {flex:1 1 140px;min-width:0;min-height:44px}
+.oef-label {font-weight:700}
+.oef-eenheid {font-weight:700}
+.oef-invullen {margin:0 0 8px}
+.oef-meter {margin:8px 0 0}
+.oef-meter b {color:var(--vak);font-variant-numeric:tabular-nums}
+/* Genummerde punten in de tekening (Wijs aan) */
+.machine-visual svg .oef-punt {cursor:pointer}
+.machine-visual svg .oef-punt circle {fill:#fff;stroke:var(--vak,#475569);stroke-width:3}
+.machine-visual svg .oef-punt text {font:700 16px var(--font-body);fill:var(--vak,#475569);stroke:none;pointer-events:none}
+.machine-visual svg .oef-punt:hover circle,.machine-visual svg .oef-punt:focus-visible circle {fill:var(--vak-soft,#e8eef4);stroke-width:4}
+.machine-visual svg .oef-punt:focus {outline:none}
+.machine-visual svg .oef-punt:focus-visible circle {stroke:#111;stroke-width:4}
+.machine-visual svg .oef-punt-fout circle {stroke:#b3261e;stroke-dasharray:4 3}
+.machine-visual svg .oef-punt-fout text {fill:#b3261e}
+/* Afgedekte meetwaarde */
+.machine-measure dl>div.oef-dek {background:repeating-linear-gradient(135deg,#eef2f6 0 8px,#e2e8f0 8px 16px)}
+.machine-measure dl>div.oef-markeer {outline:3px solid var(--vak,#475569);outline-offset:1px;background:var(--vak-soft,#e8eef4)}
+@media (max-width:480px) {
+  .machine-visual svg .oef-punt circle {r:19px}
+  .machine-visual svg .oef-punt text {font-size:20px}
+}
+/* Telefoon: het beeld blijft boven de vraag in beeld (zoals in Vrij proberen). */
+@media (max-width:880px) {
+  .machine-work:has(.oef-card) + .viewer-card {display:contents}
+  .machine-work:has(.oef-card) + .viewer-card .machine-heading {order:-6;padding:10px 12px 0}
+  .machine-work:has(.oef-card) + .viewer-card .machine-heading p {display:none}
+  .machine-work:has(.oef-card) + .viewer-card .machine-visual {position:sticky;top:0;order:-5;z-index:2;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+  .machine-work:has(.oef-card) + .viewer-card .machine-visual svg {max-height:32vh}
+  .machine-work:has(.oef-card) + .viewer-card .machine-legend {display:none}
+  .machine-work:has(.oef-card) + .viewer-card .machine-measure {background:#fff;border:1px solid var(--line);border-radius:8px}
+}

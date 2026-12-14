@@ -84,6 +84,7 @@ window.VAKKEN = [
     { id: "landbouw", naam: "Landbouw", icoon: "plant" },
     { id: "weer",     naam: "Weer en klimaat", icoon: "druppel" },
     { id: "bevolking", naam: "Bevolking", icoon: "grafiek" },
+    { id: "landschappen", naam: "Landschappen", icoon: "plant" },
     { id: "platentektoniek", naam: "Platentektoniek", icoon: "wereldbol" },
     { id: "waterbeheer", naam: "Waterbeheer", icoon: "druppel" }
   ]},
@@ -98,8 +99,7 @@ window.VAKKEN = [
     { id: "mobiliteit", naam: "Voertuigen en mobiliteit", icoon: "pijl" },
     { id: "bouwtechniek", naam: "Bouwen en hijsen", icoon: "hoek" },
     { id: "installaties", naam: "Energie en installaties", icoon: "druppel" },
-    { id: "automatisering", naam: "Regeltechniek en automatisering", icoon: "rekenmachine" },
-    { id: "mechatronica", naam: "Mechatronica", icoon: "rekenmachine" },
+    { id: "automatisering", naam: "Automatiseren en regelen", icoon: "rekenmachine" },
     { id: "verbinden", naam: "Lassen en verbinden", icoon: "ster" },
     { id: "productietechniek", naam: "Productietechniek", icoon: "rekenmachine" },
     { id: "procesindustrie", naam: "Procesindustrie", icoon: "kolf" }
@@ -245,17 +245,17 @@ window.ONDERDELEN = [
     vak: "biologie", onderwerp: "cellen",
     titel: "Fotosynthese", soort: "Lab",
     schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
-    tekst: "Verander licht, CO₂ en temperatuur en ontdek welke factor fotosynthese beperkt.",
-    zoektekst: "Onderzoek chloroplasten, bruto en netto fotosynthese en beperkende factoren. Vergelijk responscurves voor licht, CO₂ en bladtemperatuur.",
+    tekst: "Hoe maakt een plant voedsel? Doe de belletjesproef met waterpest en bekijk huidmondjes.",
+    zoektekst: "Fotosynthese in woorden: koolstofdioxide + water → glucose + zuurstof, met licht en bladgroen. Huidmondjes, de belletjesproef met waterpest en het verschil met verbranding (dissimilatie). Verdieping voor havo/vwo: bruto en netto fotosynthese, beperkende factoren en responscurves.",
     plaatje: "img/fotosyntheselab.jpg",
     bestand: "biologie/fotosynthese/fotosyntheselab.html"
   },
   {
     vak: "techniek", onderwerp: "installaties",
-    titel: "Verwarming en warm water", soort: "Lab",
+    titel: "Installaties in huis", soort: "Lab",
     schooltype: "vmbo", bouw: "geen", mbo: true, hogeronderwijs: true, kwaliteitsstatus: "ontwikkeling",
-    tekst: "Kijk in een cv-ketel, warmtewisselaar, warmtenet, zonneboiler en airco.",
-    zoektekst: "Volg water en koudemiddel in vijf installaties voor gebouwen. Meet temperaturen en vermogens, lees grafieken en onderzoek storingen. Voor vmbo, mbo en hbo.",
+    tekst: "Cv-ketel, warm water, ventilatie, riool en isolatie. Meet, voorspel en zoek storingen.",
+    zoektekst: "Volg water, lucht en warmte door een woning. Verwarming en warm water: cv-ketel, HR-ketel, warmtewisselaar, warmtenet, zonneboiler en airco. Ventilatie, riool en isolatie: balansventilatie met warmteterugwinning (WTW), riolering, sifon, waterslot, gebouwisolatie, U-waarde, koudebrug en condensatie. Meet temperaturen en vermogens, oefen op het model en zoek storingen. Voor vmbo, mbo en hbo.",
     plaatje: "img/installatietechnieklab.jpg",
     bestand: "techniek/installatietechnieklab/"
   },
@@ -287,7 +287,7 @@ window.ONDERDELEN = [
     bestand: "techniek/duurzame-energielab/"
   },
   {
-    vak: "techniek", onderwerp: "mechatronica",
+    vak: "techniek", onderwerp: "automatisering",
     titel: "Gelijkrichten, PWM en omvormers", soort: "Lab",
     schooltype: "beide", bouw: "geen", mbo: true, hogeronderwijs: true, kwaliteitsstatus: "ontwikkeling",
     tekst: "Schakel met diodes, PWM en converters. Volg stroompaden en meet met een oscilloscoop.",
@@ -321,15 +321,6 @@ window.ONDERDELEN = [
     zoektekst: "Onderzoek elektrische aandrijving, serie-parallel accupakketten, batterijmanagement, regeneratief remmen, actieradius en hybride topologieën. Voor vmbo, mbo en verdieping op hbo-niveau.",
     plaatje: "img/elektrische-voertuigenlab.jpg",
     bestand: "techniek/elektrische-voertuigenlab/"
-  },
-  {
-    vak: "techniek", onderwerp: "installaties",
-    titel: "Ventilatie, riool en isolatie", soort: "Lab",
-    schooltype: "vmbo", bouw: "geen", mbo: true, hogeronderwijs: true, kwaliteitsstatus: "ontwikkeling",
-    tekst: "Volg lucht, water en warmte door een woning. Meet CO₂, afvoer en warmteverlies.",
-    zoektekst: "Ventilatie, balansventilatie met warmteterugwinning (WTW), riolering, sifon, waterslot, gebouwisolatie, U-waarde, koudebrug en condensatie. Vergelijk energie en binnenklimaat. Voor vmbo, mbo en hbo.",
-    plaatje: "img/gebouwinstallatielab.jpg",
-    bestand: "techniek/gebouwinstallatielab/"
   },
   {
     vak: "techniek", onderwerp: "mobiliteit",
@@ -380,17 +371,62 @@ window.ONDERDELEN = [
     vak: "lichamelijke-opvoeding", onderwerp: "lichamelijke-opvoeding",
     titel: "Sportbewegingen", soort: "Lab",
     schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
-    tekst: "Vertraag sportbewegingen en meet gewrichtshoeken, krachten en bewegingstrajecten.",
-    zoektekst: "Hardlopen, pasfrequentie, springen, afzet, grondreactie, werpen, squat, deadlift, uitvalpas, balans, afstand-tijdgrafiek en snelheid-tijdgrafiek.",
+    tekst: "Vergelijk goede en minder goede techniek en zie welke spieren en gewrichten werken.",
+    zoektekst: "Sporttechniek vergelijken bij hardlopen, werpen, springen en landen, squat, deadlift, uitvalpas en balans. Pasfrequentie, voetlanding, kinetische keten, spieren, gewrichten, kruisband, mannen en vrouwen, afstand-tijdgrafiek en snelheid-tijdgrafiek.",
     plaatje: "img/bewegingsanalyselab.jpg",
     bestand: "natuurkunde/bewegingsanalyselab/index.html"
+  },
+  {
+    vak: "lichamelijke-opvoeding", onderwerp: "lichamelijke-opvoeding",
+    titel: "Voetbal", soort: "Lab",
+    schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Leer voetbal vanaf het begin: het veld, de spelregels, buitenspel en samenspelen.",
+    zoektekst: "LO, voetbal, spelregels, KNVB 2026/27, scheidsrechter, fluit jij, veld, zijlijn, doellijn, strafschopgebied, doelgebied, keeper, aftrap, doelpunt, bal uit, ingooi, doelschop, hoekschop, overtreding, directe en indirecte vrije trap, strafschop, hands, terugspeelbal, acht seconden, voordeel, gele kaart, rode kaart, buitenspel, buitenspelpositie, voorlaatste tegenstander, aanspeelbaar, passlijn, breed en diep, driehoek, omschakelen, verdedigen.",
+    plaatje: "img/voetbal.jpg",
+    bestand: "lo/voetbal/index.html"
+  },
+  {
+    vak: "lichamelijke-opvoeding", onderwerp: "lichamelijke-opvoeding",
+    titel: "Volleybal", soort: "Lab",
+    schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Leer volleybal vanaf het begin: punten tellen, opslag en rotatie, de regels aan het net.",
+    zoektekst: "LO, volleybal, spelregels, Nevobo, FIVB 2025-2028, scheidsrechter, fluit jij, veld, net, antenne, aanvalslijn, posities, rally point, set, opslag, doordraaien, rotatie, opstellingsfout, drie keer spelen, dubbel raken, vangen, in of uit, middenlijn, blok, achterspeler, smash, pass, set-up, spelverdeler.",
+    plaatje: "img/volleybal.jpg",
+    bestand: "lo/volleybal/index.html"
+  },
+  {
+    vak: "lichamelijke-opvoeding", onderwerp: "lichamelijke-opvoeding",
+    titel: "Basketbal", soort: "Lab",
+    schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Leer basketbal vanaf het begin: punten, dribbelen en lopen, de tijdregels en fouten.",
+    zoektekst: "LO, basketbal, spelregels, FIBA 2026, NBB, scheidsrechter, fluit jij, bucket, driepuntslijn, vrije worp, sprongbal, dribbelen, lopen, passen, pivot, standbeen, dubbel dribbelen, uit, de lijn is uit, inbrengen, 3 seconden, 8 seconden, 24 seconden, terugspelen, persoonlijke fout, teamfouten, verstorende fout, flagrante fout, spacing, pass en snijd, mandekking, helpen.",
+    plaatje: "img/basketbal.jpg",
+    bestand: "lo/basketbal/index.html"
+  },
+  {
+    vak: "lichamelijke-opvoeding", onderwerp: "lichamelijke-opvoeding",
+    titel: "Handbal", soort: "Lab",
+    schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Leer handbal vanaf het begin: drie passen, het doelgebied, vrije worpen en straffen.",
+    zoektekst: "LO, handbal, spelregels, NHV 2025, IHF, scheidsrechter, fluit jij, doelgebied, cirkel, 6 meter, vrijeworplijn, 9 meter, 7-meterworp, beginworp, inworp, uitworp, inworp in de hoek, drie passen, drie seconden, dubbel dribbelen, voet, keeper, vrije worp, 3 meter, passief spel, gele kaart, 2 minuten, rode kaart, hoekspeler, opbouwer, cirkelspeler.",
+    plaatje: "img/handbal.jpg",
+    bestand: "lo/handbal/index.html"
+  },
+  {
+    vak: "lichamelijke-opvoeding", onderwerp: "lichamelijke-opvoeding",
+    titel: "Hockey", soort: "Lab",
+    schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Leer hockey vanaf het begin: wanneer een doelpunt telt, stick en bal, corners en strafbal.",
+    zoektekst: "LO, hockey, spelregels, FIH 2026, KNHB, scheidsrechter, fluit jij, cirkel, slagcirkel, 23-meterlijn, strafbalstip, geen buitenspel, uitslaan, platte kant, bolle kant, backhand, voetfout, afhouden, obstructie, hakken, gevaarlijk spel, inslaan, vrije slag, self-pass, 5 meter, lange corner, strafcorner, korte corner, strafbal, groene kaart, gele kaart, rode kaart.",
+    plaatje: "img/hockey.jpg",
+    bestand: "lo/hockey/index.html"
   },
   {
     vak: "lichamelijke-opvoeding", onderwerp: "lichamelijke-opvoeding",
     titel: "Tactiek bij teamsporten", soort: "Lab",
     schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
     tekst: "Waarom 4-4-2, 4-3-3 of 3-5-2? Zie waar overtal ontstaat en oefen tactiek op het speelbord.",
-    zoektekst: "LO, teamsport, tactiek, opstelling, formatie, 4-4-2, 4-3-3, 3-5-2, overtal, ondertal, teamfuncties aanvallen verdedigen omschakelen, rondo, positiespel, voetbal, basketbal zone en mandekking, volleybal 5-1 en 4-2, hockey, handbal 6-0 5-1 3-2-1, vrijlopen, druk zetten, screens, rotatie.",
+    zoektekst: "LO, teamsport, tactiek, opstelling, formatie, 4-4-2, 4-3-3, 3-5-2, overtal, ondertal, teamfuncties aanvallen verdedigen omschakelen, rondo, positiespel, voetbal, basketbal 5-out pass en snijd backdoor, mandekking, 2-3 zone, helpverdediging, volleybal 5-1 6-2 4-2, rotatie, opstellingsfout, verdedigingszones, hockey K-1-3-3-3 K-3-4-3, druk zetten naar de forehand, point, uitverdedigen, game line, handbal 6-0 5-1 3-2-1, vrijlopen, screens.",
     plaatje: "img/tactieklab.jpg",
     bestand: "natuurkunde/tactieklab/index.html"
   },
@@ -398,8 +434,8 @@ window.ONDERDELEN = [
     vak: "lichamelijke-opvoeding", onderwerp: "lichamelijke-opvoeding",
     titel: "Trainen en conditie", soort: "Lab",
     schooltype: "beide", bouw: "beide", mbo: true, kwaliteitsstatus: "ontwikkeling",
-    tekst: "Onderzoek energie, hartslag, trainingsbelasting en herstel met fictieve sporters.",
-    zoektekst: "LO, sportopleiding, mbo, ATP-CP, anaerobe glycolyse, aerobe energie, hartslagreserve, interval, vermoeidheid, adaptatie en supercompensatie.",
+    tekst: "Leer hoe trainen werkt en maak je eigen trainingsschema met feedback per principe.",
+    zoektekst: "LO, BSM, biologie, trainingsschema, schemabouwer, trainingsprincipes, overload, progressie, specificiteit, herstel, supercompensatie, FITT, RPE, hartslagzones, Karvonen, hartslagreserve, beweegrichtlijn, ATP-CP, anaerobe glycolyse en aerobe energie.",
     plaatje: "img/trainingslab.jpg",
     bestand: "biologie/trainingslab/index.html"
   },
@@ -490,6 +526,22 @@ window.ONDERDELEN = [
     tekst: "Daardoor of want, maar of dus? Herken tekstverbanden aan signaalwoorden.", zoektekst: "Daardoor of want, maar of dus? Herken tekstverbanden aan signaalwoorden en zoek de hoofd- en bijzaken in een tekst.",
     plaatje: "img/tekstverbanden.jpg",
     bestand: "nederlands/tekstverbanden/index.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "lezen",
+    titel: "Verhalen lezen", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Fictie of non-fictie, welk genre, wie vertelt? Oefen met korte verhaalfragmenten.", zoektekst: "Fictie of non-fictie, genre, ik-verteller of hij/zij-verteller, hoofdpersoon en bijfiguur, setting, sfeer, flashback, flashforward, cliffhanger, vooruitwijzing, verhaallijnen en dystopie. Oefen met korte verhaalfragmenten.",
+    plaatje: "img/verhalen-lezen.jpg",
+    bestand: "nederlands/verhalen-lezen/index.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "lezen",
+    titel: "Bronnen en reclame", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Betrouwbare bron? Welke reclametruc? Feit of reclameclaim? Leerjaar 1 en 2.", zoektekst: "Mediawijsheid: beoordeel of een bron betrouwbaar is (schrijver, deskundig, actueel, belang, controleren), herken reclametrucs als schaarste, een bekend gezicht of een witte jas, en onderscheid feit, reclameclaim, gesponsorde content en advertorial. Leerjaar 1 en 2.",
+    plaatje: "img/nederlands-bronnen-en-reclame.jpg",
+    bestand: "nederlands/spelling/bronnen-en-reclame.html"
   },
 
   {
@@ -893,6 +945,22 @@ window.ONDERDELEN = [
   },
 
   {
+    vak: "nederlands", onderwerp: "formuleren",
+    titel: "Zakelijke e-mail", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Geachte of hoi? u of jij? Schrijf een nette e-mail aan een bedrijf of docent.", zoektekst: "Geachte of hoi? u of jij? Oefen de zakelijke e-mail: aanhef, groet, onderwerpregel, opbouw en formeel schrijven. Leerjaar 1.",
+    plaatje: "img/nederlands-zakelijke-email.jpg",
+    bestand: "nederlands/spelling/zakelijke-email.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "stijl",
+    titel: "Schooltaalwoorden", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Verklaar, vergelijk of noem? Leer wat een toetsvraag van je vraagt en wat oorzaak en gevolg zijn.", zoektekst: "Schooltaalwoorden voor alle vakken: opdrachtwoorden (noem, beschrijf, verklaar, vergelijk, leg uit, vat samen, onderbouw, bereken) en begrippen (oorzaak, gevolg, kenmerk, hypothese, conclusie, criterium). Leerjaar 1.",
+    plaatje: "img/nederlands-schooltaalwoorden.jpg",
+    bestand: "nederlands/spelling/schooltaalwoorden.html"
+  },
+
+  {
     vak: "nederlands", onderwerp: "stijl",
     titel: "Woordvorming", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
     tekst: "Zonnebril of schoonheid: samenstelling of afleiding? Oefen met voor- en achtervoegsels.", zoektekst: "Zonnebril of schoonheid: samenstelling of afleiding? Oefen morfemen, voor- en achtervoegsels. Leerjaar 2.",
@@ -1222,42 +1290,42 @@ window.ONDERDELEN = [
 
   {
     vak: "rekenen", onderwerp: "klassiek",
-    titel: "Staartdelen", soort: "Lab", schooltype: "beide", bouw: "beide",
+    titel: "Staartdelen", soort: "Lab", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
     tekst: "De staartdeling stap voor stap op ruitjespapier, met de hapmethode van nu ernaast.", zoektekst: "Delen zoals veel ouders het leerden: de staartdeling, stap voor stap op ruitjespapier. Met de hapmethode van nu ernaast. Elke afgemaakte som telt mee voor munten in je Rekenhuis.",
     plaatje: "img/rekenen-staartdelen.jpg", bestand: "rekenen/staartdelen.html"
   },
 
   {
     vak: "rekenen", onderwerp: "klassiek",
-    titel: "Priemgetallen en ontbinden", soort: "Lab", schooltype: "beide", bouw: "beide",
+    titel: "Priemgetallen en ontbinden", soort: "Lab", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
     tekst: "Zeef van Eratosthenes, factorboom, ggd en kgv en het algoritme van Euclides.", zoektekst: "Deelbaarheidskenmerken, de zeef van Eratosthenes, factorboom en ladder, ggd en kgv via priemfactoren en het algoritme van Euclides. Met de rijtjesmethode van nu ernaast.",
     plaatje: "img/rekenen-priemgetallen.jpg", bestand: "rekenen/priemgetallen.html"
   },
 
   {
     vak: "rekenen", onderwerp: "klassiek",
-    titel: "Cijferen", soort: "Lab", schooltype: "beide", bouw: "beide",
+    titel: "Cijferen", soort: "Lab", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
     tekst: "Tel op, trek af en vermenigvuldig op ruitjespapier. Onderzoek onthouden en lenen.", zoektekst: "Tel op, trek af en vermenigvuldig op ruitjespapier. Onderzoek onthouden, lenen over nullen en de plaats van elk deelproduct.",
     plaatje: "img/rekenen-klassiek-cijferen.jpg", bestand: "rekenen/klassiek-cijferen.html"
   },
 
   {
     vak: "rekenen", onderwerp: "klassiek",
-    titel: "Negenproef en elfproef", soort: "Lab", schooltype: "beide", bouw: "beide",
+    titel: "Negenproef en elfproef", soort: "Lab", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
     tekst: "Test een berekening met de negenproef en de elfproef. Welke fouten vinden ze niet?", zoektekst: "Test een eigen berekening met de negenproef en de elfproef. Zoek uit welke fouten de proeven vinden en wanneer ze allebei een fout missen.",
     plaatje: "img/rekenen-getalproeven.jpg", bestand: "rekenen/getalproeven.html"
   },
 
   {
     vak: "rekenen", onderwerp: "klassiek",
-    titel: "Klassiek rekenen met breuken", soort: "Lab", schooltype: "beide", bouw: "beide",
+    titel: "Klassiek rekenen met breuken", soort: "Lab", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
     tekst: "Maak breuken gelijknamig, reken met het omgekeerde en probeer de regel van drieën.", zoektekst: "Maak breuken gelijknamig, reken met het omgekeerde en onderzoek kruisproducten. Probeer ook de regel van drieën bij een vaste stukprijs.",
     plaatje: "img/rekenen-klassieke-breuken.jpg", bestand: "rekenen/klassieke-breuken.html"
   },
 
   {
     vak: "rekenen", onderwerp: "klassiek",
-    titel: "Worteltrekken op papier", soort: "Lab", schooltype: "beide", bouw: "beide",
+    titel: "Worteltrekken op papier", soort: "Lab", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
     tekst: "Trek een wortel op ruitjespapier, cijfer voor cijfer, en controleer door te kwadrateren.", zoektekst: "Trek een wortel op ruitjespapier. Haal cijferparen bij, bepaal de wortel cijfer voor cijfer en controleer door terug te kwadrateren.",
     plaatje: "img/rekenen-worteltrekken.jpg", bestand: "rekenen/worteltrekken.html"
   },
@@ -1799,7 +1867,7 @@ window.ONDERDELEN = [
     titel: "Analysetechnieken",
     schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
     soort: "Lab",
-    tekst: "Welke stof is het, en hoeveel? Lees massaspectra en IR-spectra en gebruik een ijklijn.", zoektekst: "Welke stof is het, en hoeveel zit erin? Lees massaspectra en IR-spectra, gebruik een ijklijn en bereken een gehalte uit een titratie. Vergelijk UV/VIS, fluorescentie en NMR.",
+    tekst: "Welke stof is het, en hoeveel? Lees massa- en IR-spectra, gebruik een ijklijn, reken aan titraties.", zoektekst: "Welke stof is het, en hoeveel zit erin? Lees massaspectra (vwo) en IR-spectra (verdieping), gebruik een ijklijn en bereken een gehalte uit een titratie. Chromatografie zit hier nog niet in.",
     plaatje: "img/analyse.jpg",
     bestand: "scheikunde/analyse/"
   },
@@ -2147,7 +2215,7 @@ window.ONDERDELEN = [
     bestand: "techniek/productielab/"
   },
   {
-    vak: "techniek", onderwerp: "mechatronica",
+    vak: "techniek", onderwerp: "automatisering",
     titel: "Robotica",
     schooltype: "beide", mbo: true, hogeronderwijs: true, bouw: "geen", kwaliteitsstatus: "ontwikkeling",
     soort: "Lab",
@@ -2156,7 +2224,7 @@ window.ONDERDELEN = [
     bestand: "techniek/roboticalab/"
   },
   {
-    vak: "techniek", onderwerp: "mechatronica",
+    vak: "techniek", onderwerp: "automatisering",
     titel: "Regeltechniek",
     schooltype: "beide", mbo: true, hogeronderwijs: true, bouw: "geen", kwaliteitsstatus: "ontwikkeling",
     soort: "Lab",
@@ -2165,7 +2233,7 @@ window.ONDERDELEN = [
     bestand: "techniek/regeltechnieklab/"
   },
   {
-    vak: "techniek", onderwerp: "mechatronica",
+    vak: "techniek", onderwerp: "automatisering",
     titel: "Storingzoeken",
     schooltype: "beide", mbo: true, hogeronderwijs: true, bouw: "geen", kwaliteitsstatus: "ontwikkeling",
     soort: "Lab",
@@ -2363,7 +2431,7 @@ window.ONDERDELEN = [
     titel: "Weer en klimaat",
     schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
     soort: "Simulatie",
-    tekst: "Volg de lucht van zee over een berg. Waarom is het achter de berg droog?", zoektekst: "Volg de lucht van zee over een berg. Ontdek waar de regen valt en waarom het achter de berg droog is.",
+    tekst: "Volg de lucht van zee over een berg. Waarom is het achter de berg droog?", zoektekst: "Volg de lucht van zee over een berg. Ontdek waar de regen valt. Onderzoek de waterkringloop en vergelijk vijf regio’s in de klimaatatlas, met klimaatdiagrammen en Köppen-klimaten.",
     plaatje: "img/weerlab.jpg",
     bestand: "aardrijkskunde/weerlab/index.html"
   },
@@ -2372,7 +2440,7 @@ window.ONDERDELEN = [
     titel: "Bevolking",
     schooltype: "beide", bouw: "beide",
     soort: "Lab",
-    tekst: "Verander geboorte, sterfte en migratie en volg de bevolkingspiramide.", zoektekst: "Verander geboorte, sterfte en migratie. Volg leeftijdsgroepen in de bevolkingspiramide en vergelijk fictieve scenario’s.",
+    tekst: "Verander geboorte, sterfte en migratie en volg de bevolkingspiramide.", zoektekst: "Verander geboorte, sterfte en migratie. Volg leeftijdsgroepen in de bevolkingspiramide. Vergelijk fictieve scenario’s of bekijk gemeten CBS-bevolking op acht peildata tot en met 1 januari 2026.",
     plaatje: "img/bevolkingslab.jpg",
     bestand: "aardrijkskunde/bevolkingslab/index.html"
   },
@@ -2384,6 +2452,16 @@ window.ONDERDELEN = [
     tekst: "Bekijk cijfers over Nederland, de EU en de wereld. Vergelijk grafieken en bronnen.", zoektekst: "Bekijk cijfers over Nederland, de EU-27 en de wereld. Vergelijk grafieken, controleer bronnen en onderzoek hoe tellers werken.",
     plaatje: "img/wereldcijferslab.jpg",
     bestand: "aardrijkskunde/wereldcijferslab/index.html"
+  },
+  {
+    vak: "aardrijkskunde", onderwerp: "landschappen",
+    titel: "Aardrijkskunde onderzoeken",
+    schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Onderzoek rivieren, kust, gletsjers, bodem, bevolking, weer, klimaat en grondstoffen.",
+    zoektekst: "Verken demografische transitie, migratie en verstedelijking, weersystemen, klimaatverandering, rivieren, kustvorming, gletsjers en ijstijden, bodem en landbouw en grondstoffen en wereldhandel. Verander de omstandigheden en vergelijk de uitkomsten.",
+    plaatje: "img/aardrijkskunde-verdieping.jpg",
+    bestand: "aardrijkskunde/verdieping/index.html"
   },
   /* ================= Biologie ================= */
   {

@@ -1,20 +1,20 @@
 import { initial, models, STEP } from './model.js';
 import { modules, questions } from './lessen.js';
 import { mountDiagram, updateDiagram, moveDiagram, caption } from './beeld.js';
+import { maakOefenen } from '../oefenen/oefenen.js';
+import { oefenmodules, naarLab } from './oefenmodel.js';
+import { keuzeHtml } from './installaties.js';
 
 const $ = selector => document.querySelector(selector);
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const modes = ['oefenen', 'vrij', 'uitleg'];
 const colors = ['#a93919', '#17638e', '#216a4c'];
 const patterns = ['', '7 4', '2 4'];
-const storageKey = 'installatietechnieklab-voortgang';
 const number = (value, digits = 1) => value.toLocaleString('nl-NL', { maximumFractionDigits: digits });
 const formatted = (value, unit, digits) => `${number(value, digits)}${unit ? ` ${unit}` : ''}`;
 
-let progress = {};
-try { progress = JSON.parse(localStorage.getItem(storageKey)) || {}; } catch {}
 const states = Object.fromEntries(Object.entries(modules).map(([id, module]) => [id, {
-  free: makeRun(id, module.defaults), lesson: 0, lessonExample: 0, exercise: null, chart: 0, view: 'diagram',
+  free: makeRun(id, module.defaults), lesson: 0, lessonExample: 0, chart: 0, view: 'diagram',
 }]));
 
 let id, mode;
@@ -63,11 +63,7 @@ function go(nextId, nextMode) {
 
 function render() {
   const module = modules[id];
-  moduleNav.querySelectorAll('a').forEach(link => {
-    link.href = `#${link.dataset.id}/${mode}`;
-    if (link.dataset.id === id) link.setAttribute('aria-current', 'location');
-    else link.removeAttribute('aria-current');
-  });
+  moduleNav.innerHTML = keuzeHtml('installatietechnieklab', id, mode);
   tabs.forEach(tab => {
     const selected = tab.dataset.mode === mode;
     tab.setAttribute('aria-selected', selected);
@@ -120,6 +116,7 @@ function renderFree() {
     <article class="card">
       <h3>Meetwaarden</h3>
       <dl class="metingen">${module.meters.map(m => `<div><dt>${m.label}</dt><dd id="meter-${m.key}"></dd></div>`).join('')}</dl>
+      ${module.terms ? help(module.terms) : ''}
     </article>
     <article class="card">
       <h3>Virtuele storingsdiagnose</h3>
@@ -200,7 +197,7 @@ function renderLesson() {
       </div>
     </article>
     <article class="card"><h3>Alles op een rij</h3><p>${module.summary}</p>${help(module.help)}
-      <details><summary>Verdieping met een rekenvoorbeeld</summary><p>${module.extension}</p></details>
+      <h3>Rekenvoorbeeld</h3><p>${module.extension}</p>
     </article>`;
   $('#voorbeeld').value = current.lessonExample;
   $('#voorbeeld').addEventListener('change', event => {
@@ -254,153 +251,36 @@ function compareTable(module, p, state) {
     </table>`;
 }
 
-function startRound() {
-  const variant = 1 + Math.floor(Math.random() * 5);
-  const items = questions(modules[id], variant).map((question, index) => {
-    const options = question.wrong ? [...question.wrong] : [];
-    if (question.wrong) options.splice((variant + index) % (options.length + 1), 0, question.good);
-    return { question, options };
-  });
-  states[id].exercise = { items, index: 0, clean: 0, support: 2, streak: 0, tried: false, value: '' };
-  renderExercise();
-  updateViewer();
-  $('#vraag')?.focus();
-}
-
-function renderPath() {
-  const module = modules[id];
-  panel.innerHTML = `<article class="card">
-    <h2>Leerpad installatietechniek</h2>
-    <p>Kies hierboven een installatie. Per module krijg je zes vragen. Bij vijf foutloze antwoorden beheers je deze ronde.</p>
-    <ol class="path">${Object.entries(modules).map(([key, m], index) =>
-      `<li class="${key === id ? 'next' : ''}"><span class="lvnum">${progress[key]?.best >= 5 ? '✓' : index + 1}</span>
-      <span class="lvtxt"><strong>${m.title}</strong><br>${progress[key] ? `Beste ronde: ${progress[key].best} van 6 foutloos` : 'Nog geen afgeronde ronde'}</span>
-      <button type="button" class="btn ${key === id ? '' : 'sec'}" data-round="${key}" aria-label="Start ${m.title}">Start</button></li>`).join('')}</ol>
-    ${help(module.goal)}
-  </article>`;
-  panel.querySelectorAll('[data-round]').forEach(button => button.addEventListener('click', () => {
-    go(button.dataset.round, 'oefenen');
-    startRound();
-  }));
-}
+// ---------- Oefenen op het model (gedeelde techniekmotor, zie ../oefenen/LEESMIJ.md) ----------
+const NIVEAUS = [['0', 'Basis (vmbo)'], ['1', 'Gevorderd (mbo)'], ['2', 'Verdieping (hbo)']];
+let niveau = 0;
+try { niveau = Math.min(2, Math.max(0, Number(localStorage.getItem('installatietechnieklab-niveau')) || 0)); } catch {}
+// Eén paneel en één motor: een lopende ronde blijft bewaard bij wisselen van tab of installatie.
+const oefenpaneel = document.createElement('div');
+oefenpaneel.id = 'oefenpaneel';
+const oefen = maakOefenen({ panel: oefenpaneel, lab: 'installatietechnieklab', niveau: () => niveau, vernieuw: () => updateViewer() });
 
 function renderExercise() {
-  const attempt = states[id].exercise;
-  if (!attempt) {
-    renderPath();
-    return;
-  }
-  if (attempt.done) {
-    panel.innerHTML = `<article class="card"><h2 id="vraag" tabindex="-1">Resultaat</h2><p aria-live="polite">
-      <strong>${attempt.clean} van 6 foutloos.</strong> ${attempt.clean >= 5 ? 'Deze ronde beheers je.' : 'Bekijk de uitleg en probeer deze ronde opnieuw.'}</p>
-      <div class="actions"><button type="button" class="btn" id="new-round">Opnieuw</button>
-      <button type="button" class="btn sec" id="stop">Naar het leerpad</button></div></article>`;
-    $('#new-round').addEventListener('click', startRound);
-    $('#stop').addEventListener('click', stopRound);
-    return;
-  }
-  const { question, options } = attempt.items[attempt.index];
-  const checked = Boolean(attempt.correct);
-  const helpLabel = ['●○○ Zelfstandig', '●●○ Minder hulp', '●●● Met hulp'][attempt.support];
-  const module = modules[id];
-  panel.innerHTML = `<article class="card step">
-    <div class="qhead"><span>Vraag ${attempt.index + 1} van 6</span><span id="hulpscore">${helpLabel}</span><span id="round-score" class="score" aria-live="polite">${attempt.clean} foutloos</span>
-      <button class="btn sec" type="button" id="stop">Stoppen</button></div>
-    <h2 id="vraag" tabindex="-1">${module.title}</h2>
-    <p class="prompt">${question.prompt}</p>
-    ${question.diagnosis ? compareTable(module, module.defaults, initial(id, module.defaults)) : ''}
-    <form id="answer">
-      <h3><span class="num">1</span> ${question.diagnosis ? 'Vergelijk de meetwaarden' : options.length ? 'Denk aan de werking' : 'Bepaal welke waarden je nodig hebt'}</h3>
-      <p id="hint" ${attempt.support === 2 || attempt.hint ? '' : 'hidden'}>${question.hint}</p>
-      <h3><span class="num">2</span> Geef je antwoord</h3>
-      ${options.length ? `<fieldset class="answer" ${checked ? 'disabled' : ''}><legend>Kies één antwoord</legend>
-        ${options.map((option, i) => `<label><input type="radio" name="keuze" value="${i}" ${attempt.value === String(i) ? 'checked' : ''}> ${option}</label>`).join('')}</fieldset>` :
-        `<label class="number-answer" for="getal">Vermogen (${question.unit})</label>
-        <input type="text" inputmode="decimal" autocomplete="off" id="getal" name="getal" ${checked ? 'disabled' : ''}>`}
-      <div class="actions">
-        <button class="btn" type="submit" ${checked ? 'disabled' : ''}>Controleer</button>
-        <button class="btn sec" id="show-hint" type="button" ${attempt.support === 2 || checked ? 'hidden' : ''}>Hint</button>
-        <button class="btn sec" id="next-question" type="button" ${checked ? '' : 'hidden'}>${attempt.index === 5 ? 'Bekijk je resultaat' : 'Volgende vraag →'}</button>
-      </div>
-    </form>
-    <div id="feedback" class="fb" role="status"></div>
-  </article>`;
-
-  if (!options.length) $('#getal').value = attempt.value;
-  showFeedback(attempt);
-  $('#stop').addEventListener('click', stopRound);
-  $('#show-hint').addEventListener('click', () => {
-    attempt.hint = true;
-    $('#hint').hidden = false;
+  panel.innerHTML = `<div class="oef-niveaukeuze card"><label for="oef-niveau">Niveau</label>
+      <select id="oef-niveau">${NIVEAUS.map(([v, t]) => `<option value="${v}" ${Number(v) === niveau ? 'selected' : ''}>${t}</option>`).join('')}</select>
+      ${help('Bij Basis oefen je met kijken, voorspellen en instellen. Bij Gevorderd en Verdieping reken je ook met de meetwaarden.')}</div>
+`;
+  panel.append(oefenpaneel);
+  $('#oef-niveau').addEventListener('change', event => {
+    niveau = Number(event.target.value);
+    try { localStorage.setItem('installatietechnieklab-niveau', String(niveau)); } catch {}
+    oefen.toon(oefenmodules[id]);
   });
-  $('#answer').addEventListener('input', event => { attempt.value = event.target.value; });
-  $('#answer').addEventListener('submit', event => {
-    event.preventDefault();
-    if (checked) return;
-    if (attempt.value.trim() === '') {
-      attempt.feedback = ['info', 'Geef eerst een antwoord.', 'Vul de tweede stap in.'];
-      showFeedback(attempt);
-      return;
-    }
-    const normalized = attempt.value.trim().replace(',', '.');
-    const correct = options.length ? options[Number(normalized)] === question.good
-      : /^-?(?:\d+(?:\.\d+)?|\.\d+)$/.test(normalized) && Math.abs(Number(normalized) - question.good) <= 0.051;
-    if (!correct) {
-      attempt.tried = true;
-      attempt.streak = 0;
-      attempt.support = Math.min(2, attempt.support + 1);
-      attempt.hint = true;
-      attempt.feedback = ['bad', 'Probeer het nog eens.', question.hint];
-      $('#hint').hidden = false;
-      showFeedback(attempt);
-      return;
-    }
-    attempt.correct = true;
-    if (!attempt.tried) {
-      attempt.clean++;
-      attempt.streak++;
-      if ((attempt.support === 2 && attempt.streak === 2) || (attempt.support === 1 && attempt.streak === 3)) {
-        attempt.support--;
-        attempt.streak = 0;
-      }
-    }
-    $('#round-score').textContent = `${attempt.clean} foutloos`;
-    attempt.feedback = ['good', 'Goed!', question.why];
-    $('#answer').querySelectorAll('input, button[type="submit"]').forEach(el => { el.disabled = true; });
-    $('#show-hint').hidden = true;
-    $('#next-question').hidden = false;
-    showFeedback(attempt);
-    updateViewer();
-    $('#next-question').focus();
-  });
-  $('#next-question').addEventListener('click', () => {
-    if (attempt.index === 5) {
-      attempt.done = true;
-      progress[id] = { best: Math.max(progress[id]?.best || 0, attempt.clean) };
-      try { localStorage.setItem(storageKey, JSON.stringify(progress)); } catch {}
-    } else {
-      attempt.index++;
-      Object.assign(attempt, { feedback: null, tried: false, correct: false, hint: false, value: '' });
-    }
-    renderExercise();
-    updateViewer();
-    $('#vraag').focus();
-  });
+  oefen.toon(oefenmodules[id]);
 }
 
-function showFeedback(attempt) {
-  const feedback = $('#feedback');
-  if (!attempt.feedback) return;
-  const [kind, title, explanation] = attempt.feedback;
-  feedback.className = `fb ${kind}`;
-  feedback.innerHTML = `<strong>${kind === 'info' ? '! ' : ''}${title}</strong> ${explanation}`;
-}
-
-function stopRound() {
-  states[id].exercise = null;
-  renderExercise();
-  updateViewer();
-  panel.querySelector(`[data-round="${id}"]`).focus();
+function oefenMeters(module, m, ov) {
+  const box = $('#oefenmeters');
+  box.innerHTML = `<h3>Meetwaarden</h3><dl class="metingen">${module.meters.map(({ label, unit, digits, key }) => {
+    const dek = ov?.dek.has(label);
+    const licht = ov?.markeer === label;
+    return `<div class="${dek ? 'oef-dek' : ''} ${licht ? 'oef-markeer' : ''}"><dt>${label}</dt><dd>${dek ? '<span aria-hidden="true">?</span><span class="oef-sr">afgedekt</span>' : formatted(m[key], unit, digits)}</dd></div>`;
+  }).join('')}</dl>`;
 }
 
 function seriesGraph(chart, samples) {
@@ -468,26 +348,24 @@ function updateViewer() {
   const module = modules[id];
   const page = states[id];
   const run = page.free;
-  const attempt = page.exercise;
-  const showExerciseModel = !attempt || attempt.done || attempt.correct;
-  const masked = mode === 'oefenen' && !showExerciseModel;
   const isFree = mode === 'vrij';
   const isLesson = mode === 'uitleg';
-  const isChart = page.view === 'chart' && !isLesson && mode !== 'oefenen';
+  const isExercise = mode === 'oefenen';
+  const ov = isExercise ? oefen.view() : null;
+  const isChart = page.view === 'chart' && isFree;
   const lesson = isLesson ? lessonConfig() : null;
-  const p = isFree ? run.p : lesson?.p || module.defaults;
+  const p = isFree ? run.p : ov ? naarLab(module, ov.params) : lesson?.p || module.defaults;
   const state = isFree ? run.state : initial(id, p);
-  const fault = isFree ? run.fault : mode === 'oefenen' && attempt?.correct && attempt.items[attempt.index].question.diagnosis ? module.fault.id : '';
+  const fault = isFree ? run.fault : ov?.params._storing ? module.fault.id : '';
   const m = models[id](p, state, 0, fault);
   $('#beeldtitel').textContent = lesson?.selected.title || module.title;
   $('#views').hidden = !isFree;
   $('#views').querySelectorAll('button').forEach(button => button.setAttribute('aria-pressed', button.dataset.view === page.view));
   viewer.classList.toggle('show-flow', isFree && !isChart);
-  $('#beeld').hidden = masked || isChart;
+  viewer.classList.toggle('oefent', isExercise);
+  $('#beeld').hidden = isChart;
   $('#grafiek').hidden = !isChart;
-  $('#oefenbeeld').hidden = !masked;
-  $('#oefenbeeld').textContent = 'De doorsnede verschijnt hier na je antwoord.';
-  $('#transport').hidden = masked;
+  $('#oefenmeters').hidden = !isExercise;
   $('#advance').hidden = !isFree;
   $('#reset').hidden = !isFree;
   $('#time').textContent = isFree ? `${run.time} s modeltijd` : '';
@@ -507,8 +385,9 @@ function updateViewer() {
     else run.history.push(point);
     if (run.history.length > 121) run.history.shift();
   }
+  if (isExercise) oefenMeters(module, m, ov);
   if (isChart) renderChart(module, m, run.history);
-  if (!masked && !isChart) {
+  if (!isChart) {
     const shape = `${id}/${p.kind || ''}`;
     if (shape !== previousArt) {
       pipes = mountDiagram(svg, id, p, module.title);
@@ -516,7 +395,12 @@ function updateViewer() {
     }
     updateDiagram(svg, pipes, id, p, m, lesson?.selected.part);
     moveDiagram(svg, pipes, elapsed, id, fault);
-    const description = caption(id, p, m);
+    // Wijs aan: labels weg, genummerde punten erbij.
+    svg.querySelectorAll('.oef-punt').forEach(node => node.remove());
+    svg.classList.toggle('oef-zonder-labels', Boolean(ov?.labelsUit || ov?.punten));
+    if (ov?.punten) oefen.decoreer(svg);
+    // Het bijschrift noemt meetwaarden; tijdens een vraag met afgedekte waarden blijft het leeg.
+    const description = ov?.dek.size || ov?.punten ? 'Beantwoord de vraag. Daarna zie je alle meetwaarden.' : caption(id, p, m);
     if ($('#bijschrift').textContent !== description) $('#bijschrift').textContent = description;
   }
 }
@@ -553,14 +437,14 @@ function frame(now) {
       updateViewer();
     }
     if (!$('#beeld').hidden) {
-      const fault = mode === 'vrij' ? states[id].free.fault : '';
+      const ov = mode === 'oefenen' ? oefen.view() : null;
+      const fault = mode === 'vrij' ? states[id].free.fault : ov?.params._storing ? modules[id].fault.id : '';
       moveDiagram(svg, pipes, elapsed, id, fault);
     }
   }
   requestAnimationFrame(frame);
 }
 
-moduleNav.innerHTML = Object.entries(modules).map(([key, module]) => `<a data-id="${key}" href="#${key}/vrij">${module.title}</a>`).join('');
 tabs.forEach((tab, index) => {
   tab.addEventListener('click', () => go(id, tab.dataset.mode));
   tab.addEventListener('keydown', event => {

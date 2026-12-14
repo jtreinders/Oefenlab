@@ -4,6 +4,7 @@ import * as beeld from './beeld.js';
 import {verbindingModule} from './verbinden.js';
 import {straalmodule} from './straalsnijden.js';
 import {vragen} from './vragen.js';
+import {oefenvragen} from './oefenvragen.js';
 
 const definitie = [
   {id:'spuitgieten',title:'Spuitgieten',summary:'Volg granulaat door de verwarmde cilinder tot een uitgeworpen product.',
@@ -87,5 +88,8 @@ const definitie = [
       ['Afwegen','Een andere prioriteit kan een andere eerste keuze geven. De waarden zijn fictieve onderwijswaarden. Praktijkkosten hangen ook af van uitval, nabewerking en machinebezetting.',0,null,{prioriteit:'Materiaalverlies'}]]}
 ];
 
-export const modules = definitie.map(item=>les(item,vragen[item.id]));
+export const modules=definitie.map(item=>les(item,vragen[item.id]));
+// Proeven uit sessie 22: straalsnijden en verbinden staan vóór FDM.
 modules.splice(modules.findIndex(module=>module.id==='fdm'),0,straalmodule,verbindingModule);
+// Oefenen op het model (zie ../oefenen/LEESMIJ.md).
+modules.forEach(module=>{module.oefenen=oefenvragen[module.id]??module.oefenen;});

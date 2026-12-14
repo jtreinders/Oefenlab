@@ -16,6 +16,8 @@
 .an-beeld{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:10px}
 .an-beeld[hidden]{display:none}
 .an-svg{width:100%;height:100%}
+/* Smal scherm: de knoppen lopen door op een tweede regel; minder ronde hoeken, zodat geen knop wordt afgesneden. */
+@media (max-width:520px){.an-modus{border-radius:12px}}
 .an-svg text{font-family:"Atkinson Hyperlegible",sans-serif}
 .an-raster{stroke:#e5e7eb;stroke-width:1}.an-ax{stroke:#1b1b1b;stroke-width:2}
 .an-as{font-size:15px;fill:#374151}.an-at{font-size:17px;font-weight:700;fill:#1b1b1b}
@@ -77,7 +79,7 @@
 <!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
 <details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
 <summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
-<p>Welke stof is het, en hoeveel zit erin? Lees massaspectra en IR-spectra, gebruik een ijklijn en bereken een gehalte uit een titratie. Vergelijk UV/VIS, fluorescentie en NMR.</p>
+<p>Welke stof is het, en hoeveel zit erin? Lees massaspectra (vwo) en IR-spectra (verdieping), gebruik een ijklijn en bereken een gehalte uit een titratie. Chromatografie zit hier nog niet in.</p>
 <p>Scheikunde · Stoffen en mengsels · havo/vwo</p>
 <p>Wat je hier leert:</p>
 <ul><li>Je kunt een massaspectrum van een molecuul gebruiken: molecuulpiek, fragmenten, isotopen.</li><li>Je kunt karakteristieke groepen herkennen in een IR-spectrum.</li><li>Je kunt een concentratie bepalen met een ijklijn.</li><li>Je kunt een gehalte berekenen uit een titratie.</li></ul>

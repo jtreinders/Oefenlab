@@ -16,8 +16,8 @@ function rij(namen, y, o = {}) {
   namen.forEach((n, i) => { if (i) items.push({teken: o.resonantie ? '↔' : '+'}); items.push({d: M.DEELTJES[n]}); });
   let x = 0;
   for (const it of items) {
-    if (it.teken) { it.x = x + 22; x += 44; continue; }
-    const xs = it.d.atomen.flatMap(a => [a.x - straal(a.l) - (a.lp?.some(h => Math.cos(rad(h)) < -0.5) ? 12 : 0), a.x + straal(a.l) + (a.lp?.some(h => Math.cos(rad(h)) > 0.5) || a.rad != null ? 17 : 0)]);
+    if (it.teken) { const g = o.ruim ? 76 : 44; it.x = x + g / 2; x += g; continue; }
+    const xs = it.d.atomen.flatMap(a => [a.x - straal(a.l) - (a.rad != null && Math.cos(rad(a.rad)) < -0.5 ? 17 : a.lp?.some(h => Math.cos(rad(h)) < -0.5) ? 12 : 0), a.x + straal(a.l) + (a.lp?.some(h => Math.cos(rad(h)) > 0.5) || (a.rad != null && Math.cos(rad(a.rad)) >= -0.5) ? 17 : 0)]);
     const min = Math.min(...xs), max = Math.max(...xs);
     it.dx = x - min; x += max - min; it.w = max - min;
   }
@@ -55,6 +55,7 @@ export function pijlpad(R, p) {
   let s, e;
   const [vs, vd, v1, v2] = p.van;
   if (vs === 'bind') { const a = pos(R, vd, v1), b = pos(R, vd, v2); s = {x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 - (p.laag ? -6 : 6)}; }
+  else if (vs === 'rad') { const a = pos(R, vd, v1), r = straal(a.a.l) + 6, h = rad(a.a.rad); s = {x: a.x + Math.cos(h) * r, y: a.y - Math.sin(h) * r - 6}; } /* vanaf het losse elektron */
   else if (vs === 'lp') { const a = pos(R, vd, v1); s = {x: a.x + Math.cos(rad(v2)) * (LP + 4), y: a.y - Math.sin(rad(v2)) * (LP + 4)}; }
   else { const a = pos(R, vd, v1); s = {x: a.x, y: a.y - 10}; }
   const [ns, nd, n1, nd2, n2] = p.naar;
@@ -76,7 +77,9 @@ const DEFS = `<defs><marker id="rm-kop" viewBox="0 0 10 10" refX="8" refY="5" ma
 
 /* Eén stap: voor (met pijlen) boven, na onder. o.zonderPijlen, o.zonderNa */
 export function stap(st, o = {}) {
-  const V = rij(st.voor, 120), N = rij(st.na, 335, {resonantie: st.resonantie});
+  /* vishaakpijlen tussen twee deeltjes (propagatie, terminatie): wat meer ruimte rond het plusteken */
+  const ruim = st.pijlen.some(p => p.half && p.naar[0] === 'tussen' && p.naar[1] !== p.naar[3]);
+  const V = rij(st.voor, 120, {ruim}), N = rij(st.na, 335, {resonantie: st.resonantie});
   const naam = n => M.DEELTJES[n].naam;
   let h = `<svg class="rm-svg" viewBox="0 0 720 430" role="img" aria-label="${esc(st.fase)}: ${esc(st.voor.map(naam).join(' + '))} ${st.resonantie ? 'grensstructuur' : 'wordt'} ${o.zonderNa ? 'onbekend' : esc(st.na.map(naam).join(' + '))}">${DEFS}`;
   h += `<text x="20" y="34" class="rm-fase">${esc(st.fase)}</text>`;

@@ -38,3 +38,10 @@
 @media(max-width:879px){.mc .viewer-card{max-height:none;overflow:visible}}
 @media(max-width:600px){.mc .mc-chart svg text,.mc .mc-stage svg text{font-size:15px}}
 .mc [hidden]{display:none!important}
+/* Oefenen op het model (zie ../oefenen/LEESMIJ.md) */
+.mc .mc-readings div.oef-dek{background:repeating-linear-gradient(135deg,#eef2f6 0 8px,#e2e8f0 8px 16px)}
+.mc .mc-readings div.oef-markeer{outline:3px solid var(--vak);outline-offset:1px;background:var(--vak-soft,#e8eef4)}
+.mc .mc-extra{margin-top:16px}
+.mc .mc-oefen .oef-card .prompt{overflow-wrap:anywhere}
+.mc .oef-code{font-family:'Share Tech Mono',ui-monospace,monospace;background:var(--ol-bg);border-radius:6px;padding:8px 12px;margin:8px 0}
+.mc .mc-oefenbeeld>.mc-actions>button{display:none}

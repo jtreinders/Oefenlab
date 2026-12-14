@@ -77,3 +77,12 @@ th,td {padding:5px 6px;border-bottom:1px solid var(--ol-line);text-align:left}
   .top nav.tabs {margin-left:0}
   .top nav.tabs button {padding-inline:8px;font-size:.86rem}
 }
+/* Oefenen op het model: op telefoon en tablet blijft het beeld boven de vraag in beeld (#1424). */
+@media (max-width:879px) {
+  body[data-mode=oefen] .viewer-card {display:contents}
+  body[data-mode=oefen] .viewer-heading {order:-5}
+  body[data-mode=oefen] .viewer-heading p {display:none}
+  body[data-mode=oefen] .stage {position:sticky;top:0;z-index:2;order:-4;border:1px solid var(--ol-line);border-radius:8px}
+  body[data-mode=oefen] .caption {order:-3}
+  body[data-mode=oefen] .measurements {order:-2;background:#fff;border:1px solid var(--ol-line);border-radius:8px}
+}

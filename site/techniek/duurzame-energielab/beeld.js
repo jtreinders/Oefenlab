@@ -40,6 +40,18 @@ const machine = (x, y, w, h, title, sub = '') => `${rect(x, y, w, h, 'url(#metal
 const ribbon = (x, y, width, text, color = C.ink) => `<rect x="${x}" y="${y}" width="${width}" height="31" rx="6" fill="white" fill-opacity=".92"/>
   ${label(x + width / 2, y + 21, text, 'middle', color)}`;
 
+// Klein dak rechtsboven: hellingshoek en richting (K/PIE/5.2).
+function roofInset(p) {
+  if (p._zonderDak) return '';
+  const tilt = p.tilt ?? 35;
+  const b = tilt * Math.PI / 180, x0 = 470, y0 = 92, len = 70;
+  const x1 = x0 + len * Math.cos(b), y1 = y0 - len * Math.sin(b);
+  const naam = { zuid: 'zuid', zuidoost: 'zuidoost', zuidwest: 'zuidwest', oost: 'oost', west: 'west', noordoost: 'noordoost', noordwest: 'noordwest', noord: 'noord' }[p.facing ?? 'zuid'];
+  return `<g aria-hidden="true">${line(`M${x0} ${y0}H${x0 + 80}`, C.ink, 1.5)}${line(`M${x0} ${y0}L${x1.toFixed(1)} ${y1.toFixed(1)}`, C.dc, 6)}
+    <path d="M${x0 + 26} ${y0}A26 26 0 0 0 ${(x0 + 26 * Math.cos(b)).toFixed(1)} ${(y0 - 26 * Math.sin(b)).toFixed(1)}" fill="none" stroke="${C.sun}" stroke-width="2"/>
+    ${label(x0 + 84, y0 - 4, `${tilt}°`)}${label(x0, 116, `Dak · ${naam}`)}</g>`;
+}
+
 function solarImage(p, r) {
   const shade = p.shade / 100 * 388;
   const warmth = Math.max(0, p.temperature - 20) / 65;
@@ -63,6 +75,7 @@ function solarImage(p, r) {
     ${label(83, 327, 'Elektrische uitvoer', 'start', C.dc)}
     ${r.conversionLoss > 0 ? flow('M490 193q22 -16 0 -29t0 -29', C.hot, .2 + warmth) : ''}
     ${p.shade ? label(556, 125, 'Schaduw', 'end') : ''}
+    ${roofInset(p)}
   `);
 }
 
@@ -126,7 +139,7 @@ function windImage(p, r) {
     <circle cx="122" cy="284" r="34" fill="white" stroke="${C.ink}" stroke-width="2"/>
     ${line('M92 284h60', '#7691a0', 1.5)}
     <ellipse cx="122" cy="284" rx="28" ry="6" transform="rotate(${-r.bladeAngle} 122 284)" fill="#b9dbe8" stroke="${C.ink}" stroke-width="2"/>
-    ${label(170, 286, `Bladhoek ${fmt(r.bladeAngle, 1)}°`)}
+    ${label(170, 286, p._verberg ? 'Bladhoek' : `Bladhoek ${fmt(r.bladeAngle, 1)}°`)}
     ${label(472, 326, r.state, 'middle')}
   `);
 }
@@ -256,16 +269,17 @@ export const reactions = [
 export function metrics(id, p, r) {
   switch (id) {
     case 'zonnepanelen': return [['Elektrisch vermogen', r.power, 'W'], ['Opbrengst', r.energy, 'kWh'],
-      ['Celrendement', r.eta * 100, '%'], ['Licht op het hele vlak', r.incident, 'W']];
+      ['Celrendement', r.eta * 100, '%'], ['Licht op het hele vlak', r.incident, 'W'],
+      ['Piekvermogen', r.peak, 'kWp'], ['Richtingsfactor', r.factor * 100, '%', 0], ['Jaaropbrengst', r.yearly, 'kWh', 0]];
     case 'pv-installaties': return [['AC-uitvoer', r.ac, 'W'], ['Werkspanning', r.work.x, 'V'],
       ['Totale stroom', r.work.current, 'A'], ['DC-vermogen', r.work.power, 'W'], ['MPP-spanning', r.peak.x, 'V'],
       ['Niet benut door vast werkpunt', r.mismatch, 'W']];
     case 'windenergie': return [['Elektrisch vermogen', r.power, 'kW'], ['Windvermogen', r.available, 'kW'],
       ['Rotoroppervlak', r.area, 'm²'], ['Rendement wind → stroom', r.efficiency * 100, '%'],
       ['Astempo rotor', r.rpm, 'omw/min'], ['Werkelijke bladhoek', r.bladeAngle, '°']];
-    case 'elektrolyse': return [['H₂ geproduceerd', r.hydrogen, 'kg', 3], ['Energieverbruik', r.energy, 'kWh'],
+    case 'elektrolyse': return [['Geproduceerde H₂', r.hydrogen, 'kg', 3], ['Energieverbruik', r.energy, 'kWh'],
       ['Elektrisch vermogen in', r.input, 'kW'], ['Rendement op onderwaarde', r.eta * 100, '%'],
-      ['Celspanning', r.cellVoltage, 'V'], ['H₂-productie', r.hydrogenRate, 'kg/h', 3],
+      ['Celspanning', r.cellVoltage, 'V'], ['Productie van H₂', r.hydrogenRate, 'kg/h', 3],
       ['O₂ geproduceerd', r.oxygen, 'kg', 3], ['Water omgezet', r.water, 'kg', 3]];
     case 'energieopslag': return [['Nuttige ' + r.spec.output, r.useful, 'kWh'], ['Ketenrendement', r.eta * 100, '%'],
       ['Voorraad na wachten', r.stored, 'kWh'], ...(r.waterVolume === null ? [] : [['Watervolume bij laden', r.waterVolume, 'm³']]),

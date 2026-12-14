@@ -104,4 +104,5 @@ Wat kan er gebeuren bij een te hoge drempel?|Een donkere dop verdwijnt uit het m
 Waarom telt het meetvenster mee?|De camera negeert de bandranden|Het verhoogt de echte bandsnelheid|Het vergroot het fysieke product|Alleen pixels in het venster doen mee aan segmentatie.
 Waarom kan hogere snelheid een fout geven?|De dop kan door bewegingsonscherpte breder of vager lijken|Het product wordt zwaarder|De lens schakelt uit|Tijdens de virtuele belichting beweegt de dop over meerdere pixels.
 Hoeveel grijswaarden voldoen aan drempel 100 in de rij 45, 99, 100, 145, 71?|#2|pixels|0.1|100 en 145 liggen beide op of boven de drempel.
+Waarom kan een vuile lens het masker van een dop veranderen?|Door ruis vallen pixels soms onder en soms boven de drempel|De lens verandert de bandsnelheid|De camera telt dan alleen kolommen|Ruis verandert de grijswaarde per pixel. Het witte gebied krijgt dan gaten of losse stukjes.
 `);

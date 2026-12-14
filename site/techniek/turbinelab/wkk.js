@@ -72,4 +72,5 @@ Wat gebeurt er als de warmtevraag nul wordt?|De nuttige warmteafname is nul|De w
 Waarom vlakt de warmtelijn af bij grote vraag?|De beschikbare warmteoverdracht begrenst de afname|De generator levert geen elektriciteit meer|Het retourwater wordt altijd ijs|De wisselaar kan maar een deel van het warmtedebiet overdragen.
 Wat merk je bij vervuiling van de warmtewisselaar?|Rookgas blijft warmer bij hoge vraag|Het netto elektrische vermogen verdubbelt|Er is geen brandstof meer nodig|De afgenomen warmte daalt, zodat meer warmte in het rookgas blijft.
 Bereken de afvoer en verliezen bij 50 MW brandstof, 15 MW elektriciteit en 20 MW nuttige warmte.|#15|MW|0.1|50 − 15 − 20 = 15 MW.
+Waarom heeft een lage retourtemperatuur in dit model voordeel?|Het rookgas kan meer warmte afgeven aan het water|De generator draait dan sneller|De turbine heeft dan geen brandstof nodig|Hoe kouder het retourwater, hoe groter het temperatuurverschil met het rookgas. Dan kan de wisselaar meer warmte overdragen.
 `);

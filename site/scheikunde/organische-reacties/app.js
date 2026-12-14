@@ -102,7 +102,7 @@ function toonVrij() {
   schema(r);
   const st = [`<b>${r.type[0].toUpperCase() + r.type.slice(1)}:</b> ${M.TYPES[r.type]}`, `<b>Vergelijking:</b> ${esc(M.vergelijking(r))}`];
   if (r.voorwaarde) st.push(`<b>Omstandigheden:</b> ${esc(r.voorwaarde)}.`);
-  if (r.producten && r.producten.length > 1 && ['substitutie', 'additie', 'eliminatie'].includes(r.type)) st.push(`Er kunnen <b>${r.producten.length}</b> verschillende producten ontstaan: ${r.producten.map(p => esc(M.naam(p))).join(', ')}. Je krijgt een mengsel.`);
+  if (r.producten && r.producten.length > 1 && ['substitutie', 'additie', 'eliminatie'].includes(r.type)) st.push(`Er kunnen <b>${r.producten.length}</b> verschillende producten ontstaan: ${r.producten.map(p => esc(M.naam(p))).join(', ')}. Je krijgt een mengsel.${r.hoofd ? ` Er ontstaat vooral <b>${esc(M.naam(r.hoofd))}</b>. ${r.reagens === 'H₂O' ? 'De OH-groep' : 'Het halogeenatoom'} komt vooral op het C-atoom dat aan de meeste andere C-atomen vastzit.` : ''}`);
   if (r.type === 'substitutie') st.push('Bij overmaat halogeen gaat de substitutie verder: er ontstaan ook stoffen met twee of meer halogeenatomen.');
   if (r.type === 'additie' && r.reagens === 'Br₂') st.push('Broomwater ontkleurt: zo toon je een C=C aan.');
   if (r.type === 'kraken') st.push('Kraken levert kortere moleculen voor benzine en alkenen als grondstof voor kunststoffen.');
@@ -117,8 +117,8 @@ function toonVrij() {
 const WALK = [
   {t: 'Reactietypen', r: () => M.additie(M.alkeen(2, 1), 'Br2'), p: 'Bij organische reacties onderscheid je een paar <b>reactietypen</b>: substitutie, additie, eliminatie, kraken, verbranding en condensatie. Aan de beginstof en de producten zie je welk type het is. Rechts: etheen + broom.'},
   {t: 'Substitutie', r: () => M.substitutie(M.alkaan(3), 'Cl'), p: 'Bij <b>substitutie</b> wordt een H-atoom vervangen door een ander atoom. Een alkaan reageert onder invloed van licht met chloor of broom: C₃H₈ + Cl₂ → C₃H₇Cl + HCl. Er kunnen verschillende producten ontstaan, afhankelijk van welk H-atoom wordt vervangen.'},
-  {t: 'Additie', r: () => M.additie(M.alkeen(3, 1), 'Br2'), p: 'Bij <b>additie</b> koppelt een molecuul aan een dubbele binding. De C=C wordt een enkele binding en er ontstaat één product. Broom adderen: broomwater ontkleurt. Zo toon je onverzadigde verbindingen aan.'},
-  {t: 'Additie van H₂, HX en H₂O', r: () => M.additie(M.alkeen(3, 1), 'H2O'), p: 'Ook H₂ (harden), HCl, HBr en H₂O kunnen adderen. Bij H₂O ontstaat een alkanol. Is het alkeen niet symmetrisch, dan kunnen twee producten ontstaan: propeen + water geeft propaan-1-ol of propaan-2-ol.'},
+  {t: 'Additie', r: () => M.additie(M.alkeen(3, 1), 'Br2'), p: 'Bij <b>additie</b> koppelt een molecuul aan een dubbele binding. De C=C wordt een enkele binding en de twee moleculen worden samen één molecuul. Broom adderen: broomwater ontkleurt. Zo toon je onverzadigde verbindingen aan.'},
+  {t: 'Additie van H₂, HX en H₂O', r: () => M.additie(M.alkeen(3, 1), 'H2O'), p: 'Ook H₂ (harden), HCl, HBr en H₂O kunnen adderen. Bij H₂O ontstaat een alkanol. Is het alkeen niet symmetrisch, dan kunnen twee producten ontstaan: propeen + water geeft propaan-1-ol of propaan-2-ol. Er ontstaat vooral propaan-2-ol: de OH-groep komt vooral op het C-atoom dat aan de meeste andere C-atomen vastzit. Waarom dat zo is, zie je (vwo) bij Reactiemechanismen.'},
   {t: 'Eliminatie', r: () => M.eliminatie(M.alkanol(4, 2)), p: '<b>Eliminatie</b> is het omgekeerde van additie: uit een alkanol wordt H₂O afgesplitst en er ontstaat een C=C. Uit butaan-2-ol kan but-1-een of but-2-een ontstaan.'},
   {t: 'Kraken', r: () => M.kraken(10, 3), p: 'Bij <b>kraken</b> worden lange alkanen bij hoge temperatuur gesplitst in kortere moleculen. Omdat er H-atomen tekort zijn, ontstaat altijd minstens één alkeen: C₁₀H₂₂ → C₇H₁₆ + C₃H₆. Zo maakt de industrie benzine en grondstoffen voor plastic.'},
   {t: 'Verbranding', r: () => M.verbranding(M.alkaan(3)), p: 'Bij <b>volledige verbranding</b> ontstaan CO₂ en H₂O. Kloppend maken: eerst C (met CO₂), dan H (met H₂O), dan O (met O₂). C₃H₈ + 5 O₂ → 3 CO₂ + 4 H₂O. Bij te weinig zuurstof ontstaan CO of roet (C): <b>onvolledige verbranding</b>.'},
@@ -135,7 +135,7 @@ function renderUitleg() {
     <div class="wstep" aria-live="polite"><h3>${W + 1}. ${w.t}</h3><p>${w.p}</p></div>
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${W === 0 ? 'disabled' : ''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W === L.length - 1 ? 'disabled' : ''}>Volgende →</button></div></section>
   <section class="card uitleg"><h2>Herken het type</h2><ul>
-    <li><b>Substitutie:</b> alkaan + halogeen → halogeenalkaan + HX.</li><li><b>Additie:</b> C=C + X → één product, C=C verdwijnt.</li>
+    <li><b>Substitutie:</b> alkaan + halogeen → halogeenalkaan + HX.</li><li><b>Additie:</b> C=C + X₂ of HX → de twee moleculen worden één molecuul, C=C verdwijnt.</li>
     <li><b>Eliminatie:</b> één stof → C=C + klein molecuul.</li><li><b>Kraken:</b> lang alkaan → korter alkaan + alkeen.</li>
     <li><b>Verbranding:</b> + O₂ → CO₂ + H₂O.</li><li><b>Condensatie:</b> twee stoffen → één stof + H₂O.</li></ul>
     <p class="small">Namen oefen je in <a href="../naamgeving/">Organische naamgeving</a>.</p></section>`;
@@ -155,7 +155,7 @@ const LEVELS = [
   {id: 1, title: 'Reactietype herkennen', ex: 'substitutie, additie, …', desc: 'Welk type reactie is dit?', soort: ['type']},
   {id: 2, title: 'Substitutie', ex: 'alkaan + Cl₂', desc: 'Welke producten kunnen ontstaan?', soort: ['subst']},
   {id: 3, title: 'Additie', ex: 'alkeen + Br₂, H₂O, HCl', desc: 'Welk product ontstaat?', soort: ['add']},
-  {id: 4, title: 'Eliminatie', ex: 'alkanol → alkeen + H₂O', desc: 'Welk alkeen ontstaat?', soort: ['elim']},
+  {id: 4, title: 'Eliminatie (verdieping)', ex: 'alkanol → alkeen + H₂O · niet in de CE-syllabus', desc: 'Welk alkeen ontstaat?', soort: ['elim']},
   {id: 5, title: 'Kraken', ex: 'C₁₀H₂₂ → C₇H₁₆ + ?', desc: 'Vul het ontbrekende product in.', soort: ['krak']},
   {id: 6, title: 'Verbranding kloppend maken', ex: 'C, H, dan O', desc: 'Bepaal de coëfficiënten.', soort: ['verbr']},
   {id: 7, title: 'Alles door elkaar', ex: 'havo/vwo', desc: 'Vragen van alle onderdelen.', soort: ['type', 'subst', 'add', 'elim', 'krak', 'verbr']},
@@ -221,7 +221,7 @@ function bouwVraag(soort) {
       prompt: `<div class="ask">Welk product kan ontstaan?</div><div class="mid">${esc(M.naam(r.start))} + ${esc(r.reagens)}</div>`,
       stappen: [keuze('Wat gebeurt er met de C=C?', 'Additie: de dubbele binding gaat open.', 'full', ['wordt een enkele binding', 'blijft een dubbele binding', 'wordt een drievoudige binding'], 0, ['', 'Bij additie verdwijnt de dubbele binding.', 'Bij additie verdwijnt de dubbele binding.']),
         keuze('Product', `De twee delen van ${r.reagens} komen elk op één C-atoom van de dubbele binding.`, 'altijd', k.o, k.g, k.o.map(() => 'Zet de twee delen van het reagens op de C-atomen van de dubbele binding.'))],
-      extra: [`${esc(M.vergelijking(r))}. Mogelijk: ${r.producten.map(p => esc(M.naam(p))).join(' of ')}.`]};
+      extra: [`${esc(M.vergelijking(r))}. Mogelijk: ${r.producten.map(p => esc(M.naam(p))).join(' of ')}.${r.hoofd ? ` Er ontstaat vooral ${esc(M.naam(r.hoofd))}.` : ''}`]};
   }
   if (soort === 'elim') {
     let r; do r = M.genEliminatie(); while (!r.producten.length);

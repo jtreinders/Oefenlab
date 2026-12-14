@@ -106,8 +106,7 @@ export const ONDERWERPEN = [
     letop: [
       '<i>Een</i> is meestal een lidwoord: <i>een fiets</i>. Als getal schrijf je <i>één</i>: <i>Ik heb één fiets.</i> Zinnen met de twijfelvorm <i>een</i> staan niet in de oefeningen.',
       '<i>Veel</i> en <i>weinig</i> zijn telwoorden als er een zelfstandig naamwoord achter staat: <i>veel mensen</i>. In <i>Hij leest veel</i> is <i>veel</i> een bijwoord.',
-      '<i>Laatste</i> en <i>volgende</i> zijn geen telwoorden, maar bijvoeglijke naamwoorden.',
-      'Leerjaar 2.'
+      '<i>Laatste</i> en <i>volgende</i> zijn geen telwoorden, maar bijvoeglijke naamwoorden.'
     ],
     hint: ['Zoek een getal of een woord als veel, weinig, enkele of eerste.', 'Kun je vragen: hoeveel? of de hoeveelste?'] },
   { id: 'vg', naam: 'Voegwoord', groep: 'Woordsoorten', kort: 'vg', soort: 'woordsoort',
@@ -121,8 +120,7 @@ export const ONDERWERPEN = [
     letop: [
       'Een voegwoord kan ook vooraan staan: <i><b>Maar</b> ik wil niet.</i>',
       'In <i>Kom <b>maar</b> binnen</i> is <i>maar</i> een bijwoord: het verbindt niets.',
-      'In de oefenzinnen staan geen bijzinnen. De onderschikkende voegwoorden (omdat, als, dat) oefen je bij de samengestelde zin.',
-      'Leerjaar 2.'
+      'In de oefenzinnen staan geen bijzinnen. De onderschikkende voegwoorden (omdat, als, dat) oefen je bij de samengestelde zin.'
     ],
     hint: ['Zoek een woord dat twee delen verbindt: en, of, maar, noch, dan.', 'Wat staat er links en rechts van het woord?'] },
   { id: 'pv', naam: 'Persoonsvorm', groep: 'Zinsdelen', kort: 'pv', soort: 'zinsdeel',
@@ -309,7 +307,8 @@ export const ROUTE = { pv: ['pv'], wg: ['pv', 'wg'], og: ['wg', 'og'], lv: ['wg'
   zn: ['zn'], lw: ['zn', 'lw'], bn: ['zn', 'bn'], vn: ['vn'], ww: ['ww'], vz: ['vz'], tw: ['tw'], vg: ['vg'] };
 
 // Soort telwoord: hoofd- of rangtelwoord, bepaald of onbepaald.
-const RANG = /^(eerste|tweede|derde|vierde|vijfde|zesde|zevende|achtste|negende|tiende|elfde|twaalfde|dertiende|veertiende|vijftiende|twintigste|dertigste|honderdste|duizendste)$/i;
+// Ook samengestelde rangtelwoorden: zestiende, achttiende, eenentwintigste, veertigste, honderdeerste …
+const RANG = /^[a-zë]*(eerste|tweede|derde|vierde|vijfde|zesde|zevende|achtste|negende|tiende|elfde|twaalfde|tigste|honderdste|duizendste|miljoenste)$/i;
 const ONBEPAALD = /^(veel|vele|weinig|weinige|enkele|meeste|zoveel|hoeveel|talloze|verscheidene|sommige)$/i;
 export const twSoort = w => RANG.test(w) ? 'bepaald rangtelwoord' : ONBEPAALD.test(w) ? 'onbepaald hoofdtelwoord' : 'bepaald hoofdtelwoord';
 

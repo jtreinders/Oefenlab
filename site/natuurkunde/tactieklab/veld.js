@@ -85,9 +85,12 @@ export function makeField() {
   function draw(sport, id, actors, routes, selected, editing, pass, extra = {}) {
     if (extra.drill) return drawDrill(extra.drill);
     const k = factor();
-    const scale = Math.min((width - 72) / sport.length, (height - 75) / sport.width);
-    const left = (width - sport.length * scale) / 2;
-    const top = (height - sport.width * scale) / 2;
+    // extra.zoom = {x0, y0, x1, y1} in meter: alleen dat deel van het veld in beeld. Shirts en tekst blijven even groot,
+    // zodat spelers die dicht bij elkaar staan uit elkaar komen. Zonder zoom: het hele veld.
+    const z = extra.zoom || {x0: 0, y0: 0, x1: sport.length, y1: sport.width};
+    const scale = Math.min((width - 72) / (z.x1 - z.x0), (height - 75) / (z.y1 - z.y0));
+    const left = (width - (z.x1 - z.x0) * scale) / 2 - z.x0 * scale;
+    const top = (height - (z.y1 - z.y0) * scale) / 2 - z.y0 * scale;
     const from = ({x, y}) => [left + x * scale, top + y * scale];
     rectangle = {left, top, scale};
     const warm = ['basketbal','handbal'].includes(id);
@@ -180,8 +183,10 @@ export function makeField() {
         }
       }
     }
-    text(ctx,'TEAM A',left,top-12,'#17436e',Math.round(19 * Math.min(k, 1.5)));
-    text(ctx,'TEAM B',left + l * scale,top-12,'#813806',Math.round(19 * Math.min(k, 1.5)),'right');
+    if (!extra.zoom) {
+      text(ctx,'TEAM A',left,top-12,'#17436e',Math.round(19 * Math.min(k, 1.5)));
+      text(ctx,'TEAM B',left + l * scale,top-12,'#813806',Math.round(19 * Math.min(k, 1.5)),'right');
+    }
     if (extra.zones) {
       const layout = zoneLayout(id);
       const dashColor = warm || id === 'volleybal' ? '#16233b99' : '#ffffffcc';
@@ -238,6 +243,13 @@ export function makeField() {
       });
     }
     const pos = ref => typeof ref === 'string' ? from(actors[ref]) : from({x: ref[0] * l, y: ref[1] * w});
+    // Hulplijnen: {x} is een lijn dwars over het veld (bijvoorbeeld de grens van de druk), {y} een lijn in de lengte (de helplijn).
+    for (const h of extra.lijnen || []) {
+      const [a, b] = h.x != null ? [from({x: h.x * l, y: 0}), from({x: h.x * l, y: w})] : [from({x: 0, y: h.y * w}), from({x: l, y: h.y * w})];
+      line(ctx, [a, b], '#ffffffcc', 6 * Math.min(k, 1.6));
+      line(ctx, [a, b], '#3f245d', 2.5 * Math.min(k, 1.6), [12, 7]);
+      if (h.label) badge(h.label, h.x != null ? a[0] : a[0] + (b[0] - a[0]) * .3, h.x != null ? a[1] + 14 * Math.min(k, 1.6) : a[1] - 14 * Math.min(k, 1.6), '#3f245d', Math.min(k, 1.6));
+    }
     for (const group of extra.linies || []) {
       const pts = group.filter(key => actors[key]).map(key => from(actors[key])).sort((a, b) => a[1] - b[1]);
       if (pts.length > 1) { line(ctx, pts, '#ffffffaa', 8 * Math.min(k, 1.6)); line(ctx, pts, group[0][0] === 'A' ? '#164c84' : '#873b11', 3 * Math.min(k, 1.6), [10, 6]); }
@@ -338,7 +350,7 @@ export function makeField() {
     if (editing) text(ctx, 'Route tekenen', left, height - 11, '#16233b', 20);
   }
 
-  return {...stage, draw, factor, toField(event) {
+  return {...stage, draw, factor, rect: () => rectangle, toField(event) {
     const rect = view.getBoundingClientRect();
     if (!rectangle) return {x: NaN, y: NaN, hitRadius: 0};
     const {left, top, scale} = rectangle;

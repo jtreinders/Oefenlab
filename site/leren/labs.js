@@ -477,7 +477,7 @@ window.LEREN_LABS = [
     banken: [{ bank: 'nederlands-grammatica', ld: ['zn', 'lw', 'bn', 'vn', 'ww', 'vz', 'tw', 'vg', 'pv', 'wg', 'og', 'lv', 'mv'] }] },
 
   { id: 'nederlands-spelling', titel: 'Spelling, grammatica en stijl: alles', vak: 'nederlands', bestand: '../nederlands/spelling/index.html', oefen: 'tab',
-    banken: [{ bank: 'nederlands-spelling', ld: ['pv-tt', 'sterk-zwak', 'vt-zwak', 'vt-sterk', 'onregelmatig', 'vd', 'd-t', 'meervoud', 'verkleinwoord', 'bn', 'hoofdletters', 'de-het', 'verwijs', 'vergelijking', 'volledig', 'zinsopbouw', 'formuleren'] }, { bank: 'nederlands-grammatica', ld: ['soortww', 'ng', 'bijzin', 'betr'] }, { bank: 'nederlands-grammatica-2', ld: ['aanwvr', 'bijvbep', 'zdzin', 'bijvbijzin'] }, { bank: 'nederlands-stijl', ld: ['woordvorming', 'beeldspraak', 'stijlfiguren', 'stijlfouten', 'taalvarianten'] }, { bank: 'nederlands-spelling-2', ld: ['pv-bijzin', 'gw', 'engels', 'tijden', 'homofoon', 'leestekens', 'leenwoorden', 'koppelteken', 'tussenletters', 'aaneen'] }] },
+    banken: [{ bank: 'nederlands-spelling', ld: ['pv-tt', 'sterk-zwak', 'vt-zwak', 'vt-sterk', 'onregelmatig', 'vd', 'd-t', 'meervoud', 'verkleinwoord', 'bn', 'hoofdletters', 'de-het', 'verwijs', 'vergelijking', 'volledig', 'zinsopbouw', 'formuleren', 'email'] }, { bank: 'nederlands-grammatica', ld: ['soortww', 'ng', 'bijzin', 'betr'] }, { bank: 'nederlands-grammatica-2', ld: ['aanwvr', 'bijvbep', 'zdzin', 'bijvbijzin'] }, { bank: 'nederlands-woordenschat', ld: ['schooltaal'] }, { bank: 'nederlands-stijl', ld: ['woordvorming', 'beeldspraak', 'stijlfiguren', 'stijlfouten', 'taalvarianten'] }, { bank: 'nederlands-spelling-2', ld: ['pv-bijzin', 'gw', 'engels', 'tijden', 'homofoon', 'leestekens', 'leenwoorden', 'koppelteken', 'tussenletters', 'aaneen'] }, { bank: 'nederlands-lezen', ld: ['media'] }] },
 
   { id: 'nederlands-lezen', titel: 'Teksten lezen', vak: 'nederlands', bestand: '../nederlands/lezen/index.html', oefen: 'tab',
     banken: [{ bank: 'nederlands-lezen', ld: ['woordraden', 'tekstdoel', 'stappenplan', 'kernzin'] }] },
@@ -490,6 +490,9 @@ window.LEREN_LABS = [
 
   { id: 'nederlands-tekstverbanden', titel: 'Tekstverbanden', vak: 'nederlands', bestand: '../nederlands/tekstverbanden/index.html', oefen: 'tab',
     banken: [{ bank: 'nederlands-lezen', ld: ['tekstverband', 'hoofdbij'] }] },
+
+  { id: 'nederlands-verhalen', titel: 'Verhalen lezen', vak: 'nederlands', bestand: '../nederlands/verhalen-lezen/index.html', oefen: 'tab',
+    banken: [{ bank: 'nederlands-fictie', ld: ['fictie1', 'verteller', 'fictie2'] }] },
 
   { id: 'engels-grammatica', titel: 'Grammatica: alles (Engels)', vak: 'engels', bestand: '../engels/grammatica/index.html', oefen: 'tab',
     banken: [{ bank: 'engels-grammatica', ld: ['to-be', 'present-simple-s', 'have-got', 'present-simple-vragen', 'present-continuous', 'simple-of-continuous', 'past-simple-regelmatig', 'past-simple-onregelmatig', 'present-perfect', 'toekomst', 'can-must-should', 'a-an', 'meervoud', 'some-any', 'much-many', 'voornaamwoorden', 'trappen', 'woordvolgorde'] }] },

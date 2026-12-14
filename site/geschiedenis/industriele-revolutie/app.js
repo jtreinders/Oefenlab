@@ -1,6 +1,7 @@
-import {mount,$,fmt,option,field,range,controls,button,head,tasks} from '../lab.js';
-import {firstYear,lastYear,presets,transports,laws,initialCity,grow,simulate,historical} from './model.js';
+import {mount,$,fmt,option,field,range,controls,button,head} from '../lab.js';
+import {firstYear,lastYear,presets,transports,laws,grow,historical,steden,stadVan} from './model.js';
 import {graphs,series,value,paintTrend,trendLegend,paintCity} from './stadsbeeld.js';
+import {levels,lessons} from './oefenen.js';
 
 const sources = {
   'science-mill':['Britannica · Industrial Revolution','https://www.britannica.com/event/Industrial-Revolution'],
@@ -8,11 +9,15 @@ const sources = {
   'parliament':['UK Parliament · The 1833 Factory Act','https://www.parliament.uk/about/living-heritage/transformingsociety/livinglearning/19thcentury/overview/factoryact/'],
   'mines':['UK Parliament · Coal mines','https://www.parliament.uk/about/living-heritage/transformingsociety/livinglearning/19thcentury/overview/coalmines/'],
   'canon-kinder':['Canon van Nederland · Het Kinderwetje van Van Houten','https://www.canonvannederland.nl/nl/kinderwetje'],
+  'mip-enschede':['MIP Overijssel · Enschede (Monumenten Inventarisatie Project)','https://020apps.nl/mip/beschrijvingen/Enschede.pdf'],
+  'mip-twente':['MIP Overijssel · Twente (Monumenten Inventarisatie Project)','https://020apps.nl/mip/beschrijvingen/Twente.pdf'],
+  'cbs-kinderwet':['CBS · Tijdlijn sociale zekerheid: 1874 Kinderwet','https://www.cbs.nl/nl-nl/visualisaties/tijdlijn-sociale-zekerheid/1874-kinderwet'],
+  'techniek-nl':['DBNL · Geschiedenis van de techniek in Nederland, deel III (textiel)','https://dbnl.org/tekst/lint011gesc03_01/lint011gesc03_01_0005.php'],
   'national-archives':['The National Archives · 1833 Factory Act','https://www.nationalarchives.gov.uk/education/resources/1833-factory-act/']
 };
 const sourceLink = id => `<a class="bron" href="${sources[id][1]}">${sources[id][0]}</a>`;
 const controlKeys = ['mechanisation','investment','housing','transport','law'];
-const defaults = {preset:'basis',...presets.basis,view:'city',graph:'growth',level:'basis',year:firstYear,changes:[],baseline:null};
+const defaults = {stad:'brits',preset:'basis',...presets.basis,view:'city',graph:'growth',level:'basis',year:firstYear,changes:[],baseline:null};
 const allowed = (values,key,fallback) => Object.hasOwn(values,key) ? key : fallback;
 const yearOf = n => Number.isInteger(n) && n>=firstYear && n<=lastYear && n%5===0 ? n : firstYear;
 const modelInputs = obj => Object.fromEntries(controlKeys.map(key=>[key,obj[key]]));
@@ -25,22 +30,24 @@ function restore(saved) {
   const year = yearOf(saved.year);
   const changes = Array.isArray(saved.changes) ? saved.changes.slice(0,(year-firstYear)/5).map(settingsFrom) : [];
   const baseline = Array.isArray(saved.baseline) ? saved.baseline.slice(0,(lastYear-firstYear)/5).map(settingsFrom) : null;
-  return {...defaults,...settingsFrom(saved),year,changes,baseline,view:saved.view==='chart'?'chart':'city',
+  return {...defaults,...settingsFrom(saved),year,changes,baseline,
+    stad:Object.hasOwn(steden,saved.stad)?saved.stad:'brits',
+    baselineStad:Object.hasOwn(steden,saved.baselineStad)?saved.baselineStad:undefined,view:saved.view==='chart'?'chart':'city',
     graph:allowed(graphs,saved.graph,'growth'),level:saved.level==='verdieping'?'verdieping':'basis',
     preset:saved.preset==='custom'?'custom':allowed(presets,saved.preset,'basis')};
 }
 
 function historyOf(state) {
-  const history = [initialCity];
+  const history = [stadVan(state).initial];
   for(let year=firstYear;year<state.year;year+=5) {
-    history.push(grow(history.at(-1),state.changes?.[(year-firstYear)/5] ?? state));
+    history.push(grow(history.at(-1),{...(state.changes?.[(year-firstYear)/5] ?? state),stad:state.stad}));
   }
   return history;
 }
 
 function referenceHistory(state) {
   if (!state.baseline || state.baseline.length===0) return null;
-  return historyOf({...state,year:firstYear+5*state.baseline.length,changes:state.baseline});
+  return historyOf({...state,stad:state.baselineStad ?? state.stad,year:firstYear+5*state.baseline.length,changes:state.baseline});
 }
 
 const metrics = [
@@ -55,7 +62,8 @@ const deepNote = 'Vergelijk twee proeven waarin je één instelling verandert. K
 const explore = `<section class="card">
   ${head('Bestuur een textielstad','Hoe werkt een proef?','De stad begint in 1780. Eén stap duurt vijf jaar. Nieuwe instellingen gelden vanaf de volgende stap. Bewaar een proef, ga terug naar 1780 en verander één waarde.')}
   <p>Hier zijn geen opgaven en geen score. Stel de groei van je stad in en zet de tijd vooruit.</p>
-  <div class="pick">${field('preset','Kies een beginstand',optionNames(presets)+option('custom','Eigen instellingen'))}</div>
+  <div class="pick">${field('stad','Kies een stad',optionNames(steden))}${field('preset','Kies een beginstand',optionNames(presets)+option('custom','Eigen instellingen'))}</div>
+  <p class="small" id="city-intro"></p>
   <div class="velden">
     ${range('mechanisation','Mechanisatie',0,100)}
     ${range('investment','Investeren in fabrieken',0,100)}
@@ -92,11 +100,11 @@ function caption(state) {
   if (state.view==='chart') {
     const start = history[0];
     const summary = series[state.graph].map(([key,label])=>`${label}: ${fmt(value(start,key))} in 1780, ${fmt(value(now,key))} in ${now.year}`).join('. ');
-    return [`${now.year} · ${graphs[state.graph]}`,summary+'. Modelwaarden.',trendLegend(state.graph,referenceHistory(state))];
+    return [`${now.year} · ${graphs[state.graph]}`,summary+'. Modelwaarden.',trendLegend(state.graph,referenceHistory(state),state.compareLabel)];
   }
-  return [`${now.year} · Textielstad`,
+  return [`${now.year} · ${stadVan(state).short}`,
     `${fmt(now.population)} inwoners, ${fmt(now.factories)} fabrieken, ${fmt(now.homes)} woningen en ${fmt(now.children)} kinderen in fabrieken. Modelwaarden.`,
-    '<span>Fabriekssymbool ≈ 3 fabrieken · maximaal 18 symbolen</span><span>Huissymbool ≈ 150 woningen · maximaal 48 symbolen</span>'];
+    '<span>Fabriekssymbool ≈ 3 fabrieken</span><span>Huissymbool ≈ 150 woningen</span><span>Poppetjes per huis: hoe vol de huizen zijn</span><span>Klein poppetje ≈ 100 kinderen in fabrieken</span>'];
 }
 
 function compareTable(current,baselineHistory) {
@@ -110,11 +118,17 @@ function compareTable(current,baselineHistory) {
 
 function sync(panel,state,api) {
   const now = historyOf(state).at(-1);
-  for (const key of ['preset',...controlKeys]) $(`[name=${key}]`,panel).value=state[key];
+  for (const key of ['stad','preset',...controlKeys]) $(`[name=${key}]`,panel).value=state[key];
+  const stad = stadVan(state);
+  $('#city-intro').textContent = state.stad==='twente'
+    ? 'Enschede begint met wevers die thuis werken. De eerste stoomspinnerij van Twente kwam in 1830; fabrieken groeiden vooral na 1850. Spoor kwam pas in 1866.'
+    : 'Een Britse textielstad. Hier kwamen spinmachines en fabrieken al rond 1780. Spoor kon vanaf 1830.';
   for (const key of controlKeys.slice(0,3)) $(`[data-value=${key}]`,panel).textContent=`${state[key]} / 100`;
   const policy = [];
-  if (state.transport==='rail' && state.year<1830) policy.push('Voor 1830 gebruikt deze proef kanaalvaart.');
-  if (state.law!=='weak' && state.year<1835) policy.push('Toezicht werkt in de eerste vijfjaarsstap na de Britse wet van 1833.');
+  if (state.transport==='rail' && state.year<stad.railYear) policy.push(`Voor ${stad.railYear} is er nog geen spoor: deze proef gebruikt ${transports[stad.fallback].name.toLowerCase()}.`);
+  if (state.law!=='weak' && state.year<stad.inspectionYear) policy.push(state.stad==='twente'
+    ? 'Het Kinderwetje (1874) werkt vanaf 1875, maar zonder inspecteurs maar een beetje. Pas vanaf 1890 controleert de arbeidsinspectie.'
+    : 'Toezicht werkt in de eerste vijfjaarsstap na de Britse wet van 1833.');
   $('#city-policy').textContent = policy.join(' ') || 'Wijzigingen gaan in bij de volgende stap.';
   $('#city-metrics').innerHTML = metrics.map(([key,label,unit=''])=>`<div><dt>${label}</dt><dd>${fmt(now[key])}${unit}</dd></div>`).join('');
   $('#city-feedback').textContent = now.overcrowding > 0
@@ -165,7 +179,11 @@ function bind(panel,api) {
   const input = ({target})=>{
     if (!target.name) return;
     api.stop();
-    if (target.name==='preset') {
+    if (target.name==='stad') {
+      state.stad = target.value;
+      if (state.stad==='twente' && state.transport==='canal') state.transport = 'road';
+      Object.assign(state,{year:firstYear,changes:[]});
+    } else if (target.name==='preset') {
       if (target.value!=='custom') Object.assign(state,modelInputs(presets[target.value]));
       state.preset=target.value;
     } else {
@@ -183,55 +201,20 @@ function bind(panel,api) {
     api.stop();
     if (action==='advance') { advance(); return; }
     if (action==='reset') Object.assign(state,{year:firstYear,changes:[]});
-    if (action==='pin') state.baseline=state.changes.slice();
+    if (action==='pin') { state.baseline=state.changes.slice(); state.baselineStad=state.stad; }
     if (action==='unpin') state.baseline=null;
     api.refresh();
   });
 }
 
-const at = (year,settings=presets.basis,view='city',graph='growth',base) =>
-  ({...settings,year,view,graph,baseline:base ? simulate(base,year).slice(1).map(()=>modelInputs(base)):null});
-const lowHouse = {...presets.spoor,housing:12};
-const highHouse = {...lowHouse,housing:90};
-const lowMachines = {...presets.basis,mechanisation:15};
-const highMachines = {...presets.basis,mechanisation:85};
-const strict = {...presets.basis,law:'strict'};
-const road = {...presets.spoor,transport:'road'};
-const lessons = [
-  {short:'Werk',title:'Fabrieken trekken mensen aan',text:'Fabrieken bieden werk. Meer mensen trekken naar de stad. Dat heet urbanisatie als ook het aandeel stadsbewoners groeit.',advanced:'Migratie is in dit model de verandering van woonplek binnen dezelfde streek. Natuurlijke groei staat er los van.',state:at(1850,presets.spoor)},
-  {short:'Wonen',title:'Volgt de woningbouw de groei?',text:'Vergelijk inwoners en woonplekken. Als de stad sneller groeit dan het aanbod, neemt de druk op woningen toe.',advanced:'Een plek betekent in dit model één vijfde woning. Werkelijke huishoudens verschilden in grootte en hadden ongelijke toegang tot huisvesting.',state:at(1870,lowHouse,'chart','housing',highHouse)},
-  {short:'Voorschriften',title:'Wet en toezicht beïnvloeden werk',text:'In 1833 nam het Britse parlement een fabriekswet aan. In deze proef daalt kinderarbeid naarmate toezicht sterker is.',advanced:'Inspectieverslagen kunnen laten zien waarom een wet en de werkelijke praktijk uit elkaar liepen.',state:at(1860,strict,'chart','labour',presets.basis)},
-  {short:'Transport',title:'Verbind haven en fabriek',text:'In 1830 opende de spoorlijn Liverpool–Manchester. In het model verlaagt spoor de vrachtkosten en groeit de productie sneller.',advanced:'In het echt konden aanlegkosten, kolenprijzen en vraag het voordeel van een spoorlijn veranderen.',state:at(1870,presets.spoor,'chart','production',road)}
-];
-
-const practice = tasks([
-  ['Van dorp naar fabriekswijk','Volg inwoners en fabrieksbanen tussen 1780 en 1850.',at(1850,presets.spoor,'chart'),
-    'Welke ontwikkeling zie je?', ['Zowel inwoners als fabrieksbanen nemen toe.','De stad raakt leeg.','Alle inwoners hebben een fabrieksbaan.'],0,
-    'Volg beide lijnen naar rechts.','Het model koppelt fabrieksbanen aan instroom en laat ook bevolkingsgroei zien.'],
-  ['Ruimte om te wonen','Vergelijk inwoners en woonplekken bij weinig woningbouw.',at(1870,lowHouse,'chart','housing',highHouse),
-    'Wat betekent de ruimte tussen de twee doorgetrokken lijnen?', ['Het rijtje fabrieken wordt langer.','Het model heeft minder woonplekken dan inwoners.','De huur blijft per definitie gelijk.'],1,
-    'Lees eerst de legenda. De stippellijnen horen bij een andere proef.','De afstand tussen inwoners en woonplekken laat zien hoe groot het tekort in het model is.'],
-  ['Mechanisatie vergelijken','In beide proeven zijn investeringen, transport en woningbouw gelijk. De doorgetrokken lijn gebruikt meer machines.',at(1870,highMachines,'chart','production',lowMachines),
-    'Welke uitkomst past bij de twee lijnen?', ['Machines verminderen de productie in deze proef.','De twee proeven hebben dezelfde productie.','Meer machines verhogen de productie in deze proef.'],2,'Vergelijk beide lijnen in hetzelfde jaar.','In de berekening levert elke baan bij meer mechanisatie meer productie op.',
-    {prompt:'Welke extra meting heb je nodig om te onderzoeken of meer productie ook meer fabrieksbanen betekent?',answers:['Het aantal fabrieksbanen per proef.','De titel van de grafiek.','Alleen de productiewaarde in 1780.'],correct:0,hint:'Productie per werknemer en totale werkgelegenheid zijn aparte grootheden.',why:'De banenreeks maakt het mogelijk de productiegroei naast de verandering in werkgelegenheid te leggen.'}],
-  ['Kinderarbeid en toezicht','Vergelijk kinderarbeid bij sterker en weinig toezicht.',at(1880,strict,'chart','labour',presets.basis),
-    'Waarom gaan de lijnen voor kinderarbeid na de jaren 1830 uiteen?', ['De proef met sterk toezicht gebruikt vanaf de eerste stap na 1833 een lagere kinderarbeidsfactor.','De wet verplicht kinderen vanaf 1833 tot fabriekswerk.','Woningen verdwijnen door inspecties.'],0,'Vergelijk wanneer het verschil begint.','Het model laat toezicht vanaf 1835 meewegen. In het echt hing naleving af van sector, plaats en controle.'],
-  ['Geldloon en huur','Bekijk de lijnen voor geldloon, huur en loon na huurdruk in een stad met weinig woningen.',at(1890,lowHouse,'chart','income'),
-    'Waarom kan het loon na huurdruk lager blijven dan het geldloon?', ['De loonindex telt fabrieken.','Bij stijgende huur houdt een arbeider minder over.','De huur verandert nooit.'],1,'Zoek de huurindex. Bedenk wat een huishouden aan huur kwijt is.','Een hoger geldloon leidt bij hoge woonlasten tot minder ruimte in het huishoudbudget.'],
-  ['Transport en bewijs','Bekijk twee productiecurves. Alleen het transport verschilt.',at(1865,presets.spoor,'chart','production',road),
-    'Wat bewijst de simulatie?', ['Elke werkelijke stad groeide even snel.','De precieze fabrieksopbrengst van Manchester is bekend.','Je kunt zien welk effect de gekozen rekenregels aan transport geven.'],2,'De lijnen bestaan uit modelwaarden.','Voor een uitspraak over Manchester heb je historische cijfers nodig.',
-    {prompt:'Kies de sterkste aanvullende bron om het verband rond Manchester te onderzoeken.',answers:['Vrachtstatistiek en productiegegevens van vóór en na de spooropening, met aandacht voor andere veranderingen.','Eén hedendaagse foto van een stoomtrein.','Een modelgrafiek van een ander lab.'],correct:0,hint:'Je zoekt historische metingen op meerdere datums.',why:'Met gegevens over vracht én productie kun je verbanden toetsen, terwijl andere ontwikkelingen een mogelijke verklaring blijven.'}]
-]);
-
-practice[1].alternate = {label:'Bekijk de proef met meer woningen',state:at(1870,highHouse,'chart','housing',lowHouse)};
-practice[2].alternate = {label:'Vergelijk ook de fabrieksbanen',state:at(1870,highMachines,'chart','growth',lowMachines)};
-
 $('#bronnen').innerHTML = `<p>Leerdoelen: urbanisatie verklaren, productie onderscheiden van werk en loon, wet en naleving onderscheiden. Vmbo leest stadsbeeld en grafiek. Havo/vwo vergelijkt gecontroleerde proeven en bronnen.</p>
   <p><strong>Aannames.</strong> Eén stap duurt vijf jaar. Investeringen en bereikbaarheid voegen fabrieken toe. Meer mechanisatie verhoogt de productie per baan, maar verlaagt de arbeidsvraag per fabriek. Banen trekken bewoners uit een ommeland. De bevolking groeit ook zonder verhuizing. Eén woning biedt vijf plaatsen. Een tekort verhoogt de huurindex. De loonmaat combineert geldloon en een vereenvoudigd huurgewicht van 34%. Voedselprijzen, ziekte, lonen per leeftijd en geslacht en de huishoudgrootte ontbreken.</p>
-  <p><strong>Tijd en grenzen.</strong> De transport- en toezichtinstellingen zijn zelfstandige scenario's. De spooroptie werkt vanaf 1830. Fabriekstoezicht werkt vanaf modeljaar 1835 als verwijzing naar de Britse Factory Act van 1833. Toezicht verlaagt in dit model alleen de kinderarbeid. Het loon verandert er niet door. De Nederlandse ijkpunten veranderen de stad niet. De fictieve textielstad en haar indexcijfers zijn geen historische statistiek. Origineel stadsbeeld.</p>
+  <p><strong>Tijd en grenzen.</strong> De transport- en toezichtinstellingen zijn zelfstandige scenario's. De spooroptie werkt vanaf 1830. Fabriekstoezicht werkt vanaf modeljaar 1835 als verwijzing naar de Britse Factory Act van 1833. Toezicht verlaagt in dit model alleen de kinderarbeid. Het loon verandert er niet door. Een woningtekort verhoogt in dit model ook de kinderarbeid (gezinnen hebben extra inkomen nodig); dat is een vereenvoudigde aanname, geen gemeten verband. De ijkpunten in de tijdlijn veranderen de stad niet; de keuze van de stad wel. De fictieve Britse textielstad en haar indexcijfers zijn geen historische statistiek. Origineel stadsbeeld: poppetjes per huis tonen de bezetting (5 = vol), kleine poppetjes bij de fabrieken staan elk voor ongeveer 100 kinderen, de rook groeit met mechanisatie.</p>
+  <p><strong>Oefenen.</strong> Vier niveaus en <em>Alles door elkaar</em>: grafiek en stad lezen, onderzoeken (eerst voorspellen, dan het model laten lopen, dan verklaren), tijd en wetten, en model en werkelijkheid. Een voorspelling telt niet mee voor de score; de verklaring wel. </p>
+  <p><strong>Nederlandse stad: Enschede in Twente (vmbo GS/K/6).</strong> Gekozen boven Tilburg (wol) omdat Twente het bekendste voorbeeld van late Nederlandse industrialisatie in de textiel is en de bronnen er duidelijke ijkjaren voor geven. Startwaarden en regels: (1) rond 1795 werkten in Twente zo'n 6.000 wevers thuis (huisnijverheid): het model start daarom zonder fabrieken, met een groot ommeland (26.000) en 8.300 inwoners; (2) de eerste stoomspinnerij van Twente kwam in 1830 in Almelo, de Enschedese katoenspinnerij in 1835; vóór 1830 werkt mechanisatie in het model niet en tussen 1830 en 1850 groeien fabrieken half zo snel; (3) vóór de stadsbrand van 1862 hadden 16 fabrieken in en rond Enschede een stoommachine; na 1850 groeien fabrieken sneller (factor 1,5); (4) de gemeente Enschede (huidige grenzen) telde 11.750 inwoners in 1850; het model is daarop afgesteld (ongeveer 11.700 in 1850 bij de standaardinstellingen); (5) spoor Zutphen–Hengelo–Enschede vanaf 1 juli 1866; (6) in 1854 werkten bij de Enschedese katoenspinnerij 77 jongens en 73 meisjes naast 79 mannen en 5 vrouwen; het model rekent voorzichtig met een kinderaandeel van 30% (Britse stad 25%), omdat niet alle jongens en meisjes jonger dan twaalf waren; (7) het Kinderwetje van Van Houten (1874) werkt vanaf modeljaar 1875, maar het voorzag niet in toezicht: zonder inspectie werkt een wet in het model hoogstens als de beperkte fabriekswet; (8) de Arbeidswet van 1889 en de arbeidsinspectie van 1890 geven vanaf 1890 het volle effect. Er wordt in Twente niet naar het platteland teruggetrokken (geen negatieve migratie): wie geen fabriekswerk had, bleef thuis weven. Bronnen: ${sourceLink('mip-enschede')}, ${sourceLink('mip-twente')}, ${sourceLink('canon-kinder')}, ${sourceLink('cbs-kinderwet')}, ${sourceLink('techniek-nl')}. De cijfers zijn afgerond; de modelwaarden na 1850 zijn geen statistiek van Enschede.</p>
   <ul>${Object.keys(sources).map(id=>`<li>${sourceLink(id)}</li>`).join('')}</ul>`;
 
 mount({
-  restore,paint,caption,explore,sync,bind,lessons,tasks:practice,
+  restore,paint,caption,explore,sync,bind,lessons,levels,
   reference:'<section class="card"><h2>Feiten en berekeningen</h2><p>Een wetstekst vertelt welke regel werd afgesproken. Een inspectieverslag kan vertellen hoe die regel in de praktijk werkte. De grafiek hoort bij jouw instellingen en de regels van dit model.</p></section>'
 });

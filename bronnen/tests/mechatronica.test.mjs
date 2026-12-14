@@ -196,10 +196,11 @@ test('Diagnose telt onjuiste metingen en ondersteunt meerdere meetpaden',()=>{
   assert.equal(measure(b,'source','Stroom').valid,false);
   measureBy(b,'wire');assert.equal(b.unnecessary,2);
 });
-test('Dertig modules en 240 verschillende opdrachten',()=>{
-  assert.equal(robot.length+control.length+systems.length,30);
+test('Eenendertig modules en 248 verschillende opdrachten (met de thermostaat-instap)',()=>{
+  assert.equal(robot.length+control.length+systems.length,31);
+  assert.equal(control[0].id,'thermostaat');
   const questions=[...robot,...control].flatMap(m=>m.questions);
-  assert.equal(questions.length+tasks.length+systems.flatMap(s=>s.cases).length,240);
+  assert.equal(questions.length+tasks.length+systems.flatMap(s=>s.cases).length,248);
   assert.equal(new Set(questions.map(q=>q.prompt)).size,questions.length);
   assert.ok(questions.every(q=>q.options.length===3&&q.options.every(Boolean)&&q.feedback));
   for(const system of systems)assert.equal(new Set(system.cases.map(c=>c.cause)).size,8);

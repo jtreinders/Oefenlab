@@ -8,6 +8,14 @@ const oefen = ({opzet, regels, doel, letop, variatie}) => `<dl class="tactiek-oe
   <dt>Opzet</dt><dd>${opzet}</dd><dt>Regels</dt><dd>${regels}</dd><dt>Teamfunctie</dt><dd>${doel}</dd>
   <dt>Let op</dt><dd>${letop}</dd><dt>Makkelijker / moeilijker</dt><dd>${variatie}</dd></dl>`;
 
+// Vaste standen voor borden (fracties van het veld, vanuit team A gezien).
+// hulpStand: basketbal, bal bij speler 2 op de rechtervleugel; verdedigers naar afstand van de bal en de helplijn.
+export const hulpStand = {bal:[.8,.83], B2:[.82,.79], B4:[.92,.86], B1:[.74,.6], B3:[.82,.44], B5:[.9,.47]};
+// verdedigStand: volleybal, B valt aan via zijn positie 4; A blokt met twee en verdedigt in zones.
+export const verdedigStand = {A2:[.47,.8], A3:[.47,.69], A4:[.32,.2], A1:[.18,.92], A5:[.17,.16], A6:[.08,.5], B4:[.53,.82], bal:[.545,.85]};
+// gameLine: hockey, bal bij de rechtsachter; de middelste verdediger staat naast en achter de spits van B.
+export const gameLine = {A3:[.17,.42], bal:[.225,.77]};
+
 const drills = {
   blok: {naam:'Blok schuiven', w:40, h:30, bal:[.04,.2], spelers:[
     ['v',.4,.15,'7'],['v',.4,.38,'6'],['v',.4,.62,'8'],['v',.4,.85,'11'],['v',.62,.15,'2'],['v',.62,.38,'3'],['v',.62,.62,'4'],['v',.62,.85,'5'],
@@ -58,6 +66,48 @@ const drills = {
   handbal32: {naam:'3 tegen 2 voor de 9 meter', w:20, h:20, doelen:[[.98,.5,1,3]], bal:[.3,.5], spelers:[
     ['a',.3,.2],['a',.3,.5],['a',.3,.8],['v',.62,.4],['v',.62,.6],['k',.97,.5]],
     pijlen:[{van:[.3,.5],naar:[.3,.2],soort:'pass'},{van:[.3,.2],naar:[.6,.15],soort:'loop'}]},
+  dubbel: {naam:'Dubbele verdediging: 1 tegen 2', w:30, h:25, doelen:[[.02,.5,1,3.66]], bal:[.82,.56], spelers:[
+    ['a',.8,.5],['v',.55,.42,'1'],['v',.4,.66,'2'],['k',.03,.5]],
+    pijlen:[{van:[.55,.42],naar:[.68,.5],soort:'druk'},{van:[.8,.5],naar:[.5,.78],soort:'loop'},{van:[.4,.66],naar:[.45,.74],soort:'schuif'}]},
+  hockeyspitsen: {naam:'Twee spitsen tegen twee verdedigers', w:45, h:40, doelen:[[.98,.5,1,3.66]], bal:[.06,.5], spelers:[
+    ['n',.04,.5,'A'],['a',.5,.36,'10'],['a',.55,.64,'11'],['v',.66,.38],['v',.7,.62],['k',.96,.5]],
+    pijlen:[{van:[.5,.36],naar:[.36,.4],soort:'loop'},{van:[.55,.64],naar:[.84,.56],soort:'loop'},{van:[.06,.5],naar:[.36,.42],soort:'pass'}]},
+  drukfh: {naam:'Druk naar de forehand: 3 tegen 2', w:45, h:45, doelen:[[.02,.5,1,3.66],[.98,.25,1,2],[.98,.75,1,2]], bal:[.2,.33], spelers:[
+    ['k',.03,.5],['a',.18,.3,'A'],['a',.22,.72,'B'],['v',.44,.2,'R'],['v',.46,.5,'Q'],['v',.48,.82,'P']],
+    pijlen:[{van:[.44,.2],naar:[.24,.26],soort:'druk'},{van:[.46,.5],naar:[.3,.48],soort:'schuif'},{van:[.48,.82],naar:[.3,.76],soort:'schuif'},{van:[.18,.3],naar:[.22,.72],soort:'pass'}]},
+  drukpartij: {naam:'Partij: druk zetten met drie doeltjes', w:55, h:50, doelen:[[.02,.5,1,3.66],[.98,.2,1,2],[.98,.5,1,2],[.98,.8,1,2]], bal:[.16,.48], spelers:[
+    ['k',.03,.5],['a',.16,.5],['a',.2,.2],['a',.2,.8],['a',.4,.35],['a',.4,.65],
+    ['v',.3,.4],['v',.3,.68],['v',.34,.18],['v',.55,.5],['v',.55,.82]],
+    pijlen:[{van:[.3,.4],naar:[.2,.46],soort:'druk'},{van:[.34,.18],naar:[.26,.3],soort:'schuif'}]},
+  gameline: {naam:'Game line in viertallen', w:40, h:30, bal:[.28,.86], spelers:[
+    ['a',.27,.15,'L'],['a',.2,.42,'C'],['a',.27,.85,'R'],['v',.42,.5,'S']],
+    pijlen:[{van:[.27,.85],naar:[.2,.44],soort:'pass'},{van:[.2,.42],naar:[.27,.17],soort:'pass'}]},
+  opbouwpartij: {naam:'Opbouwen tegen druk: 7 tegen 6', w:55, h:50, doelen:[[.02,.5,1,3.66],[.98,.2,1,2],[.98,.5,1,2],[.98,.8,1,2]], bal:[.16,.5], spelers:[
+    ['k',.03,.5],['a',.15,.5],['a',.19,.16],['a',.19,.84],['a',.42,.3],['a',.42,.7],['a',.6,.5],
+    ['v',.3,.5],['v',.32,.2],['v',.32,.8],['v',.52,.36],['v',.52,.64],['v',.7,.5]],
+    pijlen:[{van:[.15,.5],naar:[.19,.18],soort:'pass'},{van:[.19,.16],naar:[.42,.3],soort:'pass'}]},
+  penetratie: {naam:'Spelverdeler loopt in vanaf positie 1', w:9, h:9, bal:[.32,.28], spelers:[
+    ['a',.2,.82,'SV'],['a',.3,.25,'5'],['a',.88,.14,'4'],['n',.6,.03,'T']],
+    pijlen:[{van:[.2,.82],naar:[.86,.62],soort:'loop'},{van:[.3,.25],naar:[.84,.6],soort:'pass'},{van:[.86,.62],naar:[.86,.18],soort:'pass'}]},
+  rotatiespel: {naam:'6 tegen 6: wie draait als eerste rond?', w:18, h:9, bal:[.05,.85], spelers:[
+    ['a',.07,.81,'1'],['a',.2,.81,'2'],['a',.2,.5,'3'],['a',.2,.19,'4'],['a',.07,.19,'5'],['a',.07,.5,'6'],
+    ['v',.8,.19],['v',.8,.5],['v',.8,.81],['v',.93,.81],['v',.93,.5],['v',.93,.19]],
+    pijlen:[{van:[.2,.81],naar:[.09,.83],soort:'loop'},{van:[.07,.81],naar:[.07,.55],soort:'loop'}]},
+  verdediging4: {naam:'4 tegen 4 met één blokker', w:18, h:9, bal:[.6,.84], spelers:[
+    ['a',.58,.82,'4'],['a',.7,.5],['n',.64,.98,'T'],
+    ['v',.47,.8,'B'],['v',.18,.92,'L'],['v',.16,.16,'D'],['v',.08,.5,'6']],
+    pijlen:[{van:[.58,.82],naar:[.18,.2],soort:'pass'},{van:[.18,.92],naar:[.26,.86],soort:'schuif'}]},
+  spots20: {naam:'Vijf plekken en twintig passes', w:15, h:14, doelen:[[.92,.5,.5,1.8]], bal:[.3,.52], spelers:[
+    ['a',.3,.5,'1'],['a',.48,.88,'2'],['a',.48,.12,'3'],['a',.86,.96,'4'],['a',.86,.04,'5']],
+    pijlen:[{van:[.3,.5],naar:[.47,.85],soort:'pass'},{van:[.3,.5],naar:[.82,.5],soort:'loop'},{van:[.48,.12],naar:[.32,.46],soort:'loop'},{van:[.86,.04],naar:[.5,.12],soort:'loop'}]},
+  fluitje: {naam:'Fluitje: dribbelen en uitspelen', w:15, h:14, doelen:[[.92,.5,.5,1.8]], bal:[.5,.86], spelers:[
+    ['a',.3,.5,'1'],['a',.48,.88,'2'],['a',.48,.12,'3'],['a',.86,.96,'4'],['a',.86,.04,'5'],
+    ['v',.36,.52],['v',.55,.8],['v',.55,.2],['v',.8,.88],['v',.8,.14]],
+    pijlen:[{van:[.48,.88],naar:[.78,.62],soort:'loop'},{van:[.86,.04],naar:[.8,.42],soort:'loop'},{van:[.3,.5],naar:[.26,.66],soort:'loop'},{van:[.78,.62],naar:[.86,.94],soort:'pass'}]},
+  shell: {naam:'Vier tegen vier: verschuiven bij elke pass', w:15, h:14, doelen:[[.92,.5,.5,1.8]], bal:[.6,.9], spelers:[
+    ['a',.36,.32],['a',.36,.68],['a',.6,.08],['a',.6,.92],
+    ['v',.64,.84],['v',.44,.62],['v',.5,.44],['v',.72,.5]],
+    pijlen:[{van:[.6,.92],naar:[.36,.7],soort:'pass'},{van:[.72,.5],naar:[.66,.2],soort:'schuif'},{van:[.5,.44],naar:[.44,.36],soort:'schuif'}]},
   eentegeneen: {naam:'1 tegen 1 verdedigen', w:20, h:20, doelen:[[.98,.5,1,3]], bal:[.35,.5], spelers:[
     ['a',.35,.5],['v',.55,.5],['k',.97,.5]],
     pijlen:[{van:[.35,.5],naar:[.6,.3],soort:'loop'},{van:[.55,.5],naar:[.58,.38],soort:'schuif'}]}
@@ -139,77 +189,281 @@ export const kaarten = {
       {titel:'Twee soorten opstellingen', tekst:'<p>In basketbal kies je een opstelling voor de aanval én een voor de verdediging.</p><p>Bij <strong>mandekking</strong> volgt elke verdediger één vaste aanvaller. Bij <strong>zoneverdediging</strong> verdedigt elke speler een gebied.</p>',
         bord:{A:'5 buiten', B:'Mandekking'}},
       {titel:'Spacing', tekst:'<p><strong>Spacing</strong> is de ruimte tussen aanvallers. Staan aanvallers ver uit elkaar, dan moeten verdedigers ver lopen om te helpen. Er ontstaat dan ruimte om naar de basket te gaan.</p><p>Het bord telt vier gebieden: links, midden, rechts en bij de basket.</p>',
-        bord:{A:'5 buiten', B:'Mandekking', zones:true}}
+        bord:{A:'5 buiten', B:'Mandekking', zones:true}},
+      {titel:'Passes van de bal', tekst:'<p>Hoe ver staat een aanvaller van de bal? Tel het aantal <strong>korte passes</strong> dat nodig is.</p>' + L('Speler 2 heeft de bal.', 'Speler 1 en 4 staan één pass van de bal.', 'Speler 3 staat twee passes van de bal, speler 5 drie.') + '<p>Hoe verder een aanvaller van de bal staat, hoe verder zijn verdediger van hem af mag staan.</p>',
+        bord:{A:'5 buiten', B:'Mandekking', zet:hulpStand, pijlen:[{van:'A2',naar:'A1',soort:'pass',label:'1 pass'},{van:'A1',naar:'A3',soort:'pass',label:'2'},{van:'A3',naar:'A5',soort:'pass',label:'3'}]}},
+      {titel:'De helplijn', tekst:'<p>Trek in gedachten een lijn van basket naar basket, door het midden van het veld. Dat is de <strong>helplijn</strong>.</p><p>Staat de bal aan één kant? Dan staan de verdedigers aan de andere kant op of bij die lijn. Van daaruit kunnen ze snel helpen.</p>',
+        bord:{A:'5 buiten', B:'Mandekking', zet:hulpStand, lijnen:[{y:.5, label:'helplijn'}], nadruk:['B3','B5']}}
     ]},
-    {id:'5 buiten', naam:'5 buiten', stappen:[
-      {titel:'Gedachte en kern', tekst:'<p>Alle vijf aanvallers staan buiten de driepuntslijn. Het vak onder de basket is leeg.</p>' + L('<strong>Kernidee:</strong> veel ruimte om naar de basket te dribbelen of te snijden.', 'Sterk tegen een zone: in de hoeken en op de vleugels heb je overtal.', 'Zwak: niemand staat dichtbij voor de rebound (de bal die terugkaatst na een gemiste worp).'),
-        bord:{A:'5 buiten', B:'2-3 zone', zones:true, pijlen:[{van:'A1',naar:'A3',soort:'pass'},{van:'A3',naar:'A5',soort:'pass'}]}},
-      {titel:'Train het: pass en snijd', tekst:oefen({opzet:'Halfveld, 3 tegen 3.', regels:'Na elke pass snijdt de passer naar de basket. Een medespeler vult de lege plek op.', doel:'Aanvallen: ruimte maken en benutten.', letop:'Na het snijden loop je door naar een lege hoek als je de bal niet krijgt.', variatie:'Makkelijker: verdedigers mogen niet onderscheppen. Moeilijker: maximaal twee keer dribbelen.'}),
-        drill:'passsnij'}
+    {id:'5 buiten', naam:'5 buiten (5-out)', stappen:[
+      {titel:'Waarom kies je 5 buiten?', tekst:'<p>Alle vijf aanvallers staan op een vaste plek buiten de driepuntslijn: de <strong>top</strong>, twee <strong>vleugels</strong> en twee <strong>hoeken</strong>. Het vak onder de basket blijft leeg.</p><p><strong>De gedachte:</strong> veel ruimte om te snijden en te dribbelen. De verdediging moet steeds bewegen tot er een fout ontstaat.</p>',
+        bord:{A:'5 buiten', B:'Mandekking', nadruk:['A1','A2','A3','A4','A5']}},
+      {titel:'Sterke kanten', tekst:L('Het vak onder de basket is leeg. Elke snijbeweging en elke dribbel naar binnen heeft ruimte.', 'Helpt een verdediger, dan laat hij een schutter vrij.', 'Tegen een zone heb je op de vleugels en in de hoeken overtal.'),
+        bord:{A:'5 buiten', B:'2-3 zone', zones:true}},
+      {titel:'Zwakke kanten', tekst:L('Niemand staat vast dicht bij de basket. Je moet de rebound goed regelen.', 'Iedereen moet kunnen vangen, passen, snijden en schieten.', 'Veel dribbelen op de plaats maakt de aanval stil. De verdediging krijgt dan tijd om te herstellen.'),
+        bord:{A:'5 buiten', B:'Mandekking', zones:true}},
+      {titel:'Tactiek bij aanvallen: pass en snijd', tekst:'<p>Wie passt, snijdt meteen naar de basket. Dat heet <strong>give-and-go</strong>. Krijg je de bal niet terug? Loop dan door naar een lege plek, weg van de bal.</p><p>De anderen schuiven één plek op. Zo blijven alle vijf plekken gevuld. Dat heet <strong>de plek vullen</strong>.</p>',
+        bord:{A:'5 buiten', B:'Mandekking', pijlen:[{van:'A1',naar:'A2',soort:'pass'},{van:'A1',naar:[.9,.52],soort:'loop',label:'snijden'},{van:'A3',naar:[.69,.44],soort:'loop',label:'plek vullen'},{van:'A5',naar:[.8,.17],soort:'loop'}]}},
+      {titel:'Tactiek bij aanvallen: backdoor en dribbel', tekst:'<p>Staat je verdediger in de passlijn? Snijd dan achter hem langs naar de basket. Dat is een <strong>backdoor</strong>.</p><p>Dribbel pas naar binnen als de verdediging uit positie is. Bijvoorbeeld als je verdediger op je af komt rennen, of na vijf passes. Bij zo’n dribbel snijdt één speler mee. De andere drie <strong>spotten op</strong>: ze staan klaar om te schieten achter de driepuntslijn.</p>',
+        bord:{A:'5 buiten', B:'Mandekking', zet:{B3:[.78,.2]}, pijlen:[{van:'A3',naar:[.92,.4],soort:'loop',label:'backdoor'},{van:'A1',naar:[.9,.42],soort:'pass'}]}},
+      {titel:'Tactiek bij verdedigen: rebound en safety', tekst:'<p>Ook in de aanval denk je aan verdedigen. Bij een schot gaan drie spelers het vak onder de basket in. Ze vormen een <strong>reboundriehoek</strong>.</p><p>De speler op de top loopt terug tot de middencirkel. Hij is de <strong>safety</strong>: hij houdt een snelle tegenaanval tegen.</p>',
+        bord:{A:'5 buiten', B:'Mandekking', pijlen:[{van:'A3',naar:[.88,.36],soort:'loop'},{van:'A5',naar:[.93,.32],soort:'loop'},{van:'A4',naar:[.9,.7],soort:'loop'},{van:'A1',naar:[.53,.5],soort:'schuif',label:'safety'}]}},
+      {titel:'Omschakelen', tekst:'<p><strong>Na balverlies:</strong> de safety staat al terug. De anderen sprinten ook terug en zoeken hun eigen aanvaller.</p><p><strong>Na balwinst:</strong> is er overtal, scoor dan snel. Is dat er niet? Loop dan naar de vijf plekken en begin opnieuw.</p>',
+        bord:{A:'5 buiten', B:'Mandekking', pijlen:[{van:'A1',naar:[.55,.5],soort:'schuif',label:'terug'}]}},
+      {titel:'Train het: vijf plekken, twintig passes', tekst:oefen({opzet:'Halfveld met vijf kruisjes op de vloer: top, twee vleugels en twee hoeken. Vijf aanvallers, nog zonder verdedigers.', regels:'Speel twintig passes. Na elke pass snijdt de passer naar de basket en loopt door naar een lege plek. De anderen vullen de plekken op. Wie de twintigste pass krijgt, schiet.', doel:'Aanvallen: spacing en timing van pass en snijd.', letop:'Vang de bal klaar om te schieten, te passen of te dribbelen. Ga pas naar de bal als de speler vóór jou hem krijgt.', variatie:'Makkelijker: tien passes. Moeilijker: verdedigers erbij en de backdoor toestaan.'}),
+        drill:'spots20'},
+      {titel:'Train het: fluitje', tekst:oefen({opzet:'Halfveld, 5 tegen 5. De aanval staat op de vijf plekken.', regels:'Speel de bal rond. Op het fluitje dribbelt de speler met de bal naar de basket. Eén speler snijdt mee, de andere drie spotten op. Speel de vrije speler aan.', doel:'Aanvallen: dribbelen en uitspelen. Verdedigen: helpen en herstellen.', letop:'Spot op in de richting waar je verdediger níét staat. Zo maak je een vrije passlijn.', variatie:'Makkelijker: verdedigers blijven passief. Moeilijker: na de eerste pass naar buiten moet de bal nog één keer door.'}),
+        drill:'fluitje'}
     ]},
     {id:'4 buiten, 1 binnen', naam:'4 buiten, 1 binnen', stappen:[
-      {titel:'Gedachte en kern', tekst:'<p>Vier spelers staan buiten. Eén speler, vaak de langste, speelt dicht bij de basket.</p>' + L('<strong>Kernidee:</strong> een vast aanspeelpunt bij de basket, ook voor de rebound.', 'Zwak: tegen een 2-3 zone staat de binnenspeler in het sterkste deel van de zone (1 tegen 3).'),
+      {titel:'Waarom kies je 4 buiten, 1 binnen?', tekst:'<p>Vier spelers staan buiten. Eén speler, vaak de langste, speelt dicht bij de basket.</p><p><strong>De gedachte:</strong> een vast aanspeelpunt bij de basket, ook voor de rebound.</p>',
+        bord:{A:'4 buiten, 1 binnen', B:'Mandekking', nadruk:['A5']}},
+      {titel:'Sterke kanten', tekst:L('De binnenspeler kan scoren vlak bij de basket.', 'Hij staat al klaar voor de rebound.', 'Helpt een verdediger bij de binnenspeler, dan komt er buiten iemand vrij.'),
+        bord:{A:'4 buiten, 1 binnen', B:'Mandekking', zones:true}},
+      {titel:'Zwakke kanten', tekst:L('Het vak onder de basket is minder leeg. Er is minder ruimte om te snijden.', 'Tegen een 2-3 zone staat de binnenspeler in het sterkste deel van de zone: 1 tegen 3.'),
         bord:{A:'4 buiten, 1 binnen', B:'2-3 zone', zones:true, nadruk:['A5']}},
+      {titel:'Tactiek bij aanvallen', tekst:'<p>Speel de binnenspeler aan als hij zijn verdediger op zijn rug heeft. Hij kan dan draaien en scoren.</p><p>Komt er hulp? Dan speelt hij de bal terug naar buiten, naar de speler wiens verdediger kwam helpen.</p>',
+        bord:{A:'4 buiten, 1 binnen', B:'Mandekking', pijlen:[{van:'A2',naar:'A5',soort:'pass'},{van:'A5',naar:'A4',soort:'pass',label:'terug naar buiten'}]}},
+      {titel:'Tactiek bij verdedigen', tekst:'<p>Na een schot gaat de binnenspeler altijd voor de rebound. Eén guard loopt terug als safety.</p>',
+        bord:{A:'4 buiten, 1 binnen', B:'Mandekking', pijlen:[{van:'A1',naar:[.53,.4],soort:'schuif',label:'safety'}]}},
+      {titel:'Omschakelen', tekst:'<p><strong>Na balwinst:</strong> de guards dribbelen of passen snel naar voren. De binnenspeler loopt mee naar het vak.</p><p><strong>Na balverlies:</strong> de binnenspeler is het langzaamst terug. De safety houdt de bal op tot hij er is.</p>',
+        bord:{A:'4 buiten, 1 binnen', B:'Mandekking'}},
       {titel:'Train het: screen', tekst:oefen({opzet:'Halfveld, 2 tegen 2.', regels:'De binnenspeler zet een screen: hij gaat stilstaan naast de verdediger van de balbezitter. De balbezitter dribbelt langs het screen. De screener draait naar de basket.', doel:'Aanvallen: een medespeler vrijmaken.', letop:'Een screen is stilstaan, niet duwen.', variatie:'Makkelijker: verdedigers wisselen niet. Moeilijker: verdedigers mogen wisselen.'}),
         drill:'screen'}
     ]},
     {id:'Mandekking', naam:'Mandekking', stappen:[
-      {titel:'Gedachte en kern', tekst:'<p>Iedere verdediger heeft een eigen aanvaller. Hij staat tussen die aanvaller en de basket.</p>' + L('<strong>Kernidee:</strong> overal gelijk aantal (1 tegen 1). Iedereen weet wie hij moet tegenhouden.', 'Zwak: een screen of een snelle snijbeweging kan één aanvaller vrijmaken.'),
+      {titel:'Waarom kies je mandekking?', tekst:'<p>Iedere verdediger heeft één eigen aanvaller. Hij staat tussen die aanvaller en de basket.</p><p><strong>De gedachte:</strong> iedereen weet wie hij moet tegenhouden. En samen helpen ze elkaar. Voor jonge spelers is dit de basis van verdedigen.</p>',
+        bord:{A:'5 buiten', B:'Mandekking'}},
+      {titel:'Sterke kanten', tekst:L('Overal 1 tegen 1: iedereen heeft een duidelijke taak.', 'Je kunt druk zetten op de bal.', 'Je leert helpen en herstellen. Dat heb je bij elke verdediging nodig.'),
         bord:{A:'4 buiten, 1 binnen', B:'Mandekking', zones:true}},
+      {titel:'Zwakke kanten', tekst:L('Een screen of een snelle snijbeweging kan een aanvaller vrijmaken.', 'Is één verdediger te traag, dan moet het hele team helpen.', 'Het kost veel energie.'),
+        bord:{A:'5 buiten', B:'Mandekking', zet:{B3:[.78,.2]}, pijlen:[{van:'A3',naar:[.92,.4],soort:'loop',label:'backdoor'}]}},
+      {titel:'Tactiek bij verdedigen: afstand en houding', tekst:'<p>Bij de bal sta je zo dicht dat je de bal kunt aanraken.</p>' + L('<strong>Eén pass van de bal:</strong> je ontzegt de pass. Je arm staat in de passlijn.', '<strong>Verder van de bal:</strong> je staat open, met je rug naar de achterlijn. Je ziet de bal én je man.', 'Denk aan een driehoek: bal, jij en je man. Je moet beide kunnen zien.'),
+        bord:{A:'5 buiten', B:'Mandekking', zet:hulpStand}},
+      {titel:'Tactiek bij verdedigen: bewegen bij de pass', tekst:'<p>Elke keer dat de bal beweegt, beweeg jij ook. Doe dat al terwijl de bal onderweg is.</p><p>Spring een stap richting de bal. Dan kan je man niet tussen jou en de bal door snijden.</p>',
+        bord:{A:'5 buiten', B:'Mandekking', zet:hulpStand, pijlen:[{van:'A2',naar:'A1',soort:'pass'},{van:'B2',naar:[.8,.7],soort:'schuif',label:'naar de bal'}]}},
+      {titel:'Tactiek bij aanvallen: snel na balwinst', tekst:'<p>Mandekking zet druk op de bal. Win je de bal, dan staat iedereen dicht bij een aanvaller van de ander. Sprint meteen naar voren.</p><p>Zijn er meer aanvallers dan verdedigers? Maak dan snel een makkelijke score.</p>',
+        bord:{A:'5 buiten', B:'Mandekking', pijlen:[{van:'B1',naar:[.4,.5],soort:'loop',label:'snel naar voren'}]}},
+      {titel:'Omschakelen', tekst:'<p>Na een score of balverlies zoekt iedere speler eerst zijn eigen aanvaller. Roep zijn nummer.</p><p>Wie het dichtst bij de bal is, stopt eerst de dribbel. Daarna wissel je terug naar je eigen man.</p>',
+        bord:{A:'5 buiten', B:'Mandekking'}},
       {titel:'Train het: 1 tegen 1', tekst:oefen({opzet:'Vanaf de vleugel, 1 tegen 1 op één basket.', regels:'De aanvaller probeert te scoren. De verdediger blijft tussen aanvaller en basket.', doel:'Verdedigen: de 1-tegen-1.', letop:'Lage houding, kleine snelle stapjes, niet kruisen met je benen.', variatie:'Makkelijker: aanvaller mag maar twee keer dribbelen. Moeilijker: aanvaller start met de bal al in beweging.'}),
-        drill:'eentegeneen'}
+        drill:'eentegeneen'},
+      {titel:'Train het: vier tegen vier', tekst:oefen({opzet:'Halfveld, 4 tegen 4. De aanvallers staan op vier plekken rond de driepuntslijn.', regels:'De aanval speelt de bal rond zonder te dribbelen. Bij elke pass schuiven alle verdedigers naar hun nieuwe plek. Na vijf keer van kant wisselen mag de aanval scoren.', doel:'Verdedigen: helplijn, afstand en bewegen bij de pass.', letop:'Sta op je nieuwe plek als de bal gevangen wordt, niet pas daarna.', variatie:'Makkelijker: aanvallers staan stil. Moeilijker: aanvallers mogen snijden en dribbelen.'}),
+        drill:'shell'}
     ]},
     {id:'2-3 zone', naam:'2-3 zone', stappen:[
-      {titel:'Gedachte en kern', tekst:'<p>Twee verdedigers staan voor, drie achter. Samen beschermen ze het vak onder de basket.</p>' + L('<strong>Kernidee:</strong> sterk bij de basket (overtal), dus weinig makkelijke punten van dichtbij.', 'Zwak: in de hoeken en op de vleugels staat de aanval in overtal. Goede afstandsschutters krijgen ruimte.'),
+      {titel:'Waarom kies je de 2-3 zone?', tekst:'<p>Twee verdedigers staan voor, drie achter. Iedereen verdedigt een gebied.</p><p><strong>De gedachte:</strong> het vak onder de basket dicht. De tegenstander moet van ver schieten.</p>',
+        bord:{A:'5 buiten', B:'2-3 zone'}},
+      {titel:'Sterke kanten', tekst:L('Bij de basket heb je overtal. Weinig makkelijke punten van dichtbij.', 'Goed tegen een team met een sterke binnenspeler of zwakke schutters.', 'Na een schot staan drie spelers al dicht bij de basket voor de rebound.'),
+        bord:{A:'4 buiten, 1 binnen', B:'2-3 zone', zones:true}},
+      {titel:'Zwakke kanten', tekst:L('In de hoeken en op de vleugels heeft de aanval overtal. Goede schutters krijgen ruimte.', 'Een pass naar het midden van de zone, bij de vrije-worplijn, is gevaarlijk.', 'Bij jonge spelers raden bonden een zone vaak af: aanvallers en verdedigers leren dan minder.'),
         bord:{A:'5 buiten', B:'2-3 zone', zones:true}},
-      {titel:'Train het: bal snel rond', tekst:oefen({opzet:'Halfveld, 5 tegen 5. De verdediging speelt een 2-3 zone.', regels:'De aanval moet de bal drie keer van kant laten wisselen voordat er geschoten mag worden.', doel:'Aanvallen tegen een zone: de zone laten schuiven en de vrije man vinden.', letop:'Snel passen is sneller dan dribbelen. Kijk naar de hoeken.', variatie:'Makkelijker: twee keer wisselen. Moeilijker: de verdediging mag op de bal verdubbelen.'}),
+      {titel:'Tactiek bij verdedigen: schuiven', tekst:'<p>Schuif bij elke pass mee. De verdediger bij de bal stapt uit. De anderen schuiven naar de balkant.</p><p>Gaat de bal naar de hoek? Dan stapt de achterste speler aan die kant uit. De center schuift mee naar die kant.</p>',
+        bord:{A:'5 buiten', B:'2-3 zone', pijlen:[{van:'A3',naar:'A5',soort:'pass'},{van:'B3',naar:[.9,.1],soort:'schuif',label:'uitstappen'},{van:'B5',naar:[.92,.38],soort:'schuif'}]}},
+      {titel:'Tactiek bij aanvallen: na de rebound', tekst:'<p>Na een gemist schot staan drie spelers dicht bij de basket. Een van hen pakt de rebound en speelt de bal snel naar een voorste speler. Die staat al verder naar voren.</p>',
+        bord:{A:'5 buiten', B:'2-3 zone', pijlen:[{van:'B5',naar:'B1',soort:'pass',label:'snel naar voren'}]}},
+      {titel:'Omschakelen', tekst:'<p>Na balverlies sprint je terug naar je eigen gebied. Eerst het midden dicht, dan pas naar buiten.</p>',
+        bord:{A:'5 buiten', B:'2-3 zone'}},
+      {titel:'Train het: bal snel rond', tekst:oefen({opzet:'Halfveld, 5 tegen 5. De verdediging speelt een 2-3 zone.', regels:'De aanval moet de bal drie keer van kant laten wisselen voordat er geschoten mag worden.', doel:'Aanvallen tegen een zone: de zone laten schuiven en de vrije man vinden. Verdedigen: samen schuiven.', letop:'Snel passen is sneller dan dribbelen. Kijk naar de hoeken.', variatie:'Makkelijker: twee keer wisselen. Moeilijker: de verdediging mag op de bal verdubbelen.'}),
         drill:'zoneaanval'}
+    ]},
+    {id:'help', naam:'Helpverdediging', stappen:[
+      {titel:'Waarom helpen?', tekst:'<p>Soms is een aanvaller sneller dan zijn verdediger. Dan moet een medespeler helpen. Daarom staan verdedigers ver van de bal niet vlak bij hun man, maar bij de helplijn.</p>',
+        bord:{A:'5 buiten', B:'Mandekking', zet:hulpStand, lijnen:[{y:.5, label:'helplijn'}]}},
+      {titel:'Helpen en herstellen', tekst:'<p>Dribbelt een aanvaller langs zijn verdediger? Dan stap jij met <strong>beide voeten</strong> naar hem toe. Zo stop je de dribbel. Houd je eigen man wel in het oog.</p><p>Ga terug naar je eigen man als de dribbelaar stopt, terugdribbelt of als zijn eigen verdediger weer bij hem is. Dat heet <strong>herstellen</strong>.</p>',
+        bord:{A:'5 buiten', B:'Mandekking', zet:{...hulpStand, A2:[.86,.66], B2:[.8,.78], bal:[.87,.64]}, pijlen:[{van:'B5',naar:[.88,.6],soort:'druk',label:'helpen'}]}},
+      {titel:'Help van onder de bal', tekst:'<p>Help werkt het best als je tussen de bal en de basket staat. Je komt dan van onder de lijn van de bal.</p><p>Een verdediger die boven de bal staat, komt van de zijkant. Hij is meestal te laat.</p>',
+        bord:{A:'5 buiten', B:'Mandekking', zet:{...hulpStand, A2:[.86,.66], B2:[.8,.78], bal:[.87,.64]}, nadruk:['B5','B1']}},
+      {titel:'De helper helpen', tekst:'<p>Als speler 5 helpt, staat zijn eigen man vrij. Een andere verdediger neemt die man even over, tot de helper terug is. Dat heet <strong>de helper helpen</strong>.</p><p>Praat met elkaar: roep "help!" en "ik heb hem".</p>',
+        bord:{A:'5 buiten', B:'Mandekking', zet:{...hulpStand, A2:[.86,.66], B2:[.8,.78], B5:[.88,.6], bal:[.87,.64]}, pijlen:[{van:'B3',naar:[.9,.2],soort:'schuif',label:'overnemen'}]}},
+      {titel:'Train het: vier tegen vier', tekst:oefen({opzet:'Halfveld, 4 tegen 4.', regels:'Op het fluitje dribbelt de balbezitter naar de basket. De verdediging helpt en herstelt. Daarna wordt de bal naar buiten gespeeld en begint het opnieuw.', doel:'Verdedigen: helpen, herstellen en de helper helpen.', letop:'Help met beide voeten en houd balans. Grijp niet naar de bal.', variatie:'Makkelijker: de dribbelaar stopt na twee stappen. Moeilijker: de aanval mag na de pass naar buiten meteen schieten.'}),
+        drill:'shell'}
     ]}
   ],
   volleybal: [
-    {id:'basis', naam:'Basis: posities en regels', stappen:[
-      {titel:'Posities 1 tot en met 6', tekst:'<p>Aan het net staan posities 4, 3 en 2. Achterin staan 5, 6 en 1. Je kijkt vanaf je eigen achterlijn. Positie 1 is rechtsachter: daar sla je op.</p><p>Wint jouw team de opslag terug? Dan schuift iedereen één plek door met de klok mee.</p>',
+    {id:'basis', naam:'Basis: posities, rotatie en regels', stappen:[
+      {titel:'Posities 1 tot en met 6', tekst:'<p>Aan het net staan posities 4, 3 en 2. Achterin staan 5, 6 en 1. Je kijkt vanaf je eigen achterlijn. Positie 1 is rechtsachter: daar sla je op.</p>',
         bord:{A:'5-1', B:'5-1', rollen:true}},
-      {titel:'Wie mag aanvallen?', tekst:'<p>Alleen de drie spelers voor aan het net mogen blokkeren. Een achterspeler mag ook niet vanaf vlak bij het net boven de netrand aanvallen.</p><p>Daarom tel je aan het net: hoeveel <strong>aanvallers</strong> heeft A tegen hoeveel <strong>blokkers</strong> van B? De spelverdeler (SV) legt de bal klaar en valt meestal niet aan.</p>',
-        bord:{A:'5-1', B:'5-1', zones:true, rollen:true}}
+      {titel:'Rotatie', tekst:'<p>Win je de opslag van de tegenstander terug? Dan draait je team één plek door, met de klok mee: 2 gaat naar 1, 1 naar 6, 6 naar 5, enzovoort.</p><p>De spelers houden hun rol. Alleen hun plek verandert. Druk in Vrij proberen op <strong>Roteer team A</strong>.</p>',
+        bord:{A:'5-1', B:'5-1', rotA:1, rollen:true, pijlen:[{van:[.41,.81],naar:[.16,.81],soort:'loop',label:'2 → 1'}]}},
+      {titel:'Wie mag aanvallen?', tekst:'<p>Alleen de drie spelers voor aan het net mogen blokkeren. Een achterspeler mag niet vanaf vlak bij het net boven de netrand aanvallen. Hij springt dan af achter de 3-meterlijn.</p><p>Daarom tel je aan het net: hoeveel <strong>aanvallers</strong> heeft A tegen hoeveel <strong>blokkers</strong> van B? De spelverdeler (SV) legt de bal klaar en valt meestal niet aan.</p>',
+        bord:{A:'5-1', B:'5-1', zones:true, rollen:true}},
+      {titel:'Opstellingsfout', tekst:'<p>Op het moment van de opslag moet iedereen in de goede volgorde staan:</p>' + L('Elke voorspeler staat dichter bij het net dan de achterspeler achter hem: 4 vóór 5, 3 vóór 6 en 2 vóór 1.', 'In elke rij staat links ook echt links: 4 links van 3 en 3 links van 2. Achter: 5 links van 6 en 6 links van 1.', 'Alleen spelers die naast of achter elkaar staan, tellen. De opslaggever telt niet mee.') + '<p>Op het bord staat speler 3 achter speler 6. Dat is een <strong>opstellingsfout</strong>: de tegenstander krijgt een punt. Na de opslag mag iedereen wel vrij lopen.</p>',
+        bord:{A:'5-1', B:'5-1', rollen:true, fouten:true, zet:{A3:[.11,.42]}}},
+      {titel:'Drie systemen', tekst:L('<strong>5-1:</strong> één spelverdeler en vijf aanvallers.', '<strong>6-2:</strong> twee spelverdelers. Wie achter staat, legt klaar. Wie voor staat, valt aan.', '<strong>4-2:</strong> twee spelverdelers. Wie voor staat, legt klaar. Je hebt dan vier aanvallers.') + '<p>Een spelverdeler en zijn diagonaal staan altijd tegenover elkaar: als de een voor staat, staat de ander achter.</p>',
+        bord:{A:'6-2', B:'4-2', rollen:true}}
     ]},
     {id:'5-1', naam:'5-1', stappen:[
-      {titel:'Gedachte en kern', tekst:'<p>Eén spelverdeler (SV) en vijf aanvallers. De spelverdeler legt elke tweede bal klaar, waar hij ook staat.</p>' + L('<strong>Kernidee:</strong> staat de spelverdeler achter, dan heb je drie aanvallers aan het net.', 'Zwak: staat de spelverdeler voor, dan heb je er maar twee (druk op Roteer in Vrij proberen).'),
-        bord:{A:'5-1', B:'5-1', zones:true, rollen:true, pijlen:[{van:'A1',naar:[.45,.62],soort:'loop',label:'naar het net'}]}},
+      {titel:'Waarom kies je 5-1?', tekst:'<p>Eén spelverdeler (SV) legt elke tweede bal klaar, waar hij ook staat. Tegenover hem staat de <strong>diagonaal</strong> (D): een aanvaller.</p><p><strong>De gedachte:</strong> één vaste spelverdeler geeft rust. Elke aanvaller weet hoe de bal komt.</p>',
+        bord:{A:'5-1', rollen:true, nadruk:['A1']}},
+      {titel:'Sterke kanten', tekst:L('Staat de spelverdeler achter, dan heb je drie aanvallers aan het net.', 'De diagonaal kan voor én achter aanvallen. Achter springt hij af achter de 3-meterlijn.', 'Vaste afspraken: de spelverdeler kent elke aanvaller goed.'),
+        bord:{A:'5-1', B:'5-1', zones:true, rollen:true}},
+      {titel:'Zwakke kanten', tekst:L('In drie van de zes rotaties staat de spelverdeler voor. Dan heb je maar twee aanvallers aan het net.', 'Staat hij achter, dan moet hij na de opslag naar het net lopen. Een slechte pass maakt dat lastig.', 'Vóór de opslag moet hij goed opletten: geen opstellingsfout.'),
+        bord:{A:'5-1', B:'5-1', rotA:3, zones:true, rollen:true}},
+      {titel:'Tactiek bij aanvallen', tekst:'<p>Na de opslag van de tegenstander loopt de spelverdeler naar zijn plek aan het net: rechts van het midden, tussen positie 2 en 3. Dat heet <strong>penetreren</strong>.</p><p>Hij kiest: hoog naar buiten, snel en kort naar de middenaanvaller, of naar de diagonaal.</p>',
+        bord:{A:'5-1', B:'5-1', rollen:true, pijlen:[{van:'A1',naar:[.45,.64],soort:'loop',label:'penetreren'},{van:[.45,.64],naar:'A4',soort:'pass'}]}},
+      {titel:'Tactiek bij verdedigen', tekst:'<p>Na de opslag gaat iedereen naar zijn vaste plek. Spelverdeler en diagonaal naar rechts, de middens naar het midden, de passer-lopers naar links.</p><p>Zo blokt en verdedigt iedereen steeds op dezelfde plek. Vóór de opslag mag dat nog niet: kijk naar de foutmelding.</p>',
+        bord:{A:'5-1', B:'5-1', rollen:true, vast:true, fouten:true}},
+      {titel:'Omschakelen', tekst:'<p>Na een goede verdediging wordt het een <strong>tegenaanval</strong>. Speelde de spelverdeler zelf de eerste bal? Dan legt een andere speler hoog klaar, naar buiten.</p><p>Na een aanval van jezelf ga je meteen terug naar je verdedigingsplek.</p>',
+        bord:{A:'5-1', B:'5-1', rollen:true, vast:true}},
+      {titel:'Train het: inlopen vanaf positie 1', tekst:oefen({opzet:'Halve baan. Een spelverdeler op positie 1, een passer op positie 5 en een aanvaller op positie 4. De trainer gooit de bal in.', regels:'Zodra de trainer gooit, loopt de spelverdeler naar zijn plek aan het net. De passer speelt de bal naar die plek. De spelverdeler legt klaar voor positie 4. Daarna schuif je door.', doel:'Aanvallen: penetreren, pass, set-up, aanval.', letop:'Start op het moment dat de bal gegooid wordt. Sta stil voordat je de bal speelt.', variatie:'Makkelijker: de aanvaller vangt de bal. Moeilijker: de spelverdeler start op positie 5 of 6.'}),
+        drill:'penetratie'},
       {titel:'Train het: tweede bal naar midvoor', tekst:oefen({opzet:'Smal veld, 3 tegen 3.', regels:'De tweede aanraking moet naar de speler midvoor. Die legt de bal klaar voor een aanval.', doel:'Aanvallen: pass, set-up, aanval.', letop:'Speel de eerste bal hoog en naar het midden van het net.', variatie:'Makkelijker: eerst gooien en vangen. Moeilijker: de spelverdeler moet eerst vanaf achteren naar voren lopen.'}),
         drill:'volley3'}
     ]},
+    {id:'6-2', naam:'6-2', stappen:[
+      {titel:'Waarom kies je 6-2?', tekst:'<p>Je hebt twee spelverdelers die ook aanvallen (S/D). Ze staan diagonaal tegenover elkaar. Wie achter staat, legt klaar. Wie voor staat, valt aan.</p><p><strong>De gedachte:</strong> altijd drie aanvallers aan het net.</p>',
+        bord:{A:'6-2', B:'5-1', zones:true, rollen:true}},
+      {titel:'Sterke kanten', tekst:L('In elke rotatie drie aanvallers aan het net.', 'De blokkers van de tegenstander moeten op drie aanvallers letten.', 'Elke spelverdeler legt maar de helft van de tijd klaar.'),
+        bord:{A:'6-2', B:'4-2', zones:true, rollen:true}},
+      {titel:'Zwakke kanten', tekst:L('Je hebt twee spelers nodig die goed kunnen klaarleggen én aanvallen.', 'De spelverdeler moet in elke rotatie van achteren naar het net lopen.', 'Aanvallers krijgen ballen van twee verschillende spelers.'),
+        bord:{A:'6-2', B:'5-1', rotA:2, rollen:true}},
+      {titel:'Tactiek bij aanvallen', tekst:'<p>Met drie aanvallers kun je kiezen:</p>' + L('<strong>Spreiding:</strong> speel naar de kant waar de minste blokkers staan. Het blok moet dan ver lopen.', '<strong>Overload:</strong> twee aanvallers komen dicht bij elkaar. De blokkers moeten kiezen wie ze nemen.') + '<p>De spelverdeler kiest ook het tempo: hoog (ongeveer 1,6 seconde), half (1,2 seconde) of een snelle eerste tempo-bal (een halve seconde).</p>',
+        bord:{A:'6-2', B:'5-1', rollen:true, zones:true, pijlen:[{van:'A1',naar:[.45,.64],soort:'loop'},{van:[.45,.64],naar:'A3',soort:'pass',label:'snel'},{van:[.45,.64],naar:'A4',soort:'pass',label:'hoog'}]}},
+      {titel:'Tactiek bij verdedigen', tekst:'<p>De voorste spelverdeler blokt mee als diagonaal, rechts aan het net. Achterin verdedigt de andere spelverdeler eerst zijn zone. Pas als de bal onderweg is naar jouw team, loopt hij naar het net.</p>',
+        bord:{A:'6-2', B:'5-1', rollen:true, vast:true}},
+      {titel:'Omschakelen', tekst:'<p>Na een verdediging loopt de achterste spelverdeler naar het net. Speelde hij zelf de eerste bal? Dan legt de voorste spelverdeler klaar.</p>',
+        bord:{A:'6-2', B:'5-1', rollen:true, vast:true}},
+      {titel:'Train het: rotaties doordraaien', tekst:oefen({opzet:'Hele baan, 6 tegen 6, met vaste rollen.', regels:'In elke rotatie spelen de teams vier ballen: twee opslagen en twee vrije ballen. Wie de meeste wint, draait door en slaat op. Welk team is als eerste de zes rotaties rond?', doel:'Aanvallen en verdedigen in alle zes rotaties, zonder opstellingsfout.', letop:'Controleer vóór elke opslag de volgorde. Na de opslag ga je pas naar je vaste plek.', variatie:'Makkelijker: 5 tegen 5 zonder positie 3. Moeilijker: één bal per rotatie.'}),
+        drill:'rotatiespel'}
+    ]},
     {id:'4-2', naam:'4-2', stappen:[
-      {titel:'Gedachte en kern', tekst:'<p>Twee spelverdelers staan diagonaal tegenover elkaar. De spelverdeler die voor staat, legt de bal klaar.</p>' + L('<strong>Kernidee:</strong> eenvoudig. Er staat altijd een spelverdeler voor; hij hoeft niet ver te lopen.', 'Zwak: je hebt altijd maar twee aanvallers aan het net.'),
+      {titel:'Waarom kies je 4-2?', tekst:'<p>Twee spelverdelers staan diagonaal tegenover elkaar. De spelverdeler die voor staat, legt de bal klaar.</p><p><strong>De gedachte:</strong> eenvoudig. Er staat altijd een spelverdeler aan het net. Hij hoeft niet te lopen.</p>',
         bord:{A:'4-2', B:'5-1', zones:true, rollen:true}},
+      {titel:'Sterke kanten', tekst:L('Eenvoudige afspraken: geschikt voor beginners.', 'De spelverdeler staat al aan het net. Een minder goede pass is minder erg.', 'De achterste spelverdeler kan passen en verdedigen.'),
+        bord:{A:'4-2', rollen:true}},
+      {titel:'Zwakke kanten', tekst:L('Je hebt altijd maar twee aanvallers aan het net.', 'De blokkers van de tegenstander hoeven maar op twee aanvallers te letten.'),
+        bord:{A:'4-2', B:'5-1', zones:true, rollen:true}},
+      {titel:'Tactiek bij aanvallen', tekst:'<p>De spelverdeler staat aan het net, rechts van het midden. Hij speelt hoog naar positie 4 of kort naar de middenaanvaller.</p>',
+        bord:{A:'4-2', B:'5-1', rollen:true, vast:true, pijlen:[{van:'A4',naar:'A2',soort:'pass'}]}},
+      {titel:'Tactiek bij verdedigen', tekst:'<p>Aan het net blokken de twee aanvallers en de spelverdeler. De achterste spelverdeler verdedigt rechtsachter.</p>',
+        bord:{A:'4-2', B:'5-1', rollen:true, vast:true}},
+      {titel:'Omschakelen', tekst:'<p>Na een verdediging speel je de bal hoog naar de spelverdeler aan het net. Daarna kiest hij de aanvaller.</p>',
+        bord:{A:'4-2', B:'5-1', rollen:true, vast:true}},
       {titel:'Train het: in drietallen', tekst:oefen({opzet:'Halve baan, drie spelers.', regels:'Speler 1 speelt de bal naar de spelverdeler. De spelverdeler speelt naar de aanvaller op positie 4. Daarna wisselen ze van plek.', doel:'Aanvallen: de vaste route pass, set-up, aanval.', letop:'De spelverdeler staat al klaar rechts van het midden, vlak bij het net.', variatie:'Makkelijker: de aanvaller vangt de bal. Moeilijker: er komt een blokker bij.'}),
         drill:'volley42'}
+    ]},
+    {id:'verdediging', naam:'Verdedigen: zones', stappen:[
+      {titel:'Blok en verdediging', tekst:'<p>Valt de tegenstander aan, dan blokken twee voorspelers. De anderen verdedigen het veld achter het blok. Elke verdediger heeft een eigen <strong>zone</strong>.</p><p>Op het bord valt B aan via zijn positie 4: onder in beeld, aan het net.</p>',
+        bord:{A:'5-1', B:'5-1', zet:verdedigStand, pijlen:[{van:'B4',naar:[.2,.25],soort:'pass',label:'aanval'}]}},
+      {titel:'Wie dekt wat?', tekst:L('<strong>Lijnverdediger</strong> (rechtsachter): langs de zijlijn, ongeveer 6 meter van het net.', '<strong>Diagonaalverdediger</strong> (linksachter): de lange schuine bal.', '<strong>Positie 6:</strong> diep in het midden, 7 à 8 meter van het net.', '<strong>Vrije blokker:</strong> de netspeler die niet blokt. Hij zakt naar de 3-meterlijn voor de korte schuine bal.'),
+        bord:{A:'5-1', B:'5-1', zet:verdedigStand, nadruk:['A1','A5','A6','A4']}},
+      {titel:'Tipballen', tekst:'<p>Een <strong>tipbal</strong> is een zacht balletje net over of naast het blok. Spreek vooraf af wie hem neemt: de lijnverdediger of de vrije blokker.</p>',
+        bord:{A:'5-1', B:'5-1', zet:verdedigStand, pijlen:[{van:'B4',naar:[.4,.88],soort:'pass',label:'tip'},{van:'A1',naar:[.34,.86],soort:'loop'}]}},
+      {titel:'Blokoptie', tekst:'<p>De buitenste blokker geeft vooraf een teken: blokken we de lijn of de schuine bal?</p>' + L('Sluit het blok de lijn af? Dan kan de lijnverdediger kort komen voor tipballen.', 'Sluit het blok de schuine bal af? Dan zakt de lijnverdediger terug voor een harde bal langs de lijn.') + '<p>Zo staan blok en verdediging nooit in dezelfde zone.</p>',
+        bord:{A:'5-1', B:'5-1', zet:verdedigStand, nadruk:['A2','A3']}},
+      {titel:'Train het: vier tegen vier', tekst:oefen({opzet:'Hele baan. Aan één kant een aanvaller op een verhoging of met een gooi-aanval. Aan de andere kant één blokker en drie verdedigers.', regels:'De trainer kiest de aanval: hard, tip of plaatsbal. De verdediging speelt de bal hoog naar het midden. Lukt dat, dan scoort de verdediging een punt.', doel:'Verdedigen: zones verdelen en afspraken maken over tipballen.', letop:'Sta stil en laag als de aanvaller slaat. Kijk naar zijn arm en schouder.', variatie:'Makkelijker: alleen gooien. Moeilijker: twee blokkers en de aanvaller kiest zelf.'}),
+        drill:'verdediging4'}
     ]}
   ],
   hockey: [
-    {id:'basis', naam:'Basis: linies en verleggen', stappen:[
-      {titel:'Linies en vakken', tekst:'<p>Hockeyopstellingen lees je net als bij voetbal: van achter naar voren, zonder keeper. Ook hier tel je per vak wie overtal heeft.</p>',
-        bord:{A:'4-3-3', B:'4-4-2', zones:true}},
-      {titel:'Verleggen', tekst:'<p>Zet de tegenstander druk aan één kant? Speel dan terug naar een <strong>steunspeler</strong> (een medespeler schuin achter je). Die speelt de bal naar de andere kant. Dat heet <strong>verleggen</strong>.</p>',
-        bord:{A:'4-3-3', B:'4-4-2', pijlen:[{van:'A2',naar:'A3',soort:'pass'},{van:'A3',naar:'A5',soort:'pass',label:'verleggen'}]}}
+    {id:'basis', naam:'Basis: linies, taken en begrippen', stappen:[
+      {titel:'Zo lees je een hockeyopstelling', tekst:'<p>Bij hockey zet je de keeper er vaak voor: <strong>K</strong>. Daarna tel je van achter naar voren.</p><p><strong>K-1-3-3-3</strong> betekent: keeper, één vrije verdediger, drie verdedigers, drie middenvelders en drie aanvallers.</p><p>Hockey heeft geen buitenspel. Daarom kan een vrije verdediger achter óf vóór de andere verdedigers spelen.</p>',
+        bord:{A:'K-1-3-3-3', linies:true, nadruk:['A2']}},
+      {titel:'Linies en vakken', tekst:'<p>Een team heeft drie linies: de achterlijn, het middenveld en de aanvalslinie. Een opstelling verdeelt de taken over de elf spelers.</p><p>Verdeel het veld in negen vakken en tel per vak wie <strong>overtal</strong> heeft. De keepers tellen niet mee.</p>',
+        bord:{A:'K-1-3-3-3', B:'K-3-4-3', zones:true}},
+      {titel:'Vormen op het middenveld', tekst:'<p>Met drie middenvelders maak je een rechte lijn, een schuine lijn of een driehoek. Een driehoek met de punt naar voren is aanvallend. Met de punt naar achteren is hij verdedigend.</p><p>Met vier middenvelders kies je een rij, een <strong>ruit</strong> (één voor, twee opzij, één achter) of een <strong>trog</strong> (twee voor, twee achter).</p>',
+        bord:{A:'K-3-4-3', driehoeken:true}},
+      {titel:'Begrippen bij verdedigen', tekst:L('<strong>Mandekking:</strong> je blijft dicht bij één tegenstander, waar hij ook gaat.', '<strong>Zonedekking:</strong> je verdedigt een gebied en pakt iedereen op die erin komt.', '<strong>Dekking geven:</strong> je staat schuin achter de medespeler die de bal aanvalt.', '<strong>Dubbele verdediging:</strong> de eerste verdediger stuurt de aanvaller naar de forehandkant van de tweede verdediger. Samen pakken ze de bal.'),
+        bord:{A:'K-1-3-3-3', B:'K-3-4-3', pijlen:[{van:'A5',naar:[.3,.84],soort:'druk',label:'sturen'},{van:'A2',naar:[.15,.66],soort:'schuif',label:'dekking'}]}},
+      {titel:'Taken met en zonder bal', tekst:L('<strong>Zonder bal:</strong> kom zo snel mogelijk achter de bal. Stuur je tegenstander naar de zijkant en maak zijn ruimte klein.', '<strong>Met bal:</strong> maak het veld breed, bied je aan in driehoeken en loop vrij op het goede moment.', 'Aanvallers zetten als eerste druk. Verdedigers zorgen voor breedte en de eerste pass naar voren.'),
+        bord:{A:'K-1-3-3-3', B:'K-3-4-3', pijlen:[{van:'A5',naar:[.42,.95],soort:'loop',label:'breedte'},{van:'A10',naar:[.8,.44],soort:'druk',label:'druk'}]}}
     ]},
-    {id:'4-3-3', naam:'4-3-3', stappen:[
-      {titel:'Gedachte en kern', tekst:'<p>Drie aanvallers voorin, waarvan twee breed. Driehoeken over het veld.</p>' + L('<strong>Kernidee:</strong> veel breedte en drie spelers die voorin druk zetten.', 'Sterk: centraal overtal tegen 4-4-2. Zwak: de vleugels van het middenveld zijn leeg.'),
-        bord:{A:'4-3-3', B:'4-4-2', zones:true, driehoeken:true}},
-      {titel:'Train het: rondo met verleggen', tekst:oefen({opzet:'Vak van 20 bij 20 meter. Vier spelers aan de rand, twee in het midden.', regels:'Een punt telt pas als de bal via een tussenpass naar de overkant gaat.', doel:'Aanvallen: positiespel en verleggen.', letop:'Bied je schuin aan, niet op één lijn met de verdediger.', variatie:'Makkelijker: 4 tegen 1. Moeilijker: kleiner vak.'}),
+    {id:'K-1-3-3-3', naam:'K-1-3-3-3', stappen:[
+      {titel:'Waarom kies je K-1-3-3-3?', tekst:'<p>Je kiest deze opstelling als je achterin <strong>zekerheid</strong> wilt. Achter de drie verdedigers staat een vrije verdediger: de <strong>laatste man</strong>.</p><p><strong>De gedachte:</strong> elke verdediger mag zijn tegenstander aanvallen, want er staat altijd iemand achter hem.</p>',
+        bord:{A:'K-1-3-3-3', linies:true, nadruk:['A2']}},
+      {titel:'Sterke kanten', tekst:L('De verdedigers hebben altijd dekking. Breekt een aanvaller door, dan pakt de laatste man hem op.', 'De tegenstander heeft weinig ruimte om achter je verdediging te lopen.', 'In het centrum van je eigen derde heb je een extra man.'),
+        bord:{A:'K-1-3-3-3', B:'K-3-4-3', zones:true}},
+      {titel:'Zwakke kanten', tekst:L('Je hebt geen extra middenvelder. Tegen een ruit kom je centraal op het middenveld een speler tekort.', 'De laatste man staat ver van de bal. Blijft hij achter, dan doet hij weinig mee in de opbouw.'),
+        bord:{A:'K-1-3-3-3', B:'K-3-4-3', zones:true}},
+      {titel:'Tactiek bij aanvallen', tekst:'<p>De buitenste verdedigers geven breedte langs de zijlijn. De laatste man schuift door naar het middenveld en maakt daar een extra man.</p><p>De middenvelders blijven binnen de buitenspelers. Zo houd je driehoeken.</p>',
+        bord:{A:'K-1-3-3-3', B:'K-3-4-3', driehoeken:true, pijlen:[{van:'A2',naar:[.32,.5],soort:'loop',label:'doorschuiven'},{van:'A3',naar:[.4,.06],soort:'loop',label:'breedte'},{van:'A6',naar:'A9',soort:'pass'}]}},
+      {titel:'Tactiek bij verdedigen', tekst:'<p>Dicht bij de bal dek je kort: je staat vlak bij je tegenstander en kunt onderscheppen. Aan de andere kant zak je in, aan de doelkant van je man.</p><p>De laatste man geeft dekking. Samen met een verdediger maakt hij een dubbele verdediging.</p>',
+        bord:{A:'K-1-3-3-3', B:'K-3-4-3', pijlen:[{van:'A5',naar:[.27,.86],soort:'druk',label:'kort dekken'},{van:'A3',naar:[.18,.32],soort:'schuif',label:'inzakken'},{van:'A2',naar:[.16,.64],soort:'schuif',label:'dekking'}]}},
+      {titel:'Omschakelen', tekst:'<p><strong>Na balverlies:</strong> de middenvelders komen meteen achter de bal. De aanvallers sturen de tegenstander naar de zijkant.</p><p><strong>Na balwinst:</strong> speel snel breed naar een buitenspeler, voordat de tegenstander terug is.</p>',
+        bord:{A:'K-1-3-3-3', B:'K-3-4-3', pijlen:[{van:'A6',naar:[.3,.24],soort:'schuif',label:'achter de bal'},{van:'A5',naar:'A11',soort:'pass',label:'snel breed'}]}},
+      {titel:'Train het: dubbele verdediging', tekst:oefen({opzet:'Vak van 30 bij 25 meter met een doel en een keeper. Eén aanvaller met bal tegen twee verdedigers.', regels:'De eerste verdediger valt aan en stuurt de aanvaller naar de forehandkant van de tweede verdediger. De tweede verdediger geeft dekking en pakt de bal af. Na balwinst spelen de verdedigers de bal over de achterlijn van het vak.', doel:'Verdedigen: sturen, dekking geven en samen de bal veroveren.', letop:'De eerste verdediger duikt niet in. Hij stuurt, de tweede pakt.', variatie:'Makkelijker: de aanvaller mag alleen dribbelen. Moeilijker: 2 tegen 2, zodat de tweede verdediger ook een eigen man heeft.'}),
+        drill:'dubbel'}
+    ]},
+    {id:'K-3-1-3-3', naam:'K-3-1-3-3', stappen:[
+      {titel:'Waarom kies je K-3-1-3-3?', tekst:'<p>De vrije verdediger speelt hier <strong>vóór</strong> de drie verdedigers. Hij is een extra man achter het middenveld.</p><p><strong>De gedachte:</strong> meer spelers rond de bal bij opbouwen, en hoger op het veld verdedigen.</p>',
+        bord:{A:'K-3-1-3-3', linies:true, nadruk:['A5']}},
+      {titel:'Sterke kanten', tekst:L('Achter het middenveld staat een vrije man. Hij helpt bij balbezit en opbouwen.', 'Zonder bal staat er een extra verdediger vóór de achterlijn. Je kunt verder naar voren verdedigen.', 'In het centrum van je eigen derde heb je overtal.'),
+        bord:{A:'K-3-1-3-3', B:'K-1-3-3-3', zones:true}},
+      {titel:'Zwakke kanten', tekst:L('Achterin speel je 1 tegen 1. Er staat niemand achter de verdedigers.', 'Wordt één verdediger gepasseerd, dan ligt de weg naar de cirkel open.'),
+        bord:{A:'K-3-1-3-3', B:'K-1-3-3-3', pijlen:[{van:'B9',naar:[.08,.72],soort:'loop',label:'doorbraak'}]}},
+      {titel:'Tactiek bij aanvallen', tekst:'<p>De verdedigers spelen de vrije man (5) aan. Hij draait open en speelt door naar voren, of hij verlegt naar de andere kant.</p>',
+        bord:{A:'K-3-1-3-3', B:'K-1-3-3-3', pijlen:[{van:'A3',naar:'A5',soort:'pass'},{van:'A5',naar:'A8',soort:'pass'},{van:'A4',naar:[.34,.94],soort:'loop',label:'breedte'}]}},
+      {titel:'Tactiek bij verdedigen', tekst:'<p>De vrije man stoort de middenvelder van de tegenstander. Achterin heeft elke verdediger een eigen aanvaller. Stuur je man naar de zijlijn en houd hem aan je forehandkant.</p>',
+        bord:{A:'K-3-1-3-3', B:'K-1-3-3-3', pijlen:[{van:'A5',naar:[.38,.5],soort:'druk',label:'storen'},{van:'A4',naar:[.26,.86],soort:'druk'}]}},
+      {titel:'Omschakelen', tekst:'<p><strong>Na balverlies:</strong> de vrije man zakt meteen terug tussen de verdedigers. Zo heb je toch dekking.</p><p><strong>Na balwinst:</strong> hij is het eerste aanspeelpunt.</p>',
+        bord:{A:'K-3-1-3-3', B:'K-1-3-3-3', pijlen:[{van:'A5',naar:[.22,.5],soort:'schuif',label:'terugzakken'}]}},
+      {titel:'Train het: rondo met verleggen', tekst:oefen({opzet:'Vak van 20 bij 20 meter. Vier spelers aan de rand, twee in het midden.', regels:'Een punt telt pas als de bal via een tussenpass naar de overkant gaat.', doel:'Aanvallen: positiespel en verleggen, zoals de vrije man doet.', letop:'Bied je schuin aan, niet op één lijn met een verdediger.', variatie:'Makkelijker: 4 tegen 1. Moeilijker: kleiner vak.'}),
         drill:'verleggen'}
     ]},
-    {id:'4-4-2', naam:'4-4-2', stappen:[
-      {titel:'Gedachte en kern', tekst:'<p>Twee rijen van vier en twee spitsen.</p>' + L('<strong>Kernidee:</strong> compact verdedigen en via de spitsen snel counteren.', 'Zwak: tegen een middenveld van drie of vier heb je centraal geen overtal.'),
-        bord:{A:'4-4-2', B:'3-4-3', zones:true, linies:true}},
-      {titel:'Train het: positiespel', tekst:oefen({opzet:'Veld van 40 bij 30 meter, 4 tegen 4 met twee kaatsers aan de korte kanten.', regels:'Van kaatser naar kaatser spelen is een punt.', doel:'Aanvallen: positiespel. Verdedigen: compact storen.', letop:'Na balverlies samen terugschuiven naar je blok.', variatie:'Makkelijker: groter veld. Moeilijker: kaatsers mogen alleen in één keer terugspelen.'}),
+    {id:'K-3-4-3', naam:'K-3-4-3', stappen:[
+      {titel:'Waarom kies je K-3-4-3?', tekst:'<p>Drie verdedigers, vier middenvelders en drie aanvallers. Het middenveld staat vaak in een <strong>ruit</strong>: één verdedigende, twee buiten en één aanvallende middenvelder.</p><p><strong>De gedachte:</strong> veel spelers rond de bal en baas zijn op het middenveld.</p>',
+        bord:{A:'K-3-4-3', driehoeken:true, nadruk:['A5','A7']}},
+      {titel:'Sterke kanten', tekst:L('Centraal op het middenveld heb je overtal.', 'Drie aanvallers kunnen hoog druk zetten.', 'Veel driehoeken: de speler met de bal kan vaak twee kanten op passen.'),
+        bord:{A:'K-3-4-3', B:'K-1-3-3-3', zones:true}},
+      {titel:'Zwakke kanten', tekst:L('Achterin speel je 1 tegen 1 zonder dekking.', 'Een lange bal over het middenveld heen brengt je verdedigers meteen in de problemen.'),
+        bord:{A:'K-3-4-3', B:'K-1-3-3-3', pijlen:[{van:'B4',naar:'B10',soort:'pass',label:'lange bal'}]}},
+      {titel:'Tactiek bij aanvallen', tekst:'<p>De verdedigende middenvelder (5) is het aanspeelpunt voor de verdedigers. De aanvallende middenvelder (7) zoekt de ruimte tussen de linies van de tegenstander.</p>',
+        bord:{A:'K-3-4-3', B:'K-1-3-3-3', pijlen:[{van:'A3',naar:'A5',soort:'pass'},{van:'A5',naar:'A7',soort:'pass'},{van:'A7',naar:[.66,.44],soort:'loop',label:'tussen de linies'}]}},
+      {titel:'Tactiek bij verdedigen', tekst:'<p>De drie aanvallers zetten vroeg druk. De vier middenvelders schuiven mee naar de bal. Zo win je de bal hoog op het veld.</p>',
+        bord:{A:'K-3-4-3', B:'K-1-3-3-3', druk:'driekwart'}},
+      {titel:'Omschakelen', tekst:'<p><strong>Na balwinst:</strong> je hebt veel spelers dicht bij de bal. Speel snel vooruit.</p><p><strong>Na balverlies:</strong> de verdedigende middenvelder zakt tussen de verdedigers. Dan sta je achterin met vier.</p>',
+        bord:{A:'K-3-4-3', B:'K-1-3-3-3', pijlen:[{van:'A5',naar:[.2,.62],soort:'schuif',label:'terugzakken'}]}},
+      {titel:'Train het: positiespel', tekst:oefen({opzet:'Veld van 40 bij 30 meter, 4 tegen 4 met twee kaatsers aan de korte kanten.', regels:'Van kaatser naar kaatser spelen is een punt.', doel:'Aanvallen: positiespel in driehoeken. Verdedigen: compact storen.', letop:'Na balverlies meteen samen terugschuiven.', variatie:'Makkelijker: groter veld. Moeilijker: kaatsers mogen alleen in één keer terugspelen.'}),
         drill:'hockey44'}
     ]},
-    {id:'3-4-3', naam:'3-4-3', stappen:[
-      {titel:'Gedachte en kern', tekst:'<p>Drie verdedigers, vier middenvelders en drie aanvallers.</p>' + L('<strong>Kernidee:</strong> aanvallend: veel spelers voorin en op het middenveld.', 'Zwak: tegen drie aanvallers staan je verdedigers op de vleugels in ondertal.'),
-        bord:{A:'3-4-3', B:'4-3-3', zones:true}},
-      {titel:'Train het: uitverdedigen', tekst:oefen({opzet:'Eigen helft, drie verdedigers en een keeper tegen twee aanvallers.', regels:'De verdedigers spelen de bal over de 23-meterlijn. Wint de aanval de bal, dan mag die meteen scoren.', doel:'Aanvallen: opbouwen in overtal.', letop:'Zoek de vrije verdediger en speel hem snel aan.', variatie:'Makkelijker: 4 tegen 2. Moeilijker: 3 tegen 3.'}),
-        drill:'uitverdedigen'}
+    {id:'K-1-3-4-2', naam:'K-1-3-4-2', stappen:[
+      {titel:'Waarom kies je K-1-3-4-2?', tekst:'<p>Een laatste man achter drie verdedigers, vier middenvelders en twee spitsen.</p><p><strong>De gedachte:</strong> dekking achterin én een extra man op het middenveld.</p>',
+        bord:{A:'K-1-3-4-2', linies:true, nadruk:['A2','A6']}},
+      {titel:'Sterke kanten', tekst:L('De verdedigers hebben dekking van de laatste man.', 'Op het middenveld heb je centraal een extra speler.', 'Je staat compact. De tegenstander vindt weinig ruimte.'),
+        bord:{A:'K-1-3-4-2', B:'K-1-3-3-3', zones:true}},
+      {titel:'Zwakke kanten', tekst:L('Voorin heb je maar twee spitsen. Aanvallen is lastiger.', 'Op de vleugels in het laatste derde staat niemand van jou.'),
+        bord:{A:'K-1-3-4-2', B:'K-1-3-3-3', zones:true}},
+      {titel:'Tactiek bij aanvallen', tekst:'<p>De middenvelders sluiten aan bij de twee spitsen. De buitenste middenvelders lopen door naar de vleugel. Zo maak je toch breedte voorin.</p>',
+        bord:{A:'K-1-3-4-2', B:'K-1-3-3-3', pijlen:[{van:'A7',naar:[.72,.08],soort:'loop'},{van:'A9',naar:'A7',soort:'pass'},{van:'A10',naar:[.84,.42],soort:'loop'}]}},
+      {titel:'Tactiek bij verdedigen', tekst:'<p>De twee spitsen sturen de opbouw naar de forehandkant. Het middenveld schuift mee. Achterin dekt de laatste man.</p>',
+        bord:{A:'K-1-3-4-2', B:'K-1-3-3-3', druk:'half'}},
+      {titel:'Omschakelen', tekst:'<p><strong>Na balwinst:</strong> zoek snel een spits. Een middenvelder sluit meteen aan.</p><p><strong>Na balverlies:</strong> de spitsen zetten direct druk, de rest staat al compact.</p>',
+        bord:{A:'K-1-3-4-2', B:'K-1-3-3-3', pijlen:[{van:'A6',naar:'A10',soort:'pass'},{van:'A9',naar:[.66,.5],soort:'loop',label:'aansluiten'}]}},
+      {titel:'Train het: twee spitsen', tekst:oefen({opzet:'Een derde van het veld met doel en keeper. Twee spitsen tegen twee verdedigers. Een aangever staat bij de middenlijn.', regels:'De aangever speelt een spits aan. Die kaatst of draait. De andere spits loopt diep. Na een doelpoging begint het volgende duo.', doel:'Aanvallen: samenspel van twee spitsen en scoren.', letop:'Kom niet allebei naar de bal. Spreek af wie komt en wie gaat.', variatie:'Makkelijker: één verdediger. Moeilijker: een middenvelder van de verdediging mag na drie tellen helpen.'}),
+        drill:'hockeyspitsen'}
+    ]},
+    {id:'druk', naam:'Druk zetten naar de forehand', stappen:[
+      {titel:'Waar begint de druk?', tekst:L('<strong>Volle druk:</strong> je zet al druk in het 23-metergebied van de tegenstander.', '<strong>¾-druk:</strong> je wacht halverwege de 23-meterlijn en de middenlijn.', '<strong>Halve druk:</strong> je begint bij de middenlijn.') + '<p>De stippellijn op het bord is de grens waar de druk begint. In Vrij proberen kies je zelf de druk.</p>',
+        bord:{A:'K-1-3-3-3', B:'K-3-4-3', druk:'vol'}},
+      {titel:'Het point', tekst:'<p>De eerste speler die druk zet op de bal heet het <strong>point</strong>. Alle andere spelers kiezen hun plek vanuit het point.</p><p>Het point komt van de kant van het midden en loopt in een bocht. Zo kan de tegenstander niet terug of naar het midden spelen.</p>',
+        bord:{A:'K-1-3-3-3', B:'K-3-4-3', druk:'vol', toonPoint:true}},
+      {titel:'Passlijnen dichtzetten', tekst:'<p>Een <strong>passlijn</strong> is de rechte lijn tussen de bal en een medespeler. Sta jij op die lijn, dan is hij dicht.</p><p>Twee spelers zetten de lijnen naar het midden dicht. Eén lijn blijft bewust open: naar de forehandkant. Daar staat jouw team al klaar om de bal te onderscheppen.</p>',
+        bord:{A:'K-1-3-3-3', B:'K-3-4-3', druk:'vol', toonPoint:true, pijlen:[{van:'B3',naar:'B2',soort:'pass',label:'bewust open'}]}},
+      {titel:'Waarom naar de forehand?', tekst:'<p>Voor team A (blauw) ligt de forehandkant rechts: onder in beeld. Daar kunnen de verdedigers de bal met hun forehand afpakken.</p><p>De zijlijn helpt ook: de tegenstander kan daar maar één kant op. Daarom stuur je de bal daarheen en maak je daar <strong>overtal</strong>.</p>',
+        bord:{A:'K-1-3-3-3', B:'K-3-4-3', druk:'vol', zones:true}},
+      {titel:'¾-druk en halve druk', tekst:'<p>Bij ¾-druk en halve druk laat je de tegenstander eerst komen. De bal moet door een vol gebied. Win je hem daar, dan ligt er ruimte achter de tegenstander voor een counter.</p><p>Het risico: de tegenstander komt dichter bij jouw cirkel. En hockey heeft geen buitenspel: lopers kunnen je blok uit elkaar trekken. Kies op basis van de stand, de tijd en hoe goed de tegenstander onder druk speelt.</p>',
+        bord:{A:'K-1-3-3-3', B:'K-3-4-3', druk:'half', toonPoint:true}},
+      {titel:'Train het: druk naar de forehand', tekst:oefen({opzet:'Half veld met een groot doel en keeper. Op de middenlijn staan twee kleine doeltjes. Twee opbouwers met de bal bij het grote doel. Drie drukzetters.', regels:'De opbouwers proberen in een klein doeltje te scoren. Winnen de drukzetters de bal, dan scoren ze meteen op het grote doel.', doel:'Verdedigen: storen en de bal veroveren. Omschakelen: na balwinst direct scoren.', letop:'Het point loopt in een bocht, zodat de pass terug dicht is. De tweede speler zet de pass naar het midden dicht, de derde die langs de zijlijn. Niemand duikt in.', variatie:'Makkelijker: de opbouwers mogen maar één keer passen. Moeilijker: een derde opbouwer erbij, zodat de drukzetters precies tegelijk moeten schuiven.'}),
+        drill:'drukfh'},
+      {titel:'Train het: druk in een partij', tekst:oefen({opzet:'Half veld, 6 tegen 5 plus keeper. Aan de kant van de middenlijn staan drie kleine doeltjes.', regels:'Het opbouwteam scoort in een doeltje; het middelste doeltje telt dubbel. Het drukteam probeert de bal naar de forehandkant te sturen en daar te winnen. Wissel na vijf minuten.', doel:'Verdedigen als team: point, passlijnen dicht en samen schuiven.', letop:'De trainer mag het spel stilzetten. Kijk dan: staat iedereen goed ten opzichte van het point?', variatie:'Makkelijker: even aantallen. Moeilijker: het opbouwteam krijgt een extra speler.'}),
+        drill:'drukpartij'}
+    ]},
+    {id:'uitverdedigen', naam:'Uitverdedigen met drie', stappen:[
+      {titel:'Het doel', tekst:'<p>Uitverdedigen is de bal van achteruit naar het middenveld spelen. De tegenstander zet vaak druk met drie aanvallers.</p><p>Met drie verdedigers en de keeper kun je overtal maken. Speel de bal snel en met een goede hoek.</p>',
+        bord:{A:'K-3-4-3', B:'K-1-3-3-3', pijlen:[{van:'A4',naar:'A3',soort:'pass'},{van:'A3',naar:'A2',soort:'pass'}]}},
+      {titel:'De game line', tekst:'<p>De middelste verdediger kiest zijn plek ten opzichte van de spits van de tegenstander.</p>' + L('<strong>Breedte:</strong> sta net naast de spits, aan de kant waar de bal straks naartoe gaat.', '<strong>Diepte:</strong> sta zo ver achter de spits dat hij de pass niet kan onderscheppen.') + '<p>Die twee lijnen samen heten de <strong>game line</strong>. Zo kan de spits je niet naar één kant drukken.</p>',
+        bord:{A:'K-3-4-3', B:'K-1-3-3-3', zet:gameLine, pijlen:[{van:'A4',naar:'A3',soort:'pass'},{van:'A3',naar:'A2',soort:'pass'}], nadruk:['A3','B10']}},
+      {titel:'Als de bal van kant wisselt', tekst:'<p>Gaat de bal van rechts naar links? Dan schuif je mee. Je blijft net naast de schouder van de spits, aan de kant waar de bal heen gaat.</p><p>Is de spits snel? Ga dan wat dieper staan.</p>',
+        bord:{A:'K-3-4-3', B:'K-1-3-3-3', zet:gameLine, pijlen:[{van:'A3',naar:[.18,.6],soort:'schuif',label:'meeschuiven'}]}},
+      {titel:'Weinig druk', tekst:'<p>Zet de tegenstander weinig druk? Speel dan snel breed en loop zelf door naar het middenveld. Zo maak je daar een extra man.</p>',
+        bord:{A:'K-3-4-3', B:'K-1-3-3-3', pijlen:[{van:'A3',naar:'A4',soort:'pass'},{van:'A3',naar:[.36,.56],soort:'loop',label:'doorlopen'}]}},
+      {titel:'Veel druk: vier routes', tekst:L('<strong>Om de druk heen:</strong> terug naar de diepste verdediger of de laatste man. Die verlegt naar de andere kant.', '<strong>Door de druk heen:</strong> een harde, vlakke pass tussen twee tegenstanders door.', '<strong>Over de druk heen:</strong> een luchtbal, alleen als dat veilig kan.', '<strong>In de druk en eruit:</strong> speel een sterke middenvelder aan. Hij trekt tegenstanders naar zich toe en verlegt snel.') + '<p>Neem vrije slagen snel en houd risicovolle passes beperkt.</p>',
+        bord:{A:'K-3-4-3', B:'K-1-3-3-3', zet:{...gameLine, A3:[.13,.5]}, pijlen:[{van:'B9',naar:[.25,.74],soort:'druk'},{van:'A4',naar:'A3',soort:'pass',label:'om de druk heen'},{van:'A3',naar:'A2',soort:'pass'}]}},
+      {titel:'Train het: game line in viertallen', tekst:oefen({opzet:'Drie verdedigers (links, midden, rechts) en één spits van de tegenstander, op een kwart veld.', regels:'De verdedigers spelen de bal van rechts naar links en weer terug. De spits probeert te onderscheppen. De middelste verdediger zoekt steeds de game line.', doel:'Aanvallen: opbouwen en verleggen zonder balverlies.', letop:'Kijk eerst waar de spits staat. Sta naast zijn schouder aan de kant waar de bal heen gaat, en diep genoeg.', variatie:'Makkelijker: rollen of gooien in plaats van slaan. Moeilijker: een tweede spits erbij.'}),
+        drill:'gameline'},
+      {titel:'Train het: opbouwen tegen druk', tekst:oefen({opzet:'Half veld met keeper en groot doel. Aan de kant van de middenlijn drie kleine doeltjes. Zeven opbouwers tegen zes drukzetters.', regels:'Het opbouwteam scoort in een klein doeltje. Het drukteam kiest per ronde een vorm: druk op de vleugel, mandekking, zonedekking of een mengvorm. Het opbouwteam mag een paar keer "stop" roepen om de plekken te bespreken.', doel:'Aanvallen: uitverdedigen tegen verschillende vormen van druk.', letop:'Zoek de vrije speler. Gebruik de game line en verleg als één kant dicht zit.', variatie:'Makkelijker: langer veld. Moeilijker: 7 tegen 7 of een smaller veld.'}),
+        drill:'opbouwpartij'}
     ]}
   ],
   handbal: [

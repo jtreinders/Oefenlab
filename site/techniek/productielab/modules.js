@@ -5,6 +5,7 @@ import * as model from './model.js';
 import * as beeld from './beeld.js';
 import {bouwer} from './bouwer.js';
 import {vragen} from './vragen.js';
+import {oefenvragen} from './oefenvragen.js';
 
 const aanvoer = (waarde=23) => s('aanvoer','Aanvoer','st./min',waarde,5,85);
 const buffer = s('buffer','Bufferplaatsen','st.',4,1,8);
@@ -98,3 +99,5 @@ const definities=[
 ];
 
 export const modules=[...definities.map(item=>les(item,vragen[item.id])),sorteercel,cameraModule];
+// Oefenen op het model (zie ../oefenen/LEESMIJ.md).
+modules.forEach(module=>{module.oefenen=oefenvragen[module.id]??module.oefenen;});

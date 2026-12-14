@@ -3,7 +3,8 @@ import { ventilation, recovery, drainage, trap, wall, thermalField, waterColumn,
 export const fmt = (n, digits = 1) => new Intl.NumberFormat('nl-NL', { maximumFractionDigits: digits }).format(n);
 const range = (key, label, unit, min, max, step = 1) => ({ key, label, unit, min, max, step });
 const choice = (key, label, options) => ({ key, label, options });
-const metric = (name, value, unit, digits) => [name, fmt(value, digits), unit];
+// [naam, getoonde tekst, eenheid, waarde, decimalen]; de laatste twee gebruikt Oefenen op het model.
+const metric = (name, value, unit, digits = 1) => [name, fmt(value, digits), unit, value, digits];
 const samples = (end, f, steps = 24) => Array.from({ length: steps + 1 }, (_, i) => {
   const x = end * i / steps;
   return [x, f(x)];
@@ -37,7 +38,7 @@ export const modules = {
     solve: ventilation,
     metrics: (m, p) => [
       metric('Luchtdebiet', m.flow, 'm³/h'), metric('Ventilatievoud', m.ach, 'h⁻¹', 2),
-      metric('CO₂ na 4 uur', m.co2(4), 'ppm', 0),
+      metric('Gehalte CO₂ na 4 uur', m.co2(4), 'ppm', 0),
       metric('Netto warmte naar buiten', m.power, 'W', 0), metric('Warmte naar buiten in 4 uur', m.power * 4 / 1000, 'kWh', 2),
       ...(p.system === 'natural' ? [metric('Netto drijvende druk', m.pressure, 'Pa', 2),
         metric('Temperatuurbijdrage', m.stack, 'Pa', 2), metric('Windbijdrage', m.wind, 'Pa', 2)] : [])
@@ -84,7 +85,7 @@ export const modules = {
       metric('Teruggewonnen vermogen', m.recovered, 'W', 0), metric('Netto ventilatieverlies', m.loss, 'W', 0),
       metric('Netto ventilatieverlies in 4 uur', m.loss * 4 / 1000, 'kWh', 2),
       metric('Ventilatorstroom in 4 uur', m.fanPower * 4 / 1000, 'kWh', 3),
-      metric('Ventilatievoud', m.ach, 'h⁻¹', 2), metric('CO₂ na 4 uur', m.co2(4), 'ppm', 0)
+      metric('Ventilatievoud', m.ach, 'h⁻¹', 2), metric('Gehalte CO₂ na 4 uur', m.co2(4), 'ppm', 0)
     ],
     graphs: (m, p) => [
       ...(p.flow ? [graph('Vier meetpunten in de luchtunit', 'Meetpunt', 'Temperatuur (°C)',
@@ -217,7 +218,7 @@ export const modules = {
     ],
     solve: wall,
     metrics: m => [
-      metric('Totale R-waarde', m.resistance, 'm²K/W', 2), metric('U-waarde', m.u, 'W/(m²K)', 3),
+      metric('Totale R-waarde', m.resistance, 'm²K/W', 2), metric('Warmtedoorgang (U-waarde)', m.u, 'W/(m²K)', 3),
       metric('Warmtestroom per m²', m.flux, 'W/m²'), metric('Warmtestroom gevel', m.power, 'W'),
       metric('Warmte door gevel in gekozen tijd', m.energy, 'kWh', 2)
     ],

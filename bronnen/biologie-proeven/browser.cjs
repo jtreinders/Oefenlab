@@ -38,6 +38,26 @@ async function meet(page, pad) {
     await druk(page,'Opnieuw');
     await wacht(page,'Netto water de cel in');
   } else if (pad.startsWith('fotosynthese/')) {
+    // Basisstof: belletjesproef, blad en verbranding
+    await page.getByRole('img',{name:/Belletjesproef/}).waitFor();
+    const begin = await caption(page);
+    await veld(page,'afstand').fill('40');
+    assert.notEqual(await caption(page),begin);
+    await wacht(page,'Elk belletje');
+    await veld(page,'lamp').selectOption('uit');
+    await wacht(page,'De lamp is uit');
+    await veld(page,'zicht').selectOption('blad');
+    assert.equal(await page.evaluate(() => document.activeElement.dataset.instelling),'zicht');
+    await page.getByRole('img',{name:/Doorsnede van een blad/}).waitFor();
+    await veld(page,'huidmondje').selectOption('dicht');
+    await wacht(page,'sluitcellen');
+    await veld(page,'zicht').selectOption('reactie');
+    await page.getByRole('img',{name:/koolstofdioxide plus water geeft glucose plus zuurstof/}).waitFor();
+    await veld(page,'zicht').selectOption('vergelijk');
+    await veld(page,'dag').selectOption('nacht');
+    await wacht(page,'De plant verbrandt glucose');
+    // Verdieping: responscurve
+    await veld(page,'zicht').selectOption('grafiek');
     await druk(page,'Bewaar netto curve');
     await veld(page,'co2').fill('1000');
     await veld(page,'as').selectOption('temperatuur');
@@ -84,6 +104,41 @@ async function meet(page, pad) {
   }
 }
 
+// Fotosynthese heeft een leerpad met routes: hulpkeuze, hint na een klik, feedback per fout antwoord.
+// Het goede antwoord heeft in de vragenlijst steeds index 0; op het scherm is de volgorde gehusseld.
+async function oefenRoutes(page) {
+  await page.locator('select[name="hulp"]').selectOption('0');
+  await page.getByRole('button',{name:'Start',exact:true}).first().click();
+  await page.getByText('Fotosynthese en het blad · vraag 1 van 13',{exact:true}).waitFor();
+  assert.equal(await page.locator('#proef-stadium svg').count(),0);
+  await druk(page,'Controleer');
+  await page.getByText('Kies eerst een antwoord.').waitFor();
+  assert.equal(await page.getByText('Hint:').count(),0);
+  await druk(page,'Hint');
+  await page.getByText('Hint:').waitFor();
+  await optie(page,1).check();
+  await druk(page,'Controleer');
+  await page.locator('#feedback').getByText('Nog niet goed.').waitFor();
+  await page.locator('#feedback').getByText(/grondstoffen/).waitFor();
+  await page.reload();
+  await page.locator('#feedback').getByText('Nog niet goed.').waitFor();
+  for (let i = 0; i < 13; i++) {
+    await optie(page,0).focus();
+    await page.keyboard.press('Space');
+    await page.getByRole('button',{name:'Controleer',exact:true}).focus();
+    await page.keyboard.press('Enter');
+    await page.getByText('Goed!',{exact:true}).waitFor();
+    if (i === 1) assert.equal(await page.locator('#proef-stadium svg').count(),1);
+    await druk(page,i === 12 ? 'Bekijk je resultaat' : 'Volgende vraag →');
+  }
+  await page.getByText('12 van 13 in één keer goed.',{exact:true}).waitFor();
+  await druk(page,'Volgend onderdeel →');
+  await page.getByText('Belletjesproef en verbranding · vraag 1 van 13',{exact:true}).waitFor();
+  assert.equal(await page.locator('#proef-stadium svg').count(),1);
+  await druk(page,'Stoppen');
+  await page.locator('.path li.mastered').first().waitFor();
+}
+
 async function passen(page,breedte) {
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `Geen overloop bij ${breedte}px op ${page.url()}`);
 }
@@ -99,7 +154,7 @@ async function run() {
       page.on('response',resp=>{ if (resp.status() >= 400) fouten.push(`${resp.status()} ${resp.url()}`); });
       page.on('request',req=>{ if (!req.url().startsWith(base) && !req.url().startsWith('data:')) fouten.push(req.url()); });
       await page.goto(base+route+pad);
-      await page.getByRole('heading',{name:/onderzoeken|vinden/i,level:2}).waitFor();
+      await page.getByRole('heading',{name:/onderzoeken|vinden|voedsel/i,level:2}).waitFor();
       assert.equal(await page.getByRole('tab',{selected:true}).innerText(),'Vrij proberen');
       const terug = page.getByRole('link',{name:/Terug naar Biologie/i});
       assert.match(await terug.getAttribute('href'),/#vak-biologie/);
@@ -120,9 +175,9 @@ async function run() {
       await page.keyboard.press('ArrowRight');
       await page.getByRole('heading',{name:'Stap voor stap'}).waitFor();
       await druk(page,'Volgende →');
-      await page.getByText('Stap 2 van 3',{exact:true}).waitFor();
+      await page.getByText(/^Stap 2 van \d+$/).waitFor();
       await veld(page,'les').selectOption('1');
-      await page.getByText('Stap 1 van 3',{exact:true}).waitFor();
+      await page.getByText(/^Stap 1 van \d+$/).waitFor();
       await tab(page,'Vrij proberen');
       assert.equal(await caption(page),vrij);
 
@@ -130,6 +185,8 @@ async function run() {
       await passen(page,390);
       if (process.env.BIOLAB_CAPTURES) await page.screenshot({path:`${process.env.BIOLAB_CAPTURES}/smal-${pad.split('/').at(-1)}.png`,fullPage:true});
       await tab(page,'Oefenen');
+      if (pad.startsWith('fotosynthese/')) await oefenRoutes(page);
+      else {
       await druk(page,'Start');
       assert.equal(await page.locator('#proef-stadium svg').count(),0);
       await druk(page,'Controleer');
@@ -148,11 +205,13 @@ async function run() {
         await druk(page,i===antwoorden.length-1 ? 'Bekijk je resultaat' : 'Volgende vraag →');
       }
       await page.getByText('5 van 6 in één keer goed.',{exact:true}).waitFor();
+      }
       await page.setViewportSize({width:320,height:750});
       await passen(page,320);
       await tab(page,'Vrij proberen');
       await passen(page,320);
       await page.reload();
+      await page.locator('#proef-caption p').waitFor();
       assert.equal(await caption(page),vrij);
       assert.deepEqual(fouten,[]);
       console.log(`✓ ${pad} · 1280/390/320 px, modelbediening, uitleg, oefenronde, toetsenbord, hervatten`);
@@ -175,8 +234,8 @@ async function run() {
     assert.equal(await page.locator('#k-prep').isVisible(),true);
     console.log('✓ Cellen · virtuele microscoop');
     for (const [oud,labels] of [
-      ['cellen/cellenlab.html',['Osmoselab','Fotosyntheselab']],
-      ['ademhaling/ademhalingslab.html',['Temperatuurregeling','Ademhaling vwo']]
+      ['cellen/cellenlab.html',['Osmose','Fotosynthese']],
+      ['ademhaling/ademhalingslab.html',['Temperatuurregeling','Gaswisseling en hemoglobine (vwo)']]
     ]) {
       for (const label of labels) {
         await page.goto(base+route+oud);
@@ -184,7 +243,7 @@ async function run() {
         await page.getByRole('tab',{name:'Vrij proberen',selected:true}).waitFor();
         await page.locator('#proef-caption p').waitFor();
         await tab(page,'Oefenen');
-        await druk(page,'Start');
+        await page.getByRole('button',{name:'Start',exact:true}).first().click();
         await page.getByRole('radio').first().waitFor();
         console.log(`✓ ${label} · route vanuit bestaand lab, bediening zonder opslag`);
       }

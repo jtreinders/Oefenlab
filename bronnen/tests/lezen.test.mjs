@@ -41,3 +41,13 @@ test('oefendata woorden raden en tekstdoel zijn bruikbaar', () => {
   }
   for (const d of lj.tekstdoel) assert.ok(['informeren', 'instrueren', 'overtuigen', 'amuseren', 'activeren'].includes(d.antwoord), d.id);
 });
+
+test('hoofdgedachte is niet te raden aan de lengte', () => {
+  // Het goede antwoord mag niet steeds het langste zijn; de opties zijn ongeveer even lang.
+  const langst = LEES.filter(a => a.hoofd[0].length > Math.max(a.hoofd[1].length, a.hoofd[2].length)).length;
+  assert.ok(langst <= LEES.length * 0.4, `goede hoofdgedachte ${langst} van ${LEES.length} keer het langst`);
+  for (const a of LEES) {
+    const l = a.hoofd.map(x => x.length);
+    assert.ok(Math.max(...l) - Math.min(...l) <= 25, `${a.id}: opties hoofdgedachte verschillen te veel in lengte (${l})`);
+  }
+});

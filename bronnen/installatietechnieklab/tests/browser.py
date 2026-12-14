@@ -77,15 +77,35 @@ def module_smoke(page, name, correct):
     page.keyboard.press("ArrowRight")
     expect(page.locator("#step-count")).to_have_text("Stap 3 van 4")
 
+    # Oefenen op het model: het beeld blijft staan, de meetwaarden staan eronder.
     page.get_by_role("tab", name="Oefenen").click()
-    page.get_by_role("button", name=f"Start {MODULES[name][0]}", exact=True).click()
-    expect(page.locator("#oefenbeeld")).to_be_visible()
-    expect(page.locator("#doorsnede")).to_be_hidden()
-    select_answer(page, correct)
-    expect(page.locator("#feedback")).to_contain_text("Goed!")
+    page.locator(".path [data-start=kijk]").click()
     expect(page.locator("#doorsnede")).to_be_visible()
-    page.get_by_role("button", name="Stoppen").click()
+    expect(page.locator("#oefenmeters")).to_be_visible()
+    answer_question(page)
+    expect(page.locator("#oef-volgende")).to_be_visible()
+    page.locator("#oef-stop").click()
 
+
+def answer_question(page):
+    """Speel één vraag: open de hint als die er is, kies steeds de eerste vrije keuze of vul een fout getal in."""
+    for _ in range(12):
+        card = page.locator(".oef-actief")
+        if not card.count():
+            return
+        hint = card.locator(".oef-hintknop")
+        if hint.count():
+            expect(card.locator(".oef-hint")).to_be_hidden()
+            hint.click()
+            expect(card.locator(".oef-hint")).to_be_visible()
+        if card.locator(".choice:not(:disabled)").count():
+            card.locator(".choice:not(:disabled)").first.click()
+        elif card.locator(".oef-punt").count():
+            card.locator(".choice:not(:disabled)").first.click()
+        else:
+            if not card.locator("input[type=range]").count():
+                card.locator("input").fill("123456")
+            card.get_by_role("button", name="Controleer", exact=True).click()
 
 
 def compare_scenarios(page):
@@ -125,23 +145,15 @@ def compare_scenarios(page):
     assert abs(reading("heatOut") - reading("heatIn") - reading("power")) <= 0.11
 
 def complete_cv(page):
-    # Enter one fault, use decimal input, and complete the diagnosis.
+    # Een hele ronde met fouten, hint en tweede kans; daarna staat de beste score in het leerpad.
     open_module(page, "cv", "oefenen")
-    page.evaluate("Math.random = () => 0")
-    page.get_by_role("button", name="Start Cv-ketel", exact=True).click()
-    select_answer(page, "De thermostaat")
-    expect(page.locator("#feedback")).to_contain_text("Probeer het nog eens")
-    for index, answer in enumerate(CV_ROUND):
-        if answer:
-            select_answer(page, answer)
-        else:
-            page.locator("#getal").fill("2,0")
-            page.locator("#getal").press("Enter")
-        expect(page.locator("#feedback")).to_contain_text("Goed!")
-        page.locator("#next-question").click()
-    expect(page.locator("#werkblad")).to_contain_text("5 van 6 foutloos")
+    page.locator(".path [data-start=voorspel]").click()
+    for _ in range(6):
+        answer_question(page)
+        page.locator("#oef-volgende").click()
+    expect(page.locator(".sumgrid")).to_be_visible()
     page.reload()
-    expect(page.get_by_text("Beste ronde: 5 van 6 foutloos")).to_be_visible()
+    expect(page.locator(".path")).to_contain_text("beste:")
 
 
 def retention_and_playback(page):
@@ -203,9 +215,9 @@ def main():
         private_page = browser.new_page(reduced_motion="reduce")
         private_page.add_init_script("Object.defineProperty(window, 'localStorage', { get() { throw new Error('disabled'); } });")
         open_module(private_page, "airco", "oefenen")
-        private_page.get_by_role("button", name="Start Airconditioning", exact=True).click()
-        select_answer(private_page, MODULES["airco"][1])
-        expect(private_page.locator("#feedback")).to_contain_text("Goed!")
+        private_page.locator(".path [data-start=kijk]").click()
+        answer_question(private_page)
+        expect(private_page.locator("#oef-volgende")).to_be_visible()
         print(f"{engine}: oefenronde, toetsenbord, hervatten tussen tabs, pauze en opslagbeperking")
         browser.close()
 

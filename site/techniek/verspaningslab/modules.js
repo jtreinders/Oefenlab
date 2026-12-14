@@ -4,6 +4,7 @@ import * as beeld from './beeld.js';
 import {cncBeeld, cncEditor} from './cnc-beeld.js';
 import {simuleerCnc, voorbeeld} from './cnc.js';
 import {vragen} from './vragen.js';
+import {oefenvragen} from './oefenvragen.js';
 
 const diameter = (waarde,min,max) => s('diameter','Diameter','mm',waarde,min,max);
 const toeren = (waarde,max) => s('toeren','Toerental','omw/min',waarde,100,max,50);
@@ -21,7 +22,8 @@ const definities = [
     steps:[['Opspannen','De klauwplaat klemt het werkstuk en draait mee met de hoofdas. De losse kop kan een lang werkstuk ondersteunen.',0],
       ['Snijden','De beitelhouder zit op de dwarsslede. Bij langsdraaien verplaatst de langsslede de beitel langs de omwentelingsas.',3],
       ['Maat controleren','Een radiale snedediepte van 2 mm verkleint de diameter met 4 mm. Bij vlakdraaien snijdt de beitel radiaal over het kopvlak.',8],
-      ['Materiaal en energie','De motor levert asvermogen. Een deel hiervan verwarmt de spaan, beitel en het werkstuk. Aluminium en staal verschillen in verspaanbaarheid.',4]]},
+      ['Materiaal en energie','De motor levert asvermogen. Een deel hiervan verwarmt de spaan, beitel en het werkstuk. Aluminium en staal verschillen in verspaanbaarheid.',4],
+      ['Rekenvoorbeeld','Het werkstuk is 64 mm dik en draait 750 omw/min. De snijsnelheid is vc = π × D × n ÷ 1000 = π × 64 × 750 ÷ 1000 ≈ 150,8 m/min. Met een voeding van 0,15 mm per omwenteling schuift de beitel vf = f × n = 0,15 × 750 = 112,5 mm per minuut op. Vergelijk met de meetwaarden.',4,null,{bewerking:'Langsdraaien',diameter:64,toeren:750,voeding:0.15}]]},
   {id:'freesmachine',title:'Freesmachine',summary:'Volg de snijkanten en kijk hoe de kruistafel de baan bepaalt.',
     inputs:[k('bewerking','Bewerking',['Vlakfrezen','Sleuffrezen','Contourfrezen']), k('richting','Frezen',['Meelopend','Tegenlopend']),
       diameter(32,8,56),s('snijkanten','Snijkanten','',4,2,8),toeren(1200,6000),voeding('mm/tand'),diepte(2,8)],
@@ -29,7 +31,8 @@ const definities = [
     steps:[['Machineassen','De spindel drijft de frees aan. De tafel brengt het werkstuk in X en Y onder de frees. De Z-as bepaalt de hoogte.',0],
       ['Tandingreep','Bij meelopend frezen zijn lokale tandbeweging en voeding gelijkgericht. De spaandikte neemt tijdens de ingreep af.',3],
       ['Bewerking kiezen','Een sleuf neemt materiaal weg over de volle freesbreedte. Bij contourfrezen volgt de frees de rand van het onderdeel.',5,null,{bewerking:'Contourfrezen'}],
-      ['Materiaal en warmte','Harde materialen vragen een geschikte snijkant. De motor levert vermogen voor vervorming, breuk en wrijving. De spaan voert warmte af.',4]]},
+      ['Materiaal en warmte','Harde materialen vragen een geschikte snijkant. De motor levert vermogen voor vervorming, breuk en wrijving. De spaan voert warmte af.',4],
+      ['Rekenvoorbeeld','Een frees van 32 mm met 4 snijkanten draait 1200 omw/min. De snijsnelheid is vc = π × 32 × 1200 ÷ 1000 ≈ 120,6 m/min. Elke snijkant neemt 0,15 mm per omwenteling. De tafel schuift dan vf = fz × z × n = 0,15 × 4 × 1200 = 720 mm per minuut. Vergelijk met de meetwaarden.',4,null,{diameter:32,snijkanten:4,toeren:1200,voeding:0.15}]]},
   {id:'boren-tappen',title:'Boren en tappen',summary:'Kies gereedschap en bekijk welke geometrie in de doorsnede ontstaat.',
     inputs:[k('bewerking','Opdracht',model.gaten), k('gereedschap','Gereedschap',model.gereedschappen),diameter(10,4,18)],
     model:model.boren,draw:beeld.boormachine,
@@ -72,3 +75,5 @@ const definities = [
 ];
 
 export const modules = definities.map(definitie=>les(definitie,vragen[definitie.id]));
+// Oefenen op het model (zie ../oefenen/LEESMIJ.md).
+modules.forEach(module=>{module.oefenen=oefenvragen[module.id];});

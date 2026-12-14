@@ -1,6 +1,6 @@
-import { $, esc, lab, kieslijst, niveaus, knop, acties, info, feedback, audioPlus, norm, schud } from '../taal.mjs';
-import { lessen } from './lessen.mjs';
-import arabisch from './arabisch.mjs';
+import { $, esc, lab, kieslijst, niveaus, knop, acties, info, feedback, audioPlus, norm, schud } from '../taal.js';
+import { lessen } from './lessen.js';
+import arabisch from './arabisch.js';
 
 const steuntalen = { ar: arabisch };
 const RONDE = 6;

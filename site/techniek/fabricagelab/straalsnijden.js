@@ -85,4 +85,5 @@ Wat doet een hogere voeding bij gelijke bronsterkte?|De energie per lengte daalt
 Wanneer zie je een doorgaande snede?|Als de snijdiepte ten minste gelijk is aan de plaatdikte|Zodra de kop beweegt|Zodra de bovenkant een spoor heeft|De snede moet de onderkant van de plaat bereiken.
 Wat merk je in het model van een slecht uitgelijnde nozzle?|De effectieve bronsterkte daalt|De voeding verdubbelt|De plaat wordt dunner|Er komt minder effectieve energie in het gewenste spoor terecht.
 Bereken de relatieve energie per mm bij bronsterkte 60, goede uitlijning en voeding 30 mm/s.|#2|rel. eenheden per mm|0.02|Deel bronsterkte door voeding.
+Waarom kun je met een waterstraal ook materiaal snijden dat slecht tegen warmte kan?|De korrels nemen materiaal weg zonder het te smelten|Het water maakt de plaat eerst dunner|De snijkop raakt de plaat aan|Abrasief waterstraalsnijden werkt mechanisch. De plaat wordt daarbij nauwelijks warm.
 `);

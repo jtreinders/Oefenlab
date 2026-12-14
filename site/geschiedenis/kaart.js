@@ -3,18 +3,28 @@ import {path,trace} from './tekenen.js';
 export {path,text,point} from './tekenen.js';
 
 export const palette = ['#9b5224','#17656b','#654883'];
-const sea = '#dcebf0';
-const earth = '#f6f1e5';
-const coast = '#a9987d';
+export const sea = '#dcebf0';
+export const earth = '#f6f1e5';
+export const coast = '#a9987d';
 
-export function map(ctx, bounds) {
-  const {width,height} = ctx.canvas;
+// Projectie van lengte/breedte naar beeldpunten, met de inverse voor aanwijzen en zoomen.
+export function projection(canvas, bounds) {
+  const {width,height} = canvas;
   const [west,south,east,north] = bounds;
   const aspect = Math.cos((south+north)*Math.PI/360);
   const midX = (west+east)/2;
   const midY = (south+north)/2;
   const scale = Math.min((width-28)/((east-west)*aspect),(height-24)/(north-south));
   const project = ([lon,lat]) => [width/2+(lon-midX)*scale*aspect,height/2-(lat-midY)*scale];
+  project.invert = ([x,y]) => [midX+(x-width/2)/(scale*aspect),midY-(y-height/2)/scale];
+  project.degreesPerPixel = 1/scale;
+  return project;
+}
+
+export function map(ctx, bounds, {land: polygons = land} = {}) {
+  const {width,height} = ctx.canvas;
+  const [west,south,east,north] = bounds;
+  const project = projection(ctx.canvas,bounds);
   ctx.fillStyle = sea;
   ctx.fillRect(0,0,width,height);
   const grid = east-west < 10 ? 1 : east-west < 80 ? 10 : 30;
@@ -25,7 +35,7 @@ export function map(ctx, bounds) {
     path(ctx,[project([west-55,lat]),project([east+55,lat])],{color:'#c4dbe3',width:1});
   }
   ctx.beginPath();
-  for (const polygon of land) {
+  for (const polygon of polygons) {
     for (const ring of polygon) { trace(ctx,ring.map(project)); ctx.closePath(); }
   }
   ctx.fillStyle = earth;
@@ -36,9 +46,9 @@ export function map(ctx, bounds) {
   return project;
 }
 
-export function clipToLand(ctx, project) {
+export function clipToLand(ctx, project, polygons = land) {
   ctx.beginPath();
-  for (const polygon of land) {
+  for (const polygon of polygons) {
     for (const ring of polygon) { trace(ctx,ring.map(project)); ctx.closePath(); }
   }
   ctx.clip('evenodd');

@@ -15,6 +15,11 @@
 .rx-beeld{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:8px}
 .rx-beeld[hidden]{display:none}
 .rx-svg{width:100%;height:100%}
+/* Telefoon en smalle tablet: de redoxtabel op ware grootte in een scrollvak (tekst minstens ongeveer 11 px). */
+.rx-beeld.rx-scroll{display:block;overflow:auto;padding:4px;-webkit-overflow-scrolling:touch}
+.rx-beeld.rx-scroll:focus-visible{outline:3px solid var(--vak,#6d28d9);outline-offset:-3px}
+.rx-beeld.rx-scroll .rx-svg.rx-smal{display:block;width:100%;max-width:566px;height:auto;margin:0 auto}
+.rx-smal .rx-v{font-size:19.5px}.rx-smal .rx-kop{font-size:18px}.rx-smal .rx-noot{font-size:18px}.rx-smal .rx-lbl{font-size:18px}
 .rx-svg text{font-family:"Atkinson Hyperlegible",sans-serif}
 .rx-t{font-size:19.5px;fill:#1b1b1b}.rx-aan{font-weight:700;fill:#1b1b1b}.rx-uit{fill:#6b7280}.rx-plus{fill:#6b7280}
 .rx-v{font-size:18px;font-weight:700;fill:#1b1b1b}.rx-kop{font-size:16px;font-weight:700;fill:#4b5563}.rx-noot{font-size:14px;fill:#4b5563}
@@ -41,7 +46,8 @@
 .rx-pt{font-size:25px;font-weight:700;fill:#1b1b1b}
 .rx-el circle{fill:#f5c518;stroke:#1b1b1b;stroke-width:1.5}.rx-el text{font-size:18px;font-weight:700;fill:#1b1b1b}
 .rx-status{font-size:20px;font-weight:700;fill:var(--vak,#6d28d9)}
-@media (max-width:880px){body.vraag-actief .stage{height:260px}}
+/* Telefoon: lager plakkend beeld tijdens een vraag; de redoxtabel scrolt binnen het vak. */
+@media (max-width:880px){body.vraag-actief .stage{height:200px}}
 @media (max-width:520px){.vrijform .rij{grid-template-columns:1fr}}
 </style>
 <script src="../../gedeeld/onderwijsvisie.js" defer></script>

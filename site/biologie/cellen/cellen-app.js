@@ -74,7 +74,7 @@ function toonFig(doos, naam, opt, opKlik) {
     teken(); zetKnop(); tik();
     return function () { clearTimeout(t); };
   }
-  var svg = naam === 'plantcel' ? CT.plantcel(opt) : naam === 'diercel' ? CT.diercel(opt) : naam === 'bacterie' ? CT.bacterie(opt) : naam === 'microscoop' ? CT.microscoop(opt) : null;
+  var svg = naam === 'plantcel' ? CT.plantcel(opt) : naam === 'diercel' ? CT.diercel(opt) : naam === 'bacterie' ? CT.bacterie(opt) : naam === 'korrels' ? CT.korrels(opt) : naam === 'microscoop' ? CT.microscoop(opt) : null;
   if (naam === 'vergelijk') {
     doos.innerHTML = '<div class="naast"><div><p class="ol-label">Dierlijke cel</p>' + CT.diercel(opt) + '</div><div><p class="ol-label">Plantencel</p>' + CT.plantcel(opt) + '</div></div>';
   } else if (svg) {
@@ -280,7 +280,7 @@ lab.kijken = (function () {
     {id: 'pantoffeldiertje', naam: 'Slootwater', soort: 'eencellige organismen', scherp: 36, tekst: 'Pantoffeldiertjes: eencellige diertjes uit slootwater. Elk diertje is één cel.', herhaal: false, echt: 100, achter: '#fec81f'},
     {id: 'celdeling-ui', naam: 'Worteltop van een ui', soort: 'plantencellen', scherp: 54, tekst: 'Cellen uit de worteltop van een ui, gekleurd. De kernen zijn donkerblauw. In een paar cellen zie je chromosomen: die cellen zijn aan het delen.', herhaal: true, echt: 400, th: true, achter: '#d8d0cb'}
   ];
-  var p = 0, obj = 4, macro = 0, micro = 0, licht = 70;
+  var p = 0, obj = 4, macro = 0, micro = 0, licht = 70, macro40 = false;
   function prep() { return PREP[p]; }
   function focus() { return macro + micro; }
   function teken() {
@@ -297,15 +297,17 @@ lab.kijken = (function () {
     $('#k-vergroting').innerHTML = 'Oculair 10× · objectief ' + obj + '× · <b>totale vergroting ' + (10 * obj) + '×</b>';
     veld.setAttribute('aria-label', 'Beeld door de microscoop: ' + x.naam + ', ' + (10 * obj) + ' keer vergroot, ' + (scherp ? 'scherp' : 'onscherp') + '.');
     var t;
-    if (afw > 25) t = fb('hint', 'Je ziet nog niets.', 'Draai aan de macroschroef tot je iets ziet verschijnen.');
-    else if (!scherp) t = fb('hint', 'Bijna.', blur > 4 ? 'Draai nog wat aan de macroschroef.' : 'Stel precies scherp met de microschroef.');
+    // bij 40× alleen de microschroef: met de macroschroef kan het objectief het preparaat raken
+    if (macro40) t = fb('hint', 'Pas op!', 'Bij het objectief van 40× draai je niet aan de macroschroef. Het objectief kan dan tegen het glaasje komen en het preparaat breken. Gebruik alleen de microschroef.');
+    else if (afw > 25) t = fb('hint', 'Je ziet nog niets.', 'Draai aan de macroschroef tot je iets ziet verschijnen.');
+    else if (!scherp) t = fb('hint', 'Bijna.', blur > 4 && obj < 40 ? 'Draai nog wat aan de macroschroef.' : 'Stel precies scherp met de microschroef.');
     else t = fb('goed', 'Scherp!', x.tekst + (obj < 40 ? ' Draai de revolver naar een groter objectief om meer te zien.' : ''));
     $('#k-fb').innerHTML = t;
     seg('#k-obj', 'o', String(obj));
     $('#k-licht-w').textContent = licht < 30 ? 'weinig licht' : licht > 85 ? 'veel licht' : 'middel';
   }
   $('#k-prep').innerHTML = PREP.map(function (x, i) { return '<option value="' + i + '">' + esc(x.naam) + ' (' + x.soort + ')' + (x.th ? ' – extra' : '') + '</option>'; }).join('');
-  function nieuwPrep(i) { p = i; $('#k-prep').value = String(i); obj = 4; macro = 0; micro = 0; $('#k-macro').value = 0; $('#k-micro').value = 0; teken(); }
+  function nieuwPrep(i) { p = i; $('#k-prep').value = String(i); obj = 4; macro40 = false; macro = 0; micro = 0; $('#k-macro').value = 0; $('#k-micro').value = 0; teken(); }
   $('#k-prep').addEventListener('change', function () { nieuwPrep(+this.value); });
   $('#k-vor').addEventListener('click', function () { nieuwPrep((p + PREP.length - 1) % PREP.length); });
   $('#k-vol').addEventListener('click', function () { nieuwPrep((p + 1) % PREP.length); });
@@ -313,14 +315,14 @@ lab.kijken = (function () {
     b.addEventListener('click', function () {
       var nieuw = +b.dataset.o;
       if (nieuw > obj && Math.abs(focus() - prep().scherp) > 3) $('#k-fb').innerHTML = fb('hint', 'Let op.', 'Stel eerst scherp bij de kleine vergroting. Dan vind je het beeld makkelijker terug.');
-      obj = nieuw;
+      obj = nieuw; macro40 = false;
       micro = Math.max(-5, Math.min(5, micro + (nieuw === 40 ? 1.5 : nieuw === 10 ? -1 : 0)));
       $('#k-micro').value = micro;
       teken();
     });
   });
-  $('#k-macro').addEventListener('input', function () { macro = +this.value; teken(); });
-  $('#k-micro').addEventListener('input', function () { micro = +this.value; teken(); });
+  $('#k-macro').addEventListener('input', function () { macro = +this.value; macro40 = obj === 40; teken(); });
+  $('#k-micro').addEventListener('input', function () { micro = +this.value; macro40 = false; teken(); });
   $('#k-licht').addEventListener('input', function () { licht = +this.value; teken(); });
   return {start: teken, stop: function () {}};
 })();

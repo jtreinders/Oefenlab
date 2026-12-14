@@ -23,6 +23,8 @@ with sync_playwright() as playwright:
         page = context.new_page()
         fouten = []
         page.on("pageerror", lambda fout: fouten.append(str(fout)))
+        page.on("console", lambda m: fouten.append(m.text) if m.type == "error" else None)
+        page.on("request", lambda r: fouten.append("extern " + r.url) if not r.url.startswith(args.url) else None)
         page.on("response", lambda r: fouten.append(f"{r.status} {r.url}") if r.status >= 400 else None)
 
         def open_lab(route):
@@ -78,9 +80,9 @@ with sync_playwright() as playwright:
         page.locator("#explain-next").click()
         expect(page.locator("#work")).to_contain_text("Stap 2")
         page.get_by_role("tab",name="Oefenen").click()
-        page.get_by_role("radio", name="Binnenring", exact=True).check()
-        page.get_by_role("button", name="Controleer").click()
-        expect(page.locator("#question-feedback")).to_contain_text("Goed")
+        expect(page.locator(".path [data-start]").first).to_be_visible()
+        page.locator(".path [data-start]").first.click()
+        expect(page.locator(".qhead")).to_be_visible()
         page.get_by_role("tab",name="Vrij proberen").click()
         expect(page.locator("#p-loopbaan")).to_have_value("Put in de buitenring")
         page.reload()
@@ -93,7 +95,7 @@ with sync_playwright() as playwright:
         page.locator("#overlay").select_option("Snijvenster")
         expect(page.locator("#machine .chart")).to_be_visible()
         page.get_by_role("tab",name="Oefenen").click()
-        expect(page.locator("#work")).to_contain_text("abrasieve korrels")
+        expect(page.locator(".path [data-start]").first).to_be_visible()
 
         page.locator("#module").select_option("verbinden")
         page.get_by_role("tab",name="Vrij proberen").click()
@@ -122,7 +124,9 @@ with sync_playwright() as playwright:
         expect(page.locator("#machine .chart")).to_be_visible()
         beeld("wkk")
         page.get_by_role("tab",name="Oefenen").click()
-        expect(page.locator("#work")).to_contain_text("Waar ontstaat de elektriciteit?")
+        expect(page.locator(".path [data-start]").first).to_be_visible()
+        page.locator(".path [data-start]").first.click()
+        expect(page.locator(".qhead")).to_be_visible()
         assert not fouten, (breedte, fouten)
         print(f"Chromium {breedte} px · vijf labs en drie werkvormen geslaagd")
         context.close()

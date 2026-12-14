@@ -50,11 +50,11 @@ def check_modules(page):
         expect(page.locator(".balance-key")).to_be_visible()
         check_width(page)
         page.get_by_role("tab", name="Uitleg").click()
-        expect(page.get_by_text("Stap 1 van 3")).to_be_visible()
-        page.get_by_role("button", name="Volgende →", exact=True).click()
-        expect(page.get_by_text("Stap 2 van 3")).to_be_visible()
-        page.get_by_role("button", name="Volgende →", exact=True).click()
-        expect(page.get_by_text("Stap 3 van 3")).to_be_visible()
+        total = 5 if module == "zonnepanelen" else 3  # Zonnepanelen: twee stappen over hellingshoek en richting
+        expect(page.get_by_text(f"Stap 1 van {total}")).to_be_visible()
+        for step in range(2, total + 1):
+            page.get_by_role("button", name="Volgende →", exact=True).click()
+            expect(page.get_by_text(f"Stap {step} van {total}")).to_be_visible()
         page.get_by_role("tab", name="Vrij proberen").click()
         expect(page.locator(f"#param-{key}")).to_have_value(value)
         switch_view(page, "Doorsnede")
@@ -101,41 +101,44 @@ def check_scenarios(page):
     expect(page.locator("#param-hour")).to_have_value("0")
 
 
+def answer_question(page):
+    """Speel één vraag van de oefenmotor: hint openen, eerste vrije keuze of een fout getal."""
+    for _ in range(12):
+        card = page.locator(".oef-actief")
+        if not card.count():
+            return
+        hint = card.locator(".oef-hintknop")
+        if hint.count():
+            expect(card.locator(".oef-hint")).to_be_hidden()
+            hint.click()
+            expect(card.locator(".oef-hint")).to_be_visible()
+        if card.locator(".choice:not(:disabled)").count():
+            card.locator(".choice:not(:disabled)").first.click()
+        else:
+            if not card.locator("input[type=range]").count():
+                card.locator("input").fill("123456")
+            card.get_by_role("button", name="Controleer", exact=True).click()
+
+
 def check_exercise(page):
-    page.add_init_script("Math.random = () => 0")
+    # Oefenen op het model: beeld blijft zichtbaar, een fout krijgt een tweede kans, voortgang wordt bewaard.
     page.goto(URL + "#zonnepanelen/vrij")
     page.reload()
     page.get_by_role("tab", name="Vrij proberen").focus()
     page.keyboard.press("Home")
     expect(page.get_by_role("tab", name="Oefenen")).to_be_focused()
-    page.get_by_role("button", name="Start Zonnepanelen", exact=True).click()
-    for i in range(6):
-        exercise = page.evaluate("""
-          async i => {
-            const { makeQuestion } = await import('./lessen.mjs');
-            return makeQuestion('zonnepanelen', i, 0);
-          }
-        """, i)
-        expect(page.get_by_text("Meetwaarden afgedekt")).to_be_visible()
-        page.locator(f'[data-answer="{exercise["correct"]}"]').click()
-        expect(page.locator("#concept-feedback")).to_contain_text(exercise["conceptFeedback"])
-        if i == 0:
-            page.locator("#answer").fill("0")
-            page.keyboard.press("Enter")
-            expect(page.locator("#numeric-feedback")).to_contain_text("Controleer je berekening")
-            page.get_by_role("tab", name="Vrij proberen").click()
-            page.get_by_role("tab", name="Oefenen").click()
-            expect(page.locator("#answer")).to_have_value("0")
-        answer = f'{exercise["answer"]:.{exercise["digits"]}f}'.replace(".", ",")
-        page.locator("#answer").fill(answer)
-        page.keyboard.press("Enter")
-        expect(page.locator("#numeric-feedback")).to_contain_text("Goed!")
-        expect(page.locator("#stage svg")).to_be_visible()
-        page.locator("#next-question").click()
-    expect(page.get_by_text("5 van 6 foutloos.")).to_be_visible()
-    expect(page.get_by_text("Onderdeel beheerst.")).to_be_visible()
+    page.locator(".path [data-start=voorspel]").click()
+    expect(page.locator("#stage svg")).to_be_visible()
+    card = page.locator(".oef-actief")
+    card.locator(".choice:not(:disabled)").first.click()
+    if page.locator(".oef-actief .fb.bad").count():
+        expect(page.locator(".oef-actief .fb.bad")).to_contain_text("Probeer het nog een keer")
+    for _ in range(6):
+        answer_question(page)
+        page.locator("#oef-volgende").click()
+    expect(page.locator(".sumgrid")).to_be_visible()
     page.reload()
-    expect(page.get_by_text("beheerst", exact=True)).to_be_visible()
+    expect(page.locator(".path")).to_contain_text("beste:")
 
 
 def run():
@@ -167,7 +170,7 @@ def run():
         page.goto(URL + "#energieopslag/vrij")
         expect(page.locator("#stage svg")).to_be_visible()
         page.get_by_role("tab", name="Oefenen").click()
-        expect(page.get_by_role("heading", name="Leerpad")).to_be_visible()
+        expect(page.get_by_role("heading", name="Leerpad · Energieopslag")).to_be_visible()
         browser.close()
         print("Geblokkeerde lokale opslag: geslaagd")
 

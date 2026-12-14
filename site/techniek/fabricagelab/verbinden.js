@@ -89,4 +89,5 @@ Wat gebeurt er met lijm na uitharding?|De verbinding kan meer last dragen|De pla
 Waarom beïnvloedt vuil een soldeernaad?|Het belemmert de bevochtiging|Het maakt de spleet altijd kleiner|Het verdubbelt de naadbreedte|Vuil belemmert contact tussen vloeibaar soldeer en het oppervlak.
 Wanneer begint in dit boutmodel slip?|Als de proeflast groter is dan de wrijvingsgrens|Als de bout net is aangeraakt|Altijd bij de eerste newton|De wrijvingsgrens volgt uit de voorspanning en de wrijving.
 Bereken de wrijvingsgrens bij voorspanning 3000 N en wrijvingscoëfficiënt 0,23.|#690|N|1|0,23 × 3000.
+Waarom draagt een vervuilde boutverbinding in dit model minder afschuiflast?|De wrijvingscoëfficiënt is lager|De bout wordt korter|De voorspanning wordt groter|De grens is wrijvingscoëfficiënt × voorspanning. Vuil verlaagt de coëfficiënt van 0,23 naar 0,09.
 `);
