@@ -7247,5 +7247,24 @@
     "bewijsbestanden": [
       "nederlands/stijlfiguren-in-gedichten/index.html"
     ]
+  },
+  {
+    "id": "scheikunde-herstel-20261214",
+    "publicatiedatum": null,
+    "titel": "Scheikunde: antwoorden niet meer verklapt",
+    "omschrijving": "Bij Polymeren en Reactiemechanismen verklapt het beeld het antwoord niet meer. De redoxtabel is beter leesbaar op een telefoon en Organische reacties spreekt zichzelf niet meer tegen.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/redox/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1502
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/redox/index.html"
+    ]
   }
 ]
