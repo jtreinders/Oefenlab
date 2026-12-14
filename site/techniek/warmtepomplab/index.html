@@ -30,7 +30,11 @@
 .card h3{margin-top:6px}
 .formule{font-weight:700;font-variant-numeric:tabular-nums}
 @media (max-width:880px){
-  body.vraag-actief.beeld-nodig .stage{height:270px}
+  /* Tijdens een vraag: beeld 150 px (LABSTIJL, zoals #1565); alleen de pauzeknop blijft, klein in de hoek. */
+  body.vraag-actief .viewer-card .vbar{position:absolute;top:4px;right:4px;padding:0;border:0;z-index:1}
+  body.vraag-actief .viewer-card .vbar>:not(#speel){display:none}
+  body.vraag-actief .viewer-card .vbar #speel{background:var(--card)}
+  body.vraag-actief #left :is(input,.choice,button){scroll-margin-top:170px}
   body.vrij-actief .viewer-card{position:sticky;top:0;z-index:6;box-shadow:0 4px 10px rgba(0,0,0,.08)}
   body.vrij-actief .stage{height:230px;min-height:0}
   body.vrij-actief .caption,body.vrij-actief .legend{display:none}
@@ -411,7 +415,16 @@ function nieuweVraag(){
   if(!Q.zicht.some(Boolean))Q.zicht[Q.zicht.length-1]=true;
   Q.stap=Q.zicht.indexOf(true);
   beeldVoorVraag();render();
-  $('#left .choice, #left input')?.focus();
+  $('#left .choice, #left input')?.focus({preventScroll:true});
+  vraagInBeeld();
+}
+/* Telefoon: het plakkende beeld (150 px) mag de vraag en de gegevens niet bedekken. Schuif de vraag net onder het beeld. */
+function vraagInBeeld(){
+  if(!matchMedia('(max-width:880px)').matches)return;
+  const l=document.getElementById('left'),v=document.querySelector('.viewer-card');
+  if(!l||!v)return;
+  const d=l.getBoundingClientRect().top-v.getBoundingClientRect().height-8;
+  if(d<0)window.scrollBy(0,d);
 }
 function supportDots(){const i=SUPPORT.indexOf(R.support);return `<span class="sup" title="Hoeveel hulp je krijgt">${[0,1,2].map(k=>`<i class="${k<=2-i?'on':''}"></i>`).join('')} ${SUP_LABEL[R.support]}</span>`;}
 function hint(t){
