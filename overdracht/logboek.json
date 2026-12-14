@@ -7944,5 +7944,25 @@
       "geschiedenis/tijdreislab/atlas.js",
       "geschiedenis/tijdreislab/app.js"
     ]
+  },
+  {
+    "id": "klankmaker",
+    "publicatiedatum": null,
+    "titel": "Nieuw: de Klankmaker",
+    "omschrijving": "Maak zelf klinkers: verschuif je tong, rond je lippen en hoor meteen welke klank je maakt. Je ziet de stand in een doorsnede van de mond en in het klinkerschema. Voor Nederlands, Engels, Frans en Duits.",
+    "vak": "nederlands",
+    "lab": "nederlands/taallabs/klankmaker/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1643
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/taallabs/klankmaker/index.html",
+      "img/klankmaker.jpg"
+    ]
   }
 ]

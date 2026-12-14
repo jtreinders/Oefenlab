@@ -524,6 +524,13 @@ window.ONDERDELEN = [
     bestand: "nederlands/taallabs/uitspraak/index.html"
   },
   {
+    vak: "nederlands", onderwerp: "spreken",
+    titel: "Klankmaker", soort: "Simulatie", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Verschuif je tong en rond je lippen. Hoor meteen welke klinker je maakt.", zoektekst: "Maak zelf klinkers met een model van de mond: tong voor of achter, hoog of laag, lippen rond of gespreid. Je hoort de klank meteen en ziet hem in het klinkerschema. Met voorbeeldwoorden in het Nederlands, Engels, Frans en Duits.",
+    plaatje: "img/klankmaker.jpg",
+    bestand: "nederlands/taallabs/klankmaker/index.html"
+  },
+  {
     vak: "engels", onderwerp: "spreken",
     titel: "Gesprekken voeren", soort: "Lab", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
     tekst: "Reageer in korte Engelse gesprekken, zoals in een winkel of bij de dokter.", zoektekst: "Oefen gesprekken voeren in het Engels in twaalf situaties van A1 tot B1, zoals in een restaurant, bij een loket of bij de dokter. Kies een reactie of schrijf je eigen antwoord. Met voorbeeldaudio.",
@@ -536,6 +543,13 @@ window.ONDERDELEN = [
     tekst: "Hoor en zie hoe je Engelse klanken, klemtoon en zinsritme maakt. Neem jezelf op.", zoektekst: "Oefen de uitspraak van het Engels: minimale paren, klemtoon, intonatie en zinsritme. Een doorsnede van de mond laat zien hoe je een klank maakt. Neem jezelf op; de opname blijft op je eigen apparaat.",
     plaatje: "img/uitspraak.jpg",
     bestand: "nederlands/taallabs/uitspraak/index.html?taal=en"
+  },
+  {
+    vak: "engels", onderwerp: "spreken",
+    titel: "Klankmaker", soort: "Simulatie", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Maak Engelse klinkers met tong en lippen, en hoor meteen welke klank je maakt.", zoektekst: "Maak zelf klinkers met een model van de mond: tong voor of achter, hoog of laag, lippen rond of gespreid. Met Engelse voorbeeldwoorden en het klinkerschema.",
+    plaatje: "img/klankmaker.jpg",
+    bestand: "nederlands/taallabs/klankmaker/index.html?taal=en"
   },
   {
     vak: "frans", onderwerp: "spreken",
@@ -552,6 +566,13 @@ window.ONDERDELEN = [
     bestand: "nederlands/taallabs/uitspraak/index.html?taal=fr"
   },
   {
+    vak: "frans", onderwerp: "spreken",
+    titel: "Klankmaker", soort: "Simulatie", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Maak Franse klinkers met tong en lippen, en hoor meteen welke klank je maakt.", zoektekst: "Maak zelf klinkers met een model van de mond: tong voor of achter, hoog of laag, lippen rond of gespreid. Met Franse voorbeeldwoorden en het klinkerschema.",
+    plaatje: "img/klankmaker.jpg",
+    bestand: "nederlands/taallabs/klankmaker/index.html?taal=fr"
+  },
+  {
     vak: "duits", onderwerp: "spreken",
     titel: "Gesprekken voeren", soort: "Lab", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
     tekst: "Reageer in korte Duitse gesprekken, zoals in een winkel of bij de dokter.", zoektekst: "Oefen gesprekken voeren in het Duits in twaalf situaties van A1 tot B1, zoals in een restaurant, bij een loket of bij de dokter. Kies een reactie of schrijf je eigen antwoord. Met voorbeeldaudio.",
@@ -564,6 +585,13 @@ window.ONDERDELEN = [
     tekst: "Hoor en zie hoe je Duitse klanken, klemtoon en zinsritme maakt. Neem jezelf op.", zoektekst: "Oefen de uitspraak van het Duits: minimale paren, klemtoon, intonatie en zinsritme. Een doorsnede van de mond laat zien hoe je een klank maakt. Neem jezelf op; de opname blijft op je eigen apparaat.",
     plaatje: "img/uitspraak.jpg",
     bestand: "nederlands/taallabs/uitspraak/index.html?taal=de"
+  },
+  {
+    vak: "duits", onderwerp: "spreken",
+    titel: "Klankmaker", soort: "Simulatie", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Maak Duitse klinkers met tong en lippen, en hoor meteen welke klank je maakt.", zoektekst: "Maak zelf klinkers met een model van de mond: tong voor of achter, hoog of laag, lippen rond of gespreid. Met Duitse voorbeeldwoorden en het klinkerschema.",
+    plaatje: "img/klankmaker.jpg",
+    bestand: "nederlands/taallabs/klankmaker/index.html?taal=de"
   },
 
   {

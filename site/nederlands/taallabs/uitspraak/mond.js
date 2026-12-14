@@ -1,6 +1,6 @@
 // Sagittaal onderwijsmodel. De coördinaten zijn illustratief en hebben geen anatomische schaal.
 // Per stand: tongrug x/y, tongpunt x/y, lipvorm in het zijaanzicht, en voor het vooraanzicht de halve breedte en de halve opening van de mond.
-const standen = {
+export const standen = {
   achter: [172,119,130,148,0,26,10], open: [191,135,118,151,1,28,17],
   'achter-rond': [168,107,135,140,2,12,9], 'achter-midden': [177,120,128,145,2,16,10],
   'voor-rond': [205,134,112,118,2,11,6], 'voor-rond-laag': [202,137,111,128,2,13,9],
@@ -46,7 +46,7 @@ function lippenVoor(c, breedte, opening, lip, stand) {
   c.fillText('van voren', x, 70);
   c.textAlign = 'start';
 }
-function teken(canvas, [hoogX,hoogY,puntX,puntY,lip,breedte,opening], stand) {
+export function teken(canvas, [hoogX,hoogY,puntX,puntY,lip,breedte,opening], stand) {
   const c = canvas.getContext('2d');
   if (!c) return;
   c.clearRect(0,0,390,257);
