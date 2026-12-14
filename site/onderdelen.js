@@ -396,6 +396,15 @@ window.ONDERDELEN = [
   },
   {
     vak: "lichamelijke-opvoeding", onderwerp: "lichamelijke-opvoeding",
+    titel: "Basketbal", soort: "Lab",
+    schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Leer basketbal vanaf het begin: punten, dribbelen en lopen, de tijdregels en fouten.",
+    zoektekst: "LO, basketbal, spelregels, FIBA 2026, NBB, scheidsrechter, fluit jij, bucket, driepuntslijn, vrije worp, sprongbal, dribbelen, lopen, passen, pivot, standbeen, dubbel dribbelen, uit, de lijn is uit, inbrengen, 3 seconden, 8 seconden, 24 seconden, terugspelen, persoonlijke fout, teamfouten, verstorende fout, flagrante fout, spacing, pass en snijd, mandekking, helpen.",
+    plaatje: "img/basketbal.jpg",
+    bestand: "lo/basketbal/index.html"
+  },
+  {
+    vak: "lichamelijke-opvoeding", onderwerp: "lichamelijke-opvoeding",
     titel: "Tactiek bij teamsporten", soort: "Lab",
     schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
     tekst: "Waarom 4-4-2, 4-3-3 of 3-5-2? Zie waar overtal ontstaat en oefen tactiek op het speelbord.",
