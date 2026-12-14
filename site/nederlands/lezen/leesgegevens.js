@@ -1,7 +1,8 @@
 // Teksten lezen: leesgegevens per tekst uit de Tekstenbank (leerjaar 1). Met de hand geschreven (Claude, december 2026).
 // De teksten zelf staan in ../tekstenbank/data/tekstenbank.json. sha = tekst_sha256 uit bronnen/tekstenbank/teksten.jsonl;
 // zinnen = aantal zinnen per alinea. Verandert een tekst, dan vangt de test dat. Per alinea: deel = deelonderwerp,
-// kern = goed te rekenen kernzinnen (index in de alinea). onderwerp en hoofd: eerste optie is goed.
+// kern = goed te rekenen kernzinnen (index in de alinea). onderwerp en hoofd: eerste optie is goed. Bij hoofd is de tweede optie
+// een ware maar te smalle zin (één alinea) en de derde een zin die de tekst tegenspreekt; alle drie ongeveer even lang.
 export default [
  {
   "id": "NL-a6e06defd37888",
@@ -44,9 +45,9 @@ export default [
    }
   ],
   "hoofd": [
-   "Mist is een laag kleine waterdruppels die ontstaat als de lucht boven de grond afkoelt, en die weer verdwijnt als het warmer wordt.",
-   "Mist is rook die ’s nachts boven de weilanden hangt.",
-   "Mist ontstaat alleen als de lucht hoog boven het veld blauw is."
+   "Mist is een laag waterdruppels die ontstaat als lucht afkoelt en verdwijnt als het warmer wordt.",
+   "Door mist kun je minder ver kijken, omdat het licht op de kleine druppeltjes botst en wordt verspreid.",
+   "Mist is rook die in een heldere nacht boven de weilanden blijft hangen tot de zon opkomt."
   ]
  },
  {
@@ -92,9 +93,9 @@ export default [
    }
   ],
   "hoofd": [
-   "Een neerslagradar meet waar neerslag in de lucht zit; een reeks kaarten laat zien hoe een bui beweegt, maar niet alles is te zien.",
-   "Een buienkaart is een foto van de wolken boven Nederland.",
-   "Een lege radarkaart betekent altijd dat de lucht helder is."
+   "Een buienkaart toont waar de radar neerslag meet en hoe een bui beweegt, maar niet alles is te zien.",
+   "De radar zendt signalen uit en meet hoe lang het duurt voordat een deel ervan terugkaatst.",
+   "Een buienkaart is een foto van de wolken, dus een lege kaart betekent altijd dat de lucht helder is."
   ]
  },
  {
@@ -139,9 +140,9 @@ export default [
    }
   ],
   "hoofd": [
-   "Bliksem en donder horen bij dezelfde ontlading; je hoort de donder later omdat geluid langzamer reist dan licht.",
-   "Bliksem en donder zijn twee gebeurtenissen die los van elkaar ontstaan.",
-   "Donder ontstaat pas een tijdje nadat de bliksem voorbij is."
+   "Flits en dreun horen bij één ontlading; je hoort de donder later omdat geluid trager reist dan licht.",
+   "Donder ontstaat doordat de lucht rond de bliksembaan plotseling heet wordt en snel uitzet.",
+   "Bliksem en donder zijn twee aparte gebeurtenissen: eerst komt de flits en een tijdje later de donder."
   ]
  },
  {
@@ -187,9 +188,9 @@ export default [
    }
   ],
   "hoofd": [
-   "Water verdampt, vormt wolken, valt als neerslag en stroomt weer verder: die doorlopende beweging heet de waterkringloop.",
-   "Water dat verdampt, is voorgoed uit de wereld verdwenen.",
-   "Water verdampt alleen op dagen dat de zon fel schijnt."
+   "Water verdampt, vormt wolken, valt als neerslag en stroomt verder: dat is de waterkringloop.",
+   "Bij verdamping gaat vloeibaar water over in waterdamp, die zich onzichtbaar met de lucht mengt.",
+   "Water dat uit een plas verdampt, is voorgoed weg en komt nooit meer als regen naar beneden."
   ]
  },
  {
@@ -235,9 +236,9 @@ export default [
    }
   ],
   "hoofd": [
-   "De maan verandert niet van vorm; vanaf de aarde zien we steeds een ander deel van haar verlichte helft.",
-   "De schaduw van de aarde maakt de maan elke avond een stukje kleiner.",
-   "De maan geeft zelf licht, maar niet elke avond evenveel."
+   "De maan verandert niet van vorm; we zien vanaf de aarde steeds een ander deel van de verlichte helft.",
+   "De maan geeft zelf geen licht, maar kaatst een deel van het zonlicht dat erop valt terug.",
+   "De schaduw van de aarde valt elke avond op een ander stuk van de maan en maakt haar zo steeds kleiner."
   ]
  },
  {
@@ -283,9 +284,9 @@ export default [
    }
   ],
   "hoofd": [
-   "Door de scheve stand van de aardas is het op de ene helft van de aarde zomer en op de andere helft winter.",
-   "In de zomer staat de aarde veel dichter bij de zon dan in de winter.",
-   "Australië krijgt licht van een andere zon dan Nederland."
+   "Door de scheve aardas is het op de ene helft van de aarde zomer en op de andere helft winter.",
+   "Als onze helft naar de zon helt, staat de zon hoger en blijft ze langer boven de horizon.",
+   "Het is zomer als de aarde dicht bij de zon staat en winter als ze er ver vanaf staat."
   ]
  },
  {
@@ -330,9 +331,9 @@ export default [
    }
   ],
   "hoofd": [
-   "Door het getij valt de bodem van de Waddenzee droog en loopt hij weer onder; dat bepaalt wanneer dieren er voedsel vinden.",
-   "De wadplaten liggen bij eb hoger dan bij vloed.",
-   "Vogels zoeken op het wad alleen voedsel als het water hoog staat."
+   "Door het getij valt de wadbodem droog en loopt hij weer onder; dat bepaalt wanneer dieren voedsel vinden.",
+   "Op het drooggevallen wad prikken vogels met hun lange snavel diep in de bodem naar wormen en schelpdieren.",
+   "De wadplaten komen bij eb een stukje omhoog uit de zee en zakken bij vloed weer naar beneden."
   ]
  },
  {
@@ -378,9 +379,9 @@ export default [
    }
   ],
   "hoofd": [
-   "Gewone zeehonden gebruiken drooggevallen zandplaten als tijdelijke plek om uit te rusten en hun jongen te voeden.",
-   "Gewone zeehonden wonen het hele jaar op dezelfde zandplaat.",
-   "Gewone zeehonden liggen op het zand omdat ze slecht kunnen zwemmen."
+   "Gewone zeehonden gebruiken drooggevallen zandplaten als tijdelijke plek om te rusten en jongen te voeden.",
+   "Jonge zeehonden kunnen al kort na de geboorte zwemmen, maar drinken eerst melk bij hun moeder.",
+   "Gewone zeehonden liggen op het zand omdat ze slecht zwemmen, en ze wonen daar het hele jaar."
   ]
  },
  {
@@ -426,9 +427,9 @@ export default [
    }
   ],
   "hoofd": [
-   "Een bever bouwt een dam om het water hoger te laten staan, zodat de ingang van zijn woning onder water blijft.",
-   "Een bever woont in de dam die hij van takken bouwt.",
-   "Elke bever moet een dam bouwen om te kunnen overleven."
+   "Een bever bouwt een dam zodat het water hoger staat en de ingang van zijn woning onder water blijft.",
+   "Een beverdam bestaat uit takken en stukken hout, en de openingen worden gevuld met modder.",
+   "Een bever woont in de dam van takken die hij dwars over de beek bouwt, en elke bever moet er een bouwen."
   ]
  },
  {
@@ -475,9 +476,9 @@ export default [
    }
   ],
   "hoofd": [
-   "Een grote bonte specht maakt met zijn snavel verschillende geluiden: om contact te maken, om voedsel te zoeken en om een nest te maken.",
-   "Een specht tikt alleen als hij op zoek is naar eten.",
-   "Aan het geluid hoor je altijd precies wat de specht aan het doen is."
+   "Een specht maakt met zijn snavel verschillende geluiden: voor contact, voor voedsel en voor een nest.",
+   "In het voorjaar laat een specht met een snelle roffel horen waar hij zit en welk gebied hij gebruikt.",
+   "Een specht tikt alleen als hij eten zoekt, dus aan het geluid hoor je altijd wat hij doet."
   ]
  },
  {
@@ -523,9 +524,9 @@ export default [
    }
   ],
   "hoofd": [
-   "Een egel eet in de herfst een vetvoorraad aan en brengt de winter grotendeels slapend door in een nest.",
-   "Een egel is vooral overdag in de tuin actief.",
-   "Een egel slaapt de hele winter zonder één keer wakker te worden."
+   "Een egel eet in de herfst een vetvoorraad aan en slaapt in de winter grotendeels in een nest.",
+   "Een egel zoekt in de schemering tussen gras, bladeren en takken naar wormen, rupsen en kevers.",
+   "Een egel is vooral overdag actief en slaapt de hele winter zonder één keer wakker te worden."
   ]
  },
  {
@@ -570,9 +571,9 @@ export default [
    }
   ],
   "hoofd": [
-   "Een paardenbloem maakt vruchtjes met pluis, zodat de wind de zaadjes naar nieuwe plekken kan brengen.",
-   "Het witte pluis van een paardenbloem is het zaad zelf.",
-   "Een gele paardenbloem bestaat uit één grote bloem."
+   "Een paardenbloem maakt vruchtjes met pluis, zodat de wind de zaadjes naar nieuwe plekken brengt.",
+   "De gele kop van een paardenbloem bestaat eigenlijk uit heel veel kleine bloemetjes samen.",
+   "Het witte pluis van een paardenbloem is het zaad zelf, en het groeit aan een andere plant."
   ]
  },
  {
@@ -619,8 +620,8 @@ export default [
   ],
   "hoofd": [
    "Regenwormen maken gangen en mengen grond, en veranderen zo op verschillende manieren de bodem.",
-   "Alle regenwormen leven op dezelfde diepte in de grond.",
-   "Onder een grasveld gebeurt bijna niets."
+   "Sommige regenwormen leven tussen bladeren aan het oppervlak, en andere graven diepe gangen in de grond.",
+   "Alle regenwormen leven op dezelfde diepte, dus onder een grasveld gebeurt bijna niets."
   ]
  },
  {
@@ -666,9 +667,9 @@ export default [
    }
   ],
   "hoofd": [
-   "Een duin ontstaat doordat de wind zand verplaatst en helmgras dat zand vasthoudt; daarna blijft de vorm veranderen.",
-   "Duinen liggen er al voordat er gras op gaat groeien.",
-   "Een duin blijft altijd even groot en op dezelfde plek."
+   "Wind en helmgras bouwen samen een duin op, en daarna blijft de vorm van het duin veranderen.",
+   "Achter een obstakel waait het minder hard, zodat daar langzaam een klein hoopje zand ontstaat.",
+   "Duinen lagen er al voordat het gras ging groeien, en ze blijven altijd even groot en op hun plek."
   ]
  },
  {
@@ -713,9 +714,9 @@ export default [
    }
   ],
   "hoofd": [
-   "Een uiterwaard geeft de rivier bij hoogwater extra ruimte, terwijl de dijk het land erachter droog houdt.",
-   "Een uiterwaard moet altijd droog blijven.",
-   "Een uiterwaard en een dijk hebben dezelfde taak."
+   "Een uiterwaard geeft de rivier bij hoogwater ruimte, terwijl de dijk het land erachter droog houdt.",
+   "Rijkswaterstaat maakt soms meer ruimte door een uiterwaard te verlagen of een extra geul te graven.",
+   "Een uiterwaard en een dijk hebben dezelfde taak: ze moeten allebei altijd droog blijven."
   ]
  },
  {
@@ -762,9 +763,9 @@ export default [
    }
   ],
   "hoofd": [
-   "Een QR-code bevat informatie in een patroon dat je telefoon kan lezen, maar de code zegt niets over wie de website heeft gemaakt.",
-   "Een QR-code is een plaatje van een webpagina.",
-   "Een beschadigde QR-code werkt nooit meer."
+   "Je telefoon leest informatie uit het patroon van een QR-code, maar niet wie de website maakte.",
+   "Met de grote vierkanten in de hoeken ziet de telefoon waar de code begint en hoe hij gedraaid is.",
+   "Een QR-code is een klein plaatje van een webpagina, en met één vuil hoekje werkt hij niet meer."
   ]
  },
  {
@@ -810,9 +811,9 @@ export default [
    }
   ],
   "hoofd": [
-   "Met statiegeld krijg je geld terug als je een lege verpakking inlevert, zodat het materiaal opnieuw gebruikt kan worden.",
-   "Statiegeld is een boete voor mensen die afval laten liggen.",
-   "Een ingeleverde fles gaat daarna bij het gewone afval."
+   "Statiegeld krijg je terug als je een verpakking inlevert, zodat het materiaal weer wordt gebruikt.",
+   "Een automaat herkent flessen en blikjes aan de code en de vorm, en telt hoeveel je er inlevert.",
+   "Statiegeld is een boete voor wie afval laat liggen; ingeleverde flessen gaan bij het gewone afval."
   ]
  },
  {
@@ -856,9 +857,9 @@ export default [
    }
   ],
   "hoofd": [
-   "Met inchecken leg je vast waar je reis begint en met uitchecken waar hij eindigt; samen bepalen ze jouw reis.",
-   "Je moet bij elke tussenstop opnieuw inchecken.",
-   "Inchecken gebeurt pas als je in de trein gaat zitten."
+   "Met inchecken leg je vast waar je reis begint en met uitchecken waar hij eindigt.",
+   "Als je per rit betaalt, zijn het begin- en eindstation nodig om de reisprijs te bepalen.",
+   "Je checkt pas in als je in de trein zit, en bij elke tussenstop moet je het opnieuw doen."
   ]
  },
  {
@@ -904,9 +905,9 @@ export default [
    }
   ],
   "hoofd": [
-   "Een wissel leidt een trein naar het goede spoor; zonder wissels is het spoor geen netwerk met routes.",
-   "Een treinbestuurder stuurt de trein zelf naar links of rechts.",
-   "Een probleem met één wissel heeft nooit gevolgen voor andere treinen."
+   "Een wissel leidt een trein naar het goede spoor; zo maken wissels van het spoor een netwerk met routes.",
+   "Als het systeem niet zeker weet dat een wissel goed ligt, moet een trein soms wachten.",
+   "Een treinbestuurder stuurt zelf naar links of rechts, dus een wissel is eigenlijk niet nodig."
   ]
  },
  {
@@ -953,9 +954,9 @@ export default [
    }
   ],
   "hoofd": [
-   "Glazen verpakkingen die apart worden ingezameld, kunnen opnieuw glas worden, als er geen ander afval tussen zit.",
-   "Alles wat doorzichtig is, hoort in de glasbak.",
-   "Een lege pot wordt schoongemaakt en precies zo opnieuw gebruikt."
+   "Apart ingezamelde glazen verpakkingen worden weer nieuw glas, als er geen ander afval tussen zit.",
+   "In een fabriek worden glasscherven verhit tot ze zacht worden, en daarna gevormd tot nieuwe producten.",
+   "Alles wat doorzichtig is, hoort in de glasbak, en een lege pot wordt schoongemaakt en zo hergebruikt."
   ]
  },
  {
@@ -1000,9 +1001,9 @@ export default [
    }
   ],
   "hoofd": [
-   "Een zonnepaneel maakt met zonnecellen stroom uit licht; hoeveel stroom hangt af van het licht dat erop valt.",
-   "Een zonnepaneel heeft brandstof nodig om stroom te maken.",
-   "Een zonnepaneel levert in het donker evenveel stroom als overdag."
+   "Een zonnepaneel maakt met zonnecellen stroom uit licht; hoeveel hangt af van het licht dat erop valt.",
+   "Een omvormer verandert de stroom uit de panelen, zodat apparaten in huis hem kunnen gebruiken.",
+   "Een zonnepaneel heeft brandstof nodig en levert daardoor in het donker net zo veel stroom als overdag."
   ]
  },
  {
@@ -1048,9 +1049,9 @@ export default [
    }
   ],
   "hoofd": [
-   "Isolatie zorgt dat warmte minder snel uit een huis verdwijnt; het maakt een huis niet zelf warm.",
-   "Isolatie maakt een huis vanzelf warm.",
-   "Met goede isolatie is frisse lucht niet meer nodig."
+   "Isolatie zorgt dat warmte minder snel uit een huis verdwijnt, maar maakt een huis niet zelf warm.",
+   "Door een kier kan warme lucht wegstromen en koude lucht binnenkomen, dus een kier dichtmaken helpt.",
+   "Isolatie maakt een huis vanzelf warm, en met goede isolatie is frisse lucht niet meer nodig."
   ]
  },
  {
@@ -1096,9 +1097,9 @@ export default [
    }
   ],
   "hoofd": [
-   "Braille is een schrift van voelbare puntjes waarmee je met je vingertoppen letters en cijfers kunt lezen.",
-   "Braille bestaat alleen uit letters.",
-   "Braille lees je door goed naar de puntjes te kijken."
+   "Braille is een schrift van voelbare puntjes, waarmee je met je vingertoppen letters en cijfers leest.",
+   "Een brailleteken heeft zes plaatsen voor puntjes, in twee rijtjes van drie naast elkaar.",
+   "Braille bestaat alleen uit letters, en je leest het door heel goed naar de puntjes te kijken."
   ]
  },
  {
@@ -1144,9 +1145,9 @@ export default [
    }
   ],
   "hoofd": [
-   "In een Repair Café repareren bezoekers en vrijwilligers samen kapotte spullen en delen ze kennis over repareren.",
-   "In een Repair Café koop je nieuwe spullen.",
-   "In een Repair Café gaat alles weer werkend naar huis."
+   "In een Repair Café repareren bezoekers en vrijwilligers samen spullen en delen ze hun kennis.",
+   "Een reparatie begint met kijken wat er kapot is, en vrijwilligers weten welk gereedschap erbij past.",
+   "Een Repair Café is een winkel waar je kapotte spullen afgeeft en ze later gemaakt weer ophaalt."
   ]
  },
  {
@@ -1193,8 +1194,8 @@ export default [
   ],
   "hoofd": [
    "Een postcode helpt om post te sorteren en te bezorgen; het huisnummer maakt de laatste stap mogelijk.",
-   "Alleen een postcode is genoeg om een brief te bezorgen.",
-   "Een brief gaat direct van de brievenbus naar het juiste huis."
+   "Een Nederlandse postcode bestaat uit vier cijfers en twee letters die bij een deel van een straat horen.",
+   "Alleen een postcode is genoeg, want een brief gaat direct van de brievenbus naar het juiste huis."
   ]
  },
  {
@@ -1241,9 +1242,9 @@ export default [
    }
   ],
   "hoofd": [
-   "Een tweede stap bij inloggen controleert iets naast je wachtwoord, zodat een ontdekt wachtwoord niet genoeg is om binnen te komen.",
-   "Met een tweede stap heb je geen wachtwoord meer nodig.",
-   "De tweede stap ziet er op elke website hetzelfde uit."
+   "Een tweede stap controleert iets naast je wachtwoord, zodat een ontdekt wachtwoord niet genoeg is.",
+   "Bij de tweede stap toont een app soms een code die maar een korte tijd geldig is.",
+   "Met een tweede stap heb je geen wachtwoord meer nodig, en die stap ziet er op elke website hetzelfde uit."
   ]
  },
  {
@@ -1289,8 +1290,8 @@ export default [
   ],
   "hoofd": [
    "Met de catalogus van een bibliotheek vind je boeken door te zoeken op titel, schrijver of onderwerp.",
-   "De catalogus is een stapel digitale boeken.",
-   "In de catalogus kun je alleen zoeken als je de titel precies weet."
+   "Bij een boek in de catalogus staan ook het jaar waarin het verscheen en de naam van de uitgever.",
+   "De catalogus is een stapel digitale boeken, waarin je alleen kunt zoeken als je de titel precies weet."
   ]
  },
  {
@@ -1335,9 +1336,9 @@ export default [
    }
   ],
   "hoofd": [
-   "Een elektriciteitsmeter telt hoeveel energie een huis in totaal gebruikt, maar niet welk apparaat dat deed.",
-   "De meter laat zien welk apparaat de meeste stroom gebruikt.",
-   "Een slimme meter zorgt ervoor dat stroom goedkoper wordt."
+   "Een elektriciteitsmeter telt hoeveel energie een huis in totaal gebruikt, niet welk apparaat dat doet.",
+   "Het verschil tussen twee meterstanden vertelt hoeveel energie er in die periode is gebruikt.",
+   "Een slimme meter ziet welk apparaat de meeste stroom gebruikt, en zorgt er zo voor dat stroom goedkoper wordt."
   ]
  },
  {
@@ -1384,9 +1385,9 @@ export default [
    }
   ],
   "hoofd": [
-   "Een afgeschermd stemhokje zorgt dat niemand ziet op wie iemand stemt, zodat elke kiezer vrij kan kiezen.",
-   "Medewerkers van het stembureau mogen zien op wie je stemt.",
-   "Na de verkiezing wordt bekendgemaakt wie op welke kandidaat heeft gestemd."
+   "Een afgeschermd stemhokje zorgt dat niemand ziet op wie je stemt, zodat je vrij kunt kiezen.",
+   "Na het stemmen gaat het biljet in de stembus, bij de stembiljetten van alle andere kiezers.",
+   "Medewerkers van het stembureau mogen zien op wie je stemt, maar ze vertellen het aan niemand."
   ]
  },
  {
@@ -1432,8 +1433,8 @@ export default [
   ],
   "hoofd": [
    "Bibliotheken werken samen, zodat een lezer ook boeken kan krijgen die in een andere bibliotheek staan.",
-   "Elke bibliotheek moet zelf ieder boek hebben.",
-   "Een boek uit een andere bibliotheek mag je voorgoed houden."
+   "Bij het aanvragen is het handig om de titel en de schrijver van het boek precies te weten.",
+   "Elke bibliotheek moet zelf ieder boek hebben, en een geleend boek mag je voorgoed houden."
   ]
  }
 ];

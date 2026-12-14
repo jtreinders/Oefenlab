@@ -99,7 +99,7 @@ function vragenStappenplan(t) {
       hint: 'De kernzin staat vaak aan het begin of aan het eind van de alinea. De andere zinnen geven er meer uitleg of een voorbeeld bij.', uitleg: `De kernzin van alinea ${k + 1} is: <i>${esc(t.alineas[k][LEESKERN(t, k)[0]])}</i>`,
       beeld: (klaar, q) => tekenLang(t, { klik: k, klaar, gekozen: q?.gekozen, kern: klaar ? { [k]: LEESKERN(t, k) } : {}, fout: q?.fouteZinnen ? { [k]: q.fouteZinnen } : {}, modus: t.alineas.map((_, i) => i === k ? 'normaal' : 'dim'), caption: ['Precies lezen', `Klik een zin in alinea ${k + 1} aan.`] }) },
     { ask: 'Stap 4 · Afronding', vraag: '<b>Wat is de hoofdgedachte van de tekst?</b> Dat is het belangrijkste wat de tekst over het onderwerp zegt.', opties: schud(t.hoofd), goed: t.hoofd[0],
-      hint: 'De hoofdgedachte past bij álle alinea’s samen. Een uitspraak die niet in de tekst staat of die de tekst tegenspreekt, is het niet.', uitleg: `De hoofdgedachte is: <b>${esc(t.hoofd[0])}</b>`,
+      hint: 'De hoofdgedachte past bij álle alinea’s samen. Een zin die klopt, maar alleen over één alinea gaat, is te smal. Een zin die de tekst tegenspreekt, is het ook niet.', uitleg: `De hoofdgedachte is: <b>${esc(t.hoofd[0])}</b> <i>${esc(t.hoofd[1])}</i> klopt wel, maar gaat alleen over één alinea. <i>${esc(t.hoofd[2])}</i> spreekt de tekst tegen.`,
       beeld: () => tekenLang(t, { deel: t.alineas.map((_, i) => LEESDEEL(t, i)), caption: ['Afronding', 'Bij elke alinea staat nu het deelonderwerp.'] }) }
   ];
 }
