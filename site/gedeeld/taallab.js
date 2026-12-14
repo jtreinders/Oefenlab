@@ -234,10 +234,10 @@ function controleer(r, stap, invoer) {
     goed = item.antwoord.some(a => a[0] === invoer.map(i => item.stukken[i]).join(' '));
     wat = 'De volgorde klopt nog niet.';
   } else if (stap.vorm === 'klik') {
+    if (!invoer.length) { q.fb = { soort: 'info', html: 'Klik eerst een woord aan in de zin.' }; render(); document.querySelector('#stage button.tok:not(:disabled)')?.focus(); meld(q.fb.html); return; }
     const mist = item.doel.filter(i => !invoer.includes(i)), teveel = invoer.filter(i => !item.doel.includes(i));
     goed = !mist.length && !teveel.length; q.foutKeuze = teveel;
     wat = [mist.length ? `Je mist ${mist.length} ${mist.length === 1 ? 'woord' : 'woorden'}.` : '', teveel.length ? `Dit hoort er niet bij: <span lang="${taal}">${esc(teveel.map(i => item.woorden[i].w).join(', '))}</span>.` : ''].join(' ');
-    if (!invoer.length) wat = 'Klik eerst een woord aan in de zin.';
   } else if (stap.vorm === 'kies') {
     goed = isGoed(item, invoer); q.gekozen = invoer; if (!goed) q.fouteOpties = [...(q.fouteOpties || []), invoer];
     wat = `<span lang="${taal}">${esc(invoer.replace('+', ' … '))}</span> past hier niet.`;

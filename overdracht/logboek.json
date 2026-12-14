@@ -7170,5 +7170,25 @@
       "lo/voetbal/inhoud.js",
       "lo/voetbal/app.js"
     ]
+  },
+  {
+    "id": "spelling-herstel-20261214",
+    "publicatiedatum": null,
+    "titel": "Spelling: foute antwoorden hersteld",
+    "omschrijving": "Waar de taalregels twee vormen toestaan, rekent het lab nu beide goed, zoals hou/houd en jij wil/wilt. Kapotte zinnen zijn hersteld en een lege Controleer telt niet meer als poging.",
+    "vak": "nederlands",
+    "lab": "nederlands/spelling/gebiedende-wijs.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "opgelost",
+    "prs": [
+      1498
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/spelling/gebiedende-wijs.html",
+      "gedeeld/taallab.js"
+    ]
   }
 ]
