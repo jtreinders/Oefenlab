@@ -63,6 +63,8 @@ def maak():
                 if not v['goed'] or 'opties' in v: fout.append(f'{w}: regelvraag heeft goed = lijst met regels en geen opties')
             elif v['goed'] not in v['opties'] or len(set(v['opties'])) != len(v['opties']) or len(v['opties']) < 3:
                 fout.append(f'{w}: het goede antwoord moet één van minstens drie verschillende opties zijn')
+            elif any(o not in v['opties'] or o == v['goed'] for o in v.get('ook', [])):
+                fout.append(f'{w}: ook-goed moet een andere optie uit de lijst zijn')
             if not v.get('uitleg'): fout.append(f'{w}: uitleg ontbreekt')
         uit.append({'id': naam, 'gedicht': gid, 'strofe': f['strofe'], 'titel': g['titel'].rstrip('.').strip(), 'auteur': b['auteur'],
                     'bundel': b['bundel'], 'editie': b['editie'], 'bron': b['bron'], 'url': g['url'], 'bewijs': b['bewijs'],
