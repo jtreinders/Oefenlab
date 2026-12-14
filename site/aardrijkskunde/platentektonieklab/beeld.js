@@ -16,26 +16,30 @@ const labels = [
   [400, 333, 'Antarctische'], [478, 135, 'Arabische'],
 ];
 
+export function drawMap() {
+  const svg = document.querySelector('#kaart');
+  if (svg.hasChildNodes()) return;
+  svg.innerHTML = `<rect width="720" height="360" fill="#dbeaf2"/>
+    <g fill-rule="evenodd">${plates}</g>
+    <path d="${land}" fill="#f3f1df" fill-opacity=".72" stroke="#688586" stroke-width=".75"/>
+    <path d="${boundaries}" fill="none" stroke="#354d5d" stroke-width="1.45"/>
+    <g class="kaartlabels">${labels.map(([x,y,name]) => text(x,y,name,14,'middle')).join('')}</g>`;
+  document.querySelector('#kaartkeuzes').innerHTML = sites.map(([id,x,y,name,symbol]) =>
+    `<button type="button" class="kaartpunt" data-site="${id}" style="left:${x}%;top:${y}%" aria-label="${name} op de kaart" title="${name}"><span aria-hidden="true">${symbol}</span></button>`
+  ).join('');
+}
+
 export function mapContext(p, mode, navigate, active, modules) {
   const panel = document.querySelector('#kaartpaneel');
   const current = active.id;
-  panel.hidden = !sites.some(([id]) => id === current);
+  const onMap = sites.some(([id]) => id === current);
+  panel.hidden = !onMap && !active.kaart;
   if (panel.hidden) return;
-  const svg = document.querySelector('#kaart');
-  if (!svg.hasChildNodes()) {
-    svg.innerHTML = `<rect width="720" height="360" fill="#dbeaf2"/>
-      <g fill-rule="evenodd">${plates}</g>
-      <path d="${land}" fill="#f3f1df" fill-opacity=".72" stroke="#688586" stroke-width=".75"/>
-      <path d="${boundaries}" fill="none" stroke="#354d5d" stroke-width="1.45"/>
-      <g class="kaartlabels">${labels.map(([x,y,name]) => text(x,y,name,14,'middle')).join('')}</g>`;
-    document.querySelector('#kaartkeuzes').innerHTML = sites.map(([id,x,y,name,symbol]) =>
-      `<button type="button" class="kaartpunt" data-site="${id}" style="left:${x}%;top:${y}%" aria-label="${name} op de kaart" title="${name}"><span aria-hidden="true">${symbol}</span></button>`
-    ).join('');
-  }
+  drawMap();
   const edited = mode==='vrij' && active.fields.some(field => (!field.show || field.show(p)) && field.value !== p[field.id]);
   const status = document.querySelector('#kaartstatus');
-  const name = sites.find(([id]) => id === current)[3];
-  const label = name + (edited ? ' · doorsnede met eigen instellingen' : ' · doorsnede hieronder');
+  const label = !onMap ? 'Kies een plek op de kaart om daar te kijken' :
+    sites.find(([id]) => id === current)[3] + (edited ? ' · doorsnede met eigen instellingen' : ' · doorsnede hieronder');
   if (status.textContent !== label) status.textContent = label;
   if (panel.dataset.site === current && panel.dataset.mode === mode) return;
   panel.dataset.site = current;
@@ -65,6 +69,21 @@ const continent = '#a67845';
 const heat = '#b94323';
 const mantle = '#e5b68f';
 const stripes = `<defs><pattern id="mantel" patternUnits="userSpaceOnUse" width="12" height="12"><rect width="12" height="12" fill="${mantle}"/><path d="M0 11H12" stroke="#be8261" stroke-opacity=".35"/></pattern><clipPath id="frame"><rect x="14" y="46" width="572" height="222" rx="8"/></clipPath></defs>`;
+const sky = '#e5f1f3';
+const seaLevel = 104;
+// Zee alleen boven oceaankorst. Bij subductie onder een continent stopt de zee bij de kust.
+function seaBand(p, r) {
+  const band = (x, w) => rect(x, seaLevel, w, 138 - seaLevel, sea);
+  if (r.process === 'subduction') {
+    const mirrored = r.subducting === 'right';
+    const overriding = mirrored ? p.leftCrust : p.rightCrust;
+    const trench = `<g ${mirrored ? 'transform="translate(600 0) scale(-1 1)"' : ''}>${path('M150 137 Q229 136 262 159 Q300 141 352 137Z', sea)}</g>`;
+    if (overriding === 'oceaan') return band(14, 572) + trench;
+    return (mirrored ? band(270, 316) : band(14, 316)) + trench;
+  }
+  if (r.process === 'collision') return rect(14, seaLevel, 572, 8, sky);
+  return (p.leftCrust === 'oceaan' ? band(14, 286) : '') + (p.rightCrust === 'oceaan' ? band(300, 286) : '');
+}
 const processName = { ridge: 'Mid-oceanische rug', rift: 'Slenkvorming', transform: 'Transformbreuk', subduction: 'Subductie', collision: 'Gebergtevorming' };
 const crustColor = kind => kind === 'land' ? continent : ocean;
 const top = kind => kind === 'land' ? 100 : 138;
@@ -134,10 +153,8 @@ function crossSection(p, r, time) {
     sections += arrow(leftX,78,p.leftSpeed * 6 * direction,0)+arrow(rightX,78,-p.rightSpeed * 6 * direction,0);
     if (r.slipSpeed > 0.1) sections += text(300,58,'ook beweging langs de grens',14,'middle');
   }
-  return `${stripes}${rect(0,0,600,316,'#eef5f7')}${text(19,32,processName[r.process],23)}
-    <g clip-path="url(#frame)">${rect(14,46,572,222,'url(#mantel)')}${rect(14,46,572,92,sea)}${rect(14,46,572,43,'#e5f1f3')}${sections}</g>
-    ${rect(22,282,13,13,lc)}${text(42,294,crust[p.leftCrust].label + ' (links)',15)}
-    ${rect(308,282,13,13,rc)}${text(327,294,crust[p.rightCrust].label + ' (rechts)',15)}`;
+  return `${stripes}${rect(0,0,600,280,'#eef5f7')}${text(19,32,p.verbergNaam ? 'Wat gebeurt hier?' : processName[r.process],23)}
+    <g clip-path="url(#frame)">${rect(14,46,572,222,'url(#mantel)')}${rect(14,46,572,seaLevel-46,sky)}${seaBand(p,r)}${sections}</g>`;
 }
 
 export function plateView(p, sim, fmt) {
@@ -145,7 +162,8 @@ export function plateView(p, sim, fmt) {
   let caption = `${processName[r.process]}. ${crust[p.leftCrust].label} links en ${crust[p.rightCrust].label.toLowerCase()} rechts.`;
   if (r.process === 'subduction') caption += r.subducting === 'left' ? ' De linkerplaat duikt onder.' : ' De rechterplaat duikt onder.';
   if (r.process === 'transform') caption += ' De twee markeringen verschuiven langs dezelfde breuk.';
-  return { svg: crossSection(p,r,sim.time), caption, metrics: [
+  const legend = [[crustColor(p.leftCrust), crust[p.leftCrust].label + ' (links)'], [crustColor(p.rightCrust), crust[p.rightCrust].label + ' (rechts)']];
+  return { svg: crossSection(p,r,sim.time), height: 280, legend, caption, metrics: [
     ['Modeltijd', fmt(sim.time,2)+' miljoen jaar'],
     [p.boundary === 'open' ? 'Uit elkaar' : 'Naar elkaar toe', fmt(r.normalDistance,0)+' km'],
     ['Langs de grens', fmt(r.slipDistance,0)+' km'],

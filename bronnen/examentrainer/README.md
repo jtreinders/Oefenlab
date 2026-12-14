@@ -8,7 +8,14 @@ De app staat in `site/examentrainer/`; de vragen staan in `site/examentrainer/da
    (`--vervang` is nodig omdat stap 3 de PNG's vervangt door WebP; het script ruimt dan de oude bestanden op.)
 3. Afbeeldingen naar WebP (besluit JT 30-11-2026):
    `python3 bronnen/examentrainer/webp.py site/examentrainer/data`
-4. Testen: `node --test tests/examentrainer/data.test.cjs` en `python3 tests/examentrainer/browser.py site/examentrainer/data`.
+4. Plaatjes bij meerkeuzevragen herstellen (#993): `python3 bronnen/examentrainer/plaatjes.py site/examentrainer/data`
+   (nodig: Pillow, numpy, opencv-python). Bij het uitsnijden in de Toetsenbank is een rij plaatjes met A–D soms rechts of
+   boven afgesneden en staat het afgesneden plaatje nog eens los in de vraag, of staat een plaatje dubbel. Het script vult
+   de strook aan met precies dezelfde pixels en haalt de losse stukken weg; bij een paar vragen zonder letters in het
+   plaatje (lijst `LETTERS`) zet het de plaatjes in een tabel van 2 x 2 met de letters eronder. Opnieuw draaien is veilig;
+   `--check` meldt alleen. De examen-pdf's zitten niet in de Toetsenbank, dus opnieuw uitsnijden kan daar nu niet.
+5. Testen: `node --test tests/examentrainer/data.test.cjs`, `python3 tests/examentrainer/plaatjes.py` (ca. 2 minuten)
+   en `python3 tests/examentrainer/browser.py site/examentrainer/data`.
 
 Welke vakken erin staan, bepaalt de lijst bij `--vak`. Nog niet opgenomen (30-11-2026):
 - `nask1-bb`: alleen losse examenvragen zonder bronvermelding per vraag (#820);
@@ -51,5 +58,5 @@ Voorstel en besluiten: projectdoc `claude/facet-oefenomgeving-voorstel.md`.
   `python3 tests/examentrainer/digitaal_alle_examens.py nask1-kb` (ca. 8 minuten): geen fouten. Meerkeuze met de
   antwoorden in een plaatje of tabel krijgt alleen letters; het aantal is A–D, behalve de met de hand nagelopen
   uitzonderingen in `AANTAL_LETTERS`. Een uitwerkbijlage "gegeven uit vraag N" is alleen ter informatie; je tekent
-  op de uitwerkbijlage met het eigen vraagnummer (`…_v19u.webp` bij vraag 19). Bekend: dubbele of afgesneden
-  plaatjes in de data (#993).
+  op de uitwerkbijlage met het eigen vraagnummer (`…_v19u.webp` bij vraag 19). Dubbele of afgesneden plaatjes bij
+  meerkeuzevragen zijn hersteld met `plaatjes.py` (#993).

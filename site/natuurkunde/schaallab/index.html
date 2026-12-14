@@ -30,6 +30,8 @@
         </div>
         <label for="zoek">Zoek op naam of maat</label>
         <input id="zoek" type="search" placeholder="Bijv. rode bloedcel, Mars of diameter">
+        <label for="selectie">Toon</label>
+        <select id="selectie"><option value="bekend">Bekende dingen</option><option value="alle">Alle maten (336)</option></select>
         <div class="filters">
           <label>Categorie<select id="categorie"><option value="">Alle categorieën</option></select></label>
           <label>Soort maat<select id="meetstatus"><option value="">Alle maten</option></select></label>
@@ -59,9 +61,9 @@
       <section id="oefenen" class="card" role="tabpanel" aria-labelledby="tab-oefenen" hidden>
         <h2>Oefen met schaal</h2>
         <label for="soort-opgave">Niveau en onderwerp</label>
-        <select id="soort-opgave"><option value="schat">Vmbo / havo · schat een grootte</option><option value="ratio">Havo / vwo · vergelijk twee maten</option></select>
+        <select id="soort-opgave"><option value="schat">1 · Vmbo / havo · kies de macht van tien</option><option value="schrijf">2 · Vmbo / havo · typ de exponent</option><option value="aflezen">3 · Lees het beeld af met de schaalbalk</option><option value="verschil">4 · Havo / vwo · hoeveel tienmachten verschil?</option><option value="reken">5 · Havo / vwo · reken de verhouding uit</option></select>
         <form id="opgave">
-          <div class="prompt"><p id="opgave-teller"></p><p id="vraag"></p></div>
+          <div class="prompt"><p id="opgave-teller"></p><p id="vraag" tabindex="-1"></p></div>
           <div id="antwoorden"></div>
           <div class="knoppen"><button type="submit" class="btn" id="controleer">Controleer</button><button type="button" class="btn sec" id="hint">Hint</button><button type="button" class="btn sec" id="nieuwe-ronde">Opnieuw</button><button type="button" class="btn sec" id="volgende">Volgende</button></div>
           <div class="fb" id="feedback" aria-live="polite"></div>
@@ -86,6 +88,9 @@
       <details class="card docent uitklap">
         <summary>Voor de docent</summary>
         <p>Op het beeld komt de lengte van elk object overeen met de schaalbalk, gemeten langs de aangegeven as. De plaatsen van de labels zijn gekozen voor leesbaarheid. Bij foto’s en illustraties van onregelmatige of afgeplatte objecten blijft de getoonde maat een referentiemaat.</p>
+        <p>Vrij proberen begint met <em>Bekende dingen</em>: 46 alledaagse en bekende objecten, van DNA en een rode bloedcel tot de Melkweg. Kies <em>Alle maten</em> voor de hele catalogus; een zoekterm of filter zoekt altijd in alle maten.</p>
+        <p>Atoomkernen en atomen staan in de bron als straal (ladingsstraal of covalente straal). Op de liniaal staat tweemaal die straal, zodat alles een middellijn is en je eerlijk kunt vergelijken. Bij het object staat de bronwaarde van de straal.</p>
+        <p>Oefenen heeft vijf niveaus met elk zes vragen, getrokken uit de bekende objecten: de macht van tien kiezen, de exponent typen, het beeld aflezen met de schaalbalk (het object staat dan in beeld), het verschil in tienmachten en de verhouding uitrekenen. Een maat komt niet twee keer achter elkaar terug. Elk fout antwoord krijgt gerichte feedback.</p>
         <p>De catalogus bevat metingen (ook uit waarnemingen afgeleid), schattingen, nominale maten en theoretische lengteschalen. Bij elk item staan de meetdefinitie, bron en waar beschikbaar de onzekerheid. Voor objecten zonder schaalbeeld gebruiken we een maatstreep. De aanvullende foto’s en modellen staan bij de objectinformatie en zijn niet op schaal. Ook bij beperkte resolutie gebruiken we de oorspronkelijke maat, niet de afmeting van de foto. De beeldcredits en licenties staan bij de gekozen items.</p>
         <p>Onderzoeksvraag: kies twee maten met een verschillend meetbegrip en voorspel hun verhouding. Verklaar vervolgens welke conclusie je wel kunt trekken uit deze vergelijking.</p>
         <p><a id="planetoiden-atlas" href="assets/extra/eso-42-planetoiden.jpg" target="_blank" rel="noopener">Bekijk de ESO-atlas met 42 planetoïden (grote afbeelding)</a>. De vormen komen uit waarnemingen met de VLT.</p>

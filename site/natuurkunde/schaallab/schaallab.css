@@ -50,3 +50,6 @@
 #objectfoto summary { cursor: pointer; min-height: 44px; padding: 8px 0; }
 #objectfoto a, #credit a { overflow-wrap: anywhere; }
 #objectfoto figcaption > a { display: inline-flex; align-items: center; min-height: 44px; }
+#antwoorden .open-antwoord { flex-wrap: wrap; font-weight: 700; }
+#antwoorden .open-antwoord input { font: inherit; font-weight: 400; width: min(100%, 12rem); min-height: 44px; padding: 6px 10px; border: 1px solid var(--ol-veldrand); border-radius: 8px; }
+#feedback .btn { margin-top: 8px; }

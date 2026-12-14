@@ -40,3 +40,14 @@ export const categorieen = {
   nevels: 'Nevels en sterrenhopen', groep: 'Lokale Groep', structuren: 'Kosmische structuren',
   heelal: 'Waarneembaar heelal', afstanden: 'Afstanden en baanmaten',
 };
+
+// Atoomkernen en atomen staan in de bron als straal. Op de liniaal tonen we alles als middellijn,
+// zodat je ze eerlijk kunt vergelijken: tweemaal de straal. De bronwaarde blijft zichtbaar.
+export function alsDiameter(o) {
+  if (!/straal/.test(o.maat) || /tweemaal/.test(o.maat)) return o;
+  return { ...o, meter: o.meter * 2, maat: 'tweemaal de ' + o.maat + ' (middellijn)',
+    naam: o.naam.replace('(covalente straal)', '(2 × covalente straal)'),
+    bereik: o.bereik ? 'bron: straal ' + o.bereik : '', bronStraal: o.meter };
+}
+
+export const exponent = meter => Number(meter.toExponential().split('e')[1]);
