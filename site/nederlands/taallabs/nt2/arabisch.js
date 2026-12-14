@@ -1,6 +1,6 @@
 // Modern Standaardarabisch. Alle bijdragen in dit bestand wachten op menselijke revisie.
 export default {
-  naam: 'العربية', lang: 'ar', dir: 'rtl', status: 'Menselijke controle nodig',
+  naam: 'العربية الفصحى', lang: 'ar', dir: 'rtl', status: 'Menselijke controle nodig',
   instructie: {
     kies: 'اقرأ السؤال ثم اختر الإجابة.',
     bouw: 'رتّب الكلمات لتكوين جملة. ابدأ بالجزء المذكور في السؤال.',

@@ -2,6 +2,11 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { lessen } from '../../site/nederlands/taallabs/nt2/lessen.mjs';
 import arabisch from '../../site/nederlands/taallabs/nt2/arabisch.mjs';
+import syrisch from '../../site/nederlands/taallabs/nt2/syrisch.js';
+import oekraiens from '../../site/nederlands/taallabs/nt2/oekraiens.js';
+import russisch from '../../site/nederlands/taallabs/nt2/russisch.js';
+import engels from '../../site/nederlands/taallabs/nt2/engels.js';
+import spaans from '../../site/nederlands/taallabs/nt2/spaans.js';
 import { gesprekken, vergelijk } from '../../site/nederlands/taallabs/gesprek/situaties.mjs';
 import { voorbeelden } from '../../site/nederlands/taallabs/uitspraak/voorbeelden.mjs';
 import { analyseer, toonhoogte } from '../../site/nederlands/taallabs/uitspraak/signaal.mjs';
@@ -97,4 +102,17 @@ test('signaalanalyse geeft tijd, energie en toonhoogte maar geen schatting bij s
   assert.ok(Math.abs(sterkste-200)<16,sterkste);
   assert.equal(toonhoogte(new Float32Array(256),hz),null);
   assert.equal(toonhoogte(new Float32Array(4),hz),null);
+});
+
+test('NT2-taalsteun in elke taal dekt alle lessen, kaarten en instructies', () => {
+  for (const steun of [arabisch, syrisch, oekraiens, russisch, engels, spaans]) {
+    assert.ok(['rtl','ltr'].includes(steun.dir),steun.naam);
+    assert.match(steun.status,/controle nodig/,steun.naam);
+    for (const soort of new Set(lessen.map(l=>l.soort))) assert.ok(steun.instructie[soort],`${steun.naam} ${soort}`);
+    for (const l of lessen) {
+      const v = steun.lessen[l.id];
+      assert.equal(v?.length,l.kaarten.length+2,`${steun.naam} ${l.id}`);
+      for (const t of v) assert.ok(typeof t === 'string' && t.trim(),`${steun.naam} ${l.id}`);
+    }
+  }
 });

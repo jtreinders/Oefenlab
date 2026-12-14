@@ -498,7 +498,7 @@ window.ONDERDELEN = [
   {
     vak: "nederlands", onderwerp: "nt2",
     titel: "Nederlands leren (NT2)", soort: "Lab", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
-    tekst: "Leer Nederlands van pre-A1 tot B1: letters, klanken, woorden en zinnen, met Arabische steun.", zoektekst: "Nederlands als tweede taal voor nieuwkomers, van pre-A1 tot B1 in veertien lessen: het alfabet, klinkers, woorden, lidwoorden, werkwoorden, zinsbouw, schooltaal en luisteren. Met voorbeeldaudio en uitleg in het Arabisch.",
+    tekst: "Leer Nederlands van pre-A1 tot B1: letters, klanken, woorden en zinnen, met steun in je eigen taal.", zoektekst: "Nederlands als tweede taal voor nieuwkomers, van pre-A1 tot B1 in dertien lessen: het alfabet, klinkers, woorden, lidwoorden, werkwoorden, zinsbouw, schooltaal en luisteren. Met voorbeeldaudio en uitleg in het Arabisch, Syrisch Arabisch, Oekraïens, Russisch, Engels en Spaans.",
     plaatje: "img/nt2.jpg",
     bestand: "nederlands/taallabs/nt2/index.html"
   },
