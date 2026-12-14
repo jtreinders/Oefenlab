@@ -511,12 +511,8 @@ export function maakVraag(niveau, rnd = Math.random) {
   const n = niveau === 8 ? 1 + Math.floor(rnd() * 7) : niveau;
   return MAKERS[n](rnd);
 }
-/** Is een getal goed? Vergevingsgezind voor afronding: 1% (of de opgegeven tolerantie), minimaal 0,05. */
-export function getalGoed(stap, waarde) {
-  if (!Number.isFinite(waarde)) return false;
-  const marge = stap.tol === 0 ? 0.001 : Math.max(Math.abs(stap.antwoord) * (stap.tol ?? 0.01), 0.05);
-  return Math.abs(waarde - stap.antwoord) <= marge;
-}
+// Getalcontrole: gedeeld met de andere techniek-labs (afrondingsbewust, kelvin met 273 of 273,15).
+export {getalGoed} from '../oefenen/getal.js';
 /** Lees een getal zoals een leerling het typt: komma of punt, spaties. */
 export function leesGetal(t) {
   let s = String(t).trim().replace(/\s/g, '').replace(/^≈/, '');

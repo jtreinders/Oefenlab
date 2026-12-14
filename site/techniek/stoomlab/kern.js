@@ -357,8 +357,8 @@ function vraagCarnot(rnd) {
   }
   return {niveau: 5, tag: 'Carnot', vraag: `${p.wie} werkt tussen ${p.h} °C (heet) en ${p.k} °C (koud).`, groot: 'Wat is het hoogst haalbare rendement?',
     beeld, stappen: [
-      getal('Hete temperatuur T_h', Th, {eenheid: 'K', tol: 0, tussen: true, hint: 'T (in K) = t (in °C) + 273'}),
-      getal('Koude temperatuur T_k', Tk, {eenheid: 'K', tol: 0, tussen: true, hint: 'T (in K) = t (in °C) + 273'}),
+      getal('Hete temperatuur T_h', Th, {eenheid: 'K', tol: 0, tussen: true, hint: 'T (in K) = t (in °C) + 273 (of + 273,15)'}),
+      getal('Koude temperatuur T_k', Tk, {eenheid: 'K', tol: 0, tussen: true, hint: 'T (in K) = t (in °C) + 273 (of + 273,15)'}),
       getal('Maximaal rendement in procent', eta * 100, {eenheid: '%', tol: 0.02, hint: `η_max = 1 − T_k : T_h = 1 − ${Tk} : ${Th}`})],
     uitleg: `η_max = 1 − ${Tk} : ${Th} = ${komma(eta, 3)} = ${komma(eta * 100)}%. Een echte machine haalt minder.`, kort: `η_max = ${komma(eta * 100)}%`};
 }
@@ -438,13 +438,8 @@ export function maakVraag(niveau, rnd = Math.random) {
   const n = niveau === 8 ? 1 + Math.floor(rnd() * 7) : niveau;
   return MAKERS[n](rnd);
 }
-/** Is een getal goed? Vergevingsgezind voor afronding: 1% (of de opgegeven tolerantie), minimaal 0,05. tol 0: exact (op 0,001). */
-export function getalGoed(stap, waarde) {
-  if (!Number.isFinite(waarde)) return false;
-  const a = Math.abs(stap.antwoord), tol = stap.tol ?? 0.01;
-  const marge = tol === 0 ? 0.001 : a < 1 ? a * Math.max(tol, 0.01) : Math.max(a * tol, 0.05);
-  return Math.abs(waarde - stap.antwoord) <= marge;
-}
+// Getalcontrole: gedeeld met de andere techniek-labs (afrondingsbewust, kelvin met 273 of 273,15).
+export {getalGoed} from '../oefenen/getal.js';
 /** Lees een getal zoals een leerling het typt: komma of punt, spaties, %. */
 export function leesGetal(t) {
   let s = String(t).trim().replace(/\s/g, '').replace(/^≈/, '').replace(/%$/, '');

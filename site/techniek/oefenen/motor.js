@@ -2,6 +2,8 @@
 // Maakt vragen uit het model van een proef (module), kijkt antwoorden na,
 // houdt rondes bij en past de hulp aan. Zie LEESMIJ.md in deze map.
 
+import {afgerondGoed} from './getal.js';
+
 export const HULP = ['Zelfstandig', 'Minder hulp', 'Met hulp'];
 export const RONDE = {kort: {lengte: 6, beheerst: 5}, lang: {lengte: 10, beheerst: 8}};
 
@@ -494,7 +496,7 @@ export function controleer(stap, antwoord) {
   if (stap.soort === 'getal') {
     const x = leesGetal(antwoord);
     if (!Number.isFinite(x)) return {goed: false, leeg: true, tekst: 'Typ een getal. Gebruik een komma voor decimalen.'};
-    if (Math.abs(x - stap.antwoord) <= stap.tol) return {goed: true, tekst: stap.goedTekst ?? ''};
+    if (Math.abs(x - stap.antwoord) <= stap.tol || afgerondGoed(stap.antwoord, x)) return {goed: true, tekst: stap.goedTekst ?? ''};
     for (const f of stap.fouten ?? []) {
       if (Number.isFinite(f.waarde) && Math.abs(x - f.waarde) <= Math.max(stap.tol, Math.abs(f.waarde) * 0.02)) return {goed: false, tekst: f.tekst};
     }

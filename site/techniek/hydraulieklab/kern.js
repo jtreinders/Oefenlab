@@ -231,12 +231,8 @@ function vraagBegrip(rnd) {
 }
 const MAKERS = {1: vraagOnderdeel, 2: vraagGebeurt, 3: vraagKracht, 4: vraagPascal, 5: vraagSnelheid, 6: vraagVermogen, 7: vraagBegrip};
 export function maakVraag(niveau, rnd = Math.random) { const n = niveau === 8 ? 1 + Math.floor(rnd() * 7) : niveau; return MAKERS[n](rnd); }
-export function getalGoed(stap, waarde) {
-  if (!Number.isFinite(waarde)) return false;
-  const a = Math.abs(stap.antwoord), tol = stap.tol ?? 0.01;
-  const marge = tol === 0 ? 0.001 : a < 1 ? a * Math.max(tol, 0.01) : Math.max(a * tol, 0.05);
-  return Math.abs(waarde - stap.antwoord) <= marge;
-}
+// Getalcontrole: gedeeld met de andere techniek-labs (afrondingsbewust, kelvin met 273 of 273,15).
+export {getalGoed} from '../oefenen/getal.js';
 export function leesGetal(t) {
   let s = String(t).trim().replace(/\s/g, '').replace(/^≈/, '');
   if (/e/i.test(s)) { const x = Number(s.replace(',', '.')); return Number.isFinite(x) ? x : NaN; }
