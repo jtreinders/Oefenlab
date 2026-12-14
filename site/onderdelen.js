@@ -484,6 +484,14 @@ window.ONDERDELEN = [
   },
 
   {
+    vak: "nederlands", onderwerp: "lezen",
+    titel: "Verhalen lezen", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Fictie of non-fictie, welk genre, wie vertelt? Oefen met korte verhaalfragmenten.", zoektekst: "Fictie of non-fictie, genre, ik-verteller of hij/zij-verteller, hoofdpersoon en bijfiguur, setting, sfeer, flashback, flashforward, cliffhanger, vooruitwijzing, verhaallijnen en dystopie. Oefen met korte verhaalfragmenten.",
+    plaatje: "img/verhalen-lezen.jpg",
+    bestand: "nederlands/verhalen-lezen/index.html"
+  },
+
+  {
     vak: "nederlands", onderwerp: "grammatica",
     titel: "Grammatica: alles", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
     tekst: "Woordsoorten en zinsdelen in echte zinnen: klik de woorden aan en oefen op drie niveaus.", zoektekst: "Woordsoorten en zinsdelen in echte zinnen: klik de woorden aan, bekijk de uitleg en oefen stap voor stap op drie niveaus.",

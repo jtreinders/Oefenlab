@@ -6962,5 +6962,24 @@
     "status": "gepubliceerd",
     "publicatiebewijs": "SFTP-run 49165005411 (dd41d25f96d032b390f94960bdb0473d9aa9d1d1). Live bestandsinhoud op beide hostnamen geverifieerd met commit eb8cc98fca87e2a988423abd00cb0b85c06571e3.",
     "bewijsbestanden": []
+  },
+  {
+    "id": "nederlands-verhalen-lezen",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Verhalen lezen",
+    "omschrijving": "Oefen met korte verhaalfragmenten: is het fictie of non-fictie, welk genre is het en wie vertelt het verhaal? In leerjaar 2 oefen je ook setting, sfeer, flashback, cliffhanger, vooruitwijzing en dystopie.",
+    "vak": "nederlands",
+    "lab": "nederlands/verhalen-lezen/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/verhalen-lezen/index.html",
+      "nederlands/verhalen-lezen/verhalen.js",
+      "nederlands/verhalen-lezen/data.js"
+    ]
   }
 ]
