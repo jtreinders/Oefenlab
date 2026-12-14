@@ -62,7 +62,7 @@ export function voorspel(sid,rid){
     reden:`Geen voorspelling in dit lab. ${s.y} heeft een vrij elektronenpaar dat zich aan AlCl₃ kan binden; dat maakt Friedel-Crafts hier lastig.`};
   const plek=!s.klasse?'overal gelijk (alle zes posities zijn gelijk)':s.klasse==='m-deact'?'meta':'ortho en para';
   const snelheid=!s.klasse?'—':s.klasse==='op-act'?'sneller dan benzeen':'langzamer dan benzeen';
-  const prod=!s.y?`C₆H₅${r.e}`:`C₆H₄(${s.y})${r.e}, ${s.klasse==='m-deact'?'vooral meta':'vooral ortho en para'}`;
+  const prod=!s.y?`C₆H₅${r.e}`:`C₆H₄(${s.y})${r.e}, ${anisoolAcyl?'vooral para (4-methoxyacetofenon)':s.klasse==='m-deact'?'vooral meta':'vooral ortho en para'}`;
   const naam=!s.y?{brom:'broombenzeen',chloor:'chloorbenzeen',nitr:'nitrobenzeen',sulf:'benzeensulfonzuur',alk:'methylbenzeen (tolueen)',acyl:'1-fenylethanon (acetofenon)'}[rid]:null;
   let extra='';
   if(rid==='alk')extra=' Let op: het product reageert sneller dan de uitgangsstof, dus er treedt vaak polyalkylering op. Bij langere alkylgroepen kan het carbokation omleggen.';
