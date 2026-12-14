@@ -447,3 +447,17 @@ test('Citaten van Coen en Equiano: hoogstens één zin, met exacte vindplaats',(
   assert.match(tasks.find(t => /Coen/.test(t.setup)).source.quote.cite,/27 december 1614.*deel I.*p\. 98/);
   assert.match(tasks.find(t => /Equiano/.test(t.setup)).source.quote.cite,/1789.*hoofdstuk 2/);
 });
+
+test('Grenzen door de tijd: oude atlaskaarten alleen bij 125, 1000 en 1648, met bron en bestaand beeld',async () => {
+  const {oudeKaarten,bronregel} = await import('../../site/geschiedenis/tijdreislab/oude-kaarten.mjs');
+  const {existsSync,statSync} = await import('node:fs');
+  assert.deepEqual(Object.keys(oudeKaarten).map(Number),[125,1000,1648]);
+  for (const [jaar,kaart] of Object.entries(oudeKaarten)) {
+    assert.ok(snapshots.some(({year})=>year===+jaar));
+    const pad = new URL(`../../site/geschiedenis/tijdreislab/${kaart.bestand}`,import.meta.url);
+    assert.ok(existsSync(pad),kaart.bestand);
+    assert.ok(statSync(pad).size < 900*1024,kaart.bestand);
+    assert.ok(kaart.titel && kaart.vertaling && kaart.opdracht && kaart.breed > kaart.hoog);
+    assert.match(bronregel(kaart),/^W\.R\. Shepherd, Historical Atlas \(1926\), p\. \d+-\d+; scan Perry-Castañeda Library, University of Texas; publiek domein$/);
+  }
+});

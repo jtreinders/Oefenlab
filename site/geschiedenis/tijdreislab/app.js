@@ -4,6 +4,8 @@ import {snapshots,views,visiblePlaces} from './atlas.js';
 import {laagVoor,zichtbaar,tekenWater,tekenRivieren,historischeKust,kaartbronnen} from './ondergrond.js';
 import {camera,koppel} from './zoom.js';
 import {levels,lessons} from './oefenen.js';
+import {heeftOudeKaart,openOudeKaart} from './kaartvenster.js';
+import {atlasBron} from './oude-kaarten.js';
 
 const cam = camera();
 let zoomStand = () => {};
@@ -161,6 +163,7 @@ const explore = `<section class="card">
     ${field('compare','Vergelijk grenzen met',option(-1,'Geen')+yearOptions)}
   </div>
   <p class="small" id="compare-note"></p>
+  <p class="oude-kaart-knop" id="oude-kaart-rij" hidden><button type="button" class="btn sec" data-action="oude-kaart" aria-describedby="oude-kaart-uitleg">Bekijk de oude kaart</button> <span class="small" id="oude-kaart-uitleg"></span></p>
   </section>
   <section class="card">
     <h2>Plaatsen en gebeurtenissen</h2>
@@ -179,6 +182,8 @@ function sync(panel,state,api) {
   $('#compare-note',panel).textContent = compareControl.disabled ? 'Kies de laag Bestuur en grenzen om kaarten te vergelijken.'
     : compare === index ? 'Kies een ander peiljaar om grenzen over elkaar te leggen.' : '';
   for (const btn of panel.querySelectorAll('[data-year]')) btn.setAttribute('aria-pressed',String(+btn.dataset.year===index));
+  $('#oude-kaart-rij',panel).hidden = !heeftOudeKaart(data.year);
+  $('#oude-kaart-uitleg',panel).textContent = heeftOudeKaart(data.year) ? `Een echte atlaskaart van rond ${data.year}, gedrukt in 1926.` : '';
   const select = $('[name=place]',panel);
   const places = visiblePlaces(data,view);
   const items = places.map(([name])=>option(name,name)).join('');
@@ -209,7 +214,10 @@ function bind(panel,api) {
   panel.addEventListener('click',({target}) => {
     const control = target.closest('button');
     if (!control) return;
-    if (control.dataset.action==='play') {
+    if (control.dataset.action==='oude-kaart') {
+      api.stop();
+      openOudeKaart(snapshots[state.index].year,control);
+    } else if (control.dataset.action==='play') {
       api.sequence('atlas',2300,() => advance(state.index+1));
     } else {
       api.stop();
@@ -242,6 +250,7 @@ $('#bronnen').innerHTML = `<p>Leerdoelen: perioden ordenen, twee kaarten vergeli
 <p><strong>Oefenen.</strong> Vier niveaus en <em>Alles door elkaar</em>: kaart lezen (gebieden aanwijzen op de kaart), tijd herkennen (tijdvak of periode bij een kaart zonder jaartal, kaarten en tijdvakken ordenen), kaarten vergelijken (streeplijnen) en verklaren met bronnen. De vragen over de twintigste eeuw sluiten aan bij vmbo GS/K/10: de staatkundige kaart van Europa per periode herkennen. Het lab heeft daarvoor nu de peiljaren 1923 en 1993. Komen er peiljaren bij in de atlas, dan komen er vanzelf vragen bij. Havo/vwo krijgt bij sommige vragen een extra bronvraag. Een ronde heeft 6 vragen; 5 in één keer goed is beheerst. De hulp past zich aan: na een fout komt er een hulpstap of meer hulp bij.</p>
 <p><strong>Kaartmodel.</strong> De jaartallen zijn peiljaren. De kaart tekent slechts geselecteerde machtsgebieden. Een oningekleurd gebied had ook bestuur en geschiedenis. Grenzen van 1815, 1923 en 1993 volgen grotendeels de moderne landsgrenzen; de oudere grenzen zijn een benadering in eigen intekening (zie hieronder). Enclaves, rechtsvormen en lokale machtsverhoudingen zijn beperkt weergegeven. De routes geven verbindingen aan. Ze geven geen reislogboeken of gemeten volumes. Historische inhoud is samengevat in eigen woorden.</p>
 <p><strong>Maastricht in 1648.</strong> Maastricht is gearceerd in de kleuren van de Republiek en het prinsbisdom Luik. De stad had sinds de middeleeuwen twee heren: de hertog van Brabant en de prinsbisschop van Luik. In 1284 werd dat vastgelegd in de <em>Alde Caerte</em>. Na de verovering door Frederik Hendrik (1632) namen de Staten-Generaal de rechten van de Habsburgers (als hertog van Brabant) over. Dit gedeelde bestuur heet <em>tweeherigheid</em> en duurde tot 1794. Het vlak is een cirkel van ongeveer 3 km rond de stad; de werkelijke rechtsgebieden (stad, voorsteden en enkele dorpen) waren ingewikkelder. Bronnen: ${sourceLink(sources['tweeherigheid'])}, ${sourceLink(sources['maastricht-grensstad'])}.</p>
+<p><strong>Oude kaarten.</strong> Bij 125, 1000 en 1648 opent <em>Bekijk de oude kaart</em> een scan uit W.R. Shepherd, <em>Historical Atlas</em> (uitgave 1926, publiek domein), via de ${sourceLink(atlasBron)}; lokaal opgeslagen en verkleind tot 2000 px breed.</p>
 ${kaartbronnen}<ul>${Object.values(sources).map(source=>`<li>${sourceLink(source)}</li>`).join('')}</ul>`;
 
 mount({

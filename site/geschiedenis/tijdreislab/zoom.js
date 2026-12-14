@@ -3,7 +3,7 @@ import {projection} from '../kaart.js';
 import {views} from './atlas.js';
 import {laagVoor,zichtbaar} from './ondergrond.js';
 
-export const maxZoom = {europa:8, lage:8, wereld:8};
+export const maxZoom = {europa:8, lage:8, wereld:8, 'oude-kaart':4};
 const stap = 1.6;
 
 // basisVan geeft de passende uitsnede bij een toestand; sleutelVan bepaalt wanneer de kaart weer passend begint.

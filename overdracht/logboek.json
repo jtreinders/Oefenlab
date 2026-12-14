@@ -7381,5 +7381,25 @@
       "techniek/turbinelab/index.html",
       "techniek/turbinelab/wkk.js"
     ]
+  },
+  {
+    "id": "tijdreis-oude-kaarten",
+    "publicatiedatum": null,
+    "titel": "Bekijk echte oude atlaskaarten",
+    "omschrijving": "Bij 125, 1000 en 1648 open je een kaart uit een atlas van 1926. Zoom in en vergelijk de grenzen met de kaart in het lab.",
+    "vak": "geschiedenis",
+    "lab": "geschiedenis/tijdreislab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1550
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "geschiedenis/tijdreislab/kaartvenster.js",
+      "geschiedenis/tijdreislab/oude-kaarten.js"
+    ]
   }
 ]
