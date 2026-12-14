@@ -7209,5 +7209,24 @@
     "bewijsbestanden": [
       "nederlands/grammaticalab/index.html"
     ]
+  },
+  {
+    "id": "natuurkunde-herstel-20261214",
+    "publicatiedatum": null,
+    "titel": "Natuurkunde en Cellen: nakijken verbeterd",
+    "omschrijving": "Een goed afgerond bedrag telt nu als goed. Warmte toont beter hoe vloeistofdeeltjes bewegen. Vloeistofdruk en soortelijke warmte staan als verdieping. Cellen legt zetmeel- en kleurstofkorrels uit.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/energielab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1500
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/energielab/index.html"
+    ]
   }
 ]
