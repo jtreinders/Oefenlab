@@ -7789,6 +7789,32 @@
     ]
   },
   {
+    "id": "fix-r4-20261214",
+    "publicatiedatum": null,
+    "titel": "Natuurkunde, biologie, aardrijkskunde en Nederlands: kleine verbeteringen",
+    "omschrijving": "Bij Materiaaleigenschappen gaan de vragen over de E-modulus niet meer over een draad die eigenlijk al zou breken. Gassen en druk en Materiaaleigenschappen beginnen in Vrij proberen; bij Gassen en druk zie je nu de waarden bij de schuifjes. Bij Ecosystemen staat een fout antwoord in een rood blok en begint het lab in Vrij proberen. Bij Topografie en Geluid blijft op de telefoon de vraag in beeld onder de kaart of het beeld. Topografie zegt nu \"het Verenigd Koninkrijk\" en \"de Verenigde Staten\". Bij Schooltaalwoorden gaat het voorbeeld over ijs nu over dichtheid. Ecosystemen, Gassen en druk en Materiaaleigenschappen hebben een blok Voor de docent.",
+    "vak": "natuurkunde",
+    "lab": null,
+    "onderdeel": "Materiaaleigenschappen, Gassen en druk, Ecosystemen, Geluid, Topografie, Schooltaalwoorden en Zakelijke e-mail",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1631
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/materialenlab.html",
+      "natuurkunde/gaslab.html",
+      "biologie/ecosysteemlab.html",
+      "natuurkunde/geluidlab.html",
+      "aardrijkskunde/topografie/app.js",
+      "aardrijkskunde/topografie/data-wereld.js",
+      "nederlands/spelling/schooltaalwoorden.js",
+      "nederlands/spelling/zakelijke-email.html"
+    ]
+  },
+  {
     "id": "boerenlab-groningen-gamebeelden",
     "publicatiedatum": null,
     "titel": "Boer in Groningen: nieuwe spelbeelden",
