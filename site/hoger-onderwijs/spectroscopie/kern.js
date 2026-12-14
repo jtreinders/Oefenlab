@@ -39,6 +39,31 @@ export const MOLECULEN=[
   {id:'ethylbenzeen',naam:'ethylbenzeen',smiles:'CCC1=CC=CC=C1',cond:'C₆H₅CH₂CH₃'},
   {id:'pxyleen',naam:'1,4-dimethylbenzeen (p-xyleen)',smiles:'CC1=CC=C(C)C=C1',cond:'CH₃C₆H₄CH₃'},
   {id:'benzaldehyde',naam:'benzaldehyde',smiles:'O=CC1=CC=CC=C1',cond:'C₆H₅CHO'},
+  // Isomeren voor Structuur uit spectra (besluit JT: de formule staat weer in de vraag,
+  // dus elke formule daar heeft minstens 4 stoffen met een verschillend spectrum).
+  // C₄H₈O
+  {id:'butanal',naam:'butanal',smiles:'CCCC=O',cond:'CH₃CH₂CH₂CHO'},
+  {id:'methylpropanal',naam:'2-methylpropanal',smiles:'CC(C)C=O',cond:'(CH₃)₂CHCHO'},
+  {id:'crotylalcohol',naam:'(E)-but-2-een-1-ol',smiles:'CC=CCO',cond:'CH₃CH=CHCH₂OH'},
+  // C₃H₆O₂
+  {id:'propaanzuur',naam:'propaanzuur',smiles:'CCC(=O)O',cond:'CH₃CH₂COOH'},
+  {id:'ethylformiaat',naam:'ethylmethanoaat',smiles:'CCOC=O',cond:'HCOOCH₂CH₃'},
+  {id:'hydroxyaceton',naam:'1-hydroxypropanon',smiles:'CC(=O)CO',cond:'CH₃COCH₂OH'},
+  // C₄H₈O₂
+  {id:'methylpropaanzuur',naam:'2-methylpropaanzuur',smiles:'CC(C)C(=O)O',cond:'(CH₃)₂CHCOOH'},
+  {id:'propylformiaat',naam:'propylmethanoaat',smiles:'CCCOC=O',cond:'HCOOCH₂CH₂CH₃'},
+  // C₄H₁₀O
+  {id:'butanol1',naam:'butaan-1-ol',smiles:'CCCCO',cond:'CH₃CH₂CH₂CH₂OH'},
+  {id:'isobutanol',naam:'2-methylpropaan-1-ol',smiles:'CC(C)CO',cond:'(CH₃)₂CHCH₂OH'},
+  {id:'methylpropylether',naam:'1-methoxypropaan',smiles:'CCCOC',cond:'CH₃CH₂CH₂OCH₃'},
+  {id:'methoxypropaan2',naam:'2-methoxypropaan',smiles:'COC(C)C',cond:'(CH₃)₂CHOCH₃'},
+  // C₅H₁₂O
+  {id:'neopentanol',naam:'2,2-dimethylpropaan-1-ol',smiles:'CC(C)(C)CO',cond:'(CH₃)₃CCH₂OH'},
+  {id:'methylbutanol2',naam:'2-methylbutaan-2-ol',smiles:'CCC(C)(C)O',cond:'CH₃CH₂C(CH₃)₂OH'},
+  {id:'ethoxypropaan2',naam:'2-ethoxypropaan',smiles:'CCOC(C)C',cond:'(CH₃)₂CHOCH₂CH₃'},
+  // C₈H₁₀
+  {id:'oxyleen',naam:'1,2-dimethylbenzeen (o-xyleen)',smiles:'CC1=CC=CC=C1C',cond:'C₆H₄(CH₃)₂'},
+  {id:'mxyleen',naam:'1,3-dimethylbenzeen (m-xyleen)',smiles:'CC1=CC=CC(C)=C1',cond:'C₆H₄(CH₃)₂'},
 ];
 const CACHE={};
 export function molecuul(id){
@@ -89,6 +114,8 @@ export const GEBIED={
   zuurstof:{naam:'naast O (alcohol, ether, ester)',lo:3.3,hi:4.5},
   vinylisch:{naam:'vinylisch (=C–H)',lo:4.5,hi:6.5},
   aryl:{naam:'aromatisch (Ar–H)',lo:6.5,hi:8.0},
+  // H–COO– van een ester van methaanzuur: niet in tabel 13.3; standaardwaarde ≈ 8,0–8,1 ppm
+  formiaat:{naam:'methanoaat (H–COO–)',lo:8.0,hi:8.2},
   aldehyde:{naam:'aldehyde (–CHO)',lo:9.7,hi:10.0},
   zuur:{naam:'O–H van een carbonzuur',lo:11.0,hi:12.0},
 };
@@ -97,7 +124,7 @@ export function soortH(m,h){
   if(e==='O')return zwaar(m,c).some(j=>A[j].buren.some(x=>A[x].e==='O'&&orde(m,j,x)===2))?'zuur':'alcohol';
   if(m.arom.has(c))return 'aryl';
   const z=zwaar(m,c);
-  if(z.some(j=>A[j].e==='O'&&orde(m,c,j)===2))return 'aldehyde';
+  if(z.some(j=>A[j].e==='O'&&orde(m,c,j)===2))return z.some(j=>A[j].e==='O'&&orde(m,c,j)===1)?'formiaat':'aldehyde';
   if(z.some(j=>orde(m,c,j)===3))return 'alkynyl';
   if(z.some(j=>orde(m,c,j)===2))return 'vinylisch';
   if(z.some(j=>A[j].e==='O'))return 'zuurstof';
@@ -221,5 +248,9 @@ export function irTekst(m){const k=kenmerkend(m).filter(b=>b.id!=='ch_aryl'&&b.i
   if(!t.length)t.push(b.has('c_cl')?`alleen C–H en C–Cl (${bandTekst(BAND.c_cl)})`:b.has('c_br')?`alleen C–H en C–Br (${bandTekst(BAND.c_br)})`:'alleen C–H (2850–2960 cm⁻¹), geen O–H en geen C=O');
   else if(!b.has('oh_alc')&&!b.has('oh_zuur')&&(b.has('co_keton')||b.has('co_ester')||b.has('co_aldehyde')||b.has('co_aromald')))t.push('geen O–H');
   return t.join('; ');}
+// splitsing zoals je die in een echt spectrum ziet: buren met verschillende J geven een multiplet
+export const multTekst=s=>s.benadering?'multiplet':s.mult;
+// vingerafdruk van wat de structuurvraag laat zien (ligging, integratie, splitsing)
+export const tabelSleutel=m=>nmr(m).map(s=>`${s.soort}/${s.int}/${multTekst(s)}`).sort().join('|');
 // vingerafdruk van het NMR-spectrum (om afleiders met hetzelfde spectrum te weren)
 export const nmrSleutel=m=>nmr(m).map(s=>`${s.soort}/${s.int}/${s.mult}`).sort().join('|');
