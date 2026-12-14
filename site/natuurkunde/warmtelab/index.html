@@ -518,7 +518,7 @@ function renderOefen(){
     <p class="small">Je voortgang blijft bewaard in deze browser, per niveau.</p></section>`;
   $('#left').querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>startRonde(b.dataset.start));
 }
-function startRonde(id){R={level:id,i:0,goed:0,fout:0,hints:0,support:'full',streak:0,res:[]};nieuweVraag();}
+function startRonde(id){R={level:id,i:0,goed:0,fout:0,hints:0,support:'full',streak:0,res:[]};$('#score').textContent='';nieuweVraag();}
 function nieuweVraag(){Q=K.maakVraag(R.level,NIV);Q.stap=0;Q.fout=false;zetBeeld(vraagBeeld());legenda([]);caption(Q.groot||Q.tag,Q.prompt);render();}
 function vraagBeeld(){
   const b={...Q.beeld};
