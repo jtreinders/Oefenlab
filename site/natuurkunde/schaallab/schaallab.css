@@ -42,4 +42,11 @@
   #stage { height: clamp(230px,36svh,360px); }
   #viewer:fullscreen #stage { height: auto; }
 }
-#objectfoto img { display: block; width: 100%; max-height: 270px; height: auto; object-fit: contain; border-radius: 6px; background: #101929; }
+#objectfoto { overflow-wrap: anywhere; }
+#objectfoto h4 { margin: 12px 0 8px; }
+#objectfoto figure { margin: 0 0 12px; border: 1px solid var(--line); padding: 8px; border-radius: 8px; }
+#objectfoto img { display: block; width: 100%; max-height: 360px; height: auto; object-fit: contain; border-radius: 6px; background: #f3f6fb; }
+#objectfoto figcaption { margin-top: 8px; }
+#objectfoto summary { cursor: pointer; min-height: 44px; padding: 8px 0; }
+#objectfoto a, #credit a { overflow-wrap: anywhere; }
+#objectfoto figcaption > a { display: inline-flex; align-items: center; min-height: 44px; }

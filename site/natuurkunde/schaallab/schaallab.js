@@ -1,5 +1,6 @@
 import { categorieen, statussen, pixels, begrens, pinchExponent, si, getal, macht, wetenschappelijk } from './metingen.js';
 import { beelden } from './beelden.js';
+import { detailbeeldenVoor, detailAtlas } from './detailbeelden.js';
 import { maakWerkvormen } from './werkvormen.js';
 
 const $ = selector => document.querySelector(selector);
@@ -253,22 +254,74 @@ function pinAt(clientX,clientY) {
  anchor = {x:p.x/rect.width,y:p.y/rect.height};
 }
 
+function link(href, text) {
+ const a = document.createElement('a');
+ a.href = href;
+ a.textContent = text;
+ a.target = '_blank';
+ a.rel = 'noopener';
+ return a;
+}
 function updateCredit(o) {
  const asset = beelden[o.id];
  const entry = imageCache.get(o.id);
  const credit = $('#credit');
- if (!asset || entry?.state === 'error') {
-   credit.textContent = 'Beeldweergave: maatstreep.';
+ if (!asset || asset.foto || entry?.state === 'error') {
+   credit.textContent = 'Zoombeeld: maatstreep op schaal.';
    return;
  }
  if (entry?.fallbackUsed) {
-   credit.textContent = 'Afbeelding: oorspronkelijke schematische SVG van Oefenlab.';
+   credit.textContent = 'Zoombeeld: oorspronkelijke schematische SVG van Oefenlab.';
    return;
  }
- const source = document.createElement('a');
- source.href = asset.bron;
- source.textContent = asset.credit;
- credit.replaceChildren(source);
+ credit.replaceChildren('Zoombeeld: ',link(asset.bron,asset.credit));
+ if(asset.licentieUrl) credit.append(' · ',link(asset.licentieUrl,'licentie'));
+}
+
+const soortBeeld = {
+ 'model/diagram': 'Model of diagram',
+ 'microscopie': 'Microscoopbeeld',
+ 'ruimtefoto': 'Ruimtefoto',
+ 'waarneming met beperkte resolutie': 'Waarneming met weinig details',
+ 'foto': 'Foto'
+};
+
+// Beeldmateriaal in de informatiekaart heeft geen invloed op de maatstreep of zoom.
+function voegDetailbeeldToe(container, asset) {
+ const figure = document.createElement('figure');
+ const photo = document.createElement('img');
+ const caption = document.createElement('figcaption');
+ const badge = document.createElement('strong');
+ badge.textContent = (soortBeeld[asset.type] || 'Waarneming') + ' · niet op schaal';
+ photo.alt = asset.alt;
+ photo.width = asset.breedte;
+ photo.height = asset.hoogte;
+ photo.decoding = 'async';
+ photo.loading = 'lazy';
+ photo.addEventListener('error',()=>{
+   photo.hidden = true;
+   const melding = document.createElement('p');
+   melding.textContent = 'Afbeelding kon niet laden. Bekijk de oorspronkelijke bron.';
+   figure.insertBefore(melding,caption);
+ },{once:true});
+ photo.src = asset.bestand;
+ caption.append(badge);
+ const beschrijving = document.createElement('p');
+ beschrijving.textContent = asset.alt;
+ caption.append(beschrijving);
+ const note = asset.leerlingToelichting ?? asset.aandachtspunt;
+ if(note) {
+   const uitleg = document.createElement('p');
+   uitleg.textContent = note;
+   caption.append(uitleg);
+ }
+ const credits = document.createElement('p');
+ credits.className = 'small';
+ credits.append(link(asset.bron,asset.maker + ' · ' + asset.titel_bron),
+   ' · ',link(asset.licentie_url,asset.licentie),' · '+asset.bewerking);
+ caption.append(credits,link(asset.bestand,'Bekijk de grote afbeelding'));
+ figure.append(photo,caption);
+ container.append(figure);
 }
 
 function show(o,trigger) {
@@ -280,15 +333,31 @@ function show(o,trigger) {
  const photos = $('#objectfoto');
  photos.replaceChildren();
  const asset = beelden[o.id];
- if (asset?.foto) {
-   const photo = document.createElement('img');
-   photo.src = asset.src;
-   photo.alt = asset.alt;
-   photo.width = asset.width;
-   photo.height = asset.height;
-   photo.decoding = 'async';
-   photo.loading = 'lazy';
-   photos.append(photo);
+ const extra = detailbeeldenVoor(o.id);
+ if (extra.length || asset?.foto) {
+   const kop = document.createElement('h4');
+   kop.textContent = 'Bekijk het object';
+   photos.append(kop);
+   // Bewaar de vier oorspronkelijke waarnemingen én toon de nieuwe beelden.
+   if (asset?.foto) {
+     const bestaande = {
+       bestand:asset.src, alt:asset.alt, breedte:asset.width, hoogte:asset.height,
+       type:'ruimtefoto', bron:asset.bron, maker:asset.credit.split(' · ')[0],
+       titel_bron:asset.alt, licentie:'CC BY 4.0',
+       licentie_url:'https://creativecommons.org/licenses/by/4.0/', bewerking:'Verkleind.',
+     };
+     voegDetailbeeldToe(photos,bestaande);
+   }
+   for (const [i,beeld] of extra.entries()) {
+     if (asset?.foto || i>0) {
+       const meer = document.createElement('details');
+       const summary = document.createElement('summary');
+       summary.textContent = 'Bekijk nog een afbeelding';
+       meer.append(summary);
+       voegDetailbeeldToe(meer,beeld);
+       photos.append(meer);
+     } else voegDetailbeeldToe(photos,beeld);
+   }
  }
  updateCredit(o);
  $('#favoriet').setAttribute('aria-pressed',String(favorites.has(o.id)));
@@ -311,8 +380,10 @@ function filter() {
  const category = $('#categorie').value;
  const kind = $('#meetstatus').value;
  const onlyFavorite = $('#alleen-favorieten').checked;
+ const onlyImage = $('#alleen-beelden').checked;
+ const heeftBeeld = o => Object.hasOwn(beelden,o.id) || detailbeeldenVoor(o.id).length>0;
  visibleItems = objects.filter(o => (!category || o.categorie===category) && (!kind || o.meetstatus===kind) &&
-   (!onlyFavorite || favorites.has(o.id)) && query.every(term => o.zoektekst.includes(term)));
+   (!onlyFavorite || favorites.has(o.id)) && (!onlyImage || heeftBeeld(o)) && query.every(term => o.zoektekst.includes(term)));
  chooser.replaceChildren(opt('','Kies een object…'),...visibleItems.map(o=>opt(o.id,o.naam)));
  chooser.disabled = !visibleItems.length;
  if (visibleItems.some(o=>o.id===selectedId)) chooser.value = selectedId;
@@ -322,7 +393,7 @@ function filter() {
    hideInfo(false);
    if (focusInDetail) (chooser.disabled ? $('#zoek') : chooser).focus();
  }
- $('#gevonden').textContent = visibleItems.length+' van '+objects.length+' resultaten';
+ $('#gevonden').textContent = visibleItems.length+' van '+objects.length+' resultaten · '+visibleItems.filter(heeftBeeld).length+' met beeld';
  render();
 }
 function selectObject(id, trigger) {
@@ -356,6 +427,10 @@ function displayComparison() {
  list.append(result);
 }
 
+const atlasLink = $('#planetoiden-atlas');
+atlasLink.href = detailAtlas.bestand;
+$('#planetoiden-bron').replaceChildren(link(detailAtlas.bron,detailAtlas.maker),
+  ' · ',link(detailAtlas.licentie_url,detailAtlas.licentie),' · '+detailAtlas.bewerking);
 $('#zoek').oninput = filter;
 $('#zoek').onkeydown = event => {
  if (event.key === 'Enter' && visibleItems.length) {
@@ -365,7 +440,7 @@ $('#zoek').onkeydown = event => {
    selectObject(id,$('#zoek'));
  }
 };
-for (const selector of ['#categorie','#meetstatus','#alleen-favorieten']) $(selector).onchange = filter;
+for (const selector of ['#categorie','#meetstatus','#alleen-favorieten','#alleen-beelden']) $(selector).onchange = filter;
 chooser.onchange = () => selectObject(chooser.value,chooser);
 close.onclick = () => hideInfo();
 $('#favoriet').onclick = () => {
