@@ -70,7 +70,7 @@ const VERWACHT = {
   'duits/nicht-kein': (z, r, s, a) => { if (s.id === 'klik') return undefined; if ((r === 'nicht') !== (a === 'nicht')) return '(regel past niet bij antwoord)'; if (s.id === 'vul' && r === 'kein') return { m: 'kein', o: 'kein', v: 'keine', mv: 'keine' }[(z.match(/\((m|v|o|mv)\)/) || [])[1]]; return a; },
   'duits/sein-haben': (z, r) => (inf(z) === 'sein' ? de('bin bist ist sind seid sind') : de('habe hast hat haben habt haben'))[r],
   'duits/praesens': (z, r, s) => { if (s.id !== 'vul') return undefined; const st = inf(z).slice(0, -2), p = r.split('_')[0], e = /[td]$/.test(st) && ['du', 'er', 'ihr'].includes(p); if (e !== r.endsWith('_e')) return '(regel -e klopt niet)'; return st + (e ? 'e' : '') + de('e st t en t en')[p]; },
-  'duits/sterke-werkwoorden': (z, r, s, a) => { if (s.id !== 'vul') return undefined; const v = inf(z), [du, er] = STERK[v].split(' '); if (r === 'geen') return [v.slice(0, -2) + 'e', v, v.slice(0, -2) + 't'].includes(a) ? a : '(geen wissel verwacht)'; if (r !== STERKREGEL[v]) return '(regel past niet bij werkwoord)'; return /^Du /.test(z) ? du : er; },
+  'duits/sterke-werkwoorden': (z, r, s, a) => { if (s.id !== 'vul') return undefined; const v = inf(z), [du, er] = STERK[v].split(' '); if (r === 'geen') return [v.slice(0, -2) + 'e', v, v.slice(0, -2) + 't'].includes(a) ? a : '(geen wissel verwacht)'; if (r !== STERKREGEL[v]) return '(regel past niet bij werkwoord)'; return /^(Du|___ du) /.test(z) ? du : er; },
   'duits/modale-werkwoorden': (z, r, s) => s.id === 'klik' ? undefined : MODAAL[inf(z)][r],
   'duits/scheidbare-werkwoorden': (z, r, s, a) => { if (s.id === 'klik') return undefined; const v = inf(z), voor = a.split('+').pop(); return v.startsWith(voor) ? a : '(voorvoegsel past niet)'; }
 };

@@ -23,7 +23,6 @@ export default {
     ["Il ___ très bien.|joue|il|joue,jouez,jouent", "Hij speelt erg goed.", 837704, "sacredceltic", 9623812],
     ["Nous ___ ce quartier.|visitons|nous|visites,visitons,visitez", "We bezoeken deze buurt.", 1084062, "Julien_PDC", 10564841],
     ["Nous ___ souvent aux échecs.|jouons|nous|joue,joues,jouons", "Wij spelen dikwijls schaak.", 425150, "qdii", 668039],
-    ["Vous ___ lentement.|marchez|vous|marche,marchez,marchent", "Jullie gaan langzaam.", 2285013, "Amastan", 7285093],
     ["Ils ___ néerlandais.|parlent|ils|parles,parlons,parlent", "Ze spreken Nederlands.", 8738979, "Micsmithel", 7899355],
     ["Elles ___ beaucoup ensemble.|jouent|ils|joues,jouons,jouent", "Ze spelen vaak samen.", 6380934, "Aiji", 8313814]
   ],

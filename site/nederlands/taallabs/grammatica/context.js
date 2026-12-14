@@ -90,8 +90,8 @@ const data = {
     [
       ['Corrigeer: Nous a terminé à midi.','Nous ___ terminé à midi.|avons|avons,a,ont','Nous vraagt de vorm avons. Terminé hoort bij het passé composé.'],
       ['Neem afscheid. Kies het voltooid deelwoord dat past bij het vrouwelijke onderwerp.','Elle est ___ à dix heures.|partie|partie,parti,partir','Met être past het voltooid deelwoord zich hier aan elle aan: partie.'],
-      ['Vertel over een gewoonte uit je jeugd. Kies de imparfait van jouer.','Quand j’étais petite, je ___ dehors tous les jours.|jouais|jouais,ai joué,jouerai','De imparfait beschrijft hier een gewoonte op de achtergrond.'],
-      ['Corrigeer: Vous voulez prenez le train ?','Vous voulez ___ le train ?|prendre|prends,prendre,prenez','Na voulez staat hier de infinitief prendre.'],
+      ['Vertel wat je vanavond gaat doen. Kies de futur proche van jouer.','Ce soir, je ___ dehors avec mes amis.|vais jouer|vais jouer,ai joué,joue','Futur proche: een vorm van aller + het hele werkwoord. Ce soir vraagt om de toekomst: je vais jouer.'],
+      ['Corrigeer: Vous voulez prenez le train?','Vous voulez ___ le train?|prendre|prends,prendre,prenez','Na voulez staat hier de infinitief prendre.'],
       ['Corrigeer: Je ne ai pas mon billet.','Je ___ pas mon billet.|n’ai|n’ai,ne ai,ai ne','Ne wordt n’ vóór een klinker. Pas staat na het vervoegde werkwoord ai.'],
       ['Je bestelt beleefd. Corrigeer: Je voudrais un soupe.','Je voudrais ___ soupe.|une|un,une,des','Soupe is vrouwelijk en staat in het enkelvoud: une soupe.']
     ],

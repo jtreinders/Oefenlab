@@ -16,7 +16,6 @@ export default {
     ["I [gave] her all my heart.||onr", "Ik gaf haar mijn hele hart.", 11494362, "carlosalberto", 11494457]
   ],
   kies: [
-    ["I ___ french fries.|ate|onr|ate,eated", "Ik at patat.", 7767809, "sharris123", 7768083],
     ["I ___ the phone ring.|heard|onr|heard,heared", "Ik hoorde de telefoon rinkelen.", 450711, "CK", 448608],
     ["We ___ it in Boston.|bought|onr|bought,buyed", "We kochten het in Boston.", 3826128, "CK", 7786756],
     ["She ___ out of the room.|came|onr|came,comed", "Zij kwam uit de kamer.", 316823, "CK", 693296],

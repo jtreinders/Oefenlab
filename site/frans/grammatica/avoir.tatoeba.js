@@ -4,9 +4,7 @@ export default {
   klik: [
     ["[J'ai] une bicyclette.||je", "Ik heb een fiets.", 13897521, "Adelpa", 6622997],
     ["[J'ai] un grand jardin.||je", "Ik heb een grote tuin.", 6457918, "Eccles17", 12220429],
-    ["Tu [as] de la viande.||tu", "Jij hebt vlees.", 7204266, "Micsmithel", 3959236],
     ["Tu [as] une bonne mémoire.||tu", "Je hebt een goed geheugen.", 339692, "TRANG", 8394913],
-    ["Il [a] beaucoup de livres d'Histoire.||il", "Hij heeft veel geschiedenisboeken.", 332664, "sysko", 2679221],
     ["Il [a] un fils et deux filles.||il", "Hij heeft een zoon en twee dochters.", 1203019, "RaspaKrusto", 1532001],
     ["Nous [avons] deux oreilles.||nous", "We hebben twee oren.", 1713996, "Micsmithel", 393268],
     ["Nous [avons] froid.||nous", "We hebben het koud.", 2070276, "Amastan", 7680506],

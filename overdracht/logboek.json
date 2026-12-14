@@ -7512,5 +7512,29 @@
       "nederlands/taallabs/gesprek/index.html",
       "nederlands/taallabs/uitspraak/index.html"
     ]
+  },
+  {
+    "id": "taallabs-herstel-20261214",
+    "publicatiedatum": null,
+    "titel": "Grammatica Engels, Frans en Duits nagekeken",
+    "omschrijving": "Oefen met verbeterde zinnen en duidelijkere uitleg. Duits: bij het meervoud telt de hoofdletter mee en ja/nee-vragen beginnen met het werkwoord. Frans: uitleg over pas de.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Grammatica Engels, Frans en Duits",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1563
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "engels/grammatica/present-continuous.js",
+      "engels/grammatica/past-simple-onregelmatig.js",
+      "frans/grammatica/ontkenning.js",
+      "frans/grammatica/vragen.js",
+      "duits/grammatica/dativ.js",
+      "duits/grammatica/meervoud.js"
+    ]
   }
 ]
