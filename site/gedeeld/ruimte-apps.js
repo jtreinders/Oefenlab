@@ -11,7 +11,7 @@ if(app){
   const root={druk:'#scene',hefbomen:'#scene',verkeer:'#scene',kracht:'#veld',stoffen:'#view',massa:'#mview',titreren:'#right'}[app];
   const anchor=$(root);
   if(anchor){
-    const title=document.title.split('·')[0].trim();
+    const title=document.title.split(/ [·|–] /)[0].trim();
     const descriptions={
       druk:'Bekijk de contactvlakken van boven en van opzij. Beide contactvlakken volgen dezelfde oppervlakteschaal. Bij een punt is het contactvlak rond. De pijl en indrukking blijven schematisch. De oorspronkelijke opgave bepaalt welke gegevens zichtbaar zijn.',
       hefbomen:'Ruimtelijk aanzicht van de actuele hefboom of katrolopstelling. Krachten en werklijnen blijven in hetzelfde vlak. Gebruik de bediening van de proef om de opstelling te veranderen.',

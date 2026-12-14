@@ -303,7 +303,7 @@ function render(){
  earnedLabel.hidden=!earnedHere;
  if(earnedHere){earnedLabel.textContent='+'+earnedHere;earnedLabel.setAttribute('aria-label',earnedHere+' munten verdiend sinds je vorige bezoek');}
 
- document.title=location.hash==='#winkel'?'Winkel · Rekenhuis':'Rekenhuis · Maak er jouw plek van';
+ document.title=location.hash==='#winkel'?'Winkel · Rekenhuis | Oefenlab':'Rekenhuis · Maak er jouw plek van | Oefenlab';
  if($('shop-context'))$('shop-context').textContent=outside()?'Landgoed & tuin':'Binnen · Jouw huis';
  renderAlbum($('album-overview'),state);
  const focus=document.activeElement?.dataset.focus,focusedObject=document.activeElement?.dataset.instance;

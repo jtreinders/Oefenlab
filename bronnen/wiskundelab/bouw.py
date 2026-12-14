@@ -2,7 +2,7 @@
 """Bouwt de wiskundelabs uit bronnen/wiskundelab naar site/wiskunde/<id>.html.
 
 Per lab staat in labs/<id>/:
-  meta.json   {"titel", "ondertitel", "beschrijving", "beeldnaam"}
+  meta.json   {"titel", "ondertitel", "beschrijving", "beeldnaam"}, optioneel "paginatitel" (titel in tabblad en zoekmachines)
   docent.html de inhoud van het blok "Voor de docent"
   lab.js      het object LAB en de vragen (gebruikt motor.js)
   lab.css     (mag ontbreken) extra opmaak voor dit lab
@@ -35,6 +35,7 @@ def bouw(lab_id: str) -> str:
     js_delen = ''.join((BRON / 'delen' / f'{d}.js').read_text(encoding='utf-8') for d in delen)
     vervang = {
         '{{ID}}': lab_id,
+        '{{PAGINATITEL}}': html.escape(meta.get('paginatitel', meta['titel'])),
         '{{TITEL}}': html.escape(meta['titel']),
         '{{ONDERTITEL}}': html.escape(meta['ondertitel']),
         '{{BESCHRIJVING}}': html.escape(meta['beschrijving']),

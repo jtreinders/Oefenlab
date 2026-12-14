@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vlakke figuren</title>
+<title>Vlakke figuren – namen, hoeken en tekenen | Oefenlab</title>
 <meta name="description" content="Leer de namen van vlakke figuren, reken met hoeken en teken driehoeken en vierhoeken. Met een leerpad, vrij proberen en uitleg.">
 <link rel="stylesheet" href="../../gedeeld/oefenlab.css">
 <link rel="stylesheet" href="../../gedeeld/lab.css">

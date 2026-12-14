@@ -78,7 +78,7 @@ def vervang(tekst, oud, nieuw):
 def maak(basis, lab):
     oid, _, titel, _, soort, beschrijving = lab
     t = basis
-    t = vervang(t, '<title>Grammatica: alles – Nederlands</title>', f'<title>{titel} – Nederlands</title>')
+    t = vervang(t, '<title>Grammatica: alles – Nederlands | Oefenlab</title>', f'<title>{titel} – Nederlands | Oefenlab</title>')
     t = vervang(t, 'href="https://jtreinders.nl/nederlands/grammaticalab/index.html">', f'href="https://jtreinders.nl/nederlands/grammaticalab/{lab[1]}.html">')
     start = t.index('<meta name="description" content="')
     einde = t.index('">', start)
