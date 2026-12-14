@@ -7673,5 +7673,25 @@
       "nederlands/taallabs/nt2/index.html",
       "nederlands/taallabs/nt2/app.js"
     ]
+  },
+  {
+    "id": "uitspraak-lipstand",
+    "publicatiedatum": null,
+    "titel": "Uitspraak: zie ook je lippen van voren",
+    "omschrijving": "Bij Uitspraak zie je naast de doorsnede van de mond nu ook de stand van je lippen van voren: gespreid, rond, open of gesloten.",
+    "vak": "nederlands",
+    "lab": "nederlands/taallabs/uitspraak/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1604
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/taallabs/uitspraak/index.html",
+      "img/uitspraak.jpg"
+    ]
   }
 ]
