@@ -178,6 +178,7 @@ function renderOefen() {
   const L = levels(), next = L.find(l => !PROG[l.id]?.mastered) || L.at(-1);
   $('#left').innerHTML = `<section class="card"><h2>Leerpad</h2>
     <p class="hand">Werk van boven naar beneden. Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder. Maak je een fout, dan krijg je weer meer hulp.</p>
+    ${isVwo() ? '<p class="small"><b>Examenstof?</b> Massaspectrometrie, ijklijn en titratie horen bij het vwo-examen. IR-spectra (onderdeel 4 en 5) staan niet in de examensyllabus: dat is verdieping of schoolexamen.</p>' : '<p class="small"><b>Examenstof?</b> Voor havo horen ijklijn en titratie (onderdeel 6 en 7) bij het examen. Massaspectra (1 t/m 3) zijn vwo-stof en IR-spectra (4 en 5) staan in geen examensyllabus: dat is verdieping of schoolexamen.</p>'}
     <ol class="path">${L.map((l, k) => { const p = PROG[l.id] || {}; return `${l.vwo && !L[k - 1].vwo ? '<li class="groep">Verder voor vwo</li>' : ''}<li class="${p.mastered ? 'mastered' : ''} ${l === next ? 'next' : ''}">
       <span class="lvnum">${p.mastered ? '✓' : k + 1}</span>
       <div class="lvtxt"><strong>${l.title}</strong><span class="small">${l.desc}</span><span class="ex">${l.ex}</span></div>
