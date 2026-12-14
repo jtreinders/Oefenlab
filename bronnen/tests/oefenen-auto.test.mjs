@@ -1,6 +1,7 @@
-// Modeltests voor de aansluiting van de voertuig- en procestechniek-labs op de techniekmotor
+// Modeltests voor de aansluiting van Auto: remmen, sturen en veren op de techniekmotor
 // "Oefenen op het model" (site/techniek/oefenen/). Zelfde controles als oefenen-installaties.test.mjs,
-// maar voor de oefenmodel.js van deze labs. De motor zelf wordt hier niet aangepast.
+// maar voor autotechnieklab/oefenmodel.js. Elektrische auto, Procestechniek en Sensoren houden hun eigen
+// oefenvorm; hun modeltests staan in bronnen/<lab>/tests. De motor zelf wordt hier niet aangepast.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {sjablonen, modelvragen, maakVraag, maakRng, controleer, juistAntwoord,
@@ -8,9 +9,6 @@ import {sjablonen, modelvragen, maakVraag, maakRng, controleer, juistAntwoord,
 
 const LABS = {
   'techniek/autotechnieklab': 'Auto: remmen, sturen en veren',
-  'techniek/elektrische-voertuigenlab': 'Elektrische auto',
-  'techniek/procesindustrielab': 'Procestechniek',
-  'techniek/industriele-meettechniek': 'Sensoren en meettechniek',
 };
 const alle = [];
 for (const lab of Object.keys(LABS)) {
