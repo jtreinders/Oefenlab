@@ -414,6 +414,15 @@ window.ONDERDELEN = [
   },
   {
     vak: "lichamelijke-opvoeding", onderwerp: "lichamelijke-opvoeding",
+    titel: "Hockey", soort: "Lab",
+    schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Leer hockey vanaf het begin: wanneer een doelpunt telt, stick en bal, corners en strafbal.",
+    zoektekst: "LO, hockey, spelregels, FIH 2026, KNHB, scheidsrechter, fluit jij, cirkel, slagcirkel, 23-meterlijn, strafbalstip, geen buitenspel, uitslaan, platte kant, bolle kant, backhand, voetfout, afhouden, obstructie, hakken, gevaarlijk spel, inslaan, vrije slag, self-pass, 5 meter, lange corner, strafcorner, korte corner, strafbal, groene kaart, gele kaart, rode kaart.",
+    plaatje: "img/hockey.jpg",
+    bestand: "lo/hockey/index.html"
+  },
+  {
+    vak: "lichamelijke-opvoeding", onderwerp: "lichamelijke-opvoeding",
     titel: "Tactiek bij teamsporten", soort: "Lab",
     schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
     tekst: "Waarom 4-4-2, 4-3-3 of 3-5-2? Zie waar overtal ontstaat en oefen tactiek op het speelbord.",
