@@ -7592,7 +7592,9 @@
     "onderdeel": "Scheikundelabs",
     "url": null,
     "type": "verbeterd",
-    "prs": [],
+    "prs": [
+      1566
+    ],
     "status": "concept",
     "publicatiebewijs": null,
     "bewijsbestanden": [
