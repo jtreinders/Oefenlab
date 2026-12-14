@@ -40,18 +40,20 @@ shell=(d/'shell.html').read_text()
 APPS={ # id: (vak, titel, sub, beschrijving, volgende app in dezelfde map)
  'stoffenlab':('scheikunde','Stoffen','stoffen, mengsels &amp; reacties','Oefen met stofeigenschappen, veilig werken, dichtheid, fasen, mengsels en chemische reacties, met bewegende deeltjes en een niveauknop voor vmbo en havo/vwo.',('scheidingslab','Scheidingsmethoden')),
  'scheidingslab':('scheikunde','Scheidingsmethoden','mengsels scheiden','Filtreren, bezinken, centrifugeren, extraheren, adsorberen, indampen en destilleren, met de opstelling en ingezoomd op de deeltjes.',('meetlab','Meten en eenheden')),
- 'meetlab':('scheikunde','Meten en eenheden','meten, omrekenen &amp; significante cijfers','Grootheden en eenheden, omrekenen met voorvoegsels, machten van tien, significante cijfers, volume bepalen, rekenen met massa- en volumepercentage en concentratie in g/L.',('deeltjeslab','Atomen en ionen')),
+ 'meetlab':('scheikunde','Meten en eenheden','meten, omrekenen &amp; significante cijfers','Grootheden en eenheden, omrekenen met voorvoegsels, machten van tien, significante cijfers, volume bepalen en concentratie.',('deeltjeslab','Atomen en ionen')),
  'deeltjeslab':('scheikunde','Atomen en ionen','atomen, ionen &amp; soorten stoffen','Het periodiek systeem, de bouw van een atoom, ionen en het verschil tussen metalen, moleculaire stoffen en zouten.',('formulelab','Formules en namen')),
  'gaslab':('natuurkunde','Gassen en druk','gas, druk &amp; gaswetten','Gas en druk in het deeltjesmodel, met de gaswetten en de algemene gaswet voor havo/vwo.',('materialenlab','Materiaaleigenschappen')),
  'materialenlab':('natuurkunde','Materiaaleigenschappen','cohesie, rek &amp; spanning','Cohesie, adhesie en capillaire werking, met relatieve rek, spanning en elasticiteitsmodulus voor havo/vwo.',None),
 }
+PAGINATITEL={'stoffenlab':'Stoffen – stofeigenschappen en dichtheid','gaslab':'Gassen en druk – deeltjesmodel en gaswetten'}
 SITE=root.parent.parent/'site'   # gepubliceerde map
 CHECK=sys.argv[1:]==['--check']
 if sys.argv[1:] and not CHECK: sys.exit('Gebruik: python3 build.py [--check]   (--check bouwt in een tijdelijke map, vergelijkt bytegewijs met site/ en schrijft niets)')
 out=pathlib.Path(tempfile.mkdtemp(prefix='stoffenlab-check-')) if CHECK else root/'out'
 for aid,(vak,t,sub,desc,nxt) in APPS.items():
-  h=shell.replace('<title>Stoffen</title>',f'<title>{t}</title>')
-  h=h.replace(f'<title>{t}</title>\n',f'<title>{t}</title>\n<link rel="canonical" href="https://jtreinders.nl/{vak}/{aid}.html">\n',1)  # eigen adres voor zoekmachines
+  pt=PAGINATITEL.get(aid,t)+' | Oefenlab'   # titel in het browsertabblad en in zoekmachines
+  h=shell.replace('<title>Stoffen</title>',f'<title>{pt}</title>')
+  h=h.replace(f'<title>{pt}</title>\n',f'<title>{pt}</title>\n<link rel="canonical" href="https://jtreinders.nl/{vak}/{aid}.html">\n',1)  # eigen adres voor zoekmachines
   h=re.sub(r'<meta name="description" content="[^"]*">',f'<meta name="description" content="{desc}">',h)
   h=h.replace('Stoffen <small>stoffen, mengsels &amp; fasen</small>',f'{t} <small>{sub}</small>')
   h=h.replace('<body>',f'<body data-vak="{vak}">')

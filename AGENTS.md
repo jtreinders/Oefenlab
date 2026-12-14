@@ -122,11 +122,14 @@ Begin van elk html-bestand (één map diep; in een submap wordt `../` → `../..
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Naam van de app</title>
+<title>Naam van de app – wat je oefent | Oefenlab</title>
 <meta name="description" content="Eén zin over wat de leerling hier oefent.">
 <link rel="stylesheet" href="../gedeeld/oefenlab.css">
 ```
 
+- **Titel en description** (vindbaarheid, besluit JT 14-12-2026): de titel eindigt op ` | Oefenlab` en is uniek, bijvoorbeeld
+  `Druk – rekenen met p = F / A | Oefenlab`. De description is één of twee zinnen van hoogstens 160 tekens.
+  `tools/vindbaarheid_site.py --check` (via `controleer.py`) controleert dit. Wordt de pagina gebouwd uit `bronnen/`, pas dan de bron aan.
 - `<body data-vak="scheikunde">` met één van: `wiskunde`, `natuurkunde`, `scheikunde`, `biologie`, `aardrijkskunde`, `engels`, `nederlands`, `frans`, `duits`, `maatschappijleer`.
 - Vlak boven `</body>`: `<script src="../terug.js" defer></script>`.
   Bij een schermvullende app mag `data-plek="linksboven|rechtsboven|linksonder|rechtsonder"` erbij.

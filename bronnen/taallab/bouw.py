@@ -105,22 +105,22 @@ LABS = [
     ('nederlands', 'verkleinwoorden', 'Spelling', 'Verkleinwoorden', '-je, -tje, -pje, -etje', 'Oefen de spelling van verkleinwoorden: stoeltje, raampje, zonnetje, kettinkje, fotootje. Met uitleg en drie stappen.'),
     ('nederlands', 'bijvoeglijk-naamwoord', 'Spelling', 'Bijvoeglijk naamwoord spellen', 'lief → lieve, grijs → grijze', 'Oefen de spelling van het bijvoeglijk naamwoord: korte en lange vorm, en stoffelijke bijvoeglijke naamwoorden. Met uitleg en drie stappen.'),
     ('nederlands', 'hoofdletters-leestekens', 'Spelling', 'Hoofdletters en leestekens', 'namen, ’s Morgens, . ? !', 'Oefen hoofdletters bij het begin van de zin, namen en tussenvoegsels, en de leestekens punt, vraagteken en uitroepteken. Met uitleg en drie stappen.'),
-    ('nederlands', 'leestekens', 'Spelling', 'Komma, dubbele punt en aanhalingstekens', 'Als het regent, …', 'Oefen de komma, de dubbele punt en de aanhalingstekens: tussen twee persoonsvormen, voor maar en want, bij een opsomming en bij de directe rede. Leerjaar 2. Met uitleg en drie stappen.'),
-    ('nederlands', 'leenwoorden', 'Spelling', 'Leenwoorden', 'back-up, babysitter, café', 'Oefen de spelling van leenwoorden: Engelse samenstellingen aan elkaar, met koppelteken of los, en Franse woorden met of zonder accent. Leerjaar 2. Met uitleg en drie stappen.'),
+    ('nederlands', 'leestekens', 'Spelling', 'Komma, dubbele punt en aanhalingstekens', 'Als het regent, …', 'Oefen de komma, de dubbele punt en de aanhalingstekens: bij twee persoonsvormen, een opsomming en directe rede. Leerjaar 2.'),
+    ('nederlands', 'leenwoorden', 'Spelling', 'Leenwoorden', 'back-up, babysitter, café', 'Oefen de spelling van leenwoorden: Engelse samenstellingen aan elkaar, met koppelteken of los, en Franse accenten. Leerjaar 2.'),
     ('nederlands', 'koppelteken', 'Spelling', 'Koppelteken en weglatingsstreepje', 'zee-egel, in- en uitgang', 'Oefen het koppelteken (zee-egel, A4-formaat, Noord-Italië, ex-voorzitter) en het weglatingsstreepje (in- en uitgang). Leerjaar 2. Met uitleg en drie stappen.'),
     ('nederlands', 'tussenletters', 'Spelling', 'Tussenletters in samenstellingen', 'kapperszaak, lampenkap, zonnebloem', 'Oefen de tussenletters in samenstellingen: tussen-s, -en- en -e-. Kapperszaak of kapperzaak? Pannenkoek of pannekoek? Leerjaar 2. Met uitleg en drie stappen.'),
     ('nederlands', 'aan-elkaar-of-los', 'Spelling', 'Aan elkaar of los?', 'één klemtoon of twee', 'Oefen wanneer je woorden aan elkaar of los schrijft: samenstellingen, hiervoor, zevenhonderd, kennismaken. Leerjaar 2. Met uitleg en drie stappen.'),
     ('nederlands', 'soorten-werkwoorden', 'Woordsoorten', 'Soorten werkwoorden', 'zelfstandig, hulp- of koppelwerkwoord', 'Oefen de soorten werkwoorden: zelfstandig werkwoord, hulpwerkwoord en koppelwerkwoord. Leerjaar 2. Met uitleg en drie stappen.'),
-    ('nederlands', 'aanwijzend-vragend', 'Woordsoorten', 'Aanwijzend en vragend voornaamwoord', 'deze, die, dit, dat · wie, wat, welke', 'Oefen het aanwijzend voornaamwoord (deze, die, zulke, dezelfde) en het vragend voornaamwoord (wie, wat, welke, wat voor). Leerjaar 2. Met uitleg en drie stappen.'),
-    ('nederlands', 'betrekkelijk-voornaamwoord', 'Woordsoorten', 'Betrekkelijk voornaamwoord', 'die, dat, wie, wat, waar…', 'Oefen het betrekkelijk voornaamwoord: herken die, dat en waarmee, onderscheid dat als voegwoord en zoek het woord waar het naar verwijst. Leerjaar 2. Met uitleg en drie stappen.'),
+    ('nederlands', 'aanwijzend-vragend', 'Woordsoorten', 'Aanwijzend en vragend voornaamwoord', 'deze, die, dit, dat · wie, wat, welke', 'Oefen het aanwijzend voornaamwoord (deze, die, zulke) en het vragend voornaamwoord (wie, wat, welke). Leerjaar 2.'),
+    ('nederlands', 'betrekkelijk-voornaamwoord', 'Woordsoorten', 'Betrekkelijk voornaamwoord', 'die, dat, wie, wat, waar…', 'Oefen het betrekkelijk voornaamwoord: herken die, dat en waarmee, en zoek het woord waar het naar verwijst. Leerjaar 2.'),
     ('nederlands', 'naamwoordelijk-gezegde', 'Zinsbouw', 'Naamwoordelijk gezegde', 'koppelwerkwoord + naamwoordelijk deel', 'Oefen het naamwoordelijk gezegde: werkwoordelijk of naamwoordelijk, het naamwoordelijk deel en het hele gezegde. Leerjaar 2. Met uitleg en drie stappen.'),
     ('nederlands', 'bijvoeglijke-bepaling', 'Zinsbouw', 'Bijvoeglijke bepaling', 'de oude dirigent, de trein naar Utrecht', 'Oefen de bijvoeglijke bepaling: herken haar, zoek de kern en zie wat geen bijvoeglijke bepaling is. Leerjaar 2. Met uitleg en drie stappen.'),
     ('nederlands', 'samengestelde-zin', 'Zinsbouw', 'Samengestelde zin', 'hoofdzin, bijzin en voegwoord', 'Oefen de samengestelde zin: de bijzin, nevenschikkende en onderschikkende voegwoorden en de persoonsvorm in de bijzin. Leerjaar 2. Met uitleg en drie stappen.'),
     ('nederlands', 'bijvoeglijke-bijzin', 'Zinsbouw', 'Bijvoeglijke bijzin', 'de hond die blaft', 'Oefen de bijvoeglijke bijzin: zoek hem, zoek de kern en zie het verschil met een bijvoeglijke bepaling. Leerjaar 2. Met uitleg en drie stappen.'),
     ('nederlands', 'zinsdeelzinnen', 'Zinsbouw', 'Zinsdeelzinnen', 'ow-zin, lv-zin, mv-zin, bwb-zin', 'Oefen zinsdeelzinnen: zoek de bijzin, vervang hem door een woordgroep en bepaal welk zinsdeel het is. Leerjaar 2, vooral havo. Met uitleg en drie stappen.'),
-    ('nederlands', 'schooltaalwoorden', 'Woorden en stijl', 'Schooltaalwoorden', 'analyseren, verklaren, vergelijken', 'Oefen schooltaalwoorden die in alle vakken voorkomen: opdrachtwoorden zoals verklaar en vergelijk, en begrippen zoals oorzaak en kenmerk. Leerjaar 1. Met uitleg en drie stappen.'),
+    ('nederlands', 'schooltaalwoorden', 'Woorden en stijl', 'Schooltaalwoorden', 'analyseren, verklaren, vergelijken', 'Oefen schooltaalwoorden uit alle vakken: opdrachtwoorden zoals verklaar en vergelijk, en begrippen zoals oorzaak. Leerjaar 1.'),
     ('nederlands', 'woordvorming', 'Woorden en stijl', 'Woordvorming', 'samenstelling en afleiding', 'Oefen woordvorming: morfemen, samenstellingen en afleidingen met voor- en achtervoegsels. Leerjaar 2. Met uitleg en drie stappen.'),
-    ('nederlands', 'nieuwe-taal', 'Woorden en stijl', 'Nieuwe taal', 'dialect, jongerentaal, neologismen', 'Oefen taalvarianten (dialect, vaktaal, jongerentaal, straattaal, fantasietaal) en neologismen: samenstelling, afleiding, ontlening of nieuwe betekenis. Leerjaar 2. Met uitleg en drie stappen.'),
+    ('nederlands', 'nieuwe-taal', 'Woorden en stijl', 'Nieuwe taal', 'dialect, jongerentaal, neologismen', 'Oefen taalvarianten zoals dialect, vaktaal en straattaal, en nieuwe woorden: samenstelling, afleiding of ontlening. Leerjaar 2.'),
     ('nederlands', 'beeldspraak', 'Woorden en stijl', 'Beeldspraak', 'vergelijking, metafoor, personificatie', 'Oefen beeldspraak: herken een vergelijking, metafoor of personificatie, zoek het beeld en zeg wat er bedoeld wordt. Leerjaar 2. Met uitleg en drie stappen.'),
     ('nederlands', 'stijlfiguren', 'Woorden en stijl', 'Stijlfiguren', 'opsomming, climax, tegenstelling', 'Oefen stijlfiguren: opsomming, opsomming in drieën, drieslag, climax, overdrijving en tegenstelling. Leerjaar 2. Met uitleg en drie stappen.'),
     ('nederlands', 'stijlfouten', 'Woorden en stijl', 'Stijlfouten', 'pleonasme, tautologie, contaminatie', 'Oefen stijlfouten: pleonasme, tautologie en contaminatie herkennen, en het verschil met een stijlfiguur. Leerjaar 2. Met uitleg en drie stappen.'),
@@ -129,7 +129,7 @@ LABS = [
     ('nederlands', 'verwijswoorden', 'Formuleren', 'Verwijswoorden', 'die, dat, deze, dit', 'Oefen de verwijswoorden die, dat, deze en dit: waar wijst het woord naar terug? Met uitleg en drie stappen.'),
     ('nederlands', 'trappen-van-vergelijking', 'Formuleren', 'Trappen van vergelijking', 'groter dan, even groot als', 'Oefen de trappen van vergelijking en het gebruik van als en dan. Met uitleg en drie stappen.'),
     ('nederlands', 'volledige-zinnen', 'Formuleren', 'Volledige zinnen', 'onderwerp en persoonsvorm', 'Oefen het schrijven van volledige zinnen met een onderwerp en een persoonsvorm. Met uitleg en drie stappen.'),
-    ('nederlands', 'zinsopbouw', 'Formuleren', 'Zinsopbouw en zinslengte', 'OPA, APO, POA, PA', 'Oefen variatie in zinnen: herken de zinsvolgorde OPA, APO, POA of PA, enkelvoudige en samengestelde zinnen, en verbind korte zinnen. Leerjaar 2. Met uitleg en drie stappen.'),
+    ('nederlands', 'zinsopbouw', 'Formuleren', 'Zinsopbouw en zinslengte', 'OPA, APO, POA, PA', 'Oefen variatie in zinnen: de zinsvolgorde OPA, APO, POA of PA, enkelvoudige en samengestelde zinnen. Leerjaar 2.'),
     ('nederlands', 'beter-formuleren', 'Formuleren', 'Beter formuleren', 'synoniemen, voorbeelden, wat bij elkaar hoort', 'Oefen beter formuleren: synoniemen, voorbeelden aankondigen en woorden die bij elkaar horen bij elkaar zetten. Leerjaar 2. Met uitleg en drie stappen.'),
     ('nederlands', 'zakelijke-email', 'Formuleren', 'Zakelijke e-mail', 'aanhef, groet, u of jij', 'Oefen de zakelijke e-mail: aanhef en afsluiting, u of jij, de onderdelen in de goede volgorde en formeel of informeel. Met uitleg en drie stappen.'),
 ]
@@ -161,7 +161,7 @@ def pagina(vak, lab, kop, onder, beschrijving):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{kop} – {t['naam']}</title>
+<title>{kop} – {t['naam']} | Oefenlab</title>
 <link rel="canonical" href="https://jtreinders.nl/{vak}/{t['map']}/{lab}.html">
 <meta name="description" content="{beschrijving}">
 <link rel="stylesheet" href="../../gedeeld/oefenlab.css">
@@ -218,7 +218,7 @@ ALLES_TEKST = {
     'engels': 'Oefen alle onderdelen van de Engelse grammatica in één lab: to be, present simple, past simple, voornaamwoorden en meer. Met uitleg en drie stappen.',
     'frans': 'Oefen alle onderdelen van de Franse grammatica in één lab: être, avoir, werkwoorden op -er, lidwoorden en meer. Met uitleg en drie stappen.',
     'duits': 'Oefen alle onderdelen van de Duitse grammatica in één lab: sein en haben, Präsens, naamvallen, woordvolgorde en meer. Met uitleg en drie stappen.',
-    'nederlands': 'Oefen werkwoordspelling, spelling en formuleren in één lab: persoonsvorm, verleden tijd, d of t, meervouden, de of het, die of dat, als of dan en meer. Met uitleg en drie stappen.',
+    'nederlands': 'Oefen werkwoordspelling, spelling en formuleren in één lab: persoonsvorm, d of t, meervouden, de of het en meer. Met uitleg.',
 }
 
 
@@ -238,7 +238,7 @@ def pagina_alles(vak):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{t['alles']} – {t['naam']}</title>
+<title>{t['alles']} – {t['naam']} | Oefenlab</title>
 <link rel="canonical" href="https://jtreinders.nl/{vak}/{t['map']}/index.html">
 <meta name="description" content="{ALLES_TEKST[vak]}">
 <link rel="stylesheet" href="../../gedeeld/oefenlab.css">
