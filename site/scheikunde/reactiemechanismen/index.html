@@ -31,7 +31,8 @@
 .vrijform{display:grid;gap:10px}
 .vrijform label{font-weight:700;font-size:.95rem}
 .vrijform select{width:100%;min-height:44px}
-@media (max-width:880px){body.vraag-actief .stage{height:280px}}
+/* Telefoon: het plakkende beeld net zo hoog als de tekening (breedte 720:430), zodat er meer ruimte voor de vraag blijft. */
+@media (max-width:880px){body.vraag-actief .stage{height:min(280px,62vw)}}
 </style>
 <script src="../../gedeeld/onderwijsvisie.js" defer></script>
 </head>
