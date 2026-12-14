@@ -405,6 +405,15 @@ window.ONDERDELEN = [
   },
   {
     vak: "lichamelijke-opvoeding", onderwerp: "lichamelijke-opvoeding",
+    titel: "Handbal", soort: "Lab",
+    schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Leer handbal vanaf het begin: drie passen, het doelgebied, vrije worpen en straffen.",
+    zoektekst: "LO, handbal, spelregels, NHV 2025, IHF, scheidsrechter, fluit jij, doelgebied, cirkel, 6 meter, vrijeworplijn, 9 meter, 7-meterworp, beginworp, inworp, uitworp, inworp in de hoek, drie passen, drie seconden, dubbel dribbelen, voet, keeper, vrije worp, 3 meter, passief spel, gele kaart, 2 minuten, rode kaart, hoekspeler, opbouwer, cirkelspeler.",
+    plaatje: "img/handbal.jpg",
+    bestand: "lo/handbal/index.html"
+  },
+  {
+    vak: "lichamelijke-opvoeding", onderwerp: "lichamelijke-opvoeding",
     titel: "Tactiek bij teamsporten", soort: "Lab",
     schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
     tekst: "Waarom 4-4-2, 4-3-3 of 3-5-2? Zie waar overtal ontstaat en oefen tactiek op het speelbord.",
