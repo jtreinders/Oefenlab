@@ -113,8 +113,8 @@ Niet historisch getekend: Waddenkust, Zeeland, Dollard, Lauwerszee, Biesbosch.
 ## Eerlijk over de nauwkeurigheid
 
 De eigen lijnen zijn **getekend uit historische kennis met plaatsen als ijkpunt**, niet overgetrokken van een
-gescande kaart: de scans van Shepherd (Perry-Castañeda Library, Wikimedia) waren vanuit de bouwomgeving niet
-bereikbaar. Shepherd, *Historical Atlas* (1911/1923, publiek domein) is de bedoelde controlebron. Afwijkingen van
+gescande kaart: de scans van Shepherd (Perry-Castañeda Library, Wikimedia) waren vanuit de bouwomgeving toen niet
+bereikbaar. Sinds 14-12-2026 kan dat wel; zie *Lijnen controleren tegen Shepherd* hieronder. Shepherd, *Historical Atlas* (1911/1923, publiek domein) is de bedoelde controlebron. Afwijkingen van
 enkele kilometers zijn normaal; de grenzen van 1000 en 1648 buiten de Lage Landen zijn grof.
 
 **Controle 14-12-2026.** De lijnen van 125, 1000 en 1648 zijn vergeleken met Shepherd (Perry-Castañeda Library):
@@ -123,6 +123,33 @@ enkele kilometers zijn normaal; de grenzen van 1000 en 1648 buiten de Lage Lande
 hoorden in 1000 bij Bourgondië, niet bij West-Francië. Bewust zo gelaten: West-Artois in 1648 (door Frankrijk bezet,
 pas in 1659 afgestaan).
 Er is geen gegevens uit beschermde atlassen of datasets (Euratlas, historical-basemaps, CShapes) gebruikt.
+
+## Lijnen controleren tegen Shepherd (`shepherd.py`)
+
+Sinds 14-12-2026 zijn de scans van de Perry-Castañeda Library wél bereikbaar vanuit de bouwomgeving. `shepherd.py` legt
+onze gebieden over een scan, zodat je per peiljaar met één beeld ziet of de lijnen kloppen. De scans en de beelden komen
+**niet** in de repository; zet ze in een eigen map.
+
+```sh
+python3 shepherd.py haal --scans /pad/naar/scans                    # downloadt de platen
+python3 shepherd.py over --scans /pad/naar/scans --uit /pad/naar/uit  # vergelijk-<jaar>.jpg per peiljaar
+python3 shepherd.py over --scans … --uit … --jaar 1648               # één peiljaar
+```
+
+- **Georeferentie.** Per plaat staan in `shepherd.py` ijkpunten: plaatsen waarvan het stadsteken met de hand op de volle
+  scan is afgelezen, met hun echte lengte en breedte. Een tweedegraads functie zet lengte en breedte om naar pixels.
+- **Controle.** Het script meldt per ijkpunt de afwijking en stopt als het gemiddelde boven 5 pixels komt (dan is een
+  ijkpunt verkeerd afgelezen). Een ijkpunt met meer dan 10 pixels afwijking krijgt de melding *controleer*.
+- **Het beeld.** De scan iets lichter, met daarover de randen van onze gebieden (de strook zee die `bouw.py` toevoegt,
+  is ook zichtbaar), de afgelezen ijkpunten (+) en waar de functie ze neerlegt (o).
+
+| Peiljaar | Plaat | Ijkpunten | Gemiddelde afwijking |
+|---|---|---|---|
+| 1000 | *Europe and the Byzantine Empire about 1000* | 18 (Oxford tot Praag en Barcelona) | 3,6 px |
+| 1648 | *Central Europe about 1648* | 11 (Norwich tot Hamburg en Frankfurt) | 2,1 px |
+
+125 heeft nog geen ijkpunten: in het kaartje van het Rijngebied zijn de stadstekens moeilijk af te lezen. Nieuwe
+peiljaren (1477, 1579, 1795, 1839) krijgen hun plaat en ijkpunten op dezelfde manier.
 
 ## Oude kaarten in de app (Shepherd)
 
