@@ -1,6 +1,6 @@
 // Vereist eSpeak NG en FFmpeg. Gebruik --check voor de controle zonder audiogereedschap.
 // Met --alleen=id1,id2 maak je alleen die bestanden opnieuw (de rest blijft byte-gelijk).
-// Nederlandse voorbeelden krijgen daarnaast drie Piper-stemmen (audio/<stem>/<id>.mp3), waaruit de leerling kiest.
+// Voorbeelden in het Nederlands, Engels, Frans en Duits krijgen daarnaast Piper-stemmen (audio/<stem>/<id>.mp3), waaruit de leerling per taal kiest.
 // Die maak je met --stemmen (vereist pip install piper-tts en de stemmodellen in OEFENLAB_PIPER_STEMMEN, zie README).
 // --alleen-stemmen slaat eSpeak over. Zonder --stemmen blijven de stembestanden zoals ze zijn.
 import { mkdir, mkdtemp, readdir, readFile, rm } from 'node:fs/promises';
@@ -22,8 +22,16 @@ const alleen = alleenArg ? new Set(alleenArg.slice(9).split(',')) : null;
 const nadruk = (voor, woord, na) => `<speak>${voor} <emphasis level="strong"><prosody pitch="+40%" rate="75%" volume="+6dB">${woord}</prosody></emphasis> ${na}</speak>`;
 const espeak = process.env.OEFENLAB_ESPEAK || 'espeak-ng';
 const stemmen = { en:'en-gb', nl:'nl', fr:'fr-fr', de:'de' };
-// Piper-stemmen voor Nederlands: naam in de keuzelijst → model (rhasspy/piper-voices, datasets met licentie CC0).
-export const PIPER = { pim:'nl_NL-pim-medium', ronnie:'nl_NL-ronnie-medium', nathalie:'nl_BE-nathalie-medium' };
+// Piper-stemmen per taal: naam in de keuzelijst → model (rhasspy/piper-voices). De eerste stem per taal is de standaard.
+// Licenties (MODEL_CARD): pim, ronnie, nathalie, thorsten, kerstin CC0; cori, alba, siwis CC-BY 4.0; jessica (upmc) CC-BY-SA 4.0.
+// '#n' achter een model kiest spreker n in een model met meer sprekers.
+export const PIPER = {
+  nl: { pim:'nl_NL-pim-medium', ronnie:'nl_NL-ronnie-medium', nathalie:'nl_BE-nathalie-medium' },
+  en: { cori:'en_GB-cori-medium', alba:'en_GB-alba-medium' },
+  fr: { siwis:'fr_FR-siwis-medium', jessica:'fr_FR-upmc-medium#0' },
+  de: { thorsten:'de_DE-thorsten-medium', kerstin:'de_DE-kerstin-medium' }
+};
+const stemTaal = Object.fromEntries(Object.entries(PIPER).flatMap(([taal,lijst]) => Object.keys(lijst).map(naam => [naam,taal])));
 const maakStemmen = process.argv.includes('--stemmen') || process.argv.includes('--alleen-stemmen');
 const alleenStemmen = process.argv.includes('--alleen-stemmen');
 const lesspraak = {
@@ -42,12 +50,22 @@ const bronnen = [
   ['uitspraak',uitspraak()]
 ];
 
-// Nederlandse voorbeelden met een Piper-stem. Voorbeelden met een eigen spraakbron (klemtoon, nadruk) houden de eSpeak-versie.
-function metStem(voorbeelden) { return voorbeelden.filter(([id,taal]) => taal === 'nl' && !lesspraak[id]); }
+// Piper leest de spraakbron via eSpeak-fonemen. Waar die de klemtoon verkeerd legt, staat de uitspraak hier expliciet.
+const piperspraak = {
+  // Onscheidbaar 'umfahren' (eromheen rijden): klemtoon op -fah-, niet op um-.
+  'de-klem-0': 'Ich [[ʊmfˈaːrə]] die Baustelle.'
+};
+// Voorbeelden met een Piper-stem. Voorbeelden met een eigen spraakbron (klemtoon, nadruk) houden de eSpeak-versie.
+function metStem(voorbeelden, taal) { return voorbeelden.filter(([id,t]) => PIPER[t] && (!taal || t === taal) && !lesspraak[id]); }
+// Stemmen die in dit lab voorkomen: alleen voor talen met voorbeelden.
+function labStemmen(voorbeelden) { return Object.keys(stemTaal).filter(naam => metStem(voorbeelden,stemTaal[naam]).length); }
 function stemManifest(voorbeelden) {
+  const lijst = metStem(voorbeelden);
   return `// Gemaakt door bronnen/taallabs/bouw-audio.mjs. Voorbeelden met een bestand per stem in audio/<stem>/.\n`
-    + `export const stemmen = ${JSON.stringify(Object.keys(PIPER))};\n`
-    + `export const metStem = new Set(${JSON.stringify(metStem(voorbeelden).map(([id]) => id))});\n`;
+    + `export const stemmen = ${JSON.stringify(labStemmen(voorbeelden))};\n`
+    + `export const metStem = new Set(${JSON.stringify(lijst.map(([id]) => id))});\n`
+    + `// Taal per voorbeeld, voor de stemkeuze per taal.\n`
+    + `export const stemtaal = new Map(${JSON.stringify(lijst.map(([id,taal]) => [id,taal]))});\n`;
 }
 
 for (const [lab, voorbeelden] of bronnen) {
@@ -71,9 +89,9 @@ for (const [lab, voorbeelden] of bronnen) {
         if (a.equals(b)) throw new Error(`Gelijke audio in een paar: ${lab}/${bestand} en ${tweede}`);
       }
     }
-    // Stemkeuze: per stem precies de Nederlandse voorbeelden zonder eigen spraakbron, en een kloppende stemmen.mjs.
-    const verwachtStem = metStem(voorbeelden).map(([id]) => `${id}.mp3`).sort();
-    for (const naam of Object.keys(PIPER)) {
+    // Stemkeuze: per stem precies de voorbeelden in die taal zonder eigen spraakbron, en een kloppende stemmen.mjs.
+    for (const naam of labStemmen(voorbeelden)) {
+      const verwachtStem = metStem(voorbeelden,stemTaal[naam]).map(([id]) => `${id}.mp3`).sort();
       const lijst = (await readdir(join(map,naam)).catch(() => [])).filter(f=>f.endsWith('.mp3')).sort();
       if (JSON.stringify(lijst) !== JSON.stringify(verwachtStem)) throw new Error(`Stembestanden wijken af voor ${lab}/${naam}`);
     }
@@ -101,15 +119,18 @@ for (const [lab, voorbeelden] of bronnen) {
   if (!check && maakStemmen) {
     const modellen = process.env.OEFENLAB_PIPER_STEMMEN;
     if (!modellen) throw new Error('Zet OEFENLAB_PIPER_STEMMEN op de map met de .onnx-stemmodellen');
-    const lijst = metStem(voorbeelden).filter(([id]) => !alleen || alleen.has(id));
-    for (const [naam,model] of Object.entries(PIPER)) {
+    for (const naam of labStemmen(voorbeelden)) {
+      const model = PIPER[stemTaal[naam]][naam];
+      const lijst = metStem(voorbeelden,stemTaal[naam]).filter(([id]) => !alleen || alleen.has(id));
+      if (!lijst.length) continue;
       await mkdir(join(map,naam),{ recursive:true });
       const temp = await mkdtemp(join(tmpdir(),'oefenlab-piper-'));
       try {
         const json = join(temp,'lijst.json');
-        await writeFile(json,JSON.stringify(lijst.map(([id,,tekst]) => [tekst,join(map,naam,`${id}.mp3`)])));
+        await writeFile(json,JSON.stringify(lijst.map(([id,,tekst]) => [piperspraak[id] || tekst,join(map,naam,`${id}.mp3`)])));
         const helper = fileURLToPath(new URL('./piper-stemmen.py',import.meta.url));
-        const { stdout } = await run('python3',[helper,join(modellen,`${model}.onnx`),json],{ maxBuffer: 1 << 24 });
+        const [bestand,spreker] = model.split('#');
+        const { stdout } = await run('python3',[helper,join(modellen,`${bestand}.onnx`),json,...(spreker ? [spreker] : [])],{ maxBuffer: 1 << 24 });
         process.stdout.write(`${lab}/${naam}: ${stdout}`);
       } finally { await rm(temp,{ recursive:true,force:true }); }
     }
