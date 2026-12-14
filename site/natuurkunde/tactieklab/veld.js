@@ -93,7 +93,7 @@ export function makeField() {
     const top = (height - (z.y1 - z.y0) * scale) / 2 - z.y0 * scale;
     const from = ({x, y}) => [left + x * scale, top + y * scale];
     rectangle = {left, top, scale};
-    const warm = ['basketbal','handbal'].includes(id);
+    const warm = ['basketbal','handbal','korfbal'].includes(id);
     const field = warm ? '#eccb9c' : id === 'volleybal' ? '#e7aa8d' : '#2f725b';
     const mark = warm || id === 'volleybal' ? '#395169' : '#e5f7ed';
     const {length: l, width: w} = sport;
@@ -132,7 +132,7 @@ export function makeField() {
       });
     } else {
       stroke([[mx,0],[mx,w]]);
-      arc(mx,my,id === 'voetbal' ? 9.15 : id === 'hockey' ? .4 : 1.8);
+      arc(mx,my,id === 'voetbal' ? 9.15 : id === 'hockey' || id === 'korfbal' ? .4 : 1.8);
       for (const sign of [1,-1]) {
         const gx = sign === 1 ? 0 : l;
         const x = delta => gx + delta * sign;
@@ -170,6 +170,21 @@ export function makeField() {
             }
             stroke([[x(9),my-half],[x(9),my+half]],mark,2,dash);
           }
+        }
+        if (id === 'korfbal') {
+          // Paal op l/6 van de eindlijn, strafworppunt 2,5 m ervoor (richting midden), strafworpgebied en vrije worpgebied (r 2,5 m).
+          const paal = l / 6, punt = paal + 2.5;
+          arc(x(punt),my,2.5,0,2*Math.PI,[5,4]);
+          arc(x(paal),my,2.5,sign === 1 ? Math.PI/2 : -Math.PI/2,sign === 1 ? 3*Math.PI/2 : Math.PI/2);
+          for (const y of [my-2.5,my+2.5]) stroke([[x(paal),y],[x(punt),y]]);
+          stroke([[x(punt),my-.35],[x(punt),my+.35]], mark, 4);
+          ctx.beginPath();
+          ctx.arc(...from({x:x(paal),y:my}),Math.max(5, .3 * scale),0,2*Math.PI);
+          ctx.fillStyle = '#f2c230';
+          ctx.fill();
+          ctx.lineWidth = 2.5;
+          ctx.strokeStyle = '#5b4300';
+          ctx.stroke();
         }
         if (id === 'basketbal') {
           box(gx,my-2.45,5.8*sign,4.9);
@@ -244,7 +259,13 @@ export function makeField() {
     }
     const pos = ref => typeof ref === 'string' ? from(actors[ref]) : from({x: ref[0] * l, y: ref[1] * w});
     // Hulplijnen: {x} is een lijn dwars over het veld (bijvoorbeeld de grens van de druk), {y} een lijn in de lengte (de helplijn).
+    // {van, naar}: een stippellijn tussen twee spelers of punten (korfbal: van de aanvaller naar de paal).
     for (const h of extra.lijnen || []) {
+      if (h.van && (typeof h.van !== 'string' || actors[h.van]) && (typeof h.naar !== 'string' || actors[h.naar])) {
+        line(ctx, [pos(h.van), pos(h.naar)], '#3f245d', 2 * Math.min(k, 1.6), [6, 6]);
+        continue;
+      }
+      if (h.van) continue;
       const [a, b] = h.x != null ? [from({x: h.x * l, y: 0}), from({x: h.x * l, y: w})] : [from({x: 0, y: h.y * w}), from({x: l, y: h.y * w})];
       line(ctx, [a, b], '#ffffffcc', 6 * Math.min(k, 1.6));
       line(ctx, [a, b], '#3f245d', 2.5 * Math.min(k, 1.6), [12, 7]);
@@ -284,7 +305,7 @@ export function makeField() {
     }
     const items = Object.entries(actors).sort(([a],[b]) => Number(a === selected) - Number(b === selected));
     // Op een smal scherm en bij de kleine velden (veel spelers dicht op elkaar) tekenen we nummers in rondjes.
-    const round = k > 1.35 || id === 'handbal' || id === 'basketbal';
+    const round = k > 1.35 || id === 'handbal' || id === 'basketbal' || id === 'korfbal';
     const nadruk = new Set(extra.nadruk || []);
     for (const [actor, p] of items) {
       const [x,y] = from(p);
@@ -331,6 +352,18 @@ export function makeField() {
         ctx.strokeStyle = '#fff';
         ctx.stroke();
         text(ctx,actor.slice(1),x,y+6 * k,'#fff',Math.round(14 * k),'center');
+      }
+      if (extra.geslacht?.[actor]) {
+        // Korfbal: een klein label D (dame) of H (heer) boven het shirt; links bij blauw, rechts bij oranje, zodat twee tegenstanders vlak bij elkaar elk een zichtbaar label houden.
+        const gx2 = x + (actor[0] === 'A' ? -1 : 1) * (round ? 11 : 14) * k, gy2 = y - (round ? 11 : 12) * k;
+        ctx.beginPath();
+        ctx.arc(gx2, gy2, 7.5 * Math.min(k, 1.5), 0, 2 * Math.PI);
+        ctx.fillStyle = '#fff';
+        ctx.fill();
+        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = fill;
+        ctx.stroke();
+        text(ctx, extra.geslacht[actor], gx2, gy2 + 3.8 * Math.min(k, 1.5), '#16233b', Math.round(10.5 * Math.min(k, 1.5)), 'center');
       }
       if (extra.rollen?.[actor]) badge(extra.rollen[actor], x, y + (round ? 22 : 24) * k, fill, Math.min(k, 1.4) * .85);
     }

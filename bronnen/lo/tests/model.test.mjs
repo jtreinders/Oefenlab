@@ -82,7 +82,7 @@ test('practicum: snelheid op de top nul, afgelegde weg bij landing tweemaal hoog
 });
 
 test('formaties: alle spelers en bal op het veld, inclusief grenzen bij slepen', () => {
-  const counts={voetbal:11,basketbal:5,volleybal:6,hockey:11,handbal:7};
+  const counts={voetbal:11,basketbal:5,volleybal:6,hockey:11,handbal:7,korfbal:8};
   for (const [id,sport] of Object.entries(sports)) {
     assert.deepEqual(position(sport,-4,999),{x:0,y:sport.width});
     for (const name of Object.keys(sport.formations)) {
