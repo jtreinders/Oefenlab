@@ -19,7 +19,15 @@ const box = (x, y, w, h, fill = slate, r = 4) =>
   `<rect x="${f(x)}" y="${f(y)}" width="${f(w)}" height="${f(h)}" rx="${r}" fill="${fill}" stroke="${ink}" stroke-width="2.3"/>`;
 const label = (x, y, value, color = ink, anchor = 'start', size = 17) =>
   `<text x="${x}" y="${y}" fill="${color}" text-anchor="${anchor}" font-size="${size}">${value}</text>`;
+// In Oefenen (Wijs aan) worden de bijschriften onzichtbare labels in de vorm van label() uit machines/beeld.js.
+// De oefenmotor maakt er genummerde punten van; zo verklapt de tekening het antwoord niet.
+let alsPunten = false;
+let zonderStatus = false; // in Oefenen: het beeld verklapt niet welk wiel blokkeert
+const verborgen = (text, x, y) => `<g class="machine-label"><path d="M${f(x)} ${f(y)} L${f(x)} ${f(y)}" stroke="none"/><circle r="0"/><text visibility="hidden">${text}</text></g>`;
+// Een punt dat alleen in Oefenen bestaat (geen zichtbaar bijschrift in Vrij proberen).
+const punt = (text, x, y) => alsPunten ? verborgen(text, x, y) : '';
 function callout(x, y, text, toX, toY, color = ink) {
+  if (alsPunten) return verborgen(text, toX, toY);
   const edge = clamp(toX, x, x + text.length * 7.5);
   const fromY = toY < y - 10 ? y - 18 : y + 5;
   return line(edge, fromY, toX, toY, color, 1.4) + circle(toX, toY, 2.5, color, color, 0) + label(x, y, text, color);
@@ -74,7 +82,7 @@ function disc(s) {
     (s.omega > 0.1 ? arrow(85, 67, 25, -14, blue) : '') +
     callout(22, 256, 'Remschijf', 108, 217) +
     callout(245, 58, 'Remklauw', 326, 77) +
-    label(535, 61, 'Remleiding', blue, 'end', 16) +
+    (alsPunten ? verborgen('Remleiding', 512, 73) : label(535, 61, 'Remleiding', blue, 'end', 16)) +
     callout(391, 231, 'Zuiger', 400, 139) +
     callout(388, 267, 'Remblokken', innerPad + 5, 151, orange);
 }
@@ -100,10 +108,17 @@ function drum(s) {
 
 function abs(s, scale) {
   const on = s.on;
-  const wheel = (x, angle, locked) => circle(x, 100, 50, ink) + circle(x, 100, 38, slate) +
-    rotate(angle * 180 / Math.PI, x, 100, [0, 60, 120].map(a =>
-      rotate(a, x, 100, line(x - 30, 100, x + 30, 100, blue, 5))).join('') + circle(x, 100, 8, steel)) +
-    (locked ? label(x, 173, 'Wiel geblokkeerd', red, 'middle') : '');
+  // Band met profiel, velg met spaken en het getande sensorwiel (tone wheel) dat met het wiel meedraait.
+  const wheel = (x, angle, locked, sensor) => circle(x, 100, 52, '#2b3440', ink, 2) +
+    rotate(angle * 180 / Math.PI, x, 100, Array.from({ length: 24 }, (_, i) =>
+      rotate(i * 15, x, 100, line(x, 50, x, 56, '#6b7785', 3))).join('')) +
+    circle(x, 100, 37, '#c9d4de', ink, 2.5) +
+    rotate(angle * 180 / Math.PI, x, 100, [0, 72, 144, 216, 288].map(a =>
+      rotate(a, x, 100, poly(`M${x - 5} 96 L${x - 4} 66 L${x + 4} 66 L${x + 5} 96 Z`, steel, ink, 1.5))).join('') +
+      Array.from({ length: 18 }, (_, i) => rotate(i * 20, x, 100, box(x - 2.5, 74, 5, 6, ink, 0))).join('') +
+      circle(x, 100, 21, 'none', ink, 2) + circle(x, 100, 9, steel)) +
+    (sensor ? box(x + 15, 69, 12, 15, cream) + poly(`M${x + 27} 74 Q${x + 40} 62 ${x + 56} 65`, 'none', blue, 2) : '') +
+    (locked && !zonderStatus ? label(x, 173, 'Wiel geblokkeerd', red, 'middle') : '');
   const rail = (y, state, name, color) => {
     const x = 132 + state.x * 385 / scale;
     return label(12, y + 4, name, color) + line(132, y, 517, y, steel, 2) +
@@ -111,14 +126,16 @@ function abs(s, scale) {
       box(x - 12, y - 11, 24, 12, color, 4) + circle(x - 6, y + 3, 3, ink) + circle(x + 6, y + 3, 3, ink);
   };
   return label(103, 26, 'Met ABS', blue, 'middle', 20) + label(459, 26, 'Zonder ABS', orange, 'middle', 20) +
-    wheel(103, on.angle, on.slip >= 0.995) + wheel(459, s.off.angle, s.off.slip >= 0.995) +
-    box(144, 57, 14, 18, cream) + line(159, 65, 201, 65, blue, 2) +
-    label(166, 48, 'Sensor', blue) +
+    wheel(103, on.angle, on.slip >= 0.995, true) + wheel(459, s.off.angle, s.off.slip >= 0.995, false) +
+    poly('M159 65 H201', 'none', blue, 2) +
     box(200, 53, 166, 91, 'white') +
     label(283, 77, 'ABS-regelaar', ink, 'middle', 19) +
     label(283, 105, 'Ventiel', blue, 'middle') +
     label(283, 130, on.valve, orange, 'middle', 18) +
     poly('M200 119 H172 V134 H146', 'none', on.bar > 0 ? blue : steel, 5) +
+    (alsPunten ? verborgen('Wielsensor', 124, 76) + verborgen('Sensorwiel met tanden', 103, 77) + verborgen('Band', 103, 151) +
+      verborgen('Velg', 140, 100) + verborgen('ABS-regelaar', 283, 60) :
+      callout(150, 48, 'Wielsensor', 126, 70, blue)) +
     rail(208, on, 'Met ABS', blue) + rail(250, s.off, 'Zonder ABS', orange) +
     label(132, 280, '0 m', ink, 'start', 15) + label(517, 280, `${scale} m`, ink, 'middle', 15);
 }
@@ -181,7 +198,8 @@ function steering(s) {
         label(232, 93, 'Koppelsensor', blue) + box(369, 122, 79, 27, power ? cream : slate) + label(408, 141, 'Regelaar', blue, 'middle') :
         label(286, 220, 'Handkracht via stuurkolom', ink, 'middle')) +
     (s.help > 0 ? arrow(292, 133, Math.sign(s.position) * (22 + s.help / 110), 0, orange) : '') +
-    callout(21, 27, 'Stuurwiel', 106, 38) + callout(281, 50, 'Tandheugel', 346 + shift, 157);
+    callout(21, 27, 'Stuurwiel', 106, 38) + callout(281, 50, 'Tandheugel', 346 + shift, 157) +
+    punt('Rondsel', 202, 132) + punt('Spoorstang', 130 + shift / 2, 179) + punt('Wiel', 62, 230);
 }
 
 function suspension(s) {
@@ -199,6 +217,7 @@ function suspension(s) {
     callout(33, 155, 'Veer', 210, (wheelY + bodyY + 19) / 2, green) +
     callout(381, 159, 'Schokdemper', 322, shaftEnd) +
     callout(394, 230, 'Wegprofiel', 321, 240) +
+    punt('Carrosserie', 190, bodyY) + punt('Wiel met band', 256, wheelY + 30) +
     label(49, 277, 'Uitwijking schematisch uitvergroot', ink, 'start', 15);
 }
 
@@ -215,7 +234,7 @@ function axle(s) {
       line(px(sign * topPivot.x), py(topPivot.z), px(sign * upper.x), py(upper.z), blue, 7) +
       line(px(sign * lowPivot.x), py(lowPivot.z), px(sign * lower.x), py(lower.z), green, 7) +
       line(px(sign * upper.x), py(upper.z), px(sign * lower.x), py(lower.z), ink, 6) +
-      rotate(sign * camber * 180 / Math.PI, ax, ay, box(ax - 12, ay - 36, 24, 72, steel, 5)) +
+      rotate(sign * camber * 180 / Math.PI, ax, ay, box(ax - 14, ay - 38, 28, 76, '#2b3440', 9) + box(ax - 7, ay - 25, 14, 50, '#c9d4de', 3) + circle(ax, ay, 4, steel, ink, 1.5)) +
       [upper, lower, topPivot, lowPivot].map(p => circle(px(sign * p.x), py(p.z), 5, 'white')).join('');
   };
   const road = (height, x) => box(x, 200 - height * 228, 95, 10, slate, 1);
@@ -223,12 +242,22 @@ function axle(s) {
     rotate(-s.roll * 180 / Math.PI, cx, cy,
       box(168, cy - 83, 224, 23, slate) + box(173, cy - 63, 24, 66, slate) + box(363, cy - 63, 24, 66, slate) +
       side(s.left, -1) + side(s.right, 1) +
-      label(280, cy - 65, 'Carrosserie', ink, 'middle')) +
-    label(27, 249, '— Bovenste draagarm', blue) + label(281, 249, '— Onderste draagarm', green) +
-    label(27, 276, 'Fusee tussen beide kogelgewrichten', ink);
+      label(280, cy - 65, 'Carrosserie', ink, 'middle') +
+      punt('Bovenste draagarm', (px(s.right.topPivot.x) + px(s.right.upper.x)) / 2, (py(s.right.topPivot.z) + py(s.right.upper.z)) / 2) +
+      punt('Onderste draagarm', (px(-s.left.lowPivot.x) + px(-s.left.lower.x)) / 2, (py(s.left.lowPivot.z) + py(s.left.lower.z)) / 2) +
+      punt('Fusee', (px(s.right.upper.x) + px(s.right.lower.x)) / 2, (py(s.right.upper.z) + py(s.right.lower.z)) / 2) +
+      punt('Wiel', px(-(s.left.lower.x + 0.065)), py(s.left.lower.z + 0.083) + 30)) +
+    (alsPunten ? '' : label(27, 249, '— Bovenste draagarm', blue) + label(281, 249, '— Onderste draagarm', green) +
+    label(27, 276, 'Fusee tussen beide kogelgewrichten', ink));
 }
 
 export function draw(id, frame, context) {
+  alsPunten = Boolean(context?.punten);
+  zonderStatus = Boolean(context?.zonderStatus);
+  try { return tekening(id, frame, context); } finally { alsPunten = zonderStatus = false; }
+}
+
+function tekening(id, frame, context) {
   switch (id) {
     case 'schijfrem': return disc(frame);
     case 'trommelrem': return drum(frame);

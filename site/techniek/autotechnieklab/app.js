@@ -2,7 +2,8 @@ import { clamp, sampleStep } from './model.js';
 import { lessons, settingsFor } from './lessen.js';
 import { draw } from './beeld.js';
 import { graphs, simulation, spatialContext, number, readings, describe } from './meting.js';
-import { makeRound, mastery, roundLength } from './vragen.js';
+import { maakOefenen } from '../oefenen/oefenen.js';
+import { oefenmodules, decimalen } from './oefenmodel.js';
 
 const $ = selector => document.querySelector(selector);
 const tabs = [...document.querySelectorAll('[role="tab"]')];
@@ -10,7 +11,7 @@ const ids = Object.keys(lessons);
 const modes = ['oefen', 'vrij', 'uitleg'];
 const states = Object.fromEntries(ids.map(id => [id, {
   settings: settingsFor(lessons[id]), position: 0, notes: [],
-  example: 0, step: 0, lessonPosition: null, round: null,
+  example: 0, step: 0, lessonPosition: null,
 }]));
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const clock = window.OefenlabAnimatie;
@@ -18,8 +19,6 @@ const work = $('#werkblad');
 const picture = $('#beeld');
 const time = $('#tijd');
 const playButton = $('#afspelen');
-const storageKey = 'autotechnieklab-voortgang';
-const progress = readProgress();
 
 let id;
 let mode;
@@ -40,20 +39,8 @@ const settingSummary = (settings, controls) => controls.map(input => {
   const text = input.entries ? input.entries.find(([key]) => key === value)[1] : `${number(value, 2)} ${input.unit}`.trim();
   return `${input.label}: ${text}`;
 }).join(' · ');
-const formatted = (value, unit) => `${typeof value === 'number' ? number(value, 2) : value}${unit ? ` ${unit}` : ''}`;
-
-function readProgress() {
-  try {
-    const saved = JSON.parse(localStorage.getItem(storageKey));
-    return Object.fromEntries(ids.filter(key => saved?.[key] === true).map(key => [key, true]));
-  } catch {
-    return {};
-  }
-}
-
-function saveProgress() {
-  try { localStorage.setItem(storageKey, JSON.stringify(progress)); } catch { /* Lokaal oefenen blijft werken. */ }
-}
+// Afgerond zoals een meter het toont: geen 18.095,57 N maar 18.096 N.
+const formatted = (value, unit) => `${typeof value === 'number' ? number(value, decimalen(value, unit)) : value}${unit ? ` ${unit}` : ''}`;
 
 function navigate(nextId, nextMode, fromHistory = false) {
   if (nextId === id && nextMode === mode) return;
@@ -71,7 +58,8 @@ function navigate(nextId, nextMode, fromHistory = false) {
   }
   work.setAttribute('aria-labelledby', `tab-${mode}`);
   $('#indeling').classList.toggle('oefenen', mode === 'oefen');
-  $('#viewer').hidden = $('#meten').hidden = mode === 'oefen';
+  $('#meten').hidden = mode === 'oefen';
+  document.querySelector('.bediening').hidden = document.querySelector('.tijdregel').hidden = mode === 'oefen';
   if (mode === 'oefen') renderPractice();
   if (mode === 'vrij') {
     renderFree();
@@ -103,6 +91,7 @@ function seek(next, announce = false) {
   if (mode === 'uitleg') state().lessonPosition = index;
   const frame = frames[index];
   picture.innerHTML = draw(id, frame, { ...spatial, index });
+  picture.setAttribute('role', 'img');
   time.value = index;
   const text = `${number(frame.t, 2)} s`;
   $('#tijdwaarde').textContent = text;
@@ -405,119 +394,44 @@ function selectStep(step, focus = null, automatic = false) {
   }
 }
 
-function startRound(module) {
-  if (module !== id) navigate(module, 'oefen');
-  state().round = { questions: makeRound(id), pos: 0, correct: 0, support: 2, streak: 0,
-    selected: null, hint: false, results: [], answer: null, done: false };
-  renderPractice();
-  $('#vraag').focus();
-}
+// ---------- Oefenen op het model (gedeelde techniekmotor, zie ../oefenen/LEESMIJ.md) ----------
+const NIVEAUS = [['0', 'Basis (vmbo)'], ['1', 'Gevorderd (mbo)'], ['2', 'Verdieping']];
+let niveau = 0;
+try { niveau = Math.min(2, Math.max(0, Number(localStorage.getItem('autotechnieklab-niveau')) || 0)); } catch { /* standaard Basis */ }
+// Eén paneel en één motor: een lopende ronde blijft bewaard bij wisselen van tab of onderdeel.
+const oefenpaneel = document.createElement('div');
+const oefen = maakOefenen({ panel: oefenpaneel, lab: 'autotechnieklab', niveau: () => niveau, vernieuw: () => { if (mode === 'oefen') practiceScene(); } });
 
 function renderPractice() {
-  const r = state().round;
-  if (!r) {
-    const next = ids.find(key => !progress[key]);
-    work.innerHTML = `<section class="card"><h2>Leerpad</h2>
-      <p>Kies een onderdeel. Je oefent zes vragen. Bij vijf goede antwoorden beheers je het onderdeel.</p>
-      <ol class="path oefenpad">${ids.map((key, i) =>
-        `<li class="lv${key === next ? ' next' : ''}"><span class="lvnum" aria-hidden="true">${progress[key] ? '✓' : i + 1}</span>
-          <span><strong>${lessons[key].title}</strong><small>${progress[key] ? 'Beheerst' : states[key].round ? 'Ronde gestart' : 'Nog niet beheerst'}</small></span>
-          <button type="button" class="btn ${key === id ? '' : 'sec'}" data-round="${key}" aria-label="${states[key].round ? 'Ga verder met' : 'Start'} ${lessons[key].title}">${states[key].round ? 'Ga verder' : 'Start'}</button></li>`).join('')}
-      </ol></section>`;
-    work.querySelectorAll('[data-round]').forEach(button => button.onclick = () => {
-      const module = button.dataset.round;
-      if (states[module].round) {
-        navigate(module, 'oefen');
-        ($('#vraag') || $('#resultaat')).focus();
-      } else {
-        startRound(module);
-      }
-    });
-    return;
-  }
-  if (r.done) {
-    work.innerHTML = `<section class="card"><h2 id="resultaat" tabindex="-1">${lesson().title} – resultaat</h2>
-      <p class="fb ${r.correct >= mastery ? 'good' : 'info'}"><strong>${r.correct} van ${roundLength} goed.</strong>
-      ${r.correct >= mastery ? 'Onderdeel beheerst.' : 'Bekijk de antwoorden en probeer het onderdeel nog een keer.'}</p>
-      <ol>${r.results.map(result => `<li>${result.ok ? '✓ Goed.' : '✗ Niet goed.'} ${result.feedback}</li>`).join('')}</ol>
-      <div class="acties"><button type="button" class="btn" id="terug-pad">Naar het leerpad</button>
-        <button type="button" class="btn sec" id="nieuwe-ronde">Opnieuw</button></div></section>`;
-    $('#terug-pad').onclick = leaveRound;
-    $('#nieuwe-ronde').onclick = () => startRound(id);
-    return;
-  }
-  const q = r.questions[r.pos];
-  const answer = r.answer;
-  const supportText = ['Zelfstandig', 'Minder hulp', 'Met hulp'];
-  work.innerHTML = `<section class="card oefenvraag">
-    <div class="qhead"><strong>${lesson().title} · vraag ${r.pos + 1} van ${roundLength}</strong>
-      <span class="sup"><span aria-hidden="true">${'●'.repeat(r.support + 1) + '○'.repeat(2 - r.support)}</span> ${supportText[r.support]}</span>
-      <button type="button" class="btn sec" id="stop-ronde">Stoppen</button></div>
-    <h2 id="vraag" tabindex="-1">${q.prompt}</h2>
-    ${!answer && (r.support === 2 || r.hint) ? `<p class="hand">${q.hint}</p>` : ''}
-    <div class="keuzes" role="group" aria-labelledby="vraag">${q.choices.map((choice, i) =>
-      `<button type="button" class="btn sec${answer && choice === q.correct ? ' correct' : ''}${answer && !answer.ok && choice === answer.guess ? ' incorrect' : ''}"
-        data-answer="${i}" aria-pressed="${choice === r.selected}"${answer ? ' disabled' : ''}>${choice}</button>`).join('')}</div>
-    <div class="acties">
-      <button class="btn" type="button" id="controleer"${answer || r.selected === null ? ' disabled' : ''}>Controleer</button>
-      ${!answer && r.support === 1 && !r.hint ? '<button class="btn sec" type="button" id="hint">Hint</button>' : ''}
-      ${answer ? `<button class="btn" type="button" id="volgende-vraag">${r.pos === roundLength - 1 ? 'Bekijk je resultaat' : 'Volgende vraag →'}</button>` : ''}
-    </div>
-    <p class="fb ${answer ? answer.ok ? 'good' : 'bad' : ''}" id="feedback" aria-live="polite">${answer ?
-      `<strong>${answer.ok ? 'Goed!' : 'Niet goed.'}</strong> ${q.feedback} ${answer.supportChange}` : ''}</p>
-    <p class="score" aria-live="polite">${r.correct} goed</p>
-  </section>`;
-  $('#stop-ronde').onclick = leaveRound;
-  work.querySelectorAll('[data-answer]').forEach(button => button.onclick = () => {
-    r.selected = q.choices[Number(button.dataset.answer)];
-    for (const b of work.querySelectorAll('[data-answer]')) b.setAttribute('aria-pressed', String(b === button));
-    $('#controleer').disabled = false;
-  });
-  if ($('#hint')) $('#hint').onclick = () => {
-    r.hint = true;
-    renderPractice();
-    $('#vraag').focus();
+  work.innerHTML = `<div class="card oef-niveaukeuze"><label for="oef-niveau">Niveau</label>
+    <select id="oef-niveau">${NIVEAUS.map(([v, t]) => `<option value="${v}"${Number(v) === niveau ? ' selected' : ''}>${t}</option>`).join('')}</select>
+    <details class="info"><summary aria-label="Uitleg over het niveau"><span aria-hidden="true">?</span></summary><div>Bij Basis wijs je aan, voorspel je en stel je in. Bij Gevorderd en Verdieping reken je ook met de meetwaarden.</div></details></div>`;
+  work.append(oefenpaneel);
+  $('#oef-niveau').onchange = event => {
+    niveau = Number(event.target.value);
+    try { localStorage.setItem('autotechnieklab-niveau', String(niveau)); } catch { /* Lokaal oefenen blijft werken. */ }
+    oefen.toon(oefenmodules[id]);
   };
-  $('#controleer').onclick = () => {
-    if (r.selected === null || r.answer) return;
-    const ok = r.selected === q.correct;
-    if (ok) r.correct++;
-    const old = r.support;
-    r.streak = ok ? r.streak + 1 : 0;
-    if (!ok) r.support = Math.min(2, r.support + 1);
-    if (ok && r.support > 0 && r.streak >= (r.support === 2 ? 2 : 3)) {
-      r.support--;
-      r.streak = 0;
-    }
-    const supportChange = r.pos < roundLength - 1 && old !== r.support
-      ? `Volgende vraag: ${supportText[r.support].toLowerCase()}.` : '';
-    r.answer = { ok, guess: r.selected, supportChange };
-    r.results.push({ ok, feedback: q.feedback });
-    renderPractice();
-    $('#feedback').tabIndex = -1;
-    $('#feedback').focus();
-  };
-  if ($('#volgende-vraag')) $('#volgende-vraag').onclick = () => {
-    if (r.pos === roundLength - 1) {
-      r.done = true;
-      if (r.correct >= mastery) {
-        progress[id] = true;
-        saveProgress();
-      }
-    } else {
-      r.pos++;
-      r.answer = r.selected = null;
-      r.hint = false;
-    }
-    renderPractice();
-    ($('#vraag') || $('#resultaat')).focus();
-  };
+  oefen.toon(oefenmodules[id]);
 }
 
-function leaveRound() {
-  state().round = null;
-  renderPractice();
-  work.querySelector(`[data-round="${id}"]`).focus();
+// Het beeld van de vraag: dezelfde tekening als in Vrij proberen. De meetwaarde die het antwoord geeft, is afgedekt.
+function practiceScene() {
+  const m = oefenmodules[id];
+  const ov = oefen.view();
+  const params = ov ? ov.params : Object.fromEntries(m.inputs.map(f => [f.id, f.value]));
+  const r = m.model(params, ov ? ov.t : m.oefenen.tijd);
+  $('#beeldtitel').textContent = lesson().visual;
+  picture.innerHTML = draw(id, r.frame, { ...r.spatial, index: r.frames.indexOf(r.frame), punten: Boolean(ov?.labelsUit), zonderStatus: Boolean(ov?.dek.has('Slip zonder ABS')) });
+  oefen.decoreer(picture);
+  if (!ov?.labelsUit) picture.setAttribute('role', 'img');
+  $('#caption').textContent = ov?.dek.size ? 'Beantwoord de vraag. Daarna zie je alle meetwaarden.' : describe(id, r.frame);
+  $('#waarden').innerHTML = m.metrics(r).map(({ name, value, unit, digits }) => {
+    const dek = ov?.dek.has(name);
+    const tekst = typeof value === 'number' ? (Number.isFinite(value) ? `${number(value, digits)} ${unit}`.trim() : 'auto staat nog niet stil') : value;
+    return `<div class="${dek ? 'oef-dek' : ''}${ov?.markeer === name ? ' oef-markeer' : ''}"><dt>${name}</dt><dd>${dek
+      ? '<span aria-hidden="true">?</span><span class="oef-sr">afgedekt</span>' : tekst}</dd></div>`;
+  }).join('');
 }
 
 $('#module').innerHTML = ids.map(key => `<option value="${key}">${lessons[key].title}</option>`).join('');
