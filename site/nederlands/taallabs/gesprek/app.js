@@ -13,6 +13,41 @@ function staat(tab) {
 function modellen(g, s) {
   return s.beurt === 0 ? g.takken.map(t => t.antwoord) : g.takken.map(t => t.slot);
 }
+// Voorlezen van een zelfgeschreven reactie: alleen met een stem die op het apparaat zelf staat (localService),
+// zodat de tekst van de leerling het apparaat niet verlaat. Zonder zo'n stem meldt de app dat.
+function lokaleStem(lang) {
+  const lijst = window.speechSynthesis?.getVoices() || [];
+  return lijst.find(v => v.localService && v.lang.toLowerCase().replace('_','-').startsWith(lang));
+}
+function wachtOpStemmen() {
+  const spraak = window.speechSynthesis;
+  if (!spraak || spraak.getVoices().length) return Promise.resolve();
+  return new Promise(klaar => {
+    const t = setTimeout(klaar, 1200);
+    spraak.addEventListener('voiceschanged', () => { clearTimeout(t); klaar(); }, { once: true });
+  });
+}
+const BIJV = { nl: 'Nederlandse', en: 'Engelse', de: 'Duitse', fr: 'Franse' };
+// Zichtbare melding onder het invoerveld (de vaste #melding is alleen voor schermlezers).
+function voorleesMelding(ctx, tekst) {
+  const p = $('#voorlees-melding');
+  if (p) p.textContent = tekst;
+  else ctx.meld(tekst);
+}
+async function leesVoor(ctx, tekst) {
+  ctx.stopAudio();
+  const spraak = window.speechSynthesis;
+  if (!spraak) return voorleesMelding(ctx,'Voorlezen werkt niet in deze browser.');
+  await wachtOpStemmen();
+  const stem = lokaleStem(taal);
+  if (!stem) return voorleesMelding(ctx,`Deze browser heeft geen ${BIJV[taal]} stem op dit apparaat. Vergelijk je antwoord met de voorbeelden en luister daar naar het voorbeeld.`);
+  spraak.cancel();
+  const uiting = new SpeechSynthesisUtterance(tekst);
+  uiting.voice = stem; uiting.lang = stem.lang; uiting.rate = 0.9;
+  spraak.speak(uiting);
+  voorleesMelding(ctx,'Je antwoord wordt voorgelezen.');
+}
+window.addEventListener('pagehide', () => window.speechSynthesis?.cancel());
 function hulp(g, s) {
   return s.beurt === 0 ? g.tip : 'Lees de vervolgvraag. Geef het gevraagde detail.';
 }
@@ -29,14 +64,15 @@ function reageer(ctx, keuze, tekst, vergelijkVrij = false) {
     return;
   }
   const t = g.takken[keuze];
-  s.regels.push({ tekst, spreker: 'Jij' });
+  // Een gekozen of overeenkomend antwoord is altijd een model; daarvan is er voorleesaudio.
+  s.regels.push({ tekst, spreker: 'Jij', audio: `${taal}-${g.id}-${keuze}-${s.beurt === 0 ? 'antwoord' : 'slot'}` });
   if (vergelijkVrij) s.vergeleken++;
   else if (!s.beurtFout) s.foutloos++;
   const uitleg = s.beurt === 0 ? g.uitleg : 'Je geeft het detail waarom je gesprekspartner vroeg.';
   s.feedback = feedback(vergelijkVrij ? 'info' : 'good',`<b>${vergelijkVrij ? 'Voorbeeld gekozen.' : 'Deze reactie past.'}</b> ${t.register} ${uitleg}`);
   if (s.beurt === 0) {
     s.tak = keuze;
-    s.regels.push({ tekst: t.vraag, spreker: 'Gesprekspartner' });
+    s.regels.push({ tekst: t.vraag, spreker: 'Gesprekspartner', audio: `${taal}-${g.id}-${keuze}-vraag` });
   } else {
     s.regels.push({ tekst: t.afsluiting, spreker: 'Gesprekspartner' });
     s.klaar = true;
@@ -63,11 +99,13 @@ lab({
     const instellingen = kieslijst('taal','Gesprekstaal',Object.entries(talen).map(([k,[naam]]) => [k,naam]),taal)
       + kieslijst('situatie','Kies een situatie',gesprekken[taal].map(r => [r.id,`${r.niveau} · ${r.titel}`]),situatie);
     const t = g.takken[s.tak ?? (s.uitleg === 2 ? 1 : 0)];
-    const zegt = (tekst, spreker) => `<li class="${spreker === 'Jij' ? 'jij' : ''}"><small>${spreker}</small><span lang="${taal}">${esc(tekst)}</span></li>`;
-    const uitlegRij = s.uitleg ? [zegt(t.antwoord,'Jij'),zegt(t.vraag,'Gesprekspartner'),zegt(t.slot,'Jij'),zegt(t.afsluiting,'Gesprekspartner')] : [];
+    const luister = (audio, spreker) => audio ? `<button type="button" class="chipbtn taal-luister" data-actie="audio:${audio}:1">${spreker === 'Jij' ? 'Luister naar jouw zin' : 'Luister'}</button>` : '';
+    const zegt = (tekst, spreker, audio) => `<li class="${spreker === 'Jij' ? 'jij' : ''}"><small>${spreker}</small><span lang="${taal}">${esc(tekst)}</span>${luister(audio,spreker)}</li>`;
+    const ut = s.uitleg === 2 ? 1 : 0, uid = `${taal}-${g.id}-${ut}`;
+    const uitlegRij = s.uitleg ? [zegt(t.antwoord,'Jij',`${uid}-antwoord`),zegt(t.vraag,'Gesprekspartner',`${uid}-vraag`),zegt(t.slot,'Jij',`${uid}-slot`),zegt(t.afsluiting,'Gesprekspartner')] : [];
     const afspeel = ctx.tab === 'uitleg' && s.uitleg ? `${s.uitleg === 2 ? 1 : 0}-antwoord` : s.tak === null ? 'open' : `${s.tak}-vraag`;
     const beeld = `<div class="taal-paneel"><h2>${g.titel}</h2><ol class="taal-dialoog" aria-label="Gespreksverloop" tabindex="0">${zegt(g.open,'Gesprekspartner')}
-      ${ctx.tab === 'uitleg' ? uitlegRij.join('') : s.regels.map(r => zegt(r.tekst,r.spreker)).join('')}</ol>
+      ${ctx.tab === 'uitleg' ? uitlegRij.join('') : s.regels.map(r => zegt(r.tekst,r.spreker,r.audio)).join('')}</ol>
       ${audioPlus(`${taal}-${g.id}-${afspeel}`,ctx.tab === 'uitleg' && s.uitleg ? 'Luister naar de voorbeeldreactie' : s.klaar ? 'Luister naar de vervolgvraag' : 'Luister naar je gesprekspartner')}</div>`;
     let werkblad;
     if (ctx.tab === 'uitleg') {
@@ -90,7 +128,8 @@ lab({
         <p>Reactie ${s.beurt + 1} van 2 · ${g.niveau}</p>
         ${acties(knop('wissel',s.vrij ? 'Kies een antwoord' : 'Schrijf je eigen antwoord'), !begin ? knop('opnieuw','Opnieuw') : '')}
         ${s.vrij ? `<form id="eigen-form"><label class="taal-veld">Jouw reactie<textarea id="eigen-antwoord" lang="${taal}" required maxlength="280">${esc(s.tekst)}</textarea></label>
-          <div class="actions"><button type="submit" class="btn">Vergelijk met voorbeelden</button></div></form>`
+          <div class="actions"><button type="submit" class="btn">Vergelijk met voorbeelden</button><button type="button" class="btn sec" data-actie="voorlezen">Lees mijn antwoord voor</button></div>
+          <p class="taal-klein">Voorlezen gebruikt een stem van je eigen apparaat. Je tekst gaat nergens heen.</p><p class="taal-klein" id="voorlees-melding" role="status"></p></form>`
           : `<div class="taal-keuzes" id="reacties" lang="${taal}">${s.opties.map(i => knop(`keuze:${i}`,keuzes[i])).join('')}</div>`}
         ${s.vergelijk ? `<p>Kies welk model jouw bedoeling het best laat zien. Gebruik het model om het gesprek verder te voeren.</p>
           <div class="taal-keuzes" lang="${taal}">${(s.beurt === 0 ? [0,1] : [s.tak]).map(i => knop(`model:${i}`,keuzes[i])).join('')}</div>` : ''}
@@ -118,6 +157,10 @@ lab({
   },
   actie(actie, ctx) {
     const s = staat(ctx.tab), g = gesprek();
+    if (actie === 'voorlezen') {
+      if (!s.tekst.trim()) return ctx.meld('Schrijf eerst een reactie.');
+      return leesVoor(ctx, s.tekst.trim());
+    }
     if (actie.startsWith('uitleg-stap:')) {
       ctx.stopAudio(); s.uitleg = Number(actie.split(':')[1]);
       return ctx.teken('uitleg-afspelen');
