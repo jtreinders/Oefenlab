@@ -2,6 +2,23 @@ export const $ = (selector, root = document) => root.querySelector(selector);
 export const esc = text => String(text).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export const talen = { nl: ['Nederlands', 'nl-NL'], en: ['Engels', 'en-GB'], de: ['Duits', 'de-DE'], fr: ['Frans', 'fr-FR'] };
 export const niveaus = ['pre-A1', 'A1', 'A2', 'B1'];
+// Starttaal uit het adres (?taal=en, fr of de), voor de tegels bij Engels, Frans en Duits.
+// Dan krijgt de pagina de kleur van dat vak en gaat de terug-link naar dat vak (terug.js zet de link al vóór dit script).
+const TAALVAK = { en: ['engels', 'Engels'], fr: ['frans', 'Frans'], de: ['duits', 'Duits'] };
+export function startTaal() {
+  const taal = new URLSearchParams(location.search).get('taal');
+  if (!talen[taal]) return 'nl';
+  const vak = TAALVAK[taal];
+  if (vak) {
+    document.body.dataset.vak = vak[0];
+    const terug = document.querySelector('.wrap > a[href*="#vak-nederlands"]');
+    if (terug) {
+      terug.href = terug.href.replace('#vak-nederlands', `#vak-${vak[0]}`);
+      terug.textContent = `← Terug naar ${vak[1]}`;
+    }
+  }
+  return taal;
+}
 export const kieslijst = (id, label, waarden, actief) => `<label for="${id}">${label}<select id="${id}">${waarden.map(([id, naam]) => `<option value="${esc(id)}" ${id === actief ? 'selected' : ''}>${esc(naam)}</option>`).join('')}</select></label>`;
 export const knop = (actie, tekst, primair = false) => `<button type="button" class="btn ${primair ? '' : 'sec'}" data-actie="${esc(actie)}">${esc(tekst)}</button>`;
 export const acties = (...knoppen) => `<div class="actions">${knoppen.join('')}</div>`;
