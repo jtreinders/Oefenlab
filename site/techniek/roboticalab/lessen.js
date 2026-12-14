@@ -5,7 +5,8 @@ function lesson(id,title,summary,steps,questions=''){
 export const modules=[
 lesson('typen','Robottypen','Vergelijk de assen, aandrijving en werkruimte van zes robottypen.',[
 'Zoek de aangedreven delen | Een translatie schuift langs een as. Een rotatie draait om een as. Gebruik de schuiven en bekijk de aandrijvingen.',
-'Vergelijk het werkbereik | Zet Werkbereik aan en wissel van camera. De lijnen laten een vereenvoudigde omhulling zien.'
+'Vergelijk het werkbereik | Zet Werkbereik aan en wissel van camera. De lijnen laten een vereenvoudigde omhulling zien.',
+'Cobot: samenwerken met mensen | Een cobot (collaboratieve robot) werkt naast mensen, zonder hek. Hij begrenst zijn kracht en snelheid en stopt als hij iets aanraakt. Daarvoor gelden eisen (ISO/TS 15066). Ook bij een cobot is een risicobeoordeling nodig.'
 ],`
 Welke robot beweegt langs drie rechte sledes? | Cartesische robot | Delta-robot | Zesassige robot | De sledebewegingen lopen evenwijdig aan X, Y en Z.
 Welke robot combineert een draaitafel en twee spindels? | Cilindrische robot | Delta-robot | Cartesische robot | Draaihoek, radiale slag en hoogte bepalen samen de positie.
@@ -18,7 +19,9 @@ Waarom passen werkbereik en vrijheidsgraden niet één-op-één? | Limieten en a
 `),
 lesson('bedienen','Robotarm bedienen','Bedien de zes gewrichten en open of sluit de grijper.',[
 'Begin bij de vaste voet | De basismotor draait de arm horizontaal. Schouder en elleboog veranderen afstand en hoogte.',
-'Kijk naar het uiteinde | Met de polsassen verander je de richting van het gereedschap. Bekijk de asstand vanuit meerdere camera’s.'
+'Kijk naar het uiteinde | Met de polsassen verander je de richting van het gereedschap. Bekijk de asstand vanuit meerdere camera’s.',
+'Pak een blokje | Draai eerst de basis tot de arm naar het blokje wijst. Laat dan de schouder zakken tot de grijper om het blokje zit. Sluit pas daarna de grijper.',
+'Eerst optillen, dan draaien | Til het blokje op voordat je de basis draait. Draai je laag, dan sleep je het blokje langs de opslagbak en botst de arm. In Oefenen doe je dit als missie.'
 ],`
 Welke as draai je om horizontaal rondom de voet te bewegen? | Basis | Flensrol | Grijper | De basis draait om de verticale as.
 Welke twee gewrichten sturen de meeste verticale beweging? | Schouder en elleboog | Alleen flensrol en grijper | Basis en grijper | Schouder en elleboog veranderen de hoogte en reikwijdte.

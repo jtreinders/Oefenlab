@@ -66,6 +66,80 @@ const welkGewricht = {
   }
 };
 
+// ---------- pak-en-plaatsmissie voor Basis (#1412) ----------
+// Het blokje ligt bij PAK op de werktafel, links van de opslagbak. De leerling bedient alleen basis en schouder
+// (de elleboog staat vast) en de grijper. Elk antwoord komt uit forward() en collision() van het robotmodel.
+const ELLEBOOG = -75, PAK_BASIS = -20, PAK_SCHOUDER = 40, BAND_BASIS = 20;
+const tcpBij = (b, sch) => forward([b, sch, ELLEBOOG, 0, 0, 0]).tcp;
+const blok = tcpBij(PAK_BASIS, PAK_SCHOUDER);
+const missie = (b, sch, vast = false) => ({base: b, shoulder: sch, elbow: ELLEBOOG, missie: vast ? 'vast' : 'pak'});
+// Eerste basishoek op de draai van PAK naar de afleverplek waarbij de arm iets raakt (of null).
+const eersteBotsing = sch => {
+  for (let b = PAK_BASIS; b <= BAND_BASIS; b++) { const hit = collision([b, sch, ELLEBOOG, 0, 0, 0]); if (hit) return {b, hit}; }
+  return null;
+};
+const pakMissie = {
+  id: 'pak-en-plaats', stap: 'stel', niveau: 0, tag: 'missie',
+  maak: rng => {
+    const start = kies(rng, [25, 30, 35, -60, -55]);
+    const hoogte = w => metric('Hoogte boven blokje', cm(tcpBij(PAK_BASIS, w)[2] - blok[2]), 'cm', 0);
+    const draai = w => metric('Draaihoek naar het blokje', w - PAK_BASIS, '°', 0);
+    return {
+      tag: 'missie: pak het blokje',
+      vraag: 'Missie <b>pak het blokje</b>. Het blokje ligt op de werktafel, naast de blauwe opslagbak. Je gebruikt alleen de basis en de schouder.',
+      groot: 'Breng de grijper naar het blokje',
+      params: missie(PAK_BASIS, 60), t: 0, dek: [],
+      stappen: [
+        {soort: 'schuif', titel: 'Draai de basis', veld: gewrichten[0], start, meting: 'Draaihoek naar het blokje', richting: 'stijgt',
+          instructie: 'Draai de basis tot de arm recht naar het blokje wijst. Klik dan op Controleer.', min: -5, max: 5, digits: 0, eenheid: '°',
+          meet: draai, hint: 'Kijk van bovenaf: wijst de arm links of rechts van het blokje? Draai de basis die kant op.'},
+        {soort: 'schuif', titel: 'Laat de grijper zakken', veld: gewrichten[1], start: 60, meting: 'Hoogte boven blokje', richting: 'stijgt',
+          instructie: 'Laat de schouder zakken tot de grijper om het blokje zit. Niet lager: dan raak je de tafel.', min: -2, max: 4, digits: 0, eenheid: 'cm',
+          meet: hoogte, hint: 'Een kleinere schouderhoek laat de hele arm zakken. Ga in kleine stappen.'}
+      ],
+      na: {params: missie(PAK_BASIS, PAK_SCHOUDER), tekst: 'Getest met het model: de grijper staat om het blokje. Nu kun je hem sluiten.'}
+    };
+  }
+};
+const pakBotsing = {
+  id: 'pak-botsing', stap: 'voorspel', niveau: 0, tag: 'missie',
+  maak: rng => {
+    const raak = eersteBotsing(PAK_SCHOUDER);
+    if (!raak) return null;
+    const veilig = [45, 50, 55, 60, 65].find(sch => !eersteBotsing(sch));
+    const opties = [...new Set([veilig, PAK_SCHOUDER + 5 === veilig ? veilig + 10 : PAK_SCHOUDER + 5, veilig + 15])].filter(Boolean);
+    return {
+      tag: 'missie: breng het blokje weg',
+      vraag: `Het blokje zit in de grijper. De afleverplek (de markering in het beeld) ligt aan de andere kant van de opslagbak. Je draait de basis meteen van ${PAK_BASIS}° naar ${BAND_BASIS}°, zonder de arm op te tillen.`,
+      groot: 'Wat gebeurt er?',
+      params: missie(PAK_BASIS, PAK_SCHOUDER, true), t: 0, dek: [],
+      stappen: [
+        keuzeStap('Voorspel', 'Kies één antwoord.', `De arm botst tegen de ${raak.hit.toLowerCase()}`, [
+          ['Het blokje komt veilig bij de afleverplek', 'De arm hangt laag. Tussen het blokje en de afleverplek staat iets in de weg. Kijk in het beeld wat ertussen staat.'],
+          ['De arm botst tegen het hek van de verboden zone', 'Het hek staat verderop, voorbij de afleverplek. Wat kom je eerder tegen?']
+        ], {hint: 'Volg in gedachten de grijper op deze hoogte van het blokje naar de afleverplek. Wat staat er in de weg?',
+          goedTekst: `Klopt. Bij een basishoek van ${raak.b}° raakt de arm de ${raak.hit.toLowerCase()}. Til het blokje eerst op.`}),
+        keuzeStap('Til op', 'Hoe hoog moet de schouder minstens staan om veilig naar de afleverplek te draaien?', `${veilig}°`,
+          opties.filter(o => o !== veilig).map(o => [`${o}°`, o < veilig ? `Bij ${o}° raakt de arm nog iets tijdens het draaien.` : `Bij ${o}° gaat het ook, maar het kan lager. ${veilig}° is al veilig.`]),
+          {hint: 'Probeer in gedachten steeds 5° hoger. Bij welke stand raakt de arm niets meer?',
+            goedTekst: `Bij ${veilig}° raakt de arm niets meer. Dan draai je veilig naar de afleverplek en laat je pas daar zakken.`})
+      ],
+      na: {params: missie(raak.b, PAK_SCHOUDER, true), tekst: `Getest met het model: zonder optillen botst de arm bij ${raak.b}° tegen de ${raak.hit.toLowerCase()}.`}
+    };
+  }
+};
+const pakVolgorde = {
+  id: 'pak-volgorde', stap: 'kijk', niveau: 0, tag: 'missie',
+  maak: () => ({
+    tag: 'missie', vraag: 'Je wilt het blokje van de tafel naar de afleverplek brengen, zonder te botsen.', groot: 'Welke volgorde is veilig?',
+    params: missie(PAK_BASIS, 60), t: 0, dek: [],
+    stappen: [keuzeStap('Kies', 'Kies de goede volgorde.', 'Boven het blokje draaien, zakken, grijper dicht, optillen, draaien, zakken, grijper open', [
+      ['Grijper dicht, zakken, draaien, optillen, grijper open', 'Als je de grijper sluit voordat je bij het blokje bent, pak je niets.'],
+      ['Boven het blokje draaien, zakken, grijper dicht, meteen draaien, grijper open', 'Zonder optillen sleep je het blokje laag langs de opslagbak. Dan bots je.']
+    ], {hint: 'Denk aan je eigen hand: eerst erboven, dan pakken, dan optillen.', goedTekst: 'Goed. Eerst boven het doel, dan pas zakken. Optillen vóór je draait voorkomt botsingen.'})]
+  })
+};
+
 // ---------- inverse kinematica ----------
 const doelpunt = [range('x', 'Doel X', 'cm', 81, 30, 100, 2), range('y', 'Doel Y', 'cm', -22, -60, 60, 2), range('z', 'Doel Z', 'cm', 68, 20, 120, 2)];
 const inversModel = p => ({p, res: inverse([p.x / 100, p.y / 100, p.z / 100])});
@@ -407,7 +481,7 @@ const programmaVragen = [
 export const oefenvragen = {
   typen: {inputs: [choice('type', 'Robottype', TYPEN, types.six.name)], model: typeModel, metrics: typeMeting,
     cfg: {vragen: [...Object.keys(types).map(herkenType), ...Object.keys(types).map(telAssen)]}},
-  bedienen: {inputs: gewrichten, model: armModel, metrics: armMeting, cfg: {uitsluiten: ['Hoek onderarm'], reken: [rekenHoek], vragen: [welkGewricht]}},
+  bedienen: {inputs: gewrichten, model: armModel, metrics: armMeting, cfg: {uitsluiten: ['Hoek onderarm'], reken: [rekenHoek], vragen: [welkGewricht, pakMissie, pakBotsing, pakVolgorde]}},
   direct: {inputs: gewrichten, model: armModel, metrics: armMeting, cfg: {reken: [rekenHoek, rekenReik, rekenHoogte]}},
   inverse: {inputs: doelpunt, model: inversModel, metrics: inversMeting, cfg: {reken: [{
     id: 'horizontaal', niveau: 1, doel: 'Horizontale afstand', eenheid: 'cm', digits: 0, gegeven: ['x', 'y'],
@@ -432,7 +506,12 @@ export const oefenvragen = {
 export function stand(module, params) {
   const id = module.id;
   if (id === 'typen') { const t = naamNaarId(types, params.type); return {type: t, q: ['six', 'cobot'].includes(t) ? [...home] : [25, -24, 0, 20]}; }
-  if (['bedienen', 'direct'].includes(id)) return {q: q(params)};
+  if (['bedienen', 'direct'].includes(id)) {
+    if (!params.missie) return {q: q(params)};
+    // Pak-en-plaatsmissie: werktafel, opslagbak en het blokje in beeld; in de grijper beweegt het blokje mee.
+    const vast = params.missie === 'vast';
+    return {q: q(params), cell: true, closed: vast, part: vast ? forward(q(params)).tcp : blok, target: stations.LEG};
+  }
   if (id === 'inverse') {
     const target = [params.x / 100, params.y / 100, params.z / 100];
     const sol = inverse(target).solutions[0];

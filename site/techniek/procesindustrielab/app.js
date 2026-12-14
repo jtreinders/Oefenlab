@@ -3,6 +3,7 @@ import { simulate } from './model.js';
 import { draw } from './beeld.js';
 import { plotsOf, paintGraph, colors } from './grafiek.js';
 import { application } from './verdieping.js';
+import { operatorronde, voorspel } from './oefenmodel.js';
 
 const $ = id => document.getElementById(id);
 const tabs = [...document.querySelectorAll('[role=tab]')];
@@ -247,10 +248,12 @@ function renderLesson() {
   $('try-lesson').onclick = () => { go(index, 'vrij'); $('werkblad').focus(); };
 }
 
-function options(question, answers, hint, feedback, r) {
+function options(question, answers, hint, feedback, r, extra = {}) {
   const order = answers.map((_, i) => (i + r) % answers.length);
-  return { question, choices: order.map(i => answers[i]), answer: order.indexOf(0), hint, feedback };
+  return { question, choices: order.map(i => answers[i]), answer: order.indexOf(0), hint, feedback, ...extra };
 }
+// Een modelvraag uit oefenmodel.js in de vorm van options(), met feedback per fout antwoord en een eigen beeld.
+const modelvraag = (v, r) => v && options(v.question, v.answers, v.hint, v.feedback, r, { wrongs: v.wrongs, view: v.view, na: v.na });
 
 function numeric(question, answer, unit, hint, feedback, precision = 0.12) {
   return { question, answer, unit, hint, feedback, precision };
@@ -281,29 +284,27 @@ function makeQuestions(m, difficulty) {
   const unchanged = Math.abs(difference) < 0.005;
   const outcome = unchanged ? 'blijft gelijk' : difference < 0 ? 'daalt' : 'stijgt';
   const otherOutcomes = ['blijft gelijk', 'daalt', 'stijgt'].filter(s => s !== outcome).map(s => `${measure.label} ${s}.`);
-  const round = [
-    options(m.concept[0], m.concept.slice(1), m.steps[0], m.steps[1], rotate(0)),
-    options(`De operator meldt ‘${m.fault[1]}’. ${measure.label} gaat van ${valueText(measure.value, measure.unit)} naar ${valueText(comparison.value, comparison.unit)}. Welke conclusie klopt?`,
-      [`${measure.label} ${outcome}.`, ...otherOutcomes], 'Vergelijk de meting vóór en na de storing.', m.fault[2], rotate(1)),
-    options('Welke vergelijking sluit de massabalans van een installatie?', [
-      'Massa in = massa uit + toename voorraad', 'Massa uit = massa in + toename voorraad', 'Massa in + massa uit = toename voorraad'
-    ], 'Denk aan wat binnenkomt, weggaat en overblijft.', 'Wat binnenkomt, verlaat de installatie of blijft als voorraad achter.', rotate(2))
-  ];
+  // De storingsvraag van vroeger: alleen nog als terugval als de operatorronde voor deze module geen goede vraag geeft.
+  const aflezen = options(`De operator meldt ‘${m.fault[1]}’. ${measure.label} gaat van ${valueText(measure.value, measure.unit)} naar ${valueText(comparison.value, comparison.unit)}. Welke conclusie klopt?`,
+    [`${measure.label} ${outcome}.`, ...otherOutcomes], 'Vergelijk de meting vóór en na de storing.', m.fault[2], rotate(1), { view: { params: p, fault: m.fault[0] } });
+  const diagnose = modelvraag(operatorronde(m, difficulty, rotate(0)), rotate(1)) ?? aflezen;
+  // Voorspelvragen met de instellingen van deze installatie; elke vraag hooguit één keer per ronde.
+  const voorspellingen = [];
+  for (let k = 0; voorspellingen.length < 3 && k < 12; k++) {
+    const v = voorspel(m, difficulty, modules.indexOf(m) + difficulty * 3 + k);
+    if (v && !voorspellingen.some(x => x.question === v.question)) voorspellingen.push(modelvraag(v, rotate(k + 2)));
+  }
+  const begrip = options(m.concept[0], m.concept.slice(1), m.steps[0], m.steps[1], rotate(0));
+  const proef = options('Welke uitspraak volgt uit de voorbeeldproef?', [
+    m.task[1], 'De massabalans verandert de invoermassa in warmte.', 'Dezelfde instelling geeft altijd dezelfde uitkomst, ook bij een andere voeding.'
+  ], m.task[0], m.task[2], rotate(5));
+  let round;
   if (!difficulty) {
-    round.push(
-      options('Welke werkwijze laat het effect van één instelling zien?', [
-        'Verander één instelling en vergelijk met de beginmeting.', 'Verander alle instellingen tegelijk.', 'Meet alleen wanneer alle waarden weer op nul staan.'
-      ], 'Houd de andere instellingen gelijk.', 'Verander je maar één instelling, dan weet je dat het verschil met de beginmeting door die instelling komt.', rotate(3)),
-      options(`Wat beschrijft deze meetwaarde: ‘${first.label}’ in ${M}?`, [
-        M === 'kg/h' ? 'De massa die per uur in deze stroom passeert.' : 'De totale massa die tijdens de proef is afgevoerd.',
-        'De temperatuur die in de installatie is ingesteld.', 'Het deel van de energie dat verloren gaat.'
-      ], 'Lees de eenheid bij de stroom af.', `De eerste productstroom bedraagt hier ${valueText(first.mass, M)}.`, rotate(4)),
-      options('Welke uitspraak volgt uit de voorbeeldproef?', [
-        m.task[1], 'De massabalans verandert de invoermassa in warmte.', 'Dezelfde instelling geeft altijd dezelfde uitkomst, ook bij een andere voeding.'
-      ], m.task[0], m.task[2], rotate(5))
-    );
+    // Vmbo: herkennen, voorspellen, diagnose, voorspellen, de voorbeeldproef en nog een voorspelling.
+    round = [begrip, voorspellingen[0], diagnose, voorspellingen[1], proef, voorspellingen[2]].map((q, i) => q ?? [aflezen, proef][i % 2]);
   } else {
-    round.push(
+    round = [
+      begrip, diagnose, voorspellingen[0] ?? proef,
       numeric(`Er gaat ${valueText(input, M)} de installatie in. De eerste productstroom ‘${first.label}’ is ${valueText(first.mass, M)}${normal.storage ? ` en ${valueText(normal.storage, M)} blijft binnen` : ''}. Hoeveel wordt via alle andere productstromen afgevoerd?`,
         remainder, M, 'Trek het bekende product en de eventuele voorraadtoename van de invoer af.', `De andere productstromen voeren samen ${valueText(remainder, M)} af.`),
       numeric(`${measure.label} is ${valueText(measure.value, measure.unit)} in normaal bedrijf en ${valueText(comparison.value, comparison.unit)} met storing. Hoe groot is het absolute verschil?`,
@@ -312,12 +313,14 @@ function makeQuestions(m, difficulty) {
       difficulty === 2 ? application(m, p, normal)
         : numeric(`Totaal ${valueText(power, energyBalance.unit)} gaat het systeem in. ${energyBalance.usefulLabel} is ${valueText(useful, energyBalance.unit)}. Hoe groot is de overige post?`,
           rounded(power) - rounded(useful), energyBalance.unit, 'Trek de genoemde post af van de energietoevoer.', `De overige post is ${valueText(power - useful, energyBalance.unit)}.`)
-    );
+    ];
   }
   return round;
 }
 
 function renderPractice() {
+  // Het beeld volgt de vraag (en na het antwoord de nieuwe situatie).
+  queueMicrotask(() => { if (mode === 'oefenen') refresh(); });
   const state = stateFor(module);
   const round = state.practice[level];
   if (!round || round.difficulty !== level) {
@@ -395,7 +398,8 @@ function renderPractice() {
       round.streak = 0;
       round.help = Math.max(0, round.help - 1);
       round.hinted = true;
-      round.feedback = `<strong>Probeer opnieuw.</strong> ${q.hint}`;
+      const gekozen = q.choices ? q.choices[Number(normalized)] : null;
+      round.feedback = `<strong>Probeer opnieuw.</strong> ${q.wrongs?.[gekozen] ?? q.hint}`;
       $('feedback').className = 'fb bad';
       $('feedback').innerHTML = round.feedback;
     }
@@ -570,9 +574,13 @@ function activeParameters() {
 
 function refresh(automatic = false, updateOptions = false) {
   const state = stateFor(module);
-  const p = mode === 'vrij' ? activeParameters() : parameters(module);
-  model = simulate(module.id, p, mode === 'vrij' ? state.fault : '',
-    mode === 'vrij' ? state.time : exampleTime(module, state.step));
+  // Oefenen: het beeld toont de situatie van de vraag; na het antwoord de situatie na de verandering.
+  const ronde = mode === 'oefenen' ? state.practice[level] : null;
+  const vraag = ronde?.questions?.[ronde.index];
+  const beeld = vraag ? (ronde.checked && vraag.na) || vraag.view : null;
+  const p = mode === 'vrij' ? activeParameters() : beeld?.params ?? parameters(module);
+  model = simulate(module.id, p, mode === 'vrij' ? state.fault : beeld?.fault ?? '',
+    mode === 'vrij' ? state.time : beeld ? (module.id === 'batchreactor' ? 24 + p.hold : 60) : exampleTime(module, state.step));
   const lead = mode === 'uitleg' ? module.steps[state.step] : module.intro;
   const detail = mode === 'vrij' && model.time ? ` ${model.time.phase}.` : '';
   const caption = lead + detail;
