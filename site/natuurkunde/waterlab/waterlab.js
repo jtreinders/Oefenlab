@@ -601,8 +601,8 @@ const GEN = {
   neerslag() {
     const n = pick(NEERSLAG), i = NEERSLAG.indexOf(n), soort = rnd(0, 2);
     const naamOpties = [n.n, ...schud(zonder(NEERSLAG.map(x => x.n), n.n)).slice(0, 3)];
-    if (soort === 0) return {tag: 'beschrijving → naam', ask: 'Welke soort neerslag is dit?', big: n.b, beeld: () => { zetBeeld('neerslag'); V.ns.licht = null; V.ns.namenVerborgen = false; tekenScene(); },
-      stappen: [kies('Welke soort neerslag is dit?', naamOpties, n.n, 'Is het vast of vloeibaar? Valt het uit de lucht of ontstaat het op de grond?', `Dit is ${n.n}. ${n.o}`)]};
+    if (soort === 0) return {tag: 'beschrijving → naam', ask: 'Welke soort neerslag is dit?', big: n.b, beeld: () => { zetBeeld('neerslag'); V.ns.licht = null; V.ns.namenVerborgen = true; tekenScene(); },
+      stappen: [kies('Welke soort neerslag is dit?', naamOpties, n.n, 'Is het vast of vloeibaar? Valt het uit de lucht of ontstaat het op de grond?', `Dit is ${n.n}. ${n.o}`)], na: () => { V.ns.licht = i; V.ns.namenVerborgen = false; tekenScene(); }};
     if (soort === 1) return {tag: 'plaatje → naam', ask: 'Welke soort neerslag zie je in het gele vak?', big: 'Kijk naar het beeld', beeld: () => { zetBeeld('neerslag'); V.ns.licht = i; V.ns.namenVerborgen = true; tekenScene(); },
       stappen: [kies('Welke soort neerslag zie je in het gele vak?', naamOpties, n.n, 'Kijk goed: druppels of ijs? In de lucht of op de grond?', `Dit is ${n.n}: ${n.b}.`)], na: () => { V.ns.namenVerborgen = false; tekenScene(); }};
     return {tag: 'fase', ask: 'Vast of vloeibaar?', big: n.n, beeld: () => { zetBeeld('neerslag'); V.ns.licht = i; V.ns.namenVerborgen = true; tekenScene(); },
@@ -761,6 +761,15 @@ function nieuweVraag() {
   document.body.classList.add('vraag-actief');
   q.beeld && q.beeld();
   render();
+  vraagInBeeld();
+}
+/* Telefoon: het plakkende beeld (150 px) mag de vraag niet bedekken. Schuif de vraag net onder het beeld. */
+function vraagInBeeld() {
+  if (!matchMedia('(max-width:880px)').matches) return;
+  const l = document.getElementById('left'), v = document.querySelector('.viewer-card');
+  if (!l || !v) return;
+  const d = l.getBoundingClientRect().top - v.getBoundingClientRect().height - 8;
+  if (d < 0) window.scrollBy(0, d);
 }
 function supportDots() { const i = SUPPORT.indexOf(R.support); return `<span class="sup" title="Hoeveel hulp je krijgt">${[0, 1, 2].map(k => `<i class="${k <= 2 - i ? 'on' : ''}"></i>`).join('')} ${SUP_LABEL[R.support]}</span>`; }
 function hintHTML(tekst) {
