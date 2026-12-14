@@ -7751,7 +7751,9 @@
     "onderdeel": "Platentektoniek, Sluizen, dijken en polders, Temperatuurregeling en Van atoom tot heelal",
     "url": null,
     "type": "verbeterd",
-    "prs": [],
+    "prs": [
+      1619
+    ],
     "status": "concept",
     "publicatiebewijs": null,
     "bewijsbestanden": [
