@@ -106,13 +106,13 @@ export const ISOLATOREN=['hout','piepschuim','lucht','wol','plastic','glaswol'];
 export const LEVELS=[
   {id:'begrip',titel:'Temperatuur en warmte',ex:'deeltjes bewegen sneller',desc:'Wat is het verschil tussen temperatuur en warmte?',min:'bb'},
   {id:'transport',titel:'Warmtetransport',ex:'geleiding · stroming · straling',desc:'Hoe gaat warmte van de ene plek naar de andere? En hoe isoleer je?',min:'bb'},
-  {id:'opwarmen',titel:'Opwarmen',ex:'soortelijke warmte',desc:'Welke stof wordt het snelst warm, en waarom?',min:'bb'},
-  {id:'warmte',titel:'Warmte berekenen',ex:'Q = m · c · (Te − Tb)',desc:'Hoeveel warmte is nodig om iets op te warmen?',min:'kb'},
-  {id:'terug',titel:'Terugrekenen',ex:'eindtemperatuur of massa',desc:'Bereken de eindtemperatuur of de massa.',min:'gt'},
-  {id:'mengen',titel:'Warmte uitwisselen',ex:'Q op = Q af',desc:'Een warm voorwerp geeft warmte aan een koud voorwerp.',min:'kb'},
+  {id:'opwarmen',titel:'Opwarmen',ex:'soortelijke warmte',desc:'Welke stof wordt het snelst warm, en waarom?',min:'bb',verdieping:true},
+  {id:'warmte',titel:'Warmte berekenen',ex:'Q = m · c · (Te − Tb)',desc:'Hoeveel warmte is nodig om iets op te warmen?',min:'kb',verdieping:true},
+  {id:'terug',titel:'Terugrekenen',ex:'eindtemperatuur of massa',desc:'Bereken de eindtemperatuur of de massa.',min:'gt',verdieping:true},
+  {id:'mengen',titel:'Warmte uitwisselen',ex:'Q op = Q af',desc:'Een warm voorwerp geeft warmte aan een koud voorwerp.',min:'kb',verdieping:true},
   {id:'smelten',titel:'Smelten en koken',ex:'temperatuur blijft gelijk',desc:'Wat gebeurt er met de temperatuur bij smelten en koken?',min:'bb'},
   {id:'wand',titel:'Warmtestroom en verbranden',ex:'P = λ · A · ΔT / d · E = r · V',desc:'Warmte die door een muur lekt en energie uit aardgas.',min:'hv'},
-  {id:'mix',titel:'Alles door elkaar',ex:'alles van dit lab',desc:'Vragen uit alle onderdelen van jouw niveau.',min:'bb'},
+  {id:'mix',titel:'Alles door elkaar',ex:'alle onderdelen',desc:'Vragen uit alle onderdelen van jouw niveau.',min:'bb'},
 ];
 export const levelsVoor=nv=>LEVELS.filter(l=>vanaf(nv,l.min)).map(l=>l.id==='warmte'&&HV(nv)?{...l,ex:'Q = c · m · ΔT'}:l);
 
@@ -132,7 +132,7 @@ const BEGRIP=[
   {v:'In welke eenheid meet je warmte (energie)?',g:'joule (J)',f:['graden Celsius (°C)','watt (W)'],h:'Warmte is energie. Energie meet je in joule.',b:{scene:'opwarmen',stof:'water'}},
   {v:'Hoe bewegen de deeltjes in een vaste stof?',g:'Ze trillen op hun plaats.',f:['Ze bewegen vrij door elkaar.','Ze staan helemaal stil.'],h:'In een vaste stof zitten de deeltjes vast in een rooster, maar ze trillen wel.',b:{scene:'smelten',fase:'vast'}},
 ];
-function genBegrip(r,nv){const b=kies(r,BEGRIP);return {tag:'begrip',prompt:b.v,groot:'',beeld:b.b,stappen:[keuze(r,b.v,b.g,b.f,{hint:b.h})],samen:b.g};}
+function genBegrip(r,nv){const b=kies(r,BEGRIP);return {tag:'begrip',prompt:b.v,groot:'',beeld:b.b,stappen:[keuze(r,'Kies het goede antwoord.',b.g,b.f,{hint:b.h})],samen:b.g};}
 
 /* 2. Warmtetransport en isoleren */
 function genTransport(r,nv){
@@ -241,7 +241,7 @@ function genSmelten(r,nv){
         getal('Bereken de energie in J.',Q,'J',{hint:`Q s = r s · m = 334 · 10³ · ${komma(m)} (Binas tabel 35C4, kolom overige)`})],samen:`Q = 334 000 · ${komma(m)} = ${komma(Q)} J`};
   }
   const f=kies(r,FASE);
-  return {tag:'faseovergang',prompt:f.v,groot:'',beeld:{scene:'smelten',fase:f.v.includes('kookt')?'koken':'smelten'},stappen:[keuze(r,f.v,f.g,f.f,{hint:f.h})],samen:f.g};
+  return {tag:'faseovergang',prompt:f.v,groot:'',beeld:{scene:'smelten',fase:f.v.includes('kookt')?'koken':'smelten',verberg:true},stappen:[keuze(r,f.v,f.g,f.f,{hint:f.h})],samen:f.g};
 }
 
 /* 8. Warmtestroom en verbranden (havo/vwo) */
