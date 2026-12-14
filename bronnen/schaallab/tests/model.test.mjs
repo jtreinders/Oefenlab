@@ -93,3 +93,6 @@ test('kosmologische grenzen en nabijheidsbenadering',()=>{
  assert.ok(historic.emissionDistance<historic.currentDistance/1000);
  assert.throws(()=>kosmologie(-1));
 });
+
+// Controleer ook de herkomst en integriteit van de lokale detailbeelden.
+import './detailbeelden.test.mjs';
