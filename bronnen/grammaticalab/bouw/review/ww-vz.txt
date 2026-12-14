@@ -8,7 +8,7 @@ zc-c461562e00 ww ok
 zc-98708e3c0d ww ok
 zc-f48952b592 ww ok
 zc-f9f3d987d6 ww ok
-zc-fd2b0e8ddc ww ok
+zc-fd2b0e8ddc ww x taal: onnatuurlijk (heel haar avontuur), audit 14-12-2026
 zc-5681701310 ww ok
 zc-e05a373926 ww ok
 zc-08eb6c3af2 ww ok
@@ -139,7 +139,7 @@ zc-6039a7044c vz ok
 zc-8cba13da1d vz ok
 zc-0448da213d vz ok
 zc-668b77c08e vz ok
-zc-dcb5f958f4 vz ok
+zc-dcb5f958f4 vz x taal: Belgisch (op de trein), audit 14-12-2026
 zc-baafadccdd vz ok
 zc-ce109b04e0 vz ok
 zc-0045606f6d vz ok
@@ -206,7 +206,7 @@ zc-c59b23fea5 vz ok
 zc-0eb507f28d vz ok
 zc-f205115dcd vz ok
 zc-a9046be9f1 vz ok
-zc-21ae373552 vz ok
+zc-21ae373552 vz x taal: anglicisme (voor een lange tijd), audit 14-12-2026
 zc-713542316e vz ok
 zc-051a95ea77 vz ok
 zc-78f4cba4ce vz ok
