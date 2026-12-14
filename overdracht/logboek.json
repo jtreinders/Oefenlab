@@ -1396,26 +1396,6 @@
     ]
   },
   {
-    "id": "schaal-universum-zoombediening",
-    "publicatiedatum": null,
-    "titel": "Zoom met het toetsenbord of twee vingers",
-    "omschrijving": "Gebruik plus om in te zoomen en min om uit te zoomen. In het 3D-beeld kun je knijpen en daarna met een aparte tik een hemellichaam kiezen.",
-    "vak": "natuurkunde",
-    "lab": "natuurkunde/schaal-universum/index.html",
-    "onderdeel": null,
-    "url": null,
-    "type": "opgelost",
-    "prs": [
-      1345
-    ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "natuurkunde/schaal-universum/index.html",
-      "natuurkunde/schaal-universum/aanwijzer.mjs"
-    ]
-  },
-  {
     "id": "hist-natuurkunde-heelallab",
     "publicatiedatum": "2026-11-10",
     "titel": "Nieuw: Zon, maan en sterren",
@@ -6390,7 +6370,7 @@
   },
   {
     "id": "schaallab-schaalreizen",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-13",
     "titel": "Schaallab: van plancklengte tot heelal",
     "omschrijving": "Zoek, zoom en vergelijk 336 afmetingen en afstanden. Bekijk hoe elke maat is bepaald en oefen met machten van tien.",
     "vak": "natuurkunde",
@@ -6401,34 +6381,27 @@
     "prs": [
       1314
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "natuurkunde/schaallab/index.html",
-      "natuurkunde/schaallab/catalogus.json",
-      "natuurkunde/schaallab/schaallab.mjs"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "SFTP-run 49165005411 (dd41d25f96d032b390f94960bdb0473d9aa9d1d1). Live bestandsinhoud op beide hostnamen geverifieerd met commit eb8cc98fca87e2a988423abd00cb0b85c06571e3.",
+    "bewijsbestanden": []
   },
   {
     "id": "schaal-universum-beweging-tijd",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-13",
     "titel": "Onderzoek beweging en tijd in het heelal",
-    "omschrijving": "Vergelijk mogelijke banen voor Andromeda en de Melkweg, bekijk getijdenstaarten en onderzoek hoeveel jaar het licht van verre sterrenstelsels onderweg is.",
+    "omschrijving": "Vergelijk sterrenstelsels en onderzoek roodverschuiving, terugkijktijd en de kosmische tijdlijn. Zoom met het toetsenbord of twee vingers.",
     "vak": "natuurkunde",
     "lab": "natuurkunde/schaal-universum/index.html",
     "onderdeel": null,
     "url": "natuurkunde/schaal-universum/index.html#kosmische-proeven",
     "type": "verbeterd",
     "prs": [
+      1345,
       1314
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "natuurkunde/schaal-universum/index.html",
-      "natuurkunde/schaal-universum/banen.mjs",
-      "natuurkunde/schaal-universum/kosmologie.mjs"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "SFTP-run 49167254468 (61f4a90df03d28e9f3ada00aee07701d60798d23). Live bestandsinhoud op beide hostnamen geverifieerd met commit eb8cc98fca87e2a988423abd00cb0b85c06571e3.",
+    "bewijsbestanden": []
   },
   {
     "id": "kwaliteitsronde-k0-simulaties-starten",
@@ -6587,7 +6560,7 @@
   },
   {
     "id": "bevolking-cbs-werkstand",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-13",
     "titel": "Vergelijk Nederlandse bevolkingspiramides",
     "omschrijving": "Kies een peildatum en vergelijk de leeftijdsopbouw van Nederland. Bekijk ook hoeveel mensen in het voorafgaande jaar geboren werden, overleden, immigreerden en emigreerden.",
     "vak": "aardrijkskunde",
@@ -6598,17 +6571,13 @@
     "prs": [
       1361
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "aardrijkskunde/bevolkingslab/index.html",
-      "aardrijkskunde/bevolkingslab/gemeten.html",
-      "aardrijkskunde/bevolkingslab/cbs.json"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "SFTP-run 49165005411 (dd41d25f96d032b390f94960bdb0473d9aa9d1d1). Live bestandsinhoud op beide hostnamen geverifieerd met commit eb8cc98fca87e2a988423abd00cb0b85c06571e3.",
+    "bewijsbestanden": []
   },
   {
     "id": "weerlab-procesfocus-klimaatdiagrammen",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-13",
     "titel": "Volg waterstromen en vergelijk klimaten",
     "omschrijving": "Licht één proces in de waterkringloop uit. Vergelijk in de klimaatatlas temperatuur en neerslag door het jaar voor twee regio’s.",
     "vak": "aardrijkskunde",
@@ -6619,18 +6588,13 @@
     "prs": [
       1361
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "aardrijkskunde/weerlab/index.html",
-      "aardrijkskunde/weerlab/waterkringloop.js",
-      "aardrijkskunde/weerlab/wereld.html",
-      "aardrijkskunde/weerlab/klimaatdiagram.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "SFTP-run 49165005411 (dd41d25f96d032b390f94960bdb0473d9aa9d1d1). Live bestandsinhoud op beide hostnamen geverifieerd met commit eb8cc98fca87e2a988423abd00cb0b85c06571e3.",
+    "bewijsbestanden": []
   },
   {
     "id": "aardrijkskunde-onderzoeken",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-13",
     "titel": "Negen aardrijkskundeproeven",
     "omschrijving": "Verander de omstandigheden en zie wat er gebeurt met een stadsrand, rivier, gletsjer of handelsketen. Bij elke proef kun je vrij proberen, uitleg volgen en oefenen.",
     "vak": "aardrijkskunde",
@@ -6641,13 +6605,9 @@
     "prs": [
       1361
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "aardrijkskunde/verdieping/index.html",
-      "aardrijkskunde/verdieping/model.js",
-      "aardrijkskunde/verdieping/inhoud.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "SFTP-run 49167254468 (61f4a90df03d28e9f3ada00aee07701d60798d23). Live bestandsinhoud op beide hostnamen geverifieerd met commit eb8cc98fca87e2a988423abd00cb0b85c06571e3.",
+    "bewijsbestanden": []
   },
   {
     "id": "tactiek-opstellingen-uitgelegd",
@@ -6713,7 +6673,7 @@
   },
   {
     "id": "nt2-lab",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-13",
     "titel": "Oefen Nederlands met Arabische taalsteun",
     "omschrijving": "Luister naar letters en woorden, bouw zinnen en oefen Nederlands voor school en daarbuiten.",
     "vak": "nederlands",
@@ -6726,19 +6686,13 @@
       1457,
       1469
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "nederlands/taallabs/nt2/index.html",
-      "nederlands/taallabs/nt2/lessen.js",
-      "nederlands/taallabs/nt2/arabisch.js",
-      "nederlands/taallabs/nt2/app.js",
-      "nederlands/taallabs/taal.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "SFTP-run 49167254468 (61f4a90df03d28e9f3ada00aee07701d60798d23). Live bestandsinhoud op beide hostnamen geverifieerd met commit eb8cc98fca87e2a988423abd00cb0b85c06571e3.",
+    "bewijsbestanden": []
   },
   {
     "id": "gesprekslab",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-13",
     "titel": "Oefen gesprekken in vier talen",
     "omschrijving": "Reageer in een winkel, klas of sollicitatiegesprek. Kies een reactie of vergelijk je eigen antwoord met een voorbeeld.",
     "vak": "nederlands",
@@ -6751,18 +6705,13 @@
       1457,
       1469
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "nederlands/taallabs/gesprek/index.html",
-      "nederlands/taallabs/gesprek/situaties.js",
-      "nederlands/taallabs/gesprek/app.js",
-      "nederlands/taallabs/taal.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "SFTP-run 49167254468 (61f4a90df03d28e9f3ada00aee07701d60798d23). Live bestandsinhoud op beide hostnamen geverifieerd met commit eb8cc98fca87e2a988423abd00cb0b85c06571e3.",
+    "bewijsbestanden": []
   },
   {
     "id": "uitspraaklab",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-13",
     "titel": "Luister, zeg na en bekijk de mondstand",
     "omschrijving": "Vergelijk klanken, klemtoon en ritme en luister desgewenst naar je opname in dezelfde pagina.",
     "vak": "nederlands",
@@ -6775,20 +6724,13 @@
       1457,
       1469
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "nederlands/taallabs/uitspraak/index.html",
-      "nederlands/taallabs/uitspraak/voorbeelden.js",
-      "nederlands/taallabs/uitspraak/mond.js",
-      "nederlands/taallabs/uitspraak/app.js",
-      "nederlands/taallabs/uitspraak/signaal.js",
-      "nederlands/taallabs/taal.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "SFTP-run 49167254468 (61f4a90df03d28e9f3ada00aee07701d60798d23). Live bestandsinhoud op beide hostnamen geverifieerd met commit eb8cc98fca87e2a988423abd00cb0b85c06571e3.",
+    "bewijsbestanden": []
   },
   {
     "id": "grammatica-mix-context",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-13",
     "titel": "Meng grammatica en oefen met korte berichten",
     "omschrijving": "Wissel zinsdelen, woordsoorten en werkwoordsvormen af. Oefen ook met een afspraak, uitnodiging of schoolbericht.",
     "vak": "nederlands",
@@ -6801,18 +6743,9 @@
       1457,
       1469
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "nederlands/grammaticalab/index.html",
-      "nederlands/grammaticalab/app.js",
-      "nederlands/taallabs/grammatica/context.js",
-      "engels/grammatica/index.html",
-      "duits/grammatica/index.html",
-      "frans/grammatica/index.html",
-      "gedeeld/taallab.js",
-      "nederlands/taallabs/grammatica/mengen.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "SFTP-run 49167254468 (61f4a90df03d28e9f3ada00aee07701d60798d23). Live bestandsinhoud op beide hostnamen geverifieerd met commit eb8cc98fca87e2a988423abd00cb0b85c06571e3.",
+    "bewijsbestanden": []
   },
   {
     "id": "grenzen-fijnere-kaart-en-zoom",
@@ -7011,5 +6944,23 @@
       "geschiedenis/industriele-revolutie/index.html",
       "geschiedenis/handelslab/index.html"
     ]
+  },
+  {
+    "id": "industriele-meettechniek-nieuw",
+    "publicatiedatum": "2026-12-13",
+    "titel": "Bekijk hoe sensoren meten",
+    "omschrijving": "Sluit sensoren aan op een virtuele installatie. Vergelijk metingen, bedien een oscilloscoop en volg een regelkring in het P&ID.",
+    "vak": "techniek",
+    "lab": "techniek/industriele-meettechniek/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1342,
+      1452
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "SFTP-run 49165005411 (dd41d25f96d032b390f94960bdb0473d9aa9d1d1). Live bestandsinhoud op beide hostnamen geverifieerd met commit eb8cc98fca87e2a988423abd00cb0b85c06571e3.",
+    "bewijsbestanden": []
   }
 ]
