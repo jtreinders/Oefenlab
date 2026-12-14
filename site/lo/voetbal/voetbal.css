@@ -1,0 +1,12 @@
+/* Aanvullingen voor Voetbal, bovenop lo/sportlab.css. */
+.vb-noot{margin:0 0 6px;text-align:left;font-size:.92rem}
+.vb-lijst{margin:4px 0 0;padding-left:1.2em;text-align:left;font-size:.92rem}
+.vb-lijst li{margin:2px 0}
+.vb-lijst .fout{color:var(--bad)}
+.vb-uitkomst{margin:0;font-weight:700}
+.wstep ul{margin:0;padding-left:1.2em}
+.wstep li{margin:3px 0}
+.vb-keuzes .btn{flex:1 1 auto}
+.vb-keuzes .btn[aria-pressed=true]{background:var(--wash);border-color:var(--vak);color:var(--ink);box-shadow:inset 0 0 0 1px var(--vak)}
+.sport-layout #oefen .step h2{font-size:clamp(1.15rem,1rem + 1vw,1.5rem);line-height:1.3}
+.vb-verder{border-left:5px solid var(--vak)}
