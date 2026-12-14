@@ -37,6 +37,9 @@ WEG = re.compile(r"\b(sami|layla|yanni|skura|mennad|baya|rima|ziri|nuja|israël|
                  r"seks\w*|sexy|naakt|kus\w*|zoenen|verliefd|vriendin|vriendje|liefde|neer|trekker|schiet\w*|geschoten|steken|stak|mes|messen|gif|giftig|eng|bang|angst\w*|huil\w*|zielig|arm|armoede|honger|gestoord|verover\w*|pensioen|mouw|eruit\w*|trouwen|getrouwd|scheiden|zwanger|"
                  r"algerij\w*|kabyl\w*|regering|president|minister|partij|politiek\w*|verkiezing\w*|dictator|kapitalisme|communis\w*|"
                  r"vernedering|racis\w*|slaaf|slaven|homo\w*|dik|dikke|lelijk\w*|stom\w*|dom|idioot|gek)\b", re.I)
+# Klaarkomen in seksuele betekenis (besluit JT 14-12-2026). Ook de gescheiden vorm (ik kom klaar, klaar te komen).
+# Ruim: ook een onschuldige zin als "Wanneer zal je huis klaarkomen?" valt weg.
+KLAARKOMEN = re.compile(r"\bklaar(ge)?(kom|kwam)\w*|\bklaar te komen\b|\b(kom|komt|komen|kwam|kwamen)\b(?:(?!\b(?:is|ben|bent|zijn|was|waren|wordt|werd)\b).)*\bklaar[.!?]$", re.I)
 
 
 def lees_goedgekeurd():
@@ -82,7 +85,7 @@ def beoordeel(r):
     lower = [t['tekst'].lower() for t in toks]
     pos = [t['woordsoort'] for t in toks]
     ok = set(r['geschikt_voor']) & set(TOPICS)
-    if WEG.search(z):
+    if WEG.search(z) or KLAARKOMEN.search(z):
         return None, set(), ['inhoud']
     if any(c in z for c in ',;:"()') or "'" in z:
         return None, set(), ['leesteken']
