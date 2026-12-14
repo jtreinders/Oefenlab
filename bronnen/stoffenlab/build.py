@@ -28,7 +28,7 @@ ATOOMVOORBEELDEN='''<section class="wrap" aria-labelledby="atoomvoorbeelden-tite
 </section>
 <script type="module" src="../afbeeldingen/atoomvoorbeelden.js"></script>
 '''
-LEREN_STYLE='<style>/* knop naar Zo leer je dit */.leren-link{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:2px solid var(--line,#c9d4e5);border-radius:999px;background:var(--card,#fff);color:var(--ink,#16233b);font-weight:700;text-decoration:none;white-space:nowrap}.leren-link:hover{border-color:currentColor}</style>\n'
+LEREN_STYLE='<style>/* knop naar Zo leer je dit */.tabs-leren{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-width:0}header.top{column-gap:12px}.leren-link{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:2px solid var(--line,#c9d4e5);border-radius:999px;background:var(--card,#fff);color:var(--ink,#16233b);font-weight:700;text-decoration:none;white-space:nowrap}.leren-link:hover{border-color:currentColor}</style>\n'
 jsfiles=['viz.js','zoom.js','apps.js','items1.js','items2.js','items3.js','core.js','verken.js','uitleg.js','stap.js','walks.js','items4.js','onderdeel.js','rekenen.js','concentratie.js','deeltjes.js','deel3d.js','isotopen.js','onderbouw.js']
 # De losse HTML-uitvoer blijft offline bruikbaar; neem dezelfde SVG-bron op
 # in het klassieke script, zonder een tweede onderhoudsversie.
@@ -58,7 +58,9 @@ for aid,(vak,t,sub,desc,nxt) in APPS.items():
   if aid in AFB_CSS:   # afbeeldingenbibliotheek (site/afbeeldingen/)
     h=h.replace('</head>','<link rel="stylesheet" href="../afbeeldingen/bibliotheek.css">\n</head>',1)
   if aid in LEREN:   # knop naar Zo leer je dit (site/leren/); het lab moet in site/leren/labs.js staan
-    h=h.replace('    </nav>\n  </header>',f'    </nav>\n    <a class="leren-link" href="../leren/index.html?lab={aid}">Zo leer je dit</a>\n  </header>')
+    # Tabbladen en knop staan samen in één groep, zodat de knop niet in zijn eentje naar een tweede regel springt (#542).
+    h=h.replace('    <nav class="tabs" role="tablist">','    <div class="tabs-leren">\n    <nav class="tabs" role="tablist">',1)
+    h=h.replace('    </nav>\n  </header>',f'    </nav>\n    <a class="leren-link" href="../leren/index.html?lab={aid}">Zo leer je dit</a>\n    </div>\n  </header>')
     h=h.replace('</head>',LEREN_STYLE+'</head>',1)
   if aid=='scheidingslab':
     link='<a class="leren-link" href="../toetslab/toetslab.html?toets=scheidingslab">Oefentoets Scheidingsmethoden</a>'
