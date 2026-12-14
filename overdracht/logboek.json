@@ -7693,5 +7693,30 @@
       "nederlands/taallabs/uitspraak/index.html",
       "img/uitspraak.jpg"
     ]
+  },
+  {
+    "id": "ho-r3-herstel-20261214",
+    "publicatiedatum": null,
+    "titel": "Hoger onderwijs: eerlijker nakijken en minder herhaling",
+    "omschrijving": "Bij Additie aan alkenen telt \"H en OH\" bij hydroborering nu als goed. In vijf labs komt dezelfde vraag niet meer direct terug. Bij Orbitalen en Digitale techniek zie je na drie fouten het goede antwoord. Spectroscopie noemt de C–O-band van een ether, en bij Structuur uit spectra verklapt de formule het antwoord niet meer. Stereochemie heeft een pauzeknop en een groter 3D-beeld op de telefoon.",
+    "vak": "hoger-onderwijs",
+    "lab": null,
+    "onderdeel": "Labs voor hoger onderwijs",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "hoger-onderwijs/additie/kern.js",
+      "hoger-onderwijs/spectroscopie/kern.js",
+      "hoger-onderwijs/spectroscopie/oefen.js",
+      "hoger-onderwijs/orbitallab/index.html",
+      "techniek/logische-schakelingen/index.html",
+      "hoger-onderwijs/stereolab/index.html",
+      "hoger-onderwijs/aromatische-substitutie/kern.js",
+      "hoger-onderwijs/conformaties/index.html",
+      "hoger-onderwijs/reactiemechanismen/oefen.js"
+    ]
   }
 ]
