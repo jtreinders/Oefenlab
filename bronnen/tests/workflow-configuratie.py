@@ -107,24 +107,42 @@ class Configuratie(unittest.TestCase):
             helper.write_bytes((ROOT / '.github/scripts/selecteer_publicatiecontroles.py').read_bytes())
             binmap = root / 'bin'
             binmap.mkdir()
-            (binmap / 'gh').write_text('#!/bin/bash\n[ "$METADATA" = error ] && exit 1\nif [[ "$*" == *"/jobs"* ]]; then echo "$METADATA"; else echo 123; fi\n')
-            (binmap / 'git').write_text('#!/bin/bash\nif [ "$1" = diff ]; then echo site/wiskunde/rekenhuis/app.js; fi\n')
+            # De meest recente groene run kan het verkeerde nacht-schema zijn (overgeslagen).
+            # De tweede heeft een eerdere echte upload, ondanks mislukte tussenliggende pushes.
+            (binmap / 'gh').write_text('#!/bin/bash\n[ "$METADATA" = error ] && exit 1\nif [[ "$*" == *"/101/jobs"* ]]; then echo false; elif [[ "$*" == *"/102/jobs"* ]]; then echo "$METADATA"; else printf "101\\t%s\\n102\\t%s\\n" "' + 'a' * 40 + '" "' + 'b' * 40 + '"; fi\n')
+            (binmap / 'git').write_text('#!/bin/bash\nif [ "$1" = fetch ] && [ "$FETCH" = error ]; then exit 1; fi\nif [ "$1" = diff ]; then echo site/wiskunde/rekenhuis/app.js; fi\n')
             for tool in binmap.iterdir():
                 tool.chmod(0o755)
-            for metadata in ('true', 'false', 'error'):
+            for metadata, fetch, event, attempt in (('true', 'ok', 'push', '1'), ('false','ok','push','1'),
+                      ('error','ok','push','1'), ('true','error','push','1'), ('true','ok','schedule','1'),
+                      ('true','ok','workflow_dispatch','1'), ('true','ok','push','2')):
                 output = root / 'outputs'
                 output.write_text('')
-                env = dict(os.environ, GITHUB_EVENT_NAME='push', VORIGE='b' * 40,
+                env = dict(os.environ, GITHUB_EVENT_NAME=event, GITHUB_RUN_ATTEMPT=attempt,
                            GITHUB_REPOSITORY='jtreinders/Oefenlab', GITHUB_OUTPUT=str(output),
+                           GITHUB_STEP_SUMMARY=str(root / 'summary'), FETCH=fetch,
                            METADATA=metadata, PATH=str(binmap) + os.pathsep + os.environ['PATH'])
                 result = subprocess.run(['bash', '-e', '-o', 'pipefail', '-c', script],
                                         cwd=root, env=env, capture_output=True, text=True)
                 self.assertEqual(result.returncode, 0, result.stderr)
                 flags = dict(line.split('=') for line in output.read_text().splitlines())
-                if metadata == 'true':
-                    self.assertEqual({k for k, v in flags.items() if v == 'true'}, {'rekenhuis'})
+                if (metadata, fetch, event, attempt) == ('true','ok','push','1'):
+                    self.assertEqual(flags.pop('browserbasis'), 'b' * 40)
+                    self.assertEqual({k for k, v in flags.items() if v == 'true'}, {'basisbrowser','rekenhuis'})
                 else:
+                    self.assertNotIn('browserbasis', flags)
                     self.assertTrue(all(v == 'true' for v in flags.values()))
+
+    def test_browserbasis_is_een_workflow_input_en_nacht_blijft_volledig(self):
+        w = WORKFLOWS['publiceer-automatisch.yml']
+        self.assertIn('basisregressies', w['jobs']['basiscontrole']['with'])
+        self.assertEqual(w['jobs']['basiscontrole']['with']['browserbasis'], '${{ needs.wijzigingen.outputs.browserbasis }}')
+        basis = WORKFLOWS['controle-en-zip.yml']
+        self.assertEqual(basis['on']['workflow_call']['inputs']['browserbasis']['default'], '')
+        stap = next(s for s in basis['jobs']['browser']['steps'] if 'BROWSER_BASIS' in s.get('env', {}))
+        self.assertIn('git diff --no-renames --name-only', stap['run'])
+        self.assertIn('python3 tools/browsertest.py --gewijzigd', stap['run'])
+        self.assertIn('else\n  python3 tools/browsertest.py', stap['run'])
 
     def test_pr_detectie_met_meerdere_commits_en_vooruitgelopen_doelbranch(self):
         stappen = WORKFLOWS['controle-en-zip.yml']['jobs']['controle']['steps']
@@ -265,11 +283,12 @@ class Configuratie(unittest.TestCase):
 
     def test_selectie_rekenlab_koppeling_en_nask_zonder_algemene_browser(self):
         r = selectie.selecteer(['site/wiskunde/rekenlab/app.js'])
-        self.assertEqual({k for k, v in r.items() if v}, {'rekenlab', 'rekenhuis'})
+        self.assertEqual({k for k, v in r.items() if v}, {'basisbrowser', 'rekenlab', 'rekenhuis'})
         n = selectie.selecteer(['bronnen/nask-startlab/build.py'])
         self.assertEqual({k for k, v in n.items() if v}, {'nask', 'leerinhoud'})
         n = selectie.selecteer(['site/natuurkunde/nask-startlab/index.html'])
-        self.assertFalse(n['basisbrowser'])
+        self.assertTrue(n['basisbrowser'])
+        self.assertFalse(n['basisregressies'])
 
     def test_selectie_gedeeld_en_herstel_en_meerdere_commits(self):
         for pad in ('site/gedeeld/lab.css', 'site/terug.js', '.github/workflows/publiceer-automatisch.yml'):
@@ -279,6 +298,7 @@ class Configuratie(unittest.TestCase):
         self.assertTrue(r['rekenhuis'] and r['leerinhoud'])
         self.assertFalse(r['rekenlab'] or r['nask'])
         self.assertTrue(selectie.selecteer(['site/wiskunde/geodriehoek.html'])['basisbrowser'])
+        self.assertTrue(selectie.selecteer(['site/wiskunde/geodriehoek.html'])['basisregressies'])
 
 
 if __name__ == '__main__':

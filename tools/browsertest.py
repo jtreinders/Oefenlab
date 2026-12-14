@@ -10,7 +10,9 @@
 Installeren (eenmalig):  pip install playwright && playwright install chromium
 Gebruik:                 python3 tools/browsertest.py
 """
-import asyncio, os, re, sys, threading, functools, http.server, socketserver
+import argparse, asyncio, os, re, sys, threading, functools, http.server, socketserver
+from pathlib import Path
+from browserselectie import selecteer
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'site'))
 PORT = 8765
@@ -87,6 +89,21 @@ async def afbeeldingsfouten(pg):
 
 
 async def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--gewijzigd', type=Path, help='Git-diff met repositorypaden, één per regel; zonder bestand volledige test')
+    parser.add_argument('--toon-selectie', action='store_true', help='Print de routes zonder browser te starten')
+    args = parser.parse_args()
+    alle = paginas()
+    try:
+        paden = args.gewijzigd.read_text(encoding='utf-8').splitlines() if args.gewijzigd else None
+    except (OSError, UnicodeError):
+        paden = None
+    routes, reden = selecteer(Path(ROOT), alle, paden)
+    print(f'Browserselectie: {reden}', flush=True)
+    print(f'{len(routes)} van {len(alle)} routes; homepage-no-JS blijft actief', flush=True)
+    if args.toon_selectie:
+        print('\n'.join(routes))
+        return
     from playwright.async_api import async_playwright
     server()
     fouten, waarschuwingen = [], []
@@ -96,7 +113,7 @@ async def main():
         await nojs.goto(BASE)
         fouten.extend(f'index.html zonder JavaScript: {f}' for f in await asyncio.wait_for(afbeeldingsfouten(nojs), 30))
         await nojs.close()
-        for rel in paginas():
+        for rel in routes:
             for breedte in (1280, 390):
                 pg = await browser.new_page(viewport={'width': breedte, 'height': 800}, locale='nl-NL')
                 js, extern, mist = [], [], []
@@ -137,7 +154,7 @@ async def main():
     for f in sorted(set(fouten)): print('FOUT    ' + f)
     if fouten:
         print(f'\n{len(set(fouten))} fout(en).'); sys.exit(1)
-    print(f'{len(paginas())} pagina\'s in orde' + (f', {len(waarschuwingen)} punt(en) om op te letten.' if waarschuwingen else '.'))
+    print(f'{len(routes)} pagina\'s in orde' + (f', {len(waarschuwingen)} punt(en) om op te letten.' if waarschuwingen else '.'))
 
 if __name__ == '__main__':
     asyncio.run(main())
