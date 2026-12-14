@@ -1,0 +1,13 @@
+/* Klankmaker: schuifjes, klinkerknoppen en het klinkerschema. Kleuren en maten komen uit oefenlab.css en lab.css. */
+.km-schuif{display:grid;gap:4px;margin:0 0 14px}
+.km-schuif label{font-weight:700}
+.km-schuif input[type=range]{width:100%;min-height:44px;accent-color:var(--vak)}
+.km-uiteinden{display:flex;justify-content:space-between;font-size:.9rem;color:var(--muted)}
+.km-klinkers{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.km-klinkers .chipbtn{min-width:64px}
+.km-neus{display:flex;align-items:center;gap:10px;min-height:44px;margin:0 0 10px}
+.km-neus input{width:22px;height:22px;accent-color:var(--vak)}
+.km-lijkt{font-weight:700;margin:6px 0 0}
+.km-beelden{display:grid;gap:10px}
+.km-beelden canvas{width:100%;height:auto;display:block}
+.km-schema{width:100%;height:auto;display:block}

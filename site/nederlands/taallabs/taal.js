@@ -93,7 +93,8 @@ export function lab(weergave) {
   const tabs = [...document.querySelectorAll('nav.tabs button')];
   let tab = new URLSearchParams(location.search).get('tab');
   if (!tabs.some(b => b.dataset.tab === tab)) tab = 'vrij';
-  const audio = voorlezer('audio');
+  // Een lab zonder opgenomen voorbeelden (zoals de Klankmaker) zet geenAudio: dan geen voorlezer en geen stemkeuze.
+  const audio = weergave.geenAudio ? { speel() {}, stop() {} } : voorlezer('audio');
   let afspelen = false, timer;
   function stopUitleg() {
     window.OefenlabAnimatie?.clear(timer);
@@ -126,7 +127,7 @@ export function lab(weergave) {
     const inhoud = weergave.teken(context);
     // De stemkeuze hoort bij de taal die het lab nu laat horen (NT2: Nederlands).
     const stemtaal = STEMMEN[inhoud.stemtaal] ? inhoud.stemtaal : 'nl';
-    inhoud.instellingen = (inhoud.instellingen || '') + kieslijst(`stem-${stemtaal}`, STEM_LABEL[stemtaal], STEMMEN[stemtaal], gekozenStem[stemtaal]);
+    if (!weergave.geenAudio) inhoud.instellingen = (inhoud.instellingen || '') + kieslijst(`stem-${stemtaal}`, STEM_LABEL[stemtaal], STEMMEN[stemtaal], gekozenStem[stemtaal]);
     const instellingen = $('#instellingen');
     // Alleen vervangen als de opties wijzigen. Zo blijft de native select onder focus.
     if (instellingen.dataset.inhoud !== inhoud.instellingen) {
