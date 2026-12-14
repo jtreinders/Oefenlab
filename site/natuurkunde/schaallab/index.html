@@ -26,7 +26,7 @@
       <section id="vrij" class="card" role="tabpanel" aria-labelledby="tab-vrij">
         <div class="kop"><h2>Vind een object</h2>
           <details class="info"><summary aria-label="Hulp bij zoomen en zoeken">?</summary>
-          <div>Zoom met het wiel, twee vingers, de schuif of de knoppen. Veeg horizontaal door de schaal. Zoek of filter om naar een object te springen.</div></details>
+          <div>Zoom met het wiel, twee vingers, de schuif of de knoppen. Veeg horizontaal door de schaal. Zoek of filter om naar een object te springen. Kies een object om de foto of het model bij de maat te bekijken.</div></details>
         </div>
         <label for="zoek">Zoek op naam of maat</label>
         <input id="zoek" type="search" placeholder="Bijv. rode bloedcel, Mars of diameter">
@@ -35,6 +35,7 @@
           <label>Soort maat<select id="meetstatus"><option value="">Alle maten</option></select></label>
         </div>
         <label class="vink"><input type="checkbox" id="alleen-favorieten"> Alleen favorieten</label>
+        <label class="vink"><input type="checkbox" id="alleen-beelden"> Alleen objecten met beeld</label>
         <label for="chooser">Spring naar een resultaat</label>
         <select id="chooser"><option value="">Kies een object…</option></select>
         <p id="gevonden" class="small" role="status"></p>
@@ -85,8 +86,10 @@
       <details class="card docent uitklap">
         <summary>Voor de docent</summary>
         <p>Op het beeld komt de lengte van elk object overeen met de schaalbalk, gemeten langs de aangegeven as. De plaatsen van de labels zijn gekozen voor leesbaarheid. Bij foto’s en illustraties van onregelmatige of afgeplatte objecten blijft de getoonde maat een referentiemaat.</p>
-        <p>De catalogus bevat metingen (ook uit waarnemingen afgeleid), schattingen, nominale maten en theoretische lengteschalen. Bij elk item staan de meetdefinitie, bron en waar beschikbaar de onzekerheid. Voor objecten zonder beeld gebruiken we een maatstreep. De beeldcredits staan bij de gekozen items.</p>
+        <p>De catalogus bevat metingen (ook uit waarnemingen afgeleid), schattingen, nominale maten en theoretische lengteschalen. Bij elk item staan de meetdefinitie, bron en waar beschikbaar de onzekerheid. Voor objecten zonder schaalbeeld gebruiken we een maatstreep. De aanvullende foto’s en modellen staan bij de objectinformatie en zijn niet op schaal. Ook bij beperkte resolutie gebruiken we de oorspronkelijke maat, niet de afmeting van de foto. De beeldcredits en licenties staan bij de gekozen items.</p>
         <p>Onderzoeksvraag: kies twee maten met een verschillend meetbegrip en voorspel hun verhouding. Verklaar vervolgens welke conclusie je wel kunt trekken uit deze vergelijking.</p>
+        <p><a id="planetoiden-atlas" href="assets/extra/eso-42-planetoiden.jpg" target="_blank" rel="noopener">Bekijk de ESO-atlas met 42 planetoïden (grote afbeelding)</a>. De vormen komen uit waarnemingen met de VLT.</p>
+        <p id="planetoiden-bron" class="small"></p>
         <p><a href="https://www.bipm.org/en/publications/si-brochure">BIPM · SI-eenheden en voorvoegsels</a></p>
       </details>
     </div>

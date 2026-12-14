@@ -7444,6 +7444,31 @@
     ]
   },
   {
+    "id": "schaallab-detailbeelden",
+    "publicatiedatum": null,
+    "titel": "Bekijk de wereld van atoom tot heelal",
+    "omschrijving": "Bekijk bij de maten echte foto’s, ruimtewaarnemingen en wetenschappelijke modellen met bron en licentie. Filter op objecten met beeld; de oorspronkelijke schaal blijft ongewijzigd.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/schaallab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1556
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/schaallab/index.html",
+      "natuurkunde/schaallab/schaallab.js",
+      "natuurkunde/schaallab/detailbeelden.js",
+      "natuurkunde/schaallab/assets/detail/dna.webp",
+      "natuurkunde/schaallab/assets/alternatieven/aarde.webp",
+      "natuurkunde/schaallab/assets/schaarse-waarnemingen/sirius-b.webp",
+      "natuurkunde/schaallab/assets/extra/eso-42-planetoiden.jpg"
+    ]
+  },
+  {
     "id": "krachten-tekenen-resterende-realistische-beelden",
     "publicatiedatum": null,
     "titel": "Krachten tekenen met vernieuwde beelden",
