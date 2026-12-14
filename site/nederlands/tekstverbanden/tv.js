@@ -78,7 +78,7 @@ function tekenTekst(r, v = {}) {
 function vraagVerband(r) {
   const opties = schud([r.verband, PAAR[r.verband], ...schud(NAMEN.filter(n => n !== r.verband && n !== PAAR[r.verband])).slice(0, 2)]);
   return { ask: 'Verband', vraag: 'Welk <b>tekstverband</b> laat het gemarkeerde signaalwoord zien?', opties, goed: r.verband,
-    hint: r.verband === 'oorzakelijk' || r.verband === 'redengevend' ? 'Gebeurt iets vanzelf (oorzakelijk), of kiest iemand iets en geeft hij een reden (redengevend)?' : 'Lees beide zinnen. Wat doet het tweede deel: een volgorde, een tegenstelling, een voorbeeld, een gevolg, een reden, een conclusie, een samenvatting?',
+    hint: r.verband === 'oorzakelijk' || r.verband === 'redengevend' ? 'Gebeurt iets vanzelf (oorzakelijk), of kiest iemand iets en geeft hij een reden (redengevend)?' : 'Lees het deel vóór en na het signaalwoord. Wat doet het deel na het signaalwoord: een volgorde, een tegenstelling, een voorbeeld, een gevolg, een reden, een conclusie, een samenvatting?',
     uitleg: `<b>${esc(r.verband)}</b>: ${esc(VERBAND[r.verband].wat)}. ${esc(r.feedback || '')}`,
     beeld: klaar => tekenFrag(r, { toon: klaar, caption: ['Verband herkennen', 'Het signaalwoord is gemarkeerd.'] }) };
 }
@@ -180,9 +180,10 @@ let VT = { toon: {} };
 function renderVrij() {
   const soorten = { verband: 'Tekstverbanden', tekst: 'Hoofd- en bijzaken' };
   if (!soorten[S.vrij.soort]) S.vrij.soort = 'verband';
-  const L = S.vrij.soort === 'verband' ? [...FRAG].sort((a, b) => NAMEN.indexOf(a.verband) - NAMEN.indexOf(b.verband)) : TEKST;
+  // Op alfabet van de zin, niet per verband: de volgorde mag het antwoord niet verklappen.
+  const L = S.vrij.soort === 'verband' ? [...FRAG].sort((a, b) => a.tekst.localeCompare(b.tekst, 'nl')) : TEKST;
   const i = Math.min(S.vrij.i || 0, L.length - 1), x = L[i];
-  const label = y => S.vrij.soort === 'verband' ? `${y.verband}: ${y.tekst.slice(0, 48)}…` : y.titel;
+  const label = y => S.vrij.soort === 'verband' ? `${y.tekst.slice(0, 56)}…` : y.titel;
   let knoppen;
   if (S.vrij.soort === 'verband') { knoppen = `<button type="button" class="btn sec" data-toon="verband" aria-pressed="${!!VT.toon.verband}">Toon het verband</button>`; tekenFrag(x, { toon: !!VT.toon.verband, caption: ['Tekstverband', 'Welk verband laat het signaalwoord zien?'] }); }
   else { knoppen = `<button type="button" class="btn sec" data-toon="hoofd" aria-pressed="${!!VT.toon.hoofd}">Hoofdzaak</button><button type="button" class="btn sec" data-toon="bij" aria-pressed="${!!VT.toon.bij}">Bijzaken</button>`; tekenTekst(x, { toon: VT.toon, feedback: VT.toon.hoofd && VT.toon.bij, caption: ['Hoofd- en bijzaken', 'Zet de markeringen aan en uit.'] }); }
