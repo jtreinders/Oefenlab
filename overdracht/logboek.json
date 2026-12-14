@@ -7023,5 +7023,26 @@
     "bewijsbestanden": [
       "nederlands/spelling/bronnen-en-reclame.html"
     ]
+  },
+  {
+    "id": "nederlands-verhalen-lezen",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Verhalen lezen",
+    "omschrijving": "Oefen met korte verhaalfragmenten: is het fictie of non-fictie, welk genre is het en wie vertelt het verhaal? In leerjaar 2 oefen je ook setting, sfeer, flashback, cliffhanger, vooruitwijzing en dystopie.",
+    "vak": "nederlands",
+    "lab": "nederlands/verhalen-lezen/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1493
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/verhalen-lezen/index.html",
+      "nederlands/verhalen-lezen/verhalen.js",
+      "nederlands/verhalen-lezen/data.js"
+    ]
   }
 ]

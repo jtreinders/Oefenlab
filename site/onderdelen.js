@@ -485,6 +485,14 @@ window.ONDERDELEN = [
 
   {
     vak: "nederlands", onderwerp: "lezen",
+    titel: "Verhalen lezen", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Fictie of non-fictie, welk genre, wie vertelt? Oefen met korte verhaalfragmenten.", zoektekst: "Fictie of non-fictie, genre, ik-verteller of hij/zij-verteller, hoofdpersoon en bijfiguur, setting, sfeer, flashback, flashforward, cliffhanger, vooruitwijzing, verhaallijnen en dystopie. Oefen met korte verhaalfragmenten.",
+    plaatje: "img/verhalen-lezen.jpg",
+    bestand: "nederlands/verhalen-lezen/index.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "lezen",
     titel: "Bronnen en reclame", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
     tekst: "Betrouwbare bron? Welke reclametruc? Feit of reclameclaim? Leerjaar 1 en 2.", zoektekst: "Mediawijsheid: beoordeel of een bron betrouwbaar is (schrijver, deskundig, actueel, belang, controleren), herken reclametrucs als schaarste, een bekend gezicht of een witte jas, en onderscheid feit, reclameclaim, gesponsorde content en advertorial. Leerjaar 1 en 2.",
     plaatje: "img/nederlands-bronnen-en-reclame.jpg",
