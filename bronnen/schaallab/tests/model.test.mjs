@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
-import { pixels, begrens, pinchExponent, si, categorieen, statussen } from '../../../site/natuurkunde/schaallab/metingen.mjs';
+import { pixels, begrens, pinchExponent, si, categorieen, statussen, alsDiameter } from '../../../site/natuurkunde/schaallab/metingen.mjs';
+import { bekend, maakVraag, leesGetal } from '../../../site/natuurkunde/schaallab/werkvormen.mjs';
 import { beelden } from '../../../site/natuurkunde/schaallab/beelden.mjs';
 import { berekenBanen, berekenGetijden } from '../../../site/natuurkunde/schaal-universum/banen.mjs';
 import { kosmologie } from '../../../site/natuurkunde/schaal-universum/kosmologie.mjs';
@@ -96,3 +97,36 @@ test('kosmologische grenzen en nabijheidsbenadering',()=>{
 
 // Controleer ook de herkomst en integriteit van de lokale detailbeelden.
 import './detailbeelden.test.mjs';
+
+test('kernen en atomen als middellijn, bronstraal blijft bewaard',()=>{
+ const proton=alsDiameter(byId.get('proton'));
+ assert.equal(proton.meter,2*8.4075e-16);
+ assert.equal(proton.bronStraal,8.4075e-16);
+ assert.match(proton.maat,/tweemaal/);
+ assert.equal(alsDiameter(byId.get('waterstofatoom')).meter,byId.get('waterstofatoom').meter);
+ assert.equal(alsDiameter(byId.get('aarde')).meter,byId.get('aarde').meter);
+ for (const o of all.map(alsDiameter)) assert.ok(!/straal/.test(o.maat) || /tweemaal/.test(o.maat),o.id);
+});
+
+test('oefenvragen komen uit de bekende dingen en zijn juist',()=>{
+ const ids=new Map(all.map(alsDiameter).map(o=>[o.id,o]));
+ for (const id of bekend) assert.ok(ids.has(id),id);
+ assert.equal(leesGetal('2,5 × 10^3'),2500);
+ assert.equal(leesGetal('2,5·10⁻³'),0.0025);
+ assert.equal(leesGetal('−6'),-6);
+ for (let i=0;i<200;i++) {
+   const vorige=maakVraag('schat',ids);
+   const q=maakVraag('schat',ids,vorige.ids);
+   assert.notEqual(q.ids[0],vorige.ids[0]);
+   const o=ids.get(q.ids[0]);
+   assert.ok(q.goed<=Math.log10(o.meter)+1e-9 && Math.log10(o.meter)<q.goed+1);
+   assert.equal(new Set(q.opties).size,4);
+   assert.ok(q.opties.includes(q.goed));
+   const r=maakVraag('reken',ids);
+   const [a,b]=r.ids.map(id=>ids.get(id));
+   assert.ok(r.check(b.meter/a.meter) && !r.check(a.meter/b.meter));
+   const v=maakVraag('verschil',ids);
+   const [c,d]=v.ids.map(id=>ids.get(id));
+   assert.ok(Math.abs(Math.log10(d.meter/c.meter)-v.goed)<0.25);
+ }
+});
