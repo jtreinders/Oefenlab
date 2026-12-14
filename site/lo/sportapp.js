@@ -226,6 +226,7 @@ export function startSportApp(cfg) {
       button.tabIndex = active ? 0 : -1;
       sections[tabNames[index]].hidden = !active;
     });
+    if (tab !== 'oefen') document.body.classList.remove('sa-vraag');
     picker.value = module.id;
     if (round && round.module !== module.id) round = null;
     pickerCard.hidden = tab === 'oefen' && !!round;
@@ -373,6 +374,7 @@ export function startSportApp(cfg) {
     loadQuestion();
     render();
     focusHeading(sections.oefen);
+    vraagInBeeld();
   }
   function loadQuestion() {
     const q = round.items[round.i];
@@ -408,8 +410,18 @@ export function startSportApp(cfg) {
     measure.insertAdjacentHTML('beforeend', `<p class="sa-noot">${legenda}${round.solved && cfg.oplosNoot ? ' ' + cfg.oplosNoot(bord) : ''}</p>`);
   }
 
+  // Telefoon rechtop: tijdens een vraag blijft het bord bovenin staan en schuift de vraag er net onder.
+  const telefoon = () => matchMedia('(max-width:880px) and (orientation:portrait)').matches;
+  function vraagInBeeld() {
+    if (!telefoon() || !document.body.classList.contains('sa-vraag')) return;
+    const kaart = $('.step', sections.oefen);
+    if (!kaart) return;
+    const d = kaart.getBoundingClientRect().top - aside.getBoundingClientRect().height - 8;
+    if (Math.abs(d) > 4) window.scrollBy(0, d);
+  }
   function renderPractice() {
     const root = sections.oefen;
+    document.body.classList.toggle('sa-vraag', tab === 'oefen' && !!round && round.i < round.items.length);
     if (!round) {
       const m = module.id;
       const volgende = modules[modules.indexOf(module) + 1];
@@ -465,6 +477,7 @@ export function startSportApp(cfg) {
     }
     root.innerHTML = `<section class="card step"><p class="qhead"><span>${module.name} · ronde ${round.ronde} · vraag ${round.i + 1} van ${size}</span></p>
       <h2><span class="num">${round.i + 1}</span> ${q.vraag}</h2>
+      <p class="sa-noot sa-telefoon">${legenda}</p>
       <form class="sport-qform">${input}
         <div class="sport-actions">
           <button type="submit" class="btn" ${round.solved ? 'disabled' : ''}>Controleer</button>
@@ -501,6 +514,7 @@ export function startSportApp(cfg) {
       } else loadQuestion();
       renderPractice();
       focusHeading(root);
+      vraagInBeeld();
     };
     $('#stop-ronde', root).onclick = () => { round = null; render(); focusHeading(root); };
     if (q.type === 'sleep') announceDrag();
