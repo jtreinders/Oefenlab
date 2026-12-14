@@ -4,18 +4,18 @@ export default {
   titel: 'Onregelmatige werkwoorden',
   regels: {
     'tt-ik': 'Tegenwoordige tijd met <b>ik</b>: ik ben, ik heb, ik wil, ik kan, ik zal.',
-    'tt-jij': 'Tegenwoordige tijd, <b>jij vóór</b> de persoonsvorm: jij bent, jij hebt, jij wilt, jij kunt, jij zult. In spreektaal hoor je ook <i>jij kan, jij zal, jij wil</i>.',
-    'tt-jij-achter': 'Tegenwoordige tijd, <b>jij achter</b> de persoonsvorm: ben jij, heb jij, wil jij, kun jij, zul jij. In spreektaal hoor je ook <i>kan jij, zal jij</i>.',
+    'tt-jij': 'Tegenwoordige tijd, <b>jij vóór</b> de persoonsvorm: jij bent, jij hebt, jij wilt, jij kunt, jij zult. <i>Jij kan, jij zal</i> en <i>jij wil</i> zijn ook goed, maar minder formeel.',
+    'tt-jij-achter': 'Tegenwoordige tijd, <b>jij achter</b> de persoonsvorm: ben jij, heb jij, wil jij, kun jij, zul jij. <i>Kan jij</i> en <i>zal jij</i> zijn ook goed, maar minder formeel.',
     'tt-hij': 'Tegenwoordige tijd met <b>hij, zij, het</b> of een naam: is, heeft, wil, kan, zal.',
     'tt-mv': 'Tegenwoordige tijd, <b>meervoud</b>: het hele werkwoord: zijn, hebben, willen, kunnen, zullen.',
-    'vt-ev': 'Verleden tijd, <b>enkelvoud</b>: was, had, wilde, kon, zou. In spreektaal hoor je ook <i>wou</i>.',
+    'vt-ev': 'Verleden tijd, <b>enkelvoud</b>: was, had, wilde, kon, zou. <i>Wou</i> is ook goed, maar minder formeel.',
     'vt-mv': 'Verleden tijd, <b>meervoud</b>: waren, hadden, wilden, konden, zouden.'
   },
   uitleg: {
     wat: 'Vijf werkwoorden gebruik je heel vaak, maar ze volgen de gewone regels niet helemaal: <b>zijn</b>, <b>hebben</b>, <b>willen</b>, <b>kunnen</b> en <b>zullen</b>. Leer hun vormen uit je hoofd.',
     tabel: [['', 'zijn', 'hebben', 'willen', 'kunnen', 'zullen'], ['ik', 'ben', 'heb', 'wil', 'kan', 'zal'], ['jij (vóór)', 'bent', 'hebt', 'wilt', 'kunt', 'zult'], ['jij (achter)', 'ben jij', 'heb jij', 'wil jij', 'kun jij', 'zul jij'], ['hij, zij, het', 'is', 'heeft', 'wil', 'kan', 'zal'], ['meervoud', 'zijn', 'hebben', 'willen', 'kunnen', 'zullen'], ['verleden tijd ev', 'was', 'had', 'wilde', 'kon', 'zou'], ['verleden tijd mv', 'waren', 'hadden', 'wilden', 'konden', 'zouden']],
     stappen: ['Zoek de persoonsvorm en het onderwerp.', 'Is het een vorm van zijn, hebben, willen, kunnen of zullen? Dan gebruik je de tabel.', 'Tegenwoordige of verleden tijd? Enkelvoud of meervoud?', 'Staat <i>jij</i> achter de persoonsvorm? Let op: <i>ben jij, heb jij, kun jij</i>.'],
-    letop: ['Bij hij, zij en het: <i>hij wil</i> en <i>hij kan</i>, zonder t.', 'In spreektaal hoor je <i>jij kan, jij zal, jij wou</i>. In verzorgde taal schrijf je <i>jij kunt, jij zult, jij wilde</i>.', 'In de verleden tijd is er geen t bij jij of hij: <i>jij was, hij had</i>.'],
+    letop: ['Bij hij, zij en het: <i>hij wil</i> en <i>hij kan</i>, zonder t.', '<i>Jij kan, jij zal, jij wil</i> en <i>jij wou</i> zijn ook goed, maar minder formeel. In een nette tekst kies je vaak <i>jij kunt, jij zult, jij wilt, jij wilde</i>.', 'In de verleden tijd is er geen t bij jij of hij: <i>jij was, hij had</i>.'],
     voorbeelden: [
       { zin: 'Ik [ben] twaalf jaar.', tekst: 'Zijn, met ik: <b>ben</b>.' },
       { zin: 'Mijn broer [heeft] een nieuwe fiets.', tekst: 'Hebben, met hij: <b>heeft</b>. Dat is niet volgens de gewone regel.' },
