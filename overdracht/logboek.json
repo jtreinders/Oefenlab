@@ -7190,5 +7190,24 @@
       "nederlands/spelling/gebiedende-wijs.html",
       "gedeeld/taallab.js"
     ]
+  },
+  {
+    "id": "grammaticalab-herstel-20261214",
+    "publicatiedatum": null,
+    "titel": "Grammaticalab: zinnen en spelling nagekeken",
+    "omschrijving": "Ongeschikte en onnatuurlijke zinnen zijn verwijderd. Trema's zijn verbeterd en 'een enkele' telt niet meer als telwoord.",
+    "vak": "nederlands",
+    "lab": "nederlands/grammaticalab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "opgelost",
+    "prs": [
+      1499
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/grammaticalab/index.html"
+    ]
   }
 ]
