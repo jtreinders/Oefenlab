@@ -20,6 +20,10 @@ on:
       browsertests:
         type: boolean
         default: false
+      browserbasis:
+        description: Bewezen eerdere publicatiecommit; leeg betekent volledige browsercontrole
+        type: string
+        default: ''
 
 permissions:
   contents: read
@@ -68,6 +72,7 @@ jobs:
           python3 bronnen/tests/seo-controles.py
           python3 bronnen/tests/indexerings-controles.py
           python3 bronnen/tests/crawler-diagnose.py
+          python3 bronnen/tests/browserselectie.py
 
   publicatietests:
     needs: controle
@@ -109,8 +114,16 @@ jobs:
           python3 bronnen/tests/ruimte-browser.py
           python3 bronnen/tests/animatie-herstel-browser.py
           BASE_URL=http://127.0.0.1:8766 node site/ontwerp/tests/homepage-b.cjs
-      - name: Elke pagina openen in de browser
-        run: python3 tools/browsertest.py
+      - name: Geraakte pagina’s openen in de browser
+        env:
+          BROWSER_BASIS: ${{ inputs.browserbasis }}
+        run: |
+          set -euo pipefail
+          if [[ "$BROWSER_BASIS" =~ ^[0-9a-f]{40}$ ]] && git fetch --depth=1 origin "$BROWSER_BASIS" && git diff --no-renames --name-only "$BROWSER_BASIS" HEAD > /tmp/browser-gewijzigd.txt; then
+            python3 tools/browsertest.py --gewijzigd /tmp/browser-gewijzigd.txt
+          else
+            python3 tools/browsertest.py
+          fi
 
   zip:
     needs: controle
