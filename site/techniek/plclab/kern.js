@@ -224,18 +224,18 @@ function vraagLogica(rnd) {
 }
 /** Zelfhouding: een rij acties op de band; wat doet de motor? Antwoord uit de echte simulatie. */
 const ACTIES = {
-  start: {t: 'Je drukt kort op start', doe: [s => { s.knop.start = 1; }, s => { s.knop.start = 0; }]},
-  stop: {t: 'je drukt kort op stop', doe: [s => { s.knop.stop = 1; }, s => { s.knop.stop = 0; }]},
-  pakket: {t: 'een pakket komt bij de fotocel', doe: [s => { s.pakketten = [BAND.foto[0] + 0.02]; }, () => {}]},
-  weg: {t: 'je haalt het pakket weg', doe: [s => { s.pakketten = []; }, () => {}]},
+  start: {t: 'Je drukt kort op start.', doe: [s => { s.knop.start = 1; }, s => { s.knop.start = 0; }]},
+  stop: {t: 'Je drukt kort op stop.', doe: [s => { s.knop.stop = 1; }, s => { s.knop.stop = 0; }]},
+  pakket: {t: 'Er komt een pakket bij de fotocel.', doe: [s => { s.pakketten = [BAND.foto[0] + 0.02]; }, () => {}]},
+  weg: {t: 'Je haalt het pakket weg.', doe: [s => { s.pakketten = []; }, () => {}]},
 };
 function vraagZelfhouding(rnd) {
   const reeks = kies(rnd, [['start'], ['start', 'stop'], ['start', 'pakket'], ['start', 'pakket', 'weg'], ['stop', 'start'], ['start', 'stop', 'start'], ['start', 'pakket', 'weg', 'start']]);
   const inst = installatie('band'), s = nieuweToestand('band'); s.pakketten = []; const mem = nieuwGeheugen(inst), st = [];
   reeks.forEach((k, i) => { st.push({t: i * 1 + 0.1, doe: ACTIES[k].doe[0]}, {t: i * 1 + 0.4, doe: ACTIES[k].doe[1]}); });
   const {mem: m} = simuleer(inst, s, mem, st, reeks.length * 1 + 0.2);
-  const aan = !!m['Q0.0'], tekst = reeks.map(k => ACTIES[k].t).join(', daarna ');
-  return {niveau: 4, tag: 'zelfhouding', vraag: `Transportband, nog geen pakket op de band. ${tekst[0].toUpperCase() + tekst.slice(1)}. Je laat alle knoppen weer los.`, groot: 'Draait de motor nu?',
+  const aan = !!m['Q0.0'], tekst = reeks.length === 1 ? ACTIES[reeks[0]].t : 'Dit gebeurt na elkaar: ' + reeks.map((k, i) => `${i + 1}. ${ACTIES[k].t}`).join(' ');
+  return {niveau: 4, tag: 'zelfhouding', vraag: `Transportband, nog geen pakket op de band. ${tekst} Daarna laat je alle knoppen weer los.`, groot: 'Draait de motor nu?',
     beeld: {inst: 'band', ladder: true},
     stappen: [keuze(rnd, 'De motor…', aan ? 'draait' : 'staat stil', [aan ? 'staat stil' : 'draait'], {hint: 'Na start houdt contact Q0.0 de motor aan (zelfhouding). Stop of de fotocel verbreekt de zelfhouding. Daarna is een nieuwe start nodig.'})],
     uitleg: `${aan ? 'De motor draait: de zelfhouding (contact Q0.0 parallel aan start) houdt hem aan.' : 'De motor staat stil: de zelfhouding is verbroken (of nooit gestart). Pas een nieuwe druk op start zet hem weer aan.'}`, kort: `${reeks.join(' → ')}: ${aan ? 'draait' : 'stil'}`};
