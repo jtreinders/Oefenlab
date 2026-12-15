@@ -15,11 +15,11 @@ export function pressureModel(state){
     }else if(context==='knife'){
       const shape=new T.Shape();shape.moveTo(-width/2,0);shape.lineTo(width/2,0);shape.lineTo(1.8,1.3);shape.lineTo(-1.8,1.3);shape.closePath();const blade=m.mesh(new T.ExtrudeGeometry(shape,{depth:width,bevelEnabled:false}),'#b1bfd0',[x,surface,-width/2]);blade.name='snijvlak';
     }else m.box([width,context==='snow'?.25:1.2,width],'#a8c1e3',[x,surface+(context==='snow'?.18:.64),0]);
-    const top=surface+(context==='snow'?.305:context==='pin'?1.615:context==='foundation'?1.65:context==='knife'?1.3:1.24);
-    if(F>0)m.arrow([x,top+1.2,0],[x,top,0],'#c2410c',.065);
+    // De kracht op de ondergrond grijpt aan op het contactvlak.
+    if(F>0){m.arrow([x,surface-.1,0],[x,surface-.9,0],'#c2410c',.065);const stip=m.ball(.12,'#c2410c',[x,surface-.1,0],{depthTest:false,depthWrite:false});stip.name='aangrijpingspunt-'+n;stip.renderOrder=31;}
     for(const o of m.g.children.slice(begin)){o.userData.proef=n;o.userData.baseY=o.position.y+dip;}
     m.label('Proef '+(n===1?'A':'B'),[x,3.5,0],.34);
-    if(state.mode!=='practice'){m.label('F = '+nf(F)+' N',[x,2.9,0],.28);m.label('A = '+nf(A)+' cm²',[x,-.85,0],.28);}
+    if(state.mode!=='practice'){m.label('F = '+nf(F)+' N',[x+1.05,-.6,0],.28);m.label('A = '+nf(A)+' cm²',[x,-1.5,0],.28);}
   }
   m.sync=()=>{const f=window.Druk.getState().fraction;for(const o of m.g.children){const n=o.userData.proef;if(!n)continue;const p=c['F'+n]/(c['A'+n]/10000);o.position.y=o.userData.baseY-f*.35*p/(p+20000);}};
   return m;
