@@ -1,5 +1,85 @@
 [
   {
+    "id": "klankmaker-anatomisch-mondmodel",
+    "publicatiedatum": "2026-12-15",
+    "vak": "nederlands",
+    "type": "verbeterd",
+    "titel": "Klankmaker: een realistischer mondmodel",
+    "omschrijving": "Verander zelf de stand van je tong en lippen in een gedetailleerde doorsnede. Het geluid en het klinkerschema reageren zoals je gewend bent.",
+    "onderdeel": "Klankmaker",
+    "url": "nederlands/taallabs/klankmaker/index.html"
+  },
+  {
+    "id": "uitspraak-anatomisch-mondmodel",
+    "publicatiedatum": "2026-12-15",
+    "vak": "nederlands",
+    "type": "verbeterd",
+    "titel": "Uitspraak: een realistischer mondmodel",
+    "omschrijving": "Bekijk hoe tong, lippen en luchtstroom veranderen bij de uitspraak van verschillende klanken. Het vernieuwde hoofdmodel toont ook de neusholte en het verschil tussen stemloze en stemhebbende klanken.",
+    "onderdeel": "Uitspraak",
+    "url": "nederlands/taallabs/uitspraak/index.html"
+  },
+  {
+    "id": "kracht-beweging-energie-beeldronde",
+    "publicatiedatum": "2026-12-15",
+    "vak": "natuurkunde",
+    "type": "verbeterd",
+    "titel": "Kracht, beweging en energie: herkenbare praktijksituaties",
+    "omschrijving": "De rit, kist, kraan, vallende ballen en halfpipe krijgen herkenbare beelden. De simulaties, krachtpijlen, meetlatten en energiecurves werken zoals voorheen.",
+    "onderdeel": "Kracht, beweging en energie",
+    "url": "natuurkunde/kracht-en-beweging/"
+  },
+  {
+    "id": "hefbomen-katrollen-beeldronde",
+    "publicatiedatum": "2026-12-15",
+    "vak": "natuurkunde",
+    "type": "verbeterd",
+    "titel": "Hefbomen en katrollen: duidelijkere apparatuur",
+    "omschrijving": "De kraan, katrollen, gewichten en gereedschappen hebben meer materiaal- en constructiedetails. De touwen, meetpunten en krachtpijlen werken zoals voorheen.",
+    "onderdeel": "Hefbomen en katrollen",
+    "url": "natuurkunde/hefbomen-katrollen.html"
+  },
+  {
+    "id": "constructielab-bruggen-beeldronde",
+    "publicatiedatum": "2026-12-15",
+    "vak": "natuurkunde",
+    "type": "verbeterd",
+    "titel": "Bruggen en constructies duidelijker getekend",
+    "omschrijving": "Bekijk de vakwerkbrug, tuibrug en doorbuigende balk met meer materiaal- en constructiedetails. De vrachtwagen laat scherper zien waar de last staat. De kleuren voor trek en druk en de bediening zijn hetzelfde gebleven.",
+    "onderdeel": "Bruggen en constructies",
+    "url": "natuurkunde/constructielab/"
+  },
+  {
+    "id": "tekstenbank-niveaufilter",
+    "publicatiedatum": "2026-12-15",
+    "vak": "nederlands",
+    "type": "verbeterd",
+    "titel": "Tekstenbank: duidelijker zoeken op leesniveau",
+    "omschrijving": "Het niveau staat direct naast het tekstdoel. 148 eerder oningedeelde teksten hebben een voorlopig niveau gekregen. De 60 instapteksten blijven apart vindbaar onder Op weg naar 1F.",
+    "onderdeel": "Tekstenbank",
+    "url": "nederlands/tekstenbank/index.html"
+  },
+  {
+    "id": "rekenhuis-feestfiguren-kleuren",
+    "publicatiedatum": "2026-12-15",
+    "vak": "rekenen",
+    "type": "verbeterd",
+    "titel": "Rekenhuis: rijkere feestkleuren",
+    "omschrijving": "De kerstman, Sinterklaas en Roetveegpiet hebben diepere kleuren en meer contrast. Hun plek en draaistanden zijn ongewijzigd.",
+    "onderdeel": "Bouw je rekenhuis",
+    "url": "wiskunde/rekenhuis/index.html"
+  },
+  {
+    "id": "tekstverbanden-bijzaken-feedback",
+    "publicatiedatum": "2026-12-15",
+    "vak": "nederlands",
+    "type": "verbeterd",
+    "titel": "Tekstverbanden: oefen hoofdzaken en bijzaken",
+    "omschrijving": "Na de hoofdzaak kies je zelf een bijzaak. Pas daarna zie je de gemarkeerde bijzaken en feedback.",
+    "onderdeel": "Tekstverbanden",
+    "url": "nederlands/tekstverbanden/index.html"
+  },
+  {
     "id": "drijven-beeldronde",
     "publicatiedatum": "2026-12-15",
     "vak": "natuurkunde",
