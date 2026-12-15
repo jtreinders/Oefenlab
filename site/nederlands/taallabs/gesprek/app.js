@@ -74,7 +74,7 @@ function reageer(ctx, keuze, tekst, vergelijkVrij = false) {
     s.tak = keuze;
     s.regels.push({ tekst: t.vraag, spreker: 'Gesprekspartner', audio: `${taal}-${g.id}-${keuze}-vraag` });
   } else {
-    s.regels.push({ tekst: t.afsluiting, spreker: 'Gesprekspartner' });
+    s.regels.push({ tekst: t.afsluiting, spreker: 'Gesprekspartner', audio: `${taal}-${g.id}-${keuze}-afsluiting` });
     s.klaar = true;
   }
   s.beurt++;
@@ -88,7 +88,7 @@ function reageer(ctx, keuze, tekst, vergelijkVrij = false) {
 }
 
 lab({
-  docent: `<p>Per taal zijn er twaalf situaties op A1, A2 en B1. De leerling kiest een doel en doorloopt twee beurten. Beide openingsreacties leiden tot een eigen vervolgvraag. Een vrije invoer kan overeenkomen met een bekend voorbeeld. Andere antwoorden worden vergeleken met modelzinnen. De browser doet geen algemene taalbeoordeling en bewaart de invoer alleen zolang deze pagina open is.</p>
+  docent: `<p>Per taal zijn er dertig situaties: tien op A1, elf op A2 en negen op B1. De niveaus volgen de beschrijvingen van het ERK. De gesprekken zijn voor Oefenlab geschreven, in vier parallelle versies met plaatsen en namen uit het land van de taal. De leerling kiest een doel en doorloopt twee beurten. Beide openingsreacties leiden tot een eigen vervolgvraag. Een vrije invoer kan overeenkomen met een bekend voorbeeld. Andere antwoorden worden vergeleken met modelzinnen. De browser doet geen algemene taalbeoordeling en bewaart de invoer alleen zolang deze pagina open is.</p>
   <ul><li><a href="https://www.coe.int/en/web/common-european-framework-reference-languages">Raad van Europa · ERK, mondelinge interactie</a></li><li><a href="https://espeak-ng.github.io/espeak-ng/">eSpeak NG · synthetische voorbeeldspraak</a></li><li><a href="https://github.com/rhasspy/piper">Piper · stemmen Pim, Ronnie, Nathalie, Thorsten en Kerstin (CC0); Cori, Alba en Siwis (CC-BY 4.0); Jessica (UPMC, CC-BY-SA 4.0)</a></li></ul>`,
   kies(id, waarde) {
     if (id === 'taal') taal = waarde;
@@ -102,7 +102,7 @@ lab({
     const luister = (audio, spreker) => audio ? `<button type="button" class="chipbtn taal-luister" data-actie="audio:${audio}:1">${spreker === 'Jij' ? 'Luister naar jouw zin' : 'Luister'}</button>` : '';
     const zegt = (tekst, spreker, audio) => `<li class="${spreker === 'Jij' ? 'jij' : ''}"><small>${spreker}</small><span lang="${taal}">${esc(tekst)}</span>${luister(audio,spreker)}</li>`;
     const ut = s.uitleg === 2 ? 1 : 0, uid = `${taal}-${g.id}-${ut}`;
-    const uitlegRij = s.uitleg ? [zegt(t.antwoord,'Jij',`${uid}-antwoord`),zegt(t.vraag,'Gesprekspartner',`${uid}-vraag`),zegt(t.slot,'Jij',`${uid}-slot`),zegt(t.afsluiting,'Gesprekspartner')] : [];
+    const uitlegRij = s.uitleg ? [zegt(t.antwoord,'Jij',`${uid}-antwoord`),zegt(t.vraag,'Gesprekspartner',`${uid}-vraag`),zegt(t.slot,'Jij',`${uid}-slot`),zegt(t.afsluiting,'Gesprekspartner',`${uid}-afsluiting`)] : [];
     const afspeel = ctx.tab === 'uitleg' && s.uitleg ? `${s.uitleg === 2 ? 1 : 0}-antwoord` : s.tak === null ? 'open' : `${s.tak}-vraag`;
     const beeld = `<div class="taal-paneel"><h2>${g.titel}</h2><ol class="taal-dialoog" aria-label="Gespreksverloop" tabindex="0">${zegt(g.open,'Gesprekspartner')}
       ${ctx.tab === 'uitleg' ? uitlegRij.join('') : s.regels.map(r => zegt(r.tekst,r.spreker,r.audio)).join('')}</ol>
