@@ -1,3 +1,5 @@
+import * as extra from './extra.js';
+
 const situaties = [
   ['kennismaken','A1','Kennismaken','Stel jezelf voor.','Vertel waar je woont of hoe je heet.'],
   ['school','A1','Op school','Vraag hulp met een opdracht.','Maak duidelijk welke hulp je nodig hebt.'],
@@ -131,17 +133,20 @@ const slotReplieken = {
     ['Merci. Cela nous donne une idée de votre expérience.','Merci pour cet exemple concret.']
   ]
 };
-const formeel = (id, tak) => id !== 'kennismaken' && (id !== 'school' || tak === 1);
-export const gesprekken = Object.fromEntries(Object.entries(teksten).map(([taal, rijen]) => [
-  taal, rijen.map(([open, a, vraagA, slotA, b, vraagB, slotB, fout, uitleg], i) => {
-    const [id, niveau, titel, doel, tip] = situaties[i];
-    return { id, niveau, titel, doel, tip, open, fout, uitleg, takken: [[a,vraagA,slotA],[b,vraagB,slotB]].map(([antwoord,vraag,slot], tak) => ({
-      antwoord, vraag, slot, afsluiting: slotReplieken[taal][i][tak], register: formeel(id,tak)
-        ? 'Dit past bij een beleefd of zakelijk gesprek. Houd dezelfde aanspreekvorm aan in je volgende reactie.'
-        : 'Dit past bij een informeel gesprek op school of met een leeftijdgenoot. Sluit aan bij de toon van je gesprekspartner.'
-    })) };
-  })
-]));
+const formeel = (id, tak) => !extra.informeel.has(id) && id !== 'kennismaken' && (id !== 'school' || tak === 1);
+const NIVEAUS = ['A1', 'A2', 'B1'];
+const maak = (taal, [open, a, vraagA, slotA, b, vraagB, slotB, fout, uitleg], [id, niveau, titel, doel, tip], afsluiting) => ({
+  id, niveau, titel, doel, tip, open, fout, uitleg, takken: [[a,vraagA,slotA],[b,vraagB,slotB]].map(([antwoord,vraag,slot], tak) => ({
+    antwoord, vraag, slot, afsluiting: afsluiting[tak], register: formeel(id,tak)
+      ? 'Dit past bij een beleefd of zakelijk gesprek. Houd dezelfde aanspreekvorm aan in je volgende reactie.'
+      : 'Dit past bij een informeel gesprek op school of met een leeftijdgenoot. Sluit aan bij de toon van je gesprekspartner.'
+  }))
+});
+// De oorspronkelijke twaalf situaties en de extra situaties (extra.js), per taal gesorteerd op niveau.
+export const gesprekken = Object.fromEntries(Object.keys(teksten).map(taal => [taal, [
+  ...teksten[taal].map((rij, i) => maak(taal, rij, situaties[i], slotReplieken[taal][i])),
+  ...extra.teksten[taal].map((rij, i) => maak(taal, rij.slice(0, 9), extra.situaties[i], rij.slice(9)))
+].sort((x, y) => NIVEAUS.indexOf(x.niveau) - NIVEAUS.indexOf(y.niveau))]));
 
 export function vergelijk(tekst, modellen, normaliseer) {
   return modellen.findIndex(model => normaliseer(model) === normaliseer(tekst));
