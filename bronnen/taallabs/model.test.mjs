@@ -14,9 +14,9 @@ import { norm } from '../../site/nederlands/taallabs/taal.mjs';
 import { maakContext } from '../../site/nederlands/taallabs/grammatica/context.mjs';
 import { meng, registreer } from '../../site/nederlands/taallabs/grammatica/mengen.mjs';
 
-test('NT2 dekt het volledige alfabet en vier niveaus met passende Arabische steun', () => {
+test('NT2 dekt het volledige alfabet, vier niveaus en de vakwoorden met passende Arabische steun', () => {
   assert.deepEqual(lessen.find(l=>l.id==='alfabet').kaarten.map(k=>k.antwoord).join(''), 'abcdefghijklmnopqrstuvwxyz');
-  assert.deepEqual([...new Set(lessen.map(l=>l.niveau))], ['pre-A1','A1','A2','B1']);
+  assert.deepEqual([...new Set(lessen.map(l=>l.niveau))], ['pre-A1','A1','A2','B1','vak']);
   assert.equal(arabisch.dir,'rtl');
   assert.match(arabisch.status,/controle nodig/);
   const ids = new Set();
