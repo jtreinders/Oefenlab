@@ -8655,5 +8655,33 @@
       "aardrijkskunde/weerlab/didactiek/oefenen.js",
       "aardrijkskunde/weerlab/wereld.html"
     ]
+  },
+  {
+    "id": "fotosynthese-beeldronde",
+    "publicatiedatum": null,
+    "titel": "Fotosynthese: van plant naar bladgroenkorrel",
+    "omschrijving": "Een realistische belletjesproef, ruimtelijke blad- en celbeelden en echte microscoopfoto’s. Zoom van de hele plant via het huidmondje tot in de bladgroenkorrel en bekijk waarom een blad groen lijkt. De bestaande oefeningen en metingen blijven werken.",
+    "vak": "biologie",
+    "lab": "biologie/fotosynthese/fotosyntheselab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1702
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/fotosynthese/fotosynthese.js",
+      "biologie/fotosynthese/fotosyntheselab.html",
+      "biologie/fotosynthese/fotosynthese-beeld.css",
+      "img/fotosyntheselab.jpg",
+      "biologie/fotosynthese/beelden/blad-ruimtelijk.webp",
+      "biologie/fotosynthese/beelden/bladcel-ruimtelijk.webp",
+      "biologie/fotosynthese/beelden/chloroplast-ruimtelijk.webp",
+      "biologie/fotosynthese/beelden/lab-lamp.webp",
+      "biologie/fotosynthese/beelden/plant-ruimtelijk.webp",
+      "biologie/fotosynthese/beelden/waterpest-bekerglas.webp"
+    ]
   }
 ]

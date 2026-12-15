@@ -11,7 +11,7 @@ const assen = {
   temperatuur: { min:5, max:50, tikken:[5,15,25,35,45,50], label:'Bladtemperatuur (°C)' }
 };
 const begin = () => ({
-  zicht:'proef',
+  zicht:'proef', zoom:'plant',
   // Belletjesproef (basis)
   afstand:15, bicarbonaat:'veel', water:20, lamp:'aan',
   // Blad, reactie en verbranding (basis)
@@ -26,7 +26,8 @@ const zichten = {
   vergelijk:'Fotosynthese en verbranding',
   grafiek:'Verdieping: grafiek (havo/vwo)',
   korrel:'Verdieping: bladgroenkorrel',
-  foto:'Microscoopfoto · waterpest'
+  foto:'Microscoopfoto’s · waterpest en huidmondjes',
+  zoom:'Van plant naar bladgroenkorrel'
 };
 const bicarbonaatNaam = { geen:'geen', weinig:'een beetje', veel:'veel' };
 
@@ -43,11 +44,16 @@ function belletjesBeeld(s) {
   const b = belletjes(s);
   const voor = 290 - s.afstand * 4; // voorkant van de lamp: 4 px per cm tot de wand van het bekerglas (x = 290)
   // Hoe meer belletjes per minuut, hoe meer belletjes er tegelijk in het water stijgen (alleen onder het wateroppervlak).
-  const aantal = Math.min(12, Math.round(b.perMinuut / 3.5));
+  const aantal = b.perMinuut > 0 ? Math.ceil(b.perMinuut / 12) : 0;
   const bellen = Array.from({ length: aantal }, (_, i) => {
-    const y = 212 - i * 7.5;
-    const x = 348 + (i % 2 ? 7 : -6);
-    return `<circle cx="${x}" cy="${y}" r="${3 + (i % 3)}" fill="#ffffff" stroke="#2c5d86" stroke-width="2"/>`;
+    const y = 174;
+    const x = 344 + Math.sin(i * 2.4) * 9;
+    const duur = 60 * aantal / b.perMinuut;
+    return `<g transform="translate(${x} ${y})"><circle r="${2.5 + i % 3}" fill="url(#bel)" stroke="#40728a" stroke-width=".8" class="foto-bel" style="--duur:${duur}s;--fase:${-duur * i / aantal}s;--rust-y:${-i * 43 / aantal}px"/></g>`;
+  }).join('');
+  const blaadjes = Array.from({length:10}, (_, i) => {
+    const x = 354 + 9 * Math.sin(i * .49), y = 278 - 6.1 * i;
+    return [-155,-90,-24,24,155].map((r,j) => `<g transform="translate(${x} ${y}) rotate(${r + i % 3 * 8}) scale(${.65+j*.09})"><path d="M0 0Q9-6 28-2Q17 5 0 0Z" fill="url(#elodea)" stroke="#3b6734" stroke-width=".55"/><path d="M1 0Q14-1 24-2" stroke="#aad58a" stroke-width=".7" fill="none"/></g>`).join('');
   }).join('');
   const stralen = s.lamp === 'uit' ? '' : [-22, -8, 6, 20].map(dy =>
     `<path d="M${voor + 4} ${170 + dy}L${Math.max(voor + 14, 286)} ${170 + dy * 1.4}" stroke="#c98a00" stroke-width="3" stroke-dasharray="6 6"/>`).join('');
@@ -57,50 +63,78 @@ function belletjesBeeld(s) {
   }).join('');
   const temp = Math.max(0, Math.min(1, (s.water - 5) / 35));
   return {
-    beeld: svg(`Belletjesproef. Een lamp staat ${s.lamp === 'uit' ? 'uit' : `op ${s.afstand} cm`} van een stengel waterpest in een bekerglas met water van ${s.water} °C. Er stijgen ${b.perMinuut} belletjes zuurstof per minuut op.`, `
-      <rect width="560" height="340" rx="12" fill="#f1f5f8"/>
-      <g transform="translate(${voor - 82},0)">
-        <path d="M30 120h34l18 30v40l-18 30H30Z" fill="${s.lamp === 'uit' ? '#9aa5b5' : '#f5c542'}" stroke="#16233b" stroke-width="3"/>
-        <rect x="0" y="150" width="30" height="40" rx="4" fill="#55647e"/>
-        <path d="M15 190V292M-5 292h40" stroke="#55647e" stroke-width="6"/>
+    beeld: svg(`Belletjesproef. Een lamp staat ${s.lamp === 'uit' ? 'uit' : `op ${s.afstand} cm`} van een stengel waterpest in een bekerglas met water van ${s.water} °C. Er stijgen bij benadering ${b.perMinuut} gasbelletjes per minuut op. Realistische illustratie met schematische meetwaarden.`, `
+      <defs>
+      <linearGradient id="glas"><stop stop-color="#b2d8de"/><stop offset=".08" stop-color="#fff"/><stop offset=".26" stop-color="#f3fbfb"/><stop offset=".86" stop-color="#d1e8eb"/><stop offset=".97" stop-color="#fff"/><stop offset="1" stop-color="#a8cdd5"/></linearGradient>
+      <linearGradient id="water" x2="0" y2="100%"><stop stop-color="#b2d9e3" stop-opacity=".53"/><stop offset="1" stop-color="#73aeba" stop-opacity=".56"/></linearGradient>
+      <linearGradient id="metaal" x2="0" y2="100%"><stop stop-color="#30454e"/><stop offset=".3" stop-color="#778d96"/><stop offset=".43" stop-color="#50636b"/><stop offset="1" stop-color="#24363d"/></linearGradient>
+      <linearGradient id="elodea" x2="0" y2="100%"><stop stop-color="#87af61"/><stop offset=".44" stop-color="#577f39"/><stop offset="1" stop-color="#255037"/></linearGradient>
+      <radialGradient id="bel" cx=".28" cy=".2"><stop stop-color="#fff"/><stop offset="1" stop-color="#bddfe9" stop-opacity=".26"/></radialGradient>
+      <clipPath id="belgebied"><rect x="299" y="125" width="98" height="52"/></clipPath>
+      </defs>
+      <rect width="560" height="345" rx="12" fill="#f1f5f8"/>
+      <path d="M0 284H560V345H0Z" fill="#dbe4e6"/>
+      <ellipse cx="371" cy="292" rx="97" ry="7" fill="#9eb1b9" opacity=".48"/>
+      <g transform="translate(${voor - 47},0)" data-lamp-voor="${voor}">
+        <path d="M14 179V283M3 290H40" stroke="#35434b" stroke-width="5" stroke-linecap="round"/>
+        <path d="M6 156L45 146V183L6 174Z" fill="url(#metaal)" stroke="#30414b"/>
+        <image href="beelden/lab-lamp.webp" x="0" y="145" width="47" height="148" preserveAspectRatio="none"/>
+        <ellipse cx="46" cy="164" rx="1.8" ry="16" fill="${s.lamp === 'uit' ? '#9daaad' : '#ffdf8c'}" opacity="${s.lamp === 'uit' ? '.32' : '.86'}"/>
       </g>
       ${stralen}
-      <rect x="290" y="90" width="150" height="205" rx="10" fill="#dcecf7" stroke="#294a8d" stroke-width="3"/>
-      <path d="M292 120H438" stroke="#294a8d" stroke-width="2"/>
-      <path d="M352 285C342 255 360 235 345 222M352 285C362 260 340 248 354 230" stroke="#2f7a3c" stroke-width="5" fill="none"/>
-      ${[0,1,2,3,4,5].map(i => `<ellipse cx="${i % 2 ? 362 : 337}" cy="${276 - i * 10}" rx="12" ry="4" fill="#3f9a4a" transform="rotate(${i % 2 ? -25 : 25} ${i % 2 ? 362 : 337} ${276 - i * 10})"/>`).join('')}
-      ${bellen}
-      <rect x="455" y="100" width="14" height="190" rx="7" fill="#fff" stroke="#16233b" stroke-width="2"/>
-      <rect x="458" y="${282 - 170 * temp}" width="8" height="${8 + 170 * temp}" rx="4" fill="#b3261e"/>
+      <path d="M290 91Q346 80 403 88V278Q402 291 346 294Q292 292 290 281V105L280 96Z" fill="url(#glas)" stroke="#547c87" stroke-width="2"/>
+      <path d="M294 124Q347 114 399 124V277Q399 287 346 290Q301 287 294 278Z" fill="url(#water)"/>
+      <ellipse cx="346" cy="124" rx="52" ry="8" fill="#d9f1f4" fill-opacity=".72" stroke="#6597a6"/>
+      <path d="M354 285C360 258 370 234 347 218" stroke="#3d6936" stroke-width="3.3" fill="none"/>
+      ${blaadjes}
+      <path d="M299 105V276M395 111V275M302 284Q346 297 392 283" fill="none" stroke="#fff" opacity=".82" stroke-width="3"/>
+      <ellipse cx="346" cy="94" rx="57" ry="8" fill="none" stroke="#739da6"/>
+      <image href="beelden/waterpest-bekerglas.webp" x="273.6" y="84" width="140" height="210" preserveAspectRatio="none"/>
+      <g clip-path="url(#belgebied)">${bellen}</g>
+      <path d="M390 89V252" stroke="#57717c" stroke-width="10" stroke-linecap="round"/>
+      <path d="M390 89V252" stroke="#f8fcfb" stroke-width="8" stroke-linecap="round"/>
+      <path d="M390 251V${240 - 133 * temp}" stroke="#aa302b" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="390" cy="253" r="4" fill="#aa302b"/>
+      ${Array.from({length:8},(_,i)=>`<path d="M392 ${100+i*19}h4" stroke="#42565c" stroke-width=".8"/>`).join('')}
       ${liniaal}<text x="190" y="343" text-anchor="middle" font-size="14">afstand lamp tot bekerglas (cm)</text>
       <g font-size="17">
         <text x="300" y="30" font-weight="700">${b.perMinuut} belletjes per minuut</text>
         <text x="300" y="52">Water ${s.water} °C · ${bicarbonaatNaam[s.bicarbonaat]} CO₂ erbij</text>
         <text x="20" y="30" font-weight="700">Lamp ${s.lamp === 'uit' ? 'uit' : `${s.afstand} cm`}</text>
-        <text x="380" y="262">waterpest</text>
+        
       </g>`, 560, 345),
     tekst: s.lamp === 'uit'
       ? 'De lamp is uit. Zonder licht is er geen fotosynthese, dus er komen geen belletjes zuurstof.'
-      : 'Elk belletje is vooral zuurstof uit de fotosynthese. Tel de belletjes per minuut: dat is een maat voor hoe snel de plant werkt.',
+      : 'Gasbelletjes ontstaan door de fotosynthese; het aantal per minuut is een grove maat voor de snelheid. De lamp en het bekerglas met waterpest zijn AI-illustraties.',
     waarden: [['Belletjes per minuut', String(b.perMinuut)], ['Afstand lamp', s.lamp === 'uit' ? 'lamp uit' : `${s.afstand} cm`],
       ['Watertemperatuur', `${s.water} °C`], ['Extra CO₂', bicarbonaatNaam[s.bicarbonaat]]]
   };
 }
 
+function ruimtelijkBeeld(bestand, alt, uitleg) {
+  return `<details class="foto-ruimtelijk"><summary>Bekijk een ruimtelijke illustratie</summary><figure><img src="beelden/${bestand}" alt="${alt}" loading="lazy"><figcaption>${uitleg} · AI-illustratie, geen microscoopfoto.</figcaption></figure></details>`;
+}
 function bladBeeld(s) {
   const open = s.huidmondje === 'open';
   const dag = s.dag === 'dag';
   const cellen = Array.from({ length: 6 }, (_, i) => {
     const x = 26 + i * 52;
-    const korrels = [0,1,2,3,4].map(j => `<ellipse cx="${x + 13 + (j % 2) * 16}" cy="${108 + j * 12}" rx="6" ry="4" fill="#2f7a3c"/>`).join('');
-    return `<rect x="${x}" y="95" width="44" height="72" rx="10" fill="#d6efc7" stroke="#31594a" stroke-width="2"/>${korrels}`;
+    const korrels = Array.from({length:9},(_,j) => {
+      const cx = x + (j%2 ? 31 : 10) + Math.sin(j*3+i)*2, cy=103+Math.floor(j/2)*13+(j%2?5:0);
+      return `<ellipse cx="${cx}" cy="${cy}" rx="5.7" ry="3.7" fill="url(#chlorokorrel)" stroke="#266337" stroke-width=".55"/><path d="M${cx-3} ${cy-1}q3-2 6 0" fill="none" stroke="#cce68f" stroke-width=".8" opacity=".8"/>`;
+    }).join('');
+    return `<path d="M${x+4} 96Q${x+22} 88 ${x+40} 96Q${x+47} 107 ${x+41} 151Q${x+36} 167 ${x+20} 169Q${x+1} 166 ${x+2} 149Q${x-4} 109 ${x+4} 96Z" fill="url(#palis)" stroke="#497252" stroke-width="1.5"/><path d="M${x+12} 103Q${x+8} 119 ${x+12} 142" stroke="#fff" opacity=".65" fill="none" stroke-width="3"/>${korrels}`;
   }).join('');
   const spons = [[48,195],[100,220],[150,190],[205,222],[310,226],[318,188]].map(([x, y]) =>
-    `<ellipse cx="${x}" cy="${y}" rx="24" ry="14" fill="#e6f4dc" stroke="#31594a" stroke-width="2"/>
-     <ellipse cx="${x - 6}" cy="${y}" rx="5" ry="3.5" fill="#2f7a3c"/><ellipse cx="${x + 8}" cy="${y - 3}" rx="5" ry="3.5" fill="#2f7a3c"/>`).join('');
+    `<path d="M${x-25} ${y}q-1-12 13-13q12 4 22-2q18-1 16 11q-5 8-1 13q-4 9-17 3q-10-4-16 0q-17 1-17-12Z" fill="url(#spons)" stroke="#588664" stroke-width="1.5"/>
+     <ellipse cx="${x - 6}" cy="${y}" rx="5" ry="3.5" fill="#397e40" stroke="#266337" stroke-width=".6"/><ellipse cx="${x + 8}" cy="${y - 3}" rx="5" ry="3.5" fill="#397e40" stroke="#266337" stroke-width=".6"/>`).join('');
+  const huid = (start,n) => Array.from({length:n},(_,i) => {
+    const x=start+i*28;
+    return `<path d="M${x} 241q14-6 28 0v19q-14 7-28 0Z" fill="url(#huid)" stroke="#648271"/>`;
+  }).join('');
   const sluitcel = open
-    ? '<path d="M162 252q-18 12 0 24q8-12 0-24ZM198 252q18 12 0 24q-8-12 0-24Z" fill="#9ccc86" stroke="#31594a" stroke-width="2"/>'
-    : '<path d="M162 252q-14 12 0 24q20-12 0-24ZM198 252q14 12 0 24q-20-12 0-24Z" fill="#9ccc86" stroke="#31594a" stroke-width="2"/>';
+    ? '<path d="M169 243Q151 254 166 271Q175 277 178 269Q169 255 178 244Z M191 243Q209 254 194 271Q185 277 182 269Q191 255 182 244Z" fill="url(#sluit)" stroke="#31594a" stroke-width="1.6"/>'
+    : '<path d="M168 242Q153 252 162 268Q170 278 180 272V244Q175 240 168 242Z M192 242Q207 252 198 268Q190 278 180 272V244Q185 240 192 242Z" fill="url(#sluit)" stroke="#31594a" stroke-width="1.6"/>';
   const [inGas, uitGas] = dag ? ['CO₂', 'O₂'] : ['O₂', 'CO₂'];
   const gassen = !open ? '' : `${pijl(125, 330, 166, 284, dag ? '#294a8d' : '#a23f57')}${pijl(194, 284, 235, 330, dag ? '#a23f57' : '#294a8d')}
        <text x="118" y="337" text-anchor="end" font-weight="700">${inGas} erin</text><text x="242" y="337" font-weight="700">${uitGas} eruit</text>`;
@@ -112,23 +146,33 @@ function bladBeeld(s) {
     : `Doorsnede van een blad met opperhuid, palissadecellen, sponsachtig weefsel, een nerf en een huidmondje dat ${open ? 'open' : 'dicht'} is.`;
   return {
     beeld: svg(label, `
+      <defs>
+      <linearGradient id="palis" x2="100%" y2="100%"><stop stop-color="#f0f9cb"/><stop offset=".58" stop-color="#afcc83"/><stop offset="1" stop-color="#74a772"/></linearGradient>
+      <radialGradient id="chlorokorrel" cx=".3" cy=".28"><stop stop-color="#92c55c"/><stop offset=".65" stop-color="#477f3a"/><stop offset="1" stop-color="#205b30"/></radialGradient>
+      <radialGradient id="spons"><stop stop-color="#e2f1bb"/><stop offset="1" stop-color="#9dc391"/></radialGradient>
+      <linearGradient id="huid" x2="0" y2="100%"><stop stop-color="#f9fff3"/><stop offset=".58" stop-color="#dfe8b7"/><stop offset="1" stop-color="#abca9c"/></linearGradient>
+      <linearGradient id="sluit"><stop stop-color="#9ac776"/><stop offset=".5" stop-color="#e2ec9c"/><stop offset="1" stop-color="#79a466"/></linearGradient>
+      </defs>
       <rect width="560" height="345" rx="12" fill="#f1f5f8"/>
-      <rect x="20" y="70" width="320" height="22" rx="6" fill="#eef7e8" stroke="#31594a" stroke-width="2"/>
+      <path d="M20 93H340V241H20Z" fill="#e1eddf" opacity=".65"/>
+      <path d="M20 68Q145 61 340 67V74Q154 69 20 76Z" fill="#688f59"/>
+      ${Array.from({length:13},(_,i)=>`<path d="M${20+i*24.6} 73q12-4 24.6 0v17q-13 7-24.6 0Z" fill="url(#huid)" stroke="#648271"/>`).join('')}
       ${cellen}${spons}
-      <circle cx="258" cy="196" r="20" fill="#cfe0f1" stroke="#294a8d" stroke-width="3"/>
-      <path d="M242 196h32" stroke="#294a8d" stroke-width="2"/>
-      <rect x="20" y="240" width="130" height="22" rx="6" fill="#eef7e8" stroke="#31594a" stroke-width="2"/>
-      <rect x="210" y="240" width="130" height="22" rx="6" fill="#eef7e8" stroke="#31594a" stroke-width="2"/>
+      <ellipse cx="259" cy="199" rx="27" ry="32" fill="#dad5ad" stroke="#667957" stroke-width="2"/>
+      <path d="M237 199Q259 189 281 199" fill="none" stroke="#84977b" stroke-width="1.5"/>
+      ${[[247,185,5],[258,180,7],[270,187,6],[255,192,4],[266,195,3]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#b2d8e6" stroke="#447c94" stroke-width="1.7"/>`).join('')}
+      ${[[247,206],[256,204],[268,205],[274,210],[249,215],[260,214],[267,220],[258,223]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4" fill="#caa8c2" stroke="#855579" stroke-width="1"/>`).join('')}
+      ${huid(20,5)}${huid(200,5)}
       ${sluitcel}${gassen}
       <circle cx="30" cy="30" r="10" fill="${dag ? '#f5c542' : '#55647e'}" stroke="#16233b" stroke-width="2"/>
       <text x="48" y="36" font-weight="700">${dag ? 'Overdag: licht' : '’s Nachts: donker'}</text>
-      <g font-size="16">
+      <g font-size="15">
         ${L('A', 362, 86, 'Opperhuid', 'M342 81H358')}
         ${L('B', 362, 136, 'Palissadecellen', 'M332 131H358')}
         ${L('C', 362, 186, 'Sponsachtig weefsel', 'M342 181H358')}
-        ${L('E', 362, 228, 'Nerf (houtvat)', 'M278 205L358 223')}
-        ${L('D', 362, 290, `Huidmondje (${open ? 'open' : 'dicht'})`, 'M206 268L358 285')}
-      </g>`, 560, 345),
+        ${L('E', 362, 228, 'Nerf (hout- en bastvaten)', 'M280 197L358 223')}
+        ${L('D', 362, 290, `Huidmondje (${open ? 'open' : 'dicht'})`, 'M196 265L358 285')}
+      </g>`, 560, 345) + (s.letters ? '' : ruimtelijkBeeld('blad-ruimtelijk.webp', 'Ruimtelijke doorsnede van een blad met de verschillende weefsels.', 'Palissadeweefsel, sponsweefsel met luchtruimten, vaatbundel en opperhuid')),
     tekst: !open
       ? 'De sluitcellen hebben het huidmondje dichtgedaan. Er gaat bijna geen gas meer in of uit, en er verdampt minder water.'
       : dag
@@ -163,7 +207,8 @@ function reactieBeeld(s) {
           ['glucose',383,'blijft in','de plant'],['zuurstof',499,'naar de lucht,','via huidmondjes']]
           .filter(([stof]) => stof !== v)
           .map(([,x,a,b]) => `<text x="${x}" y="196" text-anchor="middle">${a}</text><text x="${x}" y="216" text-anchor="middle">${b}</text>`).join('')}
-        <text x="20" y="262" font-weight="700">Grondstoffen</text><text x="540" y="262" text-anchor="end" font-weight="700">Producten</text>
+        <path d="M14 238H240M340 238H546" stroke="#8ba4ad" stroke-width="2"/>
+        <text x="127" y="262" text-anchor="middle" font-weight="700">Grondstoffen</text><text x="443" y="262" text-anchor="middle" font-weight="700">Producten</text>
         <text x="280" y="300" text-anchor="middle">Glucose is een suiker: brandstof, bouwstof of opslag als zetmeel.</text>
       </g>`, 560, 330),
     tekst: v ? 'Welke stof hoort op de plek van het vraagteken?'
@@ -179,11 +224,13 @@ function vergelijkBeeld(s) {
       <rect width="560" height="340" rx="12" fill="#f1f5f8"/>
       <g font-size="16">
         <text x="20" y="34" font-weight="700">${dag ? 'Overdag (licht)' : '’s Nachts (donker)'}</text>
-        <rect x="14" y="52" width="532" height="112" rx="10" fill="${dag ? '#e4f3ea' : '#ffffff'}" stroke="${dag ? '#17703f' : uit}" stroke-width="2" ${dag ? '' : 'stroke-dasharray="7 6"'}/>
+        <rect x="14" y="52" width="532" height="112" rx="12" fill="${dag ? '#e4f3ea' : '#ffffff'}" stroke="${dag ? '#17703f' : uit}" stroke-width="2" ${dag ? '' : 'stroke-dasharray="7 6"'}/>
+        <g transform="translate(513 77)" fill="none" stroke="${dag ? '#176650' : uit}" stroke-width="2"><circle r="9"/><path d="${dag ? 'M-4 0l3 3 6-7' : 'M-3 -3l6 6m0-6l-6 6'}"/></g>
         <text x="28" y="78" font-weight="700" ${dag ? '' : `fill="${uit}"`}>Fotosynthese ${dag ? '· loopt, alleen in licht' : '· staat stil: geen licht'}</text>
         <text x="28" y="108" ${dag ? '' : `fill="${uit}"`}>koolstofdioxide + water → glucose + zuurstof</text>
         <text x="28" y="134" ${dag ? '' : `fill="${uit}"`}>Alleen in groene delen met bladgroen.</text>
         <rect x="14" y="178" width="532" height="112" rx="10" fill="#fbf1da" stroke="#8a5a00" stroke-width="2"/>
+        <g transform="translate(513 203)" fill="none" stroke="#8a5a00" stroke-width="2"><circle r="9"/><path d="M-4 0l3 3 6-7"/></g>
         <text x="28" y="204" font-weight="700">Verbranding (dissimilatie) · loopt altijd</text>
         <text x="28" y="234">glucose + zuurstof → koolstofdioxide + water + energie</text>
         <text x="28" y="260">In alle levende cellen, dag en nacht.</text>
@@ -197,39 +244,82 @@ function vergelijkBeeld(s) {
 
 function bladgroenkorrel(s) {
   const stapels = [[206,113,5],[275,148,4],[349,100,6],[393,150,4],[184,171,4],[311,194,5]];
-  const grana = stapels.map(([x,y,n]) => Array.from({length:n}, (_,i) =>
-    `<rect x="${x-19}" y="${y + 6*i}" width="38" height="6" rx="3" fill="url(#schijf)" stroke="#284c35" stroke-width="1"/>`).join('')).join('');
-  return svg('Sterk uitvergrote chloroplast met dubbel membraan, stroma en stapels thylakoïden.', `
-    <defs><radialGradient id="stroma"><stop stop-color="#f6ffd8"/><stop offset="1" stop-color="#8ec77f"/></radialGradient>
-      <linearGradient id="schijf" x2="0" y2="1"><stop stop-color="#7bad5a"/><stop offset="1" stop-color="#356742"/></linearGradient></defs>
+  const grana = stapels.map(([x,y,n]) => Array.from({length:n}, (_,i) => {
+    const k=y+7*(n-i-1);
+    return `<path d="M${x-22} ${k}a22 6 0 0 0 44 0v5a22 6 0 0 1-44 0Z" fill="url(#schijf)" stroke="#275740" stroke-width=".8"/><ellipse cx="${x}" cy="${k}" rx="22" ry="6" fill="url(#schijftop)" stroke="#377343" stroke-width=".9"/><path d="M${x-14} ${k-2}q14-5 29 0" fill="none" stroke="#e1ed9e" stroke-opacity=".55"/>`;
+  }).join('')).join('');
+  return svg('Sterk uitvergrote chloroplast met dubbel membraan, stroma en stapels thylakoïden die door lamellen verbonden zijn.', `
+    <defs><radialGradient id="stroma" cx=".40" cy=".35"><stop stop-color="#f8f6c9"/><stop offset=".68" stop-color="#b3d58c"/><stop offset="1" stop-color="#79ad6f"/></radialGradient>
+      <linearGradient id="schijf" x2="0" y2="100%"><stop stop-color="#8cbf59"/><stop offset=".52" stop-color="#5a983f"/><stop offset="1" stop-color="#28593b"/></linearGradient>
+      <linearGradient id="schijftop" x2="100%" y2="100%"><stop stop-color="#c1df76"/><stop offset="1" stop-color="#629943"/></linearGradient>
+      <linearGradient id="membraan" x2="100%" y2="100%"><stop stop-color="#c0d897"/><stop offset=".55" stop-color="#e6efb3"/><stop offset="1" stop-color="#589168"/></linearGradient></defs>
     <rect width="560" height="330" rx="12" fill="#ecf4e9"/>
-    <path d="M105 150C126 59 342 27 443 80C533 127 413 225 287 250C181 271 80 248 105 150Z" fill="#b9dda5" stroke="#31594a" stroke-width="5"/>
-    <path d="M115 154C136 72 339 42 435 90C510 126 411 216 284 239C186 259 91 236 115 154Z" fill="url(#stroma)" stroke="#448167" stroke-width="3"/>
-    <path d="M210 130Q238 141 275 161T351 117Q366 120 395 160M185 184Q246 175 272 161M275 165L311 210" fill="none" stroke="#57934f" stroke-width="6"/>
+    <path d="M105 150C126 59 342 27 443 80C533 127 413 225 287 250C181 271 80 248 105 150Z" fill="url(#membraan)" stroke="#31594a" stroke-width="3.5"/>
+    <path d="M115 154C136 72 339 42 435 90C510 126 411 216 284 239C186 259 91 236 115 154Z" fill="url(#stroma)" stroke="#448167" stroke-width="2.7"/>
+    <path d="M124 148C160 79 286 56 396 74M132 221Q187 259 290 232" fill="none" stroke="#eef8b9" stroke-width="2" opacity=".8"/>
+    ${Array.from({length:34},(_,i)=>`<circle cx="${143+(i*37)%270}" cy="${103+(i*29)%109}" r="${.8+(i%3)*.35}" fill="#59854b" opacity=".24"/>`).join('')}
+    <path d="M209 128Q240 133 275 161T351 117Q366 121 395 160M185 184Q246 175 272 161M275 165L311 210" fill="none" stroke="#4c803f" stroke-width="8"/>
+    <path d="M209 126Q240 131 275 159T351 115Q366 119 395 158M185 182Q246 173 272 159M275 163L311 208" fill="none" stroke="#a9c967" stroke-width="3"/>
     ${grana}
     <path d="M47 48L78 72L68 76L109 115" stroke="#966203" stroke-width="${2 + 6 * s.licht / 1600}" fill="none"/>
     <path d="M110 115l-16 -5 10 -10Z" fill="#966203"/>
-    <path d="M460 40L398 56M46 224L142 213M469 261L335 208" stroke="#314c49" fill="none" stroke-width="2"/>
+    <path d="M460 40L417 70M46 224L142 213M469 261L335 208" stroke="#314c49" fill="none" stroke-width="2"/>
     <g font-size="18"><text x="34" y="35">Licht</text><text x="532" y="33" text-anchor="end">Dubbel membraan</text>
       <text x="25" y="244">Stroma</text><text x="531" y="285" text-anchor="end">Stapel thylakoïden</text>
       <text x="280" y="307" text-anchor="middle" font-weight="700">Bladgroenkorrel</text></g>
   `,560,330);
 }
 
+const zoomStappen = {
+  plant: ['1. De hele plant','plant-ruimtelijk.webp','Een bloeiende plant met wortels onder de grond, stengel, bladeren en bloem.',
+    'Wortels nemen water en mineralen op. De stengel vervoert water naar de bladeren. In de bladeren gebeurt vooral de fotosynthese; de bloem is belangrijk voor de voortplanting.'],
+  blad: ['2. In het blad','blad-ruimtelijk.webp','Doorsnede van een groen blad met palissadeweefsel, sponsweefsel en een huidmondje.',
+    'Koolstofdioxide gaat door de huidmondjes naar de cellen in het blad. Water komt via de houtvaten in de nerven.'],
+  huidmondje: ['3. Een huidmondje','../cellen/beelden/veld-huidmondjes.webp','Microscoopfoto van huidmondjes tussen opperhuidcellen van Tradescantia.',
+    'Via het gaatje tussen twee sluitcellen kan koolstofdioxide naar binnen. De sluitcellen regelen de opening.'],
+  cel: ['4. In een bladcel','bladcel-ruimtelijk.webp','Ruimtelijk model van een bladcel, met veel groene chloroplasten rond de vacuole.',
+    'In het cytoplasma van de bladcel liggen veel bladgroenkorrels. De celwand geeft stevigheid; de grote vacuole bevat water en opgeloste stoffen.'],
+  korrel: ['5. In de bladgroenkorrel','chloroplast-ruimtelijk.webp','Ruimtelijk model van een chloroplast met grana en verbindende lamellen.',
+    'In de membranen van de thylakoïden zit chlorofyl. Het vangt lichtenergie op; die energie helpt de plant koolstofdioxide vast te leggen.'],
+  licht: ['6. Waarom is een blad groen?',null,null,
+    'Chlorofyl absorbeert vooral blauw en rood licht. Een deel van het groene licht wordt teruggekaatst of doorgelaten. Groen licht kan ook deels bijdragen aan fotosynthese.']
+};
+function zoomBeeld(s) {
+  const [titel,bestand,alt,tekst] = zoomStappen[s.zoom] || zoomStappen.plant;
+  if (!bestand) return {beeld:svg(titel, `
+    <rect width="560" height="340" rx="12" fill="#f1f5f8"/>
+    <text x="280" y="31" text-anchor="middle" font-size="21" font-weight="700">Waarom is een blad groen?</text>
+    <image href="beelden/chloroplast-ruimtelijk.webp" x="160" y="88" width="240" height="158"/>
+    ${pijl(60,76,180,137,'#245bb4',5)}
+    ${pijl(57,220,180,185,'#ad342e',5)}
+    ${pijl(390,139,505,67,'#1b8746',5)}
+    <g font-size="17"><text x="20" y="65" fill="#245bb4" font-weight="700">Blauw licht</text>
+    <text x="21" y="245" fill="#ad342e" font-weight="700">Rood licht</text>
+    <text x="535" y="53" text-anchor="end" fill="#176544" font-weight="700">Groen licht</text>
+    <text x="280" y="272" text-anchor="middle">Blauw en rood: relatief sterke absorptie</text>
+    <text x="280" y="299" text-anchor="middle">Groen: deels teruggekaatst of doorgelaten</text>
+    <text x="280" y="325" text-anchor="middle" font-size="14">Schematische voorstelling, geen meting.</text></g>`,560,340),tekst};
+  return {beeld:`<figure class="foto-zoom"><h3>${titel}</h3><img src="${bestand.startsWith('../') ? bestand : 'beelden/'+bestand}" alt="${alt}"><figcaption>${s.zoom==='huidmondje'?'<a href="https://commons.wikimedia.org/wiki/File:Stomata_of_Tradescantia_spathacea_leaves.jpg">Trương Minh Khải</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · uitsnede, verkleind, WebP':'Ruimtelijke AI-illustratie'}</figcaption></figure>`,tekst};
+}
+
 function beeld(s) {
+  if (s.zicht === 'zoom') return zoomBeeld(s);
   if (s.zicht === 'proef') return belletjesBeeld(s);
   if (s.zicht === 'blad') return bladBeeld(s);
   if (s.zicht === 'reactie') return reactieBeeld(s);
   if (s.zicht === 'vergelijk') return vergelijkBeeld(s);
   if (s.zicht === 'foto') return {
-    beeld:'<img src="../cellen/beelden/veld-waterpest.webp" alt="Microscoopfoto van de groene bladgroenkorrels in meerdere waterpestcellen.">',
-    tekst:'Bladgroenkorrels in waterpest, 400× vergroot. M. Aderholt, CC BY 4.0.'
+    beeld:`<div class="foto-microscoop">
+      <figure><img src="../cellen/beelden/veld-waterpest.webp" alt="Plantencellen van waterpest met groene bladgroenkorrels."><figcaption>Waterpest, 400× · <a href="https://commons.wikimedia.org/wiki/File:Turgid_Elodea_Cells_under_400X_Magnification.jpg">M. Aderholt</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · uitgesneden, WebP</figcaption></figure>
+      <figure><img src="../cellen/beelden/veld-huidmondjes.webp" alt="Huidmondjes tussen opperhuidcellen van Tradescantia, van bovenaf gezien."><figcaption>Huidmondjes van Tradescantia · <a href="https://commons.wikimedia.org/wiki/File:Stomata_of_Tradescantia_spathacea_leaves.jpg">Trương Minh Khải</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · uitgesneden, verkleind, WebP</figcaption></figure>
+      </div>`,
+    tekst:'Links: bladgroenkorrels in waterpestcellen. Rechts: huidmondjes in de opperhuid van een andere plant.'
   };
   const resultaat = fotosynthese(s);
   const waarden = [['Bruto',getal(rond(resultaat.bruto))],['Ademhaling',getal(rond(resultaat.ademhaling))],
     ['Netto',getal(rond(resultaat.netto))],['Beperkend voor bruto',resultaat.beperkend.join(' / ')]];
   const tekst = 'Snelheden in µmol CO₂/m²/s. Netto = bruto − celademhaling.';
-  if (s.zicht === 'korrel') return { beeld:bladgroenkorrel(s), waarden,
+  if (s.zicht === 'korrel') return { beeld:bladgroenkorrel(s) + ruimtelijkBeeld('chloroplast-ruimtelijk.webp', 'Ruimtelijke doorsnede van een chloroplast met stapels thylakoïden en verbindende lamellen.', 'Dubbel membraan, stroma, grana en lamellen'), waarden,
     tekst:'Bladgroen (chlorofyl) in de thylakoïden vangt licht op. In het stroma gebruikt de plant CO₂ om glucose te maken. ' + tekst };
   const x = assen[s.as];
   const serie = (instellingen, soort) => reeks(x.min,x.max,120,v => fotosynthese({ ...instellingen,[s.as]:v })[soort]);
@@ -250,6 +340,7 @@ function beeld(s) {
 function bediening(s) {
   const kies = `<div class="pick">${keuze('Kies een weergave','zicht',zichten,s.zicht)}</div>`;
   const begin = knop('beginwaarden','Beginwaarden');
+  if (s.zicht === 'zoom') return kies + keuze('Zoomniveau','zoom',Object.fromEntries(Object.entries(zoomStappen).map(([k,v])=>[k,v[0]])),s.zoom || 'plant');
   if (s.zicht === 'proef') return `${kies}<div class="proef-instellingen">
       ${schuif(s,'afstand','Afstand van de lamp','cm',5,50,1)}
       ${keuze('Lamp','lamp',{aan:'Aan',uit:'Uit'},s.lamp)}
@@ -273,6 +364,7 @@ function bediening(s) {
 }
 
 const onderzoek = {
+  zoom:'<p>Volg de route van plant naar blad, bladcel en bladgroenkorrel. Bekijk daarna waarom een blad groen lijkt.</p><p><a href="https://www.youtube.com/watch?v=RUq-OmqVArk" target="_blank" rel="noopener noreferrer">Bekijk de lesvideo van Jan Tiemen Reinders (YouTube, 6 min)</a>.</p>',
   proef:'<p>Voorspel eerst: wat gebeurt er als je de lamp dichterbij zet? Test het. Verander daarna maar één ding tegelijk: de lamp, de extra CO₂ of de temperatuur van het water. Zet de lamp ook eens uit.</p>',
   blad:'<p>Zoek de laag met de meeste bladgroenkorrels. Doe het huidmondje dicht. Wat kan er dan niet meer het blad in? Vergelijk overdag en ’s nachts.</p>',
   reactie:'<p>Zeg de reactie hardop: koolstofdioxide plus water geeft glucose plus zuurstof. Waar komt elke stof vandaan, en waar gaat hij heen?</p>',
@@ -448,7 +540,7 @@ startProef({
   onderzoek:s => onderzoek[s.zicht] ?? onderzoek.proef,
   bediening,
   instelling:(s, sleutel) => (sleutel === 'zicht' ? 'opnieuw' : undefined),
-  behoud:s => ({ zicht:s.zicht }),
+  behoud:s => ({ zicht:s.zicht, zoom:s.zoom }),
   actie(s, actie) {
     if (actie === 'referentie') s.referentie = { licht:s.licht, co2:s.co2, temperatuur:s.temperatuur };
     else s.referentie = null;
@@ -483,6 +575,7 @@ startProef({
       ['CO₂ verschuift het plafond','<p>Bij veel licht kan de plant met meer CO₂ meer vastleggen. Bij weinig licht liggen de netto curves op elkaar.</p>',{zicht:'grafiek',licht:1400,co2:1000,referentie:{licht:1400,co2:420,temperatuur:25}}],
       ['Temperatuur en compensatiepunt','<p>Bij een lage of hoge temperatuur is de bruto snelheid lager. De celademhaling neemt in dit bereik toe met temperatuur. Bij het <strong>compensatiepunt</strong> is netto nul.</p>',{zicht:'grafiek',as:'temperatuur',temperatuur:37,licht:1000,co2:900}]
     ]}
+    ,{naam:'Van plant naar bladgroenkorrel',stappen:Object.entries(zoomStappen).map(([zoom,[titel,,,tekst]])=>[titel,`<p>${tekst}</p>${zoom==='plant'?'<p><a href="https://www.youtube.com/watch?v=RUq-OmqVArk" target="_blank" rel="noopener noreferrer">Bekijk de bijbehorende lesvideo (YouTube)</a>.</p>':''}`,{zicht:'zoom',zoom}])}
   ],
   routes:[
     { naam:'Fotosynthese en het blad', doel:'De reactie in woorden, bladgroen en huidmondjes. Basisstof vmbo.', vragen:routeBlad },
