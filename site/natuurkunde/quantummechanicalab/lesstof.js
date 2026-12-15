@@ -30,6 +30,32 @@ export const lesstof = {
         'Schermpositie y = L tan θ. Het faseverschil hangt af van sin θ.', 'Voor kleine θ in radialen zijn tan θ en sin θ bijna gelijk.')
     ]
   },
+  onbepaaldheid: {
+    verdieping: 'De spreidingen zijn standaardafwijkingen. Voor elke golf in de tijd geldt Δt·Δf ≥ 1/(4π). Voor elke golf in de ruimte geldt hetzelfde voor Δx en de spreiding in 1/λ. Met p = h/λ volgt Δx·Δp ≥ h/(4π). Een Gaussische golf haalt precies de kleinste waarde. Andere vormen zitten erboven.',
+    doel: 'Ontdek waarom een golf niet tegelijk een scherpe plaats en een scherpe golflengte heeft.',
+    hulp: 'Kies een deel en werk van 1 naar 4. Je begint met geluid. Daarna kijk je naar golven van elektronen.',
+    grenzen: 'Dit onderdeel is verdieping. In de syllabus natuurkunde vwo 2026 staat de onbepaaldheidsrelatie alleen in de algemene eindterm van F1, zonder formule. Buiging bij één spleet, de golflengte van De Broglie en het deeltje in een put horen wel bij de specificaties. Controleer de syllabus van het examenjaar van je leerlingen. Model: alle spreidingen zijn standaardafwijkingen. De tonen en elektronen hebben een Gaussische verdeling met de kleinst mogelijke spreiding. Het geluid is een vergelijking: ook daar komt de grens uit het golfkarakter, maar er is geen kansverdeling. Een som van een eindig aantal golven herhaalt zich. De metingen zijn willekeurige trekkingen. Een gemeten product kan daardoor iets onder h/(4π) uitkomen. De stofkorrel heeft een gekozen massa van 10⁻¹² kg.',
+    stappen: [
+      ['Klap en toon', 'Een klap heeft een duidelijk tijdstip, maar geen duidelijke toonhoogte. Een lange toon heeft een duidelijke toonhoogte, maar geen scherp tijdstip. Een kort geluid bevat namelijk veel verschillende frequenties.', { deel: 'toon', dt: 2 }],
+      ['Een piek uit golven', 'Een smalle piek maak je door veel golven met verschillende golflengtes op te tellen. Volgens De Broglie hoort bij elke golflengte een impuls: p = h/λ. Een scherpe plaats geeft dus een grote spreiding in impuls.', { deel: 'golven', aantal: 15, breed: 16 }],
+      ['Geen meetfout', 'Je meet bij de ene helft van de elektronen de plaats en bij de andere helft de impuls. Geen enkel elektron wordt twee keer gemeten. Toch geeft een kleine Δx een grote Δp. De spreiding hoort bij de toestand van het elektron.', { deel: 'meten', dx: .15, metingen: 1000 }],
+      ['Elektron of voetbal', 'Er geldt Δx · Δp ≥ h/(4π). Met Δv = Δp/m zie je het verschil. Een elektron is heel licht en krijgt een grote Δv. Bij een voetbal is Δv te klein om te merken.', { deel: 'deeltje', deeltje: 'voetbal' }]
+    ],
+    vragen: [
+      kies('Voorspel', 'Een geluid wordt tien keer zo kort. Wat gebeurt er met de kleinst mogelijke Δf?',
+        ['Tien keer zo groot', 'Tien keer zo klein', 'Blijft gelijk'], 0, 'Het product van Δt en Δf heeft een vaste ondergrens.', 'Δf is minstens 1/(4πΔt). Een tien keer zo kleine Δt geeft een tien keer zo grote ondergrens.'),
+      kies('Vergelijk', 'Golfpakket A is smal en golfpakket B is breed. Beide hebben de kleinst mogelijke Δp. Welk pakket heeft de grootste Δp?',
+        ['Pakket A', 'Pakket B', 'Even groot'], 0, 'Voor een smalle piek heb je veel verschillende golflengtes nodig.', 'Pakket A heeft de kleinste Δx. Daar hoort de grootste Δp bij.'),
+      kies('Verklaar', 'Waarom heeft een golf met precies één golflengte geen bepaalde plaats?',
+        ['De golf is overal even sterk', 'De golf beweegt te snel om te meten', 'De meetapparatuur is niet nauwkeurig genoeg'], 0, 'Zet bij Golven optellen het aantal golven op 1.', 'Zo’n golf gaat overal even sterk door. Er is geen plek waar het deeltje vooral zit.'),
+      kies('Lees het beeld', 'Je ziet het toonspectrum van geluid A (vol) en geluid B (streep). Welk geluid duurt het kortst?',
+        ['Geluid A', 'Geluid B', 'Even lang'], 0, 'Een kort geluid bevat veel verschillende frequenties.', 'Geluid A heeft het breedste spectrum. Het duurt dus het kortst.'),
+      reken('Een elektron heeft Δx = 0,20 nm. Bereken de kleinst mogelijke Δp. Gebruik h = 6,63 × 10⁻³⁴ J·s.', 2.64, '× 10⁻²⁵ kg·m/s',
+        'Gebruik Δp = h/(4πΔx). Zet Δx eerst om naar meter. Vul alleen het getal vóór × 10⁻²⁵ in.', '6,63 × 10⁻³⁴ / (4π × 0,20 × 10⁻⁹) = 2,6 × 10⁻²⁵ kg·m/s.', .05),
+      kies('Beoordeel', '“Met een beter meetinstrument kom je onder de grens h/(4π).” Wat vind je van deze uitspraak?',
+        ['Onjuist, want de grens hoort bij de toestand van het deeltje', 'Juist, want de grens komt door meetfouten', 'Juist, maar alleen als je niet tegen het deeltje botst'], 0, 'Denk aan de elektronen die maar één keer gemeten zijn.', 'De spreiding is een eigenschap van de quantumtoestand. Een beter instrument verandert dat niet.')
+    ]
+  },
   golfpakket: {
     verdieping: 'Voor een vrij deeltje geldt iℏ ∂Ψ/∂t = −(ℏ²/2m) ∂²Ψ/∂x². Een impulscomponent met k = p/ℏ heeft hoeksnelheid ω(k) = ℏk²/(2m). Het Gaussische pakket groeit volgens Δx(t) = Δx₀√(1 + (ℏt/(2mΔx₀²))²).',
     doel: 'Volg de beweging en spreiding van een vrij golfpakket.',
@@ -190,6 +216,11 @@ export function oefenvragen(onderdeel, vervolg) {
       const L = [1, 1.5, 3][i];
       return reken(`Bereken Δy bij λ = 600 nm, L = ${format(L)} m en d = 0,60 mm. Gebruik de kleine-hoekbenadering.`,
         L, 'mm', vragen[4].hint, `λL/d = ${format(L)} mm.`);
+    },
+    onbepaaldheid() {
+      const [dx, dp] = [['0,10', 5.28], ['0,25', 2.11], ['0,50', 1.06]][i];
+      return reken(`Een elektron heeft Δx = ${dx} nm. Bereken de kleinst mogelijke Δp. Gebruik h = 6,63 × 10⁻³⁴ J·s.`,
+        dp, '× 10⁻²⁵ kg·m/s', vragen[4].hint, `6,63 × 10⁻³⁴ / (4π × ${dx} × 10⁻⁹) = ${format(dp)} × 10⁻²⁵ kg·m/s.`, .05);
     },
     golfpakket() {
       const sigma = [0.5, 1, 2.5][i];
