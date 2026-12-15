@@ -15,7 +15,7 @@ import {bindGestures,bindTouchActions,boundedCamera} from './gestures.mjs';
 import {selectedRoom,defaultFinish,houseCameraBounds} from './house.mjs';
 import {renderHouse} from './house-renderer.mjs';
 import {bindHouseUI} from './house-ui.mjs';
-import {OUTSIDE,outdoorItems,fitsOutdoor,placeOutdoor,storeOutdoor,startProject,estateCameraLimits} from './estate.mjs';
+import {OUTSIDE,outdoorItems,fitsOutdoor,placeOutdoor,rotateOutdoor,storeOutdoor,startProject,estateCameraLimits} from './estate.mjs';
 import {estateRules,projectType} from './estate-config.mjs';
 import {renderEstate} from './estate-renderer.mjs';
 import {parkingGarage,placementLocked} from './parkeren.mjs';
@@ -409,7 +409,7 @@ $('room-mode').onchange=()=>setMode($('room-mode').value);
 $('room-style').onchange=()=>{const style=$('room-style').value;if(state.design.mode==='own')transact(s=>{s.design.style=style;Object.assign(selectedRoom(s),defaultFinish(style));});else setMode(style);};
 for(const key of ['filter-style','filter-category'])$(key).onchange=()=>{shopLimit=24;inventoryLimit=24;detailOpen=false;render();};
 for(const [id,label]of Object.entries(categories)){const o=document.createElement('option');o.value=id;o.textContent=label;$('filter-category').append(o);}
-$('rotate').onclick=async()=>{const i=chosen(),p=i?.placement;if(!i)return;const allowed=product(i.catalogId).rotations,next=allowed[(allowed.indexOf(rotation)+1)%allowed.length];if(p&&!(await transact(s=>outside()?placeOutdoor(s,selected,p.x,p.y,next):place(workspace(s),selected,p.roomId,p.x,p.y,next))).ok)return;rotation=next;preview=null;render();tell(outside()?'Buitenobject gedraaid.':'Meubel gedraaid. Wanddecoratie moet bij een passende achterwand blijven.');};
+$('rotate').onclick=async()=>{const i=chosen(),p=i?.placement;if(!i)return;const allowed=product(i.catalogId).rotations,next=allowed[(allowed.indexOf(rotation)+1)%allowed.length];if(p&&!(await transact(s=>outside()?rotateOutdoor(s,selected,next):place(workspace(s),selected,p.roomId,p.x,p.y,next))).ok)return;rotation=next;preview=null;render();tell(outside()?'Buitenobject gedraaid.':'Meubel gedraaid. Wanddecoratie moet bij een passende achterwand blijven.');};
 $('store').onclick=async()=>{if((await transact(s=>outside()?storeOutdoor(s,selected):store(workspace(s),selected))).ok){preview=null;tell((outside()?'Buitenobject':'Meubel')+' opgeborgen. Je vindt het terug in de inventaris.');}};
 $('cancel').onclick=()=>{selected=null;draft=null;preview=null;render();(currentTile()??$('open-inventory')).focus();tell('Keuze gewist.');};
 $('power').onclick=async()=>{if((await transact(s=>{const item=workspace(s).inventory.find(i=>i.id===selected);item.powered=item.powered===false;})).ok)tell('Verlichting aangepast.');};

@@ -1,5 +1,5 @@
 import { categorieen, statussen, pixels, begrens, pinchExponent, si, getal, macht, wetenschappelijk, alsDiameter } from './metingen.js';
-import { beelden } from './beelden.js';
+import { beelden, schaalRasterbeelden, schaalModelVoor } from './beelden.js';
 import { detailbeeldenVoor, detailAtlas } from './detailbeelden.js';
 import { alleDetailbeeldenVoor, heeftDetailtype } from './objectbeelden.js';
 import { maakWerkvormen, bekend } from './werkvormen.js';
@@ -20,7 +20,15 @@ const fullscreen = $('#fullscreen');
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const clamp = (value,min,max) => Math.max(min, Math.min(max,value));
 const imageCache = new Map();
-const maxImages = 12;
+const schaalAssets = new Map();
+function schaalAsset(o){
+ if(!schaalAssets.has(o.id)){
+   const beeld=Object.hasOwn(beelden,o.id)?beelden[o.id]:null;
+   schaalAssets.set(o.id,schaalRasterbeelden[o.id]||(beeld&&!beeld.foto?beeld:schaalModelVoor(o)));
+ }
+ return schaalAssets.get(o.id);
+}
+const maxImages = 24;
 const maxVisible = 20;
 const buttons = new Map();
 const labelWidths = new Map();
@@ -39,8 +47,8 @@ const currentList = () => tab === 'vrij' ? visibleItems : objects;
 const rangeLabel = o => o.bereik || 'Afgeronde referentiewaarde';
 
 function imageFor(o){
- const asset=Object.hasOwn(beelden,o.id)?beelden[o.id]:null;
- if(!asset || asset.foto)return null;
+ const asset=schaalAsset(o);
+ if(!asset)return null;
  let entry=imageCache.get(o.id);
  if(!entry){
    const img=new Image();
@@ -95,12 +103,22 @@ function updateCandidates(w,h){
 function place(o,size,w,h,occupied){
  if(!labelWidths.has(o.id))labelWidths.set(o.id,Math.ceil(textMetrics.measureText(o.naam).width)+14);
  const width=Math.min(w-24, Math.max(44,labelWidths.get(o.id)+8));
+ const asset=schaalAsset(o);
  const entry=imageCache.get(o.id);
- // De diameter ligt over de beeldbreedte. De natuurlijke verhouding bepaalt alleen de hoogte.
- const vertical = /^(hoogte|tophoogte|waterdiepte|architectonische)/.test(o.maat);
- const height = entry?.state === 'ready' ? size * entry.img.naturalHeight / entry.img.naturalWidth : vertical ? size : 14;
- const radius=(vertical?14:size)/2, halfHeight=height/2;
- const halfWidth=4+Math.max(radius,width/2);
+ const illustrated=asset&&!asset.foto&&entry?.state!=='error';
+ const upright=illustrated ? asset.as==='hoogte' : /hoogte|waterdiepte/.test(o.maat);
+ const ratio=entry?.state==='ready' ? entry.img.naturalWidth/entry.img.naturalHeight : asset?.verhouding||1;
+ // Draai een hoogtebeeld alleen als het rechtop niet past; de maat blijft exact.
+ const rotated=Boolean(upright&&illustrated&&size>h-68);
+ const vertical=upright&&!rotated;
+ const fraction=entry?.fallbackUsed?1:asset?.asFractie||1;
+ const imageWidth=illustrated?(upright?size*ratio:size/fraction):0;
+ const meetBegin=entry?.fallbackUsed?0:(asset?.asBegin||0)*imageWidth;
+ const imageHeight=illustrated?(upright?size:imageWidth/ratio):0;
+ const shapeWidth=illustrated?(rotated?imageHeight:imageWidth):vertical?14:size;
+ const height=illustrated?(rotated?imageWidth:imageHeight):vertical?size:14;
+ const radius=shapeWidth/2, halfHeight=height/2;
+ const halfWidth=4+Math.max(radius+(vertical&&illustrated?12:0),width/2);
  const edge=8;
  const labelRoom=60;
  const xMin=halfWidth+4, xMax=w-xMin;
@@ -121,7 +139,7 @@ function place(o,size,w,h,occupied){
      if(left<bounds.right&&right>bounds.left&&top<bounds.bottom&&bottom>bounds.top)continue candidate;
    }
    return {
-     o,x,y,size,height,vertical,
+     o,x,y,size,height,vertical,rotated,imageWidth,meetBegin,
      shape:{left:x-radius,right:x+radius,top:y-halfHeight,bottom:y+halfHeight},
      label:{left:x-width/2,top:y+halfHeight+4,width},
      bounds:{left,right,top,bottom}
@@ -161,16 +179,18 @@ function updateButton(p){
  button.setAttribute('aria-expanded',String(tab==='vrij'&&!detail.hidden&&o.id===selectedId));
 }
 function drawShape(p) {
- const {o,x,y,size,shape,vertical} = p;
+ const {o,x,y,size,shape,vertical,rotated,imageWidth,meetBegin} = p;
  const img = imageFor(o);
  if (img) {
    const layerWidth=Math.min(320,img.naturalWidth);
    if (!img.isConnected) {
      img.width=layerWidth;
-     img.height=Math.round(layerWidth*img.naturalHeight/img.naturalWidth);
+     img.style.height=(layerWidth*img.naturalHeight/img.naturalWidth)+'px';
      scene.prepend(img);
    }
-   img.style.transform='translate('+shape.left+'px,'+shape.top+'px) scale('+size/layerWidth+')';
+   img.dataset.schaalbeeld=o.id;
+   const factor=imageWidth/layerWidth;
+   img.style.transform='translate('+(rotated?shape.right:shape.left)+'px,'+shape.top+'px) '+(rotated?'rotate(90deg) ':'')+'scale('+factor+')';
  }
  let line=rules.get(o.id);
  if (!line) {
@@ -179,9 +199,12 @@ function drawShape(p) {
    rules.set(o.id,line);
    scene.append(line);
  }
+ line.dataset.objectMaat=o.id;
+ line.classList.toggle('verticaal',vertical);
+ line.style[vertical?'width':'height']='';
  line.classList.toggle('gekozen',o.id===selectedId);
  line.style[vertical?'height':'width']=size+'px';
- const left=vertical ? x-5 : shape.left;
+ const left=vertical ? img ? shape.right+3 : x-5 : shape.left+(img?meetBegin:0);
  const top=vertical ? shape.top : img ? shape.bottom-2 : y-5;
  line.style.transform='translate('+left+'px,'+top+'px)';
 }
@@ -202,7 +225,7 @@ function draw() {
  if (Math.abs(Number(zoom.value)-target)>.00501) zoom.value = target;
 
  const visible = currentList().map(o => ({o,size:pixels(o.meter,center)}))
-   .filter(p => p.size >= 3 && p.size <= w-22 && (!beelden[p.o.id] || p.size < h-66))
+   .filter(p => p.size >= 3 && p.size <= Math.max(w-22,h-68))
    .sort((a,b) => Number(b.o.id===cameraAnchorId)-Number(a.o.id===cameraAnchorId) || b.size-a.size);
  const placements = [];
  for (const {o,size} of visible) {
@@ -226,9 +249,10 @@ function draw() {
    updateButton(p);
  }
  const leeg = center < -18 && !placements.length ? ' Hier staan nog geen gemeten objectmaten in de catalogus.' : '';
+ const gedraaid = placements.some(p=>p.rotated) ? ' Hoge beelden zijn waar nodig gedraaid om te passen.' : '';
  const message = (selectedId && !shown.has(selectedId) && tab === 'vrij' ? 'Gekozen object buiten beeld. ' : '') +
    (placements.length ? placements.length + ' maten in beeld. ' : 'Geen passende maat in beeld. ') +
-   'De balk is 100 px. Tussenruimtes zijn vrij gekozen.' + leeg;
+   'De balk is 100 px. Tussenruimtes zijn vrij gekozen.' + gedraaid + leeg;
  if (status.firstChild.data !== message) status.firstChild.data = message;
  if (target !== center) render();
 }
@@ -264,15 +288,19 @@ function link(href, text) {
  return a;
 }
 function updateCredit(o) {
- const asset = beelden[o.id];
+ const asset = schaalAsset(o);
  const entry = imageCache.get(o.id);
  const credit = $('#credit');
  if (!asset || asset.foto || entry?.state === 'error') {
    credit.textContent = 'Zoombeeld: maatstreep op schaal.';
    return;
  }
+ if (asset.schema) {
+   credit.textContent = 'Zoombeeld: '+asset.alt+'. Dit is een schaalmodel, geen foto.';
+   return;
+ }
  if (entry?.fallbackUsed) {
-   credit.textContent = 'Zoombeeld: oorspronkelijke schematische SVG van Oefenlab.';
+   credit.textContent = asset.fallbackSchema ? 'Zoombeeld: schematisch schaalmodel van Oefenlab.' : 'Zoombeeld: oorspronkelijke schematische SVG van Oefenlab.';
    return;
  }
  credit.replaceChildren('Zoombeeld: ',link(asset.bron,asset.credit));

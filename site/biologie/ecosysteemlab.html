@@ -87,7 +87,8 @@ h1,h2,h3{text-wrap:balance}
 .grid{display:grid;grid-template-columns:290px minmax(0,1fr) 370px;gap:14px;align-items:start}
 .col{display:flex;flex-direction:column;gap:14px;min-width:0}
 @media (max-width:1280px){.grid{grid-template-columns:280px minmax(0,1fr)} .col-right{grid-column:1 / -1;display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}}
-@media (max-width:860px){.grid{grid-template-columns:minmax(0,1fr)} .col-right{display:flex}}
+#landscapeJump{display:none}
+@media (max-width:860px){.grid{grid-template-columns:minmax(0,1fr)} .col-right{display:flex} #landscapeJump{display:inline-flex}}
 
 /* events */
 .events{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:6px}
@@ -283,6 +284,7 @@ dialog#uitleg::backdrop{background:rgba(22,35,59,.45)}
         <button class="btn btn-next" id="btnNext" type="button">Volgende ronde ▶</button>
         <button class="btn-ghost" type="button" data-open-uitleg>Uitleg</button>
         <button class="btn-ghost" type="button" id="btnNew">Nieuw spel</button>
+        <button class="btn-ghost" type="button" id="landscapeJump" aria-controls="landscape">Bekijk leefomgeving</button>
       </div>
     </header>
 
@@ -444,7 +446,7 @@ details.docent.uitklap{max-width:1000px;margin:24px 0}details.docent.uitklap .th
 <!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
 <details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
 <summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
-<p>Bestuur een bos of de Noordzee met zestien soorten. Verander licht, water en de invloed van de mens en ontdek hoe het voedselweb samenhangt.</p>
+<p>Onderzoek het bos, de Noordzee en weide met sloot. Verander licht, water en menselijk beheer en ontdek hoe voedselweb en kringlopen samenhangen.</p>
 <p>Biologie · Ecologie · beide</p>
 <p>Wat je hier leert:</p>
 <ul><li>Je kunt een voedselketen en een voedselweb lezen: producent, planteneter, vleeseter, alleseter en toppredator.</li><li>Je kunt uitleggen wat reducenten doen en hoe koolstof en stikstof een kringloop maken.</li><li>Je kunt uitleggen waarom er bij elke stap in een voedselketen energie verloren gaat (vuistregel: ongeveer 10% gaat door).</li><li>Je kunt voorspellen hoe een ingreep (boskap, overbevissing, een plaag) doorwerkt in een voedselweb.</li><li>Je kunt uitleggen hoe abiotische factoren zoals licht, neerslag en zoutgehalte een ecosysteem beïnvloeden.</li><li>Je kunt uitleggen hoe te veel mest in water kan leiden tot veel algen en een tekort aan zuurstof.</li><li>Je kunt uitleggen waarom een specialist kwetsbaarder is dan een soort die veel verschillend voedsel eet.</li></ul>
@@ -1909,7 +1911,8 @@ $('simHost').insertAdjacentHTML('beforeend','<p id="saveNote" class="small muted
 $('btnStart').addEventListener('click',()=>{U.G.oldLog=[];free=snapshot();scene();persist();});
 // Keep selection, chart and pending event snapshots current after the original handlers.
 document.addEventListener('click',e=>{if(e.target.closest('.node,[data-sel],[data-chart],.ev')){scene();persist();}});
-if(matchMedia('(max-width:650px)').matches){document.querySelector('.web-details').open=false;$('landscape').open=false;}
+if(matchMedia('(max-width:650px)').matches)document.querySelector('.web-details').open=false;
+$('landscapeJump').onclick=()=>{const landscape=$('landscape');landscape.open=true;landscape.querySelector('summary').focus({preventScroll:true});landscape.scrollIntoView({block:'start'});};
 try{const saved=JSON.parse(localStorage.getItem(storage)||'null');if(saved&&saved.v===2){done=saved.done||{};if(saved.free){saved.free.st=unpack(saved.free.st);if(saved.free.st)free=saved.free;}if(saved.pr&&missions.some(m=>m.id===saved.pr.id)){saved.pr.snap.st=unpack(saved.pr.snap.st);if(saved.pr.reference)saved.pr.reference=unpack(saved.pr.reference);if(saved.pr.snap.st)pr=saved.pr;}if(['oefenen','vrij','uitleg'].includes(saved.active))active=saved.active;}}catch(e){}
 // Deeplink vanuit Zo leer je dit: ?tab=oefen, ?tab=vrij of ?tab=uitleg
 {const u=new URLSearchParams(location.search).get('tab'),m={oefen:'oefenen',oefenen:'oefenen',vrij:'vrij',uitleg:'uitleg'};if(m[u])active=m[u];}

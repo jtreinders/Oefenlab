@@ -36,7 +36,9 @@ test('NT2 dekt het volledige alfabet, vier niveaus en de vakwoorden met passende
 
 test('alle gesprekssituaties hebben twee afzonderlijke vervolgvragen en een grammaticale valkuil', () => {
   for (const rijen of Object.values(gesprekken)) {
-    assert.equal(new Set(rijen.map(r=>r.id)).size,12);
+    assert.equal(new Set(rijen.map(r=>r.id)).size,rijen.length);
+    assert.equal(rijen.length,Object.values(gesprekken)[0].length);
+    assert.ok(rijen.every(r=>r.takken.every(t=>t.afsluiting)),'elke route heeft een afsluiting');
     assert.deepEqual([...new Set(rijen.map(r=>r.niveau))],['A1','A2','B1']);
     for (const g of rijen) {
       assert.equal(new Set(g.takken.map(t=>t.vraag)).size,2,g.id);
