@@ -87,7 +87,10 @@ Er is geen wijziging aan het lab of de Nederlandse leestekstencatalogus.
   De acht oude paren hebben ook `markeringen` (3 of 4 fragmenten; niet elke
   oude tekst heeft een aanspreekvorm of afsluiting, en een waarde mag een lijst
   zijn, zoals twee keer `woordkeuze`). De acht oude betogen hebben geen
-  `mening_geen_argument`; hun overige zinnen zijn toelichting.
+  `mening_geen_argument`. Elke zin van een betoog heeft een rol (#1523): een
+  conclusie na het feit staat bij `argumenten`; een zin die een argument verder
+  uitlegt staat in `toelichting` (lijst). In het lab telt een toelichting ook
+  goed als de leerling een argument zoekt.
 - Vaste formuleringen: `opdracht.modelantwoord` is de juiste betekenis;
   `afleiders` bevat drie foute betekenissen (`tekst`, `soort`), waaronder
   de letterlijke lezing. Hussel de vier opties in het lab, want de bron

@@ -121,7 +121,7 @@ def aanvullend_taalmateriaal(taal):
     drie = 0
     for r in extra:
         if r['type'] == 'betoog':
-            fragmenten = [r['standpunt'], r['feit'], r['mening_geen_argument'], *r['argumenten']]
+            fragmenten = [r['standpunt'], r['feit'], r['mening_geen_argument'], *r['argumenten'], *r.get('toelichting', [])]
             markeringen(r['tekst'], fragmenten, r['id'])
             midden_achter += r['tekst'].index(r['standpunt']) > r['tekst'].index(r['argumenten'][0])
             drie += len(r['argumenten']) == 3
@@ -176,7 +176,7 @@ def build():
                 and 2 <= len(set(r['argumenten'])) <= 3,
                 f"Betoog mist opbouw of argumenten: {r['id']}")
             if 'mening_geen_argument' not in r:
-                markeringen(r['tekst'], [r['standpunt'], r['feit'], *r['argumenten']], r['id'])
+                markeringen(r['tekst'], [r['standpunt'], r['feit'], *r['argumenten'], *r.get('toelichting', [])], r['id'])
         if r['type'] in ('formeel', 'informeel'):
             paren.setdefault(r['paar_id'], []).append(r)
         if r['type'] in ('uitdrukking','spreekwoord'):

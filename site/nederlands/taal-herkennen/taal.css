@@ -29,6 +29,7 @@ mark.kenmerk sup{font-size:.62rem;font-weight:700;color:var(--vak);margin-left:2
 mark.fout,.zin.fout{background:var(--badwash);box-shadow:inset 0 -2px 0 var(--bad)}
 .zin.rol-standpunt{background:var(--wash);box-shadow:inset 0 -3px 0 var(--vak);border-radius:4px}
 .zin.rol-argument{background:var(--ol-good-bg,#e3f0dd);box-shadow:inset 0 -2px 0 var(--good);border-radius:4px}
+.zin.rol-toelichting{background:#eef1f4;box-shadow:inset 0 -2px 0 #5b6573;border-radius:4px}
 .zin.rol-feit{background:#e3eefb;box-shadow:inset 0 -2px 0 #2f6db5;border-radius:4px}
 .zin.rol-mening{background:#fff3bf;box-shadow:inset 0 -2px 0 #a16207;border-radius:4px}
 .rollabel{font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.03em;margin-left:4px;color:var(--muted)}
