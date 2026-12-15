@@ -8502,5 +8502,26 @@
       "proefjes/beeld/zout-op-ijs-na.webp",
       "proefjes/beeld/zout-op-ijs-voor.webp"
     ]
+  },
+  {
+    "id": "blok2-nl-20261214",
+    "publicatiedatum": null,
+    "titel": "Nederlands: onregelmatige werkwoorden, betogen en stijlfouten verbeterd",
+    "omschrijving": "Onregelmatige werkwoorden oefent nu ook mogen, zeggen, kopen, brengen en zoeken. Bij Taal herkennen heeft elke zin in een betoog een rol; een toelichting bij een argument telt ook goed. Stijlfouten rekent nachecken en weegt zwaar niet meer fout. In de taallabs is de feedback na een verkeerde keuze duidelijker.",
+    "vak": "nederlands",
+    "lab": "nederlands/spelling/onregelmatige-werkwoorden.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/spelling/onregelmatige-werkwoorden.js",
+      "nederlands/spelling/stijlfouten.js",
+      "nederlands/taal-herkennen/taal.js",
+      "nederlands/tekstenbank/data/leerjaar-1.json",
+      "gedeeld/taallab.js"
+    ]
   }
 ]
