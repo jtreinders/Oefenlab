@@ -8813,5 +8813,40 @@
       "natuurkunde/verkeerslab-beeld/weg-spoor.webp",
       "natuurkunde/verkeerslab-beeld/weide.webp"
     ]
+  },
+  {
+    "id": "schaallab-alle-objecten-beeld",
+    "publicatiedatum": null,
+    "titel": "Van atoom tot heelal: alle maten in beeld",
+    "omschrijving": "Bij alle 336 maten zie je nu direct een foto, illustratie of model. Nieuwe kern- en atoommodellen, echte ruimtebeelden en duidelijke schaalroutes; de interactieve schaalvergelijking werkt zoals voorheen.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/schaallab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1707
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "img/schaallab.jpg",
+      "natuurkunde/schaallab/aanvullende-beelden.js",
+      "natuurkunde/schaallab/assets/aanvullende-waarnemingen/maan-514.webp",
+      "natuurkunde/schaallab/assets/aanvullende-waarnemingen/maan-515.webp",
+      "natuurkunde/schaallab/assets/aanvullende-waarnemingen/maan-516.webp",
+      "natuurkunde/schaallab/assets/aanvullende-waarnemingen/maan-802.webp",
+      "natuurkunde/schaallab/assets/aanvullende-waarnemingen/maan-807.webp",
+      "natuurkunde/schaallab/assets/aanvullende-waarnemingen/proxima.webp",
+      "natuurkunde/schaallab/assets/aanvullende-waarnemingen/sb-10199.webp",
+      "natuurkunde/schaallab/assets/aanvullende-waarnemingen/sb-121.webp",
+      "natuurkunde/schaallab/assets/aanvullende-waarnemingen/sb-65.webp",
+      "natuurkunde/schaallab/assets/aanvullende-waarnemingen/sb-94.webp",
+      "natuurkunde/schaallab/index.html",
+      "natuurkunde/schaallab/objectbeelden.js",
+      "natuurkunde/schaallab/schaallab.css",
+      "natuurkunde/schaallab/schaallab.js",
+      "natuurkunde/schaallab/waarnemingen.js"
+    ]
   }
 ]

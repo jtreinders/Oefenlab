@@ -26,8 +26,9 @@
       <section id="vrij" class="card" role="tabpanel" aria-labelledby="tab-vrij">
         <div class="kop"><h2>Vind een object</h2>
           <details class="info"><summary aria-label="Hulp bij zoomen en zoeken">?</summary>
-          <div>Zoom met het wiel, twee vingers, de schuif of de knoppen. Veeg horizontaal door de schaal. Zoek of filter om naar een object te springen. Kies een object om de foto of het model bij de maat te bekijken.</div></details>
+          <div>Zoom met het wiel, twee vingers, de schuif of de knoppen. Veeg horizontaal door de schaal. Zoek of filter om naar een object te springen. Kies een object om meteen de foto of het model naast de maat te bekijken. Via Beeldsoort kun je alleen echte foto’s, waarnemingen of juist modellen tonen.</div></details>
         </div>
+        <button type="button" class="btn sec" id="bekijk-beelden" hidden>Bekijk foto’s en modellen</button>
         <label for="zoek">Zoek op naam of maat</label>
         <input id="zoek" type="search" placeholder="Bijv. rode bloedcel, Mars of diameter">
         <label for="selectie">Toon</label>
@@ -35,6 +36,7 @@
         <div class="filters">
           <label>Categorie<select id="categorie"><option value="">Alle categorieën</option></select></label>
           <label>Soort maat<select id="meetstatus"><option value="">Alle maten</option></select></label>
+          <label>Beeldsoort<select id="beeldsoort"><option value="">Alle beelden</option><option value="waarneming">Foto’s en waarnemingen</option><option value="model">Modellen en illustraties</option></select></label>
         </div>
         <label class="vink"><input type="checkbox" id="alleen-favorieten"> Alleen favorieten</label>
         <label class="vink"><input type="checkbox" id="alleen-beelden"> Alleen objecten met beeld</label>
@@ -43,10 +45,16 @@
         <p id="gevonden" class="small" role="status"></p>
         <section id="detail" hidden aria-labelledby="name">
           <header class="kop"><h3 id="name"></h3><button class="btn sec" id="close" type="button" aria-label="Sluit objectinformatie">×</button></header>
-          <p id="measure"></p><p id="description"></p>
-          <p><a id="source" target="_blank" rel="noopener"></a></p>
-          <div id="objectfoto"></div>
-          <p id="credit" class="small"></p>
+          <div class="detailkern">
+            <div id="objectfoto"></div>
+            <div class="detailmaat">
+              <p id="measure"></p>
+              <p id="description"></p>
+              <p><a id="source" target="_blank" rel="noopener"></a></p>
+              <p id="credit" class="small"></p>
+            </div>
+          </div>
+          <div id="aanvullende-fotos"></div>
           <div class="knoppen">
             <button type="button" class="btn sec" id="favoriet" aria-pressed="false">Favoriet</button>
             <button type="button" class="btn sec" id="vergelijk">Voeg toe aan vergelijking</button>
@@ -91,7 +99,7 @@
         <p>Vrij proberen begint met <em>Bekende dingen</em>: 46 alledaagse en bekende objecten, van DNA en een rode bloedcel tot de Melkweg. Kies <em>Alle maten</em> voor de hele catalogus; een zoekterm of filter zoekt altijd in alle maten.</p>
         <p>Atoomkernen en atomen staan in de bron als straal (ladingsstraal of covalente straal). Op de liniaal staat tweemaal die straal, zodat alles een middellijn is en je eerlijk kunt vergelijken. Bij het object staat de bronwaarde van de straal.</p>
         <p>Oefenen heeft vijf niveaus met elk zes vragen, getrokken uit de bekende objecten: de macht van tien kiezen, de exponent typen, het beeld aflezen met de schaalbalk (het object staat dan in beeld), het verschil in tienmachten en de verhouding uitrekenen. Een maat komt niet twee keer achter elkaar terug. Elk fout antwoord krijgt gerichte feedback.</p>
-        <p>De catalogus bevat metingen (ook uit waarnemingen afgeleid), schattingen, nominale maten en theoretische lengteschalen. Bij elk item staan de meetdefinitie, bron en waar beschikbaar de onzekerheid. Voor objecten zonder schaalbeeld gebruiken we een maatstreep. De aanvullende foto’s en modellen staan bij de objectinformatie en zijn niet op schaal. Ook bij beperkte resolutie gebruiken we de oorspronkelijke maat, niet de afmeting van de foto. De beeldcredits en licenties staan bij de gekozen items.</p>
+        <p>De catalogus bevat metingen (ook uit waarnemingen afgeleid), schattingen, nominale maten en theoretische lengteschalen. Bij elk item staan de meetdefinitie, bron en waar beschikbaar de onzekerheid. Voor objecten zonder schaalbeeld gebruiken we een maatstreep. De foto’s, illustraties en modellen naast de maat zijn niet op schaal. Alleen het zoombeeld vergelijkt maten op schaal. Ook bij beperkte resolutie gebruiken we de oorspronkelijke maat, niet de afmeting van de foto. De beeldcredits en licenties staan bij de gekozen items.</p>
         <p>Onderzoeksvraag: kies twee maten met een verschillend meetbegrip en voorspel hun verhouding. Verklaar vervolgens welke conclusie je wel kunt trekken uit deze vergelijking.</p>
         <p><a id="planetoiden-atlas" href="assets/extra/eso-42-planetoiden.jpg" target="_blank" rel="noopener">Bekijk de ESO-atlas met 42 planetoïden (grote afbeelding)</a>. De vormen komen uit waarnemingen met de VLT.</p>
         <p id="planetoiden-bron" class="small"></p>
@@ -111,10 +119,13 @@
         </div>
         <div class="schaal-einden" aria-hidden="true"><span>10⁻³⁵ m</span><span>10²⁷ m</span></div>
         <p id="status" class="small">Catalogus laden…</p>
-        <button type="button" class="btn sec" id="bekijk-beelden" hidden>Bekijk foto’s en modellen</button>
       </div>
     </aside>
   </main>
+  <dialog id="beeldvergroting" aria-labelledby="beeldvergroting-kop">
+    <form method="dialog" class="kop"><h2 id="beeldvergroting-kop">Beeldvergroting</h2><button class="btn sec" aria-label="Sluit groot beeld">×</button></form>
+    <div id="beeldvergroting-inhoud"></div>
+  </dialog>
 </div>
 
 <!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
