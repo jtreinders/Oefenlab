@@ -432,7 +432,7 @@ window.LEREN_LABS = [
   { id: 'bevolkingslab', titel: 'Bevolking', vak: 'aardrijkskunde', bestand: '../aardrijkskunde/bevolkingslab/index.html', oefen: 'tab',
     banken: [{ bank: 'bevolking', ld: ['piramide', 'natuurlijk', 'migratie', 'groei', 'vergrijzing', 'cohort', 'voorspellen'] }] },
 
-  { id: 'weerlab', titel: 'Weer en klimaat', vak: 'aardrijkskunde', bestand: '../aardrijkskunde/weerlab/index.html',
+  { id: 'weerlab', titel: 'Weer en klimaat', vak: 'aardrijkskunde', bestand: '../aardrijkskunde/weerlab/index.html', oefen: 'tab',
     banken: [{ bank: 'weer-en-klimaat', ld: ['afkoelen', 'regenschaduw', 'kringloop', 'landschap', 'klimaat'] }] },
 
   { id: 'evenwicht', titel: 'Chemisch evenwicht', vak: 'scheikunde', bestand: '../scheikunde/evenwicht/index.html', oefen: 'hash',

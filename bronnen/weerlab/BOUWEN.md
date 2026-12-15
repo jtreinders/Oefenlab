@@ -1,5 +1,16 @@
 # Weerlab — bron, bouwen en controleren
 
+## Eén lab (blok 3, december 2026)
+
+`index.html` is de enige pagina met een interface. De kop (`lab.mjs`) heeft één set tabs **Oefenen · Vrij proberen · Uitleg**
+en de rij *Kies een onderzoek*: Berg en regen (`index.html`), Waterkringloop (`?proef=landschap`), Klimaten van de wereld
+(`?deel=wereld`) en Een regio onderzoeken (`?onderzoek=regio#regio=<id>`). `werkvorm.mjs` bewaart de werkvorm
+(`weerlab_werkvorm`; volgorde: `?tab=`/`#oefen` in de URL, dan hervatten, anders Vrij proberen); `app.mjs` en `wereld.mjs`
+luisteren daarnaar en hebben geen eigen tabs meer. `wereld.html` stuurt door naar `index.html?deel=wereld` en neemt
+zoekdeel en `#regio=` mee, dus alle oude adressen werken. Oefenen is een leerpad met de gedeelde motor
+`site/aardrijkskunde/oefenmotor.js`; de vragen staan in `didactiek/oefenen.mjs`. Onder het leerpad staat het oefendeel van
+het gekozen onderzoek (kringloop-opdrachten, atlasvragen, regio-opdrachten). Snelle test: `node --test bronnen/weerlab/tests/oefenen.mjs`.
+
 ## A6 — Plat (2D) of Bol (3D), en regionaal onderzoek voor iedereen (besluiten JT 12-11-2026)
 
 - `wereld.html` heeft een schakelaar **Plat (2D) · Bol (3D)**. De bol staat in `beeld/wereldbol.mjs`: zelfde kaartlagen,

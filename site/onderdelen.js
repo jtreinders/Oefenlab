@@ -2530,8 +2530,8 @@ window.ONDERDELEN = [
     vak: "aardrijkskunde", onderwerp: "weer",
     titel: "Weer en klimaat",
     schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
-    soort: "Simulatie",
-    tekst: "Volg de lucht van zee over een berg. Waarom is het achter de berg droog?", zoektekst: "Volg de lucht van zee over een berg. Ontdek waar de regen valt. Onderzoek de waterkringloop en vergelijk vijf regio’s in de klimaatatlas, met klimaatdiagrammen en Köppen-klimaten.",
+    soort: "Lab",
+    tekst: "Volg de lucht over een berg. Onderzoek regen, föhn, de waterkringloop en klimaten op de wereld.", zoektekst: "Volg de lucht van zee over een berg. Ontdek waar de regen valt, wat loef en lij zijn en hoe föhn ontstaat. Onderzoek de waterkringloop, vergelijk vijf regio’s op een platte kaart of een bol, met klimaatdiagrammen en Köppen-klimaten, en zoom in op watermoleculen. Oefen in een leerpad.",
     plaatje: "img/weerlab.jpg",
     bestand: "aardrijkskunde/weerlab/index.html"
   },

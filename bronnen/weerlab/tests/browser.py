@@ -34,6 +34,9 @@ with sync_playwright() as pw:
         expect(terug).to_have_count(1)
         assert terug.get_attribute('href').endswith('index.html#vak-aardrijkskunde')
         controle(f'{w}: terug-link naar #vak-aardrijkskunde')
+        # Eén lab (besluit JT 31-10-2026): start in Vrij proberen; Uitleg is een tab in de gedeelde kop.
+        expect(p.locator('#tab-vrij')).to_have_attribute('aria-selected', 'true')
+        p.locator('#tab-uitleg').click()
         # Uitleg: zeven stappen met markering in het landschap
         p.screenshot(path=str(OUT / f'uitleg-{w}.png'), full_page=True)
         doelen = []
@@ -94,7 +97,7 @@ with sync_playwright() as pw:
         expect(p.locator('#berg-uit')).to_have_text('1600 m')
         p.locator('#landschap [data-onderdeel="zee"]').focus(); p.keyboard.press('Enter')
         expect(p.locator('#info-titel')).to_have_text('Zee')
-        p.locator('#tab-vrij').focus(); p.keyboard.press('ArrowLeft')
+        p.locator('#tab-vrij').focus(); p.keyboard.press('ArrowRight')  # volgorde Oefenen · Vrij proberen · Uitleg
         expect(p.locator('#tab-uitleg')).to_have_attribute('aria-selected', 'true')
         controle(f'{w}: toetsenbord (pijltjes, Enter, tabbladen)')
         # animatie pauzeren

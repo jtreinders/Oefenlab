@@ -42,7 +42,8 @@ export function trekRonde(pool, aantal, vorige = [], laatste = null) {
 
 const fmt = n => n.toLocaleString('nl-NL', { maximumFractionDigits: 2 });
 
-export function maakOefenen({ panel, levels, sleutel, toonBeeld, rondeGrootte = 6 }) {
+export function maakOefenen({ panel, levels, sleutel, toonBeeld, rondeGrootte = 6,
+  intro = 'Begin bovenaan. Na een reeks goede antwoorden krijg je minder hulp. Bij veel vragen hoort een beeld van het model.' }) {
   const $ = s => panel.querySelector(s);
   let voortgang = {};
   try {
@@ -100,7 +101,7 @@ export function maakOefenen({ panel, levels, sleutel, toonBeeld, rondeGrootte = 
     const volgende = levels.findIndex((_, n) => !voortgang[n]);
     panel.innerHTML = `<section class="card"><div class="kop"><h2 id="vraagkop" tabindex="-1">Leerpad</h2>
       <details class="info"><summary aria-label="Hulp bij oefenen">?</summary><p>Een ronde telt ${rondeGrootte} vragen. Vijf vragen in één keer goed zonder hint betekent beheerst. Een nieuwe ronde geeft zoveel mogelijk andere vragen.</p></details></div>
-      <p>Begin bovenaan. Na een reeks goede antwoorden krijg je minder hulp. Bij veel vragen hoort een beeld van het model.</p>
+      <p>${intro}</p>
       <ol class="levels">${levels.map((level, i) => `<li><span class="lvnum">${i + 1}</span><div>
       <strong>${level.title}</strong><p>${level.desc}</p><p>${voortgang[i] ? '✓ Beheerst' : 'Nog te beheersen'}</p></div>
       <button type="button" class="btn ${i === volgende ? '' : 'sec'}" data-level="${i}" aria-label="Start ${level.title}">Start</button></li>`).join('')}</ol></section>`;
