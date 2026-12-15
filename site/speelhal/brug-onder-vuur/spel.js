@@ -16,14 +16,19 @@
   let S = null, fase = 'menu';
 
   /* ---------- beelden voor de Modern-stand (Retro tekent alles zelf) ---------- */
-  const BEELD = {}, NAMEN = ['bg-beek.jpg', 'bg-rivier.jpg', 'bg-kloof.jpg', 'mid-beek.webp', 'mid-rivier.webp', 'mid-kloof.webp',
-    'tex-gras-aarde.jpg', 'tex-kademuur.jpg', 'tex-rots.jpg', 'tex-beton.jpg', 'rand-gras.webp', 'pijlerrots.webp',
-    'balk-hout.webp', 'balk-staal.webp', 'balk-wegdek.webp', 'balk-kabel.webp',
-    'voertuig-fiets.webp', 'voertuig-auto.webp', 'voertuig-bus.webp', 'voertuig-vrachtwagen.webp', 'voertuig-zwaar.webp',
-    'hulp-wijst.webp', 'hulp-duim.webp', 'hulp-schrik.webp'];
-  let geladen = 0;
-  NAMEN.forEach(n => { const im = new Image(); im.onload = () => { geladen++; }; im.src = 'beelden/' + n; BEELD[n.split('.')[0]] = im; });
-  const beeldenKlaar = () => geladen === NAMEN.length;
+  const BEELD = new Map();
+  function beeld(naam) {
+    // De Modern-tekenfuncties vragen alleen de beelden op die ze echt gebruiken.
+    // Een ontbrekend beeld houdt geen andere laag of een ander level tegen.
+    if (!BEELD.has(naam)) {
+      const im = new Image();
+      const bestand = /^(bg|tex)-/.test(naam) ? naam + '.jpg' : naam + '.webp';
+      BEELD.set(naam, im);
+      im.src = 'beelden/' + bestand;
+    }
+    const im = BEELD.get(naam);
+    return im.complete && im.naturalWidth > 0 ? im : null;
+  }
   /* Per level: achtergrond, middenlaag, oever en de hoogte (in beeldpunten van het origineel) waar de waterband begint. */
   const DECOR = [
     { bg: 'bg-beek', mid: 'mid-beek', tex: 'tex-gras-aarde', gras: true, band: 622 },
@@ -33,7 +38,9 @@
   const patroon = {};
   function pat(naam, schaal) {
     const k = naam + schaal; if (patroon[k]) return patroon[k];
-    const p = g.createPattern(BEELD[naam], 'repeat'); p.setTransform(new DOMMatrix().scale(schaal)); return (patroon[k] = p);
+    const im = beeld(naam), p = im && g.createPattern(im, 'repeat');
+    if (!p) return null;
+    p.setTransform(new DOMMatrix().scale(schaal)); return (patroon[k] = p);
   }
   const AUTO_BEELD = { fiets: 'voertuig-fiets', auto: 'voertuig-auto', bus: 'voertuig-bus', vracht: 'voertuig-vrachtwagen', tank: 'voertuig-zwaar' };
   const BALK = { weg: ['balk-wegdek', 20], hout: ['balk-hout', 11], staal: ['balk-staal', 13], kabel: ['balk-kabel', 5] };
@@ -233,22 +240,13 @@
     g.setTransform(1, 0, 0, 1, 0, 0);
     g.save(); schud.toepassen(g, dt || 0);
     const L = S.L, retro = M.isRetro();
-    const modern = !retro && beeldenKlaar();
+    const modern = !retro;
     if (modern) tekenDecorModern(L);
     else {
-    // lucht: verloop van nacht naar avondrood, met zwevende lichtjes en een gloed boven de horizon
-      if (retro) {
-        const lucht = g.createLinearGradient(0, 0, 0, H);
-        lucht.addColorStop(0, '#120a2e'); lucht.addColorStop(0.6, '#3b1d5e'); lucht.addColorStop(1, '#ff7a59');
-        g.fillStyle = lucht; g.fillRect(-10, -10, W + 20, H + 20);
-      } else {
-        g.fillStyle = '#120a2e'; g.fillRect(-10, -10, W + 20, H + 20);
-        M.achtergrond(g, W, H, S.t, '#120a2e', '#3b1d5e', '#ff4fd8');
-        const rood = g.createLinearGradient(0, H * 0.45, 0, WATER);
-        rood.addColorStop(0, 'rgba(255,122,89,0)'); rood.addColorStop(1, 'rgba(255,122,89,.85)');
-        g.fillStyle = rood; g.fillRect(-10, H * 0.45, W + 20, WATER - H * 0.45);
-        M.gloed(g, 480, WATER, 260, '#ff9b3d', 0.35);
-      }
+      // Retro: verloop van nacht naar avondrood.
+      const lucht = g.createLinearGradient(0, 0, 0, H);
+      lucht.addColorStop(0, '#120a2e'); lucht.addColorStop(0.6, '#3b1d5e'); lucht.addColorStop(1, '#ff7a59');
+      g.fillStyle = lucht; g.fillRect(-10, -10, W + 20, H + 20);
       // neonraster op de achtergrond
       g.strokeStyle = 'rgba(255,79,216,.10)'; g.lineWidth = 1;
       for (let x = 0; x <= W; x += RASTER) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, WATER); g.stroke(); }
@@ -289,12 +287,13 @@
     for (const s of S.w.staven) {
       if (s.kapot) continue;
       const Mt = F.MAT[s.mat];
-      if (modern) tekenStaafModern(s);
+      const balkbeeld = modern && beeld(BALK[s.mat][0]);
+      if (balkbeeld) tekenStaafModern(s, balkbeeld);
       else {
       g.lineCap = 'round'; g.lineWidth = Mt.dik; g.strokeStyle = kleurStaaf(s);
       g.beginPath(); g.moveTo(s.a.x, s.a.y); g.lineTo(s.b.x, s.b.y); g.stroke();
       }
-      if (!modern && s.mat === 'weg') { g.strokeStyle = 'rgba(255,255,255,.35)'; g.lineWidth = 1; g.setLineDash([6, 6]); g.beginPath(); g.moveTo(s.a.x, s.a.y); g.lineTo(s.b.x, s.b.y); g.stroke(); g.setLineDash([]); }
+      if (!balkbeeld && s.mat === 'weg') { g.strokeStyle = 'rgba(255,255,255,.35)'; g.lineWidth = 1; g.setLineDash([6, 6]); g.beginPath(); g.moveTo(s.a.x, s.a.y); g.lineTo(s.b.x, s.b.y); g.stroke(); g.setLineDash([]); }
       if (krachten && s.belast > 0.05) {
         g.font = '700 12px "Share Tech Mono", monospace'; g.textAlign = 'center'; g.fillStyle = '#fff';
         g.fillText((s.F > 0 ? 'T ' : 'D ') + Math.round(s.belast * 100) + '%', (s.a.x + s.b.x) / 2, (s.a.y + s.b.y) / 2 - 6);
@@ -332,17 +331,27 @@
   }
   /* ---------- Modern: beelden ---------- */
   function tekenDecorModern(L) {
-    const dc = DECOR[S.i] || DECOR[0], bg = BEELD[dc.bg], sc = WATER / dc.band, bw = bg.width * sc;
-    g.drawImage(bg, (W - bw) / 2, 0, bw, bg.height * sc);
+    const dc = DECOR[S.i] || DECOR[0], bg = beeld(dc.bg);
+    // Dek ook bij schudden de canvasranden af. De achtergrond zelf vervangt dit zodra ze klaar is.
+    const lucht = g.createLinearGradient(0, 0, 0, WATER);
+    lucht.addColorStop(0, '#578caf'); lucht.addColorStop(1, '#edc08e');
+    g.fillStyle = lucht; g.fillRect(-10, -10, W + 20, WATER + 10);
+    if (bg) {
+      const sc = WATER / dc.band, bw = bg.width * sc;
+      g.drawImage(bg, (W - bw) / 2, 0, bw, bg.height * sc);
+    }
     // middenlaag: iets kleiner en lichtjes waziger dan de voorgrond (diepte)
-    const mid = BEELD[dc.mid], ms = 0.5, mw = mid.width * ms, mh = mid.height * ms;
-    g.globalAlpha = 0.95; g.drawImage(mid, (W - mw) / 2, WATER - mh + 4, mw, mh); g.globalAlpha = 1;
+    const mid = beeld(dc.mid);
+    if (mid) {
+      const ms = 0.5, mw = mid.width * ms, mh = mid.height * ms;
+      g.globalAlpha = 0.95; g.drawImage(mid, (W - mw) / 2, WATER - mh + 4, mw, mh); g.globalAlpha = 1;
+    }
     // een lichte waas, zodat de brug duidelijk blijft
     g.fillStyle = 'rgba(12,20,40,.18)'; g.fillRect(-10, -10, W + 20, WATER + 10);
     tekenWater();
     // oevers met textuur
     const oever = (pad) => {
-      g.save(); g.fillStyle = pat(dc.tex, 0.5); g.fill(pad);
+      g.save(); g.fillStyle = pat(dc.tex, 0.5) || (S.i === 2 ? '#a6573c' : '#796753'); g.fill(pad);
       const sch = g.createLinearGradient(0, L.dek, 0, H); sch.addColorStop(0, 'rgba(0,0,0,0)'); sch.addColorStop(1, 'rgba(0,0,0,.45)');
       g.fillStyle = sch; g.fill(pad);
       g.strokeStyle = 'rgba(0,0,0,.55)'; g.lineWidth = 2; g.stroke(pad); g.restore();
@@ -351,30 +360,41 @@
     const pr = new Path2D(); pr.moveTo(W + 10, L.dek); pr.lineTo(L.rechts, L.dek); pr.lineTo(L.rechts + 30, H + 10); pr.lineTo(W + 10, H + 10); pr.closePath();
     oever(pl); oever(pr);
     // betonnen landhoofd aan de rand van elke oever
-    const hoofd = (x0, x1) => { g.fillStyle = pat('tex-beton', 0.35); g.fillRect(x0, L.dek, x1 - x0, 46); g.fillStyle = 'rgba(0,0,0,.35)'; g.fillRect(x0, L.dek + 42, x1 - x0, 4); };
+    const beton = pat('tex-beton', 0.35) || '#8e9198';
+    const hoofd = (x0, x1) => { g.fillStyle = beton; g.fillRect(x0, L.dek, x1 - x0, 46); g.fillStyle = 'rgba(0,0,0,.35)'; g.fillRect(x0, L.dek + 42, x1 - x0, 4); };
     hoofd(L.links - 34, L.links); hoofd(L.rechts, L.rechts + 34);
     // masten op de rotsen (kloof) en de rotspijler (rivier)
     for (const [x, y] of L.ankers) if (y < L.dek) {
-      const x0 = x - (x < 480 ? 26 : 0); g.fillStyle = pat('tex-beton', 0.35); g.fillRect(x0, y, 26, L.dek - y);
+      const x0 = x - (x < 480 ? 26 : 0); g.fillStyle = beton; g.fillRect(x0, y, 26, L.dek - y);
       g.fillStyle = 'rgba(0,0,0,.3)'; g.fillRect(x0 + (x < 480 ? 20 : 0), y, 6, L.dek - y);
     }
     for (const [x, y] of L.ankers) if (y > L.dek + 100 && x > L.links + 1 && x < L.rechts - 1) {   // alleen een pijler midden in het water
-      const im = BEELD['pijlerrots'], w = 120, h = w * im.height / im.width;
-      g.drawImage(im, x - w / 2, y - 14, w, Math.max(h, H - y + 14));
+      const im = beeld('pijlerrots');
+      if (im) {
+        const w = 120, h = w * im.height / im.width;
+        g.drawImage(im, x - w / 2, y - 14, w, Math.max(h, H - y + 14));
+      } else {
+        g.fillStyle = '#6e6662'; g.beginPath(); g.moveTo(x - 50, H); g.lineTo(x - 18, y);
+        g.lineTo(x + 18, y); g.lineTo(x + 50, H); g.closePath(); g.fill();
+      }
     }
     // weg op de oevers
-    const wg = BEELD['balk-wegdek'], wh = 16;
+    const wg = beeld('balk-wegdek'), wh = 16;
     for (const [x0, x1] of [[-10, L.links], [L.rechts, W + 10]]) {
-      for (let x = x0; x < x1; x += 256) g.drawImage(wg, 0, 0, Math.min(1024, (x1 - x) * 4), wg.height, x, L.dek - wh / 2, Math.min(256, x1 - x), wh);
+      if (wg) {
+        for (let x = x0; x < x1; x += 256) g.drawImage(wg, 0, 0, Math.min(wg.width, (x1 - x) * wg.width / 256), wg.height, x, L.dek - wh / 2, Math.min(256, x1 - x), wh);
+      } else {
+        g.fillStyle = '#4b4f5c'; g.fillRect(x0, L.dek - 4, x1 - x0, 8);
+      }
     }
-    if (dc.gras) {   // grasrand op de oevers (achter de weg)
-      const gr = BEELD['rand-gras'];
-      for (const [x0, x1] of [[-10, L.links - 34], [L.rechts + 34, W + 10]]) for (let x = x0; x < x1; x += 200) g.drawImage(gr, 0, 0, Math.min(1024, (x1 - x) * 5.12), gr.height, x, L.dek + 6, Math.min(200, x1 - x), 18);
+    const gr = dc.gras && beeld('rand-gras');
+    if (gr) {
+      for (const [x0, x1] of [[-10, L.links - 34], [L.rechts + 34, W + 10]]) for (let x = x0; x < x1; x += 200) g.drawImage(gr, 0, 0, Math.min(gr.width, (x1 - x) * gr.width / 200), gr.height, x, L.dek + 6, Math.min(200, x1 - x), 18);
     }
   }
   /* Een staaf als echte balk: de textuur wordt langs de staaf herhaald. Belasting kleurt hem blauw (trek) of rood (druk). */
-  function tekenStaafModern(s) {
-    const [naam, dik] = BALK[s.mat], im = BEELD[naam];
+  function tekenStaafModern(s, im) {
+    const [, dik] = BALK[s.mat];
     const dx = s.b.x - s.a.x, dy = s.b.y - s.a.y, L = Math.hypot(dx, dy);
     g.save(); g.translate(s.a.x, s.a.y); g.rotate(Math.atan2(dy, dx));
     g.fillStyle = 'rgba(0,0,0,.45)'; g.fillRect(-1, -dik / 2 - 1.5, L + 2, dik + 3);
@@ -386,10 +406,10 @@
   }
   function tekenHulp() {
     if (!hulp || S.fase === 'eind') return;
-    const im = BEELD[hulp.beeld]; if (!im) return;
-    const a = Math.min(1, hulp.t * 2, (6 - hulp.t + 0.4) * 3), h = 120, w = h * im.width / im.height, x = 8, y = 46;   // linksboven: op een telefoon liggen de knoppen onderin
+    const im = beeld(hulp.beeld);
+    const a = Math.min(1, hulp.t * 2, (6 - hulp.t + 0.4) * 3), h = 120, w = im ? h * im.width / im.height : 0, x = 8, y = 46;   // linksboven: op een telefoon liggen de knoppen onderin
     g.globalAlpha = Math.max(0, Math.min(1, a));
-    g.drawImage(im, x, y, w, h);
+    if (im) g.drawImage(im, x, y, w, h);
     // tekstwolkje
     g.font = '700 15px "Atkinson Hyperlegible", sans-serif'; g.textAlign = 'left';
     const woorden = hulp.tekst.split(' '), regels = []; let r = '';
@@ -397,7 +417,7 @@
     regels.push(r);
     const bx = x + w + 6, bh = regels.length * 19 + 14, by = y + 10;
     g.fillStyle = 'rgba(255,255,255,.95)'; g.beginPath(); g.roundRect(bx, by, 324, bh, 10); g.fill();
-    g.beginPath(); g.moveTo(bx, by + 20); g.lineTo(bx - 10, by + 28); g.lineTo(bx, by + 32); g.fill();
+    if (im) { g.beginPath(); g.moveTo(bx, by + 20); g.lineTo(bx - 10, by + 28); g.lineTo(bx, by + 32); g.fill(); }
     g.fillStyle = '#14223a'; regels.forEach((t, k) => g.fillText(t, bx + 12, by + 23 + k * 19));
     g.globalAlpha = 1;
   }
@@ -467,8 +487,8 @@
   function tekenVoertuig(a) {
     const V = a.V, l = V.lengte;
     g.save(); g.translate(a.x, a.y); if (a.hoek) g.rotate(a.hoek);
-    const bn = AUTO_BEELD[a.soort], im = bn && BEELD[bn];
-    if (!M.isRetro() && beeldenKlaar() && im) {
+    const bn = AUTO_BEELD[a.soort], im = !M.isRetro() && bn && beeld(bn);
+    if (im) {
       const w = l * (a.soort === 'fiets' ? 1.5 : 1.35), h = w * im.height / im.width;
       g.drawImage(im, -w / 2, -h + 1, w, h); g.restore(); return;
     }
@@ -477,9 +497,22 @@
       g.beginPath(); g.arc(-8, -6, 6, 0, 7); g.arc(8, -6, 6, 0, 7); g.stroke();
       g.beginPath(); g.moveTo(-8, -6); g.lineTo(0, -16); g.lineTo(8, -6); g.strokeStyle = V.kleur; g.stroke();
     } else if (a.soort === 'tank') {
-      g.fillRect(-l / 2, -20, l, 16); g.strokeRect(-l / 2, -20, l, 16);
-      g.fillRect(-14, -32, 28, 12); g.fillRect(10, -28, 34, 5);
-      g.fillStyle = '#3a3160'; g.fillRect(-l / 2, -6, l, 6);
+      // Civiel zwaar transport: oplegger met rupsgraafmachine, trekker naar rechts.
+      // 'tank' is alleen de bestaande interne sleutel voor golven en gewicht.
+      g.save(); g.scale(l / 100, l / 100);
+      g.fillStyle = '#51729d'; g.fillRect(-50, -12, 73, 5); g.strokeRect(-50, -12, 73, 5);
+      g.fillStyle = '#d37b36'; g.beginPath(); g.moveTo(20, -8); g.lineTo(20, -29);
+      g.lineTo(39, -29); g.lineTo(47, -21); g.lineTo(50, -20); g.lineTo(50, -8); g.closePath(); g.fill(); g.stroke();
+      g.fillStyle = '#9dd2e9'; g.fillRect(25, -25, 12, 8);
+      for (const x of [-43, -30, 21, 43]) { g.beginPath(); g.arc(x, -6, 6, 0, 2 * Math.PI); g.fillStyle = '#07060f'; g.fill(); g.beginPath(); g.arc(x, -6, 2, 0, 2 * Math.PI); g.fillStyle = '#a4aaba'; g.fill(); }
+      g.fillStyle = '#303847'; g.beginPath(); g.roundRect(-42, -20, 40, 8, 4); g.fill();
+      g.fillStyle = '#efb63d'; g.fillRect(-40, -29, 34, 9); g.fillRect(-24, -45, 16, 16);
+      g.fillStyle = '#abd8db'; g.fillRect(-21, -42, 10, 10);
+      g.strokeStyle = '#efb63d'; g.lineWidth = 5; g.lineCap = 'round'; g.beginPath();
+      g.moveTo(-7, -27); g.lineTo(5, -46); g.lineTo(12, -23); g.stroke();
+      g.fillStyle = '#efb63d'; g.beginPath(); g.moveTo(8, -24); g.lineTo(16, -24);
+      g.lineTo(15, -16); g.lineTo(4, -16); g.closePath(); g.fill();
+      g.restore();
     } else {
       const h = a.soort === 'auto' ? 14 : 24;
       g.fillRect(-l / 2, -h - 6, l, h); g.strokeRect(-l / 2, -h - 6, l, h);

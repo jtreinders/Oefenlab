@@ -92,8 +92,12 @@ function vraagTekst(r, rol) {
   const goed = Object.keys(r.rol).filter(z => r.rol[z] === rol);
   return { ask: 'Hoofd- en bijzaken', vraag: rol === 'hoofd' ? 'Klik de zin aan met de <b>hoofdzaak</b>: de belangrijkste informatie van de tekst.' : 'Klik een <b>bijzaak</b> aan: een detail dat je kunt weglaten zonder dat de boodschap verandert.', klik: true, check: z => goed.includes(z),
     hint: rol === 'hoofd' ? 'Vraag je af: wat moet de lezer na het lezen weten of doen?' : 'Laat de zin in gedachten weg. Verandert de boodschap van de tekst? Nee? Dan is het een bijzaak.',
-    uitleg: `${rol === 'hoofd' ? 'Hoofdzaak' : 'Bijzaak'}: <i>${esc(goed[0])}</i>${goed.length > 1 ? ` Ook een bijzaak: <i>${esc(goed[1])}</i>` : ''}`,
-    beeld: (klaar, q) => tekenTekst(r, { klik: !klaar, gekozen: q?.gekozen, fout: q?.fout_keuzes, toon: klaar ? { hoofd: true, bij: true } : null, feedback: klaar, caption: ['Hoofd- en bijzaken', klaar ? 'Hoofdzaak en bijzaken gemarkeerd.' : 'Klik een zin aan in de tekst.'] }) };
+    uitleg: goed.map((zin, i) => `${rol === 'hoofd' ? 'Hoofdzaak' : i === 0 ? 'Bijzaak' : 'Ook een bijzaak'}: <i>${esc(zin)}</i>`).join(' '),
+    beeld: (klaar, q) => tekenTekst(r, {
+      klik: !klaar, gekozen: q?.gekozen, fout: q?.fout_keuzes,
+      toon: klaar ? { hoofd: true, bij: rol === 'bij' } : null,
+      caption: ['Hoofd- en bijzaken', !klaar ? 'Klik een zin aan in de tekst.' : rol === 'hoofd' ? 'Hoofdzaak gemarkeerd.' : 'Hoofdzaak en bijzaken gemarkeerd.']
+    }) };
 }
 
 // ---------- Oefenen ----------
