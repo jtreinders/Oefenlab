@@ -83,6 +83,7 @@
 <!-- /over-dit-onderdeel -->
 <script type="module">
 import * as K from './kern.js';
+import * as B from './beeldstijl.js';
 
 /* ---------- hulpjes ---------- */
 const $=s=>document.querySelector(s);
@@ -91,7 +92,7 @@ const APP='dichtheid';
 const lees=(k,f)=>{try{return JSON.parse(localStorage.getItem(APP+'-'+k)||'null')??f;}catch(e){return f;}};
 const bewaar=(k,v)=>{try{localStorage.setItem(APP+'-'+k,JSON.stringify(v));}catch(e){}};
 const {STOFFEN,VLOEISTOFFEN,VOORWERPEN,komma,gram,dicht}=K;
-const INK='#16233b',GRIJS='#5b6b82',LIJN='#cbd5e1',VAK='#c2410c',WATER='#bfdbfe';
+const INK='#16233b',GRIJS='#5b6b82',LIJN='#cbd5e1',VAK='#c2410c';
 const RUSTIG=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 const svg=$('#beeld');
 const hoofd=t=>t.charAt(0).toUpperCase()+t.slice(1);
@@ -135,24 +136,23 @@ const massaKant=k=>k.g??(k.st?K.massa(k.st,k.n):0);
 const kleurVan=k=>k.kleur||(k.st?STOFFEN[k.st].kleur:'#e5e7eb');
 
 const breedVoor=(n,max)=>{if(n<=max)return n;for(let b=max;b>=3;b--)if(n%b===0)return b;return max;};
-function kubusjes(x,y,n,kleur,breed=4,z=22){breed=breedVoor(n,breed);   // blok uit kubusjes, (x,y) = midden onder
+function kubusjes(x,y,n,kleur,breed=4,z=22,stof=null){breed=breedVoor(n,breed);   // blok uit kubusjes, (x,y) = midden onder
   const k=Math.min(n,breed),rij=Math.ceil(n/breed);let g='';
   for(let i=0;i<n;i++){const c=i%breed,r=Math.floor(i/breed);
-    const bx=x-k*z/2+c*z,by=y-(r+1)*z;g+=`<rect x="${f1(bx)}" y="${f1(by)}" width="${z}" height="${z}" fill="${kleur}" stroke="${INK}" stroke-width="1.3"/>`;}
+    const bx=x-k*z/2+c*z,by=y-(r+1)*z;g+=B.kubusArtefact(bx,by,z,kleur,stof);}
   return {g,h:rij*z,b:k*z};
 }
 function tekenBalans(){
   const sc=SCENE,hoek=waarde('kanteling')*9,rad=hoek*Math.PI/180,cx=320,cy=110,L=200;
   const dx=Math.cos(rad)*L,dy=Math.sin(rad)*L;
   const pl={x:cx-dx,y:cy-dy},pr={x:cx+dx,y:cy+dy};
-  let g=`<rect x="0" y="0" width="640" height="400" fill="#fff"/>`;
-  g+=`<path d="M${cx} ${cy} L${cx-40} 360 L${cx+40} 360 Z" fill="#e2e8f0" stroke="${INK}" stroke-width="2"/><rect x="${cx-90}" y="360" width="180" height="14" rx="4" fill="#cbd5e1" stroke="${INK}" stroke-width="2"/>`;
-  g+=`<line x1="${f1(pl.x)}" y1="${f1(pl.y)}" x2="${f1(pr.x)}" y2="${f1(pr.y)}" stroke="${INK}" stroke-width="6" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="8" fill="${VAK}" stroke="${INK}" stroke-width="2"/>`;
-  for(const [p,k,kant] of [[pl,sc.l,'links'],[pr,sc.r,'rechts']]){
+  let g=B.achtergrond+B.balansBeeld(cx,cy,pl,pr,hoek);
+  // Links en rechts stellen de kubussen hetzelfde volume voor, ook bij sterk verschillende aantallen.
+  const z=Math.max(sc.l.n||0,sc.r.n||0)>10?16:20;
+  for(const [p,k] of [[pl,sc.l],[pr,sc.r]]){
     const schaalY=p.y+120;
-    g+=`<line x1="${f1(p.x-60)}" y1="${f1(schaalY)}" x2="${f1(p.x)}" y2="${f1(p.y)}" stroke="${GRIJS}" stroke-width="1.5"/><line x1="${f1(p.x+60)}" y1="${f1(schaalY)}" x2="${f1(p.x)}" y2="${f1(p.y)}" stroke="${GRIJS}" stroke-width="1.5"/>`;
-    g+=`<path d="M${f1(p.x-75)} ${f1(schaalY)} Q${f1(p.x)} ${f1(schaalY+22)} ${f1(p.x+75)} ${f1(schaalY)} Z" fill="#f1f5f9" stroke="${INK}" stroke-width="2"/>`;
-    if(k&&k.n){const z=k.n>10?16:20,b=kubusjes(p.x,schaalY+2,k.n,kleurVan(k),5,z);g+=b.g;
+    g+=B.schaalBeeld(p.x,p.y,schaalY);
+    if(k&&k.n){const b=kubusjes(p.x,schaalY+2,k.n,kleurVan(k),5,z,k.kleur?null:k.st);g+=b.g;
       const naam=k.naam||(sc.namen!==false&&k.st?STOFFEN[k.st].naam:'');
       if(naam)g+=tekst(p.x,schaalY-b.h-8,esc(naam),INK,'middle',14,'font-weight="700"');
       if(sc.gram!==false)g+=`<rect x="${f1(p.x-46)}" y="${f1(schaalY+20)}" width="92" height="26" rx="6" fill="${INK}"/>`+tekst(p.x,schaalY+38,`${gram(massaKant(k))} g`,'#fff','middle',15,'font-weight="700"');
@@ -165,14 +165,12 @@ function tekenBalans(){
 }
 function tekenWeeg(){
   const sc=SCENE,kleur=sc.st?STOFFEN[sc.st].kleur:(sc.kleur||'#d1d5db');
-  let g=`<rect x="0" y="0" width="640" height="400" fill="#fff"/>`;
-  g+=`<rect x="150" y="300" width="340" height="60" rx="10" fill="#e2e8f0" stroke="${INK}" stroke-width="2"/><rect x="130" y="290" width="380" height="14" rx="6" fill="#cbd5e1" stroke="${INK}" stroke-width="2"/>`;
-  g+=`<rect x="250" y="312" width="140" height="38" rx="6" fill="${INK}"/>`+tekst(320,339,sc.verborgen?'? g':`${gram(sc.g)} g`,'#fff','middle',22,'font-weight="700" font-family="Share Tech Mono, monospace"');
-  const n=sc.n,breed=n>20?8:5,z=n>20?18:n>8?24:36,b=kubusjes(320,290,n,kleur,breed,z);g+=b.g;
+  let g=B.achtergrond+B.digitaleWeegschaal()+tekst(320,339,sc.verborgen?'? g':`${gram(sc.g)} g`,'#fff','middle',22,'font-weight="700" font-family="Share Tech Mono, monospace"');
+  const n=sc.n,breed=n>20?8:5,z=n>20?18:n>8?24:36,b=kubusjes(320,290,n,kleur,breed,z,sc.st);g+=b.g;
   const naam=sc.st?STOFFEN[sc.st].naam:(sc.naam||'');
   g+=tekst(320,290-b.h-14,`${naam?esc(naam)+' · ':''}${sc.cm3?sc.cm3+' cm³':n+' kubusje'+(n===1?'':'s')}`,INK,'middle',16,'font-weight="700"');
   if(sc.cm3&&sc.cm3>n)g+=tekst(320,385,'(getekend: een deel van de kubusjes)',GRIJS,'middle',12);
-  if(sc.uitvergroot){g+=`<rect x="520" y="60" width="60" height="60" fill="${kleur}" stroke="${INK}" stroke-width="2"/>`+tekst(550,140,'1 cm',GRIJS,'middle',13)+`<line x1="520" y1="128" x2="580" y2="128" stroke="${GRIJS}" stroke-width="1.5"/>`+tekst(550,50,'één kubusje',INK,'middle',13,'font-weight="700"');}
+  if(sc.uitvergroot){g+=B.kubusArtefact(520,60,60,kleur,sc.st)+tekst(550,140,'1 cm',GRIJS,'middle',13)+`<line x1="520" y1="128" x2="580" y2="128" stroke="${GRIJS}" stroke-width="1.5"/>`+tekst(550,50,'één kubusje',INK,'middle',13,'font-weight="700"');}
   svg.innerHTML=g;
   svg.setAttribute('aria-label',`Weegschaal met een blok van ${sc.cm3?sc.cm3+' cm³':n+' kubusjes'}${naam?' '+naam:''}. ${sc.verborgen?'De massa is nog verborgen.':'Het blok weegt '+gram(sc.g)+' gram.'}`);
 }
@@ -190,9 +188,9 @@ function puntjes(id,x0,y0,maat,t){
   return g;
 }
 function tekenDeeltjes(t){
-  const sc=SCENE;let g=`<rect x="0" y="0" width="640" height="400" fill="#fff"/>`;
+  const sc=SCENE;let g=B.achtergrond;
   [[sc.a,'A',60],[sc.b,'B',360]].forEach(([id,lt,x])=>{
-    g+=`<rect x="${x}" y="80" width="220" height="220" fill="#fff" stroke="${INK}" stroke-width="3"/>`+puntjes(id,x+6,86,208,t);
+    g+=B.doosjeBeeld(x,80,220)+puntjes(id,x+6,86,208,t);
     g+=tekst(x+110,60,`doosje ${lt}${sc.namen?': '+esc(STOFFEN[id].naam):''}`,INK,'middle',17,'font-weight="700"');
   });
   g+=tekst(320,340,'Even grote doosjes. Donkerder deeltjes zijn zwaarder.',GRIJS,'middle',14);
@@ -209,11 +207,14 @@ function bakMaat(sc){
 }
 function tekenBak(){
   const sc=SCENE,{L,R,T,O,opp}=BAK,s=STOFFEN[sc.st],m=bakMaat(sc);
-  let g=`<rect x="0" y="0" width="640" height="400" fill="#fff"/>`;
-  g+=`<path d="M${L} ${T} L${L} ${O} L${R} ${O} L${R} ${T}" fill="none" stroke="${INK}" stroke-width="3"/>`;
+  const bak={L,R,T,O,opp};
+  let g=B.achtergrond+B.tankAchter(bak)+B.watervulling(bak)+B.waterspiegel(bak);
   const y=A.blokY?A.blokY.nu:m.hang;
-  const b=kubusjes(320,y+m.hb,sc.n,s.kleur,m.breed,m.z);g+=b.g;
-  g+=`<rect x="${L+1.5}" y="${opp}" width="${R-L-3}" height="${O-opp-1.5}" fill="${WATER}" opacity=".55"/><line x1="${L}" y1="${opp}" x2="${R}" y2="${opp}" stroke="#3b82f6" stroke-width="2"/>`;
+  const b=kubusjes(320,y+m.hb,sc.n,s.kleur,m.breed,m.z,sc.st);g+=b.g;
+  // De onderwaterlaag wijzigt geen pixels boven het berekende vloeistofniveau.
+  g+=`<rect x="${L+2}" y="${opp}" width="${R-L-4}" height="${O-opp-2}" fill="url(#dh-onderwater)"/>`
+    +`<path d="M${L+2} ${opp-2}Q${L+7} ${opp+2} ${L+18} ${opp+2}H${R-18}Q${R-7} ${opp+2} ${R-2} ${opp-2}" fill="none" stroke="#598ea5" stroke-width="1.2"/>`
+    +B.tankVoor(bak);
   g+=tekst(320,O+24,'water: 1 gram per kubusje',GRIJS,'middle',14);
   if(y<=m.hang+1)g+=`<line x1="320" y1="0" x2="320" y2="${f1(y)}" stroke="${GRIJS}" stroke-width="2"/>`;
   g+=tekst(560,60,esc(s.naam),INK,'middle',15,'font-weight="700"')+tekst(560,82,`${sc.n} kubusjes`,GRIJS,'middle',13)+tekst(560,102,`${gram(sc.g)} gram`,GRIJS,'middle',13);
@@ -223,13 +224,13 @@ function tekenBak(){
 }
 function tekenToren(){
   const sc=SCENE,lg=K.laagjes(sc.lagen||[]),L=230,R=410,T=40,O=370,hoogte=52;
-  let g=`<rect x="0" y="0" width="640" height="400" fill="#fff"/>`;
+  const toren={L,R,T,O};
+  let g=B.achtergrond+B.tankAchter(toren,true);
   // laagjes van onder naar boven
   let y=O;const randen=[];
   [...lg].reverse().forEach(l=>{const h=hoogte*waarde('laag'+l.id);y-=h;randen.push({l,y,h});
-    g+=`<rect x="${L+3}" y="${f1(y)}" width="${R-L-6}" height="${f1(h)}" fill="${l.kleur}"/>`;
+    g+=B.vloeistofLaag(L+3,y,R-L-6,h,l.kleur);
     if(h>16)g+=`<line x1="${R+6}" y1="${f1(y+h/2)}" x2="${R+24}" y2="${f1(y+h/2)}" stroke="${GRIJS}" stroke-width="1.2"/>`+tekst(R+30,y+h/2+5,`${esc(l.naam)} (${dicht(l.rho)})`,INK,'start',14);});
-  g+=`<path d="M${L} ${T} L${L} ${O} Q${L} ${O+8} ${L+10} ${O+8} L${R-10} ${O+8} Q${R} ${O+8} ${R} ${O} L${R} ${T}" fill="none" stroke="${INK}" stroke-width="3"/>`;
   if(!lg.length)g+=tekst(320,210,'Het glas is leeg.',GRIJS,'middle',16);
   // voorwerpen
   const vw=(sc.voorwerpen||[]);
@@ -239,9 +240,9 @@ function tekenToren(){
     if(!lg.length||p===lg.length)doelY=O-10;
     else{const onder=randen.find(r=>r.l===lg[p]);doelY=onder?onder.y-(p===0?2:0):top;}
     const yy=20+(doelY-20)*waarde('vw'+id),xx=L+30+i*38;
-    if(v.vorm==='moer')g+=`<polygon points="${[0,60,120,180,240,300].map(a=>`${f1(xx+11*Math.cos(a*Math.PI/180))},${f1(yy-9+11*Math.sin(a*Math.PI/180))}`).join(' ')}" fill="${v.kleur}" stroke="${INK}" stroke-width="1.5"/><circle cx="${xx}" cy="${f1(yy-9)}" r="4" fill="#fff" stroke="${INK}"/>`;
-    else g+=`<circle cx="${xx}" cy="${f1(yy-9)}" r="9" fill="${v.kleur}" stroke="${INK}" stroke-width="1.5"/>`;
+    g+=B.torenObject(id,xx,yy-9);
   });
+  g+=B.tankVoor(toren,true);
   if(vw.length)g+=tekst(L-12,O+28,vw.map(id=>VOORWERPEN[id].naam).join(' · '),GRIJS,'start',12);
   svg.innerHTML=g;
   svg.setAttribute('aria-label',lg.length?`Glas met laagjes, van boven naar onder: ${lg.map(l=>l.naam).join(', ')}.${vw.length?' '+vw.map(id=>`De ${VOORWERPEN[id].naam} ${K.plekTekst(VOORWERPEN[id],lg)}.`).join(' '):''}`:'Een leeg glas.');
