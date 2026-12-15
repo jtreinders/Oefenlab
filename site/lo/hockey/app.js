@@ -37,12 +37,12 @@ const tools = {
       return {kop: hoofd(r.hervatting === 'doorspelen' ? 'bal in het spel' : r.hervatting === 'controle' ? 'in het doel' : r.hervatting + ' voor ' + kleurNaam(r.voor)), tekst: r.tekst, overlay: ov};
     }},
   overtreding: {naam: 'Overtreding', start: {A9: [.88, .45], B2: [.9, .48], B1: [.985, .5], bal: [.885, .47]},
-    uitleg: 'Sleep de bal naar de plek van een overtreding door oranje. Kies of hij opzettelijk was en of hij een doelpunt voorkwam.',
-    keuzes: [{id: 'opzet', label: 'Opzettelijk?', opties: [['nee', 'nee'], ['ja', 'ja']]}, {id: 'doel', label: 'Voorkwam hij een doelpunt?', opties: [['nee', 'nee'], ['ja', 'ja']]}],
+    uitleg: 'Sleep de bal naar de plek van een overtreding door oranje. Kies of hij opzettelijk was, of blauw de bal had of kon spelen, en of hij een doelpunt voorkwam.',
+    keuzes: [{id: 'opzet', label: 'Opzettelijk?', opties: [['nee', 'nee'], ['ja', 'ja']]}, {id: 'bal', label: 'Had blauw de bal of kon hij hem spelen?', opties: [['ja', 'ja'], ['nee', 'nee']]}, {id: 'doel', label: 'Voorkwam hij een doelpunt?', opties: [['nee', 'nee'], ['ja', 'ja']]}],
     uitkomst(actors, k) {
       const p = actors.bal;
       if (p.x < 0 || p.x > L || p.y < 0 || p.y > W) return {kop: 'Buiten het veld', tekst: 'Leg de plek van de overtreding in het veld.'};
-      const r = straf(p, 'B', {opzet: k.opzet === 'ja', doelVoorkomen: k.doel === 'ja'});
+      const r = straf(p, 'B', {opzet: k.opzet === 'ja', metBal: k.bal !== 'nee', doelVoorkomen: k.doel === 'ja'});
       const ov = r.hervatting === 'vrije slag' ? {cirkel: {...p, r: 5}} : r.hervatting === 'strafbal' ? {punt: {x: L - VELD.stip, y: W / 2, kleur: '#3f245d'}} : {};
       return {kop: hoofd(r.hervatting) + ' voor blauw', tekst: r.tekst, overlay: ov};
     }},
@@ -60,7 +60,7 @@ const docent = `
   <p><strong>Doel.</strong> Leerlingen leren hockey vanaf het begin: het veld (cirkel, 23-meterlijn, stip), wanneer een doelpunt telt, geen buitenspel, de platte kant, voetfout, afhouden, op de stick slaan, gevaarlijk spel, bal uit (inslaan, vrije slag, lange corner), de vrije slag (5 meter, self-pass, 23-metergebied), strafcorner en strafbal, kaarten en eenvoudig samenspelen. Tactiek (K-1-3-3-3, druk zetten naar de forehand, uitverdedigen) staat als verdieping in <a href="${TACTIEK}">Tactiek bij teamsporten</a>.</p>
   <p><strong>Opbouw.</strong> Vijf onderdelen met een Uitleg in stappen en een leerpad van twee rondes (${Object.values(vragen).flat().length} vragen). In Vrij proberen: telt het doelpunt, bal uit (met de plek van de lange corner), wat volgt na een overtreding van de verdediging, en passlijnen.</p>
   <p><strong>Leerdoelen.</strong> Vmbo LO1/K/4 Spel (doelspelen, regelende taken). Conceptkerndoel 43A beweegthema doelspelen (SLO 2025, nog niet vastgesteld).</p>
-  <p><strong>Spelregels.</strong> Volgens de FIH Rules of Hockey 2026. Internationaal geldt sinds 1 november 2026 de editie 2027; volgens de FIH verandert die de kern van het spel niet, maar de persoonlijke straffen (kaarten) zijn opnieuw ingedeeld. Wanneer de KNHB de editie 2027 invoert, is niet nagegaan. De duur van groen (2 minuten) en geel (minstens 5 minuten) volgt de editie 2026. Vereenvoudiging: "opzettelijk in de cirkel" geeft in de app altijd een strafbal; volgens de regels geldt dat voor een opzettelijke overtreding tegen een tegenstander die de bal heeft of kan spelen. <strong>Nog niet gekeurd door de LO-sectie.</strong></p>
+  <p><strong>Spelregels.</strong> Volgens de FIH Rules of Hockey 2026. Internationaal geldt sinds 1 november 2026 de editie 2027; volgens de FIH verandert die de kern van het spel niet, maar de persoonlijke straffen (kaarten) zijn opnieuw ingedeeld. Wanneer de KNHB de editie 2027 invoert, is niet nagegaan. De duur van groen (2 minuten) en geel (minstens 5 minuten) volgt de editie 2026. Opzettelijk in de cirkel volgt regel 12.4 en 12.5: een strafbal alleen tegen een tegenstander die de bal heeft of kan spelen, anders een strafcorner. <strong>Nog niet gekeurd door de LO-sectie.</strong></p>
   <p><strong>Modelgrenzen.</strong> Het bord kijkt naar het midden van de bal en van de speler. De stick, de hoogte van de bal en opzet kan het bord niet zien; die komen aan bod in de vragen. Een passlijn is vrij als geen tegenstander binnen 2 meter van de rechte lijn staat.</p>
   <p><strong>Beeld.</strong> Op een smal scherm zoomt het bord in; de knop <em>Heel veld</em> zet dat uit. <em>Groot beeld</em> laat het bord schermvullend zien.</p>
   <p><strong>Voortgang.</strong> Alleen in deze browser (localStorage), niets gaat naar een server.</p>

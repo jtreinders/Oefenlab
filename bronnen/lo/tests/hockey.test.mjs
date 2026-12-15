@@ -23,6 +23,10 @@ test('bal uit en straffen', () => {
   assert.equal(straf({x: 85, y: 25}, 'B', {doelVoorkomen: true}).hervatting, 'strafbal');
   assert.equal(straf({x: 72, y: 10}, 'B').hervatting, 'vrije slag');
   assert.equal(straf({x: 72, y: 10}, 'B', {opzet: true}).hervatting, 'strafcorner');
+  // FIH 12.4 en 12.5 (#1596): opzettelijk in de cirkel is alleen een strafbal tegen een speler die de bal heeft of kan spelen.
+  assert.equal(straf({x: 85, y: 25}, 'B', {opzet: true, metBal: true}).hervatting, 'strafbal');
+  assert.equal(straf({x: 85, y: 25}, 'B', {opzet: true, metBal: false}).hervatting, 'strafcorner');
+  assert.equal(straf({x: 85, y: 25}, 'B', {opzet: true}).hervatting, 'strafcorner');
 });
 
 test('vragen kloppen met de regels', () => {
