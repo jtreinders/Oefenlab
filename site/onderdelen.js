@@ -266,7 +266,7 @@ window.ONDERDELEN = [
   {
     vak: "techniek", onderwerp: "mobiliteit",
     titel: "Auto: remmen, sturen en veren", soort: "Lab",
-    schooltype: "vmbo", bouw: "beide", mbo: true, kwaliteitsstatus: "ontwikkeling",
+    schooltype: "vmbo", bouw: "beide", mbo: true,
     tekst: "Kijk in remmen, stuurhuis en wielophanging. Vergelijk remmen met en zonder ABS.",
     zoektekst: "Onderzoek schijfrem, trommelrem, ABS, ESP, stuurbekrachtiging, vering, schokdempers en wielophanging. Geschikt voor vmbo en mbo.",
     plaatje: "img/autotechnieklab.jpg",
@@ -311,7 +311,7 @@ window.ONDERDELEN = [
   {
     vak: "techniek", onderwerp: "bouwtechniek",
     titel: "Kranen, takels en liften", soort: "Lab",
-    schooltype: "vmbo", bouw: "beide", mbo: true, hogeronderwijs: true, kwaliteitsstatus: "ontwikkeling",
+    schooltype: "vmbo", bouw: "beide", mbo: true, hogeronderwijs: true,
     tekst: "Verplaats lasten met een kraan, takel, lier of lift. Meet kracht, stabiliteit en energie.",
     zoektekst: "Onderzoek torenkraan, telescoopkraan, stempels, zwaartepunt, lastmoment, katrollen, lieren, bouwlift en personenlift. Voor vmbo, mbo en verdieping op hbo-niveau.",
     plaatje: "img/hijstechnieklab.jpg",
@@ -320,7 +320,7 @@ window.ONDERDELEN = [
   {
     vak: "techniek", onderwerp: "mobiliteit",
     titel: "Elektrische auto", soort: "Lab",
-    schooltype: "vmbo", bouw: "beide", mbo: true, hogeronderwijs: true, kwaliteitsstatus: "ontwikkeling",
+    schooltype: "vmbo", bouw: "beide", mbo: true, hogeronderwijs: true,
     tekst: "Volg energie van accu tot wiel en onderzoek remenergie, actieradius en hybride aandrijving.",
     zoektekst: "Onderzoek elektrische aandrijving, serie-parallel accupakketten, batterijmanagement, regeneratief remmen, actieradius en hybride topologieën. Voor vmbo, mbo en verdieping op hbo-niveau.",
     plaatje: "img/elektrische-voertuigenlab.jpg",
@@ -365,7 +365,7 @@ window.ONDERDELEN = [
   {
     vak: "techniek", onderwerp: "procesindustrie",
     titel: "Procestechniek", soort: "Lab",
-    schooltype: "vmbo", bouw: "geen", mbo: true, hogeronderwijs: true, kwaliteitsstatus: "ontwikkeling",
+    schooltype: "vmbo", bouw: "geen", mbo: true, hogeronderwijs: true,
     tekst: "Bedien reactoren, scheiders en een fabriek. Meet processtromen en onderzoek storingen.",
     zoektekst: "Dertien interactieve procesproeven voor vmbo, mbo en hbo. Destillatie, raffinage, mengreactor, buisreactor, batchreactor, centrifuge, filtratie, kristallisatie, indampen, drogen, gaswassing, extractie, geïntegreerde procesinstallatie en appelsaplijn. Met massa- en energiebalansen, opbrengst, zuiverheid en rendement.",
     plaatje: "img/procesindustrielab.jpg",
@@ -480,7 +480,7 @@ window.ONDERDELEN = [
 
   {
     vak: "natuurkunde", onderwerp: "geluid",
-    titel: "Geluid", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
+    titel: "Geluid", schooltype: "beide", bouw: "beide",
     soort: "Lab",
     tekst: "Onderzoek trillingen, toonhoogte, echo en decibel met een toongenerator en oscilloscoop.", zoektekst: "Trillingen, je oor, toonhoogte, echo en decibel: onderzoek geluid met een toongenerator en oscilloscoop, en oefen stap voor stap.",
     plaatje: "img/geluidlab.jpg",
@@ -1036,7 +1036,7 @@ window.ONDERDELEN = [
 
   {
     vak: "nederlands", onderwerp: "formuleren",
-    titel: "Zakelijke e-mail", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Zakelijke e-mail", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "Geachte of hoi? u of jij? Schrijf een nette e-mail aan een bedrijf of docent.", zoektekst: "Geachte of hoi? u of jij? Oefen de zakelijke e-mail: aanhef, groet, onderwerpregel, opbouw en formeel schrijven. Leerjaar 1.",
     plaatje: "img/nederlands-zakelijke-email.jpg",
     bestand: "nederlands/spelling/zakelijke-email.html"
@@ -1864,7 +1864,7 @@ window.ONDERDELEN = [
   {
     vak: "natuurkunde", onderwerp: "materie",
     titel: "Gassen en druk",
-    schooltype: "beide", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    schooltype: "beide", bouw: "bovenbouw",
     soort: "Lab",
     tekst: "Gas en druk in het deeltjesmodel. Voor havo/vwo ook de gaswetten en de algemene gaswet.",
     plaatje: "img/gaslab.jpg",
@@ -1873,7 +1873,7 @@ window.ONDERDELEN = [
   {
     vak: "natuurkunde", onderwerp: "materie",
     titel: "Materiaaleigenschappen",
-    schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
+    schooltype: "beide", bouw: "beide",
     soort: "Lab",
     tekst: "Cohesie, adhesie en capillaire werking. Voor havo/vwo ook rek, spanning en elasticiteitsmodulus.",
     plaatje: "img/materialenlab.jpg",
@@ -2307,7 +2307,7 @@ window.ONDERDELEN = [
   {
     vak: "techniek", onderwerp: "automatisering",
     titel: "Robotica",
-    schooltype: "beide", mbo: true, hogeronderwijs: true, bouw: "geen", kwaliteitsstatus: "ontwikkeling",
+    schooltype: "beide", mbo: true, hogeronderwijs: true, bouw: "geen",
     soort: "Lab",
     tekst: "Bedien een robotarm. Vergelijk robottypen en programmeer virtuele trajecten.", zoektekst: "Robottechniek, robottypen, voorwaartse en inverse kinematica, grijpers, trajectplanning en botsingsdetectie. Voor vmbo, mbo, havo/vwo en hbo.",
     plaatje: "img/roboticalab.jpg",
@@ -2334,7 +2334,7 @@ window.ONDERDELEN = [
   {
     vak: "techniek", onderwerp: "automatisering",
     titel: "Sensoren en meettechniek",
-    schooltype: "vmbo", mbo: true, hogeronderwijs: true, bouw: "geen", kwaliteitsstatus: "ontwikkeling",
+    schooltype: "vmbo", mbo: true, hogeronderwijs: true, bouw: "geen",
     soort: "Lab",
     tekst: "Meet druk, temperatuur, debiet en niveau met sensoren. Vergelijk instrumenten en zoek meetfouten.", zoektekst: "Virtuele meetwerkplaats met dertien meetmodules: druk, temperatuur (Pt100, thermokoppel), debiet (Coriolis), niveau, kracht en massa, positie, encoders, trillingen, oscilloscoop, 4-20 mA-meetsignalen, meetonzekerheid en kalibratie, P&ID en meetkringen, analyse en optische afstand. Simuleer offset, drift, ruis en hysterese. Industriële meettechniek voor vmbo, mbo en hbo.",
     plaatje: "img/industriele-meettechniek.jpg",
@@ -2501,7 +2501,7 @@ window.ONDERDELEN = [
   {
     vak: "aardrijkskunde", onderwerp: "topografie",
     titel: "Topografie",
-    schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
+    schooltype: "beide", bouw: "beide",
     soort: "Oefenen",
     tekst: "Wijs aan, benoem en koppel plekken in Nederland, Europa en de wereld.",
     zoektekst: "Oefen topografie met een blinde kaart: provincies en hoofdsteden, grote steden, wateren, rivieren en Waddeneilanden van Nederland; landen, hoofdsteden, zeeën, rivieren en gebergten van Europa; werelddelen, oceanen, grote landen en rivieren van de wereld. Aanwijzen, benoemen, koppelen en een toets. De docent maakt een eigen lijst als link.",
@@ -2630,7 +2630,7 @@ window.ONDERDELEN = [
   {
     vak: "biologie", onderwerp: "ecologie",
     titel: "Ecosystemen",
-    schooltype: "beide", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    schooltype: "beide", bouw: "bovenbouw",
     soort: "Lab",
     tekst: "Bestuur een bos of de Noordzee en ontdek hoe het voedselweb samenhangt.", zoektekst: "Bestuur een bos of de Noordzee met zestien soorten. Verander licht, water en de invloed van de mens en ontdek hoe het voedselweb samenhangt.",
     plaatje: "img/ecosysteemlab.jpg",
