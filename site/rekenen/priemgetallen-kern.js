@@ -113,7 +113,7 @@ export function deelbaar(n, k){
 
 // Lees een ontbinding zoals een leerling hem typt: "2 x 2 x 3", "2*2*3", "2^2 · 3", "2²×3".
 export function leesOntbinding(tekst){
- const t = String(tekst).trim().replace(/[²³⁴⁵⁶⁷⁸⁹¹⁰]/g, c => '^' + Object.keys(SUP).find(k => SUP[k] === c)).replace(/\s+/g, '');
+ const t = String(tekst).trim().replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, r => '^' + [...r].map(c => Object.keys(SUP).find(k => SUP[k] === c)).join('')).replace(/\s+/g, '');   // 2¹⁰ = 2^10
  if(!t) return null;
  const delen = t.split(/[x×*·.]/i);
  const f = [];

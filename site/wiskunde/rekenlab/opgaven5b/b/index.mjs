@@ -55,7 +55,7 @@ const lijnmetingen = kandidaat('rk.b.022', ['meting', 'verloop', 'tussenwaarden'
     `Er is gemeten bij ${x[i]} en ${x[i + 1]} minuten. Het punt ertussen is alleen af te schatten.`, visual);
 });
 
-const cirkeldiagram = kandidaat('rk.b.023', ['aandeel', 'aantal', 'sectorhoek'], (tier, variant, trek) => {
+const cirkeldiagram = kandidaat('rk.b.023', ['aandeel', 'aantal', 'sectorhoek'], (tier, variant, trek, herzien) => {
   const delen = shuffle([5 * trek(3, 5), 5 * trek(3, 6), 5 * trek(3, 5)], trek);
   delen.push(100 - delen.reduce((som, n) => som + n));
   const categorieën = kies(trek, [['Appel', 'Peer', 'Banaan', 'Druif'], ['Trein', 'Fiets', 'Bus', 'Lopen'], ['Koor', 'Toneel', 'Dans', 'Muziek']]);
@@ -63,9 +63,10 @@ const cirkeldiagram = kandidaat('rk.b.023', ['aandeel', 'aantal', 'sectorhoek'],
   const categorie = categorieën[index];
   const aandeel = delen[index];
   const totaal = 20 * trek(5, 10 + tier * 4);
+  const ontbreekt = herzien && tier >= 4;
   const visual = {
     soort: 'cirkeldiagram',
-    sectoren: categorieën.map((label, i) => ({ label, aandeel: delen[i] })),
+    sectoren: categorieën.map((label, i) => ({ label, aandeel: delen[i], ...(ontbreekt && i === index ? {maatOnbekend: true} : {}) })),
     maat: variant === 'aandeel' ? 'graden' : 'procent',
   };
   const hints = {
@@ -73,19 +74,25 @@ const cirkeldiagram = kandidaat('rk.b.023', ['aandeel', 'aantal', 'sectorhoek'],
     aantal: 'Deel het percentage door 100 en vermenigvuldig met het totaal.',
     sectorhoek: 'Een hele cirkel is 360 graden. Vermenigvuldig 360 met het aandeel als breuk van 100.',
   };
+  const hoek = aandeel * 36 / 10;
   const [prompt, label, waarde, uitleg] = {
     aandeel: [`Hoeveel procent van de cirkel hoort bij ${categorie}?`, 'Aandeel in procent', aandeel,
-      `${aandeel * 3.6} ÷ 360 × 100 = ${aandeel}%.`],
+      `${herzien ? toon(hoek) : aandeel * 3.6} ÷ 360 × 100 = ${aandeel}%.`],
     aantal: [`Er zijn in totaal ${totaal} keuzes geteld. Hoe vaak is ${categorie} gekozen?`, 'Aantal',
       totaal * aandeel / 100, `${totaal} × ${aandeel}/100 = ${totaal * aandeel / 100}.`],
     sectorhoek: [`Hoeveel graden is de sector bij ${categorie}?`, 'Sectorhoek in graden', aandeel * 36 / 10,
       `360 × ${aandeel}/100 = ${aandeel * 36 / 10}°.`],
   }[variant];
-  const hint = hints[variant];
-  return antwoord(variant, prompt, getalVeld(label, hint), waarde, hint, uitleg, visual);
+  const hint = ontbreekt
+    ? `Tel de drie getoonde maten op. Trek die som af van ${variant === 'aandeel' ? '360 graden' : '100%'}. ${hints[variant]}`
+    : hints[variant];
+  const tussenstap = variant === 'aandeel'
+    ? `De ontbrekende hoek is 360° − ${toon(360 - hoek)}° = ${toon(hoek)}°. `
+    : `Het ontbrekende aandeel is 100% − ${100 - aandeel}% = ${aandeel}%. `;
+  return antwoord(variant, prompt, getalVeld(label, hint), waarde, hint, ontbreekt ? tussenstap + uitleg : uitleg, visual);
 });
 
-const gegevensweergave = kandidaat('rk.b.024', ['passend', 'ongeschikt'], (tier, variant, trek) => {
+const gegevensweergave = kandidaat('rk.b.024', ['passend', 'ongeschikt'], (tier, variant, trek, herzien) => {
   const voorbeelden = [
     ['De technicus wil de temperatuur per minuut volgen.', 'Lijndiagram', 'Gebruik een lijn om veranderingen door de tijd te volgen.'],
     ['De club wil aantallen leden per team vergelijken.', 'Staafdiagram', 'Elke staaf geeft de grootte van één categorie.'],
@@ -96,6 +103,22 @@ const gegevensweergave = kandidaat('rk.b.024', ['passend', 'ongeschikt'], (tier,
     ['Een leerling wil zien hoe de waterhoogte elk uur verandert.', 'Lijndiagram', 'De volgorde van de tijdstippen maakt de verandering zichtbaar.'],
   ];
   const lijst = ['Tabel', 'Staafdiagram', 'Lijndiagram', 'Cirkeldiagram'];
+  if (herzien && tier >= 4 && variant === 'passend') {
+    const paren = [
+      ['Een club telt het aantal leden per team.', 'aantallen tussen teams vergelijken', 'Staafdiagram', 'het aandeel van ieder team van alle leden tonen', 'Cirkeldiagram'],
+      ['Een lab noteert de temperatuur elke minuut.', 'de verandering door de tijd volgen', 'Lijndiagram', 'de exacte temperatuur per minuut terugvinden', 'Tabel'],
+      ['Een enquête heeft per leerling precies één gekozen vervoermiddel.', 'het aandeel van elk vervoermiddel van alle antwoorden tonen', 'Cirkeldiagram', 'de aantallen per vervoermiddel naast elkaar vergelijken', 'Staafdiagram'],
+      ['Een winkel noteert verkochte fietsen per maand.', 'de exacte verkoop in elke maand opzoeken', 'Tabel', 'de verandering van de verkoop door het jaar volgen', 'Lijndiagram'],
+    ];
+    const [context, taakA, vormA, taakB, vormB] = kies(trek, paren);
+    const hint = 'Kijk per doel wat het belangrijkst is. Wil je iets opzoeken, vergelijken, een verloop zien of een deel van het geheel tonen?';
+    return {
+      prompt: `${context} Welke weergave past het best bij elk doel? Kies apart voor beide doelen.`,
+      velden: [keuze('eerste', taakA, hint, shuffle(lijst, trek)), keuze('tweede', taakB, hint, shuffle(lijst, trek))],
+      oplossingen: {eerste: vormA, tweede: vormB}, hints: [hint], signalen: [variant],
+      uitleg: `Gebruik een ${vormA.toLowerCase()} om ${taakA} en een ${vormB.toLowerCase()} om ${taakB}.`,
+    };
+  }
   if (variant === 'passend') {
     const [context, ideaal, reden] = voorbeelden[trek(0, Math.min(voorbeelden.length - 1, 3 + tier))];
     const hint = 'Bedenk of het om precieze opzoekwaarden, categorieën, tijd of delen van een totaal gaat.';
@@ -113,8 +136,9 @@ const gegevensweergave = kandidaat('rk.b.024', ['passend', 'ongeschikt'], (tier,
   ];
   const [context, verkeerd, uitleg] = kies(trek, gevallen);
   const hint = 'Kijk eerst of de vorm elke meting duidelijk kan tonen en of de gegevens samen één geheel vormen.';
+  const opties = [verkeerd, 'Tabel'];
   return antwoord(variant, `${context} Welke weergave is hiervoor het minst geschikt?`,
-    keuzeVeld('Minst geschikte weergave', [verkeerd, 'Tabel'], hint), verkeerd, hint, uitleg);
+    keuzeVeld('Minst geschikte weergave', herzien ? shuffle(opties, trek) : opties, hint), verkeerd, hint, uitleg);
 });
 
 const misleiding = kandidaat('rk.b.025', ['asafsnijding', 'verschillende-basissen', 'causaliteit'], (tier, variant, trek) => {
@@ -163,12 +187,16 @@ const misleiding = kandidaat('rk.b.025', ['asafsnijding', 'verschillende-basisse
     tabellen(table('Aantal ' + onderwerp, ['Moment', 'Aantal'], [['Vóór', a], ['Na', b]])));
 });
 
-const gewogen = kandidaat('rk.b.027', ['frequenties', 'groepen'], (tier, variant, trek) => {
+const gewogen = kandidaat('rk.b.027', ['frequenties', 'groepen'], (tier, variant, trek, herzien) => {
   const a = trek(2, 4 + tier * 2);
   const b = a + trek(2, 5 + tier);
   const n = trek(2, 6 + tier * 2);
   const m = n + trek(1, 4 + tier);
-  const gewogen = Math.round(100 * (n * a + m * b) / (n + m)) / 100;
+  const derde = herzien && tier >= 4 ? [b + trek(2, 6), trek(1, m)] : null;
+  const rijen = [[a, n], [b, m], ...(derde ? [derde] : [])];
+  const teller = rijen.reduce((som, [waarde, gewicht]) => som + waarde * gewicht, 0);
+  const noemer = rijen.reduce((som, [, gewicht]) => som + gewicht, 0);
+  const gewogen = Math.round(100 * teller / noemer) / 100;
   const hint = 'Vermenigvuldig elke waarde met het aantal dat erbij hoort. Deel de som door het totale aantal.';
   const frequenties = variant === 'frequenties';
   const datasets = frequenties ? [
@@ -180,17 +208,23 @@ const gewogen = kandidaat('rk.b.027', ['frequenties', 'groepen'], (tier, variant
   ];
   const [naam, soort, mensen] = kies(trek, datasets);
   const visual = tabellen(table(naam, frequenties ? [soort, mensen] : ['Groep', soort, mensen],
-    frequenties ? [[a, n], [b, m]] : [['A', a, n], ['B', b, m]]));
+    frequenties ? rijen : rijen.map((rij, i) => ['ABC'[i], ...rij])));
   return antwoord(variant, 'Bereken het gemiddelde over alle waarnemingen. Rond af op twee decimalen als dat nodig is.',
     getalVeld('Gewogen gemiddelde', 'Deel door het totale aantal waarnemingen. De grootste groep weegt het zwaarst.'),
-    gewogen, hint, `(${n} × ${a} + ${m} × ${b}) ÷ (${n} + ${m}) ≈ ${toon(gewogen)}.`, visual);
+    gewogen, hint, `(${rijen.map(([waarde, gewicht]) => gewicht + ' × ' + waarde).join(' + ')}) ÷ (${rijen.map(([, gewicht]) => gewicht).join(' + ')}) ≈ ${toon(gewogen)}.`, visual);
 });
 
-const spreiding = kandidaat('rk.b.029', ['spreidingsbreedte', 'samenvatting'], (tier, variant, trek) => {
+const spreiding = kandidaat('rk.b.029', ['spreidingsbreedte', 'samenvatting'], (tier, variant, trek, herzien) => {
   const basis = trek(8, 24 + tier * 5);
   const uitbijter = basis + trek(14, 20 + tier * 6);
-  const a = shuffle([basis - 3, basis - 1, basis, basis + 1, uitbijter], trek);
-  const b = shuffle([basis - 2, basis - 1, basis, basis + 1, basis + 2], trek);
+  const breed = shuffle([basis - 3, basis - 1, basis, basis + 1, uitbijter], trek);
+  const smal = shuffle([basis - 2, basis - 1, basis, basis + 1, basis + 2], trek);
+  const omgekeerd = herzien && trek(0, 1) === 1;
+  const [a, b] = omgekeerd ? [smal, breed] : [breed, smal];
+  if (herzien && tier >= 4 && trek(0, 1) === 1) {
+    const verschil = trek(1, 5);
+    for (let i = 0; i < b.length; i++) b[i] += verschil;
+  }
   const [naam, eenheid] = kies(trek, [['Wachttijd', 'min'], ['Dagelijkse opbrengst', 'euro'], ['Afstand per rit', 'km']]);
   const visual = tabellen(table(naam, ['Meting', 'Reeks A (' + eenheid + ')', 'Reeks B (' + eenheid + ')'],
     a.map((waarde, i) => [i + 1, waarde, b[i]])));
@@ -202,6 +236,28 @@ const spreiding = kandidaat('rk.b.029', ['spreidingsbreedte', 'samenvatting'], (
       getalVeld('Spreidingsbreedte in ' + eenheid, 'Trek het kleinste getal af van het grootste.'),
       Math.max(...reeks) - Math.min(...reeks), hint,
       `${Math.max(...reeks)} − ${Math.min(...reeks)} = ${Math.max(...reeks) - Math.min(...reeks)} ${eenheid}.`, visual);
+  }
+  if (herzien) {
+    const mediaan = reeks => [...reeks].sort((x, y) => x - y)[2];
+    const breedte = reeks => Math.max(...reeks) - Math.min(...reeks);
+    const mediaanA = mediaan(a), mediaanB = mediaan(b);
+    const breedteA = breedte(a), breedteB = breedte(b);
+    const opties = [
+      'De medianen zijn gelijk.','De mediaan van B is hoger.',
+    ];
+    const spreidingOpties = ['A heeft de grootste spreidingsbreedte.', 'B heeft de grootste spreidingsbreedte.'];
+    const hint = 'Sorteer beide reeksen om de middelste waarden te vinden. Trek per reeks ook het minimum af van het maximum.';
+    return {
+      prompt: 'Welke samenvatting past bij de twee reeksen?',
+      velden: [
+        keuze('mediaan', 'Mediaan vergelijken', hint, shuffle(opties, trek)),
+        keuze('spreiding', 'Spreidingsbreedte vergelijken', hint, shuffle(spreidingOpties, trek)),
+      ],
+      oplossingen: {mediaan: opties[Number(mediaanA !== mediaanB)], spreiding: spreidingOpties[Number(breedteA < breedteB)]},
+      hints: [hint], signalen: [variant],
+      uitleg: `De medianen zijn ${mediaanA} en ${mediaanB} ${eenheid}. De spreidingsbreedten zijn ${breedteA} en ${breedteB} ${eenheid}.`,
+      visual,
+    };
   }
   const opties = [
     'Dezelfde mediaan, maar A heeft een grotere spreidingsbreedte.',

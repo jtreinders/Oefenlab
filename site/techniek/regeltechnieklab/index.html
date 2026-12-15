@@ -3,17 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Regeltechnieklab — Oefenlab Techniek</title>
+  <title>Regeltechniek — Oefenlab Techniek</title>
   <meta name="description" content="Meet de reactie van een tank, motor of ruimte. Ontwerp een regelaar en test die bij verstoringen.">
   <link rel="canonical" href="https://jtreinders.nl/techniek/regeltechnieklab/index.html">
   <link rel="stylesheet" href="../../gedeeld/oefenlab.css">
   <link rel="stylesheet" href="../../gedeeld/lab.css">
   <link rel="stylesheet" href="../mechatronica/stijl.css">
+  <link rel="stylesheet" href="../oefenen/oefenen.css">
 </head>
 <body class="mc" data-vak="techniek" data-lab="regeltechnieklab">
   <main class="wrap">
     <header class="top">
-      <h1 class="logo">Regeltechnieklab<small>Van terugkoppeling tot PID</small></h1>
+      <h1 class="logo">Regeltechniek<small>Van terugkoppeling tot PID</small></h1>
       <nav class="tabs" role="tablist" aria-label="Werkvorm">
         <button id="tab-oefen" type="button" role="tab" data-tab="oefen" aria-controls="work" aria-selected="false">Oefenen</button>
         <button id="tab-vrij" type="button" role="tab" data-tab="vrij" aria-controls="work" aria-selected="true">Vrij proberen</button>
@@ -24,7 +25,7 @@
     <div class="layout">
       <div id="work" class="left" role="tabpanel" aria-labelledby="tab-vrij"></div>
       <section class="viewer-card" aria-labelledby="module-title">
-        <h2 id="module-title">Regeltechnieklab</h2>
+        <h2 id="module-title">Regeltechniek</h2>
         <p id="module-summary">Meet de reactie van een tank, motor of ruimte. Ontwerp een regelaar en test die bij verstoringen.</p>
         <div id="visual"></div>
       </section>
@@ -33,6 +34,8 @@
       <summary>Voor de docent</summary>
       <p>In ontwikkeling. Geschikt voor vmbo, mbo 2–4, havo/vwo en hbo-techniek. Kies per leerling een passend niveau.</p>
       <p>De simulaties gebruiken geïdealiseerde massa- en energiebalansen en overdrachtsfuncties. Gebruik de uitkomsten uitsluitend voor onderwijs. Voor echte installaties gelden praktijkopleiding, fabrikantgegevens en veiligheidsprocedures.</p>
+      <p><b>Oefenen.</b> Oefenen werkt met het model van de regelkring: de leerling voorspelt wat een meetwaarde na 60 s doet, stelt een schuif in tot een doel bereikt is en rekent in stappen. Elk antwoord wordt met dezelfde simulatie gecontroleerd. Op Basis begint het onderdeel <i>Thermostaat thuis</i>: een kamer met kachel en thermostaat (aan-uitregeling met schakelband), zonder Kp, Ki of Kd. De andere onderdelen zijn bedoeld voor mbo 4, havo/vwo en hbo.</p>
+      <p><b>Versnelde tijd.</b> De ruimte heeft een warmtecapaciteit van 2100 J/K (thermostaat: 5000 J/K). Dat is bewust veel te klein. Alleen de lucht in een kamer van 50 m³ heeft al ongeveer 60 kJ/K nodig (50 m³ × 1,2 kg/m³ × 1000 J/(kg·K)); met muren en meubels is het nog veel meer. In werkelijkheid duurt opwarmen en schakelen dus minuten tot uren. In de simulatie gebeurt het binnen 60 s, zodat leerlingen het gedrag in één keer zien. Het aantal keer schakelen per minuut is daardoor niet realistisch; de verhoudingen (bredere band = minder schakelen, grotere schommeling) kloppen wel.</p>
     </details>
   </main>
   <noscript>Schakel JavaScript in om de simulatie te gebruiken.</noscript>
@@ -41,9 +44,9 @@
 <details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
 <summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
 <p>Onderzoek open en gesloten regelkringen, aan-uitregeling, staprespons, Bodeplot, sampletijd, meetruis en regelaarontwerp. Voor vmbo, mbo, havo/vwo en hbo.</p>
-<p>Techniek · Mechatronica · beide</p>
+<p>Techniek · Automatiseren en regelen · beide</p>
 <p>Verwante onderdelen:</p>
-<ul><li><a href="../../techniek/roboticalab/index.html">Roboticalab</a></li><li><a href="../../techniek/storingsdiagnoselab/index.html">Storingsdiagnoselab</a></li></ul>
+<ul><li><a href="../../techniek/vermogenselektronicalab/index.html">Gelijkrichten, PWM en omvormers</a></li><li><a href="../../techniek/pneumatieklab/index.html">Perslucht en pneumatiek</a></li><li><a href="../../techniek/roboticalab/index.html">Robotica</a></li><li><a href="../../techniek/storingsdiagnoselab/index.html">Storingzoeken</a></li><li><a href="../../techniek/industriele-meettechniek/index.html">Sensoren en meettechniek</a></li><li><a href="../../techniek/plclab/index.html">Besturen met een PLC</a></li></ul>
 </details>
 <!-- /over-dit-onderdeel -->
 <script type="module" src="./app.js"></script>

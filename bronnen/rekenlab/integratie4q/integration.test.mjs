@@ -27,7 +27,7 @@ test('4Q registreert vier vaardigheden onder Verbanden en bevriest 2.14.0', () =
 });
 
 test('Historische vraagmodellen en hervatting uit 2.14.0 (volledig)', async () => {
-  await verifyBaseline(baseline, true);
+  await verifyBaseline(baseline, '2.15.0');
 });
 
 for (const skillId of ids) {

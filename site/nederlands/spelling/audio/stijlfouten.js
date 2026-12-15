@@ -1,0 +1,2 @@
+// Gemaakt door bronnen/taallab/bouw-audio.mjs: zinnen van dit lab met een voorleesbestand in audio/stijlfouten/<sleutel>.mp3.
+export default ["051e9e92","0808dc83","09a3c424","0cada780","19e8ecc0","1cd535f2","2e3f66cd","3e7f93eb","4878e991","54c44a05","6427c104","6d8defd6","72f36936","8f382988","92abcf5c","a74bbc77","a91768ed","b5d52664","bbc0341c","c462688b","c65f58e2","c8796b3f","ea512b59","f20a3a90"];

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Stereochemie</title>
+<title>Stereochemie – chiraliteit in 3D | Oefenlab</title>
 <link rel="canonical" href="https://jtreinders.nl/hoger-onderwijs/stereolab/index.html">
 <meta name="description" content="Draai moleculen in 3D, bepaal de prioriteiten en ontdek of een stereocentrum R of S is. Voor het eerste jaar hbo/wo.">
 <link rel="stylesheet" href="../../gedeeld/oefenlab.css">
@@ -97,7 +97,7 @@
 <p>Wat je hier leert:</p>
 <ul><li>Je kunt een chiraal centrum herkennen: een C-atoom met vier verschillende groepen.</li><li>Je kunt de vier groepen rond een chiraal centrum rangschikken volgens de CIP-regels.</li><li>Je kunt in een 3D-model bepalen of een centrum R of S is.</li><li>Je kunt R of S bepalen uit een wig-streeptekening.</li><li>Je kunt een Fischerprojectie lezen, R of S bepalen en D of L aangeven.</li><li>Je kunt het verband tussen twee structuren bepalen: identiek, enantiomeren, diastereomeren of meso.</li></ul>
 <p>Verwante onderdelen:</p>
-<ul><li><a href="../../hoger-onderwijs/conformaties/index.html">Conformaties</a></li><li><a href="../../hoger-onderwijs/reactiemechanismen/index.html">Reactiemechanismen</a></li><li><a href="../../hoger-onderwijs/spectroscopie/index.html">Spectroscopie</a></li><li><a href="../../hoger-onderwijs/additie/index.html">Additie aan alkenen</a></li><li><a href="../../hoger-onderwijs/aromatische-substitutie/index.html">Aromatische substitutie</a></li></ul>
+<ul><li><a href="../../hoger-onderwijs/conformaties/index.html">Conformaties</a></li><li><a href="../../hoger-onderwijs/reactiemechanismen/index.html">Substitutie en eliminatie (SN1, SN2, E1, E2)</a></li><li><a href="../../hoger-onderwijs/spectroscopie/index.html">Spectroscopie</a></li><li><a href="../../hoger-onderwijs/additie/index.html">Additie aan alkenen</a></li><li><a href="../../hoger-onderwijs/aromatische-substitutie/index.html">Aromatische substitutie</a></li></ul>
 </details>
 <!-- /over-dit-onderdeel -->
 <script type="importmap">
@@ -264,7 +264,10 @@ class Beeld{
   // een vaste, maar per vraag andere kijkrichting
   willekeurig(r){const u=2*r()-1,f=2*Math.PI*r(),s=Math.sqrt(1-u*u);const d=new THREE.Vector3(s*Math.cos(f),u,s*Math.sin(f));
     let op=new THREE.Vector3(0,1,0);if(Math.abs(d.y)>.9)op=new THREE.Vector3(1,0,0);this.naar(d.multiplyScalar(this.afstand()),op,true);}
-  afstand(){const v=Math.tan(17.5*Math.PI/180),h=v*this.cam.aspect;return Math.max(6,1.12*Math.max(this.half[0]/h,this.half[1]/v));}
+  // Op een klein beeldvak (telefoon) zoomt het beeld verder in, zodat het molecuul het vak vult (audit r3).
+  // De straal in half is ruim genomen (bol om het hele molecuul); daarom past het meestal nog bij draaien.
+  afstand(){const v=Math.tan(17.5*Math.PI/180),h=v*this.cam.aspect,klein=this.host.clientHeight<300||this.host.clientWidth<520;
+    return Math.max(klein?4:6,(klein?.86:1.12)*Math.max(this.half[0]/h,this.half[1]/v));}
   // beginbeeld: hetzelfde aanzicht als de wig-streeptekening
   begin(direct){
     if(!this.assen){this.naar(new THREE.Vector3(0,0,this.afstand()),new THREE.Vector3(0,1,0),direct);return;}
@@ -428,7 +431,7 @@ function bijschrift(){
 let TAB='vrij';
 const VRIJ_VELDEN=['id','m','centrum','weergave','spiegel','prio','langs4','toon','voorspel','keuze','wisselModus'];
 document.querySelectorAll('nav.tabs button').forEach(b=>b.onclick=()=>{
-  const was=TAB;TAB=b.dataset.tab;if(was===TAB)return;clearTimeout(speel);
+  const was=TAB;TAB=b.dataset.tab;if(was===TAB)return;clearTimeout(speel);speel=null;
   if(was==='vrij')vrijS=Object.fromEntries(VRIJ_VELDEN.map(k=>[k,S[k]]));
   document.querySelectorAll('nav.tabs button').forEach(x=>x.setAttribute('aria-selected',String(x===b)));
   if(TAB==='uitleg'){zetStap(W,WV);render();return;}
@@ -547,12 +550,12 @@ function uitlegNa(v,o){
     const extra=v.niveau==='wig'&&K.leesWig(v.m,c).soort4==='wig'?' Groep 4 stond op een wig, dus je draaide om.':v.niveau==='fischer'&&K.leesFischer(v.m,c).soort4==='horizontaal'?' Groep 4 stond horizontaal, dus je draaide om.':'';
     return `${n(p[0])} → ${n(p[1])} → ${n(p[2])}, met ${n(p[3])} van je af: <b>${r}</b>.${extra}${v.niveau==='rs3d'?' De pijl in het beeld laat het zien.':''}`;}
   if(v.niveau==='verband')return `${esc(o.t)}. Chirale centra in A: ${v.uitleg.a||'geen'}; in B: ${v.uitleg.b||'geen'}.`;
-  if(v.niveau==='herken'){const cs=K.stereocentra(v.m);return cs.length?`Het molecuul heeft ${cs.length} chiraal centrum${cs.length>1?'a':''}; het beeld laat ze zien.`:'Geen enkel C-atoom heeft vier verschillende groepen.';}
+  if(v.niveau==='herken'){const cs=K.stereocentra(v.m);return cs.length?`Het molecuul heeft ${cs.length===1?'1 chiraal centrum; het beeld laat het zien':`${cs.length} chirale centra; het beeld laat ze zien`}.`:'Geen enkel C-atoom heeft vier verschillende groepen.';}
   return esc(o.uitleg||'');
 }
 function resTekst(v,o){
   if(v.paar)return `A en B: ${o.t.toLowerCase()}`;
-  if(v.niveau==='herken')return `${v.m.stof}: ${o.t} chiraal centrum`;
+  if(v.niveau==='herken')return `${v.m.stof}: ${o.t} ${o.t==='1'?'chiraal centrum':'chirale centra'}`;
   if(v.niveau==='prio')return `${v.m.stof}: ${o.t}`;
   return `${v.m.stof}: ${o.t}`;
 }
@@ -619,8 +622,8 @@ const WALK=[
    return `In een <b>Fischerprojectie</b> staat de koolstofketen verticaal. Bij suikers en aminozuren zet je de meest geoxideerde kant boven (hier ${esc(f.bovenNaam)}). In elk kruispunt wijzen de <b>horizontale</b> lijnen naar je toe en de <b>verticale</b> van je af. <b>D en L</b> geven een <b>relatieve configuratie</b>: vergeleken met D-glyceraldehyde. Die afspraak gebruik je bij suikers, α-aminozuren en α-hydroxyzuren. Je kijkt naar één stereocentrum: bij suikers het onderste (OH), bij aminozuren het C-atoom direct onder COOH (NH₂). Staat die groep rechts, dan is het <b>D</b>; links is <b>L</b>. ${x?`Hier telt ${welk[x.klasse]}: <b>${x.dl}</b>.`:'Voor deze stof is D/L geen gangbare aanduiding.'} Er bestaat <b>geen algemene één-op-éénrelatie</b> tussen D/L en R/S: L-alanine is S, maar L-cysteïne is R. Ook (+)/(−) volgt niet uit D/L. Tip: staat H horizontaal (naar je toe), lees dan 1 → 2 → 3 af en draai het antwoord om. Het gekleurde stereocentrum is <b>${K.rs(m,c)}</b>.`;}},
 ];
 let W=0,WV=0,speel=null,vrijS=null;
-function zetStap(i,v=0){
-  clearTimeout(speel);W=i;WV=v;const w=WALK[W],vb=typeof w.v[WV]==='string'?{id:w.v[WV]}:w.v[WV],bd={...w.beeld,...(vb.beeld||{})};
+function zetStap(i,v=0,auto=false){
+  if(!auto){clearTimeout(speel);speel=null;}W=i;WV=v;const w=WALK[W],vb=typeof w.v[WV]==='string'?{id:w.v[WV]}:w.v[WV],bd={...w.beeld,...(vb.beeld||{})};
   if(vb.beeld&&vb.beeld.weergave==='fischer')bd.spiegel=false;
   S.id=vb.id;S.m=K.molecuul(vb.id);S.centrum=vb.centrum||0;S.keuze=null;S.wisselModus=false;S.voorspel=null;
   S.spiegel=!!bd.spiegel;S.prio=!!bd.prio;S.langs4=!!bd.langs4;S.toon=!!bd.toon;
@@ -634,7 +637,7 @@ function renderUitleg(){
     <div class="wex" role="group" aria-label="Voorbeeld">${w.v.map((x,k)=>{const vb=typeof x==='string'?{id:x}:x;return `<button type="button" class="chipbtn" data-v="${k}" aria-pressed="${k===WV}">${esc(vb.label||K.MOLECULEN.find(y=>y.id===vb.id).naam)}</button>`;}).join('')}</div>
     <div class="wprog">Stap ${W+1} van ${WALK.length}<span class="wdots">${WALK.map((x,i)=>`<button type="button" aria-label="Stap ${i+1}: ${esc(x.t)}" class="${i<W?'done':''} ${i===W?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
     <div class="wstep" aria-live="polite"><h3>${W+1}. ${esc(w.t)}</h3><p>${w.p(S.m)}</p></div>
-    <div class="actions"><button type="button" class="btn sec" id="wvor" ${W===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W===WALK.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">▶ Speel alles af</button></div></section>
+    <div class="actions"><button type="button" class="btn sec" id="wvor" ${W===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W===WALK.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel" aria-pressed="${!!speel}">${speel?'⏸ Pauzeren':'▶ Speel alles af'}</button></div></section>
   <section class="card naslag"><h2>Stappenplan R of S</h2>
     <ol><li>Zoek het stereocentrum: een C-atoom met vier verschillende groepen.</li>
     <li>Geef de groepen een prioriteit: hoger atoomnummer wint. Gelijk? Kijk een stap verder en vergelijk de buren, hoogste eerst.</li>
@@ -648,7 +651,10 @@ function renderUitleg(){
   $('#wvor').onclick=()=>zetStap(W-1);$('#wvol').onclick=()=>zetStap(W+1);
   $('#left').querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>zetStap(+b.dataset.w));
   $('#left').querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>zetStap(W,+b.dataset.v));
-  $('#wspeel').onclick=()=>{zetStap(0);const door=()=>{if(W<WALK.length-1)speel=setTimeout(()=>{zetStap(W+1);door();},STIL?6000:8000);};door();};
+  /* Speel alles af is een schakelaar: nog eens klikken pauzeert (WCAG 2.2.2). */
+  $('#wspeel').onclick=()=>{if(speel){clearTimeout(speel);speel=null;renderUitleg();$('#wspeel').focus();return;}
+    const door=()=>{if(W<WALK.length-1){speel=setTimeout(()=>{zetStap(W+1,0,true);door();},STIL?6000:8000);}else speel=null;renderUitleg();};
+    zetStap(W===WALK.length-1?0:W,WV,true);door();$('#wspeel').focus();};
 }
 document.addEventListener('keydown',e=>{if(TAB!=='uitleg'||e.target.closest('input,select,textarea,[role=tab]'))return;
   if(e.key==='ArrowRight'&&W<WALK.length-1)zetStap(W+1);if(e.key==='ArrowLeft'&&W>0)zetStap(W-1);});

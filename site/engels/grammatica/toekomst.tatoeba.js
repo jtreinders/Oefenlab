@@ -19,7 +19,6 @@ export default {
   vul: [
     ["He ___ (will, do) the dishes.|will do|will", "Hij zal de afwas doen.", 9131541, "megamanenm", 8365829],
     ["I ___ (will, explain) it to him.|will explain|will", "Ik zal het aan hem uitleggen.", 476271, "minshirui", 847642],
-    ["We ___ (will, forever) live there.|will forever|will", "Daar zullen we voor altijd wonen.", 11760871, "Slam4", 8438718],
     ["I ___ (will, go) to the beach.|will go|will", "Ik zal naar het strand gaan.", 4196266, "LanguageExpert", 9419902],
     ["It ___ (will, work) next time.|will work|will", "Het zal volgende keer werken.", 4738384, "pvcweb", 4740059],
     ["You ___ (will, see) the difference.|will see|will", "Je zult het verschil zien.", 69695, "Eldad", 418798],

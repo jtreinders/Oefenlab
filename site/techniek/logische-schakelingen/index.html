@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Logische schakelingen</title>
+<title>Logische schakelingen | Oefenlab</title>
 <link rel="canonical" href="https://jtreinders.nl/techniek/logische-schakelingen/index.html">
-<meta name="description" content="Oefen met logische poorten op drie niveaus: het systeembord (EN, OF, invertor, comparator, geheugencel, teller), Booleaanse algebra (NAND, NOR, XOR, De Morgan, opteller) en digitale techniek (Karnaugh, flipflops, tellers, toestandsdiagrammen).">
+<meta name="description" content="Oefen met logische poorten op drie niveaus: het systeembord, Booleaanse algebra en digitale techniek met flipflops en tellers.">
 <link rel="stylesheet" href="../../gedeeld/oefenlab.css">
 <link rel="stylesheet" href="../../gedeeld/lab.css">
 <link rel="icon" href="data:,">
@@ -50,7 +50,9 @@
 </style>
 <script src="../../gedeeld/onderwijsvisie.js" defer></script>
 </head>
-<body data-vak="natuurkunde">
+<body data-vak="techniek">
+<script>/* Niveau 3 (Digitale techniek) staat bij Hoger onderwijs: de terug-link gaat daarheen (besluit JT). */
+if (new URLSearchParams(location.search).get('niveau') === '3') document.body.dataset.terug = 'hoger-onderwijs';</script>
 <div class="wrap">
   <header class="top">
     <div style="min-width:0"><h1 class="logo">Logische schakelingen <small>poorten, systeembord en digitale techniek</small></h1><oefenlab-visie></oefenlab-visie></div>
@@ -92,11 +94,11 @@
 <details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
 <summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
 <p>EN, OF, NOR en NAND op het systeembord, met sensoren, comparator, geheugencel en teller. Daarna Booleaanse algebra: waarheidstabellen, De Morgan en de opteller.</p>
-<p>Techniek · Regeltechniek en automatisering · havo/vwo</p>
+<p>Techniek · Automatiseren en regelen · havo/vwo</p>
 <p>Wat je hier leert:</p>
 <ul><li>Systeembord: je kunt de uitgang van een EN-poort, OF-poort en invertor bepalen, ook in een schakeling met twee poorten.</li><li>Systeembord: je kunt uitleggen wat een comparator doet met een sensorspanning en een referentiespanning.</li><li>Systeembord: je kunt uitleggen wat een geheugencel en een teller doen.</li><li>Booleaanse algebra: je kunt een waarheidstabel maken en de poort bij een tabel herkennen (ook NAND, NOR en XOR).</li><li>Booleaanse algebra: je kunt een formule uitrekenen en vereenvoudigen met rekenregels zoals De Morgan.</li><li>Booleaanse algebra: je kunt uitleggen hoe een opteller twee binaire getallen optelt (som en carry).</li><li>Digitale techniek: je kunt rekenen tussen het tientallige, binaire en hexadecimale stelsel.</li><li>Digitale techniek: je kunt een functie vereenvoudigen met een Karnaugh-diagram.</li><li>Digitale techniek: je kunt het gedrag van SR-, D-, T- en JK-flipflops voorspellen.</li></ul>
 <p>Verwante onderdelen:</p>
-<ul><li><a href="../../techniek/pneumatieklab/index.html">Pneumatieklab</a></li><li><a href="../../techniek/plclab/index.html">Besturen met een PLC</a></li></ul>
+<ul><li><a href="../../techniek/vermogenselektronicalab/index.html">Gelijkrichten, PWM en omvormers</a></li><li><a href="../../techniek/pneumatieklab/index.html">Perslucht en pneumatiek</a></li><li><a href="../../techniek/roboticalab/index.html">Robotica</a></li><li><a href="../../techniek/regeltechnieklab/index.html">Regeltechniek</a></li><li><a href="../../techniek/storingsdiagnoselab/index.html">Storingzoeken</a></li><li><a href="../../techniek/industriele-meettechniek/index.html">Sensoren en meettechniek</a></li></ul>
 </details>
 <!-- /over-dit-onderdeel -->
 <script src="../../terug.js" defer></script>
@@ -192,7 +194,7 @@ function startRonde(id) { RONDE[NIV] = {level: id, i: 0, goed: 0, fout: 0, hints
 function nieuweVraag() {
   const R = RONDE[NIV], L = levels().find(l => l.id === R.level), q = L.gen();
   const stappen = q.stappen.filter(s => R.support === 'full' || !s.tussen);
-  R.q = {...q, stappen, stap: 0, fout: false, inv: stappen.map(s => (s.soort === 'tabel' || s.soort === 'kmap' ? s.antwoord.map(() => 0) : '')), fb: stappen.map(() => null), uit: stappen.map(() => new Set())};
+  R.q = {...q, stappen, stap: 0, fout: false, inv: stappen.map(s => (s.soort === 'tabel' ? s.antwoord.map(() => null) : s.soort === 'kmap' ? s.antwoord.map(() => 0) : '')), fb: stappen.map(() => null), uit: stappen.map(() => new Set())};
   render();
   $('#left .prompt')?.scrollIntoView({block: 'nearest'});
 }
@@ -215,6 +217,8 @@ function kmapInvoer(st, waarden, klaar, j) {
   });
   return h + '</div>';
 }
+/* Waarheidstabel: vakjes beginnen leeg (#1594), anders is een deel van de rijen al goed zonder na te denken. */
+function bitLabel(s, i, w) { return `Rij ${i + 1}: ${s.kop.at(-1)} is ${w == null ? 'nog leeg' : w}`; }
 function stapHtml(R, s, j) {
   const q = R.q, klaar = j < q.stap, nu = j === q.stap, fb = q.fb[j];
   let invoer = '';
@@ -228,12 +232,13 @@ function stapHtml(R, s, j) {
       ${s.soort === 'formule' && !klaar ? `<div class="symbolen" aria-label="Tekens invoegen">${['¬', '·', '+', '(', ')', ...s.vars].map(t => `<button type="button" data-sym="${t}" data-stap="${j}" aria-label="Voeg ${t === '¬' ? 'NIET' : t === '·' ? 'EN' : t === '+' ? 'OF' : t} in">${t}</button>`).join('')}</div>
       <div class="preview small" id="pv${j}" aria-live="polite"></div>` : ''}`;
   } else if (s.soort === 'tabel') {
-    invoer = tabelHtml(s.kop, s.rijen, i => `<td><button type="button" class="bit" data-rij="${i}" data-stap="${j}" aria-pressed="${!!q.inv[j][i]}" aria-label="Rij ${i + 1}: ${s.kop.at(-1)} is ${q.inv[j][i] ? 1 : 0}" ${klaar ? 'disabled' : ''}>${q.inv[j][i] ? 1 : 0}</button></td>`);
+    invoer = tabelHtml(s.kop, s.rijen, i => `<td><button type="button" class="bit" data-rij="${i}" data-stap="${j}" aria-pressed="${q.inv[j][i] === 1}" aria-label="${bitLabel(s, i, q.inv[j][i])}" ${klaar ? 'disabled' : ''}>${q.inv[j][i] ?? ''}</button></td>`);
+    if (!klaar) invoer += '<p class="small">Tik op een vakje: leeg → 0 → 1 → 0. Vul elke rij in.</p>';
     invoer += klaar ? '' : `<div class="actions"><button type="button" class="btn" data-check="${j}">Controleer</button></div>`;
   } else if (s.soort === 'kmap') {
     invoer = kmapInvoer(s, q.inv[j], klaar, j) + (klaar ? '' : `<div class="actions"><button type="button" class="btn" data-check="${j}">Controleer</button></div>`);
   }
-  return `<section class="card step ${klaar ? 'done' : ''}"><h3><span class="num">${klaar ? '✓' : j + 1}</span>${esc(s.titel)}</h3>
+  return `<section class="card step ${klaar ? 'done' : ''}"><h3><span class="num">${klaar ? (q.pog?.[j] >= 3 ? '!' : '✓') : j + 1}</span>${esc(s.titel)}</h3>
     ${nu ? hintHtml(R, s.hint, j) : ''}${invoer}<div class="fb ${fb ? fb.c : ''}" id="fb${j}" aria-live="polite">${fb ? fb.h : ''}</div>${j === q.stappen.length - 1 ? '<div id="nextwrap"></div>' : ''}</section>`;
 }
 function renderVraag() {
@@ -268,9 +273,9 @@ function koppelStappen(R) {
     inp.dispatchEvent(new Event('input'));
   });
   L.querySelectorAll('button.bit[data-rij]').forEach(b => b.onclick = () => {
-    const j = +b.dataset.stap, i = +b.dataset.rij; q.inv[j][i] = q.inv[j][i] ? 0 : 1;
-    b.setAttribute('aria-pressed', String(!!q.inv[j][i])); b.textContent = q.inv[j][i]; b.classList.remove('no');
-    b.setAttribute('aria-label', `Rij ${i + 1}: ${q.stappen[j].kop.at(-1)} is ${q.inv[j][i]}`);
+    const j = +b.dataset.stap, i = +b.dataset.rij; q.inv[j][i] = q.inv[j][i] === 0 ? 1 : 0;
+    b.setAttribute('aria-pressed', String(q.inv[j][i] === 1)); b.textContent = q.inv[j][i]; b.classList.remove('no');
+    b.setAttribute('aria-label', bitLabel(q.stappen[j], i, q.inv[j][i]));
   });
   L.querySelectorAll('.kgrid button[data-cel]').forEach(b => b.onclick = () => {
     const j = +b.dataset.stap, m = +b.dataset.cel; q.inv[j][m] = q.inv[j][m] ? 0 : 1;
@@ -286,7 +291,13 @@ function antwoord(R, j, invoer) {
   if (!r.ok) {
     q.fout = true;
     if (s.soort === 'keuze') q.uit[j].add(invoer);
-    q.fb[j] = {c: 'bad', h: `<b>Niet goed.</b> ${esc(r.melding || '')} ${esc(s.hint ? 'Tip: ' + s.hint : 'Probeer het nog eens.')}`};
+    else {
+      // Invoerstap: na 3 foute pogingen zie je het goede antwoord en ga je verder (zoals #1566). De vraag telt niet als foutloos.
+      q.pog = q.pog || {}; q.pog[j] = (q.pog[j] || 0) + 1;
+      if (q.pog[j] >= 3) { toonAntwoord(R, j); return; }
+    }
+    const laatsteKans = s.soort !== 'keuze' && q.pog[j] === 2 ? ' Nog één poging; daarna zie je het goede antwoord.' : '';
+    q.fb[j] = {c: 'bad', h: `<b>Niet goed.</b> ${esc(r.melding || '')} ${esc(s.hint ? 'Tip: ' + s.hint : 'Probeer het nog eens.')}${laatsteKans}`};
     renderVraag();
     if (s.soort === 'tabel' || s.soort === 'kmap') {
       // markeer foute vakjes
@@ -296,6 +307,16 @@ function antwoord(R, j, invoer) {
     return;
   }
   q.fb[j] = {c: 'good', h: `<b>Goed!</b>${s.soort === 'formule' ? ' ' + esc(K.schrijf(K.leesFormule(invoer))) : ''}`};
+  verder(R, j);
+}
+function toonAntwoord(R, j) {
+  const q = R.q, s = q.stappen[j], g = Q.goedeInvoer(s);
+  q.inv[j] = g;
+  q.fb[j] = {c: 'bad', h: `<b>Het goede antwoord:</b> ${Array.isArray(g) ? 'zie de ingevulde ' + (s.soort === 'kmap' ? 'vakjes' : 'tabel') : esc(g)}. Kijk hoe je daarop komt en ga verder.`};
+  verder(R, j);
+}
+function verder(R, j) {
+  const q = R.q;
   q.stap = j + 1;
   if (q.stap >= q.stappen.length) {
     q.klaar = true;

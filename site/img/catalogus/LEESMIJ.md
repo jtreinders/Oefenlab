@@ -192,8 +192,10 @@ en de losse veer hebben nog geen vastgestelde aflezing.
   kroezentang, spuitfles, metalen indampschaaltje, bekerglas van 150 ml.
 - Proefopstellingen: Maagdenburger halve bollen, uitgangsstoffen van negen
   neerslagreacties, bruistabletproeven.
-- Stoffen: zestien genummerde reageerbuizen (`stof-buis-01` t/m `16`). Welke
-  stof in welke buis zit, levert JT nog aan; vul daarna onderwerp en bijschrift aan.
+- Stoffen: zestien genummerde reageerbuizen (`stof-buis-01` t/m `16`). De namen en
+  specificaties volgen de inhoudslijst van JT (19-11-2026, #533), inclusief de
+  handgeschreven correctie: 5 = terpentine, 6 = azijn. Herken de stoffen niet
+  uitsluitend aan hun uiterlijk. Vraag de beelden anoniem op bij een herkenningsvraag.
 
 Draaireeksen en video's van dezelfde fotosessie staan in de mediabibliotheek (zie hieronder).
 

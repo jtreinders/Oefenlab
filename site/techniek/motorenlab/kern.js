@@ -68,12 +68,14 @@ function venster(v, theta, n) {
   return t <= duur ? t / duur : -1;
 }
 /** Kleplichting 0–1 (viertakt). */
-export function lichting(naam, theta) {
-  const t = venster(KLEPPEN[naam], mod(theta, 720), 720);
+export function lichting(naam, theta, kleppen = KLEPPEN) {
+  const t = venster(kleppen[naam], mod(theta, 720), 720);
   return t < 0 ? 0 : (1 - Math.cos(2 * Math.PI * t)) / 2;
 }
-export const klepOpen = (naam, theta) => venster(KLEPPEN[naam], mod(theta, 720), 720) > 0 &&
-  venster(KLEPPEN[naam], mod(theta, 720), 720) < 1;
+export function klepOpen(naam, theta, kleppen = KLEPPEN) {
+  const t = venster(kleppen[naam], mod(theta, 720), 720);
+  return t > 0 && t < 1;
+}
 export const poortOpen = (naam, theta) => { const t = venster(POORTEN[naam], mod(theta, 360), 360); return t > 0 && t < 1; };
 /** Duur (graden krukhoek) dat een klep open is. */
 export const klepDuur = naam => mod(KLEPPEN[naam].dicht - KLEPPEN[naam].open, 720);
@@ -81,6 +83,7 @@ export const klepDuur = naam => mod(KLEPPEN[naam].dicht - KLEPPEN[naam].open, 72
 export const klepOverlap = () => mod(KLEPPEN.uitlaat.dicht - KLEPPEN.inlaat.open, 720);
 
 /* ---------- ontsteking ---------- */
+export const ONTSTEKINGSVOLGORDE = [1, 3, 4, 2];
 export const ONTSTEKING = 345;                       // vonk 15° vóór BDP (benzine)
 export const INSPUITING = {begin: 350, eind: 380};   // diesel
 /** Verbrandingsfractie 0–1 in de arbeidscyclus. st = storing, cyc = nummer van de werkcyclus. */
@@ -122,8 +125,8 @@ export function carter2(theta) {
 /* ---------- druk (vereenvoudigd model voor het pV-diagram) ---------- */
 const N = 1.35;
 /** Druk in bar (model). */
-export function druk(m, theta, eps, st = 'geen', cyc = 0) {
-  const p = drukNormaal(m, theta, eps, st, cyc), lek = lekverlies(st);
+export function druk(m, theta, eps, st = 'geen', cyc = 0, kleppen = KLEPPEN) {
+  const p = drukNormaal(m, theta, eps, st, cyc, kleppen), lek = lekverlies(st);
   let q = 1 + (p - 1) * (1 - lek);
   if (sid(st) === 'pingelen' && ontsteekt(m, st, brandCyclus(m, theta, cyc))) {
     let x = mod(theta, m.cyclus); if (m.cyclus === 360 && x < 180) x += 360;
@@ -131,17 +134,17 @@ export function druk(m, theta, eps, st = 'geen', cyc = 0) {
   }
   return q;
 }
-function drukNormaal(m, theta, eps, st, cyc) {
+function drukNormaal(m, theta, eps, st, cyc, kleppen) {
   const c = m.cyclus, th = mod(theta, c), V = volume(th, eps);
   const K = ontsteekt(m, st, brandCyclus(m, th, cyc)) ? (m.brandstof === 'diesel' ? 2.4 : 3.6) : 1;
   if (m.takt === 4) {
-    const V1 = volume(KLEPPEN.inlaat.dicht, eps);
+    const V1 = volume(kleppen.inlaat.dicht, eps);
     const poly = (k) => k * Math.pow(V1 / V, N);
-    if (th < KLEPPEN.inlaat.dicht) return 1;
-    if (th < KLEPPEN.uitlaat.open) { const x = verbrand(m, th, st, cyc); return poly(1) + x * (poly(K) - poly(1)); }
-    if (th < 540) { const pe = K * Math.pow(V1 / volume(KLEPPEN.uitlaat.open, eps), N);
-      const t = (th - KLEPPEN.uitlaat.open) / (540 - KLEPPEN.uitlaat.open); return 1.08 + (pe - 1.08) * Math.pow(1 - t, 2); }
-    return th < 712 ? 1.08 : 1;
+    if (th < kleppen.inlaat.dicht) return 1;
+    if (th < kleppen.uitlaat.open) { const x = verbrand(m, th, st, cyc); return poly(1) + x * (poly(K) - poly(1)); }
+    if (th < 540) { const pe = K * Math.pow(V1 / volume(kleppen.uitlaat.open, eps), N);
+      const t = (th - kleppen.uitlaat.open) / (540 - kleppen.uitlaat.open); return 1.08 + (pe - 1.08) * Math.pow(1 - t, 2); }
+    return th < kleppen.inlaat.open - 3 ? 1.08 : 1;
   }
   const V1 = volume(POORTEN.uitlaat.dicht, eps);
   const poly = k => k * Math.pow(V1 / V, N);
@@ -169,25 +172,25 @@ const smooth = t => { t = Math.min(1, Math.max(0, t)); return t * t * (3 - 2 * t
 /** Hoeveelheid vers mengsel/lucht en verbrand gas (0–1, 1 = volle vulling).
  *  Bij een storing: zonder ontsteking blijft het mengsel onverbrand (telt als vers),
  *  met een verstopt luchtfilter komt er minder vers gas binnen. */
-export function inhoud(m, theta, eps, st = 'geen', cyc = 0) {
-  const r = inhoudNormaal(m, theta, eps, st, cyc), th = mod(theta, m.cyclus);
+export function inhoud(m, theta, eps, st = 'geen', cyc = 0, kleppen = KLEPPEN) {
+  const r = inhoudNormaal(m, theta, eps, st, cyc, kleppen), th = mod(theta, m.cyclus);
   if (!ontsteekt(m, st, brandCyclus(m, th, cyc)) && (m.takt === 4 ? th >= 385 : th < 260)) {
     r.vers += r.verbrand * 0.8; r.verbrand *= 0.2;
   }
   if (sid(st) === 'luchtfilter') r.vers *= 0.7;
   return r;
 }
-function inhoudNormaal(m, theta, eps, st, cyc) {
+function inhoudNormaal(m, theta, eps, st, cyc, kleppen) {
   const c = m.cyclus, th = mod(theta, c), x = verbrand(m, th, st, cyc);
   if (m.takt === 4) {
-    const r = 0.1, Vc = volume(0, eps), Vmax = volume(180, eps), Vic = volume(KLEPPEN.inlaat.dicht, eps);
-    if (th >= KLEPPEN.inlaat.open || th < KLEPPEN.inlaat.dicht) {
-      const f = th >= KLEPPEN.inlaat.open ? 0 : smooth((volume(th, eps) - Vc) / (Vic - Vc));
-      const rest = th < KLEPPEN.uitlaat.dicht || th >= KLEPPEN.inlaat.open ? r + 0.05 * (1 - f) : r;
+    const r = 0.1, Vc = volume(0, eps), Vmax = volume(180, eps), Vic = volume(kleppen.inlaat.dicht, eps);
+    if (th >= kleppen.inlaat.open || th < kleppen.inlaat.dicht) {
+      const f = th >= kleppen.inlaat.open ? 0 : smooth((volume(th, eps) - Vc) / (Vic - Vc));
+      const rest = th < kleppen.uitlaat.dicht || th >= kleppen.inlaat.open ? r + 0.05 * (1 - f) : r;
       return {vers: (1 - r) * f, verbrand: rest, carter: 0};
     }
-    if (th < KLEPPEN.uitlaat.open) return {vers: (1 - r) * (1 - x), verbrand: r + (1 - r) * x, carter: 0};
-    if (th < 540) return {vers: 0, verbrand: 1 - 0.35 * smooth((th - KLEPPEN.uitlaat.open) / 45), carter: 0};
+    if (th < kleppen.uitlaat.open) return {vers: (1 - r) * (1 - x), verbrand: r + (1 - r) * x, carter: 0};
+    if (th < 540) return {vers: 0, verbrand: 1 - 0.35 * smooth((th - kleppen.uitlaat.open) / (540 - kleppen.uitlaat.open)), carter: 0};
     return {vers: 0, verbrand: r + (0.65 - r) * (volume(th, eps) - Vc) / (Vmax - Vc), carter: 0};
   }
   // tweetakt
@@ -301,7 +304,7 @@ export const NIVEAUS = [
   {id: 1, titel: 'Onderdelen', zin: 'Welk onderdeel is gemarkeerd?', ex: 'zuiger · drijfstang · nokkenas'},
   {id: 2, titel: 'Wat zie je gebeuren?', zin: 'Kijk naar de zuiger, de kleppen of de poorten. Viertakt en tweetakt.', ex: 'inlaatslag · spoelen · carter'},
   {id: 3, titel: 'Kleppen en nokkenas', zin: 'Welke klep is wanneer open, en hoe snel draait de nokkenas?', ex: 'klepoverlap · n/2'},
-  {id: 4, titel: 'Krukhoek en slag', zin: 'Van de stand van de krukas naar de slag. Viertakt en tweetakt.', ex: '400° → arbeidsslag'},
+  {id: 4, titel: 'Krukhoek en slag', zin: 'Van de krukhoek naar de slag of het vonkmoment.', ex: '400° → arbeidsslag'},
   {id: 5, titel: 'Benzine of diesel, twee- of viertakt', zin: 'Herken de motor aan een kenmerk.', ex: 'bougie → benzine'},
   {id: 6, titel: 'Rekenen', zin: 'Slagvolume, cilinderinhoud, compressieverhouding en arbeidsslagen.', ex: 'Vs = π/4 · D² · S'},
   {id: 7, titel: 'Storingen zoeken', zin: 'Wat merk je, en wat is de oorzaak?', ex: 'geen vonk · te weinig olie'},
@@ -402,6 +405,19 @@ function vraagKleppen(rnd) {
     uitleg: `Midden in de ${SLAGNAAM[s]}: ${goed}. ${s === 'compressie' || s === 'arbeid' ? 'De cilinder moet dicht zijn, anders ontsnapt de druk.' : s === 'inlaat' ? 'Vers mengsel of lucht stroomt naar binnen.' : 'De zuiger duwt het verbrande gas naar buiten.'}`, kort: `${SLAGNAAM[s]}: ${goed}`};
 }
 function vraagKrukhoek(rnd) {
+  if (rnd() < 0.22) {
+    const i = tussen(rnd, 1, 3);
+    const hoek = i * 180;
+    const opties = ONTSTEKINGSVOLGORDE.map(n => `Cilinder ${n}`);
+    const goed = opties[i];
+    return {niveau: 4, tag: 'viercilinder', vraag: 'Cilinder 1 vonkt bij 0°. De volgorde is 1–3–4–2. Er komt elke 180° een vonk.',
+      groot: `Welke cilinder vonkt bij ${hoek}°?`,
+      beeld: {motor: 'viertakt-benzine', hoek: 0, wachten: true, naAntwoord: {hoek, meer: true}},
+      stappen: [keuze(rnd, 'Kies de cilinder', goed, opties.filter(naam=>naam!==goed), {hint: 'Deel de hoek door 180°. Elke hele stap gaat één plaats verder in de volgorde.'})],
+      uitleg: `${hoek}° : 180° = ${i}. Tel ${i} stap(pen) vanaf cilinder 1. Je komt bij ${goed.toLowerCase()}.`,
+      kort: `${hoek}° → ${goed}`};
+  }
+
   if (rnd() < 0.6) {
     const s = kies(rnd, SLAGEN4), hoek = tussen(rnd, ...SLAGVENSTER[s].map(x => Math.round(x / 5))) * 5;
     return {niveau: 4, tag: 'viertakt', vraag: `Viertaktmotor. Bij 0° staat de zuiger in het BDP aan het begin van de inlaatslag. De krukas is ${hoek}° gedraaid.`, groot: 'In welke slag zit de zuiger?',
@@ -425,7 +441,7 @@ export const KENMERKEN = [
   {t: 'Zuigt alleen lucht aan, zonder brandstof.', goed: 'dieselmotor', fout: 'benzinemotor', w: 'De diesel spuit de brandstof pas in als de lucht heet is.'},
   {t: 'De brandstof ontbrandt vanzelf in hete lucht.', goed: 'dieselmotor', fout: 'benzinemotor', w: 'Dat heet zelfontbranding (compressieontsteking).'},
   {t: 'Compressieverhouding van ongeveer 18.', goed: 'dieselmotor', fout: 'benzinemotor', w: 'Een diesel moet de lucht heel sterk samenpersen om hem heet genoeg te maken.'},
-  {t: 'Compressieverhouding van ongeveer 10.', goed: 'benzinemotor', fout: 'dieselmotor', w: 'Hoger kan niet: dan ontbrandt het mengsel vanzelf en gaat de motor pingelen.'},
+  {t: 'Compressieverhouding van ongeveer 10.', goed: 'benzinemotor', fout: 'dieselmotor', w: 'Veel hoger gaat bij benzine niet: dan ontbrandt het mengsel vanzelf en gaat de motor pingelen. Moderne benzinemotoren met directe inspuiting halen ongeveer 11 tot 14.'},
   {t: 'Heeft een verstuiver in de cilinderkop.', goed: 'dieselmotor', fout: 'benzinemotor', w: 'De verstuiver spuit dieselolie direct in de cilinder.'},
   {t: 'Eén arbeidsslag per omwenteling van de krukas.', goed: 'tweetakt', fout: 'viertakt', w: 'Bij een viertakt is dat één arbeidsslag per twee omwentelingen.'},
   {t: 'Heeft kleppen en een nokkenas.', goed: 'viertakt', fout: 'tweetakt', w: 'Een eenvoudige tweetakt heeft poorten in de cilinderwand in plaats van kleppen.'},
@@ -495,12 +511,8 @@ export function maakVraag(niveau, rnd = Math.random) {
   const n = niveau === 8 ? 1 + Math.floor(rnd() * 7) : niveau;
   return MAKERS[n](rnd);
 }
-/** Is een getal goed? Vergevingsgezind voor afronding: 1% (of de opgegeven tolerantie), minimaal 0,05. */
-export function getalGoed(stap, waarde) {
-  if (!Number.isFinite(waarde)) return false;
-  const marge = stap.tol === 0 ? 0.001 : Math.max(Math.abs(stap.antwoord) * (stap.tol ?? 0.01), 0.05);
-  return Math.abs(waarde - stap.antwoord) <= marge;
-}
+// Getalcontrole: gedeeld met de andere techniek-labs (afrondingsbewust, kelvin met 273 of 273,15).
+export {getalGoed} from '../oefenen/getal.js';
 /** Lees een getal zoals een leerling het typt: komma of punt, spaties. */
 export function leesGetal(t) {
   let s = String(t).trim().replace(/\s/g, '').replace(/^≈/, '');

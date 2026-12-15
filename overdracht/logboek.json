@@ -5564,8 +5564,8 @@
     "url": null,
     "type": "verbeterd",
     "prs": [
-    1259
-  ],
+      1259
+    ],
     "status": "concept",
     "publicatiebewijs": null,
     "bewijsbestanden": [
@@ -5720,7 +5720,10 @@
       1273,
       1274,
       1277,
-      1278
+      1278,
+      1288,
+      1289,
+      1294
     ],
     "status": "concept",
     "publicatiebewijs": null,
@@ -5728,6 +5731,3174 @@
       "biologie/voortplanting/vp-tekeningen.js",
       "biologie/voortplanting/vp-app.js",
       "biologie/voortplanting/beelden/menstruatie/maandverband.webp"
+    ]
+  },
+  {
+    "id": "rekenlab-kwaliteitsronde-230",
+    "publicatiedatum": null,
+    "titel": "Rekenlab krijgt duidelijkere hints en moeilijkere vervolgstappen",
+    "omschrijving": "Je kunt op hogere niveaus onder meer een schaalfactor afleiden, afmetingen terugrekenen en grafieken vergelijken. Je controleert ook voorgestelde breuken en vergelijkt cirkels met maten in verschillende eenheden. Bij Onder elkaar oefenen sluiten schatten en herhalen beter aan op je antwoorden.",
+    "vak": "rekenen",
+    "lab": "wiskunde/rekenlab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1252
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/rekenlab/browser/generators.js",
+      "wiskunde/rekenlab/browser/opgaven5a/b/index.js",
+      "wiskunde/rekenlab/browser/opgaven5b/a/index.js",
+      "rekenen/cijferen.js"
+    ]
+  },
+  {
+    "id": "rekenhuis-winkelreferenties-ronde-1",
+    "publicatiedatum": null,
+    "titel": "Negen nieuwe spullen voor je Rekenhuis",
+    "omschrijving": "Richt je kamer in met een aquarium, telescoop of sneeuwbol. Zet buiten een slee, kampvuur of hangmat neer. Ook de Kerstman, Sinterklaas en Roetveegpiet zijn verkrijgbaar.",
+    "vak": "rekenen",
+    "lab": "wiskunde/rekenhuis/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1263
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/rekenhuis/browser/winkelreferenties.js",
+      "wiskunde/rekenhuis/browser/feestfiguren.js",
+      "wiskunde/rekenhuis/assets/winkelreferenties/winkel-aquarium-0.webp",
+      "wiskunde/rekenhuis/assets/winkelreferenties/winkel-hangmat-0.webp"
+    ]
+  },
+  {
+    "id": "lenzenlab-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw in Natuurkunde: Lenzen",
+    "omschrijving": "Maak een scherp beeld op een optische bank, teken de constructiestralen en reken met de vergroting en de lenzenformule. Met het oog en de bril, de loep, het fototoestel, de beamer en een practicum om de brandpuntsafstand te bepalen.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/lenzenlab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1279
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/lenzenlab/index.html",
+      "natuurkunde/lenzenlab/kern.js"
+    ]
+  },
+  {
+    "id": "energielab-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw in Natuurkunde: Energie en vermogen",
+    "omschrijving": "Zet apparaten in huis aan en zie de kWh-meter lopen. Reken met vermogen, energie in kWh en joule, energiekosten, P = U × I en rendement, met energiestroomdiagrammen en een groep van 16 A.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/energielab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1280
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/energielab/index.html",
+      "natuurkunde/energielab/kern.js"
+    ]
+  },
+  {
+    "id": "warmtelab-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw in Natuurkunde: Warmte",
+    "omschrijving": "Verwarm stoffen en zie de deeltjes sneller bewegen. Oefen geleiding, stroming, straling en isoleren, reken met Q = m · c · ΔT en Q op = Q af, en bekijk wat de temperatuur doet bij smelten en koken.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/warmtelab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1281
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/warmtelab/index.html",
+      "natuurkunde/warmtelab/kern.js"
+    ]
+  },
+  {
+    "id": "drijvenlab-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw in Natuurkunde: Drijven en zinken",
+    "omschrijving": "Laat blokken los in water, zeewater of spiritus en kijk of ze drijven, zweven of zinken. Bedien een duikboot en reken met dichtheid, vloeistofdruk en de kracht van water op een duikbril.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/drijvenlab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1282
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/drijvenlab/index.html",
+      "natuurkunde/drijvenlab/kern.js"
+    ]
+  },
+  {
+    "id": "schoonmaak-zelf-maken",
+    "publicatiedatum": null,
+    "titel": "Zeep en schoonmaken: zelf tandpasta en haargel maken",
+    "omschrijving": "Volg het recept stap voor stap en zie ingezoomd wat de moleculen doen: krijt dat niet oplost, lange ketens die een gel vormen en zeep die pepermuntolie in micellen verpakt.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/schoonmaak/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1283
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/schoonmaak/index.html",
+      "scheikunde/schoonmaak/recepten.js",
+      "scheikunde/schoonmaak/kern.js"
+    ]
+  },
+  {
+    "id": "dichtheid-instap",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Dichtheid, vanaf groep 7",
+    "omschrijving": "Groot of zwaar? Vergelijk blokken op een weegschaal, kijk naar de deeltjes, reken uit wat één kubusje weegt, laat blokken drijven of zinken en bouw een laagjestoren. Met een nieuw proefje: de laagjestoren.",
+    "vak": "scheikunde",
+    "lab": "natuurkunde/dichtheid/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1286
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/dichtheid/index.html",
+      "natuurkunde/dichtheid/kern.js",
+      "proefjes/proefjes.js",
+      "img/dichtheid.jpg"
+    ]
+  },
+  {
+    "id": "osmoselab-nieuw",
+    "publicatiedatum": "2026-12-13",
+    "titel": "Onderzoek osmose in cellen",
+    "omschrijving": "Verander de concentratie buiten een cel. Volg het water en bekijk hoe een cel zwelt, krimpt of loskomt van de celwand.",
+    "vak": "biologie",
+    "lab": "biologie/osmose/osmoselab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1296,
+      1343
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Eerste SFTP-publicatie in run 49038797509 (712665fd4f58b642ae633a4ae39c734f20df65ee). Live hashes van 7ce52ccf3adcbfb956cfb97fc940c6160b65515e op jtreinders.nl en www.jtreinders.nl gecontroleerd.",
+    "bewijsbestanden": []
+  },
+  {
+    "id": "fotosyntheselab-nieuw",
+    "publicatiedatum": "2026-12-13",
+    "titel": "Ontdek wat fotosynthese beperkt",
+    "omschrijving": "Verander licht, CO₂ en temperatuur. Vergelijk de bruto en netto fotosynthese in een grafiek.",
+    "vak": "biologie",
+    "lab": "biologie/fotosynthese/fotosyntheselab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1296,
+      1343
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Eerste SFTP-publicatie in run 49038797509 (712665fd4f58b642ae633a4ae39c734f20df65ee). Live hashes van 7ce52ccf3adcbfb956cfb97fc940c6160b65515e op jtreinders.nl en www.jtreinders.nl gecontroleerd.",
+    "bewijsbestanden": []
+  },
+  {
+    "id": "ademhaling-temperatuur-vwo",
+    "publicatiedatum": "2026-12-13",
+    "titel": "Temperatuurregeling en vwo-verdieping bij Ademhaling",
+    "omschrijving": "Onderzoek hoe je lichaam op kou en warmte reageert. Volg bij de vwo-verdieping zuurstof van het longblaasje naar het bloed.",
+    "vak": "biologie",
+    "lab": "biologie/ademhaling/ademhalingslab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1296,
+      1343
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Eerste SFTP-publicatie in run 49038797509 (712665fd4f58b642ae633a4ae39c734f20df65ee). Live hashes van 7ce52ccf3adcbfb956cfb97fc940c6160b65515e op jtreinders.nl en www.jtreinders.nl gecontroleerd.",
+    "bewijsbestanden": []
+  },
+  {
+    "id": "scheikunde-inhoudelijke-verdieping",
+    "publicatiedatum": "2026-12-13",
+    "titel": "Tien nieuwe onderzoeksproeven bij Scheikunde",
+    "omschrijving": "Vergelijk titratiecurven, onderzoek neerslag en herken stoffen met spectra. Oefen ook met aminozuren, polymeerketens, remming en Gibbsenergie.",
+    "vak": "scheikunde",
+    "lab": null,
+    "onderdeel": "Scheikunde verdiepen",
+    "url": "scheikunde/verdieping/",
+    "type": "verbeterd",
+    "prs": [
+      1315,
+      1343
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Eerste SFTP-publicatie in run 49038797509 (712665fd4f58b642ae633a4ae39c734f20df65ee). Live hashes van 7ce52ccf3adcbfb956cfb97fc940c6160b65515e op jtreinders.nl en www.jtreinders.nl gecontroleerd.",
+    "bewijsbestanden": []
+  },
+  {
+    "id": "procesindustrielab-nieuw",
+    "publicatiedatum": "2026-12-13",
+    "titel": "Nieuw: Procesindustrielab",
+    "omschrijving": "Kijk in reactoren, scheiders en een fabriek. Verander instellingen, meet materiaal- en warmtestromen en onderzoek storingen.",
+    "vak": "techniek",
+    "lab": "techniek/procesindustrielab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1312,
+      1343
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Eerste SFTP-publicatie in run 49038797509 (712665fd4f58b642ae633a4ae39c734f20df65ee). Live hashes van 7ce52ccf3adcbfb956cfb97fc940c6160b65515e op jtreinders.nl en www.jtreinders.nl gecontroleerd.",
+    "bewijsbestanden": []
+  },
+  {
+    "id": "bewegingsanalyselab",
+    "publicatiedatum": "2026-12-13",
+    "titel": "Sportbewegingen onder de loep",
+    "omschrijving": "Vertraag vijf sportbewegingen en meet hoeken, krachten en bewegingstrajecten. Vergelijk in het practicum de afstand en snelheid van drie bewegingen.",
+    "vak": "lichamelijke-opvoeding",
+    "lab": "natuurkunde/bewegingsanalyselab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1313,
+      1343
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Eerste SFTP-publicatie in run 49038797509 (712665fd4f58b642ae633a4ae39c734f20df65ee). Live hashes van 7ce52ccf3adcbfb956cfb97fc940c6160b65515e op jtreinders.nl en www.jtreinders.nl gecontroleerd.",
+    "bewijsbestanden": []
+  },
+  {
+    "id": "tactieklab",
+    "publicatiedatum": "2026-12-13",
+    "titel": "Teken een aanval of verdediging",
+    "omschrijving": "Versleep spelers op het veld, teken hun routes en speel een opname terug. Onderzoek tien spelsituaties bij vijf teamsporten.",
+    "vak": "lichamelijke-opvoeding",
+    "lab": "natuurkunde/tactieklab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1313,
+      1343
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Eerste SFTP-publicatie in run 49038797509 (712665fd4f58b642ae633a4ae39c734f20df65ee). Live hashes van 7ce52ccf3adcbfb956cfb97fc940c6160b65515e op jtreinders.nl en www.jtreinders.nl gecontroleerd.",
+    "bewijsbestanden": []
+  },
+  {
+    "id": "trainingslab",
+    "publicatiedatum": "2026-12-13",
+    "titel": "Volg inspanning en herstel",
+    "omschrijving": "Verander de belasting van een fictieve sporter en volg wat er in het lesmodel gebeurt met energie, hartslag, herstel en vermoeidheid.",
+    "vak": "lichamelijke-opvoeding",
+    "lab": "biologie/trainingslab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1313,
+      1343
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Eerste SFTP-publicatie in run 49038797509 (712665fd4f58b642ae633a4ae39c734f20df65ee). Live hashes van 7ce52ccf3adcbfb956cfb97fc940c6160b65515e op jtreinders.nl en www.jtreinders.nl gecontroleerd.",
+    "bewijsbestanden": []
+  },
+  {
+    "id": "platentektonieklab",
+    "publicatiedatum": "2026-12-13",
+    "titel": "Van wereldkaart tot aardbeving",
+    "omschrijving": "Kies een plek op de wereldkaart en volg de platen in een doorsnede. Onderzoek hoe aardbevingsgolven en tsunami’s zich verplaatsen.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/platentektonieklab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1300,
+      1343
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Eerste SFTP-publicatie in run 49038797509 (712665fd4f58b642ae633a4ae39c734f20df65ee). Live hashes van 7ce52ccf3adcbfb956cfb97fc940c6160b65515e op jtreinders.nl en www.jtreinders.nl gecontroleerd.",
+    "bewijsbestanden": []
+  },
+  {
+    "id": "waterbouwlab",
+    "publicatiedatum": "2026-12-13",
+    "titel": "Schut een schip en beheer water",
+    "omschrijving": "Schut een schip, onderzoek water onder een dijk en houd een polder op peil. Volg afvalwater door een zuiveringsinstallatie.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/waterbouwlab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1300,
+      1343
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Eerste SFTP-publicatie in run 49038797509 (712665fd4f58b642ae633a4ae39c734f20df65ee). Live hashes van 7ce52ccf3adcbfb956cfb97fc940c6160b65515e op jtreinders.nl en www.jtreinders.nl gecontroleerd.",
+    "bewijsbestanden": []
+  },
+  {
+    "id": "tijdreislab-nieuw",
+    "publicatiedatum": "2026-12-13",
+    "titel": "Nieuw in Geschiedenis: Tijdreislab",
+    "omschrijving": "Kies een peiljaar en vergelijk grenzen op historische kaarten. Volg ook handelsroutes en lees wat er bij belangrijke plaatsen gebeurde.",
+    "vak": "geschiedenis",
+    "lab": "geschiedenis/tijdreislab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1295,
+      1343
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Eerste SFTP-publicatie in run 49038797509 (712665fd4f58b642ae633a4ae39c734f20df65ee). Live hashes van 7ce52ccf3adcbfb956cfb97fc940c6160b65515e op jtreinders.nl en www.jtreinders.nl gecontroleerd.",
+    "bewijsbestanden": []
+  },
+  {
+    "id": "industriele-revolutie-nieuw",
+    "publicatiedatum": "2026-12-13",
+    "titel": "Nieuw in Geschiedenis: Industriële Revolutie",
+    "omschrijving": "Laat een industriestad groeien. Vergelijk wat woningen, machines, transport en toezicht doen met de stad en haar bewoners.",
+    "vak": "geschiedenis",
+    "lab": "geschiedenis/industriele-revolutie/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1295,
+      1343
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Eerste SFTP-publicatie in run 49038797509 (712665fd4f58b642ae633a4ae39c734f20df65ee). Live hashes van 7ce52ccf3adcbfb956cfb97fc940c6160b65515e op jtreinders.nl en www.jtreinders.nl gecontroleerd.",
+    "bewijsbestanden": []
+  },
+  {
+    "id": "handelslab-nieuw",
+    "publicatiedatum": "2026-12-13",
+    "titel": "Nieuw in Geschiedenis: Handelslab",
+    "omschrijving": "Volg historische handelsroutes en vergelijk goederenvervoer. Onderzoek ook koloniale macht, slavernij en de gevolgen voor verschillende groepen.",
+    "vak": "geschiedenis",
+    "lab": "geschiedenis/handelslab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1295,
+      1343
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Eerste SFTP-publicatie in run 49038797509 (712665fd4f58b642ae633a4ae39c734f20df65ee). Live hashes van 7ce52ccf3adcbfb956cfb97fc940c6160b65515e op jtreinders.nl en www.jtreinders.nl gecontroleerd.",
+    "bewijsbestanden": []
+  },
+  {
+    "id": "installatietechnieklab-nieuw",
+    "publicatiedatum": "2026-12-13",
+    "titel": "Installatietechnieklab",
+    "omschrijving": "Kijk in een cv-ketel, warmtewisselaar, warmtenet, zonneboiler en airco.",
+    "type": "nieuw",
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Eerste SFTP-publicatie in run 49038797509 (712665fd4f58b642ae633a4ae39c734f20df65ee). Live hashes van 7ce52ccf3adcbfb956cfb97fc940c6160b65515e op jtreinders.nl en www.jtreinders.nl gecontroleerd.",
+    "bewijsbestanden": [],
+    "vak": "techniek",
+    "lab": "techniek/installatietechnieklab/",
+    "onderdeel": null,
+    "url": null,
+    "prs": [
+      1297,
+      1343
+    ]
+  },
+  {
+    "id": "autotechnieklab-nieuw",
+    "publicatiedatum": "2026-12-13",
+    "titel": "Onderzoek hoe een auto remt, stuurt en veert",
+    "omschrijving": "Kijk in bewegende remmen, stuurhulp en wielophanging. Vergelijk remmen met en zonder ABS en meet wat wegdek, grip en demping veranderen.",
+    "vak": "techniek",
+    "lab": "techniek/autotechnieklab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1298,
+      1343
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Eerste SFTP-publicatie in run 49038797509 (712665fd4f58b642ae633a4ae39c734f20df65ee). Live hashes van 7ce52ccf3adcbfb956cfb97fc940c6160b65515e op jtreinders.nl en www.jtreinders.nl gecontroleerd.",
+    "bewijsbestanden": []
+  },
+  {
+    "id": "elektriciteitsnetlab-nieuw",
+    "publicatiedatum": "2026-12-13",
+    "titel": "Elektriciteitsnetlab",
+    "omschrijving": "Volg elektriciteit van centrale tot wijk. Onderzoek hoogspanning, laadpalen en een volle wijkkabel.",
+    "type": "nieuw",
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Eerste SFTP-publicatie in run 49038797509 (712665fd4f58b642ae633a4ae39c734f20df65ee). Live hashes van 7ce52ccf3adcbfb956cfb97fc940c6160b65515e op jtreinders.nl en www.jtreinders.nl gecontroleerd.",
+    "bewijsbestanden": [],
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/elektriciteitsnetlab/",
+    "onderdeel": null,
+    "url": null,
+    "prs": [
+      1299,
+      1343
+    ]
+  },
+  {
+    "id": "duurzame-energielab-nieuw",
+    "publicatiedatum": "2026-12-13",
+    "titel": "Duurzame-energielab",
+    "omschrijving": "Meet zon, wind en waterstof en breng productie, opslag en verbruik in balans.",
+    "type": "nieuw",
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Eerste SFTP-publicatie in run 49038797509 (712665fd4f58b642ae633a4ae39c734f20df65ee). Live hashes van 7ce52ccf3adcbfb956cfb97fc940c6160b65515e op jtreinders.nl en www.jtreinders.nl gecontroleerd.",
+    "bewijsbestanden": [],
+    "vak": "techniek",
+    "lab": "techniek/duurzame-energielab/",
+    "onderdeel": null,
+    "url": null,
+    "prs": [
+      1301,
+      1343
+    ]
+  },
+  {
+    "id": "vermogenselektronicalab-nieuw",
+    "publicatiedatum": "2026-12-13",
+    "titel": "Vermogenselektronicalab",
+    "omschrijving": "Schakel met diodes, PWM en converters. Volg stroompaden en meet met een oscilloscoop.",
+    "type": "nieuw",
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Eerste SFTP-publicatie in run 49038797509 (712665fd4f58b642ae633a4ae39c734f20df65ee). Live hashes van 7ce52ccf3adcbfb956cfb97fc940c6160b65515e op jtreinders.nl en www.jtreinders.nl gecontroleerd.",
+    "bewijsbestanden": [],
+    "vak": "techniek",
+    "lab": "techniek/vermogenselektronicalab/",
+    "onderdeel": null,
+    "url": null,
+    "prs": [
+      1302,
+      1343
+    ]
+  },
+  {
+    "id": "bouwtechnieklab-nieuw",
+    "publicatiedatum": "2026-12-13",
+    "titel": "Bouwtechnieklab",
+    "omschrijving": "Belast beton, funderingen en bruggen. Meet trek, druk, scheuren en doorbuiging.",
+    "type": "nieuw",
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Eerste SFTP-publicatie in run 49038797509 (712665fd4f58b642ae633a4ae39c734f20df65ee). Live hashes van 7ce52ccf3adcbfb956cfb97fc940c6160b65515e op jtreinders.nl en www.jtreinders.nl gecontroleerd.",
+    "bewijsbestanden": [],
+    "vak": "techniek",
+    "lab": "techniek/bouwtechnieklab/",
+    "onderdeel": null,
+    "url": null,
+    "prs": [
+      1304,
+      1343
+    ]
+  },
+  {
+    "id": "hijstechnieklab-nieuw",
+    "publicatiedatum": "2026-12-13",
+    "titel": "Verplaats een last in Hijstechnieklab",
+    "omschrijving": "Bedien een torenkraan, telescoopkraan, takel, lier of lift. Kijk hoe onderdelen bewegen en meet wat bereik, kabels en tegengewicht veranderen.",
+    "vak": "techniek",
+    "lab": "techniek/hijstechnieklab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1303,
+      1343
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Eerste SFTP-publicatie in run 49038797509 (712665fd4f58b642ae633a4ae39c734f20df65ee). Live hashes van 7ce52ccf3adcbfb956cfb97fc940c6160b65515e op jtreinders.nl en www.jtreinders.nl gecontroleerd.",
+    "bewijsbestanden": []
+  },
+  {
+    "id": "elektrische-voertuigenlab-nieuw",
+    "publicatiedatum": "2026-12-13",
+    "titel": "Volg energie van accu tot wiel",
+    "omschrijving": "Kijk in de aandrijving van een elektrische auto. Bouw een accupakket en meet tijdens een virtuele rit hoeveel energie je gebruikt en terugwint.",
+    "vak": "techniek",
+    "lab": "techniek/elektrische-voertuigenlab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1305,
+      1343
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Eerste SFTP-publicatie in run 49038797509 (712665fd4f58b642ae633a4ae39c734f20df65ee). Live hashes van 7ce52ccf3adcbfb956cfb97fc940c6160b65515e op jtreinders.nl en www.jtreinders.nl gecontroleerd.",
+    "bewijsbestanden": []
+  },
+  {
+    "id": "gebouwinstallatielab-nieuw",
+    "publicatiedatum": "2026-12-13",
+    "titel": "Gebouwinstallatielab",
+    "omschrijving": "Volg lucht, water en warmte door een woning. Meet CO₂, afvoer en warmteverlies.",
+    "type": "nieuw",
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Eerste SFTP-publicatie in run 49038797509 (712665fd4f58b642ae633a4ae39c734f20df65ee). Live hashes van 7ce52ccf3adcbfb956cfb97fc940c6160b65515e op jtreinders.nl en www.jtreinders.nl gecontroleerd.",
+    "bewijsbestanden": [],
+    "vak": "techniek",
+    "lab": null,
+    "onderdeel": "Ventilatie, riool en isolatie",
+    "url": "techniek/gebouwinstallatielab/",
+    "prs": [
+      1306,
+      1343
+    ]
+  },
+  {
+    "id": "fietstechnieklab-nieuw",
+    "publicatiedatum": "2026-12-13",
+    "titel": "Fietstechnieklab",
+    "omschrijving": "Schakel, rem en fiets over een heuvel. Bekijk acht proeven van binnen.",
+    "type": "nieuw",
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Eerste SFTP-publicatie in run 49038797509 (712665fd4f58b642ae633a4ae39c734f20df65ee). Live hashes van 7ce52ccf3adcbfb956cfb97fc940c6160b65515e op jtreinders.nl en www.jtreinders.nl gecontroleerd.",
+    "bewijsbestanden": [],
+    "vak": "techniek",
+    "lab": "techniek/fietstechnieklab/",
+    "onderdeel": null,
+    "url": null,
+    "prs": [
+      1307,
+      1343
+    ]
+  },
+  {
+    "id": "spoorwegtechnieklab-nieuw",
+    "publicatiedatum": "2026-12-13",
+    "titel": "Spoorwegtechnieklab",
+    "omschrijving": "Kijk in een treinrem, laat een wissel bewegen en volg de stroom naar een tractiemotor.",
+    "type": "nieuw",
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Eerste SFTP-publicatie in run 49038797509 (712665fd4f58b642ae633a4ae39c734f20df65ee). Live hashes van 7ce52ccf3adcbfb956cfb97fc940c6160b65515e op jtreinders.nl en www.jtreinders.nl gecontroleerd.",
+    "bewijsbestanden": [],
+    "vak": "techniek",
+    "lab": "techniek/spoorwegtechnieklab/",
+    "onderdeel": null,
+    "url": null,
+    "prs": [
+      1307,
+      1343
+    ]
+  },
+  {
+    "id": "scheepvaarttechnieklab-nieuw",
+    "publicatiedatum": "2026-12-13",
+    "titel": "Scheepvaarttechnieklab",
+    "omschrijving": "Belaad en stuur een schip. Onderzoek ballast, scheepsschroeven en rompvormen.",
+    "type": "nieuw",
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Eerste SFTP-publicatie in run 49038797509 (712665fd4f58b642ae633a4ae39c734f20df65ee). Live hashes van 7ce52ccf3adcbfb956cfb97fc940c6160b65515e op jtreinders.nl en www.jtreinders.nl gecontroleerd.",
+    "bewijsbestanden": [],
+    "vak": "techniek",
+    "lab": "techniek/scheepvaarttechnieklab/",
+    "onderdeel": null,
+    "url": null,
+    "prs": [
+      1311,
+      1343
+    ]
+  },
+  {
+    "id": "luchtvaarttechnieklab-nieuw",
+    "publicatiedatum": "2026-12-13",
+    "titel": "Luchtvaarttechnieklab",
+    "omschrijving": "Onderzoek hoe vleugels lift maken en hoe vliegtuigen en helikopters bewegen.",
+    "type": "nieuw",
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Eerste SFTP-publicatie in run 49038797509 (712665fd4f58b642ae633a4ae39c734f20df65ee). Live hashes van 7ce52ccf3adcbfb956cfb97fc940c6160b65515e op jtreinders.nl en www.jtreinders.nl gecontroleerd.",
+    "bewijsbestanden": [],
+    "vak": "techniek",
+    "lab": "techniek/luchtvaarttechnieklab/",
+    "onderdeel": null,
+    "url": null,
+    "prs": [
+      1311,
+      1343
+    ]
+  },
+  {
+    "id": "schaallab-schaalreizen",
+    "publicatiedatum": "2026-12-13",
+    "titel": "Schaallab: van plancklengte tot heelal",
+    "omschrijving": "Zoek, zoom en vergelijk 336 afmetingen en afstanden. Bekijk hoe elke maat is bepaald en oefen met machten van tien.",
+    "vak": "natuurkunde",
+    "lab": null,
+    "onderdeel": "Schaallab",
+    "url": "natuurkunde/schaallab/index.html",
+    "type": "nieuw",
+    "prs": [
+      1314
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "SFTP-run 49165005411 (dd41d25f96d032b390f94960bdb0473d9aa9d1d1). Live bestandsinhoud op beide hostnamen geverifieerd met commit eb8cc98fca87e2a988423abd00cb0b85c06571e3.",
+    "bewijsbestanden": []
+  },
+  {
+    "id": "schaal-universum-beweging-tijd",
+    "publicatiedatum": "2026-12-13",
+    "titel": "Onderzoek beweging en tijd in het heelal",
+    "omschrijving": "Vergelijk sterrenstelsels en onderzoek roodverschuiving, terugkijktijd en de kosmische tijdlijn. Zoom met het toetsenbord of twee vingers.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/schaal-universum/index.html",
+    "onderdeel": null,
+    "url": "natuurkunde/schaal-universum/index.html#kosmische-proeven",
+    "type": "verbeterd",
+    "prs": [
+      1345,
+      1314
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "SFTP-run 49167254468 (61f4a90df03d28e9f3ada00aee07701d60798d23). Live bestandsinhoud op beide hostnamen geverifieerd met commit eb8cc98fca87e2a988423abd00cb0b85c06571e3.",
+    "bewijsbestanden": []
+  },
+  {
+    "id": "kwaliteitsronde-k0-simulaties-starten",
+    "publicatiedatum": null,
+    "titel": "Keuzemenu’s en simulaties laden weer",
+    "omschrijving": "Kies een onderwerp en open de uitleg, oefeningen en proeven. Als een simulatie niet kan starten, krijg je een melding in beeld.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Simulaties uit de ontwikkelmarathon",
+    "url": "techniek/autotechnieklab/index.html",
+    "type": "verbeterd",
+    "prs": [
+      1378
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "simulatie-start.js",
+      "techniek/autotechnieklab/index.html",
+      "techniek/autotechnieklab/app.js"
+    ]
+  },
+  {
+    "id": "leerstrategieen-proeven",
+    "publicatiedatum": "2026-12-13",
+    "titel": "Probeer zeven leerstrategieën",
+    "omschrijving": "Ervaar het verschil tussen een antwoord herkennen en zelf ophalen. Probeer ook gespreid leren, afwisselen en leren van fouten.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Leerstrategieën",
+    "url": "leren/strategie/index.html",
+    "type": "nieuw",
+    "prs": [
+      1381
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "SFTP en HTTP-rooktest geslaagd in GitHub Actions-run 49118045821 (dc8b00fb3c2158ab7189b295dd559654eca4b59d); actuele bewijsbestanden op beide live domeinen bytegelijk gecontroleerd tegen 7ce52ccf3adcbfb956cfb97fc940c6160b65515e.",
+    "bewijsbestanden": []
+  },
+  {
+    "id": "tekstenbank-leesopdrachten",
+    "publicatiedatum": "2026-12-13",
+    "titel": "150 leesfragmenten met opdrachten",
+    "omschrijving": "Kies een tekst op weg naar 1F, op 1F of op 2F. Oefen met onder meer signaalwoorden, hoofd- en bijzaken of argumenten, en vergelijk je antwoord met het voorbeeld.",
+    "vak": "nederlands",
+    "lab": "nederlands/tekstenbank/index.html",
+    "onderdeel": null,
+    "url": "nederlands/tekstenbank/index.html?selectie=met-opdracht",
+    "type": "verbeterd",
+    "prs": [
+      1381
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "SFTP en HTTP-rooktest geslaagd in GitHub Actions-run 49118045821 (dc8b00fb3c2158ab7189b295dd559654eca4b59d); actuele bewijsbestanden op beide live domeinen bytegelijk gecontroleerd tegen 7ce52ccf3adcbfb956cfb97fc940c6160b65515e.",
+    "bewijsbestanden": []
+  },
+  {
+    "id": "toetslab-matrijs",
+    "publicatiedatum": "2026-12-13",
+    "titel": "Maak en controleer een toetsmatrijs",
+    "omschrijving": "Kies vaste toetsvragen, controleer hoe de leerdoelen en punten zijn verdeeld en download een toets met een apart correctiemodel.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Toetsmatrijs",
+    "url": "toetslab/matrijs/index.html",
+    "type": "nieuw",
+    "prs": [
+      1381
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "SFTP en HTTP-rooktest geslaagd in GitHub Actions-run 49118045821 (dc8b00fb3c2158ab7189b295dd559654eca4b59d); actuele bewijsbestanden op beide live domeinen bytegelijk gecontroleerd tegen 7ce52ccf3adcbfb956cfb97fc940c6160b65515e.",
+    "bewijsbestanden": []
+  },
+  {
+    "id": "studieplanner-studiesessies",
+    "publicatiedatum": "2026-12-13",
+    "titel": "Verdeel je studietijd vóór een toets",
+    "omschrijving": "Maak een planning met eigen leerdoelen, beschikbare tijd en oefendagen. Vink je sessies af en download je planning om die mee te nemen.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Studieplanner",
+    "url": "leren/planner/index.html",
+    "type": "nieuw",
+    "prs": [
+      1381
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "SFTP en HTTP-rooktest geslaagd in GitHub Actions-run 49118045821 (dc8b00fb3c2158ab7189b295dd559654eca4b59d); actuele bewijsbestanden op beide live domeinen bytegelijk gecontroleerd tegen 7ce52ccf3adcbfb956cfb97fc940c6160b65515e.",
+    "bewijsbestanden": []
+  },
+  {
+    "id": "presentatielab-klasvragen",
+    "publicatiedatum": "2026-12-13",
+    "titel": "Klassikale vragen en presentatie-export",
+    "omschrijving": "Toon een vraag aan de klas, tel desgewenst opgestoken handen en laat het antwoord zien. Download gekozen dia’s als HTML voor gebruik in een browser of om af te drukken.",
+    "vak": "presentatielab",
+    "lab": "presentatielab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1381
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "SFTP en HTTP-rooktest geslaagd in GitHub Actions-run 49118045821 (dc8b00fb3c2158ab7189b295dd559654eca4b59d); actuele bewijsbestanden op beide live domeinen bytegelijk gecontroleerd tegen 7ce52ccf3adcbfb956cfb97fc940c6160b65515e.",
+    "bewijsbestanden": []
+  },
+  {
+    "id": "kwaliteitsronde-nieuwe-labs-december",
+    "publicatiedatum": null,
+    "titel": "Kwaliteitsronde: nieuwe onderdelen beter vindbaar en fouten hersteld",
+    "omschrijving": "Ruim veertig nieuwe onderdelen hebben een duidelijke naam zonder ‘lab’ gekregen. Zes onderdelen hebben nu een eigen tegel, zoals Sensoren en meettechniek, Uitspraak en Temperatuurregeling. Fouten zijn hersteld: grenzen op de historische kaart, het polderpeil van de Haarlemmermeer, een antwoord bij Van atoom tot heelal, opstellingen bij Tactiek en enkele technische tekeningen. Antwoorden staan nu in wisselende volgorde en hints verklappen het antwoord niet meer.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Nieuwe onderdelen december",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1451,
+      1452,
+      1453,
+      1454,
+      1455,
+      1456,
+      1457,
+      1458
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "onderdelen.js",
+      "geschiedenis/tijdreislab/atlas.js",
+      "natuurkunde/schaallab/werkvormen.js",
+      "techniek/machines/app.js"
+    ]
+  },
+  {
+    "id": "techniek-oefenen-op-het-model",
+    "publicatiedatum": null,
+    "titel": "Techniek: oefenen op de tekening van de machine",
+    "omschrijving": "Oefenen bij Pompen, Turbines en centrales, Perslucht en pneumatiek, Draaien en frezen, Gieten en 3D-printen en Productielijn is vernieuwd. Je wijst onderdelen aan in de tekening, voorspelt wat er gebeurt, stelt een machine in en rekent in stappen. De vragen zijn steeds anders en de hulp past zich aan.",
+    "vak": "techniek",
+    "lab": null,
+    "onderdeel": "Oefenen op het model",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1463
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/oefenen/motor.js",
+      "techniek/oefenen/oefenen.js"
+    ]
+  },
+  {
+    "id": "bevolking-cbs-werkstand",
+    "publicatiedatum": "2026-12-13",
+    "titel": "Vergelijk Nederlandse bevolkingspiramides",
+    "omschrijving": "Kies een peildatum en vergelijk de leeftijdsopbouw van Nederland. Bekijk ook hoeveel mensen in het voorafgaande jaar geboren werden, overleden, immigreerden en emigreerden.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/bevolkingslab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1361
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "SFTP-run 49165005411 (dd41d25f96d032b390f94960bdb0473d9aa9d1d1). Live bestandsinhoud op beide hostnamen geverifieerd met commit eb8cc98fca87e2a988423abd00cb0b85c06571e3.",
+    "bewijsbestanden": []
+  },
+  {
+    "id": "weerlab-procesfocus-klimaatdiagrammen",
+    "publicatiedatum": "2026-12-13",
+    "titel": "Volg waterstromen en vergelijk klimaten",
+    "omschrijving": "Licht één proces in de waterkringloop uit. Vergelijk in de klimaatatlas temperatuur en neerslag door het jaar voor twee regio’s.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/weerlab/index.html",
+    "onderdeel": null,
+    "url": "aardrijkskunde/weerlab/index.html?proef=landschap",
+    "type": "verbeterd",
+    "prs": [
+      1361
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "SFTP-run 49165005411 (dd41d25f96d032b390f94960bdb0473d9aa9d1d1). Live bestandsinhoud op beide hostnamen geverifieerd met commit eb8cc98fca87e2a988423abd00cb0b85c06571e3.",
+    "bewijsbestanden": []
+  },
+  {
+    "id": "aardrijkskunde-onderzoeken",
+    "publicatiedatum": "2026-12-13",
+    "titel": "Negen aardrijkskundeproeven",
+    "omschrijving": "Verander de omstandigheden en zie wat er gebeurt met een stadsrand, rivier, gletsjer of handelsketen. Bij elke proef kun je vrij proberen, uitleg volgen en oefenen.",
+    "vak": "aardrijkskunde",
+    "lab": null,
+    "onderdeel": "Aardrijkskunde onderzoeken",
+    "url": "aardrijkskunde/verdieping/index.html",
+    "type": "nieuw",
+    "prs": [
+      1361
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "SFTP-run 49167254468 (61f4a90df03d28e9f3ada00aee07701d60798d23). Live bestandsinhoud op beide hostnamen geverifieerd met commit eb8cc98fca87e2a988423abd00cb0b85c06571e3.",
+    "bewijsbestanden": []
+  },
+  {
+    "id": "tactiek-opstellingen-uitgelegd",
+    "publicatiedatum": null,
+    "titel": "Tactiek: de gedachte achter een opstelling",
+    "omschrijving": "In Tactiek bij teamsporten leer je nu waarom een team 4-4-2, 4-3-3 of 3-5-2 speelt, met sterke en zwakke kanten, tactiek en oefenvormen op een opstellingskaart. In Vrij proberen zie je per vak waar overtal ontstaat. In Oefenen klik en sleep je op het bord.",
+    "vak": "lichamelijke-opvoeding",
+    "lab": "natuurkunde/tactieklab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1460
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/tactieklab/opstellingen.js",
+      "natuurkunde/tactieklab/vragen.js"
+    ]
+  },
+  {
+    "id": "sportbewegingen-spieren-en-techniek",
+    "publicatiedatum": null,
+    "titel": "Sportbewegingen: goede en minder goede techniek",
+    "omschrijving": "Per beweging zie je nu een goede en een minder goede techniek naast elkaar, met de reden erbij. De sporter is groter getekend; je kunt inzoomen en spieren en gewrichten laten oplichten. In Oefenen beantwoord je vragen op het beeld.",
+    "vak": "lichamelijke-opvoeding",
+    "lab": "natuurkunde/bewegingsanalyselab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1461,
+      1465
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/bewegingsanalyselab/anatomie.js",
+      "natuurkunde/bewegingsanalyselab/lichaam.js"
+    ]
+  },
+  {
+    "id": "trainen-eigen-schema",
+    "publicatiedatum": null,
+    "titel": "Trainen en conditie: maak je eigen trainingsschema",
+    "omschrijving": "Je maakt nu zelf een weekschema en krijgt meteen feedback per trainingsprincipe, en je kunt het afdrukken. De uitleg behandelt in acht stappen waarom trainen werkt, FITT en hartslagzones. In Oefenen beoordeel en verbeter je schema's en reken je met de Karvonen-formule.",
+    "vak": "lichamelijke-opvoeding",
+    "lab": "biologie/trainingslab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1462,
+      1465
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/trainingslab/beeld.js",
+      "biologie/trainingslab/model.js"
+    ]
+  },
+  {
+    "id": "nt2-lab",
+    "publicatiedatum": "2026-12-13",
+    "titel": "Oefen Nederlands met Arabische taalsteun",
+    "omschrijving": "Luister naar letters en woorden, bouw zinnen en oefen Nederlands voor school en daarbuiten.",
+    "vak": "nederlands",
+    "lab": "nederlands/taallabs/nt2/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1341,
+      1457,
+      1469
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "SFTP-run 49167254468 (61f4a90df03d28e9f3ada00aee07701d60798d23). Live bestandsinhoud op beide hostnamen geverifieerd met commit eb8cc98fca87e2a988423abd00cb0b85c06571e3.",
+    "bewijsbestanden": []
+  },
+  {
+    "id": "gesprekslab",
+    "publicatiedatum": "2026-12-13",
+    "titel": "Oefen gesprekken in vier talen",
+    "omschrijving": "Reageer in een winkel, klas of sollicitatiegesprek. Kies een reactie of vergelijk je eigen antwoord met een voorbeeld.",
+    "vak": "nederlands",
+    "lab": "nederlands/taallabs/gesprek/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1341,
+      1457,
+      1469
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "SFTP-run 49167254468 (61f4a90df03d28e9f3ada00aee07701d60798d23). Live bestandsinhoud op beide hostnamen geverifieerd met commit eb8cc98fca87e2a988423abd00cb0b85c06571e3.",
+    "bewijsbestanden": []
+  },
+  {
+    "id": "uitspraaklab",
+    "publicatiedatum": "2026-12-13",
+    "titel": "Luister, zeg na en bekijk de mondstand",
+    "omschrijving": "Vergelijk klanken, klemtoon en ritme en luister desgewenst naar je opname in dezelfde pagina.",
+    "vak": "nederlands",
+    "lab": "nederlands/taallabs/uitspraak/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1341,
+      1457,
+      1469
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "SFTP-run 49167254468 (61f4a90df03d28e9f3ada00aee07701d60798d23). Live bestandsinhoud op beide hostnamen geverifieerd met commit eb8cc98fca87e2a988423abd00cb0b85c06571e3.",
+    "bewijsbestanden": []
+  },
+  {
+    "id": "grammatica-mix-context",
+    "publicatiedatum": "2026-12-13",
+    "titel": "Meng grammatica en oefen met korte berichten",
+    "omschrijving": "Wissel zinsdelen, woordsoorten en werkwoordsvormen af. Oefen ook met een afspraak, uitnodiging of schoolbericht.",
+    "vak": "nederlands",
+    "lab": "nederlands/grammaticalab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1341,
+      1457,
+      1469
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "SFTP-run 49167254468 (61f4a90df03d28e9f3ada00aee07701d60798d23). Live bestandsinhoud op beide hostnamen geverifieerd met commit eb8cc98fca87e2a988423abd00cb0b85c06571e3.",
+    "bewijsbestanden": []
+  },
+  {
+    "id": "grenzen-fijnere-kaart-en-zoom",
+    "publicatiedatum": null,
+    "titel": "Grenzen door de tijd: fijnere kaart en inzoomen",
+    "omschrijving": "De grenzen volgen nu de Rijn, de Maas en de Schelde, en vóór 1932 zie je de Zuiderzee in plaats van Flevoland. Je kunt inzoomen met de knoppen, het toetsenbord of door te knijpen; op de Lage Landen krijg je extra detail.",
+    "vak": "geschiedenis",
+    "lab": "geschiedenis/tijdreislab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1467
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "geschiedenis/tijdreislab/grenzen.js",
+      "geschiedenis/tijdreislab/zoom.js"
+    ]
+  },
+  {
+    "id": "geschiedenis-oefenen-leerpad",
+    "publicatiedatum": null,
+    "titel": "Geschiedenis: oefenen op de kaart en in het model",
+    "omschrijving": "Grenzen door de tijd, Industriële revolutie en Handelsroutes hebben nu een leerpad met minstens twaalf vragen. Je wijst gebieden aan op de kaart, herkent het tijdvak bij een kaart zonder jaartal, voorspelt wat er in de fabrieksstad gebeurt en rekent reistijden uit in stappen.",
+    "vak": "geschiedenis",
+    "lab": "geschiedenis/industriele-revolutie/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1468
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "geschiedenis/lab.js",
+      "geschiedenis/industriele-revolutie/oefenen.js"
+    ]
+  },
+  {
+    "id": "fotosynthese-basisstof",
+    "publicatiedatum": null,
+    "titel": "Fotosynthese: basisstof met de belletjesproef",
+    "omschrijving": "Fotosynthese begint nu met de basis: de reactie in woorden, huidmondjes en de belletjesproef met waterpest, en het verschil met verbranding. In Oefenen wijs je aan, voorspel je en reken je in drie stappen. De oude verdieping over beperkende factoren blijft voor havo en vwo.",
+    "vak": "biologie",
+    "lab": "biologie/fotosynthese/fotosyntheselab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1474
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/fotosynthese/fotosynthese.js",
+      "biologie/fotosynthese/model.js"
+    ]
+  },
+  {
+    "id": "techniek-werkbank-oefenen",
+    "publicatiedatum": null,
+    "titel": "Fiets, trein, schip en vliegtuig: oefenen op de tekening",
+    "omschrijving": "Oefenen bij Fiets, Trein en spoor, Schepen en Vliegtuig en helikopter gebeurt nu op de tekening zelf: wijs onderdelen aan, voorspel wat er gebeurt, stel iets in en reken in stappen. De vragen zijn in gewone taal en de hint komt pas als je erom vraagt.",
+    "vak": "techniek",
+    "lab": null,
+    "onderdeel": "Oefenen op het model (werkbank-labs)",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1476
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/oefenen/adapter-werkbank.js"
+    ]
+  },
+  {
+    "id": "techniek-mechatronica-oefenen",
+    "publicatiedatum": null,
+    "titel": "Robotica, Regeltechniek en Storingzoeken: oefenen op het model",
+    "omschrijving": "Regeltechniek begint nu met een thermostaat in huis, zonder moeilijke regelaars. Robotica heeft vragen per niveau en Storingzoeken laat je eerst voorspellen, dan gericht meten en daarna een storing oplossen. In Vrij proberen bouw je zelf een storing in.",
+    "vak": "techniek",
+    "lab": null,
+    "onderdeel": "Oefenen op het model (mechatronica)",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1477
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/regeltechnieklab/oefenvragen.js",
+      "techniek/storingsdiagnoselab/oefenvragen.js"
+    ]
+  },
+  {
+    "id": "tactiek-hockey-volleybal-basketbal",
+    "publicatiedatum": null,
+    "titel": "Tactiek: hockey, volleybal en basketbal uitgewerkt",
+    "omschrijving": "Hockey heeft nu echte hockeyopstellingen, drukzetten naar de forehand en uitverdedigen met drie. Bij volleybal zie je 5-1, 6-2 en 4-2 en meldt het lab een opstellingsfout. Basketbal heeft 5-out, mandekking, de 2-3 zone en helpverdediging. Elke sport heeft nieuwe klik- en sleepvragen op het bord.",
+    "vak": "lichamelijke-opvoeding",
+    "lab": "natuurkunde/tactieklab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1478
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/tactieklab/opstellingen.js",
+      "natuurkunde/tactieklab/kaarten.js"
+    ]
+  },
+  {
+    "id": "installaties-in-huis-samen",
+    "publicatiedatum": null,
+    "titel": "Installaties in huis: verwarming, ventilatie en isolatie samen",
+    "omschrijving": "Verwarming en warm water en Ventilatie, riool en isolatie zijn nu één onderdeel: Installaties in huis. Oefenen heeft per installatie een leerpad met minstens twaalf vragen bij de tekening: wijs onderdelen aan, voorspel wat er gebeurt, stel de installatie in, reken in stappen en zoek een storing. Oude links blijven werken.",
+    "vak": "techniek",
+    "lab": "techniek/installatietechnieklab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1479
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/installatietechnieklab/oefenmodel.js",
+      "techniek/gebouwinstallatielab/oefenmodel.js"
+    ]
+  },
+  {
+    "id": "zonnepanelen-oefenen-dakstand",
+    "publicatiedatum": null,
+    "titel": "Zonnepanelen: oefenen op het model en de stand van het dak",
+    "omschrijving": "Bij Zonnepanelen kies je nu de hellingshoek en de richting van het dak en zie je de jaaropbrengst. Oefenen werkt met een leerpad bij de proef: bij een fout krijg je eerst een hint en een tweede kans.",
+    "vak": "techniek",
+    "lab": "techniek/duurzame-energielab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1479
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/duurzame-energielab/oefenmodel.js",
+      "techniek/duurzame-energielab/model.js"
+    ]
+  },
+  {
+    "id": "stroomnet-oefenen-schema",
+    "publicatiedatum": null,
+    "titel": "Stroomnet en transformator: oefenen bij het schema",
+    "omschrijving": "In Oefenen blijft het schema nu staan. Je kijkt eerst naar de spoelen en voorspelt, daarna reken je in stappen. Draai je de verhouding om of vergeet je kV om te rekenen, dan zegt de feedback dat precies.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/elektriciteitsnetlab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1479
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/elektriciteitsnetlab/oefenmodel.js"
+    ]
+  },
+  {
+    "id": "geschiedenis-twente-en-kaart",
+    "publicatiedatum": null,
+    "titel": "Geschiedenis: Enschede, Maastricht en een fijnere handelskaart",
+    "omschrijving": "Bij Industriële revolutie kies je nu ook Enschede in Twente, met het Kinderwetje van Van Houten. Handelsroutes heeft dezelfde fijne kaart en zoom als Grenzen door de tijd, en de routes varen echt over zee. Maastricht is in 1648 gearceerd voor het gedeelde bestuur, en bij Coen en Equiano staat een kort origineel citaat.",
+    "vak": "geschiedenis",
+    "lab": "geschiedenis/industriele-revolutie/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1480
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "geschiedenis/industriele-revolutie/index.html",
+      "geschiedenis/handelslab/index.html"
+    ]
+  },
+  {
+    "id": "industriele-meettechniek-nieuw",
+    "publicatiedatum": "2026-12-13",
+    "titel": "Bekijk hoe sensoren meten",
+    "omschrijving": "Sluit sensoren aan op een virtuele installatie. Vergelijk metingen, bedien een oscilloscoop en volg een regelkring in het P&ID.",
+    "vak": "techniek",
+    "lab": "techniek/industriele-meettechniek/",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1342,
+      1452
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "SFTP-run 49165005411 (dd41d25f96d032b390f94960bdb0473d9aa9d1d1). Live bestandsinhoud op beide hostnamen geverifieerd met commit eb8cc98fca87e2a988423abd00cb0b85c06571e3.",
+    "bewijsbestanden": []
+  },
+  {
+    "id": "nederlands-zakelijke-email",
+    "publicatiedatum": null,
+    "titel": "Nieuw lab: Zakelijke e-mail",
+    "omschrijving": "Oefen hoe je een nette e-mail schrijft aan een bedrijf of docent: de goede aanhef en groet, u of jij, de onderdelen in de goede volgorde en formeel of informeel. Voor leerjaar 1, met uitleg, drie stappen en toetsvragen.",
+    "vak": "nederlands",
+    "lab": "nederlands/spelling/zakelijke-email.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1488
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/spelling/zakelijke-email.html",
+      "nederlands/spelling/zakelijke-email.js"
+    ]
+  },
+  {
+    "id": "nederlands-schooltaalwoorden",
+    "publicatiedatum": null,
+    "titel": "Oefen schooltaalwoorden",
+    "omschrijving": "Verklaar, vergelijk of noem? Leer wat een toetsvraag van je vraagt en wat woorden als oorzaak, kenmerk en hypothese betekenen. Die woorden kom je in alle vakken tegen.",
+    "vak": "nederlands",
+    "lab": "nederlands/spelling/schooltaalwoorden.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1489
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/spelling/schooltaalwoorden.html",
+      "nederlands/spelling/schooltaalwoorden.js",
+      "img/nederlands-schooltaalwoorden.jpg",
+      "toetslab/banken/nederlands-stijl.vragen.js"
+    ]
+  },
+  {
+    "id": "nederlands-bronnen-en-reclame",
+    "publicatiedatum": null,
+    "titel": "Bronnen en reclame",
+    "omschrijving": "Nieuw lab voor leerjaar 1 en 2: ontdek of een bron betrouwbaar is, herken reclametrucs zoals schaarste of een bekend gezicht, en zie het verschil tussen een feit en een reclameclaim.",
+    "vak": "nederlands",
+    "lab": "nederlands/spelling/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1490
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/spelling/bronnen-en-reclame.html"
+    ]
+  },
+  {
+    "id": "nederlands-verhalen-lezen",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Verhalen lezen",
+    "omschrijving": "Oefen met korte verhaalfragmenten: is het fictie of non-fictie, welk genre is het en wie vertelt het verhaal? In leerjaar 2 oefen je ook setting, sfeer, flashback, cliffhanger, vooruitwijzing en dystopie.",
+    "vak": "nederlands",
+    "lab": "nederlands/verhalen-lezen/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1493
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/verhalen-lezen/index.html",
+      "nederlands/verhalen-lezen/verhalen.js",
+      "nederlands/verhalen-lezen/data.js"
+    ]
+  },
+  {
+    "id": "voetbal-nieuw",
+    "publicatiedatum": "2026-12-14",
+    "titel": "Nieuw: voetbal vanaf het begin",
+    "omschrijving": "Leer het veld, de spelregels en buitenspel kennen. Beslis als scheidsrechter bij Fluit jij? en oefen samenspelen op het speelbord.",
+    "vak": "lichamelijke-opvoeding",
+    "lab": "lo/voetbal/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1482
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "SFTP-publicatiestap geslaagd op 14 december 2026, GitHub Actions-run 49262120077 (58f64178e6b6). Op 15 december live gecontroleerd met tools/logboek.py (live commit 56c4ed5b8fa9, manifest en bestandsinhoud op beide adressen).",
+    "bewijsbestanden": [
+      "lo/voetbal/index.html",
+      "lo/voetbal/inhoud.js",
+      "lo/voetbal/regels.js"
+    ]
+  },
+  {
+    "id": "volleybal-nieuw",
+    "publicatiedatum": "2026-12-14",
+    "titel": "Nieuw: volleybal vanaf het begin",
+    "omschrijving": "Leer punten tellen, opslaan en doordraaien en de regels aan het net. Speel een set na op het bord en zoek opstellingsfouten.",
+    "vak": "lichamelijke-opvoeding",
+    "lab": "lo/volleybal/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1487
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "SFTP-publicatiestap geslaagd op 14 december 2026, GitHub Actions-run 49262120077 (58f64178e6b6). Op 15 december live gecontroleerd met tools/logboek.py (live commit 56c4ed5b8fa9, manifest en bestandsinhoud op beide adressen).",
+    "bewijsbestanden": [
+      "lo/volleybal/index.html",
+      "lo/volleybal/inhoud.js",
+      "lo/volleybal/regels.js"
+    ]
+  },
+  {
+    "id": "basketbal-nieuw",
+    "publicatiedatum": "2026-12-14",
+    "titel": "Nieuw: basketbal vanaf het begin",
+    "omschrijving": "Leer punten tellen, dribbelen zonder te lopen, de tijdregels en wat er volgt na een fout. Beslis als scheidsrechter bij Fluit jij?",
+    "vak": "lichamelijke-opvoeding",
+    "lab": "lo/basketbal/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1492
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "SFTP-publicatiestap geslaagd op 14 december 2026, GitHub Actions-run 49262120077 (58f64178e6b6). Op 15 december live gecontroleerd met tools/logboek.py (live commit 56c4ed5b8fa9, manifest en bestandsinhoud op beide adressen).",
+    "bewijsbestanden": [
+      "lo/basketbal/index.html",
+      "lo/basketbal/inhoud.js",
+      "lo/basketbal/regels.js"
+    ]
+  },
+  {
+    "id": "handbal-nieuw",
+    "publicatiedatum": "2026-12-14",
+    "titel": "Nieuw: handbal vanaf het begin",
+    "omschrijving": "Leer drie passen en drie seconden, de regels van het doelgebied en waar je een vrije worp neemt. Beslis als scheidsrechter bij Fluit jij?",
+    "vak": "lichamelijke-opvoeding",
+    "lab": "lo/handbal/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1494
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "SFTP-publicatiestap geslaagd op 14 december 2026, GitHub Actions-run 49262120077 (58f64178e6b6). Op 15 december live gecontroleerd met tools/logboek.py (live commit 56c4ed5b8fa9, manifest en bestandsinhoud op beide adressen).",
+    "bewijsbestanden": [
+      "lo/handbal/index.html",
+      "lo/handbal/inhoud.js",
+      "lo/handbal/regels.js"
+    ]
+  },
+  {
+    "id": "hockey-nieuw",
+    "publicatiedatum": "2026-12-14",
+    "titel": "Nieuw: hockey vanaf het begin",
+    "omschrijving": "Leer wanneer een doelpunt telt, wat mag met stick en bal en wanneer je een lange corner, strafcorner of strafbal krijgt.",
+    "vak": "lichamelijke-opvoeding",
+    "lab": "lo/hockey/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1495
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "SFTP-publicatiestap geslaagd op 14 december 2026, GitHub Actions-run 49262120077 (58f64178e6b6). Op 15 december live gecontroleerd met tools/logboek.py (live commit 56c4ed5b8fa9, manifest en bestandsinhoud op beide adressen).",
+    "bewijsbestanden": [
+      "lo/hockey/index.html",
+      "lo/hockey/inhoud.js",
+      "lo/hockey/regels.js"
+    ]
+  },
+  {
+    "id": "voetbal-spelregels-2026-27",
+    "publicatiedatum": null,
+    "titel": "Voetbal: spelregels bijgewerkt",
+    "omschrijving": "De regels over hands, directe en indirecte vrije trappen en rood bij een grote kans kloppen nu met seizoen 2026/27. Onder de titel staat welk seizoen de app volgt.",
+    "vak": "lichamelijke-opvoeding",
+    "lab": "lo/voetbal/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "opgelost",
+    "prs": [
+      1497
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "lo/voetbal/index.html",
+      "lo/voetbal/inhoud.js",
+      "lo/voetbal/app.js"
+    ]
+  },
+  {
+    "id": "spelling-herstel-20261214",
+    "publicatiedatum": null,
+    "titel": "Spelling: foute antwoorden hersteld",
+    "omschrijving": "Waar de taalregels twee vormen toestaan, rekent het lab nu beide goed, zoals hou/houd en jij wil/wilt. Kapotte zinnen zijn hersteld en een lege Controleer telt niet meer als poging.",
+    "vak": "nederlands",
+    "lab": "nederlands/spelling/gebiedende-wijs.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "opgelost",
+    "prs": [
+      1498
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/spelling/gebiedende-wijs.html",
+      "gedeeld/taallab.js"
+    ]
+  },
+  {
+    "id": "grammaticalab-herstel-20261214",
+    "publicatiedatum": null,
+    "titel": "Grammaticalab: zinnen en spelling nagekeken",
+    "omschrijving": "Ongeschikte en onnatuurlijke zinnen zijn verwijderd. Trema's zijn verbeterd en 'een enkele' telt niet meer als telwoord.",
+    "vak": "nederlands",
+    "lab": "nederlands/grammaticalab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "opgelost",
+    "prs": [
+      1499
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/grammaticalab/index.html"
+    ]
+  },
+  {
+    "id": "natuurkunde-herstel-20261214",
+    "publicatiedatum": null,
+    "titel": "Natuurkunde en Cellen: nakijken verbeterd",
+    "omschrijving": "Een goed afgerond bedrag telt nu als goed. Warmte toont beter hoe vloeistofdeeltjes bewegen. Vloeistofdruk en soortelijke warmte staan als verdieping. Cellen legt zetmeel- en kleurstofkorrels uit.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/energielab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1500
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/energielab/index.html"
+    ]
+  },
+  {
+    "id": "lezen-herstel-20261214",
+    "publicatiedatum": null,
+    "titel": "Lezen en taal: eerlijker oefenen",
+    "omschrijving": "De hoofdgedachte is niet meer te raden aan de lengte. Bij Stijlfiguren oefen je ook de metafoor en Tekstverbanden verklapt het antwoord niet meer in Vrij proberen.",
+    "vak": "nederlands",
+    "lab": "nederlands/stijlfiguren-in-gedichten/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1501
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/stijlfiguren-in-gedichten/index.html"
+    ]
+  },
+  {
+    "id": "scheikunde-herstel-20261214",
+    "publicatiedatum": null,
+    "titel": "Scheikunde: antwoorden niet meer verklapt",
+    "omschrijving": "Bij Polymeren en Reactiemechanismen verklapt het beeld het antwoord niet meer. De redoxtabel is beter leesbaar op een telefoon en Organische reacties spreekt zichzelf niet meer tegen.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/redox/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1502
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/redox/index.html"
+    ]
+  },
+  {
+    "id": "sessie22-mechanismenlab",
+    "publicatiedatum": null,
+    "titel": "Onderzoek hoe mechanismen bewegen",
+    "omschrijving": "Bekijk lagers, koppelingen en stangen in doorsnede. Meet slip, toerental, trillingen en vermoeiing en vergelijk verschillende aandrijvingen.",
+    "vak": "techniek",
+    "lab": "techniek/mechanismenlab/",
+    "onderdeel": null,
+    "url": "techniek/mechanismenlab/#lager/vrij",
+    "type": "nieuw",
+    "prs": [
+      1392,
+      1394,
+      1547
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/mechanismenlab/index.html",
+      "techniek/mechanismenlab/modules.js",
+      "techniek/mechanismenlab/actuator.js",
+      "techniek/mechanismenlab/conditie.js",
+      "techniek/mechanismenlab/vermoeiing.js"
+    ]
+  },
+  {
+    "id": "sessie22-viercilinder",
+    "publicatiedatum": null,
+    "titel": "Volg vier cilinders op één krukas",
+    "omschrijving": "Bekijk de ontstekingsvolgorde en meet wat een defecte bougie doet met het koppel. Vergelijk ook twee kleptimingen.",
+    "vak": "techniek",
+    "lab": "techniek/motorenlab/",
+    "onderdeel": null,
+    "url": "techniek/motorenlab/index.html?motor=viercilinder",
+    "type": "verbeterd",
+    "prs": [
+      1392,
+      1394,
+      1547
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/motorenlab/index.html",
+      "techniek/motorenlab/meercilinder.js"
+    ]
+  },
+  {
+    "id": "sessie22-fabricage",
+    "publicatiedatum": null,
+    "titel": "Snijd plaat en test verbindingen",
+    "omschrijving": "Vergelijk een laser en een waterstraal. Test hoeveel last een bout, klinknagel, lijm- of soldeerverbinding kan dragen.",
+    "vak": "techniek",
+    "lab": "techniek/fabricagelab/",
+    "onderdeel": null,
+    "url": "techniek/fabricagelab/#straalsnijden/vrij",
+    "type": "verbeterd",
+    "prs": [
+      1392,
+      1394,
+      1547
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/fabricagelab/index.html",
+      "techniek/fabricagelab/straalsnijden.js",
+      "techniek/fabricagelab/verbinden.js"
+    ]
+  },
+  {
+    "id": "sessie22-productie",
+    "publicatiedatum": null,
+    "titel": "Test een sorteercel en machinecamera",
+    "omschrijving": "Onderzoek wanneer een beveiligde band weer mag starten. Stel de camera af zodat die brede en smalle doppen onderscheidt.",
+    "vak": "techniek",
+    "lab": "techniek/productielab/",
+    "onderdeel": null,
+    "url": "techniek/productielab/#sorteercel/vrij",
+    "type": "verbeterd",
+    "prs": [
+      1392,
+      1394,
+      1547
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/productielab/index.html",
+      "techniek/productielab/sorteercel.js",
+      "techniek/productielab/camera.js"
+    ]
+  },
+  {
+    "id": "sessie22-wkk",
+    "publicatiedatum": null,
+    "titel": "Haal bruikbare warmte uit rookgas",
+    "omschrijving": "Volg rookgas en retourwater door een warmtewisselaar. Meet wat warmtevraag en vervuiling doen met nuttig rendement.",
+    "vak": "techniek",
+    "lab": "techniek/turbinelab/",
+    "onderdeel": null,
+    "url": "techniek/turbinelab/#wkk/vrij",
+    "type": "verbeterd",
+    "prs": [
+      1392,
+      1394,
+      1547
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/turbinelab/index.html",
+      "techniek/turbinelab/wkk.js"
+    ]
+  },
+  {
+    "id": "tijdreis-oude-kaarten",
+    "publicatiedatum": null,
+    "titel": "Bekijk echte oude atlaskaarten",
+    "omschrijving": "Bij 125, 1000 en 1648 open je een kaart uit een atlas van 1926. Zoom in en vergelijk de grenzen met de kaart in het lab.",
+    "vak": "geschiedenis",
+    "lab": "geschiedenis/tijdreislab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1550
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "geschiedenis/tijdreislab/kaartvenster.js",
+      "geschiedenis/tijdreislab/oude-kaarten.js"
+    ]
+  },
+  {
+    "id": "tijdreis-relief",
+    "publicatiedatum": null,
+    "titel": "Bergen zie je nu op de kaart",
+    "omschrijving": "De kaart in Grenzen door de tijd heeft een lichte schaduw in de bergen, zoals in een schoolatlas. Een route die buiten beeld loopt, krijgt een pijl en een label, zoals 'naar Java'.",
+    "vak": "geschiedenis",
+    "lab": "geschiedenis/tijdreislab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1551
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "geschiedenis/tijdreislab/ondergrond.js",
+      "geschiedenis/relief-europa.webp"
+    ]
+  },
+  {
+    "id": "korfbal-nieuw",
+    "publicatiedatum": "2026-12-14",
+    "titel": "Nieuw: korfbal vanaf het begin",
+    "omschrijving": "Leer hoe het spel met twee vakken werkt, wanneer je verdedigd staat en wanneer je een spelhervatting, vrije worp of strafworp krijgt.",
+    "vak": "lichamelijke-opvoeding",
+    "lab": "lo/korfbal/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1555
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "SFTP-publicatiestap geslaagd op 14 december 2026, GitHub Actions-run 49339112029 (84f459a1124a). Op 15 december live gecontroleerd met tools/logboek.py (live commit 56c4ed5b8fa9, manifest en bestandsinhoud op beide adressen).",
+    "bewijsbestanden": [
+      "lo/korfbal/index.html",
+      "lo/korfbal/inhoud.js",
+      "lo/korfbal/regels.js"
+    ]
+  },
+  {
+    "id": "schaallab-detailbeelden",
+    "publicatiedatum": "2026-12-14",
+    "titel": "Bekijk de wereld van atoom tot heelal",
+    "omschrijving": "Bekijk bij de maten echte foto’s, ruimtewaarnemingen en wetenschappelijke modellen met bron en licentie. Filter op objecten met beeld; de oorspronkelijke schaal blijft ongewijzigd.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/schaallab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1556
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "SFTP-run 49355206287 (e3c2a0d6c2ce92663e38c39ef4d31371dfb128c0). Werkelijke sitebestanden (7) op beide hostnamen op 15 december 2026 bytegelijk geverifieerd met live commit e71bc5be3dd64a746bf59f24aa42db321dfd9d94.",
+    "bewijsbestanden": [
+      "natuurkunde/schaallab/index.html",
+      "natuurkunde/schaallab/schaallab.js",
+      "natuurkunde/schaallab/detailbeelden.js",
+      "natuurkunde/schaallab/assets/detail/dna.webp",
+      "natuurkunde/schaallab/assets/alternatieven/aarde.webp",
+      "natuurkunde/schaallab/assets/schaarse-waarnemingen/sirius-b.webp",
+      "natuurkunde/schaallab/assets/extra/eso-42-planetoiden.jpg"
+    ]
+  },
+  {
+    "id": "krachten-tekenen-resterende-realistische-beelden",
+    "publicatiedatum": "2026-12-14",
+    "titel": "Krachten tekenen met vernieuwde beelden",
+    "omschrijving": "Gebruik ook de vernieuwde boot, slee, helling, herkenbeelden en een duidelijk afleesbare veerunster. De krachtpijlen blijven op schaal en grijpen aan op de juiste plek.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/krachten/krachten-tekenen.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1557
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "SFTP-run 49361990259 (be2c1e9755b3d388aefc7f29df796050448fb7ec). Werkelijke sitebestanden (6) op beide hostnamen op 15 december 2026 bytegelijk geverifieerd met live commit e71bc5be3dd64a746bf59f24aa42db321dfd9d94.",
+    "bewijsbestanden": [
+      "img/krachten-tekenen.jpg",
+      "natuurkunde/krachten/krachten-tekenen.html",
+      "natuurkunde/krachten/krachten-beeldlaag.js",
+      "natuurkunde/krachten/krachten-veerunster.js",
+      "natuurkunde/krachten/beeld/kracht-boot-romp.webp",
+      "natuurkunde/krachten/beeld/kracht-slee.webp"
+    ]
+  },
+  {
+    "id": "taallabs-stemkeuze",
+    "publicatiedatum": null,
+    "titel": "Nieuwe stemmen bij NT2, Gesprekken en Uitspraak",
+    "omschrijving": "De voorbeeldzinnen in het Nederlands, Engels, Frans en Duits klinken natuurlijker. Je kiest per taal zelf een stem, bijvoorbeeld Pim of Nathalie (Vlaams) voor Nederlands en Cori of Alba (Schots) voor Engels.",
+    "vak": "nederlands",
+    "lab": "nederlands/taallabs/nt2/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1562,
+      1567
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/taallabs/nt2/index.html",
+      "nederlands/taallabs/gesprek/index.html",
+      "nederlands/taallabs/uitspraak/index.html"
+    ]
+  },
+  {
+    "id": "taallabs-herstel-20261214",
+    "publicatiedatum": null,
+    "titel": "Grammatica Engels, Frans en Duits nagekeken",
+    "omschrijving": "Oefen met verbeterde zinnen en duidelijkere uitleg. Duits: bij het meervoud telt de hoofdletter mee en ja/nee-vragen beginnen met het werkwoord. Frans: uitleg over pas de.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Grammatica Engels, Frans en Duits",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1563
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "engels/grammatica/present-continuous.js",
+      "engels/grammatica/past-simple-onregelmatig.js",
+      "frans/grammatica/ontkenning.js",
+      "frans/grammatica/vragen.js",
+      "duits/grammatica/dativ.js",
+      "duits/grammatica/meervoud.js"
+    ]
+  },
+  {
+    "id": "topografie-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw: topografie oefenen",
+    "omschrijving": "Oefen provincies, steden, landen, hoofdsteden, zeeën, rivieren en gebergten van Nederland, Europa en de wereld. Wijs aan op een blinde kaart, benoem een plek, koppel een land aan de hoofdstad of maak een toets. Je docent kan een eigen lijst als link delen.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/topografie/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1564
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/topografie/index.html",
+      "aardrijkskunde/topografie/app.js",
+      "aardrijkskunde/topografie/data-nederland.js",
+      "aardrijkskunde/topografie/data-europa.js",
+      "aardrijkskunde/topografie/data-wereld.js"
+    ]
+  },
+  {
+    "id": "natuurkunde-r3-herstel-20261214",
+    "publicatiedatum": null,
+    "titel": "Magnetisme, Water en meer: eerlijker nakijken",
+    "omschrijving": "Bij Magnetisme telt een goed afgeronde primaire stroom nu als goed. Bij Magnetisme, Water en Bruggen en constructies verklapt het beeld het antwoord niet meer. Op de telefoon blijft het beeld klein, zodat je de vraag ziet. Bij Verhalen lezen staan fragment en vraag samen in beeld.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/magnetismelab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1565
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/magnetismelab/kern.js",
+      "natuurkunde/waterlab/waterlab.js",
+      "natuurkunde/constructielab/app.js",
+      "nederlands/verhalen-lezen/verhalen.js"
+    ]
+  },
+  {
+    "id": "scheikunde-r3-herstel-20261214",
+    "publicatiedatum": null,
+    "titel": "Minder herhaling en hulp bij rekenvragen in acht scheikundelabs",
+    "omschrijving": "Dezelfde vraag komt niet meer direct terug. Bij Chemisch evenwicht en Energie bij reacties zie je na drie fouten het goede antwoord. Metalen en Broeikaseffect hebben meer vragen, en vwo- en schoolexamenstof is gemarkeerd.",
+    "vak": "scheikunde",
+    "lab": null,
+    "onderdeel": "Scheikundelabs",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1566
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/evenwicht/app.js",
+      "scheikunde/energie/app.js",
+      "scheikunde/metalen/kern.js",
+      "scheikunde/broeikaseffect/kern.js",
+      "scheikunde/zuren-basen/vwo-app.js",
+      "scheikunde/amfolyten/index.html",
+      "img/zuren-basenlab.jpg",
+      "img/koolstoflab.jpg"
+    ]
+  },
+  {
+    "id": "taallabs-spreken-talen",
+    "publicatiedatum": null,
+    "titel": "Gesprekken en Uitspraak nu ook bij Engels, Frans en Duits",
+    "omschrijving": "Bij Engels, Frans en Duits staat een nieuw onderwerp Spreken en luisteren. Gesprekken voeren en Uitspraak openen daar meteen in de goede taal.",
+    "vak": "engels",
+    "lab": "nederlands/taallabs/gesprek/index.html?taal=en",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1588
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "onderdelen.js",
+      "nederlands/taallabs/taal.js"
+    ]
+  },
+  {
+    "id": "techniek-r3-herstel-20261214",
+    "publicatiedatum": null,
+    "titel": "Techniek en sport: eerlijker nakijken en beter op de telefoon",
+    "omschrijving": "In de techniek-labs telt een netjes afgerond antwoord nu als goed, en bij kelvin mag je met 273 of 273,15 rekenen. Op de telefoon blijft het beeld klein, zodat je de vraag met de gegevens ziet. Bij de sport-apps blijft het bord in beeld tijdens een vraag. Het handbalveld heeft nu de 7-meterlijn en de 4-meterstreep. De lijst van Proefjes is niet meer afgesneden.",
+    "vak": "techniek",
+    "lab": null,
+    "onderdeel": "Techniek-labs, sport-apps en Proefjes",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1589
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/oefenen/getal.js",
+      "techniek/oefenen/motor.js",
+      "techniek/motorenlab/index.html",
+      "lo/sportapp.js",
+      "natuurkunde/tactieklab/veld.js",
+      "proefjes/index.html",
+      "img/elektromotorlab.jpg"
+    ]
+  },
+  {
+    "id": "nt2-taalsteun-talen",
+    "publicatiedatum": null,
+    "titel": "NT2: uitleg in meer talen",
+    "omschrijving": "Bij Nederlands leren (NT2) kies je nu ook taalsteun in het Syrisch Arabisch, Oekraïens, Russisch, Engels of Spaans. Je keuze blijft bewaard.",
+    "vak": "nederlands",
+    "lab": "nederlands/taallabs/nt2/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1601
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/taallabs/nt2/index.html",
+      "nederlands/taallabs/nt2/app.js"
+    ]
+  },
+  {
+    "id": "uitspraak-lipstand",
+    "publicatiedatum": null,
+    "titel": "Uitspraak: zie ook je lippen van voren",
+    "omschrijving": "Bij Uitspraak zie je naast de doorsnede van de mond nu ook de stand van je lippen van voren: gespreid, rond, open of gesloten.",
+    "vak": "nederlands",
+    "lab": "nederlands/taallabs/uitspraak/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1604
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/taallabs/uitspraak/index.html",
+      "img/uitspraak.jpg"
+    ]
+  },
+  {
+    "id": "gesprek-voorlezen",
+    "publicatiedatum": null,
+    "titel": "Gesprekken voeren: luister naar je eigen zin",
+    "omschrijving": "Bij Gesprekken voeren kun je elke zin uit het gesprek opnieuw beluisteren, ook je eigen antwoord. Een zelfgeschreven antwoord laat je voorlezen door een stem op je eigen apparaat.",
+    "vak": "nederlands",
+    "lab": "nederlands/taallabs/gesprek/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1605
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/taallabs/gesprek/index.html",
+      "nederlands/taallabs/gesprek/app.js"
+    ]
+  },
+  {
+    "id": "ho-r3-herstel-20261214",
+    "publicatiedatum": null,
+    "titel": "Hoger onderwijs: eerlijker nakijken en minder herhaling",
+    "omschrijving": "Bij Additie aan alkenen telt \"H en OH\" bij hydroborering nu als goed. In vijf labs komt dezelfde vraag niet meer direct terug. Bij Orbitalen en Digitale techniek zie je na drie fouten het goede antwoord. Spectroscopie noemt de C–O-band van een ether, en bij Structuur uit spectra verklapt de formule het antwoord niet meer. Stereochemie heeft een pauzeknop en een groter 3D-beeld op de telefoon.",
+    "vak": "hoger-onderwijs",
+    "lab": null,
+    "onderdeel": "Labs voor hoger onderwijs",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1606
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "hoger-onderwijs/additie/kern.js",
+      "hoger-onderwijs/spectroscopie/kern.js",
+      "hoger-onderwijs/spectroscopie/oefen.js",
+      "hoger-onderwijs/orbitallab/index.html",
+      "techniek/logische-schakelingen/index.html",
+      "hoger-onderwijs/stereolab/index.html",
+      "hoger-onderwijs/aromatische-substitutie/kern.js",
+      "hoger-onderwijs/conformaties/index.html",
+      "hoger-onderwijs/reactiemechanismen/oefen.js"
+    ]
+  },
+  {
+    "id": "fix-ak-bio-nk-20261214",
+    "publicatiedatum": null,
+    "titel": "Oefenen bij het model: platentektoniek, waterbeheer, temperatuurregeling en schaal",
+    "omschrijving": "Vier labs hebben een nieuw Oefenen. De vragen gebruiken het beeld: je kiest een plek op de wereldkaart, leest een doorsnede af of leest de schaalbalk af. Elk fout antwoord krijgt eigen uitleg, en dezelfde vraag komt niet direct terug. Platentektoniek begint met \"Waarom beeft de aarde?\" en Sluizen, dijken en polders met \"Waarom loopt Nederland niet onder?\". Temperatuurregeling heeft een basislaag zonder watt, met vet en kleding. Van atoom tot heelal toont eerst bekende dingen en zet atomen en kernen als middellijn op de liniaal.",
+    "vak": "aardrijkskunde",
+    "lab": null,
+    "onderdeel": "Platentektoniek, Sluizen, dijken en polders, Temperatuurregeling en Van atoom tot heelal",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1619
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/oefenmotor.js",
+      "aardrijkskunde/platentektonieklab/vragen.js",
+      "aardrijkskunde/waterbouwlab/vragen.js",
+      "biologie/ademhaling/temperatuur.js",
+      "natuurkunde/schaallab/werkvormen.js"
+    ]
+  },
+  {
+    "id": "fix-techniek-20261214",
+    "publicatiedatum": null,
+    "titel": "Techniek: oefenen met het beeld bij zes labs",
+    "omschrijving": "Bij Auto: remmen, sturen en veren wijs je onderdelen aan in de doorsnede, voorspel je en reken je met het model; de wielen hebben nu band, velg en sensorwiel. Elektrische auto heeft een niveaukeuze en bij elke vraag het beeld. Kranen begint met instellen en voorspellen, met tussenstappen bij rekenen. Procestechniek heeft een operatorronde: zoek de storing. Sensoren heeft afwisselender rekenvragen. Robotica heeft voor vmbo een pak-en-plaatsmissie.",
+    "vak": "techniek",
+    "lab": null,
+    "onderdeel": "Techniek-labs",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1626
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/autotechnieklab/oefenmodel.js",
+      "techniek/elektrische-voertuigenlab/oefenbeeld.js",
+      "techniek/hijstechnieklab/content.js",
+      "techniek/procesindustrielab/oefenmodel.js",
+      "techniek/industriele-meettechniek/oefeningen.js",
+      "techniek/roboticalab/oefenvragen.js"
+    ]
+  },
+  {
+    "id": "fix-r4-20261214",
+    "publicatiedatum": null,
+    "titel": "Natuurkunde, biologie, aardrijkskunde en Nederlands: kleine verbeteringen",
+    "omschrijving": "Bij Materiaaleigenschappen gaan de vragen over de E-modulus niet meer over een draad die eigenlijk al zou breken. Gassen en druk en Materiaaleigenschappen beginnen in Vrij proberen; bij Gassen en druk zie je nu de waarden bij de schuifjes. Bij Ecosystemen staat een fout antwoord in een rood blok en begint het lab in Vrij proberen. Bij Topografie en Geluid blijft op de telefoon de vraag in beeld onder de kaart of het beeld. Topografie zegt nu \"het Verenigd Koninkrijk\" en \"de Verenigde Staten\". Bij Schooltaalwoorden gaat het voorbeeld over ijs nu over dichtheid. Ecosystemen, Gassen en druk en Materiaaleigenschappen hebben een blok Voor de docent.",
+    "vak": "natuurkunde",
+    "lab": null,
+    "onderdeel": "Materiaaleigenschappen, Gassen en druk, Ecosystemen, Geluid, Topografie, Schooltaalwoorden en Zakelijke e-mail",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1631
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/materialenlab.html",
+      "natuurkunde/gaslab.html",
+      "biologie/ecosysteemlab.html",
+      "natuurkunde/geluidlab.html",
+      "aardrijkskunde/topografie/app.js",
+      "aardrijkskunde/topografie/data-wereld.js",
+      "nederlands/spelling/schooltaalwoorden.js",
+      "nederlands/spelling/zakelijke-email.html"
+    ]
+  },
+  {
+    "id": "boerenlab-groningen-gamebeelden",
+    "publicatiedatum": "2026-12-15",
+    "titel": "Boer in Groningen: nieuwe spelbeelden",
+    "omschrijving": "De boerderij heeft een nieuwe, gedetailleerde spelwereld met echte beeldlagen voor gewassen, koeien, familie en investeringen. Groei, oogst en misoogst zijn zichtbaar; de spelregels blijven hetzelfde.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/boerenlab-groningen.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1632
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "SFTP-run 49407722182 (5568a3340bf747c3e83c6b59e4f65779a2934d10). Werkelijke sitebestanden (33) op beide hostnamen op 15 december 2026 bytegelijk geverifieerd met live commit e71bc5be3dd64a746bf59f24aa42db321dfd9d94.",
+    "bewijsbestanden": [
+      "aardrijkskunde/boerenlab-groningen.html",
+      "img/boerenlab-groningen.jpg",
+      "aardrijkskunde/boerenlab-beeld/groningen/aarde.webp",
+      "aardrijkskunde/boerenlab-beeld/groningen/beregening.webp",
+      "aardrijkskunde/boerenlab-beeld/groningen/biet.webp",
+      "aardrijkskunde/boerenlab-beeld/groningen/bloem.webp",
+      "aardrijkskunde/boerenlab-beeld/groningen/camping.webp",
+      "aardrijkskunde/boerenlab-beeld/groningen/figuur-0.webp",
+      "aardrijkskunde/boerenlab-beeld/groningen/figuur-1.webp",
+      "aardrijkskunde/boerenlab-beeld/groningen/figuur-2.webp",
+      "aardrijkskunde/boerenlab-beeld/groningen/figuur-3.webp",
+      "aardrijkskunde/boerenlab-beeld/groningen/gras.webp",
+      "aardrijkskunde/boerenlab-beeld/groningen/huis-zon.webp",
+      "aardrijkskunde/boerenlab-beeld/groningen/huis.webp",
+      "aardrijkskunde/boerenlab-beeld/groningen/koe.webp",
+      "aardrijkskunde/boerenlab-beeld/groningen/landschap.webp",
+      "aardrijkskunde/boerenlab-beeld/groningen/loods.webp",
+      "aardrijkskunde/boerenlab-beeld/groningen/mais.webp",
+      "aardrijkskunde/boerenlab-beeld/groningen/panelen.webp",
+      "aardrijkskunde/boerenlab-beeld/groningen/poot.webp",
+      "aardrijkskunde/boerenlab-beeld/groningen/portret-0.webp",
+      "aardrijkskunde/boerenlab-beeld/groningen/portret-1.webp",
+      "aardrijkskunde/boerenlab-beeld/groningen/portret-2.webp",
+      "aardrijkskunde/boerenlab-beeld/groningen/portret-3.webp",
+      "aardrijkskunde/boerenlab-beeld/groningen/robot.webp",
+      "aardrijkskunde/boerenlab-beeld/groningen/silo.webp",
+      "aardrijkskunde/boerenlab-beeld/groningen/stal-groot.webp",
+      "aardrijkskunde/boerenlab-beeld/groningen/stal.webp",
+      "aardrijkskunde/boerenlab-beeld/groningen/tarwe.webp",
+      "aardrijkskunde/boerenlab-beeld/groningen/tractor.webp",
+      "aardrijkskunde/boerenlab-beeld/groningen/ui.webp",
+      "aardrijkskunde/boerenlab-beeld/groningen/vergister.webp",
+      "aardrijkskunde/boerenlab-beeld/groningen/windmolen.webp"
+    ]
+  },
+  {
+    "id": "boerenlab-sahel-gamebeelden",
+    "publicatiedatum": "2026-12-15",
+    "titel": "Boer in de Sahel: nieuwe spelbeelden",
+    "omschrijving": "De boerderij heeft een nieuwe, gedetailleerde spelwereld met eigen gewassen, dieren, familie en gebouwen. Groei, oogst en misoogst zijn zichtbaar; de waterput en dorpsprojecten verschijnen bij aankoop.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/boerenlab-sahel.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1632
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "SFTP-run 49407722182 (5568a3340bf747c3e83c6b59e4f65779a2934d10). Werkelijke sitebestanden (42) op beide hostnamen op 15 december 2026 bytegelijk geverifieerd met live commit e71bc5be3dd64a746bf59f24aa42db321dfd9d94.",
+    "bewijsbestanden": [
+      "aardrijkskunde/boerenlab-sahel.html",
+      "img/boerenlab.jpg",
+      "aardrijkskunde/boerenlab-sahel-beeld/baobab.webp",
+      "aardrijkskunde/boerenlab-sahel-beeld/compost.webp",
+      "aardrijkskunde/boerenlab-sahel-beeld/coop.webp",
+      "aardrijkskunde/boerenlab-sahel-beeld/droog-blad.webp",
+      "aardrijkskunde/boerenlab-sahel-beeld/droog-graan.webp",
+      "aardrijkskunde/boerenlab-sahel-beeld/geit.webp",
+      "aardrijkskunde/boerenlab-sahel-beeld/gierst-oogst.webp",
+      "aardrijkskunde/boerenlab-sahel-beeld/gierst.webp",
+      "aardrijkskunde/boerenlab-sahel-beeld/groente.webp",
+      "aardrijkskunde/boerenlab-sahel-beeld/grond.webp",
+      "aardrijkskunde/boerenlab-sahel-beeld/hakken.webp",
+      "aardrijkskunde/boerenlab-sahel-beeld/hut.webp",
+      "aardrijkskunde/boerenlab-sahel-beeld/jatropha.webp",
+      "aardrijkskunde/boerenlab-sahel-beeld/jong-blad.webp",
+      "aardrijkskunde/boerenlab-sahel-beeld/jong-graan.webp",
+      "aardrijkskunde/boerenlab-sahel-beeld/jongen-jong.webp",
+      "aardrijkskunde/boerenlab-sahel-beeld/jongen-ouder.webp",
+      "aardrijkskunde/boerenlab-sahel-beeld/kar.webp",
+      "aardrijkskunde/boerenlab-sahel-beeld/katoen-oogst.webp",
+      "aardrijkskunde/boerenlab-sahel-beeld/katoen.webp",
+      "aardrijkskunde/boerenlab-sahel-beeld/kip.webp",
+      "aardrijkskunde/boerenlab-sahel-beeld/kliniek.webp",
+      "aardrijkskunde/boerenlab-sahel-beeld/koe.webp",
+      "aardrijkskunde/boerenlab-sahel-beeld/landschap.webp",
+      "aardrijkskunde/boerenlab-sahel-beeld/mais-oogst.webp",
+      "aardrijkskunde/boerenlab-sahel-beeld/mais.webp",
+      "aardrijkskunde/boerenlab-sahel-beeld/meisje.webp",
+      "aardrijkskunde/boerenlab-sahel-beeld/pinda-oogst.webp",
+      "aardrijkskunde/boerenlab-sahel-beeld/pinda.webp",
+      "aardrijkskunde/boerenlab-sahel-beeld/ploeg.webp",
+      "aardrijkskunde/boerenlab-sahel-beeld/put.webp",
+      "aardrijkskunde/boerenlab-sahel-beeld/school.webp",
+      "aardrijkskunde/boerenlab-sahel-beeld/schuur.webp",
+      "aardrijkskunde/boerenlab-sahel-beeld/sorghum-oogst.webp",
+      "aardrijkskunde/boerenlab-sahel-beeld/sorghum.webp",
+      "aardrijkskunde/boerenlab-sahel-beeld/steen.webp",
+      "aardrijkskunde/boerenlab-sahel-beeld/telefoon.webp",
+      "aardrijkskunde/boerenlab-sahel-beeld/veearts.webp",
+      "aardrijkskunde/boerenlab-sahel-beeld/volwassen-man.webp",
+      "aardrijkskunde/boerenlab-sahel-beeld/volwassen-vrouw.webp"
+    ]
+  },
+  {
+    "id": "grenzen-canonvensters",
+    "publicatiedatum": null,
+    "titel": "Grenzen door de tijd: canonvensters en de tien tijdvakken",
+    "omschrijving": "Bij elk peiljaar staan nu de canonvensters die erbij horen, met een link naar de Canon van Nederland. Er zijn zes plaatsen bij gekomen: Aken, de Beemster, Elmina, Waterloo, Srebrenica en Willemstad. Bij Uitleg zie je de tien tijdvakken en welke daarvan een kaart hebben.",
+    "vak": "geschiedenis",
+    "lab": "geschiedenis/tijdreislab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1620
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "geschiedenis/tijdreislab/atlas.js",
+      "geschiedenis/tijdreislab/app.js"
+    ]
+  },
+  {
+    "id": "klankmaker",
+    "publicatiedatum": null,
+    "titel": "Nieuw: de Klankmaker",
+    "omschrijving": "Maak zelf klinkers: verschuif je tong, rond je lippen en hoor meteen welke klank je maakt. Je ziet de stand in een doorsnede van de mond en in het klinkerschema. Voor Nederlands, Engels, Frans en Duits.",
+    "vak": "nederlands",
+    "lab": "nederlands/taallabs/klankmaker/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1643
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/taallabs/klankmaker/index.html",
+      "img/klankmaker.jpg"
+    ]
+  },
+  {
+    "id": "ecosystemen-gamebeelden",
+    "publicatiedatum": "2026-12-15",
+    "titel": "Ecosystemen: nieuw beeld voor bos, Noordzee en sloot",
+    "omschrijving": "De leefomgevingen laten nu met realistische, getekende beelden zien hoe begroeiing en leefgebied veranderen. Op de soortkaarten en in het voedselweb herken je dieren, planten en microscopisch kleine soorten aan hun illustratie.",
+    "vak": "biologie",
+    "lab": "biologie/ecosysteemlab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1647
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "SFTP-run 49528392710 (5f953df56ee18a1ac2038d90e34c800c63b0c7e0). Werkelijke sitebestanden (5) op beide hostnamen op 15 december 2026 bytegelijk geverifieerd met live commit e71bc5be3dd64a746bf59f24aa42db321dfd9d94.",
+    "bewijsbestanden": [
+      "biologie/ecosysteemlab.html",
+      "biologie/ecosysteemlab-beeld/bos.webp",
+      "biologie/ecosysteemlab-beeld/noordzee.webp",
+      "biologie/ecosysteemlab-beeld/weide.webp",
+      "img/ecosysteemlab.jpg"
+    ]
+  },
+  {
+    "id": "krachten-beeldronde",
+    "publicatiedatum": "2026-12-15",
+    "titel": "Krachten: realistischere situaties",
+    "omschrijving": "Krachtensituaties tonen nu herkenbare voorwerpen en materialen. De krachtpijlen, schaal en meetstrepen blijven interactief, en de overzichtstegels zijn vernieuwd.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/krachten/krachten-samenstellen.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1649
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "SFTP-run 49528999297 (e71bc5be3dd64a746bf59f24aa42db321dfd9d94). Werkelijke sitebestanden (22) op beide hostnamen op 15 december 2026 bytegelijk geverifieerd met live commit e71bc5be3dd64a746bf59f24aa42db321dfd9d94.",
+    "bewijsbestanden": [
+      "img/krachten-samenstellen.jpg",
+      "img/veren-krachtmeters.jpg",
+      "natuurkunde/krachten/beeld/sam-auto-boven.webp",
+      "natuurkunde/krachten/beeld/sam-ballon.webp",
+      "natuurkunde/krachten/beeld/sam-fiets.webp",
+      "natuurkunde/krachten/beeld/sam-hond.webp",
+      "natuurkunde/krachten/beeld/sam-kar.webp",
+      "natuurkunde/krachten/beeld/sam-lift.webp",
+      "natuurkunde/krachten/beeld/sam-paard.webp",
+      "natuurkunde/krachten/beeld/sam-parachutist.webp",
+      "natuurkunde/krachten/beeld/sam-roeiboot.webp",
+      "natuurkunde/krachten/beeld/sam-schip-boven.webp",
+      "natuurkunde/krachten/beeld/sam-slee-boven.webp",
+      "natuurkunde/krachten/beeld/sam-sleepboot.webp",
+      "natuurkunde/krachten/beeld/sam-stam-boven.webp",
+      "natuurkunde/krachten/beeld/sam-touwtrekker.webp",
+      "natuurkunde/krachten/beeld/sam-tractor.webp",
+      "natuurkunde/krachten/beeld/sam-vat.webp",
+      "natuurkunde/krachten/index.html",
+      "natuurkunde/krachten/krachten-samenstellen.html",
+      "natuurkunde/krachten/krachten-tekenen.html",
+      "natuurkunde/krachten/veren-krachtmeters.html"
+    ]
+  },
+  {
+    "id": "druk-realistische-beelden",
+    "publicatiedatum": "2026-12-15",
+    "titel": "Druk: nieuwe voorwerpen en materiaalbeelden",
+    "omschrijving": "Vergelijk acht realistischer getekende situaties, zoals schoenen en sneeuwschoenen of enkele en dubbele trekkerbanden. De blauwe contactvlakken, oranje krachten en meetwaarden blijven veranderen tijdens de proef.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/druk.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1649
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "SFTP-run 49528999297 (e71bc5be3dd64a746bf59f24aa42db321dfd9d94). Werkelijke sitebestanden (19) op beide hostnamen op 15 december 2026 bytegelijk geverifieerd met live commit e71bc5be3dd64a746bf59f24aa42db321dfd9d94.",
+    "bewijsbestanden": [
+      "img/druk.jpg",
+      "natuurkunde/druk-beeld/aarde.webp",
+      "natuurkunde/druk-beeld/akker.webp",
+      "natuurkunde/druk-beeld/band-dubbel.webp",
+      "natuurkunde/druk-beeld/band-enkel.webp",
+      "natuurkunde/druk-beeld/boot.webp",
+      "natuurkunde/druk-beeld/fietswiel.webp",
+      "natuurkunde/druk-beeld/hout.webp",
+      "natuurkunde/druk-beeld/huis.webp",
+      "natuurkunde/druk-beeld/kaas.webp",
+      "natuurkunde/druk-beeld/kurk.webp",
+      "natuurkunde/druk-beeld/metaal.webp",
+      "natuurkunde/druk-beeld/naaldhak.webp",
+      "natuurkunde/druk-beeld/olifantenpoot.webp",
+      "natuurkunde/druk-beeld/sneeuw.webp",
+      "natuurkunde/druk-beeld/sneeuwschoen.webp",
+      "natuurkunde/druk-beeld/trekkerwiel.webp",
+      "natuurkunde/druk-beeld/zand.webp",
+      "natuurkunde/druk.html"
+    ]
+  },
+  {
+    "id": "drijven-beeldronde",
+    "publicatiedatum": "2026-12-15",
+    "titel": "Drijven en zinken: realistischere proeven",
+    "omschrijving": "Bekijk vernieuwde materiaalbeelden, een opengewerkte duikboot en een krachtmeter. Het ondergedompelde deel van het blok komt overeen met je instelling en op de bodem zie je ook de normaalkracht.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/drijvenlab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1649
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "SFTP-run 49528999297 (e71bc5be3dd64a746bf59f24aa42db321dfd9d94). Werkelijke sitebestanden (15) op beide hostnamen op 15 december 2026 bytegelijk geverifieerd met live commit e71bc5be3dd64a746bf59f24aa42db321dfd9d94.",
+    "bewijsbestanden": [
+      "img/drijvenlab.jpg",
+      "natuurkunde/drijvenlab/beeld/duikboot.webp",
+      "natuurkunde/drijvenlab/beeld/duiker.webp",
+      "natuurkunde/drijvenlab/beeld/material-aluminium.webp",
+      "natuurkunde/drijvenlab/beeld/material-hout.webp",
+      "natuurkunde/drijvenlab/beeld/material-ijs.webp",
+      "natuurkunde/drijvenlab/beeld/material-ijzer.webp",
+      "natuurkunde/drijvenlab/beeld/material-kaars.webp",
+      "natuurkunde/drijvenlab/beeld/material-koper.webp",
+      "natuurkunde/drijvenlab/beeld/material-kurk.webp",
+      "natuurkunde/drijvenlab/beeld/material-pvc.webp",
+      "natuurkunde/drijvenlab/beeld/veerunster.webp",
+      "natuurkunde/drijvenlab/beeld/water.webp",
+      "natuurkunde/drijvenlab/index.html",
+      "natuurkunde/drijvenlab/kern.js"
+    ]
+  },
+  {
+    "id": "tekstverbanden-bijzaken-feedback",
+    "publicatiedatum": "2026-12-15",
+    "titel": "Tekstverbanden: oefen hoofdzaken en bijzaken",
+    "omschrijving": "Na de hoofdzaak kies je zelf een bijzaak. Pas daarna zie je de gemarkeerde bijzaken en feedback.",
+    "vak": "nederlands",
+    "lab": "nederlands/tekstverbanden/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1652
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie 56c4ed5b8fa93e3b463c1d5813a24c673e44339d, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
+  },
+  {
+    "id": "rekenhuis-feestfiguren-kleuren",
+    "publicatiedatum": "2026-12-15",
+    "titel": "Rekenhuis: rijkere feestkleuren",
+    "omschrijving": "De kerstman, Sinterklaas en Roetveegpiet hebben diepere kleuren en meer contrast. Hun plek en draaistanden zijn ongewijzigd.",
+    "vak": "rekenen",
+    "lab": "wiskunde/rekenhuis/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1652
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie 56c4ed5b8fa93e3b463c1d5813a24c673e44339d, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
+  },
+  {
+    "id": "tekstenbank-niveaufilter",
+    "publicatiedatum": "2026-12-15",
+    "titel": "Tekstenbank: duidelijker zoeken op leesniveau",
+    "omschrijving": "Het niveau staat direct naast het tekstdoel. 148 eerder oningedeelde teksten hebben een voorlopig niveau gekregen. De 60 instapteksten blijven apart vindbaar onder Op weg naar 1F.",
+    "vak": "nederlands",
+    "lab": "nederlands/tekstenbank/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1652
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie 56c4ed5b8fa93e3b463c1d5813a24c673e44339d, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
+  },
+  {
+    "id": "constructielab-bruggen-beeldronde",
+    "publicatiedatum": "2026-12-15",
+    "titel": "Bruggen en constructies duidelijker getekend",
+    "omschrijving": "Bekijk de vakwerkbrug, tuibrug en doorbuigende balk met meer materiaal- en constructiedetails. De vrachtwagen laat scherper zien waar de last staat. De kleuren voor trek en druk en de bediening zijn hetzelfde gebleven.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/constructielab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1653
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie 56c4ed5b8fa93e3b463c1d5813a24c673e44339d, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
+  },
+  {
+    "id": "hefbomen-katrollen-beeldronde",
+    "publicatiedatum": "2026-12-15",
+    "titel": "Hefbomen en katrollen: duidelijkere apparatuur",
+    "omschrijving": "De kraan, katrollen, gewichten en gereedschappen hebben meer materiaal- en constructiedetails. De touwen, meetpunten en krachtpijlen werken zoals voorheen.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/hefbomen-katrollen.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1653
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie 56c4ed5b8fa93e3b463c1d5813a24c673e44339d, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
+  },
+  {
+    "id": "kracht-beweging-energie-beeldronde",
+    "publicatiedatum": "2026-12-15",
+    "titel": "Kracht, beweging en energie: herkenbare praktijksituaties",
+    "omschrijving": "De rit, kist, kraan, vallende ballen en halfpipe krijgen herkenbare beelden. De simulaties, krachtpijlen, meetlatten en energiecurves werken zoals voorheen.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/kracht-en-beweging/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1653
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie 56c4ed5b8fa93e3b463c1d5813a24c673e44339d, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
+  },
+  {
+    "id": "waterlab-smelten-verdampen-loep",
+    "publicatiedatum": "2026-12-09",
+    "titel": "Waterlab: kijk hoe ijs smelt en water verdampt",
+    "omschrijving": "Het vergrootglas laat ijs en vloeibaar water tegelijk zien. Kies het oppervlak om watermoleculen ook onder het kookpunt als damp te zien ontsnappen. In 2D en 3D zie je dezelfde verandering.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/waterlab/index.html",
+    "onderdeel": null,
+    "url": "natuurkunde/waterlab/?onderdeel=fasen&tab=vrij",
+    "type": "verbeterd",
+    "prs": [
+      1225
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "SFTP-run 48397408779 (ee8a395a264136ebf961be00a6be51ea4babce1e). Werkelijke sitebestanden (4) op beide hostnamen op 15 december 2026 bytegelijk geverifieerd met live commit e71bc5be3dd64a746bf59f24aa42db321dfd9d94.",
+    "bewijsbestanden": [
+      "natuurkunde/waterlab/index.html",
+      "natuurkunde/waterlab/waterlab.js",
+      "natuurkunde/waterlab/overgangsloep.js",
+      "natuurkunde/waterlab/ruimte3d.js"
+    ]
+  },
+  {
+    "id": "uitspraak-anatomisch-mondmodel",
+    "publicatiedatum": "2026-12-15",
+    "titel": "Uitspraak: een realistischer mondmodel",
+    "omschrijving": "Bekijk hoe tong, lippen en luchtstroom veranderen bij de uitspraak van verschillende klanken. Het vernieuwde hoofdmodel toont ook de neusholte en het verschil tussen stemloze en stemhebbende klanken.",
+    "vak": "nederlands",
+    "lab": "nederlands/taallabs/uitspraak/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1660
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie 56c4ed5b8fa93e3b463c1d5813a24c673e44339d, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
+  },
+  {
+    "id": "klankmaker-anatomisch-mondmodel",
+    "publicatiedatum": "2026-12-15",
+    "titel": "Klankmaker: een realistischer mondmodel",
+    "omschrijving": "Verander zelf de stand van je tong en lippen in een gedetailleerde doorsnede. Het geluid en het klinkerschema reageren zoals je gewend bent.",
+    "vak": "nederlands",
+    "lab": "nederlands/taallabs/klankmaker/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1660
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie 56c4ed5b8fa93e3b463c1d5813a24c673e44339d, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
+  },
+  {
+    "id": "taallab-voorlezen",
+    "publicatiedatum": null,
+    "titel": "Grammatica en spelling: luister naar de zin",
+    "omschrijving": "In de grammaticalabs van Engels, Frans en Duits en in de spellinglabs van Nederlands hoor je na je antwoord de goede zin. Ook de voorbeelden in Uitleg kun je beluisteren.",
+    "vak": "engels",
+    "lab": "engels/grammatica/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1661
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "gedeeld/taallab.js",
+      "engels/grammatica/index.html"
+    ]
+  },
+  {
+    "id": "water-practicum-beeldronde",
+    "publicatiedatum": null,
+    "titel": "Water: realistischer practicumbeelden",
+    "omschrijving": "Het bekerglas, de thermometer, het ijs en het gaasje zijn herkenbaarder. Bij het koken zie je belletjes in het water en fijne condensnevel erboven. De bekende brander en de metingen werken zoals voorheen.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/waterlab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1662
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/waterlab/beeldstijl.js",
+      "natuurkunde/waterlab/waterlab.js",
+      "img/waterlab.jpg"
+    ]
+  },
+  {
+    "id": "nask-startlab-beeldronde",
+    "publicatiedatum": null,
+    "titel": "Starten met NaSk: herkenbaarder practicum en meten",
+    "omschrijving": "Glaswerk, statiefmateriaal en noodmiddelen zijn gedetailleerder getekend. Ook de meetinstrumenten, de lijnillusie en de temperatuurproef kregen nieuwe beelden. Aflezen en bedienen werken zoals voorheen; de bekende brander is behouden.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/nask-startlab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1663
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/nask-startlab/js/beeldstijl.js",
+      "natuurkunde/nask-startlab/js/view2d.js",
+      "natuurkunde/nask-startlab/js/onderzoek-proeven.js",
+      "img/nask-startlab.jpg"
+    ]
+  },
+  {
+    "id": "dichtheid-beeldronde",
+    "publicatiedatum": null,
+    "titel": "Dichtheid: herkenbare materialen en een grotere laagjestoren",
+    "omschrijving": "De weegschaal, materialen en vloeistofbakken zijn duidelijker getekend. Links en rechts zijn de kubusjes altijd even groot, ook als je verschillende aantallen weegt. In de laagjestoren kun je drie extra vloeistoffen en zes nieuwe voorwerpen proberen.",
+    "vak": "scheikunde",
+    "lab": "natuurkunde/dichtheid/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1664
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/dichtheid/index.html",
+      "natuurkunde/dichtheid/beeldstijl.js",
+      "img/dichtheid.jpg",
+      "img/dichtheid-materiaal/aluminium.webp",
+      "img/dichtheid-materiaal/goud.webp",
+      "img/dichtheid-materiaal/hout.webp",
+      "img/dichtheid-materiaal/ijs.webp",
+      "img/dichtheid-materiaal/ijzer.webp",
+      "img/dichtheid-materiaal/koper.webp",
+      "img/dichtheid-materiaal/kurk.webp",
+      "img/dichtheid-materiaal/lood.webp",
+      "img/dichtheid-materiaal/piepschuim.webp",
+      "img/dichtheid-materiaal/pvc.webp",
+      "natuurkunde/dichtheid/kern.js"
+    ]
+  },
+  {
+    "id": "temperatuurregeling-beeldronde",
+    "publicatiedatum": null,
+    "titel": "Temperatuurregeling: kijk onder de huid",
+    "omschrijving": "Het nieuwe lichaamsmodel toont realistischer hoe huidvaten, zweetklieren en spieren reageren. Je ziet apart wat er verdampt en vindt drie echte foto’s bij de uitleg. De berekeningen en oefeningen zijn niet gewijzigd.",
+    "vak": "biologie",
+    "lab": "biologie/ademhaling/temperatuurregeling.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1670
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/ademhaling/temperatuur-beeld.js",
+      "biologie/ademhaling/temperatuur.js",
+      "biologie/ademhaling/temperatuurregeling.html",
+      "biologie/ademhaling/temperatuurregeling-beeld/kippenvel.webp",
+      "biologie/ademhaling/temperatuurregeling-beeld/zweetdruppels.webp",
+      "biologie/ademhaling/temperatuurregeling-beeld/thermografie-hand.webp",
+      "img/temperatuurregeling.jpg"
+    ]
+  },
+  {
+    "id": "proefjes-beeldronde-realistisch",
+    "publicatiedatum": null,
+    "titel": "Proefjes: kijk naar de echte opstelling",
+    "omschrijving": "Je ziet 60 nieuwe realistische beelden en bronfoto’s bij de proefjes. Nauwkeurige schema’s blijven beschikbaar voor de uitleg. De uitkomstbeelden verschijnen pas nadat je hebt voorspeld; ook de tegel is vernieuwd.",
+    "vak": "proefjes",
+    "lab": "proefjes/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1672
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "proefjes/index.html",
+      "proefjes/proefjes.js",
+      "proefjes/proefbeelden.js",
+      "img/proefjeslab.jpg",
+      "proefjes/beeld/aardappel-balans-na.webp",
+      "proefjes/beeld/aardappel-balans-voor.webp",
+      "proefjes/beeld/ballon-plakband-na.webp",
+      "proefjes/beeld/ballon-plakband-voor.webp",
+      "proefjes/beeld/ballon-soda-azijn-na.webp",
+      "proefjes/beeld/ballon-soda-azijn-voor.webp",
+      "proefjes/beeld/citroenbatterij-voor.webp",
+      "proefjes/beeld/drijvende-paperclip-na.webp",
+      "proefjes/beeld/drijvende-paperclip-voor.webp",
+      "proefjes/beeld/droog-onder-water-na.webp",
+      "proefjes/beeld/droog-onder-water-voor.webp",
+      "proefjes/beeld/druppelmicroscoop-voor.webp",
+      "proefjes/beeld/ei-in-glas-na.webp",
+      "proefjes/beeld/ei-in-glas-voor.webp",
+      "proefjes/beeld/fles-rietje-na.webp",
+      "proefjes/beeld/fles-rietje-voor.webp",
+      "proefjes/beeld/hevel-voor.webp",
+      "proefjes/beeld/hologrampiramide-na.webp",
+      "proefjes/beeld/hologrampiramide-voor.webp",
+      "proefjes/beeld/homopolaire-motor-na.webp",
+      "proefjes/beeld/homopolaire-motor-voor.webp",
+      "proefjes/beeld/kaars-onder-glas-na.webp",
+      "proefjes/beeld/kaars-onder-glas-voor.webp",
+      "proefjes/beeld/kaarsen-hoog-laag-na.webp",
+      "proefjes/beeld/kaarsen-hoog-laag-voor.webp",
+      "proefjes/beeld/krant-liniaal-na.webp",
+      "proefjes/beeld/krant-liniaal-voor.webp",
+      "proefjes/beeld/laagjestoren-na.webp",
+      "proefjes/beeld/laagjestoren-voor.webp",
+      "proefjes/beeld/laser-melk-na.webp",
+      "proefjes/beeld/laser-melk-voor.webp",
+      "proefjes/beeld/lavalamp-na.webp",
+      "proefjes/beeld/lavalamp-voor.webp",
+      "proefjes/beeld/luiersneeuw-na.webp",
+      "proefjes/beeld/luiersneeuw-voor.webp",
+      "proefjes/beeld/magneet-koperbuis-voor.webp",
+      "proefjes/beeld/mobiusband-voor.webp",
+      "proefjes/beeld/olifantentandpasta-na.webp",
+      "proefjes/beeld/olifantentandpasta-voor.webp",
+      "proefjes/beeld/omkerende-tekening-voor.webp",
+      "proefjes/beeld/onzichtbaar-glas-voor.webp",
+      "proefjes/beeld/peper-zeep-na.webp",
+      "proefjes/beeld/peper-zeep-voor.webp",
+      "proefjes/beeld/pingpong-trechter-voor.webp",
+      "proefjes/beeld/pingpongbal-zinkt-voor.webp",
+      "proefjes/beeld/rietje-appel-na.webp",
+      "proefjes/beeld/rietje-appel-voor.webp",
+      "proefjes/beeld/rookwaterval-na.webp",
+      "proefjes/beeld/rookwaterval-voor.webp",
+      "proefjes/beeld/slingerdemper-voor.webp",
+      "proefjes/beeld/snoepjes-regenboog-na.webp",
+      "proefjes/beeld/snoepjes-regenboog-voor.webp",
+      "proefjes/beeld/vortexkanon-na.webp",
+      "proefjes/beeld/vortexkanon-voor.webp",
+      "proefjes/beeld/warmtespiraal-na.webp",
+      "proefjes/beeld/warmtespiraal-voor.webp",
+      "proefjes/beeld/zeepbel-rietje-na.webp",
+      "proefjes/beeld/zeepbel-rietje-voor.webp",
+      "proefjes/beeld/zout-op-ijs-na.webp",
+      "proefjes/beeld/zout-op-ijs-voor.webp"
+    ]
+  },
+  {
+    "id": "blok2-nl-20261214",
+    "publicatiedatum": null,
+    "titel": "Nederlands: onregelmatige werkwoorden, betogen en stijlfouten verbeterd",
+    "omschrijving": "Onregelmatige werkwoorden oefent nu ook mogen, zeggen, kopen, brengen en zoeken. Bij Taal herkennen heeft elke zin in een betoog een rol; een toelichting bij een argument telt ook goed. Stijlfouten rekent nachecken en weegt zwaar niet meer fout. In de taallabs is de feedback na een verkeerde keuze duidelijker.",
+    "vak": "nederlands",
+    "lab": "nederlands/spelling/onregelmatige-werkwoorden.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1674
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/spelling/onregelmatige-werkwoorden.js",
+      "nederlands/spelling/stijlfouten.js",
+      "nederlands/taal-herkennen/taal.js",
+      "nederlands/tekstenbank/data/leerjaar-1.json",
+      "gedeeld/taallab.js"
+    ]
+  },
+  {
+    "id": "blok2-sk-20261214",
+    "publicatiedatum": null,
+    "titel": "Analysetechnieken: nu ook chromatografie",
+    "omschrijving": "Scheid een mengsel op papier en bereken de Rf-waarde met een liniaal. Herken stoffen in een gaschromatogram aan de retentietijd en reken met het piekoppervlak. Met uitleg en twee nieuwe oefenonderdelen. Op een telefoon zijn de letters in de spectra groter.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/analyse/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1681
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/analyse/index.html",
+      "scheikunde/analyse/app.js",
+      "scheikunde/analyse/model.js",
+      "scheikunde/analyse/tekening.js"
+    ]
+  },
+  {
+    "id": "blok2-sk-20261214-broeikaseffect",
+    "publicatiedatum": null,
+    "titel": "Broeikaseffect: betere hints en trillende moleculen",
+    "omschrijving": "De hints bij Met hulp geven nu een aanwijzing in plaats van het antwoord. Moleculen buigen en strekken als ze infrarood opnemen, en de thermometer heeft streepjes voor ijstijd, 1750 en nu.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/broeikaseffect/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1681
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/broeikaseffect/index.html",
+      "scheikunde/broeikaseffect/kern.js",
+      "scheikunde/broeikaseffect/straling.js"
+    ]
+  },
+  {
+    "id": "blok2-sk-20261214-slim-leren",
+    "publicatiedatum": null,
+    "titel": "Slim leren: negen strategieën en een tweede poging",
+    "omschrijving": "Actief ophalen gebruikt steeds andere woorden. Nieuw: Woorden en beeld en Concrete voorbeelden. Bij elke strategie zie je hoe sterk het bewijs is. In Oefenen krijg je na een fout een tweede poging.",
+    "vak": "toetslab",
+    "lab": "leren/strategie/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1681
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "leren/strategie/index.html",
+      "leren/strategie/strategie.js",
+      "leren/strategie/inhoud.js",
+      "img/leerstrategieen.jpg"
+    ]
+  },
+  {
+    "id": "grenzen-1579",
+    "publicatiedatum": null,
+    "titel": "Grenzen door de tijd: nieuw peiljaar 1579",
+    "omschrijving": "Grenzen door de tijd heeft een kaart van 1579: de Unie van Utrecht in het noorden en de Unie van Atrecht in het zuiden. Zes steden die maar kort bij de Unie van Utrecht hoorden, zoals Gent en Antwerpen, zijn gearceerd. Er is een echte atlaskaart van Shepherd bij, en twee nieuwe oefenvragen.",
+    "vak": "geschiedenis",
+    "lab": "geschiedenis/tijdreislab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1680
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "geschiedenis/tijdreislab/atlas.js",
+      "geschiedenis/tijdreislab/grenzen.js",
+      "geschiedenis/tijdreislab/oefenen.js",
+      "geschiedenis/tijdreislab/oude-kaarten.js"
+    ]
+  },
+  {
+    "id": "nt2-vakwoorden",
+    "publicatiedatum": null,
+    "titel": "Nederlands leren (NT2): vakwoorden voor vmbo 3 en 4",
+    "omschrijving": "Nieuw bij Niveau: Vakwoorden vmbo 3–4. Zes lessen met woorden en zinnen voor Zorg en welzijn, Economie en ondernemen en Media en ICT, met taalsteun in zes talen en voorgelezen voorbeeldzinnen. Gebaseerd op NT2 Taalspellen van Herman Boerma.",
+    "vak": "nederlands",
+    "lab": "nederlands/taallabs/nt2/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1675
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/taallabs/nt2/lessen.js",
+      "nederlands/taallabs/nt2/app.js",
+      "nederlands/taallabs/nt2/audio/vak-zorg-1.mp3"
+    ]
+  },
+  {
+    "id": "broeikas-temperatuur",
+    "publicatiedatum": null,
+    "titel": "Broeikaseffect: thermometer in °C",
+    "omschrijving": "De thermometer geeft nu een schatting in graden: zonder broeikasgassen ongeveer −18 °C, rond 1750 ongeveer 14 °C en nu ongeveer 15 °C. Met bronnen in de uitleg en twee nieuwe oefenvragen.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/broeikaseffect/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1686
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/broeikaseffect/index.html",
+      "scheikunde/broeikaseffect/kern.js",
+      "scheikunde/broeikaseffect/straling.js"
+    ]
+  },
+  {
+    "id": "osmose-ombouw",
+    "publicatiedatum": null,
+    "titel": "Osmose: drie baden, zichtbare plasmolyse en oefenen met het model",
+    "omschrijving": "Zet een plantencel of dierlijke cel in zoet, gelijk en zout water en voorspel eerst wat er gebeurt. Je ziet de celinhoud nu duidelijk loslaten van de celwand. Kies vmbo-b/k, vmbo-gt/havo of havo/vwo. Oefenen gebruikt het beeld en geeft feedback per antwoord.",
+    "vak": "biologie",
+    "lab": "biologie/osmose/osmoselab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1688
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/osmose/osmoselab.html",
+      "biologie/osmose/osmose.js",
+      "biologie/osmose/beeld.js",
+      "biologie/osmose/vragen.js",
+      "img/osmoselab.jpg"
+    ]
+  },
+  {
+    "id": "weerlab-eenheid",
+    "publicatiedatum": null,
+    "titel": "Weer en klimaat: één lab met oefenen",
+    "omschrijving": "Berg en regen, de waterkringloop, de wereldkaart en de regio’s staan nu samen in één lab, met dezelfde knoppen Oefenen, Vrij proberen en Uitleg. Kies bovenaan welk onderzoek je doet. Nieuw is een leerpad om te oefenen: stijgende lucht, loef en lij, föhn, de waterkringloop en klimaten. Je krijgt feedback bij elk fout antwoord.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/weerlab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1694
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/weerlab/index.html",
+      "aardrijkskunde/weerlab/lab.js",
+      "aardrijkskunde/weerlab/oefenen.js",
+      "aardrijkskunde/weerlab/didactiek/oefenen.js",
+      "aardrijkskunde/weerlab/wereld.html"
+    ]
+  },
+  {
+    "id": "fotosynthese-beeldronde",
+    "publicatiedatum": null,
+    "titel": "Fotosynthese: van plant naar bladgroenkorrel",
+    "omschrijving": "Een realistische belletjesproef, ruimtelijke blad- en celbeelden en echte microscoopfoto’s. Zoom van de hele plant via het huidmondje tot in de bladgroenkorrel en bekijk waarom een blad groen lijkt. De bestaande oefeningen en metingen blijven werken.",
+    "vak": "biologie",
+    "lab": "biologie/fotosynthese/fotosyntheselab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1702
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/fotosynthese/fotosynthese.js",
+      "biologie/fotosynthese/fotosyntheselab.html",
+      "biologie/fotosynthese/fotosynthese-beeld.css",
+      "img/fotosyntheselab.jpg",
+      "biologie/fotosynthese/beelden/blad-ruimtelijk.webp",
+      "biologie/fotosynthese/beelden/bladcel-ruimtelijk.webp",
+      "biologie/fotosynthese/beelden/chloroplast-ruimtelijk.webp",
+      "biologie/fotosynthese/beelden/lab-lamp.webp",
+      "biologie/fotosynthese/beelden/plant-ruimtelijk.webp",
+      "biologie/fotosynthese/beelden/waterpest-bekerglas.webp"
+    ]
+  },
+  {
+    "id": "weer-klimaat-beeldronde",
+    "publicatiedatum": null,
+    "titel": "Weer en klimaat: realistischer landschap",
+    "omschrijving": "Bekijk stuwingsregen, de waterkringloop en vijf klimaatregio’s in meer detail. De nieuwe ruimtelijke impressies laten onder meer de verschillen tussen zomer en winter zien. De modellen en klimaatkaarten blijven werken.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/weerlab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1703
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/weerlab/beeld/assets/impressie-amazone.webp",
+      "aardrijkskunde/weerlab/beeld/assets/impressie-canada-winter.webp",
+      "aardrijkskunde/weerlab/beeld/assets/impressie-canada-zomer.webp",
+      "aardrijkskunde/weerlab/beeld/assets/impressie-griekenland-winter.webp",
+      "aardrijkskunde/weerlab/beeld/assets/impressie-griekenland-zomer.webp",
+      "aardrijkskunde/weerlab/beeld/assets/impressie-groenland.webp",
+      "aardrijkskunde/weerlab/beeld/assets/impressie-sahara.webp",
+      "aardrijkskunde/weerlab/beeld/assets/impressie-stuwingsregen.webp",
+      "aardrijkskunde/weerlab/beeld/assets/regionale-steen-diffuus.webp",
+      "aardrijkskunde/weerlab/beeld/landschap.js",
+      "aardrijkskunde/weerlab/beeld/panorama.js",
+      "aardrijkskunde/weerlab/beeld/procedureel.js",
+      "aardrijkskunde/weerlab/beeld/regioscenes.js",
+      "aardrijkskunde/weerlab/index.html",
+      "aardrijkskunde/weerlab/style.css",
+      "aardrijkskunde/weerlab/wereld.js",
+      "img/weerlab.jpg"
+    ]
+  },
+  {
+    "id": "weersystemen-beeldronde",
+    "publicatiedatum": null,
+    "titel": "Weersystemen: wolken en fronten",
+    "omschrijving": "Nieuwe realistische wolkenbeelden maken het verschil tussen koufront, warmtefront en hogedrukgebied beter zichtbaar. De frontpassage, metingen en oefeningen blijven interactief.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/verdieping/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1703
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/verdieping/beeld.js",
+      "aardrijkskunde/verdieping/beelden/weer-koufront.webp",
+      "aardrijkskunde/verdieping/beelden/weer-landschap.webp",
+      "aardrijkskunde/verdieping/beelden/weer-mooiweer.webp",
+      "aardrijkskunde/verdieping/beelden/weer-warmtefront.webp",
+      "aardrijkskunde/verdieping/inhoud.js"
+    ]
+  },
+  {
+    "id": "bewegingsdiagrammen-beeldronde",
+    "publicatiedatum": null,
+    "titel": "Bewegingsdiagrammen: scherpere stroboscoopbeelden",
+    "omschrijving": "Zeven realistischere bewegingssituaties met heldere meetpunten en oudere flitsbeelden die minder over elkaar vallen. Meetlat, grafieken en oefeningen blijven interactief.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/bewegingslab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1705
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "img/bewegingslab.jpg",
+      "natuurkunde/bewegingslab/app.js",
+      "natuurkunde/bewegingslab/beeld.js",
+      "natuurkunde/bewegingslab/beeld/atletiek.webp",
+      "natuurkunde/bewegingslab/beeld/auto.webp",
+      "natuurkunde/bewegingslab/beeld/bal.webp",
+      "natuurkunde/bewegingslab/beeld/fiets.webp",
+      "natuurkunde/bewegingslab/beeld/fietspad.webp",
+      "natuurkunde/bewegingslab/beeld/hoogte.webp",
+      "natuurkunde/bewegingslab/beeld/loper-a.webp",
+      "natuurkunde/bewegingslab/beeld/loper-b.webp",
+      "natuurkunde/bewegingslab/beeld/loper-start.webp",
+      "natuurkunde/bewegingslab/beeld/luchtkar.webp",
+      "natuurkunde/bewegingslab/beeld/scooter.webp",
+      "natuurkunde/bewegingslab/beeld/weg.webp"
+    ]
+  },
+  {
+    "id": "remweg-veiligheid-beeldronde",
+    "publicatiedatum": null,
+    "titel": "Remweg en veiligheid realistischer in beeld",
+    "omschrijving": "Vijf verkeerssituaties met realistische voertuigen, vier herkenbare wegdekken vóór de test en een uitgewerkte botsproef met bewegende gordel, airbag, pop en kreukelzone. De metingen en berekeningen blijven interactief.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/verkeerslab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1706
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "img/verkeerslab.jpg",
+      "natuurkunde/verkeerslab-app.js",
+      "natuurkunde/verkeerslab-beeld.js",
+      "natuurkunde/verkeerslab-beeld/auto-blauw.webp",
+      "natuurkunde/verkeerslab-beeld/auto.webp",
+      "natuurkunde/verkeerslab-beeld/crash-kooi.webp",
+      "natuurkunde/verkeerslab-beeld/fietser.webp",
+      "natuurkunde/verkeerslab-beeld/hardloper.webp",
+      "natuurkunde/verkeerslab-beeld/park.webp",
+      "natuurkunde/verkeerslab-beeld/school.webp",
+      "natuurkunde/verkeerslab-beeld/straat.webp",
+      "natuurkunde/verkeerslab-beeld/trein.webp",
+      "natuurkunde/verkeerslab-beeld/weg-droog.webp",
+      "natuurkunde/verkeerslab-beeld/weg-fietspad.webp",
+      "natuurkunde/verkeerslab-beeld/weg-ijzel.webp",
+      "natuurkunde/verkeerslab-beeld/weg-nat.webp",
+      "natuurkunde/verkeerslab-beeld/weg-parkpad.webp",
+      "natuurkunde/verkeerslab-beeld/weg-sneeuw.webp",
+      "natuurkunde/verkeerslab-beeld/weg-spoor.webp",
+      "natuurkunde/verkeerslab-beeld/weide.webp"
+    ]
+  },
+  {
+    "id": "schaallab-alle-objecten-beeld",
+    "publicatiedatum": null,
+    "titel": "Van atoom tot heelal: alle maten in beeld",
+    "omschrijving": "Bij alle 336 maten zie je nu direct een foto, illustratie of model. Nieuwe kern- en atoommodellen, echte ruimtebeelden en duidelijke schaalroutes; de interactieve schaalvergelijking werkt zoals voorheen.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/schaallab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1707
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "img/schaallab.jpg",
+      "natuurkunde/schaallab/aanvullende-beelden.js",
+      "natuurkunde/schaallab/assets/aanvullende-waarnemingen/maan-514.webp",
+      "natuurkunde/schaallab/assets/aanvullende-waarnemingen/maan-515.webp",
+      "natuurkunde/schaallab/assets/aanvullende-waarnemingen/maan-516.webp",
+      "natuurkunde/schaallab/assets/aanvullende-waarnemingen/maan-802.webp",
+      "natuurkunde/schaallab/assets/aanvullende-waarnemingen/maan-807.webp",
+      "natuurkunde/schaallab/assets/aanvullende-waarnemingen/proxima.webp",
+      "natuurkunde/schaallab/assets/aanvullende-waarnemingen/sb-10199.webp",
+      "natuurkunde/schaallab/assets/aanvullende-waarnemingen/sb-121.webp",
+      "natuurkunde/schaallab/assets/aanvullende-waarnemingen/sb-65.webp",
+      "natuurkunde/schaallab/assets/aanvullende-waarnemingen/sb-94.webp",
+      "natuurkunde/schaallab/index.html",
+      "natuurkunde/schaallab/objectbeelden.js",
+      "natuurkunde/schaallab/schaallab.css",
+      "natuurkunde/schaallab/schaallab.js",
+      "natuurkunde/schaallab/waarnemingen.js"
+    ]
+  },
+  {
+    "id": "industriele-revolutie-historisch-beeld",
+    "publicatiedatum": null,
+    "titel": "Industriële revolutie: de stad in historisch beeld",
+    "omschrijving": "Bekijk de groei van een Britse textielstad en Enschede met historisch passende gebouwen, vervoer en landschappen. Vier gedateerde reconstructies en negen geïllustreerde tijdlijnpunten, waaronder een echte prent over het Kinderwetje, geven context bij het interactieve model.",
+    "vak": "geschiedenis",
+    "lab": "geschiedenis/industriele-revolutie/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1708
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "geschiedenis/industriele-revolutie/app.js",
+      "geschiedenis/industriele-revolutie/beeld.css",
+      "geschiedenis/industriele-revolutie/beeld/brits-huis.webp",
+      "geschiedenis/industriele-revolutie/beeld/britse-molen.webp",
+      "geschiedenis/industriele-revolutie/beeld/context-brits-laat.webp",
+      "geschiedenis/industriele-revolutie/beeld/context-brits-vroeg.webp",
+      "geschiedenis/industriele-revolutie/beeld/context-twents-laat.webp",
+      "geschiedenis/industriele-revolutie/beeld/context-twents-vroeg.webp",
+      "geschiedenis/industriele-revolutie/beeld/jonge-arbeider.webp",
+      "geschiedenis/industriele-revolutie/beeld/landschap-brits.webp",
+      "geschiedenis/industriele-revolutie/beeld/landschap-twente.webp",
+      "geschiedenis/industriele-revolutie/beeld/paard-en-wagen.webp",
+      "geschiedenis/industriele-revolutie/beeld/tijd-arbeidswet.webp",
+      "geschiedenis/industriele-revolutie/beeld/tijd-factory-act.webp",
+      "geschiedenis/industriele-revolutie/beeld/tijd-kinderwetje.webp",
+      "geschiedenis/industriele-revolutie/beeld/tijd-leerplicht.webp",
+      "geschiedenis/industriele-revolutie/beeld/tijd-mechanisatie.webp",
+      "geschiedenis/industriele-revolutie/beeld/tijd-mines-act.webp",
+      "geschiedenis/industriele-revolutie/beeld/tijd-spoor-brits.webp",
+      "geschiedenis/industriele-revolutie/beeld/tijd-spoor-twente.webp",
+      "geschiedenis/industriele-revolutie/beeld/tijd-twente.webp",
+      "geschiedenis/industriele-revolutie/beeld/trein-laat.webp",
+      "geschiedenis/industriele-revolutie/beeld/trein-vroeg.webp",
+      "geschiedenis/industriele-revolutie/beeld/trekschuit.webp",
+      "geschiedenis/industriele-revolutie/beeld/twents-huis.webp",
+      "geschiedenis/industriele-revolutie/beeld/twentse-spinnerij.webp",
+      "geschiedenis/industriele-revolutie/beeld/twentse-weverij.webp",
+      "geschiedenis/industriele-revolutie/beeld/watermolen.webp",
+      "geschiedenis/industriele-revolutie/beeld/weefgetouw.webp",
+      "geschiedenis/industriele-revolutie/historisch-beeld.js",
+      "geschiedenis/industriele-revolutie/index.html",
+      "geschiedenis/industriele-revolutie/stadsbeeld.js",
+      "geschiedenis/industriele-revolutie/tegel.jpg",
+      "img/industriele-revolutie.jpg"
     ]
   }
 ]

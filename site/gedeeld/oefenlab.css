@@ -5,7 +5,7 @@
 
    Gebruik in een app:
      <link rel="stylesheet" href="../gedeeld/oefenlab.css">
-     <body data-vak="wiskunde">   (wiskunde | natuurkunde | scheikunde | biologie | aardrijkskunde | engels | nederlands | frans | duits | maatschappijleer)
+     <body data-vak="wiskunde">   (wiskunde | natuurkunde | scheikunde | biologie | aardrijkskunde | geschiedenis | lichamelijke-opvoeding | techniek | engels | nederlands | frans | duits | maatschappijleer | toetslab)
 
    - Lopende tekst 17 px, regelafstand 1,5, tekstblokken max. 68 tekens.
    - Atkinson Hyperlegible voor tekst en knoppen; een eigen letter alleen voor de titel.
@@ -39,11 +39,15 @@ body[data-vak="natuurkunde"]{--vak:#c2410c;--vak-soft:#fdf0e8}
 body[data-vak="scheikunde"]{--vak:#6d28d9;--vak-soft:#eee6fb}
 body[data-vak="biologie"]{--vak:#15803d;--vak-soft:#eef8f1}
 body[data-vak="aardrijkskunde"]{--vak:#7a5a12;--vak-soft:#f4ecd9}
+body[data-vak="geschiedenis"]{--vak:#8a4826;--vak-soft:#faefe6}
+body[data-vak="lichamelijke-opvoeding"]{--vak:#0f6b54;--vak-soft:#e5f4ed}
+body[data-vak="techniek"]{--vak:#475569;--vak-soft:#e8eef4}
 body[data-vak="engels"]{--vak:#be185d;--vak-soft:#fbe7f0}
 body[data-vak="nederlands"]{--vak:#9f1239;--vak-soft:#fce7ec}
 body[data-vak="frans"]{--vak:#3730a3;--vak-soft:#e8e7f8}
 body[data-vak="duits"]{--vak:#4d7c0f;--vak-soft:#f2f8e8}
 body[data-vak="maatschappijleer"]{--vak:#86198f;--vak-soft:#f7e6f6}
+body[data-vak="toetslab"]{--vak:#16233b;--vak-soft:#e8ecf3}
 
 *,*::before,*::after{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -116,6 +120,9 @@ img,svg{max-width:100%}
 :focus-visible{outline:3px solid var(--ol-ink);outline-offset:2px}
 .ol-tab:focus-visible,.ol-btn:focus-visible{outline:3px solid var(--ol-ink);outline-offset:2px}
 
+/* Verborgen ingang naar de Speelhal (besluit JT 12-12-2026): pixel-olifantje in de voettekst, valt bijna niet op */
+.paadje{display:inline-flex;align-items:center;justify-content:center;min-width:24px;min-height:24px;margin-left:2px;vertical-align:middle;color:var(--ol-soft);text-decoration:none}
+.paadje:hover,.paadje:focus-visible{color:#c026a8;filter:drop-shadow(0 0 3px #ff4fd8)}
 /* alleen voor schermlezers */
 .ol-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 

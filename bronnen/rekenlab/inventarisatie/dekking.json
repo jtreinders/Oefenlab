@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "baseline": "976d16caced5e4026293888246e8671f28e26b23",
-  "generatorVersion": "2.29.0",
+  "generatorVersion": "2.30.0",
   "activeSkillCount": 169,
   "catalogCount": 162,
   "practiceReadyGoalCount": 162,
@@ -2968,9 +2968,10 @@
         {
           "source": "site/wiskunde/rekenlab/generators-v2.mjs",
           "tests": [
-            "bronnen/rekenlab/tests/g2-regressions.test.mjs"
+            "bronnen/rekenlab/tests/g2-regressions.test.mjs",
+            "bronnen/rekenlab/tests/kwaliteitsronde.test.mjs"
           ],
-          "boundary": "De corrector controleert de waarde en of de breuk helemaal is vereenvoudigd."
+          "boundary": "De corrector toetst de waarde, de volledig vereenvoudigde vorm en de gemeenschappelijke deler van een voorstel. Op de hoogste tier toetst hij ook de keuze van een gelijkwaardig voorstel."
         }
       ],
       "missing": null,
@@ -11909,9 +11910,10 @@
         {
           "source": "bronnen/rekenlab/bouwronde4z-b/index.mjs",
           "tests": [
-            "bronnen/rekenlab/integratie4z/integration.test.mjs"
+            "bronnen/rekenlab/integratie4z/integration.test.mjs",
+            "bronnen/rekenlab/tests/kwaliteitsronde.test.mjs"
           ],
-          "boundary": "De afgebakende opgavevormen en gevraagde antwoorden zijn automatisch te controleren. Vrije redeneringen worden niet beoordeeld."
+          "boundary": "Herkennen en berekenen van straal en diameter, twee cirkels vergelijken in dezelfde eenheid en het verschil tussen de diameters bepalen."
         }
       ],
       "missing": null,

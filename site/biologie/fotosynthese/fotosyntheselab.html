@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fotosynthese – licht, CO₂ en glucose | Oefenlab</title>
+<link rel="canonical" href="https://jtreinders.nl/biologie/fotosynthese/fotosyntheselab.html">
+<meta name="description" content="Ontdek hoe een plant met licht, CO₂ en water glucose en zuurstof maakt. Met de belletjesproef, huidmondjes en verdieping over beperkende factoren.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="stylesheet" href="../biologie-proeven/proef.css">
+<link rel="stylesheet" href="fotosynthese-beeld.css">
+<link rel="icon" href="data:,">
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="biologie">
+<div class="wrap">
+  <header class="top">
+    <div><h1 class="logo">Fotosynthese <small>Hoe een plant voedsel maakt</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" id="tab-oefenen" aria-controls="werkblad" data-tab="oefenen" tabindex="-1" aria-selected="false">Oefenen</button>
+      <button type="button" role="tab" id="tab-vrij" aria-controls="werkblad" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" id="tab-uitleg" aria-controls="werkblad" data-tab="uitleg" tabindex="-1" aria-selected="false">Uitleg</button>
+    </nav>
+  </header>
+  <p id="simulatie-startmelding" role="status">De simulatie wordt geladen. Laad de pagina opnieuw als dit bericht blijft staan.</p>
+  <nav class="proef-links" aria-label="Verwante labs"><a class="leren-link" href="../cellen/cellenlab.html">← Cellen</a><a class="leren-link" href="../ecosysteemlab.html">Ecosystemen</a></nav>
+  <div class="layout">
+    <main>
+      <section id="werkblad" class="left proef-paneel" role="tabpanel" aria-labelledby="tab-vrij">
+        <noscript>Schakel JavaScript in om de proef te gebruiken.</noscript>
+      </section>
+    </main>
+    <aside class="viewer-card" aria-label="Beeld en metingen">
+      <div id="proef-stadium" class="proef-stadium"></div>
+      <div class="proef-aflezing">
+        <div id="proef-caption" class="caption proef-caption" aria-live="polite"></div>
+        <details class="proef-data" id="proef-data" hidden>
+          <summary>Meetwaarden van de grafiek</summary>
+          <div id="proef-tabel"></div>
+        </details>
+      </div>
+    </aside>
+  </div>
+  <details class="card docent uitklap" id="docent"><summary>Voor de docent</summary><div id="docent-inhoud"></div></details>
+</div>
+
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>Fotosynthese in woorden: koolstofdioxide + water → glucose + zuurstof, met licht en bladgroen. Huidmondjes, de belletjesproef met waterpest en het verschil met verbranding (dissimilatie). Verdieping voor havo/vwo: bruto en netto fotosynthese, beperkende factoren en responscurves.</p>
+<p>Biologie · Cellen · beide</p>
+<p>Verwante onderdelen:</p>
+<ul><li><a href="../../biologie/osmose/osmoselab.html">Osmose</a></li><li><a href="../../biologie/cellen/cellenlab.html">Cellen</a></li></ul>
+</details>
+<!-- /over-dit-onderdeel -->
+<script src="../../simulatie-start.js" data-module="fotosynthese.js" defer></script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>

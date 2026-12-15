@@ -51,23 +51,23 @@ with sync_playwright() as pw:
                     x,y=(j%2)*480+7,(j//2)*301+22
                     sheet.paste(im,(x,y))
                     ImageDraw.Draw(sheet).text((x,y-16),title,fill='#192634')
-                vragen=page.evaluate('''async id=>{
-                    const {modules}=await import('./modules.js');
-                    return modules.find(m=>m.id===id).questions;
-                }''',module)
+                # Oefenen op het model (site/techniek/oefenen/): leerpad, beeld zichtbaar, één vraag met tweede kans.
                 page.locator('#tab-oefen').click()
-                for level in ['0','1','2']:
-                    page.locator('#level').select_option(level)
-                    for _ in range(3 if level!='2' else 2):
-                        prompt=page.locator('fieldset legend').inner_text()
-                        vraag=next(v for v in vragen if v['prompt']==prompt)
-                        if 'options' not in vraag:
-                            page.locator('input[inputmode=decimal]').fill(str(vraag['answer']).replace('.',','))
-                        else:
-                            page.get_by_role('radio',name=vraag['correct'],exact=True).check()
-                        page.get_by_role('button',name='Controleer',exact=True).click()
-                        assert '✓ Goed.' in page.locator('#question-feedback').inner_text(),(lab,module,prompt)
-                        page.locator('#next-question').click()
+                page.locator('.path [data-start]').first.click()
+                assert page.locator('#machine').is_visible(),(lab,module)
+                kaart=page.locator('.oef-actief')
+                for _ in range(2):
+                    if not page.locator('.oef-actief').count(): break
+                    kaart=page.locator('.oef-actief')
+                    if kaart.locator('.choice:not(:disabled)').count(): kaart.locator('.choice:not(:disabled)').first.click()
+                    elif kaart.locator('input[type=range]').count(): kaart.get_by_role('button',name='Controleer',exact=True).click()
+                    else:
+                        kaart.locator('input').fill('123456'); kaart.get_by_role('button',name='Controleer',exact=True).click()
+                feedback=page.locator('.fb.good, .fb.bad').first
+                assert feedback.count() and not feedback.inner_text().startswith(('✓','✗')),(lab,module)
+                teken=page.evaluate("getComputedStyle(document.querySelector('.fb.good, .fb.bad'),'::before').content")
+                assert teken in ('"✓ "','"✗ "'),(lab,module,teken)
+                page.locator('#oef-stop').click() if page.locator('#oef-stop').count() else None
                 page.locator('#tab-uitleg').click()
                 assert page.locator('#explain-next').is_enabled()
                 page.locator('#explain-next').click()
@@ -83,8 +83,9 @@ with sync_playwright() as pw:
         page.goto(f'{ROOT}/index.html#vak-techniek')
         page.locator('#subject').select_option('techniek')
         page.locator('#level').select_option('hoger')
+        titels={'verspaningslab':'Draaien, frezen en CNC','fabricagelab':'Gieten, vormen en 3D-printen','productielab':'Productielijn en kwaliteit'}
         for lab in LABS:
-            page.locator('#q').fill(lab)
+            page.locator('#q').fill(titels[lab])
             page.get_by_role('button',name='Zoeken',exact=True).click()
             tegel=page.locator(f'#results a[href="techniek/{lab}/"]')
             tegel.wait_for()

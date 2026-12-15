@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Magnetisme</title>
+<title>Magnetisme – veldlijnen en elektromagneten | Oefenlab</title>
 <link rel="canonical" href="https://jtreinders.nl/natuurkunde/magnetismelab/index.html">
 <meta name="description" content="Bekijk veldlijnen en kompassen, bouw een elektromagneet, en ontdek hoe een relais, luidspreker, dynamo en transformator werken.">
 <link rel="stylesheet" href="../../gedeeld/oefenlab.css">
@@ -25,10 +25,16 @@
 .card h3{margin-top:6px}
 .tabelvak{overflow-x:auto;max-width:100%}
 @media (max-width:880px){
-  body.vraag-actief.beeld-nodig .stage{height:250px}
+  body.vraag-actief.beeld-nodig .stage{height:150px}
   body.vrij-actief .viewer-card{position:sticky;top:0;z-index:6;box-shadow:0 4px 10px rgba(0,0,0,.08)}
   body.vrij-actief .stage{height:220px;min-height:0}
   body.vrij-actief .caption,body.vrij-actief .legend{display:none}
+}
+@media (max-width:880px){
+  /* Tijdens een vraag: beeld 150 px (LABSTIJL), alleen de pauzeknop blijft, klein in de hoek van het beeld. */
+  body.vraag-actief .viewer-card .vbar{position:absolute;top:4px;right:4px;padding:0;border:0;z-index:1}
+  body.vraag-actief .viewer-card .vbar>:not(#speel){display:none}
+  body.vraag-actief .viewer-card .vbar #speel{background:var(--card)}
 }
 </style>
 <script src="../../gedeeld/onderwijsvisie.js" defer></script>
@@ -80,7 +86,7 @@
 <p>Wat je hier leert:</p>
 <ul><li>Je kunt eigenschappen van magneten benoemen.</li><li>Je kunt het begrip magnetisch veld beschrijven en veldlijnen en een kompas gebruiken.</li><li>Je kunt toepassingen van magneten benoemen, zoals het kompas en de luidspreker.</li><li>Je kunt de onderdelen van een elektromagneet benoemen.</li><li>Je kunt uitleggen hoe de sterkte van een elektromagneet verandert.</li><li>Je kunt uitleggen wat gelijkstroom en wisselstroom doen met de polen van een elektromagneet.</li><li>Je kunt uitleggen hoe je met een magneet en een spoel elektrische stroom opwekt.</li><li>Je kunt uitleggen wat de frequentie van wisselspanning is.</li><li>Je kunt de onderdelen en de werking van een dynamo of generator benoemen.</li><li>Je kunt de onderdelen van een transformator benoemen en verklaren welke spoel de hoogste spanning geeft.</li><li>Je kunt eigenschappen en toepassingen van een transformator benoemen.</li><li>KB/TL: je kunt rekenen met Up : Us = Np : Ns en met de ideale transformator.</li><li>Je kunt de onderdelen en de werking van een relais uitleggen.</li><li>Je kunt de werking van een reedcontact uitleggen.</li></ul>
 <p>Verwante onderdelen:</p>
-<ul><li><a href="../../natuurkunde/schakelingenlab/schakelingenlab.html">Schakelingen bouwen</a></li><li><a href="../../natuurkunde/schakelingenlab/practicum.html">Practicum elektriciteit</a></li><li><a href="../../techniek/elektromotorlab/index.html">Elektromotoren</a></li></ul>
+<ul><li><a href="../../natuurkunde/elektriciteitsnetlab/index.html">Stroomnet en transformator</a></li><li><a href="../../natuurkunde/schakelingenlab/schakelingenlab.html">Schakelingen bouwen</a></li><li><a href="../../natuurkunde/schakelingenlab/practicum.html">Practicum elektriciteit</a></li><li><a href="../../techniek/elektromotorlab/index.html">Elektromotoren</a></li><li><a href="../../natuurkunde/energielab/index.html">Energie en vermogen</a></li></ul>
 </details>
 <!-- /over-dit-onderdeel -->
 <script type="module">
@@ -287,7 +293,8 @@ function tekenTrafo(){
   const vak=(x,y,regels)=>`<rect x="${x-62}" y="${y}" width="124" height="${regels.length*20+10}" rx="6" fill="#fff" stroke="#c9d4e5"/>`+regels.map((r,i)=>tekst(x,y+22+i*20,r,{fs:13,w:i?400:700})).join('');
   s+=vak(80,290,[`Up = ${fmtU(M.Up)}`,M.verbergUs?'Ip = ?':`Ip = ${fmtI(Ip)}`]);
   s+=vak(520,290,[M.verbergUs?'Us = ? V':`Us = ${fmtU(Us)}`,M.verbergUs?'Is = ?':`Is = ${fmtI(Is)}`]);
-  s+=tekst(300,392,M.wissel?(M.Ns>M.Np?'Meer windingen aan de secundaire kant: de spanning gaat omhoog.':M.Ns<M.Np?'Minder windingen aan de secundaire kant: de spanning gaat omlaag.':'Evenveel windingen: dezelfde spanning.'):'Gelijkspanning: het veld in de kern verandert niet. Er komt geen spanning uit.',{fs:13,w:700});
+  // Tijdens een vraag (verbergUs) verklapt deze zin het antwoord; pas na het antwoord tonen.
+  if(!M.verbergUs)s+=tekst(300,392,M.wissel?(M.Ns>M.Np?'Meer windingen aan de secundaire kant: de spanning gaat omhoog.':M.Ns<M.Np?'Minder windingen aan de secundaire kant: de spanning gaat omlaag.':'Evenveel windingen: dezelfde spanning.'):'Gelijkspanning: het veld in de kern verandert niet. Er komt geen spanning uit.',{fs:13,w:700});
   return s;
 }
 const fmtU=u=>u>=1000?`${komma(u,0)} V`:`${komma(u,1)} V`;
@@ -476,7 +483,15 @@ function startRonde(id){R={level:id,i:0,goed:0,fout:0,hints:0,support:'full',str
 function nieuweVraag(){
   Q=K.maakVraag(R.level);Q.fout=false;Q.klaar=false;Q.voorgedaan=false;
   Q.zicht=Q.stappen.map(s=>R.support!=='none'||!s.tussen);Q.stap=Q.zicht.indexOf(true);
-  beeldVoorVraag();render();$('#left .choice, #left input')?.focus();
+  beeldVoorVraag();render();$('#left .choice, #left input')?.focus({preventScroll:true});vraagInBeeld();
+}
+// Telefoon: het plakkende beeld (150 px) mag de vraag niet bedekken. Schuif de vraag net onder het beeld.
+function vraagInBeeld(){
+  if(!matchMedia('(max-width:880px)').matches)return;
+  const l=document.getElementById('left'),v=document.querySelector('.viewer-card');
+  if(!l||!v)return;
+  const d=l.getBoundingClientRect().top-v.getBoundingClientRect().height-8;
+  if(d<0)window.scrollBy(0,d);
 }
 function supportDots(){const i=SUPPORT.indexOf(R.support);return `<span class="sup" title="Hoeveel hulp je krijgt">${[0,1,2].map(k=>`<i class="${k<=2-i?'on':''}"></i>`).join('')} ${SUP_LABEL[R.support]}</span>`;}
 function hint(tx){if(!tx||R.support==='none')return '';if(R.support==='medium')return `<div><button class="link hintbtn" type="button" data-hint>Hint</button><p class="hand" hidden>${esc(tx)}</p></div>`;return `<p class="hand">${esc(tx)}</p>`;}

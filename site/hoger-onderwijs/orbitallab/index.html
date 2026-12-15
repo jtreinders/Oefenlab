@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Orbitalen</title>
+<title>Orbitalen en elektronenconfiguratie | Oefenlab</title>
 <link rel="canonical" href="https://jtreinders.nl/hoger-onderwijs/orbitallab/index.html">
-<meta name="description" content="Bouw atomen en ionen op, elektron voor elektron, en bekijk de orbitalen in 3D: kwantumgetallen, vulvolgorde, regel van Hund, edelgasnotatie en het periodiek systeem. Voor het eerste jaar hbo/wo.">
+<meta name="description" content="Bouw atomen en ionen op, elektron voor elektron, en bekijk de orbitalen in 3D: kwantumgetallen en regel van Hund. Hbo/wo jaar 1.">
 <link rel="stylesheet" href="../../gedeeld/oefenlab.css">
 <link rel="stylesheet" href="../../gedeeld/lab.css">
 <link rel="icon" href="data:,">
@@ -62,7 +62,7 @@ body.drie .stage .tip3d{display:block}
 <body data-vak="scheikunde">
 <div class="wrap">
   <header class="top">
-    <div style="min-width:0"><h1 class="logo">Orbitalen <small>elektronenconfiguratie</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <div style="min-width:0"><h1 class="logo">Orbitalen en elektronenconfiguratie <small>kwantumgetallen, vulvolgorde en Hund</small></h1><oefenlab-visie></oefenlab-visie></div>
     <span class="score" id="score" aria-live="polite"></span>
     <nav class="tabs" role="tablist" aria-label="Werkvorm">
       <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
@@ -513,9 +513,9 @@ function vraagKwantum(){
         opties:keuzes(j,[n+'spdf'[(l+1)%4],(n+1)+'spdf'[l],n+'spdf'[(l+3)%4],(n-1)+'spdf'[l]]),
         fout:k=>K.lVan(k)>=K.nVan(k)?`${k} bestaat niet: l moet kleiner zijn dan n.`:`${k} heeft ${K.nVan(k)!==n?'n = '+K.nVan(k):'l = '+K.lVan(k)}.`}]};}
   if(soort==='orbitalen'){const s=kies(['2p','3d','4f','3s','4p','5d']),o=K.orbitalen(s),l=K.lVan(s);
-    return {tag:'orbitalen',ask:`Hoeveel orbitalen heeft het subniveau ${s}?`,big:s,res:`${s}: ${o} orbitalen`,licht:s,
+    return {tag:'orbitalen',ask:`Hoeveel orbitalen heeft het subniveau ${s}?`,big:s,res:`${s}: ${o} ${o===1?'orbitaal':'orbitalen'}`,licht:s,
       stappen:[{titel:'Tel de orbitalen',hint:'mₗ loopt van −l tot +l. Dat zijn 2l + 1 waarden: één orbitaal per waarde.',type:'keuze',juist:String(o),
-        opties:keuzes(o,[2*o,l,K.nVan(s),o+2]),fout:k=>+k===2*o?`${k} is het aantal elektronen (2 per orbitaal), niet het aantal orbitalen.`:`${s} heeft l = ${l}, dus 2l + 1 = ${o} orbitalen.`}]};}
+        opties:keuzes(o,[2*o,l,K.nVan(s),o+2]),fout:k=>+k===2*o?`${k} is het aantal elektronen (2 per orbitaal), niet het aantal orbitalen.`:`${s} heeft l = ${l}, dus 2l + 1 = ${o} ${o===1?"orbitaal":"orbitalen"}.`}]};}
   if(soort==='schil'){const n=rnd(2,4),j=2*n*n;
     return {tag:'schil',ask:`Hoeveel elektronen passen er maximaal in schil n = ${n}?`,big:`n = ${n}`,res:`n = ${n}: ${j} elektronen`,
       stappen:[{titel:'Reken het uit',hint:`Schil ${n} heeft ${n} subniveaus (${[...'spdf'].slice(0,n).map(x=>n+x).join(', ')}) en n² = ${n*n} orbitalen. Per orbitaal 2 elektronen.`,type:'keuze',juist:String(j),
@@ -643,13 +643,29 @@ function renderVraag(){
       goed(i,'');};
   }
 }
-function fout(i,t){Q.fout=true;const fb=$('#fb'+i);fb.className='fb bad';fb.innerHTML=`<b>Niet goed.</b> ${t} Probeer het nog eens.`;}
+/* Invoerstappen (getal, configuratie, hokjes): na 3 foute pogingen zie je het goede antwoord en ga je verder (zoals #1566).
+   De vraag telt dan niet als foutloos. Keuzestappen lopen niet vast: een fout gekozen knop valt af. */
+function fout(i,t){Q.fout=true;const st=Q.stappen[i],invoer=st.type!=='keuze';
+  if(invoer){st.pogingen=(st.pogingen||0)+1;if(st.pogingen>=3)return toonAntwoord(i);}
+  const fb=$('#fb'+i);fb.className='fb bad';fb.innerHTML=`<b>Niet goed.</b> ${t} ${invoer&&st.pogingen===2?'Nog één poging; daarna zie je het goede antwoord.':'Probeer het nog eens.'}`;}
+function hundVulling(n,aantal){const h=Array(n).fill(0);for(let e=0;e<aantal;e++)h[e%n]++;return h;}
+function antwoordTekst(st){
+  if(st.type==='getal')return String(st.juist);
+  if(st.type==='config')return N(st.juist,st.voorbeeld.startsWith('['));
+  if(st.type==='hokjes')return st.subs.map(s=>`${s}: ${Q.hok[s].map(v=>['leeg','↑','↑↓'][v]).join(' ')}`).join(' · ');
+  return st.juist;}
+function toonAntwoord(i){const st=Q.stappen[i];st.toonFout=true;
+  if(st.type==='hokjes')st.subs.forEach(s=>Q.hok[s]=hundVulling(K.orbitalen(s),st.c.get(s)));
+  goed(i,'');}
+function goedFb(i){const st=Q.stappen[i],fb=$('#fb'+i);if(!fb)return null;
+  if(st.toonFout){fb.className='fb bad';fb.innerHTML=`<b>Het goede antwoord:</b> ${esc(antwoordTekst(st))}. Kijk hoe je daarop komt en ga verder.`;return null;}
+  fb.className='fb good';return fb;}
 function goed(i,t){
   Q.stap=i+1;const laatste=Q.stap>=Q.stappen.length;
-  if(!laatste){renderVraag();const fb=$('#fb'+i);fb.className='fb good';fb.innerHTML='<b>Goed!</b>';[...$('#left').querySelectorAll('.step')].at(-1)?.querySelector('input:not(:disabled),.choice:not(:disabled),.hok')?.focus();return;}
+  if(!laatste){renderVraag();const fb=goedFb(i);if(fb)fb.innerHTML='<b>Goed!</b>';[...$('#left').querySelectorAll('.step')].at(-1)?.querySelector('input:not(:disabled),.choice:not(:disabled),.hok')?.focus();return;}
   const schoon=!Q.fout;R.res.push({ok:schoon,t:Q.res});schoon?R.goed++:R.fout++;
   const melding=adapt(schoon);beeldVraag(true);renderVraag();
-  const fb=$('#fb'+i);fb.className='fb good';fb.innerHTML=`<b>Goed!</b> ${esc(Q.res)}.`;
+  const fb=goedFb(i);if(fb)fb.innerHTML=`<b>Goed!</b> ${esc(Q.res)}.`;else $('#fb'+i).innerHTML+=` ${esc(Q.res)}.`;
   const eind=R.i===ROUND_LEN-1;
   $('#nextwrap').innerHTML=`${melding}<div class="actions" style="margin-top:10px"><button class="btn" id="verder">${eind?'Bekijk je resultaat':'Volgende vraag →'}</button></div>`;
   $('#verder').onclick=()=>{R.i++;if(R.i>=ROUND_LEN){R.klaar=true;Q=null;bewaarRonde();render();}else nieuweVraag();};$('#verder').focus();

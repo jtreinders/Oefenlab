@@ -3,6 +3,24 @@ function lesson(id,title,summary,steps,options,questions){
   return {id,title,summary,steps:steps.map(s=>s.split(' | ')),...options,questions:bank(questions)};
 }
 export const modules=[
+lesson('thermostaat','Thermostaat thuis','Stel de thermostaat in en kijk hoe de kachel aan- en uitslaat.',[
+  'De thermostaat thuis | In de kamer hangt een thermostaat. Daarop stel je de gewenste temperatuur in, bijvoorbeeld 20 °C. Dat is het doel van de regeling.',
+  'Meten | In de thermostaat zit een temperatuurvoeler. Dat is de sensor: het deel dat meet. De voeler meet steeds hoe warm het in de kamer is.',
+  'Vergelijken en schakelen | De thermostaat vergelijkt de meting met het doel. Is het te koud, dan zet hij de kachel aan. Is het warm genoeg, dan gaat de kachel uit. De kachel is de actuator: het deel dat iets doet.',
+  'De schakelband | De kachel schakelt niet precies bij 20 °C. Dan zou hij steeds aan en uit klikken. Daarom is er een schakelband (hysterese). Bij een band van 1 K gaat de kachel aan bij 19,5 °C en uit bij 20,5 °C. 1 K (kelvin) verschil is hetzelfde als 1 °C verschil.',
+  'Waarom het schommelt | De kamer warmt op als de kachel aan is en koelt af als hij uit is. Daarom schommelt de temperatuur rond het doel. Een brede band geeft minder schakelen, maar grotere schommelingen. Kies Simuleer tot 60 s en kijk naar de grafiek.'
+],{params:{plant:'heat',kind:'Thermostaat',target:20,ambient:8,hysteresis:1,capacity:5000,disturbance:0,noise:0},simple:true,action:'Stel de thermostaat in',
+  fields:['hysteresis','ambient','power','loss'],
+  labels:{hysteresis:'Schakelband',ambient:'Buitentemperatuur',power:'Vermogen van de kachel',loss:'Warmteverlies (slechte isolatie = veel)'}},`
+Welk onderdeel meet de temperatuur in de kamer? | De temperatuurvoeler in de thermostaat | De kachel | De radiatorkraan | De voeler is de sensor. Hij meet hoe warm het is.
+Welk onderdeel warmt de kamer op? | De kachel | De thermostaat | De temperatuurvoeler | De kachel is de actuator. Die voert de opdracht van de thermostaat uit.
+Wat stel je op de thermostaat in? | De gewenste temperatuur | De buitentemperatuur | Het vermogen van de kachel | De gewenste temperatuur is het doel van de regeling.
+Gewenst 20 °C en een schakelband van 1 K. Bij welke temperatuur gaat de kachel aan? | 19,5 °C | 19 °C | 20 °C | De helft van de band ligt onder het doel: 20 − 0,5 = 19,5 °C.
+Bij welke temperatuur gaat de kachel in diezelfde kamer weer uit? | 20,5 °C | 21 °C | 20 °C | De andere helft van de band ligt boven het doel: 20 + 0,5 = 20,5 °C.
+Je maakt de schakelband van de thermostaat breder. Wat doet het aantal keer schakelen? | Het wordt minder | Het wordt meer | Het blijft gelijk | De temperatuur moet verder stijgen en dalen voordat de kachel schakelt.
+Het vriest buiten. Wat zie je in de grafiek als de kachel uit is? | De kamer koelt sneller af | De kamer koelt niet meer af | De kachel gaat nooit meer aan | Bij een groter verschil met buiten stroomt de warmte sneller weg.
+Waarom heet de thermostaat met kachel een gesloten regelkring? | De meting gaat terug naar de thermostaat | De deur van de kamer is dicht | De kachel staat altijd aan | De thermostaat gebruikt de meting om de kachel te schakelen. Zo is de kring rond.
+`),
 lesson('regelkring','Open en gesloten regelkring','Vergelijk een vaste regelactie met een regelaar die een sensor gebruikt.',[
   'Volg het signaal | De gewenste waarde is je doel. Het proces is de machine waarvan je een grootheid wilt veranderen.',
   'Sluit de kring | Een sensor meet de uitgang. De regelaar berekent doel min meting. Pas de verstoring aan en vergelijk de reacties.'

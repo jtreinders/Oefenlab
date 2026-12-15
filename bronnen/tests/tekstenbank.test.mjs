@@ -76,7 +76,9 @@ test('leerjaar 1 heeft een eigen, passende leesselectie en sluit beschouwen uit'
   const selectie = zoek(index, {selectie:'leerjaar-1-informatief'});
   assert.equal(selectie.length, 30);
   assert.deepEqual(new Set(selectie.map(x => x.id)), new Set(oefeningen.leestekst_ids));
-  assert.equal(zoek(index, {doel:'informeren'}).filter(x => !x.referentieniveau_inschatting && x.leesselectie !== 'op-weg-1f').length, 0);
+  const opstaproutes = new Set(['op-weg-1f', 'oefenteksten-op-weg-1f']);
+  assert(zoek(index, {doel:'informeren'}).every(x => x.referentieniveau_inschatting ||
+    (opstaproutes.has(x.leesselectie) && x.woordsteun)));
   assert(selectie.every(x => x.primair_tekstdoel === 'informeren' && x.woorden >= 150 && x.woorden <= 350));
   assert(zoek(index, {selectie:'leerjaar-1-informatief', niveau:'1F'}).some(x => x.referentieniveau_inschatting === '1F–2F'));
   assert.equal(zoek(index, {selectie:'leerjaar-1-informatief', niveau:'3F'}).length, 0);
@@ -301,4 +303,22 @@ test('Gedichten blijven een aparte selectie met bron, hergebruikbewijs, regels e
   assert(!bank.teksten.some(t => t.leesselectie === 'gedichten'));
   assert.throws(() => ontsluitGedichten({schema_versie:2,bundels:[]}));
   assert.throws(() => ontsluitGedichten({schema_versie:1,bundels:[{...ruw[0].bundels[0], bewijs:'https://'}]}));
+});
+
+test('alle reguliere teksten zijn ingeschaald of horen bij de aparte opstaproute', async () => {
+  const app = new URL('../../site/nederlands/tekstenbank/', import.meta.url);
+  const dataset = JSON.parse(await readFile(new URL('data/tekstenbank.json', app), 'utf8'));
+  const index = indexeer(dataset);
+  const opstap = zoek(index, {niveau:'op-weg-1f'});
+  const leesroutes = ['op-weg-1f', 'oefenteksten-op-weg-1f'];
+  assert.equal(opstap.length, leesroutes.reduce((n, selectie) => n + zoek(index, {selectie}).length, 0));
+  assert(opstap.length > 0 && opstap.every(r => !r.referentieniveau_inschatting && r.woordsteun));
+  assert(index.every(({tekst: r}) => /^(?:[1-4]F)(?:–[1-4]F)?$/.test(r.referentieniveau_inschatting || '')
+    || leesroutes.includes(r.leesselectie)));
+  for (const niveau of ['1F', '2F', '3F', '4F']) {
+    const resultaat = zoek(index, {niveau});
+    assert(resultaat.length > 0 && resultaat.every(r => r.referentieniveau_inschatting));
+  }
+  const html = await readFile(new URL('index.html', app), 'utf8');
+  assert.match(html, /id="doel"[\s\S]*id="niveau"[\s\S]*id="meer-filters"/);
 });

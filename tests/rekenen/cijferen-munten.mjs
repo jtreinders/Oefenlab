@@ -108,3 +108,23 @@ test('without route, the standalone activity can still be solved without attachi
  l.click('[data-actie="schatten"]');fillColumns(l,'optellen');l.check();
  assert.deepEqual(l.attachments,[]);assert.deepEqual(l.calls,[]);
 });
+
+test('een grove maar consequent afgeronde schatting wordt geaccepteerd', () => {
+ const product = {soort:'vermenigvuldigen', a:24, b:12, uitkomst:288};
+ assert.deepEqual(_test.beoordeelSchatting(product, '200'), {waarde:200, dichtbij:false, passend:true});
+ const verschil = {soort:'aftrekken', a:1030, b:978, uitkomst:52};
+ assert.equal(_test.beoordeelSchatting(verschil, '0').passend, true);
+ assert.equal(_test.beoordeelSchatting(verschil, '9000').passend, false);
+});
+
+test('herhaalde controle van dezelfde fout telt als één gemengde opgave', t => {
+ const l = lab(t, ['door elkaar', 'optellen', 'vermenigvuldigen'], {random:.6, route:'mix'});
+ l.click('[data-actie="schatten"]');
+ const o = _test.maakOpgave('vermenigvuldigen');
+ l.work.querySelector('#cf-p1').value = String(o.a * (o.b % 10));
+ l.work.querySelector('#cf-p2').value = String(o.a * Math.floor(o.b / 10));
+ l.check();
+ l.check();
+ assert.match(l.card.querySelector('.cf-diagnose').textContent, /bij vermenigvuldigen \(1 som\)/);
+ assert.match(l.card.querySelector('.cf-diagnose').textContent, /de nul bij de tientallen/);
+});

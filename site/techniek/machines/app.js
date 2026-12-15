@@ -1,5 +1,6 @@
 import {defs} from './beeld.js';
-import {komma, leesGetal} from '../motorenlab/kern.js';
+import {komma} from '../motorenlab/kern.js';
+import {maakOefenen} from '../oefenen/oefenen.js';
 
 const $ = (selector, root = document) => root.querySelector(selector);
 const fields = ['Basis','Gevorderd','Verdieping'];
@@ -36,25 +37,36 @@ export function start(modules) {
   $('#level').value=level;
   const buttons=[...document.querySelectorAll('[data-tab]')];
   let dirty=true;
+  // Oefenen op het model: de gedeelde techniekmotor (zie ../oefenen/LEESMIJ.md).
+  const oefen=maakOefenen({panel,lab:title,niveau:()=>level,vernieuw:()=>{dirty=true;redraw();}});
 
   function redraw(advance=false) {
     if(!dirty&&!advance)return;
     const explanation=tab==='uitleg'?active.steps[state.step]:null;
-    const params=explanation?.[4]?{...state.params,...explanation[4]}:state.params;
-    const result=active.model(params,time);
+    // In Oefenen bepaalt de vraag welke situatie het model laat zien en welke meetwaarde is afgedekt.
+    const ov=tab==='oefen'?oefen.view():null;
+    const params=ov?.params??(explanation?.[4]?{...state.params,...explanation[4]}:state.params);
+    const t=ov?ov.t:time;
+    const result=active.model(params,t);
     const v={...view,labels:state.labels,flow:state.flow,overlay:explanation?.[3]??state.overlay};
-    svg.classList.toggle('zonder-labels',!v.labels||tab==='oefen');
-    svg.setAttribute('viewBox',view.zoom?'69 33 502 290':'0 0 640 362');
+    svg.classList.toggle('zonder-labels',!v.labels&&!ov);
+    svg.setAttribute('viewBox',view.zoom&&tab!=='oefen'?'69 33 502 290':'0 0 640 362');
     const custom=tab==='vrij'&&builder;
-    svg.innerHTML=defs+(custom?custom.draw(time,v,advance):active.draw?.(params,result,time,v)?? `<text x="320" y="185" text-anchor="middle">${active.title}</text>`);
-    const data=active.metrics(result,params);
-    const nextKey=JSON.stringify(data.map(({name,value,digits,unit})=>[name,fmt(value,digits),unit]));
+    svg.innerHTML=defs+(ov?.svg??(custom?custom.draw(time,v,advance):active.draw?.(params,result,t,v)?? `<text x="320" y="185" text-anchor="middle">${active.title}</text>`));
+    svg.setAttribute('role','img');
+    if(ov?.punten||ov?.labelsUit)oefen.decoreer(svg);
+    const data=ov?.svg?[]:active.metrics(result,params);
+    const dek=ov?.dek??new Set();
+    const nextKey=JSON.stringify([tab,ov?.markeer,[...dek],data.map(({name,value,digits,unit})=>[name,fmt(value,digits),unit])]);
     if(nextKey!==measureKey){
       measureKey=nextKey;
       snapshot.hidden=!data.length;
-      snapshot.textContent=data.slice(0,2).map(({name,value,digits,unit})=>`${name} ${fmt(value,digits)} ${unit}`.trim()).join(' · ');
+      snapshot.textContent=data.filter(m=>!dek.has(m.name)).slice(0,2).map(({name,value,digits,unit})=>`${name} ${fmt(value,digits)} ${unit}`.trim()).join(' · ');
       measures.hidden=!data.length;
-      measures.innerHTML=data.map(({name,value,unit,digits})=>`<div><dt>${escape(name)}</dt><dd>${escape(fmt(value,digits))} ${escape(unit)}</dd></div>`).join('');
+      measures.parentElement.hidden=tab==='oefen'?!data.length:Boolean(active.builder);
+      measures.innerHTML=data.map(({name,value,unit,digits})=>dek.has(name)
+        ?`<div class="oef-dek"><dt>${escape(name)}</dt><dd>? <span class="small">afgedekt</span></dd></div>`
+        :`<div${ov?.markeer===name?' class="oef-markeer"':''}><dt>${escape(name)}</dt><dd>${escape(fmt(value,digits))} ${escape(unit)}</dd></div>`).join('');
     }
     dirty=false;
   }
@@ -78,7 +90,7 @@ export function start(modules) {
         const value=saved.inputs?.[module.id]?.[field.id];
         if(field.values?.includes(value)||Number.isFinite(value)&&value>=field.min&&value<=field.max)params[field.id]=value;
       }
-      states.set(module.id,{params,overlay:module.overlays[0],flow:true,labels:true,step:0,exerciseStates:new Map(),phase:0});
+      states.set(module.id,{params,overlay:module.overlays[0],flow:true,labels:true,step:0,phase:0});
     }
     return states.get(module.id);
   }
@@ -127,14 +139,14 @@ export function start(modules) {
       button.tabIndex=on?0:-1;
     }
     panel.setAttribute('aria-labelledby',`tab-${tab}`);
-    measures.parentElement.hidden=tab==='oefen'||Boolean(active.builder);
+    measures.parentElement.hidden=tab!=='oefen'&&Boolean(active.builder);
     snapshot.classList.toggle('hidden',tab==='oefen');
     controls.hidden=tab==='oefen';
     setOverlays();
     for(const id of ['play','slow','step','reset']) $(`#${id}`).disabled=tab==='uitleg';
     if(tab==='vrij') drawInputs();
     if(tab==='uitleg') drawExplanation();
-    if(tab==='oefen') drawQuestion();
+    if(tab==='oefen') oefen.toon(active);
     dirty=true;redraw();save();
   }
 
@@ -181,48 +193,13 @@ export function start(modules) {
     }
   }
 
-  function drawQuestion() {
-    const sequence=active.questions.map((q,id)=>({...q,id})).filter(q=>q.level===level);
-    const session=state.exerciseStates.get(level)??{index:0,choice:null,verdict:null,hinted:false};
-    state.exerciseStates.set(level,session);
-    if(level===2&&active.calculate) {
-      session.calculation??=active.calculate();
-      sequence.push({...session.calculation,id:active.questions.length});
-    }
-    const q=sequence[session.index];
-    const numeric=q.options===undefined;
-    const idx=numeric?0:(q.id*2+modules.indexOf(active))%q.options.length;
-    const options=numeric?[]:q.options.slice(idx).concat(q.options.slice(0,idx));
-    const completed=progress[active.id]??[];
-    const good=sequence.filter(question=>completed.includes(question.id)).length;
-    panel.innerHTML=`<section class="card"><h2>Oefenen met ${active.title.toLowerCase()}</h2>
-      <p class="small">Vraag ${session.index+1} van ${sequence.length} · ${good} goed afgerond</p>
-      <form class="machine-question"><fieldset><legend>${q.prompt}</legend>
-      ${numeric?`<label class="machine-field">Antwoord in ${q.unit}<input name="answer" inputmode="decimal" value="${escape(session.choice??'')}" required></label>`:options.map((option,i)=>`<label class="machine-answer"><input type="radio" name="answer" value="${i}" ${session.choice===option?'checked':''} required> ${option}</label>`).join('')}</fieldset>
-      <div class="machine-row"><button class="btn">Controleer</button><button type="button" class="btn sec" id="hint" aria-expanded="${session.hinted}">Hint</button><button type="button" class="btn sec" id="again">Opnieuw</button><button type="button" class="btn sec" id="next-question">Volgende</button></div></form>
-      <p class="fb ${session.verdict===true?'good':session.verdict===false?'bad':''}" id="question-feedback" role="status">${session.verdict===null?'':session.verdict?`<strong>✓ Goed.</strong> ${q.feedback}`:'<strong>✗ Nog niet goed.</strong> Bekijk de doorsnede of kies Hint en probeer opnieuw.'}</p>
-      <p class="hand" id="question-hint" ${!session.hinted?'hidden':''}>${q.feedback}</p></section>`;
-    const form=$('form',panel);
-    form.onchange=()=>{session.choice=numeric?form.elements.answer.value:options[+form.elements.answer.value];session.verdict=null;$('#question-feedback').textContent='';};
-    form.onsubmit=event=>{
-      event.preventDefault();
-      session.choice=numeric?form.elements.answer.value:session.choice;
-      session.verdict=numeric?Math.abs(leesGetal(session.choice)-q.answer)<q.tolerance:session.choice===q.correct;
-      if(session.verdict) progress[active.id]=[...new Set([...completed,q.id])];
-      drawQuestion();$('button[type=submit], form button',panel).focus();save();
-    };
-    $('#hint').onclick=()=>{session.hinted=!session.hinted;$('#question-hint').hidden=!session.hinted;$('#hint').setAttribute('aria-expanded',session.hinted);};
-    $('#again').onclick=()=>{Object.assign(session,{choice:null,verdict:null,hinted:false});drawQuestion();$('input',panel).focus();};
-    $('#next-question').onclick=()=>{Object.assign(session,{index:(session.index+1)%sequence.length,calculation:numeric?null:session.calculation,choice:null,verdict:null,hinted:false});drawQuestion();$('input',panel).focus();};
-  }
-
   $('#module').onchange=()=>{
     if(tab==='vrij')state.phase=time;
     const module=modules.find(m=>m.id===select.value);
     history.replaceState(null,'',`#${module.id}/${tab}`);
     load(module);
   };
-  $('#level').onchange=e=>{level=+e.target.value;if(tab==='oefen')drawQuestion();save();};
+  $('#level').onchange=e=>{level=+e.target.value;if(tab==='oefen')oefen.toon(active);save();};
   for(const [i,button] of buttons.entries()) {
     button.onclick=()=>selectTab(button.dataset.tab);
     button.onkeydown=e=>{

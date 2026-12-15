@@ -63,3 +63,51 @@ test('niveau 6 vraagt naar straling en moleculen; niveau 7 mengt alles',()=>{
   const lv=new Set();for(let i=0;i<300;i++)lv.add(K.maakVraag(7).level);assert.deepEqual([...lv].sort(),[1,2,3,4,5,6]);
   for(let i=0;i<200;i++){const q=K.maakVraag(6);if(q.beeld.modus==='mol'){assert.ok(S.STRALING[q.beeld.straling]);assert.ok(S.MOLECULEN[q.beeld.mol]);}}
 });
+
+/* #1581: bij Met hulp staat de hint meteen in beeld. Hij mag het antwoord niet verklappen. */
+test('geen hint verklapt het goede antwoord',()=>{
+  const woorden=t=>new Set(t.toLowerCase().replace(/[^a-zà-ÿ₀-₉0-9 ]/g,' ').split(/\s+/).filter(w=>w.length>3));
+  for(const L of K.LEVELS)for(let i=0;i<400;i++){const q=K.maakVraag(L.id);
+    for(const s of q.stappen){if(!s.hint)continue;const g=s.opties[s.goed],h=s.hint.toLowerCase();
+      assert.ok(!h.includes(g.toLowerCase().replace(/\.$/,'')),`hint bevat het antwoord: ${q.tag} · ${g}`);
+      const W=woorden(g),H=woorden(s.hint),samen=[...W].filter(w=>H.has(w)).length;
+      assert.ok(W.size<2||samen/W.size<.6,`hint lijkt te veel op het antwoord: ${q.tag} · ${g} · ${s.hint}`);}}
+});
+
+/* #1581: buigen en strekken; streepjes op de thermometer passen bij het model */
+test('elk molecuul kan buigen en strekken; N₂ en O₂ trillen niet',()=>{
+  for(const [id,m] of Object.entries(S.MOLECULEN)){assert.equal(m.strek.length,m.atomen.length,id);
+    const svg=S.molSVG(id,1,{trilling:1,vorm:'strek'});assert.ok(svg.includes('<circle'),id);}
+  for(const m of ['n2','o2'])assert.ok(S.MOLECULEN[m].strek.flat().every(v=>v===0),m);
+  /* CO₂ strekt asymmetrisch: de ene binding wordt korter, de andere langer */
+  const c=S.MOLECULEN.co2,x=i=>c.atomen[i][1]+c.strek[i][0];assert.ok(Math.abs((x(1)-x(0))-(x(2)-x(1)))>1);
+});
+test('thermometerstreepjes liggen bij de uitkomst van het model, van laag naar hoog',()=>{
+  const ijk=S.ijkThermometer(),w=[ijk.geen,ijk.ijstijd,ijk.jaar1750,ijk.nu,ijk.meer];
+  S.THERMO_STREEP.forEach(([t,E],i)=>{assert.ok(Math.abs(E-w[i])<.6,`${t}: ${E} tegen ${w[i]}`);if(i)assert.ok(S.kwikHoogte(E)-S.kwikHoogte(S.THERMO_STREEP[i-1][1])>9,t);});
+});
+
+/* #1682: temperatuurschaal in °C (schatting, geen voorspelling) */
+test('ijkpunten van de temperatuurschaal: −18, ≈ 8, ≈ 14 en ≈ 15 °C',()=>{
+  const T=inst=>K.temperatuurBij(inst);
+  assert.equal(T({stap:2,co2:0,ch4:false,n2o:false}),-18,'geen broeikasgassen');
+  const ijs=T({co2:-1,ch4:false,n2o:false}),pre=T({co2:0}),nu=T({co2:1});
+  assert.equal(pre,14,'rond 1750');
+  assert.ok(nu-pre>=1&&nu-pre<=1.5,`nu − 1750 = ${nu-pre}`);assert.equal(K.rondGraden(nu),15,'nu');
+  assert.ok(pre-ijs>=4&&pre-ijs<=7,`1750 − ijstijd = ${pre-ijs}`);
+  assert.equal(K.temperatuurTekst({stap:2}),'≈ −18 °C');assert.equal(K.temperatuurTekst({co2:0}),'≈ 14 °C');assert.equal(K.temperatuurTekst({co2:1}),'≈ 15 °C');
+  /* elk ijkpunt hoort bij een streepje op de thermometer */
+  const streep=S.THERMO_STREEP.map(([t])=>t);for(const p of K.IJKPUNTEN)assert.ok(streep.includes(p.streep),p.streep);
+});
+test('temperatuurschaal is monotoon, afgerond op 0,5 °C en geeft boven nu geen getal',()=>{
+  let vorig=-Infinity;for(let v=0;v<=1.7001;v+=0.01){const t=K.temperatuur(v);assert.ok(t!==null&&t>=vorig-1e-9,`v=${v}`);vorig=t;}
+  assert.equal(K.temperatuur(2.15),null);assert.equal(K.temperatuurBij({co2:2}),null);assert.match(K.temperatuurTekst({co2:2}),/warmer dan nu/);
+  for(const co2 of [-1,0,1])for(const ch4 of [true,false])for(const n2o of [true,false]){const t=K.temperatuurTekst({co2,ch4,n2o});assert.match(t,/^≈ −?\d+(,5)? °C$/,t);}
+  assert.equal(K.temperatuurTekst({stap:1}),'');
+  /* meer broeikasgassen: nooit kouder */
+  const c=x=>K.temperatuurBij(x);assert.ok(c({co2:0,ch4:false,n2o:false})<c({co2:0}));assert.ok(c({co2:-1})<c({co2:0})&&c({co2:0})<c({co2:1}));
+});
+test('vragen bij de temperatuurschaal komen voor en gebruiken het dampkringbeeld',()=>{
+  const gezien=new Set();for(let i=0;i<600;i++){const q=K.maakVraag(2);if(q.tag==='temperatuur'){gezien.add(q.stappen[0].opties[q.stappen[0].goed]);assert.equal(q.beeld.modus,'model');}}
+  assert.deepEqual([...gezien].sort(),['ongeveer 33 °C','ruim 1 °C']);
+});

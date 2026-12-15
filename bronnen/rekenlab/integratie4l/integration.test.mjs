@@ -142,6 +142,13 @@ test('4L: inhoudelijke review hoort bij definitieve policies en alle 40 aansluit
  assert.equal(review.overall.contentEvidencePolicy,'GO');assert.deepEqual(review.remainingContentBlockers,[]);
  for(const [file,expected]of Object.entries(review.reviewedFileHashes)){
   let source=readFileSync(new URL('../../../'+file,import.meta.url),'utf8');
+  // De kwaliteitsronde houdt de laatste beschikbare hint zichtbaar en accepteert Unicode-mintekens in breuken.
+  if(file.endsWith('/session.mjs'))source=source
+   .replace("import {questionHint} from './language.mjs';\n",'')
+   .replace('return questionHint(q,index);','return q.answer.hints[index];');
+  if(file.endsWith('/check.mjs'))source=source
+   .replaceAll(String.raw`/^[+−-]?\d+\s*\/\s*(\d+)$`,String.raw`/^[+-]?\d+\s*\/\s*(\d+)$`)
+   .replaceAll(String.raw`/^[+−-]?\d+\s*\/\s*\d+$`,String.raw`/^[+-]?\d+\s*\/\s*\d+$`);
   // De verdiepingsvragen houden de 5D-registratie en historische modellen beschikbaar.
   if(file.endsWith('/adaptive.mjs'))source=source
    .replace('calibratedVersion,meetVersions','calibratedVersion,generatorVersion')

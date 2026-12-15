@@ -1,11 +1,12 @@
 .tb-kop,.tb-resultaten-kop{display:flex;justify-content:space-between;align-items:flex-start;gap:.45rem 1rem;flex-wrap:wrap}
 .tb-kop{background:var(--vak-soft);border-radius:10px;padding:clamp(1rem,3vw,2rem);border-top:4px solid var(--vak)}
 .tb-kop h1{font-family:"Bricolage Grotesque",var(--ol-font);font-weight:800;font-size:clamp(2rem,4vw,3rem)}
-.tb-vak,.tb-proef{margin:0 0 .45rem;font-weight:700;color:var(--vak)}
-.tb-proef,.tb-badge{align-self:flex-start;border-radius:20px;padding:.2rem .65rem;background:var(--ol-surface);border:1px solid var(--ol-line);font-size:.86rem}
+.tb-vak{margin:0 0 .45rem;font-weight:700;color:var(--vak)}
+.tb-badge{align-self:flex-start;border-radius:20px;padding:.2rem .65rem;background:var(--ol-surface);border:1px solid var(--ol-line);font-size:.86rem}
 .tb-badge{display:inline-block;background:var(--vak-soft);border-color:transparent;color:var(--vak);margin-inline-end:.4rem;line-height:1.35}
 .tb-zoeken{gap:.65rem}
-.tb-zoeken-rij,.tb-extra{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.15fr) minmax(0,1.1fr) max-content;gap:.6rem;align-items:end}
+.tb-niveau-hint{margin:0}
+.tb-zoeken-rij,.tb-extra{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr) max-content;gap:.6rem;align-items:end}
 .tb-extra{grid-template-columns:repeat(3,minmax(0,1fr)) max-content}
 .tb-zoeken label{min-width:0;display:grid;gap:.2rem}
 .tb-zoeken :is(input,select){width:100%;min-width:0;min-height:44px;border:1px solid var(--ol-veldrand);padding:.42rem .5rem;border-radius:8px;font:inherit;color:var(--ol-ink);background:var(--ol-surface)}
@@ -43,3 +44,7 @@
   .tb-zoeken-rij,.tb-extra{grid-template-columns:minmax(0,1fr)}
 }
 .tb-poezie p{white-space:pre-wrap;overflow-wrap:anywhere}
+.tb-opdracht{border-block:1px solid var(--ol-line);padding-block:1rem;margin-block:1rem}
+.tb-opdracht label{display:block;max-width:68ch}
+.tb-opdracht textarea{display:block;width:100%;margin:.5rem 0;resize:vertical}
+.tb-model{border-left:4px solid var(--vak);padding:.55rem .75rem;background:var(--vak-soft);max-width:68ch}

@@ -218,4 +218,6 @@ export const VERKEERD={
   mcyclohexeen:{hbr:'1-broom-2-methylcyclohexaan',water:'2-methylcyclohexanol',bh3:'1-methylcyclohexanol',brwater:'2-broom-2-methylcyclohexanol'},
 };
 export const WIJZE_TEKST={syn:'syn: beide groepen aan dezelfde kant','anti':'anti: de groepen aan tegenovergestelde kanten','beide kanten':'van beide kanten (via een vlak carbokation)'};
-export const toevoeging=r=>{const [x,y]=r.voegToe;return x===y?`twee keer ${x}`:`${x} en ${y}`;};
+/* Volgorde-onafhankelijk: 'H en OH' en 'OH en H' betekenen hetzelfde. H staat altijd voorop,
+   anders de volgorde uit voegToe. Waar welke groep komt, staat in voorspel().plek. */
+export const toevoeging=r=>{let [x,y]=r.voegToe;if(y==='H'&&x!=='H')[x,y]=[y,x];return x===y?`twee keer ${x}`:`${x} en ${y}`;};

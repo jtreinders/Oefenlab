@@ -1,15 +1,28 @@
 import {bearing, bolt, chart, flow, label, motor, pipe, repeat, shaft, text, blue, cyan, green, orange} from '../machines/beeld.js';
 
 const blade = (x,y,h,w,turn,color='staal') => `<path d="M${x-w/2} ${y} Q${x+w/2} ${y-h*.63} ${x+turn} ${y-h} L${x+turn+w*.55} ${y-h*.98} Q${x+w} ${y-h*.42} ${x+w/2} ${y}Z" fill="url(#${color})" stroke="#264257" stroke-width="1.3"/>`;
-function stages(xs,heights,t,axis=185,reaction=false) {
+// Binnenwand van de behuizing als lijn van punten: y op plek x (lineair tussen de punten).
+const along=(points,x)=>{
+  for(let i=1;i<points.length;i++){
+    const [x0,y0]=points[i-1],[x1,y1]=points[i];
+    if(x<=x1||i===points.length-1)return y0+(y1-y0)*Math.min(1,Math.max(0,(x-x0)/(x1-x0)));
+  }
+};
+const curve=(a,c,b,n=16)=>Array.from({length:n+1},(_,i)=>{const u=i/n,v=1-u;return [v*v*a[0]+2*u*v*c[0]+u*u*b[0],v*v*a[1]+2*u*v*c[1]+u*u*b[1]];});
+// Leidschoepen (koper) zitten vast aan de behuizing en wijzen naar de as; ze draaien niet mee.
+// Rotorschoepen (staal) zitten op de as en bewegen wel.
+function stages(xs,heights,t,axis,reaction,wall) {
   return xs.map((x,i)=>{
     const h=heights[i];
     const shimmer=0.73+0.27*Math.cos(2*Math.PI*t+i*0.8)**2;
-    return `<g>${blade(x-13,axis,h,9,-11,'koper')}${blade(x+6,axis,h*shimmer,reaction?14:11,reaction?17:10)}${blade(x+10,axis,-h*shimmer,reaction?14:11,reaction?12:4)}
-      ${blade(x-12,axis,-h,9,-11,'koper')}<ellipse cx="${x+3}" cy="${axis}" rx="7" ry="17" fill="url(#staal)" stroke="#344d65" stroke-width="1.4"/>
+    const top=along(wall.top,x-24)-1, bottom=along(wall.bottom,x-23)+1, clear=15;
+    return `<g>${blade(x-24,top,-(axis-clear-top),9,11,'koper')}${blade(x+6,axis,h*shimmer,reaction?14:11,reaction?17:10)}${blade(x+10,axis,-h*shimmer,reaction?14:11,reaction?12:4)}
+      ${blade(x-23,bottom,bottom-axis-clear,9,11,'koper')}<ellipse cx="${x+3}" cy="${axis}" rx="7" ry="17" fill="url(#staal)" stroke="#344d65" stroke-width="1.4"/>
     </g>`;
   }).join('');
 }
+const steamWall={top:curve([92,159],[234,142],[424,93]),bottom:curve([92,208],[236,218],[424,263])};
+const gasWall={top:[[148,126],[253,146],[289,116],[371,132],[443,146],[570,131]],bottom:[[142,234],[250,204],[287,231],[371,224],[439,207],[562,224]]};
 export function steamView(p,r,t,v) {
   const shaftActive=p.flow>0;
   const stagePressure= p.type==='Impuls' ? 'Druk daalt vooral in de leidschoepen' : 'Druk daalt in leidschoepen én rotorschoepen';
@@ -18,7 +31,7 @@ export function steamView(p,r,t,v) {
     <path d="${walls}" fill="url(#snede)" stroke="#30495d" stroke-width="4" filter="url(#diepte)"/>
     <path d="M92 159 Q234 142 424 93 V263 Q236 218 92 208Z" fill="${v.overlay==='Temperatuur'?'url(#heet)':'url(#water)'}" stroke="#30495d" stroke-width="2"/>
     ${shaft(66,185,468,22)}${bearing(92,185,21)}${bearing(433,185,26)}
-    ${stages([151,219,293,373],[30,42,55,72],t,185,p.type==='Reactie')}
+    ${stages([151,219,293,373],[30,42,55,72],t,185,p.type==='Reactie',steamWall)}
     ${motor(479,135,105)}
     ${repeat(10,i=>bolt(108+i*34,145-i*5.9,4))}
     ${repeat(8,i=>bolt(130+i*37,218+i*5.5,4))}
@@ -48,7 +61,7 @@ export function gasView(p,r,t,v,mode='gas') {
     <path d="M268 151 L302 131 H349 L371 144 L349 166 H297Z M269 202 L305 221 H350 L374 210 L349 194 H302Z" fill="url(#koper)" stroke="#523b32" stroke-width="2"/>
     ${repeat(8,i=>`<path d="M${300+i*7} 132 v12 M${300+i*7} 205 v12" stroke="#ead1a8" stroke-width="1.5"/>`)}
     ${shaft(61,180,437,17)}${bearing(127,180,15)}${bearing(476,180,17)}
-    ${stages([155,181,207,232],[49,42,33,27],t,180)}${stages([385,414,444],[35,43,49],t,180)}
+    ${stages([155,181,207,232],[49,42,33,27],t,180,false,gasWall)}${stages([385,414,444],[35,43,49],t,180,false,gasWall)}
     ${turboFan?fan(95,179,73):''}
     ${propeller?`${fan(44,179,102)}<rect x="57" y="152" width="56" height="55" rx="10" fill="url(#gietwerk)" stroke="#30495d" stroke-width="2"/>${bearing(77,179,15)}`:''}
     ${stationary?motor(506,134,88):''}

@@ -408,10 +408,10 @@ function tankSVG(liq,blocks,{dropped=true,t=1}={}){ const L=LIQ[liq], top=90, bo
     if(r<0.98) yEnd=top-size*(1-r); else if(r<=1.02) yEnd=(top+bot)/2-size/2; else yEnd=bot-size-2;
     const y=dropped?20+(yEnd-20)*t:20;
     return `<g><rect x="${x}" y="${y}" width="${size}" height="${size}" rx="4" fill="${b.c}" stroke="var(--ink)" stroke-width="2"/><text x="${x+size/2}" y="${y+size/2+5}" text-anchor="middle" font-size="12" font-weight="700" fill="${b.ink||'#1d211c'}">${esc(b.n)}</text></g>`; }).join('');
-  return `<svg viewBox="0 0 360 290" role="img" aria-label="bak met ${L.n}">
+  return `<svg viewBox="0 0 360 300" role="img" aria-label="bak met ${L.n}">
    <rect x="40" y="${top}" width="280" height="${bot-top}" fill="${L.c}"/>${bl}
    <path d="M40 50 L40 ${bot} L320 ${bot} L320 50" fill="none" stroke="var(--ink)" stroke-width="3"/>
-   <text x="320" y="40" text-anchor="end" font-size="13" fill="var(--ink)">${L.n} (ρ = ${nl(L.rho,2)} g/cm³)</text></svg>`; }
+   <text x="180" y="292" text-anchor="middle" font-size="13" fill="var(--ink)">${L.n} (ρ = ${nl(L.rho,2)} g/cm³)</text></svg>`; }
 
 /* weegschaal met display */
 function scaleSVG(m,unit='g',obj=''){ return `<svg viewBox="0 0 220 150" role="img" aria-label="weegschaal">

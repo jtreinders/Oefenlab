@@ -105,9 +105,27 @@ const gelijkvormig = kandidaat('rk.m.036', ['beeld-kiezen', 'vervorming-beoordel
   });
 });
 
-const construeren = kandidaat('rk.m.042', ['loodrecht-construeren', 'maakbaarheid'], (tier, variant, trek) => {
+const construeren = kandidaat('rk.m.042', ['loodrecht-construeren', 'maakbaarheid'], (tier, variant, trek, herzien) => {
   if (variant === 'loodrecht-construeren') {
     const a = [trek(-tier, tier), trek(-tier, tier)];
+    if (herzien && tier >= 4) {
+      const dx = (trek(0, 1) ? 1 : -1) * 3;
+      const dy = (trek(0, 1) ? 1 : -1) * 4;
+      const b = [a[0] + dx, a[1] + dy];
+      const factor = tier === 5 ? 2 : 1;
+      const boven = trek(0, 1) === 1;
+      const draai = (boven ? 1 : -1) * Math.sign(dx);
+      const c = [b[0] - draai * factor * dy, b[1] + draai * factor * dx];
+      const richting = boven ? 'boven' : 'onder';
+      const hint = 'Draai de stap van A naar B een kwartslag. Wissel de horizontale en verticale stap en keer één teken om.';
+      return taak(variant, {
+        prompt: `Bouw driehoek ABC. A is ${punttekst(a)}, B is ${punttekst(b)}. De hoek bij B is recht. BC is ${5 * factor} eenheden lang en C ligt ${richting} B. Plaats C.`,
+        velden: puntvelden(tier === 5 ? hint + ' Neem daarna twee keer de gedraaide stap.' : hint),
+        oplossingen: { x: c[0], y: c[1] }, hint,
+        uitleg: `Een kwartslag geeft een loodrechte richting. Ga vanuit B ${c[0] - b[0]} in x en ${c[1] - b[1]} in y. C is ${punttekst(c)}.`,
+        visual: assen([{ naam: 'A', positie: a }, { naam: 'B', positie: b }], { plaatsen: true, verbinden: true, nieuwPunt: 'C' }),
+      });
+    }
     const verticaal = trek(0, 1) === 1;
     const lengte = trek(2, tier + 4);
     const breedte = trek(2, tier + 4);

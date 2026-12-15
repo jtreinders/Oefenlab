@@ -7,6 +7,7 @@
    ===================================================================== */
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {bijTikOpBeeld} from './aanwijzer.js';
 
 const D2R = Math.PI / 180, AU_KM = 149597870.7;
 const RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -306,10 +307,8 @@ export async function maakZonnestelsel(houder, opties = {}) {
   controls.addEventListener('start', () => { S.afstDoel = null; vlucht = null; });
 
   /* klikken in het beeld */
-  const ray = new THREE.Raycaster(), muis = new THREE.Vector2(); let neer = null;
-  canvas.addEventListener('pointerdown', e => { neer = [e.clientX, e.clientY]; });
-  canvas.addEventListener('pointerup', e => {
-    if (!neer || Math.hypot(e.clientX - neer[0], e.clientY - neer[1]) > 5) return;
+  const ray = new THREE.Raycaster(), muis = new THREE.Vector2();
+  bijTikOpBeeld(canvas, e => {
     const r = canvas.getBoundingClientRect(); muis.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1);
     ray.setFromCamera(muis, camera);
     const hits = ray.intersectObjects(Object.values(B).filter(b => b.mesh).map(b => b.mesh), false);
@@ -323,7 +322,7 @@ export async function maakZonnestelsel(houder, opties = {}) {
     start() { if (S.actief) return; S.actief = true; vorige = performance.now(); maat(); id = requestAnimationFrame(stap); },
     stop() { S.actief = false; cancelAnimationFrame(id); },
     kies, beginbeeld, info,
-    zoom(f) { S.afstDoel = null; const off = camera.position.clone().sub(controls.target); camera.position.copy(controls.target).add(off.multiplyScalar(f)); },
+    zoom(f) { vlucht = null; S.afstDoel = null; const off = camera.position.clone().sub(controls.target); camera.position.copy(controls.target).add(off.multiplyScalar(f)); },
     zetEcht(aan) { S.echtDoel = aan ? 1 : 0; if (S.focus) kies(S.focus, true); },
     zetNamen(aan) { S.namen = aan; },
     zetBanen(aan) { banen.visible = aan; },

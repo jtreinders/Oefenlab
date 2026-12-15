@@ -1,9 +1,10 @@
-import {start,node,range,select,button,fmt,readings,svg,reducedMotion} from '../mechatronica/lab.js';
+import {start,node,range,select,button,fmt,readings,svg,reducedMotion,oefenReadings,metricEntries,stapTeksten} from '../mechatronica/lab.js';
 import {chart} from '../mechatronica/grafiek.js';
 import {forward,inverse,lengths,limits,home,types,trajectory,tools,objects,grip,dist,rad} from './model.js';
 import {robotViewer} from './beeld.js';
 import {stations,parse,execute,poseAt,tasks,sensorActive} from './programma.js';
 import {modules} from './lessen.js';
+import {koppel,stand} from './oefenvragen.js';
 
 const axes=types.six.axes;
 const scenario=[[.88,-.39,.46],[.72,-.03,.86],[.88,.36,.46]];
@@ -26,8 +27,10 @@ function loop(draw){
   },stop};
 }
 function lab(module,{controls,stage,meter,status,actions,plots}){
+  let basis=false;
   let q=[...home], type='six',tool='parallel',closed=false,camera='iso',reach=false,target,path,blockedPath,part,hit;
   const cell=module.id==='robotcel';
+  let celInBeeld=false; // Oefenen: de pak-en-plaatsmissie toont werktafel en opslagbak
   let view, axisKey;
   const planar=module.id==='direct';
   let side=planar, picture, projection, updateJointControls;
@@ -58,10 +61,13 @@ function lab(module,{controls,stage,meter,status,actions,plots}){
       }
       spatial.hidden=false;
       view??=robotViewer(spatial);
-      view({q,type,tool,closed,camera,target,path,blockedPath,cell,reach,part,hit});
+      view({q,type,tool,closed,camera,target,path,blockedPath,cell:cell||celInBeeld,reach,part,hit});
     }
     const {tcp,rotation}=forward(q);
-    const rows=['six','cobot'].includes(type)?[
+    const rows=['six','cobot'].includes(type)&&basis?[
+      ['Hoogte grijper',fmt(tcp[2]*100,0)+' cm'],['Afstand tot de voet',fmt(Math.hypot(tcp[0],tcp[1])*100,0)+' cm'],
+      ['Gewrichtshoeken',hand(q.slice(0,3))+'°']
+    ]:['six','cobot'].includes(type)?[
       ['TCP X / Y / Z',hand(tcp)+' m'],['Gewrichtshoeken',hand(q)+'°'],
       ['Segmenten',hand(lengths)+' m'],['Gereedschapsas X',hand(rotation.map(row=>row[0]))],
       ['Gereedschapsas Y',hand(rotation.map(row=>row[1]))],['Gereedschapsas Z',hand(rotation.map(row=>row[2]))]
@@ -227,6 +233,22 @@ function lab(module,{controls,stage,meter,status,actions,plots}){
     update();
   }
 
+  // Oefenen op het model: toon de stand van de vraag en zet daarna de eigen stand terug.
+  let eigen=null;
+  function oefenBeeld(ov){
+    if(!ov){
+      if(eigen){({q,type,tool,closed,part,target,path,blockedPath,hit,reach}=eigen);eigen=null;celInBeeld=false;paint();}
+      return;
+    }
+    motion.stop();
+    eigen??={q:[...q],type,tool,closed,part,target,path,blockedPath,hit,reach};
+    const s={...eigen,target:undefined,path:undefined,blockedPath:undefined,hit:undefined,...stand(module,ov.params)};
+    ({q,type,tool,closed,part,target,path,blockedPath,hit,reach}=s);
+    celInBeeld=Boolean(s.cell);
+    paint();
+    status.textContent='';
+    oefenReadings(meter,module.model?metricEntries(module,ov.params,ov.t):[],ov.dek,ov.markeer);
+  }
   let mode='vrij';
   if(module.id==='programmeren'){
     let index=0, result,stepIndex=0;
@@ -273,10 +295,11 @@ function lab(module,{controls,stage,meter,status,actions,plots}){
     }
     input.oninput=()=>{motion.stop();result=null;sources[mode]=input.value;};
     part=stations.PAK;
-    return {practice:true,pause:motion.stop,redraw:paint,mode(tab){if(mode!==tab){mode=tab;input.value=sources[tab]??'';result=null;}taskText();}};
+    return {practice:true,pause:motion.stop,redraw:paint,oefenBeeld,mode(tab,level){basis=level===0;if(mode!==tab){mode=tab;input.value=sources[tab]??'';result=null;}taskText();}};
   }
   let previousLevel;
-  return {pause:motion.stop,redraw:paint,mode(tab,level){
+  return {pause:motion.stop,redraw:paint,oefenBeeld,mode(tab,level){
+    basis=level===0;
     if(planar&&level!==previousLevel){
       side=level===0;projection.value=side?'2d':'3d';
       if(side)q[0]=0;
@@ -289,4 +312,16 @@ function pointInputs(parent,point,change){
   for(const [i,axis] of ['X','Y','Z'].entries())
     range(parent,axis,i===2?0:-1.3,1.5,.01,point[i],v=>{point[i]=v;change();},'m');
 }
-start(modules.map(module=>({...module,mount:ctx=>lab(module,ctx)})));
+stapTeksten({
+  kijk:['Herken robots, gewrichten, gereedschap en programmaregels.','Welk robottype is dit?'],
+  voorspel:['Je verandert één instelling. Voorspel wat er gebeurt. Daarna test het model je voorspelling.','De schouder draait omhoog. Wat doet de hoogte van de grijper?'],
+  stel:['Zet een schuif zo dat de meting op het doel komt, net als bij het inleren van een robot.','Zet de elleboog zo dat de grijper 80 cm hoog is.'],
+  reken:['Kies de formule, vul de waarden in en reken uit.','Bereken de hoek van de onderarm.'],
+  mix:['Alle soorten vragen van dit onderdeel gemengd.','Herken, voorspel, stel in en reken.']
+});
+start(modules.map(lesson=>{
+  const module=koppel({...lesson});
+  if(module.id==='programmeren')module.practiceTitle='Programmeeropdrachten: schrijf zelf een programma';
+  module.mount=ctx=>lab(module,ctx);
+  return module;
+}));

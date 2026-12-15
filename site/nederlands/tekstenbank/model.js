@@ -6,7 +6,13 @@ export const brontalen = Object.freeze({
   it:'Italiaans', ja:'Japans', no:'Noors', pl:'Pools', ru:'Russisch', es:'Spaans',
   cs:'Tsjechisch', sv:'Zweeds'
 });
-export const filtervelden = ['zoek', 'doel', 'lengte', 'versie', 'bron', 'brontaal', 'licentie', 'niveau', 'selectie'];
+export const leesvaardigheden = {
+  'hoofd-bijzaken': 'Hoofd- en bijzaken', signaalwoorden: 'Signaalwoorden',
+  tekstverbanden: 'Tekstverbanden', woordraden: 'Woordraadstrategieën',
+  'feit-mening': 'Feiten en meningen', argumentatie: 'Argumentatie',
+  register: 'Formeel en informeel taalgebruik', tekstdoelen: 'Tekstdoelen'
+};
+export const filtervelden = ['zoek', 'doel', 'lengte', 'versie', 'bron', 'brontaal', 'licentie', 'niveau', 'selectie', 'vaardigheid', 'herkomst'];
 
 export const sleutel = waarde => String(waarde ?? '').toLocaleLowerCase('nl').normalize('NFD').replace(/\p{M}/gu, '');
 
@@ -43,8 +49,12 @@ export function zoek(teksten, filters) {
     (!filters.bron || t.bron === filters.bron) &&
     (!filters.brontaal || t.brontaal === filters.brontaal) &&
     (!filters.licentie || t.licentie === filters.licentie) &&
-    (!filters.niveau || String(t.referentieniveau_inschatting || '').split(/[^1-4F]+/).includes(filters.niveau)) &&
-    (!filters.selectie || t.leesselectie === filters.selectie) &&
+    (!filters.niveau || (filters.niveau === 'op-weg-1f'
+      ? ['op-weg-1f', 'oefenteksten-op-weg-1f'].includes(t.leesselectie)
+      : String(t.referentieniveau_inschatting || '').split(/[^1-4F]+/).includes(filters.niveau))) &&
+    (!filters.selectie || (filters.selectie === 'met-opdracht' ? Boolean(t.oefening) : t.leesselectie === filters.selectie)) &&
+    (!filters.vaardigheid || t.oefening?.vaardigheid === filters.vaardigheid) &&
+    (!filters.herkomst || t.herkomst === filters.herkomst) &&
     tokens.every(token => index.includes(token))
   )).map(item => item.tekst);
 }

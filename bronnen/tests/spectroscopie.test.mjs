@@ -61,3 +61,50 @@ test('oefenvragen: precies één goed antwoord, unieke opties, geen benaderingen
     if(v.niveau==='splitsing')assert.ok(['singlet','doublet','triplet','kwartet','kwintet','septet','breed singlet'].includes(v.stappen.at(-1).opties.find(o=>o.goed).t));
   }
 });
+test('audit r3: ether heeft een C–O-band, benzylisch 2,3–3,0 ppm, enkelvoud',async()=>{
+  const O=await import('../../site/hoger-onderwijs/spectroscopie/oefen.js');
+  for(const id of ['ether','mtbe']){const t=K.irTekst(K.molecuul(id));assert.match(t,/C–O \(ether\) 1050–1150/);assert.ok(!t.startsWith('alleen'));}
+  assert.ok(!K.ir(K.molecuul('methylacetaat')).some(b=>b.id==='co_ether'),'een ester is geen ether');
+  assert.ok(!K.ir(K.molecuul('ethanol')).some(b=>b.id==='co_ether'));
+  assert.deepEqual([K.GEBIED.benzylisch.lo,K.GEBIED.benzylisch.hi],[2.3,3.0]);
+  for(let i=0;i<300;i++){const v=O.maakVraag('signalen');assert.ok(!/\b1 signalen/.test(v.uitleg));}
+});
+test('structuur uit spectra: formule in de vraag, minstens 3 afleiders met dezelfde formule',()=>{
+  const nH=m=>m.atomen.filter(a=>a.e==='H').length,naarId=t=>K.MOLECULEN.find(d=>t.startsWith(d.naam+' ('));
+  // gegevens consistent: de signalen tellen op tot het aantal H in de formule, de integratie is n/ggd
+  for(const d of K.MOLECULEN){const m=K.molecuul(d.id),s=K.nmr(m);
+    assert.equal(s.reduce((t,x)=>t+x.n,0),nH(m),`${d.id}: integratie telt niet op tot de formule`);
+    const f=s[0].n/s[0].int;for(const x of s){assert.ok(Number.isInteger(x.int)&&x.int*f===x.n,`${d.id}: integratie`);}
+    assert.equal(m.formule.match(/H([₀-₉]+)/)[1].split('').map(c=>'₀₁₂₃₄₅₆₇₈₉'.indexOf(c)).join(''),String(nH(m)));}
+  // elke formule in de structuurvraag heeft minstens 4 stoffen met een verschillende tabel
+  const stoffen=O.structuurStoffen();assert.ok(stoffen.length>=12);
+  const per={};for(const m of stoffen)(per[m.formule]??=new Set()).add(K.tabelSleutel(m));
+  for(const [f,set] of Object.entries(per))assert.ok(set.size>=4,`${f}: te weinig isomeren`);
+  for(const f of ['C₄H₈O','C₃H₆O₂','C₄H₈O₂','C₄H₁₀O','C₅H₁₂O','C₈H₁₀'])assert.ok(per[f],`${f} doet mee`);
+  const r=rng(11),gezien=new Set();
+  for(let i=0;i<600;i++){const v=O.maakVraag('structuur',r),st=v.stappen.at(-1),m=K.molecuul(v.antwoord);gezien.add(v.antwoord);
+    assert.equal(v.formule,m.formule);assert.ok(st.vraag.includes(v.formule),'formule staat in de vraag');
+    const fout=st.opties.filter(o=>!o.goed);assert.ok(fout.length>=3,'minstens 3 afleiders');
+    for(const o of fout){const x=K.molecuul(naarId(o.t).id);assert.equal(x.formule,m.formule,`${x.id} heeft een andere formule dan ${m.id}`);
+      assert.notEqual(K.tabelSleutel(x),K.tabelSleutel(m),`${x.id} en ${m.id} geven dezelfde tabel`);}
+    assert.equal(v.tabel.reduce((t,s)=>t+s.int,0)*K.nmr(m)[0].n/K.nmr(m)[0].int,nH(m));
+    assert.ok(!v.tabel.some(s=>/\*/.test(s.mult)));}
+  assert.equal(gezien.size,stoffen.length,'alle stoffen komen voor');
+  // nieuwe stoffen: spectra volgens de n+1-regel en tabel 13.3
+  assert.deepEqual(spec('butanal').filter(x=>!x.includes('secundair')&&!x.includes('carbonyl')),['1:triplet:aldehyde','3:triplet:primair']);
+  assert.deepEqual(spec('methylpropanal').filter(x=>!x.includes('carbonyl')),['1:doublet:aldehyde','6:doublet:primair']);
+  assert.deepEqual(spec('ethylformiaat'),['1:singlet:formiaat','2:kwartet:zuurstof','3:triplet:primair']);
+  assert.deepEqual(spec('hydroxyaceton'),['1:breed singlet:alcohol','2:singlet:zuurstof','3:singlet:carbonyl']);
+  assert.deepEqual(spec('methylpropaanzuur'),['1:breed singlet:zuur','1:septet:carbonyl','6:doublet:primair']);
+  assert.deepEqual(spec('methoxypropaan2'),['1:septet:zuurstof','3:singlet:zuurstof','6:doublet:primair']);
+  assert.deepEqual(spec('neopentanol'),['1:breed singlet:alcohol','2:singlet:zuurstof','9:singlet:primair']);
+  assert.deepEqual(spec('methylbutanol2'),['1:breed singlet:alcohol','2:kwartet:secundair','3:triplet:primair','6:singlet:primair']);
+  assert.deepEqual(spec('oxyleen'),['4:multiplet:aryl','6:singlet:benzylisch']);
+  assert.deepEqual(spec('mxyleen'),['1:singlet:aryl','3:multiplet:aryl','6:singlet:benzylisch']);
+  assert.deepEqual(spec('ethylbenzeen'),['2:kwartet:benzylisch','3:triplet:primair','5:multiplet:aryl']);
+  const ids=id=>K.ir(K.molecuul(id)).map(b=>b.id).sort();
+  assert.deepEqual(ids('ethylformiaat'),['ch_alkaan','co_ester']);
+  assert.deepEqual(ids('hydroxyaceton'),['ch_alkaan','co_alc','co_keton','oh_alc']);
+  assert.deepEqual(ids('crotylalcohol'),['cc_dubbel','ch_alkaan','ch_vinyl','co_alc','oh_alc']);
+  assert.deepEqual(ids('methylpropylether'),['ch_alkaan','co_ether']);
+});

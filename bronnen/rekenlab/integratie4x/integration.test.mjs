@@ -20,7 +20,7 @@ test('4X registreert vijftien nieuwe vaardigheden bij de bestaande 115',()=>{
 test('Historische modellen, antwoorden en sessies uit 2.20.0 (volledig)',async()=>{
  const fixture=JSON.parse(readFileSync(new URL('../historie/v220-baseline.json',import.meta.url)));
  assert.deepEqual(v220Variants,fixture.cohort);
- await verifyBaseline(fixture,true);
+ await verifyBaseline(fixture, '2.21.0');
 });
 
 for(const id of round4xIds)test(`4X ${id} geeft hints, hervat en keert munten eenmalig uit`,()=>{

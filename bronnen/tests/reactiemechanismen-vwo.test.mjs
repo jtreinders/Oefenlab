@@ -46,6 +46,7 @@ test('elektronenpijlen verwijzen naar bestaande atomen en bindingen', () => {
     const [vs, vd, v1, v2] = p.van, [ns, nd, n1, nd2, n2] = p.naar;
     assert.ok(d(vd), m.id);
     if (vs === 'bind') assert.ok(d(vd).bindingen.some(b => (b[0] === v1 && b[1] === v2) || (b[0] === v2 && b[1] === v1)), `${m.id}: binding ${v1}-${v2}`);
+    if (vs === 'rad') assert.ok(d(vd).atomen.find(a => a.id === v1).rad != null, `${m.id}: los elektron`);
     if (vs === 'lp') assert.ok(d(vd).atomen.find(a => a.id === v1).lp.includes(v2), `${m.id}: vrij paar`);
     assert.ok(d(nd).atomen.some(a => a.id === n1), `${m.id}: doel`);
     if (ns === 'tussen') assert.ok(d(nd2).atomen.some(a => a.id === n2), `${m.id}: doel 2`);

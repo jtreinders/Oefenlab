@@ -1,0 +1,17 @@
+# Oefenlab: browsers vragen bij elk bezoek kort na of html, js, css en json veranderd zijn (issue #1284, besluit JT 14-12-2026).
+# Zo gebruikt een browser na een publicatie nooit oude en nieuwe modules door elkaar.
+# Ongewijzigde bestanden komen terug als een kort 304-antwoord; afbeeldingen en lettertypen blijven gewoon in de cache.
+# Zonder mod_headers doet dit bestand niets (geen foutmelding). Terugdraaien: zet # voor de regels hieronder (niet het bestand weghalen: de publicatie verwijdert niets online).
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|js|mjs|css|json)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
+
+# www.jtreinders.nl stuurt permanent (301) door naar jtreinders.nl, met hetzelfde pad en dezelfde zoekvraag (issue #1100).
+# Het voorkeursdomein in Plesk staat voor dit account op slot; daarom gebeurt het hier.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTP_HOST} ^www\.jtreinders\.nl$ [NC]
+  RewriteRule ^ https://jtreinders.nl%{REQUEST_URI} [R=301,L]
+</IfModule>

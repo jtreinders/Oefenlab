@@ -1,0 +1,22 @@
+[
+  {
+    "id": "hijstechnieklab-nieuw",
+    "publicatiedatum": null,
+    "titel": "Verplaats een last in Hijstechnieklab",
+    "omschrijving": "Bedien een torenkraan, telescoopkraan, takel, lier of lift. Kijk hoe onderdelen bewegen en meet wat bereik, kabels en tegengewicht veranderen.",
+    "vak": "techniek",
+    "lab": null,
+    "onderdeel": "Hijstechnieklab",
+    "url": "techniek/hijstechnieklab/",
+    "type": "nieuw",
+    "prs": [],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/hijstechnieklab/index.html",
+      "techniek/hijstechnieklab/model.mjs",
+      "techniek/hijstechnieklab/drawing.mjs",
+      "techniek/hijstechnieklab/content.mjs"
+    ]
+  }
+]

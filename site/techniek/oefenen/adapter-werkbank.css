@@ -1,0 +1,28 @@
+/* Oefenen op het model in de werkbank-labs (Fiets, Trein en spoor, Schepen, Vliegtuig en helikopter).
+   Alleen wat oefenen.css en lab.css nog niet hebben. Zie adapter-werkbank.js. */
+.oef-beeld {position:relative}
+#oef-punten {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#oef-punten:empty {display:none}
+.oef-beeld svg .oef-punt {pointer-events:auto}
+.oef-beeld svg .oef-punt circle {r:17px}
+.oef-beeld svg .oef-punt text {font-size:18px}
+.oef-beeld.oef-wijs .diagram-label {display:none}
+/* Afgedekte en gemarkeerde meetwaarde */
+.meters > div.oef-dek, .measurements dl > div.oef-dek {background:repeating-linear-gradient(135deg,#eef2f6 0 8px,#e2e8f0 8px 16px)}
+.meters > div.oef-markeer, .measurements dl > div.oef-markeer {outline:3px solid var(--vak,#475569);outline-offset:1px;background:var(--vak-soft,#e8eef4)}
+/* Labelnamen onder het beeld op een smal scherm (de tekening toont dan alleen nummers) */
+.label-lijst {margin:6px 14px 0;padding-left:1.6em;columns:2 9em;column-gap:18px;font-size:.95rem}
+.label-lijst li {break-inside:avoid}
+@media (max-width:560px) {
+  .oef-beeld svg .oef-punt circle {r:26px}
+  .oef-beeld svg .oef-punt text {font-size:28px;transform:translateY(4px)}
+  .label-lijst {margin-inline:8px}
+}
+/* Telefoon en tablet: in Oefenen blijft het beeld boven de vraag in beeld. */
+@media (max-width:880px) {
+  #lab-layout.oefen-modus #viewer {display:contents}
+  #lab-layout.oefen-modus .oef-beeld {position:sticky;top:0;z-index:2;order:-4;background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+  #lab-layout.oefen-modus .label-lijst {order:-3}
+  #lab-layout.oefen-modus #caption {order:-2}
+  #lab-layout.oefen-modus #meters {order:-1;padding-inline:0}
+}

@@ -51,8 +51,9 @@
   if (!LAB) { toonLabkeuze(); return; }
 
   document.body.setAttribute('data-vak', LAB.vak);
-  document.title = 'Zo leer je dit – ' + LAB.titel;
+  document.title = 'Zo leer je dit – ' + LAB.titel + ' | Oefenlab';
   $('#z-title').textContent = 'Zo leer je dit';
+  $('#z-studieplanner').href = 'planner/?lab=' + encodeURIComponent(LAB.id);
   $('#z-lead').textContent = LAB.titel + ' · ' + VAKNAAM[LAB.vak] + '. Kies een leerdoel en een leerstrategie, of maak een planning.';
   $('#z-back').href = LAB.bestand;
   $('#z-back').textContent = '← Terug naar ' + LAB.titel;

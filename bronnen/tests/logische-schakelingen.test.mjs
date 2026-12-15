@@ -143,3 +143,23 @@ test('nakijken van formules: te lang, fout en vormfouten', () => {
   assert.equal(Q.controleer({soort: 'getal', grondtal: 2, antwoord: 5, bits: 4}, '101').opnieuw, true);
   assert.ok(Q.controleer({soort: 'getal', grondtal: 2, antwoord: 5, bits: 4}, '0101').ok);
 });
+
+test('na 3 fouten: het getoonde goede antwoord wordt zelf goed gerekend (audit r3)', () => {
+  for (const niv of [1, 2, 3]) for (const L of Q.LEERPAD[niv]) for (let i = 0; i < 80; i++) {
+    const q = L.gen();
+    for (const st of q.stappen) if (st.soort !== 'keuze') {
+      const g = Q.goedeInvoer(st), r = Q.controleer(st, g);
+      assert.ok(r.ok, `niveau ${niv}, ${L.title}, ${st.soort}: ${JSON.stringify(g)} → ${JSON.stringify(r)}`);
+    }
+  }
+});
+
+test('waarheidstabel: lege vakjes tellen niet als 0 (#1594)', () => {
+  const st = {soort: 'tabel', kop: ['A', 'B', 'Q'], rijen: [[0, 0], [0, 1], [1, 0], [1, 1]], antwoord: [0, 0, 0, 1]};
+  const leeg = Q.controleer(st, [null, null, null, null]);
+  assert.ok(!leeg.ok && leeg.opnieuw, 'helemaal leeg is een vormfout, geen half-goed antwoord');
+  const deels = Q.controleer(st, [0, null, 0, 1]);
+  assert.ok(!deels.ok && deels.opnieuw && /1 vakje/.test(deels.melding));
+  assert.ok(Q.controleer(st, [0, 0, 0, 1]).ok);
+  assert.ok(!Q.controleer(st, [0, 0, 1, 1]).ok && !Q.controleer(st, [0, 0, 1, 1]).opnieuw);
+});

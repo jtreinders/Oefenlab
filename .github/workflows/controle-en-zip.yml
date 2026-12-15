@@ -20,6 +20,14 @@ on:
       browsertests:
         type: boolean
         default: false
+      basisregressies:
+        description: Draai ook de bestaande algemene bedieningsregressies
+        type: boolean
+        default: true
+      browserbasis:
+        description: Bewezen eerdere publicatiecommit; leeg betekent volledige browsercontrole
+        type: string
+        default: ''
 
 permissions:
   contents: read
@@ -68,6 +76,7 @@ jobs:
           python3 bronnen/tests/seo-controles.py
           python3 bronnen/tests/indexerings-controles.py
           python3 bronnen/tests/crawler-diagnose.py
+          python3 bronnen/tests/browserselectie.py
 
   publicatietests:
     needs: controle
@@ -91,7 +100,13 @@ jobs:
     needs: controle
     if: github.event_name != 'pull_request' && inputs.browsertests
     runs-on: ubuntu-24.04
-    timeout-minutes: 30  # besluit JT 06-12-2026: job duurde 19m43 (277 pagina's + beeldbank)
+    # Besluit JT 15-12-2026: de job duurde 36 minuten (grens 45). De pagina's worden nu over drie
+    # parallelle delen verdeeld; elk deel heeft ruim genoeg aan 30 minuten.
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        deel: [1, 2, 3]
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/browser
@@ -100,6 +115,7 @@ jobs:
           python: 'true'
           node: 'true'
       - name: Bedienings- en auditregressies en homepage
+        if: matrix.deel == 1 && (github.event_name == 'workflow_dispatch' || inputs.basisregressies)
         run: |
           python3 -m http.server 8766 --bind 127.0.0.1 --directory site >/tmp/oefenlab-http.log 2>&1 &
           SERVER_PID=$!
@@ -109,8 +125,17 @@ jobs:
           python3 bronnen/tests/ruimte-browser.py
           python3 bronnen/tests/animatie-herstel-browser.py
           BASE_URL=http://127.0.0.1:8766 node site/ontwerp/tests/homepage-b.cjs
-      - name: Elke pagina openen in de browser
-        run: python3 tools/browsertest.py
+      - name: Geraakte pagina’s openen in de browser
+        env:
+          BROWSER_BASIS: ${{ inputs.browserbasis }}
+          DEEL: ${{ matrix.deel }}/3
+        run: |
+          set -euo pipefail
+          if [[ "$BROWSER_BASIS" =~ ^[0-9a-f]{40}$ ]] && git fetch --depth=1 origin "$BROWSER_BASIS" && git diff --no-renames --name-only "$BROWSER_BASIS" HEAD > /tmp/browser-gewijzigd.txt; then
+            python3 tools/browsertest.py --deel "$DEEL" --gewijzigd /tmp/browser-gewijzigd.txt
+          else
+            python3 tools/browsertest.py --deel "$DEEL"
+          fi
 
   zip:
     needs: controle

@@ -25,7 +25,7 @@ test('4P registreert uitsluitend de vrijgegeven IDs en bewaart het 2.13.0-cohort
 });
 
 test('Historische vraagmodellen en hervatting uit 2.13.0 (volledig)', async () => {
-  await verifyBaseline(baseline, true);
+  await verifyBaseline(baseline, '2.14.0');
 });
 
 for (const maker of makers) for (const [level, forms] of maker.meta.tiers.entries()) {

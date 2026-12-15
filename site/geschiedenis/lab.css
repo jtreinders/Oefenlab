@@ -1,0 +1,109 @@
+[hidden] { display:none !important; }
+.top > div { min-width:0; }
+.nivwrap { margin-left:auto; }
+.nivwrap select, .veld select {
+  min-height:44px;
+  min-width:0;
+  max-width:100%;
+  border:1px solid var(--ol-veldrand);
+  border-radius:8px;
+  background:var(--card);
+  padding:6px 10px;
+}
+.linkregel { display:flex; flex-wrap:wrap; gap:0 12px; }
+.linkregel a, .bron { display:inline-flex; min-height:44px; align-items:center; }
+.lab-controls { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+.velden { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,175px),1fr)); gap:10px 14px; align-items:end; }
+.veld { display:grid; min-width:0; gap:4px; font-weight:700; }
+.veld input[type=range] { width:100%; min-height:44px; margin:0; accent-color:var(--vak); }
+.veld output { color:var(--vak); font-variant-numeric:tabular-nums; }
+.veld:has(output) { display:block; }
+.kop { align-items:start; }
+.lijn { display:flex; flex-wrap:wrap; gap:6px; }
+.lijn button { flex:1 1 auto; font-variant-numeric:tabular-nums; }
+.stage { height:auto; min-height:0; touch-action:auto; background:#e4edf0; }
+.stage > canvas { width:100%; height:auto; }
+.lab-legend { padding:8px 14px; }
+.lab-legend:empty, .vbar:empty { display:none; }
+.caption strong { color:var(--vak); font-size:1.13em; }
+#viewer { align-self:start; }
+.wstep p + p { margin-top:10px; }
+.metingen { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,124px),1fr)); gap:8px; margin:0; }
+.metingen div { border:1px solid var(--line); padding:7px 9px; border-radius:var(--r); background:var(--paper); }
+.metingen dt { font-size:.88rem; color:var(--muted); line-height:1.2; }
+.metingen dd { margin:2px 0 0; font-size:1.24rem; font-weight:700; font-variant-numeric:tabular-nums; }
+.gegevens { border-collapse:collapse; width:100%; font-size:.92em; font-variant-numeric:tabular-nums; }
+.gegevens td,.gegevens th { text-align:left; border-bottom:1px solid var(--line); padding:6px 4px; overflow-wrap:anywhere; }
+.gegevens thead th { vertical-align:bottom; }
+.meter { display:grid; gap:6px; }
+.meter-track { height:12px; border-radius:7px; background:var(--wash); overflow:hidden; }
+.meter-fill { display:block; height:100%; background:var(--vak); }
+.perspectief { padding:10px 12px; border-left:3px solid var(--vak); background:var(--wash); }
+.onderzoekspad { margin:0; padding-left:1.55em; }
+.exercise-form, .exercise-form fieldset { display:grid; gap:8px; }
+.exercise-form fieldset { border:0; margin:0; padding:0; min-width:0; }
+.exercise-form legend { font-weight:700; margin-bottom:8px; }
+.fact-choice { display:flex; align-items:center; gap:8px; min-height:44px; }
+.fact-choice input { flex:none; margin:0; width:20px; height:20px; accent-color:var(--vak); }
+.fact-choice:has(input:checked) { border-color:var(--vak); background:var(--wash); }
+.btn:disabled { opacity:.64; cursor:default; }
+@media (max-width:880px) {
+  .nivwrap { margin-left:0; }
+  .stage > canvas { max-height:310px; object-fit:contain; }
+}
+@media (max-width:480px) {
+  nav.tabs { gap:4px; }
+  nav.tabs button { padding-inline:7px; }
+  .card { padding-inline:12px; }
+}
+.kop:has(> .info) { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:4px 8px; }
+.kop > .info { display:contents; }
+.kop > .info > summary { grid-column:2; grid-row:1; min-width:44px; min-height:44px; }
+.kop > .info > p { grid-column:1/-1; }
+.bron,.linkregel a { color:var(--vak); }
+#city-facts summary { display:list-item; min-height:44px; padding-block:8px; cursor:pointer; }
+#city-facts .fact-passed summary { font-weight:700; color:var(--vak); }
+.vbar:not(:has(> :not([hidden]))) { display:none; }
+.city-toolbar .veld { flex:1 1 190px; }
+/* Zoomen op de kaart (Grenzen door de tijd) */
+.kaartzoom { display:flex; flex-wrap:wrap; align-items:center; gap:6px; width:100%; }
+.kaartzoom .btn { min-width:44px; }
+.kaartzoom-stand { flex:1 1 auto; color:var(--muted); font-variant-numeric:tabular-nums; }
+.kaartzoom > .info > summary { min-width:44px; min-height:44px; }
+.kaartzoom > .info[open] { flex-basis:100%; }
+#beeld[tabindex] { cursor:grab; }
+#beeld[tabindex]:active { cursor:grabbing; }
+.volgorde { list-style:none; margin:0; padding:0; display:grid; gap:8px; counter-reset:plek; }
+.volgorde li { display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:10px; align-items:center; border:2px solid var(--line); border-radius:12px; padding:6px 8px 6px 12px; background:var(--card); counter-increment:plek; }
+.volgorde li::before { content:counter(plek) "."; font-weight:700; color:var(--vak); }
+.volgorde-knoppen { display:flex; gap:6px; }
+.volgorde-knoppen .btn { min-width:44px; padding-inline:10px; }
+.getal-veld { max-width:32rem; }
+.getal-rij { display:flex; align-items:center; gap:8px; font-weight:400; }
+.getal-rij input { min-height:44px; width:9rem; max-width:100%; border:1px solid var(--ol-veldrand); border-radius:8px; padding:6px 10px; font:inherit; }
+.bronfragment { margin:10px 0 0; padding:10px 14px; border-left:4px solid var(--vak); background:var(--wash); border-radius:0 10px 10px 0; }
+.bronfragment p { margin:0 0 6px; font-style:italic; }
+.bronfragment footer { font-style:normal; }
+.bronfragment .origineel { margin:10px 0 4px; padding-top:8px; border-top:1px solid var(--ol-line, #d6d0c4); font-style:normal; }
+.bronfragment .origineel q { font-style:italic; }
+.fb .volgende { display:block; margin-top:4px; }
+@media (max-width:880px) {
+  body.vraag-actief .stage > canvas { max-height:150px; }
+  body.vraag-actief.vraag-klik .stage { height:auto; }
+  body.vraag-actief.vraag-klik .stage > canvas { max-height:240px; }
+}
+/* Oude atlaskaart in een venster (Grenzen door de tijd) */
+.oude-kaart { width:min(1100px,calc(100vw - 24px)); max-width:none; max-height:calc(100dvh - 24px); padding:14px 16px; border:1px solid var(--line); border-radius:var(--r); background:var(--card); color:var(--ink); overflow:auto; }
+.oude-kaart::backdrop { background:rgba(22,35,59,.55); }
+.oude-kaart > p { max-width:68ch; margin:6px 0; }
+.ok-kop { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 14px; }
+.ok-kop h2 { margin:0; }
+.ok-engels { font-weight:700; overflow-wrap:anywhere; }
+.ok-vertaling { font-weight:400; }
+.oude-kaart .kaartzoom { margin:8px 0; }
+.ok-beeld { position:relative; overflow:hidden; aspect-ratio:var(--verhouding,4/3); width:min(100%,max(280px,calc((100dvh - 330px) * var(--breed-hoog,1.33)))); max-width:100%; margin-inline:auto; border:1px solid var(--line); border-radius:8px; background:#efe7d3; cursor:grab; touch-action:pan-y; }
+.ok-beeld:active { cursor:grabbing; }
+.ok-beeld img { display:block; width:100%; height:100%; max-width:none; transform-origin:0 0; user-select:none; -webkit-user-select:none; pointer-events:none; }
+.oude-kaart-knop { display:flex; flex-wrap:wrap; align-items:center; gap:4px 10px; margin:10px 0 0; }
+.oude-kaart .kaartzoom > .info > summary { min-width:44px; min-height:44px; }
+.oude-kaart .kaartzoom > .info[open] { flex-basis:100%; }

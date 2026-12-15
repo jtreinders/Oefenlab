@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Oefenen in Binas</title>
+<title>Oefenen in Binas | Oefenlab</title>
 <link rel="canonical" href="https://jtreinders.nl/natuurkunde/oefenen-in-binas/index.html">
 <meta name="description" content="Oefen het zoeken in je eigen Binas: grootheden en eenheden, voorvoegsels, constanten, stofgegevens en formules. Voor vmbo-basis tot vwo.">
 <link rel="stylesheet" href="../../gedeeld/oefenlab.css">
@@ -44,7 +44,7 @@
 <body data-vak="natuurkunde">
 <div class="wrap">
   <header class="top">
-    <div style="min-width:0"><h1 class="logo">Oefenen in Binas <small>zoeken, opslaan, aflezen</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <div style="min-width:0"><h1 class="logo">Oefenen in Binas <small>zoeken, openslaan, aflezen</small></h1><oefenlab-visie></oefenlab-visie></div>
     <span class="score" id="score" aria-live="polite"></span>
     <label class="nivkeuze" for="niv">Niveau <select id="niv"></select></label>
     <nav class="tabs" role="tablist" aria-label="Werkvorm">
@@ -79,7 +79,7 @@
 <p>Zoek snel de goede tabel in je eigen Binas. Oefen met grootheden en eenheden, voorvoegsels, constanten, stofgegevens en formules.</p>
 <p>Natuurkunde · NaSk basis · beide</p>
 <p>Verwante onderdelen:</p>
-<ul><li><a href="../../natuurkunde/waterlab/index.html">Water</a></li><li><a href="../../natuurkunde/nask-startlab/index.html">Starten met NaSk</a></li><li><a href="../../natuurkunde/rekenen-met-formules/index.html">Rekenen met formules</a></li></ul>
+<ul><li><a href="../../natuurkunde/waterlab/index.html">Water</a></li><li><a href="../../natuurkunde/nask-startlab/index.html">Starten met NaSk</a></li><li><a href="../../natuurkunde/dichtheid/index.html">Dichtheid</a></li><li><a href="../../natuurkunde/rekenen-met-formules/index.html">Rekenen met formules</a></li></ul>
 </details>
 <!-- /over-dit-onderdeel -->
 <script type="module">
@@ -117,7 +117,7 @@ function toonBoek(q,metInhoud){
   $('#stage').innerHTML=`<div class="card" style="box-shadow:none;margin:0"><h3 style="margin-top:0">Pak je Binas</h3>
     <ol class="stappen"><li>Zoek in de inhoudsopgave of in het register achterin.</li><li>Sla de tabel open en zoek de goede regel.</li><li>Lees de kolomkop: daar staan de eenheid en soms een factor, zoals 10³.</li></ol>
     ${metInhoud?`<h3>Inhoudsopgave (de belangrijkste tabellen)</h3>${inhoudHTML()}`:''}</div>`;
-  caption(esc(BN().naam),q?'Zoek eerst de tabel. Daarna lees je af.':'Kies een opdracht. Het lab laat pas na je antwoord de regel uit de tabel zien.');
+  caption(esc(BN().naam),q?'Zoek eerst de tabel. Daarna lees je af.':'Kies een opdracht. Pas na je antwoord zie je hier de regel uit de tabel.');
 }
 
 /* ---------- tabbladen ---------- */
@@ -198,7 +198,7 @@ function renderOefen(){
       <div class="lvtxt"><strong>${l.title}</strong><span class="small">${l.desc}</span></div>
       <div class="lvact"><button type="button" class="btn sec" data-start="${l.id}">Start</button><span class="small">${p.mastered?'beheerst':p.best?`beste: ${p.best} van ${ROUND_LEN}`:'nog niet gedaan'}</span></div></li>`;}).join('')}</ol>
     <p class="small">Je voortgang blijft bewaard in deze browser, per niveau.</p></section>`;
-  $('#left').querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>{R={level:+b.dataset.start,i:0,goed:0,fout:0,hints:0,support:'full',streak:0,res:[]};nieuweVraag();});
+  $('#left').querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>{R={level:+b.dataset.start,i:0,goed:0,fout:0,hints:0,support:'full',streak:0,res:[]};$('#score').textContent='';nieuweVraag();});
 }
 function nieuweVraag(){const L=LEVELS.find(l=>l.id===R.level);Q=K.maakVraag(L.soort,NV);Q.stap=0;Q.fout=false;render();}
 function supportDots(){const i=SUPPORT.indexOf(R.support);return `<span class="sup" title="Hoeveel hulp je krijgt">${[0,1,2].map(k=>`<i class="${k<=2-i?'on':''}"></i>`).join('')} ${SUP_LABEL[R.support]}</span>`;}
@@ -241,7 +241,7 @@ function renderVrij(){
   if(!VQ)vrijNieuw();
   if(!VQ.gevonden)toonBoek(VQ,VINH);
   $('#left').innerHTML=`<section class="card"><div class="kop"><h2>Vrij proberen</h2>
-      <details class="info"><summary aria-label="Wat doe je hier?"><span aria-hidden="true">?</span></summary><div><p>Kies welke zoekopdrachten je wilt. Pak je Binas. Zoek eerst de tabel, lees dan af. Met Laat zien vult het lab een stap in.</p></div></details></div>
+      <details class="info"><summary aria-label="Wat doe je hier?"><span aria-hidden="true">?</span></summary><div><p>Kies welke zoekopdrachten je wilt. Pak je Binas. Zoek eerst de tabel, lees dan af. Met Laat zien krijg je het antwoord van een stap.</p></div></details></div>
     <p>Hier is geen score. Vink aan wat je wilt oefenen en zoek alles op in je eigen Binas.</p>
     <p class="small">Niveau: <b>${esc(K.niveau(NV).naam)}</b> · ${esc(BN().naam)}.</p>
     <fieldset class="onderwerpen"><legend class="picklabel">Kies een of meer soorten</legend>

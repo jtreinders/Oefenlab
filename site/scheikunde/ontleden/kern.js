@@ -84,7 +84,7 @@ export const atoomsoorten=f=>new Set([...f.replace(/[₀-₉]/g,'').matchAll(/[A
 
 /* ---------- toepassingen ---------- */
 export const NITRO={f:'C₃H₅N₃O₉',vgl:'4 C₃H₅N₃O₉(l) → 12 CO₂(g) + 10 H₂O(g) + 6 N₂(g) + O₂(g)'};
-export const ALU_STAPPEN=['bauxiet','scheiden (roest eruit)','aluminiumoxide','smelten','elektrolyse','aluminium'];
+export const ALU_STAPPEN=['bauxiet','scheiden (rode modder eruit)','aluminiumoxide','smelten','elektrolyse','aluminium'];
 
 /* ---------- random ---------- */
 let RNG=Math.random;
@@ -184,7 +184,7 @@ function l5(){
       stappen:[keuze('Kies het nadeel.','Er is veel elektrische energie voor nodig.',['Er is veel elektrische energie voor nodig.','Er is weinig water op aarde.','Er ontstaat koolstofdioxide.','Het proces is heel ingewikkeld.'],{kern:true,hint:'Het voordeel is dat water in overvloed aanwezig is.'})]};}
   const i=1+Math.floor(RNG()*(ALU_STAPPEN.length-2));
   return {tag:'aluminium',ask:`Aluminium maken: ${ALU_STAPPEN.map((s,k)=>k===i?'…':s).join(' → ')}`,big:'Welke stap ontbreekt?',beeld:{modus:'toepassing',wat:'aluminium',stap:i},
-    stappen:[keuze('Kies de ontbrekende stap.',ALU_STAPPEN[i],ALU_STAPPEN.filter((_,k)=>k>0&&k<ALU_STAPPEN.length-1),{kern:true,hint:'Eerst de roest uit het bauxiet, dan smelten, dan ontleden met stroom.',na:{stap:ALU_STAPPEN.length-1}}),
+    stappen:[keuze('Kies de ontbrekende stap.',ALU_STAPPEN[i],ALU_STAPPEN.filter((_,k)=>k>0&&k<ALU_STAPPEN.length-1),{kern:true,hint:'Eerst de rode modder uit het bauxiet, dan smelten, dan ontleden met stroom.',na:{stap:ALU_STAPPEN.length-1}}),
       keuze('Welke vergelijking hoort bij de elektrolyse?','2 Al₂O₃(l) → 4 Al(l) + 3 O₂(g)',['2 Al₂O₃(l) → 4 Al(l) + 3 O₂(g)','Al₂O₃(l) → 2 Al(l) + O₃(g)','2 Al₂O₃(l) → 2 Al(l) + 3 O₂(g)'],{hint:'Links 4 Al en 6 O.'})]};
 }
 
@@ -239,6 +239,9 @@ function reactieBij(q){const b=q.beeld||{},a=q.ask||'';
   if(q.tag==='verbrandingsproducten'){const br=BRANDSTOFFEN.find(x=>x.f===b.f);return br?'brand-'+br.id:null;}
   return null;}
 const GEN={1:l1,2:l2,3:l3,4:l4,5:l5,6:l6,7:l7};
-export function maakVraag(level){const id=level===8?kies([1,2,3,4,5,6,7]):level;const q=GEN[id]();q.level=id;const r=reactieBij(q);if(r&&reactie(r))q.reactie=r;return q;}
+function maakEen(level){const id=level===8?kies([1,2,3,4,5,6,7]):level;const q=GEN[id]();q.level=id;const r=reactieBij(q);if(r&&reactie(r))q.reactie=r;return q;}
+/* Geen directe herhaling: dezelfde vraag komt niet twee keer achter elkaar (zoals R.vorige in evenwicht/app.js). */
+export const vraagSleutel=q=>JSON.stringify([q.level,q.tag,q.ask,q.big]);
+export function maakVraag(level,vorige){let q,n=0;do{q=maakEen(level);n++;}while(n<20&&vorige&&vraagSleutel(q)===vorige);return q;}
 export function stappenBijHulp(q,hulp){return hulp==='none'?q.stappen.filter(s=>s.kern):q.stappen;}
 export {ENERGIE_ID};

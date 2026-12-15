@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Van atoom tot heelal | Oefenlab</title>
+<link rel="canonical" href="https://jtreinders.nl/natuurkunde/schaallab/index.html">
+<meta name="description" content="Zoom van de plancklengte tot het waarneembare heelal en vergelijk afmetingen met bron en onzekerheid.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="stylesheet" href="schaallab.css">
+</head>
+<body data-vak="natuurkunde">
+<div class="wrap">
+  <header class="top">
+    <h1 class="logo"><b>Van atoom tot heelal</b> <small>Zoom van plancklengte tot heelal</small></h1>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" id="tab-oefenen" role="tab" aria-selected="false" aria-controls="oefenen" tabindex="-1">Oefenen</button>
+      <button type="button" id="tab-vrij" role="tab" aria-selected="true" aria-controls="vrij">Vrij proberen</button>
+      <button type="button" id="tab-uitleg" role="tab" aria-selected="false" aria-controls="uitleg" tabindex="-1">Uitleg</button>
+    </nav>
+  </header>
+  <p id="simulatie-startmelding" role="status">De simulatie wordt geladen. Laad de pagina opnieuw als dit bericht blijft staan.</p>
+  <main class="layout">
+    <div class="left">
+      <section id="vrij" class="card" role="tabpanel" aria-labelledby="tab-vrij">
+        <div class="kop"><h2>Vind een object</h2>
+          <details class="info"><summary aria-label="Hulp bij zoomen en zoeken">?</summary>
+          <div>Zoom met het wiel, twee vingers, de schuif of de knoppen. Veeg horizontaal door de schaal. Zoek of filter om naar een object te springen. Kies een object om meteen de foto of het model naast de maat te bekijken. Via Beeldsoort kun je alleen echte foto’s, waarnemingen of juist modellen tonen.</div></details>
+        </div>
+        <button type="button" class="btn sec" id="bekijk-beelden" hidden>Bekijk foto’s en modellen</button>
+        <label for="zoek">Zoek op naam of maat</label>
+        <input id="zoek" type="search" placeholder="Bijv. rode bloedcel, Mars of diameter">
+        <label for="selectie">Toon</label>
+        <select id="selectie"><option value="bekend">Bekende dingen</option><option value="alle">Alle maten (336)</option></select>
+        <div class="filters">
+          <label>Categorie<select id="categorie"><option value="">Alle categorieën</option></select></label>
+          <label>Soort maat<select id="meetstatus"><option value="">Alle maten</option></select></label>
+          <label>Beeldsoort<select id="beeldsoort"><option value="">Alle beelden</option><option value="waarneming">Foto’s en waarnemingen</option><option value="model">Modellen en illustraties</option></select></label>
+        </div>
+        <label class="vink"><input type="checkbox" id="alleen-favorieten"> Alleen favorieten</label>
+        <label class="vink"><input type="checkbox" id="alleen-beelden"> Alleen objecten met beeld</label>
+        <label for="chooser">Spring naar een resultaat</label>
+        <select id="chooser"><option value="">Kies een object…</option></select>
+        <p id="gevonden" class="small" role="status"></p>
+        <section id="detail" hidden aria-labelledby="name">
+          <header class="kop"><h3 id="name"></h3><button class="btn sec" id="close" type="button" aria-label="Sluit objectinformatie">×</button></header>
+          <div class="detailkern">
+            <div id="objectfoto"></div>
+            <div class="detailmaat">
+              <p id="measure"></p>
+              <p id="description"></p>
+              <p><a id="source" target="_blank" rel="noopener"></a></p>
+              <p id="credit" class="small"></p>
+            </div>
+          </div>
+          <div id="aanvullende-fotos"></div>
+          <div class="knoppen">
+            <button type="button" class="btn sec" id="favoriet" aria-pressed="false">Favoriet</button>
+            <button type="button" class="btn sec" id="vergelijk">Voeg toe aan vergelijking</button>
+            <button type="button" class="btn sec" id="opnieuw-in-beeld">Breng in beeld</button>
+          </div>
+        </section>
+        <section id="vergelijking" class="vergelijking" aria-labelledby="vergelijk-kop" hidden>
+          <div class="kop"><h3 id="vergelijk-kop">Vergelijk twee maten</h3><button type="button" class="btn sec" id="wis-vergelijking">Wis</button></div>
+          <div id="vergelijk-inhoud" aria-live="polite"></div>
+        </section>
+      </section>
+      <section id="oefenen" class="card" role="tabpanel" aria-labelledby="tab-oefenen" hidden>
+        <h2>Oefen met schaal</h2>
+        <label for="soort-opgave">Niveau en onderwerp</label>
+        <select id="soort-opgave"><option value="schat">1 · Vmbo / havo · kies de macht van tien</option><option value="schrijf">2 · Vmbo / havo · typ de exponent</option><option value="aflezen">3 · Lees het beeld af met de schaalbalk</option><option value="verschil">4 · Havo / vwo · hoeveel tienmachten verschil?</option><option value="reken">5 · Havo / vwo · reken de verhouding uit</option></select>
+        <form id="opgave">
+          <div class="prompt"><p id="opgave-teller"></p><p id="vraag" tabindex="-1"></p></div>
+          <div id="antwoorden"></div>
+          <div class="knoppen"><button type="submit" class="btn" id="controleer">Controleer</button><button type="button" class="btn sec" id="hint">Hint</button><button type="button" class="btn sec" id="nieuwe-ronde">Opnieuw</button><button type="button" class="btn sec" id="volgende">Volgende</button></div>
+          <div class="fb" id="feedback" aria-live="polite"></div>
+        </form>
+      </section>
+      <section id="uitleg" class="card" role="tabpanel" aria-labelledby="tab-uitleg" hidden>
+        <h2>Volg een schaalroute</h2>
+        <label for="route">Kies een route</label>
+        <select id="route">
+          <option value="machten">Vmbo / havo · machten van tien</option>
+          <option value="levend">Vmbo / havo · van voetbal naar cel</option>
+          <option value="meten">Havo / vwo · maten zonder scherpe rand</option>
+          <option value="kosmos">Havo / vwo · van Aarde tot heelal</option>
+        </select>
+        <div class="walk">
+          <p id="route-stap" class="small"></p>
+          <div class="wstep"><h3 id="route-naam"></h3><p id="route-tekst" aria-live="polite"></p></div>
+          <div class="knoppen"><button class="btn sec" type="button" id="route-terug">← Vorige</button><button class="btn" type="button" id="route-verder">Volgende →</button><button class="btn sec" type="button" id="route-speel">Speel alles af</button></div>
+        </div>
+        <p><a href="../schaal-universum/#kosmische-proeven">Onderzoek afstanden, beweging en tijd in het heelal</a></p>
+      </section>
+      <details class="card docent uitklap">
+        <summary>Voor de docent</summary>
+        <p>Op het beeld komt de lengte van elk object overeen met de schaalbalk, gemeten langs de aangegeven as. De plaatsen van de labels zijn gekozen voor leesbaarheid. Bij foto’s en illustraties van onregelmatige of afgeplatte objecten blijft de getoonde maat een referentiemaat.</p>
+        <p>Vrij proberen begint met <em>Bekende dingen</em>: 46 alledaagse en bekende objecten, van DNA en een rode bloedcel tot de Melkweg. Kies <em>Alle maten</em> voor de hele catalogus; een zoekterm of filter zoekt altijd in alle maten.</p>
+        <p>Atoomkernen en atomen staan in de bron als straal (ladingsstraal of covalente straal). Op de liniaal staat tweemaal die straal, zodat alles een middellijn is en je eerlijk kunt vergelijken. Bij het object staat de bronwaarde van de straal.</p>
+        <p>Oefenen heeft vijf niveaus met elk zes vragen, getrokken uit de bekende objecten: de macht van tien kiezen, de exponent typen, het beeld aflezen met de schaalbalk (het object staat dan in beeld), het verschil in tienmachten en de verhouding uitrekenen. Een maat komt niet twee keer achter elkaar terug. Elk fout antwoord krijgt gerichte feedback.</p>
+        <p>De catalogus bevat metingen (ook uit waarnemingen afgeleid), schattingen, nominale maten en theoretische lengteschalen. Bij elk item staan de meetdefinitie, bron en waar beschikbaar de onzekerheid. Voor objecten zonder schaalbeeld gebruiken we een maatstreep. De foto’s, illustraties en modellen naast de maat zijn niet op schaal. Alleen het zoombeeld vergelijkt maten op schaal. Ook bij beperkte resolutie gebruiken we de oorspronkelijke maat, niet de afmeting van de foto. De beeldcredits en licenties staan bij de gekozen items.</p>
+        <p>Onderzoeksvraag: kies twee maten met een verschillend meetbegrip en voorspel hun verhouding. Verklaar vervolgens welke conclusie je wel kunt trekken uit deze vergelijking.</p>
+        <p><a id="planetoiden-atlas" href="assets/extra/eso-42-planetoiden.jpg" target="_blank" rel="noopener">Bekijk de ESO-atlas met 42 planetoïden (grote afbeelding)</a>. De vormen komen uit waarnemingen met de VLT.</p>
+        <p id="planetoiden-bron" class="small"></p>
+        <p><a href="https://www.bipm.org/en/publications/si-brochure">BIPM · SI-eenheden en voorvoegsels</a></p>
+      </details>
+    </div>
+    <aside id="viewer" class="viewer-card">
+      <div id="stage" role="group" aria-label="Zoombeeld met schaalgetrouwe maten" aria-describedby="status" tabindex="0">
+        <div id="scene" aria-hidden="true"></div>
+      </div>
+      <div class="caption schaalbediening" id="schaalbediening">
+        <div class="schaaltekst"><span class="schaalbalk" aria-hidden="true"></span><strong id="scale"></strong><button class="btn sec" id="fullscreen" type="button" aria-pressed="false">Volledig scherm</button></div>
+        <div class="zoomrij">
+          <button type="button" class="btn sec" id="plus" aria-label="Inzoomen">+</button>
+          <input id="zoom" type="range" min="-35.3" max="27" step=".01" value="-.8" aria-label="Logaritmische schaal">
+          <button type="button" class="btn sec" id="minus" aria-label="Uitzoomen">−</button>
+        </div>
+        <div class="schaal-einden" aria-hidden="true"><span>10⁻³⁵ m</span><span>10²⁷ m</span></div>
+        <p id="status" class="small">Catalogus laden…</p>
+      </div>
+    </aside>
+  </main>
+  <dialog id="beeldvergroting" aria-labelledby="beeldvergroting-kop">
+    <form method="dialog" class="kop"><h2 id="beeldvergroting-kop">Beeldvergroting</h2><button class="btn sec" aria-label="Sluit groot beeld">×</button></form>
+    <div id="beeldvergroting-inhoud"></div>
+  </dialog>
+</div>
+
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>Zoom op één liniaal met machten van tien van de plancklengte via atoomkernen, atomen, cellen, mensen en planeten tot het waarneembare heelal. Met meer dan driehonderd maten met bron, wetenschappelijke notatie en schaalroutes.</p>
+<p>Natuurkunde · Heelal · beide</p>
+<p>Verwante onderdelen:</p>
+<ul><li><a href="../../natuurkunde/schaal-universum/index.html">Schaal van het universum</a></li><li><a href="../../natuurkunde/heelallab/index.html">Zon, maan en sterren</a></li></ul>
+</details>
+<!-- /over-dit-onderdeel -->
+<script src="../../simulatie-start.js" data-module="schaallab.js" defer></script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>

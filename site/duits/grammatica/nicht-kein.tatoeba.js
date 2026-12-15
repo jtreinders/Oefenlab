@@ -26,8 +26,7 @@ export default {
     ["Er ist ___ Arzt.|kein|kein|nicht,kein", "Hij is geen dokter.", 357763, "MUIRIEL", 663459],
     ["Er versteht gar ___ Englisch.|kein|kein|nicht,kein", "Hij verstaat helemaal geen Engels.", 2340905, "Pfirsichbaeumchen", 12357100],
     ["Ich kenne ihren Namen ___.|nicht|nicht|nicht,kein", "Ik ken haar naam niet.", 899823, "Esperantostern", 723083],
-    ["Es ist noch ___ dunkel.|nicht|nicht|nicht,kein", "Het is nog niet donker.", 12388402, "Rovo", 11548945],
-    ["Ich kann dich ___ sehen.|nicht|nicht|nicht,kein", "Ik kan u niet zien.", 1785559, "Pfirsichbaeumchen", 13759248]
+    ["Es ist noch ___ dunkel.|nicht|nicht|nicht,kein", "Het is nog niet donker.", 12388402, "Rovo", 11548945]
   ],
   vul: [
     ["Er muss es ___ wissen.|nicht|nicht", "Hij hoeft het niet te weten.", 1684205, "Pfirsichbaeumchen", 8665916],

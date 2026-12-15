@@ -197,11 +197,11 @@ function vraagDraai(r) {
   const tau = dcKoppel(a, 1, {pol, mag, commutator: true});
   const draai = tau < 0 ? 'met de klok mee' : 'tegen de klok in';
   return {level: 2, soort: 'motor', motor: {a, pol, mag}, onderwerp: 'draairichting',
-    ask: `In het beeld zie je de spoel van voren. Het veld gaat van N naar S. ⊙ betekent: de stroom komt naar je toe. ⊗: de stroom gaat van je af.`,
+    ask: `In het beeld zie je de spoel van voren. Het veld gaat van N naar Z. ⊙ betekent: de stroom komt naar je toe. ⊗: de stroom gaat van je af.`,
     big: 'Welke kant draait de spoel op?',
     stappen: [
       {label: 'Kracht op de rechter zijde van de spoel', tussen: true, keuze: [RICHTING_TEKST.omhoog, RICHTING_TEKST.omlaag], antwoord: RICHTING_TEKST[Fr],
-        hint: 'B wijst van N naar S. Gebruik de rechterhandregel voor de draad rechts.', uitleg: `B ${Bdir === 'rechts' ? 'naar rechts' : 'naar links'}, stroom ${rechtsS > 0 ? 'naar je toe (⊙)' : 'van je af (⊗)'}: de kracht wijst ${Fr}.`},
+        hint: 'B wijst van N naar Z. Gebruik de rechterhandregel voor de draad rechts.', uitleg: `B ${Bdir === 'rechts' ? 'naar rechts' : 'naar links'}, stroom ${rechtsS > 0 ? 'naar je toe (⊙)' : 'van je af (⊗)'}: de kracht wijst ${Fr}.`},
       {label: 'Draairichting van de spoel', keuze: ['met de klok mee', 'tegen de klok in'], antwoord: draai,
         hint: 'De linker zijde krijgt een kracht de andere kant op. Samen draaien ze de spoel.', uitleg: `Rechts ${Fr}, links ${TEGEN[Fr]}: de spoel draait ${draai}.`},
     ]};

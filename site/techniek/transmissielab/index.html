@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Overbrengingen</title>
+<title>Overbrengingen – tandwielen en versnellingsbak | Oefenlab</title>
 <link rel="canonical" href="https://jtreinders.nl/techniek/transmissielab/index.html">
 <meta name="description" content="Laat tandwielen, een versnellingsbak en een differentieel draaien. Reken met de overbrengingsverhouding, het toerental, het koppel en de snelheid van een auto.">
 <link rel="stylesheet" href="../../gedeeld/oefenlab.css">
@@ -30,7 +30,11 @@
 .card h3{margin-top:6px}
 .formule{font-weight:700;font-variant-numeric:tabular-nums}
 @media (max-width:880px){
-  body.vraag-actief.beeld-nodig .stage{height:270px}
+  /* Tijdens een vraag: beeld 150 px (LABSTIJL, zoals #1565); alleen de pauzeknop blijft, klein in de hoek. */
+  body.vraag-actief .viewer-card .vbar{position:absolute;top:4px;right:4px;padding:0;border:0;z-index:1}
+  body.vraag-actief .viewer-card .vbar>:not(#speel){display:none}
+  body.vraag-actief .viewer-card .vbar #speel{background:var(--card)}
+  body.vraag-actief #left :is(input,.choice,button){scroll-margin-top:170px}
   body.vrij-actief .viewer-card{position:sticky;top:0;z-index:6;box-shadow:0 4px 10px rgba(0,0,0,.08)}
   body.vrij-actief .stage{height:230px;min-height:0}
   body.vrij-actief .caption,body.vrij-actief .legend{display:none}
@@ -39,7 +43,7 @@
 </style>
 <script src="../../gedeeld/onderwijsvisie.js" defer></script>
 </head>
-<body data-vak="natuurkunde">
+<body data-vak="techniek">
 <div class="wrap">
   <header class="top">
     <div style="min-width:0"><h1 class="logo">Overbrengingen <small>tandwielen, versnellingsbak en differentieel</small></h1><oefenlab-visie></oefenlab-visie></div>
@@ -82,11 +86,11 @@
 <details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
 <summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
 <p>Laat tandwielen, een versnellingsbak en een differentieel draaien. Reken met de overbrengingsverhouding, het toerental, het koppel en de snelheid van een auto.</p>
-<p>Techniek · Motoren en aandrijving · geen</p>
+<p>Techniek · Motoren en aandrijving · beide</p>
 <p>Wat je hier leert:</p>
 <ul><li>Je kunt de onderdelen van een versnellingsbak en een differentieel herkennen en zeggen wat ze doen.</li><li>Je kunt bepalen welke kant het laatste tandwiel van een rij op draait.</li><li>Je kunt de overbrengingsverhouding berekenen met i = z₂ : z₁ = n₁ : n₂.</li><li>Je kunt het toerental van de uitgaande as berekenen.</li><li>Je kunt uitleggen en berekenen dat langzamer draaien meer koppel geeft, bij gelijk vermogen.</li><li>Je kunt bij een rijsituatie de passende versnelling kiezen en de snelheid van een auto berekenen.</li><li>Je kunt uitleggen waarom een auto een differentieel nodig heeft.</li></ul>
 <p>Verwante onderdelen:</p>
-<ul><li><a href="../../techniek/motorenlab/index.html">Verbrandingsmotoren</a></li><li><a href="../../techniek/elektromotorlab/index.html">Elektromotoren</a></li><li><a href="../../techniek/stoomlab/index.html">Stoom en warmte</a></li><li><a href="../../techniek/hydraulieklab/index.html">Hydrauliek</a></li></ul>
+<ul><li><a href="../../techniek/motorenlab/index.html">Verbrandingsmotoren</a></li><li><a href="../../techniek/elektromotorlab/index.html">Elektromotoren</a></li><li><a href="../../techniek/stoomlab/index.html">Stoom en warmte</a></li><li><a href="../../techniek/hydraulieklab/index.html">Hydrauliek</a></li><li><a href="../../techniek/mechanismenlab/index.html">Lagers, koppelingen en mechanismen</a></li></ul>
 </details>
 <!-- /over-dit-onderdeel -->
 <script type="module">
@@ -368,7 +372,16 @@ function nieuweVraag(){
   if(!Q.zicht.some(Boolean))Q.zicht[Q.zicht.length-1]=true;
   Q.stap=Q.zicht.indexOf(true);
   beeldVoorVraag();render();
-  $('#left .choice, #left input')?.focus();
+  $('#left .choice, #left input')?.focus({preventScroll:true});
+  vraagInBeeld();
+}
+/* Telefoon: het plakkende beeld (150 px) mag de vraag en de gegevens niet bedekken. Schuif de vraag net onder het beeld. */
+function vraagInBeeld(){
+  if(!matchMedia('(max-width:880px)').matches)return;
+  const l=document.getElementById('left'),v=document.querySelector('.viewer-card');
+  if(!l||!v)return;
+  const d=l.getBoundingClientRect().top-v.getBoundingClientRect().height-8;
+  if(d<0)window.scrollBy(0,d);
 }
 function supportDots(){const i=SUPPORT.indexOf(R.support);return `<span class="sup" title="Hoeveel hulp je krijgt">${[0,1,2].map(k=>`<i class="${k<=2-i?'on':''}"></i>`).join('')} ${SUP_LABEL[R.support]}</span>`;}
 function hint(t){

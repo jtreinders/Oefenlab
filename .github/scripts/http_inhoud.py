@@ -8,10 +8,17 @@ from urllib.parse import urlsplit
 import xml.etree.ElementTree as ET
 
 MAX_BYTES = 2 * 1024 * 1024
+# De sitehashes groeien mee met de site; sluit aan bij de SFTP-manifestlimiet.
+MAX_MANIFEST_BYTES = 5 * 1024 * 1024
 TYPES = {'/': {'text/html'}, '/robots.txt': {'text/plain'},
          '/sitemap.xml': {'text/xml', 'application/xml'},
          '/versie.json': {'application/json'}}
 NS = '{http://www.sitemaps.org/schemas/sitemap/0.9}'
+
+
+def max_bytes(pad):
+    """Alleen versie.json krijgt een ruimere, nog steeds begrensde body."""
+    return MAX_MANIFEST_BYTES if urlsplit(pad).path == '/versie.json' else MAX_BYTES
 
 
 def valideer(pad, content_type, data, method='GET', local=None, commit=None):
@@ -24,7 +31,7 @@ def valideer(pad, content_type, data, method='GET', local=None, commit=None):
             raise ValueError(f'Content-Type {mime!r}; verwacht {sorted(expected_types)}')
         if method == 'HEAD':
             return {'ok': None, 'reden': 'HEAD: type passend; inhoud niet getest'}
-        if not data or len(data) > MAX_BYTES:
+        if not data or len(data) > max_bytes(pad):
             raise ValueError('Lege of te grote body')
         text = data.decode('utf-8-sig') if expected_types else ''
         if expected_types and re.search(r'<\s*(?:!doctype\s+html|html|script|body)\b', text, re.I) and mime != 'text/html':

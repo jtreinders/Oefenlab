@@ -118,7 +118,7 @@ function replay({ generate, recover }, sessions) {
   return digest.digest('hex');
 }
 
-export async function verifyBaseline(fixture, checkCurrent = false) {
+export async function verifyBaseline(fixture, compareVersion = false) {
   const runtime = await modules(worktree);
   const historical = fixture.version !== runtime.generatorVersion;
   const definitions = !historical ? runtime.skills : fixture.version==='2.20.0'
@@ -130,9 +130,10 @@ export async function verifyBaseline(fixture, checkCurrent = false) {
     assert.deepEqual(policies[skillId], fixture.coveragePolicies[skillId]);
   }
   assert.deepEqual(questionDigest(runtime, fixture.cohort, fixture.version), fixture.questions);
-  if (checkCurrent) {
-    const overrides = previousVersions[runtime.generatorVersion];
-    assert.deepEqual(questionDigest(runtime, fixture.cohort, runtime.generatorVersion, fixture.version, overrides), fixture.questions);
+  if (compareVersion) {
+    const version = compareVersion === true ? runtime.generatorVersion : compareVersion;
+    const overrides = previousVersions[version];
+    assert.deepEqual(questionDigest(runtime, fixture.cohort, version, fixture.version, overrides), fixture.questions);
   }
   assert.equal(replay(runtime, fixture.sessions), fixture.replaySha256);
 }

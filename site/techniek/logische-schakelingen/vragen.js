@@ -471,6 +471,13 @@ export const LEERPAD = {1: N1, 2: N2, 3: N3};
    Nakijken
    ===================================================================== */
 /** Geeft {ok, melding?, opnieuw?}. opnieuw = vormfout (geen echte fout, telt niet mee). */
+/* Het goede antwoord als invoer voor een invoerstap (getal, formule, tabel, kmap).
+   Het lab toont dit na 3 foute pogingen; de test controleert dat controleer() het goed rekent. */
+export function goedeInvoer(s) {
+  if (s.soort === 'getal') return s.grondtal === 2 ? K.bin(s.antwoord, s.bits || 1) : s.grondtal === 16 ? K.hex(s.antwoord) : String(s.antwoord);
+  if (s.soort === 'formule') return K.somTekst(K.vereenvoudig(s.vars.length, s.enen, s.dc || []), s.vars);
+  return [...s.antwoord];
+}
 export function controleer(stap, invoer) {
   switch (stap.soort) {
     case 'keuze': return {ok: invoer === stap.goed};
@@ -495,7 +502,12 @@ export function controleer(stap, invoer) {
       return {ok: true};
     }
     case 'tabel': case 'kmap': {
-      const a = invoer || [], fout = stap.antwoord.filter((w, i) => (a[i] ? 1 : 0) !== w).length;
+      const a = invoer || [];
+      if (stap.soort === 'tabel') {
+        const leeg = stap.antwoord.filter((_, i) => a[i] !== 0 && a[i] !== 1).length;
+        if (leeg) return {ok: false, opnieuw: true, melding: `Vul eerst alle rijen in. Nog ${leeg} ${leeg === 1 ? 'vakje is' : 'vakjes zijn'} leeg.`};
+      }
+      const fout = stap.antwoord.filter((w, i) => (a[i] ? 1 : 0) !== w).length;
       return fout ? {ok: false, melding: `${fout} ${fout === 1 ? 'vakje klopt' : 'vakjes kloppen'} nog niet.`} : {ok: true};
     }
   }

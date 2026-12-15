@@ -112,7 +112,7 @@ function gradenboog({ links, stap, waarde }, velden) {
   return beeld;
 }
 
-function hoekrelatie({ relatie, bekend }) {
+function hoekrelatie({ relatie, bekend, hoeklabels }) {
   if (relatie === 'driehoek') {
     const [a, b] = bekend;
     const c = 180 - a - b;
@@ -121,10 +121,11 @@ function hoekrelatie({ relatie, bekend }) {
     const { svg: figuur } = tekenFiguur({
       punten, hoeken: punten.map((top, i) => ({
         punten: [punten[(i + 2) % 3], top, punten[(i + 1) % 3]],
-        naam: [a + '°', b + '°', '?'][i],
+        naam: (hoeklabels ?? [a + '°', b + '°', '?'])[i],
       })),
     });
-    figuur.setAttribute('aria-label', `Driehoek met hoeken van ${a} en ${b} graden en één onbekende hoek.`);
+    figuur.setAttribute('aria-label', hoeklabels ? `Driehoek met de hoeklabels ${hoeklabels.join(', ')}.`
+      : `Driehoek met hoeken van ${a} en ${b} graden en één onbekende hoek.`);
     const groep = document.createElement('div');
     groep.className = 'geometry-figures';
     groep.append(figuur);
@@ -132,7 +133,7 @@ function hoekrelatie({ relatie, bekend }) {
   }
   const vol = relatie === 'rond-punt';
   const beeld = svg(vol ? '0 0 320 212' : '0 0 320 129',
-    `Hoeken ${vol ? 'rond een punt' : 'langs een rechte lijn'}. Gegeven: ${bekend.join(', ')} graden. Eén hoek ontbreekt.`);
+    `Hoeken ${vol ? 'rond een punt' : 'langs een rechte lijn'}. ${hoeklabels ? 'Hoeklabels: ' + hoeklabels.join(', ') : 'Gegeven: ' + bekend.join(', ') + ' graden. Eén hoek ontbreekt.'}`);
   const x = 160;
   const y = 106;
   const totaal = vol ? 360 : 180;
@@ -146,7 +147,7 @@ function hoekrelatie({ relatie, bekend }) {
       d: `M ${p(r, vanaf).join(' ')} A ${r} ${r} 0 ${tot - vanaf > 180 ? 1 : 0} 0 ${p(r, tot).join(' ')}`,
       stroke: inkt, fill: 'none',
     }));
-    beeld.append(label(i < bekend.length ? bekend[i] + '°' : '?', p(49, (vanaf + tot) / 2)));
+    beeld.append(label(hoeklabels?.[i] ?? (i < bekend.length ? bekend[i] + '°' : '?'), p(49, (vanaf + tot) / 2)));
   });
   return beeld;
 }

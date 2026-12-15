@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Presentaties</title>
+<title>Presentaties – leerdoelen voor het digibord | Oefenlab</title>
 <link rel="icon" href="data:,">
 <meta name="description" content="Presentaties per onderwerp voor het digibord: alle leerdoelen dia voor dia, met de labs live erin.">
 <link rel="stylesheet" href="../gedeeld/oefenlab.css">
@@ -93,6 +93,16 @@ kbd{font:700 .85em var(--ol-mono);border:1px solid var(--ol-line);border-bottom-
   .deck-bar .ol-btn,.deck-bar .ol-btn-ghost{padding:8px 12px}
   .alleen-groot{display:none}
 }
+
+.klasopties{list-style:none;padding:0;display:grid;gap:.45rem}
+.klasopties li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.35rem;border:1px solid var(--ol-line);padding:.45rem .7rem;border-radius:8px}
+.klasstem{font-size:.85em}
+.klasstem button{min-width:44px}
+.klasgoed{background:var(--ol-goodwash,#e6f3eb)}
+.docentbediening{padding:.75rem 1rem;background:var(--ol-bg);border-top:1px solid var(--ol-line)}
+.docentbediening p{margin:0 0 .45rem}
+.deck.breedbeeld{position:fixed;inset:0;z-index:2000;min-height:100dvh;border-radius:0}
+.exportkeuze label{display:flex;align-items:center;min-height:44px;gap:.5rem}
 </style>
   <link rel="canonical" href="https://jtreinders.nl/presentatielab/index.html">
 <script src="../gedeeld/onderwijsvisie.js" defer></script>
@@ -140,6 +150,7 @@ window.PRESENTATIELAB = { reeksen: [], add: function (r) { this.reeksen.push(r);
 <script src="dias/procenten.dias.js"></script>
 <script src="dias/kans.dias.js"></script>
 <script src="dias/kwadratische-vergelijkingen.dias.js"></script>
+<script src="dias/leerstrategieen.dias.js"></script>
 <script>
 (function () {
 'use strict';
@@ -217,13 +228,19 @@ function keuze(id) {
           return `<label class="ol-check"><input type="checkbox" data-ld="${l.id}" ${k.lds.includes(l.id) ? 'checked' : ''}><span>${i + 1}. ${esc(l.t)}${leeg ? ' <i class="ol-muted">(geen dia\'s op dit niveau)</i>' : ''}</span></label>`; }).join('')}</fieldset>
       <div class="ol-row"><button class="ol-btn" type="button" id="start" ${n > 2 ? '' : 'disabled'}>Start de presentatie</button>
         ${verder ? `<button class="ol-btn-ghost" type="button" id="verder">Verder bij dia ${plek.n}</button>` : ''}
-        <span class="ol-muted">${n > 2 ? n + " dia's" : 'Kies minstens één leerdoel.'}</span></div></section>`;
+        <span class="ol-muted">${n > 2 ? n + " dia's" : 'Kies minstens één leerdoel.'}</span></div>
+        <details class="exportkeuze"><summary>Presentatie exporteren</summary>
+          <p>Download de gekozen dia’s als HTML. Open het bestand in je browser om te presenteren of af te drukken naar PDF. Live labs verschijnen als links.</p>
+          <label><input id="export-antwoorden" type="checkbox"> Antwoorden opnemen</label>
+          <button class="ol-btn-ghost" id="export" type="button" ${n > 2 ? '' : 'disabled'}>Download dia’s als HTML</button>
+        </details></section>`;
     $('#terug').onclick = home;
     $$('#kniv button').forEach(b => b.onclick = () => { k.niv = b.dataset.v; bewaar('keuze_' + id, k); teken(); $('#kniv [aria-pressed="true"]').focus(); });
     $$('[data-ld]').forEach(c => c.onchange = () => { k.lds = $$('[data-ld]').filter(x => x.checked).map(x => x.dataset.ld); bewaar('keuze_' + id, k); teken(); $(`[data-ld="${c.dataset.ld}"]`).focus(); });
     $('#ldall').onclick = () => { k.lds = r.leerdoelen.map(l => l.id); bewaar('keuze_' + id, k); teken(); $('#ldall').focus(); };
     $('#ldnone').onclick = () => { k.lds = []; bewaar('keuze_' + id, k); teken(); $('#ldnone').focus(); };
     $('#start').onclick = () => start(r, k, 0);
+    $('#export').onclick = () => exporteer(r, k, $('#export-antwoorden').checked);
     if (verder) $('#verder').onclick = () => start(r, k, plek.n - 1);
   };
   teken();
@@ -245,14 +262,9 @@ function bouwDias(r, k) {
   return dias;
 }
 function aantalStappen(d) {
-  let n = 0;
-  if (d.stap) {
-    if (d.punten) n += d.punten.length - 1;
-    if (d.som) n += d.som.length - 1;
-    if (d.tabel && !d.tabel.liggend) n += d.tabel.rijen.length - 1;
-  }
-  if (d.vraag) n += 1;
-  return Math.max(0, n);
+  const regels = d.stap ? (d.punten?.length || 0) + (d.som?.length || 0) +
+    (!d.tabel?.liggend ? d.tabel?.rijen.length || 0 : 0) : 0;
+  return d.vraag || d.klasvraag ? Math.max(regels, 1) : Math.max(0, regels - 1);
 }
 
 /* ---------- onderdelen van een dia ---------- */
@@ -338,6 +350,13 @@ function maakDia(r, d) {
       <div data-s="${n}" class="antwoord"><div class="ol-feedback is-goed"><span class="ol-fb-icon" aria-hidden="true">✓</span><p><b>Antwoord:</b> ${d.vraag[1]}</p></div></div>
       <button class="ol-btn-ghost" type="button" id="antw">Toon het antwoord</button></div>`);
   }
+  if (d.klasvraag) {
+    const { vraag, opties, juist, uitleg } = d.klasvraag;
+    tekst.push(`<div class="vraagbox"><p class="vraag-q">${esc(vraag)}</p>
+      <ol class="klasopties">${opties.map((optie, i) => `<li data-klasoptie="${i}"><span>${String.fromCharCode(65 + i)}. ${esc(optie)}</span></li>`).join('')}</ol>
+      <div data-s="${Math.max(s, 1)}" class="antwoord"><div class="ol-feedback is-goed"><span class="ol-fb-icon" aria-hidden="true">✓</span><p><b>Antwoord:</b> ${esc(opties[juist])}. ${esc(uitleg)}</p></div></div>
+      <button class="ol-btn-ghost" type="button" id="antw">Toon het antwoord</button></div>`);
+  }
   const beeld = d.grafiek ? grafiek(d.grafiek) : d.figuur ? figuur(d.figuur) : d.live ? liveBlok(d.live) : '';
   const twee = beeld && !((d.live && d.live.breed) || (d.figuur && d.figuur.breed));
   return `<p class="dia-ld">${esc(L ? L.t : '')}</p><h2>${d.titel}</h2>
@@ -349,7 +368,7 @@ function maakDia(r, d) {
 function start(r, k, n) {
   const dias = bouwDias(r, k);
   const niv = r.niveaus ? r.niveaus.find(x => x[0] === k.niv) : null;
-  P = { r: r, k: k, dias: dias, i: Math.min(Math.max(0, n), dias.length - 1), s: 0, nivNaam: niv ? niv[1] : '' };
+  P = { r: r, k: k, dias: dias, i: Math.min(Math.max(0, n), dias.length - 1), s: 0, nivNaam: niv ? niv[1] : '', stemmen: new Map(), docent: false };
   zetVak(r.vak);
   app.innerHTML = `<section class="deck" id="deck" aria-label="Presentatie ${esc(r.titel)}">
     <div class="deck-top"><span class="waar"><b>${esc(r.titel)}</b> <span id="waar"></span></span><span>${esc(P.nivNaam)}</span></div>
@@ -357,14 +376,17 @@ function start(r, k, n) {
     <div class="dia-wrap" id="diawrap"><article class="dia" id="dia" tabindex="-1"></article></div>
     <div class="deck-bar"><div class="ol-row"><button class="ol-btn-ghost" type="button" id="vorige">← Vorige</button><button class="ol-btn" type="button" id="volgende">Volgende →</button><span class="teller" id="teller"></span></div>
       <div class="ol-row"><button class="ol-btn-ghost" type="button" id="ov" aria-expanded="false">Overzicht</button>
-      ${document.fullscreenEnabled ? '<button class="ol-btn-ghost alleen-groot" type="button" id="vol">Volledig scherm</button>' : ''}
+      <button class="ol-btn-ghost" type="button" id="docent" aria-expanded="false">Docentbediening</button>
+      <button class="ol-btn-ghost" type="button" id="vol">Volledig scherm</button>
       <button class="linkbtn" type="button" id="stop">Stoppen</button></div></div>
+    <div id="docentpaneel" class="docentbediening" hidden></div>
     <div class="overzicht" id="overzicht" hidden></div></section>`;
   $('#vorige').onclick = vorige;
   $('#volgende').onclick = volgende;
   $('#stop').onclick = stoppen;
   $('#ov').onclick = () => overzicht(!$('#ov').matches('[aria-expanded="true"]'));
-  if ($('#vol')) $('#vol').onclick = volScherm;
+  $('#vol').onclick = volScherm;
+  $('#docent').onclick = () => { P.docent = !P.docent; tekenDocent(); };
   toon();
   $('#deck').scrollIntoView({ block: 'start' });
 }
@@ -381,6 +403,7 @@ function toon() {
   if ($('#antw')) $('#antw').onclick = () => { const max = aantalStappen(d); P.s = P.s >= max ? max - 1 : max; onthul(); };
   $$('.live iframe[data-kaal]', $('#dia')).forEach(f => f.addEventListener('load', () => kaalMaken(f)));
   onthul();
+  tekenDocent();
   history.replaceState(null, '', '#' + P.r.id + '/' + (P.i + 1));
   bewaar('plek_' + P.r.id, { n: P.i + 1, sleutel: sleutel(P.k) });
   const kop = $('#dia h2') || $('#dia .groot');
@@ -389,6 +412,10 @@ function toon() {
 function onthul() {
   const d = P.dias[P.i], max = aantalStappen(d);
   $$('[data-s]', $('#dia')).forEach(e => e.classList.toggle('verborgen', +e.dataset.s > P.s));
+  if (d.klasvraag) {
+    const item = $('#dia [data-klasoptie="' + d.klasvraag.juist + '"]');
+    if (item) item.classList.toggle('klasgoed', P.s >= max);
+  }
   const a = $('#antw');
   if (a) { const zicht = P.s >= max; a.textContent = zicht ? 'Verberg het antwoord' : 'Toon het antwoord'; a.setAttribute('aria-expanded', String(zicht)); }
   $('#volgende').disabled = P.i === P.dias.length - 1 && P.s >= max;
@@ -407,18 +434,132 @@ function stoppen() {
   if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
   keuze(P.r.id);
 }
-function volScherm() {
-  if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
-  else if ($('#deck')) $('#deck').requestFullscreen().catch(() => {});
+async function volScherm() {
+  const deck = $('#deck');
+  if (!deck) return;
+  if (document.fullscreenElement) {
+    try { await document.exitFullscreen(); } catch { meld('Volledig scherm kon niet worden afgesloten.'); }
+  } else if (deck.classList.contains('breedbeeld')) {
+    deck.classList.remove('breedbeeld');
+  } else {
+    try { await deck.requestFullscreen(); }
+    catch { deck.classList.add('breedbeeld'); }
+  }
+  werkSchermknopBij();
 }
-document.addEventListener('fullscreenchange', () => { const b = $('#vol'); if (b) b.textContent = document.fullscreenElement ? 'Verlaat volledig scherm' : 'Volledig scherm'; });
+function werkSchermknopBij() {
+  const b = $('#vol');
+  if (b) b.textContent = document.fullscreenElement || $('#deck').classList.contains('breedbeeld') ?
+    'Verlaat volledig scherm' : 'Volledig scherm';
+}
+document.addEventListener('fullscreenchange', werkSchermknopBij);
+
+function tekenDocent() {
+  const paneel = $('#docentpaneel');
+  const volgendeDia = P.dias[P.i + 1];
+  paneel.hidden = !P.docent;
+  $('#docent').setAttribute('aria-expanded', String(P.docent));
+  paneel.replaceChildren();
+  if (!P.docent) return;
+  const tip = document.createElement('p');
+  tip.textContent = volgendeDia ? 'Volgende dia: ' + titelVan(volgendeDia, P.r) : 'Laatste dia';
+  paneel.append(tip);
+  const groep = document.createElement('div');
+  groep.className = 'ol-row';
+  const knop = (tekst, klik, label = tekst) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'ol-btn-ghost';
+    b.textContent = tekst;
+    b.setAttribute('aria-label', label);
+    b.onclick = klik;
+    return b;
+  };
+  groep.append(knop('Vorige dia', () => { if (P.i > 0) naar(P.i - 1); $('#docent').focus(); }),
+    knop('Volgende dia', () => { if (P.i < P.dias.length - 1) naar(P.i + 1); $('#docent').focus(); }));
+  paneel.append(groep);
+  const vraag = P.dias[P.i].klasvraag;
+  if (!vraag) return;
+  const nummer = P.i;
+  if (!P.stemmen.has(nummer)) P.stemmen.set(nummer, vraag.opties.map(() => 0));
+  const stemmen = P.stemmen.get(nummer);
+  const stemgroep = document.createElement('div');
+  stemgroep.className = 'ol-row klasstem';
+  stemgroep.setAttribute('role', 'group');
+  stemgroep.setAttribute('aria-label', 'Handen tellen');
+  const tellers = stemmen.map((_, i) => {
+    const letter = String.fromCharCode(65 + i);
+    const teller = document.createElement('output');
+    const plus = knop('+', () => { stemmen[i]++; bijwerken(); }, 'Tel een hand bij antwoord ' + letter);
+    const min = knop('−', () => { stemmen[i] = Math.max(0, stemmen[i] - 1); bijwerken(); }, 'Trek een hand af bij antwoord ' + letter);
+    stemgroep.append(teller, plus, min);
+    return teller;
+  });
+  const bijwerken = () => tellers.forEach((t, i) => { t.value = String.fromCharCode(65 + i) + ': ' + stemmen[i]; });
+  stemgroep.append(knop('Wis telling', () => { stemmen.fill(0); bijwerken(); }));
+  paneel.append(stemgroep);
+  bijwerken();
+}
+
+function titelVan(d, r) {
+  if (d.soort === 'start') return r.titel;
+  if (d.soort === 'einde') return 'Ga zelf oefenen';
+  if (d.soort === 'doel') return r.leerdoelen.find(l => l.id === d.ld).t;
+  return d.titel.replace(/<[^>]+>/g, '');
+}
+
+function exporteer(r, k, antwoorden) {
+  const huidig = P;
+  const dias = bouwDias(r, k);
+  const nivNaam = r.niveaus?.find(x => x[0] === k.niv)?.[1] || '';
+  const stijl = document.querySelector('style').textContent;
+  const kleur = getComputedStyle(document.body).getPropertyValue('--vak');
+  const inhoud = document.createElement('main');
+  try {
+    P = { dias, nivNaam };
+    dias.forEach((d, i) => {
+      const sectie = document.createElement('article');
+      sectie.className = 'dia';
+      sectie.id = 'dia-' + (i + 1);
+      const statisch = d.live ? { ...d, live: null, lab: [d.live.open || d.live.src, d.live.titel || 'Open het lab'] } : d;
+      sectie.innerHTML = maakDia(r, statisch);
+      sectie.querySelectorAll('button, iframe').forEach(el => el.remove());
+      if (!antwoorden) sectie.querySelectorAll('.antwoord').forEach(el => el.remove());
+      sectie.querySelectorAll('a[href], img[src]').forEach(el => {
+        const attr = el.tagName === 'A' ? 'href' : 'src';
+        const url = new URL(el.getAttribute(attr), 'https://jtreinders.nl/presentatielab/');
+        if (url.protocol === 'https:') el.setAttribute(attr, url.href);
+        else el.removeAttribute(attr);
+      });
+      inhoud.append(sectie);
+    });
+  } finally { P = huidig; }
+  const inhoudsopgave = dias.map((d, i) => `<li><a href="#dia-${i + 1}">${esc(titelVan(d, r))}</a></li>`).join('');
+  const exportStijl = `
+    :root{--vak:${kleur};--ol-ink:#1d2635;--ol-soft:#454f60;--ol-surface:white;--ol-line:#c6cfdc;--vak-soft:#f2f5fc}
+    *{box-sizing:border-box}body{font:18px/1.5 system-ui,sans-serif;color:var(--ol-ink);margin:1rem}
+    main,nav{max-width:70rem;margin:auto} article.dia{display:block;min-height:0;margin:1.75rem 0;border:1px solid var(--ol-line);overflow:visible}
+    img,svg{max-width:100%;height:auto}nav a{color:inherit}@media print{body{margin:0}nav{display:none}article.dia{break-after:page;margin:0;border:0}article.dia:last-child{break-after:auto}}
+  `;
+  const bron = '<!doctype html><html lang="nl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">' +
+    '<title>' + esc(r.titel) + '</title><style>' + stijl + exportStijl + '</style><body><nav aria-label="Dia’s"><h1>' +
+    esc(r.titel) + '</h1><ol>' + inhoudsopgave + '</ol></nav>' + inhoud.outerHTML + '</body></html>';
+  const url = URL.createObjectURL(new Blob([bron], { type: 'text/html;charset=utf-8' }));
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = r.id + '-dias.html';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  meld('De presentatie is geëxporteerd.');
+}
+
 function overzicht(open) {
   const o = $('#overzicht'), knop = $('#ov');
   if (!open) { o.hidden = true; knop.setAttribute('aria-expanded', 'false'); knop.focus(); return; }
   o.innerHTML = `<div class="ov-kop"><h2 class="ol-h2">Alle dia's</h2><button class="ol-btn-ghost" type="button" id="ovdicht">Sluiten</button></div>
     <ol class="ov-lijst">${P.dias.map((d, i) => {
       const L = P.r.leerdoelen.find(l => l.id === d.ld);
-      const t = d.soort === 'start' ? 'Begin: ' + P.r.titel : d.soort === 'einde' ? 'Ga zelf oefenen' : d.soort === 'doel' ? 'Leerdoel ' + d.nr + ': ' + L.t : d.titel.replace(/<[^>]+>/g, '');
+      const t = d.soort === 'doel' ? 'Leerdoel ' + d.nr + ': ' + L.t : titelVan(d, P.r);
       return `<li class="${d.soort === 'doel' ? 'is-doel' : ''}"><button type="button" data-n="${i}" aria-current="${i === P.i}"><span class="nr">${i + 1}</span><span>${esc(t)}</span></button></li>`;
     }).join('')}</ol>`;
   o.hidden = false; knop.setAttribute('aria-expanded', 'true');
@@ -435,11 +576,12 @@ document.addEventListener('keydown', e => {
   const ovOpen = !$('#overzicht').hidden;
   if (e.key === 'Escape' && ovOpen) { e.preventDefault(); overzicht(false); return; }
   if (ovOpen) return;
+  if (e.key === 'Escape' && $('#deck').classList.contains('breedbeeld')) { e.preventDefault(); volScherm(); return; }
   if (e.key === 'ArrowRight' || e.key === 'PageDown' || (e.key === ' ' && !knop)) { e.preventDefault(); volgende(); }
   else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); vorige(); }
   else if (e.key === 'Home') { e.preventDefault(); naar(0); }
   else if (e.key === 'End') { e.preventDefault(); naar(P.dias.length - 1); }
-  else if (e.key === 'f' || e.key === 'F') { if (document.fullscreenEnabled) { e.preventDefault(); volScherm(); } }
+  else if (e.key === 'f' || e.key === 'F') { e.preventDefault(); volScherm(); }
   else if (e.key === 'o' || e.key === 'O') { e.preventDefault(); overzicht(true); }
 });
 

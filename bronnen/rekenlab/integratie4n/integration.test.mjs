@@ -1,4 +1,3 @@
-import {calibratedVersion} from '../../../site/wiskunde/rekenlab/versions.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -25,7 +24,7 @@ const restore=snapshot=>{
 test('4N bewaart 74 definities, policies en de gerichte historische beoordelingen en sessies',()=>{
  const baseline=read('./registry-2110.json');
  const [fixture]=read('./v211-baseline.json').fixtures;
- assert.ok(calibratedVersion(generatorVersion));
+ assert.equal(generatorVersion,'2.30.0');
  assert.equal(Object.keys(skills).length,169);
  assert.deepEqual(v211Variants,fixture.cohort);
  for(const [id,skill] of Object.entries(baseline.skills)){

@@ -23,7 +23,7 @@ window.UITLEG = [
 },
 {
   id: 'cel', kort: 'Delen van een cel', titel: 'Delen van een cel',
-  leerdoelen: ['de delen van een dierlijke cel en een plantencel herkennen in een tekening.', 'de functie van celmembraan, cytoplasma, celkern, celwand, vacuole en bladgroenkorrels benoemen.', 'drie verschillen noemen tussen een plantencel en een dierlijke cel.'],
+  leerdoelen: ['de delen van een dierlijke cel en een plantencel herkennen in een tekening.', 'de functie van celmembraan, cytoplasma, celkern, celwand, vacuole en bladgroenkorrels benoemen.', 'vertellen wat zetmeelkorrels en kleurstofkorrels zijn (vmbo-kader en hoger).', 'drie verschillen noemen tussen een plantencel en een dierlijke cel.'],
   stappen: [
     {titel: 'Een dierlijke cel', fig: 'diercel',
       tekst: '<p>Elke dierlijke cel heeft drie delen:</p><ul><li>Het <b>celmembraan</b>: een dun vliesje om de cel. Het regelt welke stoffen de cel in en uit gaan.</li><li>Het <b>cytoplasma</b>: het vocht in de cel. De andere delen drijven erin.</li><li>De <b>celkern</b>: regelt wat er in de cel gebeurt. In de kern zit het DNA.</li></ul><p class="kader">Klik in de tekening op een deel.</p>'},
@@ -31,6 +31,8 @@ window.UITLEG = [
       tekst: '<p>Een plantencel heeft ook een celmembraan, cytoplasma en een celkern. Er zijn nog drie delen:</p><ul><li>De <b>celwand</b>: een stevige laag om het celmembraan. Hij geeft de cel stevigheid.</li><li>De <b>vacuole</b>: een blaasje met water en opgeloste stoffen. Een volle vacuole duwt tegen de celwand.</li><li><b>Bladgroenkorrels</b>: daarmee maakt de plant glucose en zuurstof uit koolstofdioxide en water, met energie uit zonlicht.</li></ul>'},
     {titel: 'Drie verschillen', fig: 'vergelijk',
       tekst: '<p>Alleen een plantencel heeft:</p><ul><li>een <b>celwand</b>,</li><li>een grote <b>vacuole</b>,</li><li><b>bladgroenkorrels</b> (in de groene delen van de plant).</li></ul><p>Een wortelcel is niet groen. Hij heeft geen bladgroenkorrels, want onder de grond is geen licht.</p><p>Een dierlijke cel heeft geen vaste vorm. Een plantencel houdt door de celwand zijn vorm.</p>'},
+    {titel: 'Zetmeelkorrels en kleurstofkorrels', fig: 'korrels',
+      tekst: '<p>Sommige plantencellen hebben nog andere korrels:</p><ul><li><b>Zetmeelkorrels</b>: daarin slaat de plant zetmeel op, als voorraad voedsel. Een aardappel zit vol cellen met zetmeelkorrels.</li><li><b>Kleurstofkorrels</b>: daarin zit kleurstof. Ze geven veel bloemen en vruchten hun kleur, zoals het oranje van een wortel (peen) en het rood van een tomaat.</li></ul><p>Bij een rode ui is het anders: daar zit de rode kleurstof opgelost in de vacuole.</p><p class="kader">Klik in de tekening op de korrels.</p>'},
     {titel: 'Echte cellen onder de microscoop', fig: 'foto', opt: {src: 'rode-ui', alt: 'Cellen van een rode ui: roze vakjes met witte randen.', bij: 'Cellen van de rok van een rode ui. Het streepje is 0,2 mm (200 µm).'},
       tekst: '<p>Zo zien plantencellen eruit onder een microscoop. Je ziet de vakjes van de <b>celwanden</b>. De roze kleur zit in de grote vacuole.</p><p>De cellen van een uienrok hebben geen bladgroenkorrels. Een ui groeit onder de grond.</p><p>Wangslijmvliescellen zijn dierlijke cellen. Die zie je in Vrij proberen bij <i>Door de microscoop</i>.</p>'},
     {titel: 'Mitochondriën', th: true, fig: 'diercel', opt: {extra: true},

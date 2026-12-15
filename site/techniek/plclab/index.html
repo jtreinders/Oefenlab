@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Besturen met een PLC</title>
+<title>Besturen met een PLC | Oefenlab</title>
 <link rel="canonical" href="https://jtreinders.nl/techniek/plclab/index.html">
-<meta name="description" content="Bedien een transportband, een tank met pomp en een pers met een PLC. Lees het contactplan, leer zelfhouding en timers, en zoek storingen met de LED's van de ingangen en uitgangen.">
+<meta name="description" content="Bedien een transportband, een tank met pomp en een pers met een PLC. Lees het contactplan, leer zelfhouding en timers en zoek storingen.">
 <link rel="stylesheet" href="../../gedeeld/oefenlab.css">
 <link rel="stylesheet" href="../../gedeeld/lab.css">
 <link rel="icon" href="data:,">
@@ -32,7 +32,11 @@
 .formule{font-weight:700}
 .symbool{font-family:'Share Tech Mono',monospace;font-weight:700;white-space:nowrap}
 @media (max-width:880px){
-  body.vraag-actief.beeld-nodig .stage{height:270px}
+  /* Tijdens een vraag: beeld 150 px (LABSTIJL, zoals #1565); alleen de pauzeknop blijft, klein in de hoek. */
+  body.vraag-actief .viewer-card .vbar{position:absolute;top:4px;right:4px;padding:0;border:0;z-index:1}
+  body.vraag-actief .viewer-card .vbar>:not(#speel){display:none}
+  body.vraag-actief .viewer-card .vbar #speel{background:var(--card)}
+  body.vraag-actief #left :is(input,.choice,button){scroll-margin-top:170px}
   body.vrij-actief .viewer-card{position:sticky;top:0;z-index:6;box-shadow:0 4px 10px rgba(0,0,0,.08)}
   body.vrij-actief .stage{height:230px;min-height:0}
   body.vrij-actief .caption,body.vrij-actief .legend,body.vrij-actief #paneelLadder{display:none}
@@ -40,7 +44,7 @@
 </style>
 <script src="../../gedeeld/onderwijsvisie.js" defer></script>
 </head>
-<body data-vak="natuurkunde">
+<body data-vak="techniek">
 <div class="wrap">
   <header class="top">
     <div style="min-width:0"><h1 class="logo">Besturen met een PLC <small>ingangen, programma en uitgangen</small></h1><oefenlab-visie></oefenlab-visie></div>
@@ -83,11 +87,11 @@
 <details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
 <summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
 <p>Bedien een transportband, een tank met pomp en een pers met een PLC. Lees het contactplan, leer zelfhouding en timers, en zoek storingen met de LED's.</p>
-<p>Techniek · Regeltechniek en automatisering · geen</p>
+<p>Techniek · Automatiseren en regelen · vmbo</p>
 <p>Wat je hier leert:</p>
 <ul><li>Je kunt zeggen of een onderdeel een ingang of een uitgang van de PLC is.</li><li>Je kunt bepalen of een maak- of verbreekcontact in het programma geleidt.</li><li>Je kunt EN, OF en NIET herkennen in een contactplan (serie, parallel, verbreekcontact).</li><li>Je kunt uitleggen hoe een zelfhouding een motor aan houdt na het loslaten van de startknop.</li><li>Je kunt uitleggen hoe een inschakelvertraging (TON) werkt.</li><li>Je kunt in een programma aflezen welke uitgangen aan zijn bij gegeven ingangen.</li><li>Je kunt met de LED's van de ingangen en uitgangen een storing zoeken.</li></ul>
 <p>Verwante onderdelen:</p>
-<ul><li><a href="../../techniek/pneumatieklab/index.html">Pneumatieklab</a></li><li><a href="../../techniek/logische-schakelingen/index.html">Logische schakelingen</a></li></ul>
+<ul><li><a href="../../techniek/vermogenselektronicalab/index.html">Gelijkrichten, PWM en omvormers</a></li><li><a href="../../techniek/pneumatieklab/index.html">Perslucht en pneumatiek</a></li><li><a href="../../techniek/roboticalab/index.html">Robotica</a></li><li><a href="../../techniek/regeltechnieklab/index.html">Regeltechniek</a></li><li><a href="../../techniek/storingsdiagnoselab/index.html">Storingzoeken</a></li><li><a href="../../techniek/industriele-meettechniek/index.html">Sensoren en meettechniek</a></li></ul>
 </details>
 <!-- /over-dit-onderdeel -->
 <script type="module">
@@ -464,7 +468,16 @@ function nieuweVraag(){
   if(!Q.zicht.some(Boolean))Q.zicht[Q.zicht.length-1]=true;
   Q.stap=Q.zicht.indexOf(true);
   beeldVoorVraag();render();
-  $('#left .choice, #left input')?.focus();
+  $('#left .choice, #left input')?.focus({preventScroll:true});
+  vraagInBeeld();
+}
+/* Telefoon: het plakkende beeld (150 px) mag de vraag en de gegevens niet bedekken. Schuif de vraag net onder het beeld. */
+function vraagInBeeld(){
+  if(!matchMedia('(max-width:880px)').matches)return;
+  const l=document.getElementById('left'),v=document.querySelector('.viewer-card');
+  if(!l||!v)return;
+  const d=l.getBoundingClientRect().top-v.getBoundingClientRect().height-8;
+  if(d<0)window.scrollBy(0,d);
 }
 function supportDots(){const i=SUPPORT.indexOf(R.support);return `<span class="sup" title="Hoeveel hulp je krijgt">${[0,1,2].map(k=>`<i class="${k<=2-i?'on':''}"></i>`).join('')} ${SUP_LABEL[R.support]}</span>`;}
 function hint(t){

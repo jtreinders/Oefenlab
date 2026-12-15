@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gemeten bevolking | Bevolkingslab | Oefenlab</title>
+<link rel="canonical" href="https://jtreinders.nl/aardrijkskunde/bevolkingslab/gemeten.html">
+  <meta name="description" content="Vergelijk definitieve CBS-bevolkingspiramides en jaarcijfers voor Nederland.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+  <link rel="stylesheet" href="../../gedeeld/lab.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="gemeten.css">
+  <script type="module" src="gemeten.js"></script>
+  <script src="../../terug.js" defer></script>
+</head>
+<body data-vak="aardrijkskunde">
+<main class="wrap">
+  <header class="top">
+    <h1 class="logo">Bevolking <small>Gemeten bevolking</small></h1>
+    <a class="btn sec" href="index.html">Fictieve scenario’s</a>
+  </header>
+  <p id="cbs-status" role="status">CBS-cijfers worden geladen…</p>
+  <div id="cbs" hidden>
+    <div class="layout">
+      <section class="viewer-card">
+        <p class="eyebrow">CBS StatLine · Nederland</p>
+        <h2 id="cbs-date">Bevolkingspiramide</h2>
+        <div class="pyramid-legend"><span><i class="key men"></i>Mannen</span><span><i class="key women"></i>Vrouwen</span></div>
+        <div id="pyramid"></div>
+        <p id="cbs-reference" hidden><i class="key reference"></i> <span></span></p>
+        <div class="inspect-controls">
+          <label>Leeftijd <select id="cbs-age"></select></label>
+          <label>Eenheid <select id="cbs-unit"><option value="count">Inwoners</option><option value="share">Aandeel (%)</option></select></label>
+        </div>
+        <p id="cbs-values" class="age-detail" aria-live="polite"></p>
+        <details class="data"><summary>Tabel bevolkingspiramide</summary><div id="cbs-table"></div></details>
+      </section>
+      <div class="left">
+        <section>
+          <div class="card pick cbs-choices">
+            <label>Peildatum <select id="cbs-year"></select></label>
+            <label>Vergelijk met <select id="cbs-compare"></select></label>
+          </div>
+          <section class="card">
+            <div class="panel-heading"><h2>Leeftijdsopbouw</h2><details class="help"><summary aria-label="Hulp bij leeftijdsopbouw">?</summary><p>Elk percentage heeft alle inwoners op de gekozen peildatum als noemer. Zet de piramide op aandeel om bevolkingen van verschillende grootte te vergelijken.</p></details></div>
+            <dl class="cbs-metrics" id="cbs-groups"></dl>
+          </section>
+          <section class="card">
+            <h2 id="cbs-flow-year">Bevolkingsontwikkeling</h2>
+            <p>Deze stromen horen bij het kalenderjaar vóór de gekozen peildatum.</p>
+            <dl class="cbs-metrics" id="cbs-flow"></dl>
+          </section>
+        </section>
+      </div>
+    </div>
+    <details class="card docent uitklap">
+      <summary>Voor de docent</summary>
+      <p>Definitieve cijfers voor inwoners ingeschreven in Nederlandse gemeenten. De piramide groepeert mannen en vrouwen per vijf jaar. De oudste groep omvat alle 100-plussers.</p>
+      <p>Emigratie omvat administratieve correcties. Overige correcties staan in een aparte regel. Het eindsaldo sluit aan op de volgende peildatum. De CBS-standen en stromen zijn vastgezet in een lokale momentopname.</p>
+      <p id="cbs-version"></p>
+      <p><a href="https://www.cbs.nl/nl-nl/cijfers/detail/7461bev">CBS 7461bev · leeftijd, geslacht en burgerlijke staat</a> · <a href="https://www.cbs.nl/nl-nl/cijfers/detail/83474NED">CBS 83474NED · bevolkingsontwikkeling</a> · <a href="cbs.json" download>Download momentopname</a></p>
+    </details>
+  </div>
+</main>
+</body>
+</html>

@@ -46,3 +46,28 @@ test('terugtitratie: CaCO3 = (toegevoegd − over) / 2', () => {
     assert.ok(r.pct > 40 && r.pct < 85, 'percentage ' + r.pct);
   }
 });
+
+/* #1529: chromatografie */
+test('chromatografie: Rf-waarden tussen 0 en 1 en goed van elkaar te onderscheiden', () => {
+  const r = M.KLEURSTOFFEN.map(k => k.rf).sort((a, b) => a - b);
+  for (const x of r) assert.ok(x > 0 && x < 1);
+  for (let i = 1; i < r.length; i++) assert.ok(r[i] - r[i - 1] >= 0.07 - 1e-9, 'Rf te dicht bij elkaar: ' + r[i]);
+  for (const m of M.PC_MENGSELS) for (const id of m.stoffen) assert.ok(M.kleurstof(id), m.id + ' ' + id);
+  assert.equal(M.rf(5.8, 8.0), 0.73); assert.equal(M.rf(5.76, 8.0), 0.72);
+});
+test('gaschromatografie: retentietijden uit elkaar, piek op de retentietijd, percentages tellen op tot 100', () => {
+  const t = M.GC_STOFFEN.map(s => s.tr);
+  for (let i = 1; i < t.length; i++) assert.ok(t[i] - t[i - 1] >= 0.5 - 1e-9);
+  for (const m of M.GC_MENGSELS) {
+    let som = 0;
+    for (const [id] of m.pieken) {
+      som += M.gcProcent(m.pieken, id); const tr = M.gcStof(id).tr;
+      assert.ok(M.gcSignaal(m.pieken, tr) > M.gcSignaal(m.pieken, tr - 0.2) && M.gcSignaal(m.pieken, tr) > M.gcSignaal(m.pieken, tr + 0.2), m.id + ' ' + id);
+    }
+    assert.ok(Math.abs(som - 100) < 1e-9, m.id);
+  }
+  /* het oppervlak onder een piek is (numeriek) gelijk aan het opgegeven oppervlak */
+  let opp = 0; for (let x = 0; x < 8; x += 0.001) opp += M.gcSignaal([['ethanol', 400]], x) * 0.001;
+  assert.ok(Math.abs(opp - 400) < 1);
+  assert.equal(M.gcProcent(M.gcMengsel('nagellak').pieken, 'propanon'), 62);
+});

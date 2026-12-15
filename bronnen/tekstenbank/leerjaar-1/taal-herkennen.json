@@ -2123,10 +2123,14 @@
       "standpunt": "Onze school moet in de grote pauze één stil lokaal openhouden.",
       "argumenten": [
         "Ten eerste is de aula voor sommige leerlingen te lawaaiig.",
-        "Ten tweede kun je er rustig een boek lezen."
+        "Ten tweede kun je er rustig een boek lezen.",
+        "Leerlingen kunnen dus na de pauze gewoon op tijd terug zijn."
       ],
       "feit": "Op de plattegrond van deze school staat dat lokaal 4 naast de aula ligt.",
-      "feit_context": "controleerbaar binnen de fictieve oefensituatie"
+      "feit_context": "controleerbaar binnen de fictieve oefensituatie",
+      "toelichting": [
+        "In een stil lokaal kunnen ze even bijkomen."
+      ]
     },
     {
       "id": "TH-LJ1-BETOOG-002",
@@ -2162,7 +2166,8 @@
       "standpunt": "In de gang moet een ruilplank voor leesboeken komen.",
       "argumenten": [
         "Ten eerste kunnen leerlingen dan een ander boek lezen zonder er een te kopen.",
-        "Ten tweede krijgen boeken die thuis blijven liggen een nieuwe lezer."
+        "Ten tweede krijgen boeken die thuis blijven liggen een nieuwe lezer.",
+        "Zo weet iedereen hoe de plank werkt."
       ],
       "feit": "In het voorbeeld staat op de kast een bord met de regel: neem één boek mee en zet er één terug.",
       "feit_context": "controleerbaar binnen de fictieve oefensituatie"
@@ -2201,7 +2206,8 @@
       "standpunt": "Voor het schooltoernooi moet elk team eerst een proefwedstrijd spelen.",
       "argumenten": [
         "Ten eerste kunnen nieuwe spelers dan de spelregels uitproberen zonder dat de uitslag telt.",
-        "Ten tweede ontdekken teams wie welke taak graag doet."
+        "Ten tweede ontdekken teams wie welke taak graag doet.",
+        "Een lange wedstrijd past niet in die tijd, maar een korte proefwedstrijd wel."
       ],
       "feit": "In het oefenrooster staat dat de zaal vóór het toernooi twintig minuten vrij is.",
       "feit_context": "controleerbaar binnen de fictieve oefensituatie"
@@ -2240,18 +2246,22 @@
       "standpunt": "Bij de gymzaal moet een rek voor natte jassen komen.",
       "argumenten": [
         "Ten eerste blijft de vloer van de kleedkamer dan droger.",
-        "Ten tweede raken jassen minder snel kwijt tussen de sporttassen."
+        "Ten tweede raken jassen minder snel kwijt tussen de sporttassen.",
+        "Daar kan het rek staan zonder de deur te blokkeren."
       ],
       "feit": "Op de tekening van deze gymzaal is naast de ingang een nis aangegeven.",
-      "feit_context": "controleerbaar binnen de fictieve oefensituatie"
+      "feit_context": "controleerbaar binnen de fictieve oefensituatie",
+      "toelichting": [
+        "Met natte schoenen aan glijd je daar nu gemakkelijk uit."
+      ]
     },
     {
       "id": "TH-LJ1-BETOOG-005",
       "type": "betoog",
       "titel": "Klein of groot bij de lunch",
       "referentieniveau_inschatting": "1F–2F",
-      "tekst": "De kantine moet broodjes in twee maten aanbieden.\n\nTen eerste kunnen leerlingen die weinig trek hebben een kleine portie kiezen. Dan hoeven ze minder weg te gooien. Ten tweede kunnen leerlingen met veel trek nog steeds een groot broodje kopen.\n\nOp de voorbeeldmenukaart staan nu alleen hele broodjes. De schrijver wil dus niet dat de grote broodjes verdwijnen, maar dat er een tweede keuze bijkomt.",
-      "woorden": 65,
+      "tekst": "De kantine moet broodjes in twee maten aanbieden.\n\nTen eerste kunnen leerlingen die weinig trek hebben een kleine portie kiezen. Dan hoeven ze minder weg te gooien. Ten tweede kunnen leerlingen met veel trek nog steeds een groot broodje kopen.\n\nOp de voorbeeldmenukaart staan nu alleen hele broodjes. Er verdwijnt dus niets van de kaart: er komt alleen een kleine maat bij.",
+      "woorden": 62,
       "publicatievorm": "originele-oefentekst",
       "bron": {
         "auteur": "Oefenlab (AI-ondersteunde redactie)",
@@ -2279,10 +2289,14 @@
       "standpunt": "De kantine moet broodjes in twee maten aanbieden.",
       "argumenten": [
         "Ten eerste kunnen leerlingen die weinig trek hebben een kleine portie kiezen.",
-        "Ten tweede kunnen leerlingen met veel trek nog steeds een groot broodje kopen."
+        "Ten tweede kunnen leerlingen met veel trek nog steeds een groot broodje kopen.",
+        "Er verdwijnt dus niets van de kaart: er komt alleen een kleine maat bij."
       ],
       "feit": "Op de voorbeeldmenukaart staan nu alleen hele broodjes.",
-      "feit_context": "controleerbaar binnen de fictieve oefensituatie"
+      "feit_context": "controleerbaar binnen de fictieve oefensituatie",
+      "toelichting": [
+        "Dan hoeven ze minder weg te gooien."
+      ]
     },
     {
       "id": "TH-LJ1-BETOOG-006",
@@ -2318,7 +2332,8 @@
       "standpunt": "De school moet in de pauze ballen uitlenen.",
       "argumenten": [
         "Ten eerste kunnen leerlingen dan samen sporten, ook als niemand zelf een bal heeft meegenomen.",
-        "Ten tweede hoeven ze geen bal van thuis mee te sjouwen."
+        "Ten tweede hoeven ze geen bal van thuis mee te sjouwen.",
+        "Wie er een leent, kan aan het eind van de pauze dezelfde bal terugbrengen."
       ],
       "feit": "Op de oefenlijst staan vijf voetballen en drie zachte ballen in de voorraadkast.",
       "feit_context": "controleerbaar binnen de fictieve oefensituatie"
@@ -2357,7 +2372,8 @@
       "standpunt": "De eerste vijf minuten van zelfstandig werken moeten stil zijn.",
       "argumenten": [
         "Ten eerste kan dan iedereen de opdracht lezen zonder een gesprek te hoeven volgen.",
-        "Ten tweede merk je eerder welke vraag je zelf aan de docent wilt stellen."
+        "Ten tweede merk je eerder welke vraag je zelf aan de docent wilt stellen.",
+        "Na de stille start blijft er dus tijd over om zacht te overleggen."
       ],
       "feit": "Op de voorbeeldkaart staat dat dit werkblok twintig minuten duurt.",
       "feit_context": "controleerbaar binnen de fictieve oefensituatie"
@@ -2396,7 +2412,8 @@
       "standpunt": "De school moet één looppad tussen de fietsenrekken vrijhouden.",
       "argumenten": [
         "Ten eerste kunnen leerlingen dan lopen zonder over een wiel of een standaard te struikelen.",
-        "Ten tweede kun je je fiets beter naar buiten sturen wanneer de rekken vol zijn."
+        "Ten tweede kun je je fiets beter naar buiten sturen wanneer de rekken vol zijn.",
+        "Die streep kan laten zien waar je geen fiets neerzet."
       ],
       "feit": "Op de voorbeeldtekening staat een gele streep tussen de twee rijen rekken.",
       "feit_context": "controleerbaar binnen de fictieve oefensituatie"

@@ -7058,14 +7058,14 @@
   },
   {
     "id": "stof-buis-01",
-    "onderwerp": "stof nummer 1",
+    "onderwerp": "afwasmiddel",
     "categorie": "stoffen",
     "bestandsnaam": "stof-buis-01.webp",
     "pad": "img/stoffen/fotos/stof-buis-01.webp",
     "type": "foto",
     "weergave": null,
-    "beschrijving": "Reageerbuis met nummer 1 in een statiefklem. Groene stof onderin, witte aanslag erboven. Welke stof dit is, levert de docent nog aan.",
-    "bijschrift": "Stof nummer 1. Groene stof onderin, witte aanslag erboven.",
+    "beschrijving": "Reageerbuis 1 met afwasmiddel in een statiefklem. Groene vloeistof onderin, met witte aanslag erboven.",
+    "bijschrift": "Buis 1: Afwasmiddel. Groene vloeistof onderin, met witte aanslag erboven.",
     "geschikte_labs": [],
     "gebruikt_in": [],
     "onderwijsniveau": [
@@ -7084,22 +7084,23 @@
       "buis 1",
       "stof herkennen",
       "stof-buis-01",
-      "stoffen"
+      "stoffen",
+      "afwasmiddel"
     ],
     "licentie": "Eigen foto van Jan Tiemen Reinders",
     "licentiestatus": "eigen_werk",
-    "didactisch_gebruik": "Stof nummer 1. Groene stof onderin, witte aanslag erboven."
+    "didactisch_gebruik": "Reageerbuis 1 uit de genummerde stoffenreeks. Inhoud vastgesteld door JT (zie #533)."
   },
   {
     "id": "stof-buis-02",
-    "onderwerp": "stof nummer 2",
+    "onderwerp": "stroop",
     "categorie": "stoffen",
     "bestandsnaam": "stof-buis-02.webp",
     "pad": "img/stoffen/fotos/stof-buis-02.webp",
     "type": "foto",
     "weergave": null,
-    "beschrijving": "Reageerbuis met nummer 2 in een statiefklem. Donkere, bijna zwarte vloeistof. Welke stof dit is, levert de docent nog aan.",
-    "bijschrift": "Stof nummer 2. Donkere, bijna zwarte vloeistof.",
+    "beschrijving": "Reageerbuis 2 met stroop in een statiefklem. Donkere, bijna zwarte vloeistof.",
+    "bijschrift": "Buis 2: Stroop. Donkere, bijna zwarte vloeistof.",
     "geschikte_labs": [],
     "gebruikt_in": [],
     "onderwijsniveau": [
@@ -7118,22 +7119,23 @@
       "buis 2",
       "stof herkennen",
       "stof-buis-02",
-      "stoffen"
+      "stoffen",
+      "stroop"
     ],
     "licentie": "Eigen foto van Jan Tiemen Reinders",
     "licentiestatus": "eigen_werk",
-    "didactisch_gebruik": "Stof nummer 2. Donkere, bijna zwarte vloeistof."
+    "didactisch_gebruik": "Reageerbuis 2 uit de genummerde stoffenreeks. Inhoud vastgesteld door JT (zie #533)."
   },
   {
     "id": "stof-buis-03",
-    "onderwerp": "stof nummer 3",
+    "onderwerp": "ammonia",
     "categorie": "stoffen",
     "bestandsnaam": "stof-buis-03.webp",
     "pad": "img/stoffen/fotos/stof-buis-03.webp",
     "type": "foto",
     "weergave": null,
-    "beschrijving": "Reageerbuis met nummer 3 in een statiefklem. Kleurloze vloeistof. Welke stof dit is, levert de docent nog aan.",
-    "bijschrift": "Stof nummer 3. Kleurloze vloeistof.",
+    "beschrijving": "Reageerbuis 3 met ammonia in een statiefklem. Kleurloze vloeistof.",
+    "bijschrift": "Buis 3: Ammonia. Kleurloze vloeistof.",
     "geschikte_labs": [],
     "gebruikt_in": [],
     "onderwijsniveau": [
@@ -7152,22 +7154,23 @@
       "buis 3",
       "stof herkennen",
       "stof-buis-03",
-      "stoffen"
+      "stoffen",
+      "ammonia"
     ],
     "licentie": "Eigen foto van Jan Tiemen Reinders",
     "licentiestatus": "eigen_werk",
-    "didactisch_gebruik": "Stof nummer 3. Kleurloze vloeistof."
+    "didactisch_gebruik": "Reageerbuis 3 uit de genummerde stoffenreeks. Inhoud vastgesteld door JT (zie #533)."
   },
   {
     "id": "stof-buis-04",
-    "onderwerp": "stof nummer 4",
+    "onderwerp": "koper (vijlsel)",
     "categorie": "stoffen",
     "bestandsnaam": "stof-buis-04.webp",
     "pad": "img/stoffen/fotos/stof-buis-04.webp",
     "type": "foto",
     "weergave": null,
-    "beschrijving": "Reageerbuis met nummer 4 in een statiefklem. Koperkleurige krulletjes onderin. Welke stof dit is, levert de docent nog aan.",
-    "bijschrift": "Stof nummer 4. Koperkleurige krulletjes onderin.",
+    "beschrijving": "Reageerbuis 4 met koper (vijlsel) in een statiefklem. Koperkleurig vijlsel onderin.",
+    "bijschrift": "Buis 4: Koper (vijlsel). Koperkleurig vijlsel onderin.",
     "geschikte_labs": [],
     "gebruikt_in": [],
     "onderwijsniveau": [
@@ -7186,22 +7189,25 @@
       "buis 4",
       "stof herkennen",
       "stof-buis-04",
-      "stoffen"
+      "stoffen",
+      "koper (vijlsel)",
+      "koper",
+      "vijlsel"
     ],
     "licentie": "Eigen foto van Jan Tiemen Reinders",
     "licentiestatus": "eigen_werk",
-    "didactisch_gebruik": "Stof nummer 4. Koperkleurige krulletjes onderin."
+    "didactisch_gebruik": "Reageerbuis 4 uit de genummerde stoffenreeks. Inhoud vastgesteld door JT (zie #533)."
   },
   {
     "id": "stof-buis-05",
-    "onderwerp": "stof nummer 5",
+    "onderwerp": "terpentine",
     "categorie": "stoffen",
     "bestandsnaam": "stof-buis-05.webp",
     "pad": "img/stoffen/fotos/stof-buis-05.webp",
     "type": "foto",
     "weergave": null,
-    "beschrijving": "Reageerbuis met nummer 5 in een statiefklem. Kleurloze vloeistof. Welke stof dit is, levert de docent nog aan.",
-    "bijschrift": "Stof nummer 5. Kleurloze vloeistof.",
+    "beschrijving": "Reageerbuis 5 met terpentine in een statiefklem. Kleurloze vloeistof.",
+    "bijschrift": "Buis 5: Terpentine. Kleurloze vloeistof.",
     "geschikte_labs": [],
     "gebruikt_in": [],
     "onderwijsniveau": [
@@ -7220,22 +7226,23 @@
       "buis 5",
       "stof herkennen",
       "stof-buis-05",
-      "stoffen"
+      "stoffen",
+      "terpentine"
     ],
     "licentie": "Eigen foto van Jan Tiemen Reinders",
     "licentiestatus": "eigen_werk",
-    "didactisch_gebruik": "Stof nummer 5. Kleurloze vloeistof."
+    "didactisch_gebruik": "Reageerbuis 5 uit de genummerde stoffenreeks. Inhoud vastgesteld door JT (zie #533)."
   },
   {
     "id": "stof-buis-06",
-    "onderwerp": "stof nummer 6",
+    "onderwerp": "azijn",
     "categorie": "stoffen",
     "bestandsnaam": "stof-buis-06.webp",
     "pad": "img/stoffen/fotos/stof-buis-06.webp",
     "type": "foto",
     "weergave": null,
-    "beschrijving": "Reageerbuis met nummer 6 in een statiefklem. Kleurloze vloeistof; oranje sticker in plaats van een wit etiket. Welke stof dit is, levert de docent nog aan.",
-    "bijschrift": "Stof nummer 6. Kleurloze vloeistof; oranje sticker in plaats van een wit etiket.",
+    "beschrijving": "Reageerbuis 6 met azijn in een statiefklem. Kleurloze vloeistof; oranje sticker op de buis.",
+    "bijschrift": "Buis 6: Azijn. Kleurloze vloeistof; oranje sticker op de buis.",
     "geschikte_labs": [],
     "gebruikt_in": [],
     "onderwijsniveau": [
@@ -7254,22 +7261,23 @@
       "buis 6",
       "stof herkennen",
       "stof-buis-06",
-      "stoffen"
+      "stoffen",
+      "azijn"
     ],
     "licentie": "Eigen foto van Jan Tiemen Reinders",
     "licentiestatus": "eigen_werk",
-    "didactisch_gebruik": "Stof nummer 6. Kleurloze vloeistof; oranje sticker in plaats van een wit etiket."
+    "didactisch_gebruik": "Reageerbuis 6 uit de genummerde stoffenreeks. Inhoud vastgesteld door JT (zie #533)."
   },
   {
     "id": "stof-buis-07",
-    "onderwerp": "stof nummer 7",
+    "onderwerp": "zand",
     "categorie": "stoffen",
     "bestandsnaam": "stof-buis-07.webp",
     "pad": "img/stoffen/fotos/stof-buis-07.webp",
     "type": "foto",
     "weergave": null,
-    "beschrijving": "Reageerbuis met nummer 7 in een statiefklem. Lichtgele korrelige vaste stof. Welke stof dit is, levert de docent nog aan.",
-    "bijschrift": "Stof nummer 7. Lichtgele korrelige vaste stof.",
+    "beschrijving": "Reageerbuis 7 met zand in een statiefklem. Lichtgele, korrelige vaste stof.",
+    "bijschrift": "Buis 7: Zand. Lichtgele, korrelige vaste stof.",
     "geschikte_labs": [],
     "gebruikt_in": [],
     "onderwijsniveau": [
@@ -7288,22 +7296,23 @@
       "buis 7",
       "stof herkennen",
       "stof-buis-07",
-      "stoffen"
+      "stoffen",
+      "zand"
     ],
     "licentie": "Eigen foto van Jan Tiemen Reinders",
     "licentiestatus": "eigen_werk",
-    "didactisch_gebruik": "Stof nummer 7. Lichtgele korrelige vaste stof."
+    "didactisch_gebruik": "Reageerbuis 7 uit de genummerde stoffenreeks. Inhoud vastgesteld door JT (zie #533)."
   },
   {
     "id": "stof-buis-08",
-    "onderwerp": "stof nummer 8",
+    "onderwerp": "lucht",
     "categorie": "stoffen",
     "bestandsnaam": "stof-buis-08.webp",
     "pad": "img/stoffen/fotos/stof-buis-08.webp",
     "type": "foto",
     "weergave": null,
-    "beschrijving": "Reageerbuis met nummer 8 in een statiefklem. Heel weinig kleurloze vloeistof. Welke stof dit is, levert de docent nog aan.",
-    "bijschrift": "Stof nummer 8. Heel weinig kleurloze vloeistof.",
+    "beschrijving": "Reageerbuis 8 met lucht in een statiefklem. De lucht in de buis is niet zichtbaar.",
+    "bijschrift": "Buis 8: Lucht. De lucht in de buis is niet zichtbaar.",
     "geschikte_labs": [],
     "gebruikt_in": [],
     "onderwijsniveau": [
@@ -7322,22 +7331,23 @@
       "buis 8",
       "stof herkennen",
       "stof-buis-08",
-      "stoffen"
+      "stoffen",
+      "lucht"
     ],
     "licentie": "Eigen foto van Jan Tiemen Reinders",
     "licentiestatus": "eigen_werk",
-    "didactisch_gebruik": "Stof nummer 8. Heel weinig kleurloze vloeistof."
+    "didactisch_gebruik": "Reageerbuis 8 uit de genummerde stoffenreeks. Inhoud vastgesteld door JT (zie #533)."
   },
   {
     "id": "stof-buis-09",
-    "onderwerp": "stof nummer 9",
+    "onderwerp": "zout",
     "categorie": "stoffen",
     "bestandsnaam": "stof-buis-09.webp",
     "pad": "img/stoffen/fotos/stof-buis-09.webp",
     "type": "foto",
     "weergave": null,
-    "beschrijving": "Reageerbuis met nummer 9 in een statiefklem. Witte vaste stof onderin. Welke stof dit is, levert de docent nog aan.",
-    "bijschrift": "Stof nummer 9. Witte vaste stof onderin.",
+    "beschrijving": "Reageerbuis 9 met zout in een statiefklem. Witte vaste stof onderin.",
+    "bijschrift": "Buis 9: Zout. Witte vaste stof onderin.",
     "geschikte_labs": [],
     "gebruikt_in": [],
     "onderwijsniveau": [
@@ -7356,22 +7366,23 @@
       "buis 9",
       "stof herkennen",
       "stof-buis-09",
-      "stoffen"
+      "stoffen",
+      "zout"
     ],
     "licentie": "Eigen foto van Jan Tiemen Reinders",
     "licentiestatus": "eigen_werk",
-    "didactisch_gebruik": "Stof nummer 9. Witte vaste stof onderin."
+    "didactisch_gebruik": "Reageerbuis 9 uit de genummerde stoffenreeks. Inhoud vastgesteld door JT (zie #533)."
   },
   {
     "id": "stof-buis-10",
-    "onderwerp": "stof nummer 10",
+    "onderwerp": "hout (zaagsel)",
     "categorie": "stoffen",
     "bestandsnaam": "stof-buis-10.webp",
     "pad": "img/stoffen/fotos/stof-buis-10.webp",
     "type": "foto",
     "weergave": null,
-    "beschrijving": "Reageerbuis met nummer 10 in een statiefklem. Gele, schilferige vaste stof. Welke stof dit is, levert de docent nog aan.",
-    "bijschrift": "Stof nummer 10. Gele, schilferige vaste stof.",
+    "beschrijving": "Reageerbuis 10 met hout (zaagsel) in een statiefklem. Gele, schilferige vaste stof.",
+    "bijschrift": "Buis 10: Hout (zaagsel). Gele, schilferige vaste stof.",
     "geschikte_labs": [],
     "gebruikt_in": [],
     "onderwijsniveau": [
@@ -7390,22 +7401,25 @@
       "buis 10",
       "stof herkennen",
       "stof-buis-10",
-      "stoffen"
+      "stoffen",
+      "hout (zaagsel)",
+      "hout",
+      "zaagsel"
     ],
     "licentie": "Eigen foto van Jan Tiemen Reinders",
     "licentiestatus": "eigen_werk",
-    "didactisch_gebruik": "Stof nummer 10. Gele, schilferige vaste stof."
+    "didactisch_gebruik": "Reageerbuis 10 uit de genummerde stoffenreeks. Inhoud vastgesteld door JT (zie #533)."
   },
   {
     "id": "stof-buis-11",
-    "onderwerp": "stof nummer 11",
+    "onderwerp": "katoen (watten, gebleekt)",
     "categorie": "stoffen",
     "bestandsnaam": "stof-buis-11.webp",
     "pad": "img/stoffen/fotos/stof-buis-11.webp",
     "type": "foto",
     "weergave": null,
-    "beschrijving": "Reageerbuis met nummer 11 in een statiefklem. Wit, wollig poeder. Welke stof dit is, levert de docent nog aan.",
-    "bijschrift": "Stof nummer 11. Wit, wollig poeder.",
+    "beschrijving": "Reageerbuis 11 met katoen (watten, gebleekt) in een statiefklem. Witte, wollige vezels.",
+    "bijschrift": "Buis 11: Katoen (watten, gebleekt). Witte, wollige vezels.",
     "geschikte_labs": [],
     "gebruikt_in": [],
     "onderwijsniveau": [
@@ -7424,22 +7438,26 @@
       "buis 11",
       "stof herkennen",
       "stof-buis-11",
-      "stoffen"
+      "stoffen",
+      "katoen (watten, gebleekt)",
+      "katoen",
+      "watten",
+      "gebleekt"
     ],
     "licentie": "Eigen foto van Jan Tiemen Reinders",
     "licentiestatus": "eigen_werk",
-    "didactisch_gebruik": "Stof nummer 11. Wit, wollig poeder."
+    "didactisch_gebruik": "Reageerbuis 11 uit de genummerde stoffenreeks. Inhoud vastgesteld door JT (zie #533)."
   },
   {
     "id": "stof-buis-12",
-    "onderwerp": "stof nummer 12",
+    "onderwerp": "koffie",
     "categorie": "stoffen",
     "bestandsnaam": "stof-buis-12.webp",
     "pad": "img/stoffen/fotos/stof-buis-12.webp",
     "type": "foto",
     "weergave": null,
-    "beschrijving": "Reageerbuis met nummer 12 in een statiefklem. Bruin poeder. Welke stof dit is, levert de docent nog aan.",
-    "bijschrift": "Stof nummer 12. Bruin poeder.",
+    "beschrijving": "Reageerbuis 12 met koffie in een statiefklem. Bruin poeder.",
+    "bijschrift": "Buis 12: Koffie. Bruin poeder.",
     "geschikte_labs": [],
     "gebruikt_in": [],
     "onderwijsniveau": [
@@ -7458,22 +7476,23 @@
       "buis 12",
       "stof herkennen",
       "stof-buis-12",
-      "stoffen"
+      "stoffen",
+      "koffie"
     ],
     "licentie": "Eigen foto van Jan Tiemen Reinders",
     "licentiestatus": "eigen_werk",
-    "didactisch_gebruik": "Stof nummer 12. Bruin poeder."
+    "didactisch_gebruik": "Reageerbuis 12 uit de genummerde stoffenreeks. Inhoud vastgesteld door JT (zie #533)."
   },
   {
     "id": "stof-buis-13",
-    "onderwerp": "stof nummer 13",
+    "onderwerp": "spiritus",
     "categorie": "stoffen",
     "bestandsnaam": "stof-buis-13.webp",
     "pad": "img/stoffen/fotos/stof-buis-13.webp",
     "type": "foto",
     "weergave": null,
-    "beschrijving": "Reageerbuis met nummer 13 in een statiefklem. Donkerblauwe vloeistof. Welke stof dit is, levert de docent nog aan.",
-    "bijschrift": "Stof nummer 13. Donkerblauwe vloeistof.",
+    "beschrijving": "Reageerbuis 13 met spiritus in een statiefklem. Donkerblauwe vloeistof.",
+    "bijschrift": "Buis 13: Spiritus. Donkerblauwe vloeistof.",
     "geschikte_labs": [],
     "gebruikt_in": [],
     "onderwijsniveau": [
@@ -7492,22 +7511,23 @@
       "buis 13",
       "stof herkennen",
       "stof-buis-13",
-      "stoffen"
+      "stoffen",
+      "spiritus"
     ],
     "licentie": "Eigen foto van Jan Tiemen Reinders",
     "licentiestatus": "eigen_werk",
-    "didactisch_gebruik": "Stof nummer 13. Donkerblauwe vloeistof."
+    "didactisch_gebruik": "Reageerbuis 13 uit de genummerde stoffenreeks. Inhoud vastgesteld door JT (zie #533)."
   },
   {
     "id": "stof-buis-14",
-    "onderwerp": "stof nummer 14",
+    "onderwerp": "olie (olijfolie)",
     "categorie": "stoffen",
     "bestandsnaam": "stof-buis-14.webp",
     "pad": "img/stoffen/fotos/stof-buis-14.webp",
     "type": "foto",
     "weergave": null,
-    "beschrijving": "Reageerbuis met nummer 14 in een statiefklem. Lichtgele, heldere vloeistof. Welke stof dit is, levert de docent nog aan.",
-    "bijschrift": "Stof nummer 14. Lichtgele, heldere vloeistof.",
+    "beschrijving": "Reageerbuis 14 met olie (olijfolie) in een statiefklem. Heldere, lichtgele vloeistof.",
+    "bijschrift": "Buis 14: Olie (olijfolie). Heldere, lichtgele vloeistof.",
     "geschikte_labs": [],
     "gebruikt_in": [],
     "onderwijsniveau": [
@@ -7526,22 +7546,25 @@
       "buis 14",
       "stof herkennen",
       "stof-buis-14",
-      "stoffen"
+      "stoffen",
+      "olie (olijfolie)",
+      "olie",
+      "olijfolie"
     ],
     "licentie": "Eigen foto van Jan Tiemen Reinders",
     "licentiestatus": "eigen_werk",
-    "didactisch_gebruik": "Stof nummer 14. Lichtgele, heldere vloeistof."
+    "didactisch_gebruik": "Reageerbuis 14 uit de genummerde stoffenreeks. Inhoud vastgesteld door JT (zie #533)."
   },
   {
     "id": "stof-buis-15",
-    "onderwerp": "stof nummer 15",
+    "onderwerp": "kruidenblaadjes (gedroogde tijm)",
     "categorie": "stoffen",
     "bestandsnaam": "stof-buis-15.webp",
     "pad": "img/stoffen/fotos/stof-buis-15.webp",
     "type": "foto",
     "weergave": null,
-    "beschrijving": "Reageerbuis met nummer 15 in een statiefklem. Grijsbruine vaste stof onderin. Welke stof dit is, levert de docent nog aan.",
-    "bijschrift": "Stof nummer 15. Grijsbruine vaste stof onderin.",
+    "beschrijving": "Reageerbuis 15 met kruidenblaadjes (gedroogde tijm) in een statiefklem. Grijsbruine vaste stof onderin.",
+    "bijschrift": "Buis 15: Kruidenblaadjes (gedroogde tijm). Grijsbruine vaste stof onderin.",
     "geschikte_labs": [],
     "gebruikt_in": [],
     "onderwijsniveau": [
@@ -7560,22 +7583,26 @@
       "buis 15",
       "stof herkennen",
       "stof-buis-15",
-      "stoffen"
+      "stoffen",
+      "kruidenblaadjes (gedroogde tijm)",
+      "kruidenblaadjes",
+      "gedroogde",
+      "tijm"
     ],
     "licentie": "Eigen foto van Jan Tiemen Reinders",
     "licentiestatus": "eigen_werk",
-    "didactisch_gebruik": "Stof nummer 15. Grijsbruine vaste stof onderin."
+    "didactisch_gebruik": "Reageerbuis 15 uit de genummerde stoffenreeks. Inhoud vastgesteld door JT (zie #533)."
   },
   {
     "id": "stof-buis-16",
-    "onderwerp": "stof nummer 16",
+    "onderwerp": "iJzer (poeder)",
     "categorie": "stoffen",
     "bestandsnaam": "stof-buis-16.webp",
     "pad": "img/stoffen/fotos/stof-buis-16.webp",
     "type": "foto",
     "weergave": null,
-    "beschrijving": "Reageerbuis met nummer 16 in een statiefklem. Witte vaste stof onderin. Welke stof dit is, levert de docent nog aan.",
-    "bijschrift": "Stof nummer 16. Witte vaste stof onderin.",
+    "beschrijving": "Reageerbuis 16 met iJzer (poeder) in een statiefklem. Poeder onderin.",
+    "bijschrift": "Buis 16: IJzer (poeder). Poeder onderin.",
     "geschikte_labs": [],
     "gebruikt_in": [],
     "onderwijsniveau": [
@@ -7594,11 +7621,14 @@
       "buis 16",
       "stof herkennen",
       "stof-buis-16",
-      "stoffen"
+      "stoffen",
+      "iJzer (poeder)",
+      "iJzer",
+      "poeder"
     ],
     "licentie": "Eigen foto van Jan Tiemen Reinders",
     "licentiestatus": "eigen_werk",
-    "didactisch_gebruik": "Stof nummer 16. Witte vaste stof onderin."
+    "didactisch_gebruik": "Reageerbuis 16 uit de genummerde stoffenreeks. Inhoud vastgesteld door JT (zie #533)."
   },
   {
     "id": "indampen-foutvoorbeeld-voor",

@@ -350,15 +350,15 @@ function vraagCarnot(rnd) {
     const claim = kies(rnd, [Math.round(eta * 100) + tussen(rnd, 5, 15), Math.max(3, Math.round(eta * 100) - tussen(rnd, 5, 15))]), kan = claim / 100 < eta;
     return {niveau: 5, tag: 'kan dat?', vraag: `${p.wie} werkt tussen ${p.h} °C en ${p.k} °C. De maker zegt: het rendement is ${claim}%.`, groot: 'Kan dat?',
       beeld, stappen: [
-        getal('Maximaal rendement in procent', eta * 100, {eenheid: '%', tol: 0.02, tussen: true, hint: `η_max = 1 − ${Tk} : ${Th}. Reken eerst om naar kelvin: + 273.`}),
+        getal('Maximaal rendement in procent', eta * 100, {eenheid: '%', tol: 0.02, tussen: true, hint: `η_max = 1 − ${Tk} : ${Th}. Reken eerst om naar kelvin: + 273 (of + 273,15).`}),
         keuze(rnd, `Kan een rendement van ${claim}% hier?`, kan ? 'ja, het is lager dan het maximum' : 'nee, het is hoger dan het maximum', [kan ? 'nee, het is hoger dan het maximum' : 'ja, het is lager dan het maximum'],
           {hint: 'Geen enkele machine haalt meer dan het Carnot-rendement.'})],
-      uitleg: `η_max = 1 − ${Tk} : ${Th} = ${komma(eta * 100)}%. ${kan ? `${claim}% is lager, dus dat kan.` : `${claim}% is hoger. Dat kan niet: de maker overdrijft.`}`, kort: `max ${komma(eta * 100)}%: ${kan ? 'kan' : 'kan niet'}`};
+      uitleg: `η_max = 1 − ${Tk} : ${Th} = ${komma(eta * 100)}%. ${kan ? `${claim}% is lager, dus volgens Carnot kan het. ${p.m === 'centrale' ? 'Maar in het echt haalt een stoomcentrale ongeveer 45%. Wees dus kritisch op zo\'n claim.' : 'Een echte machine haalt wel duidelijk minder dan dit maximum.'}` : `${claim}% is hoger. Dat kan niet: de maker overdrijft.`}`, kort: `max ${komma(eta * 100)}%: ${kan ? `kan volgens Carnot${p.m === 'centrale' ? ' (een echte stoomcentrale haalt ongeveer 45%)' : ''}` : 'kan niet'}`};
   }
   return {niveau: 5, tag: 'Carnot', vraag: `${p.wie} werkt tussen ${p.h} °C (heet) en ${p.k} °C (koud).`, groot: 'Wat is het hoogst haalbare rendement?',
     beeld, stappen: [
-      getal('Hete temperatuur T_h', Th, {eenheid: 'K', tol: 0, tussen: true, hint: 'T (in K) = t (in °C) + 273'}),
-      getal('Koude temperatuur T_k', Tk, {eenheid: 'K', tol: 0, tussen: true, hint: 'T (in K) = t (in °C) + 273'}),
+      getal('Hete temperatuur T_h', Th, {eenheid: 'K', tol: 0, tussen: true, hint: 'T (in K) = t (in °C) + 273 (of + 273,15)'}),
+      getal('Koude temperatuur T_k', Tk, {eenheid: 'K', tol: 0, tussen: true, hint: 'T (in K) = t (in °C) + 273 (of + 273,15)'}),
       getal('Maximaal rendement in procent', eta * 100, {eenheid: '%', tol: 0.02, hint: `η_max = 1 − T_k : T_h = 1 − ${Tk} : ${Th}`})],
     uitleg: `η_max = 1 − ${Tk} : ${Th} = ${komma(eta, 3)} = ${komma(eta * 100)}%. Een echte machine haalt minder.`, kort: `η_max = ${komma(eta * 100)}%`};
 }
@@ -438,13 +438,8 @@ export function maakVraag(niveau, rnd = Math.random) {
   const n = niveau === 8 ? 1 + Math.floor(rnd() * 7) : niveau;
   return MAKERS[n](rnd);
 }
-/** Is een getal goed? Vergevingsgezind voor afronding: 1% (of de opgegeven tolerantie), minimaal 0,05. tol 0: exact (op 0,001). */
-export function getalGoed(stap, waarde) {
-  if (!Number.isFinite(waarde)) return false;
-  const a = Math.abs(stap.antwoord), tol = stap.tol ?? 0.01;
-  const marge = tol === 0 ? 0.001 : a < 1 ? a * Math.max(tol, 0.01) : Math.max(a * tol, 0.05);
-  return Math.abs(waarde - stap.antwoord) <= marge;
-}
+// Getalcontrole: gedeeld met de andere techniek-labs (afrondingsbewust, kelvin met 273 of 273,15).
+export {getalGoed} from '../oefenen/getal.js';
 /** Lees een getal zoals een leerling het typt: komma of punt, spaties, %. */
 export function leesGetal(t) {
   let s = String(t).trim().replace(/\s/g, '').replace(/^≈/, '').replace(/%$/, '');

@@ -27,8 +27,8 @@ export const METALEN=[
   {id:'ba',naam:'barium',s:'Ba',soort:'zeer onedel',kleur:'#d9dde1',oxide:[1,1],oxideNaam:'bariumoxide',oxideKleur:'#f4f4ef',zwaar:false,smelt:727},
 ];
 export const metaal=id=>{const m=METALEN.find(x=>x.id===id);if(!m)throw new RangeError('Onbekend metaal '+id);return m;};
-/* zware metalen (giftig, grote dichtheid) zoals de methode ze noemt */
-export const ZWAAR=['cadmium','kwik','lood','tin'];
+/* giftige zware metalen (grote dichtheid). Tin hoort hier niet bij: het wordt niet tot de giftige zware metalen gerekend. */
+export const ZWAAR=['cadmium','kwik','lood'];
 export const NIET_ZWAAR=['natrium','calcium','aluminium','magnesium','kalium'];
 export const CHROOM={id:'cr',naam:'chroom',s:'Cr',oxide:[2,3],oxideNaam:'chroomoxide'};
 
@@ -49,7 +49,7 @@ export const LEGERINGEN=[
   {id:'brons',naam:'brons',delen:[['koper',88],['tin',12]],toepassing:'standbeelden',eig:'harder dan koper en tin, beter bestand tegen water en makkelijk te gieten'},
   {id:'messing',naam:'messing',delen:[['koper',65],['zink',35]],toepassing:'waterkranen (installatietechniek)',eig:'goudkleurig, goed bestand tegen water en veel goedkoper dan goud'},
   {id:'soldeer',naam:'soldeer (soldeertin)',delen:[['tin',96],['zilver',3],['koper',1]],toepassing:'solderen van printplaten',eig:'laag smeltpunt, geleidt stroom'},
-  {id:'rvs',naam:'roestvast staal (rvs)',delen:[['ijzer',81],['chroom',12],['nikkel',6],['koolstof',1]],toepassing:'werkbladen en machines in keukens',eig:'roest niet: er ontstaat een beschermend laagje chroomoxide'},
+  {id:'rvs',naam:'roestvast staal (rvs)',delen:[['ijzer',74],['chroom',18],['nikkel',8]],toepassing:'werkbladen en machines in keukens',eig:'roest niet: er ontstaat een beschermend laagje chroomoxide'},
   {id:'goud14',naam:'14-karaats goud',delen:[['goud',58],['zilver',21],['koper',21]],toepassing:'sieraden en trouwringen',eig:'harder dan zuiver goud, dus minder krassen'},
 ];
 export const legering=id=>LEGERINGEN.find(x=>x.id===id);
@@ -101,8 +101,8 @@ export const VGL={
   elektrode:'C(s) + O₂(g) → CO₂(g)',
 };
 export const ALUMINIUM=[
-  {t:'Bauxiet',p:'Het erts bauxiet is een mengsel van aluminiumoxide en roest.',blok:'bauxiet',uit:null},
-  {t:'Scheiden',p:'Eerst haal je de roest eruit. Er blijft zuiver aluminiumoxide over.',blok:'scheiden',uit:'roest'},
+  {t:'Bauxiet',p:'Het erts bauxiet is een mengsel van aluminiumoxide en andere stoffen, vooral ijzeroxide.',blok:'bauxiet',uit:null},
+  {t:'Scheiden',p:'Eerst haal je de andere stoffen eruit. Dat afval heet rode modder. Er blijft zuiver aluminiumoxide over.',blok:'scheiden',uit:'rode modder'},
   {t:'Smelten',p:'Het aluminiumoxide wordt gesmolten in een groot bad.',blok:'smelten',uit:null},
   {t:'Elektrolyse',p:'Stroom ontleedt het gesmolten aluminiumoxide. De koolstofelektrode reageert met de zuurstof tot CO₂.',blok:'elektrolyse',uit:'CO₂'},
   {t:'Aluminium',p:'Onderin verzamelt zich vloeibaar aluminium. Er is heel veel elektrische energie voor nodig.',blok:'aluminium',uit:null},
@@ -110,7 +110,7 @@ export const ALUMINIUM=[
 export const STAAL=[
   {naam:'gietijzer',fe:'±96%',c:'veel (±4%)',eig:'heel hard maar breekbaar'},
   {naam:'constructiestaal',fe:'99,7%',c:'0,3%',eig:'een beetje buigzaam; de meest gebruikte staalsoort'},
-  {naam:'roestvast staal (rvs)',fe:'81%',c:'1%',eig:'met 12% chroom en 6% nikkel; roest niet'},
+  {naam:'roestvast staal (rvs)',fe:'±74%',c:'minder dan 0,1%',eig:'met ±18% chroom en ±8% nikkel; roest niet'},
 ];
 
 /* ---------- random ---------- */
@@ -124,11 +124,11 @@ const groot=s=>s.startsWith('ij')?'IJ'+s.slice(2):s[0].toUpperCase()+s.slice(1);
 
 export const LEVELS=[
   {id:1,title:'Eigenschappen, edel en onedel',ex:'goud · ijzer · natrium',desc:'Wat hebben metalen gemeen? Welke metalen zijn edel, onedel of zeer onedel?'},
-  {id:2,title:'Legeringen en karaat',ex:'brons · messing · 14 karaat',desc:'Herken legeringen en reken met karaat.'},
+  {id:2,title:'Legeringen en karaat',markering:'karaat: schoolexamen',ex:'brons · messing · 14 karaat',desc:'Herken legeringen en reken met karaat.'},
   {id:3,title:'Zware metalen',ex:'lood · kwik · cadmium',desc:'Welke metalen zijn zware metalen en waarom zijn ze schadelijk?'},
-  {id:4,title:'Corrosie',ex:'4 Fe + 3 O₂ → 2 Fe₂O₃',desc:'Wat is corrosie? Stel de vergelijking op voor de oxidatie van een metaal.'},
-  {id:5,title:'Beschermen tegen corrosie',ex:'verf · rvs · blik · gegalvaniseerd',desc:'Kies hoe je ijzer beschermt. Wat zijn blik en gegalvaniseerd ijzer?'},
-  {id:6,title:'IJzer en aluminium maken',ex:'hoogoven · elektrolyse',desc:'Ertsen, blokschema’s, de hoogoven en de elektrolyse van aluminiumoxide.'},
+  {id:4,title:'Corrosie',markering:'schoolexamen',ex:'4 Fe + 3 O₂ → 2 Fe₂O₃',desc:'Wat is corrosie? Stel de vergelijking op voor de oxidatie van een metaal.'},
+  {id:5,title:'Beschermen tegen corrosie',markering:'schoolexamen',ex:'verf · rvs · blik · gegalvaniseerd',desc:'Kies hoe je ijzer beschermt. Wat zijn blik en gegalvaniseerd ijzer?'},
+  {id:6,title:'IJzer en aluminium maken',markering:'schoolexamen',ex:'hoogoven · elektrolyse',desc:'Ertsen, blokschema’s, de hoogoven en de elektrolyse van aluminiumoxide.'},
   {id:7,title:'Staal en recycling',ex:'ruwijzer → staal · schroot',desc:'Soorten staal, niet-hernieuwbare ertsen en waarom je metalen recyclet.'},
   {id:8,title:'Alles door elkaar',ex:'metalen',desc:'Vragen uit alle onderdelen.'},
 ];
@@ -182,14 +182,21 @@ function l2(){
 
 /* L3 zware metalen */
 function l3(){
-  const v=kies(['welk','welk','schade','betekenis']);
+  const v=kies(['welk','niet','schade','schade','betekenis','kca','dichtheid']);
   if(v==='welk'){const z=kies(ZWAAR);return {tag:'zware metalen',ask:'Bij de verwerking van afval komen soms metalen in rivieren terecht.',big:'Welk metaal is een zwaar metaal?',beeld:{modus:'corrosie',metaal:'pb',omg:'water',tijd:0},
-    stappen:[keuze('Kies het zware metaal.',z,hussel(NIET_ZWAAR).slice(0,3),{kern:true,hint:'Zware metalen uit de methode: cadmium, kwik, lood en tin.'})]};}
+    stappen:[keuze('Kies het zware metaal.',z,hussel(NIET_ZWAAR).slice(0,3),{kern:true,hint:'Giftige zware metalen zijn cadmium, kwik en lood.'})]};}
+  if(v==='niet'){const z=kies(NIET_ZWAAR);return {tag:'zware metalen',ask:'Sommige metalen zijn giftig en hopen zich op in het milieu.',big:'Welk metaal is géén zwaar metaal?',beeld:{modus:'corrosie',metaal:'pb',omg:'water',tijd:0},
+    stappen:[keuze('Kies het metaal dat géén zwaar metaal is.',z,hussel(ZWAAR),{kern:true,hint:'Giftige zware metalen zijn cadmium, kwik en lood. De andere metalen hebben een kleine dichtheid.'})]};}
+  if(v==='kca')return {tag:'zware metalen',ask:'Een oude oplaadbare batterij bevat cadmium.',big:'Wat doe je met de lege batterij?',beeld:{modus:'corrosie',metaal:'pb',omg:'droog',tijd:0},
+    stappen:[keuze('Kies wat je doet.','Inleveren bij een inzamelpunt voor batterijen of klein chemisch afval.',['Bij het restafval gooien.','In de bak voor plastic doen.','Begraven in de tuin.'],{kern:true,hint:'Cadmium is een giftig zwaar metaal. Het mag niet in het milieu komen.'})]};
+  if(v==='dichtheid')return {tag:'zware metalen',ask:'Lood heeft een dichtheid van 11,3 g/cm³. Aluminium heeft een dichtheid van 2,7 g/cm³.',big:'Welk metaal is een zwaar metaal?',beeld:{modus:'corrosie',metaal:'pb',omg:'droog',tijd:0},
+    stappen:[keuze('Kies het zware metaal.','lood',['aluminium','allebei','geen van beide'],{kern:true,hint:'Zware metalen hebben een grote dichtheid: veel massa per cm³.'})]};
   if(v==='betekenis')return {tag:'zware metalen',ask:'Lood, kwik en cadmium heten zware metalen.',big:'Wat betekent ‘zwaar’ hier?',beeld:{modus:'corrosie',metaal:'pb',omg:'droog',tijd:0},
     stappen:[keuze('Kies de betekenis.','Ze hebben een grote dichtheid.',['Ze hebben een grote dichtheid.','Ze zijn moeilijk op te tillen.','Ze hebben een hoog smeltpunt.','Ze zijn duur.'],{kern:true,hint:'Zwaar zegt iets over de massa per cm³.'})]};
   const s=kies([['Tonijn bevat zware metalen, vooral kwik.','Kwik hoopt zich op in vissen; via de voedselketen komt het in je lichaam.'],
     ['Vroeger gebruikten mensen loodwit als make-up.','Lood hoopt zich op in het lichaam en is giftig.'],
-    ['Oude waterleidingen zijn soms van lood.','Er kan lood in het drinkwater komen; dat is schadelijk voor de gezondheid.']]);
+    ['Oude waterleidingen zijn soms van lood.','Er kan lood in het drinkwater komen; dat is schadelijk voor de gezondheid.'],
+    ['Vroeger zat er kwik in koortsthermometers. Die worden niet meer verkocht.','Kwik is giftig. Als zo’n thermometer breekt, komt er kwik in je huis en in het milieu.']]);
   return {tag:'schadelijk',ask:s[0],big:'Waarom is dat een probleem?',beeld:{modus:'corrosie',metaal:'pb',omg:'water',tijd:0},
     stappen:[keuze('Kies de beste uitleg.',s[1],['Zware metalen maken het voedsel zwaarder.','Zware metalen geven een vieze kleur, maar zijn onschadelijk.','Zware metalen zorgen dat water bevriest.'],{kern:true,hint:'Zware metalen zijn giftig. Kleine hoeveelheden kunnen zich ophopen.'})]};
 }
@@ -246,10 +253,10 @@ function l6(){
       keuze('Kies de vergelijking.',VGL.elektrolyse,['Al₂O₃(l) → 2 Al(l) + O₂(g)','2 Al₂O₃(l) → 4 Al(l) + 3 O(g)','Al₂O₃(l) → Al(l) + O₃(g)'],{kern:true,hint:'Links 6 O-atomen: dat zijn 3 O₂.',na:{stap:4}})]};
   if(v==='producten'){const p=kies([['slak','de vervuiling die je onderin apart aftapt'],['hoogovengas','de gassen die bovenin de oven verlaten'],['ruwijzer','het vloeibare ijzer dat je onderin aftapt']]);
     return {tag:'hoogoven',ask:`In de hoogoven: ${p[1]}.`,big:'Hoe heet dat?',beeld:{modus:'hoogoven',stap:4},stappen:[keuze('Kies het begrip.',p[0],['slak','hoogovengas','ruwijzer','cokes'],{kern:true,hint:'Onderin: ruwijzer en slak. Bovenin: hoogovengas. Cokes gaat erin.'})]};}
-  const s=kies([['roest','scheiden'],['CO₂','elektrolyse']]);
+  const s=kies([['rode modder','scheiden'],['CO₂','elektrolyse']]);
   return {tag:'blokschema',ask:'In het blokschema van de aluminiumproductie gaat bij twee blokken een stof naar buiten.',big:`Bij welk blok wordt ${s[0]} afgevoerd?`,beeld:{modus:'aluminium',stap:4},
     stappen:[keuze('Hoe lees je een blokschema?','van links naar rechts; in een blok staat een proces',['van links naar rechts; in een blok staat een proces','van rechts naar links; in een blok staat een stof','van onder naar boven; pijlen zijn processen'],{hint:'Bij de pijlen staan de stoffen, in de blokken de processen.'}),
-      keuze('Kies het blok.',s[1],['scheiden','smelten','elektrolyse'],{kern:true,hint:'Eerst gaat de roest uit het bauxiet. Bij de elektrolyse reageert de koolstofelektrode met zuurstof.'})]};
+      keuze('Kies het blok.',s[1],['scheiden','smelten','elektrolyse'],{kern:true,hint:'Eerst gaat de rode modder uit het bauxiet. Bij de elektrolyse reageert de koolstofelektrode met zuurstof.'})]};
 }
 
 /* L7 staal en recycling */
@@ -294,5 +301,8 @@ function reactieBij(q){const b=q.beeld||{};
   if(q.tag==='staal')return 'staal';
   return null;}
 const GEN={1:l1,2:l2,3:l3,4:l4,5:l5,6:l6,7:l7};
-export function maakVraag(level){const id=level===8?kies([1,2,3,4,5,6,7]):level;const q=GEN[id]();q.level=id;const r=reactieBij(q);if(r&&reactie(r))q.reactie=r;return q;}
+function maakEen(level){const id=level===8?kies([1,2,3,4,5,6,7]):level;const q=GEN[id]();q.level=id;const r=reactieBij(q);if(r&&reactie(r))q.reactie=r;return q;}
+/* Geen directe herhaling: dezelfde vraag komt niet twee keer achter elkaar (zoals R.vorige in evenwicht/app.js). */
+export const vraagSleutel=q=>JSON.stringify([q.level,q.tag,q.ask,q.big]);
+export function maakVraag(level,vorige){let q,n=0;do{q=maakEen(level);n++;}while(n<20&&vorige&&vraagSleutel(q)===vorige);return q;}
 export function stappenBijHulp(q,hulp){return hulp==='none'?q.stappen.filter(s=>s.kern):q.stappen;}

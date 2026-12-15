@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Additie aan alkenen</title>
+<title>Additie aan alkenen | Oefenlab</title>
 <link rel="canonical" href="https://jtreinders.nl/hoger-onderwijs/additie/index.html">
-<meta name="description" content="HBr, water, Br₂, H₂ en BH₃ aan een alkeen: voorspel het product, Markovnikov of niet, syn of anti, en bekijk het mechanisme als animatie. Voor het eerste jaar hbo/wo.">
+<meta name="description" content="HBr, water, Br₂, H₂ en BH₃ aan een alkeen: voorspel het product en bekijk het mechanisme als animatie. Voor hbo/wo jaar 1.">
 <link rel="stylesheet" href="../../gedeeld/oefenlab.css">
 <link rel="stylesheet" href="../../gedeeld/lab.css">
 <link rel="icon" href="data:,">
@@ -80,7 +80,7 @@
 <p>Wat je hier leert:</p>
 <ul><li>Je kunt bij de additie van HBr of water bepalen welk carbokation ontstaat en waarom.</li><li>Je kunt het product van de additie aan een alkeen geven.</li><li>Je kunt zeggen of een additie Markovnikov of anti-Markovnikov verloopt.</li><li>Je kunt zeggen of een additie syn of anti verloopt en wat dat betekent voor het product.</li><li>Je kunt kiezen welk reagens je nodig hebt voor een gewenst product.</li></ul>
 <p>Verwante onderdelen:</p>
-<ul><li><a href="../../hoger-onderwijs/stereolab/index.html">Stereochemie</a></li><li><a href="../../hoger-onderwijs/conformaties/index.html">Conformaties</a></li><li><a href="../../hoger-onderwijs/reactiemechanismen/index.html">Reactiemechanismen</a></li><li><a href="../../hoger-onderwijs/spectroscopie/index.html">Spectroscopie</a></li><li><a href="../../hoger-onderwijs/aromatische-substitutie/index.html">Aromatische substitutie</a></li></ul>
+<ul><li><a href="../../hoger-onderwijs/stereolab/index.html">Stereochemie</a></li><li><a href="../../hoger-onderwijs/conformaties/index.html">Conformaties</a></li><li><a href="../../hoger-onderwijs/reactiemechanismen/index.html">Substitutie en eliminatie (SN1, SN2, E1, E2)</a></li><li><a href="../../hoger-onderwijs/spectroscopie/index.html">Spectroscopie</a></li><li><a href="../../hoger-onderwijs/aromatische-substitutie/index.html">Aromatische substitutie</a></li></ul>
 </details>
 <!-- /over-dit-onderdeel -->
 <script type="module">
@@ -199,7 +199,7 @@ function renderOefen(){
     <p class="small">Een ronde is ${O.RONDE} vragen. Met ${O.BEHEERST} foutloos beheers je het niveau.</p></section>`;
   $('#left').querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>{R={niveau:b.dataset.start,i:0,goed:0,fout:0,hints:0,hulp:0,reeks:0,res:[]};nieuweVraag();});
 }
-function nieuweVraag(){const v=O.maakVraag(R.niveau);Q={v,stappen:O.stappenBij(v,R.hulp),stap:0,fout:false,gekozen:{},klaar:false};leeg('Na je antwoord zie je hier het mechanisme');render();window.scrollTo({top:0});}
+function nieuweVraag(){if(!(R.gezien instanceof Set))R.gezien=new Set();const v=O.maakVraag(R.niveau,Math.random,R);R.vorige=O.vraagSleutel(v);R.gezien.add(R.vorige);Q={v,stappen:O.stappenBij(v,R.hulp),stap:0,fout:false,gekozen:{},klaar:false};leeg('Na je antwoord zie je hier het mechanisme');render();window.scrollTo({top:0});}
 function hintHtml(s){if(R.hulp===2||!s.hint)return '';if(R.hulp===1&&!Q.hintGezien?.[s.id])return `<div><button class="link hintbtn" type="button" data-hint="${s.id}">Hint</button></div>`;return `<p class="hand">${esc(s.hint)}</p>`;}
 function renderVraag(){
   const v=Q.v,n=NIV(R.niveau);

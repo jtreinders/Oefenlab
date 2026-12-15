@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rekenen met formules</title>
+<title>Rekenen met formules | Oefenlab</title>
 <link rel="canonical" href="https://jtreinders.nl/natuurkunde/rekenen-met-formules/index.html">
 <meta name="description" content="Oefen rekenen met natuurkundeformules in vijf stappen: gegeven, gevraagd, formule, berekening en antwoord. Met de Binas van jouw niveau, van vmbo-basis tot vwo.">
 <link rel="stylesheet" href="../../gedeeld/oefenlab.css">
@@ -141,7 +141,7 @@ table.kaart td.f{font-weight:700;white-space:nowrap;font-variant-numeric:tabular
 <p>Oefen de vijf stappen: gegeven, gevraagd, formule, berekening en antwoord. Van snelheid en kracht tot schakelingen, warmte, lenzen en golven, met de Binas van jouw niveau.</p>
 <p>Natuurkunde · NaSk basis · beide</p>
 <p>Verwante onderdelen:</p>
-<ul><li><a href="../../natuurkunde/waterlab/index.html">Water</a></li><li><a href="../../natuurkunde/nask-startlab/index.html">Starten met NaSk</a></li><li><a href="../../natuurkunde/oefenen-in-binas/index.html">Oefenen in Binas</a></li></ul>
+<ul><li><a href="../../natuurkunde/waterlab/index.html">Water</a></li><li><a href="../../natuurkunde/nask-startlab/index.html">Starten met NaSk</a></li><li><a href="../../natuurkunde/dichtheid/index.html">Dichtheid</a></li><li><a href="../../natuurkunde/oefenen-in-binas/index.html">Oefenen in Binas</a></li></ul>
 </details>
 <!-- /over-dit-onderdeel -->
 <script type="module">
@@ -236,7 +236,7 @@ function renderOefen(){
   $('#left').querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>startRonde(b.dataset.start));
   koppelNamen();koppelExamen();
 }
-function startRonde(id){R={level:id,i:0,goed:0,fout:0,hints:0,support:'full',streak:0,res:[]};nieuweVraag();}
+function startRonde(id){R={level:id,i:0,goed:0,fout:0,hints:0,support:'full',streak:0,res:[]};$('#score').textContent='';nieuweVraag();}
 function nieuweVraag(){
   const L=LEVELS.find(l=>l.id===R.level);
   const q=K.maakVraag(L.fam,NV,{examen:examenAan()});

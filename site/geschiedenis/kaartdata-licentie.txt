@@ -1,0 +1,24 @@
+Kaartgegevens voor de geschiedenislabs (Grenzen door de tijd, Handelsroutes)
+=============================================================================
+
+land.js, land-europa.js, land-lage-landen.js
+  Bron: Natural Earth (https://www.naturalearthdata.com/), publiek domein.
+  - Land en landsgrenzen: npm-pakket world-atlas 2.0.2 (Natural Earth 4.1.0, schaal 1:110m, 1:50m en 1:10m).
+    De code van world-atlas valt onder de ISC-licentie; de gegevens zelf zijn publiek domein.
+  - Meren en rivieren: Natural Earth 1:50m en 1:10m, github.com/nvkelso/natural-earth-vector (publiek domein).
+  Bewerkt: uitgesneden, vereenvoudigd en compact opgeslagen.
+  Natural Earth vraagt geen naamsvermelding. Wij vermelden de bron toch: "Made with Natural Earth."
+
+relief-wereld.webp, relief-europa.webp, relief-lage-landen.webp
+  Bron: Natural Earth Shaded Relief Basic (SR_LR, 1:10m, versie 2.0.0), publiek domein,
+  github.com/nvkelso/natural-earth-raster. Bewerkt: alleen de schaduwkant, warm grijsbruin gekleurd,
+  uitgesneden en verkleind tot het bereik van land.js, land-europa.js en land-lage-landen.js.
+
+tijdreislab/grenzen.js
+  - Moderne grenzen (1815, 1923, 1993) en rivierlijnen: Natural Earth, publiek domein.
+  - Overige historische grenzen en de historische kust (Zuiderzee, polders, Haarlemmermeer, IJ, Flevomeer):
+    eigen intekening voor Oefenlab, met als richtlijn publiek-domeinkaarten (W.R. Shepherd, Historical Atlas,
+    1911 en 1923). Er is geen tekening uit een beschermde atlas of dataset overgenomen.
+    Vrij te gebruiken onder dezelfde voorwaarden als de rest van Oefenlab.
+
+Opnieuw bouwen: bronnen/geschiedenis-ontwikkelronde/kaartdata/README.md (niet online).

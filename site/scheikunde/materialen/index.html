@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Materialen</title>
+<title>Materialen – metalen, keramiek en kunststoffen | Oefenlab</title>
 <link rel="canonical" href="https://jtreinders.nl/scheikunde/materialen/index.html">
 <meta name="description" content="Materialen: metalen, keramiek, kunststoffen en composieten. Verklaar eigenschappen uit de opbouw, lees een materiaalkaart en reken aan composieten.">
 <link rel="stylesheet" href="../../gedeeld/oefenlab.css">
@@ -13,6 +13,10 @@
 .nivwrap a.nivlink{display:inline-flex;align-items:center;min-height:44px;padding:.2em 1em;font-weight:700;color:var(--ink);text-decoration:none}
 .stage{background:#fbfaf6}
 .stage-msg[hidden]{display:none}
+/* Smal scherm: de drie knoppen lopen door op een tweede regel; minder ronde hoeken, zodat geen knop wordt afgesneden. */
+@media (max-width:520px){.ma-modus{border-radius:12px}}
+/* Telefoon: as-getallen, astitels en het gekozen materiaal groter, zodat ze na het verkleinen nog ongeveer 11 px zijn. */
+@media (max-width:520px){.ma-svg .ma-as,.ma-svg .ma-at{font-size:22px}.ma-svg .ma-lab.on{font-size:23px}}
 .ma-beeld{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:10px}
 .ma-beeld[hidden]{display:none}
 .ma-svg{width:100%;height:100%}
@@ -64,6 +68,7 @@
   <details class="card docent uitklap">
     <summary>Voor de docent: model, aansluiting en keuzes</summary>
     <p><b>Aansluiting.</b> Materialen voor havo en vwo bovenbouw: metalen, keramiek, thermoplasten, thermoharders, elastomeren en composieten. Eigenschappen verklaren uit de opbouw (bros of vervormbaar, geleiding, smeltpunt), een materiaalkaart lezen, een materiaal kiezen bij eisen en de mengregel voor composieten. Vwo: stijfheid per gram en de vezelfractie terugrekenen. Methodeonafhankelijk; eigen teksten en opgaven.</p>
+    <p><b>Examenstof.</b> Eigenschappen verklaren uit de bouw (metaal, keramiek, thermoplast, thermoharder, composiet) hoort bij de CE-syllabus scheikunde. De materiaalkaart, de E-modulus, de mengregel, stijfheid per gram en de vezelfractie staan daar niet in: dat is verdieping (natuurkunde of NLT). In het leerpad staat bij die onderdelen "verdieping, geen examenstof".</p>
     <p><b>De waarden.</b> Dichtheid, elasticiteitsmodulus en temperaturen zijn typische waarden, afgerond. Echte materialen variëren per soort en bewerking; de waarde van koolstofvezel-epoxy geldt voor een plaat met vezels in meer richtingen. De mengregel langs de vezels (Voigt) en dwars erop (Reuss) zijn de gebruikelijke vereenvoudigingen. Rekenen aan rek en spanning staat in het Materialenlab bij natuurkunde.</p>
     <p><b>Links.</b> <code>#oefen</code>, <code>#vrij</code> en <code>#uitleg</code> openen dat tabblad; <code>?niveau=vwo</code> kiest vwo. Voortgang staat alleen in deze browser (<code>materialen-…</code>).</p>
   </details>
@@ -81,7 +86,7 @@
 <p>Wat je ziet:</p>
 <ul><li>Een materiaalkaart met dichtheid tegen stijfheid voor metalen, keramiek, kunststoffen en composieten.</li><li>De opbouw van elke soort materiaal, bijvoorbeeld een ionrooster dat breekt als een laag verschuift, en een composiet met vezels in een bindmiddel.</li></ul>
 <p>Verwante onderdelen:</p>
-<ul><li><a href="../../scheikunde/stoffenlab.html">Stoffen (onderbouw)</a></li><li><a href="../../scheikunde/scheidingslab.html">Scheidingsmethoden</a></li><li><a href="../../scheikunde/analyse/index.html">Analysetechnieken</a></li><li><a href="../../scheikunde/deeltjeslab.html">Atomen en ionen</a></li><li><a href="../../scheikunde/bindingen/index.html">Bindingen en roosters</a></li><li><a href="../../scheikunde/schoonmaak/index.html">Zeep en schoonmaken</a></li></ul>
+<ul><li><a href="../../scheikunde/stoffenlab.html">Stoffen (onderbouw)</a></li><li><a href="../../natuurkunde/dichtheid/index.html">Dichtheid</a></li><li><a href="../../scheikunde/scheidingslab.html">Scheidingsmethoden</a></li><li><a href="../../scheikunde/analyse/index.html">Analysetechnieken</a></li><li><a href="../../scheikunde/deeltjeslab.html">Atomen en ionen</a></li><li><a href="../../scheikunde/bindingen/index.html">Bindingen en roosters</a></li></ul>
 </details>
 <!-- /over-dit-onderdeel -->
 <script type="module" src="app.js"></script>

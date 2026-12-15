@@ -12,6 +12,12 @@ const oefenrouteGereed = new Set([
  'rk.v.001','rk.v.005','rk.v.025',
 ]);
 
+const verdiepteDoelen = {
+ 'rk.g.028':'De corrector toetst de waarde, de volledig vereenvoudigde vorm en de gemeenschappelijke deler van een voorstel. Op de hoogste tier toetst hij ook de keuze van een gelijkwaardig voorstel.',
+ 'rk.m.029':'Herkennen en berekenen van straal en diameter, twee cirkels vergelijken in dezelfde eenheid en het verschil tussen de diameters bepalen.',
+};
+const kwaliteitstest = 'bronnen/rekenlab/tests/kwaliteitsronde.test.mjs';
+
 const round4sPr = 700;
 const round4uPr = 762;
 const round4vPr = 778;
@@ -224,6 +230,7 @@ const rows=catalog.map(s=>{
  const activeRuntimeIds=active?[s.id]:reuse?.ids??legacy;
  // Elke actieve route gebruikt de gedeelde hint, antwoordfeedback,
  // Vrij proberen en reeksen met munten. Houd een inhoudelijk tekort apart.
+ const verdieping=verdiepteDoelen[s.id];
  const practiceReady=Boolean(reuse)||(active&&(!gap||oefenrouteGereed.has(s.id)));
  const explained=activeRuntimeIds.filter(heeftVakuitleg);
  const vakuitleg={
@@ -241,7 +248,7 @@ const rows=catalog.map(s=>{
  const sourcePr=release?{ '4s':{a:696,b:697}, '4t':{a:701,b:702}, '4u':{a:704,b:705}, '4v':{a:708,b:709} }[ronde][release[0]]:null;
  const visual=s.answerKinds.some(x=>['graph','coordinates'].includes(x))||/getallenlijn|diagram|aanzicht|uitslag|spiegel|hoek|figuur|graaf|grafiek|klok/i.test(s.label);
  const score=(s.domain==='Getallen'?30:s.domain==='Verhoudingen'?24:12)+Math.min(dependents(s.id),8)*4+(active?0:20)+(legacy.length?12:0)-(teacher?12:0)-(visual?8:0);
- return {id:s.id,label:s.label,domain:s.domain,learningGoal:s.description,schoolPlacement:{profile:s.placementProfile,status:s.placementStatus},status,workingGenerator:active||legacy.length>0||['rk.m.001','rk.m.002','rk.m.010',...Object.keys(fourM),...Object.keys(round4q)].includes(s.id),practiceReady,vakuitleg,fullGoalCovered,activeRuntimeIds,sourcePrototype:active?null:candidate?.[0]??null,evidence:source?[{source,tests:active&&binding?[binding[1]]:testsFor(source),boundary:reuse?.grens??gap??binding?.[3]??'Vijf tiers en varianten volgens runtimecontract; geen volledige curriculumvalidatie.'},...(!active&&candidate&&candidate[0]!==source?[{source:candidate[0],tests:testsFor(candidate[0]),boundary:candidate[1]}]:[])]:[],missing,answerForm:{catalog:s.answerKinds,implementation:release?.[2]??null},visualisation:{description:release?.[1]??null,needed:!!release||visual},development:{status,pr:release?integrationPr:null,sourcePr,contentAcceptance:release?`bronnen/rekenlab/bouwronde${ronde}-${release[0]}/acceptatiematrix.md`:null,technicalAcceptance:release?`bronnen/rekenlab/integratie${ronde}/acceptatie.md`:null},requiredTaskTypes:s.taskTypes,prerequisites:s.prerequisites,teacherReview:{requiredForStrategyClaim:teacher,automaticBoundary:'Alleen expliciet bevraagde eindantwoorden; geen strategie/proces/memorisatiebewijs.'},referenceLevels:{validatedClaims:[],status:'Geen referentieniveaucertificering uit generatorcode afgeleid; bronankers zijn voorlopige gedeeltelijke relaties.',sourceLinks:s.sourceLinks},dependencies:{technical:visual?['bestaande corrector','passende toegankelijke representatie beoordelen']:['bestaande exacte rekenkern','bestaande antwoordcontrole'],didactic:missing?[missing]:[],candidateFamilies:s.proposedFamilyIds},priority:{score,prerequisiteDependents:dependents(s.id),poVmboRelevance:s.placementProfile,reuse:active?'actieve maker':legacy.length?'gedeeltelijke bestaande maker':'nieuwe maker nodig',newPresentation:visual,riskOfOverclaim:teacher?'hoog':legacy.length?'middel':'afzonderlijk inhoudelijk beoordelen'},selectedForNextRound:selected.includes(s.id)};
+ return {id:s.id,label:s.label,domain:s.domain,learningGoal:s.description,schoolPlacement:{profile:s.placementProfile,status:s.placementStatus},status,workingGenerator:active||legacy.length>0||['rk.m.001','rk.m.002','rk.m.010',...Object.keys(fourM),...Object.keys(round4q)].includes(s.id),practiceReady,vakuitleg,fullGoalCovered,activeRuntimeIds,sourcePrototype:active?null:candidate?.[0]??null,evidence:source?[{source,tests:[...(active&&binding?[binding[1]]:testsFor(source)),...(verdieping?[kwaliteitstest]:[])],boundary:verdieping??reuse?.grens??gap??binding?.[3]??'Vijf tiers en varianten volgens runtimecontract; geen volledige curriculumvalidatie.'},...(!active&&candidate&&candidate[0]!==source?[{source:candidate[0],tests:testsFor(candidate[0]),boundary:candidate[1]}]:[])]:[],missing,answerForm:{catalog:s.answerKinds,implementation:release?.[2]??null},visualisation:{description:release?.[1]??null,needed:!!release||visual},development:{status,pr:release?integrationPr:null,sourcePr,contentAcceptance:release?`bronnen/rekenlab/bouwronde${ronde}-${release[0]}/acceptatiematrix.md`:null,technicalAcceptance:release?`bronnen/rekenlab/integratie${ronde}/acceptatie.md`:null},requiredTaskTypes:s.taskTypes,prerequisites:s.prerequisites,teacherReview:{requiredForStrategyClaim:teacher,automaticBoundary:'Alleen expliciet bevraagde eindantwoorden; geen strategie/proces/memorisatiebewijs.'},referenceLevels:{validatedClaims:[],status:'Geen referentieniveaucertificering uit generatorcode afgeleid; bronankers zijn voorlopige gedeeltelijke relaties.',sourceLinks:s.sourceLinks},dependencies:{technical:visual?['bestaande corrector','passende toegankelijke representatie beoordelen']:['bestaande exacte rekenkern','bestaande antwoordcontrole'],didactic:missing?[missing]:[],candidateFamilies:s.proposedFamilyIds},priority:{score,prerequisiteDependents:dependents(s.id),poVmboRelevance:s.placementProfile,reuse:active?'actieve maker':legacy.length?'gedeeltelijke bestaande maker':'nieuwe maker nodig',newPresentation:visual,riskOfOverclaim:teacher?'hoog':legacy.length?'middel':'afzonderlijk inhoudelijk beoordelen'},selectedForNextRound:selected.includes(s.id)};
 });
 const {baseline}=JSON.parse(fs.readFileSync(new URL('../historie/v219-baseline.json',import.meta.url)));
 const matrix={schemaVersion:2,baseline,generatorVersion,activeSkillCount:Object.keys(skills).length,catalogCount:rows.length,practiceReadyGoalCount:rows.filter(r=>r.practiceReady).length,completedGoalCount:rows.filter(r=>r.fullGoalCovered).length,scope:'Rekenen; ontwerpcatalogus is geen gevalideerde volledige curriculumdekking; legacy-overlap geeft geen ID- of bewijsomzetting.',rows};
@@ -255,7 +262,7 @@ const domains=[...new Set(rows.map(r=>r.domain))].map(domain=>{
 const readme=`# Actuele dekking van Rekenlab
 
 Rekenlab telt **${matrix.activeSkillCount} actieve vaardigheden** bij generator **${generatorVersion}**.
-Van de **${rows.length} ontwerpdoelen** hebben er **${matrix.practiceReadyGoalCount}** een beschikbare oefenroute en zijn er **${matrix.completedGoalCount} af**.
+Van de **${rows.length} ontwerpdoelen** hebben er **${matrix.practiceReadyGoalCount}** een oefenroute die aan de huidige criteria voldoet. Er zijn **${matrix.completedGoalCount} doelen af**.
 De routekolom telt ontwerpdoelen. Eén doel kan verschillende bestaande routes gebruiken of een route delen met een ander doel.
 
 | Domein | Ontwerpdoelen | Oefenroute gereed | Vakuitleg | Af |
@@ -268,6 +275,7 @@ ${Object.entries(statuses).map(([status,count])=>`| ${status.replaceAll('_',' ')
 
 Een doel is af als de leerling de vaardigheid kan oefenen met variatie, een hint en foutgerichte feedback,
 haar kan gebruiken in Vrij proberen en munten kan verdienen met een reeks. Er is ook vakuitleg met een voorbeeld.
+De kwaliteitsronde beoordeelt of hogere tiers een passende extra handeling vragen.
 Strategie-bewijs is geen voorwaarde voor deze telling. De bestaande bewijsgrenzen staan per doel in dekking.json.
 Overlap levert geen automatische beheersing op een ander ID op.
 

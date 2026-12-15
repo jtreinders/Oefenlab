@@ -3,12 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Boer in de Sahel</title>
+<title>Boer in de Sahel | Oefenlab</title>
 <link rel="canonical" href="https://jtreinders.nl/aardrijkskunde/boerenlab-sahel.html">
 <meta name="description" content="Serious game: run een kleine boerderij in de Sahel. Regen, oogst, geld, school en gezondheid – 25 jaar lang.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Kalam:wght@400;700&display=swap">
+<link rel="stylesheet" href="../gedeeld/lettertypen.css">
 <style>
 /* Vormgeving in de stijl van Oefenlab (Reactielab, Formulelab): papier, inktlijnen, Kalam als handschrift */
 :root{
@@ -132,9 +130,15 @@ button.item:hover:not(:disabled){border-color:var(--accent)}
 .akker .vlak{transition:stroke-width .15s}
 .akker:hover .vlak{stroke:var(--accent);stroke-width:5}
 .akker.dicht{cursor:not-allowed}
-.plant{transform-box:fill-box;transform-origin:50% 100%;transform:scale(.55);transition:transform 1.6s cubic-bezier(.2,.8,.3,1)}
-svg.groeit .plant,svg.geoogst .plant{transform:scale(1)}
-svg.geoogst .plant.mis{transform:scale(.6) rotate(-14deg);opacity:.75}
+.plant{pointer-events:none}
+.plant .volgroeid{opacity:.93}
+.plant .jong,.plant .eindoogst,.plant:has(.jong) .volgroeid{opacity:0}
+.plant:has(.jong) .jong{opacity:1}
+svg.groeit .plant .jong,svg.geoogst .plant .jong,svg.geoogst .plant .volgroeid{opacity:0}
+svg.groeit .plant .volgroeid,svg.geoogst .plant .eindoogst{opacity:1}
+svg.groeit .plant image{transition:opacity 1.2s ease}
+svg.groeit .plant.mis .volgroeid{opacity:.65;filter:saturate(.62)}
+@media(prefers-reduced-motion:reduce){svg.groeit .plant image{transition:none}}
 .opbrengst{font-family:var(--font-hand);font-weight:700;opacity:0;transition:opacity .4s, transform .8s;transform:translateY(8px);pointer-events:none}
 svg.geoogst .opbrengst{opacity:1;transform:none}
 .figuur{cursor:pointer}
@@ -199,7 +203,7 @@ table.t tr.som td{border-top:2px solid var(--ink);font-weight:700}
       <div class="info" id="info"></div>
     </aside>
     <section class="scene" aria-label="De boerderij">
-      <svg id="scene" viewBox="0 40 1400 840" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Tekening van de boerderij met akkers, huizen, vee en familie"></svg>
+      <svg id="scene" viewBox="0 40 1400 840" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Spelwereld van de boerderij met akkers, huizen, vee en familie"></svg>
     </section>
     <aside class="rechts" aria-label="Familie">
       <div class="rij" style="justify-content:space-between"><h2 id="famTitel">Familie</h2><span class="muted small" id="famSub"></span></div>
@@ -217,5 +221,7 @@ table.t tr.som td{border-top:2px solid var(--ink);font-weight:700}
 <script>
 /*__UI__*/
 </script>
+
+<script src="../terug.js" data-plek="linksonder" defer></script>
 </body>
 </html>

@@ -13,7 +13,7 @@ const bewaar = (k, v) => { try { localStorage.setItem(APP + '-' + k, JSON.string
 const RUSTIG = (() => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } })();
 const TRAAG = 40;                                   // het beeld draait 40 keer vertraagd
 const VAK = (getComputedStyle(document.body).getPropertyValue('--vak') || '#c2410c').trim() || '#c2410c';
-const KLEUR = {N: '#c0392b', S: '#2563eb', koper: '#b45309', koperLicht: '#f3c48b', lijn: '#94a3b8', inkt: '#16233b', grijs: '#64748b', ijzer: '#cbd5e1', goed: '#17703f', fout: '#b3261e'};
+const KLEUR = {N: '#c0392b', Z: '#2563eb', koper: '#b45309', koperLicht: '#f3c48b', lijn: '#94a3b8', inkt: '#16233b', grijs: '#64748b', ijzer: '#cbd5e1', goed: '#17703f', fout: '#b3261e'};
 const PI = Math.PI, TAU = 2 * PI;
 const px = (cx, r, a) => cx + r * Math.cos(a);
 const py = (cy, r, a) => cy - r * Math.sin(a);      // y in het beeld wijst omlaag
@@ -82,7 +82,14 @@ function stap(dtw) {
 }
 function frame(nu) {
   const dtw = Math.min(64, nu - laatste) / 1000; laatste = nu;
-  if (!gepauzeerd && !document.hidden) { stap(dtw); teken(); werkMetersBij(); }
+  if (!gepauzeerd && !document.hidden) {
+    // De meters in het beeld en de tabel Meetwaarden lopen gelijk: allebei hoogstens 4 keer per seconde nieuw.
+    const vers = performance.now() - meterKlok >= 250;
+    houdMeters = !vers;
+    stap(dtw); teken();
+    houdMeters = false;
+    if (vers) werkMetersBij(true);
+  }
   requestAnimationFrame(frame);
 }
 
@@ -122,7 +129,7 @@ function titel(t) { return `<text x="20" y="28" font-size="18" font-weight="700"
 /* ---------- gelijkstroommotor ---------- */
 function tekenDC(st = DCS, pr = DCP, opties = {}) {
   const {krachten = B.kracht && B.toonKrachten, meters = true} = opties;
-  const links = pr.mag > 0 ? 'N' : 'S', rechts = pr.mag > 0 ? 'S' : 'N';
+  const links = pr.mag > 0 ? 'N' : 'Z', rechts = pr.mag > 0 ? 'Z' : 'N';
   let s = titel(`Gelijkstroommotor, van voren gezien${B.bevroren ? '' : ` · ${TRAAG}× vertraagd`}`);
   s += magneet(24, 50, 110, 280, links) + magneet(506, 50, 110, 280, rechts);
   if (B.veld) for (let y = 78; y <= 302; y += 44) {
@@ -186,7 +193,13 @@ function commutatorInzet(st, pr) {
   if (vonk > 0) for (let i = 0; i < 5; i++) { const h = i * 1.25; s += `<line x1="${cx + r + 2}" y1="${cy}" x2="${cx + r + 2 + 16 * Math.cos(h)}" y2="${cy - 16 * Math.sin(h) - 4}" stroke="#eab308" stroke-width="3"/>`; }
   return s;
 }
+// Tijdens het afspelen houdt het beeld de meterstanden vast tot de tabel ook ververst (zie frame).
+let houdMeters = false;
+const meterGeheugen = new Map();
 function meterInzet(rijen, titelTekst = 'meters') {
+  const sleutel = titelTekst + '|' + rijen.map(r => r[0]).join('|');
+  if (houdMeters && meterGeheugen.has(sleutel)) rijen = meterGeheugen.get(sleutel);
+  else meterGeheugen.set(sleutel, rijen);
   let s = `<rect x="330" y="368" width="296" height="160" rx="12" fill="#f8fafc" stroke="${KLEUR.ijzer}"/><text x="344" y="392" font-size="16" font-weight="700" fill="${KLEUR.grijs}">${titelTekst}</text>`;
   rijen.forEach(([k, v, alarm], i) => {
     const y = 422 + i * 30;
@@ -197,7 +210,7 @@ function meterInzet(rijen, titelTekst = 'meters') {
 
 /* ---------- borstelloze motor ---------- */
 function stator(polen, opties = {}) {
-  // polen: [{hoek, pool:'N'|'S'|null, sterkte 0..1, label}]
+  // polen: [{hoek, pool:'N'|'Z'|null, sterkte 0..1, label}]
   let s = `<circle cx="${CX}" cy="${CY}" r="160" fill="none" stroke="${KLEUR.ijzer}" stroke-width="22"/>`;
   for (const p of polen) {
     const a = p.hoek, w = 17;
@@ -217,13 +230,13 @@ function tekenBL() {
   const veld = BLP.sensorDefect ? BLS.veldVast : BLS.veld;
   const ks = ((Math.round(veld / (PI / 3)) % 6) + 6) % 6, kn = (ks + 3) % 6;
   const aan = !BLP.open && Math.abs(BLS.I) > 0.01;
-  s += stator([0, 1, 2, 3, 4, 5].map(k => ({hoek: k * PI / 3, pool: aan && k === ks ? 'S' : aan && k === kn ? 'N' : null, label: 'UVWUVW'[k]})));
+  s += stator([0, 1, 2, 3, 4, 5].map(k => ({hoek: k * PI / 3, pool: aan && k === ks ? 'Z' : aan && k === kn ? 'N' : null, label: 'UVWUVW'[k]})));
   // rotor: magneet, noordpool in richting a
   const a = BLS.a, r = 66;
   const x0 = px(CX, r, a + PI / 2), y0 = py(CY, r, a + PI / 2), x1 = px(CX, r, a - PI / 2), y1 = py(CY, r, a - PI / 2);
   s += `<path d="M${x0} ${y0} A${r} ${r} 0 0 1 ${x1} ${y1} Z" fill="${KLEUR.N}"/>`;
-  s += `<path d="M${x1} ${y1} A${r} ${r} 0 0 1 ${x0} ${y0} Z" fill="${KLEUR.S}"/>`;
-  s += `<text x="${px(CX, 38, a)}" y="${py(CY, 38, a) + 9}" font-size="26" font-weight="700" text-anchor="middle" fill="#fff">N</text><text x="${px(CX, 38, a + PI)}" y="${py(CY, 38, a + PI) + 9}" font-size="26" font-weight="700" text-anchor="middle" fill="#fff">S</text>`;
+  s += `<path d="M${x1} ${y1} A${r} ${r} 0 0 1 ${x0} ${y0} Z" fill="${KLEUR.Z}"/>`;
+  s += `<text x="${px(CX, 38, a)}" y="${py(CY, 38, a) + 9}" font-size="26" font-weight="700" text-anchor="middle" fill="#fff">N</text><text x="${px(CX, 38, a + PI)}" y="${py(CY, 38, a + PI) + 9}" font-size="26" font-weight="700" text-anchor="middle" fill="#fff">Z</text>`;
   s += `<circle cx="${CX}" cy="${CY}" r="7" fill="${KLEUR.inkt}"/>`;
   if (B.veld && aan) s += pijl(px(CX, 60, veld + PI), py(CY, 60, veld + PI), px(CX, 60, veld), py(CY, 60, veld), VAK, 4, 14) + `<text x="${px(CX, 76, veld + .35)}" y="${py(CY, 76, veld + .35) + 6}" font-size="17" font-weight="700" text-anchor="middle" fill="${VAK}">B</text>`;
   s += `<rect x="${CX - 26}" y="${CY + 178}" width="52" height="16" rx="3" fill="${KLEUR.inkt}"/><text x="${CX + 34}" y="${CY + 192}" font-size="15" fill="${KLEUR.grijs}">sensor</text>`;
@@ -255,8 +268,8 @@ function tekenDS() {
   const polen = [];
   FASE_AS.forEach((as, k) => {
     const sterk = Math.abs(i[k]) * (DSP.aan ? Math.min(1.4, dsU()) : 0);
-    polen.push({hoek: as, pool: sterk > .05 ? (i[k] > 0 ? 'N' : 'S') : null, sterkte: Math.min(1, sterk), label: `L${k + 1}`});
-    polen.push({hoek: as + PI, pool: sterk > .05 ? (i[k] > 0 ? 'S' : 'N') : null, sterkte: Math.min(1, sterk), label: `L${k + 1}`});
+    polen.push({hoek: as, pool: sterk > .05 ? (i[k] > 0 ? 'N' : 'Z') : null, sterkte: Math.min(1, sterk), label: `L${k + 1}`});
+    polen.push({hoek: as + PI, pool: sterk > .05 ? (i[k] > 0 ? 'Z' : 'N') : null, sterkte: Math.min(1, sterk), label: `L${k + 1}`});
   });
   s += stator(polen);
   // kooianker
@@ -311,8 +324,8 @@ function klemmenbord(x, y) {
 function tekenRegel(R) {
   let s = titel('Stroomdraad in een magneetveld');
   const cx = 320, cy = 220;
-  const pos = {rechts: [[24, 70, 110, 300, 'N'], [506, 70, 110, 300, 'S']], links: [[24, 70, 110, 300, 'S'], [506, 70, 110, 300, 'N']],
-    omhoog: [[120, 400, 400, 80, 'N'], [120, 34, 400, 80, 'S']], omlaag: [[120, 400, 400, 80, 'S'], [120, 34, 400, 80, 'N']]};
+  const pos = {rechts: [[24, 70, 110, 300, 'N'], [506, 70, 110, 300, 'Z']], links: [[24, 70, 110, 300, 'Z'], [506, 70, 110, 300, 'N']],
+    omhoog: [[120, 400, 400, 80, 'N'], [120, 34, 400, 80, 'Z']], omlaag: [[120, 400, 400, 80, 'Z'], [120, 34, 400, 80, 'N']]};
   if (pos[R.B]) {
     for (const [x, y, w, h, p] of pos[R.B]) s += magneet(x, y, w, h, p);
     const hor = R.B === 'rechts' || R.B === 'links', d = R.B === 'rechts' || R.B === 'omlaag' ? 1 : -1;
@@ -374,11 +387,11 @@ $('#pauze').onclick = () => zetPauze(!gepauzeerd);
 zetPauze(gepauzeerd);
 function legenda() {
   const items = {
-    dc: `<span><i class="dot" style="background:${KLEUR.N}"></i>noordpool</span><span><i class="dot" style="background:${KLEUR.S}"></i>zuidpool</span><span>⊙ stroom naar je toe</span><span>⊗ stroom van je af</span><span style="color:${VAK};font-weight:700">→ F kracht</span>`,
-    bl: `<span><i class="dot" style="background:${KLEUR.N}"></i>noordpool</span><span><i class="dot" style="background:${KLEUR.S}"></i>zuidpool</span><span>U, V, W: spoelparen</span><span style="color:${VAK};font-weight:700">→ B veld van de stator</span>`,
-    ds: `<span>L1, L2, L3: de drie fasen</span><span><i class="dot" style="background:${KLEUR.N}"></i>N</span><span><i class="dot" style="background:${KLEUR.S}"></i>S</span><span style="color:${VAK};font-weight:700">→ draaiveld</span>`,
+    dc: `<span><i class="dot" style="background:${KLEUR.N}"></i>noordpool</span><span><i class="dot" style="background:${KLEUR.Z}"></i>zuidpool</span><span>⊙ stroom naar je toe</span><span>⊗ stroom van je af</span><span style="color:${VAK};font-weight:700">→ F kracht</span>`,
+    bl: `<span><i class="dot" style="background:${KLEUR.N}"></i>noordpool</span><span><i class="dot" style="background:${KLEUR.Z}"></i>zuidpool</span><span>U, V, W: spoelparen</span><span style="color:${VAK};font-weight:700">→ B veld van de stator</span>`,
+    ds: `<span>L1, L2, L3: de drie fasen</span><span><i class="dot" style="background:${KLEUR.N}"></i>N</span><span><i class="dot" style="background:${KLEUR.Z}"></i>Z</span><span style="color:${VAK};font-weight:700">→ draaiveld</span>`,
   };
-  $('#legenda').innerHTML = B.scene === 'regel' ? `<span><i class="dot" style="background:${KLEUR.N}"></i>noordpool</span><span><i class="dot" style="background:${KLEUR.S}"></i>zuidpool</span><span>⊙ naar je toe</span><span>⊗ van je af</span><span style="color:${VAK};font-weight:700">F kracht</span>` : items[B.soort];
+  $('#legenda').innerHTML = B.scene === 'regel' ? `<span><i class="dot" style="background:${KLEUR.N}"></i>noordpool</span><span><i class="dot" style="background:${KLEUR.Z}"></i>zuidpool</span><span>⊙ naar je toe</span><span>⊗ van je af</span><span style="color:${VAK};font-weight:700">F kracht</span>` : items[B.soort];
 }
 function caption(f, t) { $('#caption').innerHTML = `<div class="f">${f}</div><div class="hand">${t}</div>`; }
 
@@ -555,7 +568,7 @@ function renderOefen() {
     <p class="small">Je voortgang blijft bewaard in deze browser.</p></section>`;
   $('#left').querySelectorAll('[data-start]').forEach(b => b.onclick = () => startRonde(+b.dataset.start));
 }
-function startRonde(id) { R = {level: id, i: 0, goed: 0, fout: 0, hints: 0, support: 'full', streak: 0, res: []}; nieuweVraag(); }
+function startRonde(id) { R = {level: id, i: 0, goed: 0, fout: 0, hints: 0, support: 'full', streak: 0, res: []}; $('#score').textContent = ''; nieuweVraag(); }
 function motorBijVraag(v) {
   const t = v.big + ' ' + v.stappen.map(s => s.antwoord).join(' ');
   if (/borstelloze|positiesensor/i.test(t)) return 'bl';
@@ -579,7 +592,16 @@ function nieuweVraag() {
     caption(esc(v.onderwerp), 'Werk de stappen links uit.');
   }
   render();
-  ($('#left input') || $('#left .choice'))?.focus();
+  ($('#left input') || $('#left .choice'))?.focus({preventScroll: true});
+  vraagInBeeld();
+}
+/* Telefoon: het plakkende beeld (150 px) mag de vraag niet bedekken. Schuif de vraag net onder het beeld. */
+function vraagInBeeld() {
+  if (!matchMedia('(max-width:880px)').matches) return;
+  const l = document.getElementById('left'), v = document.querySelector('.viewer-card');
+  if (!l || !v) return;
+  const d = l.getBoundingClientRect().top - v.getBoundingClientRect().height - 8;
+  if (d < 0) window.scrollBy(0, d);
 }
 function supportDots() { const i = SUPPORT.indexOf(R.support); return `<span class="sup" title="Hoeveel hulp je krijgt">${[0, 1, 2].map(k => `<i class="${k <= 2 - i ? 'on' : ''}"></i>`).join('')} ${SUP_LABEL[R.support]}</span>`; }
 function hint(tekst) {
@@ -672,7 +694,7 @@ function renderResultaat() {
 function motor(soort, dc = {}, st = {}) { B.scene = 'motor'; B.bevroren = false; zetSoort(soort, false); herstelStoring(); storing = null; Object.assign(DCP, {U: 6, pol: 1, mag: 1, last: 0, commutator: true}, dc); Object.assign(DCS, st); }
 const WALK = [
   {t: '1. Stroom in een magneetveld', p: 'Loopt er stroom door een draad in een magneetveld, dan werkt er een kracht op de draad: de <b>lorentzkracht</b>. De kracht staat loodrecht op het veld én op de stroom. Hier komt de stroom naar je toe (⊙) en wijst het veld naar rechts: de draad wordt omhoog geduwd.', doe: () => { B.scene = 'regel'; B.regel = {B: 'rechts', I: 'uit', F: 'omhoog', toonF: true}; }},
-  {t: '2. De rechterhandregel', p: 'Strek je <b>rechterhand</b>. Je vingers wijzen in de richting van het magneetveld B (van N naar S). Je duim wijst in de richting van de stroom I. De kracht F komt loodrecht uit je <b>handpalm</b>. Hier gaat de stroom van je af (⊗): de kracht wijst omlaag.', doe: () => { B.scene = 'regel'; B.regel = {B: 'rechts', I: 'in', F: 'omlaag', toonF: true}; }},
+  {t: '2. De rechterhandregel', p: 'Strek je <b>rechterhand</b>. Je vingers wijzen in de richting van het magneetveld B (van N naar Z). Je duim wijst in de richting van de stroom I. De kracht F komt loodrecht uit je <b>handpalm</b>. Hier gaat de stroom van je af (⊗): de kracht wijst omlaag.', doe: () => { B.scene = 'regel'; B.regel = {B: 'rechts', I: 'in', F: 'omlaag', toonF: true}; }},
   {t: '3. Een spoel gaat draaien', p: 'Maak van de draad een spoel die kan draaien. In de ene zijde (A) gaat de stroom van je af, in de andere (B) naar je toe. De ene zijde wordt omlaag geduwd, de andere omhoog. Samen geven ze een draaiing: een <b>koppel</b>.', doe: () => motor('dc', {}, {a: 0.4, w: 0})},
   {t: '4. Het dode punt', p: 'Staan de zijden boven en onder, dan trekken de krachten de spoel uit elkaar. Ze draaien hem niet. Dat is het <b>dode punt</b>. Draait de spoel door, dan zouden de krachten hem terugtrekken. Behalve als de stroom op tijd omkeert.', doe: () => motor('dc', {}, {a: PI / 2, w: 0, wgem: 0})},
   {t: '5. De commutator', p: 'De <b>commutator</b> is een ring van twee koperen helften die meedraait met de spoel. Twee <b>koolborstels</b> drukken ertegen en voeren de stroom aan. Precies in het dode punt wisselen de helften van borstel: de stroom in de spoel keert om. Zo blijft de kracht de spoel dezelfde kant op draaien.', doe: () => motor('dc', {}, {a: 1.1, w: -200})},

@@ -44,6 +44,8 @@ jobs:
     timeout-minutes: 3
     outputs:
       basisbrowser: ${{ steps.selectie.outputs.basisbrowser }}
+      basisregressies: ${{ steps.selectie.outputs.basisregressies }}
+      browserbasis: ${{ steps.selectie.outputs.browserbasis }}
       rekenlab: ${{ steps.selectie.outputs.rekenlab }}
       rekenhuis: ${{ steps.selectie.outputs.rekenhuis }}
       nask: ${{ steps.selectie.outputs.nask }}
@@ -79,19 +81,28 @@ jobs:
         if: steps.tijd.outputs.doorgaan == 'true'
         id: selectie
         env:
-          VORIGE: ${{ github.event.before }}
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          if [ "$GITHUB_EVENT_NAME" = push ] && [[ "$VORIGE" =~ ^[0-9a-f]{40}$ ]] && [ "$VORIGE" != 0000000000000000000000000000000000000000 ]; then
-            # Alleen beperken als de vorige push echt gepubliceerd is. Na een
-            # mislukte/overgeslagen run ook eerder ongepubliceerd werk controleren.
-            if RUN=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/publiceer-automatisch.yml/runs?head_sha=$VORIGE&event=push&status=success&per_page=1" --jq '.workflow_runs[0].id // empty') && [ -n "$RUN" ] &&
-               gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN/jobs" --jq 'any(.jobs[]; .name == "publiceren" and .conclusion == "success")' | grep -qx true; then
-              if git fetch --depth=1 origin "$VORIGE" && git diff --no-renames --name-only "$VORIGE" HEAD > gewijzigd.txt; then
-                python3 .github/scripts/selecteer_publicatiecontroles.py < gewijzigd.txt >> "$GITHUB_OUTPUT"
-                exit 0
-              fi
+          # Vergelijk met de laatst aantoonbaar afgeronde publicatie, niet de
+          # vorige push. Een wachtende run kan door een latere merge vervallen.
+          # Herhaalde runs (rollback) en handmatige/nachtelijke runs blijven volledig.
+          if [ "$GITHUB_EVENT_NAME" = push ] && [ "${GITHUB_RUN_ATTEMPT:-1}" = 1 ]; then
+            if KANDIDATEN=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/publiceer-automatisch.yml/runs?branch=main&status=success&per_page=100" --jq '.workflow_runs | sort_by(.updated_at) | reverse | .[] | [.id, .head_sha] | @tsv'); then
+              while IFS=$'\t' read -r RUN BASIS; do
+                [[ "$RUN" =~ ^[0-9]+$ && "$BASIS" =~ ^[0-9a-f]{40}$ && "$BASIS" != 0000000000000000000000000000000000000000 ]] || continue
+                # Het verkeerde nacht-schema kan groen zijn zonder enige upload.
+                # Alleen een geslaagde daadwerkelijke upload + rooktest telt.
+                if gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN/jobs" --jq 'any(.jobs[]; (.name == "publiceren" or .name == "publiceren_opnieuw") and .conclusion == "success" and any(.steps[]?; .name == "Volledige actuele site publiceren" and .conclusion == "success") and any(.steps[]?; .name == "Beperkte HTTP-rooktest" and .conclusion == "success"))' | grep -qx true; then
+                  if git fetch --depth=1 origin "$BASIS" && git diff --no-renames --name-only "$BASIS" HEAD > gewijzigd.txt; then
+                    python3 .github/scripts/selecteer_publicatiecontroles.py < gewijzigd.txt >> "$GITHUB_OUTPUT"
+                    echo "browserbasis=$BASIS" >> "$GITHUB_OUTPUT"
+                    echo "Selectie vanaf laatst geslaagde publicatie: $BASIS" >> "$GITHUB_STEP_SUMMARY"
+                    exit 0
+                  fi
+                  break  # Als deze betrouwbare basis ontbreekt: test volledig.
+                fi
+              done <<< "$KANDIDATEN"
             fi
           fi
           python3 .github/scripts/selecteer_publicatiecontroles.py --alles >> "$GITHUB_OUTPUT"
@@ -101,6 +112,8 @@ jobs:
     if: needs.wijzigingen.outputs.doorgaan == 'true'
     uses: ./.github/workflows/controle-en-zip.yml
     with:
+      browserbasis: ${{ needs.wijzigingen.outputs.browserbasis }}
+      basisregressies: ${{ needs.wijzigingen.outputs.basisregressies == 'true' }}
       browsertests: ${{ needs.wijzigingen.outputs.basisbrowser == 'true' && (github.event_name != 'workflow_dispatch' || inputs.browsertests == true) }}
 
   rekenlab:
@@ -139,7 +152,7 @@ jobs:
       needs.basiscontrole.result == 'success' &&
       !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled')
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 60  # besluit JT 15-12-2026: grote uploads (800 bestanden) duren 25 minuten
     outputs:
       onbereikbaar: ${{ steps.upload.outputs.onbereikbaar }}
     # Dezelfde stappen gebruikt de tweede poging hieronder (YAML-anker).
@@ -199,7 +212,7 @@ jobs:
           JOB: ${{ github.job }}
         run: |
           if [ "$ONBEREIKBAAR" = true ] && [ "$JOB" = publiceren ]; then
-            echo '::warning::Server onbereikbaar vanaf deze computer; de upload wordt op een nieuwe computer herhaald.'
+            echo '::warning::De upload is nog niet afgerond (verbinding of tijdbudget); op een nieuwe computer wordt gecontroleerd hervat.'
           else
             echo '::error::Upload mislukt.'
             exit 1
@@ -220,12 +233,13 @@ jobs:
 
   # Besluit JT 10-12-2026: de server van de host weigert soms een GitHub-computer
   # (alle pogingen vanaf dat adres mislukken, een volgende run lukt wel). Was de
-  # server onbereikbaar, probeer dan precies één keer opnieuw op een nieuwe computer.
+  # server onbereikbaar of tijdbudget bereikt, hervat dan precies één keer op een nieuwe computer.
   publiceren_opnieuw:
     needs: [publiceren]
-    if: needs.publiceren.result == 'success' && needs.publiceren.outputs.onbereikbaar == 'true'
+    # always(): anders slaat GitHub deze job over zodra een eerdere job (bijv. rekenlab) is overgeslagen.
+    if: always() && needs.publiceren.result == 'success' && needs.publiceren.outputs.onbereikbaar == 'true'
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps: *publicatiestappen
 
   resultaat:

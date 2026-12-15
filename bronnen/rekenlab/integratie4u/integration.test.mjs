@@ -25,7 +25,7 @@ test('4U voegt zeven vrijgegeven vaardigheden toe aan 2.18.0', () => {
 test('Historische modellen, antwoorden en sessies uit 2.18.0 (volledig)', async () => {
   const fixture = JSON.parse(readFileSync(new URL('../historie/v218-baseline.json', import.meta.url)));
   assert.deepEqual(v218Variants, fixture.cohort);
-  await verifyBaseline(fixture, true);
+  await verifyBaseline(fixture, '2.19.0');
 });
 
 for (const id of round4uIds) {

@@ -3,17 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Turbinelab — Oefenlab Techniek</title>
+  <title>Turbines en centrales — Oefenlab Techniek</title>
   <meta name="description" content="Onderzoek stoom-, gas- en waterturbines, vergelijk voortstuwing en volg energiestromen in centrales.">
   <link rel="canonical" href="https://jtreinders.nl/techniek/turbinelab/index.html">
   <link rel="stylesheet" href="../../gedeeld/oefenlab.css">
   <link rel="stylesheet" href="../../gedeeld/lab.css">
   <link rel="stylesheet" href="../machines/stijl.css">
+  <link rel="stylesheet" href="../oefenen/oefenen.css">
 </head>
 <body data-vak="techniek" data-lab="turbinelab">
   <main class="wrap">
     <header class="top">
-      <h1 class="logo">Turbinelab <small>Turbines, voortstuwing en centrales</small></h1>
+      <h1 class="logo">Turbines en centrales <small>Stoom, gas, water en voortstuwing</small></h1>
       <nav class="tabs" role="tablist" aria-label="Werkvorm">
         <button id="tab-oefen" type="button" role="tab" data-tab="oefen" aria-controls="work" aria-selected="false">Oefenen</button>
         <button id="tab-vrij" type="button" role="tab" data-tab="vrij" aria-controls="work" aria-selected="true">Vrij proberen</button>
@@ -29,11 +30,11 @@
       <div id="work" class="left machine-work" role="tabpanel" aria-labelledby="tab-vrij"></div>
       <section class="viewer-card" aria-labelledby="module-title">
         <div class="machine-heading">
-          <h2 id="module-title">Turbinelab</h2>
+          <h2 id="module-title">Turbines en centrales</h2>
           <p id="machine-summary" class="small">Onderzoek stoom-, gas- en waterturbines, vergelijk voortstuwing en volg energiestromen in centrales.</p>
         </div>
         <div class="machine-visual">
-          <svg id="machine" viewBox="0 0 640 362" role="img" aria-label="Turbinelab"></svg>
+          <svg id="machine" viewBox="0 0 640 362" role="img" aria-label="Turbines en centrales"></svg>
           <p id="machine-snapshot" class="machine-snapshot" hidden></p>
         </div>
         <div id="machine-controls" class="vbar machine-controls">
@@ -54,18 +55,21 @@
       </section>
     </div>
     <details class="card machine-docent"><summary>Voor de docent</summary>
-      <p>Proefversie voor vmbo, mbo 2–4, havo/vwo en hbo-techniek. Leerlingen bekijken een onderdeel, wijzigen instellingen en gebruiken de metingen om hun verklaring te controleren.</p>
+      <p>De WKK-proef hergebruikt de Braytonkring om elektrisch vermogen te schatten. De restwarmte is beschikbaar voor het warmtenet voor zover vraag en wisselaarcapaciteit dit toelaten. Het stationaire model laat opstart en opslag buiten beschouwing. Achtergrond: <cite>U.S. EPA, Catalog of CHP Technologies, Section 3: Combustion Turbines</cite>.</p>
+      <p>Voor vmbo, mbo 2–4, havo/vwo en hbo-techniek. Leerlingen bekijken een onderdeel, wijzigen instellingen en gebruiken de metingen om hun verklaring te controleren.</p>
       <p>Dit lab gebruikt onderwijsmodellen. Gebruik de uitkomsten uitsluitend om principes te onderzoeken. Voor echte installaties gelden fabrikantgegevens, ontwerpberekeningen en veiligheidsprocedures.</p>
+      <p>Oefenen maakt de vragen uit hetzelfde model als Vrij proberen, met willekeurige startwaarden: wijs aan in de tekening, voorspel en test, stel in en reken in stappen. Alleen de meetwaarde die het antwoord geeft, is afgedekt. Een ronde heeft 6 vragen (5 foutloos = beheerst); <i>Alles door elkaar</i> heeft 10 vragen (8 foutloos). De hulp past zich aan, een fout antwoord krijgt een tweede kans en de voortgang blijft alleen in deze browser.</p>
+      <p>Modelgrenzen: de stoomturbine rekent stoom als ideaal gas (c = 2,08 kJ/(kg·K), γ = 1,3). Met stoomtabellen komt het asvermogen ongeveer 10% lager uit. Bij waterkracht is “Ideaal” een rendement van 100%: een denkbeeldige bovengrens, geen echte centrale.</p>
     </details>
   </main>
 
 <!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
 <details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
 <summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
-<p>Volg stoom, gas en water door een turbine. Vergelijk turbojet, turbofan en turboprop en onderzoek de energiebalans en kringloop van centrales. Voor vmbo, havo/vwo, mbo en hbo.</p>
+<p>Volg stoom, gas en water door een turbine. Vergelijk turbojet, turbofan en turboprop en onderzoek de energiebalans en kringloop van centrales. Voor vmbo, havo/vwo, mbo en hbo. Onderzoek warmteterugwinning en warmte-krachtkoppeling (WKK).</p>
 <p>Techniek · Energie en installaties · beide</p>
 <p>Verwante onderdelen:</p>
-<ul><li><a href="../../techniek/warmtepomplab/index.html">Warmtepomp en koelkast</a></li><li><a href="../../techniek/pompenlab/index.html">Pompenlab</a></li></ul>
+<ul><li><a href="../../techniek/installatietechnieklab/index.html">Installaties in huis</a></li><li><a href="../../techniek/duurzame-energielab/index.html">Zonnepanelen, wind en waterstof</a></li><li><a href="../../techniek/warmtepomplab/index.html">Warmtepomp en koelkast</a></li><li><a href="../../techniek/pompenlab/index.html">Pompen</a></li></ul>
 </details>
 <!-- /over-dit-onderdeel -->
 <script type="module">

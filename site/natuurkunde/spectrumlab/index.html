@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Spectrumlab</title>
+<title>Spectrum van waterstof | Oefenlab</title>
 <link rel="canonical" href="https://jtreinders.nl/natuurkunde/spectrumlab/index.html">
 <meta name="description" content="Laat het elektron van een waterstofatoom springen en zie welk licht er ontstaat. Oefen met c = λ · f, E = h · f, energieniveaus en spectraallijnen.">
 <link rel="stylesheet" href="../../gedeeld/oefenlab.css">
@@ -27,14 +27,20 @@
 .formules div{background:var(--wash);border-radius:10px;padding:10px 12px}
 .formules b{display:block;font-size:1.15rem}
 .eenheid{font-weight:700;color:var(--muted);align-self:center}
-@media (max-width:880px){.stage{height:340px}body.vraag-actief .stage{height:230px}}
+@media (max-width:880px){.stage{height:340px}body.vraag-actief .stage{height:150px}}
+@media (max-width:880px){
+  /* Tijdens een vraag: beeld 150 px (LABSTIJL), alleen de pauzeknop blijft, klein in de hoek van het beeld. */
+  body.vraag-actief .viewer-card .vbar{position:absolute;top:4px;left:4px;padding:0;border:0;z-index:1}
+  body.vraag-actief .viewer-card .vbar>:not(#pauze){display:none}
+  body.vraag-actief .viewer-card .vbar #pauze{background:var(--card)}
+}
 </style>
 <script src="../../gedeeld/onderwijsvisie.js" defer></script>
 </head>
 <body data-vak="natuurkunde">
 <div class="wrap">
   <header class="top">
-    <div style="min-width:0"><h1 class="logo">Spectrumlab <small>licht uit het waterstofatoom</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <div style="min-width:0"><h1 class="logo">Spectrum van waterstof <small>licht uit het waterstofatoom</small></h1><oefenlab-visie></oefenlab-visie></div>
     <span class="score" id="score" aria-live="polite"></span>
     <div class="nivwrap"><span>niveau</span><div class="seg" id="niv" role="group" aria-label="Niveau"><button type="button" data-n="vwo" aria-pressed="true">vwo</button><button type="button" data-n="hbo" aria-pressed="false">hbo/wo</button></div></div>
     <nav class="tabs" role="tablist" aria-label="Werkvorm">
@@ -72,7 +78,7 @@
 <details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
 <summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
 <p>Laat het elektron in een waterstofatoom springen en zie welke spectraallijn ontstaat. Reken met energieniveaus, fotonenergie, golflengte en frequentie. Met een niveau voor hbo/wo.</p>
-<p>Natuurkunde · Quantum en atomen · havo/vwo</p>
+<p>Natuurkunde · Quantum en atomen · vwo</p>
 <p>Wat je hier leert:</p>
 <ul><li>Je kunt met E = −13,6 eV / n² de energie van een niveau van waterstof berekenen en uitleggen waarom die negatief is.</li><li>Je kunt uitleggen dat bij een sprong een foton wordt uitgezonden of opgenomen met ΔE = h · f.</li><li>Je kunt met E = h · f en c = λ · f de frequentie en de golflengte van een foton berekenen.</li><li>Je kunt bij een golflengte het gebied (uv, zichtbaar, infrarood) en de kleur noemen.</li><li>Je kunt de reeksen van Lyman, Balmer en Paschen herkennen aan het laagste niveau.</li><li>Je kunt het verschil tussen een emissie- en een absorptiespectrum uitleggen en toepassen.</li><li>Je kunt rekenen met elektronvolt, joule en nanometer.</li></ul>
 <p>Verwante onderdelen:</p>

@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lassen</title>
+<title>Lassen – MIG/MAG, TIG en elektrode | Oefenlab</title>
 <link rel="canonical" href="https://jtreinders.nl/techniek/laslab/index.html">
-<meta name="description" content="Bekijk MIG/MAG-lassen, TIG-lassen, elektrodelassen en puntlassen. Herken de methodes, reken met vermogen en warmte-inbreng, en leer veilig lassen en lasfouten herkennen.">
+<meta name="description" content="Bekijk MIG/MAG-, TIG-, elektrode- en puntlassen. Herken de methodes, reken met warmte-inbreng en leer veilig lassen.">
 <link rel="stylesheet" href="../../gedeeld/oefenlab.css">
 <link rel="stylesheet" href="../../gedeeld/lab.css">
 <link rel="icon" href="data:,">
@@ -30,7 +30,11 @@
 .card h3{margin-top:6px}
 .formule{font-weight:700;font-variant-numeric:tabular-nums}
 @media (max-width:880px){
-  body.vraag-actief.beeld-nodig .stage{height:270px}
+  /* Tijdens een vraag: beeld 150 px (LABSTIJL, zoals #1565); alleen de pauzeknop blijft, klein in de hoek. */
+  body.vraag-actief .viewer-card .vbar{position:absolute;top:4px;right:4px;padding:0;border:0;z-index:1}
+  body.vraag-actief .viewer-card .vbar>:not(#speel){display:none}
+  body.vraag-actief .viewer-card .vbar #speel{background:var(--card)}
+  body.vraag-actief #left :is(input,.choice,button){scroll-margin-top:170px}
   body.vrij-actief .viewer-card{position:sticky;top:0;z-index:6;box-shadow:0 4px 10px rgba(0,0,0,.08)}
   body.vrij-actief .stage{height:230px;min-height:0}
   body.vrij-actief .caption,body.vrij-actief .legend{display:none}
@@ -38,7 +42,7 @@
 </style>
 <script src="../../gedeeld/onderwijsvisie.js" defer></script>
 </head>
-<body data-vak="natuurkunde">
+<body data-vak="techniek">
 <div class="wrap">
   <header class="top">
     <div style="min-width:0"><h1 class="logo">Lassen <small>vier methodes, warmte en veiligheid</small></h1><oefenlab-visie></oefenlab-visie></div>
@@ -80,7 +84,7 @@
 <details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
 <summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
 <p>Bekijk MIG/MAG-lassen, TIG-lassen, elektrodelassen en puntlassen. Herken de methodes, reken met de warmte-inbreng en leer veilig lassen en lasfouten herkennen.</p>
-<p>Techniek · Lassen en verbinden · geen</p>
+<p>Techniek · Lassen en verbinden · vmbo</p>
 <p>Wat je hier leert:</p>
 <ul><li>Je kunt MIG/MAG, TIG, elektrodelassen en puntlassen herkennen aan hun kenmerken.</li><li>Je kunt de onderdelen van een lasopstelling herkennen en zeggen wat ze doen.</li><li>Je kunt het vermogen van de lasboog berekenen met P = U · I.</li><li>Je kunt de warmte-inbreng berekenen en zeggen wat de lassnelheid doet.</li><li>Je kunt bij puntlassen rekenen met Q = I² · R · t.</li><li>Je kunt de gevaren van lassen noemen en zeggen hoe je je beschermt.</li><li>Je kunt een lasfout herkennen en zeggen wat je moet veranderen.</li></ul>
 </details>
@@ -98,7 +102,7 @@ const bewaar=(k,v)=>{try{localStorage.setItem(APP+'-'+k,JSON.stringify(v));}catc
 const MINDER=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 const komma=K.komma;
 const ink='#16233b',STAAL='#9aa4b1',RUPS='#7c8794',HEET='#f59e0b',GAS='#93c5fd',SLAK='#4b5563';
-const tekst=(x,y,t,o={})=>`<text x="${x}" y="${y}" font-size="${o.s||12}" ${o.a?`text-anchor="${o.a}"`:''} ${o.b?'font-weight="700"':''} fill="${o.k||ink}" class="mtxt">${esc(t)}</text>`;
+const tekst=(x,y,t,o={})=>`<text x="${x}" y="${y}" font-size="${o.s||12}" ${o.a?`text-anchor="${o.a}"`:''} ${o.b?'font-weight="700"':''} fill="${o.k||ink}" class="mtxt"${o.h?' paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round"':''}>${esc(t)}</text>`;
 
 /* ---------- toestand ---------- */
 const INST=lees('instellingen',{});
@@ -123,7 +127,7 @@ function boogSvg(){
   const gasNodig=m.id!=='bmbe',plusToorts=m.id!=='tig',rood='#dc2626',aanK=!A.verberg;
   const kabel=(d,k)=>`<path d="${d}" fill="none" stroke="#111827" stroke-width="6"/>`+(aanK?`<path d="${d}" fill="none" stroke="${k}" stroke-width="2" stroke-dasharray="6 6" stroke-dashoffset="${(-tijd*40)%12}"/>`:'');
   s+=`<g data-deel="apparaat"><rect x="330" y="296" width="120" height="78" rx="6" fill="#dbe4ee" stroke="${ink}" stroke-width="2"/><rect x="336" y="302" width="40" height="20" rx="3" fill="#0f172a"/>${tekst(356,317,`${o.U} V`,{a:'middle',s:11,b:true,k:'#86efac'})}`+
-    `<circle cx="348" cy="360" r="7" fill="#fff" stroke="${ink}" stroke-width="2"/>${tekst(348,364,plusToorts?'−':'+',{a:'middle',s:12,b:true})}<circle cx="378" cy="360" r="7" fill="#fff" stroke="${ink}" stroke-width="2"/>${tekst(378,364,plusToorts?'+':'−',{a:'middle',s:12,b:true})}${tekst(m.id==='mag'?336:390,338,'lasapparaat',{s:10,b:true,k:'#55647e'})}</g>`;
+    `<circle cx="348" cy="360" r="7" fill="#fff" stroke="${ink}" stroke-width="2"/>${tekst(348,364,plusToorts?'−':'+',{a:'middle',s:12,b:true})}<circle cx="378" cy="360" r="7" fill="#fff" stroke="${ink}" stroke-width="2"/>${tekst(378,364,plusToorts?'+':'−',{a:'middle',s:12,b:true})}${(m.id==='mag'?tekst(336,338,'lasapparaat',{s:10,b:true,k:'#55647e',h:1}):tekst(394,371,'lasapparaat',{s:10,b:true,k:'#55647e',h:1}))}</g>`;
   if(m.id==='mag')s+=`<g data-deel="haspel"><circle cx="426" cy="346" r="16" fill="#fff" stroke="${ink}" stroke-width="2"/><circle cx="426" cy="346" r="11" fill="none" stroke="#b45309" stroke-width="4"/><circle cx="426" cy="346" r="3" fill="${ink}"/><path d="M378 353 V340 H410" fill="none" stroke="#b45309" stroke-width="2"/></g>`;
   if(gasNodig)s+=`<g data-deel="fles"><rect x="262" y="306" width="30" height="68" rx="12" fill="${m.id==='tig'?'#64748b':'#4d7c0f'}" stroke="${ink}" stroke-width="2"/><rect x="270" y="294" width="14" height="14" fill="#9ca3af" stroke="${ink}"/><circle cx="292" cy="300" r="7" fill="#fff" stroke="${ink}" stroke-width="1.5"/></g>`+
     `<path d="M299 300 H316 V312 H330" fill="none" stroke="#2563eb" stroke-width="3"/>`;
@@ -144,22 +148,22 @@ function boogSvg(){
   if(m.id==='mag'){
     s+=gas()+boog+`<g data-deel="draad"><line x1="${xt}" y1="${PL.y-26}" x2="${xt}" y2="${PL.y-48}" stroke="#b45309" stroke-width="3"/></g>`;
     s+=`<g data-deel="toorts"><path d="M${xt-10} ${PL.y-48} L${xt+10} ${PL.y-48} L${xt+22} ${PL.y-120} L${xt+60} ${PL.y-170} L${xt+48} ${PL.y-178} L${xt+8} ${PL.y-128} L${xt-6} ${PL.y-120} Z" fill="#4b5563" stroke="${ink}" stroke-width="2"/></g><g data-deel="mondstuk"><rect x="${xt-12}" y="${PL.y-60}" width="24" height="14" rx="3" fill="#d1d5db" stroke="${ink}"/><rect x="${xt-3}" y="${PL.y-50}" width="6" height="5" fill="#b45309"/></g>`;
-    s+=kabel(`M${xt+54} ${PL.y-174} C${xt+110} ${PL.y-230} 470 200 426 330`,rood);
+    s+=kabel(`M${xt+54} ${PL.y-174} C${xt+100} ${PL.y-176} 470 200 426 330`,rood);   // kabel blijft onder de meetwaarden linksboven
   }else if(m.id==='tig'){
     s+=gas()+boog+`<g data-deel="elektrode"><line x1="${xt}" y1="${PL.y-24}" x2="${xt}" y2="${PL.y-46}" stroke="#6b7280" stroke-width="3"/></g>`;
     s+=`<g data-deel="toorts-tig"><path d="M${xt-11} ${PL.y-44} L${xt+11} ${PL.y-44} L${xt+14} ${PL.y-110} L${xt-14} ${PL.y-110} Z" fill="#4b5563" stroke="${ink}" stroke-width="2"/><rect x="${xt-9}" y="${PL.y-130}" width="18" height="22" rx="4" fill="#9ca3af" stroke="${ink}"/></g><g data-deel="mondstuk"><path d="M${xt-11} ${PL.y-44} L${xt+11} ${PL.y-44} L${xt+8} ${PL.y-30} L${xt-8} ${PL.y-30} Z" fill="#f5e6d3" stroke="${ink}" stroke-width="1.5"/></g>`;
     const sx=xt+18,sy=PL.y-6;s+=`<g data-deel="staaf"><line x1="${sx}" y1="${sy}" x2="${sx+80}" y2="${sy-60}" stroke="#d6a76c" stroke-width="4" stroke-linecap="round"/></g>`;
-    s+=kabel(`M${xt} ${PL.y-130} C${xt} 40 470 160 378 353`,'#93c5fd');
+    s+=kabel(`M${xt} ${PL.y-130} C${xt} 84 470 160 378 353`,'#93c5fd');
   }else{
     const lang=110-cyc*70;
     s+=boog+`<g data-deel="elektrode"><line x1="${xt}" y1="${PL.y-26}" x2="${xt+lang*0.35}" y2="${PL.y-26-lang}" stroke="#a16207" stroke-width="7" stroke-linecap="round"/><line x1="${xt}" y1="${PL.y-26}" x2="${xt+lang*0.35}" y2="${PL.y-26-lang}" stroke="#d6a76c" stroke-width="4" stroke-linecap="round"/></g>`;
     const hx=xt+lang*0.35,hy=PL.y-26-lang;
-    s+=`<g data-deel="houder"><path d="M${hx-8} ${hy+6} L${hx+8} ${hy-6} L${hx+50} ${hy-46} L${hx+38} ${hy-56} Z" fill="#111827" stroke="${ink}" stroke-width="2"/></g>`+kabel(`M${hx+44} ${hy-52} C${hx+90} ${hy-100} 470 200 378 353`,rood);
+    s+=`<g data-deel="houder"><path d="M${hx-8} ${hy+6} L${hx+8} ${hy-6} L${hx+50} ${hy-46} L${hx+38} ${hy-56} Z" fill="#111827" stroke="${ink}" stroke-width="2"/></g>`+kabel(`M${hx+44} ${hy-52} C${hx+90} ${Math.max(72,hy-100)} 470 200 378 353`,rood);
     for(let i=0;i<6;i++){const a=(i/6)*Math.PI+Math.PI+0.3,rr=14+((tijd*24+i*5)%10);s+=`<circle cx="${(xt+rr*Math.cos(a)).toFixed(1)}" cy="${(PL.y-14+rr*Math.sin(a)*0.6).toFixed(1)}" r="2.2" fill="#d1d5db" opacity=".8"/>`;}
   }
   s+=doorsnede(r);
-  if(A.waarden){s+=tekst(10,24,m.naam,{s:14,b:true})+tekst(10,42,`U = ${o.U} V · I = ${o.I} A · v = ${komma(o.v,1)} mm/s`,{s:12})+tekst(10,60,`P = ${komma(K.vermogen(o.U,o.I),0)} W · Q = ${komma(r.Q,2)} kJ/mm`,{s:12,b:true})+
-    tekst(10,78,`plaatdikte ${o.d} mm`,{s:12,k:'#55647e'});}
+  if(A.waarden){s+=tekst(10,24,m.naam,{s:14,b:true,h:1})+tekst(10,42,`U = ${o.U} V · I = ${o.I} A · v = ${komma(o.v,1)} mm/s`,{s:12,h:1})+tekst(10,60,`P = ${komma(K.vermogen(o.U,o.I),0)} W · Q = ${komma(r.Q,2)} kJ/mm`,{s:12,b:true,h:1})+
+    tekst(10,78,`plaatdikte ${o.d} mm`,{s:12,k:'#55647e',h:1});}
   return s;
 }
 function doorsnede(r){
@@ -372,7 +376,16 @@ function nieuweVraag(){
   if(!Q.zicht.some(Boolean))Q.zicht[Q.zicht.length-1]=true;
   Q.stap=Q.zicht.indexOf(true);
   beeldVoorVraag();render();
-  $('#left .choice, #left input')?.focus();
+  $('#left .choice, #left input')?.focus({preventScroll:true});
+  vraagInBeeld();
+}
+/* Telefoon: het plakkende beeld (150 px) mag de vraag en de gegevens niet bedekken. Schuif de vraag net onder het beeld. */
+function vraagInBeeld(){
+  if(!matchMedia('(max-width:880px)').matches)return;
+  const l=document.getElementById('left'),v=document.querySelector('.viewer-card');
+  if(!l||!v)return;
+  const d=l.getBoundingClientRect().top-v.getBoundingClientRect().height-8;
+  if(d<0)window.scrollBy(0,d);
 }
 function supportDots(){const i=SUPPORT.indexOf(R.support);return `<span class="sup" title="Hoeveel hulp je krijgt">${[0,1,2].map(k=>`<i class="${k<=2-i?'on':''}"></i>`).join('')} ${SUP_LABEL[R.support]}</span>`;}
 function hint(t){

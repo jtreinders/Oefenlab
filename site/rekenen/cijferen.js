@@ -12,19 +12,26 @@ const cijfers = (n, lengte) => String(n).padStart(lengte, ' ').split('');
 const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]));
 
 // ---------- opgaven ----------
-function maakOpgave(soort){
+function maakOpgave(soort, foutsoort){
  if(soort === 'optellen'){
-  const a = rnd(1000, 8999), b = rnd(100, 9999 - a > 999 ? 999 : 9999 - a);
+  const metOverdracht = foutsoort === 'onthouden';
+  const a = metOverdracht ? 10 * rnd(100, 899) + rnd(6, 9) : rnd(1000, 8999);
+  const b = metOverdracht ? 10 * rnd(10, 99) + rnd(6, 9) : rnd(100, 999);
   return {soort, a, b, uitkomst:a + b};
  }
  if(soort === 'aftrekken'){
   // Vaak met lenen, soms over een nul.
-  const a = Math.random() < .4 ? rnd(1, 9) * 1000 + rnd(0, 9) : rnd(1200, 9999);
-  const b = rnd(100, Math.min(a - 1, 999 + (a > 3000 ? 1000 : 0)));
+  const overNullen = foutsoort === 'lenen' || Math.random() < .4;
+  const a = overNullen ? rnd(1, 9) * 1000 + rnd(0, 9) : rnd(1200, 9999);
+  const b = rnd(100, Math.min(a - 1, foutsoort === 'lenen' ? 999 : 999 + (a > 3000 ? 1000 : 0)));
   return {soort, a, b, uitkomst:a - b};
  }
  if(soort === 'vermenigvuldigen'){
-  if(Math.random() < .5){ const a = rnd(23, 489), b = rnd(3, 9); return {soort, a, b, uitkomst:a * b}; }
+  if(foutsoort === 'onthouden' || (foutsoort !== 'plaats' && Math.random() < .5)){
+   const a = foutsoort === 'onthouden' ? 10 * rnd(2, 48) + rnd(6, 9) : rnd(23, 489);
+   const b = rnd(3, 9);
+   return {soort, a, b, uitkomst:a * b};
+  }
   const a = rnd(23, 89), b = rnd(12, 48); return {soort, a, b, uitkomst:a * b};
  }
  const d = rnd(3, 9), q = rnd(102, 999), r = rnd(0, d - 1);
@@ -140,7 +147,7 @@ function tekenDeelproducten(el, o){
     if(x !== r.juist){
      v.classList.add('cf-fout');
      if(r.fout && x === r.fout[0]) return {goed:false, cat:'plaats', tekst:'Let op de plaats.', uitleg:`Je vergat de nul: ${o.a} × ${t} = ${r.juist}, niet ${x}.`, veld:v};
-     return {goed:false, cat:'tafels', tekst:'Deze stap klopt nog niet.', uitleg:r.uitleg, veld:v};
+     return {goed:false, cat:r.id === 'tot' ? 'optellen' : 'tafels', tekst:'Deze stap klopt nog niet.', uitleg:r.uitleg, veld:v};
     }
     v.classList.add('cf-goed');
    }
@@ -208,6 +215,20 @@ function tekenStaart(el, o){
  };
 }
 
+function beoordeelSchatting(opgave, invoer){
+ const los = invoer.trim().replace(/\s/g, '');
+ const tekst = /^\d{1,3}(?:\.\d{3})+$/.test(los) ? los.replace(/\./g, '') : los.replace(',', '.');
+ const waarde = /^\d+(?:\.\d+)?$/.test(tekst) ? Number(tekst) : NaN;
+ const {a, b, soort, uitkomst} = opgave;
+ const bewerking = soort === 'optellen' ? (x, y) => x + y
+  : soort === 'aftrekken' ? (x, y) => x - y : (x, y) => x * y;
+ const stappen = soort === 'vermenigvuldigen' ? [10] : [10, 100];
+ const dichtbij = Math.abs(waarde - uitkomst) <= Math.max(0.2 * uitkomst, 10);
+ const rond = (n, stap) => Math.round(n / stap) * stap;
+ const afgerond = stappen.some(stap => bewerking(rond(a, stap), b < 10 ? b : rond(b, stap)) === waarde);
+ return {waarde, dichtbij, passend: dichtbij || afgerond};
+}
+
 // ---------- blok ----------
 export function startCijferen(root, soorten, routeId, motor = null){
  const kaart = document.createElement('section');
@@ -226,50 +247,69 @@ export function startCijferen(root, soorten, routeId, motor = null){
  const reeks = routeId ? rekenreeks(kaart, routeId) : null;
  const werk = kaart.querySelector('.cf-werk'), fb = kaart.querySelector('.cf-fb'), schatVak = kaart.querySelector('.cf-schat');
  let soort = soorten[0], som, schat = null, schatten = soorten.some(x => x !== 'staartdeling');
- let actief, huidig, foutGemaakt = false, afgerond = false;
- const fouten = {};
- const CAT = {onthouden:['optellen', 'het onthouden'], lenen:['aftrekken', 'het lenen'], aftrekken:['aftrekken', 'aftrekken'], optellen:['optellen', 'optellen per kolom'], tafels:['vermenigvuldigen', 'de tafels'], plaats:['vermenigvuldigen', 'de nul bij de tientallen'], past:['staartdeling', 'hoe vaak het past']};
+ let actief, huidig, foutGemaakt = false, afgerond = false, gericht;
+ const foutenInSom = new Set();
+ const fouten = new Map();
+ const CAT = {onthouden:'het onthouden', lenen:'het lenen', aftrekken:'aftrekken', optellen:'optellen per kolom', tafels:'de tafels', plaats:'de nul bij de tientallen', past:'hoe vaak het past'};
+ const openFouten = () => [...fouten.values()].sort((a, b) => b.aantal - a.aantal);
  function kiesSoort(){
+  gericht = null;
   if(soort !== 'door elkaar') return soort;
   const echte = soorten.filter(x => x !== 'door elkaar');
-  // Herhaal vaker wat fout ging: de soort met de meeste fouten krijgt de helft van de beurten.
-  const top = Object.entries(fouten).sort((a, b) => b[1] - a[1])[0];
-  if(top && Math.random() < .5 && echte.includes(CAT[top[0]][0])) return CAT[top[0]][0];
+  const top = openFouten()[0];
+  if(top && Math.random() < .5 && echte.includes(top.soort)){
+   gericht = top;
+   return top.soort;
+  }
   return echte[Math.floor(Math.random() * echte.length)];
  }
  function toonDiagnose(){
-  const d = kaart.querySelector('.cf-diagnose'), lijst = Object.entries(fouten).filter(e => e[1]).sort((a, b) => b[1] - a[1]);
-  d.textContent = lijst.length ? `Let op: ${lijst.slice(0, 2).map(([c, n]) => `${CAT[c][1]} (${n} keer fout)`).join(' en ')}.${soort === 'door elkaar' ? ' Je kunt extra sommen krijgen om de lastigste deelvaardigheid apart te oefenen.' : ''}` : '';
+  const d = kaart.querySelector('.cf-diagnose'), lijst = openFouten();
+  d.textContent = lijst.length ? `Extra oefenen met ${lijst.slice(0, 2).map(({soort: bewerking, cat, aantal}) => `${CAT[cat]} bij ${NAMEN[bewerking].toLowerCase()} (${aantal} ${aantal === 1 ? 'som' : 'sommen'})`).join(' en ')}.` : '';
  }
  function nieuw(){
-  const o = maakOpgave(kiesSoort()); fb.innerHTML = '';
+  const volgende = kiesSoort();
+  const o = maakOpgave(volgende, gericht?.cat); fb.innerHTML = '';
   actief = o.soort; huidig = o; foutGemaakt = false; afgerond = false;
+  foutenInSom.clear();
   som = o.soort === 'staartdeling' ? tekenStaart(werk, o) : o.soort === 'vermenigvuldigen' && o.b >= 10 ? tekenDeelproducten(werk, o) : tekenKolom(werk, o);
   schat = null; schatVak.innerHTML = '';
   if(schatten && o.soort !== 'staartdeling'){
    const teken = {optellen:'+', aftrekken:'−', vermenigvuldigen:'×'}[o.soort];
-   const exact = o.soort === 'optellen' ? o.a + o.b : o.soort === 'aftrekken' ? o.a - o.b : o.a * o.b;
-   schat = {exact, ok:false, tekst:`${o.a} ${teken} ${o.b}`};
+   schat = {ok:false, tekst:`${o.a} ${teken} ${o.b}`};
    schatVak.innerHTML = `<p class="ol-row"><label for="cf-schat">Schat eerst ${schat.tekst}. Rond de getallen af en reken uit: ongeveer</label> <input class="ol-input cf-breed" id="cf-schat" inputmode="numeric" autocomplete="off"></p>`;
    werk.hidden = true; focus(schatVak.querySelector('input'));
   } else werk.hidden = false;
  }
  function controleerAlles(){
   if(schat && !schat.ok){
-   const v = schatVak.querySelector('input'), x = Number(v.value.replace(/[\s.]/g, '').replace(',', '.'));
+   const v = schatVak.querySelector('input');
+   const {waarde: x, passend, dichtbij} = beoordeelSchatting(huidig, v.value);
    v.classList.remove('cf-fout', 'cf-goed');
    if(!v.value.trim()){ v.classList.add('cf-fout'); return {goed:false, tekst:'Schat eerst.', uitleg:'Rond elk getal af op een handig rond getal.', veld:v}; }
-   if(!(Math.abs(x - schat.exact) <= Math.max(0.2 * schat.exact, 10))){ v.classList.add('cf-fout'); return {goed:false, fout:true, tekst:`${x} ligt te ver van de echte uitkomst.`, uitleg:'Rond elk getal af op honderdtallen of tientallen en reken dan uit.', veld:v}; }
-   schat.ok = true; schat.waarde = x; v.classList.add('cf-goed'); v.readOnly = true; werk.hidden = false; magFocus = true;
+   if(!passend){
+    v.classList.add('cf-fout');
+    return {goed:false, fout:Number.isFinite(x), tekst:Number.isFinite(x) ? `${x} ligt te ver van de verwachte grootte.` : 'Vul een getal in.',
+     uitleg:huidig.soort === 'vermenigvuldigen' ? 'Rond de getallen van twee of drie cijfers af op tientallen. Laat één los cijfer staan.' : 'Rond beide getallen af op tientallen of honderdtallen en reken dan uit.', veld:v};
+   }
+   schat.ok = true; schat.waarde = x; schat.dichtbij = dichtbij; v.classList.add('cf-goed'); v.readOnly = true; werk.hidden = false; magFocus = true;
    focus(werk.querySelector('input'));
    return {goed:null, info:`Je schatting is ongeveer ${x}. Reken de som nu precies uit, onder elkaar.`};
   }
   const r = som.controleer();
-  if(r.goed && schat) r.uitleg += ` Je schatting was ${schat.waarde}: dat ligt in de buurt, dus de uitkomst kan kloppen.`;
+  if(r.goed && schat) r.uitleg += schat.dichtbij
+   ? ` Je schatting was ${schat.waarde}. Die ligt dicht bij de uitkomst.`
+   : ` Je schatting was ${schat.waarde}. De afgeronde getallen gaven hier een grove schatting. Vergelijk met de exacte uitkomst.`;
   return r;
  }
  function melding(r){
-  if(r.cat){ fouten[r.cat] = (fouten[r.cat] || 0) + 1; toonDiagnose(); }
+  if(r.cat && !foutenInSom.has(r.cat)){
+   foutenInSom.add(r.cat);
+   const sleutel = actief + ':' + r.cat;
+   const eerdere = fouten.get(sleutel);
+   fouten.set(sleutel, {sleutel, soort: actief, cat: r.cat, aantal: (eerdere?.aantal ?? 0) + 1});
+   toonDiagnose();
+  }
   if(r.goed === null){ fb.innerHTML = r.info ? `<div class="ol-feedback is-info"><span class="ol-fb-icon" aria-hidden="true">!</span><p>${esc(r.info)}</p></div>` : ''; return; }
   fb.innerHTML = `<div class="ol-feedback ${r.goed ? 'is-goed' : 'is-fout'}"><span class="ol-fb-icon" aria-hidden="true">${r.goed ? '✓' : '✗'}</span><p><strong>${r.goed ? 'Goed.' : 'Nog niet.'}</strong> ${esc(r.tekst)} ${esc(r.uitleg)}${r.goed ? ' Kies Nieuwe som om verder te oefenen.' : ' Verbeter en controleer opnieuw.'}</p></div>`;
   r.veld?.focus();
@@ -293,6 +333,12 @@ export function startCijferen(root, soorten, routeId, motor = null){
   melding(resultaat);
   if(resultaat.goed === true){
    afgerond = true;
+   if(gericht && !foutGemaakt){
+    const open = fouten.get(gericht.sleutel);
+    if(open.aantal === 1) fouten.delete(gericht.sleutel);
+    else open.aantal--;
+    toonDiagnose();
+   }
    reeks?.voltooid(VAARDIGHEID[actief], !foutGemaakt);
    bewijs(huidig, !foutGemaakt);
   }
@@ -311,4 +357,4 @@ export function startCijferen(root, soorten, routeId, motor = null){
 }
 
 // Voor tests.
-export const _test = {maakOpgave, kolomSom, staartStappen};
+export const _test = {maakOpgave, kolomSom, staartStappen, beoordeelSchatting};

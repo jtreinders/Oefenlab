@@ -739,3 +739,7 @@ R3W.87 x fout/bijzin/onnatuurlijk
 R3W.90 x fout/bijzin/onnatuurlijk
 R3W.92 x fout/bijzin/onnatuurlijk
 R3W.95 x fout/bijzin/onnatuurlijk
+# Audit Nederlands B (14-12-2026): geen goed taalvoorbeeld (Belgisch, vertaald of onnatuurlijk).
+2F.101 x taal: voor een lange tijd (anglicisme)
+1F.183 x taal: op de verkeerde trein (Belgisch)
+M1F.62 x taal: heel haar avontuur (onnatuurlijk)

@@ -31,6 +31,14 @@ def maak_site(html):
         'Vergelijkingen · Oplossen met grafieken': 'Los vergelijkingen op met tabellen en grafieken. Teken lijnen en zoek het snijpunt.',
         'Vergelijkingen · Inklemmen': 'Los vergelijkingen op door getallen uit te proberen en de oplossing steeds verder in te klemmen.',
         'Vergelijkingen · Formules en lijnen': 'Oefen formules bij grafieken en tabellen, het begingetal, het stijggetal en lineaire formules.',
+        'Vergelijkingen · Wat is een vergelijking?': 'Ontdek wat een vergelijking is en wat de oplossing betekent. Controleer een oplossing door in te vullen.',
+        'Vergelijkingen · De balansmethode': 'Los vergelijkingen op met de balansmethode: doe links en rechts hetzelfde.',
+        'Vergelijkingen · Minnen en kommagetallen': 'Los vergelijkingen op met negatieve getallen en kommagetallen, stap voor stap met de balansmethode.',
+        'Vergelijkingen · x aan beide kanten': 'Los vergelijkingen op met x aan beide kanten van het isgelijkteken, stap voor stap.',
+        'Vergelijkingen · Termen overbrengen': 'Los vergelijkingen sneller op door termen over te brengen naar de andere kant.',
+        'Vergelijkingen · Vergelijkingen met haakjes': 'Werk eerst de haakjes weg en los daarna de vergelijking op met de balansmethode.',
+        'Vergelijkingen · Alles door elkaar': 'Los allerlei vergelijkingen door elkaar op: met minnen, haakjes en x aan beide kanten.',
+        'Balansmethode oefenen': 'Oefen de balansmethode: los vergelijkingen stap voor stap op door links en rechts hetzelfde te doen.',
         'Vergelijkingen oplossen': 'Los vergelijkingen op met grafieken, inklemmen en de balansmethode. Met een leerpad, vrij proberen op de balans en uitleg.',
     }.get(titel, 'Oefen stap voor stap met ' + titel.replace('Vergelijkingen · ', '').lower() + '.')
     html = html.replace('</head>', '<meta name="description" content="' + escape(omschrijving, quote=True) + '">\n</head>')
@@ -45,5 +53,7 @@ def maak_site(html):
         html = re.sub(r'</title>\n?', lambda m: m.group(0) + '<link rel="canonical" href="https://jtreinders.nl/wiskunde/vergelijkingen/lijnen.html">\n', html, count=1)
     if titel == 'Vergelijkingen oplossen':
         html = html.replace('</head>', '  <link rel="canonical" href="https://jtreinders.nl/wiskunde/vergelijkingen/index.html">\n</head>')
+    # Titel voor tabblad en zoekmachines: met de naam van de site.
+    html = re.sub(r'<title>(.*?)</title>', lambda m: m.group(0) if 'Oefenlab' in m.group(1) else '<title>' + m.group(1) + ' | Oefenlab</title>', html, count=1)
     html = html.replace('</head>', VISIE + '</head>', 1)
     return html

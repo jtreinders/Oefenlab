@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Oefen met krachtpijlen, meten en rekenen. Bekijk de uitleg stap voor stap.">
-<title>Krachten tekenen</title>
+<meta name="description" content="Herken krachten en teken ze als pijl op schaal: aangrijpingspunt, richting en lengte. Meet met de geodriehoek.">
+<title>Krachten tekenen | Oefenlab</title>
 <link rel="canonical" href="https://jtreinders.nl/natuurkunde/krachten/krachten-tekenen.html">
 <link rel="stylesheet" href="../../gedeeld/oefenlab.css">
 <link rel="stylesheet" href="../../gedeeld/lab.css">
@@ -196,6 +196,14 @@ body.leerpad-actief #pijl,body.leerpad-actief #tray,body.leerpad-actief #traytek
 #somTools label{display:flex;gap:8px;align-items:center;flex-wrap:wrap;min-height:44px}
 #somKracht{font:inherit;width:7em;max-width:100%;min-height:44px;border:2px solid var(--line);border-radius:8px;padding:6px 8px}
 #somNul{width:22px;height:22px}
+
+#km-vwo .f-staal{fill:url(#km-raster-staal)}
+#km-vwo .f-hout{fill:url(#km-raster-hout)}
+#km-vwo .f-rood{fill:url(#km-rood)}
+#km-vwo .f-grond{fill:url(#km-raster-grond)}
+#km-vwo .f-karton{fill:url(#km-raster-karton)}
+#km-vwo .f-water{fill:url(#km-water);fill-opacity:.38}
+#km-vwo .f-licht{fill:url(#km-licht)}
 </style>
 <script src="../../gedeeld/animatie-bediening.js" data-animatie-anchor="#veld" data-animatie-restart="#afspelen"></script><script src="../../gedeeld/onderwijsvisie.js" defer></script>
 </head>
@@ -230,7 +238,7 @@ body.leerpad-actief #pijl,body.leerpad-actief #tray,body.leerpad-actief #traytek
       <p class="mobieltip" id="werkTip">Schuif het tekenvenster opzij als niet alles past. Buiten de pijl kun je scrollen. Gebruik de fijnregeling om te meten zonder je vinger voor de tekening.</p>
       <div class="tekenvenster" id="tekenvenster" tabindex="0" role="region" aria-label="Verschuifbaar tekenvenster" aria-describedby="werkTip">
       <div class="beeld" id="beeld">
-      <svg id="veld" viewBox="300 0 600 580" role="group" aria-label="Tekenveld">
+      <svg id="veld" viewBox="300 0 600 580" role="group" aria-label="Tekenveld"><defs><linearGradient id="km-staal" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#627484"/><stop offset="25%" stop-color="#b5c3cc"/><stop offset="50%" stop-color="#e7edf0"/><stop offset="75%" stop-color="#a8bac7"/><stop offset="100%" stop-color="#536577"/></linearGradient><linearGradient id="km-hout" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#80502d"/><stop offset="25%" stop-color="#c49056"/><stop offset="50%" stop-color="#e6be86"/><stop offset="75%" stop-color="#b88348"/><stop offset="100%" stop-color="#80502d"/></linearGradient><linearGradient id="km-rood" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#873627"/><stop offset="25%" stop-color="#cd563f"/><stop offset="50%" stop-color="#f28d65"/><stop offset="75%" stop-color="#c94431"/><stop offset="100%" stop-color="#833529"/></linearGradient><linearGradient id="km-grond" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#707e83"/><stop offset="25%" stop-color="#a6b0ae"/><stop offset="50%" stop-color="#d4dbd8"/><stop offset="75%" stop-color="#a0aaa6"/><stop offset="100%" stop-color="#687570"/></linearGradient><linearGradient id="km-karton" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#88623b"/><stop offset="25%" stop-color="#c1a06f"/><stop offset="50%" stop-color="#e5d1a1"/><stop offset="75%" stop-color="#c5a36d"/><stop offset="100%" stop-color="#896142"/></linearGradient><linearGradient id="km-water" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#e0f6fa"/><stop offset="25%" stop-color="#b5e3eb"/><stop offset="50%" stop-color="#9ed5e1"/><stop offset="75%" stop-color="#83c4d2"/><stop offset="100%" stop-color="#6eadbf"/></linearGradient><linearGradient id="km-licht" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#e2af4f"/><stop offset="25%" stop-color="#f7d88e"/><stop offset="50%" stop-color="#fff1c8"/><stop offset="75%" stop-color="#f4cd76"/><stop offset="100%" stop-color="#dba040"/></linearGradient><pattern id="km-raster-hout" patternUnits="userSpaceOnUse" width="96" height="48"><rect width="96" height="48" fill="url(#km-hout)"/><image href="../druk-beeld/hout.webp" width="96" height="48" preserveAspectRatio="xMidYMid slice" opacity=".72"/></pattern><pattern id="km-raster-staal" patternUnits="userSpaceOnUse" width="96" height="48"><rect width="96" height="48" fill="url(#km-staal)"/><image href="../druk-beeld/metaal.webp" width="96" height="48" preserveAspectRatio="xMidYMid slice" opacity=".72"/></pattern><pattern id="km-raster-grond" patternUnits="userSpaceOnUse" width="96" height="48"><rect width="96" height="48" fill="url(#km-grond)"/><image href="../druk-beeld/zand.webp" width="96" height="48" preserveAspectRatio="xMidYMid slice" opacity=".72"/></pattern><pattern id="km-raster-karton" patternUnits="userSpaceOnUse" width="96" height="48"><rect width="96" height="48" fill="url(#km-karton)"/><image href="../druk-beeld/kurk.webp" width="96" height="48" preserveAspectRatio="xMidYMid slice" opacity=".72"/></pattern></defs>
         <g id="alles">
         <rect class="tray" id="tray" x="-600" y="0" width="2100" height="62"/>
         <text class="traytekst" id="traytekst" x="470" y="38">Sleep de pijl naar de tekening</text>
@@ -409,11 +417,12 @@ body.leerpad-actief #pijl,body.leerpad-actief #tray,body.leerpad-actief #traytek
 <p>Wat je hier leert:</p>
 <ul><li>Je kunt soorten krachten herkennen en noemen wat een kracht kan veranderen: de vorm, de snelheid of de richting.</li><li>Je kunt een kracht tekenen als pijl met het juiste aangrijpingspunt, de juiste richting en een lengte volgens de krachtenschaal.</li><li>Je kunt het zwaartepunt van een voorwerp bepalen, ook door het voorwerp twee keer op te hangen.</li><li>Je kunt stabiel, labiel en indifferent evenwicht herkennen en uitleggen hoe je een voorwerp stabieler maakt.</li></ul>
 <p>Verwante onderdelen:</p>
-<ul><li><a href="../../natuurkunde/krachten/veren-krachtmeters.html">Veren en krachtmeters</a></li><li><a href="../../natuurkunde/krachten/krachten-samenstellen.html">Krachten samenstellen</a></li><li><a href="../../natuurkunde/constructielab/index.html">Bruggen en constructies</a></li><li><a href="../../natuurkunde/hefbomen-katrollen.html">Hefbomen en katrollen</a></li><li><a href="../../natuurkunde/druk.html">Druk</a></li></ul>
+<ul><li><a href="../../natuurkunde/krachten/veren-krachtmeters.html">Veren en krachtmeters</a></li><li><a href="../../natuurkunde/krachten/krachten-samenstellen.html">Krachten samenstellen</a></li><li><a href="../../natuurkunde/constructielab/index.html">Bruggen en constructies</a></li><li><a href="../../natuurkunde/hefbomen-katrollen.html">Hefbomen en katrollen</a></li><li><a href="../../natuurkunde/druk.html">Druk</a></li><li><a href="../../natuurkunde/drijvenlab/index.html">Drijven en zinken</a></li></ul>
 </details>
 <!-- /over-dit-onderdeel -->
 <script src="krachten-optellen.js"></script>
 <script src="krachten-beeldlaag.js"></script>
+<script src="krachten-veerunster.js"></script>
 <script>
 (function(){
 "use strict";
@@ -526,7 +535,18 @@ function sPara(){return '<g transform="translate(0 95)"><path class="f-rood rand
 function sLiftmens(){return '<path class="f-staal rand" d="M495 150H705V410H495Z"/><rect class="f-canvas rand" x="505" y="160" width="190" height="240"/><circle class="f-karton rand" cx="600" cy="245" r="18"/><path class="f-rood rand" d="M582 265H618V330H582Z"/><path class="lijn" d="M582 276L570 325 M618 276L630 325 M590 330V400H580 M610 330V400H620"/>'}
 
 // Het vectorbeeld blijft beschikbaar als de realistische beeldlaag niet laadt.
+if(window.KrachtenVeerunster){
+  sKrachtmeter=function(){return window.KrachtenVeerunster(S?.modus==='vrij')};
+}
 if(window.KrachtenBeeldlaag){
+  const b=window.KrachtenBeeldlaag;
+  const slee=sSlee,auto=sSleepauto,hellingVoor=sHelling,bootVoor=sBoot,bol=sBal,para=sPara;
+  sSlee=al=>b.sleep('slee',slee(al),al);
+  sSleepauto=al=>b.sleep('sleepauto',auto(al),al);
+  sHelling=al=>b.helling(hellingVoor(al),al,helling(al));
+  sBoot=mass=>b.boot(bootVoor(mass),(bootState(mass).draft-.44)*50);
+  sBal=()=>b.waterbol(bol());
+  sPara=()=>b.parachute(para());
   const beeld=(naam,orig)=>function(){return window.KrachtenBeeldlaag.omhul(naam,orig.apply(this,arguments))};
   sDoos=beeld('doos',sDoos);sLamp=beeld('lamp',sLamp);sBoek=beeld('boek',sBoek);sPot=beeld('bloempot',sPot);
   sLiftmens=beeld('lift',sLiftmens);sKar=beeld('kar',sKar);sWagen=beeld('winkelwagen',sWagen);sKist=beeld('kist',sKist);
@@ -678,7 +698,7 @@ function maakPool(){
     uitleg=gelijk?'Gelijke ladingen stoten elkaar af.':'Een positieve en een negatieve lading trekken elkaar aan.';soort='elektrische kracht'}
   var o=mengOpties(soort,KRACHTSOORTEN.filter(function(x){return x!=='zwaartekracht'||Math.random()<0.5}),4);
   if(o.indexOf(soort)<0)o[0]=soort;
-  return{herken:'pool',scene:sc,punt:null,hoek:0,mm:0,label:'',tekst:tekst,pijlen:'',
+  return{herken:'pool',scene:window.KrachtenBeeldlaag?window.KrachtenBeeldlaag.polen(sc,mag,L,R):sc,punt:null,hoek:0,mm:0,label:'',tekst:tekst,pijlen:'',
     vragen:[{vraag:'Trekken ze elkaar aan of stoten ze elkaar af?',opties:['ze trekken elkaar aan','ze stoten elkaar af'],goed:gelijk?1:0,uitleg:uitleg},
             {vraag:'Welke kracht werkt hier?',opties:o,goed:o.indexOf(soort),uitleg:KRACHTUITLEG[soort]}]};
 }
@@ -695,7 +715,7 @@ function puntVraag(goed,kand,vraag,uitleg){
   orde.forEach(function(k,i){svg+=zpPunt(g[k].x,g[k].y,LETTERS[i]);if(k===0)goedL=i});
   return{svg:svg,vraag:{vraag:vraag,opties:LETTERS.map(function(l){return 'punt '+l}),goed:goedL,uitleg:uitleg},goedPunt:g[0]};
 }
-function evTaak(o){return Object.assign({herken:'vwo',vwo:true,punt:null,hoek:0,mm:0,label:'',pijlen:''},o)}
+function evTaak(o){o.scene='<g id="km-vwo">'+o.scene+'</g>';return Object.assign({herken:'vwo',vwo:true,punt:null,hoek:0,mm:0,label:'',pijlen:''},o)}
 function maakOphangen(){
   for(var poging=0;poging<50;poging++){
     var n=6,V=[],c={x:600,y:350},a0=Math.random()*60;
@@ -772,7 +792,7 @@ function maakHerken(){
   if(soort==='effect'){
     var e=kies(EFFECTEN),v=[{vraag:'Waaraan zie je dat hier een kracht werkt?',opties:EFFECT.slice(),goed:e.goed,uitleg:e.uitleg}];
     if(e.kracht){var o=mengOpties(e.kracht,KRACHTSOORTEN,4);v.push({vraag:'Welke kracht zorgt hiervoor?',opties:o,goed:o.indexOf(e.kracht),uitleg:KRACHTUITLEG[e.kracht]})}
-    return{herken:'effect',scene:e.scene(),punt:null,hoek:0,mm:0,label:'',tekst:e.tekst,vragen:v,pijlen:''};
+    return{herken:'effect',scene:window.KrachtenBeeldlaag?window.KrachtenBeeldlaag.beeldenEffect(EFFECTEN.indexOf(e),e.scene()):e.scene(),punt:null,hoek:0,mm:0,label:'',tekst:e.tekst,vragen:v,pijlen:''};
   }
   if(soort==='evenwicht'){
     var q=kies(EVENWICHT),z=maak(q[0]),o2=mengOpties(q[2],KRACHTSOORTEN.filter(function(x){return x!=='zwaartekracht'}),4);

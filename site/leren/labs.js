@@ -225,7 +225,7 @@ window.LEREN_LABS = [
     banken: [{ bank: 'lassen', ld: ['methode', 'onderdelen', 'vermogen', 'inbreng', 'punt', 'veilig', 'fouten'] }] },
 
   /* ---------- hoger onderwijs ---------- */
-  { id: 'orbitallab', titel: 'Orbitalen', vak: 'hoger-onderwijs', bestand: '../hoger-onderwijs/orbitallab/index.html', oefen: 'tab',
+  { id: 'orbitallab', titel: 'Orbitalen en elektronenconfiguratie', vak: 'hoger-onderwijs', bestand: '../hoger-onderwijs/orbitallab/index.html', oefen: 'tab',
     banken: [{ bank: 'atoombouw', ld: ['kwantumgetallen', 'vormen', 'vulvolgorde', 'configuratie', 'edelgas', 'hund', 'ionen'] }] },
 
   { id: 'stereolab', titel: 'Stereochemie', vak: 'hoger-onderwijs', bestand: '../hoger-onderwijs/stereolab/index.html', oefen: 'tab',
@@ -233,7 +233,7 @@ window.LEREN_LABS = [
 
   { id: 'conformaties', titel: 'Conformaties', vak: 'hoger-onderwijs', bestand: '../hoger-onderwijs/conformaties/', oefen: 'hash',
     banken: [{ bank: 'conformaties', ld: ['newman', 'spanning', 'stoel', 'eengroep', 'cistrans'] }] },
-  { id: 'reactiemechanismen', titel: 'Reactiemechanismen', vak: 'hoger-onderwijs', bestand: '../hoger-onderwijs/reactiemechanismen/', oefen: 'hash',
+  { id: 'reactiemechanismen', titel: 'Substitutie en eliminatie (SN1, SN2, E1, E2)', vak: 'hoger-onderwijs', bestand: '../hoger-onderwijs/reactiemechanismen/', oefen: 'hash',
     banken: [{ bank: 'reactiemechanismen', ld: ['substraat', 'reagens', 'mechanisme', 'snelheid', 'product'] }] },
   { id: 'spectroscopie', titel: 'Spectroscopie', vak: 'hoger-onderwijs', bestand: '../hoger-onderwijs/spectroscopie/', oefen: 'hash',
     banken: [{ bank: 'spectroscopie', ld: ['tellen', 'integratie', 'splitsing', 'ligging', 'ir', 'structuur'] }] },
@@ -432,7 +432,7 @@ window.LEREN_LABS = [
   { id: 'bevolkingslab', titel: 'Bevolking', vak: 'aardrijkskunde', bestand: '../aardrijkskunde/bevolkingslab/index.html', oefen: 'tab',
     banken: [{ bank: 'bevolking', ld: ['piramide', 'natuurlijk', 'migratie', 'groei', 'vergrijzing', 'cohort', 'voorspellen'] }] },
 
-  { id: 'weerlab', titel: 'Weer en klimaat', vak: 'aardrijkskunde', bestand: '../aardrijkskunde/weerlab/index.html',
+  { id: 'weerlab', titel: 'Weer en klimaat', vak: 'aardrijkskunde', bestand: '../aardrijkskunde/weerlab/index.html', oefen: 'tab',
     banken: [{ bank: 'weer-en-klimaat', ld: ['afkoelen', 'regenschaduw', 'kringloop', 'landschap', 'klimaat'] }] },
 
   { id: 'evenwicht', titel: 'Chemisch evenwicht', vak: 'scheikunde', bestand: '../scheikunde/evenwicht/index.html', oefen: 'hash',
@@ -477,7 +477,7 @@ window.LEREN_LABS = [
     banken: [{ bank: 'nederlands-grammatica', ld: ['zn', 'lw', 'bn', 'vn', 'ww', 'vz', 'tw', 'vg', 'pv', 'wg', 'og', 'lv', 'mv'] }] },
 
   { id: 'nederlands-spelling', titel: 'Spelling, grammatica en stijl: alles', vak: 'nederlands', bestand: '../nederlands/spelling/index.html', oefen: 'tab',
-    banken: [{ bank: 'nederlands-spelling', ld: ['pv-tt', 'sterk-zwak', 'vt-zwak', 'vt-sterk', 'onregelmatig', 'vd', 'd-t', 'meervoud', 'verkleinwoord', 'bn', 'hoofdletters', 'de-het', 'verwijs', 'vergelijking', 'volledig', 'zinsopbouw', 'formuleren'] }, { bank: 'nederlands-grammatica', ld: ['soortww', 'ng', 'bijzin', 'betr'] }, { bank: 'nederlands-grammatica-2', ld: ['aanwvr', 'bijvbep', 'zdzin', 'bijvbijzin'] }, { bank: 'nederlands-stijl', ld: ['woordvorming', 'beeldspraak', 'stijlfiguren', 'stijlfouten', 'taalvarianten'] }, { bank: 'nederlands-spelling-2', ld: ['pv-bijzin', 'gw', 'engels', 'tijden', 'homofoon', 'leestekens', 'leenwoorden', 'koppelteken', 'tussenletters', 'aaneen'] }] },
+    banken: [{ bank: 'nederlands-spelling', ld: ['pv-tt', 'sterk-zwak', 'vt-zwak', 'vt-sterk', 'onregelmatig', 'vd', 'd-t', 'meervoud', 'verkleinwoord', 'bn', 'hoofdletters', 'de-het', 'verwijs', 'vergelijking', 'volledig', 'zinsopbouw', 'formuleren', 'email'] }, { bank: 'nederlands-grammatica', ld: ['soortww', 'ng', 'bijzin', 'betr'] }, { bank: 'nederlands-grammatica-2', ld: ['aanwvr', 'bijvbep', 'zdzin', 'bijvbijzin'] }, { bank: 'nederlands-woordenschat', ld: ['schooltaal'] }, { bank: 'nederlands-stijl', ld: ['woordvorming', 'beeldspraak', 'stijlfiguren', 'stijlfouten', 'taalvarianten'] }, { bank: 'nederlands-spelling-2', ld: ['pv-bijzin', 'gw', 'engels', 'tijden', 'homofoon', 'leestekens', 'leenwoorden', 'koppelteken', 'tussenletters', 'aaneen'] }, { bank: 'nederlands-lezen', ld: ['media'] }] },
 
   { id: 'nederlands-lezen', titel: 'Teksten lezen', vak: 'nederlands', bestand: '../nederlands/lezen/index.html', oefen: 'tab',
     banken: [{ bank: 'nederlands-lezen', ld: ['woordraden', 'tekstdoel', 'stappenplan', 'kernzin'] }] },
@@ -490,6 +490,9 @@ window.LEREN_LABS = [
 
   { id: 'nederlands-tekstverbanden', titel: 'Tekstverbanden', vak: 'nederlands', bestand: '../nederlands/tekstverbanden/index.html', oefen: 'tab',
     banken: [{ bank: 'nederlands-lezen', ld: ['tekstverband', 'hoofdbij'] }] },
+
+  { id: 'nederlands-verhalen', titel: 'Verhalen lezen', vak: 'nederlands', bestand: '../nederlands/verhalen-lezen/index.html', oefen: 'tab',
+    banken: [{ bank: 'nederlands-fictie', ld: ['fictie1', 'verteller', 'fictie2'] }] },
 
   { id: 'engels-grammatica', titel: 'Grammatica: alles (Engels)', vak: 'engels', bestand: '../engels/grammatica/index.html', oefen: 'tab',
     banken: [{ bank: 'engels-grammatica', ld: ['to-be', 'present-simple-s', 'have-got', 'present-simple-vragen', 'present-continuous', 'simple-of-continuous', 'past-simple-regelmatig', 'past-simple-onregelmatig', 'present-perfect', 'toekomst', 'can-must-should', 'a-an', 'meervoud', 'some-any', 'much-many', 'voornaamwoorden', 'trappen', 'woordvolgorde'] }] },

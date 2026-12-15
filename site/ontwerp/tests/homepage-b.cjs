@@ -150,9 +150,9 @@ function contrast(foreground, background) {
     assert.match(await page.locator('#results').innerText(),/Geen resultaten/);
     await reset();
   });
-  const DEKT = {vmbo:['vmbo','beide'],havo:['havo','havo/vwo','beide'],vwo:['vwo','havo/vwo','beide'],hoger:['hoger'],geen:['geen']};
+  const DEKT = {vmbo:['vmbo','beide'],havo:['havo','havo/vwo','beide'],vwo:['vwo','havo/vwo','beide'],mbo:['mbo'],hoger:['hoger'],geen:['geen']};
   const matches = (item, school, bouw) =>
-    (school === 'all' || DEKT[school].includes(item.schooltype) || (school === 'hoger' && item.hogeronderwijs === true)) &&
+    (school === 'all' || DEKT[school].includes(item.schooltype) || (school === 'mbo' && item.mbo === true) || (school === 'hoger' && item.hogeronderwijs === true)) &&
     (bouw === 'all' || item.bouw === bouw || (['onderbouw','bovenbouw'].includes(bouw) && item.bouw === 'beide'));
   await test('Schooltype, bouw en soort: onafhankelijke filters en alle combinaties', async () => {
     if (!finalHome) {
@@ -172,9 +172,10 @@ function contrast(foreground, background) {
       await reset();
       return;
     }
-    assert.deepEqual(await page.locator('#level option').evaluateAll(xs=>xs.map(x=>x.value)),['all','vmbo','havo','vwo','hoger','geen']);
+    const schooltypen = ['all','vmbo','havo','vwo','mbo','hoger','geen'];
+    assert.deepEqual(await page.locator('#level option').evaluateAll(xs=>xs.map(x=>x.value)),schooltypen);
     assert.deepEqual(await page.locator('#bouw option').evaluateAll(xs=>xs.map(x=>x.value)),['all','onderbouw','bovenbouw','geen']);
-    for (const school of ['all','vmbo','havo','vwo','hoger','geen']) {
+    for (const school of schooltypen) {
       await page.locator('#level').selectOption(school);
       for (const bouw of ['all','onderbouw','bovenbouw','geen']) {
         await page.locator('#bouw').selectOption(bouw);
@@ -198,16 +199,18 @@ function contrast(foreground, background) {
     assert.deepEqual(details,{missing:false,unclassified:true,deliberate:false,unknownSchool:0,unknownBouw:'',invalid:false});
     await reset();
     // Besluit JT 10-12-2026: een label per niveau, bouw alleen als die beperkt, alleen nog "In ontwikkeling".
-    const schoolLabels={vmbo:['Vmbo'],havo:['Havo'],vwo:['Vwo'],'havo/vwo':['Havo','Vwo'],beide:['Alle niveaus'],hoger:['Hoger onderwijs']};
+    const schoolLabels={vmbo:['Vmbo'],havo:['Havo'],vwo:['Vwo'],'havo/vwo':['Havo','Vwo'],beide:['Alle niveaus'],mbo:['Mbo'],hoger:['Hoger onderwijs']};
     const bouwLabels={onderbouw:'Onderbouw',bovenbouw:'Bovenbouw'};
     const kwaliteitLabels={ontwikkeling:'In ontwikkeling'};
     for(const item of catalog){
-      // Een app kan bewust bij twee vakken staan (bijv. Elektromotoren): beide kaarten zijn gelijk.
-      const card=page.locator('.app-card').filter({has:page.locator('a.app-link[href='+JSON.stringify(item.bestand)+']')}).first();
-      const verwacht=[...(schoolLabels[item.schooltype]||[]),...(item.hogeronderwijs===true&&item.schooltype!=='hoger'?['Hoger onderwijs']:[])];
-      assert.deepEqual(await card.locator('.niveau-label').allTextContents(),verwacht);
-      assert.deepEqual(await card.locator('.bouw-label').allTextContents(),[bouwLabels[item.bouw]].filter(Boolean));
-      assert.deepEqual(await card.locator('.kwaliteitslabel').allTextContents(),[kwaliteitLabels[item.kwaliteitsstatus]].filter(Boolean));
+      // Een app kan bewust bij twee vakken staan (bijv. Elektromotoren), per vak met andere labels:
+      // vergelijk alle kaarten van dat bestand samen met alle vermeldingen.
+      const labels=x=>JSON.stringify([[...(schoolLabels[x.schooltype]||[]),...(x.mbo===true&&x.schooltype!=='mbo'?['Mbo']:[]),...(x.hogeronderwijs===true&&x.schooltype!=='hoger'?['Hoger onderwijs']:[])],
+        [bouwLabels[x.bouw]].filter(Boolean),[kwaliteitLabels[x.kwaliteitsstatus]].filter(Boolean)]);
+      const cards=await page.locator('.app-card').filter({has:page.locator('a.app-link[href='+JSON.stringify(item.bestand)+']')}).all();
+      const gezien=[];
+      for(const card of cards)gezien.push(JSON.stringify([await card.locator('.niveau-label').allTextContents(),await card.locator('.bouw-label').allTextContents(),await card.locator('.kwaliteitslabel').allTextContents()]));
+      assert.deepEqual(gezien.sort(),catalog.filter(x=>x.bestand===item.bestand).map(labels).sort(),item.titel);
     }
     assert.equal(await page.locator('#voettekst').innerText(),context.window.SITE.voettekst);
     // Sinds de nieuwe huisstijl staat de sitenaam in het logo en de paginatitel; er is geen #titel meer.

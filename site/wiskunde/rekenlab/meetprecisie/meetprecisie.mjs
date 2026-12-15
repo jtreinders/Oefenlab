@@ -4,7 +4,7 @@ export const variantsByTier=[['wijzer','verschoven'],['afronden','correctie'],['
 const cmp=(a,b)=>a.n*b.d<b.n*a.d?-1:a.n*b.d>b.n*a.d?1:0;
 const number=(id,label,help)=>({id,label,kind:'number',help});
 const decision=(id,label,options,help)=>({id,label,kind:'decision',options,help});
-export function make(t,v,r,dimension){
+export function make(t,v,r,dimension,herzien=false){
  const unit={lengte:'mm',massa:'g',inhoud:'ml'}[dimension],step=R([1,2,5,10,20][r(0,4)],10),a=mul(R(r(12,160)),step),e=R(r(1,8),20);
  const q={data:{unit},fields:[],expected:{},solution:[],hints:[],instruction:'Vul elk getal zelf in. Komma, punt en exacte breuken mogen. Een beslissing telt alleen samen met de gevraagde berekeningen.'};
  const field=(f,x)=>{q.fields.push(f);q.expected[f.id]=typeof x==='string'?x:show(x);};
@@ -51,7 +51,11 @@ export function make(t,v,r,dimension){
   num('minB','Kleinste B',sub(b,eb));num('maxA','Grootste A',add(a,e));num('low','Kleinste verschil',lo);num('high','Grootste verschil',hi);dec('certain','Is B aantoonbaar groter?',cmp(lo,R(0))>0?'ja':'nee');
   q.solution=[`Min B = ${show(sub(b,eb))}; max A = ${show(add(a,e))}.`,`Verschilband [${show(lo)}; ${show(hi)}] ${unit}.`,`Alleen een ondergrens > 0 bewijst groter: ${cmp(lo,R(0))>0?'ja':'nee'}. Nul mogelijk betekent geen bewezen gelijkheid.`];
  }else{
-  const b=add(a,step),budget=R(r(3,18),10),tools=Array.from({length:3},(_,i)=>({id:'ABC'[i],min:'0',max:show(add(b,R(r(-2,4)))),step:show(R([1,2,5,10][r(0,3)],10)),error:show(R(r(1,6),20))}));
+  const b=add(a,step),budget=R(r(3,18),10),tools=Array.from({length:3},(_,i)=>{
+   const max=add(b,R(r(-2,4)));
+   const resolutie=R([1,2,5,10][r(0,3)],10);
+   return {id:'ABC'[i],min:'0',max:show(herzien&&cmp(max,resolutie)<0?resolutie:max),step:show(resolutie),error:show(R(r(1,6),20))};
+  });
   q.prompt=`Verwachte aflezingen: ${show(a)} en ${show(b)} ${unit}. Beide moeten binnen het bereik passen. De absolute fout van het verschil mag maximaal ${show(budget)} ${unit} zijn. Per aflezing: maximaal een halve resolutiestap plus de aparte instrumentfout. Alle vier bijdragen kunnen in alle combinaties voorkomen; geen gedeelde offset. Bereken per instrument de totale verschilgrens en beoordeel bereik en budget apart.`;
   q.data.instruments={a:show(a),b:show(b),budget:show(budget),tools};
   // Instrumentwaarden komen uit eindige decimalen en worden exact teruggelezen.

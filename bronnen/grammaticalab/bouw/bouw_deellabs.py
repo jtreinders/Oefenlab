@@ -63,6 +63,7 @@ def leerjaar2_groepen():
 # Dit blok staat met de hand in index.html (Grammatica: alles); bouw_deellabs.py controleert dat het er precies zo staat.
 NAV_INDEX = ('  <nav class="card andere" aria-label="Grammatica van leerjaar 2">\n'
              '    <h2>Meer grammatica: leerjaar 2</h2>\n'
+             '    <p><a href="../spelling/index.html?onderdeel=context">Grammatica in context</a> · ontleed, verbeter en bouw zinnen over school en dagelijkse situaties.</p>\n'
              '    <p>Deze onderdelen zijn losse labs met eigen zinnen, ook samengestelde zinnen.</p>\n'
              f'    <div class="anderegrid">{leerjaar2_groepen()}</div>\n'
              '  </nav>\n\n')
@@ -77,7 +78,7 @@ def vervang(tekst, oud, nieuw):
 def maak(basis, lab):
     oid, _, titel, _, soort, beschrijving = lab
     t = basis
-    t = vervang(t, '<title>Grammatica: alles – Nederlands</title>', f'<title>{titel} – Nederlands</title>')
+    t = vervang(t, '<title>Grammatica: alles – Nederlands | Oefenlab</title>', f'<title>{titel} – Nederlands | Oefenlab</title>')
     t = vervang(t, 'href="https://jtreinders.nl/nederlands/grammaticalab/index.html">', f'href="https://jtreinders.nl/nederlands/grammaticalab/{lab[1]}.html">')
     start = t.index('<meta name="description" content="')
     einde = t.index('">', start)

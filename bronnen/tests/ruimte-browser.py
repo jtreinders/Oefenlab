@@ -51,7 +51,8 @@ with sync_playwright() as pw:
   catalogus=page.evaluate('window.ONDERDELEN')
   school={'vmbo':['Vmbo'],'havo':['Havo'],'vwo':['Vwo'],'havo/vwo':['Havo','Vwo'],'beide':['Alle niveaus'],'hoger':['Hoger onderwijs']}
   bouw={'onderbouw':['Onderbouw'],'bovenbouw':['Bovenbouw']}
-  def niveaus(o):return school.get(o.get('schooltype'),[])+(['Hoger onderwijs'] if o.get('hogeronderwijs') is True and o.get('schooltype')!='hoger' else [])
+  school['mbo']=['Mbo']
+  def niveaus(o):return school.get(o.get('schooltype'),[])+(['Mbo'] if o.get('mbo') is True and o.get('schooltype')!='mbo' else [])+(['Hoger onderwijs'] if o.get('hogeronderwijs') is True and o.get('schooltype')!='hoger' else [])
   actual=page.locator('.niveau-label').all_text_contents()
   verwacht=[label for o in catalogus for label in niveaus(o)]
   assert sorted(actual)==sorted(verwacht),(actual,verwacht)
@@ -62,8 +63,10 @@ with sync_playwright() as pw:
    card=page.locator('.app-card').filter(has=page.get_by_role('link',name=o['titel'],exact=True).and_(page.locator(f'a[href="{o["bestand"]}"]')))
    # Eén app kan bewust bij twee vakken staan (bijv. Elektromotoren): verwacht één kaart per vermelding.
    assert card.count()==sum(1 for x in catalogus if x['bestand']==o['bestand'] and x['titel']==o['titel']),o['titel']
-   assert card.first.locator('.niveau-label').all_text_contents()==niveaus(o),o['titel']
-   assert card.first.locator('.bouw-label').all_text_contents()==bouw.get(o.get('bouw'),[]),o['titel']
+   # Dezelfde app bij twee vakken mag per vak andere labels hebben (Elektromotoren): vergelijk alle kaarten samen.
+   zelfde=[x for x in catalogus if x['bestand']==o['bestand'] and x['titel']==o['titel']]
+   gezien=sorted((c.locator('.niveau-label').all_text_contents(),c.locator('.bouw-label').all_text_contents()) for c in card.all())
+   assert gezien==sorted((niveaus(x),bouw.get(x.get('bouw'),[])) for x in zelfde),o['titel']
   for label in page.locator('.niveau-label').all():expect(label).to_be_visible()
   assert page.evaluate('document.documentElement.scrollWidth')<=width+2
   shot('start-'+str(width))

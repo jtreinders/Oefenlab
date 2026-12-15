@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trainen en conditie | Oefenlab</title>
+<link rel="canonical" href="https://jtreinders.nl/biologie/trainingslab/index.html">
+<meta name="description" content="Leer hoe trainen werkt en maak zelf een eenvoudig trainingsschema met feedback per trainingsprincipe.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="stylesheet" href="../../lo/sportlab.css">
+<link rel="stylesheet" href="trainen.css">
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="lichamelijke-opvoeding">
+<div class="wrap">
+  <header class="top">
+    <div><h1 class="logo">Trainen en conditie<small>maak je eigen trainingsschema</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" id="oefen-tab" aria-controls="oefen" aria-selected="false">Oefenen</button>
+      <button type="button" role="tab" id="vrij-tab" aria-controls="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" id="uitleg-tab" aria-controls="uitleg" aria-selected="false">Uitleg</button>
+    </nav>
+  </header>
+  <p id="simulatie-startmelding" role="status">De pagina wordt geladen. Laad de pagina opnieuw als dit bericht blijft staan.</p>
+  <div class="layout sport-layout tw">
+    <main class="left">
+      <section role="tabpanel" id="vrij" aria-labelledby="vrij-tab">
+        <aside class="card sport-disclaimer" id="disclaimer" aria-labelledby="disclaimer-kop">
+          <h2 id="disclaimer-kop"><span aria-hidden="true">! </span>Oefenschema, geen advies voor jou</h2>
+          <p>De app kent jouw lichaam, gezondheid en blessures niet. Ga je echt trainen? Vraag eerst advies aan je docent LO, een gediplomeerde trainer, een fysiotherapeut of je huisarts. Zeker bij een blessure, ziekte, klachten of medicijnen.</p>
+          <p>Stop meteen en vraag hulp bij pijn op de borst, duizeligheid, erge benauwdheid of als je je niet goed voelt.</p>
+          <p>Hartslaggetallen zijn schattingen. Jouw echte maximale hartslag kan veel hoger of lager zijn.</p>
+        </aside>
+        <div id="vrij-inhoud"></div>
+      </section>
+      <section role="tabpanel" id="uitleg" aria-labelledby="uitleg-tab" hidden></section>
+      <section role="tabpanel" id="oefen" aria-labelledby="oefen-tab" hidden></section>
+    </main>
+    <aside class="viewer-card" aria-label="Beeld bij trainen en conditie">
+      <div id="beeld"><div id="tekenvlak"></div><div id="grafiekvlak" hidden></div></div>
+      <div id="meetwaarden" class="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+  <details class="card docent uitklap" id="docent"><summary>Voor de docent</summary><div id="modelgrenzen"></div></details>
+</div>
+<section id="afdruk" aria-hidden="true"></section>
+
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>LO, BSM, biologie, trainingsschema, schemabouwer, trainingsprincipes, overload, progressie, specificiteit, herstel, supercompensatie, FITT, RPE, hartslagzones, Karvonen, hartslagreserve, beweegrichtlijn, ATP-CP, anaerobe glycolyse en aerobe energie.</p>
+<p>Lichamelijke opvoeding · Bewegen, tactiek en trainen · beide</p>
+<p>Verwante onderdelen:</p>
+<ul><li><a href="../../natuurkunde/bewegingsanalyselab/index.html">Sportbewegingen</a></li><li><a href="../../lo/voetbal/index.html">Voetbal</a></li><li><a href="../../lo/volleybal/index.html">Volleybal</a></li><li><a href="../../lo/basketbal/index.html">Basketbal</a></li><li><a href="../../lo/handbal/index.html">Handbal</a></li><li><a href="../../lo/hockey/index.html">Hockey</a></li></ul>
+</details>
+<!-- /over-dit-onderdeel -->
+<script src="../../terug.js" defer></script>
+<script src="../../simulatie-start.js" data-module="app.js" defer></script>
+</body>
+</html>

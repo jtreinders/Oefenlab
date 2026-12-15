@@ -25,7 +25,7 @@ test('4S voegt acht eigen ontwerpdoelen aan het bestaande cohort toe', () => {
 test('Historische modellen, antwoorden en sessies uit 2.16.0 (volledig)', async () => {
   const baseline = JSON.parse(readFileSync(new URL('../historie/v216-baseline.json', import.meta.url)));
   assert.deepEqual(v216Variants, baseline.cohort);
-  await verifyBaseline(baseline, true);
+  await verifyBaseline(baseline, '2.17.0');
 });
 
 for (const skillId of round4sIds) {

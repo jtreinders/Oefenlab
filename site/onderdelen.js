@@ -11,7 +11,7 @@
 
 window.SITE = {
   titel: "Oefenlab",
-  ondertitel: "Oefenen en ontdekken voor alle vakken in het voortgezet onderwijs. Alles werkt direct in je browser.",
+  ondertitel: "Oefenen en ontdekken voor vmbo, havo, vwo, mbo en hoger onderwijs. Alles werkt direct in je browser.",
   voettekst: "Reflections is oorspronkelijk gemaakt door www.input-entertainment.de en bewerkt door Jan Tiemen Reinders. Boer in de Sahel is geïnspireerd op 3rd World Farmer (3rd World Farmer Team)."
 };
 
@@ -81,17 +81,29 @@ window.VAKKEN = [
     { id: "ecologie",       naam: "Ecologie",       icoon: "plant" }
   ]},
   { id: "aardrijkskunde", naam: "Aardrijkskunde", kleur: "#7a5a12", onderwerpen: [
+    { id: "topografie", naam: "Topografie", icoon: "wereldbol" },
     { id: "landbouw", naam: "Landbouw", icoon: "plant" },
     { id: "weer",     naam: "Weer en klimaat", icoon: "druppel" },
-    { id: "bevolking", naam: "Bevolking", icoon: "grafiek" }
+    { id: "bevolking", naam: "Bevolking", icoon: "grafiek" },
+    { id: "landschappen", naam: "Landschappen", icoon: "plant" },
+    { id: "platentektoniek", naam: "Platentektoniek", icoon: "wereldbol" },
+    { id: "waterbeheer", naam: "Waterbeheer", icoon: "druppel" }
+  ]},
+  { id: "geschiedenis", naam: "Geschiedenis", kleur: "#8a4826", onderwerpen: [
+    { id: "geschiedenis", naam: "Tijd, samenleving en handel", icoon: "boek" }
+  ]},
+  { id: "lichamelijke-opvoeding", naam: "Lichamelijke opvoeding", kleur: "#0f6b54", onderwerpen: [
+    { id: "lichamelijke-opvoeding", naam: "Bewegen, tactiek en trainen", icoon: "pijl" }
   ]},
   { id: "techniek", naam: "Techniek", kleur: "#475569", onderwerpen: [
     { id: "motoren", naam: "Motoren en aandrijving", icoon: "bliksem" },
+    { id: "mobiliteit", naam: "Voertuigen en mobiliteit", icoon: "pijl" },
+    { id: "bouwtechniek", naam: "Bouwen en hijsen", icoon: "hoek" },
     { id: "installaties", naam: "Energie en installaties", icoon: "druppel" },
-    { id: "automatisering", naam: "Regeltechniek en automatisering", icoon: "rekenmachine" },
-    { id: "mechatronica", naam: "Mechatronica", icoon: "rekenmachine" },
+    { id: "automatisering", naam: "Automatiseren en regelen", icoon: "rekenmachine" },
     { id: "verbinden", naam: "Lassen en verbinden", icoon: "ster" },
-    { id: "productietechniek", naam: "Productietechniek", icoon: "rekenmachine" }
+    { id: "productietechniek", naam: "Productietechniek", icoon: "rekenmachine" },
+    { id: "procesindustrie", naam: "Procesindustrie", icoon: "kolf" }
   ]},
   { id: "hoger-onderwijs", naam: "Hoger onderwijs", kleur: "#16233b", onderwerpen: [
     { id: "organische-chemie", naam: "Organische chemie", icoon: "kolf" },
@@ -122,26 +134,31 @@ window.VAKKEN = [
     { id: "werkwoordspelling", naam: "Werkwoordspelling", icoon: "boek" },
     { id: "spelling", naam: "Spelling", icoon: "boek" },
     { id: "formuleren", naam: "Formuleren", icoon: "boek" },
-    { id: "stijl", naam: "Woorden en stijl", icoon: "boek" }
+    { id: "stijl", naam: "Woorden en stijl", icoon: "boek" },
+    { id: "spreken", naam: "Spreken en luisteren", icoon: "boek" },
+    { id: "nt2", naam: "Nederlands als tweede taal", icoon: "boek" }
   ]},
   { id: "engels", naam: "Engels", kleur: "#be185d", onderwerpen: [
     { id: "grammatica", naam: "Grammatica", icoon: "boek" },
     { id: "werkwoorden", naam: "Werkwoorden", icoon: "boek" },
     { id: "woordsoorten", naam: "Woordsoorten", icoon: "boek" },
     { id: "zinsbouw", naam: "Zinsbouw", icoon: "boek" },
-    { id: "literatuur", naam: "Literatuur", icoon: "boek" }
+    { id: "literatuur", naam: "Literatuur", icoon: "boek" },
+    { id: "spreken", naam: "Spreken en luisteren", icoon: "boek" }
   ]},
   { id: "frans", naam: "Frans", kleur: "#3730a3", onderwerpen: [
     { id: "grammatica", naam: "Grammatica", icoon: "boek" },
     { id: "werkwoorden", naam: "Werkwoorden", icoon: "boek" },
     { id: "woordsoorten", naam: "Woordsoorten", icoon: "boek" },
-    { id: "zinsbouw", naam: "Zinsbouw", icoon: "boek" }
+    { id: "zinsbouw", naam: "Zinsbouw", icoon: "boek" },
+    { id: "spreken", naam: "Spreken en luisteren", icoon: "boek" }
   ]},
   { id: "duits", naam: "Duits", kleur: "#4d7c0f", onderwerpen: [
     { id: "grammatica", naam: "Grammatica", icoon: "boek" },
     { id: "werkwoorden", naam: "Werkwoorden", icoon: "boek" },
     { id: "woordsoorten", naam: "Woordsoorten", icoon: "boek" },
-    { id: "zinsbouw", naam: "Zinsbouw", icoon: "boek" }
+    { id: "zinsbouw", naam: "Zinsbouw", icoon: "boek" },
+    { id: "spreken", naam: "Spreken en luisteren", icoon: "boek" }
   ]}
 ];
 
@@ -154,7 +171,8 @@ window.VAKKEN = [
    zoektekst        (mag weg) langere omschrijving: niet op de kaart, wel voor
                     zoeken en voor het blok "Over dit onderdeel" in de app
    schooltype       vmbo, havo, vwo, havo/vwo, beide (toont "Alle niveaus"),
-                    hoger (alleen hoger onderwijs) of geen
+                    mbo, hoger (alleen hoger onderwijs) of geen
+   mbo: true             (mag weg) is ook geschikt voor mbo
    hogeronderwijs: true  (mag weg) heeft ook een niveau voor hbo/wo
    bouw             onderbouw, bovenbouw, beide of geen; alleen onderbouw of
                     bovenbouw komt als label op de kaart
@@ -172,6 +190,277 @@ window.VAKKEN = [
    slot: true       (mag weg) toont een slotje: er is een vraag nodig
    --------------------------------------------------------------------- */
 window.ONDERDELEN = [
+  /* ================= Ontwikkelmarathon ================= */
+  {
+    vak: "aardrijkskunde", onderwerp: "platentektoniek",
+    titel: "Platentektoniek en aardbevingen", soort: "Lab",
+    schooltype: "havo/vwo", bouw: "beide",
+    tekst: "Kies een plek op de kaart. Onderzoek plaatgrenzen, aardbevingen en tsunami’s.",
+    zoektekst: "Onderzoek plaattektoniek, divergentie, convergentie, transformbreuken, subductie, gebergtevorming, vulkanisme, P- en S-golven en tsunami’s.",
+    plaatje: "img/platentektonieklab.jpg",
+    bestand: "aardrijkskunde/platentektonieklab/index.html"
+  },
+  {
+    vak: "aardrijkskunde", onderwerp: "waterbeheer",
+    titel: "Sluizen, dijken en polders", soort: "Lab",
+    schooltype: "beide", bouw: "beide",
+    tekst: "Bedien een sluis. Onderzoek dijkkwel, polderpeil en afvalwaterzuivering.",
+    zoektekst: "Schut een schip. Onderzoek waterdruk, grondwater, kwel, piping, polders, gemalen, peilbeheer en de stappen in een rioolwaterzuivering.",
+    plaatje: "img/waterbouwlab.jpg",
+    bestand: "aardrijkskunde/waterbouwlab/index.html"
+  },
+  {
+    vak: "geschiedenis", onderwerp: "geschiedenis",
+    titel: "Grenzen door de tijd", soort: "Lab",
+    schooltype: "beide", bouw: "beide",
+    tekst: "Vergelijk historische kaarten en ontdek hoe grenzen en handelsroutes veranderden.",
+    zoektekst: "Reis door zes historische peiljaren. Vergelijk grenzen, bestuur en gebeurtenissen in Europa en de Lage Landen en volg wereldwijde handelsverbindingen.",
+    plaatje: "img/tijdreislab.jpg",
+    bestand: "geschiedenis/tijdreislab/index.html"
+  },
+  {
+    vak: "geschiedenis", onderwerp: "geschiedenis",
+    titel: "Industriële revolutie", soort: "Lab",
+    schooltype: "beide", bouw: "beide",
+    tekst: "Laat een textielstad groeien. Onderzoek banen, woningen, lonen en kinderarbeid.",
+    zoektekst: "Vergelijk mechanisatie, stedelijke groei, woningbouw, transport en arbeidswetgeving in een fictieve industriestad tussen 1780 en 1900.",
+    plaatje: "img/industriele-revolutie.jpg",
+    bestand: "geschiedenis/industriele-revolutie/index.html"
+  },
+  {
+    vak: "geschiedenis", onderwerp: "geschiedenis",
+    titel: "Handelsroutes", soort: "Lab",
+    schooltype: "beide", bouw: "beide",
+    tekst: "Volg handelsroutes over land en zee en onderzoek koloniale macht en slavernij.",
+    zoektekst: "Vergelijk vervoer op de Hanze, Zijderoutes, het VOC-netwerk, Atlantische routes en de Suezroute. Onderzoek goederenstromen, dwang en economische gevolgen.",
+    plaatje: "img/handelslab.jpg",
+    bestand: "geschiedenis/handelslab/index.html"
+  },
+  {
+    vak: "biologie", onderwerp: "cellen",
+    titel: "Osmose", soort: "Lab",
+    schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Zet een cel in zoet, gelijk en zout water. Zie turgor en plasmolyse en oefen met het model.",
+    zoektekst: "Zet een plantencel en een dierlijke cel in zoet water, water dat even zout is als de cel, en zout water. Voorspel wat er gebeurt en zie de celinhoud loslaten van de celwand (plasmolyse). Drie niveaus: vmbo-b/k, vmbo-gt/havo en havo/vwo met mOsm/L en waterpotentiaal.",
+    plaatje: "img/osmoselab.jpg",
+    bestand: "biologie/osmose/osmoselab.html"
+  },
+  {
+    vak: "biologie", onderwerp: "cellen",
+    titel: "Fotosynthese", soort: "Lab",
+    schooltype: "beide", bouw: "beide",
+    tekst: "Hoe maakt een plant voedsel? Doe de belletjesproef met waterpest en bekijk huidmondjes.",
+    zoektekst: "Fotosynthese in woorden: koolstofdioxide + water → glucose + zuurstof, met licht en bladgroen. Huidmondjes, de belletjesproef met waterpest en het verschil met verbranding (dissimilatie). Verdieping voor havo/vwo: bruto en netto fotosynthese, beperkende factoren en responscurves.",
+    plaatje: "img/fotosyntheselab.jpg",
+    bestand: "biologie/fotosynthese/fotosyntheselab.html"
+  },
+  {
+    vak: "techniek", onderwerp: "installaties",
+    titel: "Installaties in huis", soort: "Lab",
+    schooltype: "vmbo", bouw: "geen", mbo: true, hogeronderwijs: true,
+    tekst: "Cv-ketel, warm water, ventilatie, riool en isolatie. Meet, voorspel en zoek storingen.",
+    zoektekst: "Volg water, lucht en warmte door een woning. Verwarming en warm water: cv-ketel, HR-ketel, warmtewisselaar, warmtenet, zonneboiler en airco. Ventilatie, riool en isolatie: balansventilatie met warmteterugwinning (WTW), riolering, sifon, waterslot, gebouwisolatie, U-waarde, koudebrug en condensatie. Meet temperaturen en vermogens, oefen op het model en zoek storingen. Voor vmbo, mbo en hbo.",
+    plaatje: "img/installatietechnieklab.jpg",
+    bestand: "techniek/installatietechnieklab/"
+  },
+  {
+    vak: "techniek", onderwerp: "mobiliteit",
+    titel: "Auto: remmen, sturen en veren", soort: "Lab",
+    schooltype: "vmbo", bouw: "beide", mbo: true,
+    tekst: "Kijk in remmen, stuurhuis en wielophanging. Vergelijk remmen met en zonder ABS.",
+    zoektekst: "Onderzoek schijfrem, trommelrem, ABS, ESP, stuurbekrachtiging, vering, schokdempers en wielophanging. Geschikt voor vmbo en mbo.",
+    plaatje: "img/autotechnieklab.jpg",
+    bestand: "techniek/autotechnieklab/"
+  },
+  {
+    vak: "natuurkunde", onderwerp: "elektriciteit",
+    titel: "Stroomnet en transformator", soort: "Lab",
+    schooltype: "beide", bouw: "bovenbouw", mbo: true, hogeronderwijs: true,
+    tekst: "Volg elektriciteit van centrale tot wijk. Onderzoek hoogspanning, laadpalen en een volle wijkkabel.",
+    zoektekst: "Onderzoek transformatoren, transportverlies, driefasenspanning in ster en driehoek, laadvermogen, netbalancering en netcongestie.",
+    plaatje: "img/elektriciteitsnetlab.jpg",
+    bestand: "natuurkunde/elektriciteitsnetlab/"
+  },
+  {
+    vak: "techniek", onderwerp: "installaties",
+    titel: "Zonnepanelen, wind en waterstof", soort: "Lab",
+    schooltype: "vmbo", bouw: "geen", mbo: true, hogeronderwijs: true,
+    tekst: "Meet zon, wind en waterstof en breng productie, opslag en verbruik in balans.",
+    zoektekst: "Onderzoek zonnepanelen, PV-schakelingen, MPPT, windturbines, PEM-elektrolyse, energieopslag en de energiebalans van een etmaal. Voor vmbo, mbo en hbo.",
+    plaatje: "img/duurzame-energielab.jpg",
+    bestand: "techniek/duurzame-energielab/"
+  },
+  {
+    vak: "techniek", onderwerp: "automatisering",
+    titel: "Gelijkrichten, PWM en omvormers", soort: "Lab",
+    schooltype: "beide", bouw: "geen", mbo: true, hogeronderwijs: true,
+    tekst: "Schakel met diodes, PWM en converters. Volg stroompaden en meet met een oscilloscoop.",
+    zoektekst: "Gelijkrichting en rimpelspanning, transistor en MOSFET, PWM-motorregeling, H-brug, buck en boost, driefasige frequentieregelaar. Voor vmbo, mbo en hbo.",
+    plaatje: "img/vermogenselektronicalab.jpg",
+    bestand: "techniek/vermogenselektronicalab/"
+  },
+  {
+    vak: "techniek", onderwerp: "bouwtechniek",
+    titel: "Beton, balken en bruggen", soort: "Lab",
+    schooltype: "vmbo", bouw: "beide", mbo: true, hogeronderwijs: true,
+    tekst: "Belast beton, funderingen en bruggen. Meet trek, druk, scheuren en doorbuiging.",
+    zoektekst: "Onderzoek betonwapening, voorspanning, strook-, plaat- en paalfunderingen, balken, vakwerken, liggerbruggen, boogbruggen en hangbruggen. Voor vmbo, mbo en hbo.",
+    plaatje: "img/bouwtechnieklab.jpg",
+    bestand: "techniek/bouwtechnieklab/"
+  },
+  {
+    vak: "techniek", onderwerp: "bouwtechniek",
+    titel: "Kranen, takels en liften", soort: "Lab",
+    schooltype: "vmbo", bouw: "beide", mbo: true, hogeronderwijs: true,
+    tekst: "Verplaats lasten met een kraan, takel, lier of lift. Meet kracht, stabiliteit en energie.",
+    zoektekst: "Onderzoek torenkraan, telescoopkraan, stempels, zwaartepunt, lastmoment, katrollen, lieren, bouwlift en personenlift. Voor vmbo, mbo en verdieping op hbo-niveau.",
+    plaatje: "img/hijstechnieklab.jpg",
+    bestand: "techniek/hijstechnieklab/"
+  },
+  {
+    vak: "techniek", onderwerp: "mobiliteit",
+    titel: "Elektrische auto", soort: "Lab",
+    schooltype: "vmbo", bouw: "beide", mbo: true, hogeronderwijs: true,
+    tekst: "Volg energie van accu tot wiel en onderzoek remenergie, actieradius en hybride aandrijving.",
+    zoektekst: "Onderzoek elektrische aandrijving, serie-parallel accupakketten, batterijmanagement, regeneratief remmen, actieradius en hybride topologieën. Voor vmbo, mbo en verdieping op hbo-niveau.",
+    plaatje: "img/elektrische-voertuigenlab.jpg",
+    bestand: "techniek/elektrische-voertuigenlab/"
+  },
+  {
+    vak: "techniek", onderwerp: "mobiliteit",
+    titel: "Fiets", soort: "Lab",
+    schooltype: "vmbo", bouw: "beide", mbo: true, hogeronderwijs: true,
+    tekst: "Schakel, rem en fiets over een heuvel. Bekijk acht proeven van binnen.",
+    zoektekst: "Onderzoek derailleur, ketting, naafversnelling, vrijloop, fietsremmen, e-bike, fietsdynamica en rijweerstand. Voor vmbo, mbo en hbo.",
+    plaatje: "img/fietstechnieklab.jpg",
+    bestand: "techniek/fietstechnieklab/"
+  },
+  {
+    vak: "techniek", onderwerp: "mobiliteit",
+    titel: "Trein en spoor", soort: "Lab",
+    schooltype: "vmbo", bouw: "beide", mbo: true, hogeronderwijs: true,
+    tekst: "Kijk in een treinrem, laat een wissel bewegen en volg de stroom naar een tractiemotor.",
+    zoektekst: "Onderzoek elektrische en diesel-elektrische treintractie, spoorvoeding, pneumatische treinremmen, wiel-railcontact, draaistellen, wissels, blokbeveiliging, ATB en ERTMS. Voor vmbo, mbo en hbo.",
+    plaatje: "img/spoorwegtechnieklab.jpg",
+    bestand: "techniek/spoorwegtechnieklab/"
+  },
+  {
+    vak: "techniek", onderwerp: "mobiliteit",
+    titel: "Schepen: drijven en varen", soort: "Lab",
+    schooltype: "beide", bouw: "bovenbouw", mbo: true, hogeronderwijs: true,
+    tekst: "Belaad en stuur een schip. Onderzoek ballast, scheepsschroeven en rompvormen.",
+    zoektekst: "Onderzoek drijfvermogen, stabiliteit, ballast, scheepsschroeven, cavitatie, roeren, scheepsaandrijving, rompweerstand en een civiele onderzeeër. Voor vmbo, havo/vwo, mbo en hbo.",
+    plaatje: "img/scheepvaarttechnieklab.jpg",
+    bestand: "techniek/scheepvaarttechnieklab/"
+  },
+  {
+    vak: "techniek", onderwerp: "mobiliteit",
+    titel: "Vliegtuig en helikopter", soort: "Lab",
+    schooltype: "beide", bouw: "bovenbouw", mbo: true, hogeronderwijs: true,
+    tekst: "Onderzoek hoe vleugels lift maken en hoe vliegtuigen en helikopters bewegen.",
+    zoektekst: "Onderzoek lift, stuurvlakken, flaps, slats, spoilers, straalmotoren, propellers, helikopters, landingsgestel, antiskid en cabinedruk. Voor vmbo, havo/vwo, mbo en hbo.",
+    plaatje: "img/luchtvaarttechnieklab.jpg",
+    bestand: "techniek/luchtvaarttechnieklab/"
+  },
+  {
+    vak: "techniek", onderwerp: "procesindustrie",
+    titel: "Procestechniek", soort: "Lab",
+    schooltype: "vmbo", bouw: "geen", mbo: true, hogeronderwijs: true,
+    tekst: "Bedien reactoren, scheiders en een fabriek. Meet processtromen en onderzoek storingen.",
+    zoektekst: "Dertien interactieve procesproeven voor vmbo, mbo en hbo. Destillatie, raffinage, mengreactor, buisreactor, batchreactor, centrifuge, filtratie, kristallisatie, indampen, drogen, gaswassing, extractie, geïntegreerde procesinstallatie en appelsaplijn. Met massa- en energiebalansen, opbrengst, zuiverheid en rendement.",
+    plaatje: "img/procesindustrielab.jpg",
+    bestand: "techniek/procesindustrielab/"
+  },
+  {
+    vak: "lichamelijke-opvoeding", onderwerp: "lichamelijke-opvoeding",
+    titel: "Sportbewegingen", soort: "Lab",
+    schooltype: "beide", bouw: "beide",
+    tekst: "Vergelijk goede en minder goede techniek en zie welke spieren en gewrichten werken.",
+    zoektekst: "Sporttechniek vergelijken bij hardlopen, werpen, springen en landen, squat, deadlift, uitvalpas en balans. Pasfrequentie, voetlanding, kinetische keten, spieren, gewrichten, kruisband, mannen en vrouwen, afstand-tijdgrafiek en snelheid-tijdgrafiek.",
+    plaatje: "img/bewegingsanalyselab.jpg",
+    bestand: "natuurkunde/bewegingsanalyselab/index.html"
+  },
+  {
+    vak: "lichamelijke-opvoeding", onderwerp: "lichamelijke-opvoeding",
+    titel: "Voetbal", soort: "Lab",
+    schooltype: "beide", bouw: "beide",
+    tekst: "Leer voetbal vanaf het begin: het veld, de spelregels, buitenspel en samenspelen.",
+    zoektekst: "LO, voetbal, spelregels, KNVB 2026/27, scheidsrechter, fluit jij, veld, zijlijn, doellijn, strafschopgebied, doelgebied, keeper, aftrap, doelpunt, bal uit, ingooi, doelschop, hoekschop, overtreding, directe en indirecte vrije trap, strafschop, hands, terugspeelbal, acht seconden, voordeel, gele kaart, rode kaart, buitenspel, buitenspelpositie, voorlaatste tegenstander, aanspeelbaar, passlijn, breed en diep, driehoek, omschakelen, verdedigen.",
+    plaatje: "img/voetbal.jpg",
+    bestand: "lo/voetbal/index.html"
+  },
+  {
+    vak: "lichamelijke-opvoeding", onderwerp: "lichamelijke-opvoeding",
+    titel: "Volleybal", soort: "Lab",
+    schooltype: "beide", bouw: "beide",
+    tekst: "Leer volleybal vanaf het begin: punten tellen, opslag en rotatie, de regels aan het net.",
+    zoektekst: "LO, volleybal, spelregels, Nevobo, FIVB 2025-2028, scheidsrechter, fluit jij, veld, net, antenne, aanvalslijn, posities, rally point, set, opslag, doordraaien, rotatie, opstellingsfout, drie keer spelen, dubbel raken, vangen, in of uit, middenlijn, blok, achterspeler, smash, pass, set-up, spelverdeler.",
+    plaatje: "img/volleybal.jpg",
+    bestand: "lo/volleybal/index.html"
+  },
+  {
+    vak: "lichamelijke-opvoeding", onderwerp: "lichamelijke-opvoeding",
+    titel: "Basketbal", soort: "Lab",
+    schooltype: "beide", bouw: "beide",
+    tekst: "Leer basketbal vanaf het begin: punten, dribbelen en lopen, de tijdregels en fouten.",
+    zoektekst: "LO, basketbal, spelregels, FIBA 2026, NBB, scheidsrechter, fluit jij, bucket, driepuntslijn, vrije worp, sprongbal, dribbelen, lopen, passen, pivot, standbeen, dubbel dribbelen, uit, de lijn is uit, inbrengen, 3 seconden, 8 seconden, 24 seconden, terugspelen, persoonlijke fout, teamfouten, verstorende fout, flagrante fout, spacing, pass en snijd, mandekking, helpen.",
+    plaatje: "img/basketbal.jpg",
+    bestand: "lo/basketbal/index.html"
+  },
+  {
+    vak: "lichamelijke-opvoeding", onderwerp: "lichamelijke-opvoeding",
+    titel: "Handbal", soort: "Lab",
+    schooltype: "beide", bouw: "beide",
+    tekst: "Leer handbal vanaf het begin: drie passen, het doelgebied, vrije worpen en straffen.",
+    zoektekst: "LO, handbal, spelregels, NHV 2025, IHF, scheidsrechter, fluit jij, doelgebied, cirkel, 6 meter, vrijeworplijn, 9 meter, 7-meterworp, beginworp, inworp, uitworp, inworp in de hoek, drie passen, drie seconden, dubbel dribbelen, voet, keeper, vrije worp, 3 meter, passief spel, gele kaart, 2 minuten, rode kaart, hoekspeler, opbouwer, cirkelspeler.",
+    plaatje: "img/handbal.jpg",
+    bestand: "lo/handbal/index.html"
+  },
+  {
+    vak: "lichamelijke-opvoeding", onderwerp: "lichamelijke-opvoeding",
+    titel: "Hockey", soort: "Lab",
+    schooltype: "beide", bouw: "beide",
+    tekst: "Leer hockey vanaf het begin: wanneer een doelpunt telt, stick en bal, corners en strafbal.",
+    zoektekst: "LO, hockey, spelregels, FIH 2026, KNHB, scheidsrechter, fluit jij, cirkel, slagcirkel, 23-meterlijn, strafbalstip, geen buitenspel, uitslaan, platte kant, bolle kant, backhand, voetfout, afhouden, obstructie, hakken, gevaarlijk spel, inslaan, vrije slag, self-pass, 5 meter, lange corner, strafcorner, korte corner, strafbal, groene kaart, gele kaart, rode kaart.",
+    plaatje: "img/hockey.jpg",
+    bestand: "lo/hockey/index.html"
+  },
+  {
+    vak: "lichamelijke-opvoeding", onderwerp: "lichamelijke-opvoeding",
+    titel: "Korfbal", soort: "Lab",
+    schooltype: "beide", bouw: "beide",
+    tekst: "Leer korfbal vanaf het begin: twee vakken, verdedigd schieten, vrije worp en strafworp.",
+    zoektekst: "LO, korfbal, spelregels, IKF 2024, KNKV, scheidsrechter, fluit jij, vakken, aanvalsvak, verdedigingsvak, vakwissel, dames en heren, paal, korf, 3,5 meter, strafworppunt, vrije-worpgebied, uitworp, lijn is uit, lopen met de bal, draaivoet, alleen spelen, uit handen slaan, verdedigd schieten, armlengte, schotklok 25 seconden, spelhervatting, vrije worp, strafworp, gele kaart, schutter, aangever, rebounder, doorloopbal, afstandsschot, voorverdedigen.",
+    plaatje: "img/korfbal.jpg",
+    bestand: "lo/korfbal/index.html"
+  },
+  {
+    vak: "lichamelijke-opvoeding", onderwerp: "lichamelijke-opvoeding",
+    titel: "Tactiek bij teamsporten", soort: "Lab",
+    schooltype: "beide", bouw: "beide",
+    tekst: "Waarom 4-4-2, 4-3-3 of 3-5-2? Zie waar overtal ontstaat en oefen tactiek op het speelbord.",
+    zoektekst: "LO, teamsport, tactiek, opstelling, formatie, 4-4-2, 4-3-3, 3-5-2, overtal, ondertal, teamfuncties aanvallen verdedigen omschakelen, rondo, positiespel, voetbal, basketbal 5-out pass en snijd backdoor, mandekking, 2-3 zone, helpverdediging, volleybal 5-1 6-2 4-2, rotatie, opstellingsfout, verdedigingszones, hockey K-1-3-3-3 K-3-4-3, druk zetten naar de forehand, point, uitverdedigen, game line, handbal 6-0 5-1 3-2-1, vrijlopen, screens.",
+    plaatje: "img/tactieklab.jpg",
+    bestand: "natuurkunde/tactieklab/index.html"
+  },
+  {
+    vak: "lichamelijke-opvoeding", onderwerp: "lichamelijke-opvoeding",
+    titel: "Trainen en conditie", soort: "Lab",
+    schooltype: "beide", bouw: "beide", mbo: true,
+    tekst: "Leer hoe trainen werkt en maak je eigen trainingsschema met feedback per principe.",
+    zoektekst: "LO, BSM, biologie, trainingsschema, schemabouwer, trainingsprincipes, overload, progressie, specificiteit, herstel, supercompensatie, FITT, RPE, hartslagzones, Karvonen, hartslagreserve, beweegrichtlijn, ATP-CP, anaerobe glycolyse en aerobe energie.",
+    plaatje: "img/trainingslab.jpg",
+    bestand: "biologie/trainingslab/index.html"
+  },
+
+  {
+    vak: "natuurkunde", onderwerp: "materie",
+    titel: "Warmte", schooltype: "beide", bouw: "beide",
+    soort: "Lab",
+    tekst: "Verwarm stoffen en zie de deeltjes sneller gaan. Geleiding, stroming, straling en Q = m · c · ΔT.", zoektekst: "Verwarm stoffen en zie de deeltjes sneller bewegen. Oefen temperatuur en warmte, geleiding, stroming, straling en isoleren, soortelijke warmte, Q = m · c · ΔT, Q op = Q af, smelten en koken. Voor havo/vwo ook smeltwarmte, warmtestroom door een muur en de stookwaarde van aardgas.",
+    plaatje: "img/warmtelab.jpg",
+    bestand: "natuurkunde/warmtelab/index.html"
+  },
   {
     vak: "natuurkunde", onderwerp: "quantum",
     titel: "Quantummechanica", schooltype: "havo/vwo", bouw: "bovenbouw",
@@ -182,7 +471,7 @@ window.ONDERDELEN = [
   },
   {
     vak: "natuurkunde", onderwerp: "quantum",
-    titel: "Spectrum van waterstof", schooltype: "havo/vwo", hogeronderwijs: true, bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Spectrum van waterstof", schooltype: "vwo", hogeronderwijs: true, bouw: "bovenbouw",
     soort: "Lab",
     tekst: "Laat het elektron in een waterstofatoom springen en zie welke spectraallijn ontstaat.", zoektekst: "Laat het elektron in een waterstofatoom springen en zie welke spectraallijn ontstaat. Reken met energieniveaus, fotonenergie, golflengte en frequentie. Met een niveau voor hbo/wo.",
     bestand: "natuurkunde/spectrumlab/",
@@ -191,7 +480,7 @@ window.ONDERDELEN = [
 
   {
     vak: "natuurkunde", onderwerp: "geluid",
-    titel: "Geluid", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
+    titel: "Geluid", schooltype: "beide", bouw: "beide",
     soort: "Lab",
     tekst: "Onderzoek trillingen, toonhoogte, echo en decibel met een toongenerator en oscilloscoop.", zoektekst: "Trillingen, je oor, toonhoogte, echo en decibel: onderzoek geluid met een toongenerator en oscilloscoop, en oefen stap voor stap.",
     plaatje: "img/geluidlab.jpg",
@@ -207,8 +496,107 @@ window.ONDERDELEN = [
   },
 
   {
+    vak: "nederlands", onderwerp: "nt2",
+    titel: "Nederlands leren (NT2)", soort: "Lab", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Leer Nederlands van pre-A1 tot B1: letters, klanken, woorden en zinnen, met steun in je eigen taal.", zoektekst: "Nederlands als tweede taal voor nieuwkomers, van pre-A1 tot B1 in dertien lessen: het alfabet, klinkers, woorden, lidwoorden, werkwoorden, zinsbouw, schooltaal en luisteren. Met voorbeeldaudio en uitleg in het Arabisch, Syrisch Arabisch, Oekraïens, Russisch, Engels en Spaans.",
+    plaatje: "img/nt2.jpg",
+    bestand: "nederlands/taallabs/nt2/index.html"
+  },
+  {
+    vak: "nederlands", onderwerp: "nt2",
+    titel: "Gesprekken voeren", soort: "Lab", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Oefen korte Nederlandse gesprekken, zoals in een winkel, op school of bij de dokter.", zoektekst: "Gesprekken voeren voor nieuwkomers (NT2): twaalf situaties van A1 tot B1, zoals kennismaken, winkelen, het openbaar vervoer en de dokter. Kies een reactie of schrijf je eigen antwoord en luister naar je zin.",
+    plaatje: "img/gesprek.jpg",
+    bestand: "nederlands/taallabs/gesprek/index.html?taal=nl"
+  },
+  {
+    vak: "nederlands", onderwerp: "spreken",
+    titel: "Gesprekken voeren", soort: "Lab", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Reageer in korte gesprekken, zoals in een winkel of bij de dokter. Ook voor Engels, Duits en Frans.", zoektekst: "Oefen gesprekken voeren in twaalf situaties van A1 tot B1, zoals in een restaurant, bij een loket of bij de dokter. Kies een reactie of schrijf je eigen antwoord. In het Nederlands, Engels, Duits en Frans.",
+    plaatje: "img/gesprek.jpg",
+    bestand: "nederlands/taallabs/gesprek/index.html"
+  },
+  {
+    vak: "nederlands", onderwerp: "spreken",
+    titel: "Uitspraak", soort: "Lab", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Hoor en zie hoe je klanken, klemtoon en zinsritme maakt. Neem jezelf op en luister terug.", zoektekst: "Oefen uitspraak met minimale paren, klemtoon, intonatie en zinsritme in het Nederlands, Engels, Duits en Frans. Een doorsnede van de mond laat zien hoe je een klank maakt. Neem jezelf op; de opname blijft op je eigen apparaat.",
+    plaatje: "img/uitspraak.jpg",
+    bestand: "nederlands/taallabs/uitspraak/index.html"
+  },
+  {
+    vak: "nederlands", onderwerp: "spreken",
+    titel: "Klankmaker", soort: "Simulatie", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Verschuif je tong en rond je lippen. Hoor meteen welke klinker je maakt.", zoektekst: "Maak zelf klinkers met een model van de mond: tong voor of achter, hoog of laag, lippen rond of gespreid. Je hoort de klank meteen en ziet hem in het klinkerschema. Met voorbeeldwoorden in het Nederlands, Engels, Frans en Duits.",
+    plaatje: "img/klankmaker.jpg",
+    bestand: "nederlands/taallabs/klankmaker/index.html"
+  },
+  {
+    vak: "engels", onderwerp: "spreken",
+    titel: "Gesprekken voeren", soort: "Lab", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Reageer in korte Engelse gesprekken, zoals in een winkel of bij de dokter.", zoektekst: "Oefen gesprekken voeren in het Engels in twaalf situaties van A1 tot B1, zoals in een restaurant, bij een loket of bij de dokter. Kies een reactie of schrijf je eigen antwoord. Met voorbeeldaudio.",
+    plaatje: "img/gesprek-en.jpg",
+    bestand: "nederlands/taallabs/gesprek/index.html?taal=en"
+  },
+  {
+    vak: "engels", onderwerp: "spreken",
+    titel: "Uitspraak", soort: "Lab", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Hoor en zie hoe je Engelse klanken, klemtoon en zinsritme maakt. Neem jezelf op.", zoektekst: "Oefen de uitspraak van het Engels: minimale paren, klemtoon, intonatie en zinsritme. Een doorsnede van de mond laat zien hoe je een klank maakt. Neem jezelf op; de opname blijft op je eigen apparaat.",
+    plaatje: "img/uitspraak.jpg",
+    bestand: "nederlands/taallabs/uitspraak/index.html?taal=en"
+  },
+  {
+    vak: "engels", onderwerp: "spreken",
+    titel: "Klankmaker", soort: "Simulatie", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Maak Engelse klinkers met tong en lippen, en hoor meteen welke klank je maakt.", zoektekst: "Maak zelf klinkers met een model van de mond: tong voor of achter, hoog of laag, lippen rond of gespreid. Met Engelse voorbeeldwoorden en het klinkerschema.",
+    plaatje: "img/klankmaker.jpg",
+    bestand: "nederlands/taallabs/klankmaker/index.html?taal=en"
+  },
+  {
+    vak: "frans", onderwerp: "spreken",
+    titel: "Gesprekken voeren", soort: "Lab", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Reageer in korte Franse gesprekken, zoals in een winkel of bij de dokter.", zoektekst: "Oefen gesprekken voeren in het Frans in twaalf situaties van A1 tot B1, zoals in een restaurant, bij een loket of bij de dokter. Kies een reactie of schrijf je eigen antwoord. Met voorbeeldaudio.",
+    plaatje: "img/gesprek-fr.jpg",
+    bestand: "nederlands/taallabs/gesprek/index.html?taal=fr"
+  },
+  {
+    vak: "frans", onderwerp: "spreken",
+    titel: "Uitspraak", soort: "Lab", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Hoor en zie hoe je Franse klanken, klemtoon en zinsritme maakt. Neem jezelf op.", zoektekst: "Oefen de uitspraak van het Frans: minimale paren, klemtoon, intonatie en zinsritme. Een doorsnede van de mond laat zien hoe je een klank maakt. Neem jezelf op; de opname blijft op je eigen apparaat.",
+    plaatje: "img/uitspraak.jpg",
+    bestand: "nederlands/taallabs/uitspraak/index.html?taal=fr"
+  },
+  {
+    vak: "frans", onderwerp: "spreken",
+    titel: "Klankmaker", soort: "Simulatie", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Maak Franse klinkers met tong en lippen, en hoor meteen welke klank je maakt.", zoektekst: "Maak zelf klinkers met een model van de mond: tong voor of achter, hoog of laag, lippen rond of gespreid. Met Franse voorbeeldwoorden en het klinkerschema.",
+    plaatje: "img/klankmaker.jpg",
+    bestand: "nederlands/taallabs/klankmaker/index.html?taal=fr"
+  },
+  {
+    vak: "duits", onderwerp: "spreken",
+    titel: "Gesprekken voeren", soort: "Lab", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Reageer in korte Duitse gesprekken, zoals in een winkel of bij de dokter.", zoektekst: "Oefen gesprekken voeren in het Duits in twaalf situaties van A1 tot B1, zoals in een restaurant, bij een loket of bij de dokter. Kies een reactie of schrijf je eigen antwoord. Met voorbeeldaudio.",
+    plaatje: "img/gesprek-de.jpg",
+    bestand: "nederlands/taallabs/gesprek/index.html?taal=de"
+  },
+  {
+    vak: "duits", onderwerp: "spreken",
+    titel: "Uitspraak", soort: "Lab", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Hoor en zie hoe je Duitse klanken, klemtoon en zinsritme maakt. Neem jezelf op.", zoektekst: "Oefen de uitspraak van het Duits: minimale paren, klemtoon, intonatie en zinsritme. Een doorsnede van de mond laat zien hoe je een klank maakt. Neem jezelf op; de opname blijft op je eigen apparaat.",
+    plaatje: "img/uitspraak.jpg",
+    bestand: "nederlands/taallabs/uitspraak/index.html?taal=de"
+  },
+  {
+    vak: "duits", onderwerp: "spreken",
+    titel: "Klankmaker", soort: "Simulatie", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Maak Duitse klinkers met tong en lippen, en hoor meteen welke klank je maakt.", zoektekst: "Maak zelf klinkers met een model van de mond: tong voor of achter, hoog of laag, lippen rond of gespreid. Met Duitse voorbeeldwoorden en het klinkerschema.",
+    plaatje: "img/klankmaker.jpg",
+    bestand: "nederlands/taallabs/klankmaker/index.html?taal=de"
+  },
+
+  {
     vak: "nederlands", onderwerp: "lezen",
-    titel: "Teksten lezen", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Teksten lezen", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "Oefen het stappenplan lezen: onderwerp, deelonderwerpen, kernzin en hoofdgedachte.", zoektekst: "Oefen het stappenplan lezen: onderwerp, deelonderwerpen, kernzin en hoofdgedachte. Ook woorden raden en tekstdoelen herkennen.",
     plaatje: "img/lezen.jpg",
     bestand: "nederlands/lezen/index.html"
@@ -224,15 +612,31 @@ window.ONDERDELEN = [
 
   {
     vak: "nederlands", onderwerp: "lezen",
-    titel: "Tekstverbanden", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Tekstverbanden", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "Daardoor of want, maar of dus? Herken tekstverbanden aan signaalwoorden.", zoektekst: "Daardoor of want, maar of dus? Herken tekstverbanden aan signaalwoorden en zoek de hoofd- en bijzaken in een tekst.",
     plaatje: "img/tekstverbanden.jpg",
     bestand: "nederlands/tekstverbanden/index.html"
   },
 
   {
+    vak: "nederlands", onderwerp: "lezen",
+    titel: "Verhalen lezen", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
+    tekst: "Fictie of non-fictie, welk genre, wie vertelt? Oefen met korte verhaalfragmenten.", zoektekst: "Fictie of non-fictie, genre, ik-verteller of hij/zij-verteller, hoofdpersoon en bijfiguur, setting, sfeer, flashback, flashforward, cliffhanger, vooruitwijzing, verhaallijnen en dystopie. Oefen met korte verhaalfragmenten.",
+    plaatje: "img/verhalen-lezen.jpg",
+    bestand: "nederlands/verhalen-lezen/index.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "lezen",
+    titel: "Bronnen en reclame", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Betrouwbare bron? Welke reclametruc? Feit of reclameclaim? Leerjaar 1 en 2.", zoektekst: "Mediawijsheid: beoordeel of een bron betrouwbaar is (schrijver, deskundig, actueel, belang, controleren), herken reclametrucs als schaarste, een bekend gezicht of een witte jas, en onderscheid feit, reclameclaim, gesponsorde content en advertorial. Leerjaar 1 en 2.",
+    plaatje: "img/nederlands-bronnen-en-reclame.jpg",
+    bestand: "nederlands/spelling/bronnen-en-reclame.html"
+  },
+
+  {
     vak: "nederlands", onderwerp: "grammatica",
-    titel: "Grammatica: alles", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Grammatica: alles", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "Woordsoorten en zinsdelen in echte zinnen: klik de woorden aan en oefen op drie niveaus.", zoektekst: "Woordsoorten en zinsdelen in echte zinnen: klik de woorden aan, bekijk de uitleg en oefen stap voor stap op drie niveaus.",
     plaatje: "img/grammaticalab.jpg",
     bestand: "nederlands/grammaticalab/index.html"
@@ -240,7 +644,7 @@ window.ONDERDELEN = [
 
   {
     vak: "nederlands", onderwerp: "woordsoorten",
-    titel: "Zelfstandig naamwoord", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Zelfstandig naamwoord", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "Klik de zelfstandige naamwoorden aan in echte zinnen. Met uitleg, hints en drie niveaus.",
     plaatje: "img/grammatica-zelfstandig-naamwoord.jpg",
     bestand: "nederlands/grammaticalab/zelfstandig-naamwoord.html"
@@ -248,7 +652,7 @@ window.ONDERDELEN = [
 
   {
     vak: "nederlands", onderwerp: "woordsoorten",
-    titel: "Lidwoord", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Lidwoord", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "Zoek de, het en een in echte zinnen. Met uitleg, hints en drie niveaus.",
     plaatje: "img/grammatica-lidwoord.jpg",
     bestand: "nederlands/grammaticalab/lidwoord.html"
@@ -256,7 +660,7 @@ window.ONDERDELEN = [
 
   {
     vak: "nederlands", onderwerp: "woordsoorten",
-    titel: "Bijvoeglijk naamwoord", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Bijvoeglijk naamwoord", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "Welk woord zegt hoe iets is? Klik de bijvoeglijke naamwoorden aan in echte zinnen.",
     plaatje: "img/grammatica-bijvoeglijk-naamwoord.jpg",
     bestand: "nederlands/grammaticalab/bijvoeglijk-naamwoord.html"
@@ -264,7 +668,7 @@ window.ONDERDELEN = [
 
   {
     vak: "nederlands", onderwerp: "woordsoorten",
-    titel: "Voornaamwoord", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Voornaamwoord", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "Klik de voornaamwoorden aan in echte zinnen en zie welke soort het is.",
     plaatje: "img/grammatica-voornaamwoord.jpg",
     bestand: "nederlands/grammaticalab/voornaamwoord.html"
@@ -272,7 +676,7 @@ window.ONDERDELEN = [
 
   {
     vak: "nederlands", onderwerp: "woordsoorten",
-    titel: "Werkwoord", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Werkwoord", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "Klik alle werkwoorden aan in echte zinnen, ook de werkwoorden achteraan.",
     plaatje: "img/grammatica-werkwoord.jpg",
     bestand: "nederlands/grammaticalab/werkwoord.html"
@@ -280,7 +684,7 @@ window.ONDERDELEN = [
 
   {
     vak: "nederlands", onderwerp: "woordsoorten",
-    titel: "Voorzetsel", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Voorzetsel", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "In, op, naar, met: klik de voorzetsels aan in echte zinnen.",
     plaatje: "img/grammatica-voorzetsel.jpg",
     bestand: "nederlands/grammaticalab/voorzetsel.html"
@@ -288,7 +692,7 @@ window.ONDERDELEN = [
 
   {
     vak: "nederlands", onderwerp: "woordsoorten",
-    titel: "Telwoord", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Telwoord", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "Twee, veel, eerste: klik de telwoorden aan in echte zinnen en zie welke soort het is. Leerjaar 2.",
     plaatje: "img/grammatica-telwoord.jpg",
     bestand: "nederlands/grammaticalab/telwoord.html"
@@ -296,7 +700,7 @@ window.ONDERDELEN = [
 
   {
     vak: "nederlands", onderwerp: "woordsoorten",
-    titel: "Voegwoord", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Voegwoord", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "En, of, maar, dan: klik de voegwoorden aan in echte zinnen. Leerjaar 2.",
     plaatje: "img/grammatica-voegwoord.jpg",
     bestand: "nederlands/grammaticalab/voegwoord.html"
@@ -304,7 +708,7 @@ window.ONDERDELEN = [
 
   {
     vak: "nederlands", onderwerp: "woordsoorten",
-    titel: "Soorten werkwoorden", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Soorten werkwoorden", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "Ik ben moe, ik ben gevallen, ik ben thuis: zelfstandig, hulp- of koppelwerkwoord? Leerjaar 2.",
     plaatje: "img/nederlands-soorten-werkwoorden.jpg",
     bestand: "nederlands/spelling/soorten-werkwoorden.html"
@@ -312,7 +716,7 @@ window.ONDERDELEN = [
 
   {
     vak: "nederlands", onderwerp: "woordsoorten",
-    titel: "Aanwijzend en vragend voornaamwoord", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Aanwijzend en vragend voornaamwoord", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "Deze, die, zulke · wie, wat, welke: wijs aan of stel een vraag. Leerjaar 2.",
     plaatje: "img/nederlands-aanwijzend-vragend.jpg",
     bestand: "nederlands/spelling/aanwijzend-vragend.html"
@@ -320,7 +724,7 @@ window.ONDERDELEN = [
 
   {
     vak: "nederlands", onderwerp: "woordsoorten",
-    titel: "Betrekkelijk voornaamwoord", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Betrekkelijk voornaamwoord", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "De fiets die ik kreeg, het boek dat ik lees: herken het betrekkelijk voornaamwoord. Leerjaar 2.",
     plaatje: "img/nederlands-betrekkelijk-voornaamwoord.jpg",
     bestand: "nederlands/spelling/betrekkelijk-voornaamwoord.html"
@@ -328,7 +732,7 @@ window.ONDERDELEN = [
 
   {
     vak: "nederlands", onderwerp: "zinsdelen",
-    titel: "Persoonsvorm", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Persoonsvorm", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "Zoek de persoonsvorm in echte zinnen met de tijdproef. Met uitleg, hints en drie niveaus.",
     plaatje: "img/grammatica-persoonsvorm.jpg",
     bestand: "nederlands/grammaticalab/persoonsvorm.html"
@@ -336,7 +740,7 @@ window.ONDERDELEN = [
 
   {
     vak: "nederlands", onderwerp: "zinsdelen",
-    titel: "Werkwoordelijk gezegde", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Werkwoordelijk gezegde", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "Klik alle werkwoorden van het gezegde aan. Je oefent stap voor stap, met steeds minder hulp.",
     plaatje: "img/grammatica-werkwoordelijk-gezegde.jpg",
     bestand: "nederlands/grammaticalab/werkwoordelijk-gezegde.html"
@@ -344,7 +748,7 @@ window.ONDERDELEN = [
 
   {
     vak: "nederlands", onderwerp: "zinsdelen",
-    titel: "Onderwerp", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Onderwerp", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "Wie of wat doet het? Zoek het onderwerp in echte zinnen, stap voor stap.",
     plaatje: "img/grammatica-onderwerp.jpg",
     bestand: "nederlands/grammaticalab/onderwerp.html"
@@ -352,7 +756,7 @@ window.ONDERDELEN = [
 
   {
     vak: "nederlands", onderwerp: "zinsdelen",
-    titel: "Lijdend voorwerp", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Lijdend voorwerp", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "Zoek het lijdend voorwerp in echte zinnen. Je oefent stap voor stap, met steeds minder hulp.",
     plaatje: "img/grammatica-lijdend-voorwerp.jpg",
     bestand: "nederlands/grammaticalab/lijdend-voorwerp.html"
@@ -360,7 +764,7 @@ window.ONDERDELEN = [
 
   {
     vak: "nederlands", onderwerp: "zinsdelen",
-    titel: "Meewerkend voorwerp", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Meewerkend voorwerp", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "Wie krijgt iets? Zoek het meewerkend voorwerp in echte zinnen, stap voor stap.",
     plaatje: "img/grammatica-meewerkend-voorwerp.jpg",
     bestand: "nederlands/grammaticalab/meewerkend-voorwerp.html"
@@ -368,7 +772,7 @@ window.ONDERDELEN = [
 
   {
     vak: "nederlands", onderwerp: "zinsdelen",
-    titel: "Naamwoordelijk gezegde", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Naamwoordelijk gezegde", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "De soep is heet, zij wordt dokter: oefen met koppelwerkwoord en naamwoordelijk deel.", zoektekst: "De soep is heet, zij wordt dokter: koppelwerkwoord plus naamwoordelijk deel. Leerjaar 2, vooral havo.",
     plaatje: "img/nederlands-naamwoordelijk-gezegde.jpg",
     bestand: "nederlands/spelling/naamwoordelijk-gezegde.html"
@@ -384,7 +788,7 @@ window.ONDERDELEN = [
 
   {
     vak: "nederlands", onderwerp: "zinsdelen",
-    titel: "Samengestelde zin", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Samengestelde zin", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "Ik blijf thuis omdat het regent: zoek de bijzin en oefen want of omdat. Leerjaar 2.",
     plaatje: "img/nederlands-samengestelde-zin.jpg",
     bestand: "nederlands/spelling/samengestelde-zin.html"
@@ -392,7 +796,7 @@ window.ONDERDELEN = [
 
   {
     vak: "nederlands", onderwerp: "zinsdelen",
-    titel: "Bijvoeglijke bijzin", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Bijvoeglijke bijzin", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "De hond die blaft: zoek de bijvoeglijke bijzin en het woord waar hij bij hoort. Leerjaar 2.",
     plaatje: "img/nederlands-bijvoeglijke-bijzin.jpg",
     bestand: "nederlands/spelling/bijvoeglijke-bijzin.html"
@@ -400,7 +804,7 @@ window.ONDERDELEN = [
 
   {
     vak: "nederlands", onderwerp: "zinsdelen",
-    titel: "Zinsdeelzinnen", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Zinsdeelzinnen", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "Wie het eerst komt, mag kiezen: is de bijzin een ow-zin, lv-zin, mv-zin of bwb-zin?", zoektekst: "Wie het eerst komt, mag kiezen: is de bijzin een ow-zin, lv-zin, mv-zin of bwb-zin? Leerjaar 2, vooral havo.",
     plaatje: "img/nederlands-zinsdeelzinnen.jpg",
     bestand: "nederlands/spelling/zinsdeelzinnen.html"
@@ -408,7 +812,7 @@ window.ONDERDELEN = [
 
   {
     vak: "nederlands", onderwerp: "werkwoordspelling",
-    titel: "Persoonsvorm: tegenwoordige tijd", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Persoonsvorm: tegenwoordige tijd", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "Ik vind, hij vindt, vind jij? Oefen de persoonsvorm in de tegenwoordige tijd.", zoektekst: "Ik vind, hij vindt, vind jij? Oefen de persoonsvorm in de tegenwoordige tijd met het schema werkwoordspelling.",
     plaatje: "img/nederlands-pv-tegenwoordige-tijd.jpg",
     bestand: "nederlands/spelling/pv-tegenwoordige-tijd.html"
@@ -416,7 +820,7 @@ window.ONDERDELEN = [
 
   {
     vak: "nederlands", onderwerp: "werkwoordspelling",
-    titel: "Sterk of zwak?", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Sterk of zwak?", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "Verandert de klank in de verleden tijd? Herken sterke en zwakke werkwoorden.",
     plaatje: "img/nederlands-sterk-zwak.jpg",
     bestand: "nederlands/spelling/sterk-zwak.html"
@@ -424,7 +828,7 @@ window.ONDERDELEN = [
 
   {
     vak: "nederlands", onderwerp: "werkwoordspelling",
-    titel: "Verleden tijd: zwakke werkwoorden", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Verleden tijd: zwakke werkwoorden", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "-de of -te? Oefen de verleden tijd van zwakke werkwoorden met ’t ex-fokschaap.",
     plaatje: "img/nederlands-verleden-tijd-zwak.jpg",
     bestand: "nederlands/spelling/verleden-tijd-zwak.html"
@@ -432,7 +836,7 @@ window.ONDERDELEN = [
 
   {
     vak: "nederlands", onderwerp: "werkwoordspelling",
-    titel: "Verleden tijd: sterke werkwoorden", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Verleden tijd: sterke werkwoorden", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "Keek, keken, schrok, schrokken: schrijf de verleden tijd van sterke werkwoorden zo kort mogelijk.",
     plaatje: "img/nederlands-verleden-tijd-sterk.jpg",
     bestand: "nederlands/spelling/verleden-tijd-sterk.html"
@@ -440,15 +844,15 @@ window.ONDERDELEN = [
 
   {
     vak: "nederlands", onderwerp: "werkwoordspelling",
-    titel: "Onregelmatige werkwoorden", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
-    tekst: "Zijn, hebben, willen, kunnen en zullen: leer de vormen die je het vaakst gebruikt.",
+    titel: "Onregelmatige werkwoorden", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
+    tekst: "Zijn, hebben, mogen, kopen, zeggen en meer: leer de vormen die niet volgens de gewone regels gaan.", zoektekst: "Oefen zijn, hebben, willen, kunnen, zullen en mogen, en de verleden tijd van zeggen, kopen, brengen en zoeken: zei, kocht, bracht, zocht.",
     plaatje: "img/nederlands-onregelmatige-werkwoorden.jpg",
     bestand: "nederlands/spelling/onregelmatige-werkwoorden.html"
   },
 
   {
     vak: "nederlands", onderwerp: "werkwoordspelling",
-    titel: "Voltooid deelwoord", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Voltooid deelwoord", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "Gebeld of gefietst? Oefen het voltooid deelwoord met de verlengproef en ’t ex-fokschaap.",
     plaatje: "img/nederlands-voltooid-deelwoord.jpg",
     bestand: "nederlands/spelling/voltooid-deelwoord.html"
@@ -456,7 +860,7 @@ window.ONDERDELEN = [
 
   {
     vak: "nederlands", onderwerp: "werkwoordspelling",
-    titel: "Persoonsvorm in een samengestelde zin", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Persoonsvorm in een samengestelde zin", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "… omdat ik ziek ben, … dat jij het vindt. Oefen de persoonsvorm in de bijzin. Leerjaar 2.",
     plaatje: "img/nederlands-pv-samengestelde-zin.jpg",
     bestand: "nederlands/spelling/pv-samengestelde-zin.html"
@@ -464,7 +868,7 @@ window.ONDERDELEN = [
 
   {
     vak: "nederlands", onderwerp: "werkwoordspelling",
-    titel: "Gebiedende wijs", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Gebiedende wijs", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "Kom! Word niet boos! Komt u binnen. Oefen de gebiedende wijs. Leerjaar 2.",
     plaatje: "img/nederlands-gebiedende-wijs.jpg",
     bestand: "nederlands/spelling/gebiedende-wijs.html"
@@ -472,7 +876,7 @@ window.ONDERDELEN = [
 
   {
     vak: "nederlands", onderwerp: "werkwoordspelling",
-    titel: "Engelse werkwoorden", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Engelse werkwoorden", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "Updatet, downloadde, geliket: oefen de spelling van Engelse werkwoorden. Leerjaar 2.",
     plaatje: "img/nederlands-engelse-werkwoorden.jpg",
     bestand: "nederlands/spelling/engelse-werkwoorden.html"
@@ -480,7 +884,7 @@ window.ONDERDELEN = [
 
   {
     vak: "nederlands", onderwerp: "werkwoordspelling",
-    titel: "Werkwoordstijden", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Werkwoordstijden", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "Ott, ovt, vtt of vvtt? Bepaal de werkwoordstijd met drie vragen. Leerjaar 2.",
     plaatje: "img/nederlands-werkwoordstijden.jpg",
     bestand: "nederlands/spelling/werkwoordstijden.html"
@@ -488,7 +892,7 @@ window.ONDERDELEN = [
 
   {
     vak: "nederlands", onderwerp: "werkwoordspelling",
-    titel: "Homofone werkwoordsvormen", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Homofone werkwoordsvormen", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "Gebeurt of gebeurd, wachtte of wachtten? Oefen vormen die hetzelfde klinken. Leerjaar 2.",
     plaatje: "img/nederlands-homofone-werkwoordsvormen.jpg",
     bestand: "nederlands/spelling/homofone-werkwoordsvormen.html"
@@ -496,7 +900,7 @@ window.ONDERDELEN = [
 
   {
     vak: "nederlands", onderwerp: "spelling",
-    titel: "Spelling, grammatica en stijl: alles", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Spelling, grammatica en stijl: alles", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "Spelling, werkwoordspelling en formuleren in één lab. Kies een onderdeel en oefen.", zoektekst: "Alle onderdelen van spelling, werkwoordspelling en formuleren in één lab: kies een onderdeel, bekijk de uitleg en oefen in drie stappen.",
     plaatje: "img/nederlands-spelling.jpg",
     bestand: "nederlands/spelling/index.html"
@@ -504,7 +908,7 @@ window.ONDERDELEN = [
 
   {
     vak: "nederlands", onderwerp: "spelling",
-    titel: "Laatste letter: d of t", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Laatste letter: d of t", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "Paard of olifant? Gebruik de verlengproef om te horen of je een d of een t schrijft.",
     plaatje: "img/nederlands-d-of-t.jpg",
     bestand: "nederlands/spelling/d-of-t.html"
@@ -512,7 +916,7 @@ window.ONDERDELEN = [
 
   {
     vak: "nederlands", onderwerp: "spelling",
-    titel: "Meervouden", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Meervouden", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "Brieven, ganzen, jassen, muren: oefen de spelling van het meervoud.",
     plaatje: "img/nederlands-meervouden.jpg",
     bestand: "nederlands/spelling/meervouden.html"
@@ -520,7 +924,7 @@ window.ONDERDELEN = [
 
   {
     vak: "nederlands", onderwerp: "spelling",
-    titel: "Verkleinwoorden", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Verkleinwoorden", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "Stoeltje, raampje, zonnetje of kettinkje? Oefen de spelling van verkleinwoorden.",
     plaatje: "img/nederlands-verkleinwoorden.jpg",
     bestand: "nederlands/spelling/verkleinwoorden.html"
@@ -528,7 +932,7 @@ window.ONDERDELEN = [
 
   {
     vak: "nederlands", onderwerp: "spelling",
-    titel: "Bijvoeglijk naamwoord spellen", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Bijvoeglijk naamwoord spellen", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "Lieve, grijze, frisse, zure: oefen de lange vorm van het bijvoeglijk naamwoord.",
     plaatje: "img/nederlands-bijvoeglijk-naamwoord.jpg",
     bestand: "nederlands/spelling/bijvoeglijk-naamwoord.html"
@@ -536,7 +940,7 @@ window.ONDERDELEN = [
 
   {
     vak: "nederlands", onderwerp: "spelling",
-    titel: "Hoofdletters en leestekens", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Hoofdletters en leestekens", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "Namen, ’s Morgens en mevrouw Van der Vlis: oefen hoofdletters, punt, vraagteken en uitroepteken.",
     plaatje: "img/nederlands-hoofdletters-leestekens.jpg",
     bestand: "nederlands/spelling/hoofdletters-leestekens.html"
@@ -544,7 +948,7 @@ window.ONDERDELEN = [
 
   {
     vak: "nederlands", onderwerp: "spelling",
-    titel: "Komma, dubbele punt en aanhalingstekens", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Komma, dubbele punt en aanhalingstekens", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "Waar komt de komma? Wanneer een dubbele punt of aanhalingstekens? Leerjaar 2.",
     plaatje: "img/nederlands-leestekens.jpg",
     bestand: "nederlands/spelling/leestekens.html"
@@ -552,7 +956,7 @@ window.ONDERDELEN = [
 
   {
     vak: "nederlands", onderwerp: "spelling",
-    titel: "Leenwoorden", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Leenwoorden", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "Back-up, babysitter, café of hotel: oefen de spelling van leenwoorden. Leerjaar 2.",
     plaatje: "img/nederlands-leenwoorden.jpg",
     bestand: "nederlands/spelling/leenwoorden.html"
@@ -560,7 +964,7 @@ window.ONDERDELEN = [
 
   {
     vak: "nederlands", onderwerp: "spelling",
-    titel: "Koppelteken en weglatingsstreepje", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Koppelteken en weglatingsstreepje", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "Zee-egel, Noord-Italië, in- en uitgang: wanneer zet je een streepje? Leerjaar 2.",
     plaatje: "img/nederlands-koppelteken.jpg",
     bestand: "nederlands/spelling/koppelteken.html"
@@ -568,7 +972,7 @@ window.ONDERDELEN = [
 
   {
     vak: "nederlands", onderwerp: "spelling",
-    titel: "Tussenletters in samenstellingen", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Tussenletters in samenstellingen", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "Kapperszaak, lampenkap, zonnebloem: oefen de tussen-s, -en- en -e-. Leerjaar 2.",
     plaatje: "img/nederlands-tussenletters.jpg",
     bestand: "nederlands/spelling/tussenletters.html"
@@ -576,7 +980,7 @@ window.ONDERDELEN = [
 
   {
     vak: "nederlands", onderwerp: "spelling",
-    titel: "Aan elkaar of los?", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Aan elkaar of los?", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "Eén klemtoon of twee? Oefen wanneer je woorden aan elkaar schrijft. Leerjaar 2.",
     plaatje: "img/nederlands-aan-elkaar-of-los.jpg",
     bestand: "nederlands/spelling/aan-elkaar-of-los.html"
@@ -584,7 +988,7 @@ window.ONDERDELEN = [
 
   {
     vak: "nederlands", onderwerp: "formuleren",
-    titel: "De- en het-woorden", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "De- en het-woorden", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "De fiets of het fiets? Oefen de- en het-woorden, ook in het meervoud en bij verkleinwoorden.",
     plaatje: "img/nederlands-de-het.jpg",
     bestand: "nederlands/spelling/de-het.html"
@@ -592,7 +996,7 @@ window.ONDERDELEN = [
 
   {
     vak: "nederlands", onderwerp: "formuleren",
-    titel: "Verwijswoorden", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Verwijswoorden", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "Die of dat, deze of dit? Kijk waar het woord naar terugwijst.",
     plaatje: "img/nederlands-verwijswoorden.jpg",
     bestand: "nederlands/spelling/verwijswoorden.html"
@@ -600,7 +1004,7 @@ window.ONDERDELEN = [
 
   {
     vak: "nederlands", onderwerp: "formuleren",
-    titel: "Trappen van vergelijking", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Trappen van vergelijking", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "Groter dan, even groot als: oefen de trappen van vergelijking met als en dan.",
     plaatje: "img/nederlands-trappen-van-vergelijking.jpg",
     bestand: "nederlands/spelling/trappen-van-vergelijking.html"
@@ -608,7 +1012,7 @@ window.ONDERDELEN = [
 
   {
     vak: "nederlands", onderwerp: "formuleren",
-    titel: "Volledige zinnen", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Volledige zinnen", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "Van kort antwoord naar volledige zin: met een onderwerp en een persoonsvorm.",
     plaatje: "img/nederlands-volledige-zinnen.jpg",
     bestand: "nederlands/spelling/volledige-zinnen.html"
@@ -616,7 +1020,7 @@ window.ONDERDELEN = [
 
   {
     vak: "nederlands", onderwerp: "formuleren",
-    titel: "Zinsopbouw en zinslengte", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Zinsopbouw en zinslengte", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "OPA, APO, POA of PA? Enkelvoudig of samengesteld? Varieer in je zinnen. Leerjaar 2.",
     plaatje: "img/nederlands-zinsopbouw.jpg",
     bestand: "nederlands/spelling/zinsopbouw.html"
@@ -631,8 +1035,24 @@ window.ONDERDELEN = [
   },
 
   {
+    vak: "nederlands", onderwerp: "formuleren",
+    titel: "Zakelijke e-mail", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
+    tekst: "Geachte of hoi? u of jij? Schrijf een nette e-mail aan een bedrijf of docent.", zoektekst: "Geachte of hoi? u of jij? Oefen de zakelijke e-mail: aanhef, groet, onderwerpregel, opbouw en formeel schrijven. Leerjaar 1.",
+    plaatje: "img/nederlands-zakelijke-email.jpg",
+    bestand: "nederlands/spelling/zakelijke-email.html"
+  },
+
+  {
     vak: "nederlands", onderwerp: "stijl",
-    titel: "Woordvorming", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Schooltaalwoorden", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Verklaar, vergelijk of noem? Leer wat een toetsvraag van je vraagt en wat oorzaak en gevolg zijn.", zoektekst: "Schooltaalwoorden voor alle vakken: opdrachtwoorden (noem, beschrijf, verklaar, vergelijk, leg uit, vat samen, onderbouw, bereken) en begrippen (oorzaak, gevolg, kenmerk, hypothese, conclusie, criterium). Leerjaar 1.",
+    plaatje: "img/nederlands-schooltaalwoorden.jpg",
+    bestand: "nederlands/spelling/schooltaalwoorden.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "stijl",
+    titel: "Woordvorming", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "Zonnebril of schoonheid: samenstelling of afleiding? Oefen met voor- en achtervoegsels.", zoektekst: "Zonnebril of schoonheid: samenstelling of afleiding? Oefen morfemen, voor- en achtervoegsels. Leerjaar 2.",
     plaatje: "img/nederlands-woordvorming.jpg",
     bestand: "nederlands/spelling/woordvorming.html"
@@ -640,7 +1060,7 @@ window.ONDERDELEN = [
 
   {
     vak: "nederlands", onderwerp: "stijl",
-    titel: "Nieuwe taal", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Nieuwe taal", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "Houdoe, doekoe en cringe: herken dialect, jongerentaal, straattaal en nieuwe woorden.", zoektekst: "Houdoe, doekoe, cringe en groepsapp: herken dialect, jongerentaal, straattaal en nieuwe woorden. Leerjaar 2.",
     plaatje: "img/nederlands-nieuwe-taal.jpg",
     bestand: "nederlands/spelling/nieuwe-taal.html"
@@ -664,7 +1084,7 @@ window.ONDERDELEN = [
 
   {
     vak: "nederlands", onderwerp: "stijl",
-    titel: "Stijlfouten", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Stijlfouten", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "Een ronde bal, blij en verheugd, kost duur: pleonasme, tautologie of contaminatie? Leerjaar 2.",
     plaatje: "img/nederlands-stijlfouten.jpg",
     bestand: "nederlands/spelling/stijlfouten.html"
@@ -672,7 +1092,7 @@ window.ONDERDELEN = [
 
   {
     vak: "nederlands", onderwerp: "stijl",
-    titel: "Stijlfiguren in gedichten", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Stijlfiguren in gedichten", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "Zoek beeldspraak en stijlfiguren in echte oude gedichten, met het origineel ernaast.", zoektekst: "De zonne lacht, hemel en hel: zoek beeldspraak en stijlfiguren in echte oude gedichten. In moderne spelling, met het origineel ernaast.",
     plaatje: "img/stijlfiguren-in-gedichten.jpg",
     bestand: "nederlands/stijlfiguren-in-gedichten/index.html"
@@ -1223,7 +1643,7 @@ window.ONDERDELEN = [
   {
     vak: "natuurkunde", onderwerp: "basis",
     titel: "Water",
-    schooltype: "vmbo", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    schooltype: "vmbo", bouw: "onderbouw",
     soort: "Lab",
     tekst: "IJs, water en waterdamp: fasen, faseovergangen, smeltpunt en kookpunt.", zoektekst: "IJs, water en waterdamp: fasen, neerslag, de thermometer, zelf een schaal maken, faseovergangen, koken en smelt- en kookpunt. Met een bekerglas op de brander en een temperatuur-tijddiagram.",
     plaatje: "img/waterlab.jpg",
@@ -1237,6 +1657,14 @@ window.ONDERDELEN = [
     tekst: "Ontdek wat natuurkunde en scheikunde zijn. Leer onderzoeken, veilig werken en meten.", zoektekst: "Ontdek wat natuurkunde en scheikunde zijn, leer onderzoeken en veilig werken in het practicumlokaal en oefen met meten en eenheden.",
     plaatje: "img/nask-startlab.jpg",
     bestand: "natuurkunde/nask-startlab/index.html"
+  },
+  {
+    vak: "natuurkunde", onderwerp: "basis",
+    titel: "Dichtheid", schooltype: "beide", bouw: "onderbouw",
+    soort: "Lab",
+    tekst: "Groot of zwaar? Vergelijk blokken, reken uit wat één kubusje weegt en bouw een laagjestoren.", zoektekst: "Ontdek wat dichtheid is, vanaf groep 7 en 8 tot klas 1. Vergelijk blokken op een weegschaal, kijk naar de deeltjes, reken uit hoeveel gram één kubusje weegt, laat blokken drijven of zinken en bouw een laagjestoren van honing, siroop, water en olie. In klas 1 reken je met ρ = m : V.",
+    plaatje: "img/dichtheid.jpg",
+    bestand: "natuurkunde/dichtheid/index.html"
   },
   {
     vak: "natuurkunde", onderwerp: "basis",
@@ -1277,7 +1705,7 @@ window.ONDERDELEN = [
   {
     vak: "natuurkunde", onderwerp: "elektriciteit",
     titel: "Magnetisme",
-    schooltype: "vmbo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    schooltype: "vmbo", bouw: "bovenbouw",
     soort: "Lab",
     tekst: "Bekijk veldlijnen, bouw een elektromagneet en ontdek hoe een dynamo werkt.", zoektekst: "Bekijk veldlijnen en kompassen, bouw een elektromagneet en ontdek hoe een relais, luidspreker, dynamo en transformator werken.",
     plaatje: "img/magnetismelab.jpg",
@@ -1286,11 +1714,19 @@ window.ONDERDELEN = [
   {
     vak: "natuurkunde", onderwerp: "elektriciteit",
     titel: "Elektromotoren",
-    schooltype: "geen", bouw: "geen", kwaliteitsstatus: "ontwikkeling",
+    schooltype: "geen", bouw: "geen",
     soort: "Lab",
-    tekst: "Hoe draait een elektromotor? Zie de krachten op de spoel, de commutator en het draaiveld.", zoektekst: "Hoe draait een elektromotor? Zie de krachten op de spoel, de commutator en het draaiveld. Met de rechterhandregel en het zoeken van storingen.",
+    tekst: "Verdieping, geen examenstof NaSk1. Hoe draait een elektromotor? Zie de krachten op de spoel.", zoektekst: "Hoe draait een elektromotor? Zie de krachten op de spoel, de commutator en het draaiveld. Met de rechterhandregel en het zoeken van storingen.",
     plaatje: "img/elektromotorlab.jpg",
     bestand: "techniek/elektromotorlab/"
+  },
+  {
+    vak: "natuurkunde", onderwerp: "elektriciteit",
+    titel: "Energie en vermogen", schooltype: "beide", bouw: "beide",
+    soort: "Lab",
+    tekst: "Zet apparaten aan en zie de kWh-meter lopen. Reken met vermogen, energie, kosten en rendement.", zoektekst: "Zet apparaten in huis aan en zie de kWh-meter lopen. Reken met vermogen in W en kW, energie in kWh en joule, energiekosten, P = U × I, groepen en zekeringen en rendement met energiestroomdiagrammen. Voor havo/vwo ook windvermogen en spanning als energie per lading.",
+    plaatje: "img/energielab.jpg",
+    bestand: "natuurkunde/energielab/index.html"
   },
   {
     vak: "natuurkunde", onderwerp: "beweging",
@@ -1350,7 +1786,7 @@ window.ONDERDELEN = [
   {
     vak: "natuurkunde", onderwerp: "krachten",
     titel: "Bruggen en constructies",
-    schooltype: "vmbo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    schooltype: "vmbo", bouw: "bovenbouw",
     soort: "Lab",
     tekst: "Bouw een brug of balk. Zie welke delen op trek en op druk worden belast.", zoektekst: "Bouw een vakwerkbrug, een tuibrug of een balk. Zie welke delen op trek en op druk worden belast, ontdek waarom driehoeken stevig zijn en kies het juiste materiaal.",
     plaatje: "img/constructielab.jpg",
@@ -1373,6 +1809,14 @@ window.ONDERDELEN = [
     tekst: "Onderzoek hoe kracht en oppervlakte de druk veranderen en reken druk uit.", zoektekst: "Onderzoek hoe kracht en contactoppervlakte de druk veranderen. Oefen met druk berekenen en eenheden omrekenen.",
     plaatje: "img/druk.jpg",
     bestand: "natuurkunde/druk.html"
+  },
+  {
+    vak: "natuurkunde", onderwerp: "krachten",
+    titel: "Drijven en zinken", schooltype: "beide", bouw: "beide",
+    soort: "Lab",
+    tekst: "Laat blokken los in water en kijk of ze drijven of zinken. Reken met dichtheid en waterdruk.", zoektekst: "Laat blokken los in water, zeewater of spiritus en kijk of ze drijven, zweven of zinken. Bedien een duikboot met een ballasttank. Reken met dichtheid, vloeistofdruk op diepte en de kracht van water op een duikbril. Voor havo/vwo ook de opwaartse kracht (wet van Archimedes) met een krachtmeter.",
+    plaatje: "img/drijvenlab.jpg",
+    bestand: "natuurkunde/drijvenlab/index.html"
   },
   {
     vak: "natuurkunde", onderwerp: "licht",
@@ -1399,6 +1843,14 @@ window.ONDERDELEN = [
     ]
   },
   {
+    vak: "natuurkunde", onderwerp: "licht",
+    titel: "Lenzen", schooltype: "beide", bouw: "beide",
+    soort: "Lab",
+    tekst: "Maak een scherp beeld met een lens. Teken de stralen en reken met vergroting en lenzenformule.", zoektekst: "Maak een scherp beeld op een optische bank met een bolle of holle lens. Teken de constructiestralen, reken met de vergroting (ook foto, poster en gebouw), de lenzenformule en de sterkte. Met het oog, bijziend en verziend, de bril, de loep, het fototoestel, de beamer en een practicum om f te bepalen.",
+    plaatje: "img/lenzenlab.jpg",
+    bestand: "natuurkunde/lenzenlab/index.html"
+  },
+  {
     vak: "natuurkunde", onderwerp: "straling",
     titel: "Straling",
     soort: "Animatie",
@@ -1412,7 +1864,7 @@ window.ONDERDELEN = [
   {
     vak: "natuurkunde", onderwerp: "materie",
     titel: "Gassen en druk",
-    schooltype: "beide", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    schooltype: "beide", bouw: "bovenbouw",
     soort: "Lab",
     tekst: "Gas en druk in het deeltjesmodel. Voor havo/vwo ook de gaswetten en de algemene gaswet.",
     plaatje: "img/gaslab.jpg",
@@ -1421,7 +1873,7 @@ window.ONDERDELEN = [
   {
     vak: "natuurkunde", onderwerp: "materie",
     titel: "Materiaaleigenschappen",
-    schooltype: "havo/vwo", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
+    schooltype: "beide", bouw: "beide",
     soort: "Lab",
     tekst: "Cohesie, adhesie en capillaire werking. Voor havo/vwo ook rek, spanning en elasticiteitsmodulus.",
     plaatje: "img/materialenlab.jpg",
@@ -1435,6 +1887,15 @@ window.ONDERDELEN = [
     tekst: "Zoom steeds tien keer verder uit: van jezelf tot het hele waarneembare heelal.", zoektekst: "Zoom steeds tien keer verder uit: van jezelf via de aarde, de zon en de Melkweg naar Laniakea en het hele waarneembare heelal. Met schaalmodellen, reistijden en lichttijd.",
     plaatje: "img/schaal-universum.jpg",
     bestand: "natuurkunde/schaal-universum/index.html"
+  },
+  {
+    vak: "natuurkunde", onderwerp: "heelal",
+    titel: "Van atoom tot heelal",
+    schooltype: "beide", bouw: "beide",
+    soort: "Lab",
+    tekst: "Zoom met machten van tien van atoomkern en cel tot planeten en het hele heelal.", zoektekst: "Zoom op één liniaal met machten van tien van de plancklengte via atoomkernen, atomen, cellen, mensen en planeten tot het waarneembare heelal. Met meer dan driehonderd maten met bron, wetenschappelijke notatie en schaalroutes.",
+    plaatje: "img/schaallab.jpg",
+    bestand: "natuurkunde/schaallab/index.html"
   },
   {
     vak: "natuurkunde", onderwerp: "heelal",
@@ -1467,6 +1928,14 @@ window.ONDERDELEN = [
   },
   {
     vak: "scheikunde", onderwerp: "stoffen",
+    titel: "Dichtheid", schooltype: "beide", bouw: "onderbouw",
+    soort: "Lab",
+    tekst: "Groot of zwaar? Vergelijk blokken, reken uit wat één kubusje weegt en bouw een laagjestoren.", zoektekst: "Ontdek wat dichtheid is, vanaf groep 7 en 8 tot klas 1. Vergelijk blokken op een weegschaal, kijk naar de deeltjes, reken uit hoeveel gram één kubusje weegt, laat blokken drijven of zinken en bouw een laagjestoren van honing, siroop, water en olie. In klas 1 reken je met ρ = m : V.",
+    plaatje: "img/dichtheid.jpg",
+    bestand: "natuurkunde/dichtheid/index.html"
+  },
+  {
+    vak: "scheikunde", onderwerp: "stoffen",
     titel: "Stoffen",
     schooltype: "beide", bouw: "beide",
     soort: "Lab",
@@ -1486,16 +1955,16 @@ window.ONDERDELEN = [
   {
     vak: "scheikunde", onderwerp: "stoffen",
     titel: "Analysetechnieken",
-    schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    schooltype: "havo/vwo", bouw: "bovenbouw",
     soort: "Lab",
-    tekst: "Welke stof is het, en hoeveel? Lees massaspectra en IR-spectra en gebruik een ijklijn.", zoektekst: "Welke stof is het, en hoeveel zit erin? Lees massaspectra en IR-spectra, gebruik een ijklijn en bereken een gehalte uit een titratie.",
+    tekst: "Welke stof is het, en hoeveel? Spectra, ijklijn, titratie en chromatografie.", zoektekst: "Welke stof is het, en hoeveel zit erin? Lees massaspectra (vwo) en IR-spectra (verdieping), gebruik een ijklijn, bereken een gehalte uit een titratie en scheid mengsels met chromatografie: Rf-waarde, retentietijd en piekoppervlak.",
     plaatje: "img/analyse.jpg",
     bestand: "scheikunde/analyse/"
   },
   {
     vak: "scheikunde", onderwerp: "stoffen",
     titel: "Materialen",
-    schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    schooltype: "havo/vwo", bouw: "bovenbouw",
     soort: "Lab",
     tekst: "Waarom breekt keramiek en buigt metaal? Verklaar eigenschappen uit de opbouw.", zoektekst: "Waarom breekt keramiek en buigt een metaal? Verklaar eigenschappen uit de opbouw, lees een materiaalkaart en ontwerp een composiet dat stijf én licht is.",
     plaatje: "img/materialen.jpg",
@@ -1549,18 +2018,18 @@ window.ONDERDELEN = [
   {
     vak: "scheikunde", onderwerp: "reacties",
     titel: "Chemisch evenwicht",
-    schooltype: "havo/vwo", hogeronderwijs: true, bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    schooltype: "havo/vwo", hogeronderwijs: true, bouw: "bovenbouw",
     soort: "Lab",
-    tekst: "Zie hoe heen- en terugreactie een evenwicht maken. Oefen met K en de reactietabel.", zoektekst: "Zie hoe heen- en terugreactie samen een evenwicht maken. Oefen met de evenwichtsvoorwaarde, K uitrekenen, de reactietabel en verschuiven. Met een niveau voor hbo/wo.",
+    tekst: "Zie hoe heen- en terugreactie een evenwicht maken. Oefen met K en de reactietabel.", zoektekst: "Zie hoe heen- en terugreactie samen een evenwicht maken. Oefen met de evenwichtsvoorwaarde, K uitrekenen, de reactietabel en verschuiven. Met een niveau voor hbo/wo. Onderzoek het oplosbaarheidsproduct en selectieve neerslag.",
     plaatje: "img/evenwicht.jpg",
     bestand: "scheikunde/evenwicht/"
   },
   {
     vak: "scheikunde", onderwerp: "reacties",
     titel: "Energie bij reacties",
-    schooltype: "havo/vwo", hogeronderwijs: true, bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    schooltype: "havo/vwo", hogeronderwijs: true, bouw: "bovenbouw",
     soort: "Lab",
-    tekst: "Exotherm of endotherm? Lees energiediagrammen en bereken de reactiewarmte.", zoektekst: "Exotherm of endotherm? Lees energiediagrammen en reken de reactiewarmte uit met vormingswarmten. Met specifieke CO₂-emissie, calorimeter, rendement en een niveau voor hbo/wo.",
+    tekst: "Exotherm of endotherm? Lees energiediagrammen en bereken de reactiewarmte.", zoektekst: "Exotherm of endotherm? Lees energiediagrammen en reken de reactiewarmte uit met vormingswarmten. Met specifieke CO₂-emissie, calorimeter, rendement en een niveau voor hbo/wo. Oefen ook met Gibbsenergie en bindingsenergie.",
     plaatje: "img/energie.jpg",
     bestand: "scheikunde/energie/"
   },
@@ -1576,7 +2045,7 @@ window.ONDERDELEN = [
   {
     vak: "scheikunde", onderwerp: "reacties",
     titel: "Ontleden en aantonen",
-    schooltype: "vmbo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    schooltype: "vmbo", bouw: "bovenbouw",
     soort: "Lab",
     tekst: "Ontleed stoffen met warmte, licht of stroom en toon de producten aan.", zoektekst: "Ontleed stoffen met warmte, licht of stroom en vergelijk ontleden met verbranden. Toon zuurstof, waterstof, koolstofdioxide en water aan en voorspel verbrandingsproducten.",
     plaatje: "img/ontledenlab.jpg",
@@ -1585,7 +2054,7 @@ window.ONDERDELEN = [
   {
     vak: "scheikunde", onderwerp: "reacties",
     titel: "Broeikaseffect",
-    schooltype: "vmbo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    schooltype: "vmbo", bouw: "bovenbouw",
     soort: "Lab",
     tekst: "Zie hoe broeikasgassen warmte vasthouden en wat er gebeurt als er meer CO₂ komt.", zoektekst: "Zie hoe broeikasgassen warmte vasthouden en wat er gebeurt als er meer CO₂, methaan en lachgas in de lucht komen. Met gevolgen, maatregelen en CO₂-uitstoot berekenen.",
     plaatje: "img/broeikaslab.jpg",
@@ -1612,7 +2081,7 @@ window.ONDERDELEN = [
   {
     vak: "scheikunde", onderwerp: "rekenen",
     titel: "Industriële chemie",
-    schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    schooltype: "havo/vwo", bouw: "bovenbouw",
     soort: "Lab",
     tekst: "Lees een blokschema en reken aan rendement, atoomeconomie en E-factor.", zoektekst: "Lees een blokschema met recycling en reken aan massastromen, rendement, atoomeconomie en E-factor. Welk proces is het groenst?",
     plaatje: "img/industriele-chemie.jpg",
@@ -1623,14 +2092,14 @@ window.ONDERDELEN = [
     titel: "Chemisch rekenen",
     schooltype: "beide", bouw: "bovenbouw",
     soort: "Lab",
-    tekst: "Chemisch rekenen stap voor stap: met de verhoudingstabel of met de mol.", zoektekst: "Chemisch rekenen stap voor stap: vmbo met de verhoudingstabel, havo/vwo met de mol, het rekenschema, molariteit, significante cijfers en overmaat.",
+    tekst: "Chemisch rekenen stap voor stap: met de verhoudingstabel of met de mol.", zoektekst: "Chemisch rekenen stap voor stap: vmbo met de verhoudingstabel, havo/vwo met de mol, het rekenschema, molariteit, significante cijfers en overmaat. Oefen in de vwo-verdieping met zuiverheid, rendement en verdunnen.",
     plaatje: "img/chemisch-rekenlab.jpg",
     bestand: "scheikunde/chemisch-rekenlab/"
   },
   {
     vak: "scheikunde", onderwerp: "zouten",
     titel: "Zouten",
-    schooltype: "beide", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    schooltype: "beide", bouw: "bovenbouw",
     soort: "Lab",
     tekst: "Lees de oplosbaarheidstabel, los zouten op en filtreer de neerslag.", zoektekst: "Lees de oplosbaarheidstabel, los zouten op en damp ze in, voeg zoutoplossingen samen en filtreer de neerslag. Op havo/vwo: hydraten, ionconcentraties en rekenen aan neerslagen.",
     plaatje: "img/zoutenlab.jpg",
@@ -1639,7 +2108,7 @@ window.ONDERDELEN = [
   {
     vak: "scheikunde", onderwerp: "metalen",
     titel: "Metalen",
-    schooltype: "vmbo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    schooltype: "vmbo", bouw: "bovenbouw",
     soort: "Lab",
     tekst: "Edel of onedel? Laat metalen corroderen, bescherm ze en volg ijzer van erts tot metaal.", zoektekst: "Edel of onedel? Laat metalen corroderen en bescherm ze, reken met karaat en volg ijzer en aluminium van erts tot metaal. Met staal en recycling.",
     plaatje: "img/metalenlab.jpg",
@@ -1648,16 +2117,16 @@ window.ONDERDELEN = [
   {
     vak: "scheikunde", onderwerp: "stoffen",
     titel: "Zeep en schoonmaken",
-    schooltype: "vmbo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    schooltype: "vmbo", bouw: "bovenbouw",
     soort: "Lab",
-    tekst: "Water als oplosmiddel, zeep en vet, ontsmetten en hard water.", zoektekst: "Water als oplosmiddel en spoelmiddel, soorten water indampen, zeep en vet, ontsmetten, hard water en kalkzeep, en crème, shampoo en tandpasta.",
+    tekst: "Water als oplosmiddel, zeep en vet, ontsmetten en hard water.", zoektekst: "Water als oplosmiddel en spoelmiddel, soorten water indampen, zeep en vet, ontsmetten, hard water en kalkzeep, en crème, shampoo en tandpasta. Maak zelf tandpasta en haargel en zie wat de moleculen doen.",
     plaatje: "img/schoonmaaklab.jpg",
     bestand: "scheikunde/schoonmaak/"
   },
   {
     vak: "scheikunde", onderwerp: "zuren-basen",
     titel: "Zuren en basen",
-    schooltype: "beide", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    schooltype: "beide", bouw: "bovenbouw",
     soort: "Lab",
     tekst: "Onderzoek zure en basische oplossingen met indicatoren en de pH-meter.", zoektekst: "Onderzoek zure en basische oplossingen met indicatoren, de pH-meter, een lampje en magnesium. Op havo/vwo: pH en pOH, Kz en Kb, en zuur-basereacties met de tabel.",
     plaatje: "img/zuren-basenlab.jpg",
@@ -1666,7 +2135,7 @@ window.ONDERDELEN = [
   {
     vak: "scheikunde", onderwerp: "koolstof",
     titel: "Aardolie en kunststoffen",
-    schooltype: "vmbo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    schooltype: "vmbo", bouw: "bovenbouw",
     soort: "Lab",
     tekst: "Scheid aardolie in de destillatiekolom, kraak lange ketens en maak polymeren.", zoektekst: "Bouw alkanen en alkenen, scheid aardolie in de destillatiekolom, kraak lange ketens en maak polymeren. Met kunststoffen, kelvin en de gevolgen voor het milieu.",
     plaatje: "img/koolstoflab.jpg",
@@ -1675,25 +2144,25 @@ window.ONDERDELEN = [
   {
     vak: "scheikunde", onderwerp: "koolstof",
     titel: "Organische naamgeving",
-    schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    schooltype: "havo/vwo", bouw: "bovenbouw",
     soort: "Lab",
-    tekst: "Bouw een molecuul en zie de systematische naam ontstaan: hoofdketen en nummering.", zoektekst: "Bouw zelf een molecuul en zie de systematische naam ontstaan: hoofdketen, nummering en voorvoegsels. Oefen met alkanen, alkenen, alkanolen, zuren, esters en isomeren; vwo ook cis-trans en spiegelbeeld.",
+    tekst: "Bouw een molecuul en zie de systematische naam ontstaan: hoofdketen en nummering.", zoektekst: "Bouw zelf een molecuul en zie de systematische naam ontstaan: hoofdketen, nummering en voorvoegsels. Oefen met alkanen, alkenen, alkanolen, zuren, esters en isomeren; vwo ook cis-trans en spiegelbeeld. Oefen ook met E/Z en chiraliteit.",
     plaatje: "img/naamgeving.jpg",
     bestand: "scheikunde/naamgeving/"
   },
   {
     vak: "scheikunde", onderwerp: "koolstof",
     titel: "Organische reacties",
-    schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    schooltype: "havo/vwo", bouw: "bovenbouw",
     soort: "Lab",
-    tekst: "Substitutie, additie, eliminatie en kraken: kies een stof en zie welke producten ontstaan.", zoektekst: "Substitutie, additie, eliminatie, kraken en verbranding: kies een stof en zie welke producten ontstaan. Vwo: oxidatie van alkanolen.",
+    tekst: "Substitutie, additie, eliminatie en kraken: kies een stof en zie welke producten ontstaan.", zoektekst: "Substitutie, additie, eliminatie, kraken en verbranding: kies een stof en zie welke producten ontstaan. Vwo: oxidatie van alkanolen. Volg de bindingsanimatie bij hydrolyse.",
     plaatje: "img/organische-reacties.jpg",
     bestand: "scheikunde/organische-reacties/"
   },
   {
     vak: "scheikunde", onderwerp: "koolstof",
     titel: "Reactiemechanismen",
-    schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    schooltype: "havo/vwo", bouw: "bovenbouw",
     soort: "Lab",
     tekst: "Volg elektronenpijlen stap voor stap: radicaalreacties, additie en substitutie.", zoektekst: "Voor vwo: volg elektronenpijlen stap voor stap. Radicaalreacties, ionaire additie, 1,4-additie en nucleofiele substitutie, met animatie.",
     plaatje: "img/reactiemechanismen-vwo.jpg",
@@ -1702,16 +2171,16 @@ window.ONDERDELEN = [
   {
     vak: "scheikunde", onderwerp: "koolstof",
     titel: "Polymeren",
-    schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    schooltype: "havo/vwo", bouw: "bovenbouw",
     soort: "Lab",
-    tekst: "Maak esters, bouw additie- en condensatiepolymeren en koppel aminozuren tot een eiwit.", zoektekst: "Maak esters en splits ze weer met water. Bouw additie- en condensatiepolymeren, ontdek waarom een thermoharder niet smelt en koppel aminozuren tot een eiwit.",
+    tekst: "Maak esters, bouw additie- en condensatiepolymeren en koppel aminozuren tot een eiwit.", zoektekst: "Maak esters en splits ze weer met water. Bouw additie- en condensatiepolymeren, ontdek waarom een thermoharder niet smelt en koppel aminozuren tot een eiwit. Onderzoek elastomeren en recycling.",
     plaatje: "img/polymeren.jpg",
     bestand: "scheikunde/polymeren/"
   },
   {
     vak: "scheikunde", onderwerp: "koolstof",
     titel: "Chemie van het leven",
-    schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    schooltype: "havo/vwo", bouw: "bovenbouw",
     soort: "Lab",
     tekst: "Bouw een vet, koppel suikers tot zetmeel, vouw een eiwit en maak een streng DNA.", zoektekst: "Bouw een vet uit drie vetzuren, koppel suikers tot zetmeel, bekijk hoe een eiwit vouwt en maak de tweede streng van een stukje DNA.",
     plaatje: "img/biochemie.jpg",
@@ -1720,16 +2189,16 @@ window.ONDERDELEN = [
   {
     vak: "techniek", onderwerp: "motoren",
     titel: "Verbrandingsmotoren",
-    schooltype: "geen", bouw: "geen", kwaliteitsstatus: "ontwikkeling",
+    schooltype: "vmbo", mbo: true, bouw: "geen",
     soort: "Lab",
-    tekst: "Kijk in een tweetakt-, viertakt- en dieselmotor en volg de slagen en de kleppen.", zoektekst: "Kijk in een tweetakt-, viertakt- en dieselmotor. Volg de slagen, de kleppen en de nokkenas, en reken aan slagvolume en compressieverhouding.",
+    tekst: "Kijk in een tweetakt-, viertakt- en dieselmotor en volg de slagen en de kleppen.", zoektekst: "Kijk in een tweetakt-, viertakt- en dieselmotor. Volg de slagen, de kleppen en de nokkenas, en reken aan slagvolume en compressieverhouding. Volg ook vier cilinders, ontstekingsvolgorde, sportieve kleptiming en gasdrukkoppel.",
     plaatje: "img/motorenlab.jpg",
     bestand: "techniek/motorenlab/"
   },
   {
     vak: "techniek", onderwerp: "motoren",
     titel: "Elektromotoren",
-    schooltype: "geen", bouw: "geen", kwaliteitsstatus: "ontwikkeling",
+    schooltype: "vmbo", mbo: true, bouw: "geen",
     soort: "Lab",
     tekst: "Kijk in een gelijkstroommotor, een borstelloze motor en een draaistroommotor.", zoektekst: "Kijk in een gelijkstroommotor, een borstelloze motor en een draaistroommotor. Oefen met de rechterhandregel, de commutator, vermogen en rendement, en zoek storingen.",
     plaatje: "img/elektromotorlab.jpg",
@@ -1738,7 +2207,7 @@ window.ONDERDELEN = [
   {
     vak: "techniek", onderwerp: "motoren",
     titel: "Stoom en warmte",
-    schooltype: "geen", bouw: "geen", kwaliteitsstatus: "ontwikkeling",
+    schooltype: "beide", mbo: true, bouw: "geen",
     soort: "Lab",
     tekst: "Kijk in een stoommachine, een Stirlingmotor en een centrale. Hoe wordt warmte arbeid?", zoektekst: "Kijk in een stoommachine, een Stirlingmotor en een centrale met stoomturbine. Ontdek hoe warmte arbeid wordt en reken met de energiebalans, het rendement en Carnot.",
     plaatje: "img/stoomlab.jpg",
@@ -1747,7 +2216,7 @@ window.ONDERDELEN = [
   {
     vak: "techniek", onderwerp: "motoren",
     titel: "Hydrauliek",
-    schooltype: "geen", bouw: "geen", kwaliteitsstatus: "ontwikkeling",
+    schooltype: "vmbo", mbo: true, bouw: "geen",
     soort: "Lab",
     tekst: "Pomp een hydraulische krik op en reken met druk, kracht, debiet en snelheid.", zoektekst: "Pomp een hydraulische krik op en bedien een hefplatform met pomp, overdrukventiel, stuurventiel en cilinder. Reken met druk, kracht, debiet en snelheid.",
     plaatje: "img/hydraulieklab.jpg",
@@ -1756,16 +2225,26 @@ window.ONDERDELEN = [
   {
     vak: "techniek", onderwerp: "motoren",
     titel: "Overbrengingen",
-    schooltype: "geen", bouw: "geen", kwaliteitsstatus: "ontwikkeling",
+    schooltype: "beide", mbo: true, bouw: "geen",
     soort: "Lab",
     tekst: "Laat tandwielen, een versnellingsbak en een differentieel draaien.", zoektekst: "Laat tandwielen, een versnellingsbak en een differentieel draaien. Reken met de overbrengingsverhouding, het toerental, het koppel en de snelheid van een auto.",
     plaatje: "img/transmissielab.jpg",
     bestand: "techniek/transmissielab/"
   },
   {
+    vak: "techniek", onderwerp: "motoren",
+    titel: "Lagers, koppelingen en mechanismen",
+    schooltype: "beide", mbo: true, hogeronderwijs: true, bouw: "geen", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Laat lagers, koppelingen, stangen en een lineaire as bewegen.",
+    zoektekst: "Onderzoek lagers en smering, droge plaatkoppeling, vliegwiel, vierstangen, cardankoppeling, stappenmotor en servomotor. Meet trillingen, uitlijning, vermoeiing en onderhoudstrends.",
+    plaatje: "img/mechanismenlab.jpg",
+    bestand: "techniek/mechanismenlab/"
+  },
+  {
     vak: "techniek", onderwerp: "installaties",
     titel: "Warmtepomp en koelkast",
-    schooltype: "geen", bouw: "geen", kwaliteitsstatus: "ontwikkeling",
+    schooltype: "vmbo", mbo: true, bouw: "geen",
     soort: "Lab",
     tekst: "Volg het koudemiddel door een warmtepomp, een koelkast en een airco.", zoektekst: "Volg het koudemiddel door een warmtepomp, een koelkast en een airco. Ontdek hoe warmte van koud naar warm gaat en reken met de energiebalans en de COP.",
     plaatje: "img/warmtepomplab.jpg",
@@ -1773,8 +2252,8 @@ window.ONDERDELEN = [
   },
   {
     vak: "techniek", onderwerp: "installaties",
-    titel: "Pompenlab",
-    schooltype: "beide", hogeronderwijs: true, bouw: "bovenbouw",
+    titel: "Pompen",
+    schooltype: "beide", mbo: true, hogeronderwijs: true, bouw: "bovenbouw",
     soort: "Lab",
     tekst: "Vergelijk centrifugaal-, tandwiel-, zuiger- en membraanpompen.", zoektekst: "Vergelijk centrifugaal-, tandwiel-, zuiger- en membraanpompen. Onderzoek cavitatie, debiet, opvoerhoogte en het werkpunt van pompen in serie of parallel. Voor vmbo, havo/vwo, mbo en hbo.",
     plaatje: "img/pompenlab.jpg",
@@ -1782,8 +2261,8 @@ window.ONDERDELEN = [
   },
   {
     vak: "techniek", onderwerp: "automatisering",
-    titel: "Pneumatieklab",
-    schooltype: "beide", hogeronderwijs: true, bouw: "bovenbouw",
+    titel: "Perslucht en pneumatiek",
+    schooltype: "beide", mbo: true, hogeronderwijs: true, bouw: "bovenbouw",
     soort: "Lab",
     tekst: "Onderzoek compressoren, cilinders en ventielen. Bouw persluchtschakelingen.", zoektekst: "Onderzoek compressoren, cilinders, ventielen en vacuüm. Bouw persluchtschakelingen en lokaliseer storingen met druk- en debietmetingen. Voor vmbo, havo/vwo, mbo en hbo.",
     plaatje: "img/pneumatieklab.jpg",
@@ -1791,17 +2270,17 @@ window.ONDERDELEN = [
   },
   {
     vak: "techniek", onderwerp: "installaties",
-    titel: "Turbinelab",
-    schooltype: "beide", hogeronderwijs: true, bouw: "bovenbouw",
+    titel: "Turbines en centrales",
+    schooltype: "beide", mbo: true, hogeronderwijs: true, bouw: "bovenbouw",
     soort: "Lab",
-    tekst: "Volg stoom, gas en water door een turbine en onderzoek de energiebalans van centrales.", zoektekst: "Volg stoom, gas en water door een turbine. Vergelijk turbojet, turbofan en turboprop en onderzoek de energiebalans en kringloop van centrales. Voor vmbo, havo/vwo, mbo en hbo.",
+    tekst: "Volg stoom, gas en water door een turbine en onderzoek de energiebalans van centrales.", zoektekst: "Volg stoom, gas en water door een turbine. Vergelijk turbojet, turbofan en turboprop en onderzoek de energiebalans en kringloop van centrales. Voor vmbo, havo/vwo, mbo en hbo. Onderzoek warmteterugwinning en warmte-krachtkoppeling (WKK).",
     plaatje: "img/turbinelab.jpg",
     bestand: "techniek/turbinelab/"
   },
   {
     vak: "techniek", onderwerp: "productietechniek",
-    titel: "Verspaningslab",
-    schooltype: "beide", hogeronderwijs: true, bouw: "geen", kwaliteitsstatus: "ontwikkeling",
+    titel: "Draaien, frezen en CNC",
+    schooltype: "beide", mbo: true, hogeronderwijs: true, bouw: "geen",
     soort: "Lab",
     tekst: "Bedien een draaibank, freesmachine en virtuele CNC.", zoektekst: "Bewerk materiaal door te draaien, frezen, boren, tappen en slijpen. Onderzoek spanen en reken met snijsnelheid, voeding en tijd. Voor vmbo, mbo, havo/vwo en hbo.",
     plaatje: "img/verspaningslab.jpg",
@@ -1809,44 +2288,44 @@ window.ONDERDELEN = [
   },
   {
     vak: "techniek", onderwerp: "productietechniek",
-    titel: "Fabricagelab",
-    schooltype: "beide", hogeronderwijs: true, bouw: "geen", kwaliteitsstatus: "ontwikkeling",
+    titel: "Gieten, vormen en 3D-printen",
+    schooltype: "beide", mbo: true, hogeronderwijs: true, bouw: "geen",
     soort: "Lab",
-    tekst: "Volg spuitgieten, extrusie, metaalvormen en 3D-printen.", zoektekst: "Onderzoek spuitgieten, extrusie, gieten, smeden, walsen, plaatbewerking, FDM, SLA en SLS. Kies een productiemethode op basis van eisen. Voor vmbo, mbo, havo/vwo en hbo.",
+    tekst: "Volg spuitgieten, extrusie, metaalvormen en 3D-printen.", zoektekst: "Onderzoek spuitgieten, extrusie, gieten, smeden, walsen, plaatbewerking, FDM, SLA en SLS. Kies een productiemethode op basis van eisen. Voor vmbo, mbo, havo/vwo en hbo. Vergelijk lasersnijden, waterstraalsnijden, lasergraveren, bouten, klinken, lijmen en zachtsolderen.",
     plaatje: "img/fabricagelab.jpg",
     bestand: "techniek/fabricagelab/"
   },
   {
     vak: "techniek", onderwerp: "productietechniek",
-    titel: "Productielab",
-    schooltype: "beide", hogeronderwijs: true, bouw: "geen", kwaliteitsstatus: "ontwikkeling",
+    titel: "Productielijn en kwaliteit",
+    schooltype: "beide", mbo: true, hogeronderwijs: true, bouw: "geen",
     soort: "Lab",
-    tekst: "Bouw een productielijn, los knelpunten op en bereken OEE.", zoektekst: "Sorteer, vervoer, monteer en verpak producten. Onderzoek transportbanden, pick-and-place, wachtrijen, OEE en statistische kwaliteitscontrole. Voor vmbo, mbo, havo/vwo en hbo.",
+    tekst: "Bouw een productielijn, los knelpunten op en bereken OEE.", zoektekst: "Sorteer, vervoer, monteer en verpak producten. Onderzoek transportbanden, pick-and-place, wachtrijen, OEE en statistische kwaliteitscontrole. Voor vmbo, mbo, havo/vwo en hbo. Onderzoek machine vision en test de reset en start van een beveiligde PLC-sorteercel.",
     plaatje: "img/productielab.jpg",
     bestand: "techniek/productielab/"
   },
   {
-    vak: "techniek", onderwerp: "mechatronica",
-    titel: "Roboticalab",
-    schooltype: "beide", hogeronderwijs: true, bouw: "geen", kwaliteitsstatus: "ontwikkeling",
+    vak: "techniek", onderwerp: "automatisering",
+    titel: "Robotica",
+    schooltype: "beide", mbo: true, hogeronderwijs: true, bouw: "geen",
     soort: "Lab",
     tekst: "Bedien een robotarm. Vergelijk robottypen en programmeer virtuele trajecten.", zoektekst: "Robottechniek, robottypen, voorwaartse en inverse kinematica, grijpers, trajectplanning en botsingsdetectie. Voor vmbo, mbo, havo/vwo en hbo.",
     plaatje: "img/roboticalab.jpg",
     bestand: "techniek/roboticalab/"
   },
   {
-    vak: "techniek", onderwerp: "mechatronica",
-    titel: "Regeltechnieklab",
-    schooltype: "beide", hogeronderwijs: true, bouw: "geen", kwaliteitsstatus: "ontwikkeling",
+    vak: "techniek", onderwerp: "automatisering",
+    titel: "Regeltechniek",
+    schooltype: "beide", mbo: true, hogeronderwijs: true, bouw: "geen",
     soort: "Lab",
     tekst: "Regel temperatuur, vloeistofniveau en motortoerental. Vergelijk P, PI en PID.", zoektekst: "Onderzoek open en gesloten regelkringen, aan-uitregeling, staprespons, Bodeplot, sampletijd, meetruis en regelaarontwerp. Voor vmbo, mbo, havo/vwo en hbo.",
     plaatje: "img/regeltechnieklab.jpg",
     bestand: "techniek/regeltechnieklab/"
   },
   {
-    vak: "techniek", onderwerp: "mechatronica",
-    titel: "Storingsdiagnoselab",
-    schooltype: "beide", hogeronderwijs: true, bouw: "geen", kwaliteitsstatus: "ontwikkeling",
+    vak: "techniek", onderwerp: "automatisering",
+    titel: "Storingzoeken",
+    schooltype: "beide", mbo: true, hogeronderwijs: true, bouw: "geen",
     soort: "Lab",
     tekst: "Meet aan defecte installaties, sluit oorzaken uit en controleer virtueel herstel.", zoektekst: "Storingen in schakelingen, elektromotoren, pneumatiek, hydrauliek, sensoren, PLC en warmtepompen. Analyseer trillingen en thermografie. Voor vmbo, mbo, havo/vwo en hbo.",
     plaatje: "img/storingsdiagnoselab.jpg",
@@ -1854,8 +2333,17 @@ window.ONDERDELEN = [
   },
   {
     vak: "techniek", onderwerp: "automatisering",
+    titel: "Sensoren en meettechniek",
+    schooltype: "vmbo", mbo: true, hogeronderwijs: true, bouw: "geen",
+    soort: "Lab",
+    tekst: "Meet druk, temperatuur, debiet en niveau met sensoren. Vergelijk instrumenten en zoek meetfouten.", zoektekst: "Virtuele meetwerkplaats met dertien meetmodules: druk, temperatuur (Pt100, thermokoppel), debiet (Coriolis), niveau, kracht en massa, positie, encoders, trillingen, oscilloscoop, 4-20 mA-meetsignalen, meetonzekerheid en kalibratie, P&ID en meetkringen, analyse en optische afstand. Simuleer offset, drift, ruis en hysterese. Industriële meettechniek voor vmbo, mbo en hbo.",
+    plaatje: "img/industriele-meettechniek.jpg",
+    bestand: "techniek/industriele-meettechniek/"
+  },
+  {
+    vak: "techniek", onderwerp: "automatisering",
     titel: "Besturen met een PLC",
-    schooltype: "geen", bouw: "geen", kwaliteitsstatus: "ontwikkeling",
+    schooltype: "vmbo", mbo: true, bouw: "geen",
     soort: "Lab",
     tekst: "Bedien een transportband, een tank en een pers met een PLC en zoek storingen.", zoektekst: "Bedien een transportband, een tank met pomp en een pers met een PLC. Lees het contactplan, leer zelfhouding en timers, en zoek storingen met de LED's.",
     plaatje: "img/plclab.jpg",
@@ -1864,7 +2352,7 @@ window.ONDERDELEN = [
   {
     vak: "techniek", onderwerp: "automatisering",
     titel: "Logische schakelingen",
-    schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    schooltype: "havo/vwo", bouw: "bovenbouw",
     soort: "Lab",
     tekst: "EN, OF, NOR en NAND op het systeembord. Daarna waarheidstabellen en Booleaanse algebra.", zoektekst: "EN, OF, NOR en NAND op het systeembord, met sensoren, comparator, geheugencel en teller. Daarna Booleaanse algebra: waarheidstabellen, De Morgan en de opteller.",
     plaatje: "img/logische-schakelingen.jpg",
@@ -1873,7 +2361,7 @@ window.ONDERDELEN = [
   {
     vak: "techniek", onderwerp: "verbinden",
     titel: "Lassen",
-    schooltype: "geen", bouw: "geen", kwaliteitsstatus: "ontwikkeling",
+    schooltype: "vmbo", mbo: true, bouw: "geen",
     soort: "Lab",
     tekst: "Bekijk MIG/MAG-, TIG-, elektrode- en puntlassen. Leer veilig lassen.", zoektekst: "Bekijk MIG/MAG-lassen, TIG-lassen, elektrodelassen en puntlassen. Herken de methodes, reken met de warmte-inbreng en leer veilig lassen en lasfouten herkennen.",
     plaatje: "img/laslab.jpg",
@@ -1882,7 +2370,7 @@ window.ONDERDELEN = [
   {
     vak: "hoger-onderwijs", onderwerp: "organische-chemie",
     titel: "Stereochemie",
-    schooltype: "hoger", bouw: "geen", kwaliteitsstatus: "ontwikkeling",
+    schooltype: "hoger", bouw: "geen",
     soort: "Lab",
     tekst: "Draai moleculen in 3D en ontdek of een stereocentrum R of S is.", zoektekst: "Draai moleculen in 3D, geef de groepen een prioriteit en ontdek of een stereocentrum R of S is. Met spiegelbeelden en wig-streeptekeningen. Voor het eerste jaar hbo/wo.",
     plaatje: "img/stereolab.jpg",
@@ -1891,7 +2379,7 @@ window.ONDERDELEN = [
   {
     vak: "hoger-onderwijs", onderwerp: "organische-chemie",
     titel: "Conformaties",
-    schooltype: "hoger", bouw: "geen", kwaliteitsstatus: "ontwikkeling",
+    schooltype: "hoger", bouw: "geen",
     soort: "Lab",
     tekst: "Draai om een C–C-binding en zie de Newman-projectie. Klap de stoel van cyclohexaan om.", zoektekst: "Draai om een C–C-binding en zie de Newman-projectie en de energie meelopen. Klap de stoel van cyclohexaan om: axiaal, equatoriaal en 1,3-diaxiale spanning. Voor het eerste jaar hbo/wo.",
     plaatje: "img/conformaties.jpg",
@@ -1899,8 +2387,8 @@ window.ONDERDELEN = [
   },
   {
     vak: "hoger-onderwijs", onderwerp: "organische-chemie",
-    titel: "Reactiemechanismen",
-    schooltype: "hoger", bouw: "geen", kwaliteitsstatus: "ontwikkeling",
+    titel: "Substitutie en eliminatie (SN1, SN2, E1, E2)",
+    schooltype: "hoger", bouw: "geen",
     soort: "Lab",
     tekst: "SN1, SN2, E1 of E2? Voorspel wat er gebeurt en bekijk het mechanisme stap voor stap.", zoektekst: "SN1, SN2, E1 of E2? Kies een alkylhalogenide en een reagens, voorspel wat er gebeurt en bekijk het mechanisme stap voor stap. Voor het eerste jaar hbo/wo.",
     plaatje: "img/reactiemechanismen.jpg",
@@ -1909,7 +2397,7 @@ window.ONDERDELEN = [
   {
     vak: "hoger-onderwijs", onderwerp: "organische-chemie",
     titel: "Spectroscopie",
-    schooltype: "hoger", bouw: "geen", kwaliteitsstatus: "ontwikkeling",
+    schooltype: "hoger", bouw: "geen",
     soort: "Lab",
     tekst: "¹H-NMR en IR: voorspel de signalen uit de structuur, en welk molecuul past bij een spectrum?", zoektekst: "¹H-NMR en IR: voorspel uit de structuur de signalen, integratie, splitsing en IR-banden. Daarna andersom: welk molecuul past bij het spectrum? Voor het eerste jaar hbo/wo.",
     plaatje: "img/spectroscopie.jpg",
@@ -1918,7 +2406,7 @@ window.ONDERDELEN = [
   {
     vak: "hoger-onderwijs", onderwerp: "organische-chemie",
     titel: "Additie aan alkenen",
-    schooltype: "hoger", bouw: "geen", kwaliteitsstatus: "ontwikkeling",
+    schooltype: "hoger", bouw: "geen",
     soort: "Lab",
     tekst: "Voorspel het product van een additie aan een alkeen en bekijk het mechanisme als animatie.", zoektekst: "HBr, water, Br₂, H₂ of BH₃ aan een alkeen: voorspel het product, Markovnikov of niet, syn of anti. Bekijk het mechanisme als animatie, stap voor stap. Voor het eerste jaar hbo/wo.",
     plaatje: "img/additie.jpg",
@@ -1927,7 +2415,7 @@ window.ONDERDELEN = [
   {
     vak: "hoger-onderwijs", onderwerp: "organische-chemie",
     titel: "Aromatische substitutie",
-    schooltype: "hoger", bouw: "geen", kwaliteitsstatus: "ontwikkeling",
+    schooltype: "hoger", bouw: "geen",
     soort: "Lab",
     tekst: "Bromeren, nitreren en Friedel-Crafts aan benzeen. Waarom ortho/para of meta?", zoektekst: "Bromeren, nitreren en Friedel-Crafts aan benzeen. Bekijk het σ-complex als animatie en ontdek waarom een groep naar ortho/para of naar meta stuurt. Voor het eerste jaar hbo/wo.",
     plaatje: "img/aromatische-substitutie.jpg",
@@ -1935,8 +2423,8 @@ window.ONDERDELEN = [
   },
   {
     vak: "hoger-onderwijs", onderwerp: "atoombouw",
-    titel: "Orbitalen",
-    schooltype: "hoger", bouw: "geen", kwaliteitsstatus: "ontwikkeling",
+    titel: "Orbitalen en elektronenconfiguratie",
+    schooltype: "hoger", bouw: "geen",
     soort: "Lab",
     tekst: "Bouw atomen op, elektron voor elektron, en draai de orbitalen in 3D.", zoektekst: "Bouw atomen en ionen op, elektron voor elektron, en draai de orbitalen in 3D. Oefen met kwantumgetallen, de vulvolgorde, de regel van Hund en de edelgasnotatie. Voor het eerste jaar hbo/wo.",
     plaatje: "img/orbitallab.jpg",
@@ -1945,7 +2433,7 @@ window.ONDERDELEN = [
   {
     vak: "hoger-onderwijs", onderwerp: "digitale-techniek",
     titel: "Digitale techniek",
-    schooltype: "hoger", bouw: "geen", kwaliteitsstatus: "ontwikkeling",
+    schooltype: "hoger", bouw: "geen",
     soort: "Lab",
     tekst: "Talstelsels, Karnaugh-diagrammen, flipflops, tellers en toestandsdiagrammen.", zoektekst: "Talstelsels, Karnaugh-diagrammen, flipflops, tellers en toestandsdiagrammen. Vereenvoudig zelf en zie de groepen. Voor het eerste jaar hbo/wo.",
     plaatje: "img/logische-schakelingen.jpg",
@@ -1956,7 +2444,7 @@ window.ONDERDELEN = [
     titel: "Titreren",
     schooltype: "vmbo", bouw: "bovenbouw",
     soort: "Lab",
-    tekst: "Zoek op welke kleur een indicator heeft bij elke pH en voer zelf een titratie uit.",
+    tekst: "Zoek op welke kleur een indicator heeft bij elke pH en voer zelf een titratie uit.", zoektekst: "Zoek op welke kleur een indicator heeft bij elke pH en voer zelf een titratie uit. Onderzoek in de verdieping ook de equivalentiepunten bij fosforzuur en de titratie van een zwakke base.",
     plaatje: "img/titreerlab.jpg",
     bestand: "scheikunde/titreerlab.html"
   },
@@ -1966,7 +2454,7 @@ window.ONDERDELEN = [
     titel: "Buffers",
     schooltype: "havo/vwo", bouw: "bovenbouw",
     soort: "Lab",
-    tekst: "Onderzoek hoe buffers werken. Verander concentraties en oefen met pH-berekeningen.", zoektekst: "Onderzoek hoe buffers werken. Verander concentraties, bekijk deeltjes en grafieken en oefen met pH-berekeningen op 6-vwo-niveau.",
+    tekst: "Onderzoek hoe buffers werken. Verander concentraties en oefen met pH-berekeningen.", zoektekst: "Onderzoek hoe buffers werken. Verander concentraties, bekijk deeltjes en grafieken en oefen met pH-berekeningen op 6-vwo-niveau. Onderzoek in het titratielab ook fosforzuur en de titratie van een zwakke base.",
     plaatje: "img/buffers.jpg",
     bestand: "scheikunde/buffers/"
   },
@@ -1976,7 +2464,7 @@ window.ONDERDELEN = [
     titel: "Amfolyten",
     schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
     soort: "Lab",
-    tekst: "Oefen hoe een amfolyt als zuur en als base reageert, met pH-berekeningen.", zoektekst: "Oefen hoe een amfolyt als zuur en als base reageert. Onderzoek protonoverdracht, fosfaatverdelingen en pH-berekeningen.",
+    tekst: "Oefen hoe een amfolyt als zuur en als base reageert, met pH-berekeningen.", zoektekst: "Oefen hoe een amfolyt als zuur en als base reageert. Onderzoek protonoverdracht, fosfaatverdelingen en pH-berekeningen. Bekijk aminozuren, het iso-elektrisch punt (pI) en het zwitterion.",
     plaatje: "img/amfolyten.jpg",
     bestand: "scheikunde/amfolyten/"
   },
@@ -2004,12 +2492,22 @@ window.ONDERDELEN = [
     titel: "Enzymen",
     schooltype: "havo/vwo", bouw: "bovenbouw",
     soort: "Lab",
-    tekst: "Kijk hoe enzymen substraat omzetten. Verander temperatuur en pH en voeg een remmer toe.", zoektekst: "Kijk hoe enzymen substraat omzetten. Verander temperatuur en pH, voeg een remmer toe en oefen met energiediagrammen, grafieken en examenopgaven.",
+    tekst: "Kijk hoe enzymen substraat omzetten. Verander temperatuur en pH en voeg een remmer toe.", zoektekst: "Kijk hoe enzymen substraat omzetten. Verander temperatuur en pH, voeg een remmer toe en oefen met energiediagrammen, grafieken en examenopgaven. Vergelijk competitieve en niet-competitieve remming.",
     plaatje: "img/enzymlab.jpg",
     bestand: "scheikunde/enzymen/"
   },
 
   /* ================= Aardrijkskunde ================= */
+  {
+    vak: "aardrijkskunde", onderwerp: "topografie",
+    titel: "Topografie",
+    schooltype: "beide", bouw: "beide",
+    soort: "Oefenen",
+    tekst: "Wijs aan, benoem en koppel plekken in Nederland, Europa en de wereld.",
+    zoektekst: "Oefen topografie met een blinde kaart: provincies en hoofdsteden, grote steden, wateren, rivieren en Waddeneilanden van Nederland; landen, hoofdsteden, zeeën, rivieren en gebergten van Europa; werelddelen, oceanen, grote landen en rivieren van de wereld. Aanwijzen, benoemen, koppelen en een toets. De docent maakt een eigen lijst als link.",
+    plaatje: "img/topografie.jpg",
+    bestand: "aardrijkskunde/topografie/index.html"
+  },
   {
     vak: "aardrijkskunde", onderwerp: "landbouw",
     titel: "Boer in de Sahel",
@@ -2032,8 +2530,8 @@ window.ONDERDELEN = [
     vak: "aardrijkskunde", onderwerp: "weer",
     titel: "Weer en klimaat",
     schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
-    soort: "Simulatie",
-    tekst: "Volg de lucht van zee over een berg. Waarom is het achter de berg droog?", zoektekst: "Volg de lucht van zee over een berg. Ontdek waar de regen valt en waarom het achter de berg droog is.",
+    soort: "Lab",
+    tekst: "Volg de lucht over een berg. Onderzoek regen, föhn, de waterkringloop en klimaten op de wereld.", zoektekst: "Volg de lucht van zee over een berg. Ontdek waar de regen valt, wat loef en lij zijn en hoe föhn ontstaat. Onderzoek de waterkringloop, vergelijk vijf regio’s op een platte kaart of een bol, met klimaatdiagrammen en Köppen-klimaten, en zoom in op watermoleculen. Oefen in een leerpad.",
     plaatje: "img/weerlab.jpg",
     bestand: "aardrijkskunde/weerlab/index.html"
   },
@@ -2042,7 +2540,7 @@ window.ONDERDELEN = [
     titel: "Bevolking",
     schooltype: "beide", bouw: "beide",
     soort: "Lab",
-    tekst: "Verander geboorte, sterfte en migratie en volg de bevolkingspiramide.", zoektekst: "Verander geboorte, sterfte en migratie. Volg leeftijdsgroepen in de bevolkingspiramide en vergelijk fictieve scenario’s.",
+    tekst: "Verander geboorte, sterfte en migratie en volg de bevolkingspiramide.", zoektekst: "Verander geboorte, sterfte en migratie. Volg leeftijdsgroepen in de bevolkingspiramide. Vergelijk fictieve scenario’s of bekijk gemeten CBS-bevolking op acht peildata tot en met 1 januari 2026.",
     plaatje: "img/bevolkingslab.jpg",
     bestand: "aardrijkskunde/bevolkingslab/index.html"
   },
@@ -2054,6 +2552,16 @@ window.ONDERDELEN = [
     tekst: "Bekijk cijfers over Nederland, de EU en de wereld. Vergelijk grafieken en bronnen.", zoektekst: "Bekijk cijfers over Nederland, de EU-27 en de wereld. Vergelijk grafieken, controleer bronnen en onderzoek hoe tellers werken.",
     plaatje: "img/wereldcijferslab.jpg",
     bestand: "aardrijkskunde/wereldcijferslab/index.html"
+  },
+  {
+    vak: "aardrijkskunde", onderwerp: "landschappen",
+    titel: "Aardrijkskunde onderzoeken",
+    schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Onderzoek rivieren, kust, gletsjers, bodem, bevolking, weer, klimaat en grondstoffen.",
+    zoektekst: "Verken demografische transitie, migratie en verstedelijking, weersystemen, klimaatverandering, rivieren, kustvorming, gletsjers en ijstijden, bodem en landbouw en grondstoffen en wereldhandel. Verander de omstandigheden en vergelijk de uitkomsten.",
+    plaatje: "img/aardrijkskunde-verdieping.jpg",
+    bestand: "aardrijkskunde/verdieping/index.html"
   },
   /* ================= Biologie ================= */
   {
@@ -2095,16 +2603,34 @@ window.ONDERDELEN = [
   {
     vak: "biologie", onderwerp: "ademhaling",
     titel: "Ademhaling",
-    schooltype: "beide", bouw: "onderbouw",
+    schooltype: "beide", bouw: "beide",
     soort: "Lab",
-    tekst: "Volg de lucht van je neus tot in je longblaasjes. Ontdek gaswisseling en verbranding.", zoektekst: "Volg de lucht van je neus tot in je longblaasjes, in een tekening of een 3D-lichaam. Ontdek gaswisseling en verbranding, wat roken met je longen doet en hoe dieren ademen.",
+    tekst: "Volg de lucht van je neus tot in je longblaasjes. Ontdek gaswisseling en verbranding.", zoektekst: "Volg de lucht van je neus tot in je longblaasjes, in een tekening of een 3D-lichaam. Ontdek gaswisseling en verbranding, wat roken met je longen doet en hoe dieren ademen. Met temperatuurregeling en vwo-verdieping over ventilatie, diffusie, partiële druk en hemoglobine.",
     plaatje: "img/ademhalingslab.jpg",
     bestand: "biologie/ademhaling/ademhalingslab.html"
   },
   {
+    vak: "biologie", onderwerp: "ademhaling",
+    titel: "Gaswisseling en hemoglobine (vwo)", soort: "Lab",
+    schooltype: "vwo", bouw: "bovenbouw",
+    tekst: "Onderzoek ventilatie, diffusie in de longblaasjes en hoe hemoglobine zuurstof bindt.",
+    zoektekst: "Verander teugvolume, ademfrequentie en partiële druk. Onderzoek dode ruimte, diffusie in het longblaasje, de verzadigingscurve van hemoglobine en het Bohr-effect.",
+    plaatje: "img/ademhaling-vwo.jpg",
+    bestand: "biologie/ademhaling/ademhaling-vwo.html"
+  },
+  {
+    vak: "biologie", onderwerp: "ademhaling",
+    titel: "Temperatuurregeling", soort: "Lab",
+    schooltype: "beide", bouw: "bovenbouw",
+    tekst: "Ontdek hoe je lichaam warm blijft bij kou en afkoelt bij warmte en sporten.",
+    zoektekst: "Volg de regelkring van de hypothalamus. Onderzoek rillen, zweten, doorbloeding van de huid, vet en kleding, de warmtebalans en negatieve terugkoppeling.",
+    plaatje: "img/temperatuurregeling.jpg",
+    bestand: "biologie/ademhaling/temperatuurregeling.html"
+  },
+  {
     vak: "biologie", onderwerp: "ecologie",
     titel: "Ecosystemen",
-    schooltype: "beide", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    schooltype: "beide", bouw: "bovenbouw",
     soort: "Lab",
     tekst: "Bestuur een bos of de Noordzee en ontdek hoe het voedselweb samenhangt.", zoektekst: "Bestuur een bos of de Noordzee met zestien soorten. Verander licht, water en de invloed van de mens en ontdek hoe het voedselweb samenhangt.",
     plaatje: "img/ecosysteemlab.jpg",
@@ -2122,6 +2648,31 @@ window.ONDERDELEN = [
     bestand: "toetslab/toetslab.html"
   },
 
+  {
+    vak: "toetslab", onderwerp: "toetsen",
+    titel: "Slim leren (leerstrategieën)", schooltype: "beide", bouw: "beide",
+    soort: "Lab",
+    tekst: "Probeer negen leerstrategieën en ontdek het verschil tussen herkennen en zelf ophalen.", zoektekst: "Actief ophalen, gespreid leren, afwisselend oefenen, zelfuitleg, conceptmaps, uitgewerkte voorbeelden, leren van fouten, woorden en beeld (dual coding) en concrete voorbeelden. Met per strategie hoe sterk het bewijs is.",
+    plaatje: "img/leerstrategieen.jpg",
+    bestand: "leren/strategie/index.html"
+  },
+  {
+    vak: "toetslab", onderwerp: "toetsen",
+    titel: "Studieplanner", schooltype: "beide", bouw: "beide",
+    soort: "Hulpmiddel",
+    tekst: "Verdeel je leertaken over de dagen vóór je toetsen en vink af wat af is.", zoektekst: "Plan leerdoelen en gespreide herhaling met een weekbudget. Vink je sessies af en download je planning.",
+    plaatje: "img/studieplanner.jpg",
+    bestand: "leren/planner/index.html"
+  },
+  {
+    vak: "toetslab", onderwerp: "toetsen",
+    titel: "Toets samenstellen (voor docenten)", schooltype: "beide", bouw: "beide",
+    soort: "Hulpmiddel",
+    tekst: "Voor docenten: stel een toets samen uit de vragenbanken, met matrijs en correctiemodel.", zoektekst: "Voor docenten: toetsmatrijs. Selecteer en bewerk vragen. Controleer RTTI, moeilijkheid en punten en exporteer toets plus correctiemodel.",
+    plaatje: "img/toetsmatrijs.jpg",
+    bestand: "toetslab/matrijs/index.html"
+  },
+
   /* ================= Presentaties (alle vakken) ================= */
   {
     vak: "presentatielab", onderwerp: "presentaties",
@@ -2137,7 +2688,7 @@ window.ONDERDELEN = [
   {
     vak: "examentrainer", onderwerp: "examens",
     titel: "Examentrainer",
-    schooltype: "vmbo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    schooltype: "vmbo", bouw: "bovenbouw",
     soort: "Oefentoets",
     tekst: "Oefen met echte examenvragen of maak een heel examen. Kijk zelf na.", zoektekst: "Oefen met echte examenvragen per onderwerp of maak een heel examen. Je kijkt zelf na met het correctievoorschrift.",
     plaatje: "img/examentrainer.jpg",
@@ -2157,7 +2708,7 @@ window.ONDERDELEN = [
   {
     vak: "proefjes", onderwerp: "proefjes",
     titel: "Proefjes",
-    schooltype: "geen", bouw: "geen", kwaliteitsstatus: "ontwikkeling",
+    schooltype: "geen", bouw: "geen",
     soort: "Hulpmiddel",
     tekst: "Proefjes om echt te doen. Voorspel wat er gebeurt en ontdek waarom het werkt.", zoektekst: "Proefjes om echt te doen, thuis of in de klas. Voorspel eerst wat er gebeurt en ontdek daarna waarom het werkt.",
     plaatje: "img/proefjeslab.jpg",
@@ -2176,7 +2727,7 @@ window.ONDERDELEN = [
 
   {
     vak: "engels", onderwerp: "grammatica",
-    titel: "Grammatica: alles", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Grammatica: alles", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "Alle onderdelen van de Engelse grammatica in één lab. Kies een onderdeel en oefen.", zoektekst: "Alle onderdelen van de Engelse grammatica in één lab: kies een onderdeel, bekijk de uitleg en oefen in drie stappen.",
     plaatje: "img/engels-grammatica.jpg",
     bestand: "engels/grammatica/index.html"
@@ -2184,7 +2735,7 @@ window.ONDERDELEN = [
 
   {
     vak: "engels", onderwerp: "werkwoorden",
-    titel: "to be: am, is, are", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "to be: am, is, are", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "Am, is of are? Klik aan, kies en typ de goede vorm in Engelse zinnen.",
     plaatje: "img/engels-to-be.jpg",
     bestand: "engels/grammatica/to-be.html"
@@ -2192,7 +2743,7 @@ window.ONDERDELEN = [
 
   {
     vak: "engels", onderwerp: "werkwoorden",
-    titel: "Present simple: he, she, it + s", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Present simple: he, she, it + s", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "Wanneer krijgt het werkwoord een -s, -es of -ies? Oefen in drie stappen.",
     plaatje: "img/engels-present-simple-s.jpg",
     bestand: "engels/grammatica/present-simple-s.html"
@@ -2200,7 +2751,7 @@ window.ONDERDELEN = [
 
   {
     vak: "engels", onderwerp: "woordsoorten",
-    titel: "a of an", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "a of an", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "Is het a of an? Let op de klank van het volgende woord.",
     plaatje: "img/engels-a-an.jpg",
     bestand: "engels/grammatica/a-an.html"
@@ -2208,7 +2759,7 @@ window.ONDERDELEN = [
 
   {
     vak: "engels", onderwerp: "werkwoorden",
-    titel: "have got / has got", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "have got / has got", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "Have got of has got? Oefen ook de vraag en de ontkenning.",
     plaatje: "img/engels-have-got.jpg",
     bestand: "engels/grammatica/have-got.html"
@@ -2216,7 +2767,7 @@ window.ONDERDELEN = [
 
   {
     vak: "engels", onderwerp: "werkwoorden",
-    titel: "Present simple: do en does", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Present simple: do en does", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "Do of does? Don’t of doesn’t? Maak vragen en ontkenningen.",
     plaatje: "img/engels-present-simple-vragen.jpg",
     bestand: "engels/grammatica/present-simple-vragen.html"
@@ -2224,7 +2775,7 @@ window.ONDERDELEN = [
 
   {
     vak: "engels", onderwerp: "werkwoorden",
-    titel: "Present continuous", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Present continuous", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "Wat gebeurt er nu? Oefen am, is, are met een werkwoord op -ing.",
     plaatje: "img/engels-present-continuous.jpg",
     bestand: "engels/grammatica/present-continuous.html"
@@ -2232,7 +2783,7 @@ window.ONDERDELEN = [
 
   {
     vak: "engels", onderwerp: "werkwoorden",
-    titel: "Present simple of continuous?", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Present simple of continuous?", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "Is het een gewoonte of gebeurt het nu? Kies de goede tijd.",
     plaatje: "img/engels-simple-of-continuous.jpg",
     bestand: "engels/grammatica/simple-of-continuous.html"
@@ -2240,7 +2791,7 @@ window.ONDERDELEN = [
 
   {
     vak: "engels", onderwerp: "werkwoorden",
-    titel: "Past simple: regelmatig (-ed)", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Past simple: regelmatig (-ed)", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "Verleden tijd met -ed. Let op de spelling: played, lived, tried.",
     plaatje: "img/engels-past-simple-regelmatig.jpg",
     bestand: "engels/grammatica/past-simple-regelmatig.html"
@@ -2248,7 +2799,7 @@ window.ONDERDELEN = [
 
   {
     vak: "engels", onderwerp: "werkwoorden",
-    titel: "Past simple: onregelmatig", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Past simple: onregelmatig", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "Went, saw, had: oefen de onregelmatige verleden tijd.",
     plaatje: "img/engels-past-simple-onregelmatig.jpg",
     bestand: "engels/grammatica/past-simple-onregelmatig.html"
@@ -2256,7 +2807,7 @@ window.ONDERDELEN = [
 
   {
     vak: "engels", onderwerp: "werkwoorden",
-    titel: "Present perfect", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Present perfect", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "Have of has met het voltooid deelwoord: I have seen, she has gone.",
     plaatje: "img/engels-present-perfect.jpg",
     bestand: "engels/grammatica/present-perfect.html"
@@ -2264,7 +2815,7 @@ window.ONDERDELEN = [
 
   {
     vak: "engels", onderwerp: "werkwoorden",
-    titel: "Toekomst: will en going to", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Toekomst: will en going to", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "Voorspelling of plan? Kies will of going to.",
     plaatje: "img/engels-toekomst.jpg",
     bestand: "engels/grammatica/toekomst.html"
@@ -2272,7 +2823,7 @@ window.ONDERDELEN = [
 
   {
     vak: "engels", onderwerp: "werkwoorden",
-    titel: "can, must, should", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "can, must, should", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "Kunnen, moeten of een advies? Kies het goede hulpwerkwoord.",
     plaatje: "img/engels-can-must-should.jpg",
     bestand: "engels/grammatica/can-must-should.html"
@@ -2280,7 +2831,7 @@ window.ONDERDELEN = [
 
   {
     vak: "engels", onderwerp: "woordsoorten",
-    titel: "Meervoud", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Meervoud", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "Boxes, babies, children: oefen het Engelse meervoud.",
     plaatje: "img/engels-meervoud.jpg",
     bestand: "engels/grammatica/meervoud.html"
@@ -2288,7 +2839,7 @@ window.ONDERDELEN = [
 
   {
     vak: "engels", onderwerp: "woordsoorten",
-    titel: "some en any", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "some en any", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "Some of any? Kijk of het een gewone zin, een vraag of een ontkenning is.",
     plaatje: "img/engels-some-any.jpg",
     bestand: "engels/grammatica/some-any.html"
@@ -2296,7 +2847,7 @@ window.ONDERDELEN = [
 
   {
     vak: "engels", onderwerp: "woordsoorten",
-    titel: "much en many", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "much en many", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "Veel: much of many? Kijk of je het woord kunt tellen.",
     plaatje: "img/engels-much-many.jpg",
     bestand: "engels/grammatica/much-many.html"
@@ -2304,7 +2855,7 @@ window.ONDERDELEN = [
 
   {
     vak: "engels", onderwerp: "woordsoorten",
-    titel: "Voornaamwoorden: I, me, my", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Voornaamwoorden: I, me, my", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "I, me of my? He, him of his? Kies het goede voornaamwoord.",
     plaatje: "img/engels-voornaamwoorden.jpg",
     bestand: "engels/grammatica/voornaamwoorden.html"
@@ -2312,7 +2863,7 @@ window.ONDERDELEN = [
 
   {
     vak: "engels", onderwerp: "woordsoorten",
-    titel: "Trappen van vergelijking", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Trappen van vergelijking", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "Bigger of more big? Oefen de vergrotende en overtreffende trap.",
     plaatje: "img/engels-trappen.jpg",
     bestand: "engels/grammatica/trappen.html"
@@ -2320,7 +2871,7 @@ window.ONDERDELEN = [
 
   {
     vak: "engels", onderwerp: "zinsbouw",
-    titel: "Woordvolgorde", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Woordvolgorde", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "Zet de woorden in de goede volgorde: wie, doet, wat, waar, wanneer.",
     plaatje: "img/engels-woordvolgorde.jpg",
     bestand: "engels/grammatica/woordvolgorde.html"
@@ -2328,7 +2879,7 @@ window.ONDERDELEN = [
 
   {
     vak: "frans", onderwerp: "grammatica",
-    titel: "Grammatica: alles", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Grammatica: alles", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "Alle onderdelen van de Franse grammatica in één lab. Kies een onderdeel en oefen.", zoektekst: "Alle onderdelen van de Franse grammatica in één lab: kies een onderdeel, bekijk de uitleg en oefen in drie stappen.",
     plaatje: "img/frans-grammatica.jpg",
     bestand: "frans/grammatica/index.html"
@@ -2336,7 +2887,7 @@ window.ONDERDELEN = [
 
   {
     vak: "frans", onderwerp: "woordsoorten",
-    titel: "Lidwoorden: le, la, les, un, une, des", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Lidwoorden: le, la, les, un, une, des", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "Le, la, l’ of les? Un, une of des? Oefen de Franse lidwoorden in drie stappen.",
     plaatje: "img/frans-lidwoorden.jpg",
     bestand: "frans/grammatica/lidwoorden.html"
@@ -2344,7 +2895,7 @@ window.ONDERDELEN = [
 
   {
     vak: "frans", onderwerp: "werkwoorden",
-    titel: "être", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "être", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "Je suis, tu es, il est … Klik aan, kies en typ de goede vorm van être.",
     plaatje: "img/frans-etre.jpg",
     bestand: "frans/grammatica/etre.html"
@@ -2352,7 +2903,7 @@ window.ONDERDELEN = [
 
   {
     vak: "frans", onderwerp: "werkwoorden",
-    titel: "avoir", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "avoir", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "J’ai, tu as, il a … Klik aan, kies en typ de goede vorm van avoir.",
     plaatje: "img/frans-avoir.jpg",
     bestand: "frans/grammatica/avoir.html"
@@ -2360,7 +2911,7 @@ window.ONDERDELEN = [
 
   {
     vak: "frans", onderwerp: "werkwoorden",
-    titel: "Werkwoorden op -er", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Werkwoorden op -er", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "Parler, jouer, aimer: welke uitgang hoort bij het onderwerp? Oefen in drie stappen.",
     plaatje: "img/frans-werkwoorden-er.jpg",
     bestand: "frans/grammatica/werkwoorden-er.html"
@@ -2368,7 +2919,7 @@ window.ONDERDELEN = [
 
   {
     vak: "frans", onderwerp: "werkwoorden",
-    titel: "aller en faire", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "aller en faire", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "Je vais, nous faisons … Oefen de vormen van aller en faire.",
     plaatje: "img/frans-aller-faire.jpg",
     bestand: "frans/grammatica/aller-faire.html"
@@ -2376,7 +2927,7 @@ window.ONDERDELEN = [
 
   {
     vak: "frans", onderwerp: "zinsbouw",
-    titel: "Ontkenning: ne … pas", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Ontkenning: ne … pas", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "Ne … pas: waar staan de twee woorden, en wanneer wordt het n’?",
     plaatje: "img/frans-ontkenning.jpg",
     bestand: "frans/grammatica/ontkenning.html"
@@ -2384,7 +2935,7 @@ window.ONDERDELEN = [
 
   {
     vak: "frans", onderwerp: "werkwoorden",
-    titel: "Futur proche", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Futur proche", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "Je vais manger: zeg wat je gaat doen met aller en een werkwoord.",
     plaatje: "img/frans-futur-proche.jpg",
     bestand: "frans/grammatica/futur-proche.html"
@@ -2392,7 +2943,7 @@ window.ONDERDELEN = [
 
   {
     vak: "frans", onderwerp: "werkwoorden",
-    titel: "Passé composé met avoir", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Passé composé met avoir", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "J’ai mangé, tu as fini: oefen de verleden tijd met avoir.",
     plaatje: "img/frans-passe-compose-avoir.jpg",
     bestand: "frans/grammatica/passe-compose-avoir.html"
@@ -2400,7 +2951,7 @@ window.ONDERDELEN = [
 
   {
     vak: "frans", onderwerp: "werkwoorden",
-    titel: "Passé composé met être", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Passé composé met être", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "Je suis allé, elle est arrivée: oefen de verleden tijd met être.",
     plaatje: "img/frans-passe-compose-etre.jpg",
     bestand: "frans/grammatica/passe-compose-etre.html"
@@ -2408,7 +2959,7 @@ window.ONDERDELEN = [
 
   {
     vak: "frans", onderwerp: "werkwoorden",
-    titel: "Wederkerende werkwoorden", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Wederkerende werkwoorden", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "Je me lave, tu t’appelles: kies me, te, se, nous of vous.",
     plaatje: "img/frans-wederkerend.jpg",
     bestand: "frans/grammatica/wederkerend.html"
@@ -2416,7 +2967,7 @@ window.ONDERDELEN = [
 
   {
     vak: "frans", onderwerp: "woordsoorten",
-    titel: "Bijvoeglijk naamwoord", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Bijvoeglijk naamwoord", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "Petit, petite of petits? Pas het bijvoeglijk naamwoord aan.",
     plaatje: "img/frans-bijvoeglijk-naamwoord.jpg",
     bestand: "frans/grammatica/bijvoeglijk-naamwoord.html"
@@ -2424,7 +2975,7 @@ window.ONDERDELEN = [
 
   {
     vak: "frans", onderwerp: "woordsoorten",
-    titel: "Bezittelijk: mon, ma, mes", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Bezittelijk: mon, ma, mes", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "Mon, ma of mes? Kijk naar het woord dat erachter staat.",
     plaatje: "img/frans-bezittelijk.jpg",
     bestand: "frans/grammatica/bezittelijk.html"
@@ -2432,7 +2983,7 @@ window.ONDERDELEN = [
 
   {
     vak: "frans", onderwerp: "woordsoorten",
-    titel: "Meervoud", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Meervoud", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "Les livres, les gâteaux, les animaux: oefen het Franse meervoud.",
     plaatje: "img/frans-meervoud.jpg",
     bestand: "frans/grammatica/meervoud.html"
@@ -2440,7 +2991,7 @@ window.ONDERDELEN = [
 
   {
     vak: "frans", onderwerp: "woordsoorten",
-    titel: "Delend lidwoord", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Delend lidwoord", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "Du pain, de la salade: oefen het lidwoord voor een hoeveelheid.",
     plaatje: "img/frans-delend-lidwoord.jpg",
     bestand: "frans/grammatica/delend-lidwoord.html"
@@ -2448,7 +2999,7 @@ window.ONDERDELEN = [
 
   {
     vak: "frans", onderwerp: "woordsoorten",
-    titel: "au, aux, du, des", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "au, aux, du, des", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "À + le wordt au, de + le wordt du. Oefen het samentrekken.",
     plaatje: "img/frans-a-de-lidwoord.jpg",
     bestand: "frans/grammatica/a-de-lidwoord.html"
@@ -2456,7 +3007,7 @@ window.ONDERDELEN = [
 
   {
     vak: "frans", onderwerp: "zinsbouw",
-    titel: "Vragen stellen: est-ce que", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Vragen stellen: est-ce que", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "Maak een vraag met est-ce que en een vraagwoord.",
     plaatje: "img/frans-vragen.jpg",
     bestand: "frans/grammatica/vragen.html"
@@ -2464,7 +3015,7 @@ window.ONDERDELEN = [
 
   {
     vak: "duits", onderwerp: "grammatica",
-    titel: "Grammatica: alles", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Grammatica: alles", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "Alle onderdelen van de Duitse grammatica in één lab. Kies een onderdeel en oefen.", zoektekst: "Alle onderdelen van de Duitse grammatica in één lab: kies een onderdeel, bekijk de uitleg en oefen in drie stappen.",
     plaatje: "img/duits-grammatica.jpg",
     bestand: "duits/grammatica/index.html"
@@ -2472,7 +3023,7 @@ window.ONDERDELEN = [
 
   {
     vak: "duits", onderwerp: "woordsoorten",
-    titel: "Lidwoorden: der, die, das, ein, eine", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Lidwoorden: der, die, das, ein, eine", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "Der, die of das? Ein of eine? Oefen de Duitse lidwoorden in drie stappen.",
     plaatje: "img/duits-lidwoorden.jpg",
     bestand: "duits/grammatica/lidwoorden.html"
@@ -2480,7 +3031,7 @@ window.ONDERDELEN = [
 
   {
     vak: "duits", onderwerp: "werkwoorden",
-    titel: "sein en haben", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "sein en haben", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "Ich bin, du hast, ihr seid … Oefen de vormen van sein en haben.",
     plaatje: "img/duits-sein-haben.jpg",
     bestand: "duits/grammatica/sein-haben.html"
@@ -2488,7 +3039,7 @@ window.ONDERDELEN = [
 
   {
     vak: "duits", onderwerp: "werkwoorden",
-    titel: "Präsens: regelmatige werkwoorden", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Präsens: regelmatige werkwoorden", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "Ich spiele, du spielst, er spielt: welke uitgang hoort bij het onderwerp?",
     plaatje: "img/duits-praesens.jpg",
     bestand: "duits/grammatica/praesens.html"
@@ -2496,7 +3047,7 @@ window.ONDERDELEN = [
 
   {
     vak: "duits", onderwerp: "werkwoorden",
-    titel: "Sterke werkwoorden", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Sterke werkwoorden", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "Fahren wordt er fährt, geben wordt du gibst. Oefen de klinkerwissel.",
     plaatje: "img/duits-sterke-werkwoorden.jpg",
     bestand: "duits/grammatica/sterke-werkwoorden.html"
@@ -2504,7 +3055,7 @@ window.ONDERDELEN = [
 
   {
     vak: "duits", onderwerp: "werkwoorden",
-    titel: "Modale werkwoorden", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Modale werkwoorden", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "Können, müssen, wollen, dürfen en sollen: kies en typ de goede vorm.",
     plaatje: "img/duits-modale-werkwoorden.jpg",
     bestand: "duits/grammatica/modale-werkwoorden.html"
@@ -2512,7 +3063,7 @@ window.ONDERDELEN = [
 
   {
     vak: "duits", onderwerp: "zinsbouw",
-    titel: "Scheidbare werkwoorden", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Scheidbare werkwoorden", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "Aufstehen: ich stehe … auf. Zet de twee delen op de goede plek.",
     plaatje: "img/duits-scheidbare-werkwoorden.jpg",
     bestand: "duits/grammatica/scheidbare-werkwoorden.html"
@@ -2520,7 +3071,7 @@ window.ONDERDELEN = [
 
   {
     vak: "duits", onderwerp: "werkwoorden",
-    titel: "Perfekt", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Perfekt", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "Ich habe gespielt, ich bin gegangen: oefen de voltooide tijd.",
     plaatje: "img/duits-perfekt.jpg",
     bestand: "duits/grammatica/perfekt.html"
@@ -2528,7 +3079,7 @@ window.ONDERDELEN = [
 
   {
     vak: "duits", onderwerp: "werkwoorden",
-    titel: "Präteritum: war en hatte", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Präteritum: war en hatte", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "Ich war, du hattest: oefen de verleden tijd van sein en haben.",
     plaatje: "img/duits-praeteritum-sein-haben.jpg",
     bestand: "duits/grammatica/praeteritum-sein-haben.html"
@@ -2536,7 +3087,7 @@ window.ONDERDELEN = [
 
   {
     vak: "duits", onderwerp: "woordsoorten",
-    titel: "Nominativ en Akkusativ", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Nominativ en Akkusativ", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "Der of den? Zoek het onderwerp en het lijdend voorwerp.",
     plaatje: "img/duits-nominativ-akkusativ.jpg",
     bestand: "duits/grammatica/nominativ-akkusativ.html"
@@ -2544,7 +3095,7 @@ window.ONDERDELEN = [
 
   {
     vak: "duits", onderwerp: "woordsoorten",
-    titel: "Dativ: dem, der, den", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Dativ: dem, der, den", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "Aan wie of voor wie? Oefen de derde naamval.",
     plaatje: "img/duits-dativ.jpg",
     bestand: "duits/grammatica/dativ.html"
@@ -2552,7 +3103,7 @@ window.ONDERDELEN = [
 
   {
     vak: "duits", onderwerp: "woordsoorten",
-    titel: "Voorzetsels met een vaste naamval", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Voorzetsels met een vaste naamval", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "Für, ohne, mit, bei: welke naamval hoort erbij?",
     plaatje: "img/duits-voorzetsels-vaste-naamval.jpg",
     bestand: "duits/grammatica/voorzetsels-vaste-naamval.html"
@@ -2560,7 +3111,7 @@ window.ONDERDELEN = [
 
   {
     vak: "duits", onderwerp: "woordsoorten",
-    titel: "Keuzevoorzetsels: wo of wohin?", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Keuzevoorzetsels: wo of wohin?", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "In dem of in den? Vraag: waar of waarheen?",
     plaatje: "img/duits-keuzevoorzetsels.jpg",
     bestand: "duits/grammatica/keuzevoorzetsels.html"
@@ -2568,7 +3119,7 @@ window.ONDERDELEN = [
 
   {
     vak: "duits", onderwerp: "woordsoorten",
-    titel: "Bezittelijk: mein, dein, sein", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Bezittelijk: mein, dein, sein", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "Mein of meine? Sein of ihr? Kies het goede woord.",
     plaatje: "img/duits-bezittelijk.jpg",
     bestand: "duits/grammatica/bezittelijk.html"
@@ -2576,7 +3127,7 @@ window.ONDERDELEN = [
 
   {
     vak: "duits", onderwerp: "woordsoorten",
-    titel: "Persoonlijke voornaamwoorden", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Persoonlijke voornaamwoorden", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "Ich, mich of mir? Kies de goede naamval.",
     plaatje: "img/duits-persoonlijke-voornaamwoorden.jpg",
     bestand: "duits/grammatica/persoonlijke-voornaamwoorden.html"
@@ -2584,7 +3135,7 @@ window.ONDERDELEN = [
 
   {
     vak: "duits", onderwerp: "woordsoorten",
-    titel: "Meervoud", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Meervoud", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "Hunde, Kinder, Lampen, Autos: oefen het Duitse meervoud.",
     plaatje: "img/duits-meervoud.jpg",
     bestand: "duits/grammatica/meervoud.html"
@@ -2592,7 +3143,7 @@ window.ONDERDELEN = [
 
   {
     vak: "duits", onderwerp: "zinsbouw",
-    titel: "Woordvolgorde", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Woordvolgorde", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "Heute gehe ich: zet het werkwoord op de goede plaats.",
     plaatje: "img/duits-woordvolgorde.jpg",
     bestand: "duits/grammatica/woordvolgorde.html"
@@ -2600,7 +3151,7 @@ window.ONDERDELEN = [
 
   {
     vak: "duits", onderwerp: "zinsbouw",
-    titel: "nicht of kein", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "nicht of kein", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "Niet of geen? Kies nicht, kein of keine.",
     plaatje: "img/duits-nicht-kein.jpg",
     bestand: "duits/grammatica/nicht-kein.html"

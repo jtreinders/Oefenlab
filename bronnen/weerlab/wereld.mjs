@@ -9,21 +9,23 @@ import {scenesVoor} from './beeld/scenes.mjs';
 import {tekenRegio,tekenJaar,zetJaarstand,zetLagen,aanwezigeLagen} from './beeld/regiobeeld.mjs';
 import {simuleerJaar,MAANDNAMEN} from './kern/sneeuw.mjs';
 import {NORMALEN} from './klimaatnormalen.mjs';
+import { klimaatdiagramHTML, koppelKlimaatdiagram } from './klimaatdiagram.mjs';
 import {PROCESNAMEN,STATUSTEKST,SEIZOENNAAM,GRENS} from './didactiek/regio.mjs';
 import {koppelMoleculen} from './moleculair.mjs';
+import {huidigeWerkvorm, opWerkvorm} from './werkvorm.mjs';
 const $=s=>document.querySelector(s);
 // Regionaal onderzoek met variabelen. Besluit JT 12-11-2026: gewoon aanbieden als onderwijsmodel met zichtbare grenzen
 // (?onderzoek=regio). De oude proef-URL (?proef=waterbalans) blijft werken en doet hetzelfde.
 const zoekdeel=new URLSearchParams(location.search);
 const waterproef=zoekdeel.get('proef')==='waterbalans'||zoekdeel.get('onderzoek')==='regio';
 let stopOnderzoek=null,waterVergelijking=null;
-const st={beeld:'2d',water:{},tab:'vrij',gekozen:'amazone',lagen:{klimaat:true,wind:false,regen:false},niveau:'basis',vraag:0,antwoorden:{},feedback:{},seizoen:{},vergelijk:null,regioLagen:{},jaar:{maand:4,verschil:0}};
+const st={beeld:'2d',water:{},tab:huidigeWerkvorm(),gekozen:'amazone',lagen:{klimaat:true,wind:false,regen:false},niveau:'basis',vraag:0,antwoorden:{},feedback:{},seizoen:{},vergelijk:null,regioLagen:{},jaar:{maand:4,verschil:0}};
 // Zelfde opslagcontract als het lokale Weerlab; onbekende/ongeldige waarden worden genegeerd.
 try {
  const a=JSON.parse(localStorage.getItem('weerlab_v1')||'null')?.atlas;
  if(a && typeof a==='object') {
   if(a.water&&typeof a.water==='object'&&!Array.isArray(a.water))for(const id of Object.keys(WATERPROFIELEN))if(a.water[id]&&typeof a.water[id]==='object')st.water[id]=a.water[id];
-  if(['uitleg','oefenen','vrij'].includes(a.tab))st.tab=a.tab;
+  // De werkvorm komt uit de gedeelde kop van het lab (werkvorm.mjs).
   if(['2d','3d'].includes(a.beeld))st.beeld=a.beeld;
   if(locatie(a.gekozen))st.gekozen=a.gekozen;
   if(a.lagen)for(const k of Object.keys(st.lagen))if(typeof a.lagen[k]==='boolean')st.lagen[k]=a.lagen[k];
@@ -96,7 +98,6 @@ function werkvormRegio(){
 }
 function leerinhoud(){
  werkvormRegio();
- document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',st.tab===b.dataset.tab));
  if(st.tab==='uitleg'){$('#leerinhoud').innerHTML='<strong>Van wereldpatroon naar één plek</strong><p>Begin met de klimaatlaag. De vijf letters horen bij vijf hoofdgroepen van Köppen. Kies een onderzoekslocatie. Vergelijk daarna de wind- en neerslaglaag: stijgende lucht koelt af, dalende lucht warmt op.</p>';return;}
  if(st.tab==='vrij'){$('#leerinhoud').innerHTML='<strong>Vrij proberen</strong><p>Hier zijn geen opgaven en geen score. Vergelijk bijvoorbeeld Amazone en Sahara. Zet één laag tegelijk aan. Welke verschillen kun je verklaren? Bekijk ook Griekenland: een jaargemiddelde laat het verschil tussen zomer en winter niet zien.</p>';return;}
  const v=huidigeVragen()[st.vraag],key=VRAGEN.indexOf(v),antwoord=st.antwoorden[key];
@@ -117,6 +118,7 @@ function route(){
  selecteer(id);
  regio.innerHTML=regioHTML(p);
  koppelRegio(p);
+ koppelKlimaatdiagram(p);
  regio.focus();
 }
 // ---------- regionaal landschap (A4b.3) ----------
@@ -134,6 +136,20 @@ let stopMoleculen=null,moleculen=null;
 const MOLECUULPROCES={verdamping:'verdamping',transpiratie:'verdamping',condensatie:'condensatie'};
 const molKnop=id=>MOLECUULPROCES[id]?` <button type="button" class="mol-open" data-mol-open="${MOLECUULPROCES[id]}">Zoom in op de moleculen</button>`:'';
 function koppelMolKnoppen(){document.querySelectorAll('[data-mol-open]').forEach(k=>k.onclick=()=>{moleculen?.kies(k.dataset.molOpen);$('#regio-moleculen').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});});}
+// Ruimtelijke illustraties zijn een losse indruk van het klimaat, geen invoer of uitvoer van de waterbalans.
+const IMPRESSIES = {
+ amazone:[['amazone','Tropisch regenwoud met een brede rivier en dicht, gelaagd bladerdak.']],
+ sahara:[['sahara','Droog dal met zandduinen, rotsen en weinig begroeiing.']],
+ griekenland:[['griekenland-zomer','Zomer: droge beek, warme rotshellingen en olijfbomen.'],['griekenland-winter','Winter: dezelfde kust, meer neerslag, groenere kruiden en stromende beek.']],
+ canada:[['canada-zomer','Zomer: open meren en naaldbossen met lichte loofbomen.'],['canada-winter','Winter: sneeuw op grond en bomen, de meren zijn bevroren.']],
+ groenland:[['groenland','Binnenland van de ijskap: windvormen in de sneeuw en gelaagd ijs, zonder zee.']]
+};
+function regioImpressie(id) {
+ const items=IMPRESSIES[id] || [];
+ if(!items.length)return '';
+ return `<details class="wl-ruimtelijk"><summary>Bekijk het landschap in meer detail</summary><div class="wl-impressies">${items.map(([bestand,beschrijving])=>`<figure><img src="beeld/assets/impressie-${bestand}.webp" alt="${beschrijving}" loading="lazy" decoding="async"><figcaption>${beschrijving}</figcaption></figure>`).join('')}</div><p class="ol-muted">AI-illustraties van representatieve landschappen, geen foto's of berekende momentopnamen. Gebruik het model bovenaan om de invloed van je instellingen te onderzoeken.</p></details>`;
+}
+
 function regioHTML(p){
  const lijst=scenesVoor(p.id),sc=sceneVan(p.id);
  const seizoenen=lijst.length>1&&!jaarModus(p.id)&&!waterproef?`<div class="atlas-seizoen" role="group" aria-label="Seizoen">${lijst.map(s=>`<button type="button" data-seizoen="${s.geo.seizoen}" aria-pressed="${s===sc}">${SEIZOENNAAM[s.geo.seizoen]}</button>`).join('')}</div>`:'';
@@ -142,10 +158,12 @@ function regioHTML(p){
  ${sc?`<figure class="atlas-landschap"><div class="atlas-scenekop"><span>${soort('Schematisch')} Getekend landschap</span>${seizoenen}</div>
  <div class="atlas-scenevak"><svg id="regio-scene" viewBox="0 0 1600 900" role="img" aria-labelledby="regio-scene-titel"><title id="regio-scene-titel"></title></svg><p class="atlas-laden" id="regio-laden" role="status">Het landschap wordt getekend…</p></div>
  <figcaption id="regio-onderschrift"></figcaption></figure>
+ ${regioImpressie(p.id)}
  ${waterproef&&WATERPROFIELEN[p.id]?'<section id="water-onderzoek" class="water-onderzoek"></section>':''}
  ${!waterproef&&WATERPROFIELEN[p.id]?`<p class="atlas-onderzoeklink"><a href="?onderzoek=regio#regio=${p.id}">Onderzoek dit landschap: verander zelf de variabelen →</a> <span>${soort('Berekend onderwijsmodel')} Regen, verdamping, bodemwater en afvoer over 30 dagen.</span></p>`:''}
- ${waterproef?`<p><a href="wereld.html#regio=${p.id}">← Alleen het getekende landschap, zonder model</a></p>`:''}
+ ${waterproef?`<p><a href="index.html?deel=wereld#regio=${p.id}">← Alleen het getekende landschap, zonder model</a></p>`:''}
  ${jaarModus(p.id)&&!waterproef?jaarHTML(p):''}
+ ${klimaatdiagramHTML}
  <details class="atlas-regiolagen"><summary>Lagen in het landschap</summary><div id="regio-lagen"></div></details>
  <div class="atlas-grens"><strong>${waterproef?'Het landschap is schematisch. De afzonderlijke waterbalans rekent met onderwijskeuzes; wolken en stroomroutes zijn getekend.':GRENS}</strong></div>
  <h3>Begroeiing</h3><p id="regio-begroeiing"></p>
@@ -268,7 +286,8 @@ try{
  document.querySelectorAll('[data-layer]').forEach(b=>b.onchange=()=>{st.lagen[b.dataset.layer]=b.checked;kaart.laag(b.dataset.layer,b.checked);bol?.laag(b.dataset.layer,b.checked);legenda();});
  document.querySelectorAll('[data-map]').forEach(b=>b.onclick=()=>actief().actie(b.dataset.map));
  for(const gastheer of ['#wereldkaart','#wereldbol'])$(gastheer).addEventListener('kaartzoom',e=>{if($(gastheer).hidden)return;$('#zoom-status').textContent=e.detail<=1.01?'Wereldbeeld':`${e.detail.toFixed(1).replace('.',',')}× ingezoomd`;});
- document.querySelectorAll('[data-tab]').forEach(b=>{b.onclick=()=>{st.tab=b.dataset.tab;leerinhoud();if(!waterproef&&$('#wereld-route').hidden)location.hash='';bewaar();};b.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();const tabs=[...document.querySelectorAll('[data-tab]')],i=tabs.indexOf(b),next=tabs[(i+(e.key==='ArrowRight'?1:2))%3];next.click();next.focus();}};});
+ // Tabs staan in de gedeelde kop (lab.mjs). Oefenen gebruikt de kaart: vanaf een regiopagina terug naar de kaart.
+ opWerkvorm(t=>{st.tab=t;leerinhoud();if(t==='oefenen'&&!waterproef&&$('#wereld-route').hidden)location.hash='';bewaar();});
  for(const k of Object.keys(st.lagen)){document.querySelector(`[data-layer="${k}"]`).checked=st.lagen[k];kaart.laag(k,st.lagen[k]);}
  document.querySelectorAll('[data-beeld]').forEach(k=>k.onclick=()=>zetBeeld(k.dataset.beeld));
  selecteer(st.gekozen);legenda();leerinhoud();route();if(st.beeld==='3d'){st.beeld='2d';zetBeeld('3d');}window.addEventListener('hashchange',()=>{route();bewaar();});

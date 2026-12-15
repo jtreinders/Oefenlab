@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Proefjes</title>
+<title>Proefjes – voor thuis en in de klas | Oefenlab</title>
 <link rel="canonical" href="https://jtreinders.nl/proefjes/index.html">
 <meta name="description" content="Proefjes om echt thuis of in de klas te doen: eerst voorspellen, dan uitproberen en daarna begrijpen waarom het werkt.">
 <link rel="stylesheet" href="../gedeeld/oefenlab.css">
@@ -15,10 +15,11 @@
 .filters label{display:grid;gap:4px;font-weight:700;font-size:.95rem;flex:1 1 200px}
 .filters input,.filters select{min-height:44px;border:2px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--card)}
 .proefgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:14px}
-.ptegel{display:grid;grid-template-rows:auto 1fr;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);text-decoration:none;overflow:hidden}
+.ptegel{display:grid;grid-template-rows:auto 1fr;grid-template-columns:minmax(0,1fr);min-width:0;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);text-decoration:none;overflow:hidden}
 .ptegel:hover{border-color:var(--vak)}
 .ptegel .thumb{background:var(--ol-bg);border-bottom:1px solid var(--line);aspect-ratio:2/1;display:flex;align-items:center;justify-content:center}
 .ptegel .thumb svg{width:100%;height:100%}
+.ptegel .thumb,.ptegel .tek{width:100%;min-width:0}
 .ptegel .tt{padding:10px 12px 12px;display:grid;gap:6px;align-content:start}
 .ptegel strong{font-size:1.08rem}
 .ptegel span.small{color:var(--muted)}
@@ -45,6 +46,19 @@
 .pastbij a{font-weight:700;color:var(--vak)}
 .gedaanrij{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 details.dieper summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+
+/* Realistische proefbeelden; de onderwijs-SVG blijft beschikbaar voor het schema. */
+.ptegel .thumb{position:relative;overflow:hidden}
+.ptegel .thumb .proefbeeld{position:absolute;inset:0;width:100%;height:100%;margin:0;overflow:hidden}
+.ptegel .thumb .proefbeeld img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+.stage .proefbeeld{margin:0;min-width:0}
+.stage .proefbeeld img{display:block;width:100%;height:auto;max-height:420px;object-fit:contain;border-radius:6px;background:#eef3f6}
+.stage .proefbeeld figcaption{font-size:.82rem;line-height:1.45;color:var(--muted);padding:7px 3px 1px;overflow-wrap:anywhere}
+.stage .proefbeeld figcaption a{text-decoration:underline}
+.proefschema{margin-top:12px;border-top:1px solid var(--line);padding-top:7px}
+.proefschema summary{font-weight:700;cursor:pointer;min-height:44px;display:flex;align-items:center}
+.proefschema summary::before{content:'▸';margin-right:8px}.proefschema[open] summary::before{content:'▾'}
+
 /* Tekeningen */
 .tek .l{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
 .tek .dun{stroke-width:1.6}
@@ -149,7 +163,7 @@ details.dieper summary{cursor:pointer;font-weight:700;min-height:44px;display:fl
     <p>Elk proefje volgt <b>voorspellen – bekijken – verklaren</b>. De leerling kiest eerst wat er gaat gebeuren. Pas daarna verschijnen de uitkomst, de uitleg en de tekening ná de proef.</p>
     <p>Het blok <b>Vaak gehoord</b> noemt een gangbare maar onvolledige of foute verklaring, zoals die in filmpjes op sociale media vaak voorkomt.</p>
     <p>Veiligheidslabels: <b>Thuis</b> = veilig met spullen uit huis; <b>Met begeleiding</b> = volwassene erbij of op school; <b>Alleen docentdemo</b> = niet door leerlingen. Volg altijd de veiligheidsregels van je school.</p>
-    <p>De tekeningen zijn schematisch. Eigen foto’s en filmpjes volgen.</p>
+    <p>De realistische beelden zijn illustraties, tenzij er uitdrukkelijk een bronfoto met bronvermelding staat. De aanvullende schema’s leggen de natuurkundige werking uit. Eigen foto’s en filmpjes kunnen ze later aanvullen.</p>
   </details>
 </div>
 
@@ -161,6 +175,7 @@ details.dieper summary{cursor:pointer;font-weight:700;min-height:44px;display:fl
 </details>
 <!-- /over-dit-onderdeel -->
 <script src="proefjes.js"></script>
+<script src="proefbeelden.js"></script>
 <script>
 (function(){
   const $=s=>document.querySelector(s);
@@ -174,11 +189,37 @@ details.dieper summary{cursor:pointer;font-weight:700;min-height:44px;display:fl
   let filter=lees('filter',{q:'',vak:'',label:''});
   const tek=(s,alt)=>`<div class="tek" role="img" aria-label="${esc(alt)}">${s}</div>`;
   const lbl=p=>`<span class="lbl ${p.label}">${esc(L[p.label].naam)}</span>`;
+  const BEELDEN=window.PROEFBEELDEN||{};
+  // Een resultaatfoto wordt pas in de DOM geplaatst (en opgehaald) nadat de leerling heeft voorspeld.
+  const veiligUrl=u=>typeof u==='string' && /^https:\/\//.test(u)?u:'';
+  function bron(b){
+    if(b.type!=='foto')return 'Realistische illustratie (AI), geen foto van een uitgevoerde proef.';
+    const source=veiligUrl(b.source), lic=veiligUrl(b.licenseUrl);
+    return `Bronfoto: ${esc(b.credit||'')}${source?` · <a href="${esc(source)}" target="_blank" rel="noopener noreferrer">origineel</a>`:''}${lic?` · <a href="${esc(lic)}" target="_blank" rel="noopener noreferrer">${esc(b.license||'licentie')}</a>`:` · ${esc(b.license||'')}`}${b.note?` · ${esc(b.note)}`:''}`;
+  }
+  function proefbeeld(p,stand,tegel=false){
+    const b=BEELDEN[p.id]?.[stand];
+    if(!b?.file)return tek(p.tek[stand],p.alt[stand]);
+    const img=`<img src="${esc(b.file)}" alt="${esc(b.alt||p.alt[stand])}" ${tegel?'loading="lazy"':''} decoding="async" data-proef="${esc(p.id)}" data-stand="${stand}">`;
+    if(tegel)return `<div class="proefbeeld">${img}</div>`;
+    const schema=BEELDEN[p.id].schema?`<details class="proefschema"><summary>Bekijk het verklarende schema</summary>${tek(p.tek[stand],p.alt[stand])}</details>`:'';
+    return `<figure class="proefbeeld">${img}<figcaption>${bron(b)}</figcaption></figure>${schema}`;
+  }
+  // Te allen tijde ook zonder bitmap bruikbaar, bijvoorbeeld bij een ontbrekend beeld.
+  document.addEventListener('error',e=>{
+    const img=e.target;if(!(img instanceof HTMLImageElement)||!img.dataset.proef)return;
+    const p=P.find(x=>x.id===img.dataset.proef), stand=img.dataset.stand;
+    if(!p||!['voor','na'].includes(stand))return;
+    const parent=img.closest('.proefbeeld');const schema=parent?.nextElementSibling;
+    if(schema?.classList.contains('proefschema'))schema.remove();
+    if(parent)parent.outerHTML=tek(p.tek[stand],p.alt[stand]);
+  },true);
+
 
   /* ---------- overzicht ---------- */
   function overzicht(){
     document.body.dataset.vak='natuurkunde';
-    document.title='Proefjes';
+    document.title='Proefjes – voor thuis en in de klas | Oefenlab';
     $('#naaroverzicht').classList.add('hidden');
     const vakken=[...new Set(P.map(p=>p.vak))];
     $('#inhoud').innerHTML=`<section class="card">
@@ -200,7 +241,7 @@ details.dieper summary{cursor:pointer;font-weight:700;min-height:44px;display:fl
     const lijst=P.filter(p=>(!filter.vak||p.vak===filter.vak)&&(!filter.label||p.label===filter.label)&&
       (!q||(p.titel+' '+p.kort+' '+p.onderwerp+' '+p.nodig.join(' ')).toLowerCase().includes(q)));
     $('#grid').innerHTML=lijst.length?lijst.map(p=>`<a class="ptegel" href="#${p.id}">
-        <div class="thumb">${tek(p.tek.voor,p.alt.voor)}</div>
+        <div class="thumb">${proefbeeld(p,"voor",true)}</div>
         <div class="tt"><strong>${esc(p.titel)}</strong><span class="small">${esc(p.kort)}</span>
         <span class="chips">${lbl(p)}<span class="lbl">${esc(VAKNAAM[p.vak]||p.vak)} · ${esc(p.onderwerp)}</span>${gedaan[p.id]?'<span class="lbl gedaan">✓ gedaan</span>':''}</span></div></a>`).join('')
       :`<p class="leeg">Geen proefjes gevonden. Probeer een ander woord of zet de filters op “Alle”.</p>`;
@@ -210,7 +251,7 @@ details.dieper summary{cursor:pointer;font-weight:700;min-height:44px;display:fl
   let toon='voor';
   function proef(p){
     document.body.dataset.vak=p.vak;
-    document.title=p.titel+' · Proefjes';
+    document.title=p.titel+' · Proefjes | Oefenlab';
     $('#naaroverzicht').classList.remove('hidden');
     const keuze=voorsp[p.id];               // index van de gekozen optie, of undefined
     const klaar=keuze!=null;
@@ -247,9 +288,9 @@ details.dieper summary{cursor:pointer;font-weight:700;min-height:44px;display:fl
         </div>
         <p><a class="terugknop" href="#">← Alle proefjes</a></p>
       </main>
-      <aside class="viewer-card" aria-label="Tekening van de proef">
+      <aside class="viewer-card" aria-label="Beeld van de proef">
         <div class="stage tekening" id="stage"></div>
-        <div class="vbar"><span class="seg vseg" role="group" aria-label="Kies de tekening">
+        <div class="vbar"><span class="seg vseg" role="group" aria-label="Kies het beeld">
           <button type="button" data-t="voor" class="chipbtn">Voor de proef</button>
           <button type="button" data-t="na" class="chipbtn">Na de proef</button></span></div>
         <div class="caption" id="caption" aria-live="polite"></div>
@@ -269,8 +310,8 @@ details.dieper summary{cursor:pointer;font-weight:700;min-height:44px;display:fl
   function tekening(p){
     const klaar=voorsp[p.id]!=null;
     if(!klaar)toon='voor';
-    $('#stage').innerHTML=tek(p.tek[toon],p.alt[toon]);
-    $('#caption').innerHTML=`<div class="hand">${toon==='voor'?'Zo begin je.':'Zo ziet het eruit na de proef.'}${klaar?'':' De tekening ná de proef zie je nadat je hebt voorspeld.'}</div>`;
+    $('#stage').innerHTML=proefbeeld(p,toon);
+    $('#caption').innerHTML=`<div class="hand">${toon==='voor'?'Zo begin je.':'Zo ziet het eruit na de proef.'}${klaar?'':' Het beeld ná de proef zie je nadat je hebt voorspeld.'}</div>`;
     document.querySelectorAll('.vseg button').forEach(b=>{
       b.setAttribute('aria-pressed',String(b.dataset.t===toon));
       b.disabled=b.dataset.t==='na'&&!klaar;

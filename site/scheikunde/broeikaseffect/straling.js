@@ -4,20 +4,23 @@
      in een willekeurige richting. Stikstof en zuurstof laten infrarood door.
    - Een SVG-tekening van dat model (maakDampkring).
    Getest met: node --test bronnen/tests/broeikaseffect.test.mjs
-   Het model laat alleen meer of minder zien; het is geen klimaatmodel en geeft geen temperatuur. */
+   Het model laat meer of minder zien; het is geen klimaatmodel. De °C bij de thermometer is een schatting bij de
+   standen van het lab (kern.js, temperatuur), geen voorspelling. */
 
 /* ---------- moleculen ---------- */
-/* atomen: [element, x, y]; trilling: verplaatsing per atoom (zelfde volgorde) in de vorm van de echte trilling */
+/* atomen: [element, x, y]; trilling: verplaatsing per atoom (zelfde volgorde) bij buigen;
+   strek: verplaatsing bij strekken (de bindingen worden langer en korter). Alleen trillingen die infrarood
+   kunnen opnemen: bij CO₂, N₂O en CH₄ is dat de asymmetrische strektrilling. */
 export const KLEUR={C:'#5b6472',O:'#e2483d',H:'#f5f5f4',N:'#3b6fd8'};
 export const STRAAL={C:3.6,O:3.4,N:3.4,H:2.3};
 export const MOLECULEN={
-  co2:{f:'CO₂',naam:'koolstofdioxide',atomen:[['O',-7,0],['C',0,0],['O',7,0]],bindingen:[[0,1],[1,2]],trilling:[[0,1.3],[0,-1.6],[0,1.3]],broeikas:true},
-  h2o:{f:'H₂O',naam:'waterdamp',atomen:[['H',-5.2,3.2],['O',0,-1.2],['H',5.2,3.2]],bindingen:[[0,1],[1,2]],trilling:[[-1.1,.8],[0,-.3],[1.1,.8]],broeikas:true},
-  ch4:{f:'CH₄',naam:'methaan',atomen:[['C',0,0],['H',-5,-5],['H',5,-5],['H',-5,5],['H',5,5]],bindingen:[[0,1],[0,2],[0,3],[0,4]],trilling:[[0,0],[-.9,-.9],[.9,-.9],[-.9,.9],[.9,.9]],broeikas:true},
-  n2o:{f:'N₂O',naam:'lachgas',atomen:[['N',-6.6,0],['N',0,0],['O',6.6,0]],bindingen:[[0,1],[1,2]],trilling:[[0,1.1],[0,-1.5],[0,1.1]],broeikas:true},
-  o3:{f:'O₃',naam:'ozon',atomen:[['O',-5.6,2.6],['O',0,-1.6],['O',5.6,2.6]],bindingen:[[0,1],[1,2]],trilling:[[-.9,.8],[0,-.6],[.9,.8]],broeikas:true},
-  n2:{f:'N₂',naam:'stikstof',atomen:[['N',-3.3,0],['N',3.3,0]],bindingen:[[0,1]],trilling:[[0,0],[0,0]],broeikas:false},
-  o2:{f:'O₂',naam:'zuurstof',atomen:[['O',-3.3,0],['O',3.3,0]],bindingen:[[0,1]],trilling:[[0,0],[0,0]],broeikas:false},
+  co2:{f:'CO₂',naam:'koolstofdioxide',atomen:[['O',-7,0],['C',0,0],['O',7,0]],bindingen:[[0,1],[1,2]],trilling:[[0,1.3],[0,-1.6],[0,1.3]],strek:[[1.1,0],[-1.6,0],[1.1,0]],broeikas:true},
+  h2o:{f:'H₂O',naam:'waterdamp',atomen:[['H',-5.2,3.2],['O',0,-1.2],['H',5.2,3.2]],bindingen:[[0,1],[1,2]],trilling:[[1,.8],[0,-.3],[-1,.8]],strek:[[-1.1,.9],[0,-.3],[1.1,.9]],broeikas:true},
+  ch4:{f:'CH₄',naam:'methaan',atomen:[['C',0,0],['H',-5,-5],['H',5,-5],['H',-5,5],['H',5,5]],bindingen:[[0,1],[0,2],[0,3],[0,4]],trilling:[[0,0],[.9,0],[-.9,0],[-.9,0],[.9,0]],strek:[[0,1.4],[0,-.35],[0,-.35],[0,-.35],[0,-.35]],broeikas:true},
+  n2o:{f:'N₂O',naam:'lachgas',atomen:[['N',-6.6,0],['N',0,0],['O',6.6,0]],bindingen:[[0,1],[1,2]],trilling:[[0,1.1],[0,-1.5],[0,1.1]],strek:[[1.1,0],[-1.5,0],[1.1,0]],broeikas:true},
+  o3:{f:'O₃',naam:'ozon',atomen:[['O',-5.6,2.6],['O',0,-1.6],['O',5.6,2.6]],bindingen:[[0,1],[1,2]],trilling:[[.8,.7],[0,-.5],[-.8,.7]],strek:[[-.9,.8],[0,-.6],[.9,.8]],broeikas:true},
+  n2:{f:'N₂',naam:'stikstof',atomen:[['N',-3.3,0],['N',3.3,0]],bindingen:[[0,1]],trilling:[[0,0],[0,0]],strek:[[0,0],[0,0]],broeikas:false},
+  o2:{f:'O₂',naam:'zuurstof',atomen:[['O',-3.3,0],['O',3.3,0]],bindingen:[[0,1]],trilling:[[0,0],[0,0]],strek:[[0,0],[0,0]],broeikas:false},
 };
 
 /* ---------- geometrie van het beeld (eenheden van de viewBox) ---------- */
@@ -93,8 +96,8 @@ export function maakModel({rng=Math.random}={}){
 
 /* ---------- tekenen ---------- */
 const NS='http://www.w3.org/2000/svg';
-export function molSVG(soort,schaal=1,{trilling=0,gloed=false,id=''}={}){
-  const M=MOLECULEN[soort],p=M.atomen.map(([e,x,y],i)=>[e,(x+M.trilling[i][0]*trilling)*schaal,(y+M.trilling[i][1]*trilling)*schaal]);
+export function molSVG(soort,schaal=1,{trilling=0,gloed=false,id='',vorm='buig'}={}){
+  const M=MOLECULEN[soort],T=vorm==='strek'?M.strek:M.trilling,p=M.atomen.map(([e,x,y],i)=>[e,(x+T[i][0]*trilling)*schaal,(y+T[i][1]*trilling)*schaal]);
   let s=gloed?`<circle r="${13*schaal}" fill="url(#gloed${id})"/>`:'';
   s+=M.bindingen.map(([a,b])=>`<line x1="${p[a][1].toFixed(2)}" y1="${p[a][2].toFixed(2)}" x2="${p[b][1].toFixed(2)}" y2="${p[b][2].toFixed(2)}" stroke="#cbd5e1" stroke-width="${1.6*schaal}"/>`).join('');
   s+=p.map(([e,x,y])=>`<circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="${STRAAL[e]*schaal}" fill="${KLEUR[e]}" stroke="#0b1530" stroke-width="${.7*schaal}"/>`).join('');
@@ -108,12 +111,17 @@ export const golfSVG=(soort,x,y,hoek,extra='')=>`<path d="${GOLF[soort]}" transf
 /* thermometer: energie in het aardoppervlak bij geen en bij veel broeikasgassen. Waarden uit ijkThermometer()
    (geen broeikasgassen ≈ 17, ijstijd ≈ 20, 1750 ≈ 22,5, nu ≈ 25, meer ≈ 27); de test controleert ze. */
 export const GRENS={laag:16,hoog:30};
+/* streepjes op de thermometer: de uitkomst van ijkThermometer(), afgerond. Het rekenmodel zelf kent geen °C; de graden bij
+   de streepjes komen uit kern.js (IJKPUNTEN) en worden via maakDampkring({graden}) meegegeven. */
+export const THERMO_STREEP=[['geen gas',17.6],['ijstijd',20.1],['1750',23.6],['nu',25.4],['meer',28.1]];
+export const kwikHoogte=E=>Math.max(6,Math.min(96,6+90*(E-GRENS.laag)/(GRENS.hoog-GRENS.laag)));
 export function ijkThermometer(){
   const E=inst=>{let som=0;for(let k=0;k<3;k++){let s=12345+k*7;const M=maakModel({rng:()=>((s=(s*16807)%2147483647)/2147483647)});M.zet(inst);M.loop(120);let e=0;for(let i=0;i<60;i++){M.loop(1);e+=M.E;}som+=e/60;}return som/3;};
   return {geen:E({stap:2,co2:0,ch4:false,n2o:false}),ijstijd:E({stap:5,co2:-1,ch4:false,n2o:false}),jaar1750:E({stap:5,co2:0}),nu:E({stap:5,co2:1}),meer:E({stap:5,co2:2})};
 }
 
-export function maakDampkring(el,{beeldmap='./'}={}){
+/* graden: °C per streepje, bijvoorbeeld {'1750':14}; temperatuur: inst => tekst onder het beeld ('' = niets tonen) */
+export function maakDampkring(el,{beeldmap='./',graden={},temperatuur=null}={}){
   const M=maakModel();
   el.innerHTML=`<svg viewBox="0 0 ${G.W} ${G.H}" xmlns="${NS}" aria-hidden="true" focusable="false">
     <defs><radialGradient id="lucht" cx="${G.CX}" cy="${G.CY}" r="${G.R+G.DIK}" gradientUnits="userSpaceOnUse"><stop offset="${(G.R/(G.R+G.DIK)).toFixed(3)}" stop-color="#7cc4ff" stop-opacity=".55"/><stop offset="1" stop-color="#7cc4ff" stop-opacity="0"/></radialGradient>
@@ -129,10 +137,11 @@ export function maakDampkring(el,{beeldmap='./'}={}){
     <image href="${beeldmap}aarde-dampkring.webp" x="0" y="${G.CY-G.R}" width="${G.W}" height="90" preserveAspectRatio="none"/>
     <text x="${G.CX}" y="${G.H-10}" text-anchor="middle" font-size="13" fill="#fff" stroke="#0b1530" stroke-width="3" paint-order="stroke">aarde</text>
     <g class="mols"></g><g class="golven"></g>
-    <g class="thermo" transform="translate(452 196)"><rect x="0" y="0" width="16" height="104" rx="8" fill="#fff" stroke="#1d211c"/><rect class="kwik" x="2" y="100" width="12" height="2" rx="6" fill="#dc2626"/></g>
+    <g class="thermo" transform="translate(452 196)"><rect x="0" y="0" width="16" height="104" rx="8" fill="#fff" stroke="#1d211c"/><rect class="kwik" x="2" y="100" width="12" height="2" rx="6" fill="#dc2626"/>${THERMO_STREEP.map(([t,E])=>{const y=(100-kwikHoogte(E)).toFixed(1),d=t==='nu'?1:t==='1750'?6:4,c=graden[t];return `<line x1="-5" x2="3" y1="${y}" y2="${y}" stroke="#fff" stroke-width="1.6"/><text x="-8" y="${(+y+d).toFixed(1)}" text-anchor="end" font-size="11" fill="#fff" stroke="#0b1530" stroke-width="3" paint-order="stroke">${t}${c===undefined?'':`<tspan font-weight="700"> ${String(c).replace('-','−')} °C</tspan>`}</text>`;}).join('')}${Object.keys(graden).length?'<text x="16" y="-6" text-anchor="end" font-size="10" fill="#fff" stroke="#0b1530" stroke-width="3" paint-order="stroke">schatting</text>':''}</g>
   </svg>
   <div class="dkpanel">
     <div class="dklegenda" aria-hidden="true"><span><svg viewBox="-12 -6 24 12" width="30" height="15"><path d="${GOLF.zon}" fill="none" stroke="${GOLFKLEUR.zon}" stroke-width="2.4"/></svg>zonlicht</span><span><svg viewBox="-12 -6 24 12" width="30" height="15"><path d="${GOLF.ir}" fill="none" stroke="${GOLFKLEUR.ir}" stroke-width="2.4"/></svg>warmte (infrarood)</span></div>
+    <p class="dktemp" hidden><b>Temperatuur:</b> <span class="dkgraden"></span> <span class="dknoot">(schatting, geen voorspelling)</span></p>
     <div class="dkbalans" hidden><b>Energie</b>
       <span class="r">erin</span><span class="balk"><i class="erin"></i></span>
       <span class="r">eruit</span><span class="balk"><i class="eruit"></i></span>
@@ -140,12 +149,12 @@ export function maakDampkring(el,{beeldmap='./'}={}){
     <div class="dkteller" hidden><b>Uitgezonden door broeikasgassen</b><span>↑ omhoog: <b class="op">0</b></span><span>↓ terug naar de aarde: <b class="neer">0</b></span></div>
   </div>`;
   const svg=el.querySelector('svg'),gMol=svg.querySelector('.mols'),gGolf=svg.querySelector('.golven'),kwik=svg.querySelector('.kwik'),thermo=svg.querySelector('.thermo');
-  const P={balans:el.querySelector('.dkbalans'),teller:el.querySelector('.dkteller'),erin:el.querySelector('i.erin'),eruit:el.querySelector('i.eruit'),oordeel:el.querySelector('.oordeel'),op:el.querySelector('.op'),neer:el.querySelector('.neer')};
+  const P={balans:el.querySelector('.dkbalans'),teller:el.querySelector('.dkteller'),erin:el.querySelector('i.erin'),eruit:el.querySelector('i.eruit'),oordeel:el.querySelector('.oordeel'),op:el.querySelector('.op'),neer:el.querySelector('.neer'),temp:el.querySelector('.dktemp'),graden:el.querySelector('.dkgraden')};
   let Es=M.E,tellen={erin:ZONSTROOM,eruit:ZONSTROOM},vorig={erin:0,eruit:0},klokPanel=0,draait=false,raf=0,laatst=0;
   function teken(){
     gMol.innerHTML=M.mols.map(m=>`<g transform="translate(${m.x.toFixed(1)} ${m.y.toFixed(1)}) rotate(${m.hoek.toFixed(0)})">${molSVG(m.soort,1.2,{trilling:m.bezet?Math.sin(m.trilt*55):0,gloed:!!m.bezet})}</g>`).join('');
     gGolf.innerHTML=M.fotonen.map(f=>golfSVG(f.soort,f.x,f.y,Math.atan2(f.vy,f.vx))).join('');
-    const h=Math.max(6,Math.min(96,6+90*(Es-GRENS.laag)/(GRENS.hoog-GRENS.laag)));kwik.setAttribute('y',(100-h).toFixed(1));kwik.setAttribute('height',h.toFixed(1));
+    const h=kwikHoogte(Es);kwik.setAttribute('y',(100-h).toFixed(1));kwik.setAttribute('height',h.toFixed(1));
   }
   function panelen(dt){
     /* gemiddelde stroom erin en eruit over de laatste seconden */
@@ -154,6 +163,7 @@ export function maakDampkring(el,{beeldmap='./'}={}){
     const max=ZONSTROOM*2;P.erin.style.width=Math.min(100,tellen.erin/max*100)+'%';P.eruit.style.width=Math.min(100,tellen.eruit/max*100)+'%';
     const r=tellen.eruit/tellen.erin;P.oordeel.textContent=r<.9?'Er gaat minder uit dan erin: de aarde warmt op.':r>1.1?'Er gaat meer uit dan erin: de aarde koelt af.':'Erin en eruit zijn ongeveer gelijk: de temperatuur blijft gelijk.';
     P.op.textContent=M.omhoog;P.neer.textContent=M.omlaag;
+    const tt=temperatuur?temperatuur({...M.instelling,stap:M.stap}):'';P.temp.hidden=!tt;P.temp.querySelector('.dknoot').hidden=!tt.startsWith('≈');if(P.graden.textContent!==tt)P.graden.textContent=tt;
   }
   function tik(t){if(!draait)return;const dt=Math.min(.05,(t-laatst)/1000||0);laatst=t;M.stapTijd(dt);Es+=(M.E-Es)*Math.min(1,dt/3);teken();klokPanel+=dt;if(klokPanel>.5){panelen(klokPanel);klokPanel=0;}raf=requestAnimationFrame(tik);}
   const D={
@@ -193,7 +203,7 @@ export function maakMolecuulLab(el,{opTelling=()=>{}}={}){
     <text class="status" x="${W/2}" y="${H-12}" text-anchor="middle" font-size="13" fill="#e2e8f0"></text>
   </svg>`;
   const gMol=el.querySelector('.mol'),gGolf=el.querySelector('.golven'),status=el.querySelector('.status'),lamp=el.querySelector('.lampkleur');
-  const S={straling:'ir',mol:'co2',golven:[],t:0,wacht:.3,bezet:0,soortBezet:null,fase:0,breuk:0,opgenomen:0,door:0,draait:false,raf:0,laatst:0};
+  const S={vorm:'strek',straling:'ir',mol:'co2',golven:[],t:0,wacht:.3,bezet:0,soortBezet:null,fase:0,breuk:0,opgenomen:0,door:0,draait:false,raf:0,laatst:0};
   const rnd=(a,b)=>a+(b-a)*Math.random();
   function golfje(x,y,h){S.golven.push({x,y,vx:120*Math.cos(h),vy:120*Math.sin(h),soort:S.straling,nieuw:x>MX-30});}
   function stap(dt){
@@ -205,7 +215,7 @@ export function maakMolecuulLab(el,{opTelling=()=>{}}={}){
     for(const g of S.golven){g.x+=g.vx*dt;g.y+=g.vy*dt;
       if(!g.nieuw&&!g.gepasseerd&&g.x>=MX-6){const r=reactie(g.soort,S.mol);
         if(r==='door'){g.gepasseerd=true;S.door++;opTelling(S);}
-        else{S.opgenomen++;opTelling(S);if(r==='breekt'){S.breuk=.001;}else{S.bezet=rnd(1,1.8);S.soortBezet=r;S.fase=0;}continue;}}
+        else{S.opgenomen++;opTelling(S);if(r==='breekt'){S.breuk=.001;}else{S.bezet=rnd(1,1.8);S.soortBezet=r;S.fase=0;if(r==='trilt')S.vorm=S.vorm==='buig'?'strek':'buig';}continue;}}
       if(g.x<-20||g.x>W+20||g.y<-20||g.y>H+20)continue;blijf.push(g);}
     S.golven=blijf;
   }
@@ -218,11 +228,11 @@ export function maakMolecuulLab(el,{opTelling=()=>{}}={}){
       if(S.breuk>2.4)mol+=`<g opacity="${Math.min(1,(S.breuk-2.4)/.6).toFixed(2)}" transform="translate(${MX} ${MY}) scale(${SCH})">${molSVG(S.mol,1)}</g>`;
     }else{
       const tr=S.bezet&&S.soortBezet==='trilt'?Math.sin(S.fase*14):0,hoek=S.bezet&&S.soortBezet==='draait'?S.fase*360:0;
-      mol=`<g transform="translate(${MX} ${MY}) rotate(${hoek.toFixed(0)}) scale(${SCH})">${molSVG(S.mol,1,{trilling:tr,gloed:!!S.bezet,id:'m'})}</g>`;
+      mol=`<g transform="translate(${MX} ${MY}) rotate(${hoek.toFixed(0)}) scale(${SCH})">${molSVG(S.mol,1,{trilling:tr,gloed:!!S.bezet,id:'m',vorm:S.vorm})}</g>`;
     }
     gMol.innerHTML=mol;
     gGolf.innerHTML=S.golven.map(g=>`<path d="${STRALING[g.soort].golf}" transform="translate(${g.x.toFixed(1)} ${g.y.toFixed(1)}) rotate(${(Math.atan2(g.vy,g.vx)*180/Math.PI).toFixed(0)}) scale(1.4)" fill="none" stroke="${STRALING[g.soort].kleur}" stroke-width="2.2" stroke-linecap="round"/>`).join('');
-    status.textContent=S.breuk?'Het ozonmolecuul valt uit elkaar: O₂ + O':S.bezet?(S.soortBezet==='trilt'?'Opgenomen: het molecuul trilt':'Opgenomen: het molecuul draait sneller'):'';
+    status.textContent=S.breuk?'Het ozonmolecuul valt uit elkaar: O₂ + O':S.bezet?(S.soortBezet==='trilt'?(S.vorm==='buig'?'Opgenomen: het molecuul trilt en buigt':'Opgenomen: het molecuul trilt en strekt'):'Opgenomen: het molecuul draait sneller'):'';
   }
   function tik(t){if(!S.draait)return;const dt=Math.min(.05,(t-S.laatst)/1000||0);S.laatst=t;stap(dt);teken();S.raf=requestAnimationFrame(tik);}
   const L={

@@ -47,6 +47,14 @@ De andere 97 informerende webteksten zijn ingeschaald op de gepubliceerde fragme
 
 `leerjaar-1/` bevat alleen herbruikbare oefendata, geen kopie van de informerende leesteksten. Bouw eerst `bronnen/tekstenbank/bouw.py` en vervolgens `bronnen/tekstenbank/leerjaar-1/bouw.py`. Met `--check` controleer je de reproduceerbaarheid van beide exports. Lezen en Taal herkennen kunnen `site/nederlands/tekstenbank/data/leerjaar-1.json` inlezen. `leestekst_ids` verwijst naar de canonieke teksten in `tekstenbank.json`. Toon antwoorden, aanwijzingen en uitleg pas nadat een leerling geantwoord heeft. Houd de vijf leerjaar-1-tekstdoelen aan: informeren, overtuigen, instrueren, amuseren en activeren. Geen beschouwing als antwoordoptie. De bestaande, bredere archiefbank verandert niet van reikwijdte. Er zijn geen recepten, toespraken of beschouwingen aan deze lesselectie toegevoegd.
 
+### Leesniveau in de algemene bank
+
+Leesniveau staat naast Tekstdoel en kan met `?niveau=1F` (of 2F, 3F, 4F) worden vooringesteld. De inschatting geldt voor precies de getoonde tekst of transcriptie, niet voor het volledige werk, een posterafbeelding, de leerling of de opdracht. Let bij de redactie vooral op woordenschat, zinsbouw, tekstopbouw, impliciete verbanden en vereiste voorkennis. Een korte tekst kan vaktaal of oude spelling bevatten; een lange tekst met korte zinnen en heldere stappen kan goed leesbaar zijn. Niveauaanduidingen blijven voorlopige, niet genormeerde selectietips; docentreview verandert niet. Gedichten zijn niet op deze schaal beoordeeld.
+
+`?niveau=op-weg-1f` verzamelt de twee routes met woordsteun (bronfragmenten en geschreven oefeningen). De bestaande afzonderlijke selecties en deeplinks blijven werken. Dit is bewust geen waarde in `referentieniveau_inschatting`.
+
+Voor het affiche *Nijmegen Vooruit* bevestigt de [cultuurhistorische verkenning Park Rusthoff, p. 36](https://parkrusthoff.nl/wp-content/uploads/2025/01/CHO-Rusthoff-Sassenheim-2024-11-05-def.pdf#page=36) de levensjaren 1869–1940. De objectpagina van het Rijksmuseum blijft het afzonderlijke hergebruikbewijs.
+
 ### Korte 1F-teksten en op weg naar 1F
 
 Gebruik `?selectie=korte-1f` voor twaalf korte, authentieke WikiKids-fragmenten op voorlopig 1F. Gebruik `?selectie=op-weg-1f` voor tien bronpassages met herkenbare onderwerpen en, waar nodig, uitklapbare woordsteun. Deze laatste selectie is een **leesroute, geen officieel referentieniveau**. Per passage horen bronlocatie, hergebruik, auteursvermelding en zo nodig de vaste WikiKids-revisie en bewerkersgeschiedenis erbij. WikiKids deelt tekst onder CC BY-SA **3.0**, apart van de 4.0-licentie die voor andere Wiki-bronnen kan gelden. Beelden zijn niet uit deze bronnen overgenomen. Deze 22 korte fragmenten staan naast, niet in de plaats van, de dertig langere informatieve 1F–2F-teksten.
@@ -79,7 +87,10 @@ Er is geen wijziging aan het lab of de Nederlandse leestekstencatalogus.
   De acht oude paren hebben ook `markeringen` (3 of 4 fragmenten; niet elke
   oude tekst heeft een aanspreekvorm of afsluiting, en een waarde mag een lijst
   zijn, zoals twee keer `woordkeuze`). De acht oude betogen hebben geen
-  `mening_geen_argument`; hun overige zinnen zijn toelichting.
+  `mening_geen_argument`. Elke zin van een betoog heeft een rol (#1523): een
+  conclusie na het feit staat bij `argumenten`; een zin die een argument verder
+  uitlegt staat in `toelichting` (lijst). In het lab telt een toelichting ook
+  goed als de leerling een argument zoekt.
 - Vaste formuleringen: `opdracht.modelantwoord` is de juiste betekenis;
   `afleiders` bevat drie foute betekenissen (`tekst`, `soort`), waaronder
   de letterlijke lezing. Hussel de vier opties in het lab, want de bron
@@ -182,3 +193,21 @@ vooraf rechtmatig openbaar gemaakt gedicht kan onder [artikel 15a Auteurswet](ht
 soms functioneel worden geciteerd: alleen zoveel als nodig voor een concrete
 bespreking, met maker en bron. Op zichzelf staande lesteksten of illustratieve
 citaten zijn niet op die grond vrij. Zie [uitleg over citeren](https://www.auteursrecht.nl/Ik-wil-jouw-werk-gebruiken/Citeren).
+
+### Oefenfragmenten sessie 21
+
+De 150 regels in `sessie-21/*.txt` zijn speciaal voor Oefenlab geschreven
+oefenteksten met AI-ondersteuning. Situaties, personen, brieven, metingen en
+berichten zijn fictief; er is geen externe tekst overgenomen. Oefenlab biedt
+de teksten en bijbehorende opdrachten aan onder
+[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). De bestaande
+authentieke bronnen, vertalingen en bewerkingen houden hun eigen herkomst en
+licentie. Het getoonde niveau is een didactische inschatting. Op weg naar 1F
+is een leesroute met optionele woordsteun.
+
+De teksten staan per leesroute in losse bronbestanden die de gewone
+`bouw.py` meeneemt. Verander bestaande titels in deze bron alleen als een
+nieuwe tekst-ID wenselijk is. Bij een inhoudelijke correctie zonder nieuwe
+titel blijft de deellink geldig. Leerlingen vergelijken zelf hun antwoord
+met een voorbeeldantwoord. De opdrachten zijn niet bedoeld voor automatische
+beoordeling van vrije tekst.

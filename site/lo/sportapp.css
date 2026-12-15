@@ -1,0 +1,52 @@
+/* Aanvullingen voor de sport-apps (lo/sportapp.js), bovenop lo/sportlab.css. */
+.sa-noot{margin:0 0 6px;text-align:left;font-size:.92rem}
+.sa-lijst{margin:4px 0 0;padding-left:1.2em;text-align:left;font-size:.92rem}
+.sa-lijst li{margin:2px 0}
+.sa-lijst .fout{color:var(--bad)}
+.sa-uitkomst{margin:0;font-weight:700}
+.wstep ul{margin:0;padding-left:1.2em}
+.wstep li{margin:3px 0}
+.sa-keuzes .btn{flex:1 1 auto}
+.sa-keuzes .btn[aria-pressed=true]{background:var(--wash);border-color:var(--vak);color:var(--ink);box-shadow:inset 0 0 0 1px var(--vak)}
+.sport-layout #oefen .step h2{font-size:clamp(1.15rem,1rem + 1vw,1.5rem);line-height:1.3}
+.sa-verder{border-left:5px solid var(--vak)}
+.sa-beeld{justify-content:flex-end;padding:6px 8px 0}
+.sa-beeld .btn{min-height:44px;padding-block:4px;font-size:.92rem}
+.sa-beeld .btn[aria-pressed=true]{background:var(--wash);border-color:var(--vak);color:var(--ink)}
+
+/* Telefoon rechtop: het bord gebruikt de hele schermbreedte (geen witrand en rand opzij), zodat het zo groot mogelijk is. */
+@media (max-width:560px){
+  body:not(.sa-groot) .sport-layout .viewer-card{margin-inline:-16px;border-inline:0;border-radius:0}
+}
+
+/* Groot beeld: het bord vult het scherm (ook als volledig scherm niet kan, zoals op een iPhone). */
+body.sa-groot{overflow:hidden}
+body.sa-groot .sport-layout .viewer-card,.sport-layout .viewer-card:fullscreen{position:fixed!important;inset:0;z-index:60;margin:0;border-radius:0;max-width:none;width:100%;height:100%;
+  display:flex;flex-direction:column;justify-content:center;background:#fff;overflow:auto;padding:4px}
+body.sa-groot .sport-layout .viewer-card .sport-stage{width:auto;max-width:100%;max-height:calc(100dvh - 120px);margin:0 auto}
+body.sa-groot #meetwaarden{max-width:900px;margin:0 auto;padding:0 8px}
+
+/* Groot beeld rechtop: het bord staat een kwartslag gedraaid, zodat het veld de hele schermhoogte gebruikt. */
+body.sa-gedraaid .sport-layout .viewer-card .sport-stage{position:absolute;left:50%;top:calc(50% + 28px);width:min(calc(100dvh - 90px),calc((100vw - 8px) * 800 / 475));
+  max-width:none;max-height:none;transform:translate(-50%,-50%) rotate(90deg)}
+body.sa-gedraaid #meetwaarden{display:none}
+body.sa-gedraaid .sa-beeld{position:absolute;top:4px;right:4px;z-index:2}
+
+/* Telefoon dwars: bord en vragen naast elkaar, het bord blijft in beeld. */
+@media (max-width:950px) and (orientation:landscape) and (max-height:560px){
+  .sport-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:12px;align-items:start}
+  .sport-layout .left{display:grid!important;gap:12px;grid-column:1}
+  .sport-layout .viewer-card{position:sticky!important;top:4px;order:0!important;grid-column:2;grid-row:1}
+  .sport-layout .viewer-card .sport-stage{max-height:calc(100dvh - 110px);width:auto;max-width:100%;margin:0 auto}
+  .sport-layout .sport-naar-beeld{display:none!important}
+}
+
+/* Telefoon rechtop, tijdens een vraag: het bord blijft bovenin in beeld (de vraag zegt vaak "hier").
+   Het onderschrift onder het bord herhaalt de vraag; dat valt weg. De legenda staat dan in de vraagkaart. */
+.sa-telefoon{display:none}
+@media (max-width:880px) and (orientation:portrait){
+  body.sa-vraag:not(.sa-groot) .sport-layout .viewer-card{position:sticky;top:0;z-index:6;box-shadow:0 4px 10px rgba(0,0,0,.08)}
+  body.sa-vraag .sport-layout #meetwaarden{display:none}
+  body.sa-vraag .sport-layout .sa-telefoon{display:block}
+  body.sa-vraag .sport-layout #oefen :is(input,select,button){scroll-margin-top:300px}
+}

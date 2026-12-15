@@ -114,6 +114,10 @@ function bord(spec, opt) {
     if (!EIND.has(k.t) && k.t !== 'sensor' && k.t !== 'teller') {
       g += `<circle class="lamp ${kl(wv)}" cx="${x + w - 12}" cy="${y0 + hh - 12}" r="5"/>` + tekst(x + w - 22, y0 + hh - 8, tw(wv), 't w ' + kl(wv), 'end');
     }
+    // Punt P: de uitgang van het eerste blok, waar vragen en hints naar verwijzen.
+    if (k.id === 'P' && !BRON.has(k.t) && !EIND.has(k.t)) {
+      g += `<circle cx="${x + w + 9}" cy="${y}" r="4.5" fill="#16233b"/>` + tekst(x + w + 9, y - 9, 'P', 't b');
+    }
     o += isKnop ? `<g class="kn" tabindex="0" role="button" aria-pressed="${(spec.inp || {})[k.id] ? 'true' : 'false'}" aria-label="${esc(kop)}" data-klik="${k.id}">${g}</g>` : g;
   }
   const uitL = net.filter(k => EIND.has(k.t)).map(k => `${k.label || 'led'} ${val(k.id) === undefined ? 'onbekend' : val(k.id) ? 'aan' : 'uit'}`).join(', ');

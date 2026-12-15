@@ -162,7 +162,7 @@ class Vindbaarheid(unittest.TestCase):
         class Nav(HTMLParser):
             def __init__(self):
                 super().__init__()
-                self.in_nav, self.links = False, []
+                self.in_nav, self.links, self.vakken = False, [], []
             def handle_starttag(self, tag, attrs):
                 attrs = dict(attrs)
                 # Vakken staan in de vaknavigatie; Toetslab en Presentaties staan sinds
@@ -174,6 +174,8 @@ class Vindbaarheid(unittest.TestCase):
                 # Ankers op dezelfde pagina (zoals de tegel Alle vakken, #1079) zijn geen bronlinks.
                 if self.in_nav and tag == 'a' and not (attrs.get('href') or '').startswith('#'):
                     self.links.append(attrs.get('href'))
+                    # Een vaktegel mag naar een lab in een andere map wijzen (LO → natuurkunde/bewegingsanalyselab, #1343).
+                    self.vakken.append(attrs.get('data-vak-tegel') or attrs.get('href').split('/')[0])
             def handle_endtag(self, tag):
                 if tag == self.in_nav:
                     self.in_nav = False
@@ -181,7 +183,7 @@ class Vindbaarheid(unittest.TestCase):
         nav.feed((ROOT / 'site/index.html').read_text())
         catalog = json.loads(subprocess.check_output(['node', '-e',
             "global.window={};require('./site/onderdelen.js');console.log(JSON.stringify(window.VAKKEN.filter(v=>window.ONDERDELEN.some(x=>x.vak===v.id)).map(v=>v.id)))"], cwd=ROOT, text=True))
-        self.assertEqual({p.split('/')[0] for p in nav.links}, set(catalog))
+        self.assertEqual(set(nav.vakken), set(catalog))
         self.assertEqual(len(nav.links), len(set(nav.links)))
         for link in nav.links:
             self.assertTrue((ROOT / 'site' / link).is_file(), link)

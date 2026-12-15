@@ -148,3 +148,13 @@
 .mol-open{margin-left:10px;min-height:44px;padding:6px 12px;border:2px solid var(--vak);border-radius:10px;background:#fff;color:var(--vak);font:inherit;font-weight:700;cursor:pointer}
 .mol-open:focus-visible{outline:3px solid var(--vak);outline-offset:3px}
 @media(max-width:540px){.mol-open{display:block;margin:6px 0 0}}
+
+.atlas-diagram { margin-block: 18px; }
+.atlas-diagram-keuzes, .atlas-diagram-beelden { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 12px; }
+.atlas-diagram select { display: block; min-height: 44px; width: 100%; }
+.atlas-diagram figure { margin: 0; min-width: 0; background: white; border-radius: 8px; padding: 8px; }
+.atlas-diagram canvas { display: block; width: 100%; height: auto; }
+.atlas-diagram table { font-size: .9rem; width: 100%; border-collapse: collapse; }
+.atlas-diagram th, .atlas-diagram td { padding: .25rem .4rem; border-bottom: 1px solid var(--ol-line); overflow-wrap: anywhere; }
+.atlas-diagram summary { min-height: 44px; padding-block: 8px; cursor: pointer; }
+.atlas-diagram input[type=range] { width: 100%; min-height: 44px; accent-color: var(--vak); }

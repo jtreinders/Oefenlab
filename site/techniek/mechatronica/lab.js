@@ -1,3 +1,5 @@
+import {maakOefenen} from '../oefenen/oefenen.js';
+import {sjablonen, STAPPEN} from '../oefenen/motor.js';
 export const levels = ['Basis', 'Gevorderd', 'Verdieping'];
 export function fmt(n, digits = 2) {
   const value = Math.abs(n) < .5 * 10 ** -digits ? 0 : n;
@@ -56,6 +58,31 @@ export function readings(parent, entries) {
     return cell;
   }));
 }
+// Voorbeeldzinnen in het leerpad passend bij dit lab. Alleen de teksten op deze pagina veranderen;
+// de motor zelf blijft gelijk. teksten: {kijk: [zin, voorbeeld], voorspel: [...], ...}
+export function stapTeksten(teksten) {
+  for (const [id, [zin, voorbeeld, titel]] of Object.entries(teksten)) {
+    const stap = STAPPEN.find(s => s.id === id);
+    if (stap) Object.assign(stap, {zin, voorbeeld}, titel ? {titel} : {});
+  }
+}
+// Meetwaarden in Oefenen: afgedekte waarden tonen een vraagteken, de getoetste waarde licht na het antwoord op.
+export function oefenReadings(parent, entries, dek = new Set(), markeer = null) {
+  parent.replaceChildren(...entries.map(([key, value]) => {
+    const cell = node('div');
+    const verborgen = dek.has(key);
+    if (verborgen) cell.className = 'oef-dek';
+    if (markeer === key) cell.className = 'oef-markeer';
+    cell.append(node('dt', key), node('dd', verborgen ? '? afgedekt' : value));
+    return cell;
+  }));
+}
+// Meetwaarden van een oefenmodel als tekst, zoals in de machines-labs.
+export function metricEntries(module, params, t) {
+  const result = module.model(params, t);
+  return module.metrics(result, params).map(m => [m.name,
+    typeof m.value === 'number' ? fmt(m.value, m.digits ?? 1) + (m.unit ? ' ' + m.unit : '') : String(m.value)]);
+}
 function safeStorage(key, value) {
   try {
     if (value) localStorage.setItem(key, JSON.stringify(value));
@@ -66,6 +93,8 @@ function safeStorage(key, value) {
 const tabs = {oefen: 'Oefenen', vrij: 'Vrij proberen', uitleg: 'Uitleg'};
 
 export function start(modules) {
+  // Begripvragen in Oefenen: de eerste drie op Basis, de volgende drie vanaf Gevorderd, de rest bij Verdieping.
+  for (const m of modules) (m.questions ?? []).forEach((q, i) => { q.level ??= i < 3 ? 0 : i < 6 ? 1 : 2; });
   const key = document.body.dataset.lab + '_2c';
   const saved = safeStorage(key);
   const get = id => document.getElementById(id);
@@ -98,6 +127,16 @@ export function start(modules) {
       nav[index].click();
     };
   }
+  // Oefenen op het model (gedeelde techniekmotor, zie ../oefenen/LEESMIJ.md).
+  let oefen = null;
+  const oefenPanel = node('div', undefined, {className: 'mc-oefen'});
+  const oefenMotor = () => oefen ??= maakOefenen({panel: oefenPanel, lab: document.body.dataset.lab,
+    niveau: () => levels.indexOf(levelSelect.value), vernieuw: () => {
+      if (tab !== 'oefen' || !active) return;
+      const view = oefen.view();
+      active.figure.classList.toggle('mc-oefenbeeld', Boolean(view));
+      active.controller.oefenBeeld?.(view);
+    }});
   function context(m) {
     if (!cache.has(m.id)) {
       const controls = node('div', undefined, {className:'mc-controls'});
@@ -138,8 +177,9 @@ export function start(modules) {
     get('module-summary').textContent = module.summary;
     work.replaceChildren();
     if (visual.firstChild !== active.figure) visual.replaceChildren(active.figure);
+    if (tab !== 'oefen') { active.figure.classList.remove('mc-oefenbeeld'); active.controller.oefenBeeld?.(null); }
     const card = node('section', undefined, {className:'card'});
-    work.append(card);
+    if (!(tab === 'oefen' && module.oefenen)) work.append(card);
     active.controller.mode?.(tab, level);
     if (tab === 'vrij') {
       const help = node('details', undefined, {className:'mc-help'});
@@ -164,6 +204,15 @@ export function start(modules) {
         (buttons.find(b => b.textContent === label && !b.disabled) ?? buttons.find(b => !b.disabled))?.focus();
       };
       draw();
+    } else if (module.oefenen) {
+      work.append(oefenPanel);
+      oefenMotor().toon(module);
+      if (active.controller.practice) {
+        const extra = node('details', undefined, {className:'card mc-extra'});
+        extra.append(node('summary', module.practiceTitle ?? 'Open opdracht'), active.controls);
+        work.append(extra);
+      }
+      return;
     } else if (active.controller.practice) {
       card.append(node('h2', 'Onderzoeksopdracht'), active.controls);
     } else {
@@ -174,6 +223,8 @@ export function start(modules) {
       work.append(details);
     }
     active.controller.redraw?.();
+    // Bereid de oefenvragen alvast voor; zo opent Oefenen zonder wachttijd.
+    if (module.oefenen) setTimeout(() => { try { sjablonen(module); } catch {} }, 900);
   }
   window.addEventListener('hashchange', render);
   render();
@@ -232,9 +283,13 @@ function exercises(card, module, active, level, saved, save) {
         state.index++; draw(true);
       });
       next.hidden = !answer.correct;
+      // Eerste fout: alleen een aanwijzing. Vanaf de tweede fout: het goede antwoord met uitleg.
+      const response = () => answer.correct ? 'Goed. ' + q.feedback
+        : answer.tries < 2 ? 'Nog niet goed. Lees de vraag en de keuzes nog eens. Kies Hint als je vastloopt, en probeer opnieuw.'
+        : 'Nog niet goed. Het goede antwoord is: ' + q.correct + '. ' + q.feedback;
       if (answer.tries) {
         feedback.classList.add(answer.correct?'good':'bad');
-        feedback.textContent = answer.correct ? 'Goed. ' + q.feedback : 'Probeer opnieuw. ' + q.feedback;
+        feedback.textContent = response();
       }
       form.onsubmit = event => {
         event.preventDefault();
@@ -242,7 +297,7 @@ function exercises(card, module, active, level, saved, save) {
         answer.tries++;
         answer.correct = answer.selected === q.correct;
         feedback.className = 'fb ' + (answer.correct ? 'good' : 'bad');
-        feedback.textContent = (answer.correct ? 'Goed. ' : 'Probeer opnieuw. ') + q.feedback;
+        feedback.textContent = response();
         if (answer.correct) {
           field.disabled = true;
           check.disabled = true;

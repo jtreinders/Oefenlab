@@ -26,7 +26,7 @@ const SOORTHINT = {
   zinsbouw: 'Kijk hoe de zin in elkaar zit: lang en volledig of kort en los.',
   leesteken: 'Een uitroepteken of veel uitroeptekens past bij informeel schrijven.'
 };
-const ROLNAAM = { standpunt: 'standpunt', argument: 'argument', feit: 'feit', mening: 'losse mening' };
+const ROLNAAM = { standpunt: 'standpunt', argument: 'argument', toelichting: 'toelichting', feit: 'feit', mening: 'losse mening' };
 const ROLVRAAG = {
   standpunt: 'Klik het <b>standpunt</b> aan: de zin die zegt wat de schrijver vindt of wil.',
   argument: 'Klik een <b>argument</b> aan: een zin die uitlegt <i>waarom</i> de schrijver dat vindt.',
@@ -35,8 +35,8 @@ const ROLVRAAG = {
 };
 const ROLHINT = {
   standpunt: 'Het standpunt staat vaak aan het begin of aan het eind. Er staan vaak woorden in als <i>moet</i>, <i>moeten</i> of <i>daarom vind ik</i>.',
-  argument: 'Een argument geeft een reden. Je kunt er vaak <i>want</i> of <i>omdat</i> voor zetten. Woorden als <i>ten eerste</i> en <i>bovendien</i> helpen ook.',
-  feit: 'Een feit kun je nagaan: een tijd, een getal, een plaats of een regel. Er staat geen mening in.',
+  argument: 'Een argument geeft een reden. Je kunt er vaak <i>want</i> of <i>omdat</i> voor zetten. Woorden als <i>ten eerste</i> en <i>bovendien</i> helpen ook. Een zin met <i>dus</i> na een feit kan ook een argument zijn: uit het feit volgt een reden voor het standpunt.',
+  feit: 'Een feit kun je nagaan: een tijd, een getal, een plaats of een regel. Er staat geen mening in. Ook een zin die niet klopt, is een feit als je hem kunt controleren.',
   mening: 'Zoek een zin waarin de schrijver iets vindt (mooi, lelijk, ouderwets), maar die niets met het standpunt te maken heeft.'
 };
 
@@ -71,6 +71,7 @@ async function laad() {
     const rol = {};
     rol[r.standpunt] = 'standpunt'; r.argumenten.forEach(a => { rol[a] = 'argument'; }); rol[r.feit] = 'feit';
     lijst(r.mening_geen_argument).forEach(m => { rol[m] = 'mening'; });
+    lijst(r.toelichting).forEach(z => { rol[z] = 'toelichting'; });   // legt een argument verder uit (#1523)
     const plat = zinnen.flat();
     if (Object.keys(rol).some(z => plat.filter(y => y === z).length !== 1)) continue;   // tekst en markering passen niet
     BETOGEN.push({ ...r, zinnen, rol });
@@ -175,15 +176,16 @@ function vragenRegister(p) {
 function vraagZin(r) {
   const onwaar = r.antwoord === 'feit' && r.waar === false;
   return { ask: 'Feit of mening', vraag: 'Is dit een <b>feit</b> of een <b>mening</b>?', opties: ['feit', 'mening'], goed: r.antwoord,
-    hint: 'Een feit kun je controleren: meten, tellen, opzoeken. Een mening is wat iemand ergens van vindt. Daar kun je het mee oneens zijn.',
+    hint: 'Een feit kun je controleren: meten, tellen, opzoeken. Ook als de zin niet klopt, is het een feit. Een mening is wat iemand ergens van vindt. Daar kun je het mee oneens zijn.',
     uitleg: `${r.antwoord === 'feit' ? 'Een feit.' : `Een mening. Let op het woord <b>${esc(r.signaalwoord)}</b>.`} ${esc(r.uitleg)}${onwaar ? ' Deze bewering klopt niet, maar je kunt hem wel controleren. Daarom is het toch een feit.' : ''}`,
     beeld: klaar => tekenZin(r, { toon: klaar, caption: ['Feit of mening', 'Kun je het controleren, of vindt iemand iets?'] }) };
 }
 function vraagBetoog(r, rol) {
-  const goed = Object.keys(r.rol).filter(z => r.rol[z] === rol);
-  const toonAlles = { standpunt: true, argument: true, feit: true, mening: true };
+  // Een toelichting legt een argument verder uit; bij 'klik een argument' telt die ook goed (#1523).
+  const goed = Object.keys(r.rol).filter(z => r.rol[z] === rol || (rol === 'argument' && r.rol[z] === 'toelichting'));
+  const toonAlles = { standpunt: true, argument: true, toelichting: true, feit: true, mening: true };
   return { ask: 'Betoog', vraag: ROLVRAAG[rol], klik: 'zin', check: z => goed.includes(z), hint: ROLHINT[rol],
-    uitleg: `${ROLNAAM[rol][0].toUpperCase() + ROLNAAM[rol].slice(1)}: <i>${esc(goed[0])}</i>${goed.length > 1 ? ` Ook goed: ${goed.slice(1).map(z => `<i>${esc(z)}</i>`).join(' ')}` : ''}`,
+    uitleg: `${ROLNAAM[rol][0].toUpperCase() + ROLNAAM[rol].slice(1)}: <i>${esc(goed[0])}</i>${goed.length > 1 ? ` Ook goed: ${goed.slice(1).map(z => `<i>${esc(z)}</i>${r.rol[z] === 'toelichting' ? ' (toelichting bij een argument)' : ''}`).join(' ')}` : ''}`,
     beeld: (klaar, q) => tekenBetoog(r, { klik: !klaar, gekozen: q?.gekozen, fout: q?.fout_keuzes, toon: klaar ? toonAlles : null, caption: ['Feit, mening en argument', klaar ? 'Alle rollen in deze tekst.' : 'Klik een zin aan in de tekst.'] }) };
 }
 
@@ -298,9 +300,9 @@ function renderVrij() {
     <div class="pick kiezer"><div class="picklabel"><label for="vitem">Kies</label> <span>(${L.length})</span></div><div class="pickrow"><select id="vitem">${L.map((y, j) => `<option value="${j}" ${j === i ? 'selected' : ''}>${esc(sd.label(y))}</option>`).join('')}</select></div></div>`;
   let knoppen = '', uitleg = '';
   if (S.vrij.soort === 'betoog') {
-    const rollen = ['standpunt', 'argument', 'feit', 'mening'].filter(rl => Object.values(x.rol).includes(rl));
+    const rollen = ['standpunt', 'argument', 'toelichting', 'feit', 'mening'].filter(rl => Object.values(x.rol).includes(rl));
     knoppen = rollen.map(rl => `<button type="button" class="btn sec" data-toon="${rl}" aria-pressed="${!!VT.toon[rl]}">${rl === 'mening' ? 'Losse mening' : ROLNAAM[rl][0].toUpperCase() + ROLNAAM[rl].slice(1) + (rl === 'argument' ? 'en' : '')}</button>`).join('');
-    uitleg = '<p class="small">Zinnen zonder markering geven extra uitleg of een voorbeeld bij een argument.</p>';
+    uitleg = '<p class="small">Een toelichting geeft extra uitleg of een voorbeeld bij een argument.</p>';
     tekenBetoog(x, { toon: VT.toon, caption: ['Betoog', 'Zet een rol aan om de zinnen te zien.'] });
   } else if (S.vrij.soort === 'register') {
     knoppen = `<button type="button" class="btn sec" data-toon="kenmerken" aria-pressed="${!!VT.toon.kenmerken}">Kenmerken</button>`;

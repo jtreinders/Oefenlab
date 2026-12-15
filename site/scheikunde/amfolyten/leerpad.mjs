@@ -26,7 +26,8 @@ export function komma(x,d=2){return x.toFixed(d).replace('.',',').replace('-','�
 export function wet(x,sig=3){if(x===0)return '0';const e=Math.floor(Math.log10(Math.abs(x))),m=x/10**e;if(e>=-2&&e<=3)return komma(x,Math.max(0,sig-1-e));return komma(m,sig-1)+' × 10'+String(e).split('').map(c=>SUP[c]).join('')}
 
 const NIET=['CO₃²⁻','PO₄³⁻','SO₄²⁻','H₃PO₄','H₂CO₃','Na⁺','Cl⁻','NH₄⁺'];
-const WEL=['HCO₃⁻','H₂PO₄⁻','HPO₄²⁻','HSO₄⁻','H₂O','HS⁻'];
+// HSO₄⁻ staat bewust in geen van beide lijsten: formeel een amfolyt, maar in water praktisch alleen zuur (zie Uitleg).
+const WEL=['HCO₃⁻','H₂PO₄⁻','HPO₄²⁻','H₂O','HS⁻'];
 
 const GEN={
  herken(r){

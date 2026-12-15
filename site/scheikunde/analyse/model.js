@@ -141,3 +141,59 @@ export function maakTerug() {
   const nRest = cOH * Vb, nCa2 = (nH - nRest) / 2, massa = nCa2 * t.Mstof / 1000;
   return {m, cH, VH, nH, cOH, Vb, nRest, nCa: nCa2, massa, pct: massa / m * 100};
 }
+
+/* ---------------------------------------------------------------------
+   Chromatografie (havo en vwo: R&A, scheiden en herkennen).
+   Papier- of dunnelaagchromatografie: Rf = afstand vlek / afstand loopmiddelfront,
+   gemeten vanaf de startlijn tot het midden van de vlek.
+   De Rf-waarden en retentietijden zijn voorbeeldwaarden voor één loopmiddel
+   en één kolom; ze hangen af van loopmiddel, kolom en temperatuur.
+   --------------------------------------------------------------------- */
+export const KLEURSTOFFEN = [
+  {id: 'E129', naam: 'allurarood', kleur: '#dc2626', rf: 0.30},
+  {id: 'E104', naam: 'chinolinegeel', kleur: '#eab308', rf: 0.38},
+  {id: 'E131', naam: 'patentblauw', kleur: '#2563eb', rf: 0.47},
+  {id: 'E110', naam: 'zonnegeel', kleur: '#f97316', rf: 0.55},
+  {id: 'E124', naam: 'ponceau 4R', kleur: '#e11d48', rf: 0.62},
+  {id: 'E102', naam: 'tartrazine', kleur: '#facc15', rf: 0.72},
+  {id: 'E133', naam: 'briljantblauw', kleur: '#1d4ed8', rf: 0.85},
+];
+export const kleurstof = id => KLEURSTOFFEN.find(k => k.id === id);
+export const PC_MENGSELS = [
+  {id: 'groen', naam: 'groen snoepje', stoffen: ['E102', 'E133']},
+  {id: 'oranje', naam: 'oranje limonade', stoffen: ['E110', 'E124']},
+  {id: 'paars', naam: 'paarse stift', stoffen: ['E129', 'E131']},
+  {id: 'bruin', naam: 'bruin snoepje', stoffen: ['E104', 'E129', 'E133']},
+];
+export const pcMengsel = id => PC_MENGSELS.find(m => m.id === id);
+/* Rf uit twee gemeten afstanden, afgerond op twee decimalen */
+export const rf = (a, b) => rond(a / b, 2);
+
+/* Gaschromatografie: retentietijd (min) op één kolom bij vaste omstandigheden. */
+export const GC_STOFFEN = [
+  {id: 'propanon', naam: 'propanon', tr: 1.6},
+  {id: 'methanol', naam: 'methanol', tr: 2.1},
+  {id: 'ethanol', naam: 'ethanol', tr: 2.7},
+  {id: 'ethylethanoaat', naam: 'ethylethanoaat', tr: 3.4},
+  {id: 'propaan-2-ol', naam: 'propaan-2-ol', tr: 4.0},
+  {id: 'propaan-1-ol', naam: 'propaan-1-ol', tr: 4.9},
+  {id: 'butaan-1-ol', naam: 'butaan-1-ol', tr: 6.3},
+];
+export const gcStof = id => GC_STOFFEN.find(s => s.id === id);
+/* oppervlak in willekeurige eenheden; aangenomen: elke stof geeft per gram even veel oppervlak */
+export const GC_MENGSELS = [
+  {id: 'nagellak', naam: 'nagellakremover', pieken: [['propanon', 620], ['ethanol', 80], ['ethylethanoaat', 300]]},
+  {id: 'alcoholen', naam: 'mengsel van alcoholen', pieken: [['methanol', 150], ['ethanol', 400], ['propaan-1-ol', 300], ['butaan-1-ol', 150]]},
+  {id: 'ontsmetting', naam: 'ontsmettingsalcohol', pieken: [['ethanol', 700], ['propaan-2-ol', 260], ['propanon', 40]]},
+];
+export const gcMengsel = id => GC_MENGSELS.find(m => m.id === id);
+/* piekbreedte (σ, min) groeit met de retentietijd */
+export const gcSigma = tr => 0.05 + 0.015 * tr;
+/* detectorsignaal op tijd t voor pieken [[stof-id, oppervlak]] */
+export function gcSignaal(pieken, t) {
+  let y = 0;
+  for (const [id, A] of pieken) { const s = gcSigma(gcStof(id).tr); y += A / (s * Math.sqrt(2 * Math.PI)) * Math.exp(-((t - gcStof(id).tr) ** 2) / (2 * s * s)); }
+  return y;
+}
+/* massapercentage uit piekoppervlakken */
+export const gcProcent = (pieken, id) => { const tot = pieken.reduce((a, p) => a + p[1], 0); return pieken.find(p => p[0] === id)[1] / tot * 100; };

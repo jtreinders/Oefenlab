@@ -78,7 +78,7 @@ function tekenTekst(r, v = {}) {
 function vraagVerband(r) {
   const opties = schud([r.verband, PAAR[r.verband], ...schud(NAMEN.filter(n => n !== r.verband && n !== PAAR[r.verband])).slice(0, 2)]);
   return { ask: 'Verband', vraag: 'Welk <b>tekstverband</b> laat het gemarkeerde signaalwoord zien?', opties, goed: r.verband,
-    hint: r.verband === 'oorzakelijk' || r.verband === 'redengevend' ? 'Gebeurt iets vanzelf (oorzakelijk), of kiest iemand iets en geeft hij een reden (redengevend)?' : 'Lees beide zinnen. Wat doet het tweede deel: een volgorde, een tegenstelling, een voorbeeld, een gevolg, een reden, een conclusie, een samenvatting?',
+    hint: r.verband === 'oorzakelijk' || r.verband === 'redengevend' ? 'Gebeurt iets vanzelf (oorzakelijk), of kiest iemand iets en geeft hij een reden (redengevend)?' : 'Lees het deel vóór en na het signaalwoord. Wat doet het deel na het signaalwoord: een volgorde, een tegenstelling, een voorbeeld, een gevolg, een reden, een conclusie, een samenvatting?',
     uitleg: `<b>${esc(r.verband)}</b>: ${esc(VERBAND[r.verband].wat)}. ${esc(r.feedback || '')}`,
     beeld: klaar => tekenFrag(r, { toon: klaar, caption: ['Verband herkennen', 'Het signaalwoord is gemarkeerd.'] }) };
 }
@@ -92,8 +92,12 @@ function vraagTekst(r, rol) {
   const goed = Object.keys(r.rol).filter(z => r.rol[z] === rol);
   return { ask: 'Hoofd- en bijzaken', vraag: rol === 'hoofd' ? 'Klik de zin aan met de <b>hoofdzaak</b>: de belangrijkste informatie van de tekst.' : 'Klik een <b>bijzaak</b> aan: een detail dat je kunt weglaten zonder dat de boodschap verandert.', klik: true, check: z => goed.includes(z),
     hint: rol === 'hoofd' ? 'Vraag je af: wat moet de lezer na het lezen weten of doen?' : 'Laat de zin in gedachten weg. Verandert de boodschap van de tekst? Nee? Dan is het een bijzaak.',
-    uitleg: `${rol === 'hoofd' ? 'Hoofdzaak' : 'Bijzaak'}: <i>${esc(goed[0])}</i>${goed.length > 1 ? ` Ook een bijzaak: <i>${esc(goed[1])}</i>` : ''}`,
-    beeld: (klaar, q) => tekenTekst(r, { klik: !klaar, gekozen: q?.gekozen, fout: q?.fout_keuzes, toon: klaar ? { hoofd: true, bij: true } : null, feedback: klaar, caption: ['Hoofd- en bijzaken', klaar ? 'Hoofdzaak en bijzaken gemarkeerd.' : 'Klik een zin aan in de tekst.'] }) };
+    uitleg: goed.map((zin, i) => `${rol === 'hoofd' ? 'Hoofdzaak' : i === 0 ? 'Bijzaak' : 'Ook een bijzaak'}: <i>${esc(zin)}</i>`).join(' '),
+    beeld: (klaar, q) => tekenTekst(r, {
+      klik: !klaar, gekozen: q?.gekozen, fout: q?.fout_keuzes,
+      toon: klaar ? { hoofd: true, bij: rol === 'bij' } : null,
+      caption: ['Hoofd- en bijzaken', !klaar ? 'Klik een zin aan in de tekst.' : rol === 'hoofd' ? 'Hoofdzaak gemarkeerd.' : 'Hoofdzaak en bijzaken gemarkeerd.']
+    }) };
 }
 
 // ---------- Oefenen ----------
@@ -180,9 +184,10 @@ let VT = { toon: {} };
 function renderVrij() {
   const soorten = { verband: 'Tekstverbanden', tekst: 'Hoofd- en bijzaken' };
   if (!soorten[S.vrij.soort]) S.vrij.soort = 'verband';
-  const L = S.vrij.soort === 'verband' ? [...FRAG].sort((a, b) => NAMEN.indexOf(a.verband) - NAMEN.indexOf(b.verband)) : TEKST;
+  // Op alfabet van de zin, niet per verband: de volgorde mag het antwoord niet verklappen.
+  const L = S.vrij.soort === 'verband' ? [...FRAG].sort((a, b) => a.tekst.localeCompare(b.tekst, 'nl')) : TEKST;
   const i = Math.min(S.vrij.i || 0, L.length - 1), x = L[i];
-  const label = y => S.vrij.soort === 'verband' ? `${y.verband}: ${y.tekst.slice(0, 48)}…` : y.titel;
+  const label = y => S.vrij.soort === 'verband' ? `${y.tekst.slice(0, 56)}…` : y.titel;
   let knoppen;
   if (S.vrij.soort === 'verband') { knoppen = `<button type="button" class="btn sec" data-toon="verband" aria-pressed="${!!VT.toon.verband}">Toon het verband</button>`; tekenFrag(x, { toon: !!VT.toon.verband, caption: ['Tekstverband', 'Welk verband laat het signaalwoord zien?'] }); }
   else { knoppen = `<button type="button" class="btn sec" data-toon="hoofd" aria-pressed="${!!VT.toon.hoofd}">Hoofdzaak</button><button type="button" class="btn sec" data-toon="bij" aria-pressed="${!!VT.toon.bij}">Bijzaken</button>`; tekenTekst(x, { toon: VT.toon, feedback: VT.toon.hoofd && VT.toon.bij, caption: ['Hoofd- en bijzaken', 'Zet de markeringen aan en uit.'] }); }

@@ -17,4 +17,4 @@ export function parse(raw){
   m=/^([+-]?)(\d{1,15})(?:\.(\d{1,12}))?$/.exec(s);if(!m)return null;
   return rational((m[1]==='-'?-1n:1n)*BigInt(m[2]+(m[3]||'')),10n**BigInt((m[3]||'').length));
 }
-export function reducedNotation(raw){const m=/^([+-]?\d+)\s*\/\s*(\d+)$/.exec(String(raw).trim());return !!m&&BigInt(m[2])>0n&&gcd(BigInt(m[1]),BigInt(m[2]))===1n;}
+export function reducedNotation(raw){const m=/^([+−-]?\d+)\s*\/\s*(\d+)$/.exec(String(raw).trim());return !!m&&BigInt(m[2])>0n&&gcd(BigInt(m[1].replace('−','-')),BigInt(m[2]))===1n;}

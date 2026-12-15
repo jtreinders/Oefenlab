@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Temperatuurregeling | Oefenlab</title>
+<link rel="canonical" href="https://jtreinders.nl/biologie/ademhaling/temperatuurregeling.html">
+<meta name="description" content="Onderzoek hoe je lichaamstemperatuur verandert bij inspanning, kou en warmte.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="stylesheet" href="../biologie-proeven/proef.css">
+<link rel="icon" href="data:,">
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+<style>
+.temperatuur-foto{margin:.75rem 0;border:1px solid #c7d7d1;border-radius:.5rem;padding:.45rem .65rem;background:#fff}
+.temperatuur-foto summary{cursor:pointer;font-weight:650}
+.temperatuur-foto figure{margin:.55rem 0 .25rem}
+.temperatuur-foto img{display:block;width:100%;height:auto;max-height:13rem;object-fit:contain;object-position:left;border-radius:.35rem}
+.temperatuur-foto figcaption{font-size:.92em;line-height:1.42;margin-top:.4rem}
+.temperatuur-foto small{display:block;margin-top:.25rem}
+</style>
+</head>
+<body data-vak="biologie">
+<div class="wrap">
+  <header class="top">
+    <div><h1 class="logo">Temperatuurregeling <small>Warmte maken en kwijtraken</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" id="tab-oefenen" aria-controls="werkblad" data-tab="oefenen" tabindex="-1" aria-selected="false">Oefenen</button>
+      <button type="button" role="tab" id="tab-vrij" aria-controls="werkblad" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" id="tab-uitleg" aria-controls="werkblad" data-tab="uitleg" tabindex="-1" aria-selected="false">Uitleg</button>
+    </nav>
+  </header>
+  <p id="simulatie-startmelding" role="status">De simulatie wordt geladen. Laad de pagina opnieuw als dit bericht blijft staan.</p>
+  <nav class="proef-links" aria-label="Verwante labs"><a class="leren-link" href="ademhalingslab.html">← Ademhaling</a><a class="leren-link" href="ademhaling-vwo.html">Gaswisseling en hemoglobine (vwo)</a></nav>
+  <div class="layout">
+    <main>
+      <section id="werkblad" class="left proef-paneel" role="tabpanel" aria-labelledby="tab-vrij">
+        <noscript>Schakel JavaScript in om de proef te gebruiken.</noscript>
+      </section>
+    </main>
+    <aside class="viewer-card" aria-label="Beeld en metingen">
+      <div id="proef-stadium" class="proef-stadium"></div>
+      <div class="proef-aflezing">
+        <div id="proef-caption" class="caption proef-caption" aria-live="polite"></div>
+        <details class="proef-data" id="proef-data" hidden>
+          <summary>Meetwaarden van de grafiek</summary>
+          <div id="proef-tabel"></div>
+        </details>
+      </div>
+    </aside>
+  </div>
+  <details class="card docent uitklap" id="docent"><summary>Voor de docent</summary><div id="docent-inhoud"></div></details>
+</div>
+
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>Volg de regelkring van de hypothalamus. Onderzoek rillen, zweten, doorbloeding van de huid, vet en kleding, de warmtebalans en negatieve terugkoppeling.</p>
+<p>Biologie · Ademhaling en verbranding · beide</p>
+<p>Verwante onderdelen:</p>
+<ul><li><a href="../../biologie/ademhaling/ademhalingslab.html">Ademhaling</a></li><li><a href="../../biologie/ademhaling/ademhaling-vwo.html">Gaswisseling en hemoglobine (vwo)</a></li></ul>
+</details>
+<!-- /over-dit-onderdeel -->
+<script src="../../simulatie-start.js" data-module="temperatuur.js" defer></script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>

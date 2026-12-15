@@ -5,6 +5,10 @@
   zin-voor-zin-controle door Claude (`../bouw/review/oordeel.txt`). Zie `../README.md`.
 - Alleen zinnen die door die controle komen, gaan naar de website. Zinnen uit `1-zinnen-uit-bron.csv`
   (lesmethode) gaan nooit mee; de test controleert dat.
+- **Aanpassing 14-12-2026 (audit, besluit JT):** acht Tatoeba-zinnen met *klaarkomen* in seksuele betekenis zijn uit het
+  corpus gehaald (ook uit `data/`); `../bouw/kandidaten.py` filtert zulke zinnen voortaan (`KLAARKOMEN`). In treebankzinnen
+  zijn weggevallen trema's hersteld (*presidentiële, financiële, Israëlische, Italië, drieën*). De aantallen hieronder zijn
+  van vóór deze aanpassing.
 - De e-ANS-voorbeeldzinnen worden niet gebruikt: ze zijn vaak bedoeld als grammaticavoorbeeld en klinken onnatuurlijk.
 
 ---

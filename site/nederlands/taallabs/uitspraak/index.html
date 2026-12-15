@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uitspraak – klanken en mondstand | Oefenlab</title>
+<link rel="canonical" href="https://jtreinders.nl/nederlands/taallabs/uitspraak/index.html">
+<meta name="description" content="Vergelijk klanken, bekijk de mondstand en oefen je uitspraak.">
+<link rel="stylesheet" href="../../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../../gedeeld/lab.css">
+<link rel="stylesheet" href="../taal.css">
+<link rel="icon" href="../../../favicon.ico">
+<script src="../../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="nederlands">
+<div class="wrap">
+  <header class="top">
+    <div><h1 class="logo">Uitspraak <small>Klank en ritme</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button id="tab-oefen" type="button" role="tab" data-tab="oefen" aria-controls="werkblad">Oefenen</button>
+      <button id="tab-vrij" type="button" role="tab" data-tab="vrij" aria-controls="werkblad" aria-selected="true">Vrij proberen</button>
+      <button id="tab-uitleg" type="button" role="tab" data-tab="uitleg" aria-controls="werkblad">Uitleg</button>
+    </nav>
+  </header>
+  <div id="instellingen" class="pick taal-instellingen"></div>
+  <div class="layout">
+    <main class="left"><div id="werkblad" class="left" role="tabpanel" aria-labelledby="tab-vrij"></div></main>
+    <aside id="beeld" class="viewer-card taal-beeld" aria-label="Oefenbeeld"></aside>
+  </div>
+  <p id="melding" class="ol-sr" role="status"></p>
+  <details class="card docent uitklap"><summary>Voor de docent</summary><div id="docent"></div></details>
+</div>
+
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>Oefen uitspraak met minimale paren, klemtoon, intonatie en zinsritme in het Nederlands, Engels, Duits en Frans. Een doorsnede van de mond laat zien hoe je een klank maakt. Neem jezelf op; de opname blijft op je eigen apparaat.</p>
+<p>Nederlands · Spreken en luisteren · beide</p>
+<p>Verwante onderdelen:</p>
+<ul><li><a href="../../../nederlands/taallabs/gesprek/index.html">Gesprekken voeren</a></li><li><a href="../../../nederlands/taallabs/klankmaker/index.html">Klankmaker</a></li></ul>
+</details>
+<!-- /over-dit-onderdeel -->
+<script src="../../../terug.js" defer></script>
+<script src="../../../gedeeld/animatie-bediening.js" data-animatie-anchor="#beeld" defer></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

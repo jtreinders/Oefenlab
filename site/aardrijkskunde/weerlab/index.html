@@ -3,29 +3,43 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Weer en klimaat</title>
+<title>Weer en klimaat | Oefenlab</title>
 <link rel="canonical" href="https://jtreinders.nl/aardrijkskunde/weerlab/index.html">
 <meta name="description" content="Volg de lucht van zee over een berg. Ontdek waar regen valt en waarom het achter de berg droog is.">
 <link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="stylesheet" href="wereld.css">
 <link rel="stylesheet" href="style.css">
 <script src="../../gedeeld/onderwijsvisie.js" defer></script>
 </head>
-<body data-vak="aardrijkskunde">
-<main class="ol-wrap wrap">
-  <header class="wl-kop">
-    <div>
-      <p class="wl-eyebrow">Aardrijkskunde · Weer en klimaat</p>
-      <h1 class="ol-title">Weer en klimaat</h1><oefenlab-visie></oefenlab-visie>
-      <p class="ol-lead">Waar valt de regen? Volg de lucht van zee over de berg.</p>
-    </div>
-    <a href="wereld.html">Wereldkaart · vijf klimaten →</a>
+<body data-vak="aardrijkskunde" data-werkvorm="vrij" data-deel="berg">
+<main class="ol-wrap wrap wl-lab">
+  <header class="top wl-kop">
+    <div><h1 class="logo">Weer en klimaat <small>regen, wind en klimaten</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" class="ol-tab" role="tab" id="tab-oefenen" data-tab="oefenen" aria-selected="false" aria-controls="werkvlak" tabindex="-1">Oefenen</button>
+      <button type="button" class="ol-tab" role="tab" id="tab-vrij" data-tab="vrij" aria-selected="true" aria-controls="werkvlak">Vrij proberen</button>
+      <button type="button" class="ol-tab" role="tab" id="tab-uitleg" data-tab="uitleg" aria-selected="false" aria-controls="werkvlak" tabindex="-1">Uitleg</button>
+    </nav>
     <a class="leren-link" href="../../leren/index.html?lab=weerlab">Zo leer je dit</a>
-    <details class="wl-hulp">
-      <summary>Hulp</summary>
-      <p>Begin bij Uitleg. Klik op Volgende stap. Klik op een onderdeel van het landschap voor meer uitleg. Bij Vrij proberen verander je zelf de berg en de wind. Alles werkt ook met Tab, Enter en de pijltjestoetsen.</p>
-    </details>
   </header>
 
+  <nav class="wl-delen" aria-labelledby="delen-label">
+    <span class="wl-delen-kop" id="delen-label">Kies een onderzoek</span>
+    <div class="wl-delenrij">
+      <a data-deel="berg" href="index.html">Berg en regen</a>
+      <a data-deel="kringloop" href="index.html?proef=landschap">Waterkringloop</a>
+      <a data-deel="wereld" href="index.html?deel=wereld">Klimaten van de wereld</a>
+      <a data-deel="regio" href="index.html?onderzoek=regio#regio=amazone">Een regio onderzoeken</a>
+    </div>
+    <p class="wl-verder">Nog meer onderzoeken: <a href="../verdieping/?proef=weer">weersystemen</a> · <a href="../verdieping/?proef=klimaat">klimaatverandering</a></p>
+  </nav>
+
+  <div id="werkvlak" role="tabpanel" aria-labelledby="tab-vrij">
+  <section id="oefenen" class="wl-oefenen" aria-label="Leerpad Weer en klimaat"></section>
+  <h2 id="deel-oefenkop" class="wl-deeloefenkop">Oefenen bij dit onderzoek</h2>
+
+  <div id="deel-berg">
   <section id="proef" class="ol-card" hidden aria-label="Landschapsproef">
     <h2>Landschapsproef</h2>
     <p>Kies een berg en vochtigheid.</p>
@@ -33,13 +47,8 @@
     <label for="focus">Beeld op telefoon</label>
     <select id="focus"><option value="overzicht">Hele landschap</option><option value="kust">Zee en kust</option><option value="dal">Rivierdal</option><option value="berg">Berg en weer</option><option value="bodem">Bodem</option></select>
     <details id="laagkeuzes"><summary>Losse illustratielagen</summary><div id="illustratielagen" class="ol-row" role="group" aria-label="Illustratielagen"></div></details>
-    <p><a href="index.html">Terug naar de gewone versie</a></p>
+    <p hidden><a href="index.html">Terug naar de gewone versie</a></p>
   </section>
-
-  <div class="ol-tabs" role="tablist" aria-label="Werkvorm">
-    <button type="button" class="ol-tab" role="tab" id="tab-uitleg" data-tab="uitleg" aria-selected="true" aria-controls="paneel">Uitleg</button>
-    <button type="button" class="ol-tab" role="tab" id="tab-vrij" data-tab="vrij" aria-selected="false" aria-controls="paneel" tabindex="-1">Vrij proberen</button>
-  </div>
 
   <div class="wl-werkplek">
     <section class="ol-card wl-beeld" aria-label="Landschap in doorsnede">
@@ -51,9 +60,10 @@
       </div>
       <svg id="landschap" viewBox="0 0 1000 440" aria-labelledby="landschap-titel landschap-uitleg"><title id="landschap-titel">Doorsnede van zee, berg en binnenland</title><desc id="landschap-uitleg">Klik op een onderdeel voor uitleg.</desc></svg>
       <p class="wl-status" role="status" id="status"></p>
+      <details class="wl-ruimtelijk"><summary>Bekijk een ruimtelijk voorbeeld van stuwingsregen</summary><div class="wl-impressies"><figure><img src="beeld/assets/impressie-stuwingsregen.webp" alt="Windzijde met regenwolken en groen bos, droge zonnige lijzijde achter een berg; zee, rivieren en bodemdoorsnede." loading="lazy" decoding="async"><figcaption>Voorbeeld van regen aan de windzijde en een relatief droge lijzijde.</figcaption></figure></div><p class="ol-muted">AI-illustratie van een mogelijk landschap, geen resultaat van de schuiven. Het interactieve model toont wat verandert met de wind, hoogte en vochtigheid.</p></details>
     </section>
 
-    <aside class="ol-card wl-paneel" id="paneel" role="tabpanel" aria-labelledby="tab-uitleg" tabindex="-1"></aside>
+    <aside class="ol-card wl-paneel" id="paneel" aria-labelledby="tab-vrij" tabindex="-1"></aside>
 
     <section class="ol-card wl-bediening" aria-label="Bediening">
       <div class="wl-groep">
@@ -88,12 +98,46 @@
   <footer class="wl-voet">
     <p class="ol-muted">Dit is een model. Lucht gaat hier óver de berg, niet eromheen. Je keuzes blijven alleen in deze browser.</p>
   </footer>
+  </div>
+
+  <div id="deel-wereld" class="atlas" hidden>
+<p id="opslag-status" class="atlas-feedback" role="status" hidden></p>
+<section id="wereld-route">
+<div class="atlas-intro" id="leerinhoud"></div>
+<div class="atlas-werkplek">
+<section class="atlas-kaart ol-card" aria-labelledby="kaart-titel">
+<div class="atlas-kaartkop"><div><p class="atlas-boven">01 / De klimaatatlas</p><h2 id="kaart-titel">Waar wil je op onderzoek?</h2></div><div class="atlas-beeldkeuze"><div class="ol-seg" role="group" aria-label="Kaartbeeld"><button type="button" data-beeld="2d" aria-pressed="true">Plat (2D)</button><button type="button" data-beeld="3d" aria-pressed="false">Bol (3D)</button></div><span id="zoom-status" role="status">Wereldbeeld</span></div></div>
+<fieldset class="atlas-lagen"><legend>Kaartlagen · onafhankelijk te combineren</legend><label><input type="checkbox" data-layer="klimaat" checked> Köppen-klimaten</label><label><input type="checkbox" data-layer="wind"> Mondiale winden</label><label><input type="checkbox" data-layer="regen"> Gemiddelde neerslag</label></fieldset>
+<div id="wereldkaart" class="atlas-viewport"></div>
+<div id="wereldbol" class="atlas-viewport atlas-bol" hidden></div>
+<p id="beeld-status" class="atlas-bron" role="status"></p>
+<div class="atlas-bediening" role="group" aria-label="Kaartnavigatie"><button data-map="in" aria-label="Inzoomen">+</button><button data-map="uit" aria-label="Uitzoomen">−</button><button data-map="links" aria-label="Kaart naar het westen">←</button><button data-map="rechts" aria-label="Kaart naar het oosten">→</button><button data-map="boven" aria-label="Kaart naar het noorden">↑</button><button data-map="onder" aria-label="Kaart naar het zuiden">↓</button><button data-map="reset">Hele wereld</button></div>
+<p class="atlas-tip" id="kaart-tip">Sleep om te verplaatsen. Zoom met + en − of met twee vingers. Toetsenbord: focus op de kaart, dan pijltjes, +, − of Home. Kies een letter op de kaart of een locatie hieronder. Een verbindingslijntje wijst naar de exacte plek.</p>
+<div id="legenda" class="atlas-legenda"></div>
+<p id="laag-info" class="atlas-bron" aria-live="polite"></p>
+<div id="locatiekeuzes" class="atlas-locaties" role="group" aria-label="Vijf onderzoekslocaties"></div>
+<p class="atlas-nuance">Elke locatie is één voorbeeld. Binnen elke hoofdgroep bestaan meer klimaattypen. Grenzen zijn geleidelijk en hangen ook af van hoogte en lokale omstandigheden.</p>
+</section>
+<aside id="locatie-info" class="ol-card atlas-profiel" aria-live="polite"></aside>
+</div>
+</section>
+<section id="regio-route" class="ol-card atlas-regio" hidden tabindex="-1"></section>
+  </div>
+  </div>
+
+  <details class="card docent uitklap wl-docent">
+    <summary>Voor de docent · modelgrenzen en bronnen</summary>
+    <p><strong>Status: Berekend onderwijsmodel.</strong> Berg en regen, de waterkringloop en het regionale onderzoek rekenen met een vereenvoudigd model. Het is geen weersverwachting en geen lokale klimaatvoorspelling. De grenzen staan ook bij elk onderzoek in beeld.</p>
+    <p>Berg en regen: één luchtpakketje stroomt over een doorsnede van 50 km met een berg van 0–3000 m, zonder menging en zonder ijsfase. Verzadigingsdampdruk volgens Bolton (1980). Droog- en natadiabatische temperatuurgradiënt volgens Wallace &amp; Hobbs (2006). In teksten en in Oefenen gelden de schoolvuistregels uit <code>kern/eenheden.js</code>: 1,0 °C per 100 m zonder wolk, 0,5 °C per 100 m in een wolk en een wolkenbasis van 125 m per °C verschil tussen temperatuur en dauwpunt. Neerslag staat in g per kg lucht, niet in mm per uur. Sneeuw is een indicatie bij een pakkettemperatuur van 0 °C of lager.</p>
+    <p>Oefenen heeft vijf niveaus (stijgende lucht, loef en lij met föhn, waterkringloop, klimaten, alles door elkaar). Een ronde telt zes vragen; vijf in één keer goed is beheerst. De hulp wordt minder als het goed gaat en meer na een fout. Elk fout antwoord krijgt eigen feedback. Rekenvragen gebruiken de vuistregels; vergelijkvragen lezen de uitkomst van het model. De leerdoelen komen uit de Toetslab-bank <em>weer-en-klimaat</em>.</p>
+    <p>De kustlijnen komen uit Natural Earth, schaal 1:110 miljoen (publiek domein). De kaart gebruikt een afstandsgetrouwe cilindrische projectie langs de evenaar; oppervlakken nabij de polen lijken groter.</p><p>Köppen: Beck et al. (2018), huidige klimaatkaart 1980–2016, 0,5°-product afgeleid van het 1 km-bronraster (CC BY 4.0), gegroepeerd naar A–E. De volledige broncodes blijven in de gegevens beschikbaar. Dit zijn classificaties van klimaatgemiddelden, geen weerberekeningen.</p><p>Neerslag: GPCP v2.3, satellieten en regenmeters, geleverd door NOAA PSL. Klimaatgemiddelde 1991–2020 in mm/jaar, oorspronkelijke resolutie 2,5°. De brede cellen zeggen niets over lokale buien of kleine eilanden. Data vrij bruikbaar volgens NOAA's gebruiksbeleid; geen garantie van nauwkeurigheid.</p><p>Wind: zelfgetekend onderwijsdiagram van de gemiddelde circulatie. ITCZ = zone waar passaten samenkomen. Getoonde band rond de evenaar is een referentie, geen vaste of actuele ligging. Wind- en drukgordels schuiven door het jaar en verschillen boven land en zee. Lokale wind kan afwijken.</p><p id="data-status">Kaartgegevens worden geladen.</p><p>De afzonderlijke regionale proef rekent met expliciete onderwijskeuzes aan water- en sneeuwvoorraden. Dit is geen lokale klimaatvoorspelling. De bestaande gematigde scène rekent aan opstijgende lucht boven een berg, zonder regionale waterbalans of smeltenergie.</p>
+  </details>
 </main>
 
 <!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
 <details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
 <summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
-<p>Volg de lucht van zee over een berg. Ontdek waar de regen valt en waarom het achter de berg droog is.</p>
+<p>Volg de lucht van zee over een berg. Ontdek waar de regen valt, wat loef en lij zijn en hoe föhn ontstaat. Onderzoek de waterkringloop, vergelijk vijf regio’s op een platte kaart of een bol, met klimaatdiagrammen en Köppen-klimaten, en zoom in op watermoleculen. Oefen in een leerpad.</p>
 <p>Aardrijkskunde · Weer en klimaat · beide</p>
 <p>Wat je hier leert:</p>
 <ul><li>Je kunt uitleggen dat lucht afkoelt als ze stijgt, en dat de waterdamp dan condenseert tot wolken.</li><li>Je kunt uitleggen waarom het aan de windkant van een berg veel regent en waarom het achter de berg droog is.</li><li>Je kunt de processen van de waterkringloop noemen: verdamping, transpiratie, condensatie, neerslag, infiltratie, afstroming en grondwaterstroming.</li><li>Je kunt uitleggen hoe zee, reliëf, begroeiing en bodem de waterkringloop in een gebied beïnvloeden.</li><li>Je kunt klimaten op de wereldkaart koppelen aan temperatuur en neerslag, met voorbeelden zoals de Amazone, de Sahara en Groenland.</li></ul>

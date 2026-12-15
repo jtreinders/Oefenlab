@@ -6,9 +6,12 @@ from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
 import unittest
+from email.message import Message
+from urllib.error import HTTPError
+from unittest.mock import MagicMock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'tools'))
-from logboek import PUBLIEK, bevestig, digest, projecteer
+from logboek import HOSTS, PUBLIEK, bevestig, digest, haal_op, projecteer
 
 
 class LogboekTest(unittest.TestCase):
@@ -35,9 +38,9 @@ class LogboekTest(unittest.TestCase):
             'sha256': {pad: digest(inhoud) for pad, inhoud in self.live.items()},
         }
 
-    def publiceer(self, berichten, uitgeleverd):
+    def publiceer(self, berichten, uitgeleverd, ids=("eerste",)):
         return bevestig(berichten, uitgeleverd, self.commit, date(2026, 11, 20),
-                        self.lees_live, self.bestanden.__getitem__)
+                        ids, self.lees_live, self.bestanden.__getitem__)
 
     def lees_live(self, host, pad):
         return json.dumps(self.manifest).encode() if pad == 'versie.json' else self.live[pad]
@@ -58,19 +61,101 @@ class LogboekTest(unittest.TestCase):
     def test_concept_of_niet_uitgeleverd(self):
         self.assertEqual(self.projecteer(self.concept), [])
         nieuw = self.concept | {'titel': 'Andere tekst'}
-        self.assertEqual(self.publiceer([nieuw], [self.concept]), [nieuw])
-        self.assertEqual(self.publiceer([self.concept], []), [self.concept])
+        for bron, pakket in [([nieuw], [self.concept]), ([self.concept], [])]:
+            with self.assertRaisesRegex(ValueError, 'geen identiek'):
+                self.publiceer(bron, pakket)
 
     def test_mislukte_publicatie(self):
         self.live['lab.html'] = b'Oud bestand'
-        with self.assertRaisesRegex(ValueError, 'lab.html komt niet overeen'):
+        with self.assertRaisesRegex(ValueError, 'lab.html komt niet overeen met Git'):
             self.publiceer([self.concept], [self.concept])
         self.assertEqual(self.projecteer(self.concept), [])
 
     def test_verkeerde_live_versie(self):
         self.manifest['commit'] = 'b' * 40
-        with self.assertRaisesRegex(ValueError, 'schone pakket'):
+        with self.assertRaisesRegex(ValueError, 'schone Git-versie'):
             self.publiceer([self.concept], [self.concept])
+
+    def test_sftp_en_alleen_gekozen_bericht(self):
+        self.manifest.pop('werkmap_gewijzigd')
+        tweede = self.concept | {'id': 'tweede'}
+        bevestigd, overgeslagen = self.publiceer([self.concept, tweede], [self.concept, tweede])
+        self.assertEqual(bevestigd['status'], 'gepubliceerd')
+        self.assertEqual(overgeslagen, tweede)
+
+    def test_vuile_of_onduidelijke_zip_wordt_geweigerd(self):
+        for manifest in [
+            self.manifest | {'werkmap_gewijzigd': True},
+            self.manifest | {'werkmap_gewijzigd': None},
+            {k: v for k, v in self.manifest.items() if k != 'werkmap_gewijzigd'} | {'instructie': 'ZIP'},
+        ]:
+            with self.subTest(manifest=manifest), self.assertRaisesRegex(ValueError, 'schone Git-versie'):
+                self.manifest = manifest
+                self.publiceer([self.concept], [self.concept])
+
+    def test_onbekende_lege_of_dubbele_selectie_stopt(self):
+        for selectie in [(), ('eerste', 'eerste'), ('eerste', 'onbekend')]:
+            with self.subTest(selectie=selectie), self.assertRaises(ValueError):
+                self.publiceer([self.concept], [self.concept], selectie)
+
+    def test_ook_verschillende_manifests_op_beide_hosts_stoppen(self):
+        normaal = self.lees_live
+        def lees(host, pad):
+            if host == HOSTS[1] and pad == 'versie.json':
+                return json.dumps(self.manifest | {'instructie': 'anders'}).encode()
+            return normaal(host, pad)
+        self.lees_live = lees
+        with self.assertRaisesRegex(ValueError, 'verschillende manifesten'):
+            self.publiceer([self.concept], [self.concept])
+
+    def test_apex_wisselt_tijdens_het_lezen_van_www(self):
+        normaal = self.lees_live
+        gewisseld = False
+        def lees(host, pad):
+            nonlocal gewisseld
+            if host == HOSTS[1] and pad == 'lab.html':
+                gewisseld = True
+            if host == HOSTS[0] and pad == 'versie.json' and gewisseld:
+                return json.dumps(self.manifest | {'commit': 'b' * 40}).encode()
+            return normaal(host, pad)
+        self.lees_live = lees
+        with self.assertRaisesRegex(ValueError, 'van versie gewisseld'):
+            self.publiceer([self.concept], [self.concept])
+
+    def test_www_met_doorgestuurde_oude_bytes_wordt_geweigerd(self):
+        normaal = self.lees_live
+        self.lees_live = lambda host, pad: (b'oude bytes' if (host, pad) ==
+                                           (HOSTS[1], 'lab.html') else normaal(host, pad))
+        with self.assertRaisesRegex(ValueError, 'www.*lab.html'):
+            self.publiceer([self.concept], [self.concept])
+
+    def test_canonieke_redirect(self):
+        start, doel = f'{HOSTS[1]}/lab.html', f'{HOSTS[0]}/lab.html'
+        headers = Message()
+        headers['Location'] = doel
+        antwoord = MagicMock(url=doel, status=200)
+        antwoord.read.return_value = b'lab'
+        opener = MagicMock()
+        opener.open.side_effect = [HTTPError(start, 301, 'redirect', headers, None), antwoord]
+        self.assertEqual(haal_op(HOSTS[1], 'lab.html', opener), b'lab')
+        self.assertEqual([call.args[0].full_url for call in opener.open.call_args_list], [start, doel])
+
+    def test_web_redirect_stopt_bij_ander_pad_host_of_status(self):
+        doel = f'{HOSTS[0]}/lab.html'
+        gevallen = [(HOSTS[0], 301, doel), (HOSTS[1], 302, doel),
+                    (HOSTS[1], 301, f'{HOSTS[0]}/anders.html'),
+                    (HOSTS[1], 301, 'http://jtreinders.nl/lab.html'),
+                    (HOSTS[1], 301, 'https://voorbeeld.nl/lab.html'),
+                    (HOSTS[1], 301, doel + '?anders')]
+        for host, status, target in gevallen:
+            with self.subTest(host=host, status=status, target=target):
+                headers = Message()
+                headers['Location'] = target
+                opener = MagicMock()
+                opener.open.side_effect = HTTPError(f'{host}/lab.html', status, 'redirect', headers, None)
+                with self.assertRaises(HTTPError):
+                    haal_op(host, 'lab.html', opener)
+                opener.open.assert_called_once()
 
     def test_gepubliceerde_datum_moet_bestaan(self):
         bevestigd, = self.publiceer([self.concept], [self.concept])

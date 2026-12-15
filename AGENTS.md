@@ -122,11 +122,14 @@ Begin van elk html-bestand (één map diep; in een submap wordt `../` → `../..
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Naam van de app</title>
+<title>Naam van de app – wat je oefent | Oefenlab</title>
 <meta name="description" content="Eén zin over wat de leerling hier oefent.">
 <link rel="stylesheet" href="../gedeeld/oefenlab.css">
 ```
 
+- **Titel en description** (vindbaarheid, besluit JT 14-12-2026): de titel eindigt op ` | Oefenlab` en is uniek, bijvoorbeeld
+  `Druk – rekenen met p = F / A | Oefenlab`. De description is één of twee zinnen van hoogstens 160 tekens.
+  `tools/vindbaarheid_site.py --check` (via `controleer.py`) controleert dit. Wordt de pagina gebouwd uit `bronnen/`, pas dan de bron aan.
 - `<body data-vak="scheikunde">` met één van: `wiskunde`, `natuurkunde`, `scheikunde`, `biologie`, `aardrijkskunde`, `engels`, `nederlands`, `frans`, `duits`, `maatschappijleer`.
 - Vlak boven `</body>`: `<script src="../terug.js" defer></script>`.
   Bij een schermvullende app mag `data-plek="linksboven|rechtsboven|linksonder|rechtsonder"` erbij.
@@ -219,3 +222,12 @@ Voor Codex, Claude en ChatGPT: stap 2 t/m 7 vragen een browser. Voer die lokaal 
   scrollen op een telefoon horizontaal; dat is bekend (bouwen gaat op een groot scherm).
 - `natuurkunde/straling/index.html` (de vraagpagina) heeft een eigen terug-link in plaats van `terug.js`.
 - Het onderdeel Engels staat er tijdelijk.
+- **Speelhal (besluit JT 12-12-2026):** `site/speelhal/` en `site/deeltjesstorm/` (en alles eronder) zijn verborgen spellen (paaseitjes).
+  Daar mag bewust worden afgeweken van §5 en §6: een eigen arcadestijl, donker, een eigen lettertype (lokaal in de map of in
+  `gedeeld/lettertypen/`), geen `oefenlab.css`, geen `terug.js` (wel een eigen link terug naar de startpagina), geen `data-vak`,
+  geen tegel of kaartplaatje in `onderdelen.js`, niet in de sitemap en geen bericht in het openbaar logboek (reden in de PR:
+  "paaseitje"). Het spel zelf (canvas) hoeft niet volledig met een schermlezer speelbaar te zijn; menu's en knoppen wel.
+  **Blijft wel gelden:** `<meta name="robots" content="noindex, nofollow">` (controleer.py eist dat), niets van buiten laden,
+  relatieve paden, geen accounts of analytics (alleen localStorage), alles met het toetsenbord, zichtbare focus,
+  tekstcontrast ≥ 4,5:1, niets dat vaker dan 3 keer per seconde flitst en `prefers-reduced-motion` respecteren.
+  Deeltjesstorm blijft in `site/deeltjesstorm/` (niet verplaatsen); de Speelhal linkt ernaar. Zie het Speelhal-voorstel.
