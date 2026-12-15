@@ -1,144 +1,382 @@
-import { beginVolume, osmoseStap, osmoseToestand, toniciteit, zwelgrens } from './model.js';
-import { getal, svg } from '../biologie-proeven/beeld.js';
-import { keuze, knop, schuif, startProef } from '../biologie-proeven/proef.js';
+// Lab Osmose: Vrij proberen (drie baden), Uitleg (stap voor stap) en Oefenen (leerpad op het model).
+import { baden as BADEN, badKort, beginVolume, celToestand, eindVolume, osmoseStap, osmoseToestand, richting, waterpotentiaal } from './model.js';
+import { baden as tekenBaden, beschrijf, dichtbij, membraan } from './beeld.js';
+import { niveaus } from './vragen.js';
+import { lessen } from './inhoud.js';
+import { maakOefenen } from '../../aardrijkskunde/oefenmotor.js';
 
-const begin = () => ({ cel: 'plant', bad: 300, volume: beginVolume, stap: 0, zicht: 'cel' });
-const reset = s => Object.assign(s, { volume: beginVolume, stap: 0 });
-const punt = (x,y) => `<rect x="${x-4}" y="${y-4}" width="8" height="8" rx="1" fill="#803e8a" stroke="#382449"/>`;
-const water = (x,y) => `<g transform="translate(${x} ${y})" stroke="#382449" stroke-width=".8">
-  <circle cx="-3.2" cy="-2.7" r="2.4" fill="white"/><circle cx="3.2" cy="-2.7" r="2.4" fill="white"/><circle r="3.3" fill="#dd474f"/></g>`;
-// Een vaste verdeling over een denkbeeldig meetvak. Meer deeltjes betekent grotere dichtheid.
-function meetvak(aantal, x, y, breedte, hoogte) {
-  return Array.from({ length:aantal }, (_,i) =>
-    punt(x + breedte*((11 + 43*i)%101)/100, y + hoogte*((29 + 61*i)%103)/102)).join('');
-}
+const $ = s => document.querySelector(s);
+const werkblad = $('#werkblad');
+const tabs = [...document.querySelectorAll('[data-tab]')];
+const tabNamen = tabs.map(t => t.dataset.tab);
+const minderBeweging = matchMedia('(prefers-reduced-motion: reduce)');
+const SLEUTEL = 'osmoselab-staat-v2';
+const KEUS = ['zoet', 'gelijk', 'zout'];
+const nl = (n, d = 0) => n.toLocaleString('nl-NL', { maximumFractionDigits: d, minimumFractionDigits: d }).replace('-', '−');
 
-const membraan = '<linearGradient id="celkleur" x2="0.8" y2="1"><stop stop-color="#f0fcf8"/><stop offset="1" stop-color="#88c6ae"/></linearGradient>';
-
-function stroom(potentiaal, hoogte) {
-  const sterkte = Math.min(7, Math.abs(potentiaal) / 58);
-  return `<g font-size="16"><defs><marker id="stroom" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L7 3.5L0 7Z" fill="#1e526e"/></marker></defs>
-    <path d="M66 ${hoogte}h112" stroke="#1e526e" stroke-width="${2 + (potentiaal > 0 ? sterkte : 0)}" marker-end="url(#stroom)"/>
-    <path d="M178 ${hoogte + 24}H66" stroke="#1e526e" stroke-width="${2 + (potentiaal < 0 ? sterkte : 0)}" marker-end="url(#stroom)"/>
-    <text x="114" y="${hoogte-12}" text-anchor="middle">Water</text></g>`;
-}
-
-function celBeeld(s, plant, flux, kapot) {
-  const schaal = Math.cbrt(s.volume);
-  const binnen = Array.from({ length: 20 }, (_, i) =>
-    punt(178 + 48 * (i % 5) + 6 * (i % 2), 104 + 30 * Math.floor(i / 5))).join('');
-  const aantalBuiten = Math.round(s.bad / 15);
-  const buiten = meetvak(Math.ceil(aantalBuiten / 2), 20,42,88,225) +
-    meetvak(Math.floor(aantalBuiten / 2), 456,42,83,225);
-  const vorm = plant ? `<rect x="132" y="52" width="296" height="220" rx="40" fill="url(#celkleur)" stroke="#276953" stroke-width="4"/>
-    <rect x="147" y="67" width="266" height="190" rx="30" fill="#c6e8ed" stroke="#6b9f9e" stroke-width="2"/>
-    <ellipse cx="149" cy="148" rx="12" ry="17" fill="#9465a2" stroke="#623a77"/>
-    ${[157,204,256,309,362,402].map(x => `<ellipse cx="${x}" cy="68" rx="9" ry="5" fill="#448d43" stroke="#265a34"/><ellipse cx="${x}" cy="256" rx="9" ry="5" fill="#448d43" stroke="#265a34"/>`).join('')}`
-    : `<path d="M132 167C128 101 204 58 280 60C359 58 432 103 428 167C430 235 354 262 280 262C207 266 130 238 132 167Z"
-       fill="url(#celkleur)" stroke="#276953" stroke-width="4"/><ellipse cx="280" cy="165" rx="43" ry="32" fill="#ae8ac1" stroke="#744888" stroke-width="2"/>
-       <ellipse cx="286" cy="169" rx="9" ry="7" fill="#79528e"/>`;
-  const scheur = `<path d="M411 130C369 61 242 45 169 89C95 132 120 237 211 261C296 281 380 265 411 205"
-      fill="#d2e8de" fill-opacity=".7" stroke="#276953" stroke-width="4" stroke-dasharray="17 5"/><text x="282" y="165" text-anchor="middle" font-size="23">Membraan gescheurd</text>
-      ${[250,303,397,444].map((x,i) => punt(x,192 + i * 7)).join('')}`;
-  return svg(plant ? 'Doorsnede van een plantencel met celwand, membraan, vacuole en opgeloste deeltjes.' :
-    'Doorsnede van een dierlijke cel met membraan en opgeloste deeltjes.', `
-    <defs>${membraan}<radialGradient id="badkleur"><stop stop-color="#fcfefe"/><stop offset="1" stop-color="#dcecf2"/></radialGradient></defs>
-    <rect width="560" height="325" rx="12" fill="url(#badkleur)"/>
-    <text x="23" y="28" font-size="17" font-weight="700">Bad</text>
-    ${buiten}${[20,55,78,98,465,482,518,545].map((x,i) => water(x, 266 - (i%3)*16)).join('')}
-    ${plant ? '<rect x="127" y="48" width="306" height="227" rx="47" fill="#d8eed7" fill-opacity=".65" stroke="#618753" stroke-width="8"/><path d="M462 306l-37-23" stroke="#31594a"/><text x="465" y="312" font-size="17">Celwand</text>' : ''}
-    ${kapot ? scheur : `<g transform="translate(280 162) scale(${schaal}) translate(-280 -162)">
-      ${vorm}${binnen}${water(255,230)}${water(301,224)}${water(280,102)}</g>
-      ${stroom(flux,153)}<text x="280" y="305" text-anchor="middle" font-size="17">${plant ? 'Vacuole en celmembraan' : 'Celkern en celmembraan'}</text>`}
-  `, 560, 325);
-}
-
-function zoomBeeld(flux, binnen, buiten) {
-  const koppen = Array.from({ length: 10 }, (_,i) => 57 + 24*i).filter(x => x < 128 || x > 191)
-    .map(y => `<g stroke="#34575c" fill="#86c8bc"><path d="M259 ${y}h19m4 0h19" stroke-width="3"/><circle cx="255" cy="${y}" r="6"/><circle cx="305" cy="${y}" r="6"/></g>`).join('');
-  return svg('Sterk uitvergroot celmembraan met waterkanaal. Water beweegt in beide richtingen. Opgeloste voorbeelddeeltjes blijven aan hun eigen kant.', `
-    <rect width="560" height="325" rx="12" fill="#eaf4f8"/>
-    <rect x="280" width="280" height="325" rx="12" fill="#e2f5ee"/>
-    <g font-size="18" font-weight="700"><text x="32" y="32">Buiten de cel</text><text x="525" y="32" text-anchor="end">Binnen de cel</text></g>
-    <path d="M258 125Q281 139 302 125V143Q280 153 258 143ZM258 176Q281 165 302 176V194Q280 181 258 194Z" fill="#3c8586" stroke="#264953" stroke-width="2"/>
-    ${koppen}${[225,265,299,336].map(x => water(x,160)).join('')}
-    ${meetvak(Math.round(buiten/45),30,72,170,135)}${meetvak(Math.round(binnen/45),355,72,170,135)}
-    <text x="280" y="304" font-size="18" text-anchor="middle">Fosfolipiden en een waterkanaal</text>
-    <g transform="translate(167 43)">${stroom(flux, 190)}</g>
-  `, 560, 325);
-}
-
-function beeld(s) {
-  const plant = s.cel === 'plant';
-  const balans = osmoseToestand(plant, s.volume, s.bad);
-  const flux = Math.abs(balans.verschil) < 0.1 ? 0 : balans.verschil;
-  const kapot = !plant && s.volume >= zwelgrens;
-  if (s.zicht === 'plasmolyse') return {
-    beeld: '<img src="plasmolyse.webp" alt="Microscoopfoto van opperhuidcellen van Tradescantia. De roze celinhoud is gekrompen en is op meerdere plekken losgekomen van de celwand.">',
-    tekst: 'Echte Tradescantia-cellen na plasmolyse. Je ziet ruimte tussen de roze celinhoud en de wand. Mnolf, CC BY-SA 3.0.'
-  };
-  if (s.zicht === 'foto') return {
-    beeld: '<img src="../cellen/beelden/veld-waterpest.webp" alt="Microscoopfoto van waterpest met aaneengesloten cellen, duidelijke celwanden en veel groene chloroplasten langs de celrand.">',
-    tekst: 'Echte waterpestcellen met turgor, 400× vergroot. M. Aderholt, CC BY 4.0.'
-  };
-  const richting = flux > 0 ? 'Netto water de cel in.' : flux < 0 ? 'Netto water de cel uit.' : 'Evenveel water in als uit.';
-  let vorm = 'normale vorm';
-  if (plant) vorm = balans.druk > 0.1 ? 'turgor' : s.volume < 0.99 ? 'plasmolyse' : 'slap';
-  else if (s.volume < 0.99) vorm = 'gekrompen';
-  else if (s.volume > 1.01) vorm = 'gezwollen';
-  return {
-    beeld: s.zicht === 'membraan' && !kapot ? zoomBeeld(flux, balans.binnen, s.bad) : celBeeld(s, plant, flux, kapot),
-    tekst: kapot ? 'De dierlijke cel barst. Begin opnieuw voor een intact membraan.' :
-      `<strong>${toniciteit(s.bad)} bij de start.</strong> ${richting} Rode moleculen zijn water. Paarse vierkantjes zijn opgeloste stof. Elk paars vierkant stelt een groep opgeloste deeltjes voor. Vergelijk ook de gemeten concentraties.`,
-    waarden: [['Celvolume', `${getal(s.volume * 100)}%`], ['Opgelost binnen', kapot ? '—' : `${getal(balans.binnen)} mOsm/L`],
-      ['Celtoestand', kapot ? 'gebarsten' : vorm], ['Tijds­stappen', s.stap]]
-  };
-}
-
-startProef({
-  id:'osmoselab', begin, beeld, proef:'Watertransport onderzoeken',
-  doel:'Voorspel de richting van osmose en verklaar turgor en plasmolyse.',
-  instructie:'Kies een cel en verander de concentratie buiten de cel. Bekijk daarna het watertransport per stap.',
-  tip:'Vergelijk telkens dezelfde cel. Kies Opnieuw vóór een nieuwe proef met hetzelfde bad. De microscoopfoto’s tonen echte plantencellen met turgor en na plasmolyse.',
-  onderzoek:'<p>Voorspel wat een plantencel in een sterk geconcentreerd bad doet. Laat de proef lopen. Zet de concentratie daarna op 100 mOsm/L en kijk of de cel zich herstelt. Vergelijk met een dierlijke cel.</p>',
-  bediening:s => `<div class="pick">${keuze('Kies een cel','cel',{plant:'Plantencel',dier:'Dierlijke cel'},s.cel)}</div>
-    <div class="proef-instellingen">${schuif(s,'bad','Concentratie buiten de cel','mOsm/L',0,600,10)}
-      ${keuze('Bekijk','zicht',{cel:'Hele cel',membraan:'Membraan van dichtbij',foto:'Microscoopfoto · turgor',plasmolyse:'Microscoopfoto · plasmolyse'},s.zicht)}</div>
-    <div class="actions">${knop('stap','Eén stap',true)} ${knop('afspelen','Speel af')} ${knop('reset','Opnieuw')}</div>`,
-  instelling(s, veld) { if (veld === 'cel') reset(s); },
-  klaar:s => s.cel === 'dier' && s.volume >= zwelgrens,
-  actie(s, actie) {
-    if (actie === 'reset') reset(s);
-    else {
-      s.volume = osmoseStap(s.cel === 'plant', s.volume, s.bad);
-      s.stap++;
-    }
-  },
-  lessen:[
-    {naam:'Een dierlijke cel vergelijken',stappen:[
-      ['Een selectief membraan','<p>Het membraan is <strong>semipermeabel</strong>. Water kan erdoor. De opgeloste voorbeeldstof in deze proef blijft aan dezelfde kant.</p>',{cel:'dier',zicht:'membraan'}],
-      ['Een hypertoon bad','<p>Buiten zit meer opgeloste stof per liter dan binnen. Water gaat beide kanten op, maar er gaat <strong>netto meer water weg</strong>. De cel krimpt.</p>',{cel:'dier',bad:550,volume:0.72,stap:10}],
-      ['Een hypotoon bad','<p>Buiten zit minder opgeloste stof per liter. Er gaat netto water naar binnen. Een dierlijke cel heeft geen stevige celwand en kan barsten.</p>',{cel:'dier',bad:40,volume:1.5,stap:12}]
-    ]},
-    {naam:'Van turgor naar plasmolyse',stappen:[
-      ['Water vult de vacuole','<p>In een hypotoon bad neemt de <strong>vacuole</strong> water op. De celinhoud drukt tegen de wand. Die druk heet turgor. Een stevige wand remt het zwellen.</p>',{bad:100,volume:1.065,stap:8}],
-      ['Plasmolyse','<p>In een sterk hypertoon bad verliest de vacuole water. De celinhoud krimpt en het <strong>membraan komt los van de celwand</strong>. Dat heet plasmolyse.</p>',{bad:600,volume:0.54,stap:16}],
-      ['Ook bij evenwicht beweegt water','<p>Door turgor kan de waterstroom in evenwicht zijn terwijl de concentraties nog verschillen. De druk naar buiten compenseert het osmotische verschil.</p>',{bad:100,volume:1.064899}]
-    ]}
-  ],
-  vragen:[
-    ['Wat kan door het membraan?','Je kijkt naar het membraan in deze proef. Welke stof passeert het?', ['Alleen de opgeloste voorbeeldstof','Water','Beide stoffen even makkelijk'],1,'Semipermeabel betekent selectief doorlatend.','Water kan passeren. De voorbeeldstof blijft aan haar kant.',{zicht:'membraan'}],
-    ['Welke kant op?','Een dierlijke cel start met 300 mOsm/L. Het bad bevat 500 mOsm/L.', ['Netto de cel in','Evenveel in als uit','Netto de cel uit'],2,'Vergelijk de concentraties aan beide kanten.','Het hypertonische bad trekt netto water uit de cel.',{cel:'dier',bad:500}],
-    ['Isotoon bad','Binnen en buiten een dierlijke cel zit 300 mOsm/L. Wat doet water?', ['Het beweegt beide kanten op zonder netto verplaatsing','Het staat stil','Het beweegt alleen naar buiten'],0,'Netto is het verschil tussen twee stromen.','Beide stromen gaan door en zijn even groot.',{cel:'dier'}],
-    ['Wat maakt de cel stevig?','Een plantencel staat in een hypotoon bad.', ['De celwand krimpt','De celinhoud drukt tegen de wand','De opgeloste stof gaat naar buiten'],1,'Denk aan wat er met de vacuole gebeurt.','De gevulde vacuole draagt bij aan de druk tegen de celwand. Dat is turgor.',{bad:100,volume:1.065}],
-    ['Herken plasmolyse','Een plantencel verliest veel water in een hypertoon bad.', ['Het membraan komt los van de wand','De hele celwand krimpt evenveel als de celinhoud','De vacuole groeit'],0,'De celwand en het membraan zijn twee verschillende lagen.','De wand blijft ongeveer even groot en de celinhoud krimpt.',{bad:550,volume:0.55}],
-    ['Evenwicht met turgor','In een plantencel is de concentratie hoger dan buiten. Toch stroomt er netto geen water.', ['Het membraan is gesloten','Water kan alleen naar binnen','Druk compenseert het concentratieverschil'],2,'Kijk welke kracht door de celwand kan ontstaan.','Bij gelijke waterpotentiaal is de netto stroom nul, ook bij ongelijke concentraties.',{bad:100,volume:1.064899}]
-  ],
-  docent:`<p>Stof voor havo en vwo bovenbouw (syllabus M2.2: diffusie, osmose, turgor en plasmolyse). Voor vmbo staat osmose niet in het examenprogramma. De drukterm en waterpotentiaal zijn verdieping voor vwo. Het bad is een groot reservoir met vaste concentratie; de interne hoeveelheid opgesloten deeltjes blijft gelijk zolang het membraan intact is. De twee buitenstroken tonen samen de opgeloste stof in één beginvolume van de cel. Elk paars vierkant staat hier voor 15 mOsm/L × beginvolume. In de membraanzoom geven de vierkantjes de relatieve concentratie aan in twee even grote meetvakken. De relatieve volumestap volgt het verschil in waterpotentiaal, uitgedrukt met de osmotische term en drukterm in gelijke eenheden. De lysisgrens is een illustratieve keuze. De tekening is een doorsnede; bij een volumeverandering schaalt de diameter met de derdemachtswortel.</p>
-    <p>Bronnen <a href="https://openstax.org/books/biology-2e/pages/5-2-passive-transport">OpenStax · Passive Transport</a> en
-    <a href="https://openstax.org/books/biology-2e/pages/30-5-transport-of-water-and-solutes-in-plants">Transport of Water and Solutes in Plants</a>.
-    Microscoopfoto <a href="https://commons.wikimedia.org/wiki/File:Turgid_Elodea_Cells_under_400X_Magnification.jpg">M. Aderholt</a>,
-    <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, bestaande uitsnede uit Cellen. Microscoopfoto van plasmolyse
-    <a href="https://commons.wikimedia.org/wiki/File:Rhoeo_Discolor_-_Plasmolysis.jpg">Mnolf</a>,
-    <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>, verkleind en omgezet naar WebP.</p>`
+const nieuweVolumes = () => ({ zoet: beginVolume, gelijk: beginVolume, zout: beginVolume, eigen: beginVolume });
+const begin = () => ({
+  tab: 'vrij', niveau: 'bk', cel: 'plant', zicht: 'baden', focus: 'zout', eigenBad: 450,
+  vol: { plant: nieuweVolumes(), dier: nieuweVolumes() }, voorspel: { zoet: '', gelijk: '', zout: '' }, les: 0, stap: 0
 });
+
+function lees() {
+  try {
+    const s = JSON.parse(localStorage.getItem(SLEUTEL));
+    if (s && typeof s === 'object' && !Array.isArray(s)) {
+      const b = begin();
+      return { ...b, ...s, vol: { plant: { ...b.vol.plant, ...s.vol?.plant }, dier: { ...b.vol.dier, ...s.vol?.dier } }, voorspel: { ...b.voorspel, ...s.voorspel } };
+    }
+  } catch { /* De app werkt ook zonder opslag. */ }
+  return begin();
+}
+let st = lees();
+function bewaar() {
+  try { localStorage.setItem(SLEUTEL, JSON.stringify(st)); } catch { /* geen opslag */ }
+}
+
+// Deeplinks: #oefen, #oefenen, #uitleg, #vrij of ?tab=…; ?niveau=bk|gt|hv.
+const zoek = new URLSearchParams(location.search);
+const gevraagd = (location.hash.slice(1) || zoek.get('tab') || '').replace(/^oefen$/, 'oefenen');
+if (tabNamen.includes(gevraagd)) st.tab = gevraagd;
+if (niveaus[zoek.get('niveau')]) st.niveau = zoek.get('niveau');
+if (!tabNamen.includes(st.tab)) st.tab = 'vrij';
+if (!niveaus[st.niveau]) st.niveau = 'bk';
+
+const plant = () => st.cel === 'plant';
+const hv = () => st.niveau === 'hv';
+const badVan = k => (k === 'eigen' ? st.eigenBad : BADEN[k]);
+
+// ---------- het beeld rechts ----------
+const legendaTekst = {
+  cel: '<span><i class="pk deeltje" aria-hidden="true"></i>opgeloste stof</span><span><svg class="pijlicoon" viewBox="0 0 20 16" aria-hidden="true"><path d="M5 2v10M15 14V4" stroke="#1e526e" stroke-width="2.4"/><path d="M1 10l4 5 4-5zM11 6l4-5 4 5z" fill="#1e526e"/></svg>water: de dikke pijl is de netto richting</span>',
+  membraan: '<span><i class="pk deeltje" aria-hidden="true"></i>opgeloste stof</span><span><i class="pk water" aria-hidden="true"></i>watermolecuul</span>'
+};
+const fotos = {
+  plasmolyse: { src: 'plasmolyse.webp', alt: 'Microscoopfoto van opperhuidcellen van Tradescantia. De roze celinhoud is gekrompen en is op meerdere plekken losgekomen van de celwand.', bron: 'Echte Tradescantia-cellen na plasmolyse. Foto: Mnolf, CC BY-SA 3.0.' },
+  turgor: { src: '../cellen/beelden/veld-waterpest.webp', alt: 'Microscoopfoto van waterpest met aaneengesloten cellen, duidelijke celwanden en veel groene bladgroenkorrels langs de celrand.', bron: 'Echte waterpestcellen met turgor, 400× vergroot. Foto: M. Aderholt, CC BY 4.0.' }
+};
+
+const toestandWoord = (isPlant, t) => {
+  const bk = st.niveau === 'bk';
+  return {
+    turgor: bk ? 'stevig: celinhoud drukt tegen de wand' : 'turgor', slap: 'niet veranderd', plasmolyse: bk ? 'celinhoud los van de wand' : 'plasmolyse',
+    gekrompen: 'gekrompen', normaal: 'niet veranderd', gezwollen: 'opgezwollen', gebarsten: 'gebarsten'
+  }[t];
+};
+const waterWoord = { in: 'netto naar binnen', uit: 'netto naar buiten', geen: 'evenveel in als uit' };
+
+function metingenVan(p) {
+  const t = celToestand(p.plant, p.volume);
+  const kapot = t === 'gebarsten';
+  const rij = [['Water', kapot ? '—' : waterWoord[richting(p.plant, p.volume, p.bad)]], ['Cel', toestandWoord(p.plant, t)]];
+  if (st.niveau === 'gt') rij.push(['Celinhoud', `${nl(p.volume * 100)} % van het begin`]);
+  if (hv()) {
+    const { binnen } = osmoseToestand(p.plant, p.volume, p.bad);
+    const psi = waterpotentiaal(p.plant, p.volume, p.bad);
+    rij.push(['Volume', `${nl(p.volume * 100)} %`], ['Binnen', kapot ? '—' : `${nl(binnen)} mOsm/L`], ['Buiten', `${nl(p.bad)} mOsm/L`],
+      ['ψ binnen', kapot ? '—' : `${nl(psi.binnen, 2)} MPa`], ['ψ buiten', `${nl(psi.buiten, 2)} MPa`]);
+  }
+  return rij;
+}
+
+function toon({ beeld, tekst, metingen = [], legenda = '' }) {
+  $('#stage').innerHTML = beeld;
+  const dl = metingen.map(([n, w]) => `<div><dt>${n}</dt><dd>${w}</dd></div>`).join('');
+  if ($('#metingen').innerHTML !== dl) $('#metingen').innerHTML = dl;
+  $('#metingen').hidden = !metingen.length;
+  if ($('#legenda').innerHTML !== legenda) $('#legenda').innerHTML = legenda;
+  $('#legenda').hidden = !legenda;
+  if ($('#caption').innerHTML !== tekst) $('#caption').innerHTML = tekst;
+}
+
+// Tekent een beeldbeschrijving uit de uitleg of het Oefenen.
+function tekenSpec(spec, { metingen, verbergMetingen = false } = {}) {
+  if (!spec) return;
+  if (spec.soort === 'foto') {
+    const f = fotos[spec.foto];
+    return toon({ beeld: `<img src="${f.src}" alt="${f.alt}">`, tekst: `<p>${f.bron}</p>` });
+  }
+  if (spec.soort === 'membraan') {
+    return toon({ beeld: membraan(spec.plant, spec.volume, spec.bad), tekst: '<p>Het membraan van heel dichtbij. Water gaat door het kanaal, de opgeloste stof niet.</p>', legenda: legendaTekst.membraan });
+  }
+  if (spec.soort === 'dichtbij') {
+    const p = spec.paneel;
+    let m = metingen ?? spec.metingen ?? [];
+    if (m === 'psi') {
+      const psi = waterpotentiaal(p.plant, p.volume, p.bad);
+      const { binnen } = osmoseToestand(p.plant, p.volume, p.bad);
+      m = [['Binnen', `${nl(binnen)} mOsm/L`], ['Buiten', `${nl(p.bad)} mOsm/L`], ['ψs binnen', `${nl(psi.osmotisch, 2)} MPa`],
+        ['ψp', `${nl(psi.druk, 2)} MPa`], ['ψ binnen', `${nl(psi.binnen, 2)} MPa`], ['ψ buiten', `${nl(psi.buiten, 2)} MPa`]];
+    }
+    return toon({ beeld: dichtbij(p), tekst: `<p>${beschrijf(p)}.</p>`, metingen: verbergMetingen ? [] : m, legenda: legendaTekst.cel });
+  }
+  return toon({ beeld: tekenBaden(spec.panelen), tekst: `<p>${spec.panelen.map(beschrijf).join('. ')}.</p>`, legenda: legendaTekst.cel });
+}
+
+function vrijPanelen() {
+  return KEUS.map(k => ({ plant: plant(), bad: BADEN[k], volume: st.vol[st.cel][k], naam: badKort[k] }));
+}
+function focusPaneel() {
+  return { plant: plant(), bad: badVan(st.focus), volume: st.vol[st.cel][st.focus], naam: '' };
+}
+
+function vrijBeeld() {
+  $('#zichtbalk').hidden = false;
+  document.querySelectorAll('[data-zicht]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.zicht === st.zicht)));
+  if (st.zicht === 'baden') {
+    const panelen = vrijPanelen();
+    const vol = st.vol[st.cel];
+    const tekst = KEUS.every(k => vol[k] === beginVolume) ? 'Bij de start zijn de drie cellen gelijk. Kies <strong>Speel af</strong>.'
+      : stabiel() ? (plant() ? 'Na een tijdje. In elk bad zijn de pijlen even dik: er gaat nu evenveel water in als uit.'
+        : 'Na een tijdje. In zoet water is de cel gebarsten: een dierlijke cel heeft geen celwand. In de andere baden zijn de pijlen even dik.')
+        : 'Het water stroomt. De dikke pijl wijst de netto richting aan.';
+    toon({ beeld: tekenBaden(panelen), tekst: `<p>${tekst}</p>`, legenda: legendaTekst.cel,
+      metingen: KEUS.map((k, i) => [badKort[k], toestandWoord(plant(), celToestand(plant(), panelen[i].volume))]) });
+  } else if (st.zicht === 'dichtbij') {
+    const p = focusPaneel();
+    toon({ beeld: dichtbij(p), tekst: `<p><strong>${focusNaam()}.</strong> ${beschrijf(p)}.</p>`, metingen: metingenVan(p), legenda: legendaTekst.cel });
+  } else if (st.zicht === 'membraan') {
+    const p = focusPaneel();
+    toon({ beeld: membraan(p.plant, p.volume, p.bad), legenda: legendaTekst.membraan, metingen: metingenVan(p),
+      tekst: `<p><strong>${focusNaam()}.</strong> Water gaat in beide richtingen door het kanaal. De opgeloste stof blijft aan haar eigen kant.</p>` });
+  } else {
+    tekenSpec({ soort: 'foto', foto: st.zicht === 'foto-turgor' ? 'turgor' : 'plasmolyse' });
+  }
+}
+const focusNaam = () => (st.focus === 'eigen' ? `Eigen bad: ${nl(st.eigenBad)} mOsm/L` : { zoet: 'Zoet water', gelijk: 'Even zout als de cel', zout: 'Zout water' }[st.focus]);
+
+// ---------- Vrij proberen ----------
+let timer = null;
+const stabiel = () => Object.keys(st.vol[st.cel]).every(k => {
+  const v = st.vol[st.cel][k];
+  return Math.abs(osmoseStap(plant(), v, badVan(k)) - v) < 2e-4;
+});
+function stap(aantal = 1) {
+  const vol = st.vol[st.cel];
+  for (let i = 0; i < aantal; i++) for (const k of Object.keys(vol)) vol[k] = osmoseStap(plant(), vol[k], badVan(k));
+}
+function naarEind() {
+  const vol = st.vol[st.cel];
+  for (const k of Object.keys(vol)) vol[k] = eindVolume(plant(), badVan(k), vol[k]);
+}
+function stopSpelen() {
+  clearInterval(timer);
+  timer = null;
+}
+function afspelen() {
+  if (timer) { stopSpelen(); bewaar(); renderVrijKnoppen(); return; }
+  if (minderBeweging.matches) { naarEind(); klaarMetSpelen(); return; }
+  if (stabiel()) { st.vol[st.cel] = nieuweVolumes(); }
+  timer = setInterval(() => {
+    stap(2);
+    if (stabiel() || document.hidden) { stopSpelen(); klaarMetSpelen(); return; }
+    vrijBeeld();
+  }, 120);
+  renderVrijKnoppen();
+}
+function klaarMetSpelen() {
+  bewaar();
+  vrijBeeld();
+  renderVrijKnoppen();
+  vergelijkVoorspelling();
+}
+
+const voorspelOpties = { krimpt: 'krimpt', gelijk: 'blijft gelijk', zwelt: 'zwelt op' };
+function uitkomstVan(k) {
+  const t = celToestand(plant(), st.vol[st.cel][k]);
+  return ['turgor', 'gezwollen', 'gebarsten'].includes(t) ? 'zwelt' : ['plasmolyse', 'gekrompen'].includes(t) ? 'krimpt' : 'gelijk';
+}
+function vergelijkVoorspelling() {
+  const vak = $('#vergelijk');
+  if (!vak) return;
+  const gekozen = KEUS.filter(k => st.voorspel[k]);
+  if (!gekozen.length || !stabiel()) { vak.className = 'fb'; vak.innerHTML = ''; return; }
+  const regels = gekozen.map(k => {
+    const goed = st.voorspel[k] === uitkomstVan(k);
+    return `<li>${goed ? '✓' : '✗'} ${badKort[k]}: je voorspelde <em>${voorspelOpties[st.voorspel[k]]}</em>. ${goed ? 'Klopt.' : `Het model laat zien: de cel ${voorspelOpties[uitkomstVan(k)]}.`}</li>`;
+  });
+  const alles = gekozen.every(k => st.voorspel[k] === uitkomstVan(k));
+  vak.className = `fb ${alles ? 'good' : 'info'}`;
+  vak.innerHTML = `<strong>${alles ? 'Je voorspelling klopt.' : 'Vergelijk met je voorspelling.'}</strong><ul>${regels.join('')}</ul>`;
+}
+
+function renderVrijKnoppen() {
+  const knop = $('#speel');
+  if (!knop) return;
+  knop.textContent = timer ? 'Pauzeren' : minderBeweging.matches ? 'Toon het eind' : 'Speel af';
+  knop.setAttribute('aria-pressed', String(Boolean(timer)));
+}
+
+const onderzoek = {
+  bk: '<p>Voorspel eerst wat de cel in elk bad doet. Speel daarna af. Doe het ook met de dierlijke cel. Wat is het grootste verschil?</p>',
+  gt: '<p>In welk bad zie je turgor, en in welk bad plasmolyse? Bekijk de cel in zout water van dichtbij. Wat zit er tussen de celwand en de celinhoud?</p>',
+  hv: '<p>Kies <em>Eén cel</em> en het eigen bad. Laat een plantencel in 600 mOsm/L plasmolyseren. Zet de concentratie daarna op 100 mOsm/L en speel verder. Herstelt de cel? Vergelijk ψ binnen en buiten bij evenwicht.</p>'
+};
+
+function renderVrij() {
+  const celKnop = (id, naam) => `<button type="button" data-cel="${id}" aria-pressed="${st.cel === id}">${naam}</button>`;
+  const focusKeuze = st.zicht === 'dichtbij' || st.zicht === 'membraan';
+  werkblad.innerHTML = `<section class="card pick">
+      <div class="kop"><h2>Drie baden</h2><details class="info"><summary aria-label="Hulp bij Vrij proberen"><span aria-hidden="true">?</span></summary>
+      <div><p>Elk bad bevat een andere hoeveelheid opgeloste stof (paarse blokjes). Het celmembraan laat water door, maar de opgeloste stof niet. Kies <em>Opnieuw</em> om alle cellen terug te zetten.</p></div></details></div>
+      <p>Hier zijn geen opgaven en geen score. Zet een cel in zoet water, in water dat even zout is als de cel, en in zout water.</p>
+      <span class="seg" role="group" aria-label="Kies een cel">${celKnop('plant', 'Plantencel')}${celKnop('dier', 'Dierlijke cel')}</span>
+    </section>
+    <section class="card"><h3>Voorspel en speel af</h3>
+      <p>Wat doet de cel in elk bad? Voorspellen mag, maar hoeft niet.</p>
+      <div class="voorspel">${KEUS.map(k => `<label><span>${badKort[k]}</span><select data-voorspel="${k}">
+        <option value="">— kies —</option>${Object.entries(voorspelOpties).map(([w, t]) => `<option value="${w}" ${st.voorspel[k] === w ? 'selected' : ''}>${t}</option>`).join('')}</select></label>`).join('')}</div>
+      <div class="actions"><button type="button" class="btn" id="speel">Speel af</button>
+        <button type="button" class="btn sec" id="stap">Eén stap</button><button type="button" class="btn sec" id="opnieuw">Opnieuw</button></div>
+      <div class="fb" id="vergelijk" aria-live="polite"></div>
+    </section>
+    ${focusKeuze ? `<section class="card"><h3>Welk bad bekijk je?</h3>
+      <label class="veld"><span>Bad</span><select id="focus">${[...KEUS, ...(hv() ? ['eigen'] : [])].map(k => `<option value="${k}" ${st.focus === k ? 'selected' : ''}>${k === 'eigen' ? 'Eigen concentratie' : { zoet: 'Zoet water', gelijk: 'Even zout als de cel', zout: 'Zout water' }[k]}</option>`).join('')}</select></label>
+      ${hv() && st.focus === 'eigen' ? `<label class="veld" for="eigen"><span>Concentratie buiten <output id="eigen-uit" for="eigen">${nl(st.eigenBad)} mOsm/L</output></span>
+        <input id="eigen" type="range" min="0" max="600" step="10" value="${st.eigenBad}" aria-valuetext="${nl(st.eigenBad)} mOsm/L"></label>
+        <p class="small">De cel blijft zoals hij is als je de concentratie verandert. Zo kun je herstel na plasmolyse onderzoeken.</p>` : ''}
+    </section>` : ''}
+    <section class="card"><h3>Onderzoek</h3>${onderzoek[st.niveau]}</section>`;
+  werkblad.querySelectorAll('[data-cel]').forEach(b => b.onclick = () => {
+    stopSpelen(); st.cel = b.dataset.cel; bewaar(); renderVrij(); werkblad.querySelector(`[data-cel="${st.cel}"]`).focus();
+  });
+  werkblad.querySelectorAll('[data-voorspel]').forEach(s => s.onchange = () => { st.voorspel[s.dataset.voorspel] = s.value; bewaar(); vergelijkVoorspelling(); });
+  $('#speel').onclick = afspelen;
+  $('#stap').onclick = () => { stopSpelen(); stap(3); bewaar(); vrijBeeld(); renderVrijKnoppen(); vergelijkVoorspelling(); };
+  $('#opnieuw').onclick = () => { stopSpelen(); st.vol[st.cel] = nieuweVolumes(); bewaar(); vrijBeeld(); renderVrijKnoppen(); vergelijkVoorspelling(); };
+  if ($('#focus')) $('#focus').onchange = e => { st.focus = e.target.value; bewaar(); renderVrij(); $('#focus').focus(); };
+  if ($('#eigen')) $('#eigen').oninput = e => {
+    st.eigenBad = e.target.valueAsNumber;
+    const t = `${nl(st.eigenBad)} mOsm/L`;
+    $('#eigen-uit').value = t; e.target.setAttribute('aria-valuetext', t);
+    bewaar(); vrijBeeld();
+  };
+  renderVrijKnoppen();
+  vergelijkVoorspelling();
+  vrijBeeld();
+}
+
+document.querySelectorAll('[data-zicht]').forEach(b => b.onclick = () => {
+  st.zicht = b.dataset.zicht;
+  if (st.focus === 'eigen' && !hv()) st.focus = 'zout';
+  bewaar();
+  renderVrij();
+  document.querySelector(`[data-zicht="${st.zicht}"]`).focus();
+});
+
+// ---------- Uitleg ----------
+let autoTimer = null;
+function stopAuto() { clearTimeout(autoTimer); autoTimer = null; }
+function renderUitleg(focusKop = false) {
+  const lijst = lessen[st.niveau];
+  if (!lijst[st.les]) st.les = 0;
+  const les = lijst[st.les];
+  if (!les.stappen[st.stap]) st.stap = 0;
+  const [titel, tekst, spec] = les.stappen[st.stap];
+  werkblad.innerHTML = `<section class="card walk">
+    <h2>Stap voor stap</h2>
+    <div class="wex" role="group" aria-label="Kies een voorbeeld">${lijst.map((l, i) => `<button type="button" class="chipbtn" data-les="${i}" aria-pressed="${i === st.les}">${l.naam}</button>`).join('')}</div>
+    <p class="wprog">Stap ${st.stap + 1} van ${les.stappen.length}</p>
+    <div class="wdots" role="group" aria-label="Kies een stap">${les.stappen.map(([n], i) => `<button type="button" data-stap="${i}" class="${i === st.stap ? 'on' : i < st.stap ? 'done' : ''}" aria-label="Stap ${i + 1}: ${n}" ${i === st.stap ? 'aria-current="step"' : ''}></button>`).join('')}</div>
+    <div class="wstep"><h3 id="stapkop" tabindex="-1">${titel}</h3>${tekst}</div>
+    <div class="actions"><button type="button" class="btn sec" id="vorige" ${st.stap === 0 ? 'disabled' : ''}>← Vorige</button>
+      <button type="button" class="btn" id="volgende" ${st.stap === les.stappen.length - 1 ? 'disabled' : ''}>Volgende →</button>
+      <button type="button" class="btn sec" id="auto">${autoTimer ? 'Pauzeren' : '▶ Speel alles af'}</button></div>
+  </section>`;
+  const naar = i => { if (i < 0 || i >= les.stappen.length) return; st.stap = i; bewaar(); renderUitleg(true); };
+  werkblad.querySelectorAll('[data-les]').forEach(b => b.onclick = () => { stopAuto(); st.les = Number(b.dataset.les); st.stap = 0; bewaar(); renderUitleg(); werkblad.querySelector(`[data-les="${st.les}"]`).focus(); });
+  werkblad.querySelectorAll('[data-stap]').forEach(b => b.onclick = () => { stopAuto(); naar(Number(b.dataset.stap)); });
+  $('#vorige').onclick = () => { stopAuto(); naar(st.stap - 1); };
+  $('#volgende').onclick = () => { stopAuto(); naar(st.stap + 1); };
+  werkblad.querySelector('.walk').onkeydown = e => {
+    if (e.target.tagName === 'SELECT') return;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); stopAuto(); naar(st.stap + (e.key === 'ArrowRight' ? 1 : -1)); }
+  };
+  $('#auto').onclick = () => {
+    if (autoTimer) { stopAuto(); renderUitleg(); $('#auto').focus(); return; }
+    if (st.stap === les.stappen.length - 1) st.stap = 0;
+    const volgende = () => {
+      autoTimer = setTimeout(() => {
+        if (st.tab !== 'uitleg' || document.hidden || st.stap >= les.stappen.length - 1) { stopAuto(); renderUitleg(); return; }
+        st.stap++; bewaar(); renderUitleg();
+        if (st.stap < les.stappen.length - 1) volgende(); else { stopAuto(); renderUitleg(); }
+      }, minderBeweging.matches ? 9000 : 6500);
+    };
+    volgende();
+    renderUitleg();
+    $('#auto').focus();
+  };
+  $('#zichtbalk').hidden = true;
+  tekenSpec(spec);
+  if (focusKop) $('#stapkop').focus();
+}
+
+// ---------- Oefenen ----------
+const motoren = {};
+function oefenBeeld(vraag, _kies, q) {
+  document.body.classList.toggle('vraag-actief', Boolean(vraag));
+  $('#zichtbalk').hidden = true;
+  if (!vraag) {
+    tekenSpec({ soort: 'baden', panelen: KEUS.map(k => ({ plant: true, bad: BADEN[k], volume: 1, naam: badKort[k], pijlen: false })) });
+    $('#caption').innerHTML = '<p>Bij de meeste vragen hoort hier een beeld van het model.</p>';
+    return;
+  }
+  const b = vraag.beeld;
+  if (!b) {
+    toon({ beeld: '<div class="stage-msg" role="img" aria-label="Bij deze vraag hoort geen beeld."><b aria-hidden="true">ψ</b>Bij deze vraag hoort geen beeld.</div>', tekst: '' });
+    return;
+  }
+  const na = q.klaar && b.na;
+  if (b.soort === 'baden') tekenSpec({ soort: 'baden', panelen: na ? b.na : b.voor });
+  else if (b.soort === 'dichtbij') tekenSpec({ soort: 'dichtbij', paneel: na ? b.na : b.voor, metingen: b.metingen || [] });
+  else tekenSpec(b);
+  const cap = $('#caption');
+  if (!q.klaar && (b.soort === 'baden' || b.soort === 'dichtbij')) cap.innerHTML = '<p><strong>Beeld bij de vraag.</strong> Gebruik het om te voorspellen of af te lezen.</p>';
+  else if (na) cap.innerHTML = cap.innerHTML.replace(/^<p>/, '<p><strong>Na een tijdje.</strong> ');
+}
+function oefenen() {
+  if (!motoren[st.niveau]) {
+    motoren[st.niveau] = maakOefenen({ panel: werkblad, levels: niveaus[st.niveau].levels, sleutel: `osmoselab-oefenen-${st.niveau}`, toonBeeld: oefenBeeld });
+  }
+  return motoren[st.niveau];
+}
+
+// ---------- tabbladen en niveau ----------
+function render(focus = false) {
+  stopSpelen();
+  if (st.tab !== 'uitleg') stopAuto();
+  if (st.tab !== 'oefenen') document.body.classList.remove('vraag-actief');
+  tabs.forEach(t => {
+    const gekozen = t.dataset.tab === st.tab;
+    t.setAttribute('aria-selected', String(gekozen));
+    t.tabIndex = gekozen ? 0 : -1;
+  });
+  werkblad.setAttribute('aria-labelledby', `tab-${st.tab}`);
+  document.querySelectorAll('[data-niveau]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.niveau === st.niveau)));
+  if (st.tab === 'vrij') renderVrij();
+  else if (st.tab === 'uitleg') renderUitleg();
+  else oefenen().render(focus);
+  bewaar();
+}
+
+tabs.forEach(t => t.addEventListener('click', () => { st.tab = t.dataset.tab; history.replaceState(null, '', '#' + (st.tab === 'oefenen' ? 'oefen' : st.tab)); render(true); }));
+$('nav.tabs').addEventListener('keydown', e => {
+  const i = tabNamen.indexOf(st.tab);
+  const doel = { ArrowLeft: (i + 2) % 3, ArrowRight: (i + 1) % 3, Home: 0, End: 2 }[e.key];
+  if (doel === undefined) return;
+  e.preventDefault();
+  tabs[doel].click();
+  tabs[doel].focus();
+});
+document.querySelectorAll('[data-niveau]').forEach(b => b.addEventListener('click', () => {
+  st.niveau = b.dataset.niveau;
+  st.les = 0; st.stap = 0;
+  if (st.focus === 'eigen' && !hv()) st.focus = 'zout';
+  render();
+  b.focus();
+}));
+minderBeweging.addEventListener('change', () => { stopSpelen(); renderVrijKnoppen(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) { stopSpelen(); stopAuto(); renderVrijKnoppen(); } });
+
+render();
