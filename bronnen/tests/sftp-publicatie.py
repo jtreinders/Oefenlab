@@ -458,6 +458,20 @@ class Tests(unittest.TestCase):
                     paramiko.SFTPClient.from_transport(client) as hulp:
                 p.publiceer(sftp, '/httpdocs', 'publiceren', SHA)
                 p.publiceer(sftp, '/httpdocs', 'publiceren', SHA, None, 'grondig', [hulp])
+                # Werkelijke gelijktijdige writes over twee SFTP-kanalen.
+                for i in range(32):
+                    (self.local / 'lab' / f'audio-{i:02d}.mp3').write_bytes(bytes([i]) * (64000+i))
+                clients_gebruikt = set()
+                original = p.schrijf_veilig
+                def observeer(client, path, data):
+                    if path.endswith('.mp3'):
+                        clients_gebruikt.add(id(client))
+                    original(client, path, data)
+                with patch.object(p, 'schrijf_veilig', side_effect=observeer):
+                    p.publiceer(sftp, '/httpdocs', 'publiceren', SHA, None, 'snel', [hulp])
+                self.assertEqual(len(clients_gebruikt), 2)
+                for i in range(32):
+                    self.assertEqual((self.root / 'httpdocs/lab' / f'audio-{i:02d}.mp3').read_bytes(), bytes([i]) * (64000+i))
                 (self.local / 'index.html').write_bytes(b'newer')
                 verzameld = set()
                 p.publiceer(sftp, '/httpdocs', 'publiceren', SHA, verzameld, 'snel', [hulp])
