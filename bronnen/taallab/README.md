@@ -1,6 +1,6 @@
 # Taallab — kleine grammaticalabs voor Engels, Frans en Duits
 
-Eén onderdeel per lab, voor de onderbouw. Elk lab heeft Oefenen (drie stappen: aanklikken, kiezen, invullen),
+Eén onderdeel per lab, voor de onderbouw. Elk lab heeft Oefenen (drie stappen; meestal aanklikken, kiezen en invullen, de docenttekst noemt de werkelijke vormen),
 Vrij proberen en Uitleg.
 
 | Bestand | Wat |

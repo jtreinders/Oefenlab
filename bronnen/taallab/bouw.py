@@ -11,6 +11,7 @@ bouw, en zet een tegel in site/onderdelen.js.
 Per taal bouwt dit ook <vak>/<map>/index.html: Grammatica: alles (Nederlands: Spelling: alles), met alle onderdelen en een keuzelijst.
 Een nieuw lab komt daar vanzelf bij.
 """
+import re
 import sys
 import sys as _sys_over; from pathlib import Path as _P_over  # blok 'Over dit onderdeel' (tools/over_onderdeel.py)
 _sys_over.path[:0] = [str(p / 'tools') for p in [_P_over(__file__).resolve().parents[2], *[_P_over.cwd(), *_P_over.cwd().parents]] if (p / 'tools/over_onderdeel.py').is_file()][:1]
@@ -173,13 +174,50 @@ def per_groep(vak):
     return [(groep, [x for x in LABS if x[0] == vak and x[2] == groep]) for groep in GROEPEN]
 
 
+# Oefenvormen van de motor (site/gedeeld/taallab.js), zoals ze in de docenttekst staan.
+VORMTEKST = {'klik': 'aanklikken', 'kies': 'kiezen', 'vul': 'zelf invullen', 'orden': 'woorden in volgorde zetten'}
+TAL = {1: 'één', 2: 'twee', 3: 'drie', 4: 'vier', 5: 'vijf'}
+
+
+def vormen(vak, lab):
+    """De oefenvorm per stap, in volgorde, uit <lab>.js (de stappen staan daar met vorm: '...')."""
+    return re.findall(r"\bvorm:\s*'(\w+)'", (SITE / vak / TALEN[vak]['map'] / f'{lab}.js').read_text(encoding='utf-8'))
+
+
+def opbouw_tekst(t, vv):
+    """Docenttekst over de opbouw, afgeleid uit de werkelijke oefenvormen (issue #1634)."""
+    if vv == ['klik', 'kies', 'vul']:
+        stappen = 'Oefenen heeft drie stappen: herkennen (aanklikken), kiezen en zelf invullen.'
+        vrij = 'Vrij proberen mengt de drie vormen, zonder beoordeling.'
+    else:
+        n = TAL.get(len(vv), str(len(vv)))
+        if len(set(vv)) == 1:
+            stappen = f"Oefenen heeft {n} stappen, alle {n} met {'keuzevragen' if vv[0] == 'kies' else VORMTEKST[vv[0]]}."
+        else:
+            delen = []  # opeenvolgende stappen met dezelfde vorm samen: "stap 2 en 3 kiezen"
+            for i, v in enumerate(vv, 1):
+                if delen and delen[-1][1] == v:
+                    delen[-1][0].append(i)
+                else:
+                    delen.append(([i], v))
+            namen = [f"stap {' en '.join(map(str, nrs))} {VORMTEKST[v]}" for nrs, v in delen]
+            stappen = f"Oefenen heeft {n} stappen: {', '.join(namen)}."
+        if 'vul' not in vv:
+            stappen += ' De leerling typt hier zelf geen antwoord.'
+        vrij = 'Vrij proberen mengt de stappen, zonder beoordeling.'
+    return (f"Eén onderdeel van {t['van']}, voor de onderbouw. Uitleg geeft de regel met voorbeelden. {stappen} "
+            f"Een ronde is tien zinnen; acht zonder fout is <i>gehaald</i>. Na een fout krijgt de leerling een hint en één nieuwe poging "
+            f"(niet bij een keuze uit twee). {vrij}")
+
+
 def pagina(vak, lab, kop, onder, beschrijving):
     t = TALEN[vak]
     eigen = EIGEN.get((vak, lab))
     if eigen:
         t = {**t, 'sub': eigen['sub']}
-    opbouw = eigen['opbouw'] if eigen else (f"Eén onderdeel van {t['van']}, voor de onderbouw. Uitleg geeft de regel met voorbeelden. Oefenen heeft drie stappen: herkennen (aanklikken), kiezen en zelf invullen. Een ronde is tien zinnen; acht zonder fout is <i>gehaald</i>. Na een fout krijgt de leerling een hint en één nieuwe poging (niet bij een keuze uit twee). Vrij proberen mengt de drie vormen, zonder beoordeling.")
-    invullen = '' if eigen else f"\n    <p><b>Invullen.</b> {t['invullen']}</p>"
+    vv = vormen(vak, lab)
+    opbouw = eigen['opbouw'] if eigen else opbouw_tekst(t, vv)
+    invullen = '' if eigen or 'vul' not in vv else f"\n    <p><b>Invullen.</b> {t['invullen']}</p>"
     extra = ' data-extra="tatoeba"' if heeft_tatoeba(vak, lab) else ''
     delen = []
     for groep in GROEPEN:
@@ -253,6 +291,14 @@ ALLES_TEKST = {
 }
 
 
+def alles_vormen(vak):
+    """Docenttekst voor Grammatica/Spelling: alles: welke oefenvormen er in de onderdelen van deze taal voorkomen."""
+    gebruikt = {v for x in LABS if x[0] == vak for v in vormen(vak, x[1])}
+    namen = [VORMTEKST[v] for v in VORMTEKST if v in gebruikt]
+    return (f"Oefenen heeft per onderdeel drie stappen. De oefenvormen zijn {', '.join(namen[:-1])} en {namen[-1]}; "
+            "niet elk onderdeel heeft alle vormen (zie Voor de docent in het kleine lab).")
+
+
 def pagina_alles(vak):
     """Grammatica: alles (Nederlands: Spelling: alles) voor één taal: dezelfde motor, met een keuzelijst van alle onderdelen."""
     t = TALEN[vak]
@@ -307,7 +353,7 @@ def pagina_alles(vak):
 
   <details class="card docent uitklap">
     <summary>Voor de docent: aanpak, zinnen en grenzen</summary>
-    <p><b>Opbouw.</b> Alle onderdelen van {t['alles_van']} voor de onderbouw in één lab. Kies bovenaan een onderdeel. Elk onderdeel bestaat ook als klein lab met een eigen tegel; de voortgang is dezelfde. Uitleg geeft de regel met voorbeelden. Oefenen heeft drie stappen: herkennen (aanklikken), kiezen en zelf invullen. Een ronde is tien zinnen; acht zonder fout is <i>gehaald</i>. Na een fout krijgt de leerling een hint en één nieuwe poging (niet bij een keuze uit twee). Vrij proberen geeft feedback zonder score. Kies <i>Alle onderdelen door elkaar</i> om te mengen. In Oefenen krijgen onderdelen met fouten voorrang in de volgende mixronde. <i>Grammatica in context</i> gebruikt eigen korte boodschappen voor zinsontleding, woordsoorten, tijden, foutenanalyse en woordvolgorde.</p>
+    <p><b>Opbouw.</b> Alle onderdelen van {t['alles_van']} voor de onderbouw in één lab. Kies bovenaan een onderdeel. Elk onderdeel bestaat ook als klein lab met een eigen tegel; de voortgang is dezelfde. Uitleg geeft de regel met voorbeelden. {alles_vormen(vak)} Een ronde is tien zinnen; acht zonder fout is <i>gehaald</i>. Na een fout krijgt de leerling een hint en één nieuwe poging (niet bij een keuze uit twee). Vrij proberen geeft feedback zonder score. Kies <i>Alle onderdelen door elkaar</i> om te mengen. In Oefenen krijgen onderdelen met fouten voorrang in de volgende mixronde. <i>Grammatica in context</i> gebruikt eigen korte boodschappen voor zinsontleding, woordsoorten, tijden, foutenanalyse en woordvolgorde.</p>
     <p><b>Delen.</b> Een link naar één onderdeel: voeg <code>?onderdeel=</code> met de naam van het kleine lab toe, bijvoorbeeld <code>index.html?onderdeel={labs[0][1]}</code>.</p>
     <p><b>Zinnen.</b> De zinnen zijn voor Oefenlab geschreven met een AI-assistent (Claude) en nog niet door een docent {t['naam']} nagekeken. Aantal zinnen in dit onderdeel: <span id="docent-aantal"></span>. Ziet u een fout? Geef die door aan de maker van de site.</p>{voorlezen(t)}
     <p><b>Invullen.</b> {t['invullen']}</p>
