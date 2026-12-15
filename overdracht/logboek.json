@@ -8612,5 +8612,26 @@
       "geschiedenis/tijdreislab/oefenen.js",
       "geschiedenis/tijdreislab/oude-kaarten.js"
     ]
+  },
+  {
+    "id": "nt2-vakwoorden",
+    "publicatiedatum": null,
+    "titel": "Nederlands leren (NT2): vakwoorden voor vmbo 3 en 4",
+    "omschrijving": "Nieuw bij Niveau: Vakwoorden vmbo 3–4. Zes lessen met woorden en zinnen voor Zorg en welzijn, Economie en ondernemen en Media en ICT, met taalsteun in zes talen en voorgelezen voorbeeldzinnen. Gebaseerd op NT2 Taalspellen van Herman Boerma.",
+    "vak": "nederlands",
+    "lab": "nederlands/taallabs/nt2/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1675
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/taallabs/nt2/lessen.js",
+      "nederlands/taallabs/nt2/app.js",
+      "nederlands/taallabs/nt2/audio/vak-zorg-1.mp3"
+    ]
   }
 ]
