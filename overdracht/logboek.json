@@ -7445,7 +7445,7 @@
   },
   {
     "id": "schaallab-detailbeelden",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-14",
     "titel": "Bekijk de wereld van atoom tot heelal",
     "omschrijving": "Bekijk bij de maten echte foto’s, ruimtewaarnemingen en wetenschappelijke modellen met bron en licentie. Filter op objecten met beeld; de oorspronkelijke schaal blijft ongewijzigd.",
     "vak": "natuurkunde",
@@ -7456,8 +7456,8 @@
     "prs": [
       1556
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
+    "status": "gepubliceerd",
+    "publicatiebewijs": "SFTP-run 49355206287 (e3c2a0d6c2ce92663e38c39ef4d31371dfb128c0). Werkelijke sitebestanden (7) op beide hostnamen op 15 december 2026 bytegelijk geverifieerd met live commit e71bc5be3dd64a746bf59f24aa42db321dfd9d94.",
     "bewijsbestanden": [
       "natuurkunde/schaallab/index.html",
       "natuurkunde/schaallab/schaallab.js",
@@ -7470,7 +7470,7 @@
   },
   {
     "id": "krachten-tekenen-resterende-realistische-beelden",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-14",
     "titel": "Krachten tekenen met vernieuwde beelden",
     "omschrijving": "Gebruik ook de vernieuwde boot, slee, helling, herkenbeelden en een duidelijk afleesbare veerunster. De krachtpijlen blijven op schaal en grijpen aan op de juiste plek.",
     "vak": "natuurkunde",
@@ -7481,8 +7481,8 @@
     "prs": [
       1557
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
+    "status": "gepubliceerd",
+    "publicatiebewijs": "SFTP-run 49361990259 (be2c1e9755b3d388aefc7f29df796050448fb7ec). Werkelijke sitebestanden (6) op beide hostnamen op 15 december 2026 bytegelijk geverifieerd met live commit e71bc5be3dd64a746bf59f24aa42db321dfd9d94.",
     "bewijsbestanden": [
       "img/krachten-tekenen.jpg",
       "natuurkunde/krachten/krachten-tekenen.html",
@@ -7816,7 +7816,7 @@
   },
   {
     "id": "boerenlab-groningen-gamebeelden",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-15",
     "titel": "Boer in Groningen: nieuwe spelbeelden",
     "omschrijving": "De boerderij heeft een nieuwe, gedetailleerde spelwereld met echte beeldlagen voor gewassen, koeien, familie en investeringen. Groei, oogst en misoogst zijn zichtbaar; de spelregels blijven hetzelfde.",
     "vak": "aardrijkskunde",
@@ -7827,8 +7827,8 @@
     "prs": [
       1632
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
+    "status": "gepubliceerd",
+    "publicatiebewijs": "SFTP-run 49407722182 (5568a3340bf747c3e83c6b59e4f65779a2934d10). Werkelijke sitebestanden (33) op beide hostnamen op 15 december 2026 bytegelijk geverifieerd met live commit e71bc5be3dd64a746bf59f24aa42db321dfd9d94.",
     "bewijsbestanden": [
       "aardrijkskunde/boerenlab-groningen.html",
       "img/boerenlab-groningen.jpg",
@@ -7867,7 +7867,7 @@
   },
   {
     "id": "boerenlab-sahel-gamebeelden",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-15",
     "titel": "Boer in de Sahel: nieuwe spelbeelden",
     "omschrijving": "De boerderij heeft een nieuwe, gedetailleerde spelwereld met eigen gewassen, dieren, familie en gebouwen. Groei, oogst en misoogst zijn zichtbaar; de waterput en dorpsprojecten verschijnen bij aankoop.",
     "vak": "aardrijkskunde",
@@ -7878,8 +7878,8 @@
     "prs": [
       1632
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
+    "status": "gepubliceerd",
+    "publicatiebewijs": "SFTP-run 49407722182 (5568a3340bf747c3e83c6b59e4f65779a2934d10). Werkelijke sitebestanden (42) op beide hostnamen op 15 december 2026 bytegelijk geverifieerd met live commit e71bc5be3dd64a746bf59f24aa42db321dfd9d94.",
     "bewijsbestanden": [
       "aardrijkskunde/boerenlab-sahel.html",
       "img/boerenlab.jpg",
@@ -7967,7 +7967,7 @@
   },
   {
     "id": "ecosystemen-gamebeelden",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-15",
     "titel": "Ecosystemen: nieuw beeld voor bos, Noordzee en sloot",
     "omschrijving": "De leefomgevingen laten nu met realistische, getekende beelden zien hoe begroeiing en leefgebied veranderen. Op de soortkaarten en in het voedselweb herken je dieren, planten en microscopisch kleine soorten aan hun illustratie.",
     "vak": "biologie",
@@ -7978,8 +7978,8 @@
     "prs": [
       1647
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
+    "status": "gepubliceerd",
+    "publicatiebewijs": "SFTP-run 49528392710 (5f953df56ee18a1ac2038d90e34c800c63b0c7e0). Werkelijke sitebestanden (5) op beide hostnamen op 15 december 2026 bytegelijk geverifieerd met live commit e71bc5be3dd64a746bf59f24aa42db321dfd9d94.",
     "bewijsbestanden": [
       "biologie/ecosysteemlab.html",
       "biologie/ecosysteemlab-beeld/bos.webp",
@@ -7990,7 +7990,7 @@
   },
   {
     "id": "krachten-beeldronde",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-15",
     "titel": "Krachten: realistischere situaties",
     "omschrijving": "Krachtensituaties tonen nu herkenbare voorwerpen en materialen. De krachtpijlen, schaal en meetstrepen blijven interactief, en de overzichtstegels zijn vernieuwd.",
     "vak": "natuurkunde",
@@ -8001,8 +8001,8 @@
     "prs": [
       1649
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
+    "status": "gepubliceerd",
+    "publicatiebewijs": "SFTP-run 49528999297 (e71bc5be3dd64a746bf59f24aa42db321dfd9d94). Werkelijke sitebestanden (22) op beide hostnamen op 15 december 2026 bytegelijk geverifieerd met live commit e71bc5be3dd64a746bf59f24aa42db321dfd9d94.",
     "bewijsbestanden": [
       "img/krachten-samenstellen.jpg",
       "img/veren-krachtmeters.jpg",
@@ -8030,7 +8030,7 @@
   },
   {
     "id": "druk-realistische-beelden",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-15",
     "titel": "Druk: nieuwe voorwerpen en materiaalbeelden",
     "omschrijving": "Vergelijk acht realistischer getekende situaties, zoals schoenen en sneeuwschoenen of enkele en dubbele trekkerbanden. De blauwe contactvlakken, oranje krachten en meetwaarden blijven veranderen tijdens de proef.",
     "vak": "natuurkunde",
@@ -8041,8 +8041,8 @@
     "prs": [
       1649
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
+    "status": "gepubliceerd",
+    "publicatiebewijs": "SFTP-run 49528999297 (e71bc5be3dd64a746bf59f24aa42db321dfd9d94). Werkelijke sitebestanden (19) op beide hostnamen op 15 december 2026 bytegelijk geverifieerd met live commit e71bc5be3dd64a746bf59f24aa42db321dfd9d94.",
     "bewijsbestanden": [
       "img/druk.jpg",
       "natuurkunde/druk-beeld/aarde.webp",
@@ -8067,7 +8067,7 @@
   },
   {
     "id": "drijven-beeldronde",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-15",
     "titel": "Drijven en zinken: realistischere proeven",
     "omschrijving": "Bekijk vernieuwde materiaalbeelden, een opengewerkte duikboot en een krachtmeter. Het ondergedompelde deel van het blok komt overeen met je instelling en op de bodem zie je ook de normaalkracht.",
     "vak": "natuurkunde",
@@ -8078,8 +8078,8 @@
     "prs": [
       1649
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
+    "status": "gepubliceerd",
+    "publicatiebewijs": "SFTP-run 49528999297 (e71bc5be3dd64a746bf59f24aa42db321dfd9d94). Werkelijke sitebestanden (15) op beide hostnamen op 15 december 2026 bytegelijk geverifieerd met live commit e71bc5be3dd64a746bf59f24aa42db321dfd9d94.",
     "bewijsbestanden": [
       "img/drijvenlab.jpg",
       "natuurkunde/drijvenlab/beeld/duikboot.webp",
@@ -8233,6 +8233,28 @@
       "natuurkunde/kracht-en-beweging/beeld/toren.webp",
       "natuurkunde/kracht-en-beweging/beeld/weg.webp",
       "natuurkunde/kracht-en-beweging/beeld/werkplaats.webp"
+    ]
+  },
+  {
+    "id": "waterlab-smelten-verdampen-loep",
+    "publicatiedatum": "2026-12-09",
+    "titel": "Waterlab: kijk hoe ijs smelt en water verdampt",
+    "omschrijving": "Het vergrootglas laat ijs en vloeibaar water tegelijk zien. Kies het oppervlak om watermoleculen ook onder het kookpunt als damp te zien ontsnappen. In 2D en 3D zie je dezelfde verandering.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/waterlab/index.html",
+    "onderdeel": null,
+    "url": "natuurkunde/waterlab/?onderdeel=fasen&tab=vrij",
+    "type": "verbeterd",
+    "prs": [
+      1225
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "SFTP-run 48397408779 (ee8a395a264136ebf961be00a6be51ea4babce1e). Werkelijke sitebestanden (4) op beide hostnamen op 15 december 2026 bytegelijk geverifieerd met live commit e71bc5be3dd64a746bf59f24aa42db321dfd9d94.",
+    "bewijsbestanden": [
+      "natuurkunde/waterlab/index.html",
+      "natuurkunde/waterlab/waterlab.js",
+      "natuurkunde/waterlab/overgangsloep.js",
+      "natuurkunde/waterlab/ruimte3d.js"
     ]
   }
 ]

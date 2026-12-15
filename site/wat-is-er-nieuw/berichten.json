@@ -1,5 +1,85 @@
 [
   {
+    "id": "drijven-beeldronde",
+    "publicatiedatum": "2026-12-15",
+    "vak": "natuurkunde",
+    "type": "verbeterd",
+    "titel": "Drijven en zinken: realistischere proeven",
+    "omschrijving": "Bekijk vernieuwde materiaalbeelden, een opengewerkte duikboot en een krachtmeter. Het ondergedompelde deel van het blok komt overeen met je instelling en op de bodem zie je ook de normaalkracht.",
+    "onderdeel": "Drijven en zinken",
+    "url": "natuurkunde/drijvenlab/index.html"
+  },
+  {
+    "id": "druk-realistische-beelden",
+    "publicatiedatum": "2026-12-15",
+    "vak": "natuurkunde",
+    "type": "verbeterd",
+    "titel": "Druk: nieuwe voorwerpen en materiaalbeelden",
+    "omschrijving": "Vergelijk acht realistischer getekende situaties, zoals schoenen en sneeuwschoenen of enkele en dubbele trekkerbanden. De blauwe contactvlakken, oranje krachten en meetwaarden blijven veranderen tijdens de proef.",
+    "onderdeel": "Druk",
+    "url": "natuurkunde/druk.html"
+  },
+  {
+    "id": "krachten-beeldronde",
+    "publicatiedatum": "2026-12-15",
+    "vak": "natuurkunde",
+    "type": "verbeterd",
+    "titel": "Krachten: realistischere situaties",
+    "omschrijving": "Krachtensituaties tonen nu herkenbare voorwerpen en materialen. De krachtpijlen, schaal en meetstrepen blijven interactief, en de overzichtstegels zijn vernieuwd.",
+    "onderdeel": "Krachten samenstellen",
+    "url": "natuurkunde/krachten/krachten-samenstellen.html"
+  },
+  {
+    "id": "ecosystemen-gamebeelden",
+    "publicatiedatum": "2026-12-15",
+    "vak": "biologie",
+    "type": "verbeterd",
+    "titel": "Ecosystemen: nieuw beeld voor bos, Noordzee en sloot",
+    "omschrijving": "De leefomgevingen laten nu met realistische, getekende beelden zien hoe begroeiing en leefgebied veranderen. Op de soortkaarten en in het voedselweb herken je dieren, planten en microscopisch kleine soorten aan hun illustratie.",
+    "onderdeel": "Ecosystemen",
+    "url": "biologie/ecosysteemlab.html"
+  },
+  {
+    "id": "boerenlab-sahel-gamebeelden",
+    "publicatiedatum": "2026-12-15",
+    "vak": "aardrijkskunde",
+    "type": "verbeterd",
+    "titel": "Boer in de Sahel: nieuwe spelbeelden",
+    "omschrijving": "De boerderij heeft een nieuwe, gedetailleerde spelwereld met eigen gewassen, dieren, familie en gebouwen. Groei, oogst en misoogst zijn zichtbaar; de waterput en dorpsprojecten verschijnen bij aankoop.",
+    "onderdeel": "Boer in de Sahel",
+    "url": "aardrijkskunde/boerenlab-sahel.html"
+  },
+  {
+    "id": "boerenlab-groningen-gamebeelden",
+    "publicatiedatum": "2026-12-15",
+    "vak": "aardrijkskunde",
+    "type": "verbeterd",
+    "titel": "Boer in Groningen: nieuwe spelbeelden",
+    "omschrijving": "De boerderij heeft een nieuwe, gedetailleerde spelwereld met echte beeldlagen voor gewassen, koeien, familie en investeringen. Groei, oogst en misoogst zijn zichtbaar; de spelregels blijven hetzelfde.",
+    "onderdeel": "Boer in Groningen",
+    "url": "aardrijkskunde/boerenlab-groningen.html"
+  },
+  {
+    "id": "krachten-tekenen-resterende-realistische-beelden",
+    "publicatiedatum": "2026-12-14",
+    "vak": "natuurkunde",
+    "type": "verbeterd",
+    "titel": "Krachten tekenen met vernieuwde beelden",
+    "omschrijving": "Gebruik ook de vernieuwde boot, slee, helling, herkenbeelden en een duidelijk afleesbare veerunster. De krachtpijlen blijven op schaal en grijpen aan op de juiste plek.",
+    "onderdeel": "Krachten tekenen",
+    "url": "natuurkunde/krachten/krachten-tekenen.html"
+  },
+  {
+    "id": "schaallab-detailbeelden",
+    "publicatiedatum": "2026-12-14",
+    "vak": "natuurkunde",
+    "type": "verbeterd",
+    "titel": "Bekijk de wereld van atoom tot heelal",
+    "omschrijving": "Bekijk bij de maten echte foto’s, ruimtewaarnemingen en wetenschappelijke modellen met bron en licentie. Filter op objecten met beeld; de oorspronkelijke schaal blijft ongewijzigd.",
+    "onderdeel": "Van atoom tot heelal",
+    "url": "natuurkunde/schaallab/index.html"
+  },
+  {
     "id": "industriele-meettechniek-nieuw",
     "publicatiedatum": "2026-12-13",
     "vak": "techniek",
@@ -408,6 +488,16 @@
     "omschrijving": "Verander de concentratie buiten een cel. Volg het water en bekijk hoe een cel zwelt, krimpt of loskomt van de celwand.",
     "onderdeel": "Osmose",
     "url": "biologie/osmose/osmoselab.html"
+  },
+  {
+    "id": "waterlab-smelten-verdampen-loep",
+    "publicatiedatum": "2026-12-09",
+    "vak": "natuurkunde",
+    "type": "verbeterd",
+    "titel": "Waterlab: kijk hoe ijs smelt en water verdampt",
+    "omschrijving": "Het vergrootglas laat ijs en vloeibaar water tegelijk zien. Kies het oppervlak om watermoleculen ook onder het kookpunt als damp te zien ontsnappen. In 2D en 3D zie je dezelfde verandering.",
+    "onderdeel": "Water",
+    "url": "natuurkunde/waterlab/?onderdeel=fasen&tab=vrij"
   },
   {
     "id": "2026-12-reactiemechanismen-vwo",
