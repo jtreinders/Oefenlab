@@ -8848,5 +8848,57 @@
       "natuurkunde/schaallab/schaallab.js",
       "natuurkunde/schaallab/waarnemingen.js"
     ]
+  },
+  {
+    "id": "industriele-revolutie-historisch-beeld",
+    "publicatiedatum": null,
+    "titel": "Industriële revolutie: de stad in historisch beeld",
+    "omschrijving": "Bekijk de groei van een Britse textielstad en Enschede met historisch passende gebouwen, vervoer en landschappen. Vier gedateerde reconstructies en negen geïllustreerde tijdlijnpunten, waaronder een echte prent over het Kinderwetje, geven context bij het interactieve model.",
+    "vak": "geschiedenis",
+    "lab": "geschiedenis/industriele-revolutie/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1708
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "geschiedenis/industriele-revolutie/app.js",
+      "geschiedenis/industriele-revolutie/beeld.css",
+      "geschiedenis/industriele-revolutie/beeld/brits-huis.webp",
+      "geschiedenis/industriele-revolutie/beeld/britse-molen.webp",
+      "geschiedenis/industriele-revolutie/beeld/context-brits-laat.webp",
+      "geschiedenis/industriele-revolutie/beeld/context-brits-vroeg.webp",
+      "geschiedenis/industriele-revolutie/beeld/context-twents-laat.webp",
+      "geschiedenis/industriele-revolutie/beeld/context-twents-vroeg.webp",
+      "geschiedenis/industriele-revolutie/beeld/jonge-arbeider.webp",
+      "geschiedenis/industriele-revolutie/beeld/landschap-brits.webp",
+      "geschiedenis/industriele-revolutie/beeld/landschap-twente.webp",
+      "geschiedenis/industriele-revolutie/beeld/paard-en-wagen.webp",
+      "geschiedenis/industriele-revolutie/beeld/tijd-arbeidswet.webp",
+      "geschiedenis/industriele-revolutie/beeld/tijd-factory-act.webp",
+      "geschiedenis/industriele-revolutie/beeld/tijd-kinderwetje.webp",
+      "geschiedenis/industriele-revolutie/beeld/tijd-leerplicht.webp",
+      "geschiedenis/industriele-revolutie/beeld/tijd-mechanisatie.webp",
+      "geschiedenis/industriele-revolutie/beeld/tijd-mines-act.webp",
+      "geschiedenis/industriele-revolutie/beeld/tijd-spoor-brits.webp",
+      "geschiedenis/industriele-revolutie/beeld/tijd-spoor-twente.webp",
+      "geschiedenis/industriele-revolutie/beeld/tijd-twente.webp",
+      "geschiedenis/industriele-revolutie/beeld/trein-laat.webp",
+      "geschiedenis/industriele-revolutie/beeld/trein-vroeg.webp",
+      "geschiedenis/industriele-revolutie/beeld/trekschuit.webp",
+      "geschiedenis/industriele-revolutie/beeld/twents-huis.webp",
+      "geschiedenis/industriele-revolutie/beeld/twentse-spinnerij.webp",
+      "geschiedenis/industriele-revolutie/beeld/twentse-weverij.webp",
+      "geschiedenis/industriele-revolutie/beeld/watermolen.webp",
+      "geschiedenis/industriele-revolutie/beeld/weefgetouw.webp",
+      "geschiedenis/industriele-revolutie/historisch-beeld.js",
+      "geschiedenis/industriele-revolutie/index.html",
+      "geschiedenis/industriele-revolutie/stadsbeeld.js",
+      "geschiedenis/industriele-revolutie/tegel.jpg",
+      "img/industriele-revolutie.jpg"
+    ]
   }
 ]
