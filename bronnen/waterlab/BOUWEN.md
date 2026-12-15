@@ -11,6 +11,8 @@ Er is **geen bouwstap**: de bestanden in `site/natuurkunde/waterlab/` zijn de br
 | `warmte.js` | Het warmtemodel: ijs, water en damp, brander, warmteverlies, zout (smeltpunt −10 °C), ijken. Geen DOM. |
 | `waterlab.js` | Alles op het scherm: vijf beelden (bekerglas op de brander, thermometer, faseovergangen, neerslag, fasebalk), het diagram, het vergrootglas, en Oefenen, Vrij proberen en Uitleg. |
 
+| `beeldstijl.js` | Visuele lagen van glaswerk, gaas/driepoot, ijs, belletjes, condensnevel en thermometer; geen warmtemodel of meetwaarden. |
+
 ## Waar je wat aanpast
 
 - **Onderdelen van het leerpad**: `ONDERDELEN` bovenin `waterlab.js`.
@@ -26,9 +28,9 @@ Voortgang: `localStorage` met sleutels `waterlab-…`. De oude sleutel `waterlab
 ## Testen
 
 ```sh
-node --test bronnen/waterlab/tests/warmte.test.mjs     # warmtemodel, < 1 s
+node --test bronnen/waterlab/tests/*.test.mjs           # warmtemodel, deeltjes en visuele regressies
 node bronnen/waterlab/tests/browser.cjs                # alleen op verzoek van JT of vóór een merge
-python3 bronnen/waterlab/tests/card.py                  # kaartplaatje opnieuw maken
+python3 bronnen/waterlab/tests/card.py                  # kandidaat; vervang de gekozen fototegel niet zonder akkoord
 ```
 De browsertest doet per onderdeel een ronde van 6 vragen foutloos, opent Vrij proberen en alle uitlegstappen,
 op 1280 en 390 px. Zet `CHROME=/pad/naar/chrome` als Playwright geen eigen Chromium heeft.
