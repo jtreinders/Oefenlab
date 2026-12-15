@@ -7966,6 +7966,29 @@
     ]
   },
   {
+    "id": "ecosystemen-gamebeelden",
+    "publicatiedatum": null,
+    "titel": "Ecosystemen: nieuw beeld voor bos, Noordzee en sloot",
+    "omschrijving": "De leefomgevingen laten nu met realistische, getekende beelden zien hoe begroeiing en leefgebied veranderen. Op de soortkaarten en in het voedselweb herken je dieren, planten en microscopisch kleine soorten aan hun illustratie.",
+    "vak": "biologie",
+    "lab": "biologie/ecosysteemlab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1647
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/ecosysteemlab.html",
+      "biologie/ecosysteemlab-beeld/bos.webp",
+      "biologie/ecosysteemlab-beeld/noordzee.webp",
+      "biologie/ecosysteemlab-beeld/weide.webp",
+      "img/ecosysteemlab.jpg"
+    ]
+  },
+  {
     "id": "krachten-beeldronde",
     "publicatiedatum": null,
     "titel": "Krachten: realistischere situaties",
