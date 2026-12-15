@@ -8905,7 +8905,7 @@
     "id": "druk-aangrijpingspunt",
     "publicatiedatum": null,
     "titel": "Druk: de krachtpijl begint op de juiste plek",
-    "omschrijving": "De pijl begint nu bij het aangrijpingspunt van de kracht, met een stip erbij. Bij een blok of schoen is dat het zwaartepunt van het voorwerp, bij een mes of punaise de plek waar je duwt.",
+    "omschrijving": "De pijl laat nu de kracht op de ondergrond zien. Hij begint bij het contactvlak, met een stip op het aangrijpingspunt.",
     "vak": "natuurkunde",
     "lab": "natuurkunde/druk.html",
     "onderdeel": null,
