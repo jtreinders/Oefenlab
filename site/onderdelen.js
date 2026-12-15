@@ -505,14 +505,14 @@ window.ONDERDELEN = [
   {
     vak: "nederlands", onderwerp: "nt2",
     titel: "Gesprekken voeren", soort: "Lab", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
-    tekst: "Oefen korte Nederlandse gesprekken, zoals in een winkel, op school of bij de dokter.", zoektekst: "Gesprekken voeren voor nieuwkomers (NT2): twaalf situaties van A1 tot B1, zoals kennismaken, winkelen, het openbaar vervoer en de dokter. Kies een reactie of schrijf je eigen antwoord en luister naar je zin.",
+    tekst: "Oefen korte Nederlandse gesprekken, zoals in een winkel, op school of bij de dokter.", zoektekst: "Gesprekken voeren voor nieuwkomers (NT2): dertig situaties van A1 tot B1, zoals kennismaken, winkelen, het openbaar vervoer en de dokter. Kies een reactie of schrijf je eigen antwoord en luister naar je zin.",
     plaatje: "img/gesprek.jpg",
     bestand: "nederlands/taallabs/gesprek/index.html?taal=nl"
   },
   {
     vak: "nederlands", onderwerp: "spreken",
     titel: "Gesprekken voeren", soort: "Lab", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
-    tekst: "Reageer in korte gesprekken, zoals in een winkel of bij de dokter. Ook voor Engels, Duits en Frans.", zoektekst: "Oefen gesprekken voeren in twaalf situaties van A1 tot B1, zoals in een restaurant, bij een loket of bij de dokter. Kies een reactie of schrijf je eigen antwoord. In het Nederlands, Engels, Duits en Frans.",
+    tekst: "Reageer in korte gesprekken, zoals in een winkel of bij de dokter. Ook voor Engels, Duits en Frans.", zoektekst: "Oefen gesprekken voeren in dertig situaties van A1 tot B1, zoals in een restaurant, bij een loket of bij de dokter. Kies een reactie of schrijf je eigen antwoord. In het Nederlands, Engels, Duits en Frans.",
     plaatje: "img/gesprek.jpg",
     bestand: "nederlands/taallabs/gesprek/index.html"
   },
@@ -533,7 +533,7 @@ window.ONDERDELEN = [
   {
     vak: "engels", onderwerp: "spreken",
     titel: "Gesprekken voeren", soort: "Lab", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
-    tekst: "Reageer in korte Engelse gesprekken, zoals in een winkel of bij de dokter.", zoektekst: "Oefen gesprekken voeren in het Engels in twaalf situaties van A1 tot B1, zoals in een restaurant, bij een loket of bij de dokter. Kies een reactie of schrijf je eigen antwoord. Met voorbeeldaudio.",
+    tekst: "Reageer in korte Engelse gesprekken, zoals in een winkel of bij de dokter.", zoektekst: "Oefen gesprekken voeren in het Engels in dertig situaties van A1 tot B1, zoals in een restaurant, bij een loket of bij de dokter. Kies een reactie of schrijf je eigen antwoord. Met voorbeeldaudio.",
     plaatje: "img/gesprek-en.jpg",
     bestand: "nederlands/taallabs/gesprek/index.html?taal=en"
   },
@@ -554,7 +554,7 @@ window.ONDERDELEN = [
   {
     vak: "frans", onderwerp: "spreken",
     titel: "Gesprekken voeren", soort: "Lab", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
-    tekst: "Reageer in korte Franse gesprekken, zoals in een winkel of bij de dokter.", zoektekst: "Oefen gesprekken voeren in het Frans in twaalf situaties van A1 tot B1, zoals in een restaurant, bij een loket of bij de dokter. Kies een reactie of schrijf je eigen antwoord. Met voorbeeldaudio.",
+    tekst: "Reageer in korte Franse gesprekken, zoals in een winkel of bij de dokter.", zoektekst: "Oefen gesprekken voeren in het Frans in dertig situaties van A1 tot B1, zoals in een restaurant, bij een loket of bij de dokter. Kies een reactie of schrijf je eigen antwoord. Met voorbeeldaudio.",
     plaatje: "img/gesprek-fr.jpg",
     bestand: "nederlands/taallabs/gesprek/index.html?taal=fr"
   },
@@ -575,7 +575,7 @@ window.ONDERDELEN = [
   {
     vak: "duits", onderwerp: "spreken",
     titel: "Gesprekken voeren", soort: "Lab", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
-    tekst: "Reageer in korte Duitse gesprekken, zoals in een winkel of bij de dokter.", zoektekst: "Oefen gesprekken voeren in het Duits in twaalf situaties van A1 tot B1, zoals in een restaurant, bij een loket of bij de dokter. Kies een reactie of schrijf je eigen antwoord. Met voorbeeldaudio.",
+    tekst: "Reageer in korte Duitse gesprekken, zoals in een winkel of bij de dokter.", zoektekst: "Oefen gesprekken voeren in het Duits in dertig situaties van A1 tot B1, zoals in een restaurant, bij een loket of bij de dokter. Kies een reactie of schrijf je eigen antwoord. Met voorbeeldaudio.",
     plaatje: "img/gesprek-de.jpg",
     bestand: "nederlands/taallabs/gesprek/index.html?taal=de"
   },
