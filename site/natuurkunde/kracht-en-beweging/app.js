@@ -19,6 +19,25 @@ const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const INK = '#1d2433';
 const KL = {aandrijf: '#15803d', lucht: '#1d4fd8', rol: '#6d28d9', rem: '#b3261e', net: INK, Ez: '#1d4fd8', Ek: '#c2410c', Q: '#7d8899', W: '#15803d', zw: '#6d28d9', hijs: '#15803d'};
 
+/* Fotolagen maken de scène herkenbaar; de tekening blijft het reservebeeld.
+   Ook zonder netwerk blijven meetlatten, raakpunten en bedieningen gelijk. */
+const BEELD_MAP = new URL('./beeld/', import.meta.url);
+const beeldStatus = new Map();
+function beeldBestand(naam) {
+  if (!beeldStatus.has(naam)) {
+    const url = new URL(naam + '.webp', BEELD_MAP).href;
+    const img = new Image();
+    beeldStatus.set(naam, false);
+    img.onload = () => { beeldStatus.set(naam, img); tekenAlles(); };
+    img.src = url;
+  }
+  return beeldStatus.get(naam)?.src;
+}
+function foto(naam, x, y, w, h, opacity = 1, exact = false) {
+  const url = beeldBestand(naam);
+  return url ? `<image aria-hidden="true" data-scene-art="${naam}" pointer-events="none" x="${x}" y="${y}" width="${w}" height="${h}" opacity="${opacity}" preserveAspectRatio="${exact ? 'none' : 'xMidYMid slice'}" href="${esc(url)}"/>` : '';
+}
+
 /* ---------- tekenhulpjes ---------- */
 function pijl(x, y, dx, dy, kl, tekst, o = {}) {
   let L = Math.hypot(dx, dy); if (L < 2) return '';
@@ -100,11 +119,11 @@ const rit = {
   klaar: D => D.t > 240 || (D.vast && D.t > 8),
   teken(D) {
     const V = D.V, I = D.inst, s = D.st.s, v = D.st.v, pxm = V.pxm, XV = 300, X = wx => XV + (wx - s) * pxm;
-    let w = `<rect x="0" y="0" width="800" height="${GR}" fill="#eef4fa"/>`;
+    let w = `<rect x="0" y="0" width="800" height="${GR}" fill="${beeldBestand('weg') ? 'none' : '#eef4fa'}"/>`;
     // achtergrond: heuvels en bomen (parallax), lantaarnpalen
-    w += `<path d="M0 ${GR - 40} Q160 ${GR - 120} 330 ${GR - 60} T660 ${GR - 70} T800 ${GR - 50} V${GR} H0 Z" fill="#dbe7d3"/>`;
+    if (!beeldBestand('weg')) w += `<path d="M0 ${GR - 40} Q160 ${GR - 120} 330 ${GR - 60} T660 ${GR - 70} T800 ${GR - 50} V${GR} H0 Z" fill="#dbe7d3"/>`;
     const par = (stapM, p, fn) => { const sp = s * p, k0 = Math.floor((sp - 340 / pxm) / stapM) - 1, k1 = Math.ceil((sp + 520 / pxm) / stapM) + 1; for (let k = k0; k <= k1; k++) w += fn(XV + (k * stapM - sp) * pxm); };
-    par(V.paal * 3, .5, x => omgeving.boom(x, GR - 18, 90 * Math.min(1, V.schaal + .1)));
+    if (!beeldBestand('weg')) par(V.paal * 3, .5, x => omgeving.boom(x, GR - 18, 90 * Math.min(1, V.schaal + .1)));
     par(V.paal * 4, 1, x => omgeving.lantaarnpaal(x, GR - 2, 150));
     // weg
     w += `<rect x="0" y="${GR - 4}" width="800" height="6" fill="#b7bfca"/><rect x="0" y="${GR + 2}" width="800" height="40" fill="#5f6875"/>`;
@@ -165,7 +184,7 @@ const trek = {
   klaar: D => D.t >= D.T - 1e-9,
   teken(D) {
     const P = D.p, X0 = 120, X1 = 740, X = s => X0 + s / D.sMax * (X1 - X0), lat = stap(D.sMax, 8);
-    let w = `<rect x="0" y="0" width="800" height="340" fill="#eef4fa"/>`;
+    let w = `<rect x="0" y="0" width="800" height="340" fill="${beeldBestand('weg') ? 'none' : '#eef4fa'}"/>`;
     const banen = [{y: 140, vt: 'auto', m: P.m1, naam: 'auto', schaal: .5, halve: 46}, {y: 300, vt: 'vrachtwagen', m: P.m2, naam: 'vrachtwagen', schaal: .42, halve: 63}];
     banen.forEach((b, i) => {
       const st = D.st[i], a = trek.a(D, i);
@@ -226,7 +245,7 @@ const puck = {
     const R = RINK, st = D.st;
     let w = `<rect x="0" y="0" width="800" height="340" fill="#dde6ef"/>`;
     w += `<rect x="${R.x0 - 6}" y="${R.y0 - 6}" width="${R.x1 - R.x0 + 12}" height="${R.y1 - R.y0 + 12}" rx="70" fill="#f7fbff" stroke="#c2410c" stroke-width="6"/>`;
-    w += `<rect x="${R.x0}" y="${R.y0}" width="${R.x1 - R.x0}" height="${R.y1 - R.y0}" rx="64" fill="${D.p.ruw ? '#eef0e8' : '#f4f9fd'}" stroke="#fff" stroke-width="2"/>`;
+    w += `<defs><linearGradient id="scene-stroef" x2="0%" y2="100%"><stop stop-color="#f2f1e8"/><stop offset="1" stop-color="#d6dbcd"/></linearGradient><linearGradient id="scene-ijs" x2="16%" y2="100%"><stop stop-color="#fafdff"/><stop offset=".48" stop-color="#e1eef6"/><stop offset=".58" stop-color="#f5fbff"/><stop offset="1" stop-color="#deedf5"/></linearGradient></defs><rect x="${R.x0}" y="${R.y0}" width="${R.x1 - R.x0}" height="${R.y1 - R.y0}" rx="64" fill="${D.p.ruw ? 'url(#scene-stroef)' : 'url(#scene-ijs)'}" stroke="#fff" stroke-width="2"/>`;
     w += `<line x1="400" y1="${R.y0}" x2="400" y2="${R.y1}" stroke="#d1124e" stroke-width="5" opacity=".7"/><line x1="270" y1="${R.y0}" x2="270" y2="${R.y1}" stroke="#1d4fd8" stroke-width="5" opacity=".6"/><line x1="530" y1="${R.y0}" x2="530" y2="${R.y1}" stroke="#1d4fd8" stroke-width="5" opacity=".6"/>`;
     w += `<circle cx="400" cy="170" r="44" fill="none" stroke="#1d4fd8" stroke-width="2" opacity=".5"/><circle cx="400" cy="170" r="4" fill="#1d4fd8" opacity=".6"/>`;
     for (const [x, y] of [[150, 100], [150, 240], [650, 100], [650, 240]]) w += `<circle cx="${x}" cy="${y}" r="34" fill="none" stroke="#d1124e" stroke-width="2" opacity=".45"/><circle cx="${x}" cy="${y}" r="4" fill="#d1124e" opacity=".55"/>`;
@@ -254,10 +273,10 @@ function duwer(x, y, fase) {
     return `<path d="M${f1(heup.x)} ${f1(heup.y)} L${f1(kx)} ${f1(ky)} L${f1(vx)} ${f1(vy)}" stroke="${achter ? '#22304a' : '#2f3a4f'}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M${f1(vx - 3)} ${f1(vy)} l14 0" stroke="${INK}" stroke-width="6" stroke-linecap="round"/>`;
   };
   return been(Math.PI, true) +
-    `<path d="M${f1(sch.x)} ${f1(sch.y)} L${f1(x + 2)} ${f1(y - 96)} L${f1(x + 16)} ${f1(y - 88)}" stroke="#b88566" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>` +
+    `<path d="M${f1(sch.x)} ${f1(sch.y)} L${f1(x + 2)} ${f1(y - 96)} L${f1(x + 14)} ${f1(y - 59)}" stroke="#b88566" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>` +
     `<path d="M${f1(heup.x - 8)} ${f1(heup.y + 4)} Q${f1(heup.x - 6)} ${f1(sch.y + 10)} ${f1(sch.x - 4)} ${f1(sch.y - 6)} L${f1(sch.x + 10)} ${f1(sch.y + 6)} Q${f1(heup.x + 18)} ${f1(heup.y - 12)} ${f1(heup.x + 8)} ${f1(heup.y + 6)} Z" fill="#0f766e" stroke="${INK}" stroke-width="1.8"/>` +
     been(0, false) +
-    `<path d="M${f1(sch.x + 2)} ${f1(sch.y + 4)} L${f1(x + 4)} ${f1(y - 94)} L${f1(x + 16)} ${f1(y - 92)}" stroke="url(#vt-huid)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>` +
+    `<path d="M${f1(sch.x + 2)} ${f1(sch.y + 4)} L${f1(x + 4)} ${f1(y - 94)} L${f1(x + 14)} ${f1(y - 65)}" stroke="url(#vt-huid)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>` +
     `<circle cx="${f1(sch.x + 12)}" cy="${f1(sch.y - 16)}" r="11" fill="url(#vt-huid)" stroke="${INK}" stroke-width="1.5"/><path d="M${f1(sch.x + 2)} ${f1(sch.y - 20)} Q${f1(sch.x + 10)} ${f1(sch.y - 34)} ${f1(sch.x + 24)} ${f1(sch.y - 20)}" fill="#3a2a20"/>`;
 }
 function kraanTekening(xm, top, grond, trolley) {
@@ -291,13 +310,14 @@ const arbeidD = {
     if (D.soort === 'kist') {
       const gy = 268, X0 = 140, pxm = 56, X = s => X0 + s * pxm, kx = X(D.x);
       w += `<rect x="0" y="0" width="800" height="${gy}" fill="#f1ede6"/><rect x="0" y="${gy}" width="800" height="72" fill="#cdb592"/>`;
+      w += foto('werkplaats', 0, 0, 800, gy, .46);
       for (let x = -40; x < 820; x += 80) w += `<line x1="${x}" y1="${gy}" x2="${x + 30}" y2="${gy + 72}" stroke="#b89c75" stroke-width="2"/>`;
       w += `<g class="as"><line x1="${X0}" y1="${gy + 38}" x2="${X(10)}" y2="${gy + 38}" stroke="${INK}" stroke-width="1.5"/>`;
       for (let k = 0; k <= 10; k++) w += `<line x1="${X(k)}" y1="${gy + 30}" x2="${X(k)}" y2="${gy + 46}" stroke="${INK}"/><text x="${X(k)}" y="${gy + 64}" text-anchor="middle">${k}</text>`;
       w += `<text x="${X(10) + 18}" y="${gy + 43}" class="lbl">s (m)</text></g>`;
       w += `<line x1="${X(D.p.s)}" y1="${gy - 100}" x2="${X(D.p.s)}" y2="${gy}" stroke="#15803d" stroke-width="2" stroke-dasharray="6 5"/><text x="${X(D.p.s)}" y="${gy - 106}" text-anchor="middle" class="scenetxt" style="font-weight:700;fill:#15803d">eindpunt</text>`;
       // kist
-      w += `<g transform="translate(${f1(kx)} ${gy})"><rect x="0" y="-70" width="84" height="70" rx="3" fill="#c6a06a" stroke="${INK}" stroke-width="2"/><path d="M0 -47 H84 M0 -23 H84" stroke="#8d6c43" stroke-width="2"/><path d="M4 -66 L80 -4 M80 -66 L4 -4" stroke="#8d6c43" stroke-width="3" opacity=".6"/></g>`;
+      w += `<g transform="translate(${f1(kx)} ${gy})">${foto('kist', 0, -70, 84, 70, 1, true) || `<rect x="0" y="-70" width="84" height="70" rx="3" fill="#c6a06a" stroke="${INK}" stroke-width="2"/><path d="M0 -47 H84 M0 -23 H84" stroke="#8d6c43" stroke-width="2"/><path d="M4 -66 L80 -4 M80 -66 L4 -4" stroke="#8d6c43" stroke-width="3" opacity=".6"/>`}</g>`;
       w += duwer(kx - 14, gy, D.x / 1.2);
       w += pijl(kx, gy - 40, D.p.F * .45, 0, KL.aandrijf, `duwkracht F = ${N(D.p.F)}`, {anker: 'start', ly: -32, lx: -D.p.F * .45 - 8});
       w += pijl(kx + 84, gy - 4, -D.p.F * .45, 0, KL.rem, `wrijvingskracht ${N(D.p.F)}`, {anker: 'start', lx: D.p.F * .45 + 14, ly: 4});
@@ -305,14 +325,20 @@ const arbeidD = {
     } else {
       const grond = 316, top = 70, pxm = 11.5, ly = grond - D.x * pxm, xl = 560;
       w += `<rect x="0" y="0" width="800" height="${grond}" fill="#eef4fa"/><rect x="0" y="${grond}" width="800" height="24" fill="#c9b18a"/>`;
+      w += foto('bouwplaats', 0, 0, 800, grond, .45);
       w += `<rect x="640" y="${grond - D.p.h * pxm}" width="150" height="${D.p.h * pxm}" fill="#d9c7a8" stroke="#8d6c43" stroke-width="2"/>`;
       for (let y = grond - D.p.h * pxm + 14; y < grond - 6; y += 26) w += `<rect x="656" y="${y}" width="22" height="14" fill="#dcebf7" stroke="#8d6c43"/><rect x="700" y="${y}" width="22" height="14" fill="#dcebf7" stroke="#8d6c43"/><rect x="744" y="${y}" width="22" height="14" fill="#dcebf7" stroke="#8d6c43"/>`;
       w += `<text x="715" y="${grond - D.p.h * pxm - 8}" text-anchor="middle" class="scenetxt">verdieping op ${G(D.p.h)} m</text>`;
       w += kraanTekening(170, top, grond, xl);
       w += `<line x1="${xl}" y1="${top + 8}" x2="${xl}" y2="${f1(ly - 46)}" stroke="${INK}" stroke-width="2"/><path d="M${xl - 4} ${f1(ly - 46)} h8 v6 q0 8 -6 8" fill="none" stroke="${INK}" stroke-width="3"/>`;
       w += `<path d="M${xl} ${f1(ly - 40)} L${xl - 32} ${f1(ly - 22)} M${xl} ${f1(ly - 40)} L${xl + 32} ${f1(ly - 22)}" stroke="#5b616b" stroke-width="2"/>`;
-      w += `<g transform="translate(${xl} ${f1(ly)})"><rect x="-38" y="-6" width="76" height="6" fill="#a8835a" stroke="${INK}"/>`;
-      for (let r = 0; r < 3; r++) for (let k = 0; k < 4; k++) w += `<rect x="${-36 + k * 18 + (r % 2) * 4}" y="${-22 - r * 8 + 6}" width="${r % 2 ? 14 : 17}" height="7" fill="#b5523b" stroke="#7a2e1f" stroke-width=".8"/>`;
+      w += `<g transform="translate(${xl} ${f1(ly)})">`;
+      const pallet = foto('bakstenen', -38, -32, 76, 32, 1, true);
+      if (pallet) w += pallet;
+      else {
+        w += `<rect x="-38" y="-6" width="76" height="6" fill="#a8835a" stroke="${INK}"/>`;
+        for (let r = 0; r < 3; r++) for (let k = 0; k < 4; k++) w += `<rect x="${-36 + k * 18 + (r % 2) * 4}" y="${-22 - r * 8 + 6}" width="${r % 2 ? 14 : 17}" height="7" fill="#b5523b" stroke="#7a2e1f" stroke-width=".8"/>`;
+      }
       w += `<text x="0" y="16" text-anchor="middle" style="font-size:12px;font-weight:700">${G(D.p.m, 0)} kg</text></g>`;
       const np = 110 / (2000 * 9.8);
       w += pijl(xl + 52, ly - 14, 0, -F * np, KL.hijs, `hijskracht ${N(F)}`, {anker: 'start', lx: 8, ly: 4});
@@ -351,6 +377,7 @@ const val = {
   teken(D) {
     const P = D.p, top = 50, grond = 306, pxm = (grond - top) / P.h, vb = D.verberg || {};
     let w = `<rect x="0" y="0" width="800" height="${grond}" fill="#eef4fa"/><rect x="0" y="${grond}" width="800" height="34" fill="#9bbf7a"/><path d="M0 ${grond} H800" stroke="#5f8a45" stroke-width="2"/>`;
+    w += foto('toren', 0, 0, 800, grond, .30);
     w += `<path d="M60 ${grond} V${top + 14} L76 ${top} H250 V${top + 12} H96 V${grond} Z" fill="#d9c7a8" stroke="#8d6c43" stroke-width="2"/>`;
     for (let y = top + 30; y < grond - 20; y += 50) w += `<rect x="70" y="${y}" width="16" height="24" rx="3" fill="#dcebf7" stroke="#8d6c43"/>`;
     w += `<text x="160" y="${top - 10}" text-anchor="middle" class="scenetxt" style="font-size:13px">toren, ${G(P.h, 1)} m hoog</text>`;
@@ -403,11 +430,14 @@ const pijp = {
   teken(D) {
     const X = x => CX + x * PXM_P, Y = y => GY - y * PXM_P, vb = D.verberg || {};
     let w = `<rect x="0" y="0" width="800" height="340" fill="#eef4fa"/><rect x="0" y="${GY}" width="800" height="22" fill="#b9c2cc"/>`;
+    w += foto('skatepark', 0, 0, 800, GY, .50);
     // de baan (dwarsdoorsnede), met dek aan beide kanten
     let d = `M${f1(X(-BAAN.vlak / 2 - BAAN.R - .9))} ${f1(Y(BAAN.R))} L${f1(X(-BAAN.vlak / 2 - BAAN.R))} ${f1(Y(BAAN.R))}`;
     for (let k = 0; k <= 80; k++) { const p = BAAN.pos(BAAN.L * k / 80); d += ` L${f1(X(p.x))} ${f1(Y(p.y))}`; }
     d += ` L${f1(X(BAAN.vlak / 2 + BAAN.R + .9))} ${f1(Y(BAAN.R))} V${GY} H${f1(X(-BAAN.vlak / 2 - BAAN.R - .9))} Z`;
     w += `<path d="${d}" fill="#d9c09a" stroke="#6b4a2a" stroke-width="2"/>`;
+    const beton = foto('beton', 0, 0, 800, GY, .78);
+    if (beton) w += `<defs><clipPath id="scene-halfpipe-mask"><path d="${d}"/></clipPath></defs><g clip-path="url(#scene-halfpipe-mask)">${beton}</g><path d="${d}" fill="none" stroke="#685d50" stroke-width="2"/>`;
     for (let k = 1; k < 8; k++) { const p = BAAN.pos(BAAN.L * k / 8); w += `<line x1="${f1(X(p.x))}" y1="${f1(Y(p.y) + 3)}" x2="${f1(X(p.x))}" y2="${GY}" stroke="#b89c75" stroke-width="2"/>`; }
     w += `<path d="M${f1(X(-BAAN.vlak / 2 - BAAN.R))} ${f1(Y(BAAN.R))} h-2 M${f1(X(BAAN.vlak / 2 + BAAN.R))} ${f1(Y(BAAN.R))}" stroke="#5b616b" stroke-width="6"/>`;
     // starthoogte
@@ -418,7 +448,11 @@ const pijp = {
     w += `<text x="20" y="${f1(Y(3.5) - 10)}" class="lbl" style="font-size:12px">h (m)</text></g>`;
     // de skater
     const p = BAAN.pos(D.st.s), r = D.st.v < -1e-3 ? -1 : 1;
-    w += teken('skateboarder', {x: X(p.x), y: Y(p.y), schaal: .85, richting: r, draai: -p.hoek * 180 / Math.PI, wiel: D.st.s / .03});
+    const board = teken('skateboarder', {x: X(p.x), y: Y(p.y), schaal: .85, richting: r, draai: -p.hoek * 180 / Math.PI, wiel: D.st.s / .03});
+    const skater = foto('skater', -30, -130, 58, 112, 1, true);
+    // Alleen de vaste lichaamshouding vervangen; dek, trucks, wielen en draaipunt blijven exact.
+    const lichaam = board.indexOf('<path d="M-2 -62');
+    w += skater && lichaam > 0 ? board.slice(0, lichaam) + skater + '</g>' : board;
     // energiestaven bovenin
     const e = M.pijpEnergie(D.st, D.p, BAAN, D.E0), BW = 190;
     w += `<g transform="translate(296 14)"><rect x="-10" y="-4" width="${BW + 140}" height="98" rx="8" fill="#fff" opacity=".92" stroke="#dbe3ec"/>`;
@@ -441,8 +475,15 @@ function zet(key, o = {}) { stopSpel(); D = {key, o, verberg: o.verberg || {}}; 
 function tekenAlles() {
   if (!D) return;
   const S = DEEL[D.key];
-  $('#scene').innerHTML = voertuigDefs() + S.teken(D);
-  $('#scene').setAttribute('aria-label', S.naam);
+  const scene = $('#scene');
+  scene.innerHTML = voertuigDefs() + S.teken(D);
+  // Een vaste wegachtergrond voorkomt dat het raster tijdens snelle SVG-frames flikkert.
+  const landschap = (D.key === 'rit' || D.key === 'trek') && beeldBestand('weg');
+  const gloed = D.key === 'rit' ? .38 : .61;
+  scene.style.backgroundImage = landschap ? `linear-gradient(rgba(238,244,250,${gloed}),rgba(238,244,250,${gloed})),url("${landschap}")` : '';
+  scene.style.backgroundSize = landschap ? 'cover' : '';
+  scene.style.backgroundPosition = landschap ? 'center bottom' : '';
+  scene.setAttribute('aria-label', S.naam);
   $('#uitlees').innerHTML = S.uitlees(D).map(([k, v]) => `<div>${esc(k)}<b>${esc(v)}</b></div>`).join('');
   S.grafiek(D);
 }

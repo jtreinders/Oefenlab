@@ -8158,5 +8158,81 @@
       "nederlands/tekstenbank/tekstenbank.css",
       "nederlands/tekstenbank/tekstenbank.js"
     ]
+  },
+  {
+    "id": "constructielab-bruggen-beeldronde",
+    "publicatiedatum": null,
+    "titel": "Bruggen en constructies duidelijker getekend",
+    "omschrijving": "Bekijk de vakwerkbrug, tuibrug en doorbuigende balk met meer materiaal- en constructiedetails. De vrachtwagen laat scherper zien waar de last staat. De kleuren voor trek en druk en de bediening zijn hetzelfde gebleven.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/constructielab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1653
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/constructielab/app.js",
+      "natuurkunde/constructielab/beelden/vrachtwagen.webp",
+      "img/constructielab.jpg"
+    ]
+  },
+  {
+    "id": "hefbomen-katrollen-beeldronde",
+    "publicatiedatum": null,
+    "titel": "Hefbomen en katrollen: duidelijkere apparatuur",
+    "omschrijving": "De kraan, katrollen, gewichten en gereedschappen hebben meer materiaal- en constructiedetails. De touwen, meetpunten en krachtpijlen werken zoals voorheen.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/hefbomen-katrollen.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1653
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "img/hefbomen-katrollen.jpg",
+      "img/hefbomen-werkplaats/gewicht.webp",
+      "img/hefbomen-werkplaats/gietstaal.webp",
+      "img/hefbomen-werkplaats/lak.webp",
+      "img/hefbomen-werkplaats/nerf.webp",
+      "img/hefbomen-werkplaats/rubber.webp",
+      "img/hefbomen-werkplaats/staal.webp",
+      "natuurkunde/hefbomen-katrollen.html"
+    ]
+  },
+  {
+    "id": "kracht-beweging-energie-beeldronde",
+    "publicatiedatum": null,
+    "titel": "Kracht, beweging en energie: herkenbare praktijksituaties",
+    "omschrijving": "De rit, kist, kraan, vallende ballen en halfpipe krijgen herkenbare beelden. De simulaties, krachtpijlen, meetlatten en energiecurves werken zoals voorheen.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/kracht-en-beweging/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1653
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "img/kracht-en-beweging.jpg",
+      "natuurkunde/kracht-en-beweging/app.js",
+      "natuurkunde/kracht-en-beweging/beeld/bakstenen.webp",
+      "natuurkunde/kracht-en-beweging/beeld/beton.webp",
+      "natuurkunde/kracht-en-beweging/beeld/bouwplaats.webp",
+      "natuurkunde/kracht-en-beweging/beeld/kist.webp",
+      "natuurkunde/kracht-en-beweging/beeld/skatepark.webp",
+      "natuurkunde/kracht-en-beweging/beeld/skater.webp",
+      "natuurkunde/kracht-en-beweging/beeld/toren.webp",
+      "natuurkunde/kracht-en-beweging/beeld/weg.webp",
+      "natuurkunde/kracht-en-beweging/beeld/werkplaats.webp"
+    ]
   }
 ]
