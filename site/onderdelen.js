@@ -844,7 +844,7 @@ window.ONDERDELEN = [
 
   {
     vak: "nederlands", onderwerp: "werkwoordspelling",
-    titel: "Onregelmatige werkwoorden", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Onregelmatige werkwoorden", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "Zijn, hebben, mogen, kopen, zeggen en meer: leer de vormen die niet volgens de gewone regels gaan.", zoektekst: "Oefen zijn, hebben, willen, kunnen, zullen en mogen, en de verleden tijd van zeggen, kopen, brengen en zoeken: zei, kocht, bracht, zocht.",
     plaatje: "img/nederlands-onregelmatige-werkwoorden.jpg",
     bestand: "nederlands/spelling/onregelmatige-werkwoorden.html"
@@ -1084,7 +1084,7 @@ window.ONDERDELEN = [
 
   {
     vak: "nederlands", onderwerp: "stijl",
-    titel: "Stijlfouten", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    titel: "Stijlfouten", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "Een ronde bal, blij en verheugd, kost duur: pleonasme, tautologie of contaminatie? Leerjaar 2.",
     plaatje: "img/nederlands-stijlfouten.jpg",
     bestand: "nederlands/spelling/stijlfouten.html"
@@ -1955,7 +1955,7 @@ window.ONDERDELEN = [
   {
     vak: "scheikunde", onderwerp: "stoffen",
     titel: "Analysetechnieken",
-    schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    schooltype: "havo/vwo", bouw: "bovenbouw",
     soort: "Lab",
     tekst: "Welke stof is het, en hoeveel? Spectra, ijklijn, titratie en chromatografie.", zoektekst: "Welke stof is het, en hoeveel zit erin? Lees massaspectra (vwo) en IR-spectra (verdieping), gebruik een ijklijn, bereken een gehalte uit een titratie en scheid mengsels met chromatografie: Rf-waarde, retentietijd en piekoppervlak.",
     plaatje: "img/analyse.jpg",
@@ -2054,7 +2054,7 @@ window.ONDERDELEN = [
   {
     vak: "scheikunde", onderwerp: "reacties",
     titel: "Broeikaseffect",
-    schooltype: "vmbo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    schooltype: "vmbo", bouw: "bovenbouw",
     soort: "Lab",
     tekst: "Zie hoe broeikasgassen warmte vasthouden en wat er gebeurt als er meer CO₂ komt.", zoektekst: "Zie hoe broeikasgassen warmte vasthouden en wat er gebeurt als er meer CO₂, methaan en lachgas in de lucht komen. Met gevolgen, maatregelen en CO₂-uitstoot berekenen.",
     plaatje: "img/broeikaslab.jpg",
@@ -2650,7 +2650,7 @@ window.ONDERDELEN = [
 
   {
     vak: "toetslab", onderwerp: "toetsen",
-    titel: "Slim leren (leerstrategieën)", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
+    titel: "Slim leren (leerstrategieën)", schooltype: "beide", bouw: "beide",
     soort: "Lab",
     tekst: "Probeer negen leerstrategieën en ontdek het verschil tussen herkennen en zelf ophalen.", zoektekst: "Actief ophalen, gespreid leren, afwisselend oefenen, zelfuitleg, conceptmaps, uitgewerkte voorbeelden, leren van fouten, woorden en beeld (dual coding) en concrete voorbeelden. Met per strategie hoe sterk het bewijs is.",
     plaatje: "img/leerstrategieen.jpg",
