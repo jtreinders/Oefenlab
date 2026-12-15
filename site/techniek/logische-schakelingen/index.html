@@ -194,7 +194,7 @@ function startRonde(id) { RONDE[NIV] = {level: id, i: 0, goed: 0, fout: 0, hints
 function nieuweVraag() {
   const R = RONDE[NIV], L = levels().find(l => l.id === R.level), q = L.gen();
   const stappen = q.stappen.filter(s => R.support === 'full' || !s.tussen);
-  R.q = {...q, stappen, stap: 0, fout: false, inv: stappen.map(s => (s.soort === 'tabel' || s.soort === 'kmap' ? s.antwoord.map(() => 0) : '')), fb: stappen.map(() => null), uit: stappen.map(() => new Set())};
+  R.q = {...q, stappen, stap: 0, fout: false, inv: stappen.map(s => (s.soort === 'tabel' ? s.antwoord.map(() => null) : s.soort === 'kmap' ? s.antwoord.map(() => 0) : '')), fb: stappen.map(() => null), uit: stappen.map(() => new Set())};
   render();
   $('#left .prompt')?.scrollIntoView({block: 'nearest'});
 }
@@ -217,6 +217,8 @@ function kmapInvoer(st, waarden, klaar, j) {
   });
   return h + '</div>';
 }
+/* Waarheidstabel: vakjes beginnen leeg (#1594), anders is een deel van de rijen al goed zonder na te denken. */
+function bitLabel(s, i, w) { return `Rij ${i + 1}: ${s.kop.at(-1)} is ${w == null ? 'nog leeg' : w}`; }
 function stapHtml(R, s, j) {
   const q = R.q, klaar = j < q.stap, nu = j === q.stap, fb = q.fb[j];
   let invoer = '';
@@ -230,7 +232,8 @@ function stapHtml(R, s, j) {
       ${s.soort === 'formule' && !klaar ? `<div class="symbolen" aria-label="Tekens invoegen">${['¬', '·', '+', '(', ')', ...s.vars].map(t => `<button type="button" data-sym="${t}" data-stap="${j}" aria-label="Voeg ${t === '¬' ? 'NIET' : t === '·' ? 'EN' : t === '+' ? 'OF' : t} in">${t}</button>`).join('')}</div>
       <div class="preview small" id="pv${j}" aria-live="polite"></div>` : ''}`;
   } else if (s.soort === 'tabel') {
-    invoer = tabelHtml(s.kop, s.rijen, i => `<td><button type="button" class="bit" data-rij="${i}" data-stap="${j}" aria-pressed="${!!q.inv[j][i]}" aria-label="Rij ${i + 1}: ${s.kop.at(-1)} is ${q.inv[j][i] ? 1 : 0}" ${klaar ? 'disabled' : ''}>${q.inv[j][i] ? 1 : 0}</button></td>`);
+    invoer = tabelHtml(s.kop, s.rijen, i => `<td><button type="button" class="bit" data-rij="${i}" data-stap="${j}" aria-pressed="${q.inv[j][i] === 1}" aria-label="${bitLabel(s, i, q.inv[j][i])}" ${klaar ? 'disabled' : ''}>${q.inv[j][i] ?? ''}</button></td>`);
+    if (!klaar) invoer += '<p class="small">Tik op een vakje: leeg → 0 → 1 → 0. Vul elke rij in.</p>';
     invoer += klaar ? '' : `<div class="actions"><button type="button" class="btn" data-check="${j}">Controleer</button></div>`;
   } else if (s.soort === 'kmap') {
     invoer = kmapInvoer(s, q.inv[j], klaar, j) + (klaar ? '' : `<div class="actions"><button type="button" class="btn" data-check="${j}">Controleer</button></div>`);
@@ -270,9 +273,9 @@ function koppelStappen(R) {
     inp.dispatchEvent(new Event('input'));
   });
   L.querySelectorAll('button.bit[data-rij]').forEach(b => b.onclick = () => {
-    const j = +b.dataset.stap, i = +b.dataset.rij; q.inv[j][i] = q.inv[j][i] ? 0 : 1;
-    b.setAttribute('aria-pressed', String(!!q.inv[j][i])); b.textContent = q.inv[j][i]; b.classList.remove('no');
-    b.setAttribute('aria-label', `Rij ${i + 1}: ${q.stappen[j].kop.at(-1)} is ${q.inv[j][i]}`);
+    const j = +b.dataset.stap, i = +b.dataset.rij; q.inv[j][i] = q.inv[j][i] === 0 ? 1 : 0;
+    b.setAttribute('aria-pressed', String(q.inv[j][i] === 1)); b.textContent = q.inv[j][i]; b.classList.remove('no');
+    b.setAttribute('aria-label', bitLabel(q.stappen[j], i, q.inv[j][i]));
   });
   L.querySelectorAll('.kgrid button[data-cel]').forEach(b => b.onclick = () => {
     const j = +b.dataset.stap, m = +b.dataset.cel; q.inv[j][m] = q.inv[j][m] ? 0 : 1;

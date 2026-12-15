@@ -502,7 +502,12 @@ export function controleer(stap, invoer) {
       return {ok: true};
     }
     case 'tabel': case 'kmap': {
-      const a = invoer || [], fout = stap.antwoord.filter((w, i) => (a[i] ? 1 : 0) !== w).length;
+      const a = invoer || [];
+      if (stap.soort === 'tabel') {
+        const leeg = stap.antwoord.filter((_, i) => a[i] !== 0 && a[i] !== 1).length;
+        if (leeg) return {ok: false, opnieuw: true, melding: `Vul eerst alle rijen in. Nog ${leeg} ${leeg === 1 ? 'vakje is' : 'vakjes zijn'} leeg.`};
+      }
+      const fout = stap.antwoord.filter((w, i) => (a[i] ? 1 : 0) !== w).length;
       return fout ? {ok: false, melding: `${fout} ${fout === 1 ? 'vakje klopt' : 'vakjes kloppen'} nog niet.`} : {ok: true};
     }
   }
