@@ -8993,5 +8993,25 @@
       "natuurkunde/schaallab/index.html",
       "natuurkunde/schaallab/schaallab.js"
     ]
+  },
+  {
+    "id": "ecosystemen-mobiel-landschap",
+    "publicatiedatum": null,
+    "titel": "Ecosystemen: open de leefomgeving op je telefoon",
+    "omschrijving": "Het landschap staat op mobiele schermen niet meer standaard dicht. Met Bekijk leefomgeving ga je direct naar het bos, de Noordzee of de weide met sloot waarin je speelt.",
+    "vak": "biologie",
+    "lab": "biologie/ecosysteemlab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1718
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/ecosysteemlab.html",
+      "onderdelen.js"
+    ]
   }
 ]

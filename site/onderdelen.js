@@ -2632,7 +2632,7 @@ window.ONDERDELEN = [
     titel: "Ecosystemen",
     schooltype: "beide", bouw: "bovenbouw",
     soort: "Lab",
-    tekst: "Bestuur een bos of de Noordzee en ontdek hoe het voedselweb samenhangt.", zoektekst: "Bestuur een bos of de Noordzee met zestien soorten. Verander licht, water en de invloed van de mens en ontdek hoe het voedselweb samenhangt.",
+    tekst: "Bestuur het bos, de Noordzee of een weide met sloot. Ontdek hoe het voedselweb samenhangt.", zoektekst: "Onderzoek het bos, de Noordzee en weide met sloot. Verander licht, water en menselijk beheer en ontdek hoe voedselweb en kringlopen samenhangen.",
     plaatje: "img/ecosysteemlab.jpg",
     bestand: "biologie/ecosysteemlab.html"
   },
