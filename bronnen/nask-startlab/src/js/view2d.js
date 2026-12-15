@@ -1,31 +1,22 @@
 import { tecluLijf } from '../../../../site/gedeeld/teclu-beeld.js';
 import { MATERIALS, CHANGES, EMERGENCY, SHAPE_DESCRIPTIONS } from "./data.js";
 import { fmt, esc } from "./core.js";
+import { defsBeeld, herkenMateriaal, herkenVeilig, kastMeet, naderOnderwerp, onderzoekPictogram, veranderingDetail } from "./beeldstijl.js";
 const ink = "#16233b",
   water = "#79b9dd",
   glass = "#d8eef7";
-export const svg = (
-  body,
-  label = "Schematische weergave",
-  vb = "0 0 600 360",
-) =>
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}" role="img" aria-label="${esc(label)}"><g stroke-linejoin="round" stroke-linecap="round">${body}</g></svg>`;
+let plaatNr = 0;
+export const svg = (body, label = "Schematische weergave", vb = "0 0 600 360") => {
+  const trek = body.includes("url(#nask-");
+  const prefix = trek ? `nask-${++plaatNr}-` : "";
+  const uniekeLagen = trek ? (defsBeeld() + body).replace(/(id="|url\(#)nask-/g, `$1${prefix}`) : body;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}" role="img" aria-label="${esc(label)}"><g stroke-linejoin="round" stroke-linecap="round">${uniekeLagen}</g></svg>`;
+};
 export function materialShape(id) {
-  const paths = {
-    maatcilinder: `<path d="M95 25h50v205H95Z" fill="${glass}"/><path d="M98 135h44v92H98Z" fill="${water}"/><path d="M75 240h90v12H75Z" fill="#99aaba"/>${Array.from({ length: 9 }, (_, k) => `<path d="M143 ${48 + k * 19}h-${k % 2 ? 12 : 20}"/>`).join("")}`,
-    bekerglas: `<path d="M50 55H185l-15 18v150q-55 24-110 0V70Z" fill="${glass}"/><path d="M63 143q52 12 104 0v77q-52 20-104 0Z" fill="${water}"/><path d="M70 105h20m-20 30h15m-15 30h20"/>`,
-    erlenmeyer: `<path d="M101 32h38v70l56 128q-75 20-150 0l56-128Z" fill="${glass}"/><path d="M80 155h80l31 72q-71 16-142 0Z" fill="${water}"/>`,
-    kookkolf: `<path d="M104 25h32v85a68 68 0 1 1-32 0Z" fill="${glass}"/><path d="M56 176a65 65 0 0 0 128 0Z" fill="${water}"/>`,
-    reageerbuis: `<path d="M96 25h48v195a24 24 0 0 1-48 0Z" fill="${glass}"/><path d="M99 150h42v70a21 21 0 0 1-42 0Z" fill="${water}"/>`,
-    knijper: `<path d="M45 210 165 45l25 25L70 230Z" fill="#dac39e"/><path d="m58 210 120-153M126 85l35 27"/><circle cx="115" cy="140" r="12" fill="#99aaba"/>`,
-    borstel: `<path d="M120 22v210" stroke-width="6"/><path d="M100 150h40v90h-40Z" fill="#eee1b8"/>${Array.from({ length: 10 }, (_, k) => `<path d="M90 ${155 + k * 8}h60"/>`).join("")}<circle cx="120" cy="28" r="12" fill="none"/>`,
-    rek: `<path d="M35 125h170v22H35ZM35 220h170v18H35ZM40 145v75m160-75v75" fill="#dac39e"/>${[65, 120, 175].map((x) => `<path d="M${x - 12} 45h24v148a12 12 0 0 1-24 0Z" fill="${glass}"/>`).join("")}`,
-    statief: `<path d="M35 235h170v18H35Z" fill="#71849a"/><path d="M85 235V25" stroke-width="9"/><path d="M85 95h80m0-18v36m0-36 27-15m-27 51 27 15" stroke-width="7"/>`,
-    klem: `<path d="M35 130h115m0 0 40-45m-40 45 40 45" stroke-width="13"/><path d="M190 85h20m-20 90h20" stroke-width="10"/>`,
-    voet: `<path d="m40 160 145-25 30 70-155 25Z" fill="#71849a"/><ellipse cx="95" cy="174" rx="14" ry="7" fill="#263c54"/>`,
-    brander: burnerShape(55, 45, 0, true),
-  };
-  return `<g stroke="${ink}" stroke-width="3">${paths[id] || paths.bekerglas}</g>`;
+  // Bewaar exact de al goedgekeurde gedeelde Teclu, inclusief luchtschijf.
+  return id === "brander"
+    ? `<g stroke="${ink}" stroke-width="3">${burnerShape(55, 45, 0, true)}</g>`
+    : herkenMateriaal(id) || herkenMateriaal("bekerglas");
 }
 function burnerShape(gas, air, t, small = false, doorsnede = false) {
   const y = small ? 112 : 100;
@@ -75,7 +66,7 @@ export function safetyIcon(id) {
     fles: '<path d="M45 15h30v25l15 15v50H30V55l15-15Z" fill="#d8eef7"/>',
   };
   return svg(
-    `<g stroke="${ink}" stroke-width="3">${shapes[id] || shapes.fles}</g>`,
+    herkenVeilig(id) || `<g stroke="${ink}" stroke-width="3">${shapes[id] || shapes.fles}</g>`,
     EMERGENCY.find((x) => x.id === id)?.name || "Situatie",
     "0 0 120 120",
   );
@@ -83,12 +74,12 @@ export function safetyIcon(id) {
 export function instrumentBody(id, value, { offset = 0, pair = false } = {}) {
   let body = "";
   if (id === "liniaal") {
-    body = `<rect x="100" y="115" width="${value * 20}" height="35" rx="3" fill="#c2410c"/><text x="100" y="95" font-size="19">Voorwerp</text><g transform="translate(${offset} 0)"><rect x="90" y="160" width="420" height="80" rx="5" fill="#f6e4a3" stroke="${ink}"/>${Array.from({ length: 41 }, (_, k) => `<path d="M${100 + k * 10} 160v${k % 2 ? 12 : 25}" stroke="${ink}"/>${k % 2 === 0 ? `<text x="${100 + k * 10}" y="215" text-anchor="middle" font-size="16">${k / 2}</text>` : ""}`).join("")}<text x="510" y="230" font-size="18">cm</text></g><path d="M100 150v100" stroke="${ink}" stroke-dasharray="5 5"/>`;
+    body = `<rect x="100" y="115" width="${value * 20}" height="35" rx="3" fill="url(#nask-wood)" stroke="#84603b" stroke-width="1"/><path d="M101 123h${Math.max(0,value*20-2)} M101 136h${Math.max(0,value*20-2)}" fill="none" stroke="#996637" stroke-width="1.1" opacity=".55"/><text x="100" y="95" font-size="19">Voorwerp</text><g transform="translate(${offset} 0)"><rect x="90" y="160" width="420" height="80" rx="5" fill="url(#nask-glass)" stroke="#819bab" stroke-width="2"/><path d="M95 164h410 M96 236h407" stroke="#f6fcff" stroke-width="1.6"/><circle cx="496" cy="219" r="5" fill="#f8fcff" stroke="#8da4b2"/>${Array.from({ length: 41 }, (_, k) => `<path d="M${100 + k * 10} 160v${k % 2 ? 12 : 25}" stroke="${ink}"/>${k % 2 === 0 ? `<text x="${100 + k * 10}" y="215" text-anchor="middle" font-size="16">${k / 2}</text>` : ""}`).join("")}<text x="510" y="230" font-size="18">cm</text></g><path d="M100 150v100" stroke="${ink}" stroke-dasharray="5 5"/>`;
   } else if (id === "analoog") {
     const a = (value / 60) * Math.PI * 2,
       x = 240 + 95 * Math.sin(a),
       y = 175 - 95 * Math.cos(a);
-    body = `<circle cx="240" cy="175" r="125" fill="white" stroke="${ink}" stroke-width="4"/>${Array.from(
+    body = `${kastMeet("analoog")}${Array.from(
       { length: 60 },
       (_, k) => {
         const a = (k * Math.PI) / 30;
@@ -98,13 +89,13 @@ export function instrumentBody(id, value, { offset = 0, pair = false } = {}) {
       "",
     )}<path d="M240 175 ${x} ${y}" stroke="#c2410c" stroke-width="5"/><circle cx="240" cy="175" r="7" fill="${ink}"/><text x="240" y="225" text-anchor="middle" font-size="19">s</text>`;
     if (pair)
-      body += `<rect x="390" y="125" width="180" height="85" rx="10" fill="#d8eef7" stroke="${ink}"/><text x="480" y="175" text-anchor="middle" font-size="25">00:${String(Math.floor(value)).padStart(2, "0")},0</text>`;
+      body += `<rect x="385" y="115" width="190" height="105" rx="18" fill="url(#nask-dark)" stroke="${ink}" stroke-width="2"/><rect x="390" y="125" width="180" height="85" rx="10" fill="url(#nask-lcd)" stroke="#718493"/><text x="480" y="175" text-anchor="middle" font-size="25">00:${String(Math.floor(value)).padStart(2, "0")},0</text>`;
   } else if (id === "digitaal" || id === "weegschaal") {
     const text =
       id === "digitaal"
         ? `${String(Math.floor(value / 60)).padStart(2, "0")}:${String(Math.floor(value % 60)).padStart(2, "0")},0`
         : `${fmt(value)} g`;
-    body = `<rect x="130" y="80" width="340" height="200" rx="25" fill="#99aaba" stroke="${ink}" stroke-width="4"/><rect x="160" y="120" width="280" height="90" rx="5" fill="#e3f3e8"/><text x="300" y="180" text-anchor="middle" font-size="40">${text}</text><text x="300" y="248" text-anchor="middle" font-size="20">${id === "digitaal" ? "min : s" : "massa"}</text>`;
+    body = `${kastMeet(id)}<text x="300" y="180" text-anchor="middle" font-size="40" font-weight="700" font-family="monospace" fill="#16292c">${text}</text><text x="300" y="248" text-anchor="middle" font-size="20" fill="${id === 'digitaal' ? '#fff' : '#16233b'}">${id === "digitaal" ? "min : s" : "massa"}</text>`;
   } else {
     const temp = id === "thermometer",
       max = temp ? 50 : 100,
@@ -113,7 +104,8 @@ export function instrumentBody(id, value, { offset = 0, pair = false } = {}) {
       left = temp ? 270 : 235,
       width = temp ? 24 : 110;
     const yy = (v) => bottom - (v / max) * (bottom - top);
-    body = `<path d="M${left} ${top}h${width}v${bottom - top}h-${width}Z" fill="${glass}" stroke="${ink}" stroke-width="3"/><path d="M${left + 3} ${yy(value) - (temp ? 0 : 5)}Q${left + width / 2} ${yy(value) + (temp ? 0 : 5)} ${left + width - 3} ${yy(value) - (temp ? 0 : 5)}V${bottom - 3}H${left + 3}Z" fill="${temp ? "#b3261e" : water}"/>${Array.from(
+    const liquidLeft = temp ? left + 9 : left + 3, liquidRight = temp ? left + 15 : left + width - 3;
+    body = `<ellipse cx="${left + width/2}" cy="${bottom+20}" rx="${temp ? 23 : 88}" ry="12" fill="url(#nask-shadow)"/><path d="M${left} ${top}h${width}v${bottom - top - 4}q${-width/2} 8 ${-width} 0Z" fill="url(#nask-glass)" stroke="#7692a1" stroke-width="2"/><ellipse cx="${left + width/2}" cy="${top}" rx="${width/2}" ry="${temp ? 2 : 5}" fill="url(#nask-glass)" stroke="#7999a9" stroke-width="${temp ? 1 : 1.8}"/><path d="M${left+6} ${top+9}v${bottom-top-15} M${left+width-6} ${top+12}v${bottom-top-20}" stroke="#fff" opacity=".74" stroke-width="2"/><path d="M${liquidLeft} ${yy(value) - (temp ? 0 : 5)}Q${left + width / 2} ${yy(value) + (temp ? 0 : 5)} ${liquidRight} ${yy(value) - (temp ? 0 : 5)}V${bottom - 3}H${liquidLeft}Z" fill="${temp ? 'url(#nask-red)' : 'url(#nask-liquid)'}"/>${temp ? "" : `<path d="M${liquidLeft} ${yy(value)-5}Q${left+width/2} ${yy(value)+5} ${liquidRight} ${yy(value)-5}" fill="none" stroke="#4d7f97" stroke-width="1.3"/>` }${Array.from(
       { length: 51 },
       (_, k) => {
         const v = k * (temp ? 1 : 2),
@@ -122,7 +114,7 @@ export function instrumentBody(id, value, { offset = 0, pair = false } = {}) {
       },
     ).join(
       "",
-    )}<text x="${left}" y="28" font-size="20">${temp ? "°C" : "mL"}</text>${temp ? `<circle cx="282" cy="313" r="16" fill="#b3261e" stroke="${ink}"/>` : `<path d="M220 320h140" stroke="${ink}" stroke-width="10"/><path d="M200 ${yy(value)}h160" stroke="${ink}" stroke-dasharray="5 5"/><text x="55" y="${yy(value) + 10}" font-size="19">ooghoogte →</text>`}`;
+    )}<text x="${left}" y="28" font-size="20">${temp ? "°C" : "mL"}</text>${temp ? `<circle cx="282" cy="313" r="15" fill="url(#nask-red)" stroke="#7d5364" stroke-width="2"/><path d="M275 307q3-4 7-5" fill="none" stroke="#ffd0b6" stroke-width="1.6"/>` : `<path d="M244 305h92l24 13-6 10H226l-6-10Z" fill="url(#nask-edge)" stroke="#718f9e" stroke-width="2"/><path d="M228 320h126" stroke="#e8f6fa" stroke-width="2"/><path d="M200 ${yy(value)}h160" stroke="${ink}" stroke-dasharray="5 5"/><text x="55" y="${yy(value) + 10}" font-size="19">ooghoogte →</text>`}`;
   }
   return body;
 }
@@ -137,7 +129,7 @@ function vakkenBody() {
   let b = `<rect x="10" y="12" width="185" height="30" rx="6" fill="#e3f3e8"/><text x="102" y="33" font-size="17" text-anchor="middle">levende natuur</text><rect x="205" y="12" width="385" height="30" rx="6" fill="#fbe9df"/><text x="397" y="33" font-size="17" text-anchor="middle">niet-levende natuur = NaSk</text>`;
   for (const k of cols) {
     const c = k.x + 92;
-    b += `<rect x="${k.x}" y="52" width="${k.x === 10 ? 185 : 185}" height="296" rx="10" fill="#fff" stroke="${LINE}" stroke-width="2"/><text x="${c}" y="88" font-size="22" font-weight="700" text-anchor="middle">${k.head}</text>${k.pic(c)}<text x="${c}" y="312" font-size="18" text-anchor="middle">${k.cap}</text>`;
+    b += `<rect x="${k.x}" y="52" width="${k.x === 10 ? 185 : 185}" height="296" rx="10" fill="#fff" stroke="${LINE}" stroke-width="2"/><text x="${c}" y="88" font-size="22" font-weight="700" text-anchor="middle">${k.head}</text>${k.head === "Biologie" ? `<g transform="translate(${c-141} 96) scale(.47)">${naderOnderwerp("plant")}</g>` : k.pic(c)}<text x="${c}" y="312" font-size="18" text-anchor="middle">${k.cap}</text>`;
   }
   return b;
 }
@@ -175,7 +167,7 @@ function onderzoekBody() {
   steps.forEach(([w, ex1, ex2], i) => {
     const row = i < 3 ? 0 : 1, col = row ? 2 - (i - 3) : i;
     const x = 15 + col * 195, y = 25 + row * 170;
-    b += `<rect x="${x}" y="${y}" width="180" height="130" rx="10" fill="#fff" stroke="${LINE}" stroke-width="2"/><circle cx="${x + 26}" cy="${y + 28}" r="16" fill="#fbe9df" stroke="#c2410c" stroke-width="2"/><text x="${x + 26}" y="${y + 34}" font-size="18" font-weight="700" text-anchor="middle">${i + 1}</text><text x="${x + 50}" y="${y + 35}" font-size="20" font-weight="700">${w}</text><text x="${x + 90}" y="${y + 80}" font-size="19" text-anchor="middle" fill="${SOFT}">${ex1}</text><text x="${x + 90}" y="${y + 106}" font-size="19" text-anchor="middle" fill="${SOFT}">${ex2}</text>`;
+    b += `<rect x="${x}" y="${y}" width="180" height="130" rx="10" fill="#fff" stroke="${LINE}" stroke-width="2"/><circle cx="${x + 26}" cy="${y + 28}" r="16" fill="#fbe9df" stroke="#c2410c" stroke-width="2"/><text x="${x + 26}" y="${y + 34}" font-size="18" font-weight="700" text-anchor="middle">${i + 1}</text><text x="${x + 50}" y="${y + 35}" font-size="20" font-weight="700">${w}</text>${onderzoekPictogram(i,x+90,y+64)}<text x="${x + 90}" y="${y + 94}" font-size="17" text-anchor="middle" fill="${SOFT}">${ex1}</text><text x="${x + 90}" y="${y + 115}" font-size="17" text-anchor="middle" fill="${SOFT}">${ex2}</text>`;
   });
   const arr = (x1, y1, x2, y2) => `<path d="M${x1} ${y1}L${x2} ${y2}" stroke="${ink}" stroke-width="3" marker-end="url(#pijl)"/>`;
   b += `<defs><marker id="pijl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10Z" fill="${ink}"/></marker></defs>`;
@@ -220,18 +212,18 @@ export function renderSVG(state) {
       elektriciteit:
         '<path d="M190 240V130h220v110H190Z" fill="none" stroke="#16233b" stroke-width="5"/><circle cx="300" cy="130" r="45" fill="#f6e4a3" stroke="#16233b" stroke-width="4"/><path d="m275 105 50 50m-50 0 50-50M180 220v40m20-30v20" stroke="#16233b" stroke-width="4"/>',
     };
-    body = pictures[name] || pictures.plant;
+    body = naderOnderwerp(name) || pictures[name] || pictures.plant;
     label = "Verschijnsel: " + name;
   } else if (state.kind === "product") {
     const o = state.object || "fles";
-    body =
+    body = naderOnderwerp(o) || (
       o === "pan"
         ? '<ellipse cx="300" cy="220" rx="100" ry="45" fill="#99aaba" stroke="#16233b" stroke-width="4"/><path d="M200 215v-90h200v90m0-75h100" fill="#c9d4e5" stroke="#16233b" stroke-width="10"/>'
         : o === "stoel"
           ? '<path d="M220 90v130h160V90M220 220v90m160-90v90m-160-90h160" fill="#dac39e" stroke="#7a5a12" stroke-width="15"/>'
           : o === "draad"
             ? '<path d="M130 200q70-130 150 0t170 0" fill="none" stroke="#c2410c" stroke-width="20"/>'
-            : `<g transform="translate(180 25)">${materialShape("erlenmeyer")}</g>`;
+            : `<g transform="translate(180 25)">${materialShape("erlenmeyer")}</g>`);
     body += `<text x="300" y="340" font-size="22" text-anchor="middle">${state.part ? `Keuze voor ${esc(state.part)}: ${esc(state.material)}` : `${esc(o)}: gemaakt van ${esc(state.material || "glas")}`}</text>`;
     label = "Voorwerp en materiaal";
   } else if (state.kind === "quantity") {
@@ -282,14 +274,14 @@ export function renderSVG(state) {
               : 140 +
                 Math.floor(k / 6) * 43 +
                 Math.cos(k + p * 20) * (phase === "solid" ? 0 : 8);
-        return `<circle cx="${x}" cy="${y}" r="10" fill="#c2410c"/><circle cx="${x - 10}" cy="${y - 8}" r="6" fill="#1d4fd8"/><circle cx="${x + 10}" cy="${y - 8}" r="6" fill="#1d4fd8"/>`;
+        return `<circle cx="${x}" cy="${y}" r="10" fill="url(#nask-red)"/><circle cx="${x - 10}" cy="${y - 8}" r="6" fill="url(#nask-edge)" stroke="#5d778a" stroke-width="1"/><circle cx="${x + 10}" cy="${y - 8}" r="6" fill="url(#nask-edge)" stroke="#5d778a" stroke-width="1"/>`;
       }).join("");
       body +=
         '<text x="300" y="340" font-size="19" text-anchor="middle">Dezelfde waterdeeltjes (sterk vergroot model)</text>';
     } else if (c.phase === "rust") {
-      body += `<rect x="130" y="140" width="340" height="80" rx="20" fill="#99aaba" stroke="${ink}"/>${Array.from({ length: 24 }, (_, k) => `<circle cx="${145 + ((k * 43) % 310)}" cy="${155 + ((k * 17) % 50)}" r="${p * 13}" fill="#a74924"/>`).join("")}<text x="300" y="290" text-anchor="middle" font-size="20">${p < 0.5 ? "IJzer, water en zuurstof" : "Andere stof: roest"}</text>`;
+      body += veranderingDetail("rust",p)+`<text x="300" y="290" text-anchor="middle" font-size="20">${p < 0.5 ? "IJzer, water en zuurstof" : "Andere stof: roest"}</text>`;
     } else {
-      body += `<path d="m140 240 270-90 20 60-270 90Z" fill="${p < 0.5 ? "#7a5a12" : "#55647e"}"/><path d="M240 230Q190 130 270 ${210 - p * 150}q100 100 60 130Z" fill="#df9619" opacity="${p}"/><text x="300" y="340" text-anchor="middle" font-size="18">${p < 0.5 ? "Hout + zuurstof" : "Andere stoffen: o.a. CO₂, water en as"}</text>`;
+      body += `<path d="m140 240 270-90 20 60-270 90Z" fill="${p < 0.5 ? "url(#nask-wood)" : "url(#nask-dark)"}"/><path d="M240 230Q190 130 270 ${210 - p * 150}q100 100 60 130Z" fill="url(#nask-sand)" opacity="${p}"/><text x="300" y="340" text-anchor="middle" font-size="18">${p < 0.5 ? "Hout + zuurstof" : "Andere stoffen: o.a. CO₂, water en as"}</text>`;
     }
     label = c.name;
   } else if (state.kind === "smell") {
