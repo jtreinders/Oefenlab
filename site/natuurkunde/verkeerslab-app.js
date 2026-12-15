@@ -3,6 +3,7 @@
    Nieuw: tekeningen uit gedeeld/voertuigen.js met een afstandsschaal die bij het voertuig past,
    tweesecondenregel, remtest/wegdek, botsing (kreukelzone, gordel, airbag), veilige snelheid, leerpad en uitleg. */
 import {voertuigDefs, teken, omgeving} from '../gedeeld/voertuigen.js';
+import {bijBeeldGereed, landschap, wegmateriaal, rijkVoertuig, crashdecor, crashmuur, crashkooi, crashfiguren} from './verkeerslab-beeld.js';
 
 const $ = id => document.getElementById(id);
 const fmt = (n, d = 1) => Number(n).toLocaleString('nl-NL', {minimumFractionDigits: d, maximumFractionDigits: d});
@@ -64,8 +65,11 @@ function cancel(message) {
 /* =====================================================================
    HET BEELD: weg, omgeving, voertuig, snelheidsmeter
    ===================================================================== */
+let laatsteBeeld;
+bijBeeldGereed(() => { if (!run && !replaying && !anim && TAB === 'vrij') laatsteBeeld?.(); });
 const VX = 220, WEG = 230;   // schermplek van het voertuig en hoogte van het wegdek
 function draw(x, v, signalX = null, c = null) {
+  laatsteBeeld = () => draw(x, v, signalX, c);
   const id = c?.vehicle || $('vehicle').value, V = vehicles[id], quiet = $('quiet').checked, px = V.pxm;
   scene3d = {x, v, vehicle: id, stopX: c?.obstacle && signalX !== null ? signalX + c.distance : null, quiet};
   const cam = quiet ? 0 : x;                         // camera volgt het voertuig; bij rustig beeld staat alles stil
@@ -80,9 +84,13 @@ function draw(x, v, signalX = null, c = null) {
   // het voertuig
   const omega = v / V.wiel, blur = Math.max(0, Math.min(1, (omega - 12) / 45)), vaart = Math.min(1, v * 3.6 / V.vmax * 1.6);
   const opt = {x: vxScherm, y: WEG + (id === 'train' ? 2 : 6), schaal: V.schaal, wiel: x / V.wiel, fase: x / (id === 'bike' ? 4.5 : 2.2), remlicht: !!(run && run.signalT !== null && run.r !== null && run.t - run.signalT >= run.r && v > 0) || (replaying && v > 0 && v < (lastResult?.c.v || 0) - 1e-6), vaart: quiet ? 0 : vaart, wielblur: quiet ? 0 : blur};
-  s += teken(V.vt, opt);
+  s += rijkVoertuig(V.vt, {...opt, stil: quiet || v === 0}, teken);
   // mist
   if (c?.mist) s += `<rect x="0" y="0" width="800" height="300" fill="#e9eef3" opacity="${c.mist}"/><rect x="${VX + 40}" y="0" width="560" height="300" fill="url(#vl-mist)"/>`;
+  if (deel === 'veilig' && id === 'car') {
+    const limiet = +$('vweg').value;
+    s += `<g transform="translate(633 148)" role="img" aria-label="Maximumsnelheid ${limiet} kilometer per uur"><path d="M0 15 V74" stroke="#525d64" stroke-width="4"/><circle r="19" fill="#fffdf8" stroke="#b3261e" stroke-width="4"/><text x="0" y="5" text-anchor="middle" font-size="12" font-weight="700" fill="#202830">${limiet}</text></g>`;
+  }
   // snelheidsmeter
   s += meter(v * 3.6, V.vmax);
   // STOP-bord in beeld
@@ -97,6 +105,8 @@ function draw(x, v, signalX = null, c = null) {
 function achtergrond(id, cam, px) {
   let s = `<rect x="0" y="0" width="800" height="${WEG}" fill="#eaf1f8"/>`;
   const p = cam * px * .35;   // verre achtergrond schuift langzamer (diepte)
+  const rijk = landschap(id, p, WEG, deel === 'veilig' && extra.school);
+  if (rijk) return rijk;
   if (id === 'car') {
     const hs = [70, 110, 85, 130, 95, 75, 120];
     for (let i = -1; i < 12; i++) { const w = 90, x = ((i * 100 - p) % 1200 + 1200) % 1200 - 150, h = hs[((i % 7) + 7) % 7];
@@ -113,20 +123,19 @@ function achtergrond(id, cam, px) {
 }
 function wegdek(id, cam, px, sx) {
   let s = '';
-  const kleur = extra.wegdek === 'sneeuw' ? '#f4f7fa' : extra.wegdek === 'ijzel' ? '#cfe2f0' : extra.wegdek === 'nat' ? '#4f5966' : null;
   if (id === 'car') {
-    s += `<rect x="0" y="${WEG}" width="800" height="44" fill="${kleur || '#6b7480'}"/><rect x="0" y="${WEG + 44}" width="800" height="26" fill="#cfd5dc"/>`;
+    s += wegmateriaal(extra.wegdek, WEG, 44, cam*px) + `<rect x="0" y="${WEG + 44}" width="800" height="26" fill="#cfd5dc"/>`;
     if (extra.wegdek === 'nat') s += `<rect x="0" y="${WEG + 4}" width="800" height="8" fill="#9fb6cc" opacity=".35"/>`;
     for (let k = Math.floor((cam - 12) / 12); k * 12 < cam + 40; k++) { const x = sx(k * 12); s += `<rect x="${x}" y="${WEG + 20}" width="${3 * px}" height="4" fill="#fff" opacity="${extra.wegdek === 'sneeuw' ? .3 : 1}"/>`; }
     for (let k = Math.floor((cam - 12) / 20); k * 20 < cam + 40; k++) s += omgeving.lantaarnpaal(sx(k * 20) + 30, WEG + 1, 150);
   } else if (id === 'train') {
-    s += `<rect x="0" y="${WEG}" width="800" height="70" fill="#b9ad9a"/>`;
+    s += wegmateriaal('spoor', WEG, 70, cam*px);
     for (let k = Math.floor((cam - 30) / .7); k * .7 < cam + 60; k++) { const x = sx(k * .7); s += `<rect x="${x}" y="${WEG + 2}" width="4" height="12" fill="#6b4a2a"/>`; }
     s += `<path d="M0 ${WEG + 4} H800" stroke="#5b616b" stroke-width="3"/>`;
     for (let k = Math.floor((cam - 30) / 50); k * 50 < cam + 80; k++) { const x = sx(k * 50) + 40; s += `<rect x="${x}" y="${WEG - 150}" width="5" height="150" fill="#7d8899"/><path d="M${x - 30} ${WEG - 140} H${x + 30}" stroke="#7d8899" stroke-width="3"/>`; }
     s += `<path d="M0 ${WEG - 136} H800" stroke="#5b616b" stroke-width="1.2"/>`;
   } else {
-    s += `<rect x="0" y="${WEG}" width="800" height="70" fill="${kleur || (id === 'bike' ? '#b9564a' : '#c9bfa8')}"/><path d="M0 ${WEG + 1} H800" stroke="#fff" stroke-width="2" opacity=".7"/>`;
+    s += wegmateriaal(id === 'bike' ? 'fietspad' : 'parkpad', WEG, 70, cam*px) + `<path d="M0 ${WEG + 1} H800" stroke="#fff" stroke-width="2" opacity=".7"/>`;
   }
   const stap = id === 'train' ? 50 : 10;
   for (let k = Math.floor((cam - 15) / stap); k * stap < cam + 800 / px; k++) { if (k < 0) continue; const x = sx(k * stap); if (x > -20 && x < 820) s += omgeving.paaltje(x, WEG + 1, k * stap + ' m'); }
@@ -251,14 +260,15 @@ function animKlaar() { const k = anim?.klaar; animStop(); k && k(); }
 
 /* --- tweesecondenregel --- */
 function tweeTeken(t, v, d, slot) {
+  laatsteBeeld = () => tweeTeken(t, v, d, slot);
   const V = vehicles.car, px = 12, cam = v * t, sx = wx => VX + (wx - cam) * px, paal = 50;
   let s = voertuigDefs() + achtergrond('car', cam, px * .6);
-  s += `<rect x="0" y="${WEG}" width="800" height="44" fill="#6b7480"/><rect x="0" y="${WEG + 44}" width="800" height="26" fill="#cfd5dc"/>`;
+  s += wegmateriaal('droog', WEG, 44, cam*px) + `<rect x="0" y="${WEG + 44}" width="800" height="26" fill="#cfd5dc"/>`;
   for (let k = Math.floor((cam - 20) / 12); k * 12 < cam + 60; k++) s += `<rect x="${sx(k * 12)}" y="${WEG + 20}" width="${3 * px}" height="4" fill="#fff"/>`;
   s += `<g transform="translate(${sx(paal)} 0)"><rect x="-4" y="${WEG - 170}" width="8" height="${170 + 44}" fill="#f2c230" stroke="#1d2433"/><text x="0" y="${WEG - 178}" text-anchor="middle" style="font-size:13px;font-weight:700;fill:#1d2433">paal</text></g>`;
   const voor = d + 4.1;   // voorkant van jouw auto tot achterkant voorligger = d; auto's zijn 4,1 m lang
-  s += teken('auto', {x: sx(voor + v * t), y: WEG + 14, schaal: 4.1 * px / 184, kleur: '#1d4fd8', wiel: (v * t) / .32, wielblur: .6});
-  s += teken('auto', {x: VX, y: WEG + 34, schaal: 4.1 * px / 184, wiel: (v * t) / .32, wielblur: .6});
+  s += rijkVoertuig('auto', {x: sx(voor + v * t), y: WEG + 25, schaal: 4.1 * px / 184, kleur: '#1d4fd8', wiel: (v * t) / .32, wielblur: .6}, teken);
+  s += rijkVoertuig('auto', {x: VX, y: WEG + 25, schaal: 4.1 * px / 184, wiel: (v * t) / .32, wielblur: .6}, teken);
   // afstand tussen de auto's
   const xa = VX + 4.1 / 2 * px, xb = sx(voor + v * t) - 4.1 / 2 * px;
   s += `<path d="M${xa} ${WEG - 40} H${xb}" stroke="#1d4fd8" stroke-width="2"/><path d="M${xa} ${WEG - 46} v12 M${xb} ${WEG - 46} v12" stroke="#1d4fd8" stroke-width="2"/><text x="${(xa + xb) / 2}" y="${WEG - 48}" text-anchor="middle" style="font-size:14px;font-weight:700;fill:#1d4fd8">${G(d, 0)} m</text>`;
@@ -283,8 +293,14 @@ function tweeLabels() { $('otv').textContent = $('tv').value + ' km/h · ' + fmt
 
 /* --- remtest en wegdek --- */
 function apkWaarden() { const rem = Number($('aremmen').value), band = Number($('abanden').value), weg = Number($('aweg').value); return {apk: 8 * rem * band, a: weg * rem * band, weg: $('aweg').selectedOptions[0].textContent}; }
+const APK_WEG = {8: 'droog', 5.5: 'nat', 2.5: 'sneeuw', 1: 'ijzel'};
+function apkVoorbeeld() {
+  extra = {wegdek: APK_WEG[$('aweg').value]};
+  draw(0, 50 / 3.6, null, {vehicle: 'car'});
+}
 function apkStart() {
-  const w = apkWaarden(), naam = {8: '', 5.5: 'nat', 2.5: 'sneeuw', 1: 'ijzel'}[$('aweg').value]; extra = {wegdek: naam};
+  const w = apkWaarden();
+  extra = {wegdek: APK_WEG[$('aweg').value]};
   $('vehicle').value = 'car';
   const c = {vehicle: 'car', v: 50 / 3.6, a: w.a, r: 0, human: false, obstacle: false, distance: 30, model: 'simple', delay: .6, onFinish: s => {
     const fb = $('afb'), ok = w.apk >= 5.8 - 1e-9; fb.className = 'fb ' + (ok ? 'good' : 'bad');
@@ -305,8 +321,10 @@ function botsWaarden() {
   return {v, k, gordel, bag, s, a, F, uitleg};
 }
 function botsTeken(t, B) {
+  laatsteBeeld = () => botsTeken(t, B);
   // t in seconden echte tijd; auto rijdt met v tot de muur, kreukelt over k meter
-  const px = 120, muur = 640, tc = .25;                     // botsing na 0,25 s
+  // Alleen de beeldschaal: zo is de kooi ook bij 80 km/h al vóór contact geheel zichtbaar.
+  const px = 68, muur = 690, tc = .25;                     // botsing na 0,25 s
   const voorX = tc * B.v;                                    // afstand tot de muur bij start (m)
   const ac = B.v * B.v / (2 * B.k), tk = B.v / ac;            // remtijd auto
   let xa, va;
@@ -317,14 +335,19 @@ function botsTeken(t, B) {
   if (B.gordel) { const ad = B.a, td = B.v / ad, u = Math.min(Math.max(0, t - tc), td); xp = t < tc ? B.v * t : voorX + B.v * u - .5 * ad * u * u; }
   else { const vrij = .5 + B.k, tVrij = tc + vrij / B.v; if (t < tVrij) xp = B.v * t; else { const ad = B.a, u = Math.min(t - tVrij, B.v / ad); xp = B.v * tVrij + B.v * u - .5 * ad * u * u; } }
   const rel = (xp - xa) * px;                                 // naar voren schuiven t.o.v. de auto
-  let s = `<rect x="0" y="0" width="800" height="300" fill="#eef3f8"/><rect x="0" y="236" width="800" height="64" fill="#9aa3ad"/>`;
-  const muurSvg = `<rect x="${muur}" y="60" width="60" height="176" fill="#b9a47e" stroke="#7a5a12" stroke-width="2"/>` + Array.from({length: 7}, (_, i) => `<path d="M${muur} ${80 + i * 24} H${muur + 60}" stroke="#7a5a12"/>`).join('');
+  const decor = crashdecor();
+  let s = decor || `<rect x="0" y="0" width="800" height="300" fill="#eef3f8"/><rect x="0" y="236" width="800" height="64" fill="#9aa3ad"/>`;
+  const muurSvg = decor ? crashmuur(muur) : `<rect x="${muur}" y="60" width="60" height="176" fill="#b9a47e" stroke="#7a5a12" stroke-width="2"/>` + Array.from({length: 7}, (_, i) => `<path d="M${muur} ${80 + i * 24} H${muur + 60}" stroke="#7a5a12"/>`).join('');
   const lang = 300, autoX = muur - lang + (xa - voorX) * px, voorkant = Math.min(autoX + lang, muur);   // na het raken blijft de voorkant bij de muur: de rest deukt in
   // de auto uit gedeeld/voertuigen.js, groot getekend; wat voorbij de ingedeukte voorkant valt, wordt weggeknipt
   const sc = lang / 184, cx = autoX + lang / 2;
   s += `<defs><clipPath id="vl-deuk"><path d="M0 0 H${voorkant} ${deuk > .005 ? `l-14 120 l10 18 l-12 16 l10 18 l-8 20` : ''} V300 H0 Z"/></clipPath></defs>`;
-  s += `<g clip-path="url(#vl-deuk)">${teken('auto', {x: cx, y: 236, schaal: sc, wiel: xa / .32, remlicht: va < B.v && va > 0})}</g>`;
+  const autoBeeld = decor ? crashkooi(autoX, 236-150, lang, 150) :
+    teken('auto', {x: cx, y: 236, schaal: sc, wiel: xa / .32, remlicht: va < B.v && va > 0});
+  s += `<g clip-path="url(#vl-deuk)">${autoBeeld}</g>${decor ? crashfiguren({x:autoX, rel, gordel:B.gordel, bag:B.bag, bots:t-tc, deuk, muur}) : '' }`;
   if (deuk > .005) s += `<path d="M${voorkant} ${236 - 75 * sc} l-14 ${40 * sc} l10 ${12 * sc} l-12 ${10 * sc} l10 ${12 * sc}" stroke="#1d2433" stroke-width="2.5" fill="none"/><text x="${voorkant - 150}" y="${236 - 82 * sc}" style="font-size:13px;font-weight:700;fill:#b3261e">kreukelzone: ${fmt(deuk * 100, 0)} cm</text>`;
+  // Schematische terugval, eveneens volledig geanimeerd.
+  if (!decor) {
   // stoel, stuur, airbag
   s += `<path d="M${autoX + 112} 205 V160 L${autoX + 120} 128" stroke="#3a3f47" stroke-width="10" stroke-linecap="round" fill="none"/><line x1="${autoX + 196}" y1="170" x2="${autoX + 182}" y2="142" stroke="#3a3f47" stroke-width="5"/><circle cx="${autoX + 183}" cy="142" r="9" fill="none" stroke="#3a3f47" stroke-width="4"/>`;
   const opgeblazen = B.bag && t > tc + .015; if (opgeblazen) s += `<ellipse cx="${autoX + 180}" cy="140" rx="${Math.min(22, (t - tc) * 900)}" ry="${Math.min(28, (t - tc) * 1100)}" fill="#f4f7fa" stroke="#9aa6b6" stroke-width="2"/>`;
@@ -332,7 +355,9 @@ function botsTeken(t, B) {
   const px0 = autoX + 130 + Math.min(rel, 70);
   s += `<g><circle cx="${px0 + 8}" cy="${118}" r="12" fill="#f2c230" stroke="#1d2433" stroke-width="2"/><path d="M${px0} 132 L${px0 - 6} 178 L${px0 + 30} 182 L${px0 + 50} 200" stroke="#f2c230" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M${px0 + 2} 140 L${px0 + 32} 152" stroke="#f2c230" stroke-width="8" stroke-linecap="round"/><circle cx="${px0 + 8}" cy="118" r="5" fill="none" stroke="#1d2433" stroke-width="1.5"/><path d="M${px0 + 2} 112 h12 M${px0 + 8} 106 v24" stroke="#1d2433" stroke-width="1"/></g>`;
   if (B.gordel) s += `<path d="M${autoX + 116} 142 L${px0 + 12} 176" stroke="#1d2433" stroke-width="4"/>`;
-  s += `</g>${muurSvg}<text x="20" y="30" style="font-size:16px;font-weight:700;fill:#1d2433">Botsproef · ${fmt(B.v * 3.6, 0)} km/h · slow motion (1/20)</text><text x="20" y="52" style="font-size:14px;fill:#1d2433">${B.k > .3 ? 'met kreukelzone' : 'stijve auto'} · ${B.gordel ? 'gordel om' : 'zonder gordel'} · ${B.bag ? 'airbag' : 'geen airbag'}</text>`;
+  s += '</g>';
+  }
+  s += `${muurSvg}<text x="20" y="30" style="font-size:16px;font-weight:700;fill:#1d2433">Botsproef · ${fmt(B.v * 3.6, 0)} km/h · slow motion (1/20)</text><text x="20" y="52" style="font-size:14px;fill:#1d2433">${B.k > .3 ? 'met kreukelzone' : 'stijve auto'} · ${B.gordel ? 'gordel om' : 'zonder gordel'} · ${B.bag ? 'airbag' : 'geen airbag'}</text>`;
   $('scene').innerHTML = voertuigDefs() + s; $('liveSpeed').textContent = fmt(va * 3.6, 0);
 }
 function botsStart() {
@@ -349,10 +374,15 @@ function botsUitslag(B) {
 
 /* --- veilige snelheid --- */
 const WEER = {helder: {a: 7, zicht: 120, mist: 0, tekst: 'droog en helder'}, regen: {a: 5, zicht: 80, mist: .18, tekst: 'regen'}, mist: {a: 6, zicht: 40, mist: .55, tekst: 'mist'}, ijzel: {a: 1.5, zicht: 100, mist: .05, tekst: 'ijzel'}};
+function veiligDecor() {
+  const id = $('vweer').value;
+  return {wegdek: id === 'regen' ? 'nat' : id === 'ijzel' ? 'ijzel' : 'droog',
+    mist: WEER[id].mist, school: $('vverkeer').value === 'school'};
+}
 function veiligStart() {
   const weg = Number($('vweg').value), w = WEER[$('vweer').value], vk = $('vverkeer').value, v = Number($('vv').value), r = vk === 'rustig' ? 1 : 1;
   let zicht = w.zicht; if (vk === 'school') zicht = Math.min(zicht, 20); if (vk === 'druk') zicht = Math.min(zicht, 35);
-  extra = {wegdek: $('vweer').value === 'regen' ? 'nat' : $('vweer').value === 'ijzel' ? 'ijzel' : '', mist: w.mist};
+  extra = veiligDecor();
   preset({vehicle: 'car', speed: v, reaction: r, decel: w.a, obstacle: true, distance: zicht}); zetDeel('veilig', true);
   const stop = physics.summary(v / 3.6, w.a, r).total;
   const c = config(); c.mist = w.mist; c.onFinish = s => {
@@ -378,9 +408,9 @@ function zetDeel(d, stil) {
   extra = {};
   if (d === 'remmen') { reset(); caption('Reageren en remmen', 'Rem zodra STOP verschijnt. Kijk daarna naar de reactieafstand en de remweg.'); }
   if (d === 'twee') { tweeLabels(); $('phase').textContent = 'Afstand houden'; $('signal').className = 'signal'; $('signal').textContent = 'Stel snelheid en afstand in en kies Rijd en meet'; caption('De tweesecondenregel', 'De klok loopt van de blauwe auto bij de paal tot jouw auto bij de paal.'); }
-  if (d === 'apk') { extra = {}; draw(0, 50 / 3.6, null, {vehicle: 'car'}); $('phase').textContent = 'Remtest'; $('signal').className = 'signal'; $('signal').textContent = 'Kies de toestand en het wegdek'; caption('Remtest en wegdek', 'APK-eis: remvertraging minstens 5,8 m/s².'); }
+  if (d === 'apk') { apkVoorbeeld(); $('phase').textContent = 'Remtest'; $('signal').className = 'signal'; $('signal').textContent = 'Kies de toestand en het wegdek'; caption('Remtest en wegdek', 'APK-eis: remvertraging minstens 5,8 m/s².'); }
   if (d === 'botsing') { botsTeken(0, botsWaarden()); $('phase').textContent = 'Botsproef'; $('signal').className = 'signal'; $('signal').textContent = 'Kies de veiligheidsmiddelen en start'; caption('Kreukelzone, gordel en airbag', 'Hoe langer de afremafstand, hoe kleiner de kracht.'); }
-  if (d === 'veilig') { $('ovv').textContent = $('vv').value + ' km/h'; extra = {mist: WEER[$('vweer').value].mist}; draw(0, $('vv').value / 3.6, null, {vehicle: 'car', mist: extra.mist}); $('phase').textContent = 'Veilige snelheid'; $('signal').className = 'signal'; $('signal').textContent = 'Kies je snelheid en rijd'; caption('Een veilige snelheid', 'Kun je stoppen binnen de afstand die je kunt overzien?'); }
+  if (d === 'veilig') { $('ovv').textContent = $('vv').value + ' km/h'; extra = veiligDecor(); draw(0, $('vv').value / 3.6, null, {vehicle: 'car', mist: extra.mist}); $('phase').textContent = 'Veilige snelheid'; $('signal').className = 'signal'; $('signal').textContent = 'Kies je snelheid en rijd'; caption('Een veilige snelheid', 'Kun je stoppen binnen de afstand die je kunt overzien?'); }
   const uitleg = {twee: 'Stel je snelheid en de afstand tot je voorligger in. Kies daarna Rijd en meet.', apk: 'Kies de remmen, de banden en het wegdek. Kies daarna Remtest.', botsing: 'Kies of de auto een kreukelzone heeft en of de inzittende een gordel en een airbag heeft. Kies daarna Botsproef.', veilig: 'Kies de weg, de omstandigheden, het verkeer en je snelheid. Kies daarna Rijd.'};
   if (uitleg[d]) feedback(uitleg[d]);
 }
@@ -400,8 +430,8 @@ $('deel').onchange = e => zetDeel(e.target.value);
 $('dvor').onclick = () => zetDeel(DELEN[(DELEN.indexOf(deel) + 4) % 5]); $('dvol').onclick = () => zetDeel(DELEN[(DELEN.indexOf(deel) + 1) % 5]);
 ['tv', 'td'].forEach(id => $(id).oninput = tweeLabels);
 ['bv', 'bkreukel', 'bgordel', 'bairbag'].forEach(id => $(id).oninput = $(id).onchange = () => { $('obv').textContent = $('bv').value + ' km/h'; if (!anim) botsTeken(0, botsWaarden()); $('bres').innerHTML = ''; });
-['aremmen', 'abanden', 'aweg'].forEach(id => $(id).onchange = () => { $('afb').className = 'fb'; $('afb').textContent = ''; });
-['vweg', 'vweer', 'vverkeer', 'vv'].forEach(id => $(id).oninput = $(id).onchange = () => { $('ovv').textContent = $('vv').value + ' km/h'; $('vfb').className = 'fb'; $('vfb').textContent = ''; if (!run) { extra = {mist: WEER[$('vweer').value].mist}; draw(0, $('vv').value / 3.6, null, {vehicle: 'car', mist: extra.mist}); } });
+['aremmen', 'abanden', 'aweg'].forEach(id => $(id).onchange = () => { $('afb').className = 'fb'; $('afb').textContent = ''; if (!run && deel === 'apk') apkVoorbeeld(); });
+['vweg', 'vweer', 'vverkeer', 'vv'].forEach(id => $(id).oninput = $(id).onchange = () => { $('ovv').textContent = $('vv').value + ' km/h'; $('vfb').className = 'fb'; $('vfb').textContent = ''; if (!run) { extra = veiligDecor(); draw(0, $('vv').value / 3.6, null, {vehicle: 'car', mist: extra.mist}); } });
 $('vgo').onclick = veiligStart; $('tgo').onclick = tweeStart; $('ago').onclick = apkStart; $('bgo').onclick = botsStart;
 
 /* =====================================================================

@@ -8775,5 +8775,43 @@
       "natuurkunde/bewegingslab/beeld/scooter.webp",
       "natuurkunde/bewegingslab/beeld/weg.webp"
     ]
+  },
+  {
+    "id": "remweg-veiligheid-beeldronde",
+    "publicatiedatum": null,
+    "titel": "Remweg en veiligheid realistischer in beeld",
+    "omschrijving": "Vijf verkeerssituaties met realistische voertuigen, vier herkenbare wegdekken vóór de test en een uitgewerkte botsproef met bewegende gordel, airbag, pop en kreukelzone. De metingen en berekeningen blijven interactief.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/verkeerslab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1706
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "img/verkeerslab.jpg",
+      "natuurkunde/verkeerslab-app.js",
+      "natuurkunde/verkeerslab-beeld.js",
+      "natuurkunde/verkeerslab-beeld/auto-blauw.webp",
+      "natuurkunde/verkeerslab-beeld/auto.webp",
+      "natuurkunde/verkeerslab-beeld/crash-kooi.webp",
+      "natuurkunde/verkeerslab-beeld/fietser.webp",
+      "natuurkunde/verkeerslab-beeld/hardloper.webp",
+      "natuurkunde/verkeerslab-beeld/park.webp",
+      "natuurkunde/verkeerslab-beeld/school.webp",
+      "natuurkunde/verkeerslab-beeld/straat.webp",
+      "natuurkunde/verkeerslab-beeld/trein.webp",
+      "natuurkunde/verkeerslab-beeld/weg-droog.webp",
+      "natuurkunde/verkeerslab-beeld/weg-fietspad.webp",
+      "natuurkunde/verkeerslab-beeld/weg-ijzel.webp",
+      "natuurkunde/verkeerslab-beeld/weg-nat.webp",
+      "natuurkunde/verkeerslab-beeld/weg-parkpad.webp",
+      "natuurkunde/verkeerslab-beeld/weg-sneeuw.webp",
+      "natuurkunde/verkeerslab-beeld/weg-spoor.webp",
+      "natuurkunde/verkeerslab-beeld/weide.webp"
+    ]
   }
 ]

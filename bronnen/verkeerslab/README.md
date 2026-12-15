@@ -5,6 +5,11 @@ de bron is de pagina zelf.
 
 - `site/natuurkunde/verkeerslab.html` — pagina (labstijl: Oefenen · Vrij proberen · Uitleg).
 - `site/natuurkunde/verkeerslab-app.js` — alle logica (ES-module). Gebruikt `site/gedeeld/voertuigen.js` voor de tekeningen.
+- `site/natuurkunde/verkeerslab-beeld.js` — 2D-beeldlaag: lokaal gegenereerde WebP-sprites en landschappen,
+  vier lokaal gemaakte wegdektexturen, metrisch verankerde SVG-overlays en een geanimeerde botsproefdoorsnede.
+  Als beelden niet laden blijft de oorspronkelijke schematische weergave werken. Tegel: `site/img/verkeerslab.jpg`.
+- `tests/beeldronde.cjs` — gerichte regressietest van de beeldlaag, met zichtbare wegdekwissel vóór de rit, botsing,
+  vier voertuigen, alle vijf onderdelen, meetmodel en afgevangen beeldfout; dezelfde lokale server als hieronder.
 - `tests/browser.cjs` — browsercontrole (alleen op verzoek of vóór een merge):
   start in `site/` `python3 -m http.server 8765` en draai `node bronnen/verkeerslab/tests/browser.cjs`.
 
