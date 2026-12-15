@@ -8900,5 +8900,25 @@
       "geschiedenis/industriele-revolutie/tegel.jpg",
       "img/industriele-revolutie.jpg"
     ]
+  },
+  {
+    "id": "druk-aangrijpingspunt",
+    "publicatiedatum": null,
+    "titel": "Druk: de krachtpijl begint op de juiste plek",
+    "omschrijving": "De pijl begint nu bij het aangrijpingspunt van de kracht, met een stip erbij. Bij een blok of schoen is dat het zwaartepunt van het voorwerp, bij een mes of punaise de plek waar je duwt.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/druk.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1710
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/druk.html",
+      "gedeeld/ruimte-modellen.js"
+    ]
   }
 ]
