@@ -48,13 +48,40 @@ const halo = 'paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoi
 const VB = {vakwerk: [0, 70, 640, 400], tui: [0, 40, 640, 400], balk: [0, 40, 640, 400]};
 function titel(t) { return `<text x="16" y="${VB[S.scene][1] + 26}" font-size="18" font-weight="700" fill="${KL.inkt}">${t}</text>`; }
 
+// Decor en materiaal blijven onder de interactieve krachtenlaag. De modelcoördinaten
+// bepalen alle knopen, staven, lastpunten en de vorm van de doorbuiging.
+SVG.insertAdjacentHTML('afterbegin', `<defs>
+  <linearGradient id="cl-lucht" x2="0" y2="100%"><stop stop-color="#f8fbff"/><stop offset="1" stop-color="#dce8f1"/></linearGradient>
+  <linearGradient id="cl-water" x2="0" y2="100%"><stop stop-color="#a8bfcb"/><stop offset=".25" stop-color="#d5e4eb"/><stop offset="1" stop-color="#a3bfcd"/></linearGradient>
+  <pattern id="cl-rimpels" width="100" height="28" patternUnits="userSpaceOnUse"><path d="M5 5h31m23 12h34M3 25h19" stroke="#fff" opacity=".42"/><path d="M47 6h29m-42 14h21m27 6h12" stroke="#718997" opacity=".42"/></pattern>
+  <pattern id="cl-metsel" width="56" height="32" patternUnits="userSpaceOnUse">
+    <rect width="56" height="32" fill="#9c9991"/><path d="M0 .8H56M0 16H56M28 0v16M0 16v16" stroke="#6b6862" stroke-width="1.3"/><path d="M0 2H56M0 17.5H56" stroke="#d7d4ca" opacity=".75"/><path d="m6 11 8-2 8 1m16 2 7-2 5 1M9 29l8-5 8 2m12 2h13" fill="none" stroke="#6b6862" opacity=".25"/>
+  </pattern>
+  <pattern id="cl-beton" width="22" height="44" patternUnits="userSpaceOnUse"><rect width="22" height="44" fill="#bcbfba"/><path d="M0 1H22M4 13h2m12 14h2m-11 8h1" stroke="#707673" opacity=".55"/><path d="M1 3H21M10 19h2m-7 11h2" stroke="#e9e9df" opacity=".8"/></pattern>
+  <pattern id="cl-hout" width="94" height="22" patternUnits="userSpaceOnUse"><rect width="94" height="22" fill="#cfa56f"/><path d="M0 3c18 3 49-2 94 0M0 9c24 5 30-7 66-1 9 2 17 2 28 1M0 15c35-4 60 7 94 0M0 20c22 2 58-4 94 0" fill="none" stroke="#8a5f3b" opacity=".58"/><path d="M0 5c25 3 53-2 94 0M0 17c24-3 60 5 94 0" fill="none" stroke="#f4d8ac" opacity=".85"/></pattern>
+  <pattern id="cl-staal" width="92" height="14" patternUnits="userSpaceOnUse"><rect width="92" height="14" fill="#aeb7bd"/><path d="M0 1h92M0 5h92M0 11h92" stroke="#dbe4e9" opacity=".82"/><path d="M0 7h92M0 13h92" stroke="#7d8992" opacity=".68"/></pattern>
+  <pattern id="cl-baksteen" width="38" height="18" patternUnits="userSpaceOnUse"><rect width="38" height="18" fill="#b76e58"/><path d="M0 .5H38M0 9H38M19 0v9M.5 9v9" stroke="#f5dbbd"/><path d="M3 4h9m11 2h8M6 13h18m6 2h4" stroke="#814634" opacity=".48"/></pattern>
+</defs>`);
+const beton = 'url(#cl-beton)';
+
 function omgeving(c) {
-  const y0 = Y0();
-  let s = `<rect x="0" y="${y0 + 26}" width="640" height="${500 - y0 - 26}" fill="${KL.water}"/>`;
-  s += `<path d="M0 ${y0 + 6} H${px(0) + 4} V500 H0 Z" fill="${KL.grond}"/><path d="M640 ${y0 + 6} H${px(OVERSPANNING) - 4} V500 H640 Z" fill="${KL.grond}"/>`;
-  if (c.soort === 'tuibrug') s += `<rect x="${px(12) - 22}" y="${y0 + 6}" width="44" height="${500 - y0 - 6}" fill="${KL.grond}"/>`;
-  return s;
+  const y0 = Y0(), water = y0 + 26;
+  const land = `M0 ${y0 + 6} H${px(0) + 4} V500 H0 Z M640 ${y0 + 6} H${px(OVERSPANNING) - 4} V500 H640 Z`;
+  let s = `<g aria-hidden="true"><rect y="64" width="640" height="436" fill="url(#cl-lucht)"/>
+    <rect y="${water}" width="640" height="${500 - water}" fill="url(#cl-water)"/>
+    <rect y="${water + 3}" width="640" height="${497 - water}" fill="url(#cl-rimpels)"/>
+    <path d="${land}" fill="url(#cl-metsel)" stroke="#676968" stroke-width="2"/>
+    <path d="M0 ${y0 + 9} H${px(0) + 4} M${px(OVERSPANNING) - 4} ${y0 + 9} H640" stroke="#d4d1c9" stroke-width="5"/>`;
+  if (c.soort === 'tuibrug') s += `<rect x="${px(12) - 22}" y="${y0 + 6}" width="44" height="${500 - y0 - 6}" fill="${beton}" stroke="#737b7b" stroke-width="1.5"/>`;
+  return s + '</g>';
 }
+
+const WAGEN_URL = './beelden/vrachtwagen.webp';
+let wagenKlaar = false;
+const wagenBeeld = new Image();
+wagenBeeld.addEventListener('load', () => { wagenKlaar = true; teken(); });
+wagenBeeld.src = WAGEN_URL;
+
 function steun(k) {
   const x = px(k.x), y = py(k.y);
   if (k.steun === 'scharnier') return `<path d="M${x} ${y + 5} L${x - 13} ${y + 26} L${x + 13} ${y + 26} Z" fill="#e2e8f0" stroke="${KL.inkt}" stroke-width="2"/>`;
@@ -64,9 +91,17 @@ function steun(k) {
 function vrachtwagen(x, ton) {
   if (!ton) return '';
   const X = px(x), y = Y0() - 6, w = 3.4 * SC;
-  return `<g aria-hidden="true"><rect x="${X - w / 2}" y="${y - 30}" width="${w * .72}" height="26" rx="3" fill="#fbbf24" stroke="${KL.inkt}" stroke-width="1.5"/>
-    <rect x="${X - w / 2 + w * .74}" y="${y - 24}" width="${w * .26}" height="20" rx="4" fill="#60a5fa" stroke="${KL.inkt}" stroke-width="1.5"/>
-    <circle cx="${X - w / 2 + 10}" cy="${y - 2}" r="6" fill="${KL.inkt}"/><circle cx="${X + w / 2 - 10}" cy="${y - 2}" r="6" fill="${KL.inkt}"/></g>
+  const x0 = X - w / 2, h = w * 169 / 420;
+  const wagen = wagenKlaar
+    ? `<image href="${WAGEN_URL}" x="${x0}" y="${y + 4 - h}" width="${w}" height="${h}" data-voertuig="foto"/>`
+    : `<g transform="translate(${x0} ${y}) scale(${w / 74} 1)" data-voertuig="vector">
+      <path d="M1 -10H73V1H1Z" fill="#37434b" stroke="${KL.inkt}"/><rect x="2" y="-31" width="49" height="25" rx="1" fill="#dbe0e3" stroke="#596670" stroke-width="1.5"/>
+      <path d="M5 -28H48M5 -10H48M8 -24v11m13-11v11m13-11v11" stroke="#9ba8b1"/>
+      <path d="M53 -9V-27H64L71 -19L73 -17V-4H54Z" fill="#cb4b34" stroke="#583c39" stroke-width="1.4"/>
+      <path d="M56 -24H63L68 -18H56Z" fill="#bde1ed" stroke="#465b64"/><path d="M67 -10h6" stroke="#ffe0a2" stroke-width="2"/>
+      <circle cx="12" cy="2" r="6" fill="#202c35"/><circle cx="62" cy="2" r="6" fill="#202c35"/>
+      <circle cx="12" cy="2" r="2.7" fill="#9aa5aa"/><circle cx="62" cy="2" r="2.7" fill="#9aa5aa"/></g>`;
+  return `<g aria-hidden="true">${wagen}</g>
     ${pijl(X, y - 60, X, y - 34, KL.inkt, 3, 10)}<text x="${X}" y="${y - 66}" font-size="16" font-weight="700" text-anchor="middle" fill="${KL.inkt}" ${halo}>${nl(ton * G)} kN</text>`;
 }
 
@@ -76,8 +111,11 @@ function tekenConstructie() {
   const max = Math.max(300, ...res.krachten.map(Math.abs));
   const mode = res.stabiel ? null : res.mode, amp = RUSTIG ? 10 : 14 * Math.sin(klok * 2.2);
   const pos = c.knopen.map((k, i) => ({x: px(k.x) + (mode ? mode[2 * i] * amp : 0), y: py(k.y) - (mode ? mode[2 * i + 1] * amp : 0)}));
-  let s = titel(c.soort === 'tuibrug' ? 'Tuibrug' : `Vakwerkbrug · ${MATERIALEN[S.mat].naam}`) + omgeving(c);
+  let s = omgeving(c) + titel(c.soort === 'tuibrug' ? 'Tuibrug' : `Vakwerkbrug · ${MATERIALEN[S.mat].naam}`);
+  const dek = c.dek.map(i => `${pos[i].x} ${pos[i].y + 3}`).join(' L');
+  s += `<path d="M${dek}" fill="none" stroke="#293640" stroke-width="13"/><path d="M${dek}" fill="none" stroke="#a3adb2" stroke-width="9"/>`;
   if (c.soort === 'tuibrug') s += `<rect x="${px(12) - 28}" y="${Y0() + 6}" width="56" height="16" fill="#78716c"/>`;
+  const staafMateriaal = S.mat === 'hout' ? 'url(#cl-hout)' : S.mat === 'staal' ? 'url(#cl-staal)' : beton;
   const breuk = [];
   c.staven.forEach(([i, j], n) => {
     const a = pos[i], b = pos[j], f = res.krachten[n];
@@ -89,12 +127,28 @@ function tekenConstructie() {
     if (S.markeer === n) s += `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${KL.markeer}" stroke-width="${dik + 12}" stroke-linecap="round"/>`;
     const kleur = S.vraagteken ? (S.markeer === n ? KL.inkt : KL.geen) : KL[soort];
     const kabel = c.soort === 'tuibrug' && c.namen[n] === 'kabel';
-    s += `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${kleur}" stroke-width="${kabel ? Math.max(2, dik * .6) : dik}" stroke-linecap="round" ${kapot ? 'stroke-dasharray="8 6"' : ''}/>`;
+    const pyloon = c.soort === 'tuibrug' && c.namen[n] === 'pyloon';
+    const slag = kabel ? Math.max(2, dik * .6) : dik;
+    const lijn = `x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke-linecap="round"`;
+    if (!kapot && !S.vraagteken) {
+      // De neutrale constructielaag is ondergeschikt aan de oorspronkelijke krachtkleur en -dikte.
+      const boord = kabel ? 2 : pyloon ? 18 : 6;
+      s += `<line ${lijn} stroke="#485660" stroke-width="${slag + boord + 1}"/>
+        <line ${lijn} stroke="${kabel ? '#c4ccd0' : (pyloon ? beton : staafMateriaal) + ' #c4ccd0'}" stroke-width="${slag + boord - 1}"/>`;
+      if (!kabel && !pyloon) {
+        const hoek = Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI;
+        s += `<g transform="translate(${a.x} ${a.y}) rotate(${hoek})"><path d="M7 ${-slag / 2 - 1.4} H${Math.hypot(b.x - a.x, b.y - a.y) - 7}" stroke="#edf0f1" stroke-width=".75"/></g>`;
+      }
+    }
+    s += `<line ${lijn} stroke="${kleur}" stroke-width="${slag}" ${kapot ? 'stroke-dasharray="8 6"' : ''}/>`;
     const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
     if (kapot) s += `<text x="${mx}" y="${my + 7}" font-size="22" font-weight="700" text-anchor="middle" fill="${KL.fout}" ${halo}>✗</text>`;
     if (S.markeer === n && S.vraagteken) s += `<text x="${mx}" y="${my + 8}" font-size="24" font-weight="700" text-anchor="middle" fill="${KL.inkt}" ${halo}>?</text>`;
     else if (S.getallen && !S.vraagteken && res.stabiel && soort !== 'geen') s += `<text x="${mx}" y="${my + 5}" font-size="14" font-weight="700" text-anchor="middle" fill="${KL[soort]}" ${halo}>${soort === 'trek' ? 'T' : 'D'} ${nl(Math.abs(f))}</text>`;
   });
+  if (!S.vraagteken && c.soort === 'vakwerk') for (const {x, y} of pos) {
+    s += `<g transform="translate(${x} ${y})" aria-hidden="true"><path d="M-9 -5l5-4h8l5 4v10l-5 4h-8l-5-4z" fill="#a6b0b6" stroke="#56646e" stroke-width="1.2"/><circle cx="-6" cy="-4" r="1.25" fill="#48555d"/><circle cx="6" cy="4" r="1.25" fill="#48555d"/></g>`;
+  }
   c.knopen.forEach((k, i) => { s += `<circle cx="${pos[i].x}" cy="${pos[i].y}" r="5" fill="#fff" stroke="${KL.inkt}" stroke-width="2"/>`; if (!mode) s += steun(k); });
   if (mode) c.knopen.forEach(k => { s += steun(k); });
   s += vrachtwagen(S.pos, S.ton);
@@ -110,11 +164,11 @@ function tekenBalk() {
   const d = Math.min(90, r.doorbuiging * pxPerMm * vergroot);
   const zak = t => { const x = t <= .5 ? t : 1 - t; return d * (3 * x - 4 * x ** 3) / 1; };   // vorm van de doorbuiging, max d in het midden
   let s = titel(`Balk van ${m.naam} · ${S.opKant ? 'op zijn kant' : 'plat'}`);
-  s += `<rect x="${x0 - 30}" y="${y0 + h / 2 + 24}" width="60" height="120" fill="${KL.grond}"/><rect x="${x1 - 30}" y="${y0 + h / 2 + 24}" width="60" height="120" fill="${KL.grond}"/>`;
+  s += `<rect x="${x0 - 30}" y="${y0 + h / 2 + 24}" width="60" height="120" fill="${beton}" stroke="#737b7b" stroke-width="1.5"/><rect x="${x1 - 30}" y="${y0 + h / 2 + 24}" width="60" height="120" fill="${beton}" stroke="#737b7b" stroke-width="1.5"/>`;
   const boven = [], onder = [];
   for (let k = 0; k <= 40; k++) { const t = k / 40, x = x0 + t * L, y = y0 + zak(t); boven.push(`${x} ${y - h / 2}`); onder.push(`${x} ${y + h / 2}`); }
-  const kleurHout = {hout: '#d6a86b', staal: '#9ca3af', beton: '#cbd5e1', gewapend: '#cbd5e1', baksteen: '#d97757'}[S.balkMat];
-  s += `<path d="M${boven.join(' L')} L${onder.reverse().join(' L')} Z" fill="${kleurHout}" stroke="${KL.inkt}" stroke-width="2"/>`;
+  const materiaalVulling = `url(#cl-${S.balkMat === 'gewapend' ? 'beton' : S.balkMat})`;
+  s += `<path d="M${boven.join(' L')} L${onder.reverse().join(' L')} Z" fill="${materiaalVulling}" stroke="${KL.inkt}" stroke-width="2"/>`;
   if (S.balkMat === 'gewapend') { const pts = []; for (let k = 0; k <= 40; k++) { const t = k / 40; pts.push(`${x0 + 6 + t * (L - 12)} ${y0 + zak(t) + h / 2 - Math.max(3, h * .18)}`); } s += `<path d="M${pts.join(' L')}" fill="none" stroke="#475569" stroke-width="3" stroke-dasharray="10 4"/>`; }
   // trek en druk in de balk
   if (S.kg > 0) {
@@ -136,7 +190,7 @@ function tekenBalk() {
   }
   // doorsnede
   const bw = (S.opKant ? BALK.h : BALK.b) * .22, bh = h;
-  s += `<text x="620" y="124" font-size="14" text-anchor="end" fill="${KL.grijs}">doorsnede</text><rect x="${620 - bw}" y="${132}" width="${bw}" height="${bh}" fill="${kleurHout}" stroke="${KL.inkt}" stroke-width="1.5"/>`;
+  s += `<text x="620" y="124" font-size="14" text-anchor="end" fill="${KL.grijs}">doorsnede</text><rect x="${620 - bw}" y="${132}" width="${bw}" height="${bh}" fill="${materiaalVulling}" stroke="${KL.inkt}" stroke-width="1.5"/>`;
   s += `<text x="16" y="425" font-size="14" fill="${KL.grijs}">Doorbuiging in het beeld 3 keer vergroot.</text>`;
   return {s, r};
 }
@@ -163,7 +217,7 @@ const DIAG_VOLGORDE = ['/', '\\', 'X', '-'];
 const diagNaam = d => ({'/': 'schoor /', '\\': 'schoor \\', X: 'kruis', '-': 'geen schoor'}[d]);
 function wisselVak(v) {
   const d = [...S.diag]; d[v] = DIAG_VOLGORDE[(DIAG_VOLGORDE.indexOf(d[v]) + 1) % 4]; S.diag = d.join(''); bewaar('diag', S.diag);
-  if (TAB === 'vrij') { renderVrij(); $(`.vakklik[data-vak="${v}"]`)?.focus(); }
+  if (TAB === 'vrij') { renderVrij(); tekenKlik(); teken(); $(`.vakklik[data-vak="${v}"]`)?.focus(); }
 }
 KLIK.addEventListener('click', e => { const g = e.target.closest('.vakklik'); if (g) wisselVak(+g.dataset.vak); });
 KLIK.addEventListener('keydown', e => { const g = e.target.closest('.vakklik'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); wisselVak(+g.dataset.vak); } });
