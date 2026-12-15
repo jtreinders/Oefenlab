@@ -24,6 +24,8 @@ export function maakItem(stap, ruw, nr) {
 }
 export const hoofd = (t, i, x) => i === 0 && !x?.voor ? t[0].toUpperCase() + t.slice(1) : t;      // een antwoord vooraan in de zin krijgt een hoofdletter
 export const zinTekst = (item, metAntwoord) => item.stukken ? (metAntwoord ? item.antwoord[0][0] + item.eind : [...item.stukken].sort((a, b) => a.localeCompare(b)).join(' · ')) : item.woorden.map((x, i) => (x.gat ? (x.voor || '') + (metAntwoord ? hoofd(item.antwoord[0][x.gi], i, x) : '…') + (x.achter || '') : x.w) + x.na).join(' ');
+// De tekst die wordt voorgelezen: zonder hints tussen haakjes, zoals "(haben)", "(m)" of "(vinden)".
+export const spreekTekst = t => t.replace(/\s*\([^)]*\)/g, '').replace(/\s+([.,!?;:])/g, '$1').replace(/\s{2,}/g, ' ').trim();
 // Sleutel van een volledige zin: de naam van het audiobestand (FNV-1a, 32 bit, hexadecimaal). Gelijk in browser en bouw.
 export function zinSleutel(tekst) {
   let h = 0x811c9dc5;
