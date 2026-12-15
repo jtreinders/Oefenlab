@@ -137,5 +137,54 @@ export const lessen = [
     ['Gaat de les op dinsdag door?','Ja, in een ander lokaal.','Ja, in hetzelfde lokaal.','Nee, de les valt uit.','De les van dinsdag gaat toch door, maar we zitten in lokaal twaalf in plaats van twintig.'],
     ['Waarmee stemt de docent alleen onder een voorwaarde in?','op donderdag presenteren','de tekst opnieuw lezen','later op woensdag komen','Je kunt donderdag presenteren, als je je tekst vóór woensdag stuurt.'],
     ['Wat betekent de laatste zin van de docent?','Je kunt eerst uitleg vragen.','Je moet weg als je het niet snapt.','Je moet een andere opdracht kiezen.','Je kunt gerust nog even langskomen als de opdracht niet duidelijk is.']
+  ]),
+  // Vakwoorden voor de profielen van vmbo 3 en 4 (basis en kader). Gebaseerd op NT2 Taalspellen van hbdocent, met toestemming; nagelezen en herschreven.
+  les('vak-zorg','vak','Zorg en welzijn: woorden','In de zorg help je mensen. Iemand die zorg of hulp krijgt, heet een cliënt. Je werkt schoon en veilig. Leer elk woord samen met een voorbeeldzin.','Lees de vraag goed. Denk aan wat je in de zorg doet.','kies',[
+    ['Wat betekent desinfecteren?','ziektekiemen doden met een middel','iets netjes opruimen','iemand eten geven','Ik desinfecteer de tafel na het eten.'],
+    ['Waarom draag je handschoenen bij het verzorgen?','zodat je geen ziektekiemen overbrengt','zodat je handen warm blijven','zodat je sneller kunt werken','Ik draag handschoenen als ik een wond verzorg.'],
+    ['Wie is de cliënt?','iemand die zorg of hulp krijgt','iemand die in de zorg werkt','iemand die een winkel heeft','De cliënt krijgt elke ochtend hulp bij het douchen.'],
+    ['Wat betekent geduldig?','rustig blijven, ook als iets lang duurt','snel boos worden','hard praten','Ik blijf geduldig als meneer langzaam loopt.'],
+    ['Je gaat naar de kamer van een cliënt. Wat doe je eerst?','kloppen','meteen naar binnen gaan','hard roepen','Ik klop op de deur en wacht even.'],
+    ['Wie is je begeleider op je stage?','de persoon die jou op je stage helpt','een cliënt die hulp krijgt','een klasgenoot','Mijn begeleider legt uit wat ik moet doen.']
+  ]),
+  les('vak-zorg-zinnen','vak','Zorg en welzijn: zinnen','Een gewone zin begint met het onderwerp of met een woord als elke ochtend. De persoonsvorm staat op plaats twee. Daarna volgt de rest van de zin.','Zet het opgegeven eerste deel vooraan. Daarna volgt de persoonsvorm.','bouw',[
+    ['Maak een zin. Begin met Ik.','Ik was mijn handen voor het eten.','mijn handen|was|Ik|voor het eten','','Ik was mijn handen voor het eten.'],
+    ['Maak een zin. Begin met Ik.','Ik help mevrouw De Vries met aankleden.','met aankleden|help|Ik|mevrouw De Vries','','Ik help mevrouw De Vries met aankleden.'],
+    ['Maak een zin. Begin met Elke ochtend.','Elke ochtend maakt zij de kamer schoon.','zij|de kamer|schoon|Elke ochtend|maakt','','Elke ochtend maakt zij de kamer schoon.'],
+    ['Maak een zin. Begin met Mijn stage.','Mijn stage begint om acht uur.','om acht uur|Mijn stage|begint','','Mijn stage begint om acht uur.'],
+    ['Maak een zin. Begin met Ik.','Ik luister goed naar de cliënt.','naar de cliënt|Ik|goed|luister','','Ik luister goed naar de cliënt.'],
+    ['Maak een zin. Begin met Na de lunch.','Na de lunch schrijf ik mijn verslag.','mijn verslag|ik|Na de lunch|schrijf','','Na de lunch schrijf ik mijn verslag.']
+  ]),
+  les('vak-economie','vak','Economie en ondernemen: woorden','In een winkel of op kantoor gebruik je vaste woorden. Een klant koopt iets. Bij de kassa betaalt de klant. Leer elk woord samen met een voorbeeldzin.','Lees de vraag goed. Denk aan wat er in een winkel of op kantoor gebeurt.','kies',[
+    ['Wat is de voorraad van een winkel?','alle spullen die de winkel nog heeft','het geld in de kassa','de klanten in de winkel','We hebben nog tien pakken melk op voorraad.'],
+    ['Wat is de kassabon?','het briefje dat je krijgt als je betaalt','de prijs op een product','een folder met aanbiedingen','Bewaar de kassabon als je iets wilt ruilen.'],
+    ['Een klant betaalt te veel en krijgt geld terug. Hoe heet dat geld?','het wisselgeld','de korting','het budget','Ik geef de klant het wisselgeld en zeg: alstublieft.'],
+    ['Wat betekent korting?','je betaalt minder dan de normale prijs','je betaalt meer dan de normale prijs','je betaalt pas later','Deze week krijg je korting op alle jassen.'],
+    ['Wat is een vacature?','een baan waarvoor een bedrijf iemand zoekt','een brief met je cijfers','een vrije dag','De supermarkt heeft een vacature voor een vakkenvuller.'],
+    ['Je schrijft een e-mail aan een bedrijf. Je kent de persoon niet. Hoe begin je?','Geachte heer of mevrouw,','Hoi!','Beste vriend,','Geachte heer of mevrouw, ik wil graag solliciteren.']
+  ]),
+  les('vak-economie-zinnen','vak','Economie en ondernemen: zinnen','Een gewone zin begint met het onderwerp of met een woord als morgen. De persoonsvorm staat op plaats twee. Daarna volgt de rest van de zin.','Zet het opgegeven eerste deel vooraan. Daarna volgt de persoonsvorm.','bouw',[
+    ['Maak een zin. Begin met De klant.','De klant betaalt met zijn pinpas.','met zijn pinpas|betaalt|De klant','','De klant betaalt met zijn pinpas.'],
+    ['Maak een zin. Begin met Elke ochtend.','Elke ochtend vullen wij de schappen.','de schappen|wij|Elke ochtend|vullen','','Elke ochtend vullen wij de schappen.'],
+    ['Maak een zin. Begin met De melk.','De melk staat in gangpad drie.','in gangpad drie|staat|De melk','','De melk staat in gangpad drie.'],
+    ['Maak een zin. Begin met Wij.','Wij sparen elke maand vijftig euro.','vijftig euro|elke maand|Wij|sparen','','Wij sparen elke maand vijftig euro.'],
+    ['Maak een zin. Begin met Ik.','Ik wil graag solliciteren.','solliciteren|Ik|graag|wil','','Ik wil graag solliciteren.'],
+    ['Maak een zin. Begin met Morgen.','Morgen heb ik een sollicitatiegesprek.','een sollicitatiegesprek|ik|heb|Morgen','','Morgen heb ik een sollicitatiegesprek.']
+  ]),
+  les('vak-media','vak','Media en ICT: woorden','Bij media, vormgeving en ICT werk je met computers en ontwerpen. Veel woorden lijken op Engels. Leer elk woord samen met een voorbeeldzin.','Lees de vraag goed. Denk aan wat je op een computer of bij een ontwerp doet.','kies',[
+    ['Wat betekent opslaan?','je werk bewaren op de computer','je werk weggooien','je werk printen','Ik sla mijn werk elke tien minuten op.'],
+    ['Wat is een map op de computer?','een plek waar je bestanden bewaart','een programma om te tekenen','een kabel voor de printer','Ik zet de foto in de map Stage.'],
+    ['Wat betekent downloaden?','een bestand van internet op je apparaat zetten','een foto maken','een bestand weggooien','Ik download het rooster van de website van school.'],
+    ['Welk wachtwoord is het veiligst?','Fiets!Regen72Boom','1234','je eigen naam','Een lang wachtwoord met letters, cijfers en tekens is veilig.'],
+    ['Wie is de doelgroep van een poster?','de mensen voor wie je de poster maakt','de mensen die de poster drukken','de ontwerper zelf','De doelgroep van deze poster is jongeren van vijftien jaar.'],
+    ['Wat is de lay-out van een pagina?','hoe tekst en plaatjes op de pagina staan','het aantal woorden op de pagina','de naam van de maker','Ik maak de lay-out van de folder rustig en duidelijk.']
+  ]),
+  les('vak-media-zinnen','vak','Media en ICT: zinnen','Een gewone zin begint met het onderwerp. De persoonsvorm staat op plaats twee. Bij een opdracht of advies staat de persoonsvorm vooraan: Deel nooit je wachtwoord.','Zet het opgegeven eerste deel vooraan. Begint de zin met een werkwoord? Dan is het een opdracht.','bouw',[
+    ['Maak een zin. Begin met Ik.','Ik maak een logo voor het bedrijf.','voor het bedrijf|maak|Ik|een logo','','Ik maak een logo voor het bedrijf.'],
+    ['Maak een opdracht. Begin met Zet.','Zet je account op privé.','op privé|je account|Zet','','Zet je account op privé.'],
+    ['Maak een opdracht. Begin met Deel.','Deel nooit je wachtwoord.','je wachtwoord|nooit|Deel','','Deel nooit je wachtwoord.'],
+    ['Maak een zin. Begin met Wij.','Wij kiezen een rustige lay-out.','een rustige lay-out|kiezen|Wij','','Wij kiezen een rustige lay-out.'],
+    ['Maak een zin. Begin met Het ontwerp.','Het ontwerp moet duidelijk zijn.','duidelijk|zijn|Het ontwerp|moet','','Het ontwerp moet duidelijk zijn.'],
+    ['Maak een zin. Begin met Ik.','Ik plaats geen foto van een ander zonder toestemming.','zonder toestemming|geen foto van een ander|plaats|Ik','','Ik plaats geen foto van een ander zonder toestemming.']
   ])
 ];
