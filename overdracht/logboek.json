@@ -8097,5 +8097,66 @@
       "natuurkunde/drijvenlab/index.html",
       "natuurkunde/drijvenlab/kern.js"
     ]
+  },
+  {
+    "id": "tekstverbanden-bijzaken-feedback",
+    "publicatiedatum": null,
+    "titel": "Tekstverbanden: oefen hoofdzaken en bijzaken",
+    "omschrijving": "Na de hoofdzaak kies je zelf een bijzaak. Pas daarna zie je de gemarkeerde bijzaken en feedback.",
+    "vak": "nederlands",
+    "lab": "nederlands/tekstverbanden/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1652
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/tekstverbanden/tv.js"
+    ]
+  },
+  {
+    "id": "rekenhuis-feestfiguren-kleuren",
+    "publicatiedatum": null,
+    "titel": "Rekenhuis: rijkere feestkleuren",
+    "omschrijving": "De kerstman, Sinterklaas en Roetveegpiet hebben diepere kleuren en meer contrast. Hun plek en draaistanden zijn ongewijzigd.",
+    "vak": "rekenen",
+    "lab": "wiskunde/rekenhuis/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1652
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/rekenhuis/style.css"
+    ]
+  },
+  {
+    "id": "tekstenbank-niveaufilter",
+    "publicatiedatum": null,
+    "titel": "Tekstenbank: duidelijker zoeken op leesniveau",
+    "omschrijving": "Het niveau staat direct naast het tekstdoel. 148 eerder oningedeelde teksten hebben een voorlopig niveau gekregen. De 60 instapteksten blijven apart vindbaar onder Op weg naar 1F.",
+    "vak": "nederlands",
+    "lab": "nederlands/tekstenbank/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1652
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/tekstenbank/data/tekstenbank.json",
+      "nederlands/tekstenbank/index.html",
+      "nederlands/tekstenbank/model.js",
+      "nederlands/tekstenbank/tekstenbank.css",
+      "nederlands/tekstenbank/tekstenbank.js"
+    ]
   }
 ]
