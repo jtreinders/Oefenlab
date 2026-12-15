@@ -8683,5 +8683,64 @@
       "biologie/fotosynthese/beelden/plant-ruimtelijk.webp",
       "biologie/fotosynthese/beelden/waterpest-bekerglas.webp"
     ]
+  },
+  {
+    "id": "weer-klimaat-beeldronde",
+    "publicatiedatum": null,
+    "titel": "Weer en klimaat: realistischer landschap",
+    "omschrijving": "Bekijk stuwingsregen, de waterkringloop en vijf klimaatregio’s in meer detail. De nieuwe ruimtelijke impressies laten onder meer de verschillen tussen zomer en winter zien. De modellen en klimaatkaarten blijven werken.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/weerlab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1703
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/weerlab/beeld/assets/impressie-amazone.webp",
+      "aardrijkskunde/weerlab/beeld/assets/impressie-canada-winter.webp",
+      "aardrijkskunde/weerlab/beeld/assets/impressie-canada-zomer.webp",
+      "aardrijkskunde/weerlab/beeld/assets/impressie-griekenland-winter.webp",
+      "aardrijkskunde/weerlab/beeld/assets/impressie-griekenland-zomer.webp",
+      "aardrijkskunde/weerlab/beeld/assets/impressie-groenland.webp",
+      "aardrijkskunde/weerlab/beeld/assets/impressie-sahara.webp",
+      "aardrijkskunde/weerlab/beeld/assets/impressie-stuwingsregen.webp",
+      "aardrijkskunde/weerlab/beeld/assets/regionale-steen-diffuus.webp",
+      "aardrijkskunde/weerlab/beeld/landschap.js",
+      "aardrijkskunde/weerlab/beeld/panorama.js",
+      "aardrijkskunde/weerlab/beeld/procedureel.js",
+      "aardrijkskunde/weerlab/beeld/regioscenes.js",
+      "aardrijkskunde/weerlab/index.html",
+      "aardrijkskunde/weerlab/style.css",
+      "aardrijkskunde/weerlab/wereld.js",
+      "img/weerlab.jpg"
+    ]
+  },
+  {
+    "id": "weersystemen-beeldronde",
+    "publicatiedatum": null,
+    "titel": "Weersystemen: wolken en fronten",
+    "omschrijving": "Nieuwe realistische wolkenbeelden maken het verschil tussen koufront, warmtefront en hogedrukgebied beter zichtbaar. De frontpassage, metingen en oefeningen blijven interactief.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/verdieping/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1703
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/verdieping/beeld.js",
+      "aardrijkskunde/verdieping/beelden/weer-koufront.webp",
+      "aardrijkskunde/verdieping/beelden/weer-landschap.webp",
+      "aardrijkskunde/verdieping/beelden/weer-mooiweer.webp",
+      "aardrijkskunde/verdieping/beelden/weer-warmtefront.webp",
+      "aardrijkskunde/verdieping/inhoud.js"
+    ]
   }
 ]
