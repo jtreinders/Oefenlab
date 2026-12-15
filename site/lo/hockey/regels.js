@@ -38,10 +38,14 @@ export function balUit(p, laatst, opzet = false) {
 }
 
 // Een overtreding van de verdediging (team door) op plek p.
-export function straf(p, door, {opzet = false, doelVoorkomen = false} = {}) {
+// FIH 12.4: strafbal bij een overtreding in de cirkel die waarschijnlijk een doelpunt voorkomt, of bij een opzettelijke
+// overtreding in de cirkel tegen een tegenstander die de bal heeft of kan spelen (metBal). Anders in de cirkel: strafcorner (12.3).
+export function straf(p, door, {opzet = false, doelVoorkomen = false, metBal = true} = {}) {
   const voor = ander(door);
   if (inCirkel(p, door)) {
-    if (doelVoorkomen || opzet) return {hervatting: 'strafbal', voor, tekst: `Overtreding in de cirkel die ${doelVoorkomen ? 'een doelpunt voorkomt' : 'opzettelijk is'}: strafbal voor ${kleurNaam(voor)} vanaf de stip op 6,4 meter.`};
+    if (doelVoorkomen) return {hervatting: 'strafbal', voor, tekst: `Overtreding in de cirkel die een doelpunt voorkomt: strafbal voor ${kleurNaam(voor)} vanaf de stip op 6,4 meter.`};
+    if (opzet && metBal) return {hervatting: 'strafbal', voor, tekst: `Opzettelijke overtreding in de cirkel tegen een speler die de bal heeft of kan spelen: strafbal voor ${kleurNaam(voor)} vanaf de stip op 6,4 meter.`};
+    if (opzet) return {hervatting: 'strafcorner', voor, tekst: `Opzettelijke overtreding in de cirkel, maar tegen een speler die de bal niet heeft en niet kan spelen: strafcorner voor ${kleurNaam(voor)}.`};
     return {hervatting: 'strafcorner', voor, tekst: `Onopzettelijke overtreding van de verdediging in de cirkel: strafcorner voor ${kleurNaam(voor)}.`};
   }
   if (in23(p, door) && opzet) return {hervatting: 'strafcorner', voor, tekst: `Opzettelijke overtreding van de verdediging in het 23-metergebied: strafcorner voor ${kleurNaam(voor)}.`};

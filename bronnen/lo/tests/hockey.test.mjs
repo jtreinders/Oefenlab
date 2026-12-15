@@ -21,6 +21,9 @@ test('bal uit en straffen', () => {
   assert.equal(balUit({x: 92, y: 10}, 'B', true).hervatting, 'strafcorner');
   assert.equal(straf({x: 85, y: 25}, 'B').hervatting, 'strafcorner');
   assert.equal(straf({x: 85, y: 25}, 'B', {doelVoorkomen: true}).hervatting, 'strafbal');
+  assert.equal(straf({x: 85, y: 25}, 'B', {opzet: true}).hervatting, 'strafbal', 'opzet tegen speler met bal');
+  assert.equal(straf({x: 85, y: 25}, 'B', {opzet: true, metBal: false}).hervatting, 'strafcorner', 'FIH 12.3: opzet tegen speler zonder bal');
+  assert.equal(straf({x: 85, y: 25}, 'B', {opzet: true, metBal: false, doelVoorkomen: true}).hervatting, 'strafbal');
   assert.equal(straf({x: 72, y: 10}, 'B').hervatting, 'vrije slag');
   assert.equal(straf({x: 72, y: 10}, 'B', {opzet: true}).hervatting, 'strafcorner');
 });
