@@ -1,18 +1,43 @@
-/* Weerlab — alleen wat oefenlab.css niet al regelt. Variabelen uit oefenlab.css, niet overschreven. */
-.wl-kop{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 24px}
-.wl-kop .leren-link{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:2px solid var(--ol-line);border-radius:999px;background:#fff;color:var(--ol-ink);font-weight:700;text-decoration:none}
-.wl-kop .leren-link:hover{border-color:var(--vak)}
-.wl-eyebrow{margin:0 0 4px;color:var(--ol-soft);font-weight:700;font-size:.9rem;letter-spacing:.02em}
-.ol-title{font-family:"Bricolage Grotesque","Atkinson Hyperlegible",Verdana,sans-serif;font-weight:800}
-.wl-hulp{max-width:68ch}
-.wl-hulp summary{min-height:44px;display:inline-flex;align-items:center;padding:6px 14px;border:2px solid var(--ol-line);border-radius:8px;background:var(--ol-surface);font-weight:700;cursor:pointer}
-.wl-hulp p{margin:8px 0 0}
-
-/* Werkvormkleuren volgens de ontwerpstandaard (los van de vakkleur) */
-.ol-tab[data-tab="uitleg"][aria-selected="true"]{background:#2766ad;border-color:#2766ad}
-.ol-tab[data-tab="oefenen"][aria-selected="true"]{background:#18744a;border-color:#18744a}
-.ol-tab[data-tab="vrij"][aria-selected="true"]{background:#965516;border-color:#965516}
-
+/* Weerlab — alleen wat oefenlab.css en lab.css niet al regelen. Variabelen uit oefenlab.css, niet overschreven. */
+/* Eén lab: kop met tabs (lab.css), keuze van het onderzoek, één actiekleur = vakkleur (besluit JT 28-10-2026). */
+.wl-lab{max-width:1240px}
+.wl-kop>div{min-width:0}
+.wl-delen{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0 0 16px;padding:12px 16px;border:2px solid var(--vak);border-radius:10px;background:var(--vak-soft)}
+.wl-delen-kop{font-family:Kalam,cursive;font-weight:700;font-size:1.3rem;line-height:1.2}
+.wl-delenrij{display:flex;flex-wrap:wrap;gap:6px}
+.wl-delenrij a{display:inline-flex;align-items:center;min-height:44px;padding:6px 16px;border:2px solid var(--ol-line);border-radius:999px;background:#fff;color:var(--ol-ink);font-weight:700;text-decoration:none}
+.wl-delenrij a:hover{border-color:var(--vak)}
+.wl-delenrij a[aria-current="page"]{background:var(--vak);border-color:var(--vak);color:#fff}
+.wl-delenrij a[aria-current="page"]::before{content:"✓";margin-right:.35em}
+.wl-verder{flex-basis:100%;margin:0;font-size:.95rem;color:var(--ol-ink)}
+.wl-verder a{color:var(--vak);font-weight:700}
+@media (max-width:600px){.wl-delen{padding:10px 12px}.wl-delenrij{display:grid;grid-template-columns:1fr 1fr;width:100%}.wl-delenrij a{justify-content:center;text-align:center;padding:6px 8px;font-size:.95rem}}
+/* Werkvorm: Oefenen toont het leerpad; onder het leerpad alleen het oefendeel van het gekozen onderzoek. */
+.wl-oefenen,.wl-deeloefenkop{display:none}
+body[data-werkvorm="oefenen"] .wl-oefenen{display:block;margin-bottom:20px}
+body[data-werkvorm="oefenen"]:not([data-deel="berg"]) .wl-deeloefenkop{display:block;margin:8px 0 12px}
+body[data-werkvorm="oefenen"][data-deel="berg"] #deel-berg{display:none}
+.wl-oefenen>.card{max-width:820px}
+.wl-oefenen .levels{list-style:none;padding:0;margin:0}
+.wl-oefenen .levels li{display:grid;grid-template-columns:auto 1fr auto;align-items:start;gap:10px;border-top:1px solid var(--line);padding:14px 0}
+.wl-oefenen .levels p{margin:0}
+.wl-oefenen .answer{display:flex;gap:9px;align-items:center;min-height:44px;padding:5px 8px;margin:4px 0;border:1px solid var(--ol-veldrand);border-radius:8px;cursor:pointer}
+.wl-oefenen .answer:has(:checked){background:var(--wash);border-color:var(--vak)}
+.wl-oefenen .answer input{width:19px;height:19px;flex-shrink:0;accent-color:var(--vak)}
+.wl-oefenen .antwoordknoppen{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.wl-oefenen .getalveld{display:grid;gap:6px;font-weight:700}
+.wl-oefenen .getalrij{display:flex;align-items:center;gap:8px}
+.wl-oefenen .getalrij input{min-height:44px;width:10em;max-width:100%;padding:6px 10px;border:2px solid var(--ol-veldrand);border-radius:8px;background:var(--paper);font-size:1.15rem}
+.wl-oefenen .qhead{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-bottom:10px}
+.wl-oefenen .qhead #stop{margin-left:auto}
+.wl-oefenen h2{font-size:1.45rem;margin:6px 0 10px}
+.wl-oefenen .step{margin:10px 0}
+@media (max-width:520px){.wl-oefenen .levels li{grid-template-columns:auto 1fr}.wl-oefenen .levels button{grid-column:2;justify-self:start}}
+/* Wereldkaart en regio's in dezelfde pagina: de atlas-opmaak blijft, alleen de buitenmaat vervalt. */
+#deel-wereld.atlas{max-width:none;margin:0;padding:0}
+#deel-wereld[hidden],#deel-berg[hidden]{display:none}
+.wl-docent{margin-top:24px}
+.wl-docent summary{min-height:44px;cursor:pointer;font-weight:700}
 .wl-werkplek{display:grid;grid-template-columns:minmax(0,3fr) minmax(280px,1fr);grid-template-areas:"beeld paneel" "bediening paneel";gap:16px;align-items:start}
 .wl-beeld{grid-area:beeld}.wl-paneel{grid-area:paneel}.wl-bediening{grid-area:bediening}
 @media (max-width:980px){
@@ -43,7 +68,7 @@
 .wl-uitkomst dd{margin:0;font-weight:700}
 .wl-info{border:2px solid var(--vak);background:var(--vak-soft);border-radius:8px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
 .wl-info ul{margin:0;padding-left:1.2em}
-.ol-steps li[aria-current="step"]{background:#eaf3ff;outline-color:#2766ad}
+.ol-steps li[aria-current="step"]{background:var(--vak-soft);outline-color:var(--vak)}
 .wl-ideeen{margin:0;padding-left:1.2em}
 
 /* Klikbare onderdelen in het landschap */
@@ -94,7 +119,6 @@
  .wl-proef .wl-werkplek{grid-template-columns:minmax(0,1fr);grid-template-areas:"beeld" "bediening" "paneel"}
 }
 @media(max-width:600px){
- .wl-proef .wl-kop{gap:4px}.wl-proef .wl-kop .ol-lead{margin-block:4px 8px}
  .wl-proef #proef{grid-template-columns:1fr;gap:4px;padding:10px 12px;margin-bottom:8px}
  .wl-proef #scenarios{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
  .wl-proef #scenarios button{padding:6px;font-size:1rem}
@@ -112,8 +136,6 @@
 @media(max-width:600px){
  .wl-proef #beeldkeuzes>label{display:block;font-weight:700}
  .wl-proef #beeldkeuzes>select{display:block;width:100%}
- .wl-proef .wl-kop .wl-eyebrow{display:none}
- .wl-proef .wl-kop .ol-title{margin-block:4px}
 }
 
 /* A3: uitsluitend zichtbaar in de landschapsproef. */
@@ -134,7 +156,6 @@
 .wl-kringloop-stil .wl-waterpijl,.ol-animatie-pauze .wl-waterpijl{animation-play-state:paused}
 @media(prefers-reduced-motion:reduce){.wl-proef .wl-waterpijl{animation:none}}
 #kringloop-schema{width:100%;height:auto;background:#f0f8fa}
-.wl-proef .ol-tabs+.wl-hulp{margin-bottom:12px}
 .wl-proef #oefenfeedback:empty{display:none}
 .wl-proef #oefenfeedback{padding:12px;border:2px solid var(--ol-line);border-radius:8px;background:var(--vak-soft)}
 .wl-proef #informatieniveau{width:100%}

@@ -8677,5 +8677,26 @@
       "biologie/osmose/vragen.js",
       "img/osmoselab.jpg"
     ]
+  },
+  {
+    "id": "weerlab-eenheid",
+    "publicatiedatum": null,
+    "titel": "Weer en klimaat: één lab met oefenen",
+    "omschrijving": "Berg en regen, de waterkringloop, de wereldkaart en de regio’s staan nu samen in één lab, met dezelfde knoppen Oefenen, Vrij proberen en Uitleg. Kies bovenaan welk onderzoek je doet. Nieuw is een leerpad om te oefenen: stijgende lucht, loef en lij, föhn, de waterkringloop en klimaten. Je krijgt feedback bij elk fout antwoord.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/weerlab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/weerlab/index.html",
+      "aardrijkskunde/weerlab/lab.js",
+      "aardrijkskunde/weerlab/oefenen.js",
+      "aardrijkskunde/weerlab/didactiek/oefenen.js",
+      "aardrijkskunde/weerlab/wereld.html"
+    ]
   }
 ]

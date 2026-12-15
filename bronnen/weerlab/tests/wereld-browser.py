@@ -51,7 +51,9 @@ try:
    before=svg.get_attribute('viewBox');p.mouse.move(x,y);p.mouse.down();p.mouse.move(x-50,y-20,steps=5);p.mouse.up();assert before!=svg.get_attribute('viewBox')
    cdp=ctx.new_cdp_session(p)
    def touch(kind,points):cdp.send('Input.dispatchTouchEvent',{'type':kind,'touchPoints':[{'x':a,'y':b,'id':i} for i,(a,b) in enumerate(points)]})
-   p.locator('[data-map=reset]').click();before=svg.get_attribute('viewBox');touch('touchStart',[(x-30,y),(x+30,y)]);touch('touchMove',[(x-65,y),(x+65,y)]);touch('touchEnd',[]);assert before!=svg.get_attribute('viewBox')
+   # Na de klik op Hele wereld kan de pagina verschoven zijn (lab-kop staat erboven): meet de kaart opnieuw.
+   p.locator('[data-map=reset]').click();svg.scroll_into_view_if_needed();box=svg.bounding_box();x=box['x']+box['width']*.5;y=box['y']+box['height']*.7
+   before=svg.get_attribute('viewBox');touch('touchStart',[(x-30,y),(x+30,y)]);touch('touchMove',[(x-65,y),(x+65,y)]);touch('touchEnd',[]);assert before!=svg.get_attribute('viewBox')
    p.locator('[data-map=reset]').click()
    p.locator('[data-tab=oefenen]').click()
    answers={'basis':[0,1],'gevorderd':[2,0],'verdieping':[1,2]}
