@@ -38,5 +38,5 @@ for(const f of ['kippenvel.webp','zweetdruppels.webp','thermografie-hand.webp'])
  const st=statSync(resolve(root,base+'temperatuurregeling-beeld/'+f));assert.ok(st.size>800&&st.size<200000,f);
  assert.ok(orig.includes(`src="temperatuurregeling-beeld/${f}"`));
 }
-assert.ok(statSync(resolve(root,base+'temperatuurregeling-beeld/bronnen.md')).size>=1500);
+assert.ok(statSync(resolve(root,'overdracht/temperatuurregeling-beeldbronnen.md')).size>=1500);
 console.log(`${total} SVG-toestanden: vocht, druppels/pijlen, rillen, kleding, vet/vaatdiameter, uniek SVG-id-bereik, 3 lesfoto's en bronnen correct.`);

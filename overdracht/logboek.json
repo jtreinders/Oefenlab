@@ -8395,5 +8395,30 @@
       "img/dichtheid-materiaal/pvc.webp",
       "natuurkunde/dichtheid/kern.js"
     ]
+  },
+  {
+    "id": "temperatuurregeling-beeldronde",
+    "publicatiedatum": null,
+    "titel": "Temperatuurregeling: kijk onder de huid",
+    "omschrijving": "Het nieuwe lichaamsmodel toont realistischer hoe huidvaten, zweetklieren en spieren reageren. Je ziet apart wat er verdampt en vindt drie echte foto’s bij de uitleg. De berekeningen en oefeningen zijn niet gewijzigd.",
+    "vak": "biologie",
+    "lab": "biologie/ademhaling/temperatuurregeling.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1670
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/ademhaling/temperatuur-beeld.js",
+      "biologie/ademhaling/temperatuur.js",
+      "biologie/ademhaling/temperatuurregeling.html",
+      "biologie/ademhaling/temperatuurregeling-beeld/kippenvel.webp",
+      "biologie/ademhaling/temperatuurregeling-beeld/zweetdruppels.webp",
+      "biologie/ademhaling/temperatuurregeling-beeld/thermografie-hand.webp",
+      "img/temperatuurregeling.jpg"
+    ]
   }
 ]
