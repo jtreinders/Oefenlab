@@ -8258,6 +8258,50 @@
     ]
   },
   {
+    "id": "uitspraak-anatomisch-mondmodel",
+    "publicatiedatum": null,
+    "titel": "Uitspraak: een realistischer mondmodel",
+    "omschrijving": "Bekijk hoe tong, lippen en luchtstroom veranderen bij de uitspraak van verschillende klanken. Het vernieuwde hoofdmodel toont ook de neusholte en het verschil tussen stemloze en stemhebbende klanken.",
+    "vak": "nederlands",
+    "lab": "nederlands/taallabs/uitspraak/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1660
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/taallabs/uitspraak/hoofd-v5.js",
+      "nederlands/taallabs/uitspraak/mond.js",
+      "nederlands/taallabs/uitspraak/app.js",
+      "img/uitspraak.jpg"
+    ]
+  },
+  {
+    "id": "klankmaker-anatomisch-mondmodel",
+    "publicatiedatum": null,
+    "titel": "Klankmaker: een realistischer mondmodel",
+    "omschrijving": "Verander zelf de stand van je tong en lippen in een gedetailleerde doorsnede. Het geluid en het klinkerschema reageren zoals je gewend bent.",
+    "vak": "nederlands",
+    "lab": "nederlands/taallabs/klankmaker/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1660
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/taallabs/uitspraak/hoofd-v5.js",
+      "nederlands/taallabs/uitspraak/mond.js",
+      "nederlands/taallabs/klankmaker/app.js",
+      "img/klankmaker.jpg"
+    ]
+  },
+  {
     "id": "taallab-voorlezen",
     "publicatiedatum": null,
     "titel": "Grammatica en spelling: luister naar de zin",

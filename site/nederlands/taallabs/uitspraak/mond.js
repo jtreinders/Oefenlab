@@ -1,5 +1,5 @@
-// Sagittaal onderwijsmodel. De coördinaten zijn illustratief en hebben geen anatomische schaal.
-// Per stand: tongrug x/y, tongpunt x/y, lipvorm in het zijaanzicht, en voor het vooraanzicht de halve breedte en de halve opening van de mond.
+// Sagittaal onderwijsmodel, geen anatomische schaal. V5-beeldlagen blijven onafhankelijk.
+import H from './hoofd-v5.js';
 export const standen = {
   achter: [172,119,130,148,0,26,10], open: [191,135,118,151,1,28,17],
   'achter-rond': [168,107,135,140,2,12,9], 'achter-midden': [177,120,128,145,2,16,10],
@@ -9,97 +9,141 @@ export const standen = {
   lip: [191,138,111,147,3,27,0], 'lip-stem': [191,138,111,147,3,27,0],
   'lip-tand': [191,138,115,145,4,28,0], neus: [177,132,120,151,1,26,12]
 };
-const lijnen = (c, beschrijving, vulling, rand = '#754950', dikte = 1.4) => {
-  const pad = new Path2D(beschrijving);
-  if (vulling) { c.fillStyle = vulling; c.fill(pad); }
-  if (rand) { c.strokeStyle = rand; c.lineWidth = dikte; c.stroke(pad); }
+
+const NS = 'http://www.w3.org/2000/svg';
+const views = new WeakMap();
+const clamp = x => Math.max(0, Math.min(1, Number(x) || 0));
+const mix = (a,b,t) => a+(b-a)*t;
+const nums = d => [...d.matchAll(/[-+]?(?:\d*\.\d+|\d+)/g)].map(m=>Number(m[0]));
+const fmt = n => Number(n.toFixed(2));
+const pad = (s,v) => s.map((x,i)=>x+(i<v.length?fmt(v[i]):'')).join('');
+const tune = {
+  achter:[.18,.53,0], open:[.42,0,0], 'achter-rond':[0,1,1],
+  'achter-midden':[.18,.5,.75], 'voor-rond':[1,1,1], 'voor-rond-laag':[.9,.55,.72],
+  voor:[1,1,0], 'voor-midden':[.92,.68,0], 'voor-laag':[.8,.33,0],
+  tand:[.92,.57,0], rand:[1,.64,0], lip:[.47,.65,0], 'lip-stem':[.47,.65,0],
+  'lip-tand':[.47,.6,0], neus:[.44,.37,.03]
 };
-const label = (c, tekst, x, y, px, py) => {
-  lijnen(c,`M${x - 6} ${y - 4} L${px} ${py}`,null,'#69555f',1);
-  c.fillStyle = '#321c30';
-  c.font = '600 13px system-ui';
-  c.fillText(tekst,x,y);
+const preset = k => {
+  const [voor,hoog,rond]=tune[k] || tune.voor;
+  return {voor,hoog,rond,neus:Number(k==='neus'),sluit:Number(k==='lip'||k==='lip-stem'),tand:Number(k==='tand'),rand:Number(k==='rand'),klem:Number(k==='lip-tand'),stem:Number(k==='lip-stem')};
 };
-// Vooraanzicht van de lippen, linksboven: gespreid, rond, open, gesloten of met de boventanden op de onderlip.
-function lippenVoor(c, breedte, opening, lip, stand) {
-  const x = 40, y = 38, rond = lip === 2;
-  c.fillStyle = '#fff4ec'; c.strokeStyle = '#e2c6c0'; c.lineWidth = 1;
-  c.beginPath(); c.roundRect(4, 4, 74, 74, 10); c.fill(); c.stroke();
-  // Kleiner getekend dan het zijaanzicht, zodat het kader naast het gezicht past.
-  c.save(); c.translate(x, y); c.scale(0.8, 0.8); c.translate(-x, -y);
-  // Een ronde mond steekt naar voren: dikkere lippen rond een kleine opening.
-  const dik = rond ? 9 : 6, b = breedte + (rond ? 6 : 0);
-  lijnen(c,`M${x-b} ${y} Q${x-b*0.5} ${y-opening-dik-2} ${x-3} ${y-opening-dik} Q${x} ${y-opening-dik+3} ${x+3} ${y-opening-dik} Q${x+b*0.5} ${y-opening-dik-2} ${x+b} ${y} Q${x+b*0.5} ${y+opening+dik+5} ${x} ${y+opening+dik+5} Q${x-b*0.5} ${y+opening+dik+5} ${x-b} ${y} Z`,'#d56b73','#873e54');
-  if (opening > 0.5) {
-    const w = Math.max(4, breedte - 4);
-    lijnen(c,`M${x-w} ${y} Q${x} ${y-opening*1.6} ${x+w} ${y} Q${x} ${y+opening*1.6} ${x-w} ${y} Z`,'#4a1f2b','#6d2f3e',1);
-    // Boventanden zichtbaar in de opening; bij th (tand) steekt de tongpunt ertussen.
-    if (!rond && opening > 3) lijnen(c,`M${x-w*0.6} ${y-opening*0.75} L${x+w*0.6} ${y-opening*0.75} L${x+w*0.55} ${y-opening*0.75+Math.min(5,opening*0.6)} L${x-w*0.55} ${y-opening*0.75+Math.min(5,opening*0.6)} Z`,'#fff7e8',null);
-    if (stand === 'tand') lijnen(c,`M${x-9} ${y+1} Q${x} ${y-4} ${x+9} ${y+1} Q${x} ${y+5} ${x-9} ${y+1} Z`,'#ea817e','#843946',1);
-  } else {
-    lijnen(c,`M${x-breedte+2} ${y} Q${x} ${y+2} ${x+breedte-2} ${y}`,null,'#6d2f3e',1.6);
-  }
-  // f en v: de boventanden rusten op de onderlip.
-  if (lip === 4) lijnen(c,`M${x-12} ${y-3} L${x+12} ${y-3} L${x+11} ${y+4} L${x-11} ${y+4} Z`,'#fff7e8','#976d68',1);
-  c.restore();
-  c.fillStyle = '#321c30'; c.font = '600 12px system-ui'; c.textAlign = 'center';
-  c.fillText('van voren', x, 70);
-  c.textAlign = 'start';
+const labels = [
+  ['hersenen',375,58,277,49],['schedel',375,90,338,70],['neusholte',375,122,257,141],
+  ['hard gehemelte',375,155,212,147],['zacht gehemelte',375,190,268,168],
+  ['tong',375,231,237,215],['stemplooien',375,287,282,284],['tanden',19,165,154,176],['lippen',19,190,143,175]
+];
+const sp = (x,y,w,h,r=8)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="#fff7f1" stroke="#e1cfc7"/>`;
+const tekenen = (id, fill, stroke='none', width=1) => `<path id="${id}" fill="${fill}" stroke="${stroke}" stroke-width="${width}" stroke-linejoin="round" stroke-linecap="round"/>`;
+const captions = labels.map(([t,x,y,px,py],i)=>`<path id="v-leid-${i}" d="M${px} ${py} L${i<7?x-8:x+62} ${y-5}" fill="none" stroke="#6d7f89" stroke-width="1.25"/><circle id="v-punt-${i}" cx="${px}" cy="${py}" r="2" fill="#6d7f89"/><text x="${x}" y="${y}" font-size="16" font-weight="600" fill="#254052">${t}</text>`).join('');
+const source = [H.defs,H.hoofd,captions,sp(15,35,102,97),'<g transform="translate(66 77)">',
+  `<rect x="-41" y="-29" width="82" height="58" rx="13" fill="url(#skin)" opacity=".34"/>`,
+  tekenen('v-liprand','url(#lip)','#995b64',.55),tekenen('v-lipgat','url(#oral)','#824a57',.55),
+  tekenen('v-boventanden','url(#teeth)','#b5a58c',.48),tekenen('v-tongetje','url(#tong)','#823d58',.7),
+  tekenen('v-lipglans','none','#f5c2b9',.85),'</g><text x="66" y="121" text-anchor="middle" font-size="14" font-weight="600" fill="#254052">van voren</text>',
+  '<g id="v-stem">',sp(15,209,111,118),'<g transform="translate(71 259)"><ellipse rx="34" ry="41" fill="#754258" stroke="#d18a94" stroke-width="3"/><ellipse rx="28" ry="33" fill="#321d30"/>',
+  tekenen('v-plooi-a','url(#teeth)','#b6a094'),tekenen('v-plooi-b','url(#teeth)','#b6a094'),
+  '</g><text id="v-stemtekst" x="70" y="312" text-anchor="middle" font-size="14" font-weight="600" fill="#254052"></text></g>'
+].join('');
+let diagramNr=0;
+function maakVeld(svg) {
+  const nr='mond-v5-'+(++diagramNr)+'-';
+  const ids=new Map([...source.matchAll(/\bid="([^"]+)"/g)].map(m=>[m[1],nr+m[1]]));
+  const lokaal=s=>s.replace(/\bid="([^"]+)"/g,(_,k)=>`id="${ids.get(k)}"`).replace(/url\(#([^)]+)\)/g,(_,k)=>`url(#${ids.get(k)})`);
+  svg.innerHTML=lokaal(source); svg.setAttribute('viewBox','0 0 530 350');
+  const el=k=>svg.querySelector('#'+ids.get(k));
+  const m=H.meta;
+  const defs=svg.querySelector('defs');
+  const zet=(naam,attrs,p)=>{const node=document.createElementNS(NS,naam);Object.entries(attrs).forEach(([k,v])=>node.setAttribute(k,v));p.append(node);return node;};
+  // Positieve ruimte is uitsluitend de gemodelleerde farynx/mond/neus; trek het weefsel weer af.
+  const masker=zet('mask',{id:nr+'luchtmasker',x:115,y:107,width:198,height:215,maskUnits:'userSpaceOnUse',style:'mask-type:luminance'},defs);
+  const witte=[m.oral,m.nasal].map(k=>[el(k),zet('path',{fill:'#fff'},masker)]);
+  const mondgat=zet('path',{fill:'#fff'},masker);
+  zet('path',{fill:'#fff',d:'M131 147 Q136 144 153 146 L153 154 Q143 155 132 153Z'},masker);
+  const zwarte=[m.velum,m.tong,...m.masker].map(k=>[el(k),zet('path',{fill:'#000',stroke:'#000','stroke-width':.55},masker)]);
+  const lucht=zet('g',{mask:`url(#${nr}luchtmasker)`,'aria-hidden':'true','pointer-events':'none'},svg);
+  const lijn=naam=>[zet('path',{fill:'none',stroke:'#fff8e4','stroke-width':3.3,'stroke-linecap':'round'},lucht),zet('path',{fill:'none',stroke:'#087f91','stroke-width':2,'stroke-dasharray':'4 5','stroke-linecap':'round','data-luchtroute':naam},lucht)];
+  const mondlucht=lijn('mond'), neuslucht=lijn('neus');
+  const state={el,m,witte,zwarte,mondgat,mondlucht,neuslucht,morph:m.morph.map(([k,...v])=>[el(k),...v])};
+  views.set(svg,state);return state;
 }
-export function teken(canvas, [hoogX,hoogY,puntX,puntY,lip,breedte,opening], stand) {
-  const c = canvas.getContext('2d');
-  if (!c) return;
-  c.clearRect(0,0,390,257);
-  const huid = c.createLinearGradient(81,35,245,230);
-  huid.addColorStop(0,'#ffecdb'); huid.addColorStop(1,'#e7a89d');
-  // Hoofdprofiel, hals en onderkaak.
-  lijnen(c,'M281 233 Q246 221 239 203 C231 189 240 173 250 151 C267 114 270 65 245 38 C215 7 172 9 145 22 C126 29 120 46 114 61 C108 72 92 77 84 89 Q80 96 94 99 L107 99 Q108 106 103 110 Q97 115 102 121 Q92 128 105 136 Q102 146 108 156 Q111 170 128 172 L157 173 Q175 178 179 198 L176 239 Z',huid);
-  lijnen(c,'M124 92 C145 79 174 59 195 62 Q221 67 220 92 Q213 109 217 127 L224 173 Q220 193 225 230 L207 230 L205 194 Q190 164 152 160 L117 151 L104 132 L107 113 Z','#673641');
-  // Neusgang, hard en zacht gehemelte, huig.
-  lijnen(c,'M98 92 Q112 73 141 66 Q164 56 189 62 Q202 64 207 73 L205 89 Q189 82 177 84 Q152 82 125 96 L108 100 Z','#f6c2b9');
-  lijnen(c,'M112 108 Q130 92 157 91 Q180 90 193 102 Q201 107 203 116 Q208 119 210 112',null,'#f8cbb1',7);
-  const neusOpen = stand === 'neus';
-  lijnen(c, neusOpen ? 'M193 102 Q199 111 195 117' : 'M192 102 Q204 108 214 103',null,'#d58083',5);
-  // Onderkaak en tanden.
-  lijnen(c,'M112 144 Q133 163 160 166 Q184 166 197 187 Q172 184 167 177 Q135 177 121 165 Z','#f6dcc0','#a76870');
-  lijnen(c,'M105 103 L114 103 L120 116 L109 120 Z','#fff7e8','#976d68');
-  lijnen(c,'M103 136 L115 135 L115 144 L107 149 Z','#fff7e8','#976d68');
-  // De tongrug en tongpunt bewegen als twee onafhankelijke ankers.
-  lijnen(c,`M${puntX} ${puntY} Q${puntX+14} ${puntY-8} ${hoogX-17} ${hoogY+1} Q${hoogX} ${hoogY-12} ${hoogX+5} ${hoogY+8} Q211 161 220 179 Q206 190 194 171 Q179 156 143 154 Q${puntX-5} ${puntY+6} ${puntX} ${puntY}Z`,'#ea817e','#843946',2);
-  lijnen(c,`M${puntX+4} ${puntY+1} Q${hoogX-20} ${hoogY+5} ${hoogX+1} ${hoogY+12}`,null,'#b65562',1);
-  const uit = lip === 2 ? 11 : 0;
-  lijnen(c,`M104 108 Q${94-uit} 111 ${94-uit} 116 Q${98-uit} 119 108 116 Z`,'#c45b69','#873e54');
-  const onder = lip === 3 ? 117 : lip === 4 ? 121 : lip === 1 ? 139 : 130;
-  lijnen(c,`M104 ${onder-4} Q${94-uit} ${onder-5} ${94-uit} ${onder+1} Q${98-uit} ${onder+7} 108 ${onder+3} Z`,'#d56b73','#873e54');
-  // Luchtweg en stemplooien.
-  const lucht = neusOpen ? 'M215 179 Q214 107 194 79 Q159 69 110 89' : 'M216 181 Q212 119 185 116 Q147 105 123 119';
-  c.setLineDash([4,4]);
-  lijnen(c,lucht,null,'#fff5b7',2);
-  c.setLineDash([]);
-  lijnen(c,'M211 191 Q218 186 224 193 M212 198 Q218 194 225 199',null,stand === 'lip-stem' ? '#fff5a9' : '#f3a5a9',3);
-  label(c,'neusholte',280,63,183,73);
-  label(c,'gehemelte',275,103,163,91);
-  label(c,'tongrug',282,149,hoogX,hoogY+7);
-  label(c,'stemplooien',262,204,220,194);
-  c.fillStyle = '#321c30'; c.font = '600 13px system-ui'; c.fillText('lippen',19,120);
-  lijnen(c,'M59 116 L91 116',null,'#69555f',1);
-  c.fillText('tanden',15,151);
-  lijnen(c,'M63 147 L106 141',null,'#69555f',1);
-  lippenVoor(c,breedte,opening,lip,stand);
+const segmenten=H.tong.ie.split(/[-+]?(?:\d*\.\d+|\d+)/g);
+const [TI,TU,TA]=['ie','oe','aa'].map(k=>nums(H.tong[k]));
+function tekenFront(el, s, gap) {
+  const b=mix(31,17,s.rond), i=b-2.5, op=gap, a=op+4, o=op+4.5;
+  el('v-liprand').setAttribute('d',`M${-b} 0 Q${-b*.66} ${-a} -7 ${-a} Q0 ${-a+2.3} 7 ${-a} Q${b*.66} ${-a} ${b} 0 Q${b*.64} ${o} 0 ${o} Q${-b*.64} ${o} ${-b} 0Z`);
+  el('v-lipgat').setAttribute('d',op<.5?`M${-i} 0 Q0 2 ${i} 0`:`M${-i} 0 Q${-i*.55} ${-op*1.12} 0 ${-op} Q${i*.55} ${-op*1.12} ${i} 0 Q${i*.65} ${op} 0 ${op} Q${-i*.65} ${op} ${-i} 0Z`);
+  const t=mix(0,1-s.rond,clamp((op-.5)/3));
+  el('v-boventanden').setAttribute('opacity',Math.max(t,s.klem));
+  const on=-op*.7, under=Math.min(.7,-op+5)+s.klem*2;
+  el('v-boventanden').setAttribute('d',`M${-b*.68} ${on} Q0 ${-op-.8} ${b*.68} ${on} L${b*.52} ${under} Q0 ${under+.35} ${-b*.52} ${under}Z`);
+  el('v-tongetje').setAttribute('opacity',s.tand);
+  el('v-tongetje').setAttribute('d','M-10 1 Q0 -3 10 1 Q0 5 -10 1Z');
+  el('v-lipglans').setAttribute('d',`M${-b*.46} ${op+1.6} Q0 ${op+2.7} ${b*.46} ${op+1.6}`);
 }
-export function mond(canvas, van, naar, klok) {
-  const doel = standen[naar], begin = standen[van] || doel;
-  if (!klok || van === naar || matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    teken(canvas,doel,naar);
-    return;
+function mondstand(svg, s, fase) {
+  if (!svg || svg.namespaceURI!==NS) return;
+  const c=views.get(svg)||maakVeld(svg), {el,m}=c;
+  const basis=(1-s.hoog)*12, vergrendel=Math.max(s.sluit,s.rand), kaak=mix(mix(basis,-5,s.klem),-6,s.sluit);
+  for (const [node,seg,data,jaw,rond] of c.morph) {
+    // De onderlip sluit onafhankelijk van de onderkaak bij p/b, zonder tanden door elkaar te tekenen.
+    const lipSluiting=node===el('h111') ? -6*s.sluit-3*s.klem : 0;
+    node.setAttribute('d',pad(seg,data.map((n,i)=>n+jaw[i]*(kaak+lipSluiting)/12+rond[i]*s.rond)));
   }
-  const start = klok.now();
+  const laag=(1-s.hoog), achter=1-s.voor;
+  const punt=TI.map((n,i)=>mix(mix(TU[i],n,s.voor),TA[i],laag));
+  // Tongpunt gaat bij /th/ tussen de tanden; /t/ maakt afsluiting bij de tandrand.
+  const contact=Math.max(s.tand,s.rand);
+  for (let i=0;i<8;i+=2) {
+    punt[i]=mix(punt[i],(s.tand>s.rand?141:153)+i*2.7,contact);
+    punt[i+1]=mix(punt[i+1],(s.tand>s.rand?184:174)+i*.5,contact);
+  }
+  const tong=pad(segmenten,punt);
+  el(m.tong).setAttribute('d',tong);el(m.tongclip).setAttribute('d',tong);
+  el(m.tonglijn).setAttribute('d',`M161 ${204+kaak} C191 ${211+kaak} 222 ${223+kaak/2} 244 246 Q260 259 277 266`);
+  m.vezels.forEach((id,k)=>el(id).setAttribute('d',`M163 ${202+kaak+k*3} Q208 ${211+kaak+k*4} 240 ${235+k*3} Q257 ${250+k*3} 280 ${266+k*2}`));
+  const v=s.neus;
+  // Het rechte segment in de orale V5-stand is als dezelfde rechte Bézier uitgeschreven.
+  el(m.velum).setAttribute('d',`M252 151 Q${mix(264,261,v)} ${mix(155,159,v)} ${mix(275,263,v)} ${mix(166,174,v)} Q${mix(277.5,263,v)} ${mix(172.5,184,v)} ${mix(280,257,v)} ${mix(179,184,v)} Q${mix(272,257,v)} ${mix(184,184,v)} ${mix(267,257,v)} ${mix(178,184,v)} Q${mix(262,252,v)} ${mix(167,172,v)} ${mix(247,246,v)} 159Z`);
+  const lipY=183+kaak*.5;
+  const front=1-achter, hoog=1-laag, lipRandX=130-3*s.rond, lipUiteinde=185+kaak*.30-4*s.tand-3*s.klem;
+  const mondpad=`M289 291 C290 265 291 232 277 ${201+laag*10} C268 ${192+laag*8} 262 ${183+laag*6+v*5} 255 ${176+laag*14+front*hoog*8+v*4} Q247 ${171+laag*10+front*hoog*6} 239 ${168+laag*10+front*hoog*4} Q218 ${167+laag*14} 194 ${165+laag*17} Q175 ${164+laag*23} 166 ${181+kaak*.30} Q160 ${185+kaak*.28} 154 ${185+kaak*.23} Q151 ${185+kaak*.25-1.6*s.tand} 148 ${185+kaak*.28-2.5*s.tand-3.1*s.klem} Q140 ${185+kaak*.29-3*s.tand-4.1*s.klem} ${lipRandX} ${lipUiteinde}`;
+  const neuspad='M287 225 C285 198 278 185 269 163 Q267 152 255 148 Q229 147 207 147 Q175 149 134 151';
+  const doorsnee=(d,paths,a)=>paths.forEach((node,i)=>{
+    node.setAttribute('d',d);node.setAttribute('opacity',a);
+    if (i===1) {node.setAttribute('stroke-dashoffset',-fase*20);node.setAttribute('marker-end',`url(#${el('arrow').id})`);}
+  });
+  // Tijdens de afgebeelde fase gaat geen lucht door een gesloten /p/, /b/ of /t/.
+  doorsnee(mondpad,c.mondlucht,clamp(1-vergrendel*1.3));
+  doorsnee(neuspad,c.neuslucht,v);
+  [...c.witte,...c.zwarte].forEach(([a,b])=>b.setAttribute('d',a.getAttribute('d')));
+  c.mondgat.setAttribute('d',`M${128-5*s.rond} ${178+kaak*.12} L160 ${175+kaak*.4} L160 ${194+kaak*.7} L${128-5*s.rond} ${188+kaak*.7}Z`);
+  const contactLabels=[[4,268,mix(168,180,v)],[5,mix(248,196,s.voor),mix(195,218,laag)],[8,143-5*s.rond,lipY+2]];
+  for(const [i,x,y] of contactLabels) {const [,lx,ly]=labels[i];el(`v-leid-${i}`).setAttribute('d',`M${x} ${y} L${i<7?lx-8:lx+62} ${ly-5}`);el(`v-punt-${i}`).setAttribute('cx',x);el(`v-punt-${i}`).setAttribute('cy',y);}
+  tekenFront(el,s,mix(mix(mix(2.8+8.2*laag,8,s.rond),2.3,s.klem),0,s.sluit));
+  el('v-stem').setAttribute('display',s.sluit>.2?'inline':'none');
+  const w=mix(19,3,s.stem), trilling=s.stem*1.1*Math.sin(fase*42);
+  [-1,1].forEach((side,i)=>{
+    const dir=x=>side*x;
+    el(i?'v-plooi-b':'v-plooi-a').setAttribute('d',`M${dir(2)} -28 Q${dir(w+trilling)} 0 ${dir(w)} 22 Q${dir(26)} 10 ${dir(20)} -13 Q${dir(15)} -22 ${dir(2)} -28Z`);
+  });
+  el('v-stemtekst').textContent=s.stem>.5?'stemhebbend':'stemloos';
+  svg.dataset.stand=s.sluit>.95?(s.stem>.5?'lip-stem':'lip'):s.neus>.95?'neus':'mond';
+}
+export function teken(svg, s) {
+  mondstand(svg,{voor:clamp(s.voor),hoog:clamp(s.hoog),rond:clamp(s.rond),neus:clamp(s.neus),sluit:0,tand:0,rand:0,klem:0,stem:0},0);
+}
+export function mond(svg, van, naar, klok) {
+  const doel=preset(naar), begin=preset(van||naar);
+  if(!klok || van===naar || !van || matchMedia('(prefers-reduced-motion: reduce)').matches) {mondstand(svg,doel,0);return;}
+  const start=klok.now();
   function frame() {
-    if (!canvas.isConnected) return;
-    const t = Math.min(1,(klok.now() - start) / 420);
-    const fractie = t * t * (3 - 2*t);
-    teken(canvas,doel.map((v,i) => i === 4 ? (t < 0.5 ? begin[i] : v) : begin[i] + (v - begin[i]) * fractie),naar);
-    if (t < 1) klok.frame(frame);
+    if(!svg.isConnected) return;
+    const t=clamp((klok.now()-start)/420), f=t*t*(3-2*t);
+    const stand=Object.fromEntries(Object.keys(doel).map(k=>[k,mix(begin[k],doel[k],f)]));
+    mondstand(svg,stand,t<1?t:0);
+    if(t<1) klok.frame(frame);
   }
   frame();
 }
+
