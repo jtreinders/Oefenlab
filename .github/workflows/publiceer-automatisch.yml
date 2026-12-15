@@ -212,7 +212,7 @@ jobs:
           JOB: ${{ github.job }}
         run: |
           if [ "$ONBEREIKBAAR" = true ] && [ "$JOB" = publiceren ]; then
-            echo '::warning::Server onbereikbaar vanaf deze computer; de upload wordt op een nieuwe computer herhaald.'
+            echo '::warning::De upload is nog niet afgerond (verbinding of tijdbudget); op een nieuwe computer wordt gecontroleerd hervat.'
           else
             echo '::error::Upload mislukt.'
             exit 1
@@ -233,7 +233,7 @@ jobs:
 
   # Besluit JT 10-12-2026: de server van de host weigert soms een GitHub-computer
   # (alle pogingen vanaf dat adres mislukken, een volgende run lukt wel). Was de
-  # server onbereikbaar, probeer dan precies één keer opnieuw op een nieuwe computer.
+  # server onbereikbaar of tijdbudget bereikt, hervat dan precies één keer op een nieuwe computer.
   publiceren_opnieuw:
     needs: [publiceren]
     # always(): anders slaat GitHub deze job over zodra een eerdere job (bijv. rekenlab) is overgeslagen.

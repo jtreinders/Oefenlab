@@ -147,6 +147,117 @@ class Tests(unittest.TestCase):
         self.assertEqual((self.root / 'httpdocs/lab/b.js').read_bytes(), b'extra')
         manifest = json.loads((self.root / 'httpdocs/versie.json').read_text())
         self.assertEqual(set(manifest['sha256']), {'index.html', 'lab/a.js', 'lab/b.js'})
+    def test_snel_hervat_exacte_bestanden_bij_oud_manifest(self):
+        self.publish()
+        live = self.root / 'httpdocs/lab'
+        (self.local / 'lab/a.js').write_bytes(b'nieuw')
+        (self.local / 'lab/b.js').write_bytes(b'extra')
+        (self.local / 'lab/c.js').write_bytes(b'juist')
+        # Oud manifest, deels geslaagde vorige upload: alleen exacte bytes overslaan.
+        (live / 'a.js').write_bytes(b'nieuw')
+        (live / 'a.js').chmod(0o600)
+        (live / 'b.js').write_bytes(b'EXTRA')  # zelfde grootte, onjuiste bytes
+        old_manifest = (self.root / 'httpdocs/versie.json').read_bytes()
+        with patch.object(p, 'schrijf_veilig', wraps=p.schrijf_veilig) as write:
+            p.publiceer(self.disk, '/httpdocs', 'publiceren', SHA, set(), 'snel', [Disk(self.root)])
+        self.assertEqual({q.args[1] for q in write.call_args_list},
+                         {'/httpdocs/lab/b.js', '/httpdocs/lab/c.js', '/httpdocs/versie.json'})
+        self.assertEqual(stat.S_IMODE((live / 'a.js').stat().st_mode), 0o644)
+        self.assertEqual((live / 'b.js').read_bytes(), b'extra')
+        self.assertNotEqual((self.root / 'httpdocs/versie.json').read_bytes(), old_manifest)
+
+    def test_snel_parallel_fout_blokkeert_manifest_en_kan_hervatten(self):
+        self.publish()
+        live = self.root / 'httpdocs'
+        previous = (live / 'versie.json').read_bytes()
+        (self.local / 'lab/asset-a.mp3').write_bytes(b'one')
+        (self.local / 'lab/asset-b.mp3').write_bytes(b'two')
+        (self.local / 'lab/asset-c.mp3').write_bytes(b'three')
+        (self.local / 'index.html').write_bytes(b'new page')
+        hint = Disk(self.root)
+        oorspronkelijke = p.schrijf_veilig
+        def fail_one(client, path, data):
+            if path.endswith('asset-b.mp3'):
+                raise ValueError('hash fout')
+            oorspronkelijke(client, path, data)
+        with patch.object(p, 'schrijf_veilig', side_effect=fail_one):
+            with self.assertRaises(ValueError):
+                p.publiceer(self.disk, '/httpdocs', 'publiceren', SHA, None, 'snel', [hint])
+        self.assertEqual((live / 'versie.json').read_bytes(), previous)
+        self.assertEqual((live / 'index.html').read_bytes(), b'new')
+        # De geldige (eventueel) reeds geplaatste assets worden in de herstart geverifieerd.
+        p.publiceer(self.disk, '/httpdocs', 'publiceren', SHA, None, 'snel', [hint])
+        self.assertEqual((live / 'lab/asset-b.mp3').read_bytes(), b'two')
+        self.assertEqual((live / 'index.html').read_bytes(), b'new page')
+
+    def test_snel_grote_audiobatch_mapgerichte_verzoeken_en_parallel(self):
+        self.publish()
+        n = 6500
+        for i in range(n):
+            folder = self.local / 'lab' / f'audio-{i % 25:02d}'
+            folder.mkdir(exist_ok=True)
+            (folder / f'{i:05d}.mp3').write_bytes(str(i).encode())
+        clients = [self.disk] + [Disk(self.root) for _ in range(5)]
+        reads, writes = [], []
+        lock = threading.Lock()
+        original = p.schrijf_veilig
+        def track(client, path, data):
+            with lock:
+                writes.append((id(client), path))
+            original(client, path, data)
+        original_lstat = Disk.lstat
+        def stat_one(client, path):
+            with lock:
+                reads.append(path)
+            return original_lstat(client, path)
+        with patch.object(p, 'schrijf_veilig', side_effect=track), patch.object(Disk, 'lstat', stat_one):
+            p.publiceer(clients[0], '/httpdocs', 'publiceren', SHA, None, 'snel', clients[1:])
+        self.assertEqual(sum(path.endswith('.mp3') for _, path in writes), n)
+        self.assertGreaterEqual(len({client for client, path in writes if path.endswith('.mp3')}), 2)
+        self.assertFalse(any(path.endswith('.mp3') for path in reads))
+        self.assertLess(len(reads), 100)  # geen lstat-per-audiobestand
+        self.assertEqual(writes[-1][1], '/httpdocs/versie.json')
+        # Hervat volledig onder een oud manifest: nul herschrijvingen, alle bytes gecontroleerd.
+        manifest = self.root / 'httpdocs/versie.json'
+        old = json.loads(manifest.read_text())
+        old['sha256'] = {k: v for k, v in old['sha256'].items() if not k.endswith('.mp3')}
+        manifest.write_text(json.dumps(old))
+        with patch.object(p, 'schrijf_veilig', wraps=p.schrijf_veilig) as write:
+            p.publiceer(clients[0], '/httpdocs', 'publiceren', SHA, None, 'snel', clients[1:])
+        self.assertEqual([x.args[1] for x in write.call_args_list], ['/httpdocs/versie.json'])
+        self.assertEqual(len(json.loads(manifest.read_text())['sha256']), n+2)
+
+    def test_snel_tijdbudget_verhindert_manifest_en_vraagt_hervatten(self):
+        self.publish()
+        live = self.root / 'httpdocs'
+        previous = (live / 'versie.json').read_bytes()
+        (self.local / 'lab/new.mp3').write_bytes(b'new')
+        with self.assertRaises(p.HervatBudgetVerstreken):
+            p.publiceer(self.disk, '/httpdocs', 'publiceren', SHA, None, 'snel', [Disk(self.root)], deadline=0)
+        self.assertEqual((live / 'versie.json').read_bytes(), previous)
+        self.assertFalse((live / 'lab/new.mp3').exists())
+        env = {'PUBLICATIE_MODUS': 'publiceren', 'DEPLOY_CONFIRM': 'PUBLICEREN', 'DEPLOY_PATH': '/httpdocs', 'GITHUB_OUTPUT': str(self.root / 'output')}
+        with patch.dict(os.environ, env), patch.object(p, 'verbind_en_publiceer', side_effect=p.HervatBudgetVerstreken) as connect:
+            with self.assertRaises(SystemExit):
+                p.main()
+        self.assertEqual(connect.call_count, 1)
+        self.assertEqual((self.root / 'output').read_text(), 'onbereikbaar=true\n')
+
+    def test_snel_symlink_bestand_en_ouder_afgewezen(self):
+        self.publish()
+        live = self.root / 'httpdocs'
+        (self.local / 'lab/a.js').write_bytes(b'newer')
+        (live / 'lab/a.js').unlink()
+        (live / 'lab/a.js').symlink_to(self.local / 'index.html')
+        with self.assertRaises(ValueError):
+            p.publiceer(self.disk, '/httpdocs', 'publiceren', SHA, None, 'snel', [Disk(self.root)])
+        self.assertEqual((self.local / 'index.html').read_bytes(), b'new')
+        (live / 'lab/a.js').unlink()
+        (live / 'lab').rmdir()
+        (live / 'lab').symlink_to(self.local / 'lab', target_is_directory=True)
+        with self.assertRaises(ValueError):
+            p.publiceer(self.disk, '/httpdocs', 'publiceren', SHA, None, 'snel', [Disk(self.root)])
+
     def test_snel_ziet_handmatige_wijziging_niet_maar_grondig_wel(self):
         self.publish()
         (self.root / 'httpdocs/lab/a.js').write_bytes(b'kapot')
@@ -349,10 +460,10 @@ class Tests(unittest.TestCase):
                 p.publiceer(sftp, '/httpdocs', 'publiceren', SHA, None, 'grondig', [hulp])
                 (self.local / 'index.html').write_bytes(b'newer')
                 verzameld = set()
-                p.publiceer(sftp, '/httpdocs', 'publiceren', SHA, verzameld, 'snel')
+                p.publiceer(sftp, '/httpdocs', 'publiceren', SHA, verzameld, 'snel', [hulp])
                 self.assertEqual(verzameld, {'index.html'})
                 (self.local / 'index.html').write_bytes(b'new')
-                p.publiceer(sftp, '/httpdocs', 'publiceren', SHA, None, 'snel')
+                p.publiceer(sftp, '/httpdocs', 'publiceren', SHA, None, 'snel', [hulp])
             self.assertEqual((self.root / 'httpdocs/index.html').read_bytes(), b'new')
         finally:
             client.close()
