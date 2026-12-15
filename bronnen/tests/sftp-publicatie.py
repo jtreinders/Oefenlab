@@ -11,8 +11,12 @@ import tempfile
 import threading
 import unittest
 from types import SimpleNamespace
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+from urllib.request import Request
+from urllib.error import HTTPError
+from email.message import Message
+from io import BytesIO
 import functools
 import paramiko
 
@@ -353,6 +357,49 @@ class Tests(unittest.TestCase):
         finally:
             client.close()
             server.close()
+    def test_http_rooktest_alleen_exacte_www_301_toegestaan(self):
+        def redirect(van, code, *locaties):
+            headers = Message()
+            for locatie in locaties:
+                headers['Location'] = locatie
+            return HTTPError(van, code, 'Moved', headers, BytesIO(b''))
+        for pad in ('/', '/versie.json', '/wiskunde/rekenhuis/index.html'):
+            van = 'https://www.jtreinders.nl' + pad
+            doel = 'https://jtreinders.nl' + pad
+            req = Request(van, headers={'Cache-Control': 'no-cache', 'User-Agent': 'test'})
+            req.add_unredirected_header('Host', 'www.jtreinders.nl')
+            req.add_unredirected_header('Cookie', 'niet-doorsturen')
+            response = Mock()
+            opener = Mock()
+            opener.open.side_effect = [redirect(van, 301, doel), response]
+            self.assertIs(h.open_gecontroleerd(opener, req), response)
+            self.assertEqual(opener.open.call_count, 2)
+            vervolg = opener.open.call_args.args[0]
+            self.assertEqual(vervolg.full_url, doel)
+            self.assertEqual(dict(vervolg.header_items()), {'Cache-control': 'no-cache', 'User-agent': 'test'})
+        van = 'https://www.jtreinders.nl/versie.json'
+        doel = 'https://jtreinders.nl/versie.json'
+        for bron, code, locaties in (
+            (van, 302, [doel]), (van, 307, [doel]), (van, 308, [doel]),
+            (van, 301, []), (van, 301, [doel, doel]),
+            (van, 301, ['http://jtreinders.nl/versie.json']),
+            (van, 301, ['https://jtreinders.nl/']),
+            (van, 301, [doel + '?x=1']), (van, 301, [doel + '#x']),
+            (van, 301, ['/versie.json']), (van, 301, ['https://example.org/versie.json']),
+            ('https://jtreinders.nl/versie.json', 301, [van]),
+            ('https://www.jtreinders.nl.example.org/versie.json', 301, [doel])):
+            with self.subTest(bron=bron, code=code, locaties=locaties):
+                opener = Mock()
+                opener.open.side_effect = redirect(bron, code, *locaties)
+                with self.assertRaises(HTTPError):
+                    h.open_gecontroleerd(opener, Request(bron))
+                opener.open.assert_called_once()
+        opener = Mock()
+        opener.open.side_effect = [redirect(van, 301, doel), redirect(doel, 301, van)]
+        with self.assertRaises(HTTPError):
+            h.open_gecontroleerd(opener, Request(van))
+        self.assertEqual(opener.open.call_count, 2)
+
     def test_http_smoke_groot_manifest_blijft_volledig_gecontroleerd(self):
         from http_inhoud import MAX_BYTES, MAX_MANIFEST_BYTES
         # Meer dan 2 MiB met echte paden en hashes, niet alleen JSON-opvulling.

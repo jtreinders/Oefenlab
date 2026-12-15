@@ -21,6 +21,24 @@ class GeenRedirect(HTTPRedirectHandler):
         return None
 
 
+def open_gecontroleerd(opener, req, timeout=20):
+    """Sta hoogstens één exacte HTTPS-301 van www naar het hoofddomein toe."""
+    try:
+        return opener.open(req, timeout=timeout)
+    except HTTPError as exc:
+        prefix = 'https://www.jtreinders.nl/'
+        if exc.code != 301 or req.get_method() != 'GET' or not req.full_url.startswith(prefix):
+            raise
+        doel = 'https://jtreinders.nl/' + req.full_url[len(prefix):]
+        if exc.headers.get_all('Location') != [doel]:
+            raise
+        exc.close()
+        # Dezelfde opener weigert iedere eventuele volgende doorverwijzing.
+        # urllib voegt de oude Host-header aan req toe; construeer die opnieuw.
+        headers = {k: v for k, v in req.header_items() if k.lower() in ('cache-control', 'user-agent')}
+        return opener.open(Request(doel, headers=headers), timeout=timeout)
+
+
 def controleer(base='https://jtreinders.nl', local=Path('site'), commit=None):
     commit = commit or subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
     opener = build_opener(GeenRedirect())
@@ -30,7 +48,7 @@ def controleer(base='https://jtreinders.nl', local=Path('site'), commit=None):
             try:
                 req = Request(url, headers={'Cache-Control': 'no-cache',
                                             'User-Agent': 'Oefenlab-publicatierooktest/1.0'})
-                with opener.open(req, timeout=20) as response:
+                with open_gecontroleerd(opener, req) as response:
                     data = response.read(max_bytes('/' + pad) + 1)
                     content_type = response.headers.get('Content-Type')
                     if response.status != 200:
