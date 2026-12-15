@@ -49,7 +49,9 @@ export function zoek(teksten, filters) {
     (!filters.bron || t.bron === filters.bron) &&
     (!filters.brontaal || t.brontaal === filters.brontaal) &&
     (!filters.licentie || t.licentie === filters.licentie) &&
-    (!filters.niveau || String(t.referentieniveau_inschatting || '').split(/[^1-4F]+/).includes(filters.niveau)) &&
+    (!filters.niveau || (filters.niveau === 'op-weg-1f'
+      ? ['op-weg-1f', 'oefenteksten-op-weg-1f'].includes(t.leesselectie)
+      : String(t.referentieniveau_inschatting || '').split(/[^1-4F]+/).includes(filters.niveau))) &&
     (!filters.selectie || (filters.selectie === 'met-opdracht' ? Boolean(t.oefening) : t.leesselectie === filters.selectie)) &&
     (!filters.vaardigheid || t.oefening?.vaardigheid === filters.vaardigheid) &&
     (!filters.herkomst || t.herkomst === filters.herkomst) &&

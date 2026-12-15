@@ -47,6 +47,14 @@ De andere 97 informerende webteksten zijn ingeschaald op de gepubliceerde fragme
 
 `leerjaar-1/` bevat alleen herbruikbare oefendata, geen kopie van de informerende leesteksten. Bouw eerst `bronnen/tekstenbank/bouw.py` en vervolgens `bronnen/tekstenbank/leerjaar-1/bouw.py`. Met `--check` controleer je de reproduceerbaarheid van beide exports. Lezen en Taal herkennen kunnen `site/nederlands/tekstenbank/data/leerjaar-1.json` inlezen. `leestekst_ids` verwijst naar de canonieke teksten in `tekstenbank.json`. Toon antwoorden, aanwijzingen en uitleg pas nadat een leerling geantwoord heeft. Houd de vijf leerjaar-1-tekstdoelen aan: informeren, overtuigen, instrueren, amuseren en activeren. Geen beschouwing als antwoordoptie. De bestaande, bredere archiefbank verandert niet van reikwijdte. Er zijn geen recepten, toespraken of beschouwingen aan deze lesselectie toegevoegd.
 
+### Leesniveau in de algemene bank
+
+Leesniveau staat naast Tekstdoel en kan met `?niveau=1F` (of 2F, 3F, 4F) worden vooringesteld. De inschatting geldt voor precies de getoonde tekst of transcriptie, niet voor het volledige werk, een posterafbeelding, de leerling of de opdracht. Let bij de redactie vooral op woordenschat, zinsbouw, tekstopbouw, impliciete verbanden en vereiste voorkennis. Een korte tekst kan vaktaal of oude spelling bevatten; een lange tekst met korte zinnen en heldere stappen kan goed leesbaar zijn. Niveauaanduidingen blijven voorlopige, niet genormeerde selectietips; docentreview verandert niet. Gedichten zijn niet op deze schaal beoordeeld.
+
+`?niveau=op-weg-1f` verzamelt de twee routes met woordsteun (bronfragmenten en geschreven oefeningen). De bestaande afzonderlijke selecties en deeplinks blijven werken. Dit is bewust geen waarde in `referentieniveau_inschatting`.
+
+Voor het affiche *Nijmegen Vooruit* bevestigt de [cultuurhistorische verkenning Park Rusthoff, p. 36](https://parkrusthoff.nl/wp-content/uploads/2025/01/CHO-Rusthoff-Sassenheim-2024-11-05-def.pdf#page=36) de levensjaren 1869–1940. De objectpagina van het Rijksmuseum blijft het afzonderlijke hergebruikbewijs.
+
 ### Korte 1F-teksten en op weg naar 1F
 
 Gebruik `?selectie=korte-1f` voor twaalf korte, authentieke WikiKids-fragmenten op voorlopig 1F. Gebruik `?selectie=op-weg-1f` voor tien bronpassages met herkenbare onderwerpen en, waar nodig, uitklapbare woordsteun. Deze laatste selectie is een **leesroute, geen officieel referentieniveau**. Per passage horen bronlocatie, hergebruik, auteursvermelding en zo nodig de vaste WikiKids-revisie en bewerkersgeschiedenis erbij. WikiKids deelt tekst onder CC BY-SA **3.0**, apart van de 4.0-licentie die voor andere Wiki-bronnen kan gelden. Beelden zijn niet uit deze bronnen overgenomen. Deze 22 korte fragmenten staan naast, niet in de plaats van, de dertig langere informatieve 1F–2F-teksten.

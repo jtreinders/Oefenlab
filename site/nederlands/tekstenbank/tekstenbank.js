@@ -272,6 +272,10 @@ async function laad() {
     opties('lengte', lengtes, hoofd);
     const parameters = new URLSearchParams(location.search);
     const gewensteSelectie = parameters.get('selectie');
+    const gewenstNiveau = parameters.get('niveau');
+    if (gewenstNiveau && [...el('niveau').options].some(o => o.value === gewenstNiveau)) {
+      el('niveau').value = gewenstNiveau;
+    }
     opties('vaardigheid', Object.keys(leesvaardigheden), x => leesvaardigheden[x]);
     if (Object.hasOwn(leesvaardigheden, parameters.get('vaardigheid'))) {
       el('vaardigheid').value = parameters.get('vaardigheid');
