@@ -18,3 +18,9 @@
 @media(max-width:880px){.viewer-card{position:static}.leerbeeld{min-height:0;padding:.6rem}}
 
 .tekenopdracht{margin-top:1rem;padding-top:1rem;border-top:1px solid var(--ol-line)}
+.bewijs{background:#fff;border:1px solid var(--ol-line);border-radius:8px;padding:.45rem .7rem}
+.leerbeeld svg.kring{width:100%;max-width:420px;height:auto;margin:auto;display:block}
+.kring-plek{fill:#fff;stroke:var(--vak);stroke-width:2}
+.kring-tekst{font:700 14px "Atkinson Hyperlegible",sans-serif;fill:#1b1b1b}
+.kring-label{font:700 15px "Atkinson Hyperlegible",sans-serif;fill:var(--vak)}
+.antwoordoptie.fout{color:#b3261e}.antwoordoptie.goed{color:#17703f;font-weight:700}

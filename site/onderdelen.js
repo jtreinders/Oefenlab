@@ -2652,7 +2652,7 @@ window.ONDERDELEN = [
     vak: "toetslab", onderwerp: "toetsen",
     titel: "Slim leren (leerstrategieën)", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
     soort: "Lab",
-    tekst: "Probeer zeven leerstrategieën en ontdek het verschil tussen herkennen en zelf ophalen.", zoektekst: "Actief ophalen, gespreid leren, afwisselend oefenen, zelfuitleg, conceptmaps, uitgewerkte voorbeelden en leren van fouten.",
+    tekst: "Probeer negen leerstrategieën en ontdek het verschil tussen herkennen en zelf ophalen.", zoektekst: "Actief ophalen, gespreid leren, afwisselend oefenen, zelfuitleg, conceptmaps, uitgewerkte voorbeelden, leren van fouten, woorden en beeld (dual coding) en concrete voorbeelden. Met per strategie hoe sterk het bewijs is.",
     plaatje: "img/leerstrategieen.jpg",
     bestand: "leren/strategie/index.html"
   },
