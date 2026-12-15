@@ -91,7 +91,7 @@ const AMAZONE = {
 // grindvlakte (reg), een zandzee met duinen (erg) en een droog rivierdal (wadi).
 const SA = {
   // Plateaurand met uitlopers; bij het wadi snijdt een kloof diep in het plateau.
-  rand: x => .26 + .16 * (fbm(x / 170, 3.1) - .5) + .04 * Math.sin(x / 120) - .12 * glad(90, 0, Math.abs(x - 430)),
+  rand: x => .25 + .22 * (fbm(x / 145, 3.1) - .5) + .052 * Math.sin(x / 120) + .018 * Math.sin(x / 27) - .13 * glad(93, 0, Math.abs(x - 430)),
   // Wadi: grillige middenlijn (bocht plus ruis) en een dalbodem die per stuk breder en smaller wordt.
   wadiX: d => 430 + 260 * glad(.18, 1, d) ** 1.2 + 150 * Math.sin(6.3 * d + .3) * d ** 1.2 + 90 * (fbm(d * 4.5, 7.7) - .5) * d,
   wadiB: d => (8 + 230 * glad(.1, 1, d) ** 1.5) * (.65 + .7 * fbm(d * 5, 3.3)),
@@ -162,11 +162,17 @@ function saZijgeul(x, d) {
 }
 const saHoogte = (x, d) => {
   const vlak = 6 * fbm(x / 160, d * 10) + 2 * fbm(x / 25, d * 60);
-  const top = 170 + 30 * fbm(x / 140, d * 6) + 5 * fbm(x / 30, d * 40);
+  const top = 120 + 109 * fbm(x / 250, 4.7) + 45 * fbm(x / 115, d * 6) + 21 * fbm(x / 37, d * 32);
   let h = vlak + (top - vlak) * saPlateau(x, d);
   for (const [tx, td, hoog, br] of SA.tafels) {
-    const q = Math.hypot((x - tx) / (W * br * (.45 + d)), (d - td) / br);
-    h = Math.max(h, vlak + hoog * glad(1.3, .82, q) ** 1.5 * (1 + .08 * (fbm(x / 20, d * 50) - .5)));
+    const u=(x-tx)/(W*br*(.45+d)), v=(d-td)/br;
+    const theta=Math.atan2(v,u);
+    const rafel=.14*Math.sin(theta*3+td*14)+.13*Math.sin(theta*5+tx*.03)+.08*Math.sin(theta*9);
+    const q=Math.hypot(u,v)/(1+rafel);
+    const kammen=.85+.25*fbm(x/26,d*45);
+    const afschuining=glad(1.48,.66,q)**1.25;
+    const vrijVanWadi=glad(1.1,2.1,saU(x,d));
+    h=Math.max(h,vlak+hoog*afschuining*kammen*vrijVanWadi);
   }
   const e = saErg(x, d);
   // Duinenvelden: verschillende golflengtes en een kleinere secundaire kam.
@@ -188,12 +194,13 @@ const SAHARA = {
   geo: {locatie: 'sahara', omschrijving: 'Fezzan, zuidwest-Libië: plateau, grindvlakte, zandzee en wadi'},
   illustratie: {
     weergave: 'Schematisch perspectief van een woestijn met plateau, grindvlakte en duinen. Vormen en afstanden zijn niet op schaal; geen gemeten terrein.',
-    assets: {},
+    assets: {materiaal: 'regionale-steen-diffuus'},
     geometrie: {soort: 'hoogteveld', spec: {horizon: 500, rijen: 320, macht: 1.55, schaal: 1, hoogte: saHoogte}},
     lucht: {soort: 'verloop', verloop: [[0, '#4f86bd'], [.45, '#9fc0d9'], [.66, '#e6e0cf'], [1, '#f1dfbf']], zon: {x: 1290, y: 110, straal: 300, kleur: '#ffffff'}},
     zee: {aanwezig: false},
     kust: {aanwezig: false},
     terrein: {soort: 'hoogteveld', nevel: '#e9d7b6', nevelSterkte: .78, korrel: 14, licht: [-.9, .5, .32, .58], wandInterpolatie: true,
+      materiaal: (z,h,x,d) => (1 - glad(.07,.55,saErg(x,d))) * (.49 + .21 * glad(1,3,h)),
       kleur: (z, h, x, d, n) => {
         const e = saErg(x, d);
         if (z > 30 && e < .2) {
@@ -201,8 +208,9 @@ const SAHARA = {
           if (h < .9) return meng(rgb('#4c3223'), rgb('#6a4630'), n);
           // Zandsteenlagen: zachte banden die langs de wand in dikte en kleur wisselen (geen zigzag).
           const golf = Math.sin(z * .2 + fbm(x / 310, d * 7) * 1.6 + fbm(x / 90, 4.4) * .9);
+          const spleet = glad(.78, .96, ruis2(x / 28 + z * .024, d * 14));
           const laag = .08 + .42 * glad(-.15, .45, golf) * (.6 + .4 * fbm(x / 140, 6.6));
-          return meng(meng(rgb('#87492c'), rgb('#c0824f'), laag + n * .25), rgb('#6e4a35'), glad(60, 15, z) * .6);
+          return meng(meng(rgb('#87492c'), rgb('#c0824f'), laag + n * .25), rgb('#6e4a35'), glad(60, 15, z) * .6 + .24 * spleet);
         }
         // Wadi: grindbanken met stenen op de dalbodem, donkere oeverrand, licht zand in de zijgeulen.
         const vrij = 1 - saPlateau(x, d), u = saU(x, d);
@@ -215,7 +223,9 @@ const SAHARA = {
         // Afwisseling van donkere steenwoestijn en warmere zandige afzettingen.
         const vlek = glad(.38, .72, fbm(x / 210, d * 6));
         const reg = meng(meng(rgb('#8d6a48'), rgb('#6e5139'), n > .8 ? 1 : n * .3), rgb('#c79a64'), vlek * .55);
-        const bodem = meng(reg, meng(rgb('#d9984f'), rgb('#f1c27d'), klem(z / 70)), glad(.05, .35, e));
+        const rug = .5 + .5 * Math.sin(d * 280 + x / 43 + 4 * ruis2(x / 73, d * 31));
+        const zand = meng(rgb('#c08345'), rgb('#f3c383'), .2 + .55 * klem(z / 70) + .18 * rug);
+        const bodem = meng(reg, zand, glad(.05, .35, e));
         // Zijgeul: zand dat de laatste bui heeft afgezet; zacht ten opzichte van de reg.
         // Zijgeul: ingesneden, met schaduw aan de rand en wat afgezet zand in het midden.
         return zg > 0 ? meng(meng(bodem, rgb('#4f3a28'), .55 * glad(0, .45, zg)), rgb('#9c7d58'), .35 * glad(.6, 1, zg)) : bodem;
@@ -305,22 +315,26 @@ function griekenland(seizoen) {
     geo: {locatie: 'griekenland', seizoen, omschrijving: 'Argolis, Peloponnesos: golf, kustvlakte, heuvels en kalksteenbergen'},
     illustratie: {
       weergave: 'Schematisch perspectief van een mediterrane kust. Vormen en afstanden zijn niet op schaal; geen gemeten terrein.',
-      assets: {},
+      assets: {materiaal: 'regionale-steen-diffuus'},
       geometrie: {soort: 'hoogteveld', spec: {horizon: 470, rijen: 320, macht: 1.5, schaal: 1, hoogte: grHoogte}},
       lucht: {soort: 'verloop', verloop: zomer ? [[0, '#3f7fc0'], [.5, '#8fbbdc'], [.66, '#dfe8e6'], [1, '#efe8d6']] : [[0, '#7c97b0'], [.5, '#a9bccb'], [.66, '#d4dbde'], [1, '#e2e2da']], zon: zomer ? {x: 1250, y: 120, straal: 280, kleur: '#ffffff'} : {x: 380, y: 230, straal: 260, kleur: '#fff1d8'}},
       zee: {aanwezig: true, soort: 'hoogteveld', plek: grZee,
-        stijl: {rand: '#5aa2b4', midden: zomer ? '#1f6f9a' : '#3a6f88', glans: '#d9ebf0', glansKans: .996, lucht: zomer ? '#cfe2ec' : '#c9d4db', spiegeling: .35, rimpel: .12, korrel: 3, nevel: zomer ? '#dfe6e3' : '#d6dcdd', nevelSterkte: .75, varianten: {}}},
+        stijl: {rand: zomer ? '#60bcb4' : '#719fa9', midden: zomer ? '#1a658b' : '#35596d', glans: '#d9ebf0', glansKans: zomer ? .994 : .999, lucht: zomer ? '#cfe2ec' : '#c9d4db', spiegeling: .35, rimpel: .12, korrel: 3, nevel: zomer ? '#dfe6e3' : '#d6dcdd', nevelSterkte: .75, varianten: {}}},
       kust: {aanwezig: true, soort: 'hoogteveld-strand',
         plek: (x, d) => { const l = grLand(x, d); return l >= 0 && l < .035 && d > .2 ? {kern: 1 - l / .035} : null; },
         stijl: {rand: '#cdb88f', midden: '#e3d4ae', korrel: 10, nevel: '#e2e4dc', nevelSterkte: .7, varianten: {}}},
-      terrein: {soort: 'hoogteveld', nevel: zomer ? '#dfe6e3' : '#d6dcdd', nevelSterkte: .55, korrel: 7, licht: [.85, .7, .45, .5],
+      terrein: {soort: 'hoogteveld', nevel: zomer ? '#dfe6e3' : '#d6dcdd', nevelSterkte: .55, korrel: 7, licht: zomer ? [.91, .62, .52, .45] : [.55, .4, .27, .61],
+        materiaal: (z,h) => .21 + .45 * Math.max(glad(65,205,z),glad(1.5,4,h)),
         kleur: (z, h, x, d, n) => {
           if (d < .09 && grLand(x, d) < 0) return meng(rgb('#a7aaa6'), rgb('#8f938f'), n);
           // Kalksteen: lichtgrijs, met plekken struikgewas; lager gras en akkers.
           const steen = glad(170, 320, z) + glad(2.4, 4, h) * .4;
-          const laag = meng(rgb(gras[0]), rgb(gras[1]), n);
+          const mozaiek = ruis2(x / 62, d * 38);
+          const laag = meng(rgb(gras[0]), rgb(gras[1]), .18 * n + .75 * mozaiek);
           const struiken = glad(.42, .68, fbm(x / 70, d * 20)) * glad(10, 50, z) * (1 - glad(220, 320, z));
-          return meng(meng(laag, rgb('#7a8452'), struiken), meng(rgb('#bdb4a1'), rgb('#9c9384'), n), klem(steen));
+          const breuk = .5 + .5 * Math.sin(z * .132 + x / 38 + 2.4 * ruis2(x / 35, d * 17));
+          const kalk = meng(rgb(zomer ? '#ddd4bf' : '#c1c2b9'), rgb(zomer ? '#847b6f' : '#747c78'), .18 * n + .38 * breuk + .24 * mozaiek);
+          return meng(meng(laag, rgb(zomer ? '#687649' : '#5e794f'), struiken), kalk, klem(steen));
         }},
       water: {soort: 'hoogteveld',
         plek: (x, d) => { const u = grBeek(x, d); if (u >= 1) return null; return zomer ? {kern: 1 - u, stijl: 'droog'} : {kern: 1 - u}; },
@@ -328,7 +342,7 @@ function griekenland(seizoen) {
           varianten: {droog: {rand: '#9c8f74', midden: '#c4b89c'}}}},
       vegetatie: {soort: 'hoogteveld-planten', pogingen: 26000, nevel: zomer ? '#dfe6e3' : '#d6dcdd',
         sprites: {
-          olijf: {vorm: 'olijf', b: 70, h: 64, varianten: 6, kleuren: ['#7f8d63', '#8b9870', '#73815a']},
+          olijf: {vorm: 'olijf', b: 70, h: 64, varianten: 10, kleuren: ['#717e53', '#94a17a', '#62744e', '#abba89']},
           maquis: {vorm: 'struik', b: 60, h: 40, varianten: 8, kleuren: ['#4c6436', '#5a7040', '#465c33', '#62774a']},
           frygana: {vorm: 'struik', b: 50, h: 30, varianten: 5, kleuren: zomer ? ['#8f8a5c', '#9c9566', '#7f7c52'] : ['#6f7c4c', '#7d8a55']},
           den: {vorm: 'acacia', b: 110, h: 100, varianten: 4, kleuren: ['#4c6a3a', '#577544']},
@@ -341,7 +355,7 @@ function griekenland(seizoen) {
           if (grBeek(x, d) < 1.8) return t < .25 ? {soort: 'maquis', maat: 20 + 8 * n(6)} : t < .3 ? {soort: 'cipres', maat: 40 + 10 * n(6)} : null;
           // Olijfgaard in rijen op de kustvlakte.
           if (z < 14 && l < .5) { const rx = (x / 30) % 1, rd = (d * 70) % 1; return Math.abs(rx - .5) < .14 && Math.abs(rd - .5) < .18 ? {soort: 'olijf', maat: 22 + 6 * n(6)} : t < .01 ? {soort: 'cipres', maat: 45 + 12 * n(6)} : null; }
-          if (z < 120) { if (t < .012) return {soort: 'den', maat: 42 + 14 * n(6)}; if (t < .42) return {soort: 'maquis', maat: 16 + 10 * n(6)}; return t < .5 ? {soort: 'pol', maat: 10 + 5 * n(6)} : null; }
+          if (z < 120) { if (t < .012) return {soort: 'den', maat: 42 + 14 * n(6)}; const dicht = .16 + .34 * ruis2(x / 95, d * 18); if (t < dicht) return {soort: 'maquis', maat: 12 + 19 * n(6)}; return t < dicht + .08 ? {soort: 'pol', maat: 10 + 5 * n(6)} : null; }
           if (z < 230) return t < .2 ? {soort: 'frygana', maat: 10 + 6 * n(6)} : null;
           return t < .05 ? {soort: 'frygana', maat: 8 + 4 * n(6)} : null;
         }},
@@ -467,12 +481,17 @@ const GROENLAND = {
       kleur: (z, h, x, d, n) => {
         if (d < .1 && z > 22 && h > .9) return meng(rgb('#4b4a52'), rgb('#6a6670'), n);
         // Sneeuwribbels (sastrugi): lange, smalle ruggen dwars op de wind.
-        const ribbel = glad(.55, .8, ruis2(x / 70, d * 120)) * .08;
-        return meng(meng(rgb('#ffffff'), rgb('#eef3f9'), n * .5), rgb('#c4d5e8'), ribbel * 1.5);
+        const windbaan = d * 124 + x / 32 + 3 * ruis2(x / 160, d * 13);
+        const dwars = x / 67 - d * 35;
+        const rug = ruis2(dwars, windbaan);
+        const lij = glad(.55, .85, rug) * (1 - glad(.58, .86, ruis2(dwars, windbaan + .31)));
+        const breed = ruis2(x / 170, d * 26);
+        const fijneRug = .35 * glad(.58,.93,ruis2(dwars*2.9,windbaan*2.2+.22));
+        return meng(meng(rgb('#fafcff'), rgb('#dbe7f3'), .38 * breed + .10 * n), rgb('#a1b9d1'), (lij * .58 + fijneRug*.22) * glad(.14, .75, d));
       }},
     water: {soort: 'geen'},
     vegetatie: {soort: 'geen'},
-    bodem: {soort: 'procedurele-lagen', basis: '#c3d8ea', dikte: 16, lagen: ['#eef3f8', '#dbe7f1', '#c3d8ea', '#a9c8e2', '#5c6068'], dek: ['#f7f9fc', '#e6eef6'], steen: null, korrel: .15}
+    bodem: {soort: 'procedurele-lagen', basis: '#c3d8ea', dikte: 16, lagen: ['#f4f8fc', '#dae7f0', '#bacfdf', '#8eafc9', '#637888'], dek: ['#f8fbff', '#e1ecf5'], steen: null, korrel: .23}
   },
   model: geenModel(['ijsfase', 'sneeuw- en ijsvoorraad', 'smeltenergie', 'sublimatie', 'ijsstroming', 'tijd en seizoenen']),
   animatie: {

@@ -48,9 +48,23 @@ function terreinAsset(c,h,il,geo,img){
 // ---------- kust ----------
 function kust(c,il,img){
  const ps=[];for(let i=0;i<=100;i++){const t=i/100;ps.push({x:390+110*t+7*Math.sin(t*7),y:650+170*t});}
- c.lineJoin='round';c.lineCap='round';pad(c,ps);c.strokeStyle=il.kust.strand;c.lineWidth=19;c.stroke();
- pad(c,ps.map(p=>({x:p.x-11,y:p.y})));c.strokeStyle='#98c4c4';c.lineWidth=11;c.stroke();
- pad(c,ps.map(p=>({x:p.x-18,y:p.y})));c.strokeStyle='#edf1dd';c.lineWidth=2;c.stroke();
+ c.save();
+ c.lineJoin='round';c.lineCap='round';
+ // Ondiep water, nat zand en droge berm als in elkaar overlopende rand.
+ pad(c,ps.map(p=>({x:p.x-12,y:p.y})));c.strokeStyle='#4d9dab';c.lineWidth=26;c.stroke();
+ pad(c,ps.map(p=>({x:p.x-6,y:p.y})));c.strokeStyle='#86c4bc';c.lineWidth=18;c.stroke();
+ pad(c,ps);c.strokeStyle='#a5a17b';c.lineWidth=15;c.stroke();
+ pad(c,ps.map(p=>({x:p.x+5,y:p.y})));c.strokeStyle=il.kust.strand;c.lineWidth=11;c.stroke();
+ for(let i=1;i<ps.length;i++){
+  const p=ps[i];const r=ruis(i,81);
+  c.fillStyle=i%2?'#f4e3aa99':'#6d765655';
+  c.fillRect(p.x+2+r*10,p.y-2,1+r*4,1+r);
+  if(i%3!==0){
+    c.strokeStyle=i%4?'#e1f3df83':'#ffffffae';c.lineWidth=.6+ruis(i,82);
+    c.beginPath();c.moveTo(p.x-8-r*7,p.y-2);c.quadraticCurveTo(p.x-10,p.y,p.x-7,p.y+2);c.stroke();
+  }
+ }
+ c.restore();
  if(!il.kust.begroeiing)return;
  for(let i=0;i<40;i++){
   const t=.35+ruis(i,43)*.65,x=390+110*t+7*Math.sin(t*7)+9+ruis(i,44)*12,y=650+170*t;
@@ -128,7 +142,29 @@ function atlasZones(c,h,il,geo,img){
 // Eén hoogteveld per scène, gedeeld door reliëf, water en vegetatie, zodat alles op hetzelfde terrein staat.
 const velden=new WeakMap();
 const veldVan=geo=>{if(!velden.has(geo))velden.set(geo,maakHoogteveld(geo.spec));return velden.get(geo);};
-function terreinVeld(c,il,geo){const t=il.terrein;tekenHoogteveld(c,veldVan(geo),{kleur:t.kleur,licht:t.licht,wandInterpolatie:t.wandInterpolatie,overslaan:il.zee.plek,nevel:rgb(t.nevel),nevelSterkte:t.nevelSterkte,korrel:t.korrel});}
+// Project a diffuse material into the existing relief, not over the independent water/bodem layers.
+const materialen=new WeakMap();
+function materiaalVan(img){
+ if(!img)return null;
+ if(!materialen.has(img)){
+  const cv=document.createElement('canvas');cv.width=cv.height=256;
+  const ctx=cv.getContext('2d',{willReadFrequently:true});ctx.drawImage(img,0,0,256,256);
+  materialen.set(img,ctx.getImageData(0,0,256,256).data);
+ }
+ return materialen.get(img);
+}
+const spiegelCoord=n=>{const i=Math.floor(n)&511;return i<256?i:511-i;};
+function terreinVeld(c,il,geo,asset){
+ const t=il.terrein,mat=materiaalVan(asset);
+ const kleur=mat?(z,h,x,d,n)=>{
+  const basis=t.kleur(z,h,x,d,n), sterkte=t.materiaal(z,h,x,d);
+  if(!sterkte)return basis;
+  const u=spiegelCoord(x*.78+d*220), v=spiegelCoord(d*1200-z*1.35);
+  const i=(u+v*256)*4, detail=((mat[i]+mat[i+1]+mat[i+2])/3-128)/128*sterkte;
+  return basis.map(q=>Math.min(255,Math.max(0,q*(1+detail))));
+ }:t.kleur;
+ tekenHoogteveld(c,veldVan(geo),{kleur,licht:t.licht,wandInterpolatie:t.wandInterpolatie,overslaan:il.zee.plek,nevel:rgb(t.nevel),nevelSterkte:t.nevelSterkte,korrel:t.korrel});
+}
 // Zee, strand en oppervlaktewater gebruiken dezelfde vlaktekenaar: een plekfunctie en een stijl.
 function vlakVeld(c,deel,geo){tekenWaterveld(c,veldVan(geo),deel.plek,{...deel.stijl,nevel:deel.stijl.nevel&&rgb(deel.stijl.nevel)});}
 function waterVeld(c,il,geo){vlakVeld(c,il.water,geo);}
@@ -142,7 +178,7 @@ function plantVeld(c,il,geo,atlas){
 export const TEKENAARS = {
  lucht:{verloop:(c,h,il)=>luchtVerloop(c,il)},
  zee:{standaard:(c,h,il)=>zee(c,il),hoogteveld:(c,h,il,geo)=>vlakVeld(c,il.zee,geo)},
- relief:{'asset-contour':(c,h,il,geo,a)=>terreinAsset(c,h,il,geo,a.relief),hoogteveld:(c,h,il,geo)=>terreinVeld(c,il,geo)},
+ relief:{'asset-contour':(c,h,il,geo,a)=>terreinAsset(c,h,il,geo,a.relief),hoogteveld:(c,h,il,geo,a)=>terreinVeld(c,il,geo,a.materiaal)},
  kust:{standaard:(c,h,il,geo,a)=>kust(c,il,a.vegetatie),'hoogteveld-strand':(c,h,il,geo)=>vlakVeld(c,il.kust,geo)},
  water:{rivier:(c,h,il,geo)=>rivier(c,h,il,geo),hoogteveld:(c,h,il,geo)=>waterVeld(c,il,geo),geen:()=>{}},
  vegetatie:{'atlas-zones':(c,h,il,geo,a)=>atlasZones(c,h,il,geo,a.vegetatie),'hoogteveld-planten':(c,h,il,geo,a)=>plantVeld(c,il,geo,a.atlas),geen:()=>{}},
@@ -178,7 +214,7 @@ export async function maakPanorama(hoogte,scene=GEMATIGDE_SCENE){
 async function bouw(hoogte,scene){
  const il=scene.illustratie,geo=il.geometrie,plan=laagPlan(scene);
  const namen=il.assets,sleutels=Object.keys(namen);
- const [beelden,atlas]=await Promise.all([Promise.all(sleutels.map(k=>laad(namen[k]))),scene.id==='amazone'?laadAtlas():null]);
+ const [beelden,atlas]=await Promise.all([Promise.all(sleutels.map(k=>k==='materiaal'?laad(namen[k]).catch(()=>null):laad(namen[k]))),scene.id==='amazone'?laadAtlas():null]);
  const assets={...Object.fromEntries(sleutels.map((k,i)=>[k,beelden[i]])),atlas},exports={};
  // Eén tijdelijk groot canvas, direct na elke laag exporteren en daarna vrijgeven.
  const laag=canvas(),c=laag.getContext('2d');

@@ -161,56 +161,115 @@ function migratie(ctx, r, input, time) {
   if (r.rand) text(ctx, 'Woon-werkverkeer', 493, 276, { center: true, badge: true, color: BLUE });
 }
 
+const weerSprites = {};
+function laadWeerbeelden(herteken) {
+  for (const naam of ['koufront', 'warmtefront', 'mooiweer', 'landschap']) {
+    if (weerSprites[naam]) continue;
+    const beeld = new Image();
+    beeld.addEventListener('load', herteken, { once: true });
+    weerSprites[naam] = beeld;
+    beeld.src = new URL(`./beelden/weer-${naam}.webp`, import.meta.url).href;
+  }
+}
+function weerSprite(ctx, naam, x, y, b, h) {
+  const sprite = weerSprites[naam];
+  if (!sprite?.complete || !sprite.naturalWidth) return false;
+  ctx.drawImage(sprite, x, y, b, h);
+  return true;
+}
+function weerWolk(ctx, naam, x, y, b, h) {
+  if (weerSprite(ctx, naam, x, y, b, h)) return;
+  // De uitleg blijft volledig leesbaar wanneer beeldbestanden niet laden.
+  ctx.save();
+  ctx.translate(x, y); ctx.scale(b / 160, h / 80);
+  const g = ctx.createLinearGradient(0, 0, 0, 80);
+  g.addColorStop(0, '#fff');
+  g.addColorStop(1, naam === 'mooiweer' ? '#b1c6d1' : '#687f90');
+  ctx.beginPath();
+  ctx.moveTo(6, 62);
+  ctx.bezierCurveTo(5, 43, 19, 38, 35, 40);
+  ctx.bezierCurveTo(30, 18, 55, 12, 72, 24);
+  ctx.bezierCurveTo(94, 1, 119, 17, 119, 32);
+  ctx.bezierCurveTo(147, 23, 164, 47, 150, 66);
+  ctx.lineTo(22, 70);
+  ctx.closePath();
+  ctx.fillStyle = g; ctx.fill(); ctx.restore();
+}
 function weather(ctx, r, input, time) {
-  background(ctx, '#accbd9', '#ecdfc8');
   const flat = 309;
   const frontX = 540 - input.passage * 3.7;
-  const tip = input.front === 'koud' ? frontX - 132 : frontX + 260;
+  const koud = input.front === 'koud';
+  const tip = koud ? frontX - 132 : frontX + 260;
+  background(ctx, r.low ? '#7a9eb6' : '#6aaed2', '#f0f3db');
+
   if (r.low) {
-    const warmSide = input.front === 'koud' ? W : 0;
-    ctx.fillStyle = '#eab27955';
+    const warmSide = koud ? W : 0;
+    ctx.fillStyle = '#ecc27c32';
     ctx.fillRect(Math.min(warmSide, tip), 0, Math.abs(warmSide - tip), flat);
-    const coolSide = input.front === 'koud' ? 0 : W;
-    polygon(ctx, [[coolSide, flat], [frontX, flat], [tip, 145], [coolSide, 145]], '#84b7d1b3');
-    line(ctx, [[frontX, flat], [tip, 145]], input.front === 'koud' ? BLUE : '#9d432f', 6);
+    const coolSide = koud ? 0 : W;
+    polygon(ctx, [[coolSide, flat], [frontX, flat], [tip, 145], [coolSide, 145]], '#82b8d46f');
+  }
+  if (r.cloud) {
+    const extent = koud ? 90 : 210;
+    const where = cap(Math.max(100, (frontX + tip) / 2), W - 100);
+    const y = 131 - cap(r.cloud / 42, 42);
+    // Warmtefront: laag en breed. Koufront: ondiepe horizontale buienzone,
+    // met een verticaal opgebouwde wolk. Wolkpositie volgt het bewegende front.
+    const breedte = koud ? 234 : 312;
+    const hoogte = koud ? 132 : 90;
+    weerWolk(ctx, koud ? 'koufront' : 'warmtefront', where - breedte / 2,
+      y + 44 - hoogte, breedte, hoogte);
+    if (r.cloud > 250) {
+      ctx.save();
+      const waas = ctx.createLinearGradient(0, y + 45, 0, y + 150);
+      waas.addColorStop(0, '#647f9b72'); waas.addColorStop(1, '#647f9b00');
+      ctx.fillStyle = waas;
+      ctx.fillRect(where - extent / 2, y + 43, extent, 108);
+      const n = koud ? 34 : 50;
+      for (let i = 0; i < n; i++) {
+        const x = where + ((i * 43 % 101) / 100 - .5) * extent;
+        const yy = y + 45 + (i * 17 + time * (koud ? 94 : 55)) % 106;
+        line(ctx, [[x, yy], [x - 3, yy + (koud ? 12 : 8)]],
+          i % 4 === 1 ? '#cce6efb3' : '#2c678d88', i % 3 === 0 ? 1.4 : .8);
+      }
+      ctx.restore();
+    }
+  } else if (!r.low) {
+    ctx.save(); ctx.globalAlpha = .68;
+    weerWolk(ctx, 'mooiweer', 34, 79, 125, 53);
+    weerWolk(ctx, 'mooiweer', 421, 57, 98, 42);
+    ctx.restore();
+  }
+
+  if (!weerSprite(ctx, 'landschap', 0, flat - 24, W, H - flat + 24)) {
+    const land = ctx.createLinearGradient(0, flat, 0, H);
+    land.addColorStop(0, '#a4b686'); land.addColorStop(1, '#4e7951');
+    polygon(ctx, [[0, flat], [190, flat - 6], [350, flat + 1], [550, flat - 7], [W, flat], [W, H], [0, H]], land);
+  }
+  if (r.low) {
+    line(ctx, [[frontX, flat], [tip, 145]], '#ffffffb0', 8);
+    line(ctx, [[frontX, flat], [tip, 145]], koud ? BLUE : '#9d432f', 4);
     arrow(ctx, [[frontX - (tip - frontX) * .17, flat - 24], [frontX, flat - 56], [tip, 159]], '#96502d', 5, time);
-    text(ctx, input.front === 'koud' ? 'Koude lucht' : 'Warme lucht', 73, 280, { badge: true });
-    text(ctx, input.front === 'koud' ? 'Warme lucht' : 'Koude lucht', 528, 280, { badge: true });
+    text(ctx, koud ? 'Koude lucht' : 'Warme lucht', 73, 280, { badge: true });
+    text(ctx, koud ? 'Warme lucht' : 'Koude lucht', 528, 280, { badge: true });
   } else {
     for (const x of [180, 335, 505]) arrow(ctx, [[x, 101], [x, 232]], BLUE, 5, time);
     text(ctx, 'Dalende lucht', 333, 76, { center: true, badge: true });
   }
-  if (r.cloud) {
-    const extent = input.front === 'warm' ? 210 : 90;
-    const where = cap(Math.max(100, (frontX + tip) / 2), W - 100);
-    const y = 131 - cap(r.cloud / 42, 42);
-    for (let i = 0; i < 13; i++) {
-      circle(ctx, where + (i % 7 - 3) * extent / 6, y + (i * 13 % 34), 25 + i * 3 % 17, i < 7 ? '#b1c2c9' : '#f1f3eb');
-    }
-    if (r.cloud > 250) {
-      for (let i = 0; i < 10; i++) {
-        const x = where + (i % 5 - 2) * extent / 6;
-        const yy = y + 47 + (i * 17 + time * 54) % 106;
-        line(ctx, [[x, yy], [x - 5, yy + 13]], '#287691', 2);
-      }
-    }
-  }
-  polygon(ctx, [[0, flat], [190, flat - 6], [350, flat + 1], [550, flat - 7], [W, flat], [W, H], [0, H]], '#69866b');
   line(ctx, [[360, 243], [360, 343]], INK, 2);
   circle(ctx, 360, 243, 6, '#fff2bd');
   text(ctx, 'Waarnemer', 360, 356, { center: true, badge: true });
-  const cx = 625;
-  const cy = 74;
+
+  const cx = 625, cy = 74;
+  ctx.beginPath(); ctx.roundRect(547, 13, 158, 125, 10);
+  ctx.fillStyle = '#f5fbfff2'; ctx.fill();
   for (let i = 0; i < 3; i++) {
     ctx.beginPath();
     ctx.ellipse(cx, cy, 27 + i * 12, 24 + i * 11, 0, 0, Math.PI * 2);
-    ctx.strokeStyle = '#507889';
-    ctx.lineWidth = 1.4;
-    ctx.stroke();
+    ctx.strokeStyle = '#507889'; ctx.lineWidth = 1.4; ctx.stroke();
   }
   text(ctx, r.low ? 'L' : 'H', cx, cy, { center: true, size: 26 });
-  const dy = r.low ? -31 : 31;
-  const dx = 31 + 16 * r.wind;
+  const dy = r.low ? -31 : 31, dx = 31 + 16 * r.wind;
   arrow(ctx, [[cx - dx, cy - dy], [cx - dx + 4, cy], [cx - dx * .8, cy + dy]], BLUE, 3 + r.wind * 2, time);
 }
 
@@ -464,6 +523,7 @@ export function maakBeeld(canvas) {
   return {
     show(key, result, input) {
       content = [key, result, input];
+      if (key === 'weer') laadWeerbeelden(update);
       update();
     },
     pause(value) {

@@ -68,8 +68,8 @@ export const proeven = {
     presets: [['Vochtig koufront', { front: 'koud', rv: 85, passage: 50 }], ['Warmtefront nadert', { front: 'warm', rv: 78, passage: 28 }], ['Rustig hogedrukgebied', { front: 'hoog', rv: 62, druk: 4 }]],
     steps: [
       step('Druk zet lucht in beweging', 'Hoe groter het drukverschil over dezelfde afstand, hoe sterker de drukgradiënt. Draaiing van de aarde buigt de wind op het noordelijk halfrond af.', { front: 'hoog', druk: 20 }),
-      step('Wolken bij een warmtefront', 'Warme lucht schuift schuin omhoog over koude lucht. De lucht koelt af. Bij verzadiging ontstaat een uitgestrekt wolkendek.', { front: 'warm', rv: 82, passage: 27 }),
-      step('Een koufront kan buien geven', 'Koude lucht schuift onder warme lucht. De stijging is steiler. Bij voldoende vocht maakt dat een smalle zone met vaak fellere buien.', { front: 'koud', rv: 90, passage: 50 })
+      step('Wolken bij een warmtefront', 'Warme lucht schuift schuin omhoog over koude lucht. De lucht koelt af. Bij verzadiging ontstaat een uitgestrekt wolkendek; langdurige regen kan uit een brede laag nimbostratus vallen.', { front: 'warm', rv: 82, passage: 27 }),
+      step('Een koufront kan buien geven', 'Koude lucht schuift onder warme lucht. De stijging is steiler. Bij voldoende vocht maakt dat een smalle zone met vaak fellere buien. De hoge buienwolk in het beeld is een cumulonimbus.', { front: 'koud', rv: 90, passage: 50 })
     ],
     questions: [
       q('Waarom ontstaat wind?', 'Een drukverschil oefent een kracht uit op lucht.', 'Wolken trekken de lucht altijd omhoog.', 'Vergelijk de druk op twee plaatsen.', 'Een grotere drukgradiënt geeft sterkere aandrijving.'),
@@ -79,7 +79,7 @@ export const proeven = {
       q('Wat gebeurt met de wolkenbasis bij dezelfde temperatuur en hogere vochtigheid?', 'De wolkenbasis komt lager.', 'De wolkenbasis komt hoger.', 'Het dauwpunt nadert de luchttemperatuur.', 'Er is minder afkoeling en dus minder stijging nodig voor verzadiging.'),
       q('Hoe teken je de stroming rond een depressie op het noordelijk halfrond?', 'Tegen de klok in en aan de grond iets naar binnen.', 'Met de klok mee en van de kern weg.', 'Een depressie is een lagedrukgebied.', 'Aardrotatie buigt de wind af. Wrijving laat aan de grond een component naar de kern toe.')
     ],
-    limits: 'De doorsnede gebruikt een vaste uitgangstemperatuur en een vuistregel voor de condensatiehoogte. De oriëntatie van het front en de drukkaart zijn schematisch. Het model levert geen windkracht, neerslaghoeveelheid of weersverwachting.',
+    limits: 'De doorsnede gebruikt een vaste uitgangstemperatuur en een vuistregel voor de condensatiehoogte. De oriëntatie van het front en de drukkaart zijn schematisch. Wolken en landschap zijn AI-illustraties, geen waarnemingen of wolkenclassificatie door het model. Het model levert geen windkracht, neerslaghoeveelheid of weersverwachting.',
     sources: [['KNMI · Luchtdruk', 'https://www.knmi.nl/kennis-en-datacentrum/uitleg/luchtdruk'], ['Met Office · Weather fronts', 'https://weather.metoffice.gov.uk/learn-about/weather/how-weather-works/weather-fronts']],
     links: [['Weerlab', '../weerlab/index.html'], ['Klimaatwereldkaart', '../weerlab/wereld.html']]
   },
