@@ -2,6 +2,7 @@
    Het beeld: een voertuig rijdt over een meetlat; bij elke flits wordt het beeld wit en blijft er een
    "foto" staan (stroboscoop). Onder het beeld groeit het (s,t)-, (v,t)- of (a,t)-diagram mee. */
 import {voertuigDefs, teken, wielHoek, MATEN} from '../../gedeeld/voertuigen.js';
+import {bereidBeeldVoor, rustigeAchtergrond, beeldDefs, ondergrond, railDetails, voertuigBeeld} from './beeld.js';
 import {beweging, soort, flitsen, stap, getal, leesGetal, klopt} from './model.js';
 
 const $ = s => document.querySelector(s);
@@ -78,17 +79,17 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) stopS
 const X0 = 70, X1 = 735, GROND = 226;
 function tekenGrond(S) {
   if (S.val) { // toren van de grond (y = 296) tot de rand waar de bal vanaf valt (y = 44)
-    let t = `<rect x="0" y="0" width="800" height="296" fill="#f3f7fb"/><rect x="0" y="296" width="800" height="24" fill="#9bbf7a"/><path d="M0 296 H800" stroke="#5f8a45" stroke-width="2"/>`;
-    t += `<path d="M150 296 V60 L170 44 H286 V56 H180 V296 Z" fill="#d9c7a8" stroke="#8d6c43" stroke-width="2"/>`;
+    let t = `<rect x="0" y="0" width="800" height="296" fill="#f3f7fb"/>${rustigeAchtergrond(S.grond, 296)}<rect x="0" y="296" width="800" height="24" fill="#9bbf7a"/><path d="M0 296 H800" stroke="#5f8a45" stroke-width="2"/>`;
+    t += `<path d="M150 296 V60 L170 44 H286 V56 H180 V296 Z" fill="url(#bew-torenmetaal)" stroke="#8d6c43" stroke-width="2"/><path d="M150 296 V60 L170 44 H286 V56 H180 V296 Z" fill="url(#bew-baksteen)"/><path d="M170 44 H286 V56 H173" fill="none" stroke="#736149" stroke-width="2"/>`;
     for (let y = 70; y < 290; y += 24) t += `<path d="M150 ${y} H180" stroke="#b9a47e"/>`;
     for (let y = 80; y < 280; y += 60) t += `<rect x="157" y="${y}" width="16" height="24" rx="3" fill="#dcebf7" stroke="#8d6c43"/>`;
     return t + `<path d="M286 44 V56" stroke="#8d6c43" stroke-width="2"/><text x="214" y="38" text-anchor="middle" class="scenetxt" style="font-size:13px">toren, ${G(P.h, 1)} m hoog</text>`;
   }
-  const lucht = `<rect x="0" y="0" width="800" height="${GROND}" fill="#f3f7fb"/>`;
-  if (S.grond === 'baan') return lucht + `<rect x="0" y="${GROND}" width="800" height="22" fill="#b5523b"/><path d="M0 ${GROND + 2} H800 M0 ${GROND + 20} H800" stroke="#fff" stroke-width="2"/>`;
-  if (S.grond === 'fietspad') return lucht + `<rect x="0" y="${GROND}" width="800" height="22" fill="#b9564a"/><path d="M0 ${GROND + 1} H800" stroke="#fff" stroke-width="2" stroke-dasharray="20 14"/>`;
-  if (S.grond === 'baan-lk') return `<rect x="20" y="240" width="760" height="32" rx="3" fill="url(#vt-staal)" stroke="#55647e" stroke-width="1.5"/><path d="M20 240 H780" stroke="#3a3f47" stroke-width="2"/>`;
-  return lucht + `<rect x="0" y="${GROND}" width="800" height="22" fill="#6b7480"/><path d="M0 ${GROND + 11} H800" stroke="#fff" stroke-width="2.5" stroke-dasharray="26 18"/>`;
+  const lucht = `<rect x="0" y="0" width="800" height="${GROND}" fill="#f3f7fb"/>${rustigeAchtergrond(S.grond, GROND)}`;
+  if (S.grond === 'baan') return lucht + `${ondergrond('baan', GROND)}<path d="M0 ${GROND + 2} H800 M0 ${GROND + 20} H800" stroke="#fff" stroke-width="2"/>`;
+  if (S.grond === 'fietspad') return lucht + `${ondergrond('fietspad', GROND)}<path d="M0 ${GROND + 1} H800" stroke="#fff" stroke-width="2" stroke-dasharray="20 14"/>`;
+  if (S.grond === 'baan-lk') return `${railDetails()}<path d="M20 240 H780" stroke="#3a3f47" stroke-width="2"/>`;
+  return lucht + `${ondergrond('straat', GROND)}<path d="M0 ${GROND + 11} H800" stroke="#fff" stroke-width="2.5" stroke-dasharray="26 18"/>`;
 }
 function meetlat() {
   const lk = P.S.grond === 'baan-lk', Y = lk ? 242 : 262, d = lk ? -8 : 0;
@@ -115,13 +116,18 @@ function voertuigOp(sm, t, spook) {
   const S = P.S, vt = S.vt, maat = MATEN[vt] || {};
   if (S.val) {
     const y = 44 + sm * (296 - 44) / P.sMax;
-    return `<g ${spook ? 'opacity=".42"' : ''}>${teken('bal', {x: 304, y, straal: 13, wiel: sm * 2})}<line x1="318" y1="${y}" x2="345" y2="${y}" stroke="#d1124e" stroke-width="${spook ? 2 : 3}"/></g>`;
+    const o = {x: 304, y, straal: 13, wiel: sm * 2};
+    const raster = voertuigBeeld('bal', o, spook);
+    return `<g data-fototijd="${t}" data-meetpunt="${sm}" data-fototype="${spook ? 'flits' : 'live'}" ${spook ? 'opacity=".68"' : ''}><g ${spook && raster ? 'opacity=".44" filter="url(#bew-bleek)"' : ''}>${raster || teken('bal', o)}</g><line x1="318" y1="${y}" x2="345" y2="${y}" stroke="#d1124e" stroke-width="${spook ? 2 : 3}"/></g>`;
   }
   const x = X0 + sm * (X1 - X0) / P.sMax;
   const opt = {x, y: GROND + (S.grond === 'baan-lk' ? 0 : 6), schaal: S.schaal, wiel: wielHoek(sm, maat.wiel || .3) * (vt === 'scooter' ? 1 : 1), fase: sm / (vt === 'fietser' ? 4.5 : maat.pas || 2.2), remlicht: P.a < 0 && P.m.v(t) > 0};
   if (S.start) opt.start = t <= 1e-6 ? 1 : Math.max(0, .9 - P.m.v(t) / 7);
-  if (vt === 'karretje') { opt.y = 240; return `<g ${spook ? 'opacity=".42"' : ''}>${teken(vt, opt)}</g>`; }
-  return `<g ${spook ? 'opacity=".42"' : ''}>${teken(vt, opt)}</g><path d="M${x} 256 l-5 -9 h10 Z" fill="#d1124e" ${spook ? 'opacity=".75"' : ''}/>`;
+  if (vt === 'karretje') opt.y = 240;
+  const raster = voertuigBeeld(vt, opt, spook);
+  const groep = `<g data-fototijd="${t}" data-meetpunt="${sm}" data-fototype="${spook ? 'flits' : 'live'}" ${spook ? raster ? 'opacity=".29" filter="url(#bew-bleek)"' : 'opacity=".42"' : ''}>${raster || teken(vt, opt)}</g>`;
+  if (vt === 'karretje') return groep + `<path data-meetmarkering d="M${x} 241 l-3 -5 h6 Z" fill="#d1124e" ${spook ? 'opacity=".75"' : ''}/>`;
+  return groep + `<path data-meetmarkering d="M${x} 256 l-5 -9 h10 Z" fill="#d1124e" ${spook ? 'opacity=".75"' : ''}/>`;
 }
 /* de luchtkussenbaan staat echt schuin: baan, meetlat en karretje draaien mee */
 const schuin = (S, inhoud) => S.grond === 'baan-lk' ? `<g transform="rotate(${(P.hoek || 0).toFixed(2)} 780 272)">${inhoud}</g>` : inhoud;
@@ -130,10 +136,10 @@ function teken_(nu = performance.now()) {
   const S = P.S;
   let w = tekenGrond(S) + (S.val ? meetlatV() : meetlat());
   const gezien = P.fl.filter(f => f <= P.t + 1e-9);
-  if (toonFlitsen) gezien.forEach(f => { if (f < P.t - 1e-6 || !P.spelend) w += voertuigOp(P.m.s(f), f, true); });
+  if (toonFlitsen) gezien.forEach(f => { if (f < P.t - 1e-6) w += voertuigOp(P.m.s(f), f, true); });
   w += voertuigOp(P.m.s(P.t), P.t, false);
   if (S.start) w += `<g transform="translate(${X0} ${GROND + 6})"><path d="M-30 0 L-18 -14 L-10 0 Z M-8 0 L2 -12 L8 0 Z" fill="#7d8899" stroke="#1d2433" stroke-width="1.2" opacity="${P.t > 0 ? .9 : 0}"/></g>`;
-  let s = voertuigDefs() + (S.grond === 'baan-lk' ? (() => { const r = (P.hoek || 0) * Math.PI / 180, yl = 272 - 740 * Math.sin(r);
+  let s = voertuigDefs() + beeldDefs() + (S.grond === 'baan-lk' ? (() => { const r = (P.hoek || 0) * Math.PI / 180, yl = 272 - 740 * Math.sin(r);
     return `<rect x="0" y="0" width="800" height="320" fill="#f3f7fb"/><rect x="0" y="300" width="800" height="20" fill="#c6a06a"/><path d="M0 300 H800" stroke="#8d6c43" stroke-width="2"/><rect x="752" y="270" width="16" height="30" fill="#7d8899"/><rect x="28" y="${yl.toFixed(1)}" width="44" height="${(300 - yl).toFixed(1)}" fill="#b98c58" stroke="#6b4a2a"/><text x="50" y="296" text-anchor="middle" class="scenetxt" style="font-size:12px">blokje</text><text x="790" y="24" text-anchor="end" class="scenetxt" style="font-size:13px">helling ${G(P.hoek, 1)}° · a = ${G(P.a)} m/s²</text>`; })() : '') + schuin(S, w);
   s += `<text x="${S.val ? 790 : 16}" y="24" ${S.val ? 'text-anchor="end"' : ''} class="scenetxt" style="font-weight:700">${esc(P.label || S.naam)}</text>`;
   s += `<text x="${S.val ? 790 : 16}" y="46" ${S.val ? 'text-anchor="end"' : ''} class="scenetxt">${P.verberg.t ? '' : `t = ${G(P.t)} s · `}flits elke ${G(P.dt)} s</text>`;
@@ -503,3 +509,5 @@ const tabUrl = new URLSearchParams(location.search).get('tab');
 if (h && LEVELS.some(l => l.id === +h[1])) { TAB = 'oefen'; document.querySelectorAll('nav.tabs button').forEach(x => x.setAttribute('aria-selected', String(x.dataset.tab === 'oefen'))); startRonde(+h[1]); }
 else { if (tabUrl && ['oefen', 'vrij', 'uitleg'].includes(tabUrl)) { TAB = tabUrl; document.querySelectorAll('nav.tabs button').forEach(x => x.setAttribute('aria-selected', String(x.dataset.tab === TAB))); } zetBeeld('scooter'); render(); }
 window.Bewegingslab = {zetBeeld, speel, toestand: () => ({TAB, P: P && {key: P.key, t: P.t, vb: P.vb, a: P.a, dt: P.dt}, Q: Q && {stap: Q.stap, af: !!Q.af, stappen: Q.stappen.map(s => s.a)}, R: R && {...R}}), maak: MAAK, LEVELS, kiesTab};
+
+bereidBeeldVoor(() => teken_());
