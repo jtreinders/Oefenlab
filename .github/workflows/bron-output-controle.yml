@@ -20,6 +20,7 @@ on:
       - 'bronnen/weerlab/**'
       - 'site/aardrijkskunde/weerlab/**'
       - 'bronnen/wiskundelab/**'
+      - 'bronnen/letterslab/**'
       - 'site/wiskunde/*lab.html'
       - 'bronnen/presentatielab/**'
       - 'site/presentatielab/**'
@@ -47,6 +48,18 @@ jobs:
         run: python3 bronnen/toetslab/wiskunde/varianten.py --check
       - name: Wiskundebanken inhoudelijk
         run: node bronnen/toetslab/tests/wiskunde-banken.cjs
+      - name: Overige Toetslab-banktests zonder browser
+        # Vlakke figuren leest een historische git-commit; die test hoort niet in deze ondiepe checkout.
+        # Wiskundebanken zijn hierboven al apart getest.
+        run: |
+          tests=()
+          for test in bronnen/toetslab/tests/*.cjs; do
+            case "${test##*/}" in
+              vlakke-figuren.cjs|wiskunde-banken.cjs) continue ;;
+            esac
+            tests+=("$test")
+          done
+          node --test "${tests[@]}"
   vlakke-figuren:
     if: github.event_name != 'pull_request' || !github.event.pull_request.draft
     runs-on: ubuntu-24.04
@@ -83,6 +96,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Bron en site vergelijken
         run: python3 bronnen/wiskundelab/bouw.py --check
+      - name: Modeltests Rekenen met letters
+        run: node --test bronnen/letterslab/tests/model.test.mjs
   presentatielab:
     if: github.event_name != 'pull_request' || !github.event.pull_request.draft
     runs-on: ubuntu-24.04
