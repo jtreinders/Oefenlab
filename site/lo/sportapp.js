@@ -61,7 +61,8 @@ export function startSportApp(cfg) {
   const smal = () => (field.view.clientWidth || 800) < 480 || document.body.classList.contains('sa-groot') && innerHeight < 500;
   // cfg.zoomAltijd: ook op een breed scherm inzoomen (korfbal: bijna alles gebeurt in één vak, rond de paal).
   function zoomVoor(punten, {altijd = !!cfg.zoomAltijd} = {}) {
-    if (heelVeld || !punten.length || !(altijd || smal())) return null;
+    // Minder dan twee punten (een kennisvraag zonder spelsituatie): geen zoom, dan toont het bord het hele veld (#1595).
+    if (heelVeld || punten.length < 2 || !(altijd || smal())) return null;
     const xs = punten.map(p => p.x), ys = punten.map(p => p.y);
     const pad = Math.max(L, W) * .07;
     let x0 = Math.min(...xs) - pad, x1 = Math.max(...xs) + pad, y0 = Math.min(...ys) - pad, y1 = Math.max(...ys) + pad;

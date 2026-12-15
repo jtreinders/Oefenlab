@@ -1245,7 +1245,7 @@
       docent: 'Bron: Crazy Science Teacher Resource Kit (R. Scholes, "The magic of salt and water"). Met een thermometer in een bekerglas met ijs en zout is de temperatuurdaling goed te meten.',
       tek: {
         voor: S('<ellipse class="bord" cx="160" cy="180" rx="110" ry="24"/><rect class="ijs" x="130" y="130" width="60" height="50" rx="6"/>' + '<path class="dr2" d="M100 60 Q130 140 160 128 Q190 118 220 60"/>' + '<g class="kr"><circle cx="150" cy="128" r="2"/><circle cx="160" cy="125" r="2"/><circle cx="170" cy="128" r="2"/></g>' + tekst(160, 40, 'touwtje en zout')),
-        na: S('<ellipse class="bord" cx="160" cy="215" rx="110" ry="20"/><path class="dr2" d="M160 20 V118"/><rect class="ijs" x="130" y="118" width="60" height="50" rx="6"/>' + pijl(230, 160, 230, 110) + tekst(250, 190, 'hangt aan het touwtje'))
+        na: S('<ellipse class="bord" cx="160" cy="215" rx="110" ry="20"/><path class="dr2" d="M160 20 V118"/><rect class="ijs" x="130" y="118" width="60" height="50" rx="6"/>' + pijl(230, 160, 230, 110) + tekst(221, 190, 'hangt aan het touwtje'))
       },
       alt: { voor: 'Een ijsblokje op een schoteltje met een touwtje erover en zout erop.', na: 'Het ijsblokje hangt aan het touwtje boven het schoteltje.' }
     },
@@ -1315,7 +1315,7 @@
       tek: {
         voor: S('<path class="l" d="M180 60 L70 110 V130 L180 180"/><path class="l" d="M20 120 H60"/><circle class="bal3" cx="140" cy="120" r="18"/>' + tekst(240, 60, 'trechter met bal')),
         na: S('<path class="l" d="M180 60 L70 110 V130 L180 180"/><path class="l" d="M20 120 H60"/><circle class="bal3" cx="140" cy="120" r="18"/>' +
-          pijl(20, 110, 55, 110) + '<path class="ac dun" d="M120 104 Q150 84 190 70"/><path class="ac dun" d="M120 136 Q150 156 190 170"/>' + pijl(210, 120, 165, 120) + tekst(250, 30, 'snelle lucht: lage druk') + tekst(250, 210, 'luchtdruk duwt terug'))
+          pijl(20, 110, 55, 110) + '<path class="ac dun" d="M120 104 Q150 84 190 70"/><path class="ac dun" d="M120 136 Q150 156 190 170"/>' + pijl(210, 120, 165, 120) + tekst(205, 30, 'snelle lucht: lage druk') + tekst(205, 210, 'luchtdruk duwt terug'))
       },
       alt: { voor: 'Een liggende trechter met een pingpongbal erin.', na: 'Er wordt in de trechter geblazen; lucht stroomt langs de bal en de bal blijft zitten.' }
     },
@@ -1357,7 +1357,7 @@
     /* ===================================================== 36 */
     {
       id: 'zeepbel-rietje', titel: 'Zeepbel die je kunt doorprikken',
-      kort: 'Prik met een rietje in een zeepbel. Met een droog rietje knapt hij, met een nat rietje niet.',
+      kort: 'Vergelijk wat er gebeurt met een droog en een nat rietje bij een zeepbel.',
       vak: 'scheikunde', onderwerp: 'Stoffen', label: 'thuis', tijd: '10 minuten',
       nodig: ['bellenblaas of water met een flinke scheut afwasmiddel', 'een bord met een opstaande rand', 'twee rietjes'],
       stappen: [
@@ -1383,7 +1383,7 @@
       past: [['Zeep en schoonmaken (zeep)', '../scheikunde/schoonmaak/']],
       docent: 'Bron: Crazy Science Teacher Resource Kit (R. Scholes, "The unburstable bubble"). Leuk als goocheltruc: maak je eigen rietje stiekem nat en geef een vrijwilliger een droog rietje.',
       tek: {
-        voor: S('<ellipse class="bord" cx="160" cy="195" rx="130" ry="20"/><path class="zb" d="M70 192 A90 90 0 0 1 250 192"/>' + '<line class="ri3b" x1="290" y1="40" x2="215" y2="120"/>' + tekst(80, 60, 'droog rietje: knal!')),
+        voor: S('<ellipse class="bord" cx="160" cy="195" rx="130" ry="20"/><path class="zb" d="M70 192 A90 90 0 0 1 250 192"/>' + '<line class="ri3b" x1="290" y1="40" x2="215" y2="120"/>' + tekst(80, 60, 'Zeepbel en rietje')),
         na: S('<ellipse class="bord" cx="160" cy="195" rx="130" ry="20"/><path class="zb" d="M70 192 A90 90 0 0 1 250 192"/>' + '<line class="ri3n" x1="290" y1="40" x2="175" y2="160"/>' + '<path class="zb" d="M140 192 A25 25 0 0 1 190 192"/>' + tekst(80, 60, 'nat rietje: bel blijft heel'))
       },
       alt: { voor: 'Een halve zeepbel op een bord met een rietje erbij.', na: 'Een nat rietje steekt door de zeepbel; de bel is heel en er zit een kleinere bel in.' }
@@ -1454,11 +1454,73 @@
         voor: S(tafel + glas(120, 40, 80, 172) + '<rect x="123" y="182" width="74" height="27" style="fill:#f59e0b"/>' + tekst(250, 200, 'honing') + '<rect x="215" y="40" width="30" height="40" rx="4" style="fill:#ef6b6b;stroke:#16233b;stroke-width:2"/>' + pijl(215, 70, 180, 150) + tekst(250, 30, 'giet langzaam')),
         na: S(tafel + '<rect x="123" y="182" width="74" height="27" style="fill:#f59e0b"/><rect x="123" y="155" width="74" height="27" style="fill:#ef6b6b"/><rect x="123" y="128" width="74" height="27" style="fill:#6ee7a0"/><rect x="123" y="101" width="74" height="27" style="fill:#93c5fd"/><rect x="123" y="74" width="74" height="27" style="fill:#fde047"/><rect x="123" y="50" width="74" height="24" style="fill:#c4b5fd"/>' + glas(120, 40, 80, 172) +
           '<circle cx="140" cy="44" r="6" style="fill:#c99a66;stroke:#16233b;stroke-width:1.5"/><circle cx="160" cy="95" r="6" style="fill:#f472b6;stroke:#16233b;stroke-width:1.5"/><circle cx="178" cy="149" r="6" style="fill:#7c3aed;stroke:#16233b;stroke-width:1.5"/><circle cx="150" cy="202" r="6" style="fill:#64748b;stroke:#16233b;stroke-width:1.5"/>' +
-          tekst(235, 58, 'spiritus', 'start') + tekst(235, 92, 'olie', 'start') + tekst(235, 119, 'water', 'start') + tekst(235, 146, 'afwasmiddel', 'start') + tekst(235, 173, 'siroop', 'start') + tekst(235, 200, 'honing', 'start'))
+          tekst(235, 58, 'spiritus', 'start') + tekst(235, 92, 'olie', 'start') + tekst(235, 119, 'water', 'start') + tekst(222, 146, 'afwasmiddel', 'start') + tekst(235, 173, 'siroop', 'start') + tekst(235, 200, 'honing', 'start'))
       },
       alt: { voor: 'Een glas met onderin een laagje honing. Er wordt langzaam rode siroop bij gegoten.', na: 'Een glas met zes gekleurde laagjes. Het kurkje drijft bovenop, het kraaltje ligt op het water, de druif op de siroop en de moer op de bodem.' }
     }
   ];
+
+  // Precisiebeelden: inhoudelijke geometrie en ontleding waar een rasterbeeld niet voldoende is.
+  const verfijnde = (id,inhoud) => schema(id,`<defs>
+      <linearGradient id="${id}-glas"><stop stop-color="#a9ccd9" stop-opacity=".7"/><stop offset=".14" stop-color="#fff" stop-opacity=".8"/><stop offset=".37" stop-color="#edf7fa" stop-opacity=".3"/><stop offset=".85" stop-color="#a8d1df" stop-opacity=".5"/><stop offset="1" stop-color="#749eae" stop-opacity=".55"/></linearGradient>
+      <linearGradient id="${id}-metaal"><stop stop-color="#637783"/><stop offset=".18" stop-color="#f2f7fa"/><stop offset=".48" stop-color="#a5b4bd"/><stop offset=".75" stop-color="#dce6ec"/><stop offset="1" stop-color="#536775"/></linearGradient>
+      <linearGradient id="${id}-koper"><stop stop-color="#92502f"/><stop offset=".23" stop-color="#e4a77d"/><stop offset=".55" stop-color="#b76b43"/><stop offset=".83" stop-color="#f0c39b"/><stop offset="1" stop-color="#8b5035"/></linearGradient>
+      <radialGradient id="${id}-bal" cx="33%" cy="28%" r="72%"><stop stop-color="#fff"/><stop offset=".7" stop-color="#fefefe"/><stop offset="1" stop-color="#9baab3"/></radialGradient>
+      <linearGradient id="${id}-papier" x2="0%" y2="100%"><stop stop-color="#fff9e2"/><stop offset="1" stop-color="#dbb775"/></linearGradient>
+      </defs>${inhoud}`);
+  function kaartGlas(na){
+    const id=na?'kaartglas-na':'kaartglas-voor',top=na?52:39,bot=na?175:169,l=na?111:100,r=na?209:220,lb=na?100:111,rb=na?220:209;
+    const contour=`M${l} ${top}L${lb} ${bot}Q160 ${bot+8} ${rb} ${bot}L${r} ${top}`;
+    return verfijnde(id,`<ellipse cx="160" cy="${bot+27}" rx="70" ry="8" fill="#b2c3cc" opacity=".4"/>
+      <path d="${contour}Z" fill="url(#${id}-glas)" stroke="#486776" stroke-width="2"/>
+      <path d="M${l+4} ${top+3}L${lb+4} ${bot-4}Q160 ${bot+3} ${rb-4} ${bot-4}L${r-4} ${top+3}Z" fill="url(#${id}-water)" opacity=".84"/>
+      <ellipse cx="160" cy="${top}" rx="${(r-l)/2}" ry="8" fill="#e6f5fb" stroke="#6e95a5" stroke-width="1.5"/>
+      ${labLijn(`M${l+8} ${top+12}L${lb+8} ${bot-14}`,'#fff',3)}
+      <rect x="91" y="${na?bot:top-4}" width="138" height="6" rx="2" fill="url(#${id}-papier)" stroke="#89754f" stroke-width="1.5"/>
+      ${na?kop(id,'M126 220V190')+kop(id,'M160 220V190')+kop(id,'M194 220V190')+labTekst(160,236,'Luchtdruk omhoog',{n:11}):labTekst(160,213,'Vol glas met kaartje',{n:11})}`);
+  }
+  function olieSchema(na){
+    const id='olie-schema-na';return verfijnde(id,`<rect x="25" y="32" width="124" height="162" rx="13" fill="#fff" stroke="#cedde4"/><rect x="171" y="32" width="124" height="162" rx="13" fill="#fff" stroke="#cedde4"/>
+    ${doorsnedeGlas(id,87,68,88,176,112)}${doorsnedeGlas(id,233,68,88,176,null)}
+    <path d="M193 112H273L271 167Q270 173 263 173H203Q196 173 195 167Z" fill="#eac66a" opacity=".65"/><path d="M193 112H273" stroke="#b19743" stroke-width="1.4"/>
+    <path d="M70 53L106 163" stroke="#6e8691" opacity=".6" stroke-width="7" stroke-linecap="round"/><path d="M70 53L106 163" stroke="#fff" opacity=".7" stroke-width="2"/>
+    <path d="M216 53L235 112" stroke="#7794a1" opacity=".6" stroke-width="7" stroke-linecap="round"/><path d="M216 53L235 112" stroke="#fff" stroke-width="2" opacity=".8"/><path d="M235 112L252 163" stroke="#cabb85" stroke-width="6" opacity=".16"/>
+    ${labTekst(87,208,'Water')}${labTekst(233,208,'Olie')}${labTekst(160,229,'Schematisch · brekingsindex',{n:10})}`);
+  }
+  function koperSchema(){
+    const id='koper-wervelstroom';return verfijnde(id,`<ellipse cx="111" cy="210" rx="38" ry="7" fill="#b9c9d0"/>
+    <rect x="76" y="37" width="70" height="156" fill="url(#${id}-koper)" stroke="#885734" stroke-width="1.5"/><ellipse cx="111" cy="37" rx="35" ry="9" fill="#b9744d" stroke="#825137"/><ellipse cx="111" cy="37" rx="27" ry="6" fill="#563a2d"/>
+    <path d="M95 47H126V190H95Z" fill="#f3f8fb" stroke="#885734" stroke-dasharray="3 2" opacity=".9"/><rect x="96" y="92" width="29" height="31" rx="3" fill="url(#${id}-metaal)" stroke="#475f6d"/>
+    <ellipse cx="111" cy="84" rx="43" ry="8" fill="none" stroke="#1d6389" stroke-width="2.4" stroke-dasharray="5 2"/><ellipse cx="111" cy="133" rx="43" ry="8" fill="none" stroke="#a94d2b" stroke-width="2.4" stroke-dasharray="5 2"/>
+    ${kop(id,'M38 81V148')}${labTekst(38,164,'val',{n:10})}${labLijn('M150 103H192')}${labTekst(197,100,'Magneet',{anker:'start'})}${labLijn('M151 133L191 157')}${labTekst(197,158,'Wervelstromen',{anker:'start',n:10})}${labTekst(160,228,'Doorsnede · remt de vallende magneet',{n:11})}`);
+  }
+  function citroenSchema(){
+    const id='citroen-serie';const helften=[79,241].map(x=>`<path d="M${x-54} 188Q${x-47} 133 ${x} 135Q${x+47} 133 ${x+54} 188Q${x} 207 ${x-54} 188Z" fill="#e9b71f" stroke="#b58b18" stroke-width="1.5"/><ellipse cx="${x}" cy="185" rx="53" ry="12" fill="#ffe89a" stroke="#c9a13a"/><ellipse cx="${x}" cy="185" rx="43" ry="9" fill="#fbd85b"/><rect x="${x-29}" y="122" width="12" height="58" rx="1" fill="url(#${id}-koper)" stroke="#805139"/><rect x="${x+18}" y="122" width="12" height="58" rx="1" fill="url(#${id}-metaal)" stroke="#6b7b83"/>${labTekst(x-23,172,'Cu',{n:9})}${labTekst(x+24,172,'Zn',{n:9})}`).join('');
+    return verfijnde(id,`${helften}<rect x="104" y="26" width="112" height="52" rx="7" fill="#425764" stroke="#263b45" stroke-width="1.5"/><rect x="115" y="34" width="90" height="30" rx="3" fill="#c3d6b8"/>${labTekst(160,55,'12:00',{n:18,kleur:'#374c37'})}${labTekst(118,69,'+',{n:10,kleur:'#fff'})}${labTekst(202,69,'−',{n:10,kleur:'#fff'})}
+    ${labLijn('M56 123C51 77 70 73 118 73','#a94d2b',3)}${labLijn('M103 123Q160 90 218 123','#536775',3)}${labLijn('M265 123C273 79 249 74 202 73','#253b50',3)}
+    ${labTekst(160,101,'in serie',{n:10})}${labTekst(160,230,'Koper (+) · zink (−)',{n:11})}`);
+  }
+  function druppelSchema(){
+    const id='druppel-projectie';return verfijnde(id,`<rect x="23" y="25" width="274" height="175" rx="9" fill="#263745"/><rect x="224" y="40" width="64" height="141" rx="2" fill="#f9f8ef"/>
+    <rect x="25" y="95" width="50" height="16" rx="5" fill="url(#${id}-metaal)"/><rect x="75" y="98" width="8" height="10" rx="3" fill="#c5d2d8"/>
+    <rect x="117" y="40" width="24" height="37" rx="4" fill="url(#${id}-glas)" stroke="#b9dbe3"/><rect x="123" y="77" width="12" height="12" rx="3" fill="#dae7ec"/><path d="M129 88q-21 23 0 29q21-6 0-29Z" fill="#a5d6e8" stroke="#d5f8ff"/>
+    <path d="M83 103H129L224 54V152L129 103Z" fill="#f07575" opacity=".28"/><path d="M83 103H129" stroke="#f05d5d" stroke-width="2.2"/>
+    <ellipse cx="255" cy="103" rx="29" ry="49" fill="#ffe3c9" stroke="#ce9b8c"/><g fill="#a97767" opacity=".8"><path d="M241 80q14-13 22 3q5 10-7 12q-19-4-15-15z"/><ellipse cx="255" cy="120" rx="10" ry="5" transform="rotate(-34 255 120)"/><path d="M241 138q6-17 13 0q1 7-5 8z"/><ellipse cx="267" cy="98" rx="3" ry="7"/></g>
+    ${labTekst(65,218,'Laser',{n:10})}${labTekst(129,218,'Druppel',{n:10})}${labTekst(255,218,'Projectie',{n:10})}${labTekst(255,230,'Schematisch',{n:9})}`);
+  }
+  function balFlesSchema(){
+    const id='bal-fles-na';return verfijnde(id,`${doorsnedeGlas(id,160,146,116,209,153)}<path d="M104 27V92Q104 118 144 135V179H176V135Q216 118 216 92V27" fill="url(#${id}-glas)"/><path d="M104 27V92Q104 118 144 135V179M176 179V135Q216 118 216 92V27" fill="none" stroke="#547788" stroke-width="2"/>
+    <path d="M108 67V90Q108 115 148 132V176H172V132Q212 115 212 90V67Z" fill="url(#${id}-water)" opacity=".9"/><path d="M108 67H212" stroke="#5798bc" stroke-width="1.5"/><circle cx="160" cy="62" r="15" fill="url(#${id}-bal)" stroke="#83939c" stroke-width="1.2"/>
+    ${kop(id,'M160 130V83')}${labLijn('M216 66H246')}${labTekst(248,64,'Bal drijft',{anker:'start',n:10})}${labLijn('M218 152H247')}${labTekst(248,151,'Water',{anker:'start',n:10})}${labTekst(160,230,'Water bereikt de flessenhals',{n:11})}`);
+  }
+  // Bewaar de vier eerdere zorgvuldig afgestemde schema’s voor hevel, breking, paperclip en slinger exact.
+  const pbeeld=id=>window.PROEFJES.find(p=>p.id===id);
+  pbeeld('glas-water-ondersteboven').tek={voor:kaartGlas(false),na:kaartGlas(true)};
+  pbeeld('onzichtbaar-glas').tek.na=olieSchema(true);
+  pbeeld('magneet-koperbuis').tek.na=koperSchema();
+  pbeeld('citroenbatterij').tek.na=citroenSchema();
+  pbeeld('druppelmicroscoop').tek.na=druppelSchema();
+  pbeeld('pingpongbal-zinkt').tek.na=balFlesSchema();
 
   window.PROEF_LABELS = {
     thuis: { naam: 'Thuis', uitleg: 'Veilig met spullen uit huis.' },

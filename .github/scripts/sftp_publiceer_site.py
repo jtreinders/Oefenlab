@@ -216,26 +216,104 @@ def vergelijk_grondig(sftp, dest, lokaal, bestaande_mappen, hulpclients=(), onli
     return uitkomst
 
 
-def vergelijk_snel(sftp, dest, lokaal, online):
-    """Alleen bestanden waarvan de online vingerafdruk afwijkt, worden bekeken."""
-    uitkomst = {}
-    for rel, info in lokaal.items():
-        if online.get(rel) == info['sha256']:
-            uitkomst[rel] = ('gelijk', None)  # Mode onbekend: niet aanraken.
-            continue
+class HervatBudgetVerstreken(TimeoutError):
+    """Stop veilig vóór de jobtimeout; de volgende run controleert reeds ontvangen bytes."""
+
+
+def tijdcontrole(deadline):
+    if deadline is not None and time.monotonic() >= deadline:
+        raise HervatBudgetVerstreken('SFTP-tijdbudget verstreken')
+
+
+def parallel_per_client(clients, items, functie, *, label=None, deadline=None):
+    """Exclusief één SFTP-client per worker; stop nieuwe taken bij een fout."""
+    rij = iter(items)
+    slot = threading.Lock()
+    stop = threading.Event()
+    verwerkt = 0
+
+    def werk(client):
+        nonlocal verwerkt
         try:
-            attrs = sftp.lstat(posixpath.join(dest, rel))
-        except FileNotFoundError:
+            while not stop.is_set():
+                with slot:
+                    if stop.is_set():
+                        return
+                    item = next(rij, None)
+                if item is None:
+                    return
+                tijdcontrole(deadline)
+                functie(client, item)
+                with slot:
+                    verwerkt += 1
+                    if label and verwerkt % 250 == 0:
+                        print(f"{label}: {verwerkt}/{len(items)}.")
+        except BaseException:
+            stop.set()
+            raise
+
+    with ThreadPoolExecutor(max_workers=len(clients)) as pool:
+        futures = [pool.submit(werk, client) for client in clients]
+        # Contextmanager wacht ook bij een fout op reeds actieve taken vóór
+        # de kanalen gesloten worden. Nooit het manifest schrijven bij een fout.
+        fouten = []
+        for future in futures:
+            try:
+                future.result()
+            except BaseException as fout:
+                fouten.append(fout)
+        if fouten:
+            # Valideerfouten mogen niet verstopt raken achter een tijdelijke netwerkfout.
+            raise next((f for f in fouten if isinstance(f, (ValueError, PermissionError, SystemExit))), fouten[0])
+
+
+def vergelijk_snel(sftp, dest, lokaal, online, bestaande_mappen, hulpclients=(), deadline=None):
+    """Lees per geraakte map, hervat alleen na bewezen exacte doelbytes."""
+    uitkomst = {}
+    afwijkend = [rel for rel, info in lokaal.items() if online.get(rel) != info['sha256']]
+    for rel in lokaal:
+        if online.get(rel) == lokaal[rel]['sha256']:
+            uitkomst[rel] = ('gelijk', None)  # Snel: niet aan ongewijzigde paden komen.
+    mappen = sorted({posixpath.dirname(rel) for rel in afwijkend} & bestaande_mappen)
+    server = lees_mappen(sftp, dest, mappen, hulpclients)
+    te_verifieren = []
+    for rel in afwijkend:
+        attrs = server.get(rel)
+        if attrs is None:
             uitkomst[rel] = ('nieuw', None)
-            continue
-        if not stat.S_ISREG(attrs.st_mode):
+        elif not stat.S_ISREG(attrs.st_mode):
             raise ValueError("Doelbestand is geen gewoon bestand")
-        uitkomst[rel] = ('gewijzigd', attrs.st_mode)
+        elif attrs.st_size == lokaal[rel]['grootte']:
+            te_verifieren.append(rel)
+            uitkomst[rel] = ('gewijzigd', attrs.st_mode)
+        else:
+            uitkomst[rel] = ('gewijzigd', attrs.st_mode)
+
+    def controleer(client, rel):
+        info = lokaal[rel]
+        if remote_hash(client, posixpath.join(dest, rel), info['grootte']) == info['sha256']:
+            uitkomst[rel] = ('hervat', uitkomst[rel][1])
+
+    print(f"Afwijkend volgens manifest: {len(afwijkend)} bestanden in {len(mappen)} bestaande doelmappen; "
+          f"{len(te_verifieren)} mogelijke hervatbestanden met gelijke grootte.")
+    parallel_per_client([sftp, *hulpclients], te_verifieren, controleer, label='Hervatcontrole', deadline=deadline)
+    print(f"Al exact op server: {sum(st == 'hervat' for st, _ in uitkomst.values())} bestanden.")
     return uitkomst
 
 
+def uploadfase(rel):
+    """Afhankelijkheden vóór ingangen; manifest wordt apart als laatste geschreven."""
+    if rel in ('onderdelen.js', 'index.html', 'sitemap.xml'):
+        return 3
+    if rel.endswith('.html'):
+        return 2
+    if rel.endswith(('.js', '.mjs', '.css')):
+        return 1
+    return 0
+
+
 def publiceer(sftp, dest, modus, commit="onbekend", verzamel=None, vergelijking="grondig", hulpclients=(),
-               bytebudget=None):
+               bytebudget=None, deadline=None):
     if modus not in ('proefrun', 'publiceren'):
         raise SystemExit("Onbekende publicatiemodus.")
     if vergelijking not in VERGELIJKINGEN:
@@ -255,31 +333,53 @@ def publiceer(sftp, dest, modus, commit="onbekend", verzamel=None, vergelijking=
     print(f"Vergelijking: {vergelijking}.")
 
     if vergelijking == 'snel':
-        controleer_map(sftp, dest, schrijven)
-        uitkomst = vergelijk_snel(sftp, dest, lokaal, online)
-        te_doen = [rel for rel, (st, _) in uitkomst.items() if st != 'gelijk']
-        bestaande_mappen = controleer_mappen(sftp, dest, bovenliggende_mappen(te_doen), schrijven)
+        afwijkend = [rel for rel, info in lokaal.items() if online.get(rel) != info['sha256']]
+        bestaande_mappen = controleer_mappen(sftp, dest, bovenliggende_mappen(afwijkend), schrijven)
+        uitkomst = vergelijk_snel(sftp, dest, lokaal, online, bestaande_mappen, hulpclients, deadline)
     else:
         bestaande_mappen = controleer_mappen(sftp, dest, bovenliggende_mappen(lokaal), schrijven)
         uitkomst = vergelijk_grondig(sftp, dest, lokaal, bestaande_mappen, hulpclients, online, bytebudget)
 
     nieuw, gewijzigd, gelijk = [], [], 0
+    taken = []
     for rel, info in lokaal.items():
         status, mode = uitkomst[rel]
-        pad = posixpath.join(dest, rel)
-        if status == 'gelijk':
+        if status in ('gelijk', 'hervat'):
             gelijk += 1
             if schrijven and mode is not None and stat.S_IMODE(mode) != 0o644:
-                sftp.chmod(pad, 0o644)  # Herstel afwijkende rechten van ongewijzigde inhoud.
+                taken.append((rel, 'mode'))  # Alleen rechten herstellen.
             continue
         (nieuw if status == 'nieuw' else gewijzigd).append(rel)
         if schrijven:
-            if verzamel is not None:
-                # Vóór het schrijven: na een verloren renameantwoord ziet een
-                # volgende poging het bestand als gelijk, maar het is wél vervangen.
-                verzamel.add(rel)
-            schrijf_veilig(sftp, pad, info['pad'].read_bytes())
+            taken.append((rel, 'inhoud'))
     if schrijven:
+        verzamel_slot = threading.Lock()
+
+        def schrijf(client, taak):
+            rel, soort = taak
+            pad = posixpath.join(dest, rel)
+            if soort == 'mode':
+                client.chmod(pad, 0o644)
+                return
+            if verzamel is not None:
+                # Ook als het rename-antwoord verloren gaat, niet vergeten.
+                with verzamel_slot:
+                    verzamel.add(rel)
+            schrijf_veilig(client, pad, lokaal[rel]['pad'].read_bytes())
+
+        # De bestaande grondige nachtcontrole blijft ongewijzigd (serieel schrijven).
+        if vergelijking == 'grondig':
+            for taak in taken:
+                schrijf(sftp, taak)
+        else:
+            clients = [sftp, *hulpclients]
+            print(f"Overdracht: {len(nieuw)} nieuw, {len(gewijzigd)} gewijzigd, {len(clients)} SFTP-kanaal/-kanalen.")
+            for fase in range(4):
+                groep = [taak for taak in taken if uploadfase(taak[0]) == fase]
+                parallel_per_client(clients, groep, schrijf, label=f'Upload fase {fase + 1}', deadline=deadline)
+    if schrijven:
+        if vergelijking == 'snel':
+            tijdcontrole(deadline)
         manifest = posixpath.join(dest, MANIFEST)
         try:
             attrs = sftp.lstat(manifest)
@@ -339,11 +439,17 @@ def main():
         verstreken = time.monotonic() - begin
         budget = max(60, min(BYTEBUDGET, MAX_DUUR - verstreken - 5 * 60))
         try:
-            verbind_en_publiceer(paramiko, dest, modus, commit, geschreven, vergelijking, budget)
+            verbind_en_publiceer(paramiko, dest, modus, commit, geschreven, vergelijking, budget, begin + MAX_DUUR)
             if uitvoer:
                 # Voor IndexNow: alleen bestanden die deze run echt heeft vervangen.
                 Path(uitvoer).write_text(''.join(rel + '\n' for rel in sorted(geschreven)))
             return
+        except HervatBudgetVerstreken:
+            # Het bestaande workflow-signaal vraagt één nieuwe runner. Het manifest
+            # blijft oud, dus een vervolg verifieert de ontvangen doelbytes opnieuw.
+            print("SFTP-tijdbudget bereikt; een nieuwe runner kan veilig hervatten.")
+            meld_onbereikbaar()
+            raise SystemExit("Upload nog niet volledig; gecontroleerd hervatten nodig.") from None
         except (paramiko.SSHException, OSError, EOFError) as fout:
             laatste = poging == pogingen - 1
             te_laat = time.monotonic() - begin + PAUZES[min(poging, len(PAUZES) - 1)] > MAX_DUUR
@@ -373,14 +479,14 @@ def meld_onbereikbaar():
 MAX_DUUR = 25 * 60
 
 
-HULPKANALEN = 5  # Extra SFTP-kanalen voor de grondige vergelijking (alleen lezen).
+HULPKANALEN = 5  # Begrensde extra kanalen, elk exclusief door één worker gebruikt.
 
 
 # Grondig: maximaal zoveel seconden echte bytes teruglezen (de job mag 30 minuten duren).
 BYTEBUDGET = 15 * 60
 
 
-def verbind_en_publiceer(paramiko, dest, modus, commit, verzamel=None, vergelijking="grondig", bytebudget=None):
+def verbind_en_publiceer(paramiko, dest, modus, commit, verzamel=None, vergelijking="grondig", bytebudget=None, deadline=None):
     client = paramiko.SSHClient()
     client.load_host_keys(str(Path.home() / ".ssh" / "known_hosts"))
     client.set_missing_host_key_policy(paramiko.RejectPolicy())
@@ -395,16 +501,15 @@ def verbind_en_publiceer(paramiko, dest, modus, commit, verzamel=None, vergelijk
         sftp.get_channel().settimeout(30)
         hulp = []
         try:
-            if vergelijking == "grondig":
-                for _ in range(HULPKANALEN):
-                    try:
-                        kanaal = client.open_sftp()
-                    except paramiko.SSHException:
-                        break  # Server staat minder kanalen toe: verder met wat er is.
-                    kanaal.get_channel().settimeout(30)
-                    hulp.append(kanaal)
-                print(f"SFTP-kanalen voor vergelijken: {1 + len(hulp)}")
-            publiceer(sftp, dest, modus, commit, verzamel, vergelijking, hulp, bytebudget)
+            for _ in range(HULPKANALEN):
+                try:
+                    kanaal = client.open_sftp()
+                except paramiko.SSHException:
+                    break  # Server staat minder kanalen toe: verder met wat er is.
+                kanaal.get_channel().settimeout(30)
+                hulp.append(kanaal)
+            print(f"SFTP-kanalen beschikbaar: {1 + len(hulp)}")
+            publiceer(sftp, dest, modus, commit, verzamel, vergelijking, hulp, bytebudget, deadline)
         finally:
             for kanaal in hulp:
                 kanaal.close()

@@ -1,0 +1,15 @@
+# Laagjestoren: onderbouwing van de voorbeeldwaarden
+
+De extra stoffen en voorwerpen zijn alleen toegevoegd aan de vrije laagjestoren. De getallen zijn voorbeeldwaarden in g/cm³, geen productspecificaties. Het model ordent op dichtheid en tekent één momentopname. Ook waterhoudende vloeistoffen die hier in laagjes staan, kunnen in werkelijkheid mengen. Alleen de bestaande naburige combinatie water/spiritus heeft een expliciete mengregel. Bij opnieuw berekenen kunnen modelgrenzen verschuiven; een echte gemengde oplossing scheidt niet vanzelf door olie toe te voegen. Geen proefrecept met brandbare vloeistoffen; lampolie is niet toegevoegd.
+
+| Item | Modelwaarde | Onderbouwing |
+|---|---:|---|
+| Melk | 1,03 | [FAO, eigenschappen van melk](https://www.fao.org/4/t1265e/t1265e01.htm): typische waarden rond 1,03 bij 15–20 °C. |
+| Ahornsiroop | 1,33 | [Food Standards Australia New Zealand, Specific gravities](https://www.foodstandards.gov.au/business/labelling/nutrition-panel-calculator/specific-gravities): zuivere ahornsiroop, afgeronde equivalentwaarde dicht bij kamertemperatuur. |
+| Glucosestroop (maïsstroop) | 1,39 | [Food Standards Australia New Zealand, Specific gravities](https://www.foodstandards.gov.au/business/labelling/nutrition-panel-calculator/specific-gravities): lichte/donkere maïsstroop. [Ingredion, VERSASWEET](https://www.ingredion.com/content/dam/ingredion/sds-documents/USAUS/VERSASWEET%202324%20-%20RD%201009%20%28BULK%29_MSDS_EN.pdf): ander product rond 1,4. |
+| Pingpongbal | 0,08 | [ITTF §2.3.1–2.3.2](https://documents.ittf.sport/sites/default/files/public/2026-02/2026_Statutes_v1_consolidated_clean.pdf#page=39): 2,7 g bij buitendiameter 4 cm ⇒ 2,7 / (4π·2³/3) ≈ 0,081 g/cm³; de holle bal als geheel. |
+| Plastic flessendop | 0,91 | Gemodelleerd als polypropyleen zonder ingesloten lucht. [Borealis PP RJ766MO, ISO 1183-1](https://www.borealisgroup.com/storage/Datasheets/RJ766MO-PDS-REG_WORLD-EN-V1-PDS-WORLD-46179-PDS_BOREALIS-BORPURE-RJ766MO_1_02092024.pdf): 905 kg/m³ als specifiek kunststofvoorbeeld. Een andere dop kan ander plastic hebben. |
+| Cherrytomaat | 1,02 | [Gomes e.a., 2005, *Scientia Agricola*, tabel 1](https://doi.org/10.1590/S0103-90162005000300015): gemeten dichtheid per intacte vrucht, gemiddelden 0,96, 1,02 en 1,01 bij drie teeltsystemen (geen bulkdichtheid). Een individueel vruchtje kan ook lichter zijn dan water. |
+| Acryl dobbelsteen | 1,19 | [PLEXIGLAS GS/XT, technisch informatieblad](https://www.plexiglas.de/files/plexiglas-content/pdf/technische-informationen/211-1-PLEXIGLAS-GS-XT-EN.pdf#page=4): vaste PMMA (acryl), niet alle dobbelstenen. |
+| Popcornkorrel | 1,26 | [Karababa, *Physical properties of popcorn kernels*](https://www.sciencedirect.com/science/article/pii/S0260877404006016): echte korreldichtheid 1,224–1,304 afhankelijk van vochtgehalte. Geen bulkdichtheid en geen gepofte popcorn. |
+| Stalen bout | 7,85 | Gebruikelijke modelwaarde voor koolstofstaal; [Steel Construction Institute, Handbook of Structural Steelwork](https://www.uceb.eu/DATA/CivBook/50.%20HandBook%20of%20Structural%20Steel%20Work.pdf#page=115) gebruikt 7.850 kg/m³. |
