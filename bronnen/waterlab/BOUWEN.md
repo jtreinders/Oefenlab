@@ -10,7 +10,6 @@ Er is **geen bouwstap**: de bestanden in `site/natuurkunde/waterlab/` zijn de br
 | `index.html` | De pagina: kop, tabs, beeldkaart, *Voor de docent*. Laadt `oefenlab.css` en `lab.css`. |
 | `warmte.js` | Het warmtemodel: ijs, water en damp, brander, warmteverlies, zout (smeltpunt −10 °C), ijken. Geen DOM. |
 | `waterlab.js` | Alles op het scherm: vijf beelden (bekerglas op de brander, thermometer, faseovergangen, neerslag, fasebalk), het diagram, het vergrootglas, en Oefenen, Vrij proberen en Uitleg. |
-
 | `beeldstijl.js` | Visuele lagen van glaswerk, gaas/driepoot, ijs, belletjes, condensnevel en thermometer; geen warmtemodel of meetwaarden. |
 
 ## Waar je wat aanpast

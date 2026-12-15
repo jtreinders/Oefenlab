@@ -63,3 +63,20 @@ Bij zo'n zin ziet de leerling de Nederlandse vertaling als hulp en, na het antwo
 - **Lees elke gekozen zin na.** Wat niet geschikt is, zet je met het nummer en de reden in `tatoeba/afgekeurd.txt`. Draai het script daarna opnieuw.
 - Bouw daarna opnieuw (`bouw.py` zet `data-extra="tatoeba"` op de pagina) en draai `controleer-zinnen.mjs`: dat controleert ook deze zinnen.
 - Een nieuw lab aansluiten: voeg het toe aan `LABS` in `kies.py` (onderwerpen, vorm, regel en een eis aan de rest van de zin).
+
+## Voorlezen
+
+Na het antwoord kan de leerling de goede zin beluisteren (knop **Luister naar de zin**). Ook de voorbeelden in Uitleg hebben zo'n knop.
+
+- De audio staat per lab in `site/<vak>/<map>/audio/<lab>/<sleutel>.mp3`. In `audio/<lab>.js` staat de lijst met sleutels.
+  De sleutel is een hash van de volledige zin (`zinSleutel` in `site/gedeeld/taallab-zin.js`). De motor rekent dezelfde sleutel uit, dus een veranderde zin krijgt vanzelf een nieuw bestand.
+- Zonder bestand voor een zin is er geen knop. Een nieuw of gewijzigd lab heeft dus pas een luisterknop na het maken van de audio.
+- Eén Piper-stem per taal: Pim (nl), Cori (en), Siwis (fr), Thorsten (de). Zinnen met `→` (begrip → betekenis) worden niet voorgelezen.
+
+```sh
+OEFENLAB_PIPER_STEMMEN=<map met stemmodellen> node bronnen/taallab/bouw-audio.mjs   # ontbrekende zinnen maken, oude opruimen
+node bronnen/taallab/bouw-audio.mjs --check                                          # controleren
+```
+
+Ongeveer 6.200 zinnen kosten met twee processen naast elkaar (`--taal=nl,en` en `--taal=fr,de`) zo'n 35 minuten.
+Waar de stemmodellen vandaan komen, staat in `bronnen/taallabs/piper-stemmen.py`.

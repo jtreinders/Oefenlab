@@ -4,6 +4,7 @@
 // dezelfde motor, met alle onderdelen van de taal. De voortgang per onderdeel is dezelfde als in het kleine lab.
 // Oefenvormen: klik (woorden aanklikken), kies (knoppen) en vul (typen). Niets wordt verstuurd; voortgang alleen in localStorage.
 import { meng, registreer } from '../nederlands/taallabs/grammatica/mengen.js';
+import { maakItem, zinTekst, hoofd, zinSleutel } from './taallab-zin.js';
 const MIX = 'alles-door-elkaar';
 
 const $ = s => document.querySelector(s);
@@ -27,6 +28,30 @@ function laadBron(id, extra) {
   return bronLaadt.get(id);
 }
 let bronnen = [];
+// ---------- voorlezen ----------
+// Per lab staat in audio/<lab>.js welke volledige zinnen een voorleesbestand hebben (bronnen/taallab/bouw-audio.mjs).
+// Zonder die lijst (bijvoorbeeld een nieuw lab) is er geen luisterknop. Er wordt niets verstuurd: het zijn vaste mp3-bestanden.
+const audioLijst = new Map();
+function laadAudio(id) {
+  if (!audioLijst.has(id)) audioLijst.set(id, import(new URL(`audio/${id}.js`, location.href).href).then(m => new Set(m.default)).catch(() => new Set()));
+  return audioLijst.get(id);
+}
+const geladenAudio = new Map();
+async function bereidAudio(ids) { for (const id of ids) if (id !== 'context' && id !== MIX) geladenAudio.set(id, await laadAudio(id)); }
+function audioVoor(id, tekst) {
+  const sleutel = zinSleutel(tekst);
+  return geladenAudio.get(id)?.has(sleutel) ? new URL(`audio/${id}/${sleutel}.mp3`, location.href).href : null;
+}
+const speler = typeof Audio === 'function' ? new Audio() : null;
+function speelZin(url, knop) {
+  if (!speler || !url) return;
+  speler.pause(); speler.src = url; speler.currentTime = 0;
+  speler.play().catch(() => meld('Het geluid kon niet starten.'));
+  knop?.setAttribute('aria-pressed', 'true');
+  speler.onended = speler.onpause = () => knop?.setAttribute('aria-pressed', 'false');
+}
+const stopZin = () => { if (speler && !speler.paused) speler.pause(); };
+const luisterKnop = (url, id = 'q-luister') => url ? `<button type="button" class="btn sec" id="${id}" aria-pressed="false" data-url="${esc(url)}">Luister naar de zin</button>` : '';
 const mixStappen = [
   { id: 'herkennen', nr: 1, naam: 'Herkennen', kort: 'Klik aan of kies een vorm.', vormen: ['klik','kies'] },
   { id: 'toepassen', nr: 2, naam: 'Toepassen', kort: 'Vul in of zet in de goede volgorde.', vormen: ['vul','orden'] },
@@ -40,6 +65,7 @@ async function laadLab(id, extra) {
     const b = await laadBron(o.id,o.extra);
     return { id: o.id, titel: b.data.titel, stappen: maakStappen(b.data,b.extra,o.id) };
   })) : [];
+  await bereidAudio(gemengd ? groep.map(g => g.id) : [id]);
   if (nr !== laadNr) return false;
   labId = id; LAB = bron.data; EXTRA = bron.extra; SLEUTEL = `taallab_${vak}_${id}`;
   bronnen = groep;
@@ -51,27 +77,6 @@ const RONDE = 10, GEHAALD = 8;
 const VORMNAAM = { klik: 'aanklikken', kies: 'kiezen', vul: 'invullen', orden: 'volgorde' };
 
 // ---------- zinnen ontleden ----------
-// klik: "She [is] my sister."   kies en vul: "I ___ from Spain.|am|regel|optie1,optie2"
-// Een gat mag aan een woord vastzitten ("J'___ un chien.") en er mogen twee gaten zijn ("Ich ___ früh ___.|stehe+auf").
-// Meer goede antwoorden: "a/b".
-// orden (zet in volgorde): "She often plays tennis.||regel". Elk woord is een blokje; "in~the~park" blijft één blokje.
-// Een tweede goede volgorde staat in het tweede veld: "Zin één.|Zin twee.|regel".
-function maakItem(stap, ruw, nr) {
-  const [zin, antwoord, regel, opties, vraag] = ruw.split('|');
-  if (stap.vorm === 'orden') {
-    // Het leesteken aan het einde hoort niet bij een blokje: anders verraadt het welk blokje achteraan moet.
-    const eind = (zin.match(/[.?!]$/) || [''])[0], kaal = t => t.trim().replace(/[.?!]$/, ''), los = t => kaal(t).split(' ').map(c => c.replace(/~/g, ' '));
-    return { id: `${stap.id}:${nr}`, woorden: [], doel: [], gaten: 0, eind, stukken: los(zin), antwoord: [zin, ...(antwoord ? antwoord.split('/') : [])].map(a => [los(a).join(' ')]), regel, vraag };
-  }
-  const woorden = [], doel = []; let gaten = 0;
-  for (const deel of zin.split(' ')) {
-    const m = deel.match(/^\[(.+?)\]([.,!?]*)$/);
-    if (m) { doel.push(woorden.length); woorden.push({ w: m[1], na: m[2] }); }
-    else if (deel.includes('___')) { const g = deel.match(/^(.*?)___(.*?)([.,!?]*)$/); woorden.push({ w: '___', voor: g[1], achter: g[2], na: g[3], gat: true, gi: gaten++ }); }
-    else { const n = deel.match(/^(.*?)([.,!?]*)$/); woorden.push({ w: n[1], na: n[2] }); }
-  }
-  return { id: `${stap.id}:${nr}`, woorden, doel, gaten, antwoord: antwoord ? antwoord.split('/').map(a => a.split('+')) : [], regel, vraag, opties: opties ? opties.split(',') : stap.opties, eigenOpties: !!opties };
-}
 const maakStappen = (lab, extra, id) => lab.stappen.map((s, i) => {
   const st = { ...s, nr: i + 1, labId: id, titel: lab.titel, regels: lab.regels };
   st.items = s.zinnen.map((z, k) => maakItem(s, z, k));
@@ -169,7 +174,6 @@ function tekenZin(item, stap, q) {
   $('#stage').innerHTML = `<div class="zin" lang="${taal}" role="group" aria-label="De zin">${html}</div>`;
   $('#caption').innerHTML = klaar && stap.regels?.[item.regel] ? `<div class="f">Regel</div><div class="hand">${stap.regels?.[item.regel]}</div>` : '';
 }
-const hoofd = (t, i, x) => i === 0 && !x?.voor ? t[0].toUpperCase() + t.slice(1) : t;      // een antwoord vooraan in de zin krijgt een hoofdletter
 // Beslisboom in Uitleg (optioneel): LAB.uitleg.boom = { titel, start, knopen: { id: { vraag, uitleg?, opties: [[tekst, naar], …] } of { eind } } }.
 let boomPad = null;
 function renderBoom(b) {
@@ -188,7 +192,6 @@ function bindBoom(b) {
   $('#boom-terug') && ($('#boom-terug').onclick = () => { boomPad.pop(); delete boomPad[boomPad.length - 1].keuze; naar(); });
   $('#boom-opnieuw') && ($('#boom-opnieuw').onclick = () => { boomPad = null; naar(); });
 }
-const zinTekst = (item, metAntwoord) => item.stukken ? (metAntwoord ? item.antwoord[0][0] + item.eind : [...item.stukken].sort((a, b) => a.localeCompare(b)).join(' · ')) : item.woorden.map((x, i) => (x.gat ? (x.voor || '') + (metAntwoord ? hoofd(item.antwoord[0][x.gi], i, x) : '…') + (x.achter || '') : x.w) + x.na).join(' ');
 const toonAntwoord = a => a.join(' … ');
 function meld(t) { const m = $('#melding'); m.textContent = ''; setTimeout(() => { m.textContent = t.replace(/<[^>]+>/g, ''); }, 30); }
 
@@ -205,7 +208,8 @@ function renderVraag(r) {
   if (stap.vorm === 'vul') invoer = `<form id="q-form" class="inrow" autocomplete="off"><label class="sr-only" for="q-in">Jouw antwoord</label><input id="q-in" lang="${taal}" autocapitalize="off" autocorrect="off" spellcheck="false" value="${esc(q.tekst)}" ${klaar ? 'disabled' : ''}>${klaar ? '' : '<button class="btn" id="q-check">Controleer</button>'}</form>${item.gaten > 1 && !klaar ? '<p class="small">Typ de twee woorden achter elkaar, met een spatie ertussen.</p>' : ''}${TEKENS.length && !klaar ? `<div class="tekens" role="group" aria-label="Bijzondere tekens">${TEKENS.map(c => `<button type="button" class="teken" data-teken="${c}" lang="${taal}" aria-label="Teken ${c}">${c}</button>`).join('')}</div>` : ''}`;
   if (stap.vorm === 'orden') invoer = klaar ? '' : `<div class="opts blokjes" role="group" aria-label="Woorden om te plaatsen">${q.pool.filter(i => !q.volg.includes(i)).map(i => `<button type="button" class="opt" data-stuk="${i}" lang="${taal}">${esc(item.stukken[i])}</button>`).join('') || '<span class="small">Alle woorden staan in de zin. Klik in de zin op een woord om het terug te zetten.</span>'}</div>`;
   if (stap.vorm === 'klik') invoer = `<p class="keuzeregel">Jouw keuze: <b lang="${taal}">${esc(q.keuze.map(i => item.woorden[i].w).join(', ')) || '–'}</b></p>`;
-  const knoppen = klaar ? `<button type="button" class="btn" id="q-verder">${laatste ? 'Bekijk je resultaat' : 'Volgende zin →'}</button>`
+  // Na het antwoord: de goede zin beluisteren (als er een voorleesbestand is).
+  const knoppen = klaar ? `<button type="button" class="btn" id="q-verder">${laatste ? 'Bekijk je resultaat' : 'Volgende zin →'}</button>${luisterKnop(audioVoor(stap.labId || labId, zinTekst(item, true)))}`
     : `${stap.vorm === 'klik' || stap.vorm === 'orden' ? '<button type="button" class="btn" id="q-check">Controleer</button>' : ''}${stap.vorm === 'orden' && q.volg.length ? '<button type="button" class="btn sec" id="q-leeg">Opnieuw</button>' : ''}${q.hint < h.length ? `<button type="button" class="btn sec hintbtn" id="q-hint">${q.hint ? 'Meer hulp' : 'Hint'}</button>` : ''}`;
   $('#left').innerHTML = `<div class="qhead"><span>${oef ? `${r.stap.nr}. ${esc(r.stap.naam)} · zin ${r.i + 1} van ${r.items.length}` : `Vrij proberen · zin ${r.res.length + 1}`}</span><span class="tag">${VORMNAAM[stap.vorm]}</span>${r.lijst && oef ? `<span class="tag">${['Met hulp','Minder hulp','Zelfstandig'][r.hulp]}</span>` : ''}<span class="grow"></span>${oef ? '<button type="button" class="link" id="q-stop">Stoppen</button>' : ''}</div>
     <section class="card step"><div class="prompt" tabindex="-1"><div class="ask">${esc(stap.titel)}</div><div class="big vraagtekst">${item.vraag ? esc(item.vraag) : stap.vraag}</div></div>${item.nl ? (q.vert ? `<p class="vertaling" id="q-vertaling" tabindex="-1"><span class="vlabel">Nederlands:</span> ${esc(item.nl)}</p>` : '<p class="vertknop"><button type="button" class="btn sec" id="q-vert">Toon de vertaling</button></p>') : ''}
@@ -223,7 +227,8 @@ function renderVraag(r) {
   });
   $('#q-vert') && ($('#q-vert').onclick = () => { q.vert = true; render(); $('#q-vertaling')?.focus(); meld(`Nederlands: ${esc(item.nl)}`); });
   $('#q-hint') && ($('#q-hint').onclick = () => { q.hint++; r.hints++; render(); ($('#q-hint') || $('#q-in') || $('#q-check'))?.focus(); meld(h[q.hint - 1]); });
-  $('#q-verder') && ($('#q-verder').onclick = () => verder(r));
+  $('#q-verder') && ($('#q-verder').onclick = () => { stopZin(); verder(r); });
+  $('#q-luister') && ($('#q-luister').onclick = e => speelZin(e.currentTarget.dataset.url, e.currentTarget));
   $('#q-stop') && ($('#q-stop').onclick = () => { R.oefen = null; render(); });
 }
 function controleer(r, stap, invoer) {
@@ -320,12 +325,14 @@ function renderUitleg() {
       ${u.tabel ? `<div class="tabelrol" tabindex="0" role="region" aria-label="Tabel met vormen"><table class="taaltabel" lang="${taal}"><tbody>${u.tabel.map(rij => `<tr>${rij.map((c, i) => i ? `<td>${c}</td>` : `<th scope="row">${c}</th>`).join('')}</tr>`).join('')}</tbody></table></div>` : ''}</section>
     <section class="card walk"><h2>Voorbeelden</h2><div class="wprog">Voorbeeld ${k + 1} van ${vb.length}<span class="wdots">${vb.map((_, i) => `<button type="button" aria-label="Voorbeeld ${i + 1}" class="${i < k ? 'done' : ''} ${i === k ? 'on' : ''}" data-w="${i}"></button>`).join('')}</span></div>
       <div class="wstep" aria-live="polite"><p class="vbzin" lang="${taal}">${esc(item.woorden.map(x => x.w + x.na).join(' '))}</p><p>${v.tekst}</p></div>
+      ${luisterKnop(audioVoor(labId, zinTekst(item, true)), 'w-luister') ? `<div class="actions">${luisterKnop(audioVoor(labId, zinTekst(item, true)), 'w-luister')}</div>` : ''}
       <div class="actions"><button type="button" class="btn sec" id="w-vor" ${k === 0 ? 'disabled' : ''}>← Vorige</button><button type="button" class="btn" id="w-vol" ${k === vb.length - 1 ? 'disabled' : ''}>Volgende →</button></div></section>
     <section class="card naslag"><h2>Zo doe je het</h2><ol>${u.stappen.map(x => `<li>${x}</li>`).join('')}</ol><h3>Let op</h3><ul>${u.letop.map(x => `<li>${x}</li>`).join('')}</ul>
       <div class="actions"><button type="button" class="btn" id="u-oefen">Ga oefenen →</button></div></section>${u.boom ? renderBoom(u.boom) : ''}${EXTRA ? `<section class="card naslag"><h2>Bron van de zinnen</h2><p>De meeste zinnen zijn voor Oefenlab geschreven. Bij sommige zinnen staat de knop <b>Toon de vertaling</b>. Die zinnen komen van Tatoeba (tatoeba.org), licentie CC BY 2.0 FR. Na je antwoord zie je het nummer van de zin en de naam van de maker. In de zin is alleen een woord weggelaten of gemarkeerd.</p></section>` : ''}`;
   const ga = i => { S.uitleg = Math.max(0, Math.min(vb.length - 1, i)); render(); };
   $('#w-vor').onclick = () => { ga(k - 1); $('#w-vor')?.focus(); }; $('#w-vol').onclick = () => { ga(k + 1); ($('#w-vol')?.disabled ? $('#w-vor') : $('#w-vol'))?.focus(); };
   document.querySelectorAll('[data-w]').forEach(b => b.onclick = () => ga(+b.dataset.w));
+  $('#w-luister') && ($('#w-luister').onclick = e => speelZin(e.currentTarget.dataset.url, e.currentTarget));
   $('#u-oefen').onclick = () => kiesTab('oefen');
   if (u.boom) bindBoom(u.boom);
 }
@@ -336,7 +343,7 @@ function render() {
   $('#score').textContent = S.tab === 'oefen' && r && !r.klaar && r.res?.length ? `${r.res.filter(x => x.schoon).length} van ${r.res.length} foutloos` : '';
   bewaar();
 }
-function kiesTab(t) { S.tab = t; render(); }
+function kiesTab(t) { stopZin(); S.tab = t; render(); }
 document.querySelectorAll('nav.tabs button').forEach((b, i, alle) => {
   b.onclick = () => kiesTab(b.dataset.tab);
   b.onkeydown = e => { const n = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!n) return; e.preventDefault(); const nb = alle[(i + n + alle.length) % alle.length]; nb.focus(); kiesTab(nb.dataset.tab); };

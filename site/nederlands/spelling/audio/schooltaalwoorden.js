@@ -1,0 +1,2 @@
+// Gemaakt door bronnen/taallab/bouw-audio.mjs: zinnen van dit lab met een voorleesbestand in audio/schooltaalwoorden/<sleutel>.mp3.
+export default ["042f713a","04d617b5","1d3677ca","1d5ba9a4","1dc14081","1f09dfb7","2391f9de","28ea32fe","3169fb21","33da3e59","3f82f254","5891aab1","5b2a3671","612fabf7","6944b3e7","6da1ad75","78c40a6f","87452255","92cacc71","9331449c","99a24015","9ba020e7","9f4bff0f","a6cc7386","b6458fd1","d29a74cd","ee08a452","eef24b0a","f614390e"];
