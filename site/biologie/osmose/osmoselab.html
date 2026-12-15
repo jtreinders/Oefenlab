@@ -5,17 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Osmose – water in planten- en dierlijke cellen | Oefenlab</title>
 <link rel="canonical" href="https://jtreinders.nl/biologie/osmose/osmoselab.html">
-<meta name="description" content="Onderzoek hoe water een plantencel of dierlijke cel laat krimpen of zwellen.">
+<meta name="description" content="Zet een plantencel en een dierlijke cel in zoet, gelijk en zout water. Zie turgor en plasmolyse en oefen met het model.">
 <link rel="stylesheet" href="../../gedeeld/oefenlab.css">
 <link rel="stylesheet" href="../../gedeeld/lab.css">
-<link rel="stylesheet" href="../biologie-proeven/proef.css">
+<link rel="stylesheet" href="stijl.css">
 <link rel="icon" href="data:,">
 <script src="../../gedeeld/onderwijsvisie.js" defer></script>
 </head>
 <body data-vak="biologie">
 <div class="wrap">
   <header class="top">
-    <div><h1 class="logo">Osmose <small>Water door een membraan</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <div><h1 class="logo">Osmose <small>water door een membraan</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <div class="nivwrap"><span id="niveau-label">Niveau</span>
+      <span class="seg" role="group" aria-labelledby="niveau-label">
+        <button type="button" data-niveau="bk" aria-pressed="true">vmbo-b/k</button><button type="button" data-niveau="gt" aria-pressed="false">vmbo-gt/havo</button><button type="button" data-niveau="hv" aria-pressed="false">havo/vwo</button>
+      </span></div>
     <nav class="tabs" role="tablist" aria-label="Werkvorm">
       <button type="button" role="tab" id="tab-oefenen" aria-controls="werkblad" data-tab="oefenen" tabindex="-1" aria-selected="false">Oefenen</button>
       <button type="button" role="tab" id="tab-vrij" aria-controls="werkblad" data-tab="vrij" aria-selected="true">Vrij proberen</button>
@@ -25,30 +29,43 @@
   <p id="simulatie-startmelding" role="status">De simulatie wordt geladen. Laad de pagina opnieuw als dit bericht blijft staan.</p>
   <nav class="proef-links" aria-label="Verwante labs"><a class="leren-link" href="../cellen/cellenlab.html">← Cellen</a></nav>
   <div class="layout">
-    <main>
-      <section id="werkblad" class="left proef-paneel" role="tabpanel" aria-labelledby="tab-vrij">
-        <noscript>Schakel JavaScript in om de proef te gebruiken.</noscript>
-      </section>
+    <main class="left" id="werkblad" role="tabpanel" aria-labelledby="tab-vrij">
+      <noscript>Schakel JavaScript in om het lab te gebruiken.</noscript>
     </main>
-    <aside class="viewer-card" aria-label="Beeld en metingen">
-      <div id="proef-stadium" class="proef-stadium"></div>
-      <div class="proef-aflezing">
-        <div id="proef-caption" class="caption proef-caption" aria-live="polite"></div>
-        <details class="proef-data" id="proef-data" hidden>
-          <summary>Meetwaarden van de grafiek</summary>
-          <div id="proef-tabel"></div>
-        </details>
+    <aside class="viewer-card" aria-label="Beeld van het model">
+      <div class="stage" id="stage"></div>
+      <div class="vbar" id="zichtbalk" role="group" aria-label="Wat wil je zien?">
+        <button type="button" class="chipbtn" data-zicht="baden" aria-pressed="true">Drie baden</button>
+        <button type="button" class="chipbtn" data-zicht="dichtbij" aria-pressed="false">Eén cel</button>
+        <button type="button" class="chipbtn" data-zicht="membraan" aria-pressed="false">Membraan</button>
+        <button type="button" class="chipbtn" data-zicht="foto-turgor" aria-pressed="false">Foto · turgor</button>
+        <button type="button" class="chipbtn" data-zicht="foto-plasmolyse" aria-pressed="false">Foto · plasmolyse</button>
       </div>
+      <div class="legend" id="legenda"></div>
+      <dl class="metingen" id="metingen" aria-label="Metingen" hidden></dl>
+      <div class="caption" id="caption" aria-live="polite"></div>
     </aside>
   </div>
-  <details class="card docent uitklap" id="docent"><summary>Voor de docent</summary><div id="docent-inhoud"></div></details>
+  <details class="card docent uitklap" id="docent"><summary>Voor de docent</summary>
+    <p><strong>Niveaus.</strong> Kies bovenaan het niveau. <em>vmbo-b/k</em> en <em>vmbo-gt/havo</em> werken met drie baden (zoet water, even zout als de cel, zout water) en woorden: krimpen, stevig worden, loslaten van de celwand. Bij vmbo-gt/havo komen de begrippen osmose, semipermeabel, turgor en plasmolyse erbij. <em>havo/vwo</em> rekent met mOsm/L, hypo-, iso- en hypertoon, en als verdieping voor vwo met waterpotentiaal (ψ = ψs + ψp).</p>
+    <p><strong>Syllabus.</strong> Havo biologie, domein M2.2 (transport): diffusie, osmose, semipermeabel membraan, osmotische waarde, turgor en plasmolyse (<a href="https://examenblad.nl/2026/havo/documenten/syllabus-biologie-havo">syllabus havo</a>). Vwo biologie, M2.2: daarnaast osmotische druk, waterpotentiaal en het verschil tussen plantaardige en dierlijke cellen (<a href="https://examenblad.nl/2025/vwo/documenten/syllabus-biologie-vwo">syllabus vwo</a>). Vmbo biologie: osmose en plasmolyse staan niet als begrip in de syllabus (<a href="https://www.examenblad.nl/2027/vmbo-gl/documenten/syllabus-biologie-vmbo">syllabus vmbo</a>). De vmbo-niveaus passen bij de onderbouw en bij cellen en planten (celwand, celmembraan, vacuole, water opnemen, verwelken); het lab is daar verbreding, geen examenstof.</p>
+    <p><strong>Oefenen.</strong> Per niveau twee of drie leerpaden met elk tien of meer vragen. Een ronde trekt zes vragen (vijf in één keer goed = beheerst); een nieuwe ronde geeft zoveel mogelijk andere vragen en begint nooit met de laatst gestelde vraag. Bij de meeste vragen hoort een beeld van het model: de leerling voorspelt eerst (het beeld toont dan de beginstand zonder pijlen) en ziet na een goed antwoord het model na een tijdje. Bij afleesvragen zijn de baden alleen met A, B en C aangeduid en zijn de opgeloste deeltjes weggelaten: de leerling moet het antwoord uit de cel aflezen. Elk fout antwoord krijgt eigen feedback.</p>
+    <p><strong>Model.</strong> Het bad is een groot reservoir met vaste concentratie (zoet water 20, gelijk 300, zout water 600 mOsm/L). De cel bevat 300 mOsm/L en houdt haar opgeloste deeltjes vast zolang het membraan heel is. De volumestap volgt het verschil in waterpotentiaal, met een osmotische term en (bij de plantencel) een drukterm in dezelfde eenheid. ψ is berekend bij 20 °C met ψs = −c·R·T. De dierlijke cel barst bij 150 % van het beginvolume; die grens is een illustratieve keuze. Getallen zijn afgerond, omdat het model geen grotere precisie waarmaakt.</p>
+    <p><strong>Tekening.</strong> De tekening overdrijft bewust. Bij plasmolyse krimpt de breedte van de celinhoud evenredig met het volume (in werkelijkheid ongeveer met de derdemachtswortel), zodat het loslaten van de celwand goed te zien is. Tussen wand en celinhoud staat buitenwater met opgeloste stof, want de celwand laat beide door. Een paars blokje is een groep opgeloste deeltjes; de cel houdt er altijd zes. De waterpijlen staan buiten de cel: de dikke pijl is de netto richting.</p>
+    <p><strong>Bronnen.</strong> <a href="https://openstax.org/books/biology-2e/pages/5-2-passive-transport">OpenStax · Passive Transport</a> en
+    <a href="https://openstax.org/books/biology-2e/pages/30-5-transport-of-water-and-solutes-in-plants">Transport of Water and Solutes in Plants</a>.
+    Microscoopfoto <a href="https://commons.wikimedia.org/wiki/File:Turgid_Elodea_Cells_under_400X_Magnification.jpg">M. Aderholt</a>,
+    <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, bestaande uitsnede uit Cellen. Microscoopfoto van plasmolyse
+    <a href="https://commons.wikimedia.org/wiki/File:Rhoeo_Discolor_-_Plasmolysis.jpg">Mnolf</a>,
+    <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>, verkleind en omgezet naar WebP.</p>
+  </details>
 </div>
 
 <!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
 <details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
 <summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
-<p>Verander de concentratie buiten een plantencel of dierlijke cel. Volg watertransport en vergelijk turgor en plasmolyse met microscoopbeelden. Voor havo en vwo, met verdieping over waterpotentiaal.</p>
-<p>Biologie · Cellen · havo/vwo</p>
+<p>Zet een plantencel en een dierlijke cel in zoet water, water dat even zout is als de cel, en zout water. Voorspel wat er gebeurt en zie de celinhoud loslaten van de celwand (plasmolyse). Drie niveaus: vmbo-b/k, vmbo-gt/havo en havo/vwo met mOsm/L en waterpotentiaal.</p>
+<p>Biologie · Cellen · beide</p>
 <p>Verwante onderdelen:</p>
 <ul><li><a href="../../biologie/fotosynthese/fotosyntheselab.html">Fotosynthese</a></li><li><a href="../../biologie/cellen/cellenlab.html">Cellen</a></li></ul>
 </details>

@@ -5,7 +5,6 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const base = process.env.BASE_URL || 'http://127.0.0.1:3000';
 const route = '/biologie/';
 const labs = [
-  ['osmose/osmoselab.html', [1,2,0,1,0,2]],
   ['fotosynthese/fotosyntheselab.html', [1,0,2,1,0,2]],
   ['ademhaling/temperatuurregeling.html', [0,1,2,0,1,2]],
   ['ademhaling/ademhaling-vwo.html', [1,2,0,1,2,0]]
@@ -20,24 +19,7 @@ const tab = (page,naam) => page.getByRole('tab',{name:naam,exact:true}).click();
 const wacht = (page,tekst) => page.locator('#proef-caption').getByText(tekst,{exact:false}).first().waitFor();
 
 async function meet(page, pad) {
-  if (pad.startsWith('osmose/')) {
-    await veld(page,'bad').fill('600');
-    await druk(page,'Eén stap');
-    await wacht(page,'plasmolyse');
-    await veld(page,'zicht').selectOption('membraan');
-    await page.getByRole('img',{name:/Sterk uitvergroot celmembraan/}).waitFor();
-    await veld(page,'zicht').selectOption('plasmolyse');
-    await page.getByRole('img',{name:/Tradescantia/}).waitFor();
-    await veld(page,'zicht').selectOption('foto');
-    await page.getByRole('img',{name:/waterpest/}).waitFor();
-    await veld(page,'zicht').selectOption('cel');
-    await veld(page,'cel').selectOption('dier');
-    await veld(page,'bad').fill('0');
-    await druk(page,'Speel af');
-    await wacht(page,'De dierlijke cel barst');
-    await druk(page,'Opnieuw');
-    await wacht(page,'Netto water de cel in');
-  } else if (pad.startsWith('fotosynthese/')) {
+  if (pad.startsWith('fotosynthese/')) {
     // Basisstof: belletjesproef, blad en verbranding
     await page.getByRole('img',{name:/Belletjesproef/}).waitFor();
     const begin = await caption(page);
@@ -172,6 +154,102 @@ async function oefenTemperatuur(page) {
   await page.locator('.path li.mastered').first().waitFor();
 }
 
+// Osmose heeft een eigen opbouw: drie baden, niveaus en Oefenen met de gedeelde oefenmotor.
+async function osmose(browser) {
+  const page = await browser.newPage({ viewport:{width:1280,height:900}, reducedMotion:'reduce' });
+  const fouten = [];
+  page.on('pageerror',fout=>fouten.push(fout.message));
+  page.on('console',bericht=>{ if (bericht.type() === 'error') fouten.push(bericht.text()); });
+  page.on('response',resp=>{ if (resp.status() >= 400) fouten.push(`${resp.status()} ${resp.url()}`); });
+  page.on('request',req=>{ if (!req.url().startsWith(base) && !req.url().startsWith('data:')) fouten.push(req.url()); });
+  await page.goto(base+route+'osmose/osmoselab.html');
+  await page.getByRole('heading',{name:'Drie baden',level:2}).waitFor();
+  assert.equal(await page.getByRole('tab',{selected:true}).innerText(),'Vrij proberen');
+  assert.match(await page.getByRole('link',{name:/Terug naar Biologie/i}).getAttribute('href'),/#vak-biologie/);
+  await passen(page,1280);
+  await page.addScriptTag({path:path.resolve(__dirname,'../../tools/vendor/axe.min.js')});
+  const toegankelijkheid = await page.evaluate(async () => {
+    const {violations} = await axe.run({runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']}});
+    return violations.filter(v=>['serious','critical'].includes(v.impact)).map(v=>({id:v.id, nodes:v.nodes.map(n=>n.target)}));
+  });
+  assert.deepEqual(toegankelijkheid,[]);
+  // Voorspellen en afspelen (minder beweging: direct naar het eind).
+  await page.locator('[data-voorspel="zout"]').selectOption('krimpt');
+  await page.locator('[data-voorspel="zoet"]').selectOption('krimpt');
+  await druk(page,'Toon het eind');
+  await page.locator('#vergelijk').getByText('Zout water: je voorspelde krimpt. Klopt.',{exact:false}).waitFor();
+  await page.locator('#vergelijk').getByText('de cel zwelt op',{exact:false}).waitFor();
+  await page.locator('#metingen').getByText('celinhoud los van de wand').waitFor();
+  await page.getByRole('img',{name:/Zout water: plantencel, de celinhoud is gekrompen en losgelaten van de celwand/}).waitFor();
+  await druk(page,'Dierlijke cel');
+  await druk(page,'Toon het eind');
+  await page.getByRole('img',{name:/Zoet water: dierlijke cel, de cel is gebarsten/}).waitFor();
+  await druk(page,'Eén cel');
+  await page.getByRole('img',{name:/Eén cel van dichtbij/}).waitFor();
+  await druk(page,'Membraan');
+  await page.getByRole('img',{name:/Sterk uitvergroot celmembraan/}).waitFor();
+  await druk(page,'Foto · plasmolyse');
+  await page.getByRole('img',{name:/Tradescantia/}).waitFor();
+  await druk(page,'Foto · turgor');
+  await page.getByRole('img',{name:/waterpest/}).waitFor();
+  assert.equal(await page.locator('#metingen').getByText(/mOsm/).count(),0);
+  // havo/vwo: eigen concentratie, mOsm en ψ.
+  await druk(page,'havo/vwo');
+  await druk(page,'Eén cel');
+  await page.locator('#focus').selectOption('eigen');
+  await page.locator('#eigen').fill('600');
+  await page.locator('#metingen').getByText('600 mOsm/L').waitFor();
+  await page.locator('#metingen').getByText('ψ buiten').waitFor();
+  // Uitleg loopt mee en Vrij proberen blijft bewaard.
+  await page.getByRole('tab',{name:'Vrij proberen'}).focus();
+  await page.keyboard.press('ArrowRight');
+  await page.getByRole('heading',{name:'Stap voor stap'}).waitFor();
+  await druk(page,'Volgende →');
+  await page.getByText(/^Stap 2 van \d+$/).waitFor();
+  await tab(page,'Vrij proberen');
+  assert.equal(await page.locator('#eigen').inputValue(),'600');
+  // Oefenen op vmbo-b/k: fout antwoord met eigen feedback, daarna een ronde goed.
+  await druk(page,'vmbo-b/k');
+  await page.setViewportSize({width:390,height:844});
+  await passen(page,390);
+  await tab(page,'Oefenen');
+  const goed = await page.evaluate(async () => {
+    const { niveaus } = await import('./vragen.js');
+    return Object.fromEntries(niveaus.bk.levels[0].vragen().map(q => [q.v, q.goed]));
+  });
+  await page.getByRole('button',{name:'Start Zoet, gelijk of zout'}).click();
+  for (let i = 0; i < 6; i++) {
+    const vraag = (await page.locator('#vraagkop').innerText()).trim();
+    assert.ok(goed[vraag], `onbekende vraag: ${vraag}`);
+    if (i === 0) {
+      await druk(page,'Controleer');
+      await page.getByText('Kies eerst een antwoord.').waitFor();
+      await page.locator('#stage svg').waitFor();
+      for (const optie of await page.locator('.answer input').all()) {
+        if (await optie.getAttribute('value') !== goed[vraag]) { await optie.check(); break; }
+      }
+      await druk(page,'Controleer');
+      await page.locator('#feedback').getByText('Nog niet goed.').waitFor();
+      assert.ok((await page.locator('#feedback').innerText()).length > 40, 'eigen feedback');
+    }
+    await page.locator(`.answer input[value="${goed[vraag].replace(/"/g,'\\"')}"]`).check();
+    await druk(page,'Controleer');
+    await page.locator('#feedback').getByText('Goed!').waitFor();
+    await druk(page,i === 5 ? 'Bekijk je resultaat' : 'Volgende vraag →');
+  }
+  await page.getByText('5 van 6 in één keer goed.',{exact:true}).waitFor();
+  await page.setViewportSize({width:320,height:750});
+  await passen(page,320);
+  await tab(page,'Vrij proberen');
+  await passen(page,320);
+  await page.reload();
+  await page.getByRole('heading',{name:'Drie baden',level:2}).waitFor();
+  assert.equal(await page.getByRole('button',{name:'vmbo-b/k'}).getAttribute('aria-pressed'),'true');
+  assert.deepEqual(fouten,[]);
+  console.log('✓ osmose/osmoselab.html · drie baden, voorspellen, niveaus, uitleg, oefenronde, 1280/390/320 px, hervatten');
+  await page.close();
+}
+
 async function passen(page,breedte) {
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `Geen overloop bij ${breedte}px op ${page.url()}`);
 }
@@ -179,6 +257,7 @@ async function passen(page,breedte) {
 async function run() {
   const browser = await chromium.launch({ executablePath:process.env.CHROMIUM || undefined, args:['--enable-unsafe-swiftshader'] });
   try {
+    await osmose(browser);
     for (const [pad, antwoorden] of labs) {
       const page = await browser.newPage({ viewport:{width:1280,height:940}, reducedMotion:'reduce' });
       const fouten = [];
@@ -275,9 +354,9 @@ async function run() {
         await page.goto(base+route+oud);
         await page.getByRole('link',{name:label,exact:true}).click();
         await page.getByRole('tab',{name:'Vrij proberen',selected:true}).waitFor();
-        await page.locator('#proef-caption p').waitFor();
+        await page.locator(label === 'Osmose' ? '#caption p' : '#proef-caption p').waitFor();
         await tab(page,'Oefenen');
-        await page.getByRole('button',{name:'Start',exact:true}).first().click();
+        await page.getByRole('button',{name:label === 'Osmose' ? /^Start/ : 'Start',exact:label !== 'Osmose'}).first().click();
         await page.getByRole('radio').first().waitFor();
         console.log(`✓ ${label} · route vanuit bestaand lab, bediening zonder opslag`);
       }

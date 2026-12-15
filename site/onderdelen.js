@@ -239,9 +239,9 @@ window.ONDERDELEN = [
   {
     vak: "biologie", onderwerp: "cellen",
     titel: "Osmose", soort: "Lab",
-    schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
-    tekst: "Laat cellen zwellen of krimpen en ontdek hoe osmose, turgor en plasmolyse werken.",
-    zoektekst: "Verander de concentratie buiten een plantencel of dierlijke cel. Volg watertransport en vergelijk turgor en plasmolyse met microscoopbeelden. Voor havo en vwo, met verdieping over waterpotentiaal.",
+    schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Zet een cel in zoet, gelijk en zout water. Zie turgor en plasmolyse en oefen met het model.",
+    zoektekst: "Zet een plantencel en een dierlijke cel in zoet water, water dat even zout is als de cel, en zout water. Voorspel wat er gebeurt en zie de celinhoud loslaten van de celwand (plasmolyse). Drie niveaus: vmbo-b/k, vmbo-gt/havo en havo/vwo met mOsm/L en waterpotentiaal.",
     plaatje: "img/osmoselab.jpg",
     bestand: "biologie/osmose/osmoselab.html"
   },

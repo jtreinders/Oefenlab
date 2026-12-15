@@ -1,0 +1,65 @@
+/* Alleen opmaak die bij het lab Osmose hoort. Al het andere staat in gedeeld/lab.css. */
+:root { color-scheme: light; }
+[hidden] { display: none !important; }
+#werkblad, .viewer-card { min-width: 0; }
+.proef-links { display: flex; flex-wrap: wrap; gap: 8px; margin-block: 0 12px; }
+
+/* Het beeld schaalt mee met de breedte; geen vaste hoogte. */
+.viewer-card .stage { height: auto; min-height: 0; touch-action: auto; background: #f7fbfd; padding: 8px; }
+.viewer-card .stage > svg { height: auto; }
+.viewer-card .stage svg text { font-family: inherit; }
+.stage img { display: block; width: 100%; height: auto; border-radius: 6px; }
+.stage .stage-msg { position: static; min-height: 160px; }
+.legend { padding-top: 8px; }
+.pk.deeltje { border-radius: 2px; background: #803e8a; border-color: #382449; }
+.pijlicoon { width: 1.2em; height: 1em; vertical-align: -.15em; margin-right: 4px; }
+.pk.water { margin-right: 9px; background: #dd474f; box-shadow: 5px -3px 0 -2px #fff, 5px -3px 0 -1px #1d211c; }
+.metingen { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr)); gap: 0 12px; margin: 0; padding: 0 14px 8px; }
+.metingen div { border-top: 1px solid var(--line); padding-block: 5px; }
+.metingen dt { font-size: .85rem; color: var(--muted); }
+.metingen dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* Niveau in de kop */
+.nivwrap { flex-wrap: wrap; }
+.nivwrap .seg button { padding-inline: .8em; }
+
+/* Vrij proberen */
+.voorspel { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 8px 12px; }
+.voorspel label, .veld { display: grid; gap: 4px; font-weight: 700; }
+.voorspel select, .veld select { min-height: 44px; }
+.veld output { color: var(--vak); font-variant-numeric: tabular-nums; margin-left: .4em; }
+.veld input[type=range] { width: 100%; min-height: 44px; accent-color: var(--vak); }
+.actions .btn { flex: 1 1 120px; }
+.fb ul { margin: .3em 0 0; padding-left: 1.1em; }
+
+/* Uitleg */
+.wex { display: flex; flex-wrap: wrap; gap: 6px; }
+
+/* Oefenen (vorm van ../../aardrijkskunde/oefenmotor.js) */
+.levels { list-style: none; padding: 0; margin: 0; }
+.levels li { display: grid; grid-template-columns: auto 1fr auto; align-items: start; gap: 10px; border-top: 1px solid var(--line); padding: 14px 0; }
+.levels p { margin: 0; }
+.answer { display: flex; gap: 9px; align-items: center; min-height: 44px; padding: 5px 8px; margin: 4px 0; border: 1px solid var(--ol-veldrand); border-radius: 8px; cursor: pointer; }
+.answer:has(:checked) { background: var(--wash); border-color: var(--vak); }
+.answer input { width: 19px; height: 19px; flex-shrink: 0; accent-color: var(--vak); }
+.antwoordknoppen { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+.beeldwijzer { color: var(--muted); margin: .2rem 0 .6rem; }
+.getalveld { display: block; font-weight: 700; }
+.getalrij { display: flex; align-items: center; gap: 8px; margin-top: 4px; font-weight: 400; }
+.getalrij input { font: inherit; width: min(100%, 11rem); min-height: 44px; padding: 6px 10px; border: 1px solid var(--ol-veldrand); border-radius: 8px; }
+details.info summary { min-width: 44px; min-height: 44px; }
+h2[tabindex="-1"]:focus-visible, h3[tabindex="-1"]:focus-visible { outline-offset: 4px; }
+
+@media (max-width: 880px) {
+  /* Tijdens een vraag blijft het beeld leesbaar: niet terug naar 150 px. */
+  body.vraag-actief .viewer-card .stage { height: auto; }
+  body.vraag-actief .viewer-card .stage > svg { max-height: 28vh; }
+  body.vraag-actief .viewer-card .stage img { max-height: 28vh; width: auto; margin: 0 auto; }
+  body.vraag-actief #vraagkop { scroll-margin-top: calc(28vh + 40px); }
+  body.vraag-actief .metingen { padding-bottom: 4px; }
+}
+@media (max-width: 520px) {
+  .levels li { grid-template-columns: auto 1fr; }
+  .levels button { grid-column: 2; justify-self: start; }
+  .nivwrap { width: 100%; }
+}
