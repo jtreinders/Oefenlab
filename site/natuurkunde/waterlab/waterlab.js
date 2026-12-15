@@ -2,7 +2,7 @@
    Eén module: beelden (bekerglas op de brander, thermometer, faseovergangen, neerslag, fasebalk),
    het temperatuur-tijddiagram, het vergrootglas, en de drie werkvormen Oefenen, Vrij proberen en Uitleg.
    Het warmtemodel staat in warmte.js (met tests in bronnen/waterlab/tests/). */
-import {glasDef,thermoDefs,bekerAchter,bekerVoor,driepootBeeld,ijsblok,thermometerHuls,rodeKolom} from './beeldstijl.js';
+import {glasDef,ijsDef,thermoDefs,bekerAchter,bekerVoor,waterSpiegel,driepootBeeld,ijsblok,belBeeld,nevelBeeld,thermometerHuls,rodeKolom} from './beeldstijl.js';
 import {BAK,AANTAL,VLOEISTOFLIJN,maakFaseModel,stelFaseTemperatuur,stapFaseModel,faseBanden} from './fasedeeltjes.js';
 import {nieuweOvergangsloep,stelLoep,stapOvergangsloep,loepBeeld} from './overgangsloep.js';
 import {branderSVG} from '../../gedeeld/brander.js';
@@ -149,26 +149,16 @@ function lbl(x1, y1, x2, y2, t, anchor = 'start') {
 }
 function tekenPan() {
   const lvl = niveau(), water = heeftWater(), T = S.T;
-  let s = `<defs>${glasDef}${thermoDefs}
-    <linearGradient id="wtr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe6f7"/><stop offset="1" stop-color="#a9d1ef"/></linearGradient>
-    <linearGradient id="ijsg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d7ecf8"/></linearGradient>
+  let s = `<defs>${glasDef}${ijsDef}${thermoDefs}
     <clipPath id="glasclip"><rect x="${G.x0}" y="${G.top - 60}" width="${G.x1 - G.x0}" height="${G.bodem - G.top + 60}"/></clipPath>
     <clipPath id="loepclip"><circle cx="${LC.x}" cy="${LC.y}" r="${LC.r}"/></clipPath></defs>`;
   s += driepootBeeld()+branderLaag()+bekerAchter(G);
-  if (water) {
-    s += `<g clip-path="url(#glasclip)"><rect x="${G.x0}" y="${lvl.toFixed(1)}" width="${G.x1 - G.x0}" height="${(G.bodem - lvl).toFixed(1)}" fill="url(#wtr)"/>`;
-    const golf = stil()?0:(T>=99.9&&S.gas?2.2:.6), t = performance.now() / 260;
-    let d = `M${G.x0} ${lvl.toFixed(1)}`; for (let x = G.x0; x <= G.x1; x += 6) d += ` L${x} ${(lvl + Math.sin(x / 11 + t) * golf).toFixed(1)}`;
-    s += `<ellipse cx="${(G.x0+G.x1)/2}" cy="${lvl}" rx="${(G.x1-G.x0)/2}" ry="7" fill="#d2edf7" fill-opacity=".72" stroke="#7fabbe" stroke-width=".9"/><path d="${d}" stroke="#679fb9" stroke-width="1" fill="none"/></g>`;
-  }
+  if (water) s += waterSpiegel(G,lvl,stil()?0:(T>=99.9&&S.gas?2.2:.6),performance.now()/260);
   if (S.zout) for (let i = 0; i < 26; i++) { const x = G.x0 + 8 + (i * 37) % (G.x1 - G.x0 - 16), y = G.bodem - 3 - (i * 13) % 7; s += `<rect x="${x}" y="${y}" width="3" height="3" fill="#fff" stroke="#8a95a3" stroke-width=".7"/>`; }
-  for (const b of ijsblokken()) s += ijsblok(b);
-  for (const b of BELLEN) {
-    if (b.soort === 'lucht') s += `<circle cx="${b.x.toFixed(1)}" cy="${b.y.toFixed(1)}" r="${b.r.toFixed(1)}" fill="#fff" stroke="#6f9cc2" stroke-width=".8"/>`;
-    else s += `<circle cx="${b.x.toFixed(1)}" cy="${b.y.toFixed(1)}" r="${Math.max(.3, b.r).toFixed(1)}" fill="#f4fbff" fill-opacity=".85" stroke="#4c86b8" stroke-width="1.1"/>`;
-  }
+  ijsblokken().forEach((b,variant)=>{s += ijsblok({...b,variant});});
+  for (const b of BELLEN) s += belBeeld(b.x.toFixed(1),b.y.toFixed(1),b.r,b.soort==='lucht');
   for (const p of PLOF) { const f = p.t / .35; s += `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${(p.r + f * 6).toFixed(1)}" fill="none" stroke="#4c86b8" stroke-width="1" opacity="${(1 - f).toFixed(2)}"/>`; }
-  for (const w of WOLK) { const o = Math.min(1, w.t * 2) * (1 - w.t / 2.6) * .75; s += `<circle cx="${w.x.toFixed(1)}" cy="${w.y.toFixed(1)}" r="${w.r.toFixed(1)}" fill="#fff" stroke="#c9d4df" stroke-width=".6" opacity="${o.toFixed(2)}"/>`; }
+  for (const w of WOLK) s += nevelBeeld(w);
   s += bekerVoor(G);
   for (let ml = 50; ml <= 200; ml += 50) { const y = G.bodem - ml / ML_PER_PX; s += `<line x1="${G.x0 + 4}" y1="${y}" x2="${G.x0 + 18}" y2="${y}" stroke="#8a95a3" stroke-width="1.2"/><text x="${G.x0 + 22}" y="${y + 4}" font-size="10" fill="${GRIJS}">${ml}</text>`; }
   // thermometer in het glas
@@ -180,7 +170,7 @@ function tekenPan() {
   s += `<text x="${TH.x + 19}" y="${TH.top + 4}" font-size="11" fill="${INK}">°C</text>`;
   s += lbl(G.x0, G.bodem - 30, 70, G.bodem - 30, 'bekerglas', 'end') + lbl(TH.x, TH.top + 30, TH.x - 30, TH.top + 6, 'thermometer', 'end') + lbl(110, 296, 62, 320, 'gaasje', 'end') + lbl(100, 380, 62, 400, 'driepoot', 'end');
   if (V.namen) {
-    if (water && T >= 99.9 && S.gas) s += `<text x="${G.x0 + 44}" y="${(lvl - 22).toFixed(1)}" font-size="11" fill="${GRIJS}">onzichtbare</text><text x="${G.x0 + 44}" y="${(lvl - 9).toFixed(1)}" font-size="11" fill="${GRIJS}">waterdamp</text><line x1="${G.x0 + 20}" y1="${G.top - 38}" x2="60" y2="${G.top - 62}" stroke="${GRIJS}" stroke-width="1"/><text x="8" y="${G.top - 80}" font-size="12" fill="${INK}">wolkje: kleine</text><text x="8" y="${G.top - 66}" font-size="12" fill="${INK}">waterdruppeltjes</text>`;
+    if (water && T >= 99.9 && S.gas) s += `<text x="${G.x0 + 44}" y="${(lvl - 22).toFixed(1)}" font-size="11" fill="${GRIJS}">onzichtbare</text><text x="${G.x0 + 44}" y="${(lvl - 9).toFixed(1)}" font-size="11" fill="${GRIJS}">waterdamp</text><line x1="${G.x0 + 20}" y1="${G.top - 38}" x2="60" y2="${G.top - 62}" stroke="${GRIJS}" stroke-width="1"/><text x="8" y="${G.top - 80}" font-size="12" fill="${INK}">nevel: kleine</text><text x="8" y="${G.top - 66}" font-size="12" fill="${INK}">waterdruppeltjes</text>`;
     const lb = BELLEN.find(b => b.soort === 'lucht' && b.vast > 0), db = BELLEN.find(b => b.soort === 'damp' && !b.groei);
     if (lb) s += lbl(lb.x, lb.y, 330, 248, 'luchtbelletje');
     if (db) s += lbl(db.x, db.y, 330, 272, 'dampbel');
@@ -268,16 +258,21 @@ const BT = {x: 170, top: 40, bol: 392, vrij: 380};     // stijgbuis van y=380 (o
 const posY = p => BT.vrij - p * 1.35;                   // p in mm boven het reservoir
 function schaalPos(T) { const t = V.th; return positieBij(T, t.p0, t.p100); }
 function tekenThermo() {
-  const t = V.th, uit = [`<defs>${thermoDefs}${glasDef}</defs>`];
+  const t = V.th, uit = [`<defs>${thermoDefs}${glasDef}${ijsDef}</defs>`];
   t.Ts += (t.T - t.Ts) * (stil() ? 1 : .12);
   const kolY = posY(klem(schaalPos(t.Ts), 0, 240));
   const licht = (k, d) => t.licht === k ? `<g fill="none" stroke="#f0b414" stroke-width="5" opacity=".85">${d}</g>` : '';
   // bad onderaan
   if (t.bad) {
-    uit.push(`<path d="M${BT.x - 70} ${BT.bol - 60} L${BT.x - 70} 450 q0 6 6 6 L${BT.x + 64} 456 q6 0 6 -6 L${BT.x + 70} ${BT.bol - 60}" fill="none" stroke="${INK}" stroke-width="3" stroke-linecap="round"/>`);
-    uit.push(`<rect x="${BT.x - 68}" y="${BT.bol - 40}" width="136" height="${456 - BT.bol + 40}" fill="${t.bad === 'kook' ? '#bfe0f5' : '#dcefff'}" opacity=".9"/>`);
-    if (t.bad === 'ijs') for (let i = 0; i < 7; i++) uit.push(`<rect x="${BT.x - 62 + (i * 19) % 120}" y="${BT.bol - 36 + (i * 23) % 50}" width="22" height="22" rx="4" fill="#fff" stroke="#7fa9c9" stroke-width="1.2"/>`);
-    if (t.bad === 'kook') for (let i = 0; i < 12; i++) { const y = 452 - ((performance.now() / 12 + i * 37) % 90); uit.push(`<circle cx="${BT.x - 55 + (i * 29) % 110}" cy="${y.toFixed(1)}" r="${3 + i % 3}" fill="#f4fbff" stroke="#4c86b8" stroke-width="1"/>`); }
+    const bad = {x0:BT.x-70,x1:BT.x+70,top:BT.bol-45,bodem:449}, y = BT.bol-40;
+    uit.push(`<defs><clipPath id="glasclip"><rect x="${bad.x0+4}" y="${bad.top-25}" width="${bad.x1-bad.x0-8}" height="${bad.bodem-bad.top+28}"/></clipPath></defs>`);
+    uit.push(bekerAchter(bad)+waterSpiegel(bad,y,0,0));
+    if (t.bad === 'ijs') for (let i = 0; i < 7; i++) uit.push(ijsblok({x:BT.x-52+(i*19)%120,y:BT.bol-36+(i*23)%45,z:22,variant:i}));
+    if (t.bad === 'kook') for (let i = 0; i < 12; i++) {
+      const by=449-((performance.now()/12+i*37)%Math.max(1,449-y));
+      uit.push(belBeeld(BT.x-55+(i*29)%110,by,3+i%3));
+    }
+    uit.push(bekerVoor(bad));
     if (V.namen) uit.push(`<text x="${BT.x}" y="468" font-size="12" text-anchor="middle" fill="${INK}">${t.bad === 'ijs' ? 'smeltend ijs' : t.bad === 'kook' ? 'kokend water' : 'lauw water'}</text>`);
   }
   // glas en vloeistof
@@ -317,17 +312,17 @@ function andereThermometer(soort, T) {
   const x = 400, y = 240; let s = `<g>`;
   if (soort === 'oven') {
     const a = -210 + klem(T, 0, 300) / 300 * 240;
-    s += `<circle cx="${x}" cy="${y}" r="70" fill="#fff" stroke="${INK}" stroke-width="2.5"/>`;
+    s += `<circle cx="${x}" cy="${y}" r="73" fill="url(#water-sonde)" stroke="${INK}" stroke-width="1.5"/><circle cx="${x}" cy="${y}" r="67" fill="#fbfcfb" stroke="#8595a1" stroke-width="2"/>`;
     for (let v = 0; v <= 300; v += 50) { const r = (-210 + v / 300 * 240) * Math.PI / 180; s += `<line x1="${x + Math.cos(r) * 56}" y1="${y + Math.sin(r) * 56}" x2="${x + Math.cos(r) * 66}" y2="${y + Math.sin(r) * 66}" stroke="${INK}" stroke-width="2"/><text x="${(x + Math.cos(r) * 43).toFixed(1)}" y="${(y + Math.sin(r) * 43 + 4).toFixed(1)}" font-size="11" text-anchor="middle">${v}</text>`; }
     const r = a * Math.PI / 180; s += `<line x1="${x}" y1="${y}" x2="${(x + Math.cos(r) * 52).toFixed(1)}" y2="${(y + Math.sin(r) * 52).toFixed(1)}" stroke="#d0342c" stroke-width="3" stroke-linecap="round"/><circle cx="${x}" cy="${y}" r="5" fill="${INK}"/>`;
     s += `<text x="${x}" y="${y + 100}" font-size="13" text-anchor="middle">oventhermometer: met een wijzer</text>`;
   } else if (soort === 'koorts') {
-    s += `<rect x="${x - 22}" y="${y - 110}" width="44" height="200" rx="20" fill="#eef3f8" stroke="${INK}" stroke-width="2.5"/><rect x="${x - 6}" y="${y + 90}" width="12" height="40" rx="6" fill="#c3cbd4" stroke="${INK}" stroke-width="2"/>`;
+    s += `<rect x="${x - 22}" y="${y - 110}" width="44" height="200" rx="20" fill="url(#water-kaart)" stroke="#596b76" stroke-width="1.65"/><path d="M${x-13} ${y-86}V${y+64}" fill="none" stroke="#fff" stroke-width="2" opacity=".8"/><rect x="${x - 6}" y="${y + 90}" width="12" height="40" rx="6" fill="url(#water-sonde)" stroke="#596c79" stroke-width="1.4"/>`;
     s += `<rect x="${x - 16}" y="${y - 80}" width="32" height="56" rx="4" fill="#cfe8c8" stroke="${INK}" stroke-width="1.5"/><text x="${x}" y="${y - 46}" font-size="13" text-anchor="middle" font-family="Share Tech Mono, monospace" transform="rotate(-90 ${x} ${y - 52})">${fmt(klem(T, 32, 42), 1)}</text>`;
     s += `<text x="${x}" y="${y + 150}" font-size="13" text-anchor="middle">koortsthermometer: elektronisch</text>`;
   } else if (soort === 'bimetaal') {
     const buig = klem((T - 20) / 100, -.5, 1) * 50;
-    s += `<rect x="${x - 70}" y="${y - 60}" width="16" height="120" fill="#8e99a6" stroke="${INK}" stroke-width="1.5"/>`;
+    s += `<rect x="${x - 70}" y="${y - 60}" width="16" height="120" rx="3" fill="url(#water-sonde)" stroke="${INK}" stroke-width="1.5"/><circle cx="${x-62}" cy="${y-40}" r="3" fill="#d9e1e5"/><circle cx="${x-62}" cy="${y+43}" r="3" fill="#d9e1e5"/>`;
     s += `<path d="M${x - 54} ${y - 4} Q${x + 10} ${y - 4 - buig * .3} ${x + 70} ${y - 4 - buig}" fill="none" stroke="#c98a4a" stroke-width="7"/>`;
     s += `<path d="M${x - 54} ${y + 4} Q${x + 10} ${y + 4 - buig * .3} ${x + 70} ${y + 4 - buig}" fill="none" stroke="#a9b4bf" stroke-width="7"/>`;
     if (V.namen) s += `<text x="${x + 76}" y="${y - buig - 8}" font-size="11">koper</text><text x="${x + 76}" y="${y - buig + 14}" font-size="11">ijzer</text>`;
@@ -356,12 +351,12 @@ function tekenOvergang() {
   // knopen
   const [vx, vy] = KNOOP.vast, [lx, ly] = KNOOP.vloeibaar, [gx, gy] = KNOOP.gas;
   s += `<defs><radialGradient id="fase-druppel" cx=".28" cy=".2" r=".82"><stop stop-color="#f8ffff"/><stop offset=".48" stop-color="#a8d7e9"/><stop offset="1" stop-color="#5891b2"/></radialGradient>
-    <linearGradient id="ijsg" x2="95%" y2="100%"><stop stop-color="#fff"/><stop offset="1" stop-color="#c5e0ed"/></linearGradient></defs>
+    ${ijsDef}</defs>
     <circle cx="${vx}" cy="${vy}" r="55" fill="#eaf3f8" stroke="#698a9d" stroke-width="1.8"/>
     ${ijsblok({x:vx-6,y:vy-34,z:36})}${ijsblok({x:vx+14,y:vy-18,z:28})}
     <text x="${vx}" y="${vy+37}" font-size="17" font-weight="700" text-anchor="middle" fill="#244960">vast</text>
     <circle cx="${lx}" cy="${ly}" r="55" fill="#eaf3f8" stroke="#698a9d" stroke-width="1.8"/>
-    <path d="M${lx} ${ly-36}C${lx+17} ${ly-13} ${lx+27} ${ly+5} ${lx+10} ${ly+15}Q${lx} ${ly+22} ${lx-11} ${ly+15}C${lx-27} ${ly+5} ${lx-17} ${ly-13} ${lx} ${ly-36}Z" fill="url(#fase-druppel)" stroke="#527c96" stroke-width="1.7"/>
+    <path d="M${lx} ${ly-36}C${lx+17} ${ly-13} ${lx+27} ${ly+5} ${lx+10} ${ly+15}Q${lx} ${ly+22} ${lx-11} ${ly+15}C${lx-27} ${ly+5} ${lx-17} ${ly-13} ${lx} ${ly-36}Z" fill="url(#fase-druppel)" stroke="#527c96" stroke-width="1.7"/><path d="M${lx-6} ${ly-16} Q${lx-19} ${ly-2} ${lx-11} ${ly+5}" fill="none" stroke="#faffff" stroke-width="2.1" stroke-linecap="round"/>
     <text x="${lx}" y="${ly+37}" font-size="17" font-weight="700" text-anchor="middle" fill="#244960">vloeibaar</text>
     <circle cx="${gx}" cy="${gy}" r="55" fill="#f3f8fb" stroke="#698a9d" stroke-width="1.8" stroke-dasharray="4 4"/>`;
   [[-22, -20], [16, -26], [-6, 0], [24, 6]].forEach(([dx, dy], i) => s += molecuul(gx + dx, gy + dy, i * 1.7, .7));
