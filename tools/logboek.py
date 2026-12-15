@@ -7,9 +7,9 @@ import json
 from pathlib import Path
 import re
 import subprocess
-from urllib.error import URLError
+from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit
-from urllib.request import Request, urlopen
+from urllib.request import HTTPRedirectHandler, Request, build_opener
 from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -139,11 +139,31 @@ def git(*args):
     return subprocess.run(['git', *args], cwd=ROOT, stdout=subprocess.PIPE, check=True).stdout
 
 
-def haal_op(host, pad):
-    verzoek = Request(f'{host}/{pad}', headers={'Cache-Control': 'no-cache'})
-    with urlopen(verzoek, timeout=20) as antwoord:
-        if urlsplit(antwoord.url).hostname not in {'jtreinders.nl', 'www.jtreinders.nl'}:
-            raise ValueError(f'{host}/{pad} verwijst naar een andere website')
+class GeenRedirect(HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+def haal_op(host, pad, opener=None):
+    if host not in HOSTS or bestand(pad) != pad:
+        raise ValueError(f'onveilig bewijsadres: {host}/{pad}')
+    opener = opener or build_opener(GeenRedirect())
+    headers = {'Cache-Control': 'no-cache'}
+    url = f'{host}/{pad}'
+    try:
+        antwoord = opener.open(Request(url, headers=headers), timeout=20)
+    except HTTPError as exc:
+        doel = f'{HOSTS[0]}/{pad}'
+        if host != HOSTS[1] or exc.code != 301 or exc.headers.get_all('Location') != [doel]:
+            exc.close()
+            raise
+        exc.close()
+        # Dezelfde opener weigert elke eventuele tweede omleiding.
+        url = doel
+        antwoord = opener.open(Request(url, headers=headers), timeout=20)
+    with antwoord:
+        if antwoord.url != url or antwoord.status != 200:
+            raise ValueError(f'{host}/{pad} geeft geen directe HTTP 200 voor het bewijsbestand')
         return antwoord.read()
 
 
@@ -151,34 +171,51 @@ def digest(inhoud):
     return hashlib.sha256(inhoud).hexdigest()
 
 
-def bevestig(berichten, uitgeleverd, commit, datum, lees_live, lees_git):
-    """Geef bijgewerkte berichten terug na een volledige, geslaagde bewijscontrole."""
+def bevestig(berichten, uitgeleverd, commit, datum, ids, lees_live, lees_git):
+    """Geef alleen expliciet gekozen, ongewijzigde concepten vrij."""
+    if not ids or len(ids) != len(set(ids)):
+        raise ValueError('kies één of meer unieke bericht-ID’s')
+    lokaal = {bericht['id']: bericht for bericht in berichten}
     live_ids = {bericht['id']: bericht for bericht in uitgeleverd}
-    kandidaten = [
-        bericht for bericht in berichten
-        if bericht['status'] == 'concept' and live_ids.get(bericht['id']) == bericht
-    ]
+    kandidaten = []
+    for id_ in ids:
+        bericht = lokaal.get(id_)
+        if bericht is None:
+            raise ValueError(f'onbekend bericht-ID: {id_}')
+        if bericht['status'] == 'gepubliceerd':
+            continue  # Herhalen verandert bestaande publicatiedatums nooit.
+        if live_ids.get(id_) != bericht or not bericht['bewijsbestanden']:
+            raise ValueError(f'{id_}: geen identiek uitgeleverd concept met bewijsbestanden')
+        kandidaten.append(bericht)
     if not kandidaten:
         return berichten
 
     paden = {'index.html', PUBLIEK.as_posix()} | {pad for bericht in kandidaten for pad in bericht['bewijsbestanden']}
     verwacht = {pad: digest(lees_git(pad)) for pad in sorted(paden)}
-    for host in HOSTS:
-        manifest = json.loads(lees_live(host, 'versie.json'))
-        if manifest.get('commit') != commit or manifest.get('werkmap_gewijzigd') is not False:
-            raise ValueError(f'{host} draait niet het opgegeven schone pakket')
+    begin = {host: lees_live(host, 'versie.json') for host in HOSTS}
+    manifests = {host: json.loads(raw) for host, raw in begin.items()}
+    for host, manifest in manifests.items():
+        sftp = set(manifest) == {'commit', 'sha256'} if isinstance(manifest, dict) else False
+        if (not isinstance(manifest, dict) or manifest.get('commit') != commit or
+                not isinstance(manifest.get('sha256'), dict) or
+                not (sftp or manifest.get('werkmap_gewijzigd') is False)):
+            raise ValueError(f'{host} draait niet de opgegeven schone Git-versie')
+    if manifests[HOSTS[0]] != manifests[HOSTS[1]]:
+        raise ValueError('de twee hostnamen geven verschillende manifesten')
+    for host, manifest in manifests.items():
         for pad, hash_ in verwacht.items():
             if manifest['sha256'].get(pad) != hash_ or digest(lees_live(host, pad)) != hash_:
-                raise ValueError(f'{host}/{pad} komt niet overeen met het pakket')
-        if json.loads(lees_live(host, 'versie.json')) != manifest:
-            raise ValueError(f'{host} is tijdens de controle van versie gewisseld')
+                raise ValueError(f'{host}/{pad} komt niet overeen met Git')
+    einde = {host: lees_live(host, 'versie.json') for host in HOSTS}
+    if einde != begin:
+        raise ValueError('de live site is tijdens de controle van versie gewisseld')
 
     ids = {bericht['id'] for bericht in kandidaten}
     return [
         bericht | {
             'status': 'gepubliceerd',
             'publicatiedatum': datum.isoformat(),
-            'publicatiebewijs': f'Plesk-pakket {commit}, live manifest en bestandsinhoud gecontroleerd.',
+            'publicatiebewijs': f'Git-versie {commit}, live manifest en bestandsinhoud op beide adressen gecontroleerd.',
             'bewijsbestanden': [],
         } if bericht['id'] in ids else bericht
         for bericht in berichten
@@ -189,9 +226,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     opdrachten = parser.add_subparsers(dest='opdracht', required=True)
     opdrachten.add_parser('export', help='Werk de openbare JSON bij vanuit de redactiebron')
-    bevestiging = opdrachten.add_parser('bevestig', help='Bevestig berichten uit een geslaagde Plesk-publicatie')
-    bevestiging.add_argument('commit', help='Volledige SHA van het pakket dat in Plesk is uitgepakt')
+    bevestiging = opdrachten.add_parser('bevestig', help='Bevestig berichten uit een gecontroleerde live versie')
+    bevestiging.add_argument('commit', help='Volledige SHA van de huidige live commit')
     bevestiging.add_argument('--datum', required=True, help='Werkelijke publicatiedag (Nederlandse tijd, JJJJ-MM-DD)')
+    bevestiging.add_argument('--id', dest='ids', action='append', required=True,
+                              help='Bericht-ID (herhaal voor elk concept met dezelfde publicatiedag)')
+    bevestiging.add_argument('--alleen-controleren', action='store_true',
+                              help='Controleer het bewijs zonder bestanden te wijzigen')
     args = parser.parse_args()
     site = ROOT / 'site'
     bron = ROOT / BRON
@@ -211,11 +252,15 @@ def main():
             if datum < vroegste.astimezone(ZoneInfo('Europe/Amsterdam')).date():
                 raise ValueError('publicatiedatum valt vóór de pakketcommit')
             uitgeleverd = json.loads(git('show', f'{args.commit}:{BRON.as_posix()}'))
-            bijgewerkt = bevestig(berichten, uitgeleverd, args.commit, datum, haal_op,
+            bijgewerkt = bevestig(berichten, uitgeleverd, args.commit, datum, args.ids, haal_op,
                                   lambda pad: git('show', f'{args.commit}:site/{pad}'))
             publiek = projecteer(bijgewerkt, site, catalogus)
             if bijgewerkt == berichten:
                 print('Geen nieuwe berichten bevestigd.')
+                return
+            gewijzigd = [na['id'] for voor, na in zip(berichten, bijgewerkt) if voor != na]
+            if args.alleen_controleren:
+                print(f'Live bewijs gecontroleerd ({datum}): {", ".join(gewijzigd)}. Niets geschreven.')
                 return
             bron.write_text(jsontekst(bijgewerkt), encoding='utf-8')
         else:

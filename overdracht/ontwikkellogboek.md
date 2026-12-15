@@ -12,21 +12,21 @@ De bovenbalk van de homepage heeft een knop **Wat is nieuw** (besluit JT 1 decem
 
 `overdracht/logboek.json` is de redactiebron. `python3 tools/logboek.py export` maakt daaruit `site/wat-is-er-nieuw/berichten.json`. De standaard basiscontrole keurt een handmatige afwijking van dit bestand af. Beide pagina's lezen deze afgeleide JSON. Concepttekst en interne PR- en bewijsgegevens staan buiten de openbare site.
 
-## Van Plesk naar openbaar bericht
+## Van live publicatie naar openbaar bericht
 
-Na de volledige ZIP-extractie gebruikt JT de [gebruikelijke live controle](handmatige-plesk-publicatie.md). Noteer daarbij de werkelijke publicatiedag in Nederlandse tijd. De datum van een merge of de datum op een ZIP-bestand geldt niet als publicatiedatum.
+Na een geslaagde automatische SFTP-publicatie of een volledige ZIP-extractie in Plesk: noteer de werkelijke publicatiedag in Nederlandse tijd. Een merge, een ZIP-datum of een latere controle is geen bewijs van de eerste publicatiedag.
 
-Een ontwikkelaar haalt `origin/main` op en draait op een eigen branch:
+Haal `origin/main` op en draai op een eigen branch eerst de volgende controle:
 
 ```sh
-python3 tools/logboek.py bevestig <volledige-SHA> --datum JJJJ-MM-DD
+python3 tools/logboek.py bevestig <huidige-live-SHA> --datum JJJJ-MM-DD --id <bericht-id> --alleen-controleren
 ```
 
-Gebruik de uitgepakte commit en de vastgelegde dag. De commit moet op `origin/main` staan. De opdracht vergelijkt de concepten met die in de uitgepakte commit en controleert de live pakketcommit, de homepage, de openbare JSON en alle bewijsbestanden op beide hostnamen. De bytes moeten overeenkomen met Git en de hashes in `versie.json`. Bij bewijs dat ontbreekt, een fout of wisseling van pakket blijft de bron onaangeroerd. Een volgende uitvoering behoudt bestaande publicatiedatums en maakt geen extra berichten. Laat een al uitgeleverde concepttekst ongewijzigd tot de datum is geregistreerd.
+Herhaal `--id` alleen voor bewust gekozen berichten met dezelfde bewezen dag; draai verschillende dagen apart. De commit moet op `origin/main` staan. Het script controleert dat de gekozen concepten ongewijzigd in die commit staan, dat de twee hostnamen hetzelfde stabiele manifest geven, en dat de homepage, de openbare JSON en alle bewijsbestanden op beide hostnamen overeenkomen met de Git-bytes en manifesthashes. Een vast 301-pad van www naar het hoofddomein mag; andere omleidingen niet. Vuile ZIP-manifesten, ontbrekend bewijs of een wisseling tijdens controle leiden niet tot wijzigingen.
 
-Commit de bevestigde bron en de bijbehorende gegenereerde JSON samen in één administratieve PR. Na de merge zit de openbare JSON in het volgende gewone Plesk-pakket. De geregistreerde datum blijft de dag waarop de beschreven wijziging voor het eerst online kwam. Bij een terugzetactie naar een pakket van vóór het logboek blijven extra bestanden in Plesk staan. Ruim de map `wat-is-er-nieuw/` dan op als het logboek van die versie moet verdwijnen.
+Verwijder `--alleen-controleren` pas als de publicatiedag is vastgesteld. Commit de bevestigde bron en gegenereerde JSON samen in één administratieve PR. Het openbare bericht gaat met de volgende normale publicatie mee; de geregistreerde datum blijft die van de eerste publicatie van de inhoud. Publicatiedatums van al bevestigde berichten blijven ongewijzigd.
 
-De handmatige extractie blijft de publicatiehandeling. De bestandscontrole vervangt het controleren van een volledig afgeronde extractie niet. Bij achterstallige registratie of een vervangen live commit is aanvullend publicatiebewijs nodig.
+Is de oorspronkelijke live commit inmiddels vervangen? Gebruik dan de gekoppelde historische geslaagde publicatierun of andere bewaarde live verificatie **én** controleer dat de wijziging nog online staat; leg het specifieke historische bewijs vast bij de administratieve wijziging. Vul geen historische datum in op basis van alleen een latere live versie. Laat het bericht concept zolang de datum niet bewezen is. Bij een terugzetactie naar een pakket van vóór het logboek blijven extra bestanden in Plesk staan. Ruim de map `wat-is-er-nieuw/` dan op als het logboek van die versie moet verdwijnen.
 
 ## Historische vulling
 
