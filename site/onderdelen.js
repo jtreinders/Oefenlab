@@ -534,7 +534,7 @@ window.ONDERDELEN = [
     vak: "engels", onderwerp: "spreken",
     titel: "Gesprekken voeren", soort: "Lab", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
     tekst: "Reageer in korte Engelse gesprekken, zoals in een winkel of bij de dokter.", zoektekst: "Oefen gesprekken voeren in het Engels in twaalf situaties van A1 tot B1, zoals in een restaurant, bij een loket of bij de dokter. Kies een reactie of schrijf je eigen antwoord. Met voorbeeldaudio.",
-    plaatje: "img/gesprek.jpg",
+    plaatje: "img/gesprek-en.jpg",
     bestand: "nederlands/taallabs/gesprek/index.html?taal=en"
   },
   {
@@ -555,7 +555,7 @@ window.ONDERDELEN = [
     vak: "frans", onderwerp: "spreken",
     titel: "Gesprekken voeren", soort: "Lab", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
     tekst: "Reageer in korte Franse gesprekken, zoals in een winkel of bij de dokter.", zoektekst: "Oefen gesprekken voeren in het Frans in twaalf situaties van A1 tot B1, zoals in een restaurant, bij een loket of bij de dokter. Kies een reactie of schrijf je eigen antwoord. Met voorbeeldaudio.",
-    plaatje: "img/gesprek.jpg",
+    plaatje: "img/gesprek-fr.jpg",
     bestand: "nederlands/taallabs/gesprek/index.html?taal=fr"
   },
   {
@@ -576,7 +576,7 @@ window.ONDERDELEN = [
     vak: "duits", onderwerp: "spreken",
     titel: "Gesprekken voeren", soort: "Lab", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
     tekst: "Reageer in korte Duitse gesprekken, zoals in een winkel of bij de dokter.", zoektekst: "Oefen gesprekken voeren in het Duits in twaalf situaties van A1 tot B1, zoals in een restaurant, bij een loket of bij de dokter. Kies een reactie of schrijf je eigen antwoord. Met voorbeeldaudio.",
-    plaatje: "img/gesprek.jpg",
+    plaatje: "img/gesprek-de.jpg",
     bestand: "nederlands/taallabs/gesprek/index.html?taal=de"
   },
   {
