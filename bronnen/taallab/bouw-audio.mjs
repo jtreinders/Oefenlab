@@ -12,7 +12,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
-import { maakItem, zinTekst, zinSleutel } from '../../site/gedeeld/taallab-zin.js';
+import { maakItem, zinTekst, zinSleutel, spreekTekst } from '../../site/gedeeld/taallab-zin.js';
 
 const HIER = dirname(fileURLToPath(import.meta.url));
 const SITE = join(HIER, '../../site');
@@ -33,7 +33,8 @@ export async function zinnen(vak, lab) {
   const d = (await import(join(map, `${lab}.js`))).default;
   const extra = existsSync(join(map, `${lab}.tatoeba.js`)) ? (await import(join(map, `${lab}.tatoeba.js`))).default : null;
   const set = new Set();
-  const voeg = t => { if (t && !t.includes('→')) set.add(t); };
+  // Hints tussen haakjes, zoals (haben), worden niet voorgelezen.
+  const voeg = t => { if (t && !t.includes('→')) set.add(spreekTekst(t)); };
   for (const s of d.stappen) {
     s.zinnen.forEach((z, k) => voeg(zinTekst(maakItem(s, z, k), true)));
     for (const [z] of extra?.[s.id] || []) voeg(zinTekst(maakItem(s, z, 't'), true));

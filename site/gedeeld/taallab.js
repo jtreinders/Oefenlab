@@ -4,7 +4,7 @@
 // dezelfde motor, met alle onderdelen van de taal. De voortgang per onderdeel is dezelfde als in het kleine lab.
 // Oefenvormen: klik (woorden aanklikken), kies (knoppen) en vul (typen). Niets wordt verstuurd; voortgang alleen in localStorage.
 import { meng, registreer } from '../nederlands/taallabs/grammatica/mengen.js';
-import { maakItem, zinTekst, hoofd, zinSleutel } from './taallab-zin.js';
+import { maakItem, zinTekst, hoofd, zinSleutel, spreekTekst } from './taallab-zin.js';
 const MIX = 'alles-door-elkaar';
 
 const $ = s => document.querySelector(s);
@@ -39,7 +39,7 @@ function laadAudio(id) {
 const geladenAudio = new Map();
 async function bereidAudio(ids) { for (const id of ids) if (id !== 'context' && id !== MIX) geladenAudio.set(id, await laadAudio(id)); }
 function audioVoor(id, tekst) {
-  const sleutel = zinSleutel(tekst);
+  const sleutel = zinSleutel(spreekTekst(tekst));
   return geladenAudio.get(id)?.has(sleutel) ? new URL(`audio/${id}/${sleutel}.mp3`, location.href).href : null;
 }
 const speler = typeof Audio === 'function' ? new Audio() : null;
