@@ -8958,5 +8958,40 @@
       "scheikunde/schoonmaak/recepten.js",
       "scheikunde/schoonmaak/zeepbeeld.js"
     ]
+  },
+  {
+    "id": "schaallab-schaalcanvas-beeldcorrectie",
+    "publicatiedatum": null,
+    "titel": "Van atoom tot heelal: herkenbare objecten op de schaal",
+    "omschrijving": "Op het schaalcanvas zie je de nieuwe illustraties van onder andere mensen, dieren en gebouwen. De maatstrepen volgen de juiste meetas, en afstandsmaten zonder betrouwbare schaalillustratie blijven apart herkenbaar.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/schaallab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1717
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/schaallab/assets/schaal-blauwe-vinvis.webp",
+      "natuurkunde/schaallab/assets/schaal-burj-khalifa.webp",
+      "natuurkunde/schaallab/assets/schaal-eiffeltoren.webp",
+      "natuurkunde/schaallab/assets/schaal-foerageerbij.webp",
+      "natuurkunde/schaallab/assets/schaal-giraffe.webp",
+      "natuurkunde/schaallab/assets/schaal-kubus-cm.webp",
+      "natuurkunde/schaallab/assets/schaal-mens.webp",
+      "natuurkunde/schaallab/assets/schaal-mier.webp",
+      "natuurkunde/schaallab/assets/schaal-papier-a4.webp",
+      "natuurkunde/schaallab/assets/schaal-reuzenkwal.webp",
+      "natuurkunde/schaallab/assets/schaal-saturn-v.webp",
+      "natuurkunde/schaallab/assets/schaal-sequoiadendron.webp",
+      "natuurkunde/schaallab/assets/schaal-struisvogel.webp",
+      "natuurkunde/schaallab/assets/schaal-tafeltennisbal.webp",
+      "natuurkunde/schaallab/beelden.js",
+      "natuurkunde/schaallab/index.html",
+      "natuurkunde/schaallab/schaallab.js"
+    ]
   }
 ]
