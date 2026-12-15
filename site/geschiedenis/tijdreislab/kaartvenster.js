@@ -136,7 +136,7 @@ function maak() {
       beeld.style.setProperty('--verhouding',`${kaart.breed} / ${kaart.hoog}`);
       beeld.style.setProperty('--breed-hoog',kaart.breed/kaart.hoog);
       beeld.setAttribute('aria-label',`Oude kaart: ${kaart.titel}`);
-      img.alt = `Gescande atlaskaart: ${kaart.titel} (W.R. Shepherd, 1926)`;
+      img.alt = `Gescande atlaskaart: ${kaart.titel} (W.R. Shepherd, ${kaart.uitgave ?? 1926})`;
       img.width = kaart.breed;
       img.height = kaart.hoog;
       if (img.getAttribute('src') !== kaart.bestand) img.src = kaart.bestand;

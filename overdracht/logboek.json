@@ -8590,5 +8590,27 @@
       "leren/strategie/inhoud.js",
       "img/leerstrategieen.jpg"
     ]
+  },
+  {
+    "id": "grenzen-1579",
+    "publicatiedatum": null,
+    "titel": "Grenzen door de tijd: nieuw peiljaar 1579",
+    "omschrijving": "Grenzen door de tijd heeft een kaart van 1579: de Unie van Utrecht in het noorden en de Unie van Atrecht in het zuiden. Zes steden die maar kort bij de Unie van Utrecht hoorden, zoals Gent en Antwerpen, zijn gearceerd. Er is een echte atlaskaart van Shepherd bij, en twee nieuwe oefenvragen.",
+    "vak": "geschiedenis",
+    "lab": "geschiedenis/tijdreislab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1680
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "geschiedenis/tijdreislab/atlas.js",
+      "geschiedenis/tijdreislab/grenzen.js",
+      "geschiedenis/tijdreislab/oefenen.js",
+      "geschiedenis/tijdreislab/oude-kaarten.js"
+    ]
   }
 ]

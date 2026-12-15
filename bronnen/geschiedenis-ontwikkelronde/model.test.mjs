@@ -5,7 +5,7 @@ import {initialCity,lastYear,grow,simulate,presets} from '../../site/geschiedeni
 import {routes,means,estimate} from '../../site/geschiedenis/handelslab/routes.mjs';
 
 test('Atlaspeiljaren staan oplopend en bevatten kaart, route en bronpunten',() => {
-  assert.deepEqual(snapshots.map(item=>item.year),[125,1000,1648,1815,1923,1993]);
+  assert.deepEqual(snapshots.map(item=>item.year),[125,1000,1579,1648,1815,1923,1993]);
   for (const data of snapshots) {
     assert.ok(data.period.length>0 && data.regions.length>0 && data.route.points.length>=2);
     for (const [name,lon,lat,description,source] of data.places) {
@@ -480,16 +480,16 @@ test('Citaten van Coen en Equiano: hoogstens één zin, met exacte vindplaats',(
   assert.match(tasks.find(t => /Equiano/.test(t.setup)).source.quote.cite,/1789.*hoofdstuk 2/);
 });
 
-test('Grenzen door de tijd: oude atlaskaarten alleen bij 125, 1000 en 1648, met bron en bestaand beeld',async () => {
+test('Grenzen door de tijd: oude atlaskaarten alleen bij 125, 1000, 1579 en 1648, met bron en bestaand beeld',async () => {
   const {oudeKaarten,bronregel} = await import('../../site/geschiedenis/tijdreislab/oude-kaarten.mjs');
   const {existsSync,statSync} = await import('node:fs');
-  assert.deepEqual(Object.keys(oudeKaarten).map(Number),[125,1000,1648]);
+  assert.deepEqual(Object.keys(oudeKaarten).map(Number),[125,1000,1579,1648]);
   for (const [jaar,kaart] of Object.entries(oudeKaarten)) {
     assert.ok(snapshots.some(({year})=>year===+jaar));
     const pad = new URL(`../../site/geschiedenis/tijdreislab/${kaart.bestand}`,import.meta.url);
     assert.ok(existsSync(pad),kaart.bestand);
     assert.ok(statSync(pad).size < 900*1024,kaart.bestand);
-    assert.ok(kaart.titel && kaart.vertaling && kaart.opdracht && kaart.breed > kaart.hoog);
-    assert.match(bronregel(kaart),/^W\.R\. Shepherd, Historical Atlas \(1926\), p\. \d+-\d+; scan Perry-Castañeda Library, University of Texas; publiek domein$/);
+    assert.ok(kaart.titel && kaart.vertaling && kaart.opdracht && kaart.breed > 0 && kaart.hoog > 0);
+    assert.match(bronregel(kaart),/^W\.R\. Shepherd, Historical Atlas \(192[36]\), p\. \d+(-\d+)?; scan Perry-Castañeda Library, University of Texas; publiek domein$/);
   }
 });

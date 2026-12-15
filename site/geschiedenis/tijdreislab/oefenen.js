@@ -17,12 +17,13 @@ const vakJaren = ['tot 3000 v.C.','3000 v.C. – 500','500 – 1000','1000 – 1
 const aanwijzing = {
   125:'Je ziet één rijk rond de hele Middellandse Zee, met de noordgrens bij de Rijn. Dat is het Romeinse Rijk.',
   1000:'Je ziet West-Francië en het Ottoonse rijk. Die rijken ontstonden toen het rijk van Karel de Grote werd verdeeld.',
+  1579:'Je ziet twee unies: één in het noorden en één in het zuiden. Zo kozen de gewesten in 1579 een kant in de Opstand tegen Filips II.',
   1648:'Je ziet de Republiek naast de Spaanse Nederlanden. Spanje erkende de Republiek in 1648.',
   1815:'Noord en zuid vormen samen één koninkrijk. Dat gebeurde na de val van Napoleon in 1815.',
   1923:'Polen staat weer op de kaart en Oost-Pruisen ligt los van Duitsland. Zo zag Europa eruit na de Eerste Wereldoorlog.',
   1993:'Duitsland is één land en de oostgrens ligt bij de rivier de Oder. Dat is na de hereniging van 1990.'
 };
-const kijkUitsnede = {125:'europa',1000:'europa',1648:'lage',1815:'lage',1923:'europa',1993:'europa'};
+const kijkUitsnede = {125:'europa',1000:'europa',1579:'lage',1648:'lage',1815:'lage',1923:'europa',1993:'europa'};
 
 // Perioden uit de examenstof vmbo GS/K/10: de staatkundige kaart van Europa per periode.
 export const perioden = [
@@ -87,6 +88,25 @@ const kaartLezen = [
       luik:'Dit is het prinsbisdom Luik. Een bisschop bestuurde het. Het hoorde niet bij de Republiek en niet bij Spanje.'},
     hint:'De Republiek lag in het noorden, aan de Noordzee en de Zuiderzee.',
     why:'De Republiek der Zeven Verenigde Nederlanden lag in het noorden. Spanje erkende haar in 1648 bij de Vrede van Münster.'}),
+  has(1579) && area(1579,'Unie van Atrecht') && klik(1579,'lage','power',{
+    title:'Twee unies in 1579',setup:'Je ziet de Lage Landen in 1579. Er staan drie letters op de kaart.',
+    prompt:'Klik het gebied van de Unie van Atrecht.',
+    targets:[{id:'atrecht',at:[3.7,50.42],area:area(1579,'Unie van Atrecht')},
+      {id:'utrecht',at:[5.7,52.15],area:area(1579,'Unie van Utrecht')},{id:'brabant',at:[5.2,51.45]}],
+    correct:'atrecht',
+    mis:{utrecht:'Dit is de Unie van Utrecht. Deze gewesten in het noorden wilden verder strijden tegen Filips II.',
+      brabant:'Dit is Brabant. Brabant als geheel hoorde in 1579 bij geen van beide unies. Wel sloten Brabantse steden als Antwerpen en Breda zich aan bij Utrecht.'},
+    hint:'Atrecht heet in het Frans Arras. Die stad ligt in het zuiden, in Artesië.',
+    why:'De Unie van Atrecht lag in het zuiden: Artesië, Henegouwen en Waals-Vlaanderen. Deze gewesten verzoenden zich in 1579 met Filips II.'}),
+  has(1579,1648) && region(1579,'Breda (Unie van Utrecht)') && {
+    title:'Welke stad bleef?',setup:'De gekleurde vlakken tonen 1579. De streeplijnen tonen 1648. Zoom in om de gearceerde cirkels goed te zien.',
+    state:at(find(1579),'lage','power',find(1648)),alternate:{label:'Bekijk alleen 1648',state:at(find(1648),'lage','power')},
+    steps:[{kind:'keuze',prompt:'De gearceerde cirkels zijn steden die in 1579 kort bij de Unie van Utrecht hoorden. Welke van deze steden lag in 1648 in de Republiek?',
+      answers:[opt('Breda'),opt('Antwerpen','Antwerpen ligt buiten de streeplijn om de Republiek. In 1648 was de stad Spaans.'),
+        opt('Venlo','Venlo lag in 1648 in Opper-Gelre. Dat gebied bleef Spaans. Kijk naar de streeplijn langs de Maas.')],correct:0,
+      hint:'Zoek de streeplijn van 1648 om de Republiek. Welke cirkel ligt daarbinnen?',
+      why:'Breda lag in 1648 in de Republiek. Antwerpen, Gent, Brugge, Ieper en Venlo hoorden in 1648 bij de Spaanse Nederlanden.'}]
+  },
   has(125) && klik(125,'lage','power',{
     title:'De Romeinse grens',setup:'Je ziet de Lage Landen rond het jaar 125. Er staan drie letters op de kaart.',
     prompt:'Klik het gebied dat rond 125 binnen het Romeinse Rijk lag.',
