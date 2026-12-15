@@ -8300,5 +8300,25 @@
       "nederlands/taallabs/klankmaker/app.js",
       "img/klankmaker.jpg"
     ]
+  },
+  {
+    "id": "taallab-voorlezen",
+    "publicatiedatum": null,
+    "titel": "Grammatica en spelling: luister naar de zin",
+    "omschrijving": "In de grammaticalabs van Engels, Frans en Duits en in de spellinglabs van Nederlands hoor je na je antwoord de goede zin. Ook de voorbeelden in Uitleg kun je beluisteren.",
+    "vak": "engels",
+    "lab": "engels/grammatica/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1661
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "gedeeld/taallab.js",
+      "engels/grammatica/index.html"
+    ]
   }
 ]

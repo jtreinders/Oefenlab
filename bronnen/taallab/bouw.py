@@ -21,6 +21,15 @@ SITE = Path(__file__).resolve().parents[2] / 'site'
 
 INVULLEN = 'Hoofdletters en extra spaties tellen niet mee. Een spelfout telt wel als fout, ook een vergeten accent of umlaut; de feedback laat het goede antwoord zien.'
 
+# Voorleesstem per taal (bronnen/taallab/bouw-audio.mjs).
+STEMNAAM = {'en': 'Cori (Brits-Engels, CC-BY 4.0)', 'fr': 'Siwis (CC-BY 4.0)', 'de': 'Thorsten (CC0)', 'nl': 'Pim (CC0)'}
+
+
+def voorlezen(t):
+    return (f'\n    <p><b>Voorlezen.</b> Na het antwoord kan de leerling de goede zin beluisteren. Ook de voorbeelden in Uitleg hebben een luisterknop. '
+            f'De stem is <a href="https://github.com/rhasspy/piper">Piper</a> · {STEMNAAM[t["taal"]]}: een computerstem, vooraf opgenomen. Er wordt niets verstuurd.</p>')
+
+
 def _taal(taal, bijv, naam):
     return {'taal': taal, 'bijv': bijv, 'naam': naam, 'map': 'grammatica', 'sub': f'{bijv} grammatica', 'van': 'de grammatica',
             'alles': 'Grammatica: alles', 'alles_van': f'de {bijv.lower()} grammatica', 'andere': f'de {bijv} grammatica', 'invullen': INVULLEN}
@@ -223,7 +232,7 @@ def pagina(vak, lab, kop, onder, beschrijving):
   <details class="card docent uitklap">
     <summary>Voor de docent: aanpak, zinnen en grenzen</summary>
     <p><b>Opbouw.</b> {opbouw}</p>
-    <p><b>Zinnen.</b> De zinnen zijn voor Oefenlab geschreven met een AI-assistent (Claude) en nog niet door een docent {t['naam']} nagekeken. Aantal zinnen: <span id="docent-aantal"></span>. Ziet u een fout? Geef die door aan de maker van de site.</p>{invullen}
+    <p><b>Zinnen.</b> De zinnen zijn voor Oefenlab geschreven met een AI-assistent (Claude) en nog niet door een docent {t['naam']} nagekeken. Aantal zinnen: <span id="docent-aantal"></span>. Ziet u een fout? Geef die door aan de maker van de site.</p>{invullen}{voorlezen(t)}
     <p><b>Privacy.</b> De voortgang staat alleen in deze browser (localStorage). Er wordt niets verstuurd.</p>
     <div class="actions"><button type="button" class="btn sec" id="wis-voortgang">Wis mijn voortgang</button></div>
     <p class="small" id="docent-status" role="status"></p>
@@ -300,7 +309,7 @@ def pagina_alles(vak):
     <summary>Voor de docent: aanpak, zinnen en grenzen</summary>
     <p><b>Opbouw.</b> Alle onderdelen van {t['alles_van']} voor de onderbouw in één lab. Kies bovenaan een onderdeel. Elk onderdeel bestaat ook als klein lab met een eigen tegel; de voortgang is dezelfde. Uitleg geeft de regel met voorbeelden. Oefenen heeft drie stappen: herkennen (aanklikken), kiezen en zelf invullen. Een ronde is tien zinnen; acht zonder fout is <i>gehaald</i>. Na een fout krijgt de leerling een hint en één nieuwe poging (niet bij een keuze uit twee). Vrij proberen geeft feedback zonder score. Kies <i>Alle onderdelen door elkaar</i> om te mengen. In Oefenen krijgen onderdelen met fouten voorrang in de volgende mixronde. <i>Grammatica in context</i> gebruikt eigen korte boodschappen voor zinsontleding, woordsoorten, tijden, foutenanalyse en woordvolgorde.</p>
     <p><b>Delen.</b> Een link naar één onderdeel: voeg <code>?onderdeel=</code> met de naam van het kleine lab toe, bijvoorbeeld <code>index.html?onderdeel={labs[0][1]}</code>.</p>
-    <p><b>Zinnen.</b> De zinnen zijn voor Oefenlab geschreven met een AI-assistent (Claude) en nog niet door een docent {t['naam']} nagekeken. Aantal zinnen in dit onderdeel: <span id="docent-aantal"></span>. Ziet u een fout? Geef die door aan de maker van de site.</p>
+    <p><b>Zinnen.</b> De zinnen zijn voor Oefenlab geschreven met een AI-assistent (Claude) en nog niet door een docent {t['naam']} nagekeken. Aantal zinnen in dit onderdeel: <span id="docent-aantal"></span>. Ziet u een fout? Geef die door aan de maker van de site.</p>{voorlezen(t)}
     <p><b>Invullen.</b> {t['invullen']}</p>
     <p><b>Privacy.</b> De voortgang staat alleen in deze browser (localStorage). Er wordt niets verstuurd. <i>Wis mijn voortgang</i> wist hier de voortgang van alle onderdelen.</p>
     <div class="actions"><button type="button" class="btn sec" id="wis-voortgang">Wis mijn voortgang</button></div>

@@ -1,0 +1,2 @@
+// Gemaakt door bronnen/taallab/bouw-audio.mjs: zinnen van dit lab met een voorleesbestand in audio/werkwoordstijden/<sleutel>.mp3.
+export default ["127464d4","1a0c8284","21e44587","2b325445","3139430b","36b4cb83","432a395e","44bd72fb","6d5e8070","6e7aace9","715a164c","762ce9c9","7874431a","7a19574f","876f7d9f","8c11c94f","9020e4f0","a6e87af3","b6f9907b","c299106f","c7bc6f78","c9122813","d512b9cd","d7269de7","db255cff","db952a89","eac8af46"];
