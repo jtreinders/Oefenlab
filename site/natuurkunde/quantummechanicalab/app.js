@@ -1,5 +1,6 @@
 import { element, knop } from './beeld.js';
 import { spleten } from './spleten.js';
+import { onbepaaldheid } from './onbepaaldheid.js';
 import { golfpakket } from './golfpakket.js';
 import { tunneling } from './tunneling.js';
 import { put } from './put.js';
@@ -9,7 +10,7 @@ import { lesstof, oefenvragen } from './lesstof.js';
 import { oefenbeeld } from './oefenbeeld.js';
 
 const $ = id => document.getElementById(id);
-const makers = { spleten, golfpakket, tunneling, put, orbitalen, quantumgetallen };
+const makers = { spleten, onbepaaldheid, golfpakket, tunneling, put, orbitalen, quantumgetallen };
 const tabs = [...document.querySelectorAll('[role=tab]')];
 const onderdelen = Object.keys(makers);
 const vormen = ['oefenen', 'vrij', 'uitleg'];
@@ -32,6 +33,12 @@ function selecteerOrbitaal(preset) {
   onderdeel = terugNaar;
   werkvorm = 'vrij';
   toonWerkvorm();
+  moduleKeuze.focus();
+}
+
+function naarOnderdeel(id) {
+  werkvorm = 'vrij';
+  kiesModule(onderdelen.indexOf(id));
   moduleKeuze.focus();
 }
 
@@ -84,7 +91,7 @@ function toonWerkvorm() {
   }
   if (werkvorm === 'vrij') {
     $('beeld').dataset.werkvorm = 'vrij';
-    if (!vrij.has(onderdeel)) vrij.set(onderdeel, makers[onderdeel]({}, selecteerOrbitaal));
+    if (!vrij.has(onderdeel)) vrij.set(onderdeel, makers[onderdeel]({}, selecteerOrbitaal, naarOnderdeel));
     const simulatie = vrij.get(onderdeel);
     $('module-titel').textContent = moduleKeuze.selectedOptions[0].textContent;
     $('module-doel').textContent = lesstof[onderdeel].doel;

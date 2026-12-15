@@ -1,19 +1,20 @@
 /* Vragenbank: Quantummechanica (natuurkunde, 6 vwo en hoger onderwijs)
    Eigen vragen bij het lab Quantummechanica (natuurkunde/quantummechanicalab.html), één leerdoel per onderdeel:
-   dubbelespleet, golfpakket, tunneling, deeltje in een put, atomaire orbitalen en quantumgetallen.
+   dubbelespleet, onbepaaldheid, golfpakket, tunneling, deeltje in een put, atomaire orbitalen en quantumgetallen.
    Velden: zie banken/LEESMIJ.txt. */
 (function(){
 const L=o=>['../natuurkunde/quantummechanicalab.html?onderdeel='+o+'&tab=uitleg','Oefen dit in het lab Quantummechanica'];
 
 TOETSLAB.add({
  id:'quantummechanica', vak:'natuurkunde', titel:'Quantummechanica', jaren:[6], niveaus:['vwo'],
- omschrijving:'Dubbelespleetexperiment, golfpakket en onbepaaldheid, tunneling, deeltje in een put, orbitalen als kansverdeling en quantumgetallen.',
+ omschrijving:'Dubbelespleetexperiment, onbepaaldheid, golfpakket, tunneling, deeltje in een put, orbitalen als kansverdeling en quantumgetallen.',
  foutsoorten:{
   baan:{t:'Je denkt aan een klassieke baan',tip:'In de quantummechanica beschrijft Ψ een kansverdeling. |Ψ|² geeft de kansdichtheid; een deeltje volgt geen vaste baan.'},
   evenredig:{t:'Je haalt evenredig en omgekeerd evenredig door elkaar',tip:'Kijk in de formule of de grootheid in de teller of in de noemer staat, en of er een kwadraat in zit.'},
  },
  leerdoelen:[
   {id:'spleten',t:'Je kunt het interferentiepatroon bij twee spleten uitleggen als kansverdeling en rekenen met Δy ≈ λL/d.',lab:L('spleten')},
+  {id:'onbepaaldheid',t:'Je kunt uitleggen waarom een golf niet tegelijk een scherpe plaats en een scherpe impuls heeft, en rekenen met Δx·Δp ≥ h/(4π).',lab:L('onbepaaldheid')},
   {id:'golfpakket',t:'Je kunt uitleggen wat |Ψ|² betekent, waarom een golfpakket breder wordt en wat Δx·Δp ≥ ℏ/2 zegt.',lab:L('golfpakket')},
   {id:'tunneling',t:'Je kunt uitleggen wat tunneling is, en hoe de transmissie afhangt van de breedte en hoogte van de barrière.',lab:L('tunneling')},
   {id:'put',t:'Je kunt rekenen met de energieniveaus Eₙ = n²h²/(8mL²) van een deeltje in een put, en knopen tellen.',lab:L('put')},
@@ -26,6 +27,12 @@ TOETSLAB.add({
  {id:'qm02',rtti:'T1',ld:'spleten',type:'getal',q:'Bereken Δy bij λ = 600 nm, L = 1,5 m en d = 0,30 mm. Geef je antwoord in mm.',a:3,tol:0.01,eenheid:'mm',uitleg:'Δy = λL/d = 600·10⁻⁹ × 1,5 / 0,30·10⁻³ = 3,0·10⁻³ m = 3,0 mm.'},
  {id:'qm03',rtti:'T2',ld:'spleten',type:'mc',q:'Je maakt de afstand d tussen de spleten twee keer zo groot. Wat gebeurt er met Δy?',opts:['Die wordt twee keer zo klein.','Die wordt twee keer zo groot.','Die blijft gelijk.','Die wordt vier keer zo klein.'],a:0,ftag:{1:'evenredig'},uitleg:'d staat in de noemer van λL/d.'},
  {id:'qm04',rtti:'T2',ld:'spleten',type:'mc',q:'Je meet bij welke spleet elk elektron doorgaat (padinformatie). Wat gebeurt er met het patroon?',opts:['De interferentiestrepen verdwijnen; de diffractie van elke spleet blijft.','Het patroon blijft precies gelijk.','Er komen meer strepen bij.','Er komen helemaal geen elektronen meer aan.'],a:0,uitleg:'Met onderscheidbare paden tel je de kansen op in plaats van de amplitudes.'},
+
+ /* ---------- onbepaaldheid ---------- */
+ {id:'qm25',rtti:'R',ld:'onbepaaldheid',type:'mc',q:'Een geluid duurt heel kort, zoals een klap. Wat weet je over het toonspectrum?',opts:['Het is breed: het geluid bevat veel verschillende frequenties.','Het is smal: het geluid bevat bijna één frequentie.','Het is leeg: een klap heeft geen frequenties.','Het hangt niet af van de duur van het geluid.'],a:0,uitleg:'Hoe korter het geluid, hoe groter de spreiding in frequentie. Daarom heeft een klap geen duidelijke toonhoogte.'},
+ {id:'qm26',rtti:'T1',ld:'onbepaaldheid',type:'mc',q:'Je wilt een golf maken met een smalle piek op één plaats. Wat heb je nodig?',opts:['Golven met veel verschillende golflengtes.','Eén golf met een heel precieze golflengte.','Golven met allemaal dezelfde golflengte.','Een golf met een zo klein mogelijke amplitude.'],a:0,uitleg:'Golven met verschillende golflengtes versterken elkaar op één plaats en doven elkaar daarbuiten uit. Met p = h/λ betekent dat ook een grote spreiding in impuls.'},
+ {id:'qm27',rtti:'T2',ld:'onbepaaldheid',type:'mc',q:'Van 1000 gelijk voorbereide elektronen meet je bij 500 de plaats en bij de andere 500 de impuls. Je bereidt ze daarna smaller voor (kleinere Δx, met de kleinst mogelijke Δp). Wat zie je?',opts:['De impulsmetingen liggen verder uit elkaar, ook al is geen elektron twee keer gemeten.','De impulsmetingen liggen dichter bij elkaar.','De impulsmetingen veranderen niet, want de plaatsmeting stoort ze niet.','Alle impulsmetingen geven dezelfde waarde.'],a:0,ftag:{1:'evenredig',3:'baan'},uitleg:'De spreiding hoort bij de toestand van de elektronen. Ze ontstaat niet door een storing van een eerdere meting.'},
+ {id:'qm28',rtti:'T1',ld:'onbepaaldheid',type:'getal',q:'Een elektron heeft Δx = 0,10 nm. Bereken de kleinst mogelijke Δp met Δx·Δp ≥ h/(4π) en h = 6,63·10⁻³⁴ J·s. Geef je antwoord als getal × 10⁻²⁵ kg·m/s.',a:5.28,tol:0.05,eenheid:'× 10⁻²⁵ kg·m/s',uitleg:'Δp = 6,63·10⁻³⁴ / (4π × 0,10·10⁻⁹) = 5,3·10⁻²⁵ kg·m/s.'},
 
  /* ---------- golfpakket ---------- */
  {id:'qm05',rtti:'R',ld:'golfpakket',type:'mc',q:'Wat geeft |Ψ|² aan?',opts:['De kansdichtheid om het deeltje op die plek te vinden.','De snelheid van het deeltje.','De energie van het deeltje.','De lading van het deeltje.'],a:0,ftag:{1:'baan'},uitleg:'De oppervlakte onder |Ψ|² tussen twee posities is de kans op een detectie daar.'},

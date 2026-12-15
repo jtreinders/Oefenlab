@@ -8900,5 +8900,29 @@
       "geschiedenis/industriele-revolutie/tegel.jpg",
       "img/industriele-revolutie.jpg"
     ]
+  },
+  {
+    "id": "quantummechanica-onbepaaldheid",
+    "publicatiedatum": null,
+    "titel": "Quantummechanica: ontdek de onbepaaldheid van Heisenberg",
+    "omschrijving": "Maak een toon korter, tel golven op en meet aan elektronen. Zo ontdek je waarom een deeltje niet tegelijk een scherpe plaats en een scherpe impuls heeft.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/quantummechanicalab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1709
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/quantummechanicalab.html",
+      "natuurkunde/quantummechanicalab/app.js",
+      "natuurkunde/quantummechanicalab/lesstof.js",
+      "natuurkunde/quantummechanicalab/onbepaaldheid-model.js",
+      "natuurkunde/quantummechanicalab/onbepaaldheid.js",
+      "toetslab/banken/quantummechanica.vragen.js"
+    ]
   }
 ]
