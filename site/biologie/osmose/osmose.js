@@ -128,7 +128,8 @@ function vrijBeeld() {
     const panelen = vrijPanelen();
     const vol = st.vol[st.cel];
     const tekst = KEUS.every(k => vol[k] === beginVolume) ? 'Bij de start zijn de drie cellen gelijk. Kies <strong>Speel af</strong>.'
-      : stabiel() ? 'Na een tijdje. In elk bad zijn de pijlen even dik: er gaat nu evenveel water in als uit.'
+      : stabiel() ? (plant() ? 'Na een tijdje. In elk bad zijn de pijlen even dik: er gaat nu evenveel water in als uit.'
+        : 'Na een tijdje. In zoet water is de cel gebarsten: een dierlijke cel heeft geen celwand. In de andere baden zijn de pijlen even dik.')
         : 'Het water stroomt. De dikke pijl wijst de netto richting aan.';
     toon({ beeld: tekenBaden(panelen), tekst: `<p>${tekst}</p>`, legenda: legendaTekst.cel,
       metingen: KEUS.map((k, i) => [badKort[k], toestandWoord(plant(), celToestand(plant(), panelen[i].volume))]) });
