@@ -44,6 +44,11 @@ const lesspraak = {
   'de-ritme-0': nadruk('Wir fahren morgen nach','Bonn.',''),
   'de-ritme-1': nadruk('Wir fahren','morgen','nach Bonn.')
 };
+// Alleen voor de eSpeak-versie: uitspraak met de juiste klemtoon, zonder het voorbeeld uit de Piper-stemmen te halen.
+const espeakspraak = {
+  // Onscheidbaar 'umfahren' (eromheen rijden): klemtoon op -fah-, niet op um-.
+  'de-klem-0': 'Ich [[Umf\'A:R@]] die Baustelle.'
+};
 const bronnen = [
   ['nt2',lessen.flatMap(les => les.kaarten.map(k => [k.id,'nl',k.voorbeeld]))],
   // Ook de tweede reactie van de leerling (-slot) krijgt audio: de leerling kan zijn eigen antwoord laten voorlezen.
@@ -110,7 +115,7 @@ for (const [lab, voorbeelden] of bronnen) {
         while (cursor < voorbeelden.length) {
           const [id,taal,tekst] = voorbeelden[cursor++];
           if (alleen && !alleen.has(id)) continue;
-          const bron = lesspraak[id] || tekst;
+          const bron = lesspraak[id] || espeakspraak[id] || tekst;
           await run(espeak,['-v',stemmen[taal],'-s','143',...(bron.startsWith('<speak>') ? ['-m'] : []),'-w',wav,bron]);
           await run('ffmpeg',['-loglevel','error','-y','-i',wav,'-ac','1','-b:a','32k',join(map,`${id}.mp3`)]);
         }
