@@ -8654,5 +8654,26 @@
       "scheikunde/broeikaseffect/kern.js",
       "scheikunde/broeikaseffect/straling.js"
     ]
+  },
+  {
+    "id": "osmose-ombouw",
+    "publicatiedatum": null,
+    "titel": "Osmose: drie baden, zichtbare plasmolyse en oefenen met het model",
+    "omschrijving": "Zet een plantencel of dierlijke cel in zoet, gelijk en zout water en voorspel eerst wat er gebeurt. Je ziet de celinhoud nu duidelijk loslaten van de celwand. Kies vmbo-b/k, vmbo-gt/havo of havo/vwo. Oefenen gebruikt het beeld en geeft feedback per antwoord.",
+    "vak": "biologie",
+    "lab": "biologie/osmose/osmoselab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/osmose/osmoselab.html",
+      "biologie/osmose/osmose.js",
+      "biologie/osmose/beeld.js",
+      "biologie/osmose/vragen.js",
+      "img/osmoselab.jpg"
+    ]
   }
 ]
