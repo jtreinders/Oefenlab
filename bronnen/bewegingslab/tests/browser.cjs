@@ -9,6 +9,16 @@ const {chromium} = require('playwright');
     await p.goto(`http://localhost:${poort}/natuurkunde/bewegingslab/`); await p.waitForTimeout(300);
     const keys = await p.$$eval('#vkies option', os => os.map(o => o.value));
     for (const k of keys) { await p.selectOption('#vkies', k); for (const r of await p.$$('[data-sch]')) await r.evaluate(el => { if (el.tagName === 'INPUT') { el.value = el.max; el.dispatchEvent(new Event('input')); } }); await p.click('#vgo'); await p.waitForTimeout(150); if (/NaN|undefined/.test(await p.innerHTML('#scene'))) fouten.push(W + ': NaN in ' + k); }
+    // De beeldronde hoort exact op het oude meetmodel te blijven aansluiten.
+    await p.selectOption('#vkies', 'scooter');
+    await p.locator('#scene [data-fototype=live] [data-bewegingsbeeld=scooter]').waitFor();
+    await p.locator('#terug').press('End');
+    const actuele = p.locator('#scene [data-fototype=live]');
+    const gemeten = Number(await actuele.getAttribute('data-meetpunt'));
+    const toestand = await p.evaluate(() => Bewegingslab.toestand().P);
+    if (Math.abs(gemeten - (toestand.vb * toestand.t + .5 * toestand.a * toestand.t ** 2)) > 1e-8)
+      throw Error('Beeldanker wijkt af van meetmodel');
+    if (!await p.locator('#scene [data-fototype=flits][filter]').count()) throw Error('Flitslaag ontbreekt');
     // alle tien onderdelen: een volledige ronde goed beantwoorden
     for (let lv = 1; lv <= 10; lv++) {
       await p.evaluate(() => Bewegingslab.kiesTab('oefen')); await p.click(`[data-start="${lv}"]`);

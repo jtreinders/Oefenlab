@@ -8742,5 +8742,38 @@
       "aardrijkskunde/verdieping/beelden/weer-warmtefront.webp",
       "aardrijkskunde/verdieping/inhoud.js"
     ]
+  },
+  {
+    "id": "bewegingsdiagrammen-beeldronde",
+    "publicatiedatum": null,
+    "titel": "Bewegingsdiagrammen: scherpere stroboscoopbeelden",
+    "omschrijving": "Zeven realistischere bewegingssituaties met heldere meetpunten en oudere flitsbeelden die minder over elkaar vallen. Meetlat, grafieken en oefeningen blijven interactief.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/bewegingslab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1705
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "img/bewegingslab.jpg",
+      "natuurkunde/bewegingslab/app.js",
+      "natuurkunde/bewegingslab/beeld.js",
+      "natuurkunde/bewegingslab/beeld/atletiek.webp",
+      "natuurkunde/bewegingslab/beeld/auto.webp",
+      "natuurkunde/bewegingslab/beeld/bal.webp",
+      "natuurkunde/bewegingslab/beeld/fiets.webp",
+      "natuurkunde/bewegingslab/beeld/fietspad.webp",
+      "natuurkunde/bewegingslab/beeld/hoogte.webp",
+      "natuurkunde/bewegingslab/beeld/loper-a.webp",
+      "natuurkunde/bewegingslab/beeld/loper-b.webp",
+      "natuurkunde/bewegingslab/beeld/loper-start.webp",
+      "natuurkunde/bewegingslab/beeld/luchtkar.webp",
+      "natuurkunde/bewegingslab/beeld/scooter.webp",
+      "natuurkunde/bewegingslab/beeld/weg.webp"
+    ]
   }
 ]
