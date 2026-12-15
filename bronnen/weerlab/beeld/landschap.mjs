@@ -46,13 +46,32 @@ export function tekenLandschap(svg, res, opties) {
     <marker id="wl-pijl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1d4f9a"/></marker>
     <marker id="wl-pijl-inkt" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#16233b"/></marker>`;
 
+  // De illustratielagen volgen de modelcontour; ze veranderen geen modelwaarden.
+  const contour = `M${kust} ${ZEE} ` + prof.filter(p => p.x >= DOORSNEDE.kust).map(p => `L${X(p.x).toFixed(1)} ${Y(p.h).toFixed(1)}`).join(' ') + ` L${BREEDTE} ${ZEE} Z`;
+  el('path', {d: contour}, el('clipPath', {id: 'wl-reliefmasker'}, defs));
+  const raster = (naam, x, y, width, height, ouder, extra = {}) => el('image', {
+    href: `beeld/assets/${naam}.webp`, x, y, width, height, preserveAspectRatio: 'none',
+    'pointer-events': 'none', ...extra
+  }, ouder);
+
+  const uitsnede = (naam, bron, x, y, width, height, ouder, extra = {}) => {
+    const vak = el('svg', {x, y, width, height, viewBox: bron.join(' '),
+      preserveAspectRatio: 'none', overflow: 'hidden', 'pointer-events': 'none', ...extra}, ouder);
+    return raster(naam, 0, 0, naam === 'bodem' ? 1600 : 1672, naam === 'bodem' ? 900 : 941, vak);
+  };
+
   // Laag 1 — decor (rekent niet mee)
   el('rect', {width: BREEDTE, height: HOOGTE, fill: 'url(#wl-lucht)'}, svg);
   el('path', {d: `M${kust} ${ZEE} Q420 ${ZEE - 46} 600 ${ZEE - 28} T1000 ${ZEE - 40} L1000 ${ZEE} Z`, fill: '#dfe8d6', opacity: .75}, svg);
 
+  raster('lucht', 0, 0, BREEDTE, ZEE + 12, svg, {opacity: .44});
+  el('path', {d: `M${kust} ${ZEE} Q420 ${ZEE - 38} 600 ${ZEE - 22} T1000 ${ZEE - 32} L1000 ${ZEE} Z`, fill: '#678582', opacity: .20}, svg);
+
   // Laag 2 — terrein en ondergrond
   el('rect', {y: ZEE, width: BREEDTE, height: HOOGTE - ZEE, fill: '#e9dcc2'}, svg);
   for (const d of [34, 70, 108]) el('path', {d: `M${kust} ${ZEE + d} Q600 ${ZEE + d - 10} 1000 ${ZEE + d + 5}`, stroke: '#cdbb95', 'stroke-width': 1.5, fill: 'none'}, svg);
+  uitsnede('bodem', [0,650,1600,250], kust, ZEE, BREEDTE-kust, HOOGTE-ZEE, svg);
+  el('rect', {x:kust, y:ZEE, width:BREEDTE-kust, height:HOOGTE-ZEE, fill:'#fff3df', opacity:.25}, svg);
   if (lagen.grond) {
     const g = el('g', {'data-onderdeel': 'grondwater', class: 'wl-klik', tabindex: 0, role: 'button', 'aria-label': 'Grondwater'}, svg);
     el('path', {d: `M${kust} ${ZEE + 44} Q600 ${ZEE + 36} 1000 ${ZEE + 50} L1000 ${HOOGTE} L${kust} ${HOOGTE} Z`, fill: '#bcd6ee'}, g);
@@ -68,6 +87,11 @@ export function tekenLandschap(svg, res, opties) {
   const berg = el('g', {'data-onderdeel': 'berg', class: 'wl-klik', tabindex: 0, role: 'button', 'aria-label': 'Berg'}, svg);
   el('path', {d: `M${kust} ${ZEE} ` + prof.filter(p => p.x >= DOORSNEDE.kust).map(p => `L${X(p.x).toFixed(1)} ${Y(p.h).toFixed(1)}`).join(' ') + ` L${BREEDTE} ${ZEE} Z`,
     fill: 'url(#wl-land)', stroke: '#5d6b52', 'stroke-width': 1.3}, berg);
+  if (H > 0) {
+    const relief = el('g', {'clip-path': 'url(#wl-reliefmasker)', 'pointer-events': 'none'}, berg);
+    uitsnede('relief-gematigd', [960,475,700,340], kust, Y(H)-5, BREEDTE-kust, Math.max(230,ZEE-Y(H)+8), relief, {opacity:.88});
+    el('path', {d: contour, fill: 'none', stroke: '#234538', 'stroke-width': 2.2}, relief);
+  }
   if (sneeuwgrens !== null && H > sneeuwgrens + 20) {
     const top = prof.filter(p => p.h >= sneeuwgrens);
     el('path', {'data-sneeuw': 'ja', d: `M${X(top[0].x)} ${Y(sneeuwgrens)} ` + top.map(p => `L${X(p.x).toFixed(1)} ${Y(p.h).toFixed(1)}`).join(' ') + ` L${X(top.at(-1).x)} ${Y(sneeuwgrens)} Z`,
@@ -75,6 +99,10 @@ export function tekenLandschap(svg, res, opties) {
   }
   const zee = el('g', {'data-onderdeel': 'zee', class: 'wl-klik', tabindex: 0, role: 'button', 'aria-label': 'Zee'}, svg);
   el('rect', {y: ZEE, width: kust + 2, height: HOOGTE - ZEE, fill: 'url(#wl-zee)'}, zee);
+  for(let i=0;i<180;i++){
+    const x=(i*117.31)%kust, y=ZEE+3+(i*19.79)%(HOOGTE-ZEE-6), l=Math.min(kust-x,3+(i%11)*1.8);
+    el('path',{d:`M${x.toFixed(1)} ${y.toFixed(1)}q${(l*.5).toFixed(1)} -1 ${l.toFixed(1)} 0`,stroke:i%3===0?'#d8fbf2':'#174e75','stroke-width':.85,opacity:.32,fill:'none'},zee);
+  }
   for (let i = 0; i < 4; i++) el('path', {d: `M${20 + i * 55} ${ZEE + 14 + i * 10} q12 -5 24 0 t24 0`, stroke: '#fff', 'stroke-width': 1.4, fill: 'none', opacity: .75}, zee);
   tekst('Zee', 22, ZEE + 70, {'font-weight': 700, 'font-size': 17}, zee);
   // rivier: van de helling naar zee
@@ -85,11 +113,16 @@ export function tekenLandschap(svg, res, opties) {
   if (!smal) tekst('rivier', kust + 30, ZEE + 20, {'font-size': 13}, riv);
   // bos op de helling aan zeezijde en in het binnenland
   const bos = el('g', {'data-onderdeel': 'bos', class: 'wl-klik', tabindex: 0, role: 'button', 'aria-label': 'Bos'}, svg);
-  for (const km of [13.6, 15, 16.4, 37.5, 39.5, 41.5, 44]) {
-    const g = el('g', {transform: `translate(${X(km).toFixed(1)} ${Y(terreinhoogte(km, H)).toFixed(1)})`}, bos);
-    el('rect', {x: -2, y: -7, width: 4, height: 7, fill: '#6b5233'}, g);
-    el('circle', {cy: -14, r: 10, fill: '#5f8f4e'}, g);
-    el('circle', {cx: 4, cy: -17, r: 6, fill: '#78a865'}, g);
+  for (let i = 0; i < 42; i++) {
+    // Meerdere overlappende bosgroepjes; positie blijft exact op het modeloppervlak.
+    const km = i < 18 ? 12.8 + i * .30 : 35.2 + (i - 18) * .55;
+    const h = terreinhoogte(km, H);
+    if (h > 1700 || h >= (sneeuwgrens ?? Infinity)) continue;
+    const maat = 14 + (i * 13 % 15);
+    const boom = el('svg', {x: X(km)-maat*.44, y: Y(h)-maat+2, width: maat*.88, height: maat,
+      viewBox: `${(i%4)*25} 0 25 64`, preserveAspectRatio: 'none', overflow: 'hidden'}, bos);
+    raster('begroeiing-atlas', 0, 0, 100, 100, boom);
+    el('rect',{x:(i%4)*25,y:0,width:25,height:64,fill:'transparent'},boom);
   }
 
   // Laag 3 — processen
@@ -105,10 +138,12 @@ export function tekenLandschap(svg, res, opties) {
     const wolk = res.punten.filter(p => p.rv >= 99.5 && (p.zone === 'loef' || p.c > 0) && p.z > 0);
     if (wolk.length) {
       const g = el('g', {'data-onderdeel': 'wolk', class: 'wl-klik', tabindex: 0, role: 'button', 'aria-label': 'Wolk'}, svg);
-      for (const pass of [0, 1]) wolk.forEach((p, i) => {
-        if (i % 2) return;
-        const r = 17 + 5 * Math.sin(i * 1.7);
-        el('circle', {cx: X(p.x).toFixed(1), cy: (Y(p.z) - r * .55).toFixed(1), r: (pass ? r - 1.6 : r).toFixed(1), fill: '#fff', stroke: pass ? 'none' : '#9aa6b6', 'stroke-width': 1.2}, g);
+      wolk.forEach((p, i) => {
+        if (i !== 0 && i !== wolk.length-1 && i % 4) return;
+        const w = 65 + 12 * Math.sin(i * 1.7), h = w * .51;
+        const x = X(p.x), y = Y(p.z);
+        el('ellipse', {cx:x,cy:y-h*.32,rx:w*.34,ry:h*.23,fill:'#c0d0df',opacity:.72},g);
+        raster('wolk',x-w/2,y-h*.78,w,h,g);
       });
     }
     const max = Math.max(0.02, ...res.punten.map(p => p.regen));
@@ -148,7 +183,10 @@ export function tekenLandschap(svg, res, opties) {
   el('rect', {x: ax - (smal ? 120 : 80), y: ZEE - (smal ? 120 : 78), width: smal ? 240 : 160, height: smal ? 80 : 46, rx: 8, fill: '#fff', opacity: .92, stroke: '#c9d4e5'}, achter);
   tekst(woorden.vocht(s.rvEind), ax, ZEE - (smal ? 70 : 50), {'font-size': 14, 'font-weight': 700, 'text-anchor': 'middle'}, achter);
   if (!smal) tekst(`en ${woorden.warmteZin(s.tempEind - res.invoer.temperatuur, res.invoer.wind)}`, ax, ZEE - 34, {'font-size': 12, 'text-anchor': 'middle', fill: 'var(--ol-soft)'}, achter);
-  if (!smal) tekst('hoogte sterk overdreven · doorsnede 50 km', BREEDTE - 8, HOOGTE - 8, {'font-size': 11, fill: 'var(--ol-soft)', 'text-anchor': 'end'});
+  if (!smal) {
+    el('rect',{x:758,y:HOOGTE-22,width:237,height:19,rx:4,fill:'#fff',opacity:.93,'pointer-events':'none'},svg);
+    tekst('hoogte sterk overdreven · doorsnede 50 km', BREEDTE - 9, HOOGTE - 8, {'font-size': 11, fill: 'var(--ol-soft)', 'text-anchor': 'end'});
+  }
 
   // Laag 4 — markering bij de uitleg
   if (uitlegDoel) {

@@ -171,3 +171,11 @@ body[data-werkvorm="oefenen"][data-deel="berg"] #deel-berg{display:none}
 .wl-procesfocus > div { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 6px; }
 .wl-procesfocus select { width: 100%; min-height: 44px; }
 .wl-procesfocus p { margin: 0; font-size: .9rem; }
+
+/* Extra ruimtelijke voorbeelden: los van het rekenmodel, ook op mobiel. */
+.wl-ruimtelijk{margin:.65rem 0;padding:.65rem;border:1px solid #c2d2c8;border-radius:.65rem}
+.wl-ruimtelijk summary{font-weight:700;cursor:pointer}
+.wl-impressies{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:.8rem;margin:.7rem 0}
+.wl-impressies figure{margin:0;min-width:0}
+.wl-impressies img{width:100%;height:auto;display:block;border-radius:.45rem}
+.wl-impressies figcaption{font-size:.875rem;line-height:1.35;margin-top:.35rem}

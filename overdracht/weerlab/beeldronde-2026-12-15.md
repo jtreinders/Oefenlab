@@ -1,0 +1,12 @@
+# Weer en klimaat: realistische beeldronde (15 december 2026)
+
+JT heeft alle drie beeldrondes goedgekeurd: berg/regen en waterkringloop, vijf regionale landschappen, weersystemen.
+
+- Berg en regen: het modelcontour blijft exact het model volgen. Reeds aanwezige hoogwaardige terrein-, bodem-, vegetatie- en wolkenillustraties worden op de SVG-lagen toegepast. Positie en hoeveelheid van regen/sneeuw, windrichting, temperatuur en interactieve onderdelen blijven berekend. In de panoramische waterkringloop is de aansluiting zee en land verfijnd. De nieuwe hoofdpaginategel is een AI-illustratie van een mogelijk loef/lij-landschap, geen weerberekening.
+- Regio's: afgeplatte en eroderende zandsteenheuvels, wadi, duinen en echte diffuse AI-materiaaltextuur in Sahara; kalksteen en meer natuurlijk gevormde olijfbomen in Griekenland (zomer/winter), rimpels in de sneeuw en firn/ijs in het binnenland van Groenland. Amazone en Canada behouden hun bestaande goede modelscènes. Alle vijf regio's krijgen een afzonderlijk uitklapbaar realistisch sfeerbeeld; Griekenland en Canada een zomer/winter-paar. Deze acht nieuwe WebP's zijn AI-illustraties van representatieve landschappen, geen foto's en geen modeluitvoer. Ze veranderen niet met de instellingen; daarvoor dient steeds het interactieve model erboven.
+- Weersystemen: vier lokale transparante AI-illustraties voor cumulonimbus, nimbostratus, mooiweerwolken en de Nederlandse landschapsstrook. Fronthelling, passage, druk en neerslag blijven dynamisch. Bij ontbrekende beelden blijft het oorspronkelijke getekende beeld beschikbaar. Klimaatgrafieken, data, vragen, kaartprojectie en Köppen-/GPCP-lagen zijn ongewijzigd.
+- Bronbestanden en site-output gelijkgetrokken (.mjs naar .js, bestaande SEO-blok behouden); alle nieuwe weerlab-WebP's ook in bronmap. Geen wijzigingen aan hosting/publicatie of gedeelde engine.
+
+## Controle
+
+Chromium lokaal op 390 en 1280 px: berg 0/1500/3000 m, omgekeerde wind, sneeuw/regen en verborgen wolkenlaag, selecteerbaar zeeonderdeel; vier kringloopscenario's, mobiele kustfocus; alle vijf regio's, dag 30, zomer/winter Griekenland/Canada, onderlinge vergelijking, detailillustraties laden; Weersystemen drie typen, passage m.b.v. toetsenbord, reduced motion, fallback bij alle vier ontbrekende assets en onveranderde klimaatgrafiek. Geen JS-fouten of horizontale overflow in deze controles. Docentvalidatie en fysiek iPad/Safari zijn niet uitgevoerd.

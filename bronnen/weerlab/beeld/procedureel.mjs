@@ -219,8 +219,25 @@ export const PLANTVORMEN = {
   // Olijfboom: korte, kronkelige stam, ronde grijsgroene kroon.
   olijf(c, b, h, kl, n) {
     const basis = rgb(kl), licht = meng(basis, [235, 235, 210], .35), donker = meng(basis, [30, 35, 25], .5);
-    c.strokeStyle = '#5f5446'; c.lineWidth = b * .06; c.beginPath(); c.moveTo(b * .5, h); c.quadraticCurveTo(b * .42, h * .78, b * .5, h * .58); c.stroke();
-    for (let i = 0; i < 26; i++) { const a = n(i) * 6.28, r = Math.sqrt(n(i + 30)) * .3; blob(c, b * (.5 + Math.cos(a) * r), h * (.4 + Math.sin(a) * r * .7), b * (.07 + .05 * n(i + 60)), basis, licht, donker); }
+    const stam = b * (.37 + .22 * n(205));
+    c.lineCap = 'round';
+    const krom = (kleur, breedte, verschuif = 0) => {
+      c.strokeStyle = kleur; c.lineWidth = b * breedte; c.beginPath();
+      c.moveTo(stam + verschuif, h * .97); c.bezierCurveTo(stam - b * .10, h * .79, stam + b * .17, h * .73, stam + b * .04, h * .55); c.stroke();
+    };
+    krom('#4b4235', .063); krom('#9c9076', .020, -b * .009);
+    for (let k = 0; k < 5; k++) {
+      const x = b * (.18 + .16 * k + .08 * (n(k+40)-.5)), y = h * (.29 + .22 * n(k+50));
+      c.strokeStyle = '#71634f'; c.lineWidth = b * .025; c.beginPath();
+      c.moveTo(stam, h * .69); c.quadraticCurveTo(x, h * .63, x, y); c.stroke();
+      for (let i = 0; i < 17; i++) {
+        const j = k * 31 + i, a = n(j) * Math.PI * 2, r = Math.sqrt(n(j+303));
+        const px = x + Math.cos(a) * r * b * .15, py = y + Math.sin(a) * r * h * .14;
+        blob(c, px, py, b * (.025 + .042*n(j+117)), basis, licht, donker);
+        c.strokeStyle = css(licht, .55); c.lineWidth = Math.max(.6,b*.008); c.beginPath();
+        c.moveTo(px-b*.018,py);c.lineTo(px+b*.018,py-h*.014);c.stroke();
+      }
+    }
   },
   // Cipres: smalle, donkere zuil.
   cipres(c, b, h, kl, n) {

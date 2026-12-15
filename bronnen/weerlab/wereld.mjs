@@ -136,6 +136,20 @@ let stopMoleculen=null,moleculen=null;
 const MOLECUULPROCES={verdamping:'verdamping',transpiratie:'verdamping',condensatie:'condensatie'};
 const molKnop=id=>MOLECUULPROCES[id]?` <button type="button" class="mol-open" data-mol-open="${MOLECUULPROCES[id]}">Zoom in op de moleculen</button>`:'';
 function koppelMolKnoppen(){document.querySelectorAll('[data-mol-open]').forEach(k=>k.onclick=()=>{moleculen?.kies(k.dataset.molOpen);$('#regio-moleculen').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});});}
+// Ruimtelijke illustraties zijn een losse indruk van het klimaat, geen invoer of uitvoer van de waterbalans.
+const IMPRESSIES = {
+ amazone:[['amazone','Tropisch regenwoud met een brede rivier en dicht, gelaagd bladerdak.']],
+ sahara:[['sahara','Droog dal met zandduinen, rotsen en weinig begroeiing.']],
+ griekenland:[['griekenland-zomer','Zomer: droge beek, warme rotshellingen en olijfbomen.'],['griekenland-winter','Winter: dezelfde kust, meer neerslag, groenere kruiden en stromende beek.']],
+ canada:[['canada-zomer','Zomer: open meren en naaldbossen met lichte loofbomen.'],['canada-winter','Winter: sneeuw op grond en bomen, de meren zijn bevroren.']],
+ groenland:[['groenland','Binnenland van de ijskap: windvormen in de sneeuw en gelaagd ijs, zonder zee.']]
+};
+function regioImpressie(id) {
+ const items=IMPRESSIES[id] || [];
+ if(!items.length)return '';
+ return `<details class="wl-ruimtelijk"><summary>Bekijk het landschap in meer detail</summary><div class="wl-impressies">${items.map(([bestand,beschrijving])=>`<figure><img src="beeld/assets/impressie-${bestand}.webp" alt="${beschrijving}" loading="lazy" decoding="async"><figcaption>${beschrijving}</figcaption></figure>`).join('')}</div><p class="ol-muted">AI-illustraties van representatieve landschappen, geen foto's of berekende momentopnamen. Gebruik het model bovenaan om de invloed van je instellingen te onderzoeken.</p></details>`;
+}
+
 function regioHTML(p){
  const lijst=scenesVoor(p.id),sc=sceneVan(p.id);
  const seizoenen=lijst.length>1&&!jaarModus(p.id)&&!waterproef?`<div class="atlas-seizoen" role="group" aria-label="Seizoen">${lijst.map(s=>`<button type="button" data-seizoen="${s.geo.seizoen}" aria-pressed="${s===sc}">${SEIZOENNAAM[s.geo.seizoen]}</button>`).join('')}</div>`:'';
@@ -144,6 +158,7 @@ function regioHTML(p){
  ${sc?`<figure class="atlas-landschap"><div class="atlas-scenekop"><span>${soort('Schematisch')} Getekend landschap</span>${seizoenen}</div>
  <div class="atlas-scenevak"><svg id="regio-scene" viewBox="0 0 1600 900" role="img" aria-labelledby="regio-scene-titel"><title id="regio-scene-titel"></title></svg><p class="atlas-laden" id="regio-laden" role="status">Het landschap wordt getekend…</p></div>
  <figcaption id="regio-onderschrift"></figcaption></figure>
+ ${regioImpressie(p.id)}
  ${waterproef&&WATERPROFIELEN[p.id]?'<section id="water-onderzoek" class="water-onderzoek"></section>':''}
  ${!waterproef&&WATERPROFIELEN[p.id]?`<p class="atlas-onderzoeklink"><a href="?onderzoek=regio#regio=${p.id}">Onderzoek dit landschap: verander zelf de variabelen →</a> <span>${soort('Berekend onderwijsmodel')} Regen, verdamping, bodemwater en afvoer over 30 dagen.</span></p>`:''}
  ${waterproef?`<p><a href="index.html?deel=wereld#regio=${p.id}">← Alleen het getekende landschap, zonder model</a></p>`:''}
