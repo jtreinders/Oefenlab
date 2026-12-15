@@ -8525,5 +8525,64 @@
       "nederlands/tekstenbank/data/leerjaar-1.json",
       "gedeeld/taallab.js"
     ]
+  },
+  {
+    "id": "blok2-sk-20261214",
+    "publicatiedatum": null,
+    "titel": "Analysetechnieken: nu ook chromatografie",
+    "omschrijving": "Scheid een mengsel op papier en bereken de Rf-waarde met een liniaal. Herken stoffen in een gaschromatogram aan de retentietijd en reken met het piekoppervlak. Met uitleg en twee nieuwe oefenonderdelen. Op een telefoon zijn de letters in de spectra groter.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/analyse/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/analyse/index.html",
+      "scheikunde/analyse/app.js",
+      "scheikunde/analyse/model.js",
+      "scheikunde/analyse/tekening.js"
+    ]
+  },
+  {
+    "id": "blok2-sk-20261214-broeikaseffect",
+    "publicatiedatum": null,
+    "titel": "Broeikaseffect: betere hints en trillende moleculen",
+    "omschrijving": "De hints bij Met hulp geven nu een aanwijzing in plaats van het antwoord. Moleculen buigen en strekken als ze infrarood opnemen, en de thermometer heeft streepjes voor ijstijd, 1750 en nu.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/broeikaseffect/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/broeikaseffect/index.html",
+      "scheikunde/broeikaseffect/kern.js",
+      "scheikunde/broeikaseffect/straling.js"
+    ]
+  },
+  {
+    "id": "blok2-sk-20261214-slim-leren",
+    "publicatiedatum": null,
+    "titel": "Slim leren: negen strategieën en een tweede poging",
+    "omschrijving": "Actief ophalen gebruikt steeds andere woorden. Nieuw: Woorden en beeld en Concrete voorbeelden. Bij elke strategie zie je hoe sterk het bewijs is. In Oefenen krijg je na een fout een tweede poging.",
+    "vak": "toetslab",
+    "lab": "leren/strategie/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "leren/strategie/index.html",
+      "leren/strategie/strategie.js",
+      "leren/strategie/inhoud.js",
+      "img/leerstrategieen.jpg"
+    ]
   }
 ]
