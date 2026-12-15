@@ -1,0 +1,2 @@
+// Gemaakt door bronnen/taallab/bouw-audio.mjs: zinnen van dit lab met een voorleesbestand in audio/bijvoeglijke-bijzin/<sleutel>.mp3.
+export default ["0b742526","0f0a0963","0f6ef362","1d33146c","22e6463f","2825c0e8","349b1d4a","55d199bc","5639218f","6875f5c3","80b059a2","816260bc","82869dc5","8ba174b6","8dfdb94a","98294537","984822c4","a963c531","add452d5","b0474ec8","b341cd5f","cf4dd5c1","d2c134ee","d5bda861","fbae6c84"];

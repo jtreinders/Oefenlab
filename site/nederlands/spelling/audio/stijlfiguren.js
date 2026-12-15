@@ -1,0 +1,2 @@
+// Gemaakt door bronnen/taallab/bouw-audio.mjs: zinnen van dit lab met een voorleesbestand in audio/stijlfiguren/<sleutel>.mp3.
+export default ["26c19ff0","313841dc","32215aa4","363d65d4","3c5089e6","63a42edc","67bcb20a","6ced7805","763f3d34","7cf76d87","7e48fcda","89893d54","8c2a64f8","8ca78361","8fdc2653","93e0b9e4","ab900b1e","cbe5fff9","df0aa15a","e3575ba1","ed6d947a","f3fa7719","f9a62681","fae18268"];
