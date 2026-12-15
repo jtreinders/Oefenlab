@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Analysetechnieken | Oefenlab</title>
 <link rel="canonical" href="https://jtreinders.nl/scheikunde/analyse/index.html">
-<meta name="description" content="Analysetechnieken: massaspectra en IR-spectra lezen, een ijklijn gebruiken en een gehalte berekenen uit een titratie.">
+<meta name="description" content="Analysetechnieken: massa- en IR-spectra lezen, een ijklijn gebruiken, een gehalte uit een titratie berekenen en stoffen herkennen met chromatografie.">
 <link rel="stylesheet" href="../../gedeeld/oefenlab.css">
 <link rel="stylesheet" href="../../gedeeld/lab.css">
 <style>
@@ -39,13 +39,18 @@
 .vrijform label{font-weight:700;font-size:.95rem}
 .vrijform select,.vrijform input:not([type=checkbox]){width:100%;min-height:44px}
 @media (max-width:880px){body.vraag-actief .stage{height:260px}}
+.an-papier{fill:#fffdf7;stroke:#9ca3af;stroke-width:1.5}.an-liniaal{fill:#fef3c7;stroke:#92400e;stroke-width:1.5}.an-tik{stroke:#1b1b1b;stroke-width:1}
+.an-start{stroke:#4b5563;stroke-width:2}.an-front{stroke:#0e7490;stroke-width:2;stroke-dasharray:8 5}.an-nat{fill:#e0f2fe;opacity:.6}
+.an-vlek{stroke:#1b1b1b;stroke-width:1.5;opacity:.9}.an-maat{stroke:var(--vak,#6d28d9);stroke-width:2.5;marker-end:none}
+/* Smal scherm: de tekening wordt ongeveer half zo groot, dus de letters in de tekening worden groter (#1529). */
+@media (max-width:520px){.an-as{font-size:22px}.an-at{font-size:23px}.an-pl{font-size:24px}.an-titel{font-size:25px}.an-noot{font-size:20px}.an-vk{font-size:22px}.an-vw{font-size:24px}}
 </style>
 <script src="../../gedeeld/onderwijsvisie.js" defer></script>
 </head>
 <body data-vak="scheikunde">
 <div class="wrap">
   <header class="top">
-    <div style="min-width:0"><h1 class="logo">Analysetechnieken <small>massaspectrum, IR, ijklijn en titratie</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <div style="min-width:0"><h1 class="logo">Analysetechnieken <small>spectra, ijklijn, titratie en chromatografie</small></h1><oefenlab-visie></oefenlab-visie></div>
     <span class="score" id="score" aria-live="polite"></span>
     <div class="nivwrap"><span>niveau</span><div class="seg" id="niv" role="group" aria-label="Niveau"><button type="button" data-n="havo" aria-pressed="true">havo</button><button type="button" data-n="vwo" aria-pressed="false">vwo</button></div></div>
     <nav class="tabs" role="tablist" aria-label="Werkvorm">
@@ -67,8 +72,8 @@
 
   <details class="card docent uitklap">
     <summary>Voor de docent: model, aansluiting en keuzes</summary>
-    <p><b>Aansluiting.</b> Analysetechnieken voor havo en vwo bovenbouw: massaspectrometrie van moleculen (molecuulpiek, basispiek, fragmenten, isomeren), infraroodspectroscopie (karakteristieke absorpties), colorimetrie met een ijklijn (Lambert-Beer) en gehaltebepaling met een titratie. Vwo: chloor en broom herkennen aan isotopenpieken, verdunning en terugtitratie. Methodeonafhankelijk; eigen teksten en opgaven.</p>
-    <p><b>Vereenvoudigd.</b> De massaspectra tonen alleen de belangrijkste pieken met afgeronde intensiteiten; kleine pieken (zoals M+1 door ¹³C) zijn weggelaten. De IR-spectra zijn getekend uit de absorptiegebieden, geen gemeten spectra. De golfgetallen zijn afgerond; in een toets geldt de tabel in BINAS. De isotopen van één element oefen je in het <a href="../meetlab.html">Meetlab</a>.</p>
+    <p><b>Aansluiting.</b> Analysetechnieken voor havo en vwo bovenbouw: massaspectrometrie van moleculen (molecuulpiek, basispiek, fragmenten, isomeren), infraroodspectroscopie (karakteristieke absorpties), colorimetrie met een ijklijn (Lambert-Beer) gehaltebepaling met een titratie, en chromatografie: papier- en dunnelaagchromatografie (Rf-waarde) en gaschromatografie (retentietijd, piekoppervlak), examenstof havo en vwo. Vwo: chloor en broom herkennen aan isotopenpieken, verdunning en terugtitratie. Methodeonafhankelijk; eigen teksten en opgaven.</p>
+    <p><b>Vereenvoudigd.</b> De massaspectra tonen alleen de belangrijkste pieken met afgeronde intensiteiten; kleine pieken (zoals M+1 door ¹³C) zijn weggelaten. De IR-spectra zijn getekend uit de absorptiegebieden, geen gemeten spectra. De golfgetallen zijn afgerond; in een toets geldt de tabel in BINAS. De Rf-waarden en retentietijden zijn voorbeeldwaarden voor één loopmiddel en één kolom; echte waarden hangen af van loopmiddel, kolom en temperatuur. Bij het piekoppervlak nemen we aan dat elke stof per gram even veel oppervlak geeft. Op een telefoon tonen de massaspectra alleen de m/z-waarden met grotere letters; de ionen staan in de tekst ernaast. De isotopen van één element oefen je in het <a href="../meetlab.html">Meetlab</a>.</p>
     <p><b>Nakijken.</b> Rekenvragen accepteren een komma of punt en een kleine afrondingsafwijking. Na drie foute pogingen ziet de leerling het goede antwoord.</p>
     <p><b>Links.</b> <code>#oefen</code>, <code>#vrij</code> en <code>#uitleg</code> openen dat tabblad; <code>?niveau=vwo</code> kiest vwo. Voortgang staat alleen in deze browser (<code>analyse-…</code>).</p>
   </details>
@@ -79,12 +84,12 @@
 <!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
 <details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
 <summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
-<p>Welke stof is het, en hoeveel zit erin? Lees massaspectra (vwo) en IR-spectra (verdieping), gebruik een ijklijn en bereken een gehalte uit een titratie. Chromatografie zit hier nog niet in.</p>
+<p>Welke stof is het, en hoeveel zit erin? Lees massaspectra (vwo) en IR-spectra (verdieping), gebruik een ijklijn, bereken een gehalte uit een titratie en scheid mengsels met chromatografie: Rf-waarde, retentietijd en piekoppervlak.</p>
 <p>Scheikunde · Stoffen en mengsels · havo/vwo</p>
 <p>Wat je hier leert:</p>
 <ul><li>Je kunt een massaspectrum van een molecuul gebruiken: molecuulpiek, fragmenten, isotopen.</li><li>Je kunt karakteristieke groepen herkennen in een IR-spectrum.</li><li>Je kunt een concentratie bepalen met een ijklijn.</li><li>Je kunt een gehalte berekenen uit een titratie.</li></ul>
 <p>Wat je ziet:</p>
-<ul><li>Massaspectra van moleculen met molecuulpiek, basispiek en fragmenten; bij chloor en broom de isotopenpieken.</li><li>IR-spectra met de dalen van O–H, C=O en C–H, een ijklijn voor colorimetrie en een rekenschema van een titratie.</li></ul>
+<ul><li>Massaspectra van moleculen met molecuulpiek, basispiek en fragmenten; bij chloor en broom de isotopenpieken.</li><li>IR-spectra met de dalen van O–H, C=O en C–H, een ijklijn voor colorimetrie en een rekenschema van een titratie.</li><li>Een papierchromatogram met liniaal, startlijn, loopmiddelfront en gekleurde vlekken, en een gaschromatogram met pieken, retentietijden en piekoppervlakken.</li></ul>
 <p>Verwante onderdelen:</p>
 <ul><li><a href="../../scheikunde/stoffenlab.html">Stoffen (onderbouw)</a></li><li><a href="../../natuurkunde/dichtheid/index.html">Dichtheid</a></li><li><a href="../../scheikunde/scheidingslab.html">Scheidingsmethoden</a></li><li><a href="../../scheikunde/materialen/index.html">Materialen</a></li><li><a href="../../scheikunde/deeltjeslab.html">Atomen en ionen</a></li><li><a href="../../scheikunde/bindingen/index.html">Bindingen en roosters</a></li></ul>
 </details>
