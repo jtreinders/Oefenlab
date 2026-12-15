@@ -30,3 +30,20 @@ node bron/test-meadow.cjs
 Overige oorspronkelijke model-/onderzoeksscripts staan in bron/. Controle/ bevat aanvullende tests en historische uitvoer. Die aanvullende tests hebben relatieve paden uit de oude werkmap (onder meer ecology-meadow/bron), en DOM-tests gebruiken jsdom/canvas-stubs. Maak voor hergebruik bewust de oude mapstructuur na of pas in een nieuwe ontwikkelronde hun paden aan; ze zijn hier niet gewijzigd. node_modules, gegenereerde montagebeelden en tijdelijke werkbestanden zijn geen appbronnen en zijn niet nodig om de HTML te bouwen.
 
 De oorspronkelijke wijzigingenlijst beschrijft tests, wetenschappelijke bronnen en modelgrenzen integraal; de samengevoegde overdracht staat onder ../../overdracht/ecosysteemlab.md.
+
+## Beeldlagen
+
+De landschappen en illustraties in `site/biologie/ecosysteemlab-beeld/` zijn
+voor dit spel gegenereerde en gecontroleerde beelden, geen foto's of
+waarnemingen. De soorten zijn representatief; aantallen en afmetingen zijn
+niet op schaal. Microscopische soorten zijn uitvergroot. De dieren en
+planten liggen in losse beeldlagen en de zichtbaarheid volgt de bestaande
+biomassa en beheerkeuzes. SVG behoudt de aanklikbare soorten, labels,
+focus, voedselwebpijlen, meetwaarden en het stikstoftransport. De oude
+illustratie blijft zichtbaar als het nieuwe beeld nog niet geladen is of
+niet beschikbaar is.
+
+`node bronnen/ecosysteemlab/bron/test-beelden.cjs` controleert de
+beelddekking en de koppeling met de reserve-illustraties. De afbeeldingen
+horen bij de bestaande apps; brondata, rekenhart en opgeslagen spel blijven
+ongewijzigd.
