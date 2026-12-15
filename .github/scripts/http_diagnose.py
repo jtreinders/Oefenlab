@@ -13,7 +13,7 @@ import subprocess
 import tempfile
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from http_inhoud import MAX_BYTES, valideer
+from http_inhoud import max_bytes, valideer
 
 HOSTS = ('jtreinders.nl', 'www.jtreinders.nl')
 PATHS = ('/', '/robots.txt', '/sitemap.xml', '/versie.json')
@@ -60,7 +60,7 @@ def request(url, agent, method, family):
                '--connect-timeout', '4', '--max-time', '8', '--location',
                '--max-redirs', '3', '--proto', '=https', '--proto-redir', '=https',
                '--user-agent', agent, '--dump-header', str(head), '--output', str(body),
-               '--max-filesize', str(MAX_BYTES),
+               '--max-filesize', str(max_bytes(url)),
                '--write-out', '%{json}']
         if method == 'HEAD':
             cmd.append('--head')

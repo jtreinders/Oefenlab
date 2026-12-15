@@ -353,6 +353,45 @@ class Tests(unittest.TestCase):
         finally:
             client.close()
             server.close()
+    def test_http_smoke_groot_manifest_blijft_volledig_gecontroleerd(self):
+        from http_inhoud import MAX_BYTES, MAX_MANIFEST_BYTES
+        # Meer dan 2 MiB met echte paden en hashes, niet alleen JSON-opvulling.
+        hashes = {'index.html': p.sha256_bytes(b'new'), 'lab/a.js': p.sha256_bytes(b'asset')}
+        for i in range(9000):
+            pad = 'lab/' + 'a' * 170 + f'-{i}.js'
+            (self.local / pad).write_bytes(b'asset')
+            hashes[pad] = p.sha256_bytes(b'asset')
+        versie = self.local / 'versie.json'
+        data = json.dumps({'commit': SHA, 'sha256': hashes}).encode()
+        self.assertGreater(len(data), MAX_BYTES)
+        self.assertLess(len(data), MAX_MANIFEST_BYTES)
+        versie.write_bytes(data)
+        class Quiet(SimpleHTTPRequestHandler):
+            def log_message(self, *args):
+                pass
+        server = ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Quiet, directory=str(self.local)))
+        thread = threading.Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        try:
+            base = f'http://127.0.0.1:{server.server_port}'
+            with patch.object(h, 'PADEN', ('versie.json',)), patch.object(h.time, 'sleep'):
+                h.controleer(base, self.local, SHA)
+                with self.assertRaisesRegex(SystemExit, 'Onverwachte live commit'):
+                    h.controleer(base, self.local, 'b' * 40)
+                (self.local / 'lab/a.js').write_bytes(b'bad')
+                with self.assertRaisesRegex(SystemExit, 'Manifesthashes wijken af'):
+                    h.controleer(base, self.local, SHA)
+                (self.local / 'lab/a.js').write_bytes(b'asset')
+                for bad, reden in ((data[:-10], 'Unterminated|Expecting'),
+                                   (data + b' ' * MAX_MANIFEST_BYTES, 'te grote body')):
+                    versie.write_bytes(bad)
+                    with self.assertRaisesRegex(SystemExit, reden):
+                        h.controleer(base, self.local, SHA)
+        finally:
+            server.shutdown()
+            server.server_close()
+            thread.join()
+
     def test_http_smoke_checks_bytes_commit_and_favicon(self):
         for route in h.PADEN:
             if not route or route == 'versie.json':

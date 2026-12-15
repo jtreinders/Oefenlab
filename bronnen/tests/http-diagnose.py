@@ -124,6 +124,25 @@ class Diagnose(unittest.TestCase):
             self.assertIs(valideer('/versie.json', 'application/json', versie, local=local)['ok'], False)
             self.assertIs(valideer('/', 'text/html', home + b'anders', local=local)['ok'], False)
 
+    def test_bodylimiet_alleen_voor_manifest_ruimer(self):
+        from http_inhoud import MAX_BYTES, MAX_MANIFEST_BYTES, max_bytes, valideer
+        for pad in ('/', '/robots.txt', '/sitemap.xml', '/lab/versie.json'):
+            self.assertEqual(max_bytes(pad), MAX_BYTES)
+        self.assertEqual(max_bytes('/versie.json'), MAX_MANIFEST_BYTES)
+        self.assertEqual(max_bytes('https://jtreinders.nl/versie.json'), MAX_MANIFEST_BYTES)
+        self.assertGreater(MAX_MANIFEST_BYTES, MAX_BYTES)
+        versie = json.dumps({'commit': 'a' * 40, 'sha256': {'index.html': 'b' * 64}}).encode()
+        data = versie + b' ' * MAX_BYTES
+        self.assertTrue(valideer('/versie.json', 'application/json', data)['ok'])
+        self.assertFalse(valideer('/versie.json', 'application/json', versie + b' ' * MAX_MANIFEST_BYTES)['ok'])
+        self.assertFalse(valideer('/lab.html', 'text/html', b' ' * MAX_BYTES + b'<html><title>Lab</title></html>')['ok'])
+        for pad, limiet in (('/versie.json', MAX_MANIFEST_BYTES), ('/robots.txt', MAX_BYTES)):
+            with patch.object(d.subprocess, 'run', return_value=type('Result', (), {
+                    'stdout': '{}', 'stderr': '', 'returncode': 0})()) as run:
+                d.request('https://jtreinders.nl' + pad, 'test', 'GET', 4)
+                args = run.call_args.args[0]
+                self.assertEqual(args[args.index('--max-filesize') + 1], str(limiet))
+
     def test_http_200_html_is_inhoudfout_en_head_geen_bodybewijs(self):
         server = ThreadingHTTPServer(('127.0.0.1', 0), Handler)
         threading.Thread(target=server.serve_forever, daemon=True).start()
