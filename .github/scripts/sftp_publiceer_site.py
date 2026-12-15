@@ -435,7 +435,7 @@ def main():
     begin = time.monotonic()
     pogingen = len(PAUZES) + 1
     for poging in range(pogingen):
-        # Een nieuwe poging leest minder bytes terug, zodat de job binnen 30 minuten blijft.
+        # Een nieuwe poging leest minder bytes terug, zodat de job binnen 60 minuten blijft.
         verstreken = time.monotonic() - begin
         budget = max(60, min(BYTEBUDGET, MAX_DUUR - verstreken - 5 * 60))
         try:
@@ -475,14 +475,14 @@ def meld_onbereikbaar():
     if uitvoer:
         with open(uitvoer, "a", encoding="utf-8") as f:
             f.write("onbereikbaar=true\n")
-# Stop met nieuwe pogingen als de job (maximaal 30 minuten) anders te lang wordt.
-MAX_DUUR = 25 * 60
+# Stop met nieuwe pogingen als de job (maximaal 60 minuten) anders te lang wordt.
+MAX_DUUR = 55 * 60
 
 
 HULPKANALEN = 5  # Begrensde extra kanalen, elk exclusief door één worker gebruikt.
 
 
-# Grondig: maximaal zoveel seconden echte bytes teruglezen (de job mag 30 minuten duren).
+# Grondig: maximaal zoveel seconden echte bytes teruglezen (de job mag 60 minuten duren).
 BYTEBUDGET = 15 * 60
 
 

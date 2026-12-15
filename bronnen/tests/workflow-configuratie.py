@@ -141,7 +141,16 @@ class Configuratie(unittest.TestCase):
         self.assertEqual(basis['on']['workflow_call']['inputs']['browserbasis']['default'], '')
         stap = next(s for s in basis['jobs']['browser']['steps'] if 'BROWSER_BASIS' in s.get('env', {}))
         self.assertIn('git diff --no-renames --name-only', stap['run'])
-        self.assertIn('python3 tools/browsertest.py --gewijzigd', stap['run'])
+        self.assertIn('python3 tools/browsertest.py --deel "$DEEL" --gewijzigd', stap['run'])
+        # besluit JT 15-12-2026: de algemene browsercontrole draait in drie parallelle delen
+        browser = basis['jobs']['browser']
+        self.assertEqual(browser['strategy']['matrix']['deel'], ['1', '2', '3'])
+        self.assertEqual(stap['env']['DEEL'], '${{ matrix.deel }}/3')
+        regressies = next(s for s in browser['steps'] if s.get('name') == 'Bedienings- en auditregressies en homepage')
+        self.assertTrue(regressies['if'].startswith('matrix.deel == 1'))
+        w2 = WORKFLOWS['publiceer-automatisch.yml']['jobs']
+        self.assertEqual(w2['publiceren']['timeout-minutes'], '60')
+        self.assertEqual(w2['publiceren_opnieuw']['timeout-minutes'], '60')
         self.assertIn('else\n  python3 tools/browsertest.py', stap['run'])
 
     def test_pr_detectie_met_meerdere_commits_en_vooruitgelopen_doelbranch(self):

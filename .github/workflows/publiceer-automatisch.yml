@@ -152,7 +152,7 @@ jobs:
       needs.basiscontrole.result == 'success' &&
       !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled')
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 60  # besluit JT 15-12-2026: grote uploads (800 bestanden) duren 25 minuten
     outputs:
       onbereikbaar: ${{ steps.upload.outputs.onbereikbaar }}
     # Dezelfde stappen gebruikt de tweede poging hieronder (YAML-anker).
@@ -239,7 +239,7 @@ jobs:
     # always(): anders slaat GitHub deze job over zodra een eerdere job (bijv. rekenlab) is overgeslagen.
     if: always() && needs.publiceren.result == 'success' && needs.publiceren.outputs.onbereikbaar == 'true'
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps: *publicatiestappen
 
   resultaat:
