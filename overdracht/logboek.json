@@ -7987,5 +7987,115 @@
       "biologie/ecosysteemlab-beeld/weide.webp",
       "img/ecosysteemlab.jpg"
     ]
+  },
+  {
+    "id": "krachten-beeldronde",
+    "publicatiedatum": null,
+    "titel": "Krachten: realistischere situaties",
+    "omschrijving": "Krachtensituaties tonen nu herkenbare voorwerpen en materialen. De krachtpijlen, schaal en meetstrepen blijven interactief, en de overzichtstegels zijn vernieuwd.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/krachten/krachten-samenstellen.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1649
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "img/krachten-samenstellen.jpg",
+      "img/veren-krachtmeters.jpg",
+      "natuurkunde/krachten/beeld/sam-auto-boven.webp",
+      "natuurkunde/krachten/beeld/sam-ballon.webp",
+      "natuurkunde/krachten/beeld/sam-fiets.webp",
+      "natuurkunde/krachten/beeld/sam-hond.webp",
+      "natuurkunde/krachten/beeld/sam-kar.webp",
+      "natuurkunde/krachten/beeld/sam-lift.webp",
+      "natuurkunde/krachten/beeld/sam-paard.webp",
+      "natuurkunde/krachten/beeld/sam-parachutist.webp",
+      "natuurkunde/krachten/beeld/sam-roeiboot.webp",
+      "natuurkunde/krachten/beeld/sam-schip-boven.webp",
+      "natuurkunde/krachten/beeld/sam-slee-boven.webp",
+      "natuurkunde/krachten/beeld/sam-sleepboot.webp",
+      "natuurkunde/krachten/beeld/sam-stam-boven.webp",
+      "natuurkunde/krachten/beeld/sam-touwtrekker.webp",
+      "natuurkunde/krachten/beeld/sam-tractor.webp",
+      "natuurkunde/krachten/beeld/sam-vat.webp",
+      "natuurkunde/krachten/index.html",
+      "natuurkunde/krachten/krachten-samenstellen.html",
+      "natuurkunde/krachten/krachten-tekenen.html",
+      "natuurkunde/krachten/veren-krachtmeters.html"
+    ]
+  },
+  {
+    "id": "druk-realistische-beelden",
+    "publicatiedatum": null,
+    "titel": "Druk: nieuwe voorwerpen en materiaalbeelden",
+    "omschrijving": "Vergelijk acht realistischer getekende situaties, zoals schoenen en sneeuwschoenen of enkele en dubbele trekkerbanden. De blauwe contactvlakken, oranje krachten en meetwaarden blijven veranderen tijdens de proef.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/druk.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1649
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "img/druk.jpg",
+      "natuurkunde/druk-beeld/aarde.webp",
+      "natuurkunde/druk-beeld/akker.webp",
+      "natuurkunde/druk-beeld/band-dubbel.webp",
+      "natuurkunde/druk-beeld/band-enkel.webp",
+      "natuurkunde/druk-beeld/boot.webp",
+      "natuurkunde/druk-beeld/fietswiel.webp",
+      "natuurkunde/druk-beeld/hout.webp",
+      "natuurkunde/druk-beeld/huis.webp",
+      "natuurkunde/druk-beeld/kaas.webp",
+      "natuurkunde/druk-beeld/kurk.webp",
+      "natuurkunde/druk-beeld/metaal.webp",
+      "natuurkunde/druk-beeld/naaldhak.webp",
+      "natuurkunde/druk-beeld/olifantenpoot.webp",
+      "natuurkunde/druk-beeld/sneeuw.webp",
+      "natuurkunde/druk-beeld/sneeuwschoen.webp",
+      "natuurkunde/druk-beeld/trekkerwiel.webp",
+      "natuurkunde/druk-beeld/zand.webp",
+      "natuurkunde/druk.html"
+    ]
+  },
+  {
+    "id": "drijven-beeldronde",
+    "publicatiedatum": null,
+    "titel": "Drijven en zinken: realistischere proeven",
+    "omschrijving": "Bekijk vernieuwde materiaalbeelden, een opengewerkte duikboot en een krachtmeter. Het ondergedompelde deel van het blok komt overeen met je instelling en op de bodem zie je ook de normaalkracht.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/drijvenlab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1649
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "img/drijvenlab.jpg",
+      "natuurkunde/drijvenlab/beeld/duikboot.webp",
+      "natuurkunde/drijvenlab/beeld/duiker.webp",
+      "natuurkunde/drijvenlab/beeld/material-aluminium.webp",
+      "natuurkunde/drijvenlab/beeld/material-hout.webp",
+      "natuurkunde/drijvenlab/beeld/material-ijs.webp",
+      "natuurkunde/drijvenlab/beeld/material-ijzer.webp",
+      "natuurkunde/drijvenlab/beeld/material-kaars.webp",
+      "natuurkunde/drijvenlab/beeld/material-koper.webp",
+      "natuurkunde/drijvenlab/beeld/material-kurk.webp",
+      "natuurkunde/drijvenlab/beeld/material-pvc.webp",
+      "natuurkunde/drijvenlab/beeld/veerunster.webp",
+      "natuurkunde/drijvenlab/beeld/water.webp",
+      "natuurkunde/drijvenlab/index.html",
+      "natuurkunde/drijvenlab/kern.js"
+    ]
   }
 ]

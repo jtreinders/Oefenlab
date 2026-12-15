@@ -179,14 +179,14 @@ function genArchimedes(r,nv){
   const soort=kies(r,['F','F','meter','drijft']),g=9.81;
   if(soort==='F'){
     const fl=kies(r,['water','zeewater']),rho=rhoVloeistof(fl,nv).w,Vdm=kies(r,[0.5,1,2,5,10,75]),V=Vdm/1000,F=opwaarts(rho,g,V);
-    return {tag:'opwaartse kracht',prompt:`Een voorwerp is voor ${komma(Vdm)} dm³ ondergedompeld in ${fl}.`,groot:'Bereken de opwaartse kracht',beeld:{scene:'meter',vloeistof:fl,diep:1},
+    return {tag:'opwaartse kracht',prompt:`Een voorwerp is voor ${komma(Vdm)} dm³ ondergedompeld in ${fl}.`,groot:'Bereken de opwaartse kracht',beeld:{scene:'meter',vloeistof:fl,diep:1,meterSchematisch:true},
       stappen:[getal('Hoeveel m³ is dat?',V,'m³',{hint:'1 dm³ = 0,001 m³.'}),getal(`Zoek de dichtheid van ${fl} op (kg/m³).`,rho,'kg/m³',{rel:0.01,hint:`Binas tabel 11: ${komma(rho)} kg/m³.`}),
         getal('Bereken F opw in N.',F,'N',{hint:`F opw = ρ · g · V = ${komma(rho)} · 9,81 · ${komma(V)} (Binas 35C2, kolom overige)`})],samen:`F opw = ${komma(F)} N`};
   }
   if(soort==='meter'){
     const naam=kies(r,['aluminium','ijzer','koper']),rv=METALEN[naam][2]*1000,Vcm=kies(r,[50,100,200,250]),V=Vcm*1e-6,Fz=rv*V*g,Fo=998.2*g*V;
     return {tag:'krachtmeter',prompt:`Een blok ${naam} van ${Vcm} cm³ hangt aan een krachtmeter. In de lucht wijst de meter ${komma(Fz)} N aan. Dan zak je het blok helemaal in water.`,groot:'Wat wijst de krachtmeter dan aan?',
-      beeld:{scene:'meter',vloeistof:'water',diep:0,metaal:naam},
+      beeld:{scene:'meter',vloeistof:'water',diep:0,metaal:naam,Vcm},
       stappen:[getal('Bereken de opwaartse kracht in N.',Fo,'N',{hint:`F opw = 998,2 · 9,81 · ${komma(V)} m³`}),getal('Wat wijst de krachtmeter aan (N)?',Fz-Fo,'N',{hint:'Trek de opwaartse kracht af van het gewicht in de lucht.',toon:{diep:1}})],
       samen:`${komma(Fz)} − ${komma(Fo)} = ${komma(Fz-Fo)} N`};
   }

@@ -46,3 +46,21 @@ test('alle opgaven zijn oplosbaar en kloppen',()=>{
       assert.equal(q.stappen[0].goed,K.drijft(rv,rf));}
   }
 });
+
+test('Archimedes toont het opgegeven volume of een schematische opstelling',()=>{
+  let meters=0,schematisch=0;
+  const r=rng(206);
+  for(let i=0;i<200;i++){
+    const q=K.maakVraag('archimedes','hv',r);
+    if(q.tag==='krachtmeter'){
+      meters++;
+      assert.equal(q.beeld.Vcm,Number(q.prompt.match(/(\d+) cm³/)[1]));
+    }
+    if(q.tag==='opwaartse kracht'){
+      schematisch++;
+      assert.equal(q.beeld.meterSchematisch,true);
+      assert.match(q.prompt,new RegExp('in '+q.beeld.vloeistof+'\\.'));
+    }
+  }
+  assert.ok(meters>0&&schematisch>0);
+});

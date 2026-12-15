@@ -196,6 +196,14 @@ body.leerpad-actief #pijl,body.leerpad-actief #tray,body.leerpad-actief #traytek
 #somTools label{display:flex;gap:8px;align-items:center;flex-wrap:wrap;min-height:44px}
 #somKracht{font:inherit;width:7em;max-width:100%;min-height:44px;border:2px solid var(--line);border-radius:8px;padding:6px 8px}
 #somNul{width:22px;height:22px}
+
+#km-vwo .f-staal{fill:url(#km-raster-staal)}
+#km-vwo .f-hout{fill:url(#km-raster-hout)}
+#km-vwo .f-rood{fill:url(#km-rood)}
+#km-vwo .f-grond{fill:url(#km-raster-grond)}
+#km-vwo .f-karton{fill:url(#km-raster-karton)}
+#km-vwo .f-water{fill:url(#km-water);fill-opacity:.38}
+#km-vwo .f-licht{fill:url(#km-licht)}
 </style>
 <script src="../../gedeeld/animatie-bediening.js" data-animatie-anchor="#veld" data-animatie-restart="#afspelen"></script><script src="../../gedeeld/onderwijsvisie.js" defer></script>
 </head>
@@ -230,7 +238,7 @@ body.leerpad-actief #pijl,body.leerpad-actief #tray,body.leerpad-actief #traytek
       <p class="mobieltip" id="werkTip">Schuif het tekenvenster opzij als niet alles past. Buiten de pijl kun je scrollen. Gebruik de fijnregeling om te meten zonder je vinger voor de tekening.</p>
       <div class="tekenvenster" id="tekenvenster" tabindex="0" role="region" aria-label="Verschuifbaar tekenvenster" aria-describedby="werkTip">
       <div class="beeld" id="beeld">
-      <svg id="veld" viewBox="300 0 600 580" role="group" aria-label="Tekenveld">
+      <svg id="veld" viewBox="300 0 600 580" role="group" aria-label="Tekenveld"><defs><linearGradient id="km-staal" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#627484"/><stop offset="25%" stop-color="#b5c3cc"/><stop offset="50%" stop-color="#e7edf0"/><stop offset="75%" stop-color="#a8bac7"/><stop offset="100%" stop-color="#536577"/></linearGradient><linearGradient id="km-hout" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#80502d"/><stop offset="25%" stop-color="#c49056"/><stop offset="50%" stop-color="#e6be86"/><stop offset="75%" stop-color="#b88348"/><stop offset="100%" stop-color="#80502d"/></linearGradient><linearGradient id="km-rood" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#873627"/><stop offset="25%" stop-color="#cd563f"/><stop offset="50%" stop-color="#f28d65"/><stop offset="75%" stop-color="#c94431"/><stop offset="100%" stop-color="#833529"/></linearGradient><linearGradient id="km-grond" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#707e83"/><stop offset="25%" stop-color="#a6b0ae"/><stop offset="50%" stop-color="#d4dbd8"/><stop offset="75%" stop-color="#a0aaa6"/><stop offset="100%" stop-color="#687570"/></linearGradient><linearGradient id="km-karton" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#88623b"/><stop offset="25%" stop-color="#c1a06f"/><stop offset="50%" stop-color="#e5d1a1"/><stop offset="75%" stop-color="#c5a36d"/><stop offset="100%" stop-color="#896142"/></linearGradient><linearGradient id="km-water" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#e0f6fa"/><stop offset="25%" stop-color="#b5e3eb"/><stop offset="50%" stop-color="#9ed5e1"/><stop offset="75%" stop-color="#83c4d2"/><stop offset="100%" stop-color="#6eadbf"/></linearGradient><linearGradient id="km-licht" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#e2af4f"/><stop offset="25%" stop-color="#f7d88e"/><stop offset="50%" stop-color="#fff1c8"/><stop offset="75%" stop-color="#f4cd76"/><stop offset="100%" stop-color="#dba040"/></linearGradient><pattern id="km-raster-hout" patternUnits="userSpaceOnUse" width="96" height="48"><rect width="96" height="48" fill="url(#km-hout)"/><image href="../druk-beeld/hout.webp" width="96" height="48" preserveAspectRatio="xMidYMid slice" opacity=".72"/></pattern><pattern id="km-raster-staal" patternUnits="userSpaceOnUse" width="96" height="48"><rect width="96" height="48" fill="url(#km-staal)"/><image href="../druk-beeld/metaal.webp" width="96" height="48" preserveAspectRatio="xMidYMid slice" opacity=".72"/></pattern><pattern id="km-raster-grond" patternUnits="userSpaceOnUse" width="96" height="48"><rect width="96" height="48" fill="url(#km-grond)"/><image href="../druk-beeld/zand.webp" width="96" height="48" preserveAspectRatio="xMidYMid slice" opacity=".72"/></pattern><pattern id="km-raster-karton" patternUnits="userSpaceOnUse" width="96" height="48"><rect width="96" height="48" fill="url(#km-karton)"/><image href="../druk-beeld/kurk.webp" width="96" height="48" preserveAspectRatio="xMidYMid slice" opacity=".72"/></pattern></defs>
         <g id="alles">
         <rect class="tray" id="tray" x="-600" y="0" width="2100" height="62"/>
         <text class="traytekst" id="traytekst" x="470" y="38">Sleep de pijl naar de tekening</text>
@@ -707,7 +715,7 @@ function puntVraag(goed,kand,vraag,uitleg){
   orde.forEach(function(k,i){svg+=zpPunt(g[k].x,g[k].y,LETTERS[i]);if(k===0)goedL=i});
   return{svg:svg,vraag:{vraag:vraag,opties:LETTERS.map(function(l){return 'punt '+l}),goed:goedL,uitleg:uitleg},goedPunt:g[0]};
 }
-function evTaak(o){return Object.assign({herken:'vwo',vwo:true,punt:null,hoek:0,mm:0,label:'',pijlen:''},o)}
+function evTaak(o){o.scene='<g id="km-vwo">'+o.scene+'</g>';return Object.assign({herken:'vwo',vwo:true,punt:null,hoek:0,mm:0,label:'',pijlen:''},o)}
 function maakOphangen(){
   for(var poging=0;poging<50;poging++){
     var n=6,V=[],c={x:600,y:350},a0=Math.random()*60;

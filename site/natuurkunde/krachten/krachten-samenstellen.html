@@ -161,6 +161,14 @@ body:not(.niv-vwo) .alleen-vwo{display:none!important}
 #hintknop{justify-self:start}
 body.leerpad-actief #opties,body.leerpad-actief .gereedschap,body.leerpad-actief #alles .tray,body.leerpad-actief #traytekst,body.leerpad-actief #geo,body.leerpad-actief #lens,body.leerpad-actief #pijlen{display:none}
 @media (max-width:900px){body.leerpad-actief .veldkader{display:none}}
+
+#scene .f-staal{fill:url(#km-raster-staal)}
+#scene .f-hout{fill:url(#km-raster-hout)}
+#scene .f-rood{fill:url(#km-rood)}
+#scene .f-grond{fill:url(#km-raster-grond)}
+#scene .f-karton{fill:url(#km-raster-karton)}
+#scene .f-water{fill:url(#km-water);fill-opacity:.38}
+#scene .f-licht{fill:url(#km-licht)}
 </style>
 <script src="../../gedeeld/animatie-bediening.js" data-animatie-anchor="#veld" data-animatie-restart="#afspelen"></script><script src="../../gedeeld/onderwijsvisie.js" defer></script>
 </head>
@@ -205,7 +213,7 @@ body.leerpad-actief #opties,body.leerpad-actief .gereedschap,body.leerpad-actief
   <main class="werk">
     <div class="veldkader">
       <div class="beeld" id="beeld">
-      <svg id="veld" viewBox="300 0 600 600" role="group" aria-label="Tekenveld">
+      <svg id="veld" viewBox="300 0 600 600" role="group" aria-label="Tekenveld"><defs><linearGradient id="km-staal" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#627484"/><stop offset="25%" stop-color="#b5c3cc"/><stop offset="50%" stop-color="#e7edf0"/><stop offset="75%" stop-color="#a8bac7"/><stop offset="100%" stop-color="#536577"/></linearGradient><linearGradient id="km-hout" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#80502d"/><stop offset="25%" stop-color="#c49056"/><stop offset="50%" stop-color="#e6be86"/><stop offset="75%" stop-color="#b88348"/><stop offset="100%" stop-color="#80502d"/></linearGradient><linearGradient id="km-rood" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#873627"/><stop offset="25%" stop-color="#cd563f"/><stop offset="50%" stop-color="#f28d65"/><stop offset="75%" stop-color="#c94431"/><stop offset="100%" stop-color="#833529"/></linearGradient><linearGradient id="km-grond" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#707e83"/><stop offset="25%" stop-color="#a6b0ae"/><stop offset="50%" stop-color="#d4dbd8"/><stop offset="75%" stop-color="#a0aaa6"/><stop offset="100%" stop-color="#687570"/></linearGradient><linearGradient id="km-karton" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#88623b"/><stop offset="25%" stop-color="#c1a06f"/><stop offset="50%" stop-color="#e5d1a1"/><stop offset="75%" stop-color="#c5a36d"/><stop offset="100%" stop-color="#896142"/></linearGradient><linearGradient id="km-water" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#e0f6fa"/><stop offset="25%" stop-color="#b5e3eb"/><stop offset="50%" stop-color="#9ed5e1"/><stop offset="75%" stop-color="#83c4d2"/><stop offset="100%" stop-color="#6eadbf"/></linearGradient><linearGradient id="km-licht" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#e2af4f"/><stop offset="25%" stop-color="#f7d88e"/><stop offset="50%" stop-color="#fff1c8"/><stop offset="75%" stop-color="#f4cd76"/><stop offset="100%" stop-color="#dba040"/></linearGradient><pattern id="km-raster-hout" patternUnits="userSpaceOnUse" width="96" height="48"><rect width="96" height="48" fill="url(#km-hout)"/><image href="../druk-beeld/hout.webp" width="96" height="48" preserveAspectRatio="xMidYMid slice" opacity=".72"/></pattern><pattern id="km-raster-staal" patternUnits="userSpaceOnUse" width="96" height="48"><rect width="96" height="48" fill="url(#km-staal)"/><image href="../druk-beeld/metaal.webp" width="96" height="48" preserveAspectRatio="xMidYMid slice" opacity=".72"/></pattern><pattern id="km-raster-grond" patternUnits="userSpaceOnUse" width="96" height="48"><rect width="96" height="48" fill="url(#km-grond)"/><image href="../druk-beeld/zand.webp" width="96" height="48" preserveAspectRatio="xMidYMid slice" opacity=".72"/></pattern><pattern id="km-raster-karton" patternUnits="userSpaceOnUse" width="96" height="48"><rect width="96" height="48" fill="url(#km-karton)"/><image href="../druk-beeld/kurk.webp" width="96" height="48" preserveAspectRatio="xMidYMid slice" opacity=".72"/></pattern></defs>
         <g id="alles">
         <rect class="tray" x="-600" y="0" width="2100" height="62"/>
         <text class="traytekst" id="traytekst" x="470" y="38"></text>
@@ -376,34 +384,60 @@ function poppetje(x,y,s,hx,hy){ /* voeten op (x,y), leunt naar kant s, handen na
   return L4(x,y-24,sx,sy)+L4(x,y-24,x-s*14,y)+L4(x,y-24,x+s*6,y)+L4(sx,sy+4,hx,hy)+'<circle class="f-karton rand" cx="'+(x+s*15)+'" cy="'+(y-65)+'" r="9"/>';
 }
 function blok(O){return '<rect class="f-staal rand" x="'+(O.x-22)+'" y="'+(O.y-32)+'" width="44" height="64" rx="4"/>'}
-function kar(O){return L4(O.x-250,O.y+62,O.x+250,O.y+62)+'<rect class="f-rood rand" x="'+(O.x-48)+'" y="'+(O.y-34)+'" width="96" height="68" rx="6"/>'+
-  '<circle class="f-ink" cx="'+(O.x-26)+'" cy="'+(O.y+44)+'" r="18"/><circle class="f-staal" cx="'+(O.x-26)+'" cy="'+(O.y+44)+'" r="6"/><circle class="f-ink" cx="'+(O.x+26)+'" cy="'+(O.y+44)+'" r="18"/><circle class="f-staal" cx="'+(O.x+26)+'" cy="'+(O.y+44)+'" r="6"/>'}
+function kar(O){return L4(O.x-250,O.y+62,O.x+250,O.y+62)+krObject('kar',O.x,O.y,'<rect class="f-rood rand" x="'+(O.x-48)+'" y="'+(O.y-34)+'" width="96" height="68" rx="6"/>'+
+  '<circle class="f-ink" cx="'+(O.x-26)+'" cy="'+(O.y+44)+'" r="18"/><circle class="f-staal" cx="'+(O.x-26)+'" cy="'+(O.y+44)+'" r="6"/><circle class="f-ink" cx="'+(O.x+26)+'" cy="'+(O.y+44)+'" r="18"/><circle class="f-staal" cx="'+(O.x+26)+'" cy="'+(O.y+44)+'" r="6"/>')}
+function trekPersoon(x,y,zijde){
+  return '<g transform="translate('+r1(x)+' '+r1(y)+') scale('+(-zijde)+' 1)">'+krObject('touwtrekker',0,0,poppetje(0,0,-1,20,-54))+'</g>';
+}
 function touw(nl_,nr){return function(O){var t=L4(O.x-280,O.y+54,O.x+280,O.y+54)+L4(O.x-262,O.y,O.x+262,O.y,'lijn dik')+'<path class="f-rood rand" d="M'+O.x+','+O.y+' L'+(O.x-9)+','+(O.y+26)+' L'+(O.x+9)+','+(O.y+26)+' Z"/>',k;
-  for(k=0;k<nl_;k++)t+=poppetje(O.x-170-k*46,O.y+54,-1,O.x-150-k*46,O.y);
-  for(k=0;k<nr;k++)t+=poppetje(O.x+170+k*46,O.y+54,1,O.x+150+k*46,O.y);
+  for(k=0;k<nl_;k++)t+=trekPersoon(O.x-170-k*46,O.y+54,-1);
+  for(k=0;k<nr;k++)t+=trekPersoon(O.x+170+k*46,O.y+54,1);
   return t}}
-function fiets(O){var x=O.x,y=O.y,t=L4(x-250,y+66,x+250,y+66);
+function fiets(O){var x=O.x,y=O.y,t='';
   t+='<circle class="lijn dik" cx="'+(x-45)+'" cy="'+(y+36)+'" r="30"/><circle class="lijn dik" cx="'+(x+45)+'" cy="'+(y+36)+'" r="30"/>';
   t+=L4(x-45,y+36,x-15,y-12,'lijn dik')+L4(x-15,y-12,x+30,y-12,'lijn dik')+L4(x+30,y-12,x+45,y+36,'lijn dik')+L4(x-15,y-12,x,y+36,'lijn dik')+L4(x,y+36,x-45,y+36,'lijn dik')+L4(x,y+36,x+30,y-12,'lijn dik')+L4(x+30,y-12,x+27,y-24,'lijn dik')+L4(x+20,y-24,x+36,y-24,'lijn dik');
   t+=L4(x-22,y-16,x-6,y-16,'lijn dik')+L4(x-15,y-20,x+12,y-58)+L4(x+12,y-54,x+32,y-24)+L4(x-15,y-20,x+10,y+6)+L4(x+10,y+6,x+2,y+36)+'<circle class="f-karton rand" cx="'+(x+18)+'" cy="'+(y-70)+'" r="9"/>';
-  return t}
+  return L4(x-250,y+66,x+250,y+66)+krObject('fiets',x,y,t)}
 function para(O){var x=O.x,y=O.y,t='<path class="f-rood rand" d="M'+(x-84)+','+(y-100)+' A84 62 0 0 1 '+(x+84)+','+(y-100)+' Q'+(x+56)+','+(y-112)+' '+(x+28)+','+(y-100)+' Q'+x+','+(y-112)+' '+(x-28)+','+(y-100)+' Q'+(x-56)+','+(y-112)+' '+(x-84)+','+(y-100)+' Z"/>';
   [-84,-28,28,84].forEach(function(d){t+=L4(x+d,y-100,x,y-12,'dun')});
   t+=L4(x-28,y-100,x-18,y-160,'dun')+L4(x+28,y-100,x+18,y-160,'dun');
-  return t+L4(x,y-12,x,y+16)+L4(x,y+16,x-8,y+38)+L4(x,y+16,x+8,y+38)+L4(x,y-8,x-10,y-26)+L4(x,y-8,x+10,y-26)+'<circle class="f-karton rand" cx="'+x+'" cy="'+(y-20)+'" r="8"/>'}
+  return krObject('parachutist',x,y,t+L4(x,y-12,x,y+16)+L4(x,y+16,x-8,y+38)+L4(x,y+16,x+8,y+38)+L4(x,y-8,x-10,y-26)+L4(x,y-8,x+10,y-26)+'<circle class="f-karton rand" cx="'+x+'" cy="'+(y-20)+'" r="8"/>')}
 function lift(O){var x=O.x,y=O.y,t=L4(x-70,66,x-70,596,'dun')+L4(x+70,66,x+70,596,'dun')+L4(x-90,70,x+90,70)+'<circle class="f-staal rand" cx="'+x+'" cy="82" r="11"/>'+L4(x,93,x,y-50);
   for(var k=120;k<590;k+=60)t+=L4(x-70,k,x-62,k,'dun')+L4(x+62,k,x+70,k,'dun');
-  return t+'<rect class="f-staal rand" x="'+(x-44)+'" y="'+(y-50)+'" width="88" height="100" rx="3"/><rect class="f-karton rand" x="'+(x-32)+'" y="'+(y-36)+'" width="64" height="78"/>'+L4(x,y-36,x,y+42)+L4(x-44,y-44,x+44,y-44,'dun')}
+  return t+krObject('lift',x,y,'<rect class="f-staal rand" x="'+(x-44)+'" y="'+(y-50)+'" width="88" height="100" rx="3"/><rect class="f-karton rand" x="'+(x-32)+'" y="'+(y-36)+'" width="64" height="78"/>'+L4(x,y-36,x,y+42)+L4(x-44,y-44,x+44,y-44,'dun'))}
 function raket(O){var x=O.x,y=O.y;
   return '<path class="f-licht rand" d="M'+(x-13)+','+(y+52)+' Q'+(x-16)+','+(y+80)+' '+x+','+(y+104)+' Q'+(x+16)+','+(y+80)+' '+(x+13)+','+(y+52)+' Z"/>'+
   '<path class="f-rood rand" d="M'+(x-18)+','+(y+14)+' L'+(x-38)+','+(y+52)+' L'+(x-18)+','+(y+46)+' Z"/><path class="f-rood rand" d="M'+(x+18)+','+(y+14)+' L'+(x+38)+','+(y+52)+' L'+(x+18)+','+(y+46)+' Z"/>'+
   '<path class="f-staal rand" d="M'+(x-18)+','+(y+52)+' L'+(x-18)+','+(y-30)+' Q'+(x-18)+','+(y-62)+' '+x+','+(y-82)+' Q'+(x+18)+','+(y-62)+' '+(x+18)+','+(y-30)+' L'+(x+18)+','+(y+52)+' Z"/>'+
   '<circle class="f-karton rand" cx="'+x+'" cy="'+(y-28)+'" r="8"/>'+L4(x-18,y+30,x+18,y+30,'dun')+L4(x-18,y-46,x+18,y-46,'dun')}
 function ballon(O){var x=O.x,y=O.y;
-  return L4(x-34,y-74,x-16,y-18,'dun')+L4(x+34,y-74,x+16,y-18,'dun')+L4(x-12,y-66,x-6,y-18,'dun')+L4(x+12,y-66,x+6,y-18,'dun')+
+  return krObject('ballon',x,y,L4(x-34,y-74,x-16,y-18,'dun')+L4(x+34,y-74,x+16,y-18,'dun')+L4(x-12,y-66,x-6,y-18,'dun')+L4(x+12,y-66,x+6,y-18,'dun')+
   '<path class="f-rood rand" d="M'+(x-34)+','+(y-74)+' Q'+(x-86)+','+(y-120)+' '+(x-70)+','+(y-170)+' A72 62 0 0 1 '+(x+70)+','+(y-170)+' Q'+(x+86)+','+(y-120)+' '+(x+34)+','+(y-74)+' Z"/>'+
   '<path class="dun" d="M'+(x-12)+','+(y-74)+' Q'+(x-40)+','+(y-150)+' '+(x-14)+','+(y-222)+'"/><path class="dun" d="M'+(x+12)+','+(y-74)+' Q'+(x+40)+','+(y-150)+' '+(x+14)+','+(y-222)+'"/>'+
-  '<rect class="f-hout rand" x="'+(x-16)+'" y="'+(y-18)+'" width="32" height="36" rx="3"/>'+L4(x-16,y-6,x+16,y-6,'dun')+L4(x-16,y+6,x+16,y+6,'dun')}
+  '<rect class="f-hout rand" x="'+(x-16)+'" y="'+(y-18)+'" width="32" height="36" rx="3"/>'+L4(x-16,y-6,x+16,y-6,'dun')+L4(x-16,y+6,x+16,y+6,'dun'))}
+
+var KUNST={"kar":["sam-kar.webp",-48,-34,96,96],"fiets":["sam-fiets.webp",-78,-82,156,148],"parachutist":["sam-parachutist.webp",-92,-135,184,193],"touwtrekker":["sam-touwtrekker.webp",-32,-76,66,76],"lift":["sam-lift.webp",-44,-50,88,100],"ballon":["sam-ballon.webp",-76,-232,152,250],"roeiboot":["sam-roeiboot.webp",-120,0,240,110],"schip-boven":["sam-schip-boven.webp",-200,-30,200,60],"stam-boven":["sam-stam-boven.webp",-190,-20,190,40],"slee-boven":["sam-slee-boven.webp",-180,-34,180,68],"auto-boven":["sam-auto-boven.webp",0,-42,156,84],"sleepboot":["sam-sleepboot.webp",0,-13,46,26],"paard":["sam-paard.webp",0,-13,46,26],"hond":["sam-hond.webp",0,-13,46,26],"tractor":["sam-tractor.webp",0,-13,46,26],"vat":["sam-vat.webp",0,0,190,160],"helling-doos":["kracht-helling-doos.webp",-63,-39,119.3,71]};
+function krObject(id,x,y,voor){
+  var m=KUNST[id]; if(!m)return voor;
+  var pad='beeld/'+m[0];
+  return '<g data-ks-vector>'+voor+'</g><image data-ks-raster="'+pad+'" visibility="hidden" aria-hidden="true" x="'+r1(x+m[1])+'" y="'+r1(y+m[2])+'" width="'+m[3]+'" height="'+m[4]+'" preserveAspectRatio="none" pointer-events="none"/>';
+}
+function activeerKunst(s){
+  if(typeof MutationObserver!=='function')return;
+  function laad(){
+    s.querySelectorAll('image[data-ks-raster]:not([data-ks-wacht])').forEach(function(beeld){
+      beeld.setAttribute('data-ks-wacht','');
+      beeld.addEventListener('load',function(){
+        beeld.setAttribute('visibility','visible');
+        beeld.previousElementSibling?.setAttribute('visibility','hidden');
+      },{once:true});
+      beeld.setAttribute('href',beeld.getAttribute('data-ks-raster'));
+    });
+  }
+  new MutationObserver(laad).observe(s,{childList:true});
+  laad();
+}
+activeerKunst($('scene'));
 var LIJN=[
  {af:48,schalen:[10,20,50],r:[1,1],pos:1,scene:kar,tekst:function(f){return 'Sem trekt een kar naar rechts met '+f(0)+'. Noor duwt de kar in dezelfde richting met '+f(1)+'.'}},
  {af:48,schalen:[10,20,50],r:[1,-1],pos:1,scene:kar,tekst:function(f){return 'Sem trekt een kar naar rechts met '+f(0)+'. De wrijvingskracht '+f(1)+' werkt naar links.'}},
@@ -420,7 +454,7 @@ var LIJN=[
 ];
 /* Boot te water laten (leerdoel 3.3.4): zwaartekracht, spankracht en opwaartse kracht in evenwicht op één lijn. */
 function bootKraan(O){var x=O.x,y=O.y;return '<rect class="f-staal rand" x="300" y="62" width="600" height="10"/>'+L4(x,72,x,170)+'<rect class="f-staal rand" x="'+(x-14)+'" y="170" width="28" height="18" rx="3"/>'+L4(x,188,x,y,'lijn dik')+
-  '<rect class="f-hout rand" x="'+(x-45)+'" y="'+y+'" width="90" height="30" rx="3"/><path class="f-rood rand" d="M'+(x-120)+','+(y+30)+' H'+(x+120)+' L'+(x+88)+','+(y+110)+' H'+(x-88)+' Z"/>'+
+  krObject('roeiboot',x,y,'<rect class="f-hout rand" x="'+(x-45)+'" y="'+y+'" width="90" height="30" rx="3"/><path class="f-rood rand" d="M'+(x-120)+','+(y+30)+' H'+(x+120)+' L'+(x+88)+','+(y+110)+' H'+(x-88)+' Z"/>')+
   '<rect class="f-water" x="300" y="'+(y+70)+'" width="600" height="'+(530-y)+'"/>'+L4(300,y+70,900,y+70,'dun')}
 function maakBoot(){
   var O={x:600,y:240},s=kies([1000,2000,5000]),mz,mo;do{mz=kies(reeks(30,50,5));mo=kies(reeks(10,40,5))}while(mz-mo<10);
@@ -482,16 +516,29 @@ function maakLijnRedeneer(){
   t.opdrachtHTML=t.opdracht;return t;
 }
 /* 2D: trekkers aan het eind van een touw */
-function trekkers(O,as,kl){return as.map(function(a){var p=pol(O,a,222);return L4(O.x,O.y,p.x,p.y,'dun')+'<g transform="translate('+r1(p.x)+' '+r1(p.y)+') rotate('+(-a)+')"><path class="'+kl+' rand" d="M0,-11 L30,-11 Q46,0 30,11 L0,11 Z"/><circle class="f-ink" cx="16" cy="0" r="4"/></g>'}).join('')}
+function trekkers(O,as,kl,soort){
+  var art={
+    schip:'<path class="f-rood rand" d="M0,-11 H28 Q41,-10 46,0 Q41,10 28,11 H0Z"/><rect class="f-staal rand" x="14" y="-7" width="15" height="14" rx="3"/><rect class="f-canvas rand" x="22" y="-5" width="5" height="10" rx="1"/><circle class="f-ink" cx="8" r="2.3"/>',
+    stam:'<path class="f-hout rand" d="M0,-4 Q8,-10 20,-7 L31,-5 Q37,-4 42,0 L39,5 L24,7 Q11,10 0,4Z"/><path class="f-karton rand" d="M11,-6 L7,-11 L3,-9 L6,-4 M13,6 L9,10 L3,8 L6,4 M28,-4 L33,-10 L37,-9 L33,-4 M28,4 L33,10 L37,9 L33,4"/><path class="dun" d="M15,-8 V8 M32,-4 L37,0 L32,4"/>',
+    slee:'<path class="f-staal rand" d="M0,-3 Q7,-8 16,-5 L30,-4 L35,-7 Q42,-5 44,0 Q41,5 35,7 L30,4 L16,5 Q7,8 0,3Z"/><path class="dun" d="M9,-6 L3,-10 M9,6 L3,10 M25,-5 L29,-9 M25,5 L29,9 M15,-6 V6"/>',
+    auto:'<rect class="f-ink" x="4" y="-13" width="14" height="7" rx="2"/><rect class="f-ink" x="4" y="6" width="14" height="7" rx="2"/><rect class="f-ink" x="30" y="-10" width="10" height="6" rx="2"/><rect class="f-ink" x="30" y="4" width="10" height="6" rx="2"/><rect class="f-grond rand" x="0" y="-7" width="23" height="14" rx="3"/><rect class="f-staal rand" x="9" y="-5" width="11" height="10" rx="2"/><rect class="f-rood rand" x="22" y="-4" width="20" height="8" rx="2"/>'
+  };
+  return as.map(function(a){
+    var p=pol(O,a,222);
+    return L4(O.x,O.y,p.x,p.y,'dun')+'<g transform="translate('+r1(p.x)+' '+r1(p.y)+') rotate('+(-a)+')">'+
+      krObject(({schip:'sleepboot',stam:'paard',slee:'hond',auto:'tractor'})[soort],0,0,art[soort]||'')+'</g>';
+  }).join('');
+}
+
 var TWEED={
- schip:{b:0,O:[520,330],scene:function(O,as){return trekkers(O,as,'f-rood')+'<path class="f-hout rand" d="M'+O.x+','+O.y+' L'+(O.x-55)+','+(O.y-30)+' L'+(O.x-175)+','+(O.y-30)+' Q'+(O.x-200)+','+O.y+' '+(O.x-175)+','+(O.y+30)+' L'+(O.x-55)+','+(O.y+30)+' Z"/><rect class="f-karton rand" x="'+(O.x-150)+'" y="'+(O.y-14)+'" width="60" height="28" rx="3"/><circle class="f-staal rand" cx="'+(O.x-70)+'" cy="'+O.y+'" r="8"/>'},
+ schip:{b:0,O:[520,330],scene:function(O,as){return trekkers(O,as,'f-rood','schip')+krObject('schip-boven',O.x,O.y,'<path class="f-hout rand" d="M'+O.x+','+O.y+' L'+(O.x-55)+','+(O.y-30)+' L'+(O.x-175)+','+(O.y-30)+' Q'+(O.x-200)+','+O.y+' '+(O.x-175)+','+(O.y+30)+' L'+(O.x-55)+','+(O.y+30)+' Z"/><rect class="f-karton rand" x="'+(O.x-150)+'" y="'+(O.y-14)+'" width="60" height="28" rx="3"/><circle class="f-staal rand" cx="'+(O.x-70)+'" cy="'+O.y+'" r="8"/>')},
    tekst:function(w){return 'Twee sleepboten trekken aan een schip (van boven gezien). De krachten zijn '+w+'.'}},
- stam:{b:0,O:[520,330],scene:function(O,as){return trekkers(O,as,'f-karton')+'<rect class="f-hout rand" x="'+(O.x-190)+'" y="'+(O.y-20)+'" width="186" height="40" rx="20"/><ellipse class="f-karton rand" cx="'+(O.x-16)+'" cy="'+O.y+'" rx="10" ry="19"/><ellipse class="dun" cx="'+(O.x-16)+'" cy="'+O.y+'" rx="5" ry="10"/>'+L4(O.x-170,O.y-8,O.x-60,O.y-8,'dun')+L4(O.x-150,O.y+7,O.x-40,O.y+7,'dun')+'<circle class="lijn" cx="'+O.x+'" cy="'+O.y+'" r="5"/>'},
+ stam:{b:0,O:[520,330],scene:function(O,as){return trekkers(O,as,'f-karton','stam')+krObject('stam-boven',O.x,O.y,'<rect class="f-hout rand" x="'+(O.x-190)+'" y="'+(O.y-20)+'" width="186" height="40" rx="20"/><ellipse class="f-karton rand" cx="'+(O.x-16)+'" cy="'+O.y+'" rx="10" ry="19"/><ellipse class="dun" cx="'+(O.x-16)+'" cy="'+O.y+'" rx="5" ry="10"/>'+L4(O.x-170,O.y-8,O.x-60,O.y-8,'dun')+L4(O.x-150,O.y+7,O.x-40,O.y+7,'dun')+'<circle class="lijn" cx="'+O.x+'" cy="'+O.y+'" r="5"/>')},
    tekst:function(w){return 'Twee paarden slepen samen een boomstam (van boven gezien). Ze trekken met '+w+'.'}},
- slee:{b:0,O:[520,330],scene:function(O,as){return trekkers(O,as,'f-karton')+'<rect class="f-karton rand" x="'+(O.x-170)+'" y="'+(O.y-30)+'" width="160" height="60" rx="6"/>'+L4(O.x-160,O.y-12,O.x-20,O.y-12,'dun')+L4(O.x-160,O.y+12,O.x-20,O.y+12,'dun')+L4(O.x-180,O.y-34,O.x-4,O.y-34,'lijn dik')+L4(O.x-180,O.y+34,O.x-4,O.y+34,'lijn dik')+L4(O.x-10,O.y,O.x,O.y)},
+ slee:{b:0,O:[520,330],scene:function(O,as){return trekkers(O,as,'f-karton','slee')+krObject('slee-boven',O.x,O.y,'<rect class="f-karton rand" x="'+(O.x-170)+'" y="'+(O.y-30)+'" width="160" height="60" rx="6"/>'+L4(O.x-160,O.y-12,O.x-20,O.y-12,'dun')+L4(O.x-160,O.y+12,O.x-20,O.y+12,'dun')+L4(O.x-180,O.y-34,O.x-4,O.y-34,'lijn dik')+L4(O.x-180,O.y+34,O.x-4,O.y+34,'lijn dik')+L4(O.x-10,O.y,O.x,O.y))},
    tekst:function(w){return 'Twee honden trekken een slee (van boven gezien). Ze trekken met '+w+'.'}},
- auto:{b:180,O:[690,330],scene:function(O,as){var x=O.x,y=O.y;return trekkers(O,as,'f-staal')+'<rect class="f-ink" x="'+(x+22)+'" y="'+(y-42)+'" width="28" height="10" rx="3"/><rect class="f-ink" x="'+(x+22)+'" y="'+(y+32)+'" width="28" height="10" rx="3"/><rect class="f-ink" x="'+(x+112)+'" y="'+(y-42)+'" width="28" height="10" rx="3"/><rect class="f-ink" x="'+(x+112)+'" y="'+(y+32)+'" width="28" height="10" rx="3"/>'+
-     '<rect class="f-rood rand" x="'+(x+6)+'" y="'+(y-36)+'" width="150" height="72" rx="14"/><path class="f-staal rand" d="M'+(x+48)+','+(y-28)+' L'+(x+66)+','+(y-22)+' L'+(x+66)+','+(y+22)+' L'+(x+48)+','+(y+28)+' Z"/><rect class="f-staal rand" x="'+(x+118)+'" y="'+(y-24)+'" width="12" height="48" rx="3"/>'+L4(x+66,y-22,x+118,y-24,'dun')+L4(x+66,y+22,x+118,y+24,'dun')+L4(x,y,x+6,y)},
+ auto:{b:180,O:[690,330],scene:function(O,as){var x=O.x,y=O.y;return trekkers(O,as,'f-staal','auto')+krObject('auto-boven',x,y,'<rect class="f-ink" x="'+(x+22)+'" y="'+(y-42)+'" width="28" height="10" rx="3"/><rect class="f-ink" x="'+(x+22)+'" y="'+(y+32)+'" width="28" height="10" rx="3"/><rect class="f-ink" x="'+(x+112)+'" y="'+(y-42)+'" width="28" height="10" rx="3"/><rect class="f-ink" x="'+(x+112)+'" y="'+(y+32)+'" width="28" height="10" rx="3"/>'+
+     '<rect class="f-rood rand" x="'+(x+6)+'" y="'+(y-36)+'" width="150" height="72" rx="14"/><path class="f-staal rand" d="M'+(x+48)+','+(y-28)+' L'+(x+66)+','+(y-22)+' L'+(x+66)+','+(y+22)+' L'+(x+48)+','+(y+28)+' Z"/><rect class="f-staal rand" x="'+(x+118)+'" y="'+(y-24)+'" width="12" height="48" rx="3"/>'+L4(x+66,y-22,x+118,y-24,'dun')+L4(x+66,y+22,x+118,y+24,'dun')+L4(x,y,x+6,y))},
    tekst:function(w){return 'Een auto zit vast in de modder. Twee tractoren trekken hem los (van boven gezien) met '+w+'.'}},
  lamp:{b:90,O:[600,400],scene:function(O,as){var t='<rect class="f-grond rand" x="320" y="80" width="560" height="10"/>',x;for(x=330;x<880;x+=20)t+=L4(x,80,x+8,72,'dun');
      as.forEach(function(a){var p=pol(O,a,(O.y-90)/Math.sin(rad(a)));t+=L4(O.x,O.y,p.x,p.y)+'<circle class="f-ink" cx="'+r1(p.x)+'" cy="90" r="4"/>'});
@@ -532,7 +579,7 @@ function hellingScene(O,al,auto){
   var t='<polygon class="f-grond rand" points="'+r1(A.x)+','+r1(A.y)+' '+r1(A.x+400)+','+r1(A.y)+' '+r1(A.x+400)+','+r1(A.y-400*Math.tan(rad(al)))+'"/>'+
     '<text class="scenetekst" x="'+r1(A.x+78*Math.cos(rad(al/2)))+'" y="'+r1(A.y+5-78*Math.sin(rad(al/2)))+'">'+al+'°</text><g transform="rotate('+(-al)+' '+x+' '+y+')">';
   if(auto)t+='<path class="f-staal rand" d="M'+(x-32)+','+(y-12)+' L'+(x-20)+','+(y-34)+' L'+(x+16)+','+(y-34)+' L'+(x+34)+','+(y-12)+' Z"/>'+L4(x-2,y-34,x-2,y-12,'dun')+'<rect class="f-rood rand" x="'+(x-58)+'" y="'+(y-12)+'" width="116" height="28" rx="7"/><circle class="f-ink" cx="'+(x-34)+'" cy="'+(y+19)+'" r="13"/><circle class="f-staal" cx="'+(x-34)+'" cy="'+(y+19)+'" r="5"/><circle class="f-ink" cx="'+(x+34)+'" cy="'+(y+19)+'" r="13"/><circle class="f-staal" cx="'+(x+34)+'" cy="'+(y+19)+'" r="5"/>';
-  else t+='<rect class="f-karton rand" x="'+(x-52)+'" y="'+(y-32)+'" width="104" height="64"/>'+L4(x-52,y-14,x+52,y-14,'dun');
+  else t+=krObject('helling-doos',x,y,'<rect class="f-karton rand" x="'+(x-52)+'" y="'+(y-32)+'" width="104" height="64"/>'+L4(x-52,y-14,x+52,y-14,'dun'));
   return t+'</g>';
 }
 function maakOntbind(){
@@ -611,7 +658,7 @@ var KABEL={
    tekst:function(F){return 'Een kraan hijst een betonplaat. De plaat hangt met twee kabels aan de haak. De zwaartekracht op de plaat is '+F+'. De kabels trekken dus samen met '+F+' omlaag aan de haak. Die kracht F is in P getekend.'}},
  vat:{eenheid:'N',schalen:[100,150,200,250],LF:[3,3.5,4],labelDy:-3,labelDx:-20,
    maak:function(){var al=kies(reeks(30,50,5)),w=95,P={x:600,y:r1(330-w/Math.tan(rad(al)))};return{P:P,E1:{x:600-w,y:330},E2:{x:600+w,y:330},fh:270}},
-   scene:function(g){var P=g.P;return giek()+haakblok(P)+'<rect class="f-staal rand" x="505" y="330" width="190" height="160" rx="10"/>'+L4(505,370,695,370,'dun')+L4(505,450,695,450,'dun')+
+   scene:function(g){var P=g.P;return giek()+haakblok(P)+krObject('vat',505,330,'<rect class="f-staal rand" x="505" y="330" width="190" height="160" rx="10"/>'+L4(505,370,695,370,'dun')+L4(505,450,695,450,'dun'))+
      L4(P.x,P.y,g.E1.x,g.E1.y)+L4(P.x,P.y,g.E2.x,g.E2.y)+'<rect class="f-ink" x="'+(g.E1.x-6)+'" y="324" width="12" height="16" rx="2"/><rect class="f-ink" x="'+(g.E2.x-6)+'" y="324" width="12" height="16" rx="2"/>'+kabelLabels(P,g.E1,g.E2)},
    tekst:function(F){return 'Een gevuld vat wordt met vatenklemmen verplaatst. Het vat hangt met twee kabels aan een haak. De zwaartekracht op het vat met inhoud is '+F+'. De kabels trekken samen met '+F+' omlaag aan de haak. Die kracht F is in P getekend.'}},
  boog:{eenheid:'N',schalen:[20,40,50],LF:[3,3.5,4,4.5],labelDy:-12,woord:'peesdeel',

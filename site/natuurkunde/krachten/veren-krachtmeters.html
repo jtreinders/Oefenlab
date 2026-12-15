@@ -79,6 +79,14 @@
 /* niveau vwo 3: tekst die bij één niveau hoort */
 body.niv-vwo .alleen-tl{display:none!important}
 body:not(.niv-vwo) .alleen-vwo{display:none!important}
+
+#tekening .f-staal{fill:url(#km-staal)}
+#tekening .f-hout{fill:url(#km-hout)}
+#tekening .f-rood{fill:url(#km-rood)}
+#tekening .f-grond{fill:url(#km-grond)}
+#tekening .f-karton{fill:url(#km-karton)}
+#tekening .f-water{fill:url(#km-water);fill-opacity:.38}
+#tekening .f-licht{fill:url(#km-licht)}
 </style>
 <script src="../../gedeeld/onderwijsvisie.js" defer></script>
 </head>
@@ -181,7 +189,7 @@ body:not(.niv-vwo) .alleen-vwo{display:none!important}
 
     <aside class="viewer-card" aria-label="Tekening">
       <div class="stage" id="stage">
-        <svg id="veld" viewBox="0 0 600 600" role="group" aria-labelledby="veldBeschrijving"><title id="veldBeschrijving">Tekening van de proef</title><defs><linearGradient id="veerGlans" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4a5464"/><stop offset=".42" stop-color="#dfe4ea"/><stop offset=".55" stop-color="#ffffff"/><stop offset="1" stop-color="#6f7a8a"/></linearGradient></defs><g id="alles"><g id="tekening"></g></g>
+        <svg id="veld" viewBox="0 0 600 600" role="group" aria-labelledby="veldBeschrijving"><defs><linearGradient id="km-staal" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#627484"/><stop offset="25%" stop-color="#b5c3cc"/><stop offset="50%" stop-color="#e7edf0"/><stop offset="75%" stop-color="#a8bac7"/><stop offset="100%" stop-color="#536577"/></linearGradient><linearGradient id="km-hout" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#80502d"/><stop offset="25%" stop-color="#c49056"/><stop offset="50%" stop-color="#e6be86"/><stop offset="75%" stop-color="#b88348"/><stop offset="100%" stop-color="#80502d"/></linearGradient><linearGradient id="km-rood" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#873627"/><stop offset="25%" stop-color="#cd563f"/><stop offset="50%" stop-color="#f28d65"/><stop offset="75%" stop-color="#c94431"/><stop offset="100%" stop-color="#833529"/></linearGradient><linearGradient id="km-grond" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#707e83"/><stop offset="25%" stop-color="#a6b0ae"/><stop offset="50%" stop-color="#d4dbd8"/><stop offset="75%" stop-color="#a0aaa6"/><stop offset="100%" stop-color="#687570"/></linearGradient><linearGradient id="km-karton" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#88623b"/><stop offset="25%" stop-color="#c1a06f"/><stop offset="50%" stop-color="#e5d1a1"/><stop offset="75%" stop-color="#c5a36d"/><stop offset="100%" stop-color="#896142"/></linearGradient><linearGradient id="km-water" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#e0f6fa"/><stop offset="25%" stop-color="#b5e3eb"/><stop offset="50%" stop-color="#9ed5e1"/><stop offset="75%" stop-color="#83c4d2"/><stop offset="100%" stop-color="#6eadbf"/></linearGradient><linearGradient id="km-licht" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#e2af4f"/><stop offset="25%" stop-color="#f7d88e"/><stop offset="50%" stop-color="#fff1c8"/><stop offset="75%" stop-color="#f4cd76"/><stop offset="100%" stop-color="#dba040"/></linearGradient></defs><title id="veldBeschrijving">Tekening van de proef</title><defs><linearGradient id="veerGlans" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4a5464"/><stop offset=".42" stop-color="#dfe4ea"/><stop offset=".55" stop-color="#ffffff"/><stop offset="1" stop-color="#6f7a8a"/></linearGradient></defs><g id="alles"><g id="tekening"></g></g>
           <g id="lens" hidden>
             <clipPath id="lensClip"><circle r="86"/></clipPath>
             <g clip-path="url(#lensClip)" pointer-events="none"><circle r="86" style="fill:var(--canvas)"/><use id="lensUse" href="#alles"/></g>
@@ -259,7 +267,7 @@ function liniaal(x,cmMax,px,rechts){px=px||PX;var t='<rect class="f-liniaal rand
 function wijzerLin(x1,x2,y){return L4(x1,y,x2,y,'wijzer')+'<path d="M'+x2+' '+y+'l-8 -5v10z" style="fill:var(--rood)"/>'}
 /* krachtmeter: 50 schaaldelen van d newton over 300 px */
 function kmeter(x,yTop,R,d,v,last){
-  var t='<circle class="lijn" cx="'+x+'" cy="'+(yTop-12)+'" r="8"/>'+L4(x,yTop-4,x,yTop)+'<rect class="f-rood rand" x="'+(x-15)+'" y="'+yTop+'" width="30" height="340" rx="6"/><rect class="f-canvas rand" x="'+(x-9)+'" y="'+(yTop+12)+'" width="18" height="316" rx="2"/>',k;
+  var t='<circle class="lijn" cx="'+x+'" cy="'+(yTop-12)+'" r="8"/>'+L4(x,yTop-4,x,yTop)+'<rect class="f-rood rand" x="'+(x-15)+'" y="'+yTop+'" width="30" height="340" rx="6" stroke="#6e2d27" stroke-width="1.2"/><path d="M'+(x-12)+' '+(yTop+10)+'V'+(yTop+330)+'" fill="none" stroke="#fff" opacity=".37" stroke-width="1.5"/><rect class="f-canvas rand" x="'+(x-9)+'" y="'+(yTop+12)+'" width="18" height="316" rx="2"/>',k;
   for(k=0;k<=50;k++){var y=yTop+20+k*6;t+=L4(x-9,y,x-9+(k%5===0?14:7),y,'dun');if(k%5===0)t+=T(x+20,y+4,nl(k*d),'t-klein')}
   if(v!=null){var yw=yTop+20+v/d*6;t+=L4(x-11,yw,x+9,yw,'wijzer')+'<path d="M'+(x-11)+' '+yw+'l-8 -5v10z" style="fill:var(--rood)"/>'}
   t+=L4(x,yTop+340,x,yTop+356)+'<path class="lijn" d="M'+x+' '+(yTop+356)+'q0 10 -8 10"/>';
