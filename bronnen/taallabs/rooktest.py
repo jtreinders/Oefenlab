@@ -95,7 +95,8 @@ with sync_playwright() as pw:
     gesprek = open_pagina(mobiel, paden + 'gesprek/')
     for taal in ('en', 'de', 'fr', 'nl'):
         gesprek.locator('#taal').select_option(taal)
-        expect(gesprek.locator('#situatie option')).to_have_count(12)
+        # Evenveel situaties als in situaties.js (sinds #1714: 30 per taal).
+        expect(gesprek.locator('#situatie option')).to_have_count(30)
         past(gesprek)
     gesprek.locator('#taal').select_option('fr')
     gesprek.locator('#situatie').select_option('sollicitatie')
