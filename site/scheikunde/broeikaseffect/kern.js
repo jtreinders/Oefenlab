@@ -50,6 +50,34 @@ export const CO2_NIVEAUS=[
 ];
 /* 0 = geen broeikasgassen, 1 = natuurlijk, hoger = versterkt */
 export function vasthouden({co2=1,ch4=true,n2o=true}={}){return Math.round((1+co2*0.45+(ch4?0.15:0)+(n2o?0.1:0))*100)/100;}
+/* ---------- temperatuurschaal (#1682): een schatting bij de standen van het lab, geen voorspelling ----------
+   IJkpunten: gemiddelde temperatuur aan het aardoppervlak.
+   - geen broeikasgassen: −18 °C (KNMI, ‘Hoe warmen broeikasgassen de aarde op?’);
+   - nu: ongeveer 15 °C (KNMI, ‘Broeikaseffect’);
+   - rond 1750: ongeveer 14 °C. Nu is het 1,34 tot 1,41 °C warmer dan 1850–1900 (WMO, State of the Global Climate 2024);
+   - ijstijd (20 000 jaar geleden): ongeveer 8 °C. Dat is 6 °C kouder dan 1750; IPCC AR6 WG1 H2: 5 tot 7 °C kouder.
+   Formule: lineaire interpolatie in de modelwaarde v = vasthouden(...) tussen twee opeenvolgende ijkpunten:
+     T(v) = Tᵢ + (v − vᵢ) · (Tᵢ₊₁ − Tᵢ) / (vᵢ₊₁ − vᵢ)   voor vᵢ ≤ v ≤ vᵢ₊₁.
+   Meer broeikasgassen geeft een hogere v en dus een hogere T (monotoon). Boven ‘nu’ geeft het lab geen getal:
+   dat zou een voorspelling zijn. Tonen: afgerond op 0,5 °C, met ≈. */
+export const IJKPUNTEN=[
+  {id:'geen',streep:'geen gas',naam:'geen broeikasgassen',v:0,c:-18},
+  {id:'ijstijd',streep:'ijstijd',naam:'ijstijd, 20 000 jaar geleden',v:vasthouden({co2:-1,ch4:false,n2o:false}),c:8},
+  {id:'1750',streep:'1750',naam:'rond 1750',v:vasthouden({co2:0}),c:14},
+  {id:'nu',streep:'nu',naam:'nu',v:vasthouden({co2:1}),c:15},
+];
+export function temperatuur(v){
+  const P=IJKPUNTEN;if(!(v>=P[0].v)||v>P.at(-1).v+1e-9)return null;
+  for(let i=1;i<P.length;i++)if(v<=P[i].v+1e-9){const a=P[i-1],b=P[i];return a.c+(v-a.v)*(b.c-a.c)/(b.v-a.v);}
+  return null;
+}
+/* temperatuur bij een stand van het beeld: stap 2 = alleen stikstof en zuurstof (geen broeikasgassen) */
+export function temperatuurBij({stap=5,co2=1,ch4=true,n2o=true}={}){if(stap<2)return null;return stap<3?IJKPUNTEN[0].c:temperatuur(vasthouden({co2,ch4,n2o}));}
+export const rondGraden=c=>Math.round(c*2)/2;
+export const graden=c=>`${String(rondGraden(c)).replace('.',',').replace('-','−')} °C`;
+/* tekst bij het beeld: '' als er geen thermometer is */
+export function temperatuurTekst(inst={}){const st=inst.stap??5;if(st<2)return '';const c=temperatuurBij(inst);
+  return c===null?'warmer dan nu; voor meer uitstoot geeft dit lab geen getal':`≈ ${graden(c)}`;}
 export function oordeel(v){return v<1.1?'weinig broeikasgassen: kouder':v<1.4?'zoals vroeger: natuurlijk broeikaseffect':v<1.9?'warmer dan vroeger: versterkt broeikaseffect':'nog veel warmer: sterk versterkt broeikaseffect';}
 
 /* ---------- rekenen ---------- */
@@ -98,10 +126,15 @@ function l1(){
     stappen:[keuze('Kies de belangrijkste bron.',g.bron,BROEIKASGASSEN.map(x=>x.bron),{kern:true,hint:BRONHINT[g.id]})]};
 }
 function l2(){
-  const v=kies(['volgorde','volgorde','versterkt','natuurlijk','co2','ir','zonder','richting']);
+  const v=kies(['volgorde','volgorde','versterkt','natuurlijk','co2','ir','zonder','richting','sinds1750','verschil']);
+  /* #1682: vragen bij de temperatuurschaal (schatting, zie IJKPUNTEN) */
+  if(v==='sinds1750')return {tag:'temperatuur',ask:'Op de thermometer staat bij 1750 ongeveer 14 °C en bij nu ongeveer 15 °C.',big:'Hoeveel graden is het op aarde sinds 1750 ongeveer warmer geworden?',beeld:{modus:'model',co2:1},
+    stappen:[keuze('Kies het antwoord.','ruim 1 °C',['ongeveer 15 °C','ongeveer 10 °C','ongeveer 0,1 °C'],{kern:true,hint:'Het gaat om het verschil tussen de twee temperaturen. Trek de kleinste van de grootste af.',fb:{'ongeveer 15 °C':'Dat is de temperatuur nu. De vraag is hoeveel het erbij is gekomen sinds 1750.'}})]};
+  if(v==='verschil')return {tag:'temperatuur',ask:'Zonder broeikasgassen is het op aarde gemiddeld ongeveer −18 °C. Nu is het gemiddeld ongeveer 15 °C.',big:'Hoeveel graden warmer maken broeikasgassen de aarde ongeveer?',beeld:{modus:'model',co2:1},
+    stappen:[keuze('Kies het antwoord.','ongeveer 33 °C',['ongeveer 3 °C','ongeveer 15 °C','ongeveer 18 °C'],{kern:true,hint:'Tel eerst de graden van −18 °C tot 0 °C. Tel daar de graden boven 0 °C bij op.',fb:{'ongeveer 3 °C':'Let op het minteken: van −18 °C naar 0 °C is al 18 graden.','ongeveer 18 °C':'Van −18 °C tot 0 °C is 18 graden. Daarna wordt het nog warmer.'}})]};
   if(v==='ir')return {tag:'hoe het werkt',ask:'Het warme aardoppervlak straalt energie uit naar de ruimte.',big:'Welke straling is dat?',beeld:{modus:'model',co2:1,stap:2},
     stappen:[keuze('Kies de straling.','infrarode straling (warmte)',['uv-straling','zichtbaar licht','radioactieve straling'],{kern:true,hint:'Je voelt deze straling op je huid als je bij een kampvuur zit, maar je ziet hem niet.'})]};
-  if(v==='zonder')return {tag:'hoe het werkt',ask:'Stel: er zitten helemaal geen broeikasgassen in de dampkring.',big:'Wat gebeurt er met de temperatuur op aarde?',beeld:{modus:'model',co2:0,ch4:false,n2o:false},
+  if(v==='zonder')return {tag:'hoe het werkt',ask:'Stel: er zitten helemaal geen broeikasgassen in de dampkring.',big:'Wat gebeurt er met de temperatuur op aarde?',beeld:{modus:'model',stap:2,co2:0,ch4:false,n2o:false},
     stappen:[keuze('Kies het antwoord.','Het wordt veel kouder: gemiddeld ongeveer −18 °C.',['Het wordt veel warmer.','Er verandert niets.','Het wordt overal precies 0 °C.'],{kern:true,hint:'Broeikasgassen houden warmte vast. Wat gebeurt er als niets de warmte meer vasthoudt?'})]};
   if(v==='richting')return {tag:'hoe het werkt',ask:'Broeikasgassen nemen warmte op en zenden die even later weer uit.',big:'In welke richting gaat die warmte?',beeld:{modus:'model',co2:1,stap:3},
     stappen:[keuze('Kies het antwoord.','In alle richtingen: een deel gaat terug naar de aarde.',['Alleen naar de ruimte.','Alleen naar de zon.','Nergens heen: de warmte verdwijnt.'],{kern:true,hint:'Kijk in het beeld waar de golfjes heen gaan nadat een molecuul ze heeft opgenomen.'})]};
@@ -110,7 +143,7 @@ function l2(){
       stappen:[keuze('Kies de volgende stap.',WERKING[i].t,WERKING.map(w=>w.t),{kern:true,hint:'Volg de energie: waar is die nu, en waar gaat hij daarna heen?',na:{stap:i+1}})]};}
   if(v==='versterkt')return {tag:'versterkt',ask:'Er is een natuurlijk broeikaseffect en een versterkt broeikaseffect.',big:'Wat is het versterkte broeikaseffect?',beeld:{modus:'model',co2:2},
     stappen:[keuze('Kies de beschrijving.','De extra opwarming door broeikasgassen die de mens uitstoot.',['De extra opwarming door broeikasgassen die de mens uitstoot.','Het broeikaseffect dat er altijd al was.','Het warmer worden door een fellere zon.','Het kouder worden door minder CO₂.'],{kern:true,hint:'Er was altijd al een broeikaseffect. Wat is er de laatste 150 jaar bij gekomen?'})]};
-  if(v==='natuurlijk')return {tag:'natuurlijk',ask:'Zonder broeikasgassen zou de aarde veel kouder zijn.',big:'Waarom is het broeikaseffect ook nuttig?',beeld:{modus:'model',co2:0,ch4:false,n2o:false},
+  if(v==='natuurlijk')return {tag:'natuurlijk',ask:'Zonder broeikasgassen zou de aarde veel kouder zijn.',big:'Waarom is het broeikaseffect ook nuttig?',beeld:{modus:'model',stap:2,co2:0,ch4:false,n2o:false},
     stappen:[keuze('Kies de uitleg.','Het houdt warmte vast, zodat het gemiddeld 15 °C is op aarde.',['Het houdt warmte vast, zodat het gemiddeld 15 °C is op aarde.','Het beschermt ons tegen regen.','Het maakt zuurstof.','Het zorgt voor dag en nacht.'],{kern:true,hint:'Vergelijk: hoe warm is het nu gemiddeld op aarde, en wat zou er gebeuren zonder broeikasgassen?'})]};
   return {tag:'CO₂-gehalte',ask:'Op Hawaii meten ze al tientallen jaren het CO₂-gehalte van de lucht.',big:'Wat laat die meting zien?',beeld:{modus:'model',co2:1},
     stappen:[keuze('Kies het antwoord.','Het CO₂-gehalte stijgt steeds verder.',['Het CO₂-gehalte stijgt steeds verder.','Het CO₂-gehalte daalt.','Het CO₂-gehalte blijft gelijk.'],{kern:true,hint:'Denk aan wat er sinds 1750 met het gebruik van steenkool, aardolie en aardgas is gebeurd.'}),

@@ -13,10 +13,8 @@ export function startWaterkringloop(kies,render) {
   $('#scene-titel').textContent='Waterkringloop van zee, lucht, land en ondergrond';
   $('#proef h2').textContent='Waterkringloop';
   $('#proef > p').textContent='Kies een startsituatie. Onderzoek daarna zelf wat er verandert.';
-  const tab=document.createElement('button');tab.type='button';tab.className='ol-tab';tab.id='tab-oefenen';tab.dataset.tab='oefenen';tab.role='tab';tab.tabIndex=-1;tab.setAttribute('aria-selected','false');tab.setAttribute('aria-controls','paneel');tab.textContent='Oefenen';
-  const tabs=$('.ol-tabs');
-  tabs.prepend(tab);tabs.append($('#tab-uitleg'));tab.onclick=()=>wijzig({tab:'oefenen'});
-  const hulp=document.createElement('details');hulp.className='wl-hulp';hulp.innerHTML='<summary>Hoe leer ik dit?</summary><p>1. Voorspel wat er verandert. 2. Stel één variabele in. 3. Neem de wolken en waarden waar. 4. Verklaar het verschil. 5. Controleer je verklaring met een tweede instelling.</p>';$('.ol-tabs').after(hulp);
+  // De tabs Oefenen · Vrij proberen · Uitleg staan in de gedeelde kop van het lab (lab.mjs).
+  const hulp=document.createElement('details');hulp.className='info wl-hulp';hulp.innerHTML='<summary aria-label="Hoe leer ik dit?"><span aria-hidden="true">?</span></summary><div><p>1. Voorspel wat er verandert. 2. Stel één variabele in. 3. Neem de wolken en waarden waar. 4. Verklaar het verschil. 5. Controleer je verklaring met een tweede instelling.</p></div>';$('#proef h2').after(hulp);
   const controls=document.createElement('div');controls.id='kringloop-invoer';controls.className='wl-schuiven';
   controls.innerHTML=[['temperatuur','Begintemperatuur lucht',-10,35,1,'°C'],['rv','Relatieve luchtvochtigheid boven zee',1,100,1,'%'],['rvLand','Relatieve luchtvochtigheid boven land',1,100,1,'%'],['efficientie','Neerslagefficiëntie (modelkeuze)',0,1,.05,'']].map(([id,naam,min,max,step,eenheid])=>`<div class="wl-schuif"><label for="kring-${id}">${naam} <output id="uit-${id}" for="kring-${id}"></output></label><input id="kring-${id}" type="range" min="${min}" max="${max}" step="${step}" value="${extraInvoer[id]}" data-invoer="${id}" data-eenheid="${eenheid}"></div>`).join('');
   controls.addEventListener('input',e=>{const id=e.target.dataset.invoer;if(id){extraInvoer[id]=+e.target.value;render();}});

@@ -5,6 +5,7 @@ import {tekenLandschap, sneeuwInfo} from './beeld/landschap.mjs';
 import {UITLEG, ONDERDELEN, IDEEEN, vochtWoord, warmteZin, statusTekst} from './didactiek/basis.mjs';
 
 import {tekenIllustratie, startProef} from './beeld/illustratie.mjs';
+import {huidigeWerkvorm, zetWerkvorm, opWerkvorm} from './werkvorm.mjs';
 
 const $ = s => document.querySelector(s);
 const proef = new URLSearchParams(location.search).get('proef') === 'landschap';
@@ -12,7 +13,7 @@ const proef = new URLSearchParams(location.search).get('proef') === 'landschap';
 const kringloop = proef ? await import('./waterkringloop.mjs') : null;
 const {extraInvoer, startWaterkringloop, updateWaterkringloop, waterPaneel} = kringloop || {};
 const SLEUTEL = 'weerlab_v1';
-const STANDAARD = {tab: 'uitleg', stap: 0, lagen: {stromen: true, wolken: true, temp: false, grond: false},
+const STANDAARD = {tab: huidigeWerkvorm(), stap: 0, lagen: {stromen: true, wolken: true, temp: false, grond: false},
   berg: 1500, wind: 'aanlandig', onderdeel: null};
 const st = structuredClone(STANDAARD);
 
@@ -20,7 +21,7 @@ const st = structuredClone(STANDAARD);
 try {
   const o = JSON.parse(localStorage.getItem(SLEUTEL) || 'null');
   if (o && typeof o === 'object') {
-    if (['uitleg', 'vrij'].includes(o.tab)) st.tab = o.tab;
+    // De werkvorm komt uit de gedeelde kop (werkvorm.mjs), niet meer uit deze opslag.
     if (Number.isInteger(o.stap) && o.stap >= 0 && o.stap < UITLEG.length) st.stap = o.stap;
     if (o.lagen && typeof o.lagen === 'object') for (const k in st.lagen) st.lagen[k] = !!o.lagen[k];
     if (Number.isFinite(o.berg)) st.berg = Math.min(3000, Math.max(0, Math.round(o.berg / 100) * 100));
@@ -66,10 +67,6 @@ function render() {
   if (!svg.querySelector('[data-onderdeel="wolk"]') && st.onderdeel === 'wolk') st.onderdeel = null;
 
   $('#status').textContent = statusTekst(s, res.invoer.wind, regenWoord);
-  document.querySelectorAll('.ol-tab').forEach(b => {
-    const actief = b.dataset.tab === st.tab;
-    b.setAttribute('aria-selected', actief); b.tabIndex = actief ? 0 : -1;
-  });
   document.querySelectorAll('[data-laag]').forEach(b => b.setAttribute('aria-pressed', st.lagen[b.dataset.laag]));
   document.querySelectorAll('[data-kies]').forEach(b => b.setAttribute('aria-pressed', b.dataset.kies === st.onderdeel));
   document.querySelectorAll('[data-wind]').forEach(b => b.setAttribute('aria-pressed', b.dataset.wind === st.wind));
@@ -110,7 +107,7 @@ function paneel(s, res) {
   } else {
     const top = s.sneeuw ? 'sneeuw' : s.regenTotaal >= 0.05 ? 'regen' : 'droog';
     const aan = res.invoer.wind === 'aanlandig';
-    p.innerHTML = `${infoBlok()}<h2>Wat zie je?</h2>
+    p.innerHTML = `${infoBlok()}<p>Hier zijn geen opgaven en geen score. Verander de berghoogte en de wind. Kijk wat er met de regen gebeurt.</p><h2>Wat zie je?</h2>
       <dl class="wl-uitkomst">
         <dt>${aan ? 'Regen vóór de berg' : 'Regen aan de landkant'}</dt><dd>${regenWoord(s.regenLoef)}</dd>
         <dt>Op de top</dt><dd>${top}</dd>
@@ -129,18 +126,10 @@ function kiesOnderdeel(id) {
   render();
   if (st.onderdeel) $('#info-titel')?.scrollIntoView({block: 'nearest'});
 }
-function kiesTab(tab) { st.tab = tab; render(); }
+function kiesTab(tab) { zetWerkvorm(tab); }
+opWerkvorm(tab => { st.tab = tab; render(); });
 
-// Bediening
-document.querySelectorAll('.ol-tab').forEach(b => b.onclick = () => kiesTab(b.dataset.tab));
-$('.ol-tabs').addEventListener('keydown', e => {
-  if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return;
-  const tabs = [...document.querySelectorAll('.ol-tab')], i = tabs.indexOf(document.activeElement);
-  if (i < 0) return;
-  e.preventDefault();
-  const j = e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : (i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length;
-  kiesTab(tabs[j].dataset.tab); tabs[j].focus();
-});
+// Bediening (de tabs zelf staan in lab.mjs)
 document.querySelectorAll('[data-laag]').forEach(b => b.onclick = () => { st.lagen[b.dataset.laag] = !st.lagen[b.dataset.laag]; render(); });
 document.querySelectorAll('[data-wind]').forEach(b => b.onclick = () => { st.wind = b.dataset.wind; render(); });
 $('#onderdelen').addEventListener('click', e => { const b = e.target.closest('[data-kies]'); if (b) kiesOnderdeel(b.dataset.kies); });
@@ -164,9 +153,10 @@ if (window.OefenlabAnimatie) {
   window.OefenlabAnimatie.restart = render;
   window.OefenlabAnimatie.interval(() => {}, 1000);
 }
-if (proef) { st.tab = 'vrij'; st.berg = 500; st.wind = 'aanlandig'; }
+if (proef) { st.berg = 500; st.wind = 'aanlandig'; }
 if (proef) startProef(keuze => {
-  st.tab = 'vrij'; st.berg = keuze.invoer.berghoogte; st.wind = keuze.invoer.wind;
+  if (st.tab !== 'vrij') zetWerkvorm('vrij');
+  st.berg = keuze.invoer.berghoogte; st.wind = keuze.invoer.wind;
   Object.assign(extraInvoer, {rvLand:50}, keuze.invoer); delete extraInvoer.berghoogte; delete extraInvoer.wind; render();
 }, render);
 if (proef) startWaterkringloop(keuze => { Object.assign(st, keuze); render(); }, render);

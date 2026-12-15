@@ -239,9 +239,9 @@ window.ONDERDELEN = [
   {
     vak: "biologie", onderwerp: "cellen",
     titel: "Osmose", soort: "Lab",
-    schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
-    tekst: "Laat cellen zwellen of krimpen en ontdek hoe osmose, turgor en plasmolyse werken.",
-    zoektekst: "Verander de concentratie buiten een plantencel of dierlijke cel. Volg watertransport en vergelijk turgor en plasmolyse met microscoopbeelden. Voor havo en vwo, met verdieping over waterpotentiaal.",
+    schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Zet een cel in zoet, gelijk en zout water. Zie turgor en plasmolyse en oefen met het model.",
+    zoektekst: "Zet een plantencel en een dierlijke cel in zoet water, water dat even zout is als de cel, en zout water. Voorspel wat er gebeurt en zie de celinhoud loslaten van de celwand (plasmolyse). Drie niveaus: vmbo-b/k, vmbo-gt/havo en havo/vwo met mOsm/L en waterpotentiaal.",
     plaatje: "img/osmoselab.jpg",
     bestand: "biologie/osmose/osmoselab.html"
   },
@@ -2530,8 +2530,8 @@ window.ONDERDELEN = [
     vak: "aardrijkskunde", onderwerp: "weer",
     titel: "Weer en klimaat",
     schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
-    soort: "Simulatie",
-    tekst: "Volg de lucht van zee over een berg. Waarom is het achter de berg droog?", zoektekst: "Volg de lucht van zee over een berg. Ontdek waar de regen valt. Onderzoek de waterkringloop en vergelijk vijf regio’s in de klimaatatlas, met klimaatdiagrammen en Köppen-klimaten.",
+    soort: "Lab",
+    tekst: "Volg de lucht over een berg. Onderzoek regen, föhn, de waterkringloop en klimaten op de wereld.", zoektekst: "Volg de lucht van zee over een berg. Ontdek waar de regen valt, wat loef en lij zijn en hoe föhn ontstaat. Onderzoek de waterkringloop, vergelijk vijf regio’s op een platte kaart of een bol, met klimaatdiagrammen en Köppen-klimaten, en zoom in op watermoleculen. Oefen in een leerpad.",
     plaatje: "img/weerlab.jpg",
     bestand: "aardrijkskunde/weerlab/index.html"
   },

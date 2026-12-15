@@ -8100,7 +8100,7 @@
   },
   {
     "id": "tekstverbanden-bijzaken-feedback",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-15",
     "titel": "Tekstverbanden: oefen hoofdzaken en bijzaken",
     "omschrijving": "Na de hoofdzaak kies je zelf een bijzaak. Pas daarna zie je de gemarkeerde bijzaken en feedback.",
     "vak": "nederlands",
@@ -8111,15 +8111,13 @@
     "prs": [
       1652
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "nederlands/tekstverbanden/tv.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie 56c4ed5b8fa93e3b463c1d5813a24c673e44339d, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "rekenhuis-feestfiguren-kleuren",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-15",
     "titel": "Rekenhuis: rijkere feestkleuren",
     "omschrijving": "De kerstman, Sinterklaas en Roetveegpiet hebben diepere kleuren en meer contrast. Hun plek en draaistanden zijn ongewijzigd.",
     "vak": "rekenen",
@@ -8130,15 +8128,13 @@
     "prs": [
       1652
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "wiskunde/rekenhuis/style.css"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie 56c4ed5b8fa93e3b463c1d5813a24c673e44339d, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "tekstenbank-niveaufilter",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-15",
     "titel": "Tekstenbank: duidelijker zoeken op leesniveau",
     "omschrijving": "Het niveau staat direct naast het tekstdoel. 148 eerder oningedeelde teksten hebben een voorlopig niveau gekregen. De 60 instapteksten blijven apart vindbaar onder Op weg naar 1F.",
     "vak": "nederlands",
@@ -8149,19 +8145,13 @@
     "prs": [
       1652
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "nederlands/tekstenbank/data/tekstenbank.json",
-      "nederlands/tekstenbank/index.html",
-      "nederlands/tekstenbank/model.js",
-      "nederlands/tekstenbank/tekstenbank.css",
-      "nederlands/tekstenbank/tekstenbank.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie 56c4ed5b8fa93e3b463c1d5813a24c673e44339d, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "constructielab-bruggen-beeldronde",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-15",
     "titel": "Bruggen en constructies duidelijker getekend",
     "omschrijving": "Bekijk de vakwerkbrug, tuibrug en doorbuigende balk met meer materiaal- en constructiedetails. De vrachtwagen laat scherper zien waar de last staat. De kleuren voor trek en druk en de bediening zijn hetzelfde gebleven.",
     "vak": "natuurkunde",
@@ -8172,17 +8162,13 @@
     "prs": [
       1653
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "natuurkunde/constructielab/app.js",
-      "natuurkunde/constructielab/beelden/vrachtwagen.webp",
-      "img/constructielab.jpg"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie 56c4ed5b8fa93e3b463c1d5813a24c673e44339d, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "hefbomen-katrollen-beeldronde",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-15",
     "titel": "Hefbomen en katrollen: duidelijkere apparatuur",
     "omschrijving": "De kraan, katrollen, gewichten en gereedschappen hebben meer materiaal- en constructiedetails. De touwen, meetpunten en krachtpijlen werken zoals voorheen.",
     "vak": "natuurkunde",
@@ -8193,22 +8179,13 @@
     "prs": [
       1653
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "img/hefbomen-katrollen.jpg",
-      "img/hefbomen-werkplaats/gewicht.webp",
-      "img/hefbomen-werkplaats/gietstaal.webp",
-      "img/hefbomen-werkplaats/lak.webp",
-      "img/hefbomen-werkplaats/nerf.webp",
-      "img/hefbomen-werkplaats/rubber.webp",
-      "img/hefbomen-werkplaats/staal.webp",
-      "natuurkunde/hefbomen-katrollen.html"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie 56c4ed5b8fa93e3b463c1d5813a24c673e44339d, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "kracht-beweging-energie-beeldronde",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-15",
     "titel": "Kracht, beweging en energie: herkenbare praktijksituaties",
     "omschrijving": "De rit, kist, kraan, vallende ballen en halfpipe krijgen herkenbare beelden. De simulaties, krachtpijlen, meetlatten en energiecurves werken zoals voorheen.",
     "vak": "natuurkunde",
@@ -8219,21 +8196,9 @@
     "prs": [
       1653
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "img/kracht-en-beweging.jpg",
-      "natuurkunde/kracht-en-beweging/app.js",
-      "natuurkunde/kracht-en-beweging/beeld/bakstenen.webp",
-      "natuurkunde/kracht-en-beweging/beeld/beton.webp",
-      "natuurkunde/kracht-en-beweging/beeld/bouwplaats.webp",
-      "natuurkunde/kracht-en-beweging/beeld/kist.webp",
-      "natuurkunde/kracht-en-beweging/beeld/skatepark.webp",
-      "natuurkunde/kracht-en-beweging/beeld/skater.webp",
-      "natuurkunde/kracht-en-beweging/beeld/toren.webp",
-      "natuurkunde/kracht-en-beweging/beeld/weg.webp",
-      "natuurkunde/kracht-en-beweging/beeld/werkplaats.webp"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie 56c4ed5b8fa93e3b463c1d5813a24c673e44339d, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "waterlab-smelten-verdampen-loep",
@@ -8259,7 +8224,7 @@
   },
   {
     "id": "uitspraak-anatomisch-mondmodel",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-15",
     "titel": "Uitspraak: een realistischer mondmodel",
     "omschrijving": "Bekijk hoe tong, lippen en luchtstroom veranderen bij de uitspraak van verschillende klanken. Het vernieuwde hoofdmodel toont ook de neusholte en het verschil tussen stemloze en stemhebbende klanken.",
     "vak": "nederlands",
@@ -8270,18 +8235,13 @@
     "prs": [
       1660
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "nederlands/taallabs/uitspraak/hoofd-v5.js",
-      "nederlands/taallabs/uitspraak/mond.js",
-      "nederlands/taallabs/uitspraak/app.js",
-      "img/uitspraak.jpg"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie 56c4ed5b8fa93e3b463c1d5813a24c673e44339d, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "klankmaker-anatomisch-mondmodel",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-15",
     "titel": "Klankmaker: een realistischer mondmodel",
     "omschrijving": "Verander zelf de stand van je tong en lippen in een gedetailleerde doorsnede. Het geluid en het klinkerschema reageren zoals je gewend bent.",
     "vak": "nederlands",
@@ -8292,14 +8252,9 @@
     "prs": [
       1660
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "nederlands/taallabs/uitspraak/hoofd-v5.js",
-      "nederlands/taallabs/uitspraak/mond.js",
-      "nederlands/taallabs/klankmaker/app.js",
-      "img/klankmaker.jpg"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie 56c4ed5b8fa93e3b463c1d5813a24c673e44339d, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "taallab-voorlezen",
@@ -8632,6 +8587,73 @@
       "nederlands/taallabs/nt2/lessen.js",
       "nederlands/taallabs/nt2/app.js",
       "nederlands/taallabs/nt2/audio/vak-zorg-1.mp3"
+    ]
+  },
+  {
+    "id": "broeikas-temperatuur",
+    "publicatiedatum": null,
+    "titel": "Broeikaseffect: thermometer in °C",
+    "omschrijving": "De thermometer geeft nu een schatting in graden: zonder broeikasgassen ongeveer −18 °C, rond 1750 ongeveer 14 °C en nu ongeveer 15 °C. Met bronnen in de uitleg en twee nieuwe oefenvragen.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/broeikaseffect/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1686
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/broeikaseffect/index.html",
+      "scheikunde/broeikaseffect/kern.js",
+      "scheikunde/broeikaseffect/straling.js"
+    ]
+  },
+  {
+    "id": "osmose-ombouw",
+    "publicatiedatum": null,
+    "titel": "Osmose: drie baden, zichtbare plasmolyse en oefenen met het model",
+    "omschrijving": "Zet een plantencel of dierlijke cel in zoet, gelijk en zout water en voorspel eerst wat er gebeurt. Je ziet de celinhoud nu duidelijk loslaten van de celwand. Kies vmbo-b/k, vmbo-gt/havo of havo/vwo. Oefenen gebruikt het beeld en geeft feedback per antwoord.",
+    "vak": "biologie",
+    "lab": "biologie/osmose/osmoselab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1688
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/osmose/osmoselab.html",
+      "biologie/osmose/osmose.js",
+      "biologie/osmose/beeld.js",
+      "biologie/osmose/vragen.js",
+      "img/osmoselab.jpg"
+    ]
+  },
+  {
+    "id": "weerlab-eenheid",
+    "publicatiedatum": null,
+    "titel": "Weer en klimaat: één lab met oefenen",
+    "omschrijving": "Berg en regen, de waterkringloop, de wereldkaart en de regio’s staan nu samen in één lab, met dezelfde knoppen Oefenen, Vrij proberen en Uitleg. Kies bovenaan welk onderzoek je doet. Nieuw is een leerpad om te oefenen: stijgende lucht, loef en lij, föhn, de waterkringloop en klimaten. Je krijgt feedback bij elk fout antwoord.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/weerlab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1694
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/weerlab/index.html",
+      "aardrijkskunde/weerlab/lab.js",
+      "aardrijkskunde/weerlab/oefenen.js",
+      "aardrijkskunde/weerlab/didactiek/oefenen.js",
+      "aardrijkskunde/weerlab/wereld.html"
     ]
   }
 ]
