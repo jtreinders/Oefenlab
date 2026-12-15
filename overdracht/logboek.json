@@ -8300,5 +8300,26 @@
       "nederlands/taallabs/klankmaker/app.js",
       "img/klankmaker.jpg"
     ]
+  },
+  {
+    "id": "water-practicum-beeldronde",
+    "publicatiedatum": null,
+    "titel": "Water: realistischer practicumbeelden",
+    "omschrijving": "Het bekerglas, de thermometer, het ijs en het gaasje zijn herkenbaarder. Bij het koken zie je belletjes in het water en fijne condensnevel erboven. De bekende brander en de metingen werken zoals voorheen.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/waterlab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1662
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/waterlab/beeldstijl.js",
+      "natuurkunde/waterlab/waterlab.js",
+      "img/waterlab.jpg"
+    ]
   }
 ]
