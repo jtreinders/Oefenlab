@@ -8341,5 +8341,27 @@
       "natuurkunde/waterlab/waterlab.js",
       "img/waterlab.jpg"
     ]
+  },
+  {
+    "id": "nask-startlab-beeldronde",
+    "publicatiedatum": null,
+    "titel": "Starten met NaSk: herkenbaarder practicum en meten",
+    "omschrijving": "Glaswerk, statiefmateriaal en noodmiddelen zijn gedetailleerder getekend. Ook de meetinstrumenten, de lijnillusie en de temperatuurproef kregen nieuwe beelden. Aflezen en bedienen werken zoals voorheen; de bekende brander is behouden.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/nask-startlab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1663
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/nask-startlab/js/beeldstijl.js",
+      "natuurkunde/nask-startlab/js/view2d.js",
+      "natuurkunde/nask-startlab/js/onderzoek-proeven.js",
+      "img/nask-startlab.jpg"
+    ]
   }
 ]
