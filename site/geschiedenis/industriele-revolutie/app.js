@@ -1,6 +1,7 @@
 import {mount,$,fmt,option,field,range,controls,button,head} from '../lab.js';
 import {firstYear,lastYear,presets,transports,laws,grow,historical,steden,stadVan} from './model.js';
 import {graphs,series,value,paintTrend,trendLegend,paintCity} from './stadsbeeld.js';
+import {context,contextKey,contextHref,laadStadsbeelden,tijdlijnFiguur} from './historisch-beeld.js';
 import {levels,lessons} from './oefenen.js';
 
 const sources = {
@@ -64,6 +65,10 @@ const explore = `<section class="card">
   <p>Hier zijn geen opgaven en geen score. Stel de groei van je stad in en zet de tijd vooruit.</p>
   <div class="pick">${field('stad','Kies een stad',optionNames(steden))}${field('preset','Kies een beginstand',optionNames(presets)+option('custom','Eigen instellingen'))}</div>
   <p class="small" id="city-intro"></p>
+  <details class="historische-context" id="city-historie"><summary>Bekijk een historische reconstructie</summary>
+    <p class="small">Een fotoachtige illustratie van de periode, geen archieffoto en geen uitkomst van je model.</p>
+    <figure class="historische-afbeelding" hidden><img alt="" decoding="async"><figcaption></figcaption></figure>
+  </details>
   <div class="velden">
     ${range('mechanisation','Mechanisatie',0,100)}
     ${range('investment','Investeren in fabrieken',0,100)}
@@ -91,7 +96,7 @@ const explore = `<section class="card">
 function paint(ctx,state) {
   const history = historyOf(state);
   if (state.view==='chart') paintTrend(ctx,history,state.graph,referenceHistory(state));
-  else paintCity(ctx,history.at(-1),state.changes?.at(-1) ?? state);
+  else paintCity(ctx,history.at(-1),{...(state.changes?.at(-1) ?? state),stad:state.stad});
 }
 
 function caption(state) {
@@ -123,6 +128,12 @@ function sync(panel,state,api) {
   $('#city-intro').textContent = state.stad==='twente'
     ? 'Enschede begint met wevers die thuis werken. De eerste stoomspinnerij van Twente kwam in 1830; fabrieken groeiden vooral na 1850. Spoor kwam pas in 1866.'
     : 'Een Britse textielstad. Hier kwamen spinmachines en fabrieken al rond 1780. Spoor kon vanaf 1830.';
+  const contextPane=$('#city-historie',panel);
+  const voorbeeld=contextKey(state.stad,now.year);
+  if (contextPane.dataset.voorbeeld !== voorbeeld) {
+    contextPane.dataset.voorbeeld=voorbeeld;
+    if (contextPane.open) updateContext(contextPane);
+  }
   for (const key of controlKeys.slice(0,3)) $(`[data-value=${key}]`,panel).textContent=`${state[key]} / 100`;
   const policy = [];
   if (state.transport==='rail' && state.year<stad.railYear) policy.push(`Voor ${stad.railYear} is er nog geen spoor: deze proef gebruikt ${transports[stad.fallback].name.toLowerCase()}.`);
@@ -148,10 +159,23 @@ function sync(panel,state,api) {
   $('[name=graph]',toolbar).value=state.graph;
 }
 
+function updateContext(details) {
+  const key=details.dataset.voorbeeld;
+  if (!key || !details.open) return;
+  const figure=$('figure',details), im=$('img',figure), info=context[key];
+  const src=contextHref(key);
+  if (im.getAttribute('src')===src) return;
+  figure.hidden=false;
+  im.alt=info.alt;
+  $('figcaption',figure).textContent=`${info.title}. ${info.note}`;
+  im.src=src;
+}
 function bind(panel,api) {
   const state = api.free;
-  $('#city-facts').innerHTML = historical.map(([year,label,description,source]) =>
-    `<details data-year="${year}"><summary>${year} · ${label}</summary><p>${description}</p>${sourceLink(source)}</details>`).join('');
+  $('#city-facts').innerHTML = historical.map(([year,label,description,source],index) =>
+    `<details data-year="${year}"><summary>${year} · ${label}</summary><p>${description}</p>${sourceLink(source)}${tijdlijnFiguur(index)}</details>`).join('');
+  $('#city-historie',panel).addEventListener('toggle',({currentTarget})=>updateContext(currentTarget));
+  panel.addEventListener('error',({target})=>{ if(target instanceof HTMLImageElement && target.closest('.historische-afbeelding')) target.closest('figure').hidden=true; },true);
   const toolbar = $('#beeldknoppen');
   toolbar.classList.add('city-toolbar');
   toolbar.innerHTML = `<button class="chipbtn" type="button" data-view="city">Stadsbeeld</button>
@@ -209,12 +233,13 @@ function bind(panel,api) {
 
 $('#bronnen').innerHTML = `<p>Leerdoelen: urbanisatie verklaren, productie onderscheiden van werk en loon, wet en naleving onderscheiden. Vmbo leest stadsbeeld en grafiek. Havo/vwo vergelijkt gecontroleerde proeven en bronnen.</p>
   <p><strong>Aannames.</strong> Eén stap duurt vijf jaar. Investeringen en bereikbaarheid voegen fabrieken toe. Meer mechanisatie verhoogt de productie per baan, maar verlaagt de arbeidsvraag per fabriek. Banen trekken bewoners uit een ommeland. De bevolking groeit ook zonder verhuizing. Eén woning biedt vijf plaatsen. Een tekort verhoogt de huurindex. De loonmaat combineert geldloon en een vereenvoudigd huurgewicht van 34%. Voedselprijzen, ziekte, lonen per leeftijd en geslacht en de huishoudgrootte ontbreken.</p>
-  <p><strong>Tijd en grenzen.</strong> De transport- en toezichtinstellingen zijn zelfstandige scenario's. De spooroptie werkt vanaf 1830. Fabriekstoezicht werkt vanaf modeljaar 1835 als verwijzing naar de Britse Factory Act van 1833. Toezicht verlaagt in dit model alleen de kinderarbeid. Het loon verandert er niet door. Een woningtekort verhoogt in dit model ook de kinderarbeid (gezinnen hebben extra inkomen nodig); dat is een vereenvoudigde aanname, geen gemeten verband. De ijkpunten in de tijdlijn veranderen de stad niet; de keuze van de stad wel. De fictieve Britse textielstad en haar indexcijfers zijn geen historische statistiek. Origineel stadsbeeld: poppetjes per huis tonen de bezetting (5 = vol), kleine poppetjes bij de fabrieken staan elk voor ongeveer 100 kinderen, de rook groeit met mechanisatie.</p>
+  <p><strong>Tijd en grenzen.</strong> De transport- en toezichtinstellingen zijn zelfstandige scenario's. De spooroptie werkt vanaf 1830. Fabriekstoezicht werkt vanaf modeljaar 1835 als verwijzing naar de Britse Factory Act van 1833. Toezicht verlaagt in dit model alleen de kinderarbeid. Het loon verandert er niet door. Een woningtekort verhoogt in dit model ook de kinderarbeid (gezinnen hebben extra inkomen nodig); dat is een vereenvoudigde aanname, geen gemeten verband. De ijkpunten in de tijdlijn veranderen de stad niet; de keuze van de stad wel. De fictieve Britse textielstad en haar indexcijfers zijn geen historische statistiek. Stadsbeeld: gebouwen, vervoer en arbeiders zijn fotoachtige illustraties; poppetjes per huis tonen de bezetting (5 = vol), kleine poppetjes bij de fabrieken staan elk voor ongeveer 100 kinderen, de rook groeit met mechanisatie waar stoomkracht wordt getoond. De fotoachtige beelden in het model zijn reconstructies; de spotprent bij het Kinderwetje is een afzonderlijke historische bron.</p>
   <p><strong>Oefenen.</strong> Vier niveaus en <em>Alles door elkaar</em>: grafiek en stad lezen, onderzoeken (eerst voorspellen, dan het model laten lopen, dan verklaren), tijd en wetten, en model en werkelijkheid. Een voorspelling telt niet mee voor de score; de verklaring wel. </p>
   <p><strong>Nederlandse stad: Enschede in Twente (vmbo GS/K/6).</strong> Gekozen boven Tilburg (wol) omdat Twente het bekendste voorbeeld van late Nederlandse industrialisatie in de textiel is en de bronnen er duidelijke ijkjaren voor geven. Startwaarden en regels: (1) rond 1795 werkten in Twente zo'n 6.000 wevers thuis (huisnijverheid): het model start daarom zonder fabrieken, met een groot ommeland (26.000) en 8.300 inwoners; (2) de eerste stoomspinnerij van Twente kwam in 1830 in Almelo, de Enschedese katoenspinnerij in 1835; vóór 1830 werkt mechanisatie in het model niet en tussen 1830 en 1850 groeien fabrieken half zo snel; (3) vóór de stadsbrand van 1862 hadden 16 fabrieken in en rond Enschede een stoommachine; na 1850 groeien fabrieken sneller (factor 1,5); (4) de gemeente Enschede (huidige grenzen) telde 11.750 inwoners in 1850; het model is daarop afgesteld (ongeveer 11.700 in 1850 bij de standaardinstellingen); (5) spoor Zutphen–Hengelo–Enschede vanaf 1 juli 1866; (6) in 1854 werkten bij de Enschedese katoenspinnerij 77 jongens en 73 meisjes naast 79 mannen en 5 vrouwen; het model rekent voorzichtig met een kinderaandeel van 30% (Britse stad 25%), omdat niet alle jongens en meisjes jonger dan twaalf waren; (7) het Kinderwetje van Van Houten (1874) werkt vanaf modeljaar 1875, maar het voorzag niet in toezicht: zonder inspectie werkt een wet in het model hoogstens als de beperkte fabriekswet; (8) de Arbeidswet van 1889 en de arbeidsinspectie van 1890 geven vanaf 1890 het volle effect. Er wordt in Twente niet naar het platteland teruggetrokken (geen negatieve migratie): wie geen fabriekswerk had, bleef thuis weven. Bronnen: ${sourceLink('mip-enschede')}, ${sourceLink('mip-twente')}, ${sourceLink('canon-kinder')}, ${sourceLink('cbs-kinderwet')}, ${sourceLink('techniek-nl')}. De cijfers zijn afgerond; de modelwaarden na 1850 zijn geen statistiek van Enschede.</p>
   <ul>${Object.keys(sources).map(id=>`<li>${sourceLink(id)}</li>`).join('')}</ul>`;
 
 mount({
   restore,paint,caption,explore,sync,bind,lessons,levels,
+  attach: api=>laadStadsbeelden(()=>api.repaint()),
   reference:'<section class="card"><h2>Feiten en berekeningen</h2><p>Een wetstekst vertelt welke regel werd afgesproken. Een inspectieverslag kan vertellen hoe die regel in de praktijk werkte. De grafiek hoort bij jouw instellingen en de regels van dit model.</p></section>'
 });
