@@ -129,30 +129,93 @@ const CTX={
 };
 const GROND={zand:['#e8dfcc','#cdbd9c','url(#pZand)'],sneeuw:['#e9f3fc','#ffffff','url(#pSneeuw)'],aarde:['#d9c3a0','#a9875c','url(#pAarde)'],kaas:['#f7df8f','#e2b94b','url(#pKaas)'],kurk:['#dcb98c','#b98c58','url(#pKurk)'],hout:['#e6c99c','#b98a52','url(#pHout)'],akker:['#cfb48a','#8a6a40','url(#pAkker)']};
 const DONKER={zand:'#b9a47e',sneeuw:'#b9d4ea',aarde:'#8d6c43',kaas:'#c99b2c',kurk:'#9c7140',hout:'#a77a45',akker:'#7a5a33'};
+const DRUK_ASSETS='druk-beeld/';
+const DRUK_MATERIAAL=['zand','sneeuw','aarde','kaas','kurk','hout','akker','metaal'];
+const DRUK_FOTO={
+  schoen:['boot',174,105,.5],
+  sneeuwschoen:['sneeuwschoen',258,103,.5],
+  gebouw:['huis',143,124,.5],
+  hak:['naaldhak',172,127,.1],
+  olifant:['olifantenpoot',171,188,.5],
+  fietswiel:['fietswiel',196,173,.5],
+  trekkerwiel:['trekkerwiel',210,205,.5],
+  band1:['band-enkel',148,189,.32],
+  band2:['band-dubbel',230,189,.5]
+};
+const drukBeeldGeladen=new Map();
+const svgNS='http://www.w3.org/2000/svg';
+function laadDrukBeelden(){
+  const bestanden=new Set([...DRUK_MATERIAAL,...Object.values(DRUK_FOTO).map(v=>v[0])]);
+  const defs=$('scene').querySelector('defs');
+  for(const naam of bestanden){
+    const src=DRUK_ASSETS+naam+'.webp',foto=new Image();
+    foto.onload=()=>{
+      if(!foto.naturalWidth||!foto.naturalHeight)return;
+      if(DRUK_MATERIAAL.includes(naam)){
+        const isMetaal=naam==='metaal',w=isMetaal?192:400,h=isMetaal?120:105;
+        const patroon=document.createElementNS(svgNS,'pattern');
+        const attrs={id:'druk-textuur-'+naam,patternUnits:'userSpaceOnUse',width:w,height:h,y:isMetaal?0:295};
+        for(const [k,v] of Object.entries(attrs))patroon.setAttribute(k,v);
+        const raster=document.createElementNS(svgNS,'image');
+        for(const [k,v] of Object.entries({href:src,x:isMetaal?0:22,y:0,width:isMetaal?w:356,height:h,preserveAspectRatio:'xMidYMid slice'}))raster.setAttribute(k,v);
+        patroon.append(raster);defs.append(patroon);
+      }
+      drukBeeldGeladen.set(naam,{src,w:foto.naturalWidth,h:foto.naturalHeight});
+      if(!running)draw();
+    };
+    foto.src=src;
+  }
+}
+function drukMateriaal(naam,terugval){
+  return drukBeeldGeladen.has(naam)?'url(#druk-textuur-'+naam+')':terugval;
+}
+function drukFotoVorm(vorm,x,y,cw,o){
+  const cfg=DRUK_FOTO[vorm];
+  if(!cfg)return o;
+  const [naam,maxW,maxH,anchorX]=cfg,beeld=drukBeeldGeladen.get(naam);
+  if(!beeld)return o;
+  const factor=Math.min(maxW/beeld.w,maxH/beeld.h),w=beeld.w*factor,h=beeld.h*factor;
+  const steunhoogte=vorm==='gebouw'?22:0,laag=y-steunhoogte;
+  const foto=`<image href="${beeld.src}" x="${x-anchorX*w}" y="${laag-h}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid meet"${vorm==='hak'?` transform="rotate(-8 ${x} ${laag})"`:''} aria-hidden="true"/>`;
+  const fundering=steunhoogte?`<rect x="${x-cw/2}" y="${laag}" width="${cw}" height="${steunhoogte}" fill="url(#gBeton)" stroke="#55647e" stroke-width="2"/><path d="M${x-cw/2+4} ${laag+4} H${x+cw/2-4}" stroke="#edf0f3" opacity=".8" fill="none"/>`:'';
+  // De foto vervormt niet met de instelling. De contactmarkeringen blijven binnen de werkelijke steun.
+  if(vorm==='band2'){
+    const c=Math.min(cw/2,w*.33),a=x-w*.25,b=x+w*.25;
+    return {s:fundering+foto,top:laag-h,contacten:[[a-c/2,a+c/2],[b-c/2,b+c/2]]};
+  }
+  const deel={schoen:.75,sneeuwschoen:.84,hak:.10,olifant:.68,fietswiel:.15,trekkerwiel:.72,band1:.60}[vorm];
+  return {s:fundering+foto,top:laag-h,cw:deel?Math.min(cw,w*deel):cw};
+}
+function drukContacten(vorm,x,y,breedte){
+  const vector=VORM[vorm](x,y,breedte);
+  const object=drukFotoVorm(vorm,x,y,vector.cw??breedte,vector);
+  const cw=object.cw??breedte;
+  return {...object,contacten:object.contacten??[[x-cw/2,x+cw/2]]};
+}
 const VORM={
- blok(x,y,w){return {s:`<rect x="${x-w/2}" y="${y-70}" width="${w}" height="70" rx="6" fill="url(#gBlok)" stroke="#55647e" stroke-width="2"/><path d="M${x-w/2+8} ${y-62} H${x+w/2-8}" stroke="#ffffff" stroke-opacity=".7" stroke-width="3" stroke-linecap="round"/>`,top:y-70};},
+ blok(x,y,w){return {s:`<rect x="${x-w/2}" y="${y-70}" width="${w}" height="70" rx="6" fill="${drukMateriaal('metaal','url(#gBlok)')}" stroke="#55647e" stroke-width="2"/><path d="M${x-w/2+8} ${y-62} H${x+w/2-8}" stroke="#ffffff" stroke-opacity=".7" stroke-width="3" stroke-linecap="round"/>`,top:y-70};},
  schoen(x,y,w){const l=Math.max(70,w),a=x-l/2,b=x+l/2;return {s:`<path d="M${a} ${y} H${b} V${y-10} H${a} Z" fill="#3b2c22"/><path d="M${a+2} ${y-10} V${y-58} Q${a+2} ${y-70} ${a+16} ${y-70} H${a+l*.42} Q${a+l*.5} ${y-44} ${b-18} ${y-36} Q${b} ${y-32} ${b} ${y-10} Z" fill="#8a5a3c" stroke="#5b3a26" stroke-width="2"/><path d="M${a+l*.44} ${y-58} l14 6 M${a+l*.48} ${y-50} l14 6 M${a+l*.53} ${y-43} l14 5" stroke="#f3e6d4" stroke-width="2.5" stroke-linecap="round"/>`,top:y-70};},
  sneeuwschoen(x,y,w){const sch=VORM.schoen(x,y-10,Math.min(120,w*.55));let lijnen='';for(let k=1;k<6;k++)lijnen+=`<line x1="${x-w/2+k*w/6}" y1="${y-9}" x2="${x-w/2+k*w/6}" y2="${y-1}" stroke="#d8ecf6" stroke-width="1.5"/>`;return {s:`<rect x="${x-w/2}" y="${y-10}" width="${w}" height="10" rx="5" fill="#2f6f8f" stroke="#1f4c63" stroke-width="2"/>${lijnen}`+sch.s,top:sch.top};},
  gebouw(x,y,w){const r=y-22;return {s:`<rect x="${x-w/2}" y="${r}" width="${w}" height="22" fill="url(#gBeton)" stroke="#55647e" stroke-width="2"/><rect x="${x-50}" y="${r-80}" width="100" height="80" fill="#c98166" stroke="#8c4f3a" stroke-width="2"/><path d="M${x-60} ${r-80} L${x} ${r-118} L${x+60} ${r-80} Z" fill="#6b4a3f" stroke="#4a322a" stroke-width="2"/><rect x="${x-38}" y="${r-64}" width="22" height="22" fill="#dcebf7" stroke="#8c4f3a"/><rect x="${x+16}" y="${r-64}" width="22" height="22" fill="#dcebf7" stroke="#8c4f3a"/><rect x="${x+14}" y="${r-34}" width="22" height="34" fill="#7d4a35"/>`,top:r-118,pijl:[r-150,r-84]};},
- mes(x,y,w){const cw=w/4;return {s:`<rect x="${x-26}" y="${y-160}" width="52" height="44" rx="8" fill="#6b4a3f" stroke="#4a322a" stroke-width="2"/><circle cx="${x-10}" cy="${y-138}" r="3" fill="#d9c7a8"/><circle cx="${x+10}" cy="${y-138}" r="3" fill="#d9c7a8"/><path d="M${x-30} ${y-116} H${x+30} L${x+cw/2} ${y} H${x-cw/2} Z" fill="url(#gMetaal)" stroke="#55647e" stroke-width="2"/><path d="M${x-22} ${y-108} L${x-cw/2+2} ${y-6}" stroke="#ffffff" stroke-opacity=".75" stroke-width="2"/>`,top:y-160,cw};},
- punaise(x,y,w){const cw=w/4,sw=Math.max(10,cw);return {s:`<path d="M${x-sw/2} ${y-70} V${y-34} L${x-cw/2} ${y} H${x+cw/2} L${x+sw/2} ${y-34} V${y-70} Z" fill="url(#gMetaal)" stroke="#55647e" stroke-width="2"/><path d="M${x-48} ${y-70} Q${x-48} ${y-104} ${x} ${y-106} Q${x+48} ${y-104} ${x+48} ${y-70} Z" fill="#d03a3a" stroke="#8c1f1f" stroke-width="2"/><path d="M${x-30} ${y-86} Q${x-22} ${y-98} ${x-4} ${y-100}" stroke="#ffffff" stroke-opacity=".7" stroke-width="4" fill="none" stroke-linecap="round"/>`,top:y-106,cw};},
+ mes(x,y,w){const cw=w/4;return {s:`<rect x="${x-26}" y="${y-160}" width="52" height="44" rx="8" fill="#6b4a3f" stroke="#4a322a" stroke-width="2"/><circle cx="${x-10}" cy="${y-138}" r="3" fill="#d9c7a8"/><circle cx="${x+10}" cy="${y-138}" r="3" fill="#d9c7a8"/><path d="M${x-30} ${y-116} H${x+30} L${x+cw/2} ${y} H${x-cw/2} Z" fill="${drukMateriaal('metaal','url(#gMetaal)')}" stroke="#55647e" stroke-width="2"/><path d="M${x-22} ${y-108} L${x-cw/2+2} ${y-6}" stroke="#ffffff" stroke-opacity=".75" stroke-width="2"/>`,top:y-160,cw};},
+ punaise(x,y,w){const cw=w/4,sw=Math.max(10,cw);return {s:`<path d="M${x-sw/2} ${y-70} V${y-34} L${x-cw/2} ${y} H${x+cw/2} L${x+sw/2} ${y-34} V${y-70} Z" fill="${drukMateriaal('metaal','url(#gMetaal)')}" stroke="#55647e" stroke-width="2"/><path d="M${x-48} ${y-70} Q${x-48} ${y-104} ${x} ${y-106} Q${x+48} ${y-104} ${x+48} ${y-70} Z" fill="#d03a3a" stroke="#8c1f1f" stroke-width="2"/><path d="M${x-30} ${y-86} Q${x-22} ${y-98} ${x-4} ${y-100}" stroke="#ffffff" stroke-opacity=".7" stroke-width="4" fill="none" stroke-linecap="round"/>`,top:y-106,cw};},
  hak(x,y,cw){return {s:`<path d="M${x-cw/2} ${y} H${x+cw/2} L${x+8} ${y-76} H${x-8} Z" fill="#2b1b22"/><path d="M${x-10} ${y-76} L${x-14} ${y-112} Q${x-4} ${y-118} ${x+12} ${y-112} Q${x+40} ${y-96} ${x+78} ${y-66} Q${x+110} ${y-42} ${x+148} ${y-38} Q${x+160} ${y-32} ${x+150} ${y-26} L${x+108} ${y-24} Q${x+60} ${y-36} ${x+12} ${y-74} Z" fill="#b3263a" stroke="#6e1422" stroke-width="2"/><path d="M${x+4} ${y-108} Q${x+40} ${y-88} ${x+80} ${y-60}" stroke="#ffffff" stroke-opacity=".5" stroke-width="3" fill="none"/>`,top:y-118,cw};},
  olifant(x,y,cw){const w=Math.max(60,cw),t=w*.9,L=x-t/2,R=x+t/2;let nagels='';for(const k of [-1,0,1])nagels+=`<path d="M${x+k*w*.3-10} ${y-1} Q${x+k*w*.3} ${y-16} ${x+k*w*.3+10} ${y-1}" fill="#f1ead8" stroke="#8a8478" stroke-width="1.5"/>`;const lijf=`M${L} ${y-104} C${L-8} ${y-168} ${x+10} ${y-204} ${x+178} ${y-200} V${y-118} Q${x+130} ${y-100} ${R} ${y-112}`;return {s:`<path d="M${L} ${y-140} Q${L+4} ${y-50} ${x-w/2} ${y} H${x+w/2} Q${R-4} ${y-50} ${R} ${y-140} Z" fill="url(#gHuid)" stroke="#5f5f6b" stroke-width="2"/><path d="${lijf} L${R} ${y-104} H${L} Z" fill="url(#gHuid)"/><path d="${lijf}" fill="none" stroke="#5f5f6b" stroke-width="2"/><path d="M${L+8} ${y-80} q${t/4} 8 ${t/2} 0 M${L+12} ${y-56} q${t/4} 8 ${t/2} 0 M${L+6} ${y-32} q${t/4} 8 ${t/2} 0" stroke="#6f6f7b" stroke-width="1.5" fill="none"/>${nagels}`,top:y-200,cw,pijl:[y-246,y-196]};},
  fietswiel(x,y,cw){const r=60,cy=y-r+1;let spaken='';for(let k=0;k<12;k++){const a=k*Math.PI/6;spaken+=`<line x1="${x}" y1="${cy}" x2="${x+Math.cos(a)*(r-6)}" y2="${cy+Math.sin(a)*(r-6)}" stroke="#8a95a6" stroke-width="1.2"/>`;}return {s:`<circle cx="${x}" cy="${cy}" r="${r}" fill="none" stroke="#1f2328" stroke-width="5"/><circle cx="${x}" cy="${cy}" r="${r-5}" fill="none" stroke="#b8c4d6" stroke-width="3"/>${spaken}<circle cx="${x}" cy="${cy}" r="6" fill="#55647e"/><path d="M${x} ${cy} L${x-14} ${cy-84} M${x-14} ${cy-78} L${x+150} ${cy-70} M${x-10} ${cy-62} L${x+130} ${cy-4}" stroke="#2563c9" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M${x-14} ${cy-84} L${x-18} ${cy-98} Q${x-40} ${cy-104} ${x-44} ${cy-88} Q${x-46} ${cy-76} ${x-34} ${cy-74}" stroke="#1f2328" stroke-width="5" fill="none" stroke-linecap="round"/>`,top:cy-86,cw,pijl:[cy-120,y-8]};},
  trekkerwiel(x,y,cw){const r=88,cy=y-r+4;let nokken='';for(let k=0;k<18;k++){const a=k*Math.PI/9,c=Math.cos(a),s=Math.sin(a);nokken+=`<line x1="${x+c*(r-4)}" y1="${cy+s*(r-4)}" x2="${x+c*(r+4)}" y2="${cy+s*(r+4)}" stroke="#1b1d20" stroke-width="12"/>`;}const sb=r+16,a1=Math.PI*1.08,a2=Math.PI*1.92;return {s:`<path d="M${x+Math.cos(a1)*sb} ${cy+Math.sin(a1)*sb} A${sb} ${sb} 0 0 1 ${x+Math.cos(a2)*sb} ${cy+Math.sin(a2)*sb}" stroke="#3c8d40" stroke-width="12" fill="none" stroke-linecap="round"/>${nokken}<circle cx="${x}" cy="${cy}" r="${r-12}" fill="none" stroke="#2b2e33" stroke-width="26"/><circle cx="${x}" cy="${cy}" r="${r-26}" fill="#f2c230" stroke="#b58a12" stroke-width="2"/><circle cx="${x}" cy="${cy}" r="20" fill="#d9a514" stroke="#b58a12" stroke-width="2"/><circle cx="${x}" cy="${cy}" r="6" fill="#55647e"/>`,top:cy-r-22,cw,pijl:[cy-r-50,y-8]};},
  band1(x,y,w){return VORM.banden(x,y,w,1);},
  band2(x,y,w){return VORM.banden(x,y,w,2);},
- banden(x,y,w,n){const gap=n>1?8:0,bw=(w-gap)/n;let s=`<rect x="${x-w/2-14}" y="${y-92}" width="${w+28}" height="12" rx="3" fill="#55647e"/>`;for(let k=0;k<n;k++){const bx=x-w/2+k*(bw+gap);let profiel='';for(let r=y-140;r<y-4;r+=14)profiel+=`<path d="M${bx+6} ${r} L${bx+bw/2} ${r+7} L${bx+bw-6} ${r}" stroke="#4a4e55" stroke-width="3" fill="none"/>`;s+=`<rect x="${bx}" y="${y-150}" width="${bw}" height="150" rx="16" fill="#2b2e33" stroke="#15171a" stroke-width="2"/>${profiel}`;}s+=`<rect x="${x-14}" y="${y-168}" width="28" height="20" fill="#55647e"/><path d="M${x-70} ${y-212} H${x+70} V${y-168} H${x-70} Z" fill="#3c8d40" stroke="#25602a" stroke-width="2"/><rect x="${x-50}" y="${y-204}" width="100" height="10" rx="3" fill="#2c6b30"/>`;return {s,top:y-212,pijl:[y-262,y-216]};}
+ banden(x,y,w,n){const gap=n>1?8:0,bw=(w-gap)/n;let s=`<rect x="${x-w/2-14}" y="${y-92}" width="${w+28}" height="12" rx="3" fill="#55647e"/>`;for(let k=0;k<n;k++){const bx=x-w/2+k*(bw+gap);let profiel='';for(let r=y-140;r<y-4;r+=14)profiel+=`<path d="M${bx+6} ${r} L${bx+bw/2} ${r+7} L${bx+bw-6} ${r}" stroke="#4a4e55" stroke-width="3" fill="none"/>`;s+=`<rect x="${bx}" y="${y-150}" width="${bw}" height="150" rx="16" fill="#2b2e33" stroke="#15171a" stroke-width="2"/>${profiel}`;}s+=`<rect x="${x-14}" y="${y-168}" width="28" height="20" fill="#55647e"/><path d="M${x-70} ${y-212} H${x+70} V${y-168} H${x-70} Z" fill="#3c8d40" stroke="#25602a" stroke-width="2"/><rect x="${x-50}" y="${y-204}" width="100" height="10" rx="3" fill="#2c6b30"/>`;const contacten=Array.from({length:n},(_,k)=>{const a=x-w/2+k*(bw+gap);return [a,a+bw];});return {s,top:y-212,pijl:[y-262,y-216],contacten};}
 };
 function draw(){$('stepText').hidden=mode!=='explain';const mask=mode==='practice',focus=mode==='explain'?step:-1,ctx=mask&&task&&CTX[task.ctx]?task.ctx:context,C=CTX[ctx]||CTX.blocks,cc=mask&&task&&task.ctx&&CTX[task.ctx]?{F1:C.waarden[0],A1:C.waarden[1],F2:C.waarden[2],A2:C.waarden[3]}:c,g=GROND[C.grond];let s='';
-[1,2].forEach((n,i)=>{const x=200+i*400,F=cc['F'+n],A=cc['A'+n],p=pressure(F,A),r=Math.sqrt(A/Math.max(cc.A1,cc.A2)),w=80+150*r,kl=4+146*r,d=fraction*44*Math.min(1,Math.log10(1+p/1000)/4.5),y=295+d,vorm=C.vorm[i],o=VORM[vorm](x,y,C.klein?kl:w),cw=o.cw!=null?o.cw:(C.klein?kl:w),pijl=o.pijl||[Math.max(64,Math.min(120,o.top-70)),o.top-8];
+[1,2].forEach((n,i)=>{const x=200+i*400,F=cc['F'+n],A=cc['A'+n],p=pressure(F,A),r=Math.sqrt(A/Math.max(cc.A1,cc.A2)),w=80+150*r,kl=4+146*r,d=fraction*44*Math.min(1,Math.log10(1+p/1000)/4.5),y=295+d,vorm=C.vorm[i],o=drukContacten(vorm,x,y,C.klein?kl:w),pijl=o.pijl||[Math.max(64,Math.min(120,o.top-70)),o.top-8];
 s+=`<text x="${x}" y="32" text-anchor="middle" class="label">${mask&&!task?.ctx?'Proef '+(i?'B':'A'):C.naam[i]}</text>`;
-s+=`<rect x="${i*400+22}" y="295" width="356" height="105" rx="4" fill="${g[0]}"/><rect x="${i*400+22}" y="295" width="356" height="105" rx="4" fill="${g[2]}"/><line x1="${i*400+22}" y1="295" x2="${i*400+378}" y2="295" stroke="${g[1]}" stroke-width="3"/>`;
-s+=`<path d="M${x-cw/2-3} 295 Q${x-cw/2} ${295+d*.2} ${x-cw/2} ${y} H${x+cw/2} Q${x+cw/2} ${295+d*.2} ${x+cw/2+3} 295 Z" fill="${DONKER[C.grond]}"/>`;
+s+=`<rect x="${i*400+22}" y="295" width="356" height="105" rx="4" fill="${g[0]}"/><rect x="${i*400+22}" y="295" width="356" height="105" rx="4" fill="${drukMateriaal(C.grond,g[2])}"/><line x1="${i*400+22}" y1="295" x2="${i*400+378}" y2="295" stroke="${g[1]}" stroke-width="3"/>`;
+for(const [a,b] of o.contacten)if(d>0)s+=`<path d="M${a-3} 295 Q${a} ${295+d*.2} ${a} ${y} H${b} Q${b} ${295+d*.2} ${b+3} 295 Z" fill="${DONKER[C.grond]}"/>`;
 s+=o.s;
-s+=`<line x1="${x}" y1="${pijl[0]}" x2="${x}" y2="${pijl[1]}" stroke="#ffffff" stroke-width="${focus===1?11:8}" stroke-linecap="round" opacity=".85"/><line x1="${x}" y1="${pijl[0]}" x2="${x}" y2="${pijl[1]}" stroke="#c2410c" stroke-width="${focus===1?7:4}" marker-end="url(#forceArrow)"/><text x="${x+12}" y="${pijl[0]+16}" class="forceLabel">F = ${mask?'?':fmt(F)+' N'}</text>`;
-s+=`<line x1="${x-cw/2}" y1="${y}" x2="${x+cw/2}" y2="${y}" stroke="#1d4fd8" stroke-width="${focus===2?8:5}" stroke-linecap="${cw<12?'round':'butt'}"/><text x="${x}" y="365" text-anchor="middle">A = ${mask?'?':fmt(A)+' cm²'}</text><text x="${x}" y="425" text-anchor="middle">${mask?'Gebruik de opdrachtgegevens':'p = '+fmt(p/10000)+' N/cm²'}</text>`;
-});$('drawing').innerHTML=s;$('scene').setAttribute('aria-label',mask?'Schematische illustratie: '+C.naam.join(' en ')+'. Gebruik de gegevens in de opdracht.':`${C.naam[0]}: ${fmt(c.F1)} newton op ${fmt(c.A1)} vierkante centimeter. ${C.naam[1]}: ${fmt(c.F2)} newton op ${fmt(c.A2)} vierkante centimeter.`);$('caption').textContent=mask?'De tekening is alleen een illustratie; de getallen staan in de opdracht.':'Oranje pijl: kracht. Blauwe lijn: contactoppervlak (schematisch, geen schaaltekening).';$('readout').textContent=mask?'Kies de juiste formule en gebruik passende eenheden.':`A: ${fmt(pressure(c.F1,c.A1))} Pa · B: ${fmt(pressure(c.F2,c.A2))} Pa`;$('conversion').hidden=topic!==2||mask;$('conversion').innerHTML='1 m² = <b>10.000 cm²</b><br>1 N/cm² = <b>10.000 Pa</b>';$('animate').disabled=mask||dirty;$('saveTrial').disabled=dirty;}
+s+=`<line x1="${x}" y1="${pijl[0]}" x2="${x}" y2="${pijl[1]}" stroke="#ffffff" stroke-width="${focus===1?11:8}" stroke-linecap="round" opacity=".85"/><line x1="${x}" y1="${pijl[0]}" x2="${x}" y2="${pijl[1]}" stroke="#c2410c" stroke-width="${focus===1?7:4}" marker-end="url(#forceArrow)"/><text x="${x+12}" y="${pijl[0]+16}" class="forceLabel" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">F = ${mask?'?':fmt(F)+' N'}</text>`;
+for(const [a,b] of o.contacten)s+=`<line x1="${a}" y1="${y}" x2="${b}" y2="${y}" stroke="#1d4fd8" stroke-width="${focus===2?8:5}" stroke-linecap="${b-a<12?'round':'butt'}"/>`;s+=`<text x="${x}" y="365" text-anchor="middle" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">A = ${mask?'?':fmt(A)+' cm²'}</text><text x="${x}" y="425" text-anchor="middle">${mask?'Gebruik de opdrachtgegevens':'p = '+fmt(p/10000)+' N/cm²'}</text>`;
+});$('drawing').innerHTML=s;$('scene').setAttribute('aria-label',mask?'Schematische illustratie: '+C.naam.join(' en ')+'. Gebruik de gegevens in de opdracht.':`${C.naam[0]}: ${fmt(c.F1)} newton op ${fmt(c.A1)} vierkante centimeter. ${C.naam[1]}: ${fmt(c.F2)} newton op ${fmt(c.A2)} vierkante centimeter.`);$('caption').textContent=mask?'De tekening is alleen een illustratie; de getallen staan in de opdracht.':'Oranje pijl: kracht. Blauwe markering: contact met de ondergrond. De getallen geven de totale contactoppervlakte; de tekening is niet op schaal.';$('readout').textContent=mask?'Kies de juiste formule en gebruik passende eenheden.':`A: ${fmt(pressure(c.F1,c.A1))} Pa · B: ${fmt(pressure(c.F2,c.A2))} Pa`;$('conversion').hidden=topic!==2||mask;$('conversion').innerHTML='1 m² = <b>10.000 cm²</b><br>1 N/cm² = <b>10.000 Pa</b>';$('animate').disabled=mask||dirty;$('saveTrial').disabled=dirty;}
 function lesson(){ $('theory').innerHTML='<p>'+lessons[topic][0]+'</p>';$('stepText').textContent=`${step+1}/4 — ${lessons[topic][step]}`;if(window.OefenlabUitleg)OefenlabUitleg.wissel($('drawing'),draw,topic+'/'+step);else draw();}
 function newTask(){task=bank[topic][index[topic]%bank[topic].length];solved=false;assisted=$('level').value==='help';$('question').textContent=task.q;$('given').textContent=task.g;$('scaffold').textContent=assisted?task.h:'Werk zelfstandig. Je mag een rekenmachine gebruiken.';$('answer').value='';$('answer').hidden=!!task.choices;$('choice').hidden=!task.choices;$('answerLabel').hidden=!!task.choices;$('answerLabel').textContent='Antwoord in '+(task.unit||'')+' (zonder eenheid)';$('choice').replaceChildren(new Option('Kies een antwoord',''));if(task.choices)task.choices.forEach((v,i)=>$('choice').add(new Option(v,String(i))));$('check').disabled=false;feedback('Lees de opdracht. Gebruik bij decimalen een komma of punt; geen duizendtalscheiding.');draw();progress();}
 function setMode(m){stop();stopLesson();mode=m;fraction=0;['practice','free','explain'].forEach(x=>{$('panel-'+x).hidden=x!==m;$('tab-'+x).setAttribute('aria-selected',String(x===m));$('tab-'+x).tabIndex=x===m?0:-1;});$('historyBox').hidden=m!=='free'||!history.length;if(m==='practice')newTask();else if(m==='explain'){step=0;lesson();feedback('Speel de vier uitlegstappen af of ga zelf stap voor stap.');}else{feedback('Verander een instelling en kies Pas proef toe.');draw();}progress();}
@@ -271,6 +334,7 @@ function renderResultaat(){
 
 window.Druk={start:startRonde,vrijOefenen,aantallen:bank.map(b=>b.length),ronde:()=>ronde,model:{pressure,parse},select,mode:setMode,getState:()=>JSON.parse(JSON.stringify({topic,mode,c,task,solved,assisted,stats,fraction,running,dirty,history}))};select(0);setMode('free');{const m=/^#niveau([1-5])$/.exec(location.hash||'');if(m)startRonde(+m[1]-1);}
 OefenlabAnimatie.restart=()=>{$('reset').click();if(mode==='explain')$('restart').click();};
+laadDrukBeelden();
 })();
 </script><script>/* Begin op Vrij proberen (afspraak JT, 31-10-2026), tenzij de link zelf een tabblad of onderdeel kiest. Niet bij geautomatiseerde tests (navigator.webdriver): die gaan uit van de oude beginstand. */(function(){var zelf=false,n=0;function stop(){zelf=true}addEventListener("pointerdown",stop,true);addEventListener("keydown",stop,true);function k(){if(zelf||navigator.webdriver)return;try{var u=new URLSearchParams(location.search);if(u.has("tab")||u.has("onderdeel")||u.has("modus")||location.hash.length>1)return;var b=[].slice.call(document.querySelectorAll("[role=tab],nav button,.tabs button")).filter(function(x){return x.textContent.trim()==="Vrij proberen"})[0];if(b&&b.getAttribute("aria-selected")!=="true"&&b.getAttribute("aria-pressed")!=="true")b.click();if(++n<15)setTimeout(k,150)}catch(e){}}if(document.readyState==="complete")k();else addEventListener("load",k)})();</script>
 <script src="../terug.js" defer></script><script src="../gedeeld/uitleg-animatie.js"></script>

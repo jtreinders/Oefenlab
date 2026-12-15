@@ -60,7 +60,7 @@
     <p><b>Verdieping.</b> Vloeistofdruk (p = ρ · h · g) is geen examenstof NaSk1 (besluit JT, 14-12-2026). Op vmbo-kader en gl/tl staan de onderdelen <i>Vloeistofdruk berekenen</i> en <i>Kracht door druk</i>, de berekening bij <i>Druk en diepte</i> en de bijbehorende uitlegstappen er daarom met het label <i>Verdieping, geen examenstof NaSk1</i>. Het kwalitatieve onderdeel <i>Dieper is meer druk</i> heeft geen label.</p>
     <p> Vmbo-kgt: tabel 9 nr. 1 en nr. 3 (p = ρ · h · g) en tabel 7 nr. 10 (p = F / A); ρ in g/cm³, dus voor vloeistofdruk eerst omrekenen naar kg/m³. Havo/vwo: tabel 35C1 en 35C2 (p = ρ · g · h; F<sub>opw</sub> = ρ · g · V in de kolom <i>overige</i>), g = 9,81 N/kg. Vmbo rekent met g = 10 N/kg.</p>
     <p><b>Waarden.</b> Metalen, water en zeewater zoals in Rekenen met formules (basis tabel 13, kgt 15 en 16, havo/vwo 8 en 11). Kurk, hout, kaarsvet, ijs, pvc en spiritus zijn ronde voorbeeldwaarden; in opgaven staat hun dichtheid in de vraag.</p>
-    <p><b>Model.</b> Een drijvend blok zakt tot het deel onder de vloeistof gelijk is aan ρ<sub>voorwerp</sub> / ρ<sub>vloeistof</sub>. De duikboot zweeft als zijn gemiddelde dichtheid binnen 0,5% van die van water ligt.</p>
+    <p><b>Model.</b> Een drijvend blok zakt tot het deel onder de vloeistof gelijk is aan ρ<sub>voorwerp</sub> / ρ<sub>vloeistof</sub>. De duikboot zweeft als zijn gemiddelde dichtheid binnen 0,5% van die van water ligt. Het krachtenbeeld rekent met water rondom het blok en een steunpunt op de bodem. In rust draagt de bodem het verschil tussen de zwaartekracht en opwaartse kracht.</p>
   </details>
 </div>
 
@@ -89,7 +89,6 @@ let NIV=lees('niveau','gt');
 const isHV=()=>NIV==='hv',reken=()=>K.vanaf(NIV,'kb');
 const f1=n=>Math.round(n*10)/10;
 function tekst(x,y,t,k=INK,a='middle',s=13,extra=''){return `<text x="${f1(x)}" y="${f1(y)}" text-anchor="${a}" font-size="${s}" fill="${k}" font-family="Atkinson Hyperlegible, sans-serif" ${extra}>${t}</text>`;}
-function pijl(x,y1,y2,k,label){const r=y2>y1?1:-1;return `<g><line x1="${x}" y1="${f1(y1)}" x2="${x}" y2="${f1(y2-r*9)}" stroke="${k}" stroke-width="4"/><path d="M${x-7} ${f1(y2-r*11)} L${x} ${f1(y2)} L${x+7} ${f1(y2-r*11)} Z" fill="${k}"/>${tekst(x+12,(y1+y2)/2+4,label,k,'start',13,'font-weight="700"')}</g>`;}
 
 /* =====================================================================
    HET BEELD
@@ -99,87 +98,206 @@ const STD={scene:'bak',voorwerp:'hout',voorwerp2:null,vloeistof:'water',los:true
 let B={...STD},POS={};   // POS: huidige diepte (deel onder water) per blok, voor de animatie
 function zetBeeld(o){B={...STD,...o};tekenBeeld();}
 function tekenBeeld(){({bak:tekenBak,druk:tekenDruk,meter:tekenMeter})[B.scene]();svg.classList.toggle('gepauzeerd',PAUZE);}
-const rhoVan=id=>B.rhoEigen??K.VOORWERPEN[id].rho;
-function doel(id){const rf=K.VLOEISTOFFEN[B.vloeistof].k,rv=id==='duikboot'?B.rhoEigen:K.VOORWERPEN[id].rho;
-  if(!B.los&&!B.klaar)return -0.35;                            // boven de bak, nog vastgehouden
-  if(Math.abs(rv-rf)<=0.005*rf)return 1.6;                    // zweeft halverwege
-  return rv<rf?K.deelOnder(rv,rf):99;}                        // 99 = op de bodem
+/* Beeldlagen: raster geeft materiaal en vorm; alle maten, pijlpunten en waterstanden komen uit het model. */
+const NORMAL='#7e22ce', BAK={l:150,r:490,t:82,o:320,w:120,h:70}, STAAL=['aluminium','ijzer','koper'];
+const BEELDPAD='./beeld/';
+const BEELDKEYS=[...new Set([...Object.keys(K.VOORWERPEN),...STAAL])].map(k=>'material-'+k).concat('duikboot','duiker','veerunster','water');
+const BEELDGEREED=new Set();
+for(const k of BEELDKEYS){
+  const img=new Image();img.onload=()=>{BEELDGEREED.add(k);tekenBeeld();};img.src=BEELDPAD+k+'.webp';
+}
+const cap01=n=>Math.max(0,Math.min(1,n));
+const a=(obj)=>Object.entries(obj).map(([k,v])=>k+'="'+v+'"').join(' ');
+const el=(tag,attr,body='')=>'<'+tag+' '+a(attr)+'>'+body+'</'+tag+'>';
+const rect=(x,y,w,h,fill,attr={})=>el('rect',{x:f1(x),y:f1(y),width:f1(w),height:f1(Math.max(0,h)),fill,...attr});
+const lijn=(x1,y1,x2,y2,stroke,w=1,attr={})=>el('line',{x1:f1(x1),y1:f1(y1),x2:f1(x2),y2:f1(y2),stroke,'stroke-width':w,...attr});
+const pad=(d,stroke,w=1,fill='none',attr={})=>el('path',{d,stroke,'stroke-width':w,fill,...attr});
+const clip=(id,x,y,w,h)=>el('clipPath',{id},rect(x,y,w,h,'white'));
+function raster(k,x,y,w,h,attr={}){
+  return BEELDGEREED.has(k)?el('image',{href:BEELDPAD+k+'.webp',x:f1(x),y:f1(y),width:f1(w),height:f1(h),preserveAspectRatio:'none','aria-hidden':'true',...attr}):'';
+}
+function kleurWater(k){return {water:'#60c4dd',zeewater:'#37b6b5',spiritus:'#bca5eb'}[k]||'#60c4dd';}
+function glas(L,R,T,O,W,k){
+  const cl=kleurWater(k);
+  return el('defs',{},el('linearGradient',{id:'liquid',x2:0,y2:1},el('stop',{offset:'0%','stop-color':cl,'stop-opacity':'.48'})+el('stop',{offset:'100%','stop-color':cl,'stop-opacity':'.88'}))+clip('liquid-box',L,W,R-L,O-W))+
+    rect(L,T,R-L,O-T,'#f3fcff',{rx:3})+rect(L,W,R-L,O-W,'url(#liquid)')+raster('water',L,W,R-L,O-W,{'data-watertexture':'1',opacity:k==='water'?'.25':'.10','clip-path':'url(#liquid-box)','pointer-events':'none'});
+}
+function glasVoor(L,R,T,O,W,k){
+  const cl=kleurWater(k);
+  return rect(L,W,R-L,O-W,cl,{opacity:'.12','pointer-events':'none'})+
+    pad('M'+L+' '+T+'V'+O+'H'+R+'V'+T,'#527586',4)+
+    pad('M'+(L+4)+' '+(T+4)+'V'+(O-4)+'H'+(R-4)+'V'+(T+4),'#fafdff',1.8)+
+    lijn(L+8,T+14,L+8,O-8,'#fff',3.3,{opacity:'.45'})+lijn(R-7,T+14,R-7,O-7,'#40697a',1.5,{opacity:'.30'})+lijn(L+8,O-8,R-7,O-8,'#e1fcff',2.4,{opacity:'.65'})+
+    lijn(L+2,W,R-2,W,'#037c9e',2,{'data-waterlijn':W})+lijn(L+2,W+2,R-2,W+2,'#d7fafd',1);
+}
+function materiaal(id,x,y,w,h,blind=false){
+  const kleur=blind?'#b8c5cb':K.VOORWERPEN[id]?.kleur||({koper:'#b46d48'}[id]||'#81909a');
+  return rect(x,y,w,h,kleur,{rx:2})+(blind?'':raster('material-'+id,x,y,w,h))+
+    lijn(x+1,y+1,x+w-1,y+1,'#ffffff',1.4,{opacity:'.75'})+
+    lijn(x+1,y+h-1,x+w-1,y+h-1,'#0f2330',2,{opacity:'.45'})+
+    rect(x,y,w,h,'none',{rx:2,stroke:'#314b58','stroke-width':1.4,'data-blok':blind?'onbekend':id});
+}
+function kracht(x,y,len,dir,clr,label,type){
+  if(len<=.05)return '';
+  const end=y+len*dir,tip=Math.min(8,len*.45),half=Math.min(5,len*.25);
+  return el('g',{'data-kracht':type},lijn(x,y,x,end-tip*dir,clr,3)+
+    pad('M'+f1(x-half)+' '+f1(end-tip*dir)+'L'+f1(x)+' '+f1(end)+'L'+f1(x+half)+' '+f1(end-tip*dir)+'Z',clr,0,clr)+
+    tekst(x+8,(y+end)/2+4,label,clr,'start',12,'font-weight="700" paint-order="stroke" stroke="#fff" stroke-width="2.5"'));
+}
+/* d is werkelijk ondergedompelde hoogte / blokhoogte, of positie voorbij het oppervlak
+   als het blok geheel onder water is. Zo loopt de animatie zonder sprongen door de waterlijn. */
+const bodemD=(BAK.o-BAK.w-2)/BAK.h;
+const beginD=(BAK.t-6-BAK.w)/BAK.h;
+const bakBlokken=()=>[B.duikboot?'duikboot':B.voorwerp,B.voorwerp2].filter(Boolean);
+const dichtVoor=id=>id==='duikboot'?B.rhoEigen:K.VOORWERPEN[id].rho;
+const dichtVloeistof=k=>isHV()?K.VLOEISTOFFEN[k].b/1000:K.VLOEISTOFFEN[k].k;
+function doel(id){
+  const rv=dichtVoor(id),rf=dichtVloeistof(B.vloeistof);
+  if(!B.los&&!B.klaar)return beginD;
+  if(id==='duikboot'?Math.abs(rv-rf)<=.005*rf:Math.abs(rv-rf)<1e-9)return (1+bodemD)/2;
+  return rv<rf?K.deelOnder(rv,rf):bodemD;
+}
+function boot(x,y,w,h){
+  const pc=cap01((B.rhoEigen-.85)/.30),bx=x+w*.16,by=y+h*.42,bw=w*.27,bh=h*.36;
+  const huid=rect(x+1,y+5,w-2,h-7,'#f7b719',{rx:27,stroke:'#703e03','stroke-width':2})+
+    rect(x+w*.53,y+12,w*.37,h*.49,'#355d73',{rx:13,stroke:'#eff8fc','stroke-width':2})+
+    lijn(x+w*.08,y+h*.84,x+w*.90,y+h*.84,'#425363',3);
+  const tanks=BEELDGEREED.has('duikboot')?[[x+w*.302,y+h*.847,w*.228,h*.091],[x+w*.57,y+h*.847,w*.225,h*.091]]:[[bx,by,bw,bh]];
+  const vulling=tanks.map(([tx,ty,tw,th])=>rect(tx,ty,tw,th,'#edf5f6',{rx:1,stroke:'#385d6e','stroke-width':.45})+
+    rect(tx+.4,ty+.4+(th-.8)*(1-pc),tw-.8,(th-.8)*pc,'#299dd3',{'data-ballast':f1(pc*100)})).join('');
+  return (BEELDGEREED.has('duikboot')?raster('duikboot',x,y,w,h):huid)+vulling+
+    tekst(x+w*.50,y-4,'ballasttank '+Math.round(pc*100)+'%',INK,'middle',11,'font-weight="700"');
+}
 function tekenBak(){
-  const L=150,R=490,T=70,O=320,opp=120,kleur=K.VLOEISTOFFEN[B.vloeistof].kleur;
-  let g=`<rect x="${L}" y="${opp}" width="${R-L}" height="${O-opp}" fill="${kleur}" opacity=".9"/>`;
-  g+=`<path d="M${L} ${T} L${L} ${O} L${R} ${O} L${R} ${T}" fill="none" stroke="${INK}" stroke-width="3"/>`;
-  g+=tekst(R-8,O-10,B.vloeistof+(reken()||B.vloeistof!=='spiritus'?` (${isHV()?komma(K.VLOEISTOFFEN[B.vloeistof].b)+' kg/m³':komma(K.VLOEISTOFFEN[B.vloeistof].k)+' g/cm³'})`:''),GRIJS,'end',12);
-  const blokken=[B.duikboot?'duikboot':B.voorwerp,B.voorwerp2].filter(Boolean);
+  const {l:L,r:R,t:T,o:O,w:W,h:hb}=BAK, k=B.vloeistof;
+  const blokken=bakBlokken(),rf=dichtVloeistof(k),toonKracht=(B.krachten||isHV())&&!B.duikboot;
+  const grootste=Math.max(...blokken.map(dichtVoor),rf),schaal=68/grootste;
+  let g=glas(L,R,T,O,W,k),boven='',bodem=false;
   blokken.forEach((id,i)=>{
-    const d=POS[id+i]??doel(id),hb=70,wb=B.duikboot?150:90,x=blokken.length>1?(i?370:180):320-wb/2;
-    let y;
-    if(d<0)y=T-hb-10;else if(d>=99)y=O-hb-2;else if(d>1.5)y=opp+(O-opp)/2-hb/2;else y=opp-hb*(1-d);
-    y=Math.min(y,O-hb-2);
-    const vw=id==='duikboot'?{kleur:'#fbbf24',naam:'duikboot'}:K.VOORWERPEN[id];
-    if(id==='duikboot'){
-      g+=`<rect x="${x}" y="${f1(y)}" width="${wb}" height="${hb}" rx="${hb/2}" fill="${vw.kleur}" stroke="${INK}" stroke-width="2"/><rect x="${x+wb*0.45}" y="${f1(y-18)}" width="30" height="20" rx="4" fill="${vw.kleur}" stroke="${INK}" stroke-width="2"/>`;
-      const f=Math.max(0,Math.min(1,(B.rhoEigen-0.85)/0.3));
-      g+=`<rect x="${x+20}" y="${f1(y+hb-14-f*36)}" width="${wb-40}" height="${f1(f*36+4)}" fill="#60a5fa" opacity=".8"/>${tekst(x+wb/2,y+hb+16,'ballasttank',GRIJS,'middle',11)}`;
-    }else g+=`<rect x="${x}" y="${f1(y)}" width="${wb}" height="${hb}" rx="4" fill="${B.naamVerborgen&&!B.klaar?'#d1d5db':vw.kleur}" stroke="${INK}" stroke-width="2"/>`;
-    g+=tekst(x+wb/2,y+hb/2+5,B.naamVerborgen&&!B.klaar?'blok':esc(vw.naam),id==='ijzer'?'#fff':INK,'middle',13,'font-weight="700"');
-    if(d<0)g+=`<path d="M${x+wb/2} ${f1(y)} L${x+wb/2} ${T-80}" stroke="${GRIJS}" stroke-width="2"/>`;
-    if((B.krachten||isHV())&&d>=0&&id!=='duikboot'){
-      const rv=rhoVan(id),rf=K.VLOEISTOFFEN[B.vloeistof].k,Fz=rv*60,onder=d>=99?1:Math.min(1,d>1.5?1:d),Fo=rf*onder*60;
-      g+=pijl(x+wb+18,y+hb/2,y+hb/2+Fz,VAK,'F z')+pijl(x-18,y+hb/2,y+hb/2-Fo,BLAUW,'F opw');
+    const d=Math.min(bodemD,POS[id+i]??doel(id)),wb=id==='duikboot'?150:90;
+    const x=blokken.length>1?(i?371:179):320-wb/2,y=W-hb*(1-d),xc=x+wb/2;
+    const blind=B.naamVerborgen&&!B.klaar,naam=blind?'blok':id==='duikboot'?'duikboot':K.VOORWERPEN[id].naam;
+    g+=id==='duikboot'?boot(x,y,wb,hb):materiaal(id,x,y,wb,hb,blind);
+    if(!B.los&&!B.klaar)g+=lijn(xc,Math.max(0,y-18),xc,y,'#526976',2);
+    if(id!=='duikboot')boven+=tekst(xc,y+hb*.38,esc(naam),INK,'middle',12,'font-weight="700" paint-order="stroke" stroke="#fff" stroke-width="3"');
+    if(toonKracht&&(B.los||B.klaar)){
+      const Fz=dichtVoor(id),Fo=rf*cap01(d),steun=d>=bodemD-.0005&&Fz>Fo;
+      const opPunt=Math.max(W,y)+(y+hb-Math.max(W,y))/2;
+      boven+=kracht(xc,y+hb*.5,Fz*schaal,1,VAK,'F z','z');
+      boven+=kracht(xc,opPunt,Fo*schaal,-1,BLAUW,'F opw','opw');
+      if(steun){bodem=true;boven+=kracht(x+wb*.81,y+hb,(Fz-Fo)*schaal,-1,NORMAL,'F n','n');}
     }
   });
-  svg.innerHTML=g;
-  const id=blokken[0],uit=id==='duikboot'?zwevenTekst():K.drijft(K.VOORWERPEN[id].rho,K.VLOEISTOFFEN[B.vloeistof].k);
-  svg.setAttribute('aria-label',`Bak met ${B.vloeistof}. ${B.los||B.klaar?`Het blok ${id==='duikboot'?'':K.VOORWERPEN[id].naam+' '}${uit}.`:'Het blok hangt nog boven de bak.'}`);
+  svg.innerHTML=g+glasVoor(L,R,T,O,W,k)+boven+tekst(R-7,O+17,esc(k),GRIJS,'end',12);
+  const id=blokken[0],uit=id==='duikboot'?zwevenTekst():K.drijft(dichtVoor(id),rf);
+  const label=id==='duikboot'?'De duikboot':B.naamVerborgen&&!B.klaar?'Het blok':'Het blok '+K.VOORWERPEN[id].naam;
+  svg.setAttribute('aria-label','Bak met '+k+'. '+((B.los||B.klaar)?label+' '+uit+'.':label+' hangt nog boven de bak.')+(bodem?' Op de bodem werkt ook een normaalkracht.':''));
 }
-const zwevenTekst=()=>{const rf=K.VLOEISTOFFEN[B.vloeistof].k;return Math.abs(B.rhoEigen-rf)<=0.005*rf?'zweeft':B.rhoEigen<rf?'drijft':'zinkt';};
+const zwevenTekst=()=>{const rf=dichtVloeistof(B.vloeistof);return Math.abs(B.rhoEigen-rf)<=0.005*rf?'zweeft':B.rhoEigen<rf?'drijft':'zinkt';};
 function animeer(dt){
-  if(B.scene!=='bak')return;
-  const blokken=[B.duikboot?'duikboot':B.voorwerp,B.voorwerp2].filter(Boolean);let bewogen=false;
-  blokken.forEach((id,i)=>{const k=id+i,d=doel(id),nu=POS[k]??(B.los?-0.35:d);
-    const tgt=d>=99?2.6:d;let n=(MINDER||PAUZE)?tgt:nu+(tgt-nu)*Math.min(1,dt*2.2);if(Math.abs(n-tgt)<0.002)n=tgt;
-    if(n!==nu){POS[k]=n>=2.59?99:n;bewogen=true;}else POS[k]=nu>=2.59?99:nu;});
-  if(bewogen)tekenBak();
+  if(B.scene!=='bak')return;let veranderd=false;
+  bakBlokken().forEach((id,i)=>{
+    const k=id+i,tgt=doel(id),nu=POS[k]??tgt;
+    let n=(MINDER||PAUZE)?tgt:nu+(tgt-nu)*Math.min(1,dt*2.7);
+    if(Math.abs(n-tgt)<.002)n=tgt;
+    POS[k]=n;if(n!==nu)veranderd=true;
+  });
+  if(veranderd)tekenBak();
 }
 
 /* ---------- druk en diepte ---------- */
 function tekenDruk(){
-  const L=120,R=420,T=40,O=330,kleur=K.VLOEISTOFFEN[B.vloeistof].kleur,diepte=30;   // 30 m in beeld
+  const L=120,R=407,T=40,O=330,k=B.vloeistof,diepte=30,xmeet=274;
   const yH=h=>T+h/diepte*(O-T);
-  let g=`<rect x="${L}" y="${T}" width="${R-L}" height="${O-T}" fill="${kleur}"/>`;
-  for(let h=0;h<=diepte;h+=5)g+=`<line x1="${L-8}" y1="${f1(yH(h))}" x2="${L}" y2="${f1(yH(h))}" stroke="${INK}"/>`+tekst(L-12,yH(h)+4,`${h} m`,GRIJS,'end',12);
-  g+=`<path d="M${L} ${T-10} L${L} ${O} L${R} ${O} L${R} ${T-10}" fill="none" stroke="${INK}" stroke-width="3"/>`;
-  if(B.gaatjes){for(const h of [6,15,24]){const y=yH(h),bereik=Math.sqrt(h)*38;g+=`<path d="M${R} ${f1(y)} Q${f1(R+bereik*0.6)} ${f1(y)} ${f1(R+bereik)} ${O}" stroke="#60a5fa" stroke-width="5" fill="none" class="straal"/>`;}}
-  else{
-    const h=Math.max(0,Math.min(diepte,B.duiker)),y=yH(h);
-    g+=`<g><ellipse cx="${(L+R)/2}" cy="${f1(y)}" rx="34" ry="11" fill="#0f172a"/><circle cx="${(L+R)/2+36}" cy="${f1(y-2)}" r="9" fill="#fde68a" stroke="${INK}"/><rect x="${(L+R)/2+30}" y="${f1(y-6)}" width="12" height="7" rx="2" fill="#93c5fd" stroke="${INK}"/></g>`;
-    for(const [dx,dy] of [[0,-1],[0,1],[-1,0],[1,0]]){const l=8+h*1.3;g+=`<line x1="${f1((L+R)/2+dx*(46+l))}" y1="${f1(y+dy*(18+l))}" x2="${f1((L+R)/2+dx*46)}" y2="${f1(y+dy*18)}" stroke="${BLAUW}" stroke-width="${f1(2+h/8)}" marker-end="url(#pk)"/>`;}
-    g+=`<defs><marker id="pk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="${BLAUW}"/></marker></defs>`;
-    const rho=K.VLOEISTOFFEN[B.vloeistof].b,p=K.vloeistofdruk(isHV()?rho:K.VLOEISTOFFEN[B.vloeistof].k*1000,K.gVan(NIV),h);
-    g+=tekst(530,120,`diepte: ${komma(h)} m`,INK,'middle',16,'font-weight="700"');
-    g+=tekst(530,150,reken()?(B.toonP||B.klaar?`p = ${komma(Math.round(p))} Pa`:'p = ?'):'hoe dieper, hoe meer druk',reken()?VAK:GRIJS,'middle',reken()?16:13,'font-weight="700"');
-    if(reken()&&(B.toonP||B.klaar))g+=tekst(530,175,`= ${komma(Math.round(p/100)/10)} kPa`,GRIJS,'middle',13);
+  let g=glas(L,R,T-9,O,T,k);
+  for(let h=0;h<=diepte;h+=5){
+    const y=yH(h);
+    g+=lijn(L-9,y,L,y,INK,1.3)+tekst(L-13,y+4,h+' m',GRIJS,'end',12);
   }
-  g+=tekst(R-6,O-8,B.vloeistof,GRIJS,'end',12);
-  svg.innerHTML=g;svg.setAttribute('aria-label',B.gaatjes?'Bak met drie gaatjes boven elkaar. Uit het onderste spuit het water het verst.':`Duiker op ${komma(B.duiker)} m diepte in ${B.vloeistof}.`);
+  if(B.gaatjes){
+    g+=glasVoor(L,R,T-9,O,T,k);
+    for(const h of [6,15,24]){
+      const y=yH(h),bereik=Math.sqrt(h)*36;
+      /* Zelfde tijdsinterval per straal; lagere uitstroom geeft in die tijd meer horizontale afstand. */
+      const weg='M'+R+' '+f1(y)+' Q'+f1(R+bereik*.5)+' '+f1(y)+' '+f1(R+bereik)+' '+f1(y+24);
+      g+=pad(weg,'#047caa',4,'none',{'stroke-linecap':'round','data-straal':h})+
+        pad(weg,'#8ee5f5',1.8,'none',{'stroke-linecap':'round'})+
+        el('circle',{cx:R,cy:f1(y),r:3,fill:'#18364a',stroke:'#c7f5ff'});
+    }
+    g+=tekst(510,18,'Uitstroom op drie dieptes',INK,'middle',13,'font-weight="700"')+
+      tekst(511,38,'Vergelijk dezelfde tijd na het gaatje.',GRIJS,'middle',11);
+  }else{
+    const h=Math.max(0,Math.min(diepte,B.duiker)),y=yH(h),dw=112,dh=37;
+    const dx=xmeet-.88*dw,dy=y-.20*dh;
+    const schets=
+      el('ellipse',{cx:xmeet-38,cy:f1(y+2),rx:33,ry:9,fill:'#1b3548'})+
+      el('ellipse',{cx:xmeet-44,cy:f1(y-7),rx:20,ry:6,fill:'#718c9c',stroke:'#203e4d'})+
+      el('circle',{cx:xmeet,cy:f1(y),r:9,fill:'#b67d50',stroke:'#233f4e'})+
+      rect(xmeet-5,y-5,13,7,'#88d4ed',{rx:2,stroke:'#132f3f'});
+    g+=el('g',{},BEELDGEREED.has('duiker')?raster('duiker',dx,dy,dw,dh):schets)+glasVoor(L,R,T-9,O,T,k);
+    g+=lijn(L,y,xmeet+15,y,'#2c829c',1,{'stroke-dasharray':'4 4',opacity:'.75'});
+    if(h>0){
+      const mark=el('marker',{id:'pk',viewBox:'0 0 10 10',refX:'8',refY:'5',markerWidth:'5',markerHeight:'5',orient:'auto'},
+        pad('M0 0L10 5 0 10Z','none',0,BLAUW));
+      let pijlen='';
+      for(const [xv,yv] of [[0,-1],[0,1],[-1,0],[1,0]]){
+        const l=h*.97, x=xmeet+xv*19, yp=y+yv*20;
+        if(l<1||yp<T||yp>O)continue;
+        pijlen+=lijn(x+xv*l,yp+yv*l,x,yp,BLAUW,2.1,{'marker-end':'url(#pk)'});
+      }
+      g+=el('defs',{},mark)+el('g',{'clip-path':'url(#liquid-box)','data-drukpijlen':'true'},pijlen);
+    }
+    const rho=isHV()?K.VLOEISTOFFEN[k].b:K.VLOEISTOFFEN[k].k*1000,p=K.vloeistofdruk(rho,K.gVan(NIV),h);
+    g+=tekst(519,119,'diepte: '+komma(h)+' m',INK,'middle',16,'font-weight="700"');
+    g+=tekst(519,149,reken()?(B.toonP||B.klaar?'p = '+komma(Math.round(p))+' Pa':'p = ?'):'hoe dieper, hoe meer druk',reken()?VAK:GRIJS,'middle',reken()?16:13,'font-weight="700"');
+    if(reken()&&(B.toonP||B.klaar))g+=tekst(519,175,'= '+komma(Math.round(p/100)/10)+' kPa',GRIJS,'middle',13);
+  }
+  g+=tekst(R-6,O+16,esc(k),GRIJS,'end',12);
+  svg.innerHTML=g;
+  svg.setAttribute('aria-label',B.gaatjes?'Bak met drie gaatjes boven elkaar. Bij gelijke tijd gaat de onderste straal het verst.':'Duiker op '+komma(B.duiker)+' m diepte in '+k+'.');
 }
 
 /* ---------- krachtmeter (Archimedes) ---------- */
 function tekenMeter(){
-  const rhoV=K.METALEN[B.metaal][2]*1000,V=B.Vcm*1e-6,g9=9.81,Fz=rhoV*V*g9,Fo=998.2*g9*V*B.diep,F=Fz-Fo;
-  const L=170,R=470,T=180,O=330,top=60;
-  let g=`<rect x="${L}" y="${T}" width="${R-L}" height="${O-T}" fill="${K.VLOEISTOFFEN[B.vloeistof].kleur}"/><path d="M${L} ${T-30} L${L} ${O} L${R} ${O} L${R} ${T-30}" fill="none" stroke="${INK}" stroke-width="3"/>`;
-  const hb=60,yBlok=T-hb-6+B.diep*(hb+30);
-  // krachtmeter
-  const veer=40+F/Fz*40;
-  g+=`<rect x="300" y="10" width="40" height="${top}" rx="6" fill="#fff" stroke="${INK}" stroke-width="2"/>`;
-  g+=`<path d="M320 ${10+top} L320 ${f1(yBlok)}" stroke="${GRIJS}" stroke-width="2"/>`;
-  g+=`<rect x="290" y="${f1(yBlok)}" width="60" height="${hb}" rx="4" fill="#94a3b8" stroke="${INK}" stroke-width="2"/>${tekst(320,yBlok+hb/2+5,B.metaal,'#fff','middle',12,'font-weight="700"')}`;
-  g+=tekst(360,40,B.klaar||B.toonF!==false?`${komma(Math.round(F*100)/100)} N`:'? N',INK,'start',18,'font-weight="700"');
-  g+=tekst(360,60,'krachtmeter',GRIJS,'start',12);
-  if(B.diep>0)g+=pijl(270,yBlok+hb/2,yBlok+hb/2-Math.min(60,Fo*12),BLAUW,'F opw');
-  g+=pijl(372,yBlok+hb/2,yBlok+hb/2+Math.min(70,Fz*8),VAK,'F z');
-  svg.innerHTML=g;svg.setAttribute('aria-label',`Een blok ${B.metaal} aan een krachtmeter, ${B.diep>=1?'helemaal':B.diep>0?'deels':'niet'} onder water.`);
+  const d=cap01(B.diep),rhoV=K.METALEN[B.metaal][2]*1000,V=B.Vcm*1e-6,g9=9.81,k=B.vloeistof,voorbeeld=!!B.meterSchematisch;
+  const Fz=rhoV*V*g9,Fo=K.VLOEISTOFFEN[k].b*g9*V*d,F=Fz-Fo,zicht=!voorbeeld&&(B.klaar||B.toonF!==false);
+  const L=190,R=462,T=220,O=336,xc=319,zijde=voorbeeld?52:52*Math.cbrt(B.Vcm/200);
+  const yBlok=T-zijde*(1-d)-(d===0?6:0);
+  let g=glas(L,R,T-24,O,T,k);
+  g+=lijn(154,31,154,O+7,'#344e5f',6)+lijn(152,31,152,O+7,'#adc6ce',1.5)+
+    lijn(154,28,xc,28,'#455d67',5)+lijn(154,27,xc,27,'#b1c6cc',1.2)+
+    rect(104,O+5,118,11,'#38525e',{rx:4})+rect(147,19,15,17,'#243a45',{rx:3});
+  g+=el('circle',{cx:xc,cy:34,r:5,fill:'none',stroke:'#334c58','stroke-width':2});
+  const gx=xc-23,gy=39,gw=46,gh=124,scaleTop=62,scaleBottom=137;
+  g+=rect(gx,gy,gw,gh,'#e6f4f8',{rx:9,stroke:'#48626e','stroke-width':2})+
+    rect(gx+3,gy+4,gw-6,9,'#94a9b5',{rx:2})+rect(gx+3,gy+gh-13,gw-6,9,'#94a9b5',{rx:2})+
+    raster('veerunster',gx,gy,gw,gh);
+  const sy=n=>scaleTop+(scaleBottom-scaleTop)*n/40;
+  for(let n=0;n<=40;n+=2){
+    g+=lijn(xc+7,sy(n),xc+(n%10===0?17:12),sy(n),'#1c3746',n%10===0?1.5:1);
+    if(n%10===0)g+=tekst(gx+gw+12,sy(n)+3,String(n),INK,'middle',9);
+  }
+  g+=tekst(gx+gw+12,scaleTop-13,'N',GRIJS,'middle',9,'font-weight="700"');
+  if(zicht){
+    const p=sy(F),span=p-51;
+    let coil='M'+(xc-5)+' 51';
+    for(let i=1;i<=16;i++)coil+=' L'+(xc-5+(i%2?7:-7))+' '+f1(51+i*span/16);
+    g+=pad(coil,'#657c88',1.7)+lijn(xc-5,p,xc+12,p,'#bf280f',2.4,{'data-meterwijzer':f1(F)})+
+      lijn(xc-5,p,xc-5,gy+gh-4,'#40535b',1.1);
+  }
+  g+=pad('M'+xc+' '+(gy+gh-2)+'v8q0 7 6 6','#3a5664',2)+
+    lijn(xc,gy+gh+9,xc,yBlok,'#4e6873',1.5)+
+    materiaal(B.metaal,xc-zijde/2,yBlok,zijde,zijde,voorbeeld);
+  g+=glasVoor(L,R,T-24,O,T,k)+
+    tekst(xc-zijde/2-9,yBlok+zijde*.63,voorbeeld?'blok':esc(B.metaal),INK,'end',11,'font-weight="700" stroke="#fff" stroke-width="2.8" paint-order="stroke"');
+  const maat=58/Math.max(Fz,Fo,1);
+  if(!voorbeeld)g+=kracht(xc,yBlok+zijde*.5,Fz*maat,1,VAK,'F z','z');
+  if(d>0)g+=kracht(xc,(T+yBlok+zijde)/2,voorbeeld?32:Fo*maat,-1,BLAUW,'F opw','opw');
+  g+=rect(420,44,147,65,'#edf6f9',{rx:8,stroke:'#c0d3de'})+
+    tekst(493,65,voorbeeld?'Vloeistof':'Krachtmeter',GRIJS,'middle',12)+
+    tekst(493,90,voorbeeld?k:zicht?komma(Math.round(F*100)/100)+' N':'? N',INK,'middle',19,'font-weight="700"');
+  svg.innerHTML=g;
+  svg.setAttribute('aria-label',voorbeeld?'Schematisch beeld: een blok geheel ondergedompeld in '+k+'.':'Een blok '+B.metaal+' aan een krachtmeter, '+Math.round(d*100)+' procent onder water.'+(zicht?' De meter wijst '+komma(Math.round(F*100)/100)+' newton aan.':' De aflezing is verborgen.'));
 }
 
 /* ---------- animatie ---------- */
@@ -261,7 +379,7 @@ function renderVrij(){
   L.querySelectorAll('[data-vw]').forEach(b=>b.onclick=()=>{V.voorwerp=b.dataset.vw;POS={};V.los=false;renderVrij();});
   L.querySelectorAll('[data-vl]').forEach(b=>b.onclick=()=>{V.vloeistof=b.dataset.vl;renderVrij();});
   L.querySelectorAll('[data-met]').forEach(b=>b.onclick=()=>{V.metaal=b.dataset.met;renderVrij();});
-  if($('#laatlos'))$('#laatlos').onclick=()=>{V.los=!V.los;POS={};if(V.los)POS[V.voorwerp+'0']=-0.35;vrijBij();};
+  if($('#laatlos'))$('#laatlos').onclick=()=>{V.los=!V.los;POS={};if(V.los)POS[V.voorwerp+'0']=beginD;vrijBij();};
   if($('#gaatjes'))$('#gaatjes').onclick=()=>{V.gaatjes=!V.gaatjes;renderVrij();};
   const bind=(id,k,fmt)=>{const el=$('#'+id);if(!el)return;el.value=V[k];$('#'+id+'w').textContent=fmt(V[k]);el.oninput=e=>{V[k]=+e.target.value;$('#'+id+'w').textContent=fmt(V[k]);vrijBij();};};
   bind('sbal','ballast',x=>`${Math.round(x*100)}%`);bind('sdu','duiker',x=>`${komma(x)} m`);bind('svc','Vcm',x=>`${x} cm³`);bind('sdi','diep',x=>`${Math.round(x*100)}%`);
@@ -271,14 +389,14 @@ function renderVrij(){
 function vrijBij(){
   const s=SCENES[V.i];bewaar('vrij',V);let rijen=[],cap=['',''],uit='';
   if(s.id==='bak'){
-    const rv=K.VOORWERPEN[V.voorwerp].rho,rf=K.VLOEISTOFFEN[V.vloeistof].k,u=K.drijft(rv,rf);
+    const rv=K.VOORWERPEN[V.voorwerp].rho,rf=dichtVloeistof(V.vloeistof),u=K.drijft(rv,rf);
     const oud={...POS};zetBeeld({scene:'bak',voorwerp:V.voorwerp,vloeistof:V.vloeistof,los:!!V.los,krachten:isHV()});POS=oud;tekenBak();
     rijen=[['Dichtheid blok',rhoT(rv)],[`Dichtheid ${V.vloeistof}`,flT(V.vloeistof)],['Resultaat',V.los?u:'nog niet losgelaten']];
     if(V.los&&u==='drijft')rijen.push(['Deel onder de vloeistof',`${Math.round(K.deelOnder(rv,rf)*100)}%`]);
     $('#laatlos').textContent=V.los?'Pak het blok weer op':'Laat los';
     cap=[V.los?`Het blok ${u}`:'Laat het blok los',V.los?(u==='drijft'?'Kleinere dichtheid dan de vloeistof: het blok drijft.':'Grotere dichtheid dan de vloeistof: het blok zinkt.'):'Voorspel eerst: drijft of zinkt het?'];
     uit=`Een voorwerp <b>drijft</b> als zijn dichtheid kleiner is dan die van de vloeistof, en <b>zinkt</b> als die groter is. Is hij even groot, dan <b>zweeft</b> het. ${K.VOORWERPEN[V.voorwerp].naam} heeft ${rhoT(rv)}, ${V.vloeistof} ${flT(V.vloeistof)}.${u==='drijft'?` Het blok zakt tot ${Math.round(K.deelOnder(rv,rf)*100)}% onder de vloeistof zit: dat is ${rhoT(rv)} gedeeld door ${rhoT(rf)}.`:''}${isHV()?' De opwaartse kracht is even groot als het gewicht van de verplaatste vloeistof (Archimedes).':''}`;
-    legenda(isHV()?[[VAK,'zwaartekracht'],[BLAUW,'opwaartse kracht']]:[]);
+    legenda(isHV()?[[VAK,'zwaartekracht'],[BLAUW,'opwaartse kracht'],...(V.los&&u==='zinkt'?[[NORMAL,'normaalkracht op de bodem']]:[])]:[]);
   }
   if(s.id==='duikboot'){
     if(V.vloeistof==='spiritus')V.vloeistof='water';
@@ -294,7 +412,7 @@ function vrijBij(){
     const rho=isHV()?K.VLOEISTOFFEN[V.vloeistof].b:K.VLOEISTOFFEN[V.vloeistof].k*1000,p=K.vloeistofdruk(rho,K.gVan(NIV),V.duiker);
     rijen=V.gaatjes?[['Gaatjes','op 6, 15 en 24 m']]:[['Diepte',`${komma(V.duiker)} m`]].concat(reken()?[['Vloeistofdruk',`${komma(Math.round(p))} Pa`]]:[]);
     if(isHV()&&!V.gaatjes)rijen.push(['Met de luchtdruk erbij',`${komma(Math.round(p+K.LUCHTDRUK))} Pa`]);
-    cap=V.gaatjes?['Gaatjes','Uit het onderste gaatje spuit het water het verst.']:[`${komma(V.duiker)} m diep`,'Hoe dieper, hoe groter de druk.'];
+    cap=V.gaatjes?['Gaatjes','Na dezelfde tijd is de onderste straal het verst naar rechts.']:[`${komma(V.duiker)} m diep`,'Hoe dieper, hoe groter de druk.'];
     uit=`De druk in een vloeistof komt van het gewicht van de vloeistof erboven. Hoe <b>dieper</b>, hoe groter de druk. ${reken()?`${K.formule('vloeistofdruk',NIV)}: ${isHV()?`${komma(rho)} · ${komma(K.gVan(NIV))} · ${komma(V.duiker)}`:`${komma(rho)} · ${komma(V.duiker)} · ${komma(K.gVan(NIV))}`} = <b>${komma(Math.round(p))} Pa</b>.${NIV!=='hv'?' Let op: zet ρ eerst om naar kg/m³ (× 1000).':''}`:''} Elke 10 m water geeft ongeveer 1 bar extra.`;
     legenda([]);
   }
@@ -319,7 +437,7 @@ const WALK=[
   {t:'Hoe diep zakt het?',p:'Hoe dichter de dichtheid bij die van de vloeistof ligt, hoe dieper een drijvend blok zakt. IJs (0,92 g/cm³) steekt bijna helemaal onder water.',b:{scene:'bak',voorwerp:'ijs',voorwerp2:'kurk',vloeistof:'water',los:true}},
   {t:'Zout water',p:'Zeewater heeft een grotere dichtheid dan zoet water. Daarom drijf je in zee iets makkelijker.',b:{scene:'bak',voorwerp:'kaars',vloeistof:'zeewater',los:true}},
   {t:'De duikboot',p:'Een duikboot laat water in zijn ballasttank. Dan wordt zijn gemiddelde dichtheid groter en zinkt hij. Pompt hij het water eruit, dan stijgt hij weer.',b:{scene:'bak',duikboot:true,rhoEigen:1.0,vloeistof:'water',los:true}},
-  {t:'Druk en diepte',p:'In een vloeistof is de druk groter naarmate je <b>dieper</b> komt. Daarom spuit het water uit het onderste gaatje het verst.',b:{scene:'druk',gaatjes:true}},
+  {t:'Druk en diepte',p:'In een vloeistof is de druk groter naarmate je <b>dieper</b> komt. Daarom gaat water uit het onderste gaatje in dezelfde tijd het verst naar rechts.',b:{scene:'druk',gaatjes:true}},
   {t:'Vloeistofdruk berekenen',min:'kb',verdieping:true,p:'',b:{scene:'druk',duiker:10,toonP:true}},
   {t:'Kracht door druk',min:'kb',verdieping:true,p:'Een druk op een oppervlak geeft een kracht: <b>F = p · A</b>. Op 10 m diepte drukt het water op een duikbril van 0,01 m² met 1000 N.',b:{scene:'druk',duiker:10,toonP:true}},
   {t:'Opwaartse kracht',min:'hv',p:'Water duwt een voorwerp omhoog met de <b>opwaartse kracht</b>: <b>F<sub>opw</sub> = ρ · g · V</b>, met V het volume onder water (Archimedes, Binas 35C2). Een krachtmeter wijst in water daardoor minder aan.',b:{scene:'meter',metaal:'aluminium',Vcm:200,diep:1}},
