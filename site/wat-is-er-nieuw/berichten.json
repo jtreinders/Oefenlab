@@ -80,6 +80,66 @@
     "url": "natuurkunde/schaallab/index.html"
   },
   {
+    "id": "korfbal-nieuw",
+    "publicatiedatum": "2026-12-14",
+    "vak": "lichamelijke-opvoeding",
+    "type": "nieuw",
+    "titel": "Nieuw: korfbal vanaf het begin",
+    "omschrijving": "Leer hoe het spel met twee vakken werkt, wanneer je verdedigd staat en wanneer je een spelhervatting, vrije worp of strafworp krijgt.",
+    "onderdeel": "Korfbal",
+    "url": "lo/korfbal/index.html"
+  },
+  {
+    "id": "hockey-nieuw",
+    "publicatiedatum": "2026-12-14",
+    "vak": "lichamelijke-opvoeding",
+    "type": "nieuw",
+    "titel": "Nieuw: hockey vanaf het begin",
+    "omschrijving": "Leer wanneer een doelpunt telt, wat mag met stick en bal en wanneer je een lange corner, strafcorner of strafbal krijgt.",
+    "onderdeel": "Hockey",
+    "url": "lo/hockey/index.html"
+  },
+  {
+    "id": "handbal-nieuw",
+    "publicatiedatum": "2026-12-14",
+    "vak": "lichamelijke-opvoeding",
+    "type": "nieuw",
+    "titel": "Nieuw: handbal vanaf het begin",
+    "omschrijving": "Leer drie passen en drie seconden, de regels van het doelgebied en waar je een vrije worp neemt. Beslis als scheidsrechter bij Fluit jij?",
+    "onderdeel": "Handbal",
+    "url": "lo/handbal/index.html"
+  },
+  {
+    "id": "basketbal-nieuw",
+    "publicatiedatum": "2026-12-14",
+    "vak": "lichamelijke-opvoeding",
+    "type": "nieuw",
+    "titel": "Nieuw: basketbal vanaf het begin",
+    "omschrijving": "Leer punten tellen, dribbelen zonder te lopen, de tijdregels en wat er volgt na een fout. Beslis als scheidsrechter bij Fluit jij?",
+    "onderdeel": "Basketbal",
+    "url": "lo/basketbal/index.html"
+  },
+  {
+    "id": "volleybal-nieuw",
+    "publicatiedatum": "2026-12-14",
+    "vak": "lichamelijke-opvoeding",
+    "type": "nieuw",
+    "titel": "Nieuw: volleybal vanaf het begin",
+    "omschrijving": "Leer punten tellen, opslaan en doordraaien en de regels aan het net. Speel een set na op het bord en zoek opstellingsfouten.",
+    "onderdeel": "Volleybal",
+    "url": "lo/volleybal/index.html"
+  },
+  {
+    "id": "voetbal-nieuw",
+    "publicatiedatum": "2026-12-14",
+    "vak": "lichamelijke-opvoeding",
+    "type": "nieuw",
+    "titel": "Nieuw: voetbal vanaf het begin",
+    "omschrijving": "Leer het veld, de spelregels en buitenspel kennen. Beslis als scheidsrechter bij Fluit jij? en oefen samenspelen op het speelbord.",
+    "onderdeel": "Voetbal",
+    "url": "lo/voetbal/index.html"
+  },
+  {
     "id": "industriele-meettechniek-nieuw",
     "publicatiedatum": "2026-12-13",
     "vak": "techniek",
