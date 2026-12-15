@@ -8363,5 +8363,37 @@
       "natuurkunde/nask-startlab/js/onderzoek-proeven.js",
       "img/nask-startlab.jpg"
     ]
+  },
+  {
+    "id": "dichtheid-beeldronde",
+    "publicatiedatum": null,
+    "titel": "Dichtheid: herkenbare materialen en een grotere laagjestoren",
+    "omschrijving": "De weegschaal, materialen en vloeistofbakken zijn duidelijker getekend. Links en rechts zijn de kubusjes altijd even groot, ook als je verschillende aantallen weegt. In de laagjestoren kun je drie extra vloeistoffen en zes nieuwe voorwerpen proberen.",
+    "vak": "scheikunde",
+    "lab": "natuurkunde/dichtheid/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1664
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/dichtheid/index.html",
+      "natuurkunde/dichtheid/beeldstijl.js",
+      "img/dichtheid.jpg",
+      "img/dichtheid-materiaal/aluminium.webp",
+      "img/dichtheid-materiaal/goud.webp",
+      "img/dichtheid-materiaal/hout.webp",
+      "img/dichtheid-materiaal/ijs.webp",
+      "img/dichtheid-materiaal/ijzer.webp",
+      "img/dichtheid-materiaal/koper.webp",
+      "img/dichtheid-materiaal/kurk.webp",
+      "img/dichtheid-materiaal/lood.webp",
+      "img/dichtheid-materiaal/piepschuim.webp",
+      "img/dichtheid-materiaal/pvc.webp",
+      "natuurkunde/dichtheid/kern.js"
+    ]
   }
 ]
