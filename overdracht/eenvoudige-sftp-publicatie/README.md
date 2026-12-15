@@ -87,3 +87,5 @@ De algemene test opent de homepage en de nieuwe/gewijzigde HTML-routes; voor scr
 ### Manifestgroei — 15 december 2026
 
 Het live manifest was gegroeid tot 2.218.817 bytes, boven de algemene HTTP-bodylimiet van 2 MiB. Daardoor eindigde de upload ten onrechte rood en bleef de selectieve browsertest op een oudere geslaagde publicatie gebaseerd. Alleen voor `/versie.json` geldt nu 5 MiB, gelijk aan de bestaande SFTP-manifestlimiet; de rooktest, diagnose en inhoudsvalidator gebruiken dezelfde limiet. Volledige commit-, JSON-, hash- en bytecontroles blijven verplicht, andere HTTP-responses behouden 2 MiB.
+
+De www-host retourneert op 15 december voor alle acht rooktestpaden een HTTP 301 naar exact hetzelfde HTTPS-pad op `jtreinders.nl`. Alleen die ene canonieke doorverwijzing wordt gevolgd, waarna de volledige bestaande inhoudscontrole op de HTTP 200-respons plaatsvindt. Alle andere doorverwijzingen (ook ketens, andere paden, domeinen of HTTP) blijven fouten; er zijn geen hostingwijzigingen.
