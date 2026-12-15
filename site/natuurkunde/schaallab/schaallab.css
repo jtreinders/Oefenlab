@@ -42,14 +42,30 @@
   #stage { height: clamp(230px,36svh,360px); }
   #viewer:fullscreen #stage { height: auto; }
 }
-#objectfoto { overflow-wrap: anywhere; }
-#objectfoto h4 { margin: 12px 0 8px; }
-#objectfoto figure { margin: 0 0 12px; border: 1px solid var(--line); padding: 8px; border-radius: 8px; }
-#objectfoto img { display: block; width: 100%; max-height: 360px; height: auto; object-fit: contain; border-radius: 6px; background: #f3f6fb; }
-#objectfoto figcaption { margin-top: 8px; }
-#objectfoto summary { cursor: pointer; min-height: 44px; padding: 8px 0; }
-#objectfoto a, #credit a { overflow-wrap: anywhere; }
-#objectfoto figcaption > a { display: inline-flex; align-items: center; min-height: 44px; }
+#bekijk-beelden { margin-block: 0 12px; }
+#detail { scroll-margin-block-start: 14px; }
+.detailkern { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1fr); align-items: start; gap: 12px; margin-block: 10px 4px; }
+.detailmaat { min-width: 0; overflow-wrap: anywhere; }
+#objectfoto, #aanvullende-fotos { min-width: 0; overflow-wrap: anywhere; }
+#objectfoto figure, #aanvullende-fotos figure { margin: 0 0 8px; border: 1px solid var(--line); padding: 6px; border-radius: 10px; }
+#objectfoto img, #aanvullende-fotos img { display: block; width: 100%; max-height: 230px; height: auto; object-fit: contain; border-radius: 6px; background: #eaf3f9; }
+#objectfoto figcaption, #aanvullende-fotos figcaption { margin-top: 6px; }
+#detail .beeldmaker { font-size: .79rem; margin-block: 4px; }
+.beeldvergroten { display: block; min-height: 44px; margin-block-start: 4px; }
+#beeldvergroting { width: min(94vw, 840px); max-height: 92dvh; border: 1px solid var(--line); border-radius: 12px; color: var(--ink); }
+#beeldvergroting::backdrop { background: rgb(18 38 61 / .67); }
+#beeldvergroting .kop { justify-content: space-between; }
+#beeldvergroting-kop { margin-block: 0 8px; }
+#beeldvergroting img { display: block; width: 100%; height: auto; max-height: 72dvh; object-fit: contain; }
+@media (max-width: 699px) { #beeldvergroting { width: calc(100vw - 12px); max-width: 100%; padding: 10px; } }
+.beeldtype { display: inline-block; font-size: .83rem; color: #23476a; background: #edf4f9; padding: 2px 6px; border-radius: 5px; }
+#objectfoto summary, #aanvullende-fotos summary { cursor: pointer; min-height: 44px; padding: 8px 0; font-size: .88rem; }
+#objectfoto a, #aanvullende-fotos a, #credit a { overflow-wrap: anywhere; }
+#objectfoto details > a, #aanvullende-fotos details > a { display: inline-flex; align-items: center; min-height: 44px; }
+@media (max-width: 699px) {
+  .detailkern { grid-template-columns: minmax(0,1fr); }
+  #objectfoto img { max-height: min(220px,32svh); }
+}
 #antwoorden .open-antwoord { flex-wrap: wrap; font-weight: 700; }
 #antwoorden .open-antwoord input { font: inherit; font-weight: 400; width: min(100%, 12rem); min-height: 44px; padding: 6px 10px; border: 1px solid var(--ol-veldrand); border-radius: 8px; }
 #feedback .btn { margin-top: 8px; }
