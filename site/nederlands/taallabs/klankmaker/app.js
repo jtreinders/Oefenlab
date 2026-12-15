@@ -1,5 +1,5 @@
 import { $, esc, lab, kieslijst, talen, knop, acties, info, feedback, schud, startTaal } from '../taal.js';
-import { teken as tekenMond, standen as mondStanden } from '../uitspraak/mond.js';
+import { teken as tekenMond } from '../uitspraak/mond.js';
 import { schema, zetMotor, motorStand } from './stand.js';
 import { standen } from './klinkers.js';
 
@@ -100,14 +100,6 @@ function zetSpeelknop() {
 window.addEventListener('pagehide', stop);
 
 // ---------- beeld ----------
-const lerp = (a, b, t) => a + (b - a) * t;
-function mondWaarden({ voor, hoog, rond }) {
-  // Meng de vier hoeken van het mondmodel uit Uitspraak: hoog-voor, hoog-achter, laag-voor en laag-achter.
-  const hv = mondStanden.voor, ha = mondStanden['achter-rond'], lv = mondStanden['voor-laag'], la = mondStanden.open;
-  const w = [0, 1, 2, 3].map(i => lerp(lerp(la[i], lv[i], voor), lerp(ha[i], hv[i], voor), hoog));
-  const lip = rond >= 0.5 ? 2 : hoog < 0.35 ? 1 : 0;
-  return [...w, lip, lerp(33, 11, rond), (4 + 13 * (1 - hoog)) * (1 - 0.45 * rond)];
-}
 const sx = (v, h) => { const voorX = 70 + (1 - h) * 70; return 320 + (voorX - 320) * v; };
 const sy = h => 30 + (1 - h) * 150;
 function schemaSvg(s, doel) {
@@ -130,7 +122,7 @@ function schemaSvg(s, doel) {
 }
 function werkBeeldBij(s) {
   const c = $('#km-mond');
-  if (c) tekenMond(c, mondWaarden(s), s.neus ? 'neus' : '');
+  if (c) tekenMond(c, s);
   const p = $('#km-punt');
   if (p) { p.setAttribute('cx', sx(s.voor, s.hoog).toFixed(1)); p.setAttribute('cy', sy(s.hoog).toFixed(1)); }
   const l = $('#km-lijkt');
@@ -206,7 +198,7 @@ lab({
     const doel = ctx.tab === 'oefen' && !oef.klaar ? null : null;
     const instellingen = kieslijst('taal', 'Voorbeeldwoorden', Object.entries(talen).map(([k, [naam]]) => [k, naam]), taal)
       + kieslijst('toon', 'Toonhoogte', TONEN, toon);
-    const beeld = `<div class="km-beelden"><canvas id="km-mond" class="taal-canvas" width="390" height="257" role="img" aria-label="Doorsnede van de mond met tong en lippen in de gekozen stand"></canvas>
+    const beeld = `<div class="km-beelden"><svg id="km-mond" class="taal-canvas" viewBox="0 0 530 350" width="530" height="350" role="img" aria-label="Doorsnede van de mond met tong en lippen in de gekozen stand"></svg>
       ${schemaSvg(s, doel)}
       ${acties(`<button type="button" class="btn" data-actie="speel" aria-pressed="${speelt}">${speelt ? 'Stop geluid' : 'Speel geluid'}</button>`)}</div>`;
     let werkblad;
