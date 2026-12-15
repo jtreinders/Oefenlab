@@ -1957,7 +1957,7 @@ window.ONDERDELEN = [
     titel: "Analysetechnieken",
     schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
     soort: "Lab",
-    tekst: "Welke stof is het, en hoeveel? Lees massa- en IR-spectra, gebruik een ijklijn, reken aan titraties.", zoektekst: "Welke stof is het, en hoeveel zit erin? Lees massaspectra (vwo) en IR-spectra (verdieping), gebruik een ijklijn en bereken een gehalte uit een titratie. Chromatografie zit hier nog niet in.",
+    tekst: "Welke stof is het, en hoeveel? Spectra, ijklijn, titratie en chromatografie.", zoektekst: "Welke stof is het, en hoeveel zit erin? Lees massaspectra (vwo) en IR-spectra (verdieping), gebruik een ijklijn, bereken een gehalte uit een titratie en scheid mengsels met chromatografie: Rf-waarde, retentietijd en piekoppervlak.",
     plaatje: "img/analyse.jpg",
     bestand: "scheikunde/analyse/"
   },
@@ -2652,7 +2652,7 @@ window.ONDERDELEN = [
     vak: "toetslab", onderwerp: "toetsen",
     titel: "Slim leren (leerstrategieën)", schooltype: "beide", bouw: "beide", kwaliteitsstatus: "ontwikkeling",
     soort: "Lab",
-    tekst: "Probeer zeven leerstrategieën en ontdek het verschil tussen herkennen en zelf ophalen.", zoektekst: "Actief ophalen, gespreid leren, afwisselend oefenen, zelfuitleg, conceptmaps, uitgewerkte voorbeelden en leren van fouten.",
+    tekst: "Probeer negen leerstrategieën en ontdek het verschil tussen herkennen en zelf ophalen.", zoektekst: "Actief ophalen, gespreid leren, afwisselend oefenen, zelfuitleg, conceptmaps, uitgewerkte voorbeelden, leren van fouten, woorden en beeld (dual coding) en concrete voorbeelden. Met per strategie hoe sterk het bewijs is.",
     plaatje: "img/leerstrategieen.jpg",
     bestand: "leren/strategie/index.html"
   },

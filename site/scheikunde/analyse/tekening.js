@@ -3,10 +3,14 @@
    ===================================================================== */
 import * as M from './model.js';
 
+/* Op een smal scherm zijn de letters in de tekening groter (zie de CSS in index.html).
+   Dan rekenen de labels met meer ruimte. */
+const schaal = () => (typeof matchMedia !== 'undefined' && matchMedia('(max-width:520px)').matches) ? 1.6 : 1;
+
 /* Labels plaatsen zonder overlap: schuif omhoog (of omlaag) tot er plek is. */
 function plaats(bezet, x, y, w, stap = -20) {
-  let yy = y;
-  while (bezet.some(b => Math.abs(b.x - x) < (b.w + w) / 2 + 4 && Math.abs(b.y - yy) < 18)) yy += stap;
+  let yy = y; stap *= schaal();
+  while (bezet.some(b => Math.abs(b.x - x) < (b.w + w) / 2 + 4 && Math.abs(b.y - yy) < 18 * schaal())) yy += stap;
   bezet.push({x, y: yy, w}); return yy;
 }
 const esc = t => String(t).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
@@ -24,7 +28,7 @@ export function massaspectrum(s, o = {}) {
   const bezet = [];
   for (const [mz, i] of s.pieken) h += `<rect x="${x(mz) - 3}" y="${y(i)}" width="6" height="${Y0 - y(i)}" class="an-staaf${o.markeer === mz ? ' on' : ''}"/>`;
   for (const [mz, i, f] of [...s.pieken].sort((a, b) => b[1] - a[1])) {
-    const m = o.markeer === mz, lab = o.labels ? `${mz}: ${M.ion(f)}` : `${mz}`, w = lab.length * 8.5;
+    const m = o.markeer === mz, lab = o.labels && schaal() === 1 ? `${mz}: ${M.ion(f)}` : `${mz}`, w = lab.length * 8.5 * schaal();
     const yy = plaats(bezet, x(mz), y(i) - 8, w);
     if (yy < y(i) - 20) h += `<line x1="${x(mz)}" y1="${y(i) - 2}" x2="${x(mz)}" y2="${yy + 4}" class="an-leider"/>`;
     h += `<text x="${x(mz)}" y="${yy}" text-anchor="middle" class="an-pl${m ? ' on' : ''}">${esc(lab)}</text>`;
@@ -46,7 +50,7 @@ export function irspectrum(s, o = {}) {
   h += `<path d="${d}" class="an-lijn"/>`;
   h += `<line x1="${X0}" y1="${Y0}" x2="${X1}" y2="${Y0}" class="an-ax"/><line x1="${X0}" y1="${Y0}" x2="${X0}" y2="${Y1 - 10}" class="an-ax"/>`;
   h += `<text x="${(X0 + X1) / 2}" y="${Y0 + 52}" text-anchor="middle" class="an-at">golfgetal (cm⁻¹)</text><text x="22" y="${(Y0 + Y1) / 2}" transform="rotate(-90 22 ${(Y0 + Y1) / 2})" text-anchor="middle" class="an-at">transmissie (%)</text>`;
-  if (o.labels) { const bezet = []; s.banden.forEach(b => { const B = M.BANDEN[b], t = M.transmissie(s, B.midden), n = B.naam.replace(/ \(.*\)/, ''), yy = plaats(bezet, x(B.midden), Math.min(Y0 - 30, y(t) + 22), n.length * 9, 20); h += `<text x="${x(B.midden)}" y="${yy}" text-anchor="middle" class="an-pl">${esc(n)}</text>`; }); }
+  if (o.labels) { const bezet = []; s.banden.forEach(b => { const B = M.BANDEN[b], t = M.transmissie(s, B.midden), n = B.naam.replace(/ \(.*\)/, ''), yy = plaats(bezet, x(B.midden), Math.min(Y0 - 30, y(t) + 22), n.length * 9 * schaal(), 20); h += `<text x="${x(B.midden)}" y="${yy}" text-anchor="middle" class="an-pl">${esc(n)}</text>`; }); }
   h += `<text x="${X1}" y="34" text-anchor="end" class="an-titel">${o.verbergNaam ? 'onbekende stof' : esc(s.naam)}</text>`;
   return h + '</svg>';
 }
@@ -92,5 +96,58 @@ export function rekenschema(r, stappen, o = {}) {
     h += `<text x="684" y="${yy + hh / 2 + 6}" text-anchor="end" class="an-vw">${i < tot ? esc(s.waarde) : '?'}</text>`;
     if (i < n - 1) h += `<text x="420" y="${yy + hh + 14}" text-anchor="middle" class="an-pijl">↓</text>`;
   });
+  return h + '</svg>';
+}
+
+/* Chromatogram op papier of een dunnelaagplaat, met liniaal (cm).
+   o.front = afstand loopmiddelfront (cm); o.banen = [{label, stoffen:[kleurstof-id]}];
+   o.voortgang (0–1) = hoe ver het loopmiddel al is; o.meet = {baan, stof} toont de afstanden. */
+export function plaat(o) {
+  const CM = 32, START = 340, X0 = 150, X1 = 610, f = o.front * (o.voortgang ?? 1), y = d => START - d * CM, n = o.banen.length, bx = i => X0 + (X1 - X0) * (i + 0.5) / n;
+  const besch = o.banen.map(b => `${b.label}: ${b.stoffen.length} vlek${b.stoffen.length === 1 ? '' : 'ken'}`).join('; ');
+  let h = `<svg class="an-svg" viewBox="0 0 720 400" role="img" aria-label="Chromatogram op papier met een liniaal in cm. Loopmiddelfront op ${M.komma(f, 1)} cm. ${esc(besch)}">`;
+  h += `<rect x="${X0 - 20}" y="${y(9.2)}" width="${X1 - X0 + 40}" height="${START + 1.3 * CM - y(9.2)}" rx="4" class="an-papier"/>`;
+  // liniaal
+  h += `<rect x="40" y="${y(9.2)}" width="70" height="${START + 0.6 * CM - y(9.2)}" rx="4" class="an-liniaal"/>`;
+  for (let d = 0; d <= 9; d += 0.5) h += `<line x1="${d % 1 ? 96 : 88}" y1="${y(d)}" x2="110" y2="${y(d)}" class="an-ax"/>${d % 1 ? '' : `<text x="82" y="${y(d) + 6}" text-anchor="end" class="an-as">${d}</text>`}`;
+  for (let d = 0.1; d < 9; d += 0.1) if (Math.round(d * 10) % 5) h += `<line x1="102" y1="${y(d).toFixed(1)}" x2="110" y2="${y(d).toFixed(1)}" class="an-tik"/>`;
+  h += `<text x="75" y="${y(9.2) - 8}" text-anchor="middle" class="an-noot">cm</text>`;
+  // startlijn en front
+  h += `<line x1="${X0 - 20}" y1="${START}" x2="${X1 + 20}" y2="${START}" class="an-start"/><text x="${X1 + 24}" y="${START + 5}" class="an-noot">startlijn</text>`;
+  if (f > 0.05) h += `<rect x="${X0 - 19}" y="${y(f)}" width="${X1 - X0 + 38}" height="${START + 1.3 * CM - y(f) - 1}" class="an-nat"/><line x1="${X0 - 20}" y1="${y(f)}" x2="${X1 + 20}" y2="${y(f)}" class="an-front"/><text x="${X1 + 24}" y="${y(f) + 5}" class="an-noot">front</text>`;
+  // vlekken
+  o.banen.forEach((b, i) => {
+    for (const id of b.stoffen) { const k = M.kleurstof(id), d = k.rf * f; h += `<ellipse cx="${bx(i)}" cy="${y(d)}" rx="15" ry="9" fill="${k.kleur}" class="an-vlek"/>`; }
+    h += `<text x="${bx(i)}" y="${START + 30}" text-anchor="middle" class="an-pl">${esc(b.label)}</text>`;
+  });
+  if (o.meet) {
+    const i = o.meet.baan, k = M.kleurstof(o.meet.stof), d = M.rond(k.rf * o.front, 1), xa = bx(i) + 30, xb = bx(i) + 62;
+    h += `<line x1="${xa}" y1="${START}" x2="${xa}" y2="${y(d)}" class="an-maat"/><text x="${xa + 5}" y="${(START + y(d)) / 2 + 6}" class="an-pl on">${M.komma(d, 1)}</text>`;
+    h += `<line x1="${xb}" y1="${START}" x2="${xb}" y2="${y(o.front)}" class="an-maat"/><text x="${xb + 5}" y="${(START + y(o.front)) / 2 - 14}" class="an-pl on">${M.komma(o.front, 1)}</text>`;
+  }
+  return h + '</svg>';
+}
+
+/* Gaschromatogram. pieken = [[stof-id, oppervlak]]; o.markeer = stof-id;
+   o.tijden = retentietijd boven de pieken; o.opp = oppervlak tonen; o.namen = stofnamen tonen. */
+export function gaschromatogram(pieken, o = {}) {
+  const X0 = 70, X1 = 690, Y0 = 320, Y1 = 60, T = 7, x = t => X0 + (X1 - X0) * t / T;
+  let max = 0; for (let t = 0; t <= T; t += 0.01) max = Math.max(max, M.gcSignaal(pieken, t));
+  const y = s => Y0 - (Y0 - Y1) * s / (max * 1.05);
+  let d = ''; for (let t = 0; t <= T + 1e-9; t += 0.01) d += `${t ? 'L' : 'M'}${x(t).toFixed(1)},${y(M.gcSignaal(pieken, t)).toFixed(1)}`;
+  let h = `<svg class="an-svg" viewBox="0 0 720 400" role="img" aria-label="Gaschromatogram met ${pieken.length} pieken${o.tijden ? ': ' + pieken.map(p => `${M.komma(M.gcStof(p[0]).tr, 1)} min`).join(', ') : ''}">`;
+  for (let t = 0; t <= T; t += 0.5) h += `<line x1="${x(t)}" y1="${Y0}" x2="${x(t)}" y2="${Y1}" class="an-raster"/>`;
+  for (let t = 0; t <= T; t += 1) h += `<line x1="${x(t)}" y1="${Y0}" x2="${x(t)}" y2="${Y0 + 6}" class="an-ax"/><text x="${x(t)}" y="${Y0 + 24}" text-anchor="middle" class="an-as">${t}</text>`;
+  if (o.markeer) { const s = M.gcStof(o.markeer), w = 3 * M.gcSigma(s.tr); h += `<rect x="${x(s.tr - w)}" y="${Y1}" width="${x(s.tr + w) - x(s.tr - w)}" height="${Y0 - Y1}" class="an-band"/>`; }
+  h += `<path d="${d}" class="an-lijn"/>`;
+  h += `<line x1="${X0}" y1="${Y0}" x2="${X1}" y2="${Y0}" class="an-ax"/><line x1="${X0}" y1="${Y0}" x2="${X0}" y2="${Y1 - 10}" class="an-ax"/>`;
+  h += `<text x="${(X0 + X1) / 2}" y="${Y0 + 52}" text-anchor="middle" class="an-at">tijd (min)</text><text x="30" y="${(Y0 + Y1) / 2}" transform="rotate(-90 30 ${(Y0 + Y1) / 2})" text-anchor="middle" class="an-at">detectorsignaal</text>`;
+  const bezet = [];
+  for (const [id, A] of [...pieken].sort((a, b) => b[1] - a[1])) {
+    const s = M.gcStof(id), top = y(M.gcSignaal(pieken, s.tr)), regels = [o.namen ? s.naam : '', o.tijden ? `${M.komma(s.tr, 1)} min` : '', o.opp ? `opp. ${A}` : ''].filter(Boolean);
+    if (!regels.length) continue;
+    const lab = regels.join(' · '), w = lab.length * 8.5 * schaal(), yy = Math.max(30, plaats(bezet, x(s.tr), top - 10, w));
+    h += `<text x="${Math.min(X1 - w / 2, Math.max(X0 + w / 2, x(s.tr)))}" y="${yy}" text-anchor="middle" class="an-pl${o.markeer === id ? ' on' : ''}">${esc(lab)}</text>`;
+  }
   return h + '</svg>';
 }

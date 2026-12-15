@@ -50,6 +50,7 @@ function render() {
    ===================================================================== */
 let V = lees('vrij', null);
 if (!V || !V.mode) V = {mode: 'ms', ms: 'ethanol', ir: 'ethanol', ijk: 'ijzer', E: 0.4, tit: 'azijn', Vt: 18};
+V = {pc: 'groen', gc: 'nagellak', loop: 1, ...V};
 function renderVrij() {
   let f = '';
   if (V.mode === 'ms') f = `<div><label for="vs">Stof</label><select id="vs">${opt(M.MS.map(s => [s.id, s.naam]), V.ms)}</select></div>`;
@@ -59,15 +60,19 @@ function renderVrij() {
       <div><label for="vE">Extinctie van het monster: <output id="vEo">${K(Math.min(V.E, Emax), 3)}</output></label><input type="range" id="vE" min="0.02" max="${M.rond(Emax, 2)}" step="0.005" value="${Math.min(V.E, Emax)}"></div>`; }
   if (V.mode === 'tit') f = `<div><label for="vs">Bepaling</label><select id="vs">${opt(M.TITRATIES.map(x => [x.id, x.naam]), V.tit)}</select></div>
       <div><label for="vV">Volume ${esc((M.titratie(V.tit) || M.TITRATIES[0]).titrant)} bij het omslagpunt: <output id="vVo">${K(V.Vt, 2)} mL</output></label><input type="range" id="vV" min="5" max="35" step="0.05" value="${V.Vt}"></div>`;
+  if (V.mode === 'pc') f = `<div><label for="vs">Mengsel</label><select id="vs">${opt(M.PC_MENGSELS.map(x => [x.id, x.naam]), V.pc)}</select></div>
+      <div><label for="vL">Hoe ver is het loopmiddel? <output id="vLo">${Math.round(V.loop * 100)} %</output></label><input type="range" id="vL" min="0.1" max="1" step="0.05" value="${V.loop}"></div>`;
+  if (V.mode === 'gc') f = `<div><label for="vs">Mengsel</label><select id="vs">${opt(M.GC_MENGSELS.map(x => [x.id, x.naam]), V.gc)}</select></div>`;
   $('#left').innerHTML = `<section class="card"><div class="kop"><h2>Vrij proberen</h2>
-      <details class="info"><summary aria-label="Wat doe je hier?"><span aria-hidden="true">?</span></summary><div><p>Bekijk massaspectra en IR-spectra van bekende stoffen. Lees een ijklijn af of bereken een gehalte uit een titratie. Verander de stof of de meetwaarde en kijk wat er gebeurt.</p></div></details></div>
-    <div class="seg an-modus" role="group" aria-label="Welke techniek?">${[['ms', 'Massaspectrum'], ['ir', 'IR'], ['ijk', 'Ijklijn'], ['tit', 'Titratie']].map(([k, n]) => `<button type="button" data-m="${k}" aria-pressed="${V.mode === k}">${n}</button>`).join('')}</div>
+      <details class="info"><summary aria-label="Wat doe je hier?"><span aria-hidden="true">?</span></summary><div><p>Bekijk massaspectra en IR-spectra van bekende stoffen. Lees een ijklijn af of bereken een gehalte uit een titratie. Scheid een mengsel met chromatografie. Verander de stof of de meetwaarde en kijk wat er gebeurt.</p></div></details></div>
+    <div class="seg an-modus" role="group" aria-label="Welke techniek?">${[['ms', 'Massaspectrum'], ['ir', 'IR'], ['ijk', 'Ijklijn'], ['tit', 'Titratie'], ['pc', 'Chromatografie'], ['gc', 'Gaschromatogram']].map(([k, n]) => `<button type="button" data-m="${k}" aria-pressed="${V.mode === k}">${n}</button>`).join('')}</div>
     <div class="vrijform" style="margin-top:12px">${f}</div></section>
     <section class="card"><h3>Wat zie je?</h3><div id="uitw" class="uitwerking" aria-live="polite"></div></section>`;
   $('#left').querySelectorAll('[data-m]').forEach(b => b.onclick = () => { V.mode = b.dataset.m; bewaar('vrij', V); renderVrij(); });
   $('#vs').onchange = e => { V[V.mode] = e.target.value; bewaar('vrij', V); renderVrij(); };
   $('#vE')?.addEventListener('input', e => { V.E = +e.target.value; $('#vEo').textContent = K(V.E, 3); bewaar('vrij', V); toonVrij(); });
   $('#vV')?.addEventListener('input', e => { V.Vt = +e.target.value; $('#vVo').textContent = K(V.Vt, 2) + ' mL'; bewaar('vrij', V); toonVrij(); });
+  $('#vL')?.addEventListener('input', e => { V.loop = +e.target.value; $('#vLo').textContent = Math.round(V.loop * 100) + ' %'; bewaar('vrij', V); toonVrij(); });
   toonVrij();
 }
 function titStappen(t, r) {
@@ -104,6 +109,22 @@ function toonVrij() {
     st.push(`<b>Lambert-Beer:</b> de extinctie is evenredig met de concentratie (E = k · c, hier k = ${K(t.k, 3)}). Daarom is de ijklijn een rechte lijn door de oorsprong.`);
     st.push(`<b>Monster:</b> E = ${K(E, 3)}, dus c = ${K(E, 3)} / ${K(t.k, 3)} = <b>${K(c, 2)} ${esc(t.eenheid)}</b>.`);
     caption(t.naam, 'Ijklijn: extinctie tegen concentratie');
+  } else if (V.mode === 'pc') {
+    const m = M.pcMengsel(V.pc) || M.PC_MENGSELS[0], F = 8.0, f = F * V.loop;
+    beeld(T.plaat({front: F, voortgang: V.loop, banen: [{label: 'mengsel', stoffen: m.stoffen}, ...m.stoffen.map(id => ({label: id, stoffen: [id]}))]}));
+    st.push(`<b>Opbouw:</b> een stip van het mengsel en van elke zuivere kleurstof op de startlijn. Het loopmiddel trekt omhoog door het papier.`);
+    st.push(`<b>Scheiden:</b> elke stof gaat met het loopmiddel mee, maar hecht ook aan het papier. Een stof die sterker hecht, blijft achter.`);
+    for (const id of [...m.stoffen].sort((a, b) => M.kleurstof(a).rf - M.kleurstof(b).rf)) { const k = M.kleurstof(id), d = k.rf * f; st.push(`<b>${id} (${esc(k.naam)}):</b> vlek op ${K(d, 1)} cm, front op ${K(f, 1)} cm. Rf = ${K(d, 1)} / ${K(f, 1)} = ${K(k.rf, 2)}.`); }
+    st.push(`Schuif het loopmiddel verder: de afstanden worden groter, maar de <b>Rf-waarde blijft gelijk</b>. Daarom kun je een stof herkennen aan zijn Rf-waarde (bij hetzelfde loopmiddel).`);
+    caption(m.naam, 'Papierchromatografie (voorbeeldwaarden)');
+  } else if (V.mode === 'gc') {
+    const m = M.gcMengsel(V.gc) || M.GC_MENGSELS[0], tot = m.pieken.reduce((a, p) => a + p[1], 0);
+    beeld(T.gaschromatogram(m.pieken, {tijden: true, namen: true}));
+    st.push(`<b>Gaschromatografie:</b> het mengsel verdampt en een draaggas blaast het door een lange, dunne kolom. Elke stof komt na een eigen tijd uit de kolom: de <b>retentietijd</b>.`);
+    st.push(`<b>Herkennen:</b> vergelijk de retentietijd met die van zuivere stoffen, op dezelfde kolom en bij dezelfde temperatuur.`);
+    st.push(`<b>Hoeveel:</b> het oppervlak onder een piek is een maat voor de hoeveelheid stof. Totaal oppervlak: ${tot}.`);
+    for (const [id, A] of m.pieken) st.push(`${esc(M.gcStof(id).naam)}: ${K(M.gcStof(id).tr, 1)} min, oppervlak ${A}, dus ${K(A / tot * 100, 1)} %.`);
+    caption(m.naam, 'Gaschromatogram (voorbeeldwaarden)');
   } else {
     const t = M.titratie(V.tit) || M.TITRATIES[0];
     const o = {c: t.c[0], Vm: t.Vm?.[0] ?? null, m: t.massa ? 1.000 : null, Vt: V.Vt, verdunning: 1}, r = M.reken(t, o);
@@ -128,6 +149,10 @@ const WALK = [
   {t: 'Alcohol, keton of zuur?', b: () => T.irspectrum(M.ir('ethaanzuur'), {labels: true}), p: 'Een alcohol heeft een brede O–H-band en geen C=O. Een keton of ester heeft een scherpe C=O en geen O–H. Een carbonzuur heeft allebei: C=O en een heel brede O–H die over de C–H heen valt.'},
   {t: 'Colorimetrie en ijklijn', b: () => T.ijklijn(M.ijk('ijzer'), {E: 0.36, toon: true}), p: 'Een gekleurde oplossing absorbeert licht. Hoe hoger de concentratie, hoe groter de <b>extinctie</b> E (wet van <b>Lambert-Beer</b>). Je meet eerst oplossingen met bekende concentratie: de <b>ijklijn</b>. Daarna meet je het monster en lees je de concentratie af.'},
   {t: 'Gehalte uit een titratie', b: () => { const t = M.titratie('azijn'), r = M.reken(t, {c: 0.100, Vm: 10.00, Vt: 15.20, verdunning: 1}); return T.rekenschema(r, titStappen(t, r)); }, p: 'Bij een <b>gehaltebepaling</b> titreer je een afgemeten hoeveelheid monster. Uit het volume en de molariteit van de titrant bereken je het aantal mmol. Met de molverhouding vind je het aantal mmol van de stof, met de molaire massa de massa. Deel door het monster: dat is het gehalte.'},
+  {t: 'Chromatografie', b: () => T.plaat({front: 8, banen: [{label: 'mengsel', stoffen: ['E102', 'E133']}, {label: 'E102', stoffen: ['E102']}, {label: 'E104', stoffen: ['E104']}, {label: 'E133', stoffen: ['E133']}]}), p: 'Met <b>chromatografie</b> scheid je een mengsel en herken je de stoffen. Op de startlijn zet je een stip van het mengsel en stippen van zuivere stoffen (referenties). Het <b>loopmiddel</b> (mobiele fase) trekt omhoog door het papier (stationaire fase). Stoffen die sterk aan het papier hechten, blijven achter. Een vlek van het mengsel op dezelfde hoogte als een referentie: dat is waarschijnlijk dezelfde stof. Let op: E102 en E104 zijn allebei geel, maar liggen op een andere hoogte.'},
+  {t: 'De Rf-waarde', b: () => T.plaat({front: 7.5, banen: [{label: 'mengsel', stoffen: ['E102', 'E133']}], meet: {baan: 0, stof: 'E102'}}), p: 'De <b>Rf-waarde</b> = afstand van de vlek : afstand van het loopmiddelfront. Meet allebei vanaf de startlijn, tot het midden van de vlek. Hier: 5,4 cm : 7,5 cm = 0,72. Een Rf-waarde ligt altijd tussen 0 en 1. Bij hetzelfde loopmiddel heeft een stof altijd dezelfde Rf-waarde.'},
+  {t: 'Gaschromatografie', b: () => T.gaschromatogram(M.gcMengsel('alcoholen').pieken, {tijden: true, namen: true}), p: 'Bij <b>gaschromatografie</b> (GC) gaat het verdampte mengsel met een draaggas door een kolom. Elke stof komt na een eigen tijd bij de detector: de <b>retentietijd</b>. Je herkent een stof door de retentietijd te vergelijken met die van een zuivere stof, gemeten op dezelfde kolom en bij dezelfde temperatuur.'},
+  {t: 'Piekoppervlak', b: () => T.gaschromatogram(M.gcMengsel('nagellak').pieken, {opp: true, namen: true}), p: 'Het <b>oppervlak onder een piek</b> is een maat voor de hoeveelheid van die stof. Geeft elke stof per gram even veel oppervlak, dan is het massapercentage = oppervlak van de piek : totaal oppervlak × 100 %. Propanon: 620 : 1000 × 100 % = 62 %. Zo niet, dan gebruik je een ijklijn met piekoppervlakken.'},
   {t: 'Verdunnen', vwo: true, b: () => { const t = M.titratie('azijn'), r = M.reken(t, {c: 0.100, Vm: 10.00, Vt: 15.20, verdunning: 4}); return T.rekenschema(r, titStappen(t, r)); }, p: 'Vaak verdun je eerst: 10,00 mL azijn aanvullen tot 100,0 mL en daarvan 25,00 mL titreren. Je titreert dan een kwart van het monster, dus vermenigvuldig je het aantal mmol met 100,0 / 25,00 = 4.'},
   {t: 'Terugtitratie', vwo: true, b: () => { const r = M.maakTerug(); return T.rekenschema({Vt: r.Vb}, [{kop: `toegevoegd H₃O⁺ = ${K(r.cH, 3)} × ${K(r.VH, 2)}`, waarde: `${K(r.nH, 2)} mmol`}, {kop: `over: OH⁻ = ${K(r.cOH, 3)} × ${K(r.Vb, 2)}`, waarde: `${K(r.nRest, 2)} mmol`}, {kop: 'gereageerd met CaCO₃', waarde: `${K(r.nH - r.nRest, 2)} mmol`}, {kop: 'CaCO₃ (1 : 2)', waarde: `${K(r.nCa, 2)} mmol`}]); }, p: 'Lost een stof slecht op of reageert hij traag, dan voeg je eerst een bekende <b>overmaat</b> toe, bijvoorbeeld zoutzuur bij een maagtablet. Daarna titreer je wat er over is. Het verschil heeft met de stof gereageerd.'},
 ];
@@ -164,10 +189,12 @@ const LEVELS = [
   {id: 5, title: 'IR: welke stof?', ex: 'alcohol, keton of zuur', desc: 'Herken de soort stof aan het spectrum.', soort: ['irstof']},
   {id: 6, title: 'Ijklijn', ex: 'E → concentratie', desc: 'Bepaal een concentratie met een ijklijn.', soort: ['ijk']},
   {id: 7, title: 'Gehalte uit een titratie', ex: 'mL → mmol → mg → g/L', desc: 'Bereken een gehalte stap voor stap.', soort: ['tit']},
-  {id: 8, title: 'Alles door elkaar', ex: 'havo/vwo', desc: 'Vragen van alle onderdelen.', soort: ['mspiek', 'msfrag', 'msstof', 'irband', 'irstof', 'ijk', 'tit']},
+  {id: 12, title: 'Chromatografie: Rf-waarde', ex: 'Rf = vlek : front', desc: 'Meet een Rf-waarde en herken stoffen in een mengsel.', soort: ['rf', 'rfstof']},
+  {id: 13, title: 'Gaschromatografie', ex: 'retentietijd · piekoppervlak', desc: 'Herken een stof aan de retentietijd en bereken een percentage.', soort: ['gcstof', 'gcpct']},
+  {id: 8, title: 'Alles door elkaar', ex: 'havo/vwo', desc: 'Vragen van alle onderdelen.', soort: ['mspiek', 'msfrag', 'msstof', 'irband', 'irstof', 'ijk', 'tit', 'rf', 'rfstof', 'gcstof', 'gcpct']},
   {id: 9, title: 'Chloor en broom in een massaspectrum', ex: '3 : 1 of 1 : 1', desc: 'Herken halogenen aan de isotopenpieken.', soort: ['mshalo'], vwo: true},
   {id: 10, title: 'Verdunning en terugtitratie', ex: 'factor 4, overmaat', desc: 'Gehaltebepaling met een extra stap.', soort: ['titverd', 'terug'], vwo: true},
-  {id: 11, title: 'Alles door elkaar (vwo)', ex: 'vwo', desc: 'Vragen van alle onderdelen.', soort: ['mspiek', 'msfrag', 'msstof', 'irband', 'irstof', 'ijk', 'tit', 'mshalo', 'titverd', 'terug'], vwo: true},
+  {id: 11, title: 'Alles door elkaar (vwo)', ex: 'vwo', desc: 'Vragen van alle onderdelen.', soort: ['mspiek', 'msfrag', 'msstof', 'irband', 'irstof', 'ijk', 'tit', 'rf', 'rfstof', 'gcstof', 'gcpct', 'mshalo', 'titverd', 'terug'], vwo: true},
 ];
 const levels = () => LEVELS.filter(l => !l.vwo || isVwo());
 const ROUND_LEN = 6, MASTER = 5, SUPPORT = ['full', 'medium', 'none'], SUP_LABEL = {full: 'Met hulp', medium: 'Minder hulp', none: 'Zelfstandig'};
@@ -178,7 +205,7 @@ function renderOefen() {
   const L = levels(), next = L.find(l => !PROG[l.id]?.mastered) || L.at(-1);
   $('#left').innerHTML = `<section class="card"><h2>Leerpad</h2>
     <p class="hand">Werk van boven naar beneden. Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder. Maak je een fout, dan krijg je weer meer hulp.</p>
-    ${isVwo() ? '<p class="small"><b>Examenstof?</b> Massaspectrometrie, ijklijn en titratie horen bij het vwo-examen. IR-spectra (onderdeel 4 en 5) staan niet in de examensyllabus: dat is verdieping of schoolexamen.</p>' : '<p class="small"><b>Examenstof?</b> Voor havo horen ijklijn en titratie (onderdeel 6 en 7) bij het examen. Massaspectra (1 t/m 3) zijn vwo-stof en IR-spectra (4 en 5) staan in geen examensyllabus: dat is verdieping of schoolexamen.</p>'}
+    ${isVwo() ? '<p class="small"><b>Examenstof?</b> Massaspectrometrie, ijklijn, titratie en chromatografie horen bij het vwo-examen. IR-spectra (onderdeel 4 en 5) staan niet in de examensyllabus: dat is verdieping of schoolexamen.</p>' : '<p class="small"><b>Examenstof?</b> Voor havo horen ijklijn, titratie en chromatografie (onderdeel 6 t/m 9) bij het examen. Massaspectra (1 t/m 3) zijn vwo-stof en IR-spectra (4 en 5) staan in geen examensyllabus: dat is verdieping of schoolexamen.</p>'}
     <ol class="path">${L.map((l, k) => { const p = PROG[l.id] || {}; return `${l.vwo && !L[k - 1].vwo ? '<li class="groep">Verder voor vwo</li>' : ''}<li class="${p.mastered ? 'mastered' : ''} ${l === next ? 'next' : ''}">
       <span class="lvnum">${p.mastered ? '✓' : k + 1}</span>
       <div class="lvtxt"><strong>${l.title}</strong><span class="small">${l.desc}</span><span class="ex">${l.ex}</span></div>
@@ -203,6 +230,60 @@ const getal = (titel, hint, toon, juist, extra = {}) => ({titel, hint, toon, soo
 const mix = (goed, fout) => { const o = M.hussel([...new Set([goed, ...fout.filter(x => x && x !== goed)])].slice(0, 4)); if (!o.includes(goed)) o[0] = goed; return {o, g: o.indexOf(goed)}; };
 const BANDOPT = Object.keys(M.BANDEN);
 function bouwVraag(soort) {
+  if (soort === 'rf') {
+    const paar = M.hussel(M.KLEURSTOFFEN).slice(0, 2).sort((x, y) => x.rf - y.rf), boven = Math.random() < 0.5, k = boven ? paar[1] : paar[0];
+    const F = M.tussen(55, 85) / 10, a = M.rond(k.rf * F, 1), r = M.rf(a, F);
+    const plaatje = na => beeld(T.plaat({front: F, banen: [{label: 'X', stoffen: paar.map(x => x.id)}], meet: na ? {baan: 0, stof: k.id} : null}));
+    const afstand = (juist, wat) => v => Math.abs(v - (juist + 1)) < 0.2 ? 'Meet je vanaf de onderkant van het papier? Meet vanaf de startlijn.' : `Lees de liniaal nog eens af bij ${wat}. Eén streepje is 0,1 cm.`;
+    return {sleutel: 'rf' + k.id + F, label: 'Rf-waarde', resTekst: `Rf = ${K(a, 1)} / ${K(F, 1)} = ${K(r, 2)}`, beeld: plaatje, cap: 'Papierchromatogram',
+      prompt: `<div class="ask">Een kleurstofmengsel X is gescheiden met papierchromatografie. Er zijn twee vlekken.</div><div class="mid">Bereken de Rf-waarde van de ${boven ? 'bovenste' : 'onderste'} vlek.</div>`,
+      stappen: [getal('Afstand van de startlijn tot het midden van de vlek (cm)', 'Lees af op de liniaal. De startlijn staat bij 0.', 'full', a, {label: 'cm', tol: 0.15, fout: afstand(a, 'het midden van de vlek')}),
+        getal('Afstand van de startlijn tot het loopmiddelfront (cm)', 'Het front is de gestippelde lijn: zo ver is het loopmiddel gekomen.', 'medium', F, {label: 'cm', tol: 0.15, fout: afstand(F, 'het front')}),
+        getal('Rf-waarde (twee decimalen)', 'Rf = afstand van de vlek : afstand van het front.', 'altijd', r, {label: 'Rf', tol: 0.025, fout: v => v > 1 ? 'Een Rf-waarde is altijd kleiner dan 1. Heb je de deling omgedraaid?' : Math.abs(v - (a + 1) / (F + 1)) < 0.02 ? 'Meet allebei de afstanden vanaf de startlijn, niet vanaf de onderkant.' : 'Meet de afstanden opnieuw en deel de vlek door het front.'})],
+      extra: [`Vlek: ${K(a, 1)} cm. Front: ${K(F, 1)} cm. Rf = ${K(a, 1)} / ${K(F, 1)} = ${K(r, 2)}.`, `Dit is ${k.id} (${esc(k.naam)}), Rf = ${K(k.rf, 2)} in dit loopmiddel.`]};
+  }
+  if (soort === 'rfstof') {
+    const n = Math.random() < 0.6 ? 2 : 3, inMix = M.hussel(M.KLEURSTOFFEN).slice(0, n), rest = M.KLEURSTOFFEN.filter(k => !inMix.includes(k));
+    /* referenties: de stoffen uit het mengsel en lokstoffen, bij voorkeur van dezelfde kleur */
+    const lijkt = k => rest.filter(x => x.kleur.slice(0, 3) === k.kleur.slice(0, 3) || Math.abs(x.rf - k.rf) < 0.12);
+    const lok = M.hussel([...new Set([...inMix.flatMap(lijkt), ...M.hussel(rest)])]).slice(0, 5 - n);
+    const refs = M.hussel([...inMix, ...lok]).sort((a, b) => a.id.localeCompare(b.id)), F = M.tussen(65, 85) / 10;
+    const naam = l => l.map(k => k.id).sort().join(' en ').replace(/ en (?=.* en )/g, ', ');
+    const fouteCombi = [];
+    for (const weg of inMix) for (const erbij of lok) fouteCombi.push(naam([...inMix.filter(k => k !== weg), erbij]));
+    if (n === 3) fouteCombi.push(naam(inMix.slice(0, 2)));
+    const k = mix(naam(inMix), M.hussel(fouteCombi).slice(0, 3));
+    const fb = k.o.map(o => { const los = lok.find(x => o.split(/, | en /).includes(x.id)); return los ? `${los.id} geeft geen vlek op een hoogte waar het mengsel een vlek heeft.` : `Je mist een stof: tel de vlekken van het mengsel.`; });
+    return {sleutel: 'rs' + naam(inMix) + F, label: 'welke stoffen', resTekst: `mengsel: ${naam(inMix)}`, beeld: na => beeld(T.plaat({front: F, banen: [{label: 'mengsel', stoffen: inMix.map(x => x.id)}, ...refs.map(x => ({label: x.id, stoffen: [x.id]}))]})), cap: 'Mengsel en referenties',
+      prompt: `<div class="ask">Een mengsel van kleurstoffen is naast ${refs.length} zuivere kleurstoffen op hetzelfde papier gezet.</div><div class="mid">Welke kleurstoffen zitten in het mengsel?</div>`,
+      stappen: [getal('Hoeveel vlekken heeft het mengsel?', 'Tel de vlekken boven de stip van het mengsel.', 'full', n, {label: 'vlekken'}),
+        keuze('Welke kleurstoffen zitten erin?', 'Zoek bij elke vlek van het mengsel een referentie met een vlek op precies dezelfde hoogte. Kleur alleen is niet genoeg.', 'altijd', k.o, k.g, fb)],
+      extra: [`Het mengsel heeft ${n} vlekken, op dezelfde hoogte als ${naam(inMix)}.`, `Dezelfde hoogte = dezelfde Rf-waarde: ${inMix.map(x => `${x.id} ${K(x.rf, 2)}`).join(', ')}.`]};
+  }
+  if (soort === 'gcstof') {
+    const tabel = M.hussel(M.GC_STOFFEN).slice(0, 5).sort((a, b) => a.tr - b.tr), mixS = M.hussel(tabel).slice(0, 3), doel = M.kies(mixS);
+    const pieken = mixS.map(x => [x.id, M.tussen(15, 70) * 10]);
+    const k = mix(doel.naam, tabel.filter(x => x !== doel).map(x => x.naam));
+    return {sleutel: 'gs' + doel.id + mixS.map(x => x.id).join(), label: 'retentietijd', resTekst: `${K(doel.tr, 1)} min: ${doel.naam}`, beeld: na => beeld(T.gaschromatogram(pieken, {markeer: doel.id, tijden: na, namen: na})), cap: 'Gaschromatogram',
+      prompt: `<div class="ask">Een mengsel is onderzocht met gaschromatografie. Op dezelfde kolom zijn eerder zuivere stoffen gemeten:</div>
+        <table class="an-tabel"><thead><tr><th scope="col">Stof</th><th scope="col">Retentietijd (min)</th></tr></thead><tbody>${tabel.map(x => `<tr><td>${esc(x.naam)}</td><td>${K(x.tr, 1)}</td></tr>`).join('')}</tbody></table>
+        <div class="mid">Welke stof hoort bij de gemarkeerde piek?</div>`,
+      stappen: [getal('Retentietijd van de gemarkeerde piek (min, één decimaal)', 'Ga vanaf de top van de piek recht omlaag naar de tijdas. Eén hokje is 0,5 min.', 'full', doel.tr, {label: 'min', tol: 0.15, fout: () => 'Lees de tijd af recht onder de top van de piek.'}),
+        keuze('Welke stof is het?', 'Zoek in de tabel de stof met dezelfde retentietijd.', 'altijd', k.o, k.g, k.o.map(o => { const x = M.GC_STOFFEN.find(y => y.naam === o); return `${o} heeft een retentietijd van ${K(x.tr, 1)} min; de gemarkeerde piek ligt ergens anders.`; }))],
+      extra: [`De gemarkeerde piek ligt bij ${K(doel.tr, 1)} min: ${esc(doel.naam)}.`, 'Dit werkt alleen als je op dezelfde kolom en bij dezelfde temperatuur meet.']};
+  }
+  if (soort === 'gcpct') {
+    const mixS = M.hussel(M.GC_STOFFEN).slice(0, 3).sort((a, b) => a.tr - b.tr), pieken = mixS.map(x => [x.id, M.tussen(8, 80) * 10]), doel = M.kies(mixS);
+    const tot = pieken.reduce((a, p) => a + p[1], 0), A = pieken.find(p => p[0] === doel.id)[1], pct = M.rond(A / tot * 100, 1);
+    const maxAnder = Math.max(...pieken.filter(p => p[0] !== doel.id).map(p => p[1]));
+    return {sleutel: 'gp' + pieken.map(p => p.join()).join(), label: 'piekoppervlak', resTekst: `${doel.naam}: ${K(pct, 1)} %`, beeld: na => beeld(T.gaschromatogram(pieken, {markeer: doel.id, opp: true, namen: true})), cap: 'Gaschromatogram',
+      prompt: `<div class="ask">Het gaschromatogram van een mengsel heeft drie pieken. Neem aan dat elke stof per gram even veel piekoppervlak geeft.</div>
+        <table class="an-tabel"><thead><tr><th scope="col">Stof</th><th scope="col">Piekoppervlak</th></tr></thead><tbody>${pieken.map(([id, a]) => `<tr><td>${esc(M.gcStof(id).naam)}</td><td>${a}</td></tr>`).join('')}</tbody></table>
+        <div class="mid">Hoeveel massaprocent ${esc(doel.naam)} zit er in het mengsel?</div>`,
+      stappen: [getal('Totaal piekoppervlak', 'Tel de oppervlakken van alle pieken op.', 'full', tot, {label: 'oppervlak'}),
+        getal(`Massaprocent ${doel.naam} (één decimaal)`, 'Deel het oppervlak van deze piek door het totaal en vermenigvuldig met 100 %.', 'altijd', pct, {label: '%', tol: 0.15, fout: v => Math.abs(v - A / maxAnder * 100) < 0.2 ? 'Je deelde door één andere piek. Deel door het totale oppervlak.' : Math.abs(v - A / tot) < 0.01 ? 'Vergeet niet te vermenigvuldigen met 100 %.' : 'Reken nog eens: oppervlak van de piek : totaal × 100 %.'})],
+      extra: [`Totaal: ${pieken.map(p => p[1]).join(' + ')} = ${tot}.`, `${esc(doel.naam)}: ${A} / ${tot} × 100 % = ${K(pct, 1)} %.`]};
+  }
   if (soort === 'mspiek') {
     const s = M.kies(M.MS.filter(x => !x.halogeen || isVwo()));
     return {sleutel: 'mp' + s.id, label: 'massaspectrum', resTekst: `${s.naam}: ${s.M} u`, beeld: na => beeld(T.massaspectrum(s, {verbergNaam: !na, labels: na})), cap: 'Massaspectrum',
