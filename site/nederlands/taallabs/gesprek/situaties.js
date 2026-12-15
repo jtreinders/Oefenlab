@@ -150,6 +150,6 @@ export function vergelijk(tekst, modellen, normaliseer) {
 export function audioLijst() {
   return Object.entries(gesprekken).flatMap(([taal, rijen]) => rijen.flatMap(g => [
     [`${taal}-${g.id}-open`, taal, g.open],
-    ...g.takken.flatMap((t, i) => [['antwoord',t.antwoord],['vraag',t.vraag],['slot',t.slot]].map(([soort,tekst]) => [`${taal}-${g.id}-${i}-${soort}`,taal,tekst]))
+    ...g.takken.flatMap((t, i) => [['antwoord',t.antwoord],['vraag',t.vraag],['slot',t.slot],['afsluiting',t.afsluiting]].map(([soort,tekst]) => [`${taal}-${g.id}-${i}-${soort}`,taal,tekst]))
   ]));
 }
