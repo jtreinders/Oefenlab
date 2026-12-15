@@ -382,7 +382,7 @@ function filter() {
  const onlyFavorite = $('#alleen-favorieten').checked;
  const onlyImage = $('#alleen-beelden').checked;
  // Standaard alleen bekende dingen; met een zoekterm of een filter zoek je in alle maten.
- const onlyKnown = $('#selectie').value === 'bekend' && !query.join('') && !category && !kind && !onlyFavorite;
+ const onlyKnown = !onlyImage && $('#selectie').value === 'bekend' && !query.join('') && !category && !kind && !onlyFavorite;
  const heeftBeeld = o => Object.hasOwn(beelden,o.id) || detailbeeldenVoor(o.id).length>0;
  visibleItems = objects.filter(o => (!category || o.categorie===category) && (!kind || o.meetstatus===kind) &&
    (!onlyFavorite || favorites.has(o.id)) && (!onlyImage || heeftBeeld(o)) && (!onlyKnown || bekend.includes(o.id)) && query.every(term => o.zoektekst.includes(term)));
@@ -443,7 +443,31 @@ $('#zoek').onkeydown = event => {
  }
 };
 for (const selector of ['#selectie','#categorie','#meetstatus','#alleen-favorieten','#alleen-beelden']) $(selector).onchange = filter;
-chooser.onchange = () => selectObject(chooser.value,chooser);
+function laatBeeldZien() {
+ const heading = $('#objectfoto h4');
+ if (!heading) return;
+ heading.tabIndex = -1;
+ heading.focus();
+}
+chooser.onchange = () => {
+ selectObject(chooser.value,chooser);
+ if ($('#alleen-beelden').checked && matchMedia('(max-width: 880px)').matches) laatBeeldZien();
+};
+const beeldknop = $('#bekijk-beelden');
+beeldknop.onclick = () => {
+ $('#zoek').value = '';
+ $('#categorie').value = '';
+ $('#meetstatus').value = '';
+ $('#alleen-favorieten').checked = false;
+ $('#alleen-beelden').checked = true;
+ filter();
+ const first = visibleItems.find(o => o.id === 'mars') || visibleItems.find(o => detailbeeldenVoor(o.id).length);
+ if (first) {
+   chooser.value = first.id;
+   selectObject(first.id,$('#bekijk-beelden'));
+   laatBeeldZien();
+ }
+};
 close.onclick = () => hideInfo();
 $('#favoriet').onclick = () => {
  if (favorites.has(selectedId)) favorites.delete(selectedId);
@@ -556,6 +580,10 @@ try {
  status.textContent = 'De catalogus kon niet laden. Herlaad deze pagina om opnieuw te proberen.';
 }
 if (objects.length) {
+ const aantalDetailobjecten = objects.filter(o => Object.hasOwn(beelden,o.id) || detailbeeldenVoor(o.id).length).length;
+ beeldknop.textContent = 'Bekijk foto’s en modellen (' + aantalDetailobjecten + ' objecten)';
+ beeldknop.hidden = false;
+
  byId = new Map(objects.map(o=>[o.id,o]));
  for (const o of objects) o.zoektekst = fold([o.naam,o.maat,categorieen[o.categorie],si(o.meter)].join(' '));
  try {
@@ -584,6 +612,7 @@ if (objects.length) {
      if (active && focus) button.focus();
    }
    $('#viewer').hidden = id === 'oefenen';
+   beeldknop.hidden = id !== 'vrij';
    werkvormen.open(id);
    if (id === 'vrij') {
      cameraAnchorId = vrijeCamera.id;
