@@ -23,7 +23,7 @@ mkdir kaartbron && cd kaartbron
 npm pack world-atlas@2.0.2 && tar xzf world-atlas-2.0.2.tgz && mv package world-atlas
 NE=https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson
 for f in ne_10m_lakes ne_10m_lakes_europe ne_10m_rivers_lake_centerlines ne_10m_rivers_europe \
-         ne_50m_lakes ne_50m_rivers_lake_centerlines; do curl -sSO $NE/$f.geojson; done
+         ne_50m_lakes ne_50m_rivers_lake_centerlines ne_10m_admin_1_states_provinces; do curl -sSO $NE/$f.geojson; done
 ```
 
 - `world-atlas` 2.0.2 (npm, code ISC, gegevens Natural Earth 4.1.0): land en landsgrenzen 1:10m en 1:50m.
@@ -147,6 +147,11 @@ python3 shepherd.py over --scans … --uit … --jaar 1648               # één
 |---|---|---|---|
 | 1000 | *Europe and the Byzantine Empire about 1000* | 18 (Oxford tot Praag en Barcelona) | 3,6 px |
 | 1648 | *Central Europe about 1648* | 11 (Norwich tot Hamburg en Frankfurt) | 2,1 px |
+| 1579 | *The Netherlands 1559–1609* (p. 117, uitgave 1923; 1 : 3 000 000, grens 7 px) | 12 (Den Haag tot Metz en Rijsel) | 5,2 px |
+
+**1579.** De Unie van Utrecht volgt de moderne provinciegrenzen (`ne_10m_admin_1_states_provinces`, via `bron.provincies`);
+de Unie van Atrecht is eigen intekening en ligt bij de vergelijking binnen enkele kilometers van Shepherd. Zes steden die
+in 1579 kort bij Utrecht hoorden, zijn cirkels van 0,035° met arcering `kort` (zie `STEDEN_1579` in `handwerk.py`).
 
 125 heeft nog geen ijkpunten: in het kaartje van het Rijngebied zijn de stadstekens moeilijk af te lezen. Nieuwe
 peiljaren (1477, 1579, 1795, 1839) krijgen hun plaat en ijkpunten op dezelfde manier.

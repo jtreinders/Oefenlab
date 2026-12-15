@@ -60,6 +60,26 @@ PLATEN = {
             ('Durham', 622, 421, -1.57, 54.78),
         ],
     },
+    1579: {
+        'bestand': 'netherlands_1559-1608.jpg',
+        'titel': 'The Netherlands 1559-1609 (p. 117)',
+        'uitsnede': (40, 500, 1260, 1700),
+        'max_rms': 7.0,  # schaal 1 : 3 000 000; 7 px is ongeveer 2 km
+        'ijkpunten': [
+            ('Den Haag', 612, 795, 4.31, 52.08),
+            ('Leiden', 660, 767, 4.49, 52.16),
+            ('Enkhuizen', 827, 568, 5.29, 52.70),
+            ('Zwolle', 1015, 632, 6.09, 52.51),
+            ('Deventer', 1029, 714, 6.16, 52.25),
+            ('Breda', 722, 964, 4.78, 51.59),
+            ('Brugge', 371, 1108, 3.22, 51.21),
+            ('Antwerpen', 634, 1105, 4.40, 51.22),
+            ('Rijsel', 320, 1320, 3.06, 50.63),
+            ('Luxemburg', 1045, 1693, 6.13, 49.61),
+            ('Metz', 1067, 1861, 6.18, 49.12),
+            ('Reims', 547, 1822, 4.03, 49.26),
+        ],
+    },
     1648: {
         'bestand': 'central_europe_1648.jpg',
         'titel': 'Central Europe about 1648 (p. 122-123)',
@@ -136,9 +156,10 @@ def vergelijk(scans, uit, jaren):
         rms = float(np.sqrt((afstand ** 2).mean()))
         print(f'{jaar}: {len(afstand)} ijkpunten, gemiddelde afwijking {rms:.1f} px')
         for (naam, *_), a in zip(plaat['ijkpunten'], afstand):
-            print(f'    {naam:<12} {a:5.1f} px' + ('  ← controleer' if a > 2 * MAX_RMS else ''))
-        if rms > MAX_RMS:
-            print(f'{jaar}: afwijking te groot (> {MAX_RMS} px); lees de ijkpunten opnieuw af.', file=sys.stderr)
+            print(f'    {naam:<12} {a:5.1f} px' + ('  ← controleer' if a > 2 * plaat.get('max_rms', MAX_RMS) else ''))
+        grens = plaat.get('max_rms', MAX_RMS)
+        if rms > grens:
+            print(f'{jaar}: afwijking te groot (> {grens} px); lees de ijkpunten opnieuw af.', file=sys.stderr)
             fout = True
             continue
         x0, y0, x1, y1 = plaat['uitsnede']

@@ -91,6 +91,11 @@ class Bron:
             for ft in json.loads((self.map / bestand).read_text())['features']:
                 yield ft['properties'], shape(ft['geometry'])
 
+    def provincies(self, land):
+        """Moderne provincies van één land (adm0_a3, bijvoorbeeld 'NLD') uit Natural Earth admin-1 1:10m."""
+        return {props['name']: geo for props, geo in self.kenmerken('ne_10m_admin_1_states_provinces.geojson')
+                if props.get('adm0_a3') == land}
+
     def rivier(self, *namen):
         """Alle stukken van een rivier uit 1:10m, samengevoegd tot zo weinig mogelijk lijnen."""
         delen = []

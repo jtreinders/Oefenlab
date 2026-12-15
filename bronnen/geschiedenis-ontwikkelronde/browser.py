@@ -39,7 +39,7 @@ def check_layout(page, width, lab):
 def atlas(page):
     open_lab(page, LABS[0])
     select(page, "view", "lage")
-    select(page, "compare", "3")
+    select(page, "compare", "4")  # 1815 (125, 1000, 1579, 1648, 1815, …)
     expect(page.locator("#legenda")).to_contain_text("Omvang in 1815")
     page.get_by_role("button", name="1815", exact=True).click()
     expect(page.locator("#compare-note")).to_contain_text("ander peiljaar")

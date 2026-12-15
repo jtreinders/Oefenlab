@@ -28,6 +28,19 @@ export const snapshots = [
     route: {name:'Noordzeehandel', van:'Utrecht', naar:'York', points:[[5.12,52.09],[4,53],[3,54],[0,54],[-1.08,53.96]], context:'Rivieren en kustvaart verbonden de Lage Landen met onder meer York. De lijn toont een mogelijke verbinding.'}
   },
   {
+    year: 1579, period: 'Tijd van ontdekkers en hervormers',
+    title: 'Twee unies: noord en zuid kiezen een kant',
+    regions: gebieden[1579],
+    places: [
+      ['Utrecht',5.12,52.09,'Op 23 januari 1579 sloten Holland, Zeeland, Utrecht, Gelre en Zutphen en de Ommelanden in Utrecht een unie. Ze spraken af samen verder te strijden tegen koning Filips II. Daarna sloten nog meer gewesten en steden zich aan.','wiki-unie-utrecht'],
+      ['Atrecht',2.78,50.29,'Op 6 januari 1579 sloten Artesië, Henegouwen en het gebied rond Dowaai en Orchies de Unie van Atrecht. Rijsel volgde in maart. In mei 1579 verzoenden deze Waalse gewesten zich met koning Filips II.','wiki-unie-atrecht'],
+      ['Gent',3.72,51.05,'Gent sloot zich op 4 februari 1579 aan bij de Unie van Utrecht. In 1579 volgden ook Ieper, Antwerpen, Breda en Brugge. Tussen 1580 en 1589 heroverde Alexander Farnese bijna alle steden in Vlaanderen en Brabant.','wiki-unie-utrecht'],
+      ['Maastricht',5.69,50.85,'Het leger van Alexander Farnese belegerde Maastricht van 8 maart tot 29 juni 1579. Na de inname werd de stad drie dagen geplunderd. Honderden inwoners kwamen om.','wiki-maastricht-1579']
+    ],
+    canon: ['canon-opstand','canon-wvo','canon-hanze'],
+    route: {name:'Moedernegotie: graan uit de Oostzee', van:'Amsterdam', naar:'Gdańsk', points:[[4.9,52.37],[5.15,52.62],[4.78,52.98],[4.55,53.15],[5.3,53.55],[7.0,53.9],[7.6,54.3],[7.6,55.6],[7.9,57.1],[10.6,57.95],[11.4,57.2],[12.65,56.05],[12.8,55.4],[14.2,55.1],[16.0,54.85],[17.6,55.0],[18.6,54.95],[18.95,54.7],[18.85,54.45],[18.68,54.42],[18.65,54.35]], context:'Amsterdam haalde graan en hout uit het Oostzeegebied. Die handel heette later de moedernegotie: de moeder van alle handel. De lijn toont een mogelijke vaarroute om Denemarken heen.'}
+  },
+  {
     year: 1648, period: 'Tijd van regenten en vorsten',
     title: 'De Republiek wordt erkend',
     regions: gebieden[1648],

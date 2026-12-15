@@ -5,7 +5,7 @@ import {laagVoor,zichtbaar,tekenWater,tekenRivieren,tekenRelief,opReliefGeladen,
 import {camera,koppel} from './zoom.js';
 import {levels,lessons} from './oefenen.js';
 import {heeftOudeKaart,openOudeKaart} from './kaartvenster.js';
-import {atlasBron} from './oude-kaarten.js';
+import {atlasBron,oudeKaarten} from './oude-kaarten.js';
 
 const cam = camera();
 let zoomStand = () => {};
@@ -30,6 +30,12 @@ const sources = {
   'periods':['Canon van Nederland · Tijdvakken','https://www.canonvannederland.nl/nl/tijdvakken'],
   'tweeherigheid':['DBNL · Monumenten in Nederland: Limburg, Maastricht (Rijksdienst voor de Monumentenzorg)','https://dbnl.org/tekst/sten009monu08_01/sten009monu08_01_0090.php'],
   'maastricht-grensstad':['Gemeente Maastricht · Maastricht tweehonderd jaar aan de grens (2015, via Parlement.com)','https://www.parlement.com/9353000/1/j4nvih7l3kb91rw_j9vvknrezmh4csi/vjxxev4t59hy/f=/boekje_maastricht_grensstad_20_september_2015.pdf'],
+  'canon-opstand':['Canon van Nederland · De Opstand','https://www.canonvannederland.nl/nl/opstand'],
+  'canon-wvo':['Canon van Nederland · Willem van Oranje','https://www.canonvannederland.nl/nl/willemvanoranje'],
+  'canon-hanze':['Canon van Nederland · De Hanze','https://www.canonvannederland.nl/nl/hanze'],
+  'wiki-unie-utrecht':['Wikipedia · Unie van Utrecht (1579)','https://nl.wikipedia.org/wiki/Unie_van_Utrecht_(1579)'],
+  'wiki-unie-atrecht':['Wikipedia · Unie van Atrecht','https://nl.wikipedia.org/wiki/Unie_van_Atrecht'],
+  'wiki-maastricht-1579':['Wikipedia · Beleg van Maastricht (1579)','https://nl.wikipedia.org/wiki/Beleg_van_Maastricht_(1579)'],
   'canon-karel':['Canon van Nederland · Karel de Grote','https://www.canonvannederland.nl/nl/kareldegrote'],
   'canon-beemster':['Canon van Nederland · De Beemster','https://www.canonvannederland.nl/nl/beemster'],
   'canon-slavernij':['Canon van Nederland · Slavernij','https://www.canonvannederland.nl/nl/slavernij'],
@@ -74,6 +80,7 @@ function paint(ctx,state,phase) {
     clipToLand(ctx,project,laag.land);
     data.regions.forEach(([name,outline,shade],i) => {
       if (shade === 'gedeeld') { arceer(ctx,outline.map(project),gedeeldeKleuren(data,name)); return; }
+      if (shade === 'kort') { arceer(ctx,outline.map(project),[kortKleur(data),'#ffffff']); return; }
       const color = palette[shade ?? i];
       path(ctx,outline.map(project),{closed:true,color,fill:color+'40',width:3});
     });
@@ -173,6 +180,10 @@ function arceer(ctx,points,[a='#283645',b=a]) {
   ctx.restore();
   path(ctx,points,{closed:true,color:'#283645',width:1.5});
 }
+// Steden die maar kort bij een unie hoorden (1579): arcering in de kleur van die unie en wit.
+const kortKleur = data => palette[data.regions.findIndex(([label]) => label === 'Unie van Utrecht')] ?? '#283645';
+const kortLabel = data => `<span><i class="dot" style="background:repeating-linear-gradient(45deg,${kortKleur(data)} 0 3px,#ffffff 3px 6px)"></i>Stad die kort bij de Unie van Utrecht hoorde</span>`;
+const gebiedsNamen = regions => regions.filter(([,,shade])=>shade!=='gedeeld'&&shade!=='kort').map(([name])=>name);
 const gedeeldLabel = (data,name) => {
   const [a,b] = gedeeldeKleuren(data,name);
   return `<span><i class="dot" style="background:repeating-linear-gradient(45deg,${a} 0 3px,${b} 3px 6px)"></i>${name.replace(' (gedeeld bestuur)','')}: gedeeld bestuur</span>`;
@@ -185,15 +196,17 @@ function caption(state) {
   const trade = theme === 'all' || theme === 'trade';
   const event = data.places.find(item=>item[0]===place);
   const parts = [data.period+'.'];
-  if (power) parts.push(`Getoonde gebieden: ${data.regions.filter(([,,shade])=>shade!=='gedeeld').map(([name])=>name).join(', ')}.`);
+  if (power) parts.push(`Getoonde gebieden: ${gebiedsNamen(data.regions).join(', ')}.`);
   if (power && data.regions.some(([,,shade])=>shade==='gedeeld')) parts.push('Maastricht is gearceerd: de stad had twee heren, de Staten-Generaal van de Republiek en de prinsbisschop van Luik. Zoom in om het te zien.');
-  if (power && compare!==-1 && index!==compare) parts.push(`De streeplijnen tonen ${snapshots[compare].year}: ${snapshots[compare].regions.map(r=>r[0]).join(', ')}.`);
+  if (power && data.regions.some(([,,shade])=>shade==='kort')) parts.push('De gearceerde cirkels zijn steden in Vlaanderen, Brabant en Opper-Gelre. Ze sloten zich in 1579 aan bij de Unie van Utrecht, maar gingen in de jaren daarna weer verloren. Zoom in om ze te zien.');
+  if (power && compare!==-1 && index!==compare) parts.push(`De streeplijnen tonen ${snapshots[compare].year}: ${gebiedsNamen(snapshots[compare].regions).join(', ')}.`);
   const kust = historischeKust(data.year);
   if (kust.length && view !== 'wereld') parts.push(`Het water toont de kust van toen, bijvoorbeeld: ${kust.slice(0,2).join(' en ')}.`);
   if (trade) parts.push(`${data.route.name}. ${data.route.context}`);
   if (event && theme !== 'power') parts.push(`${event[0]}. ${event[3]}`);
   const markers = [
     ...(power ? data.regions.map(([name,,shade],i)=>shade===undefined?legendLabel(name,palette[i]):shade==='gedeeld'?gedeeldLabel(data,name):'').filter(Boolean):[]),
+    ...(power && data.regions.some(([,,shade])=>shade==='kort') ? [kortLabel(data)]:[]),
     ...(power && compare!==-1 && index!==compare ? [compareLabel(snapshots[compare].year)]:[]),
     ...(trade ? ['<span><strong>→</strong> Handelsverbinding</span>']:[]),
     ...(theme!=='power' ? [legendLabel('Gebeurtenis of plaats','#263950')]:[])
@@ -238,7 +251,7 @@ function sync(panel,state,api) {
     : compare === index ? 'Kies een ander peiljaar om grenzen over elkaar te leggen.' : '';
   for (const btn of panel.querySelectorAll('[data-year]')) btn.setAttribute('aria-pressed',String(+btn.dataset.year===index));
   $('#oude-kaart-rij',panel).hidden = !heeftOudeKaart(data.year);
-  $('#oude-kaart-uitleg',panel).textContent = heeftOudeKaart(data.year) ? `Een echte atlaskaart van rond ${data.year}, gedrukt in 1926.` : '';
+  $('#oude-kaart-uitleg',panel).textContent = heeftOudeKaart(data.year) ? `Een echte atlaskaart van rond ${data.year}, gedrukt in ${oudeKaarten[data.year].uitgave ?? 1926}.` : '';
   const select = $('[name=place]',panel);
   const places = visiblePlaces(data,view);
   const items = places.map(([name])=>option(name,name)).join('');
@@ -306,7 +319,8 @@ $('#bronnen').innerHTML = `<p>Leerdoelen: perioden ordenen, twee kaarten vergeli
 <p><strong>Oefenen.</strong> Vier niveaus en <em>Alles door elkaar</em>: kaart lezen (gebieden aanwijzen op de kaart), tijd herkennen (tijdvak of periode bij een kaart zonder jaartal, kaarten en tijdvakken ordenen), kaarten vergelijken (streeplijnen) en verklaren met bronnen. De vragen over de twintigste eeuw sluiten aan bij vmbo GS/K/10: de staatkundige kaart van Europa per periode herkennen. Het lab heeft daarvoor nu de peiljaren 1923 en 1993. Komen er peiljaren bij in de atlas, dan komen er vanzelf vragen bij. Havo/vwo krijgt bij sommige vragen een extra bronvraag. Een ronde heeft 6 vragen; 5 in één keer goed is beheerst. De hulp past zich aan: na een fout komt er een hulpstap of meer hulp bij.</p>
 <p><strong>Kaartmodel.</strong> De jaartallen zijn peiljaren. De kaart tekent slechts geselecteerde machtsgebieden. Een oningekleurd gebied had ook bestuur en geschiedenis. Grenzen van 1815, 1923 en 1993 volgen grotendeels de moderne landsgrenzen; de oudere grenzen zijn een benadering in eigen intekening (zie hieronder). Enclaves, rechtsvormen en lokale machtsverhoudingen zijn beperkt weergegeven. De routes geven verbindingen aan. Ze geven geen reislogboeken of gemeten volumes. Historische inhoud is samengevat in eigen woorden.</p>
 <p><strong>Maastricht in 1648.</strong> Maastricht is gearceerd in de kleuren van de Republiek en het prinsbisdom Luik. De stad had sinds de middeleeuwen twee heren: de hertog van Brabant en de prinsbisschop van Luik. In 1284 werd dat vastgelegd in de <em>Alde Caerte</em>. Na de verovering door Frederik Hendrik (1632) namen de Staten-Generaal de rechten van de Habsburgers (als hertog van Brabant) over. Dit gedeelde bestuur heet <em>tweeherigheid</em> en duurde tot 1794. Het vlak is een cirkel van ongeveer 3 km rond de stad; de werkelijke rechtsgebieden (stad, voorsteden en enkele dorpen) waren ingewikkelder. Bronnen: ${sourceLink(sources['tweeherigheid'])}, ${sourceLink(sources['maastricht-grensstad'])}.</p>
-<p><strong>Oude kaarten.</strong> Bij 125, 1000 en 1648 opent <em>Bekijk de oude kaart</em> een scan uit W.R. Shepherd, <em>Historical Atlas</em> (uitgave 1926, publiek domein), via de ${sourceLink(atlasBron)}; lokaal opgeslagen en verkleind tot 2000 px breed.</p>
+<p><strong>De unies van 1579.</strong> De Unie van Utrecht is getekend met de moderne provinciegrenzen van Holland, Zeeland (zonder Zeeuws-Vlaanderen), Utrecht, Gelderland, Friesland en Groningen. In Friesland sloten in 1579 eerst enkele steden en grietenijen aan. De stad Groningen deed pas in 1594 mee; Overijssel en Drenthe volgden in 1580. Zes steden zijn gearceerd: Gent, Venlo, Ieper, Antwerpen, Breda en Brugge. Ze sloten zich in 1579 bij de Unie van Utrecht aan, maar Farnese heroverde ze in de jaren daarna. Breda kwam later terug bij de Republiek. De Unie van Atrecht omvat Artesië, Henegouwen en Waals-Vlaanderen (Rijsel, Dowaai en Orchies), zonder Doornik en het Kamerijkse. Brabant, Vlaanderen, Mechelen, Namen, Luxemburg, Limburg en Luik zijn niet ingekleurd: als gewest hoorden ze bij geen van beide unies. Bronnen: ${sourceLink(sources['wiki-unie-utrecht'])}, ${sourceLink(sources['wiki-unie-atrecht'])}, ${sourceLink(sources['canon-opstand'])}.</p>
+<p><strong>Oude kaarten.</strong> Bij 125, 1000, 1579 en 1648 opent <em>Bekijk de oude kaart</em> een scan uit W.R. Shepherd, <em>Historical Atlas</em> (uitgave 1923 en 1926, publiek domein), via de ${sourceLink(atlasBron)}; lokaal opgeslagen en verkleind tot hoogstens 2000 px breed.</p>
 ${kaartbronnen}<ul>${Object.values(sources).map(source=>`<li>${sourceLink(source)}</li>`).join('')}</ul>`;
 
 // De tien tijdvakken van de Canon van Nederland, met de peiljaren die in dit lab een kaart hebben.

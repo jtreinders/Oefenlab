@@ -194,6 +194,52 @@ def jaar1648(bron, landen):
         ['Republiek', 'Spaanse Nederlanden', 'Prinsbisdom Luik', 'Maastricht (gedeeld bestuur)']
 
 
+# Steden in Vlaanderen, Brabant en Opper-Gelre die zich in 1579 bij de Unie van Utrecht aansloten
+# (datum van aansluiting), maar later weer verloren gingen. Ze komen als gearceerde cirkel op de kaart.
+STEDEN_1579 = [('Gent', 3.72, 51.05, '4 februari 1579'), ('Venlo', 6.17, 51.37, '11 april 1579'),
+               ('Ieper', 2.89, 50.85, '10 juli 1579'), ('Antwerpen', 4.40, 51.22, '29 juli 1579'),
+               ('Breda', 4.78, 51.59, '13 september 1579'), ('Brugge', 3.22, 51.21, 'november 1579')]
+
+
+def jaar1579(bron, landen):
+    """De Unie van Atrecht (6 januari 1579) en de Unie van Utrecht (23 januari 1579).
+
+    Unie van Utrecht: Holland, Zeeland (zonder Zeeuws-Vlaanderen, dat bij Vlaanderen hoorde), Utrecht,
+    Gelre en Zutphen, de Ommelanden en Friesland (Friese steden en grietenijen vanaf 23 maart 1579).
+    Moderne provinciegrenzen uit Natural Earth admin-1 als benadering. Overijssel en Drenthe sloten pas in
+    1580 aan; de stad Groningen pas in 1594. Bron: Wikipedia NL 'Unie van Utrecht (1579)', Canon 'De Opstand'.
+    Unie van Atrecht: Artesië, Henegouwen en Waals-Vlaanderen (Rijsel, Dowaai, Orchies; Rijsel vanaf
+    30 maart 1579). Zonder Doornik en het Doornikse, en zonder Kamerijk (Kamerijkse). Eigen intekening
+    met Shepherd, The Netherlands 1559-1609 (p. 117) als richtlijn; zie shepherd.py.
+    """
+    nl, be, fr = (landen[n] for n in ('Netherlands', 'Belgium', 'France'))
+    prov = bron.provincies('NLD')
+    zeeland = unary_union([p for p in polygonen_van(prov['Zeeland']) if p.centroid.y > 51.38])
+    groningen_stad = Point(6.57, 53.22).buffer(0.03)
+    utrecht = unary_union([prov[n] for n in ('Noord-Holland', 'Zuid-Holland', 'Utrecht', 'Gelderland',
+                                             'Friesland', 'Groningen', 'Flevoland')] + [zeeland])
+    utrecht = nl.intersection(utrecht.buffer(0.002)).difference(groningen_stad)
+    # Van Ardres langs Sint-Omaars en Aire naar de Leie, langs Rijsel en Orchies, om Doornik heen, langs Ath
+    # en Edingen, Charleroi, Chimay en Avesnes, om het Kamerijkse heen en via Bapaume, Sint-Pol en Hesdin terug.
+    atrecht = vorm([(1.95, 50.82), (2.20, 50.84), (2.40, 50.72), (2.62, 50.66), (2.80, 50.70), (2.95, 50.74),
+                    (3.10, 50.78), (3.22, 50.72), (3.26, 50.62), (3.30, 50.52), (3.42, 50.47), (3.55, 50.55),
+                    (3.58, 50.68), (3.75, 50.75), (3.95, 50.76), (4.15, 50.71), (4.30, 50.60), (4.48, 50.47),
+                    (4.48, 50.30), (4.38, 50.10), (4.22, 49.97), (3.95, 49.98), (3.75, 50.00), (3.62, 50.12),
+                    (3.50, 50.22), (3.35, 50.26), (3.15, 50.12), (2.90, 50.04), (2.62, 50.12), (2.35, 50.22),
+                    (2.05, 50.28), (1.90, 50.45), (1.92, 50.65)])
+    steden = [(f'{naam} (Unie van Utrecht)', Point(x, y).buffer(0.035), 'kort') for naam, x, y, _ in STEDEN_1579]
+    return ([('Unie van Utrecht', utrecht), ('Unie van Atrecht', unary_union([be, fr]).intersection(atrecht))]
+            + steden), None
+
+
+# Gebieden zonder eigen kust: zonder strook zee (zie bouw.gebieden).
+BINNENLAND = {1579: {'Unie van Atrecht'}}
+
+
+def polygonen_van(geo):
+    return list(geo.geoms) if hasattr(geo, 'geoms') else [geo]
+
+
 def jaar1815(landen):
     nl, be, lu, fr = (landen[n] for n in ('Netherlands', 'Belgium', 'Luxembourg', 'France'))
     # Eupen, Malmedy en Sankt Vith werden in 1815 Pruisisch (pas in 1920 Belgisch).
@@ -297,6 +343,7 @@ def bouw(bron, gebieden):
     jaren = {
         125: (romeinen(bron), None),
         1000: (jaar1000(bron), None),
+        1579: jaar1579(bron, landen),
         1648: jaar1648(bron, landen),
         1815: (jaar1815(landen), None),
         1923: (jaar1923(landen), None),
@@ -305,7 +352,8 @@ def bouw(bron, gebieden):
     uit = {}
     for jaar, (definities, volgorde) in jaren.items():
         definities = [d if len(d) == 3 else (d[0], d[1], None) for d in definities]
-        lijst = gebieden(bron, land, jaar, definities, 0.003)
+        binnenland = BINNENLAND.get(jaar, set()) | {d[0] for d in definities if d[2] == 'kort'}
+        lijst = gebieden(bron, land, jaar, definities, 0.003, binnenland=binnenland)
         if volgorde:
             lijst.sort(key=lambda r: volgorde.index(r[0]))
         uit[jaar] = [[naam, codeer(ring, 1000)] + ([schaduw] if schaduw is not None else [])

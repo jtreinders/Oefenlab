@@ -172,11 +172,12 @@ def ring_uit(geo):
     return ring
 
 
-def gebieden(bron, land, peiljaar, definities, tol, marge=0.3):
+def gebieden(bron, land, peiljaar, definities, tol, marge=0.3, binnenland=()):
     """definities: lijst (naam, vorm, extra). Elk gebied krijgt het land binnen zijn vorm plus een strook
     zee eromheen, zodat eilanden voor de kust meekleuren. Gebieden van één peiljaar overlappen nooit en
     worden samen vereenvoudigd, zodat gedeelde grenzen precies gelijk blijven. De kust zelf zit niet in de
-    ring: de app knipt de kleur af op het land van de ondergrond."""
+    ring: de app knipt de kleur af op het land van de ondergrond. Gebieden in `binnenland` liggen niet aan zee en
+    krijgen geen strook: anders kan die strook als dun lijntje over ongekleurd land lopen."""
     kader = box(*KADER)
     bezet = Polygon()
     vormen = []
@@ -191,8 +192,11 @@ def gebieden(bron, land, peiljaar, definities, tol, marge=0.3):
     genomen = Polygon()
     geos = []
     for (naam, deel, extra, zee), niet in zip(vormen, buren):
-        schort = deel.simplify(0.01).buffer(marge, quad_segs=3).difference(niet)
-        geheel = unary_union([deel, schort, zee.difference(niet)]).intersection(kader).difference(genomen)
+        if naam in binnenland:
+            geheel = deel.difference(genomen)
+        else:
+            schort = deel.simplify(0.01).buffer(marge, quad_segs=3).difference(niet)
+            geheel = unary_union([deel, schort, zee.difference(niet)]).intersection(kader).difference(genomen)
         geheel = MultiPolygon([Polygon(p.exterior, [r for r in p.interiors
                                                     if Polygon(r).intersection(niet).area > 0.002])
                                for p in polygonen(shapely.set_precision(geheel, 1e-5)) if p.area > 1e-3])
