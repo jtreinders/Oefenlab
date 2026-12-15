@@ -9,7 +9,7 @@ from urllib.request import Request, build_opener, HTTPRedirectHandler
 from urllib.error import HTTPError, URLError
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from http_inhoud import MAX_BYTES, valideer
+from http_inhoud import max_bytes, valideer
 
 PADEN = ('', 'robots.txt', 'sitemap.xml', 'versie.json', 'favicon.ico',
          'wiskunde/geodriehoek.html', 'wiskunde/rekenhuis/index.html',
@@ -31,7 +31,7 @@ def controleer(base='https://jtreinders.nl', local=Path('site'), commit=None):
                 req = Request(url, headers={'Cache-Control': 'no-cache',
                                             'User-Agent': 'Oefenlab-publicatierooktest/1.0'})
                 with opener.open(req, timeout=20) as response:
-                    data = response.read(MAX_BYTES + 1)
+                    data = response.read(max_bytes('/' + pad) + 1)
                     content_type = response.headers.get('Content-Type')
                     if response.status != 200:
                         raise ValueError('HTTP-status is geen 200')
