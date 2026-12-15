@@ -83,7 +83,7 @@ lab({
       + kieslijst('soort','Onderdeel',[...new Set(voorbeelden[s.taal].map(v=>v.soort))].map(k=>[k,k]),s.soort)
       + (!oefenen ? kieslijst('voorbeeld','Kies een voorbeeld',items().map(v=>[v.id,v.titel]),gekozen.id) : '');
     const model = voorbeeld.stand
-      ? `<canvas class="taal-canvas" id="mond" width="390" height="257" role="img" aria-label="${esc(voorbeeld.uitleg)}"></canvas>
+      ? `<svg class="taal-canvas" id="mond" viewBox="0 0 530 350" width="530" height="350" role="img" aria-label="${esc(voorbeeld.uitleg)}"></svg>
         <p><a href="../klankmaker/index.html${s.taal === 'nl' ? '' : `?taal=${s.taal}`}">Probeer het zelf in de Klankmaker</a></p>`
       : delen(voorbeeld);
     const meting = s.analyse ? `<div class="taal-paneel" id="meting" tabindex="-1"><h3>${esc(s.analyse.naam)}</h3>
