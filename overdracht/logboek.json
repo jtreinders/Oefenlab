@@ -6789,7 +6789,7 @@
   },
   {
     "id": "zeep-schoonmaken-beeldronde",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-15",
     "titel": "Zeep en schoonmaken: bekijk de proef en de deeltjes",
     "omschrijving": "Realistische proefopstellingen, olie en water voor en na het mengen, nieuwe molecuulbeelden en verzorgingsproducten. Volg de proef met hard water en maak tandpasta en haargel met vernieuwde interactieve illustraties.",
     "vak": "scheikunde",
@@ -6800,30 +6800,9 @@
     "prs": [
       1715
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "img/schoonmaaklab.jpg",
-      "scheikunde/schoonmaak/beeld/molecuul-emulsie.webp",
-      "scheikunde/schoonmaak/beeld/molecuul-lagen.webp",
-      "scheikunde/schoonmaak/beeld/praktijk-afwas.webp",
-      "scheikunde/schoonmaak/beeld/praktijk-buis.webp",
-      "scheikunde/schoonmaak/beeld/praktijk-hand.webp",
-      "scheikunde/schoonmaak/beeld/praktijk-schaal.webp",
-      "scheikunde/schoonmaak/beeld/praktijk-water-0.webp",
-      "scheikunde/schoonmaak/beeld/praktijk-water-1.webp",
-      "scheikunde/schoonmaak/beeld/praktijk-water-2.webp",
-      "scheikunde/schoonmaak/beeld/praktijk-water-3.webp",
-      "scheikunde/schoonmaak/beeld/recept-bekerglas.webp",
-      "scheikunde/schoonmaak/beeld/recept-gelpot.webp",
-      "scheikunde/schoonmaak/beeld/recept-glazuur.webp",
-      "scheikunde/schoonmaak/beeld/recept-haarschachten.webp",
-      "scheikunde/schoonmaak/beeld/recept-maatcup.webp",
-      "scheikunde/schoonmaak/beeld/recept-tube.webp",
-      "scheikunde/schoonmaak/index.html",
-      "scheikunde/schoonmaak/recepten.js",
-      "scheikunde/schoonmaak/zeepbeeld.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie 072baf8895b1f46ab797d6d5d48e3eb646b3999c, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "schaallab-schaalcanvas-beeldcorrectie",
