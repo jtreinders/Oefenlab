@@ -35,3 +35,34 @@ test('vier vernieuwde proefbeelden: geen uitkomst in de voortekening en geen dub
     }
   }
 });
+
+const beeldBron=await readFile(new URL('../site/proefjes/proefbeelden.js',import.meta.url),'utf8');
+runInNewContext(beeldBron,env);
+const B=env.window.PROEFBEELDEN;
+test('elk proefje is beoordeeld en alle rasterbeelden bestaan lokaal met alt-tekst',async()=>{
+  assert.deepEqual(Object.keys(B).sort(),Array.from(P,x=>x.id).sort());
+  const paden=new Set();
+  for(const p of P){
+    const r=B[p.id];assert.equal(typeof r.schema,'boolean',p.id);
+    for(const fase of ['voor','na']){
+      const b=r[fase];if(!b)continue;
+      assert.equal(b.file,`beeld/${p.id}-${fase}.webp`);assert.ok(!paden.has(b.file));paden.add(b.file);
+      assert.ok(b.alt.trim(),p.id);assert.ok(['foto','illustratie'].includes(b.type));
+      const bytes=await readFile(new URL('../site/proefjes/'+b.file,import.meta.url));
+      assert.equal(bytes.toString('ascii',0,4),'RIFF');assert.equal(bytes.toString('ascii',8,12),'WEBP');
+      if(b.type==='foto'){
+        assert.ok(b.credit.trim());assert.match(b.source,/^https:\/\/commons\.wikimedia\.org\//);assert.match(b.licenseUrl,/^https:\/\/creativecommons\.org\//);assert.ok(b.license.trim());
+        assert.match(b.note,/WebP/);
+      }
+    }
+  }
+  assert.ok(paden.size>0);
+});
+test('zeepbel vóór bevat niet de uitkomst van het droge of natte rietje',()=>{
+  const p=P.find(x=>x.id==='zeepbel-rietje');
+  assert.doesNotMatch(p.tek.voor,/knal|blijft heel/);assert.doesNotMatch(p.kort,/knapt|blijft heel/);assert.doesNotMatch(B[p.id].voor.alt,/knapt|blijft heel/);
+});
+test('schema’s tonen waar nodig de open verbinding en juiste polen',()=>{
+  const p=P.find(x=>x.id==='pingpongbal-zinkt');assert.match(p.tek.na,/V179M176 179V135/);
+  const q=P.find(x=>x.id==='citroenbatterij');assert.match(q.tek.na,/Koper \(\+\) · zink \(−\)/);assert.match(q.tek.na,/M103 123Q160 90 218 123/);
+});
