@@ -8900,5 +8900,25 @@
       "geschiedenis/industriele-revolutie/tegel.jpg",
       "img/industriele-revolutie.jpg"
     ]
+  },
+  {
+    "id": "gesprek-meer-situaties",
+    "publicatiedatum": null,
+    "titel": "Gesprekken voeren: 18 nieuwe situaties",
+    "omschrijving": "Gesprekken voeren heeft nu dertig situaties per taal, van A1 tot B1. Nieuw zijn onder meer de apotheek, je ziek melden, een kamer bezichtigen en je mening geven. In het Nederlands, Engels, Duits en Frans, met audio.",
+    "vak": "nederlands",
+    "lab": "nederlands/taallabs/gesprek/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1714
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/taallabs/gesprek/index.html",
+      "nederlands/taallabs/gesprek/extra.js"
+    ]
   }
 ]
