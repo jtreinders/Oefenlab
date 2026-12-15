@@ -1,5 +1,6 @@
 import { $, $$, btn, feedback, fmt, esc } from './core.js';
 import { svg } from './view2d.js';
+import { waterbadB } from './beeldstijl.js';
 import { LINE, RESEARCH_STEPS, lineCheck, readNumber, temperatureData } from './onderzoek-model.js';
 
 function steps(panel, current) {
@@ -24,7 +25,7 @@ function lines(host, image, fb, step) {
   image.innerHTML = '<h3>Vergelijk de rechte lijnstukken</h3><p>De schuine uiteinden kunnen je waarneming beïnvloeden.</p><div class="scene research-scene" id="line-scene"></div><p class="controls-note">Meet met de virtuele liniaal. Kies links welke lijn je vastlegt.</p>';
   const draw = () => {
     const x = +$('#ruler-x',host).value, y = +$('#ruler-y',host).value;
-    $('#line-scene',image).innerHTML = svg(`<g stroke="#16233b" stroke-width="4" fill="none"><path d="M160 110h280m-250-25-30 25 30 25m220-50 30 25-30 25M160 220h280m-310-25 30 25-30 25m340-50-30 25 30 25"/></g><g transform="translate(${x} ${y})"><rect x="-12" y="0" width="380" height="62" fill="#f6e4a3" stroke="#16233b"/>${Array.from({length:101},(_,k)=>`<path d="M${k * LINE.perCm / 10} 0v${k % 10 === 0 ? 17 : k % 5 === 0 ? 12 : 6}" stroke="#16233b"/>${k % 10 === 0 ? `<text x="${k * LINE.perCm / 10}" y="37" font-size="17" text-anchor="middle">${k/10}</text>` : ''}`).join('')}<text x="175" y="56" text-anchor="middle" font-size="14">cm</text></g>`, 'Twee rechte lijnstukken met een verplaatsbare liniaal. Gebruik de schuiven en voer je afgelezen lengte in.');
+    $('#line-scene',image).innerHTML = svg(`<g stroke="#16233b" stroke-width="4" fill="none"><path d="M160 110h280m-250-25-30 25 30 25m220-50 30 25-30 25M160 220h280m-310-25 30 25-30 25m340-50-30 25 30 25"/></g><g transform="translate(${x} ${y})"><rect x="-12" y="0" width="380" height="62" rx="4" fill="url(#nask-glass)" stroke="#718a9b" stroke-width="1.5"/><path d="M-8 2h372 M-8 60h372" fill="none" stroke="#f6fcff" stroke-width="1.3"/><circle cx="360" cy="49" r="4" fill="#f3f8fa" stroke="#90a3ab"/>${Array.from({length:101},(_,k)=>`<path d="M${k * LINE.perCm / 10} 0v${k % 10 === 0 ? 17 : k % 5 === 0 ? 12 : 6}" stroke="#16233b"/>${k % 10 === 0 ? `<text x="${k * LINE.perCm / 10}" y="37" font-size="17" text-anchor="middle">${k/10}</text>` : ''}`).join('')}<text x="175" y="56" text-anchor="middle" font-size="14">cm</text></g>`, 'Twee rechte lijnstukken met een verplaatsbare liniaal. Gebruik de schuiven en voer je afgelezen lengte in.');
   };
   draw(); step(0);
   $('#predict-lines',host).onclick = () => {
@@ -75,7 +76,7 @@ function temperature(host, image, fb, step) {
   const data = () => temperatureData(+$('#temp-water',host).value);
   function draw() {
     const d = data();
-    $('#temp-scene',image).innerHTML = svg(`<g stroke="#16233b" stroke-width="3"><path d="M40 120v140h140V120M230 120v140h140V120M420 120v140h140V120" fill="#d8eef7"/><path d="M43 180h134v77H43ZM233 180h134v77H233ZM423 180h134v77H423Z" fill="#79b9dd"/></g><g font-size="22" text-anchor="middle"><text x="110" y="100">Koud: 15 °C</text><text x="300" y="100">Lauw water</text><text x="490" y="100">Warm: 35 °C</text><text x="${hands[0]?275:110}" y="210">L</text><text x="${hands[1]?325:490}" y="210">R</text><text x="300" y="310">${measured?'Thermometer: '+d.water+' °C':'Thermometer nog niet afgelezen'}</text></g>`, 'Drie waterbaden. '+(hands[0]?'Linkerhand in lauw water. ':'Linkerhand in koud water. ')+(hands[1]?'Rechterhand in lauw water.':'Rechterhand in warm water.'));
+    $('#temp-scene',image).innerHTML = svg(`${waterbadB(110,'koud',hands[0]?[]:[['L',0]])}${waterbadB(300,'lauw',[...(hands[0]?[['L',-26]]:[]),...(hands[1]?[['R',26]]:[])],measured?d.water:false)}${waterbadB(490,'warm',hands[1]?[]:[['R',0]])}<g font-size="22" text-anchor="middle"><text x="110" y="100">Koud: 15 °C</text><text x="300" y="100">Lauw water</text><text x="490" y="100">Warm: 35 °C</text><text x="${hands[0]?275:110}" y="210">L</text><text x="${hands[1]?325:490}" y="210">R</text><text x="300" y="310">${measured?'Thermometer: '+d.water+' °C':'Thermometer nog niet afgelezen'}</text></g>`, 'Drie waterbaden. '+(hands[0]?'Linkerhand in lauw water. ':'Linkerhand in koud water. ')+(hands[1]?'Rechterhand in lauw water.':'Rechterhand in warm water.'));
   }
   const invalidate = () => { recorded = null; $('#temp-results',host).hidden = true; $('#temp-conclusion',host).value = ''; };
   function move(indices) {

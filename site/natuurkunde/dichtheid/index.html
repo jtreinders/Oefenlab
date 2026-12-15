@@ -67,7 +67,7 @@
     <p><b>Kubusje.</b> Een kubusje is 1 cm bij 1 cm bij 1 cm (1 cm³ = 1 ml). "Gram per kubusje" is dus gram per cm³. Zo sluit het aan op inhoud bij rekenen (Maten omrekenen, Inhoud).</p>
     <p><b>Waarden.</b> Ronde waarden in g/cm³: piepschuim 0,02; kurk 0,2; hout 0,5; ijs 0,92; water 1,0; pvc 1,4; aluminium 2,7; ijzer 7,9; koper 9,0; lood 11,3; goud 19,3. In Gram per kubusje rekenen leerlingen met hele getallen: ijzer ongeveer 8, koper 9, lood 11, goud 19. Vloeistoffen: honing 1,4; limonadesiroop 1,3; afwasmiddel 1,05; water 1,0; zonnebloemolie 0,92; spiritus 0,80. Echte waarden verschillen per merk en temperatuur.</p>
     <p><b>Deeltjesmodel.</b> Het aantal stipjes en hoe donker ze zijn, laat alleen de volgorde zien: meer deeltjes in hetzelfde doosje of zwaardere deeltjes geeft een grotere dichtheid. Het is geen schaalmodel. Ijs heeft minder deeltjes per doosje dan water; daarom drijft ijs.</p>
-    <p><b>Laagjestoren.</b> Het model legt de vloeistoffen op volgorde van dichtheid. Water en spiritus mengen wel; staan ze tegen elkaar, dan toont het lab één gemengde laag. Honing, siroop en afwasmiddel lossen langzaam op in water als je roert: giet voorzichtig langs de rand. Zie ook het proefje Laagjestoren.</p>
+    <p><b>Laagjestoren.</b> Het model legt de vloeistoffen op volgorde van dichtheid. Water en spiritus mengen wel; staan ze tegen elkaar, dan toont het lab één gemengde laag. De vrije laagjestoren bevat ook melk, ahornsiroop en glucosestroop als afgeronde voorbeeldwaarden. Waterhoudende vloeistoffen kunnen in werkelijkheid mengen. Dit digitale model toont een momentopname en heeft geen menggeschiedenis; het is geen proefrecept.</p>
     <p><b>Vervolg.</b> Rekenen met ρ = m / V en opzoeken in de Binas oefen je in <a href="../../scheikunde/stoffenlab.html?niveau=onder">Stoffen (onderbouw)</a>, <a href="../drijvenlab/index.html">Drijven en zinken</a> en <a href="../rekenen-met-formules/">Rekenen met formules</a>.</p>
   </details>
 </div>
@@ -223,29 +223,30 @@ function tekenBak(){
   svg.setAttribute('aria-label',`Bak met water. Een blok ${s.naam} van ${sc.n} kubusjes, ${gram(sc.g)} gram. ${sc.los?'Het blok '+uit+'.':'Het blok hangt boven het water.'}`);
 }
 function tekenToren(){
-  const sc=SCENE,lg=K.laagjes(sc.lagen||[]),L=230,R=410,T=40,O=370,hoogte=52;
+  const sc=SCENE,lg=K.laagjes(sc.lagen||[]),L=144,R=410,T=40,O=370,hoogte=Math.min(52,302/Math.max(1,lg.length));
   const toren={L,R,T,O};
   let g=B.achtergrond+B.tankAchter(toren,true);
   // laagjes van onder naar boven
   let y=O;const randen=[];
   [...lg].reverse().forEach(l=>{const h=hoogte*waarde('laag'+l.id);y-=h;randen.push({l,y,h});
-    g+=B.vloeistofLaag(L+3,y,R-L-6,h,l.kleur);
-    if(h>16)g+=`<line x1="${R+6}" y1="${f1(y+h/2)}" x2="${R+24}" y2="${f1(y+h/2)}" stroke="${GRIJS}" stroke-width="1.2"/>`+tekst(R+30,y+h/2+5,`${esc(l.naam)} (${dicht(l.rho)})`,INK,'start',14);});
+    g+=`<g data-torenlaag="${l.id}" data-torenoppervlak="${f1(y)}">${B.vloeistofLaag(L+3,y,R-L-6,h,l.kleur)}</g>`;
+    if(h>16)g+=`<line x1="${R+6}" y1="${f1(y+h/2)}" x2="${R+24}" y2="${f1(y+h/2)}" stroke="${GRIJS}" stroke-width="1.2"/>`+tekst(R+30,y+h/2+5,`${esc(l.naam)} (${dicht(l.rho)})`,INK,'start',16,'font-weight="600"');});
   if(!lg.length)g+=tekst(320,210,'Het glas is leeg.',GRIJS,'middle',16);
   // voorwerpen
-  const vw=(sc.voorwerpen||[]);
-  vw.forEach((id,i)=>{const v=VOORWERPEN[id],p=K.plekVoorwerp(v.rho,lg);
-    const top=O-lg.reduce((a,l)=>a+hoogte*waarde('laag'+l.id),0);
-    let doelY;
-    if(!lg.length||p===lg.length)doelY=O-10;
-    else{const onder=randen.find(r=>r.l===lg[p]);doelY=onder?onder.y-(p===0?2:0):top;}
-    const yy=20+(doelY-20)*waarde('vw'+id),xx=L+30+i*38;
-    g+=B.torenObject(id,xx,yy-9);
+  const vw=(sc.voorwerpen||[]).filter(id=>VOORWERPEN[id]), posities=Object.keys(VOORWERPEN);
+  vw.forEach(id=>{
+    const v=VOORWERPEN[id],p=K.plekVoorwerp(v.rho,lg), laag=lg[p];
+    const grens=laag?randen.find(r=>r.l===laag)?.y:undefined;
+    const boven=p>0?lg[p-1].rho:0;
+    // Grens tussen lagen is fysisch bepaald. De grootte/vorm is schematisch, niet op schaal.
+    const diep=laag?Math.max(0,Math.min(1,(v.rho-boven)/Math.max(.001,laag.rho-boven))):1;
+    const doel=grens==null?O-10:grens+(diep-.5)*14;
+    const yy=20+(doel-20)*waarde('vw'+id),xx=L+19+posities.indexOf(id)*(R-L-38)/(posities.length-1);
+    g+=`<g data-torenplaats="${p}" data-object-x="${f1(xx)}" data-object-y="${f1(yy)}">${B.torenObject(id,xx,yy)}</g>`;
   });
   g+=B.tankVoor(toren,true);
-  if(vw.length)g+=tekst(L-12,O+28,vw.map(id=>VOORWERPEN[id].naam).join(' · '),GRIJS,'start',12);
   svg.innerHTML=g;
-  svg.setAttribute('aria-label',lg.length?`Glas met laagjes, van boven naar onder: ${lg.map(l=>l.naam).join(', ')}.${vw.length?' '+vw.map(id=>`De ${VOORWERPEN[id].naam} ${K.plekTekst(VOORWERPEN[id],lg)}.`).join(' '):''}`:'Een leeg glas.');
+  svg.setAttribute('aria-label',lg.length?`Glas met laagjes, van boven naar onder: ${lg.map(l=>l.naam).join(', ')}.${vw.length?' '+vw.map(id=>`${hoofd(VOORWERPEN[id].lw)} ${VOORWERPEN[id].naam} ${K.plekTekst(VOORWERPEN[id],lg)}.`).join(' '):''}`:`Een leeg glas.${vw.length?' Op de bodem: '+vw.map(id=>VOORWERPEN[id].naam).join(', ')+'.':''}`);
 }
 function teken(t=0){({balans:tekenBalans,weeg:tekenWeeg,deeltjes:tekenDeeltjes,bak:tekenBak,toren:tekenToren})[SCENE.scene](t);}
 function legenda(){
@@ -273,7 +274,7 @@ function tabelStoffen(rond){
   const ids=rond?K.RONDE:Object.keys(STOFFEN).filter(k=>k!=='piepschuim');
   return `<table class="telling"><thead><tr><th>Stof</th><th>${rond?'Gram per kubusje':'Dichtheid (g/cm³)'}</th></tr></thead><tbody>${ids.map(k=>`<tr><td>${esc(STOFFEN[k].naam)}</td><td>${rond?'ongeveer '+STOFFEN[k].rond:dicht(STOFFEN[k].rho)}</td></tr>`).join('')}</tbody></table>`;
 }
-const tabelVloei=()=>`<table class="telling"><thead><tr><th>Vloeistof</th><th>Dichtheid (g/cm³)</th></tr></thead><tbody>${Object.values(VLOEISTOFFEN).map(v=>`<tr><td>${esc(v.naam)}</td><td>${dicht(v.rho)}</td></tr>`).join('')}</tbody></table>`;
+const tabelVloei=(rijen=['honing','siroop','afwas','water','olie','spiritus'].map(id=>VLOEISTOFFEN[id]))=>`<table class="telling"><thead><tr><th>Vloeistof</th><th>Dichtheid (g/cm³)</th></tr></thead><tbody>${rijen.map(v=>`<tr><td>${esc(v.naam)}</td><td>${dicht(v.rho)}</td></tr>`).join('')}</tbody></table>`;
 const tabel=soort=>soort==='rond'?tabelStoffen(true):soort==='stoffen'?tabelStoffen(false):soort==='vloeistoffen'?tabelVloei():'';
 
 /* ---------- Oefenen ---------- */
@@ -438,19 +439,23 @@ function vrijBak(){
 }
 function vrijToren(){
   const p=$('#paneel'),T=V.toren,lg=K.laagjes(T.lagen);
-  p.innerHTML=`<h2>Laagjestoren</h2><p>Giet vloeistoffen in het glas. Kijk waar ze terechtkomen. Laat daarna voorwerpen vallen.</p>
+  p.innerHTML=`<h2>Laagjestoren</h2><p>Giet vloeistoffen in het digitale glas. Kijk waar ze terechtkomen. Laat daarna voorwerpen vallen.</p>
+    <p class="small">Dit model toont een momentopname met afgeronde voorbeeldwaarden. In het echt kunnen vloeistoffen, zoals melk en water, mengen. De dichtheid kan veranderen door samenstelling of temperatuur. Dit is geen proefrecept.</p>
+    <details class="ref"><summary>Wat laat het model niet zien?</summary><p>De computer berekent de lagen opnieuw na elke keuze en onthoudt niet wat al gemengd was. Een echt mengsel van water en spiritus valt niet uit elkaar als je er later olie bij doet.</p></details>
     <p class="wsub">Giet erbij</p><div class="knoprij">${Object.entries(VLOEISTOFFEN).map(([id,v])=>`<button type="button" class="btn sec giet" style="--kl:${v.kleur}" data-giet="${id}" ${T.lagen.includes(id)?'disabled':''}>+ ${esc(v.naam)}</button>`).join('')}</div>
     <p class="wsub">Laat vallen</p><div class="knoprij">${Object.entries(VOORWERPEN).map(([id,v])=>`<button type="button" class="btn sec" data-val="${id}" ${T.voorwerpen.includes(id)?'disabled':''}>${esc(v.naam)}</button>`).join('')}</div>
     <div class="knoprij"><button type="button" class="btn sec" id="leeg">Glas leeg</button></div>
     <div class="fb" id="tfb" aria-live="polite"></div>
-    <details class="ref"><summary>Tabel: dichtheid van de vloeistoffen</summary>${tabelVloei()}<p class="small">Voorwerpen: kurkje 0,2 · plastic kraaltje 0,95 · druif 1,1 · ijzeren moer 7,9 g/cm³.</p></details>`;
+    ${lg.length?`<details class="ref" open><summary>Lagen van boven naar onder</summary>${tabelVloei(lg)}</details>`:''}
+    ${T.voorwerpen.length?`<details class="ref"><summary>Waar zijn de voorwerpen?</summary><ul>${T.voorwerpen.filter(id=>VOORWERPEN[id]).map(id=>{const v=VOORWERPEN[id];return `<li><b>${esc(hoofd(v.naam))}:</b> ${K.plekTekst(v,lg)}.</li>`;}).join('')}</ul></details>`:''}
+    <details class="ref"><summary>Voorbeelddichtheden (g/cm³)</summary>${tabelVloei(Object.values(VLOEISTOFFEN))}<table class="telling"><thead><tr><th>Voorwerp</th><th>Dichtheid (g/cm³)</th></tr></thead><tbody>${Object.values(VOORWERPEN).map(v=>`<tr><td>${esc(v.naam)}</td><td>${dicht(v.rho)}</td></tr>`).join('')}</tbody></table><p class="small">De pingpongbal is hol. Bij de dop rekenen we zonder een luchtbel en bij de korrel zonder lucht tussen korrels.</p></details>`;
   const melding=t=>{const fb=$('#tfb');fb.className='fb info';fb.textContent=t;caption('Laagjestoren',t);};
   p.querySelectorAll('[data-giet]').forEach(b=>b.onclick=()=>{const id=b.dataset.giet,voor=K.laagjes(T.lagen);T.lagen.push(id);bewaarV();vrijToren();
     const na=K.laagjes(T.lagen),v=VLOEISTOFFEN[id];
-    if(na.some(l=>l.gemengd)&&!voor.some(l=>l.gemengd))melding('Water en spiritus mengen! Daarom giet je spiritus voorzichtig op de olie.');
+    if(na.some(l=>l.gemengd)&&!voor.some(l=>l.gemengd))melding('Water en spiritus raken elkaar in het model en vormen samen één laag.');
     else{const onder=voor.filter(l=>l.rho<v.rho);melding(onder.length?`De ${v.naam} zakt door ${onder.map(l=>l.naam).join(' en ')} heen: de dichtheid is groter.`:`De ${v.naam} blijft bovenop liggen: de dichtheid is het kleinst.`);}
   });
-  p.querySelectorAll('[data-val]').forEach(b=>b.onclick=()=>{const id=b.dataset.val;T.voorwerpen.push(id);bewaarV();vrijToren();melding(`De ${VOORWERPEN[id].naam} ${K.plekTekst(VOORWERPEN[id],K.laagjes(T.lagen))}.`);});
+  p.querySelectorAll('[data-val]').forEach(b=>b.onclick=()=>{const id=b.dataset.val;T.voorwerpen.push(id);bewaarV();vrijToren();melding(`${hoofd(VOORWERPEN[id].lw)} ${VOORWERPEN[id].naam} ${K.plekTekst(VOORWERPEN[id],K.laagjes(T.lagen))}.`);});
   $('#leeg').onclick=()=>{T.lagen=[];T.voorwerpen=[];bewaarV();vrijToren();};
   toon({scene:'toren',lagen:[...T.lagen],voorwerpen:[...T.voorwerpen]});
   caption('Laagjestoren',lg.length?`Van boven naar onder: ${lg.map(l=>l.naam).join(', ')}.`:'Giet een vloeistof in het glas.');

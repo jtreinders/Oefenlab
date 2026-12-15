@@ -27,6 +27,10 @@ const beelderig =
   + g('kubusrand',[[0,'#fff',.60],[.1,'#fff',.31],[.40,'#fff',0],[.8,'#16233b',0],[1,'#16233b',.40]],true)
   + rad('schaduw',[[0,'#535d65',.38],[.59,'#5d6770',.18],[1,'#787f88',0]])
   + rad('druif',[[0,'#b0a7d3'],[.32,'#7f71b2'],[.65,'#534373'],[1,'#3b2b56']],'.30','.28')
+  + rad('pingpong',[[0,'#fff'],[.48,'#fff8e6'],[.84,'#e1cf9d'],[1,'#ae9865']],'.32','.28')
+  + rad('tomaat',[[0,'#ffd3ab'],[.31,'#ff815e'],[.70,'#e63e31'],[1,'#971d1b']],'.31','.26')
+  + rad('mais',[[0,'#ffe6a2'],[.43,'#ffc251'],[.76,'#e9a225'],[1,'#aa6729']],'.35','.28')
+  + g('dop',[[0,'#1a4f86'],[.20,'#499bdf'],[.55,'#1d6cb3'],[1,'#174a7b']])
   + rad('kraal',[[0,'#fff5fb'],[.38,'#f28cb9'],[.73,'#ce5b99'],[1,'#98456c']],'.29','.25');
 export const defs = `<defs>${beelderig}${textures}</defs>`;
 export const achtergrond = (defs+rect(0,0,640,400,0,'#fff')+rect(0,290,640,110,0,url('werkblad')));
@@ -123,6 +127,27 @@ export function torenObject(id,x,y){
   } else if(id==='kurk') {
     s=rect(x-9,y-7,18,14,2,url('mat-kurk'),'#80583d',.9)+e(x,y-6,9,3,'#c8a47f','#997554',.7)
       + p(`M${n(x-6)} ${n(y-1)}l2 1m5 1l2-1`,'none','#836342',.8);
+  } else if(id==='pingpongbal') {
+    s=c(x,y,10,url('pingpong'),'#9c8b68',.9)+p(`M ${n(x-9)} ${n(y+2)}Q ${n(x)} ${n(y+5)} ${n(x+9)} ${n(y+2)}`,'none','#eadcba',.75);
+  } else if(id==='flessendop') {
+    s=rect(x-10,y-4,20,10,2,url('dop'),'#274e73',.9)
+      + e(x,y-4,10,4,'#529ee2','#2a5890',.85)
+      + p(`M ${n(x-8)} ${n(y)}v4m3-4v4m3-4v4m3-4v4m3-4v4m3-4v4`,'none','#b8daf2',.7);
+  } else if(id==='tomaat') {
+    s=e(x,y+1,9.5,8.4,url('tomaat'),'#9b3429',.85)
+      + p(`M ${n(x)} ${n(y-6)}l-6-2 4 4-2 2 4-2 3 2-1-3 5-2-5 0 0-5z`,'#51803d','#405c34',.55);
+  } else if(id==='dobbelsteen') {
+    s=rect(x-8,y-7,16,16,2,'#efe7dc','#786d67',1)
+      + p(`M ${n(x-8)} ${n(y-7)}l4-3h14l-2 3z`,'#fffcf4','#9d8c85',.75)
+      + p(`M ${n(x+8)} ${n(y-7)}l2-3v15l-2 4z`,'#baa899','#927e77',.75)
+      + c(x-4,y-3,1.15,'#413437')+c(x,y+1,1.15,'#413437')+c(x+4,y+5,1.15,'#413437');
+  } else if(id==='popcornkorrel') {
+    s=p(`M ${n(x-8)} ${n(y-5)}q5-6 13-1 5 4 0 9l-7 6q-8-4-6-14z`,url('mais'),'#a06832',.88)
+      + p(`M ${n(x-1)} ${n(y+3)}l-1 5 4-2z`,'#fce5a3','#b6813c',.48);
+  } else if(id==='bout') {
+    s=`<g transform="rotate(-16 ${n(x)} ${n(y)})">${rect(x-5,y-3,15,7,1,url('metaal'),'#5a6674',.9)}
+      ${p(`M ${n(x-10)} ${n(y-5)}l2-2 5 2v10l-5 2-2-2z`,url('metaal'),'#5a6674',.9)}
+      ${p(`M ${n(x)} ${n(y-3)}l-2 7m5-7l-2 7m5-7l-2 7m5-7l-2 7`,'none','#566570',.77)}</g>`;
   } else if(id==='druif') {
     s=e(x,y,8.7,9.3,url('druif'),'#4d3e64',1.05)+e(x-3,y-3,2.4,1.1,'#c5b7df')
       + p(`M${n(x+2)} ${n(y-8)}l2-2`,'none','#5d6a35',1.2);
