@@ -36,7 +36,7 @@ const groepen = [...niveaus.map(n => [n,n]), ['vak','Vakwoorden vmbo 3–4']];
 
 lab({
   docent: `<p>De ERK-indeling is een didactische ordening. Taalsteun is er in Arabisch (Modern Standaardarabisch), Syrisch Arabisch (Levantijnse spreektaal in Arabisch schrift), Oekraïens, Russisch, Engels en Spaans. De keuze blijft bewaard op het apparaat. Status: menselijke controle nodig. Een moedertaalspreker moet de vertalingen nog nakijken; leerlingen zien deze melding niet. De audio is lokaal beschikbare, synthetische Nederlandse spraak. De letter- en klanklessen zijn een eerste selectie. De opdrachten gebruiken alleen geredigeerde keuzemogelijkheden en zinsblokken.</p>
-  <p><b>Vakwoorden vmbo 3–4</b> (Zorg en welzijn, Economie en ondernemen, Media en ICT) is gebaseerd op <i>NT2 Taalspellen</i> van collega hbdocent, met toestemming. De woorden en zinnen zijn nagelezen en waar nodig herschreven.</p>
+  <p><b>Vakwoorden vmbo 3–4</b> (Zorg en welzijn, Economie en ondernemen, Media en ICT) is gebaseerd op <i>NT2 Taalspellen</i> van collega Herman Boerma (hbdocent), met toestemming. De woorden en zinnen zijn nagelezen en waar nodig herschreven.</p>
   <ul><li><a href="https://www.coe.int/en/web/common-european-framework-reference-languages">Raad van Europa · ERK</a></li><li><a href="https://e-ans.ivdnt.org/">e-ANS · Nederlandse grammatica</a></li><li><a href="https://espeak-ng.github.io/espeak-ng/">eSpeak NG · voorbeeldspraak</a></li><li><a href="https://github.com/rhasspy/piper">Piper · Nederlandse stemmen Pim, Ronnie en Nathalie (open stemdata, CC0)</a></li></ul>`,
   kies(id, waarde) {
     if (id === 'niveau') {

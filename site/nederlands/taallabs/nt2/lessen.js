@@ -138,7 +138,7 @@ export const lessen = [
     ['Waarmee stemt de docent alleen onder een voorwaarde in?','op donderdag presenteren','de tekst opnieuw lezen','later op woensdag komen','Je kunt donderdag presenteren, als je je tekst vóór woensdag stuurt.'],
     ['Wat betekent de laatste zin van de docent?','Je kunt eerst uitleg vragen.','Je moet weg als je het niet snapt.','Je moet een andere opdracht kiezen.','Je kunt gerust nog even langskomen als de opdracht niet duidelijk is.']
   ]),
-  // Vakwoorden voor de profielen van vmbo 3 en 4 (basis en kader). Gebaseerd op NT2 Taalspellen van hbdocent, met toestemming; nagelezen en herschreven.
+  // Vakwoorden voor de profielen van vmbo 3 en 4 (basis en kader). Gebaseerd op NT2 Taalspellen van Herman Boerma (hbdocent), met toestemming; nagelezen en herschreven.
   les('vak-zorg','vak','Zorg en welzijn: woorden','In de zorg help je mensen. Iemand die zorg of hulp krijgt, heet een cliënt. Je werkt schoon en veilig. Leer elk woord samen met een voorbeeldzin.','Lees de vraag goed. Denk aan wat je in de zorg doet.','kies',[
     ['Wat betekent desinfecteren?','ziektekiemen doden met een middel','iets netjes opruimen','iemand eten geven','Ik desinfecteer de tafel na het eten.'],
     ['Waarom draag je handschoenen bij het verzorgen?','zodat je geen ziektekiemen overbrengt','zodat je handen warm blijven','zodat je sneller kunt werken','Ik draag handschoenen als ik een wond verzorg.'],
