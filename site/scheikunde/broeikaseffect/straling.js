@@ -4,7 +4,8 @@
      in een willekeurige richting. Stikstof en zuurstof laten infrarood door.
    - Een SVG-tekening van dat model (maakDampkring).
    Getest met: node --test bronnen/tests/broeikaseffect.test.mjs
-   Het model laat alleen meer of minder zien; het is geen klimaatmodel en geeft geen temperatuur. */
+   Het model laat meer of minder zien; het is geen klimaatmodel. De °C bij de thermometer is een schatting bij de
+   standen van het lab (kern.js, temperatuur), geen voorspelling. */
 
 /* ---------- moleculen ---------- */
 /* atomen: [element, x, y]; trilling: verplaatsing per atoom (zelfde volgorde) bij buigen;
@@ -110,7 +111,8 @@ export const golfSVG=(soort,x,y,hoek,extra='')=>`<path d="${GOLF[soort]}" transf
 /* thermometer: energie in het aardoppervlak bij geen en bij veel broeikasgassen. Waarden uit ijkThermometer()
    (geen broeikasgassen ≈ 17, ijstijd ≈ 20, 1750 ≈ 22,5, nu ≈ 25, meer ≈ 27); de test controleert ze. */
 export const GRENS={laag:16,hoog:30};
-/* streepjes op de thermometer: de uitkomst van ijkThermometer(), afgerond. Geen °C: het model is niet op temperatuur geijkt. */
+/* streepjes op de thermometer: de uitkomst van ijkThermometer(), afgerond. Het rekenmodel zelf kent geen °C; de graden bij
+   de streepjes komen uit kern.js (IJKPUNTEN) en worden via maakDampkring({graden}) meegegeven. */
 export const THERMO_STREEP=[['geen gas',17.6],['ijstijd',20.1],['1750',23.6],['nu',25.4],['meer',28.1]];
 export const kwikHoogte=E=>Math.max(6,Math.min(96,6+90*(E-GRENS.laag)/(GRENS.hoog-GRENS.laag)));
 export function ijkThermometer(){
@@ -118,7 +120,8 @@ export function ijkThermometer(){
   return {geen:E({stap:2,co2:0,ch4:false,n2o:false}),ijstijd:E({stap:5,co2:-1,ch4:false,n2o:false}),jaar1750:E({stap:5,co2:0}),nu:E({stap:5,co2:1}),meer:E({stap:5,co2:2})};
 }
 
-export function maakDampkring(el,{beeldmap='./'}={}){
+/* graden: °C per streepje, bijvoorbeeld {'1750':14}; temperatuur: inst => tekst onder het beeld ('' = niets tonen) */
+export function maakDampkring(el,{beeldmap='./',graden={},temperatuur=null}={}){
   const M=maakModel();
   el.innerHTML=`<svg viewBox="0 0 ${G.W} ${G.H}" xmlns="${NS}" aria-hidden="true" focusable="false">
     <defs><radialGradient id="lucht" cx="${G.CX}" cy="${G.CY}" r="${G.R+G.DIK}" gradientUnits="userSpaceOnUse"><stop offset="${(G.R/(G.R+G.DIK)).toFixed(3)}" stop-color="#7cc4ff" stop-opacity=".55"/><stop offset="1" stop-color="#7cc4ff" stop-opacity="0"/></radialGradient>
@@ -134,10 +137,11 @@ export function maakDampkring(el,{beeldmap='./'}={}){
     <image href="${beeldmap}aarde-dampkring.webp" x="0" y="${G.CY-G.R}" width="${G.W}" height="90" preserveAspectRatio="none"/>
     <text x="${G.CX}" y="${G.H-10}" text-anchor="middle" font-size="13" fill="#fff" stroke="#0b1530" stroke-width="3" paint-order="stroke">aarde</text>
     <g class="mols"></g><g class="golven"></g>
-    <g class="thermo" transform="translate(452 196)"><rect x="0" y="0" width="16" height="104" rx="8" fill="#fff" stroke="#1d211c"/><rect class="kwik" x="2" y="100" width="12" height="2" rx="6" fill="#dc2626"/>${THERMO_STREEP.map(([t,E])=>{const y=(100-kwikHoogte(E)).toFixed(1),d=t==='nu'?1:t==='1750'?6:4;return `<line x1="-5" x2="3" y1="${y}" y2="${y}" stroke="#fff" stroke-width="1.6"/><text x="-8" y="${(+y+d).toFixed(1)}" text-anchor="end" font-size="11" fill="#fff" stroke="#0b1530" stroke-width="3" paint-order="stroke">${t}</text>`;}).join('')}</g>
+    <g class="thermo" transform="translate(452 196)"><rect x="0" y="0" width="16" height="104" rx="8" fill="#fff" stroke="#1d211c"/><rect class="kwik" x="2" y="100" width="12" height="2" rx="6" fill="#dc2626"/>${THERMO_STREEP.map(([t,E])=>{const y=(100-kwikHoogte(E)).toFixed(1),d=t==='nu'?1:t==='1750'?6:4,c=graden[t];return `<line x1="-5" x2="3" y1="${y}" y2="${y}" stroke="#fff" stroke-width="1.6"/><text x="-8" y="${(+y+d).toFixed(1)}" text-anchor="end" font-size="11" fill="#fff" stroke="#0b1530" stroke-width="3" paint-order="stroke">${t}${c===undefined?'':`<tspan font-weight="700"> ${String(c).replace('-','−')} °C</tspan>`}</text>`;}).join('')}${Object.keys(graden).length?'<text x="16" y="-6" text-anchor="end" font-size="10" fill="#fff" stroke="#0b1530" stroke-width="3" paint-order="stroke">schatting</text>':''}</g>
   </svg>
   <div class="dkpanel">
     <div class="dklegenda" aria-hidden="true"><span><svg viewBox="-12 -6 24 12" width="30" height="15"><path d="${GOLF.zon}" fill="none" stroke="${GOLFKLEUR.zon}" stroke-width="2.4"/></svg>zonlicht</span><span><svg viewBox="-12 -6 24 12" width="30" height="15"><path d="${GOLF.ir}" fill="none" stroke="${GOLFKLEUR.ir}" stroke-width="2.4"/></svg>warmte (infrarood)</span></div>
+    <p class="dktemp" hidden><b>Temperatuur:</b> <span class="dkgraden"></span> <span class="dknoot">(schatting, geen voorspelling)</span></p>
     <div class="dkbalans" hidden><b>Energie</b>
       <span class="r">erin</span><span class="balk"><i class="erin"></i></span>
       <span class="r">eruit</span><span class="balk"><i class="eruit"></i></span>
@@ -145,7 +149,7 @@ export function maakDampkring(el,{beeldmap='./'}={}){
     <div class="dkteller" hidden><b>Uitgezonden door broeikasgassen</b><span>↑ omhoog: <b class="op">0</b></span><span>↓ terug naar de aarde: <b class="neer">0</b></span></div>
   </div>`;
   const svg=el.querySelector('svg'),gMol=svg.querySelector('.mols'),gGolf=svg.querySelector('.golven'),kwik=svg.querySelector('.kwik'),thermo=svg.querySelector('.thermo');
-  const P={balans:el.querySelector('.dkbalans'),teller:el.querySelector('.dkteller'),erin:el.querySelector('i.erin'),eruit:el.querySelector('i.eruit'),oordeel:el.querySelector('.oordeel'),op:el.querySelector('.op'),neer:el.querySelector('.neer')};
+  const P={balans:el.querySelector('.dkbalans'),teller:el.querySelector('.dkteller'),erin:el.querySelector('i.erin'),eruit:el.querySelector('i.eruit'),oordeel:el.querySelector('.oordeel'),op:el.querySelector('.op'),neer:el.querySelector('.neer'),temp:el.querySelector('.dktemp'),graden:el.querySelector('.dkgraden')};
   let Es=M.E,tellen={erin:ZONSTROOM,eruit:ZONSTROOM},vorig={erin:0,eruit:0},klokPanel=0,draait=false,raf=0,laatst=0;
   function teken(){
     gMol.innerHTML=M.mols.map(m=>`<g transform="translate(${m.x.toFixed(1)} ${m.y.toFixed(1)}) rotate(${m.hoek.toFixed(0)})">${molSVG(m.soort,1.2,{trilling:m.bezet?Math.sin(m.trilt*55):0,gloed:!!m.bezet})}</g>`).join('');
@@ -159,6 +163,7 @@ export function maakDampkring(el,{beeldmap='./'}={}){
     const max=ZONSTROOM*2;P.erin.style.width=Math.min(100,tellen.erin/max*100)+'%';P.eruit.style.width=Math.min(100,tellen.eruit/max*100)+'%';
     const r=tellen.eruit/tellen.erin;P.oordeel.textContent=r<.9?'Er gaat minder uit dan erin: de aarde warmt op.':r>1.1?'Er gaat meer uit dan erin: de aarde koelt af.':'Erin en eruit zijn ongeveer gelijk: de temperatuur blijft gelijk.';
     P.op.textContent=M.omhoog;P.neer.textContent=M.omlaag;
+    const tt=temperatuur?temperatuur({...M.instelling,stap:M.stap}):'';P.temp.hidden=!tt;P.temp.querySelector('.dknoot').hidden=!tt.startsWith('≈');if(P.graden.textContent!==tt)P.graden.textContent=tt;
   }
   function tik(t){if(!draait)return;const dt=Math.min(.05,(t-laatst)/1000||0);laatst=t;M.stapTijd(dt);Es+=(M.E-Es)*Math.min(1,dt/3);teken();klokPanel+=dt;if(klokPanel>.5){panelen(klokPanel);klokPanel=0;}raf=requestAnimationFrame(tik);}
   const D={

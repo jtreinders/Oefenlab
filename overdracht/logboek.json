@@ -8633,5 +8633,24 @@
       "nederlands/taallabs/nt2/app.js",
       "nederlands/taallabs/nt2/audio/vak-zorg-1.mp3"
     ]
+  },
+  {
+    "id": "broeikas-temperatuur",
+    "publicatiedatum": null,
+    "titel": "Broeikaseffect: thermometer in °C",
+    "omschrijving": "De thermometer geeft nu een schatting in graden: zonder broeikasgassen ongeveer −18 °C, rond 1750 ongeveer 14 °C en nu ongeveer 15 °C. Met bronnen in de uitleg en twee nieuwe oefenvragen.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/broeikaseffect/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/broeikaseffect/index.html",
+      "scheikunde/broeikaseffect/kern.js",
+      "scheikunde/broeikaseffect/straling.js"
+    ]
   }
 ]
