@@ -65,7 +65,7 @@ function zeskant(r){return 'M'+Array.from({length:6},(_,i)=>{const h=Math.PI/3*i
 function menthol(x,y,a=0){return `<g data-deeltje="pepermunt" transform="translate(${f2(x)} ${f2(y)}) rotate(${f2(a)})">${p(zeskant(6.5),K.olie,'#6b4d12',1.3)}${p('M6 0L11 0','none','#9a9a9a',1.4)}${c(12.5,0,2.6,K.O,'#793934',.8)}</g>`;}
 function micel(x,y,n=11,r=15,t=0){
   let s=menthol(x,y,t*20)+menthol(x-5,y+6,-t*15).replace('data-deeltje="pepermunt"','');
-  for(let i=0;i<n;i++){const h=i*2*Math.PI/n+t*.15;s+=zeep(x+Math.cos(h)*r,y+Math.sin(h)*r,h*180/Math.PI+180,13);}
+  for(let i=0;i<n;i++){const h=i*2*Math.PI/n+t*.15;s+=zeep(x+Math.cos(h)*r,y+Math.sin(h)*r,h*180/Math.PI,13);}
   return `<g data-deeltje="micel">${s}</g>`;
 }
 function kleurstof(x,y,a,kleur){return `<g data-deeltje="kleurstof" transform="translate(${f2(x)} ${f2(y)}) rotate(${f2(a)})">${[-9,0,9].map((u,i)=>`<g transform="translate(${u} ${i===1?-2.5:2.5})">${p(zeskant(5),kleur,'#22223a',1)}</g>`).join('')}</g>`;}
@@ -99,12 +99,13 @@ function lens(spec,t){
 // tanden poetsen: krijtkorrels schuren de tandplak weg
 function tand(d,t){
   const u=zacht(d.p), x=CX-LR-5+u*(2*LR-20)+Math.sin(t*5)*4*(1-u);
-  let s=`<rect x="${CX-LR}" y="${CY+30}" width="${LR*2}" height="70" fill="#f4f0e2"/>`+
+  let s=`<rect x="${CX-LR}" y="${CY+30}" width="${LR*2}" height="70" fill="url(#r-pasta)"/>`+
     Array.from({length:12},(_,i)=>p(`M${CX-LR+i*17} ${CY+30}V${CY+100}`,'none','#ddd5bc',1)).join('')+
+    `<image href="./beeld/recept-glazuur.webp" x="${CX-LR}" y="${CY-LR}" width="${LR*2}" height="${LR*2+30}" preserveAspectRatio="none" opacity=".79"/>`+
     tx(CX,CY+62,'glazuur',{b:true,n:14});
   // plak: alleen rechts van de korrel blijft over
   const van=d.p>0?Math.max(CX-LR,x+u*30):CX-LR;
-  if(van<CX+LR)s+=`<g data-deeltje="plak"><rect x="${f2(van)}" y="${CY+14}" width="${f2(CX+LR-van)}" height="16" fill="#e6cf7a" stroke="#8a6b1f" stroke-width="1"/>
+  if(van<CX+LR)s+=`<g data-deeltje="plak"><rect x="${f2(van)}" y="${CY+14}" width="${f2(CX+LR-van)}" height="16" rx="3" fill="#e4bd5f" stroke="#8a6b1f" stroke-width="1"/>
     ${[0,1,2,3,4,5].map(i=>CX-LR+12+i*32).filter(xx=>xx>van+6).map((xx,i)=>`<rect x="${xx-7}" y="${CY+17}" width="14" height="8" rx="4" fill="${K.microbe}" stroke="#3f6b22" stroke-width="1"/>`).join('')}</g>`;
   s+=krijt(x,CY+3,t*60,2)+zeep(x-30,CY-30,-30)+zeep(x+28,CY-40,200)+micel(CX-30,CY-55,9,13,t);
   return s+tx(CX+38,CY-48,'schuim',{n:12,b:true});
@@ -113,6 +114,8 @@ function tand(d,t){
 function haar(d,t){
   const u=zacht(d.p);let s='';
   [[-60,-40],[-50,10],[-55,60]].forEach(([u0,v0],i)=>{s+=p(`M${CX-LR} ${CY+v0}Q${CX} ${CY+v0-25+i*6} ${CX+LR} ${CY+v0-8}`,'none','#7b4a22',13)+p(`M${CX-LR} ${CY+v0-3}Q${CX} ${CY+v0-28+i*6} ${CX+LR} ${CY+v0-11}`,'none','#b07a43',3);});
+  s+=`<image href="./beeld/recept-haarschachten.webp" x="${CX-LR}" y="${CY-LR}" width="${LR*2}" height="${LR*2}"/>`;
+  s+=p(`M${CX-LR} ${CY-54}Q${CX} ${CY-70} ${CX+LR} ${CY-55}M${CX-LR} ${CY+7}Q${CX} ${CY-10} ${CX+LR} ${CY+3}M${CX-LR} ${CY+70}Q${CX} ${CY+52} ${CX+LR} ${CY+67}`,'none','#a6e2ed',6,` opacity="${.19+.44*u}"`);
   s+=keten(CX-10,CY-10,8,1,22,1,0)+keten(CX+5,CY+38,-6,1,22,2,0);
   punten(14,61,70).forEach(([a,b,r],i)=>{if(i<14*(1-u))s+=water(CX+a,CY+b-u*60,r,.38);});
   punten(5,63,40).forEach(([a,b,r],i)=>{if(u>.3)s+=water(CX+a,CY-75-((t*25+i*20)%40),r,.38);});
@@ -121,12 +124,16 @@ function haar(d,t){
 
 /* ---------- het glas ---------- */
 const beker='M27 67L36 79V241Q36 252 47 252H133Q145 252 145 241V67';
+const receptFoto=(id,x,y,w,h,extra='')=>`<image data-recept-foto="${id}" href="./beeld/recept-${id}.webp" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="none" ${extra}/>`;
+const schaal=(y=250)=>`<g data-recept-toestel="weegschaal"><path d="M28 ${y+1}H148L158 ${y+10}V${y+18}Q158 ${y+23} 151 ${y+23}H24Q18 ${y+23} 18 ${y+18}V${y+10}Z" fill="url(#r-metaal)" stroke="#486477"/><path d="M22 ${y+10}H154" stroke="#fff"/><rect x="68" y="${y+12}" width="40" height="9" rx="2" fill="#293d4b"/><circle cx="130" cy="${y+16}" r="2.6" fill="#90dbb7"/></g>`;
 function inhoud(st,dik=0){
   if(!st||!st.vol)return '';
   const y=248-163*st.vol/100;
-  const vul={helder:'url(#r-water)',troebel:'#eef0ea',pasta:'#f7f6f0',gel:st.kleur||'#d3eef6'}[st.soort];
+  const vul={helder:'url(#r-water)',troebel:'url(#r-krijt)',pasta:'url(#r-pasta)',gel:st.kleur||'url(#r-gel)'}[st.soort];
   const top=st.soort==='pasta'?`M40 ${y+3}Q60 ${y-4} 80 ${y+2}T120 ${y}T141 ${y+2}`:`M40 ${y}H141`;
   let s=p(`${top}V241Q141 248 132 248H48Q40 248 40 242Z`,vul,'none');
+  if(st.soort!=='pasta')s+=`<ellipse cx="90.5" cy="${y}" rx="50.5" ry="3.2" fill="#fafefe" fill-opacity=".29" stroke="#719eab" stroke-opacity=".44"/>`;
+  s+=p(`M45 ${y+5}V239Q45 245 51 245H128`,'none','#ffffff',2,' opacity=".42"');
   if(st.soort==='troebel')s+=Array.from({length:24},(_,i)=>c(46+(i*37)%92,y+6+((i*53)%Math.max(8,248-y-12)),1.4,'#ffffff','#b9c2bd',.5)).join('');
   if(st.soort==='gel')s+=p(`M48 ${y+8}Q60 ${y+30} 52 ${Math.min(240,y+70)}`,'none','#ffffff',3,' opacity=".7"');
   if(st.klont)s+=[[60,0],[92,6],[118,-3]].map(([u,v])=>c(u,Math.min(240,y+14+v),3.5,'#ffffff','#9fb3bb',.9)).join('');
@@ -142,27 +149,29 @@ function glas(b,stap,t,pr){
   const tub=b.gedaan&&stap.vat==='tube', pot=b.gedaan&&stap.vat==='pot';
   if(tub||pot){
     return `<g data-glas="${tub?'tube':'pot'}">${tub?
-      p('M30 190L118 130L132 150L44 210Z','#f7f6f0',S,2)+p('M118 130L140 115L152 133L132 150Z','#dfe8ec',S,2)+p('M30 190L44 210L36 218L22 198Z','#cfd8dc',S,2)+`<rect x="58" y="157" width="42" height="18" rx="3" fill="#fff" stroke="${S}" transform="rotate(-34 79 166)"/>`
-      :`<rect x="38" y="150" width="100" height="95" rx="12" fill="${(na||vorig)?.kleur||'#d3eef6'}" stroke="${S}" stroke-width="2"/><rect x="33" y="132" width="110" height="22" rx="5" fill="#cfd8dc" stroke="${S}" stroke-width="2"/><rect x="58" y="185" width="60" height="30" rx="3" fill="#fff" stroke="${S}"/>`}
+      p('M25 181Q42 170 63 152L117 112Q129 111 139 126Q145 137 140 143L84 180Q64 196 51 214Z','url(#r-tube)',S,1.3)+p('M117 112L137 97Q146 95 158 113L140 143Q137 124 117 112Z','url(#r-metaal)',S,1.2)+p('M25 181L51 214L43 220L18 186Z','url(#r-metaal)',S,1.2)+p('M33 182L54 208M37 178L59 203M122 114L141 102M126 119L146 105M130 125L151 110','none','#7792a2',1)+`<rect x="57" y="146" width="57" height="30" rx="4" fill="#feffff" fill-opacity=".95" stroke="#aabfc9" transform="rotate(-37 85 161)"/>`
+      :`<rect x="38" y="150" width="100" height="95" rx="12" fill="${(na||vorig)?.kleur||'#d3eef6'}" stroke="${S}" stroke-width="1.7"/><rect x="39" y="154" width="98" height="91" rx="12" fill="url(#r-glas)" opacity=".52"/><ellipse cx="88" cy="238" rx="43" ry="5" fill="#fff" opacity=".29"/><rect x="33" y="132" width="110" height="22" rx="5" fill="url(#r-metaal)" stroke="${S}" stroke-width="1.4"/>${Array.from({length:13},(_,i)=>p(`M${39+8*i} 138V150`,'none','#6d8392',.7)).join('')}<rect x="58" y="185" width="60" height="30" rx="3" fill="#fff" stroke="${S}"/>`}
+      ${tub?receptFoto('tube',20,97,138,124)+`<rect x="57" y="146" width="57" height="24" rx="4" fill="#fffffb" fill-opacity=".72" stroke="#b3c5ca" stroke-width=".65" transform="rotate(-37 85 158)"/>`:receptFoto('gelpot',34,132,108,113)+`<path d="M37 158H139V233Q139 242 130 242H45Q37 242 37 233Z M57 181H117V215H57Z" fill="${(na||vorig)?.kleur||'#d3eef6'}" fill-rule="evenodd" opacity=".21"/>`}
       ${tx(88,279,tub?'In de tube, met etiket':'In de pot, met etiket',{b:true,n:15})}</g>`;
   }
   const cup=stap.vat==='cup';
   const vol=b.gedaan&&!cup&&vorig?{...na,vol:meng(vorig.vol,na.vol,zacht(pr))}:na;
   const st=cup?(b.gedaan?stap.cup:stap.cupVoor):vol;
   let s=`<ellipse cx="88" cy="254" rx="64" ry="8" fill="#d7e5ea"/>`;
-  if(cup)s+=p('M52 120L58 250H118L124 120','url(#r-glas)',S,2)+(st?inhoudCup(st):'')+[150,180,210].map(y=>p(`M106 ${y}H118`,'none','#52758b',1.1)).join('');
-  else s+=p(beker,'url(#r-glas)',S,2)+inhoud(st)+p('M27 67Q86 57 145 67M36 80Q92 90 145 80','none',S,1.6)+[99,118,137,156,175,194,213,232].map((y,i)=>p(`M${i%2?118:126} ${y}H137`,'none','#52758b',1.1)).join('');
+  if(b.r==='tandpasta'&&stap.stof==='krijt'&&!b.gedaan)s+=schaal();
+  if(cup)s+=p('M52 120L58 250H118L124 120','url(#r-glas)',S,2)+receptFoto('maatcup',51,116,74,135)+(st?inhoudCup(st):'')+[150,180,210].map(y=>p(`M106 ${y}H118`,'none','#52758b',1.1)).join('')+p('M55 126L61 244M118 130L115 244','none','#fff',2,' opacity=".8"')+`<ellipse cx="88" cy="120" rx="36" ry="4.7" fill="#fff" fill-opacity=".4" stroke="#7b9aa9"/>`;
+  else s+=p(beker,'url(#r-glas)',S,2)+receptFoto('bekerglas',26,61,121,192)+inhoud(st)+p('M27 67Q86 57 145 67M36 80Q92 90 145 80','none',S,1.6)+[99,118,137,156,175,194,213,232].map((y,i)=>p(`M${i%2?118:126} ${y}H137`,'none','#52758b',1.1)).join('')+p('M40 89V236Q40 248 51 248M141 89V235','none','#fff',2.4,' opacity=".74"')+tx(135,91,'mL',{a:'end',n:10});
   // gieten, strooien of druppelen
   if(b.gedaan&&pr<1&&stap.toevoegen){
     const a=stap.toevoegen, xv=cup?88:96;
-    if(a==='gieten')s+=p(`M${xv+22} 42L${xv+44} 30L${xv+50} 46L${xv+28} 58Z`,'#eef5f8',S,1.6)+p(`M${xv+24} 52Q${xv+8} 70 ${xv+6} ${cup?190:220}`,'none','#7fb9d0',5,' opacity=".85"');
-    if(a==='strooien')s+=p(`M${xv+14} 38H${xv+52}V44H${xv+14}Z`,'#cfd8dc',S,1.4)+Array.from({length:9},(_,i)=>c(xv+16+(i*7)%20,48+((t*90+i*19)%(cup?120:150)),1.8,'#ffffff','#8ea3ad',.7)).join('');
+    if(a==='gieten')s+=p(`M${xv+22} 42L${xv+44} 30L${xv+50} 46L${xv+28} 58Z`,'#eef5f8',S,1.6)+receptFoto('maatcup',xv+19,27,32,31,`transform="rotate(-34 ${xv+35} 42)"`)+p(`M${xv+24} 52Q${xv+8} 70 ${xv+6} ${cup?190:220}`,'none','#7fb9d0',5,' opacity=".85"');
+    if(a==='strooien')s+=p(`M${xv+14} 38H${xv+43}Q${xv+52} 34 ${xv+57} 38L${xv+54} 45H${xv+13}Q${xv+6} 43 ${xv+14} 38Z`,'url(#r-metaal)',S,1.4)+Array.from({length:9},(_,i)=>c(xv+16+(i*7)%20,48+((t*90+i*19)%(cup?120:150)),1.8,'#ffffff','#8ea3ad',.7)).join('');
     if(a==='druppelen')s+=p(`M${xv+2} 18V44`,'none',S,4)+c(xv+2,14,6,'#cfd8dc',S,1.4)+c(xv+2,52+((t*80)%(cup?110:140)),3,stap.druppel||'#f3d27a',S,.8);
   }
   // roeren
   const roer=b.gedaan&&stap.roeren&&(t-(b.sinds??-99))<6;
   if(roer){const z=Math.sin(t*7)*16;s+=p(`M${88+z} 52L${88-z*.4} ${cup?240:244}`,'none','#9ab0ba',5)+p(`M${88+z} 52L${88-z*.4} ${cup?240:244}`,'none','#f4f8fa',1.6);}
-  s+=tx(88,279,cup?'In de maatcup':(st?.label||'Leeg bekerglas'),{b:true,n:15});
+  s+=tx(88,b.r==='tandpasta'&&stap.stof==='krijt'&&!b.gedaan?287:279,cup?'In de maatcup':(st?.label||'Leeg bekerglas'),{b:true,n:15});
   return s;
 }
 function inhoudCup(st){
@@ -301,7 +310,13 @@ export function tekenRecept(b,t=0){
   const spec=lensSpec(kb,pr);
   const titelL=st.vat==='cup'?'In de maatcup':(st.vat==='tube'||st.vat==='pot')&&b.gedaan?'Klaar':'In het glas';
   const titelR=st.tandAnim?'Bij het poetsen':st.haarAnim?'Op je haar':b.gedaan?'Ingezoomd: het mengsel':'Ingezoomd: '+st.stof;
-  const defs=`<linearGradient id="r-glas" x2="0" y2="100%"><stop stop-color="#fcffff"/><stop offset=".58" stop-color="#deedf4"/><stop offset="1" stop-color="#cfe2ea"/></linearGradient>
+  const defs=`<linearGradient id="r-glas"><stop stop-color="#9abcce"/><stop offset=".07" stop-color="#f8ffff"/><stop offset=".16" stop-color="#dcecf2"/><stop offset=".64" stop-color="#fbffff"/><stop offset=".94" stop-color="#d3e7ed"/><stop offset="1" stop-color="#8fafc3"/></linearGradient>
+    <linearGradient id="r-metaal" x2="0" y2="100%"><stop stop-color="#fafcfc"/><stop offset=".38" stop-color="#a8bac2"/><stop offset=".58" stop-color="#eff6f7"/><stop offset="1" stop-color="#6c8597"/></linearGradient>
+    <linearGradient id="r-tube"><stop stop-color="#d4e4e6"/><stop offset=".36" stop-color="#fffefa"/><stop offset=".78" stop-color="#edf0ed"/><stop offset="1" stop-color="#a4bdc4"/></linearGradient>
+    <linearGradient id="r-krijt" x2="0" y2="100%"><stop stop-color="#f8faf8"/><stop offset=".44" stop-color="#e4e9e4"/><stop offset="1" stop-color="#ccd7d3"/></linearGradient>
+    <linearGradient id="r-pasta" x2="0" y2="100%"><stop stop-color="#fffff8"/><stop offset=".6" stop-color="#eae8db"/><stop offset="1" stop-color="#cacdbf"/></linearGradient>
+    <linearGradient id="r-gel" x2="0" y2="100%"><stop stop-color="#e5f7f8"/><stop offset=".4" stop-color="#c1e3ee"/><stop offset="1" stop-color="#81bdcf"/></linearGradient>
+    <radialGradient id="r-lenslicht" cx="30%" cy="20%" r="80%"><stop stop-color="#fff" stop-opacity=".48"/><stop offset=".76" stop-color="#b6dde7" stop-opacity="0"/><stop offset="1" stop-color="#28576b" stop-opacity=".17"/></radialGradient>
     <linearGradient id="r-water" x2="0" y2="100%"><stop stop-color="#def5fc"/><stop offset=".58" stop-color="#b9e1ef"/><stop offset="1" stop-color="#71b9d1"/></linearGradient>
     <clipPath id="r-lens"><circle cx="${CX}" cy="${CY}" r="${LR}"/></clipPath>`;
   const naam=b.r==='tandpasta'?{keten:'xanthaan'}:{keten:'gelvormer'};
@@ -311,7 +326,7 @@ export function tekenRecept(b,t=0){
     ${glas(kb,st,t,pr)}
     ${p('M146 162L181 137M146 191L184 174','none','#769bab',1.3)}
     <circle cx="${CX}" cy="${CY+2}" r="${LR+5}" fill="#d7e4ea"/>
-    <g clip-path="url(#r-lens)">${lens(spec,t)}</g>
+    <g clip-path="url(#r-lens)">${lens(spec,t)}<circle cx="${CX}" cy="${CY}" r="${LR}" fill="url(#r-lenslicht)"/></g>
     <circle cx="${CX}" cy="${CY}" r="${LR}" fill="none" stroke="${S}" stroke-width="2.1"/>
     ${legenda(spec,naam)}</svg>`;
 }
