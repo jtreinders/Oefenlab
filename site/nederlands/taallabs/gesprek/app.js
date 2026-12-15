@@ -88,7 +88,7 @@ function reageer(ctx, keuze, tekst, vergelijkVrij = false) {
 }
 
 lab({
-  docent: `<p>Per taal zijn er twaalf situaties op A1, A2 en B1. De leerling kiest een doel en doorloopt twee beurten. Beide openingsreacties leiden tot een eigen vervolgvraag. Een vrije invoer kan overeenkomen met een bekend voorbeeld. Andere antwoorden worden vergeleken met modelzinnen. De browser doet geen algemene taalbeoordeling en bewaart de invoer alleen zolang deze pagina open is.</p>
+  docent: `<p>Per taal zijn er dertig situaties: tien op A1, elf op A2 en negen op B1. De niveaus volgen de beschrijvingen van het ERK. De gesprekken zijn voor Oefenlab geschreven, in vier parallelle versies met plaatsen en namen uit het land van de taal. De leerling kiest een doel en doorloopt twee beurten. Beide openingsreacties leiden tot een eigen vervolgvraag. Een vrije invoer kan overeenkomen met een bekend voorbeeld. Andere antwoorden worden vergeleken met modelzinnen. De browser doet geen algemene taalbeoordeling en bewaart de invoer alleen zolang deze pagina open is.</p>
   <ul><li><a href="https://www.coe.int/en/web/common-european-framework-reference-languages">Raad van Europa · ERK, mondelinge interactie</a></li><li><a href="https://espeak-ng.github.io/espeak-ng/">eSpeak NG · synthetische voorbeeldspraak</a></li><li><a href="https://github.com/rhasspy/piper">Piper · stemmen Pim, Ronnie, Nathalie, Thorsten en Kerstin (CC0); Cori, Alba en Siwis (CC-BY 4.0); Jessica (UPMC, CC-BY-SA 4.0)</a></li></ul>`,
   kies(id, waarde) {
     if (id === 'taal') taal = waarde;
