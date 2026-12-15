@@ -92,15 +92,22 @@ async def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--gewijzigd', type=Path, help='Git-diff met repositorypaden, één per regel; zonder bestand volledige test')
     parser.add_argument('--toon-selectie', action='store_true', help='Print de routes zonder browser te starten')
+    parser.add_argument('--deel', default='1/1', help='Test alleen deel i van n (bijv. 2/3), zodat Actions parallel kan werken')
     args = parser.parse_args()
+    try:
+        deel, delen = (int(x) for x in args.deel.split('/'))
+        assert 1 <= deel <= delen
+    except (ValueError, AssertionError):
+        parser.error('--deel moet de vorm i/n hebben, met 1 <= i <= n')
     alle = paginas()
     try:
         paden = args.gewijzigd.read_text(encoding='utf-8').splitlines() if args.gewijzigd else None
     except (OSError, UnicodeError):
         paden = None
     routes, reden = selecteer(Path(ROOT), alle, paden)
-    print(f'Browserselectie: {reden}', flush=True)
-    print(f'{len(routes)} van {len(alle)} routes; homepage-no-JS blijft actief', flush=True)
+    routes = routes[deel - 1::delen]  # om-en-om verdelen: elk deel krijgt een vergelijkbare mix
+    print(f'Browserselectie: {reden}' + (f' (deel {deel} van {delen})' if delen > 1 else ''), flush=True)
+    print(f'{len(routes)} van {len(alle)} routes' + ('; homepage-no-JS blijft actief' if deel == 1 else ''), flush=True)
     if args.toon_selectie:
         print('\n'.join(routes))
         return
@@ -109,10 +116,11 @@ async def main():
     fouten, waarschuwingen = [], []
     async with async_playwright() as p:
         browser = await p.chromium.launch(executable_path=os.environ.get('CHROMIUM'), args=['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'])
-        nojs = await browser.new_page(java_script_enabled=False)
-        await nojs.goto(BASE)
-        fouten.extend(f'index.html zonder JavaScript: {f}' for f in await asyncio.wait_for(afbeeldingsfouten(nojs), 30))
-        await nojs.close()
+        if deel == 1:
+            nojs = await browser.new_page(java_script_enabled=False)
+            await nojs.goto(BASE)
+            fouten.extend(f'index.html zonder JavaScript: {f}' for f in await asyncio.wait_for(afbeeldingsfouten(nojs), 30))
+            await nojs.close()
         for rel in routes:
             for breedte in (1280, 390):
                 pg = await browser.new_page(viewport={'width': breedte, 'height': 800}, locale='nl-NL')
