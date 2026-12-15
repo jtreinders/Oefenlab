@@ -845,7 +845,7 @@ window.ONDERDELEN = [
   {
     vak: "nederlands", onderwerp: "werkwoordspelling",
     titel: "Onregelmatige werkwoorden", soort: "Lab", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
-    tekst: "Zijn, hebben, willen, kunnen en zullen: leer de vormen die je het vaakst gebruikt.",
+    tekst: "Zijn, hebben, mogen, kopen, zeggen en meer: leer de vormen die niet volgens de gewone regels gaan.", zoektekst: "Oefen zijn, hebben, willen, kunnen, zullen en mogen, en de verleden tijd van zeggen, kopen, brengen en zoeken: zei, kocht, bracht, zocht.",
     plaatje: "img/nederlands-onregelmatige-werkwoorden.jpg",
     bestand: "nederlands/spelling/onregelmatige-werkwoorden.html"
   },

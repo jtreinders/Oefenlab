@@ -41,7 +41,10 @@
       ],
       "feit": "De schoolbibliotheek sluit nu om drie uur.",
       "mening_geen_argument": "Ik vind de naam van onze schoolbibliotheek grappig.",
-      "feit_context": "controleerbaar binnen de fictieve oefensituatie"
+      "feit_context": "controleerbaar binnen de fictieve oefensituatie",
+      "toelichting": [
+        "Dan zitten sommige leerlingen nog in de les."
+      ]
     },
     {
       "herkomst": "gegenereerd",

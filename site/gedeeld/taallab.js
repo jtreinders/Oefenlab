@@ -245,7 +245,7 @@ function controleer(r, stap, invoer) {
     wat = [mist.length ? `Je mist ${mist.length} ${mist.length === 1 ? 'woord' : 'woorden'}.` : '', teveel.length ? `Dit hoort er niet bij: <span lang="${taal}">${esc(teveel.map(i => item.woorden[i].w).join(', '))}</span>.` : ''].join(' ');
   } else if (stap.vorm === 'kies') {
     goed = isGoed(item, invoer); q.gekozen = invoer; if (!goed) q.fouteOpties = [...(q.fouteOpties || []), invoer];
-    wat = `<span lang="${taal}">${esc(invoer.replace('+', ' … '))}</span> past hier niet.`;
+    wat = `Je koos <span lang="${taal}">${esc(invoer.replace('+', ' … '))}</span>. Dat past hier niet.`; // geen zin die met een kleine letter begint (#1634)
   } else {
     if (!norm(invoer)) { q.fb = { soort: 'info', html: 'Typ eerst je antwoord.' }; render(); $('#q-in')?.focus(); return; }
     const nm = stap.exact ? normExact : norm;
