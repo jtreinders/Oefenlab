@@ -37,7 +37,28 @@ function fish(c,thin=false,cod=false){return `<path d="M13 32Q${thin?'42 19':'42
 art.haring=fish('#a3babe');art.spiering=fish('#b8c4ad',true);art.kabeljauw=fish('#9b9f7d',false,true);
 art.schimmel='<path d="M30 57V28h10v29Z" fill="#d6c8ae"/><path d="M8 32Q35-5 63 32Z" fill="#a17d60"/><path d="M56 58V39h6v19Z" fill="#d6c8ae"/><path d="M44 42Q60 19 77 42Z" fill="#b9916c"/>';
 art.bacterie='<g fill="#8a9c86" stroke="#586e5b" stroke-width="2"><rect x="8" y="12" width="34" height="13" rx="7" transform="rotate(25 25 19)"/><rect x="40" y="36" width="33" height="13" rx="7" transform="rotate(-25 55 42)"/></g>';
-function shape(id){return art[id]||art.gras;}
+const rasters=new Set(('bos noordzee weide stronk '+
+ 'eik struik gras bosbes muis hert konijn rups slak mees egel uil wezel vos wolf schimmel '+
+ 'fyto wier zeegras slikalg zoo mossel wadslak zeeegel rotgans haring spiering zeester krab kabeljauw zeehond bacterie '+
+ 'raaigras pinkster slootalg kroos hoornblad veldmuis oranjetip sprinkhaan watervlo poelslak regenworm stekelbaars kikker reiger weidered').split(' '));
+const aangevraagd=new Set();
+function basis(id){return art[id]||art.gras;}
+function laag(id,x,y,w,h,alternatief,fit='xMidYMax meet'){
+ if(!rasters.has(id)||typeof document==='undefined'||typeof Image==='undefined')return alternatief;
+ const src=`ecosysteemlab-beeld/${id}.webp`,key='--eco-'+id;
+ if(!aangevraagd.has(id)){
+  aangevraagd.add(id);
+  const img=new Image();
+  img.onload=()=>{
+   document.documentElement.style.setProperty(key+'-beeld','visible');
+   document.documentElement.style.setProperty(key+'-reserve','hidden');
+  };
+  img.src=src;
+ }
+ return `<g aria-hidden="true" pointer-events="none"><g style="visibility:var(${key}-reserve,visible)">${alternatief}</g><image href="${src}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="${fit}" style="visibility:var(${key}-beeld,hidden)"/></g>`;
+}
+function paint(id,x,y,w,h){return laag(id,x,y,w,h,`<g transform="translate(${x} ${y}) scale(${w/84} ${h/64})">${basis(id)}</g>`);}
+function shape(id){return paint(id,0,0,84,64);}
 function icon(id,cls='species-icon'){return `<svg class="${cls}" viewBox="0 0 84 64" aria-hidden="true">${shape(id)}</svg>`;}
-return {shape,icon,ids:Object.keys(art),add:function(id,svg){art[id]=svg;}};
+return {shape,basis,paint,laag,icon,ids:Object.keys(art),add:function(id,svg){art[id]=svg;}};
 })();

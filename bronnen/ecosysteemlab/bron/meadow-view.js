@@ -1,6 +1,6 @@
 var ECO_MEADOW_VIEW=(function(A){
 const aliases={raaigras:'gras',pinkster:'bosbes',slootalg:'fyto',hoornblad:'zeegras',veldmuis:'muis',oranjetip:'rups',watervlo:'zoo',poelslak:'slak',stekelbaars:'spiering',weidered:'bacterie'};
-Object.keys(aliases).forEach(id=>A.add(id,A.shape(aliases[id])));
+Object.keys(aliases).forEach(id=>A.add(id,A.basis(aliases[id])));
 A.add('pinkster','<path d="M41 59V13m0 28L22 32m19-1 17-9" stroke="#568055" stroke-width="3"/><g fill="#d0a3c3" stroke="#aa7e9f" stroke-width="1"><circle cx="35" cy="11" r="6"/><circle cx="46" cy="11" r="6"/><circle cx="35" cy="22" r="6"/><circle cx="46" cy="22" r="6"/></g><circle cx="40" cy="17" r="3" fill="#d8bd61"/>');
 A.add('kroos','<g fill="#6d9a52" stroke="#497a49" stroke-width="1.5"><ellipse cx="20" cy="24" rx="13" ry="9"/><ellipse cx="43" cy="34" rx="14" ry="9"/><ellipse cx="64" cy="20" rx="12" ry="9"/></g><path d="M20 33v20m23-10v14m21-28v20" stroke="#a6bba0" stroke-width="1.5"/>');
 A.add('hoornblad','<g stroke="#497e52" fill="none" stroke-width="2"><path d="M20 59L31 3M46 59L60 4M24 39L8 25m17 14 18-17M28 23L15 9m13 14L45 8M51 35L39 22m12 13 22-15M55 18L46 4m9 14L72 6"/></g>');
@@ -14,13 +14,20 @@ const missions=[
 {id:'oever',hab:'weide',mode:'complex',name:'9 · Bescherm de sloot',level:'Land en water · vergelijken',target:'hoornblad',rounds:6,ctl:{mens:.6,regen:1.5,buffer:true},compare:'buffer',intro:'Geef mest bij veel regen, met een onbemeste oeverstrook. Er loopt tegelijk een identieke proef zonder oeverstrook. Vergelijk hoeveel stikstof naar de sloot gaat.',predict:'Wat verwacht je bij hoornblad in jouw proef ten opzichte van zijn beginwaarde?',why:'Wat doet de oeverstrook in dit model?',answers:['Hij vernietigt alle stikstofatomen.','Hij remt het transport naar de sloot; meer stikstof blijft op het land.','Hij verandert stikstof rechtstreeks in zuurstof.'],correct:1,hint:'Vergelijk de totale stikstoftransporten. Minder afspoeling betekent niet dat de stikstof verdwenen is.'},
 {id:'beheer',hab:'weide',mode:'complex',name:'10 · Opbrengst én natuur',level:'Beheeruitdaging',target:'pinkster',rounds:6,challenge:true,compare:'mest',intro:'Kies bemesting, maaibeheer en een oeverstrook. Doel na zes jaar: minstens 10% meer geoogste grasbiomassa dan dezelfde proef zonder mest; pinksterbloem minstens 50%, hoornblad minstens 70%, zuurstof nooit onder 50%. Deze drempels zijn speldoelen, geen ecologische normen.',predict:'Wat verwacht je bij pinksterbloem na zes jaar?',why:'Welke afweging hoort bij dit beheer?',answers:['Maximale bemesting helpt altijd elke soort.','Maaien haalt alleen koolstof weg en nooit stikstof.','Bemesting, lichtconcurrentie, afvoer door maaien en transport naar de sloot werken samen.'],correct:2,hint:'Probeer weinig mest, beperkt maaien en een oeverstrook. Vergelijk de uitkomst met de onbemeste proef. Je kunt opnieuw beginnen.'}
 ];
-function draw(s,button,arrows){let m=s.model,ratio=id=>s.B[m.idx[id]]/m.P[m.idx[id]].B0;let grass=ratio('raaigras'),flowers=ratio('pinkster'),alg=ratio('slootalg'),duck=ratio('kroos'),weed=ratio('hoornblad');let art='<rect width="1000" height="245" fill="#e9efdf"/><path d="M0 122Q280 109 480 128L550 245H0Z" fill="#b2c38d"/><path d="M485 140H1000V245H550Z" fill="'+(alg>1.5?'#92ad94':'#a7c7c4')+'"/><path d="M550 229Q790 207 1000 230V245H550Z" fill="#b3ab87"/>';
-for(let i=0;i<Math.min(28,Math.round(grass*13));i++)art+=`<g transform="translate(${12+i*37%470} ${160+(i%3)*15}) scale(.48)">${A.shape('raaigras')}</g>`;
-for(let i=0;i<Math.min(12,Math.round(flowers*8));i++)art+=`<g transform="translate(${25+i*57} ${125+(i%2)*18}) scale(.65)">${A.shape('pinkster')}</g>`;
-for(let i=0;i<Math.min(14,Math.round(weed*8));i++)art+=`<g transform="translate(${570+i*30} 190) scale(.65)">${A.shape('hoornblad')}</g>`;
-for(let i=0;i<Math.min(14,Math.round(duck*4));i++)art+=`<g transform="translate(${560+i*29} 128) scale(.55 .4)">${A.shape('kroos')}</g>`;
-art+=button('reiger',440,75,100)+button('veldmuis',95,178,60)+button('kikker',375,181,65)+button('regenworm',245,204,65)+button('oranjetip',150,144,48)+button('stekelbaars',750,172,70)+button('pinkster',295,130,60);
-if(s.controls.buffer)art+='<path d="M461 134L513 240" stroke="#6e945c" stroke-width="15"/><text x="355" y="118" font-size="14" fill="#395a37">Onbemeste oeverstrook</text>';
+function draw(s,button,arrows,beeld){let m=s.model,ratio=id=>s.B[m.idx[id]]/m.P[m.idx[id]].B0;let grass=ratio('raaigras'),flowers=ratio('pinkster'),alg=ratio('slootalg'),duck=ratio('kroos'),weed=ratio('hoornblad');
+const {landscape,paint,bloom}=beeld;
+let art=landscape('weide','<rect width="1000" height="245" fill="#e9efdf"/><path d="M0 89H560L618 245H0Z" fill="#b2c38d"/><path d="M568 130H872V245H618Z" fill="#a7c7c4"/>');
+art+=bloom('M617 132H887L848 245H661Z',alg,1.5);
+const mowing=s.meadowReport.mowC>0?s.controls.maaien:0;
+for(let i=0;i<Math.min(28,Math.round(grass*13));i++){const h=35-26*mowing;art+=paint('gras',12+i*37%524,147+(i%3)*14-h,41,h);}
+for(let i=0;i<Math.min(12,Math.round(flowers*8));i++)art+=paint('pinkster',25+i*57%510,102+(i%2)*20,44,49);
+for(let i=0;i<Math.min(14,Math.round(weed*8));i++)art+=paint('hoornblad',635+i*17%190,167+(i%3)*8,48,57);
+for(let i=0;i<Math.min(14,Math.round(duck*4));i++)art+=paint('kroos',626+i*23%210,116+(i%2)*3,34,18);
+art+=button('reiger',802,49,121,125)+button('veldmuis',94,117,54,38)+button('kikker',521,106,65,41)+button('regenworm',214,181,64,43)+button('oranjetip',147,66,54,42)+button('stekelbaars',717,162,94,41)+button('pinkster',294,98,62,69);
+if(s.controls.buffer){
+ for(let i=0;i<8;i++)art+=paint('gras',522+i*9,88+i*9,30,44);
+ art+='<rect x="375" y="86" width="164" height="23" rx="5" fill="#fff"/><text x="384" y="102" font-size="13" fill="#304d25">Onbemeste oeverstrook</text>';
+}
 if(arrows){const n=s.meadowReport.runoff;art+=`<path d="M300 75Q480 45 650 104" stroke="#785998" stroke-width="4" fill="none"/><path d="M650 104L631 99 642 88Z" fill="#785998"/><rect x="325" y="40" width="330" height="25" rx="5" fill="#fff"/><text x="335" y="58" font-size="14" fill="#5d4078">Stikstof naar sloot: ${n.toFixed(1)} kg N/ha per ronde</text>`;}
 const text=`Gras ${Math.round(grass*100)}% · pinksterbloem ${Math.round(flowers*100)}% · kroos ${Math.round(duck*100)}% · hoornblad ${Math.round(weed*100)}% van de start. Zuurstof in sloot ${Math.round(s.o2)}%. Stikstoftransport is alleen zichtbaar als uitleglaag.`;return {art,text};}
 function stats(s,box){const r=s.meadowReport;box.innerHTML=`<dl class="meadow-dl"><dt>Beschikbaar in bodem</dt><dd>${s.land.nit.toFixed(1)} kg N/ha</dd><dt>Beschikbaar in sloot</dt><dd>${s.water.nit.toFixed(1)} kg N/ha</dd><dt>Mestgift deze ronde</dt><dd>${r.mestN.toFixed(1)} kg N/ha</dd><dt>Naar sloot deze ronde</dt><dd>${r.runoff.toFixed(1)} kg N/ha</dd><dt>Naar sloot sinds start</dt><dd>${s.meadowTotals.runoff.toFixed(1)} kg N/ha</dd><dt>Geoogst gras sinds start</dt><dd>${s.meadowTotals.grassYield.toFixed(1)} kg C/ha</dd></dl><p class="small">Afvoer door maaien bevat ook stikstof. Kijk bij Kringlopen voor de volledige stoffenbalans.</p>`;}

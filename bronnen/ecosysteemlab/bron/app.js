@@ -39,21 +39,40 @@ function comparison(st,m){const ref=pr.reference;let html=`<div class="result"><
 function feedback(html){const el=$('researchFeedback'),k=html.trim()[0];el.hidden=false;el.className='research-feedback '+(k==='✗'?'is-fout':k==='!'?'is-hint':'is-goed');el.innerHTML=html;}
 function resultTable(st,m){const round=m.predictRound||m.rounds,obs=st.history.find(h=>h.ronde===Math.min(st.ronde,round)),i=st.model.idx[m.target],base=st.model.P[i].B0,found=direction(obs.B[i],base);return `<div class="result"><b>Waarneming bij ${st.model.P[i].naam}</b><p>Ronde ${obs.ronde}: ${Math.round(obs.B[i]/base*100)}% van de beginbiomassa. ${obs.ronde===round?'Je voorspelde: '+({meer:'toename',gelijk:'ongeveer gelijk',minder:'afname'}[pr.prediction])+'. De uitkomst is '+({meer:'een toename',gelijk:'ongeveer gelijk',minder:'een afname'}[found])+'.':'Dit is een tussenstand.'}</p>${m.id==='algen'?`<p>Laagste zuurstofwaarde deze ronde: <b>${Math.round(st.lastReport.o2min)}%</b>. Kijk ook naar eerdere rondes: een korte daling kan aan het einde van een ronde al deels hersteld zijn.</p>`:''}</div>`;}
 function ratio(id){const st=U.G.st;return st.B[st.model.idx[id]]/st.model.P[st.model.idx[id]].B0;}
-function speciesButton(id,x,y,size=64){const st=U.G.st,i=st.model.idx[id],p=st.model.P[i],r=ratio(id);if(!r)return '';return `<g role="button" tabindex="0" class="scene-species" data-species="${i}" aria-label="${p.naam}: ${Math.round(r*100)} procent van de start" transform="translate(${x} ${y})"><title>${p.naam} · ${Math.round(r*100)}%</title><rect x="-3" y="-3" width="${size+6}" height="${size*.76+6}" rx="8" fill="#fff" fill-opacity=".04"/><g transform="scale(${size/84})" opacity="${Math.max(.3,Math.min(1,r))}">${A.shape(id)}</g></g>`;}
+const paint=A.paint;
+function landscape(hab,fallback){return A.laag(hab,0,0,1000,245,fallback,'none');}
+function speciesButton(id,x,y,w=64,h=w*.76){
+const st=U.G.st,i=st.model.idx[id],p=st.model.P[i],r=ratio(id);if(!r)return '';
+const pct=Math.round(r*100);
+return `<g role="button" tabindex="0" class="scene-species" data-species="${i}" aria-label="${p.naam}: ${pct} procent van de start"><title>${p.naam} · ${pct}%</title><rect x="${x-3}" y="${y-3}" width="${w+6}" height="${h+6}" rx="7" fill="#fff" fill-opacity="0"/><g opacity="${Math.max(.34,Math.min(1,r))}">${paint(id,x,y,w,h)}</g></g>`;
+}
+function bloom(path,ratio,threshold){return ratio>threshold?`<path d="${path}" fill="#58782e" opacity="${Math.min(.62,.27+(ratio-threshold)*.12)}" pointer-events="none"/>`:'';}
 function scene(){if(!U.G.st||busy)return;const focused=document.activeElement;const restoreFocus=focused&&focused.dataset.species!==undefined?{id:focused.dataset.species,parent:focused.closest('#scene')?'scene':'speciesList'}:null;const st=U.G.st,isBos=st.hab==='bos';let art='',txt='';
-if(isBos){const trees=ratio('eik'),grass=ratio('gras');art='<rect width="1000" height="245" fill="#e7f0e2"/><path d="M0 152Q260 115 520 151T1000 137V245H0Z" fill="#c4d3a7"/>';
-for(let i=0;i<9;i++){let x=25+i*107;if(i<Math.round(Math.min(trees,1)*9)){let scale=1;art+=`<path d="M${x+41} 169v-70" stroke="#78553b" stroke-width="7"/>`;art+=`<g role="button" tabindex="0" class="scene-species" data-species="${st.model.idx.eik}" aria-label="Eik" transform="translate(${x} ${112-50*scale}) scale(${scale})"><title>Eik</title><rect width="84" height="64" fill="white" fill-opacity="0"/>${A.shape('eik')}</g>`;}else art+=`<path d="M${x+31} 167h20v10h-20Z" fill="#967454"/>`;}
-art+=`<path d="M0 212Q250 185 500 219T1000 204V245H0Z" fill="${grass<.6?'#baa36d':'#9fb984'}"/>`;
-for(let i=0;i<Math.round(Math.min(grass,2)*16);i++)art+=`<g transform="translate(${i*61%950} 202) scale(.45)">${A.shape('gras')}</g>`;
-art+=speciesButton('hert',220,125,84)+speciesButton('vos',670,169,75)+speciesButton('wolf',830,157,84)+speciesButton('konijn',400,176,64)+speciesButton('mees',128,78,52)+speciesButton('uil',890,68,55)+speciesButton('bosbes',510,172,60)+speciesButton('rups',540,143,45);
-txt=`Eiken ${Math.round(trees*100)}% · grassen en kruiden ${Math.round(grass*100)}% van de start. ${grass<.6?'De lage begroeiing is sterk afgenomen.':''} ${trees<.6?'Er staan minder boomkronen.':''}`;
-}else if(st.hab==='weide'){const meadow=ECO_MEADOW_VIEW.draw(st,speciesButton,$('flowLayer').checked);art=meadow.art;txt=meadow.text;ECO_MEADOW_VIEW.stats(st,$('meadowStats'));}else{const algae=ratio('fyto'),veg=ratio('zeegras'),oxygen=st.o2;art='<rect width="1000" height="245" fill="#e7eff0"/><path d="M0 52Q55 42 110 52T220 52T330 52T440 52T550 52T660 52T770 52T880 52T1000 52V245H0Z" fill="'+(algae>1.6?'#8ba995':'#a9ccd0')+'"/><path d="M0 52Q80 26 192 58L238 76H0Z" fill="#d9c9a3"/><path d="M0 214Q300 187 590 217T1000 203V245H0Z" fill="#c7ba97"/>';
-for(let i=0;i<Math.round(Math.min(veg,2)*9);i++)art+=`<g transform="translate(${260+i*38} 168) scale(.65)">${A.shape('zeegras')}</g>`;
-for(let i=0;i<Math.round(Math.min(ratio('wier'),2)*4);i++)art+=`<g transform="translate(${750+i*43} 155) scale(.8)">${A.shape('wier')}</g>`;
-art+=speciesButton('zeehond',64,12,75)+speciesButton('rotgans',155,13,55)+speciesButton('kabeljauw',600,93,95)+speciesButton('haring',360,88,65)+speciesButton('spiering',480,133,65)+speciesButton('mossel',93,193,50)+speciesButton('krab',190,188,53)+speciesButton('zeester',660,190,48)+speciesButton('zeeegel',835,192,45);
-art+='<rect x="12" y="82" width="180" height="96" rx="9" fill="#f7faf4" stroke="#71877b"/><text x="23" y="99" fill="#344f49" font-size="13">Plankton · sterk vergroot</text>'+speciesButton('fyto',25,108,65)+speciesButton('zoo',108,108,65);
-if(oxygen<50)art+=`<rect x="230" y="198" width="740" height="35" rx="8" fill="none" stroke="#976131" stroke-width="2" stroke-dasharray="6 4"/><rect x="700" y="211" width="273" height="24" fill="#fff5df"/><text x="709" y="228" font-size="14" fill="#78501c">Meetwaarde: weinig zuurstof (${Math.round(oxygen)}%)</text>`;
-txt=`Fytoplankton ${Math.round(algae*100)}% · zeegras ${Math.round(veg*100)}% van de start. Zuurstof nu ${Math.round(oxygen)}%${st.lastReport?', minimum afgelopen ronde '+Math.round(st.lastReport.o2min)+'%':''}. ${algae>1.6?'De algen maken het water groener.':''} Zuurstoftekort, verzuring en microplastics zijn niet rechtstreeks zichtbaar.`;
+if(isBos){
+ const trees=ratio('eik'),grass=ratio('gras');
+ art=landscape('bos','<rect width="1000" height="245" fill="#d9e8ba"/><path d="M0 152Q260 115 520 151T1000 137V245H0Z" fill="#9fb984"/>');
+ const xs=[28,130,243,344,473,582,686,798,900],order=[0,5,2,7,3,8,1,6,4];
+ const activeTrees=Math.round(Math.min(trees,1)*9);
+ for(let i=0;i<xs.length;i++) {
+   let x=xs[i],base=155+(i%3)*7;
+   art+=order[i]<activeTrees?speciesButton('eik',x,base-108,105,108):A.laag('stronk',x+34,base-20,34,25,`<path d="M${x+39} ${base-12}h20v12h-20Z" fill="#967454"/>`);
+ }
+ if(grass<.6)art+='<path d="M0 215Q180 194 365 209T720 201T1000 211V245H0Z" fill="#886b34" opacity=".34" pointer-events="none"/>';
+ for(let i=0;i<Math.round(Math.min(grass,2)*16);i++)art+=paint('gras',i*61%950,183+(i%3)*14,44,32);
+ art+=speciesButton('hert',218,108,105,100)+speciesButton('vos',660,161,96,59)+speciesButton('wolf',830,146,101,68)+speciesButton('konijn',386,166,63,54)+speciesButton('mees',124,50,54)+speciesButton('uil',884,46,54)+speciesButton('bosbes',505,168,62,54)+speciesButton('rups',568,166,47,37);
+ txt=`Eiken ${Math.round(trees*100)}% · grassen en kruiden ${Math.round(grass*100)}% van de start. ${grass<.6?'De lage begroeiing is sterk afgenomen.':''} ${trees<.6?'Er staan minder boomkronen.':''}`;
+}else if(st.hab==='weide'){
+ const meadow=ECO_MEADOW_VIEW.draw(st,speciesButton,$('flowLayer').checked,{landscape,paint,bloom});art=meadow.art;txt=meadow.text;ECO_MEADOW_VIEW.stats(st,$('meadowStats'));
+}else{
+ const algae=ratio('fyto'),veg=ratio('zeegras'),oxygen=st.o2;
+ art=landscape('noordzee','<rect width="1000" height="245" fill="#e7eff0"/><path d="M0 95H1000V245H0Z" fill="#a9ccd0"/><path d="M0 74L238 93H0Z" fill="#d9c9a3"/><path d="M0 214Q300 187 590 217T1000 203V245H0Z" fill="#c7ba97"/>');
+ art+=bloom('M0 101Q170 95 350 100T700 101T1000 102V245H0Z',algae,1.6);
+ for(let i=0;i<Math.round(Math.min(veg,2)*9);i++)art+=paint('zeegras',255+i*34,177-(i%3)*7,59,61);
+ for(let i=0;i<Math.round(Math.min(ratio('wier'),2)*4);i++)art+=paint('wier',747+i*29,170-(i%2)*10,62,67);
+ art+=speciesButton('zeehond',58,25,118,61)+speciesButton('rotgans',182,37,48,44)+speciesButton('kabeljauw',570,110,157,58)+speciesButton('haring',302,109,91,36)+speciesButton('spiering',443,155,83,29)+speciesButton('mossel',102,205,61,32)+speciesButton('krab',181,201,57,38)+speciesButton('zeester',634,198,58,43)+speciesButton('zeeegel',835,193,51,42);
+ art+='<rect x="12" y="106" width="180" height="87" rx="9" fill="#f7faf4" stroke="#71877b"/><text x="23" y="125" fill="#344f49" font-size="13">Plankton · sterk vergroot</text>'+speciesButton('fyto',25,132,65)+speciesButton('zoo',108,132,65);
+ if(oxygen<50)art+=`<rect x="230" y="198" width="740" height="35" rx="8" fill="none" stroke="#976131" stroke-width="2" stroke-dasharray="6 4" pointer-events="none"/><rect x="700" y="211" width="273" height="24" fill="#fff5df" pointer-events="none"/><text x="709" y="228" font-size="14" fill="#78501c" pointer-events="none">Meetwaarde: weinig zuurstof (${Math.round(oxygen)}%)</text>`;
+ txt=`Fytoplankton ${Math.round(algae*100)}% · zeegras ${Math.round(veg*100)}% van de start. Zuurstof nu ${Math.round(oxygen)}%${st.lastReport?', minimum afgelopen ronde '+Math.round(st.lastReport.o2min)+'%':''}. ${algae>1.6?'De algen maken het water groener.':''} Zuurstoftekort, verzuring en microplastics zijn niet rechtstreeks zichtbaar.`;
 }
 $('scene').innerHTML=`<svg viewBox="0 0 1000 245" role="group" aria-label="${isBos?'Boslandschap':st.hab==='weide'?'Weide en sloot':'Doorsnede van de Noordzeekust'}">${art}</svg>`;$('sceneStatus').textContent=txt;const sceneKey=st.hab+':'+st.ronde+':'+active;if(motion&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&savedScene!==null&&savedScene!==sceneKey)$('scene').firstChild.classList.add('scene-enter');savedScene=sceneKey;
 $('speciesList').innerHTML=st.model.P.map((p,i)=>`<button type="button" class="species-choice" data-species="${i}" aria-pressed="${U.G.sel===i}">${A.icon(p.id)}<span>${p.naam}<small>${st.extinct[i]?'lokaal uitgestorven':Math.round(st.B[i]/p.B0*100)+'%'}</small></span></button>`).join('');
@@ -63,7 +82,15 @@ if(restoreFocus){const replacement=$(restoreFocus.parent).querySelector('[data-s
 const ids=U.G.sel!==null&&U.G.sel!=='dec'?[U.G.sel]:st.model.P.map((p,i)=>i);
 $('chartTable').innerHTML='<table><caption>Biomassa in % van de start · laatste tien meetmomenten</caption><thead><tr><th>Soort</th>'+st.history.slice(-10).map(h=>'<th>R'+h.ronde+'</th>').join('')+'</tr></thead><tbody>'+ids.map(i=>'<tr><th>'+st.model.P[i].naam+'</th>'+st.history.slice(-10).map(h=>'<td>'+Math.round(h.B[i]/st.model.P[i].B0*100)+'%</td>').join('')+'</tr>').join('')+'</tbody></table>';
 }
-function init(){$('flowLayer').onchange=scene;$('motionToggle').onclick=()=>{motion=!motion;$('motionToggle').textContent=motion?'Overgangen uitzetten':'Overgangen aanzetten';$('motionToggle').setAttribute('aria-pressed',motion);if(!motion)$('scene').querySelectorAll('.scene-enter').forEach(n=>n.classList.remove('scene-enter'));};document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>tab(b.dataset.tab));$('uitleg').querySelector('.dlg-body').insertAdjacentHTML('afterbegin','<section class="worked-example"><h3>Voorbeeld: boskap werkt door</h3><div class="example-chain">'+A.icon('eik')+'<b>Eik →</b>'+A.icon('rups')+'<b>Rups →</b>'+A.icon('mees')+'<b>Koolmees</b></div><p>Na boskap is er minder blad beschikbaar. Dat kan leiden tot minder rupsen en daarna minder voedsel voor koolmezen. De uitkomst hangt ook af van ander voedsel en andere predatoren. Onderzoek 2 laat je dit volgen.</p><p><b>Zo lees je 49%:</b> de biomassa is 49% van de beginwaarde, dus 51% lager. Dit zegt niet dat er precies 51% minder dieren zijn.</p></section>');$('uitleg').insertAdjacentHTML('beforeend','<p class="small muted">Bron voor de uitleg over energieoverdracht: OpenStax, Biology 2e, §46.2. De populaties en effectgroottes zijn vereenvoudigde modelwaarden, geen voorspellingen voor een echt gebied.</p>');
+function init(){document.querySelectorAll('.hab-card').forEach(card=>{
+const icon=card.querySelector('svg');
+if(!icon)return;
+const photo=new Image();
+photo.alt='';
+photo.className='eco-hab-preview';
+photo.onload=()=>icon.replaceWith(photo);
+photo.src=`ecosysteemlab-beeld/${card.dataset.hab}.webp`;
+});$('flowLayer').onchange=scene;$('motionToggle').onclick=()=>{motion=!motion;$('motionToggle').textContent=motion?'Overgangen uitzetten':'Overgangen aanzetten';$('motionToggle').setAttribute('aria-pressed',motion);if(!motion)$('scene').querySelectorAll('.scene-enter').forEach(n=>n.classList.remove('scene-enter'));};document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>tab(b.dataset.tab));$('uitleg').querySelector('.dlg-body').insertAdjacentHTML('afterbegin','<section class="worked-example"><h3>Voorbeeld: boskap werkt door</h3><div class="example-chain">'+A.icon('eik')+'<b>Eik →</b>'+A.icon('rups')+'<b>Rups →</b>'+A.icon('mees')+'<b>Koolmees</b></div><p>Na boskap is er minder blad beschikbaar. Dat kan leiden tot minder rupsen en daarna minder voedsel voor koolmezen. De uitkomst hangt ook af van ander voedsel en andere predatoren. Onderzoek 2 laat je dit volgen.</p><p><b>Zo lees je 49%:</b> de biomassa is 49% van de beginwaarde, dus 51% lager. Dit zegt niet dat er precies 51% minder dieren zijn.</p></section>');$('uitleg').insertAdjacentHTML('beforeend','<p class="small muted">Bron voor de uitleg over energieoverdracht: OpenStax, Biology 2e, §46.2. De populaties en effectgroottes zijn vereenvoudigde modelwaarden, geen voorspellingen voor een echt gebied.</p>');
 $('simHost').insertAdjacentHTML('beforeend','<p id="saveNote" class="small muted">Je spel en onderzoeksvoortgang worden alleen op dit apparaat bewaard.</p>');
 $('btnStart').addEventListener('click',()=>{U.G.oldLog=[];free=snapshot();scene();persist();});
 // Keep selection, chart and pending event snapshots current after the original handlers.
