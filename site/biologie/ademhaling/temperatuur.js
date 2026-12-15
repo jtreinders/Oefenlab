@@ -1,4 +1,5 @@
 import { streef, warmtebalans, temperatuurStap } from './temperatuur-model.js';
+import { lichaam } from './temperatuur-beeld.js';
 import { getal, grafiek, svg } from '../biologie-proeven/beeld.js';
 import { keuze, knop, schuif, startProef } from '../biologie-proeven/proef.js';
 
@@ -10,51 +11,6 @@ const vetNamen = { dun:'Dun', gemiddeld:'Gemiddeld', dik:'Dik' };
 const kledingNamen = { geen:'Geen (zwemkleding)', zomer:'Zomerkleding', winter:'Winterjas en muts' };
 const kern = s => s.reeks.at(-1);
 const meetStop = s => s.reeks.length > 60 || kern(s) <= 34 || kern(s) >= 40;
-
-function lichaam(b, s = {}) {
-  const wijder = 6 + 13*b.warm - 3*b.koud;
-  const zweet = b.warm > 0.02 ? `<path d="M383 105q-18-14 0-35q18 21 0 35ZM409 105q-10-10 0-23q10 13 0 23Z" fill="#6ba6c8" stroke="#1b5b79" stroke-width="2"/>` : '';
-  // Spieren in de armen; bij rillen trillen ze (korte streepjes ernaast).
-  const spieren = `<ellipse cx="70" cy="222" rx="9" ry="25" transform="rotate(24 70 222)" fill="#bd796b" stroke="#9c574c" stroke-width="2"/>
-    <ellipse cx="208" cy="226" rx="9" ry="25" transform="rotate(-20 208 226)" fill="#bd796b" stroke="#9c574c" stroke-width="2"/>`;
-  const tril = b.koud > 0.02 ? '<path d="M45 200l-7 5 7 5-7 5M90 236l7 5-7 5 7 5M186 200l-7 5 7 5-7 5M232 230l7 5-7 5 7 5" fill="none" stroke="#73551f" stroke-width="3"/>' : '';
-  const kippenvel = b.koud > 0.02 ? '<path d="M318 131q5-9 10 0M352 133q5-9 10 0M430 131q5-9 10 0M470 133q5-9 10 0M506 131q5-9 10 0" fill="#d78d74" stroke="#9b6254" stroke-width="2"/>' : '';
-  const vetDikte = { dun: 10, gemiddeld: 20, dik: 30 }[s.vet || 'gemiddeld'];
-  const kleding = s.kleding || 'zomer';
-  const kleur = { zomer: '#6d97bf', winter: '#4c5d74' }[kleding];
-  const lijf = 'M173 115c-1 16-9 22-4 36l27 10c17 10 27 47 35 81l13 51h-37l-23-73-1 92H90l2-92-25 73H29l15-56c10-36 17-62 35-75l27-11c5-7 3-27-2-42-9-24 0-50 17-61 16-11 38-9 50 0 13 9 15 21 15 35l12 15-12 8c0 11-4 16-13 9Z';
-  const kleren = kleur ? `<clipPath id="kleren">${kleding === 'winter' ? '<rect x="20" y="152" width="240" height="200"/>' :
-    '<rect x="30" y="152" width="220" height="62"/><rect x="88" y="152" width="100" height="200"/>'}</clipPath>
-    <path d="${lijf}" clip-path="url(#kleren)" fill="${kleur}" fill-opacity=".82" stroke="#33465b" stroke-width="2"/>` : '';
-  return svg('Schema met de hypothalamus als klein gebied in de hersenen, spieren in de armen en een uitvergrote huid met zweetklier, huidbloedvat en vetlaag.', `
-    <defs><linearGradient id="huid" x2="0.9" y2="1"><stop stop-color="#f8ddd0"/><stop offset="1" stop-color="#d79c84"/></linearGradient>
-      <linearGradient id="dermis" x2="0" y2="1"><stop stop-color="#f1c098"/><stop offset="1" stop-color="#f8e5bb"/></linearGradient>
-      <marker id="signaal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0l10 5-10 5Z" fill="#215f55"/></marker></defs>
-    <rect width="560" height="340" rx="12" fill="#f3f5ef"/>
-    <path d="${lijf}" fill="url(#huid)" stroke="#88584e" stroke-width="2.6"/>
-    ${kleren}
-    <path d="M112 92c-6-14 0-31 13-38 9-5 24-5 35 1 11 6 16 15 13 24-4 13-15 17-23 21l-7 15c-10-5-11-16-16-18-7 0-11-1-15-5Z" fill="#eedfe2" stroke="#9a8790" stroke-width="2"/>
-    <path d="M118 66q8 1 7 9m9-16q9 7 3 14m13-12q-3 13 7 15m-34 7q8 6 13-4m9-4q-3 7 3 13" fill="none" stroke="#b7a3ab" stroke-width="2"/>
-    <ellipse cx="146" cy="94" rx="8" ry="6" fill="#7b3f8c" stroke="white" stroke-width="1.5"/>
-    <path d="M140 90L92 23H22" stroke="#215f55" fill="none" stroke-width="2"/>
-    <text x="20" y="21" font-size="16" font-weight="700">Hypothalamus</text>
-    <path d="M146 104Q150 136 128 162L86 198" fill="none" stroke="#215f55" stroke-dasharray="4 4" stroke-width="2" marker-end="url(#signaal)"/>
-    ${spieren}${tril}
-    <text x="14" y="160" font-size="17">Spieren</text><path d="M44 166L62 198" stroke="#384550"/>
-    <path d="M170 112Q264 107 327 152" fill="none" stroke="#215f55" stroke-dasharray="4 4" stroke-width="2" marker-end="url(#signaal)"/>
-    <rect x="294" y="113" width="247" height="178" rx="14" fill="url(#dermis)" stroke="#9b6254" stroke-width="2"/>
-    <path d="M295 ${291-vetDikte}H540V277q0 14-14 14H308q-14 0-14-14Z" fill="#f6dc7a" stroke="#b89332"/>
-    <path d="M295 134q30 10 58 0t59 0t60 0t68 0v-10q0-10-12-10H306q-12 0-12 12Z" fill="#d78d74" stroke="#9b6254"/>
-    ${kippenvel}
-    <path d="M383 115v52q29 23 0 28q-26-3-18 17t36 5q18-17-2-26" fill="none" stroke="#325a87" stroke-width="4" stroke-linecap="round"/>
-    ${zweet}
-    <path d="M314 ${251-vetDikte*0.4}C358 ${253-vetDikte*0.4} 357 ${226-vetDikte*0.4} 396 ${228-vetDikte*0.4}S461 ${245-vetDikte*0.4} 522 ${237-vetDikte*0.4}" fill="none" stroke="#aa514f" stroke-width="${wijder}" stroke-linecap="round"/>
-    <text x="312" y="166" font-size="17">Huid</text><text x="526" y="183" font-size="16" text-anchor="end">Zweetklier</text>
-    <path d="M457 186L405 198" stroke="#384550"/><text x="526" y="${265-vetDikte*0.4}" font-size="16" text-anchor="end">Huidbloedvat</text>
-    <text x="306" y="${287 - Math.max(0, vetDikte - 18) / 2}" font-size="14">Vetlaag</text>
-    <text x="277" y="324" text-anchor="middle" font-size="16">Zenuwsignalen sturen huid en spieren aan</text>
-  `,560,340);
-}
 
 function energieBeeld(b) {
   const omgeving = Math.max(0,-b.droog);
@@ -261,9 +217,9 @@ startProef({
   lessen:[
     {naam:'Warm blijven en afkoelen (basis)',stappen:[
       ['Je lichaam is 37 °C','<p>De kern van je lichaam is ongeveer 37 °C. Een klein gebied onder in je hersenen houdt dat zo: de <strong>hypothalamus</strong>. In het beeld is dat het paarse vlekje.</p>',{}],
-      ['In de kou','<p>Je huidvaten worden smaller. Er gaat minder warm bloed naar je huid. Je krijgt kippenvel en je spieren gaan <strong>rillen</strong>. Rillen maakt warmte.</p>',koud(8)],
+      ['In de kou','<p>Je huidvaten worden smaller. Er gaat minder warm bloed naar je huid. Je krijgt kippenvel en je spieren gaan <strong>rillen</strong>. Rillen maakt warmte.</p><details class="temperatuur-foto"><summary>Kippenvel op een onderarm</summary><figure><img src="temperatuurregeling-beeld/kippenvel.webp" alt="Close-up van huid met kleine bultjes en rechtopstaande haartjes." loading="lazy" decoding="async" width="720" height="658"><figcaption>De haartjes staan rechtop. Je ziet bultjes waar de kleine haarspiertjes trekken. <small><a href="https://commons.wikimedia.org/wiki/File:2003-09-17_Goose_bumps.jpg">Ildar Sagdejev (Specious)</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a> · verkleind, WebP</small></figcaption></figure></details>',koud(8)],
       ['Vet en kleding','<p>Een <strong>vetlaag</strong> onder je huid isoleert: je verliest minder warmte. Kleding doet hetzelfde. Kijk naar de dikke gele laag en de winterjas.</p>',koud(8,{vet:'dik',kleding:'winter'})],
-      ['Bij warmte en sporten','<p>Je huidvaten worden wijder. Er gaat meer bloed naar je huid: je krijgt een rood hoofd. Je <strong>zweet</strong>. Als het zweet verdampt, koelt je huid af.</p>',sport(12)]
+      ['Bij warmte en sporten','<p>Je huidvaten worden wijder. Er gaat meer bloed naar je huid: je krijgt een rood hoofd. Je <strong>zweet</strong>. Als het zweet verdampt, koelt je huid af.</p><details class="temperatuur-foto"><summary>Zweetdruppels op de huid</summary><figure><img src="temperatuurregeling-beeld/zweetdruppels.webp" alt="Sterk uitvergrote huid met kleine doorzichtige zweetdruppels." loading="lazy" decoding="async" width="720" height="526"><figcaption>Druppels laten zien dat iemand zweet. Pas als het zweet verdampt, helpt het de huid af te koelen. <small><a href="https://commons.wikimedia.org/wiki/File:TranspirationPerspirationCommonsFL.jpg">Minghong</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a> · verkleind, WebP</small></figcaption></figure></details>',sport(12)]
     ]},
     {naam:'Van kou naar herstel (havo/vwo)',stappen:[
       ['De hypothalamus vergelijkt','<p>Warmte- en koudereceptoren geven informatie door. De <strong>hypothalamus</strong> in de hersenen coördineert de temperatuurregeling. In dit voorbeeld is de streefwaarde 37 °C.</p>',{...vwo,omgeving:5}],
@@ -273,7 +229,7 @@ startProef({
     {naam:'Inspanning in warme lucht (havo/vwo)',stappen:[
       ['Warmteproductie stijgt','<p>Werkende spieren zetten energie om. Een deel komt vrij als warmte. Maakt het lichaam meer warmte dan het afgeeft, dan neemt de <strong>kerntemperatuur</strong> toe.</p>',verloop({...vwo,omgeving:32,inspanning:280,zicht:'balans'},5)],
       ['Vasodilatatie en zweten','<p>Kleine bloedvaten verwijden en voeren meer warmte naar de huid. Verdamping van zweet kost energie. Die energie komt onder meer uit je huid.</p>',verloop({...vwo,omgeving:32,inspanning:280,vocht:30},20)],
-      ['Vocht remt verdamping','<p>In vochtige lucht kan minder zweet verdampen. Bij veel inspanning kan de warmteopslag positief blijven, ook als je zweet en de huidvaten verwijd zijn.</p>',verloop({...vwo,omgeving:38,inspanning:300,vocht:95,zicht:'grafiek'},38)]
+      ['Vocht remt verdamping','<p>In vochtige lucht kan minder zweet verdampen. Bij veel inspanning kan de warmteopslag positief blijven, ook als je zweet en de huidvaten verwijd zijn.</p><details class="temperatuur-foto"><summary>Een hand in zichtbaar en infrarood licht</summary><figure><img src="temperatuurregeling-beeld/thermografie-hand.webp" alt="Drie beelden: een gewone foto van een hand, een warmtebeeld van die hand en de achtergebleven warmteafdruk." loading="lazy" decoding="async" width="960" height="410"><figcaption>Het tweede beeld toont de oppervlaktetemperatuur in kunstkleuren. Rechts blijft een warmteafdruk achter. Dit meet niet de kerntemperatuur. <small><a href="https://commons.wikimedia.org/wiki/File:Mano_en_el_espectro_visible_y_en_el_infrarrojo_t%C3%A9rmico.jpg">Amfeli</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · verkleind, WebP</small></figcaption></figure></details>',verloop({...vwo,omgeving:38,inspanning:300,vocht:95,zicht:'grafiek'},38)]
     ]}
   ],
   routes:[

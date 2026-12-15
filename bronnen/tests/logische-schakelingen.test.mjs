@@ -153,3 +153,13 @@ test('na 3 fouten: het getoonde goede antwoord wordt zelf goed gerekend (audit r
     }
   }
 });
+
+test('waarheidstabel: lege vakjes tellen niet als 0 (#1594)', () => {
+  const st = {soort: 'tabel', kop: ['A', 'B', 'Q'], rijen: [[0, 0], [0, 1], [1, 0], [1, 1]], antwoord: [0, 0, 0, 1]};
+  const leeg = Q.controleer(st, [null, null, null, null]);
+  assert.ok(!leeg.ok && leeg.opnieuw, 'helemaal leeg is een vormfout, geen half-goed antwoord');
+  const deels = Q.controleer(st, [0, null, 0, 1]);
+  assert.ok(!deels.ok && deels.opnieuw && /1 vakje/.test(deels.melding));
+  assert.ok(Q.controleer(st, [0, 0, 0, 1]).ok);
+  assert.ok(!Q.controleer(st, [0, 0, 1, 1]).ok && !Q.controleer(st, [0, 0, 1, 1]).opnieuw);
+});

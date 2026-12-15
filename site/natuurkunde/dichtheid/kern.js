@@ -28,14 +28,23 @@ export const VLOEISTOFFEN={
   afwas:{naam:'afwasmiddel',lw:'het',rho:1.05,kleur:'#6ee7a0'},
   water:{naam:'water',lw:'het',rho:1.0,kleur:'#93c5fd'},
   olie:{naam:'zonnebloemolie',lw:'de',rho:0.92,kleur:'#fde047'},
-  spiritus:{naam:'spiritus',lw:'de',rho:0.8,kleur:'#c4b5fd'}
+  spiritus:{naam:'spiritus',lw:'de',rho:0.8,kleur:'#c4b5fd'},
+  melk:{naam:'melk',lw:'de',rho:1.03,kleur:'#f5eddf'},
+  ahorn:{naam:'ahornsiroop',lw:'de',rho:1.33,kleur:'#c67a38'},
+  glucose:{naam:'glucosestroop',lw:'de',rho:1.39,kleur:'#d4b377'}
 };
 export const MENGSEL_WS={id:'ws',naam:'water met spiritus',lw:'het',rho:0.9,kleur:'#b4c3fb',gemengd:true};
 export const VOORWERPEN={
-  kurk:{naam:'kurkje',rho:0.2,kleur:'#c99a66',vorm:'rond'},
-  kraal:{naam:'plastic kraaltje',rho:0.95,kleur:'#f472b6',vorm:'rond'},
-  druif:{naam:'druif',rho:1.1,kleur:'#7c3aed',vorm:'rond'},
-  moer:{naam:'ijzeren moer',rho:7.9,kleur:'#64748b',vorm:'moer'}
+  kurk:{naam:'kurkje',lw:'het',rho:0.2,kleur:'#c99a66',vorm:'rond'},
+  kraal:{naam:'plastic kraaltje',lw:'het',rho:0.95,kleur:'#f472b6',vorm:'rond'},
+  druif:{naam:'druif',lw:'de',rho:1.1,kleur:'#7c3aed',vorm:'rond'},
+  moer:{naam:'ijzeren moer',lw:'de',rho:7.9,kleur:'#64748b',vorm:'moer'},
+  pingpongbal:{naam:'pingpongbal',lw:'de',rho:0.08,kleur:'#fff7ed',vorm:'rond'},
+  flessendop:{naam:'plastic flessendop',lw:'de',rho:0.91,kleur:'#2878c6',vorm:'dop'},
+  tomaat:{naam:'cherrytomaat',lw:'de',rho:1.02,kleur:'#e64936',vorm:'rond'},
+  dobbelsteen:{naam:'acryl dobbelsteen',lw:'de',rho:1.19,kleur:'#efe6e4',vorm:'kubus'},
+  popcornkorrel:{naam:'popcornkorrel',lw:'de',rho:1.26,kleur:'#f9a825',vorm:'korrel'},
+  bout:{naam:'stalen bout',lw:'de',rho:7.85,kleur:'#7c8994',vorm:'bout'}
 };
 
 // Laagjes van boven naar onder. Water en spiritus die elkaar raken mengen tot één laag.
