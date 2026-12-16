@@ -6905,7 +6905,7 @@
   },
   {
     "id": "temperatuurregeling-grote-reacties",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-16",
     "titel": "Temperatuurregeling: zie zweten, kippenvel en rillen van dichtbij",
     "omschrijving": "Vier grote interactieve detailbeelden tonen hoe je zweet, haartjes overeind gaan, spieren rillen en huidvaten veranderen. Vergelijk de start met de echte modeltoestand na vijf of tien minuten, onderzoek droge en vochtige lucht en bekijk echte foto’s bij de reacties.",
     "vak": "biologie",
@@ -6916,16 +6916,9 @@
     "prs": [
       1724
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "biologie/ademhaling/temperatuur-detail.css",
-      "biologie/ademhaling/temperatuur-detail.js",
-      "biologie/ademhaling/temperatuur-vrij.css",
-      "biologie/ademhaling/temperatuur-vrij.js",
-      "biologie/ademhaling/temperatuur.js",
-      "biologie/ademhaling/temperatuurregeling.html"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie 7db12ea6d46d2acd77a204a81d100ab7ee23b82f, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "rekenlab-uitleg-verhoudingen",
@@ -8326,15 +8319,16 @@
   {
     "id": "formules-namen-labstijl",
     "publicatiedatum": null,
-    "titel": "Formules en namen: nieuwe vormgeving",
-    "omschrijving": "Formules en namen ziet er nu uit als de andere labs, met losse tabbladen en duidelijke kopjes. De opgaven en je voortgang zijn niet veranderd.",
+    "titel": "Formules en namen: nieuwe vormgeving en meer hulp",
+    "omschrijving": "Formules en namen ziet er nu uit als de andere labs. Met Doe alles voor maakt de app een vraag stap voor stap af, en je krijgt betere feedback bij namen als kooldioxide.",
     "vak": "scheikunde",
     "lab": "scheikunde/formulelab.html",
     "onderdeel": null,
     "url": null,
     "type": "verbeterd",
     "prs": [
-      1726
+      1726,
+      1729
     ],
     "status": "concept",
     "publicatiebewijs": null,
@@ -8362,6 +8356,165 @@
       "geschiedenis/tijdreislab/app.js",
       "geschiedenis/tijdreislab/grenzen.js",
       "geschiedenis/tijdreislab/oefenen.js"
+    ]
+  },
+  {
+    "id": "balansmethode-verzorgde-balans",
+    "publicatiedatum": "2026-12-16",
+    "titel": "Vergelijkingen oplossen: vernieuwde balans en gewichtjes",
+    "omschrijving": "De balans heeft herkenbare hangende schalen, grotere zakjes en beter leesbare gewichtjes. Je ziet duidelijker hoe de balans kantelt wanneer je aan één kant iets weghaalt. De oefeningen en uitleg werken zoals voorheen.",
+    "vak": "wiskunde",
+    "lab": "wiskunde/vergelijkingen/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1731
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie fee5af70c32ea822c857960fefbc10ec43e23d22, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
+  },
+  {
+    "id": "vlakke-figuren-nieuwe-tegel",
+    "publicatiedatum": "2026-12-16",
+    "titel": "Vlakke figuren: vernieuwde tegel",
+    "omschrijving": "Op de tegel staan nu veertien herkenbare vlakke figuren in heldere kleuren, waaronder verschillende driehoeken, vierhoeken, ronde figuren en veelhoeken.",
+    "vak": "wiskunde",
+    "lab": "wiskunde/vlakke-figuren/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1732
+    ],
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie fee5af70c32ea822c857960fefbc10ec43e23d22, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
+  },
+  {
+    "id": "cellen-beeldronde",
+    "publicatiedatum": null,
+    "titel": "Cellen: nieuwe celdoorsneden",
+    "omschrijving": "Plantencel, dierlijke cel, bacterie en celdeling hebben meer kleur, diepte en detail. De onderdelen blijven aanklikbaar en echte microscoopbeelden blijven beschikbaar.",
+    "vak": "biologie",
+    "lab": "biologie/cellen/cellenlab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1735
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/cellen/cellenlab.html",
+      "biologie/cellen/cellen-tekeningen.js",
+      "img/cellenlab.jpg"
+    ]
+  },
+  {
+    "id": "magnetisme-beeldronde",
+    "publicatiedatum": null,
+    "titel": "Magnetisme: herkenbare opstellingen",
+    "omschrijving": "Magneten, spoelen, dynamo en transformator zijn beter herkenbaar. Veldlijnen, kompassen en de instellingen blijven werken.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/magnetismelab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1735
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/magnetismelab/index.html",
+      "img/magnetismelab.jpg"
+    ]
+  },
+  {
+    "id": "warmtepomp-beeldronde",
+    "publicatiedatum": null,
+    "titel": "Warmtepomp en koelkast: nieuwe kringloop",
+    "omschrijving": "De compressor, warmtewisselaars, ventilator en leidingen zijn duidelijker getekend. Je kunt het koudemiddel nog steeds volgen en zelf instellingen veranderen.",
+    "vak": "techniek",
+    "lab": "techniek/warmtepomplab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1735
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/warmtepomplab/index.html",
+      "img/warmtepomplab.jpg"
+    ]
+  },
+  {
+    "id": "spijsvertering-beeldronde",
+    "publicatiedatum": null,
+    "titel": "Spijsvertering: nieuwe orgaanbeelden",
+    "omschrijving": "De orgaanplaat heeft meer diepte en de beweging van voedsel in de slokdarm, maag en de opname via de darmvlokken zijn beter weergegeven. De bestaande 3D-weergave en oefeningen blijven beschikbaar.",
+    "vak": "biologie",
+    "lab": "biologie/spijsvertering/spijsverteringslab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1735
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/spijsvertering/spijsverteringslab.html",
+      "biologie/spijsvertering/spijsvertering-plaat-verdiept.jpg",
+      "img/spijsvertering.jpg"
+    ]
+  },
+  {
+    "id": "verbranding-beeldronde",
+    "publicatiedatum": null,
+    "titel": "Verbranden en blussen: nieuwe beelden",
+    "omschrijving": "De branddriehoek, caravan en blusmiddelen hebben realistische illustraties. De interactieve gasbrander blijft behouden. Advies bij koolstofmonoxide en vetbrand is verduidelijkt aan de hand van de Brandweer.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/verbranding/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1735
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/verbranding/index.html",
+      "scheikunde/verbranding/beelden/branddriehoek.webp",
+      "scheikunde/verbranding/beelden/caravan.webp",
+      "scheikunde/verbranding/beelden/blusmiddelen.webp",
+      "img/verbrandingslab.jpg"
+    ]
+  },
+  {
+    "id": "autotechniek-beeldronde",
+    "publicatiedatum": null,
+    "titel": "Auto: nieuwe technische doorsneden",
+    "omschrijving": "Remmen, stuurinrichting, veren en wielophanging hebben gedetailleerdere tekeningen met herkenbare materialen. De instellingen en animaties blijven werken.",
+    "vak": "techniek",
+    "lab": "techniek/autotechnieklab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1735
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/autotechnieklab/beeld.js",
+      "img/autotechnieklab.jpg"
     ]
   },
   {

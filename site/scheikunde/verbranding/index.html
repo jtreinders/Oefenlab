@@ -44,6 +44,11 @@
 .luchtbar div{border:1.5px solid #1d211c;border-radius:4px;padding:4px 2px}
 @media (max-width:560px){.beeld{grid-template-columns:1fr}}
 @media (max-width:880px){body.vraag-actief .stage{height:auto}body.vraag-actief .viewer-card{position:static}.brhost{max-width:150px}}
+.vb-context{margin:0 0 .75rem;overflow:hidden;border:1px solid #d5c9be;border-radius:.85rem;background:#fffaf6}
+.vb-context img{display:block;width:100%;height:clamp(195px,28vw,290px);object-fit:contain;background:#f4efe9}
+.vb-context figcaption{padding:.44rem .7rem;font-size:.86rem;color:#52423b}
+.vb-class{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap;margin:.1rem 0 .5rem;padding:.45rem .65rem;background:#fff4ea;border-left:3px solid #ad4510;border-radius:.3rem}
+.vb-class strong{font-size:1.04rem}
 </style>
 <script src="../../gedeeld/onderwijsvisie.js" defer></script>
 </head>
@@ -72,7 +77,7 @@
   <details class="card docent uitklap">
     <summary>Voor de docent: aansluiting en model</summary>
     <p><b>Aansluiting.</b> Nova nask 4TL H8: §8.1 Verbrandingsreacties (8.1.1–8.1.5), §8.2 Brand blussen (8.2.1–8.2.2), §8.4 Volledige en onvolledige verbranding (8.4.1–8.4.3) en §8.5 Milieuvervuiling (8.5.1–8.5.3, alleen in Uitleg en Oefenen). §8.3 (rekenen) staat bij Massa en massapercentage, §8.6 (reactiesnelheid) bij Reactiesnelheid.</p>
-    <p><b>Model.</b> De gasbrander en de caravan zijn schematisch. De verhouding tussen CO₂, CO en roet en het zuurstofpercentage in de caravan zijn geen meetwaarden, maar laten zien wat er verandert. De tijd in de caravan loopt versneld. De blusmiddelen per brandklasse volgen het overzicht in Nova (water A; koolstofdioxide BC; poeder ABCD; schuim BCF; zand AB; blusdeken).</p>
+    <p><b>Model.</b> De gasbrander en de caravan zijn schematisch. De verhouding tussen CO₂, CO en roet en het zuurstofpercentage in de caravan zijn geen meetwaarden, maar laten zien wat er verandert. De tijd in de caravan loopt versneld. De brandklassen worden als lesvoorbeelden getoond, niet als noodinstructie. Bekijk bij noodsituaties de informatie van de <a href="https://www.brandweer.nl/onderwerpen/het-juiste-blusmiddel/">Brandweer over blusmiddelen</a> en <a href="https://www.brandweer.nl/onderwerpen/koolmonoxide/">over koolmonoxide</a>.</p>
   </details>
 </div>
 
@@ -127,29 +132,31 @@ function toonProducten(){ leegBeeld(); $('#stage').innerHTML=`<div class="paneel
   <p><b>Volledige verbranding</b> (genoeg zuurstof): koolstofdioxide (CO<sub>2</sub>) en water (H<sub>2</sub>O).</p>
   <p><b>Onvolledige verbranding</b> (te weinig zuurstof): ook koolstofmonoxide (CO) en roet (C).</p></div>`; }
 /* branddriehoek: weg = welke zijde ontbreekt ('brandstof','zuurstof','temperatuur' of '') */
+const vbFoto=(bestand,alt,bijschrift)=>`<figure class="vb-context"><img src="beelden/${bestand}.webp" width="500" height="500" alt="${alt}" decoding="async"><figcaption>${bijschrift}</figcaption></figure>`;
 function driehoekSVG(weg=''){ const zij=(k,x1,y1,x2,y2,tx,ty,t)=>{const uit=weg===k;
     return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${uit?'#9aa6b8':'#c2410c'}" stroke-width="${uit?3:7}" stroke-linecap="round" ${uit?'stroke-dasharray="6 6"':''}/>
       <text x="${tx}" y="${ty}" text-anchor="middle">${uit?'✗ ':''}${t}</text>`;};
   return `<svg class="drh" viewBox="0 0 260 230" role="img" aria-label="Branddriehoek${weg?': '+weg+' ontbreekt':''}">
     ${zij('brandstof',30,190,130,30,52,100,'brandstof')}${zij('zuurstof',130,30,230,190,210,100,'zuurstof')}${zij('temperatuur',30,190,230,190,130,218,'ontbrandingstemperatuur')}
-    <text x="130" y="140" text-anchor="middle" style="font-size:15px">${weg?'geen brand':'brand'}</text></svg>`; }
+    ${weg?'':`<clipPath id="vb-vlam-uitsnede"><rect x="101" y="106" width="58" height="56" rx="8"/></clipPath><image href="beelden/branddriehoek.webp" x="101" y="106" width="58" height="56" preserveAspectRatio="xMidYMid slice" clip-path="url(#vb-vlam-uitsnede)"/>`}
+    <text x="130" y="${weg?140:177}" text-anchor="middle" style="font-size:14px">${weg?'geen brand':'brand'}</text></svg>`; }
 function toonDriehoek(weg=''){ leegBeeld(); $('#stage').innerHTML=`<div class="beeld een">${driehoekSVG(weg)}</div>`; }
 
 /* blusmiddelen per brandklasse (Nova) */
 const KLASSEN=[['A','vaste stoffen'],['B','vloeistoffen'],['C','gassen'],['D','metalen'],['F','vetten']];
-const MIDDEL=[['water','A'],['koolstofdioxide','BC'],['poeder','ABCD'],['schuim','BCF'],['zand','AB'],['blusdeken','F']];
+const MIDDEL=[['Waterblusser (A)','A'],['CO₂-blusser (B)','B'],['ABC-poederblusser','ABC'],['Metaalbrandpoeder (D)','D'],['Schuimblusser met AB-markering','AB'],['Vetbrandblusser (F)','F']];
 function tabelHTML(klasse='',middel=''){
   return `<div class="tbl"><table class="bkt"><thead><tr><th>blusmiddel</th>${KLASSEN.map(([k,t])=>`<th title="${t}" ${k===klasse?'style="background:var(--vak-soft)"':''}>${k}</th>`).join('')}</tr></thead><tbody>
     ${MIDDEL.map(([m,ok])=>`<tr class="${m===middel?'hi':''}"><td>${m}</td>${KLASSEN.map(([k])=>`<td class="${ok.includes(k)?'ja':'nee'}" ${k===klasse&&m!==middel?'style="background:var(--vak-soft)"':''}>${ok.includes(k)?'✓':'–'}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
-    <p class="small" style="margin:6px 0 0">A vaste stoffen · B vloeistoffen · C gassen · D metalen · F vetten. De blusdeken gebruik je vooral bij een pannenbrand (F).</p>`; }
-function toonTabel(klasse='',middel=''){ leegBeeld(); $('#stage').innerHTML=`<div class="paneel"><h3>Welk blusmiddel bij welke brand?</h3>${tabelHTML(klasse,middel)}</div>`; }
+    <p class="small" style="margin:6px 0 0">A vaste stoffen · B vloeistoffen · C gassen · D metalen · F bakolie en -vet. De markering op een specifieke blusser is bepalend. Dit is een leermodel, geen instructie om zelf brand te bestrijden.</p>`; }
+function toonTabel(klasse='',middel=''){ leegBeeld(); $('#stage').innerHTML=`<div class="paneel"><h3>Welk blusmiddel bij welke brand?</h3>${klasse?`<p class="vb-class"><strong>Klasse ${klasse}</strong> ${KLASSEN.find(k=>k[0]===klasse)[1]}</p>`:''}${vbFoto('blusmiddelen','Rode brandblussers met verschillende mondstukken.','Blussers kunnen op elkaar lijken. De markering geeft aan voor welke klasse het middel geschikt is.')}${tabelHTML(klasse,middel)}</div>`; }
 
 /* caravan: ramen dicht → zuurstof daalt → vlam wordt geel → CO stijgt → CO-melder gaat af */
 const CV={o2:21,co:0,t:0,ramen:'open'};
 function toonCaravan(){
   leegBeeld();
   $('#stage').innerHTML=`<div class="beeld"><div class="brhost" id="brhost"></div><div class="paneel">
-    <h3>In de caravan</h3>
+    <h3>In de caravan</h3>${vbFoto('caravan','Compact keukenblok en raam in een caravan.','Sfeerbeeld. De modelbrander en metingen horen bij de simulatie.')}
     <div class="meter"><span>zuurstof in de lucht: <b id="co2t"></b></span><div class="bar"><span id="o2b"></span></div></div>
     <div class="melder" id="melder" aria-live="polite"><b id="mtit">CO-melder</b><span id="mtxt"></span></div>
     <p class="small" id="ctijd"></p></div></div>`;
@@ -162,7 +169,7 @@ function toonCaravan(){
     const lucht=.6*glad(16,20,CV.o2); BR.zet({lucht});
     $('#co2t').textContent=CV.o2.toFixed(1).replace('.',',')+'%'; $('#o2b').style.width=(CV.o2/21*100).toFixed(0)+'%';
     const alarm=CV.co>=50; $('#melder').className='melder'+(alarm?' alarm':''); $('#mtit').textContent=alarm?'⚠ ALARM: koolstofmonoxide!':'CO-melder: geen alarm';
-    $('#mtxt').textContent=`${Math.round(CV.co)} ppm koolstofmonoxide${alarm?'. Zet ramen open, zet het gas uit en ga naar buiten.':''}`;
+    $('#mtxt').textContent=`${Math.round(CV.co)} ppm koolstofmonoxide${alarm?'. Ga zo snel mogelijk naar buiten en bel buiten 112.':''}`;
     $('#ctijd').textContent=`Ramen ${CV.ramen}. De tijd loopt versneld: 1 seconde is ongeveer 1 minuut. ${branderToestand(lucht,1).kort[0].toUpperCase()+branderToestand(lucht,1).kort.slice(1)}.`;
     timer=requestAnimationFrame(stap); };
   timer=requestAnimationFrame(stap);
@@ -185,7 +192,7 @@ const DRIE=[ // [situatie, welke voorwaarde ontbreekt of wordt weggenomen, uitle
  ['Je draait de gaskraan van de brander dicht. De vlam gaat uit.','brandstof','Er stroomt geen gas meer: de brandstof is weg.'],
  ['Je zet een glas over een brandende kaars. Na een tijdje gaat de kaars uit.','zuurstof','Onder het glas komt geen nieuwe lucht. De zuurstof raakt op.'],
  ['De brandweer spuit water op een brandend schuurtje.','ontbrandingstemperatuur','Water koelt het hout af tot onder de ontbrandingstemperatuur.'],
- ['Je legt een blusdeken over een brandende pan.','zuurstof','De deken sluit de pan af van de lucht.'],
+ ['Een passend deksel sluit een pan af van de lucht.','zuurstof','Het deksel sluit de toevoer van zuurstof af.'],
  ['Een bosbrand stopt bij een brede strook zonder bomen.','brandstof','Op die strook is niets meer dat kan branden.'],
  ['Een lucifer gaat niet aan als je hem niet langs het doosje strijkt.','ontbrandingstemperatuur','Door het strijken wordt de kop heet genoeg om te ontbranden.'],
  ['Een brander in een kast zonder lucht gaat vanzelf uit.','zuurstof','In een afgesloten ruimte raakt de zuurstof op.'],
@@ -194,14 +201,14 @@ const DRIE=[ // [situatie, welke voorwaarde ontbreekt of wordt weggenomen, uitle
  ['Op een gasfornuis brand je een pan met schuim. Het schuim dekt het vet af.','zuurstof','Schuim vormt een laag die de zuurstof tegenhoudt.'],
 ];
 const BLUS=[ // [brand, klasse, goed, foute opties, uitleg]
- ['Een pan met frituurvet staat in brand.','F','een blusdeken over de pan leggen',['er water over gooien','er een natte doek in gooien'],'Een blusdeken sluit de zuurstof af. Water verdampt meteen en slingert het brandende vet rond.'],
+ ['Een pan met frituurvet staat in brand.','F','een passend deksel op de pan schuiven als dat veilig kan',['er water over gooien','er een natte doek in gooien'],'Een passend deksel sluit de lucht af. Gebruik nooit water. Als je dit niet veilig kunt doen: ga naar buiten en bel 112.'],
  ['Een plas benzine in de garage staat in brand.','B','een koolstofdioxideblusser',['een emmer water','een natte dweil'],'Benzine drijft op water. Water verspreidt de brand. Koolstofdioxide, poeder of schuim wel.'],
  ['Een prullenbak met papier staat in brand.','A','water',['een koolstofdioxideblusser','niets, het gaat vanzelf uit'],'Papier is een vaste stof (A). Water koelt het af tot onder de ontbrandingstemperatuur.'],
- ['Een magnesiumlint brandt op de practicumtafel.','D','zand',['water','een koolstofdioxideblusser'],'Brandend metaal (D) blus je met zand of poeder. Water en CO₂ maken het erger.'],
- ['Er brandt een gaslek bij een campinggasfles.','C','de gaskraan dichtdraaien',['er water op gooien','er zand op gooien'],'Bij een gasbrand haal je de brandstof weg: draai de kraan dicht.'],
+ ['Een magnesiumlint brandt op de practicumtafel.','D','geschikt metaalbrandpoeder (klasse D)',['water','een koolstofdioxideblusser'],'Metaalbrand vraagt om een middel dat specifiek geschikt is voor het brandende metaal. Waarschuw in een practicum altijd de docent.'],
+ ['Gas stroomt uit een leiding en brandt. Welke ingreep neemt in het model de brandstof weg?','C','de gastoevoer stoppen',['er water op gooien','er zand op gooien'],'Als de toevoer stopt, verdwijnt de brandstof. Ga bij een echte gasbrand niet naar het lek toe: ga naar buiten en bel 112.'],
  ['Een houten tuinstoel staat in brand.','A','water',['een blusdeken','zand'],'Hout is een vaste stof (A). Water koelt het af.'],
  ['In de schuur brandt een bak met diesel.','B','een schuimblusser',['een emmer water','een natte doek'],'Schuim legt een laag over de vloeistof (B) en sluit de zuurstof af.'],
- ['Natrium vliegt in brand in het practicumlokaal.','D','zand',['water','schuim'],'Natrium is een metaal (D). Water reageert heftig met natrium. Gebruik zand.'],
+ ['Natrium vliegt in brand in het practicumlokaal.','D','geschikt metaalbrandpoeder (klasse D)',['water','schuim'],'Natrium is een metaal (D) en reageert heftig met water. Waarschuw in een practicum altijd de docent.'],
 ];
 const VOL=[ // [vraag (html), brander-lucht of null, goed (0 volledig, 1 onvolledig), uitleg]
  ['De luchtschijf van de brander is dicht. Is de verbranding volledig of onvolledig?',0,1,'Met de luchtschijf dicht komt er te weinig zuurstof bij het gas. De gele vlam bevat gloeiend roet.'],
@@ -217,7 +224,7 @@ const VOL=[ // [vraag (html), brander-lucht of null, goed (0 volledig, 1 onvolle
 const CO=[ // [vraag, opties, goed, uitleg]
  ['Waarom noemt de brandweer koolstofmonoxide een sluipmoordenaar?',['Het is giftig, kleurloos en geurloos.','Het brandt heel snel.','Het is zwaarder dan lucht en zakt naar de vloer.'],0,'Je ziet en ruikt CO niet. Daarom merk je een vergiftiging pas laat.'],
  ['Wat is vaak het eerste teken van een CO-vergiftiging?',['hoofdpijn','jeuk','honger'],0,'Eerst hoofdpijn, dan moeheid. Wie in slaap valt, kan in coma raken.'],
- ['De CO-melder gaat af. Wat doe je eerst?',['Een raam openzetten en het gas uitzetten.','Even gaan liggen.','De melder uitzetten.'],0,'Eerst ventileren en de bron uitzetten. Blijven de klachten? Ga naar buiten en bel de brandweer.'],
+ ['De CO-melder gaat af. Wat doe je eerst?',['Zo snel mogelijk naar buiten gaan en buiten 112 bellen.','Even gaan liggen.','De melder uitzetten.'],0,'Wacht niet op klachten. Ga zo snel mogelijk naar buiten en bel daar 112.'],
  ['Welke stoffen ontstaan bij een onvolledige verbranding van aardgas?',['koolstofmonoxide, roet en water','alleen koolstofdioxide en water','zuurstof en stikstof'],0,'Bij te weinig zuurstof ontstaan CO en roet (C), en ook water.'],
  ['Wat doet koolstofmonoxide in je lichaam?',['Het hecht aan je rode bloedcellen, zodat die geen zuurstof meer vervoeren.','Het maakt je longen zwart.','Het verdunt je bloed.'],0,'CO bindt aan de rode bloedcellen. Ze kunnen dan geen zuurstof meer vervoeren.'],
  ['Hoe ontstaat zure regen vooral?',['Door uitstoot van zwaveldioxide en stikstofoxiden.','Door koolstofmonoxide uit kachels.','Door zout uit zee.'],0,'SO₂ en NOₓ vormen met water zure stoffen: zure regen.'],
@@ -238,7 +245,7 @@ const OPST=FUEL.flatMap(([f])=>['CO2','CO','C'].map(s=>vergelijking(f,s))).filte
 
 const LEVELS=[
  {id:1,type:'drie',title:'De branddriehoek',ex:'glas over de kaars → zuurstof',desc:'Welke verbrandingsvoorwaarde ontbreekt, of wordt weggenomen?'},
- {id:2,type:'blus',title:'Blussen',ex:'frituurpan → blusdeken',desc:'Bepaal de brandklasse. Kies daarna de beste manier om te blussen.'},
+ {id:2,type:'blus',title:'Blussen',ex:'bakolie → klasse F',desc:'Bepaal de brandklasse. Kies daarna de beste manier om te blussen.'},
  {id:3,type:'vol',title:'Volledig of onvolledig?',ex:'gele vlam → onvolledig',desc:'Kijk naar de vlam, de reactievergelijking of de situatie.'},
  {id:4,type:'opst',title:'Verbranding opstellen',ex:'CH₄ + 2 O₂ → CO₂ + 2 H₂O',desc:'Kies de reactieproducten en maak de vergelijking kloppend.'},
  {id:5,type:'co',title:'Koolstofmonoxide en milieu',ex:'sluipmoordenaar, zure regen',desc:'De gevaren van onvolledige verbranding en de gevolgen voor het milieu.'},
@@ -360,7 +367,7 @@ function renderVrij(){
     <div class="ctlrij"><button type="button" class="btn sec" id="cr" aria-pressed="${CV.ramen==='dicht'}">${CV.ramen==='dicht'?'Ramen openzetten':'Ramen dichtdoen'}</button><button type="button" class="btn sec" id="cre">Opnieuw</button></div>
     <p class="small">Een CO-melder geeft alarm bij te veel koolstofmonoxide. Je ziet en ruikt dat gas zelf niet.</p>`;
   if(o==='blussen') inhoud=`<p>Kies een brandklasse. Rechts zie je welke blusmiddelen geschikt zijn.</p><div class="ctlrij">${KLASSEN.map(([k,t])=>`<button type="button" class="btn sec" data-kl="${k}">${k}: ${t}</button>`).join('')}</div>
-    <p class="small">Water koelt (ontbrandingstemperatuur). Deken, schuim, zand en koolstofdioxide sluiten de zuurstof af. Gaskraan dicht haalt de brandstof weg.</p>`;
+    <p class="small">In dit model koel je een stof af, beperk je de zuurstoftoevoer of neem je de brandstof weg.</p>`;
   $('#left').innerHTML=`<section class="card"><div class="kop"><h2>Vrij proberen</h2>
       <details class="info"><summary aria-label="Wat doe je hier?"><span aria-hidden="true">?</span></summary><div><p>Kies een onderdeel. Verander de instellingen en kijk wat er gebeurt.</p></div></details></div>
     <p>Hier zijn geen opgaven en geen score.</p>

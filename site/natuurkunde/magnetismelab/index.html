@@ -115,10 +115,12 @@ function bewaarInst(){if(TAB!=='vrij')return;const {opstelling,twee,hoekA,hoekB,
   bewaar('instellingen',{opstelling,twee,hoekA,hoekB,afstand,N,I,kern,wissel,f,soort,osoort,snel,n,ON,Up,Np,Ns,P,preset,lijnen,kompassen,vijlsel});}
 
 /* ---------- tekenhulpen ---------- */
+const materiaal = `<defs><linearGradient id="mg-red" x2="0" y2="1"><stop offset="0" stop-color="#ffa995"/><stop offset="0.17" stop-color="#df5142"/><stop offset="0.67" stop-color="#b62926"/><stop offset="0.94" stop-color="#67181b"/><stop offset="1" stop-color="#400e13"/></linearGradient><linearGradient id="mg-green" x2="0" y2="1"><stop offset="0" stop-color="#a4d5ba"/><stop offset="0.17" stop-color="#528d70"/><stop offset="0.65" stop-color="#256047"/><stop offset="0.94" stop-color="#153e32"/><stop offset="1" stop-color="#102b23"/></linearGradient><linearGradient id="mg-steel" x2="0" y2="1"><stop offset="0" stop-color="#434b57"/><stop offset="0.14" stop-color="#bfc9d3"/><stop offset="0.27" stop-color="#8e9ba8"/><stop offset="0.52" stop-color="#596979"/><stop offset="0.86" stop-color="#393f4a"/><stop offset="1" stop-color="#1d2831"/></linearGradient><linearGradient id="mg-copper" x2="0" y2="1"><stop offset="0" stop-color="#7c3517"/><stop offset="0.2" stop-color="#fece8b"/><stop offset="0.39" stop-color="#c97939"/><stop offset="0.66" stop-color="#ad4d21"/><stop offset="0.88" stop-color="#683019"/><stop offset="1" stop-color="#d58f4d"/></linearGradient><linearGradient id="mg-glass" x2="0" y2="1"><stop offset="0" stop-color="#8fbad1"/><stop offset="0.13" stop-color="#fff"/><stop offset="0.28" stop-color="#d3eefb"/><stop offset="0.66" stop-color="#edfaff"/><stop offset="0.88" stop-color="#ace0f4"/><stop offset="1" stop-color="#719db5"/></linearGradient><linearGradient id="mg-stage" x2="0" y2="1"><stop offset="0" stop-color="#fafcfe"/><stop offset="0.66" stop-color="#f1f6fa"/><stop offset="1" stop-color="#e1eaf2"/></linearGradient><linearGradient id="mg-membrane" x2="0" y2="1"><stop offset="0" stop-color="#49515a"/><stop offset="0.31" stop-color="#afbbc3"/><stop offset="0.52" stop-color="#d8dee1"/><stop offset="0.76" stop-color="#7b8691"/><stop offset="1" stop-color="#333d4b"/></linearGradient><pattern id="mg-lam" width="6" height="4" patternUnits="userSpaceOnUse"><path d="M0 .6 H6" stroke="#131926" opacity=".34"/><path d="M0 1.65 H6" stroke="#e4eef6" opacity=".23"/></pattern></defs><rect width="600" height="400" fill="url(#mg-stage)" aria-hidden="true"/>`;
+
 const pijlpunt=(x,y,a,k,s=7)=>`<path d="M${x+Math.cos(a)*s} ${y+Math.sin(a)*s} L${x+Math.cos(a+2.5)*s} ${y+Math.sin(a+2.5)*s} L${x+Math.cos(a-2.5)*s} ${y+Math.sin(a-2.5)*s}Z" fill="${k}"/>`;
 const tekst=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-size="${o.fs||14}" text-anchor="${o.a||'middle'}" font-weight="${o.w||400}" fill="${o.k||ink}" class="mtxt">${esc(s)}</text>`;
 function staafmagneet(cx,cy,hoek,label=true){
-  const a=hoek;return `<g transform="translate(${cx} ${cy}) rotate(${a})"><rect x="-80" y="-20" width="80" height="40" fill="${GROEN}" stroke="${ink}" stroke-width="2"/><rect x="0" y="-20" width="80" height="40" fill="${ROOD}" stroke="${ink}" stroke-width="2"/>`+
+  const a=hoek;return `<g transform="translate(${cx} ${cy}) rotate(${a})"><path d="M-78 -17 H76 Q80 -17 80 -13 V20 Q80 25 75 25 H-75 Q-80 25 -80 20 V-13Z" fill="#24374d" opacity=".20"/><rect x="-80" y="-20" width="160" height="40" rx="5" fill="url(#mg-green)" stroke="#21352c" stroke-width="1.5"/><path d="M0 -20 H75 Q80 -20 80 -15 V15 Q80 20 75 20 H0Z" fill="url(#mg-red)" stroke="#612d24" stroke-width="1.3"/><path d="M-75 -16 H-2 M3 -16 H74" stroke="#fff" stroke-opacity=".62" stroke-width="1.3"/><path d="M-75 16 H75" stroke="#102527" stroke-opacity=".54" stroke-width="1.8"/>`+
     (label?`<text x="56" y="8" font-size="22" font-weight="700" fill="#fff" text-anchor="middle" class="mtxt" transform="rotate(${-a} 56 0)">N</text><text x="-56" y="8" font-size="22" font-weight="700" fill="#fff" text-anchor="middle" class="mtxt" transform="rotate(${-a} -56 0)">Z</text>`:'')+`</g>`;
 }
 function binnenMagneet(x,y,mags){return mags.some(([cx,cy])=>Math.abs(x-cx)<88&&Math.abs(y-cy)<28);}
@@ -178,11 +180,11 @@ function tekenElektromagneet(){
   if(M.lijnen&&Math.abs(q)>0.02){const l=lijnenVoor('spoel',basis,14),aantal=Math.max(1,Math.round(14*Math.min(1,Math.abs(q)/1.2)));
     s+=tekenLijnen(l.map(p=>p),Math.sign(q),aantal);}
   // kern en windingen (de achtergrond verbergt de veldlijnen binnen in de spoel)
-  s+=`<rect x="178" y="156" width="244" height="88" rx="8" fill="#fff" opacity=".93"/>`;
-  if(M.kern)s+=`<rect x="170" y="182" width="260" height="36" rx="3" fill="#9aa3ad" stroke="${ink}" stroke-width="2"/>`+tekst(300,206,'weekijzeren kern',{fs:12,k:'#fff',w:700});
+  s+=`<rect x="178" y="156" width="244" height="88" rx="15" fill="url(#mg-glass)" opacity=".83" stroke="#8299af"/>`;
+  if(M.kern)s+=`<rect x="170" y="182" width="260" height="36" rx="3" fill="url(#mg-steel)" stroke="${ink}" stroke-width="2"/>`+tekst(300,206,'weekijzeren kern',{fs:12,k:'#fff',w:700});
   const n=Math.max(4,Math.min(18,Math.round(M.N/28))),x0=190,x1=410,dx=(x1-x0)/(n-1);
-  for(let i=0;i<n;i++){const x=x0+i*dx;s+=`<path d="M${x} 160 q-10 40 0 80" fill="none" stroke="#b87333" stroke-width="3" opacity=".45"/>`;}
-  for(let i=0;i<n;i++){const x=x0+i*dx;s+=`<path d="M${x} 160 q10 40 ${dx*0.0} 80" fill="none" stroke="#b87333" stroke-width="4"/>`;
+  for(let i=0;i<n;i++){const x=x0+i*dx;s+=`<path d="M${x} 160 q-10 40 0 80" fill="none" stroke="url(#mg-copper)" stroke-width="3" opacity=".45"/>`;}
+  for(let i=0;i<n;i++){const x=x0+i*dx;s+=`<path d="M${x} 160 q10 40 ${dx*0.0} 80" fill="none" stroke="url(#mg-copper)" stroke-width="4"/>`;
     if(Math.abs(I)>0.05&&i%3===1)s+=pijlpunt(x+7,200,I>0?Math.PI/2:-Math.PI/2,ink,6);}
   // polen
   if(Math.abs(q)>0.02){const r=q>0?'N':'Z',l=q>0?'Z':'N';s+=tekst(445,207,r,{fs:22,w:700,k:r==='N'?ROOD:GROEN})+tekst(155,207,l,{fs:22,w:700,k:l==='N'?ROOD:GROEN});}
@@ -205,8 +207,8 @@ function tekenToepassing(){
     s+=`<path d="M90 300 L90 120 L150 120 M190 120 L230 120 L230 160 M230 290 L230 330 L90 330 L90 300" fill="none" stroke="${ink}" stroke-width="2"/>`+batterij(90,250);
     s+=aan?`<line x1="150" y1="120" x2="190" y2="120" stroke="${ink}" stroke-width="3"/>`:`<line x1="150" y1="120" x2="186" y2="100" stroke="${ink}" stroke-width="3"/>`;
     s+=`<circle cx="150" cy="120" r="3" fill="${ink}"/><circle cx="190" cy="120" r="3" fill="${ink}"/>`+tekst(170,94,'schakelaar',{fs:11});
-    s+=`<rect x="214" y="160" width="32" height="130" fill="#9aa3ad" stroke="${ink}" stroke-width="2"/>`;
-    for(let y=166;y<286;y+=10)s+=`<path d="M206 ${y} L254 ${y+6}" stroke="#b87333" stroke-width="3"/>`;
+    s+=`<rect x="214" y="160" width="32" height="130" fill="url(#mg-steel)" stroke="${ink}" stroke-width="2"/>`;
+    for(let y=166;y<286;y+=10)s+=`<path d="M206 ${y} L254 ${y+6}" stroke="url(#mg-copper)" stroke-width="3"/>`;
     s+=tekst(268,300,'spoel met kern',{fs:12,a:'start'});
     // anker en contacten
     const hoek=aan?7:0;
@@ -223,7 +225,7 @@ function tekenToepassing(){
   }
   if(M.soort==='reed'){
     const mx=M.auto?300+190*Math.sin(t*1.1):M.magneetX,dicht=Math.abs(mx-300)<75;
-    s+=`<rect x="190" y="180" width="220" height="40" rx="20" fill="#e6f1f8" stroke="#7aa7c7" stroke-width="2"/>`+tekst(300,172,'glazen buisje',{fs:12});
+    s+=`<rect x="190" y="180" width="220" height="40" rx="20" fill="url(#mg-glass)" stroke="#7aa7c7" stroke-width="2"/>`+tekst(300,172,'glazen buisje',{fs:12});
     const buig=dicht?5:0;
     s+=`<path d="M150 200 L298 ${200-6+buig}" stroke="#6b7280" stroke-width="5"/><path d="M450 200 L302 ${200+6-buig}" stroke="#6b7280" stroke-width="5"/>`;
     s+=tekst(300,250,'ijzeren tongetjes',{fs:12});
@@ -234,11 +236,11 @@ function tekenToepassing(){
   }
   // luidspreker
   const i=Math.sin(2*Math.PI*M.f*t),dx=14*i;
-  s+=`<rect x="120" y="130" width="80" height="140" fill="#4b5563" stroke="${ink}" stroke-width="2"/>`+tekst(160,290,'vaste magneet',{fs:12});
+  s+=`<rect x="120" y="130" width="80" height="140" rx="5" fill="url(#mg-steel)" stroke="${ink}" stroke-width="2"/>`+tekst(160,290,'vaste magneet',{fs:12});
   s+=tekst(160,205,'N',{fs:20,w:700,k:'#fff'});
-  s+=`<rect x="${200+dx}" y="170" width="34" height="60" fill="#b87333" stroke="${ink}" stroke-width="1.5"/>`+tekst(217+dx,160,'spoel',{fs:12});
+  s+=`<rect x="${200+dx}" y="170" width="34" height="60" fill="url(#mg-copper)" stroke="${ink}" stroke-width="1.5"/>`+tekst(217+dx,160,'spoel',{fs:12});
   s+=tekst(217+dx,207,i>0.05?'Z':i<-0.05?'N':'',{fs:18,w:700,k:'#fff'});
-  s+=`<path d="M${234+dx} 170 L${360+dx} 70 L${372+dx} 70 L${372+dx} 330 L${360+dx} 330 L${234+dx} 230Z" fill="#d6d3cb" stroke="${ink}" stroke-width="2"/>`+tekst(330+dx,355,'conus',{fs:12});
+  s+=`<path d="M${234+dx} 170 L${360+dx} 70 L${372+dx} 70 L${372+dx} 330 L${360+dx} 330 L${234+dx} 230Z" fill="url(#mg-membrane)" stroke="${ink}" stroke-width="2"/>`+tekst(330+dx,355,'conus',{fs:12});
   const lam=110/Math.max(0.3,M.f);for(let k=0;k<6;k++){const x=400+((t*90+k*lam)%(6*lam))/(6*lam)*190;if(x>590)continue;s+=`<path d="M${x} 130 q24 70 0 140" fill="none" stroke="#7aa7c7" stroke-width="2" opacity="${(1-(x-400)/200).toFixed(2)}"/>`;}
   s+=`<path d="M217 230 L217 330 L90 330 L90 260 M90 230 L90 200 L120 200" fill="none" stroke="${ink}" stroke-width="2"/>`+wisselbron(90,245);
   s+=tekst(300,392,`wisselstroom ${komma(M.f,2)} Hz (vertraagd): de polen van de spoel wisselen steeds`,{fs:13,w:700});
@@ -251,7 +253,7 @@ function tekenOpwekken(){
     const L=160;let pos=M.oauto?Math.sin(2*Math.PI*t*M.snel/2)*1.25:M.positie;
     const x=pos,xm=300+x*L;
     const U=K.inductie(M.ON,x,snelheid,1);
-    for(let k=0;k<12;k++){const xx=230+k*12.7;s+=`<ellipse cx="${xx}" cy="170" rx="6" ry="46" fill="none" stroke="#b87333" stroke-width="3"/>`;}
+    for(let k=0;k<12;k++){const xx=230+k*12.7;s+=`<ellipse cx="${xx}" cy="170" rx="6" ry="46" fill="none" stroke="url(#mg-copper)" stroke-width="3"/>`;}
     s+=tekst(300,112,`spoel (${M.ON} windingen)`,{fs:12});
     s+=staafmagneet(xm,170,0);
     s+=`<path d="M230 216 L230 300 L250 300 M370 216 L370 300 L350 300" fill="none" stroke="${ink}" stroke-width="2"/>`;
@@ -261,11 +263,11 @@ function tekenOpwekken(){
     return s;
   }
   const a=360*M.n*t,U=K.dynamoSpanning(M.ON,M.n,t),Um=K.dynamoMax(M.ON,M.n)||1;
-  s+=`<circle cx="200" cy="180" r="95" fill="#f6f8fb" stroke="#c9d4e5" stroke-dasharray="4 4"/>`;
+  s+=`<circle cx="200" cy="180" r="95" fill="url(#mg-steel)" stroke="#3b4e60" stroke-width="2"/><circle cx="200" cy="180" r="86" fill="url(#mg-stage)" stroke="#a8bdce" stroke-width="1.5"/><circle cx="200" cy="91" r="2" fill="#dbe5ed"/><circle cx="200" cy="269" r="2" fill="#dbe5ed"/><circle cx="111" cy="180" r="2" fill="#dbe5ed"/><circle cx="289" cy="180" r="2" fill="#dbe5ed"/>`;
   s+=`<g transform="rotate(${a} 200 180)">${staafmagneet(200,180,0,false)}<text x="256" y="188" font-size="20" font-weight="700" fill="#fff" text-anchor="middle" class="mtxt">N</text><text x="144" y="188" font-size="20" font-weight="700" fill="#fff" text-anchor="middle" class="mtxt">Z</text></g>`;
   s+=`<circle cx="200" cy="180" r="5" fill="${ink}"/>`+tekst(200,300,'draaiende magneet',{fs:12});
-  s+=`<rect x="310" y="160" width="130" height="40" fill="#9aa3ad" stroke="${ink}" stroke-width="2"/>`;
-  for(let k=0;k<9;k++){const xx=330+k*11;s+=`<ellipse cx="${xx}" cy="180" rx="5" ry="30" fill="none" stroke="#b87333" stroke-width="3"/>`;}
+  s+=`<rect x="310" y="160" width="130" height="40" fill="url(#mg-steel)" stroke="${ink}" stroke-width="2"/>`;
+  for(let k=0;k<9;k++){const xx=330+k*11;s+=`<ellipse cx="${xx}" cy="180" rx="5" ry="30" fill="none" stroke="url(#mg-copper)" stroke-width="3"/>`;}
   s+=tekst(375,140,'spoel met kern',{fs:12});
   s+=`<path d="M440 170 L520 170 L520 80 M440 190 L540 190 L540 80" fill="none" stroke="${ink}" stroke-width="2"/>`+lamp(530,64,Math.abs(U)/Um);
   s+=grafiekje(300,250,290,130,tt=>K.dynamoSpanning(M.ON,M.n,tt),t,3,Math.max(1,Um),'spanning (wisselspanning)');
@@ -277,10 +279,10 @@ function meter(x,y,U,max){const a=Math.max(-1,Math.min(1,U/max))*60*Math.PI/180;
     `<line x1="${x}" y1="${y+40}" x2="${x+Math.sin(a)*44}" y2="${y+40-Math.cos(a)*44}" stroke="#b3261e" stroke-width="3"/><circle cx="${x}" cy="${y+40}" r="4" fill="${ink}"/>`+tekst(x,y+60,`${komma(U,1)} V`,{fs:13,w:700})+tekst(x-46,y+38,'−',{fs:12})+tekst(x+46,y+38,'+',{fs:12});}
 function tekenTrafo(){
   const Us=K.secundaireSpanning(M.Up,M.Np,M.Ns,M.wissel),Is=Us>0?M.P/Us:0,Ip=Us>0?M.P/M.Up:0;
-  let s=`<path d="M170 90 H430 V310 H170Z M204 124 V276 H396 V124Z" fill="#9aa3ad" stroke="${ink}" stroke-width="2" fill-rule="evenodd"/>`;
-  for(let k=0;k<6;k++)s+=`<line x1="${170+k*6}" y1="90" x2="${170+k*6}" y2="310" stroke="#7d868f" stroke-width="1"/>`;
+  let s=`<path d="M170 90 H430 V310 H170Z M204 124 V276 H396 V124Z" fill="url(#mg-steel)" stroke="${ink}" stroke-width="2" fill-rule="evenodd"/>`;
+  s+=`<path d="M170 90 H430 V310 H170Z M204 124 V276 H396 V124Z" fill="url(#mg-lam)" fill-rule="evenodd"/><path d="M174 94 H426 V306 H174Z" fill="none" stroke="#d4e2eb" stroke-opacity=".6"/>`;
   s+=tekst(300,82,'weekijzeren kern (gelamelleerd)',{fs:12});
-  const wind=(x,n)=>{const k=Math.max(3,Math.min(22,Math.round(4*Math.log2(n/25+1))));let r='';for(let i=0;i<k;i++){const y=130+i*(140/(k-1));r+=`<path d="M${x-24} ${y} L${x+24} ${y+5}" stroke="#b87333" stroke-width="3"/>`;}return r;};
+  const wind=(x,n)=>{const k=Math.max(3,Math.min(22,Math.round(4*Math.log2(n/25+1))));let r=`<rect x="${x-25}" y="123" width="50" height="155" rx="6" fill="#704730" stroke="#53372c"/><path d="M${x-25} 126 H${x+25} M${x-25} 274 H${x+25}" stroke="#3d352f" stroke-width="5"/>`;for(let i=0;i<k;i++){const y=130+i*(140/(k-1));r+=`<path d="M${x-24} ${y} Q${x} ${y+8} ${x+24} ${y+5}" fill="none" stroke="#462314" stroke-width="5"/><path d="M${x-24} ${y} Q${x} ${y+8} ${x+24} ${y+5}" fill="none" stroke="url(#mg-copper)" stroke-width="3.5"/>`;}return r;};
   s+=wind(187,M.Np)+wind(413,M.Ns);
   s+=tekst(110,120,'primaire spoel',{fs:12,w:700})+tekst(110,138,`Np = ${M.Np}`,{fs:13});
   s+=tekst(490,120,'secundaire spoel',{fs:12,w:700})+tekst(490,138,`Ns = ${M.Ns}`,{fs:13});
@@ -302,7 +304,7 @@ const fmtI=i=>i>=1?`${komma(i,2)} A`:i>0?`${komma(i*1000,0)} mA`:'0 A';
 
 function tekenAlles(){
   const f={magneten:tekenMagneten,elektromagneet:tekenElektromagneet,toepassing:tekenToepassing,opwekken:tekenOpwekken,transformator:tekenTrafo}[M.opstelling];
-  $('#beeld').innerHTML=f();
+  $('#beeld').innerHTML=materiaal+f();
   $('#beeld').setAttribute('aria-label',OPSTELLINGEN.find(o=>o[0]===M.opstelling)[1]);
   const veldchips=M.opstelling==='magneten'||M.opstelling==='elektromagneet';
   ['#chipLijnen','#chipKompas','#chipVijlsel'].forEach(id=>$(id).hidden=!veldchips||(TAB==='oefen'&&!!Q));

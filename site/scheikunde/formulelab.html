@@ -46,6 +46,10 @@ html,body{height:100%}
 .cl .ln{display:grid;place-items:center;width:1.6em;height:1.6em;border-radius:6px;background:var(--wash);color:var(--vak);font-weight:700}
 .cl .opts{gap:6px;margin-top:6px}
 .preview b{color:var(--ink)}
+/* ?-knopje bij het beeld */
+.legend{align-items:center;padding-bottom:4px}
+.legend details.info{margin-left:auto}
+.legend details.info[open]{flex-basis:100%;margin:0}
 /* Eigen mix */
 .settings>summary{cursor:pointer;min-height:44px;align-content:center}
 .settings fieldset{border:0;padding:0;margin:0;display:grid;gap:6px;align-content:start}
@@ -80,7 +84,7 @@ ol.steps{margin:0;padding-left:1.3em;display:grid;gap:4px}
   body:has(#left .prompt) .viewer-card,body.tab-verken .viewer-card{position:sticky;top:0;z-index:6;box-shadow:0 4px 10px rgba(0,0,0,.08)}
   body:has(#left .prompt) #stage{height:150px;min-height:0}
   body.tab-verken #stage{height:190px;min-height:0}
-  body:has(#left .prompt) .caption,body:has(#left .prompt) .legend,body.tab-verken .caption,body.tab-verken .legend{display:none}
+  body:has(#left .prompt) :is(.caption,.legend),body.tab-verken :is(.caption,.legend){display:none}
   body:has(#left .prompt) .ol-animatie-kolom>.ol-animatie-bediening{padding:4px 0}
 }
 </style>
@@ -112,10 +116,19 @@ ol.steps{margin:0;padding-left:1.3em;display:grid;gap:4px}
         <button class="chipbtn" id="vLabels" aria-pressed="true">Symbolen</button>
         <button class="chipbtn" id="vRotate" aria-pressed="true">Draaien</button>
       </div>
-      <div class="legend"><span><i class="dot" style="background:var(--cat)"></i>positief ion</span><span><i class="dot" style="background:var(--an)"></i>negatief ion</span><span>Sleep om te draaien, scroll of knijp om te zoomen.</span></div>
+      <div class="legend"><span><i class="dot" style="background:var(--cat)"></i>positief ion</span><span><i class="dot" style="background:var(--an)"></i>negatief ion</span><span>Sleep om te draaien, scroll of knijp om te zoomen.</span><details class="info"><summary aria-label="Wat zie je in het beeld?"><span aria-hidden="true">?</span></summary><div><p>Elk bolletje is een atoom of een ion. Elke atoomsoort heeft een eigen kleur. Die kleur is afgesproken: echte atomen hebben geen kleur.</p><p>Een staafje betekent dat twee atomen aan elkaar vastzitten. Een lichte bol om een groepje atomen betekent: samen één ion, met één lading.</p><p>In het echt zijn de deeltjes veel kleiner en bewegen ze.</p></div></details></div>
       <div class="caption" id="caption" aria-live="polite"></div>
     </aside>
   </div>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: inhoud, nakijken en model</summary>
+    <p><b>Inhoud.</b> Namen en formules van zouten (enkelvoudige en samengestelde ionen, Romeinse cijfers) en van moleculaire stoffen met twee atoomsoorten, met voorvoegsels tot en met penta. Combinaties die volgens Binas tabel 35 niet bestaan, komen niet in de vragen. Bij <i>Eigen mix</i> kies je zelf de soorten, de richting en het aantal vragen. Daar zet je ook Cu⁺, Sn⁴⁺ en Pb⁴⁺ aan.</p>
+    <p><b>Nakijken.</b> Hoofdletters, spaties en streepjes in een naam maken niet uit. <i>Monoxide</i>, <i>tetroxide</i> en <i>pentoxide</i> zijn ook goed. Bij <i>kooldioxide</i> en <i>koolmonoxide</i> vraagt de app om de scheikundige naam; dat telt niet als fout. Dat geldt ook als alleen de haakjes om het Romeinse cijfer ontbreken. In een formule tellen hoofdletters wel.</p>
+    <p><b>Hulp.</b> De leerling begint met veel hulp. Na 2 vragen foutloos op rij (daarna 3) wordt de hulp minder, na een fout weer meer. Met <i>Doe alles voor</i> maakt de app een vraag stap voor stap af. Zo'n vraag telt als <i>antwoord bekeken</i>.</p>
+    <p><b>Model.</b> Schematisch: afstanden en groottes zijn niet op schaal en bindingen zijn als één staafje getekend, ook dubbele. Bij een zout is <i>Eén deeltje</i> de kleinste verhouding van de ionen, geen molecuul. Het rooster laat de verhouding zien, niet de echte kristalstructuur. P₂O₃ en P₂O₅ zijn getekend zoals de formule; in het echt zijn het moleculen P₄O₆ en P₄O₁₀.</p>
+    <p><b>Links.</b> <code>?tab=oefenen</code> en <code>?tab=uitleg</code> openen dat tabblad. Voortgang staat alleen in deze browser.</p>
+  </details>
 </div>
 
 
@@ -260,6 +273,7 @@ function checkName(q,input){
   if(n===canon||alts.includes(n)) return {ok:true};
   if(q.kind==='mol'){
     const els=parseOrdered(q.formula);
+    if(/^kool(?!stof)/.test(n)&&n.replace(/^kool/,'koolstof')===canon) return {ok:false,msg:(q.formula==='CO'||q.formula==='CO2'?'Zo heet de stof in het dagelijks leven. Hier oefen je de scheikundige naam. ':'Bijna goed. ')+'Schrijf de naam van het eerste atoom helemaal uit: C is <b>koolstof</b>.'};
     if(/\(/.test(n)) return {ok:false,code:'roman',msg:'Romeinse cijfers gebruik je alleen bij zouten met een metaalion. Dit is een moleculaire stof: gebruik voorvoegsels (mono, di, tri, tetra, penta).'};
     if(stripPre(n)===stripPre(canon)){
       if(/^mono/.test(n)) return {ok:false,code:'prefix',msg:'Het eerste atoom krijgt nooit <b>mono</b>. Alleen bij het laatste atoom zeg je mono als er één van is.'};
@@ -280,6 +294,11 @@ function checkName(q,input){
   if(/(mono|di|tri|tetra|penta)/.test(n.replace(c.nm,'').replace(a.nm,'')) && stripPre(stripRoman(n))===stripPre(stripRoman(canon)))
     return {ok:false,code:'prefix',msg:'Bij een <b>zout</b> gebruik je geen voorvoegsels (mono, di, tri…). De verhouding volgt al uit de ladingen van de ionen.'};
   if(needsRoman(c)){
+    // Romeins cijfer zonder ronde haakjes: ijzer II chloride, ijzer[II]chloride
+    const los=n.replace(/[()[\]]/g,'').match(new RegExp('^'+normName(c.nm)+'(i{1,3}|iv|v)'+normName(a.nm)+'$'));
+    if(los&&!/\([ivx]+\)/.test(n)) return los[1]===c.rom.toLowerCase()
+      ?{ok:false,msg:'Het Romeinse cijfer klopt. Zet het nog tussen ronde haakjes, direct achter de naam van het metaal.'}
+      :{ok:false,code:'roman',msg:'Het Romeinse cijfer klopt niet, en het hoort tussen ronde haakjes. Reken de lading van het '+c.nm+'ion uit: de totale lading van het zout is 0.'};
     if(n===stripRoman(canon)) return {ok:false,code:'roman',msg:cap(c.nm)+' kan ionen met verschillende ladingen vormen. Zet de lading van het '+c.nm+'ion als Romeins cijfer in de naam, bijvoorbeeld (II) voor een lading 2+.'};
     if(stripRoman(n)===stripRoman(canon)) return {ok:false,code:'roman',msg:'Het Romeinse cijfer klopt niet. Reken de lading van het '+c.nm+'ion uit: de totale lading van het zout is 0.'};
   } else if(/\([ivx]+\)/.test(n) && stripRoman(n)===stripRoman(canon)){
@@ -707,7 +726,7 @@ function renderOefen(){
   const next=LEVELS.find(l=>!(PROG[l.id]&&PROG[l.id].mastered))||LEVELS[4];
   left.innerHTML=`
   <section class="card" style="display:grid;gap:12px">
-    <div><h2>Leerpad</h2><p class="hand" style="margin:.2em 0 0">Werk van boven naar beneden. Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder. Maak je een fout, dan krijg je weer meer hulp.</p></div>
+    <div><div class="kop"><h2>Leerpad</h2><details class="info"><summary aria-label="Hoe werkt het leerpad?"><span aria-hidden="true">?</span></summary><div><p>Je ziet aan de drie stipjes hoeveel hulp je krijgt. Na 2 of 3 vragen goed op rij krijg je minder hulp. Na een fout krijg je weer meer hulp.</p><p>Een onderdeel is gehaald bij ${MASTER} van de ${ROUND_LEN} vragen foutloos. Kom je er niet uit? Kies <b>Doe alles voor</b>. Die vraag telt dan niet als foutloos.</p></div></details></div><p class="hand" style="margin:.2em 0 0">Werk van boven naar beneden. Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder. Maak je een fout, dan krijg je weer meer hulp.</p></div>
     <ol class="path">${LEVELS.map(l=>{const p=PROG[l.id]||{};return `
       <li class="${p.mastered?'mastered':''} ${l===next?'next':''}">
         <span class="lvnum">${p.mastered?'✓':l.id}</span>
@@ -715,7 +734,7 @@ function renderOefen(){
         <div class="lvact"><button class="btn ${l===next?'':'sec'}" data-level="${l.id}">${p.best!=null?'Opnieuw':'Start'}</button>
           <span class="small">${p.best!=null?`beste: ${p.best} van ${ROUND_LEN}`:'nog niet gedaan'}</span></div>
       </li>`;}).join('')}</ol>
-    <p class="small" style="margin:0">Een onderdeel is gehaald bij ${MASTER} van de ${ROUND_LEN} vragen foutloos. Je voortgang blijft bewaard in deze browser.</p>
+    <p class="small" style="margin:0">Je voortgang blijft bewaard in deze browser.</p>
   </section>
   <details class="card settings" id="mixbox">
     <summary><b>Eigen mix</b> <span class="small">voor de docent: kies zelf soorten, richting en werkwijze</span></summary>
@@ -808,10 +827,41 @@ function renderQuestion(){
   left.innerHTML=`
    <div class="qhead"><span>${L?L.id+'. '+L.title:'Eigen mix'} · vraag ${round.i+1} van ${N}</span><span class="tag">${q.dir==='n2f'?'naam → formule':'formule → naam'}</span>${supportDots()}<span class="grow"></span><button class="link" id="stop">Stoppen</button></div>
    <div class="prompt"><div class="ask">${q.dir==='n2f'?'Wat is de formule van':'Wat is de naam van'}</div><div class="big">${prompt}</div>${kindTag}</div>
-   ${q.steps.map(s=>`<div id="wrap-${s}"></div>`).join('')}<div id="nextwrap"></div>`;
+   ${q.steps.map(s=>`<div id="wrap-${s}"></div>`).join('')}<div class="actions" id="voorwrap"><button class="btn sec" type="button" id="voor">▶ Doe alles voor</button><span class="small">Deze vraag telt dan niet als foutloos.</span></div><div id="nextwrap"></div>`;
+  $('#voor').onclick=doeVoor; toonVoor();
   $('#stop').onclick=()=>{Q=null;round=null;shown=null;renderOefen();};
   for(let i=0;i<=q.si;i++) renderStep(i);
   if(q.done) renderNext();
+}
+/* ---------- Doe alles voor: de app maakt de vraag af, stap voor stap ---------- */
+let voorLoopt=null;                // de vraag die nu wordt voorgedaan
+function toonVoor(){ const w=$('#voorwrap'); if(!w) return; w.hidden=!!(Q&&Q.done); const b=$('#voor'); b.disabled=voorLoopt===Q; b.textContent=voorLoopt===Q?'Kijk mee …':'▶ Doe alles voor'; }
+async function doeVoor(){
+  const q=Q; if(!q||q.done||voorLoopt===q) return;
+  q.voor=true; voorLoopt=q; toonVoor();
+  const snel=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const wacht=ms=>new Promise(ok=>window.OefenlabAnimatie.timeout(ok,snel?0:ms));
+  const actief=()=>Q===q&&tab==='oefen'&&!q.done;
+  try{
+    await wacht(300);
+    while(actief()){
+      const s=curStep();
+      if(s==='type'){ $(`#st-type [data-t="${q.kind==='mol'?'mol':'salt'}"]`).click(); await wacht(2500); }
+      else if(s==='charge'){
+        const [,na]=saltCounts(q.cat,q.an);
+        if(!q.chargeA){ $(`#o1 [data-v="${na*-q.an.q}"]`).click(); await wacht(2200); if(!actief()) break; }
+        $(`#o2 [data-v="${q.cat.q}"]`).click(); await wacht(2500); }
+      else if(s==='build'){
+        const want=targetCounts(); $('#clr2').click();
+        for(const k in want) for(let i=0;i<want[k]&&actief();i++){ $(`#st-build .pc[data-id="${k}"] .add`).click(); await wacht(700); }
+        if(!actief()) break; $('#chk2').click(); await wacht(2200); }
+      else { // antwoord: eerst typen, dan uitleggen
+        const t=q.dir==='n2f'?q.formula:q.name, f=$('#in3'); f.value='';
+        for(const c of t){ if(!actief()) break; const e=$('#in3'); e.value+=c; e.dispatchEvent(new Event('input')); await wacht(70); }
+        if(!actief()) break;
+        q.revealed=true; const e=$('#fb3'); e.className='fb info'; e.innerHTML=revealMsg(); finish(true); }
+    }
+  } finally { if(voorLoopt===q) voorLoopt=null; if(Q===q) toonVoor(); }
 }
 function renderStep(i){ const s=Q.steps[i], n=i+1;
   if(s==='type') renderType(n); else if(s==='charge') renderCharge(n); else if(s==='build') renderBuild(n); else renderAnswer(n); }
@@ -980,12 +1030,12 @@ function renderAnswer(n){
   inp.oninput=prev; prev();
   const fb=(c,m)=>{const e=$('#fb3');e.className='fb '+c;e.innerHTML=m;};
   if(q.done){ inp.disabled=true; wrap.querySelectorAll('button').forEach(b=>b.disabled=true);
-    fb(q.revealed?'bad':'good',q.revealed?revealMsg():'<b>Goed!</b> '+doneMsg()); return; }
+    fb(q.revealed?(q.voor?'info':'bad'):'good',q.revealed?revealMsg():'<b>Goed!</b> '+doneMsg()); return; }
   if(!('ontouchstart' in window)) window.OefenlabAnimatie.timeout(()=>inp.focus({preventScroll:true}),50);
   $('#f3').onsubmit=e=>{ e.preventDefault();
     const r=f?checkFormula(q,inp.value):checkName(q,inp.value);
     if(r.ok){ fb('good','<b>Goed!</b> '+doneMsg()); finish(false); }
-    else { if(r.code) q.mist.answer++; fb('bad',r.msg); if(q.mist.answer>=2) $('#reveal3').hidden=false; inp.focus(); }
+    else { if(r.code) q.mist.answer++; fb(r.code?'bad':'hint',r.msg); if(q.mist.answer>=2) $('#reveal3').hidden=false; inp.focus(); }
   };
   $('#reveal3').onclick=()=>{ q.revealed=true; fb('bad',revealMsg()); finish(true); };
 }
@@ -1008,16 +1058,16 @@ function adapt(clean){
 function finish(revealed){
   const q=Q; q.done=true; q.revealed=revealed;
   document.querySelectorAll('#st-answer input,#st-answer button').forEach(b=>b.disabled=true); $('#st-answer').classList.add('done');
-  const m=q.mist, clean=!revealed&&m.type+m.charge+m.build+m.answer===0;
-  round.results.push({q,clean,revealed,support:round.support}); tally.tot++; if(clean)tally.ok++; setScore();
+  const m=q.mist, clean=!revealed&&!q.voor&&m.type+m.charge+m.build+m.answer===0;
+  round.results.push({q,clean,revealed:revealed||!!q.voor,support:round.support}); tally.tot++; if(clean)tally.ok++; setScore();
   q.adapt=adapt(clean);
   if(viewer){ if(shown!==q) show(q); else updateCaption(q,''); }
-  renderNext();
+  toonVoor(); renderNext();
 }
 function renderNext(){
   const last=round.i===round.qs.length-1;
   const msg=Q.adapt==='up'?`<div class="fb good">Goed bezig! Bij de volgende vraag krijg je minder hulp: <b>${SUP_LABEL[round.support]}</b>.</div>`
-           :Q.adapt==='down'?`<div class="fb bad">Bij de volgende vraag krijg je weer meer hulp: <b>${SUP_LABEL[round.support]}</b>.</div>`:'';
+           :Q.adapt==='down'?`<div class="fb info">Bij de volgende vraag krijg je weer meer hulp: <b>${SUP_LABEL[round.support]}</b>.</div>`:'';
   $('#nextwrap').innerHTML=`${msg}<div class="actions" style="margin-top:10px"><button class="btn" id="next">${last?'Bekijk je resultaat':'Volgende vraag →'}</button><span class="small">Tip: draai de stof rechts en kies “Stof (veel deeltjes)”.</span></div>`;
   $('#next').onclick=()=>{ if(last){ round.finished=true; Q=null; renderSummary(); } else { round.i++; startQuestion(); } };
   window.OefenlabAnimatie.timeout(()=>$('#next').focus({preventScroll:true}),30);
@@ -1074,7 +1124,7 @@ function renderFree(clearView=true){
   const chip=i=>{ const k=FREE.counts[i.id]||0; const cls=salt?(i.q>0?'c':'a'):'at';
     const lab=salt?ionHTML(i):`${i.id} <span class="small" style="font-weight:400">${NM[i.id][0]}</span>`;
     return `<span class="pc ${cls} ${k?'has':''}" data-id="${i.id}"><button class="add" type="button" title="voeg ${salt?ionName(i):NM[i.id][0]+'atoom'} toe">${lab}</button><span class="cnt">${k}</span><button class="min" type="button" aria-label="− één ${salt?i.f+qStr(i.q):i.id} weghalen">−</button></span>`; };
-  $('#free').innerHTML=`<h2>Bouw zelf een stof</h2>
+  $('#free').innerHTML=`<div class="kop"><h2>Bouw zelf een stof</h2><details class="info"><summary aria-label="Welke stoffen herkent de app?"><span aria-hidden="true">?</span></summary><div><p>Bij zouten herkent de app elke combinatie van één soort positief ion en één soort negatief ion met totale lading 0. Staat het zout niet in Binas, dan zegt de app dat.</p><p>Bij moleculen kent de app ${MOLS.length} stoffen. Je ziet ze in de keuzelijst bij <b>Kies een stof</b>.</p></div></details></div>
     <p style="margin:0">Kies deeltjes. Rechts zie je ze verschijnen. De app vertelt welke stof je hebt gebouwd.</p>
     <span class="seg" role="group" aria-label="Wat wil je bouwen?"><button type="button" data-m="salt" aria-pressed="${salt}">Een zout (ionen)</button><button type="button" data-m="mol" aria-pressed="${!salt}">Een molecuul (atomen)</button></span>
     <div class="palette">${salt?`<div class="row"><span class="lbl">Positieve ionen</span>${items.filter(i=>i.q>0).map(chip).join('')}</div>

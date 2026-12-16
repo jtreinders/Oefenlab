@@ -169,7 +169,7 @@ function deeltjes(){
 }
 function kringloopSvg(){
   const t=T(),k=tK(),w=tW(),tv=K.tVerdamper(k),tc=K.tCondensor(w),warmNuttig=t.nuttig==='warm';
-  let o='';
+  let o='<defs><linearGradient id="wp-fins" x2="0" y2="1"><stop stop-color="#ecf1f6"/><stop offset=".24" stop-color="#b5c5d3"/><stop offset=".54" stop-color="#798fa3"/><stop offset=".58" stop-color="#bdcbd6"/><stop offset="1" stop-color="#526a7c"/></linearGradient><linearGradient id="wp-shell"><stop stop-color="#192637"/><stop offset=".25" stop-color="#526577"/><stop offset=".39" stop-color="#748698"/><stop offset=".62" stop-color="#334456"/><stop offset="1" stop-color="#122132"/></linearGradient><linearGradient id="wp-copper" x2="0" y2="1"><stop stop-color="#8f492a"/><stop offset=".38" stop-color="#ffe2b5"/><stop offset=".68" stop-color="#ca814f"/><stop offset="1" stop-color="#945736"/></linearGradient><radialGradient id="wp-fan"><stop stop-color="#d8e3ee"/><stop offset=".66" stop-color="#a8bdcf"/><stop offset="1" stop-color="#4f6578"/></radialGradient></defs>';
   // warme en koude kant
   const badge=(x,y)=>`<rect x="${x}" y="${y-13}" width="46" height="18" rx="9" fill="#17703f"/>${tekst(x+23,y,'nuttig',{a:'middle',s:11,b:true,k:'#fff'})}`;
   o+=`<g data-deel="warm"><rect x="20" y="6" width="420" height="52" rx="10" fill="#fdeee6" stroke="#c2410c" stroke-width="1.5"/></g>`+tekst(34,28,`Warme kant: ${t.warm.naam}`,{s:13,b:true,k:'#9a3412'})+tekst(34,46,`${w} °C`,{s:13,k:'#9a3412'});
@@ -177,29 +177,29 @@ function kringloopSvg(){
   o+=warmNuttig?badge(380,28):badge(380,342);
   // wat er aan beide kanten gebeurt: ventilator voor lucht, cv-pomp voor water
   const draai=tijd*8*(beweeg()?1:0);
-  const fan=(d,x,y)=>`<g data-deel="${d}"><circle cx="${x}" cy="${y}" r="15" fill="#fff" stroke="${ink}" stroke-width="2"/>${[0,1,2].map(i=>{const b=draai+i*2.094;return `<path d="M${x} ${y} Q${x+12*Math.cos(b-0.5)} ${y+12*Math.sin(b-0.5)} ${x+13*Math.cos(b)} ${y+13*Math.sin(b)}" fill="none" stroke="#475569" stroke-width="4" stroke-linecap="round"/>`;}).join('')}<circle cx="${x}" cy="${y}" r="3" fill="${ink}"/></g>`;
+  const fan=(d,x,y)=>`<g data-deel="${d}"><rect x="${x-18}" y="${y-18}" width="36" height="36" rx="6" fill="url(#wp-fins)" stroke="#40576c"/><circle cx="${x}" cy="${y}" r="15" fill="url(#wp-fan)" stroke="${ink}" stroke-width="1.5"/>${[0,1,2].map(i=>{const b=draai+i*2.094;return `<path d="M${x} ${y} Q${x+12*Math.cos(b-0.5)} ${y+12*Math.sin(b-0.5)} ${x+13*Math.cos(b)} ${y+13*Math.sin(b)}" fill="none" stroke="#263b4e" stroke-width="5" stroke-linecap="round"/>`;}).join('')}<circle cx="${x}" cy="${y}" r="3" fill="${ink}"/></g>`;
   const cvpomp=(x,y)=>`<g data-deel="cvpomp"><circle cx="${x}" cy="${y}" r="14" fill="#fff" stroke="${ink}" stroke-width="2"/><path d="M${x-6} ${y+7} L${x} ${y-8} L${x+6} ${y+7} Z" fill="${ink}"/></g>`;
   const lucht=n=>/lucht|kamer/.test(n);
   if(lucht(t.warm.naam))o+=fan('ventilatorW',250,32);else if(t.id==='warmtepomp')o+=cvpomp(250,32);
   if(lucht(t.koud.naam))o+=fan('ventilatorK',250,346);
   // leidingen
   const pad=pt=>'M'+pt.map(p=>p.join(' ')).join(' L');
-  for(const s of STUK)if(!['verdamper','condensor'].includes(s.d))o+=`<path d="${pad(s.pt)}" fill="none" stroke="${ink}" stroke-width="11" stroke-linejoin="round"/><path d="${pad(s.pt)}" fill="none" stroke="#f3f5f8" stroke-width="7" stroke-linejoin="round"/>`;
+  for(const s of STUK)if(!['verdamper','condensor'].includes(s.d))o+=`<path d="${pad(s.pt)}" fill="none" stroke="${ink}" stroke-width="11" stroke-linejoin="round"/><path d="${pad(s.pt)}" fill="none" stroke="#d79967" stroke-width="7" stroke-linejoin="round"/><path d="${pad(s.pt)}" fill="none" stroke="#ffe0bd" stroke-width="1.4" stroke-linejoin="round"/>`;
   // condensor en verdamper
-  const wissel=(d,y0,fill,st)=>`<g data-deel="${d}"><rect x="96" y="${y0}" width="268" height="48" rx="8" fill="${fill}" stroke="${ink}" stroke-width="2"/><path d="${pad(st.pt)}" fill="none" stroke="${ink}" stroke-width="9" stroke-linejoin="round"/><path d="${pad(st.pt)}" fill="none" stroke="#f3f5f8" stroke-width="5" stroke-linejoin="round"/></g>`;
+  const wissel=(d,y0,fill,st)=>`<g data-deel="${d}"><rect x="96" y="${y0}" width="268" height="48" rx="8" fill="url(#wp-fins)" stroke="${ink}" stroke-width="2"/><rect x="101" y="${y0+3}" width="258" height="42" rx="4" fill="${fill}" opacity=".28"/>${Array.from({length:44},(_,i)=>`<path d="M${103+i*5.9} ${y0+5}v38" stroke="#344c60" stroke-opacity=".55" /><path d="M${104+i*5.9} ${y0+5}v38" stroke="#f4f8fc" stroke-opacity=".65"/>`).join('')}<path d="${pad(st.pt)}" fill="none" stroke="${ink}" stroke-width="9" stroke-linejoin="round"/><path d="${pad(st.pt)}" fill="none" stroke="#de9a69" stroke-width="5" stroke-linejoin="round"/><path d="${pad(st.pt)}" fill="none" stroke="#ffe4c5" stroke-width="1.2" stroke-linejoin="round"/></g>`;
   o+=wissel('condensor',76,'#fff1e8',STUK[6])+wissel('verdamper',256,'#eaf4fd',STUK[2]);
   // compressor
   const a=tijd*4*A.snelheid*(beweeg()?1:0);
-  o+=`<g data-deel="compressor"><rect x="372" y="160" width="56" height="60" rx="12" fill="#dfe3ea" stroke="${ink}" stroke-width="2.5"/><circle cx="400" cy="190" r="18" fill="#c9ced6" stroke="${ink}" stroke-width="2"/>`;
+  o+=`<g data-deel="compressor"><path d="M377 218h46l4 4h-54z" fill="#516377"/><rect x="393" y="156" width="14" height="12" rx="3" fill="url(#wp-copper)"/><rect x="372" y="161" width="56" height="59" rx="19" fill="url(#wp-shell)" stroke="#172537" stroke-width="2"/><path d="M373 199h54m-53 3h52" stroke="#718497" stroke-opacity=".75"/><circle cx="400" cy="190" r="18" fill="url(#wp-fan)" stroke="#e1eaf2" stroke-width="2"/><circle cx="400" cy="190" r="15.5" fill="#afc7d9" stroke="#3b556c"/>`;
   for(let i=0;i<3;i++){const b=a+i*2.094;o+=`<line x1="400" y1="190" x2="${400+15*Math.cos(b)}" y2="${190+15*Math.sin(b)}" stroke="${ink}" stroke-width="3"/>`;}
   o+=`</g><g data-deel="motor"><circle cx="442" cy="190" r="12" fill="#fff" stroke="${ink}" stroke-width="2"/>${tekst(442,195,'M',{a:'middle',s:12,b:true})}</g><line x1="428" y1="190" x2="430" y2="190" stroke="${ink}" stroke-width="3"/>`+
     `<path d="M448 150 l-7 11 h6 l-4 10 l11 -14 h-6 l4 -7 Z" fill="#facc15" stroke="#a16207" stroke-width="1.2"/>`+tekst(436,160,'W',{a:'end',s:12,b:true});
   // filterdroger in de vloeistofleiding
-  o+=`<g data-deel="filterdroger"><rect x="51" y="122" width="18" height="30" rx="5" fill="#e5e7eb" stroke="${ink}" stroke-width="2"/><line x1="51" y1="137" x2="69" y2="137" stroke="${ink}" stroke-dasharray="2 2"/></g>`;
+  o+=`<g data-deel="filterdroger"><rect x="51" y="122" width="18" height="30" rx="5" fill="url(#wp-copper)" stroke="${ink}" stroke-width="2"/><line x1="51" y1="137" x2="69" y2="137" stroke="${ink}" stroke-dasharray="2 2"/></g>`;
   // vierwegklep (airco): draait de kringloop om om te verwarmen
   if(t.id==='airco')o+=`<g data-deel="vierwegklep"><rect x="386" y="112" width="28" height="30" rx="4" fill="#fff" stroke="${ink}" stroke-width="2"/><path d="M392 120 h16 M392 134 h16 M396 120 v14 M404 120 v14" stroke="${ink}" stroke-width="1.5"/></g>`;
   // expansieventiel
-  o+=`<g data-deel="expansieventiel"><path d="M42 172 L78 172 L60 190 Z M42 208 L78 208 L60 190 Z" fill="#dfe3ea" stroke="${ink}" stroke-width="2"/><rect x="54" y="184" width="12" height="12" fill="${ink}"/></g>`;
+  o+=`<g data-deel="expansieventiel"><path d="M42 172 L78 172 L60 190 Z M42 208 L78 208 L60 190 Z" fill="url(#wp-copper)" stroke="${ink}" stroke-width="2"/><rect x="54" y="184" width="12" height="12" fill="${ink}"/></g>`;
   // warmtestromen
   for(const x of [150,230,310])o+=pijlLijn(x,74,x,60,'#c2410c',3)+pijlLijn(x,318,x,306,'#2b6ca3',3);
   o+=tekst(372,72,'Q_warm',{s:12,b:true,k:'#9a3412'})+tekst(372,316,'Q_koud',{s:12,b:true,k:'#1e4e8c'});
