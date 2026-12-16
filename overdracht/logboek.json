@@ -8535,7 +8535,7 @@
   },
   {
     "id": "beeldkwaliteit-zes-labs-v2",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-16",
     "titel": "Zes apps: echte praktijkfoto’s en detailtekeningen",
     "omschrijving": "Cellen, Magnetisme, Warmtepomp en koelkast, Spijsvertering, Verbranden en blussen en Auto: remmen, sturen en veren hebben nieuwe beelden in de apps zelf. Bekijk echte microscoop- en praktijkfoto’s naast gedetailleerde interactieve modellen; de bediening en oefeningen blijven behouden.",
     "vak": null,
@@ -8546,38 +8546,8 @@
     "prs": [
       1742
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "biologie/cellen/cellenlab.html",
-      "biologie/cellen/cellen-tekeningen.js",
-      "biologie/cellen/cellen-app.js",
-      "biologie/cellen/beelden/bronnen.csv",
-      "img/cellenlab.jpg",
-      "natuurkunde/magnetismelab/index.html",
-      "natuurkunde/magnetismelab/beelden/laborspoel.webp",
-      "img/magnetismelab.jpg",
-      "techniek/warmtepomplab/index.html",
-      "techniek/warmtepomplab/beelden/warmtepomp-binnenkant.webp",
-      "techniek/warmtepomplab/beelden/warmtepomp-buitenunit.webp",
-      "img/warmtepomplab.jpg",
-      "img/spijsvertering.jpg",
-      "biologie/spijsvertering/spijsverteringslab.html",
-      "img/verbrandingslab.jpg",
-      "scheikunde/verbranding/index.html",
-      "scheikunde/verbranding/beelden/blusmiddelen.webp",
-      "scheikunde/verbranding/beelden/branddriehoek.webp",
-      "scheikunde/verbranding/beelden/caravan.webp",
-      "img/autotechnieklab.jpg",
-      "techniek/autotechnieklab/app.js",
-      "techniek/autotechnieklab/beeld.js",
-      "techniek/autotechnieklab/index.html",
-      "techniek/autotechnieklab/stijl.css",
-      "techniek/autotechnieklab/beelden/klauw.webp",
-      "techniek/autotechnieklab/beelden/trommel.webp",
-      "techniek/autotechnieklab/beelden/stuur.webp",
-      "techniek/autotechnieklab/beelden/demper.webp",
-      "techniek/autotechnieklab/beelden/draagarmen.webp"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie 6211e9f956b68c1ccf26206a870cedb00032d7fe, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   }
 ]
