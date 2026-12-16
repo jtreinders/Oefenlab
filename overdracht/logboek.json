@@ -8517,15 +8517,15 @@
   {
     "id": "massa-labstijl",
     "publicatiedatum": null,
-    "titel": "Massa en massapercentage: nieuwe vormgeving",
-    "omschrijving": "Massa en massapercentage ziet er nu uit als de andere labs. Op een telefoon passen de rekentabellen nu in beeld.",
+    "titel": "Massa en massapercentage vernieuwd",
+    "omschrijving": "Massa en massapercentage ziet er nu uit als de andere labs. Op een telefoon passen de rekentabellen nu in beeld. Kom je er niet uit? Met Doe alles voor maakt de app de opgave stap voor stap af.",
     "vak": "scheikunde",
     "lab": "scheikunde/massalab.html",
     "onderdeel": null,
     "url": null,
     "type": "verbeterd",
     "prs": [
-      1741
+      1741, 1743
     ],
     "status": "concept",
     "publicatiebewijs": null,
