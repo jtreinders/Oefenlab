@@ -124,6 +124,19 @@ class Diagnose(unittest.TestCase):
             self.assertIs(valideer('/versie.json', 'application/json', versie, local=local)['ok'], False)
             self.assertIs(valideer('/', 'text/html', home + b'anders', local=local)['ok'], False)
 
+    def test_foutmelding_toont_wat_de_server_stuurde(self):
+        from http_inhoud import valideer
+        parkeer = b'<!doctype html><html><head><title>Website tijdelijk niet beschikbaar</title></head><body>\n\n  Onderhoud bij de host\x07</body></html>'
+        reden = valideer('/', 'text/html', parkeer)['reden']
+        self.assertIn('mist Oefenlab, homepage.js, onderdelen.js', reden)
+        self.assertIn("titel 'Website tijdelijk niet beschikbaar'", reden)
+        self.assertIn('Onderhoud bij de host', reden)
+        self.assertNotIn('\n', reden)
+        self.assertNotIn('\x07', reden)
+        self.assertLess(len(reden), 400)
+        zonder_titel = valideer('/', 'text/html', b'<html><body>Fout 503</body></html>')['reden']
+        self.assertIn("begin '<html><body>Fout 503</body></html>'", zonder_titel)
+
     def test_bodylimiet_alleen_voor_manifest_ruimer(self):
         from http_inhoud import MAX_BYTES, MAX_MANIFEST_BYTES, max_bytes, valideer
         for pad in ('/', '/robots.txt', '/sitemap.xml', '/lab/versie.json'):
