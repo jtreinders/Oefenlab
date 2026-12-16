@@ -38,6 +38,7 @@ nav.tabs{margin-left:0}
 /* tabellen: geen hoofdletters, want g/cm³ wordt anders G/CM³ */
 .ctab th{font-size:.85rem;color:var(--muted);text-align:left;padding:4px 8px;border-bottom:2px solid var(--line)}
 .uitleg th,.prompt .kind{text-transform:none;letter-spacing:0}
+.prompt .kind::first-letter{text-transform:uppercase}
 /* onder aan de pagina: vorige en volgende */
 nav.bottom{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;margin-top:4px}
 .navbtn{display:inline-flex;align-items:center;min-height:44px;max-width:100%;padding:8px 14px;border:2px solid var(--line);border-radius:8px;background:var(--card);text-decoration:none;font:inherit;font-weight:700;color:var(--ink);cursor:pointer;text-align:left}
