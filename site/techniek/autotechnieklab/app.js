@@ -42,6 +42,78 @@ const settingSummary = (settings, controls) => controls.map(input => {
 // Afgerond zoals een meter het toont: geen 18.095,57 N maar 18.096 N.
 const formatted = (value, unit) => `${typeof value === 'number' ? number(value, decimalen(value, unit)) : value}${unit ? ` ${unit}` : ''}`;
 
+// Foto's tonen echte onderdelen naast het model; nooit aanwijzingen prijsgeven in Oefenen.
+const praktijkFotos = {
+  "schijfrem": [
+    "klauw",
+    "Brake_calipers.jpg",
+    "Alison Cassidy",
+    "by-sa/3.0",
+    "Remklauwen en remschijf",
+    "Twee losse remklauwen liggen op een remschijf. In de zijrand van de schijf zie je de ventilatiekanalen; de remblokken zitten hier niet in de klauwen.",
+    1040,
+    780
+  ],
+  "trommelrem": [
+    "trommel",
+    "Drum_brake.jpg",
+    "Wes Kinsler",
+    "by-sa/3.0",
+    "Een geopende trommelrem",
+    "De trommel is weggehaald. Rond de wielnaaf zie je de gebogen remschoenen; bovenaan zitten de wielcilinder en veren.",
+    640,
+    480
+  ],
+  "sturen": [
+    "stuur",
+    "Car_with_clearly_visible_steering_rack_with_inner_track_rod_and_track_rod_ends.jpg",
+    "vipdesilva",
+    "by/2.0",
+    "Stuurhuis op een kaal chassis",
+    "Vooraan loopt het stuurhuis dwars over het chassis. De spoorstangen steken links en rechts uit. De tandheugel zit binnenin en is op deze foto niet zichtbaar.",
+    800,
+    600
+  ],
+  "vering": [
+    "demper",
+    "Federbein.JPG",
+    "Bukk",
+    "",
+    "Een uitgebouwde veerpoot",
+    "De schroefveer zit om de schokdemper heen. In het model zijn die twee los naast elkaar getekend, zodat je hun werking apart kunt zien.",
+    1040,
+    780
+  ],
+  "ophanging": [
+    "draagarmen",
+    "Double_wishbone_suspension.jpg",
+    "RB30DE",
+    "by-sa/3.0",
+    "Wielophanging met dubbele draagarmen",
+    "De bovenste en onderste draagarm zijn geel, net als de fusee die ze aan de wielzijde verbindt. De veer is rood. De onderdelen bewegen in het model op dezelfde scharnierpunten.",
+    873,
+    780
+  ]
+};
+
+function toonPraktijkfoto() {
+  const panel = $('#praktijkfoto');
+  const data = mode !== 'oefen' && praktijkFotos[id];
+  panel.hidden = !data;
+  if (!data) { panel.replaceChildren(); return; }
+  const [file, source, author, license, title, caption, w, h] = data;
+  const commons = 'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(source);
+  const rights = license
+    ? '<a href="https://creativecommons.org/licenses/' + license + '/">' +
+       ({'by-sa/3.0':'CC BY-SA 3.0','by/2.0':'CC BY 2.0'})[license] + '</a>'
+    : 'publiek domein';
+  panel.innerHTML = '<div class="praktijk-inhoud"><h3>Zo ziet het er in het echt uit</h3>' +
+    '<figure><img src="beelden/' + file + '.webp" width="' + w + '" height="' + h + '" loading="lazy" decoding="async" alt="' + title + '">' +
+    '<figcaption><strong>' + title + '</strong> ' + caption + ' <small>Foto: <a href="' + commons +
+    '">' + author + '</a>, ' + rights + ' (verkleind).</small></figcaption></figure></div>';
+  panel.querySelector('img').addEventListener('error', () => { panel.hidden = true; }, {once:true});
+}
+
 function navigate(nextId, nextMode, fromHistory = false) {
   if (nextId === id && nextMode === mode) return;
   stop();
@@ -60,6 +132,7 @@ function navigate(nextId, nextMode, fromHistory = false) {
   $('#indeling').classList.toggle('oefenen', mode === 'oefen');
   $('#meten').hidden = mode === 'oefen';
   document.querySelector('.bediening').hidden = document.querySelector('.tijdregel').hidden = mode === 'oefen';
+  toonPraktijkfoto();
   if (mode === 'oefen') renderPractice();
   if (mode === 'vrij') {
     renderFree();

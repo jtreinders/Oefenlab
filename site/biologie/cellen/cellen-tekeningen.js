@@ -32,54 +32,119 @@ function lbl(x, y, px, py, tekst, kant, id, k) {
     '<text x="' + tx + '" y="' + (y + 7 * k) + '" text-anchor="' + anc + '" class="halo nm">' + tekst + '</text>' +
     '<g class="nr"><circle cx="' + cx + '" cy="' + y + '" r="' + (19 * k) + '"/><text x="' + cx + '" y="' + (y + 9 * k) + '" text-anchor="middle">' + NR + '</text></g></g>';
 }
-/* Educatieve doorsneden, eigen illustratie; kleuren zijn niet microscopisch. */
-function kleur(p,k){return 'url(#'+p+k+')';}
-function palet(p,plant){
-var a=[plant?['#fbffda','#d5e5a1','#9aaf68']:['#fff1de','#f4cfc5','#ce8d9e'],['#fff1ff','#ceade2','#8564a7'],['#efffff','#aedce9','#699cb9'],['#efffae','#84bd44','#2c6933'],['#ffe8b6','#ee9c65','#a94e46'],['#fff2c2','#c9aa63','#8b693a']];
-return '<defs>'+a.map(function(c,i){return '<radialGradient id="'+p+i+'" cx="32%" cy="24%" r="80%"><stop stop-color="'+c[0]+'"/><stop offset=".62" stop-color="'+c[1]+'"/><stop offset="1" stop-color="'+c[2]+'"/></radialGradient>';}).join('')+'<pattern id="'+p+'t" width="23" height="19" patternUnits="userSpaceOnUse"><circle cx="4" cy="5" r="1.1" fill="#624453" opacity=".22"/><circle cx="16" cy="14" r=".7" fill="#425c42" opacity=".3"/><circle cx="12" cy="3" r="1.2" fill="#fff" opacity=".45"/></pattern></defs>';
+/* Vlakke wetenschappelijke schema's. De kleuren helpen onderdelen herkennen;
+   ze zijn geen microscoopkleuren. Paden worden ook door de kliklaag gebruikt. */
+function kleur(p,k){return p[k];}
+function palet(plant){
+  return [plant?'#e4e9c9':'#efdfd7','#d7c6de','#e0e9e9','#aec28b','#dfa887','#b1bc88'];
 }
-function kern(p,x,y,r){
-return '<g transform="translate('+x+' '+y+') scale('+r/34+')"><circle r="34" fill="'+kleur(p,1)+'" stroke="#73538c" stroke-width="1.8"/><circle r="30.6" fill="none" stroke="#fff1ff" stroke-width="1.4" opacity=".75"/><circle cx="7" cy="7" r="9" fill="#8860a8" stroke="#6b4c85"/><path d="M-19 6q14 -22 22 -17m-14 35q4 -9 14 -10m-9 -32q15 -5 25 6m-2 32q8 -3 10 -11" fill="none" stroke="#8d68a9" stroke-width="1.6" opacity=".65"/></g>';
+function kern(x,y,r){
+  return '<g transform="translate('+x+' '+y+') scale('+r/34+')">'+
+    '<circle r="34" fill="#d7c6de" stroke="#674b72" stroke-width="1.8"/>'+
+    '<circle r="30.6" fill="none" stroke="#8b7297" stroke-width="1" stroke-dasharray="14 2 7 2"/>'+
+    '<path d="M-23 -5q8 -11 14 -6t11 -8m-19 33q-7 -4 -6 -10m21 20q10 1 17 -8m-8 -31q12 -1 16 8m-18 25q8 -5 16 -3" fill="none" stroke="#92779e" stroke-width="1.4" stroke-linecap="round"/>'+
+    '<path d="M0 5c2-7 12-10 18-3 5 6-1 14-7 14C4 17-2 12 0 5Z" fill="#997aa7" stroke="#6b4c85" stroke-width="1.25"/></g>';
 }
-function organel(p,x,y,h,g){
-return '<g transform="translate('+x+' '+y+') rotate('+h+')"><ellipse rx="'+(g?13:11)+'" ry="'+(g?8:6.7)+'" fill="'+kleur(p,g?3:4)+'" stroke="'+(g?'#356630':'#964a47')+'" stroke-width="1.4"/><path d="'+(g?'M-8 -3h6m-6 3h6m-6 3h6m4 -6h6m-6 3h6m-6 3h6':'M-9 -2q3 -6 5 0t5 0t5 0l3 -2')+'" stroke="'+(g?'#25592c':'#983f42')+'" stroke-width="1.3" fill="none" stroke-linecap="round"/><path d="M-8 -4q6 -4 13 -2" stroke="#fff" opacity=".65" fill="none"/></g>';
+function organel(x,y,h,g){
+  var rand=g?'#4c6539':'#8c5445', wand=g?'#aec28b':'#dfa887';
+  var buiten=g?'M-15 0c0-6 7-9 16-9 9 0 14 4 14 9 0 6-6 9-14 9-9 0-16-3-16-9Z':'M-12 -4c4-5 12-4 19-2 5 2 8 6 6 9-3 5-12 5-19 4-7-2-10-6-6-11Z';
+  var binnen=g?'M-13 0c0-5 6-7 14-7 8 0 12 3 12 7 0 5-5 7-12 7-8 0-14-2-14-7Z':'M-10 -3c3-4 10-3 16-1 4 2 6 4 5 7-3 4-10 3-16 2-6-2-8-4-5-8Z';
+  var binnenwerk=g?'M-9,-3h4m-4,2h4m-4,2h4m-4,2h4m5,-7h5m-5,2h5m-5,2h5m-5,2h5m3,-5h3m-3,2h3m-3,2h3M-5 1h5m5 1h3':
+    'M-8 -3q3 0 3 4t3 0v-3m3 0q1 0 1 3t3 1l2-4';
+  return '<g transform="translate('+x+' '+y+') rotate('+h+')"><path d="'+buiten+'" fill="'+wand+'" stroke="'+rand+'" stroke-width="1.5"/>'+
+    '<path d="'+binnen+'" fill="none" stroke="'+rand+'" stroke-width=".55"/><path d="'+binnenwerk+'" stroke="'+rand+'" stroke-width="1" fill="none" stroke-linecap="round"/></g>';
 }
-var CLIP=0,K=.55;
-var VAC='M40 128 C 62 112, 92 124, 108 160 C 126 196, 150 236, 138 266 C 126 284, 66 286, 40 270 C 22 252, 22 150, 40 128 Z';
+function korrelig(lijst, kleur){
+  return lijst.map(function(a,i){return '<circle cx="'+a[0]+'" cy="'+a[1]+'" r="'+(i%3===0?1.5:1)+'" fill="'+kleur+'"/>';}).join('');
+}
+var K=.55;
+var PLANTWAND='M11 5 Q42 1 86 5 Q139 8 194 4 Q237 0 255 13 Q264 27 259 87 L262 215 Q265 283 252 293 Q229 301 184 296 Q113 292 57 298 Q22 301 9 288 Q1 273 4 207 L5 103 Q0 37 6 18Z';
+var PLANTMEM='M20 17 Q59 14 89 18 Q146 21 198 16 Q240 13 245 24 Q251 36 246 90 L249 216 Q251 267 243 280 Q228 286 184 284 Q114 281 58 287 Q29 289 21 280 Q14 267 17 205 L18 104 Q12 59 17 26Z';
+var VAC='M57 64 C82 52 128 52 143 71 C157 89 147 115 170 128 C194 142 210 147 209 180 C209 207 190 224 155 243 C124 263 68 274 49 252 C28 233 38 194 33 170 C27 142 29 90 57 64Z';
+var DIERMEM='M417 23 C462 20 500 42 523 76 C544 107 538 130 539 156 C544 201 524 234 500 253 C477 273 451 284 416 281 C384 280 363 273 337 255 C305 233 292 209 290 181 C283 151 299 121 300 94 C303 65 325 47 350 38 C372 27 393 31 417 23Z';
+var CHLOR=[[35,62,-55],[107,36,15],[41,91,67],[222,44,28],[226,176,54],[155,269,-20]];
+var PMITO=[[55,44,27],[221,237,-37]];
+var DMITO=[[440,47,18],[320,172,-48],[508,165,36]];
 function tekening(x0){
-var plant=x0===0,p='cd-v'+(++CLIP)+'-',s=palet(p,plant)+'<g aria-hidden="true" pointer-events="none">';
-if(plant){
-s+='<rect x="4" y="3" width="258" height="296" rx="18" fill="'+kleur(p,5)+'" stroke="#88673e" stroke-width="1.7"/><rect x="8" y="7" width="250" height="288" rx="15" fill="none" stroke="#fff2cb" stroke-width="1.4"/><rect x="17.5" y="15.5" width="231" height="271" rx="10" fill="'+kleur(p,0)+'" stroke="#56793f" stroke-width="2.4"/><rect x="20" y="18" width="226" height="266" rx="10" fill="'+kleur(p,'t')+'"/><path d="'+VAC+'" fill="'+kleur(p,2)+'" stroke="#56879b" stroke-width="2.2"/><path d="M40 139c-12 15-12 77-7 102" fill="none" stroke="#f1ffff" stroke-width="3" opacity=".72"/>';
-s+=kern(p,190,86,35);
-[[40,46,-22],[107,46,15],[48,91,-37],[92,82,28],[138,170,54],[182,254,-20]].forEach(function(a){s+=organel(p,a[0],a[1],a[2],true);});
-[[108,124,27],[221,237,-37]].forEach(function(a){s+=organel(p,a[0],a[1],a[2],false);});
-}else{
-s+='<ellipse cx="414" cy="152" rx="126.5" ry="132.5" fill="'+kleur(p,0)+'" stroke="#965264" stroke-width="2.4"/><ellipse cx="414" cy="152" rx="122" ry="128" fill="'+kleur(p,'t')+'" stroke="#ffe8de" stroke-width="2"/><path d="M338 103q19 -20 38 -18m-42 25q17 -14 33 -14m-25 20q10 -7 17 -8M443 204q20 13 39 5m-43 1q17 15 34 10m-37 -2q12 11 25 11" fill="none" stroke="#986c9a" stroke-width="3" opacity=".55" stroke-linecap="round"/>';
-[[440,47,18],[320,172,-48],[508,165,36]].forEach(function(a){s+=organel(p,a[0],a[1],a[2],false);});
-s+=kern(p,430,140,37);
+  var plant=x0===0,p=palet(plant),s='<g aria-hidden="true" pointer-events="none">';
+  if(plant){
+    s+='<path d="'+PLANTWAND+'" fill="'+kleur(p,5)+'" stroke="#596544" stroke-width="2"/>'+
+      '<path d="M9 99Q5 48 10 24M15 277Q22 295 70 290M186 291q51 5 65-10M254 219l-2-74M177 9q55-5 73 8" stroke="#7f8e5e" fill="none" stroke-width="1.1"/>'+
+      '<path d="'+PLANTMEM+'" fill="'+kleur(p,0)+'" stroke="#53714c" stroke-width="2.2"/>'+
+      korrelig([[38,27],[70,30],[84,42],[123,27],[132,49],[152,40],[168,37],[218,36],[236,109],[217,122],[231,139],[217,159],[226,197],[217,209],[210,252],[191,263],[185,267],[172,272],[119,273],[88,276],[55,271],[29,251],[26,218],[25,184],[25,144],[29,110],[27,74],[37,62]],'#8b986c')+
+      '<path d="'+VAC+'" fill="'+kleur(p,2)+'" stroke="#63828a" stroke-width="1.8"/>';
+    s+=kern(190,86,35);
+    CHLOR.forEach(function(a){s+=organel(a[0],a[1],a[2],true);});
+    PMITO.forEach(function(a){s+=organel(a[0],a[1],a[2],false);});
+  }else{
+    s+='<path d="'+DIERMEM+'" fill="'+kleur(p,0)+'" stroke="#8e555a" stroke-width="2.4"/>'+
+      '<path d="M502 89q13 28 16 44m-18-36q8 17 11 33m-16-24q5 10 8 23M351 171q-13 17-16 38m23-33q-12 13-15 32m24-26q-11 12-14 26" fill="none" stroke="#b37c81" stroke-width="1.45" stroke-linecap="round"/>'+
+      '<path d="M389 201q18 8 42 2m-46 5q20 9 49 3m-48 5q21 9 45 4m-48 4q23 10 43 4" fill="none" stroke="#9b7089" stroke-width="2.2" stroke-linecap="round"/>'+
+      korrelig([[319,110],[318,130],[328,135],[310,150],[333,188],[355,219],[365,236],[379,254],[409,267],[450,261],[466,249],[480,245],[484,229],[457,227],[454,220],[496,213],[512,200],[511,180],[510,154],[522,145],[489,112],[496,81],[471,60],[473,83],[447,69],[424,73],[391,53],[362,50],[339,67],[327,78],[340,91],[371,94],[369,109],[381,115],[382,166],[371,155],[349,129],[352,149],[369,192],[439,198]],'#b0878e');
+    DMITO.forEach(function(a){s+=organel(a[0],a[1],a[2],false);});
+    s+=kern(430,140,37);
+  }
+  return s+'</g>';
 }
-return s+'</g>';
+/* Vergrote doorsneden bij de interactieve uitleg, bewust niet op schaal.
+   Structuur: OpenStax Biology 2e, §4.3 en §5.1; tekeningen eigen werk. */
+function detail(id) {
+  var s='', alt='';
+  if (id === 'celmembraan') {
+    alt='Twee rijen fosfolipiden: de ronde koppen wijzen naar het water, de staarten naar elkaar. Een kanaaleiwit zit door beide lagen heen.';
+    var lipiden='';
+    for(var x=26;x<=254;x+=12) {
+      if(x>108&&x<170) continue;
+      lipiden+='<path d="M'+(x-1)+' 46l-2 8 2 7m3-15 2 7-2 8m-3 15-2-8 2-7m3 15 2-8-2-6" fill="none" stroke="#766239" stroke-width="1.45" stroke-linecap="round"/>'+
+        '<circle cx="'+x+'" cy="42" r="4.3" fill="#dbba72" stroke="#766239" stroke-width="1"/><circle cx="'+x+'" cy="80" r="4.3" fill="#dbba72" stroke="#766239" stroke-width="1"/>';
+    }
+    s='<path d="M18 42H262V81H18Z" fill="#f3e7c7"/>'+lipiden+
+      '<path d="M110 33Q116 23 125 29L131 35 128 53Q124 66 130 82L127 93Q118 99 111 91 103 83 105 74L106 48Q103 41 110 33Z" fill="#99b5c5" stroke="#4b7284" stroke-width="1.7"/>'+
+      '<path d="M148 35Q153 24 164 30 173 35 172 49L171 68Q178 81 167 91 157 100 149 93L144 84Q150 68 147 57L144 43Z" fill="#99b5c5" stroke="#4b7284" stroke-width="1.7"/>'+
+      '<path d="M136 39q6 4 0 10m2 14q-7 6 0 11m0 9v8" fill="none" stroke="#437079" stroke-width="1.5" stroke-linecap="round"/>';
+  } else if (id === 'celkern') {
+    alt='Een celkern met dubbel kernmembraan, poriën, chromatinedraden en een donkerder kernlichaampje.';
+    s='<path d="M60 66C60 32 102 11 145 13C189 15 224 31 228 62C232 91 190 111 147 112C99 112 57 99 60 66Z" fill="#dac9e0" stroke="#694c75" stroke-width="2.4"/>'+
+      '<path d="M66 66C66 35 106 17 145 19C185 20 219 35 222 62C226 87 188 104 147 106C104 106 63 94 66 66Z" fill="none" stroke="#8f709a" stroke-width="1.4"/>'+
+      '<path d="M77 67q12-22 28-14t27-20m-43 50q11 13 32 5t15 5m16-60q28-11 38 8t16 5m-35 47q21 0 34-18M117 72q-17 1-22-9m81-10q16 4 21 17" fill="none" stroke="#9e7da7" stroke-width="1.8" stroke-linecap="round"/>'+
+      '<path d="M131 54C145 46 154 52 159 56C168 62 165 73 152 77C141 81 127 77 126 68Q124 60 131 54Z" fill="#9d7aab" stroke="#684778" stroke-width="1.7"/>'+
+      '<path d="M94 26l3 5m44-20v9m42-2-1 6m37 18-6 3m12 31-5-2m-30 28-2-5m-63 13v-6m-43-10 4-5m-23-43 5 2" stroke="#694c75" stroke-width="2" stroke-linecap="round"/>';
+  } else if (id === 'bladgroenkorrel') {
+    alt='Een bladgroenkorrel met buiten- en binnenmembraan. In de korrel zijn platte membraanblaasjes als munten op elkaar gestapeld.';
+    s='<path d="M36 67C26 37 78 19 136 18C195 17 247 30 246 65C244 94 196 106 140 106C91 106 47 98 36 67Z" fill="#b9ca9b" stroke="#485e36" stroke-width="2.5"/>'+
+      '<path d="M43 66C34 41 81 24 136 24C191 23 240 34 239 65C238 90 191 100 140 100C94 100 51 94 43 66Z" fill="#d3dfbd" stroke="#738e54" stroke-width="1.7"/>'+
+      '<path d="M98 54q15-9 28-3m-28 15q12 4 23-5m43-8q17 4 22 18m-24-9q14-3 28 1" stroke="#587444" stroke-width="2.3" fill="none"/>';
+    [[80,50,5],[141,39,7],[200,57,4]].forEach(function(stack) {
+      for(var i=stack[2]-1;i>=0;i--)s+='<ellipse cx="'+stack[0]+'" cy="'+(stack[1]+i*5)+'" rx="18" ry="5" fill="#89a269" stroke="#4a6739" stroke-width="1.2"/>';
+    });
+  } else if(id==='mitochondrium') {
+    alt='Een mitochondrium met een glad buitenmembraan en een binnenmembraan met herkenbare plooien.';
+    s='<path d="M33 53C53 13 100 19 143 26C182 32 235 28 245 59C256 92 215 107 169 105C124 103 116 93 71 95C46 96 20 80 33 53Z" fill="#e1ae91" stroke="#875144" stroke-width="2.5"/>'+
+      '<path d="M41 54C56 22 95 25 139 33C180 40 227 34 238 59C246 84 209 101 168 98C125 96 116 86 72 88C51 91 30 76 41 54Z" fill="#f0d7b8" stroke="#985c4c" stroke-width="2"/>'+
+      '<path d="M61 35C75 38 65 61 74 66C83 70 84 38 96 29M123 30C130 48 110 57 119 74C127 87 144 47 146 34M178 37C176 50 158 61 164 78C169 91 185 66 191 54C198 41 203 44 206 42M106 90C93 78 103 57 98 54C91 50 92 78 85 88M197 96C193 87 212 70 224 71C230 70 228 78 223 85" fill="none" stroke="#a26755" stroke-width="2.2" stroke-linecap="round"/>';
+  }
+  return s?'<figure class="cd-detail"><svg viewBox="0 0 280 124" role="img" aria-label="'+alt+'">'+s+'</svg><figcaption>Sterk vergroot schema · niet op schaal</figcaption></figure>':'';
 }
 function stip(lijst, r) { return lijst.map(function (k) { return '<circle class="cd-hit vlak" cx="' + k[0] + '" cy="' + k[1] + '" r="' + (k[2] || r) + '"/>'; }).join(''); }
 function plantcel(o) {
   o = o || {};
   NR = 0;
   var ex = !!o.extra, s = '<svg class="cd-svg klein' + (o.namen === false ? ' zonder-namen' : '') + '" viewBox="-112 -6 486 314" role="group" aria-label="Tekening van een plantencel. Klik op een onderdeel.">' + tekening(0);
-  s += deel('cytoplasma', 'cytoplasma', '<rect class="cd-hit vlak" x="20" y="18" width="226" height="266" rx="10"/>');
-  s += deel('celwand', 'celwand', '<rect class="cd-hit" x="10" y="9" width="246" height="284" rx="13" stroke-width="12"/>');
-  s += deel('celmembraan', 'celmembraan', '<rect class="cd-hit" x="17.5" y="15.5" width="231" height="271" rx="10" stroke-width="6"/>');
-  s += deel('vacuole', 'vacuole', '<path class="cd-hit vlak" d="M40 128 C 62 112, 92 124, 108 160 C 126 196, 150 236, 138 266 C 126 284, 66 286, 40 270 C 22 252, 22 150, 40 128 Z"/>');
+  s += deel('cytoplasma', 'cytoplasma', '<path class="cd-hit vlak" d="' + PLANTMEM + '"/>');
+  s += deel('celwand', 'celwand', '<path class="cd-hit" d="' + PLANTWAND + '" stroke-width="16"/>');
+  s += deel('celmembraan', 'celmembraan', '<path class="cd-hit" d="' + PLANTMEM + '" stroke-width="7"/>');
+  s += deel('vacuole', 'vacuole', '<path class="cd-hit vlak" d="' + VAC + '"/>');
   s += deel('celkern', 'celkern', '<circle class="cd-hit vlak" cx="190" cy="86" r="35"/>');
-  s += deel('bladgroenkorrel', 'bladgroenkorrels', stip([[40, 46], [107, 46], [48, 91, 17], [92, 82], [138, 170], [182, 254]], 15));
-  s += deel('mitochondrium', 'mitochondriën', stip([[108, 124, 13], [221, 237, 15]]));
+  s += deel('bladgroenkorrel', 'bladgroenkorrels', stip(CHLOR.map(function(a){return [a[0],a[1]];}), 15));
+  s += deel('mitochondrium', 'mitochondriën', stip(PMITO.map(function(a){return [a[0],a[1]];}), 13));
   s += '<g class="cd-namen">';
   s += lbl(-6, 26, 9, 34, 'celwand', 'l', 'celwand', K);
   s += lbl(-6, 66, 17, 66, 'celmembraan', 'l', 'celmembraan', K);
-  s += lbl(-6, 112, 26, 112, 'cytoplasma', 'l', 'cytoplasma', K);
+  s += lbl(-6, 112, 25, 115, 'cytoplasma', 'l', 'cytoplasma', K);
   s += lbl(-6, 205, 66, 205, 'vacuole', 'l', 'vacuole', K);
   s += lbl(274, 86, 222, 86, 'celkern', 'r', 'celkern', K);
   if (ex) s += lbl(274, 205, 226, 232, 'mitochondrium', 'r', 'mitochondrium', K);
-  s += lbl(274, 262, 192, 254, 'bladgroenkorrel', 'r', 'bladgroenkorrel', K);
+  s += lbl(274, 176, 230, 177, 'bladgroenkorrel', 'r', 'bladgroenkorrel', K);
   s += '</g></svg>';
   return s;
 }
@@ -87,13 +152,13 @@ function diercel(o) {
   o = o || {};
   NR = 0;
   var ex = !!o.extra, s = '<svg class="cd-svg klein' + (o.namen === false ? ' zonder-namen' : '') + '" viewBox="172 -6 490 314" role="group" aria-label="Tekening van een dierlijke cel. Klik op een onderdeel.">' + tekening(280);
-  s += deel('cytoplasma', 'cytoplasma', '<ellipse class="cd-hit vlak" cx="414" cy="152" rx="122" ry="128"/>');
-  s += deel('celmembraan', 'celmembraan', '<ellipse class="cd-hit" cx="414" cy="152" rx="126.5" ry="132.5" stroke-width="7"/>');
+  s += deel('cytoplasma', 'cytoplasma', '<path class="cd-hit vlak" d="' + DIERMEM + '"/>');
+  s += deel('celmembraan', 'celmembraan', '<path class="cd-hit" d="' + DIERMEM + '" stroke-width="7"/>');
   s += deel('celkern', 'celkern', '<circle class="cd-hit vlak" cx="430" cy="140" r="37"/>');
-  s += deel('mitochondrium', 'mitochondriën', stip([[440, 47, 16], [320, 172, 15], [508, 165, 14]]));
+  s += deel('mitochondrium', 'mitochondriën', stip(DMITO.map(function(a){return [a[0],a[1]];}), 14));
   s += '<g class="cd-namen">';
-  s += lbl(276, 150, 288, 150, 'celmembraan', 'l', 'celmembraan', K);
-  if (ex) s += lbl(276, 206, 318, 186, 'mitochondrium', 'l', 'mitochondrium', K);
+  s += lbl(276, 177, 290, 177, 'celmembraan', 'l', 'celmembraan', K);
+  if (ex) s += lbl(276, 211, 320, 173, 'mitochondrium', 'l', 'mitochondrium', K);
   s += lbl(552, 108, 462, 126, 'celkern', 'r', 'celkern', K);
   s += lbl(552, 226, 500, 214, 'cytoplasma', 'r', 'cytoplasma', K);
   s += '</g></svg>';
@@ -134,12 +199,12 @@ function bacterie(o) {
   o = o || {};
   NR = 0;
   var s = '<svg class="cd-svg' + (o.namen === false ? ' zonder-namen' : '') + '" viewBox="0 0 760 360" role="group" aria-label="Tekening van een bacterie. Klik op een onderdeel.">';
-  var p = 'cd-b' + (++CLIP) + '-'; s += palet(p,true);
+  var p = ['#e9dfbc','#d7c6de','#e0e9e9','#aec28b','#dfa887','#a48864'];
   s += deel('zweepdraad', 'zweepdraad', '<path d="M584 176 C 610 150, 630 200, 656 172 S 700 150, 724 176" fill="none" stroke="#7a5b3d" stroke-width="3.5" stroke-linecap="round"/><path class="cd-hit" d="M584 176 C 610 150, 630 200, 656 172 S 700 150, 724 176" stroke-width="22"/>');
-  s += deel('cytoplasma', 'cytoplasma', '<rect x="172" y="114" width="404" height="128" rx="64" fill="' + kleur(p,0) + '"/><rect x="172" y="114" width="404" height="128" rx="64" fill="' + kleur(p,'t') + '"/><circle cx="250" cy="150" r="3" fill="#d9a441"/><circle cx="520" cy="210" r="3" fill="#d9a441"/><circle cx="470" cy="140" r="3" fill="#d9a441"/><circle cx="300" cy="215" r="3" fill="#d9a441"/><circle cx="540" cy="160" r="3" fill="#d9a441"/><rect class="cd-hit vlak" x="172" y="114" width="404" height="128" rx="64"/>');
+  s += deel('cytoplasma', 'cytoplasma', '<rect x="172" y="114" width="404" height="128" rx="64" fill="' + kleur(p,0) + '"/>' + korrelig([[202,167],[207,189],[218,203],[229,147],[249,141],[267,154],[264,179],[255,196],[275,212],[287,192],[300,221],[296,162],[318,139],[316,218],[330,208],[339,227],[354,215],[369,222],[370,130],[385,144],[400,130],[410,142],[430,137],[434,220],[453,217],[465,200],[471,142],[487,172],[485,225],[502,198],[513,216],[527,187],[529,155],[551,174],[550,198]], '#88744e') + '<rect class="cd-hit vlak" x="172" y="114" width="404" height="128" rx="64"/>');
   s += deel('bcelwand', 'celwand', '<rect x="160" y="102" width="428" height="152" rx="76" fill="none" stroke="' + kleur(p,5) + '" stroke-width="16"/><rect class="cd-hit" x="160" y="102" width="428" height="152" rx="76" stroke-width="18"/>');
-  s += deel('celmembraan', 'celmembraan', '<rect x="172" y="114" width="404" height="128" rx="64" fill="none" stroke="#c0392b" stroke-width="3"/><rect class="cd-hit" x="172" y="114" width="404" height="128" rx="64" stroke-width="12"/>');
-  var dna = 'M330 178 C 340 150, 380 150, 386 172 S 360 206, 400 204 S 440 160, 420 152 S 380 196, 430 196 S 470 170, 452 160 C 436 150, 410 178, 440 186';
+  s += deel('celmembraan', 'celmembraan', '<rect x="172" y="114" width="404" height="128" rx="64" fill="none" stroke="#745b43" stroke-width="2.5"/><rect class="cd-hit" x="172" y="114" width="404" height="128" rx="64" stroke-width="12"/>');
+  var dna = 'M328 178 C336 153 353 141 365 157 C380 183 337 198 357 203 C375 212 397 183 381 167 C369 147 408 146 415 166 C422 183 390 184 391 202 C393 219 426 202 431 184 C437 167 417 147 441 149 C465 151 470 168 453 177 C435 187 444 209 459 204 C483 195 478 163 498 164 C515 166 503 186 485 184 C463 184 458 201 435 209 C418 218 397 205 373 207 C347 207 321 204 328 178Z';
   s += deel('dna', 'DNA', '<path d="' + dna + '" fill="none" stroke="#6a4aa5" stroke-width="3" stroke-linecap="round"/><path class="cd-hit" d="' + dna + '" stroke-width="26"/>');
   s += '<g class="cd-namen">';
   s += lbl(140, 70, 230, 104, 'celwand', 'l', 'bcelwand');
@@ -157,13 +222,13 @@ var NIVEAUS = {
     {id: 'organisme', naam: 'Organisme', tekst: 'Een mens is een organisme: een levend wezen. Je lichaam bestaat uit heel veel delen die samenwerken.'},
     {id: 'stelsel', naam: 'Orgaanstelsel', tekst: 'Organen die samenwerken, vormen een orgaanstelsel. Hier zie je het verteringsstelsel: mond, slokdarm, maag, lever en darmen.'},
     {id: 'orgaan', naam: 'Orgaan', tekst: 'Een orgaan is een deel van je lichaam met een eigen taak. De maag is een orgaan: hij kneedt en verteert je voedsel.'},
-    {id: 'weefsel', naam: 'Weefsel', tekst: 'Een orgaan bestaat uit weefsels. Een weefsel is een groep cellen met dezelfde bouw en dezelfde taak. Hier zie je de cellen van de binnenkant van de maag.'},
+    {id: 'weefsel', naam: 'Weefsel', tekst: 'Een orgaan bestaat uit weefsels. Een weefsel is een groep cellen met dezelfde bouw en dezelfde taak. Hier zie je een doorsnede van de cellaag aan de binnenkant van de maag. De kernen liggen dicht bij de onderkant.'},
     {id: 'cel', naam: 'Cel', tekst: 'De cel is het kleinste levende deeltje van je lichaam. Je lichaam bestaat uit miljarden cellen.'}
   ],
   plant: [
     {id: 'organisme', naam: 'Organisme', tekst: 'Een plant is ook een organisme. Hij heeft wortels, een stengel, bladeren en bloemen.'},
     {id: 'orgaan', naam: 'Orgaan', tekst: 'Een blad is een orgaan van de plant. In het blad maakt de plant glucose en zuurstof met behulp van zonlicht.'},
-    {id: 'weefsel', naam: 'Weefsel', tekst: 'Het blad bestaat uit weefsels. In dit weefsel liggen cellen met veel bladgroenkorrels dicht tegen elkaar.'},
+    {id: 'weefsel', naam: 'Weefsel', tekst: 'Het blad bestaat uit weefsels. Op deze echte microscoopfoto van waterpest zie je bladgroenkorrels in de cellen. Langs de celwanden herken je waar de ene cel ophoudt en de volgende begint.'},
     {id: 'cel', naam: 'Cel', tekst: 'Eén plantencel. Je herkent hem aan de celwand, de grote vacuole en de bladgroenkorrels.'}
   ]
 };
@@ -187,12 +252,20 @@ function mensFig(n) {
       '<path d="M50 0 L 50 70 C 46 120 26 170 40 240 C 60 330 190 330 220 270" fill="none" stroke="#c97a5c" stroke-width="2" stroke-dasharray="4 6"/>' +
       zoomKader(170, 220, 70, 60) + '<text x="120" y="200" text-anchor="middle" class="halo">maag</text></g>';
   } else if (n === 3) {
-    s = '<g transform="translate(150 60)">';
+    // De cellen vormen een aaneengesloten laag; hun kernen liggen vooral aan de weefselkant.
+    s = '<g transform="translate(145 60)"><path d="M0 228Q165 217 490 230L490 268Q215 256 0 270Z" fill="#eed8ce" stroke="#ad8579" stroke-width="2"/>';
+    var tops=[61,66,57,64,59,68,61,72,65,58];
     for (var i = 0; i < 9; i++) {
-      var x = 20 + i * 52;
-      s += '<rect x="' + x + '" y="60" width="48" height="150" rx="10" fill="#fde0d6" stroke="#b5485a" stroke-width="2"/><ellipse cx="' + (x + 24) + '" cy="160" rx="13" ry="16" fill="#d3c2ee" stroke="#6a4aa5" stroke-width="1.8"/>';
+      var x = 5 + i * 54, y=tops[i], y2=tops[i+1], top=x+(i%3-1)*3, right=top+54;
+      s += '<path d="M'+top+' '+y+'Q'+(x+26)+' '+(y-12)+' '+right+' '+y2+
+        'L'+(x+53)+' 232Q'+(x+25)+' '+(221+i%3*3)+' '+x+' 232Z" fill="'+(i%2?'#edc0b3':'#f1ccc1')+'" stroke="#985e62" stroke-width="1.8"/>'+
+        '<path d="M'+(top+5)+' '+(y+6)+'q20 -10 39 -2l-4 42q-15 13 -29 0Z" fill="#f3e4d1"/>'+
+        '<ellipse cx="'+(x+24+(i%4-2))+'" cy="'+(196+i%3*7)+'" rx="10" ry="15" fill="#a78ab2" stroke="#735079" stroke-width="1.5"/>';
     }
-    s += '<path d="M10 52 H 492" stroke="#e9b3a3" stroke-width="6" stroke-linecap="round"/><text x="250" y="40" text-anchor="middle" class="halo k">binnenkant van de maag</text>' + zoomKader(222, 54, 60, 162) + '</g>';
+    s += '<path d="M2 50C79 33 120 54 192 44S311 46 376 49S449 39 491 45" stroke="#bc9f87" stroke-width="2.4" fill="none"/>'+
+      '<text x="245" y="23" text-anchor="middle" class="halo k">binnenkant van de maag</text>'+
+      zoomKader(217,52,62,185)+'</g>';
+
   }
   return s;
 }
@@ -208,17 +281,15 @@ function plantFig(n) {
       '<g transform="translate(120 58)"><circle r="10" fill="#f4c430"/>' + [0, 60, 120, 180, 240, 300].map(function (a) { return '<ellipse rx="9" ry="18" transform="rotate(' + a + ') translate(0 -22)" fill="#f7a1c4" stroke="#b5487a" stroke-width="1.5"/>'; }).join('') + '<circle r="10" fill="#f4c430" stroke="#b8860b"/></g>' +
       zoomKader(128, 146, 92, 62) + '</g>';
   } else if (n === 1) {
-    s = '<g transform="translate(170 40)"><path d="M20 180 C 120 40 330 20 420 120 C 330 250 120 280 20 180 Z" fill="#5aaa4a" stroke="#2c6b2a" stroke-width="3"/>' +
-      '<path d="M20 180 C 150 150 300 140 420 120 M120 166 C 150 120 190 100 220 90 M200 156 C 240 120 270 100 300 92 M140 164 C 180 200 220 215 260 220 M250 150 C 290 180 320 190 350 186" fill="none" stroke="#2c6b2a" stroke-width="2"/>' +
-      '<path d="M20 180 L -20 200" stroke="#3e8e41" stroke-width="7" stroke-linecap="round"/>' + zoomKader(270, 110, 70, 56) + '<text x="200" y="300" text-anchor="middle" class="halo">blad</text></g>';
+    s = '<g transform="translate(170 40)"><path d="M20 180 C62 133 106 86 166 57 C260 12 337 56 422 115 C351 190 288 228 219 231 C125 237 56 221 20 180Z" fill="#adc38a" stroke="#48643f" stroke-width="3"/>'+
+      '<path d="M20 180 C62 152 108 127 193 107 C263 82 332 99 422 115 C331 103 273 140 194 155 C117 179 78 182 20 180Z" fill="#c6d6a6"/>'+
+      '<path d="M20 180 C153 148 296 134 422 115 M91 165Q109 131 132 94M132 157Q149 109 197 62M187 147Q214 101 263 64M252 138Q272 101 314 82M312 130Q336 113 368 105M85 165Q125 194 166 222M141 155Q183 199 235 220M211 144Q248 176 299 190M280 133Q316 152 346 163 M118 122l32 -5m25 -24l25 -3m41 1l24 -1 M147 206l26 -3m22 3l24 -14m33 -22l28 3" fill="none" stroke="#627e50" stroke-width="1.7" stroke-linecap="round"/>'+
+      '<path d="M20 180L-20 200" stroke="#627e50" stroke-width="6" stroke-linecap="round"/>'+
+      zoomKader(262,113,74,56)+'<text x="200" y="285" text-anchor="middle" class="halo">blad</text></g>';
   } else if (n === 2) {
-    s = '<g transform="translate(140 50)">';
-    for (var r = 0; r < 3; r++) for (var c = 0; c < 6; c++) {
-      var x = 10 + c * 82 + (r % 2) * 10, y = 20 + r * 105;
-      s += '<rect x="' + x + '" y="' + y + '" width="76" height="98" rx="10" fill="#e6f2d6" stroke="#86a845" stroke-width="5"/>';
-      for (var k = 0; k < 6; k++) s += '<ellipse cx="' + (x + 14 + (k % 2) * 48) + '" cy="' + (y + 18 + Math.floor(k / 2) * 30) + '" rx="8" ry="5" fill="#55a84a" stroke="#2c6b2a" stroke-width="1"/>';
-    }
-    s += zoomKader(178, 119, 86, 110) + '</g>';
+    s = '<image href="beelden/veld-waterpest.webp" x="195" y="8" width="370" height="370"/>'+
+      zoomKader(364,170,114,65)+'<text x="380" y="418" text-anchor="middle" class="halo">Voorbeeld: waterpest onder de microscoop</text>';
+
   }
   return s;
 }
@@ -279,11 +350,11 @@ var FASEN = [
 var CHR = [['#d6336c', -14], ['#1c7ed6', 6], ['#f08c00', 22], ['#2b8a3e', -30]];
 function chrom(x, y, kleur, dubbel, hoek) {
   var arm = '<rect x="-4" y="-16" width="8" height="32" rx="4" fill="' + kleur + '" stroke="#16233b" stroke-width="1"/>';
-  return '<g transform="translate(' + x + ' ' + y + ') rotate(' + (hoek || 0) + ')">' + (dubbel ? '<g transform="rotate(-24)">' + arm + '</g><g transform="rotate(24)">' + arm + '</g>' : arm) + '</g>';
+  return '<g transform="translate(' + x + ' ' + y + ') rotate(' + (hoek || 0) + ')">' + (dubbel ? '<g transform="rotate(-24)">' + arm + '</g><g transform="rotate(24)">' + arm + '</g><circle r="2.5" fill="'+kleur+'" stroke="#16233b" stroke-width=".8"/>' : arm) + '</g>';
 }
 function deling(f) {
   var s = '<svg class="cd-svg" viewBox="0 0 760 340" role="img" aria-label="Celdeling, fase ' + (f + 1) + ': ' + FASEN[f].titel + '.">';
-  var p = 'cd-d' + (++CLIP) + '-'; s += palet(p,false);
+  var p = palet(false);
   if (f < 4) {
     var w = f === 0 ? 150 : f === 3 ? 230 : 190;
     s += '<ellipse cx="380" cy="170" rx="' + w + '" ry="130" fill="' + kleur(p,0) + '" stroke="#b5485a" stroke-width="3.5"/>';
@@ -302,6 +373,7 @@ function deling(f) {
     s += '<line x1="380" y1="60" x2="380" y2="280" stroke="#b5485a" stroke-width="1.5" stroke-dasharray="4 6"/>';
     CHR.forEach(function (c, i) { s += chrom(380, 100 + i * 46, c[0], true, 90); });
   } else if (f === 3) {
+    s += '<path d="M180 169Q225 95 300 100M180 169Q234 146 300 146M180 169Q231 191 300 192M180 169Q231 236 300 238M580 169Q528 95 460 100M580 169Q528 146 460 146M580 169Q528 191 460 192M580 169Q528 236 460 238" fill="none" stroke="#91668b" stroke-width="1.35"/><circle cx="180" cy="169" r="4" fill="#91668b"/><circle cx="580" cy="169" r="4" fill="#91668b"/>';
     CHR.forEach(function (c, i) { s += chrom(300, 100 + i * 46, c[0], false, 90) + chrom(460, 100 + i * 46, c[0], false, 90); });
     s += '<path d="M362 300 H 318 M318 300 l10 -7 M318 300 l10 7 M398 300 H 442 M442 300 l-10 -7 M442 300 l-10 7" stroke="#16233b" stroke-width="2.5" fill="none" stroke-linecap="round"/>';
   } else {
@@ -385,6 +457,6 @@ function legenda(doos, opKlik) {
 
 function metLw(id) { var d = D[id] || MDELEN[id]; return (d.lw ? d.lw + ' ' : '') + d.naam; }
 
-window.CT = {legenda: legenda, metLw: metLw, D: D, MDELEN: MDELEN, NIVEAUS: NIVEAUS, GROOT: GROOT, FASEN: FASEN, maat: maat,
+window.CT = {detail: detail, legenda: legenda, metLw: metLw, D: D, MDELEN: MDELEN, NIVEAUS: NIVEAUS, GROOT: GROOT, FASEN: FASEN, maat: maat,
   plantcel: plantcel, diercel: diercel, bacterie: bacterie, korrels: korrels, inzoom: inzoom, grootte: grootte, deling: deling, microscoop: microscoop, klikbaar: klikbaar};
 })();
