@@ -6902,5 +6902,29 @@
       "gedeeld/ruimte-modellen.js",
       "gedeeld/ruimte-apps.js"
     ]
+  },
+  {
+    "id": "temperatuurregeling-grote-reacties",
+    "publicatiedatum": null,
+    "titel": "Temperatuurregeling: zie zweten, kippenvel en rillen van dichtbij",
+    "omschrijving": "Vier grote interactieve detailbeelden tonen hoe je zweet, haartjes overeind gaan, spieren rillen en huidvaten veranderen. Vergelijk de start met de echte modeltoestand na vijf of tien minuten, onderzoek droge en vochtige lucht en bekijk echte foto’s bij de reacties.",
+    "vak": "biologie",
+    "lab": "biologie/ademhaling/temperatuurregeling.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1724
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/ademhaling/temperatuur-detail.css",
+      "biologie/ademhaling/temperatuur-detail.js",
+      "biologie/ademhaling/temperatuur-vrij.css",
+      "biologie/ademhaling/temperatuur-vrij.js",
+      "biologie/ademhaling/temperatuur.js",
+      "biologie/ademhaling/temperatuurregeling.html"
+    ]
   }
 ]
