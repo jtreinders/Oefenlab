@@ -8322,5 +8322,24 @@
       "nederlands/taallabs/gesprek/index.html",
       "nederlands/taallabs/gesprek/lang.js"
     ]
+  },
+  {
+    "id": "formules-namen-labstijl",
+    "publicatiedatum": null,
+    "titel": "Formules en namen: nieuwe vormgeving",
+    "omschrijving": "Formules en namen ziet er nu uit als de andere labs, met losse tabbladen en duidelijke kopjes. De opgaven en je voortgang zijn niet veranderd.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/formulelab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1726
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/formulelab.html"
+    ]
   }
 ]
