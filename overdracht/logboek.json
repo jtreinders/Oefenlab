@@ -8706,5 +8706,26 @@
       "natuurkunde/geluidlab.html",
       "wiskunde/parabolenlab.html"
     ]
+  },
+  {
+    "id": "van-atoom-tot-heelal-zoomwereld",
+    "publicatiedatum": null,
+    "titel": "Nieuw: zoom vloeiend van atoom tot heelal",
+    "omschrijving": "Zoom schermvullend langs ruim driehonderd voorwerpen op ware schaal, van quark en huisstofmijt tot de Martinitoren, dinosauriërs, nevels en het heelal. Klik op een voorwerp voor de maat en uitleg. De oude lijst met bronnen en oefeningen heet nu Maten van atoom tot heelal.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/van-atoom-tot-heelal/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      0
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/van-atoom-tot-heelal/index.html",
+      "natuurkunde/van-atoom-tot-heelal/zoomwereld.js",
+      "natuurkunde/van-atoom-tot-heelal/voorwerpen.js"
+    ]
   }
 ]
