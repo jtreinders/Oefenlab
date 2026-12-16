@@ -6,13 +6,13 @@ De app staat in `site/aardrijkskunde/topografie/`. De kaartgegevens (`data-neder
 ## Opnieuw bouwen
 
 ```sh
-python3 bronnen/topografie/haal.py --map /pad/buiten/de/repo/topobron   # eenmalig ophalen (±170 MB)
+python3 bronnen/topografie/haal.py --map /pad/buiten/de/repo/topobron   # eenmalig ophalen (±210 MB)
 python3 bronnen/topografie/bouw.py --data /pad/buiten/de/repo/topobron
 python3 bronnen/topografie/bouw.py --data /pad/buiten/de/repo/topobron --check   # controle: klopt site/ nog?
 node --test bronnen/topografie/tests/model.test.mjs
 ```
 
-Nodig: Python 3 met `shapely` 2.1 of nieuwer, en node 22. De downloads komen in een eigen map buiten de repository.
+Nodig: Python 3 met `shapely` 2.1 of nieuwer, `numpy` en `pyproj`, en node 22. De downloads komen in een eigen map buiten de repository.
 
 ## Bronnen en licenties
 
@@ -21,6 +21,12 @@ Nodig: Python 3 met `shapely` 2.1 of nieuwer, en node 22. De downloads komen in 
 | Landen (1:110m, 1:50m, 1:10m), hoofdsteden, zeeën en oceanen, rivieren, gebergten, werelddelen, meren | [Natural Earth](https://www.naturalearthdata.com/), GeoJSON van `github.com/nvkelso/natural-earth-vector` | publiek domein |
 | Provincies | PDOK, Kadaster Bestuurlijke Gebieden (`api.pdok.nl/kadaster/bestuurlijkegebieden`) | CC BY 4.0 |
 | Gemeenten (inwoners, land en water), buurten (inwoners, adressendichtheid) | PDOK, CBS Wijken en Buurten 2024 (`api.pdok.nl/cbs/wijken-en-buurten-2024`) | CC BY 4.0 |
+| Plaatsen, meren en plassen, Schiphol, Afsluitdijk (A7) | PDOK, Kadaster TOP500NL | CC BY 4.0 |
+| Kleine plaatsen die TOP500NL niet heeft | PDOK, CBS Bevolkingskernen 2021 | CC BY 4.0 |
+| Ligging van Zaandam | PDOK Locatieserver (BAG) | CC0 |
+| Twente, Zeeuws-Vlaanderen, Rijnmond | PDOK, CBS Gebiedsindelingen 2024 (COROP) | CC BY 4.0 |
+| De Biesbosch en de Veluwe | PDOK, RVO Nationale Parken en Natura 2000 | publiek domein |
+| Rivieren en kanalen in Nederland | PDOK, Rijkswaterstaat Nationaal Wegenbestand Vaarwegen | CC0 |
 | Reliëf | kopie van `site/geschiedenis/relief-*.webp` (Natural Earth Shaded Relief) | publiek domein |
 
 Geen OpenStreetMap, Geofabrik, lesmethode of atlas.
@@ -41,7 +47,13 @@ Geen OpenStreetMap, Geofabrik, lesmethode of atlas.
 - **Nederland**: de provincies zijn PDOK-provincies, afgeknipt op het land van de CBS-gemeenten. Het water van de
   CBS-gemeenten (water = JA) levert IJsselmeer, Markermeer, Ooster- en Westerschelde, Grevelingen en Haringvliet;
   welk vlak welk water is, staat in `namen.py` als een punt dat er zeker in ligt. Waddenzee en Noordzee komen uit Natural Earth.
-- **Rijn en Waal**: Natural Earth noemt de Waal tot Gorinchem "Rhine". `bouw.py` knipt die lijn bij de Pannerdensche Kop.
+- **Rivieren en kanalen (Nederland)**: hartlijnen van Rijkswaterstaat op naam (`vwg_naam`). De Maas loopt door via de Bergsche Maas;
+  de Nieuwe Waterweg is met Het Scheur en de Maasmond erbij. De Schelde en het Duitse deel van de Rijn komen uit Natural Earth.
+- **Basislijst**: de Nederlandse plekken uit de basislijst topografie van Cito en KNAG (2008), `BASIS_PLAATSEN` in `namen.py`.
+  **Extra plaatsen** per provincie (`EXTRA_PLAATSEN`) zijn een eigen keuze op grootte en spreiding, samen 10 tot 13 per provincie.
+  Een nieuwe plaats ligt op het midden van het grootste vlak van de woonkern. Bestaande ids zijn niet veranderd: gedeelde links blijven werken.
+- **Randstad**: geen officiële grens. Het vlak is een schets om elf steden heen (`RANDSTAD`).
+- **Vaalserberg**: punt met de hand ingevoerd; `bouw.py` controleert dat het op de landsgrens ligt.
 - **Feitjes** alleen uit de brondata: inwoners (CBS 2024 of Natural Earth, schatting 2019) en de hoofdstad.
 - **Vereenvoudiging**: Nederland op ongeveer 200 m, Europa 0,03°, wereld 0,15°. Landen en provincies worden samen
-  vereenvoudigd (`coverage_simplify`), zodat gedeelde grenzen gelijk blijven. Alles samen ongeveer 420 KB.
+  vereenvoudigd (`coverage_simplify`), zodat gedeelde grenzen gelijk blijven. Alles samen ongeveer 470 KB.

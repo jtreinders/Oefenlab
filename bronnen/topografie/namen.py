@@ -14,6 +14,7 @@ PROVINCIES = {
     'Limburg': 'Maastricht',
 }
 PROVINCIE_ALIAS = {'Fryslân': ['Friesland']}
+PROVINCIE_MENU = {'Fryslân': 'Fryslân (Friesland)'}
 
 # Grote steden: de 25 grootste gemeenten op 1 januari 2024 (CBS), zonder gemeenten die naar
 # een streek heten en niet één stad zijn (Haarlemmermeer, Zaanstad, Westland).
@@ -46,12 +47,93 @@ NL_WATEREN_NE = {'Waddenzee': 'Waddenzee', 'Noordzee': 'North Sea'}
 # Waddeneilanden: elk eiland is ook een eigen gemeente in CBS.
 WADDENEILANDEN = ['Texel', 'Vlieland', 'Terschelling', 'Ameland', 'Schiermonnikoog']
 
-# Rivieren in Nederland: Natural Earth 1:10m (naam in de bron -> Nederlandse naam).
-# Natural Earth noemt de Waal tot aan Gorinchem 'Rhine'. bouw.py knipt die lijn bij de Pannerdensche Kop:
-# stroomopwaarts is het de Rijn, stroomafwaarts de Waal.
-PANNERDENSCHE_KOP = (6.05, 51.875)
-NL_RIVIEREN = {'Rhine': 'Rijn', 'Waal': 'Waal', 'Nederrijn': 'Nederrijn', 'Lek': 'Lek', 'IJssel': 'IJssel',
-               'Maas': 'Maas', 'Schelde': 'Schelde'}
+# Rivieren en kanalen in Nederland: hartlijnen uit het Nationaal Wegenbestand Vaarwegen (Rijkswaterstaat, veld vwg_naam).
+# De Maas loopt hier door via de Bergsche Maas. De Nieuwe Waterweg is hier met Het Scheur en de Maasmond erbij,
+# zoals de naam in het dagelijks leven wordt gebruikt.
+NL_RIVIEREN = {
+    'Rijn': ['Boven-Rijn', 'Bijlandsch Kanaal, Boven-Rijn'],  # in Duitsland aangevuld met Natural Earth
+    'Waal': ['Waal'],
+    'Nederrijn': ['Neder-Rijn', 'Neder-Rijn, Geldersche IJssel, Keteldiep en Ketelmeer',
+                  'Benedenstrooms Stuwkanaal te Amerongen, Neder-Rijn', 'Bovenstrooms Stuwkanaal te Amerongen, Neder-Rijn',
+                  'Benedenstrooms Stuwkanaal te Driel, Neder-Rijn', 'Bovenstrooms Stuwkanaal te Driel, Neder-Rijn'],
+    'Lek': ['Lek', 'Benedenstrooms Stuwkanaal te Hagestein, Lek', 'Bovenstrooms Stuwkanaal te Hagestein, Lek'],
+    'IJssel': ['Geldersche IJssel'],
+    'Maas': ['Maas', 'Bergsche Maas'],
+    'Schelde': None,  # alleen in Natural Earth
+    'Amsterdam-Rijnkanaal': ['Amsterdam-Rijnkanaal', 'Afgesloten-IJ, Amsterdam-Rijnkanaal'],
+    'Noordzeekanaal': ['Noordzeekanaal'],
+    'Nieuwe Waterweg': ['Nieuwe Waterweg', 'Het Scheur', 'Maasmond'],
+}
+NL_WATER_FEIT = {
+    'Amsterdam-Rijnkanaal': 'Kanaal van Amsterdam naar de Waal bij Tiel.',
+    'Noordzeekanaal': 'Kanaal van Amsterdam naar de Noordzee bij IJmuiden.',
+    'Nieuwe Waterweg': 'Gegraven vaarweg van Rotterdam naar de Noordzee.',
+}
+NL_WATER_ALIAS = {'Nederrijn': ['Neder-Rijn'], 'Amsterdam-Rijnkanaal': ['Amsterdam Rijnkanaal']}
+
+# Basislijst topografie (Cito en KNAG, zie H. Notté (red.), Aardrijkskunde voor de basisschool, 2008): plaatsen per provincie.
+BASIS_PLAATSEN = {
+    'Groningen': ['Delfzijl', 'Groningen', 'Veendam'],
+    'Fryslân': ['Drachten', 'Heerenveen', 'Leeuwarden', 'Sneek'],
+    'Drenthe': ['Assen', 'Emmen', 'Hoogeveen', 'Meppel'],
+    'Overijssel': ['Almelo', 'Deventer', 'Enschede', 'Hengelo', 'Kampen', 'Zwolle'],
+    'Flevoland': ['Almere', 'Emmeloord', 'Lelystad'],
+    'Gelderland': ['Apeldoorn', 'Arnhem', 'Doetinchem', 'Nijmegen', 'Wageningen', 'Zutphen'],
+    'Utrecht': ['Amersfoort', 'Utrecht'],
+    'Noord-Holland': ['Alkmaar', 'Amstelveen', 'Amsterdam', 'Den Helder', 'Enkhuizen', 'Haarlem', 'Hilversum',
+                      'Purmerend', 'Zaandam'],
+    'Zuid-Holland': ['Alphen aan den Rijn', 'Delft', 'Den Haag', 'Dordrecht', 'Gouda', 'Leiden', 'Rotterdam',
+                     'Zoetermeer'],
+    'Zeeland': ['Middelburg', 'Terneuzen', 'Vlissingen'],
+    'Noord-Brabant': ["'s-Hertogenbosch", 'Bergen op Zoom', 'Breda', 'Eindhoven', 'Helmond', 'Oss', 'Roosendaal',
+                      'Tilburg'],
+    'Limburg': ['Heerlen', 'Maastricht', 'Roermond', 'Venlo'],
+}
+# Extra plaatsen om per provincie te oefenen: eigen keuze op grootte en spreiding (voorstel 16-12-2026).
+EXTRA_PLAATSEN = {
+    'Groningen': ['Hoogezand', 'Stadskanaal', 'Winschoten', 'Leek', 'Appingedam', 'Zuidhorn', 'Winsum', 'Uithuizen',
+                  'Ter Apel'],
+    'Fryslân': ['Harlingen', 'Franeker', 'Dokkum', 'Bolsward', 'Lemmer', 'Joure', 'Wolvega', 'Oosterwolde'],
+    'Drenthe': ['Roden', 'Coevorden', 'Beilen', 'Zuidlaren', 'Klazienaveen', 'Eelde-Paterswolde', 'Borger',
+                'Westerbork'],
+    'Overijssel': ['Oldenzaal', 'Rijssen', 'Steenwijk', 'Hardenberg', 'Raalte', 'Ommen'],
+    'Flevoland': ['Dronten', 'Urk', 'Zeewolde', 'Swifterbant', 'Biddinghuizen', 'Marknesse', 'Ens'],
+    'Gelderland': ['Ede', 'Harderwijk', 'Tiel', 'Barneveld', 'Winterswijk', 'Zevenaar'],
+    'Utrecht': ['Veenendaal', 'Nieuwegein', 'Zeist', 'Houten', 'Soest', 'Woerden', 'Bunschoten-Spakenburg',
+                'Wijk bij Duurstede', 'Mijdrecht', 'Rhenen'],
+    'Noord-Holland': ['Hoofddorp', 'Hoorn', 'IJmuiden', 'Schagen'],
+    'Zuid-Holland': ['Schiedam', 'Gorinchem', 'Hellevoetsluis', 'Noordwijk', 'Middelharnis'],
+    'Zeeland': ['Goes', 'Zierikzee', 'Hulst', 'Tholen', 'Yerseke', 'Axel', 'Oostburg', 'Domburg', 'Renesse'],
+    'Noord-Brabant': ['Oosterhout', 'Waalwijk', 'Uden', 'Cuijk'],
+    'Limburg': ['Weert', 'Kerkrade', 'Sittard', 'Venray', 'Horst', 'Gennep', 'Valkenburg', 'Vaals'],
+}
+PLAATS_ALIAS = {
+    'Eelde-Paterswolde': ['Eelde', 'Paterswolde'], 'Bunschoten-Spakenburg': ['Bunschoten', 'Spakenburg'],
+    'Valkenburg': ['Valkenburg aan de Geul'],
+}
+# Plaatsen die niet in TOP500NL staan: woonkernen in CBS Bevolkingskernen 2021 (de grootste eerst; inwoners opgeteld).
+CBS_KERNEN = {'Uithuizen': ['Uithuizen-Kern', 'Uithuizen-Oost'], 'Borger': ['Borger'], 'Westerbork': ['Westerbork'],
+              'Marknesse': ['Marknesse'], 'Ens': ['Ens'], 'Oostburg': ['Oostburg'], 'Domburg': ['Domburg'],
+              'Renesse': ['Renesse']}
+
+# Gebieden en bijzondere plekken uit de basislijst.
+RANDSTAD = ['Amsterdam', 'Haarlem', 'Leiden', 'Den Haag', 'Delft', 'Rotterdam', 'Dordrecht', 'Utrecht', 'Hilversum',
+            'Almere', 'Amersfoort']  # vlak om deze steden; er is geen officiële grens
+VAALSERBERG = (6.0208, 50.7546)  # drielandenpunt; bouw.py controleert dat het op de grens ligt
+GEBIED_FEIT = {
+    'Randstad': 'Het dichtbevolkte stedengebied in het westen. Er is geen officiële grens: dit vlak is een schets.',
+    'Rijnmond': 'Het gebied rond Rotterdam en de haven.',
+    'Twente': 'Streek in het oosten van Overijssel.',
+    'Zeeuws-Vlaanderen': 'Het deel van Zeeland ten zuiden van de Westerschelde.',
+    'Haarlemmermeer': 'Gemeente in een drooggelegd meer. Schiphol ligt er ook.',
+    'Veluwe': 'Groot natuurgebied met bos en heide in Gelderland.',
+    'De Biesbosch': 'Nationaal park met kreken en wilgenbossen.',
+    'Schiphol': 'Grootste vliegveld van Nederland, in de gemeente Haarlemmermeer.',
+    'Afsluitdijk': 'Dijk tussen Noord-Holland en Friesland. Scheidt het IJsselmeer van de Waddenzee.',
+    'Vaalserberg': 'Hoogste punt van Nederland in Europa: ongeveer 322 meter. Hier komen drie landen samen.',
+}
+GEBIED_ALIAS = {'De Biesbosch': ['Biesbosch', 'Biesbos', 'Nationaal Park De Biesbosch'], 'Veluwe': ['De Veluwe'],
+                'Randstad': ['De Randstad'], 'Rijnmond': ['Stadsregio Rotterdam'], 'Afsluitdijk': ['De Afsluitdijk']}
 
 # ---------- Europa ----------
 # Landen: Natural Earth 1:50m (ADM0_A3). Dwergstaten (Andorra, Liechtenstein, Monaco, San Marino,

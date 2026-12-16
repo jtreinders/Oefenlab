@@ -178,6 +178,59 @@ test('docentlink: alle ids zijn veilig in een link (geen komma, spatie of vreemd
   }
 });
 
+// ---------- zelf kiezen welke plekken meedoen ----------
+test('keuze: uitgevinkte plekken doen niet mee, onbekende ids maken niet uit', () => {
+  const lijst = {id:'x', naam:'X', items:['a','b','c','d']};
+  const alles = M.metKeuze(lijst);
+  assert.deepEqual(alles.items,['a','b','c','d']);
+  assert.equal(alles.gefilterd,false);
+  const k = M.metKeuze(lijst,['b','onzin']);
+  assert.deepEqual(k.items,['a','c','d']);
+  assert.deepEqual(k.alle,['a','b','c','d']);
+  assert.equal(k.gefilterd,true);
+  assert.ok(M.genoeg(k));
+  assert.ok(!M.genoeg(M.metKeuze(lijst,['a','b'])),'twee plekken is te weinig');
+  assert.ok(!M.genoeg(M.metKeuze(lijst,lijst.items)));
+  assert.ok(M.genoeg(M.metKeuze({items:['a','b']})),'een korte docentlijst mag');
+  for (let n = 0; n < 50; n++) assert.ok(!M.maakRonde(k.items,{},10,M.rng(n)).includes('b'));
+  assert.ok(!M.maakToets('x',k.items,['benoemen']).some(v => v.id === 'b'));
+});
+
+test('per provincie: 10 tot 13 plaatsen, elk in de eigen provincie en binnen de uitsnede', () => {
+  const prov = NL.lijsten.filter(l => l.provincie);
+  assert.equal(prov.length,12);
+  const gezien = new Set();
+  for (const l of prov) {
+    assert.ok(l.items.length >= 10 && l.items.length <= 13,`${l.naam}: ${l.items.length}`);
+    const vlak = NL.items.find(i => i.id === l.provincie);
+    for (const id of l.items) {
+      const i = NL.items.find(x => x.id === id);
+      assert.ok(!gezien.has(id),`${id} staat dubbel`);
+      gezien.add(id);
+      assert.equal(i.prov,l.provincie);
+      assert.ok(M.afstand(vlak,i.anker,projectie(900,600,l.bereik,12)) < 6,`${i.naam} ligt niet in ${l.naam}`);
+      assert.ok(i.anker[0] > l.bereik[0] && i.anker[0] < l.bereik[2] && i.anker[1] > l.bereik[1] && i.anker[1] < l.bereik[3]);
+    }
+    for (const id of l.basis) assert.ok(l.items.includes(id));
+  }
+  assert.equal(gezien.size,144);
+});
+
+test('per provincie: elke plaats is op de ingezoomde kaart apart aan te wijzen', () => {
+  for (const l of NL.lijsten.filter(x => x.provincie)) {
+    const p = projectie(780,520,l.bereik,12), punten = l.items.map(id => NL.items.find(i => i.id === id));
+    for (const i of punten) assert.equal(M.aangewezen(i.anker,punten,p,26),i);
+  }
+});
+
+test('basislijst: 60 plaatsen, 12 provincies, eilanden, gebieden en wateren', () => {
+  const b = NL.lijsten.find(l => l.id === 'basis').items.map(id => NL.items.find(i => i.id === id));
+  assert.equal(b.length,100);
+  assert.equal(b.filter(i => i.id.startsWith('st-')).length,60);
+  for (const n of ['Randstad','Rijnmond','Schiphol','Twente','Veluwe','De Biesbosch','Zeeuws-Vlaanderen','Haarlemmermeer','Afsluitdijk',
+    'Vaalserberg','Amsterdam-Rijnkanaal','Noordzeekanaal','Nieuwe Waterweg','IJsselmeer','Texel']) assert.ok(b.some(i => i.naam === n),n);
+});
+
 // ---------- volledigheid ----------
 const PROVINCIES = {
   Groningen:'Groningen', 'Fryslân':'Leeuwarden', Drenthe:'Assen', Overijssel:'Zwolle', Flevoland:'Lelystad',

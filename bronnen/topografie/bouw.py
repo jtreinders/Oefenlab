@@ -13,10 +13,13 @@ Per gebied (Nederland, Europa, Wereld) komt er één JavaScript-module met:
 import argparse
 import json
 import math
+import sqlite3
 import sys
 import unicodedata
 from pathlib import Path
 
+import numpy as np
+import pyproj
 import shapely
 import shapely.ops
 from shapely.geometry import box, shape, Point, Polygon, MultiPolygon, LineString
@@ -226,6 +229,43 @@ def land_items(ne_landen, codes, hoofdsteden, kader, tol, k, min_opp, dekking=No
 
 
 # ---------- Nederland ----------
+_RD = pyproj.Transformer.from_crs(28992, 4326, always_xy=True)
+
+
+def rd_graden(geo):
+    """RD-coördinaten (EPSG:28992) naar lengte en breedte."""
+    return shapely.transform(geo, lambda c: np.column_stack(_RD.transform(c[:, 0], c[:, 1])))
+
+
+class Top500:
+    """Lagen uit TOP500NL (Kadaster, GeoPackage)."""
+    def __init__(self, data):
+        self.c = sqlite3.connect(data / 'top500nl.gpkg')
+
+    def __call__(self, laag, waar='1=1', kolommen='nederlandse_naam'):
+        for *rest, b in self.c.execute(f'select {kolommen}, geom from top500nl_{laag} where {waar}'):
+            kop = 8 + {0: 0, 1: 32, 2: 48, 3: 48, 4: 64}[(b[3] >> 1) & 7]
+            yield rest, shapely.force_2d(shapely.from_wkb(bytes(b[kop:])))
+
+
+def plaatsen_nl(data, top500):
+    """Naam -> lijst van (inwoners, punt in RD, bron). Het punt is het midden van het grootste vlak van de woonkern."""
+    uit = {}
+    for laag in ('plaats_vlak', 'plaats_punt'):
+        for (naam, inw), g in top500(laag, kolommen='nederlandse_naam, aantal_inwoners'):
+            uit.setdefault(naam, []).append((inw or 0, g.area, g.centroid, 'Kadaster'))
+    kernen = {}
+    for f in lees(data, 'cbs-kernen-2021.geojson'):
+        kernen.setdefault(f['properties']['naam2021'], f['properties'])
+    for naam, delen in namen.CBS_KERNEN.items():
+        ks = [kernen[d] for d in delen]
+        uit[naam] = [(sum(k['aantalInwoners'] for k in ks), 0, Point(ks[0]['xKern'], ks[0]['yKern']), 'CBS, 2021')]
+    d = json.loads((data / 'zaandam.json').read_text())['response']['docs'][0]
+    assert d['woonplaatsnaam'] == 'Zaandam'
+    uit['Zaandam'] = [(0, 0, shapely.from_wkt(d['centroide_rd']), 'BAG')]
+    return uit
+
+
 def nederland(ne, data):
     K = 1000
     kader = box(1.6, 49.9, 9.4, 54.5)
@@ -327,22 +367,25 @@ def nederland(ne, data):
                           anker_vlak(geo, box(3.0, 51.5, 7.0, 54.0))))
         lijst['wateren'].append(wid)
     nl_kader = box(2.5, 50.4, 7.6, 54)
-    rijn = samen([ne.rivier(['Rhine'], (2.5, 50.4, 7.6, 54)).intersection(nl_kader)])
-    rijn = max(lijnen(rijn), key=lambda l: l.length)
-    kop = rijn.project(Point(*namen.PANNERDENSCHE_KOP))
-    stroomop, stroomaf = shapely.ops.substring(rijn, 0, kop), shapely.ops.substring(rijn, kop, rijn.length)
-    if stroomop.coords[0][0] < stroomaf.coords[-1][0]:  # lijn loopt van west naar oost
-        stroomop, stroomaf = stroomaf, stroomop
-    for bron, naam in namen.NL_RIVIEREN.items():
-        if bron == 'Rhine':
-            geo = stroomop
-        elif bron == 'Waal':
-            geo = samen([stroomaf, ne.rivier(['Waal'], (2.5, 50.4, 7.6, 54))])
+    vaarweg = {}
+    for f in lees(data, 'nwb-vaarwegen.geojson'):
+        if f['properties']['vaktype'] == 'D':
+            vaarweg.setdefault(f['properties']['vwg_naam'], []).append(shape(f['geometry']))
+    for naam, delen in namen.NL_RIVIEREN.items():
+        if delen is None:
+            geo = ne.rivier([naam], (2.5, 50.4, 7.6, 54)).intersection(nl_kader)
         else:
-            geo = ne.rivier([bron], (2.5, 50.4, 7.6, 54))
-        geo = geo.intersection(nl_kader).simplify(0.002)
+            geo = samen([g for d in delen for g in vaarweg[d]])
+            if naam == 'Rijn':  # het Duitse stuk uit Natural Earth, vanaf de grens
+                duits = ne.rivier(['Rhine'], (2.5, 50.4, 7.6, 54)).intersection(nl_kader).difference(nl_heel)
+                duits = max((l for l in lijnen(duits)), key=lambda l: l.length)
+                eind = max((Point(c) for l in lijnen(geo) for c in (l.coords[0], l.coords[-1])), key=lambda p: p.x)
+                kant = min((Point(duits.coords[0]), Point(duits.coords[-1])), key=lambda p: p.distance(eind))
+                geo = samen([geo, duits, LineString([eind, kant])])
+        geo = geo.simplify(0.0008 if delen else 0.002)
         rid = 'ri-' + slug(naam)
-        items.append(item(rid, naam, 'rivieren', 'lijn', lijnstukken(geo, K), anker_lijn(geo)))
+        items.append(item(rid, naam, 'rivieren', 'lijn', lijnstukken(geo, K), anker_lijn(geo),
+                          namen.NL_WATER_FEIT.get(naam), namen.NL_WATER_ALIAS.get(naam)))
         lijst['rivieren'].append(rid)
     for naam in namen.WADDENEILANDEN:
         geo = simpel_vlak(gemeente_geo[naam], 0.0015)
@@ -351,21 +394,102 @@ def nederland(ne, data):
                           f'Het eiland is een eigen gemeente met {getal(inwoners[naam])} inwoners (CBS, 2024).'))
         lijst['eilanden'].append(eid)
 
+    # ---------- plaatsen van de basislijst en extra plaatsen per provincie ----------
+    top500 = Top500(data)
+    bekend = plaatsen_nl(data, top500)
+    per_naam = {i['naam']: i for i in items if i['vorm'] == 'punt'}
+    prov_lijsten, basis_steden = [], []
+    for pnaam in namen.PROVINCIES:
+        pid = 'pv-' + slug(pnaam)
+        ids = {'basis': [], 'extra': []}
+        for soort, tabel in (('basis', namen.BASIS_PLAATSEN), ('extra', namen.EXTRA_PLAATSEN)):
+            for naam in tabel[pnaam]:
+                it = per_naam.get(naam)
+                if it is None:
+                    kies = [(i, o, rd_graden(p), b) for i, o, p, b in bekend.get(naam, [])]
+                    kies = [k for k in kies if pdok[pnaam].contains(k[2])]
+                    if not kies:
+                        raise SystemExit(f'{naam} niet gevonden in {pnaam}')
+                    inw, _, punt, bron = max(kies, key=lambda k: (k[0], k[1]))
+                    xy = [round(punt.x, 3), round(punt.y, 3)]
+                    feit = f'Plaats in de provincie {pnaam}.'
+                    if naam == 'Zaandam':
+                        feit += ' De grootste plaats van de gemeente Zaanstad.'
+                    elif inw:
+                        feit += f' {miljoen(inw).capitalize()} inwoners ({bron}).'
+                    it = item('st-' + slug(naam), naam, 'steden' if soort == 'basis' else 'plaatsen', 'punt', xy, xy,
+                              feit, namen.PLAATS_ALIAS.get(naam))
+                    items.append(it)
+                    per_naam[naam] = it
+                it['prov'] = pid
+                ids[soort].append(it['id'])
+        basis_steden += ids['basis']
+        w, z, o, n = provs[pnaam].bounds
+        prov_lijsten.append({'id': 'pr-' + slug(pnaam), 'naam': namen.PROVINCIE_MENU.get(pnaam, pnaam),
+                             'groep': 'provincie', 'provincie': pid,
+                             'bereik': [round(v, 2) for v in (w - .03, z - .03, o + .03, n + .03)],
+                             'basis': ids['basis'], 'items': ids['basis'] + ids['extra']})
+
+    # ---------- gebieden en bijzondere plekken ----------
+    corop = {f['properties']['statnaam']: rd_graden(shape(f['geometry'])) for f in lees(data, 'cbs-corop-2024.geojson')}
+    vlak = {
+        'Randstad': shapely.MultiPoint([per_naam[n]['geo'] for n in namen.RANDSTAD]).convex_hull.buffer(0.06),
+        'Rijnmond': corop['Groot-Rijnmond'].intersection(land_nl),
+        'Twente': corop['Twente'],
+        'Zeeuws-Vlaanderen': corop['Zeeuwsch-Vlaanderen'].intersection(land_nl),
+        'Haarlemmermeer': gemeente_geo['Haarlemmermeer'],
+        'Veluwe': unary_union([rd_graden(shape(f['geometry'])).buffer(0.004) for f in lees(data, 'natura2000-veluwe.geojson')]).buffer(-0.004),
+        'De Biesbosch': unary_union([rd_graden(shape(f['geometry'])).buffer(0.002) for f in lees(data, 'nationale-parken.geojson')]).buffer(-0.002),
+        'Schiphol': unary_union([rd_graden(g) for _, g in top500('functioneel_gebied_vlak', "nederlandse_naam = 'Amsterdam Airport Schiphol'")]),
+    }
+    gebieden = []
+    for naam, geo in vlak.items():
+        geo = simpel_vlak(geo, 0.002)
+        gid = 'ge-' + slug(naam)
+        items.append(item(gid, naam, 'gebieden', 'vlak', vlakken(geo, K, 5e-5), anker_vlak(geo),
+                          namen.GEBIED_FEIT[naam], namen.GEBIED_ALIAS.get(naam)))
+        gebieden.append(gid)
+    dijk = samen([rd_graden(g.intersection(box(131000, 549500, 152000, 568000)))
+                  for _, g in top500('wegdeel_lijn', "awegnummer = 'A7'", 'naam')]).simplify(0.001)
+    items.append(item('ge-afsluitdijk', 'Afsluitdijk', 'gebieden', 'lijn', lijnstukken(dijk, K), anker_lijn(dijk),
+                      namen.GEBIED_FEIT['Afsluitdijk'], namen.GEBIED_ALIAS['Afsluitdijk']))
+    berg = Point(*namen.VAALSERBERG)
+    if berg.distance(nl_heel.boundary) > 0.003:
+        raise SystemExit('Vaalserberg ligt niet op de grens')
+    berg = [round(berg.x, 3), round(berg.y, 3)]
+    it = item('ge-vaalserberg', 'Vaalserberg', 'gebieden', 'punt', berg, berg, namen.GEBIED_FEIT['Vaalserberg'])
+    it['teken'] = 'berg'
+    items.append(it)
+    gebieden += ['ge-afsluitdijk', 'ge-vaalserberg']
+    basis = (lijst['provincies'] + basis_steden + lijst['eilanden'] + gebieden
+             + ['wa-' + slug(n) for n in ('IJsselmeer', 'Markermeer', 'Oosterschelde', 'Westerschelde', 'Waddenzee')]
+             + ['ri-' + slug(n) for n in ('IJssel', 'Lek', 'Maas', 'Nederrijn', 'Waal', 'Amsterdam-Rijnkanaal',
+                                          'Noordzeekanaal', 'Nieuwe Waterweg')])
+
+    # Meren en plassen in het land, zodat de kaart meer houvast geeft.
+    meren = []
+    for _, g in top500('waterdeel_vlak', "type_water = 'meer, plas'"):
+        if g.area > 1_200_000:
+            meren += vlakken(simpel_vlak(rd_graden(g), 0.001).intersection(land), K, 5e-5)
+
     return {
         'gebied': {'id': 'nederland', 'naam': 'Nederland', 'bereik': [3.2, 50.7, 7.3, 53.65],
                    'relief': RELIEF['lage'], 'k': K},
         'land': vlakken(simpel_vlak(land, 0.0015), K, 2e-5),
         'grenzen': lijnstukken(grenzen, K),
-        'meren': [],
+        'meren': meren,
         'items': items,
         'lijsten': [
             {'id': 'provincies', 'naam': 'De 12 provincies', 'items': lijst['provincies']},
             {'id': 'hoofdsteden', 'naam': 'Provinciehoofdsteden', 'items': lijst['hoofdsteden']},
             {'id': 'steden', 'naam': f'{len(lijst["steden"])} grote steden', 'items': lijst['steden']},
             {'id': 'wateren', 'naam': 'Wateren', 'items': lijst['wateren']},
-            {'id': 'rivieren', 'naam': 'Rivieren', 'items': lijst['rivieren']},
+            {'id': 'rivieren', 'naam': 'Rivieren en kanalen', 'items': lijst['rivieren']},
             {'id': 'eilanden', 'naam': 'Waddeneilanden', 'items': lijst['eilanden']},
-        ],
+            {'id': 'gebieden', 'naam': 'Gebieden en bijzondere plekken', 'items': gebieden},
+            {'id': 'basis', 'naam': f'Hele basislijst ({len(basis)} plekken)', 'items': basis},
+        ] + prov_lijsten,
+        'laagnamen': {'rivieren': 'Rivieren en kanalen', 'gebieden': 'Eilanden en gebieden'},
         'koppels': [{'id': 'provincie-hoofdstad', 'naam': 'Provincie en hoofdstad', 'soortA': 'provincie',
                      'paren': paren, 'lijsten': ['provincies', 'hoofdsteden']}],
         'weg': {},
@@ -499,8 +623,9 @@ def wereld(ne, data):
 
 # ---------- schrijven ----------
 KOP = {
-    'nederland': 'Nederland: provincies (Kadaster/PDOK, CC BY 4.0), gemeenten, buurten en water (CBS/PDOK, CC BY 4.0), '
-                 'buurlanden, rivieren en zeeën (Natural Earth 1:10m, publiek domein).',
+    'nederland': 'Nederland: provincies, plaatsen, meren en Afsluitdijk (Kadaster/PDOK, CC BY 4.0), gemeenten, buurten, streken '
+                 'en water (CBS/PDOK, CC BY 4.0), natuurgebieden (RVO/PDOK, publiek domein), vaarwegen (Rijkswaterstaat/PDOK), '
+                 'buurlanden en zeeën (Natural Earth 1:10m, publiek domein).',
     'europa': 'Europa: landen, meren, zeeën, rivieren, gebergten en hoofdsteden (Natural Earth, publiek domein).',
     'wereld': 'Wereld: landen 1:110m, werelddelen, oceanen, rivieren en hoofdsteden (Natural Earth, publiek domein).',
 }
@@ -528,7 +653,8 @@ def schrijf(d):
              f'export const items = {js(d["items"])}.map(i=>({{...i,geo:i.vorm==="punt"?i.geo:i.vorm==="lijn"?i.geo.map(d):vl(i.geo)}}));\n'
              f'export const lijsten = {js(d["lijsten"])};\n'
              f'export const koppels = {js(d["koppels"])};\n'
-             f'export const weggelaten = {js(d["weg"])};\n')
+             f'export const weggelaten = {js(d["weg"])};\n'
+             + (f'export const laagnamen = {js(d["laagnamen"])};\n' if d.get('laagnamen') else ''))
     return UIT / f'data-{g["id"]}.js', tekst
 
 
