@@ -8695,5 +8695,25 @@
       "biologie/bloedsomloop/beelden/verbanddoos-praktijk.webp",
       "biologie/bloedsomloop/beelden/aed-apparaat.webp"
     ]
+  },
+  {
+    "id": "verbranding-explosie",
+    "publicatiedatum": null,
+    "titel": "Verbranden en blussen: zo ontstaat een explosie",
+    "omschrijving": "Een nieuwe animatie met deeltjes laat zien waarom een groot stuk brandstof langzaam brandt en fijn stof kan exploderen. De uitleg over brandstoffen komt nu eerst.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/verbranding/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1758
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/verbranding/index.html",
+      "scheikunde/verbranding/explosie.js"
+    ]
   }
 ]
