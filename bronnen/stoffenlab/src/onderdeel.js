@@ -2,10 +2,10 @@
    ONDERDELEN: bij elk onderdeel van het leerpad een uitleg en een vrij lab
    ============================================================ */
 const LABFN={vw:[labVeilig,'Stel de brander in, of lees een chemiekaart.'],re:[labProef,'Doe een proefje en beslis: is het een chemische reactie?'],
- sf:[labScheid,'Kies een mengsel en probeer een scheidingsmethode. Rechts zie je de deeltjes.'],se:[labScheid,'Kies een mengsel en probeer een scheidingsmethode. Rechts zie je de deeltjes.'],sk:[labScheid,'Kies een mengsel en probeer een scheidingsmethode. Rechts zie je de deeltjes.'],
+ sf:[labScheid,'Kies een mengsel en probeer een scheidingsmethode. In het beeld zie je ook de deeltjes.'],se:[labScheid,'Kies een mengsel en probeer een scheidingsmethode. In het beeld zie je ook de deeltjes.'],sk:[labScheid,'Kies een mengsel en probeer een scheidingsmethode. In het beeld zie je ook de deeltjes.'],
  em:[labEenheden,'Typ een getal en kies de eenheden.'],ev:[labEenheden,'Typ een getal en kies de eenheden.'],eig:[labEig,'Doe proefjes met een stof, of raad een geheime stof.'],fa:[labFasen,'Verander de temperatuur en kijk wat de moleculen doen.'],
  zm:[labDeeltjes,'Doe stoffen in het bakje. Zuivere stof of mengsel? Homogeen of heterogeen?'],kt:[labFase,'Verwarm een stof en kijk naar de deeltjes en de grafiek.'],
- mg:[labMeng,'Maak een mengsel. Roer, schud of laat staan. Rechts zie je de deeltjes.'],sch:[labScheid,'Kies een mengsel en probeer een scheidingsmethode. Rechts zie je de deeltjes.'],
+ mg:[labMeng,'Maak een mengsel. Roer, schud of laat staan. In het beeld zie je ook de deeltjes.'],sch:[labScheid,'Kies een mengsel en probeer een scheidingsmethode. In het beeld zie je ook de deeltjes.'],
  co:[labCap,'Kies een vloeistof en maak het buisje dunner of dikker.'],gasv:[labGas,'Verwarm, pers samen of pomp gas bij. Wat doet de druk?'],
  eh:[labEenheden,'Typ een getal en kies de eenheden.'],pc:[labProcent,'Meng zelf en kijk wat er met het percentage gebeurt.'],rho:[labDicht,'Drijft het, zweeft het of zinkt het? Of meet zelf een blokje op.'],
  rek:[labTrek,'Hang massa aan een draad: spanning, rek en breken.'],spa:[labTrek,'Hang massa aan een draad: spanning, rek en breken.'],emod:[labTrek,'Hang massa aan een draad: spanning, rek en breken.'],
@@ -31,10 +31,16 @@ function wireNav(){ document.querySelectorAll('[data-nav]').forEach(b=>b.onclick
 function siteNav(){ const S=window.SITE_NAV; if(!S) return ''; return `<nav class="bottom">${S.prev?`<a class="navbtn" href="${S.prev.href}">← ${esc(S.prev.t)}</a>`:'<span></span>'}${S.next?`<a class="navbtn primary" href="${S.next.href}">${esc(S.next.t)} →</a>`:''}</nav>`; }
 
 /* ---------- VRIJ PROBEREN ---------- */
+/* achter het ?-knopje: wat je in het beeld ziet (en wat niet) */
+const BEELDINFO={
+ stoffenlab:'<p>In een deeltjesbeeld zie je maar een paar deeltjes, heel sterk vergroot. In het echt zijn het er heel veel meer.</p><p>De kleuren zijn een afspraak. Losse deeltjes hebben geen kleur. Bij water is het zuurstofatoom rood en zijn de twee waterstofatomen wit.</p><p>Een korrel zand of een druppel olie bestaat zelf uit heel veel deeltjes. Daarom is die groter getekend.</p>',
+ scheidingslab:'<p>Je ziet de opstelling en je zoomt in op de deeltjes. De deeltjes zijn heel sterk vergroot.</p><p>De kleuren zijn een afspraak. Bij water is het zuurstofatoom rood en zijn de twee waterstofatomen wit.</p>',
+ deeltjeslab:'<p>De tekeningen zijn modellen. Ze laten zien welke deeltjes er zijn en hoeveel, niet hoe een atoom er echt uitziet.</p><p>De kleuren en de afstanden zijn niet echt.</p>',
+ gaslab:'<p>Elk bolletje is een gasdeeltje. In het echt zijn het er heel veel meer en zijn ze heel veel kleiner.</p><p>Hoe vaker en harder de deeltjes tegen de wand botsen, hoe hoger de druk.</p>'};
 function renderVerken(){
   const L=curPart(), [fn,d]=LABFN[L.id]||LABFN[ONDER_ALIAS[L.id]]||[labMeng,''];
   left.innerHTML=`<section class="card" style="display:grid;gap:12px"><div class="parthead"><h2>Vrij proberen</h2>${partSelect()}</div>
-    <p style="margin:0"><b>${lvNum(L)}. ${esc(L.title)}.</b> ${d} <span class="small">Hier zijn geen opgaven en geen score.</span></p>
+    <div class="kop"><p style="flex:1 1 12em"><b>${lvNum(L)}. ${esc(L.title)}.</b> ${d} <span class="small">Hier zijn geen opgaven en geen score.</span></p>${BEELDINFO[APPID]?`<details class="info"><summary aria-label="Wat zie je in het beeld?"><span aria-hidden="true">?</span></summary><div>${BEELDINFO[APPID]}</div></details>`:''}</div>
     <div id="labui" style="display:grid;gap:12px"></div><div class="actions golinks">${crossLinks(L,'verken')}</div>${moreLinks(ONDER_ALIAS[L.id]||L.id)}</section>${bottomNav()}`;
   $('#partsel').onchange=e=>{ setCur(e.target.value); renderVerken(); };
   wireGo(left); wireNav(); fn($('#labui'));
