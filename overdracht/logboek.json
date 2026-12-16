@@ -8390,5 +8390,130 @@
     "status": "gepubliceerd",
     "publicatiebewijs": "Git-versie fee5af70c32ea822c857960fefbc10ec43e23d22, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
     "bewijsbestanden": []
+  },
+  {
+    "id": "cellen-beeldronde",
+    "publicatiedatum": null,
+    "titel": "Cellen: nieuwe celdoorsneden",
+    "omschrijving": "Plantencel, dierlijke cel, bacterie en celdeling hebben meer kleur, diepte en detail. De onderdelen blijven aanklikbaar en echte microscoopbeelden blijven beschikbaar.",
+    "vak": "biologie",
+    "lab": "biologie/cellen/cellenlab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1735
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/cellen/cellenlab.html",
+      "biologie/cellen/cellen-tekeningen.js",
+      "img/cellenlab.jpg"
+    ]
+  },
+  {
+    "id": "magnetisme-beeldronde",
+    "publicatiedatum": null,
+    "titel": "Magnetisme: herkenbare opstellingen",
+    "omschrijving": "Magneten, spoelen, dynamo en transformator zijn beter herkenbaar. Veldlijnen, kompassen en de instellingen blijven werken.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/magnetismelab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1735
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/magnetismelab/index.html",
+      "img/magnetismelab.jpg"
+    ]
+  },
+  {
+    "id": "warmtepomp-beeldronde",
+    "publicatiedatum": null,
+    "titel": "Warmtepomp en koelkast: nieuwe kringloop",
+    "omschrijving": "De compressor, warmtewisselaars, ventilator en leidingen zijn duidelijker getekend. Je kunt het koudemiddel nog steeds volgen en zelf instellingen veranderen.",
+    "vak": "techniek",
+    "lab": "techniek/warmtepomplab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1735
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/warmtepomplab/index.html",
+      "img/warmtepomplab.jpg"
+    ]
+  },
+  {
+    "id": "spijsvertering-beeldronde",
+    "publicatiedatum": null,
+    "titel": "Spijsvertering: nieuwe orgaanbeelden",
+    "omschrijving": "De orgaanplaat heeft meer diepte en de beweging van voedsel in de slokdarm, maag en de opname via de darmvlokken zijn beter weergegeven. De bestaande 3D-weergave en oefeningen blijven beschikbaar.",
+    "vak": "biologie",
+    "lab": "biologie/spijsvertering/spijsverteringslab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1735
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/spijsvertering/spijsverteringslab.html",
+      "biologie/spijsvertering/spijsvertering-plaat-verdiept.jpg",
+      "img/spijsvertering.jpg"
+    ]
+  },
+  {
+    "id": "verbranding-beeldronde",
+    "publicatiedatum": null,
+    "titel": "Verbranden en blussen: nieuwe beelden",
+    "omschrijving": "De branddriehoek, caravan en blusmiddelen hebben realistische illustraties. De interactieve gasbrander blijft behouden. Advies bij koolstofmonoxide en vetbrand is verduidelijkt aan de hand van de Brandweer.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/verbranding/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1735
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/verbranding/index.html",
+      "scheikunde/verbranding/beelden/branddriehoek.webp",
+      "scheikunde/verbranding/beelden/caravan.webp",
+      "scheikunde/verbranding/beelden/blusmiddelen.webp",
+      "img/verbrandingslab.jpg"
+    ]
+  },
+  {
+    "id": "autotechniek-beeldronde",
+    "publicatiedatum": null,
+    "titel": "Auto: nieuwe technische doorsneden",
+    "omschrijving": "Remmen, stuurinrichting, veren en wielophanging hebben gedetailleerdere tekeningen met herkenbare materialen. De instellingen en animaties blijven werken.",
+    "vak": "techniek",
+    "lab": "techniek/autotechnieklab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1735
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/autotechnieklab/beeld.js",
+      "img/autotechnieklab.jpg"
+    ]
   }
 ]
