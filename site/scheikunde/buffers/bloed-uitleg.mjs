@@ -1,0 +1,10 @@
+// Stappen van de Uitleg bij Buffer in je bloed. De getallen worden getest met het model.
+export const STAPPEN=[
+ {t:'De buffer in je bloed',p:'Je bloed heeft een pH van ongeveer 7,40. Opgelost CO₂ is het zuur van de buffer. Waterstofcarbonaat (HCO₃⁻) is de base. CO₂* betekent: al het opgeloste CO₂, samen met H₂CO₃.',f:'CO₂(aq) + 2 H₂O ⇌ H₃O⁺ + HCO₃⁻\n[HCO₃⁻] = 24 mmol/L en [CO₂*] = 1,2 mmol/L',g:'conc',co2:0},
+ {t:'De evenwichtsvoorwaarde',p:'Bij evenwicht is dit quotiënt gelijk aan K′z. Dat is een constante. Hij verandert alleen als de temperatuur verandert.',f:'K′z = [H₃O⁺] × [HCO₃⁻] / [CO₂*] = 7,9 × 10⁻⁷ mol/L',g:'conc',co2:0},
+ {t:'Er komt CO₂ bij',p:'Een spier maakt CO₂. In het model komt er 10 mmol/L bij. De noemer wordt groter. Daardoor is het quotiënt Q eerst veel kleiner dan K′z. Het evenwicht is verstoord.',f:'Q = 0,11 × K′z  →  Q < K′z',g:'conc',co2:0,naar:10},
+ {t:'Een nieuw evenwicht',p:'De reactie loopt nu naar rechts. Er ontstaan H₃O⁺ en HCO₃⁻, tot Q weer gelijk is aan K′z. Er was al veel HCO₃⁻. Daarom zie je dat bijna niet veranderen. Er was heel weinig H₃O⁺. Dat wordt ruim 9 keer zo veel.',f:'[H₃O⁺]: 4,0 × 10⁻⁸ → 3,7 × 10⁻⁷ mol/L\npH: 7,40 → 6,43',g:'ph',co2:0,naar:10},
+ {t:'K′z blijft gelijk',p:'De concentraties en de pH zijn veranderd. K′z is niet veranderd. Vul de nieuwe waarden in: je vindt hetzelfde getal. In je lichaam daalt de pH veel minder. Je ademt het CO₂ namelijk uit.',f:'3,7 × 10⁻⁷ × 0,0240 / 0,0112 = 7,9 × 10⁻⁷ mol/L',g:'ph',co2:10},
+ {t:'In de longen',p:'In je longen is veel zuurstof. Hemoglobine (Hb) bindt daar O₂. Het is dan bijna vol. Tegelijk gaat CO₂ uit je bloed naar de lucht.',f:'zuurstofdruk 100 mmHg, pH 7,40: 97% bezet',g:'hb',pO2:100,hbPh:740,hb:true},
+ {t:'In een werkende spier',p:'In een spier is de zuurstofdruk laag. Hemoglobine laat O₂ los. Door het extra CO₂ is de pH er ook lager. Dan laat hemoglobine nog makkelijker los. Dat heet het Bohr-effect.',f:'40 mmHg, pH 7,40: 75% bezet\n40 mmHg, pH 7,20: 62% bezet',g:'hb',pO2:40,hbPh:740,naarPh:720}
+];

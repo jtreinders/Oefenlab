@@ -14,13 +14,13 @@
 /* glaswerk (uit het Titreerlab) */
 #apparaat svg text{fill:var(--ol-ink);font:12px var(--ol-font)}
 #apparatus .glass,#apparatus .flask,#apparatus .zglass{fill:none;stroke:#45556b;stroke-width:2}#apparatus .stand{fill:#667085}#apparatus .naoh,#apparatus .znaoh{fill:#d6e7fa}
-#apparatus .tk,#apparatus .ztk,#apparatus .zmen{stroke:#344054;stroke-width:1}#apparatus .kraan{fill:var(--vak)}#apparatus .tl,#apparatus .ztl{font-size:12px}#apparatus .lbl{font-size:11px}#apparatus .small2{font-size:9px}
+#apparatus .tk,#apparatus .ztk,#apparatus .zmen{stroke:#344054;stroke-width:1}#apparatus .zmen{fill:none}#apparatus .kraan{fill:var(--vak)}#apparatus .tl,#apparatus .ztl{font-size:12px}#apparatus .lbl{font-size:11px}#apparatus .small2{font-size:9px}
 .apparatus{display:flex;align-items:center;justify-content:center;gap:12px}
-.apparatus>div:first-child{width:260px;max-width:62%}.apparatus>div:last-child{width:150px;max-width:38%;display:grid;gap:6px}
+.apparatus>div:first-child{flex:0 1 260px;min-width:0}.apparatus>div:last-child{flex:0 1 150px;min-width:0;display:grid;gap:6px;grid-template-columns:minmax(0,1fr)}.apparatus svg{display:block;max-width:100%;height:auto;margin-inline:auto}
 .charts{display:grid;gap:10px}.charts h3{font-size:1rem;margin:0}
 .charts svg{width:100%;height:auto;max-width:560px}.charts svg text{fill:var(--ol-ink);font:12px var(--ol-font)}
 .vink{display:flex;gap:8px;align-items:flex-start;min-height:44px;cursor:pointer}.vink input{width:22px;height:22px;margin-top:2px;accent-color:var(--vak)}
-#feedback:empty,#error:empty{display:none}
+#error:empty{display:none}
 .naar-buffers{color:var(--vak);font-weight:700}
 </style>
 <script src="../../gedeeld/onderwijsvisie.js" defer></script>
@@ -38,12 +38,45 @@
 </header>
 <p style="margin:0 0 12px"><a class="naar-buffers" href="./index.html">← Terug naar Buffers</a></p>
 
+<div class="layout">
+<!-- ============ OEFENEN ============ -->
+<div id="tab-oefenen" class="left hidden">
+  <section class="card">
+    <div class="kop"><h2>Oefenen</h2>
+      <details class="info"><summary aria-label="Hoe werkt deze ronde?"><span aria-hidden="true">?</span></summary><div><p>Zeven vragen kijkt het lab na. De laatste vraag kijk je zelf na. Bij een fout krijg je een aanwijzing en een nieuwe kans.</p><p>Gebruik de proef in het beeld. Je mag tussen Practicum, Grafieken en Deeltjes wisselen.</p></div></details></div>
+    <p class="progress" id="oefen-status"></p>
+    <h3 id="question-titel"></h3>
+    <p id="question"></p>
+    <div id="oefen-opties" class="choices" role="group" aria-label="Antwoordmogelijkheden"></div>
+    <form id="oefenvorm">
+      <div class="veld" id="antwoord-getal" hidden><label class="lbl" for="answer" id="answer-label">Jouw antwoord</label><input id="answer" type="text" inputmode="decimal" autocomplete="off" style="max-width:230px"></div>
+      <div class="veld" id="antwoord-open" hidden><label class="lbl" for="answer-open">Jouw uitleg</label><textarea id="answer-open" style="min-height:96px"></textarea></div>
+      <div class="row" style="margin-top:10px"><button type="submit" class="btn" id="check">Controleer</button><button type="button" class="btn sec" id="hint">Hint</button></div>
+    </form>
+    <div id="feedback" role="status"></div>
+    <div class="row"><button type="button" class="btn" id="oefen-volgende" hidden>Volgende vraag →</button></div>
+    <div class="row" id="voordoen-rij"><button type="button" class="btn sec" id="voor-titratie">▶ Doe alles voor</button><span class="small">Dit telt dan niet mee.</span></div>
+  </section>
+</div>
+
+<!-- ============ UITLEG ============ -->
+<div id="tab-uitleg" class="left hidden">
+  <section class="card walk">
+    <h2>Wat gebeurt er bij titreren?</h2>
+    <div class="wprog"><span id="stappen-teller"></span><span class="wdots" id="stap-stippen"></span></div>
+    <div class="wstep" aria-live="polite"><h3 id="stap-titel"></h3><p id="stap-tekst"></p></div>
+    <div id="stap-formule" class="formula"></div>
+    <div class="row"><button type="button" class="btn sec" id="vorige">← Vorige</button><button type="button" class="btn" id="volgende">Volgende →</button><button type="button" class="btn sec" id="stap-speel">▶ Speel alles af</button></div>
+  </section>
+  <div class="row"><button type="button" class="btn sec" data-ga-naar="proberen">Zelf proberen</button><button type="button" class="btn sec" data-ga-naar="oefenen">Oefenen</button></div>
+</div>
+
 <!-- ============ VRIJ PROBEREN ============ -->
-<div id="tab-proberen" class="layout">
-  <div class="left">
+  <div class="left" id="tab-proberen">
     <section class="card">
       <div class="kop"><h2>Beginoplossing</h2>
         <details class="info"><summary aria-label="Wat betekent analytisch?"><span aria-hidden="true">?</span></summary><div><p>Analytisch = de concentratie die je bij het maken van de oplossing erin doet. De concentraties in evenwicht staan bij de meetwaarden.</p><p>Verander je de beginoplossing, dan begint er een nieuwe proef.</p></div></details></div>
+      <p>Hier zijn geen opgaven en geen score.</p>
       <p>Voeg natronloog (NaOH) toe. OH⁻ reageert met CH₃COOH tot CH₃COO⁻ en water. Onderzoek wanneer de pH weinig verandert en wanneer het zuur op is.</p>
       <div class="veld"><label class="lbl" for="kind">Oplossing in de erlenmeyer</label><select id="kind"><option value="buffer">Azijnzuur/acetaatbuffer</option><option value="weak">Azijnzuur zonder toegevoegd acetaat</option><option value="strong">Sterk zuur: HCl</option></select></div>
       <div class="duo">
@@ -65,7 +98,7 @@
   </div>
 
   <aside class="viewer-card pad" aria-label="Practicum, grafieken en deeltjes">
-    <div class="phrij"><output id="ph" class="phbig"></output><span id="reading" class="small"></span></div>
+    <div class="phrij"><output id="ph" class="phbig"></output><span id="reading" class="small"></span><span id="verborgen" class="small" hidden>Een deel van de meetwaarden zie je pas na je antwoord.</span></div>
     <div class="vseg" role="group" aria-label="Kies wat je wilt zien">
       <button type="button" data-view="apparatus" aria-pressed="true">Practicum</button><button type="button" data-view="charts" aria-pressed="false">Grafieken</button><button type="button" data-view="particles" aria-pressed="false">Deeltjes</button>
     </div>
@@ -90,36 +123,11 @@
   </aside>
 </div>
 
-<!-- ============ OEFENEN ============ -->
-<div id="tab-oefenen" class="hidden" style="max-width:880px">
-  <section class="card">
-    <h2>Oefenen</h2>
-    <p>Gebruik de proef bij Vrij proberen. Daar lees je de waarden af die je nodig hebt.</p>
-    <div class="veld"><label class="lbl" for="exercise">Oefentype</label><select id="exercise"><option>1. Voorspel de pH-verandering</option><option>2. Verklaar de reactie</option><option>3. Bereken [A⁻]/[HA]</option><option>4. Herken de bufferzone</option><option>5. Herken bufferuitputting</option></select></div>
-    <p id="question"></p>
-    <div class="veld"><label class="lbl" for="answer">Jouw antwoord</label><input id="answer" type="text"></div>
-    <div class="row"><button type="button" class="btn" id="check">Controleer</button><button type="button" class="btn sec" id="hint">Hint</button><button type="button" class="btn sec" id="explain">Uitleg</button></div>
-    <p id="feedback" class="fb info" role="status"></p>
-  </section>
-</div>
-
-<!-- ============ UITLEG ============ -->
-<div id="tab-uitleg" class="hidden" style="max-width:880px">
-  <section class="card">
-    <h2>Uitleg</h2>
-    <ol>
-      <li>Bereken het aantal mol zuur en het aantal mol toegevoegde OH⁻ met n = c · V (V in liter).</li>
-      <li>OH⁻ zet HA om in A⁻.</li>
-      <li>Deel door het nieuwe totale volume.</li>
-      <li>Het model rekent de massabalans en ladingsbalans uit, met waterautoprotolyse. Dat werkt ook bij het equivalentiepunt en bij een overmaat.</li>
-    </ol>
-    <p>Binnen de bufferzone is [A⁻]/[HA] ongeveer 0,1–10. Dan helpt pH ≈ pKz + log([A⁻]/[HA]). Met de concentraties in evenwicht klopt deze relatie precies in dit ideale model.</p>
-    <p>pH = pKz betekent: evenveel HA als A⁻. Bij zuiver zwak zuur ligt dat punt halverwege het equivalentiepunt. Bij een buffer die je vooraf maakt, ligt het ergens anders.</p>
-    <p>Een heel verdunde buffer kan weinig base opvangen, ook als de verhouding goed is.</p>
-  </section>
-</div>
 <details class="card docent uitklap">
-  <summary>Voor de docent: model en bronnen</summary>
+  <summary>Voor de docent: inhoud, nakijken en model</summary>
+  <p><b>Inhoud.</b> 6 vwo: titratiecurve van een buffer, een zwak zuur en een sterk zuur; rekenen in mmol; verhouding [Z⁻]/[HZ]; bufferzone, equivalentiepunt en het punt waar pH = pKz.</p>
+  <p><b>Oefenen.</b> Een ronde heeft zeven vragen die het lab nakijkt en één open vraag met een modelantwoord. De getallen wisselen per ronde. Alleen een antwoord dat in één keer goed is, telt mee. De score wordt niet bewaard. Marges: aflezen 0,1 mL, verhouding 3%, pH 0,02 en aflezen uit de grafiek 0,8 mL.</p>
+  <p><b>Rechtstreeks openen:</b> zet <code>?tab=oefenen</code> of <code>?tab=uitleg</code> achter het adres.</p>
   <p>Vast bij 25 °C: pKz = 4,76; reken-Kz = 1,738 × 10⁻⁵. Ideale concentraties, geen activiteitscorrectie of kinetiek. Het model lost de massabalans en ladingsbalans op, inclusief waterautoprotolyse, ook bij het equivalentiepunt en bij een overmaat NaOH.</p>
   <p>De blauwe vloeistof in de buret is een schematische markering: echte natronloog is kleurloos.</p>
   <p>Deeltjesvenster: schematisch. Eén getekend deeltje staat voor een vaste hoeveelheid stof (onder het venster vermeld); er zijn hooguit 30 losse ionen per soort getekend. Water is achtergrond. Het deeltjesvenster komt uit <code>gedeeld/deeltjes.js</code>.</p>

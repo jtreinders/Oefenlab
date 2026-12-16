@@ -1,0 +1,11 @@
+// Stappen van de Uitleg bij Titreren. De getallen in de tekst worden getest met het titratiemodel.
+export const BUFFER={kind:'buffer',volume:25,acid:.1,base:.1,titrant:.1};
+export const STAPPEN=[
+ {t:'De proef',p:'In de erlenmeyer zit 25,0 mL buffer. Daarin zit 0,100 mol/L azijnzuur en 0,100 mol/L acetaat. In de buret zit 0,100 mol/L natronloog. Je voegt de natronloog langzaam toe en meet de pH.',f:'n(CH₃COOH) = 0,100 × 25,0 = 2,50 mmol\nn(CH₃COO⁻) = 0,100 × 25,0 = 2,50 mmol',view:'apparatus',van:0},
+ {t:'OH⁻ reageert met het zuur',p:'Elke OH⁻ haalt een H⁺ weg bij azijnzuur. Er ontstaan acetaat en water. Zolang er azijnzuur is, blijft er bijna geen los OH⁻ over.',f:'CH₃COOH + OH⁻ → CH₃COO⁻ + H₂O',view:'particles',van:0,naar:5},
+ {t:'Tel in mmol',p:'Er is 5,00 mL natronloog toegevoegd. Reken eerst uit hoeveel OH⁻ dat is. Er verdwijnt evenveel zuur als je OH⁻ toevoegt. Er komt evenveel base bij.',f:'n(OH⁻) = 0,100 × 5,00 = 0,500 mmol\nn(CH₃COOH) = 2,50 − 0,500 = 2,00 mmol\nn(CH₃COO⁻) = 2,50 + 0,500 = 3,00 mmol',view:'particles',van:5},
+ {t:'Reken de pH uit',p:'HZ staat voor het zuur en Z⁻ voor de base. Ze zitten in hetzelfde volume. Daarom mag je in de breuk de mmol gebruiken.',f:'[H₃O⁺] = Kz × n(HZ) / n(Z⁻)\n[H₃O⁺] = 1,7 × 10⁻⁵ × 2,00 / 3,00 = 1,2 × 10⁻⁵ mol/L\npH = 4,94',view:'apparatus',van:5},
+ {t:'De bufferzone',p:'Kijk naar de grafiek. Eerst loopt de lijn bijna vlak: de buffer werkt. Als vuistregel ligt [Z⁻]/[HZ] dan tussen 0,1 en 10. Na 20 mL is die verhouding 9. De buffer is dan bijna op.',f:'0 mL: pH 4,76\n20 mL: n(Z⁻)/n(HZ) = 4,50 / 0,50 = 9 en pH 5,71',view:'charts',van:0,naar:20},
+ {t:'Het zuur is op',p:'Bij 25 mL heeft al het azijnzuur gereageerd. Dat is het equivalentiepunt. Er is alleen nog acetaat, een zwakke base. Daarom is de pH daar 8,88 en niet 7. Elke druppel extra geeft los OH⁻: de pH stijgt snel.',f:'25 mL: pH 8,88\n26 mL: pH 11,29',view:'charts',van:20,naar:26},
+ {t:'Vergelijk met alleen azijnzuur',p:'De groene lijn is azijnzuur zonder toegevoegd acetaat, met dezelfde totale hoeveelheid. De pH begint lager en stijgt in het begin sneller. Halverwege het equivalentiepunt is er evenveel HZ als Z⁻. Dat is hier bij 25 mL. Daar is de pH gelijk aan pKz.',f:'n(HZ) = n(Z⁻)  →  [H₃O⁺] = Kz  →  pH = pKz = 4,76',view:'charts',van:25,vergelijk:true}
+];

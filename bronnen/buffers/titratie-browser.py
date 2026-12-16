@@ -34,17 +34,14 @@ with sync_playwright() as p:
         page.locator('#acid').fill('');page.locator('#acid').dispatch_event('change');assert page.locator('#error').inner_text()
         page.locator('#acid').fill('0.1');page.locator('#acid').dispatch_event('change')
         page.locator('[data-tab=oefenen]').click()
-        for i in range(5):
-            page.locator('#exercise').select_option(index=i)
-            page.locator('#hint').click();assert 'Hint 1' in page.locator('#feedback').inner_text()
-            page.locator('#hint').click();assert 'Hint 2' in page.locator('#feedback').inner_text()
-            page.locator('#explain').click();assert page.locator('#feedback').inner_text()
-            if i in [1,4]:
-                page.locator('#answer').fill('mijn verklaring');page.locator('#check').click();assert 'niet automatisch beoordeeld' in page.locator('#feedback').inner_text()
-            if i in [2,3]:
-                page.locator('#answer').fill('0');page.locator('#check').click();assert '✗' in page.locator('#feedback').inner_text()
-                page.locator('#answer').fill('1' if i==2 else '4,76');page.locator('#check').click();assert '✓' in page.locator('#feedback').inner_text()
-        page.locator('#exercise').select_option(index=0);page.locator('#answer').fill('stijgt');page.locator('#check').click();assert '✓' in page.locator('#feedback').inner_text()
+        for i in range(8):  # zeven nagekeken vragen en een open vraag
+            page.locator('#hint').click();assert 'Hint' in page.locator('#feedback').inner_text()
+            page.locator('#voor-titratie').click();page.wait_for_selector('#oefen-volgende:visible')
+            page.locator('#oefen-volgende').click()
+        assert '0 van 7' in page.locator('#question-titel').inner_text()  # voordoen telt niet mee
+        page.locator('[data-tab=uitleg]').click()
+        for i in range(6):page.locator('#volgende').click()
+        assert 'Stap 7 van 7' in page.locator('#stappen-teller').inner_text()
         page.locator('[data-tab=proberen]').click()
         for view in ['charts','particles','apparatus']:
             page.locator('[data-view='+view+']').click()

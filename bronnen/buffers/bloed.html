@@ -37,18 +37,56 @@ output{font-weight:700}
 </header>
 <p style="margin:0 0 12px"><a class="naar-buffers" href="./">← Terug naar Buffers</a></p>
 
+<div class="layout">
+<!-- ============ OEFENEN ============ -->
+<div id="tab-oefenen" class="left hidden">
+  <section class="card">
+    <h2>Voorspel wat er gebeurt</h2>
+    <p>Je voegt extra opgelost CO₂ toe. Welke uitspraak klopt?</p>
+    <div class="choices"><button class="antwoord choice" type="button" data-goed="1">pH daalt en K′z blijft gelijk</button><button class="antwoord choice" type="button" data-goed="0" data-fout="K′z is een constante. Hij verandert alleen als de temperatuur verandert.">K′z wordt groter</button><button class="antwoord choice" type="button" data-goed="0" data-fout="CO₂ is het zuur van deze buffer. Er ontstaat extra H₃O⁺.">pH stijgt automatisch</button></div>
+    <div class="row" style="margin-top:10px"><button id="hint" type="button" class="btn sec">Hint bij het evenwicht</button></div>
+    <div id="feedback" role="status"></div>
+  </section>
+  <section class="card">
+    <h2>Waarom blijft K′z constant?</h2>
+    <p>Doorloop de verstoring stap voor stap: verandering, reactiequotiënt, verschuiving en nieuw evenwicht.</p>
+    <p id="leerpadVoortgang" class="progress"></p>
+    <h3 id="leerpadVraag"></h3>
+    <div id="leerpadOpties" class="choices" role="group" aria-label="Antwoordmogelijkheden"></div>
+    <div id="leerpadFeedback" role="status"></div>
+    <div class="row"><button type="button" class="btn" id="leerpadVerder" disabled>Volgende stap</button><button type="button" class="btn sec" id="leerpadHint">Toon hint</button></div>
+    <div class="row"><button type="button" class="btn sec" id="voor-bloed">▶ Doe alles voor</button><span class="small">Dit telt dan niet mee.</span></div>
+  </section>
+</div>
+
+<!-- ============ UITLEG ============ -->
+<div id="tab-uitleg" class="left hidden">
+  <section class="card walk">
+    <h2>Hoe werkt de buffer in je bloed?</h2>
+    <div class="wprog"><span id="stappen-teller"></span><span class="wdots" id="stap-stippen"></span></div>
+    <div class="wstep" aria-live="polite"><h3 id="stap-titel"></h3><p id="stap-tekst"></p></div>
+    <div id="stap-formule" class="formula"></div>
+    <div class="row"><button type="button" class="btn sec" id="vorige">← Vorige</button><button type="button" class="btn" id="volgende">Volgende →</button><button type="button" class="btn sec" id="stap-speel">▶ Speel alles af</button></div>
+    <div class="kop"><span class="small">Meer over K′z en dit gedachte-experiment</span>
+      <details class="info"><summary aria-label="Meer over K′z en dit gedachte-experiment"><span aria-hidden="true">?</span></summary><div><p>K′z is een schijnbare zuurconstante: hij rekent met al het opgeloste CO₂, niet alleen met echt H₂CO₃.</p><p>Q wordt berekend vlak na een plotselinge CO₂-toevoeging, met de andere concentraties nog onveranderd. Daarna rekenen we het nieuwe evenwicht uit. Dit is een gedachte-experiment, geen tijdsmodel van echt bloed.</p></div></details></div>
+  </section>
+  <div class="row"><button type="button" class="btn sec" data-ga-naar="proberen">Zelf proberen</button><button type="button" class="btn sec" data-ga-naar="oefenen">Oefenen</button></div>
+</div>
+
 <!-- ============ VRIJ PROBEREN ============ -->
-<div id="tab-proberen" class="layout">
-  <div class="left">
+  <div class="left" id="tab-proberen">
     <section class="card">
       <div class="kop"><h2>CO₂ in het bloed</h2>
         <details class="info"><summary aria-label="Over dit model"><span aria-hidden="true">?</span></summary><div><p>Dit is een vereenvoudigd model van een afgesloten hoeveelheid bloed bij 37 °C. Echt bloed is ingewikkelder.</p><p>CO₂* betekent: al het opgeloste CO₂, samen met H₂CO₃.</p></div></details></div>
       <p class="vergelijking">CO₂(aq) + 2 H₂O ⇌ H₃O⁺ + HCO₃⁻</p>
+      <p>Hier zijn geen opgaven en geen score.</p>
       <p>Doe er extra CO₂ bij, zoals in een werkende spier. Kijk wat de pH doet.</p>
       <div class="veld"><label class="lbl" for="co2">Extra opgelost CO₂: <output id="co2out">0,0</output> mmol/L</label><input type="range" id="co2" min="0" max="30" step=".5" value="0"></div>
       <div class="steps"><button id="spier" type="button">Meer CO₂ (spier)</button><button id="long" type="button">Minder CO₂ (longen)</button><button id="reset" type="button">Opnieuw</button></div>
       <p id="effect" class="summary" aria-live="polite"></p>
       <p id="waarden" class="phbig" style="font-size:1.25rem" aria-live="polite"></p>
+      <p id="kzStatus" class="small"></p>
+      <p id="verstoringStatus" class="small" aria-live="polite"></p>
     </section>
     <section class="card">
       <div class="kop"><h2>Zuurstof en pH</h2>
@@ -62,60 +100,18 @@ output{font-weight:700}
     <div class="vseg" role="group" aria-label="Kies een grafiek">
       <button type="button" data-grafiek="ph" aria-pressed="true">pH</button><button type="button" data-grafiek="conc" aria-pressed="false">Concentraties</button><button type="button" data-grafiek="hb" aria-pressed="false">Zuurstof</button>
     </div>
-    <div data-grafiekpaneel="ph" style="display:grid;gap:6px"><span class="zlabel">pH bij extra CO₂</span><svg id="zuurgraadGrafiek" class="grafiek" viewBox="0 0 500 260" role="img" aria-label="pH tegen extra opgeloste koolstofdioxide"></svg><p class="small">De paarse lijn is de pH. De stip is jouw instelling.</p></div>
+    <div data-grafiekpaneel="ph" style="display:grid;gap:6px"><span class="zlabel">pH bij extra CO₂</span><svg id="zuurgraadGrafiek" class="grafiek" viewBox="0 0 500 260" role="img" aria-label="pH tegen extra opgeloste koolstofdioxide"></svg><p class="small">De paarse lijn is de pH. De stip is de stand van nu. Let op: de as begint bij 5,5.</p></div>
     <div data-grafiekpaneel="conc" hidden style="display:grid;gap:6px"><span class="zlabel">Concentraties in evenwicht</span><svg id="concentratieGrafiek" class="grafiek" viewBox="0 0 500 260" role="img" aria-label="Oranje opgelost CO₂ en blauw waterstofcarbonaat, beide in mmol per liter"></svg><p class="small">Oranje: opgelost CO₂*. Blauw: HCO₃⁻. Er is veel minder H₃O⁺. Dat past niet op deze schaal; je ziet het effect in de pH-grafiek.</p></div>
     <div data-grafiekpaneel="hb" hidden style="display:grid;gap:6px"><span class="zlabel">Zuurstofverzadiging van hemoglobine</span><svg id="hbGrafiek" class="grafiek" viewBox="0 0 500 260" role="img" aria-label="Zuurstofverzadiging versus zuurstofdruk bij referentie-pH en gekozen pH"></svg><p class="small">Blauw: pH 7,40. Oranje: gekozen pH.</p></div>
+    <div id="hb-figuur" hidden style="display:grid;gap:6px"><span class="zlabel">Hemoglobine</span><svg class="grafiek" viewBox="0 0 430 220" role="img" aria-label="Schematische hemoglobine met weinig en veel zuurstof gebonden"><rect width="430" height="220" rx="12" fill="#f7f7fd"/><g fill="#9e4262" stroke="#71304b" stroke-width="2"><circle cx="98" cy="95" r="60"/><circle cx="324" cy="95" r="60"/></g><g fill="#f2aab5"><circle cx="74" cy="75" r="20"/><circle cx="117" cy="75" r="20"/><circle cx="74" cy="116" r="20"/><circle cx="117" cy="116" r="20"/><circle cx="300" cy="75" r="20"/><circle cx="343" cy="75" r="20"/><circle cx="300" cy="116" r="20"/><circle cx="343" cy="116" r="20"/></g><g fill="#35a3db" stroke="white" stroke-width="2"><circle cx="300" cy="75" r="11"/><circle cx="343" cy="75" r="11"/><circle cx="300" cy="116" r="11"/><circle cx="343" cy="116" r="11"/></g><path d="M174 95 H243 M233 86 L245 95 L233 104" fill="none" stroke="#31445c" stroke-width="4"/><g fill="#25354a" font-size="15" text-anchor="middle"><text x="98" y="191">Weinig O₂</text><text x="324" y="191">Veel O₂</text></g></svg><p class="small">Schematisch: vier bindingsplaatsen. Geen berekend bindingsevenwicht.</p></div>
   </aside>
 </div>
 
-<!-- ============ OEFENEN ============ -->
-<div id="tab-oefenen" class="hidden" style="display:grid;gap:14px;max-width:880px">
-  <section class="card">
-    <h2>Voorspel wat er gebeurt</h2>
-    <p>Je voegt extra opgelost CO₂ toe. Welke uitspraak klopt?</p>
-    <div class="steps"><button class="antwoord" type="button" data-goed="1">pH daalt en K′z blijft gelijk</button><button class="antwoord" type="button" data-goed="0">K′z wordt groter</button><button class="antwoord" type="button" data-goed="0">pH stijgt automatisch</button></div>
-    <div><button id="hint" type="button">Hint bij het evenwicht</button></div>
-    <p id="feedback" class="summary" aria-live="polite"></p>
-  </section>
-  <section class="card">
-    <h2>Waarom blijft K′z constant?</h2>
-    <p>Doorloop de verstoring stap voor stap: verandering, reactiequotiënt, verschuiving en nieuw evenwicht.</p>
-    <p id="leerpadVoortgang" class="progress"></p>
-    <h3 id="leerpadVraag"></h3>
-    <div id="leerpadOpties" class="steps"></div>
-    <p id="leerpadFeedback" class="summary" aria-live="polite"></p>
-    <div class="steps"><button type="button" id="leerpadHint">Toon hint</button><button type="button" id="leerpadVerder" disabled>Volgende stap</button></div>
-  </section>
-</div>
-
-<!-- ============ UITLEG ============ -->
-<div id="tab-uitleg" class="hidden layout">
-  <div class="left">
-    <section class="card">
-      <h2>Waarom blijft K′z gelijk?</h2>
-      <p class="vergelijking">K′z = [H₃O⁺] × [HCO₃⁻] / [CO₂(aq)]</p>
-      <p>De concentraties mogen veranderen. De evenwichtsvoorwaarde verandert niet. Bij dezelfde temperatuur blijft K′z gelijk.</p>
-      <p>Komt er CO₂ bij, dan klopt het quotiënt even niet meer. Het evenwicht stelt zich opnieuw in, tot het quotiënt weer gelijk is aan K′z.</p>
-      <p id="kzStatus" class="summary"></p>
-      <p id="verstoringStatus" class="summary" aria-live="polite"></p>
-      <details class="info"><summary aria-label="Meer over K′z en dit gedachte-experiment"><span aria-hidden="true">?</span></summary><div><p>K′z is een schijnbare zuurconstante: hij rekent met al het opgeloste CO₂, niet alleen met echt H₂CO₃.</p><p>Q wordt berekend vlak na een plotselinge CO₂-toevoeging, met de andere concentraties nog onveranderd. Daarna rekenen we het nieuwe evenwicht uit. Dit is een gedachte-experiment, geen tijdsmodel van echt bloed.</p></div></details>
-    </section>
-    <section class="card">
-      <h2>Zuurstof opnemen en afgeven</h2>
-      <h3>In de longen</h3>
-      <p>De zuurstofdruk is hoog. Hemoglobine bindt meer O₂. CO₂ gaat uit het bloed naar de lucht in de longen.</p>
-      <h3>In actieve weefsels</h3>
-      <p>Cellen gebruiken zuurstof en maken CO₂. Meer CO₂ kan de pH verlagen. Dan geeft hemoglobine makkelijker zuurstof af. Dat heet het <strong>Bohr-effect</strong>.</p>
-    </section>
-  </div>
-  <aside class="viewer-card pad">
-    <span class="zlabel">Hemoglobine</span>
-    <svg class="grafiek" viewBox="0 0 430 220" role="img" aria-label="Schematische hemoglobine met weinig en veel zuurstof gebonden"><rect width="430" height="220" rx="12" fill="#f7f7fd"/><g fill="#9e4262" stroke="#71304b" stroke-width="2"><circle cx="98" cy="95" r="60"/><circle cx="324" cy="95" r="60"/></g><g fill="#f2aab5"><circle cx="74" cy="75" r="20"/><circle cx="117" cy="75" r="20"/><circle cx="74" cy="116" r="20"/><circle cx="117" cy="116" r="20"/><circle cx="300" cy="75" r="20"/><circle cx="343" cy="75" r="20"/><circle cx="300" cy="116" r="20"/><circle cx="343" cy="116" r="20"/></g><g fill="#35a3db" stroke="white" stroke-width="2"><circle cx="300" cy="75" r="11"/><circle cx="343" cy="75" r="11"/><circle cx="300" cy="116" r="11"/><circle cx="343" cy="116" r="11"/></g><path d="M174 95 H243 M233 86 L245 95 L233 104" fill="none" stroke="#31445c" stroke-width="4"/><g fill="#25354a" font-size="15" text-anchor="middle"><text x="98" y="191">Weinig O₂</text><text x="324" y="191">Veel O₂</text></g></svg>
-    <p class="small">Schematisch: vier bindingsplaatsen. Geen berekend bindingsevenwicht.</p>
-  </aside>
-</div>
 <details class="card docent uitklap">
-  <summary>Voor de docent: model en bronnen</summary>
+  <summary>Voor de docent: inhoud, nakijken en model</summary>
+  <p><b>Inhoud.</b> 6 vwo: het bicarbonaatevenwicht als buffer, verstoring van een evenwicht met Q en K, pH-daling bij extra CO₂ en het verband met zuurstofafgifte door hemoglobine (Bohr-effect).</p>
+  <p><b>Oefenen.</b> Eén voorspelvraag en een leerpad van vijf stappen. Een fout antwoord krijgt een eigen aanwijzing; daarna mag de leerling opnieuw kiezen. De score wordt niet bewaard.</p>
+  <p><b>Rechtstreeks openen:</b> zet <code>?tab=oefenen</code> of <code>?tab=uitleg</code> achter het adres.</p>
   <p>Illustratief model van een gesloten compartiment met een vast verschil in sterke ionen, bij 37 °C. Er is geen CO₂-uitwisseling met de lucht; de fysiologie van bloed is complexer.</p>
   <p>K′z is een schijnbare zuurconstante voor al het opgeloste CO₂ (CO₂(aq) en H₂CO₃ samen). Q wordt berekend vlak na een plotselinge CO₂-toevoeging, met de andere concentraties nog onveranderd; daarna wordt het nieuwe evenwicht berekend. Dit is een gedachte-experiment, geen tijdsmodel.</p>
   <p>De zuurstofgrafiek gebruikt een didactisch Hill-model (coöperatieve binding), geen medisch meetinstrument. Zuurstofbinding en het bicarbonaatevenwicht zijn aparte modellen; de knoppen Spier en Longen kiezen voorbeeldwaarden voor beide.</p>
