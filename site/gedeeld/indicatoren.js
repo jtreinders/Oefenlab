@@ -2,8 +2,9 @@
    indicatoren.js – kleuren van zuur-base-indicatoren bij een pH (ES-module)
 
    Eén plek voor de indicatorkleuren van Oefenlab, zodat labs dezelfde kleuren tonen.
-   De omslaggebieden volgen de tabel met zuur-base-indicatoren in Binas (vmbo: tabel 36)
-   en de afbeelding met rodekoolsap, lakmoes en fenolftaleïne uit de NaSk-methode.
+   De omslaggebieden volgen Binas vmbo-kgt tabel 36 (nagemeten 16-12-2026; havo/vwo: tabel 52A).
+   Rodekoolsap staat niet in Binas: dat volgt de afbeelding uit de NaSk-methode.
+   scheikunde/titreerlab.html en scheikunde/buffers/ hebben een eigen lijst met dezelfde waarden.
 
    Gebruik:
      import {INDICATOREN, indicatorKleur, kleurNaam, universeelKleur} from '../gedeeld/indicatoren.js';
@@ -30,8 +31,8 @@ export const INDICATOREN=[
   {id:'lakmoes-rood',naam:'rood lakmoespapier',soort:'papier',papier:'rood',stops:[[0,'rood'],[7.99,'rood'],[8,'blauw'],[14,'blauw']]},
   {id:'fenolftaleine',naam:'fenolftaleïne',soort:'oplossing',stops:[[0,'kleurloos'],[8.2,'kleurloos'],[10,'paars','#b0237e'],[14,'paars','#b0237e']]},
   {id:'broomthymolblauw',naam:'broomthymolblauw',soort:'oplossing',stops:[[0,'geel'],[6,'geel'],[6.9,'groen'],[7.1,'groen'],[7.6,'blauw'],[14,'blauw']]},
-  {id:'methyloranje',naam:'methyloranje',soort:'oplossing',stops:[[0,'rood'],[3.1,'rood'],[4.4,'geel'],[14,'geel']]},
-  {id:'methylrood',naam:'methylrood',soort:'oplossing',stops:[[0,'rood'],[4.4,'rood'],[6.2,'geel'],[14,'geel']]},
+  {id:'methyloranje',naam:'methyloranje',soort:'oplossing',stops:[[0,'rood'],[3.2,'rood'],[4.4,'oranje'],[14,'oranje']]},
+  {id:'methylrood',naam:'methylrood',soort:'oplossing',stops:[[0,'rood'],[4.8,'rood'],[6,'geel'],[14,'geel']]},
   {id:'universeel',naam:'universeel indicatorpapier',soort:'papier',stops:null},
 ];
 
