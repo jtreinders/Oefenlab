@@ -8382,5 +8382,24 @@
     "bewijsbestanden": [
       "wiskunde/vergelijkingen/balansmethode.html"
     ]
+  },
+  {
+    "id": "vlakke-figuren-nieuwe-tegel",
+    "publicatiedatum": null,
+    "titel": "Vlakke figuren: vernieuwde tegel",
+    "omschrijving": "Op de tegel staan nu veertien herkenbare vlakke figuren in heldere kleuren, waaronder verschillende driehoeken, vierhoeken, ronde figuren en veelhoeken.",
+    "vak": "wiskunde",
+    "lab": "wiskunde/vlakke-figuren/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1732
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "img/vlakke-figuren.jpg"
+    ]
   }
 ]
