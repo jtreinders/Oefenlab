@@ -6,6 +6,7 @@ export const LAGEN = [
   {id:'provincies', naam:'Provincies'},
   {id:'hoofdsteden', naam:'Hoofdsteden'},
   {id:'steden', naam:'Steden'},
+  {id:'plaatsen', naam:'Meer plaatsen'},
   {id:'wateren', naam:'Zeeën en wateren'},
   {id:'rivieren', naam:'Rivieren'},
   {id:'gebieden', naam:'Gebergten en gebieden'}
@@ -227,6 +228,19 @@ export function leesOpslag(opslag, sleutel, standaard) {
 export function bewaarOpslag(opslag, sleutel, waarde) {
   try { opslag?.setItem(sleutel,JSON.stringify(waarde)); return true; } catch { return false; }
 }
+
+// ---------- zelf kiezen welke plekken meedoen ----------
+export const MIN_PLEKKEN = 3;
+
+// Haalt de uitgevinkte plekken uit een lijst. alle = de hele lijst, gefilterd = er staat iets uit.
+export function metKeuze(lijst, uit = []) {
+  const weg = new Set(uit);
+  const items = lijst.items.filter(id => !weg.has(id));
+  return {...lijst, alle:lijst.items, items, gefilterd:items.length < lijst.items.length};
+}
+
+// Genoeg plekken om te oefenen? Een korte lijst (van een docent) mag met minder.
+export const genoeg = lijst => lijst.items.length >= Math.min(MIN_PLEKKEN,lijst.alle.length) && lijst.items.length > 0;
 
 // ---------- docentlijst ----------
 export function docentLink(basis, gebied, ids) {
