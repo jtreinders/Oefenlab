@@ -58,11 +58,11 @@ def main():
     page.locator('[data-tab="oefenen"]').click()
     for i in range(5):
      check(f'oefenstap {i+1} vergrendeld',page.locator('#leerpadVerder').is_disabled())
-     page.locator('#leerpadOpties button').nth(1).click()
+     page.locator('#leerpadOpties button[data-i="1"]').click()
      check(f'oefenstap {i+1} fout antwoord',page.locator('#leerpadVerder').is_disabled() and 'Nog niet juist' in page.locator('#leerpadFeedback').inner_text())
      page.locator('#leerpadHint').click()
      check(f'oefenstap {i+1} hint',bool(page.locator('#leerpadFeedback').inner_text()))
-     page.locator('#leerpadOpties button').first.focus();page.keyboard.press('Enter')
+     page.locator('#leerpadOpties button[data-i="0"]').focus();page.keyboard.press('Enter')
      check(f'oefenstap {i+1} goed en feedback',page.locator('#leerpadVerder').is_enabled() and 'Goed.' in page.locator('#leerpadFeedback').inner_text())
      if i==4:shot('oefenen', 'section.panel:last-of-type')
      page.locator('#leerpadVerder').focus();page.keyboard.press('Space')

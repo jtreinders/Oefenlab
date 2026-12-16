@@ -8748,5 +8748,25 @@
       "natuurkunde/van-atoom-tot-heelal/zoomwereld.js",
       "natuurkunde/van-atoom-tot-heelal/voorwerpen.js"
     ]
+  },
+  {
+    "id": "buffers-titreren-bloed",
+    "publicatiedatum": null,
+    "titel": "Titreren en Buffer in je bloed: stap voor stap met beeld",
+    "omschrijving": "Beide pagina’s leggen nu stap voor stap uit, met de proef, de deeltjes of een grafiek ernaast. Bij Oefenen staat het beeld naast de vraag. Na een fout krijg je een aanwijzing die bij je fout past.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/buffers/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1767
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/buffers/titreren.html",
+      "scheikunde/buffers/bloed.html"
+    ]
   }
 ]

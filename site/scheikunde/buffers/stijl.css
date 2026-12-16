@@ -37,3 +37,8 @@ svg{max-width:100%;height:auto}svg text{font-family:var(--font-body)}
 .buffer-stap .fb strong{display:inline;font-size:inherit;margin:0;color:inherit}
 .oefen .choice{font:inherit;font-weight:700}.oefen .choice.ok{border-color:var(--good)!important;background:var(--ol-good-bg)!important;opacity:1!important}.oefen .choice.no{border-color:var(--bad)!important;background:var(--badwash)!important}
 @media (max-width:880px){#redeneerblok .viewer-card{order:-1}#redeneerblok .pbox,#uitleg .pbox{max-height:190px;object-fit:contain}}
+/* Titreren en Bloed: op telefoon staat het beeld boven de vraag of de stap en neemt het minder hoogte */
+@media (max-width:880px){body[data-werkvorm=oefenen] #apparaat svg,body[data-werkvorm=uitleg] #apparaat svg{max-height:300px}body[data-werkvorm=oefenen] #deeltjes,body[data-werkvorm=uitleg] #deeltjes{max-height:190px;object-fit:contain}}
+body[data-werkvorm=oefenen] #charts .vink,body[data-werkvorm=uitleg] #charts .vink,body[data-werkvorm=oefenen] #comparison,body[data-werkvorm=uitleg] #comparison,body[data-werkvorm=oefenen] #concentrations,body[data-werkvorm=uitleg] #concentrations{display:none}
+.viewer-card.pad{grid-template-columns:minmax(0,1fr)}
+.viewer-card .zlabel{text-transform:none}

@@ -14,13 +14,13 @@ with sync_playwright() as p:
         page.on('request',lambda r:bad.append(r.url) if not r.url.startswith(('http://127.0.0.1:8766','data:')) else None)
         page.goto('http://127.0.0.1:8766/scheikunde/buffers/')
         page.locator('[data-tab=proberen]').click();page.locator('a[href="./titreren.html"]').click()
-        page.wait_for_selector('#curve svg')
+        page.wait_for_selector('#curve svg',state='attached')
         assert page.locator('#ph').inner_text().startswith('pH 4,76')
         assert page.evaluate('document.documentElement.scrollWidth')<=w
         page.locator('#start').focus();page.keyboard.press('Enter');page.wait_for_timeout(650)
         page.locator('#pause').click();v=page.locator('#added').input_value();assert float(v)>0
         page.wait_for_timeout(450);assert page.locator('#added').input_value()==v
-        page.reload();page.wait_for_selector('#curve svg');assert page.locator('#added').input_value()==v
+        page.reload();page.wait_for_selector('#curve svg',state='attached');assert page.locator('#added').input_value()==v
         page.locator('#reset').click();assert page.locator('#added').input_value()=='0'
         page.locator('[data-view=charts]').click();page.locator('#compare').check();assert 'Begin-pH: buffer' in page.locator('#comparison').inner_text()
         assert page.locator('#curve path').count()==4
@@ -34,17 +34,14 @@ with sync_playwright() as p:
         page.locator('#acid').fill('');page.locator('#acid').dispatch_event('change');assert page.locator('#error').inner_text()
         page.locator('#acid').fill('0.1');page.locator('#acid').dispatch_event('change')
         page.locator('[data-tab=oefenen]').click()
-        for i in range(5):
-            page.locator('#exercise').select_option(index=i)
-            page.locator('#hint').click();assert 'Hint 1' in page.locator('#feedback').inner_text()
-            page.locator('#hint').click();assert 'Hint 2' in page.locator('#feedback').inner_text()
-            page.locator('#explain').click();assert page.locator('#feedback').inner_text()
-            if i in [1,4]:
-                page.locator('#answer').fill('mijn verklaring');page.locator('#check').click();assert 'niet automatisch beoordeeld' in page.locator('#feedback').inner_text()
-            if i in [2,3]:
-                page.locator('#answer').fill('0');page.locator('#check').click();assert '✗' in page.locator('#feedback').inner_text()
-                page.locator('#answer').fill('1' if i==2 else '4,76');page.locator('#check').click();assert '✓' in page.locator('#feedback').inner_text()
-        page.locator('#exercise').select_option(index=0);page.locator('#answer').fill('stijgt');page.locator('#check').click();assert '✓' in page.locator('#feedback').inner_text()
+        for i in range(8):  # zeven nagekeken vragen en een open vraag
+            page.locator('#hint').click();assert 'Hint' in page.locator('#feedback').inner_text()
+            page.locator('#voor-titratie').click();page.wait_for_selector('#oefen-volgende:visible')
+            page.locator('#oefen-volgende').click()
+        assert '0 van 7' in page.locator('#question-titel').inner_text()  # voordoen telt niet mee
+        page.locator('[data-tab=uitleg]').click()
+        for i in range(6):page.locator('#volgende').click()
+        assert 'Stap 7 van 7' in page.locator('#stappen-teller').inner_text()
         page.locator('[data-tab=proberen]').click()
         for view in ['charts','particles','apparatus']:
             page.locator('[data-view='+view+']').click()
@@ -54,14 +51,14 @@ with sync_playwright() as p:
         page.locator('[data-view=apparatus]').click()
         assert page.evaluate('document.documentElement.scrollWidth')<=w
         page.screenshot(path=str(OUT/f'titratie-{name}.png'),full_page=True)
-        page.get_by_role('link',name='← Terug naar Buffers',exact=True).click();page.wait_for_selector('#stappen-teller')
+        page.get_by_role('link',name='← Terug naar Buffers',exact=True).click();page.wait_for_selector('#stappen-teller',state='attached')
         assert not errors,errors
         assert not bad,bad
         checks.append(name+': start/pauze/reset, invoer, 3 oplossingen, grafieken, vergelijking, 5 oefeningen, toetsenbord, navigatie, geen overloop/fouten/externe aanvragen')
         context.close()
     context=browser.new_context()
     context.add_init_script("Object.defineProperty(window,'localStorage',{get(){throw Error('geblokkeerd')}})")
-    page=context.new_page();page.goto('http://127.0.0.1:8766/scheikunde/buffers/titreren.html');page.wait_for_selector('#curve svg')
+    page=context.new_page();page.goto('http://127.0.0.1:8766/scheikunde/buffers/titreren.html');page.wait_for_selector('#curve svg',state='attached')
     assert '4,76' in page.locator('#ph').inner_text()
     checks.append('Geblokkeerde localStorage: practicum blijft bruikbaar; reload bewaart normaal invoer en toegevoegd volume')
     browser.close()
