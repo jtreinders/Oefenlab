@@ -1,5 +1,25 @@
 [
   {
+    "id": "statische-lesbeelden-ronde-twee",
+    "publicatiedatum": "2026-12-16",
+    "vak": null,
+    "type": "verbeterd",
+    "titel": "Nieuwe praktijkbeelden bij biologie, scheikunde, natuurkunde en Boerenlab",
+    "omschrijving": "Bekijk gedetailleerde beelden van lever, nieren, EHBO en AED, echte foto’s bij stoffen en chromatografie, en waterdruppels op een tulpenblad. De beheerkaarten in Boerenlab Sahel zijn groter en duidelijker. Schema’s, bediening en meetwaarden blijven behouden.",
+    "onderdeel": "Statische lesbeelden tweede ronde",
+    "url": null
+  },
+  {
+    "id": "statische-beelden-cellen-bloed",
+    "publicatiedatum": "2026-12-16",
+    "vak": "biologie",
+    "type": "verbeterd",
+    "titel": "Cellen en Bloedsomloop: nieuwe kijkbeelden",
+    "omschrijving": "Zoom in van mens of waterpest naar organen, weefsel en cellen met anatomische en botanische atlasbeelden. In Bloedsomloop vergelijk je het schema met echte foto’s van bloed onder de microscoop en na centrifugeren. De interactieve onderdelen blijven werken.",
+    "onderdeel": "Cellen en Bloedsomloop",
+    "url": null
+  },
+  {
     "id": "beeldkwaliteit-zes-labs-v2",
     "publicatiedatum": "2026-12-16",
     "vak": null,
