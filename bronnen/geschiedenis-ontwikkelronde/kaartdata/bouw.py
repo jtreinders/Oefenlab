@@ -172,13 +172,13 @@ def ring_uit(geo):
     return ring
 
 
-def gebieden(bron, land, peiljaar, definities, tol, marge=0.3, binnenland=()):
+def gebieden(bron, land, peiljaar, definities, tol, marge=0.3, binnenland=(), bereik=KADER):
     """definities: lijst (naam, vorm, extra). Elk gebied krijgt het land binnen zijn vorm plus een strook
     zee eromheen, zodat eilanden voor de kust meekleuren. Gebieden van één peiljaar overlappen nooit en
     worden samen vereenvoudigd, zodat gedeelde grenzen precies gelijk blijven. De kust zelf zit niet in de
     ring: de app knipt de kleur af op het land van de ondergrond. Gebieden in `binnenland` liggen niet aan zee en
     krijgen geen strook: anders kan die strook als dun lijntje over ongekleurd land lopen."""
-    kader = box(*KADER)
+    kader = box(*bereik)
     bezet = Polygon()
     vormen = []
     for naam, vorm, *extra in definities:
