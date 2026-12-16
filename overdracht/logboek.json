@@ -8555,6 +8555,25 @@
     ]
   },
   {
+    "id": "stoffen-labstijl",
+    "publicatiedatum": null,
+    "titel": "Stoffen: uitleg afspelen en beter op een telefoon",
+    "omschrijving": "Bij Stoffen, Scheidingsmethoden, Meten en eenheden, Atomen en ionen, Gassen en druk en Materiaaleigenschappen speel je de uitleg af met een gewone knop. Op een telefoon blijft het beeld zichtbaar tijdens een opgave.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/stoffenlab.html?onderdeel=zm",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1754
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/stoffenlab.html"
+    ]
+  },
+  {
     "id": "indicatoren-binas",
     "publicatiedatum": null,
     "titel": "Buffers: lakmoes en methyloranje volgens Binas",

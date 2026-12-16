@@ -70,7 +70,7 @@ GEN.door=(sup,niv)=>{ const L=LEVELS.filter(l=>l.id!=='door'&&!l.extra&&l.niv.in
 const lvls=()=>LEVELS.filter(l=>l.niv.includes(NIV));
 const lvNum=l=>lvls().indexOf(l)+1;
 let MIX=Object.assign({types:LEVELS.filter(l=>l.id!=='door'&&l.niv.some(n=>n!=='onder')).slice(0,3).map(l=>l.id),support:'adapt',count:6},loadJ(APPID+'-mix',{}));
-let tab=APPCFG.start||'oefen', round=null, Q=null; const tally={ok:0,tot:0};
+let tab='verken', round=null, Q=null; const tally={ok:0,tot:0};
 
 /* ============================================================
    KLEINE BOUWSTENEN
@@ -93,7 +93,7 @@ function startRound(level){
   round.selfPred=null; tally.ok=0;tally.tot=0;setScore();
   if(loadJ(APPID+'-geenvoorspelling',0)){ startQuestion(); } else renderSelfPredict();
 }
-function renderSelfPredict(){ Q=null;
+function renderSelfPredict(){ Q=null; document.body.classList.remove('vraag-actief');
   const L=LEVELS.find(l=>l.id===round.level);
   left.innerHTML=`<section class="card" style="display:grid;gap:12px">
     <h2>${L?esc(L.title):'Eigen mix'}</h2>
@@ -121,6 +121,7 @@ function adapt(clean){ if(!round.adaptive) return ''; const i=SUPPORT.indexOf(ro
    VRAAG WEERGEVEN
    ============================================================ */
 function renderQuestion(){
+  document.body.classList.add('vraag-actief');
   const q=Q, L=LEVELS.find(l=>l.id===round.level);
   left.innerHTML=`<div class="qhead"><span>${L?lvNum(L)+'. '+esc(L.title):'Eigen mix'} · opgave ${round.i+1} van ${round.qs.length}${q.from?` · <b>${esc(q.from.title)}</b>`:''}</span>${supportDots()}<span class="grow"></span>${q.table?`<button class="link" id="tblbtn" type="button">${esc(q.table.t)}</button>`:''}<button class="link" id="stop">Stoppen</button></div>
     ${q.table?`<div class="card tblcard" id="tblbox" ${q.support==='full'?'':'hidden'}>${q.table.h}</div>`:''}
@@ -218,7 +219,7 @@ function finish(){
 function renderNext(){
   const last=round.i===round.qs.length-1;
   const msg=Q.adapt==='up'?`<div class="fb good">Goed bezig! Bij de volgende opgave krijg je minder hulp: <b>${SUP_LABEL[round.support]}</b>.</div>`
-           :Q.adapt==='down'?`<div class="fb bad">Bij de volgende opgave krijg je weer meer hulp: <b>${SUP_LABEL[round.support]}</b>.</div>`:'';
+           :Q.adapt==='down'?`<div class="fb info">Bij de volgende opgave krijg je weer meer hulp: <b>${SUP_LABEL[round.support]}</b>.</div>`:'';
   $('#nextwrap').innerHTML=`${Q.extra?`<div class="card extra">${Q.extra}</div>`:''}${msg}<div class="actions" style="margin-top:10px"><button class="btn" id="next">${last?'Bekijk je resultaat':'Volgende opgave →'}</button></div>`;
   $('#next').onclick=()=>{ if(last){ round.finished=true; Q=null; renderOefen(); } else { round.i++; startQuestion(); } };
   window.OefenlabAnimatie.timeout(()=>$('#next')?.focus({preventScroll:true}),30);
@@ -236,7 +237,7 @@ function renderSummary(){
     else { cyc=`<div class="fb bad">Je voorspelde ${sp} en maakte er ${clean} foutloos. Dat is niet erg: kijk wat goed ging en wat anders kan.</div>`; }
   }
   const nextL=L&&clean>=MASTER?lvls()[lvls().indexOf(L)+1]:null;
-  const verdict=!L?'':clean>=MASTER?`<div class="fb good"><b>Onderdeel gehaald!</b> ${nextL?`Ga door naar ${lvNum(nextL)}. ${esc(nextL.title)}.`:'Je hebt het hele leerpad gehaald.'}</div>`:`<div class="fb bad">Nog niet gehaald: je hebt ${MASTER} van de ${ROUND_LEN} opgaven foutloos nodig.</div>`;
+  const verdict=!L?'':clean>=MASTER?`<div class="fb good"><b>Onderdeel gehaald!</b> ${nextL?`Ga door naar ${lvNum(nextL)}. ${esc(nextL.title)}.`:'Je hebt het hele leerpad gehaald.'}</div>`:`<div class="fb info">Nog niet gehaald: je hebt ${MASTER} van de ${ROUND_LEN} opgaven foutloos nodig.</div>`;
   left.innerHTML=`<section class="card" style="display:grid;gap:14px"><h2>Resultaat${L?': '+esc(L.title):''}</h2>
     <div class="sumgrid"><div><b>${clean}</b>foutloos</div><div><b>${fix}</b>na verbeteren</div><div><b>${rev}</b>antwoord bekeken</div></div>${verdict}${cyc}
     <div class="reflect"><div><h3>Wat ging goed?</h3><ul>${good.length?[...new Set(good)].map(t=>`<li>${t}</li>`).join(''):'<li class="small">Nog niets foutloos. Begin met veel hulp: dat is prima.</li>'}</ul></div>
@@ -252,6 +253,7 @@ function renderSummary(){
    STARTPAGINA (LEERPAD)
    ============================================================ */
 function renderOefen(){
+  document.body.classList.toggle('vraag-actief',!!(round&&Q));
   if(round&&Q) return renderQuestion();
   if(round&&round.finished) return renderSummary();
   if(round&&!Q) return renderSelfPredict();
@@ -291,14 +293,14 @@ function homeView(){ const h=APPCFG.home;
   if(h==='meet') return {html:`<div class="svgwrap">${ladderSVG('massa','kg','g')}</div>`,cap:`<div class="hand">Meten en rekenen: van kilogram naar gram is × 1000.</div>`};
   if(h==='gas') return {html:'<canvas class="gcan"></canvas>',cap:`<div class="hand">Gasdeeltjes botsen tegen de wand: dat is druk.</div>`,after:el=>new GasBox(el.querySelector('canvas'),{})};
   if(h==='cap') return {html:`<div class="svgwrap">${capSVG(1,'water')}</div>`,cap:`<div class="hand">Water kruipt omhoog in een dun buisje: capillaire werking.</div>`};
-  return {html:`<canvas class="pcan" role="img" aria-label="Deeltjesmodel" aria-describedby="caption"></canvas>`,cap:`<div class="hand">Alles om je heen is gemaakt van stoffen. Hier zie je water met suiker erin opgelost: de rode bolletjes met twee blauwe zijn watermoleculen, de witte bolletjes zijn suikermoleculen.</div>`,
+  return {html:`<canvas class="pcan" role="img" aria-label="Deeltjesmodel" aria-describedby="caption"></canvas>`,cap:`<div class="hand">Alles om je heen is gemaakt van stoffen. Hier zie je water met suiker erin opgelost: de rode bolletjes met twee kleine witte zijn watermoleculen, de grote witte bolletjes zijn suikermoleculen.</div>`,
   after:el=>new PBox(el.querySelector('canvas'),{fill:.85,s:10,dense:.2,groups:[{sp:'water',n:34,mode:'liquid'},{sp:'suiker',n:7,mode:'liquid'}]})}; }
 
 /* ============================================================
    TABBLADEN EN NIVEAU
    ============================================================ */
 const left=$('#left');
-function render(){ if(tab!=='uitleg'){ stopStap(); vplay(null); } if(tab==='oefen') renderOefen(); else if(tab==='verken') renderVerken(); else renderUitleg(); }
+function render(){ if(tab!=='uitleg') stopStap(); document.body.classList.toggle('vraag-actief',tab==='oefen'&&!!Q); if(tab==='oefen') renderOefen(); else if(tab==='verken') renderVerken(); else renderUitleg(); }
 for(const t of ['oefen','verken','uitleg']) $('#tab-'+t).onclick=()=>{ stopStap(); tab=t; paintTabs(); render(); };
 function setNiv(n){ if(n===NIV) return; NIV=n; saveJ(APPID+'-niveau',NIV); round=null; Q=null; stopStap(); tally.ok=tally.tot=0; setScore(); paintNiv(); render(); }
 function paintNiv(){ document.querySelectorAll('#niv button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.n===NIV));

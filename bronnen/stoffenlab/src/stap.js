@@ -10,7 +10,7 @@ function filterZoomSVG(t){
   const holes=[40,95,150,205,260], yM=130;
   const small=[[30,10],[70,40],[110,0],[150,30],[190,15],[230,45],[270,5],[60,70],[200,80],[130,60]].map(([x,y0],i)=>{ const hx=holes[i%holes.length]; const p=Math.min(1,Math.max(0,t*1.6-i*.05)); const y=lerp(y0+20,250,p); const xx=y<yM-8?lerp(x,hx,Math.min(1,Math.max(0,(y-y0-20)/(yM-y0-28)))):hx; return [xx,y]; });
   const big=[[70,30],[180,20],[250,50]].map(([x,y0],i)=>[x,Math.min(yM-26,y0+20+t*180)]);
-  const w=(x,y)=>`<g transform="translate(${x},${y})"><circle r="7" fill="#d83a3a" stroke="#1d211c" stroke-width="1.4"/><circle cx="-7" cy="-5" r="4" fill="#4a84d6" stroke="#1d211c" stroke-width="1"/><circle cx="7" cy="-5" r="4" fill="#4a84d6" stroke="#1d211c" stroke-width="1"/></g>`;
+  const w=(x,y)=>`<g transform="translate(${x},${y})"><circle r="7" fill="#d83a3a" stroke="#1d211c" stroke-width="1.4"/><circle cx="-7" cy="-5" r="4" fill="#fff" stroke="#1d211c" stroke-width="1"/><circle cx="7" cy="-5" r="4" fill="#fff" stroke="#1d211c" stroke-width="1"/></g>`;
   const k=(x,y)=>`<g transform="translate(${x},${y})">${[[0,0],[12,0],[-12,0],[6,10],[-6,10],[6,-10],[-6,-10]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="6.5" fill="#f29a3a" stroke="#1d211c" stroke-width="1.2"/>`).join('')}</g>`;
   let mem=`<rect x="0" y="${yM-6}" width="300" height="12" fill="#e9e3d2" stroke="var(--ink)" stroke-width="1.5"/>`; holes.forEach(h=>mem+=`<rect x="${h-9}" y="${yM-7}" width="18" height="14" fill="var(--card)"/>`);
   return `<svg viewBox="0 0 300 270" role="img" aria-label="filter van dichtbij">${mem}${small.map(([x,y])=>w(x,y)).join('')}${big.map(([x,y])=>k(x,y)).join('')}
