@@ -8,6 +8,7 @@ import russisch from '../../site/nederlands/taallabs/nt2/russisch.js';
 import engels from '../../site/nederlands/taallabs/nt2/engels.js';
 import spaans from '../../site/nederlands/taallabs/nt2/spaans.js';
 import { gesprekken, vergelijk } from '../../site/nederlands/taallabs/gesprek/situaties.mjs';
+import { langeGesprekken, TALEN } from '../../site/nederlands/taallabs/gesprek/lang.js';
 import { voorbeelden } from '../../site/nederlands/taallabs/uitspraak/voorbeelden.mjs';
 import { analyseer, toonhoogte } from '../../site/nederlands/taallabs/uitspraak/signaal.mjs';
 import { norm } from '../../site/nederlands/taallabs/taal.mjs';
@@ -116,5 +117,25 @@ test('NT2-taalsteun in elke taal dekt alle lessen, kaarten en instructies', () =
       assert.equal(v?.length,l.kaarten.length+2,`${steun.naam} ${l.id}`);
       for (const t of v) assert.ok(typeof t === 'string' && t.trim(),`${steun.naam} ${l.id}`);
     }
+  }
+});
+
+test('lange gesprekken: elke keuze leidt ergens heen, elke knoop is bereikbaar en elk einde heeft een afloop', () => {
+  assert.deepEqual(TALEN, ['nl','en','de','fr']);
+  for (const g of langeGesprekken) {
+    const kn = g.knopen;
+    assert.ok(kn.s, g.id);
+    for (const [id, k] of Object.entries(kn)) {
+      assert.equal(k.zegt.length, TALEN.length, `${g.id}/${id}`);
+      if (!k.keuzes) { assert.ok(g.afloopen[id], `${g.id}/${id} heeft een afloop`); continue; }
+      assert.ok(k.keuzes.length >= 2, `${g.id}/${id}`);
+      for (const c of k.keuzes) { assert.ok(kn[c.naar], `${g.id}/${id} -> ${c.naar}`); assert.equal(c.tekst.length, TALEN.length); }
+      assert.equal(k.fout.tekst.length, TALEN.length); assert.equal(k.fout.uitleg.length, TALEN.length);
+      TALEN.forEach((t, i) => assert.ok(k.keuzes.every(c => norm(c.tekst[i]) !== norm(k.fout.tekst[i])), `${g.id}/${id} ${t}: fout is geen goed antwoord`));
+    }
+    const gezien = new Set(['s']), stapel = ['s'];
+    while (stapel.length) for (const c of kn[stapel.pop()].keuzes || []) if (!gezien.has(c.naar)) { gezien.add(c.naar); stapel.push(c.naar); }
+    assert.deepEqual([...gezien].sort(), Object.keys(kn).sort(), `${g.id}: alle knopen bereikbaar`);
+    assert.ok(Object.keys(g.afloopen).length >= 3, `${g.id}: minstens drie aflopen`);
   }
 });

@@ -1,4 +1,5 @@
 import * as extra from './extra.js';
+import { langAudioLijst } from './lang.js';
 
 const situaties = [
   ['kennismaken','A1','Kennismaken','Stel jezelf voor.','Vertel waar je woont of hoe je heet.'],
@@ -153,6 +154,9 @@ export function vergelijk(tekst, modellen, normaliseer) {
 }
 
 export function audioLijst() {
+  return [...kortAudio(), ...langAudioLijst()];
+}
+function kortAudio() {
   return Object.entries(gesprekken).flatMap(([taal, rijen]) => rijen.flatMap(g => [
     [`${taal}-${g.id}-open`, taal, g.open],
     ...g.takken.flatMap((t, i) => [['antwoord',t.antwoord],['vraag',t.vraag],['slot',t.slot],['afsluiting',t.afsluiting]].map(([soort,tekst]) => [`${taal}-${g.id}-${i}-${soort}`,taal,tekst]))

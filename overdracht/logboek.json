@@ -8920,5 +8920,23 @@
       "nederlands/taallabs/gesprek/index.html",
       "nederlands/taallabs/gesprek/extra.js"
     ]
+  },
+  {
+    "id": "gesprek-lang",
+    "publicatiedatum": null,
+    "titel": "Gesprekken voeren: lange gesprekken met vertakkingen",
+    "omschrijving": "Kies bij Soort gesprek voor Lang, vertakt: acht gesprekken op A2–B1, zoals bij de huisarts, een bijbaan en een gesprek met je mentor. Jouw keuze bepaalt hoe het gesprek verder gaat; elk gesprek heeft drie of vier aflopen. Steeds één reactie past niet, met uitleg waarom. In het Nederlands, Engels, Duits en Frans, met audio.",
+    "vak": "nederlands",
+    "lab": "nederlands/taallabs/gesprek/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/taallabs/gesprek/index.html",
+      "nederlands/taallabs/gesprek/lang.js"
+    ]
   }
 ]
