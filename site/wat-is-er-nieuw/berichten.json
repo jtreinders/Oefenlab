@@ -1,5 +1,25 @@
 [
   {
+    "id": "vlakke-figuren-nieuwe-tegel",
+    "publicatiedatum": "2026-12-16",
+    "vak": "wiskunde",
+    "type": "verbeterd",
+    "titel": "Vlakke figuren: vernieuwde tegel",
+    "omschrijving": "Op de tegel staan nu veertien herkenbare vlakke figuren in heldere kleuren, waaronder verschillende driehoeken, vierhoeken, ronde figuren en veelhoeken.",
+    "onderdeel": "Vlakke figuren",
+    "url": "wiskunde/vlakke-figuren/index.html"
+  },
+  {
+    "id": "balansmethode-verzorgde-balans",
+    "publicatiedatum": "2026-12-16",
+    "vak": "wiskunde",
+    "type": "verbeterd",
+    "titel": "Vergelijkingen oplossen: vernieuwde balans en gewichtjes",
+    "omschrijving": "De balans heeft herkenbare hangende schalen, grotere zakjes en beter leesbare gewichtjes. Je ziet duidelijker hoe de balans kantelt wanneer je aan één kant iets weghaalt. De oefeningen en uitleg werken zoals voorheen.",
+    "onderdeel": "Vergelijkingen oplossen",
+    "url": "wiskunde/vergelijkingen/index.html"
+  },
+  {
     "id": "temperatuurregeling-grote-reacties",
     "publicatiedatum": "2026-12-16",
     "vak": "biologie",
