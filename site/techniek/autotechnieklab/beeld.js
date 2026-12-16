@@ -8,6 +8,61 @@ const slate = '#dce6ee';
 const steel = '#9eb6c7';
 const cream = '#fff0d6';
 const red = '#aa251e';
+const surface = {
+  "metal": [
+    "#273543",
+    "#eef4f7",
+    "#647888",
+    "#d8e2e8",
+    "#394c59"
+  ],
+  "cast": [
+    "#20313d",
+    "#8b9eaa",
+    "#4a606f",
+    "#263a49"
+  ],
+  "silver": [
+    "#7a8a95",
+    "#fbfcfd",
+    "#bcc9d0",
+    "#647683"
+  ],
+  "pad": [
+    "#483322",
+    "#c9a477",
+    "#91633f",
+    "#503827"
+  ],
+  "rubber": [
+    "#101720",
+    "#64717c",
+    "#282f36",
+    "#131b23"
+  ],
+  "paint": [
+    "#742d1c",
+    "#ed895f",
+    "#b44425",
+    "#942e1d"
+  ],
+  "blue": [
+    "#264c6d",
+    "#82acbc",
+    "#2e6083",
+    "#143b5a"
+  ],
+  "ground": [
+    "#75848f",
+    "#cdd6dc",
+    "#94a4ae"
+  ]
+};
+const material = name => 'url(#auto-visual-' + name + ')';
+const gradients = '<defs>' + Object.entries(surface).map(([name, stops]) =>
+  '<linearGradient id="auto-visual-' + name + '" x1="13%" y1="0%" x2="82%" y2="100%">' +
+  stops.map((color, i) => '<stop offset="' + (i / (stops.length - 1)) + '" stop-color="' + color + '"/>').join('') +
+  '</linearGradient>').join('') + '</defs>';
 const f = n => Number(n.toFixed(2));
 const line = (x1, y1, x2, y2, color = ink, width = 3, extra = '') =>
   `<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" stroke="${color}" stroke-width="${width}" ${extra}/>`;
@@ -43,20 +98,35 @@ const arrow = (x, y, dx, dy, color, dashed = false) => {
 
 function coil(x, y, end, size = 10) {
   const length = end - y;
-  return poly(`M${x} ${y} L${x} ${y + length / 12} ` +
-    Array.from({ length: 10 }, (_, i) => `L${x + (i % 2 ? size : -size)} ${y + (i + 1.5) * length / 12}`).join(' ') +
-    ` L${x} ${end - length / 12} L${x} ${end}`, 'none', green, 4);
+  const turns = 8;
+  const path = Array.from({ length: 65 }, (_, i) => {
+    const t = i / 64;
+    const dx = Math.sin(t * turns * Math.PI * 2) * size * Math.min(1, t * 9, (1 - t) * 9);
+    return (i ? 'L' : 'M') + f(x + dx) + ' ' + f(y + t * length);
+  }).join(' ');
+  return poly(path, 'none', '#18392e', 6) + poly(path, 'none', '#48a98a', 3.2);
 }
 
 function rotor(x, y, r, angle, drum = false) {
-  return circle(x, y, r, drum ? 'white' : steel, ink, drum ? 8 : 3) +
+  const bolt = (xx, yy) => poly(Array.from({ length: 6 }, (_, j) => {
+    const a = j * Math.PI / 3;
+    return (j ? 'L' : 'M') + f(xx + 4.7 * Math.cos(a)) + ' ' + f(yy + 4.7 * Math.sin(a));
+  }).join(' ') + ' Z', material('metal'), ink, 1.4);
+  return circle(x, y, r, drum ? material('cast') : material('metal'), ink, drum ? 5 : 2) +
+    circle(x, y, r - 6, drum ? material('silver') : 'none', '#eef3f6', 1.5) +
+    (drum ? circle(x, y, r - 13, material('cast'), '#52687a', 1.4) :
+      [0.50, 0.67, 0.74, 0.81, 0.93].map(k => circle(x, y, r * k, 'none', '#627684', 0.7)).join('')) +
     rotate(angle * 180 / Math.PI, x, y, [
       ...Array.from({ length: 12 }, (_, i) => {
         const a = i * Math.PI / 6;
-        return circle(x + (r - 12) * Math.cos(a), y + (r - 12) * Math.sin(a), drum ? 2 : 3.3, ink, ink, 0);
+        return drum
+          ? rotate(i * 30, x, y, box(x - 2.4, y - r + 2.5, 4.8, 8, material('silver'), 1))
+          : circle(x + (r - 12) * Math.cos(a), y + (r - 12) * Math.sin(a), 3.15, '#405563', '#edf4f6', 0.85);
       }),
-      circle(x, y, r * 0.32, slate),
-      circle(x + r * 0.19, y, 4, blue),
+      circle(x, y, r * 0.36, material('cast')),
+      circle(x, y, r * 0.32, material('silver')),
+      ...Array.from({ length: 5 }, (_, i) => bolt(x + r * 0.233 * Math.cos(i * Math.PI * 2 / 5), y + r * 0.233 * Math.sin(i * Math.PI * 2 / 5))),
+      circle(x, y, r * 0.115, material('cast'), ink, 1.5),
     ].join(''));
 }
 
@@ -69,13 +139,13 @@ function disc(s) {
   return label(160, 30, 'Vooraanzicht', ink, 'middle', 19) +
     label(360, 30, 'Doorsnede klauw', ink, 'middle', 19) +
     rotor(146, 145, 83, s.angle) +
-    poly('M197 67 Q231 64 241 88 L242 132 Q228 141 215 136 L210 96 Z', slate) +
-    box(220, 121, 13, 30, cream) +
-    box(345, 83, 21, 154, steel, 1) +
+    poly('M197 67 Q231 64 241 88 L242 132 Q228 141 215 136 L210 96 Z', material('paint')) + poly('M205 73 Q224 70 232 84 L239 110', 'none', '#ffd6bd', 2) +
+    box(220, 121, 13, 30, material('pad')) +
+    box(345, 83, 21, 154, material('metal'), 1) + line(352, 85, 352, 235, '#eaf2f4', 2) + line(359, 85, 359, 235, '#405563', 2) +
     box(282, 176, 63, 23, steel) +
-    poly(`M${outerPad - 15} 139 V65 H452 Q470 65 470 85 V158 H422 V98 H${outerPad - 4} V139 Z`, slate) +
-    box(405, 102, 52, 48, fluid) + box(innerPad + 10, 106, 428 - (innerPad + 10), 40, steel) +
-    box(outerPad, 99, 10, 55, cream, 1) + box(innerPad, 99, 10, 55, cream, 1) +
+    poly(`M${outerPad - 15} 139 V65 H452 Q470 65 470 85 V158 H422 V98 H${outerPad - 4} V139 Z`, material('paint')) + poly(`M${outerPad - 10} 73 H445 Q459 73 462 91`, 'none', '#f9ba9c', 2.1) +
+    box(405, 102, 52, 48, fluid) + box(innerPad + 10, 106, 428 - (innerPad + 10), 40, material('metal')) +
+    box(outerPad, 99, 10, 55, material('pad'), 1) + box(innerPad, 99, 10, 55, material('pad'), 1) +
     poly('M457 119 H502 V73 H524', 'none', fluid, 7) +
     (s.bar > 0 ? arrow(outerPad - 5 - forceLength, 165, forceLength, 0, orange) +
       arrow(innerPad + 16 + forceLength, 165, -forceLength, 0, orange) : '') +
@@ -90,11 +160,11 @@ function disc(s) {
 function drum(s) {
   const spread = s.bar > 0 ? 6 : 0;
   return rotor(278, 144, 105, s.angle, true) +
-    rotate(-spread, 228, 223, poly('M227 223 C180 198 174 124 220 77 L230 86 C192 127 194 188 232 211 Z', steel) +
-      poly('M217 85 C178 120 175 184 213 213', 'none', cream, 9)) +
-    rotate(spread, 328, 223, poly('M329 223 C376 198 382 124 336 77 L326 86 C364 127 362 188 324 211 Z', steel) +
-      poly('M339 85 C378 120 381 184 343 213', 'none', cream, 9)) +
-    box(242 - spread, 77, 72 + 2 * spread, 27, s.bar > 0 ? blue : slate) +
+    rotate(-spread, 228, 223, poly('M227 223 C180 198 174 124 220 77 L230 86 C192 127 194 188 232 211 Z', material('metal')) +
+      poly('M217 85 C178 120 175 184 213 213', 'none', material('pad'), 10)) +
+    rotate(spread, 328, 223, poly('M329 223 C376 198 382 124 336 77 L326 86 C364 127 362 188 324 211 Z', material('metal')) +
+      poly('M339 85 C378 120 381 184 343 213', 'none', material('pad'), 10)) +
+    box(242 - spread, 77, 72 + 2 * spread, 27, s.bar > 0 ? blue : material('cast')) +
     box(229 - spread, 81, 25, 19, steel) + box(302 + spread, 81, 25, 19, steel) +
     rotate(-90, 275, 119, coil(275, 68 - spread, 169 + spread, 7)) +
     circle(228, 223, 8, slate) + circle(328, 223, 8, slate) +
@@ -109,10 +179,10 @@ function drum(s) {
 function abs(s, scale) {
   const on = s.on;
   // Band met profiel, velg met spaken en het getande sensorwiel (tone wheel) dat met het wiel meedraait.
-  const wheel = (x, angle, locked, sensor) => circle(x, 100, 52, '#2b3440', ink, 2) +
+  const wheel = (x, angle, locked, sensor) => circle(x, 100, 52, material('rubber'), ink, 2) + circle(x, 100, 44, 'none', '#7b8b94', 1) +
     rotate(angle * 180 / Math.PI, x, 100, Array.from({ length: 24 }, (_, i) =>
       rotate(i * 15, x, 100, line(x, 50, x, 56, '#6b7785', 3))).join('')) +
-    circle(x, 100, 37, '#c9d4de', ink, 2.5) +
+    circle(x, 100, 37, material('silver'), ink, 2.5) +
     rotate(angle * 180 / Math.PI, x, 100, [0, 72, 144, 216, 288].map(a =>
       rotate(a, x, 100, poly(`M${x - 5} 96 L${x - 4} 66 L${x + 4} 66 L${x + 5} 96 Z`, steel, ink, 1.5))).join('') +
       Array.from({ length: 18 }, (_, i) => rotate(i * 20, x, 100, box(x - 2.5, 74, 5, 6, ink, 0))).join('') +
@@ -174,17 +244,17 @@ function steering(s) {
   const press = s.help > 0 && s.type === 'hydraulisch';
   const power = s.help > 0 && s.type === 'elektrisch';
   const fluid = press ? blue : steel;
-  return rotate(s.position * 110, 125, 68, circle(125, 68, 37, 'white', ink, 8) +
+  return rotate(s.position * 110, 125, 68, circle(125, 68, 37, 'none', material('rubber'), 9) + circle(125, 68, 34, 'none', '#a8bbc6', 1.3) +
     line(94, 68, 156, 68, ink, 7) + line(125, 68, 125, 102, ink, 7) + circle(125, 68, 10, steel)) +
-    poly('M156 86 L204 134', 'none', ink, 7) +
-    box(189 + shift, 151, 194, 19, steel) +
-    Array.from({ length: 18 }, (_, i) => box(193 + shift + i * 10, 147, 6, 6, steel, 0)).join('') +
-    rotate(s.position * 90, 202, 132, circle(202, 132, 15, slate) + line(193, 128, 211, 136, ink, 4)) +
+    poly('M156 86 L204 134', 'none', material('metal'), 8) + circle(179, 110, 6, material('cast')) +
+    box(189 + shift, 151, 194, 19, material('metal')) +
+    Array.from({ length: 18 }, (_, i) => box(193 + shift + i * 10, 147, 6, 6, material('silver'), 1)).join('') +
+    rotate(s.position * 90, 202, 132, circle(202, 132, 15, material('cast')) + Array.from({ length: 12 }, (_, i) => rotate(i * 30, 202, 132, box(200, 115, 4, 5, material('silver'), 1))).join('') + line(193, 128, 211, 136, ink, 4)) +
     line(69, 195, 191 + shift, 162) + line(491, 195, 380 + shift, 162) +
-    rotate(s.position * -19, 62, 202, box(48, 167, 28, 70, ink)) +
-    rotate(s.position * -19, 499, 202, box(485, 167, 28, 70, ink)) +
+    rotate(s.position * -19, 62, 202, box(48, 167, 28, 70, material('rubber'))) +
+    rotate(s.position * -19, 499, 202, box(485, 167, 28, 70, material('rubber'))) +
     (s.type === 'hydraulisch' ?
-      box(224, 183, 142, 41, slate) + box(s.position >= 0 ? 225 : x, 184, s.position >= 0 ? x - 225 : 365 - x, 39, fluid) +
+      box(224, 183, 142, 41, material('cast')) + box(s.position >= 0 ? 225 : x, 184, s.position >= 0 ? x - 225 : 365 - x, 39, fluid) +
       box(x - 4, 183, 8, 41, steel) + line(191 + shift, 201, 398 + shift, 201, ink, 6) +
       poly('M249 225 V251 H397 V225 M343 225 V238 H432 V225', 'none', fluid, 4) +
       box(378, 200, 72, 26, cream) + label(414, 219, 'Klep', ink, 'middle') +
@@ -207,18 +277,20 @@ function suspension(s) {
   const wheelY = Math.max(bodyY + 68, 207 - clamp(s.wheel * 510, -39, 68));
   const groundY = 241 - clamp(s.road * 510, -43, 50);
   const shaftEnd = wheelY - 23;
-  return poly(`M55 246 H101 Q150 246 252 ${groundY} Q297 ${groundY} 328 243 H510 V270 H55 Z`, slate) +
-    circle(256, wheelY, 36, ink) + circle(256, wheelY, 24, steel) +
+  return poly(`M55 246 H101 Q150 246 252 ${groundY} Q297 ${groundY} 328 243 H510 V263 H55 Z`, material('ground')) +
+    circle(256, wheelY, 36, material('rubber')) + circle(256, wheelY, 31, 'none', '#758592', 1.4) + circle(256, wheelY, 24, material('silver')) + circle(256, wheelY, 13, material('cast')) +
     line(218, wheelY, 322, wheelY, ink, 5) +
-    box(168, bodyY - 26, 194, 45, slate) + label(265, bodyY + 3, 'Carrosserie', ink, 'middle') +
+    box(168, bodyY - 26, 194, 45, material('silver')) + line(174, bodyY - 17, 355, bodyY - 17, '#eaf2f4', 2) + label(265, bodyY + 3, 'Carrosserie', ink, 'middle') +
     coil(220, bodyY + 19, wheelY, 13) +
-    line(321, bodyY + 19, 321, wheelY, ink, 5) +
-    box(310, shaftEnd, 22, wheelY - shaftEnd, cream, 3) +
+    line(321, bodyY + 19, 321, wheelY, material('metal'), 7) +
+    box(312, shaftEnd - 12, 18, 8, material('cast'), 2) +
+    box(309, shaftEnd - 6, 24, wheelY - shaftEnd + 6, material('blue'), 4) +
+    line(315, shaftEnd - 2, 315, wheelY - 4, '#a3c0cd', 1.7) +
     callout(33, 155, 'Veer', 210, (wheelY + bodyY + 19) / 2, green) +
     callout(381, 159, 'Schokdemper', 322, shaftEnd) +
     callout(394, 230, 'Wegprofiel', 321, 240) +
     punt('Carrosserie', 190, bodyY) + punt('Wiel met band', 256, wheelY + 30) +
-    label(49, 277, 'Uitwijking schematisch uitvergroot', ink, 'start', 15);
+    label(49, 281, 'Uitwijking schematisch uitvergroot', ink, 'start', 15);
 }
 
 function axle(s) {
@@ -234,13 +306,13 @@ function axle(s) {
       line(px(sign * topPivot.x), py(topPivot.z), px(sign * upper.x), py(upper.z), blue, 7) +
       line(px(sign * lowPivot.x), py(lowPivot.z), px(sign * lower.x), py(lower.z), green, 7) +
       line(px(sign * upper.x), py(upper.z), px(sign * lower.x), py(lower.z), ink, 6) +
-      rotate(sign * camber * 180 / Math.PI, ax, ay, box(ax - 14, ay - 38, 28, 76, '#2b3440', 9) + box(ax - 7, ay - 25, 14, 50, '#c9d4de', 3) + circle(ax, ay, 4, steel, ink, 1.5)) +
+      rotate(sign * camber * 180 / Math.PI, ax, ay, box(ax - 14, ay - 38, 28, 76, material('rubber'), 9) + box(ax - 7, ay - 25, 14, 50, material('silver'), 3) + circle(ax, ay, 4, steel, ink, 1.5)) +
       [upper, lower, topPivot, lowPivot].map(p => circle(px(sign * p.x), py(p.z), 5, 'white')).join('');
   };
   const road = (height, x) => box(x, 200 - height * 228, 95, 10, slate, 1);
   return line(25, 205, 535, 205, ink, 3) + road(s.leftRoad, 44) + road(s.rightRoad, 420) +
     rotate(-s.roll * 180 / Math.PI, cx, cy,
-      box(168, cy - 83, 224, 23, slate) + box(173, cy - 63, 24, 66, slate) + box(363, cy - 63, 24, 66, slate) +
+      box(168, cy - 83, 224, 23, material('silver')) + box(173, cy - 63, 24, 66, material('cast')) + box(363, cy - 63, 24, 66, material('cast')) +
       side(s.left, -1) + side(s.right, 1) +
       label(280, cy - 65, 'Carrosserie', ink, 'middle') +
       punt('Bovenste draagarm', (px(s.right.topPivot.x) + px(s.right.upper.x)) / 2, (py(s.right.topPivot.z) + py(s.right.upper.z)) / 2) +
@@ -254,7 +326,7 @@ function axle(s) {
 export function draw(id, frame, context) {
   alsPunten = Boolean(context?.punten);
   zonderStatus = Boolean(context?.zonderStatus);
-  try { return tekening(id, frame, context); } finally { alsPunten = zonderStatus = false; }
+  try { return gradients + tekening(id, frame, context); } finally { alsPunten = zonderStatus = false; }
 }
 
 function tekening(id, frame, context) {

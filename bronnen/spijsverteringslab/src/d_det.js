@@ -26,6 +26,15 @@ function chain(p,x,y,n,kind,every,colors,label){
   };
   f.enz=enz; return f;
 }
+// De materiaaltekeningen staan onder de interactieve deeltjes. Per SVG unieke IDs
+// voorkomen dat het detailpaneel en het leerpad elkaars kleurverlopen gebruiken.
+let materiaalNummer=0;
+function materiaal(s,stops,radial=false){
+ const defs=E('defs',{},s),id='sv-mat-'+(++materiaalNummer);
+ const grad=E(radial?'radialGradient':'linearGradient',radial?{id,cx:'.31',cy:'.27',r:'.78'}:{id,x1:'0%',x2:'100%',y1:'0%',y2:'0%'},defs);
+ stops.forEach(([offset,color])=>E('stop',{offset,'stop-color':color},grad));
+ return 'url(#'+id+')';
+}
 function wallTube(p,x0,x1,y,h,col){return E('rect',{x:x0,y:y-h/2,width:x1-x0,height:h,rx:h/2,fill:col,stroke:'var(--o-line)','stroke-width':2},p);}
 const rnd=(a,b)=>a+Math.random()*(b-a);
 
@@ -49,9 +58,13 @@ const DET={
     ch(t);};
  },
  slokdarm(s){
-  const L=E('path',{fill:'none',stroke:'var(--o-line)','stroke-width':3},s),R=E('path',{fill:'none',stroke:'var(--o-line)','stroke-width':3},s);
-  const fill=E('path',{fill:'var(--o-eso)',opacity:.5},s);
-  const bol=E('ellipse',{rx:16,ry:20,fill:'#c9a24a',stroke:'var(--o-line)'},s);
+  const spier=materiaal(s,[['0%','#732733'],['19%','#d66b75'],['45%','#f5b2a1'],['77%','#dc7a7b'],['100%','#732733']]);
+  const binnen=materiaal(s,[['0%','#6d293d'],['26%','#9a4252'],['54%','#ab5060'],['100%','#572038']]);
+  const wand=E('path',{fill:spier,stroke:'#733243','stroke-width':1.2},s);
+  const fill=E('path',{fill:binnen,stroke:'#f9a89a','stroke-width':1.4},s);
+  const vezels=Array.from({length:25},()=>E('path',{stroke:'#6f2539','stroke-width':1,opacity:.27,fill:'none','pointer-events':'none'},s));
+  const bol=E('ellipse',{rx:16,ry:20,fill:materiaal(s,[['0%','#f4d899'],['57%','#d0a252'],['100%','#865422']],true),stroke:'#563719'},s);
+  const kruimels=Array.from({length:8},(_,i)=>E('circle',{r:i%3===0?1.3:.85,fill:i%2?'#724c31':'#ffe6b4',opacity:.68},s));
   const ar=E('g',{},s);E('path',{d:'M0 0 L10 0 M6 -5 L11 0 L6 5',stroke:'var(--warn)','stroke-width':2.5,fill:'none'},ar);
   T(s,250,70,'Ringspieren knijpen',{'font-weight':700});T(s,250,86,'achter de hap samen');
   T(s,250,120,'Zo schuift de hap',{'font-weight':700});T(s,250,136,'golf voor golf omlaag:');T(s,250,152,'peristaltiek');
@@ -60,12 +73,18 @@ const DET={
     const w=y=>22-16*Math.exp(-((y-sq)**2)/180)+(Math.abs(y-by)<22?Math.cos((y-by)/22*1.57)*4:0);
     let l='',r='',f='';for(let y=0;y<=230;y+=5){const ww=w(y);l+=(y?'L':'M')+(160-ww)+' '+y;r+=(y?'L':'M')+(160+ww)+' '+y;}
     for(let y=230;y>=0;y-=5)f+='L'+(160+w(y))+' '+y;
-    L.setAttribute('d',l);R.setAttribute('d',r);fill.setAttribute('d',l+f.replace('L','L')+'Z');
+    fill.setAttribute('d',l+f+'Z');
+    let dl='',dr='';
+    for(let y=0;y<=230;y+=5){const ww=w(y)+13;dl+=(y?'L':'M')+(160-ww)+' '+y;dr='L'+(160+ww)+' '+y+dr;}
+    wand.setAttribute('d',dl+dr+'Z');
+    vezels.forEach((v,i)=>{const y=6+i*9,ww=w(y);v.setAttribute('d',`M${147-ww} ${y} q6 -2 12 1 M${161+ww} ${y+2} q6 2 12 -1`);});
     bol.setAttribute('cx',160);bol.setAttribute('cy',by);
+    kruimels.forEach((q,i)=>{q.setAttribute('cx',160+Math.sin(i*2.7)*11);q.setAttribute('cy',by+Math.cos(i*2.7)*13);});
     ar.setAttribute('transform',`translate(${160-w(sq)-26},${sq})`);};
  },
  maag(s){
-  const wall=E('path',{fill:'var(--o-stomach)',stroke:'var(--o-line)','stroke-width':3},s);
+  const wall=E('path',{fill:materiaal(s,[['0%','#f9d1ad'],['43%','#e79483'],['72%','#b95663'],['100%','#652e47']],true),stroke:'#813c4b','stroke-width':3},s);
+  const plooien=Array.from({length:9},()=>E('path',{stroke:'#843b50','stroke-width':2.8,'stroke-linecap':'round',fill:'none',opacity:.53},s));
   const muc=E('path',{fill:'none',stroke:'#f4e6b8','stroke-width':4,opacity:.9},s);
   const bits=[];for(let i=0;i<14;i++)bits.push({e:E('circle',{r:rnd(3,6),fill:i%3?'#c9a24a':'#e48a8a',stroke:'var(--o-line)','stroke-width':.6},s),a:rnd(0,6.3),r:rnd(10,50),v:rnd(.4,1)});
   const hs=[];for(let i=0;i<10;i++)hs.push({e:T(s,0,0,'H⁺',{'font-size':10,fill:'var(--warn)','font-weight':700}),a:rnd(0,6.3),r:rnd(15,60)});
@@ -74,6 +93,7 @@ const DET={
   T(s,250,206,'eiwit → kortere stukjes',{'text-anchor':'middle'});
   return t=>{let d='';for(let a=0;a<=6.3;a+=.2){const r=70+6*Math.sin(a*3+t*3);d+=(a?'L':'M')+(95+Math.cos(a)*r*1)+' '+(125+Math.sin(a)*r*.82);}
     wall.setAttribute('d',d+'Z');
+    plooien.forEach((p,i)=>{const a=i/9*6.28, k=5*Math.sin(t*3+a*2), x=95+Math.cos(a)*(61+k), y=125+Math.sin(a)*(51+k);p.setAttribute('d',`M${x} ${y} Q${(x+95)/2+7} ${(y+125)/2-5} ${(x+190)/3} ${(y+250)/3}`);});
     let m='';for(let a=0;a<=6.3;a+=.2){const r=62+6*Math.sin(a*3+t*3);m+=(a?'L':'M')+(95+Math.cos(a)*r)+' '+(125+Math.sin(a)*r*.82);}muc.setAttribute('d',m+'Z');
     bits.forEach(b=>{const a=b.a+t*b.v;b.e.setAttribute('cx',95+Math.cos(a)*b.r);b.e.setAttribute('cy',125+Math.sin(a*1.3)*b.r*.7);});
     hs.forEach((h,i)=>{const a=h.a-t*.5;h.e.setAttribute('x',90+Math.cos(a)*h.r);h.e.setAttribute('y',128+Math.sin(a)*h.r*.6);});
@@ -99,11 +119,19 @@ const DET={
  },
  dunne(s){
   T(s,12,20,'Darmvlokken: voedingsstoffen gaan het bloed in',{'font-weight':700});
-  const base=170;E('rect',{x:0,y:base,width:360,height:60,fill:'var(--o-si)',stroke:'var(--o-line)'},s);
-  E('path',{d:`M0 ${base+30} H360`,stroke:'var(--blood)','stroke-width':8,opacity:.75},s);
-  T(s,300,base+50,'bloedvat',{fill:'var(--paper)','font-size':11,'font-weight':700});
-  for(let i=0;i<7;i++){const x=24+i*50;E('path',{d:`M${x-14} ${base} L${x-12} ${base-62} Q${x} ${base-80} ${x+12} ${base-62} L${x+14} ${base}`,fill:'var(--o-si)',stroke:'var(--o-line)','stroke-width':1.5},s);
-    E('path',{d:`M${x-5} ${base+30} L${x-5} ${base-58} Q${x} ${base-68} ${x+5} ${base-58} L${x+5} ${base+30}`,fill:'none',stroke:'var(--blood)','stroke-width':2},s);}
+  const base=170, huid=materiaal(s,[['0%','#a65061'],['25%','#e8a08d'],['53%','#ffcbaf'],['77%','#dc857c'],['100%','#a95561']]);
+  E('rect',{x:0,y:base,width:360,height:60,fill:'#9c5365',stroke:'#783248','stroke-width':1},s);
+  const hoogtes=[61,73,65,74,67,72,64];
+  for(let i=0;i<7;i++){
+    const x=24+i*50,top=base-hoogtes[i];
+    E('path',{d:`M${x-25} ${base+8} C${x-10} ${base-6} ${x-16} ${top+18} ${x-9} ${top+6} Q${x} ${top-5} ${x+8} ${top+5} C${x+16} ${top+15} ${x+11} ${base-6} ${x+24} ${base+8} Z`,fill:huid,stroke:'#954c59','stroke-width':1.3},s);
+    E('path',{d:`M${x-7} 198 Q${x-4} 160 ${x-6} ${top+13} Q${x} ${top+4} ${x+6} ${top+13} Q${x+5} 152 ${x+8} 198`,fill:'none',stroke:'#943e53','stroke-width':2},s);
+    E('path',{d:`M${x-5} 145 Q${x+2} 138 ${x+6} 139 M${x-5} 127 Q${x-1} 120 ${x+6} 122`,fill:'none',stroke:'#a85264','stroke-width':1,opacity:.75},s);
+    for(let k=0;k<8;k++){const y=top+20+k*5;E('ellipse',{cx:x-10+(k%2)*2,cy:y,rx:1.15,ry:2.1,fill:'#aa5960',opacity:.5},s);}
+  }
+  E('path',{d:'M0 200 H360',stroke:'#702743','stroke-width':12},s);
+  E('path',{d:'M0 198 H360',stroke:'#c96c80','stroke-width':4},s);
+  T(s,300,220,'bloedvat',{fill:'#fff','font-size':11,'font-weight':700});
   const types=[['zetmeel','glucose'],['eiwit','aminozuur'],['vet','vetzuur']];const ps=[];
   for(let i=0;i<14;i++){const ty=types[i%3];const g=E('g',{},s);UNIT[ty[0]](g);ps.push({g,x:rnd(10,350),ph:rnd(0,1),v:rnd(.12,.2)});}
   const leg=E('g',{},s);[['zetmeel','glucose',20],['eiwit','aminozuur',120],['vet','vetzuren + glycerol',220]].forEach(([k,n,x])=>{const g=E('g',{transform:`translate(${x},42)`},leg);UNIT[k](g);T(g,12,4,n,{'font-size':11});});

@@ -30,6 +30,7 @@ Controle na bouwen (optioneel): haal de scripts eruit en draai `node --check` er
   `wikimedia-zonder-labels.png` is het Wikimedia-origineel waarin de Engelse labels, wijslijnen en kaders met OpenCV-inpainting
   zijn verwijderd, en de rechter lichaamslijn is aangevuld door de linker te spiegelen. Dat script is niet bewaard,
   maar het resultaat wel.
+- `spijsvertering-plaat-verdiept.jpg`: dezelfde publiekdomeinplaat van Mariana Ruiz, met lichte reliëfschaduwen op het bestaande kleurvlak (december 2026). Geometrie, klikgebieden en afbeeldingsafmetingen blijven gelijk. Gebruik de versie uit `assets/` naast de gebouwde HTML.
 - Klikgebieden: `hulpscripts/seg.py` sneed de organen uit `wikimedia-zonder-labels.png` op kleur plus zoekgebied (coördinaten in
   705 × 1000-schaal). Daarna zijn ze afgerond (Chaikin) en zijn mond en speekselklieren met de hand nagetekend; resultaat in
   `assets/hotpaths.json`. Die paden staan al in `b_body.html`, dus je hebt dit alleen nodig als de plaat verandert.
