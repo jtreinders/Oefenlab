@@ -11,7 +11,8 @@
 <style>
 /* De opmaak staat in gedeeld/lab.css (zie LABSTIJL.md). Hier alleen wat bij dit lab hoort. */
 [hidden]{display:none!important}
-.left>*{min-width:0}
+.left>*,.step>*,#runs{min-width:0}
+.step{grid-template-columns:minmax(0,1fr)}
 /* rechterkolom: het lab zet er zelf één kaart in */
 #right{border:0;background:transparent;overflow:visible}
 #right .card{padding:12px}
@@ -25,7 +26,7 @@ ol.steps{margin:0;padding-left:1.3em;display:grid;gap:4px}
 .wbig{font-size:1.6rem;font-weight:700;margin:4px 0}
 .chk{align-items:center}label.chk{display:flex;gap:8px;min-height:44px}
 input[type=checkbox]{width:1.15em;height:1.15em;accent-color:var(--vak)}
-.foot{margin-top:18px;display:flex;gap:10px;align-items:center;min-height:44px;color:var(--muted);font-size:.9rem}
+.foot{display:flex;gap:10px;align-items:center;min-height:44px;color:var(--muted);font-size:.9rem}
 /* tabel met metingen (geen hoofdletters: mL wordt anders ML) */
 .tbl{overflow-x:auto}
 .ctab{border-collapse:collapse;width:100%;font-size:.98rem}
@@ -97,6 +98,11 @@ input[type=checkbox]{width:1.15em;height:1.15em;accent-color:var(--vak)}
 .zoom .znaoh{fill:#cfe7f4}.zoom .zmen{fill:none;stroke:#2b5c7a;stroke-width:2}
 .zoom .zglass{fill:none;stroke:var(--ink);stroke-width:1.5}
 .zoom .ztk{stroke:var(--ink);stroke-width:1}.zoom .ztl{font-size:11px;fill:var(--ink);font-family:var(--font-body);font-weight:700}
+.zoom .zhulp{stroke:var(--vak);stroke-width:2;stroke-dasharray:5 3}
+.zooms{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.zooms figure{margin:0;flex:0 1 230px;min-width:0;display:grid;gap:4px;text-align:center;font-weight:700}
+.rij{display:grid;gap:2px}
+.rij label{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .meter{font-weight:700;color:var(--vak);font-variant-numeric:tabular-nums}
 .ctl .btn{touch-action:none;user-select:none}
 .ctl .btn.on{box-shadow:inset 0 0 0 3px #fff}
@@ -130,6 +136,7 @@ input[type=checkbox]{width:1.15em;height:1.15em;accent-color:var(--vak)}
   body.vraag-actief #right .card{box-shadow:0 4px 10px rgba(0,0,0,.08);padding:8px 10px;gap:6px}
   body.vraag-actief #app{max-height:210px}
   body.vraag-actief .side .small,body.vraag-actief .pinset,body.vraag-actief #curve,body.vraag-actief .ol-animatie-bediening,body.vraag-actief .ol-ruimte-balk{display:none}
+  body.vraag-actief .zooms{flex-wrap:nowrap}body.vraag-actief .zooms figure{flex:0 1 135px;font-size:.9rem}
   body.vraag-actief .side .zlabel{font-size:.8rem;letter-spacing:0;text-transform:none}
   body.vraag-actief .ctl .btn{flex:1 1 80px;padding:.3em 2px;font-size:.92rem}
   body.vraag-actief .step,body.vraag-actief .fb{scroll-margin-top:350px}
@@ -162,7 +169,17 @@ input[type=checkbox]{width:1.15em;height:1.15em;accent-color:var(--vak)}
     <main class="left" id="left"></main>
     <aside class="viewer-card" id="right" aria-label="Opstelling, tabel of reageerbuizen"></aside>
   </div>
-  <label class="foot"><input type="checkbox" id="meterToggle"> pH-meter tonen bij de buret (voor de docent)</label>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: inhoud, nakijken en model</summary>
+    <label class="foot"><input type="checkbox" id="meterToggle"> pH-meter tonen bij de buret, ook bij Oefenen en Uitleg</label>
+    <p><b>Inhoud.</b> Indicatoren opzoeken in Binas tabel 36, de buret aflezen, titreren tot het eindpunt, rekenen met het verbruik en terugrekenen bij een verdunning. Alles met zoutzuur en natronloog, in de verhouding 1 : 1. <a href="verdieping/?proef=titreren">Titratiecurven vergelijken</a> is verdieping.</p>
+    <p><b>Nakijken.</b> Aflezen is goed binnen 0,03 mL. Bij rekenen mag het antwoord 1,5% afwijken. De app let niet op het aantal significante cijfers. Bij een titratie keurt de app meer dan 0,10 mL voorbij het equivalentiepunt af als <i>te ver</i>.</p>
+    <p><b>Feedback.</b> De app herkent veelgemaakte fouten, zoals aflezen bij de rand van de meniscus, de buret in de verkeerde richting lezen, mol en mmol verwisselen en de verdunningsfactor omdraaien.</p>
+    <p><b>Hulp.</b> Bij aflezen en rekenen neemt de hulp af na 2 opgaven foutloos op rij. Zelfstandig vult de leerling bij rekenen alleen het eindantwoord in. Met <i>Doe alles voor</i> maakt de app de oefening stap voor stap af. Dat telt niet mee voor de voortgang.</p>
+    <p><b>Model.</b> De app berekent de pH voor een sterk zuur en een sterke base bij 25 °C, met 20 mL extra water in de erlenmeyer. De app rekent met druppels van 0,05 mL. In het deeltjesbeeld staan veel te weinig watermoleculen. De kleuren van de indicatoren zijn een benadering.</p>
+    <p><b>Links.</b> <code>?tab=oefenen</code> en <code>?tab=uitleg</code> openen dat tabblad. Voortgang staat alleen in deze browser.</p>
+  </details>
 </div>
 
 <!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
@@ -252,7 +269,7 @@ function apparatusSVG(){
     <text x="226" y="500" class="lbl">erlenmeyer</text><text x="226" y="514" class="lbl small2" id="flaskLbl">zoutzuur</text>
   </svg>`;
 }
-function zoomSVG(level){
+function zoomSVG(level,hulp=false){
   const H=170, c=H/2, px=60; let s='';
   for(let k=Math.floor((level-1.6)*10);k<=Math.ceil((level+1.6)*10);k++){ const v=k/10; if(v<0||v>50) continue; const y=c+(v-level)*px;
     const long=k%10===0, mid=k%5===0; s+=`<line x1="${long?18:mid?30:38}" y1="${y.toFixed(1)}" x2="62" y2="${y.toFixed(1)}" class="ztk"/>`;
@@ -262,7 +279,7 @@ function zoomSVG(level){
     <defs><clipPath id="zc"><rect x="0" y="0" width="80" height="${H}"/></clipPath></defs>
     <g clip-path="url(#zc)"><path d="M0 ${y0-dip} Q40 ${y0+dip*0.9} 80 ${y0-dip} L80 ${H} L0 ${H} Z" class="znaoh"/>
     <path d="M0 ${y0-dip} Q40 ${y0+dip*0.9} 80 ${y0-dip}" class="zmen"/></g>
-    <rect x="0" y="0" width="80" height="${H}" class="zglass"/>${s}</svg>`;
+    <rect x="0" y="0" width="80" height="${H}" class="zglass"/>${s}${hulp?`<line x1="0" y1="${y0}" x2="96" y2="${y0}" class="zhulp"/>`:''}</svg>`;
 }
 
 /* ---------- titratie-object met animatie ---------- */
@@ -279,7 +296,7 @@ function drawApp(){
   const fl=$('#flaskLiq'); fl.setAttribute('y',(542-h).toFixed(1)); fl.setAttribute('height',h.toFixed(1)); fl.setAttribute('fill',`rgb(${rgb.join(',')})`);
   $('#blob').setAttribute('cy',(542-h+6).toFixed(1));
   const z=$('#zoomwrap'); if(z) z.innerHTML=zoomSVG(L);
-  const m=$('#phmeter'); if(m) m.textContent=showMeter?'pH '+nl(pH,2):'';
+  const m=$('#phmeter'); if(m) m.textContent=meterAan()?'pH '+nl(pH,2):'';
   flaskBoxSync();
 }
 function addVolume(dv){
@@ -322,7 +339,8 @@ function loop(t){ const dt=Math.min(.1,(t-lastTick)/1000); lastTick=t;
   if($('#app')||UBOX.some(bx=>bx.cv.isConnected)) window.OefenlabAnimatie.frame(loop); else loopt=false; }
 let loopt=false;
 function startKlok(){ if(loopt) return; loopt=true; lastTick=window.OefenlabAnimatie.now(); window.OefenlabAnimatie.frame(loop); }
-let showMeter=false;
+/* pH-meter: bij Vrij proberen standaard aan, bij Oefenen en Uitleg alleen als de docent hem aanzet */
+const METER={vrij:true,docent:false}; const meterAan=()=>tab==='vrij'?METER.vrij:METER.docent;
 function onEmpty(){ T.flow=false; const e=$('#ctlmsg'); if(e){ e.className='fb bad'; e.innerHTML='De buret is leeg (50 mL). '+(T.mode===2?'Kies een grotere verdunning of titreer minder zuur, en begin opnieuw.':'Begin opnieuw.'); } }
 
 
@@ -441,11 +459,11 @@ function reveal(id){ const s=$('#'+id); if(s){ s.hidden=false; s.scrollIntoView(
 let lookPH=7.0;
 function renderIndicatoren(){
   showApparatus(false);
-  $('#left').innerHTML=`<section class="card" style="display:grid;gap:12px"><div><h2>Indicatoren opzoeken</h2>
+  $('#left').innerHTML=`<section class="card" style="display:grid;gap:12px"><div><div class="kop"><h2>Indicatoren opzoeken</h2><details class="info"><summary aria-label="Wat is een omslagtraject?"><span aria-hidden="true">?</span></summary><div><p>Een indicator verandert niet bij één pH van kleur, maar in een gebied. Dat gebied heet het <b>omslagtraject</b>. Daaronder zie je de ene kleur, daarboven de andere.</p><p>Rodekoolsap en thymolblauw hebben meer dan één omslagtraject.</p></div></details></div>
     <p class="hand" style="margin:.2em 0 0">Dit werkt zoals Binas tabel 36. Schuif met de pH. Lees bij elke indicator de kleur af. Waar de kleur verloopt, ligt het omslagtraject. Daar zie je een mengkleur.</p></div>
     <label class="phrow" for="phs"><span>pH</span><input type="range" id="phs" min="0" max="14" step="0.1" value="${lookPH}"><input class="nin" id="phn" inputmode="decimal" value="${nl(lookPH,1)}" style="width:4.2em" aria-label="pH invullen"></label>
     <div class="tbl"><div class="indtab" id="indtab"></div></div>
-    <p class="small" style="margin:0">Let op: rodekoolsap en thymolblauw hebben meer dan één omslagtraject. Oefenen met aflezen? Kies Oefenen → Kleur van een indicator aflezen.</p></section>`;
+    <p class="small" style="margin:0">Oefenen met aflezen? Kies Oefenen → Kleur van een indicator aflezen.</p></section>`;
   const draw=()=>{ $('#indtab').innerHTML=indTableHTML(lookPH); };
   $('#phs').oninput=()=>{ lookPH=+$('#phs').value; $('#phn').value=nl(lookPH,1); draw(); };
   $('#phn').onchange=()=>{ const v=num($('#phn').value); if(Number.isFinite(v)){ lookPH=Math.max(0,Math.min(14,v)); $('#phs').value=lookPH; $('#phn').value=nl(lookPH,1); draw(); } };
@@ -462,20 +480,6 @@ function indTableHTML(p){
     `<p class="small" style="margin:6px 0 0">Omslagtrajecten: ${IND.map(i=>`${i.name} ${trajecten(i).map(([a,b])=>nl(a,1)+'–'+nl(b,1)).join(' en ')}`).join(' · ')}</p>`;
 }
 let QZ=null;
-function newQuiz(){
-  // kies een pH buiten de omslagtrajecten, zodat er één duidelijke kleur is
-  let ind,p,c; for(let g=0;g<50;g++){ ind=IND[Math.random()*IND.length|0]; p=Math.round(Math.random()*140)/10; c=colorAt(ind,p); if(!c.label.startsWith('mengkleur')) break; }
-  const opts=[...new Set(['rood','geel','oranje','blauw','paars','groen','kleurloos'])];
-  QZ={ind,p,ans:c.label,n:(QZ?QZ.n:0),ok:(QZ?QZ.ok:0)};
-  $('#quiz').innerHTML=`<p style="margin:0">Welke kleur heeft <b>${ind.name}</b> bij <b>pH ${nl(p,1)}</b>? <span class="small">Zoek het op in de tabel hierboven.</span></p>
-    <div class="choices">${opts.map(o=>`<button class="choice small3" data-v="${o}">${o}</button>`).join('')}</div><div class="fb" id="qfb"></div>
-    <div class="actions"><button class="btn sec" id="qnext" hidden>Volgende vraag</button><span class="small">${QZ.n?`${QZ.ok} van ${QZ.n} goed`:''}</span></div>`;
-  $('#quiz').querySelectorAll('.choice').forEach(b=>b.onclick=()=>{ const ok=b.dataset.v===QZ.ans; QZ.n++; if(ok) QZ.ok++;
-    b.classList.add(ok?'ok':'no'); $('#quiz').querySelectorAll('.choice').forEach(x=>{x.disabled=true; if(x.dataset.v===QZ.ans) x.classList.add('ok');});
-    fb('#qfb',ok?'good':'bad',(ok?'<b>Goed!</b> ':'<b>Niet goed.</b> ')+`${ind.name} is ${QZ.ans} bij pH ${nl(p,1)}. Omslagtraject: ${trajecten(ind).map(([a,b,x,y])=>`${nl(a,1)}–${nl(b,1)} (${x} → ${y})`).join(' en ')}.`);
-    $('#qnext').hidden=false; $('#qnext').onclick=newQuiz; });
-}
-
 /* ============================================================
    TAB 2 EN 3: TITREREN
    ============================================================ */
@@ -484,7 +488,7 @@ function showApparatus(on,opt={}){
   if(!on){ T&&(T.flow=false); return; }
   $('#right').innerHTML=`<div class="card appcard"><div class="appgrid"><div class="appwrap">${apparatusSVG()}</div>
     <div class="side"><div class="zlabel">Vergroting buret</div><div id="zoomwrap"></div><div class="small">Lees af bij de onderkant van de meniscus, in twee decimalen.</div><div id="phmeter" class="meter"></div></div></div>
-    <div class="pinset"><div class="pinhead"><span class="zlabel">In de erlenmeyer (deeltjes)</span>${hToggle()}</div>${boxCanvas('flaskbox')}${legendHTML([['w','water'],['h','<span class="hlbl">'+HL()+'</span>'],['cl','Cl⁻'],['na','Na⁺'],['oh','OH⁻']])}<div class="small" id="fbcount"></div></div>
+    <div class="pinset"><div class="pinhead"><span class="zlabel">In de erlenmeyer (deeltjes)</span>${hToggle()}<details class="info"><summary aria-label="Wat zie je bij de deeltjes?"><span aria-hidden="true">?</span></summary><div><p>Je ziet maar een paar deeltjes. In het echt zijn het er heel veel meer, vooral watermoleculen.</p><p>Een geel kringetje betekent: hier is net een watermolecuul ontstaan uit H⁺ en OH⁻. De Cl⁻-ionen en Na⁺-ionen doen niet mee.</p></div></details></div>${boxCanvas('flaskbox')}${legendHTML([['w','water'],['h','<span class="hlbl">'+HL()+'</span>'],['cl','Cl⁻'],['na','Na⁺'],['oh','OH⁻']])}<div class="small" id="fbcount"></div></div>
     ${opt.controls===false?'':controlsHTML()}<div id="curve"></div></div>`;
   if(opt.controls!==false) wireControls(); wireHToggles($('#right')); HUPD=[flaskBoxSync]; drawApp(); initFlaskBox(); startKlok();
 }
@@ -493,11 +497,12 @@ const bezig=aan=>document.body.classList.toggle('vraag-actief',aan);
 function indPicker(id){ return `<div class="indpick" id="${id}">${IND.map(i=>`<button type="button" class="indbtn" data-i="${i.id}"><svg viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="p-${id}-${i.id}">${gradientStops(i)}</linearGradient></defs><rect width="100" height="8" fill="url(#p-${id}-${i.id})"/></svg><span>${zacht(i.name)}</span></button>`).join('')}</div>`; }
 function wirePicker(id,cb){ $('#'+id).querySelectorAll('.indbtn').forEach(b=>b.onclick=()=>{ $('#'+id).querySelectorAll('.indbtn').forEach(x=>x.classList.toggle('sel',x===b)); cb(b.dataset.i); }); }
 function indAdvice(id){ const i=INDM[id], tr=trajecten(i);
-  const inJump=tr.filter(([a,b])=>a>=3.0&&b<=10.5), early=tr.filter(([a,b])=>b<3.0);
+  const inJump=tr.filter(([a,b])=>a>=4&&b<=10), deels=tr.filter(([a,b])=>a<4&&b>4), early=tr.filter(([a,b])=>b<3.0);
   if(id==='rodekoolsap') return {ok:false,msg:'Rodekoolsap heeft veel omslagen. Bij het eindpunt is de kleur dan moeilijk te zien. Kies liever een indicator met één duidelijk omslagtraject.'};
   if(early.length) return {ok:'let op',msg:`${i.name} heeft ook een omslag bij pH ${nl(early[0][0],1)}–${nl(early[0][1],1)}. Die zie je al aan het begin; die omslag is niet het eindpunt.`};
   if(inJump.length) return {ok:true,msg:`Het omslagtraject van ${i.name} (pH ${tr.map(([a,b])=>nl(a,1)+'–'+nl(b,1)).join(' en ')}) ligt in de sprong rond het eindpunt (pH 4 tot 10). Goede keuze.`};
-  return {ok:false,msg:`Het omslagtraject van ${i.name} ligt niet in de sprong.`};
+  if(deels.length) return {ok:'let op',msg:`Het omslagtraject van ${i.name} (pH ${nl(deels[0][0],1)}–${nl(deels[0][1],1)}) begint al vóór de sprong (pH 4 tot 10). De kleur verandert dus iets te vroeg. Het kan, maar een indicator die helemaal in de sprong ligt is beter.`};
+  return {ok:false,msg:`Het omslagtraject van ${i.name} (pH ${tr.map(([a,b])=>nl(a,1)+'–'+nl(b,1)).join(' en ')}) ligt niet in de sprong (pH 4 tot 10). De kleur slaat om vóór het eindpunt.`};
 }
 /* pH waarbij de kleur bij het eindpunt zichtbaar omslaat: begin van de omslag in de sprong */
 function endPH(id){ const tr=trajecten(INDM[id]).filter(([a,b])=>b>3.0); if(!tr.length) return 7; const [a,b]=tr[0]; return a+0.25*(b-a); }
@@ -514,6 +519,7 @@ const H1={
  mol:['Hoeveelheid NaOH (mmol) = concentratie (mol/L) × volume (mL).','H⁺ + OH⁻ → H₂O: 1 mmol OH⁻ reageert met 1 mmol H⁺.','Concentratie zoutzuur = mmol H⁺ / mL zoutzuur.'],
 };
 function _renderT1(){
+  VOOR=null;
   showApparatus(true);
   if(!S1) S1={phase:'ind',begin:Math.round((0.2+Math.random()*1.6)*100)/100};
   T=newTitration({cA:0.100,vA:10.00,cB:0.100,begin:S1.begin,mode:1,locked:true}); if(S1.ind) T.ind=S1.ind;
@@ -528,12 +534,12 @@ function _renderT1(){
   ${step('s6','6','Controleer de concentratie van het zoutzuur',`<p style="margin:0">Bereken met jouw verbruik de concentratie van het zoutzuur. Komt er 0,100 mol/L uit?</p>
     <div class="calc"><label>mmol OH⁻ ${inp('m1',{ph:'mmol OH⁻'})}</label><label>mmol H⁺ ${inp('m2',{ph:'mmol H⁺'})}</label><label>concentratie zoutzuur ${inp('m3',{ph:'mol/L',unit:'mol/L'})}</label></div>
     <button class="btn chk" id="c6" type="button">Controleer</button>${hintBox('mol',H1.mol)}<div class="fb" id="f6"></div>`)}
-  <div id="t1end"></div>`;
+  <div id="t1end"></div>${voorHTML}`; wireVoor(voorT1);
   ['s2','s3','s4','s5','s6'].forEach(s=>$('#'+s).hidden=true);
   wireHints($('#left'),H1);
   setControls(false);
   wirePicker('ip1',id=>{ S1.ind=id; T.ind=id; drawApp(); const a=indAdvice(id);
-    bezig(true); fb('#f1',a.ok===true?'good':'bad',`${a.msg} Kleur nu: <b>${colorAt(INDM[id],pHof(T,0)).label}</b>. Bij het eindpunt: <b>${endColor(id)}</b>.`);
+    bezig(true); fb('#f1',a.ok===true?'good':a.ok?'hint':'bad',`${a.msg} Kleur nu: <b>${colorAt(INDM[id],pHof(T,0)).label}</b>. Bij het eindpunt: <b>${endColor(id)}</b>.`);
     if(a.ok!==false||true){ reveal('s2'); } });
   $('#c2').onclick=()=>{ const v=num($('#b1').value); if(near(v,S1.begin,0.03)){ S1.b=v; fb('#f2','good',`<b>Goed afgelezen:</b> ${nl(S1.begin)} mL.`); done('s2'); done('s1'); T.locked=false; setControls(true); reveal('s3'); }
     else fb('#f2','bad',Number.isFinite(v)&&near(v,S1.begin,0.15)?'Bijna. Lees nauwkeuriger af: elk streepje is 0,1 mL.':'Nog niet goed. Kijk in de vergroting: lees af bij de onderkant van de meniscus.'); };
@@ -542,7 +548,7 @@ function _renderT1(){
     const pH=pHof(T,V), c=colorAt(INDM[T.ind],pH);
     if(pH<endPH(T.ind)){ const early=trajecten(INDM[T.ind]).some(([a,b])=>b<3)&&pH>2.8; fb('#f3','bad',early?`De kleur is omgeslagen, maar dit is de <b>eerste</b> omslag van ${INDM[T.ind].name} (pH 1,2–2,8). Het eindpunt komt pas bij de tweede omslag. Titreer verder.`:`Nog niet: de kleur is nog niet blijvend omgeslagen (nu: ${c.label}). Titreer voorzichtig verder.`); return; }
     if(d> 0.10){ fb('#f3','bad',`Je bent <b>${drops} druppels te ver</b> gegaan. Bij het eindpunt is één druppel al genoeg om de kleur te laten omslaan. Begin opnieuw en titreer de laatste milliliter druppel voor druppel.`); T.locked=true; T.flow=false; setControls(false); return; }
-    T.locked=true; T.flow=false; setControls(false); done('s3'); fb('#f3','good',`<b>Mooi!</b> De kleur is blijvend omgeslagen naar ${c.label}.`); reveal('s4'); };
+    T.locked=true; T.flow=false; setControls(false); $('#c3').disabled=true; done('s3'); fb('#f3','good',`<b>Mooi!</b> De kleur is blijvend omgeslagen naar ${c.label}.`); reveal('s4'); };
   $('#c4').onclick=()=>{ const v=num($('#e1').value), L=level(); if(near(v,L,0.03)){ S1.e=v; done('s4'); bezig(false); fb('#f4','good',`<b>Goed afgelezen:</b> ${nl(L)} mL.`); reveal('s5'); }
     else fb('#f4','bad',near(v,L,0.15)?'Bijna. Lees nauwkeuriger af: elk streepje is 0,1 mL.':'Nog niet goed. Lees af in de vergroting, bij de onderkant van de meniscus.'); };
   $('#c5').onclick=()=>{ const v=num($('#v1').value), want=S1.e-S1.b; if(near(v,want,0.015)){ S1.v=v; done('s5'); fb('#f5','good',`<b>Klopt:</b> ${nl(S1.e)} − ${nl(S1.b)} = ${nl(want)} mL.`); reveal('s6'); }
@@ -552,10 +558,10 @@ function _renderT1(){
     else if(!rel(b,n,0.015)) msg='De verhouding H⁺ : OH⁻ is 1 : 1.';
     else if(!rel(c,n/10,0.015)) msg=rel(c,n*10,0.02)?'Deel door het volume zoutzuur (10,00 mL), niet vermenigvuldigen.':'Concentratie = mmol H⁺ / 10,00 mL.';
     if(msg){ fb('#f6','bad',msg); return; }
-    done('s6'); fb('#f6','good',`<b>Klopt:</b> ${nl(n,3)} mmol / 10,00 mL = ${nl(n/10,4)} mol/L. ${Math.abs(n/10-0.1)<0.0011?'Dat is (bijna) precies 0,100 mol/L: je hebt nauwkeurig getitreerd.':''}`);
-    PROGT.t1='gedaan'; saveJ('titreerlab-voortgang',PROGT);
-    $('#t1end').innerHTML=`<div class="actions"><button class="btn" id="go2" type="button">Door naar titratie 2: onbekend zuur →</button><button class="btn sec" id="again1" type="button">Titratie 1 nog een keer</button></div>`;
-    $('#go2').onclick=()=>{ OEF='t2'; renderOefen(); }; $('#again1').onclick=()=>{ S1=null; renderT1(); };
+    done('s6'); fb('#f6','good',`<b>Klopt:</b> ${nl(n,3)} mmol / 10,00 mL = ${nl(n/10,4)} mol/L. ${Math.abs(n/10-0.1)<0.0011?'Dat is (bijna) precies 0,100 mol/L: je hebt nauwkeurig getitreerd.':n<1?'Dat is iets te laag: de indicator sloeg om vóór het eindpunt.':'Dat is iets te hoog: je ging een klein beetje te ver.'}`);
+    if(!VOOR){ PROGT.t1='gedaan'; saveJ('titreerlab-voortgang',PROGT); }
+    $('#t1end').innerHTML=`<div class="actions"><button class="btn" id="go2" type="button">Verder: rekenen met het verbruik →</button><button class="btn sec" id="again1" type="button">Titratie 1 nog een keer</button></div>`;
+    $('#go2').onclick=()=>{ startRonde('reken'); }; $('#again1').onclick=()=>{ S1=null; renderT1(); };
     drawCurve(); };
 }
 
@@ -579,6 +585,7 @@ const H2={
 };
 H2.lees.repeatLast=true;
 function _renderT2(){
+  VOOR=null;
   showApparatus(true);
   if(!S2) S2={c0:Math.round((0.40+Math.random()*1.6)*1000)/1000,phase:'verd',runs:[]};
   T=newTitration({cA:0,vA:10,cB:0.100,begin:1,mode:2,locked:true}); drawApp(); setControls(false);
@@ -605,7 +612,7 @@ function _renderT2(){
       <label><b>e</b> verdunningsfactor ${inp('k5',{w:'4.5em'})}</label>${hintBox('c5',H2.c5)}
       <label><b>f</b> concentratie zoutzuur in de fles ${inp('k6',{unit:'mol/L'})}</label>${hintBox('c6',H2.c6)}
     </div><button class="btn chk" id="cu5" type="button">Controleer</button><div class="fb" id="g5"></div>`)}
-  <div id="t2end"></div>`;
+  <div id="t2end"></div>${voorHTML}`; wireVoor(voorT2);
   ['u2','u3','u4','u5'].forEach(s=>$('#'+s).hidden=true);
   wireHints($('#left'),H2);
   let P=null,K=null;
@@ -613,8 +620,8 @@ function _renderT2(){
   $('#u1').querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{ K=+b.dataset.k; $('#u1').querySelectorAll('[data-k]').forEach(x=>x.classList.toggle('sel',x===b)); });
   $('#cu1').onclick=()=>{ if(!P||!K){ fb('#g1','bad','Kies een pipet én een maatkolf.'); return; } if(P>=K){ fb('#g1','bad','Het volume van de pipet moet kleiner zijn dan dat van de maatkolf.'); return; }
     S2.P=P;S2.K=K;S2.c1=S2.c0*P/K; done('u1'); fb('#g1','good',`Je pipetteert ${P} mL zoutzuur in een maatkolf van ${K} mL en vult aan met water tot de streep. De oplossing is nu ${K/P} keer zo verdund.`); reveal('u2'); };
-  $('#u2').querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{ S2.vt=+b.dataset.t; $('#u2').querySelectorAll('[data-t]').forEach(x=>x.classList.toggle('sel',x===b)); fb('#g2','good',`Je doet ${S2.vt} mL verdund zoutzuur in de erlenmeyer.`); reveal('u3'); if(S2.ind) startRun(); });
-  wirePicker('ip2',id=>{ S2.ind=id; const a=indAdvice(id); fb('#g3',a.ok===true?'good':'bad',a.msg); reveal('u4'); startRun(); });
+  $('#u2').querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{ S2.vt=+b.dataset.t; $('#u2').querySelectorAll('[data-t]').forEach(x=>x.classList.toggle('sel',x===b)); $('#u2').classList.add('done'); fb('#g2','good',`Je doet ${S2.vt} mL verdund zoutzuur in de erlenmeyer.`); reveal('u3'); if(S2.ind) startRun(); });
+  wirePicker('ip2',id=>{ S2.ind=id; const a=indAdvice(id); fb('#g3',a.ok===true?'good':a.ok?'hint':'bad',a.msg); $('#u3').classList.add('done'); reveal('u4'); startRun(); });
   $('#ru4').onclick=()=>{ if(!S2.vt||!S2.ind) return; startRun(); };
   $('#rv4').onclick=()=>{ S2={c0:S2.c0,phase:'verd',runs:[]}; renderT2(); };
   $('#cbb').onclick=()=>{ const v=num($('#bb').value); if(near(v,T.begin,0.03)){ S2.cur={b:v}; $('#bb').disabled=true; $('#cbb').disabled=true; T.locked=false; setControls(true); $('#cu4').disabled=false; fb('#g4','good','Goed afgelezen. Titreer nu.'); }
@@ -629,7 +636,7 @@ function _renderT2(){
     const run={b:S2.cur.b,e:v,v:v-S2.cur.b,over:S2.cur.over,ok:!S2.cur.over}; S2.runs.push(run); $('#ee').disabled=true; $('#cee').disabled=true;
     const tip=run.v<8?' Je verbruik is klein: dan is de afleesfout relatief groot. Overweeg minder te verdunnen of een grotere pipet.':run.v>45?' Je verbruik is groot: de buret raakt bijna leeg.':'';
     fb('#g4',run.over?'bad':'good',`Verbruik: ${nl(run.v)} mL.${tip} ${run.over?'Doe nog een titratie zonder door te schieten.':'Je kunt nu gaan rekenen (stap 5), of eerst nog een controletitratie doen.'}`);
-    bezig(false); drawRuns(); drawCurve(); if(run.ok) reveal('u5'); };
+    bezig(false); drawRuns(); drawCurve(); if(run.ok){ $('#u4').classList.add('done'); reveal('u5'); } };
   $('#cu5').onclick=checkCalc2;
 }
 function startRun(){
@@ -653,7 +660,7 @@ function checkCalc2(){
   done('u5'); const err=(c0-S2.c0)/S2.c0*100;
   const adv=[]; if(v<8) adv.push('Je verbruik was klein. Met minder verdunning of een grotere pipet wordt je meting nauwkeuriger.'); if(v>45) adv.push('Je verbruik was erg groot; de buret raakte bijna leeg.');
   fb('#g5','good',`<b>Klopt!</b> Volgens jouw meting is de concentratie ${nl(c0,3)} mol/L. De echte concentratie was <b>${nl(S2.c0,3)} mol/L</b>: een afwijking van ${nl(Math.abs(err),1)}%. ${Math.abs(err)<1.5?'Heel nauwkeurig!':'Kijk of je bij het eindpunt druppel voor druppel hebt gewerkt.'} ${adv.join(' ')}`);
-  PROGT.t2=Math.min(PROGT.t2??99,Math.abs(err)); saveJ('titreerlab-voortgang',PROGT);
+  if(!VOOR){ PROGT.t2=Math.min(PROGT.t2??99,Math.abs(err)); saveJ('titreerlab-voortgang',PROGT); }
   $('#t2end').innerHTML=`<div class="actions"><button class="btn" id="new2" type="button">Nieuw onbekend zuur</button></div>`; $('#new2').onclick=()=>{ S2=null; renderT2(); };
 }
 
@@ -663,7 +670,7 @@ function drawCurve(){
   const X=v=>ml+v/Vmax*(W-ml-mr), Y=p=>mt+(14-p)/14*(H-mt-mb);
   let d=''; for(let i=0;i<=400;i++){ const v=Vmax*i/400; d+=(i?'L':'M')+X(v).toFixed(1)+' '+Y(pHof(T,v)).toFixed(1); }
   const bands=trajecten(INDM[T.ind]).map(([a,b,c1,c2])=>{ const k=KLEUR[c2]||KLEUR[c1]; return `<rect x="${ml}" y="${Y(b)}" width="${W-ml-mr}" height="${Y(a)-Y(b)}" fill="rgb(${k.join(',')})" opacity=".18"/>`; }).join('');
-  const gx=[0,Math.round(Vmax/4),Math.round(Vmax/2),Math.round(3*Vmax/4)].map(v=>`<line x1="${X(v)}" y1="${H-mb}" x2="${X(v)}" y2="${H-mb+4}" class="ax"/><text x="${X(v)}" y="${H-mb+15}" text-anchor="middle" class="axl">${v}</text>`).join('');
+  const stap=Vmax>30?10:Vmax>12?5:2, gx=Array.from({length:Math.floor(Vmax/stap)+1},(_,k)=>k*stap).map(v=>`<line x1="${X(v)}" y1="${H-mb}" x2="${X(v)}" y2="${H-mb+4}" class="ax"/><text x="${X(v)}" y="${H-mb+15}" text-anchor="middle" class="axl">${v}</text>`).join('');
   const gy=[0,2,4,6,8,10,12,14].map(p=>`<line x1="${ml-4}" y1="${Y(p)}" x2="${W-mr}" y2="${Y(p)}" class="grid"/><text x="${ml-7}" y="${Y(p)+3.5}" text-anchor="end" class="axl">${p}</text>`).join('');
   $('#curve').innerHTML=`<div class="curvecard"><div class="small"><b>Titratiecurve</b> (pH tegen toegevoegde natronloog). De gekleurde band is het omslagtraject van ${INDM[T.ind].name}.</div>
    <svg viewBox="0 0 ${W} ${H}" class="curve" role="img" aria-label="Titratiecurve">${gy}${bands}${gx}<path d="${d}" class="cline"/>
@@ -688,7 +695,7 @@ function renderUitleg(){
    <p style="margin:0">Azijnzuur (CH₃COOH, kort: HAc). Het blauwe duo staat voor het deel zonder H. <b>Sommige</b> H⁺-ionen komen los, sommige niet.</p>
    ${boxCanvas('bx2')}<div class="actions"><button class="btn" id="bx2go" type="button">Los op in water</button><button class="btn sec" id="bx2r" type="button">Opnieuw</button>${hToggle()}<span class="small" id="bx2c"></span></div></section>
   <section class="card" style="display:grid;gap:10px"><h2>Natronloog: OH⁻-ionen</h2>
-   <p style="margin:0">Natronloog is NaOH in water: Na⁺-ionen en OH⁻-ionen. De OH⁻-ionen kunnen een H⁺ opnemen, bijvoorbeeld van een H₂O-molecuul. (Op het vmbo maken we geen onderscheid tussen sterke en zwakke basen.)</p>
+   <p style="margin:0">Natronloog is NaOH in water: Na⁺-ionen en OH⁻-ionen. Een OH⁻-ion kan een H⁺-ion opnemen. Dan ontstaat een watermolecuul. (Op het vmbo maken we geen onderscheid tussen sterke en zwakke basen.)</p>
    ${boxCanvas('bx3')}<div class="actions"><button class="btn" id="bx3go" type="button">Los op in water</button><button class="btn sec" id="bx3r" type="button">Opnieuw</button>${hToggle()}</div></section>
   <section class="card" style="display:grid;gap:10px"><h2>Neutralisatie: H⁺ + OH⁻ → H₂O</h2>
    <p style="margin:0">Doe natronloog bij zoutzuur. Elk OH⁻-ion pakt een H⁺-ion: er ontstaat een watermolecuul (geel kringetje). Met H₃O⁺ geschreven: H₃O⁺ + OH⁻ → 2 H₂O. Zijn alle H⁺-ionen op en is er nog geen OH⁻ over? Dan is de oplossing neutraal: pH 7. Dat is het <b>eindpunt</b> van de titratie.</p>
@@ -708,7 +715,7 @@ function renderUitleg(){
    <p style="margin:0">Voorbeeld: 10,00 mL in 100,0 mL (factor 10). Van de verdunde oplossing titreer je 20,00 mL; verbruik 16,40 mL natronloog 0,100 mol/L. 0,100 × 16,40 = 1,640 mmol OH⁻ = 1,640 mmol H⁺. 1,640 / 20,00 = 0,0820 mol/L. × 10 = <b>0,820 mol/L</b>.</p></section>
   <section class="card" style="display:grid;gap:10px"><h2>Een indicator kiezen</h2>
    <p style="margin:0">Kies een indicator waarvan het omslagtraject (Binas tabel 36) in de sprong ligt. Bij een sterk zuur en een sterke base zijn dat bijvoorbeeld methylrood, broomthymolblauw, fenolrood en fenolftaleïne. Thymolblauw heeft twee omslagen: de eerste (pH 1,2–2,8) zie je al aan het begin. Rodekoolsap heeft zoveel kleuren dat het eindpunt slecht te zien is.</p>
-   <p style="margin:0">Waarom een sprong? Rond het eindpunt verandert de pH met één druppel van ongeveer 4 naar 10. Elke indicator met een omslagtraject in dat gebied slaat bij het eindpunt om. Je ziet het in de grafiek rechts.</p></section></div>`;
+   <p style="margin:0">Waarom een sprong? Rond het eindpunt verandert de pH met één druppel van ongeveer 4 naar 10. Elke indicator met een omslagtraject in dat gebied slaat bij het eindpunt om. Je ziet het in de grafiek bij de buret.</p></section></div>`;
   wireUitlegBoxes();
   const keep=HUPD; wireWalk(TL_WALK()); HUPD=keep.concat([flaskBoxSync]);
 }
@@ -790,22 +797,29 @@ function addBack(){ $('#left').insertAdjacentHTML('afterbegin',backHTML); $('#ba
 function renderT1(){ _renderT1(); addBack(); }
 function renderT2(){ _renderT2(); addBack(); }
 function renderOefen(){
+  VOOR=null;
   if(OEF==='quiz') return renderQuiz();
+  if(RSOORT[OEF]) return renderRonde();
   if(OEF==='t1') return renderT1();
   if(OEF==='t2') return renderT2();
   showApparatus(false);
+  const best=k=>PROGT[k]!=null?`beste: ${PROGT[k]} van ${RONDE}`:'nog niet gedaan';
+  // sleutel, titel, omschrijving, stand, beheerst
   const items=[
-    ['quiz','Kleur van een indicator aflezen','Zoek in Binas tabel 36 op welke kleur een indicator heeft. 10 vragen.',PROGT.quiz!=null?`beste: ${PROGT.quiz} van 10`:'nog niet gedaan'],
-    ['t1','Titreren met vaste hoeveelheden','Titreer 10,00 mL zoutzuur met natronloog. Leer voorzichtig titreren en de buret aflezen.',PROGT.t1?'gedaan':'nog niet gedaan'],
-    ['t2','Een onbekend zuur','Kies zelf een verdunning en een hoeveelheid. Bereken de concentratie van het zuur in de fles.',PROGT.t2!=null?`beste afwijking: ${nl(PROGT.t2,1)}%`:'nog niet gedaan']];
-  const next=items.find(i=>i[3]==='nog niet gedaan')||items[2];
-  $('#left').innerHTML=`<section class="card" style="display:grid;gap:12px"><div><h2>Oefenen</h2>
-    <p style="margin:.2em 0 0">Werk van boven naar beneden. Bij elke stap zit een hintknop. Wil je eerst rustig kijken? Kies dan Uitleg of Vrij proberen.</p></div>
-    <ol class="path">${items.map(([k,t,d,p],n)=>`<li class="${p!=='nog niet gedaan'?'mastered':''} ${next[0]===k?'next':''}"><span class="lvnum">${p!=='nog niet gedaan'?'✓':n+1}</span>
+    ['quiz','Kleur van een indicator aflezen','Zoek in Binas tabel 36 op welke kleur een indicator heeft. 10 vragen.',PROGT.quiz!=null?`beste: ${PROGT.quiz} van 10`:'nog niet gedaan',PROGT.quiz>=8],
+    ['lees','De buret aflezen','Lees de stand af in twee decimalen. Bereken daarna het verbruik. 6 opgaven.',best('lees'),PROGT.lees>=HAAL],
+    ['t1','Titreren met vaste hoeveelheden','Titreer 10,00 mL zoutzuur met natronloog tot het eindpunt.',PROGT.t1?'gedaan':'nog niet gedaan',!!PROGT.t1],
+    ['reken','Rekenen met het verbruik','Bereken de concentratie van het zoutzuur. 6 opgaven.',best('reken'),PROGT.reken>=HAAL],
+    ['verd','Rekenen met een verdunning','Het zuur is eerst verdund. Bereken de concentratie in de fles. 6 opgaven.',best('verd'),PROGT.verd>=HAAL],
+    ['t2','Een onbekend zuur','Kies zelf een verdunning en een hoeveelheid. Bereken de concentratie van het zuur in de fles.',PROGT.t2!=null?`beste afwijking: ${nl(PROGT.t2,1)}%`:'nog niet gedaan',PROGT.t2!=null]];
+  const next=items.find(i=>!i[4])||items[5];
+  $('#left').innerHTML=`<section class="card" style="display:grid;gap:12px"><div><div class="kop"><h2>Leerpad</h2><details class="info"><summary aria-label="Hoe werkt het leerpad?"><span aria-hidden="true">?</span></summary><div><p>Bij <b>De buret aflezen</b> en bij het <b>rekenen</b> laten drie stipjes zien hoeveel hulp je krijgt. Na 2 opgaven goed op rij krijg je minder hulp. Na een fout krijg je weer meer hulp.</p><p>Zo’n onderdeel is gehaald bij ${HAAL} van de ${RONDE} foutloos. De kleurvragen zijn gehaald bij 8 van de 10.</p><p>Kom je er niet uit? Kies <b>Doe alles voor</b>. Die opgave telt dan niet mee.</p></div></details></div>
+    <p style="margin:.2em 0 0">Werk van boven naar beneden. Wil je eerst rustig kijken? Kies dan Uitleg of Vrij proberen.</p></div>
+    <ol class="path">${items.map(([k,t,d,p,ok],n)=>`<li class="${ok?'mastered':''} ${next[0]===k?'next':''}"><span class="lvnum">${ok?'✓':n+1}</span>
       <div class="lvtxt"><b>${t}</b><div class="small">${d}</div></div>
       <div class="lvact"><button class="btn ${next[0]===k?'':'sec'}" type="button" data-sub="${k}">${p!=='nog niet gedaan'?'Opnieuw':'Start'}</button><span class="small">${p}</span></div></li>`).join('')}</ol>
     <p class="small" style="margin:0">Je voortgang blijft bewaard in deze browser.</p></section>`;
-  $('#left').querySelectorAll('[data-sub]').forEach(b=>b.onclick=()=>{ OEF=b.dataset.sub; if(OEF==='t1') S1=null; if(OEF==='t2') S2=null; if(OEF==='quiz') QZ=null; renderOefen(); });
+  $('#left').querySelectorAll('[data-sub]').forEach(b=>b.onclick=()=>{ OEF=b.dataset.sub; if(OEF==='t1') S1=null; if(OEF==='t2') S2=null; if(OEF==='quiz') QZ=null; if(RSOORT[OEF]) startRonde(OEF); else renderOefen(); });
   $('#right').innerHTML=`<div class="card" style="display:grid;gap:10px"><h3><span>Binas tabel 36: zuur-base-indicatoren</span></h3><div class="tbl"><div class="indtab">${indTableStatic()}</div></div></div>`;
 }
 function indTableStatic(){
@@ -820,9 +834,9 @@ function renderQuiz(){
   if(!QZ) QZ={n:0,ok:0};
   if(QZ.n>=10){ PROGT.quiz=Math.max(PROGT.quiz??0,QZ.ok); saveJ('titreerlab-voortgang',PROGT);
     $('#left').innerHTML=`<section class="card" style="display:grid;gap:12px"><h2>Resultaat</h2><div class="sumgrid" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div><b>${QZ.ok}</b>goed</div><div><b>${10-QZ.ok}</b>fout</div></div>
-      <div class="fb ${QZ.ok>=8?'good':'bad'}">${QZ.ok>=8?'<b>Goed gedaan!</b> Ga door met titreren.':'Oefen nog een keer. Kijk goed waar het omslagtraject begint en eindigt.'}</div>
-      <div class="actions"><button class="btn" type="button" id="qagain">Nog een keer</button><button class="btn sec" type="button" id="qnextpart">Naar titreren</button></div></section>`;
-    addBack(); $('#qagain').onclick=()=>{ QZ=null; renderQuiz(); }; $('#qnextpart').onclick=()=>{ OEF='t1'; S1=null; renderOefen(); }; return; }
+      <div class="fb ${QZ.ok>=8?'good':'info'}">${QZ.ok>=8?'<b>Goed gedaan!</b> Ga door met de buret aflezen.':'Oefen nog een keer. Kijk goed waar het omslagtraject begint en eindigt.'}</div>
+      <div class="actions"><button class="btn" type="button" id="qagain">Nog een keer</button><button class="btn sec" type="button" id="qnextpart">De buret aflezen</button></div></section>`;
+    addBack(); $('#qagain').onclick=()=>{ QZ=null; renderQuiz(); }; $('#qnextpart').onclick=()=>startRonde('lees'); return; }
   const kind=QZ.n%3===2?'range':'color';
   let q;
   if(kind==='color'){ let ind,p,c; for(let g=0;g<60;g++){ ind=IND[Math.random()*IND.length|0]; p=Math.round(Math.random()*140)/10; c=colorAt(ind,p); if(!c.label.startsWith('mengkleur')) break; }
@@ -834,12 +848,134 @@ function renderQuiz(){
   $('#left').innerHTML=`<div class="prompt"><div class="ask">Kleur van een indicator aflezen · vraag ${QZ.n+1} van 10</div><div style="font-size:1.25rem;margin-top:6px">${q.ask}</div></div>
     <section class="card" style="display:grid;gap:10px"><div class="choices">${q.opts.map(o=>`<button class="choice small3" type="button" data-v="${o}">${o}</button>`).join('')}</div><div class="fb" id="qfb"></div>
     ${hintBox('qh',['Zoek de indicator op in de tabel rechts.','De onderste getallen zijn de pH. Zoek de plek op de balk die bij de pH hoort.','In een omkaderd stuk verloopt de kleur: dat is het omslagtraject.'])}
-    <div class="actions"><button class="btn" type="button" id="qnext" hidden>Volgende vraag →</button><span class="small">${QZ.ok} van ${QZ.n} goed</span></div></section>`;
+    <div class="actions"><button class="btn" type="button" id="qnext" hidden>Volgende vraag →</button><span class="small">${QZ.ok} van ${QZ.n} goed</span></div></section>${voorHTML}`; wireVoor(async()=>{ $('#left').querySelector(`.choice[data-v="${q.ans}"]`).click(); });
   addBack(); wireHints($('#left'),{qh:['Zoek de indicator op in de tabel rechts.','De onderste getallen zijn de pH. Zoek de plek op de balk die bij de pH hoort.','In een omkaderd stuk verloopt de kleur: dat is het omslagtraject.']});
-  $('#left').querySelectorAll('.choice').forEach(b=>b.onclick=()=>{ const ok=b.dataset.v===q.ans; QZ.n++; if(ok) QZ.ok++;
+  $('#left').querySelectorAll('.choice').forEach(b=>b.onclick=()=>{ const ok=b.dataset.v===q.ans; QZ.n++; if(ok&&!VOOR) QZ.ok++; $('#voorwrap').hidden=true;
     $('#left').querySelectorAll('.choice').forEach(x=>{ x.disabled=true; if(x.dataset.v===q.ans) x.classList.add('ok'); }); if(!ok) b.classList.add('no');
     fb('#qfb',ok?'good':'bad',(ok?'<b>Goed!</b> ':'<b>Niet goed.</b> ')+q.why); $('#qnext').hidden=false; $('#qnext').onclick=renderQuiz; $('#qnext').focus(); });
 }
+
+/* ============================================================
+   DOE ALLES VOOR: de app maakt de oefening af, stap voor stap.
+   Wat is voorgedaan telt niet mee voor de voortgang.
+   ============================================================ */
+let VOOR=null;
+const voorHTML=`<div class="actions" id="voorwrap"><button class="btn sec" type="button" id="voor">▶ Doe alles voor</button><span class="small">Dit telt dan niet mee.</span></div>`;
+function wireVoor(doe){ $('#voor').onclick=async()=>{
+  if(VOOR) return; const ik=VOOR={}; const knop=()=>{ const b=$('#voor'); if(b){ b.disabled=true; b.textContent='Kijk mee …'; } }; knop();
+  const stop=()=>{ if(VOOR!==ik||tab!=='oefen') throw ik; };
+  const wacht=async ms=>{ await new Promise(ok=>window.OefenlabAnimatie.timeout(ok,reduced?0:ms)); stop(); };
+  const klik=async(sel,ms=1400)=>{ $(sel).click(); await wacht(ms); };
+  const vul=async(id,t)=>{ const e=$('#'+id); e.value=t; e.dispatchEvent(new Event('input')); await wacht(700); };
+  try{ await doe({wacht,klik,vul,
+      opnieuw:async render=>{ render(); VOOR=ik; knop(); await wacht(600); },
+      titreer:async ind=>{ const E=veq(T); while(T.vB<E*0.9){ addVolume(Math.min(0.5,E*0.9-T.vB+0.01)); await wacht(150); } while(pHof(T,T.vB)<endPH(ind)){ addVolume(0.05); await wacht(320); } await wacht(900); }});
+    const w=$('#voorwrap'); if(w) w.hidden=true;
+  }catch(e){ if(e!==ik) throw e; }
+  finally{ if(VOOR===ik&&!RSOORT[OEF]) VOOR=null; } }; }
+async function voorT1({klik,vul,opnieuw,titreer}){
+  await opnieuw(()=>{ S1=null; renderT1(); });
+  await klik('#ip1 [data-i="broomthymolblauw"]',2600);
+  await vul('b1',nl(T.begin)); await klik('#c2'); await titreer(T.ind); await klik('#c3');
+  await vul('e1',nl(level())); await klik('#c4'); const v=S1.e-S1.b; await vul('v1',nl(v)); await klik('#c5');
+  await vul('m1',nl(.1*v,3)); await vul('m2',nl(.1*v,3)); await vul('m3',nl(.01*v,4)); await klik('#c6',0);
+}
+async function voorT2({klik,vul,opnieuw,titreer}){
+  await opnieuw(()=>{ S2=S2?{c0:S2.c0,phase:'verd',runs:[]}:null; renderT2(); });
+  await klik('#u1 [data-p="10"]',800); await klik('#u1 [data-k="100"]',800); await klik('#cu1',2600); await klik('#u2 [data-t="20"]',1800);
+  await klik('#ip2 [data-i="broomthymolblauw"]',2600);
+  await vul('bb',nl(T.begin)); await klik('#cbb'); await titreer(T.ind); await klik('#cu4');
+  await vul('ee',nl(level())); await klik('#cee',2600);
+  const v=S2.runs[S2.runs.length-1].v, n=.1*v; for(const [k,t] of [['k1',nl(v)],['k2',nl(n,3)],['k3',nl(n,3)],['k4',nl(n/20,4)],['k5','10'],['k6',nl(n/2,3)]]) await vul(k,t);
+  await klik('#cu5',0);
+}
+
+/* ============================================================
+   RONDES VAN 6 OPGAVEN MET AFLOPENDE HULP: buret aflezen en rekenen
+   ============================================================ */
+const RONDE=6, HAAL=5, HULP=['full','medium','none'], HULPNAAM={full:'Met hulp',medium:'Minder hulp',none:'Zelfstandig'};
+const RSOORT={lees:'De buret aflezen',reken:'Rekenen met het verbruik',verd:'Rekenen met een verdunning'}, RNR={lees:2,reken:4,verd:5};
+const RVOLG={lees:['Titreren met vaste hoeveelheden',()=>{ OEF='t1'; S1=null; renderOefen(); }],reken:['Rekenen met een verdunning',()=>startRonde('verd')],verd:['Een onbekend zuur',()=>{ OEF='t2'; S2=null; renderOefen(); }]};
+let R=null;
+const kies=l=>l[Math.random()*l.length|0], r2=x=>Math.round(x*100)/100;
+function startRonde(soort){ OEF=soort; R={soort,i:0,uit:[],hulp:'full',reeks:0,q:null}; R.q=maakOpgave(); renderOefen(); window.scrollTo({top:0}); }
+function maakOpgave(){
+  const basis={mist:0,klaar:false,bekeken:false,melding:'',velden:{}};
+  if(R.soort==='lees'){ const b=r2(.1+Math.random()*3); const e=r2(b+6+Math.random()*34);
+    return Object.assign(basis,R.i<3?{soort:'stand',stand:R.i%2?e:b}:{soort:'verbruik',b,e}); }
+  // rekenen: kies de meting zo dat de buret (50 mL) genoeg is
+  let o; do{ const verd=R.soort==='verd', cB=kies([0.050,0.100,0.200]), vt=kies([10,20,25]), [P,K]=verd?kies([[5,50],[10,100],[10,250],[5,100],[25,250],[10,50],[25,100]]):[1,1];
+    const c=verd?0.4+Math.random()*1.4:0.04+Math.random()*0.2, v=r2(Math.round(c*P/K*vt/cB/.05)*.05), b=r2(.1+Math.random()*1.8);
+    o={soort:R.soort,cB,vt,P,K,b,e:r2(b+v),v}; }while(o.v<8||o.v>40);
+  return Object.assign(basis,o);
+}
+/* de regels van een opgave: goede waarde, marge, uitleg en veelgemaakte fouten */
+function regels(q){
+  const stand=(id,l,L)=>({id,label:l,eenheid:'mL',goed:L,tekst:nl(L),ok:v=>near(v,L,.03),hulp:'onderkant van de meniscus, twee decimalen',
+    fouten:[[v=>near(v,L-.12,.03),'Je las af bij de rand. Lees af bij de <b>onderkant</b> van de gebogen vloeistofrand.'],[v=>!near(v,L,.15)&&(near(v,Math.ceil(L)-(L-Math.floor(L)),.05)||near(v,Math.floor(L)-(L-Math.floor(L)),.05)),'Let op de richting: in een buret worden de getallen naar <b>beneden</b> groter.'],[v=>near(v,L,.15),'Bijna. Elk streepje is 0,1 mL. Schat de tweede decimaal.']],
+    uitleg:'Zoek het hele getal boven de vloeistofrand. Tel daarna de streepjes naar beneden.'});
+  if(q.soort==='stand') return [stand('rs','stand van de buret',q.stand)];
+  const v=r2(q.e-q.b), reken=(id,label,eenheid,goed,d,hulp,fouten,uitleg)=>({id,label,eenheid,goed,tekst:nl(goed,d),ok:x=>rel(x,goed,.015),hulp,fouten,uitleg});
+  const verbr={id:'rv',label:'verbruik natronloog',eenheid:'mL',goed:v,tekst:nl(v),ok:x=>near(x,v,q.soort==='verbruik'?.06:.015),hulp:'eindstand − beginstand',fouten:[[x=>near(x,-v,.06),'Andersom: eindstand min beginstand.'],[x=>near(x,q.e,.02)&&q.b>.07,'Dat is de eindstand. Trek de beginstand er nog af.']],uitleg:'Verbruik = eindstand − beginstand.'};
+  if(q.soort==='verbruik') return [stand('rb','beginstand',q.b),stand('re','eindstand',q.e),verbr];
+  const n=q.cB*v, c1=n/q.vt, f=q.K/q.P, l=[verbr,
+    reken('rn','hoeveelheid OH⁻','mmol',n,3,'concentratie natronloog × verbruik',[[x=>rel(x,n/1000,.02),'Dat is in mol. mol/L × mL geeft <b>mmol</b>.'],[x=>rel(x,q.cB*q.e,.005),'Gebruik het verbruik, niet de eindstand.'],[x=>rel(x,v/q.cB,.02),'Vermenigvuldigen, niet delen.']],`mmol OH⁻ = ${nl(q.cB,3)} mol/L × verbruik in mL.`),
+    reken('rh','hoeveelheid H⁺','mmol',n,3,'evenveel als OH⁻',[],'H⁺ + OH⁻ → H₂O. De verhouding is 1 : 1, dus evenveel mmol H⁺ als OH⁻.'),
+    reken('rc',q.soort==='verd'?'concentratie verdund zoutzuur':'concentratie zoutzuur','mol/L',c1,4,'mmol H⁺ : mL zoutzuur in de erlenmeyer',[[x=>rel(x,n*q.vt,.02),'Delen door het volume, niet vermenigvuldigen.'],[x=>rel(x,n/v,.01)&&!rel(c1,q.cB,.015),'Je deelde door het volume natronloog. Deel door het volume zoutzuur.']],`Deel het aantal mmol H⁺ door ${q.vt} mL.`)];
+  if(q.soort==='verd') l.push(
+    reken('rf','verdunningsfactor','',f,1,'volume maatkolf : volume pipet',[[x=>rel(x,1/f,.01),'Andersom: volume maatkolf gedeeld door volume pipet.']],`Verdunningsfactor = ${q.K} mL / ${q.P} mL.`),
+    reken('r0','concentratie zoutzuur in de fles','mol/L',c1*f,3,'concentratie verdund × verdunningsfactor',[[x=>rel(x,c1/f,.02),'De oplossing in de fles was sterker. Vermenigvuldig met de verdunningsfactor.'],[x=>rel(x,c1,.015),'Dat is de concentratie van de verdunde oplossing. Reken nog terug naar de fles.']],'Concentratie in de fles = concentratie verdund × verdunningsfactor.'));
+  return l;
+}
+/* zelfstandig: alleen het eindantwoord invullen */
+const zichtbaar=q=>{ const l=regels(q); return q.hulp==='none'&&l.length>1?l.slice(-1):l; };
+function renderRonde(){
+  if(R.i>=RONDE) return rondeKlaar();
+  const q=R.q; q.hulp=q.hulp||R.hulp; const l=zichtbaar(q), lees=q.soort==='stand'||q.soort==='verbruik', full=q.hulp==='full';
+  if(lees){ showApparatus(false); document.body.classList.add('opstelling');
+    const z=(L,t)=>`<figure>${zoomSVG(L,full)}<figcaption>${t}</figcaption></figure>`;
+    $('#right').innerHTML=`<div class="card"><div class="zlabel">Vergroting buret</div><div class="zooms">${q.soort==='stand'?z(q.stand,'stand'):z(q.b,'beginstand')+z(q.e,'eindstand')}</div>${full?'<p class="small">De stippellijn loopt langs de onderkant van de meniscus.</p>':''}</div>`;
+  } else { showApparatus(true,{controls:false});
+    T=newTitration({cA:q.cB*q.v/q.vt,vA:q.vt,cB:q.cB,begin:q.b,vB:q.v,ind:'methylrood',locked:true,mode:1}); $('#flaskLbl').textContent=`${q.vt},00 mL zoutzuur`; initFlaskBox(); drawApp(); }
+  bezig(true);
+  const vraag={stand:'Lees de stand van de buret af',verbruik:'Lees twee keer af en bereken het verbruik',reken:'Bereken de concentratie van het zoutzuur',verd:'Bereken de concentratie van het zoutzuur in de fles'}[q.soort];
+  const feiten=lees?(q.soort==='stand'?'<span>twee decimalen</span>':'<span>begin van de titratie en eindpunt</span>'):
+    `${q.soort==='verd'?`<span>verdund: <b>${q.P},00 mL</b> uit de fles in een maatkolf van <b>${q.K},0 mL</b></span>`:''}<span>erlenmeyer: <b>${q.vt},00 mL</b> ${q.soort==='verd'?'verdund ':''}zoutzuur</span><span>buret: natronloog <b>${nl(q.cB,3)} mol/L</b></span><span>beginstand <b>${nl(q.b)} mL</b>, eindstand <b>${nl(q.e)} mL</b></span>`;
+  const i=HULP.indexOf(q.hulp);
+  $('#left').innerHTML=`<div class="qhead"><span>${RNR[R.soort]}. ${RSOORT[R.soort]} · opgave ${R.i+1} van ${RONDE}</span><span class="sup">${[0,1,2].map(k=>`<i class="${k<=2-i?'on':''}"></i>`).join('')} ${HULPNAAM[q.hulp]}</span></div>
+    <div class="prompt"><div class="ask">${vraag}</div><div class="facts">${feiten}</div></div>
+    <section class="card step ${q.klaar?'done':''}" id="rstap"><div class="calc">${l.map(x=>`<div class="rij"><label>${x.label} ${inp(x.id,{ph:'',unit:x.eenheid})}</label>${full?`<span class="small">= ${x.hulp}</span>`:''}</div>`).join('')}</div>
+      ${q.hulp==='medium'?hintBox('rh',l.map(x=>x.uitleg)):''}
+      <div class="actions"><button class="btn chk" type="button" id="rok">Controleer</button><button class="link" type="button" id="rtoon" hidden>Toon het antwoord</button></div><div class="fb" id="rfb" role="status"></div></section>
+    <div class="actions" id="rnext"></div>${voorHTML}`;
+  addBack(); if(q.hulp==='medium') wireHints($('#left'),{rh:l.map(x=>x.uitleg)});
+  l.forEach(x=>{ const e=$('#'+x.id); e.setAttribute('aria-label',x.label+(x.eenheid?' in '+x.eenheid:'')); e.value=q.velden[x.id]||''; e.oninput=()=>{ q.velden[x.id]=e.value; e.classList.remove('ok','no'); }; e.onkeydown=ev=>{ if(ev.key==='Enter') $('#rok').click(); }; });
+  $('#rtoon').hidden=q.mist<3||q.klaar;
+  $('#rok').onclick=()=>{ let fout=null; for(const x of l){ const v=num(q.velden[x.id]), ok=x.ok(v), e=$('#'+x.id); e.classList.toggle('ok',ok); e.classList.toggle('no',!ok); if(!ok&&!fout) fout=[x,v]; }
+    if(!fout){ opgaveKlaar(); return; }
+    const [x,v]=fout; if(!Number.isFinite(v)){ fb('#rfb','hint',`Vul eerst in: ${x.label}.`); return; }
+    q.mist++; const f=x.fouten.find(([t])=>t(v)); fb('#rfb','bad',`<b>${x.label[0].toUpperCase()+x.label.slice(1)} klopt nog niet.</b> ${f?f[1]:q.hulp==='none'?'Schrijf de tussenstappen op en reken ze na.':x.uitleg}`); $('#rtoon').hidden=q.mist<3; };
+  $('#rtoon').onclick=()=>{ q.bekeken=true; l.forEach(x=>{ q.velden[x.id]=x.tekst; $('#'+x.id).value=x.tekst; $('#'+x.id).classList.remove('no'); }); opgaveKlaar(); };
+  wireVoor(async({vul,wacht})=>{ q.bekeken=true; for(const x of l) await vul(x.id,x.tekst); await wacht(500); $('#rok').click(); });
+  if(q.klaar) toonKlaar();
+}
+function opgaveKlaar(){ const q=R.q; if(q.klaar) return; q.klaar=true; const schoon=!q.mist&&!q.bekeken; R.uit.push(q.bekeken?'bekeken':schoon?'goed':'verbeterd');
+  const k=HULP.indexOf(R.hulp);
+  if(schoon){ if(++R.reeks>=2&&k<2){ R.hulp=HULP[k+1]; R.reeks=0; q.melding='Goed bezig. Bij de volgende opgave krijg je minder hulp.'; } }
+  else { R.reeks=0; if(k>0){ R.hulp=HULP[k-1]; q.melding='Bij de volgende opgave krijg je weer meer hulp.'; } }
+  toonKlaar(); }
+function toonKlaar(){ const q=R.q, alles=regels(q); done('rstap'); $('#voorwrap').hidden=true; $('#rtoon').hidden=true;
+  const som=q.soort==='stand'?`De stand is ${nl(q.stand)} mL.`:q.soort==='verbruik'?`${nl(q.e)} − ${nl(q.b)} = ${nl(q.e-q.b)} mL.`:
+    `${nl(q.cB,3)} × ${nl(q.v)} = ${nl(q.cB*q.v,3)} mmol OH⁻, dus ook ${nl(q.cB*q.v,3)} mmol H⁺. ${nl(q.cB*q.v,3)} / ${q.vt},00 = ${nl(q.cB*q.v/q.vt,4)} mol/L.${q.soort==='verd'?` Verdunningsfactor ${q.K} / ${q.P} = ${nl(q.K/q.P,1)}. ${nl(q.cB*q.v/q.vt,4)} × ${nl(q.K/q.P,1)} = ${alles[alles.length-1].tekst} mol/L.`:''}`;
+  fb('#rfb',q.bekeken?'info':'good',`<b>${q.bekeken?'Zo doe je het.':'Klopt!'}</b> ${som}`);
+  $('#rnext').innerHTML=`${q.melding?`<div class="fb info" style="flex-basis:100%">${q.melding}</div>`:''}<button class="btn" type="button" id="rvolg">${R.i+1<RONDE?'Volgende opgave →':'Bekijk je resultaat'}</button>`;
+  $('#rvolg').onclick=()=>{ VOOR=null; R.i++; R.q=R.i<RONDE?maakOpgave():null; renderOefen(); window.scrollTo({top:0}); }; $('#rvolg').focus({preventScroll:true}); }
+function rondeKlaar(){ showApparatus(false); const n=t=>R.uit.filter(x=>x===t).length, g=n('goed'), gehaald=g>=HAAL, s=R.soort; PROGT[s]=Math.max(PROGT[s]??0,g); saveJ('titreerlab-voortgang',PROGT);
+  $('#right').innerHTML='';
+  $('#left').innerHTML=`<section class="card"><h2>Resultaat</h2><div class="sumgrid"><div><b>${g}</b>foutloos</div><div><b>${n('verbeterd')}</b>na verbeteren</div><div><b>${n('bekeken')}</b>antwoord bekeken</div></div>
+    <div class="fb ${gehaald?'good':'info'}">${gehaald?'<b>Gehaald!</b> Ga door met het volgende onderdeel.':`Nog niet gehaald. Je hebt ${HAAL} van de ${RONDE} foutloos nodig. Oefen dit onderdeel nog een keer.`}</div>
+    <div class="actions"><button class="btn ${gehaald?'':'sec'}" type="button" id="rdoor">${RVOLG[s][0]} →</button><button class="btn ${gehaald?'sec':''}" type="button" id="rnog">Nog een keer</button></div></section>`;
+  addBack(); $('#rdoor').onclick=RVOLG[s][1]; $('#rnog').onclick=()=>startRonde(s); }
 
 /* ============================================================
    VRIJ PROBEREN: indicatoren opzoeken en vrij titreren
@@ -854,12 +990,12 @@ function renderVrij(){
 }
 function renderVrijTitreren(head){
   showApparatus(true);
-  $('#left').innerHTML=head+`<section class="card settings2"><h2>Vrij titreren</h2>
+  $('#left').innerHTML=head+`<section class="card settings2"><div class="kop"><h2>Vrij titreren</h2><details class="info"><summary aria-label="Wat kun je uitproberen?"><span aria-hidden="true">?</span></summary><div><p>Neem twee keer zoveel zoutzuur. Hoeveel natronloog heb je dan nodig?</p><p>Kies een andere indicator. Slaat de kleur dan eerder of later om?</p><p>Zet de pH-meter uit en probeer het eindpunt alleen aan de kleur te zien.</p></div></details></div>
     <p style="margin:0">Kies een indicator en een hoeveelheid zoutzuur. Titreer zo snel of zo voorzichtig als je wilt. De pH-meter en de grafiek laten zien wat er gebeurt.</p>
     <div class="pick"><b style="width:100%">Zoutzuur</b>${[0.05,0.1,0.2].map(c=>`<button class="choice small3 ${VT.cA===c?'sel':''}" type="button" data-c="${c}">${nl(c,3)} mol/L</button>`).join('')}</div>
     <div class="pick"><b style="width:100%">Hoeveelheid zoutzuur</b>${[5,10,20].map(v=>`<button class="choice small3 ${VT.vA===v?'sel':''}" type="button" data-va="${v}">${v} mL</button>`).join('')}</div>
     <b>Indicator</b>${indPicker('ipv')}
-    <label class="chk"><input type="checkbox" id="vmeter" ${showMeter?'checked':''}> pH-meter tonen</label>
+    <label class="chk"><input type="checkbox" id="vmeter" ${METER.vrij?'checked':''}> pH-meter tonen</label>
     <div class="actions"><button class="btn sec" type="button" id="vnew">Opnieuw vullen</button></div>
     <div class="fb info" id="vinfo"></div></section>`;
   const start=()=>{ T=newTitration({cA:VT.cA,vA:VT.vA,cB:0.100,begin:0.50,ind:VT.ind,locked:false,mode:3}); T.log=[[0,pHof(T,0)]];
@@ -869,9 +1005,8 @@ function renderVrijTitreren(head){
   $('#left').querySelectorAll('[data-va]').forEach(b=>b.onclick=()=>{ VT.vA=+b.dataset.va; renderVrij(); });
   wirePicker('ipv',id=>{ VT.ind=id; if(T){ T.ind=id; drawApp(); drawLive(); } });
   const sel=$('#ipv [data-i="'+VT.ind+'"]'); if(sel) sel.classList.add('sel');
-  $('#vmeter').onchange=e=>{ showMeter=e.target.checked; $('#meterToggle').checked=showMeter; drawApp(); };
+  $('#vmeter').onchange=e=>{ METER.vrij=e.target.checked; drawApp(); };
   $('#vnew').onclick=start;
-  if(!showMeter){ showMeter=true; $('#vmeter').checked=true; $('#meterToggle').checked=true; }
   start();
 }
 /* grafiek van de metingen tot nu toe */
@@ -891,7 +1026,8 @@ function drawLive(){
 
 /* ---------- stap-voor-stap: zo titreer je ---------- */
 function tWalkState(o){ T=newTitration(Object.assign({cA:0.100,vA:10,cB:0.100,begin:0.50,ind:'broomthymolblauw',locked:true,mode:1},o)); T.log=[[0,pHof(T,0)]]; $('#flaskLbl').textContent=T.vA>0?'10,00 mL zoutzuur':'leeg'; initFlaskBox(); drawApp(); }
-function vEnd(){ const t=newTitration({cA:0.1,vA:10,cB:0.1}); let v=9; while(pHof(t,v)<endPH('broomthymolblauw')) v=Math.round((v+0.05)*100)/100; return v; }
+const BLAUW=7.6; // vanaf deze pH is broomthymolblauw echt blauw
+function vEnd(){ const t=newTitration({cA:0.1,vA:10,cB:0.1}); let v=9; while(pHof(t,v)<BLAUW) v=Math.round((v+0.05)*100)/100; return v; }
 function pulseZoom(){ const z=$('#zoomwrap'); if(!z) return; z.classList.remove('pulse'); void z.offsetWidth; z.classList.add('pulse'); }
 function TL_WALK(){
   const ve=vEnd(), eind=0.50+ve, n=0.1*ve, c=n/10;
@@ -902,11 +1038,11 @@ function TL_WALK(){
      go:()=>{ tWalkState({}); drawCurve(); }},
     {t:'3. Lees de beginstand af',h:'<p>De buret is gevuld met natronloog (0,100 mol/L). Lees af bij de <b>onderkant van de meniscus</b>, in twee decimalen:</p><p class="wbig">0,50 mL</p>',
      go:()=>{ tWalkState({}); drawCurve(); pulseZoom(); }},
-    {t:'4. Titreer eerst vlot',h:'<p>Draai de kraan open. Je verwacht ongeveer 10 mL nodig te hebben. Laat eerst ongeveer <b>9 mL</b> snel lopen en zwenk de erlenmeyer.</p><p>Elke OH⁻ pakt een H⁺: er ontstaat water. Kijk rechts in de deeltjes.</p>',dur:7,
+    {t:'4. Titreer eerst vlot',h:'<p>Draai de kraan open. Je verwacht ongeveer 10 mL nodig te hebben. Laat eerst ongeveer <b>9 mL</b> snel lopen en zwenk de erlenmeyer.</p><p>Elke OH⁻ pakt een H⁺: er ontstaat water. Kijk naar de deeltjes onder de buret.</p>',dur:7,
      go:tok=>{ tWalkState({locked:false}); T.flow=true; const iv=window.OefenlabAnimatie.interval(()=>{ if(tok!==WALK.token||!T){ window.OefenlabAnimatie.clear(iv); if(T) T.flow=false; return; } drawCurve(); if(T.vB>=9){ T.flow=false; T.locked=true; window.OefenlabAnimatie.clear(iv); } },100); if(reduced){ T.flow=false; T.vB=9; T.locked=true; drawApp(); drawCurve(); } }},
     {t:'5. De laatste milliliter: druppel voor druppel',h:'<p>Nu één druppel tegelijk, en zwenken na elke druppel. Waar de druppel valt, kleurt de oplossing even blauw. Die kleur verdwijnt steeds langzamer: je bent dicht bij het eindpunt.</p>',dur:13,
      go:tok=>{ tWalkState({locked:false}); T.vB=9; T.log.push([9,pHof(T,9)]); drawApp(); drawCurve();
-       const iv=window.OefenlabAnimatie.interval(()=>{ if(tok!==WALK.token||!T){ window.OefenlabAnimatie.clear(iv); return; } if(pHof(T,T.vB)>=endPH('broomthymolblauw')){ window.OefenlabAnimatie.clear(iv); T.locked=true; return; } addVolume(0.05); drawCurve(); },reduced?5:550); }},
+       const iv=window.OefenlabAnimatie.interval(()=>{ if(tok!==WALK.token||!T){ window.OefenlabAnimatie.clear(iv); return; } if(pHof(T,T.vB)>=BLAUW){ window.OefenlabAnimatie.clear(iv); T.locked=true; return; } addVolume(0.05); drawCurve(); },reduced?5:550); }},
     {t:'6. Eindpunt: de kleur blijft',h:'<p>Na één druppel blijft de oplossing <b>blauw</b>, ook na zwenken. Stop! Dit is het eindpunt. In de grafiek zie je de sprong: één druppel en de pH schiet omhoog.</p>',
      go:()=>{ tWalkState({}); T.vB=ve; drawApp(); drawCurve(); }},
     {t:'7. Lees de eindstand af en reken',h:`<p>Eindstand: <b>${nl(eind)} mL</b>. Verbruik = ${nl(eind)} − 0,50 = <b>${nl(ve)} mL</b>.</p>
@@ -922,10 +1058,10 @@ let tab='vrij';
 function setTab(t){ WALK.stop&&WALK.stop(); tab=t; document.querySelectorAll('nav.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t)); if(T){ T.flow=false; T.locked=true; }
   ({oefen:renderOefen,vrij:renderVrij,uitleg:renderUitleg})[t](); window.scrollTo({top:0}); }
 document.querySelectorAll('nav.tabs button').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
-$('#meterToggle').onchange=e=>{ showMeter=e.target.checked; drawApp(); };
+$('#meterToggle').onchange=e=>{ METER.docent=e.target.checked; drawApp(); };
 setTab(TABS[new URLSearchParams(location.search).get('tab')]||'vrij');
-OefenlabAnimatie.restart=()=>{if(tab==='uitleg'){OefenlabAnimatie.walkRestart?.();}else if(document.querySelector('#vnew'))document.querySelector('#vnew').click();else if(T){T.vB=0;T.log=[];T.dropSerial=0;T.dropRemainder=0;T.flow=false;drawApp();}};
-window.TL={scene:()=>({level:level(),volume:T.vA+WATER+T.vB,color:$('#flaskLiq')?.getAttribute('fill'),serial:T.dropSerial||0,identity:T}),getIndicatorPH:()=>lookPH,setTab,OEF:()=>OEF,IND,colorAt,pHof,veq,T:()=>T,S1:()=>S1,S2:()=>S2,addVolume,level};
+OefenlabAnimatie.restart=()=>{if(tab==='uitleg'){OefenlabAnimatie.walkRestart?.();}else if(tab==='oefen'){ if(OEF==='t1') $('#r3').click(); else if(OEF==='t2'&&S2.ind) $('#ru4').click(); }else if(document.querySelector('#vnew'))document.querySelector('#vnew').click();else if(T){T.vB=0;T.log=[];T.dropSerial=0;T.dropRemainder=0;T.flow=false;drawApp();}};
+window.TL={scene:()=>({level:level(),volume:T.vA+WATER+T.vB,color:$('#flaskLiq')?.getAttribute('fill'),serial:T.dropSerial||0,identity:T}),getIndicatorPH:()=>lookPH,setTab,OEF:()=>OEF,IND,colorAt,pHof,veq,T:()=>T,R:()=>R,regels,zichtbaar,indAdvice,PROGT:()=>PROGT,S1:()=>S1,S2:()=>S2,addVolume,level};
 
 </script>
 
