@@ -8525,7 +8525,8 @@
     "url": null,
     "type": "verbeterd",
     "prs": [
-      1741, 1743
+      1741,
+      1743
     ],
     "status": "concept",
     "publicatiebewijs": null,
@@ -8619,6 +8620,41 @@
       "biologie/bloedsomloop/bloedsomlooplab.html",
       "biologie/bloedsomloop/beelden/bloed-centrifuge.webp",
       "biologie/bloedsomloop/beelden/bloed-uitstrijkje.webp"
+    ]
+  },
+  {
+    "id": "statische-lesbeelden-ronde-twee",
+    "publicatiedatum": null,
+    "titel": "Nieuwe praktijkbeelden bij biologie, scheikunde, natuurkunde en Boerenlab",
+    "omschrijving": "Bekijk gedetailleerde beelden van lever, nieren, EHBO en AED, echte foto’s bij stoffen en chromatografie, en waterdruppels op een tulpenblad. De beheerkaarten in Boerenlab Sahel zijn groter en duidelijker. Schema’s, bediening en meetwaarden blijven behouden.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Statische lesbeelden tweede ronde",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1751
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/boerenlab-sahel.html",
+      "natuurkunde/gaslab.html",
+      "natuurkunde/materialenlab.html",
+      "scheikunde/deeltjeslab.html",
+      "scheikunde/meetlab.html",
+      "scheikunde/scheidingslab.html",
+      "scheikunde/stoffenlab.html",
+      "natuurkunde/materialen-beelden/tulpenblad-druppels.webp",
+      "scheikunde/analyse/app.js",
+      "scheikunde/analyse/index.html",
+      "scheikunde/analyse/beelden/papierchromatografie-inkt.webp",
+      "biologie/bloedsomloop/bloedsomloop-app.js",
+      "biologie/bloedsomloop/bloedsomlooplab.html",
+      "biologie/bloedsomloop/beelden/lever-poortader.webp",
+      "biologie/bloedsomloop/beelden/nieren-urinewegen.webp",
+      "biologie/bloedsomloop/beelden/verbanddoos-praktijk.webp",
+      "biologie/bloedsomloop/beelden/aed-apparaat.webp"
     ]
   }
 ]

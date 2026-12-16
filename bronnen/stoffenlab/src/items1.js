@@ -57,7 +57,33 @@ const STOF=[
 const EKEYS={kleur:'kleur',fase:'fase bij kamertemperatuur',geur:'geur',brand:'brandbaarheid',stroom:'stroom geleiden',mag:'magnetisch',opl:'oplosbaarheid in water',door:'doorzichtigheid'};
 const stFase=s=>s.s==='korrels'?'vast':s.s;
 const val=(s,k)=>k==='fase'?stFase(s):s[k];
-function stofCard(s,{props=null,big=false,foto=true}={}){ return `<figure class="stofkaart${big?' big':''}" data-stof-voorbeeld="${big&&foto?esc(s.n):''}">${foto&&typeof FOTO!=='undefined'&&FOTO[s.n]?`<img class="stoffoto" src="${FOTO[s.n]}" alt="foto van ${esc(s.n)}" width="${big?150:110}" height="${big?150:110}">`:jarSVG(s.c,s.s,{w:big?96:70})}<figcaption><b>${esc(s.n)}</b>${props?`<span class="small">${props.map(k=>esc(val(s,k))).join(' · ')}</span>`:''}</figcaption></figure>`; }
+// Bestaande, goedgekeurde foto's uit de genummerde stoffenreeks van Jan Tiemen Reinders.
+const STOFMONSTERS = {
+  koper: ['04','Roodbruin kopervijlsel onder in een reageerbuis'],
+  terpentine: ['05','Kleurloze vloeistof in een reageerbuis'],
+  zand: ['07','Lichtgele zandkorrels onder in een reageerbuis'],
+  keukenzout: ['09','Witte zoutkorrels onder in een reageerbuis'],
+  olie: ['14','Lichtgele olijfolie in een reageerbuis','Voorbeeld: olijfolie'],
+  ijzer: ['16','IJzerpoeder onder in een reageerbuis'],
+};
+document.addEventListener('error', event => {
+  const img = event.target;
+  if (!img.classList?.contains('stofmonsterfoto')) return;
+  const kaart = img.closest('.stofkaart');
+  kaart?.querySelector('.stofmonsterreserve')?.removeAttribute('hidden');
+  kaart?.querySelector('.stofmonsterbron')?.remove();
+  img.remove();
+}, true);
+function stofCard(s,{props=null,big=false,foto=true}={}) {
+  // Blijf bij een schema in antwoordknoppen en bij kleine vergelijkingen om geen visuele hints te geven.
+  const monster = window.APP_ID==='stoffenlab' && big && foto ? STOFMONSTERS[s.n] : null;
+  const beeld = monster
+    ? `<img class="stoffoto stofmonsterfoto" src="../img/stoffen/fotos/stof-buis-${monster[0]}.webp" alt="${esc(monster[1])}" width="150" height="130" decoding="async"><span class="stofmonsterreserve" hidden>${jarSVG(s.c,s.s,{w:96})}</span>`
+    : foto && typeof FOTO!=='undefined' && FOTO[s.n]
+      ? `<img class="stoffoto" src="${FOTO[s.n]}" alt="foto van ${esc(s.n)}" width="${big?150:110}" height="${big?150:110}">`
+      : jarSVG(s.c,s.s,{w:big?96:70});
+  return `<figure class="stofkaart${big?' big':''}" data-stof-voorbeeld="${big&&foto?esc(s.n):''}">${beeld}<figcaption><b>${esc(s.n)}</b>${props?`<span class="small">${props.map(k=>esc(val(s,k))).join(' · ')}</span>`:''}${monster?`<small class="stofmonsterbron">${monster[2]?esc(monster[2])+' · ':''}Foto: Jan Tiemen Reinders</small>`:''}</figcaption></figure>`;
+}
 
 GEN.eig=(sup,niv)=>{
   const v=pick(['is','is','wie','wie','samen']);
