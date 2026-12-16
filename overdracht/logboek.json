@@ -8516,5 +8516,24 @@
       "techniek/autotechnieklab/beeld.js",
       "img/autotechnieklab.jpg"
     ]
+  },
+  {
+    "id": "reactievergelijkingen-labstijl",
+    "publicatiedatum": null,
+    "titel": "Reactievergelijkingen: nieuwe vormgeving",
+    "omschrijving": "Reactievergelijkingen ziet er nu uit als de andere labs, met losse tabbladen en duidelijke kopjes. De opgaven en je voortgang zijn niet veranderd.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/reactielab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1730
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/reactielab.html"
+    ]
   }
 ]
