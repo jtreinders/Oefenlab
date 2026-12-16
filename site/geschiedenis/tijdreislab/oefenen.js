@@ -107,6 +107,15 @@ const kaartLezen = [
       hint:'Zoek de streeplijn van 1648 om de Republiek. Welke cirkel ligt daarbinnen?',
       why:'Breda lag in 1648 in de Republiek. Antwerpen, Gent, Brugge, Ieper en Venlo hoorden in 1648 bij de Spaanse Nederlanden.'}]
   },
+  has(1648) && region(1648,'Mogolrijk') && {
+    title:'Tegelijk in de wereld',setup:'Je ziet de wereld in 1648, het jaar van de Vrede van Münster.',
+    state:at(find(1648),'wereld','power'),
+    steps:[{kind:'keuze',prompt:'In hetzelfde jaar werd in India een nieuwe hoofdstad klaar. In welk rijk lag die stad?',
+      answers:[opt('Het Mogolrijk'),opt('Het Ottomaanse Rijk','Het Ottomaanse Rijk lag rond de Middellandse Zee en in het Midden-Oosten, niet in India.'),
+        opt('Het Perzië van de Safaviden','Perzië lag ten westen van India. Kijk naar het vlak over India.')],correct:0,
+      hint:'Zoek India op de wereldkaart. Welk vlak ligt daar?',
+      why:'In 1648 was Shahjahanabad in Delhi klaar: de nieuwe hoofdstad van het Mogolrijk.'}]
+  },
   has(125) && klik(125,'lage','power',{
     title:'De Romeinse grens',setup:'Je ziet de Lage Landen rond het jaar 125. Er staan drie letters op de kaart.',
     prompt:'Klik het gebied dat rond 125 binnen het Romeinse Rijk lag.',

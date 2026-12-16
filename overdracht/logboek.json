@@ -8342,5 +8342,27 @@
     "bewijsbestanden": [
       "scheikunde/formulelab.html"
     ]
+  },
+  {
+    "id": "grenzen-wereld-proef",
+    "publicatiedatum": null,
+    "titel": "Grenzen door de tijd: rijken buiten Europa in 1579 en 1648",
+    "omschrijving": "Op de wereldkaart van 1579 en 1648 staan nu ook het Ottomaanse Rijk, Perzië, het Mogolrijk, Japan en Ming-China. Nieuwe plaatsen zijn onder andere Beijing, Dejima en Delhi. Een nieuwe oefenvraag laat zien wat er in 1648 tegelijk in India gebeurde. De legenda toont alleen gebieden die in beeld zijn.",
+    "vak": "geschiedenis",
+    "lab": "geschiedenis/tijdreislab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1728
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "geschiedenis/tijdreislab/atlas.js",
+      "geschiedenis/tijdreislab/app.js",
+      "geschiedenis/tijdreislab/grenzen.js",
+      "geschiedenis/tijdreislab/oefenen.js"
+    ]
   }
 ]
