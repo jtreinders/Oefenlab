@@ -8319,15 +8319,16 @@
   {
     "id": "formules-namen-labstijl",
     "publicatiedatum": null,
-    "titel": "Formules en namen: nieuwe vormgeving",
-    "omschrijving": "Formules en namen ziet er nu uit als de andere labs, met losse tabbladen en duidelijke kopjes. De opgaven en je voortgang zijn niet veranderd.",
+    "titel": "Formules en namen: nieuwe vormgeving en meer hulp",
+    "omschrijving": "Formules en namen ziet er nu uit als de andere labs. Met Doe alles voor maakt de app een vraag stap voor stap af, en je krijgt betere feedback bij namen als kooldioxide.",
     "vak": "scheikunde",
     "lab": "scheikunde/formulelab.html",
     "onderdeel": null,
     "url": null,
     "type": "verbeterd",
     "prs": [
-      1726
+      1726,
+      1729
     ],
     "status": "concept",
     "publicatiebewijs": null,
