@@ -8576,15 +8576,15 @@
   {
     "id": "indicatoren-binas",
     "publicatiedatum": null,
-    "titel": "Buffers: lakmoes en methyloranje volgens Binas",
-    "omschrijving": "De indicatoren lakmoes en methyloranje veranderen nu bij dezelfde pH van kleur als in Binas.",
+    "titel": "Buffers: bewegende uitleg en beeld bij de vragen",
+    "omschrijving": "De uitleg laat nu met bewegende deeltjes zien wat een buffer doet. Bij de redeneervragen staat een beeld, en de antwoorden staan in willekeurige volgorde. De indicatoren lakmoes en methyloranje veranderen nu bij dezelfde pH van kleur als in Binas.",
     "vak": "scheikunde",
     "lab": "scheikunde/buffers/",
     "onderdeel": null,
     "url": null,
     "type": "verbeterd",
     "prs": [
-      1752
+      1752, 1763
     ],
     "status": "concept",
     "publicatiebewijs": null,

@@ -8,50 +8,33 @@ import {drawStructures} from "./structuren.js";
 import {makeQuestion,checkAnswer} from "./rekenleerpad.js";
 import {cases,grade} from "./verdieping.js";
 import {maakExamenopgave,beoordeelGetal,volgendeHulpniveau,examenStappen} from "./examenopgaven.js";
-import {trekRedeneervraag,beoordeelRedenering} from "./redeneren.js";
+import {volgorde} from "./schudden.js";
+import {startUitleg} from "./uitleg-ui.js";
+import {startRedeneren} from "./redeneer-ui.js";
+import {maakVoordoen,alsAntwoord} from "./voordoen.js";
 import {makeCombinedCase,gradeCombinedStep} from "./gecombineerde-casus.js";
 (()=>{'use strict';
 const $=id=>document.getElementById(id), f=n=>Number(n).toFixed(2).replace('.',',');
 let saved={};try{saved=JSON.parse(localStorage.getItem('buffers_voortgang')||'{}')||{}}catch{}
 function saveProgress(){try{localStorage.setItem('buffers_voortgang',JSON.stringify({good:counters.good,total:counters.total,examLevel,examHistory,levelHistory}))}catch{}}
-const steps=[
-['Herken het bufferpaar','Een buffer bestaat hier uit een zwak zuur HZ en zijn geconjugeerde base Z⁻. Beide zijn in een merkbare hoeveelheid aanwezig.','HZ + H₂O ⇌ Z⁻ + H₃O⁺'],
-['Schrijf de evenwichtsvoorwaarde op','Gebruik de zuurconstante voor de reactie van het zwakke zuur met water.','Kz = [Z⁻] × [H₃O⁺] / [HZ]'],
-['Stel de gezochte grootheid vrij','Bepaal de evenwichtsconcentratie oxoniumionen uit Kz en de verhouding zuur : base.','[H₃O⁺] = Kz × [HZ] / [Z⁻]'],
-['Bereken de pH','Neem de negatieve logaritme van [H₃O⁺]. Bij gelijke concentraties geldt bij benadering pH = pKz.','pH = −log[H₃O⁺]'],
-['Controleer de voorwaarden','Controleer of de buffercomponenten beide aanwezig zijn. Bij toevoeging van veel zuur of base kan de buffer uitgeput raken.','Bij toevoeging van H₃O⁺: Z⁻ → HZ; bij OH⁻: HZ → Z⁻']
-];let step=0;
-function showStep(){const s=steps[step];$('stappen-teller').textContent=`Stap ${step+1} van ${steps.length}`;$('stap-titel').textContent=s[0];$('stap-tekst').textContent=s[1];$('stap-formule').textContent=s[2];$('vorige').disabled=step===0;$('volgende').disabled=step===steps.length-1}
-$('vorige').onclick=()=>{step=Math.max(0,step-1);showStep()};$('volgende').onclick=()=>{step=Math.min(steps.length-1,step+1);showStep()};showStep();
-document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>(x.classList.toggle('active',x===b),x.setAttribute('aria-selected',String(x===b))));['uitleg','oefenwerk','proberen'].forEach(id=>$(id).classList.toggle('hidden',id!==(b.dataset.tab==='oefenen'?'oefenwerk':b.dataset.tab)));window.dispatchEvent(new Event('buffers-tab'))});
+function kiesTab(naam){document.querySelectorAll('[data-tab]').forEach(x=>x.setAttribute('aria-selected',String(x.dataset.tab===naam)));['uitleg','oefenwerk','proberen'].forEach(id=>$(id).classList.toggle('hidden',id!==(naam==='oefenen'?'oefenwerk':naam)));window.dispatchEvent(new Event('buffers-tab'));}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>kiesTab(b.dataset.tab));
 document.querySelectorAll('[data-ga-naar]').forEach(b=>b.onclick=()=>{document.querySelector(`[data-tab="${b.dataset.gaNaar}"]`).click();window.scrollTo({top:0});});
-let q, qIndex=0, help=0, attempts=0;const counters={good:Number.isSafeInteger(saved.good)&&saved.good>=0?saved.good:0,total:Number.isSafeInteger(saved.total)&&saved.total>=0?saved.total:0};
-function nextQuestion(){q=makeQuestion(Number($('niveau').value));qIndex++;help=0;attempts=0;$('controleer').disabled=false;$('vraagnummer').textContent=`Vraag ${qIndex} · ${counters.good} goed van ${counters.total} beoordeeld`;$('vraagtekst').textContent=q.question;$('antwoord').value='';$('oefen-feedback').textContent='';$('hulpstappen').classList.add('hidden');$('hulpstappen').textContent='';}
+let q, qIndex=0, help=0, attempts=0, voorgedaan=false;const counters={good:Number.isSafeInteger(saved.good)&&saved.good>=0?saved.good:0,total:Number.isSafeInteger(saved.total)&&saved.total>=0?saved.total:0};
+function nextQuestion(){voorgedaan=false;$('voor-reken').disabled=false;q=makeQuestion(Number($('niveau').value));qIndex++;help=0;attempts=0;$('controleer').disabled=false;$('vraagnummer').textContent=`Vraag ${qIndex} · ${counters.good} goed van ${counters.total} beoordeeld`;$('vraagtekst').textContent=q.question;$('antwoord').value='';$('oefen-feedback').textContent='';$('hulpstappen').classList.add('hidden');$('hulpstappen').textContent='';}
 $('nieuwe-vraag').onclick=nextQuestion;$('niveau').onchange=()=>{qIndex=0;counters.good=0;counters.total=0;nextQuestion()};
 $('hint').onclick=()=>{if(help<q.steps.length){const item=q.steps[help++];$('hulpstappen').classList.remove('hidden');$('hulpstappen').textContent+=`${help}. ${item[0]}: ${item[1]}\n`;$('hulpstappen').style.whiteSpace='pre-wrap';}};
-$('controleer').onclick=()=>{const r=checkAnswer(q,$('antwoord').value);attempts++;if(r.ok){counters.good++;counters.total++;saveProgress();$('oefen-feedback').className='feedback';$('oefen-feedback').textContent=`✓ Correct. ${q.steps.at(-1)[1]} · Je gebruikte ${help} uitlegstappen. Klik op Nieuwe vraag.`;$('controleer').disabled=true;}else{$('oefen-feedback').className='feedback warn';$('oefen-feedback').textContent='! '+r.reason+(attempts>=2?' Bekijk de uitlegstappen: eerst de verhouding uit pH − pKz, daarna de totale hoeveelheid en de verdeling.':'');}};
+$('controleer').onclick=()=>{const r=checkAnswer(q,$('antwoord').value);attempts++;if(r.ok){$('voor-reken').disabled=true;if(!voorgedaan){counters.good++;counters.total++;saveProgress();}$('oefen-feedback').className='feedback';$('oefen-feedback').textContent=`✓ Correct. ${q.steps.at(-1)[1]} · Je gebruikte ${help} uitlegstappen. Klik op Nieuwe vraag.`;$('controleer').disabled=true;}else{$('oefen-feedback').className='feedback warn';$('oefen-feedback').textContent='! '+r.reason+(attempts>=2?' Bekijk de uitlegstappen: eerst de verhouding uit pH − pKz, daarna de totale hoeveelheid en de verdeling.':'');}};
 nextQuestion();
-let caseIndex=0, stageIndex=0, casusScore=0, casusHints=0;
+let caseIndex=0, stageIndex=0, casusScore=0, casusHints=0, casusVoor=false;
 const caseSel=$('casus');cases.forEach((c,i)=>{const o=document.createElement('option');o.value=i;o.textContent=c.title;caseSel.append(o)});
 function renderCase(){const c=cases[caseIndex],s=c.steps[stageIndex];$('casus-story').textContent=c.story;$('casus-count').textContent=`Stap ${stageIndex+1} van ${c.steps.length}`;$('casus-question').textContent=s.prompt+' ('+s.unit+')';$('casus-input').value='';$('casus-feedback').textContent='';$('casus-next').disabled=true;$('casus-check').disabled=false;$('casus-done').textContent='Je krijgt eerst feedback op je eigen tussenantwoord.';}
-caseSel.onchange=()=>{caseIndex=Number(caseSel.value);stageIndex=0;casusScore=0;casusHints=0;renderCase()};
+caseSel.onchange=()=>{casusVoor=false;caseIndex=Number(caseSel.value);stageIndex=0;casusScore=0;casusHints=0;renderCase()};
 $('casus-hint').onclick=()=>{casusHints++;$('casus-feedback').className='feedback';$('casus-feedback').textContent='Hint: '+cases[caseIndex].steps[stageIndex].hint};
-$('casus-check').onclick=()=>{const s=cases[caseIndex].steps[stageIndex],g=grade(s.answer,$('casus-input').value,s.unit);if(g.ok){casusScore++;$('casus-feedback').className='feedback';$('casus-feedback').textContent='Correct. '+s.explain;$('casus-next').disabled=false;$('casus-check').disabled=true}else{$('casus-feedback').className='feedback warn';$('casus-feedback').textContent='Nog niet goed. Controleer omrekeningen, verhouding en gebruikte formule. Je kunt een hint vragen.'}};
+$('casus-check').onclick=()=>{const s=cases[caseIndex].steps[stageIndex],g=grade(s.answer,$('casus-input').value,s.unit);if(g.ok){if(!casusVoor)casusScore++;$('casus-feedback').className='feedback';$('casus-feedback').textContent='Correct. '+s.explain;$('casus-next').disabled=false;$('casus-check').disabled=true}else{$('casus-feedback').className='feedback warn';$('casus-feedback').textContent='Nog niet goed. Controleer omrekeningen, verhouding en gebruikte formule. Je kunt een hint vragen.'}};
 $('casus-next').onclick=()=>{const c=cases[caseIndex];if(stageIndex<c.steps.length-1){stageIndex++;renderCase()}else{$('casus-next').disabled=true;$('casus-done').textContent=`Contextopgave afgerond. ${casusScore} tussenstappen goed; ${casusHints} hints bekeken. Kies een andere context om verder te oefenen.`}};
 renderCase();
-// Chemische redeneervragen met uitleg na antwoord, zonder onthullen vooraf.
-let redenVorige=-1, redenVraag=null, redenAantal=0, redenGoed=0;
-function nieuweRedeneervraag(){const keuze=trekRedeneervraag(Math.random,redenVorige);redenVorige=keuze.index;redenVraag=keuze.vraag;
- $('reden-titel').textContent=redenVraag.titel;$('reden-vraag').textContent=redenVraag.vraag;
- $('reden-status').textContent=`${redenGoed} goed van ${redenAantal} afgeronde vragen`;
- $('reden-feedback').textContent='';$('reden-opties').replaceChildren();$('reden-volgende').disabled=true;
- redenVraag.opties.forEach((opt,i)=>{const b=document.createElement('button');b.textContent=opt;b.onclick=()=>{
-  const result=beoordeelRedenering(redenVraag,i);redenAantal++;if(result.ok)redenGoed++;
-  $('reden-feedback').className='feedback'+(result.ok?'':' warn');$('reden-feedback').textContent=result.feedback;
-  $('reden-status').textContent=`${redenGoed} goed van ${redenAantal} afgeronde vragen`;
-  $('reden-opties').querySelectorAll('button').forEach(k=>k.disabled=true);
-  $('reden-volgende').disabled=false;};$('reden-opties').append(b);});}
-$('reden-volgende').onclick=nieuweRedeneervraag;nieuweRedeneervraag();
+startUitleg();startRedeneren();
 // Combinatiecasus: steeds één gecontroleerde chemische/redeneerstap.
 let combined=null,combinedIndex=0,combinedAnswered=false,combinedChoice=null;
 function renderCombined(){
@@ -61,9 +44,9 @@ function renderCombined(){
  $('combi-vraag').textContent=step.prompt;
  $('combi-opties').replaceChildren();$('combi-antwoord').value='';
  $('combi-antwoord').classList.toggle('hidden',step.type==='choice');
- if(step.type==='choice')step.options.forEach((option,i)=>{
-  const b=document.createElement('button');b.textContent=option;b.setAttribute('aria-pressed','false');
-  b.onclick=()=>{combinedChoice=i;Array.from($('combi-opties').children).forEach((other,j)=>other.setAttribute('aria-pressed',String(j===i)));};
+ if(step.type==='choice')volgorde(step.options.length).forEach(i=>{
+  const b=document.createElement('button');b.type='button';b.dataset.i=i;b.textContent=step.options[i];b.setAttribute('aria-pressed','false');
+  b.onclick=()=>{combinedChoice=i;Array.from($('combi-opties').children).forEach(other=>other.setAttribute('aria-pressed',String(other===b)));};
   $('combi-opties').append(b);
  });
  $('combi-controleer').disabled=false;$('combi-volgende').disabled=true;
@@ -104,9 +87,10 @@ $('vrij-bekijk').onclick=()=>{
  texts.forEach(t=>{const li=document.createElement('li');li.textContent=t;list.append(li)});el.append(list);
 };freeNew();
 // Adaptieve contextopgaven: 0 = begeleid, 1 = minder hulp, 2 = zelfstandige eindopgave.
+let examVoor=false;
 let examLevel=Number.isInteger(saved.examLevel)&&saved.examLevel>=0&&saved.examLevel<=2?saved.examLevel:0, levelHistory=Array.isArray(saved.levelHistory)?saved.levelHistory:[], examHistory=Array.isArray(saved.examHistory)?saved.examHistory:[],examQuestion=null,examHints=0,examAttempt=0,examSolved=false;
 function renderExam(){
- examQuestion=maakExamenopgave();examHints=0;examAttempt=0;examSolved=false;
+ examQuestion=maakExamenopgave();examHints=0;examAttempt=0;examSolved=false;examVoor=false;$('voor-exam').disabled=false;
  const q=examQuestion;$('exam-titel').textContent=q.title;$('exam-context').textContent=q.story;
  $('exam-status').textContent=`Hulpniveau ${examLevel+1}/3 · ${['Begeleid','Minder hulp','Zelfstandig'][examLevel]} · ${examHistory.length} opgaven afgerond`;
  $('exam-stappen').replaceChildren();
@@ -132,12 +116,23 @@ $('exam-check').onclick=()=>{
  const results=steps.map((s,i)=>beoordeelGetal(s.answer,$('exam-in-'+i).value,s.unit));
  const bad=results.findIndex(r=>!r.ok);
  if(bad>=0){$('exam-feedback').className='feedback warn';$('exam-feedback').textContent=`Stap ${bad+1}: ${results[bad].message}`;return;}
- examSolved=true;examHistory.push({correctFirst:examAttempt===1,hints:examHints});const newLevel=volgendeHulpniveau(examLevel,(levelHistory.push(examHistory.at(-1)),levelHistory));
+ examSolved=true;$('voor-exam').disabled=true;
+ if(examVoor){$('exam-feedback').className='feedback';$('exam-feedback').textContent=steps.map((s,i)=>`${i+1}. ${s.explain}`).join(' ');$('exam-check').disabled=true;$('exam-next').disabled=false;return;}
+ examHistory.push({correctFirst:examAttempt===1,hints:examHints});const newLevel=volgendeHulpniveau(examLevel,(levelHistory.push(examHistory.at(-1)),levelHistory));
  const advanced=newLevel>examLevel;if(newLevel!==examLevel)levelHistory=[];examLevel=newLevel;saveProgress();
  $('exam-feedback').className='feedback';$('exam-feedback').textContent=`Correct: alle ${steps.length} ${steps.length===1?'uitkomst':'uitkomsten'} kloppen. ${examHints} hints gebruikt.${advanced?' Na drie foutloze opgaven zonder hints krijg je minder hulp.':''}`;
  $('exam-check').disabled=true;$('exam-next').disabled=false;
 };
 $('exam-next').onclick=renderExam;renderExam();
+// Doe alles voor: de app vult de opgave stap voor stap in. Dat telt niet mee voor de voortgang.
+maakVoordoen('voor-reken','oefenen',async({wacht,vul})=>{voorgedaan=true;while(help<q.steps.length-1){$('hint').click();await wacht(1800);}await vul('antwoord',alsAntwoord(q.answer));$('controleer').click();});
+maakVoordoen('voor-casus','oude-casus',async({wacht,vul})=>{casusVoor=true;const c=cases[caseIndex];
+ for(;;){if(!$('casus-check').disabled){await vul('casus-input',alsAntwoord(c.steps[stageIndex].answer));$('casus-check').click();await wacht(2600);}
+  const laatste=stageIndex===c.steps.length-1;$('casus-next').click();if(laatste){$('casus-done').textContent='Contextopgave voorgedaan. Kies een andere context en probeer het zelf.';return;}await wacht(700);}});
+maakVoordoen('voor-combi','combi-blok',async({wacht,vul})=>{
+ for(;;){if(!combinedAnswered){const st=combined.checks[combinedIndex];if(st.type==='choice'){$('combi-opties').querySelector(`[data-i="${st.correct}"]`).click();await wacht(900);}else await vul('combi-antwoord',alsAntwoord(st.answer));$('combi-controleer').click();await wacht(2600);}
+  const laatste=combinedIndex===combined.checks.length-1;$('combi-volgende').click();if(laatste)return;await wacht(700);}});
+maakVoordoen('voor-exam','examenblok',async({vul})=>{examVoor=true;const st=examenStappen(examQuestion,examLevel);for(const [i,s] of st.entries())await vul('exam-in-'+i,alsAntwoord(s.answer));$('exam-check').click();});
 let state=null, history=[];
 const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
 const fmt=n=>{if(!Number.isFinite(n))return '—';if(n!==0&&(Math.abs(n)<.001||Math.abs(n)>=1e4)){const [m,e]=n.toExponential(2).split('e');return m.replace('.',',')+' × 10'+String(Number(e)).replace(/./g,c=>SUP[c]||c);}return Number(n).toFixed(4).replace(/0+$/,'').replace(/\.$/,'').replace('.',',');};
@@ -149,7 +144,7 @@ $('vergelijk-paar').value='ammonium';
 for(const source of Object.values(SOURCES)) {
  const li=document.createElement('li'),a=document.createElement('a');a.href=source.url;a.textContent=source.title;li.append(a);$('bronnenlijst').append(li);
 }
-$('naar-uitleg').onclick=()=>{document.querySelector('[data-tab="uitleg"]').click();$('stap-titel').scrollIntoView({block:'center'});$('volgende').focus();};
+$('naar-uitleg').onclick=()=>{kiesTab('uitleg');window.scrollTo({top:0});$('volgende').focus();};
 function linked(number,slider){
  $(number).addEventListener('input',()=>{if($(number).value!==''&&Number($(number).value)>=0&&Number($(number).value)<=1)$(slider).value=$(number).value;init();});
  $(slider).addEventListener('input',()=>{$(number).value=$(slider).value;init();});
@@ -262,5 +257,7 @@ function add(which){
 }
 pairSelect.addEventListener('change',init);$('volume').addEventListener('input',init);
 $('zuur').onclick=()=>add('zuur');$('base').onclick=()=>add('base');$('water').onclick=()=>add('water');$('reset').onclick=init;$('vergelijk-paar').onchange=compare;init();
+// Begin op Vrij proberen (besluit JT 31-10-2026); een link mag met ?tab= een ander tabblad kiezen.
+kiesTab({oefen:'oefenen',oefenen:'oefenen',uitleg:'uitleg'}[new URLSearchParams(location.search).get('tab')]||'proberen');
 window.__labStarted=true;
 })();

@@ -1,5 +1,8 @@
 // Tabbladen en grafiekkeuze van de Bloed-pagina; de rekenkern en grafieken blijven ongemoeid.
+import {volgorde} from './schudden.mjs';
 const $=id=>document.getElementById(id);
+// de voorspelvraag: het goede antwoord niet altijd op dezelfde plek
+{const k=[...document.querySelectorAll('.antwoord')];if(k.length)k[0].parentElement.append(...volgorde(k.length).map(i=>k[i]));}
 document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{
   document.querySelectorAll('[data-tab]').forEach(x=>x.setAttribute('aria-selected',String(x===b)));
   for(const t of ['oefenen','proberen','uitleg'])$('tab-'+t).classList.toggle('hidden',t!==b.dataset.tab);
