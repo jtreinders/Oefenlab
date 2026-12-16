@@ -14,13 +14,13 @@ with sync_playwright() as p:
         page.on('request',lambda r:bad.append(r.url) if not r.url.startswith(('http://127.0.0.1:8766','data:')) else None)
         page.goto('http://127.0.0.1:8766/scheikunde/buffers/')
         page.locator('[data-tab=proberen]').click();page.locator('a[href="./titreren.html"]').click()
-        page.wait_for_selector('#curve svg')
+        page.wait_for_selector('#curve svg',state='attached')
         assert page.locator('#ph').inner_text().startswith('pH 4,76')
         assert page.evaluate('document.documentElement.scrollWidth')<=w
         page.locator('#start').focus();page.keyboard.press('Enter');page.wait_for_timeout(650)
         page.locator('#pause').click();v=page.locator('#added').input_value();assert float(v)>0
         page.wait_for_timeout(450);assert page.locator('#added').input_value()==v
-        page.reload();page.wait_for_selector('#curve svg');assert page.locator('#added').input_value()==v
+        page.reload();page.wait_for_selector('#curve svg',state='attached');assert page.locator('#added').input_value()==v
         page.locator('#reset').click();assert page.locator('#added').input_value()=='0'
         page.locator('[data-view=charts]').click();page.locator('#compare').check();assert 'Begin-pH: buffer' in page.locator('#comparison').inner_text()
         assert page.locator('#curve path').count()==4
@@ -58,7 +58,7 @@ with sync_playwright() as p:
         context.close()
     context=browser.new_context()
     context.add_init_script("Object.defineProperty(window,'localStorage',{get(){throw Error('geblokkeerd')}})")
-    page=context.new_page();page.goto('http://127.0.0.1:8766/scheikunde/buffers/titreren.html');page.wait_for_selector('#curve svg')
+    page=context.new_page();page.goto('http://127.0.0.1:8766/scheikunde/buffers/titreren.html');page.wait_for_selector('#curve svg',state='attached')
     assert '4,76' in page.locator('#ph').inner_text()
     checks.append('Geblokkeerde localStorage: practicum blijft bruikbaar; reload bewaart normaal invoer en toegevoegd volume')
     browser.close()
