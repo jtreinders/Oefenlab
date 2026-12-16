@@ -246,3 +246,30 @@ windmolenstelsel.webp: Beeld: Credit: Image: European Space Agency &amp; NASA Ac
 kikkervis.webp: Beeld: NASA, H. Ford (JHU), G. Illingworth (USCS/LO), M. Clampin (STScI), G. Hartig (STScI), the ACS Science Team, and ESA., Public domain, via Wikimedia Commons. Bewerkt: vrijstaand gemaakt of rand vervaagd. https://commons.wikimedia.org/wiki/File:UGC_10214HST.jpg
 perseus.webp: Beeld: NASA/CXC/IoA/A.Fabian et al., Public domain, via Wikimedia Commons. Bewerkt: vrijstaand gemaakt of rand vervaagd. https://commons.wikimedia.org/wiki/File:Central_regions_Perseus_galaxy_cluster.jpg
 coma.webp: Beeld: Taavi Niittee/Tõrva Astronoomiaklubi/Tõrva Astronomy Club, CC BY 4.0, via Wikimedia Commons. Bewerkt: vrijstaand gemaakt of rand vervaagd. https://commons.wikimedia.org/wiki/File:Coma_cluster_from_Estonia.jpg
+tuberculose.webp: Beeld: tekening gemaakt met ChatGPT, voor Oefenlab.
+maagbacterie.webp: Beeld: tekening gemaakt met ChatGPT, voor Oefenlab.
+miltvuur.webp: Beeld: tekening gemaakt met ChatGPT, voor Oefenlab.
+mrsa.webp: Beeld: tekening gemaakt met ChatGPT, voor Oefenlab.
+lyme.webp: Beeld: tekening gemaakt met ChatGPT, voor Oefenlab.
+cholera.webp: Beeld: tekening gemaakt met ChatGPT, voor Oefenlab.
+hondsdolheid.webp: Beeld: tekening gemaakt met ChatGPT, voor Oefenlab.
+malaria.webp: Beeld: tekening gemaakt met ChatGPT, voor Oefenlab.
+slaapziekte.webp: Beeld: tekening gemaakt met ChatGPT, voor Oefenlab.
+gist.webp: Beeld: tekening gemaakt met ChatGPT, voor Oefenlab.
+kiezelwier.webp: Beeld: tekening gemaakt met ChatGPT, voor Oefenlab.
+radiolaria.webp: Beeld: tekening gemaakt met ChatGPT, voor Oefenlab.
+volvox.webp: Beeld: tekening gemaakt met ChatGPT, voor Oefenlab.
+zenuwcel.webp: Beeld: tekening gemaakt met ChatGPT, voor Oefenlab.
+haakworm.webp: Beeld: tekening gemaakt met ChatGPT, voor Oefenlab.
+mug.webp: Beeld: tekening gemaakt met ChatGPT, voor Oefenlab.
+springspin.webp: Beeld: tekening gemaakt met ChatGPT, voor Oefenlab.
+duizendpoot.webp: Beeld: tekening gemaakt met ChatGPT, voor Oefenlab.
+schorpioen.webp: Beeld: tekening gemaakt met ChatGPT, voor Oefenlab.
+bidsprinkhaankreeft.webp: Beeld: tekening gemaakt met ChatGPT, voor Oefenlab.
+diepzeepissebed.webp: Beeld: tekening gemaakt met ChatGPT, voor Oefenlab.
+zeedraak.webp: Beeld: tekening gemaakt met ChatGPT, voor Oefenlab.
+octopus.webp: Beeld: tekening gemaakt met ChatGPT, voor Oefenlab.
+reuzeninktvis.webp: Beeld: tekening gemaakt met ChatGPT, voor Oefenlab.
+orka.webp: Beeld: tekening gemaakt met ChatGPT, voor Oefenlab.
+olifant.webp: Beeld: tekening gemaakt met ChatGPT, voor Oefenlab.
+neusaap.webp: Beeld: tekening gemaakt met ChatGPT, voor Oefenlab.
