@@ -8695,5 +8695,26 @@
       "biologie/bloedsomloop/beelden/verbanddoos-praktijk.webp",
       "biologie/bloedsomloop/beelden/aed-apparaat.webp"
     ]
+  },
+  {
+    "id": "knopvolgorde-labs-20261216",
+    "publicatiedatum": null,
+    "titel": "Knoppen in de labs staan in een nieuwe volgorde",
+    "omschrijving": "In alle labs staat Vrij proberen nu vooraan, daarna Uitleg en dan Oefenen. Je kunt nog steeds zelf kiezen waar je begint.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Alle labs",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1760
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/formulelab.html",
+      "natuurkunde/geluidlab.html",
+      "wiskunde/parabolenlab.html"
+    ]
   }
 ]
