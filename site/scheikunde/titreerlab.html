@@ -177,7 +177,7 @@ input[type=checkbox]{width:1.15em;height:1.15em;accent-color:var(--vak)}
     <p><b>Nakijken.</b> Aflezen is goed binnen 0,03 mL. Bij rekenen mag het antwoord 1,5% afwijken. De app let niet op het aantal significante cijfers. Bij een titratie keurt de app meer dan 0,10 mL voorbij het equivalentiepunt af als <i>te ver</i>.</p>
     <p><b>Feedback.</b> De app herkent veelgemaakte fouten, zoals aflezen bij de rand van de meniscus, de buret in de verkeerde richting lezen, mol en mmol verwisselen en de verdunningsfactor omdraaien.</p>
     <p><b>Hulp.</b> Bij aflezen en rekenen neemt de hulp af na 2 opgaven foutloos op rij. Zelfstandig vult de leerling bij rekenen alleen het eindantwoord in. Met <i>Doe alles voor</i> maakt de app de oefening stap voor stap af. Dat telt niet mee voor de voortgang.</p>
-    <p><b>Model.</b> De app berekent de pH voor een sterk zuur en een sterke base bij 25 °C, met 20 mL extra water in de erlenmeyer. De app rekent met druppels van 0,05 mL. In het deeltjesbeeld staan veel te weinig watermoleculen. De kleuren van de indicatoren zijn een benadering.</p>
+    <p><b>Model.</b> De app berekent de pH voor een sterk zuur en een sterke base bij 25 °C, met 20 mL extra water in de erlenmeyer. De app rekent met druppels van 0,05 mL. In het deeltjesbeeld staan veel te weinig watermoleculen. De kleuren van de indicatoren zijn een benadering. De omslagtrajecten komen uit Binas vmbo-kgt tabel 36. Havo en vwo gebruiken tabel 52A; daar begint fenolrood bij 6,6 in plaats van 6,8, en staat rodekoolsap er niet in.</p>
     <p><b>Links.</b> <code>?tab=oefenen</code> en <code>?tab=uitleg</code> openen dat tabblad. Voortgang staat alleen in deze browser.</p>
   </details>
 </div>
@@ -211,11 +211,11 @@ const IND=[
  {id:'methyloranje',name:'methyloranje',stops:[[0,'rood'],[3.2,'rood'],[4.4,'oranje'],[14,'oranje']]},
  {id:'methylrood',name:'methylrood',stops:[[0,'rood'],[4.8,'rood'],[6.0,'geel'],[14,'geel']]},
  {id:'broomfenolrood',name:'broomfenolrood',stops:[[0,'geel'],[5.2,'geel'],[6.8,'paars'],[14,'paars']]},
- {id:'lakmoes',name:'lakmoes',stops:[[0,'rood'],[5.6,'rood'],[8.0,'blauw'],[14,'blauw']]},
+ {id:'lakmoes',name:'lakmoes',stops:[[0,'rood'],[5.5,'rood'],[8.0,'blauw'],[14,'blauw']]},
  {id:'broomthymolblauw',name:'broomthymolblauw',stops:[[0,'geel'],[6.0,'geel'],[7.6,'blauw'],[14,'blauw']]},
  {id:'fenolrood',name:'fenolrood',stops:[[0,'geel'],[6.8,'geel'],[8.0,'rood'],[14,'rood']]},
  {id:'fenolftaleine',name:'fenolftaleïne',stops:[[0,'kleurloos'],[8.2,'kleurloos'],[10.0,'paars'],[14,'paars']]},
- {id:'rodekoolsap',name:'rodekoolsap',stops:[[0,'rood'],[2.5,'rood'],[3.5,'paars'],[6.3,'paars'],[7.2,'blauw'],[10.5,'blauw'],[11.0,'groen'],[12.4,'groen'],[13.0,'geel'],[14,'geel']]},
+ {id:'rodekoolsap',name:'rodekoolsap',stops:[[0,'rood'],[2.5,'rood'],[3.5,'paars'],[6.2,'paars'],[7.5,'blauw'],[10,'blauw'],[11,'groen'],[12.5,'groen'],[13.2,'geel'],[14,'geel']]},
 ];
 const zacht=n=>n.replace('broom','broom&shy;'); // plek om een lange naam af te breken op een smal scherm
 const INDM=Object.fromEntries(IND.map(i=>[i.id,i]));

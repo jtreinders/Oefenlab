@@ -19,7 +19,19 @@ test('universeel indicatorpapier: elke pH een eigen kleur',()=>{
   assert.equal(I.universeelNaam(7),'groen');
 });
 test('gebied van een kleur en soort bij pH',()=>{
-  assert.deepEqual(I.gebiedVanKleur('rodekoolsap','groen'),[11,12.4]);
+  assert.deepEqual(I.gebiedVanKleur('rodekoolsap','groen'),[11,12.5]);
   assert.deepEqual([I.soortBijPH(3),I.soortBijPH(7),I.soortBijPH(9)],['zuur','neutraal','basisch']);
   assert.throws(()=>I.indicatorKleur('bestaatniet',7));
+});
+test('omslaggebieden volgen Binas en zijn in alle labs gelijk',async()=>{
+  const {readFileSync}=await import('node:fs');
+  const BINAS={lakmoes:[5.5,8],fenolftaleine:[8.2,10],broomthymolblauw:[6,7.6],methyloranje:[3.2,4.4],methylrood:[4.8,6]};
+  const grenzen=s=>[s[1][0],s.at(-2)[0]];
+  const bron=readFileSync(new URL('../../site/scheikunde/titreerlab.html',import.meta.url),'utf8');
+  const lab=new Function(`return ${bron.match(/const IND=(\[[\s\S]*?\n\]);/)[1]}`)();
+  for(const [id,g] of Object.entries(BINAS)){assert.deepEqual(grenzen(I.vindIndicator(id).stops),g,id);assert.deepEqual(grenzen(lab.find(i=>i.id===id).stops),g,`Titreren: ${id}`);}
+  assert.deepEqual(lab.find(i=>i.id==='rodekoolsap').stops,I.vindIndicator('rodekoolsap').stops);
+  assert.deepEqual(I.vindIndicator('rodekoolsap').stops.map(s=>s[0]),[0,2.5,3.5,6.2,7.5,10,11,12.5,13.2,14]);
+  const B=await import('../../bronnen/buffers/indicator.mjs');
+  for(const [id,naam] of [['lakmoes','lakmoes'],['methyloranje','methyloranje'],['fenolftaleine','fenolftaleine'],['broomthymolblauw','btb']]){const [a,b]=BINAS[id];assert.equal(B.indicatorKleur(a,naam),B.indicatorKleur(0,naam));assert.notEqual(B.indicatorKleur(a+.1,naam),B.indicatorKleur(0,naam));assert.equal(B.indicatorKleur(b,naam),B.indicatorKleur(14,naam));}
 });

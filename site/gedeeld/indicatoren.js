@@ -2,8 +2,9 @@
    indicatoren.js – kleuren van zuur-base-indicatoren bij een pH (ES-module)
 
    Eén plek voor de indicatorkleuren van Oefenlab, zodat labs dezelfde kleuren tonen.
-   De omslaggebieden volgen de tabel met zuur-base-indicatoren in Binas (vmbo: tabel 36)
-   en de afbeelding met rodekoolsap, lakmoes en fenolftaleïne uit de NaSk-methode.
+   De omslaggebieden volgen Binas vmbo-kgt tabel 36 (nagemeten op de foto van JT, 16-12-2026).
+   Havo/vwo heeft tabel 52A; daar staat rodekoolsap niet in.
+   scheikunde/titreerlab.html en scheikunde/buffers/ hebben een eigen lijst met dezelfde waarden.
 
    Gebruik:
      import {INDICATOREN, indicatorKleur, kleurNaam, universeelKleur} from '../gedeeld/indicatoren.js';
@@ -24,14 +25,14 @@ export const KLEUR={
 
 // stops: [pH, kleurnaam, (eigen hex)]. Tussen twee stops met een andere kleur ligt het omslaggebied.
 export const INDICATOREN=[
-  {id:'rodekoolsap',naam:'rodekoolsap',soort:'oplossing',stops:[[0,'rood'],[2.5,'rood'],[3.5,'paars'],[6.2,'paars'],[7.5,'blauw'],[10,'blauw'],[11,'groen'],[12.4,'groen'],[13.2,'geel'],[14,'geel']]},
+  {id:'rodekoolsap',naam:'rodekoolsap',soort:'oplossing',stops:[[0,'rood'],[2.5,'rood'],[3.5,'paars'],[6.2,'paars'],[7.5,'blauw'],[10,'blauw'],[11,'groen'],[12.5,'groen'],[13.2,'geel'],[14,'geel']]},
   {id:'lakmoes',naam:'lakmoes',soort:'oplossing',stops:[[0,'rood'],[5.5,'rood'],[8,'blauw'],[14,'blauw']]},
   {id:'lakmoes-blauw',naam:'blauw lakmoespapier',soort:'papier',papier:'blauw',stops:[[0,'rood'],[5.5,'rood'],[5.51,'blauw'],[14,'blauw']]},
   {id:'lakmoes-rood',naam:'rood lakmoespapier',soort:'papier',papier:'rood',stops:[[0,'rood'],[7.99,'rood'],[8,'blauw'],[14,'blauw']]},
   {id:'fenolftaleine',naam:'fenolftaleïne',soort:'oplossing',stops:[[0,'kleurloos'],[8.2,'kleurloos'],[10,'paars','#b0237e'],[14,'paars','#b0237e']]},
   {id:'broomthymolblauw',naam:'broomthymolblauw',soort:'oplossing',stops:[[0,'geel'],[6,'geel'],[6.9,'groen'],[7.1,'groen'],[7.6,'blauw'],[14,'blauw']]},
-  {id:'methyloranje',naam:'methyloranje',soort:'oplossing',stops:[[0,'rood'],[3.1,'rood'],[4.4,'geel'],[14,'geel']]},
-  {id:'methylrood',naam:'methylrood',soort:'oplossing',stops:[[0,'rood'],[4.4,'rood'],[6.2,'geel'],[14,'geel']]},
+  {id:'methyloranje',naam:'methyloranje',soort:'oplossing',stops:[[0,'rood'],[3.2,'rood'],[4.4,'oranje'],[14,'oranje']]},
+  {id:'methylrood',naam:'methylrood',soort:'oplossing',stops:[[0,'rood'],[4.8,'rood'],[6,'geel'],[14,'geel']]},
   {id:'universeel',naam:'universeel indicatorpapier',soort:'papier',stops:null},
 ];
 

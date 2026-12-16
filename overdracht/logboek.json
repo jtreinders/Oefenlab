@@ -8555,6 +8555,25 @@
     ]
   },
   {
+    "id": "indicatoren-binas",
+    "publicatiedatum": null,
+    "titel": "Buffers: lakmoes en methyloranje volgens Binas",
+    "omschrijving": "De indicatoren lakmoes en methyloranje veranderen nu bij dezelfde pH van kleur als in Binas.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/buffers/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1752
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/buffers/indicator.js"
+    ]
+  },
+  {
     "id": "beeldkwaliteit-zes-labs-v2",
     "publicatiedatum": "2026-12-16",
     "titel": "Zes apps: echte praktijkfoto’s en detailtekeningen",
