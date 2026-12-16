@@ -1,11 +1,231 @@
 [
   {
-    "id": "klankmaker-anatomisch-mondmodel",
+    "id": "ecosystemen-mobiel-landschap",
+    "publicatiedatum": "2026-12-16",
+    "vak": "biologie",
+    "type": "verbeterd",
+    "titel": "Ecosystemen: open de leefomgeving op je telefoon",
+    "omschrijving": "Het landschap staat op mobiele schermen niet meer standaard dicht. Met Bekijk leefomgeving ga je direct naar het bos, de Noordzee of de weide met sloot waarin je speelt.",
+    "onderdeel": "Ecosystemen",
+    "url": "biologie/ecosysteemlab.html"
+  },
+  {
+    "id": "schaallab-schaalcanvas-beeldcorrectie",
+    "publicatiedatum": "2026-12-16",
+    "vak": "natuurkunde",
+    "type": "verbeterd",
+    "titel": "Van atoom tot heelal: herkenbare objecten op de schaal",
+    "omschrijving": "Op het schaalcanvas zie je de nieuwe illustraties van onder andere mensen, dieren en gebouwen. De maatstrepen volgen de juiste meetas, en afstandsmaten zonder betrouwbare schaalillustratie blijven apart herkenbaar.",
+    "onderdeel": "Van atoom tot heelal",
+    "url": "natuurkunde/schaallab/index.html"
+  },
+  {
+    "id": "zeep-schoonmaken-beeldronde",
+    "publicatiedatum": "2026-12-15",
+    "vak": "scheikunde",
+    "type": "verbeterd",
+    "titel": "Zeep en schoonmaken: bekijk de proef en de deeltjes",
+    "omschrijving": "Realistische proefopstellingen, olie en water voor en na het mengen, nieuwe molecuulbeelden en verzorgingsproducten. Volg de proef met hard water en maak tandpasta en haargel met vernieuwde interactieve illustraties.",
+    "onderdeel": "Zeep en schoonmaken",
+    "url": "scheikunde/schoonmaak/"
+  },
+  {
+    "id": "industriele-revolutie-historisch-beeld",
+    "publicatiedatum": "2026-12-15",
+    "vak": "geschiedenis",
+    "type": "verbeterd",
+    "titel": "Industriële revolutie: de stad in historisch beeld",
+    "omschrijving": "Bekijk de groei van een Britse textielstad en Enschede met historisch passende gebouwen, vervoer en landschappen. Vier gedateerde reconstructies en negen geïllustreerde tijdlijnpunten, waaronder een echte prent over het Kinderwetje, geven context bij het interactieve model.",
+    "onderdeel": "Industriële revolutie",
+    "url": "geschiedenis/industriele-revolutie/index.html"
+  },
+  {
+    "id": "schaallab-alle-objecten-beeld",
+    "publicatiedatum": "2026-12-15",
+    "vak": "natuurkunde",
+    "type": "verbeterd",
+    "titel": "Van atoom tot heelal: alle maten in beeld",
+    "omschrijving": "Bij alle 336 maten zie je nu direct een foto, illustratie of model. Nieuwe kern- en atoommodellen, echte ruimtebeelden en duidelijke schaalroutes; de interactieve schaalvergelijking werkt zoals voorheen.",
+    "onderdeel": "Van atoom tot heelal",
+    "url": "natuurkunde/schaallab/index.html"
+  },
+  {
+    "id": "remweg-veiligheid-beeldronde",
+    "publicatiedatum": "2026-12-15",
+    "vak": "natuurkunde",
+    "type": "verbeterd",
+    "titel": "Remweg en veiligheid realistischer in beeld",
+    "omschrijving": "Vijf verkeerssituaties met realistische voertuigen, vier herkenbare wegdekken vóór de test en een uitgewerkte botsproef met bewegende gordel, airbag, pop en kreukelzone. De metingen en berekeningen blijven interactief.",
+    "onderdeel": "Remweg en veiligheid",
+    "url": "natuurkunde/verkeerslab.html"
+  },
+  {
+    "id": "bewegingsdiagrammen-beeldronde",
+    "publicatiedatum": "2026-12-15",
+    "vak": "natuurkunde",
+    "type": "verbeterd",
+    "titel": "Bewegingsdiagrammen: scherpere stroboscoopbeelden",
+    "omschrijving": "Zeven realistischere bewegingssituaties met heldere meetpunten en oudere flitsbeelden die minder over elkaar vallen. Meetlat, grafieken en oefeningen blijven interactief.",
+    "onderdeel": "Bewegingsdiagrammen",
+    "url": "natuurkunde/bewegingslab/"
+  },
+  {
+    "id": "weersystemen-beeldronde",
+    "publicatiedatum": "2026-12-15",
+    "vak": "aardrijkskunde",
+    "type": "verbeterd",
+    "titel": "Weersystemen: wolken en fronten",
+    "omschrijving": "Nieuwe realistische wolkenbeelden maken het verschil tussen koufront, warmtefront en hogedrukgebied beter zichtbaar. De frontpassage, metingen en oefeningen blijven interactief.",
+    "onderdeel": "Aardrijkskunde onderzoeken",
+    "url": "aardrijkskunde/verdieping/index.html"
+  },
+  {
+    "id": "fotosynthese-beeldronde",
+    "publicatiedatum": "2026-12-15",
+    "vak": "biologie",
+    "type": "verbeterd",
+    "titel": "Fotosynthese: van plant naar bladgroenkorrel",
+    "omschrijving": "Een realistische belletjesproef, ruimtelijke blad- en celbeelden en echte microscoopfoto’s. Zoom van de hele plant via het huidmondje tot in de bladgroenkorrel en bekijk waarom een blad groen lijkt. De bestaande oefeningen en metingen blijven werken.",
+    "onderdeel": "Fotosynthese",
+    "url": "biologie/fotosynthese/fotosyntheselab.html"
+  },
+  {
+    "id": "weerlab-eenheid",
+    "publicatiedatum": "2026-12-15",
+    "vak": "aardrijkskunde",
+    "type": "verbeterd",
+    "titel": "Weer en klimaat: één lab met oefenen",
+    "omschrijving": "Berg en regen, de waterkringloop, de wereldkaart en de regio’s staan nu samen in één lab, met dezelfde knoppen Oefenen, Vrij proberen en Uitleg. Kies bovenaan welk onderzoek je doet. Nieuw is een leerpad om te oefenen: stijgende lucht, loef en lij, föhn, de waterkringloop en klimaten. Je krijgt feedback bij elk fout antwoord. Verder: realistischer landschap.",
+    "onderdeel": "Weer en klimaat",
+    "url": "aardrijkskunde/weerlab/index.html"
+  },
+  {
+    "id": "osmose-ombouw",
+    "publicatiedatum": "2026-12-15",
+    "vak": "biologie",
+    "type": "verbeterd",
+    "titel": "Osmose: drie baden, zichtbare plasmolyse en oefenen met het model",
+    "omschrijving": "Zet een plantencel of dierlijke cel in zoet, gelijk en zout water en voorspel eerst wat er gebeurt. Je ziet de celinhoud nu duidelijk loslaten van de celwand. Kies vmbo-b/k, vmbo-gt/havo of havo/vwo. Oefenen gebruikt het beeld en geeft feedback per antwoord.",
+    "onderdeel": "Osmose",
+    "url": "biologie/osmose/osmoselab.html"
+  },
+  {
+    "id": "nt2-vakwoorden",
+    "publicatiedatum": "2026-12-15",
+    "vak": "nederlands",
+    "type": "nieuw",
+    "titel": "Nederlands leren (NT2): vakwoorden voor vmbo 3 en 4",
+    "omschrijving": "Nieuw bij Niveau: Vakwoorden vmbo 3–4. Zes lessen met woorden en zinnen voor Zorg en welzijn, Economie en ondernemen en Media en ICT, met taalsteun in zes talen en voorgelezen voorbeeldzinnen. Gebaseerd op NT2 Taalspellen van Herman Boerma.",
+    "onderdeel": "Nederlands leren (NT2)",
+    "url": "nederlands/taallabs/nt2/index.html"
+  },
+  {
+    "id": "blok2-sk-20261214-slim-leren",
+    "publicatiedatum": "2026-12-15",
+    "vak": "toetslab",
+    "type": "verbeterd",
+    "titel": "Slim leren: negen strategieën en een tweede poging",
+    "omschrijving": "Actief ophalen gebruikt steeds andere woorden. Nieuw: Woorden en beeld en Concrete voorbeelden. Bij elke strategie zie je hoe sterk het bewijs is. In Oefenen krijg je na een fout een tweede poging.",
+    "onderdeel": "Slim leren (leerstrategieën)",
+    "url": "leren/strategie/index.html"
+  },
+  {
+    "id": "blok2-sk-20261214-broeikaseffect",
+    "publicatiedatum": "2026-12-15",
+    "vak": "scheikunde",
+    "type": "verbeterd",
+    "titel": "Broeikaseffect: betere hints en trillende moleculen",
+    "omschrijving": "De hints bij Met hulp geven nu een aanwijzing in plaats van het antwoord. Moleculen buigen en strekken als ze infrarood opnemen, en de thermometer heeft streepjes voor ijstijd, 1750 en nu. Verder: thermometer in °C.",
+    "onderdeel": "Broeikaseffect",
+    "url": "scheikunde/broeikaseffect/"
+  },
+  {
+    "id": "blok2-sk-20261214",
+    "publicatiedatum": "2026-12-15",
+    "vak": "scheikunde",
+    "type": "verbeterd",
+    "titel": "Analysetechnieken: nu ook chromatografie",
+    "omschrijving": "Scheid een mengsel op papier en bereken de Rf-waarde met een liniaal. Herken stoffen in een gaschromatogram aan de retentietijd en reken met het piekoppervlak. Met uitleg en twee nieuwe oefenonderdelen. Op een telefoon zijn de letters in de spectra groter.",
+    "onderdeel": "Analysetechnieken",
+    "url": "scheikunde/analyse/"
+  },
+  {
+    "id": "blok2-nl-20261214",
     "publicatiedatum": "2026-12-15",
     "vak": "nederlands",
     "type": "verbeterd",
-    "titel": "Klankmaker: een realistischer mondmodel",
-    "omschrijving": "Verander zelf de stand van je tong en lippen in een gedetailleerde doorsnede. Het geluid en het klinkerschema reageren zoals je gewend bent.",
+    "titel": "Nederlands: onregelmatige werkwoorden, betogen en stijlfouten verbeterd",
+    "omschrijving": "Onregelmatige werkwoorden oefent nu ook mogen, zeggen, kopen, brengen en zoeken. Bij Taal herkennen heeft elke zin in een betoog een rol; een toelichting bij een argument telt ook goed. Stijlfouten rekent nachecken en weegt zwaar niet meer fout. In de taallabs is de feedback na een verkeerde keuze duidelijker.",
+    "onderdeel": "Onregelmatige werkwoorden",
+    "url": "nederlands/spelling/onregelmatige-werkwoorden.html"
+  },
+  {
+    "id": "proefjes-beeldronde-realistisch",
+    "publicatiedatum": "2026-12-15",
+    "vak": "proefjes",
+    "type": "verbeterd",
+    "titel": "Proefjes: kijk naar de echte opstelling",
+    "omschrijving": "Je ziet 60 nieuwe realistische beelden en bronfoto’s bij de proefjes. Nauwkeurige schema’s blijven beschikbaar voor de uitleg. De uitkomstbeelden verschijnen pas nadat je hebt voorspeld; ook de tegel is vernieuwd.",
+    "onderdeel": "Proefjes",
+    "url": "proefjes/index.html"
+  },
+  {
+    "id": "temperatuurregeling-beeldronde",
+    "publicatiedatum": "2026-12-15",
+    "vak": "biologie",
+    "type": "verbeterd",
+    "titel": "Temperatuurregeling: kijk onder de huid",
+    "omschrijving": "Het nieuwe lichaamsmodel toont realistischer hoe huidvaten, zweetklieren en spieren reageren. Je ziet apart wat er verdampt en vindt drie echte foto’s bij de uitleg. De berekeningen en oefeningen zijn niet gewijzigd.",
+    "onderdeel": "Temperatuurregeling",
+    "url": "biologie/ademhaling/temperatuurregeling.html"
+  },
+  {
+    "id": "dichtheid-beeldronde",
+    "publicatiedatum": "2026-12-15",
+    "vak": "scheikunde",
+    "type": "verbeterd",
+    "titel": "Dichtheid: herkenbare materialen en een grotere laagjestoren",
+    "omschrijving": "De weegschaal, materialen en vloeistofbakken zijn duidelijker getekend. Links en rechts zijn de kubusjes altijd even groot, ook als je verschillende aantallen weegt. In de laagjestoren kun je drie extra vloeistoffen en zes nieuwe voorwerpen proberen.",
+    "onderdeel": "Dichtheid",
+    "url": "natuurkunde/dichtheid/index.html"
+  },
+  {
+    "id": "nask-startlab-beeldronde",
+    "publicatiedatum": "2026-12-15",
+    "vak": "natuurkunde",
+    "type": "verbeterd",
+    "titel": "Starten met NaSk: herkenbaarder practicum en meten",
+    "omschrijving": "Glaswerk, statiefmateriaal en noodmiddelen zijn gedetailleerder getekend. Ook de meetinstrumenten, de lijnillusie en de temperatuurproef kregen nieuwe beelden. Aflezen en bedienen werken zoals voorheen; de bekende brander is behouden.",
+    "onderdeel": "Starten met NaSk",
+    "url": "natuurkunde/nask-startlab/index.html"
+  },
+  {
+    "id": "water-practicum-beeldronde",
+    "publicatiedatum": "2026-12-15",
+    "vak": "natuurkunde",
+    "type": "verbeterd",
+    "titel": "Water: realistischer practicumbeelden",
+    "omschrijving": "Het bekerglas, de thermometer, het ijs en het gaasje zijn herkenbaarder. Bij het koken zie je belletjes in het water en fijne condensnevel erboven. De bekende brander en de metingen werken zoals voorheen.",
+    "onderdeel": "Water",
+    "url": "natuurkunde/waterlab/index.html"
+  },
+  {
+    "id": "taallab-voorlezen",
+    "publicatiedatum": "2026-12-15",
+    "vak": "engels",
+    "type": "verbeterd",
+    "titel": "Grammatica en spelling: luister naar de zin",
+    "omschrijving": "In de grammaticalabs van Engels, Frans en Duits en in de spellinglabs van Nederlands hoor je na je antwoord de goede zin. Ook de voorbeelden in Uitleg kun je beluisteren.",
+    "onderdeel": "Grammatica: alles",
+    "url": "engels/grammatica/index.html"
+  },
+  {
+    "id": "klankmaker-anatomisch-mondmodel",
+    "publicatiedatum": "2026-12-15",
+    "vak": "nederlands",
+    "type": "nieuw",
+    "titel": "Nieuw: de Klankmaker",
+    "omschrijving": "Maak zelf klinkers: verschuif je tong, rond je lippen en hoor meteen welke klank je maakt. Je ziet de stand in een doorsnede van de mond en in het klinkerschema. Voor Nederlands, Engels, Frans en Duits. Verder: een realistischer mondmodel.",
     "onderdeel": "Klankmaker",
     "url": "nederlands/taallabs/klankmaker/index.html"
   },
@@ -120,6 +340,16 @@
     "url": "biologie/ecosysteemlab.html"
   },
   {
+    "id": "grenzen-canonvensters",
+    "publicatiedatum": "2026-12-15",
+    "vak": "geschiedenis",
+    "type": "verbeterd",
+    "titel": "Grenzen door de tijd: canonvensters en de tien tijdvakken",
+    "omschrijving": "Bij elk peiljaar staan nu de canonvensters die erbij horen, met een link naar de Canon van Nederland. Er zijn zes plaatsen bij gekomen: Aken, de Beemster, Elmina, Waterloo, Srebrenica en Willemstad. Bij Uitleg zie je de tien tijdvakken en welke daarvan een kaart hebben. Verder: nieuw peiljaar 1579.",
+    "onderdeel": "Grenzen door de tijd",
+    "url": "geschiedenis/tijdreislab/index.html"
+  },
+  {
     "id": "boerenlab-sahel-gamebeelden",
     "publicatiedatum": "2026-12-15",
     "vak": "aardrijkskunde",
@@ -138,6 +368,136 @@
     "omschrijving": "De boerderij heeft een nieuwe, gedetailleerde spelwereld met echte beeldlagen voor gewassen, koeien, familie en investeringen. Groei, oogst en misoogst zijn zichtbaar; de spelregels blijven hetzelfde.",
     "onderdeel": "Boer in Groningen",
     "url": "aardrijkskunde/boerenlab-groningen.html"
+  },
+  {
+    "id": "fix-r4-20261214",
+    "publicatiedatum": "2026-12-14",
+    "vak": "natuurkunde",
+    "type": "verbeterd",
+    "titel": "Natuurkunde, biologie, aardrijkskunde en Nederlands: kleine verbeteringen",
+    "omschrijving": "Bij Materiaaleigenschappen gaan de vragen over de E-modulus niet meer over een draad die eigenlijk al zou breken. Gassen en druk en Materiaaleigenschappen beginnen in Vrij proberen; bij Gassen en druk zie je nu de waarden bij de schuifjes. Bij Ecosystemen staat een fout antwoord in een rood blok en begint het lab in Vrij proberen. Bij Topografie en Geluid blijft op de telefoon de vraag in beeld onder de kaart of het beeld. Topografie zegt nu \"het Verenigd Koninkrijk\" en \"de Verenigde Staten\". Bij Schooltaalwoorden gaat het voorbeeld over ijs nu over dichtheid. Ecosystemen, Gassen en druk en Materiaaleigenschappen hebben een blok Voor de docent.",
+    "onderdeel": "Materiaaleigenschappen, Gassen en druk, Ecosystemen, Geluid, Topografie, Schooltaalwoorden en Zakelijke e-mail",
+    "url": null
+  },
+  {
+    "id": "fix-techniek-20261214",
+    "publicatiedatum": "2026-12-14",
+    "vak": "techniek",
+    "type": "verbeterd",
+    "titel": "Techniek: oefenen met het beeld bij zes labs",
+    "omschrijving": "Bij Auto: remmen, sturen en veren wijs je onderdelen aan in de doorsnede, voorspel je en reken je met het model; de wielen hebben nu band, velg en sensorwiel. Elektrische auto heeft een niveaukeuze en bij elke vraag het beeld. Kranen begint met instellen en voorspellen, met tussenstappen bij rekenen. Procestechniek heeft een operatorronde: zoek de storing. Sensoren heeft afwisselender rekenvragen. Robotica heeft voor vmbo een pak-en-plaatsmissie.",
+    "onderdeel": "Techniek-labs",
+    "url": null
+  },
+  {
+    "id": "fix-ak-bio-nk-20261214",
+    "publicatiedatum": "2026-12-14",
+    "vak": "aardrijkskunde",
+    "type": "verbeterd",
+    "titel": "Oefenen bij het model: platentektoniek, waterbeheer, temperatuurregeling en schaal",
+    "omschrijving": "Vier labs hebben een nieuw Oefenen. De vragen gebruiken het beeld: je kiest een plek op de wereldkaart, leest een doorsnede af of leest de schaalbalk af. Elk fout antwoord krijgt eigen uitleg, en dezelfde vraag komt niet direct terug. Platentektoniek begint met \"Waarom beeft de aarde?\" en Sluizen, dijken en polders met \"Waarom loopt Nederland niet onder?\". Temperatuurregeling heeft een basislaag zonder watt, met vet en kleding. Van atoom tot heelal toont eerst bekende dingen en zet atomen en kernen als middellijn op de liniaal.",
+    "onderdeel": "Platentektoniek, Sluizen, dijken en polders, Temperatuurregeling en Van atoom tot heelal",
+    "url": null
+  },
+  {
+    "id": "ho-r3-herstel-20261214",
+    "publicatiedatum": "2026-12-14",
+    "vak": "hoger-onderwijs",
+    "type": "verbeterd",
+    "titel": "Hoger onderwijs: eerlijker nakijken en minder herhaling",
+    "omschrijving": "Bij Additie aan alkenen telt \"H en OH\" bij hydroborering nu als goed. In vijf labs komt dezelfde vraag niet meer direct terug. Bij Orbitalen en Digitale techniek zie je na drie fouten het goede antwoord. Spectroscopie noemt de C–O-band van een ether, en bij Structuur uit spectra verklapt de formule het antwoord niet meer. Stereochemie heeft een pauzeknop en een groter 3D-beeld op de telefoon.",
+    "onderdeel": "Labs voor hoger onderwijs",
+    "url": null
+  },
+  {
+    "id": "gesprek-voorlezen",
+    "publicatiedatum": "2026-12-14",
+    "vak": "nederlands",
+    "type": "verbeterd",
+    "titel": "Gesprekken voeren: luister naar je eigen zin",
+    "omschrijving": "Bij Gesprekken voeren kun je elke zin uit het gesprek opnieuw beluisteren, ook je eigen antwoord. Een zelfgeschreven antwoord laat je voorlezen door een stem op je eigen apparaat.",
+    "onderdeel": "Gesprekken voeren",
+    "url": "nederlands/taallabs/gesprek/index.html"
+  },
+  {
+    "id": "uitspraak-lipstand",
+    "publicatiedatum": "2026-12-14",
+    "vak": "nederlands",
+    "type": "verbeterd",
+    "titel": "Uitspraak: zie ook je lippen van voren",
+    "omschrijving": "Bij Uitspraak zie je naast de doorsnede van de mond nu ook de stand van je lippen van voren: gespreid, rond, open of gesloten.",
+    "onderdeel": "Uitspraak",
+    "url": "nederlands/taallabs/uitspraak/index.html"
+  },
+  {
+    "id": "techniek-r3-herstel-20261214",
+    "publicatiedatum": "2026-12-14",
+    "vak": "techniek",
+    "type": "verbeterd",
+    "titel": "Techniek en sport: eerlijker nakijken en beter op de telefoon",
+    "omschrijving": "In de techniek-labs telt een netjes afgerond antwoord nu als goed, en bij kelvin mag je met 273 of 273,15 rekenen. Op de telefoon blijft het beeld klein, zodat je de vraag met de gegevens ziet. Bij de sport-apps blijft het bord in beeld tijdens een vraag. Het handbalveld heeft nu de 7-meterlijn en de 4-meterstreep. De lijst van Proefjes is niet meer afgesneden.",
+    "onderdeel": "Techniek-labs, sport-apps en Proefjes",
+    "url": null
+  },
+  {
+    "id": "taallabs-spreken-talen",
+    "publicatiedatum": "2026-12-14",
+    "vak": "engels",
+    "type": "verbeterd",
+    "titel": "Gesprekken en Uitspraak nu ook bij Engels, Frans en Duits",
+    "omschrijving": "Bij Engels, Frans en Duits staat een nieuw onderwerp Spreken en luisteren. Gesprekken voeren en Uitspraak openen daar meteen in de goede taal.",
+    "onderdeel": "Gesprekken voeren",
+    "url": "nederlands/taallabs/gesprek/index.html?taal=en"
+  },
+  {
+    "id": "scheikunde-r3-herstel-20261214",
+    "publicatiedatum": "2026-12-14",
+    "vak": "scheikunde",
+    "type": "verbeterd",
+    "titel": "Minder herhaling en hulp bij rekenvragen in acht scheikundelabs",
+    "omschrijving": "Dezelfde vraag komt niet meer direct terug. Bij Chemisch evenwicht en Energie bij reacties zie je na drie fouten het goede antwoord. Metalen en Broeikaseffect hebben meer vragen, en vwo- en schoolexamenstof is gemarkeerd.",
+    "onderdeel": "Scheikundelabs",
+    "url": null
+  },
+  {
+    "id": "natuurkunde-r3-herstel-20261214",
+    "publicatiedatum": "2026-12-14",
+    "vak": "natuurkunde",
+    "type": "verbeterd",
+    "titel": "Magnetisme, Water en meer: eerlijker nakijken",
+    "omschrijving": "Bij Magnetisme telt een goed afgeronde primaire stroom nu als goed. Bij Magnetisme, Water en Bruggen en constructies verklapt het beeld het antwoord niet meer. Op de telefoon blijft het beeld klein, zodat je de vraag ziet. Bij Verhalen lezen staan fragment en vraag samen in beeld.",
+    "onderdeel": "Magnetisme",
+    "url": "natuurkunde/magnetismelab/"
+  },
+  {
+    "id": "topografie-nieuw",
+    "publicatiedatum": "2026-12-14",
+    "vak": "aardrijkskunde",
+    "type": "nieuw",
+    "titel": "Nieuw: topografie oefenen",
+    "omschrijving": "Oefen provincies, steden, landen, hoofdsteden, zeeën, rivieren en gebergten van Nederland, Europa en de wereld. Wijs aan op een blinde kaart, benoem een plek, koppel een land aan de hoofdstad of maak een toets. Je docent kan een eigen lijst als link delen.",
+    "onderdeel": "Topografie",
+    "url": "aardrijkskunde/topografie/index.html"
+  },
+  {
+    "id": "taallabs-herstel-20261214",
+    "publicatiedatum": "2026-12-14",
+    "vak": null,
+    "type": "verbeterd",
+    "titel": "Grammatica Engels, Frans en Duits nagekeken",
+    "omschrijving": "Oefen met verbeterde zinnen en duidelijkere uitleg. Duits: bij het meervoud telt de hoofdletter mee en ja/nee-vragen beginnen met het werkwoord. Frans: uitleg over pas de.",
+    "onderdeel": "Grammatica Engels, Frans en Duits",
+    "url": null
+  },
+  {
+    "id": "taallabs-stemkeuze",
+    "publicatiedatum": "2026-12-14",
+    "vak": "nederlands",
+    "type": "verbeterd",
+    "titel": "Nieuwe stemmen bij NT2, Gesprekken en Uitspraak",
+    "omschrijving": "De voorbeeldzinnen in het Nederlands, Engels, Frans en Duits klinken natuurlijker. Je kiest per taal zelf een stem, bijvoorbeeld Pim of Nathalie (Vlaams) voor Nederlands en Cori of Alba (Schots) voor Engels. Verder: uitleg in meer talen.",
+    "onderdeel": "Nederlands leren (NT2)",
+    "url": "nederlands/taallabs/nt2/index.html"
   },
   {
     "id": "krachten-tekenen-resterende-realistische-beelden",
@@ -168,6 +528,116 @@
     "omschrijving": "Leer hoe het spel met twee vakken werkt, wanneer je verdedigd staat en wanneer je een spelhervatting, vrije worp of strafworp krijgt.",
     "onderdeel": "Korfbal",
     "url": "lo/korfbal/index.html"
+  },
+  {
+    "id": "tijdreis-oude-kaarten",
+    "publicatiedatum": "2026-12-14",
+    "vak": "geschiedenis",
+    "type": "nieuw",
+    "titel": "Bekijk echte oude atlaskaarten",
+    "omschrijving": "Bij 125, 1000 en 1648 open je een kaart uit een atlas van 1926. Zoom in en vergelijk de grenzen met de kaart in het lab. Verder: Bergen zie je nu op de kaart.",
+    "onderdeel": "Grenzen door de tijd",
+    "url": "geschiedenis/tijdreislab/index.html"
+  },
+  {
+    "id": "sessie22-wkk",
+    "publicatiedatum": "2026-12-14",
+    "vak": "techniek",
+    "type": "verbeterd",
+    "titel": "Haal bruikbare warmte uit rookgas",
+    "omschrijving": "Volg rookgas en retourwater door een warmtewisselaar. Meet wat warmtevraag en vervuiling doen met nuttig rendement.",
+    "onderdeel": "Turbines en centrales",
+    "url": "techniek/turbinelab/#wkk/vrij"
+  },
+  {
+    "id": "sessie22-productie",
+    "publicatiedatum": "2026-12-14",
+    "vak": "techniek",
+    "type": "verbeterd",
+    "titel": "Test een sorteercel en machinecamera",
+    "omschrijving": "Onderzoek wanneer een beveiligde band weer mag starten. Stel de camera af zodat die brede en smalle doppen onderscheidt.",
+    "onderdeel": "Productielijn en kwaliteit",
+    "url": "techniek/productielab/#sorteercel/vrij"
+  },
+  {
+    "id": "sessie22-fabricage",
+    "publicatiedatum": "2026-12-14",
+    "vak": "techniek",
+    "type": "verbeterd",
+    "titel": "Snijd plaat en test verbindingen",
+    "omschrijving": "Vergelijk een laser en een waterstraal. Test hoeveel last een bout, klinknagel, lijm- of soldeerverbinding kan dragen.",
+    "onderdeel": "Gieten, vormen en 3D-printen",
+    "url": "techniek/fabricagelab/#straalsnijden/vrij"
+  },
+  {
+    "id": "sessie22-viercilinder",
+    "publicatiedatum": "2026-12-14",
+    "vak": "techniek",
+    "type": "verbeterd",
+    "titel": "Volg vier cilinders op één krukas",
+    "omschrijving": "Bekijk de ontstekingsvolgorde en meet wat een defecte bougie doet met het koppel. Vergelijk ook twee kleptimingen.",
+    "onderdeel": "Verbrandingsmotoren",
+    "url": "techniek/motorenlab/index.html?motor=viercilinder"
+  },
+  {
+    "id": "sessie22-mechanismenlab",
+    "publicatiedatum": "2026-12-14",
+    "vak": "techniek",
+    "type": "nieuw",
+    "titel": "Onderzoek hoe mechanismen bewegen",
+    "omschrijving": "Bekijk lagers, koppelingen en stangen in doorsnede. Meet slip, toerental, trillingen en vermoeiing en vergelijk verschillende aandrijvingen.",
+    "onderdeel": "Lagers, koppelingen en mechanismen",
+    "url": "techniek/mechanismenlab/#lager/vrij"
+  },
+  {
+    "id": "scheikunde-herstel-20261214",
+    "publicatiedatum": "2026-12-14",
+    "vak": "scheikunde",
+    "type": "verbeterd",
+    "titel": "Scheikunde: antwoorden niet meer verklapt",
+    "omschrijving": "Bij Polymeren en Reactiemechanismen verklapt het beeld het antwoord niet meer. De redoxtabel is beter leesbaar op een telefoon en Organische reacties spreekt zichzelf niet meer tegen.",
+    "onderdeel": "Redoxreacties",
+    "url": "scheikunde/redox/"
+  },
+  {
+    "id": "lezen-herstel-20261214",
+    "publicatiedatum": "2026-12-14",
+    "vak": "nederlands",
+    "type": "verbeterd",
+    "titel": "Lezen en taal: eerlijker oefenen",
+    "omschrijving": "De hoofdgedachte is niet meer te raden aan de lengte. Bij Stijlfiguren oefen je ook de metafoor en Tekstverbanden verklapt het antwoord niet meer in Vrij proberen.",
+    "onderdeel": "Stijlfiguren in gedichten",
+    "url": "nederlands/stijlfiguren-in-gedichten/index.html"
+  },
+  {
+    "id": "natuurkunde-herstel-20261214",
+    "publicatiedatum": "2026-12-14",
+    "vak": "natuurkunde",
+    "type": "verbeterd",
+    "titel": "Natuurkunde en Cellen: nakijken verbeterd",
+    "omschrijving": "Een goed afgerond bedrag telt nu als goed. Warmte toont beter hoe vloeistofdeeltjes bewegen. Vloeistofdruk en soortelijke warmte staan als verdieping. Cellen legt zetmeel- en kleurstofkorrels uit.",
+    "onderdeel": "Energie en vermogen",
+    "url": "natuurkunde/energielab/index.html"
+  },
+  {
+    "id": "grammaticalab-herstel-20261214",
+    "publicatiedatum": "2026-12-14",
+    "vak": "nederlands",
+    "type": "opgelost",
+    "titel": "Grammaticalab: zinnen en spelling nagekeken",
+    "omschrijving": "Ongeschikte en onnatuurlijke zinnen zijn verwijderd. Trema's zijn verbeterd en 'een enkele' telt niet meer als telwoord.",
+    "onderdeel": "Grammatica: alles",
+    "url": "nederlands/grammaticalab/index.html"
+  },
+  {
+    "id": "spelling-herstel-20261214",
+    "publicatiedatum": "2026-12-14",
+    "vak": "nederlands",
+    "type": "opgelost",
+    "titel": "Spelling: foute antwoorden hersteld",
+    "omschrijving": "Waar de taalregels twee vormen toestaan, rekent het lab nu beide goed, zoals hou/houd en jij wil/wilt. Kapotte zinnen zijn hersteld en een lege Controleer telt niet meer als poging.",
+    "onderdeel": "Gebiedende wijs",
+    "url": "nederlands/spelling/gebiedende-wijs.html"
   },
   {
     "id": "hockey-nieuw",
@@ -215,9 +685,129 @@
     "vak": "lichamelijke-opvoeding",
     "type": "nieuw",
     "titel": "Nieuw: voetbal vanaf het begin",
-    "omschrijving": "Leer het veld, de spelregels en buitenspel kennen. Beslis als scheidsrechter bij Fluit jij? en oefen samenspelen op het speelbord.",
+    "omschrijving": "Leer het veld, de spelregels en buitenspel kennen. Beslis als scheidsrechter bij Fluit jij? en oefen samenspelen op het speelbord. Verder: spelregels bijgewerkt.",
     "onderdeel": "Voetbal",
     "url": "lo/voetbal/index.html"
+  },
+  {
+    "id": "nederlands-verhalen-lezen",
+    "publicatiedatum": "2026-12-14",
+    "vak": "nederlands",
+    "type": "nieuw",
+    "titel": "Nieuw: Verhalen lezen",
+    "omschrijving": "Oefen met korte verhaalfragmenten: is het fictie of non-fictie, welk genre is het en wie vertelt het verhaal? In leerjaar 2 oefen je ook setting, sfeer, flashback, cliffhanger, vooruitwijzing en dystopie.",
+    "onderdeel": "Verhalen lezen",
+    "url": "nederlands/verhalen-lezen/index.html"
+  },
+  {
+    "id": "nederlands-bronnen-en-reclame",
+    "publicatiedatum": "2026-12-14",
+    "vak": "nederlands",
+    "type": "nieuw",
+    "titel": "Bronnen en reclame",
+    "omschrijving": "Nieuw lab voor leerjaar 1 en 2: ontdek of een bron betrouwbaar is, herken reclametrucs zoals schaarste of een bekend gezicht, en zie het verschil tussen een feit en een reclameclaim.",
+    "onderdeel": "Spelling, grammatica en stijl: alles",
+    "url": "nederlands/spelling/index.html"
+  },
+  {
+    "id": "nederlands-schooltaalwoorden",
+    "publicatiedatum": "2026-12-14",
+    "vak": "nederlands",
+    "type": "nieuw",
+    "titel": "Oefen schooltaalwoorden",
+    "omschrijving": "Verklaar, vergelijk of noem? Leer wat een toetsvraag van je vraagt en wat woorden als oorzaak, kenmerk en hypothese betekenen. Die woorden kom je in alle vakken tegen.",
+    "onderdeel": "Schooltaalwoorden",
+    "url": "nederlands/spelling/schooltaalwoorden.html"
+  },
+  {
+    "id": "nederlands-zakelijke-email",
+    "publicatiedatum": "2026-12-14",
+    "vak": "nederlands",
+    "type": "nieuw",
+    "titel": "Nieuw lab: Zakelijke e-mail",
+    "omschrijving": "Oefen hoe je een nette e-mail schrijft aan een bedrijf of docent: de goede aanhef en groet, u of jij, de onderdelen in de goede volgorde en formeel of informeel. Voor leerjaar 1, met uitleg, drie stappen en toetsvragen.",
+    "onderdeel": "Zakelijke e-mail",
+    "url": "nederlands/spelling/zakelijke-email.html"
+  },
+  {
+    "id": "geschiedenis-twente-en-kaart",
+    "publicatiedatum": "2026-12-14",
+    "vak": "geschiedenis",
+    "type": "verbeterd",
+    "titel": "Geschiedenis: Enschede, Maastricht en een fijnere handelskaart",
+    "omschrijving": "Bij Industriële revolutie kies je nu ook Enschede in Twente, met het Kinderwetje van Van Houten. Handelsroutes heeft dezelfde fijne kaart en zoom als Grenzen door de tijd, en de routes varen echt over zee. Maastricht is in 1648 gearceerd voor het gedeelde bestuur, en bij Coen en Equiano staat een kort origineel citaat.",
+    "onderdeel": "Industriële revolutie",
+    "url": "geschiedenis/industriele-revolutie/index.html"
+  },
+  {
+    "id": "stroomnet-oefenen-schema",
+    "publicatiedatum": "2026-12-14",
+    "vak": "natuurkunde",
+    "type": "verbeterd",
+    "titel": "Stroomnet en transformator: oefenen bij het schema",
+    "omschrijving": "In Oefenen blijft het schema nu staan. Je kijkt eerst naar de spoelen en voorspelt, daarna reken je in stappen. Draai je de verhouding om of vergeet je kV om te rekenen, dan zegt de feedback dat precies.",
+    "onderdeel": "Stroomnet en transformator",
+    "url": "natuurkunde/elektriciteitsnetlab/"
+  },
+  {
+    "id": "zonnepanelen-oefenen-dakstand",
+    "publicatiedatum": "2026-12-14",
+    "vak": "techniek",
+    "type": "verbeterd",
+    "titel": "Zonnepanelen: oefenen op het model en de stand van het dak",
+    "omschrijving": "Bij Zonnepanelen kies je nu de hellingshoek en de richting van het dak en zie je de jaaropbrengst. Oefenen werkt met een leerpad bij de proef: bij een fout krijg je eerst een hint en een tweede kans.",
+    "onderdeel": "Zonnepanelen, wind en waterstof",
+    "url": "techniek/duurzame-energielab/"
+  },
+  {
+    "id": "installaties-in-huis-samen",
+    "publicatiedatum": "2026-12-14",
+    "vak": "techniek",
+    "type": "verbeterd",
+    "titel": "Installaties in huis: verwarming, ventilatie en isolatie samen",
+    "omschrijving": "Verwarming en warm water en Ventilatie, riool en isolatie zijn nu één onderdeel: Installaties in huis. Oefenen heeft per installatie een leerpad met minstens twaalf vragen bij de tekening: wijs onderdelen aan, voorspel wat er gebeurt, stel de installatie in, reken in stappen en zoek een storing. Oude links blijven werken.",
+    "onderdeel": "Installaties in huis",
+    "url": "techniek/installatietechnieklab/"
+  },
+  {
+    "id": "tactiek-hockey-volleybal-basketbal",
+    "publicatiedatum": "2026-12-14",
+    "vak": "lichamelijke-opvoeding",
+    "type": "verbeterd",
+    "titel": "Tactiek: hockey, volleybal en basketbal uitgewerkt",
+    "omschrijving": "Hockey heeft nu echte hockeyopstellingen, drukzetten naar de forehand en uitverdedigen met drie. Bij volleybal zie je 5-1, 6-2 en 4-2 en meldt het lab een opstellingsfout. Basketbal heeft 5-out, mandekking, de 2-3 zone en helpverdediging. Elke sport heeft nieuwe klik- en sleepvragen op het bord.",
+    "onderdeel": "Tactiek bij teamsporten",
+    "url": "natuurkunde/tactieklab/index.html"
+  },
+  {
+    "id": "techniek-mechatronica-oefenen",
+    "publicatiedatum": "2026-12-14",
+    "vak": "techniek",
+    "type": "verbeterd",
+    "titel": "Robotica, Regeltechniek en Storingzoeken: oefenen op het model",
+    "omschrijving": "Regeltechniek begint nu met een thermostaat in huis, zonder moeilijke regelaars. Robotica heeft vragen per niveau en Storingzoeken laat je eerst voorspellen, dan gericht meten en daarna een storing oplossen. In Vrij proberen bouw je zelf een storing in.",
+    "onderdeel": "Oefenen op het model (mechatronica)",
+    "url": null
+  },
+  {
+    "id": "techniek-werkbank-oefenen",
+    "publicatiedatum": "2026-12-14",
+    "vak": "techniek",
+    "type": "verbeterd",
+    "titel": "Fiets, trein, schip en vliegtuig: oefenen op de tekening",
+    "omschrijving": "Oefenen bij Fiets, Trein en spoor, Schepen en Vliegtuig en helikopter gebeurt nu op de tekening zelf: wijs onderdelen aan, voorspel wat er gebeurt, stel iets in en reken in stappen. De vragen zijn in gewone taal en de hint komt pas als je erom vraagt.",
+    "onderdeel": "Oefenen op het model (werkbank-labs)",
+    "url": null
+  },
+  {
+    "id": "fotosynthese-basisstof",
+    "publicatiedatum": "2026-12-14",
+    "vak": "biologie",
+    "type": "verbeterd",
+    "titel": "Fotosynthese: basisstof met de belletjesproef",
+    "omschrijving": "Fotosynthese begint nu met de basis: de reactie in woorden, huidmondjes en de belletjesproef met waterpest, en het verschil met verbranding. In Oefenen wijs je aan, voorspel je en reken je in drie stappen. De oude verdieping over beperkende factoren blijft voor havo en vwo.",
+    "onderdeel": "Fotosynthese",
+    "url": "biologie/fotosynthese/fotosyntheselab.html"
   },
   {
     "id": "industriele-meettechniek-nieuw",
@@ -300,6 +890,26 @@
     "url": "aardrijkskunde/bevolkingslab/index.html"
   },
   {
+    "id": "techniek-oefenen-op-het-model",
+    "publicatiedatum": "2026-12-13",
+    "vak": "techniek",
+    "type": "verbeterd",
+    "titel": "Techniek: oefenen op de tekening van de machine",
+    "omschrijving": "Oefenen bij Pompen, Turbines en centrales, Perslucht en pneumatiek, Draaien en frezen, Gieten en 3D-printen en Productielijn is vernieuwd. Je wijst onderdelen aan in de tekening, voorspelt wat er gebeurt, stelt een machine in en rekent in stappen. De vragen zijn steeds anders en de hulp past zich aan.",
+    "onderdeel": "Oefenen op het model",
+    "url": null
+  },
+  {
+    "id": "kwaliteitsronde-nieuwe-labs-december",
+    "publicatiedatum": "2026-12-13",
+    "vak": null,
+    "type": "verbeterd",
+    "titel": "Kwaliteitsronde: nieuwe onderdelen beter vindbaar en fouten hersteld",
+    "omschrijving": "Ruim veertig nieuwe onderdelen hebben een duidelijke naam zonder ‘lab’ gekregen. Zes onderdelen hebben nu een eigen tegel, zoals Sensoren en meettechniek, Uitspraak en Temperatuurregeling. Fouten zijn hersteld: grenzen op de historische kaart, het polderpeil van de Haarlemmermeer, een antwoord bij Van atoom tot heelal, opstellingen bij Tactiek en enkele technische tekeningen. Antwoorden staan nu in wisselende volgorde en hints verklappen het antwoord niet meer.",
+    "onderdeel": "Nieuwe onderdelen december",
+    "url": null
+  },
+  {
     "id": "presentatielab-klasvragen",
     "publicatiedatum": "2026-12-13",
     "vak": "presentatielab",
@@ -348,6 +958,16 @@
     "omschrijving": "Ervaar het verschil tussen een antwoord herkennen en zelf ophalen. Probeer ook gespreid leren, afwisselen en leren van fouten.",
     "onderdeel": "Leerstrategieën",
     "url": "leren/strategie/index.html"
+  },
+  {
+    "id": "kwaliteitsronde-k0-simulaties-starten",
+    "publicatiedatum": "2026-12-13",
+    "vak": null,
+    "type": "verbeterd",
+    "titel": "Keuzemenu’s en simulaties laden weer",
+    "omschrijving": "Kies een onderwerp en open de uitleg, oefeningen en proeven. Als een simulatie niet kan starten, krijg je een melding in beeld.",
+    "onderdeel": "Simulaties uit de ontwikkelmarathon",
+    "url": "techniek/autotechnieklab/index.html"
   },
   {
     "id": "schaal-universum-beweging-tijd",
@@ -515,7 +1135,7 @@
     "vak": "geschiedenis",
     "type": "nieuw",
     "titel": "Nieuw in Geschiedenis: Industriële Revolutie",
-    "omschrijving": "Laat een industriestad groeien. Vergelijk wat woningen, machines, transport en toezicht doen met de stad en haar bewoners.",
+    "omschrijving": "Laat een industriestad groeien. Vergelijk wat woningen, machines, transport en toezicht doen met de stad en haar bewoners. Verder: oefenen op de kaart en in het model.",
     "onderdeel": "Industriële revolutie",
     "url": "geschiedenis/industriele-revolutie/index.html"
   },
@@ -525,7 +1145,7 @@
     "vak": "geschiedenis",
     "type": "nieuw",
     "titel": "Nieuw in Geschiedenis: Tijdreislab",
-    "omschrijving": "Kies een peiljaar en vergelijk grenzen op historische kaarten. Volg ook handelsroutes en lees wat er bij belangrijke plaatsen gebeurde.",
+    "omschrijving": "Kies een peiljaar en vergelijk grenzen op historische kaarten. Volg ook handelsroutes en lees wat er bij belangrijke plaatsen gebeurde. Verder: fijnere kaart en inzoomen.",
     "onderdeel": "Grenzen door de tijd",
     "url": "geschiedenis/tijdreislab/index.html"
   },
@@ -555,7 +1175,7 @@
     "vak": "lichamelijke-opvoeding",
     "type": "nieuw",
     "titel": "Volg inspanning en herstel",
-    "omschrijving": "Verander de belasting van een fictieve sporter en volg wat er in het lesmodel gebeurt met energie, hartslag, herstel en vermoeidheid.",
+    "omschrijving": "Verander de belasting van een fictieve sporter en volg wat er in het lesmodel gebeurt met energie, hartslag, herstel en vermoeidheid. Verder: maak je eigen trainingsschema.",
     "onderdeel": "Trainen en conditie",
     "url": "biologie/trainingslab/index.html"
   },
@@ -565,7 +1185,7 @@
     "vak": "lichamelijke-opvoeding",
     "type": "nieuw",
     "titel": "Teken een aanval of verdediging",
-    "omschrijving": "Versleep spelers op het veld, teken hun routes en speel een opname terug. Onderzoek tien spelsituaties bij vijf teamsporten.",
+    "omschrijving": "Versleep spelers op het veld, teken hun routes en speel een opname terug. Onderzoek tien spelsituaties bij vijf teamsporten. Verder: de gedachte achter een opstelling.",
     "onderdeel": "Tactiek bij teamsporten",
     "url": "natuurkunde/tactieklab/index.html"
   },
@@ -575,7 +1195,7 @@
     "vak": "lichamelijke-opvoeding",
     "type": "nieuw",
     "titel": "Sportbewegingen onder de loep",
-    "omschrijving": "Vertraag vijf sportbewegingen en meet hoeken, krachten en bewegingstrajecten. Vergelijk in het practicum de afstand en snelheid van drie bewegingen.",
+    "omschrijving": "Vertraag vijf sportbewegingen en meet hoeken, krachten en bewegingstrajecten. Vergelijk in het practicum de afstand en snelheid van drie bewegingen. Verder: goede en minder goede techniek.",
     "onderdeel": "Sportbewegingen",
     "url": "natuurkunde/bewegingsanalyselab/index.html"
   },
@@ -630,14 +1250,524 @@
     "url": "biologie/osmose/osmoselab.html"
   },
   {
+    "id": "dichtheid-instap",
+    "publicatiedatum": "2026-12-11",
+    "vak": "scheikunde",
+    "type": "nieuw",
+    "titel": "Nieuw: Dichtheid, vanaf groep 7",
+    "omschrijving": "Groot of zwaar? Vergelijk blokken op een weegschaal, kijk naar de deeltjes, reken uit wat één kubusje weegt, laat blokken drijven of zinken en bouw een laagjestoren. Met een nieuw proefje: de laagjestoren.",
+    "onderdeel": "Dichtheid",
+    "url": "natuurkunde/dichtheid/index.html"
+  },
+  {
+    "id": "schoonmaak-zelf-maken",
+    "publicatiedatum": "2026-12-11",
+    "vak": "scheikunde",
+    "type": "verbeterd",
+    "titel": "Zeep en schoonmaken: zelf tandpasta en haargel maken",
+    "omschrijving": "Volg het recept stap voor stap en zie ingezoomd wat de moleculen doen: krijt dat niet oplost, lange ketens die een gel vormen en zeep die pepermuntolie in micellen verpakt.",
+    "onderdeel": "Zeep en schoonmaken",
+    "url": "scheikunde/schoonmaak/"
+  },
+  {
+    "id": "drijvenlab-nieuw",
+    "publicatiedatum": "2026-12-11",
+    "vak": "natuurkunde",
+    "type": "nieuw",
+    "titel": "Nieuw in Natuurkunde: Drijven en zinken",
+    "omschrijving": "Laat blokken los in water, zeewater of spiritus en kijk of ze drijven, zweven of zinken. Bedien een duikboot en reken met dichtheid, vloeistofdruk en de kracht van water op een duikbril.",
+    "onderdeel": "Drijven en zinken",
+    "url": "natuurkunde/drijvenlab/index.html"
+  },
+  {
+    "id": "warmtelab-nieuw",
+    "publicatiedatum": "2026-12-11",
+    "vak": "natuurkunde",
+    "type": "nieuw",
+    "titel": "Nieuw in Natuurkunde: Warmte",
+    "omschrijving": "Verwarm stoffen en zie de deeltjes sneller bewegen. Oefen geleiding, stroming, straling en isoleren, reken met Q = m · c · ΔT en Q op = Q af, en bekijk wat de temperatuur doet bij smelten en koken.",
+    "onderdeel": "Warmte",
+    "url": "natuurkunde/warmtelab/index.html"
+  },
+  {
+    "id": "energielab-nieuw",
+    "publicatiedatum": "2026-12-11",
+    "vak": "natuurkunde",
+    "type": "nieuw",
+    "titel": "Nieuw in Natuurkunde: Energie en vermogen",
+    "omschrijving": "Zet apparaten in huis aan en zie de kWh-meter lopen. Reken met vermogen, energie in kWh en joule, energiekosten, P = U × I en rendement, met energiestroomdiagrammen en een groep van 16 A.",
+    "onderdeel": "Energie en vermogen",
+    "url": "natuurkunde/energielab/index.html"
+  },
+  {
+    "id": "lenzenlab-nieuw",
+    "publicatiedatum": "2026-12-11",
+    "vak": "natuurkunde",
+    "type": "nieuw",
+    "titel": "Nieuw in Natuurkunde: Lenzen",
+    "omschrijving": "Maak een scherp beeld op een optische bank, teken de constructiestralen en reken met de vergroting en de lenzenformule. Met het oog en de bril, de loep, het fototoestel, de beamer en een practicum om de brandpuntsafstand te bepalen.",
+    "onderdeel": "Lenzen",
+    "url": "natuurkunde/lenzenlab/index.html"
+  },
+  {
+    "id": "rekenhuis-winkelreferenties-ronde-1",
+    "publicatiedatum": "2026-12-11",
+    "vak": "rekenen",
+    "type": "verbeterd",
+    "titel": "Negen nieuwe spullen voor je Rekenhuis",
+    "omschrijving": "Richt je kamer in met een aquarium, telescoop of sneeuwbol. Zet buiten een slee, kampvuur of hangmat neer. Ook de Kerstman, Sinterklaas en Roetveegpiet zijn verkrijgbaar.",
+    "onderdeel": "Bouw je rekenhuis",
+    "url": "wiskunde/rekenhuis/index.html"
+  },
+  {
+    "id": "voortplantingslab-beelden-20261210",
+    "publicatiedatum": "2026-12-11",
+    "vak": "biologie",
+    "type": "verbeterd",
+    "titel": "Nieuwe illustraties in het Voortplantingslab",
+    "omschrijving": "Bekijk hoe een baby draait en groeit. De tekeningen bij verzorging en condoomgebruik zijn duidelijker en menstruatiemiddelen zijn realistischer afgebeeld.",
+    "onderdeel": "Voortplanting",
+    "url": "biologie/voortplanting/voortplantingslab.html"
+  },
+  {
+    "id": "storingsdiagnoselab-ronde-2c",
+    "publicatiedatum": "2026-12-10",
+    "vak": "techniek",
+    "type": "nieuw",
+    "titel": "Nieuw in Techniek: Storingsdiagnoselab",
+    "omschrijving": "Meet aan defecte installaties, sluit oorzaken uit en controleer virtueel herstel.",
+    "onderdeel": "Storingzoeken",
+    "url": "techniek/storingsdiagnoselab/"
+  },
+  {
+    "id": "regeltechnieklab-ronde-2c",
+    "publicatiedatum": "2026-12-10",
+    "vak": "techniek",
+    "type": "nieuw",
+    "titel": "Nieuw in Techniek: Regeltechnieklab",
+    "omschrijving": "Regel temperatuur, vloeistofniveau en motortoerental. Vergelijk P, PI en PID.",
+    "onderdeel": "Regeltechniek",
+    "url": "techniek/regeltechnieklab/"
+  },
+  {
+    "id": "roboticalab-ronde-2c",
+    "publicatiedatum": "2026-12-10",
+    "vak": "techniek",
+    "type": "nieuw",
+    "titel": "Nieuw in Techniek: Roboticalab",
+    "omschrijving": "Bedien een robotarm. Vergelijk robottypen en programmeer virtuele trajecten.",
+    "onderdeel": "Robotica",
+    "url": "techniek/roboticalab/"
+  },
+  {
+    "id": "productielab-ronde-2b",
+    "publicatiedatum": "2026-12-10",
+    "vak": "techniek",
+    "type": "nieuw",
+    "titel": "Nieuw in Techniek: Productielab",
+    "omschrijving": "Bouw een productielijn, los knelpunten op en bereken OEE.",
+    "onderdeel": "Productielijn en kwaliteit",
+    "url": "techniek/productielab/"
+  },
+  {
+    "id": "fabricagelab-ronde-2b",
+    "publicatiedatum": "2026-12-10",
+    "vak": "techniek",
+    "type": "nieuw",
+    "titel": "Nieuw in Techniek: Fabricagelab",
+    "omschrijving": "Volg spuitgieten, extrusie, metaalvormen en 3D-printen.",
+    "onderdeel": "Gieten, vormen en 3D-printen",
+    "url": "techniek/fabricagelab/"
+  },
+  {
+    "id": "verspaningslab-ronde-2b",
+    "publicatiedatum": "2026-12-10",
+    "vak": "techniek",
+    "type": "nieuw",
+    "titel": "Nieuw in Techniek: Verspaningslab",
+    "omschrijving": "Bedien een draaibank, freesmachine en virtuele CNC.",
+    "onderdeel": "Draaien, frezen en CNC",
+    "url": "techniek/verspaningslab/"
+  },
+  {
+    "id": "homepage-tegels-gelijk-20261210",
+    "publicatiedatum": "2026-12-10",
+    "vak": null,
+    "type": "verbeterd",
+    "titel": "Rustiger tegels op de homepage",
+    "omschrijving": "Alle tegels zijn nu even groot. Gekleurde labels laten zien of een onderdeel bij vmbo, havo, vwo, alle niveaus of het hoger onderwijs past.",
+    "onderdeel": "Homepage",
+    "url": null
+  },
+  {
+    "id": "turbinelab-ronde-2a",
+    "publicatiedatum": "2026-12-10",
+    "vak": "techniek",
+    "type": "nieuw",
+    "titel": "Turbinelab",
+    "omschrijving": "Bekijk hoe stoom, gas en water een turbine aandrijven. Vergelijk een straalmotor en propeller en volg de energie in een centrale.",
+    "onderdeel": "Turbines en centrales",
+    "url": "techniek/turbinelab/"
+  },
+  {
+    "id": "pneumatieklab-ronde-2a",
+    "publicatiedatum": "2026-12-10",
+    "vak": "techniek",
+    "type": "nieuw",
+    "titel": "Pneumatieklab",
+    "omschrijving": "Volg perslucht door een compressor, ventiel en cilinder. Bouw een schakeling en meet waar een storing zit.",
+    "onderdeel": "Perslucht en pneumatiek",
+    "url": "techniek/pneumatieklab/"
+  },
+  {
+    "id": "pompenlab-ronde-2a",
+    "publicatiedatum": "2026-12-10",
+    "vak": "techniek",
+    "type": "nieuw",
+    "titel": "Pompenlab",
+    "omschrijving": "Bekijk vier pompen in doorsnede. Onderzoek waarom er dampbellen ontstaan en lees af waar de pomp en de leiding hetzelfde werkpunt bereiken.",
+    "onderdeel": "Pompen",
+    "url": "techniek/pompenlab/"
+  },
+  {
+    "id": "rekenen-worteltrekken",
+    "publicatiedatum": "2026-12-10",
+    "vak": "rekenen",
+    "type": "nieuw",
+    "titel": "Nieuw: Worteltrekken op papier (klassiek rekenen)",
+    "omschrijving": "Trek een wortel op ruitjespapier. Haal cijferparen bij, bepaal de wortel cijfer voor cijfer en controleer door terug te kwadrateren.",
+    "onderdeel": "Worteltrekken op papier",
+    "url": "rekenen/worteltrekken.html"
+  },
+  {
+    "id": "rekenen-klassieke-breuken",
+    "publicatiedatum": "2026-12-10",
+    "vak": "rekenen",
+    "type": "nieuw",
+    "titel": "Nieuw: Klassiek rekenen met breuken (klassiek rekenen)",
+    "omschrijving": "Maak breuken gelijknamig, reken met het omgekeerde en onderzoek kruisproducten. Probeer ook de regel van drieën bij een vaste stukprijs.",
+    "onderdeel": "Klassiek rekenen met breuken",
+    "url": "rekenen/klassieke-breuken.html"
+  },
+  {
+    "id": "2026-12-beeldbeschrijvingen",
+    "publicatiedatum": "2026-12-10",
+    "vak": null,
+    "type": "verbeterd",
+    "titel": "Beelden beter voorgelezen",
+    "omschrijving": "In Kracht en beweging, Gelijkvormigheid, Spijsvertering, Amfolyten en het Gaslab zegt een schermlezer nu wat het beeld laat zien, ook als het verandert. Onder veel labs staat bij Over dit onderdeel wat je in het lab ziet.",
+    "onderdeel": "Meerdere labs",
+    "url": null
+  },
+  {
+    "id": "krachten-tekenen-vaste-pijlkleuren",
+    "publicatiedatum": "2026-12-10",
+    "vak": "natuurkunde",
+    "type": "verbeterd",
+    "titel": "Krachten tekenen: vaste kleuren voor krachten en resultante",
+    "omschrijving": "De eerste deelkracht is paars, de tweede donkergroen en de resultante blauw, ook bij het nakijken. Letters naast de pijlen helpen je ze uit elkaar te houden. Verder: acht herkenbare voorwerpen in het tekenveld.",
+    "onderdeel": "Krachten tekenen",
+    "url": "natuurkunde/krachten/krachten-tekenen.html"
+  },
+  {
+    "id": "titreren-deeltjestegel",
+    "publicatiedatum": "2026-12-10",
+    "vak": "scheikunde",
+    "type": "verbeterd",
+    "titel": "Titreren: nieuwe tegel met deeltjesinzet",
+    "omschrijving": "De nieuwe tegel toont de buret en erlenmeyer, met een inzet voor H₃O⁺, H₂O en OH⁻.",
+    "onderdeel": "Titreren",
+    "url": "scheikunde/titreerlab.html"
+  },
+  {
+    "id": "zuren-basen-rodekooltegel",
+    "publicatiedatum": "2026-12-10",
+    "vak": "scheikunde",
+    "type": "verbeterd",
+    "titel": "Zuren en basen: nieuwe tegel met rodekoolindicator",
+    "omschrijving": "De nieuwe tegel toont de kleuren van rodekoolindicator in drie bekerglazen, met pH-papier ernaast.",
+    "onderdeel": "Zuren en basen",
+    "url": "scheikunde/zuren-basen/"
+  },
+  {
+    "id": "scheidingsmethoden-filtratietegel",
+    "publicatiedatum": "2026-12-10",
+    "vak": "scheikunde",
+    "type": "verbeterd",
+    "titel": "Scheidingsmethoden: nieuwe tegel met filtratie",
+    "omschrijving": "Op de nieuwe tegel zie je zand in het filterpapier en helder filtraat dat in een erlenmeyer druppelt.",
+    "onderdeel": "Scheidingsmethoden",
+    "url": "scheikunde/scheidingslab.html"
+  },
+  {
+    "id": "rekenlab-eigen-meetplan",
+    "publicatiedatum": "2026-12-10",
+    "vak": "rekenen",
+    "type": "verbeterd",
+    "titel": "Kies hoe je meet",
+    "omschrijving": "Kies de grootheid en een passende eenheid. Maak daarna een eigen meetplan dat je docent kan beoordelen. Verder: Schat met je eigen referentiemaat; Lees meetgrafieken met twee schalen; Rekenlab krijgt duidelijkere hints en moeilijkere vervolgstappen.",
+    "onderdeel": "Alle onderwerpen",
+    "url": "wiskunde/rekenlab/index.html"
+  },
+  {
+    "id": "rekenen-getalproeven",
+    "publicatiedatum": "2026-12-10",
+    "vak": "rekenen",
+    "type": "nieuw",
+    "titel": "Nieuw: Negenproef en elfproef (klassiek rekenen)",
+    "omschrijving": "Test een eigen berekening met de negenproef en de elfproef. Zoek uit welke fouten de proeven vinden en wanneer ze allebei een fout missen.",
+    "onderdeel": "Negenproef en elfproef",
+    "url": "rekenen/getalproeven.html"
+  },
+  {
+    "id": "rekenen-klassiek-cijferen",
+    "publicatiedatum": "2026-12-10",
+    "vak": "rekenen",
+    "type": "nieuw",
+    "titel": "Nieuw: Cijferen (klassiek rekenen)",
+    "omschrijving": "Tel op, trek af en vermenigvuldig op ruitjespapier. Onderzoek onthouden, lenen over nullen en de plaats van elk deelproduct.",
+    "onderdeel": "Cijferen",
+    "url": "rekenen/klassiek-cijferen.html"
+  },
+  {
+    "id": "natuurkunde-rekenen-met-formules",
+    "publicatiedatum": "2026-12-10",
+    "vak": "natuurkunde",
+    "type": "nieuw",
+    "titel": "Nieuw: Rekenen met formules",
+    "omschrijving": "Oefen de vijf stappen van een natuurkundeberekening: gegeven, gevraagd, formule, berekening en antwoord. Met snelheid, versnelling, zwaartekracht, arbeid, vermogen, energie, elektriciteit, dichtheid, druk, warmte, bewegings- en zwaarte-energie, rendement, trillingen, kracht, moment en hefboom, capaciteit en lading, transformator, golven, lenzen, serie- en parallelschakelingen, draadweerstand, vloeistofdruk, chemische energie, veerconstante, gravitatie, de wet van Boyle, eenparig versnelde beweging, omtreksnelheid, arbeid onder een hoek, cirkelbeweging, veerenergie, het massa-veersysteem, impuls, wrijving, luchtweerstand, arbeid en bewegingsenergie, windvermogen, warmte uitwisselen (Q_op = Q_af), halveringstijd, stralingsdosis, fotonenergie, de wet van Wien, E = m · c², lorentzkracht, de wet van Coulomb, versnellen in een elektrisch veld, Stefan-Boltzmann, de kwadratenwet, het tralie, staande golven, magnetische flux, dopplerverschuiving, spanning en energie, debiet, warmtestroom, de slinger, opwaartse kracht, impulsbehoud, de gaswet, de condensator, smeltwarmte en tandwielen en riemen, voor vmbo-basis tot vwo, met de tabelnummers en constanten van jouw eigen Binas.",
+    "onderdeel": "Rekenen met formules",
+    "url": "natuurkunde/rekenen-met-formules/"
+  },
+  {
+    "id": "rekenhuis-inrichten-toetsenbord",
+    "publicatiedatum": "2026-12-10",
+    "vak": "rekenen",
+    "type": "verbeterd",
+    "titel": "Richt je huis en tuin in met het toetsenbord",
+    "omschrijving": "Je ziet welke tegel of knop actief is, ook nadat je iets hebt geplaatst of gedraaid. Gelijke spullen in je inventaris hebben elk een eigen nummer. Als je van de kamer naar de tuin of winkel gaat, is je voorwerp bij terugkomst nog gekozen. Verder: Eén aankoop per druk op Enter; Landgoed en voorbeeldkamers beter toegankelijk.",
+    "onderdeel": "Bouw je rekenhuis",
+    "url": "wiskunde/rekenhuis/index.html"
+  },
+  {
+    "id": "voortplantingslab",
+    "publicatiedatum": "2026-12-10",
+    "vak": "biologie",
+    "type": "nieuw",
+    "titel": "Nieuw lab: Voortplanting",
+    "omschrijving": "Nieuw bij biologie: het lab Voortplanting. Bekijk de geslachtsorganen, volg de menstruatiecyclus en de bevruchting, en zie hoe een baby groeit. Je leert ook hoe voorbehoedsmiddelen werken, hoe je je lichaam verzorgt en hoe je een condoom omdoet. Test jezelf met oefenvragen.",
+    "onderdeel": "Voortplanting",
+    "url": "biologie/voortplanting/voortplantingslab.html"
+  },
+  {
     "id": "waterlab-smelten-verdampen-loep",
     "publicatiedatum": "2026-12-09",
     "vak": "natuurkunde",
     "type": "verbeterd",
     "titel": "Waterlab: kijk hoe ijs smelt en water verdampt",
-    "omschrijving": "Het vergrootglas laat ijs en vloeibaar water tegelijk zien. Kies het oppervlak om watermoleculen ook onder het kookpunt als damp te zien ontsnappen. In 2D en 3D zie je dezelfde verandering.",
+    "omschrijving": "Het vergrootglas laat ijs en vloeibaar water tegelijk zien. Kies het oppervlak om watermoleculen ook onder het kookpunt als damp te zien ontsnappen. In 2D en 3D zie je dezelfde verandering. Verder: vergelijk de drie fasen van water; wat gebeurt er op een vlak stuk van de grafiek?.",
     "onderdeel": "Water",
     "url": "natuurkunde/waterlab/?onderdeel=fasen&tab=vrij"
+  },
+  {
+    "id": "proefjeslab-vier-svg-paren",
+    "publicatiedatum": "2026-12-09",
+    "vak": "proefjes",
+    "type": "verbeterd",
+    "titel": "Proefjeslab: duidelijker tekeningen voor vier proeven",
+    "omschrijving": "Vier proefjes hebben verfijnde tekeningen voor en na. Je ziet duidelijker hoe de hevel stroomt, hoe het glas een pijl omkeert, waar de paperclip op rust en hoeveel de toren met een slingerdemper beweegt. Eerst voorspellen, dan bekijken blijft hetzelfde.",
+    "onderdeel": "Proefjes",
+    "url": "proefjes/index.html"
+  },
+  {
+    "id": "stoffenlab-onderbouw-praktijkbeelden",
+    "publicatiedatum": "2026-12-09",
+    "vak": "scheikunde",
+    "type": "verbeterd",
+    "titel": "Stoffen onderbouw: duidelijker praktijk- en meetbeelden",
+    "omschrijving": "Het lab heeft realistische kijkbeelden van zand en zout, een weegschaal en de kogel-en-ringproef. In de tekeningen kun je massa, meniscus en gelijke volumes beter vergelijken. De nieuwe tegel toont aluminium en koper op twee weegschalen. Verder: alle tien onderdelen visueel nagelopen.",
+    "onderdeel": "Stoffen (onderbouw)",
+    "url": "scheikunde/stoffenlab.html?niveau=onder"
+  },
+  {
+    "id": "teclu-branders-een-stijl",
+    "publicatiedatum": "2026-12-09",
+    "vak": "scheikunde",
+    "type": "verbeterd",
+    "titel": "Dezelfde herkenbare gasbrander in de labs",
+    "omschrijving": "De getekende gasbranders hebben nu een ronde voet, uitlopende schouw en herkenbare gas- en luchtregelaars. In het Zeeplab zie je diezelfde Teclubrander onder het indampschaaltje. De interactieve vlamstanden en de klikbare onderdelen zijn behouden.",
+    "onderdeel": "Verbranden en blussen",
+    "url": "scheikunde/verbranding/?tab=vrij"
+  },
+  {
+    "id": "schoonmaak-zeep-nieuwe-beelden",
+    "publicatiedatum": "2026-12-09",
+    "vak": "scheikunde",
+    "type": "verbeterd",
+    "titel": "Zeep en schoonmaken: alle proefbeelden vernieuwd",
+    "omschrijving": "Bekijk hoe zeepmoleculen een oliedruppel omringen en vergelijk hoeveel schuim en kalkzeep er ontstaat in hard en zacht water. Ook het afwassen, indampen, handen wassen en de cosmetica hebben nieuwe tekeningen. Verder: bekijk de proeven van dichtbij; drie stappen van hygiëne.",
+    "onderdeel": "Zeep en schoonmaken",
+    "url": "scheikunde/schoonmaak/"
+  },
+  {
+    "id": "scheidingsmethoden-glaswerk",
+    "publicatiedatum": "2026-12-09",
+    "vak": "scheikunde",
+    "type": "verbeterd",
+    "titel": "Scheidingsmethoden: duidelijkere proefopstellingen",
+    "omschrijving": "Bekijk hoe het filtraat in de opvangkolf komt en volg bij destilleren de damp door de waterkoeler. Je kunt daarnaast nog steeds op de deeltjes inzoomen. Verder: zeven opstellingen en een betere animatie; kies wat je wilt terugwinnen.",
+    "onderdeel": "Scheidingsmethoden",
+    "url": "scheikunde/scheidingslab.html"
+  },
+  {
+    "id": "nederlands-stijlfiguren-in-gedichten",
+    "publicatiedatum": "2026-12-09",
+    "vak": "nederlands",
+    "type": "nieuw",
+    "titel": "Stijlfiguren in gedichten",
+    "omschrijving": "Nieuw lab voor leerjaar 2: zoek beeldspraak en stijlfiguren in echte oude gedichten van onder anderen Hélène Swarth, Jacques Perk en J.P. Heije. De strofen staan in moderne spelling, met een knop voor de originele spelling en uitleg bij moeilijke woorden.",
+    "onderdeel": "Stijlfiguren in gedichten",
+    "url": "nederlands/stijlfiguren-in-gedichten/index.html"
+  },
+  {
+    "id": "ontleden-aantonen-practicumbeelden",
+    "publicatiedatum": "2026-12-09",
+    "vak": "scheikunde",
+    "type": "verbeterd",
+    "titel": "Ontleden en aantonen: duidelijkere proefopstellingen",
+    "omschrijving": "Je ziet nu herkenbaar glaswerk, een statief en een brander op de labtafel. Ook het kleurverschil en de gasbellen bij de aantoonproeven zijn te volgen in de vernieuwde tekeningen.",
+    "onderdeel": "Ontleden en aantonen",
+    "url": "scheikunde/ontleden/"
+  },
+  {
+    "id": "metalen-hoogoven-kijkplaat",
+    "publicatiedatum": "2026-12-09",
+    "vak": "scheikunde",
+    "type": "verbeterd",
+    "titel": "Metalen: bekijk de hoogoven van dichtbij",
+    "omschrijving": "Klap bij de hoogoven een gedetailleerde doorsnede open. Het interactieve schema blijft erbij staan, zodat je het proces stap voor stap kunt volgen.",
+    "onderdeel": "Metalen",
+    "url": "scheikunde/metalen/"
+  },
+  {
+    "id": "2026-12-cellen-toetslab",
+    "publicatiedatum": "2026-12-09",
+    "vak": "biologie",
+    "type": "verbeterd",
+    "titel": "Cellen: oefentoets en Zo leer je dit",
+    "omschrijving": "Bij het lab Cellen hoort nu een oefentoets in het Toetslab. Met Zo leer je dit kies je een leerdoel en een manier van leren.",
+    "onderdeel": "Cellen",
+    "url": "biologie/cellen/cellenlab.html"
+  },
+  {
+    "id": "nederlands-tekstenbank-gedichten",
+    "publicatiedatum": "2026-12-09",
+    "vak": "nederlands",
+    "type": "verbeterd",
+    "titel": "Tekstenbank: gedichten uit het publiek domein",
+    "omschrijving": "Lees 934 gedichten, kinderliedteksten en rijmen in de nieuwe selectie Gedichten. Je kunt zoeken op dichter en per tekst zien uit welke uitgave die komt.",
+    "onderdeel": "Tekstenbank",
+    "url": "nederlands/tekstenbank/index.html"
+  },
+  {
+    "id": "nederlands-soorten-werkwoorden-gezegde",
+    "publicatiedatum": "2026-12-09",
+    "vak": "nederlands",
+    "type": "nieuw",
+    "titel": "Soorten werkwoorden en naamwoordelijk gezegde",
+    "omschrijving": "Twee nieuwe labs voor leerjaar 2: soorten werkwoorden (zelfstandig, hulp- en koppelwerkwoord) en het naamwoordelijk gezegde. Met uitleg, drie stappen en toetsvragen in Zo leer je dit. Verder: Samengestelde zin en betrekkelijk voornaamwoord; vier nieuwe labs; zinsopbouw en beter formuleren; vier nieuwe labs; Nieuwe taal.",
+    "onderdeel": "Spelling, grammatica en stijl: alles",
+    "url": "nederlands/spelling/index.html"
+  },
+  {
+    "id": "grammatica-telwoord-voegwoord",
+    "publicatiedatum": "2026-12-09",
+    "vak": "nederlands",
+    "type": "nieuw",
+    "titel": "Grammatica: telwoord en voegwoord",
+    "omschrijving": "Twee nieuwe woordsoorten in het Grammaticalab: het telwoord (twee, veel, eerste) en het voegwoord (en, of, maar, dan). Met uitleg en oefenzinnen op drie niveaus.",
+    "onderdeel": "Grammatica: alles",
+    "url": "nederlands/grammaticalab/index.html"
+  },
+  {
+    "id": "natuurkunde-oefenen-in-binas",
+    "publicatiedatum": "2026-12-09",
+    "vak": "natuurkunde",
+    "type": "nieuw",
+    "titel": "Nieuw: Oefenen in Binas",
+    "omschrijving": "Oefen het zoeken in je eigen Binas: eerst de goede tabel, dan de waarde, het symbool, de eenheid of de formule. Met grootheden en eenheden, voorvoegsels, constanten, stofgegevens en formules, voor vmbo-basis tot vwo.",
+    "onderdeel": "Oefenen in Binas",
+    "url": "natuurkunde/oefenen-in-binas/"
+  },
+  {
+    "id": "nederlands-tekstverbanden",
+    "publicatiedatum": "2026-12-08",
+    "vak": "nederlands",
+    "type": "nieuw",
+    "titel": "Nieuw: Tekstverbanden",
+    "omschrijving": "Herken tekstverbanden aan signaalwoorden, oefen het verschil tussen oorzaak en reden, en zoek de hoofd- en bijzaken in een tekst.",
+    "onderdeel": "Tekstverbanden",
+    "url": "nederlands/tekstverbanden/index.html"
+  },
+  {
+    "id": "rekenen-priemgetallen",
+    "publicatiedatum": "2026-12-08",
+    "vak": "rekenen",
+    "type": "nieuw",
+    "titel": "Nieuw: Priemgetallen en ontbinden (klassiek rekenen)",
+    "omschrijving": "Deelbaarheidskenmerken, de zeef van Eratosthenes, ontbinden met een factorboom of ladder, ggd en kgv via priemfactoren en het algoritme van Euclides. Met de rijtjesmethode van nu ernaast.",
+    "onderdeel": "Priemgetallen en ontbinden",
+    "url": "rekenen/priemgetallen.html"
+  },
+  {
+    "id": "cellen-nieuw",
+    "publicatiedatum": "2026-12-08",
+    "vak": "biologie",
+    "type": "nieuw",
+    "titel": "Nieuw: Cellen",
+    "omschrijving": "Zoom in van organisme tot cel en ontdek de delen van een plantencel en een dierlijke cel. Benoem de onderdelen van een schoolmicroscoop, stel zelf een microscoop scherp met echte microscoopfoto's en bekijk bacteriën, schimmels en virussen. Met uitleg en oefenrondes; celdeling als extra stof.",
+    "onderdeel": "Cellen",
+    "url": "biologie/cellen/cellenlab.html"
+  },
+  {
+    "id": "practicum-elektriciteit-geleider-isolator",
+    "publicatiedatum": "2026-12-08",
+    "vak": "natuurkunde",
+    "type": "nieuw",
+    "titel": "Nieuw in Practicum elektriciteit: Geleider of isolator?",
+    "omschrijving": "Nieuwe opdracht Beginner 5: zet voorwerpen in een stroomkring met een lampje en ontdek welke goed, matig of niet geleiden.",
+    "onderdeel": "Practicum elektriciteit",
+    "url": "natuurkunde/schakelingenlab/practicum.html"
+  },
+  {
+    "id": "schakelingenlab-voorwerpen-meetpennen",
+    "publicatiedatum": "2026-12-08",
+    "vak": "natuurkunde",
+    "type": "verbeterd",
+    "titel": "Verbeterd: Schakelingen bouwen",
+    "omschrijving": "Test alledaagse voorwerpen zoals een munt, potloodstift of gum: geleider of isolator? Meet snel met een spanningsmeter met losse meetpennen, kies een kleine gereedschapskist met Basis, en zie een draad heet worden bij kortsluiting.",
+    "onderdeel": "Schakelingen bouwen",
+    "url": "natuurkunde/schakelingenlab/schakelingenlab.html"
+  },
+  {
+    "id": "nederlands-taal-herkennen",
+    "publicatiedatum": "2026-12-08",
+    "vak": "nederlands",
+    "type": "nieuw",
+    "titel": "Nieuw: Taal herkennen",
+    "omschrijving": "Oefen het verschil tussen letterlijk en figuurlijk, formeel en informeel, en feit, mening en argument. Met spreekwoorden, korte berichten en betogen.",
+    "onderdeel": "Taal herkennen",
+    "url": "nederlands/taal-herkennen/index.html"
+  },
+  {
+    "id": "rekenen-staartdelen",
+    "publicatiedatum": "2026-12-08",
+    "vak": "rekenen",
+    "type": "nieuw",
+    "titel": "Nieuw: Staartdelen (klassiek rekenen)",
+    "omschrijving": "Delen zoals veel ouders het leerden: de staartdeling stap voor stap op ruitjespapier, met rest en met cijfers achter de komma. Met de hapmethode van nu ernaast, zodat ouders en kinderen dezelfde som op twee manieren kunnen vergelijken.",
+    "onderdeel": "Staartdelen",
+    "url": "rekenen/staartdelen.html"
   },
   {
     "id": "2026-12-reactiemechanismen-vwo",
@@ -648,6 +1778,66 @@
     "omschrijving": "Volg elektronenpijlen stap voor stap: radicaalreacties, ionaire additie, 1,4-additie en nucleofiele substitutie. Met een animatie van de elektronen.",
     "onderdeel": "Reactiemechanismen",
     "url": "scheikunde/reactiemechanismen/"
+  },
+  {
+    "id": "nederlands-lezen",
+    "publicatiedatum": "2026-12-08",
+    "vak": "nederlands",
+    "type": "nieuw",
+    "titel": "Nieuw: Teksten lezen",
+    "omschrijving": "Oefen het stappenplan lezen met echte teksten: onderwerp, deelonderwerpen, kernzin en hoofdgedachte. Ook woorden raden en tekstdoelen herkennen.",
+    "onderdeel": "Teksten lezen",
+    "url": "nederlands/lezen/index.html"
+  },
+  {
+    "id": "grammatica-werkwoord-voorzetsel",
+    "publicatiedatum": "2026-12-08",
+    "vak": "nederlands",
+    "type": "nieuw",
+    "titel": "Grammatica: werkwoord en voorzetsel",
+    "omschrijving": "In het Grammaticalab oefen je nu ook de woordsoorten werkwoord en voorzetsel, met uitleg, hints en drie niveaus. Ze staan ook als kleine labs bij Woordsoorten.",
+    "onderdeel": "Werkwoord",
+    "url": "nederlands/grammaticalab/werkwoord.html"
+  },
+  {
+    "id": "nederlands-spelling",
+    "publicatiedatum": "2026-12-08",
+    "vak": "nederlands",
+    "type": "nieuw",
+    "titel": "Nieuw: werkwoordspelling en spelling voor Nederlands",
+    "omschrijving": "Elf nieuwe onderdelen voor Nederlands: persoonsvorm in de tegenwoordige tijd, sterk of zwak, verleden tijd, onregelmatige werkwoorden, voltooid deelwoord, d of t, meervouden, verkleinwoorden, bijvoeglijk naamwoord en hoofdletters. Bij werkwoordspelling loop je het schema stap voor stap door. Verder: formuleren voor Nederlands; Oefentoetsen voor spelling en lezen; Werkwoordspelling voor leerjaar 2; Spelling voor leerjaar 2.",
+    "onderdeel": "Spelling, grammatica en stijl: alles",
+    "url": "nederlands/spelling/index.html"
+  },
+  {
+    "id": "zuren-basen-presentatie",
+    "publicatiedatum": "2026-12-07",
+    "vak": "scheikunde",
+    "type": "nieuw",
+    "titel": "Nieuw: presentatie Zuren en basen",
+    "omschrijving": "Alle leerdoelen van Zuren en basen dia voor dia voor het digibord: pH en indicatoren, zuren en basen met formules, zuur-basereacties, toepassingen en titreren. Met klassikale vragen en het lab live op het bord.",
+    "onderdeel": "Zuren en basen",
+    "url": "scheikunde/zuren-basen/"
+  },
+  {
+    "id": "toetslab-geluid-aromaten-logica",
+    "publicatiedatum": "2026-12-07",
+    "vak": "toetslab",
+    "type": "verbeterd",
+    "titel": "Toetslab: Geluid, Aromatische substitutie en Logische schakelingen",
+    "omschrijving": "Nieuwe oefentoetsen en Zo leer je dit voor Aromatische substitutie en Logische schakelingen. De toets Geluid gaat nu ook over het oor, echo, de oscilloscoop, decibel en gehoorschade.",
+    "onderdeel": "Oefentoetsen",
+    "url": "toetslab/toetslab.html"
+  },
+  {
+    "id": "spectrumlab-gemeten-spectra",
+    "publicatiedatum": "2026-12-07",
+    "vak": "natuurkunde",
+    "type": "verbeterd",
+    "titel": "Spectrumlab: gemeten spectra van andere elementen",
+    "omschrijving": "Vergelijk het model van Bohr met echt gemeten spectra van waterstof, helium, natrium, kwik en neon. Nieuw onderdeel: herken een gas aan zijn lijnen.",
+    "onderdeel": "Spectrum van waterstof",
+    "url": "natuurkunde/spectrumlab/"
   },
   {
     "id": "2026-12-materialen",
@@ -678,6 +1868,26 @@
     "omschrijving": "Welke stof is het, en hoeveel zit erin? Lees massaspectra en IR-spectra, gebruik een ijklijn en bereken een gehalte uit een titratie.",
     "onderdeel": "Analysetechnieken",
     "url": "scheikunde/analyse/"
+  },
+  {
+    "id": "nederlands-tekstenbank",
+    "publicatiedatum": "2026-12-07",
+    "vak": "nederlands",
+    "type": "nieuw",
+    "titel": "Nieuw: Tekstenbank Nederlands",
+    "omschrijving": "Lees en vergelijk advertenties, recepten, toespraken, verhalen en andere echte teksten. Zoek op tekstdoel en lees twaalf oudere boekfragmenten in hedendaags Nederlands. Verder: 56 nieuwe teksten; meer verhalen en betogen; leesselectie voor leerjaar 1; korte 1F-teksten en opstapteksten; duidelijkere leesteksten voor leerjaar 1; tien korte vertalingen uit het Engels; klassieke kinderboeken uit elf talen; vertaald uit het Arabisch, Chinees en Japans.",
+    "onderdeel": "Tekstenbank",
+    "url": "nederlands/tekstenbank/index.html"
+  },
+  {
+    "id": "rekenen-onder-elkaar-telt-mee",
+    "publicatiedatum": "2026-12-07",
+    "vak": "rekenen",
+    "type": "verbeterd",
+    "titel": "Rekenen: Onder elkaar oefenen telt mee",
+    "omschrijving": "Sommen die je onder elkaar maakt bij Optellen en aftrekken, Tafels en Delen tellen nu mee voor je voortgang in het Rekenlab. In één keer goed telt als bewijs.",
+    "onderdeel": "Optellen en aftrekken",
+    "url": "rekenen/optellen-aftrekken.html"
   },
   {
     "id": "2026-12-industriele-chemie",
@@ -728,6 +1938,506 @@
     "omschrijving": "Maak esters en splits ze weer met water. Bouw additie- en condensatiepolymeren met hun herhalingseenheid, ontdek waarom een thermoharder niet smelt en koppel aminozuren tot een eiwit.",
     "onderdeel": "Polymeren",
     "url": "scheikunde/polymeren/"
+  },
+  {
+    "id": "toegankelijkheid-pagina",
+    "publicatiedatum": "2026-12-07",
+    "vak": null,
+    "type": "nieuw",
+    "titel": "Nieuwe pagina: Toegankelijkheid",
+    "omschrijving": "Onderaan elke pagina staat nu een link naar Toegankelijkheid. Daar lees je wat goed werkt met een schermlezer of toetsenbord, wat nog niet, en hoe je een probleem meldt.",
+    "onderdeel": "Hele site",
+    "url": "toegankelijkheid.html"
+  },
+  {
+    "id": "zouten-presentatie",
+    "publicatiedatum": "2026-12-07",
+    "vak": "scheikunde",
+    "type": "nieuw",
+    "titel": "Nieuw: presentatie Zouten",
+    "omschrijving": "Alle leerdoelen van Zouten dia voor dia voor het digibord: oplosbaarheid, neerslagreacties, een zout maken, drinkwater, ontharden en vlamkleuren. Met klassikale vragen en het lab Zouten live op het bord. Verder: nette ionroosters in het deeltjesbeeld.",
+    "onderdeel": "Zouten",
+    "url": "scheikunde/zouten/"
+  },
+  {
+    "id": "organische-naamgeving",
+    "publicatiedatum": "2026-12-07",
+    "vak": "scheikunde",
+    "type": "nieuw",
+    "titel": "Nieuw: Organische naamgeving voor havo en vwo",
+    "omschrijving": "Bouw zelf een molecuul en zie de systematische naam ontstaan. Oefen met alkanen, alkenen, alkanolen, zuren, esters en isomeren; typ de naam en krijg uitleg als het nog niet klopt. Verder: nu ook stereo-isomerie (vwo).",
+    "onderdeel": "Organische naamgeving",
+    "url": "scheikunde/naamgeving/"
+  },
+  {
+    "id": "broeikaseffect-straling",
+    "publicatiedatum": "2026-12-07",
+    "vak": "scheikunde",
+    "type": "verbeterd",
+    "titel": "Broeikaseffect: zie hoe broeikasgassen warmte terugsturen",
+    "omschrijving": "Het beeld van de dampkring is vernieuwd, met de echte zon en aarde. Een broeikasgas neemt warmte op en zendt die in een willekeurige richting weer uit; een teller en een energiebalans laten zien waarom de aarde opwarmt. Nieuw: onderzoek zelf welke moleculen microgolven, infrarood, zichtbaar licht en uv opnemen, met een oefenniveau en toetsvragen.",
+    "onderdeel": "Broeikaseffect",
+    "url": "scheikunde/broeikaseffect/"
+  },
+  {
+    "id": "zuren-basen-vwo",
+    "publicatiedatum": "2026-12-07",
+    "vak": "scheikunde",
+    "type": "nieuw",
+    "titel": "Zuren en basen nu ook voor havo en vwo",
+    "omschrijving": "Reken met pH, pOH, Kz en Kb, en stel zuur-basereacties op met de zuur-basetabel. Je kunt zelf oplossingen mengen en zien wat er reageert.",
+    "onderdeel": "Zuren en basen (havo/vwo)",
+    "url": "scheikunde/zuren-basen/vwo.html"
+  },
+  {
+    "id": "proefjes-slingerdemper",
+    "publicatiedatum": "2026-12-07",
+    "vak": "proefjes",
+    "type": "nieuw",
+    "titel": "Nieuw proefje: wolkenkrabber met een slingerdemper",
+    "omschrijving": "Bouw een wiebelende toren van een liniaal en hang er een slinger in. Ontdek waarom de toren sneller stilstaat als de slinger de goede lengte heeft.",
+    "onderdeel": "Proefjes",
+    "url": "proefjes/index.html"
+  },
+  {
+    "id": "rekenhuis-landgoed-aanwinsten",
+    "publicatiedatum": "2026-12-07",
+    "vak": "rekenen",
+    "type": "verbeterd",
+    "titel": "Bouw verder aan je Rekenhuis",
+    "omschrijving": "Richt je huis en tuin in met nieuwe spullen, van een glazen kas tot een complete badkamer. Kies een auto en parkeer hem in je eigen garage, of bouw een rood combiveld en een groot stadion in stappen.",
+    "onderdeel": "Bouw je rekenhuis",
+    "url": "wiskunde/rekenhuis/index.html"
+  },
+  {
+    "id": "chemisch-rekenen-vwo",
+    "publicatiedatum": "2026-12-06",
+    "vak": "scheikunde",
+    "type": "nieuw",
+    "titel": "Chemisch rekenen nu ook voor havo/vwo",
+    "omschrijving": "Reken met de mol: molaire massa, dichtheid, aantal deeltjes, molariteit, significante cijfers en rekenen aan reacties met overmaat. Het rekenschema laat bij elke stap zien welke weg je neemt.",
+    "onderdeel": "Chemisch rekenen (havo/vwo)",
+    "url": "scheikunde/chemisch-rekenlab/vwo.html"
+  },
+  {
+    "id": "toegankelijkheid-voorlezen",
+    "publicatiedatum": "2026-12-06",
+    "vak": null,
+    "type": "verbeterd",
+    "titel": "Beter voor te lezen en te bedienen zonder muis",
+    "omschrijving": "De site werkt beter met een schermlezer: beelden hebben een naam, klikbare delen in tekeningen worden voorgelezen en tabbladen melden welke open staat. Tekstvakken hebben een duidelijke rand en focusrand, en het Schakelingenlab en de Straling-animatie kun je nu ook met het toetsenbord bedienen.",
+    "onderdeel": "Hele site",
+    "url": null
+  },
+  {
+    "id": "voortplanting-presentatie-oefentoets",
+    "publicatiedatum": "2026-12-06",
+    "vak": "biologie",
+    "type": "verbeterd",
+    "titel": "Voortplanting: presentatie en oefentoets met tekeningen",
+    "omschrijving": "Er is nu een presentatie over voortplanting, met alle leerdoelen dia voor dia. In de oefentoets staan tekeningen. Je benoemt de geslachtsorganen van opzij aan de hand van nummers.",
+    "onderdeel": "Voortplanting",
+    "url": "biologie/voortplanting/voortplantingslab.html"
+  },
+  {
+    "id": "voorpagina-uitgelicht",
+    "publicatiedatum": "2026-12-06",
+    "vak": null,
+    "type": "verbeterd",
+    "titel": "Een overzichtelijke voorpagina",
+    "omschrijving": "De voorpagina toont nu acht uitgelichte labs en de nieuwste onderdelen. Wil je alles zien? Kies een vak of de tegel Alle vakken.",
+    "onderdeel": "Voorpagina",
+    "url": "index.html"
+  },
+  {
+    "id": "maatschappijleer-nieuws",
+    "publicatiedatum": "2026-12-06",
+    "vak": "maatschappijleer",
+    "type": "nieuw",
+    "titel": "Hoe gaat een bericht viraal?",
+    "omschrijving": "Zie hoe een bericht zich verspreidt in een netwerk, controleer bronnen en ontwerp zelf de regels van een platform. Met een nieuwe oefentoets Nieuws en nepnieuws.",
+    "onderdeel": "Nieuws en nepnieuws",
+    "url": "maatschappijleer/nieuws/"
+  },
+  {
+    "id": "maatschappijleer-gemeente",
+    "publicatiedatum": "2026-12-06",
+    "vak": "maatschappijleer",
+    "type": "nieuw",
+    "titel": "Jij bent wethouder van Financiën",
+    "omschrijving": "Maak de begroting van een gemeente sluitend: kies wat er met de ozb, het afval en het parkeergeld gebeurt, waar je meer of minder aan uitgeeft, en krijg een meerderheid in de gemeenteraad.",
+    "onderdeel": "Gemeente",
+    "url": "maatschappijleer/gemeente/"
+  },
+  {
+    "id": "maatschappijleer-rijksbegroting",
+    "publicatiedatum": "2026-12-06",
+    "vak": "maatschappijleer",
+    "type": "nieuw",
+    "titel": "Jij bent minister van Financiën",
+    "omschrijving": "Maak zelf de Rijksbegroting met de echte cijfers van de Miljoenennota 2027. Kies welke belastingen omhoog of omlaag gaan, verdeel de uitgaven en blijf binnen de Europese regels.",
+    "onderdeel": "Rijksbegroting",
+    "url": "maatschappijleer/rijksbegroting/"
+  },
+  {
+    "id": "rekenen-munten-nieuwe-oefenroutes",
+    "publicatiedatum": "2026-12-06",
+    "vak": "rekenen",
+    "type": "verbeterd",
+    "titel": "Verdien Rekenhuis-munten met cijferen, meten en grafieken",
+    "omschrijving": "Ook met de extra oefeningen onder elkaar rekenen, grootheid en eenheid kiezen en grafiekassen aflezen kun je munten verdienen. Na tien afgeronde opgaven gaat je beloning één keer naar je Rekenhuis. De voortgang blijft bewaard als je de pagina opnieuw opent.",
+    "onderdeel": "Rekenen",
+    "url": "rekenen/delen.html"
+  },
+  {
+    "id": "rekenhuis-groningen-afwerking",
+    "publicatiedatum": "2026-12-06",
+    "vak": "wiskunde",
+    "type": "nieuw",
+    "titel": "Richt je startkamer in met groen-witte afwerking",
+    "omschrijving": "Voor je eigen Startkamer kun je los clubparket, een groen-witte wand, een stadionraam en een eigen Groningen-schild kiezen. Je betaalt één keer met rekenmunten en kunt de gekochte afwerking gratis weer weghalen of terugzetten. Verder: Nieuwe meubelbeelden in het Rekenhuis.",
+    "onderdeel": "Rekenhuis",
+    "url": "wiskunde/rekenhuis/index.html"
+  },
+  {
+    "id": "rekenen-zelf-kiezen",
+    "publicatiedatum": "2026-12-06",
+    "vak": "rekenen",
+    "type": "verbeterd",
+    "titel": "Zelf kiezen en eerst schatten",
+    "omschrijving": "In het lab Meten kies je nu zelf de grootheid en de eenheid bij een situatie. In het lab Assenstelsel en grafieken lees je zelf af wat er op de assen staat en hoe groot de stap is. Bij Onder elkaar oefenen schat je eerst, en daarna reken je precies uit.",
+    "onderdeel": "Meten en eenheden",
+    "url": "rekenen/meten.html"
+  },
+  {
+    "id": "rekenen-onder-elkaar",
+    "publicatiedatum": "2026-12-06",
+    "vak": "rekenen",
+    "type": "nieuw",
+    "titel": "Onder elkaar rekenen, stap voor stap",
+    "omschrijving": "In de rekenlabs Optellen en aftrekken, Tafels en Delen staat nu Onder elkaar oefenen. Je rekent kolom voor kolom, met onthouden en lenen, deelproducten of een staartdeling. Bij elke stap krijg je uitleg. In Zo leer je dit kun je een breuk nu ook typen, bijvoorbeeld 3/8. Verder: door elkaar oefenen.",
+    "onderdeel": "Delen en rest",
+    "url": "rekenen/delen.html"
+  },
+  {
+    "id": "rekenen-verbanden-labs",
+    "publicatiedatum": "2026-12-06",
+    "vak": "rekenen",
+    "type": "nieuw",
+    "titel": "Negen rekenlabs voor Verbanden",
+    "omschrijving": "Bij Rekenen staan negen nieuwe labs over verbanden: Tabellen, Assenstelsel en grafieken, Formules, Groei, Vergelijkingen, Patronen, Diagrammen, Gemiddelde en Kans. Elke uitleg laat de stappen zien met een bewegende tekening, zoals een grafiek, een diagram of een netwerk. Tien opgaven af? Dan verdien je munten voor je Rekenhuis.",
+    "onderdeel": "Assenstelsel en grafieken",
+    "url": "rekenen/grafieken.html"
+  },
+  {
+    "id": "rekenen-meten-labs",
+    "publicatiedatum": "2026-12-06",
+    "vak": "rekenen",
+    "type": "nieuw",
+    "titel": "Tien rekenlabs voor Meten en meetkunde",
+    "omschrijving": "Bij Rekenen staan tien nieuwe labs over meten en meetkunde, van Maten omrekenen en Tijd en kalender tot Cirkel, Inhoud en Pythagoras. Elke uitleg laat de stappen zien met een bewegende tekening, zoals een klok, een balk of een gradenboog. Tien opgaven af? Dan verdien je munten voor je Rekenhuis.",
+    "onderdeel": "Omtrek en oppervlakte",
+    "url": "rekenen/omtrek-oppervlakte.html"
+  },
+  {
+    "id": "rekenen-verhoudingen-labs",
+    "publicatiedatum": "2026-12-06",
+    "vak": "rekenen",
+    "type": "nieuw",
+    "titel": "Zeven rekenlabs voor Verhoudingen",
+    "omschrijving": "Bij Rekenen staan zeven nieuwe labs over verhoudingen: Verhoudingen, Breuk van een hoeveelheid, Procenten, Procentuele verandering, Snelheid en prijs per maat, Geld en budget, en Schaal en gelijkvormigheid. Elke uitleg laat de stappen zien met een bewegende tekening, zoals een verhoudingstabel of een procentenstrook. Tien opgaven af? Dan verdien je munten voor je Rekenhuis.",
+    "onderdeel": "Procenten",
+    "url": "rekenen/procenten.html"
+  },
+  {
+    "id": "rekenen-getallen-labs-2",
+    "publicatiedatum": "2026-12-06",
+    "vak": "rekenen",
+    "type": "nieuw",
+    "titel": "Alle getallenlabs bij Rekenen zijn er",
+    "omschrijving": "Er staan acht nieuwe rekenlabs bij Getallen: Rekenregels en volgorde, Delers en veelvouden, Rekenen met breuken, Kommagetallen, Rekenen met kommagetallen, Negatieve getallen, Machten en wortels, en Schatten en rekenmachine. Elke uitleg laat de stappen zien met een bewegende tekening. Tien opgaven af? Dan verdien je munten voor je Rekenhuis.",
+    "onderdeel": "Kommagetallen",
+    "url": "rekenen/kommagetallen.html"
+  },
+  {
+    "id": "rekenen-getallen-labs-1",
+    "publicatiedatum": "2026-12-06",
+    "vak": "rekenen",
+    "type": "nieuw",
+    "titel": "Vier nieuwe rekenlabs: hele getallen, optellen, tafels en delen",
+    "omschrijving": "Bij Rekenen staan vier nieuwe labs: Hele getallen, Optellen en aftrekken, Tafels en vermenigvuldigen, en Delen en rest. De uitleg laat elke stap zien met een bewegende tekening: een plaatswaardekaart, een kolomsom, sprongen op de getallenlijn of groepjes in een rooster. Tien opgaven af? Dan verdien je munten voor je Rekenhuis.",
+    "onderdeel": "Hele getallen",
+    "url": "rekenen/hele-getallen.html"
+  },
+  {
+    "id": "rekenen-breuken-lab",
+    "publicatiedatum": "2026-12-06",
+    "vak": "rekenen",
+    "type": "nieuw",
+    "titel": "Nieuw: Rekenen, Breuken met uitleg in stappen",
+    "omschrijving": "Het eerste losse rekenlab staat online: Rekenen, Breuken. De uitleg laat elke stap zien met een bewegende tekening. Je kunt de stappen zelf doorlopen of laten afspelen. Bovenaan zie je wat je al moet kunnen en wat je hierna kunt oefenen. Tien opgaven af? Dan verdien je munten voor je Rekenhuis. Verder: Zo leer je dit bij alle rekenlabs.",
+    "onderdeel": "Breuken",
+    "url": "rekenen/breuken.html"
+  },
+  {
+    "id": "wereldcijfers-live-tellers",
+    "publicatiedatum": "2026-12-06",
+    "vak": "aardrijkskunde",
+    "type": "verbeterd",
+    "titel": "Wereld in cijfers: tellers lopen live",
+    "omschrijving": "Bij Wereld in cijfers lopen bijna alle cijfers nu als teller mee met de klok, zoals geboorten, CO₂-uitstoot en de wereldbevolking. Zo zie je hoe snel het gaat. Het zijn berekende schattingen, geen live metingen.",
+    "onderdeel": "Wereld in cijfers",
+    "url": "aardrijkskunde/wereldcijferslab/index.html"
+  },
+  {
+    "id": "maatschappijleer-bestuurslagen",
+    "publicatiedatum": "2026-12-06",
+    "vak": "maatschappijleer",
+    "type": "nieuw",
+    "titel": "Wie beslist waarover?",
+    "omschrijving": "Ontdek wat de gemeente, het waterschap, de provincie, het Rijk en de Europese Unie doen. Wie kies je zelf en wie wordt benoemd?",
+    "onderdeel": "Bestuurslagen",
+    "url": "maatschappijleer/bestuurslagen/"
+  },
+  {
+    "id": "maatschappijleer-wetgeving",
+    "publicatiedatum": "2026-12-06",
+    "vak": "maatschappijleer",
+    "type": "nieuw",
+    "titel": "Hoe komt een wet tot stand?",
+    "omschrijving": "Volg een wetsvoorstel van idee tot Staatsblad. Dien amendementen in en ontdek waarom de Eerste Kamer een wet wel kan tegenhouden, maar niet kan veranderen.",
+    "onderdeel": "Hoe komt een wet tot stand",
+    "url": "maatschappijleer/wetgeving/"
+  },
+  {
+    "id": "maatschappijleer-verkiezingen",
+    "publicatiedatum": "2026-12-06",
+    "vak": "maatschappijleer",
+    "type": "nieuw",
+    "titel": "Speel een verkiezing",
+    "omschrijving": "Leid een verzonnen partij: kies je programma, voer vier weken campagne en kijk hoe de peilingen bewegen. Vorm daarna een coalitie met een meerderheid. Verder: Verkiezingen met posters, debat en uitslagavond; nu ook regeren; speel tegen elkaar.",
+    "onderdeel": "Verkiezingen en coalitie",
+    "url": "maatschappijleer/verkiezingen/"
+  },
+  {
+    "id": "maatschappijleer-zetels-verdelen",
+    "publicatiedatum": "2026-12-06",
+    "vak": "maatschappijleer",
+    "type": "nieuw",
+    "titel": "Nieuw vak Maatschappijleer: zetels verdelen",
+    "omschrijving": "Reken uit hoe stemmen zetels worden in de Tweede Kamer: kiesdeler, volle zetels, restzetels en voorkeurstemmen. Verdeel zelf de restzetels en maak een coalitie met een meerderheid.",
+    "onderdeel": "Zetels verdelen",
+    "url": "maatschappijleer/zetels-verdelen/"
+  },
+  {
+    "id": "deeltjeslab-isotopen",
+    "publicatiedatum": "2026-12-06",
+    "vak": "scheikunde",
+    "type": "verbeterd",
+    "titel": "Atomen en ionen: isotopen en gemiddelde atoommassa",
+    "omschrijving": "Nieuw in Atomen en ionen: oefen met isotopen en de notatie met massagetal en atoomnummer. Op havo/vwo reken je ook de gemiddelde atoommassa uit en lees je een massaspectrum af.",
+    "onderdeel": "Atomen en ionen",
+    "url": "scheikunde/deeltjeslab.html"
+  },
+  {
+    "id": "aromatische-substitutie-nieuw",
+    "publicatiedatum": "2026-12-06",
+    "vak": "hoger-onderwijs",
+    "type": "nieuw",
+    "titel": "Nieuw bij Hoger onderwijs: Aromatische substitutie",
+    "omschrijving": "Bij Hoger onderwijs staat een nieuw lab over bromeren, nitreren en Friedel-Crafts aan benzeen. Je ziet het σ-complex als animatie, met de positieve lading die door de ring schuift. Zo ontdek je waarom een groep naar ortho/para of naar meta stuurt. Met uitleg en een leerpad.",
+    "onderdeel": "Aromatische substitutie",
+    "url": "hoger-onderwijs/aromatische-substitutie/"
+  },
+  {
+    "id": "logische-schakelingen-nieuw",
+    "publicatiedatum": "2026-12-06",
+    "vak": "techniek",
+    "type": "nieuw",
+    "titel": "Nieuw lab: Logische schakelingen",
+    "omschrijving": "Oefen met logische poorten op drie niveaus. Op het systeembord bouw je met sensoren, een comparator, EN, OF en de invertor; je maakt ook zelf een NOR of NAND. Bij Booleaanse algebra oefen je waarheidstabellen, De Morgan en de opteller. Digitale techniek gaat over Karnaugh-diagrammen, flipflops, tellers en toestandsdiagrammen.",
+    "onderdeel": "Logische schakelingen",
+    "url": "techniek/logische-schakelingen/"
+  },
+  {
+    "id": "wiskunde-veelgemaakte-fouten",
+    "publicatiedatum": "2026-12-06",
+    "vak": "wiskunde",
+    "type": "verbeterd",
+    "titel": "Wiskunde: uitleg met veelgemaakte fouten",
+    "omschrijving": "Bij Uitleg zie je nu per lab de fouten die leerlingen vaak maken, met de goede aanpak ernaast. Bijvoorbeeld delen door een negatief getal of (x + 3)² = x² + 9.",
+    "onderdeel": "Wiskundelabs",
+    "url": null
+  },
+  {
+    "id": "reactiemechanismen-animatie",
+    "publicatiedatum": "2026-12-06",
+    "vak": "hoger-onderwijs",
+    "type": "verbeterd",
+    "titel": "Reactiemechanismen: SN1, SN2, E1 en E2 als animatie",
+    "omschrijving": "In Reactiemechanismen zie je de mechanismen nu als animatie: de kromme pijlen tekenen zich, elektronenparen verschuiven en bindingen breken en vormen. Je kunt afspelen, pauzeren en stap voor stap door het mechanisme lopen.",
+    "onderdeel": "Substitutie en eliminatie (SN1, SN2, E1, E2)",
+    "url": "hoger-onderwijs/reactiemechanismen/"
+  },
+  {
+    "id": "geluidlab-vernieuwd",
+    "publicatiedatum": "2026-12-06",
+    "vak": "natuurkunde",
+    "type": "verbeterd",
+    "titel": "Geluid: vernieuwd lab met oor, echo en decibel",
+    "omschrijving": "Het lab Geluid is opnieuw opgebouwd en alle knoppen werken weer. Oefen in zeven stappen met trillingen, je oor, toonhoogte, echo, decibel en gehoorschade. Probeer tien proeven uit, zoals een snaar, een echolood en het gehoorbereik van dieren.",
+    "onderdeel": "Geluid",
+    "url": "natuurkunde/geluidlab.html"
+  },
+  {
+    "id": "amfolyten-labopmaak",
+    "publicatiedatum": "2026-12-06",
+    "vak": "scheikunde",
+    "type": "verbeterd",
+    "titel": "Amfolyten: tabbladen zoals in de andere labs",
+    "omschrijving": "Oefenen, Vrij proberen en Uitleg staan nu rechtsboven, net als in de andere labs. Je begint bij het verdelingsdiagram. Verder: leerpad, uitleg stap voor stap en zuur of basisch?.",
+    "onderdeel": "Amfolyten",
+    "url": "scheikunde/amfolyten/"
+  },
+  {
+    "id": "examentrainer-digitaal",
+    "publicatiedatum": "2026-12-06",
+    "vak": "examentrainer",
+    "type": "nieuw",
+    "titel": "Examentrainer in Facet-stijl: oefen voor de online examens",
+    "omschrijving": "Maak een oud examen met dezelfde knoppen als bij de online examens: rekenmachine, formulekaart, meetlat en markeren. Teken en vul in op de uitwerkbijlage. Meerkeuzevragen worden meteen nagekeken. Je vindt het op de startpagina onder Handige tools.",
+    "onderdeel": "Examentrainer",
+    "url": "examentrainer/index.html"
+  },
+  {
+    "id": "zelf-uitleggen-pilot",
+    "publicatiedatum": "2026-12-06",
+    "vak": "scheikunde",
+    "type": "verbeterd",
+    "titel": "Zo leer je dit: proef met Zelf uitleggen bij Reactievergelijkingen",
+    "omschrijving": "Bij Reactievergelijkingen kun je nu ook kiezen voor Zelf uitleggen. Je legt in je eigen woorden uit waarom iets zo is. Daarna vergelijk je met de kernpunten en een voorbeeldantwoord.",
+    "onderdeel": "Reactievergelijkingen",
+    "url": "scheikunde/reactielab.html"
+  },
+  {
+    "id": "kwadratische-labopmaak",
+    "publicatiedatum": "2026-12-06",
+    "vak": "wiskunde",
+    "type": "verbeterd",
+    "titel": "Kwadratische vergelijkingen: tabbladen zoals in de andere labs",
+    "omschrijving": "Oefenen, Vrij proberen en Uitleg staan nu rechtsboven, net als in de andere labs. Je begint bij de paraboolverkenner.",
+    "onderdeel": "Kwadratische vergelijkingen",
+    "url": "wiskunde/kwadratische-vergelijkingen/index.html"
+  },
+  {
+    "id": "vergelijkingen-overzicht",
+    "publicatiedatum": "2026-12-06",
+    "vak": "wiskunde",
+    "type": "verbeterd",
+    "titel": "Vergelijkingen oplossen: nieuw overzicht met Oefenen, Vrij proberen en Uitleg",
+    "omschrijving": "Op de startpagina van Vergelijkingen oplossen zie je meteen Oefenen, Vrij proberen en Uitleg. Bij Vrij proberen bouw je zelf een balans. Het leerpad laat per onderdeel zien hoe ver je bent.",
+    "onderdeel": "Vergelijkingen oplossen",
+    "url": "wiskunde/vergelijkingen/index.html"
+  },
+  {
+    "id": "vlakke-figuren-overzicht",
+    "publicatiedatum": "2026-12-06",
+    "vak": "wiskunde",
+    "type": "verbeterd",
+    "titel": "Vlakke figuren: nieuw overzicht met Oefenen, Vrij proberen en Uitleg",
+    "omschrijving": "Op de startpagina van Vlakke figuren zie je meteen Oefenen, Vrij proberen en Uitleg. Bij Vrij proberen sleep je zelf de hoekpunten van een figuur. Het leerpad laat per onderdeel zien hoe ver je bent.",
+    "onderdeel": "Vlakke figuren",
+    "url": "wiskunde/vlakke-figuren/index.html"
+  },
+  {
+    "id": "krachten-tabwissel",
+    "publicatiedatum": "2026-12-06",
+    "vak": "natuurkunde",
+    "type": "verbeterd",
+    "titel": "Krachten tekenen: tekening blijft staan op je telefoon",
+    "omschrijving": "Ging je tijdens een ronde naar Vrij proberen en weer terug, dan verdween op een telefoon de tekening. Dat is opgelost in Krachten tekenen en Krachten samenstellen.",
+    "onderdeel": "Krachten tekenen",
+    "url": "natuurkunde/krachten/krachten-tekenen.html"
+  },
+  {
+    "id": "bindingen-nieuw-lab",
+    "publicatiedatum": "2026-12-06",
+    "vak": "scheikunde",
+    "type": "nieuw",
+    "titel": "Nieuw lab: Bindingen en roosters",
+    "omschrijving": "Draai metaalroosters, zoutkristallen, ijs en diamant in 3D. Verschuif een laag en zie waarom een metaal buigt en een zout breekt. Laat een stof smelten en zie welke binding verbreekt. Verder: polaire bindingen en ruimtelijke bouw; lewisstructuren tekenen.",
+    "onderdeel": "Bindingen en roosters",
+    "url": "scheikunde/bindingen/"
+  },
+  {
+    "id": "broeikas-deeltjes",
+    "publicatiedatum": "2026-12-06",
+    "vak": "scheikunde",
+    "type": "verbeterd",
+    "titel": "Broeikaseffect: verbranden met deeltjes",
+    "omschrijving": "Bij Broeikaseffect zie je nu met deeltjes hoe aardgas, propaan, benzine en steenkool verbranden. Elk koolstofatoom eindigt in een CO₂-molecuul.",
+    "onderdeel": "Broeikaseffect",
+    "url": "scheikunde/broeikaseffect/"
+  },
+  {
+    "id": "ontleden-deeltjes",
+    "publicatiedatum": "2026-12-06",
+    "vak": "scheikunde",
+    "type": "verbeterd",
+    "titel": "Ontleden en aantonen: reacties met deeltjes",
+    "omschrijving": "Bij Ontleden en aantonen kun je nu elke reactie als deeltjes bekijken: van suiker ontleden tot kalkwater dat troebel wordt.",
+    "onderdeel": "Ontleden en aantonen",
+    "url": "scheikunde/ontleden/"
+  },
+  {
+    "id": "letterslab-nieuw",
+    "publicatiedatum": "2026-12-06",
+    "vak": "wiskunde",
+    "type": "nieuw",
+    "titel": "Nieuw: Rekenen met letters",
+    "omschrijving": "Oefen stap voor stap met gelijksoortige termen, termen vermenigvuldigen, haakjes wegwerken, machten, breuken met letters en de wetenschappelijke notatie. Je typt de formule zelf en krijgt gerichte feedback.",
+    "onderdeel": "Rekenen met letters",
+    "url": "wiskunde/letterslab.html"
+  },
+  {
+    "id": "metalen-deeltjes",
+    "publicatiedatum": "2026-12-06",
+    "vak": "scheikunde",
+    "type": "verbeterd",
+    "titel": "Metalen: reacties met deeltjes",
+    "omschrijving": "Bij Metalen kun je nu elke reactie als deeltjes bekijken: de atomen laten los en vormen nieuwe stoffen. Ook nieuw: twee grote illustraties van de hoogoven.",
+    "onderdeel": "Metalen",
+    "url": "scheikunde/metalen/"
+  },
+  {
+    "id": "construeren-nieuw",
+    "publicatiedatum": "2026-12-06",
+    "vak": "wiskunde",
+    "type": "nieuw",
+    "titel": "Nieuw: Meetkundig construeren",
+    "omschrijving": "Construeer zelf met passer, liniaal en geodriehoek. Na elke stap krijg je feedback. Met de afstand van een punt tot een lijn, middelloodlijn, bissectrice, omgeschreven en ingeschreven cirkel, zwaartelijn en hoogtelijn.",
+    "onderdeel": "Meetkundig construeren",
+    "url": "wiskunde/construeren/"
+  },
+  {
+    "id": "rekenlab-tabblad-na-herladen",
+    "publicatiedatum": "2026-12-06",
+    "vak": "rekenen",
+    "type": "verbeterd",
+    "titel": "Rekenlab onthoudt het gekozen tabblad bij herladen",
+    "omschrijving": "Wissel je van tabblad? Dan opent de link het gekozen tabblad, ook als je de pagina herlaadt of de link deelt. Verder: Uitleg bij alle verhoudingen en procenten; Uitleg bij alle getallen, breuken en kommagetallen; Uitleg bij meten, tabellen, grafieken en kans; Oefen temperatuur, budget, hoeken en cirkels; Oefen ruimtelijke meetkunde en opslagmaten; Oefen grafieken, verbanden en statistiek; Oefen patronen, vergelijkingen en modellen; Oefen met meeteenheden, referentiematen en meetschalen; duidelijker startpunt.",
+    "onderdeel": "Alle onderwerpen",
+    "url": "wiskunde/rekenlab/index.html"
+  },
+  {
+    "id": "toetslab-vijf-nieuwe-labs",
+    "publicatiedatum": "2026-12-06",
+    "vak": "toetslab",
+    "type": "nieuw",
+    "titel": "Oefentoetsen en Zo leer je dit bij vijf labs",
+    "omschrijving": "Nieuwe oefentoetsen voor Spectrum van waterstof, Bruggen en constructies, Elektromotoren, Stoom en warmte en Voortplanting. Deze labs hebben nu ook de knop Zo leer je dit. Verder: Oefentoetsen en Zo leer je dit bij vijf techniek-labs; Oefentoetsen en Zo leer je dit bij zeven labs; Oefentoets Politiek en democratie.",
+    "onderdeel": "Oefentoetsen",
+    "url": "toetslab/toetslab.html"
   },
   {
     "id": "reactiesnelheid-vwo",

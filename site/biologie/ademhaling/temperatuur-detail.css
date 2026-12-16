@@ -1,0 +1,60 @@
+/* Motion is explanatory, never a calibrated measurement or an input to the model. */
+.thermo-detail-svg .td-animated {
+  animation-duration: var(--td-time, 2s);
+  animation-delay: var(--td-delay, 0s);
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+.thermo-detail-svg .td-duct-bead {
+  /* Same centerline as the eccrine duct in temperatuur-detail.js. */
+  offset-path: path("M94 190 Q114 181 106 164 C99 151 107 141 104 130 C101 120 102 115 102 103");
+  offset-rotate: 0deg;
+  animation-name: td-duct-flow;
+}
+.thermo-detail-svg .td-bead-cycle {
+  transform-box: fill-box;
+  transform-origin: 50% 84%;
+  animation-name: td-bead-grow-shrink;
+  animation-timing-function: ease-in-out;
+}
+.thermo-detail-svg .td-water-vapour,
+.thermo-detail-svg .td-heat-stream { animation-name: td-arrow-stream; }
+.thermo-detail-svg .td-rill-fibers {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation-name: td-contract;
+  animation-timing-function: ease-in-out;
+}
+.thermo-detail-svg .td-blood-cell { animation-name: td-blood-pass; }
+.thermo-scene[data-stil="true"] .td-animated,
+.thermo-detail-svg[data-detail-motion="paused"] .td-animated { animation-play-state: paused; }
+
+@keyframes td-duct-flow {
+  0% { offset-distance: 0%; opacity: .48; }
+  16% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { offset-distance: 100%; opacity: 0; }
+}
+@keyframes td-bead-grow-shrink {
+  0%, 100% { transform: scale(.71); }
+  38% { transform: scale(1.06); }
+  61% { transform: scale(1); }
+}
+@keyframes td-arrow-stream {
+  from { stroke-dashoffset: 9px; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes td-contract {
+  0%, 100% { transform: scale(1.20, .87); }
+  46%, 60% { transform: scale(.97, 1.03); }
+}
+@keyframes td-blood-pass {
+  from { transform: translateX(-8px); }
+  to { transform: translateX(200px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .thermo-detail-svg .td-animated { animation: none !important; }
+  .thermo-detail-svg .td-duct-bead { display: none; }
+  /* Leave the flow arrows and lumen readable even if all cells stop at their origin. */
+  .thermo-detail-svg .td-blood-cell { display: none; }
+}

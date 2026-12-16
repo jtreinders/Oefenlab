@@ -3,6 +3,9 @@ import assert from 'node:assert/strict';
 import { faseOrde, gauss, KINETISCH, pakketMaten, putEnergie, putGolf, spleetProfiel,
   spleetVerdeling, transmissie, trekDetectie, waterstofEnergie } from '../../site/natuurkunde/quantummechanicalab/model.js';
 import { barrierePakket } from '../../site/natuurkunde/quantummechanicalab/barriere.js';
+import { GRENS, golvenreeks, kleinsteImpulsSpreiding, kleinsteSnelheidSpreiding, macht, normaal, som,
+  spreidingVan, toon, toonSpectrum, toonSpreiding } from '../../site/natuurkunde/quantummechanicalab/onbepaaldheid-model.js';
+import { lesstof, oefenvragen } from '../../site/natuurkunde/quantummechanicalab/lesstof.js';
 import { orbitaalGolf, quantumCombinatie, radialeKnopen, radialeVerdeling,
   REEEL } from '../../site/natuurkunde/quantummechanicalab/orbitaalmodel.js';
 
@@ -243,4 +246,51 @@ test('waterstofachtige orbitalen: radiale en ruimtelijke norm, analytische waard
       dichtbij(4 * Math.PI * norm / aantalHoeken / grootste * radialeNorm, 1, 3e-5);
     }
   }
+});
+
+test('onbepaaldheid: toon en spectrum horen bij elkaar en halen 1/(4π)', () => {
+  for (const dt of [.001, .004, .02]) {
+    const top = integraal(-8 * dt, 8 * dt, 8000, t => toon(t, dt) * Math.cos(2 * Math.PI * 440 * t));
+    for (const afwijking of [.5, 1, 2]) {
+      const f = 440 + afwijking * toonSpreiding(dt);
+      const deel = integraal(-8 * dt, 8 * dt, 8000, t => toon(t, dt) * Math.cos(2 * Math.PI * f * t));
+      dichtbij((deel / top) ** 2, toonSpectrum(f, dt), 2e-3);
+    }
+    dichtbij(dt * toonSpreiding(dt), 1 / (4 * Math.PI), 1e-15);
+  }
+});
+
+test('onbepaaldheid: som van golven heeft zijn piek in het midden en herhaalt zich', () => {
+  for (const aantal of [3, 5, 9, 15]) for (const spreiding of [.04, .1, .2]) {
+    const reeks = golvenreeks(aantal, spreiding);
+    assert.equal(reeks.golven.length, aantal);
+    dichtbij(som(0, reeks), 1, 1e-14);
+    // De omhullende op de herhaalafstand is weer 1.
+    const omhullende = x => Math.hypot(...['cos', 'sin'].map(f =>
+      reeks.golven.reduce((a, g) => a + g.gewicht * Math[f](2 * Math.PI * (g.p - 1) * x), 0))) / reeks.totaal;
+    dichtbij(omhullende(reeks.herhaling), 1, 1e-10);
+    assert.ok(omhullende(reeks.herhaling / 2) < .5);
+  }
+  assert.equal(golvenreeks(1, .1).dp, 0);
+  assert.ok(golvenreeks(15, .2).dp > golvenreeks(15, .1).dp);
+});
+
+test('onbepaaldheid: metingen volgen de toestand en voorbeelden kloppen', () => {
+  let staat = 1927;
+  const rnd = () => ((staat = (Math.imul(1664525, staat) + 1013904223) >>> 0) / 2 ** 32);
+  const reeks = Array.from({ length: 20000 }, () => normaal(rnd));
+  dichtbij(spreidingVan(reeks), 1, .02);
+  dichtbij(kleinsteImpulsSpreiding(1e-10) * 1e25, 5.273, .001);
+  dichtbij(kleinsteSnelheidSpreiding(1e-10, 9.1093837139e-31), 5.789e5, 100);
+  assert.equal(macht(kleinsteSnelheidSpreiding(1e-10, .43)), '1,2 × 10⁻²⁴');
+  assert.equal(macht(GRENS), '5,3 × 10⁻³⁵');
+});
+
+test('onbepaaldheid: de rekenvraag en zijn varianten hebben het juiste antwoord', () => {
+  for (let i = 0; i < 40; i++) for (const vervolg of [false, true]) {
+    const vraag = oefenvragen('onbepaaldheid', vervolg)[4];
+    const dx = Number(vraag.vraag.match(/Δx = ([\d,]+) nm/)[1].replace(',', '.'));
+    dichtbij(vraag.goed, 6.63e-34 / (4 * Math.PI * dx * 1e-9) * 1e25, .006);
+  }
+  for (const les of Object.values(lesstof)) { assert.equal(les.stappen.length, 4); assert.equal(les.vragen.length, 6); }
 });

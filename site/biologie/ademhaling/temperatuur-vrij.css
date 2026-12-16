@@ -1,0 +1,111 @@
+/* Alleen Temperatuurregeling: beeld en bediening zijn op telefoon even groot en niet sticky. */
+.temperatuur-v2 .thermo-bediening, .temperatuur-v2 .thermo-scene { display:grid; gap:12px; }
+.temperatuur-v2 .thermo-bediening { margin-top:12px; }
+.temperatuur-v2 .thermo-presets, .temperatuur-v2 .thermo-focussen { padding:0; border:0; min-width:0; margin:0; }
+.temperatuur-v2 .thermo-focussen[hidden] { display:none; }
+.temperatuur-v2 .thermo-bediening legend { margin-bottom:6px; font-size:1rem; font-weight:700; }
+.temperatuur-v2 .thermo-knoprij { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; }
+.temperatuur-v2 .thermo-drukknop {
+  border:1px solid #6c837b; background:#fff; color:#162c25; min-height:44px; border-radius:9px; cursor:pointer;
+  font:inherit; font-weight:650; padding:6px 9px; display:block; text-align:start; line-height:1.16; width:100%;
+}
+.temperatuur-v2 .thermo-drukknop small { display:block; font-size:.8rem; font-weight:400; margin-block-start:2px; }
+.temperatuur-v2 .thermo-drukknop[aria-pressed="true"] { border-color:#245749; background:#dbede4; box-shadow:inset 4px 0 #30634e; padding-left:13px; }
+.temperatuur-v2 .thermo-drukknop:focus-visible { outline:3px solid #1b65ac; outline-offset:2px; }
+.temperatuur-v2 :is(.thermo-drukknop,.thermo-tijd .btn)[aria-disabled="true"] { opacity:.62; cursor:default; }
+.temperatuur-v2 .thermo-focussen > .thermo-drukknop { width:auto; margin-block-start:8px; }
+.temperatuur-v2 .thermo-tijd { gap:6px; }
+.temperatuur-v2 .thermo-tijd .btn { flex:0 1 auto; min-height:44px; padding-inline:10px; white-space:nowrap; }
+.temperatuur-v2 .thermo-instellingen summary { min-height:44px; cursor:pointer; padding-block:8px; font-weight:650; }
+.temperatuur-v2 .thermo-instellingen[open] .proef-instellingen { padding-block-start:6px; }
+.temperatuur-v2 .thermo-moment {
+  display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:center;
+  gap:4px 10px; padding:12px; color:#18302b; background:#e9f4ed; border:1px solid #b9d1c1; border-radius:12px;
+}
+.temperatuur-v2 .thermo-moment div { display:grid; }
+.temperatuur-v2 .thermo-moment strong { font-size:clamp(1.05rem,3.8vw,1.4rem); font-variant-numeric:tabular-nums; white-space:nowrap; }
+.temperatuur-v2 :is(.thermo-moment p,.thermo-stage-head p,.thermo-uitleg-reactie p) { margin:0; }
+.temperatuur-v2 .thermo-moment p { grid-column:1/-1; }
+.temperatuur-v2 .thermo-stage-head { padding-inline:4px; display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 12px; justify-content:space-between; }
+.temperatuur-v2 .thermo-stage-head p { font-size:.9rem; font-weight:650; }
+.temperatuur-v2 .thermo-scene > svg { display:block; width:100%; height:auto; border-radius:12px; }
+.temperatuur-v2 .thermo-uitleg-reactie { color:#1e312a; padding:10px 12px; border-left:4px solid #47816d; background:#f2f7f4; border-radius:8px; }
+.temperatuur-v2 .thermo-uitleg-reactie p+p { margin-block-start:5px; }
+.temperatuur-v2 .thermo-keten { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; padding:0; list-style:none; margin:0; }
+.temperatuur-v2 .thermo-keten li { display:grid; gap:3px; align-content:start; border:1px solid #bbccc4; border-radius:9px; padding:8px; line-height:1.33; }
+.temperatuur-v2 .thermo-keten li span { font-size:.92rem; }
+.temperatuur-v2 .thermo-foto { margin:0; display:grid; grid-template-columns:minmax(0,2fr) minmax(0,3fr); gap:10px; background:#eff5f0; border-radius:10px; padding:8px; align-items:center; }
+.temperatuur-v2 .thermo-foto figcaption { color:#243b31; line-height:1.38; }
+.temperatuur-v2 .thermo-foto small { display:block; margin-top:4px; overflow-wrap:anywhere; }
+.temperatuur-v2 .thermo-foto img { max-height:190px; object-fit:contain; object-position:center; }
+.temperatuur-v2[data-werkvorm="vrij"] #proef-aflezing { margin:0; }
+@media (max-width:880px) {
+  .temperatuur-v2[data-werkvorm="vrij"] .layout > main { display:contents; }
+  .temperatuur-v2[data-werkvorm="vrij"] .layout > .viewer-card { display:block; order:0; position:static; }
+  .temperatuur-v2[data-werkvorm="vrij"] .viewer-card #proef-stadium { position:static; inset:auto; border:0; }
+  .temperatuur-v2[data-werkvorm="vrij"] #proef-stadium :is(svg,img) { max-height:none; }
+  .temperatuur-v2[data-werkvorm="vrij"] #proef-stadium > svg { max-height:300px; }
+  .temperatuur-v2[data-werkvorm="vrij"] .thermo-foto img { max-height:180px; }
+  .temperatuur-v2[data-werkvorm="vrij"] .viewer-card .proef-aflezing { margin:0; border:0; }
+  .temperatuur-v2[data-werkvorm="vrij"] .proef-kaart :is(input, select, button, summary) { scroll-margin-block:8px; }
+  .temperatuur-v2 .thermo-keten { grid-template-columns:1fr; gap:5px; }
+  .temperatuur-v2 .thermo-keten li { padding:7px 9px; }
+}
+@media (max-width:420px) {
+  .temperatuur-v2 .thermo-tijd .btn { font-size:.9rem; padding-inline:9px; }
+  .temperatuur-v2 .thermo-foto { grid-template-columns:1fr; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .temperatuur-v2 .thermo-scene :is(svg,svg *) { animation:none !important; transition:none !important; }
+}
+
+.temperatuur-v2 .thermo-vergelijk-rij { display:flex; flex-wrap:wrap; align-items:center; gap:4px 12px; margin-block-start:5px; }
+.temperatuur-v2 .thermo-vergelijk-rij > .thermo-drukknop { width:auto; }
+.temperatuur-v2 .thermo-naar-beeld { display:none; }
+@media (max-width:880px) {
+  /* Dom blijft hetzelfde voor de gedeelde proefbediening; herschik uitsluitend de mobiele Vrij-weergave. */
+  .temperatuur-v2[data-werkvorm="vrij"] .layout { display:flex; flex-direction:column; align-items:stretch; gap:7px; }
+  .temperatuur-v2[data-werkvorm="vrij"] :is(.layout > main,#werkblad,#werkblad > .proef-kaart,.thermo-bediening,.layout > .viewer-card) { display:contents; }
+  .temperatuur-v2[data-werkvorm="vrij"] .proef-kaart > .kop { order:0; }
+  .temperatuur-v2[data-werkvorm="vrij"] .proef-kaart > p { order:1; margin:0; }
+  .temperatuur-v2[data-werkvorm="vrij"] .thermo-presets { order:2; }
+  .temperatuur-v2[data-werkvorm="vrij"] .thermo-tijd { order:3; }
+  .temperatuur-v2[data-werkvorm="vrij"] .thermo-focussen { order:4; }
+  .temperatuur-v2[data-werkvorm="vrij"] #proef-stadium { order:5; padding:4px 0 0; scroll-margin-block-start:8px; }
+  .temperatuur-v2[data-werkvorm="vrij"] .proef-aflezing { order:6; }
+  .temperatuur-v2[data-werkvorm="vrij"] .thermo-weergave { order:7; }
+  .temperatuur-v2[data-werkvorm="vrij"] .thermo-instellingen { order:8; }
+  .temperatuur-v2[data-werkvorm="vrij"] #werkblad > .card:not(.proef-kaart) { order:9; }
+  .temperatuur-v2 .thermo-bediening legend { margin-bottom:3px; font-size:.94rem; }
+  .temperatuur-v2 .thermo-focussen .thermo-knoprij { grid-template-columns:repeat(4,minmax(0,1fr)); gap:4px; }
+  .temperatuur-v2 .thermo-focussen .thermo-knoprij .thermo-drukknop { text-align:center; font-size:clamp(.76rem,3.55vw,.98rem); padding-inline:2px; }
+  .temperatuur-v2 .thermo-tijd { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:4px; }
+  .temperatuur-v2 .thermo-tijd .btn { justify-content:center; padding-inline:2px; font-size:clamp(.76rem,3.5vw,.95rem); }
+  .temperatuur-v2 .thermo-naar-beeld { display:inline-flex; align-items:center; min-height:44px; }
+  .temperatuur-v2 .thermo-vergelijk-rij { justify-content:space-between; }
+  .temperatuur-v2 .thermo-stage-head { padding-inline:3px; }
+  .temperatuur-v2 .thermo-moment { padding:7px 10px; }
+  .temperatuur-v2 .thermo-scene { gap:8px; }
+}
+
+.temperatuur-v2 .thermo-foto img { display:block; width:100%; height:auto; max-height:190px; object-fit:contain; }
+.temperatuur-v2 .thermo-scene[data-stil="true"] :is(svg,svg *) { animation-play-state:paused !important; }
+.temperatuur-v2 .proef-links { margin-block:12px; }
+@media (max-width:880px) {
+  .temperatuur-v2[data-werkvorm="vrij"] .proef-kaart > .kop h2 { font-size:clamp(1.13rem,5.25vw,1.42rem); }
+  .temperatuur-v2[data-werkvorm="vrij"] .proef-kaart > p { font-size:.91rem; line-height:1.26; }
+  .temperatuur-v2 .thermo-vergelijk-rij { font-size:clamp(.78rem,3.55vw,.95rem); gap:4px; }
+  .temperatuur-v2 .thermo-vergelijk-rij > .thermo-drukknop { padding-inline:6px; }
+  .temperatuur-v2 .thermo-moment p { font-size:.92rem; line-height:1.24; }
+  .temperatuur-v2 .thermo-stage-head h2 { font-size:clamp(1.13rem,5.4vw,1.5rem); }
+}
+
+@media (max-width:880px) {
+  .temperatuur-v2[data-werkvorm="vrij"] #proef-stadium .thermo-foto img { max-height:180px; }
+}
+
+.temperatuur-v2 .thermo-vocht { margin:0; padding:8px; border:1px solid #b9d1c1; border-radius:9px; min-width:0; }
+.temperatuur-v2 .thermo-vocht[hidden] { display:none; }
+.temperatuur-v2 .thermo-vocht p { margin:0 0 6px; font-size:.94rem; }
+.temperatuur-v2 .thermo-vocht .btn { min-height:44px; padding-inline:5px; font-size:.93rem; }
+@media (max-width:880px) { .temperatuur-v2[data-werkvorm="vrij"] .thermo-vocht { order:7; } }

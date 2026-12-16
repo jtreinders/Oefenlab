@@ -146,3 +146,25 @@ test('kleurkeuze haargel: donker is donkerder en telt meer kleurstof',()=>{
   const l=RC.lensSpec({r:'haargel',stap:3,gedaan:true,kleur:'licht'},1),d=RC.lensSpec({r:'haargel',stap:3,gedaan:true,kleur:'donker'},1);
   assert.ok(d.kleur.n>l.kleur.n);
 });
+
+test('beeldronde: alle nieuwe rasterillustraties zijn lokale WebP-bestanden',()=>{
+  const map=new URL('../../site/scheikunde/schoonmaak/beeld/',import.meta.url);
+  for(const id of ['praktijk-water-0','praktijk-water-1','praktijk-water-2','praktijk-water-3','praktijk-afwas','praktijk-buis','praktijk-schaal','praktijk-hand','molecuul-lagen','molecuul-emulsie','recept-glazuur','recept-haarschachten','recept-bekerglas','recept-maatcup','recept-tube','recept-gelpot']){
+    const b=readFileSync(new URL(id+'.webp',map));
+    assert.equal(b.toString('ascii',0,4),'RIFF');
+    assert.equal(b.toString('ascii',8,12),'WEBP');
+    assert.ok(b.length<180000,id+' is te groot');
+  }
+});
+test('beeldronde: water, emulgeren en micel blijven verschillende, leesbare modellen',()=>{
+  const water=B.tekenPolair({fase:'water'});
+  assert.match(water,/104,5°/);
+  assert.match(water,/waterstofbrug/);
+  const micel=B.tekenPolair({fase:'micel'});
+  assert.match(micel,/data-zeep-laag="omringde-druppel"/);
+  assert.match(micel,/data-zeep-laag="micel"/);
+  assert.match(B.tekenZeep({zeep:false}),/molecuul-lagen[.]webp/);
+  assert.match(B.tekenZeep({zeep:true}),/molecuul-emulsie[.]webp/);
+  const q=B.tekenZeep({molecuul:true,neutraal:true});
+  assert.doesNotMatch(q,/hydrofiel|hydrofoob|past bij water|past bij olie en vet/);
+});

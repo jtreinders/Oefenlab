@@ -465,7 +465,7 @@ window.ONDERDELEN = [
     vak: "natuurkunde", onderwerp: "quantum",
     titel: "Quantummechanica", schooltype: "havo/vwo", bouw: "bovenbouw",
     soort: "Lab",
-    tekst: "Bouw een interferentiepatroon op uit losse detecties. Onderzoek ook tunneling en orbitalen.", zoektekst: "Bouw een interferentiepatroon op uit losse detecties. Onderzoek ook golfpakketten, tunneling, de potentiaalput, orbitalen en quantumgetallen.",
+    tekst: "Bouw een interferentiepatroon op uit losse detecties. Onderzoek ook tunneling en orbitalen.", zoektekst: "Bouw een interferentiepatroon op uit losse detecties. Onderzoek ook onbepaaldheid (Heisenberg), golfpakketten, tunneling, de potentiaalput, orbitalen en quantumgetallen.",
     bestand: "natuurkunde/quantummechanicalab.html",
     plaatje: "img/quantummechanicalab.jpg"
   },
@@ -2632,7 +2632,7 @@ window.ONDERDELEN = [
     titel: "Ecosystemen",
     schooltype: "beide", bouw: "bovenbouw",
     soort: "Lab",
-    tekst: "Bestuur een bos of de Noordzee en ontdek hoe het voedselweb samenhangt.", zoektekst: "Bestuur een bos of de Noordzee met zestien soorten. Verander licht, water en de invloed van de mens en ontdek hoe het voedselweb samenhangt.",
+    tekst: "Bestuur het bos, de Noordzee of een weide met sloot. Ontdek hoe het voedselweb samenhangt.", zoektekst: "Onderzoek het bos, de Noordzee en weide met sloot. Verander licht, water en menselijk beheer en ontdek hoe voedselweb en kringlopen samenhangen.",
     plaatje: "img/ecosysteemlab.jpg",
     bestand: "biologie/ecosysteemlab.html"
   },

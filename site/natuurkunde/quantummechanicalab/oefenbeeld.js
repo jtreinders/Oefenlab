@@ -1,9 +1,11 @@
 import { gauss, putGolf } from './model.js';
+import { toonSpectrum } from './onbepaaldheid-model.js';
 import { orbitaalGolf } from './orbitaalmodel.js';
 import { assen, bijMaat, canvas, kleuren, curve, lijn, tekenvlak, tekst } from './beeld.js';
 
 const labels = {
   spleten: 'Histogram. De drie positiegebieden tellen 80, 20 en 10 detecties.',
+  onbepaaldheid: 'Twee toonspectra rond 440 Hz. Geluid A, de volle lijn, heeft een brede piek. Geluid B, de streeplijn, heeft een smalle piek.',
   golfpakket: 'Twee golflijnen. Bij de verticale streep is het reële deel nul en het imaginaire deel positief.',
   tunneling: 'Staafdiagram op één tijdstip. Links 60%, in de barrière 25% en rechts 15%.',
   put: 'Golffunctie met drie buiken en twee knopen tussen de wanden.',
@@ -21,6 +23,7 @@ export function oefenbeeld(onderdeel) {
     if (!vlak) return;
     ({
       spleten: () => balken(vlak, [80, 20, 10], ['−4 t/m −2', '−2 t/m 0', '0 t/m 2'], 'Detecties', 'Positiegebied (mm)', 80),
+      onbepaaldheid: () => spectra(vlak),
       golfpakket: () => vrijPakket(vlak),
       tunneling: () => balken(vlak, [60, 25, 15], ['Links', 'Barrière', 'Rechts'], 'Kans (%)', 'Gebied', 100),
       put: () => put(vlak),
@@ -45,6 +48,15 @@ function balken(vlak, data, labels, yNaam, xNaam, yMax) {
     g.ctx.fillRect(x, g.y(hoog), w, g.b - g.y(hoog));
     tekst(g.ctx, labels[i], x + w / 2, g.b + 11, 'center');
   });
+}
+
+function spectra(vlak) {
+  const g = assen(vlak, { xMin: 0, xMax: 880, yMax: 1, xNaam: 'Frequentie (Hz)', yNaam: 'Sterkte (relatief)' });
+  const lijnen = dt => Array.from({ length: 881 }, (_, f) => toonSpectrum(f, dt));
+  curve(g, lijnen(.0011), 0, 1, kleuren.oranje);
+  curve(g, lijnen(.008), 0, 1, kleuren.blauw, { streep: [5, 3] });
+  tekst(g.ctx, 'A', g.x(330), g.y(.55), 'right');
+  tekst(g.ctx, 'B', g.x(474), g.y(.3));
 }
 
 function vrijPakket(vlak) {
