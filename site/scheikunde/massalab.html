@@ -24,10 +24,13 @@ html,body{height:100%}
 .reveal{min-height:44px}
 /* tabellen */
 .tbl{overflow-x:auto}
+/* geen hoofdletters: PbO wordt anders PBO */
+.prompt .kind{text-transform:none;letter-spacing:0}
 .ctab{border-collapse:collapse;width:100%;font-size:.98rem}
-.ctab th{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);text-align:left;padding:4px 8px;border-bottom:2px solid var(--line)}
+.ctab th{font-size:.85rem;color:var(--muted);text-align:left;padding:4px 8px;border-bottom:2px solid var(--line)}
 .ctab td{padding:4px 8px;border-bottom:1px solid var(--line)}
 .ctab .num2{font-variant-numeric:tabular-nums;font-weight:700;font-size:1.1rem}
+@media (max-width:880px){body:has(#left .prompt) .beeldinfo{display:none}}
 /* telefoon: alle kolommen van een tabel in beeld, ook de kolom waar je het antwoord invult */
 @media (max-width:520px){
   .tbl .ctab{font-size:.92rem}
@@ -39,6 +42,9 @@ html,body{height:100%}
   .tbl .nin[id^="n-"]{width:2.6em!important}
 }
 @media (max-width:340px){.tbl .nin{width:3.6em!important}.tbl .elchip{padding:0 .25em}}
+/* ?-knopje bij het beeld */
+.beeldinfo{display:flex;justify-content:flex-end;padding:0 8px}
+.beeldinfo details.info[open]{flex:1}
 /* Eigen mix */
 .settings>summary{cursor:pointer;min-height:44px;align-content:center}
 .settings fieldset{border:0;padding:0;margin:0;display:grid;gap:6px;align-content:start}
@@ -85,7 +91,7 @@ ol.steps{margin:0;padding-left:1.3em;display:grid;gap:4px}
 .dashkey{display:inline-block;width:1.4em;border-top:2px dashed var(--red);vertical-align:.25em}
 .mtab td{vertical-align:middle}.mtab .op{color:var(--muted);text-align:center;padding:4px 2px}
 .mtab tr.tot td{border-top:2px solid var(--line);font-weight:700}
-.mtab tr.sub td{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding-top:10px}
+.mtab tr.sub td{font-size:.85rem;font-weight:700;color:var(--muted);padding-top:10px}
 .mtab tr.hi td{background:var(--wash)}
 .given{font-weight:700;font-variant-numeric:tabular-nums;background:var(--wash);border-radius:6px;padding:.15em .45em}
 .nin{font:inherit;min-height:44px;font-size:1.05rem;padding:.25em .45em;border:2px solid var(--ol-veldrand);border-radius:8px;background:var(--paper);color:var(--ink);font-variant-numeric:tabular-nums;max-width:100%}
@@ -129,7 +135,7 @@ ol.steps{margin:0;padding-left:1.3em;display:grid;gap:4px}
 <body data-vak="scheikunde">
 <div class="wrap">
   <header class="top">
-    <div style="min-width:0"><h1 class="logo">Massa en massapercentage <small>massa &amp; massapercentage</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <div style="min-width:0"><h1 class="logo">Massa en massapercentage <small>van atoommassa tot overmaat</small></h1><oefenlab-visie></oefenlab-visie></div>
     <span class="score" id="score" aria-live="polite"></span>
     <nav class="tabs" role="tablist" aria-label="Werkvorm">
       <button type="button" role="tab" id="tab-oefen" aria-selected="false">Oefenen</button>
@@ -144,15 +150,27 @@ ol.steps{margin:0;padding-left:1.3em;display:grid;gap:4px}
       <div id="mview"></div>
       <div class="vbar"><button class="playbtn" id="vPlay" hidden>▶ Speel de reactie af</button><span class="grow"></span></div>
       <div id="bars"></div>
+      <div class="beeldinfo"><details class="info"><summary aria-label="Wat zie je in het beeld?"><span aria-hidden="true">?</span></summary><div><p>Elk bolletje is een atoom. In de staaf eronder is elk stukje ook één atoom. Hoe zwaarder het atoom, hoe breder het stukje.</p><p>Kijk naar de staaf als je massa’s vergelijkt. Aan de grootte van een bolletje zie je niet hoe zwaar het atoom is.</p></div></details></div>
       <div class="caption" id="caption"></div>
     </aside>
   </div>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: inhoud, nakijken en model</summary>
+    <p><b>Inhoud.</b> Massa van een deeltje, massapercentage, massa's bij een reactie, massaverhouding, verhoudingstabel, overmaat en bepalen welk zout er is ontstaan. Bij <i>Eigen mix</i> kies je zelf de soorten opgaven, de hulp en het aantal.</p>
+    <p><b>Atoommassa's.</b> De app rekent met atoommassa's met één decimaal. De knop <i>Binas: atoommassa's</i> boven een opgave laat ze zien. Met hulp staan ze al in de tabel; daarna zoekt de leerling ze zelf op.</p>
+    <p><b>Verhoudingstabel.</b> Dit lab rekent met een factor: gegeven massa gedeeld door het getal in de verhouding. Bij <a href="chemisch-rekenlab/index.html">Chemisch rekenen</a> staat de aanpak met de kolommen verhouding, 1 en echte massa.</p>
+    <p><b>Nakijken.</b> Kleine afrondverschillen zijn goed: ongeveer 0,1 tot 0,2 u bij een massa, 0,3 procentpunt bij een massapercentage en 2% bij de verhoudingstabel. De app let niet op het aantal significante cijfers. Hij herkent veelgemaakte fouten, zoals het atoomnummer gebruiken, de coëfficiënt vergeten of andersom delen.</p>
+    <p><b>Hulp.</b> De leerling begint met veel hulp. Na 2 opgaven foutloos op rij (daarna 3) wordt de hulp minder, na een fout weer meer. Met <i>Doe alles voor</i> maakt de app een opgave stap voor stap af. Zo'n opgave telt als <i>antwoord bekeken</i>.</p>
+    <p><b>Model.</b> De tekeningen zijn schematisch en niet op schaal. De massastaaf is wel op schaal. Bij een zout is de tekening één formule-eenheid, geen molecuul. Bij een zelf getypte formule staan de atomen los. De meetresultaten bij <i>Welk zout?</i> zijn verzonnen, niet echt gemeten.</p>
+    <p><b>Links.</b> <code>?tab=oefenen</code> en <code>?tab=uitleg</code> openen dat tabblad. Voortgang staat alleen in deze browser.</p>
+  </details>
 </div>
 
 <!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
 <details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
 <summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
-<p>Reken met massa's: de massa van een deeltje, het massapercentage en de massa's voor en na een reactie.</p>
+<p>Reken met massa's: de massa van een deeltje, het massapercentage, de massa's voor en na een reactie, massaverhouding, verhoudingstabel en overmaat.</p>
 <p>Scheikunde · Rekenen · vmbo</p>
 <p>Wat je hier leert:</p>
 <ul><li>Je kunt de molecuulmassa en het massapercentage van een atoomsoort berekenen.</li><li>Je kunt de massaverhouding bij een reactie bepalen en daarmee rekenen.</li><li>Je kunt bepalen welke stof in overmaat is en hoe groot de overmaat is.</li></ul>
@@ -654,11 +672,11 @@ function renderOefen(){
   VK={type:'pct',f:'Fe2O3',e:'Fe',showAll:true}; Q=null; renderView(); VK=null;
   const next=LEVELS.find(l=>!(PROG[l.id]&&PROG[l.id].mastered))||LEVELS[LEVELS.length-1];
   left.innerHTML=`<section class="card" style="display:grid;gap:12px">
-    <div><h2>Leerpad</h2><p class="hand" style="margin:.2em 0 0">Werk van boven naar beneden. Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder. Maak je een fout, dan krijg je weer meer hulp.</p></div>
+    <div><div class="kop"><h2>Leerpad</h2><details class="info"><summary aria-label="Hoe werkt het leerpad?"><span aria-hidden="true">?</span></summary><div><p>Je ziet aan de drie stipjes hoeveel hulp je krijgt. Na 2 of 3 opgaven goed op rij krijg je minder hulp. Na een fout krijg je weer meer hulp.</p><p>Een ronde heeft ${ROUND_LEN} opgaven. Een onderdeel is gehaald bij ${MASTER} van de ${ROUND_LEN} foutloos. Kom je er niet uit? Kies <b>Doe alles voor</b>. Die opgave telt dan niet als foutloos.</p></div></details></div><p class="hand" style="margin:.2em 0 0">Werk van boven naar beneden. Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder. Maak je een fout, dan krijg je weer meer hulp.</p></div>
     <ol class="path">${LEVELS.map(l=>{const p=PROG[l.id]||{};return `<li class="${p.mastered?'mastered':''} ${l===next?'next':''}"><span class="lvnum">${p.mastered?'✓':lvNr(l)}</span>
       <div class="lvtxt"><b>${l.title}</b><div class="small">${l.desc}</div><div class="ex">${l.ex}</div></div>
       <div class="lvact"><button class="btn ${l===next?'':'sec'}" data-level="${l.id}">${p.best!=null?'Opnieuw':'Start'}</button><span class="small">${p.best!=null?`beste: ${p.best} van ${ROUND_LEN}`:'nog niet gedaan'}</span></div></li>`;}).join('')}</ol>
-    <p class="small" style="margin:0">Een ronde heeft ${ROUND_LEN} opgaven. Een onderdeel is gehaald bij ${MASTER} van de ${ROUND_LEN} foutloos. Je voortgang blijft bewaard in deze browser.</p></section>
+    <p class="small" style="margin:0">Je voortgang blijft bewaard in deze browser.</p></section>
   <details class="card settings" id="mixbox"><summary><b>Eigen mix</b> <span class="small">voor de docent: kies zelf de soort opgaven en de hulp</span></summary>
     <div class="cols2" style="margin-top:12px">
       <fieldset><legend>Opgaven</legend>${LEVELS.filter(l=>l.type!=='mixall').map(l=>`<label><input type="checkbox" id="x-${l.type}" ${MIX[l.type]?'checked':''}><span>${l.title}</span></label>`).join('')}</fieldset>
@@ -687,20 +705,47 @@ function promptHTML(q){
   if(q.type==='om'){ const S=slots(q.rx), m=[]; m[q.lim]=q.mLim; m[q.exc]=q.mExc;
     return `<div class="ask">Je laat <b>${m[0]} g</b> ${esc(name(S[0].f))} en <b>${m[1]} g</b> ${esc(name(S[1].f))} met elkaar reageren. Welke stof is in overmaat? Hoe groot is de overmaat?</div><div class="big eqbig">${eqHTML(q.rx,q.rx.sol)}</div>${q.rx.ctx?`<div class="kind">${esc(q.rx.ctx)}</div>`:''}`; }
   const C=q.C;
-  if(q.type==='cmp') return `<div class="ask">Een ${EL_NAME[C.m]}${XPROD[C.x]} wordt onderzocht. Het bevat <b>${nl(q.given)} massa%</b> ${EL_NAME[C.m]}.</div><div class="big eqbig">${C.c.map(fmt).join(' <span class="or">of</span> ')}?</div><div class="kind">welk zout is het?</div>`;
+  if(q.type==='cmp') return `<div class="ask">Een ${EL_NAME[C.m]}${XPROD[C.x]} wordt onderzocht. Het bevat <b>${nl(q.given)} massa%</b> ${EL_NAME[C.m]}.</div><div class="big eqbig">${C.c.map(fmt).join(' <span class="or">of</span> ')}?</div><div class="kind">Welk zout is het?</div>`;
   return `<div class="ask">Proef: ${esc(C.how)}. Je weegt het ${EL_NAME[C.m]} vóór en het ${EL_NAME[C.m]}${XPROD[C.x]} na de proef.</div>
-    <div class="meas"><span>massa ${EL_NAME[C.m]}: <b>${nl(q.m1,2)} g</b></span><span>massa ${EL_NAME[C.m]}${XPROD[C.x]}: <b>${nl(q.m2,2)} g</b></span></div><div class="kind">welk zout is er ontstaan: ${C.c.map(f=>uniF(f)).join(', ')}?</div>`;
+    <div class="meas"><span>massa ${EL_NAME[C.m]}: <b>${nl(q.m1,2)} g</b></span><span>massa ${EL_NAME[C.m]}${XPROD[C.x]}: <b>${nl(q.m2,2)} g</b></span></div><div class="kind">Welk zout is er ontstaan: ${C.c.map(f=>uniF(f)).join(', ')}?</div>`;
 }
 function renderQuestion(){
   const q=Q, L=LEVELS.find(l=>l.id===round.level);
   left.innerHTML=`<div class="qhead"><span>${L?lvNr(L)+'. '+L.title:'Eigen mix'} · opgave ${round.i+1} van ${round.qs.length}</span>${supportDots()}<span class="grow"></span><button class="link" id="binasbtn" type="button">Binas: atoommassa’s</button><button class="link" id="stop">Stoppen</button></div>
     <div class="binas card" id="binas" hidden></div>
-    <div class="prompt">${promptHTML(q)}</div>${q.steps.map(s=>`<div id="wrap-${s}"></div>`).join('')}<div id="nextwrap"></div>`;
+    <div class="prompt">${promptHTML(q)}</div>${q.steps.map(s=>`<div id="wrap-${s}"></div>`).join('')}<div class="actions" id="voorwrap"><button class="btn sec" type="button" id="voor">▶ Doe alles voor</button><span class="small">Deze opgave telt dan niet als foutloos.</span></div><div id="nextwrap"></div>`;
+  $('#voor').onclick=doeVoor; toonVoor();
   $('#stop').onclick=()=>{Q=null;round=null;renderOefen();};
   $('#binasbtn').onclick=()=>{ const b=$('#binas'); b.hidden=!b.hidden; if(!b.hidden) b.innerHTML=binasHTML(); };
-  for(let i=0;i<=q.si&&i<q.steps.length;i++) renderStep(i);
+  for(let i=0;i<=q.si&&i<q.steps.length;i++){ renderStep(i); if(i<q.si) lock('#wrap-'+q.steps[i]); }
   if(q.done) renderNext();
   renderView();
+}
+/* ---------- Doe alles voor: de app maakt de opgave af, stap voor stap ---------- */
+let voorLoopt=null;                // de opgave die nu wordt voorgedaan
+function toonVoor(){ const w=$('#voorwrap'); if(!w) return; w.hidden=!!(Q&&Q.done); const b=$('#voor'); b.disabled=voorLoopt===Q; b.textContent=voorLoopt===Q?'Kijk mee …':'▶ Doe alles voor'; }
+async function doeVoor(){
+  const q=Q; if(!q||q.done||voorLoopt===q) return;
+  q.revealed=true; voorLoopt=q; toonVoor();
+  const wacht=ms=>new Promise(ok=>window.OefenlabAnimatie.timeout(ok,reduced?0:ms));
+  const actief=()=>Q===q&&tab==='oefen'&&!q.done;
+  const keuze={behoud:['v',()=>'e'],choose:['f',()=>q.target],name:['v',()=>SUB[q.target].name],omchoose:['i',()=>String(q.lim)]};
+  try{
+    await wacht(300);
+    while(actief()){
+      const i=q.si, stap=q.steps[i], w='#wrap-'+stap;
+      if(keuze[stap]){ const [k,goed]=keuze[stap]; const b=[...document.querySelectorAll(w+' .choice')].find(x=>x.dataset[k]===goed()); if(b) b.click(); await wacht(3000); }
+      else if(!document.querySelector(w+' .chk')) await new Promise(ok=>window.OefenlabAnimatie.timeout(ok,50)); // deze stap gaat vanzelf verder
+      else {
+        // lees de goede waarden uit de afgeronde weergave van deze stap en vul ze daarna één voor één in
+        q.si=i+1; renderStep(i); const goed=[...document.querySelectorAll(w+' .nin')].map(x=>[x.id,x.value]); q.si=i;
+        goed.forEach(([id])=>{ q.vals[id]=''; }); renderStep(i);
+        for(const [id,v] of goed){ if(!actief()) return; const x=document.getElementById(id); x.value=v; x.dispatchEvent(new Event('input')); await wacht(650); }
+        if(!actief()) return; document.querySelector(w+' .chk').click(); await wacht(3000);
+      }
+      if(actief()&&q.si===i&&(keuze[stap]||document.querySelector(w+' .chk'))) return; // niet verder gekomen: de leerling kan het zelf afmaken
+    }
+  } finally { if(voorLoopt===q) voorLoopt=null; if(Q===q) toonVoor(); }
 }
 function binasHTML(){
   const els=Object.keys(AM).sort((a,b)=>ZN[a]-ZN[b]);
@@ -807,7 +852,7 @@ function stRxTable(n,sel){
     if(msg){ q.mist++; fbSet('#fb-rxt','bad',msg); revealBtn(sel,()=>revealStep('rxtable',stRxTable,n,sel,'Bekijk de juiste massa’s in de tabel.','#fb-rxt')); return; }
     lock(sel); fbSet('#fb-rxt','good','<b>Klopt!</b>'); advance(); };
 }
-function revealStep(s,fn,n,sel,msg,fbid){ const i=Q.steps.indexOf(s); Q.revealed=true; Q.si=i+1; fn(n,sel); Q.si=i; fbSet(fbid,'bad',msg); advance(); }
+function revealStep(s,fn,n,sel,msg,fbid){ const i=Q.steps.indexOf(s); Q.revealed=true; Q.si=i+1; fn(n,sel); Q.si=i; lock(sel); fbSet(fbid,'bad',msg); advance(); }
 function stRxTot(n,sel){
   const q=Q, rx=q.rx, done=isDone('rxtot');
   const tot=side=>rx[side].reduce((s,t,j)=>s+rx.sol[(side==='L'?0:rx.L.length)+j]*massOf(t.f),0);
@@ -983,7 +1028,7 @@ function stOmRest(n,sel){
 
 /* ---------- afronden ---------- */
 function finish(revealed){
-  const q=Q; q.done=true; const clean=!q.revealed&&q.mist===0;
+  const q=Q; q.done=true; toonVoor(); const clean=!q.revealed&&q.mist===0;
   round.results.push({q,clean,revealed:q.revealed,support:round.support}); tally.tot++; if(clean)tally.ok++; setScore();
   q.adapt=adapt(clean); renderView(); renderNext();
   if(q.rx&&!reduced&&view2) window.OefenlabAnimatie.timeout(()=>{ if(Q===q) view2.play(buildScene(q.rx,q.rx.sol)); },400);
@@ -991,7 +1036,7 @@ function finish(revealed){
 function renderNext(){
   const last=round.i===round.qs.length-1;
   const msg=Q.adapt==='up'?`<div class="fb good">Goed bezig! Bij de volgende opgave krijg je minder hulp: <b>${SUP_LABEL[round.support]}</b>.</div>`
-           :Q.adapt==='down'?`<div class="fb bad">Bij de volgende opgave krijg je weer meer hulp: <b>${SUP_LABEL[round.support]}</b>.</div>`:'';
+           :Q.adapt==='down'?`<div class="fb info">Bij de volgende opgave krijg je weer meer hulp: <b>${SUP_LABEL[round.support]}</b>.</div>`:'';
   $('#nextwrap').innerHTML=`${msg}<div class="actions" style="margin-top:10px"><button class="btn" id="next">${last?'Bekijk je resultaat':'Volgende opgave →'}</button></div>`;
   $('#next').onclick=()=>{ if(last){ round.finished=true; Q=null; renderOefen(); } else { round.i++; startQuestion(); } };
   window.OefenlabAnimatie.timeout(()=>$('#next')?.focus({preventScroll:true}),30);
@@ -1020,7 +1065,7 @@ let VK=null, vkF='Fe2O3', vkE='Fe';
 const VK_LIST=[...new Set([...MM_LIST,...PCT_LIST.map(p=>p[0]),...CANDS.flatMap(c=>c.c),'CON2H4'])].filter(f=>SUB[f]&&Object.keys(parseFormula(f)).every(e=>AM[e]));
 function renderVerken(){
   if(!elOrder(vkF).includes(vkE)) vkE=elOrder(vkF)[0];
-  left.innerHTML=`<section class="card" style="display:grid;gap:12px"><h2>Vrij proberen</h2>
+  left.innerHTML=`<section class="card" style="display:grid;gap:12px"><div class="kop"><h2>Vrij proberen</h2><details class="info"><summary aria-label="Hoe typ je een formule?"><span aria-hidden="true">?</span></summary><div><p>Begin elk symbool met een hoofdletter: <b>Co</b> is kobalt, <b>CO</b> is koolstofmono-oxide. Typ de kleine getallen gewoon achter het symbool, bijvoorbeeld CaCO3 of Ca(OH)2.</p><p>De app kent niet alle atoomsoorten. Hij controleert ook niet of de stof echt bestaat.</p></div></details></div>
     <p style="margin:0">Hier zijn geen opgaven en geen score. Kies een stof of typ zelf een formule. Kies daarna een atoomsoort. Je ziet de hele berekening.</p>
     <form class="ownf" id="ownf"><label for="ownin"><b>Typ een formule</b></label><input id="ownin" autocomplete="off" spellcheck="false" placeholder="bijv. CaCO3" value="${VK_LIST.includes(vkF)?'':esc(vkF)}"><button class="btn" type="submit">Reken uit</button></form>
     <div class="fb" id="ownfb"></div>
@@ -1046,12 +1091,12 @@ let vkMode='stof', vkRx='C + O2 -> CO2', vkS=0, vkM='3,0', vkU='kg';
 function rxCalcHTML(){
   const rx=VB.find(r=>r.key===vkRx)||VB[0], S=slots(rx); if(vkS>=S.length) vkS=0;
   const m=num(vkM), fac=m/mvOf(rx,vkS);
-  return `<section class="card" style="display:grid;gap:12px"><h2>Rekenen met een reactie</h2>
+  return `<section class="card" style="display:grid;gap:12px"><div class="kop"><h2>Rekenen met een reactie</h2><details class="info"><summary aria-label="Wat is de factor?"><span aria-hidden="true">?</span></summary><div><p>De massaverhouding zegt in welke verhouding stoffen reageren. De factor zegt hoeveel keer zo groot jouw hoeveelheid is. Deel de massa die je weet door het getal van die stof in de verhouding.</p><p>Die factor is voor alle stoffen in de reactie gelijk.</p></div></details></div>
     <p style="margin:0">Kies een reactie en een stof. Vul een massa in. Je ziet de massaverhouding en hoeveel er van elke stof reageert of ontstaat.</p>
     <div class="inrow2"><label>reactie <select id="vrx">${VB.map(r=>`<option value="${esc(r.key)}" ${r===rx?'selected':''}>${esc(eqText(r,r.sol))}${r.ctx?' – '+esc(r.ctx):''}</option>`).join('')}</select></label></div>
     <div class="inrow2"><label>stof <select id="vrs">${S.map((t,i)=>`<option value="${i}" ${i===vkS?'selected':''}>${uniF(t.f)} – ${esc(name(t.f))}</option>`).join('')}</select></label>
       <label>massa ${inp('vrm',vkM,{label:'massa'})}</label><label>eenheid <select id="vru">${['g','kg','ton'].map(u=>`<option ${u===vkU?'selected':''}>${u}</option>`).join('')}</select></label></div>
-    <div class="tbl"><table class="ctab mtab"><thead><tr><th>stof</th><th>coëfficiënt × molecuulmassa</th><th>verhouding</th><th>massa (${esc(vkU)})</th></tr></thead><tbody>
+    <div class="tbl"><table class="ctab mtab"><thead><tr><th>stof</th><th>coëfficiënt × molecuul­massa</th><th>ver­houding</th><th>massa (${esc(vkU)})</th></tr></thead><tbody>
     ${S.map((t,i)=>`<tr class="${i===vkS?'hi':''}"><td>${fmt(t.f)}</td><td class="num2">${rx.sol[i]} × ${nl(massOf(t.f))}</td><td class="num2">${nl(mvOf(rx,i))}</td><td class="num2">${Number.isFinite(fac)&&m>0?show(fac*mvOf(rx,i)):'?'}</td></tr>`).join('')}</tbody></table></div>
     <p class="small" style="margin:0">${Number.isFinite(fac)&&m>0?`Factor: ${esc(vkM)} / ${nl(mvOf(rx,vkS))} = ${show(fac)}. Elke verhouding × deze factor geeft de massa.`:'Vul een massa in, bijvoorbeeld 3,0.'} De massa’s vóór en na de pijl zijn samen even groot.</p></section>`;
 }
@@ -1077,7 +1122,7 @@ function renderUitleg(){
   <section class="card" style="display:grid;gap:10px"><h2>Massapercentage</h2>
     <p class="formula">massapercentage = <span class="frac"><span>massa van het deel</span><span>totale massa</span></span> × 100%</p>
     <ol class="steps"><li>Bereken de totale massa van het deeltje (u).</li><li>Bereken de massa van het deel: aantal atomen × atoommassa.</li><li>Deel het deel door het totaal en doe × 100%.</li></ol>
-    <p style="margin:0">Fe<sub>2</sub>O<sub>3</sub>: totaal 2 × 55,8 + 3 × 16,0 = 159,6 u. Ijzer: 2 × 55,8 = 111,6 u. Massapercentage ijzer = 111,6 / 159,6 × 100% = <b>69,9%</b>.</p></section>
+    <p style="margin:0">Fe<sub>2</sub>O<sub>3</sub>: totaal 2 × 55,8 + 3 × 16,0 = 159,6 u. IJzer: 2 × 55,8 = 111,6 u. Massapercentage ijzer = 111,6 / 159,6 × 100% = <b>69,9%</b>.</p></section>
   <section class="card" style="display:grid;gap:10px"><h2>Massa bij een reactie</h2>
     <p style="margin:0">Bij een reactie verdwijnen er geen atomen en komen er geen bij. Daarom is de massa van de beginstoffen gelijk aan de massa van de reactieproducten: de <b>wet van behoud van massa</b>.</p>
     <p style="margin:0">CH<sub>4</sub> + 2 O<sub>2</sub> → CO<sub>2</sub> + 2 H<sub>2</sub>O: vóór 16,0 + 2 × 32,0 = 80,0 u, na 44,0 + 2 × 18,0 = 80,0 u. CO<sub>2</sub> is 44,0 / 80,0 × 100% = 55,0% van de massa van de producten.</p>

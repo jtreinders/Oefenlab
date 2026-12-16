@@ -2074,7 +2074,7 @@ window.ONDERDELEN = [
     titel: "Massa en massapercentage",
     schooltype: "vmbo", bouw: "bovenbouw",
     soort: "Lab",
-    tekst: "Reken met massa's: van één deeltje, het massapercentage en voor en na een reactie.", zoektekst: "Reken met massa's: de massa van een deeltje, het massapercentage en de massa's voor en na een reactie.",
+    tekst: "Reken met massa's: van één deeltje tot massapercentage, massaverhouding en overmaat.", zoektekst: "Reken met massa's: de massa van een deeltje, het massapercentage, de massa's voor en na een reactie, massaverhouding, verhoudingstabel en overmaat.",
     plaatje: "img/massalab.jpg",
     bestand: "scheikunde/massalab.html"
   },
