@@ -45,16 +45,18 @@ with sync_playwright() as p:
         page.wait_for_timeout(2200)
         assert page.evaluate('window.__labStarted === true')
         assert page.locator('#lab-start-fout').count()==0
-        assert page.locator('#stappen-teller').inner_text()=='Stap 1 van 5'
+        assert page.locator('[data-tab=proberen]').get_attribute('aria-selected')=='true'  # begint op Vrij proberen
+        page.locator('[data-tab=uitleg]').click()
+        assert page.locator('#stappen-teller').inner_text()=='Stap 1 van 7'
         assert page.locator('body').get_attribute('data-vak')=='scheikunde'
         assert 'Atkinson' in page.locator('body').evaluate('(e)=>getComputedStyle(e).fontFamily')
-        # Keyboard activates views and reaches all five explanation steps.
-        for i in range(4):
+        # Keyboard activates views and reaches all seven explanation steps.
+        for i in range(6):
             page.locator('#volgende').focus();page.keyboard.press('Enter')
-            assert f'Stap {i+2} van 5'==page.locator('#stappen-teller').inner_text()
+            assert f'Stap {i+2} van 7'==page.locator('#stappen-teller').inner_text()
         assert page.locator('#volgende').is_disabled()
         page.locator('#vorige').click()
-        assert 'Stap 4' in page.locator('#stappen-teller').inner_text()
+        assert 'Stap 6' in page.locator('#stappen-teller').inner_text()
         for tab,view in [('oefenen','oefenkeuze'),('proberen','proberen'),('uitleg','uitleg')]:
             page.locator(f'[data-tab={tab}]').focus();page.keyboard.press('Space')
             assert page.locator('#'+view).is_visible()
@@ -97,9 +99,9 @@ with sync_playwright() as p:
             assert 'afgerond' in page.locator('#casus-done').inner_text()
         record(f'{label}: alle vier contexten en dertien tussenstappen voltooid')
         start(page,'redeneerblok')
-        page.locator('#reden-opties button').nth(1).click()
+        page.locator('#reden-opties button:not([data-i="0"])').first.click()  # antwoord 0 is in de bank altijd goed
         assert 'Niet correct' in page.locator('#reden-feedback').inner_text()
-        page.locator('#reden-volgende').click();page.locator('#reden-opties button').first.click()
+        page.locator('#reden-opties button[data-i="0"]').click();page.locator('#reden-volgende').click();page.locator('#reden-opties button[data-i="0"]').click()
         assert 'Correct.' in page.locator('#reden-feedback').inner_text()
         start(page,'combi-blok')
         page.locator('#combi-nieuw').click()
@@ -107,7 +109,7 @@ with sync_playwright() as p:
         page.locator('#combi-controleer').click()
         assert page.locator('#combi-volgende').is_disabled()
         for s in combined['checks']:
-            if s['type']=='choice':page.locator('#combi-opties button').nth(s['correct']).click()
+            if s['type']=='choice':page.locator(f"#combi-opties button[data-i='{s['correct']}']").click()
             else:page.locator('#combi-antwoord').fill(str(s['answer']))
             page.locator('#combi-controleer').click()
             assert 'Correct.' in page.locator('#combi-feedback').inner_text()
