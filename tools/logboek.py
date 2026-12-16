@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 import re
 import subprocess
+import time
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
@@ -17,6 +18,11 @@ BRON = Path('overdracht/logboek.json')
 PUBLIEK = Path('wat-is-er-nieuw/berichten.json')
 TYPEN = {'nieuw', 'verbeterd', 'opgelost'}
 HOSTS = ('https://jtreinders.nl', 'https://www.jtreinders.nl')
+# De hosting geeft soms een wachtpagina met HTTP 200 in plaats van het bestand (#1704).
+# Een andere User-Agent helpt daar niet tegen; even wachten en opnieuw ophalen wel.
+USER_AGENT = 'Mozilla/5.0 (compatible; Oefenlab-logboek/1.0; +https://jtreinders.nl/)'
+WACHTPAGINA = re.compile(rb'<title>\s*One moment, please', re.I)
+PAUZES = (3, 6, 12, 20)
 VELDEN = {
     'id', 'publicatiedatum', 'titel', 'omschrijving', 'vak', 'lab', 'onderdeel',
     'url', 'type', 'prs', 'status', 'publicatiebewijs', 'bewijsbestanden',
@@ -144,11 +150,22 @@ class GeenRedirect(HTTPRedirectHandler):
         return None
 
 
-def haal_op(host, pad, opener=None):
+def haal_op(host, pad, opener=None, slaap=time.sleep):
+    """Haal een bestand live op en probeer het opnieuw als de hosting een wachtpagina geeft."""
+    for pauze in (*PAUZES, None):
+        inhoud = haal_een_keer_op(host, pad, opener)
+        if not WACHTPAGINA.search(inhoud[:20000]):
+            return inhoud
+        if pauze is not None:
+            slaap(pauze)
+    raise ValueError(f'{host}/{pad}: de hosting blijft een wachtpagina geven; probeer het later opnieuw')
+
+
+def haal_een_keer_op(host, pad, opener=None):
     if host not in HOSTS or bestand(pad) != pad:
         raise ValueError(f'onveilig bewijsadres: {host}/{pad}')
     opener = opener or build_opener(GeenRedirect())
-    headers = {'Cache-Control': 'no-cache'}
+    headers = {'Cache-Control': 'no-cache', 'User-Agent': USER_AGENT}
     url = f'{host}/{pad}'
     try:
         antwoord = opener.open(Request(url, headers=headers), timeout=20)
