@@ -1892,8 +1892,17 @@ window.ONDERDELEN = [
     vak: "natuurkunde", onderwerp: "heelal",
     titel: "Van atoom tot heelal",
     schooltype: "beide", bouw: "beide",
+    soort: "Simulatie", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Zoom vloeiend van quark tot heelal, langs mijten, dino’s, torens, planeten en nevels.", zoektekst: "Zoom schermvullend en vloeiend van de plancklengte tot het waarneembare heelal. Vergelijk ruim driehonderd voorwerpen op ware schaal: moleculen, virussen, huisstofmijt, dieren, dinosauriërs, Martinitoren, Euromast, piramides, werelddelen, planeten, sterren, Voyager, nevels en sterrenstelsels. Scale of the Universe.",
+    plaatje: "img/van-atoom-tot-heelal.jpg",
+    bestand: "natuurkunde/van-atoom-tot-heelal/index.html"
+  },
+  {
+    vak: "natuurkunde", onderwerp: "heelal",
+    titel: "Maten van atoom tot heelal",
+    schooltype: "beide", bouw: "beide",
     soort: "Lab",
-    tekst: "Zoom met machten van tien van atoomkern en cel tot planeten en het hele heelal.", zoektekst: "Zoom op één liniaal met machten van tien van de plancklengte via atoomkernen, atomen, cellen, mensen en planeten tot het waarneembare heelal. Met meer dan driehonderd maten met bron, wetenschappelijke notatie en schaalroutes.",
+    tekst: "Zoek 336 maten met hun bron op, vergelijk ze en oefen met machten van tien.", zoektekst: "Zoom op één liniaal met machten van tien van de plancklengte via atoomkernen, atomen, cellen, mensen en planeten tot het waarneembare heelal. Met meer dan driehonderd maten met bron, wetenschappelijke notatie en schaalroutes.",
     plaatje: "img/schaallab.jpg",
     bestand: "natuurkunde/schaallab/index.html"
   },
