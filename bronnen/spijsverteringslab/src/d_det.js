@@ -26,13 +26,18 @@ function chain(p,x,y,n,kind,every,colors,label){
   };
   f.enz=enz; return f;
 }
-// De materiaaltekeningen staan onder de interactieve deeltjes. Per SVG unieke IDs
-// voorkomen dat het detailpaneel en het leerpad elkaars kleurverlopen gebruiken.
+// Matte atlasarcering: lichte kleurverschillen houden weefsellagen los
+// zonder spiegelglans. De bewegende delen blijven op dezelfde coördinaten.
 let materiaalNummer=0;
 function materiaal(s,stops,radial=false){
  const defs=E('defs',{},s),id='sv-mat-'+(++materiaalNummer);
- const grad=E(radial?'radialGradient':'linearGradient',radial?{id,cx:'.31',cy:'.27',r:'.78'}:{id,x1:'0%',x2:'100%',y1:'0%',y2:'0%'},defs);
- stops.forEach(([offset,color])=>E('stop',{offset,'stop-color':color},grad));
+ const grad=E(radial?'radialGradient':'linearGradient',radial?{id,cx:'.42',cy:'.38',r:'.8'}:{id,x1:'0%',x2:'100%',y1:'0%',y2:'0%'},defs);
+ const basis=parseInt(stops[Math.floor(stops.length/2)][1].slice(1),16);
+ stops.forEach(([offset,color])=>{
+   const tint=parseInt(color.slice(1),16);
+   const zacht=[16,8,0].map(k=>Math.round((basis>>k&255)*.69+(tint>>k&255)*.31).toString(16).padStart(2,'0')).join('');
+   E('stop',{offset,'stop-color':'#'+zacht},grad);
+ });
  return 'url(#'+id+')';
 }
 function wallTube(p,x0,x1,y,h,col){return E('rect',{x:x0,y:y-h/2,width:x1-x0,height:h,rx:h/2,fill:col,stroke:'var(--o-line)','stroke-width':2},p);}
@@ -41,15 +46,29 @@ const rnd=(a,b)=>a+Math.random()*(b-a);
 const DET={
  mond(s){
   T(s,90,20,'Kauwen (mechanisch)',{'text-anchor':'middle','font-weight':700});
-  T(s,265,20,'Speeksel: '+en('amy')+' (chemisch)',{'text-anchor':'middle','font-weight':700});
+  T(s,267,20,'Speeksel (chemisch)',{'text-anchor':'middle','font-weight':700});
+  T(s,267,37,en('amy'),{'text-anchor':'middle','font-size':11,fill:'var(--soft)'});
   const up=E('g',{},s), lo=E('g',{},s);
-  E('path',{d:'M20 60 Q90 40 160 60 L160 74 Q90 56 20 74 Z',fill:'#d9746c',stroke:'var(--o-line)'},up);
-  for(let i=0;i<8;i++)E('rect',{x:24+i*17,y:66-(i>2&&i<5?3:0),width:13,height:16,rx:3,fill:'#fff',stroke:'var(--o-line)'},up);
-  E('path',{d:'M20 190 Q90 210 160 190 L160 176 Q90 194 20 176 Z',fill:'#d9746c',stroke:'var(--o-line)'},lo);
-  for(let i=0;i<8;i++)E('rect',{x:24+i*17,y:168,width:13,height:16,rx:3,fill:'#fff',stroke:'var(--o-line)'},lo);
+  // Anatomische doorsnede in plaats van identieke blokjes: snijtanden
+  // vooraan, kiezen met knobbels achteraan, en de tong onder de voedselbol.
+  E('path',{d:'M16 66 Q30 47 60 49 C96 45 144 49 165 69 Q137 78 103 72 Q64 65 23 82 Z',fill:'#c88d86',stroke:'#784f51'},up);
+  E('path',{d:'M22 182 C56 179 69 162 95 161 C118 157 137 165 149 176 Q87 192 22 188 Z',fill:'#cd8a8b',stroke:'#8d555d'},lo);
+  E('path',{d:'M24 181 Q76 165 106 168 M40 181 Q72 173 101 174',fill:'none',stroke:'#9a6266','stroke-width':.9},lo);
+  E('path',{d:'M16 187 C50 181 121 179 161 173 Q164 198 127 202 Q64 209 23 198 Z',fill:'#bd8480',stroke:'#784f51'},lo);
+  const tands=[['M24 67 Q28 63 36 66 L37 81 Q32 88 25 84 Z',24],['M39 64 Q47 60 53 64 L54 77 L48 86 L42 81 Z',39],
+    ['M56 63 Q64 57 74 61 L75 75 Q71 83 66 79 L61 82 L57 78 Z',56],['M77 62 Q89 58 99 62 L100 74 L95 80 L88 77 L82 80 L78 75 Z',77],
+    ['M102 63 Q114 60 125 64 L126 76 L121 82 L114 79 L108 82 L103 77 Z',102],['M128 66 Q141 63 153 68 L154 78 L148 84 L142 81 L137 84 L131 80 Z',128]];
+  tands.forEach(([d,x],i)=>{
+    [up,lo].forEach((g,j)=>{
+      const ctx=j?E('g',{transform:'translate(0 249) scale(1 -1)'},g):g;
+      E('path',{d,fill:'#fff9e9',stroke:'#726565','stroke-width':1},ctx);
+      if(i>1) E('path',{d:`M${x+4} 73 q4 -4 9 0`,fill:'none',stroke:'#a49a87','stroke-width':.75},ctx);
+    });
+  });
   const crumbs=[];for(let i=0;i<12;i++)crumbs.push({c:E('circle',{fill:'#c9a24a',stroke:'var(--o-line)','stroke-width':.8},s),a:rnd(0,6.3),r:rnd(6,30)});
   T(s,90,222,'grote hap → kleine stukjes',{'text-anchor':'middle','font-size':11,fill:'var(--soft)'});
-  const ch=chain(s,200,120,8,'zetmeel',2,null,en('amy'));
+  const chemie=E('g',{transform:'translate(205 51) scale(.66)'},s);
+  const ch=chain(chemie,20,105,8,'zetmeel',2,null,en('amy'));
   T(s,265,190,'zetmeel → maltose',{'text-anchor':'middle','font-size':12});
   T(s,265,206,'(2 glucose-eenheden)',{'text-anchor':'middle','font-size':11,fill:'var(--soft)'});
   return t=>{const bite=(Math.sin(t*5)+1)/2; up.setAttribute('transform',`translate(0,${bite*38})`);
@@ -141,7 +160,11 @@ const DET={
  },
  dikke(s){
   T(s,12,20,'Water gaat terug het bloed in, de rest dikt in',{'font-weight':700});
-  wallTube(s,10,350,120,90,'var(--o-colon)');
+  // Haustra: herkenbare uitstulpingen van de dikke darm, met een vrij
+  // middenkanaal zodat water en bacteriën tijdens de simulatie zichtbaar blijven.
+  E('path',{d:'M14 93 Q21 68 45 75 Q64 62 91 75 Q115 63 139 75 Q165 63 188 75 Q213 63 238 75 Q265 62 290 75 Q322 64 344 86 Q355 120 344 151 Q322 176 289 165 Q263 175 239 164 Q214 176 187 165 Q164 177 138 165 Q113 176 88 165 Q61 176 44 165 Q19 171 13 145 Q6 119 14 93 Z',fill:'#ae8172',stroke:'#725a51','stroke-width':1.5},s);
+  E('path',{d:'M22 100 Q40 85 60 91 Q88 97 113 91 T167 91 T221 91 T275 91 T335 98 Q342 120 335 143 Q308 152 283 146 T230 146 T177 146 T124 146 T71 146 T22 140 Q15 120 22 100 Z',fill:'#efcbb6',stroke:'#9f796a','stroke-width':1.5},s);
+  for(const x of [54,106,158,210,262,314]) E('path',{d:`M${x} 77 q-8 9 -3 19 m3 67 q-7 -8 -2 -18`,fill:'none',stroke:'#795b53','stroke-width':1.5,opacity:.8},s);
   const lump=[];for(let i=0;i<9;i++)lump.push(E('circle',{fill:'#7a4a2a',stroke:'var(--o-line)','stroke-width':.8},s));
   const water=[];for(let i=0;i<16;i++)water.push({e:E('path',{d:'M0 -5 Q4 0 0 4 Q-4 0 0 -5 Z',fill:'var(--water)'},s),x:rnd(20,340),o:rnd(0,1),up:i%2});
   const bac=[];for(let i=0;i<10;i++)bac.push({e:E('rect',{width:9,height:4,rx:2,fill:'#5aa36a'},s),x:rnd(30,330),y:rnd(95,145),o:rnd(0,6)});

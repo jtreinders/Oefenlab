@@ -16,7 +16,12 @@
 .brhost{max-width:230px;justify-self:center;width:100%}
 .paneel{display:grid;gap:8px;min-width:0}
 .paneel h3{margin:0;font-size:1.05rem}
-.prod{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:6px 8px;align-items:center;font-size:.95rem}
+.prod{display:grid;gap:4px;font-size:.92rem}
+.prod-rij{display:grid;grid-template-columns:42px minmax(5.2em,1fr) minmax(26px,.68fr);gap:6px;align-items:center;padding:4px 0;border-bottom:1px solid #e8dfd7}
+.prod-rij svg{width:42px;height:29px;display:block}
+.prod-naam{line-height:1.12;overflow-wrap:anywhere}
+.prod-naam small{display:block;color:#544a43;line-height:1.08;margin-top:3px}
+.prod-noot{margin:.5rem 0 0;color:#544a43;font-size:.81rem}
 .prod .bar{height:16px;border:1.5px solid #1d211c;border-radius:4px;background:#fff;overflow:hidden}
 .prod .bar span{display:block;height:100%}
 .meter{display:grid;gap:4px}
@@ -25,8 +30,23 @@
 .melder{border:2.5px solid #1d211c;border-radius:12px;padding:8px 10px;display:grid;gap:2px;background:#fff}
 .melder.alarm{background:#fbe5e4;border-color:#b3261e}
 .melder b{font-size:1.05rem}
-.drh{max-width:260px;justify-self:center;width:100%}
-.drh text{font-size:13px;font-weight:700;fill:#1d211c}
+.drh{display:block;max-width:340px;margin-inline:auto;width:100%;height:auto}
+.drh text{font:700 17px 'Atkinson Hyperlegible',Arial,sans-serif;fill:#292520}
+.drh .drh-klein{font-size:15px}
+.drh .drh-rand{stroke-linejoin:round;stroke-linecap:round}
+.drh .drh-kader{stroke:#cec2b6;stroke-width:1.2}
+.vb-venster{position:relative}
+.vb-venster img{height:auto;max-height:250px;background:#f4efe9}
+.vb-venster figcaption{display:grid;gap:.22rem}
+.vb-fotobron{display:block;font-size:.81rem;color:#52423b;overflow-wrap:anywhere}
+.vb-fotobron a{color:#5d2596}
+.vb-stap{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;font-size:.87rem;font-weight:700}
+.vb-stap span{display:inline-flex;align-items:center;gap:.3rem}
+.vb-stap i{font-style:normal;display:inline-grid;place-items:center;min-width:1.25rem;height:1.25rem;border-radius:50%;background:#50346c;color:#fff;font-size:.82rem}
+.vb-drieluik{width:100%;margin:0 auto}
+.vb-drieluik .vb-fotobron{text-align:center}
+@media (min-width:881px) and (max-width:1130px){.vb-driehoek-scene{grid-template-columns:1fr}}
+@media (max-width:560px){.vb-driehoek-scene .brhost{max-width:155px}}
 .bkt{border-collapse:collapse;font-size:.92rem;width:100%}
 .bkt th,.bkt td{border-bottom:1px solid #d9e2d3;padding:4px 6px;text-align:center}
 .bkt th:first-child,.bkt td:first-child{text-align:left}
@@ -78,6 +98,15 @@
     <summary>Voor de docent: aansluiting en model</summary>
     <p><b>Aansluiting.</b> Nova nask 4TL H8: §8.1 Verbrandingsreacties (8.1.1–8.1.5), §8.2 Brand blussen (8.2.1–8.2.2), §8.4 Volledige en onvolledige verbranding (8.4.1–8.4.3) en §8.5 Milieuvervuiling (8.5.1–8.5.3, alleen in Uitleg en Oefenen). §8.3 (rekenen) staat bij Massa en massapercentage, §8.6 (reactiesnelheid) bij Reactiesnelheid.</p>
     <p><b>Model.</b> De gasbrander en de caravan zijn schematisch. De verhouding tussen CO₂, CO en roet en het zuurstofpercentage in de caravan zijn geen meetwaarden, maar laten zien wat er verandert. De tijd in de caravan loopt versneld. De brandklassen worden als lesvoorbeelden getoond, niet als noodinstructie. Bekijk bij noodsituaties de informatie van de <a href="https://www.brandweer.nl/onderwerpen/het-juiste-blusmiddel/">Brandweer over blusmiddelen</a> en <a href="https://www.brandweer.nl/onderwerpen/koolmonoxide/">over koolmonoxide</a>.</p>
+    <details class="uitklap">
+      <summary>Beeldbronnen en licenties</summary>
+      <ul>
+        <li>Tegel: <a href="https://commons.wikimedia.org/wiki/File:Campfire_4213.jpg">Campfire 4213</a>, Dirk Beyer, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.nl">CC BY-SA 3.0</a>; uitgesneden op 2:1, verkleind.</li>
+        <li>Branddriehoek: <a href="https://commons.wikimedia.org/wiki/File:Burning_Wood.jpg">Burning Wood</a>, K. Härtling, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.nl">CC BY-SA 3.0</a>; uitgesneden, verkleind en omgezet naar WebP.</li>
+        <li>Camper: <a href="https://commons.wikimedia.org/wiki/File:Bespoke_Volkswagen_campervan_interior_built_by_The_Wee_Camper_Co..jpg">Bespoke Volkswagen campervan interior</a>, Danny6060, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.nl">CC BY-SA 4.0</a>; verkleind en omgezet naar WebP.</li>
+        <li>Blusmiddelen: <a href="https://commons.wikimedia.org/wiki/File:Water_and_Carbon_Dioxide_fire_extinguishers_(27160694827).jpg">Water and Carbon Dioxide fire extinguishers</a>, Eric Fischer, <a href="https://creativecommons.org/licenses/by/2.0/deed.nl">CC BY 2.0</a>; uitgesneden, verkleind en omgezet naar WebP.</li>
+      </ul>
+    </details>
   </details>
 </div>
 
@@ -117,9 +146,21 @@ $('#pauze').onclick=()=>{const A=window.OefenlabAnimatie;A.paused=!A.paused;$('#
 let BR=null, timer=null;
 function leegBeeld(){ if(BR){BR.stop();BR=null;} if(timer){cancelAnimationFrame(timer);timer=null;} }
 /* wat ontstaat er bij deze stand van de luchtschijf? (schematisch) */
+function productBeeld(soort){
+  const atoom=(x,y,r,k)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${{C:'#495159',O:'#b84d41',H:'#f8f2e8'}[k]}" stroke="${{C:'#282e34',O:'#74332e',H:'#686166'}[k]}" stroke-width="1.25"/>`;
+  const binding=(x,y,u,v)=>`<line x1="${x}" y1="${y}" x2="${u}" y2="${v}" stroke="#716963" stroke-width="2.6" stroke-linecap="round"/>`;
+  const beeld={
+    CO2:()=>binding(9,14,39,14)+atoom(9,14,7,'O')+atoom(24,14,6,'C')+atoom(39,14,7,'O'),
+    H2O:()=>binding(24,9,12,19)+binding(24,9,36,19)+atoom(24,9,8,'O')+atoom(12,19,5,'H')+atoom(36,19,5,'H'),
+    CO:()=>binding(15,14,31,14)+atoom(15,14,7,'C')+atoom(31,14,7,'O'),
+    C:()=>[[15,13,6],[24,9,6],[31,14,5],[18,21,5],[26,19,7],[34,21,4]].map(([x,y,r])=>atoom(x,y,r,'C')).join(''),
+  };
+  return `<svg viewBox="0 0 48 28" aria-hidden="true">${beeld[soort]()}</svg>`;
+}
 function producten(lucht,gas=1){ if(gas<=.02) return ''; const vol=glad(.08,.32,lucht);
-  const rij=(n,w,kl)=>`<span>${n}</span><div class="bar"><span style="width:${(w*100).toFixed(0)}%;background:${kl}"></span></div>`;
-  return `<div class="prod">${rij('koolstofdioxide',.25+.75*vol,'#9aa6b8')}${rij('water',1,'#8cc4ec')}${rij('koolstofmonoxide',(1-vol)*.8,'#e0a33a')}${rij('roet (koolstof)',(1-vol)*.9,'#3b3b3b')}</div>`; }
+  const rij=(n,f,w,kl)=>`<div class="prod-rij">${productBeeld(f)}<span class="prod-naam">${n}<small>${sub(f)}</small></span><div class="bar" aria-hidden="true"><span style="width:${(w*100).toFixed(0)}%;background:${kl}"></span></div></div>`;
+  return `<div class="prod">${rij('koolstofdioxide','CO2',.25+.75*vol,'#9aa6b8')}${rij('water','H2O',1,'#8cc4ec')}${rij('koolstofmonoxide','CO',(1-vol)*.8,'#e0a33a')}${rij('roet (koolstof)','C',(1-vol)*.9,'#3b3b3b')}</div><p class="prod-noot">De balken laten de verandering zien; het zijn geen meetwaarden. De deeltjes zijn schematisch.</p>`; }
+
 function toonBrander({lucht=.5,gas=1,labels=false,extra=true}={}){
   leegBeeld();
   $('#stage').innerHTML=`<div class="beeld ${extra?'':'een'}"><div class="brhost" id="brhost"></div>${extra?`<div class="paneel"><h3 id="ptitel"></h3><div id="pprod"></div><p class="small" id="puitleg"></p></div>`:''}</div>`;
@@ -132,15 +173,30 @@ function toonProducten(){ leegBeeld(); $('#stage').innerHTML=`<div class="paneel
   <p><b>Volledige verbranding</b> (genoeg zuurstof): koolstofdioxide (CO<sub>2</sub>) en water (H<sub>2</sub>O).</p>
   <p><b>Onvolledige verbranding</b> (te weinig zuurstof): ook koolstofmonoxide (CO) en roet (C).</p></div>`; }
 /* branddriehoek: weg = welke zijde ontbreekt ('brandstof','zuurstof','temperatuur' of '') */
-const vbFoto=(bestand,alt,bijschrift)=>`<figure class="vb-context"><img src="beelden/${bestand}.webp" width="500" height="500" alt="${alt}" decoding="async"><figcaption>${bijschrift}</figcaption></figure>`;
-function driehoekSVG(weg=''){ const zij=(k,x1,y1,x2,y2,tx,ty,t)=>{const uit=weg===k;
-    return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${uit?'#9aa6b8':'#c2410c'}" stroke-width="${uit?3:7}" stroke-linecap="round" ${uit?'stroke-dasharray="6 6"':''}/>
-      <text x="${tx}" y="${ty}" text-anchor="middle">${uit?'✗ ':''}${t}</text>`;};
-  return `<svg class="drh" viewBox="0 0 260 230" role="img" aria-label="Branddriehoek${weg?': '+weg+' ontbreekt':''}">
-    ${zij('brandstof',30,190,130,30,52,100,'brandstof')}${zij('zuurstof',130,30,230,190,210,100,'zuurstof')}${zij('temperatuur',30,190,230,190,130,218,'ontbrandingstemperatuur')}
-    ${weg?'':`<clipPath id="vb-vlam-uitsnede"><rect x="101" y="106" width="58" height="56" rx="8"/></clipPath><image href="beelden/branddriehoek.webp" x="101" y="106" width="58" height="56" preserveAspectRatio="xMidYMid slice" clip-path="url(#vb-vlam-uitsnede)"/>`}
-    <text x="130" y="${weg?140:177}" text-anchor="middle" style="font-size:14px">${weg?'geen brand':'brand'}</text></svg>`; }
-function toonDriehoek(weg=''){ leegBeeld(); $('#stage').innerHTML=`<div class="beeld een">${driehoekSVG(weg)}</div>`; }
+const VB_BRON={
+  hout:['Burning_Wood.jpg','K. Härtling','by-sa/3.0','CC BY-SA 3.0'],
+  caravan:['Bespoke_Volkswagen_campervan_interior_built_by_The_Wee_Camper_Co..jpg','Danny6060','by-sa/4.0','CC BY-SA 4.0'],
+  blusmiddelen:['Water_and_Carbon_Dioxide_fire_extinguishers_(27160694827).jpg','Eric Fischer','by/2.0','CC BY 2.0'],
+};
+const vbBron=k=>{const [f,n,l,t]=VB_BRON[k];return `<small class="vb-fotobron">Foto: <a href="https://commons.wikimedia.org/wiki/File:${f}">${n}</a> · <a href="https://creativecommons.org/licenses/${l}/deed.nl">${t}</a>${k==='caravan'?'':' · uitsnede'}</small>`;};
+const vbFoto=(bestand,alt,bijschrift)=>`<figure class="vb-context${bestand==='caravan'?' vb-venster':''}"><img src="beelden/${bestand}.webp" width="${bestand==='caravan'?840:688}" height="${bestand==='caravan'?560:750}" alt="${alt}" decoding="async"><figcaption>${bijschrift}${vbBron(bestand)}</figcaption></figure>`;
+function driehoekSVG(weg=''){
+  const namen={brandstof:'brandstof',zuurstof:'zuurstof',temperatuur:'ontbrandingstemperatuur'};
+  const zij=(k,p,kleur)=>`<path class="drh-rand" data-vb-zijde="${k}" d="${p}" fill="none" stroke="${weg===k?'#756d67':kleur}" stroke-width="${weg===k?4:8}" ${weg===k?'stroke-dasharray="6 7"':''}/>`;
+  const label=(k,x,y,w,kleur,vlak)=>`<g><rect x="${x}" y="${y}" width="${w}" height="31" rx="6" fill="${weg===k?'#ece7e2':vlak}" stroke="${weg===k?'#756d67':kleur}" stroke-width="1.4"/><text x="${x+w/2}" y="${y+21}" text-anchor="middle">${weg===k?'× ':''}${namen[k]}</text></g>`;
+  return `<svg class="drh" viewBox="0 0 320 280" role="img" aria-label="Branddriehoek${weg?': '+namen[weg]+' ontbreekt':' met brandstof, zuurstof en ontbrandingstemperatuur'}">
+    <rect x="1" y="1" width="318" height="278" rx="12" fill="#fbf8f2" class="drh-kader"/>
+    <path d="M37 213 160 26 283 213Z" fill="#f3ebe0"/>
+    ${zij('brandstof','M37 211 157 28','#845733')}
+    ${zij('zuurstof','M163 28 283 211','#356077')}
+    ${zij('temperatuur','M41 218 H279','#a94b2d')}
+    ${weg?`<g aria-hidden="true"><rect x="105" y="118" width="110" height="76" rx="7" fill="#e8e2d9" stroke="#b2a292"/><path d="M151 146l18 18m0-18-18 18" stroke="#65483d" stroke-width="4" stroke-linecap="round"/><text class="drh-klein" text-anchor="middle" x="160" y="184">geen brand</text></g>`:`<clipPath id="vb-vlam-uitsnede"><rect x="105" y="118" width="110" height="76" rx="7"/></clipPath><image href="beelden/branddriehoek.webp" x="105" y="118" width="110" height="76" preserveAspectRatio="xMidYMid slice" clip-path="url(#vb-vlam-uitsnede)"/><text class="drh-klein" x="160" y="209" text-anchor="middle">brand</text>`}
+    ${label('brandstof',13,82,117,'#845733','#fff1e0')}
+    ${label('zuurstof',190,82,117,'#356077','#e9f2f7')}
+    ${label('temperatuur',34,234,252,'#a94b2d','#faebe4')}
+  </svg>`; }
+function driehoekFiguur(weg=''){return `<figure class="vb-drieluik">${driehoekSVG(weg)}${weg?'':vbBron('hout')}</figure>`;}
+function toonDriehoek(weg=''){ leegBeeld(); $('#stage').innerHTML=`<div class="beeld een">${driehoekFiguur(weg)}</div>`; }
 
 /* blusmiddelen per brandklasse (Nova) */
 const KLASSEN=[['A','vaste stoffen'],['B','vloeistoffen'],['C','gassen'],['D','metalen'],['F','vetten']];
@@ -149,15 +205,15 @@ function tabelHTML(klasse='',middel=''){
   return `<div class="tbl"><table class="bkt"><thead><tr><th>blusmiddel</th>${KLASSEN.map(([k,t])=>`<th title="${t}" ${k===klasse?'style="background:var(--vak-soft)"':''}>${k}</th>`).join('')}</tr></thead><tbody>
     ${MIDDEL.map(([m,ok])=>`<tr class="${m===middel?'hi':''}"><td>${m}</td>${KLASSEN.map(([k])=>`<td class="${ok.includes(k)?'ja':'nee'}" ${k===klasse&&m!==middel?'style="background:var(--vak-soft)"':''}>${ok.includes(k)?'✓':'–'}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
     <p class="small" style="margin:6px 0 0">A vaste stoffen · B vloeistoffen · C gassen · D metalen · F bakolie en -vet. De markering op een specifieke blusser is bepalend. Dit is een leermodel, geen instructie om zelf brand te bestrijden.</p>`; }
-function toonTabel(klasse='',middel=''){ leegBeeld(); $('#stage').innerHTML=`<div class="paneel"><h3>Welk blusmiddel bij welke brand?</h3>${klasse?`<p class="vb-class"><strong>Klasse ${klasse}</strong> ${KLASSEN.find(k=>k[0]===klasse)[1]}</p>`:''}${vbFoto('blusmiddelen','Rode brandblussers met verschillende mondstukken.','Blussers kunnen op elkaar lijken. De markering geeft aan voor welke klasse het middel geschikt is.')}${tabelHTML(klasse,middel)}</div>`; }
+function toonTabel(klasse='',middel=''){ leegBeeld(); $('#stage').innerHTML=`<div class="paneel"><h3>Welk blusmiddel bij welke brand?</h3>${klasse?`<p class="vb-class"><strong>Klasse ${klasse}</strong> ${KLASSEN.find(k=>k[0]===klasse)[1]}</p>`:''}${vbFoto('blusmiddelen','Twee brandblussers in een standaard: links een waterblusser met slang, rechts een koolstofdioxideblusser.','Links: water. Rechts: CO₂. Aan de rode cilinder alleen zie je niet waarvoor de blusser geschikt is. Lees de markering.')}${tabelHTML(klasse,middel)}</div>`; }
 
 /* caravan: ramen dicht → zuurstof daalt → vlam wordt geel → CO stijgt → CO-melder gaat af */
 const CV={o2:21,co:0,t:0,ramen:'open'};
 function toonCaravan(){
   leegBeeld();
   $('#stage').innerHTML=`<div class="beeld"><div class="brhost" id="brhost"></div><div class="paneel">
-    <h3>In de caravan</h3>${vbFoto('caravan','Compact keukenblok en raam in een caravan.','Sfeerbeeld. De modelbrander en metingen horen bij de simulatie.')}
-    <div class="meter"><span>zuurstof in de lucht: <b id="co2t"></b></span><div class="bar"><span id="o2b"></span></div></div>
+    <h3>In de caravan</h3>${vbFoto('caravan','Een gasstel en een raam in een echte camper.','Praktijkfoto van een camper. Het raam en gasstel laten zien waar de simulatie over gaat. De waarden hieronder komen uit het model.')}
+    <div class="vb-stap"><span><i>1</i> Raam <strong id="vb-raam"></strong></span><span><i>2</i> Zuurstof</span><span><i>3</i> CO-meting</span></div><div class="meter"><span>zuurstof in de lucht: <b id="co2t"></b></span><div class="bar"><span id="o2b"></span></div></div>
     <div class="melder" id="melder" aria-live="polite"><b id="mtit">CO-melder</b><span id="mtxt"></span></div>
     <p class="small" id="ctijd"></p></div></div>`;
   BR=maakBrander($('#brhost'),{lucht:.6,gas:1});
@@ -167,6 +223,7 @@ function toonCaravan(){
       if(CV.ramen==='dicht') CV.o2=Math.max(15.5,CV.o2-.45*dt); else CV.o2=Math.min(21,CV.o2+.9*dt);
       const tekort=glad(19.5,16.5,CV.o2); CV.co=CV.ramen==='dicht'?Math.min(400,CV.co+tekort*70*dt):Math.max(0,CV.co-40*dt); }
     const lucht=.6*glad(16,20,CV.o2); BR.zet({lucht});
+    const raam=$('#vb-raam');if(raam.textContent!==CV.ramen)raam.textContent=CV.ramen;
     $('#co2t').textContent=CV.o2.toFixed(1).replace('.',',')+'%'; $('#o2b').style.width=(CV.o2/21*100).toFixed(0)+'%';
     const alarm=CV.co>=50; $('#melder').className='melder'+(alarm?' alarm':''); $('#mtit').textContent=alarm?'⚠ ALARM: koolstofmonoxide!':'CO-melder: geen alarm';
     $('#mtxt').textContent=`${Math.round(CV.co)} ppm koolstofmonoxide${alarm?'. Ga zo snel mogelijk naar buiten en bel buiten 112.':''}`;
@@ -380,15 +437,15 @@ function renderVrij(){
   $('#vkies').onchange=e=>kies(+e.target.value);$('#vvor').onclick=()=>kies(VI-1);$('#vvol').onclick=()=>kies(VI+1);
   if(o==='brander'){ toonBrander(VB); const upd=()=>{VB.lucht=$('#vl').value/100;VB.gas=$('#vg').value/100;zetBrander(VB.lucht,VB.gas);const z=branderToestand(VB.lucht,VB.gas);$('#vfb').innerHTML=`<b>${z.kort[0].toUpperCase()+z.kort.slice(1)}.</b> ${z.uitleg}`;caption('De gasbrander',z.kort);};
     $('#vl').oninput=upd;$('#vg').oninput=upd;upd();$('#vlab').onclick=()=>{VB.labels=!VB.labels;toonBrander(VB);upd();$('#vlab').setAttribute('aria-pressed',String(VB.labels));}; }
-  if(o==='driehoek'){ leegBeeld(); $('#stage').innerHTML=`<div class="beeld"><div class="brhost" id="brhost"></div><div>${'<div id="dsvg"></div>'}</div></div>`;
+  if(o==='driehoek'){ leegBeeld(); $('#stage').innerHTML=`<div class="beeld vb-driehoek-scene"><div class="brhost" id="brhost"></div><div id="dsvg"></div></div>`;
     BR=maakBrander($('#brhost'),{lucht:.5,gas:0});
     const toon=(msg)=>{ const brandt=DH.aan&&DH.gas&&!DH.stolp; BR.zet({gas:brandt?1:0});
-      $('#dsvg').innerHTML=driehoekSVG(!DH.gas?'brandstof':DH.stolp?'zuurstof':!DH.aan?'temperatuur':'');
+      $('#dsvg').innerHTML=driehoekFiguur(!DH.gas?'brandstof':DH.stolp?'zuurstof':!DH.aan?'temperatuur':'');
       $('#vfb').innerHTML=msg; caption(brandt?'De brander brandt':'Geen vlam',brandt?'Brandstof, zuurstof en de ontbrandingstemperatuur zijn er alle drie.':'Er ontbreekt een verbrandingsvoorwaarde.'); };
     $('#dgas').onclick=()=>{DH.gas=!DH.gas;if(!DH.gas)DH.aan=false;renderVrij();};
     $('#dstolp').onclick=()=>{DH.stolp=!DH.stolp;renderVrij();if(DH.stolp&&DH.aan){toon('De stolp sluit de lucht af. De vlam verbruikt de zuurstof…');clearTimeout(DH.tijd);DH.tijd=setTimeout(()=>{DH.aan=false;if(TAB==='vrij'&&ONDERDELEN[VI][0]==='driehoek')toon('<b>De vlam is uit.</b> Onder de stolp is de zuurstof op.');},2500);}};
     $('#daan').onclick=()=>{ if(!DH.gas) return toon('<b>Er gebeurt niets.</b> Er stroomt geen gas: er is geen brandstof.'); if(DH.stolp) return toon('<b>Je kunt er niet bij.</b> Haal eerst de stolp weg.'); DH.aan=true; toon('<b>De brander brandt.</b> De vlam van de aansteker maakt het gas heet genoeg: de ontbrandingstemperatuur.'); };
-    const brandt0=DH.aan&&DH.gas&&!DH.stolp; if(DH.stolp&&DH.aan){BR.zet({gas:1});$('#dsvg').innerHTML=driehoekSVG('');$('#vfb').textContent='De stolp sluit de lucht af. De vlam verbruikt de zuurstof…';}
+    const brandt0=DH.aan&&DH.gas&&!DH.stolp; if(DH.stolp&&DH.aan){BR.zet({gas:1});$('#dsvg').innerHTML=driehoekFiguur('');$('#vfb').textContent='De stolp sluit de lucht af. De vlam verbruikt de zuurstof…';}
     else toon(brandt0?'<b>De brander brandt.</b>':!DH.gas?'Draai de gaskraan open en steek de brander aan.':DH.stolp?'Haal de stolp weg en steek de brander aan.':'Steek de brander aan.'); }
   if(o==='caravan'){ toonCaravan(); caption('In de caravan','Ramen dicht: de zuurstof raakt langzaam op.');
     $('#cr').onclick=()=>{CV.ramen=CV.ramen==='dicht'?'open':'dicht';$('#cr').textContent=CV.ramen==='dicht'?'Ramen openzetten':'Ramen dichtdoen';$('#cr').setAttribute('aria-pressed',String(CV.ramen==='dicht'));};

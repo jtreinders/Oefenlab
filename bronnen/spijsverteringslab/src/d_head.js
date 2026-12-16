@@ -29,9 +29,8 @@ function zoom2D(k){
   let w=Math.max(b.width,b.height*AR)+80, h=w/AR;
   animVB([b.x+b.width/2-w/2,b.y+b.height/2-h/2,w,h]);
   $$('#body .organ').forEach(o=>o.classList.toggle('sel',o===g)); body.classList.add('dim');$('#fpath').setAttribute('d',[...g.querySelectorAll('.hot')].map(p=>p.getAttribute('d')).join(' '));
-  $$('#labels g').forEach(l=>l.style.display=l.dataset.l===k?'':'none');
 }
-function unzoom2D(){animVB(BASE);body.classList.remove('dim');$('#fpath').setAttribute('d','');$$('#body .organ').forEach(o=>o.classList.remove('sel'));$$('#labels g').forEach(l=>l.style.display='');}
+function unzoom2D(){animVB(BASE);body.classList.remove('dim');$('#fpath').setAttribute('d','');$$('#body .organ').forEach(o=>o.classList.remove('sel'));}
 function zoomTo(k){
   stopTrip(); current=k;
   if(V3on())V3.zoom(k); else zoom2D(k);
@@ -41,17 +40,18 @@ function unzoom(){
   if(V3on())V3.unzoom(); else unzoom2D();
   $('#back').hidden=true; stopDetail(); homeCard(); current=null; stageState();
 }
-$$('#body .organ').forEach(g=>{g.onclick=()=>zoomTo(g.dataset.organ);g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();zoomTo(g.dataset.organ);}}});
-$('#back').onclick=unzoom;
+$$('#body .organ').forEach(g=>{g.onclick=()=>zoomTo(g.dataset.organ);g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();zoomTo(g.dataset.organ);info.querySelector('h2').focus({preventScroll:true});}}});
+$('#back').onclick=e=>{const terugOrg=current;unzoom();if(e.detail===0&&terugOrg&&!V3on())body.querySelector(`.organ[data-organ="${terugOrg}"]`)?.focus({preventScroll:true});};
 
 /* ---------- detailkaart ---------- */
 let detTick=null, detRaf=0, detClk=null, detPP=null;
 function showDetail(k){
   const o=ORG[k], i=ORDER.indexOf(k), three=V3on();
-  info.innerHTML=`<div class="station">${i>=0?`<span class="num">${i+1}</span>`:''}<h2>${o.n}</h2></div>
+  info.innerHTML=`<div class="station">${i>=0?`<span class="num">${i+1}</span>`:''}<h2 tabindex="-1">${o.n}</h2></div>
   <div class="chips">${o.t.map(t=>`<span class="chip ${CH[t][0]}">${CH[t][1]}</span>`).join('')}</div>
   ${three?'<p class="small">De 3D-animatie links laat zien wat hier gebeurt. Sleep om te draaien.</p>':`<div class="detail"><svg id="det" viewBox="0 0 360 230" role="img" aria-label="Animatie: ${o.n}"></svg></div>`}
   <ul class="steps">${o.s.map(s=>`<li>${tx(s)}</li>`).join('')}</ul>
+  ${k==='dunne'||k==='dikke'?`<p class="small">Kijk ook in het anatomieboek: <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/23-5-the-small-and-large-intestines">${k==='dunne'?'darmvlokken onder de microscoop':'uitstulpingen van de dikke darm'} (OpenStax, Engelstalig)</a>.</p>`:''}
   <p class="small">Hoe lang? ${o.tijd}.</p>
   <div style="display:flex;gap:8px;flex-wrap:wrap">${i>0?`<button class="btn ghost" data-go="${ORDER[i-1]}">← ${ORG[ORDER[i-1]].n}</button>`:''}${i>=0&&i<6?`<button class="btn" data-go="${ORDER[i+1]}">${ORG[ORDER[i+1]].n} →</button>`:''}</div>`;
   info.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>zoomTo(b.dataset.go));

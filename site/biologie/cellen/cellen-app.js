@@ -16,13 +16,13 @@ function fb(soort, oordeel, tekst) {
 }
 function seg(sel, attr, waarde) { $$(sel + ' button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset[attr] === waarde ? 'true' : 'false'); }); }
 var stil = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-function deelInfo(id) { var d = D[id] || M[id]; return d ? '<h3>' + esc(hoofd(d.naam)) + (d.th ? ' <span class="th">extra</span>' : '') + '</h3><p>' + esc(d.tekst) + '</p>' : ''; }
+function deelInfo(id) { var d = D[id] || M[id]; return d ? '<h3>' + esc(hoofd(d.naam)) + (d.th ? ' <span class="th">extra</span>' : '') + '</h3><p>' + esc(d.tekst) + '</p>' + CT.detail(id) : ''; }
 var FOTO = {
   'hooke-kurk': 'Robert Hooke, Micrographia (1665), publiek domein',
   'pantoffeldiertje': 'MTadey, CC BY 4.0', 'rode-ui': 'Adrian J. Hunter, CC BY-SA 3.0', 'wangslijmvlies': 'Kyreb, CC0',
   'bacterie-ecoli': 'Eric Erbe en Christopher Pooley (USDA), publiek domein', 'schimmel-penicillium': 'Ajay Kumar Chaurasiya, CC BY-SA 4.0',
   'virus-corona': 'NIAID, CC BY 2.0', 'chromosomen': 'NHGRI, publiek domein', 'celdeling-ui': 'Norbert Nagel, CC BY-SA 4.0',
-  'waterpest': 'M. Aderholt, CC BY 4.0', 'huidmondjes': 'Trương Minh Khải, CC BY 4.0'
+  'waterpest': 'M. Aderholt, CC BY 4.0', 'veld-waterpest': 'M. Aderholt, CC BY 4.0 (uitsnede)', 'huidmondjes': 'Trương Minh Khải, CC BY 4.0'
 };
 function foto(src, alt, bij) {
   return '<figure class="foto"><img src="beelden/' + src + '.webp" alt="' + esc(alt) + '" loading="lazy">' +
@@ -183,6 +183,11 @@ lab.inzoom = (function () {
 /* ---------- cellen bekijken en benoemen ---------- */
 lab.cel = (function () {
   var soort = lees('celsoort', 'plantcel'), modus = 'bekijk';
+  var VOORBEELDEN = {
+    plantcel: ['veld-waterpest', 'Echte bladcellen van waterpest met gele en groene korrels', 'Waterpest. De donkergroene lijnen scheiden de cellen. De vele groene korrels zijn bladgroenkorrels.'],
+    diercel: ['wangslijmvlies', 'Een wangcel met een rafelige omtrek en donkere celkern', 'Wangslijmvlies. Midden in deze gekleurde cel kun je de celkern zien.'],
+    bacterie: ['bacterie-ecoli', 'Staafvormige bacteriën op een opname met een elektronenmicroscoop', 'E. coli. Met een elektronenmicroscoop zie je de staafvorm. Deze opname is ingekleurd; het DNA is hier niet zichtbaar.']
+  };
   var DOELEN = {plantcel: ['celwand', 'celmembraan', 'cytoplasma', 'celkern', 'vacuole', 'bladgroenkorrel'], diercel: ['celmembraan', 'cytoplasma', 'celkern'], bacterie: ['bcelwand', 'celmembraan', 'cytoplasma', 'dna', 'zweepdraad']};
   var reeks = [], ri = 0, score = 0, wacht = false;
   function extra() { return $('#c-extra').checked; }
@@ -192,6 +197,8 @@ lab.cel = (function () {
     var opt = {namen: modus === 'bekijk' && $('#c-namen').checked, extra: extra()};
     $('#c-fig').innerHTML = soort === 'plantcel' ? CT.plantcel(opt) : soort === 'diercel' ? CT.diercel(opt) : CT.bacterie(opt);
     CT.klikbaar($('#c-fig'), klik);
+    $('#c-echt').hidden = modus !== 'bekijk';
+    if (modus === 'bekijk') $('#c-foto').innerHTML = foto.apply(null, VOORBEELDEN[soort]);
     $('#c-bekijk').hidden = modus !== 'bekijk'; $('#c-benoem').hidden = modus !== 'benoem';
     $('#c-namen').parentNode.hidden = modus !== 'bekijk';
     $('#c-extra').parentNode.hidden = soort === 'bacterie';

@@ -39,6 +39,10 @@ footer{color:var(--ol-soft);font-size:.9rem;max-width:90ch}
 footer a{color:inherit}
 
 /* ---------- tekeningen ---------- */
+.cd-detail{margin:8px 0 12px;max-width:320px;background:#faf7ed;border:1px solid #d5ccba;border-radius:6px;overflow:hidden}
+.cd-detail svg{display:block;width:100%;height:auto}
+.cd-detail figcaption{font-size:.875rem;color:var(--ol-ink);padding:4px 12px 8px}
+
 .cd-svg{display:block;width:100%;height:auto;font-family:var(--ol-font)}
 .cd-svg text{fill:var(--ol-ink);font-size:21px}
 .cd-svg .k{font-size:15px}
@@ -75,6 +79,10 @@ footer a{color:inherit}
 .mscoop .mbadge{fill:#b34700;stroke:#fff;stroke-width:3}
 .mscoop .mnr{fill:#fff;font-weight:700;font-size:23px}
 .cd-svg.klein text{font-size:12.5px}
+@media (max-width:620px){
+  #c-fig,#z-fig{overflow:hidden}
+  #c-fig .cd-svg.klein,#z-fig .cd-svg.klein{width:125%;max-width:none;margin-inline:-12.5%}
+}
 .cd-svg.klein .halo{stroke-width:3px}
 .cd-svg.klein .cd-lijn{stroke-width:.8}
 .cd-svg.klein .nr circle{stroke-width:1.2}
@@ -261,6 +269,7 @@ details.docent p,details.docent li{max-width:80ch}
             <div id="c-benoemfb" aria-live="polite"></div>
             <div class="ol-row"><button class="ol-btn-ghost" id="c-opnieuw">Opnieuw</button><span class="ol-muted" id="c-score"></span></div>
           </div>
+          <details class="vraagje" id="c-echt" open><summary>Vergelijk met een echte microscoopfoto</summary><div id="c-foto"></div></details>
           <details class="vraagje"><summary>Zien cellen er echt zo uit?</summary><p>Dit zijn tekeningen. Echte cellen hebben allerlei vormen en zijn bijna doorzichtig. De kleuren zijn gekozen om de delen uit elkaar te houden. Echte cellen zie je bij <i>Door de microscoop</i>.</p></details>
           <details class="vraagje"><summary>Wat zijn de andere dingen in de cel?</summary><p>In een cel zitten nog meer kleine delen, zoals het Golgi-apparaat en het endoplasmatisch reticulum. Die hoef je nu nog niet te kennen. Je kunt er dus niet op klikken.</p></details>
         </div>
@@ -368,7 +377,7 @@ details.docent p,details.docent li{max-width:80ch}
 
     rode ui: Adrian J. Hunter (<a href="https://creativecommons.org/licenses/by-sa/3.0/deed.nl">CC BY-SA 3.0</a>, uitgesneden) ·
     wangslijmvlies: Kyreb (CC0, uitgesneden) ·
-    waterpest: M. Aderholt (<a href="https://creativecommons.org/licenses/by/4.0/deed.nl">CC BY 4.0</a>, uitgesneden) ·
+    <a href="https://commons.wikimedia.org/wiki/File:Turgid_Elodea_Cells_under_400X_Magnification.jpg">waterpest</a>: M. Aderholt (<a href="https://creativecommons.org/licenses/by/4.0/deed.nl">CC BY 4.0</a>, uitgesneden voor microscoop, vergelijking, inzoomen en tegel) ·
     huidmondjes: Trương Minh Khải (<a href="https://creativecommons.org/licenses/by/4.0/deed.nl">CC BY 4.0</a>, uitgesneden) ·
     pantoffeldiertjes: MTadey (<a href="https://creativecommons.org/licenses/by/4.0/deed.nl">CC BY 4.0</a>) ·
     E. coli: Eric Erbe en Christopher Pooley, USDA ARS (publiek domein) ·
@@ -394,10 +403,10 @@ details.docent p,details.docent li{max-width:80ch}
 <ul><li><a href="../../biologie/osmose/osmoselab.html">Osmose</a></li><li><a href="../../biologie/fotosynthese/fotosyntheselab.html">Fotosynthese</a></li></ul>
 </details>
 <!-- /over-dit-onderdeel -->
-<script src="cellen-tekeningen.js?v=doorsneden-2"></script>
+<script src="cellen-tekeningen.js?v=schoolboek-3"></script>
 <script src="cellen-uitleg.js"></script>
 <script src="cellen-vragen.js"></script>
-<script src="cellen-app.js"></script>
+<script src="cellen-app.js?v=schoolboek-3"></script>
 
 <script src="../../terug.js" defer></script>
 </body>

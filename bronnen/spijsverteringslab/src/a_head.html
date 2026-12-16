@@ -45,7 +45,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .btn:disabled{opacity:.5;cursor:default}
 :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .organ:focus-visible{outline:none}
-.organ:focus-visible .hot{stroke:var(--ink)!important;stroke-width:4!important}
+.organ:focus-visible .hot{stroke:#16455f;stroke-width:2;stroke-dasharray:3 2}
 .panel{display:none;padding-top:16px}.panel.on{display:block}
 .explore{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:start}
 @media (max-width:860px){.explore{grid-template-columns:1fr}}
@@ -74,15 +74,16 @@ ul.steps{margin:0;padding-left:20px;display:grid;gap:4px}
 .organ{cursor:pointer;transition:opacity .4s}
 .hot{fill:transparent;stroke:transparent;stroke-width:3;stroke-linejoin:round;pointer-events:all;transition:fill .2s,stroke .2s}
 .organ:hover .hot{fill:rgba(244,200,74,.2);stroke:#e0a91a}
-.sel .hot{stroke:#2c7a67;fill:transparent}
+.sel .hot{stroke:#368576;stroke-width:1.6;stroke-opacity:.75;fill:transparent}
+.detail:has(#det) .pp{position:static;margin:4px 6px 6px auto}
 .dimmer{fill:#fff;opacity:0;pointer-events:none;transition:opacity .4s}
-.dim .dimmer{opacity:.62}
+.dim .dimmer{opacity:.27}
 #focus,.focus{pointer-events:none}
 .stage svg#body,.stage svg.plaatsvg{background:#fff;border-radius:8px}
 .lab text{font-family:var(--f-body);font-size:19px;font-weight:700;fill:#16233b;pointer-events:none}
 .lab line{stroke:#16233b;stroke-width:1.5}
 .lab circle{fill:#16233b}
-.hidelab .lab{display:none}
+.hidelab .lab,#body.dim #labels{display:none}
 .glow .hot{fill:rgba(244,200,74,.3)!important;stroke:#e0a91a!important;stroke-width:4!important}
 .station{display:flex;gap:10px;align-items:center}
 .num{flex:none;width:32px;height:32px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-weight:700}
