@@ -9,6 +9,8 @@
 <link rel="stylesheet" href="../../gedeeld/oefenlab.css">
 <link rel="stylesheet" href="../../gedeeld/lab.css">
 <link rel="stylesheet" href="../biologie-proeven/proef.css">
+<link rel="stylesheet" href="temperatuur-vrij.css">
+<link rel="stylesheet" href="temperatuur-detail.css">
 <link rel="icon" href="data:,">
 <script src="../../gedeeld/onderwijsvisie.js" defer></script>
 <style>
@@ -20,7 +22,7 @@
 .temperatuur-foto small{display:block;margin-top:.25rem}
 </style>
 </head>
-<body data-vak="biologie">
+<body data-vak="biologie" class="temperatuur-v2">
 <div class="wrap">
   <header class="top">
     <div><h1 class="logo">Temperatuurregeling <small>Warmte maken en kwijtraken</small></h1><oefenlab-visie></oefenlab-visie></div>
@@ -31,7 +33,6 @@
     </nav>
   </header>
   <p id="simulatie-startmelding" role="status">De simulatie wordt geladen. Laad de pagina opnieuw als dit bericht blijft staan.</p>
-  <nav class="proef-links" aria-label="Verwante labs"><a class="leren-link" href="ademhalingslab.html">← Ademhaling</a><a class="leren-link" href="ademhaling-vwo.html">Gaswisseling en hemoglobine (vwo)</a></nav>
   <div class="layout">
     <main>
       <section id="werkblad" class="left proef-paneel" role="tabpanel" aria-labelledby="tab-vrij">
@@ -39,7 +40,7 @@
       </section>
     </main>
     <aside class="viewer-card" aria-label="Beeld en metingen">
-      <div id="proef-stadium" class="proef-stadium"></div>
+      <div id="proef-stadium" class="proef-stadium" tabindex="-1"></div>
       <div class="proef-aflezing">
         <div id="proef-caption" class="caption proef-caption" aria-live="polite"></div>
         <details class="proef-data" id="proef-data" hidden>
@@ -49,6 +50,7 @@
       </div>
     </aside>
   </div>
+  <nav class="proef-links" aria-label="Verwante labs"><a class="leren-link" href="ademhalingslab.html">← Ademhaling</a><a class="leren-link" href="ademhaling-vwo.html">Gaswisseling en hemoglobine (vwo)</a></nav>
   <details class="card docent uitklap" id="docent"><summary>Voor de docent</summary><div id="docent-inhoud"></div></details>
 </div>
 

@@ -1,16 +1,13 @@
 import { streef, warmtebalans, temperatuurStap } from './temperatuur-model.js';
 import { lichaam } from './temperatuur-beeld.js';
+import { meetStop, vrijStadium, vrijBediening, vrijActie, werkKnoppenBij, situaties, herschaalDetail, lesStadium } from './temperatuur-vrij.js';
 import { getal, grafiek, svg } from '../biologie-proeven/beeld.js';
 import { keuze, knop, schuif, startProef } from '../biologie-proeven/proef.js';
 
-const begin = () => ({ niveau:'basis', situatie:'normaal', omgeving:23, inspanning:0, vocht:50, vet:'gemiddeld', kleding:'zomer', reeks:[streef], zicht:'lichaam' });
-// Situaties voor de basislaag: omgevingstemperatuur (°C) en extra warmte door inspanning (W).
-const situaties = { koud:[5,0], normaal:[23,0], warm:[35,0], sporten:[20,300] };
-const situatieNamen = { koud:'Koud: 5 °C, stilzitten', normaal:'Normaal: 23 °C, stilzitten', warm:'Warm: 35 °C, stilzitten', sporten:'Sporten bij 20 °C' };
+const begin = () => ({ niveau:'basis', situatie:'normaal', omgeving:23, inspanning:0, vocht:50, vet:'gemiddeld', kleding:'zomer', reeks:[streef], zicht:'lichaam', focus:'huidvaten', vergelijk:false, detailStil:false });
 const vetNamen = { dun:'Dun', gemiddeld:'Gemiddeld', dik:'Dik' };
 const kledingNamen = { geen:'Geen (zwemkleding)', zomer:'Zomerkleding', winter:'Winterjas en muts' };
 const kern = s => s.reeks.at(-1);
-const meetStop = s => s.reeks.length > 60 || kern(s) <= 34 || kern(s) >= 40;
 
 function energieBeeld(b) {
   const omgeving = Math.max(0,-b.droog);
@@ -32,10 +29,10 @@ function energieBeeld(b) {
   `,560,340);
 }
 
-function beeld(s) {
+function beeld(s, vrij = false) {
   const T = kern(s);
   const balans = warmtebalans(T,s);
-  const richting = balans.opslag > 2 ? 'De kern warmt op.' : balans.opslag < -2 ? 'De kern koelt af.' : 'De kern blijft bijna gelijk.';
+  const richting = balans.opslag > 5 ? 'De kern warmt op.' : balans.opslag < -5 ? 'De kern koelt af.' : 'De kern blijft bijna gelijk.';
   const reactie = balans.warm > 0.02 ? 'De huidvaten verwijden en de zweetproductie neemt toe.' :
     balans.koud > 0.02 ? 'De huidvaten vernauwen, je krijgt kippenvel en de spieren gaan rillen.' : 'De kerntemperatuur ligt dicht bij de streefwaarde.';
   const basis = s.niveau !== 'verdieping';
@@ -44,7 +41,7 @@ function beeld(s) {
     ['Kerntemperatuur',`${getal(T)} °C`], ['Verstreken',`${s.reeks.length-1} min`],
     ['Huidvaten', woord(balans.warm,'wijd','iets wijder', woord(balans.koud,'smal','iets smaller','normaal'))],
     ['Zweten', woord(balans.warm,'veel','een beetje','nee')], ['Rillen', woord(balans.koud,'sterk','een beetje','nee')],
-    ['Kern', balans.opslag > 2 ? 'warmt op' : balans.opslag < -2 ? 'koelt af' : 'blijft gelijk'],
+    ['Kern', balans.opslag > 5 ? 'warmt op' : balans.opslag < -5 ? 'koelt af' : 'blijft gelijk'],
   ] : [
     ['Kerntemperatuur',`${getal(T)} °C`], ['Verstreken',`${s.reeks.length-1} min`],
     ['Warmteproductie',`${getal(balans.productie)} W`], ['Waarvan rillen',`${getal(balans.rillen)} W`],
@@ -53,7 +50,12 @@ function beeld(s) {
   ];
   const tekst = `${richting} ${reactie}${!basis && balans.droog < 0 ? ' Droge warmteafgifte is negatief: de omgeving levert warmte.' : ''}
     ${meetStop(s) ? ' De meetreeks is gestopt bij 60 minuten of bij de grens van 34–40 °C. Kies Opnieuw voor een volgende proef.' : ''}`;
-  if (s.zicht === 'lichaam' || (basis && s.zicht === 'balans')) return { beeld:lichaam(balans, s), waarden, tekst };
+  if (!vrij && s.lesDetail) return { beeld:lesStadium(balans,s,s.lesDetail), waarden, tekst };
+  if (s.zicht === 'lichaam' || s.zicht === 'overzicht' || (basis && s.zicht === 'balans')) {
+    const detail = vrij && s.zicht !== 'overzicht';
+    return { beeld:detail ? vrijStadium(balans,s) : lichaam(balans,s), waarden, tekst:detail
+      ? (meetStop(s) ? 'De meetreeks is gestopt. Kies Opnieuw voor een volgende proef.' : 'Meetwaarden van de simulatie.') : tekst };
+  }
   if (s.zicht === 'balans') return { beeld:energieBeeld(balans), waarden, tekst };
   const max = Math.min(60, Math.max(10, Math.ceil((s.reeks.length-1)/10)*10));
   const minT = Math.min(36,Math.floor(Math.min(...s.reeks)));
@@ -107,7 +109,7 @@ const routeBasis = [
   vraag('Warm weer','Het is 35 °C en je zit stil. Wat zie je in het beeld?',['Je zweet en je huidvaten zijn wijd','Je rilt en hebt kippenvel','Er verandert niets aan je huid'],0,
     'Kijk naar de zweetklier en naar het huidbloedvat.','Ook zonder sporten moet je warmte kwijt als het heet is. Je zweet en je huidvaten worden wijd.',verloop({situatie:'warm',omgeving:35},15),
     [null,'Rillen en kippenvel horen bij kou. Het is hier juist warm.','Kijk goed: er zijn zweetdruppels en het bloedvat is dikker.']),
-  vraag('Koudbloedig','Een hagedis wordt warm in de zon en koud in de schaduw. Hoe heet zo’n dier?',['Koudbloedig (wisselwarm)','Warmbloedig','Een zoogdier'],0,
+  vraag('Koudbloedig','Een hagedis warmt op in de zon en koelt af in de schaduw. Hoe heet zo’n dier?',['Koudbloedig (wisselwarm)','Warmbloedig','Een zoogdier'],0,
     'Houdt de hagedis zelf zijn temperatuur gelijk?','Een koudbloedig dier heeft ongeveer de temperatuur van zijn omgeving. Mensen zijn warmbloedig.',null,
     [null,'Een warmbloedig dier houdt zijn temperatuur zelf gelijk, zoals jij. Een hagedis doet dat niet.','Zoogdieren zijn juist warmbloedig. Een hagedis is een reptiel.'],false),
 ];
@@ -132,11 +134,11 @@ const routeKring = [
       'Warmte → hypothalamus → rillen → kern stijgt verder',
       'Warmte → receptoren → hypothalamus → zweten en wijde huidvaten → kern weer 37 °C',
       'Warmte → zweten → receptoren → kern stijgt verder'],1,
-    'Eerst meten, dan beslissen, dan reageren.','Bij warmte zorgen zweten en wijde huidvaten dat de kern terug gaat naar 37 °C.',sport(10),
+    'Eerst meten, dan beslissen, dan reageren.','Bij warmte werken verdamping van zweet en wijde huidvaten de opwarming tegen. De kern gaat niet altijd terug naar exact 37 °C.',sport(10),
     ['Rillen maakt warmte. Bij warmte is dat precies verkeerd. En eerst meten de receptoren.',null,'Zweten komt pas na de opdracht van de hypothalamus. En de kern moet juist terug naar 37 °C.']),
   vraag('Negatieve terugkoppeling','Welke keten laat negatieve terugkoppeling zien?',[
       'Kern koelt af → zweten → kern koelt verder af','Kern warmt op → rillen → kern warmt verder op','Kern koelt af → rillen → de daling stopt'],2,
-    'Werkt de reactie de verandering tegen of versterkt ze die?','Rillen maakt warmte en werkt de afkoeling tegen. Dat is negatieve terugkoppeling.',koud(35,{zicht:'grafiek'}),
+    'Werkt de reactie de verandering tegen of versterkt ze die?','Rillen maakt warmte en remt de afkoeling. De kern gaat niet altijd terug naar exact 37 °C. Dit is negatieve terugkoppeling.',koud(35,{zicht:'grafiek'}),
     ['Zweten bij afkoeling versterkt de afkoeling. Dat is geen regeling naar 37 °C.','Rillen bij opwarming versterkt de opwarming. Dat werkt de verandering niet tegen.',null]),
   vraag('Waarom negatief?','Waarom heet deze regeling negatieve terugkoppeling?',['De reactie werkt de verandering tegen','De reactie is slecht voor je','De reactie versterkt de verandering'],0,
     'Negatief betekent hier niet slecht.','Negatief betekent: de reactie gaat tegen de verandering in. Zo blijft de temperatuur stabiel.',null,
@@ -176,59 +178,51 @@ const routeBalans = [
     [null,'Zolang je sport, maken je spieren warmte.','De omgevingstemperatuur blijft in deze proef 20 °C.']),
 ];
 
+globalThis.matchMedia?.('(max-width: 600px)').addEventListener('change',herschaalDetail);
+
 startProef({
-  id:'temperatuurregeling', begin, beeld, proef:'Warmte en kou onderzoeken',
+  id:'temperatuurregeling', begin, beeld: s => beeld(s, document.body.dataset.werkvorm === 'vrij'), proef:'Onderzoek warm en koud',
   doel:'Verklaar hoe het lichaam een verandering in temperatuur tegenwerkt.',
   instructie:s => s.niveau === 'verdieping'
-    ? 'Verander omgeving, inspanning, luchtvochtigheid, vet of kleding en laat de tijd lopen. Eén stap duurt één minuut.'
-    : 'Kies een situatie, een vetlaag en kleding. Laat de tijd lopen en kijk wat je lichaam doet. Eén stap duurt één minuut.',
+    ? 'Verander de omstandigheden en laat de tijd lopen. Vergelijk wat je ziet met de warmtebalans.'
+    : 'Kies een situatie. Klik op +5 min en kijk wat er verandert.',
   tip:'In de basis zie je wat je lichaam doet. Kies Verdieping (havo/vwo) voor de warmtebalans in watt (joule per seconde). Bij positieve warmteopslag neemt de kerntemperatuur toe.',
   onderzoek:s => s.niveau === 'verdieping'
     ? '<p>Stel 32 °C en 300 W inspanningswarmte in. Bekijk de kerntemperatuur na tien minuten bij 30% luchtvochtigheid. Kies Opnieuw en herhaal bij 90%. Welke stroom verandert het meest?</p>'
     : '<p>Kies Koud en geen kleding. Laat tien minuten lopen. Kies Opnieuw en probeer het met een winterjas en een dikke vetlaag. Wat verandert er aan rillen en aan de kerntemperatuur?</p>',
-  bediening:s=>`<div class="pick">${keuze('Niveau','niveau',{basis:'Basis: wat doet je lichaam?',verdieping:'Verdieping (havo/vwo): warmtebalans in watt'},s.niveau)}
-    ${keuze('Kies een weergave','zicht',s.niveau === 'verdieping'
-      ? {lichaam:'Regeling en huid',balans:'Warmtebalans',grafiek:'Grafiek van kerntemperatuur'}
-      : {lichaam:'Regeling en huid',grafiek:'Grafiek van kerntemperatuur'},s.zicht)}</div>
-    <div class="proef-instellingen">${s.niveau === 'verdieping'
-      ? `${schuif(s,'omgeving','Omgevingstemperatuur','°C',0,45,1)}
-      ${schuif(s,'inspanning','Extra warmte door inspanning','W',0,450,10)}
-      ${schuif(s,'vocht','Relatieve luchtvochtigheid','%',10,100,5)}`
-      : keuze('Situatie','situatie',situatieNamen,s.situatie)}
-      ${keuze('Vetlaag onder de huid','vet',vetNamen,s.vet)}
-      ${keuze('Kleding','kleding',kledingNamen,s.kleding)}</div>
-    <div class="actions">${knop('stap','Eén minuut',true)} ${knop('afspelen','Speel af')} ${knop('reset','Opnieuw')}</div>`,
+  bediening:s=>vrijBediening(s,{keuze,knop,schuif,vetNamen,kledingNamen}),
   instelling(s, sleutel) {
-    if (sleutel === 'situatie') {
-      [s.omgeving, s.inspanning] = situaties[s.situatie];
-      s.reeks = [streef];
-      return 'opnieuw';
-    }
     if (sleutel === 'niveau') {
       if (s.niveau !== 'verdieping' && s.zicht === 'balans') s.zicht = 'lichaam';
       return 'opnieuw';
     }
+    if (sleutel === 'zicht') return 'opnieuw';
+    if (sleutel === 'omgeving' || sleutel === 'inspanning') {
+      const preset=situaties[s.situatie];
+      if (preset && (s.omgeving!==preset.omgeving || s.inspanning!==preset.inspanning)) s.situatie='eigen';
+      werkKnoppenBij(s, document.querySelector('#werkblad'));
+    }
   },
   klaar:meetStop,
   actie(s, actie) {
-    if (actie === 'reset') s.reeks = [streef];
-    else s.reeks.push(temperatuurStap(kern(s),s));
+    vrijActie(s, actie);
+    werkKnoppenBij(s, document.querySelector('#werkblad'));
   },
   lessen:[
     {naam:'Warm blijven en afkoelen (basis)',stappen:[
       ['Je lichaam is 37 °C','<p>De kern van je lichaam is ongeveer 37 °C. Een klein gebied onder in je hersenen houdt dat zo: de <strong>hypothalamus</strong>. In het beeld is dat het paarse vlekje.</p>',{}],
-      ['In de kou','<p>Je huidvaten worden smaller. Er gaat minder warm bloed naar je huid. Je krijgt kippenvel en je spieren gaan <strong>rillen</strong>. Rillen maakt warmte.</p><details class="temperatuur-foto"><summary>Kippenvel op een onderarm</summary><figure><img src="temperatuurregeling-beeld/kippenvel.webp" alt="Close-up van huid met kleine bultjes en rechtopstaande haartjes." loading="lazy" decoding="async" width="720" height="658"><figcaption>De haartjes staan rechtop. Je ziet bultjes waar de kleine haarspiertjes trekken. <small><a href="https://commons.wikimedia.org/wiki/File:2003-09-17_Goose_bumps.jpg">Ildar Sagdejev (Specious)</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a> · verkleind, WebP</small></figcaption></figure></details>',koud(8)],
+      ['In de kou','<p>Je huidvaten worden smaller. Er gaat minder warm bloed naar je huid. Je krijgt kippenvel en je spieren gaan <strong>rillen</strong>. Rillen maakt warmte.</p><details class="temperatuur-foto"><summary>Kippenvel op een onderarm</summary><figure><img src="temperatuurregeling-beeld/kippenvel.webp" alt="Close-up van huid met kleine bultjes en rechtopstaande haartjes." loading="lazy" decoding="async" width="720" height="658"><figcaption>De haartjes staan rechtop. Je ziet bultjes waar de kleine haarspiertjes trekken. <small><a href="https://commons.wikimedia.org/wiki/File:2003-09-17_Goose_bumps.jpg">Ildar Sagdejev (Specious)</a> · contrastbewerking: Slashme · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a> · verkleind, WebP</small></figcaption></figure></details>',{...koud(8),lesDetail:'kippenvel'}],
       ['Vet en kleding','<p>Een <strong>vetlaag</strong> onder je huid isoleert: je verliest minder warmte. Kleding doet hetzelfde. Kijk naar de dikke gele laag en de winterjas.</p>',koud(8,{vet:'dik',kleding:'winter'})],
-      ['Bij warmte en sporten','<p>Je huidvaten worden wijder. Er gaat meer bloed naar je huid: je krijgt een rood hoofd. Je <strong>zweet</strong>. Als het zweet verdampt, koelt je huid af.</p><details class="temperatuur-foto"><summary>Zweetdruppels op de huid</summary><figure><img src="temperatuurregeling-beeld/zweetdruppels.webp" alt="Sterk uitvergrote huid met kleine doorzichtige zweetdruppels." loading="lazy" decoding="async" width="720" height="526"><figcaption>Druppels laten zien dat iemand zweet. Pas als het zweet verdampt, helpt het de huid af te koelen. <small><a href="https://commons.wikimedia.org/wiki/File:TranspirationPerspirationCommonsFL.jpg">Minghong</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a> · verkleind, WebP</small></figcaption></figure></details>',sport(12)]
+      ['Bij warmte en sporten','<p>Je huidvaten worden wijder. Er gaat meer bloed naar je huid: je krijgt een rood hoofd. Je <strong>zweet</strong>. Als het zweet verdampt, koelt je huid af.</p><details class="temperatuur-foto"><summary>Zweetdruppels op de huid</summary><figure><img src="temperatuurregeling-beeld/zweetdruppels.webp" alt="Sterk uitvergrote huid met kleine doorzichtige zweetdruppels." loading="lazy" decoding="async" width="720" height="526"><figcaption>Druppels laten zien dat iemand zweet. Pas als het zweet verdampt, helpt het de huid af te koelen. <small><a href="https://commons.wikimedia.org/wiki/File:TranspirationPerspirationCommonsFL.jpg">Minghong</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a> · verkleind, WebP</small></figcaption></figure></details>',{...sport(12),lesDetail:'zweten'}]
     ]},
     {naam:'Van kou naar herstel (havo/vwo)',stappen:[
       ['De hypothalamus vergelijkt','<p>Warmte- en koudereceptoren geven informatie door. De <strong>hypothalamus</strong> in de hersenen coördineert de temperatuurregeling. In dit voorbeeld is de streefwaarde 37 °C.</p>',{...vwo,omgeving:5}],
-      ['Vasoconstrictie en rillen','<p>Bij afkoeling vernauwen kleine bloedvaten die de huid van bloed voorzien. Er gaat minder warmte naar de huid. Samentrekkende spieren maken extra warmte.</p>',verloop({...vwo,omgeving:5},16)],
+      ['Vasoconstrictie en rillen','<p>Bij afkoeling vernauwen kleine bloedvaten die de huid van bloed voorzien. Er gaat minder warmte naar de huid. Samentrekkende spieren maken extra warmte.</p>',{...verloop({...vwo,omgeving:5},16),lesDetail:'rillen'}],
       ['Negatieve terugkoppeling','<p>De reacties werken de oorspronkelijke afkoeling tegen. Als de kern weer opwarmt, nemen ze af. Zolang het buiten koud blijft, kan de kern onder de streefwaarde stabiliseren.</p>',verloop({...vwo,omgeving:5,zicht:'grafiek'},40)]
     ]},
     {naam:'Inspanning in warme lucht (havo/vwo)',stappen:[
       ['Warmteproductie stijgt','<p>Werkende spieren zetten energie om. Een deel komt vrij als warmte. Maakt het lichaam meer warmte dan het afgeeft, dan neemt de <strong>kerntemperatuur</strong> toe.</p>',verloop({...vwo,omgeving:32,inspanning:280,zicht:'balans'},5)],
-      ['Vasodilatatie en zweten','<p>Kleine bloedvaten verwijden en voeren meer warmte naar de huid. Verdamping van zweet kost energie. Die energie komt onder meer uit je huid.</p>',verloop({...vwo,omgeving:32,inspanning:280,vocht:30},20)],
+      ['Vasodilatatie en zweten','<p>Kleine bloedvaten verwijden en voeren meer warmte naar de huid. Verdamping van zweet kost energie. Die energie komt onder meer uit je huid.</p>',{...verloop({...vwo,omgeving:32,inspanning:280,vocht:30},20),lesDetail:'huidvaten'}],
       ['Vocht remt verdamping','<p>In vochtige lucht kan minder zweet verdampen. Bij veel inspanning kan de warmteopslag positief blijven, ook als je zweet en de huidvaten verwijd zijn.</p><details class="temperatuur-foto"><summary>Een hand in zichtbaar en infrarood licht</summary><figure><img src="temperatuurregeling-beeld/thermografie-hand.webp" alt="Drie beelden: een gewone foto van een hand, een warmtebeeld van die hand en de achtergebleven warmteafdruk." loading="lazy" decoding="async" width="960" height="410"><figcaption>Het tweede beeld toont de oppervlaktetemperatuur in kunstkleuren. Rechts blijft een warmteafdruk achter. Dit meet niet de kerntemperatuur. <small><a href="https://commons.wikimedia.org/wiki/File:Mano_en_el_espectro_visible_y_en_el_infrarrojo_t%C3%A9rmico.jpg">Amfeli</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · verkleind, WebP</small></figcaption></figure></details>',verloop({...vwo,omgeving:38,inspanning:300,vocht:95,zicht:'grafiek'},38)]
     ]}
   ],
@@ -240,5 +234,5 @@ startProef({
   docent:`<p><strong>Opbouw.</strong> De basis (standaard) toont wat het lichaam doet, zonder watt: doorbloeding, zweten, rillen, vet en kleding (vmbo BI/K/11: de rol van doorbloeding, vet en zweten bij de temperatuurregeling). Kies <em>Verdieping</em> voor de warmtebalans in watt (havo/vwo, homeostase en negatieve terugkoppeling). Oefenen heeft drie onderdelen: Warm en koud (10 vragen), De regelkring (8) en Verdieping: de warmtebalans (9). Elk fout antwoord krijgt eigen feedback; beheerst = 80 % in één keer goed.</p>
     <p><strong>Model.</strong> Een enkel warmtecompartiment voor een volwassene met 245 kJ/°C warmtecapaciteit. Warmteopslag = productie − droge afgifte − verdamping. De droge term combineert straling en convectie in één coëfficiënt, beïnvloed door huiddoorbloeding en isolatie. Vet en kleding werken als extra warmteweerstand (relatieve waarden; gemiddeld vet met zomerkleding is de oude instelling). Kleding remt in het model de verdamping niet. Stralingswarmte van de zon, huidtemperatuur en individuele verschillen worden niet afzonderlijk berekend. Luchtvochtigheid werkt via een vereenvoudigde verdampingsterm. Parameters en stopgrenzen zijn gekozen voor lesproeven.</p>
     <p>Bronnen <a href="https://www.examenblad.nl/2027/vmbo-gl/documenten/syllabus-biologie-vmbo">syllabus biologie vmbo</a>, <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/1-5-homeostasis">OpenStax · Homeostasis</a> en
-    <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/24-6-energy-and-heat-balance">Energy and Heat Balance</a>.</p>`
+    <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/24-6-energy-and-heat-balance">Energy and Heat Balance</a>. Verder lezen: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9394784/">menselijke warmteregeling, huiddoorbloeding en zweten (Cramer e.a.)</a>; <a href="https://doi.org/10.1113/EP093011">warmteafgifte en luchtvochtigheid (Ashworth e.a.)</a>; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11391818/">onderzoek naar kippenvel en huidtemperatuur (McPhetres e.a.)</a>.</p>`
 });
