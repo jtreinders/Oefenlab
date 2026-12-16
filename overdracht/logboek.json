@@ -8577,15 +8577,16 @@
   {
     "id": "indicatoren-binas",
     "publicatiedatum": null,
-    "titel": "Buffers: lakmoes en methyloranje volgens Binas",
-    "omschrijving": "De indicatoren lakmoes en methyloranje veranderen nu bij dezelfde pH van kleur als in Binas.",
+    "titel": "Buffers: bewegende uitleg en beeld bij de vragen",
+    "omschrijving": "De uitleg laat nu met bewegende deeltjes zien wat een buffer doet. Bij de redeneervragen staat een beeld, en de antwoorden staan in willekeurige volgorde. De indicatoren lakmoes en methyloranje veranderen nu bij dezelfde pH van kleur als in Binas.",
     "vak": "scheikunde",
     "lab": "scheikunde/buffers/",
     "onderdeel": null,
     "url": null,
     "type": "verbeterd",
     "prs": [
-      1752
+      1752,
+      1763
     ],
     "status": "concept",
     "publicatiebewijs": null,
@@ -8663,5 +8664,26 @@
     "status": "gepubliceerd",
     "publicatiebewijs": "Git-versie ebb73f19562396d3c8674b8405b760aba6bb5c0c, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
     "bewijsbestanden": []
+  },
+  {
+    "id": "verbranding-explosie",
+    "publicatiedatum": null,
+    "titel": "Verbranden en blussen: zo ontstaat een explosie",
+    "omschrijving": "Een nieuwe animatie met deeltjes laat zien waarom een groot stuk brandstof langzaam brandt en fijn stof kan exploderen. Daarna zie je in realistische beelden hoe een stofexplosie ontstaat. Ook de zes brandstoffen hebben nu een beeld.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/verbranding/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1758,
+      1764
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/verbranding/index.html",
+      "scheikunde/verbranding/explosie.js"
+    ]
   }
 ]

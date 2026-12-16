@@ -34,7 +34,7 @@ export function makeCombinedCase(rng=Math.random){
  };
 }
 export function gradeCombinedStep(step,response){
- if(step.type==='choice'){const ok=response!==null&&response!==undefined&&Number(response)===step.correct;return {ok,feedback:ok?'Correct. '+step.why:'Onjuist of nog geen keuze gemaakt. '+step.why};}
+ if(step.type==='choice'){const ok=response!==null&&response!==undefined&&Number(response)===step.correct;return {ok,feedback:ok?'Correct. '+step.why:response===null||response===undefined?'Kies eerst een antwoord.':'Niet goed. Kijk welke deeltjes één H⁺ verschillen en wat er wordt toegevoegd. Probeer het nog eens.'};}
  const str=String(response).trim(),value=parseAnswer(response);
  if(!str||!Number.isFinite(value))return {ok:false,feedback:'Voer een getal in, bijvoorbeeld 3,6e-5 of 3,6×10^-5.'};
  const tolerance=step.unit==='pH'?0.015:Math.abs(step.answer)*.015;

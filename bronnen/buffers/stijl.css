@@ -3,8 +3,8 @@
 .phrij{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
 label.lbl{display:block;font-weight:700}
 .veld{display:grid;gap:4px}
-.veld input[type=number],.veld select,select{width:100%;min-height:44px;padding:6px 10px;border:2px solid var(--ol-line);border-radius:8px;background:var(--ol-surface)}
-input[type=text],textarea{width:100%;min-height:44px;padding:8px 10px;border:2px solid var(--ol-line);border-radius:8px;background:var(--ol-surface)}
+.veld input[type=number],.veld select,select{width:100%;min-height:44px;padding:6px 10px;border:2px solid var(--ol-veldrand);border-radius:8px;background:var(--ol-surface)}
+input[type=text],textarea{width:100%;min-height:44px;padding:8px 10px;border:2px solid var(--ol-veldrand);border-radius:8px;background:var(--ol-surface)}
 .duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
 @media (max-width:520px){.duo{grid-template-columns:1fr}}
 .formula{white-space:pre-line;overflow-wrap:anywhere;padding:12px;background:var(--vak-soft);border-radius:8px;font-size:1.05rem}
@@ -35,3 +35,5 @@ svg{max-width:100%;height:auto}svg text{font-family:var(--font-body)}
 #oefenwerk>section.card{max-width:880px}
 .examlayout .viewer-card{order:0}
 .buffer-stap .fb strong{display:inline;font-size:inherit;margin:0;color:inherit}
+.oefen .choice{font:inherit;font-weight:700}.oefen .choice.ok{border-color:var(--good)!important;background:var(--ol-good-bg)!important;opacity:1!important}.oefen .choice.no{border-color:var(--bad)!important;background:var(--badwash)!important}
+@media (max-width:880px){#redeneerblok .viewer-card{order:-1}#redeneerblok .pbox,#uitleg .pbox{max-height:190px;object-fit:contain}}
