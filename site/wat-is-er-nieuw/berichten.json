@@ -1,5 +1,65 @@
 [
   {
+    "id": "autotechniek-beeldronde",
+    "publicatiedatum": "2026-12-16",
+    "vak": "techniek",
+    "type": "verbeterd",
+    "titel": "Auto: nieuwe technische doorsneden",
+    "omschrijving": "Remmen, stuurinrichting, veren en wielophanging hebben gedetailleerdere tekeningen met herkenbare materialen. De instellingen en animaties blijven werken.",
+    "onderdeel": "Auto: remmen, sturen en veren",
+    "url": "techniek/autotechnieklab/"
+  },
+  {
+    "id": "verbranding-beeldronde",
+    "publicatiedatum": "2026-12-16",
+    "vak": "scheikunde",
+    "type": "verbeterd",
+    "titel": "Verbranden en blussen: nieuwe beelden",
+    "omschrijving": "De branddriehoek, caravan en blusmiddelen hebben realistische illustraties. De interactieve gasbrander blijft behouden. Advies bij koolstofmonoxide en vetbrand is verduidelijkt aan de hand van de Brandweer.",
+    "onderdeel": "Verbranden en blussen",
+    "url": "scheikunde/verbranding/"
+  },
+  {
+    "id": "spijsvertering-beeldronde",
+    "publicatiedatum": "2026-12-16",
+    "vak": "biologie",
+    "type": "verbeterd",
+    "titel": "Spijsvertering: nieuwe orgaanbeelden",
+    "omschrijving": "De orgaanplaat heeft meer diepte en de beweging van voedsel in de slokdarm, maag en de opname via de darmvlokken zijn beter weergegeven. De bestaande 3D-weergave en oefeningen blijven beschikbaar.",
+    "onderdeel": "Spijsvertering",
+    "url": "biologie/spijsvertering/spijsverteringslab.html"
+  },
+  {
+    "id": "warmtepomp-beeldronde",
+    "publicatiedatum": "2026-12-16",
+    "vak": "techniek",
+    "type": "verbeterd",
+    "titel": "Warmtepomp en koelkast: nieuwe kringloop",
+    "omschrijving": "De compressor, warmtewisselaars, ventilator en leidingen zijn duidelijker getekend. Je kunt het koudemiddel nog steeds volgen en zelf instellingen veranderen.",
+    "onderdeel": "Warmtepomp en koelkast",
+    "url": "techniek/warmtepomplab/"
+  },
+  {
+    "id": "magnetisme-beeldronde",
+    "publicatiedatum": "2026-12-16",
+    "vak": "natuurkunde",
+    "type": "verbeterd",
+    "titel": "Magnetisme: herkenbare opstellingen",
+    "omschrijving": "Magneten, spoelen, dynamo en transformator zijn beter herkenbaar. Veldlijnen, kompassen en de instellingen blijven werken.",
+    "onderdeel": "Magnetisme",
+    "url": "natuurkunde/magnetismelab/"
+  },
+  {
+    "id": "cellen-beeldronde",
+    "publicatiedatum": "2026-12-16",
+    "vak": "biologie",
+    "type": "verbeterd",
+    "titel": "Cellen: nieuwe celdoorsneden",
+    "omschrijving": "Plantencel, dierlijke cel, bacterie en celdeling hebben meer kleur, diepte en detail. De onderdelen blijven aanklikbaar en echte microscoopbeelden blijven beschikbaar.",
+    "onderdeel": "Cellen",
+    "url": "biologie/cellen/cellenlab.html"
+  },
+  {
     "id": "vlakke-figuren-nieuwe-tegel",
     "publicatiedatum": "2026-12-16",
     "vak": "wiskunde",
