@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Oefen met het spijsverteringsstelsel: uitleg stap voor stap, vrij proberen in 2D en 3D, en oefenvragen.">
 <title>Spijsvertering – van mond tot darm | Oefenlab</title>
+<link rel="canonical" href="https://jtreinders.nl/biologie/spijsvertering/spijsverteringslab.html">
 <style>
 /* Layout: kop met niveauknop en tabbladen Oefenen / Vrij proberen / Uitleg; Vrij proberen = lichaam (2D of 3D) links + uitlegkaart rechts.
    Afspraken uit de audit (oefenlab): Atkinson voor alle tekst, Kalam alleen in de titel, 17 px / 1,5, max. 68 tekens, knoppen 44 px, focus 3 px inkt. */
@@ -155,11 +156,13 @@ th{font-size:1rem}
 footer{margin-top:20px;color:var(--soft);font-size:.9rem}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+<style>/* knop naar Zo leer je dit: even hoog als de knoppen ernaast */.hdr-right .leren-link{box-sizing:border-box}</style>
 </head>
 <body>
 <div class="wrap">
 <header>
-  <div><h1>Spijsvertering</h1><p>Volg je eten van mond tot anus, zoom in op elk orgaan en ontdek hoe enzymen werken.</p></div>
+  <div><h1>Spijsvertering</h1><oefenlab-visie></oefenlab-visie><p>Volg je eten van mond tot anus, zoom in op elk orgaan en ontdek hoe enzymen werken.</p></div>
   <div class="hdr-right">
     <div class="switch" id="level" role="group" aria-label="Niveau">
       <button data-lv="onder" aria-pressed="false">Onderbouw</button><button data-lv="boven" aria-pressed="true">Bovenbouw</button>
@@ -169,6 +172,7 @@ footer{margin-top:20px;color:var(--soft);font-size:.9rem}
       <button class="tab" role="tab" aria-selected="false" data-tab="vrij">Vrij proberen</button>
       <button class="tab" role="tab" aria-selected="true" data-tab="uitleg">Uitleg</button>
     </nav>
+    <a class="btn ghost leren-link" href="../../leren/index.html?lab=spijsverteringslab">Zo leer je dit</a>
   </div>
 </header>
 
@@ -260,11 +264,23 @@ footer{margin-top:20px;color:var(--soft);font-size:.9rem}
  </div>
 </section>
 <nav class="pnav" aria-label="Andere onderdelen">
- <a class="btn ghost" id="navPrev" href="/biologie">← Alle onderdelen</a>
+ <a class="btn ghost" id="navPrev" href="../../index.html#biologie">← Alle onderdelen</a>
  <a class="btn" id="navNext" href="#" hidden></a>
 </nav>
 <footer>Spijsvertering · gemaakt door Jan Tiemen Reinders · plaat: Mariana Ruiz (Wikimedia Commons, publiek domein) · 3D-torso: MakeHuman (CC0).</footer>
 </div>
+
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>Volg je eten door het spijsverteringskanaal. Bekijk de organen in 2D of in een 3D-lichaam en oefen wat elk orgaan doet.</p>
+<p>Biologie · Spijsvertering · beide</p>
+<p>Wat je hier leert:</p>
+<ul><li>Je kunt de organen van het verteringsstelsel en hun taken noemen.</li><li>Je kunt uitleggen hoe voedsel verteerd en in het bloed opgenomen wordt.</li></ul>
+<p>Wat je ziet:</p>
+<ul><li>Een tekening van het spijsverteringsstelsel van mond tot anus, waarin je elk orgaan aanklikt.</li><li>Bij elke stap een kleine bewegende tekening van het orgaan, bijvoorbeeld kauwen, slikken of de knijpende darmwand.</li><li>Een 3D-model van de organen dat je kunt draaien.</li></ul>
+</details>
+<!-- /over-dit-onderdeel -->
 <script>
 "use strict";
 const NS='http://www.w3.org/2000/svg';
@@ -285,7 +301,7 @@ function makePP(host,onClick,start){
 /* klok die stilstaat als de animatie gepauzeerd is */
 function makeClock(){return {t:0,last:0,on:!RM,step(now){if(this.last&&this.on)this.t+=Math.min(.1,(now-this.last)/1000);this.last=now;return this.t;}};}
 /* navigatie onderaan: pas hier aan als er meer biologie-onderdelen bijkomen */
-const PNAV={vorige:{href:'/biologie',tekst:'← Alle onderdelen'},volgende:null};
+const PNAV={vorige:{href:'../../index.html#biologie',tekst:'← Alle onderdelen'},volgende:null};
 (function(){const p=document.getElementById('navPrev'),n=document.getElementById('navNext');
   if(p){p.href=PNAV.vorige.href;p.textContent=PNAV.vorige.tekst;}
   if(n&&PNAV.volgende){n.href=PNAV.volgende.href;n.textContent=PNAV.volgende.tekst;n.hidden=false;}})();
@@ -1640,5 +1656,6 @@ onTab.push(n=>{if(n==='vrij'&&store.get('dim','2')==='3'&&!(window.V3&&V3.on))se
 (function(){const h=location.hash.slice(1),t=['uitleg','vrij','oefen'].includes(h)?h:store.get('tab','uitleg');openTab(['uitleg','vrij','oefen'].includes(t)?t:'uitleg');})();
 </script>
 <script>/* Begin op Vrij proberen (afspraak JT, 31-10-2026), tenzij de link zelf een tabblad of onderdeel kiest. Niet bij geautomatiseerde tests (navigator.webdriver): die gaan uit van de oude beginstand. */(function(){var zelf=false,n=0;function stop(){zelf=true}addEventListener("pointerdown",stop,true);addEventListener("keydown",stop,true);function k(){if(zelf||navigator.webdriver)return;try{var u=new URLSearchParams(location.search);if(u.has("tab")||u.has("onderdeel")||u.has("modus")||location.hash.length>1)return;var b=[].slice.call(document.querySelectorAll("[role=tab],nav button,.tabs button")).filter(function(x){return x.textContent.trim()==="Vrij proberen"})[0];if(b&&b.getAttribute("aria-selected")!=="true"&&b.getAttribute("aria-pressed")!=="true")b.click();if(++n<15)setTimeout(k,150)}catch(e){}}if(document.readyState==="complete")k();else addEventListener("load",k)})();</script>
+<script src="../../terug.js" defer></script>
 </body>
 </html>

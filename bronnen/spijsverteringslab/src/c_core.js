@@ -18,7 +18,7 @@ function makePP(host,onClick,start){
 /* klok die stilstaat als de animatie gepauzeerd is */
 function makeClock(){return {t:0,last:0,on:!RM,step(now){if(this.last&&this.on)this.t+=Math.min(.1,(now-this.last)/1000);this.last=now;return this.t;}};}
 /* navigatie onderaan: pas hier aan als er meer biologie-onderdelen bijkomen */
-const PNAV={vorige:{href:'/biologie',tekst:'← Alle onderdelen'},volgende:null};
+const PNAV={vorige:{href:'../../index.html#biologie',tekst:'← Alle onderdelen'},volgende:null};
 (function(){const p=document.getElementById('navPrev'),n=document.getElementById('navNext');
   if(p){p.href=PNAV.vorige.href;p.textContent=PNAV.vorige.tekst;}
   if(n&&PNAV.volgende){n.href=PNAV.volgende.href;n.textContent=PNAV.volgende.tekst;n.hidden=false;}})();
