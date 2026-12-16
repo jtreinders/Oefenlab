@@ -4,14 +4,14 @@ import {volgorde} from './schudden.mjs';
 import {maakVatbeeld,beginbuffer,voegToe} from './vat-beeld.mjs';
 const $=id=>document.getElementById(id);
 let ronde=[],nr=0,goed=0,pogingen=0,vraag=null,beeld=null;
-const SOORT={acid:'zuur',base:'base'},NA={acid:n=>`${n} mmol zoutzuur toegevoegd.`,base:n=>`${n} mmol natronloog toegevoegd.`,water:()=>'200 mL water erbij: evenveel deeltjes, maar minder per liter.'};
+const SOORT={acid:'zuur',base:'base'},NA={acid:n=>`${n} mmol zoutzuur toegevoegd.`,base:n=>`${n} mmol natronloog toegevoegd.`,water:()=>'1,8 L water bij 0,2 L buffer: evenveel deeltjes, maar minder per liter.'};
 function nieuweRonde(){ronde=volgorde(redeneerVragen.length);nr=0;goed=0;toon();}
 function feedback(soort,t){const f=$('reden-feedback');f.className=soort?'fb '+soort:'';f.textContent=t;}
 function toon(){
  vraag=redeneerVragen[ronde[nr]];pogingen=0;
  $('reden-status').textContent=`Vraag ${nr+1} van ${ronde.length} · ${goed} in één keer goed`;
  $('reden-titel').textContent=vraag.titel;$('reden-vraag').textContent=vraag.vraag;feedback('','');$('reden-volgende').hidden=true;
- $('reden-bijschrift').textContent='Dit zit er in de oplossing.';beeld.toon(beginbuffer(vraag.beeld.paar));
+ $('reden-bijschrift').textContent='Dit zit er in de oplossing.';beeld.begin(beginbuffer(vraag.beeld.paar));
  $('reden-opties').replaceChildren(...volgorde(vraag.opties.length).map(i=>{const b=document.createElement('button');b.type='button';b.className='choice';b.dataset.i=i;b.textContent=vraag.opties[i];b.onclick=()=>kies(i,b);return b;}));
 }
 function kies(i,b){

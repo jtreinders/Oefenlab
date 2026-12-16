@@ -24,7 +24,7 @@ function toon(){
  $('vorige').disabled=stap===0;$('volgende').disabled=stap===STAPPEN.length-1;
  [...$('stap-stippen').children].forEach((b,i)=>{b.className=i<stap?'done':i===stap?'on':'';if(i===stap)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');});
  $('uitleg-bijschrift').textContent=s.b;
- beeld.toon(s.van);
+ beeld.begin(s.van);
  if(s.naar)beweeg=setTimeout(()=>beeld.toon(s.naar,s.soort),1200);
  knop();
 }

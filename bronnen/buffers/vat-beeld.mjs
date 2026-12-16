@@ -16,7 +16,10 @@ export function bereken(s){
 }
 export function maakVatbeeld({canvas,ph,telling,legenda}){
  const venster=maakBuffervenster(canvas);
+ const {box}=venster,WATER=box.count('h2o');
  return {venster,
+  // Nieuw begin: leeg vat, zodat er geen reactie of geel kringetje van daarvoor overblijft.
+  begin(s){for(const p of [...box.P])box.remove(p);for(let i=0;i<WATER;i++)box.add('h2o');return this.toon(s);},
   toon(s,soort){
    const r=bereken(s),d=doelAantallen(s,r,{unit:MMOL,maxIon:20});
    venster.sync(d,soort);
