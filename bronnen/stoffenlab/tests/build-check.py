@@ -20,9 +20,9 @@ class CheckTests(unittest.TestCase):
         for b in BESTANDEN:
             (cls.tmp / 'site' / b).parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(SITE / b, cls.tmp / 'site' / b)
-        teclu = cls.tmp / 'site/gedeeld/teclu-beeld.js'
-        teclu.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(SITE / 'gedeeld/teclu-beeld.js', teclu)
+        (cls.tmp / 'site/gedeeld').mkdir(parents=True, exist_ok=True)
+        for b in ('teclu-beeld.js', 'lab.css'):   # gedeelde bestanden die build.py leest
+            shutil.copyfile(SITE / 'gedeeld' / b, cls.tmp / 'site/gedeeld' / b)
 
     @classmethod
     def tearDownClass(cls):
@@ -61,7 +61,7 @@ class CheckTests(unittest.TestCase):
         self.assertIn('ONTBREEKT: site/scheikunde/meetlab.html', uit)
 
     def test_gewijzigde_bron(self):
-        p = self.tmp / 'bronnen/stoffenlab/src/extra.css'
+        p = self.tmp / 'bronnen/stoffenlab/src/lab-extra.css'
         oud = p.read_bytes()
         self.addCleanup(p.write_bytes, oud)
         p.write_bytes(oud + b'\n/* wijziging */\n')
