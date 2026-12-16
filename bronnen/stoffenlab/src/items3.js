@@ -77,7 +77,7 @@ GEN.emod=(sup,niv)=>{
       view:()=>vSVG(wireSVG({l0:nl(l0,2)+' m',dl:nl(dlmm)+' mm',m:m+' kg',stretch:.15}),cap('E = σ / ε'))}; }
   const {l0,d,m}=pick(emodCombis(met,'dl')), F=m*G, A=Math.PI*(d/2000)**2, s=F/A, eps=s/E, dl=eps*l0;
   const steps=[]; if(sup!=='none') steps.push(nf('Bereken σ',[sciF('s','σ =',s,'Pa',{aria:'spanning'})],{hint:`σ = F / A met F = m · g en A = π r². ${sciTip}`,why:`σ = ${nl(F,1)} / ${sci(A,3)} = ${sci(s,3)} Pa`}),nf('Bereken ε',[sciF('e','ε =',eps,'',{aria:'rek'})],{hint:`ε = σ / E, E(${met}) = ${sci(E,2)} Pa`,why:`ε = ${sci(s,3)} / ${sci(E,2)} = ${sci(eps,3)}`}));
-  steps.push(nf('Hoeveel rekt de draad uit?',[sciF('d','Δℓ =',dl*1000,'mm',{rel:.03,aria:'verlenging',show:nl(+(dl*1000).toPrecision(2)),msg:x=>nearRel(x,dl,.03)?'Dat is in meter; gevraagd in mm.':null})],{hint:'Δℓ = ε · ℓ₀',why:`Δℓ = ${sci(eps,3)} · ${nl(l0)} = ${sci(dl,2)} m = ${nl(+(dl*1000).toPrecision(2))} mm`}));
+  steps.push(nf('Hoeveel rekt de draad uit?',[sciF('d','Δℓ =',dl*1000,'mm',{rel:.05,aria:'verlenging',show:nl(+(dl*1000).toPrecision(2)),msg:x=>nearRel(x,dl,.03)?'Dat is in meter; gevraagd in mm.':null})],{hint:'Δℓ = ε · ℓ₀',why:`Δℓ = ${sci(eps,3)} · ${nl(l0)} = ${sci(dl,2)} m = ${nl(+(dl*1000).toPrecision(2))} mm`}));
   return {key:'d'+met+l0+d+m,label:`Uitrekken ${met}draad`,prompt:`<div class="ask">Een ${met}draad van ${nl(l0,1)} m met een diameter van ${nl(d,1)} mm. Je hangt er ${nl(m)} kg aan.</div><div class="big">Hoeveel mm rekt de draad uit?</div>`,steps,table:{t:'Tabel: elasticiteitsmodulus',h:eTable()},
     view:()=>vSVG(wireSVG({l0:nl(l0,1)+' m',dl:'?',m:nl(m)+' kg',stretch:.1}),cap('ε = σ / E en Δℓ = ε · ℓ₀'))};
 };

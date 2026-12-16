@@ -125,12 +125,33 @@ function renderQuestion(){
   const q=Q, L=LEVELS.find(l=>l.id===round.level);
   left.innerHTML=`<div class="qhead"><span>${L?lvNum(L)+'. '+esc(L.title):'Eigen mix'} · opgave ${round.i+1} van ${round.qs.length}${q.from?` · <b>${esc(q.from.title)}</b>`:''}</span>${supportDots()}<span class="grow"></span>${q.table?`<button class="link" id="tblbtn" type="button">${esc(q.table.t)}</button>`:''}<button class="link" id="stop">Stoppen</button></div>
     ${q.table?`<div class="card tblcard" id="tblbox" ${q.support==='full'?'':'hidden'}>${q.table.h}</div>`:''}
-    <div class="prompt">${q.prompt}</div>${q.steps.map((s,i)=>`<div id="wrap-${i}"></div>`).join('')}<div id="nextwrap"></div>`;
+    <div class="prompt">${q.prompt}</div>${q.steps.map((s,i)=>`<div id="wrap-${i}"></div>`).join('')}<div class="actions" id="voorwrap"><button class="btn sec" type="button" id="voor">▶ Doe alles voor</button><span class="small">Deze opgave telt dan niet als foutloos.</span></div><div id="nextwrap"></div>`;
+  $('#voor').onclick=doeVoor; toonVoor();
   $('#stop').onclick=()=>{Q=null;round=null;renderOefen();};
   if(q.table) $('#tblbtn').onclick=()=>{ const b=$('#tblbox'); b.hidden=!b.hidden; };
   for(let i=0;i<=q.si&&i<q.steps.length;i++) renderStep(i);
   if(q.done) renderNext();
   renderView();
+}
+/* ---------- Doe alles voor: de app maakt de opgave af, stap voor stap ---------- */
+let voorLoopt=null;                // de opgave die nu wordt voorgedaan
+function toonVoor(){ const w=$('#voorwrap'); if(!w) return; w.hidden=!!(Q&&Q.done); const b=$('#voor'); b.disabled=voorLoopt===Q; b.textContent=voorLoopt===Q?'Kijk mee …':'▶ Doe alles voor'; }
+async function doeVoor(){
+  const q=Q; if(!q||q.done||voorLoopt===q) return;
+  q.revealed=true; voorLoopt=q; toonVoor();
+  const wacht=ms=>new Promise(ok=>window.OefenlabAnimatie.timeout(ok,reduced?0:ms));
+  const actief=()=>Q===q&&tab==='oefen'&&!q.done;
+  try{
+    await wacht(300);
+    while(actief()){
+      const i=q.si, s=q.steps[i], wrap=$('#wrap-'+i), knop=v=>b=>b.dataset.v===v&&!b.disabled;
+      if(s.t==='choice'){ const r=[].concat(s.right), b=[...wrap.querySelectorAll('[data-v]')].find(x=>r.includes(x.dataset.v)&&!x.disabled); if(!b) return; b.click(); }
+      else if(s.t==='num'){ for(const f of s.fields){ const x=document.getElementById(`f-${i}-${f.id}`); x.value=f.show??fmtAns(f); x.dispatchEvent(new Event('input')); await wacht(700); if(!actief()) return; } wrap.querySelector('.chk').click(); }
+      else { for(const [k,r] of s.rows.entries()){ [...wrap.querySelectorAll(`[data-row="${k}"] .opt`)].find(knop(r.right))?.click(); await wacht(600); if(!actief()) return; } wrap.querySelector('.chk').click(); }
+      if(Q===q&&q.si===i) return;  // niet verder gekomen: de leerling kan het zelf afmaken
+      if(actief()) await wacht(3200);
+    }
+  } finally { if(voorLoopt===q) voorLoopt=null; if(Q===q) toonVoor(); }
 }
 function renderView(){ if(tab!=='oefen'||!Q) return; showView(Q.view?Q.view(Q):{html:'',cap:''}); }
 let VIEWTOK=0;
@@ -212,7 +233,7 @@ function stRows(s,i,wrap){
    AFRONDEN EN SAMENVATTING
    ============================================================ */
 function finish(){
-  const q=Q; q.done=true; const clean=!q.revealed&&q.mist===0;
+  const q=Q; q.done=true; toonVoor(); const clean=!q.revealed&&q.mist===0;
   round.results.push({q,clean,revealed:q.revealed,support:round.support}); tally.tot++; if(clean)tally.ok++; setScore();
   q.adapt=adapt(clean); renderView(); renderNext();
 }
@@ -260,13 +281,12 @@ function renderOefen(){
   const L=lvls(), P=PROG[NIV]||{}; const next=L.find(l=>!(P[l.id]&&P[l.id].mastered))||L[L.length-1];
   let lastG='';
   left.innerHTML=`<section class="card" style="display:grid;gap:12px">
-    <div><h2>Leerpad <span class="nivtag">${NIV_LABEL[NIV]}</span></h2><p class="hand" style="margin:.2em 0 0">Werk van boven naar beneden. Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder. Maak je een fout, dan krijg je weer meer hulp.</p></div>
+    <div><div class="kop"><h2>Leerpad <span class="nivtag">${NIV_LABEL[NIV]}</span></h2><details class="info"><summary aria-label="Hoe werkt het leerpad?"><span aria-hidden="true">?</span></summary><div><p>De drie stipjes laten zien hoeveel hulp je krijgt. Na 2 of 3 opgaven goed op rij krijg je minder hulp. Na een fout krijg je weer meer hulp.</p><p>Een ronde heeft ${ROUND_LEN} opgaven. Een onderdeel is gehaald bij ${MASTER} van de ${ROUND_LEN} foutloos. Kom je er niet uit? Kies <b>Doe alles voor</b>. Die opgave telt dan niet als foutloos.</p><p><b>De groene cirkel.</b> ${CYCLE_TXT}</p></div></details></div><p class="hand" style="margin:.2em 0 0">Werk van boven naar beneden. Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder. Maak je een fout, dan krijg je weer meer hulp.</p></div>
     <ol class="path">${L.map(l=>{const p=P[l.id]||{}; const head=l.g!==lastG?`<li class="ghead">${esc(l.g)}</li>`:''; lastG=l.g; return head+`<li class="${p.mastered?'mastered':''} ${l===next?'next':''}"><span class="lvnum">${p.mastered?'✓':lvNum(l)}</span>
       <div class="lvtxt"><b>${esc(l.title)}</b><div class="small">${l.desc}</div><div class="ex">${l.ex}</div></div>
       <div class="lvact"><button class="btn ${l===next?'':'sec'}" data-level="${l.id}">${p.best!=null?'Opnieuw':'Start'}</button><span class="small">${p.best!=null?`beste: ${p.best} van ${ROUND_LEN}`:'nog niet gedaan'}</span>
         ${l.id!=='door'?`<span class="lvlinks"><button class="link" type="button" data-go="uitleg" data-id="${l.id}">Uitleg</button><button class="link" type="button" data-go="verken" data-id="${l.id}">Vrij proberen</button></span>`:''}</div></li>`;}).join('')}</ol>
-    <p class="small" style="margin:0">Een ronde heeft ${ROUND_LEN} opgaven. Een onderdeel is gehaald bij ${MASTER} van de ${ROUND_LEN} foutloos. Je voortgang blijft bewaard in deze browser. Bij elk onderdeel vind je ook een <b>uitleg</b> en een lab om <b>vrij te proberen</b>.</p>
-    <details><summary class="small"><b>De groene cirkel</b>: waarom voorspel je eerst?</summary><p class="small" style="margin:.4em 0 0">${CYCLE_TXT}</p></details></section>
+    <p class="small" style="margin:0">Je voortgang blijft bewaard in deze browser. Bij elk onderdeel vind je ook een <b>uitleg</b> en een lab om <b>vrij te proberen</b>.</p></section>
   <details class="card settings" id="mixbox"><summary><b>Eigen mix</b> <span class="small">voor de docent: kies zelf de onderdelen en de hulp</span></summary>
     <div class="cols2" style="margin-top:12px">
       <fieldset><legend>Onderdelen</legend>${L.map(l=>`<label><input type="checkbox" data-t="${l.id}" ${MIX.types.includes(l.id)?'checked':''}><span>${esc(l.title)}</span></label>`).join('')}</fieldset>
