@@ -6926,5 +6926,1401 @@
       "biologie/ademhaling/temperatuur.js",
       "biologie/ademhaling/temperatuurregeling.html"
     ]
+  },
+  {
+    "id": "rekenlab-uitleg-verhoudingen",
+    "publicatiedatum": null,
+    "titel": "Uitleg bij alle verhoudingen en procenten",
+    "omschrijving": "In Rekenen heeft elke vaardigheid over verhoudingen, procenten, schaal en snelheid nu een eigen uitleg. Je ziet een uitgewerkt voorbeeld in stappen en een veelgemaakte fout. Er staat ook een opdracht om het toe te passen en te herhalen.",
+    "vak": "rekenen",
+    "lab": "wiskunde/rekenlab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      952
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/rekenlab/uitleg/verhoudingen.mjs"
+    ]
+  },
+  {
+    "id": "rekenlab-uitleg-getallen",
+    "publicatiedatum": null,
+    "titel": "Uitleg bij alle getallen, breuken en kommagetallen",
+    "omschrijving": "In Rekenen heeft nu elke vaardigheid over getallen een eigen uitleg met een uitgewerkt voorbeeld en een veelgemaakte fout. Dat geldt voor breuken, kommagetallen, negatieve getallen, machten en wortels, en de bewerkingsvolgorde.",
+    "vak": "rekenen",
+    "lab": "wiskunde/rekenlab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      954
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/rekenlab/uitleg/getallen.mjs"
+    ]
+  },
+  {
+    "id": "rekenlab-uitleg-meten-verbanden",
+    "publicatiedatum": null,
+    "titel": "Uitleg bij meten, tabellen, grafieken en kans",
+    "omschrijving": "In Rekenen hebben nu ook de vaardigheden over maten, omtrek, oppervlakte en inhoud een eigen uitleg met een voorbeeld. Dat geldt ook voor klokkijken, tabellen, grafieken, gemiddelde en kans.",
+    "vak": "rekenen",
+    "lab": "wiskunde/rekenlab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      957
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/rekenlab/uitleg/meten.mjs",
+      "wiskunde/rekenlab/uitleg/verbanden.mjs"
+    ]
+  },
+  {
+    "id": "bindingen-polariteit",
+    "publicatiedatum": null,
+    "titel": "Bindingen en roosters: polaire bindingen en ruimtelijke bouw",
+    "omschrijving": "Bekijk moleculen zoals water, ammoniak en CO₂ in 3D, met vrije elektronenparen en δ+ en δ−. Voorspel of een molecuul een dipool is en oefen met elektronegativiteit en de ruimtelijke bouw.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/bindingen/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      974
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/bindingen/app.js",
+      "scheikunde/bindingen/beeld.js",
+      "toetslab/banken/bindingen.vragen.js"
+    ]
+  },
+  {
+    "id": "toetslab-vijf-techniek-labs",
+    "publicatiedatum": null,
+    "titel": "Oefentoetsen en Zo leer je dit bij vijf techniek-labs",
+    "omschrijving": "Nieuwe oefentoetsen voor Hydrauliek, Overbrengingen, Warmtepomp en koelkast, Besturen met een PLC en Lassen. Deze labs hebben nu ook de knop Zo leer je dit.",
+    "vak": "toetslab",
+    "lab": "toetslab/toetslab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      985
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "toetslab/banken/hydrauliek.vragen.js",
+      "toetslab/banken/overbrengingen.vragen.js",
+      "toetslab/banken/warmtepomp.vragen.js",
+      "toetslab/banken/plc.vragen.js",
+      "toetslab/banken/lassen.vragen.js",
+      "leren/labs.js"
+    ]
+  },
+  {
+    "id": "toetslab-zeven-labs-0312",
+    "publicatiedatum": null,
+    "titel": "Oefentoetsen en Zo leer je dit bij zeven labs",
+    "omschrijving": "Nieuwe oefentoetsen voor Conformaties, Reactiemechanismen, Spectroscopie, Additie aan alkenen, Meetkundig construeren, Gassen en druk en Materiaaleigenschappen. Deze labs hebben nu ook de knop Zo leer je dit.",
+    "vak": "toetslab",
+    "lab": "toetslab/toetslab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      986
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "toetslab/banken/conformaties.vragen.js",
+      "toetslab/banken/reactiemechanismen.vragen.js",
+      "toetslab/banken/spectroscopie.vragen.js",
+      "toetslab/banken/additie.vragen.js",
+      "toetslab/banken/construeren.vragen.js",
+      "toetslab/banken/gassen.vragen.js",
+      "toetslab/banken/materiaaleigenschappen.vragen.js",
+      "leren/labs.js"
+    ]
+  },
+  {
+    "id": "amfolyten-uitbreiding",
+    "publicatiedatum": null,
+    "titel": "Amfolyten: leerpad, uitleg stap voor stap en zuur of basisch?",
+    "omschrijving": "Amfolyten heeft nu een leerpad van zes stappen met steeds minder hulp, een uitleg stap voor stap met plaatjes, en een opdracht waarbij je voorspelt of een oplossing zuur of basisch wordt. Glycine (een aminozuur) en HSO₄⁻ zijn erbij gekomen.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/amfolyten/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      991
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/amfolyten/index.html",
+      "scheikunde/amfolyten/leerpad.js",
+      "scheikunde/amfolyten/stelsels.js"
+    ]
+  },
+  {
+    "id": "rekenlab-meten-meetkunde-4z",
+    "publicatiedatum": null,
+    "titel": "Oefen temperatuur, budget, hoeken en cirkels",
+    "omschrijving": "Lees thermometers en gradenbogen af, reken met een budget en onderzoek afmetingen, omtrek en oppervlakte.",
+    "vak": "rekenen",
+    "lab": "wiskunde/rekenlab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1011
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/rekenlab/browser/opgaven4z/runtime.js",
+      "wiskunde/rekenlab/browser/opgaven4z/beeld.js"
+    ]
+  },
+  {
+    "id": "rekenlab-ruimtelijke-meetkunde-5a",
+    "publicatiedatum": null,
+    "titel": "Oefen ruimtelijke meetkunde en opslagmaten",
+    "omschrijving": "Spiegel of draai punten op een rooster. Reken met rechthoekige driehoeken, inhoud en digitale opslagmaten.",
+    "vak": "rekenen",
+    "lab": "wiskunde/rekenlab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1016
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/rekenlab/browser/opgaven5a/runtime.js",
+      "wiskunde/rekenlab/browser/opgaven5a/ruimtebeeld.js"
+    ]
+  },
+  {
+    "id": "rekenlab-grafieken-statistiek-5b",
+    "publicatiedatum": null,
+    "titel": "Oefen grafieken, verbanden en statistiek",
+    "omschrijving": "Vergelijk grafieken, lees cirkeldiagrammen en controleer conclusies over gegevens. Oefen ook groei, gewogen gemiddelden en spreiding.",
+    "vak": "rekenen",
+    "lab": "wiskunde/rekenlab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1020
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/rekenlab/browser/opgaven5b/runtime.js",
+      "wiskunde/rekenlab/browser/opgaven5b/cirkeldiagram.js"
+    ]
+  },
+  {
+    "id": "bindingen-lewis",
+    "publicatiedatum": null,
+    "titel": "Bindingen en roosters: lewisstructuren tekenen",
+    "omschrijving": "Teken zelf lewisstructuren: klik op een binding of een atoom en zie meteen of elk atoom een oktet heeft. Bepaal formele ladingen, kies de stabielste structuur en bekijk mesomerie.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/bindingen/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1023
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/bindingen/lewis.js",
+      "scheikunde/bindingen/app.js",
+      "toetslab/banken/bindingen.vragen.js"
+    ]
+  },
+  {
+    "id": "maatschappijleer-verkiezingen-beelden",
+    "publicatiedatum": null,
+    "titel": "Verkiezingen met posters, debat en uitslagavond",
+    "omschrijving": "Het verkiezingsspel heeft nu illustraties, lijsttrekkers en posters. Maak je eigen verkiezingsposter, beantwoord vragen in het tv-debat, volg de exitpoll en de uitslagavond en lees wat kiezers online zeggen.",
+    "vak": "maatschappijleer",
+    "lab": "maatschappijleer/verkiezingen/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1037
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "maatschappijleer/verkiezingen/index.html",
+      "maatschappijleer/verkiezingen/model.js"
+    ]
+  },
+  {
+    "id": "rekenlab-algebra-modellen-5c",
+    "publicatiedatum": null,
+    "titel": "Oefen patronen, vergelijkingen en modellen",
+    "omschrijving": "Zet patronen voort, stel vergelijkingen op en controleer modellen. Je kunt ook formules vergelijken en routes in een netwerk oefenen.",
+    "vak": "rekenen",
+    "lab": "wiskunde/rekenlab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1022
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/rekenlab/browser/opgaven5c/runtime.js",
+      "wiskunde/rekenlab/browser/opgaven5c/modelbeeld.js"
+    ]
+  },
+  {
+    "id": "rekenlab-meetdoelen-5d",
+    "publicatiedatum": null,
+    "titel": "Oefen met meeteenheden, referentiematen en meetschalen",
+    "omschrijving": "Kies wat je meet en welke eenheid past. Schat met een bekende maat of lees de pijl op een meetschaal af. Met een afgeronde oefenreeks verdien je munten.",
+    "vak": "rekenen",
+    "lab": "wiskunde/rekenlab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1039
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/rekenlab/browser/opgaven5d/runtime.js",
+      "wiskunde/rekenlab/browser/opgaven5d/index.js"
+    ]
+  },
+  {
+    "id": "rekenen-zo-leer-je-dit",
+    "publicatiedatum": null,
+    "titel": "Zo leer je dit bij alle rekenlabs",
+    "omschrijving": "Elk lab bij Rekenen heeft nu de knop Zo leer je dit. Daar kies je leerdoelen en leer je met flashcards, een oefentoets of een planning. In het Toetslab staan twee nieuwe oefentoetsen: Rekenen: getallen en Rekenen: toepassen.",
+    "vak": "rekenen",
+    "lab": "rekenen/breuken.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1063
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "leren/labs.js",
+      "toetslab/banken/rekenen-getallen.vragen.js",
+      "toetslab/banken/rekenen-toepassen.vragen.js"
+    ]
+  },
+  {
+    "id": "rekenhuis-meubelbeelden-gaming-cozy",
+    "publicatiedatum": null,
+    "titel": "Nieuwe meubelbeelden in het Rekenhuis",
+    "omschrijving": "Achttien meubels uit Cozy & Nature en Hardcore Gaming hebben gedetailleerdere beelden. In de Urban & Street-proef zijn ook negen meubels vernieuwd. Je aankopen, indeling en munten blijven hetzelfde.",
+    "vak": "wiskunde",
+    "lab": null,
+    "onderdeel": "Rekenhuis",
+    "url": "wiskunde/rekenhuis/index.html",
+    "type": "verbeterd",
+    "prs": [
+      1067,
+      1069
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/rekenhuis/browser/visual-resolver.js",
+      "wiskunde/rekenhuis/browser/production-gaming-cozy.js",
+      "wiskunde/rekenhuis/assets/production-refresh/gaming-chair-0.webp",
+      "wiskunde/rekenhuis/assets/production-refresh/cozy-sofa-0.webp",
+      "wiskunde/rekenhuis/browser/production-urban-refresh.js",
+      "wiskunde/rekenhuis/assets/production-refresh/urban-chair-0.webp"
+    ]
+  },
+  {
+    "id": "rekenen-door-elkaar",
+    "publicatiedatum": null,
+    "titel": "Onder elkaar: door elkaar oefenen",
+    "omschrijving": "Bij Onder elkaar oefenen in de labs Optellen en aftrekken en Delen kies je nu Door elkaar. Je krijgt dan sommen van verschillende soorten. Het lab houdt bij wat vaak fout gaat, zoals het onthouden of het lenen. Daarvan krijg je extra sommen.",
+    "vak": "rekenen",
+    "lab": "rekenen/delen.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1068
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "rekenen/cijferen.js",
+      "rekenen/delen.html"
+    ]
+  },
+  {
+    "id": "rekenhuis-een-aankoop-per-toetsaanslag",
+    "publicatiedatum": null,
+    "titel": "Eén aankoop per druk op Enter",
+    "omschrijving": "Als je Enter ingedrukt houdt bij het kopen, betaal je maar één keer. Je kunt hetzelfde voorwerp opnieuw kopen met een nieuwe druk op Enter.",
+    "vak": "rekenen",
+    "lab": "wiskunde/rekenhuis/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "opgelost",
+    "prs": [
+      1234
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/rekenhuis/browser/app.js"
+    ]
+  },
+  {
+    "id": "rekenen-startpagina",
+    "publicatiedatum": null,
+    "titel": "Rekenen: duidelijker startpunt",
+    "omschrijving": "De tegel Rekenen op de startpagina toont nu alle rekenonderdelen, net als bij de andere vakken. Bovenaan staan Alle onderwerpen en Bouw je rekenhuis. Daaronder vind je de labs per onderwerp: Getallen, Verhoudingen, Meten en meetkunde, en Verbanden.",
+    "vak": "rekenen",
+    "lab": "wiskunde/rekenlab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1072
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "homepage.js",
+      "onderdelen.js",
+      "rekenen/info.html"
+    ]
+  },
+  {
+    "id": "verkiezingen-regeren",
+    "publicatiedatum": null,
+    "titel": "Verkiezingen: nu ook regeren",
+    "omschrijving": "Na de formatie regeer je zelf: maak de begroting, krijg je wetten door de Tweede en de Eerste Kamer, overleef de Provinciale Statenverkiezing en houd je coalitie bij elkaar.",
+    "vak": "maatschappijleer",
+    "lab": "maatschappijleer/verkiezingen/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1076
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "maatschappijleer/verkiezingen/index.html",
+      "maatschappijleer/verkiezingen/regeren.js"
+    ]
+  },
+  {
+    "id": "verkiezingen-modi",
+    "publicatiedatum": null,
+    "titel": "Verkiezingen: speel tegen elkaar",
+    "omschrijving": "Speel het verkiezingsspel nu ook met z'n tweeën tegen elkaar of met de hele klas in groepen op het digibord. Op havo/vwo zijn er extra thema's over klimaat, natuur en Europa, en reken je zelf de zetels uit.",
+    "vak": "maatschappijleer",
+    "lab": "maatschappijleer/verkiezingen/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1077
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "maatschappijleer/verkiezingen/index.html",
+      "maatschappijleer/verkiezingen/model.js"
+    ]
+  },
+  {
+    "id": "toetslab-politiek-en-democratie",
+    "publicatiedatum": null,
+    "titel": "Oefentoets Politiek en democratie",
+    "omschrijving": "Oefen voor maatschappijleer met een nieuwe oefentoets over verkiezingen, de formatie, hoe een wet ontstaat, de bestuurslagen en de Rijksbegroting. Bij vier labs staat nu ook Zo leer je dit.",
+    "vak": "toetslab",
+    "lab": "toetslab/toetslab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1078
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "toetslab/banken/politiek-en-democratie.vragen.js",
+      "leren/labs.js"
+    ]
+  },
+  {
+    "id": "rekenhuis-landgoed-voorbeelden-toegankelijk",
+    "publicatiedatum": null,
+    "titel": "Landgoed en voorbeeldkamers beter toegankelijk",
+    "omschrijving": "Een schermlezer benoemt het gekozen deel van je landgoed. Links naar collecties hebben een herkenbare naam en tonen waar je bent als je met Tab navigeert.",
+    "vak": "rekenen",
+    "lab": "wiskunde/rekenhuis/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1229
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/rekenhuis/landgoed.html",
+      "wiskunde/rekenhuis/landgoed.js",
+      "wiskunde/rekenhuis/voorbeeldkamers.html",
+      "wiskunde/rekenhuis/voorbeeldkamers.js"
+    ]
+  },
+  {
+    "id": "naamgeving-stereo",
+    "publicatiedatum": null,
+    "titel": "Organische naamgeving: nu ook stereo-isomerie (vwo)",
+    "omschrijving": "Ontdek of een stof cis-trans-isomerie of een asymmetrisch C-atoom heeft. Bekijk het molecuul en zijn spiegelbeeld, en oefen met het aantal stereo-isomeren.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/naamgeving/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1140
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/naamgeving/stereo.js",
+      "scheikunde/naamgeving/app.js"
+    ]
+  },
+  {
+    "id": "zouten-ionrooster",
+    "publicatiedatum": null,
+    "titel": "Zouten: nette ionroosters in het deeltjesbeeld",
+    "omschrijving": "Bij indampen, een vast zout en een neerslag staan de ionen nu om en om in een rooster, in de verhouding van de formule. Elk zout krijgt een eigen blokje op de bodem.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/zouten/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1141
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/zouten/index.html"
+    ]
+  },
+  {
+    "id": "nederlands-tekstenbank-ronde-2",
+    "publicatiedatum": null,
+    "titel": "Tekstenbank: 56 nieuwe teksten",
+    "omschrijving": "Lees en vergelijk meer publieksoproepen, toespraken en historische advertenties, met bronvermelding en afbeeldingen. De tekstenbank bevat nu 273 teksten.",
+    "vak": "nederlands",
+    "lab": "nederlands/tekstenbank/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1153
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/tekstenbank/data/tekstenbank.json",
+      "nederlands/tekstenbank/beelden/b2-zwaantje.webp"
+    ]
+  },
+  {
+    "id": "nederlands-tekstenbank-amuseren-overtuigen",
+    "publicatiedatum": null,
+    "titel": "Tekstenbank: meer verhalen en betogen",
+    "omschrijving": "Lees negentien extra verhalen en negen betogen. Vergelijk bij de gemoderniseerde boekfragmenten de hedendaagse versie met het origineel.",
+    "vak": "nederlands",
+    "lab": "nederlands/tekstenbank/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1156
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/tekstenbank/data/tekstenbank.json",
+      "nederlands/tekstenbank/tekstenbank.js"
+    ]
+  },
+  {
+    "id": "nederlands-tekstenbank-leerjaar-1",
+    "publicatiedatum": null,
+    "titel": "Tekstenbank: leesselectie voor leerjaar 1",
+    "omschrijving": "Lees dertig korte informatieve teksten op 1F–2F. Filter op ingeschat niveau en vind oefenmateriaal voor woordraden, tekstdoelen en taal herkennen.",
+    "vak": "nederlands",
+    "lab": "nederlands/tekstenbank/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1161
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/tekstenbank/index.html",
+      "nederlands/tekstenbank/data/tekstenbank.json",
+      "nederlands/tekstenbank/data/leerjaar-1.json"
+    ]
+  },
+  {
+    "id": "nederlands-tekstenbank-korte-opstapteksten",
+    "publicatiedatum": null,
+    "titel": "Tekstenbank: korte 1F-teksten en opstapteksten",
+    "omschrijving": "Lees korte echte teksten over bekende onderwerpen. Kies uit twaalf korte 1F-teksten en tien opstapteksten met extra leeshulp.",
+    "vak": "nederlands",
+    "lab": "nederlands/tekstenbank/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1164
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/tekstenbank/index.html",
+      "nederlands/tekstenbank/data/tekstenbank.json"
+    ]
+  },
+  {
+    "id": "nederlands-tekstenbank-redactieronde-leerjaar-1",
+    "publicatiedatum": null,
+    "titel": "Tekstenbank: duidelijkere leesteksten voor leerjaar 1",
+    "omschrijving": "Gebruik de tussenkopjes om je te oriënteren. Het oefenmateriaal biedt korte betogen, formele en informele voorbeeldparen en zestig vaste uitdrukkingen en spreekwoorden.",
+    "vak": "nederlands",
+    "lab": "nederlands/tekstenbank/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1168
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/tekstenbank/tekstenbank.js",
+      "nederlands/tekstenbank/data/tekstenbank.json",
+      "nederlands/tekstenbank/data/leerjaar-1.json"
+    ]
+  },
+  {
+    "id": "nederlands-tekstenbank-vertalingen-engels",
+    "publicatiedatum": null,
+    "titel": "Tekstenbank: tien korte vertalingen uit het Engels",
+    "omschrijving": "Lees zes uitlegteksten en vier korte verhalen op ingeschat niveau 1F. Bij elke vertaling kun je doorklikken naar de Engelstalige bron.",
+    "vak": "nederlands",
+    "lab": "nederlands/tekstenbank/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1169
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/tekstenbank/index.html",
+      "nederlands/tekstenbank/data/tekstenbank.json"
+    ]
+  },
+  {
+    "id": "nederlands-tekstenbank-klassieke-kinderboeken",
+    "publicatiedatum": null,
+    "titel": "Tekstenbank: klassieke kinderboeken uit elf talen",
+    "omschrijving": "Lees 45 korte fragmenten uit klassieke kinderboeken in Nederlands van nu. Zoek op een oorspronkelijke taal of klik door naar de historische editie.",
+    "vak": "nederlands",
+    "lab": "nederlands/tekstenbank/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1170
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/tekstenbank/index.html",
+      "nederlands/tekstenbank/data/tekstenbank.json"
+    ]
+  },
+  {
+    "id": "nederlands-tekstenbank-arabisch-chinees-japans",
+    "publicatiedatum": null,
+    "titel": "Tekstenbank: vertaald uit het Arabisch, Chinees en Japans",
+    "omschrijving": "Lees zeventien korte vertaalde verhalen en fabels. Gebruik de nieuwe keuze Brontaal om vertalingen uit een bepaalde taal te vinden.",
+    "vak": "nederlands",
+    "lab": "nederlands/tekstenbank/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1172
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/tekstenbank/index.html",
+      "nederlands/tekstenbank/tekstenbank.js",
+      "nederlands/tekstenbank/data/tekstenbank.json"
+    ]
+  },
+  {
+    "id": "nederlands-formuleren",
+    "publicatiedatum": null,
+    "titel": "Nieuw: formuleren voor Nederlands",
+    "omschrijving": "Vier nieuwe onderdelen bij Nederlands: de- en het-woorden, verwijswoorden (die, dat, deze, dit), trappen van vergelijking met als en dan, en volledige zinnen. Ze staan ook in Spelling en formuleren: alles.",
+    "vak": "nederlands",
+    "lab": "nederlands/spelling/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1157
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/spelling/de-het.js",
+      "nederlands/spelling/verwijswoorden.js",
+      "nederlands/spelling/trappen-van-vergelijking.js",
+      "nederlands/spelling/volledige-zinnen.js",
+      "nederlands/spelling/index.html"
+    ]
+  },
+  {
+    "id": "nederlands-toetsen",
+    "publicatiedatum": null,
+    "titel": "Oefentoetsen voor spelling en lezen",
+    "omschrijving": "Twee nieuwe oefentoetsen voor Nederlands: werkwoordspelling, spelling en formuleren, en lezen en taal herkennen. Met Zo leer je dit bij Teksten lezen en Taal herkennen.",
+    "vak": "nederlands",
+    "lab": "nederlands/spelling/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1185
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "toetslab/banken/nederlands-spelling.vragen.js",
+      "toetslab/banken/nederlands-lezen.vragen.js",
+      "leren/labs.js"
+    ]
+  },
+  {
+    "id": "nederlands-werkwoordspelling-2",
+    "publicatiedatum": null,
+    "titel": "Werkwoordspelling voor leerjaar 2",
+    "omschrijving": "Vijf nieuwe labs: persoonsvorm in een samengestelde zin, gebiedende wijs, Engelse werkwoorden, werkwoordstijden en werkwoordsvormen die hetzelfde klinken.",
+    "vak": "nederlands",
+    "lab": "nederlands/spelling/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1191
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/spelling/werkwoordstijden.html",
+      "nederlands/spelling/homofone-werkwoordsvormen.html",
+      "nederlands/spelling/engelse-werkwoorden.js"
+    ]
+  },
+  {
+    "id": "nederlands-spelling-2",
+    "publicatiedatum": null,
+    "titel": "Spelling voor leerjaar 2",
+    "omschrijving": "Vijf nieuwe labs: komma, dubbele punt en aanhalingstekens, leenwoorden, koppelteken en weglatingsstreepje, tussenletters, en aan elkaar of los. Met een eigen oefentoets voor leerjaar 2.",
+    "vak": "nederlands",
+    "lab": "nederlands/spelling/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1193
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/spelling/leestekens.html",
+      "nederlands/spelling/tussenletters.html",
+      "toetslab/banken/nederlands-spelling-2.vragen.js"
+    ]
+  },
+  {
+    "id": "nederlands-samengestelde-zin",
+    "publicatiedatum": null,
+    "titel": "Samengestelde zin en betrekkelijk voornaamwoord",
+    "omschrijving": "Twee nieuwe labs voor leerjaar 2: de samengestelde zin (bijzin, nevenschikkend of onderschikkend, persoonsvorm in de bijzin) en het betrekkelijk voornaamwoord. Met uitleg, drie stappen en toetsvragen in Zo leer je dit.",
+    "vak": "nederlands",
+    "lab": "nederlands/spelling/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1200
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/spelling/samengestelde-zin.html",
+      "nederlands/spelling/betrekkelijk-voornaamwoord.html"
+    ]
+  },
+  {
+    "id": "nederlands-woorden-en-stijl",
+    "publicatiedatum": null,
+    "titel": "Woorden en stijl: vier nieuwe labs",
+    "omschrijving": "Vier nieuwe labs voor leerjaar 2: woordvorming, beeldspraak, stijlfiguren en stijlfouten. Met uitleg, drie stappen en een nieuwe oefentoets in Zo leer je dit.",
+    "vak": "nederlands",
+    "lab": "nederlands/spelling/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1206
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/spelling/woordvorming.html",
+      "nederlands/spelling/beeldspraak.html",
+      "nederlands/spelling/stijlfiguren.html",
+      "nederlands/spelling/stijlfouten.html"
+    ]
+  },
+  {
+    "id": "schoonmaak-zeep-praktijkbeelden",
+    "publicatiedatum": null,
+    "titel": "Zeep en schoonmaken: bekijk de proeven van dichtbij",
+    "omschrijving": "Wissel bij afwassen, indampen, olie en water en handen wassen tussen het interactieve model en een realistische praktijkillustratie. Crème, tandpasta en zonnebrand hebben nu een herkenbaar productbeeld.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/schoonmaak/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1213
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/schoonmaak/index.html",
+      "scheikunde/schoonmaak/zeepbeeld.js",
+      "scheikunde/schoonmaak/beeld/afwas.webp",
+      "scheikunde/schoonmaak/beeld/indampen.webp",
+      "scheikunde/schoonmaak/beeld/olie.webp",
+      "scheikunde/schoonmaak/beeld/handen.webp",
+      "scheikunde/schoonmaak/beeld/creme.webp",
+      "scheikunde/schoonmaak/beeld/tandpasta.webp",
+      "scheikunde/schoonmaak/beeld/zonnebrand.webp"
+    ]
+  },
+  {
+    "id": "scheidingsmethoden-zeven-proeven",
+    "publicatiedatum": null,
+    "titel": "Scheidingsmethoden: zeven opstellingen en een betere animatie",
+    "omschrijving": "Bekijk hoe de opstelling en de deeltjes tegelijk veranderen. Zie bijvoorbeeld in een centrifuge waar het bezinksel terechtkomt, of volg wat er in de kolf blijft bij het destilleren van alcohol en water.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/scheidingslab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1214
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/scheidingslab.html"
+    ]
+  },
+  {
+    "id": "waterlab-fasen-en-nieuwe-beelden",
+    "publicatiedatum": null,
+    "titel": "Waterlab: vergelijk de drie fasen van water",
+    "omschrijving": "Bekijk hoe dezelfde watermoleculen trillen in ijs, langs elkaar bewegen in water en vrij door de ruimte gaan als damp. Ook de neerslagbeelden, het glaswerk en de thermometer zijn vernieuwd.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/waterlab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1215
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/waterlab/index.html",
+      "natuurkunde/waterlab/waterlab.js",
+      "natuurkunde/waterlab/beeldstijl.js",
+      "natuurkunde/waterlab/fasedeeltjes.js",
+      "natuurkunde/waterlab/beeld/regen.webp",
+      "natuurkunde/waterlab/beeld/dauw.webp",
+      "natuurkunde/waterlab/beeld/sneeuw.webp",
+      "natuurkunde/waterlab/beeld/hagel.webp",
+      "natuurkunde/waterlab/beeld/rijp.webp",
+      "natuurkunde/waterlab/beeld/ijzel.webp"
+    ]
+  },
+  {
+    "id": "nederlands-formuleren-2",
+    "publicatiedatum": null,
+    "titel": "Formuleren: zinsopbouw en beter formuleren",
+    "omschrijving": "Twee nieuwe labs voor leerjaar 2: zinsopbouw en zinslengte (OPA, APO, POA, PA; enkelvoudig of samengesteld; zinnen verbinden) en beter formuleren (synoniemen, voorbeelden, wat bij elkaar hoort). Met uitleg, drie stappen en toetsvragen.",
+    "vak": "nederlands",
+    "lab": "nederlands/spelling/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1219
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/spelling/zinsopbouw.html",
+      "nederlands/spelling/beter-formuleren.html"
+    ]
+  },
+  {
+    "id": "schoonmaak-hygiene-onderscheiden",
+    "publicatiedatum": null,
+    "titel": "Zeep en schoonmaken: drie stappen van hygiëne",
+    "omschrijving": "Vergelijk wassen, desinfecteren en steriliseren in het model en de vragen. Shampoo, reinigingscrème en de indampopstelling hebben nieuwe praktijkbeelden.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/schoonmaak/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1220
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/schoonmaak/index.html",
+      "scheikunde/schoonmaak/kern.js",
+      "scheikunde/schoonmaak/zeepbeeld.js",
+      "toetslab/banken/water-3tl.vragen.js",
+      "scheikunde/schoonmaak/beeld/shampoo.webp",
+      "scheikunde/schoonmaak/beeld/reiniging.webp",
+      "scheikunde/schoonmaak/beeld/indampopstelling.webp",
+      "scheikunde/schoonmaak/beeld/steriel.webp"
+    ]
+  },
+  {
+    "id": "scheidingsmethoden-doel-en-tweestapsproef",
+    "publicatiedatum": null,
+    "titel": "Scheidingsmethoden: kies wat je wilt terugwinnen",
+    "omschrijving": "Wil je zout of water terugwinnen? Vergelijk de methoden. Filter in de tweestapsproef eerst het zand uit het mengsel en damp daarna het zoute filtraat in.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/scheidingslab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1220
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/scheidingslab.html"
+    ]
+  },
+  {
+    "id": "waterlab-plateaus-moleculen",
+    "publicatiedatum": null,
+    "titel": "Waterlab: wat gebeurt er op een vlak stuk van de grafiek?",
+    "omschrijving": "Voorspel wat de temperatuur doet bij smelten of koken. De proef koppelt het waargenomen vlakke stuk in de grafiek aan de beweging van de moleculen.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/waterlab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1220
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/waterlab/index.html",
+      "natuurkunde/waterlab/waterlab.js"
+    ]
+  },
+  {
+    "id": "nederlands-grammatica-leerjaar-2-vervolg",
+    "publicatiedatum": null,
+    "titel": "Grammatica leerjaar 2: vier nieuwe labs",
+    "omschrijving": "Vier nieuwe labs voor leerjaar 2: aanwijzend en vragend voornaamwoord, bijvoeglijke bepaling, zinsdeelzinnen en bijvoeglijke bijzin. Met uitleg, drie stappen en een nieuwe oefentoets in Zo leer je dit.",
+    "vak": "nederlands",
+    "lab": "nederlands/spelling/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1222
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/spelling/aanwijzend-vragend.html",
+      "nederlands/spelling/bijvoeglijke-bepaling.html",
+      "nederlands/spelling/zinsdeelzinnen.html",
+      "nederlands/spelling/bijvoeglijke-bijzin.html"
+    ]
+  },
+  {
+    "id": "nederlands-nieuwe-taal",
+    "publicatiedatum": null,
+    "titel": "Nieuwe taal",
+    "omschrijving": "Nieuw lab voor leerjaar 2: herken taalvarianten (dialect, vaktaal, jongerentaal, straattaal, fantasietaal) en soorten neologismen, en zoek uit wat woorden uit jongerentaal en straattaal betekenen.",
+    "vak": "nederlands",
+    "lab": "nederlands/spelling/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1232
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/spelling/nieuwe-taal.html"
+    ]
+  },
+  {
+    "id": "stoffenlab-onderbouw-volledige-beeldronde",
+    "publicatiedatum": null,
+    "titel": "Stoffen onderbouw: alle tien onderdelen visueel nagelopen",
+    "omschrijving": "Glaswerk, stofproeven, het meetblok en de dichtheidsbak zijn duidelijker getekend. De luchtschijf sluit zichtbaar bij de gele vlam en zakt bij meer lucht. Extra praktijkillustraties tonen drijven en zinken en een uitzetvoeg. Op de nieuwe tegel zie je de massa’s van twee even grote blokjes.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/stoffenlab.html?niveau=onder",
+    "onderdeel": null,
+    "url": "scheikunde/stoffenlab.html?niveau=onder",
+    "type": "verbeterd",
+    "prs": [
+      1244
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/stoffenlab.html",
+      "img/stoffenlab-onderbouw.jpg",
+      "img/catalogus/afbeeldingen.json",
+      "img/materialen/praktijkillustraties/kurk-en-ijzer-in-water.webp"
+    ]
+  },
+  {
+    "id": "krachten-tekenen-eerste-realistische-beelden",
+    "publicatiedatum": null,
+    "titel": "Krachten tekenen: acht herkenbare voorwerpen in het tekenveld",
+    "omschrijving": "De doos, lamp, het boek, de bloempot, lift, kar, winkelwagen en kist hebben realistische illustraties. Krachtpijlen blijven op dezelfde plek aangrijpen en op dezelfde schaal staan.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/krachten/krachten-tekenen.html",
+    "onderdeel": null,
+    "url": "natuurkunde/krachten/krachten-tekenen.html",
+    "type": "verbeterd",
+    "prs": [
+      1249
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/krachten/krachten-tekenen.html",
+      "natuurkunde/krachten/krachten-beeldlaag.js",
+      "natuurkunde/krachten/beeld/kracht-doos.webp"
+    ]
+  },
+  {
+    "id": "rekenlab-open-schatten",
+    "publicatiedatum": null,
+    "titel": "Schat met je eigen referentiemaat",
+    "omschrijving": "Kies een maat die je kent, leg uit hoe je daarmee schat en vraag je docent om feedback bij je antwoord.",
+    "vak": "rekenen",
+    "lab": "wiskunde/rekenlab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1231
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/rekenlab/browser/app.js",
+      "wiskunde/rekenlab/open-antwoorden/index.html",
+      "wiskunde/rekenlab/browser/open-antwoorden/assessment.js"
+    ]
+  },
+  {
+    "id": "rekenlab-meetgrafieken",
+    "publicatiedatum": null,
+    "titel": "Lees meetgrafieken met twee schalen",
+    "omschrijving": "Kies voor elke as de grootheid en eenheid. Lees hetzelfde meetpunt af in twee grafieken en zie wat een grotere stap doet.",
+    "vak": "rekenen",
+    "lab": "wiskunde/rekenlab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1237
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/rekenlab/browser/opgaven4t/b/rk-b-005.js",
+      "wiskunde/rekenlab/browser/opgaven4t/b/beeld.js"
+    ]
+  },
+  {
+    "id": "rekenlab-kwaliteitsronde-230",
+    "publicatiedatum": null,
+    "titel": "Rekenlab krijgt duidelijkere hints en moeilijkere vervolgstappen",
+    "omschrijving": "Je kunt op hogere niveaus onder meer een schaalfactor afleiden, afmetingen terugrekenen en grafieken vergelijken. Je controleert ook voorgestelde breuken en vergelijkt cirkels met maten in verschillende eenheden. Bij Onder elkaar oefenen sluiten schatten en herhalen beter aan op je antwoorden.",
+    "vak": "rekenen",
+    "lab": "wiskunde/rekenlab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1252
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/rekenlab/browser/generators.js",
+      "wiskunde/rekenlab/browser/opgaven5a/b/index.js",
+      "wiskunde/rekenlab/browser/opgaven5b/a/index.js",
+      "rekenen/cijferen.js"
+    ]
+  },
+  {
+    "id": "tactiek-opstellingen-uitgelegd",
+    "publicatiedatum": null,
+    "titel": "Tactiek: de gedachte achter een opstelling",
+    "omschrijving": "In Tactiek bij teamsporten leer je nu waarom een team 4-4-2, 4-3-3 of 3-5-2 speelt, met sterke en zwakke kanten, tactiek en oefenvormen op een opstellingskaart. In Vrij proberen zie je per vak waar overtal ontstaat. In Oefenen klik en sleep je op het bord.",
+    "vak": "lichamelijke-opvoeding",
+    "lab": "natuurkunde/tactieklab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1460
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/tactieklab/opstellingen.js",
+      "natuurkunde/tactieklab/vragen.js"
+    ]
+  },
+  {
+    "id": "sportbewegingen-spieren-en-techniek",
+    "publicatiedatum": null,
+    "titel": "Sportbewegingen: goede en minder goede techniek",
+    "omschrijving": "Per beweging zie je nu een goede en een minder goede techniek naast elkaar, met de reden erbij. De sporter is groter getekend; je kunt inzoomen en spieren en gewrichten laten oplichten. In Oefenen beantwoord je vragen op het beeld.",
+    "vak": "lichamelijke-opvoeding",
+    "lab": "natuurkunde/bewegingsanalyselab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1461,
+      1465
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/bewegingsanalyselab/anatomie.js",
+      "natuurkunde/bewegingsanalyselab/lichaam.js"
+    ]
+  },
+  {
+    "id": "trainen-eigen-schema",
+    "publicatiedatum": null,
+    "titel": "Trainen en conditie: maak je eigen trainingsschema",
+    "omschrijving": "Je maakt nu zelf een weekschema en krijgt meteen feedback per trainingsprincipe, en je kunt het afdrukken. De uitleg behandelt in acht stappen waarom trainen werkt, FITT en hartslagzones. In Oefenen beoordeel en verbeter je schema's en reken je met de Karvonen-formule.",
+    "vak": "lichamelijke-opvoeding",
+    "lab": "biologie/trainingslab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1462,
+      1465
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/trainingslab/beeld.js",
+      "biologie/trainingslab/model.js"
+    ]
+  },
+  {
+    "id": "grenzen-fijnere-kaart-en-zoom",
+    "publicatiedatum": null,
+    "titel": "Grenzen door de tijd: fijnere kaart en inzoomen",
+    "omschrijving": "De grenzen volgen nu de Rijn, de Maas en de Schelde, en vóór 1932 zie je de Zuiderzee in plaats van Flevoland. Je kunt inzoomen met de knoppen, het toetsenbord of door te knijpen; op de Lage Landen krijg je extra detail.",
+    "vak": "geschiedenis",
+    "lab": "geschiedenis/tijdreislab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1467
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "geschiedenis/tijdreislab/grenzen.js",
+      "geschiedenis/tijdreislab/zoom.js"
+    ]
+  },
+  {
+    "id": "geschiedenis-oefenen-leerpad",
+    "publicatiedatum": null,
+    "titel": "Geschiedenis: oefenen op de kaart en in het model",
+    "omschrijving": "Grenzen door de tijd, Industriële revolutie en Handelsroutes hebben nu een leerpad met minstens twaalf vragen. Je wijst gebieden aan op de kaart, herkent het tijdvak bij een kaart zonder jaartal, voorspelt wat er in de fabrieksstad gebeurt en rekent reistijden uit in stappen.",
+    "vak": "geschiedenis",
+    "lab": "geschiedenis/industriele-revolutie/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1468
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "geschiedenis/lab.js",
+      "geschiedenis/industriele-revolutie/oefenen.js"
+    ]
+  },
+  {
+    "id": "voetbal-spelregels-2026-27",
+    "publicatiedatum": null,
+    "titel": "Voetbal: spelregels bijgewerkt",
+    "omschrijving": "De regels over hands, directe en indirecte vrije trappen en rood bij een grote kans kloppen nu met seizoen 2026/27. Onder de titel staat welk seizoen de app volgt.",
+    "vak": "lichamelijke-opvoeding",
+    "lab": "lo/voetbal/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "opgelost",
+    "prs": [
+      1497
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "lo/voetbal/index.html",
+      "lo/voetbal/inhoud.js",
+      "lo/voetbal/app.js"
+    ]
+  },
+  {
+    "id": "tijdreis-relief",
+    "publicatiedatum": null,
+    "titel": "Bergen zie je nu op de kaart",
+    "omschrijving": "De kaart in Grenzen door de tijd heeft een lichte schaduw in de bergen, zoals in een schoolatlas. Een route die buiten beeld loopt, krijgt een pijl en een label, zoals 'naar Java'.",
+    "vak": "geschiedenis",
+    "lab": "geschiedenis/tijdreislab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1551
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "geschiedenis/tijdreislab/ondergrond.js",
+      "geschiedenis/relief-europa.webp"
+    ]
+  },
+  {
+    "id": "nt2-taalsteun-talen",
+    "publicatiedatum": null,
+    "titel": "NT2: uitleg in meer talen",
+    "omschrijving": "Bij Nederlands leren (NT2) kies je nu ook taalsteun in het Syrisch Arabisch, Oekraïens, Russisch, Engels of Spaans. Je keuze blijft bewaard.",
+    "vak": "nederlands",
+    "lab": "nederlands/taallabs/nt2/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1601
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/taallabs/nt2/index.html",
+      "nederlands/taallabs/nt2/app.js"
+    ]
+  },
+  {
+    "id": "klankmaker",
+    "publicatiedatum": null,
+    "titel": "Nieuw: de Klankmaker",
+    "omschrijving": "Maak zelf klinkers: verschuif je tong, rond je lippen en hoor meteen welke klank je maakt. Je ziet de stand in een doorsnede van de mond en in het klinkerschema. Voor Nederlands, Engels, Frans en Duits.",
+    "vak": "nederlands",
+    "lab": "nederlands/taallabs/klankmaker/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1643
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/taallabs/klankmaker/index.html",
+      "img/klankmaker.jpg"
+    ]
+  },
+  {
+    "id": "grenzen-1579",
+    "publicatiedatum": null,
+    "titel": "Grenzen door de tijd: nieuw peiljaar 1579",
+    "omschrijving": "Grenzen door de tijd heeft een kaart van 1579: de Unie van Utrecht in het noorden en de Unie van Atrecht in het zuiden. Zes steden die maar kort bij de Unie van Utrecht hoorden, zoals Gent en Antwerpen, zijn gearceerd. Er is een echte atlaskaart van Shepherd bij, en twee nieuwe oefenvragen.",
+    "vak": "geschiedenis",
+    "lab": "geschiedenis/tijdreislab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1680
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "geschiedenis/tijdreislab/atlas.js",
+      "geschiedenis/tijdreislab/grenzen.js",
+      "geschiedenis/tijdreislab/oefenen.js",
+      "geschiedenis/tijdreislab/oude-kaarten.js"
+    ]
+  },
+  {
+    "id": "broeikas-temperatuur",
+    "publicatiedatum": null,
+    "titel": "Broeikaseffect: thermometer in °C",
+    "omschrijving": "De thermometer geeft nu een schatting in graden: zonder broeikasgassen ongeveer −18 °C, rond 1750 ongeveer 14 °C en nu ongeveer 15 °C. Met bronnen in de uitleg en twee nieuwe oefenvragen.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/broeikaseffect/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1686
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/broeikaseffect/index.html",
+      "scheikunde/broeikaseffect/kern.js",
+      "scheikunde/broeikaseffect/straling.js"
+    ]
+  },
+  {
+    "id": "weer-klimaat-beeldronde",
+    "publicatiedatum": null,
+    "titel": "Weer en klimaat: realistischer landschap",
+    "omschrijving": "Bekijk stuwingsregen, de waterkringloop en vijf klimaatregio’s in meer detail. De nieuwe ruimtelijke impressies laten onder meer de verschillen tussen zomer en winter zien. De modellen en klimaatkaarten blijven werken.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/weerlab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1703
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/weerlab/beeld/assets/impressie-amazone.webp",
+      "aardrijkskunde/weerlab/beeld/assets/impressie-canada-winter.webp",
+      "aardrijkskunde/weerlab/beeld/assets/impressie-canada-zomer.webp",
+      "aardrijkskunde/weerlab/beeld/assets/impressie-griekenland-winter.webp",
+      "aardrijkskunde/weerlab/beeld/assets/impressie-griekenland-zomer.webp",
+      "aardrijkskunde/weerlab/beeld/assets/impressie-groenland.webp",
+      "aardrijkskunde/weerlab/beeld/assets/impressie-sahara.webp",
+      "aardrijkskunde/weerlab/beeld/assets/impressie-stuwingsregen.webp",
+      "aardrijkskunde/weerlab/beeld/assets/regionale-steen-diffuus.webp",
+      "aardrijkskunde/weerlab/beeld/landschap.js",
+      "aardrijkskunde/weerlab/beeld/panorama.js",
+      "aardrijkskunde/weerlab/beeld/procedureel.js",
+      "aardrijkskunde/weerlab/beeld/regioscenes.js",
+      "aardrijkskunde/weerlab/index.html",
+      "aardrijkskunde/weerlab/style.css",
+      "aardrijkskunde/weerlab/wereld.js",
+      "img/weerlab.jpg"
+    ]
+  },
+  {
+    "id": "gesprek-lang",
+    "publicatiedatum": null,
+    "titel": "Gesprekken voeren: lange gesprekken met vertakkingen",
+    "omschrijving": "Kies bij Soort gesprek voor Lang, vertakt: acht gesprekken op A2–B1, zoals bij de huisarts, een bijbaan en een gesprek met je mentor. Jouw keuze bepaalt hoe het gesprek verder gaat; elk gesprek heeft drie of vier aflopen. Steeds één reactie past niet, met uitleg waarom. In het Nederlands, Engels, Duits en Frans, met audio.",
+    "vak": "nederlands",
+    "lab": "nederlands/taallabs/gesprek/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1725
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/taallabs/gesprek/index.html",
+      "nederlands/taallabs/gesprek/lang.js"
+    ]
   }
 ]
