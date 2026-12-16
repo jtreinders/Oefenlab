@@ -169,8 +169,10 @@ patagotitan.webp: Beeld: Levi Martinez-Reza, CC BY-SA 3.0, via Wikimedia Commons
 jumbojet.webp: Beeld: Iberia Airlines, CC BY 2.0, via Wikimedia Commons. Bewerkt: vrijstaand gemaakt of rand vervaagd. https://commons.wikimedia.org/wiki/File:B-747_Iberia.jpg
 vrijheidsbeeld.webp: Beeld: AskALotl, CC0, via Wikimedia Commons. Bewerkt: vrijstaand gemaakt of rand vervaagd. https://commons.wikimedia.org/wiki/File:Front_view_of_Statue_of_Liberty_(cropped).jpg
 martinitoren.webp: Beeld: Ra-smit at Dutch Wikipedia, CC BY-SA 3.0, via Wikimedia Commons. Bewerkt: vrijstaand gemaakt of rand vervaagd, zelfde licentie. https://commons.wikimedia.org/wiki/File:Martini_Toren.JPG
+school.webp: Luchtfoto: Beeldmateriaal Nederland via PDOK, CC BY 4.0. Uitgeknipt langs de omtrek uit de BAG (Kadaster). https://www.beeldmateriaal.nl/
 domtoren.webp: Beeld: Massimo Catarinella, CC BY 3.0, via Wikimedia Commons. Bewerkt: vrijstaand gemaakt of rand vervaagd. https://commons.wikimedia.org/wiki/File:DomTorenUtrechtNederland.jpg
 euromast.webp: Beeld: F.Eveleens, CC BY-SA 3.0, via Wikimedia Commons. Bewerkt: vrijstaand gemaakt of rand vervaagd, zelfde licentie. https://commons.wikimedia.org/wiki/File:Rotterdam_euromast.jpg
+euroborg.webp: Luchtfoto: Beeldmateriaal Nederland via PDOK, CC BY 4.0. Uitgeknipt langs de omtrek uit de BAG (Kadaster). https://www.beeldmateriaal.nl/
 piramide.webp: Beeld: Nina, CC BY 2.5, via Wikimedia Commons. Bewerkt: vrijstaand gemaakt of rand vervaagd. https://commons.wikimedia.org/wiki/File:Kheops-Pyramid.jpg
 titanic.webp: Beeld: Francis Godolphin Osbourne Stuart, Public domain, via Wikimedia Commons. Bewerkt: vrijstaand gemaakt of rand vervaagd. https://commons.wikimedia.org/wiki/File:RMS_Titanic_3_(cropped_to_ship).jpg
 bennu.webp: Beeld: NASA/Goddard/University of Arizona, Public domain, via Wikimedia Commons. Bewerkt: vrijstaand gemaakt of rand vervaagd. https://commons.wikimedia.org/wiki/File:Bennu_mosaic_OSIRIS-REx_(square).png
@@ -179,6 +181,7 @@ ryugu.webp: Beeld: Original image taken by JAXA/ISAS, processed by User:Anonymsi
 krater.webp: Beeld: National Map Seamless Server, Public domain, via Wikimedia Commons. Bewerkt: vrijstaand gemaakt of rand vervaagd. https://commons.wikimedia.org/wiki/File:Meteor_Crater_-_Arizona.jpg
 uluru.webp: Beeld: Ek2030372672, CC BY-SA 4.0, via Wikimedia Commons. Bewerkt: vrijstaand gemaakt of rand vervaagd, zelfde licentie. https://commons.wikimedia.org/wiki/File:ULURU.jpg
 komeet67p.webp: Beeld: ESA/Rosetta/MPS for OSIRIS Team MPS/UPD/LAM/IAA/SSO/INTA/UPM/DASP/IDA, CC BY-SA 4.0, via Wikimedia Commons. Bewerkt: vrijstaand gemaakt of rand vervaagd, zelfde licentie. https://commons.wikimedia.org/wiki/File:Comet_67P_True_color.jpg
+groningen.webp: Luchtfoto: Beeldmateriaal Nederland via PDOK, CC BY 4.0. Uitgeknipt langs de omtrek uit CBS-gegevens. https://www.beeldmateriaal.nl/
 pan.webp: Beeld: NASA/JPL-Caltech/Space Science Institute, Public domain. Bewerkt: vrijstaand gemaakt of verkleind. https://commons.wikimedia.org/wiki/File:Pan_color_PIA21449.png
 eros.webp: Beeld: NASA/JPL/JHUAPL (color version published at Planetary Society), Public domain, via Wikimedia Commons. Bewerkt: vrijstaand gemaakt of rand vervaagd. https://commons.wikimedia.org/wiki/File:Eros_-_PIA02923_(color).jpg
 arrokoth.webp: Beeld: NASA/JHUAPL/SwRI/Roman Tkachenko, Public domain, via Wikimedia Commons. Bewerkt: vrijstaand gemaakt of rand vervaagd. https://commons.wikimedia.org/wiki/File:Reworked_composite_image_of_Arrokoth.png
