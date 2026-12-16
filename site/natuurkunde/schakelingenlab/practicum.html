@@ -171,7 +171,7 @@
   #overview{position:absolute;inset:0 0 48px 0;background:var(--work);z-index:8;overflow-y:auto}
   #overview[hidden]{display:none}
   #overview .wrap{max-width:1080px;margin:0 auto;padding:22px 20px 40px}
-  #overview h1{font-size:24px;margin:0 0 4px}
+  #overview h1,#overview .ov-titel{font-size:24px;margin:0 0 4px}
   #overview .intro{color:var(--muted);margin:0 0 14px;max-width:760px;line-height:1.5}
   #overview .prog{display:flex;align-items:center;gap:12px;margin:0 0 18px;font-weight:600}
   #overview .bar{flex:0 0 260px;height:10px;background:#dfe7ef;border-radius:10px;overflow:hidden}
@@ -3024,7 +3024,7 @@ function openLevel(id) {
 function toonOverzicht() {
   if (LV) { PROG.saved[LV.id] = serialize(); saveProg(); }
   const w = $('#ovWrap'), klaar = LEVELS.filter(l => PROG.done[l.id]).length, aanb = LEVELS.find(l => !PROG.done[l.id]);
-  let h = `<h1>Practicum elektriciteit</h1><oefenlab-visie></oefenlab-visie>
+  let h = `<h2 class="ov-titel">Practicum elektriciteit</h2><oefenlab-visie></oefenlab-visie>
     <p class="intro">Bouw schakelingen, ontwerp ze zelf en doe metingen. Kies zelf een opdracht. De opdracht met het label <b>Aanbevolen</b> is een goede volgende stap.
     Klik op <b>✓ Controleer</b> om je schakeling na te laten kijken. Kom je er niet uit? Vraag een <b>💡 Hint</b>.</p>
     <div class="prog"><div class="bar"><i style="width:${Math.round(100 * klaar / LEVELS.length)}%"></i></div>${klaar} van ${LEVELS.length} opdrachten afgerond</div>`;

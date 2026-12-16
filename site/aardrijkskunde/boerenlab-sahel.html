@@ -158,7 +158,7 @@ svg.groeit .weer,svg.geoogst .weer{opacity:1}
   background-image:linear-gradient(90deg,transparent 46px,rgba(208,70,60,.45) 46px,rgba(208,70,60,.45) 48px,transparent 48px),
                    repeating-linear-gradient(transparent 0 27px,rgba(80,120,180,.18) 27px 28px);
   padding:22px 26px 22px 64px}
-.blad h1{font-family:var(--font-hand);font-size:2.3rem;margin:0 0 4px;line-height:1.05}
+.blad h1,.blad h2{font-family:var(--font-hand);font-size:2.3rem;margin:0 0 4px;line-height:1.05}
 .blad .sluit{position:absolute;top:10px;right:12px}
 .verslag{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px;margin-top:12px}
 .verslag .card{background:color-mix(in srgb,var(--card) 92%,transparent)}
@@ -1338,7 +1338,7 @@ function sluit() { $('venster').hidden = true; }
 
 function startScherm() {
   const bewaard = laad();
-  open(`<h1>${SC.naam}: ${SC.ondertitel}</h1>
+  open(`<h2>${SC.naam}: ${SC.ondertitel}</h2>
     <p class="hand">Kun jij je familie 25 jaar lang laten overleven?</p>
     <p>Jij bent de familie ${SC.familienaam}. Jullie wonen in ${SC.plaats}, aan de rand van de Sahara. Het regent er maar een paar maanden per jaar, en je weet nooit hoeveel. Van je akkers en je vee moet de hele familie leven.</p>
     <div class="stappen">
@@ -1354,7 +1354,7 @@ function startScherm() {
 }
 
 function uitlegScherm() {
-  open(`<button class="btn sec klein sluit" data-sluit>Sluiten</button><h1>Hoe werkt het?</h1>
+  open(`<button class="btn sec klein sluit" data-sluit>Sluiten</button><h2>Hoe werkt het?</h2>
     <div class="verslag">
       <div class="card"><h3>Akkers en eten</h3><p>Elke akker is ongeveer een kwart hectare. Per jaar heeft een volwassene 200 kg graan nodig, een kind 140 kg. Wat je over hebt, bewaar je of verkoop je. Kom je tekort, dan koop je graan in de <i>magere maanden</i>, en dan is het duur.</p></div>
       <div class="card"><h3>Regen</h3><p>Je weet vooraf niet hoeveel het gaat regenen. Gierst kan het best tegen droogte, maïs het slechtst. Na jaar 10 komen droge jaren vaker voor.</p></div>
@@ -1366,7 +1366,7 @@ function uitlegScherm() {
     <div class="knoppen"><button class="btn" data-sluit data-focus>Verder spelen</button></div>`);
 }
 function weetjesScherm() {
-  open(`<button class="btn sec klein sluit" data-sluit>Sluiten</button><h1>Weetjes</h1>
+  open(`<button class="btn sec klein sluit" data-sluit>Sluiten</button><h2>Weetjes</h2>
     <div class="verslag">
       <div class="card"><h3>De Sahel</h3><p>De Sahel is een brede strook ten zuiden van de Sahara, van Senegal tot Soedan. Het regent er alleen in de zomer, ongeveer van juni tot september. Hoeveel het regent, verschilt sterk van jaar tot jaar.</p></div>
       <div class="card"><h3>Gierst en sorghum</h3><p>Dit zijn granen die goed tegen hitte en droogte kunnen. Van het meel maak je pap of <i>tô</i>, een soort stevige pap die je met saus eet.</p></div>
@@ -1384,7 +1384,7 @@ function toonKeuze() {
   const k = B.KEUZES.find(x => x.id === s.keuze.id);
   const p = s.keuze.persoon != null ? s.familie[s.keuze.persoon] : null;
   const tekst = k.tekst.replace('{naam}', p ? esc(p.naam) + ' (' + p.leeftijd + ')' : '');
-  open(`<p class="hand" style="margin:0">Jaar ${s.jaar} · er is iets gebeurd</p><h1>${k.titel}</h1>
+  open(`<p class="hand" style="margin:0">Jaar ${s.jaar} · er is iets gebeurd</p><h2>${k.titel}</h2>
     <p class="keuzetekst">${tekst}</p>
     <div class="knoppen"><button class="btn sec" id="kNee">${k.nee}</button><button class="btn" id="kJa">${k.ja}</button></div>`, true);
   $('kJa').onclick = () => { B.beslis(s, true, SC); bewaar(); sluit(); alles(); };
@@ -1475,7 +1475,7 @@ function toonVerslag(R) {
     return `<rect x="${i * (bw + 4)}" y="${bh - h}" width="${bw}" height="${h}" rx="3" fill="${c}" stroke="#2a2622" stroke-width="1.2"/><text x="${i * (bw + 4) + bw / 2}" y="${bh + 13}" text-anchor="middle" font-size="10" fill="currentColor">${x.jaar}</text>`;
   }).join('')}</svg>`;
   const tip = kiesTip(R);
-  open(`<p class="hand" style="margin:0">Jaarverslag</p><h1>Jaar ${R.jaar}: ${regenNaam === 'normaal' ? 'een normaal jaar' : 'het was ' + regenNaam}</h1>
+  open(`<p class="hand" style="margin:0">Jaarverslag</p><h2>Jaar ${R.jaar}: ${regenNaam === 'normaal' ? 'een normaal jaar' : 'het was ' + regenNaam}</h2>
     <div class="verslag">
       <div class="card"><h3>Regen</h3><div class="regenmeter">${regenIcoon(R.regen, 54)}<div><b style="font-size:1.4rem">${R.mm} mm</b><br><span class="muted small">een normaal jaar: ongeveer ${SC.regen.mm[2]} mm</span></div></div>
         <div style="margin-top:8px">${histSVG}</div></div>
@@ -1555,7 +1555,7 @@ function eindScherm() {
     leeg: 'Alle familieleden zijn weg of overleden.',
     kinderen: 'Er is niemand van 12 jaar of ouder meer op de boerderij. De kinderen gaan bij familie wonen.'
   }[s.einde];
-  open(`<p class="hand" style="margin:0">Na ${s.geschiedenis.length} jaar</p><h1>${kop}</h1><p>${tekst}</p>
+  open(`<p class="hand" style="margin:0">Na ${s.geschiedenis.length} jaar</p><h2>${kop}</h2><p>${tekst}</p>
     <div class="score">
       <div>Bezit<b>${euro(sc.bezit)}</b><span class="small muted">geld, vee en spullen min schuld</span></div>
       <div>Familie<b>${sc.levend} van ${sc.totaal}</b><span class="small muted">nog in leven</span></div>
