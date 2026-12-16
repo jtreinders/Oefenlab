@@ -35,7 +35,11 @@ export const snapshots = [
       ['Utrecht',5.12,52.09,'Op 23 januari 1579 sloten Holland, Zeeland, Utrecht, Gelre en Zutphen en de Ommelanden in Utrecht een unie. Ze spraken af samen verder te strijden tegen koning Filips II. Daarna sloten nog meer gewesten en steden zich aan.','wiki-unie-utrecht'],
       ['Atrecht',2.78,50.29,'Op 6 januari 1579 sloten Artesië, Henegouwen en het gebied rond Dowaai en Orchies de Unie van Atrecht. Rijsel volgde in maart. In mei 1579 verzoenden deze Waalse gewesten zich met koning Filips II.','wiki-unie-atrecht'],
       ['Gent',3.72,51.05,'Gent sloot zich op 4 februari 1579 aan bij de Unie van Utrecht. In 1579 volgden ook Ieper, Antwerpen, Breda en Brugge. Tussen 1580 en 1589 heroverde Alexander Farnese bijna alle steden in Vlaanderen en Brabant.','wiki-unie-utrecht'],
-      ['Maastricht',5.69,50.85,'Het leger van Alexander Farnese belegerde Maastricht van 8 maart tot 29 juni 1579. Na de inname werd de stad drie dagen geplunderd. Honderden inwoners kwamen om.','wiki-maastricht-1579']
+      ['Maastricht',5.69,50.85,'Het leger van Alexander Farnese belegerde Maastricht van 8 maart tot 29 juni 1579. Na de inname werd de stad drie dagen geplunderd. Honderden inwoners kwamen om.','wiki-maastricht-1579'],
+      ['Istanbul',28.98,41.01,'Istanbul was de hoofdstad van het Ottomaanse Rijk. Dat rijk lag in 1579 op drie continenten: Europa, Azië en Afrika.','wiki-ottomaans'],
+      ['Fatehpur Sikri',77.66,27.09,'Keizer Akbar stichtte Fatehpur Sikri in 1571. Tot 1585 was het de hoofdstad van het Mogolrijk in India.','wiki-fatehpur'],
+      ['Beijing',116.4,39.9,'Beijing was de hoofdstad van Ming-China. In 1579 regeerde de jonge keizer Wanli. Hij was in 1572 op negenjarige leeftijd keizer geworden.','wiki-ming'],
+      ['Nagasaki',129.87,32.75,'In 1571 voeren de eerste Portugese schepen de haven van Nagasaki binnen. Japan was toen verdeeld: krijgsheren vochten om de macht. Die periode heet de Sengoku-tijd.','wiki-dejima']
     ],
     canon: ['canon-opstand','canon-wvo','canon-hanze'],
     route: {name:'Moedernegotie: graan uit de Oostzee', van:'Amsterdam', naar:'Gdańsk', points:[[4.9,52.37],[5.15,52.62],[4.78,52.98],[4.55,53.15],[5.3,53.55],[7.0,53.9],[7.6,54.3],[7.6,55.6],[7.9,57.1],[10.6,57.95],[11.4,57.2],[12.65,56.05],[12.8,55.4],[14.2,55.1],[16.0,54.85],[17.6,55.0],[18.6,54.95],[18.95,54.7],[18.85,54.45],[18.68,54.42],[18.65,54.35]], context:'Amsterdam haalde graan en hout uit het Oostzeegebied. Die handel heette later de moedernegotie: de moeder van alle handel. De lijn toont een mogelijke vaarroute om Denemarken heen.'}
@@ -49,6 +53,9 @@ export const snapshots = [
       ['Münster',7.63,51.96,'Spanje erkende bij de Vrede van Münster de Republiek der Zeven Verenigde Nederlanden.','canon-munster'],
       ['Batavia',106.85,-6.18,'Batavia was een machtscentrum van de VOC in Azië. De VOC gebruikte ook geweld en dwang om handel te beheersen.','canon-voc'],
       ['Beemster',4.91,52.55,'De Beemster was een groot meer in Noord-Holland. Rond 1612 was het drooggelegd. Boeren kregen zo nieuw land om voedsel te verbouwen.','canon-beemster'],
+      ['Beijing',116.4,39.9,'In 1644 trokken troepen van de Qing-dynastie (Mantsjoes) Beijing binnen. De Ming-dynastie viel. De strijd met Ming-getrouwen ging daarna nog tientallen jaren door. Daarom heeft China op deze kaart geen vlak.','wiki-ming-qing'],
+      ['Dejima',129.87,32.74,'Vanaf 1641 mochten de Nederlanders van de VOC alleen nog handelen vanaf Dejima, een klein kunstmatig eiland in de haven van Nagasaki. Lange tijd waren zij de enige Europeanen die met Japan mochten handelen.','wiki-dejima'],
+      ['Delhi',77.24,28.66,'Keizer Shah Jahan liet in Delhi een nieuwe ommuurde stad bouwen: Shahjahanabad, met het Rode Fort. In 1648 was die stad klaar. Delhi werd de nieuwe hoofdstad van het Mogolrijk.','wiki-shahjahanabad'],
       ['Elmina',-1.35,5.08,'Fort Elmina, in het huidige Ghana, was de belangrijkste Nederlandse handelspost aan de Afrikaanse kust. Nederlandse handelaren kochten daar tot slaaf gemaakte mensen, in ruil voor onder meer stof, metaal en wapens.','canon-slavernij']
     ],
     canon: ['canon-voc','canon-beemster','canon-slavernij','canon-atlasmaior'],
