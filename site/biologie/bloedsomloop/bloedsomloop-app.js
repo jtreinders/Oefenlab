@@ -34,7 +34,7 @@ $$('#niveau button').forEach(function (b) { b.addEventListener('click', function
 zetNiveau(niv, true);
 
 /* ================= tabbladen ================= */
-var TABS = ['oefenen', 'vrij', 'uitleg'], opTab = {};
+var TABS = ['vrij', 'uitleg', 'oefenen'], opTab = {};
 function zetTab(t, focus) {
   TABS.forEach(function (x) {
     var knop = $('#tab-' + x), p = $('#p-' + x), aan = x === t;

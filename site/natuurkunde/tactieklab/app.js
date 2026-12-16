@@ -9,7 +9,7 @@ import {vragen, rondes, bordVoor, beoordeel, husselen, correcteZones, correcteSp
 
 const STORE = 'tactieklab_';
 const hulpNamen = ['Met hulp', 'Minder hulp', 'Zelfstandig'];
-const tabNames = ['oefen', 'vrij', 'uitleg'];
+const tabNames = ['vrij', 'uitleg', 'oefen'];
 const opslag = {
   lees(key, fallback) { try { return JSON.parse(localStorage.getItem(STORE + key)) ?? fallback; } catch { return fallback; } },
   schrijf(key, value) { try { localStorage.setItem(STORE + key, JSON.stringify(value)); } catch {} }

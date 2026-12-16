@@ -2,7 +2,7 @@
 
 Geen bouwstap: de bron is de pagina zelf.
 
-- `site/natuurkunde/kracht-en-beweging/index.html` — pagina (labstijl: Oefenen · Vrij proberen · Uitleg).
+- `site/natuurkunde/kracht-en-beweging/index.html` — pagina (labstijl: Vrij proberen · Uitleg · Oefenen).
 - `site/natuurkunde/kracht-en-beweging/model.js` — rekenmodel zonder beeld (rijden met lucht- en rolwrijving,
   vallen met en zonder luchtwrijving, de halfpipe, energieformules).
 - `site/natuurkunde/kracht-en-beweging/app.js` — beeld, leerpad en uitleg. Tekeningen uit `site/gedeeld/voertuigen.js`.

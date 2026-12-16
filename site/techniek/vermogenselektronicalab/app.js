@@ -6,7 +6,7 @@ const el = id => document.getElementById(id);
 const tabs = [...document.querySelectorAll('[data-tab]')];
 const clock = window.OefenlabAnimatie;
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
-const modes = ['oefen','vrij','uitleg'];
+const modes = ['vrij','uitleg','oefen'];
 const frontPhases = {positive: 'Positief diodepaar laadt de tussenkring',
   negative: 'Negatief diodepaar laadt de tussenkring', discharge: 'Brug spert · tussenkring buffert'};
 const settingsKey = 'vermogenselektronicalab-instellingen';

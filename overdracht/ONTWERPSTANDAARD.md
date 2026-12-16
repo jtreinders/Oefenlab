@@ -1,6 +1,6 @@
 # Ontwerpstandaard Oefenlab
 
-> **Actualisatie 31 oktober 2026 — latere besluiten zijn leidend.** Voor bestaande labs geldt vanaf PR #316 standaard **Vrij proberen** als eerste werkvorm (behalve deeplinks, hervatten en expliciet beoordeelde uitzonderingen). De bestaande zichtbare knopvolgorde **Oefenen · Vrij proberen · Uitleg** uit `LABSTIJL.md` blijft voorlopig ongewijzigd; de eerdere voorkeur Uitleg → Oefenen → Vrij proberen is een **open visueel/didactisch besluit**, geen opdracht tot sitebrede ombouw. Actiekleur = vakkleur, conform het besluit van 28 oktober; de werkvormkleuren hieronder zijn historische proefkleuren, geen huidige productienorm. Zie `LABSTIJL.md` en `AGENTS.md`. Elke oudere, hiermee strijdige passage in dit document is historisch.
+> **Actualisatie 31 oktober 2026 — latere besluiten zijn leidend.** Voor bestaande labs geldt vanaf PR #316 standaard **Vrij proberen** als eerste werkvorm (behalve deeplinks, hervatten en expliciet beoordeelde uitzonderingen). De knopvolgorde is sinds 16 december 2026 **Vrij proberen · Uitleg · Oefenen** (besluit JT, sitebreed doorgevoerd); de eerdere voorkeur Uitleg → Oefenen → Vrij proberen hieronder is vervallen. Actiekleur = vakkleur, conform het besluit van 28 oktober; de werkvormkleuren hieronder zijn historische proefkleuren, geen huidige productienorm. Zie `LABSTIJL.md` en `AGENTS.md`. Elke oudere, hiermee strijdige passage in dit document is historisch.
 
 
 Vastgelegd: 23 oktober 2026. Status: Afgesproken. Dit is de centrale bron voor ontwerpafspraken. Uitvoering en bewijs staan in [het werkregister](ONTWERP-WERKREGISTER.md); het [implementatieplan](HOMEPAGE-B-IMPLEMENTATIEPLAN.md) beschrijft fase 2. De [ontwikkelafspraken](ONTWIKKELAFSPRAKEN.md) blijven gelden voor scope en goedkeuring. Een afspraak betekent geen automatische aanpassing van bestaande apps.
@@ -27,7 +27,7 @@ De huidige homepage wordt in fase 1 niet vervangen. Een gemergede proefpagina is
 **Huidige uitvoeringsvolgorde:** eerst betrouwbare publicatie en regressiecontrole herstellen; vervolgens de negen ontbrekende bestaande ingangen naar *Zo leer je dit* en aangetoonde leerhulpfouten; daarna toestandbehoud voor NaSk Startlab Onderzoeken, Practicum en Meten; vervolgens het tijdelijke starttabscript van #316 per lab vervangen door initialisatie vóór de eerste render, met voorrang voor expliciete URL's en hervatten; pas daarna de knopvolgorde visueel/didactisch beoordelen en gefaseerd toepassen. Geen massale restyling. *Zo leer je dit* is leerstrategie, *Uitleg* vakinhoud en *Hulp* contextuele assistentie; het is geen verplicht vierde tabblad.
 
 
-Standaardvolgorde: **Uitleg → Oefenen → Vrij proberen**. De leerling mag vrij wisselen; de eerst geopende werkvorm mag per lab verschillen. Bewaar invoer en voortgang bij wisselen. Een waarschuwing voor verlies is geen vervanging voor dit bewaarvereiste.
+Standaardvolgorde (besluit JT 16-12-2026): **Vrij proberen → Uitleg → Oefenen**. De leerling mag vrij wisselen; de eerst geopende werkvorm mag per lab verschillen. Bewaar invoer en voortgang bij wisselen. Een waarschuwing voor verlies is geen vervanging voor dit bewaarvereiste.
 
 - Uitleg: blauw; proefkleuren #2766ad / #eaf3ff.
 - Oefenen: groen; proefkleuren #18744a / #e7f5ec.
@@ -41,7 +41,7 @@ De labdemo is alleen demonstratiemateriaal. De groene opdrachtachtergrond (`.con
 
 ## Aanvullende didactische navigatieafspraken (26 oktober 2026)
 
-- De drie werkvormknoppen staan consequent in de volgorde **Uitleg → Oefenen → Vrij proberen**. De volgorde is geen verplichte leerroute: leerlingen mogen vrij wisselen.
+- De drie werkvormknoppen staan consequent in de volgorde **Vrij proberen → Uitleg → Oefenen**. De volgorde is geen verplichte leerroute: leerlingen mogen vrij wisselen.
 - **Zo leer je dit** is een aparte, herkenbare ingang naar de bestaande centrale leerhulp in `site/leren/`, geen vierde werkvormtab. Toon de knop waar een inhoudelijk passende, werkende labkoppeling bestaat; controleer de koppeling per lab.
 - De standaard geopende werkvorm verschilt per lab. **Vrij proberen** heeft de voorkeur bij een direct begrijpelijke onderzoekende simulatie, met korte startinstructie en verwijzing naar Uitleg. **Uitleg** kan passender zijn bij begripsgerichte labs en **Oefenen** bij vaardigheidslabs. Een bestaande goed werkende startpagina mag voorlopig behouden blijven. Geen verplichte universele tussenpagina.
 - **Behoud de labs zoveel mogelijk intact.** Corrigeer bij afwijkende volgorde bij voorkeur de zichtbare knoppen en hun koppelingen, niet de onderliggende simulaties, oefenlogica of inhoud. Behoud invoer, voortgang en bestaande functionaliteit.

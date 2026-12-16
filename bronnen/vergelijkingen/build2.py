@@ -86,9 +86,9 @@ def page(p):
   <nav class="top" aria-label="Navigatie"><a href="index.html#oefen">← Alle onderdelen</a><span class="nr" id="lesnr"></span></nav>
   <header><h1>{p['t']}{vd}</h1><oefenlab-visie></oefenlab-visie><p>{p['lead']}</p><p><a class="navbtn" href="../../leren/index.html?lab=vergelijkingen">Zo leer je dit</a></p></header>
   <nav class="views" id="views" aria-label="Delen van dit onderdeel">
-    <button type="button" data-v="oefen" aria-pressed="false">Oefenen</button>
     <button type="button" data-v="vrij" aria-pressed="false">Vrij proberen</button>
     <button type="button" data-v="uitleg" aria-pressed="false">Uitleg</button>
+    <button type="button" data-v="oefen" aria-pressed="false">Oefenen</button>
   </nav>
   <section class="view" id="v-oefen" hidden><div class="panel"><h2>Oefenen</h2><div class="tabs" id="tabs"></div><div id="stage"></div></div></section>
   <section class="view" id="v-vrij" hidden><div class="panel"><h2>Vrij proberen</h2><div id="vrij"></div></div></section>

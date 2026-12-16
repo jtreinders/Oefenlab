@@ -200,7 +200,11 @@ for rel in alle_html:
         let_op(rel, 'labstijl: heeft een donkere modus (altijd licht)')
     for naam in ('Oefenen', 'Vrij proberen', 'Uitleg'):
         if naam not in s:
-            let_op(rel, f'labstijl: tabblad "{naam}" niet gevonden (Oefenen · Vrij proberen · Uitleg)')
+            let_op(rel, f'labstijl: tabblad "{naam}" niet gevonden (Vrij proberen · Uitleg · Oefenen)')
+    # Besluit JT 16-12-2026: knoppen staan als Vrij proberen, Uitleg, Oefenen.
+    volgorde = re.findall(r'<button\b[^>]*role="tab"[^>]*>\s*(Oefenen|Vrij proberen|Uitleg)\s*</button>', s)
+    if len(volgorde) >= 3 and volgorde[:3] != ['Vrij proberen', 'Uitleg', 'Oefenen']:
+        let_op(rel, 'labstijl: knopvolgorde is ' + ' · '.join(volgorde[:3]) + ' (hoort: Vrij proberen · Uitleg · Oefenen)')
     if rel in LEREN and 'leren/index.html?lab=' not in s:
         let_op(rel, 'labstijl: staat in leren/labs.js maar mist de knop "Zo leer je dit"')
     if 'requestAnimationFrame' in s and not re.search(r'animatie-bediening\.js|deeltjes\.js|Pauzeren|pauze', s, re.I):

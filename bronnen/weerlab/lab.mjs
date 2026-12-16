@@ -1,4 +1,4 @@
-// Weer en klimaat — de kop van het lab: één set tabs (Oefenen · Vrij proberen · Uitleg) en de keuze
+// Weer en klimaat — de kop van het lab: één set tabs (Vrij proberen · Uitleg · Oefenen) en de keuze
 // van het onderzoek (berg, waterkringloop, wereldkaart, regio). Laadt daarna de module van dat onderzoek.
 // Oude adressen blijven werken: ?proef=landschap, ?proef=waterbalans, ?onderzoek=regio, #regio=… en wereld.html
 // (die stuurt door naar index.html?deel=wereld).

@@ -3,7 +3,7 @@ import {drawing,paintBase,color} from './tekenen.js';
 import {maakOefenen} from '../oefenen/oefenen.js';
 import {canvasModule} from '../oefenen/adapter-werkbank.js';
 
-const modes=['oefenen','vrij','uitleg'];
+const modes=['vrij','uitleg','oefenen'];
 const levels=['vmbo','mbo','hbo'];
 const $=id=>document.getElementById(id);
 const fmt=(x,decimals=1)=>x===null?'—':typeof x==='number'

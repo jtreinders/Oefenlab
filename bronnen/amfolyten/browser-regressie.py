@@ -40,10 +40,10 @@ def run():
      page.screenshot(path=str(OUT/f'{label}-{section}.png'),full_page=True)
     # Tabpijlen, Home, End, Enter en spatie.
     tab=page.get_by_role('tab',name='Uitleg',exact=True);tab.focus();page.keyboard.press('Home')
-    expect(page.get_by_role('tab',name='Oefenen',exact=True)).to_be_focused()
-    page.keyboard.press('ArrowRight');expect(page.locator('#proberen')).to_be_visible()
-    page.keyboard.press('End');expect(page.locator('#uitleg')).to_be_visible()
-    page.keyboard.press('ArrowLeft');expect(page.locator('#proberen')).to_be_visible()
+    expect(page.get_by_role('tab',name='Vrij proberen',exact=True)).to_be_focused()
+    page.keyboard.press('ArrowRight');expect(page.locator('#uitleg')).to_be_visible()
+    page.keyboard.press('End');expect(page.locator('#oefenen')).to_be_visible()
+    page.keyboard.press('ArrowLeft');expect(page.locator('#uitleg')).to_be_visible()
     page.get_by_role('tab',name='Oefenen',exact=True).click()
     # Leerpad: zes stappen in beeld; één volledige ronde (eerste vraag fout, daarna goed) en één beheerste ronde.
     expect(page.locator('#leerpad .path li')).to_have_count(6)
