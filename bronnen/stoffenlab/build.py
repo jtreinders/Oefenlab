@@ -4,11 +4,9 @@ _sys_over.path[:0] = [str(p / 'tools') for p in [_P_over(__file__).resolve().par
 from over_onderdeel import voeg_toe as over_onderdeel
 root=pathlib.Path(__file__).parent; d=root/'src'
 OL=(root/'oefenlab.css').read_text()
-base=(root/'ref/massa.css').read_text()
-base=re.sub(r'@media \(prefers-color-scheme: dark\)\{:root:not\(\[data-theme="light"\]\)\{.*?\}\}\n','',base,flags=re.S)
-base=re.sub(r':root\[data-theme="dark"\]\{.*?\}\n','',base,flags=re.S)
-css=OL.replace('@import url("lettertypen.css");','')+'\n'+base+'\n'+(d/'extra.css').read_text()+'\n'+(d/'audit.css').read_text()+'\n'+(d/'theme.css').read_text()
-css=css.replace('#1f8a4c','#17703f')
+GEDEELD=root.parents[1]/'site/gedeeld'
+EXTRA=(d/'lab-extra.css').read_text()
+css=OL.replace('@import url("lettertypen.css");','')+'\n'+(GEDEELD/'lab.css').read_text()+'\n'+EXTRA   # losse versie: alles ingebouwd
 # Labs met een knop naar Zo leer je dit. Voeg een lab toe als het ook in site/leren/labs.js staat.
 LEREN={'stoffenlab','deeltjeslab','scheidingslab','meetlab','gaslab','materialenlab'}
 # Labs die de afbeeldingenbibliotheek (site/afbeeldingen/) gebruiken.
@@ -28,7 +26,6 @@ ATOOMVOORBEELDEN='''<section class="wrap" aria-labelledby="atoomvoorbeelden-tite
 </section>
 <script type="module" src="../afbeeldingen/atoomvoorbeelden.js"></script>
 '''
-LEREN_STYLE='<style>/* knop naar Zo leer je dit */.tabs-leren{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-width:0}header.top{column-gap:12px}.leren-link{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:2px solid var(--line,#c9d4e5);border-radius:999px;background:var(--card,#fff);color:var(--ink,#16233b);font-weight:700;text-decoration:none;white-space:nowrap}.leren-link:hover{border-color:currentColor}</style>\n'
 jsfiles=['viz.js','zoom.js','apps.js','items1.js','items2.js','items3.js','core.js','verken.js','uitleg.js','stap.js','walks.js','items4.js','onderdeel.js','rekenen.js','concentratie.js','deeltjes.js','deel3d.js','isotopen.js','onderbouw.js']
 # De losse HTML-uitvoer blijft offline bruikbaar; neem dezelfde SVG-bron op
 # in het klassieke script, zonder een tweede onderhoudsversie.
@@ -45,10 +42,17 @@ APPS={ # id: (vak, titel, sub, beschrijving, volgende app in dezelfde map)
  'gaslab':('natuurkunde','Gassen en druk','gas, druk &amp; gaswetten','Gas en druk in het deeltjesmodel, met de gaswetten en de algemene gaswet voor havo/vwo.',('materialenlab','Materiaaleigenschappen')),
  'materialenlab':('natuurkunde','Materiaaleigenschappen','cohesie, rek &amp; spanning','Cohesie, adhesie en capillaire werking, met relatieve rek, spanning en elasticiteitsmodulus voor havo/vwo.',None),
 }
-# Ingeklapt blok 'Voor de docent' (LABSTIJL) onder het lab. Deze labs starten direct in Vrij proberen
-# (start:'verken' in src/apps.js) en krijgen daarom geen klik-na-laden (LANDEN).
-DOCENT={'gaslab':'<details class="card docent uitklap"><summary>Voor de docent: aansluiting, model en afspraken</summary><div class="theory">\n<p><b>Aansluiting.</b> Vmbo: er is geen aparte eindterm voor gasdruk. Het onderdeel sluit aan bij druk en het deeltjesmodel van NaSk1 (vast, vloeibaar, gas). Havo/vwo: de algemene gaswet p · V = n · R · T, bij <i>Eigenschappen van stoffen en materialen</i>.</p>\n<p><b>Leerpad.</b> Vmbo: één onderdeel (voorspellen en verklaren). Havo/vwo: gaswetten en rekenen met p · V = n · R · T. Een ronde is 6 opgaven; 5 foutloos is gehaald. De hulp past zich aan. Onder <i>Eigen mix</i> kiest u zelf de onderdelen en de hulp.</p>\n<p><b>Rekenen.</b> R = 8,31 J/(mol · K). T in kelvin = t + 273; 273,15 wordt ook goed gerekend. Getallen worden goed gerekend binnen ongeveer 2 %.</p>\n<p><b>Model in Vrij proberen.</b> Een ideaal gas in een cilinder met een zuiger. De zuiger helemaal omhoog is 2,0 L; 30 deeltjes in beeld staan voor 0,083 mol. Op vmbo-niveau toont het lab de druk als factor ten opzichte van de beginstand (1,6 L, 20 °C, 30 deeltjes). De wijzer van de drukmeter heeft geen schaal. Het gas condenseert niet, ook niet bij lage temperatuur. De snelheid van de deeltjes in beeld is een schets, geen meting.</p>\n</div></details>\n',
- 'materialenlab':'<details class="card docent uitklap"><summary>Voor de docent: aansluiting, model en afspraken</summary><div class="theory">\n<p><b>Aansluiting.</b> Vmbo: cohesie, adhesie en capillaire werking zijn onderbouwstof; ze staan niet als aparte eindterm in NaSk1. Havo/vwo: relatieve rek, mechanische spanning en elasticiteitsmodulus, bij <i>Eigenschappen van stoffen en materialen</i>.</p>\n<p><b>Leerpad.</b> Vmbo: één onderdeel (cohesie, adhesie, capillair). Havo/vwo: rek, spanning en elasticiteitsmodulus. Een ronde is 6 opgaven; 5 foutloos is gehaald. De hulp past zich aan. Onder <i>Eigen mix</i> kiest u zelf de onderdelen en de hulp.</p>\n<p><b>Waarden.</b> E-moduli (Pa): lood 1,6·10¹⁰, aluminium 7,0·10¹⁰, koper 1,2·10¹¹, ijzer 2,1·10¹¹, wolfraam 4,1·10¹¹. Afgeronde waarden; in Binas kunnen ze iets afwijken. Treksterkte (Pa): koper 2,1·10⁸, aluminium 9,0·10⁷ (zacht aluminium), messing 4,9·10⁸, staal 5,0·10⁸. In de E-modulusvragen blijft de spanning onder de helft van de treksterkte. Voor lood, ijzer en wolfraam gebruikt het lab daarvoor voorzichtige richtwaarden (1,5·10⁷, 2,1·10⁸ en 1,0·10⁹ Pa). Zo blijft de draad heel en in het elastische gebied, waar E = σ / ε geldt.</p>\n<p><b>Model in Vrij proberen.</b> De draad is 2,0 m lang. De uitrekking is sterk vergroot getekend. Boven de treksterkte breekt de draad; vloeien en insnoeren zitten niet in het model. Het capillaire buisje volgt de wet van Jurin voor water in glas: h ≈ 3 cm bij een diameter van 1 mm. Kwik zakt en krijgt een bolle rand.</p>\n<p><b>Rekenen.</b> g = 9,81 N/kg. Getallen worden goed gerekend binnen ongeveer 2 % (E binnen 3 %).</p>\n</div></details>\n'}
+# Ingeklapt blok 'Voor de docent' (LABSTIJL) onder het lab.
+DOCENT={'stoffenlab':'<details class="card docent uitklap"><summary>Voor de docent: inhoud, nakijken en model</summary><div class="theory">\n'
+  '<p><b>Inhoud.</b> Onderbouw, vmbo en havo/vwo hebben elk een eigen leerpad; de knop <i>niveau</i> staat boven het lab. Vmbo en havo/vwo: veilig werken, stofeigenschappen, dichtheid, fasen, zuivere stof of mengsel, kookpunt en kooktraject, soorten mengsels en chemische reacties. Onderbouw: veilig werken, stoffen herkennen, mengsels, oplossen en filtreren, massa en volume meten, dichtheid en uitzetten. Onder <i>Eigen mix</i> kies je zelf de onderdelen, de hulp en het aantal opgaven.</p>\n'
+  '<p><b>Nakijken.</b> Getallen zijn goed binnen ongeveer 1%. Bij aflezen uit een grafiek of maatcilinder is de marge groter. De app let niet op significante cijfers. Bij <i>Voorspel</i> kiest de leerling één keer; daarna laat het beeld zien wat er gebeurt.</p>\n'
+  '<p><b>Hulp.</b> De leerling begint met veel hulp. Na 2 opgaven foutloos op rij (daarna 3) wordt de hulp minder, na een fout weer meer. Met <i>Doe alles voor</i> maakt de app de opgave stap voor stap af. Die telt als <i>antwoord bekeken</i>. De vraag vooraf (<i>hoeveel ga je foutloos maken?</i>) zet je uit onder <i>Eigen mix</i>.</p>\n'
+  '<p><b>Waarden.</b> De dichtheden, smeltpunten en kookpunten zijn afgerond. De chemiekaarten zijn vereenvoudigd voor de les. Gebruik in het practicum altijd de echte veiligheidsinformatie.</p>\n'
+  '<p><b>Model.</b> De deeltjes zijn schematisch en niet op schaal. Van water zijn de atomen getekend, van suiker niet. Korrels en druppels zijn als klontje getekend.</p>\n'
+  '<p><b>Links.</b> <code>?niveau=onder</code>, <code>vmbo</code> of <code>havo</code> kiest het niveau, <code>?tab=oefenen</code> of <code>uitleg</code> het tabblad. Voortgang staat alleen in deze browser.</p>\n'
+  '</div></details>\n',
+ 'gaslab':'<details class="card docent uitklap"><summary>Voor de docent: aansluiting, model en afspraken</summary><div class="theory">\n<p><b>Aansluiting.</b> Vmbo: er is geen aparte eindterm voor gasdruk. Het onderdeel sluit aan bij druk en het deeltjesmodel van NaSk1 (vast, vloeibaar, gas). Havo/vwo: de algemene gaswet p · V = n · R · T, bij <i>Eigenschappen van stoffen en materialen</i>.</p>\n<p><b>Leerpad.</b> Vmbo: één onderdeel (voorspellen en verklaren). Havo/vwo: gaswetten en rekenen met p · V = n · R · T. Een ronde is 6 opgaven; 5 foutloos is gehaald. De hulp past zich aan. Onder <i>Eigen mix</i> kiest u zelf de onderdelen en de hulp.</p>\n<p><b>Rekenen.</b> R = 8,31 J/(mol · K). T in kelvin = t + 273; 273,15 wordt ook goed gerekend. Getallen worden goed gerekend binnen ongeveer 2 %.</p>\n<p><b>Model in Vrij proberen.</b> Een ideaal gas in een cilinder met een zuiger. De zuiger helemaal omhoog is 2,0 L; 30 deeltjes in beeld staan voor 0,083 mol. Op vmbo-niveau toont het lab de druk als factor ten opzichte van de beginstand (1,6 L, 20 °C, 30 deeltjes). De wijzer van de drukmeter heeft geen schaal. Het gas condenseert niet, ook niet bij lage temperatuur. De snelheid van de deeltjes in beeld is een schets, geen meting.</p>\n</div></details>\n',
+ 'materialenlab':'<details class="card docent uitklap"><summary>Voor de docent: aansluiting, model en afspraken</summary><div class="theory">\n<p><b>Aansluiting.</b> Vmbo: cohesie, adhesie en capillaire werking zijn onderbouwstof; ze staan niet als aparte eindterm in NaSk1. Havo/vwo: relatieve rek, mechanische spanning en elasticiteitsmodulus, bij <i>Eigenschappen van stoffen en materialen</i>.</p>\n<p><b>Leerpad.</b> Vmbo: één onderdeel (cohesie, adhesie, capillair). Havo/vwo: rek, spanning en elasticiteitsmodulus. Een ronde is 6 opgaven; 5 foutloos is gehaald. De hulp past zich aan. Onder <i>Eigen mix</i> kiest u zelf de onderdelen en de hulp.</p>\n<p><b>Waarden.</b> E-moduli (Pa): lood 1,6·10¹⁰, aluminium 7,0·10¹⁰, koper 1,2·10¹¹, ijzer 2,1·10¹¹, wolfraam 4,1·10¹¹. Afgeronde waarden; in Binas kunnen ze iets afwijken. Treksterkte (Pa): koper 2,1·10⁸, aluminium 9,0·10⁷ (zacht aluminium), messing 4,9·10⁸, staal 5,0·10⁸. In de E-modulusvragen blijft de spanning onder de helft van de treksterkte. Voor lood, ijzer en wolfraam gebruikt het lab daarvoor voorzichtige richtwaarden (1,5·10⁷, 2,1·10⁸ en 1,0·10⁹ Pa). Zo blijft de draad heel en in het elastische gebied, waar E = σ / ε geldt.</p>\n<p><b>Model in Vrij proberen.</b> De draad is 2,0 m lang. De uitrekking is sterk vergroot getekend. Boven de treksterkte breekt de draad; vloeien en insnoeren zitten niet in het model. Het capillaire buisje volgt de wet van Jurin voor water in glas: h ≈ 3 cm bij een diameter van 1 mm. Kwik zakt en krijgt een bolle rand.</p>\n<p><b>Rekenen.</b> g = 9,81 N/kg. Getallen worden goed gerekend binnen ongeveer 2 % (E binnen 3 %, de uitrekking in mm binnen 5 %).</p>\n</div></details>\n'}
 PAGINATITEL={'stoffenlab':'Stoffen – stofeigenschappen en dichtheid','gaslab':'Gassen en druk – deeltjesmodel en gaswetten'}
 SITE=root.parent.parent/'site'   # gepubliceerde map
 CHECK=sys.argv[1:]==['--check']
@@ -65,9 +69,8 @@ for aid,(vak,t,sub,desc,nxt) in APPS.items():
     h=h.replace('</head>','<link rel="stylesheet" href="../afbeeldingen/bibliotheek.css">\n</head>',1)
   if aid in LEREN:   # knop naar Zo leer je dit (site/leren/); het lab moet in site/leren/labs.js staan
     # Tabbladen en knop staan samen in één groep, zodat de knop niet in zijn eentje naar een tweede regel springt (#542).
-    h=h.replace('    <nav class="tabs" role="tablist">','    <div class="tabs-leren">\n    <nav class="tabs" role="tablist">',1)
+    h=h.replace('    <nav class="tabs"','    <div class="tabs-leren">\n    <nav class="tabs"',1)
     h=h.replace('    </nav>\n  </header>',f'    </nav>\n    <a class="leren-link" href="../leren/index.html?lab={aid}">Zo leer je dit</a>\n    </div>\n  </header>')
-    h=h.replace('</head>',LEREN_STYLE+'</head>',1)
   if aid=='scheidingslab':
     link='<a class="leren-link" href="../toetslab/toetslab.html?toets=scheidingslab">Oefentoets Scheidingsmethoden</a>'
     h=h.replace('  </header>',f'    {link}\n  </header>',1)
@@ -82,20 +85,16 @@ for aid,(vak,t,sub,desc,nxt) in APPS.items():
   solo=h.replace('/*CSS*/',css).replace('@@THREE@@','https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js')
   (out/'los').mkdir(parents=True,exist_ok=True); (out/'los'/f'{aid}.html').write_text(solo)
   # siteversie
-  site_css=base+'\n'+(d/'extra.css').read_text()+'\n'+(d/'audit.css').read_text()+'\n'+(d/'theme.css').read_text()
-  # Alleen de oude algemene bodymaat vervalt; illustraties behouden hun eigen maten.
-  site_css=re.sub(r'(body\{[^}]*?)font-size:16px;', r'\1', site_css, count=1)
-  site=h.replace('/*CSS*/',site_css).replace('@@THREE@@','../gedeeld/three/three.module.min.js')
+  site=h.replace('/*CSS*/',EXTRA).replace('@@THREE@@','../gedeeld/three/three.module.min.js')
   site=re.sub(r'<link rel="preconnect"[^>]*>\n','',site)
-  site=re.sub(r'<link rel="stylesheet" href="https://fonts.googleapis.com/css2[^"]*">','<link rel="stylesheet" href="../gedeeld/oefenlab.css">',site)
+  site=re.sub(r'<link rel="stylesheet" href="https://fonts.googleapis.com/css2[^"]*">','<link rel="stylesheet" href="../gedeeld/oefenlab.css">\n<link rel="stylesheet" href="../gedeeld/lab.css">',site)
   nav={'prev':{'href':f'../index.html#{vak}','t':'Alle onderdelen'}}
   if nxt: nav['next']={'href':f'{nxt[0]}.html','t':nxt[1]}
   site=site.replace('<script>\n','<script>\nwindow.SITE_NAV='+json.dumps(nav,ensure_ascii=False)+';\n',1)
   if aid!='meetlab': site=site.replace('</body>','<script type="module" src="../gedeeld/ruimte-apps.js" data-ruimte-app="stoffen"></script>\n</body>')
-  LANDEN = '<script>/* Begin op Vrij proberen (afspraak JT, 31-10-2026), tenzij de link zelf een tabblad of onderdeel kiest. Niet bij geautomatiseerde tests (navigator.webdriver): die gaan uit van de oude beginstand. */(function(){var zelf=false,n=0;function stop(){zelf=true}addEventListener("pointerdown",stop,true);addEventListener("keydown",stop,true);function k(){if(zelf||navigator.webdriver)return;try{var u=new URLSearchParams(location.search);if(u.has("tab")||u.has("onderdeel")||u.has("modus")||location.hash.length>1)return;var b=[].slice.call(document.querySelectorAll("[role=tab],nav button,.tabs button")).filter(function(x){return x.textContent.trim()==="Vrij proberen"})[0];if(b&&b.getAttribute("aria-selected")!=="true"&&b.getAttribute("aria-pressed")!=="true")b.click();if(++n<15)setTimeout(k,150)}catch(e){}}if(document.readyState==="complete")k();else addEventListener("load",k)})();</script>'
   AFB_EXTRA=('<script type="module" src="../afbeeldingen/koppelingen.js"></script>\n' if aid in AFB_JS else '')+(ATOOMVOORBEELDEN if aid=='deeltjeslab' else '')
   if aid in DOCENT: site=site.replace('  </div>\n</div>\n<script>','  </div>\n'+DOCENT[aid]+'</div>\n<script>',1)
-  site=site.replace('</body>','<script src="../gedeeld/uitleg-animatie.js"></script>\n'+AFB_EXTRA+('' if aid in DOCENT else LANDEN)+'\n<script src="../terug.js" defer></script>\n</body>')
+  site=site.replace('</body>','<script src="../gedeeld/uitleg-animatie.js"></script>\n'+AFB_EXTRA+'<script src="../terug.js" defer></script>\n</body>')
   (out/'site'/vak).mkdir(parents=True,exist_ok=True); (out/'site'/vak/f'{aid}.html').write_text(over_onderdeel(f'{vak}/{aid}.html',site))
   print(aid,len(solo),len(site),site.count('googleapis'),site.count('oefenlab.css'))
 if CHECK:

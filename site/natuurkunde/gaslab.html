@@ -7,298 +7,103 @@
 <link rel="canonical" href="https://jtreinders.nl/natuurkunde/gaslab.html">
 <meta name="description" content="Gas en druk in het deeltjesmodel, met de gaswetten en de algemene gaswet voor havo/vwo.">
 <link rel="stylesheet" href="../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../gedeeld/lab.css">
 <style>
-
-/* Layout: werkblad links (vraag + stappen), 3D-deeltjesvenster rechts (sticky); op telefoon gestapeld */
-:root{
-  --paper:#fbfcf8; --card:#ffffff; --ink:#1d211c; --muted:#5b6558; --line:#d9e2d3;
-  --green:#1f8a4c; --wash:#e3f0dd; --red:#e0393e; --red-ink:#ffffff;
-  --cat:#8cc4ec; --cat-ink:#164d73; --an:#a9da8e; --an-ink:#2b5f1c;
-  --metal:#a9cbe8; --nonmetal:#f3df7a; --good:#1f8a4c; --bad:#c3303a; --badwash:#fbe5e4;
-  --font-hand:"Kalam","Comic Sans MS","Segoe Print",cursive;
-  --font-body:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --r:14px;
-}
-html,body{height:100%}
+/* Opmaak voor de zes labs uit deze bron. De gedeelde opmaak staat in site/gedeeld/oefenlab.css en lab.css
+   (zie LABSTIJL.md); hier staat alleen wat bij deze labs hoort. */
+.left>*,.layout>*{min-width:0}
+/* tabbladen en Zo leer je dit blijven bij elkaar (#542) */
+header.top{column-gap:12px}
+.top .grow{flex:1}
+.tabs-leren{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-width:0}
+nav.tabs{margin-left:0}
+@media (max-width:520px){.tabs-leren{width:100%}}
+/* onderdeel kiezen */
+.parthead{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:end;justify-content:space-between;min-width:0}
+.partsel{display:grid;gap:2px;min-width:min(100%,280px);max-width:100%}
+.partsel select{text-overflow:ellipsis}
+.path li.ghead{display:block;border:0;padding:6px 2px 0;background:none;font-weight:700;font-size:1.05rem;color:var(--vak)}
+.lvlinks{display:flex;gap:0 14px;flex-wrap:wrap}
+.lvlinks .link{font-size:.92rem}
+/* invoer en keuzes */
+.opt{display:inline-flex;align-items:center;justify-content:center;gap:.3em}
+.opt[aria-pressed="true"],.opt.picked{border-color:var(--vak);background:var(--wash);color:var(--ink)}
+.nin{min-height:44px;font-size:1.05rem;padding:.25em .45em;border:2px solid var(--ol-veldrand);border-radius:8px;background:var(--paper);color:var(--ink);font-variant-numeric:tabular-nums;max-width:100%}
+.nin:focus{border-color:var(--vak)}
+.chk{display:flex;gap:8px;align-items:center;min-height:44px;cursor:pointer}
+.chk input,.settings input[type=checkbox],.settings input[type=radio]{width:1.15em;height:1.15em;flex:none;accent-color:var(--vak)}
+.settings input{margin-top:.2em}
+.settings>summary{min-height:44px;align-content:center;cursor:pointer}
+.tip{font-size:.95rem}
+/* tabellen: geen hoofdletters, want g/cm³ wordt anders G/CM³ */
+.ctab th{font-size:.85rem;color:var(--muted);text-align:left;padding:4px 8px;border-bottom:2px solid var(--line)}
+.uitleg th,.prompt .kind{text-transform:none;letter-spacing:0}
+.prompt .kind::first-letter{text-transform:uppercase}
+/* onder aan de pagina: vorige en volgende */
+nav.bottom{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;margin-top:4px}
+.navbtn{display:inline-flex;align-items:center;min-height:44px;max-width:100%;padding:8px 14px;border:2px solid var(--line);border-radius:8px;background:var(--card);text-decoration:none;font:inherit;font-weight:700;color:var(--ink);cursor:pointer;text-align:left}
+.navbtn:hover{border-color:var(--vak)}
+.navbtn.primary{background:var(--vak);border-color:var(--vak);color:#fff;margin-left:auto}
+/* rijen met pictogrammen */
+.symrow{display:flex;flex-wrap:wrap;gap:8px 6px;justify-content:center}
+.symrow figure{margin:0;display:grid;justify-items:center;gap:2px;max-width:86px;font-size:.78rem;line-height:1.2;font-weight:700;text-align:center}
+/* telefoon: dezelfde tekst staat al in de kaart eronder */
+@media (max-width:880px){#caption .ol-uitleg-notitie{display:none}}
+@media (max-width:880px){.symrow figure{font-size:.74rem}}
+/* telefoon: het beeld blijft klein in beeld tijdens een opgave */
+@media (max-width:880px) and (min-height:700px){body.vraag-actief .viewer-card{max-height:40vh;overflow-y:auto}body.vraag-actief #view{height:210px}body.vraag-actief #view :is(svg,img){max-height:190px}body.vraag-actief #view .methgrid svg{max-height:60px}}
+@media (max-width:880px) and (max-height:699px){body.vraag-actief .viewer-card{position:relative}}
 [hidden]{display:none!important}
-body{background:var(--paper);color:var(--ink);font-family:var(--font-body);line-height:1.5}
-*{box-sizing:border-box}
-button{font:inherit;color:inherit}
-:focus-visible{outline:3px solid var(--green);outline-offset:2px}
-sub,sup{font-size:.68em;line-height:0}
-.wrap{max-width:1240px;margin:0 auto;padding-inline:16px;padding-block:14px 40px}
-header.top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-bottom:14px}
-.logo{font-family:var(--font-hand);font-weight:700;font-size:2.1rem;line-height:1;margin:0;
-  background:linear-gradient(transparent 62%,var(--wash) 62%);padding:0 .15em}
-.logo small{font-weight:400;font-size:.5em;color:var(--green);margin-left:.4em}
-nav.tabs{display:flex;gap:4px;background:var(--wash);padding:4px;border-radius:999px;margin-left:auto}
-nav.tabs button{border:0;background:transparent;padding:.35em 1em;border-radius:999px;cursor:pointer;font-weight:700}
-nav.tabs button[aria-selected="true"]{background:var(--card);box-shadow:0 1px 0 var(--line)}
-.score{font-weight:700;color:var(--green);font-variant-numeric:tabular-nums}
-
-.layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:20px;align-items:start}
-.left{min-width:0;display:grid;gap:14px}
-.viewer-card{position:sticky;top:calc(env(safe-area-inset-top,0px) + 10px);background:var(--card);border:2px solid var(--line);border-radius:var(--r);overflow:hidden}
-@media (max-width:880px){.layout{grid-template-columns:minmax(0,1fr)}.viewer-card{position:relative;top:0;order:-1}}
-#stage{position:relative;height:min(62vh,520px);min-height:260px;touch-action:none}
-@media (max-width:880px){#stage{height:300px}}
-#stage canvas{display:block;width:100%!important;height:100%!important}
-.stage-msg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;pointer-events:none;padding:20px;
-  font-family:var(--font-hand);color:var(--muted);font-size:1.25rem}
-.stage-msg b{display:block;font-size:4rem;line-height:1;color:var(--line)}
-.vbar{display:flex;flex-wrap:wrap;gap:6px;padding:8px 10px;border-top:2px solid var(--line);align-items:center}
-.vbar .grow{flex:1 1 auto}
-.chipbtn{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:.2em .8em;cursor:pointer;font-size:.9rem}
-.chipbtn[aria-pressed="true"]{background:var(--wash);border-color:var(--green);color:var(--green);font-weight:700}
-.caption{padding:10px 14px 14px;border-top:2px dashed var(--line);font-size:.95rem;min-height:3em}
-.caption .f{font-size:1.3rem;font-weight:700}
-.caption .hand{font-family:var(--font-hand);color:var(--green);font-size:1.1rem}
-.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:.82rem;color:var(--muted);padding:0 14px 10px}
-.dot{display:inline-block;width:.85em;height:.85em;border-radius:50%;vertical-align:-.1em;margin-right:.3em;border:1.5px solid var(--ink)}
-
-.card{background:var(--card);border:2px solid var(--line);border-radius:var(--r);padding:16px 18px}
-h2,h3{font-family:var(--font-hand);font-weight:700;text-wrap:balance;margin:0}
-h2{font-size:1.7rem}
-h3{font-size:1.35rem;display:flex;align-items:center;gap:10px}
-.hand{font-family:var(--font-hand);color:var(--green);font-size:1.12rem;line-height:1.35}
-.num{display:inline-grid;place-items:center;width:1.55em;height:1.55em;border-radius:50%;background:var(--red);color:var(--red-ink);
-  font-family:var(--font-body);font-size:.85em;flex:none}
-.step.done .num{background:var(--good)}
-.qhead{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;color:var(--muted);font-size:.92rem}
-.qhead .grow{flex:1}
-.tag{background:var(--wash);color:var(--green);border-radius:999px;padding:.05em .7em;font-weight:700;font-size:.85rem}
-.link{border:0;background:none;color:var(--muted);text-decoration:underline;cursor:pointer;padding:0}
-.prompt{padding:18px 18px 20px;background:var(--wash);border-radius:var(--r);text-align:center}
-.prompt .ask{font-family:var(--font-hand);color:var(--green);font-size:1.2rem}
-.prompt .big{font-size:clamp(1.7rem,4.5vw,2.5rem);font-weight:700;line-height:1.2;overflow-wrap:anywhere}
-.step{display:grid;gap:10px}
-.choices{display:flex;flex-wrap:wrap;gap:10px}
-.choice{flex:1 1 180px;border:2px solid var(--line);background:var(--card);border-radius:12px;padding:12px 14px;cursor:pointer;text-align:left;font-weight:700;font-size:1.05rem}
-.choice small{display:block;font-weight:400;color:var(--muted);font-size:.85rem}
-.choice:hover:not(:disabled){border-color:var(--green)}
-.choice.ok{border-color:var(--good);background:var(--wash)}
-.choice.no{border-color:var(--bad);background:var(--badwash)}
-.choice:disabled{cursor:default}
-.fb{border-radius:10px;padding:10px 12px;font-size:.98rem}
-.fb:empty{display:none}
-.fb.good{background:var(--wash);color:var(--ink);border-left:5px solid var(--good)}
-.fb.bad{background:var(--badwash);border-left:5px solid var(--bad)}
-.elchips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 2px}
-.elchip{border:1.5px solid var(--ink);border-radius:6px;padding:0 .45em;font-weight:700;font-size:.9rem}
-.elchip.m{background:var(--metal)} .elchip.n{background:var(--nonmetal)}
-.palette{display:grid;gap:8px}
-.palette .row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.palette .lbl{font-size:.82rem;color:var(--muted);width:100%;text-transform:uppercase;letter-spacing:.06em;font-weight:700}
-.pc{display:inline-flex;align-items:stretch;border:2px solid var(--ink);border-radius:999px;overflow:hidden;background:var(--card)}
-.pc .add{border:0;cursor:pointer;padding:.25em .7em;font-weight:700;background:transparent;min-width:3.2em}
-.pc.c .add{background:var(--cat);color:var(--ink)}
-.pc.a .add{background:var(--an);color:var(--ink)}
-.pc.at .add{background:var(--wash)}
-.pc .cnt{display:none;align-items:center;padding:0 .5em;font-weight:700;font-variant-numeric:tabular-nums;border-left:2px solid var(--ink)}
-.pc .min{display:none;border:0;border-left:2px solid var(--ink);background:var(--card);cursor:pointer;padding:0 .55em;font-weight:700}
-.pc.has .cnt,.pc.has .min{display:inline-flex}
-.charge{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-weight:700}
-.charge .q{font-size:1.3rem;font-variant-numeric:tabular-nums;padding:.05em .6em;border-radius:8px;border:2px solid var(--line)}
-.charge .q.zero{border-color:var(--good);color:var(--good)}
-.btn{border:2px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:10px;padding:.45em 1.1em;font-weight:700;cursor:pointer}
-.btn.sec{background:var(--card);color:var(--ink)}
-.btn:disabled{opacity:.5;cursor:default}
-.actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.inrow{display:flex;gap:8px;flex-wrap:wrap}
-.inrow input{flex:1 1 220px;min-width:0;font:inherit;font-size:1.25rem;padding:.4em .6em;border:2px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink)}
-.inrow input:focus{border-color:var(--green);outline:none}
-.preview{font-size:1.35rem;min-height:1.6em;color:var(--muted)}
-.preview b{color:var(--ink)}
-.small{font-size:.88rem;color:var(--muted)}
 .settings{display:grid;gap:14px}
 .settings fieldset{border:0;padding:0;margin:0;display:grid;gap:6px}
 .settings legend{font-weight:700;margin-bottom:4px}
 .settings label{display:flex;gap:8px;align-items:flex-start;cursor:pointer}
-.settings input[type=checkbox],.settings input[type=radio]{width:1.15em;height:1.15em;margin-top:.2em;accent-color:var(--green)}
 .cols2{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
-.path{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:none}
-.path li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;border:2px solid var(--line);border-radius:12px;padding:12px}
-.path li.next{border-color:var(--green);background:var(--wash)}
-.path li.mastered .lvnum{background:var(--good)}
-.lvnum{display:grid;place-items:center;width:2.1em;height:2.1em;border-radius:50%;background:var(--red);color:var(--red-ink);font-weight:700;font-size:1.05rem}
-.lvtxt{min-width:0}
-.lvtxt .ex{font-family:var(--font-hand);color:var(--green);font-size:1.05rem}
-.lvact{display:grid;gap:4px;justify-items:end;text-align:right}
-@media (max-width:520px){.path li{grid-template-columns:auto minmax(0,1fr)}.lvact{grid-column:1/-1;justify-items:start;text-align:left;grid-auto-flow:column;align-items:center;justify-content:start;gap:10px}}
-details.card>summary{cursor:pointer;list-style-position:outside}
-.kind{margin-top:6px;font-size:.9rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
-.sup{display:inline-flex;align-items:center;gap:3px;font-weight:700;color:var(--green);font-size:.85rem}
-.sup i{width:.6em;height:.6em;border-radius:50%;border:1.5px solid var(--green);display:inline-block}
-.sup i.on{background:var(--green)}
-.calc{display:grid;gap:10px}
 .cl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start}
-.cl .ln{display:grid;place-items:center;width:1.6em;height:1.6em;border-radius:6px;background:var(--wash);color:var(--green);font-weight:700}
-.opts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-.opt{border:2px solid var(--line);background:var(--card);border-radius:10px;padding:.25em .9em;font-weight:700;font-size:1.1rem;cursor:pointer;font-variant-numeric:tabular-nums}
-.opt:hover:not(:disabled){border-color:var(--green)}
-.opt.ok{border-color:var(--good);background:var(--wash)} .opt.no{border-color:var(--bad);background:var(--badwash)}
-.opt:disabled{cursor:default}
-.hintbtn{color:var(--green);font-weight:700}
-.sumgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;text-align:center}
-.sumgrid div{background:var(--wash);border-radius:12px;padding:10px}
-.sumgrid b{display:block;font-size:2rem;font-variant-numeric:tabular-nums}
-.reslist{list-style:none;padding:0;margin:0;display:grid;gap:4px}
-.reslist li{display:flex;gap:10px;align-items:baseline;border-bottom:1px dashed var(--line);padding:4px 0;flex-wrap:wrap}
-.reslist .mk{font-weight:700;width:1.2em}
-.mk.ok{color:var(--good)} .mk.no{color:var(--bad)}
-/* uitleg */
+.cl .ln{display:grid;place-items:center;width:1.6em;height:1.6em;border-radius:6px;background:var(--wash);color:var(--vak);font-weight:700}
 .uitleg{display:grid;gap:14px}
-.uitleg table{border-collapse:collapse;width:100%;font-size:.95rem}
-.uitleg td,.uitleg th{border-bottom:1px solid var(--line);padding:4px 8px;text-align:left}
-.uitleg th{font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
 .tbl{overflow-x:auto}
-.decide{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
-.decide>div{border-radius:12px;padding:12px;border:2px solid var(--line)}
-.decide .z{background:color-mix(in srgb,var(--cat) 30%,var(--card))}
-.decide .m{background:color-mix(in srgb,var(--nonmetal) 35%,var(--card))}
-.see{border:0;background:none;color:var(--green);font-weight:700;cursor:pointer;text-decoration:underline;padding:0}
 ol.steps{margin:0;padding-left:1.3em;display:grid;gap:4px}
 .ps{display:grid;grid-template-columns:repeat(18,minmax(30px,1fr));gap:2px;min-width:620px}
 .ps div{border:1px solid var(--ink);border-radius:3px;font-size:.72rem;text-align:center;padding:2px 0;line-height:1.15}
 .ps div b{display:block;font-size:.95rem}
-.ps .m{background:var(--metal)} .ps .n{background:var(--nonmetal)}
+.ps .m{background:var(--metal)}
+.ps .n{background:var(--nonmetal)}
 .ps .x{opacity:.45}
 .ps .gap{border:0}
 .ions{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
 .ions ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
 .ions li{display:flex;gap:10px}
 .ions li span:first-child{min-width:4.2em;font-weight:700}
-select{font:inherit;padding:.4em .6em;border-radius:10px;border:2px solid var(--line);background:var(--paper);color:var(--ink);max-width:100%}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-
-/* ---- Reactielab ---- */
-.eqbig{font-size:clamp(1.3rem,3.6vw,2rem)}
 .arr{margin:0 .35em;color:var(--red);font-weight:700}
-.cf{color:var(--red)}
-.eqedit{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 6px;font-size:1.35rem;padding:6px 0}
-.term{display:inline-flex;align-items:center;gap:3px;border:2px solid var(--line);border-radius:12px;padding:4px 6px;background:var(--paper)}
-.term .co{min-width:1.3em;text-align:center;font-weight:700;color:var(--red);font-variant-numeric:tabular-nums}
-.term .co.one{color:var(--muted);opacity:.55}
-.term .tf{font-weight:700;margin-left:2px}
-.stp{border:0;background:var(--wash);color:var(--green);border-radius:8px;width:1.55em;height:1.55em;font-weight:700;cursor:pointer;font-size:.9em;line-height:1}
-.stp:disabled{opacity:.35;cursor:default}
-.pl{font-weight:700;color:var(--muted)}
 .ctab{border-collapse:collapse;width:100%;font-size:.98rem}
-.ctab th{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);text-align:left;padding:4px 8px;border-bottom:2px solid var(--line)}
 .ctab td{padding:4px 8px;border-bottom:1px solid var(--line)}
 .ctab .num2{font-variant-numeric:tabular-nums;font-weight:700;font-size:1.1rem}
-.ctab .mk.ok{color:var(--good);font-weight:700} .ctab .mk.no{color:var(--bad);font-weight:700}
-.cin{width:4.5em;font:inherit;font-size:1.1rem;padding:.2em .4em;border:2px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);font-variant-numeric:tabular-nums}
-.cin.ok{border-color:var(--good)} .cin.no{border-color:var(--bad);background:var(--badwash)}
-.tip{font-size:.95rem}.tip:empty{display:none}
+.ctab .mk.ok{color:var(--good);font-weight:700}
+.ctab .mk.no{color:var(--bad);font-weight:700}
+.tip:empty{display:none}
 .tip{background:var(--wash);border-radius:10px;padding:8px 12px}
 .forms{display:grid;gap:8px}
 .frow{display:grid;grid-template-columns:minmax(7em,auto) minmax(0,1fr);gap:10px;align-items:center}
 .frow .fname{font-weight:700}
 .frow .opts{margin-top:0}
-.opts{display:flex;flex-wrap:wrap;gap:6px}
-.opt{border:2px solid var(--line);background:var(--card);border-radius:10px;padding:.25em .9em;font-weight:700;font-size:1.1rem;cursor:pointer}
-.opt:hover:not(:disabled){border-color:var(--green)}
-.opt.ok{border-color:var(--good);background:var(--wash)} .opt.no{border-color:var(--bad);background:var(--badwash)}
-.opt:disabled{cursor:default}
-.hintbtn{color:var(--green);font-weight:700}
-.kind{margin-top:6px;font-size:.9rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
-.sup{display:inline-flex;align-items:center;gap:3px;font-weight:700;color:var(--green);font-size:.85rem}
-.sup i{width:.6em;height:.6em;border-radius:50%;border:1.5px solid var(--green);display:inline-block}
-.sup i.on{background:var(--green)}
-.path{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.path li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;border:2px solid var(--line);border-radius:12px;padding:12px}
-.path li.next{border-color:var(--green);background:var(--wash)}
-.path li.mastered .lvnum{background:var(--good)}
-.lvnum{display:grid;place-items:center;width:2.1em;height:2.1em;border-radius:50%;background:var(--red);color:var(--red-ink);font-weight:700;font-size:1.05rem}
-.lvtxt{min-width:0}.lvtxt .ex{font-family:var(--font-hand);color:var(--green);font-size:1.05rem}
-.lvact{display:grid;gap:4px;justify-items:end;text-align:right}
-@media (max-width:520px){.path li{grid-template-columns:auto minmax(0,1fr)}.lvact{grid-column:1/-1;justify-items:start;text-align:left;grid-auto-flow:column;align-items:center;justify-content:start;gap:10px}}
-details.card>summary{cursor:pointer}
-.chk{display:flex;gap:8px;align-items:center}
-.v2d,.v3d{position:absolute;inset:0}
-.v2d svg{width:100%;height:100%;display:block}
-.v2d .arrowg line{stroke:var(--ink)} .v2d .arrowg path{fill:var(--ink)} .v2d .plus{fill:var(--ink)}
-.v2d .mol.rm{cursor:pointer}
-.v2d .mol.rm:hover{filter:brightness(1.08) drop-shadow(0 0 .08px var(--red))}
 .pop{animation:pop .35s ease-out;transform-box:fill-box;transform-origin:center}
 @keyframes pop{from{transform:scale(.1);opacity:0}to{transform:scale(1);opacity:1}}
-#stage.drop{outline:3px dashed var(--green);outline-offset:-6px}
-.shelf{display:grid;gap:8px;padding:10px;border-top:2px solid var(--line);background:var(--wash)}
-.shelfrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.shelfrow .lbl{width:100%;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700}
-.tile{display:inline-flex;align-items:stretch;border:2px solid var(--ink);border-radius:12px;background:var(--card);overflow:hidden;cursor:grab}
-.tile .tadd{display:flex;align-items:center;gap:6px;border:0;background:transparent;cursor:pointer;padding:4px 10px 4px 6px;font-weight:700;font-size:1.05rem}
-.tile .tadd svg{width:48px;height:36px}
-.tile .tmin{border:0;border-left:2px solid var(--ink);background:var(--card);cursor:pointer;padding:0 .7em;font-weight:700;font-size:1.1rem}
-.tile:hover{border-color:var(--green)}
-.mini{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}.mini svg{width:70px;height:52px}
-.seg{display:inline-flex;border:2px solid var(--line);border-radius:999px;overflow:hidden}
-.seg button{border:0;background:var(--card);padding:.2em .9em;cursor:pointer;font-weight:700;font-size:.9rem}
-.seg button[aria-pressed="true"]{background:var(--green);color:var(--paper)}
-.playbtn{border:2px solid var(--red);background:var(--red);color:var(--red-ink);border-radius:999px;padding:.2em .9em;font-weight:700;cursor:pointer;font-size:.9rem}
-.playbtn:disabled{background:var(--card);color:var(--muted);border-color:var(--line);cursor:default}
-
+.mini{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.mini svg{width:70px;height:52px}
 .st{color:var(--muted);font-weight:400;font-size:.62em;vertical-align:.1em}
-.wsblock{display:grid;gap:6px}
-.wshead{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
-.wsgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(2.7em,1fr));gap:6px}
-.wsb{border:2px solid var(--line);background:var(--card);border-radius:10px;padding:.35em 0;font-weight:700;cursor:pointer;font-variant-numeric:tabular-nums}
-.wsb:hover{border-color:var(--green)}
-.wsb.ok{background:var(--good);border-color:var(--good);color:var(--paper)}
-.wsb.fix{border-color:var(--red);background:var(--badwash)}
-.wslegend{display:flex;gap:14px;flex-wrap:wrap}
-.wsdot{display:inline-block;width:.8em;height:.8em;border-radius:3px;margin-right:.35em;vertical-align:-.05em;border:2px solid var(--line)}
-.wsdot.ok{background:var(--good);border-color:var(--good)} .wsdot.fix{background:var(--badwash);border-color:var(--red)}
-
-/* ---- Massalab ---- */
-#mview{position:relative;height:280px;display:grid;place-items:center;padding:10px}
-@media (max-width:880px){#mview{height:220px}}
-#mview .molwrap{width:100%;height:100%;display:grid;place-items:center}
-#mview{overflow:hidden}
-#mview .molwrap svg{width:100%;height:100%}
-#mview .v2d{position:absolute;inset:0}
-.candpics{display:flex;gap:14px;justify-content:center;align-items:end;flex-wrap:wrap;width:100%}
-.candpics figure{margin:0;display:grid;justify-items:center;gap:4px}
-.candpics svg{width:min(140px,26vw);height:110px}
-.candpics figcaption{font-weight:700}
-#bars{padding:10px 14px;border-top:2px solid var(--line);display:grid;gap:4px}
-.hbar{display:flex;height:32px;border:1.5px solid var(--ink);border-radius:4px;overflow:hidden;background:var(--paper)}
-.hbar .hseg{display:grid;place-items:center;font-weight:700;font-size:.8rem;border-right:1px solid rgba(0,0,0,.35);min-width:0;overflow:hidden}
-.hbar .hseg.sep{border-left:3px solid var(--ink)}
-.hbar .hseg.dim{opacity:.3}
-.barlbl{font-size:.9rem}
-.mleg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:.88rem;font-variant-numeric:tabular-nums}
 .sw{display:inline-block;width:.8em;height:.8em;border:1.5px solid var(--ink);border-radius:3px;margin-right:4px;vertical-align:-.05em}
-.pbars{display:grid;gap:6px}
-.pbar{display:grid;grid-template-columns:4.5em minmax(0,1fr) 3.5em;gap:8px;align-items:center}
-.pbar svg{width:100%;height:22px;display:block;border:1.5px solid var(--ink);border-radius:4px}
-.pbar .pf{font-weight:700}.pbar .pv{font-variant-numeric:tabular-nums;font-weight:700;text-align:right}
-.dashkey{display:inline-block;width:1.4em;border-top:2px dashed var(--red);vertical-align:.25em}
-.mtab td{vertical-align:middle}.mtab .op{color:var(--muted);text-align:center;padding:4px 2px}
-.mtab tr.tot td{border-top:2px solid var(--line);font-weight:700}
-.mtab tr.sub td{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding-top:10px}
-.mtab tr.hi td{background:var(--wash)}
-.given{font-weight:700;font-variant-numeric:tabular-nums;background:var(--wash);border-radius:6px;padding:.15em .45em}
-.nin{font:inherit;font-size:1.05rem;padding:.25em .45em;border:2px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);font-variant-numeric:tabular-nums;max-width:100%}
-.nin.ok{border-color:var(--good)}.nin.no{border-color:var(--bad);background:var(--badwash)}
-.nin:focus{outline:none;border-color:var(--green)}
+.nin.ok{border-color:var(--good)}
+.nin.no{border-color:var(--bad);background:var(--badwash)}
 .inrow2{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
 .inrow2 label{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .meas{display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:center;font-size:1.15rem;margin-top:6px}
-.or{font-size:.6em;color:var(--muted);font-weight:400;margin:0 .3em}
 .binas{display:grid;gap:4px}
-.btab{display:grid;grid-template-columns:repeat(auto-fill,minmax(9.5em,1fr));gap:4px 12px;font-size:.88rem}
-.btab span{display:flex;gap:6px;border-bottom:1px dashed var(--line)}
-.btab em{margin-left:auto;font-style:normal;font-weight:700;font-variant-numeric:tabular-nums}
 .formula{font-size:1.15rem;margin:0;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.frac{display:inline-grid;text-align:center}.frac span:first-child{border-bottom:2px solid var(--ink);padding:0 4px}
-
-/* ---- Stoffenlab ---- */
-.top .nivwrap{display:flex;align-items:center;gap:8px;font-size:.85rem;color:var(--muted);font-weight:700}
-nav.tabs{margin-left:0}
+.frac{display:inline-grid;text-align:center}
+.frac span:first-child{border-bottom:2px solid var(--ink);padding:0 4px}
 .top .grow{flex:1}
-.nivtag{font-family:var(--font-body);font-size:.85rem;font-weight:700;color:var(--green);background:var(--wash);border-radius:999px;padding:.1em .7em;vertical-align:.3em;margin-left:.3em}
+.nivtag{font-family:var(--font-body);font-size:.85rem;font-weight:700;color:var(--vak);background:var(--wash);border-radius:999px;padding:.1em .7em;vertical-align:.3em;margin-left:.3em}
 #view{position:relative;height:340px;display:grid;place-items:center;padding:10px;overflow:hidden}
 @media (max-width:880px){#view{height:260px}}
 #view>*{max-width:100%;max-height:100%}
@@ -313,7 +118,6 @@ nav.tabs{margin-left:0}
 .zoomwrap{flex:0 0 auto;position:relative;width:min(44%,210px);aspect-ratio:1;display:grid}
 .zoomwrap canvas{width:100%;height:100%;border-radius:50%;border:3px solid var(--ink);background:var(--card)}
 .zoomwrap span{position:absolute;bottom:-4px;left:50%;transform:translateX(-50%);font-size:.75rem;background:var(--card);padding:0 .5em;border-radius:6px;color:var(--muted);font-weight:700}
-.duo.only .bk{flex-basis:70%}
 .cards{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:end}
 .stofkaart{margin:0;display:grid;justify-items:center;gap:2px;text-align:center;min-width:76px}
 .stofkaart figcaption{display:grid;font-size:.9rem;line-height:1.25}
@@ -325,7 +129,7 @@ nav.tabs{margin-left:0}
 .opts .opt:has(.stofkaart){padding:6px 8px}
 .arrowtxt{font-size:2rem;color:var(--muted);align-self:center}
 .clues{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:8px}
-.clue{background:var(--card);border:2px solid var(--green);color:var(--ink);border-radius:999px;padding:.15em .8em;font-weight:700}
+.clue{background:var(--card);border:2px solid var(--vak);color:var(--ink);border-radius:999px;padding:.15em .8em;font-weight:700}
 .bigq{font-family:var(--font-hand);font-size:5rem;color:var(--line);line-height:1}
 .methgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;width:100%}
 .methgrid figure{margin:0;display:grid;justify-items:center;font-size:.78rem;font-weight:700}
@@ -345,122 +149,73 @@ nav.tabs{margin-left:0}
 .mgtab td,.mgtab th{border:1.5px solid var(--ink);padding:5px 9px;text-align:left}
 .mgtab th{background:var(--wash)}
 .mgtab tr.hi td{background:var(--wash)}
-.path li.ghead{display:block;border:0;padding:6px 2px 0;font-family:var(--font-hand);font-size:1.2rem;color:var(--green)}
 .reflect{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
 .reflect>div{background:var(--wash);border-radius:12px;padding:10px 14px}
 .reflect ul{margin:6px 0 0;padding-left:1.2em;display:grid;gap:2px}
 .cyclewrap{width:100%;height:100%;display:grid;place-items:center}
 .cyclewrap svg{width:100%;height:100%;max-height:300px}
-.labtabs{display:flex;flex-wrap:wrap;gap:6px}
-.chipbtn{font-weight:700}
 .sliders{display:grid;gap:10px}
 .sliders label{display:grid;gap:4px;font-weight:700}
-.sliders input[type=range]{width:100%;accent-color:var(--green)}
-.opt[aria-pressed="true"],.opt.picked{border-color:var(--green);background:var(--wash);color:var(--green)}
 .opt small{font-weight:400;color:var(--muted);font-size:.8rem;margin-left:.2em}
 .ntag2{display:inline-grid;place-items:center;width:1.7em;height:1.7em;border-radius:50%;background:var(--red);color:var(--red-ink);font-weight:700}
 .tblcard{padding:10px 14px}
 .tblcard .ctab{font-size:.92rem}
 .stepmedia{display:grid;place-items:center}
 .extra{background:var(--wash)}
-.toc{display:flex;flex-wrap:wrap;gap:6px}
-.toc a{border:2px solid var(--line);border-radius:999px;padding:.1em .8em;color:var(--ink);text-decoration:none;font-weight:700;font-size:.88rem;background:var(--card)}
-.toc a:hover{border-color:var(--green);color:var(--green)}
 .uitleg p{margin:0}
 .uitleg .formula{font-size:1.1rem}
 .nf{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
 .nf span:first-child{font-weight:700}
 .choices .choice{font-size:1rem}
-.prompt .big{font-size:clamp(1.5rem,4vw,2.2rem)}
 .prompt .meas b{font-variant-numeric:tabular-nums}
 .chk{display:flex;gap:8px;align-items:center;cursor:pointer}
-.chk input{width:1.15em;height:1.15em;accent-color:var(--green)}
 .ntag text{font-family:var(--font-body)}
 .dtab{max-width:360px}
 #view .svgwrap+.svgwrap{height:50%}
 #view:has(.svgwrap+.svgwrap){grid-template-rows:1fr 1fr;place-items:stretch}
 @media (max-width:520px){.methgrid{grid-template-columns:repeat(4,minmax(0,1fr))}.methgrid figcaption{font-size:.68rem}}
-/* significante cijfers en tabellen met een gemarkeerde rij */
 .sigbig{font:700 clamp(2.4rem,7vw,3.6rem)/1.2 var(--ol-mono,ui-monospace,monospace);text-align:center;letter-spacing:.04em;padding:24px 0}
 .sg1{color:var(--ol-good,#17703f)}
 .sg0{color:var(--muted);text-decoration:line-through;text-decoration-thickness:3px}
 .ctab tr.hlrow td{background:var(--wash);font-weight:700}
-.jarsmall{max-height:210px;margin-top:6px}.jarsmall svg{max-height:210px}
+.jarsmall{max-height:210px;margin-top:6px}
+.jarsmall svg{max-height:210px}
 .pswrap svg{width:100%;height:auto}
 .fm{white-space:nowrap}
-/* 3D-beeld */
 .v3d{position:relative;min-height:220px}
 .v3d canvas{display:block;width:100%;height:auto;touch-action:none;cursor:grab;border-radius:12px}
 .v3d canvas:active{cursor:grabbing}
 .v3d.on .v3dfb{display:none}
 .v3dtip{position:absolute;right:8px;bottom:6px;font-size:.8rem;color:var(--muted);background:rgba(255,255,255,.8);padding:1px 6px;border-radius:6px;pointer-events:none}
-.vtab th{text-align:left;white-space:nowrap}.vtab td{text-align:center;min-width:4.5em;font-variant-numeric:tabular-nums}
-.vtab td.vtk,span.vtk{background:#fde7e3;color:#a12a1b;font-weight:700}.vtab td.vta,span.vta{background:#e4f3ea;color:#17703f;font-weight:700}
+.vtab th{text-align:left;white-space:nowrap}
+.vtab td{text-align:center;min-width:4.5em;font-variant-numeric:tabular-nums}
+.vtab td.vtk,span.vtk{background:#fde7e3;color:#a12a1b;font-weight:700}
+.vtab td.vta,span.vta{background:#e4f3ea;color:#17703f;font-weight:700}
 span.vtk,span.vta{padding:0 4px;border-radius:4px}
-.partsel{min-width:0;max-width:100%}.partsel select{min-width:0;max-width:100%;text-overflow:ellipsis}.parthead{min-width:0}
 .vtab th{text-transform:none;letter-spacing:0;font-size:.95em}
-/* concentratie (Meetlab): foto's in de uitleg en twee bekerglazen naast elkaar */
-.cnfoto{margin:0;display:grid;gap:6px;justify-items:center}.cnfoto img{display:block;width:auto;height:auto;max-width:100%;max-height:340px;border-radius:12px;border:1px solid var(--line)}.cnfoto figcaption{font-size:.9rem}
-.cnduo{margin:0;display:grid;justify-items:center;gap:4px;font-weight:700}.cnduo .svgwrap svg{max-height:220px}
-/* notatie van een isotoop: massagetal boven, atoomnummer onder (Isotopen, #597) */
+.cnfoto{margin:0;display:grid;gap:6px;justify-items:center}
+.cnfoto img{display:block;width:auto;height:auto;max-width:100%;max-height:340px;border-radius:12px;border:1px solid var(--line)}
+.cnfoto figcaption{font-size:.9rem}
+.cnduo{margin:0;display:grid;justify-items:center;gap:4px;font-weight:700}
+.cnduo .svgwrap svg{max-height:220px}
 .nucw{display:inline-flex;align-items:center;white-space:nowrap}
 .nuc{display:inline-flex;flex-direction:column;align-items:flex-end;font-size:.6em;line-height:1.02;margin-right:.08em}
 .isotab{border-collapse:collapse;margin:6px auto}
 .isotab th,.isotab td{padding:4px 10px;border-bottom:1px solid var(--line);text-align:right}
 .isotab th:first-child,.isotab td:first-child{text-align:left}
-/* 320 px = 400 % zoom: lange titels en ondertitels passen (#1118) */
-@media (max-width:400px){.logo{font-size:1.5rem;overflow-wrap:anywhere}.logo small{white-space:normal}}
-/* Praktijkbeelden staan naast de schematische onderbouw-oefeningen. */
 .ob-praktijk{margin:0;max-width:100%;width:100%;display:grid;gap:.45rem}
 .ob-praktijk img{width:100%;height:auto;max-height:360px;object-fit:contain;display:block;border-radius:.65rem}
 .ob-praktijk figcaption{font-size:.87rem;color:var(--ink);line-height:1.45}
 .ob-kijk{margin-top:.65rem}
 .ob-kijk summary{cursor:pointer;min-height:44px;display:list-item;padding:.55rem .1rem;font-weight:700}
 .ob-kijk[open]{margin-bottom:.55rem}
-
 .ob-droog:has(.ol-afbeelding-host:not([hidden])) > .svgwrap{display:none}
 .ob-droog{width:100%;display:grid;place-items:center}
-.ob-droog .ol-afbeelding{width:min(100%,520px)}
-.ob-droog .ol-afbeelding img,.ob-kijk .ol-afbeelding img{max-height:360px;object-fit:contain}
-
 .ob-kijk [data-afbeelding-onderwerp]+[data-afbeelding-onderwerp]{margin-top:.65rem}
-
-/* meetwaarden in Vrij proberen: geen oordeel, dus geen ✓ en geen groene rand */
 .fb.meet{background:var(--ol-bg,#f6f7fb);border:1px solid var(--ol-line,#c9d4e5);color:var(--ol-ink,#16233b)}
-/* Voor de docent (LABSTIJL), ingeklapt onder het lab */
-details.docent.uitklap{margin-top:16px}
-details.docent.uitklap>summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
-details.docent.uitklap .theory p{max-width:68ch;margin:.5em 0}
-
-/* ---- Audit 12-10-2026: leesbaarheid, knoppen, feedback ---- */
-/* Kalam alleen voor titels; instructies en uitleg in Atkinson, recht */
-.hand,.caption .hand,.prompt .ask,.lvtxt .ex,.stage-msg{font-family:var(--font-body);font-style:normal;line-height:1.5}
-.hand{font-size:1.02rem}
-.prompt .ask{font-size:1.1rem;font-weight:700}
-h3{font-family:var(--font-body);font-size:1.15rem}
-.path li.ghead{font-family:var(--font-body);font-weight:700;font-size:1.05rem}
-body{line-height:1.5}
-.small{font-size:.94rem}
-/* knoppen minstens 44 px hoog (digibord, telefoon) */
-.btn,.opt,.chipbtn,.seg button,nav.tabs button,.choice{min-height:44px}
-.opt,.chipbtn,.seg button{display:inline-flex;align-items:center;justify-content:center;gap:.3em}
-.link{min-height:44px;display:inline-flex;align-items:center;padding:0 4px}
-.qhead{gap:2px 14px}
-/* feedback nooit alleen met kleur */
-.fb.good::before{content:"✓ ";font-weight:700;color:var(--good)}
-.fb.bad::before{content:"✗ ";font-weight:700;color:var(--bad)}
-/* regellengte */
 .uitleg p,.stappar,.card>p{max-width:68ch}
-/* stap voor stap */
-.umode{display:flex;justify-content:flex-start}
-.stapcard{display:grid;gap:10px}
 .stapkop{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-weight:700;font-size:.94rem;flex-wrap:wrap}
-.dots{display:flex;gap:6px;flex-wrap:wrap}
-.dot2{width:14px;height:14px;border-radius:50%;border:2px solid var(--green);background:var(--card);padding:0;cursor:pointer}
-.dot2.done{background:var(--wash)}
-.dot2.on{background:var(--green)}
 .stappar{margin:0;font-size:1.06rem}
-.calcboard{display:grid;gap:4px;background:var(--wash);border-radius:12px;padding:10px 14px;font-variant-numeric:tabular-nums}
 .cline{font-size:1.05rem}
 .cline.new{font-weight:700;animation:clin .6s ease-out}
 @keyframes clin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
@@ -475,13 +230,6 @@ body{line-height:1.5}
 @media (max-width:880px){.pv{height:250px}#view .pv canvas.pcan{height:90px}.pv .svgwrap,.pv .svgwrap svg{height:155px;max-height:155px}}
 .pbwrap{width:min(100%,380px)}
 #view:has(.pbwrap){display:grid;align-content:center;gap:12px}
-/* ---- onderdelen, navigatie en afspeelknop (13-10-2026) ---- */
-.viewer-card{position:sticky}
-.vplay{position:absolute;top:8px;right:8px;z-index:3;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:color-mix(in srgb,var(--card) 88%,transparent);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0;opacity:.8;transition:opacity .15s,transform .15s}
-.vplay:hover,.vplay:focus-visible{opacity:1;transform:scale(1.06)}
-.vplay svg{width:22px;height:22px}
-.vplay[hidden]{display:none}
-@media (max-width:880px){.viewer-card{position:relative}}
 .duo2{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;height:100%;align-items:center}
 .duo2>*{min-width:0;height:100%}
 .duo2 .svgwrap svg{max-height:300px}
@@ -490,61 +238,13 @@ body{line-height:1.5}
 .vboard{display:grid;gap:3px;background:var(--wash);border-radius:10px;padding:8px 12px;margin:0 0 8px;font-variant-numeric:tabular-nums;font-size:1rem;text-align:left}
 .vboard .cline{font-size:1rem}
 .caption .pctbar{margin-bottom:8px}
-.parthead{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:end;justify-content:space-between}
-.parthead h2{margin:0}
-.partsel{display:grid;gap:2px;min-width:min(100%,280px)}
-.partsel select{min-height:44px;font:inherit;padding:4px 8px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
 .golinks{flex-wrap:wrap}
-.lvlinks{display:flex;gap:2px 10px;flex-wrap:wrap}
-.lvlinks .link{min-height:32px;font-size:.92rem}
-nav.bottom{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;margin-top:4px}
-.navbtn{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);text-decoration:none;font:inherit;font-weight:600;color:var(--ink);cursor:pointer;text-align:left}
-.navbtn.primary{background:var(--ink);border-color:var(--ink);color:var(--paper);margin-left:auto}
-.navbtn:hover{filter:brightness(1.05)}
 details.sam summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 #view .duo2 .svgwrap+.svgwrap{height:100%}
 #view:has(.duo2){grid-template-rows:none;place-items:center}
 .duo2 .svgwrap{height:100%}
 .duo2 .svgwrap svg{width:100%;height:100%}
-.layout>*{min-width:0}
-.card{min-width:0}
-.seg{flex-wrap:wrap}
-.navbtn{max-width:100%;white-space:normal}
-.partsel select{max-width:100%}
-
-/* ---- site-afspraken (oefenlab.css): altijd licht, vakkleur als actiekleur ---- */
-:root,body{--paper:var(--ol-bg);--card:var(--ol-surface);--ink:var(--ol-ink);--muted:var(--ol-soft);--line:var(--ol-line);
-  --green:var(--vak);--wash:var(--vak-soft);--good:var(--ol-good);--bad:var(--ol-bad);--badwash:var(--ol-bad-bg);
-  --red:#c2242c;--red-ink:#fff;--font-body:var(--ol-font);color-scheme:light}
-body{font-size:17px;line-height:1.5;background:var(--ol-bg);color:var(--ol-ink)}
-:focus-visible{outline:3px solid var(--ol-ink);outline-offset:2px}
-.logo{color:var(--ol-ink);background:linear-gradient(transparent 62%,var(--vak-soft) 62%)}
-.logo small{color:var(--vak)}
-nav.tabs{background:transparent;padding:0;gap:6px;flex-wrap:wrap}
-nav.tabs button{min-height:44px;padding:8px 18px;border:2px solid var(--ol-line);border-radius:999px;background:var(--ol-surface);color:var(--ol-ink);font-weight:700;box-shadow:none}
-nav.tabs button[aria-selected="true"]{background:var(--vak);border-color:var(--vak);color:#fff;box-shadow:none}
-nav.tabs button:hover{border-color:var(--vak)}
-.btn{background:var(--vak);border:2px solid var(--vak);color:#fff;border-radius:8px}
-.btn.sec{background:var(--ol-surface);border:2px solid var(--ol-line);color:var(--ol-ink)}
-.btn.sec:hover{border-color:var(--vak)}
-.opt[aria-pressed="true"],.chipbtn[aria-pressed="true"],.seg button[aria-pressed="true"]{background:var(--vak-soft);border-color:var(--vak);color:var(--ol-ink)}
-.seg button[aria-pressed="true"]{font-weight:700}
-.score{color:var(--vak)}
-.fb.good{background:var(--ol-good-bg);color:var(--ol-ink);border-left:5px solid var(--ol-good)}
-.fb.bad{background:var(--ol-bad-bg);color:var(--ol-ink);border-left:5px solid var(--ol-bad)}
-.fb.good::before{color:var(--ol-good)}.fb.bad::before{color:var(--ol-bad)}
-.card{border:1px solid var(--ol-line);border-radius:10px}
-.viewer-card{border:1px solid var(--ol-line);border-radius:10px}
-.navbtn.primary{background:var(--vak);border-color:var(--vak);color:#fff}
-.vboard{background:var(--vak-soft)}
-.dot2{border-color:var(--vak)}.dot2.on{background:var(--vak)}.dot2.done{background:var(--vak-soft)}
-input[type=range]{accent-color:var(--vak)}
-.hand{color:var(--ol-ink)}
-.caption .hand{color:var(--vak)}
-/* nieuw: symbolen, chemiekaart, glaswerk, reactieschema, links naar andere labs */
 .symbig{display:grid;place-items:center;width:100%;height:100%}
-.symrow{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
-.symrow figure{margin:0;display:grid;justify-items:center;gap:2px;font-size:.85rem;font-weight:700;text-align:center;max-width:90px}
 .symopt{display:inline-grid;place-items:center}
 .choices .choice .symopt,.opts .opt .symopt{pointer-events:none}
 .glasgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:6px;width:100%}
@@ -581,19 +281,19 @@ img.stoffoto.groot{width:auto;max-width:100%;max-height:100%;height:auto;aspect-
 @media (max-width:880px){#view>img.stoffoto.groot{max-height:240px}}
 .ghs,.bord{display:block}
 .symrow figure.must{outline:3px solid var(--vak);outline-offset:3px;border-radius:8px}
-.symrow figure{max-width:100px}
 .gevtab{font-size:.85rem}
 .gevtab td,.gevtab th{padding:3px 6px;vertical-align:top}
 .gevtab tr.hi{background:var(--vak-soft);font-weight:700}
-.symrow{gap:8px 6px}
-.symrow figure{max-width:86px;font-size:.74rem;line-height:1.2}
 .symrow figcaption{hyphens:auto;overflow-wrap:anywhere}
-#view .symrow,#view .glasgrid{padding-right:46px}
+
+/* telefoon: bij 'kies bij elke regel' staan de keuzes onder de tekst */
+@media (max-width:520px){.frow{grid-template-columns:minmax(0,1fr);gap:4px}.frow+.frow{border-top:1px solid var(--line);padding-top:8px}}
+/* telefoon: past een beeld of tabel niet, dan kun je erin schuiven */
+@media (max-width:880px){body.vraag-actief #view{overflow:auto;place-items:safe center}.tblcard{overflow-x:auto}}
 
 </style>
 <script src="../gedeeld/animatie-bediening.js" data-animatie-anchor=".ol-uitleg-frame"></script>
 <script src="../gedeeld/onderwijsvisie.js" defer></script>
-<style>/* knop naar Zo leer je dit */.tabs-leren{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-width:0}header.top{column-gap:12px}.leren-link{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:2px solid var(--line,#c9d4e5);border-radius:999px;background:var(--card,#fff);color:var(--ink,#16233b);font-weight:700;text-decoration:none;white-space:nowrap}.leren-link:hover{border-color:currentColor}</style>
 </head>
 <body data-vak="natuurkunde">
 <div class="wrap">
@@ -603,10 +303,10 @@ img.stoffoto.groot{width:auto;max-width:100%;max-height:100%;height:auto;aspect-
     <span class="grow"></span>
     <div class="nivwrap"><span>niveau</span><div class="seg" id="niv" role="group" aria-label="Niveau"><button type="button" data-n="vmbo">vmbo</button><button type="button" data-n="havo">havo/vwo</button></div></div>
     <div class="tabs-leren">
-    <nav class="tabs" role="tablist">
-      <button role="tab" id="tab-oefen" aria-selected="true">Oefenen</button>
-      <button role="tab" id="tab-verken" aria-selected="false">Vrij proberen</button>
-      <button role="tab" id="tab-uitleg" aria-selected="false">Uitleg</button>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" id="tab-oefen" aria-selected="false">Oefenen</button>
+      <button type="button" role="tab" id="tab-verken" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" id="tab-uitleg" aria-selected="false">Uitleg</button>
     </nav>
     <a class="leren-link" href="../leren/index.html?lab=gaslab">Zo leer je dit</a>
     </div>
@@ -614,7 +314,6 @@ img.stoffoto.groot{width:auto;max-width:100%;max-height:100%;height:auto;aspect-
   <div class="layout">
     <main class="left" id="left"></main>
     <aside class="viewer-card" aria-label="Afbeelding">
-      <button class="vplay" id="vplay" type="button" hidden></button>
       <div class="ol-uitleg-frame"><div id="view"></div>
       <div class="caption" id="caption" aria-live="polite"></div></div>
     </aside>
@@ -768,7 +467,7 @@ function drawSp(ctx,p,s,ink){
     if(p.sp==='alcohol'){ // C-C-O keten met H's vereenvoudigd
       const ux=Math.cos(a),uy=Math.sin(a); ball(ctx,x-ux*s*.9,y-uy*s*.9,s*.62,'#555',ink); ball(ctx,x,y,s*.62,'#555',ink); ball(ctx,x+ux*s*.85,y+uy*s*.85,s*.55,'#e05252',ink); return; }
     const h=s*.5, dd=s*.78;
-    for(const da of [-.95,.95]){ ball(ctx,x+Math.cos(a+da)*dd,y+Math.sin(a+da)*dd,h,'#4a84d6',ink); }
+    for(const da of [-.95,.95]){ ball(ctx,x+Math.cos(a+da)*dd,y+Math.sin(a+da)*dd,h,'#fff',ink); }
     ball(ctx,x,y,s*.72,'#d83a3a',ink); return; }
   if(p.sp==='n2'||p.sp==='o2'){ const ux=Math.cos(a)*s*.45,uy=Math.sin(a)*s*.45; ball(ctx,x-ux,y-uy,s*.55,d.c,ink); ball(ctx,x+ux,y+uy,s*.55,d.c,ink); return; }
   if(p.sp==='co2'){ const ux=Math.cos(a)*s*.72,uy=Math.sin(a)*s*.72; ball(ctx,x-ux,y-uy,s*.48,'#e05252',ink); ball(ctx,x+ux,y+uy,s*.48,'#e05252',ink); ball(ctx,x,y,s*.5,'#555',ink); return; }
@@ -1275,7 +974,7 @@ const clamp01=x=>Math.max(0,Math.min(1,x));
 const INK='#1d211c';
 const bl=(x,y,r,c,sw=1.2)=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${c}" stroke="${INK}" stroke-width="${sw}"/>`;
 const ZM={
-  w:(x,y,a)=>bl(x+Math.cos(a-.95)*7.5,y+Math.sin(a-.95)*7.5,4.2,'#4a84d6',1)+bl(x+Math.cos(a+.95)*7.5,y+Math.sin(a+.95)*7.5,4.2,'#4a84d6',1)+bl(x,y,7,'#d83a3a'),
+  w:(x,y,a)=>bl(x+Math.cos(a-.95)*7.5,y+Math.sin(a-.95)*7.5,4.2,'#fff',1)+bl(x+Math.cos(a+.95)*7.5,y+Math.sin(a+.95)*7.5,4.2,'#fff',1)+bl(x,y,7,'#d83a3a'),
   a:(x,y,a)=>{ const ux=Math.cos(a)*9,uy=Math.sin(a)*9; return bl(x-ux,y-uy,5.5,'#555')+bl(x,y,5.5,'#555')+bl(x+ux,y+uy,5,'#e05252'); },
   na:(x,y)=>bl(x,y,5.5,'#3f9a4c')+`<text x="${x.toFixed(1)}" y="${(y+3.5).toFixed(1)}" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">+</text>`,
   cl:(x,y)=>bl(x,y,8,'#7d4fc0')+`<text x="${x.toFixed(1)}" y="${(y+4).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">−</text>`,
@@ -1490,15 +1189,16 @@ const APPS={
   home:'deeltjes',groups:[['Stoffen en elementen',['sv','ps']],['Atomen en ionen',['at','iso','gam:h','io']],['Soorten stoffen',['sz']],['Herhalen',['door']]]},
  formulelab:{title:'Formules en namen',vak:'scheikunde',ext:1,desc:'Namen en formules van zouten en moleculaire stoffen, met Romeinse cijfers en samengestelde ionen.'},
  massalab:{title:'Massa en massapercentage',vak:'scheikunde',ext:1,desc:'Massa van een deeltje in u, massapercentage en welk zout het is.'},
- gaslab:{title:'Gassen en druk',sub:'gas, druk &amp; gaswetten',vak:'natuurkunde',start:'verken',
+ gaslab:{title:'Gassen en druk',sub:'gas, druk &amp; gaswetten',vak:'natuurkunde',
   desc:'Wat doen gasdeeltjes in een afgesloten ruimte? Druk, temperatuur en volume, met de gaswetten voor havo/vwo.',
   home:'gas',groups:[['Gas en druk',['gasv']],['Rekenen (havo/vwo)',['gas:h','pv:h']]]},
- materialenlab:{title:'Materiaaleigenschappen',sub:'cohesie, rek &amp; spanning',vak:'natuurkunde',start:'verken',
+ materialenlab:{title:'Materiaaleigenschappen',sub:'cohesie, rek &amp; spanning',vak:'natuurkunde',
   desc:'Cohesie, adhesie en capillaire werking. Voor havo/vwo: relatieve rek, mechanische spanning en elasticiteitsmodulus.',
   home:'cap',groups:[['Moleculen trekken elkaar aan',['co']],['Rekenen (havo/vwo)',['rek:h','spa:h','emod:h']]]},
 };
 const APPID=window.APP_ID||'stoffenlab', APPCFG=APPS[APPID];
 const APP_HREF=id=>`../${APPS[id].vak}/${id}.html`;
+/* alle labs beginnen op Vrij proberen (besluit JT 31-10-2026); een link kiest met ?tab= een ander tabblad */
 /* knoppen naar andere labs, per onderdeel */
 const MORE={
  rho:[['meetlab','Moeite met gram, kilogram of milliliter? Oefen het omrekenen bij Meten en eenheden.']],
@@ -2197,7 +1897,7 @@ GEN.emod=(sup,niv)=>{
       view:()=>vSVG(wireSVG({l0:nl(l0,2)+' m',dl:nl(dlmm)+' mm',m:m+' kg',stretch:.15}),cap('E = σ / ε'))}; }
   const {l0,d,m}=pick(emodCombis(met,'dl')), F=m*G, A=Math.PI*(d/2000)**2, s=F/A, eps=s/E, dl=eps*l0;
   const steps=[]; if(sup!=='none') steps.push(nf('Bereken σ',[sciF('s','σ =',s,'Pa',{aria:'spanning'})],{hint:`σ = F / A met F = m · g en A = π r². ${sciTip}`,why:`σ = ${nl(F,1)} / ${sci(A,3)} = ${sci(s,3)} Pa`}),nf('Bereken ε',[sciF('e','ε =',eps,'',{aria:'rek'})],{hint:`ε = σ / E, E(${met}) = ${sci(E,2)} Pa`,why:`ε = ${sci(s,3)} / ${sci(E,2)} = ${sci(eps,3)}`}));
-  steps.push(nf('Hoeveel rekt de draad uit?',[sciF('d','Δℓ =',dl*1000,'mm',{rel:.03,aria:'verlenging',show:nl(+(dl*1000).toPrecision(2)),msg:x=>nearRel(x,dl,.03)?'Dat is in meter; gevraagd in mm.':null})],{hint:'Δℓ = ε · ℓ₀',why:`Δℓ = ${sci(eps,3)} · ${nl(l0)} = ${sci(dl,2)} m = ${nl(+(dl*1000).toPrecision(2))} mm`}));
+  steps.push(nf('Hoeveel rekt de draad uit?',[sciF('d','Δℓ =',dl*1000,'mm',{rel:.05,aria:'verlenging',show:nl(+(dl*1000).toPrecision(2)),msg:x=>nearRel(x,dl,.03)?'Dat is in meter; gevraagd in mm.':null})],{hint:'Δℓ = ε · ℓ₀',why:`Δℓ = ${sci(eps,3)} · ${nl(l0)} = ${sci(dl,2)} m = ${nl(+(dl*1000).toPrecision(2))} mm`}));
   return {key:'d'+met+l0+d+m,label:`Uitrekken ${met}draad`,prompt:`<div class="ask">Een ${met}draad van ${nl(l0,1)} m met een diameter van ${nl(d,1)} mm. Je hangt er ${nl(m)} kg aan.</div><div class="big">Hoeveel mm rekt de draad uit?</div>`,steps,table:{t:'Tabel: elasticiteitsmodulus',h:eTable()},
     view:()=>vSVG(wireSVG({l0:nl(l0,1)+' m',dl:'?',m:nl(m)+' kg',stretch:.1}),cap('ε = σ / E en Δℓ = ε · ℓ₀'))};
 };
@@ -2321,7 +2021,7 @@ GEN.door=(sup,niv)=>{ const L=LEVELS.filter(l=>l.id!=='door'&&!l.extra&&l.niv.in
 const lvls=()=>LEVELS.filter(l=>l.niv.includes(NIV));
 const lvNum=l=>lvls().indexOf(l)+1;
 let MIX=Object.assign({types:LEVELS.filter(l=>l.id!=='door'&&l.niv.some(n=>n!=='onder')).slice(0,3).map(l=>l.id),support:'adapt',count:6},loadJ(APPID+'-mix',{}));
-let tab=APPCFG.start||'oefen', round=null, Q=null; const tally={ok:0,tot:0};
+let tab='verken', round=null, Q=null; const tally={ok:0,tot:0};
 
 /* ============================================================
    KLEINE BOUWSTENEN
@@ -2344,7 +2044,7 @@ function startRound(level){
   round.selfPred=null; tally.ok=0;tally.tot=0;setScore();
   if(loadJ(APPID+'-geenvoorspelling',0)){ startQuestion(); } else renderSelfPredict();
 }
-function renderSelfPredict(){ Q=null;
+function renderSelfPredict(){ Q=null; document.body.classList.remove('vraag-actief');
   const L=LEVELS.find(l=>l.id===round.level);
   left.innerHTML=`<section class="card" style="display:grid;gap:12px">
     <h2>${L?esc(L.title):'Eigen mix'}</h2>
@@ -2372,15 +2072,37 @@ function adapt(clean){ if(!round.adaptive) return ''; const i=SUPPORT.indexOf(ro
    VRAAG WEERGEVEN
    ============================================================ */
 function renderQuestion(){
+  document.body.classList.add('vraag-actief');
   const q=Q, L=LEVELS.find(l=>l.id===round.level);
   left.innerHTML=`<div class="qhead"><span>${L?lvNum(L)+'. '+esc(L.title):'Eigen mix'} · opgave ${round.i+1} van ${round.qs.length}${q.from?` · <b>${esc(q.from.title)}</b>`:''}</span>${supportDots()}<span class="grow"></span>${q.table?`<button class="link" id="tblbtn" type="button">${esc(q.table.t)}</button>`:''}<button class="link" id="stop">Stoppen</button></div>
     ${q.table?`<div class="card tblcard" id="tblbox" ${q.support==='full'?'':'hidden'}>${q.table.h}</div>`:''}
-    <div class="prompt">${q.prompt}</div>${q.steps.map((s,i)=>`<div id="wrap-${i}"></div>`).join('')}<div id="nextwrap"></div>`;
+    <div class="prompt">${q.prompt}</div>${q.steps.map((s,i)=>`<div id="wrap-${i}"></div>`).join('')}<div class="actions" id="voorwrap"><button class="btn sec" type="button" id="voor">▶ Doe alles voor</button><span class="small">Deze opgave telt dan niet als foutloos.</span></div><div id="nextwrap"></div>`;
+  $('#voor').onclick=doeVoor; toonVoor();
   $('#stop').onclick=()=>{Q=null;round=null;renderOefen();};
   if(q.table) $('#tblbtn').onclick=()=>{ const b=$('#tblbox'); b.hidden=!b.hidden; };
   for(let i=0;i<=q.si&&i<q.steps.length;i++) renderStep(i);
   if(q.done) renderNext();
   renderView();
+}
+/* ---------- Doe alles voor: de app maakt de opgave af, stap voor stap ---------- */
+let voorLoopt=null;                // de opgave die nu wordt voorgedaan
+function toonVoor(){ const w=$('#voorwrap'); if(!w) return; w.hidden=!!(Q&&Q.done); const b=$('#voor'); b.disabled=voorLoopt===Q; b.textContent=voorLoopt===Q?'Kijk mee …':'▶ Doe alles voor'; }
+async function doeVoor(){
+  const q=Q; if(!q||q.done||voorLoopt===q) return;
+  q.revealed=true; voorLoopt=q; toonVoor();
+  const wacht=ms=>new Promise(ok=>window.OefenlabAnimatie.timeout(ok,reduced?0:ms));
+  const actief=()=>Q===q&&tab==='oefen'&&!q.done;
+  try{
+    await wacht(300);
+    while(actief()){
+      const i=q.si, s=q.steps[i], wrap=$('#wrap-'+i), knop=v=>b=>b.dataset.v===v&&!b.disabled;
+      if(s.t==='choice'){ const r=[].concat(s.right), b=[...wrap.querySelectorAll('[data-v]')].find(x=>r.includes(x.dataset.v)&&!x.disabled); if(!b) return; b.click(); }
+      else if(s.t==='num'){ for(const f of s.fields){ const x=document.getElementById(`f-${i}-${f.id}`); x.value=f.show??fmtAns(f); x.dispatchEvent(new Event('input')); await wacht(700); if(!actief()) return; } wrap.querySelector('.chk').click(); }
+      else { for(const [k,r] of s.rows.entries()){ [...wrap.querySelectorAll(`[data-row="${k}"] .opt`)].find(knop(r.right))?.click(); await wacht(600); if(!actief()) return; } wrap.querySelector('.chk').click(); }
+      if(Q===q&&q.si===i) return;  // niet verder gekomen: de leerling kan het zelf afmaken
+      if(actief()) await wacht(3200);
+    }
+  } finally { if(voorLoopt===q) voorLoopt=null; if(Q===q) toonVoor(); }
 }
 function renderView(){ if(tab!=='oefen'||!Q) return; showView(Q.view?Q.view(Q):{html:'',cap:''}); }
 let VIEWTOK=0;
@@ -2462,14 +2184,14 @@ function stRows(s,i,wrap){
    AFRONDEN EN SAMENVATTING
    ============================================================ */
 function finish(){
-  const q=Q; q.done=true; const clean=!q.revealed&&q.mist===0;
+  const q=Q; q.done=true; toonVoor(); const clean=!q.revealed&&q.mist===0;
   round.results.push({q,clean,revealed:q.revealed,support:round.support}); tally.tot++; if(clean)tally.ok++; setScore();
   q.adapt=adapt(clean); renderView(); renderNext();
 }
 function renderNext(){
   const last=round.i===round.qs.length-1;
   const msg=Q.adapt==='up'?`<div class="fb good">Goed bezig! Bij de volgende opgave krijg je minder hulp: <b>${SUP_LABEL[round.support]}</b>.</div>`
-           :Q.adapt==='down'?`<div class="fb bad">Bij de volgende opgave krijg je weer meer hulp: <b>${SUP_LABEL[round.support]}</b>.</div>`:'';
+           :Q.adapt==='down'?`<div class="fb info">Bij de volgende opgave krijg je weer meer hulp: <b>${SUP_LABEL[round.support]}</b>.</div>`:'';
   $('#nextwrap').innerHTML=`${Q.extra?`<div class="card extra">${Q.extra}</div>`:''}${msg}<div class="actions" style="margin-top:10px"><button class="btn" id="next">${last?'Bekijk je resultaat':'Volgende opgave →'}</button></div>`;
   $('#next').onclick=()=>{ if(last){ round.finished=true; Q=null; renderOefen(); } else { round.i++; startQuestion(); } };
   window.OefenlabAnimatie.timeout(()=>$('#next')?.focus({preventScroll:true}),30);
@@ -2487,7 +2209,7 @@ function renderSummary(){
     else { cyc=`<div class="fb bad">Je voorspelde ${sp} en maakte er ${clean} foutloos. Dat is niet erg: kijk wat goed ging en wat anders kan.</div>`; }
   }
   const nextL=L&&clean>=MASTER?lvls()[lvls().indexOf(L)+1]:null;
-  const verdict=!L?'':clean>=MASTER?`<div class="fb good"><b>Onderdeel gehaald!</b> ${nextL?`Ga door naar ${lvNum(nextL)}. ${esc(nextL.title)}.`:'Je hebt het hele leerpad gehaald.'}</div>`:`<div class="fb bad">Nog niet gehaald: je hebt ${MASTER} van de ${ROUND_LEN} opgaven foutloos nodig.</div>`;
+  const verdict=!L?'':clean>=MASTER?`<div class="fb good"><b>Onderdeel gehaald!</b> ${nextL?`Ga door naar ${lvNum(nextL)}. ${esc(nextL.title)}.`:'Je hebt het hele leerpad gehaald.'}</div>`:`<div class="fb info">Nog niet gehaald: je hebt ${MASTER} van de ${ROUND_LEN} opgaven foutloos nodig.</div>`;
   left.innerHTML=`<section class="card" style="display:grid;gap:14px"><h2>Resultaat${L?': '+esc(L.title):''}</h2>
     <div class="sumgrid"><div><b>${clean}</b>foutloos</div><div><b>${fix}</b>na verbeteren</div><div><b>${rev}</b>antwoord bekeken</div></div>${verdict}${cyc}
     <div class="reflect"><div><h3>Wat ging goed?</h3><ul>${good.length?[...new Set(good)].map(t=>`<li>${t}</li>`).join(''):'<li class="small">Nog niets foutloos. Begin met veel hulp: dat is prima.</li>'}</ul></div>
@@ -2503,19 +2225,19 @@ function renderSummary(){
    STARTPAGINA (LEERPAD)
    ============================================================ */
 function renderOefen(){
+  document.body.classList.toggle('vraag-actief',!!(round&&Q));
   if(round&&Q) return renderQuestion();
   if(round&&round.finished) return renderSummary();
   if(round&&!Q) return renderSelfPredict();
   const L=lvls(), P=PROG[NIV]||{}; const next=L.find(l=>!(P[l.id]&&P[l.id].mastered))||L[L.length-1];
   let lastG='';
   left.innerHTML=`<section class="card" style="display:grid;gap:12px">
-    <div><h2>Leerpad <span class="nivtag">${NIV_LABEL[NIV]}</span></h2><p class="hand" style="margin:.2em 0 0">Werk van boven naar beneden. Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder. Maak je een fout, dan krijg je weer meer hulp.</p></div>
+    <div><div class="kop"><h2>Leerpad <span class="nivtag">${NIV_LABEL[NIV]}</span></h2><details class="info"><summary aria-label="Hoe werkt het leerpad?"><span aria-hidden="true">?</span></summary><div><p>De drie stipjes laten zien hoeveel hulp je krijgt. Na 2 of 3 opgaven goed op rij krijg je minder hulp. Na een fout krijg je weer meer hulp.</p><p>Een ronde heeft ${ROUND_LEN} opgaven. Een onderdeel is gehaald bij ${MASTER} van de ${ROUND_LEN} foutloos. Kom je er niet uit? Kies <b>Doe alles voor</b>. Die opgave telt dan niet als foutloos.</p><p><b>De groene cirkel.</b> ${CYCLE_TXT}</p></div></details></div><p class="hand" style="margin:.2em 0 0">Werk van boven naar beneden. Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder. Maak je een fout, dan krijg je weer meer hulp.</p></div>
     <ol class="path">${L.map(l=>{const p=P[l.id]||{}; const head=l.g!==lastG?`<li class="ghead">${esc(l.g)}</li>`:''; lastG=l.g; return head+`<li class="${p.mastered?'mastered':''} ${l===next?'next':''}"><span class="lvnum">${p.mastered?'✓':lvNum(l)}</span>
       <div class="lvtxt"><b>${esc(l.title)}</b><div class="small">${l.desc}</div><div class="ex">${l.ex}</div></div>
       <div class="lvact"><button class="btn ${l===next?'':'sec'}" data-level="${l.id}">${p.best!=null?'Opnieuw':'Start'}</button><span class="small">${p.best!=null?`beste: ${p.best} van ${ROUND_LEN}`:'nog niet gedaan'}</span>
         ${l.id!=='door'?`<span class="lvlinks"><button class="link" type="button" data-go="uitleg" data-id="${l.id}">Uitleg</button><button class="link" type="button" data-go="verken" data-id="${l.id}">Vrij proberen</button></span>`:''}</div></li>`;}).join('')}</ol>
-    <p class="small" style="margin:0">Een ronde heeft ${ROUND_LEN} opgaven. Een onderdeel is gehaald bij ${MASTER} van de ${ROUND_LEN} foutloos. Je voortgang blijft bewaard in deze browser. Bij elk onderdeel vind je ook een <b>uitleg</b> en een lab om <b>vrij te proberen</b>.</p>
-    <details><summary class="small"><b>De groene cirkel</b>: waarom voorspel je eerst?</summary><p class="small" style="margin:.4em 0 0">${CYCLE_TXT}</p></details></section>
+    <p class="small" style="margin:0">Je voortgang blijft bewaard in deze browser. Bij elk onderdeel vind je ook een <b>uitleg</b> en een lab om <b>vrij te proberen</b>.</p></section>
   <details class="card settings" id="mixbox"><summary><b>Eigen mix</b> <span class="small">voor de docent: kies zelf de onderdelen en de hulp</span></summary>
     <div class="cols2" style="margin-top:12px">
       <fieldset><legend>Onderdelen</legend>${L.map(l=>`<label><input type="checkbox" data-t="${l.id}" ${MIX.types.includes(l.id)?'checked':''}><span>${esc(l.title)}</span></label>`).join('')}</fieldset>
@@ -2542,14 +2264,14 @@ function homeView(){ const h=APPCFG.home;
   if(h==='meet') return {html:`<div class="svgwrap">${ladderSVG('massa','kg','g')}</div>`,cap:`<div class="hand">Meten en rekenen: van kilogram naar gram is × 1000.</div>`};
   if(h==='gas') return {html:'<canvas class="gcan"></canvas>',cap:`<div class="hand">Gasdeeltjes botsen tegen de wand: dat is druk.</div>`,after:el=>new GasBox(el.querySelector('canvas'),{})};
   if(h==='cap') return {html:`<div class="svgwrap">${capSVG(1,'water')}</div>`,cap:`<div class="hand">Water kruipt omhoog in een dun buisje: capillaire werking.</div>`};
-  return {html:`<canvas class="pcan" role="img" aria-label="Deeltjesmodel" aria-describedby="caption"></canvas>`,cap:`<div class="hand">Alles om je heen is gemaakt van stoffen. Hier zie je water met suiker erin opgelost: de rode bolletjes met twee blauwe zijn watermoleculen, de witte bolletjes zijn suikermoleculen.</div>`,
+  return {html:`<canvas class="pcan" role="img" aria-label="Deeltjesmodel" aria-describedby="caption"></canvas>`,cap:`<div class="hand">Alles om je heen is gemaakt van stoffen. Hier zie je water met suiker erin opgelost: de rode bolletjes met twee kleine witte zijn watermoleculen, de grote witte bolletjes zijn suikermoleculen.</div>`,
   after:el=>new PBox(el.querySelector('canvas'),{fill:.85,s:10,dense:.2,groups:[{sp:'water',n:34,mode:'liquid'},{sp:'suiker',n:7,mode:'liquid'}]})}; }
 
 /* ============================================================
    TABBLADEN EN NIVEAU
    ============================================================ */
 const left=$('#left');
-function render(){ if(tab!=='uitleg'){ stopStap(); vplay(null); } if(tab==='oefen') renderOefen(); else if(tab==='verken') renderVerken(); else renderUitleg(); }
+function render(){ if(tab!=='uitleg') stopStap(); document.body.classList.toggle('vraag-actief',tab==='oefen'&&!!Q); if(tab==='oefen') renderOefen(); else if(tab==='verken') renderVerken(); else renderUitleg(); }
 for(const t of ['oefen','verken','uitleg']) $('#tab-'+t).onclick=()=>{ stopStap(); tab=t; paintTabs(); render(); };
 function setNiv(n){ if(n===NIV) return; NIV=n; saveJ(APPID+'-niveau',NIV); round=null; Q=null; stopStap(); tally.ok=tally.tot=0; setScore(); paintNiv(); render(); }
 function paintNiv(){ document.querySelectorAll('#niv button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.n===NIV));
@@ -2964,7 +2686,7 @@ function filterZoomSVG(t){
   const holes=[40,95,150,205,260], yM=130;
   const small=[[30,10],[70,40],[110,0],[150,30],[190,15],[230,45],[270,5],[60,70],[200,80],[130,60]].map(([x,y0],i)=>{ const hx=holes[i%holes.length]; const p=Math.min(1,Math.max(0,t*1.6-i*.05)); const y=lerp(y0+20,250,p); const xx=y<yM-8?lerp(x,hx,Math.min(1,Math.max(0,(y-y0-20)/(yM-y0-28)))):hx; return [xx,y]; });
   const big=[[70,30],[180,20],[250,50]].map(([x,y0],i)=>[x,Math.min(yM-26,y0+20+t*180)]);
-  const w=(x,y)=>`<g transform="translate(${x},${y})"><circle r="7" fill="#d83a3a" stroke="#1d211c" stroke-width="1.4"/><circle cx="-7" cy="-5" r="4" fill="#4a84d6" stroke="#1d211c" stroke-width="1"/><circle cx="7" cy="-5" r="4" fill="#4a84d6" stroke="#1d211c" stroke-width="1"/></g>`;
+  const w=(x,y)=>`<g transform="translate(${x},${y})"><circle r="7" fill="#d83a3a" stroke="#1d211c" stroke-width="1.4"/><circle cx="-7" cy="-5" r="4" fill="#fff" stroke="#1d211c" stroke-width="1"/><circle cx="7" cy="-5" r="4" fill="#fff" stroke="#1d211c" stroke-width="1"/></g>`;
   const k=(x,y)=>`<g transform="translate(${x},${y})">${[[0,0],[12,0],[-12,0],[6,10],[-6,10],[6,-10],[-6,-10]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="6.5" fill="#f29a3a" stroke="#1d211c" stroke-width="1.2"/>`).join('')}</g>`;
   let mem=`<rect x="0" y="${yM-6}" width="300" height="12" fill="#e9e3d2" stroke="var(--ink)" stroke-width="1.5"/>`; holes.forEach(h=>mem+=`<rect x="${h-9}" y="${yM-7}" width="18" height="14" fill="var(--card)"/>`);
   return `<svg viewBox="0 0 300 270" role="img" aria-label="filter van dichtbij">${mem}${small.map(([x,y])=>w(x,y)).join('')}${big.map(([x,y])=>k(x,y)).join('')}
@@ -3542,10 +3264,10 @@ GEN.ev=(sup,niv)=>GEN_EH0(sup,niv,pick(['v','v','cyl','dompel','doos']));
    ONDERDELEN: bij elk onderdeel van het leerpad een uitleg en een vrij lab
    ============================================================ */
 const LABFN={vw:[labVeilig,'Stel de brander in, of lees een chemiekaart.'],re:[labProef,'Doe een proefje en beslis: is het een chemische reactie?'],
- sf:[labScheid,'Kies een mengsel en probeer een scheidingsmethode. Rechts zie je de deeltjes.'],se:[labScheid,'Kies een mengsel en probeer een scheidingsmethode. Rechts zie je de deeltjes.'],sk:[labScheid,'Kies een mengsel en probeer een scheidingsmethode. Rechts zie je de deeltjes.'],
+ sf:[labScheid,'Kies een mengsel en probeer een scheidingsmethode. In het beeld zie je ook de deeltjes.'],se:[labScheid,'Kies een mengsel en probeer een scheidingsmethode. In het beeld zie je ook de deeltjes.'],sk:[labScheid,'Kies een mengsel en probeer een scheidingsmethode. In het beeld zie je ook de deeltjes.'],
  em:[labEenheden,'Typ een getal en kies de eenheden.'],ev:[labEenheden,'Typ een getal en kies de eenheden.'],eig:[labEig,'Doe proefjes met een stof, of raad een geheime stof.'],fa:[labFasen,'Verander de temperatuur en kijk wat de moleculen doen.'],
  zm:[labDeeltjes,'Doe stoffen in het bakje. Zuivere stof of mengsel? Homogeen of heterogeen?'],kt:[labFase,'Verwarm een stof en kijk naar de deeltjes en de grafiek.'],
- mg:[labMeng,'Maak een mengsel. Roer, schud of laat staan. Rechts zie je de deeltjes.'],sch:[labScheid,'Kies een mengsel en probeer een scheidingsmethode. Rechts zie je de deeltjes.'],
+ mg:[labMeng,'Maak een mengsel. Roer, schud of laat staan. In het beeld zie je ook de deeltjes.'],sch:[labScheid,'Kies een mengsel en probeer een scheidingsmethode. In het beeld zie je ook de deeltjes.'],
  co:[labCap,'Kies een vloeistof en maak het buisje dunner of dikker.'],gasv:[labGas,'Verwarm, pers samen of pomp gas bij. Wat doet de druk?'],
  eh:[labEenheden,'Typ een getal en kies de eenheden.'],pc:[labProcent,'Meng zelf en kijk wat er met het percentage gebeurt.'],rho:[labDicht,'Drijft het, zweeft het of zinkt het? Of meet zelf een blokje op.'],
  rek:[labTrek,'Hang massa aan een draad: spanning, rek en breken.'],spa:[labTrek,'Hang massa aan een draad: spanning, rek en breken.'],emod:[labTrek,'Hang massa aan een draad: spanning, rek en breken.'],
@@ -3571,10 +3293,16 @@ function wireNav(){ document.querySelectorAll('[data-nav]').forEach(b=>b.onclick
 function siteNav(){ const S=window.SITE_NAV; if(!S) return ''; return `<nav class="bottom">${S.prev?`<a class="navbtn" href="${S.prev.href}">← ${esc(S.prev.t)}</a>`:'<span></span>'}${S.next?`<a class="navbtn primary" href="${S.next.href}">${esc(S.next.t)} →</a>`:''}</nav>`; }
 
 /* ---------- VRIJ PROBEREN ---------- */
-function renderVerken(){ vplay(null);
+/* achter het ?-knopje: wat je in het beeld ziet (en wat niet) */
+const BEELDINFO={
+ stoffenlab:'<p>In een deeltjesbeeld zie je maar een paar deeltjes, heel sterk vergroot. In het echt zijn het er heel veel meer.</p><p>De kleuren zijn een afspraak. Losse deeltjes hebben geen kleur. Bij water is het zuurstofatoom rood en zijn de twee waterstofatomen wit.</p><p>Een korrel zand of een druppel olie bestaat zelf uit heel veel deeltjes. Daarom is die groter getekend.</p>',
+ scheidingslab:'<p>Je ziet de opstelling en je zoomt in op de deeltjes. De deeltjes zijn heel sterk vergroot.</p><p>De kleuren zijn een afspraak. Bij water is het zuurstofatoom rood en zijn de twee waterstofatomen wit.</p>',
+ deeltjeslab:'<p>De tekeningen zijn modellen. Ze laten zien welke deeltjes er zijn en hoeveel, niet hoe een atoom er echt uitziet.</p><p>De kleuren en de afstanden zijn niet echt.</p>',
+ gaslab:'<p>Elk bolletje is een gasdeeltje. In het echt zijn het er heel veel meer en zijn ze heel veel kleiner.</p><p>Hoe vaker en harder de deeltjes tegen de wand botsen, hoe hoger de druk.</p>'};
+function renderVerken(){
   const L=curPart(), [fn,d]=LABFN[L.id]||LABFN[ONDER_ALIAS[L.id]]||[labMeng,''];
   left.innerHTML=`<section class="card" style="display:grid;gap:12px"><div class="parthead"><h2>Vrij proberen</h2>${partSelect()}</div>
-    <p style="margin:0"><b>${lvNum(L)}. ${esc(L.title)}.</b> ${d} <span class="small">Hier zijn geen opgaven en geen score.</span></p>
+    <div class="kop"><p style="flex:1 1 12em"><b>${lvNum(L)}. ${esc(L.title)}.</b> ${d} <span class="small">Hier zijn geen opgaven en geen score.</span></p>${BEELDINFO[APPID]?`<details class="info"><summary aria-label="Wat zie je in het beeld?"><span aria-hidden="true">?</span></summary><div>${BEELDINFO[APPID]}</div></details>`:''}</div>
     <div id="labui" style="display:grid;gap:12px"></div><div class="actions golinks">${crossLinks(L,'verken')}</div>${moreLinks(ONDER_ALIAS[L.id]||L.id)}</section>${bottomNav()}`;
   $('#partsel').onchange=e=>{ setCur(e.target.value); renderVerken(); };
   wireGo(left); wireNav(); fn($('#labui'));
@@ -3583,27 +3311,27 @@ function renderVerken(){ vplay(null);
 /* ---------- UITLEG: stap voor stap + samenvatting ---------- */
 let STAP=Object.assign({i:0},loadJ(APPID+'-stap',{})), STAP_PLAY=false, STAP_END=false, stapTimer=null;
 function stopStap(){ STAP_PLAY=false; window.OefenlabAnimatie.clear(stapTimer); }
-const ICON={play:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>',pause:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>',
- replay:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V2L7 6l5 4V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z" fill="currentColor"/></svg>'};
-/* de knop in het beeld: afspelen, pauze, opnieuw */
-function vplay(state){ const b=$('#vplay'); if(!b) return; if(!state){ b.hidden=true; return; } b.hidden=false; b.dataset.state=state; b.innerHTML=ICON[state];
-  const lab={play:'Uitleg afspelen',pause:'Pauze',replay:'Uitleg opnieuw afspelen'}[state]; b.setAttribute('aria-label',lab); b.title=lab; }
+/* de knop onder de stap: afspelen, pauze, opnieuw */
+function vplay(state){ const b=$('#wplay'); if(!b) return; b.dataset.state=state; b.textContent={play:'▶ Speel alles af',pause:'⏸ Pauze',verder:'▶ Verder',replay:'↺ Speel opnieuw af'}[state]; }
 function renderUitleg(){
+  const focus=left.contains(document.activeElement)&&(document.activeElement.id||document.activeElement.dataset.k&&'stip');
   const L=curPart(), W=buildWalks(), steps=W[L.id]||W[ONDER_ALIAS[L.id]]||(EXTRA_WALKS[L.id]?EXTRA_WALKS[L.id]():[]); const n=steps.length; STAP.i=Math.max(0,Math.min(STAP.i||0,n-1)); saveJ(APPID+'-stap',STAP);
   const i=STAP.i, s=steps[i]; let st=0; for(let k=i;k>=0;k--) if(steps[k].clr||k===0){ st=k; break; }
   const lines=steps.slice(st,i+1).flatMap((x,k)=>[].concat(x.c||[]).map(c=>({c,now:st+k===i})));
   const last=i===n-1;
-  left.innerHTML=`<section class="card" style="display:grid;gap:10px"><div class="parthead"><h2>Uitleg</h2>${partSelect()}</div>
-     <div class="stapkop"><span>${lvNum(L)}. ${esc(L.title)}</span><span>stap ${i+1} van ${n}</span></div>
-     <div class="dots" aria-hidden="true">${steps.map((_,k)=>`<button type="button" class="dot2 ${k===i?'on':k<i?'done':''}" data-k="${k}" tabindex="-1" aria-label="stap ${k+1}"></button>`).join('')}</div>
-     <div aria-live="polite"><h3><span class="num">${i+1}</span><span>${esc(s.h)}</span></h3><p class="stappar">${s.p}</p></div>
-     <div class="actions stapnav"><button class="btn sec" id="sprev" type="button" ${i===0?'disabled':''}>◀ Vorige</button><button class="btn" id="snext" type="button" ${last?'disabled':''}>Volgende ▶</button></div>
-     <p class="small" style="margin:0">Met de knop rechtsboven in het beeld speel je de hele uitleg achter elkaar af. Pijltjestoetsen werken ook.</p>
+  left.innerHTML=`<section class="card walk"><div class="parthead"><h2>Uitleg</h2>${partSelect()}</div>
+     <div class="wprog"><span>Stap ${i+1} van ${n}</span><span class="wdots">${steps.map((x,k)=>`<button type="button" class="dot2 ${k===i?'on':k<i?'done':''}" data-k="${k}" aria-label="Stap ${k+1}: ${esc(x.h)}"${k===i?' aria-current="step"':''}></button>`).join('')}</span></div>
+     <div class="wstep" aria-live="polite"><h3><span class="num">${i+1}</span><span>${esc(s.h)}</span></h3><p class="stappar">${s.p}</p></div>
+     <div class="actions stapnav"><button class="btn sec" id="sprev" type="button" ${i===0?'disabled':''}>← Vorige</button><button class="btn" id="snext" type="button" ${last?'disabled':''}>Volgende →</button><button class="btn sec" id="wplay" type="button">▶ Speel alles af</button></div>
+     <p class="small" style="margin:0">Pijltjestoetsen werken ook.</p>
      ${last?`<div class="fb good" style="margin:0"><b>Klaar met de uitleg.</b> Probeer het nu zelf of ga oefenen.</div><div class="actions golinks">${crossLinks(L,'uitleg-end')}</div>${moreLinks(ONDER_ALIAS[L.id]||L.id)}`:`<div class="actions golinks">${crossLinks(L,'uitleg')}</div>`}</section>
    ${SAMV[ONDER_ALIAS[L.id]||L.id]?`<details class="card sam" ${loadJ(APPID+'-samopen',0)?'open':''}><summary><b>Samenvatting</b> <span class="small">alles van dit onderdeel op een rij</span></summary><div class="uitleg" style="display:grid;gap:8px;margin-top:8px">${SAMV[ONDER_ALIAS[L.id]||L.id]()}</div></details>`:''}
    ${bottomNav()}`;
   $('#partsel').onchange=e=>{ stopStap(); setCur(e.target.value); renderUitleg(); };
   left.querySelectorAll('.dot2').forEach(b=>b.onclick=()=>{ stopStap(); STAP.i=+b.dataset.k; renderUitleg(); });
+  $('#wplay').onclick=onVplay;
+  // de kaart wordt opnieuw getekend: houd de focus op dezelfde knop
+  if(focus){ let f=focus==='stip'?left.querySelector('.dot2.on'):document.getElementById(focus); if(f&&f.disabled) f=$('#wplay'); f&&f.focus({preventScroll:true}); }
   $('#sprev').onclick=()=>{ stopStap(); STAP.i--; renderUitleg(); };
   $('#snext').onclick=()=>{ stopStap(); STAP.i++; renderUitleg(); };
   const sam=left.querySelector('details.sam'); if(sam) sam.ontoggle=()=>saveJ(APPID+'-samopen',sam.open?1:0);
@@ -3630,17 +3358,16 @@ function renderUitleg(){
 }
 function onVplay(){
   if(OefenlabAnimatie.paused){OefenlabAnimatie.pause(false);vplay(STAP_PLAY?'pause':'play');return;}
-  const st=$('#vplay').dataset.state;
-  if(st==='pause'){OefenlabAnimatie.pause(true);vplay('play');return;}
+  const st=$('#wplay').dataset.state;
+  if(st==='pause'){OefenlabAnimatie.pause(true);vplay('verder');return;}
   if(st==='replay')STAP.i=0;STAP_PLAY=true;renderUitleg();
 }
 document.addEventListener('keydown',e=>{ if(tab!=='uitleg'||/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) return;
-  if(e.key==='ArrowRight'){ const b=$('#snext'); if(b&&!b.disabled){ b.click(); $('#snext')?.focus(); } } if(e.key==='ArrowLeft'){ const b=$('#sprev'); if(b&&!b.disabled){ b.click(); $('#sprev')?.focus(); } } });
+  if(e.key==='ArrowRight'){ const b=$('#snext'); if(b&&!b.disabled) b.click(); } if(e.key==='ArrowLeft'){ const b=$('#sprev'); if(b&&!b.disabled) b.click(); } });
 /* rechtstreeks openen vanuit een ander lab of het Toetslab: ?onderdeel=fa&tab=uitleg */
 (()=>{ const U=new URLSearchParams(location.search), o=U.get('onderdeel'), t=U.get('tab');
   if(o&&LEVELS.some(l=>l.id===o)){ const L=LEVELS.find(l=>l.id===o); if(!L.niv.includes(NIV)) NIV=L.niv[0]; CUR=o; saveJ(APPID+'-onderdeel',o); STAP.i=0; }
-  if(o&&!t&&APPCFG.start) tab='oefen';
-  if(['oefen','verken','uitleg'].includes(t)){ tab=t; document.querySelectorAll('nav.tabs button').forEach(b=>b.setAttribute('aria-selected',b.id==='tab-'+t)); } })();
+  const TABS={oefen:'oefen',oefenen:'oefen',verken:'verken',vrij:'verken','vrij-proberen':'verken',uitleg:'uitleg'}; tab=TABS[t]||tab; })();
 
 /* ============================================================
    MEETLAB: CHEMISCH REKENEN
@@ -5100,14 +4827,12 @@ EXTRA_WALKS.oopl=()=>[
   {h:'PLUS: alcohol als oplosmiddel',p:'Niet elke stof lost op in water. <b>Jodium</b> en <b>balpeninkt</b> lossen wel op in <b>alcohol</b>. Water en alcohol zijn allebei een <b>oplosmiddel</b>.',v:()=>vPair(oplGlas('jodium','water'),oplGlas('jodium','alcohol'),cap('Jodium: niet in water, wel in alcohol.'))},
 ];
 
-$('#vplay').onclick=onVplay;
 paintNiv(); paintTabs(); render();
 window.SL={GEN,LEVELS,num,sci};
 OefenlabAnimatie.restart=()=>{if(tab==='uitleg'){STAP.i=0;renderUitleg();}else render();};
 </script>
 <script type="module" src="../gedeeld/ruimte-apps.js" data-ruimte-app="stoffen"></script>
 <script src="../gedeeld/uitleg-animatie.js"></script>
-
 <script src="../terug.js" defer></script>
 </body>
 </html>

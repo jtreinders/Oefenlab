@@ -9,9 +9,8 @@ Nodig: Python 3. Voor de tests ook Node met Playwright en Chromium.
 | `src/shell.html` | Het HTML-geraamte. `/*CSS*/` en `/*JS*/` worden ingevuld. |
 | `src/*.js` | De broncode. Volgorde (zie `jsfiles` in `build.py`): viz, zoom, apps, items1–3, core, verken, uitleg, stap, walks, items4, onderdeel, rekenen, concentratie, deeltjes, deel3d, onderbouw. |
 | `src/ghs.js`, `src/fotos.js` | Pictogrammen en foto's als data-URI. Alleen het Stoffenlab krijgt ze; de andere labs krijgen lege objecten. |
-| `src/extra.css`, `audit.css`, `theme.css` | Stijl bovenop de site-stijl. |
+| `src/lab-extra.css` | Alleen de opmaak die bij deze labs hoort. De rest komt uit `site/gedeeld/oefenlab.css` en `lab.css`. |
 | `oefenlab.css` | Kopie van de site-stijl (alleen voor de losse versie). |
-| `ref/massa.css` | Basisstijl van het Massalab (andere app), gebruikt als onderlaag. |
 | `tests/` | Testscripts (Playwright). |
 
 ## Waar je wat aanpast

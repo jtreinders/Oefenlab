@@ -160,7 +160,7 @@ svg.groeit .weer,svg.geoogst .weer{opacity:1}
   background-image:linear-gradient(90deg,transparent 46px,rgba(208,70,60,.45) 46px,rgba(208,70,60,.45) 48px,transparent 48px),
                    repeating-linear-gradient(transparent 0 27px,rgba(80,120,180,.18) 27px 28px);
   padding:22px 26px 22px 64px}
-.blad h1{font-family:var(--font-hand);font-size:2.3rem;margin:0 0 4px;line-height:1.05}
+.blad h1,.blad h2{font-family:var(--font-hand);font-size:2.3rem;margin:0 0 4px;line-height:1.05}
 .blad .sluit{position:absolute;top:10px;right:12px}
 .verslag{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px;margin-top:12px}
 .verslag .card{background:color-mix(in srgb,var(--card) 92%,transparent)}
@@ -1319,7 +1319,7 @@ function open(html, smal) { const b = $('blad'); b.className = 'blad schrift' + 
 function sluit() { $('venster').hidden = true; }
 function startScherm() {
   const bew = laad();
-  open(`<h1>${SC.naam}: ${SC.ondertitel}</h1>
+  open(`<h2>${SC.naam}: ${SC.ondertitel}</h2>
     <p class="hand">Kun jij het bedrijf 25 jaar overeind houden, en is er dan een opvolger?</p>
     <p>Jij bent het gezin ${SC.familienaam}, met een gemengd bedrijf op ${SC.plaats}. Je hebt 60 hectare klei en ${SC.startKoeien} melkkoeien. Het weer, de prijzen op de wereldmarkt en de regels uit Den Haag en Brussel kun je niet zelf bepalen. Wat je wel kiest: wat je teelt, waarin je investeert, hoeveel je leent en wie er meewerkt.</p>
     <div class="stappen">
@@ -1334,7 +1334,7 @@ function startScherm() {
   if (bew) $('kVerder').onclick = () => { s = bew; fase = 'plan'; sluit(); alles(); toonNieuws(); };
 }
 function uitlegScherm() {
-  open(`<button class="btn sec klein sluit" data-sluit>Sluiten</button><h1>Hoe werkt het?</h1><div class="verslag">
+  open(`<button class="btn sec klein sluit" data-sluit>Sluiten</button><h2>Hoe werkt het?</h2><div class="verslag">
     <div class="card"><h3>Percelen</h3><p>Je hebt 12 percelen van 5 hectare. Akkerbouw (tarwe, bieten, pootaardappelen, uien) verkoop je. Grasland en snijmaïs zijn voer voor je koeien. Een bloemrand levert subsidie en natuurpunten op.</p></div>
     <div class="card"><h3>Vruchtwisseling</h3><p>Zet je te vaak aardappelen of uien op hetzelfde perceel, dan krijg je ziektes en aaltjes in de grond (30% minder oogst). Tarwe is een rustgewas.</p></div>
     <div class="card"><h3>Koeien</h3><p>Melk is je vaste inkomen, maar de melkprijs schommelt. Koeien hebben voer nodig (eigen land of bijkopen), maken mest (afvoeren kost geld) en stoten ammoniak uit (stikstof).</p></div>
@@ -1344,7 +1344,7 @@ function uitlegScherm() {
   </div><div class="knoppen"><button class="btn" data-sluit data-focus>Verder spelen</button></div>`);
 }
 function weetjesScherm() {
-  open(`<button class="btn sec klein sluit" data-sluit>Sluiten</button><h1>Weetjes</h1><div class="verslag">
+  open(`<button class="btn sec klein sluit" data-sluit>Sluiten</button><h2>Weetjes</h2><div class="verslag">
     <div class="card"><h3>Groninger klei</h3><p>Noord-Groningen heeft zware, vruchtbare zeeklei. Die grond is ontstaan door de zee, en de dorpen liggen op wierden: heuvels die mensen opwierpen tegen het water.</p></div>
     <div class="card"><h3>Pootaardappelen</h3><p>Nederland is wereldwijd de grootste exporteur van pootaardappelen. Die worden in andere landen geplant om er weer aardappelen van te telen.</p></div>
     <div class="card"><h3>Kop-hals-romp</h3><p>De typische Groninger boerderij: een woonhuis (kop), een smal tussenstuk (hals) en een enorme schuur (romp) onder één groot dak.</p></div>
@@ -1365,7 +1365,7 @@ function toonNieuws() {
     if (x.soort === 'nu') return `<div class="nieuws" style="border-color:var(--bad)"><b>Vanaf nu: ${R.titel}</b><br>${R.effect}</div>`;
     return `<div class="nieuws" style="border-color:var(--green)"><b>Afgelopen: ${R.titel}</b><br>Deze regel geldt niet meer.</div>`;
   }).join('');
-  open(`<p class="hand" style="margin:0">Jaar ${s.jaar} · nieuws uit Den Haag en Brussel</p><h1>Nieuwe regels</h1>${items}
+  open(`<p class="hand" style="margin:0">Jaar ${s.jaar} · nieuws uit Den Haag en Brussel</p><h2>Nieuwe regels</h2>${items}
     <div class="knoppen"><button class="btn" id="kOk" data-focus>Begrepen</button></div>`, true);
   $('kOk').onclick = () => { bewaar(); sluit(); alles(); toonKeuze(); };
 }
@@ -1373,7 +1373,7 @@ function toonKeuze() {
   if (!s.keuze) return;
   const k = B.KEUZES.find(x => x.id === s.keuze.id);
   const p = s.keuze.persoon != null ? s.familie[s.keuze.persoon] : null;
-  open(`<p class="hand" style="margin:0">Jaar ${s.jaar} · een beslissing</p><h1>${k.titel}</h1><p class="keuzetekst">${k.tekst.replace('{naam}', p ? esc(p.naam) : '')}</p>
+  open(`<p class="hand" style="margin:0">Jaar ${s.jaar} · een beslissing</p><h2>${k.titel}</h2><p class="keuzetekst">${k.tekst.replace('{naam}', p ? esc(p.naam) : '')}</p>
     <div class="knoppen"><button class="btn sec" id="kNee">${k.nee}</button><button class="btn" id="kJa">${k.ja}</button></div>`, true);
   $('kJa').onclick = () => { B.beslis(s, true); if (s.klaar) { eind(); return; } bewaar(); sluit(); alles(); };
   $('kNee').onclick = () => { B.beslis(s, false); bewaar(); sluit(); alles(); };
@@ -1414,7 +1414,7 @@ function verslag(R) {
   const regels = Object.entries(s.regel).filter(([k, r]) => r.status !== 'weg').map(([k, r]) => `<li>${SC.regels[k].titel}: <b>${r.status === 'actief' ? 'geldt nu' : 'vanaf jaar ' + r.ingang}</b></li>`).join('');
   const kinderen = s.familie.filter(p => p.kind).map(p => `<tr><td>${esc(p.naam)}</td><td class="n">wil boer worden: <b>${p.motivatie}</b></td></tr>`).join('');
   const tip = kiesTip(R);
-  open(`<p class="hand" style="margin:0">Jaarverslag</p><h1>Jaar ${R.jaar}: ${R.resultaat >= 0 ? 'winst ' + euro(R.resultaat) : 'verlies ' + euro(-R.resultaat)}</h1>
+  open(`<p class="hand" style="margin:0">Jaarverslag</p><h2>Jaar ${R.jaar}: ${R.resultaat >= 0 ? 'winst ' + euro(R.resultaat) : 'verlies ' + euro(-R.resultaat)}</h2>
     <div class="verslag">
       <div class="card"><h3>Weer</h3><div class="regenmeter">${weerIcoon(R.weer)}<div><b style="font-size:1.3rem">${SC.weer.namen[R.weer]}</b><br><span class="muted small">${['Prima groeiweer.', 'Weinig regen in het voorjaar: minder groei' + (s.bezit.beregening ? ', maar je kon beregenen.' : '.'), 'Een natte herfst: rooien ging moeizaam en een deel bleef in de grond.', 'Een hagelbui sloeg gewassen kapot.', 'Veel te veel regen: water bleef op het land staan.'][R.weer]}</span></div></div></div>
       <div class="card"><h3>${esc(R.gebeurtenis.titel)}</h3><p style="margin:.3em 0 0">${esc(R.gebeurtenis.tekst)}</p>${R.meldingen.map(m => `<p class="small" style="margin:.4em 0 0;color:var(--bad)">${esc(m)}</p>`).join('')}</div>
@@ -1482,7 +1482,7 @@ function eind() {
     <tr><td>Slechtste jaar</td><td class="n">${keuro(sc.slechtste)}</td><td class="n">${sahel ? euro(sahel.slechtste) : 'honger en schulden'}</td></tr>
     <tr><td>Vangnet bij een slecht jaar</td><td>bank, verzekering, EU-subsidie</td><td>vee verkopen, familie, lenen bij de handelaar</td></tr></table>
     <p class="small muted">${sahel ? 'De Sahel-cijfers komen uit jouw laatste spel van Boer in de Sahel.' : 'Speel ook Boer in de Sahel; dan staan hier jouw eigen cijfers.'}</p>`;
-  open(`<p class="hand" style="margin:0">${s.einde === 'tijd' ? 'Einde van het spel' : 'Na ' + s.geschiedenis.length + ' jaar'}</p><h1>${kop}</h1><p>${tekst}</p>
+  open(`<p class="hand" style="margin:0">${s.einde === 'tijd' ? 'Einde van het spel' : 'Na ' + s.geschiedenis.length + ' jaar'}</p><h2>${kop}</h2><p>${tekst}</p>
     <div class="score">
       <div>Vermogen<b>${keuro(sc.vermogen)}</b><span class="small muted">bezit min lening</span></div>
       <div>Gemiddeld per jaar<b>${keuro(sc.resultaat)}</b><span class="small muted">winst of verlies</span></div>

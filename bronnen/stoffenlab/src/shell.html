@@ -21,16 +21,15 @@
     <span class="score" id="score" aria-live="polite"></span>
     <span class="grow"></span>
     <div class="nivwrap"><span>niveau</span><div class="seg" id="niv" role="group" aria-label="Niveau"><button type="button" data-n="vmbo">vmbo</button><button type="button" data-n="havo">havo/vwo</button></div></div>
-    <nav class="tabs" role="tablist">
-      <button role="tab" id="tab-oefen" aria-selected="true">Oefenen</button>
-      <button role="tab" id="tab-verken" aria-selected="false">Vrij proberen</button>
-      <button role="tab" id="tab-uitleg" aria-selected="false">Uitleg</button>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" id="tab-oefen" aria-selected="false">Oefenen</button>
+      <button type="button" role="tab" id="tab-verken" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" id="tab-uitleg" aria-selected="false">Uitleg</button>
     </nav>
   </header>
   <div class="layout">
     <main class="left" id="left"></main>
     <aside class="viewer-card" aria-label="Afbeelding">
-      <button class="vplay" id="vplay" type="button" hidden></button>
       <div class="ol-uitleg-frame"><div id="view"></div>
       <div class="caption" id="caption" aria-live="polite"></div></div>
     </aside>
@@ -38,7 +37,6 @@
 </div>
 <script>
 /*JS*/
-$('#vplay').onclick=onVplay;
 paintNiv(); paintTabs(); render();
 window.SL={GEN,LEVELS,num,sci};
 OefenlabAnimatie.restart=()=>{if(tab==='uitleg'){STAP.i=0;renderUitleg();}else render();};
