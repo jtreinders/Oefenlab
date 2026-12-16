@@ -6,10 +6,10 @@ De interactieve anatomie is een oorspronkelijke onderwijsillustratie, geen medis
 - Hersenen: https://commons.wikimedia.org/wiki/File:Brain_human_sagittal_section.svg
 - Fysiologie: https://openstax.org/books/anatomy-and-physiology/pages/24-6-energy-and-heat-balance
 
-De volgende foto’s staan alleen in de lesuitleg. Afgeleide CC BY-SA-bestanden blijven individueel onder CC BY-SA 3.0 beschikbaar. Er is niet uitgesneden, alleen verkleind, zo nodig EXIF-georiënteerd en naar WebP omgezet. Geen externe afbeelding wordt rechtstreeks in de browser geladen.
+De volgende foto’s staan in de lesuitleg en bij de vernieuwde actieve detailweergaven onder Vrij proberen. Het zijn illustratieve voorbeelden, geen metingen uit de simulatie. Afgeleide CC BY-SA-bestanden blijven individueel onder CC BY-SA 3.0 beschikbaar. Er is niet uitgesneden, alleen verkleind, zo nodig EXIF-georiënteerd en naar WebP omgezet. Geen externe afbeelding wordt rechtstreeks in de browser geladen.
 
 ### kippenvel.webp
-- Kippenvel op een onderarm — Ildar Sagdejev (Specious) (CC BY-SA 3.0).
+- Kippenvel op een onderarm — Ildar Sagdejev (Specious) (CC BY-SA 3.0); de op Commons aangeboden versie heeft een contrastbewerking door Slashme.
 - Bron: https://commons.wikimedia.org/wiki/File:2003-09-17_Goose_bumps.jpg
 - Origineel: https://upload.wikimedia.org/wikipedia/commons/f/f1/2003-09-17_Goose_bumps.jpg
 - Licentie: https://creativecommons.org/licenses/by-sa/3.0/
@@ -34,3 +34,14 @@ De volgende foto’s staan alleen in de lesuitleg. Afgeleide CC BY-SA-bestanden 
 - Pixels: [1522, 650] → [960, 410].
 - SHA-256 origineel: cea0520a79d1f948a36fa2415584eff4ebaab325e332d9b1e45a4ec08f1c362f
 - SHA-256 WebP: 8b978cbad020d7e10b748ccdbb5b191980b3c1d91a22eaf0221533bed33415fc
+
+## Uitwerking detailweergaven (16 december 2026)
+
+De nieuwe anatomische doorsneden en animaties zijn originele onderwijsillustraties. De reactie wordt vergroot weergegeven om het proces herkenbaar te maken; de rekenwaarden uit het model blijven leidend. Er zijn geen beeldpixels of SVG-paden uit de onderstaande referenties overgenomen.
+
+- NIH/NIAID Visual & Medical Arts, Ryan Kissinger, [Skin Cross-Section (BioArt 677)](https://bioart.niaid.nih.gov/bioart/677), publiek domein: anatomie huidlagen, haarzakje en zweetklier.
+- AnthonyCaccese, [PilioerectionAnimation.gif](https://commons.wikimedia.org/wiki/File:PilioerectionAnimation.gif), CC BY-SA 4.0: bewegingsreferentie voor haarspiertje, haarstand en huidbultje; de GIF zelf is niet opgenomen.
+- OpenStax College, [515 Thermoregulation](https://commons.wikimedia.org/wiki/File:515_Thermoregulation.jpg), CC BY 3.0: vergelijking warmte/koude en huidvaten.
+- [Ashworth, figuur 2](https://doi.org/10.1113/EP093011): warmteafgifte via verdamping, niet via zichtbaar waterdampwolkje.
+- [McPhetres (2024)](https://pmc.ncbi.nlm.nih.gov/articles/PMC11391818/): menselijke piloerectie en huidtemperatuur; geen grote afzonderlijke warmtewinst toegekend in het model.
+- [Cramer e.a.](https://pmc.ncbi.nlm.nih.gov/articles/PMC9394784/): huiddoorbloeding en warmteoverdracht; droge warmtestroom hangt van het temperatuurverschil af.
