@@ -38,6 +38,7 @@ nav.tabs{margin-left:0}
 /* tabellen: geen hoofdletters, want g/cm³ wordt anders G/CM³ */
 .ctab th{font-size:.85rem;color:var(--muted);text-align:left;padding:4px 8px;border-bottom:2px solid var(--line)}
 .uitleg th,.prompt .kind{text-transform:none;letter-spacing:0}
+.prompt .kind::first-letter{text-transform:uppercase}
 /* onder aan de pagina: vorige en volgende */
 nav.bottom{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;margin-top:4px}
 .navbtn{display:inline-flex;align-items:center;min-height:44px;max-width:100%;padding:8px 14px;border:2px solid var(--line);border-radius:8px;background:var(--card);text-decoration:none;font:inherit;font-weight:700;color:var(--ink);cursor:pointer;text-align:left}
@@ -322,7 +323,7 @@ img.stoffoto.groot{width:auto;max-width:100%;max-height:100%;height:auto;aspect-
 <p><b>Leerpad.</b> Vmbo: één onderdeel (cohesie, adhesie, capillair). Havo/vwo: rek, spanning en elasticiteitsmodulus. Een ronde is 6 opgaven; 5 foutloos is gehaald. De hulp past zich aan. Onder <i>Eigen mix</i> kiest u zelf de onderdelen en de hulp.</p>
 <p><b>Waarden.</b> E-moduli (Pa): lood 1,6·10¹⁰, aluminium 7,0·10¹⁰, koper 1,2·10¹¹, ijzer 2,1·10¹¹, wolfraam 4,1·10¹¹. Afgeronde waarden; in Binas kunnen ze iets afwijken. Treksterkte (Pa): koper 2,1·10⁸, aluminium 9,0·10⁷ (zacht aluminium), messing 4,9·10⁸, staal 5,0·10⁸. In de E-modulusvragen blijft de spanning onder de helft van de treksterkte. Voor lood, ijzer en wolfraam gebruikt het lab daarvoor voorzichtige richtwaarden (1,5·10⁷, 2,1·10⁸ en 1,0·10⁹ Pa). Zo blijft de draad heel en in het elastische gebied, waar E = σ / ε geldt.</p>
 <p><b>Model in Vrij proberen.</b> De draad is 2,0 m lang. De uitrekking is sterk vergroot getekend. Boven de treksterkte breekt de draad; vloeien en insnoeren zitten niet in het model. Het capillaire buisje volgt de wet van Jurin voor water in glas: h ≈ 3 cm bij een diameter van 1 mm. Kwik zakt en krijgt een bolle rand.</p>
-<p><b>Rekenen.</b> g = 9,81 N/kg. Getallen worden goed gerekend binnen ongeveer 2 % (E binnen 3 %).</p>
+<p><b>Rekenen.</b> g = 9,81 N/kg. Getallen worden goed gerekend binnen ongeveer 2 % (E binnen 3 %, de uitrekking in mm binnen 5 %).</p>
 </div></details>
 </div>
 
@@ -1895,7 +1896,7 @@ GEN.emod=(sup,niv)=>{
       view:()=>vSVG(wireSVG({l0:nl(l0,2)+' m',dl:nl(dlmm)+' mm',m:m+' kg',stretch:.15}),cap('E = σ / ε'))}; }
   const {l0,d,m}=pick(emodCombis(met,'dl')), F=m*G, A=Math.PI*(d/2000)**2, s=F/A, eps=s/E, dl=eps*l0;
   const steps=[]; if(sup!=='none') steps.push(nf('Bereken σ',[sciF('s','σ =',s,'Pa',{aria:'spanning'})],{hint:`σ = F / A met F = m · g en A = π r². ${sciTip}`,why:`σ = ${nl(F,1)} / ${sci(A,3)} = ${sci(s,3)} Pa`}),nf('Bereken ε',[sciF('e','ε =',eps,'',{aria:'rek'})],{hint:`ε = σ / E, E(${met}) = ${sci(E,2)} Pa`,why:`ε = ${sci(s,3)} / ${sci(E,2)} = ${sci(eps,3)}`}));
-  steps.push(nf('Hoeveel rekt de draad uit?',[sciF('d','Δℓ =',dl*1000,'mm',{rel:.03,aria:'verlenging',show:nl(+(dl*1000).toPrecision(2)),msg:x=>nearRel(x,dl,.03)?'Dat is in meter; gevraagd in mm.':null})],{hint:'Δℓ = ε · ℓ₀',why:`Δℓ = ${sci(eps,3)} · ${nl(l0)} = ${sci(dl,2)} m = ${nl(+(dl*1000).toPrecision(2))} mm`}));
+  steps.push(nf('Hoeveel rekt de draad uit?',[sciF('d','Δℓ =',dl*1000,'mm',{rel:.05,aria:'verlenging',show:nl(+(dl*1000).toPrecision(2)),msg:x=>nearRel(x,dl,.03)?'Dat is in meter; gevraagd in mm.':null})],{hint:'Δℓ = ε · ℓ₀',why:`Δℓ = ${sci(eps,3)} · ${nl(l0)} = ${sci(dl,2)} m = ${nl(+(dl*1000).toPrecision(2))} mm`}));
   return {key:'d'+met+l0+d+m,label:`Uitrekken ${met}draad`,prompt:`<div class="ask">Een ${met}draad van ${nl(l0,1)} m met een diameter van ${nl(d,1)} mm. Je hangt er ${nl(m)} kg aan.</div><div class="big">Hoeveel mm rekt de draad uit?</div>`,steps,table:{t:'Tabel: elasticiteitsmodulus',h:eTable()},
     view:()=>vSVG(wireSVG({l0:nl(l0,1)+' m',dl:'?',m:nl(m)+' kg',stretch:.1}),cap('ε = σ / E en Δℓ = ε · ℓ₀'))};
 };
@@ -2074,12 +2075,33 @@ function renderQuestion(){
   const q=Q, L=LEVELS.find(l=>l.id===round.level);
   left.innerHTML=`<div class="qhead"><span>${L?lvNum(L)+'. '+esc(L.title):'Eigen mix'} · opgave ${round.i+1} van ${round.qs.length}${q.from?` · <b>${esc(q.from.title)}</b>`:''}</span>${supportDots()}<span class="grow"></span>${q.table?`<button class="link" id="tblbtn" type="button">${esc(q.table.t)}</button>`:''}<button class="link" id="stop">Stoppen</button></div>
     ${q.table?`<div class="card tblcard" id="tblbox" ${q.support==='full'?'':'hidden'}>${q.table.h}</div>`:''}
-    <div class="prompt">${q.prompt}</div>${q.steps.map((s,i)=>`<div id="wrap-${i}"></div>`).join('')}<div id="nextwrap"></div>`;
+    <div class="prompt">${q.prompt}</div>${q.steps.map((s,i)=>`<div id="wrap-${i}"></div>`).join('')}<div class="actions" id="voorwrap"><button class="btn sec" type="button" id="voor">▶ Doe alles voor</button><span class="small">Deze opgave telt dan niet als foutloos.</span></div><div id="nextwrap"></div>`;
+  $('#voor').onclick=doeVoor; toonVoor();
   $('#stop').onclick=()=>{Q=null;round=null;renderOefen();};
   if(q.table) $('#tblbtn').onclick=()=>{ const b=$('#tblbox'); b.hidden=!b.hidden; };
   for(let i=0;i<=q.si&&i<q.steps.length;i++) renderStep(i);
   if(q.done) renderNext();
   renderView();
+}
+/* ---------- Doe alles voor: de app maakt de opgave af, stap voor stap ---------- */
+let voorLoopt=null;                // de opgave die nu wordt voorgedaan
+function toonVoor(){ const w=$('#voorwrap'); if(!w) return; w.hidden=!!(Q&&Q.done); const b=$('#voor'); b.disabled=voorLoopt===Q; b.textContent=voorLoopt===Q?'Kijk mee …':'▶ Doe alles voor'; }
+async function doeVoor(){
+  const q=Q; if(!q||q.done||voorLoopt===q) return;
+  q.revealed=true; voorLoopt=q; toonVoor();
+  const wacht=ms=>new Promise(ok=>window.OefenlabAnimatie.timeout(ok,reduced?0:ms));
+  const actief=()=>Q===q&&tab==='oefen'&&!q.done;
+  try{
+    await wacht(300);
+    while(actief()){
+      const i=q.si, s=q.steps[i], wrap=$('#wrap-'+i), knop=v=>b=>b.dataset.v===v&&!b.disabled;
+      if(s.t==='choice'){ const r=[].concat(s.right), b=[...wrap.querySelectorAll('[data-v]')].find(x=>r.includes(x.dataset.v)&&!x.disabled); if(!b) return; b.click(); }
+      else if(s.t==='num'){ for(const f of s.fields){ const x=document.getElementById(`f-${i}-${f.id}`); x.value=f.show??fmtAns(f); x.dispatchEvent(new Event('input')); await wacht(700); if(!actief()) return; } wrap.querySelector('.chk').click(); }
+      else { for(const [k,r] of s.rows.entries()){ [...wrap.querySelectorAll(`[data-row="${k}"] .opt`)].find(knop(r.right))?.click(); await wacht(600); if(!actief()) return; } wrap.querySelector('.chk').click(); }
+      if(Q===q&&q.si===i) return;  // niet verder gekomen: de leerling kan het zelf afmaken
+      if(actief()) await wacht(3200);
+    }
+  } finally { if(voorLoopt===q) voorLoopt=null; if(Q===q) toonVoor(); }
 }
 function renderView(){ if(tab!=='oefen'||!Q) return; showView(Q.view?Q.view(Q):{html:'',cap:''}); }
 let VIEWTOK=0;
@@ -2161,7 +2183,7 @@ function stRows(s,i,wrap){
    AFRONDEN EN SAMENVATTING
    ============================================================ */
 function finish(){
-  const q=Q; q.done=true; const clean=!q.revealed&&q.mist===0;
+  const q=Q; q.done=true; toonVoor(); const clean=!q.revealed&&q.mist===0;
   round.results.push({q,clean,revealed:q.revealed,support:round.support}); tally.tot++; if(clean)tally.ok++; setScore();
   q.adapt=adapt(clean); renderView(); renderNext();
 }
@@ -2209,13 +2231,12 @@ function renderOefen(){
   const L=lvls(), P=PROG[NIV]||{}; const next=L.find(l=>!(P[l.id]&&P[l.id].mastered))||L[L.length-1];
   let lastG='';
   left.innerHTML=`<section class="card" style="display:grid;gap:12px">
-    <div><h2>Leerpad <span class="nivtag">${NIV_LABEL[NIV]}</span></h2><p class="hand" style="margin:.2em 0 0">Werk van boven naar beneden. Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder. Maak je een fout, dan krijg je weer meer hulp.</p></div>
+    <div><div class="kop"><h2>Leerpad <span class="nivtag">${NIV_LABEL[NIV]}</span></h2><details class="info"><summary aria-label="Hoe werkt het leerpad?"><span aria-hidden="true">?</span></summary><div><p>De drie stipjes laten zien hoeveel hulp je krijgt. Na 2 of 3 opgaven goed op rij krijg je minder hulp. Na een fout krijg je weer meer hulp.</p><p>Een ronde heeft ${ROUND_LEN} opgaven. Een onderdeel is gehaald bij ${MASTER} van de ${ROUND_LEN} foutloos. Kom je er niet uit? Kies <b>Doe alles voor</b>. Die opgave telt dan niet als foutloos.</p><p><b>De groene cirkel.</b> ${CYCLE_TXT}</p></div></details></div><p class="hand" style="margin:.2em 0 0">Werk van boven naar beneden. Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder. Maak je een fout, dan krijg je weer meer hulp.</p></div>
     <ol class="path">${L.map(l=>{const p=P[l.id]||{}; const head=l.g!==lastG?`<li class="ghead">${esc(l.g)}</li>`:''; lastG=l.g; return head+`<li class="${p.mastered?'mastered':''} ${l===next?'next':''}"><span class="lvnum">${p.mastered?'✓':lvNum(l)}</span>
       <div class="lvtxt"><b>${esc(l.title)}</b><div class="small">${l.desc}</div><div class="ex">${l.ex}</div></div>
       <div class="lvact"><button class="btn ${l===next?'':'sec'}" data-level="${l.id}">${p.best!=null?'Opnieuw':'Start'}</button><span class="small">${p.best!=null?`beste: ${p.best} van ${ROUND_LEN}`:'nog niet gedaan'}</span>
         ${l.id!=='door'?`<span class="lvlinks"><button class="link" type="button" data-go="uitleg" data-id="${l.id}">Uitleg</button><button class="link" type="button" data-go="verken" data-id="${l.id}">Vrij proberen</button></span>`:''}</div></li>`;}).join('')}</ol>
-    <p class="small" style="margin:0">Een ronde heeft ${ROUND_LEN} opgaven. Een onderdeel is gehaald bij ${MASTER} van de ${ROUND_LEN} foutloos. Je voortgang blijft bewaard in deze browser. Bij elk onderdeel vind je ook een <b>uitleg</b> en een lab om <b>vrij te proberen</b>.</p>
-    <details><summary class="small"><b>De groene cirkel</b>: waarom voorspel je eerst?</summary><p class="small" style="margin:.4em 0 0">${CYCLE_TXT}</p></details></section>
+    <p class="small" style="margin:0">Je voortgang blijft bewaard in deze browser. Bij elk onderdeel vind je ook een <b>uitleg</b> en een lab om <b>vrij te proberen</b>.</p></section>
   <details class="card settings" id="mixbox"><summary><b>Eigen mix</b> <span class="small">voor de docent: kies zelf de onderdelen en de hulp</span></summary>
     <div class="cols2" style="margin-top:12px">
       <fieldset><legend>Onderdelen</legend>${L.map(l=>`<label><input type="checkbox" data-t="${l.id}" ${MIX.types.includes(l.id)?'checked':''}><span>${esc(l.title)}</span></label>`).join('')}</fieldset>
@@ -3242,10 +3263,10 @@ GEN.ev=(sup,niv)=>GEN_EH0(sup,niv,pick(['v','v','cyl','dompel','doos']));
    ONDERDELEN: bij elk onderdeel van het leerpad een uitleg en een vrij lab
    ============================================================ */
 const LABFN={vw:[labVeilig,'Stel de brander in, of lees een chemiekaart.'],re:[labProef,'Doe een proefje en beslis: is het een chemische reactie?'],
- sf:[labScheid,'Kies een mengsel en probeer een scheidingsmethode. Rechts zie je de deeltjes.'],se:[labScheid,'Kies een mengsel en probeer een scheidingsmethode. Rechts zie je de deeltjes.'],sk:[labScheid,'Kies een mengsel en probeer een scheidingsmethode. Rechts zie je de deeltjes.'],
+ sf:[labScheid,'Kies een mengsel en probeer een scheidingsmethode. In het beeld zie je ook de deeltjes.'],se:[labScheid,'Kies een mengsel en probeer een scheidingsmethode. In het beeld zie je ook de deeltjes.'],sk:[labScheid,'Kies een mengsel en probeer een scheidingsmethode. In het beeld zie je ook de deeltjes.'],
  em:[labEenheden,'Typ een getal en kies de eenheden.'],ev:[labEenheden,'Typ een getal en kies de eenheden.'],eig:[labEig,'Doe proefjes met een stof, of raad een geheime stof.'],fa:[labFasen,'Verander de temperatuur en kijk wat de moleculen doen.'],
  zm:[labDeeltjes,'Doe stoffen in het bakje. Zuivere stof of mengsel? Homogeen of heterogeen?'],kt:[labFase,'Verwarm een stof en kijk naar de deeltjes en de grafiek.'],
- mg:[labMeng,'Maak een mengsel. Roer, schud of laat staan. Rechts zie je de deeltjes.'],sch:[labScheid,'Kies een mengsel en probeer een scheidingsmethode. Rechts zie je de deeltjes.'],
+ mg:[labMeng,'Maak een mengsel. Roer, schud of laat staan. In het beeld zie je ook de deeltjes.'],sch:[labScheid,'Kies een mengsel en probeer een scheidingsmethode. In het beeld zie je ook de deeltjes.'],
  co:[labCap,'Kies een vloeistof en maak het buisje dunner of dikker.'],gasv:[labGas,'Verwarm, pers samen of pomp gas bij. Wat doet de druk?'],
  eh:[labEenheden,'Typ een getal en kies de eenheden.'],pc:[labProcent,'Meng zelf en kijk wat er met het percentage gebeurt.'],rho:[labDicht,'Drijft het, zweeft het of zinkt het? Of meet zelf een blokje op.'],
  rek:[labTrek,'Hang massa aan een draad: spanning, rek en breken.'],spa:[labTrek,'Hang massa aan een draad: spanning, rek en breken.'],emod:[labTrek,'Hang massa aan een draad: spanning, rek en breken.'],
@@ -3271,10 +3292,16 @@ function wireNav(){ document.querySelectorAll('[data-nav]').forEach(b=>b.onclick
 function siteNav(){ const S=window.SITE_NAV; if(!S) return ''; return `<nav class="bottom">${S.prev?`<a class="navbtn" href="${S.prev.href}">← ${esc(S.prev.t)}</a>`:'<span></span>'}${S.next?`<a class="navbtn primary" href="${S.next.href}">${esc(S.next.t)} →</a>`:''}</nav>`; }
 
 /* ---------- VRIJ PROBEREN ---------- */
+/* achter het ?-knopje: wat je in het beeld ziet (en wat niet) */
+const BEELDINFO={
+ stoffenlab:'<p>In een deeltjesbeeld zie je maar een paar deeltjes, heel sterk vergroot. In het echt zijn het er heel veel meer.</p><p>De kleuren zijn een afspraak. Losse deeltjes hebben geen kleur. Bij water is het zuurstofatoom rood en zijn de twee waterstofatomen wit.</p><p>Een korrel zand of een druppel olie bestaat zelf uit heel veel deeltjes. Daarom is die groter getekend.</p>',
+ scheidingslab:'<p>Je ziet de opstelling en je zoomt in op de deeltjes. De deeltjes zijn heel sterk vergroot.</p><p>De kleuren zijn een afspraak. Bij water is het zuurstofatoom rood en zijn de twee waterstofatomen wit.</p>',
+ deeltjeslab:'<p>De tekeningen zijn modellen. Ze laten zien welke deeltjes er zijn en hoeveel, niet hoe een atoom er echt uitziet.</p><p>De kleuren en de afstanden zijn niet echt.</p>',
+ gaslab:'<p>Elk bolletje is een gasdeeltje. In het echt zijn het er heel veel meer en zijn ze heel veel kleiner.</p><p>Hoe vaker en harder de deeltjes tegen de wand botsen, hoe hoger de druk.</p>'};
 function renderVerken(){
   const L=curPart(), [fn,d]=LABFN[L.id]||LABFN[ONDER_ALIAS[L.id]]||[labMeng,''];
   left.innerHTML=`<section class="card" style="display:grid;gap:12px"><div class="parthead"><h2>Vrij proberen</h2>${partSelect()}</div>
-    <p style="margin:0"><b>${lvNum(L)}. ${esc(L.title)}.</b> ${d} <span class="small">Hier zijn geen opgaven en geen score.</span></p>
+    <div class="kop"><p style="flex:1 1 12em"><b>${lvNum(L)}. ${esc(L.title)}.</b> ${d} <span class="small">Hier zijn geen opgaven en geen score.</span></p>${BEELDINFO[APPID]?`<details class="info"><summary aria-label="Wat zie je in het beeld?"><span aria-hidden="true">?</span></summary><div>${BEELDINFO[APPID]}</div></details>`:''}</div>
     <div id="labui" style="display:grid;gap:12px"></div><div class="actions golinks">${crossLinks(L,'verken')}</div>${moreLinks(ONDER_ALIAS[L.id]||L.id)}</section>${bottomNav()}`;
   $('#partsel').onchange=e=>{ setCur(e.target.value); renderVerken(); };
   wireGo(left); wireNav(); fn($('#labui'));

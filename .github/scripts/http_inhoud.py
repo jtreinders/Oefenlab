@@ -16,6 +16,13 @@ TYPES = {'/': {'text/html'}, '/robots.txt': {'text/plain'},
 NS = '{http://www.sitemaps.org/schemas/sitemap/0.9}'
 
 
+def fragment(text, lengte=160):
+    """Kort, veilig uittreksel voor een foutmelding: titel en begin van de pagina, op één regel."""
+    titel = re.search(r'<title\b[^>]*>([^<]*)</title\s*>', text, re.I)
+    kaal = re.sub(r'\s+', ' ', re.sub(r'[^\x20-\x7e\u00a0-\uffff]', ' ', text)).strip()
+    return f"titel {titel.group(1).strip()[:80]!r}; begin {kaal[:lengte]!r}" if titel else f"begin {kaal[:lengte]!r}"
+
+
 def max_bytes(pad):
     """Alleen versie.json krijgt een ruimere, nog steeds begrensde body."""
     return MAX_MANIFEST_BYTES if urlsplit(pad).path == '/versie.json' else MAX_BYTES
@@ -38,9 +45,11 @@ def valideer(pad, content_type, data, method='GET', local=None, commit=None):
             raise ValueError('HTML ontvangen voor machinebestand')
         if mime == 'text/html' and expected_types:
             if not re.search(r'<html\b', text, re.I) or not re.search(r'<title\b[^>]*>[^<]+</title\s*>', text, re.I):
-                raise ValueError('Geen HTML-document met titel')
-            if pad == '/' and not all(marker in text for marker in ('Oefenlab', 'homepage.js', 'onderdelen.js')):
-                raise ValueError('Geen herkenbare Oefenlab-homepage')
+                raise ValueError(f'Geen HTML-document met titel ({len(data)} bytes; {fragment(text)})')
+            ontbreekt = [m for m in ('Oefenlab', 'homepage.js', 'onderdelen.js') if m not in text]
+            if pad == '/' and ontbreekt:
+                # Toon wat de server stuurde: zo is een tijdelijke fout- of parkeerpagina van de host te herkennen.
+                raise ValueError(f'Geen herkenbare Oefenlab-homepage (mist {", ".join(ontbreekt)}; {len(data)} bytes; {fragment(text)})')
         elif pad == '/robots.txt':
             directives = []
             for line in text.splitlines():
