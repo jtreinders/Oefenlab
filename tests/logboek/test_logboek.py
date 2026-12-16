@@ -11,7 +11,7 @@ from urllib.error import HTTPError
 from unittest.mock import MagicMock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'tools'))
-from logboek import HOSTS, PUBLIEK, bevestig, digest, haal_op, projecteer
+from logboek import HOSTS, PAUZES, PUBLIEK, bevestig, digest, haal_op, projecteer
 
 
 class LogboekTest(unittest.TestCase):
@@ -156,6 +156,36 @@ class LogboekTest(unittest.TestCase):
                 with self.assertRaises(HTTPError):
                     haal_op(host, 'lab.html', opener)
                 opener.open.assert_called_once()
+
+    def antwoorden(self, *inhoud):
+        opener, adres = MagicMock(), f'{HOSTS[0]}/lab.html'
+        lijst = []
+        for data in inhoud:
+            antwoord = MagicMock(url=adres, status=200)
+            antwoord.__enter__.return_value = antwoord
+            antwoord.read.return_value = data
+            lijst.append(antwoord)
+        opener.open.side_effect = lijst
+        return opener
+
+    def test_wachtpagina_wordt_opnieuw_opgehaald(self):
+        wacht = b'<!DOCTYPE html><html><head><title>One moment, please...</title></head></html>'
+        slaap = MagicMock()
+        self.assertEqual(haal_op(HOSTS[0], 'lab.html', self.antwoorden(wacht, wacht, b'lab'), slaap), b'lab')
+        self.assertEqual([c.args[0] for c in slaap.call_args_list], list(PAUZES[:2]))
+
+    def test_blijvende_wachtpagina_is_nooit_bewijs(self):
+        wacht = b'<title>One moment, please...</title>'
+        opener = self.antwoorden(*[wacht] * (len(PAUZES) + 1))
+        with self.assertRaisesRegex(ValueError, 'wachtpagina'):
+            haal_op(HOSTS[0], 'lab.html', opener, MagicMock())
+        self.assertEqual(opener.open.call_count, len(PAUZES) + 1)
+
+    def test_gewone_inhoud_wordt_niet_herhaald(self):
+        slaap = MagicMock()
+        opener = self.antwoorden(b'een ander bestand')
+        self.assertEqual(haal_op(HOSTS[0], 'lab.html', opener, slaap), b'een ander bestand')
+        slaap.assert_not_called()
 
     def test_gepubliceerde_datum_moet_bestaan(self):
         bevestigd, = self.publiceer([self.concept], [self.concept])
