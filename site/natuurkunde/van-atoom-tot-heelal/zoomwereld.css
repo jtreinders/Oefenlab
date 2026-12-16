@@ -1,0 +1,22 @@
+/* Van atoom tot heelal: schermvullende zoomwereld. Besluit JT 16-12-2026: mag afwijken van de labstijl. */
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden}
+body{font:17px/1.45 "Atkinson Hyperlegible",system-ui,sans-serif;color:var(--i);--i:#1d2733;--p:#ffffffe8;--l:#1d273333;--a:#c2410c;background:#dfeaf0}
+body.nacht{--i:#f2f5fb;--p:#141c30e8;--l:#ffffff3d;--a:#ffb48a}
+#app{position:fixed;inset:0;background:#dfeaf0}canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+canvas:focus-visible{outline:3px solid var(--a);outline-offset:-4px}
+button,select{font:inherit;color:var(--i);background:var(--p);border:1px solid var(--l);border-radius:10px;min-height:44px;min-width:44px;padding:0 13px;cursor:pointer}
+button:hover{border-color:var(--a)}:is(button,select,input):focus-visible{outline:3px solid var(--a);outline-offset:2px}
+select option{color:#1d2733;background:#fff}
+#boven{position:absolute;top:12px;left:48px;right:14px;display:flex;gap:8px;align-items:center;pointer-events:none}#boven>*{pointer-events:auto}
+h1 button{font-weight:700;border-color:transparent;padding:0 12px}#start{position:absolute;inset:0;display:grid;place-items:center;overflow:auto;padding:16px;background:#10183488}#start>div{background:#fff;color:#1d2733;border-radius:18px;padding:26px 30px;max-width:560px;width:100%}#start h2{margin:0 0 8px;font-size:32px;line-height:1.1}#start p{margin:8px 0}#start a{color:#b03a0a}#start .k{font-size:14px;line-height:1.45;border-top:1px solid #1d273326;margin-top:18px;padding-top:12px}#start progress{width:100%;height:10px;accent-color:#c2410c}#begin{background:#c2410c;color:#fff;border-color:#c2410c;font-weight:700;padding:0 26px;margin-top:6px}#laadt{font-size:14px}h1{font-size:20px;line-height:1.15;margin:0 auto 0 0}#kies{max-width:190px}
+#onder{position:absolute;left:14px;right:14px;bottom:12px;display:grid;gap:6px}
+#rij{display:flex;gap:8px;align-items:center}#schuif{flex:1;min-width:0;height:44px;accent-color:var(--a);margin:0}
+#maat{display:flex;justify-content:space-between;align-items:end;gap:12px;pointer-events:none}
+#balk{border:solid var(--i);border-width:0 2px 2px;height:8px}#balkt{font-weight:700}#macht{font-size:24px;font-weight:700;line-height:1;text-align:right}#macht small{display:block;font-size:14px;font-weight:400;margin-bottom:4px}
+#sprong{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}#sprong button{flex:1 0 auto;font-size:15px}
+#kaart{position:absolute;right:14px;top:68px;width:min(330px,calc(100% - 28px));background:var(--p);border:1px solid var(--l);border-radius:14px;padding:14px 16px;max-height:calc(100% - 260px);overflow:auto}
+#kaart.anders{right:auto;left:14px}#kaart h2{margin:0 44px 2px 0;font-size:21px;line-height:1.2}#kaart p{margin:6px 0}#kaart .m{font-weight:700}#kaart a{color:var(--a)}#kaart .c{font-size:13px;overflow-wrap:anywhere}#dicht{position:absolute;right:8px;top:8px;border:0;background:none;font-size:22px}
+#leeg{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);width:min(440px,84%);text-align:center;font-size:19px;pointer-events:none;transition:opacity .4s;opacity:0}
+#hint{position:absolute;left:50%;bottom:150px;transform:translateX(-50%);background:var(--p);border-radius:10px;padding:6px 14px;pointer-events:none;transition:opacity .5s;white-space:nowrap}
+[hidden]{display:none!important}
+@media(max-width:640px){h1{font-size:16px}#kies{max-width:112px}#kaart{top:auto;bottom:172px;right:14px;max-height:38%}#kaart.anders{top:64px;bottom:auto;left:14px;right:14px}#hint{white-space:normal;width:86%;text-align:center}#rij{gap:5px}#speel span,#snel span{display:none}#rij button{padding:0 9px}#vol span,#bew{display:none}#boven{gap:6px}}

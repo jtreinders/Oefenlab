@@ -59,9 +59,9 @@ svg text{font-family:var(--ol-font)}
       <p class="ol-lead">Meet en teken hoeken en koershoeken met de koershoekmeter.</p>
     </div>
     <nav class="ol-tabs" role="tablist" aria-label="Onderdelen">
-      <button class="ol-tab" role="tab" id="tab-oefenen" aria-controls="p-oefenen" aria-selected="true">Oefenen</button>
       <button class="ol-tab" role="tab" id="tab-vrij" aria-controls="p-vrij" aria-selected="false">Vrij proberen</button>
       <button class="ol-tab" role="tab" id="tab-uitleg" aria-controls="p-uitleg" aria-selected="false">Uitleg</button>
+      <button class="ol-tab" role="tab" id="tab-oefenen" aria-controls="p-oefenen" aria-selected="true">Oefenen</button>
     </nav>
     <a class="ol-btn-ghost leren-link" href="../leren/index.html?lab=koershoekmeter">Zo leer je dit</a>
   </header>
@@ -320,7 +320,7 @@ function tween(s,to,ms,tok){
 }
 
 /* =================== tabbladen =================== */
-const TABS=['oefenen','vrij','uitleg'];
+const TABS=['vrij','uitleg','oefenen'];
 function openTab(name){
   TABS.forEach(t=>{const on=t===name;$('#tab-'+t).setAttribute('aria-selected',on);$('#p-'+t).hidden=!on;});
   try{localStorage.setItem('koershoekmeter-tab',name);}catch(e){}

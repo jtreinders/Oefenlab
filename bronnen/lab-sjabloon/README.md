@@ -7,7 +7,7 @@ Gebruik het als startpunt voor een nieuw lab of als voorbeeld bij het ombouwen v
 `http://localhost:8000/bronnen/lab-sjabloon/`.
 
 **Wat erin zit**
-- kop met titel (Kalam), losse tabknoppen *Oefenen · Vrij proberen · Uitleg* en *Zo leer je dit*;
+- kop met titel (Kalam), losse tabknoppen *Vrij proberen · Uitleg · Oefenen* en *Zo leer je dit*;
 - werkblad links, beeld rechts (plakkend); op de telefoon beeld bovenaan, klein tijdens een vraag;
 - Oefenen: leerpad met drie niveaus, rondes van 6 (5 foutloos = beheerst), adaptieve hulp met stipjes,
   een vraag in twee stappen, feedback met ✓/✗, resultaatscherm, voortgang in `localStorage`;

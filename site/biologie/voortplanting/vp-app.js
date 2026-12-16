@@ -24,7 +24,7 @@ var ALLE_DELEN = {}; ['vrouw', 'man', 'uitwendig'].forEach(function (k) { var d 
 
 /* ================= tabbladen ================= */
 var urlKeuze = new URLSearchParams(location.search);
-var TABS = ['oefenen', 'vrij', 'uitleg'], opTab = {}, wegTab = {};
+var TABS = ['vrij', 'uitleg', 'oefenen'], opTab = {}, wegTab = {};
 var huidigeTab = null;
 function zetTab(t, focus) {
   if (huidigeTab && huidigeTab !== t && wegTab[huidigeTab]) wegTab[huidigeTab]();

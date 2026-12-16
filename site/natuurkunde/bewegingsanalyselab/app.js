@@ -8,7 +8,7 @@ import {muscles, joints, activity, workNames, loadNames} from './anatomie.js';
 const LAB = 'bewegingsanalyselab';
 const ROUND_LEN = 10, MASTER = 8;
 const SUPPORT = ['full', 'medium', 'none'], SUP_LABEL = {full:'Met hulp', medium:'Minder hulp', none:'Zelfstandig'};
-const tabNames = ['oefen', 'vrij', 'uitleg'];
+const tabNames = ['vrij', 'uitleg', 'oefen'];
 const moves = modules.filter(m => m.id !== 'practicum');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]));
 const rich = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');

@@ -8653,7 +8653,7 @@
   },
   {
     "id": "statische-beelden-cellen-bloed",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-16",
     "titel": "Cellen en Bloedsomloop: nieuwe kijkbeelden",
     "omschrijving": "Zoom in van mens of waterpest naar organen, weefsel en cellen met anatomische en botanische atlasbeelden. In Bloedsomloop vergelijk je het schema met echte foto’s van bloed onder de microscoop en na centrifugeren. De interactieve onderdelen blijven werken.",
     "vak": "biologie",
@@ -8664,28 +8664,13 @@
     "prs": [
       1750
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "biologie/cellen/cellen-tekeningen.js",
-      "biologie/cellen/cellenlab.html",
-      "biologie/cellen/beelden/bronnen.csv",
-      "biologie/cellen/beelden/zoom-epitheel.webp",
-      "biologie/cellen/beelden/zoom-maag.webp",
-      "biologie/cellen/beelden/zoom-mens.webp",
-      "biologie/cellen/beelden/zoom-waterpest.webp",
-      "biologie/cellen/beelden/zoom-verteringsstelsel.webp",
-      "biologie/cellen/beelden/zoom-waterpest-blad.webp",
-      "biologie/cellen/beelden/zoom-maagweefsel.webp",
-      "biologie/bloedsomloop/bloedsomloop-app.js",
-      "biologie/bloedsomloop/bloedsomlooplab.html",
-      "biologie/bloedsomloop/beelden/bloed-centrifuge.webp",
-      "biologie/bloedsomloop/beelden/bloed-uitstrijkje.webp"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie ebb73f19562396d3c8674b8405b760aba6bb5c0c, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "statische-lesbeelden-ronde-twee",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-16",
     "titel": "Nieuwe praktijkbeelden bij biologie, scheikunde, natuurkunde en Boerenlab",
     "omschrijving": "Bekijk gedetailleerde beelden van lever, nieren, EHBO en AED, echte foto’s bij stoffen en chromatografie, en waterdruppels op een tulpenblad. De beheerkaarten in Boerenlab Sahel zijn groter en duidelijker. Schema’s, bediening en meetwaarden blijven behouden.",
     "vak": null,
@@ -8696,46 +8681,72 @@
     "prs": [
       1751
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "aardrijkskunde/boerenlab-sahel.html",
-      "natuurkunde/gaslab.html",
-      "natuurkunde/materialenlab.html",
-      "scheikunde/deeltjeslab.html",
-      "scheikunde/meetlab.html",
-      "scheikunde/scheidingslab.html",
-      "scheikunde/stoffenlab.html",
-      "natuurkunde/materialen-beelden/tulpenblad-druppels.webp",
-      "scheikunde/analyse/app.js",
-      "scheikunde/analyse/index.html",
-      "scheikunde/analyse/beelden/papierchromatografie-inkt.webp",
-      "biologie/bloedsomloop/bloedsomloop-app.js",
-      "biologie/bloedsomloop/bloedsomlooplab.html",
-      "biologie/bloedsomloop/beelden/lever-poortader.webp",
-      "biologie/bloedsomloop/beelden/nieren-urinewegen.webp",
-      "biologie/bloedsomloop/beelden/verbanddoos-praktijk.webp",
-      "biologie/bloedsomloop/beelden/aed-apparaat.webp"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie ebb73f19562396d3c8674b8405b760aba6bb5c0c, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "verbranding-explosie",
     "publicatiedatum": null,
     "titel": "Verbranden en blussen: zo ontstaat een explosie",
-    "omschrijving": "Een nieuwe animatie met deeltjes laat zien waarom een groot stuk brandstof langzaam brandt en fijn stof kan exploderen. De uitleg over brandstoffen komt nu eerst.",
+    "omschrijving": "Een nieuwe animatie met deeltjes laat zien waarom een groot stuk brandstof langzaam brandt en fijn stof kan exploderen. Daarna zie je in realistische beelden hoe een stofexplosie ontstaat. Ook de zes brandstoffen hebben nu een beeld.",
     "vak": "scheikunde",
     "lab": "scheikunde/verbranding/",
     "onderdeel": null,
     "url": null,
     "type": "verbeterd",
     "prs": [
-      1758
+      1758,
+      1764
     ],
     "status": "concept",
     "publicatiebewijs": null,
     "bewijsbestanden": [
       "scheikunde/verbranding/index.html",
       "scheikunde/verbranding/explosie.js"
+    ]
+  },
+  {
+    "id": "knopvolgorde-labs-20261216",
+    "publicatiedatum": null,
+    "titel": "Knoppen in de labs staan in een nieuwe volgorde",
+    "omschrijving": "In alle labs staat Vrij proberen nu vooraan, daarna Uitleg en dan Oefenen. Je kunt nog steeds zelf kiezen waar je begint.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Alle labs",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1760
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/formulelab.html",
+      "natuurkunde/geluidlab.html",
+      "wiskunde/parabolenlab.html"
+    ]
+  },
+  {
+    "id": "van-atoom-tot-heelal-zoomwereld",
+    "publicatiedatum": null,
+    "titel": "Nieuw: zoom vloeiend van atoom tot heelal",
+    "omschrijving": "Zoom schermvullend langs ruim driehonderd voorwerpen op ware schaal, van quark en huisstofmijt tot de Martinitoren, dinosauriërs, nevels en het heelal. Klik op een voorwerp voor de maat en uitleg. De oude lijst met bronnen en oefeningen heet nu Maten van atoom tot heelal.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/van-atoom-tot-heelal/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1768,
+      1772
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/van-atoom-tot-heelal/index.html",
+      "natuurkunde/van-atoom-tot-heelal/zoomwereld.js",
+      "natuurkunde/van-atoom-tot-heelal/voorwerpen.js"
     ]
   }
 ]

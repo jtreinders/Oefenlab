@@ -195,7 +195,8 @@ with sync_playwright() as w:
             before=state(p);p.mouse.move(start['x']+40,start['y']+20);p.mouse.up();assert state(p)==before
             # Tabs support the standard keyboard order and Enter/Space still activate buttons.
             p.locator('#tab-oefenen').focus();p.keyboard.press('ArrowRight');assert p.locator('#tab-vrij').get_attribute('aria-selected')=='true'
-            p.keyboard.press('Home');assert p.locator('#tab-oefenen').get_attribute('aria-selected')=='true'
+            p.keyboard.press('Home');assert p.locator('#tab-vrij').get_attribute('aria-selected')=='true'
+            p.keyboard.press('End');assert p.locator('#tab-oefenen').get_attribute('aria-selected')=='true'
             p.locator('#stop').click();p.locator('[data-start="1"]').focus();p.keyboard.press('Space');assert p.evaluate('KT.S.niveau')==1
             regression(p)
         assert not errors,(width,errors)

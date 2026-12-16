@@ -71,6 +71,12 @@
 .vb-class strong{font-size:1.04rem}
 .walk+.card .telling td{overflow-wrap:anywhere;hyphens:auto}
 .walk+.card .telling td:first-child{width:42%}
+.vb-raster{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.vb-raster.een{grid-template-columns:minmax(0,480px);justify-content:center}
+.vb-raster figure{margin:0;border:1px solid #d5c9be;border-radius:.85rem;overflow:hidden;background:#fffaf6}
+.vb-raster img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.vb-raster figcaption{padding:.4rem .6rem;font-size:.92rem;line-height:1.3;color:#52423b}
+.vb-ai{margin:0}
 .exp{display:grid;gap:10px}
 .exp-bakken{display:grid;grid-template-columns:repeat(var(--n),minmax(0,270px));justify-content:center;gap:14px}
 .exp-bak{margin:0;display:grid;gap:4px;min-width:0;text-align:center}
@@ -91,9 +97,9 @@
     <div style="min-width:0"><h1 class="logo">Verbranden en blussen <small>branden, blussen en de gasbrander</small></h1><oefenlab-visie></oefenlab-visie></div>
     <span class="score" id="score" aria-live="polite"></span>
     <nav class="tabs" role="tablist" aria-label="Werkvorm">
-      <button type="button" role="tab" data-tab="oefen" aria-selected="true">Oefenen</button>
       <button type="button" role="tab" data-tab="vrij" aria-selected="false">Vrij proberen</button>
       <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+      <button type="button" role="tab" data-tab="oefen" aria-selected="true">Oefenen</button>
     </nav>
     <a class="leren-link" href="../../leren/index.html?lab=verbrandingslab">Zo leer je dit</a>
   </header>
@@ -117,6 +123,7 @@
         <li>Tegel: <a href="https://commons.wikimedia.org/wiki/File:Campfire_4213.jpg">Campfire 4213</a>, Dirk Beyer, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.nl">CC BY-SA 3.0</a>; uitgesneden op 2:1, verkleind.</li>
         <li>Branddriehoek: <a href="https://commons.wikimedia.org/wiki/File:Burning_Wood.jpg">Burning Wood</a>, K. Härtling, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.nl">CC BY-SA 3.0</a>; uitgesneden, verkleind en omgezet naar WebP.</li>
         <li>Camper: <a href="https://commons.wikimedia.org/wiki/File:Bespoke_Volkswagen_campervan_interior_built_by_The_Wee_Camper_Co..jpg">Bespoke Volkswagen campervan interior</a>, Danny6060, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.nl">CC BY-SA 4.0</a>; verkleind en omgezet naar WebP.</li>
+        <li>Zes brandstoffen, meelwolk en stofexplosie: realistische illustraties, gemaakt met AI (ChatGPT) in opdracht van JT Reinders. Geen foto’s van echte gebeurtenissen.</li>
         <li>Blusmiddelen: <a href="https://commons.wikimedia.org/wiki/File:Water_and_Carbon_Dioxide_fire_extinguishers_(27160694827).jpg">Water and Carbon Dioxide fire extinguishers</a>, Eric Fischer, <a href="https://creativecommons.org/licenses/by/2.0/deed.nl">CC BY 2.0</a>; uitgesneden, verkleind en omgezet naar WebP.</li>
       </ul>
     </details>
@@ -185,6 +192,20 @@ function zetBrander(lucht,gas=1){ if(!BR) return; BR.zet({lucht,gas}); const z=b
 
 /* explosie: een stuk brandstof naast fijn verdeelde brandstof (zie explosie.js) */
 function toonExplosie(soorten){ leegBeeld(); BR=maakExplosie($('#stage'),soorten); }
+
+/* realistische AI-illustraties bij stap 4 en stap 7 van de uitleg */
+const BRANDSTOF=[
+  ['aardgas','verwarmen en koken','Blauwe vlammen branden rond de gasbrander van een fornuis.'],
+  ['steenkool','centrales','Zwarte brokken steenkool liggen voor een kolencentrale.'],
+  ['benzine','auto’s','Iemand tankt benzine in een blauwe personenauto.'],
+  ['diesel','vrachtwagens','Een vrachtwagen tankt diesel bij een pomp.'],
+  ['kerosine','vliegtuigen','Een tankwagen vult een vliegtuig op het vliegveld met kerosine.'],
+  ['lpg','auto’s op gas','Een cilindervormige lpg-tank zit vast in de kofferbak van een auto.'],
+];
+const AI_NOOT='<p class="small vb-ai">Realistische illustraties, gemaakt met AI. Het zijn geen foto’s.</p>';
+function toonBrandstoffen(){ leegBeeld(); $('#stage').innerHTML=`<div class="paneel"><div class="vb-raster">${BRANDSTOF.map(([n,g,alt])=>`<figure><img src="beelden/brandstof-${n}.webp" width="760" height="507" alt="${alt}" decoding="async"><figcaption><b>${n}:</b> ${g}</figcaption></figure>`).join('')}</div>${AI_NOOT}</div>`; }
+function toonExplosieEcht(){ leegBeeld(); const f=(b,alt,t)=>`<figure><img src="beelden/${b}.webp" width="1080" height="720" alt="${alt}" decoding="async"><figcaption>${t}</figcaption></figure>`;
+  $('#stage').innerHTML=`<div class="paneel"><div class="vb-raster een">${f('stofwolk-meel','Een fijne meelwolk zweeft in het licht van een raam in een molen.','<b>Vóór de vonk:</b> fijn meel zweeft in de lucht.')}${f('stofexplosie-silo','Bij een graansilo stijgen een oranje vuurbal en een grote stofwolk op.','<b>Na de vonk:</b> een stofexplosie bij een graansilo.')}</div>${AI_NOOT}</div>`; }
 
 function toonProducten(){ leegBeeld(); $('#stage').innerHTML=`<div class="paneel"><h3>Reactieproducten van een koolwaterstof</h3>
   <p><b>Volledige verbranding</b> (genoeg zuurstof): koolstofdioxide (CO<sub>2</sub>) en water (H<sub>2</sub>O).</p>
@@ -478,13 +499,14 @@ const WALK=[
  {t:'1. Wat is een verbranding?',p:'Een verbranding is een reactie van een brandstof met zuurstof. Je ziet <b>verbrandingsverschijnselen</b>: vlammen, vonken, rook en asresten.',b:()=>toonBrander({lucht:.5,labels:true,extra:false})},
  {t:'2. De branddriehoek',p:'Voor een verbranding zijn drie dingen nodig: <b>brandstof</b>, <b>zuurstof</b> en de <b>ontbrandingstemperatuur</b>. Ontbreekt er één, dan is er geen brand.',b:()=>toonDriehoek()},
  {t:'3. Lucht',p:'Lucht bestaat uit 78% stikstof, 21% zuurstof, 1% edelgassen (vooral argon) en 0,04% koolstofdioxide. Alleen de zuurstof doet mee met de verbranding.',b:()=>{leegBeeld();$('#stage').innerHTML=`<div class="paneel"><h3>Samenstelling van droge lucht</h3><div class="luchtbar"><div style="background:#e9eef2">stikstof<br><b>78%</b></div><div style="background:#fbe5e4">zuurstof<br><b>21%</b></div><div>edelgassen<br><b>1%</b></div><div>CO<sub>2</sub><br><b>0,04%</b></div></div><svg viewBox="0 0 300 26" style="width:100%" role="img" aria-label="staaf: 78% stikstof, 21% zuurstof, 1% overig"><rect x="0" y="2" width="234" height="22" fill="#cfd6de" stroke="#1d211c"/><rect x="234" y="2" width="63" height="22" fill="#ef6a6a" stroke="#1d211c"/><rect x="297" y="2" width="3" height="22" fill="#fff" stroke="#1d211c"/></svg></div>`;}},
- {t:'4. Brandstoffen',p:'De bekendste brandstoffen: <b>aardgas</b> (verwarmen, koken), <b>steenkool</b> (centrales), <b>benzine</b> (auto’s), <b>diesel</b> (vrachtwagens), <b>kerosine</b> (vliegtuigen) en <b>lpg</b>. Aardolie, aardgas en steenkool zijn <b>fossiele brandstoffen</b>: ze komen uit de aardkorst en raken op. Bij verbranding ontstaat CO₂, dat het broeikaseffect versterkt.',b:()=>toonBrander({lucht:.5,extra:false})},
+ {t:'4. Brandstoffen',p:'De bekendste brandstoffen: <b>aardgas</b> (verwarmen, koken), <b>steenkool</b> (centrales), <b>benzine</b> (auto’s), <b>diesel</b> (vrachtwagens), <b>kerosine</b> (vliegtuigen) en <b>lpg</b>. Aardolie, aardgas en steenkool zijn <b>fossiele brandstoffen</b>: ze komen uit de aardkorst en raken op. Bij verbranding ontstaat CO₂, dat het broeikaseffect versterkt.',b:()=>toonBrandstoffen()},
  {t:'5. Een groot stuk brandt langzaam',ms:15000,p:'Je ziet een stuk steenkool in een bak met lucht. Steenkool bestaat vooral uit koolstof. De zuurstof komt alleen bij de <b>buitenkant</b>. Daar verbrandt de koolstof. De binnenkant moet wachten. Daarom brandt een groot stuk langzaam.',b:()=>toonExplosie(['blok'])},
  {t:'6. Een explosie',ms:15000,p:'Rechts is evenveel steenkool fijn stof geworden. Rond elk stofje zit zuurstof. Na één vonk verbrandt <b>bijna alle brandstof tegelijk</b>. Alle warmte komt in één klap vrij. De gassen worden heet en zetten heel snel uit. Dat is een <b>explosie</b>. Ook meel of zaagsel in de lucht kan zo’n <b>stofexplosie</b> geven. Gas dat met lucht is gemengd, kan ook exploderen.',b:()=>toonExplosie(['blok','stof'])},
- {t:'7. Blussen',p:'Blussen = een verbrandingsvoorwaarde wegnemen. Koelen met water haalt de temperatuur weg. Een deken of schuim sluit de zuurstof af. De gaskraan dichtdraaien haalt de brandstof weg. Kies het blusmiddel bij de brandklasse.',b:()=>toonTabel()},
- {t:'8. Volledig of onvolledig',p:'Met genoeg zuurstof verbrandt een koolwaterstof <b>volledig</b>: er ontstaan alleen koolstofdioxide en water. Met te weinig zuurstof verbrandt hij <b>onvolledig</b>: dan ontstaan ook <b>koolstofmonoxide</b> (CO) en <b>roet</b> (C). Bij de brander zie je dat aan de gele vlam.',b:()=>toonBrander({lucht:.05})},
- {t:'9. Koolstofmonoxide',p:'CO is giftig, kleurloos en geurloos. Het hecht aan je rode bloedcellen, zodat die geen zuurstof meer vervoeren. Eerst krijg je hoofdpijn, dan word je moe. Een CO-melder waarschuwt je. Laat de cv-ketel elk jaar nakijken.',b:()=>{Object.assign(CV,{o2:21,co:0,t:0,ramen:'dicht'});toonCaravan();}},
- {t:'10. Milieu',p:'Zwavel in brandstof geeft <b>zwaveldioxide</b>; bij hoge temperatuur ontstaan <b>stikstofoxiden</b>. Samen geven ze <b>zure regen</b>. Daarom worden brandstoffen ontzwaveld en worden rookgassen gereinigd. <b>Cfk’s</b> maakten een gat in de ozonlaag; nu zijn ze verboden. Ammoniak uit de veeteelt verzuurt de bodem. <b>Biobrandstoffen</b> zijn hernieuwbaar, maar kunnen bossen schaden.',b:()=>toonBrander({lucht:.5,extra:false})},
+ {t:'7. Explosies in het echt',p:'In een molen, silo of houtfabriek zweeft soms veel <b>fijn stof</b> in de lucht. Bij het eerste beeld is het meel goed gemengd met zuurstof. Er is nog geen brand. Eén vonk kan genoeg zijn voor een <b>stofexplosie</b>, zoals bij de silo. Daarom zuigen bedrijven het stof weg en is open vuur daar verboden.',b:()=>toonExplosieEcht()},
+ {t:'8. Blussen',p:'Blussen = een verbrandingsvoorwaarde wegnemen. Koelen met water haalt de temperatuur weg. Een deken of schuim sluit de zuurstof af. De gaskraan dichtdraaien haalt de brandstof weg. Kies het blusmiddel bij de brandklasse.',b:()=>toonTabel()},
+ {t:'9. Volledig of onvolledig',p:'Met genoeg zuurstof verbrandt een koolwaterstof <b>volledig</b>: er ontstaan alleen koolstofdioxide en water. Met te weinig zuurstof verbrandt hij <b>onvolledig</b>: dan ontstaan ook <b>koolstofmonoxide</b> (CO) en <b>roet</b> (C). Bij de brander zie je dat aan de gele vlam.',b:()=>toonBrander({lucht:.05})},
+ {t:'10. Koolstofmonoxide',p:'CO is giftig, kleurloos en geurloos. Het hecht aan je rode bloedcellen, zodat die geen zuurstof meer vervoeren. Eerst krijg je hoofdpijn, dan word je moe. Een CO-melder waarschuwt je. Laat de cv-ketel elk jaar nakijken.',b:()=>{Object.assign(CV,{o2:21,co:0,t:0,ramen:'dicht'});toonCaravan();}},
+ {t:'11. Milieu',p:'Zwavel in brandstof geeft <b>zwaveldioxide</b>; bij hoge temperatuur ontstaan <b>stikstofoxiden</b>. Samen geven ze <b>zure regen</b>. Daarom worden brandstoffen ontzwaveld en worden rookgassen gereinigd. <b>Cfk’s</b> maakten een gat in de ozonlaag; nu zijn ze verboden. Ammoniak uit de veeteelt verzuurt de bodem. <b>Biobrandstoffen</b> zijn hernieuwbaar, maar kunnen bossen schaden.',b:()=>toonBrander({lucht:.5,extra:false})},
 ];
 let WI=0,speel=null;
 function renderUitleg(){

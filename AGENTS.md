@@ -17,7 +17,7 @@
 
 **Tegels en labels 10-12-2026 (besluit JT, gaat vóór oudere afspraken over kwaliteitslabels):** alle tegels op de homepage zijn even groot. De tegeltekst is maximaal 100 tekens; een langere omschrijving gaat in `zoektekst`. Op de tegel staan alleen niveaulabels (Vmbo, Havo, Vwo, Alle niveaus, Hoger onderwijs), onderbouw of bovenbouw als die beperkt, en als enige kwaliteitslabel **In ontwikkeling**. Proefversie en Bèta bestaan niet meer; een lab zonder label is op kwaliteitsniveau. Een nieuw lab start met *In ontwikkeling* tot JT het vrijgeeft. Zie `site/onderdelen.js` en [kwaliteitsstatus](overdracht/KWALITEITSSTATUS-ONDERDELEN.md).
 
-**Didactisch besluit 31-10-2026 (gaat vóór oudere starttabafspraken):** labs met Uitleg/Oefenen/Vrij proberen starten standaard in **Vrij proberen**, conform #316; expliciete deeplinks, hervatten en apart beoordeelde uitzonderingen gaan vóór. De huidige knopvolgorde **Oefenen · Vrij proberen · Uitleg** blijft voorlopig; een herordening is nog niet vastgesteld. De klik-na-laden uit #316 is tijdelijk: bij gerichte werkzaamheden liever rechtstreeks de beginwerkvorm initialiseren, zonder onbedoelde reset. Voortgang en vrije invoer moeten bij werkvormwissels bewaard blijven. *Zo leer je dit* = leerstrategie, *Uitleg* = vakinhoud, *Hulp* = contextuele ondersteuning. Lees ook `LABSTIJL.md` en `overdracht/ONTWERPSTANDAARD.md`.
+**Didactisch besluit 31-10-2026 (gaat vóór oudere starttabafspraken):** labs met Uitleg/Oefenen/Vrij proberen starten standaard in **Vrij proberen**, conform #316; expliciete deeplinks, hervatten en apart beoordeelde uitzonderingen gaan vóór. **Knopvolgorde (besluit JT 16-12-2026, vervangt de voorlopige volgorde van 31-10): Vrij proberen · Uitleg · Oefenen**, van links naar rechts, ook in de broncode en bij de pijltjestoetsen; zo opent een lab op de eerste knop. Het is geen verplichte route. De klik-na-laden uit #316 is tijdelijk: bij gerichte werkzaamheden liever rechtstreeks de beginwerkvorm initialiseren, zonder onbedoelde reset. Voortgang en vrije invoer moeten bij werkvormwissels bewaard blijven. *Zo leer je dit* = leerstrategie, *Uitleg* = vakinhoud, *Hulp* = contextuele ondersteuning. Lees ook `LABSTIJL.md` en `overdracht/ONTWERPSTANDAARD.md`.
 
 
 Instructies voor ChatGPT, Codex en andere AI-assistenten die aan deze site werken.
@@ -148,7 +148,7 @@ Begin van elk html-bestand (één map diep; in een submap wordt `../` → `../..
 
 ## 6. Vormgeving (leidend: gedeeld/oefenlab.css en, voor labs, LABSTIJL.md)
 
-- **Labs** (apps met de tabbladen Oefenen · Vrij proberen · Uitleg en een beeld ernaast) volgen **`LABSTIJL.md`** in de root.
+- **Labs** (apps met de tabbladen Vrij proberen · Uitleg · Oefenen en een beeld ernaast) volgen **`LABSTIJL.md`** in de root.
   Laad `gedeeld/oefenlab.css` én `gedeeld/lab.css`, gebruik voor bewegende deeltjes `gedeeld/deeltjes.js`
   en begin vanuit het werkende voorbeeld in `bronnen/lab-sjabloon/`. Referentielabs voor opbouw en didactiek: `scheikunde/formulelab.html`,
   `scheikunde/reactielab.html`, `scheikunde/stoffenlab.html` en `scheikunde/buffers/` (kleur: altijd de vakkleur).
@@ -165,7 +165,7 @@ Begin van elk html-bestand (één map diep; in een submap wordt `../` → `../..
 - Knoppen minstens 44 px hoog. Volgorde: **Controleer** (gevuld, vakkleur), dan Hint, Opnieuw, Volgende (omlijnd).
 - Feedback: één blok onder de invoer met ✓, ✗ of !, een vetgedrukt oordeel, wat er mis is en de volgende stap.
   Nooit alleen kleur gebruiken om goed/fout te tonen.
-- Tabbladen heten **Oefenen · Vrij proberen · Uitleg**. Niet "Verken" of "Probeer zelf".
+- Tabbladen heten **Vrij proberen · Uitleg · Oefenen**, in deze volgorde. Niet "Verken" of "Probeer zelf".
   Uitzondering: de pagina Zo leer je dit (`leren/`) heeft **Oefenen · Planning · Uitleg**.
 - Toegankelijkheid (WCAG 2.2 AA): tekstcontrast minstens 4,5:1, zichtbare focus (3 px), alles met het toetsenbord te bedienen,
   knoppen zijn `<button>`, links zijn `<a href>`, afbeeldingen met betekenis hebben een `alt`.

@@ -1,6 +1,6 @@
 # LABSTIJL — zo ziet een Oefenlab-lab eruit
 
-> **Aanvulling JT, 31 oktober 2026.** Start bij labs met de drie werkvormen standaard op **Vrij proberen** (PR #316). Een expliciete URL-keuze, hervatte sessie of gedocumenteerde didactische uitzondering gaat vóór de standaardstart. De *plaats* en volgorde van de knoppen blijven vooralsnog **Oefenen · Vrij proberen · Uitleg**: herordening pas na afzonderlijke visuele/didactische beoordeling. Het automatische na-laad-klikscript uit #316 is een tijdelijke implementatie en moet bij gerichte labwerkzaamheden worden vervangen door rechtstreekse eerste initialisatie, zonder dubbele render en zonder verlies van toestand. Behoud werkvormspecifieke antwoorden, hints, pogingen, feedback en vrije-proefinstellingen bij wisselen. *Zo leer je dit* is een aparte leerstrategie-ingang (niet een vierde werkvormtab), *Uitleg* behandelt vakinhoud en *Hulp* ondersteunt de actieve handeling. Pas dit niet automatisch op spellen, leerpaden, Rekenen, Weerlab met parallel werk, Straling of Reflections toe; behoud bestaande functies. Publicatie en regressiechecks moeten afzonderlijk worden geverifieerd.
+> **Aanvulling JT, 31 oktober 2026.** Start bij labs met de drie werkvormen standaard op **Vrij proberen** (PR #316). Een expliciete URL-keuze, hervatte sessie of gedocumenteerde didactische uitzondering gaat vóór de standaardstart. De volgorde van de knoppen is **Vrij proberen · Uitleg · Oefenen** (besluit JT, 16 december 2026); de beginwerkvorm staat dus vooraan. Het automatische na-laad-klikscript uit #316 is een tijdelijke implementatie en moet bij gerichte labwerkzaamheden worden vervangen door rechtstreekse eerste initialisatie, zonder dubbele render en zonder verlies van toestand. Behoud werkvormspecifieke antwoorden, hints, pogingen, feedback en vrije-proefinstellingen bij wisselen. *Zo leer je dit* is een aparte leerstrategie-ingang (niet een vierde werkvormtab), *Uitleg* behandelt vakinhoud en *Hulp* ondersteunt de actieve handeling. Pas dit niet automatisch op spellen, leerpaden, Rekenen, Weerlab met parallel werk, Straling of Reflections toe; behoud bestaande functies. Publicatie en regressiechecks moeten afzonderlijk worden geverifieerd.
 
 
 *Vastgesteld door JT op 28 oktober 2026. Gebaseerd op de labs die JT het prettigst vindt:
@@ -24,7 +24,7 @@ Bij twijfel: open een referentielab of het sjabloon en doe het net zo.
 
 1. **Eén scherm, twee helften.** Links het werkblad (vraag, stappen, knoppen). Rechts het beeld
    (deeltjes, glaswerk, grafiek) dat blijft staan als je scrollt. Op een telefoon staat het beeld bovenaan.
-2. **Drie tabbladen rechtsboven**, als losse knoppen: Oefenen · Vrij proberen · Uitleg. Daarnaast de knop *Zo leer je dit*.
+2. **Drie tabbladen rechtsboven**, als losse knoppen: Vrij proberen · Uitleg · Oefenen. Daarnaast de knop *Zo leer je dit*.
 3. **Titel en kopjes in Kalam**, de titel met een markeerstreep en een klein onderschrift. Alle andere tekst in Atkinson Hyperlegible.
    Actiekleur = vakkleur.
 4. **Oefenen = een leerpad.** Genummerde stappenkaarten van veel naar weinig hulp. Een ronde is 10 vragen
@@ -143,7 +143,7 @@ Regels:
 
 | Component | Klasse | Hoe het eruitziet en wanneer |
 |---|---|---|
-| Tabbladen | `nav.tabs` + `button[role=tab][aria-selected]` | Losse ronde knoppen met rand; gekozen = gevuld met de vakkleur, witte tekst. Oefenen · Vrij proberen · Uitleg. Altijd deze namen. |
+| Tabbladen | `nav.tabs` + `button[role=tab][aria-selected]` | Losse ronde knoppen met rand; gekozen = gevuld met de vakkleur, witte tekst. Vrij proberen · Uitleg · Oefenen. Altijd deze namen. |
 | Zo leer je dit | `a.leren-link` | Ronde omlijnde knop rechts van de tabs → `../leren/index.html?lab=<id>`. |
 | Score | `.score` | Vet, actiekleur, `aria-live`. Alleen tijdens een ronde. |
 | Niveau-schakelaar | `.seg#niv` | *vmbo / havo/vwo* (Stoffenlab). Alleen als het lab twee niveaus heeft. |
@@ -321,7 +321,7 @@ Regels:
 
 - [ ] Laadt `gedeeld/oefenlab.css` én `gedeeld/lab.css`; eigen opmaak alleen voor wat bij dit lab hoort.
 - [ ] Titel in Kalam met markeerstreep en onderschrift; kopjes (h2, h3) in Kalam; actiekleur = vakkleur.
-- [ ] Tabs *Oefenen · Vrij proberen · Uitleg* als losse knoppen; *Zo leer je dit* als het lab in `leren/labs.js` staat.
+- [ ] Tabs *Vrij proberen · Uitleg · Oefenen* als losse knoppen; *Zo leer je dit* als het lab in `leren/labs.js` staat.
 - [ ] Werkblad links, beeld rechts en plakkend; onder 880 px beeld bovenaan.
 - [ ] Oefenen: leerpadlijst, rondes van 10 (of 6), 8 (of 5) foutloos = beheerst, adaptieve hulp met stipjes, vragen in stappen, *Stoppen*.
 - [ ] Vrij proberen: "geen opgaven en geen score", opvallende keuzelijst, zelf bouwen, voorspellen optioneel.

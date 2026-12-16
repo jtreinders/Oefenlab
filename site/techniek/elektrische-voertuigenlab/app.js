@@ -9,7 +9,7 @@ import { klopt, leesGetal } from '../elektromotorlab/model.js';
 const $ = id => document.getElementById(id);
 const werk = $('werkblad');
 const moduleIds = Object.keys(lessen);
-const tabs = ['oefenen','vrij','uitleg'];
+const tabs = ['vrij','uitleg','oefenen'];
 const voorkeur = matchMedia('(prefers-reduced-motion: reduce)');
 const voortgangSleutel = 'elektrische-voertuigenlab-voortgang';
 const startenOp = { aandrijving:8, regen:27, actieradius:20, hybride:22 };

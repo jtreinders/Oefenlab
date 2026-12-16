@@ -7,7 +7,7 @@ import { phaseInstant } from './model.js';
 import { readings } from './metingen.js';
 
 const $ = id => document.getElementById(id);
-const modes = ['oefenen', 'vrij', 'uitleg'];
+const modes = ['vrij', 'uitleg', 'oefenen'];
 const levels = ['vmbo', 'mbo', 'hbo'];
 const levelNames = { vmbo: 'Basis (vmbo)', mbo: 'Gevorderd (mbo)', hbo: 'Verdieping (hbo)' };
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
