@@ -8394,7 +8394,7 @@
   },
   {
     "id": "cellen-beeldronde",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-16",
     "titel": "Cellen: nieuwe celdoorsneden",
     "omschrijving": "Plantencel, dierlijke cel, bacterie en celdeling hebben meer kleur, diepte en detail. De onderdelen blijven aanklikbaar en echte microscoopbeelden blijven beschikbaar.",
     "vak": "biologie",
@@ -8405,17 +8405,13 @@
     "prs": [
       1735
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "biologie/cellen/cellenlab.html",
-      "biologie/cellen/cellen-tekeningen.js",
-      "img/cellenlab.jpg"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie cfb33ab2adb0046e7fda95f6425f169b8c9d51ee, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "magnetisme-beeldronde",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-16",
     "titel": "Magnetisme: herkenbare opstellingen",
     "omschrijving": "Magneten, spoelen, dynamo en transformator zijn beter herkenbaar. Veldlijnen, kompassen en de instellingen blijven werken.",
     "vak": "natuurkunde",
@@ -8426,16 +8422,13 @@
     "prs": [
       1735
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "natuurkunde/magnetismelab/index.html",
-      "img/magnetismelab.jpg"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie cfb33ab2adb0046e7fda95f6425f169b8c9d51ee, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "warmtepomp-beeldronde",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-16",
     "titel": "Warmtepomp en koelkast: nieuwe kringloop",
     "omschrijving": "De compressor, warmtewisselaars, ventilator en leidingen zijn duidelijker getekend. Je kunt het koudemiddel nog steeds volgen en zelf instellingen veranderen.",
     "vak": "techniek",
@@ -8446,16 +8439,13 @@
     "prs": [
       1735
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "techniek/warmtepomplab/index.html",
-      "img/warmtepomplab.jpg"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie cfb33ab2adb0046e7fda95f6425f169b8c9d51ee, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "spijsvertering-beeldronde",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-16",
     "titel": "Spijsvertering: nieuwe orgaanbeelden",
     "omschrijving": "De orgaanplaat heeft meer diepte en de beweging van voedsel in de slokdarm, maag en de opname via de darmvlokken zijn beter weergegeven. De bestaande 3D-weergave en oefeningen blijven beschikbaar.",
     "vak": "biologie",
@@ -8466,17 +8456,13 @@
     "prs": [
       1735
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "biologie/spijsvertering/spijsverteringslab.html",
-      "biologie/spijsvertering/spijsvertering-plaat-verdiept.jpg",
-      "img/spijsvertering.jpg"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie cfb33ab2adb0046e7fda95f6425f169b8c9d51ee, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "verbranding-beeldronde",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-16",
     "titel": "Verbranden en blussen: nieuwe beelden",
     "omschrijving": "De branddriehoek, caravan en blusmiddelen hebben realistische illustraties. De interactieve gasbrander blijft behouden. Advies bij koolstofmonoxide en vetbrand is verduidelijkt aan de hand van de Brandweer.",
     "vak": "scheikunde",
@@ -8487,19 +8473,13 @@
     "prs": [
       1735
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "scheikunde/verbranding/index.html",
-      "scheikunde/verbranding/beelden/branddriehoek.webp",
-      "scheikunde/verbranding/beelden/caravan.webp",
-      "scheikunde/verbranding/beelden/blusmiddelen.webp",
-      "img/verbrandingslab.jpg"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie cfb33ab2adb0046e7fda95f6425f169b8c9d51ee, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "autotechniek-beeldronde",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-16",
     "titel": "Auto: nieuwe technische doorsneden",
     "omschrijving": "Remmen, stuurinrichting, veren en wielophanging hebben gedetailleerdere tekeningen met herkenbare materialen. De instellingen en animaties blijven werken.",
     "vak": "techniek",
@@ -8510,12 +8490,9 @@
     "prs": [
       1735
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "techniek/autotechnieklab/beeld.js",
-      "img/autotechnieklab.jpg"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie cfb33ab2adb0046e7fda95f6425f169b8c9d51ee, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "reactievergelijkingen-labstijl",
