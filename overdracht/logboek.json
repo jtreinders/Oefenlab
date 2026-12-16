@@ -8536,15 +8536,15 @@
   {
     "id": "titreren-labstijl",
     "publicatiedatum": null,
-    "titel": "Titreren: nieuwe vormgeving",
-    "omschrijving": "Titreren ziet er nu uit als de andere labs. Op een telefoon blijft de buret in beeld terwijl je titreert en past de indicatortabel op het scherm.",
+    "titel": "Titreren vernieuwd",
+    "omschrijving": "Titreren ziet er nu uit als de andere labs. Op een telefoon blijft de buret in beeld terwijl je titreert en past de indicatortabel op het scherm. Je kunt nu ook los oefenen met de buret aflezen, met het verbruik rekenen en met een verdunning rekenen.",
     "vak": "scheikunde",
     "lab": "scheikunde/titreerlab.html",
     "onderdeel": null,
     "url": null,
     "type": "verbeterd",
     "prs": [
-      1745
+      1745, 1747
     ],
     "status": "concept",
     "publicatiebewijs": null,
