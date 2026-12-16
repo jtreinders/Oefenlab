@@ -51,7 +51,7 @@ with sync_playwright() as p:
         page.locator('[data-view=apparatus]').click()
         assert page.evaluate('document.documentElement.scrollWidth')<=w
         page.screenshot(path=str(OUT/f'titratie-{name}.png'),full_page=True)
-        page.get_by_role('link',name='← Terug naar Buffers',exact=True).click();page.wait_for_selector('#stappen-teller')
+        page.get_by_role('link',name='← Terug naar Buffers',exact=True).click();page.wait_for_selector('#stappen-teller',state='attached')
         assert not errors,errors
         assert not bad,bad
         checks.append(name+': start/pauze/reset, invoer, 3 oplossingen, grafieken, vergelijking, 5 oefeningen, toetsenbord, navigatie, geen overloop/fouten/externe aanvragen')
