@@ -246,9 +246,9 @@ def pagina(vak, lab, kop, onder, beschrijving):
     <div style="min-width:0"><h1 class="logo">{kop} <small>{t['sub']} · {onder}</small></h1><oefenlab-visie></oefenlab-visie></div>
     <span class="score" id="score" aria-live="polite"></span>
     <nav class="tabs" role="tablist" aria-label="Werkvorm">
-      <button type="button" role="tab" id="tab-oefen" data-tab="oefen" aria-selected="false">Oefenen</button>
       <button type="button" role="tab" id="tab-vrij" data-tab="vrij" aria-selected="true">Vrij proberen</button>
       <button type="button" role="tab" id="tab-uitleg" data-tab="uitleg" aria-selected="false">Uitleg</button>
+      <button type="button" role="tab" id="tab-oefen" data-tab="oefen" aria-selected="false">Oefenen</button>
     </nav>
   </header>
 
@@ -330,9 +330,9 @@ def pagina_alles(vak):
     <div style="min-width:0"><h1 class="logo">{t['alles']} <small>{t['sub']} · alle onderdelen</small></h1><oefenlab-visie></oefenlab-visie></div>
     <span class="score" id="score" aria-live="polite"></span>
     <nav class="tabs" role="tablist" aria-label="Werkvorm">
-      <button type="button" role="tab" id="tab-oefen" data-tab="oefen" aria-selected="false">Oefenen</button>
       <button type="button" role="tab" id="tab-vrij" data-tab="vrij" aria-selected="true">Vrij proberen</button>
       <button type="button" role="tab" id="tab-uitleg" data-tab="uitleg" aria-selected="false">Uitleg</button>
+      <button type="button" role="tab" id="tab-oefen" data-tab="oefen" aria-selected="false">Oefenen</button>
     </nav>
     <a class="leren-link" href="../../leren/index.html?lab={vak}-{t['map']}">Zo leer je dit</a>
   </header>

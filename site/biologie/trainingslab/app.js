@@ -7,7 +7,7 @@ import {modules as grafiekModules, UITLEG, VOORBEELDEN, HERKENNEN, SCHEMA_OPGAVE
 import {maakGrafieken} from './grafieken.js';
 import {esc, weekHTML, legendaHTML, zonesHTML, fittHTML, lichaamSVG, verhoogTekst, dagTekst} from './beeld.js';
 
-const TABS = ['oefen', 'vrij', 'uitleg'];
+const TABS = ['vrij', 'uitleg', 'oefen'];
 const SLEUTEL = {schema:'trainen-schema', voortgang:'trainen-voortgang', hartslag:'trainen-hartslag'};
 const laad = key => { try { return JSON.parse(localStorage.getItem(key)); } catch { return null; } };
 const bewaar = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch {} };

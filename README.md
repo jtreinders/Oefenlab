@@ -47,7 +47,7 @@ Zie `AGENTS.md` voor alles. De belangrijkste punten:
 
 - Gewone html/css/js, geen bouwstap. Niets laden van andere sites.
 - Elke app gebruikt `gedeeld/oefenlab.css` en `terug.js`, heeft `lang="nl"` en is altijd licht.
-- Tabbladen heten Oefenen · Vrij proberen · Uitleg.
+- Tabbladen heten Vrij proberen · Uitleg · Oefenen (in deze volgorde).
 - Bestaande bestanden niet hernoemen of verplaatsen: er zijn links naar gedeeld.
 - Oefentoetsen komen in het Toetslab, niet als losse tegel.
 

@@ -1,5 +1,5 @@
 // Motor van de sport-apps (Voetbal, Volleybal, Basketbal, Handbal, Hockey): het spel en de spelregels leren op het speelbord.
-// Elke app geeft zijn eigen inhoud, regels en hulpmiddelen mee; de werkvormen Oefenen · Vrij proberen · Uitleg zijn gelijk.
+// Elke app geeft zijn eigen inhoud, regels en hulpmiddelen mee; de werkvormen Vrij proberen · Uitleg · Oefenen zijn gelijk.
 // Het speelbord komt uit Tactiek bij teamsporten (natuurkunde/tactieklab/veld.js).
 import {$, metrics, focusHeading} from './sportlab.js';
 import {line} from './sportbeeld.js';
@@ -7,7 +7,7 @@ import {makeField} from '../natuurkunde/tactieklab/veld.js';
 import {sports} from '../natuurkunde/tactieklab/model.js';
 import {maat, opBord, bordVoor as basisBord} from './sportbord.js';
 
-const tabNames = ['oefen', 'vrij', 'uitleg'];
+const tabNames = ['vrij', 'uitleg', 'oefen'];
 const afstand = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 const hoofd = s => s[0].toUpperCase() + s.slice(1);
 const husselen = n => { const a = [...Array(n).keys()]; for (let i = n - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };

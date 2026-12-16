@@ -63,7 +63,7 @@ async function checkPage(engine, browser, data, tasks) {
     await page.getByRole('tab', {name:'Vrij proberen'}).press('ArrowLeft');
     assert.equal(await page.getByRole('tab', {name:'Oefenen'}).getAttribute('aria-selected'), 'true');
     await checkLayout(page, width, 'onderzoek');
-    await page.getByRole('tab', {name:'Oefenen'}).press('End');
+    await page.getByRole('tab', {name:'Vrij proberen'}).press('ArrowRight');
     await checkLayout(page, width, 'uitleg');
     await page.getByRole('tab', {name:'Vrij proberen'}).click();
     await page.locator('#gebieden').getByRole('button', {name:'Nederland'}).click();

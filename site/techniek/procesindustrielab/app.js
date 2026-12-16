@@ -8,7 +8,7 @@ import { operatorronde, voorspel } from './oefenmodel.js';
 const $ = id => document.getElementById(id);
 const tabs = [...document.querySelectorAll('[role=tab]')];
 const names = ['Vmbo', 'Mbo', 'Hbo'];
-const modes = ['oefenen', 'vrij', 'uitleg'];
+const modes = ['vrij', 'uitleg', 'oefenen'];
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const fmt = new Intl.NumberFormat('nl-NL', { maximumFractionDigits: 2 });
 const valueText = (value, unit = '') => Number.isFinite(value) ? `${fmt.format(value)}${unit ? ` ${unit}` : ''}` : '—';

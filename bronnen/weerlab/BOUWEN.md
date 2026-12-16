@@ -2,7 +2,7 @@
 
 ## Eén lab (blok 3, december 2026)
 
-`index.html` is de enige pagina met een interface. De kop (`lab.mjs`) heeft één set tabs **Oefenen · Vrij proberen · Uitleg**
+`index.html` is de enige pagina met een interface. De kop (`lab.mjs`) heeft één set tabs **Vrij proberen · Uitleg · Oefenen**
 en de rij *Kies een onderzoek*: Berg en regen (`index.html`), Waterkringloop (`?proef=landschap`), Klimaten van de wereld
 (`?deel=wereld`) en Een regio onderzoeken (`?onderzoek=regio#regio=<id>`). `werkvorm.mjs` bewaart de werkvorm
 (`weerlab_werkvorm`; volgorde: `?tab=`/`#oefen` in de URL, dan hervatten, anders Vrij proberen); `app.mjs` en `wereld.mjs`

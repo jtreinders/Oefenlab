@@ -33,7 +33,7 @@ function schaal(kies) { return '<div class="schaal" tabindex="0" role="group" ar
 
 /* ================= tabbladen ================= */
 var urlKeuze = new URLSearchParams(location.search);
-var TABS = ['oefenen', 'vrij', 'uitleg'], opTab = {}, wegTab = {}, huidigeTab = null;
+var TABS = ['vrij', 'uitleg', 'oefenen'], opTab = {}, wegTab = {}, huidigeTab = null;
 function zetTab(t, focus) {
   if (huidigeTab && huidigeTab !== t && wegTab[huidigeTab]) wegTab[huidigeTab]();
   huidigeTab = t;
