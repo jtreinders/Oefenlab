@@ -24,13 +24,14 @@ export const pos=id=>POS.find(x=>x.id===id),neg=id=>NEG.find(x=>x.id===id);
 
 /* ---------- oplosbaarheidstabel ---------- */
 // g = goed, m = matig, s = slecht oplosbaar, – = bestaat niet of reageert met water.
-// Volgt de oplosbaarheidstabel in Binas. Kolommen in de volgorde van NEG.
+// Volgt Binas vmbo-kgt tabel 35 (nagekeken 16-12-2026). Cadmium staat daar niet in. Bij ammonium staat in Binas een – bij
+// carbonaat, fosfaat en sulfide; hier staat g, volgens de regel dat ammoniumzouten goed oplossen. Kolommen in de volgorde van NEG.
 const T={
   na: 'g g g g g g g g g', k:'g g g g g g g g g', nh4:'g g g g g g g – g',
-  ag: 's s s g m s s s s', mg:'g g g g g s s s –', ca:'g g g g m s s m –',
-  ba: 'g g g g s s s g –', cu:'g g – g g s s s s', fe:'g g g g g s s s s',
-  fe3:'g g – g g – s s –', zn:'g g g g g s s s s', pb:'m m s g s s s s s',
-  hg: 'g m s g – – s s s', cd:'g g g g g s s s s', al:'g g g g g – s s –',
+  ag: 's s s g m s s – s', mg:'g g g g g s s s s', ca:'g g g g m s s m m',
+  ba: 'g g g g s s s g m', cu:'g g – g g s s s s', fe:'g g g g g s s s s',
+  fe3:'g g – g g – s s s', zn:'g g g g g s s s s', pb:'m m s g s s s s s',
+  hg: 'g m s g – s s – s', cd:'g g g g g s s s s', al:'g g g g g – s s –',
 };
 export function oplosbaarheid(p,n){const r=T[p];if(!r)throw new RangeError('Onbekend ion '+p);const i=NEG.findIndex(x=>x.id===n);if(i<0)throw new RangeError('Onbekend ion '+n);return r.split(' ')[i];}
 export const altijdGoed=id=>['na','k','nh4','no3'].includes(id);
@@ -57,8 +58,8 @@ export const neerslagVergelijking=(p,n)=>indampVgl(p,n);
 
 /* ---------- kleuren ---------- */
 const NEERSLAGKLEUR={'cu-oh':'lichtblauw','cu-co3':'blauwgroen','cu-po4':'lichtblauw','fe-oh':'donkergroen','fe-co3':'grijsgroen','fe-po4':'grijsgroen',
-  'fe3-oh':'roestbruin','fe3-po4':'geelwit','pb-i':'geel','ag-br':'lichtgeel','ag-i':'geel','ag-co3':'lichtgeel','ag-po4':'geel','ag-oh':'bruin',
-  'cu-s2':'zwart','pb-s2':'zwart','ag-s2':'zwart','fe-s2':'zwart','hg-s2':'zwart','cd-s2':'geel','zn-s2':'wit','hg-i':'rood'};
+  'fe3-oh':'roestbruin','fe3-po4':'geelwit','pb-i':'geel','ag-br':'lichtgeel','ag-i':'geel','ag-co3':'lichtgeel','ag-po4':'geel',
+  'cu-s2':'zwart','pb-s2':'zwart','ag-s2':'zwart','fe-s2':'zwart','hg-s2':'zwart','cd-s2':'geel','zn-s2':'wit','fe3-s2':'zwart','hg-co3':'roestbruin','hg-i':'rood'};
 export const neerslagKleur=(p,n)=>NEERSLAGKLEUR[`${p}-${n}`]||'wit';
 export const KLEURHEX={wit:'#f4f4ef',lichtblauw:'#9cc9ec',blauwgroen:'#5fb3a6',donkergroen:'#3f6b45',grijsgroen:'#8fa38a',roestbruin:'#a3521f',geelwit:'#efe6b8',
   geel:'#f2cf1d',lichtgeel:'#f5e7a0',bruin:'#6e4a2f',zwart:'#2b2b2b',rood:'#c8322a',blauw:'#4d8fd6',lichtgroen:'#cfe7b8',bruingeel:'#d6a34a',kleurloos:'#dcecf7'};
@@ -72,6 +73,15 @@ export const OPLOSSINGEN=[
 ].map(([p,n])=>({id:`${p}-${n}`,p,n,naam:p==='ca'&&n==='oh'?'kalkwater':p==='na'&&n==='oh'?'natronloog':oplossingNaam(p,n),f:formule(p,n)}));
 export const oplossing=id=>{const o=OPLOSSINGEN.find(x=>x.id===id);if(!o)throw new RangeError('Onbekende oplossing '+id);return o;};
 
+// Een – in de tabel: er ontstaat geen gewoon neerslag van dat zout, maar er gebeurt wel iets anders.
+export const ANDERS={
+  'ag-oh':{kleur:'bruin',t:'Zilverhydroxide bestaat niet. Er ontstaat een bruine neerslag van zilveroxide, Ag₂O.'},
+  'fe3-co3':{kleur:'roestbruin',t:'IJzer(III)carbonaat bestaat niet. Er ontstaan een roestbruine neerslag van ijzer(III)hydroxide en koolstofdioxide.'},
+  'al-co3':{kleur:'wit',t:'Aluminiumcarbonaat bestaat niet. Er ontstaan een witte neerslag van aluminiumhydroxide en koolstofdioxide.'},
+  'cu-i':{kleur:'bruin',t:'Koper(II)jodide bestaat niet. Er ontstaan een neerslag van koper(I)jodide en bruin jood.'},
+  'fe3-i':{vloeistof:'bruin',t:'IJzer(III)jodide bestaat niet. Er ontstaat jood. Daardoor wordt de oplossing bruin.'},
+};
+
 // Wat gebeurt er als je twee oplossingen samenvoegt?
 export function samenvoegen(a,b){
   const A=oplossing(a),B=oplossing(b);
@@ -81,7 +91,8 @@ export function samenvoegen(a,b){
   const matig=combis.filter(([p,n])=>oplosbaarheid(p,n)==='m').map(([p,n])=>({p,n,f:formule(p,n)}));
   const inNeerslag=new Set(neerslagen.flatMap(x=>[x.p,x.n]));
   const tribune=ionen.filter(x=>!inNeerslag.has(x.id)).map(x=>x.id);
-  return {A,B,ionen,combis,neerslagen,matig,tribune};
+  const anders=combis.filter(([p,n])=>oplosbaarheid(p,n)==='–').map(([p,n])=>({p,n,...ANDERS[`${p}-${n}`]}));
+  return {A,B,ionen,combis,neerslagen,matig,anders,tribune};
 }
 
 /* ---------- echte opnames uit de mediabibliotheek ---------- */

@@ -25,6 +25,11 @@ function toonTabel(o) {
   $('#leeg').hidden = true; b.hidden = false; b.classList.toggle('rx-scroll', smal);
   if (smal) { b.tabIndex = 0; b.setAttribute('aria-label', 'Redoxtabel, scroll om alle rijen te zien'); } else { b.removeAttribute('tabindex'); b.removeAttribute('aria-label'); }
   b.innerHTML = T.tabel({...o, smal});
+  if (smal) { // telefoon: scroll naar de oxidator of anders naar het eerste aanwezige deeltje
+    const a = o.aanwezig || [], rijen = o.alles ? M.TABEL : M.TABEL.filter(h => a.includes(h.ox) || a.includes(h.red) || h === o.ox || h === o.red);
+    const i = o.ox ? rijen.indexOf(o.ox) : rijen.findIndex(h => a.includes(h.ox) || a.includes(h.red));
+    b.scrollTop = i > 0 ? b.querySelector('svg').clientHeight * i / (rijen.length + 2) : 0;
+  }
 }
 SMAL.addEventListener?.('change', () => { if (laatsteTabel && !$('#beeld').hidden && !$('#beeld').querySelector('.rx-animwrap')) toonTabel(laatsteTabel); });
 function geenBeeld(t) { A.stop(); $('#beeld').hidden = true; $('#leeg').hidden = false; $('#leegtekst').textContent = t; }
@@ -252,7 +257,7 @@ function renderVraag() {
     html += `<section class="card step ${af ? 'done' : ''}"><h3><span class="num">${i + 1}</span>${s.titel}</h3>${af ? '' : hint(s.hint)}`;
     if (s.soort === 'keuze') html += `<div class="choices${s.opties.some(o => o.length > 30) ? ' lang' : ''}">${s.opties.map((o, k) => `<button type="button" class="choice ${af && k === s.goed ? 'ok' : ''} ${(s.fouteKeuzes || []).includes(k) ? 'no' : ''}" data-s="${i}" data-k="${k}" ${af || (s.fouteKeuzes || []).includes(k) ? 'disabled' : ''}>${esc(o)}</button>`).join('')}</div>`;
     else html += `<form class="inrow" data-f="${i}"><label class="small" for="in${i}" style="width:100%">${s.label || 'Antwoord'}</label><input id="in${i}" inputmode="${s.dec ? 'decimal' : 'numeric'}" autocomplete="off" ${af ? `disabled value="${s.dec ? M.komma(s.juist) : s.juist}"` : ''}><button class="btn" ${af ? 'disabled' : ''}>Controleer</button></form>`;
-    html += `<div class="fb ${af ? 'good' : ''}" id="fb${i}" aria-live="polite">${af ? `<b>Goed.</b> ${s.goedTekst || ''}` : ''}</div>`;
+    html += `<div class="fb ${af ? (s.verklapt ? 'bad' : 'good') : ''}" id="fb${i}" aria-live="polite">${af ? (s.verklapt ? `<b>Niet goed.</b> Het juiste antwoord is <b>${esc(antwoord(s))}</b>. ${s.goedTekst || ''}` : `<b>Goed.</b> ${s.goedTekst || ''}`) : ''}</div>`;
     if (i === Q.stappen.length - 1) html += `<div id="nextwrap"></div>`;
     html += `</section>`;
   });
@@ -263,18 +268,21 @@ function renderVraag() {
   $('#left').querySelectorAll('.choice:not(:disabled)').forEach(b => b.onclick = () => {
     const i = +b.dataset.s, k = +b.dataset.k, s = Q.stappen[i];
     if (k === s.goed) { s.goedTekst = s.uitleg ? esc(s.uitleg) : ''; stapGoed(i); }
-    else { Q.fout = true; (s.fouteKeuzes ||= []).push(k); b.classList.add('no'); b.disabled = true; const fb = $('#fb' + i); fb.className = 'fb bad'; fb.innerHTML = `<b>Niet goed.</b> ${esc(s.fouten[k] || 'Kies een ander antwoord.')}`; }
+    else { Q.fout = true; (s.fouteKeuzes ||= []).push(k); b.classList.add('no'); b.disabled = true; if (tweedeFout(s)) { s.goedTekst = esc(s.uitleg || s.fouten[k] || ''); stapGoed(i); return; } const fb = $('#fb' + i); fb.className = 'fb bad'; fb.innerHTML = `<b>Niet goed.</b> ${esc(s.hint)} Probeer het nog een keer.`; }
   });
   $('#left').querySelectorAll('form[data-f]').forEach(f => f.addEventListener('submit', e => { e.preventDefault(); controleer(+f.dataset.f); }));
   if (!klaar && Q.focus) ($('#left').querySelector(`[data-s="${Q.stap}"]:not(:disabled)`) || $(`#in${Q.stap}`))?.focus();
   if (klaar) eindVraag();
 }
+// eerste fout: een hint; tweede fout: het antwoord
+const tweedeFout = s => { s.mis = (s.mis || 0) + 1; return s.verklapt = s.mis >= 2; };
+const antwoord = s => s.soort === 'keuze' ? s.opties[s.goed] : s.dec ? M.komma(s.juist) : String(s.juist);
 function controleer(i) {
   const s = Q.stappen[i], fb = $('#fb' + i), tekst = $('#in' + i).value.trim().replace(',', '.').replace('−', '-').replace(/\s*V$/i, '');
   const v = Number(tekst);
   if (!tekst || !Number.isFinite(v)) { fb.className = 'fb hint'; fb.innerHTML = '<b>Geen getal.</b> Typ een getal.'; return; }
   const goed = s.dec ? Math.abs(v - s.juist) < .006 : v === s.juist;
-  if (!goed) { Q.fout = true; fb.className = 'fb bad'; fb.innerHTML = `<b>Niet goed.</b> ${esc(s.fout?.(v) || 'Kijk nog eens in de tabel en tel opnieuw.')}`; return; }
+  if (!goed) { Q.fout = true; if (tweedeFout(s)) { s.goedTekst = esc(s.hint); stapGoed(i); return; } fb.className = 'fb bad'; fb.innerHTML = `<b>Niet goed.</b> ${esc(s.fout?.(v) || s.hint)} Probeer het nog een keer.`; return; }
   stapGoed(i);
 }
 function stapGoed(i) {
