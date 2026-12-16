@@ -61,6 +61,7 @@ def controleer(base='https://jtreinders.nl', local=Path('site'), commit=None):
             except (HTTPError, URLError, TimeoutError, OSError, ValueError, KeyError) as exc:
                 if poging == 2:
                     raise SystemExit(f'HTTP-rooktest mislukt: {url}: {exc}') from None
+                print(f'Poging {poging + 1}/3 voor /{pad} mislukt: {exc}', flush=True)
                 time.sleep((3, 6)[poging])
 
 
