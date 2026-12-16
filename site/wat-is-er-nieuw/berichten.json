@@ -1,5 +1,25 @@
 [
   {
+    "id": "ecosystemen-mobiel-landschap",
+    "publicatiedatum": "2026-12-16",
+    "vak": "biologie",
+    "type": "verbeterd",
+    "titel": "Ecosystemen: open de leefomgeving op je telefoon",
+    "omschrijving": "Het landschap staat op mobiele schermen niet meer standaard dicht. Met Bekijk leefomgeving ga je direct naar het bos, de Noordzee of de weide met sloot waarin je speelt.",
+    "onderdeel": "Ecosystemen",
+    "url": "biologie/ecosysteemlab.html"
+  },
+  {
+    "id": "schaallab-schaalcanvas-beeldcorrectie",
+    "publicatiedatum": "2026-12-16",
+    "vak": "natuurkunde",
+    "type": "verbeterd",
+    "titel": "Van atoom tot heelal: herkenbare objecten op de schaal",
+    "omschrijving": "Op het schaalcanvas zie je de nieuwe illustraties van onder andere mensen, dieren en gebouwen. De maatstrepen volgen de juiste meetas, en afstandsmaten zonder betrouwbare schaalillustratie blijven apart herkenbaar.",
+    "onderdeel": "Van atoom tot heelal",
+    "url": "natuurkunde/schaallab/index.html"
+  },
+  {
     "id": "zeep-schoonmaken-beeldronde",
     "publicatiedatum": "2026-12-15",
     "vak": "scheikunde",
