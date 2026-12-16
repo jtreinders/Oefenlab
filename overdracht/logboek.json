@@ -8568,5 +8568,25 @@
     "status": "gepubliceerd",
     "publicatiebewijs": "Git-versie 6211e9f956b68c1ccf26206a870cedb00032d7fe, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
     "bewijsbestanden": []
+  },
+  {
+    "id": "topografie-provincies",
+    "publicatiedatum": null,
+    "titel": "Topografie: oefen per provincie",
+    "omschrijving": "Kies een provincie en oefen 10 tot 13 plaatsen op een ingezoomde kaart. Je vinkt zelf aan welke plekken meedoen. Ook nieuw: de hele basislijst van Nederland en een link waarmee je docent precies de gekozen plekken deelt.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/topografie/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1748
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/topografie/app.js",
+      "aardrijkskunde/topografie/data-nederland.js"
+    ]
   }
 ]

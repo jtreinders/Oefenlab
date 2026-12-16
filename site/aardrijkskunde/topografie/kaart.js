@@ -21,12 +21,32 @@ export function projectie(breedte, hoogte, [west,zuid,oost,noord], marge = 12) {
 
 // ---------- camera ----------
 export function camera() {
-  let basis = [0,0,1,1], zoom = 1, midden = [0,0], max = 8;
+  let basis = [0,0,1,1], zoom = 1, midden = [0,0], max = 8, huis = null, beeld = null;
+  // Beginstand: het hele gebied, of één provincie (huis).
+  const thuis = () => {
+    const [w,s,e,n] = huis ?? basis;
+    const bw = basis[2]-basis[0], bh = basis[3]-basis[1];
+    // Is het kaartvak breder dan het gebied, dan past een provincie ook in die ruimte ernaast.
+    const ruim = beeld ? Math.max(1,beeld/(bw*Math.cos((basis[1]+basis[3])*Math.PI/360)/bh)) : 1;
+    return {zoom:huis ? Math.min(max,Math.max(1,Math.min(bw*ruim/(e-w),bh/(n-s)))) : 1, midden:[(w+e)/2,(s+n)/2]};
+  };
   const cam = {
     get zoom() { return zoom; },
     get max() { return max; },
-    zet(bereik, maxZoom = 8) { basis = bereik; max = maxZoom; cam.passend(); },
-    passend() { zoom = 1; midden = [(basis[0]+basis[2])/2,(basis[1]+basis[3])/2]; },
+    zet(bereik, maxZoom = 8) { basis = bereik; max = maxZoom; huis = null; cam.passend(); },
+    // Breedte gedeeld door hoogte van het kaartvak. Stond de kaart passend, dan blijft hij passend.
+    zetBeeld(verhouding) {
+      if (beeld === verhouding) return;
+      const was = cam.isPassend;
+      beeld = verhouding;
+      if (was) cam.passend();
+    },
+    zetHuis(bereik) { huis = bereik; cam.passend(); },
+    passend() { ({zoom,midden} = thuis()); cam.begrens(); },
+    get isPassend() {
+      const t = thuis();
+      return Math.abs(zoom/t.zoom-1) < .001 && (zoom <= 1 || Math.hypot(midden[0]-t.midden[0],midden[1]-t.midden[1]) < (basis[2]-basis[0])*.001);
+    },
     bereik() {
       const b = (basis[2]-basis[0])/zoom/2, h = (basis[3]-basis[1])/zoom/2;
       return [midden[0]-b,midden[1]-h,midden[0]+b,midden[1]+h];
@@ -108,7 +128,7 @@ function tekst(ctx, t, x, y, {grootte, kleur:k = kleur.inkt, cursief = false, ge
 
 const zichtbaarItem = (item, lagen) => lagenVan(item).some(l => lagen.has(l));
 
-// opties: lagen (Set), namen (bool), markeer [{item, soort:'doel'|'goed'|'fout'|'keuze', label}], kruis [lon,lat], richtkruis (bool), dpr
+// opties: lagen (Set), toon (functie: welke plekken), provincie (item dat oplicht, met alle provinciegrenzen), namen (bool), markeer [{item, soort:'doel'|'goed'|'fout'|'keuze', label}], kruis [lon,lat], richtkruis (bool), dpr
 export function teken(ctx, data, bereik, opties, opnieuw) {
   const {width:B,height:H} = ctx.canvas;
   const dpr = opties.dpr ?? 1;
@@ -127,9 +147,17 @@ export function teken(ctx, data, bereik, opties, opnieuw) {
   ctx.lineWidth = 1*dpr;
   ctx.stroke();
 
-  const zicht = data.items.filter(i => zichtbaarItem(i,lagen));
+  const zicht = data.items.filter(opties.toon ?? (i => zichtbaarItem(i,lagen)));
+  // één provincie: de rest van de kaart iets lichter
+  if (opties.provincie) {
+    ctx.beginPath();
+    ctx.rect(0,0,B,H);
+    for (const polygoon of opties.provincie.geo) for (const ring of polygoon) { pad(ctx,ring,p); ctx.closePath(); }
+    ctx.fillStyle = 'rgba(255,255,255,.5)';
+    ctx.fill('evenodd');
+  }
   // gebieden (gebergten, eilanden, werelddelen)
-  for (const i of zicht.filter(i => i.laag === 'gebieden')) {
+  for (const i of zicht.filter(i => i.laag === 'gebieden' && i.vorm === 'vlak')) {
     vlakPad(ctx,i.geo,p);
     ctx.fillStyle = 'rgba(138,106,44,.13)';
     ctx.fill('evenodd');
@@ -145,7 +173,7 @@ export function teken(ctx, data, bereik, opties, opnieuw) {
   lijnPad(ctx,data.grenzen,p);
   ctx.stroke();
   // provincies
-  for (const i of zicht.filter(i => i.laag === 'provincies')) {
+  for (const i of opties.provincie ? data.items.filter(i => i.laag === 'provincies') : zicht.filter(i => i.laag === 'provincies')) {
     vlakPad(ctx,i.geo,p);
     ctx.strokeStyle = kleur.provincie;
     ctx.lineWidth = 1.3*dpr;
@@ -156,8 +184,8 @@ export function teken(ctx, data, bereik, opties, opnieuw) {
   ctx.lineCap = 'round';
   for (const i of zicht.filter(i => i.vorm === 'lijn')) {
     lijnPad(ctx,i.geo,p);
-    ctx.strokeStyle = kleur.rivier;
-    ctx.lineWidth = 2.2*dpr;
+    ctx.strokeStyle = i.laag === 'gebieden' ? kleur.inkt : kleur.rivier;
+    ctx.lineWidth = (i.laag === 'gebieden' ? 3 : 2.2)*dpr;
     ctx.stroke();
   }
 
@@ -189,7 +217,9 @@ export function teken(ctx, data, bereik, opties, opnieuw) {
     const [x,y] = p(i.geo);
     const hoofd = lagenVan(i).includes('hoofdsteden');
     ctx.beginPath();
-    if (hoofd) ctx.rect(x-4.5*dpr,y-4.5*dpr,9*dpr,9*dpr); else ctx.arc(x,y,4*dpr,0,Math.PI*2);
+    if (hoofd) ctx.rect(x-4.5*dpr,y-4.5*dpr,9*dpr,9*dpr);
+    else if (i.teken === 'berg') { ctx.moveTo(x,y-6*dpr); ctx.lineTo(x+6*dpr,y+5*dpr); ctx.lineTo(x-6*dpr,y+5*dpr); ctx.closePath(); }
+    else ctx.arc(x,y,4*dpr,0,Math.PI*2);
     ctx.fillStyle = kleur.inkt;
     ctx.fill();
     ctx.lineWidth = 1.6*dpr;
@@ -241,9 +271,9 @@ export function teken(ctx, data, bereik, opties, opnieuw) {
     label(m.label,x,y+dy,{grootte:15*dpr,kleur:markKleur(m.soort)},true);
   }
   if (opties.namen) {
-    const volgorde = ['hoofdsteden','provincies','landen','steden','wateren','gebieden','rivieren'];
+    const volgorde = ['hoofdsteden','provincies','landen','steden','plaatsen','wateren','gebieden','rivieren'];
     const stijl = {
-      hoofdsteden:{grootte:g}, steden:{grootte:g*.95,gewicht:400}, landen:{grootte:g*1.02},
+      hoofdsteden:{grootte:g}, steden:{grootte:g*.95,gewicht:400}, plaatsen:{grootte:g*.95,gewicht:400}, landen:{grootte:g*1.02},
       provincies:{grootte:g*1.05,kleur:'#5c4a2a'}, wateren:{grootte:g,kleur:'#24607c',cursief:true},
       rivieren:{grootte:g*.92,kleur:'#24607c',cursief:true}, gebieden:{grootte:g,kleur:'#6b4f1d',cursief:true}
     };

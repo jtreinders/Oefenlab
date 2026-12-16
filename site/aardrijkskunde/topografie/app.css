@@ -22,6 +22,18 @@
 .velden { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr)); gap:10px 14px; }
 .vinkje { display:flex; gap:10px; align-items:center; min-height:44px; font-weight:400; }
 .vinkje input { width:22px; height:22px; accent-color:var(--vak); flex:none; }
+.inzoom { margin-top:12px; }
+/* Uitklaplijst: aanvinken welke plekken meedoen */
+.keuze { border:2px solid var(--ol-veldrand); border-radius:10px; background:var(--card); margin-top:12px; }
+.keuze > summary { min-height:44px; padding:8px 12px; cursor:pointer; font-weight:700; border-radius:8px; }
+.keuze > summary:focus-visible { outline:3px solid var(--ink); outline-offset:2px; }
+.keuzeaantal { color:var(--muted); font-weight:400; white-space:nowrap; margin-left:6px; }
+.keuzeinhoud { display:grid; gap:10px; padding:4px 12px 12px; }
+.keuzeinhoud fieldset { border:1px solid var(--line); border-radius:10px; padding:4px 12px; margin:0; min-width:0; }
+.keuzeinhoud legend { font-weight:700; padding:0 4px; }
+.keuzeinhoud .vinkjes { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,165px),1fr)); gap:0 12px; }
+.keuzeinhoud p { margin:0; overflow-wrap:anywhere; }
+.keuzefout { color:var(--bad); font-weight:700; }
 .plekinfo { min-height:3.2em; }
 .plekinfo .f { font-size:1.3rem; font-weight:700; }
 .stand { color:var(--muted); font-size:.95rem; margin:0; }
