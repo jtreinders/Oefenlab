@@ -24,6 +24,13 @@ test('alle halfreacties kloppen en de tabel is gesorteerd', () => {
   for (let i = 1; i < M.TABEL.length; i++) assert.ok(M.TABEL[i].E0 <= M.TABEL[i - 1].E0);
 });
 
+test('waarden gelijk aan Binas havo/vwo 7e editie, tabel 48, en aan Elektrochemie', async () => {
+  const E = (ox, red) => M.TABEL.find(h => h.ox === ox && h.red === red)?.E0;
+  for (const [ox, red, v] of [['Cr₂O₇²⁻', 'Cr³⁺', 1.36], ['Br₂', 'Br⁻', 1.09], ['O₂', 'H₂O₂', .70], ['MnO₄⁻', 'MnO₂', .60], ['Ni²⁺', 'Ni', -.26], ['Fe²⁺', 'Fe', -.45], ['Al³⁺', 'Al', -1.66]]) assert.equal(E(ox, red), v, ox);
+  const {KOPPELS} = await import('../../site/scheikunde/elektrochemielab/elektrokern.js');
+  for (const k of Object.values(KOPPELS)) assert.equal(E(k.ox, k.red), k.V0, k.ox);
+});
+
 test('bekende reacties', () => {
   const b = ids => M.beoordeel(M.deeltjesVan(ids));
   assert.equal(b(['kmno4z', 'fe2']).tot.vgl, 'MnO₄⁻ + 8 H⁺ + 5 Fe²⁺ → Mn²⁺ + 4 H₂O + 5 Fe³⁺');

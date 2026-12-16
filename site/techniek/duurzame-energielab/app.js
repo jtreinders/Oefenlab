@@ -6,7 +6,7 @@ import { chart, drawings, lossData, metrics, reactions } from './beeld.js';
 
 const $ = selector => document.querySelector(selector);
 const ids = Object.keys(modules);
-const tabs = ['oefen', 'vrij', 'uitleg'];
+const tabs = ['vrij', 'uitleg', 'oefen'];
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const clock = window.OefenlabAnimatie;
 const free = Object.fromEntries(ids.map(id => [id, { ...modules[id].defaults }]));

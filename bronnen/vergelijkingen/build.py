@@ -81,9 +81,9 @@ def page(i,p):
   <nav class="top" aria-label="Navigatie"><a href="index.html">← Alle onderdelen</a><span class="nr">Les {i+1} van {len(PAGES)}</span></nav>
   <header><h1>{p['t']}</h1><p>{p['lead']}</p></header>
   <nav class="views" id="views" aria-label="Onderdelen van deze les">
-    <button type="button" data-v="oefen" aria-pressed="false">Oefenen</button>
     <button type="button" data-v="vrij" aria-pressed="false">Vrij proberen</button>
     <button type="button" data-v="uitleg" aria-pressed="false">Uitleg</button>
+    <button type="button" data-v="oefen" aria-pressed="false">Oefenen</button>
   </nav>
   <section class="view" id="v-oefen" hidden><div class="panel"><h2>Oefenen</h2><div class="tabs" id="tabs"></div><div id="stage"></div></div></section>
   <section class="view" id="v-vrij" hidden><div class="panel"><h2>Vrij proberen</h2><div id="vrij"></div></div></section>

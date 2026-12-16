@@ -97,7 +97,7 @@ with sync_playwright() as pw:
         expect(p.locator('#berg-uit')).to_have_text('1600 m')
         p.locator('#landschap [data-onderdeel="zee"]').focus(); p.keyboard.press('Enter')
         expect(p.locator('#info-titel')).to_have_text('Zee')
-        p.locator('#tab-vrij').focus(); p.keyboard.press('ArrowRight')  # volgorde Oefenen · Vrij proberen · Uitleg
+        p.locator('#tab-vrij').focus(); p.keyboard.press('ArrowRight')  # volgorde Vrij proberen · Uitleg · Oefenen
         expect(p.locator('#tab-uitleg')).to_have_attribute('aria-selected', 'true')
         controle(f'{w}: toetsenbord (pijltjes, Enter, tabbladen)')
         # animatie pauzeren

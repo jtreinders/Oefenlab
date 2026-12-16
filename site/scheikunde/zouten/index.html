@@ -54,9 +54,9 @@
     <span class="score" id="score" aria-live="polite"></span>
     <div class="nivwrap"><span>niveau</span><div class="seg" role="group" aria-label="Niveau"><button type="button" aria-pressed="true">vmbo</button><a class="nivlink" href="vwo.html?niveau=havo">havo</a><a class="nivlink" href="vwo.html?niveau=vwo">vwo</a></div></div>
     <nav class="tabs" role="tablist" aria-label="Werkvorm">
-      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
       <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
       <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
     </nav>
     <a class="leren-link" href="../../leren/index.html?lab=zoutenlab">Zo leer je dit</a>
   </header>
@@ -81,7 +81,7 @@
   <details class="card docent uitklap">
     <summary>Voor de docent: aansluiting, model en bronnen</summary>
     <p><b>Aansluiting.</b> NaSk2 4 vmbo-TL, hoofdstuk Zouten: §1 oplossen en indampen (eigenschappen, oplosbaarheidstabel, oplosbaarheidsregel, oplos- en indampvergelijking), §2 zoutoplossingen samenvoegen (neerslagvergelijking, tribune-ionen), §3 een slecht oplosbaar zout maken (filtreren, blokschema), §4 ongewenste ionen verwijderen (zware metalen), §5 water winnen (grond- en oppervlaktewater, ontharden, MAC-waarde) en §6 een zout herkennen (kleur, neerslag, vlamkleur). De 18 leerdoelen staan ook bij Oefentoetsen (bank <i>Zouten</i>) en in <i>Zo leer je dit</i>.</p>
-    <p><b>Oplosbaarheidstabel.</b> Volgt de oplosbaarheidstabel in Binas (g, m, s; – = bestaat niet of reageert met water). Oefenvragen gebruiken alleen combinaties met g of s; mengsels waarbij een matig oplosbaar zout ontstaat komen alleen in Vrij proberen voor. Laat leerlingen bij twijfel Binas gebruiken.</p>
+    <p><b>Oplosbaarheidstabel.</b> Volgt Binas vmbo-kgt, tabel 35 (g, m, s; – = bestaat niet of reageert met water). Twee verschillen: cadmium staat niet in Binas, en bij ammonium met carbonaat, fosfaat en sulfide staat in Binas een –. Hier staat een g, volgens de regel dat ammoniumzouten goed oplossen. Oefenvragen gebruiken alleen combinaties met g of s; mengsels waarbij een matig oplosbaar zout ontstaat komen alleen in Vrij proberen voor. Laat leerlingen bij twijfel Binas gebruiken.</p>
     <p><b>Model.</b> Eén getekend ion staat voor een vaste hoeveelheid; water is achtergrond. De aantallen in het vat volgen de verhouding in de formule. Bij een neerslag schuiven de ionen naar een rooster op de bodem. Neerslagkleuren zijn een benadering. Vlamkleuren volgen Binas (kalium: violet; de methode noemt het "diepblauw").</p>
     <p><b>Beeld.</b> Video's: eigen opnames van neerslagreacties (16-11-2026) uit de mediabibliotheek, met het bijschrift uit de catalogus. Let op: de ijzer(II)sulfaatoplossing is in de opnames oranjebruin (deels geoxideerd) en bij calciumchloride + ijzer(II)sulfaat is geen duidelijke neerslag te zien (calciumsulfaat is matig oplosbaar). Gasbrander uit <code>gedeeld/brander.js</code>. Formules oefenen: <a href="../formulelab.html">Formules en namen</a>; filtreren en indampen: <a href="../scheidingslab.html">Scheidingsmethoden</a>.</p>
   </details>
@@ -172,7 +172,7 @@ function voegOplossingToe(id){const o=K.oplossing(id),r=K.samenvoegen(B.oplossin
   voegIonen(ionenVan(o.p,o.n),true);B.ionen.push([o.p,o.n]);B.mengsel=r;B.scene='mengsel';
   const doe=()=>{for(const ns of r.neerslagen)slaNeer(ns.p,ns.n);if(r.matig.length){for(const m of r.matig){const P=box.P.filter(x=>x.type===m.p&&!x.doel).slice(0,1),N=box.P.filter(x=>x.type===m.n&&!x.doel).slice(0,1);[...P,...N].forEach(q=>inRooster(q,'m-'+m.p+'-'+m.n));}herschik();}vernieuw();};
   minder()?doe():setTimeout(doe,900);
-  B.neerslag=r.neerslagen[0]||null;B.label=r.neerslagen.length?`mengsel met neerslag van ${r.neerslagen.map(x=>x.naam).join(' en ')}`:r.matig.length?'mengsel: een beetje troebel':'mengsel: helder';}
+  B.neerslag=r.neerslagen[0]||null;B.label=r.neerslagen.length?`mengsel met neerslag van ${r.neerslagen.map(x=>x.naam).join(' en ')}`:r.anders.length?'mengsel: een andere reactie':r.matig.length?'mengsel: een beetje troebel':'mengsel: helder';}
 function neerslagIonen(p,n){B.scene='mengsel';if(!box.P.some(x=>x.type===p))voegIonen([[p,K.verhouding(p,n)[0]*3]],true);if(!box.P.some(x=>x.type===n))voegIonen([[n,K.verhouding(p,n)[1]*3]],true);
   else{const [a,b]=K.verhouding(p,n),heb=box.P.filter(x=>x.type===n).length;if(heb<b*2)voegIonen([[n,b*2]],true);if(box.P.filter(x=>x.type===p).length<a*2)voegIonen([[p,a*2]],true);}
   const doe=()=>{slaNeer(p,n);vernieuw();};minder()?doe():setTimeout(doe,900);
@@ -183,6 +183,7 @@ function dampIn(){B.scene='indamp';for(const p of [...box.P])if(p.type==='h2o')b
 
 /* ---------- bekerglas (SVG) ---------- */
 function vloeistofKleur(){const pos=[...new Set(box.P.filter(p=>!p.doel&&K.pos(p.type)).map(p=>p.type))];
+  if(B.scene==='mengsel'&&B.mengsel?.anders?.some(x=>x.vloeistof))return K.KLEURHEX.bruin;
   if(pos.includes('cu'))return K.KLEURHEX.blauw;if(pos.includes('fe3'))return K.KLEURHEX.bruingeel;if(pos.includes('fe'))return K.KLEURHEX.lichtgroen;return '#dcecf7';}
 function beker(inhoud,{x=110,breed=140,vloeistof=null,top=112,rand=40}={}){
   return `${vloeistof?`<path d="M${x+2} ${top} H${x+breed-2} V214 Q${x+breed-2} 228 ${x+breed-16} 228 H${x+16} Q${x+2} 228 ${x+2} 214 Z" fill="${vloeistof}" fill-opacity=".85"/>`:''}${inhoud}
@@ -219,7 +220,8 @@ function tekenGlas(){
     const vast=B.vast&&box.P.some(p=>p.doel),ns=B.neerslag;
     let inhoud='';
     if(vast){const [p,n]=B.vast;inhoud+=korrels(K.oplosbaarheid(p,n)==='m'?10:20,K.KLEURHEX[K.oplossingKleur(p)==='kleurloos'?'wit':K.oplossingKleur(p)],{});}
-    if(B.scene==='mengsel'&&(ns||B.mengsel?.matig?.length)){const k=ns?K.KLEURHEX[ns.kleur]:'#f4f4ef';inhoud+=korrels(ns?34:10,k,{x0:122,x1:236,y0:130,y1:200,zweef:true})+korrels(ns?24:6,k,{});}
+    const an=ns?null:B.mengsel?.anders?.find(x=>x.kleur);
+    if(B.scene==='mengsel'&&(ns||an||B.mengsel?.matig?.length)){const k=ns||an?K.KLEURHEX[(ns||an).kleur]:'#f4f4ef';inhoud+=korrels(ns||an?34:10,k,{x0:122,x1:236,y0:130,y1:200,zweef:true})+korrels(ns||an?24:6,k,{});}
     svg=W+beker(inhoud,{vloeistof:vloeistofKleur()})+`<text x="180" y="250" text-anchor="middle" font-size="14" font-weight="700" fill="#1d211c">${esc(B.label)}</text></svg>`;
     aria=`Bekerglas: ${B.label}.`;
   }
@@ -261,7 +263,7 @@ function naStap(na){if(!na)return;try{
 /* =====================================================================
    TABBLADEN
    ===================================================================== */
-const params=new URLSearchParams(location.search),TABS=['oefen','vrij','uitleg'];
+const params=new URLSearchParams(location.search),TABS=['vrij','uitleg','oefen'];
 let TAB=TABS.includes(params.get('tab'))?params.get('tab'):TABS.includes(location.hash.slice(1))?location.hash.slice(1):'vrij';
 function kiesTab(t){clearTimeout(speel);TAB=t;document.querySelectorAll('nav.tabs button').forEach(x=>x.setAttribute('aria-selected',String(x.dataset.tab===t)));
   if(t==='vrij')startVrij();if(t==='uitleg')gaWalk(W,true);if(t==='oefen'&&Q)zetBeeld(Q.beeld);render();}
@@ -272,7 +274,7 @@ function render(){document.body.classList.toggle('vraag-actief',TAB==='oefen'&&!
 /* ---------- oplosbaarheidstabel (HTML) ---------- */
 function tabelHTML({hl=null,klik=false,pos=null,neg=null}={}){
   const P=pos?K.POS.filter(x=>pos.includes(x.id)):K.POS,N=neg?K.NEG.filter(x=>neg.includes(x.id)):K.NEG;
-  return `<table class="optab"><caption class="small" style="caption-side:bottom;text-align:left">g = goed · m = matig · s = slecht oplosbaar · – = bestaat niet</caption><thead><tr><th></th>${N.map(n=>`<th class="${hl&&hl.n===n.id?'hl':''}">${esc(K.ionF(n,false))}</th>`).join('')}</tr></thead><tbody>${P.map(p=>`<tr><th class="${hl&&hl.p===p.id?'hl':''}">${esc(K.ionF(p,true))}</th>${N.map(n=>{const o=K.oplosbaarheid(p.id,n.id),h=hl&&hl.p===p.id&&hl.n===n.id;return `<td class="${o} ${h?'hl':''}">${klik&&o!=='–'?`<button type="button" data-p="${p.id}" data-n="${n.id}" aria-label="${esc(K.zoutNaam(p.id,n.id))}: ${{g:'goed',m:'matig',s:'slecht'}[o]} oplosbaar">${o}</button>`:o}</td>`;}).join('')}</tr>`).join('')}</tbody></table>`;}
+  return `<table class="optab"><caption class="small" style="caption-side:bottom;text-align:left">g = goed · m = matig · s = slecht oplosbaar · – = bestaat niet of reageert met water</caption><thead><tr><th></th>${N.map(n=>`<th class="${hl&&hl.n===n.id?'hl':''}">${esc(K.ionF(n,false))}</th>`).join('')}</tr></thead><tbody>${P.map(p=>`<tr><th class="${hl&&hl.p===p.id?'hl':''}">${esc(K.ionF(p,true))}</th>${N.map(n=>{const o=K.oplosbaarheid(p.id,n.id),h=hl&&hl.p===p.id&&hl.n===n.id;return `<td class="${o} ${h?'hl':''}">${klik&&o!=='–'?`<button type="button" data-p="${p.id}" data-n="${n.id}" aria-label="${esc(K.zoutNaam(p.id,n.id))}: ${{g:'goed',m:'matig',s:'slecht'}[o]} oplosbaar">${o}</button>`:o}</td>`;}).join('')}</tr>`).join('')}</tbody></table>`;}
 
 /* =====================================================================
    OEFENEN
@@ -359,12 +361,13 @@ function renderVrij(){
   $('#vreset').onclick=()=>{startVrij();renderVrij();};
   $('#vmeng').onclick=()=>{if(B.gemengd)return;if(V.a===V.b){$('#vfb').className='fb hint';$('#vfb').textContent='Kies twee verschillende oplossingen.';return;}
     if(B.scene!=='oplossing'){toonOplossing(V.a);}
-    voegOplossingToe(V.b);B.gemengd=true;const r=B.mengsel,p=$('#vpred').value,uit=r.neerslagen.length?'neerslag':'helder';
+    voegOplossingToe(V.b);B.gemengd=true;const r=B.mengsel,p=$('#vpred').value,uit=r.neerslagen.length?'neerslag':'helder',anders=!r.neerslagen.length&&r.anders.length>0;
     const trib=r.tribune.map(ionF).join(', ');
     $('#vfb').className='fb info';$('#vfb').innerHTML=(r.neerslagen.length?`<b>Er ontstaat een neerslag:</b> ${r.neerslagen.map(x=>`${esc(x.naam)} (${esc(x.kleur)}). ${esc(x.vgl)}`).join(' ')} Tribune-ionen: ${esc(trib||'geen')}.`
-      :r.matig.length?`<b>Een beetje troebel.</b> ${r.matig.map(x=>esc(x.f)).join(', ')} is matig oplosbaar.`:'<b>Het mengsel blijft helder.</b> Alle combinaties lossen goed op; alle ionen blijven los in het water.')+(p?(p===uit?' <b>Je voorspelling klopt.</b>':' <b>Je voorspelling klopte niet.</b>'):'');
-    $('#vpred').value='';toonVideo(K.videoVoor(V.a,V.b));caption(esc(r.neerslagen.length?r.neerslagen.map(x=>x.vgl).join(' · '):'geen neerslag'),esc(`${K.oplossing(V.a).naam} + ${K.oplossing(V.b).naam}`));vernieuw();};
-  $('#vfilter').onclick=()=>{if(!B.gemengd||!box.P.some(p=>p.doel)){$('#vfb').className='fb hint';$('#vfb').textContent='Er is (nog) geen neerslag om af te filtreren. Giet eerst samen.';return;}
+      :anders?`<b>Er gebeurt iets anders.</b> In de tabel staat een –. ${r.anders.map(x=>esc(x.t)).join(' ')} Het deeltjesbeeld laat deze reactie niet zien.`
+      :r.matig.length?`<b>Een beetje troebel.</b> ${r.matig.map(x=>esc(x.f)).join(', ')} is matig oplosbaar.`:'<b>Het mengsel blijft helder.</b> Alle combinaties lossen goed op; alle ionen blijven los in het water.')+(p&&!anders?(p===uit?' <b>Je voorspelling klopt.</b>':' <b>Je voorspelling klopte niet.</b>'):'');
+    $('#vpred').value='';toonVideo(K.videoVoor(V.a,V.b));caption(esc(r.neerslagen.length?r.neerslagen.map(x=>x.vgl).join(' · '):anders?'een andere reactie':'geen neerslag'),esc(`${K.oplossing(V.a).naam} + ${K.oplossing(V.b).naam}`));vernieuw();};
+  $('#vfilter').onclick=()=>{if(!B.gemengd||!box.P.some(p=>p.doel)){$('#vfb').className='fb hint';$('#vfb').textContent=B.gemengd&&B.mengsel?.anders?.length?'Deze reactie kun je hier niet verder bewerken. Kies twee andere oplossingen.':'Er is (nog) geen neerslag om af te filtreren. Giet eerst samen.';return;}
     const ns=B.neerslag;filtreer();zetWeergave(B.weergave,false);$('#vfb').className='fb info';$('#vfb').innerHTML=`<b>Gefiltreerd.</b> Het residu (${esc(ns?ns.naam:'de neerslag')}) blijft in het filter. In het filtraat zitten de tribune-ionen.`;};
   $('#vdamp').onclick=()=>{dampIn();zetWeergave(B.weergave,false);const pos=Object.keys(telling()).filter(t=>K.pos(t)),neg=Object.keys(telling()).filter(t=>K.neg(t));
     $('#vfb').className='fb info';$('#vfb').innerHTML=`<b>Ingedampt.</b> Het water is weg. De ionen (${esc([...pos,...neg].map(ionF).join(', '))}) vormen weer vaste zouten.`;};

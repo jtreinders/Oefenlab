@@ -8,7 +8,7 @@ import { oefenmodules, decimalen } from './oefenmodel.js';
 const $ = selector => document.querySelector(selector);
 const tabs = [...document.querySelectorAll('[role="tab"]')];
 const ids = Object.keys(lessons);
-const modes = ['oefen', 'vrij', 'uitleg'];
+const modes = ['vrij', 'uitleg', 'oefen'];
 const states = Object.fromEntries(ids.map(id => [id, {
   settings: settingsFor(lessons[id]), position: 0, notes: [],
   example: 0, step: 0, lessonPosition: null,

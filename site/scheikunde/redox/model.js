@@ -17,6 +17,7 @@ export function lees(f) {
 
 /* ---------- de redoxtabel ----------
    links: oxidator-kant (met de elektronen), rechts: reductor-kant.
+   Waarden: Binas havo/vwo 7e editie, tabel 48 (nagekeken 16-12-2026); Br₂ is hier opgelost broom (broomwater).
    voorwaarde: 'zuur' = alleen met H⁺ erbij, 'niet-zuur' = alleen zonder H⁺. */
 const H = (E0, links, e, rechts, o = {}) => ({E0, links, e, rechts, ...o});
 export const TABEL = [
@@ -24,14 +25,14 @@ export const TABEL = [
   H(1.78, [[1, 'H₂O₂'], [2, 'H⁺']], 2, [[2, 'H₂O']], {voorwaarde: 'zuur'}),
   H(1.51, [[1, 'MnO₄⁻'], [8, 'H⁺']], 5, [[1, 'Mn²⁺'], [4, 'H₂O']], {voorwaarde: 'zuur'}),
   H(1.36, [[1, 'Cl₂']], 2, [[2, 'Cl⁻']]),
-  H(1.33, [[1, 'Cr₂O₇²⁻'], [14, 'H⁺']], 6, [[2, 'Cr³⁺'], [7, 'H₂O']], {voorwaarde: 'zuur'}),
+  H(1.36, [[1, 'Cr₂O₇²⁻'], [14, 'H⁺']], 6, [[2, 'Cr³⁺'], [7, 'H₂O']], {voorwaarde: 'zuur'}),
   H(1.23, [[1, 'O₂'], [4, 'H⁺']], 4, [[2, 'H₂O']], {voorwaarde: 'zuur'}),
-  H(1.07, [[1, 'Br₂']], 2, [[2, 'Br⁻']]),
+  H(1.09, [[1, 'Br₂']], 2, [[2, 'Br⁻']]),
   H(0.96, [[1, 'NO₃⁻'], [4, 'H⁺']], 3, [[1, 'NO'], [2, 'H₂O']], {voorwaarde: 'zuur'}),
   H(0.80, [[1, 'Ag⁺']], 1, [[1, 'Ag']]),
   H(0.77, [[1, 'Fe³⁺']], 1, [[1, 'Fe²⁺']]),
-  H(0.68, [[1, 'O₂'], [2, 'H⁺']], 2, [[1, 'H₂O₂']], {voorwaarde: 'zuur'}),
-  H(0.59, [[1, 'MnO₄⁻'], [2, 'H₂O']], 3, [[1, 'MnO₂'], [4, 'OH⁻']], {voorwaarde: 'niet-zuur'}),
+  H(0.70, [[1, 'O₂'], [2, 'H⁺']], 2, [[1, 'H₂O₂']], {voorwaarde: 'zuur'}),
+  H(0.60, [[1, 'MnO₄⁻'], [2, 'H₂O']], 3, [[1, 'MnO₂'], [4, 'OH⁻']], {voorwaarde: 'niet-zuur'}),
   H(0.54, [[1, 'I₂']], 2, [[2, 'I⁻']]),
   H(0.40, [[1, 'O₂'], [2, 'H₂O']], 4, [[4, 'OH⁻']], {voorwaarde: 'niet-zuur'}),
   H(0.34, [[1, 'Cu²⁺']], 2, [[1, 'Cu']]),
@@ -39,8 +40,8 @@ export const TABEL = [
   H(0.00, [[2, 'H⁺']], 2, [[1, 'H₂']], {voorwaarde: 'zuur'}),
   H(-0.13, [[1, 'Pb²⁺']], 2, [[1, 'Pb']]),
   H(-0.14, [[1, 'Sn²⁺']], 2, [[1, 'Sn']]),
-  H(-0.25, [[1, 'Ni²⁺']], 2, [[1, 'Ni']]),
-  H(-0.44, [[1, 'Fe²⁺']], 2, [[1, 'Fe']]),
+  H(-0.26, [[1, 'Ni²⁺']], 2, [[1, 'Ni']]),
+  H(-0.45, [[1, 'Fe²⁺']], 2, [[1, 'Fe']]),
   H(-0.76, [[1, 'Zn²⁺']], 2, [[1, 'Zn']]),
   H(-0.83, [[2, 'H₂O']], 2, [[1, 'H₂'], [2, 'OH⁻']], {voorwaarde: 'niet-zuur'}),
   H(-1.66, [[1, 'Al³⁺']], 3, [[1, 'Al']]),

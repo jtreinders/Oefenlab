@@ -7,7 +7,7 @@ import { grafiekData, metingen } from './meting.js';
 const $ = id => document.getElementById(id);
 const tabs = [...document.querySelectorAll('[data-tab]')];
 const ids = Object.keys(modules);
-const werkvormen = ['oefen', 'vrij', 'uitleg'];
+const werkvormen = ['vrij', 'uitleg', 'oefen'];
 const opslag = 'bouwtechnieklab_v1';
 const minderBeweging = matchMedia('(prefers-reduced-motion: reduce)');
 const tabPanel = $('werkblad');

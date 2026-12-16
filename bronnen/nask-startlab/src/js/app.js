@@ -19,9 +19,9 @@ let renderedTab, renderedModule;
 // On first entry use the current module; later return to the last exercise module.
 let exerciseModule = tab === "oefen" ? module : null;
 const tabs = [
-  ["oefen", "Oefenen"],
   ["vrij", "Vrij proberen"],
   ["uitleg", "Uitleg"],
+  ["oefen", "Oefenen"],
 ];
 $("#tabs").innerHTML = tabs
   .map(

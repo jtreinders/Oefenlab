@@ -14,9 +14,9 @@
   <header class="top">
     <div style="min-width:0"><h1 class="logo">Vergelijkingen oplossen <small>grafieken, inklemmen en de balans</small></h1><oefenlab-visie></oefenlab-visie></div>
     <nav class="tabs" role="tablist" aria-label="Werkvorm">
-      <button type="button" role="tab" id="tab-oefen" data-tab="oefen" aria-controls="p-oefen" aria-selected="false">Oefenen</button>
       <button type="button" role="tab" id="tab-vrij" data-tab="vrij" aria-controls="p-vrij" aria-selected="false">Vrij proberen</button>
       <button type="button" role="tab" id="tab-uitleg" data-tab="uitleg" aria-controls="p-uitleg" aria-selected="false">Uitleg</button>
+      <button type="button" role="tab" id="tab-oefen" data-tab="oefen" aria-controls="p-oefen" aria-selected="false">Oefenen</button>
     </nav>
     <a class="leren-link" href="../../leren/index.html?lab=vergelijkingen">Zo leer je dit</a>
   </header>
@@ -91,9 +91,9 @@ function tekenDetail(){
   $('#detail').innerHTML='<h2>'+nr+'. '+esc(p.t)+'</h2><p>'+esc(p.lead)+'</p>'+
     '<p class="small">'+(s.klaar?'✓ Klaar: alle '+s.n+' delen gedaan.':s.done+' van '+s.n+' delen klaar.')+'</p>'+
     '<div class="werkvormen">'+
-      '<a class="btn" href="'+p.f+'#oefen">Oefenen</a>'+
       '<a class="btn sec" href="'+p.f+'#vrij">Vrij proberen</a>'+
       '<a class="btn sec" href="'+p.f+'#uitleg">Uitleg</a>'+
+      '<a class="btn" href="'+p.f+'#oefen">Oefenen</a>'+
     '</div>';
 }
 function tekenPad(){

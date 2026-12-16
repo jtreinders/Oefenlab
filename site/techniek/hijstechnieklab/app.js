@@ -6,7 +6,7 @@ const $ = selector => document.querySelector(selector);
 const sheet = $('#werkblad');
 const clock = window.OefenlabAnimatie;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-const modes = ['oefen', 'vrij', 'uitleg'];
+const modes = ['vrij', 'uitleg', 'oefen'];
 const ids = Object.keys(labs);
 const emptyMotion = id => ({ height: START_HEIGHT[id], from: 0, to: 0, elapsed: 0 });
 const fresh = id => ({ settings: { ...labs[id].initial }, motion: emptyMotion(id), target: START_TARGET[id] });

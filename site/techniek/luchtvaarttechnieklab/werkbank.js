@@ -13,7 +13,7 @@ const fmt = (value,digits=1)=>Number.isFinite(value)?value.toLocaleString('nl-NL
 const defaults = module=>values(module.inputs);
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 const storageKey = document.body.dataset.lab+'-voortgang';
-const tabs = ['oefen','vrij','uitleg'];
+const tabs = ['vrij','uitleg','oefen'];
 const levels=['Basis','Gevorderd','Verdieping'];
 const button = (text,id,secondary=true)=>`<button id="${id}" type="button" class="btn${secondary?' sec':''}">${text}</button>`;
 let saved={};

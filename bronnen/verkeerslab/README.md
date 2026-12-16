@@ -3,7 +3,7 @@
 Sinds november 2026 is het Verkeerslab herschreven in labstijl. Er is **geen bouwstap** meer:
 de bron is de pagina zelf.
 
-- `site/natuurkunde/verkeerslab.html` — pagina (labstijl: Oefenen · Vrij proberen · Uitleg).
+- `site/natuurkunde/verkeerslab.html` — pagina (labstijl: Vrij proberen · Uitleg · Oefenen).
 - `site/natuurkunde/verkeerslab-app.js` — alle logica (ES-module). Gebruikt `site/gedeeld/voertuigen.js` voor de tekeningen.
 - `site/natuurkunde/verkeerslab-beeld.js` — 2D-beeldlaag: lokaal gegenereerde WebP-sprites en landschappen,
   vier lokaal gemaakte wegdektexturen, metrisch verankerde SVG-overlays en een geanimeerde botsproefdoorsnede.

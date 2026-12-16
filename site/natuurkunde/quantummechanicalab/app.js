@@ -13,7 +13,7 @@ const $ = id => document.getElementById(id);
 const makers = { spleten, onbepaaldheid, golfpakket, tunneling, put, orbitalen, quantumgetallen };
 const tabs = [...document.querySelectorAll('[role=tab]')];
 const onderdelen = Object.keys(makers);
-const vormen = ['oefenen', 'vrij', 'uitleg'];
+const vormen = ['vrij', 'uitleg', 'oefenen'];
 const moduleKeuze = $('onderdeel');
 const vrij = new Map(), les = new Map(), oefenen = new Map();
 const progressleutel = 'quantummechanicalab-voortgang';

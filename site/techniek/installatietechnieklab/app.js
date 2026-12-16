@@ -7,7 +7,7 @@ import { keuzeHtml } from './installaties.js';
 
 const $ = selector => document.querySelector(selector);
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-const modes = ['oefenen', 'vrij', 'uitleg'];
+const modes = ['vrij', 'uitleg', 'oefenen'];
 const colors = ['#a93919', '#17638e', '#216a4c'];
 const patterns = ['', '7 4', '2 4'];
 const number = (value, digits = 1) => value.toLocaleString('nl-NL', { maximumFractionDigits: digits });

@@ -20,6 +20,11 @@ test('oplosbaarheidstabel: de oplosbaarheidsregel en bekende neerslagen',()=>{
   for(const p of ['na','k'])for(const n of K.NEG)assert.equal(K.oplosbaarheid(p,n.id),'g');
   for(const [p,n] of [['ag','cl'],['ba','so4'],['ca','co3'],['pb','i'],['mg','oh'],['cu','co3'],['mg','po4'],['fe3','oh']])assert.equal(K.oplosbaarheid(p,n),'s',p+n);
   assert.equal(K.oplosbaarheid('ca','so4'),'m');
+  for(const [p,n,w] of [['ag','oh','–'],['hg','oh','–'],['hg','co3','s'],['mg','s2','s'],['fe3','s2','s'],['ca','s2','m'],['ba','s2','m']])assert.equal(K.oplosbaarheid(p,n),w,p+n); // Binas kgt tabel 35
+});
+test('een – in de tabel krijgt een eigen uitleg en geen gewone neerslag',()=>{
+  for(const a of K.OPLOSSINGEN)for(const b of K.OPLOSSINGEN){if(a===b)continue;for(const x of K.samenvoegen(a.id,b.id).anders)assert.ok(x.t,`${a.id} + ${b.id}`);}
+  assert.equal(K.samenvoegen('ag-no3','na-oh').neerslagen.length,0);
 });
 test('samenvoegen: neerslag en tribune-ionen',()=>{
   const r=K.samenvoegen('ag-no3','na-cl');assert.deepEqual(r.neerslagen.map(x=>x.f),['AgCl']);assert.deepEqual(r.tribune.sort(),['na','no3']);

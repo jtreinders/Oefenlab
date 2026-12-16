@@ -5,7 +5,7 @@ export function fmt(n, digits = 1) {
   return formats.get(digits).format(n);
 }
 export const clamp = (x, min, max) => Math.min(max, Math.max(min, x));
-const tabNames = ['oefen', 'vrij', 'uitleg'];
+const tabNames = ['vrij', 'uitleg', 'oefen'];
 const helpNames = ['Met hulp', 'Minder hulp', 'Zelfstandig'];
 
 export function range(label, min, max, step, value, unit, update) {
