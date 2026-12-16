@@ -78,6 +78,8 @@ html,body{height:100%}
 .wslegend{display:flex;gap:14px;flex-wrap:wrap}
 .wsdot{display:inline-block;width:.8em;height:.8em;border-radius:3px;margin-right:.35em;vertical-align:-.05em;border:2px solid var(--line)}
 .wsdot.ok{background:var(--good);border-color:var(--good)} .wsdot.fix{background:var(--badwash);border-color:var(--bad)}
+/* ?-knopje bij het beeld */
+.vbar details.info[open]{flex-basis:100%}
 /* Eigen mix */
 .settings>summary{cursor:pointer;min-height:44px;align-content:center}
 .settings fieldset{border:0;padding:0;margin:0;display:grid;gap:6px;align-content:start}
@@ -110,7 +112,7 @@ ul.tips{margin:4px 0 2px;padding-left:1.2em;display:grid;gap:2px}
   body:has(#left .prompt) .viewer-card,body.tab-verken .viewer-card{position:sticky;top:0;z-index:6;box-shadow:0 4px 10px rgba(0,0,0,.08)}
   body:has(#left .prompt) #stage{height:150px;min-height:0}
   body.tab-verken #stage{height:190px;min-height:0}
-  body:has(#left .prompt) .caption,body.tab-verken .caption{display:none}
+  body:has(#left .prompt) .caption,body.tab-verken .caption,body:has(#left .prompt) .vbar details.info,body.tab-verken .vbar details.info{display:none}
   body:has(#left .prompt) .ol-animatie-kolom>.ol-animatie-bediening{padding:4px 0}
   body:has(#left .prompt) .vbar{padding:6px 8px;gap:4px}
   body:has(#left .prompt) .vbar :is(.chipbtn,.playbtn,.seg button){font-size:.85rem;padding-inline:.6em}
@@ -145,11 +147,21 @@ ul.tips{margin:4px 0 2px;padding-left:1.2em;display:grid;gap:2px}
         <span class="grow"></span>
         <button class="chipbtn" id="vLabels" aria-pressed="true">Symbolen</button>
         <button class="chipbtn" id="vSpin" aria-pressed="true" hidden>Draaien</button>
+        <details class="info"><summary aria-label="Wat zie je in het beeld?"><span aria-hidden="true">?</span></summary><div><p>Elk bolletje is een atoom. Elke atoomsoort heeft een eigen kleur. Die kleur is afgesproken: echte atomen hebben geen kleur.</p><p>Een staafje betekent dat twee atomen aan elkaar vastzitten. Bij een zout staan de ionen dicht bij elkaar, meestal zonder staafje. Je ziet dan de kleinste verhouding, geen molecuul.</p><p>Speel je de reactie af? Dan laten de atomen los en maken ze nieuwe groepjes. In het echt gaat dat veel sneller en met heel veel deeltjes tegelijk.</p></div></details>
       </div>
       <div class="shelf" id="shelf" hidden></div>
       <div class="caption" id="caption" aria-live="polite"></div>
     </aside>
   </div>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: inhoud, nakijken en model</summary>
+    <p><b>Inhoud.</b> Atomen tellen, reactievergelijkingen kloppend maken en van woorden naar formules. Bij <i>Werkblad</i> staan 60 opgaven met hun eigen nummers (3 havo/vwo). Sommige reacties staan ook in het leerpad. In de keuzelijst bij <i>Vrij proberen</i> staat elke reactie één keer. Bij <i>Eigen mix</i> kies je zelf de reacties, de opdracht, de hulp en het aantal vragen.</p>
+    <p><b>Nakijken.</b> De getallen moeten heel zijn en zo klein mogelijk. Klopt de vergelijking, maar kan het kleiner? Dan vraagt de app om de kleinste getallen; dat telt niet als fout.</p>
+    <p><b>Hulp.</b> De leerling begint met veel hulp. Na 2 vragen foutloos op rij (daarna 3) wordt de hulp minder, na een fout weer meer. Met <i>Doe alles voor</i> maakt de app een vraag stap voor stap af. Zo'n vraag telt als <i>oplossing bekeken</i>, en op het werkblad als <i>gemaakt met fouten of oplossing bekeken</i>.</p>
+    <p><b>Model.</b> Schematisch: groottes, afstanden en hoeken zijn niet op schaal en een binding is één staafje, ook als hij dubbel is. Zouten en metalen zijn getekend als losse formule-eenheden of atomen, niet als rooster. Het afspelen laat zien dat de atomen behouden blijven, niet hoe de reactie in stappen verloopt. Reactieomstandigheden, zoals verwarmen of een katalysator, staan er niet bij.</p>
+    <p><b>Links.</b> <code>?tab=oefenen</code> en <code>?tab=uitleg</code> openen dat tabblad. Voortgang staat alleen in deze browser.</p>
+  </details>
 </div>
 
 
@@ -194,7 +206,7 @@ const SUB=Object.fromEntries(SUBS.map(s=>[s.f,s]));
 
 const BANK=lesReactiebank();
 SUB['MgCl2']={f:'MgCl2',name:STOF.MgCl2,kind:'salt',given:false};
-/* stoffen uit het werkblad H4 (3 havo/vwo); ions = samengestelde ionen in een zout */
+/* stoffen uit het werkblad (3 havo/vwo); ions = samengestelde ionen in een zout */
 [ ['K','atom'],['KBr','salt'],['KClO3','salt',null,[['K',1],['O=Cl(=O)[O]',1]]],['KCl','salt'],
   ['P','atom'],['PCl3','mol','ClP(Cl)Cl'],['P2O3','mol','O=POP=O'],['Sb2O5','salt'],
   ['SbCl5','mol','Cl[Sb](Cl)(Cl)(Cl)Cl'],['C4H10','mol','CCCC'],['C5H10','mol','C=CCCC'],['C6H14','mol','CCCCCC'],
@@ -642,12 +654,12 @@ function renderOefen(){
   const next=LEVELS.find(l=>!(PROG[l.id]&&PROG[l.id].mastered))||LEVELS[LEVELS.length-1];
   left.innerHTML=`
   <section class="card" style="display:grid;gap:12px">
-    <div><h2>Leerpad</h2><p class="hand" style="margin:.2em 0 0">Werk van boven naar beneden. Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder. Maak je een fout, dan krijg je weer meer hulp.</p></div>
+    <div><div class="kop"><h2>Leerpad</h2><details class="info"><summary aria-label="Hoe werkt het leerpad?"><span aria-hidden="true">?</span></summary><div><p>Je ziet aan de drie stipjes hoeveel hulp je krijgt. Na 2 of 3 vragen goed op rij krijg je minder hulp. Na een fout krijg je weer meer hulp.</p><p>Een onderdeel is gehaald bij ${MASTER} van de ${ROUND_LEN} vragen foutloos. Kom je er niet uit? Kies <b>Doe alles voor</b>. Die vraag telt dan niet als foutloos.</p></div></details></div><p class="hand" style="margin:.2em 0 0">Werk van boven naar beneden. Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder. Maak je een fout, dan krijg je weer meer hulp.</p></div>
     <ol class="path">${LEVELS.map(l=>{const p=PROG[l.id]||{};return `
       <li class="${p.mastered?'mastered':''} ${l===next?'next':''}"><span class="lvnum">${p.mastered?'✓':l.id}</span>
         <div class="lvtxt"><b>${l.title}</b><div class="small">${l.desc}</div><div class="ex">${l.ex}</div></div>
         <div class="lvact"><button class="btn ${l===next?'':'sec'}" data-level="${l.id}">${p.best!=null?'Opnieuw':'Start'}</button><span class="small">${p.best!=null?`beste: ${p.best} van ${ROUND_LEN}`:'nog niet gedaan'}</span></div></li>`;}).join('')}</ol>
-    <p class="small" style="margin:0">Een onderdeel is gehaald bij ${MASTER} van de ${ROUND_LEN} vragen foutloos. Je voortgang blijft bewaard in deze browser.</p>
+    <p class="small" style="margin:0">Je voortgang blijft bewaard in deze browser.</p>
   </section>
   ${wsCardHTML()}
   <details class="card settings" id="mixbox"><summary><b>Eigen mix</b> <span class="small">voor de docent: kies zelf reacties, soort opdracht en hulp</span></summary>
@@ -675,11 +687,11 @@ function renderOefen(){
   $('#start').onclick=()=>startRound('mix');
 }
 function setCaption(h){ $('#caption').innerHTML=h; }
-/* ---------- werkblad H4: opgaven met hun eigen nummer ---------- */
+/* ---------- werkblad: opgaven met hun eigen nummer ---------- */
 let WSP=loadJ('reactielab-werkblad',{}), wsSupport='full';
 function wsCardHTML(){
   return `<section class="card" style="display:grid;gap:12px" id="wscard"><div><h2>Werkblad: opstellen en kloppend maken</h2>
-    <p class="hand" style="margin:.2em 0 0">De opgaven van het werkblad (H4, 3 havo/vwo), met dezelfde nummers. Kies een opgave; daarna ga je door naar de volgende.</p></div>
+    <p class="hand" style="margin:.2em 0 0">De opgaven van het werkblad (3 havo/vwo), met dezelfde nummers. Kies een opgave; daarna ga je door naar de volgende.</p></div>
     ${['w1','w2'].map(set=>{const list=RX.filter(r=>r.set===set);const ok=list.filter(r=>WSP[r.key]==='ok').length,any=list.filter(r=>WSP[r.key]).length;
       return `<div class="wsblock"><div class="wshead"><b>${WS[set].title}</b><span class="small">${any} van ${list.length} gemaakt${ok?`, ${ok} foutloos`:''}</span></div>
       <div class="wsgrid">${list.map((r,i)=>`<button class="wsb ${WSP[r.key]||''}" data-ws="${set}" data-i="${i}" title="${esc(eqText(r,r.sol.map(()=>1)))}" aria-label="opgave ${r.num}${WSP[r.key]==='ok'?', foutloos gemaakt':WSP[r.key]?', gemaakt':''}">${r.num}</button>`).join('')}</div></div>`;}).join('')}
@@ -697,8 +709,50 @@ function renderQuestion(){
   if(q.type==='count') left.innerHTML=head+countHTML(); else left.innerHTML=head+balanceHTML();
   $('#stop').onclick=()=>{Q=null;round=null;renderOefen();};
   if(q.type==='count') wireCount(); else wireBalance();
+  $('#voor').onclick=doeVoor; toonVoor();
   if(q.done) renderNext();
   renderShelf();
+}
+
+/* ---------- Doe alles voor: de app maakt de vraag af, stap voor stap ---------- */
+let voorLoopt=null;                // de vraag die nu wordt voorgedaan
+const voorHTML=()=>`<div class="actions" id="voorwrap"><button class="btn sec" type="button" id="voor">▶ Doe alles voor</button><span class="small">Deze vraag telt dan niet als foutloos.</span></div>`;
+function toonVoor(){ const w=$('#voorwrap'); if(!w) return; w.hidden=!!(Q&&Q.done); const b=$('#voor'); b.disabled=voorLoopt===Q; b.textContent=voorLoopt===Q?'Kijk mee …':'▶ Doe alles voor'; }
+async function doeVoor(){
+  const q=Q; if(!q||q.done||voorLoopt===q) return;
+  q.voor=true; voorLoopt=q; toonVoor();
+  const wacht=ms=>new Promise(ok=>window.OefenlabAnimatie.timeout(ok,reduced?0:ms));
+  const actief=()=>Q===q&&tab==='oefen'&&!q.done;
+  const rx=q.rx, stof=slots(rx), zeg=m=>{ const e=$('#fbb'); if(e){ e.className='fb info'; e.innerHTML=m; } };
+  try{
+    await wacht(300);
+    if(q.type==='count'){
+      if(!q.tableOk){
+        const tel={L:sideCount(rx,q.c,'L'),R:sideCount(rx,q.c,'R')};
+        for(const e of elementsOf(rx)) for(const z of ['L','R']){ if(!actief()) return;
+          const i=left.querySelector(`.cin[data-e="${e}"][data-s="${z}"]`); i.value=tel[z][e]; i.dispatchEvent(new Event('input'));
+          const off=z==='L'?0:rx.L.length, som=rx[z].map((t,j)=>({t,c:q.c[off+j],n:parseFormula(t.f)[e]||0})).filter(x=>x.n).map(x=>`${fmt(x.t.f)}: ${x.c} × ${x.n} = ${x.c*x.n}`).join(' en ');
+          const f=$('#fbc'); f.className='fb info'; f.innerHTML=`<b>${cap(EL_NAME[e])} ${z==='L'?'vóór':'na'} de pijl:</b> ${som}. Samen ${tel[z][e]}.`;
+          await wacht(1900); }
+        if(!actief()) return; $('#chkc').click(); await wacht(1500); }
+      if(actief()) $(`#judge [data-v="${+isBalanced(rx,q.c)}"]`).click();
+      return; }
+    if(q.phase==='formulas'){
+      for(let i=0;i<stof.length;i++){ if(!actief()) return; if(q.chosen[i]) continue;
+        left.querySelector(`.frow[data-slot="${i}"] [data-f="${stof[i].f}"]`).click(); await wacht(1300); } }
+    if(!actief()) return;
+    q.c=q.c.map(()=>1); refresh();
+    // stoffen met één atoomsoort (zoals O2) als laatste: dat getal verandert maar één atoomsoort
+    const enkel=i=>Object.keys(parseFormula(stof[i].f)).length===1;
+    const volgorde=stof.map((_,i)=>i).filter(i=>rx.sol[i]>1).sort((a,b)=>enkel(a)-enkel(b)||a-b);
+    for(const i of volgorde){
+      while(actief()&&q.c[i]<rx.sol[i]){ changeCoef(i,+1); await wacht(450); }
+      if(!actief()) return;
+      const L=sideCount(rx,q.c,'L'),R=sideCount(rx,q.c,'R'), goed=elementsOf(rx).filter(e=>L[e]===R[e]).map(e=>EL_NAME[e]);
+      zeg(`<b>Zet ${rx.sol[i]} vóór ${fmt(stof[i].f)}.</b> ${goed.length?`Nu ${goed.length>1?'kloppen':'klopt'}: ${goed.join(', ')}.`:'De andere getallen volgen hierna.'}`);
+      await wacht(2300); }
+    if(actief()) $('#chkb').click();
+  } finally { if(voorLoopt===q) voorLoopt=null; if(Q===q) toonVoor(); }
 }
 
 /* ---------- opdracht: atomen tellen ---------- */
@@ -715,7 +769,7 @@ function countHTML(){
       <td><input inputmode="numeric" class="cin" data-e="${e}" data-s="R" aria-label="${EL_NAME[e]} na de pijl" value="${q.inputs[e+'R']??''}"></td></tr>`).join('')}
     </tbody></table></div>
     <div class="actions"><button class="btn" id="chkc">Controleer telling</button></div><div class="fb" id="fbc"></div></section>
-  <div id="judge"></div><div id="nextwrap"></div>`;
+  <div id="judge"></div>${voorHTML()}<div id="nextwrap"></div>`;
 }
 function wireCount(){
   const q=Q, rx=q.rx;
@@ -768,7 +822,7 @@ function balanceHTML(){
     <div class="tip" id="tip"></div>
     <div class="actions"><button class="btn" id="chkb">Controleer</button><button class="btn sec" id="rst">Opnieuw</button><button class="link" id="reveal" hidden>Toon de oplossing</button></div>
     <div class="fb" id="fbb"></div></section>`;
-  return h+'<div id="nextwrap"></div>';
+  return h+voorHTML()+'<div id="nextwrap"></div>';
 }
 const wordEq=rx=>rx.L.map(t=>wordName(t)).join(' + ')+' <span class="arr">→</span> '+rx.R.map(t=>wordName(t)).join(' + ');
 const wordName=t=>esc(SUB[t.f].name)+(SUB[t.f].given?` <span class="small">(${fmt(t.f)})</span>`:'');
@@ -862,19 +916,19 @@ function adapt(clean){
   return '';
 }
 function finish(revealed){
-  const q=Q; q.done=true; q.revealed=revealed; const clean=!revealed&&q.mist===0;
+  const q=Q; if(q.voor) revealed=true; q.done=true; q.revealed=revealed; toonVoor(); const clean=!revealed&&q.mist===0;
   round.results.push({q,clean,revealed,support:round.support}); tally.tot++; if(clean)tally.ok++; setScore();
   q.adapt=adapt(clean);
   if(round.level==='ws'){ wsSupport=round.support; WSP[q.rx.key]=clean||WSP[q.rx.key]==='ok'?'ok':'fix'; saveJ('reactielab-werkblad',WSP); }
   if(q.type!=='count'){ left.querySelectorAll('#st-bal .stp,#chkb,#rst').forEach(b=>b.disabled=true); $('#st-bal')?.classList.add('done'); updateBalanceUI(); Stage.set(q.rx,q.c,{interactive:false}); showDone();
-    if(!revealed&&!reduced) window.OefenlabAnimatie.timeout(()=>{ if(Q===q) Stage.play(); },400); }
+    if((!revealed||q.voor)&&!reduced) window.OefenlabAnimatie.timeout(()=>{ if(Q===q) Stage.play(); },400); }
   else Stage.set(q.rx,q.c,{interactive:false,allowPlay:isBalanced(q.rx,q.c)});
   renderShelf(); renderNext();
 }
 function renderNext(){
   const last=round.i===round.qs.length-1;
   const msg=Q.adapt==='up'?`<div class="fb good">Goed bezig! Bij de volgende vraag krijg je minder hulp: <b>${SUP_LABEL[round.support]}</b>.</div>`
-           :Q.adapt==='down'?`<div class="fb bad">Bij de volgende vraag krijg je weer meer hulp: <b>${SUP_LABEL[round.support]}</b>.</div>`:'';
+           :Q.adapt==='down'?`<div class="fb info">Bij de volgende vraag krijg je weer meer hulp: <b>${SUP_LABEL[round.support]}</b>.</div>`:'';
   if(round.level==='ws'){
     $('#nextwrap').innerHTML=`${msg}<div class="actions" style="margin-top:10px">${last?'':`<button class="btn" id="next">Volgende opgave (${round.qs[round.i+1].rx.num}) →</button>`}<button class="btn ${last?'':'sec'}" id="back">Terug naar het werkblad</button></div>`;
     if(!last) $('#next').onclick=()=>{ round.i++; startQuestion(); };
@@ -903,15 +957,18 @@ function renderSummary(){
 }
 
 /* ---------- vrij proberen ---------- */
-const RX_GROUPS=[['e','Eenvoudig'],['m','Meer getallen'],['h','Verbrandingen en grotere moleculen'],['w1','Werkblad H4 – blad 1'],['w2','Werkblad H4 – blad 2']];
-function rxOptions(sel){ return RX_GROUPS.map(([k,t])=>`<optgroup label="${t}">${RX.filter(r=>r.set===k).map(r=>`<option value="${esc(r.key)}" ${r.key===sel?'selected':''}>${r.num?r.num+'. ':''}${esc(eqText(r,r.sol.map(()=>1)))}${r.ctx?' · '+esc(r.ctx):''}</option>`).join('')}</optgroup>`).join(''); }
+const RX_GROUPS=[['e','Eenvoudig'],['m','Meer getallen'],['h','Verbrandingen en grotere moleculen'],['w1','Nog meer reacties'],['w2','Nog meer reacties']];
+/* elke reactie staat één keer in de keuzelijst; het werkblad bij Oefenen houdt al zijn eigen nummers */
+const rxSleutel=r=>[r.L,r.R].map(z=>z.map(t=>t.f).sort().join('+')).join('>');
+const RX_LIJST=(()=>{ const gezien=new Set(); return RX_GROUPS.flatMap(([k])=>RX.filter(r=>r.set===k)).filter(r=>{ const x=rxSleutel(r); if(gezien.has(x)) return false; gezien.add(x); return true; }); })();
+function rxOptions(sel){ return [['e'],['m'],['h'],['w1','w2']].map(g=>`<optgroup label="${RX_GROUPS.find(x=>x[0]===g[0])[1]}">${RX_LIJST.filter(r=>g.includes(r.set)).map(r=>`<option value="${esc(r.key)}" ${r.key===sel?'selected':''}>${esc(eqText(r,r.sol.map(()=>1)))}${r.ctx?' · '+esc(r.ctx):''}</option>`).join('')}</optgroup>`).join(''); }
 let uitlegKey='2 C2H6 + 7 O2 -> 4 CO2 + 6 H2O', uitlegCustom=false;
 let verkenKey='CH4 + 2 O2 -> CO2 + 2 H2O', VC=null, VPRED=null;
 function renderVerken(){
   renderShelf();
   left.innerHTML=`<section class="card" style="display:grid;gap:12px"><h2>Vrij proberen</h2>
     <p style="margin:0">Hier zijn geen opgaven en geen score. Kies een reactie en maak hem zelf kloppend met + en −. Klopt hij? Voorspel dan eerst wat je gaat zien, en druk op ▶.</p>
-    <div class="pick"><label for="vsel" class="picklabel">Kies een reactie <span>(${RX.length} reacties)</span></label>
+    <div class="pick"><label for="vsel" class="picklabel">Kies een reactie <span>(${RX_LIJST.length} reacties)</span></label>
     <p id="vselhelp">Tik op het menu en kies een reactie. Of blader met ← en →.</p>
     <div class="pickrow"><button class="btn sec" type="button" id="vprev" aria-label="Vorige reactie">←</button>
     <select id="vsel" aria-describedby="vselhelp">${rxOptions(verkenKey)}</select>
@@ -921,7 +978,7 @@ function renderVerken(){
     <div class="actions"><button class="btn sec" type="button" id="vtipbtn">Geef een tip</button><button class="btn sec" type="button" id="vreset">Alle getallen op 1</button><button class="btn sec" type="button" id="vbalance">Maak de reactie kloppend</button><button class="btn sec" type="button" id="vexplain">Leg deze reactie stap voor stap uit</button></div>
     <div class="fb hint" id="vtip" aria-live="polite"></div>
     <div id="vpred"></div>
-    <label class="chk"><input type="checkbox" id="vst" ${showStates?'checked':''}> Toestandsaanduidingen tonen</label></section>`;
+    <div class="kop"><label class="chk"><input type="checkbox" id="vst" ${showStates?'checked':''}> Toestandsaanduidingen tonen</label><details class="info"><summary aria-label="Wat zijn toestandsaanduidingen?"><span aria-hidden="true">?</span></summary><div><p>Zo zie je in welke toestand een stof is: (s) vast, (l) vloeibaar, (g) gas, (aq) opgelost in water.</p><p>Niet bij elke reactie in deze app staan ze erbij.</p></div></details></div></section>`;
   const pick=()=>{ verkenKey=$('#vsel').value; const rx=RX.find(r=>r.key===verkenKey); VC=rx.sol.map(()=>1); VPRED=null; draw(); };
   const stepPick=d=>{ const sel=$('#vsel'), n=sel.options.length; sel.selectedIndex=(sel.selectedIndex+d+n)%n; pick(); };
   $('#vsel').onchange=pick; $('#vprev').onclick=()=>stepPick(-1); $('#vnext').onclick=()=>stepPick(1);
@@ -985,7 +1042,7 @@ function renderUitleg(){
   renderShelf();
   const EX=RL_WALK(), CI=EX.length, curRx=()=>RX.find(r=>r.key===uitlegKey)||RX[0];
   EX.push({label:'Andere reactie kiezen',custom:true,steps:rlWalkSteps(curRx())});
-  const pickHTML=`<div class="pick" id="wpick" hidden><label for="wsel" class="picklabel">Kies een reactie <span>(${RX.length} reacties)</span></label>
+  const pickHTML=`<div class="pick" id="wpick" hidden><label for="wsel" class="picklabel">Kies een reactie <span>(${RX_LIJST.length} reacties)</span></label>
     <p id="wselhelp">De app legt de gekozen reactie uit met het stappenplan.</p>
     <div class="pickrow"><button class="btn sec" type="button" id="wrxprev" aria-label="Vorige reactie">←</button><select id="wsel" aria-describedby="wselhelp">${rxOptions(uitlegKey)}</select><button class="btn sec" type="button" id="wrxnext" aria-label="Volgende reactie">→</button></div></div>`;
   left.innerHTML=`<div class="uitleg">${walkHTML(EX,'Stap voor stap',pickHTML)}
@@ -1243,7 +1300,7 @@ render();
 let startMode='2d'; try{ if(localStorage.getItem('reactielab-modus')==='3d') startMode='3d'; }catch(e){}
 Stage.setMode(startMode);
 OefenlabAnimatie.restart=()=>{if(tab==='uitleg')OefenlabAnimatie.walkRestart?.();else{Stage.play(()=>updatePlayBtn());}};
-window.RL={predictThenPlay,draw:()=>draw(),RX,SUB,geomOf,isBalanced,gcdAll,parseSmiles,parseFormula,Q:()=>Q,nextTip,formOptions,changeCoef};
+window.RL={RX_LIJST,rxSleutel,predictThenPlay,draw:()=>draw(),RX,SUB,geomOf,isBalanced,gcdAll,parseSmiles,parseFormula,Q:()=>Q,nextTip,formOptions,changeCoef};
 
 </script>
 
