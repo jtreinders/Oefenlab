@@ -2,8 +2,8 @@
    indicatoren.js – kleuren van zuur-base-indicatoren bij een pH (ES-module)
 
    Eén plek voor de indicatorkleuren van Oefenlab, zodat labs dezelfde kleuren tonen.
-   De omslaggebieden volgen Binas vmbo-kgt tabel 36 (nagemeten 16-12-2026; havo/vwo: tabel 52A).
-   Rodekoolsap staat niet in Binas: dat volgt de afbeelding uit de NaSk-methode.
+   De omslaggebieden volgen Binas vmbo-kgt tabel 36 (nagemeten op de foto van JT, 16-12-2026).
+   Havo/vwo heeft tabel 52A; daar staat rodekoolsap niet in.
    scheikunde/titreerlab.html en scheikunde/buffers/ hebben een eigen lijst met dezelfde waarden.
 
    Gebruik:
@@ -25,7 +25,7 @@ export const KLEUR={
 
 // stops: [pH, kleurnaam, (eigen hex)]. Tussen twee stops met een andere kleur ligt het omslaggebied.
 export const INDICATOREN=[
-  {id:'rodekoolsap',naam:'rodekoolsap',soort:'oplossing',stops:[[0,'rood'],[2.5,'rood'],[3.5,'paars'],[6.2,'paars'],[7.5,'blauw'],[10,'blauw'],[11,'groen'],[12.4,'groen'],[13.2,'geel'],[14,'geel']]},
+  {id:'rodekoolsap',naam:'rodekoolsap',soort:'oplossing',stops:[[0,'rood'],[2.5,'rood'],[3.5,'paars'],[6.2,'paars'],[7.5,'blauw'],[10,'blauw'],[11,'groen'],[12.5,'groen'],[13.2,'geel'],[14,'geel']]},
   {id:'lakmoes',naam:'lakmoes',soort:'oplossing',stops:[[0,'rood'],[5.5,'rood'],[8,'blauw'],[14,'blauw']]},
   {id:'lakmoes-blauw',naam:'blauw lakmoespapier',soort:'papier',papier:'blauw',stops:[[0,'rood'],[5.5,'rood'],[5.51,'blauw'],[14,'blauw']]},
   {id:'lakmoes-rood',naam:'rood lakmoespapier',soort:'papier',papier:'rood',stops:[[0,'rood'],[7.99,'rood'],[8,'blauw'],[14,'blauw']]},

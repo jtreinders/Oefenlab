@@ -177,7 +177,7 @@ input[type=checkbox]{width:1.15em;height:1.15em;accent-color:var(--vak)}
     <p><b>Nakijken.</b> Aflezen is goed binnen 0,03 mL. Bij rekenen mag het antwoord 1,5% afwijken. De app let niet op het aantal significante cijfers. Bij een titratie keurt de app meer dan 0,10 mL voorbij het equivalentiepunt af als <i>te ver</i>.</p>
     <p><b>Feedback.</b> De app herkent veelgemaakte fouten, zoals aflezen bij de rand van de meniscus, de buret in de verkeerde richting lezen, mol en mmol verwisselen en de verdunningsfactor omdraaien.</p>
     <p><b>Hulp.</b> Bij aflezen en rekenen neemt de hulp af na 2 opgaven foutloos op rij. Zelfstandig vult de leerling bij rekenen alleen het eindantwoord in. Met <i>Doe alles voor</i> maakt de app de oefening stap voor stap af. Dat telt niet mee voor de voortgang.</p>
-    <p><b>Model.</b> De app berekent de pH voor een sterk zuur en een sterke base bij 25 °C, met 20 mL extra water in de erlenmeyer. De app rekent met druppels van 0,05 mL. In het deeltjesbeeld staan veel te weinig watermoleculen. De kleuren van de indicatoren zijn een benadering. De omslagtrajecten komen uit Binas vmbo-kgt tabel 36. Havo en vwo gebruiken tabel 52A; daar begint fenolrood bij 6,6 in plaats van 6,8. Rodekoolsap staat niet in Binas.</p>
+    <p><b>Model.</b> De app berekent de pH voor een sterk zuur en een sterke base bij 25 °C, met 20 mL extra water in de erlenmeyer. De app rekent met druppels van 0,05 mL. In het deeltjesbeeld staan veel te weinig watermoleculen. De kleuren van de indicatoren zijn een benadering. De omslagtrajecten komen uit Binas vmbo-kgt tabel 36. Havo en vwo gebruiken tabel 52A; daar begint fenolrood bij 6,6 in plaats van 6,8, en staat rodekoolsap er niet in.</p>
     <p><b>Links.</b> <code>?tab=oefenen</code> en <code>?tab=uitleg</code> openen dat tabblad. Voortgang staat alleen in deze browser.</p>
   </details>
 </div>
@@ -215,7 +215,7 @@ const IND=[
  {id:'broomthymolblauw',name:'broomthymolblauw',stops:[[0,'geel'],[6.0,'geel'],[7.6,'blauw'],[14,'blauw']]},
  {id:'fenolrood',name:'fenolrood',stops:[[0,'geel'],[6.8,'geel'],[8.0,'rood'],[14,'rood']]},
  {id:'fenolftaleine',name:'fenolftaleïne',stops:[[0,'kleurloos'],[8.2,'kleurloos'],[10.0,'paars'],[14,'paars']]},
- {id:'rodekoolsap',name:'rodekoolsap',stops:[[0,'rood'],[2.5,'rood'],[3.5,'paars'],[6.2,'paars'],[7.5,'blauw'],[10,'blauw'],[11,'groen'],[12.4,'groen'],[13.2,'geel'],[14,'geel']]},
+ {id:'rodekoolsap',name:'rodekoolsap',stops:[[0,'rood'],[2.5,'rood'],[3.5,'paars'],[6.2,'paars'],[7.5,'blauw'],[10,'blauw'],[11,'groen'],[12.5,'groen'],[13.2,'geel'],[14,'geel']]},
 ];
 const zacht=n=>n.replace('broom','broom&shy;'); // plek om een lange naam af te breken op een smal scherm
 const INDM=Object.fromEntries(IND.map(i=>[i.id,i]));
@@ -477,7 +477,7 @@ function indTableHTML(p){
   return `<div class="irow head"><span></span><div class="axis">${ticks}</div><span>kleur</span></div>`+IND.map(i=>{ const c=colorAt(i,p);
     return `<div class="irow"><span class="iname">${i.name}</span><div class="ibar"><svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="g-${i.id}">${gradientStops(i)}</linearGradient></defs><rect x="0" y="0" width="100" height="10" fill="url(#g-${i.id})"/>${trajecten(i).map(([a,b])=>`<rect x="${a/14*100}" y="0" width="${(b-a)/14*100}" height="10" fill="none" stroke="#1d211c" stroke-width=".25" vector-effect="non-scaling-stroke"/>`).join('')}</svg>
       <i class="cursor" style="left:${p/14*100}%"></i></div><span class="icol"><i class="sw" style="background:${css(c.alpha?c:{rgb:[255,255,255],alpha:1})}"></i>${c.label}</span></div>`; }).join('')+
-    `<p class="small" style="margin:6px 0 0">Omslagtrajecten: ${IND.map(i=>`${i.name} ${trajecten(i).map(([a,b])=>nl(a,1)+'–'+nl(b,1)).join(' en ')}`).join(' · ')}. Rodekoolsap staat niet in Binas.</p>`;
+    `<p class="small" style="margin:6px 0 0">Omslagtrajecten: ${IND.map(i=>`${i.name} ${trajecten(i).map(([a,b])=>nl(a,1)+'–'+nl(b,1)).join(' en ')}`).join(' · ')}</p>`;
 }
 let QZ=null;
 /* ============================================================
@@ -825,7 +825,7 @@ function renderOefen(){
 function indTableStatic(){
   const ticks=[0,2,4,6,8,10,12,14].map(v=>`<span style="left:${v/14*100}%">${v}</span>`).join('');
   return `<div class="irow head twee"><span></span><div class="axis">${ticks}</div></div>`+IND.map(i=>`<div class="irow twee"><span class="iname">${i.name}</span><div class="ibar"><svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="gs-${i.id}">${gradientStops(i)}</linearGradient></defs><rect x="0" y="0" width="100" height="10" fill="url(#gs-${i.id})"/>${trajecten(i).map(([a,b])=>`<rect x="${a/14*100}" y="0" width="${(b-a)/14*100}" height="10" fill="none" stroke="#1d211c" stroke-width=".25" vector-effect="non-scaling-stroke"/>`).join('')}</svg></div></div>`).join('')+
-    `<p class="small" style="margin:6px 0 0">Omslagtrajecten: ${IND.map(i=>`${i.name} ${trajecten(i).map(([a,b])=>nl(a,1)+'–'+nl(b,1)).join(' en ')}`).join(' · ')}. Rodekoolsap staat niet in Binas.</p>`;
+    `<p class="small" style="margin:6px 0 0">Omslagtrajecten: ${IND.map(i=>`${i.name} ${trajecten(i).map(([a,b])=>nl(a,1)+'–'+nl(b,1)).join(' en ')}`).join(' · ')}</p>`;
 }
 /* kleur aflezen: 10 vragen, met ook vragen naar het omslagtraject */
 function renderQuiz(){
