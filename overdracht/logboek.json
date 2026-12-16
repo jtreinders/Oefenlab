@@ -8595,6 +8595,26 @@
     ]
   },
   {
+    "id": "binas-redox-zouten",
+    "publicatiedatum": null,
+    "titel": "Redoxreacties en Zouten: waarden gelijk aan Binas",
+    "omschrijving": "Zes standaardpotentialen en zeven plekken in de oplosbaarheidstabel zijn gelijkgemaakt aan Binas. Bij Redoxreacties krijg je na een fout eerst een hint. Bij Zouten lees je wat er gebeurt als een zout niet bestaat.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/redox/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1766
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/redox/model.js",
+      "scheikunde/zouten/kern.js"
+    ]
+  },
+  {
     "id": "beeldkwaliteit-zes-labs-v2",
     "publicatiedatum": "2026-12-16",
     "titel": "Zes apps: echte praktijkfoto’s en detailtekeningen",

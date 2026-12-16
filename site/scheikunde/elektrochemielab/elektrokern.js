@@ -84,7 +84,7 @@ export const KOPPELS = {
   H2:  { ox: 'H⁺', red: 'H₂', a: 2, b: 1, n: 2, V0: 0.00, elektrode: 'Pt', naam: 'waterstof', opl: 'H⁺ + H₂', oplNaam: 'een platina-elektrode in verdund zoutzuur waar waterstofgas langs borrelt', oplKleur: '#eef3f7', soortOx: 'aq', soortRed: 'g' },
   Pb:  { ox: 'Pb²⁺', red: 'Pb', a: 1, b: 1, n: 2, V0: -0.13, elektrode: 'Pb', naam: 'lood', opl: 'Pb²⁺(aq)', oplNaam: 'een loodstaaf in een lood(II)nitraatoplossing', oplKleur: '#eef3f7', metaal: true, nietMetCl: true },
   Sn:  { ox: 'Sn²⁺', red: 'Sn', a: 1, b: 1, n: 2, V0: -0.14, elektrode: 'Sn', naam: 'tin', opl: 'Sn²⁺(aq)', oplNaam: 'een tinstaaf in een tin(II)chloride-oplossing', oplKleur: '#eef3f7', metaal: true },
-  Fe:  { ox: 'Fe²⁺', red: 'Fe', a: 1, b: 1, n: 2, V0: -0.44, elektrode: 'Fe', naam: 'ijzer', opl: 'Fe²⁺(aq)', oplNaam: 'een ijzerstaaf in een ijzer(II)sulfaatoplossing', oplKleur: '#e7f0e2', metaal: true },
+  Fe:  { ox: 'Fe²⁺', red: 'Fe', a: 1, b: 1, n: 2, V0: -0.45, elektrode: 'Fe', naam: 'ijzer', opl: 'Fe²⁺(aq)', oplNaam: 'een ijzerstaaf in een ijzer(II)sulfaatoplossing', oplKleur: '#e7f0e2', metaal: true },
   Zn:  { ox: 'Zn²⁺', red: 'Zn', a: 1, b: 1, n: 2, V0: -0.76, elektrode: 'Zn', naam: 'zink', opl: 'Zn²⁺(aq)', oplNaam: 'een zinkstaaf in een zinksulfaatoplossing', oplKleur: '#eef3f7', metaal: true },
   Al:  { ox: 'Al³⁺', red: 'Al', a: 1, b: 1, n: 3, V0: -1.66, elektrode: 'Al', naam: 'aluminium', opl: 'Al³⁺(aq)', oplNaam: 'een aluminiumstaaf in een aluminiumsulfaatoplossing', oplKleur: '#eef3f7', metaal: true },
   Mg:  { ox: 'Mg²⁺', red: 'Mg', a: 1, b: 1, n: 2, V0: -2.37, elektrode: 'Mg', naam: 'magnesium', opl: 'Mg²⁺(aq)', oplNaam: 'een magnesiumstrip in een magnesiumsulfaatoplossing', oplKleur: '#eef3f7', metaal: true }
@@ -1048,12 +1048,12 @@ export function legUit(cel) {
       return {
         intro: 'Links staat een platina-elektrode in een oplossing van ijzer(III)chloride en ijzer(II)chloride. Rechts staat een ijzerstaaf in een keukenzoutoplossing. In de zoutbrug zit NaCl.',
         ontladen: [
-          'De sterkste oxidator is Fe³⁺ (V₀ = +0,77 V). De sterkste reductor is het ijzer van de staaf (Fe²⁺/Fe: V₀ = −0,44 V).',
+          'De sterkste oxidator is Fe³⁺ (V₀ = +0,77 V). De sterkste reductor is het ijzer van de staaf (Fe²⁺/Fe: V₀ = −0,45 V).',
           'Aan de ijzerstaaf (−) staat ijzer elektronen af en lost op: Fe → Fe²⁺ + 2 e⁻.',
           'De elektronen lopen door de draad naar de platina-elektrode.',
           'Aan het platina (+) nemen Fe³⁺-ionen de elektronen op: Fe³⁺ + e⁻ → Fe²⁺. Platina zelf doet niet mee; het geeft alleen de elektronen door.',
           'In de zoutbrug gaan Cl⁻-ionen naar de ijzerstaaf en Na⁺-ionen naar het platina.',
-          'Totaal: 2 Fe³⁺ + Fe → 3 Fe²⁺. Bronspanning: 0,77 − (−0,44) = 1,21 V.'
+          'Totaal: 2 Fe³⁺ + Fe → 3 Fe²⁺. Bronspanning: 0,77 − (−0,45) = 1,22 V.'
         ],
         waarom: ['De ijzerstaaf wordt lichter en de gele kleur van Fe³⁺ wordt minder.']
       };
