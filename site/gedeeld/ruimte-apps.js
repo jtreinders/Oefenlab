@@ -13,7 +13,7 @@ if(app){
   if(anchor){
     const title=document.title.split(/ [·|–] /)[0].trim();
     const descriptions={
-      druk:'Bekijk de contactvlakken van boven en van opzij. Beide contactvlakken volgen dezelfde oppervlakteschaal. Bij een punt is het contactvlak rond. De pijl en indrukking blijven schematisch. De oorspronkelijke opgave bepaalt welke gegevens zichtbaar zijn.',
+      druk:'Bekijk de contactvlakken van boven en van opzij. Beide contactvlakken volgen dezelfde oppervlakteschaal. Bij een punt is het contactvlak rond. De pijlen zijn op schaal, behalve bij Oefenen: het lijntje links van elke pijl geeft aan hoeveel newton die lengte voorstelt. De indrukking blijft schematisch. De oorspronkelijke opgave bepaalt welke gegevens zichtbaar zijn.',
       hefbomen:'Ruimtelijk aanzicht van de actuele hefboom of katrolopstelling. Krachten en werklijnen blijven in hetzelfde vlak. Gebruik de bediening van de proef om de opstelling te veranderen.',
       kracht:'Bekijk de romp en het ondergedompelde deel van de boot, of het blok op de helling. Krachtpijlen volgen jouw tekening. Teken en meet in 2D. Het water is transparant; golfjes zijn schematisch.',
       verkeer:'Het voertuig en de weg volgen de afstand uit dezelfde rit. Wegmarkeringen liggen steeds 10 m uit elkaar. De weergave verandert geen snelheid, reactieafstand of remweg.',

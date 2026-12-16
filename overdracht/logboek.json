@@ -6881,5 +6881,26 @@
       "natuurkunde/druk.html",
       "gedeeld/ruimte-modellen.js"
     ]
+  },
+  {
+    "id": "druk-krachtenschaal",
+    "publicatiedatum": null,
+    "titel": "Druk: krachtpijlen op schaal",
+    "omschrijving": "De lengte van de pijl past nu bij de grootte van de kracht. Een lijntje in de hoek van elke tekening laat zien hoeveel newton die lengte voorstelt, op elk scherm.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/druk.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1722
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/druk.html",
+      "gedeeld/ruimte-modellen.js",
+      "gedeeld/ruimte-apps.js"
+    ]
   }
 ]
