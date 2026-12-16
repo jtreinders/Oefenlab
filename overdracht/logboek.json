@@ -8513,5 +8513,24 @@
     "bewijsbestanden": [
       "scheikunde/reactielab.html"
     ]
+  },
+  {
+    "id": "massa-labstijl",
+    "publicatiedatum": null,
+    "titel": "Massa en massapercentage: nieuwe vormgeving",
+    "omschrijving": "Massa en massapercentage ziet er nu uit als de andere labs. Op een telefoon passen de rekentabellen nu in beeld.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/massalab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1741
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/massalab.html"
+    ]
   }
 ]
