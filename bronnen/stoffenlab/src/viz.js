@@ -71,7 +71,7 @@ function drawSp(ctx,p,s,ink){
     if(p.sp==='alcohol'){ // C-C-O keten met H's vereenvoudigd
       const ux=Math.cos(a),uy=Math.sin(a); ball(ctx,x-ux*s*.9,y-uy*s*.9,s*.62,'#555',ink); ball(ctx,x,y,s*.62,'#555',ink); ball(ctx,x+ux*s*.85,y+uy*s*.85,s*.55,'#e05252',ink); return; }
     const h=s*.5, dd=s*.78;
-    for(const da of [-.95,.95]){ ball(ctx,x+Math.cos(a+da)*dd,y+Math.sin(a+da)*dd,h,'#4a84d6',ink); }
+    for(const da of [-.95,.95]){ ball(ctx,x+Math.cos(a+da)*dd,y+Math.sin(a+da)*dd,h,'#fff',ink); }
     ball(ctx,x,y,s*.72,'#d83a3a',ink); return; }
   if(p.sp==='n2'||p.sp==='o2'){ const ux=Math.cos(a)*s*.45,uy=Math.sin(a)*s*.45; ball(ctx,x-ux,y-uy,s*.55,d.c,ink); ball(ctx,x+ux,y+uy,s*.55,d.c,ink); return; }
   if(p.sp==='co2'){ const ux=Math.cos(a)*s*.72,uy=Math.sin(a)*s*.72; ball(ctx,x-ux,y-uy,s*.48,'#e05252',ink); ball(ctx,x+ux,y+uy,s*.48,'#e05252',ink); ball(ctx,x,y,s*.5,'#555',ink); return; }

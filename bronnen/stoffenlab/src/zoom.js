@@ -7,7 +7,7 @@ const clamp01=x=>Math.max(0,Math.min(1,x));
 const INK='#1d211c';
 const bl=(x,y,r,c,sw=1.2)=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${c}" stroke="${INK}" stroke-width="${sw}"/>`;
 const ZM={
-  w:(x,y,a)=>bl(x+Math.cos(a-.95)*7.5,y+Math.sin(a-.95)*7.5,4.2,'#4a84d6',1)+bl(x+Math.cos(a+.95)*7.5,y+Math.sin(a+.95)*7.5,4.2,'#4a84d6',1)+bl(x,y,7,'#d83a3a'),
+  w:(x,y,a)=>bl(x+Math.cos(a-.95)*7.5,y+Math.sin(a-.95)*7.5,4.2,'#fff',1)+bl(x+Math.cos(a+.95)*7.5,y+Math.sin(a+.95)*7.5,4.2,'#fff',1)+bl(x,y,7,'#d83a3a'),
   a:(x,y,a)=>{ const ux=Math.cos(a)*9,uy=Math.sin(a)*9; return bl(x-ux,y-uy,5.5,'#555')+bl(x,y,5.5,'#555')+bl(x+ux,y+uy,5,'#e05252'); },
   na:(x,y)=>bl(x,y,5.5,'#3f9a4c')+`<text x="${x.toFixed(1)}" y="${(y+3.5).toFixed(1)}" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">+</text>`,
   cl:(x,y)=>bl(x,y,8,'#7d4fc0')+`<text x="${x.toFixed(1)}" y="${(y+4).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">−</text>`,
