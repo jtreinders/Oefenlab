@@ -222,84 +222,46 @@ var NIVEAUS = {
     {id: 'organisme', naam: 'Organisme', tekst: 'Een mens is een organisme: een levend wezen. Je lichaam bestaat uit heel veel delen die samenwerken.'},
     {id: 'stelsel', naam: 'Orgaanstelsel', tekst: 'Organen die samenwerken, vormen een orgaanstelsel. Hier zie je het verteringsstelsel: mond, slokdarm, maag, lever en darmen.'},
     {id: 'orgaan', naam: 'Orgaan', tekst: 'Een orgaan is een deel van je lichaam met een eigen taak. De maag is een orgaan: hij kneedt en verteert je voedsel.'},
-    {id: 'weefsel', naam: 'Weefsel', tekst: 'Een orgaan bestaat uit weefsels. Een weefsel is een groep cellen met dezelfde bouw en dezelfde taak. Hier zie je een doorsnede van de cellaag aan de binnenkant van de maag. De kernen liggen dicht bij de onderkant.'},
+    {id: 'weefsel', naam: 'Weefsel', tekst: 'Een orgaan bestaat uit weefsels. Een weefsel is een groep cellen met dezelfde bouw en dezelfde taak. Hier zie je de lagen van de maagwand en een vergrote schematische cellaag. De cellen liggen dicht tegen elkaar.'},
     {id: 'cel', naam: 'Cel', tekst: 'De cel is het kleinste levende deeltje van je lichaam. Je lichaam bestaat uit miljarden cellen.'}
   ],
   plant: [
-    {id: 'organisme', naam: 'Organisme', tekst: 'Een plant is ook een organisme. Hij heeft wortels, een stengel, bladeren en bloemen.'},
+    {id: 'organisme', naam: 'Organisme', tekst: 'Een plant is ook een organisme. Hier zie je waterpest, met stengels, bladeren, wortels en bloemen.'},
     {id: 'orgaan', naam: 'Orgaan', tekst: 'Een blad is een orgaan van de plant. In het blad maakt de plant glucose en zuurstof met behulp van zonlicht.'},
     {id: 'weefsel', naam: 'Weefsel', tekst: 'Het blad bestaat uit weefsels. Op deze echte microscoopfoto van waterpest zie je bladgroenkorrels in de cellen. Langs de celwanden herken je waar de ene cel ophoudt en de volgende begint.'},
     {id: 'cel', naam: 'Cel', tekst: 'Eén plantencel. Je herkent hem aan de celwand, de grote vacuole en de bladgroenkorrels.'}
   ]
 };
-var LIJF = 'M100 92 C 80 92 66 100 62 112 L 40 200 C 37 212 50 216 54 205 L 70 140 L 72 230 L 66 370 C 66 382 84 382 86 370 L 96 250 L 104 250 L 114 370 C 116 382 134 382 134 370 L 128 230 L 130 140 L 146 205 C 150 216 163 212 160 200 L 138 112 C 134 100 120 92 100 92 Z';
-function zoomKader(x, y, w, h) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="none" stroke="#15803d" stroke-width="2.5" stroke-dasharray="7 5" rx="4"/>'; }
-function mensFig(n) {
-  var s = '';
-  if (n === 0) {
-    s = '<g transform="translate(230 18) scale(1.05)"><circle cx="100" cy="60" r="28" fill="#f3d2bd" stroke="#8a5a44" stroke-width="2"/><path d="' + LIJF + '" fill="#f3d2bd" stroke="#8a5a44" stroke-width="2"/>' +
-      '<path d="M104 150 C 120 146 126 162 118 172 C 110 182 96 178 98 168" fill="#e8a07c" stroke="#a5563a" stroke-width="1.5"/>' + zoomKader(74, 120, 54, 110) + '</g>';
-  } else if (n === 1) {
-    s = '<g transform="translate(160 -40) scale(1.7)"><path d="' + LIJF + '" fill="#fbeee5" stroke="#d3b8a6" stroke-width="1.5"/>' +
-      '<path d="M100 96 L 103 150" stroke="#c26a4a" stroke-width="5" stroke-linecap="round" fill="none"/>' +
-      '<path d="M84 140 C 76 150 82 166 98 164 C 108 160 104 144 96 140 Z" fill="#a0522d" opacity=".85"/>' +
-      '<path d="M103 150 C 122 146 128 164 118 176 C 108 186 94 180 98 170" fill="#e8a07c" stroke="#a5563a" stroke-width="1.5"/>' +
-      '<path d="M84 186 h32 v34 h-32 z" fill="none" stroke="#c98d6f" stroke-width="5" stroke-linejoin="round"/>' +
-      '<path d="M90 192 q10 6 20 0 q-10 8 -20 8 q12 4 20 0 q-10 8 -20 8 q10 4 18 2" fill="none" stroke="#e0a58a" stroke-width="3"/>' +
-      zoomKader(98, 142, 34, 40) + '</g>';
-  } else if (n === 2) {
-    s = '<g transform="translate(250 30)"><path d="M70 0 C 70 40 60 60 70 90 C 90 150 170 150 220 130 C 270 110 290 220 230 300 C 170 380 20 360 10 250 C 0 170 30 120 30 60 L 30 0" fill="#eda78a" stroke="#a5563a" stroke-width="3"/>' +
-      '<path d="M50 0 L 50 70 C 46 120 26 170 40 240 C 60 330 190 330 220 270" fill="none" stroke="#c97a5c" stroke-width="2" stroke-dasharray="4 6"/>' +
-      zoomKader(170, 220, 70, 60) + '<text x="120" y="200" text-anchor="middle" class="halo">maag</text></g>';
-  } else if (n === 3) {
-    // De cellen vormen een aaneengesloten laag; hun kernen liggen vooral aan de weefselkant.
-    s = '<g transform="translate(145 60)"><path d="M0 228Q165 217 490 230L490 268Q215 256 0 270Z" fill="#eed8ce" stroke="#ad8579" stroke-width="2"/>';
-    var tops=[61,66,57,64,59,68,61,72,65,58];
-    for (var i = 0; i < 9; i++) {
-      var x = 5 + i * 54, y=tops[i], y2=tops[i+1], top=x+(i%3-1)*3, right=top+54;
-      s += '<path d="M'+top+' '+y+'Q'+(x+26)+' '+(y-12)+' '+right+' '+y2+
-        'L'+(x+53)+' 232Q'+(x+25)+' '+(221+i%3*3)+' '+x+' 232Z" fill="'+(i%2?'#edc0b3':'#f1ccc1')+'" stroke="#985e62" stroke-width="1.8"/>'+
-        '<path d="M'+(top+5)+' '+(y+6)+'q20 -10 39 -2l-4 42q-15 13 -29 0Z" fill="#f3e4d1"/>'+
-        '<ellipse cx="'+(x+24+(i%4-2))+'" cy="'+(196+i%3*7)+'" rx="10" ry="15" fill="#a78ab2" stroke="#735079" stroke-width="1.5"/>';
-    }
-    s += '<path d="M2 50C79 33 120 54 192 44S311 46 376 49S449 39 491 45" stroke="#bc9f87" stroke-width="2.4" fill="none"/>'+
-      '<text x="245" y="23" text-anchor="middle" class="halo k">binnenkant van de maag</text>'+
-      zoomKader(217,52,62,185)+'</g>';
-
-  }
-  return s;
-}
-function plantFig(n) {
-  var s = '';
-  if (n === 0) {
-    s = '<g transform="translate(260 10)"><path d="M0 330 H 240" stroke="#8d6e4a" stroke-width="3"/><path d="M0 330 H 240 V 400 H 0 Z" fill="#efe2cc"/>' +
-      '<path d="M120 330 C 110 350 90 360 80 385 M120 330 C 130 352 150 362 158 390 M120 330 V 395 M104 352 C 96 360 92 372 94 382" fill="none" stroke="#a5835b" stroke-width="3" stroke-linecap="round"/>' +
-      '<path d="M120 330 C 118 260 124 160 120 70" fill="none" stroke="#3e8e41" stroke-width="7" stroke-linecap="round"/>' +
-      '<path d="M120 250 C 80 210 50 230 30 250 C 60 270 100 270 120 250 Z" fill="#5aaa4a" stroke="#2c6b2a" stroke-width="2"/>' +
-      '<path d="M121 180 C 160 140 196 158 214 176 C 184 200 146 202 121 180 Z" fill="#5aaa4a" stroke="#2c6b2a" stroke-width="2"/>' +
-      '<path d="M120 110 C 96 90 74 98 64 110 C 84 126 108 124 120 110 Z" fill="#5aaa4a" stroke="#2c6b2a" stroke-width="2"/>' +
-      '<g transform="translate(120 58)"><circle r="10" fill="#f4c430"/>' + [0, 60, 120, 180, 240, 300].map(function (a) { return '<ellipse rx="9" ry="18" transform="rotate(' + a + ') translate(0 -22)" fill="#f7a1c4" stroke="#b5487a" stroke-width="1.5"/>'; }).join('') + '<circle r="10" fill="#f4c430" stroke="#b8860b"/></g>' +
-      zoomKader(128, 146, 92, 62) + '</g>';
-  } else if (n === 1) {
-    s = '<g transform="translate(170 40)"><path d="M20 180 C62 133 106 86 166 57 C260 12 337 56 422 115 C351 190 288 228 219 231 C125 237 56 221 20 180Z" fill="#adc38a" stroke="#48643f" stroke-width="3"/>'+
-      '<path d="M20 180 C62 152 108 127 193 107 C263 82 332 99 422 115 C331 103 273 140 194 155 C117 179 78 182 20 180Z" fill="#c6d6a6"/>'+
-      '<path d="M20 180 C153 148 296 134 422 115 M91 165Q109 131 132 94M132 157Q149 109 197 62M187 147Q214 101 263 64M252 138Q272 101 314 82M312 130Q336 113 368 105M85 165Q125 194 166 222M141 155Q183 199 235 220M211 144Q248 176 299 190M280 133Q316 152 346 163 M118 122l32 -5m25 -24l25 -3m41 1l24 -1 M147 206l26 -3m22 3l24 -14m33 -22l28 3" fill="none" stroke="#627e50" stroke-width="1.7" stroke-linecap="round"/>'+
-      '<path d="M20 180L-20 200" stroke="#627e50" stroke-width="6" stroke-linecap="round"/>'+
-      zoomKader(262,113,74,56)+'<text x="200" y="285" text-anchor="middle" class="halo">blad</text></g>';
-  } else if (n === 2) {
-    s = '<image href="beelden/veld-waterpest.webp" x="195" y="8" width="370" height="370"/>'+
-      zoomKader(364,170,114,65)+'<text x="380" y="418" text-anchor="middle" class="halo">Voorbeeld: waterpest onder de microscoop</text>';
-
-  }
-  return s;
+// De beelden zijn voorbeelden van elk organisatieniveau, niet één echte
+// doorlopende microscopische vergroting. De inhoudelijke celmodellen blijven SVG.
+var ZOOMBEELDEN = {
+  mens: [
+    ['zoom-mens.webp','Illustratie van een rechtopstaande volwassene','Een mens als organisme. Het kader wijst de romp aan.',12,20,76,29,146,496],
+    ['zoom-verteringsstelsel.webp','Anatomische atlasplaat van het menselijke verteringsstelsel','Van de mond tot de darmen. De maag staat in het kader.',53,53,22,15,424,800],
+    ['zoom-maag.webp','Anatomische tekening van een geopende maag met plooien in de wand','De maag is een orgaan. Het kader wijst de geplooide binnenwand aan.',51,30,23,30,300,326],
+    ['zoom-maagweefsel.webp','Anatomische illustratie van de lagen en klieren van de maagwand','De binnenzijde van de maagwand bestaat uit verschillende weefsels. Bekijk ook de sterk vergrote cellaag hieronder.',29,13,30,29,330,278]
+  ],
+  plant: [
+    ['zoom-waterpest.webp','Botanische atlasplaat van waterpest met stengels, bladeren en wortels','Een atlasplaat van waterpest. Het kader wijst bladeren aan.',57,27,22,17,438,745],
+    ['zoom-waterpest-blad.webp','Vergroot botanisch detail van een takje met waterpestbladeren','Een blad is een orgaan. Het kader wijst één blad aan. Kijk in de volgende stap naar het bladweefsel.',52,56,40,13,92,222],
+    ['veld-waterpest.webp','Echte microscoopfoto van waterpest met celwanden en bladgroenkorrels','Tussen de celwanden herken je losse cellen.',52,58,9,8,900,900]
+  ]
+};
+function zoomFoto(b, klein) {
+  return '<figure class="zoom-illustratie'+(klein?' zoom-inzet':'')+'"><div class="zoom-beeld" style="--zoom-breedte:'+Math.min(Math.round(500*b[7]/b[8]),(b[7]===146?146:(b[7]===92?180:(b[7]<200?220:Math.min(b[7],380)))))+'px;--zoom-verhouding:'+b[7]+'/'+b[8]+'"><img src="beelden/'+b[0]+'" alt="'+b[1]+'" width="'+b[7]+'" height="'+b[8]+'"><span class="zoom-aanwijzer" aria-hidden="true" style="left:'+b[3]+'%;top:'+b[4]+'%;width:'+b[5]+'%;height:'+b[6]+'%"></span></div><figcaption>'+b[2]+'</figcaption></figure>';
 }
 function inzoom(soort, n, o) {
   o = o || {};
   var lijst = NIVEAUS[soort], niv = lijst[n];
   if (niv.id === 'cel') return soort === 'mens' ? diercel({extra: o.extra}) : plantcel({extra: o.extra});
-  return '<svg class="cd-svg inzoom" viewBox="0 0 760 450" role="img" aria-label="' + niv.naam + ': ' + niv.tekst.split('.')[0] + '.">' + (soort === 'mens' ? mensFig(n) : plantFig(n)) + '</svg>';
+  var b=ZOOMBEELDEN[soort][n];
+  if (!b) return '';
+  var s=zoomFoto(b,false);
+  if (soort === 'mens' && n === 3) {
+    s += zoomFoto(['zoom-epitheel.webp','Rij aaneengesloten cilindervormige cellen van het dekweefsel','Sterk vergrote schematische cellaag: de donkere ovalen zijn celkernen. Het kader wijst één cel aan.',48,25,12,65,120,67],true);
+  }
+  return s;
 }
-
 /* ---------- hoe groot? (logaritmische schaal) ---------- */
 var GROOT = [
   {id: 'virus', naam: 'virus (coronavirus)', um: 0.1, kleur: '#c0392b'},

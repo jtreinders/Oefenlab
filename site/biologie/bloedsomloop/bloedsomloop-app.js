@@ -133,6 +133,23 @@ function tekenUitlegChips() {
   $$('#u-onderwerpen button').forEach(function (b) { b.addEventListener('click', function () { uOnd = +b.dataset.i; uStap = 0; bewaar('u_ond', uOnd); tekenUitlegChips(); tekenStap(); }); });
 }
 function stopFig() { if (uStop) { try { uStop(); } catch (e) {} uStop = null; } }
+// Authentieke voorbeelden naast de schematische uitleg; nooit in de nakijkbare opgave.
+function bloedFoto(doos, naam) {
+  var micro = naam === 'micro' || naam === 'cellen';
+  if (!micro && naam !== 'buis') return;
+  var f = micro ? {
+    src:'beelden/bloed-uitstrijkje.webp', w:500, h:375,
+    alt:'Gekleurd bloeduitstrijkje: veel roze rode bloedcellen, enkele kleine paarse bloedplaatjes en een grote witte bloedcel met paarse kern.',
+    uitleg:'Echte microscoopfoto van gekleurd bloed. De kleine paarse deeltjes zijn bloedplaatjes, de grote paarse cel is een witte bloedcel. De roze schijfjes zijn rode bloedcellen.',
+    auteur:'Echinaceapallida', bron:'https://commons.wikimedia.org/wiki/File:Blood-neutrophil4.jpg'
+  } : {
+    src:'beelden/bloed-centrifuge.webp', w:800, h:600,
+    alt:'Close-up van gecentrifugeerd bloed: boven helder plasma, op de grens een dunne bleke laag en onder rode bloedcellen.',
+    uitleg:'Echt bloed na centrifugeren. Op de grens tussen plasma (boven) en rode bloedcellen (onder) zie je het dunne laagje witte bloedcellen en bloedplaatjes. Dit is een uitsnede rond de grens; gebruik het schema voor de verhoudingen.',
+    auteur:'Lajoswinkler', bron:'https://commons.wikimedia.org/wiki/File:Thrombocyte-leukocyte_(buffy_coat)_layer.png'
+  };
+  doos.insertAdjacentHTML('beforeend','<figure class="b-praktijkfoto"><img src="'+f.src+'" width="'+f.w+'" height="'+f.h+'" alt="'+f.alt+'"><figcaption>'+f.uitleg+'<small>Foto: <a href="'+f.bron+'">'+f.auteur+'</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.nl">CC BY-SA 4.0</a> · omgezet naar WebP.</small></figcaption></figure>');
+}
 function toonFig(doos, naam, o, extra) {
   doos.innerHTML = '';
   if (naam === 'linie1' && window.AFWEER_ZOOM) return window.AFWEER_ZOOM.toon(doos);
@@ -147,6 +164,7 @@ function toonFig(doos, naam, o, extra) {
   if (naam === 'hart' && opt.traag) { opt.bpm = function () { return 18; }; }
   var fig = F[naam](opt);
   doos.innerHTML = TK.uniek(fig.svg);
+  bloedFoto(doos, naam);
   return fig.start ? fig.start(doos) : null;
 }
 function volgendOnd() { for (var i = uOnd + 1; i < U.length; i++) if (ondZichtbaar(U[i])) return i; return -1; }
@@ -432,6 +450,7 @@ var bloedLab = (function () {
     $$('#b-modus button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.b === modus ? 'true' : 'false'); });
     if (modus === 'micro') {
       doos.innerHTML = TK.uniek(F.micro({namen: false}).svg);
+      bloedFoto(doos, 'micro');
       $('#b-info').innerHTML = '<h3>Bloed onder de microscoop</h3><p style="margin:0">Klik op een rode bloedcel, de witte bloedcel, een bloedplaatje of de vloeistof ertussen. Of gebruik Tab en Enter.</p>';
       $$('.mc-deel', doos).forEach(function (g) {
         function kies() { $$('.mc-deel', doos).forEach(function (x) { x.classList.toggle('aan', x === g); }); var i = INFO[g.dataset.d]; $('#b-info').innerHTML = '<h3>' + i[0] + '</h3><p style="margin:0">' + i[1] + '</p>'; }
@@ -439,6 +458,7 @@ var bloedLab = (function () {
       });
     } else if (modus === 'buis') {
       doos.innerHTML = TK.uniek(F.buis().svg);
+      bloedFoto(doos, 'buis');
       $('#b-info').innerHTML = '<h3>Bloed in een buisje</h3><p>Laat je bloed een tijdje staan, of draai het snel rond in een centrifuge. De zware cellen zakken naar beneden.</p><ul style="margin:0;padding-left:1.2em"><li>55% bloedplasma</li><li>45% bloedcellen en bloedplaatjes, waarvan 99% rode bloedcellen</li></ul><p style="margin:8px 0 0">Een volwassene heeft ongeveer 5 liter bloed: zo\'n 7% van het lichaamsgewicht.</p>';
     } else {
       var fig = F.stolling({opStap: function (k) { $('#b-info').innerHTML = '<h3>Bloedstolling</h3>' + '<ol class="ol-steps">' + ['Er komt bloed uit de wond.', 'Bloedplaatjes plakken vast aan de wand van de wond.', 'Er ontstaat een prop van bloedplaatjes. Dit stopt de bloeding.', 'Bloedplaatjes geven stofjes af. Er ontstaan eiwitdraden die samentrekken: een korstje.'].map(function (t, i) { return '<li' + (i === k ? ' aria-current="step"' : '') + '>' + t + '</li>'; }).join('') + '</ol>'; }});

@@ -8588,5 +8588,37 @@
       "aardrijkskunde/topografie/app.js",
       "aardrijkskunde/topografie/data-nederland.js"
     ]
+  },
+  {
+    "id": "statische-beelden-cellen-bloed",
+    "publicatiedatum": null,
+    "titel": "Cellen en Bloedsomloop: nieuwe kijkbeelden",
+    "omschrijving": "Zoom in van mens of waterpest naar organen, weefsel en cellen met anatomische en botanische atlasbeelden. In Bloedsomloop vergelijk je het schema met echte foto’s van bloed onder de microscoop en na centrifugeren. De interactieve onderdelen blijven werken.",
+    "vak": "biologie",
+    "lab": null,
+    "onderdeel": "Cellen en Bloedsomloop",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1750
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/cellen/cellen-tekeningen.js",
+      "biologie/cellen/cellenlab.html",
+      "biologie/cellen/beelden/bronnen.csv",
+      "biologie/cellen/beelden/zoom-epitheel.webp",
+      "biologie/cellen/beelden/zoom-maag.webp",
+      "biologie/cellen/beelden/zoom-mens.webp",
+      "biologie/cellen/beelden/zoom-waterpest.webp",
+      "biologie/cellen/beelden/zoom-verteringsstelsel.webp",
+      "biologie/cellen/beelden/zoom-waterpest-blad.webp",
+      "biologie/cellen/beelden/zoom-maagweefsel.webp",
+      "biologie/bloedsomloop/bloedsomloop-app.js",
+      "biologie/bloedsomloop/bloedsomlooplab.html",
+      "biologie/bloedsomloop/beelden/bloed-centrifuge.webp",
+      "biologie/bloedsomloop/beelden/bloed-uitstrijkje.webp"
+    ]
   }
 ]
