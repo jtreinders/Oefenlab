@@ -57,7 +57,7 @@ with sync_playwright() as p:
     for width,height in [(1280,900),(390,800)]:
         page.set_viewport_size({'width':width,'height':height})
         page.locator('[data-tab="uitleg"]').click()
-        for module in 'ABD':
+        for module in 'AB':
             page.locator(f'[data-module="{module}"]').click()
             for n in range(page.locator('[data-explain-step]').count()):
                 page.locator(f'[data-explain-step="{n}"]').click();check_width(page)
@@ -65,7 +65,7 @@ with sync_playwright() as p:
             goto_lab(page,a['module'],a['id']);check_width(page)
             if page.locator('[data-mode="3d"]').is_visible():three(page);check_width(page)
         page.screenshot(path=str(OUT/f'mobiel-{width}.png'),full_page=True)
-    print('PASS alle 10 uitlegstappen/activiteiten, 2D/3D-schakelaars, toetsen en schermbreedtes')
+    print('PASS alle 5 uitlegstappen/activiteiten, 2D/3D-schakelaars, toetsen en schermbreedtes')
     page.set_viewport_size({'width':1280,'height':900})
     goto_lab(page,'A','veranderlab')
     for change in ['bevriezen','smelten','verdampen','verbranden','roesten']:
@@ -85,22 +85,7 @@ with sync_playwright() as p:
     page.locator('[data-investigation="temperature"]').click();page.select_option('#temp-prediction',index=1);page.locator('#start-temp').click();page.locator('#move-hands').click();page.locator('#measure-temp').click();page.locator('#temp-reading').fill('25');page.locator('#save-temp').click();page.select_option('#temp-conclusion','measure');page.locator('#conclude-temp').click();expect(page.locator('#research-feedback')).to_contain_text('Goed')
     print('PASS beide complete onderzoeken met voorspelling, meting en conclusie')
     # Practicum, ruiken en proeven staan sinds 17-12-2026 in natuurkunde/veilig-werken; het lab verwijst ernaar.
-    expect(page.locator('a[href="../veilig-werken/index.html"]')).to_be_visible();assert page.locator('[data-module="C"]').count()==0
-    goto_lab(page,'D','aflezen')
-    for id in ['liniaal','analoog','digitaal','thermometer','weegschaal','maatcilinder']:
-        page.locator(f'[data-instrument="{id}"]').click()
-        if id=='maatcilinder':three(page)
-        else:expect(page.locator('[data-mode="3d"]')).not_to_be_visible()
-        if id=='liniaal':page.locator('#align-ruler').click()
-        if id in ['analoog','digitaal']:
-            page.locator('[aria-label="Animatie afspelen"]').click();page.wait_for_timeout(1100);page.locator('[aria-label="Animatie pauzeren"]').click()
-        page.locator('#reading-hint').click();expect(page.locator('#measure-feedback')).to_contain_text('Hint')
-    page.screenshot(path=str(OUT/'meetlab.png'),full_page=True)
-    goto_lab(page,'D','omrekenen')
-    conversions=page.evaluate("async()=> (await import('./js/data.js')).CONVERSIONS")
-    for n,(_,_,f) in enumerate(conversions):
-        page.select_option('#conversion',str(n));page.fill('#conversion-value','2,5');page.locator('#show-conversion').click();page.fill('#conversion-answer',str(2.5*f).replace('.',','));page.locator('#check-conversion').click();expect(page.locator('#measure-feedback')).to_contain_text('Goed')
-    print('PASS zes meetinstrumenten, stopwatchbediening en alle tien omrekenrichtingen')
+    expect(page.locator('a[href="../veilig-werken/index.html"]')).to_be_visible();assert page.locator('[data-module="C"],[data-module="D"]').count()==0;expect(page.locator('a[href="../meetinstrumenten/index.html"]')).to_be_visible()
     # Complete rondes via de echte UI; interne vraag-ID koppelt aan de onafhankelijke bank.
     bank=page.evaluate("async()=> (await import('./js/questions.js')).QUESTIONS")
     by_id={q['id']:q for q in bank}
@@ -124,20 +109,20 @@ with sync_playwright() as p:
         page.locator('#check').click();expect(page.locator('#question-feedback')).to_contain_text('Goed');page.locator('#next').click()
     types=set()
     page.evaluate('window.__nativeRandom=Math.random;Math.random=()=>0.9999')
-    for round_index,module in enumerate('DABDE'):
-        page.evaluate('Math.random=()=>'+('0' if round_index==0 else '0.9999'))
+    for round_index,module in enumerate('ABE'):
+        page.evaluate('Math.random=()=>'+'0.9999')
         page.locator('[data-tab="oefen"]').click();page.locator(f'[data-module="{module}"]').click();page.locator('#start-round' if page.locator('#start-round').count() else '#new-round').click()
         for n in range(10 if module=='E' else 6):
             q=by_id[page.locator('#content').get_attribute('data-question')];types.add(q['type']);answer_question(q)
         expect(page.locator('#content')).to_contain_text('✓ Geslaagd')
     assert {'choice','number','order','match'} <= types,types
     page.evaluate('Math.random=window.__nativeRandom')
-    page.reload();stored=page.evaluate("JSON.parse(localStorage.getItem('nask-startlab-progress'))");assert all(stored[m]['passed'] for m in 'ABDE')
+    page.reload();stored=page.evaluate("JSON.parse(localStorage.getItem('nask-startlab-progress'))");assert all(stored[m]['passed'] for m in 'ABE')
     # Hint → goed antwoord wordt geen zelfstandig punt.
     page.locator('[data-module="A"]').click();page.locator('#start-round').click();page.locator('#hint').click()
     for n in range(6):answer_question(by_id[page.locator('#content').get_attribute('data-question')])
     expect(page.locator('#content')).to_contain_text('5 van 6 zelfstandig goed')
-    print('PASS vijf volledige rondes (34 vragen), scores, hints en voortgang na herladen')
+    print('PASS drie volledige rondes (22 vragen), scores, hints en voortgang na herladen')
     # Fout → sterkere hint → zelfstandig antwoord blijft leerlingactie.
     page.locator('#new-round').click()
     q=by_id[page.locator('#content').get_attribute('data-question')]

@@ -301,7 +301,7 @@ export function exercise(host, module, onProgress, state) {
           )),
     );
   }
-  host.innerHTML = `<section class="ol-card"><h2>${MODULES[module]}</h2><p>${module === "E" ? "Tien vragen uit alle drie modules. Geslaagd bij acht zelfstandig goed." : (module==='A'?"Zes vragen: twee per leerdoel. De rondescore is behaald bij vijf zelfstandig goed. Bekijk daarna ook welke leerdoelen nog oefening vragen.":"Zes vragen. Geslaagd bij vijf zelfstandig goed.")} Je begint zonder hulp. Na een fout krijg je uitleg en probeer je het zelf opnieuw.</p><p>Bekijk eerst de uitleg of probeer het lab. Start daarna een ronde om te zien wat je al weet.</p><div>${btn("Start oefenronde", 'id="start-round"', true)}</div></section>`;
+  host.innerHTML = `<section class="ol-card"><h2>${MODULES[module]}</h2><p>${module === "E" ? "Tien vragen uit beide modules. Geslaagd bij acht zelfstandig goed." : (module==='A'?"Zes vragen: twee per leerdoel. De rondescore is behaald bij vijf zelfstandig goed. Bekijk daarna ook welke leerdoelen nog oefening vragen.":"Zes vragen. Geslaagd bij vijf zelfstandig goed.")} Je begint zonder hulp. Na een fout krijg je uitleg en probeer je het zelf opnieuw.</p><p>Bekijk eerst de uitleg of probeer het lab. Start daarna een ronde om te zien wat je al weet.</p><div>${btn("Start oefenronde", 'id="start-round"', true)}</div></section>`;
   $("#start-round", host).onclick = start;
   if (state) {
     ({ questions, index, results, completed } = state);

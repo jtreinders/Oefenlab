@@ -2,11 +2,9 @@ import { addResearchQuestions } from './onderzoek-vragen.js';
 import {
   SENSES,
   CHANGES,
-  INSTRUMENTS,
-  CONVERSIONS,
 } from "./data.js";
 import { LEARNING_GOALS } from "./learning-goals.js";
-import { shuffle, pick, fmt } from "./core.js";
+import { shuffle, pick } from "./core.js";
 export const QUESTIONS = [];
 function add(goal, type, prompt, answer, options, why, extra = {}) {
   const n = QUESTIONS.filter((q) => q.goals.includes(goal)).length;
@@ -143,112 +141,6 @@ for (const [p, a, opts, w] of [
   ],
 ])
   mc("1.2.4", p, a, opts, w);
-for (const i of INSTRUMENTS)
-  mc(
-    "1.4.1",
-    `Waarmee meet je ${i.quantity}?`,
-    i.id,
-    shuffle([
-      i.id,
-      ...INSTRUMENTS.filter((x) => x.quantity !== i.quantity)
-        .slice(0, 3)
-        .map((x) => x.id),
-    ]),
-    `Een ${i.name.toLowerCase()} meet ${i.quantity}.`,
-    { labels: INSTRUMENTS.map((x) => [x.id, x.name]) },
-  );
-for (const [p, a, opts, w] of [
-  [
-    "Een instrument toont een wijzer bij een schaal. Wat is dit?",
-    "Analoog",
-    ["Analoog", "Digitaal"],
-    "Je leest een wijzerstand af op een schaal.",
-  ],
-  [
-    "Een scherm toont 00:15,0. Wat is dit?",
-    "Digitaal",
-    ["Analoog", "Digitaal"],
-    "De meetwaarde staat in cijfers.",
-  ],
-  [
-    "Is een digitaal instrument altijd nauwkeuriger?",
-    "Nee",
-    ["Ja", "Nee"],
-    "De schaalstappen en kwaliteit bepalen hoe nauwkeurig je meet, niet alleen de cijfers.",
-  ],
-  [
-    "Een wijzer staat op 15 s en een scherm toont 00:15,0. Wat klopt?",
-    "Beide geven 15 seconden aan.",
-    [
-      "Beide geven 15 seconden aan.",
-      "De wijzer geeft 15 minuten aan.",
-      "De digitale klok geeft 150 seconden aan.",
-    ],
-    "Analoog en digitaal kunnen dezelfde tijd aangeven.",
-  ],
-])
-  mc("1.4.2", p, a, opts, w, {
-    visual: {
-      kind: "instrument",
-      instrument: "analoog",
-      value: 15,
-      pair: true,
-    },
-  });
-for (const [name, units] of [
-  ["tijd", "s / min / h"],
-  ["lengte", "mm / cm / m / km"],
-  ["temperatuur", "°C"],
-  ["massa", "g / kg"],
-  ["volume", "mL / L"],
-])
-  mc(
-    "1.4.3",
-    `Welke eenheden horen bij de grootheid ${name}?`,
-    units,
-    ["s / min / h", "mm / cm / m / km", "°C", "g / kg", "mL / L"],
-    `${name} is wat je meet; ${units} zijn eenheden.`,
-  );
-add(
-  "1.4.3",
-  "match",
-  "Koppel de onderdelen van: lengte = 24 cm.",
-  ["grootheid", "meetwaarde", "eenheid"],
-  ["grootheid", "meetwaarde", "eenheid"],
-  "Lengte is wat je meet, 24 is het getal en cm is de maat.",
-  { rows: ["lengte", "24", "cm"] },
-);
-for (const i of INSTRUMENTS.filter((x) => x.id !== "weegschaal"))
-  for (let k = 0; k < 4; k++) {
-    const value =
-      i.id === "maatcilinder"
-        ? 20 + 12 * k
-        : i.id === "liniaal"
-          ? 4 + 3 * k
-          : i.id === "thermometer"
-            ? 8 + 11 * k
-            : 12 + 13 * k;
-    add(
-      "1.4.4",
-      "number",
-      `Lees de ${i.name.toLowerCase()} af. Geef de waarde in ${i.unit}.`,
-      value,
-      null,
-      `De waarde is ${fmt(value)} ${i.unit}. ${i.id === "maatcilinder" ? "Lees de onderkant van het gebogen wateroppervlak op ooghoogte." : "Let op de nul, de schaalstappen en de eenheid."}`,
-      { unit: i.unit, visual: { kind: "instrument", instrument: i.id, value } },
-    );
-  }
-for (const [from, to, factor] of CONVERSIONS)
-  for (const value of [2.5, 12, 350])
-    add(
-      "1.4.5",
-      "number",
-      `Reken om: ${fmt(value)} ${from} = … ${to}`,
-      +(value * factor).toFixed(6),
-      null,
-      `${fmt(value)} ${from} ${factor >= 1 ? "×" : "÷"} ${fmt(factor >= 1 ? factor : 1 / factor)} = ${fmt(value * factor)} ${to}. De hoeveelheid verandert niet.`,
-      { unit: to },
-    );
 addResearchQuestions(add, mc);
 for(const q of QUESTIONS.filter(q=>q.module==='A')) {
  if(q.hint===LEARNING_GOALS[q.goals[0]].text)q.hint={
@@ -270,10 +162,10 @@ export function makeRound(module) {
   // In 1.1 precies twee vragen per doel; een totaalscore kan geen doel overslaan.
   if(module==='A')return shuffle(goals.flatMap(g=>shuffle(QUESTIONS.filter(q=>q.goals.includes(g))).slice(0,2)))
    .map(q=>({...q,options:q.options?[...q.options]:null}));
-  // Elke moduleronde raakt ieder bijbehorend doel; gemengde ronde raakt alle drie modules.
+  // Elke moduleronde raakt ieder bijbehorend doel; gemengde ronde raakt beide modules.
   let chosen =
     module === "E"
-      ? ["A", "B", "D"].map((m) =>
+      ? ["A", "B"].map((m) =>
           pick(QUESTIONS.filter((q) => q.module === m)),
         )
       : shuffle(goals).map((g) =>

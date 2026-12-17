@@ -151,69 +151,6 @@ export const EMERGENCY = [
     "Om de toevoer van energie of gas in een noodsituatie uit te schakelen volgens de lokaalafspraken.",
   ],
 ].map(([id, name, use]) => ({ id, name, use }));
-export const INSTRUMENTS = [
-  {
-    id: "liniaal",
-    name: "Liniaal",
-    quantity: "lengte",
-    unit: "cm",
-    max: 20,
-    step: 1,
-  },
-  {
-    id: "analoog",
-    name: "Analoge stopwatch",
-    quantity: "tijd",
-    unit: "s",
-    max: 60,
-    step: 1,
-  },
-  {
-    id: "digitaal",
-    name: "Digitale stopwatch",
-    quantity: "tijd",
-    unit: "s",
-    max: 120,
-    step: 1,
-  },
-  {
-    id: "thermometer",
-    name: "Thermometer",
-    quantity: "temperatuur",
-    unit: "°C",
-    max: 50,
-    step: 1,
-  },
-  {
-    id: "weegschaal",
-    name: "Weegschaal",
-    quantity: "massa",
-    unit: "g",
-    max: 1000,
-    step: 1,
-  },
-  {
-    id: "maatcilinder",
-    name: "Maatcilinder",
-    quantity: "volume",
-    unit: "mL",
-    max: 100,
-    step: 2,
-  },
-];
-export const CONVERSIONS = [
-  ["mm", "cm", 0.1],
-  ["cm", "mm", 10],
-  ["cm", "m", 0.01],
-  ["m", "cm", 100],
-  ["m", "km", 0.001],
-  ["km", "m", 1000],
-  ["g", "kg", 0.001],
-  ["kg", "g", 1000],
-  ["mL", "L", 0.001],
-  ["L", "mL", 1000],
-];
-
 export const SHAPE_DESCRIPTIONS = {
   maatcilinder: "Smal glaswerk met een schaal en een voet",
   bekerglas: "Breed glaswerk met een schenktuit",

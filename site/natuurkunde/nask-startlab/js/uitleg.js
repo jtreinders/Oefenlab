@@ -20,7 +20,6 @@ export function explanation(host, module, openActivity, goal = null) {
     if (id === "1.1.1") return { kind: "vakken" };
     if (id === "1.1.2")
       return { kind: "product", object: "fles", material: "glas" };
-    if (id === "1.4.3") return { kind: "quantity" };
     if (id.startsWith("1.1"))
       return {
         kind: "change",
@@ -29,16 +28,7 @@ export function explanation(host, module, openActivity, goal = null) {
       };
     if (id === "1.2.1") return { kind: "zintuigen" };
     if (id === "1.2.4") return { kind: "onderzoek" };
-    if (id === "1.4.2")
-      return {
-        kind: "instrument",
-        instrument: "analoog",
-        value: 15,
-        pair: true,
-      };
-    if (id === "1.4.4")
-      return { kind: "instrument", instrument: "maatcilinder", value: 46 };
-    return { kind: "instrument", instrument: "liniaal", value: 12 };
+    return { kind: "onderzoek" };
   }
   function show(n) {
     i = Math.max(0, Math.min(steps.length - 1, n));
