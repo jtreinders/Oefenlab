@@ -61,3 +61,35 @@ test('toevoeging is volgorde-onafhankelijk: water en BH₃ voegen allebei "H en 
     assert.equal(st.opties.filter(o=>o.goed).length,1);
     assert.equal(st.opties.find(o=>o.goed).t,K.toevoeging(K.reagens(v.r)));}
 });
+
+test('alle getoonde productformules tellen dezelfde atomen als alkeen plus netto toegevoegde groepen', () => {
+  const subscripts = '₀₁₂₃₄₅₆₇₈₉';
+  function tel(formule) {
+    const zonderNotatie = formule.replace(/^(cis|trans)-/, '').replace(/[₀-₉]/g, c => subscripts.indexOf(c));
+    const uitgeschreven = zonderNotatie.replace(/\(([^()]+)\)(\d*)/g, (_, groep, n) => groep.repeat(Number(n || 1)));
+    const atomen = { C: 0, H: 0, Br: 0, O: 0 };
+    for (const [, element, cijfer] of uitgeschreven.matchAll(/([A-Z][a-z]?)(\d*)/g)) {
+      assert.ok(Object.hasOwn(atomen, element), formule);
+      atomen[element] += Number(cijfer || 1);
+    }
+    return atomen;
+  }
+
+  const netto = { hbr: 'HBr', water: 'H2O', br2: 'Br2', brwater: 'BrOH', h2: 'H2', bh3: 'H2O' };
+  for (const alkeen of K.ALKENEN) {
+    for (const [reactie, toevoeging] of Object.entries(netto)) {
+      const begin = tel(alkeen.cond);
+      const erbij = tel(toevoeging);
+      for (const element of Object.keys(begin)) begin[element] += erbij[element];
+      assert.deepEqual(tel(K.PRODUCT[alkeen.id][reactie].cond), begin,
+        `${alkeen.naam} met ${reactie}`);
+    }
+  }
+});
+
+test('hydroborering onderscheidt symmetrische en asymmetrische dubbele bindingen', () => {
+  assert.match(K.mechanisme('etheen', 'bh3')[0].tekst, /gelijkwaardig/);
+  assert.doesNotMatch(K.mechanisme('etheen', 'bh3').at(-1).tekst, /anti-Markovnikov/);
+  assert.match(K.mechanisme('propeen', 'bh3')[1].tekst, /δ\+/);
+  assert.match(K.mechanisme('propeen', 'bh3').at(-1).tekst, /anti-Markovnikov/);
+});

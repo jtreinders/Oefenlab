@@ -81,7 +81,7 @@
     <p>Moleculen worden in het lab zelf opgebouwd uit een SMILES-code, met ideale hoeken: 109,5° rond een enkelvoudig gebonden C-atoom en 120° rond een dubbele binding. Bindingslengtes zijn de som van de covalente stralen. Het is een model en geen gemeten structuur.</p>
     <p>R en S worden berekend met de prioriteitsregels van Cahn, Ingold en Prelog: regel 1 (atoomnummer, met duplicaatatomen voor dubbele bindingen) en regel 2 (massagetal). De uitkomst is voor elk molecuul gecontroleerd met RDKit. Moleculen waarvoor regel 3–5 nodig is, staan niet in het lab.</p>
     <p>De wig-streeptekening en de Fischerprojectie zijn afgeleid van het 3D-model. Een test controleert voor elk molecuul en zijn spiegelbeeld dat de tekening dezelfde R/S geeft als het model. D/L (relatieve configuratie, afspraak van Fischer-Rosanoff) geeft het lab alleen bij suikers (onderste stereocentrum), α-aminozuren (C-atoom onder COOH) en α-hydroxyzuren met één stereocentrum; bij andere stoffen niet.</p>
-    <p>Grenzen van het model: chiraliteit wordt alleen herkend via chirale centra (C met vier verschillende groepen). Chirale moleculen zonder zo’n centrum (as- of vlakchiraliteit) staan niet in het lab. Ligt groep 4 in een wig-streeptekening in het tekenvlak, dan geeft het lab geen R/S via de afleesregel, maar verwijst het naar verwisselen of 3D.</p>
+    <p>Grenzen van het model: chiraliteit wordt alleen herkend via stereocentra (C met vier verschillende groepen). Chirale moleculen zonder zo’n centrum (as- of vlakchiraliteit) staan niet in het lab. Ligt groep 4 in een wig-streeptekening in het tekenvlak, dan geeft het lab geen R/S via de afleesregel, maar verwijst het naar verwisselen of 3D.</p>
     <p><b>Oefenen:</b> zeven niveaus, rondes van 10 vragen; 8 foutloos is beheerst. De hulp past zich aan (Met hulp, Minder hulp, Zelfstandig). Vragen worden steeds opnieuw gemaakt uit de 27 moleculen, ook als spiegelbeeld en in een willekeurige stand. Foute antwoorden zijn echte denkfouten (ordenen op massa of op aantal atomen, vergeten om te draaien bij groep 4 op een wig of horizontaal) en krijgen eigen uitleg. Wig-streepvragen met groep 4 in het tekenvlak worden niet gesteld. Voortgang blijft alleen in deze browser (localStorage).</p>
     <p>De verwachte waarden in de tests komen uit onafhankelijke bronnen: R/S van RDKit, en Fischerprojecties en D/L uit de literatuur (onder andere L-alanine, D-glyceraldehyde, L-threonine, L-allo-threonine en L-(+)-wijnsteenzuur).</p>
     <p>Sluit aan bij McMurry, <i>Organic Chemistry</i> (OpenStax, 10e editie), hoofdstuk 5 en §25.3. Het boek is alleen gebruikt als leerlijn.</p>
@@ -95,7 +95,7 @@
 <p>Draai moleculen in 3D, geef de groepen een prioriteit en ontdek of een stereocentrum R of S is. Met spiegelbeelden en wig-streeptekeningen. Voor het eerste jaar hbo/wo.</p>
 <p>Hoger onderwijs · Organische chemie</p>
 <p>Wat je hier leert:</p>
-<ul><li>Je kunt een chiraal centrum herkennen: een C-atoom met vier verschillende groepen.</li><li>Je kunt de vier groepen rond een chiraal centrum rangschikken volgens de CIP-regels.</li><li>Je kunt in een 3D-model bepalen of een centrum R of S is.</li><li>Je kunt R of S bepalen uit een wig-streeptekening.</li><li>Je kunt een Fischerprojectie lezen, R of S bepalen en D of L aangeven.</li><li>Je kunt het verband tussen twee structuren bepalen: identiek, enantiomeren, diastereomeren of meso.</li></ul>
+<ul><li>Je kunt een stereocentrum herkennen: een C-atoom met vier verschillende groepen.</li><li>Je kunt de vier groepen rond een stereocentrum rangschikken volgens de CIP-regels.</li><li>Je kunt in een 3D-model bepalen of een centrum R of S is.</li><li>Je kunt R of S bepalen uit een wig-streeptekening.</li><li>Je kunt een Fischerprojectie lezen, R of S bepalen en D of L aangeven.</li><li>Je kunt het verband tussen twee structuren bepalen: identiek, enantiomeren, diastereomeren of meso.</li></ul>
 <p>Verwante onderdelen:</p>
 <ul><li><a href="../../hoger-onderwijs/conformaties/index.html">Conformaties</a></li><li><a href="../../hoger-onderwijs/reactiemechanismen/index.html">Substitutie en eliminatie (SN1, SN2, E1, E2)</a></li><li><a href="../../hoger-onderwijs/spectroscopie/index.html">Spectroscopie</a></li><li><a href="../../hoger-onderwijs/additie/index.html">Additie aan alkenen</a></li><li><a href="../../hoger-onderwijs/aromatische-substitutie/index.html">Aromatische substitutie</a></li></ul>
 </details>
@@ -420,7 +420,7 @@ function legenda(){
 }
 function bijschrift(){
   const c=actiefCentrum(),d=K.MOLECULEN.find(x=>x.id===S.id);
-  let regel=c==null?'Geen chiraal centrum. Dit molecuul is niet chiraal.':`${centra().length===1?'Eén stereocentrum':centra().length+' stereocentra'} (gekleurd: het gekozen).`;
+  let regel=c==null?'Geen stereocentrum. Dit molecuul is niet chiraal.':`${centra().length===1?'Eén stereocentrum':centra().length+' stereocentra'} (gekleurd: het gekozen).`;
   if(S.toon&&c!=null)regel=`Dit stereocentrum is <b>${K.rs(S.m,c)}</b>.`;
   $('#caption').innerHTML=`<div class="f">${esc(S.m.naam)} · ${K.formule(S.m)}</div><div class="hand">${regel}</div>`;
 }
@@ -490,7 +490,7 @@ function tekenOefen(camera){
   const el=[...new Set([...v.m.atomen,...(v.paar?v.paar.atomen:[])].map(a=>a.e))].sort((a,b)=>'CHNOSFClBrI'.indexOf(a)-'CHNOSFClBrI'.indexOf(b));
   $('#legenda').innerHTML=el.map(e=>`<span><i class="dot" style="background:${KLEUR[e]};border:1.4px solid #1d211c"></i>${e} ${NAAM[e]}</span>`).join('')+(opt.prio?`<span><i class="dot" style="background:#b3261e"></i>prioriteit</span>`:'');
   $('#caption').innerHTML=v.paar?`<div class="f">Molecuul A en molecuul B</div><div class="hand">Draai ze en vergelijk.</div>`
-    :`<div class="f">${esc(v.m.stof)}</div><div class="hand">${v.centrum!=null?'Het gekleurde C-atoom is het chirale centrum van deze vraag.':'Zoek zelf de chirale centra.'}</div>`;
+    :`<div class="f">${esc(v.m.stof)}</div><div class="hand">${v.centrum!=null?'Het gekleurde C-atoom is het chirale centrum van deze vraag.':'Zoek zelf de stereocentra.'}</div>`;
 }
 function teken0(){ // leerpad: rustig beeld zonder vraag
   const opt={sym:S.sym,centrum:null,prio:false,keuze:null,pijl:false};zetWeergave('3d');
@@ -550,12 +550,12 @@ function uitlegNa(v,o){
     const extra=v.niveau==='wig'&&K.leesWig(v.m,c).soort4==='wig'?' Groep 4 stond op een wig, dus je draaide om.':v.niveau==='fischer'&&K.leesFischer(v.m,c).soort4==='horizontaal'?' Groep 4 stond horizontaal, dus je draaide om.':'';
     return `${n(p[0])} → ${n(p[1])} → ${n(p[2])}, met ${n(p[3])} van je af: <b>${r}</b>.${extra}${v.niveau==='rs3d'?' De pijl in het beeld laat het zien.':''}`;}
   if(v.niveau==='verband')return `${esc(o.t)}. Chirale centra in A: ${v.uitleg.a||'geen'}; in B: ${v.uitleg.b||'geen'}.`;
-  if(v.niveau==='herken'){const cs=K.stereocentra(v.m);return cs.length?`Het molecuul heeft ${cs.length===1?'1 chiraal centrum; het beeld laat het zien':`${cs.length} chirale centra; het beeld laat ze zien`}.`:'Geen enkel C-atoom heeft vier verschillende groepen.';}
+  if(v.niveau==='herken'){const cs=K.stereocentra(v.m);return cs.length?`Het molecuul heeft ${cs.length===1?'1 stereocentrum; het beeld laat het zien':`${cs.length} stereocentra; het beeld laat ze zien`}.`:'Geen enkel C-atoom heeft vier verschillende groepen.';}
   return esc(o.uitleg||'');
 }
 function resTekst(v,o){
   if(v.paar)return `A en B: ${o.t.toLowerCase()}`;
-  if(v.niveau==='herken')return `${v.m.stof}: ${o.t} ${o.t==='1'?'chiraal centrum':'chirale centra'}`;
+  if(v.niveau==='herken')return `${v.m.stof}: ${o.t} ${o.t==='1'?'stereocentrum':'stereocentra'}`;
   if(v.niveau==='prio')return `${v.m.stof}: ${o.t}`;
   return `${v.m.stof}: ${o.t}`;
 }
@@ -586,9 +586,9 @@ const WALK=[
   p:m=>K.isChiraal(m)
    ?'Houd je linker- en rechterhand voor een spiegel. Ze zijn elkaars spiegelbeeld, maar je kunt ze niet op elkaar leggen. Dit molecuul doet hetzelfde: hoe je het ook draait, het valt nooit samen met zijn spiegelbeeld. Een molecuul dat niet samenvalt met zijn spiegelbeeld heet <b>chiraal</b> (<i>chiral</i>). Chiraal is een eigenschap van het hele molecuul.'
    :'Dit molecuul valt wél samen met zijn spiegelbeeld: draai het spiegelbeeld en het past precies. Het is <b>niet chiraal</b> (<i>achiral</i>).'},
- {t:'Het chirale centrum',v:['alanine','butaan-2-ol','pentaan-3-ol'],beeld:{},
+ {t:'Het stereocentrum',v:['alanine','butaan-2-ol','pentaan-3-ol'],beeld:{},
   p:m=>{const c=cc();if(c==null)return 'Hier heeft geen enkel C-atoom vier verschillende groepen: aan het middelste C-atoom zit twee keer CH₂CH₃. Pentaan-3-ol is ook niet chiraal. Let op: er bestaan ook chirale moleculen zonder zo’n C-atoom. Die komen in dit lab niet voor.';
-   return `In alle chirale moleculen in dit lab komt de chiraliteit van een C-atoom met <b>vier verschillende groepen</b>. Zo’n C-atoom heet een <b>chiraal centrum</b> (<i>chirality center</i>) of asymmetrisch C-atoom. Het is één soort <b>stereocentrum</b>: verwissel je twee groepen, dan krijg je een andere stereo-isomeer. Hier: ${m.atomen[c].buren.map(i=>`<b>${gn(m,c,i)}</b>`).join(', ')}. Het chirale centrum is gekleurd.`;}},
+   return `In alle chirale moleculen in dit lab komt de chiraliteit van een C-atoom met <b>vier verschillende groepen</b>. Zo’n C-atoom is een <b>chiraliteitscentrum</b> (<i>chirality center</i>), een type stereocentrum: verwissel je twee groepen, dan krijg je een andere stereo-isomeer. Hier: ${m.atomen[c].buren.map(i=>`<b>${gn(m,c,i)}</b>`).join(', ')}. Het stereocentrum is gekleurd.`;}},
  {t:'Spiegelbeeldisomeren',v:['alanine','melkzuur'],beeld:{spiegel:true},
   p:m=>'Het molecuul en zijn spiegelbeeld zijn <b>enantiomeren</b> (spiegelbeeldisomeren). In een <b>achirale omgeving</b> gedragen ze zich hetzelfde: hetzelfde smeltpunt en kookpunt, en dezelfde oplosbaarheid in een gewoon oplosmiddel. In een <b>chirale omgeving</b> kunnen ze verschillen, bijvoorbeeld bij een enzym, een geur- of smaakreceptor of in een chiraal oplosmiddel. Ze draaien gepolariseerd licht evenveel, maar de andere kant op: (+) of (−). Dat heet <b>optische activiteit</b>; je meet de specifieke draaiing [α]. Of een stof (+) of (−) is, kun je niet afleiden uit R of S. Dat moet je meten.'},
  {t:'Prioriteit: het atoomnummer',v:['bcfm','alanine','2-chloorbutaan'],beeld:{prio:true},
@@ -671,7 +671,7 @@ function renderVrij(){
   const cs=centra();
   $('#left').innerHTML=`<section class="card"><div class="kop"><h2>Vrij proberen</h2>
       <details class="info"><summary aria-label="Wat doe je hier?"><span aria-hidden="true">?</span></summary><div>
-      <p>Een <b>chiraal centrum</b> (<span class="en">chirality center</span>) is een C-atoom met vier verschillende groepen. Het is één soort stereocentrum. Heeft een molecuul één chiraal centrum, dan passen het molecuul en zijn spiegelbeeld niet op elkaar, net als je linker- en rechterhand.</p>
+      <p>In dit lab zijn stereocentra C-atomen met vier verschillende groepen. Een meso-molecuul heeft stereocentra én is als geheel achiraal. Heeft een molecuul één stereocentrum, dan passen het molecuul en zijn spiegelbeeld niet op elkaar, net als je linker- en rechterhand.</p>
       <p><b>R of S:</b> geef de vier groepen een prioriteit (1 = hoogste atoomnummer). Kijk zo dat groep 4 van je af wijst. Gaat 1 → 2 → 3 met de klok mee, dan is het <b>R</b> (<i>rectus</i>). Tegen de klok in: <b>S</b> (<i>sinister</i>).</p></div></details></div>
     <p>Hier zijn geen opgaven en geen score. Kies een molecuul, draai het en onderzoek het stereocentrum.</p>
     <div class="pick"><div class="picklabel">Kies een molecuul <span>(${K.MOLECULEN.length} moleculen)</span></div>
@@ -680,7 +680,7 @@ function renderVrij(){
         <button type="button" class="btn sec" id="mvol" aria-label="Volgend molecuul">→</button></div>
       <p class="small" style="margin:.4em 0 0">${esc(d.en)}${d.uitleg?' · '+esc(d.uitleg):''}</p></div>
   </section>
-  ${c==null?`<section class="card"><h3>Geen chiraal centrum</h3><p>Geen enkel C-atoom heeft vier verschillende groepen. Dit molecuul is ook niet chiraal. Zet <b>Spiegelbeeld ernaast</b> aan en draai: het spiegelbeeld past precies op het origineel.</p>
+  ${c==null?`<section class="card"><h3>Geen stereocentrum</h3><p>Geen enkel C-atoom heeft vier verschillende groepen. Dit molecuul is ook niet chiraal. Zet <b>Spiegelbeeld ernaast</b> aan en draai: het spiegelbeeld past precies op het origineel.</p>
      <div class="actions"><button type="button" class="chipbtn" id="tSpiegel" aria-pressed="${S.spiegel}">Spiegelbeeld ernaast</button></div></section>`:`
   <section class="card step"><h3><span class="num">1</span>De vier groepen</h3>
     ${cs.length>1?`<div class="seg" role="group" aria-label="Kies het stereocentrum" style="margin-bottom:8px">${cs.map((x,k)=>`<button type="button" data-c="${k}" aria-pressed="${k===Math.min(S.centrum,cs.length-1)}">${centrumNaam(k)}</button>`).join('')}</div>`:''}

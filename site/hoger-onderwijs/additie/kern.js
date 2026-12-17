@@ -3,8 +3,8 @@
    Leerlijn: McMurry, Organic Chemistry (OpenStax), H7.7–7.11 en H8.1–8.6.
    Getest met: node --test bronnen/tests/additie.test.mjs
    Het alkeen wordt zo getekend dat C1 (links) het minst gesubstitueerde
-   C-atoom is. Markovnikov: H (of Br bij een bromohydrine, of B bij
-   hydroborering) gaat naar C1; de andere groep naar C2.
+   C-atoom is. H bij Markovnikov, Br bij een bromohydrine en B bij
+   hydroborering gaan naar C1. De andere groep gaat naar C2.
    De tekening is een zijaanzicht: boven en onder zijn de twee kanten van
    het vlak van de dubbele binding. Zo zie je syn en anti.
    ===================================================================== */
@@ -44,7 +44,7 @@ export const REAGENTIA=[
   {id:'h2',naam:'H₂, Pd/C',lang:'H₂ met Pd op koolstof',voegToe:['H','H'],regel:null,wijze:'syn',via:'metaaloppervlak',
     kort:'Katalytische hydrogenering op een metaaloppervlak: syn-additie (§8.6).'},
   {id:'bh3',naam:'1. BH₃  2. H₂O₂, OH⁻',lang:'BH₃ (in THF), daarna H₂O₂ en OH⁻',voegToe:['OH','H'],regel:'anti-Markovnikov',wijze:'syn',via:'vierring',
-    kort:'Hydroborering–oxidatie: in één stap, syn, B op het minst gesubstitueerde C (§8.5).'},
+    kort:'Hydroborering verloopt in één stap en is syn. Daarna vervangt oxidatie B door OH (§8.5).'},
 ];
 export const reagens=id=>REAGENTIA.find(r=>r.id===id);
 
@@ -197,16 +197,16 @@ function bh3(a){
   return [
     F(a,{extra:B0,bind:[['B','Bh1',1],['B','Bh2',1],['B','Hx',1]],cc:2,
       pijlen:[{van:['b','C1','C2'],naar:['a','B'],bocht:-.45},{van:['b','B','Hx'],naar:['a','C2'],bocht:-.5}],
-      tekst:`Stap 1. BH₃ nadert van boven. B gaat naar het minst gesubstitueerde C-atoom${a.sym?'':' (C1)'}: daar is de minste ruimte nodig.`}),
+      tekst:`Stap 1. BH₃ nadert van boven. ${a.sym?'De twee C-atomen zijn gelijkwaardig voor deze additie. B is hier links getekend.':'B gaat naar het minst gesubstitueerde C-atoom (C1), waar meer ruimte is.'}`}),
     F(a,{toe:{c1:'boven',c2:'boven'},extra:{B:A('B',[252,120]),Bh1:A('H',[210,98],{klein:true}),Bh2:A('H',[256,62],{klein:true}),Hx:A('H',[342,122])},
       bind:[['B','Bh1',1],['B','Bh2',1],['B','Hx',1,'stip'],['C1','B',1,'stip'],['C2','Hx',1,'stip']],cc:1,
-      tekst:'Stap 2. Overgangstoestand: een vierring. C–B en C–H vormen zich tegelijk, aan dezelfde kant. Er is géén carbokation.'}),
+      tekst:'Stap 2. Overgangstoestand: een vierring. C–B en C–H vormen zich tegelijk, aan dezelfde kant. '+(a.sym?'':' Het meer gesubstitueerde C-atoom draagt een gedeeltelijke positieve lading (δ+), die de alkylgroepen stabiliseren.')+' Er is geen vrij carbokation.'}),
     F(a,{toe:{c1:'boven',c2:'boven'},extra:{B:A('B',boven(C1)),Bh1:A('H',[212,90],{klein:true}),Bh2:A('H',[288,90],{klein:true}),Hx:A('H',boven(C2))},
       bind:[['B','Bh1',1],['B','Bh2',1],['C1','B',1],['C2','Hx',1]],
       tekst:'Stap 3. Een alkylboraan. B en H zitten aan dezelfde kant: syn-additie.'}),
     F(a,{toe:{c1:'boven',c2:'boven'},extra:{B:A('O',boven(C1)),Bh2:A('H',[288,90],{klein:true}),Hx:A('H',boven(C2))},
       bind:[['B','Bh2',1],['C1','B',1],['C2','Hx',1]],
-      tekst:`Stap 4 (samengevat). H₂O₂ en OH⁻ vervangen B door OH, op precies dezelfde plek. Product: ${PRODUCT[a.id].bh3.naam}. OH zit op het minst gesubstitueerde C: anti-Markovnikov.`}),
+      tekst:`Stap 4 (samengevat). H₂O₂ en OH⁻ vervangen B door OH, op precies dezelfde plek. Product: ${PRODUCT[a.id].bh3.naam}. ${a.sym?'':' OH zit op het minst gesubstitueerde C: anti-Markovnikov.'}`}),
   ];
 }
 

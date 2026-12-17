@@ -10,7 +10,7 @@
 import * as K from './kern.js';
 
 export const NIVEAUS=[
-  {id:'herken',titel:'Chiraal centrum herkennen',zin:'Zoek C-atomen met vier verschillende groepen.',vb:'Hoeveel chirale centra heeft butaan-2-ol?'},
+  {id:'herken',titel:'Chiraal centrum herkennen',zin:'Zoek C-atomen met vier verschillende groepen.',vb:'Hoeveel stereocentra heeft butaan-2-ol?'},
   {id:'prio',titel:'Prioriteiten',zin:'Zet de vier groepen in volgorde volgens de CIP-regels.',vb:'OH > CHO > CH₂OH > H'},
   {id:'rs3d',titel:'R of S in 3D',zin:'Kijk langs groep 4 en volg 1 → 2 → 3.',vb:'Draai het molecuul en bepaal R of S.'},
   {id:'wig',titel:'R of S uit een wig-streeptekening',zin:'Let op waar groep 4 staat: wig, streep of in het vlak.',vb:'Groep 4 op een wig? Draai om.'},
@@ -45,12 +45,12 @@ function vraagHerken(r){
   // C-atomen met vier enkele bindingen en hoogstens twee H's: kandidaten
   const kand=m.atomen.map((a,i)=>i).filter(i=>m.atomen[i].e==='C'&&m.atomen[i].buren.length===4&&m.atomen[i].buren.filter(y=>m.atomen[y].e==='H'&&!m.atomen[y].iso).length<=2);
   const beschrijf=c=>'C met '+m.atomen[c].buren.map(y=>naam(m,c,y)).join(', ');
-  const fout=c=>{const n=m.atomen[c].buren.map(y=>naam(m,c,y)),dub=n.find((x,i)=>n.indexOf(x)!==i);return `Dit C-atoom heeft twee keer ${dub}. Dan is het geen chiraal centrum.`;};
+  const fout=c=>{const n=m.atomen[c].buren.map(y=>naam(m,c,y)),dub=n.find((x,i)=>n.indexOf(x)!==i);return `Dit C-atoom heeft twee keer ${dub}. Dan is het geen stereocentrum.`;};
   const keuzes=schud(r,[...cs,...schud(r,kand.filter(c=>!cs.includes(c))).slice(0,Math.max(1,3-cs.length))]);
-  const welk={id:'welk',hulp:[0,1],vraag:'Welk C-atoom heeft vier verschillende groepen?',hint:'Schrijf bij elk C-atoom de vier groepen op. Zijn er twee gelijk, dan is het geen chiraal centrum.',
-    opties:[...keuzes.map(c=>cs.includes(c)?opt(beschrijf(c),true,'Vier verschillende groepen: een chiraal centrum.'):opt(beschrijf(c),false,fout(c))),
+  const welk={id:'welk',hulp:[0,1],vraag:'Welk C-atoom heeft vier verschillende groepen?',hint:'Schrijf bij elk C-atoom de vier groepen op. Zijn er twee gelijk, dan is het geen stereocentrum.',
+    opties:[...keuzes.map(c=>cs.includes(c)?opt(beschrijf(c),true,'Vier verschillende groepen: een stereocentrum.'):opt(beschrijf(c),false,fout(c))),
       cs.length?opt('Geen van deze',false,'Kijk nog eens: één van deze C-atomen heeft vier verschillende groepen.'):opt('Geen van deze',true,'Klopt: elk C-atoom heeft minstens twee gelijke groepen.')]};
-  const aantal={id:'aantal',vraag:'Hoeveel chirale centra heeft dit molecuul?',hint:'Een chiraal centrum is een C-atoom met vier verschillende groepen. Een CH₃- of CH₂-groep is het nooit.',
+  const aantal={id:'aantal',vraag:'Hoeveel stereocentra heeft dit molecuul?',hint:'Een stereocentrum is een C-atoom met vier verschillende groepen. Een CH₃- of CH₂-groep is het nooit.',
     opties:['0','1','2'].map(x=>opt(x,Number(x)===cs.length,Number(x)<cs.length?'Je mist er een. Kijk ook naar C-atomen in de keten met één H.':'Te veel. Heeft elk C-atoom dat je telt echt vier verschillende groepen?'))};
   return {niveau:'herken',d,m,centrum:null,beeld:{weergave:'3d',willekeurig:true},stappen:[welk,aantal]};
 }
@@ -145,7 +145,7 @@ function vraagVerband(r){
   b=draaiWillekeurig(b,r);if(r()<.5)a=draaiWillekeurig(a,r);
   const juist=K.verband(a,b);
   const T={identiek:'Identiek (dezelfde stof)',enantiomeren:'Enantiomeren',diastereomeren:'Diastereomeren',constitutie:'Constitutie-isomeren'};
-  const U={identiek:'Identiek kan alleen als alle chirale centra gelijk zijn (of het een mesovorm is).',enantiomeren:'Enantiomeren zijn elkaars spiegelbeeld: álle chirale centra zijn omgekeerd.',
+  const U={identiek:'Identiek kan alleen als alle stereocentra gelijk zijn (of het een mesovorm is).',enantiomeren:'Enantiomeren zijn elkaars spiegelbeeld: álle stereocentra zijn omgekeerd.',
     diastereomeren:'Diastereomeren hebben dezelfde atoomvolgorde, maar zijn geen spiegelbeelden.',constitutie:'Constitutie-isomeren hebben dezelfde formule, maar de atomen zitten in een andere volgorde.'};
   const zelfdeF=K.formule(a)===K.formule(b),zelfdeC=K.constitutie(a)===K.constitutie(b);
   return {niveau:'verband',m:a,paar:b,centrum:null,beeld:{weergave:'3d',paar:true},stappen:[
@@ -153,7 +153,7 @@ function vraagVerband(r){
       opties:[opt('Ja',zelfdeF,zelfdeF?`Klopt: allebei ${K.formule(a)}.`:''),opt('Nee',!zelfdeF,'Tel de atomen nog eens.')]},
     {id:'volgorde',hulp:[0,1],vraag:'Zitten de atomen in dezelfde volgorde aan elkaar?',hint:'Volg de keten: welk atoom zit waaraan vast? Draaien mag.',
       opties:[opt('Ja',zelfdeC,zelfdeC?'Klopt: het verschil zit dus alleen in de ruimtelijke bouw.':'Kijk waar de OH-groep of de vertakking zit.'),opt('Nee',!zelfdeC,zelfdeC?'Draai B: de atomen zitten in dezelfde volgorde.':'Klopt.')]},
-    {id:'verband',vraag:'Wat is het verband tussen A en B?',hint:'Bepaal R of S van elk chiraal centrum in A en B. Alles omgekeerd = enantiomeren; een deel omgekeerd = diastereomeren.',
+    {id:'verband',vraag:'Wat is het verband tussen A en B?',hint:'Bepaal R of S van elk stereocentrum in A en B. Alles omgekeerd = enantiomeren; een deel omgekeerd = diastereomeren.',
       opties:['identiek','enantiomeren','diastereomeren','constitutie'].map(x=>opt(T[x],x===juist,x===juist?'Klopt.':U[x]))},
   ],uitleg:{a:K.beschrijving(a).map(x=>x.rs).join(','),b:K.beschrijving(b).map(x=>x.rs).join(',')}};
 }
