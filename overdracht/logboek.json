@@ -8818,7 +8818,7 @@
   },
   {
     "id": "docentblok-drie-labs",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-17",
     "titel": "Drie scheikundelabs: informatie voor de docent",
     "omschrijving": "Scheidingsmethoden, Meten en eenheden en Atomen en ionen hebben onderaan een blok Voor de docent. Daar staat wat erin zit, hoe het lab nakijkt en hoe je rechtstreeks naar een onderdeel linkt.",
     "vak": "scheikunde",
@@ -8829,13 +8829,9 @@
     "prs": [
       1777
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "scheikunde/scheidingslab.html",
-      "scheikunde/meetlab.html",
-      "scheikunde/deeltjeslab.html"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie 6897efe33c43d4b8c394fff3036ed3769a35a96d, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "machten-van-10",
