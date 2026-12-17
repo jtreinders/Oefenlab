@@ -8897,5 +8897,25 @@
       "natuurkunde/meetinstrumenten/index.html",
       "natuurkunde/meetinstrumenten/kern.js"
     ]
+  },
+  {
+    "id": "onderzoeken-lab",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Onderzoeken",
+    "omschrijving": "Doe zelf onderzoek met een stuiterbal, een slinger, suiker en een heliumballon. Je metingen komen in een tabel en een grafiek. Probeer ook zes ballonproeven en leer hoe je een goede onderzoeksvraag maakt.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/onderzoeken/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1795
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/onderzoeken/index.html",
+      "natuurkunde/onderzoeken/kern.js"
+    ]
   }
 ]
