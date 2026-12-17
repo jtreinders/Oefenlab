@@ -147,7 +147,7 @@ with sync_playwright() as p:
             page.locator('#paar').select_option(pair)
             before=number(page.locator('#ph').inner_text())
             ref=page.evaluate("async pair=>(await import('./buffer-engine.js')).evaluate((await import('./buffer-engine.js')).createBuffer({pair}))",pair)
-            close(before,ref['pH'])
+            close(before,ref['pH'],.0051)  # het lab toont twee decimalen
             assert 'overige evenwichten ontbreken' not in page.locator('#live-formule').inner_text()
             assert page.locator('#structuur title').count()==1
             assert len(page.locator('#structuur-noot').inner_text())>40
@@ -163,7 +163,7 @@ with sync_playwright() as p:
             page.locator('#reset').click();close(number(page.locator('#ph').inner_text()),before)
             page.locator('#base').click();assert number(page.locator('#ph').inner_text())>before
             graph_ph=float(page.locator('#phgrafiek [data-marker=pH]').get_attribute('data-value'))
-            close(graph_ph,number(page.locator('#ph').inner_text()))
+            close(graph_ph,number(page.locator('#ph').inner_text()),.0051)
             assert page.locator('#phgrafiek [data-marker=pH]').get_attribute('data-x')=='1'
             page.locator('#water').click();assert 'nieuwe grafiekreeks' in page.locator('#experiment-feedback').inner_text()
             assert '250 mL' in page.locator('#hoeveelheid').inner_text()
@@ -181,7 +181,8 @@ with sync_playwright() as p:
         page.locator('#paar').select_option('carbonaat')
         assert 'CO₂(aq) + H₂CO₃' in page.locator('#live-formule').inner_text()
         assert 'schijnbare' in page.locator('#live-formule').inner_text()
-        page.locator('summary').filter(has_text='Vergelijk twee bufferparen').click()
+        page.locator('[data-buffer-view=grafieken]').click()  # de vergelijking staat onder de grafieken
+        page.locator('summary').filter(has_text='Vergelijk met een ander bufferpaar').click()
         page.locator('#vergelijk-paar').select_option('ammonium')
         assert 'Ammonium' in page.locator('#vergelijk-uitkomst').inner_text()
         assert page.locator('svg animate').count()==0
@@ -189,8 +190,9 @@ with sync_playwright() as p:
         # Text alternative and visible focus for all interactive elements.
         assert page.locator('#congrafiek-tekst').inner_text()
         assert page.locator('#phgrafiek-tekst').inner_text()
+        page.locator('[data-buffer-view=deeltjes]').click()
         page.locator('#zuur').focus();assert page.locator('#zuur').evaluate('(e)=>getComputedStyle(e).outlineWidth')=='3px'
-        back=page.locator('a').filter(has_text='Alle onderdelen').first
+        back=page.locator('a').filter(has_text='Terug naar Scheikunde').first
         assert back.count()==1
         assert 'scheikunde' in back.get_attribute('href')
         record(f'{label}: gekoppelde sliders tot 1 mol/L, invoerfouten, vergelijking, koolzuurtekst, reduced motion en teruglink')
@@ -219,5 +221,5 @@ with sync_playwright() as p:
     version=browser.version
     browser.close()
 OUT.mkdir(exist_ok=True)
-(OUT/'browser-resultaat.json').write_text(json.dumps({'date':datetime.now(timezone.utc).isoformat(),'browser':'Chromium '+version,'url':URL,'checks':checks,'passed':True,'limitations':['Geen fysieke apparaten, schermlezer, Firefox of WebKit','Statische visualisaties; er is geen bewegende animatie en dus geen pauzeknop nodig']},ensure_ascii=False,indent=2)+'\n')
+(OUT/'browser-resultaat.json').write_text(json.dumps({'date':datetime.now(timezone.utc).isoformat(),'browser':'Chromium '+version,'url':URL,'checks':checks,'passed':True,'limitations':['Geen fysieke apparaten, schermlezer, Firefox of WebKit','Getest met verminderde beweging; de bewegende deeltjes zelf zijn hier niet beoordeeld']},ensure_ascii=False,indent=2)+'\n')
 print(f'{len(checks)} browsercontrolegroepen geslaagd.')
