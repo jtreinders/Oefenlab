@@ -498,14 +498,19 @@ function contrast(foreground, background) {
     for(const item of catalog){
       // Test het gedeelde script met dezelfde URL en een neutrale pagina; bedien geen beschermd lab.
       await page.goto(url);
-      const result=await page.evaluate(({script,appUrl,siteRoot})=>{
+      // Een pagina kan haar vak zelf noemen met data-terug op <body>; neem die instelling over van de echte pagina.
+      const bestand=path.join(root,item.bestand.split(/[?#]/)[0].replace(/\/$/,'/index.html'));
+      const body=(fs.existsSync(bestand)?fs.readFileSync(bestand,'utf8'):'').match(/<body\b[^>]*>/)?.[0]||'';
+      const dataTerug=body.match(/\bdata-terug="([^"]*)"/)?.[1]||'';
+      const result=await page.evaluate(({script,appUrl,siteRoot,dataTerug})=>{
         const doc=document.implementation.createHTMLDocument('Teruglinktest');
+        if(dataTerug)doc.body.dataset.terug=dataTerug;
         const node=doc.createElement('script');node.src=siteRoot+'terug.js';
         Object.defineProperty(doc,'currentScript',{value:node});
         const sandboxWindow={};sandboxWindow.self=sandboxWindow;sandboxWindow.top=sandboxWindow;
         new Function('document','window','location',script)(doc,sandboxWindow,{href:appUrl});
         const a=doc.querySelector('a');return {href:a.href,text:a.textContent,label:a.getAttribute('aria-label')||a.title||''};
-      },{script:terug,appUrl:new URL(item.bestand,siteRoot).href,siteRoot});
+      },{script:terug,appUrl:new URL(item.bestand,siteRoot).href,siteRoot,dataTerug});
       // Teruglinks openen het vak van de app (#vak-<vak>) en noemen dat vak bij naam.
       assert.equal(result.href,siteRoot+'index.html#vak-'+encodeURIComponent(originalSubject(item)),item.titel);
       assert.match(result.text+' '+result.label,/Terug naar /,item.titel);
