@@ -158,6 +158,12 @@ function message(text) {
 function renderLesson() {
   const index = seen.get(active);
   const { steps } = active;
+  const [title, description, photo] = steps[index];
+  const photoHtml = photo ? `<figure class="praktijkfoto">
+    <img src="beelden/${photo.file}" width="${photo.width}" height="${photo.height}" alt="${photo.alt}" decoding="async">
+    <figcaption>${photo.caption}<small><a href="https://commons.wikimedia.org/wiki/File:${photo.source}">${photo.author}</a>
+    · <a href="https://creativecommons.org/licenses/by/${photo.license}/">CC BY ${photo.license}</a> · verkleind.</small></figcaption>
+  </figure>` : '';
   panel.innerHTML = `<section class="card pick"><h2>Uitleg</h2>${scenario()}</section>
     <section class="card walk" id="stappen">
       <h2 id="stapkop" tabindex="-1">Stap voor stap · ${active.title}</h2>
@@ -165,7 +171,7 @@ function renderLesson() {
       <div class="wdots" aria-label="Kies een stap">${steps.map(([title], i) => (
         `<button type="button" data-step="${i}" aria-label="Stap ${i + 1}: ${title}" ${i === index ? 'aria-current="step"' : ''}>${i + 1}</button>`
       )).join('')}</div>
-      <div class="wstep"><h3>${steps[index][0]}</h3><p>${steps[index][1]}</p></div>
+      <div class="wstep"><h3>${title}</h3><p>${description}</p>${photoHtml}</div>
       <div class="actions">
         <button type="button" class="btn sec" id="vorige" ${index === 0 ? 'disabled' : ''}>← Vorige</button>
         <button type="button" class="btn" id="volgende" ${index === steps.length - 1 ? 'disabled' : ''}>Volgende →</button>

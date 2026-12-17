@@ -101,3 +101,8 @@ h2[tabindex="-1"]:focus-visible { outline-offset: 4px; }
 @media (max-width: 520px) {
   .kaartlabels { display: none; }
 }
+
+.praktijkfoto{margin:12px 0 0}
+.praktijkfoto img{display:block;width:100%;height:auto;max-height:360px;object-fit:contain;object-position:left;border-radius:6px}
+.praktijkfoto figcaption{margin-top:8px;line-height:1.4}
+.praktijkfoto small{display:block;margin-top:4px}
