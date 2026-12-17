@@ -203,6 +203,9 @@ function meetvak(aantal, x, y, breedte, hoogte) {
 
 // Sterk uitvergroot membraan met een waterkanaal.
 export function membraan(plant, volume, bad) {
+  if (gebarsten(plant, volume)) {
+    return dichtbij({ plant, volume, bad, pijlen: false });
+  }
   const { binnen } = osmoseToestand(plant, volume, bad);
   const netto = richting(plant, volume, bad);
   const koppen = Array.from({ length: 10 }, (_, i) => 57 + 24 * i).filter(y => y < 128 || y > 191)

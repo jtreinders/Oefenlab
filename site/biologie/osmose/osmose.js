@@ -1,5 +1,5 @@
 // Lab Osmose: Vrij proberen (drie baden), Uitleg (stap voor stap) en Oefenen (leerpad op het model).
-import { baden as BADEN, badKort, beginVolume, celToestand, eindVolume, osmoseStap, osmoseToestand, richting, waterpotentiaal } from './model.js';
+import { baden as BADEN, badKort, beginVolume, celToestand, eindVolume, gebarsten, osmoseStap, osmoseToestand, richting, waterpotentiaal } from './model.js';
 import { baden as tekenBaden, beschrijf, dichtbij, membraan } from './beeld.js';
 import { niveaus } from './vragen.js';
 import { lessen } from './inhoud.js';
@@ -139,7 +139,7 @@ function vrijBeeld() {
   } else if (st.zicht === 'membraan') {
     const p = focusPaneel();
     toon({ beeld: membraan(p.plant, p.volume, p.bad), legenda: legendaTekst.membraan, metingen: metingenVan(p),
-      tekst: `<p><strong>${focusNaam()}.</strong> Water gaat in beide richtingen door het kanaal. De opgeloste stof blijft aan haar eigen kant.</p>` });
+      tekst: `<p><strong>${focusNaam()}.</strong> ${gebarsten(p.plant, p.volume) ? 'De cel is gebarsten. Het membraan houdt binnen en buiten niet meer gescheiden.' : 'Water gaat in beide richtingen door het kanaal. De opgeloste stof blijft aan haar eigen kant.'}</p>` });
   } else {
     tekenSpec({ soort: 'foto', foto: st.zicht === 'foto-turgor' ? 'turgor' : 'plasmolyse' });
   }
@@ -150,7 +150,7 @@ const focusNaam = () => (st.focus === 'eigen' ? `Eigen bad: ${nl(st.eigenBad)} m
 let timer = null;
 const stabiel = () => Object.keys(st.vol[st.cel]).every(k => {
   const v = st.vol[st.cel][k];
-  return Math.abs(osmoseStap(plant(), v, badVan(k)) - v) < 2e-4;
+  return osmoseStap(plant(), v, badVan(k)) === v;
 });
 function stap(aantal = 1) {
   const vol = st.vol[st.cel];

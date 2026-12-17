@@ -3,6 +3,7 @@
 export const beginVolume = 1;
 export const interneOsmolen = 300;
 export const zwelgrens = 1.5;
+const evenwichtsmarge = 0.1; // mOsm/L, ook voor de richting in het beeld
 
 export function osmoseToestand(plant, volume, bad) {
   const binnen = interneOsmolen / volume;
@@ -14,7 +15,7 @@ export function osmoseToestand(plant, volume, bad) {
 export function osmoseStap(plant, volume, bad) {
   if (!plant && volume >= zwelgrens) return zwelgrens;
   const { verschil } = osmoseToestand(plant, volume, bad);
-  const volgende = Math.abs(verschil) < 0.1 ? volume : volume + 0.00022 * verschil;
+  const volgende = Math.abs(verschil) < evenwichtsmarge ? volume : volume + 0.00022 * verschil;
   return plant ? volgende : Math.min(zwelgrens, volgende);
 }
 
@@ -46,7 +47,7 @@ export const gebarsten = (plant, volume) => !plant && volume >= zwelgrens;
 export function richting(plant, volume, bad) {
   if (gebarsten(plant, volume)) return 'geen';
   const { verschil } = osmoseToestand(plant, volume, bad);
-  if (Math.abs(verschil) < 3) return 'geen';
+  if (Math.abs(verschil) < evenwichtsmarge) return 'geen';
   return verschil > 0 ? 'in' : 'uit';
 }
 
