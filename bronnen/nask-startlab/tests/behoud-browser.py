@@ -13,7 +13,7 @@ with sync_playwright() as pw:
    page.goto(a.url+'/natuurkunde/nask-startlab/index.html')
    assert page.locator('#tab-uitleg').get_attribute('aria-selected')=='true'
    page.locator('#tab-oefen').click()
-   for m in 'ABCDE':
+   for m in 'ABDE':
     page.locator(f'[data-module="{m}"]').click();page.locator('#start-round').click()
     qid=page.locator('#content').get_attribute('data-question')
     if page.locator('#numeric').count():page.locator('#numeric').fill('1,')
@@ -37,7 +37,7 @@ with sync_playwright() as pw:
     const {exercise}=await import('./js/oefenen.js');
     const {QUESTIONS}=await import('./js/questions.js');
     const host=document.querySelector('#content');let tested=[];
-    for(const type of ['choice','identify','number','match','order']) {
+    for(const type of ['choice','number','match','order']) {
       const q=QUESTIONS.find(q=>q.type===type);
       let ui=exercise(host,q.module,()=>{}, {questions:[q],index:0,results:[],completed:null,order:type==='order'?[...q.answer].reverse():[],matches:[],numeric:'',feedback:'',imageHidden:true});
       if(type==='number')host.querySelector('input').value='1,';
@@ -51,8 +51,8 @@ with sync_playwright() as pw:
       if(JSON.stringify(before)!==JSON.stringify(after))throw Error('snapshot '+type);
       ui.destroy();tested.push(type);
     }
-    // Finish B/C/E rounds, revisit result, and ensure no duplicated writes.
-    for(const module of ['B','C','E']) {
+    // Finish B/E rounds, revisit result, and ensure no duplicated writes.
+    for(const module of ['B','E']) {
       const q=QUESTIONS.find(q=>q.module===(module==='E'?'B':module)&&q.type==='choice');
       let ui=exercise(host,module,()=>{}, {questions:[q],index:0,results:[],completed:null,selected:null,order:[],matches:[],numeric:'',feedback:'',imageHidden:true});
       host.querySelector(`[data-answer="${q.answer}"]`).click();host.querySelector('#hint').click();host.querySelector('#check').click();

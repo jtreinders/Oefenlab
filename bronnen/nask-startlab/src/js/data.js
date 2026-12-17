@@ -119,62 +119,6 @@ export const SENSES = [
   ["Je trui voelt zacht.", "voelen"],
   ["Thuis smaakt je appel zuur.", "proeven"],
 ];
-export const SMELL = [
-  "Alleen bij een geschikte stof en proef: vraag expliciete toestemming; houd afstand.",
-  "Volg de voorbereiding van de docent; houd je gezicht weg van de opening.",
-  "Wuif voorzichtig een beetje damp naar je neus.",
-  "Neem slechts een klein beetje lucht waar; adem niet diep in.",
-];
-export const SAFETY = [
-  {
-    name: "Rennen en duwen",
-    safe: false,
-    why: "Loop rustig en houd afstand. Anders kun je stoffen omstoten.",
-    tool: "lopen",
-  },
-  {
-    name: "Eten of drinken op de werkbank",
-    safe: false,
-    why: "Eet en drink niet in het practicumlokaal. Stoffen kunnen in je mond komen.",
-    tool: "eten",
-  },
-  {
-    name: "Los haar naast een brander",
-    safe: false,
-    why: "Bind lang haar vast voordat je begint. Haar kan vlam vatten.",
-    tool: "haar",
-  },
-  {
-    name: "Tas in de looproute",
-    safe: false,
-    why: "Houd de werkplek en looproutes vrij. Zet de tas op de afgesproken plek.",
-    tool: "tas",
-  },
-  {
-    name: "Spatten zonder veiligheidsbril",
-    safe: false,
-    why: "Draag bij spatgevaar een veiligheidsbril en volg de docent.",
-    tool: "bril",
-  },
-  {
-    name: "Stof proeven",
-    safe: false,
-    why: "Proef nooit practicumstoffen. Ze kunnen giftig zijn.",
-    tool: "proeven",
-  },
-  {
-    name: "Incident meteen melden",
-    safe: true,
-    why: "Waarschuw de docent direct. Volg de aanwijzingen en blijf rustig.",
-    tool: "docent",
-  },
-  {
-    name: "Voorzichtig werken met stoffen",
-    safe: true,
-    why: "Lees het etiket en volg de instructies. Ruik alleen met toestemming en door te wuiven.",
-    tool: "fles",
-  },
-];
 export const EMERGENCY = [
   [
     "brandblusser",

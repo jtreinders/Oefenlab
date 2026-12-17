@@ -8857,5 +8857,25 @@
       "natuurkunde/schaallab/index.html",
       "natuurkunde/schaallab/werkvormen.js"
     ]
+  },
+  {
+    "id": "veilig-werken-practicummateriaal",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Veilig werken en practicummateriaal",
+    "omschrijving": "Zoek acht gevaren in het practicumlokaal, leer de namen van glaswerk, bouw een opstelling en stel de gasbrander in. Dit deel stond eerst in Starten met NaSk en heeft nu een eigen lab.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/veilig-werken/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/veilig-werken/index.html",
+      "natuurkunde/veilig-werken/kern.js"
+    ]
   }
 ]

@@ -4,7 +4,6 @@ import { exercise } from "./oefenen.js";
 import { explanation } from "./uitleg.js";
 import { veranderlab } from "./veranderlab.js";
 import { onderzoekslab } from "./onderzoekslab.js";
-import { practicum } from "./practicum.js";
 import { meten } from "./meten.js";
 import { hoofdkeuzes } from "../../../gedeeld/hoofdkeuze.js";
 let tab = load("tab", "uitleg"),
@@ -39,8 +38,8 @@ function navigation() {
   $("#modules").innerHTML = Object.entries(MODULES)
     .filter(([m]) => tab === "oefen" || m !== "E")
     .map(
-      ([m, title]) =>
-        `<button type="button" class="module" data-module="${m}" aria-pressed="${module === m}"><strong>${m}. ${title}</strong><small>${progress[m]?.passed ? ((m==='A'||m==='B'||m==='C')?"✓ Rondescore behaald":"✓ Geslaagd") : progress[m] ? `Beste: ${progress[m].best}/${progress[m].total} zelfstandig` : "Nog geen ronde afgerond"}</small><progress value="${progress[m]?.best || 0}" max="${m === "E" ? 10 : 6}" aria-label="Voortgang ${title}"></progress></button>`,
+      ([m, title], i) =>
+        `<button type="button" class="module" data-module="${m}" aria-pressed="${module === m}"><strong>${i + 1}. ${title}</strong><small>${progress[m]?.passed ? ((m==='A'||m==='B')?"✓ Rondescore behaald":"✓ Geslaagd") : progress[m] ? `Beste: ${progress[m].best}/${progress[m].total} zelfstandig` : "Nog geen ronde afgerond"}</small><progress value="${progress[m]?.best || 0}" max="${m === "E" ? 10 : 6}" aria-label="Voortgang ${title}"></progress></button>`,
     )
     .join("");
   $$("[data-module]").forEach(
@@ -86,23 +85,20 @@ function render() {
         Object.values(LEARNING_GOALS).map((g) => [g.activity, g.title]),
       );
     if(module==='A')Object.assign(names,{classificeren:'Welke natuur onderzoek je?',materialen:'Van stof naar voorwerp',veranderlab:'NaSk-veranderlab'});
-    if(module==='C')Object.assign(names,{practicumbank:'Practicumbank',toepassingen:'Materiaal kiezen',veiligheid:'Veilig handelen',brander:'Brander onderzoeken'});
     if (!activities.some((a) => a.id === activity))
       activity =
         module === "A"
           ? "veranderlab"
           : module === "B"
             ? "onderzoek"
-            : module === "C"
-              ? "practicumbank"
-              : "aflezen";
+            : "aflezen";
     content.innerHTML = `<section class="ol-card"><label>Stap 1 – Kies een activiteit<select id="activity-select" data-hoofdkeuze="kaarten" data-keuzelabel="Activiteit kiezen">${activities.map((a) => `<option value="${a.id}" ${a.id === activity ? "selected" : ""}>${names[a.id]}</option>`).join("")}</select></label></section><div id="activity-host" style="margin-top:16px"></div>`;
     $("#activity-select").onchange = (e) => {
       activity = e.target.value;
       render();
     };
     hoofdkeuzes(content);
-    const f = { A: veranderlab, B: onderzoekslab, C: practicum, D: meten }[
+    const f = { A: veranderlab, B: onderzoekslab, D: meten }[
       module
     ];
     active = f($("#activity-host"), activity);
