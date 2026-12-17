@@ -27,6 +27,10 @@ for (const a of lijst) {
  assert.equal(!!resultaat, a.status==='goedgekeurd');
  if (a.categorie==='atoommodellen' && a.type==='vergelijking') assert.equal(!!resultaat,a.status==='goedgekeurd','Alleen expliciet goedgekeurde atoomvergelijkingen mogen worden geselecteerd');
 }
+// Starten met NaSk gebruikt een aantal goedgekeurde foto's als context; de lijst staat in de bron van dat lab.
+const naskKern = await import('../../bronnen/nask-startlab/src/kern.js');
+const naskFotos = new Set([...naskKern.FOTOS, naskKern.MATFOTO].map(f => f.foto));
+const naskGebruik = id => naskFotos.has(id) ? ['nask-startlab'] : [];
 // Issue #578: de nieuwe foto's staan in beheer tot hun beoordeling.
 const indampen = lijst.filter(a => a.categorie === 'scheidingsmethoden' && a.id.startsWith('indampen-'));
 assert.equal(indampen.length, 7);
@@ -79,7 +83,7 @@ const deel2 = [
 for (const [id,onderwerp,categorie] of deel2) {
  assert.equal(kies({id}).status,'goedgekeurd');
  assert.equal(kies({onderwerp,categorie,type:'foto'}).id,id);
- assert.deepEqual(kies({id}).gebruikt_in,['veiligheidsbril','practicumwerkplek-veilig'].includes(id)?['stoffenlab']:[]);
+ assert.deepEqual(kies({id}).gebruikt_in,['veiligheidsbril','practicumwerkplek-veilig'].includes(id)?['stoffenlab']:naskGebruik(id));
  for (const status of ['controle_nodig','afgekeurd']) {
   const gewijzigd=lijst.map(a=>a.id===id?{...a,status}:a);
   assert.equal(selecteerAfbeelding(gewijzigd,{id}),null);
@@ -94,7 +98,7 @@ for (const m of herstel.afbeeldingen) {
  const a=kies({id:m.id});
  assert.equal(a.status,'goedgekeurd');
  assert.equal(kies({onderwerp:a.onderwerp,categorie:a.categorie,type:a.type}).id,m.id);
- assert.deepEqual(a.gebruikt_in,[]);
+ assert.deepEqual(a.gebruikt_in,naskGebruik(a.id));
  const bytes=await readFile(new URL('../../site/'+a.pad,import.meta.url));
  const hash=createHash('sha256').update(bytes).digest('hex');
  assert.equal(hash,m.sha256);
@@ -120,7 +124,7 @@ for(const m of voorbereiding.bestanden){
  assert.match(a.goedkeuring,/11 november 2026/);
  assert.equal(a.bronstatus,m.status);
  assert.equal(a.bron_sha256,m.bron_sha256);
- assert.deepEqual(a.gebruikt_in,[]);
+ assert.deepEqual(a.gebruikt_in,naskGebruik(a.id));
  assert.deepEqual(a.geschikte_labs,[]);
  assert.equal(kies({id}).id,id);
  assert.equal(kies({onderwerp:a.onderwerp,categorie:a.categorie}).id,id);

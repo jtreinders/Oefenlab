@@ -1,170 +1,38 @@
-"""Echte UI-regressies. Start site/ op poort 8770; uitvoer/screenshots buiten checkout."""
-import argparse
-import json
-import time
-import shutil
-import tempfile
-from pathlib import Path
+#!/usr/bin/env python3
+"""Loopt Starten met NaSk echt door: vrij proberen, uitleg, rondes en geblokkeerde opslag, op drie breedtes."""
+import argparse, shutil
 from playwright.sync_api import sync_playwright, expect
-parser=argparse.ArgumentParser()
-parser.add_argument('--url',default='http://127.0.0.1:8770')
-parser.add_argument('--browser',default=shutil.which('chromium'))
-args=parser.parse_args()
-URL=args.url+'/natuurkunde/nask-startlab/index.html'
-OUT=Path(tempfile.gettempdir())/'nask-startlab-tests';OUT.mkdir(exist_ok=True)
-
-def check_width(page):
-    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'),page.locator('#content').inner_text()[:200]
-
-def goto_lab(page,m,activity):
-    page.locator('[data-tab="vrij"]').click()
-    page.locator(f'[data-module="{m}"]').click()
-    label=page.locator(f'#activity-select option[value="{activity}"]').inner_text()
-    page.get_by_role('group',name='Activiteit kiezen',exact=True).get_by_role('button',name=label,exact=True).click()
-    if activity=='veranderlab':page.locator('[data-predict="same"]').click();page.locator('[data-pause]').click()
-
-def three(page):
-    assert page.locator('.scene').count()==1
-    before=page.locator('.scene').bounding_box()
-    page.locator('.scene').evaluate("e=>e.dataset.frameIdentity='same-frame'")
-    page.locator('[data-mode="3d"]').click()
-    expect(page.locator('.stage-status')).to_contain_text('3D gereed',timeout=20000)
-    assert page.locator('canvas').count()==1
-    assert page.locator('.scene svg').count()==0
-    expect(page.locator('.scene')).to_have_attribute('data-frame-identity','same-frame')
-    after=page.locator('.scene').bounding_box()
-    assert abs(before['width']-after['width'])<1 and abs(before['height']-after['height'])<1
-    page.locator('[data-camera="left"]').click()
-    page.locator('.scene').focus();page.keyboard.press('ArrowRight')
-    page.locator('[data-mode="2d"]').click()
-    assert page.locator('canvas').count()==0
-    assert page.locator('.scene svg').count()==1
-
-with sync_playwright() as p:
-    browser=p.chromium.launch(executable_path=args.browser,args=['--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'])
-    page=browser.new_page(viewport={'width':1280,'height':900},locale='nl-NL')
-    errors=[];missing=[];external=[]
-    page.on('pageerror',lambda e:errors.append(str(e)))
-    page.on('response',lambda r:missing.append(r.url) if r.status>=400 else None)
-    page.on('request',lambda r:external.append(r.url) if not r.url.startswith((args.url,'data:','blob:','about:')) else None)
-    page.goto(URL)
-    expect(page.locator('#explain-title')).to_be_visible()
-    page.locator('[data-tab="uitleg"]').focus();page.keyboard.press('Home');expect(page.locator('[data-tab="vrij"]')).to_have_attribute('aria-selected','true');page.keyboard.press('End');expect(page.locator('[data-tab="oefen"]')).to_have_attribute('aria-selected','true')
-    assert page.locator('#back a').get_attribute('href').endswith('index.html#vak-natuurkunde')
-    page.screenshot(path=str(OUT/'hoofdscherm.png'),full_page=True)
-    # Elke uitlegstap en iedere activiteit, desktop én mobiel.
-    activities=page.evaluate("async()=> (await import('./js/learning-goals.js')).ACTIVITIES")
-    for width,height in [(1280,900),(390,800)]:
-        page.set_viewport_size({'width':width,'height':height})
-        page.locator('[data-tab="uitleg"]').click()
-        for module in 'AB':
-            page.locator(f'[data-module="{module}"]').click()
-            for n in range(page.locator('[data-explain-step]').count()):
-                page.locator(f'[data-explain-step="{n}"]').click();check_width(page)
-        for a in activities:
-            goto_lab(page,a['module'],a['id']);check_width(page)
-            if page.locator('[data-mode="3d"]').is_visible():three(page);check_width(page)
-        page.screenshot(path=str(OUT/f'mobiel-{width}.png'),full_page=True)
-    print('PASS alle 5 uitlegstappen/activiteiten, 2D/3D-schakelaars, toetsen en schermbreedtes')
-    page.set_viewport_size({'width':1280,'height':900})
-    goto_lab(page,'A','veranderlab')
-    for change in ['bevriezen','smelten','verdampen','verbranden','roesten']:
-        page.select_option('#change',change);page.locator('[data-predict="same"]').click();page.locator('[data-pause]').click();page.locator('[data-frame="1"]').click()
-        if change in ['bevriezen','smelten','verdampen']:three(page)
-        else:expect(page.locator('[data-mode="3d"]')).not_to_be_visible()
-    page.locator('[aria-label="Animatie afspelen"]').click();page.wait_for_timeout(200)
-    page.locator('[aria-label="Animatie pauzeren"]').click()
-    frozen=page.locator('.scene').inner_html();page.wait_for_timeout(150);assert frozen==page.locator('.scene').inner_html()
-    page.locator('[aria-label="Animatie opnieuw"]').click();assert frozen!=page.locator('.scene').inner_html()
-    beginning=page.locator('.scene').inner_html();page.locator('[aria-label="Animatie afspelen"]').click();page.wait_for_timeout(250);page.locator('[aria-label="Animatie pauzeren"]').click();assert beginning!=page.locator('.scene').inner_html()
-    print('PASS vijf stofveranderingen en afspelen/pauze/opnieuw, ook na herstart')
-    goto_lab(page,'B','onderzoek')
-    page.select_option('#research-question','length');page.select_option('#line-prediction',label='Onderste');page.locator('#predict-lines').click()
-    page.locator('#ruler-x').fill('160');page.locator('#ruler-y').fill('114');page.locator('#line-reading').fill('8');page.locator('#measure-line').click()
-    page.select_option('#line-row','1');page.locator('#ruler-y').fill('224');page.locator('#line-reading').fill('8');page.locator('#measure-line').click();page.select_option('#line-conclusion','same');page.locator('#conclude-lines').click();expect(page.locator('#research-feedback')).to_contain_text('Goed')
-    page.locator('[data-investigation="temperature"]').click();page.select_option('#temp-prediction',index=1);page.locator('#start-temp').click();page.locator('#move-hands').click();page.locator('#measure-temp').click();page.locator('#temp-reading').fill('25');page.locator('#save-temp').click();page.select_option('#temp-conclusion','measure');page.locator('#conclude-temp').click();expect(page.locator('#research-feedback')).to_contain_text('Goed')
-    print('PASS beide complete onderzoeken met voorspelling, meting en conclusie')
-    # Practicum, ruiken en proeven staan sinds 17-12-2026 in natuurkunde/veilig-werken; het lab verwijst ernaar.
-    expect(page.locator('a[href="../veilig-werken/index.html"]')).to_be_visible();assert page.locator('[data-module="C"],[data-module="D"]').count()==0;expect(page.locator('a[href="../meetinstrumenten/index.html"]')).to_be_visible()
-    # Complete rondes via de echte UI; interne vraag-ID koppelt aan de onafhankelijke bank.
-    bank=page.evaluate("async()=> (await import('./js/questions.js')).QUESTIONS")
-    by_id={q['id']:q for q in bank}
-    def answer_question(q,allow_3d=True):
-        if q['type']=='number':page.fill('#numeric',str(q['answer']).replace('.',','))
-        elif q['type']=='match':
-            for n,a in enumerate(q['answer']):page.select_option(f'[data-match="{n}"]',a)
-        elif q['type']=='order':
-            for pos,text in enumerate(q['answer']):
-                while True:
-                    rows=page.locator('.order-row span').all_text_contents()
-                    current=next(i for i,s in enumerate(rows) if s.split('. ',1)[-1]==text)
-                    if current==pos:break
-                    page.locator(f'[data-up="{current}"]').click()
-        else:
-            if q['type']=='identify':
-                page.locator('[data-pick="'+q['answer']+'"]').click()
-                expect(page.locator('[data-answer="'+q['answer']+'"]')).to_have_attribute('aria-pressed','true')
-                if allow_3d:three(page)
-            page.locator('[data-answer="'+q['answer']+'"]').click()
-        page.locator('#check').click();expect(page.locator('#question-feedback')).to_contain_text('Goed');page.locator('#next').click()
-    types=set()
-    page.evaluate('window.__nativeRandom=Math.random;Math.random=()=>0.9999')
-    for round_index,module in enumerate('ABE'):
-        page.evaluate('Math.random=()=>'+'0.9999')
-        page.locator('[data-tab="oefen"]').click();page.locator(f'[data-module="{module}"]').click();page.locator('#start-round' if page.locator('#start-round').count() else '#new-round').click()
-        for n in range(10 if module=='E' else 6):
-            q=by_id[page.locator('#content').get_attribute('data-question')];types.add(q['type']);answer_question(q)
-        expect(page.locator('#content')).to_contain_text('✓ Geslaagd')
-    assert {'choice','number','order','match'} <= types,types
-    page.evaluate('Math.random=window.__nativeRandom')
-    page.reload();stored=page.evaluate("JSON.parse(localStorage.getItem('nask-startlab-progress'))");assert all(stored[m]['passed'] for m in 'ABE')
-    # Hint → goed antwoord wordt geen zelfstandig punt.
-    page.locator('[data-module="A"]').click();page.locator('#start-round').click();page.locator('#hint').click()
-    for n in range(6):answer_question(by_id[page.locator('#content').get_attribute('data-question')])
-    expect(page.locator('#content')).to_contain_text('5 van 6 zelfstandig goed')
-    print('PASS drie volledige rondes (22 vragen), scores, hints en voortgang na herladen')
-    # Fout → sterkere hint → zelfstandig antwoord blijft leerlingactie.
-    page.locator('#new-round').click()
-    q=by_id[page.locator('#content').get_attribute('data-question')]
-    if q['type'] in ['choice','identify']:
-        wrong=next(x for x in q['options'] if x!=q['answer'])
-        for n in range(2):
-            page.locator('[data-answer="'+wrong+'"]').click();page.locator('#check').click();expect(page.locator('#question-feedback')).to_contain_text('Nog niet goed')
-        answer_question(q)
-    # Wisselen tijdens een lopende animatie en traag laden mag geen dubbel beeld maken.
-    race=browser.new_page(viewport={'width':1280,'height':900})
-    race.on('pageerror',lambda e:errors.append(str(e)))
-    race.route('**/js/view3d.js',lambda route:(time.sleep(.3),route.continue_()))
-    race.goto(URL);goto_lab(race,'A','veranderlab')
-    race.locator('[aria-label="Animatie afspelen"]').click()
-    race.locator('[data-mode="3d"]').click()
-    expect(race.locator('.stage-status')).to_contain_text('3D gereed',timeout=20000)
-    assert race.locator('.scene canvas').count()==1
-    assert race.locator('.scene svg').count()==0
-    race.locator('[aria-label="Animatie pauzeren"]').click()
-    race.locator('[data-mode="2d"]').click()
-    assert race.locator('.scene svg').count()==1
-    race.close()
-    print('PASS omschakelen tijdens animatie en traag 3D-laden: één kader en geen dubbel beeld')
-    # Reduced motion + blocked localStorage + WebGL unavailable.
-    context=browser.new_context(viewport={'width':390,'height':800},reduced_motion='reduce')
-    context.add_init_script("Object.defineProperty(window, 'localStorage', {get(){throw new DOMException('Blocked','SecurityError')}}); const original=HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext=function(type,...args){if(type.includes('webgl'))return null;return original.call(this,type,...args);};")
-    fallback=context.new_page();fallback.on('pageerror',lambda e:errors.append(str(e)));fallback.goto(URL);goto_lab(fallback,'A','veranderlab');fallback.locator('[data-mode="3d"]').click();expect(fallback.locator('.stage-status')).to_contain_text('3D is niet beschikbaar');expect(fallback.locator('.scene svg')).to_be_visible();check_width(fallback)
-    fallback.locator('[data-tab="oefen"]').click();fallback.locator('#start-round').click();expect(fallback.locator('#check')).to_be_visible()
-    assert fallback.evaluate("matchMedia('(prefers-reduced-motion: reduce)').matches")
-    original_page=page;page=fallback
-    for n in range(6):answer_question(by_id[page.locator('#content').get_attribute('data-question')],False)
-    expect(page.locator('#content')).to_contain_text('Opslaan is niet beschikbaar')
-    page=original_page;context.close()
-    assert not errors,errors
-    assert not missing,missing
-    assert not external,external
-    print('PASS WebGL-fallback, reduced motion, geblokkeerde opslag; geen JS-fouten, 404’s of externe verzoeken')
-    browser.close()
-
-# Gerichte ronde-1-controles en screenshots horen bij dezelfde browserregressies.
-import subprocess, sys
-subprocess.run([sys.executable, str(Path(__file__).with_name('nieuw-vak-browser.py')), '--url', args.url, '--out', str(OUT/'ronde1')], check=True)
-subprocess.run([sys.executable, str(Path(__file__).with_name('onderzoeken-browser.py')), '--url', args.url, '--out', str(OUT/'ronde2'), *(['--browser', args.browser] if args.browser else [])], check=True)
-
-subprocess.run([sys.executable,str(Path(__file__).with_name('behoud-browser.py')),'--url',args.url,*(['--browser',args.browser] if args.browser else [])],check=True)
+p = argparse.ArgumentParser(); p.add_argument('--url', default='http://127.0.0.1:8770'); p.add_argument('--browser', default=shutil.which('chromium'))
+a = p.parse_args(); URL = a.url + '/natuurkunde/nask-startlab/index.html'; fout = []
+def smal(q, waar):
+    n = q.evaluate('document.documentElement.scrollWidth-innerWidth')
+    assert n <= 0, f'{waar}: {n}px te breed'
+def ronde(q, voor=False):
+    for n in range(6):
+        for _ in range(8):
+            if q.locator('#verder').count(): break
+            if voor: q.click('#voor')
+            else: q.locator('.step:not(.done) [data-v]:not(:disabled)').first.click()
+        q.click('#verder')
+    expect(q.locator('#rtitel')).to_be_visible()
+with sync_playwright() as pw:
+    b = pw.chromium.launch(executable_path=a.browser)
+    for breed, blok in [(1280, False), (390, False), (320, True)]:
+        c = b.new_context(viewport={'width': breed, 'height': 850}, reduced_motion='no-preference' if breed == 1280 else 'reduce'); q = c.new_page()
+        q.on('pageerror', lambda e: fout.append(str(e)))
+        q.on('request', lambda r: None if r.url.startswith((a.url, 'data:')) else fout.append(r.url))
+        if blok: q.add_init_script("Object.defineProperty(window,'localStorage',{get(){throw new Error('dicht')}})")
+        q.goto(URL); expect(q.locator('[data-tab=vrij]')).to_have_attribute('aria-selected', 'true'); expect(q.locator('#route li')).to_have_count(5); expect(q.locator('#stage img')).to_be_visible(); smal(q, 'start')
+        q.click('#vrij [data-q="0"][data-a="nat"]'); expect(q.locator('#vrij')).to_contain_text('Niet goed'); q.click('#vrij [data-q="0"][data-a="bio"]'); expect(q.locator('#vrij')).to_contain_text('Goed!')
+        q.select_option('#doe', 'materiaal'); q.click('[data-m=hout]'); expect(q.locator('#vrij')).to_contain_text('Dit past niet'); q.click('[data-m=staal]'); expect(q.locator('#vrij')).to_contain_text('Dit past.'); smal(q, 'materiaal')
+        q.select_option('#doe', 'verandering'); q.select_option('#vk', 'roesten'); q.click('[data-j=nieuw]'); q.click('#vspeel'); expect(q.locator('#vrij')).to_contain_text('Goed voorspeld', timeout=9000); smal(q, 'verandering')
+        for o in ['vak', 'materiaal', 'verandering']:
+            q.click('[data-tab=uitleg]'); q.select_option('#ondkies', o)
+            while q.locator('#wvol').is_enabled(): q.click('#wvol'); smal(q, 'uitleg')
+        q.click('[data-tab=oefen]')
+        for o in ['vak', 'materiaal', 'verandering', 'mix']:
+            q.click(f'[data-start={o}]'); smal(q, o); ronde(q, voor=o == 'mix'); q.click('#terug')
+        q.goto(URL + '?onderdeel=verandering&tab=oefen'); expect(q.locator('.qhead')).to_contain_text('nieuwe stof')
+        c.close(); print('PASS', breed, 'opslag dicht' if blok else '')
+    b.close()
+assert not fout, fout

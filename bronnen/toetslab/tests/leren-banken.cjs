@@ -11,7 +11,9 @@ const site=path.resolve(__dirname,'../../../site');
 const lees=bestand=>fs.readFileSync(path.join(site,bestand),'utf8');
 const html=lees('toetslab/toetslab.html');
 const BANKEN={'nederlands-grammatica':'nederlands','nederlands-grammatica-2':'nederlands','nederlands-spelling':'nederlands','nederlands-spelling-2':'nederlands','nederlands-stijl':'nederlands','nederlands-woordenschat':'nederlands','nederlands-lezen':'nederlands','nederlands-fictie':'nederlands','engels-grammatica':'engels','frans-grammatica':'frans','duits-grammatica':'duits',
-  'geluid':'natuurkunde','ecosystemen':'biologie','hoeken-meten':'wiskunde','bevolking':'aardrijkskunde','motoren':'techniek','atoombouw':'hoger-onderwijs','stereochemie':'hoger-onderwijs','quantummechanica':'natuurkunde','titreren':'scheikunde','schakelingen':'natuurkunde','evenwicht':'scheikunde','metalen':'scheikunde','ontleden':'scheikunde','broeikaseffect':'scheikunde','energie-bij-reacties':'scheikunde','reactiesnelheid-vwo':'scheikunde','spectrum':'natuurkunde','isotopen':'scheikunde','aromatische-substitutie':'hoger-onderwijs','logische-schakelingen':'techniek','elektromotoren':'techniek','constructies':'natuurkunde','stoom-en-warmte':'techniek','voortplanting':'biologie','cellen':'biologie','hydrauliek':'techniek','overbrengingen':'techniek','warmtepomp':'techniek','plc':'techniek','lassen':'techniek','conformaties':'hoger-onderwijs','reactiemechanismen':'hoger-onderwijs','spectroscopie':'hoger-onderwijs','additie':'hoger-onderwijs','construeren':'wiskunde','gassen':'natuurkunde','materiaaleigenschappen':'natuurkunde','rekenen-met-letters':'wiskunde','bindingen':'scheikunde','chemisch-rekenen-vwo':'scheikunde','zuren-basen-vwo':'scheikunde','naamgeving':'scheikunde','reactiemechanismen-vwo':'scheikunde','materialen':'scheikunde','zouten-vwo':'scheikunde','analyse':'scheikunde','organische-reacties':'scheikunde','industriele-chemie':'scheikunde','polymeren':'scheikunde','biochemie':'scheikunde','redox':'scheikunde','rekenen-getallen':'wiskunde','rekenen-toepassen':'wiskunde'};
+  'geluid':'natuurkunde','ecosystemen':'biologie','hoeken-meten':'wiskunde','bevolking':'aardrijkskunde','motoren':'techniek','atoombouw':'hoger-onderwijs','stereochemie':'hoger-onderwijs','quantummechanica':'natuurkunde','titreren':'scheikunde','schakelingen':'natuurkunde','evenwicht':'scheikunde','metalen':'scheikunde','ontleden':'scheikunde','broeikaseffect':'scheikunde','energie-bij-reacties':'scheikunde','reactiesnelheid-vwo':'scheikunde','spectrum':'natuurkunde','isotopen':'scheikunde','aromatische-substitutie':'hoger-onderwijs','logische-schakelingen':'techniek','elektromotoren':'techniek','constructies':'natuurkunde','stoom-en-warmte':'techniek','voortplanting':'biologie','cellen':'biologie','hydrauliek':'techniek','overbrengingen':'techniek','warmtepomp':'techniek','plc':'techniek','lassen':'techniek','conformaties':'hoger-onderwijs','reactiemechanismen':'hoger-onderwijs','spectroscopie':'hoger-onderwijs','additie':'hoger-onderwijs','construeren':'wiskunde','gassen':'natuurkunde','materiaaleigenschappen':'natuurkunde','rekenen-met-letters':'wiskunde','bindingen':'scheikunde','chemisch-rekenen-vwo':'scheikunde','zuren-basen-vwo':'scheikunde','naamgeving':'scheikunde','reactiemechanismen-vwo':'scheikunde','materialen':'scheikunde','zouten-vwo':'scheikunde','analyse':'scheikunde','organische-reacties':'scheikunde','industriele-chemie':'scheikunde','polymeren':'scheikunde','biochemie':'scheikunde','redox':'scheikunde','rekenen-getallen':'wiskunde','rekenen-toepassen':'wiskunde','nask-start':'natuurkunde'};
+// Oefentoets bij vier NaSk-labs; die labs hebben (nog) geen knop Zo leer je dit.
+const ZONDER_LEREN=new Set(['nask-start']);
 const TAAL=['nederlands','engels','frans','duits'];
 const aanwezig=Object.keys(BANKEN).filter(id=>fs.existsSync(path.join(site,'toetslab/banken',id+'.vragen.js')));
 
@@ -63,7 +65,7 @@ for(const id of aanwezig){
       assert(bank.leerdoelen.some(l=>l.id===q.ld),q.id);gebruikt.add(q.ld);
       assert(['R','T1','T2','I'].includes(q.rtti),q.id);
       assert(q.uitleg,q.id);
-      assert(['mc','mm','jo','koppel','woord','getal','volgorde'].includes(q.type),q.id+' type '+q.type);
+      assert(['mc','mm','jo','koppel','woord','getal','volgorde','open'].includes(q.type),q.id+' type '+q.type);
       if(q.type==='volgorde')assert(q.items.length>1&&new Set(q.items).size===q.items.length,q.id+': volgorde');
       if(q.opts)assert.equal(new Set(q.opts).size,q.opts.length,q.id);
       if(q.type==='mm')assert(q.a.length>1&&q.a.every(i=>i>=0&&i<q.opts.length),q.id);
@@ -85,6 +87,7 @@ for(const id of aanwezig){
   test(id+': goed antwoord geeft de volle punten, leeg 0',()=>{
     const {bank,run}=laad(id);const score=run('score');
     for(const q of bank.vragen){
+      if(q.type==='open')continue; // de leerling kijkt zelf na
       assert.equal(score(q,goed(q)).pt,q.p||1,q.id);
       assert.equal(score(q,null).pt,0,q.id);
       // Accenten en umlauts tellen mee: zonder accent is het antwoord fout.
@@ -100,7 +103,7 @@ for(const id of aanwezig){
     assert.equal(new Set(qs.map(q=>q.ld)).size,bank.leerdoelen.length);
   });
 
-  test(id+': Zo leer je dit gebruikt alle leerdoelen van deze bank',()=>{
+  if(!ZONDER_LEREN.has(id))test(id+': Zo leer je dit gebruikt alle leerdoelen van deze bank',()=>{
     const ctx={window:{}};vm.createContext(ctx);vm.runInContext(lees('leren/labs.js'),ctx);
     const labs=ctx.window.LEREN_LABS.filter(l=>l.banken.some(b=>b.bank===id));
     assert(labs.length>=1,'minstens één lab');
