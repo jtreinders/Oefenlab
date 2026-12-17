@@ -452,7 +452,7 @@ function renderVrij(){
   const o=ONDERDELEN[VI][0]; bewaar('onderdeel',o);
   let inhoud='';
   if(o==='brander') inhoud=`<label class="small" for="vl"><b>Luchtschijf</b></label><input type="range" id="vl" min="0" max="100" value="${VB.lucht*100}">
-    <label class="small" for="vg"><b>Gaskraan</b></label><input type="range" id="vg" min="0" max="100" value="${VB.gas*100}">
+    <label class="small" for="vg"><b>Gasregelknop</b></label><input type="range" id="vg" min="0" max="100" value="${VB.gas*100}">
     <div class="ctlrij"><button type="button" class="btn sec" id="vlab" aria-pressed="${VB.labels}">Namen van de onderdelen</button></div>
     <div class="fb info" id="vfb" aria-live="polite"></div>`;
   if(o==='driehoek') inhoud=`<p>Een brander brandt alleen als alle drie de verbrandingsvoorwaarden er zijn. Neem er één weg en kijk wat er gebeurt.</p>

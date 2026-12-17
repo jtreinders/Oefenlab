@@ -76,7 +76,7 @@
     <summary>Voor de docent: inhoud, model en links</summary>
     <p><b>Inhoud.</b> Vijf onderdelen voor de onderbouw: gevaren en handelen (ook ruiken en proeven), zes veiligheidsmiddelen, dertien soorten practicummateriaal, materiaal kiezen met vijf opstellingen en de gasbrander. Gevarensymbolen en de chemiekaart staan bij <a href="../../scheikunde/stoffenlab.html">Stoffen</a>.</p>
     <p><b>Geen veiligheidsinstructie.</b> Het lab oefent herkennen en kiezen. De regels van je school en je eigen uitleg gaan voor. Er staat bewust geen aansteekinstructie voor de brander in. Ook vervangt het geen instructie voor brand of eerste hulp.</p>
-    <p><b>Model van de brander.</b> Er zijn drie vlamstanden. De luchtregelring staat dicht (geel), half open (blauw) of ver open (ruisend). Een echte vlam verandert geleidelijk. De onderdelen en namen horen bij een Teclubrander; een bunsenbrander ziet er anders uit.</p>
+    <p><b>Model van de brander.</b> Er zijn drie vlamstanden. De luchtschijf staat dicht (geel), half open (blauw) of ver open (ruisend). Een echte vlam verandert geleidelijk. De onderdelen en namen horen bij een Teclubrander; een bunsenbrander ziet er anders uit.</p>
     <p><b>Nakijken.</b> Een ronde heeft 6 vragen; 5 foutloos is beheerst. Na de eerste fout volgt een aanwijzing, na de tweede het antwoord met uitleg. <i>Doe alles voor</i> telt niet als foutloos. Voortgang blijft op het apparaat van de leerling.</p>
     <p><b>Rechtstreeks linken.</b> Zet achter het adres bijvoorbeeld <code>?onderdeel=brander</code> of <code>?onderdeel=materiaal&amp;tab=oefen</code>. Onderdelen: veilig, middelen, materiaal, kiezen, brander. Werkvormen: vrij, uitleg, oefen.</p>
     <p><b>Beeld.</b> Eigen tekeningen. De foto's en realistische beelden komen uit de afbeeldingenbank van Oefenlab.</p>
@@ -126,7 +126,7 @@ function toon(b,bar=''){
     else if(b.k==='nummers')st.innerHTML=branderNummers(b.id);
     else if(b.k==='brander'){st.innerHTML='<div class="vlamvak"></div>';vlam=maakBrander(st.firstChild,{lucht:b.lucht,gas:b.gas,labels:!!b.labels});}
   }
-  if(b.k==='brander'&&b.geheim)vlam.svg.setAttribute('aria-label',`Gasbrander. Luchtregelring ${b.lucht<.25?'dicht':b.lucht<.7?'half open':'ver open'}. ${b.gas<=.02?'Er is geen vlam':`De vlam is ${vlamSoort(b.lucht,b.gas)==='geel'?'geel':'blauw'}`}.`);
+  if(b.k==='brander'&&b.geheim)vlam.svg.setAttribute('aria-label',`Gasbrander. Luchtschijf ${b.lucht<.25?'dicht':b.lucht<.7?'half open':'ver open'}. ${b.gas<=.02?'Er is geen vlam':`De vlam is ${vlamSoort(b.lucht,b.gas)==='geel'?'geel':'blauw'}`}.`);
   const vb=$('#vbar');vb.innerHTML=(b.k==='brander'?'<button type="button" class="chipbtn" id="pauze"></button>':'')+bar;vb.hidden=!vb.innerHTML;
   const pz=$('#pauze');if(pz){const zet=()=>{pz.textContent=PAUZE?'Verder':'Pauzeren';pz.setAttribute('aria-pressed',String(PAUZE));};zet();pz.onclick=()=>{PAUZE=!PAUZE;klok.zet(PAUZE);zet();};}
   return st;
@@ -209,13 +209,13 @@ function vrijKiezen(){
   $('#oleeg').onclick=()=>{V.gekozen[o.id]=[];V.opfb=null;vrijKiezen();};
 }
 const standTekst=(v,w)=>v<.05?w==='gas'?'dicht':'helemaal dicht':v<.25?'een klein beetje open':v<.7?'ongeveer half open':'ver open';
-const schuiven=(l,g,uit='')=>`<label class="schuif">Gasregelaar: <b id="gt">${standTekst(g,'gas')}</b><input type="range" id="gas" min="0" max="100" value="${Math.round(g*100)}" aria-valuetext="${standTekst(g,'gas')}" ${uit}></label><label class="schuif">Luchtregelring: <b id="lt">${standTekst(l)}</b><input type="range" id="lucht" min="0" max="100" value="${Math.round(l*100)}" aria-valuetext="${standTekst(l)}" ${uit}></label>`;
+const schuiven=(l,g,uit='')=>`<label class="schuif">Gasregelknop: <b id="gt">${standTekst(g,'gas')}</b><input type="range" id="gas" min="0" max="100" value="${Math.round(g*100)}" aria-valuetext="${standTekst(g,'gas')}" ${uit}></label><label class="schuif">Luchtschijf: <b id="lt">${standTekst(l)}</b><input type="range" id="lucht" min="0" max="100" value="${Math.round(l*100)}" aria-valuetext="${standTekst(l)}" ${uit}></label>`;
 function koppelSchuiven(fn){const f=()=>{const g=+$('#gas').value/100,l=+$('#lucht').value/100;$('#gt').textContent=standTekst(g,'gas');$('#lt').textContent=standTekst(l);$('#gas').setAttribute('aria-valuetext',standTekst(g,'gas'));$('#lucht').setAttribute('aria-valuetext',standTekst(l));fn(l,g);};$('#gas').oninput=f;$('#lucht').oninput=f;}
 function vrijBrander(){
   const zetBeeld=()=>{toon({k:'brander',lucht:V.lucht,gas:V.gas,labels:V.labels},`<button type="button" class="chipbtn" id="vnamen" aria-pressed="${V.labels}">Namen</button>`);$('#vnamen').onclick=()=>{V.labels=!V.labels;zetBeeld();$('#vnamen').focus();};
     const v=VLAMMEN[vlamSoort(V.lucht,V.gas)];caption(v.naam,v.gebruik);};
   $('#vrij').innerHTML=`<section class="card"><h2>Stel de brander in</h2>${schuiven(V.lucht,V.gas)}<div class="choices">${[['geel',.05,.6],['blauw',.5,.7],['ruisend',.95,.8],['uit',.5,0]].map(([k,l,g])=>`<button type="button" class="chipbtn" data-l="${l}" data-g="${g}">${VLAMMEN[k].naam}</button>`).join('')}</div></section>
-    <section class="card"><h3>Onderzoek het zelf</h3><label for="voorsp">Voorspel eerst: wat doet <b>meer lucht</b> als het gas gelijk blijft?</label><select id="voorsp"><option value="">Kies (mag je ook overslaan)</option>${[['a','De vlam wordt blauwer en heter'],['b','De vlam wordt geler'],['c','De vlam gaat uit']].map(([v,t])=>`<option value="${v}" ${V.voorspel===v?'selected':''}>${t}</option>`).join('')}</select><div class="actions"><button type="button" class="btn sec" id="proef">▶ Draai de luchtregelring open</button></div><div id="pfb" aria-live="polite"></div></section>`;
+    <section class="card"><h3>Onderzoek het zelf</h3><label for="voorsp">Voorspel eerst: wat doet <b>meer lucht</b> als het gas gelijk blijft?</label><select id="voorsp"><option value="">Kies (mag je ook overslaan)</option>${[['a','De vlam wordt blauwer en heter'],['b','De vlam wordt geler'],['c','De vlam gaat uit']].map(([v,t])=>`<option value="${v}" ${V.voorspel===v?'selected':''}>${t}</option>`).join('')}</select><div class="actions"><button type="button" class="btn sec" id="proef">▶ Draai de luchtschijf open</button></div><div id="pfb" aria-live="polite"></div></section>`;
   koppelSchuiven((l,g)=>{V.lucht=l;V.gas=g;clearInterval(speel);speel=null;zetBeeld();});
   const naSet=()=>{$('#gas').value=Math.round(V.gas*100);$('#lucht').value=Math.round(V.lucht*100);$('#gt').textContent=standTekst(V.gas,'gas');$('#lt').textContent=standTekst(V.lucht);};
   $$('#vrij [data-l]').forEach(b=>b.onclick=()=>{stopSpeel();V.lucht=+b.dataset.l;V.gas=+b.dataset.g;naSet();zetBeeld();});

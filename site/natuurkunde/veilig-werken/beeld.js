@@ -205,7 +205,7 @@ export function opstelling(id,gekozen=[],label=''){
 }
 
 /* ---------- brander met nummers (onderdelen) ---------- */
-export const BRANDERPUNT={schoorsteen:[109,190,158,180],luchtregelring:[68,287,26,276],gasregelaar:[60,308,16,316],gasslang:[172,312,186,284],voet:[48,338,14,352]};
+export const BRANDERPUNT={schoorsteen:[109,190,158,180],luchtschijf:[68,287,26,276],gasregelknop:[60,308,16,316],gasslang:[172,312,186,284],voet:[48,338,14,352]};
 export function branderNummers(gemarkeerd=''){
   const s=branderSVG({lucht:.5,gas:0,los:true});
   return tekening(s+Object.entries(BRANDERPUNT).map(([id,[a,b,x,y]],i)=>p(`M${a} ${b}L${x} ${y}`,'none',ink,1.2)+el(x,y,10,10,id===gemarkeerd?'#c2410c':'#fff',ink,1.4)+`<text x="${x}" y="${y+4.4}" text-anchor="middle" font-size="12.5" font-weight="700" fill="${id===gemarkeerd?'#fff':ink}">${i+1}</text>`).join(''),'Gasbrander met vijf genummerde onderdelen','-10 130 220 235');
