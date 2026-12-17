@@ -26,6 +26,10 @@ window.SITE = {
                plant, blad, wereldbol, grafiek, boek, ster
 
    Een vak of onderwerp zonder onderdelen wordt niet getoond.
+
+   - tussenpagina  (mag weg) de onderdelen van dit onderwerp staan niet los op de startpagina,
+                   maar op deze pagina. Zoeken vindt ze wel. Draai na een wijziging
+                   python3 bronnen/tussenpaginas/bouw.py (besluit JT 17-12-2026).
    --------------------------------------------------------------------- */
 window.VAKKEN = [
   { id: "wiskunde", naam: "Wiskunde", kleur: "#1d4fd8", onderwerpen: [
@@ -129,35 +133,36 @@ window.VAKKEN = [
   { id: "nederlands", naam: "Nederlands", kleur: "#9f1239", onderwerpen: [
     { id: "lezen", naam: "Lezen", icoon: "boek" },
     { id: "grammatica", naam: "Grammatica", icoon: "boek" },
-    { id: "woordsoorten", naam: "Woordsoorten", icoon: "boek" },
-    { id: "zinsdelen", naam: "Zinsdelen", icoon: "boek" },
-    { id: "werkwoordspelling", naam: "Werkwoordspelling", icoon: "boek" },
-    { id: "spelling", naam: "Spelling", icoon: "boek" },
-    { id: "formuleren", naam: "Formuleren", icoon: "boek" },
-    { id: "stijl", naam: "Woorden en stijl", icoon: "boek" },
+    { id: "schrijven", naam: "Spelling en stijl", icoon: "boek" },
+    { id: "woordsoorten", naam: "Woordsoorten", icoon: "boek", tussenpagina: "nederlands/overzicht/woordsoorten.html" },
+    { id: "zinsdelen", naam: "Zinsdelen", icoon: "boek", tussenpagina: "nederlands/overzicht/zinsbouw.html" },
+    { id: "werkwoordspelling", naam: "Werkwoordspelling", icoon: "boek", tussenpagina: "nederlands/overzicht/werkwoorden.html" },
+    { id: "spelling", naam: "Spelling", icoon: "boek", tussenpagina: "nederlands/overzicht/spelling.html" },
+    { id: "formuleren", naam: "Formuleren", icoon: "boek", tussenpagina: "nederlands/overzicht/formuleren-en-stijl.html" },
+    { id: "stijl", naam: "Woorden en stijl", icoon: "boek", tussenpagina: "nederlands/overzicht/formuleren-en-stijl.html" },
     { id: "spreken", naam: "Spreken en luisteren", icoon: "boek" },
     { id: "nt2", naam: "Nederlands als tweede taal", icoon: "boek" }
   ]},
   { id: "engels", naam: "Engels", kleur: "#be185d", onderwerpen: [
     { id: "grammatica", naam: "Grammatica", icoon: "boek" },
-    { id: "werkwoorden", naam: "Werkwoorden", icoon: "boek" },
-    { id: "woordsoorten", naam: "Woordsoorten", icoon: "boek" },
-    { id: "zinsbouw", naam: "Zinsbouw", icoon: "boek" },
+    { id: "werkwoorden", naam: "Werkwoorden", icoon: "boek", tussenpagina: "engels/overzicht/grammatica.html" },
+    { id: "woordsoorten", naam: "Woordsoorten", icoon: "boek", tussenpagina: "engels/overzicht/grammatica.html" },
+    { id: "zinsbouw", naam: "Zinsbouw", icoon: "boek", tussenpagina: "engels/overzicht/grammatica.html" },
     { id: "literatuur", naam: "Literatuur", icoon: "boek" },
     { id: "spreken", naam: "Spreken en luisteren", icoon: "boek" }
   ]},
   { id: "frans", naam: "Frans", kleur: "#3730a3", onderwerpen: [
     { id: "grammatica", naam: "Grammatica", icoon: "boek" },
-    { id: "werkwoorden", naam: "Werkwoorden", icoon: "boek" },
-    { id: "woordsoorten", naam: "Woordsoorten", icoon: "boek" },
-    { id: "zinsbouw", naam: "Zinsbouw", icoon: "boek" },
+    { id: "werkwoorden", naam: "Werkwoorden", icoon: "boek", tussenpagina: "frans/overzicht/grammatica.html" },
+    { id: "woordsoorten", naam: "Woordsoorten", icoon: "boek", tussenpagina: "frans/overzicht/grammatica.html" },
+    { id: "zinsbouw", naam: "Zinsbouw", icoon: "boek", tussenpagina: "frans/overzicht/grammatica.html" },
     { id: "spreken", naam: "Spreken en luisteren", icoon: "boek" }
   ]},
   { id: "duits", naam: "Duits", kleur: "#4d7c0f", onderwerpen: [
     { id: "grammatica", naam: "Grammatica", icoon: "boek" },
-    { id: "werkwoorden", naam: "Werkwoorden", icoon: "boek" },
-    { id: "woordsoorten", naam: "Woordsoorten", icoon: "boek" },
-    { id: "zinsbouw", naam: "Zinsbouw", icoon: "boek" },
+    { id: "werkwoorden", naam: "Werkwoorden", icoon: "boek", tussenpagina: "duits/overzicht/grammatica.html" },
+    { id: "woordsoorten", naam: "Woordsoorten", icoon: "boek", tussenpagina: "duits/overzicht/grammatica.html" },
+    { id: "zinsbouw", naam: "Zinsbouw", icoon: "boek", tussenpagina: "duits/overzicht/grammatica.html" },
     { id: "spreken", naam: "Spreken en luisteren", icoon: "boek" }
   ]}
 ];
@@ -643,6 +648,30 @@ window.ONDERDELEN = [
   },
 
   {
+    vak: "nederlands", onderwerp: "grammatica",
+    titel: "Grammatica: werkwoorden", soort: "Overzicht", schooltype: "beide", bouw: "onderbouw",
+    tekst: "Persoonsvorm, verleden tijd, voltooid deelwoord en meer. Kies één onderwerp.", zoektekst: "Alle onderwerpen over werkwoorden en werkwoordspelling op een rij. Elk onderwerp heeft een eigen lab.",
+    plaatje: "img/nederlands-overzicht-werkwoorden.jpg",
+    bestand: "nederlands/overzicht/werkwoorden.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "grammatica",
+    titel: "Grammatica: woordsoorten", soort: "Overzicht", schooltype: "beide", bouw: "onderbouw",
+    tekst: "Zelfstandig naamwoord, lidwoord, voorzetsel en meer. Kies één woordsoort.", zoektekst: "Alle woordsoorten op een rij. Elke woordsoort heeft een eigen lab.",
+    plaatje: "img/nederlands-overzicht-woordsoorten.jpg",
+    bestand: "nederlands/overzicht/woordsoorten.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "grammatica",
+    titel: "Grammatica: zinsbouw", soort: "Overzicht", schooltype: "beide", bouw: "onderbouw",
+    tekst: "Onderwerp, gezegde, voorwerpen en samengestelde zinnen. Kies één onderwerp.", zoektekst: "Alle zinsdelen en soorten zinnen op een rij. Elk onderwerp heeft een eigen lab.",
+    plaatje: "img/nederlands-overzicht-zinsbouw.jpg",
+    bestand: "nederlands/overzicht/zinsbouw.html"
+  },
+
+  {
     vak: "nederlands", onderwerp: "woordsoorten",
     titel: "Zelfstandig naamwoord", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "Klik de zelfstandige naamwoorden aan in echte zinnen. Met uitleg, hints en drie niveaus.",
@@ -899,11 +928,27 @@ window.ONDERDELEN = [
   },
 
   {
-    vak: "nederlands", onderwerp: "spelling",
+    vak: "nederlands", onderwerp: "schrijven",
     titel: "Spelling, grammatica en stijl: alles", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "Spelling, werkwoordspelling en formuleren in één lab. Kies een onderdeel en oefen.", zoektekst: "Alle onderdelen van spelling, werkwoordspelling en formuleren in één lab: kies een onderdeel, bekijk de uitleg en oefen in drie stappen.",
     plaatje: "img/nederlands-spelling.jpg",
     bestand: "nederlands/spelling/index.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "schrijven",
+    titel: "Spelling per onderwerp", soort: "Overzicht", schooltype: "beide", bouw: "onderbouw",
+    tekst: "D of t, meervouden, hoofdletters, leestekens en meer. Kies één onderwerp.", zoektekst: "Alle onderwerpen over spelling op een rij. Elk onderwerp heeft een eigen lab.",
+    plaatje: "img/nederlands-overzicht-spelling.jpg",
+    bestand: "nederlands/overzicht/spelling.html"
+  },
+
+  {
+    vak: "nederlands", onderwerp: "schrijven",
+    titel: "Formuleren en stijl", soort: "Overzicht", schooltype: "beide", bouw: "onderbouw",
+    tekst: "Verwijswoorden, zinsopbouw, beeldspraak, stijlfiguren en meer. Kies één onderwerp.", zoektekst: "Alle onderwerpen over formuleren, woorden en stijl op een rij. Elk onderwerp heeft een eigen lab.",
+    plaatje: "img/nederlands-overzicht-formuleren-en-stijl.jpg",
+    bestand: "nederlands/overzicht/formuleren-en-stijl.html"
   },
 
   {
@@ -2743,6 +2788,14 @@ window.ONDERDELEN = [
   },
 
   {
+    vak: "engels", onderwerp: "grammatica",
+    titel: "Grammatica per onderwerp", soort: "Overzicht", schooltype: "beide", bouw: "onderbouw",
+    tekst: "Kies één onderwerp: werkwoorden, woordsoorten of zinsbouw.", zoektekst: "Alle onderwerpen van de Engelse grammatica op een rij: werkwoorden, woordsoorten en zinsbouw. Elk onderwerp heeft een eigen lab.",
+    plaatje: "img/engels-overzicht-grammatica.jpg",
+    bestand: "engels/overzicht/grammatica.html"
+  },
+
+  {
     vak: "engels", onderwerp: "werkwoorden",
     titel: "to be: am, is, are", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "Am, is of are? Klik aan, kies en typ de goede vorm in Engelse zinnen.",
@@ -2895,6 +2948,14 @@ window.ONDERDELEN = [
   },
 
   {
+    vak: "frans", onderwerp: "grammatica",
+    titel: "Grammatica per onderwerp", soort: "Overzicht", schooltype: "beide", bouw: "onderbouw",
+    tekst: "Kies één onderwerp: werkwoorden, woordsoorten of zinsbouw.", zoektekst: "Alle onderwerpen van de Franse grammatica op een rij: werkwoorden, woordsoorten en zinsbouw. Elk onderwerp heeft een eigen lab.",
+    plaatje: "img/frans-overzicht-grammatica.jpg",
+    bestand: "frans/overzicht/grammatica.html"
+  },
+
+  {
     vak: "frans", onderwerp: "woordsoorten",
     titel: "Lidwoorden: le, la, les, un, une, des", soort: "Lab", schooltype: "beide", bouw: "onderbouw",
     tekst: "Le, la, l’ of les? Un, une of des? Oefen de Franse lidwoorden in drie stappen.",
@@ -3028,6 +3089,14 @@ window.ONDERDELEN = [
     tekst: "Alle onderdelen van de Duitse grammatica in één lab. Kies een onderdeel en oefen.", zoektekst: "Alle onderdelen van de Duitse grammatica in één lab: kies een onderdeel, bekijk de uitleg en oefen in drie stappen.",
     plaatje: "img/duits-grammatica.jpg",
     bestand: "duits/grammatica/index.html"
+  },
+
+  {
+    vak: "duits", onderwerp: "grammatica",
+    titel: "Grammatica per onderwerp", soort: "Overzicht", schooltype: "beide", bouw: "onderbouw",
+    tekst: "Kies één onderwerp: werkwoorden, woordsoorten of zinsbouw.", zoektekst: "Alle onderwerpen van de Duitse grammatica op een rij: werkwoorden, woordsoorten en zinsbouw. Elk onderwerp heeft een eigen lab.",
+    plaatje: "img/duits-overzicht-grammatica.jpg",
+    bestand: "duits/overzicht/grammatica.html"
   },
 
   {

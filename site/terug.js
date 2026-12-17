@@ -34,6 +34,21 @@
   var vaknaam = { nederlands: 'Nederlands', rekenen: 'Rekenen', wiskunde: 'Wiskunde', natuurkunde: 'Natuurkunde', scheikunde: 'Scheikunde', biologie: 'Biologie', aardrijkskunde: 'Aardrijkskunde', geschiedenis: 'Geschiedenis', 'lichamelijke-opvoeding': 'Lichamelijke opvoeding', engels: 'Engels', frans: 'Frans', duits: 'Duits', toetslab: 'Oefentoetsen', presentatielab: 'Presentaties', 'hoger-onderwijs': 'Hoger onderwijs', techniek: 'Techniek', proefjes: 'Proefjes', maatschappijleer: 'Maatschappijleer' }[map];
   var terugtekst = vaknaam ? 'Terug naar ' + vaknaam : 'Terug naar alle vakken';
 
+  // Kwam je van een pagina met tegels (startpagina, tussenpagina)? Dan ga je daarheen terug,
+  // en gedeeld/plek.js zet je op dezelfde plek. Alleen in dit tabblad; er wordt niets verstuurd.
+  try {
+    var pad = location.href.split('#')[0].slice(start.length).replace(/(^|\/)index\.html(?=$|\?)/, '$1');
+    var via = rest && ((JSON.parse(sessionStorage.getItem('oefenlab_plek')) || {}).via || {})[pad];
+    var doel = via && new URL(start + via.url).href;
+    if (doel && doel.indexOf(start) === 0) {
+      a.href = doel.replace(start, via.url.charAt(0) === '#' || !via.url ? start + 'index.html' : start);
+      terugtekst = 'Terug naar ' + via.naam;
+      a.addEventListener('click', function () {
+        try { sessionStorage.setItem('oefenlab_terug', JSON.stringify({ url: via.url, tijd: Date.now() })); } catch (e) { /* geen opslag */ }
+      });
+    }
+  } catch (e) { /* geen opslag: gewone link naar het vak */ }
+
   var balk = document.querySelector('#bar .name');   // Schakelingenlab: knop in de onderbalk
   var wrap = document.querySelector('.wrap');        // gewone pagina's: regel boven de titel
   var plek = script.getAttribute('data-plek');
