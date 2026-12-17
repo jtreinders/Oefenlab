@@ -24,7 +24,7 @@
   </header>
   <p id="simulatie-startmelding" role="status">De kaart wordt geladen. Laad de pagina opnieuw als dit bericht blijft staan.</p>
   <main>
-    <div class="layout">
+    <div class="layout" id="werkblad">
       <div>
         <div class="card gebiedkaart">
           <div class="kop">
@@ -37,6 +37,12 @@
             </div></details>
           </div>
           <div class="seg" role="group" aria-labelledby="gebied-kop" id="gebieden"></div>
+          <div id="deelkeus" hidden>
+            <label class="veld" for="deel">Provincie of eiland
+              <select id="deel"></select>
+            </label>
+            <p class="small" id="deeluitleg" hidden>Deze eilanden horen bij het Koninkrijk der Nederlanden, maar zijn geen provincies. Bonaire, Sint Eustatius en Saba zijn bijzondere gemeenten van Nederland. Aruba, Curaçao en Sint Maarten zijn landen binnen het Koninkrijk.</p>
+          </div>
         </div>
         <div class="left" id="vrij" role="tabpanel" aria-labelledby="tab-vrij"></div>
         <div class="left" id="oefen" role="tabpanel" aria-labelledby="tab-oefen" hidden></div>
@@ -54,6 +60,7 @@
             ga met Tab naar de kaart en gebruik + en − en de pijltjestoetsen. Met 0 staat de kaart weer passend.</p></div></details>
           </div>
           <button type="button" class="chipbtn" id="namen" aria-pressed="false">Namen verbergen</button>
+          <button type="button" class="chipbtn" id="volscherm" aria-pressed="false">Volledig scherm</button>
         </div>
         <figcaption class="caption" id="caption" aria-live="polite"></figcaption>
       </figure>

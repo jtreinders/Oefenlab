@@ -621,8 +621,81 @@ def wereld(ne, data):
     }
 
 
+# ---------- Caribisch deel van het Koninkrijk ----------
+def caribisch(ne, data):
+    K = 10000
+    kader = box(-80, 5, -54, 24)
+    def gb(code):
+        g = shape(lees(data, f'geoboundaries-{code}.geojson')[0]['geometry'])
+        return unary_union([d for d in polygonen(g) if d.area > 4e-6])
+    klein = json.loads((data / 'saba-statia.json').read_text())
+    sxm = shape(lees(data, 'sint-maarten.geojson')[0]['geometry']).buffer(0)
+    smf = shape(json.loads((data / 'saint-martin.geojson').read_text())['geometry']).buffer(0).difference(sxm)
+    bes = gb('BES')
+    geo = {'Aruba': gb('ABW'), 'Bonaire': bes, 'Curaçao': gb('CUW'), 'Sint Maarten': sxm,
+           'Saba': shape(klein['Saba']), 'Sint Eustatius': shape(klein['Sint Eustatius'])}
+    # eerst de pixelranden licht afronden, dan vereenvoudigen
+    geo = {n: simpel_vlak(g.buffer(0.0002).buffer(-0.0002), 0.00025) for n, g in geo.items()}
+    smf = simpel_vlak(smf.buffer(0.0002).buffer(-0.0002), 0.00025)
+    eigen = unary_union(list(geo.values()) + [smf])
+    buren = [g.buffer(0) for _, g in ne.landen('10m').values()]
+    buren = [g.intersection(kader) for g in buren if g.intersects(kader)]
+    # de grove Natural Earth-versie van dezelfde eilanden weglaten
+    buren = [d for g in buren for d in polygonen(g) if not d.intersects(eigen.buffer(0.02))]
+
+    items, lijsten, paren = [], [], []
+    for eiland, (feit, plekken) in namen.EILANDEN.items():
+        eid = 'ei-' + slug(eiland)
+        g = geo[eiland]
+        it = item(eid, eiland, 'provincies', 'vlak', vlakken(g, K, 1e-7), anker_vlak(g), feit, namen.EILAND_ALIAS.get(eiland))
+        items.append(it)
+        ids = []
+        for naam, soort, x, y, pf in plekken:
+            if naam != 'Lac Bay' and g.distance(Point(x, y)) > 0.004:
+                raise SystemExit(f'{naam} ligt niet op {eiland}')
+            laag = {'hoofd': 'hoofdsteden', 'plaats': 'plaatsen'}.get(soort, 'gebieden')
+            pl = item(f'cp-{slug(eiland)}-{slug(naam)}', naam, laag, 'punt', [x, y], [x, y], pf, namen.EILANDPLEK_ALIAS.get(naam))
+            pl['prov'] = eid
+            pl['bij'] = eiland
+            if soort == 'berg':
+                pl['teken'] = 'berg'
+            items.append(pl)
+            ids.append(pl['id'])
+            if soort == 'hoofd':
+                paren.append([eid, pl['id']])
+        w, z, o, n = unary_union([g] + [Point(p[2], p[3]) for p in plekken]).bounds
+        m = max(o - w, n - z) * .06
+        lijsten.append({'id': 'el-' + slug(eiland), 'naam': eiland, 'provincie': eid,
+                        'bereik': [round(v, 3) for v in (w - m, z - m, o + m, n + m)], 'items': ids})
+    eilanden = [p[0] for p in paren]
+    hoofd = [p[1] for p in paren]
+    land = unary_union(buren + [eigen])
+    grens = lijnstukken(samen([geo['Sint Maarten'].boundary.intersection(smf.buffer(0.0012))]).simplify(0.0003), K)
+    return {
+        'gebied': {'id': 'caribisch', 'naam': 'Caribisch deel van het Koninkrijk', 'bereik': [-70.8, 10.6, -62.2, 18.8],
+                   'relief': None, 'k': K},
+        'land': vlakken(land, K, 1e-7),
+        'grenzen': grens,
+        'meren': [],
+        'items': items,
+        'lijsten': [
+            {'id': 'eilanden', 'naam': 'De zes eilanden', 'items': eilanden},
+            {'id': 'hoofdplaatsen', 'naam': 'Hoofdsteden en hoofdplaatsen', 'items': hoofd},
+        ] + lijsten,
+        'koppels': [{'id': 'eiland-hoofdplaats', 'naam': 'Eiland en hoofdplaats', 'soortA': 'eiland', 'soortB': 'hoofdplaats', 'paren': paren,
+                     'lijsten': ['eilanden', 'hoofdplaatsen']}],
+        'weg': {},
+        'laagnamen': {'provincies': 'Eilanden', 'hoofdsteden': 'Hoofdsteden en hoofdplaatsen', 'plaatsen': 'Plaatsen',
+                      'gebieden': 'Bergen en bijzondere plekken'},
+        'bijschriften': [{'naam': n, 'anker': [x, y]} for n, x, y in namen.CARIB_BIJSCHRIFT],
+    }
+
+
 # ---------- schrijven ----------
 KOP = {
+    'caribisch': 'Caribisch deel van het Koninkrijk: Aruba, Bonaire en Curaçao (geoBoundaries, CC BY 4.0), Sint Maarten (VROMI via HDX, '
+                 'CC BY-IGO), Saint-Martin (geo.api.gouv.fr, Licence Ouverte), Saba en Sint Eustatius (ESA WorldCover 2021, CC BY 4.0), '
+                 'plaatsen (GeoNames, CC BY 4.0), buurlanden (Natural Earth, publiek domein).',
     'nederland': 'Nederland: provincies, plaatsen, meren en Afsluitdijk (Kadaster/PDOK, CC BY 4.0), gemeenten, buurten, streken '
                  'en water (CBS/PDOK, CC BY 4.0), natuurgebieden (RVO/PDOK, publiek domein), vaarwegen (Rijkswaterstaat/PDOK), '
                  'buurlanden en zeeën (Natural Earth 1:10m, publiek domein).',
@@ -638,7 +711,7 @@ def js(w):
 def schrijf(d):
     g = d['gebied']
     k = g['k']
-    relief = {'bestand': g['relief'][0], 'bereik': g['relief'][1]}
+    relief = {'bestand': g['relief'][0], 'bereik': g['relief'][1]} if g['relief'] else None
     gebied = {'id': g['id'], 'naam': g['naam'], 'bereik': g['bereik'], 'relief': relief}
     tekst = (f'// {KOP[g["id"]]}\n'
              '// Gemaakt met bronnen/topografie/bouw.py. Niet met de hand aanpassen.\n'
@@ -654,7 +727,8 @@ def schrijf(d):
              f'export const lijsten = {js(d["lijsten"])};\n'
              f'export const koppels = {js(d["koppels"])};\n'
              f'export const weggelaten = {js(d["weg"])};\n'
-             + (f'export const laagnamen = {js(d["laagnamen"])};\n' if d.get('laagnamen') else ''))
+             + (f'export const laagnamen = {js(d["laagnamen"])};\n' if d.get('laagnamen') else '')
+             + (f'export const bijschriften = {js(d["bijschriften"])};\n' if d.get('bijschriften') else ''))
     return UIT / f'data-{g["id"]}.js', tekst
 
 
@@ -667,7 +741,7 @@ def main():
     ne = NE(data)
     fout = False
     totaal = 0
-    for maak in (nederland, europa, wereld):
+    for maak in (nederland, caribisch, europa, wereld):
         pad, tekst = schrijf(maak(ne, data))
         totaal += len(tekst.encode())
         if a.check:

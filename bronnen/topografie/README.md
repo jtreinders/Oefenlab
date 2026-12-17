@@ -12,7 +12,7 @@ python3 bronnen/topografie/bouw.py --data /pad/buiten/de/repo/topobron --check  
 node --test bronnen/topografie/tests/model.test.mjs
 ```
 
-Nodig: Python 3 met `shapely` 2.1 of nieuwer, `numpy` en `pyproj`, en node 22. De downloads komen in een eigen map buiten de repository.
+Nodig: Python 3 met `shapely` 2.1 of nieuwer, `numpy`, `pyproj` en (alleen voor `haal.py`) `rasterio`, en node 22. De downloads komen in een eigen map buiten de repository.
 
 ## Bronnen en licenties
 
@@ -27,6 +27,11 @@ Nodig: Python 3 met `shapely` 2.1 of nieuwer, `numpy` en `pyproj`, en node 22. D
 | Twente, Zeeuws-Vlaanderen, Rijnmond | PDOK, CBS Gebiedsindelingen 2024 (COROP) | CC BY 4.0 |
 | De Biesbosch en de Veluwe | PDOK, RVO Nationale Parken en Natura 2000 | publiek domein |
 | Rivieren en kanalen in Nederland | PDOK, Rijkswaterstaat Nationaal Wegenbestand Vaarwegen | CC0 |
+| Aruba, Bonaire, Curaçao: kust | geoBoundaries (Sentinel-2) | CC BY 4.0 |
+| Sint Maarten | ministerie VROMI via HDX (`cod-ab-sxm`) | CC BY-IGO |
+| Saint-Martin (Frans) | geo.api.gouv.fr | Licence Ouverte |
+| Saba en Sint Eustatius: kust | ESA WorldCover 10 m, 2021 | CC BY 4.0 |
+| Plaatsen op de eilanden | GeoNames, overgenomen in `EILANDEN` in `namen.py` | CC BY 4.0 |
 | Reliëf | kopie van `site/geschiedenis/relief-*.webp` (Natural Earth Shaded Relief) | publiek domein |
 
 Geen OpenStreetMap, Geofabrik, lesmethode of atlas.
@@ -52,8 +57,11 @@ Geen OpenStreetMap, Geofabrik, lesmethode of atlas.
 - **Basislijst**: de Nederlandse plekken uit de basislijst topografie van Cito en KNAG (2008), `BASIS_PLAATSEN` in `namen.py`.
   **Extra plaatsen** per provincie (`EXTRA_PLAATSEN`) zijn een eigen keuze op grootte en spreiding, samen 10 tot 13 per provincie.
   Een nieuwe plaats ligt op het midden van het grootste vlak van de woonkern. Bestaande ids zijn niet veranderd: gedeelde links blijven werken.
+- **Provincie of eiland**: één menu onder *Kies een gebied*, voor Vrij proberen en Oefenen. De eilanden zijn een eigen gebied (`data-caribisch.js`,
+  `?gebied=caribisch`) dat in de app onder Nederland valt. Het zijn geen provincies; dat staat bij het menu. In de gegevens staan ze wel in de laag `provincies`,
+  omdat de app ze hetzelfde behandelt. `bouw.py` controleert dat elke plek op het goede eiland ligt. Kralendijk en Willemstad zijn met de hand op het centrum gezet.
 - **Randstad**: geen officiële grens. Het vlak is een schets om elf steden heen (`RANDSTAD`).
 - **Vaalserberg**: punt met de hand ingevoerd; `bouw.py` controleert dat het op de landsgrens ligt.
 - **Feitjes** alleen uit de brondata: inwoners (CBS 2024 of Natural Earth, schatting 2019) en de hoofdstad.
 - **Vereenvoudiging**: Nederland op ongeveer 200 m, Europa 0,03°, wereld 0,15°. Landen en provincies worden samen
-  vereenvoudigd (`coverage_simplify`), zodat gedeelde grenzen gelijk blijven. Alles samen ongeveer 470 KB.
+  vereenvoudigd (`coverage_simplify`), zodat gedeelde grenzen gelijk blijven. Alles samen ongeveer 545 KB; per gebied wordt alleen het eigen bestand geladen.

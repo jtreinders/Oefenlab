@@ -5,13 +5,16 @@ Gebruik:  python3 haal.py --map /pad/naar/topobron
 Alleen deze bronnen worden gebruikt:
 - Natural Earth (publiek domein), GeoJSON uit github.com/nvkelso/natural-earth-vector;
 - PDOK (api.pdok.nl): Kadaster Bestuurlijke Gebieden (provincies, CC BY 4.0) en
-  CBS Wijken en Buurten 2024 (gemeenten en buurten met inwoners en land/water, CC BY 4.0).
+  CBS Wijken en Buurten 2024 (gemeenten en buurten met inwoners en land/water, CC BY 4.0);
+- de andere PDOK-lagen en de bronnen voor het Caribisch gebied: zie README.md.
 """
 import argparse
+import io
 import json
 import os
 import ssl
 import urllib.request
+import zipfile
 from pathlib import Path
 
 sys_pad = Path(__file__).resolve().parent
@@ -66,6 +69,45 @@ def wfs(basis, laag, velden=None, kies=None):
         if len(d) < 1000:
             return {'type': 'FeatureCollection', 'features': uit}
         start += 1000
+
+
+def worldcover_land(tegels):
+    """Land (alles behalve water) uit ESA WorldCover 10 m, 2021. Alleen het venster dat nodig is wordt gelezen."""
+    import rasterio
+    from rasterio.features import shapes
+    from rasterio.windows import from_bounds
+    from shapely.geometry import mapping, shape
+    from shapely.ops import unary_union
+    delen = []
+    for tegel, kader in tegels:
+        with rasterio.open('/vsicurl/https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/'
+                           f'ESA_WorldCover_10m_2021_v200_{tegel}_Map.tif') as r:
+            w = from_bounds(*kader, r.transform)
+            a = r.read(1, window=w)
+            land = ((a != 80) & (a != 0)).astype('uint8')
+            delen += [shape(s).buffer(1e-5) for s, v in shapes(land, transform=r.window_transform(w)) if v == 1]
+    heel = unary_union(delen)
+    return mapping(max(getattr(heel, 'geoms', [heel]), key=lambda g: g.area))
+
+
+def haal_caribisch(doel):
+    """Kustlijnen van de zes eilanden. Aruba, Curaçao en Bonaire: geoBoundaries. Sint Maarten: ministerie VROMI via HDX."""
+    gb = 'https://media.githubusercontent.com/media/wmgeolab/geoBoundaries/main/releaseData/gbOpen/{0}/ADM0/geoBoundaries-{0}-ADM0.geojson'
+    sxm = ('https://data.humdata.org/dataset/b09efeaa-f9ee-44f2-a8b9-c99956be95ef/resource/'
+           'bfbe0026-2185-431d-bace-b07989ccd05d/download/sxm_admin_boundaries.geojson.zip')
+    taken = {f'geoboundaries-{c}.geojson': (lambda c=c: lees(gb.format(c))) for c in ('ABW', 'CUW', 'BES')}
+    taken['sint-maarten.geojson'] = lambda: zipfile.ZipFile(io.BytesIO(lees(sxm))).read('sxm_admin0.geojson')
+    taken['saint-martin.geojson'] = lambda: lees(
+        'https://geo.api.gouv.fr/communes/97801?fields=nom,contour&format=geojson&geometry=contour')
+    taken['saba-statia.json'] = lambda: json.dumps({
+        'Saba': worldcover_land([('N15W066', (-63.27, 17.6, -63.2, 17.66))]),
+        'Sint Eustatius': worldcover_land([('N15W066', (-63.02, 17.45, -63, 17.54)), ('N15W063', (-63, 17.45, -62.93, 17.54))]),
+    }).encode()
+    for naam, haal in taken.items():
+        pad = doel / naam
+        if not pad.exists():
+            pad.write_bytes(haal())
+            print('opgehaald', naam)
 
 
 def haal_nederland(doel):
@@ -129,6 +171,7 @@ def main():
         pad.write_text(json.dumps({'type': 'FeatureCollection', 'features': uit}))
         print('opgehaald', pad.name)
     haal_nederland(doel)
+    haal_caribisch(doel)
     meta = {'pdok-bestuurlijkegebieden': json.loads(lees('https://api.pdok.nl/kadaster/bestuurlijkegebieden/ogc/v1?f=json')).get('links'),
             'pdok-cbs-wijken-en-buurten-2024': json.loads(lees('https://api.pdok.nl/cbs/wijken-en-buurten-2024/ogc/v1?f=json')).get('links')}
     (doel / 'pdok-metadata.json').write_text(json.dumps(meta, indent=1))
