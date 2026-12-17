@@ -8934,5 +8934,24 @@
       "natuurkunde/nask-startlab/kern.js",
       "toetslab/banken/nask-start.vragen.js"
     ]
+  },
+  {
+    "id": "stoomketel-leesbare-meting",
+    "publicatiedatum": null,
+    "titel": "Lees druk en temperatuur af bij de stoomketel",
+    "omschrijving": "Bekijk de wand, het water en de stoomruimte. Druk en kooktemperatuur staan samen op een duidelijk afleesbaar vlak.",
+    "vak": "techniek",
+    "lab": "techniek/stoomlab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1802
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/stoomlab/index.html"
+    ]
   }
 ]
