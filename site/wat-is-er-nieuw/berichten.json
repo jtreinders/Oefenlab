@@ -1,5 +1,15 @@
 [
   {
+    "id": "docentblok-drie-labs",
+    "publicatiedatum": "2026-12-17",
+    "vak": "scheikunde",
+    "type": "verbeterd",
+    "titel": "Drie scheikundelabs: informatie voor de docent",
+    "omschrijving": "Scheidingsmethoden, Meten en eenheden en Atomen en ionen hebben onderaan een blok Voor de docent. Daar staat wat erin zit, hoe het lab nakijkt en hoe je rechtstreeks naar een onderdeel linkt.",
+    "onderdeel": "Voor de docent in drie labs",
+    "url": null
+  },
+  {
     "id": "statische-lesbeelden-ronde-twee",
     "publicatiedatum": "2026-12-16",
     "vak": null,
