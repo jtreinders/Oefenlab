@@ -92,12 +92,12 @@ export function maakVraag(soort, ids = oefenvoorwerpen, vermijd = []) {
  const e = exponent(o.meter);
  const voorfactor = o.meter / 10 ** e;
  if (soort === 'zoek') {
-   const past = m => exponent(m) === e || Math.abs(m / 10 ** (e + 1) - 1) < 1e-9;
+   const past = m => m >= 10 ** e && m < 10 ** (e + 1);
    return { soort, ids:[o.id], zoek:true, e, goed:o.id, check:past,
-     v:`Zoek in het beeld iets dat groter is dan ${macht(e)} m en kleiner dan ${macht(e + 1)} m. Klik erop.`,
+     v:`Zoek in het beeld iets van minstens ${macht(e)} m en minder dan ${macht(e + 1)} m. Klik erop.`,
      tip:`Zoom tot er boven in het beeld ${macht(e + 1)} m staat. Dingen die een flink deel van het beeld vullen, hebben dan de goede maat.`,
      fout:(m,naam) => `${naam}: ${alledaags(m)} = ${wetenschappelijk(m,2)} m. Dat is te ${m < 10 ** e ? 'klein. Zoom uit' : 'groot. Zoom in'} en zoek verder.`,
-     uitleg:(m,naam) => `${naam}: ${alledaags(m)} = ${wetenschappelijk(m,2)} m. Dat ligt tussen ${macht(e)} m en ${macht(e + 1)} m.` };
+     uitleg:(m,naam) => `${naam}: ${alledaags(m)} = ${wetenschappelijk(m,2)} m. Dat is minstens ${macht(e)} m en minder dan ${macht(e + 1)} m.` };
  }
  if (soort === 'schat') {
    const start = -Math.floor(Math.random() * 4);

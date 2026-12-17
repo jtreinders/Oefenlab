@@ -176,6 +176,7 @@ function tekenMagneten(){
   for(const [x,y,h] of mags)s+=staafmagneet(x,y,h);
   if(M.twee&&M.kracht){const f=K.krachtX(polen.slice(0,2),polen.slice(2)),af=f>0,xb=300+M.afstand/2,xa=300-M.afstand/2;
     s+=pijl(xb,150,xb+(af?60:-60),150,'#b3261e')+pijl(xa,150,xa+(af?-60:60),150,'#b3261e');
+    s+=tekst(300,238,'Krachtpijlen niet op schaal',{fs:13,w:700});
     s+=tekst(300,112,af?'Ze stoten elkaar af':'Ze trekken elkaar aan',{fs:16,w:700,k:'#b3261e'});}
   if(M.kompas){const [x,y]=M.kompas;s+=kompasnaald(x,y,K.veld(polen,x,y,K.AARDE),M.kompasVerberg);}
   return s;

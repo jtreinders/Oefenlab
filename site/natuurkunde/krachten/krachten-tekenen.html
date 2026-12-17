@@ -243,6 +243,10 @@ body.leerpad-actief #pijl,body.leerpad-actief #tray,body.leerpad-actief #traytek
         <rect class="tray" id="tray" x="-600" y="0" width="2100" height="62"/>
         <text class="traytekst" id="traytekst" x="470" y="38">Sleep de pijl naar de tekening</text>
         <g id="scene"></g>
+        <g id="krachtenschaal" transform="translate(318 553)" pointer-events="none" style="fill:var(--ink);font:700 14px var(--body)" hidden>
+          <path id="schaallijn" fill="none" stroke="currentColor" stroke-width="2"/>
+          <text id="schaaltekst" x="42" y="5" paint-order="stroke" stroke="var(--canvas)" stroke-width="4"></text>
+        </g>
         <g id="somHulp"></g>
         <g id="punten"></g>
         <g id="oplossing"></g>
@@ -1049,6 +1053,12 @@ function zetGeo(){
   $('beeld').classList.toggle('met-geo',metGeo());
   zetVB(volleBox());
   fijnBeschikbaar();
+  var t=S.taak, schaalBekend=t&&!t.herken&&(S.modus==='vrij'||!L.schaal);
+  $('krachtenschaal').toggleAttribute('hidden',!schaalBekend);
+  if(schaalBekend){
+    $('schaallijn').setAttribute('d','M0 -4v8m0 -4h'+U+'m0 -4v8');
+    $('schaaltekst').textContent='1 cm ≙ '+nl(t.schaal)+' N';
+  }
   $('geo').toggleAttribute('hidden',!metGeo());lensZet();
   k.hidden=L.geo;k.setAttribute('aria-pressed',String(S.geoAan));k.textContent=S.geoAan?'Geodriehoek verbergen':'Geodriehoek tonen';
   $('traytekst').setAttribute('x',x0()+(L.meet?24:170));
@@ -1356,7 +1366,7 @@ function toonVrij(){
   parkeer();
 }
 $('vrijScene').addEventListener('change',function(){S.taak.scene=VRIJ[+this.value][1]();$('scene').innerHTML=S.taak.scene});
-$('vrijSchaal').addEventListener('change',function(){S.taak.schaal=+this.value;tekenPijl()});
+$('vrijSchaal').addEventListener('change',function(){S.taak.schaal=+this.value;$('schaaltekst').textContent='1 cm ≙ '+nl(S.taak.schaal)+' N';tekenPijl()});
 $('vrijGetal').addEventListener('change',function(){S.vrijGetal=this.checked;tekenPijl()});
 
 /* ---------- tabbladen ---------- */

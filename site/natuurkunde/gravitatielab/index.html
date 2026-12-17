@@ -296,7 +296,10 @@ function tekenBaan() {
   if (S.status === 'neer') kringetje(sx, sy, S.leeftijd);
   if (PIJLEN) {
     const basis = Math.min(W, H) * 0.17, Fl = Math.max(14, Math.min(basis * 1.4, basis * Math.sqrt((1 / (r * r)) / S.Fmax) * 1.0));
-    if (S.status !== 'neer') pijl(sx, sy, sx - st.x / r * Fl, sy + st.y / r * Fl, K.vak, 'F<sub>g</sub>');
+    if (S.status !== 'neer') {
+      pijl(sx, sy, sx - st.x / r * Fl, sy + st.y / r * Fl, K.vak, 'F<sub>g</sub>');
+      tekst('Krachtpijl niet op schaal', W - 10, H - 10, { uitlijn: 'right', grootte: 12, kleur: K.soft, achter: true });
+    }
     const v = Math.hypot(st.vx, st.vy);
     if (!S.stil && v > 0 && S.status !== 'neer') { const Lv = Math.max(12, basis * v / S.vmax); pijl(sx, sy, sx + st.vx / v * Lv, sy - st.vy / v * Lv, K.v, 'v'); }
   }

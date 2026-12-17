@@ -60,7 +60,7 @@
     <p><b>Verdieping.</b> Vloeistofdruk (p = ρ · h · g) is geen examenstof NaSk1 (besluit JT, 14-12-2026). Op vmbo-kader en gl/tl staan de onderdelen <i>Vloeistofdruk berekenen</i> en <i>Kracht door druk</i>, de berekening bij <i>Druk en diepte</i> en de bijbehorende uitlegstappen er daarom met het label <i>Verdieping, geen examenstof NaSk1</i>. Het kwalitatieve onderdeel <i>Dieper is meer druk</i> heeft geen label.</p>
     <p> Vmbo-kgt: tabel 9 nr. 1 en nr. 3 (p = ρ · h · g) en tabel 7 nr. 10 (p = F / A); ρ in g/cm³, dus voor vloeistofdruk eerst omrekenen naar kg/m³. Havo/vwo: tabel 35C1 en 35C2 (p = ρ · g · h; F<sub>opw</sub> = ρ · g · V in de kolom <i>overige</i>), g = 9,81 N/kg. Vmbo rekent met g = 10 N/kg.</p>
     <p><b>Waarden.</b> Metalen, water en zeewater zoals in Rekenen met formules (basis tabel 13, kgt 15 en 16, havo/vwo 8 en 11). Kurk, hout, kaarsvet, ijs, pvc en spiritus zijn ronde voorbeeldwaarden; in opgaven staat hun dichtheid in de vraag.</p>
-    <p><b>Model.</b> Een drijvend blok zakt tot het deel onder de vloeistof gelijk is aan ρ<sub>voorwerp</sub> / ρ<sub>vloeistof</sub>. De duikboot zweeft als zijn gemiddelde dichtheid binnen 0,5% van die van water ligt. Het krachtenbeeld rekent met water rondom het blok en een steunpunt op de bodem. In rust draagt de bodem het verschil tussen de zwaartekracht en opwaartse kracht.</p>
+    <p><b>Model.</b> Bij een blok op de bodem rekent het model alsof de vloeistof ook onder het blok blijft. Een drijvend blok zakt tot het deel onder de vloeistof gelijk is aan ρ<sub>voorwerp</sub> / ρ<sub>vloeistof</sub>. De duikboot zweeft als zijn gemiddelde dichtheid binnen 0,5% van die van water ligt. Het krachtenbeeld rekent met water rondom het blok en een steunpunt op de bodem. In rust draagt de bodem het verschil tussen de zwaartekracht en opwaartse kracht.</p>
   </details>
 </div>
 
@@ -188,7 +188,10 @@ function tekenBak(){
       if(steun){bodem=true;boven+=kracht(x+wb*.81,y+hb,(Fz-Fo)*schaal,-1,NORMAL,'F n','n');}
     }
   });
-  svg.innerHTML=g+glasVoor(L,R,T,O,W,k)+boven+tekst(R-7,O+17,esc(k),GRIJS,'end',12);
+  const bijschrift=toonKracht&&(B.los||B.klaar)
+    ? tekst(320,352,'Krachtpijlen onderling op schaal bij gelijk blokvolume.',INK,'middle',13)
+    : '';
+  svg.innerHTML=g+glasVoor(L,R,T,O,W,k)+boven+tekst(R-7,O+17,esc(k),GRIJS,'end',12)+bijschrift;
   const id=blokken[0],uit=id==='duikboot'?zwevenTekst():K.drijft(dichtVoor(id),rf);
   const label=id==='duikboot'?'De duikboot':B.naamVerborgen&&!B.klaar?'Het blok':'Het blok '+K.VOORWERPEN[id].naam;
   svg.setAttribute('aria-label','Bak met '+k+'. '+((B.los||B.klaar)?label+' '+uit+'.':label+' hangt nog boven de bak.')+(bodem?' Op de bodem werkt ook een normaalkracht.':''));
@@ -296,6 +299,7 @@ function tekenMeter(){
   g+=rect(420,44,147,65,'#edf6f9',{rx:8,stroke:'#c0d3de'})+
     tekst(493,65,voorbeeld?'Vloeistof':'Krachtmeter',GRIJS,'middle',12)+
     tekst(493,90,voorbeeld?k:zicht?komma(Math.round(F*100)/100)+' N':'? N',INK,'middle',19,'font-weight="700"');
+  g+=tekst(615,320,voorbeeld?'Krachtpijl niet op schaal.':'Krachtpijlen onderling op schaal.',INK,'end',12);
   svg.innerHTML=g;
   svg.setAttribute('aria-label',voorbeeld?'Schematisch beeld: een blok geheel ondergedompeld in '+k+'.':'Een blok '+B.metaal+' aan een krachtmeter, '+Math.round(d*100)+' procent onder water.'+(zicht?' De meter wijst '+komma(Math.round(F*100)/100)+' newton aan.':' De aflezing is verborgen.'));
 }

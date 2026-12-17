@@ -5,6 +5,9 @@ import { createHash } from 'node:crypto';
 import { beelden } from '../../../site/natuurkunde/schaallab/beelden.js';
 import { beeldregister, detailbeeldenVoor, detailAtlas } from '../../../site/natuurkunde/schaallab/detailbeelden.js';
 
+import { toonCatalogusmaat } from '../../../site/natuurkunde/schaallab/koppeling.js';
+import { alleDetailbeeldenVoor } from '../../../site/natuurkunde/schaallab/objectbeelden.js';
+
 const root = new URL('../../../site/natuurkunde/schaallab/', import.meta.url);
 const catalogus = JSON.parse(readFileSync(new URL('catalogus.json',root)));
 const perId = new Map(catalogus.map(o=>[o.id,o]));
@@ -35,10 +38,20 @@ test('beeldbank: oorspronkelijke schaalmaten en lokale beeldbestanden blijven co
   assert.equal(hash(detailAtlas.bestand),detailAtlas.sha256);
 });
 
-test('de detailbank is niet de schaalbeeldentabel',()=>{
-  const script=readFileSync(new URL('schaallab.js',root),'utf8');
-  assert.match(script,/if\(!asset \|\| asset\.foto\)return null/);
-  assert.match(script,/const asset=Object\.hasOwn\(beelden,o\.id\)\?beelden\[o\.id\]:null/);
-  assert.match(script,/const extra = detailbeeldenVoor\(o\.id\)/);
-  assert.match(script,/niet op schaal/);
+
+test('detailbeelden beïnvloeden de zoommaat niet', () => {
+  const mars = { id: 'mars', m: perId.get('mars').meter };
+  const zoomapp = {
+    byId: { mars },
+    kies: (voorwerp, zoom) => gekozen.push([voorwerp, zoom]),
+    maatstreep: maat => strepen.push(maat),
+  };
+  const gekozen = [], strepen = [];
+  const item = perId.get('mars');
+  const fotos = alleDetailbeeldenVoor(item, detailbeeldenVoor(item.id), 'waarneming');
+  assert.ok(fotos.some(foto => foto.type === 'ruimtefoto'));
+  toonCatalogusmaat(zoomapp, item);
+  toonCatalogusmaat(zoomapp, { ...item, id: 'zonder-zoomobject' });
+  assert.deepEqual(gekozen, [[mars, true]]);
+  assert.deepEqual(strepen, [{ n: item.naam, m: item.meter }]);
 });
