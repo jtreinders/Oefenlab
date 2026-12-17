@@ -19,7 +19,7 @@ export function temperatureData(water) {
 }
 // De zesvragenronde levert soms maar één vraag per doel: dat blijft zichtbaar.
 export function report12(results) {
-  return ['1.2.1', '1.2.2', '1.2.3', '1.2.4'].map(goal => {
+  return ['1.2.1', '1.2.4'].map(goal => {
     const rows = results.filter(r => r.goals.includes(goal));
     const independent = rows.filter(r => r.independent).length;
     return { goal, total: rows.length, independent };

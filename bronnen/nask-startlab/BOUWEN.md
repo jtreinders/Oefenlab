@@ -39,18 +39,10 @@ De algemene repositorytest gebruikt de standaard Playwright-browser. Installeer 
 python3 tools/browsertest.py
 ```
 
-## Kaart opnieuw maken
-
-Met de server actief:
-
-```sh
-python bronnen/nask-startlab/tests/kaart.py
-```
-
-Dit maakt een schermafbeelding van de eigen procedurele 3D-werkbank, exact 480 × 240 pixels, op `site/img/nask-startlab.jpg`. Geen externe illustraties of beeldgenerator nodig.
-
 ## Wijzigingen
 
 Pas `src/` aan en bouw daarna opnieuw. Bewerk de kopieën in `site/natuurkunde/nask-startlab/` niet los van de bron. Leerdoelen, uitleg en activiteiten staan centraal in `learning-goals.js`; vraagvarianten in `questions.js`. De dekkingstest blokkeert de build bij ontbrekende dekking.
 
 De eigen workflow `.github/workflows/nask-startlab.yml` voert de dekking-, bron/site- en browsertests uit voor wijzigingen aan deze app. De algemene siteworkflow blijft ongewijzigd.
+
+**17-12-2026:** practicum, veiligheid, de gasbrander, ruiken en proeven zijn verhuisd naar `site/natuurkunde/veilig-werken/`. Module C bestaat hier niet meer. De tekenfuncties voor materiaal en brander in `view2d.js` en `view3d.js` zijn blijven staan; ze vervallen als Meten en Onderzoeken ook een eigen lab hebben.

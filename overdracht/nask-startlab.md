@@ -1,5 +1,7 @@
 # Overdracht NaSk Startlab
 
+> **17-12-2026 (besluit JT):** dit lab wordt gesplitst. Practicum, ruiken en proeven staan nu in het lab *Veilig werken en practicummateriaal* (`site/natuurkunde/veilig-werken/`). Over zijn 10 leerdoelen: 1.1.1–1.1.3, 1.2.1, 1.2.4 en 1.4.1–1.4.5. Daarna volgen *Meetinstrumenten aflezen* en *Onderzoeken*. De tekst hieronder beschrijft de versie van oktober 2026.
+
 ## Doel, doelgroep en versie
 
 Eerste complete versie, 17 oktober 2026. Zelfstandig leerpad voor vmbo-KGT leerjaar 1/2 over natuurkunde en scheikunde, onderzoeken, practicumveiligheid en meten. Alle teksten, voorbeelden, vragen, vectorbeelden en modellen zijn voor deze app geschreven. Er is geen boekhoofdstuk aangeleverd; de inhoud volgt de expliciete leerdoelen en randvoorwaarden uit de bouwopdracht. De leerlinginterface noemt geen methode, uitgever of hoofdstuk.

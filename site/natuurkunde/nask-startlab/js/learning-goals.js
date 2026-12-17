@@ -1,8 +1,7 @@
-// Alle 16 expliciet opgesomde doelen uit de opdracht, met uitvoerbare verwijzingen.
+// De tien doelen van dit lab; practicum, ruiken en proeven staan in natuurkunde/veilig-werken, met uitvoerbare verwijzingen.
 export const MODULES = {
   A: "Wat is NaSk?",
   B: "Onderzoeken",
-  C: "Practicum",
   D: "Meten",
   E: "Alles door elkaar",
 };
@@ -39,22 +38,6 @@ export const LEARNING_GOALS = {
     example:
       "Bekijk een stof zonder hem aan te raken. Proef nooit een practicumstof. Voel niet aan onbekende stoffen of hete voorwerpen.",
   },
-  "1.2.2": {
-    module: "B",
-    title: "Voorzichtig ruiken",
-    activity: "ruiken",
-    text: "Ruik alleen na <b>expliciete toestemming</b> van de docent en alleen als de stof en proef daarvoor geschikt zijn. Houd je gezicht weg van de opening en het vat op afstand. Wuif alleen dan voorzichtig een beetje damp naar je neus. Onderzoek onbekende of mogelijk schadelijke dampen nooit door te ruiken.",
-    example:
-      "Houd je neus nooit boven de fles en adem niet diep in. Ook wuiven maakt een gevaarlijke stof niet veilig.",
-  },
-  "1.2.3": {
-    module: "B",
-    title: "Nooit proeven",
-    activity: "proeven",
-    text: "Proef <b>nooit</b> een stof in het practicumlokaal. Een onbekende stof kan schadelijk of giftig zijn. Ook iets dat op water of suiker lijkt kan gevaarlijk zijn.",
-    example:
-      "Gebruik geen voedselverpakking voor practicumstoffen. Bij een incident waarschuw je direct de docent.",
-  },
   "1.2.4": {
     module: "B",
     title: "Van vraag naar conclusie",
@@ -62,38 +45,6 @@ export const LEARNING_GOALS = {
     text: "Onderzoeken doe je in zes stappen: <b>onderzoeksvraag, voorspelling, werkwijze, waarnemen en meten, resultaten, conclusie</b>. Je conclusie geeft met de verzamelde resultaten antwoord op je onderzoeksvraag. Een voorspelling schrijf je vóór de proef op.",
     example:
       "Vraag: welke speelgoedauto rolt verder? Meting: auto A rolt 60 cm en auto B 45 cm. Conclusie: in deze proef rolt auto A verder.",
-  },
-  "1.3.1": {
-    module: "C",
-    title: "Practicummateriaal herkennen",
-    activity: "practicumbank",
-    text: "Herken het <b>practicummateriaal</b> aan de vorm. Een maatcilinder is smal met een schaal. Een bekerglas is breed met een tuit. Een erlenmeyer is kegelvormig; een kookkolf heeft een bolle onderkant.",
-    example:
-      "Bekijk ook de reageerbuis, knijper, borstel, het rek, statief, statiefklem, statiefvoet en de brander. Selecteer ze op de practicumbank.",
-  },
-  "1.3.2": {
-    module: "C",
-    title: "Het juiste gereedschap kiezen",
-    activity: "toepassingen",
-    text: "Kies materiaal dat bij de <b>handeling</b> past. Meet volume met een maatcilinder. Meng in een bekerglas of erlenmeyer. Verwarm kleine hoeveelheden in een reageerbuis, vastgehouden met een knijper.",
-    example:
-      "Een borstel reinigt een reageerbuis; een rek houdt buizen rechtop. Voet, staaf en klem vormen samen een stabiele opstelling.",
-  },
-  "1.3.3": {
-    module: "C",
-    title: "Veilig werken en hulp inschakelen",
-    activity: "veiligheid",
-    text: "Loop rustig, eet en drink niet en houd je werkplek vrij. Bind lang haar vast. Draag een <b>veiligheidsbril</b> als de docent dat aangeeft. Ga voorzichtig om met stoffen. Ruik alleen met toestemming en proef nooit.",
-    example:
-      "Waarschuw bij elk incident direct de docent. Ken brandblusser, branddeken, oogdouche/oogwasfles, nooddouche, nooduitgang en noodstop. Volg de instructies van de docent; houd vluchtroutes vrij.",
-  },
-  "1.3.4": {
-    module: "C",
-    title: "Hoe werkt een gasbrander?",
-    activity: "brander",
-    text: "De <b>gaskraan</b> regelt hoeveel gas er stroomt en daarmee de vlamgrootte. De <b>luchtschijf</b> regelt de luchttoevoer. In de <b>schoorsteen</b> mengen gas en lucht (met zuurstof).",
-    example:
-      "Lucht dicht: geeloranje pauzevlam, goed zichtbaar, niet om te verwarmen. Lucht gedeeltelijk open: stille blauwe vlam voor rustig verwarmen. Lucht ver open: ruisende blauwe vlam voor sterk verwarmen. Dit is een model, geen aansteekinstructie.",
   },
   "1.4.1": {
     module: "D",
@@ -146,13 +97,7 @@ export const ACTIVITIES = [
   { id: "materialen", module: "A", goals: ["1.1.2"] },
   { id: "veranderlab", module: "A", goals: ["1.1.3"] },
   { id: "zintuigen", module: "B", goals: ["1.2.1"] },
-  { id: "ruiken", module: "B", goals: ["1.2.2"] },
-  { id: "proeven", module: "B", goals: ["1.2.3"] },
   { id: "onderzoek", module: "B", goals: ["1.2.4"] },
-  { id: "practicumbank", module: "C", goals: ["1.3.1"] },
-  { id: "toepassingen", module: "C", goals: ["1.3.2"] },
-  { id: "veiligheid", module: "C", goals: ["1.3.3"] },
-  { id: "brander", module: "C", goals: ["1.3.4"] },
   { id: "instrumenten", module: "D", goals: ["1.4.1"] },
   { id: "analoog", module: "D", goals: ["1.4.2"] },
   { id: "grootheden", module: "D", goals: ["1.4.3"] },

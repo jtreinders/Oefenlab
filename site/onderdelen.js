@@ -1705,9 +1705,18 @@ window.ONDERDELEN = [
     titel: "Starten met NaSk",
     schooltype: "vmbo", bouw: "onderbouw",
     soort: "Lab",
-    tekst: "Ontdek wat natuurkunde en scheikunde zijn. Leer onderzoeken, veilig werken en meten.", zoektekst: "Ontdek wat natuurkunde en scheikunde zijn, leer onderzoeken en veilig werken in het practicumlokaal en oefen met meten en eenheden.",
+    tekst: "Ontdek wat natuurkunde en scheikunde zijn. Leer onderzoeken en meten.", zoektekst: "Ontdek wat natuurkunde en scheikunde zijn, leer onderzoeken en oefen met meten en eenheden.",
     plaatje: "img/nask-startlab.jpg",
     bestand: "natuurkunde/nask-startlab/index.html"
+  },
+  {
+    vak: "natuurkunde", onderwerp: "basis",
+    titel: "Veilig werken en practicummateriaal",
+    schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Zoek de gevaren in het lokaal, leer de namen van glaswerk en stel de gasbrander in.", zoektekst: "Zoek de gevaren in het practicumlokaal, leer de veiligheidsmiddelen en de namen van glaswerk: maatcilinder, bekerglas, erlenmeyer, kookkolf, reageerbuis, statief en driepoot. Bouw opstellingen en stel de gasbrander in: gele pauzevlam, blauwe vlam en ruisende vlam.",
+    plaatje: "img/veilig-werken.jpg",
+    bestand: "natuurkunde/veilig-werken/index.html"
   },
   {
     vak: "natuurkunde", onderwerp: "basis",
