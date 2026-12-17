@@ -8840,20 +8840,22 @@
   {
     "id": "machten-van-10",
     "publicatiedatum": null,
-    "titel": "Machten van 10 staat nu bij Rekenen",
-    "omschrijving": "Oefen met machten van 10 en de wetenschappelijke notatie, van atoom tot heelal. Dit lab heette eerst Maten van atoom tot heelal en stond bij Natuurkunde.",
+    "titel": "Machten van 10: oefen in het zoombeeld",
+    "omschrijving": "Ga met stappen van 10 van atoom tot heelal en zoek in het beeld iets van de goede grootte. Met nieuwe uitleg over machten van 10. Dit lab heette Maten van atoom tot heelal en staat nu bij Rekenen.",
     "vak": "rekenen",
     "lab": "natuurkunde/schaallab/index.html",
     "onderdeel": null,
     "url": null,
     "type": "verbeterd",
     "prs": [
-      1781
+      1781,
+      1782
     ],
     "status": "concept",
     "publicatiebewijs": null,
     "bewijsbestanden": [
-      "natuurkunde/schaallab/index.html"
+      "natuurkunde/schaallab/index.html",
+      "natuurkunde/schaallab/werkvormen.js"
     ]
   }
 ]

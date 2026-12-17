@@ -20,15 +20,29 @@
       <button type="button" id="tab-oefenen" role="tab" aria-selected="false" aria-controls="oefenen" tabindex="-1">Oefenen</button>
     </nav>
   </header>
-  <p>Liever vrij zoomen? Open <a href="../van-atoom-tot-heelal/index.html">Van atoom tot heelal</a>, schermvullend.</p>
   <p id="simulatie-startmelding" role="status">De simulatie wordt geladen. Laad de pagina opnieuw als dit bericht blijft staan.</p>
   <main class="layout">
     <div class="left">
       <section id="vrij" class="card" role="tabpanel" aria-labelledby="tab-vrij">
-        <div class="kop"><h2>Vind een object</h2>
-          <details class="info"><summary aria-label="Hulp bij zoomen en zoeken">?</summary>
-          <div>Zoom met het wiel, twee vingers, de schuif of de knoppen. Veeg horizontaal door de schaal. Zoek of filter om naar een object te springen. Kies een object om meteen de foto of het model naast de maat te bekijken. Via Beeldsoort kun je alleen echte foto’s, waarnemingen of juist modellen tonen.</div></details>
+        <div class="kop"><h2>Stap voor stap 10 keer</h2>
+          <details class="info"><summary aria-label="Hulp bij het zoombeeld">?</summary>
+          <div>Zoom in het beeld met het wiel, twee vingers of de schuif. De macht van 10 loopt mee. Klik op een voorwerp voor de maat.</div></details>
         </div>
+        <p>Het beeld is nu ongeveer zo breed:</p>
+        <div class="machtkiezer">
+          <button type="button" class="btn sec" id="macht-kleiner" aria-label="10 keer kleiner">÷ 10</button>
+          <p id="macht-groot" aria-live="polite">10¹ m</p>
+          <button type="button" class="btn sec" id="macht-groter" aria-label="10 keer groter">× 10</button>
+        </div>
+        <p class="machtuitleg"><b id="macht-voluit"></b> <span id="macht-woord"></span></p>
+        <section id="voorwerp" aria-labelledby="voorwerp-naam" hidden>
+          <h3 id="voorwerp-naam"></h3>
+          <p><b id="voorwerp-maat"></b></p>
+          <p id="voorwerp-tekst"></p>
+        </section>
+        <p>Rekenen met machten? Ga naar <a href="../../rekenen/machten-wortels.html">Machten, wortels en grote getallen</a>.</p>
+        <details class="uitklap" id="catalogus">
+        <summary>Zoek en vergelijk 336 maten</summary>
         <button type="button" class="btn sec" id="bekijk-beelden" hidden>Bekijk foto’s en modellen</button>
         <label for="zoek">Zoek op naam of maat</label>
         <input id="zoek" type="search" placeholder="Bijv. rode bloedcel, Mars of diameter">
@@ -52,7 +66,6 @@
               <p id="measure"></p>
               <p id="description"></p>
               <p><a id="source" target="_blank" rel="noopener"></a></p>
-              <p id="credit" class="small"></p>
             </div>
           </div>
           <div id="aanvullende-fotos"></div>
@@ -66,11 +79,12 @@
           <div class="kop"><h3 id="vergelijk-kop">Vergelijk twee maten</h3><button type="button" class="btn sec" id="wis-vergelijking">Wis</button></div>
           <div id="vergelijk-inhoud" aria-live="polite"></div>
         </section>
+        </details>
       </section>
       <section id="oefenen" class="card" role="tabpanel" aria-labelledby="tab-oefenen" hidden>
-        <h2>Oefen met schaal</h2>
+        <h2>Oefen met machten van 10</h2>
         <label for="soort-opgave">Niveau en onderwerp</label>
-        <select id="soort-opgave"><option value="schat">1 · Vmbo / havo · kies de macht van tien</option><option value="schrijf">2 · Vmbo / havo · typ de exponent</option><option value="aflezen">3 · Lees het beeld af met de schaalbalk</option><option value="verschil">4 · Havo / vwo · hoeveel tienmachten verschil?</option><option value="reken">5 · Havo / vwo · reken de verhouding uit</option></select>
+        <select id="soort-opgave"><option value="zoek">1 · Vmbo / havo · zoek in het beeld</option><option value="schat">2 · Vmbo / havo · kies de macht van tien</option><option value="schrijf">3 · Vmbo / havo · typ de exponent</option><option value="aflezen">4 · Lees het beeld af met de schaalbalk</option><option value="verschil">5 · Havo / vwo · hoeveel tienmachten verschil?</option><option value="reken">6 · Havo / vwo · reken de verhouding uit</option></select>
         <form id="opgave">
           <div class="prompt"><p id="opgave-teller"></p><p id="vraag" tabindex="-1"></p></div>
           <div id="antwoorden"></div>
@@ -79,10 +93,11 @@
         </form>
       </section>
       <section id="uitleg" class="card" role="tabpanel" aria-labelledby="tab-uitleg" hidden>
-        <h2>Volg een schaalroute</h2>
+        <h2>Zo werkt een macht van 10</h2>
         <label for="route">Kies een route</label>
         <select id="route">
-          <option value="machten">Vmbo / havo · machten van tien</option>
+          <option value="stappen">Vmbo / havo · wat is een macht van 10?</option>
+          <option value="machten">Vmbo / havo · van voetbal tot Eiffeltoren</option>
           <option value="levend">Vmbo / havo · van voetbal naar cel</option>
           <option value="meten">Havo / vwo · maten zonder scherpe rand</option>
           <option value="kosmos">Havo / vwo · van Aarde tot heelal</option>
@@ -96,11 +111,10 @@
       </section>
       <details class="card docent uitklap">
         <summary>Voor de docent</summary>
-        <p>Op het beeld komt de lengte van elk object overeen met de schaalbalk, gemeten langs de aangegeven as. De plaatsen van de labels zijn gekozen voor leesbaarheid. Bij foto’s en illustraties van onregelmatige of afgeplatte objecten blijft de getoonde maat een referentiemaat.</p>
-        <p>Vrij proberen begint met <em>Bekende dingen</em>: 46 alledaagse en bekende objecten, van DNA en een rode bloedcel tot de Melkweg. Kies <em>Alle maten</em> voor de hele catalogus; een zoekterm of filter zoekt altijd in alle maten.</p>
-        <p>Atoomkernen en atomen staan in de bron als straal (ladingsstraal of covalente straal). Op de liniaal staat tweemaal die straal, zodat alles een middellijn is en je eerlijk kunt vergelijken. Bij het object staat de bronwaarde van de straal.</p>
-        <p>Oefenen heeft vijf niveaus met elk zes vragen, getrokken uit de bekende objecten: de macht van tien kiezen, de exponent typen, het beeld aflezen met de schaalbalk (het object staat dan in beeld), het verschil in tienmachten en de verhouding uitrekenen. Een maat komt niet twee keer achter elkaar terug. Elk fout antwoord krijgt gerichte feedback.</p>
-        <p>De catalogus bevat metingen (ook uit waarnemingen afgeleid), schattingen, nominale maten en theoretische lengteschalen. Bij elk item staan de meetdefinitie, bron en waar beschikbaar de onzekerheid. In het zoombeeld zie je een herkenbare illustratie of een schematisch model als de gemeten zijde betrouwbaar kan worden getekend. Bij een afstand, bindingslengte of een maat zonder betrouwbaar schaalbeeld zie je alleen de maatstreep. Een hoog object kan gedraaid worden getoond als het rechtop niet past; de maat verandert niet. De foto’s en modellen in de informatiekaart zijn apart en niet op schaal. Ook bij beperkte resolutie gebruiken we de oorspronkelijke maat, niet de afmeting van de foto. De beeldcredits en licenties staan bij de gekozen items.</p>
+        <p>Het zoombeeld is de app <em>Van atoom tot heelal</em>. De macht van 10 bovenin is de breedte van het beeld, afgerond op een hele macht. Alles staat op de juiste schaal ten opzichte van elkaar.</p>
+        <p>Oefenen heeft zes niveaus met elk zes vragen: iets van de goede grootte zoeken in het beeld, de macht van tien kiezen, de exponent typen, het beeld aflezen met de schaalbalk, het verschil in tienmachten en de verhouding uitrekenen. Waar dat het antwoord zou verklappen, staan de maten pas in beeld na een goed antwoord. Een voorwerp komt niet twee keer achter elkaar terug. Elk fout antwoord krijgt gerichte feedback.</p>
+        <p><em>Zoek en vergelijk 336 maten</em> is een aparte catalogus met metingen, schattingen, nominale maten en theoretische lengteschalen. Bij elke maat staan de meetdefinitie, de bron en waar beschikbaar de onzekerheid. Je ziet eerst 46 bekende dingen. Een zoekterm of filter zoekt in alle maten. Heeft het zoombeeld geen voorwerp met precies die maat, dan zie je een maatstreep. De foto’s en modellen in de catalogus zijn niet op schaal.</p>
+        <p>Atoomkernen en atomen staan in de bron als straal. In de catalogus staat tweemaal die straal, zodat alles een middellijn is en je eerlijk kunt vergelijken.</p>
         <p>Onderzoeksvraag: kies twee maten met een verschillend meetbegrip en voorspel hun verhouding. Verklaar vervolgens welke conclusie je wel kunt trekken uit deze vergelijking.</p>
         <p><a id="planetoiden-atlas" href="assets/extra/eso-42-planetoiden.jpg" target="_blank" rel="noopener">Bekijk de ESO-atlas met 42 planetoïden (grote afbeelding)</a>. De vormen komen uit waarnemingen met de VLT.</p>
         <p id="planetoiden-bron" class="small"></p>
@@ -108,19 +122,8 @@
       </details>
     </div>
     <aside id="viewer" class="viewer-card">
-      <div id="stage" role="group" aria-label="Zoombeeld met schaalgetrouwe maten" aria-describedby="status" tabindex="0">
-        <div id="scene" aria-hidden="true"></div>
-      </div>
-      <div class="caption schaalbediening" id="schaalbediening">
-        <div class="schaaltekst"><span class="schaalbalk" aria-hidden="true"></span><strong id="scale"></strong><button class="btn sec" id="fullscreen" type="button" aria-pressed="false">Volledig scherm</button></div>
-        <div class="zoomrij">
-          <button type="button" class="btn sec" id="plus" aria-label="Inzoomen">+</button>
-          <input id="zoom" type="range" min="-35.3" max="27" step=".01" value="-.8" aria-label="Logaritmische schaal">
-          <button type="button" class="btn sec" id="minus" aria-label="Uitzoomen">−</button>
-        </div>
-        <div class="schaal-einden" aria-hidden="true"><span>10⁻³⁵ m</span><span>10²⁷ m</span></div>
-        <p id="status" class="small">Catalogus laden…</p>
-      </div>
+      <iframe id="zoomapp" src="../van-atoom-tot-heelal/index.html?lab" title="Zoombeeld van atoom tot heelal" allow="fullscreen" allowfullscreen></iframe>
+      <p class="caption"><a href="../van-atoom-tot-heelal/index.html">Open Van atoom tot heelal schermvullend</a></p>
     </aside>
   </main>
   <dialog id="beeldvergroting" aria-labelledby="beeldvergroting-kop">

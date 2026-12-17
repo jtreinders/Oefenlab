@@ -32,6 +32,16 @@ async function scenario(browser,{name,viewport,mobile}) {
     await page.waitForFunction(()=>document.querySelector('#gevonden').textContent.includes('336'));
     await overflow(page);
     if (name==='desktop') await screenshot(page.locator('.wrap'),'01-schaallab-desktop');
+    const app=fn=>page.evaluate('(()=>{const z=document.querySelector("#zoomapp").contentWindow.zoomwereld;return '+fn+'})()');
+    checkpoint='macht van 10 en klik in het beeld';
+    await page.click('#macht-kleiner');
+    await page.waitForFunction(()=>document.querySelector('#macht-groot').textContent==='10⁰ m');
+    await page.click('#macht-groter');
+    await page.waitForFunction(()=>document.querySelector('#macht-groot').textContent==='10¹ m');
+    await page.waitForFunction(()=>document.querySelector('#zoomapp').contentWindow.zoomwereld.byId.mens.p);
+    await app('z.kies(z.byId.mens)');
+    assert.match(await page.locator('#voorwerp').innerText(),/Mens[^]*1,75 meter/);
+    await page.locator('#catalogus').evaluate(element=>{ element.open=true; });
     const locate = async query=>{
       await page.fill('#zoek',query);
       await page.press('#zoek','Enter');
@@ -40,7 +50,6 @@ async function scenario(browser,{name,viewport,mobile}) {
     checkpoint='zoeken, bron, favoriet en vergelijking';
     await locate('rode bloedcel');
     assert.match(await page.locator('#measure').innerText(),/8 µm/);
-    await page.waitForFunction(()=>performance.getEntriesByType('resource').some(r=>r.name.endsWith('rode-bloedcel.webp')));
     await page.click('#favoriet');
     await page.click('#vergelijk');
     await locate('dna-diameter');
@@ -51,32 +60,31 @@ async function scenario(browser,{name,viewport,mobile}) {
     assert.match(await page.locator('#gevonden').innerText(),/^1 van/);
     await page.reload();
     await page.waitForFunction(()=>document.querySelector('#gevonden').textContent.includes('336'));
+    await page.locator('#catalogus').evaluate(element=>{ element.open=true; });
     // Chromium can restore the checkbox during reload. Drive both states before checking persistence.
     await page.uncheck('#alleen-favorieten');
     await page.check('#alleen-favorieten');
     assert.match(await page.locator('#gevonden').innerText(),/^1 van/);
     await page.uncheck('#alleen-favorieten');
 
-    if (name==='desktop') {
-      for (const [object,filename] of [['aarde','aarde'],['jupiter','jupiter']]) {
-        await locate(object);
-        await page.waitForFunction(filename=>performance.getEntriesByType('resource').some(r=>r.name.endsWith('/'+filename+'.webp')),filename);
-        assert.match(await page.locator('#credit').innerText(),/goedgekeurde beeldpilot/);
-      }
-    }
     checkpoint='theorie, zoomgrenzen en uitleg';
     await locate('plancklengte');
     assert.match(await page.locator('#measure').innerText(),/Theoretische lengteschaal/);
-    await page.waitForFunction(()=>Number(document.querySelector('#zoom').value)<-34);
-    await page.locator('#stage').focus();
-    await page.keyboard.press('End');
-    await page.waitForFunction(()=>document.querySelector('#scale').textContent.includes('1 Rm'));
+    await page.waitForFunction(()=>document.querySelector('#zoomapp').contentWindow.zoomwereld.doel<-34);
     await page.click('#tab-uitleg');
     await page.selectOption('#route','kosmos');
     await page.click('#route-verder');
     assert.match(await page.locator('#route-naam').innerText(),/Aarde–Maan/);
     await page.click('#tab-oefenen');
-    // De vraag komt uit de bekende dingen; probeer de opties tot het goede antwoord.
+    for (const id of await page.locator('#kies-voorwerp option').evaluateAll(lijst=>lijst.map(o=>o.value).filter(Boolean))) {
+      await page.selectOption('#kies-voorwerp',id);
+      await page.click('#controleer');
+      if (/Goed!/.test(await page.locator('#feedback').innerText())) break;
+      assert.match(await page.locator('#feedback').innerText(),/te (groot|klein)/);
+    }
+    assert.match(await page.locator('#feedback').innerText(),/Goed!/);
+    await page.selectOption('#soort-opgave','schat');
+    // Probeer de opties tot het goede antwoord.
     const opties=await page.locator('#antwoorden input').count();
     for (let i=0;i<opties;i++) {
       await page.locator('#antwoorden input').nth(i).check();
@@ -85,46 +93,14 @@ async function scenario(browser,{name,viewport,mobile}) {
       assert.match(await page.locator('#feedback').innerText(),/Nog niet goed\..*te (groot|klein)/);
     }
     assert.match(await page.locator('#feedback').innerText(),/Goed!/);
-    await page.selectOption('#soort-opgave','aflezen');
-    assert.equal(await page.locator('#viewer').isHidden(),false);
     await page.selectOption('#soort-opgave','schrijf');
-    assert.equal(await page.locator('#viewer').isHidden(),true);
     await page.fill('#open-antwoord','abc');
     await page.click('#controleer');
     assert.match(await page.locator('#feedback').innerText(),/Typ eerst een getal/);
     await page.click('#tab-vrij');
-    await locate('voetbal');
-    await page.waitForFunction(()=>performance.getEntriesByType('resource').some(r=>r.name.endsWith('voetbal.webp')));
     if (name==='mobiel') await screenshot(page.locator('#viewer'),'02-schaallab-mobiel');
 
-    checkpoint='pinch en oriëntatie';
-    if (mobile && engine==='chromium') {
-      await page.locator('#stage').scrollIntoViewIfNeeded();
-      const session=await page.context().newCDPSession(page);
-      const box=await page.locator('#stage').boundingBox();
-      const x=Math.round(box.x+box.width/2), y=Math.round(box.y+19);
-      const before=Number(await page.locator('#zoom').inputValue());
-      const fingers=spread=>[{x:x-spread,y,id:1},{x:x+spread,y,id:2}];
-      await session.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:fingers(28)});
-      await session.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:fingers(56)});
-      await session.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
-      const after=Number(await page.locator('#zoom').inputValue());
-      assert.ok(Math.abs((before-after)-Math.log10(2))<.035,[before,after]);
-    }
-    if (mobile && engine==='webkit') {
-      const delta=await page.locator('#stage').evaluate(async stage=>{
-        stage.setPointerCapture=()=>{};
-        const zoom=document.querySelector('#zoom');
-        const before=Number(zoom.value);
-        const point=(type,id,x)=>stage.dispatchEvent(new PointerEvent(type,{pointerType:'touch',pointerId:id,clientX:x,clientY:20,button:0}));
-        point('pointerdown',1,80); point('pointerdown',2,140);
-        point('pointermove',1,50); point('pointermove',2,170);
-        point('pointerup',1,50); point('pointerup',2,170);
-        await new Promise(resolve=>requestAnimationFrame(resolve));
-        return before-Number(zoom.value);
-      });
-      assert.ok(Math.abs(delta-Math.log10(2))<.035,delta);
-    }
+    checkpoint='oriëntatie';
     if (mobile) {
       await page.setViewportSize({width:viewport.height,height:viewport.width});
       await overflow(page);
