@@ -19,6 +19,7 @@ h1 button{font-weight:700;border-color:transparent;padding:0 12px}#start{positio
 #macht{position:absolute;top:10px;left:50%;transform:translateX(-50%);min-width:190px;padding:6px 18px 8px;border-radius:14px;background:var(--p);text-align:center;pointer-events:none;line-height:1.15}#macht :is(small,span){display:block;font-size:14px}#macht span{font-size:16px;min-height:1.15em}#macht b{display:block;font-size:40px;line-height:1.1;white-space:nowrap}
 #leeg{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);width:min(440px,84%);text-align:center;font-size:19px;pointer-events:none;transition:opacity .4s;opacity:0}
 #hint{position:absolute;left:50%;bottom:150px;transform:translateX(-50%);background:var(--p);border-radius:10px;padding:6px 14px;pointer-events:none;transition:opacity .5s;white-space:nowrap}
-[hidden]{display:none!important}
+[hidden],.lab :is(#start,h1,#kies,#bew,#kaart,#sprong,#snel,#speel){display:none!important}.lab #boven{left:auto}
 @media(max-width:1180px){#macht{top:66px}#kaart,#kaart.anders{top:170px}#kaart{max-height:calc(100% - 340px)}}
 @media(max-width:640px){#macht{top:62px;min-width:160px;padding:4px 14px 6px}#macht b{font-size:30px}h1{font-size:16px}#kies{max-width:112px}#kaart{top:auto;bottom:172px;right:14px;max-height:38%}#kaart.anders{top:154px;bottom:auto;left:14px;right:14px}#hint{white-space:normal;width:86%;text-align:center}#rij{gap:5px}#speel span,#snel span{display:none}#rij button{padding:0 9px}#vol span,#bew{display:none}#boven{gap:6px}}
+.lab #macht{top:8px}#macht sup{font-size:.6em;line-height:0}

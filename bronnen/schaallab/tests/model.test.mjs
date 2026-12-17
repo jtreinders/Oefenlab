@@ -2,7 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { pixels, begrens, pinchExponent, si, categorieen, statussen, alsDiameter } from '../../../site/natuurkunde/schaallab/metingen.mjs';
-import { bekend, maakVraag, leesGetal } from '../../../site/natuurkunde/schaallab/werkvormen.mjs';
+import { bekend, oefening, oefenvoorwerpen, maakVraag, leesGetal } from '../../../site/natuurkunde/schaallab/werkvormen.mjs';
+import { koppeling } from '../../../site/natuurkunde/schaallab/koppeling.js';
+import { voorwerpen } from '../../../site/natuurkunde/van-atoom-tot-heelal/voorwerpen.js';
 import { beelden } from '../../../site/natuurkunde/schaallab/beelden.mjs';
 import { berekenBanen, berekenGetijden } from '../../../site/natuurkunde/schaal-universum/banen.mjs';
 import { kosmologie } from '../../../site/natuurkunde/schaal-universum/kosmologie.mjs';
@@ -108,9 +110,15 @@ test('kernen en atomen als middellijn, bronstraal blijft bewaard',()=>{
  for (const o of all.map(alsDiameter)) assert.ok(!/straal/.test(o.maat) || /tweemaal/.test(o.maat),o.id);
 });
 
-test('oefenvragen komen uit de bekende dingen en zijn juist',()=>{
- const ids=new Map(all.map(alsDiameter).map(o=>[o.id,o]));
- for (const id of bekend) assert.ok(ids.has(id),id);
+test('koppeling: catalogusmaat en voorwerp in de zoomapp verschillen minder dan 8%',()=>{
+ const app=new Map(voorwerpen.map(o=>[o.id,o]));
+ for (const o of all.map(alsDiameter)) if (koppeling[o.id]) assert.ok(Math.abs(app.get(koppeling[o.id]).m/o.meter-1)<.08,o.id);
+ for (const id of Object.keys(koppeling)) assert.ok(byId.has(id),id);
+});
+test('oefenvragen komen uit de zoomapp en zijn juist',()=>{
+ for (const id of bekend) assert.ok(byId.has(id),id);
+ const ids=oefenvoorwerpen;
+ for (const id of oefening) assert.ok(ids.has(id),id);
  assert.equal(leesGetal('2,5 × 10^3'),2500);
  assert.equal(leesGetal('2,5·10⁻³'),0.0025);
  assert.equal(leesGetal('−6'),-6);
@@ -125,6 +133,8 @@ test('oefenvragen komen uit de bekende dingen en zijn juist',()=>{
    const r=maakVraag('reken',ids);
    const [a,b]=r.ids.map(id=>ids.get(id));
    assert.ok(r.check(b.meter/a.meter) && !r.check(a.meter/b.meter));
+   const z=maakVraag('zoek',ids);
+   assert.ok(z.check(ids.get(z.goed).meter) && !z.check(ids.get(z.goed).meter*10) && !z.check(ids.get(z.goed).meter/100));
    const v=maakVraag('verschil',ids);
    const [c,d]=v.ids.map(id=>ids.get(id));
    assert.ok(Math.abs(Math.log10(d.meter/c.meter)-v.goed)<0.25);

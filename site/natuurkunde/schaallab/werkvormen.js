@@ -1,9 +1,20 @@
-import { si, macht, wetenschappelijk, getal, exponent } from './metingen.js';
+import { voorwerpen } from '../van-atoom-tot-heelal/voorwerpen.js';
+import { macht, wetenschappelijk, getal, exponent } from './metingen.js';
 
+// Een stap met een getal zoomt naar die macht van tien; een stap met een id zoomt naar die maat.
 const routes = {
+ stappen: [
+   [0,'10⁰ is gelijk aan 1. Het beeld is nu ongeveer 1 meter breed. Wat je ziet, past op een tafel.'],
+   [1,'10¹ is 10. Het beeld is 10 meter breed. Eén erbij in de exponent betekent 10 keer zo groot.'],
+   [3,'10³ is 10 × 10 × 10 = 1000. Het beeld is 1 kilometer breed. De exponent telt de nullen: 3 nullen.'],
+   [-1,'10⁻¹ is 1 gedeeld door 10, dus 0,1. Het beeld is 10 centimeter breed. Een negatieve exponent hoort bij een getal kleiner dan 1.'],
+   [-3,'10⁻³ is 0,001. Het beeld is 1 millimeter breed. De 1 staat op de derde plaats achter de komma.'],
+   [-6,'10⁻⁶ is 0,000 001. Het beeld is 1 micrometer breed. Hier zie je bacteriën en virussen.'],
+   ['rode-bloedcel','Een rode bloedcel is 8 micrometer breed. Dat is 8 × 10⁻⁶ m. Het getal voor de macht ligt altijd tussen 1 en 10.'],
+ ],
  machten: [
    ['voetbal','De breedte van een voetbal is ongeveer 22 centimeter. Dat is 0,22 meter, of 2,2 × 10⁻¹ m.'],
-   ['mens','Elke stap van één op de schuif verandert de schaal met een factor tien. Een mens van 1,75 m is ongeveer acht voetbaldiameters lang.'],
+   ['mens','Zoom één macht van tien uit, dan past er tien keer zo veel in beeld. Een mens van 1,75 m is ongeveer acht voetbaldiameters lang.'],
    ['blauwe-vinvis','Schuif tot de vinvis past. Bij een maat van 25 meter heeft de wetenschappelijke notatie exponent 1 en voorfactor 2,5.'],
    ['eiffeltoren','Schat hoeveel vinvissen in een verticale rij de hoogte van de Eiffeltoren halen. Deel daarna 330 door 25.'],
  ],
@@ -15,7 +26,7 @@ const routes = {
  ],
  meten: [
    ['plancklengte','De plancklengte is een theoretische schaal uit drie natuurconstanten. Op het beeld zie je een maatstreep.'],
-   ['proton','De elektrische ladingsstraal is een maat voor de spreiding van lading. Op de liniaal staat tweemaal die straal, net als bij de andere middellijnen. Het proton heeft geen scherp oppervlak.'],
+   ['proton','De elektrische ladingsstraal is een maat voor de spreiding van lading. Hier staat tweemaal die straal, net als bij de andere middellijnen. Het proton heeft geen scherp oppervlak.'],
    ['waterstofatoom','Dit item gebruikt tweemaal de bohrstraal. Een atoomstraal uit bindingslengtes is een ander meetbegrip.'],
    ['aarde','Een bol met deze diameter heeft hetzelfde volume als de aarde. Vergelijk met Jupiter en controleer de bron voor de onzekerheid.'],
  ],
@@ -26,19 +37,27 @@ const routes = {
    ['waarneembare-heelal','De huidige diameter is ongeveer 93 miljard lichtjaar. Tijdens de reis van het licht zijn de afstanden mee veranderd.'],
  ],
 };
-// Bekende dingen: de standaardselectie in Vrij proberen en de bron voor de oefenvragen.
+// Bekende dingen: de standaardselectie bij het zoeken in de catalogus.
 export const bekend = ['dna','water','waterstofatoom','proton','coronavirus','e-coli','rode-bloedcel','celkern','haar',
  'pantoffeldiertje','beerdiertje','zandkorrel','mier','foerageerbij','tafeltennisbal','voetbal','papier-a4','kubus-cm','mens',
  'struisvogel','giraffe','blauwe-vinvis','sequoiadendron','badmintonveld','atletiekbaan','eiffeltoren','burj-khalifa','iss',
  'saturn-v','golden-gate','everest','marianentrog','nederland','nijl','maan','mars','aarde','jupiter','zon','aarde-maan',
  'astronomische-eenheid','zonnestelsel','lichtjaar','melkweg','andromeda','waarneembare-heelal'];
 
+// Voorwerpen uit de zoomapp voor de oefenvragen: bekend, en de genoemde maat is ook echt wat je in beeld ziet.
+export const oefening = ['waterstof','dna','griep','hiv','corona','bacterie','celkern','gist','rode-bloedcel','haar','eicel',
+ 'pantoffeldiertje','beerdiertje','watervlo','mier','mug','bij','sprinkhaan','tafeltennisbal','tennisbal','kikker','slak','voetbal','egel',
+ 'konijn','mens','koe','struisvogel','auto','giraffe','orka','trex','vinvis','trein','mammoetboom','martinitoren','iss','euromast',
+ 'titanic','eiffeltoren','burj','nederland','ijsland','maan','mars','aarde','jupiter','saturnus','zon'];
+export const oefenvoorwerpen = new Map(voorwerpen.filter(o => oefening.includes(o.id)).map(o => [o.id,{id:o.id,naam:o.n,meter:o.m}]));
+
 export const niveaus = {
- schat: { naam:'1 · Vmbo / havo · kies de macht van tien', volgende:'schrijf' },
- schrijf: { naam:'2 · Vmbo / havo · typ de exponent', volgende:'aflezen' },
- aflezen: { naam:'3 · Lees het beeld af met de schaalbalk', volgende:'verschil' },
- verschil: { naam:'4 · Havo / vwo · hoeveel tienmachten verschil?', volgende:'reken' },
- reken: { naam:'5 · Havo / vwo · reken de verhouding uit', volgende:null },
+ zoek: { naam:'1 · Vmbo / havo · zoek in het beeld', volgende:'schat' },
+ schat: { naam:'2 · Vmbo / havo · kies de macht van tien', volgende:'schrijf' },
+ schrijf: { naam:'3 · Vmbo / havo · typ de exponent', volgende:'aflezen' },
+ aflezen: { naam:'4 · Lees het beeld af met de schaalbalk', volgende:'verschil' },
+ verschil: { naam:'5 · Havo / vwo · hoeveel tienmachten verschil?', volgende:'reken' },
+ reken: { naam:'6 · Havo / vwo · reken de verhouding uit', volgende:null },
 };
 
 // Een maat in een eenheid die een leerling kent.
@@ -66,21 +85,30 @@ const verschilTekst = d => {
  return (n === 1 ? 'Eén tienmacht' : n + ' tienmachten') + ' te ' + (d > 0 ? 'groot' : 'klein') + ': een factor ' + factor + '.';
 };
 
-export function maakVraag(soort, ids, vermijd = []) {
- const pool = bekend.map(id => ids.get(id)).filter(Boolean).filter(o => !vermijd.includes(o.id));
- const o = kies(pool.length ? pool : bekend.map(id => ids.get(id)).filter(Boolean));
+export function maakVraag(soort, ids = oefenvoorwerpen, vermijd = []) {
+ const alle = [...ids.values()];
+ const pool = alle.filter(o => !vermijd.includes(o.id));
+ const o = kies(pool.length ? pool : alle);
  const e = exponent(o.meter);
  const voorfactor = o.meter / 10 ** e;
+ if (soort === 'zoek') {
+   const past = m => exponent(m) === e || Math.abs(m / 10 ** (e + 1) - 1) < 1e-9;
+   return { soort, ids:[o.id], zoek:true, e, goed:o.id, check:past,
+     v:`Zoek in het beeld iets dat groter is dan ${macht(e)} m en kleiner dan ${macht(e + 1)} m. Klik erop.`,
+     tip:`Zoom tot er boven in het beeld ${macht(e + 1)} m staat. Dingen die een flink deel van het beeld vullen, hebben dan de goede maat.`,
+     fout:(m,naam) => `${naam}: ${alledaags(m)} = ${wetenschappelijk(m,2)} m. Dat is te ${m < 10 ** e ? 'klein. Zoom uit' : 'groot. Zoom in'} en zoek verder.`,
+     uitleg:(m,naam) => `${naam}: ${alledaags(m)} = ${wetenschappelijk(m,2)} m. Dat ligt tussen ${macht(e)} m en ${macht(e + 1)} m.` };
+ }
  if (soort === 'schat') {
    const start = -Math.floor(Math.random() * 4);
-   return { soort, ids:[o.id], beeld:o, keuze:true, goed:e, opties:[0,1,2,3].map(k => e + start + k), toon:w => macht(w) + ' m',
+   return { soort, ids:[o.id], geheim:true, keuze:true, goed:e, opties:[0,1,2,3].map(k => e + start + k), toon:w => macht(w) + ' m',
      v:`${o.naam}: ongeveer ${alledaags(o.meter)}. Welke macht van tien hoort bij die maat in meter?`,
      tip:'Zet de maat om naar meter. Schrijf daarna een getal tussen 1 en 10, keer een macht van tien.',
      fout:w => verschilTekst(w - e) + (Math.abs(w - e) === 3 ? ' Controleer het voorvoegsel: tussen km, m, mm, µm en nm zit steeds een factor 1000.' : ' Tel hoeveel plaatsen de komma verschuift.'),
      uitleg:`${alledaags(o.meter)} = ${wetenschappelijk(o.meter,3)} m. De macht van tien is ${macht(e)}.` };
  }
  if (soort === 'schrijf') {
-   return { soort, ids:[o.id], open:true, goed:e, eenheid:'(exponent)',
+   return { soort, ids:[o.id], geheim:true, open:true, goed:e, eenheid:'(exponent)',
      v:`${o.naam}: ongeveer ${alledaags(o.meter)}. Schrijf dat als ${getal(voorfactor,2)} × 10^? m. Typ de exponent.`,
      tip:'Kleiner dan 1 meter geeft een negatieve exponent. Tel hoeveel plaatsen de komma verschuift.',
      check:w => Number.isInteger(w) && w === e,
@@ -91,10 +119,10 @@ export function maakVraag(soort, ids, vermijd = []) {
  }
  if (soort === 'aflezen') {
    const opties = [1, 10, 0.1].map(f => alledaags(o.meter * f));
-   return { soort, ids:[o.id], beeld:o, keuze:true, goed:opties[0], opties:[...opties].sort(() => Math.random() - .5), toon:w => w,
-     v:`Kijk naar het beeld. ${o.naam} staat in beeld met een maatstreep. Hoe groot is die maat ongeveer?`,
-     tip:'Lees af hoeveel meter de schaalbalk van 100 px is. Schat hoe vaak de schaalbalk in de maatstreep past.',
-     fout:w => (w === opties[1] ? 'Dat is tien keer te groot.' : 'Dat is tien keer te klein.') + ' Vergelijk de maatstreep met de schaalbalk: is hij korter of langer dan één balk?',
+   return { soort, ids:[o.id], geheim:true, keuze:true, goed:opties[0], opties:[...opties].sort(() => Math.random() - .5), toon:w => w,
+     v:`Kijk naar het beeld. ${o.naam} staat in een kader. Hoe groot is die maat ongeveer?`,
+     tip:'Linksonder staat de schaalbalk met zijn lengte. Schat hoe vaak die balk naast het voorwerp past.',
+     fout:w => (w === opties[1] ? 'Dat is tien keer te groot.' : 'Dat is tien keer te klein.') + ' Vergelijk het voorwerp met de schaalbalk linksonder: is het korter of langer dan één balk?',
      uitleg:`${o.naam} is ongeveer ${alledaags(o.meter)}, dat is ${wetenschappelijk(o.meter,3)} m.` };
  }
  // Twee maten vergelijken: zoek een paar waarvan de verhouding dicht bij een macht van tien ligt.
@@ -129,9 +157,9 @@ export function maakVraag(soort, ids, vermijd = []) {
 
 const $ = selector => document.querySelector(selector);
 
-export function maakWerkvormen(ids,focusObject,toonViewer = () => {}) {
+export function maakWerkvormen(ids,focusObject,zoomapp) {
  let stap = 0, speler = null, nummer = 0, beoordeeld = false, foutloos = 0, hadFout = false, hulp = 2;
- let vraag = null, klaar = false, tab = 'vrij';
+ let vraag = null, klaar = false, tab = 'vrij', gekozen = null;
  const recent = [];
  const rondeGrootte = 6;
 
@@ -143,13 +171,14 @@ export function maakWerkvormen(ids,focusObject,toonViewer = () => {}) {
  function toonStap() {
    const route = routes[$('#route').value];
    const [id,tekst] = route[stap];
-   const o = ids.get(id);
+   const o = typeof id === 'number' ? {naam:macht(id)+' m'} : ids.get(id);
    $('#route-stap').textContent = 'Stap '+(stap+1)+' van '+route.length;
    $('#route-naam').textContent = o.naam;
    $('#route-tekst').textContent = tekst;
    $('#route-terug').disabled = stap===0;
    $('#route-verder').disabled = stap===route.length-1;
-   focusObject(o,true);
+   if (typeof id === 'number') { zoomapp.kies(null); zoomapp.breedte(id); }
+   else focusObject(o);
  }
  function speelStap() {
    speler = setTimeout(() => {
@@ -205,16 +234,28 @@ export function maakWerkvormen(ids,focusObject,toonViewer = () => {}) {
        knop.onclick = () => { $('#soort-opgave').value = volgende; reset(); $('#vraag').focus?.(); };
        feedback.append(' ', knop);
      }
-     if (tab === 'oefenen') toonViewer(false);
+     if (tab === 'oefenen') beeld();
      return;
    }
    // Nooit dezelfde maat twee keer achter elkaar; recent gebruikte maten komen pas later terug.
-   vraag = maakVraag(soort, ids, recent);
+   vraag = maakVraag(soort, oefenvoorwerpen, recent);
    recent.push(...vraag.ids);
    while (recent.length > 14) recent.shift();
    $('#opgave-teller').textContent = 'Vraag '+(nummer+1)+' van '+rondeGrootte+' · '+['Zelfstandig','Minder hulp','Met hulp'][hulp];
    $('#vraag').textContent = vraag.v;
-   if (vraag.open) {
+   gekozen = null;
+   if (vraag.zoek) {
+     const keuze = document.createElement('p');
+     keuze.id = 'gekozen'; keuze.textContent = 'Nog niets gekozen. Klik in het beeld.';
+     const item = document.createElement('label');
+     item.className = 'open-antwoord';
+     const lijst = document.createElement('select');
+     lijst.id = 'kies-voorwerp';
+     lijst.append(new Option('Kies een voorwerp…',''),...[...oefenvoorwerpen.values()].sort((p,q) => p.naam.localeCompare(q.naam,'nl')).map(p => new Option(p.naam,p.id)));
+     lijst.onchange = () => { const o = zoomapp.byId[lijst.value]; if (o) { zoomapp.kies(o,true); klik(o); } };
+     item.append('Of kies uit de lijst ',lijst);
+     answers.append(keuze,item);
+   } else if (vraag.open) {
      const item = document.createElement('label');
      item.className = 'open-antwoord';
      item.append('Jouw antwoord ');
@@ -234,17 +275,25 @@ export function maakWerkvormen(ids,focusObject,toonViewer = () => {}) {
    if (tab === 'oefenen') beeld();
    if (hulp===2) geefFeedback('info','Aanpak.',vraag.tip);
  }
+ // Het zoombeeld hoort bij de vraag. Bij 'geheim' staan de maten er niet bij tot het antwoord goed is.
  function beeld() {
-   if (vraag?.beeld && !klaar) {
-     toonViewer(true);
-     focusObject(vraag.beeld, true);
-   } else toonViewer(false);
+   zoomapp.toets(Boolean(vraag?.geheim) && !klaar && !beoordeeld);
+   if (klaar || vraag.zoek) { zoomapp.kies(null); if (!klaar) zoomapp.breedte(1); }
+   else zoomapp.kies(zoomapp.byId[vraag.ids[0]],true);
+ }
+ function klik(o) {
+   if (!vraag?.zoek || klaar || beoordeeld) return;
+   gekozen = o;
+   $('#gekozen').textContent = 'Gekozen: '+o.n+'. Kies nu Controleer.';
  }
  form.onsubmit = event => {
    event.preventDefault();
    if (beoordeeld || klaar) return;
    let antwoord, goed;
-   if (vraag.open) {
+   if (vraag.zoek) {
+     if (!gekozen) { geefFeedback('info','Kies eerst iets.','Klik in het beeld op een voorwerp.'); return; }
+     goed = vraag.check(gekozen.m);
+   } else if (vraag.open) {
      antwoord = leesGetal($('#open-antwoord').value);
      if (antwoord === null) { geefFeedback('info','Typ eerst een getal.','Gebruik een komma voor decimalen.'); return; }
      goed = vraag.check(antwoord);
@@ -258,14 +307,16 @@ export function maakWerkvormen(ids,focusObject,toonViewer = () => {}) {
      beoordeeld = true;
      if (!hadFout) foutloos++;
      hulp = Math.max(0,hulp-1);
-     geefFeedback('good','Goed!',vraag.uitleg);
+     geefFeedback('good','Goed!',vraag.zoek ? vraag.uitleg(gekozen.m,gekozen.n) : vraag.uitleg);
+     zoomapp.toets(false);
+     if (vraag.ids.length === 2) zoomapp.kies(zoomapp.byId[vraag.ids[1]],true);
      $('#controleer').disabled = true;
      $('#volgende').disabled = false;
-     answers.querySelectorAll('input').forEach(input=>{ input.disabled=true; });
+     answers.querySelectorAll('input,select').forEach(input=>{ input.disabled=true; });
    } else {
      hadFout = true;
      hulp = Math.min(2,hulp+1);
-     geefFeedback('bad','Nog niet goed.',vraag.fout(antwoord)+' Probeer het opnieuw.');
+     geefFeedback('bad','Nog niet goed.',vraag.zoek ? vraag.fout(gekozen.m,gekozen.n) : vraag.fout(antwoord)+' Probeer het opnieuw.');
    }
  };
  $('#hint').onclick = () => { if (vraag) { hadFout = true; geefFeedback('hint','Hint.',vraag.tip); } };
@@ -274,5 +325,5 @@ export function maakWerkvormen(ids,focusObject,toonViewer = () => {}) {
  $('#soort-opgave').onchange = reset;
  $('#nieuwe-ronde').onclick = reset;
  toonVraag();
- return { open(id) { tab = id; stopRoute(); if (id==='uitleg') toonStap(); if (id==='oefenen') beeld(); } };
+ return { klik, open(id) { tab = id; stopRoute(); if (id!=='oefenen') zoomapp.toets(false); if (id==='uitleg') toonStap(); if (id==='oefenen') beeld(); } };
 }

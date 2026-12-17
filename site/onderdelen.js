@@ -1237,7 +1237,7 @@ window.ONDERDELEN = [
     vak: "rekenen", onderwerp: "getallen",
     titel: "Machten van 10", soort: "Lab", schooltype: "beide", bouw: "beide",
     tekst: "Zoom van atoom tot heelal en oefen met machten van 10 en de wetenschappelijke notatie.", zoektekst: "Zoom van de plancklengte via atomen, cellen, mensen en planeten tot het waarneembare heelal en oefen met machten van 10. Zoek 336 maten met hun bron op, vergelijk twee maten en gebruik de wetenschappelijke notatie. Machten van tien, tienmachten, schaal, maten van atoom tot heelal.",
-    plaatje: "img/schaallab.jpg", bestand: "natuurkunde/schaallab/index.html"
+    plaatje: "img/machten-van-10.jpg", bestand: "natuurkunde/schaallab/index.html"
   },
 
   {
