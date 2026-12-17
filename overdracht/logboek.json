@@ -8853,5 +8853,65 @@
       "natuurkunde/schaallab/index.html",
       "natuurkunde/schaallab/werkvormen.js"
     ]
+  },
+  {
+    "id": "veilig-werken-practicummateriaal",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Veilig werken en practicummateriaal",
+    "omschrijving": "Zoek acht gevaren in het practicumlokaal, leer de namen van glaswerk, bouw een opstelling en stel de gasbrander in. Dit deel stond eerst in Starten met NaSk en heeft nu een eigen lab.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/veilig-werken/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1786
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/veilig-werken/index.html",
+      "natuurkunde/veilig-werken/kern.js"
+    ]
+  },
+  {
+    "id": "meetinstrumenten-aflezen",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Meetinstrumenten aflezen",
+    "omschrijving": "Kies het juiste instrument, reken uit hoeveel één streepje is en lees tien verschillende schalen af. Ontdek ook waarom je op ooghoogte moet kijken. Dit deel stond eerst in Starten met NaSk.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/meetinstrumenten/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1791
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/meetinstrumenten/index.html",
+      "natuurkunde/meetinstrumenten/kern.js"
+    ]
+  },
+  {
+    "id": "onderzoeken-lab",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Onderzoeken",
+    "omschrijving": "Doe zelf onderzoek met een stuiterbal, een slinger, suiker en een heliumballon. Je metingen komen in een tabel en een grafiek. Probeer ook zes ballonproeven en leer hoe je een goede onderzoeksvraag maakt.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/onderzoeken/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1795
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/onderzoeken/index.html",
+      "natuurkunde/onderzoeken/kern.js"
+    ]
   }
 ]

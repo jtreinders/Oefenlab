@@ -10,7 +10,7 @@ with sync_playwright() as pw:
  checks=page.evaluate("async()=> (await import('./js/uitlegcontroles.js')).CHECKS")
  goals=page.evaluate("async()=> (await import('./js/learning-goals.js')).LEARNING_GOALS")
  assert set(checks)==set(goals)
- for module in 'ABCD':
+ for module in 'AB':
   page.locator(f'[data-module="{module}"]').click()
   codes=[c for c,g in goals.items() if g['module']==module]
   for i,code in enumerate(codes):
@@ -27,7 +27,7 @@ with sync_playwright() as pw:
    expect(page.locator('#explain-check-feedback')).to_contain_text('Goed')
    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
   expect(page.locator('#explain-check-progress')).to_contain_text(f'{len(codes)} van {len(codes)}')
- page.reload();expect(page.locator('#explain-check-progress')).to_contain_text('5 van 5')
+ page.reload();expect(page.locator('#explain-check-progress')).to_contain_text('2 van 2')
  page.locator('#explain-check-button').focus()
  assert page.locator('#explain-check-button').evaluate('(e)=>getComputedStyle(e).outlineWidth')=='3px'
  blocked=b.new_page()
@@ -39,4 +39,4 @@ with sync_playwright() as pw:
  expect(blocked.locator('#explain-check-feedback')).to_contain_text('Goed')
  assert not errors,errors
  b.close()
-print('PASS alle 16 uitlegcontroles: leeg/fout/goed, herkansen, voortgang na herladen, mobiel, focus en geblokkeerde opslag')
+print('PASS alle 5 uitlegcontroles: leeg/fout/goed, herkansen, voortgang na herladen, mobiel, focus en geblokkeerde opslag')

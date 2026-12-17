@@ -1,4 +1,3 @@
-import { LESSONS13 } from './practicum-lessen.js';
 import { LESSONS12 } from './onderzoek-lessen.js';
 import { LESSONS11 } from './nieuw-vak.js';
 import { photo11 } from './afbeelding11.js';
@@ -18,13 +17,9 @@ export function explanation(host, module, openActivity, goal = null) {
   const playback = $("#explain-player", host);
   function visualFor(g) {
     const id = g.goals[0];
-    if(id.startsWith('1.3'))return id==='1.3.4'?{kind:'burner',gas:50,air:45,practicum13:true}:id==='1.3.3'?{kind:'emergency',item:'oogdouche',practicum13:true}:{kind:'material',material:'erlenmeyer',practicum13:true,imageId13:'erlenmeyer-lijntekening'};
     if (id === "1.1.1") return { kind: "vakken" };
     if (id === "1.1.2")
       return { kind: "product", object: "fles", material: "glas" };
-    if (id === "1.4.3") return { kind: "quantity" };
-    if (id === "1.3.3") return { kind: "emergency", item: "oogdouche" };
-    if (id === "1.2.3") return { kind: "safety", item: "proeven" };
     if (id.startsWith("1.1"))
       return {
         kind: "change",
@@ -33,24 +28,7 @@ export function explanation(host, module, openActivity, goal = null) {
       };
     if (id === "1.2.1") return { kind: "zintuigen" };
     if (id === "1.2.4") return { kind: "onderzoek" };
-    if (id === "1.2.2") return { kind: "smell", step: 2 };
-    if (id.startsWith("1.2")) return { kind: "smell", step: 0 };
-    if (id === "1.3.4") return { kind: "burner", gas: 50, air: 45 };
-    if (id.startsWith("1.3"))
-      return {
-        kind: "material",
-        material: id === "1.3.3" ? "brander" : "erlenmeyer",
-      };
-    if (id === "1.4.2")
-      return {
-        kind: "instrument",
-        instrument: "analoog",
-        value: 15,
-        pair: true,
-      };
-    if (id === "1.4.4")
-      return { kind: "instrument", instrument: "maatcilinder", value: 46 };
-    return { kind: "instrument", instrument: "liniaal", value: 12 };
+    return { kind: "onderzoek" };
   }
   function show(n) {
     i = Math.max(0, Math.min(steps.length - 1, n));
@@ -65,8 +43,8 @@ export function explanation(host, module, openActivity, goal = null) {
       $('#explain-example',host).after(detailHost);
     }
     detailHost.replaceChildren();
-    for(const lesson of LESSONS11[s.goals[0]] || LESSONS12[s.goals[0]] || LESSONS13[s.goals[0]] || []) {
-      const section=document.createElement('section');section.className=(module==='C'?'lesson13':module==='B'?'lesson12':'lesson11')+' stack';
+    for(const lesson of LESSONS11[s.goals[0]] || LESSONS12[s.goals[0]] || []) {
+      const section=document.createElement('section');section.className=(module==='B'?'lesson12':'lesson11')+' stack';
       section.innerHTML=`<h3>${lesson.title}</h3>${module==='B'?`<div>${lesson.text}</div>`:`<p>${lesson.text}</p>`}<p class="attention">${lesson.example}</p><p><b>Denkvraag:</b> ${lesson.think}</p><details><summary>Vergelijk je gedachte</summary><p>${lesson.reason}</p></details>`;
       if(lesson.image) {
         const image=document.createElement('div');image.className='ol-afbeelding-host';image.hidden=true;

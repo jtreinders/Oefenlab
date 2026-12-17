@@ -30,7 +30,7 @@ for(const g of Object.keys(LESSONS12)) {
 }
 assert.deepEqual([...new Set(QUESTIONS.filter(q=>q.module==='B').map(q=>q.type))].sort(),['choice','match','number','order']);
 for(let i=0;i<100;i++) {
- const qs=makeRound('B');assert.equal(qs.length,6);assert.equal(new Set(qs.flatMap(q=>q.goals)).size,4);
+ const qs=makeRound('B');assert.equal(qs.length,6);assert.equal(new Set(qs.flatMap(q=>q.goals)).size,2);
  for(const q of qs)assert(correct(q,q.answer));
 }
 console.log('PASS 1.2: geometrie, nul/rij/afleestolerantie, komma, zeven temperaturen, zelfstandig bewijs, vier vraagtypen en alle doelen.');
