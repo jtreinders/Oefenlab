@@ -2513,7 +2513,7 @@ window.ONDERDELEN = [
     schooltype: "hoger", bouw: "geen",
     soort: "Lab",
     tekst: "Talstelsels, Karnaugh-diagrammen, flipflops, tellers en toestandsdiagrammen.", zoektekst: "Talstelsels, Karnaugh-diagrammen, flipflops, tellers en toestandsdiagrammen. Vereenvoudig zelf en zie de groepen. Voor het eerste jaar hbo/wo.",
-    plaatje: "img/logische-schakelingen.jpg",
+    plaatje: "img/digitale-techniek.jpg",
     bestand: "techniek/logische-schakelingen/index.html?niveau=3"
   },
   {
