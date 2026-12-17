@@ -75,7 +75,6 @@ const SCENE={
   smelten:smelt,bevriezen:p=>smelt(1-p),
   verdampen:p=>tafel+beker(mix(86,168,p))+(p>.02&&p<1.01?[168,200,232].map((x,i)=>p_(`M${x} ${r1(mix(86,168,p)-12)}V${26+i%2*8}`,'none','#7aa7bd',2.4,'stroke-dasharray="4 6"')+p_(`M${x-5} ${34+i%2*8}l5-8 5 8`,'none','#7aa7bd',2.4)).join('')+txt(268,36,'waterdamp',19,'start')+txt(268,59,'(onzichtbaar)',19,'start'):''),
   breken(p){const a=tus(p,0,.5)*9,b=tus(p,.35,1)*24;const half=(s)=>`<g transform="translate(${s*b} ${24*tus(p,.4,1)}) rotate(${s*(p<.4?a:9*(1-tus(p,.4,1)))} ${200+s*140} 150)">${p_(s<0?'M60 126H194l8 10-10 8 8 10-6 10H60Z':'M340 126H194l8 10-10 8 8 10-6 10H340Z',g('hout'),'#6f4625',2)}${p_(s<0?'M76 138H180M76 152H176':'M324 138H214M324 152H212','none','#a5794a',1.6)}</g>`;return tafel+half(-1)+half(1);},
-  oplossen(p){const q=1-p,k=34*Math.cbrt(q);return tafel+beker(80)+(q>.01?rect(200-k/2,178-k,k,k,4,'#fff','#8d9aa6',1.6):'')+rij(Math.round(p*22),i=>el(152+((i*43)%98),92+((i*31)%80),1.5,1.5,'#fff','#7fa9bd',.6));},
   verbranden(p){const v=Math.sin(Math.PI*Math.min(1,p*1.02)),q=1-p;return tafel+(q>.02?rect(200-95*Math.cbrt(q),176-38*q,190*Math.cbrt(q),38*q+4,10,p>.2?'#5d4330':g('hout'),'#3d2a1c',2):'')+(p>.05?p_(`M${r1(200-80*p)} 183Q200 ${r1(183-30*p)} ${r1(200+80*p)} 183Z`,'#b9bec2','#7f878d',1.4):'')
     +(v>.04?[-52,0,50].map((x,i)=>{const h=(i===1?92:64)*v,y=178-26*q;return p_(`M${200+x-20} ${r1(y)}Q${200+x-26} ${r1(y-h*.5)} ${200+x-4} ${r1(y-h)}Q${200+x+2} ${r1(y-h*.6)} ${200+x+14} ${r1(y-h*.7)}Q${200+x+30} ${r1(y-h*.2)} ${200+x+20} ${r1(y)}Z`,g('vlam'),'#c8531d',1.6);}).join(''):'')
     +(p>.02?txt(318,34,'koolstofdioxide',19)+txt(318,57,'en waterdamp',19)+p_('M318 104V68','none','#7aa7bd',2.4,'stroke-dasharray="4 6"')+p_('M313 76l5-8 5 8','none','#7aa7bd',2.4):'');},
@@ -83,7 +82,7 @@ const SCENE={
   bruisen(p){const q=1-p;return tafel+beker(78)+(q>.01?rect(200-30*Math.sqrt(q),178-14*Math.sqrt(q),60*Math.sqrt(q),14*Math.sqrt(q),5,'#fff','#8d9aa6',1.8):'')+(p>.02&&p<.99?rij(26,i=>{const f=(p*3+i*.137)%1;return el(156+((i*37)%88),mix(174,84,f),2+(i%3),2+(i%3),'#fff','#5b9cbd',1.1);}):'')+(p>.02?txt(330,40,'koolstofdioxide',19)+p_('M228 66V32','none','#7aa7bd',2.4,'stroke-dasharray="4 6"')+p_('M223 40l5-8 5 8','none','#7aa7bd',2.4):'');},
 };
 /* deeltjes: elk deeltje heeft een begin- en een eindplek; het model telt ze dus nooit anders */
-const CX=272,CY=300,R=92,KL={water:'#4f9bd0',suiker:'#fdfdfb',hout:'#c2925c',koolstof:'#3c4650',zuurstof:'#d8473c',ijzer:'#a3afb8',tablet:'#9a78d6'};
+const CX=272,CY=300,R=92,KL={water:'#4f9bd0',hout:'#c2925c',koolstof:'#3c4650',zuurstof:'#d8473c',ijzer:'#a3afb8',tablet:'#9a78d6'};
 const raster=(a,dy=0)=>{const u=[];for(let j=-6;j<=6;j++)for(let i=-6;i<=6;i++){const x=i*a+(j%2?a/2:0),y=j*a*.87+dy;if(Math.hypot(x,y)<R-12)u.push([x,y]);}return u;};
 const los=(n,a,z=7)=>{let q=z;const r=()=>(q=(q*16807)%2147483647)/2147483647,u=[];let t=0;while(u.length<n&&t++<20000){const x=(r()*2-1)*(R-11),y=(r()*2-1)*(R-11);if(Math.hypot(x,y)<R-11&&u.every(k=>Math.hypot(k[0]-x,k[1]-y)>a))u.push([x,y]);}return u;};
 /* koppel elke beginplek aan de dichtstbijzijnde vrije eindplek; zo lopen de deeltjes niet door elkaar */
@@ -97,8 +96,6 @@ const MODEL={
   bevriezen:p=>MODEL.smelten(1-p),
   verdampen:p=>VLOEI.map((q,i)=>i<5?bol(mix(q[0],[-58,44,-10,62,-50][i],p),mix(q[1],[-40,-58,6,30,52][i],p),'water',10):bol(q[0]*mix(1,3.4,p),(q[1]+(q[1]<0?-1:1)*p*20)*mix(1,3.4,p),'water',10)).join(''),
   breken:p=>raster(22).map(([x,y])=>bol(x+(x<0?-1:1)*16*tus(p,.35,1),y,'hout',9)).join(''),
-  oplossen(p){const s=[[-11,42],[11,42],[-22,60],[0,60],[22,60],[-11,24],[11,24]],n=los(7,42,31),w=los(27,21,11).filter(q=>Math.hypot(q[0],q[1]-46)>44);const uit=[[-24,32],[24,32],[0,12],[0,44],[0,70],[-44,60],[44,60]];
-    return w.map(q=>bol(...q,'water',8)).join('')+langs(s,n,p).map(q=>bol(...q,'suiker',10)).join('');},
   verbranden:p=>reactie(p,'koolstof',2),
   roesten(p){ // 12 ijzerdeeltjes en 6 × O₂ worden één nieuw rooster, om en om
     const sch=[];for(let y=0;y<4;y++)for(let x=0;x<6;x++)sch.push([(x-2.5)*21,-6+y*21,(x+y)%2]);
@@ -113,7 +110,7 @@ function reactie(p,kern){
   const n=6,bron=[[-24,44],[0,44],[24,44],[-12,64],[12,64],[0,24]],eind=[[-56,-34],[0,-62],[54,-32],[-52,30],[4,0],[46,42]],o=[[-64,-30],[-30,-58],[14,-72],[48,-44],[66,0],[-66,12]];
   return rij(n,i=>{const x=mix(bron[i][0],eind[i][0],p),y=mix(bron[i][1],eind[i][1],p),z=s=>[mix(o[i][0]+s*8,eind[i][0]+s*17,p),mix(o[i][1],eind[i][1],p)];return bol(...z(-1),'zuurstof',8.5)+bol(...z(1),'zuurstof',8.5)+bol(x,y,kern,11);});
 }
-const LEGENDA={smelten:[['water','waterdeeltje']],bevriezen:[['water','waterdeeltje']],verdampen:[['water','waterdeeltje']],breken:[['hout','houtdeeltje']],oplossen:[['water','waterdeeltje'],['suiker','suikerdeeltje']],verbranden:[['koolstof','koolstof'],['zuurstof','zuurstof']],roesten:[['ijzer','ijzer'],['zuurstof','zuurstof']],bruisen:[['tablet','rest van tablet'],['koolstof','koolstof'],['zuurstof','zuurstof']]};
+const LEGENDA={smelten:[['water','waterdeeltje']],bevriezen:[['water','waterdeeltje']],verdampen:[['water','waterdeeltje']],breken:[['hout','houtdeeltje']],verbranden:[['koolstof','koolstof'],['zuurstof','zuurstof']],roesten:[['ijzer','ijzer'],['zuurstof','zuurstof']],bruisen:[['tablet','rest van tablet'],['koolstof','koolstof'],['zuurstof','zuurstof']]};
 export function veranderbeeld(id,p){
   const v=verandering(id),leg=LEGENDA[id],fase=p<=0?`Begin: ${v.begin}`:p>=1?`Eind: ${v.eind}`:'Bezig';
   const m=el(CX,CY,R,R,'#fff','#8397ab',2.4)+`<clipPath id="sn-rond"><circle cx="${CX}" cy="${CY}" r="${R-1}"/></clipPath><g clip-path="url(#sn-rond)">${MODEL[id](p)}</g>`;

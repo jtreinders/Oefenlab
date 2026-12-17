@@ -91,7 +91,6 @@ export const VERANDERINGEN=[
   {id:'bevriezen',naam:'Water bevriest',nieuw:false,begin:'vloeibaar water',eind:'vast water (ijs)',waarom:'Het water wordt vast. De deeltjes blijven waterdeeltjes.'},
   {id:'verdampen',naam:'Water verdampt',nieuw:false,begin:'vloeibaar water',eind:'waterdamp (onzichtbaar)',waarom:'Waterdamp is ook water, maar dan als gas. Je ziet het niet meer, maar het is er nog.'},
   {id:'breken',naam:'Een plank breekt',nieuw:false,begin:'één plank',eind:'twee stukken hout',waarom:'Alleen de vorm verandert. Het blijft hout.'},
-  {id:'oplossen',naam:'Suiker lost op in water',nieuw:false,begin:'suiker en water',eind:'suikerwater',waarom:'De suikerdeeltjes verspreiden zich tussen de waterdeeltjes. Je proeft de suiker nog.'},
   {id:'verbranden',naam:'Hout verbrandt',nieuw:true,begin:'hout en zuurstof',eind:'as, koolstofdioxide en waterdamp',waarom:'Het hout is weg. Er zijn andere stoffen ontstaan, zoals as en koolstofdioxide.'},
   {id:'roesten',naam:'Een spijker roest',nieuw:true,begin:'ijzer, zuurstof en water',eind:'roest',waarom:'IJzer, zuurstof en water vormen samen een nieuwe stof: roest.'},
   {id:'bruisen',naam:'Een bruistablet bruist',nieuw:true,begin:'bruistablet en water',eind:'onder andere koolstofdioxide',waarom:'In de belletjes zit koolstofdioxide. Dat gas was er eerst nog niet.'},
