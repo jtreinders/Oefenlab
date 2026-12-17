@@ -5752,7 +5752,7 @@
     "publicatiedatum": "2026-12-14",
     "titel": "Bekijk de wereld van atoom tot heelal",
     "omschrijving": "Bekijk bij de maten echte foto’s, ruimtewaarnemingen en wetenschappelijke modellen met bron en licentie. Filter op objecten met beeld; de oorspronkelijke schaal blijft ongewijzigd.",
-    "vak": "natuurkunde",
+    "vak": "rekenen",
     "lab": "natuurkunde/schaallab/index.html",
     "onderdeel": null,
     "url": null,
@@ -6738,7 +6738,7 @@
     "publicatiedatum": "2026-12-15",
     "titel": "Van atoom tot heelal: alle maten in beeld",
     "omschrijving": "Bij alle 336 maten zie je nu direct een foto, illustratie of model. Nieuwe kern- en atoommodellen, echte ruimtebeelden en duidelijke schaalroutes; de interactieve schaalvergelijking werkt zoals voorheen.",
-    "vak": "natuurkunde",
+    "vak": "rekenen",
     "lab": "natuurkunde/schaallab/index.html",
     "onderdeel": null,
     "url": null,
@@ -6809,7 +6809,7 @@
     "publicatiedatum": "2026-12-16",
     "titel": "Van atoom tot heelal: herkenbare objecten op de schaal",
     "omschrijving": "Op het schaalcanvas zie je de nieuwe illustraties van onder andere mensen, dieren en gebouwen. De maatstrepen volgen de juiste meetas, en afstandsmaten zonder betrouwbare schaalillustratie blijven apart herkenbaar.",
-    "vak": "natuurkunde",
+    "vak": "rekenen",
     "lab": "natuurkunde/schaallab/index.html",
     "onderdeel": null,
     "url": null,
@@ -8734,7 +8734,7 @@
     "id": "van-atoom-tot-heelal-zoomwereld",
     "publicatiedatum": null,
     "titel": "Nieuw: zoom vloeiend van atoom tot heelal",
-    "omschrijving": "Zoom schermvullend langs ruim driehonderd voorwerpen op ware schaal, van quark en huisstofmijt tot de Martinitoren, dinosauriërs, nevels en het heelal. Klik op een voorwerp voor de maat en uitleg. De oude lijst met bronnen en oefeningen heet nu Maten van atoom tot heelal.",
+    "omschrijving": "Zoom schermvullend langs ruim driehonderd voorwerpen op ware schaal, van quark en huisstofmijt tot de Martinitoren, dinosauriërs, nevels en het heelal. Klik op een voorwerp voor de maat en uitleg. Bovenaan lees je de macht van 10 af.",
     "vak": "natuurkunde",
     "lab": "natuurkunde/van-atoom-tot-heelal/index.html",
     "onderdeel": null,
@@ -8743,7 +8743,8 @@
     "prs": [
       1768,
       1772,
-      1774
+      1774,
+      1781
     ],
     "status": "concept",
     "publicatiebewijs": null,
@@ -8834,6 +8835,25 @@
       "scheikunde/scheidingslab.html",
       "scheikunde/meetlab.html",
       "scheikunde/deeltjeslab.html"
+    ]
+  },
+  {
+    "id": "machten-van-10",
+    "publicatiedatum": null,
+    "titel": "Machten van 10 staat nu bij Rekenen",
+    "omschrijving": "Oefen met machten van 10 en de wetenschappelijke notatie, van atoom tot heelal. Dit lab heette eerst Maten van atoom tot heelal en stond bij Natuurkunde.",
+    "vak": "rekenen",
+    "lab": "natuurkunde/schaallab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1781
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/schaallab/index.html"
     ]
   }
 ]
