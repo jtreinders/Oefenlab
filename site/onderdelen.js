@@ -1729,6 +1729,14 @@ window.ONDERDELEN = [
   },
   {
     vak: "natuurkunde", onderwerp: "basis",
+    titel: "Onderzoeken", schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Doe zelf onderzoek met een stuiterbal, slinger en ballonnen: van vraag tot conclusie.", zoektekst: "Doe zelf onderzoek: waarnemen, een onderzoeksvraag maken, voorspellen, eerlijk meten, tabel, gemiddelde, uitschieter, grafiek en conclusie. Met een stuiterbal, slinger, suiker oplossen, heliumballon met rijstkorrels en ballonproeven: ballon in een fles, spiekbriefje, twee ballonnen, doorprikken en statische elektriciteit. Met verslaghulp.",
+    plaatje: "img/onderzoeken.jpg",
+    bestand: "natuurkunde/onderzoeken/index.html"
+  },
+  {
+    vak: "natuurkunde", onderwerp: "basis",
     titel: "Dichtheid", schooltype: "beide", bouw: "onderbouw",
     soort: "Lab",
     tekst: "Groot of zwaar? Vergelijk blokken, reken uit wat één kubusje weegt en bouw een laagjestoren.", zoektekst: "Ontdek wat dichtheid is, vanaf groep 7 en 8 tot klas 1. Vergelijk blokken op een weegschaal, kijk naar de deeltjes, reken uit hoeveel gram één kubusje weegt, laat blokken drijven of zinken en bouw een laagjestoren van honing, siroop, water en olie. In klas 1 reken je met ρ = m : V.",
