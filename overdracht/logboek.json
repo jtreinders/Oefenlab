@@ -8769,5 +8769,25 @@
       "scheikunde/buffers/titreren.html",
       "scheikunde/buffers/bloed.html"
     ]
+  },
+  {
+    "id": "topografie-caribisch",
+    "publicatiedatum": null,
+    "titel": "Topografie: Caribische eilanden en volledig scherm",
+    "omschrijving": "Kies in één menu een provincie of een eiland en leer de plekken daar. Nieuw zijn Aruba, Bonaire, Curaçao, Saba, Sint Eustatius en Sint Maarten. Met een knop zet je de kaart en de vragen op volledig scherm.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/topografie/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1776
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/topografie/app.js",
+      "aardrijkskunde/topografie/data-caribisch.js"
+    ]
   }
 ]
