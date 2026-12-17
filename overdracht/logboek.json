@@ -8917,5 +8917,26 @@
       "natuurkunde/onderzoeken/index.html",
       "natuurkunde/onderzoeken/kern.js"
     ]
+  },
+  {
+    "id": "starten-met-nask-startpagina",
+    "publicatiedatum": null,
+    "titel": "Vernieuwd: Starten met NaSk",
+    "omschrijving": "Starten met NaSk is nu kort en overzichtelijk. Ontdek de vakken bij één foto, kies het beste materiaal en zie wanneer er een nieuwe stof ontstaat. Volg daarna de route langs veilig werken, meten en onderzoeken, en maak de nieuwe oefentoets.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/nask-startlab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbetering",
+    "prs": [
+      1796
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/nask-startlab/index.html",
+      "natuurkunde/nask-startlab/kern.js",
+      "toetslab/banken/nask-start.vragen.js"
+    ]
   }
 ]
