@@ -30,6 +30,66 @@
     "url": null
   },
   {
+    "id": "binas-redox-zouten",
+    "publicatiedatum": "2026-12-16",
+    "vak": "scheikunde",
+    "type": "verbeterd",
+    "titel": "Redoxreacties en Zouten: waarden gelijk aan Binas",
+    "omschrijving": "Zes standaardpotentialen en zeven plekken in de oplosbaarheidstabel zijn gelijkgemaakt aan Binas. Bij Redoxreacties krijg je na een fout eerst een hint. Bij Zouten lees je wat er gebeurt als een zout niet bestaat.",
+    "onderdeel": "Redoxreacties",
+    "url": "scheikunde/redox/"
+  },
+  {
+    "id": "indicatoren-binas",
+    "publicatiedatum": "2026-12-16",
+    "vak": "scheikunde",
+    "type": "verbeterd",
+    "titel": "Buffers: bewegende uitleg en beeld bij de vragen",
+    "omschrijving": "Buffers, Titreren en Buffer in je bloed leggen nu stap voor stap uit, met de proef, bewegende deeltjes of een grafiek ernaast. Bij de vragen staat een beeld, en na een fout krijg je een gerichte aanwijzing. De kleuromslag van de indicatoren komt overeen met Binas.",
+    "onderdeel": "Buffers",
+    "url": "scheikunde/buffers/"
+  },
+  {
+    "id": "stoffen-labstijl",
+    "publicatiedatum": "2026-12-16",
+    "vak": "scheikunde",
+    "type": "verbeterd",
+    "titel": "Stoffen: opgaven laten voordoen en beter op een telefoon",
+    "omschrijving": "Bij Stoffen, Scheidingsmethoden, Meten en eenheden, Atomen en ionen, Gassen en druk en Materiaaleigenschappen speel je de uitleg af met een gewone knop. Op een telefoon blijft het beeld zichtbaar tijdens een opgave. Kom je er niet uit? Met Doe alles voor maakt de app de opgave stap voor stap af.",
+    "onderdeel": "Stoffen",
+    "url": "scheikunde/stoffenlab.html?onderdeel=zm"
+  },
+  {
+    "id": "titreren-labstijl",
+    "publicatiedatum": "2026-12-16",
+    "vak": "scheikunde",
+    "type": "verbeterd",
+    "titel": "Titreren vernieuwd",
+    "omschrijving": "Titreren ziet er nu uit als de andere labs. Op een telefoon blijft de buret in beeld terwijl je titreert en past de indicatortabel op het scherm. Je kunt nu ook los oefenen met de buret aflezen, met het verbruik rekenen en met een verdunning rekenen.",
+    "onderdeel": "Titreren",
+    "url": "scheikunde/titreerlab.html"
+  },
+  {
+    "id": "massa-labstijl",
+    "publicatiedatum": "2026-12-16",
+    "vak": "scheikunde",
+    "type": "verbeterd",
+    "titel": "Massa en massapercentage vernieuwd",
+    "omschrijving": "Massa en massapercentage ziet er nu uit als de andere labs. Op een telefoon passen de rekentabellen nu in beeld. Kom je er niet uit? Met Doe alles voor maakt de app de opgave stap voor stap af.",
+    "onderdeel": "Massa en massapercentage",
+    "url": "scheikunde/massalab.html"
+  },
+  {
+    "id": "reactievergelijkingen-labstijl",
+    "publicatiedatum": "2026-12-16",
+    "vak": "scheikunde",
+    "type": "verbeterd",
+    "titel": "Reactievergelijkingen: nieuwe vormgeving en meer hulp",
+    "omschrijving": "Reactievergelijkingen ziet er nu uit als de andere labs. Met Doe alles voor maakt de app een vraag stap voor stap af. In de keuzelijst staat elke reactie nog maar één keer.",
+    "onderdeel": "Reactievergelijkingen",
+    "url": "scheikunde/reactielab.html"
+  },
+  {
     "id": "autotechniek-beeldronde",
     "publicatiedatum": "2026-12-16",
     "vak": "techniek",
@@ -108,6 +168,16 @@
     "omschrijving": "De balans heeft herkenbare hangende schalen, grotere zakjes en beter leesbare gewichtjes. Je ziet duidelijker hoe de balans kantelt wanneer je aan één kant iets weghaalt. De oefeningen en uitleg werken zoals voorheen.",
     "onderdeel": "Vergelijkingen oplossen",
     "url": "wiskunde/vergelijkingen/index.html"
+  },
+  {
+    "id": "formules-namen-labstijl",
+    "publicatiedatum": "2026-12-16",
+    "vak": "scheikunde",
+    "type": "verbeterd",
+    "titel": "Formules en namen: nieuwe vormgeving en meer hulp",
+    "omschrijving": "Formules en namen ziet er nu uit als de andere labs. Met Doe alles voor maakt de app een vraag stap voor stap af, en je krijgt betere feedback bij namen als kooldioxide.",
+    "onderdeel": "Formules en namen",
+    "url": "scheikunde/formulelab.html"
   },
   {
     "id": "temperatuurregeling-grote-reacties",
