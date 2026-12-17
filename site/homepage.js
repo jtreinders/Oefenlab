@@ -59,6 +59,8 @@ function mountHome(){
   form.replaceWith(el("p","card","De lijst met onderdelen kan niet worden gelezen. Je kunt hieronder wel een vak kiezen."));return;
  }
  const catalog=window.ONDERDELEN,original=window.VAKKEN;
+ /* Onderwerpen met een tussenpagina (zie onderdelen.js) staan alleen los in beeld als je zoekt. */
+ const opTussenpagina=new Set(original.flatMap(s=>(s.onderwerpen||[]).filter(t=>t.tussenpagina).map(t=>s.id+"/"+t.id)));
  const visibleSubjects=original.filter(s=>catalog.some(x=>x.vak===s.id));
  const subjectNav=$("subject-nav");
  const fallbackTiles=new Map([...subjectNav.children].map(tile=>[tile.dataset.vakTegel,tile]));
@@ -147,7 +149,7 @@ function mountHome(){
    if(/^\d{4}-\d{2}-\d{2}$/.test(b.publicatiedatum||"")){const t=el("time","pill nieuw-datum","Nieuw sinds "+datumformaat.format(new Date(b.publicatiedatum)));t.dateTime=b.publicatiedatum;kaart.querySelector(".kaartlabels")?.prepend(t);}
    kaarten.push(metVak(kaart,item||b));
   }
-  if(kaarten.length){nieuwGrid.replaceChildren(...kaarten);nieuwBlok.dataset.klaar="ja";render();}
+  if(kaarten.length){nieuwGrid.replaceChildren(...kaarten);nieuwBlok.dataset.klaar="ja";render();window.OefenlabPlek?.toon();}
  }).catch(()=>{});
  const isStart=()=>!toonAlles&&vak.value==="all"&&!q.value.trim()&&[kind,level,bouw].every(f=>f.value==="all");
  const metVak=(kaart,item)=>{const v=vakVan(item.vak);kaart.querySelector(".kaartlabels")?.prepend(el("span","pill vak-label",v.naam));return kaart;};
@@ -177,7 +179,7 @@ function mountHome(){
   const needle=q.value.trim().toLocaleLowerCase("nl");
   for(const s of visibleSubjects){
    if(vak.value!=="all"&&vak.value!==s.id&&!(location.hash==="#wiskunde"&&vak.value==="wiskunde"&&s.id==="rekenen"))continue;
-   const matches=catalog.filter(x=>x.vak===s.id&&window.HOME_NIVEAUS.matches(x,level.value,bouw.value)&&(kind.value==="all"||x.soort===kind.value)&&(!needle||[x.titel,x.tekst,x.soort,x.zoektekst,window.HOME_NIVEAUS.zoekLabels(x),s.naam,s.onderwerpen?.find(t=>t.id===x.onderwerp)?.naam,...(x.varianten||[]).map(v=>v.naam)].some(v=>String(v||"").toLocaleLowerCase("nl").includes(needle))));
+   const matches=catalog.filter(x=>x.vak===s.id&&(needle||!opTussenpagina.has(x.vak+"/"+x.onderwerp))&&window.HOME_NIVEAUS.matches(x,level.value,bouw.value)&&(kind.value==="all"||x.soort===kind.value)&&(!needle||[x.titel,x.tekst,x.soort,x.zoektekst,window.HOME_NIVEAUS.zoekLabels(x),s.naam,s.onderwerpen?.find(t=>t.id===x.onderwerp)?.naam,...(x.varianten||[]).map(v=>v.naam)].some(v=>String(v||"").toLocaleLowerCase("nl").includes(needle))));
    if(!matches.length)continue;
    const section=el("section","stack"),head=el("h2","subject",s.naam);head.id="result-vak-"+s.id;head.tabIndex=-1;head.style.setProperty("--accent",s.kleur);section.setAttribute("aria-labelledby",head.id);section.append(head);
    const topics=[...(s.onderwerpen||[])];
@@ -229,12 +231,19 @@ function mountHome(){
  const reset=$("reset-filters");if(reset)reset.addEventListener("click",()=>{toonAlles=true;q.value="";vak.value="all";level.value="all";bouw.value="all";kind.value="all";remember(true);render();q.focus()});
  window.addEventListener("popstate",()=>{toonAlles=location.hash===ALLE_HASH;restore(history.state?.oefenlabHome);render()});
  window.addEventListener("hashchange",()=>{toonAlles=location.hash===ALLE_HASH;vak.value=fromHash();render()});
- restore(history.state?.oefenlabHome);
+ /* Terug uit een onderdeel: zelfde filters, en dezelfde tegel op dezelfde plek (gedeeld/plek.js). */
+ const plek=window.OefenlabPlek;
+ if(plek){
+  plek.extra=snapshot;
+  plek.naam=()=>q.value.trim()?"zoekresultaten":vak.value!=="all"?vakVan(vak.value).naam:toonAlles?"alle vakken":"de startpagina";
+ }
+ restore(history.state?.oefenlabHome||plek?.herstel?.extra);
  /* Oude #wiskunde-links omvatten ook het vroegere rekenaanbod. Nieuwe #vak-wiskunde-links kiezen uitsluitend Wiskunde.
-    Filters leven alleen in de browsergeschiedenis; er is geen opslag of netwerkverzoek nodig. */
+    Filters leven in de browsergeschiedenis en, voor het teruggaan, in sessionStorage van dit tabblad. Er is geen netwerkverzoek nodig. */
  history.replaceState({...history.state,oefenlabHome:snapshot()},"");
  form.inert=false;
  results.hidden=false;
  render();
+ plek?.toon();
 }
 document.addEventListener("DOMContentLoaded",mountHome);

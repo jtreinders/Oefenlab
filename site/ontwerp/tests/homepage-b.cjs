@@ -11,6 +11,9 @@ const context = { window: {} };
 vm.runInNewContext(fs.readFileSync(path.join(root, 'onderdelen.js'), 'utf8'), context);
 const catalog = JSON.parse(JSON.stringify(context.window.ONDERDELEN));
 const subjectOf = item => item.vak;
+// Besluit JT 17-12-2026: onderwerpen met een tussenpagina staan alleen los op de homepage als je zoekt.
+const tussenpaginaVan = item => context.window.VAKKEN.find(s => s.id === item.vak)?.onderwerpen.find(t => t.id === item.onderwerp)?.tussenpagina;
+const opHome = list => list.filter(x => !tussenpaginaVan(x));
 const base = (process.env.BASE_URL || 'http://127.0.0.1:8000').replace(/\/$/, '');
 const finalHome = (process.env.HOME_PATH || '/index.html') === '/index.html';
 const url = base + (process.env.HOME_PATH || '/index.html');
@@ -41,7 +44,7 @@ function contrast(foreground, background) {
   page.on('response', r => { if (r.status() >= 400) report.failedResponses.push({ url: r.url(), status: r.status() }); });
   const titles = () => page.locator('#results .app-link, #results .tile > strong').allTextContents();
   const expectedTitles = list => list.map(x => x.titel).sort();
-  async function checkTitles(expected) { assert.deepEqual((await titles()).sort(), expectedTitles(expected)); }
+  async function checkTitles(expected) { assert.deepEqual((await titles()).sort(), expectedTitles(opHome(expected))); }
   // Verborgen compatibiliteitsvelden zijn niet meer rechtstreeks klikbaar in Playwright.
   // Gebruik de zichtbare vaktegels; Rekenen navigeert naar Rekenhuis.
   // Het bestaande Rekenen-filter en typeveld blijven via de DOM toetsbaar.
@@ -100,7 +103,7 @@ function contrast(foreground, background) {
     const subjects = [...context.window.VAKKEN, {id:'rekenen',naam:'Rekenen'}];
     for (const group of groups) {
       const id = subjects.find(s=>s.naam===group.subject).id;
-      assert.deepEqual(group.titles.sort(), expectedTitles(catalog.filter(x=>subjectOf(x)===id)));
+      assert.deepEqual(group.titles.sort(), expectedTitles(opHome(catalog).filter(x=>subjectOf(x)===id)));
     }
   });
   await test('Vakfilter: precies de vakken met catalogusonderdelen', async () => {
@@ -202,7 +205,7 @@ function contrast(foreground, background) {
     const schoolLabels={vmbo:['Vmbo'],havo:['Havo'],vwo:['Vwo'],'havo/vwo':['Havo','Vwo'],beide:['Alle niveaus'],mbo:['Mbo'],hoger:['Hoger onderwijs']};
     const bouwLabels={onderbouw:'Onderbouw',bovenbouw:'Bovenbouw'};
     const kwaliteitLabels={ontwikkeling:'In ontwikkeling'};
-    for(const item of catalog){
+    for(const item of opHome(catalog)){
       // Een app kan bewust bij twee vakken staan (bijv. Elektromotoren), per vak met andere labels:
       // vergelijk alle kaarten van dat bestand samen met alle vermeldingen.
       const labels=x=>JSON.stringify([[...(schoolLabels[x.schooltype]||[]),...(x.mbo===true&&x.schooltype!=='mbo'?['Mbo']:[]),...(x.hogeronderwijs===true&&x.schooltype!=='hoger'?['Hoger onderwijs']:[])],
@@ -210,14 +213,14 @@ function contrast(foreground, background) {
       const cards=await page.locator('.app-card').filter({has:page.locator('a.app-link[href='+JSON.stringify(item.bestand)+']')}).all();
       const gezien=[];
       for(const card of cards)gezien.push(JSON.stringify([await card.locator('.niveau-label').allTextContents(),await card.locator('.bouw-label').allTextContents(),await card.locator('.kwaliteitslabel').allTextContents()]));
-      assert.deepEqual(gezien.sort(),catalog.filter(x=>x.bestand===item.bestand).map(labels).sort(),item.titel);
+      assert.deepEqual(gezien.sort(),opHome(catalog).filter(x=>x.bestand===item.bestand).map(labels).sort(),item.titel);
     }
     assert.equal(await page.locator('#voettekst').innerText(),context.window.SITE.voettekst);
     // Sinds de nieuwe huisstijl staat de sitenaam in het logo en de paginatitel; er is geen #titel meer.
     assert.match(await page.title(),new RegExp('^'+context.window.SITE.titel));
     const topics=await page.locator('.topic-heading').allTextContents();
     for(const subject of context.window.VAKKEN)for(const topic of subject.onderwerpen||[]){
-      if(catalog.some(x=>x.vak===subject.id&&x.onderwerp===topic.id))assert.ok(topics.includes(topic.naam),topic.naam);
+      if(opHome(catalog).some(x=>x.vak===subject.id&&x.onderwerp===topic.id))assert.ok(topics.includes(topic.naam),topic.naam);
     }
   });
   await test('Vakfilter schrijft deelbaar URL-fragment; terug en vooruit', async () => {
@@ -289,7 +292,13 @@ function contrast(foreground, background) {
   await test('Alle hoofd- en variantlinks behouden hun bestaande bestemming', async () => {
     await page.goto(url);await reset();
     const links=await page.locator('#results a').evaluateAll(links=>links.map(a=>({text:a.textContent,href:a.href})));
-    for(const item of catalog){
+    // Elk onderdeel dat niet op de homepage staat, moet op zijn tussenpagina staan (anders: bronnen/tussenpaginas/bouw.py draaien).
+    for(const item of catalog.filter(tussenpaginaVan)){
+      const tussen=tussenpaginaVan(item),bron=fs.readFileSync(path.join(root,tussen),'utf8');
+      assert.ok(bron.includes('href="../../'+item.bestand+'"'),tussen+' mist '+item.titel);
+      assert.ok(links.some(a=>a.href===base+'/'+tussen),tussen);
+    }
+    for(const item of opHome(catalog)){
       assert.ok(links.some(a=>a.text===item.titel&&a.href===new URL(item.bestand,base+'/').href),item.titel);
       for(const variant of item.varianten||[])assert.ok(links.some(a=>a.text===variant.naam&&a.href===new URL(variant.bestand,base+'/').href),variant.naam);
     }
@@ -301,7 +310,7 @@ function contrast(foreground, background) {
   await test('Alle kaartafbeeldingen laden, zijn decoratief en hebben een uitsnede van 2:1', async () => {
     await reset();
     report.images=[];
-    for(const item of catalog.filter(x=>x.plaatje)){
+    for(const item of opHome(catalog).filter(x=>x.plaatje)){
       const link=page.getByRole('link',{name:item.titel,exact:true}).and(page.locator('a[href='+JSON.stringify(item.bestand)+']'));
       const card=page.locator('#results .tile').filter({has:link}).first();
       await card.scrollIntoViewIfNeeded();
@@ -316,7 +325,7 @@ function contrast(foreground, background) {
       }catch(error){report.images.push({title:item.titel,loaded:false,error:error.message})}
     }
     assert.deepEqual(report.images.filter(x=>!x.loaded).map(x=>x.title),[],'Niet geladen: '+report.images.filter(x=>!x.loaded).map(x=>x.title).join(', '));
-    assert.equal(await page.locator('#results img').count(),catalog.filter(x=>x.plaatje).length);
+    assert.equal(await page.locator('#results img').count(),opHome(catalog).filter(x=>x.plaatje).length);
     assert.equal(await page.locator('.image-fallback').count(),0);
   });
   await test('Afbeeldingsfout: leesbare fallback, kaart en link blijven bereikbaar', async () => {
@@ -453,7 +462,7 @@ function contrast(foreground, background) {
     }
   });
   await test('Proef A en labdemo: gedeeld script blijft werken', async () => {
-    await page.goto(base+'/ontwerp/homepage-a.html');await checkTitles(catalog);
+    await page.goto(base+'/ontwerp/homepage-a.html');assert.deepEqual((await titles()).sort(),expectedTitles(catalog));
     await page.goto(base+'/ontwerp/lab-navigatie.html');
     await page.getByLabel('Lengte van de pijl in centimeter').fill('4');
     await page.getByRole('button',{name:'Controleer',exact:true}).click();
@@ -517,7 +526,7 @@ function contrast(foreground, background) {
     assert.equal(await phone.locator('#subject').inputValue(),'rekenen');
     await phone.locator('#level').selectOption('vmbo');
     await phone.locator('#reset-filters').tap();
-    assert.equal(await phone.locator('.app-link').count(),catalog.length);
+    assert.equal(await phone.locator('.app-link').count(),opHome(catalog).length);
     await phone.setViewportSize({width:740,height:320});
     assert.ok(await phone.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
     assert.deepEqual(errors,[]);await mobile.close();

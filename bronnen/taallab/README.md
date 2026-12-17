@@ -26,7 +26,9 @@ er vanzelf bij.
 - De voortgang per onderdeel is dezelfde als in het kleine lab (`taallab_<vak>_<lab>`). Het laatst gekozen onderdeel
   staat in `taallab_<vak>_alles`.
 - Deeplink naar één onderdeel: `index.html?onderdeel=<lab>`, eventueel met `&tab=oefen` of `&tab=uitleg`.
-- De kleine labs linken onderaan naar Grammatica: alles. Alle tegels blijven staan (besluit JT 01-12-2026).
+- De kleine labs linken onderaan naar Grammatica: alles. De kleine labs staan op een tussenpagina
+  per onderwerp (`<vak>/overzicht/`), niet meer los op de startpagina (besluit JT 17-12-2026). Draai na een nieuwe of
+  gewijzigde tegel `python3 bronnen/tussenpaginas/bouw.py`.
 
 ## Notatie van een zin
 
