@@ -8318,7 +8318,7 @@
   },
   {
     "id": "formules-namen-labstijl",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-16",
     "titel": "Formules en namen: nieuwe vormgeving en meer hulp",
     "omschrijving": "Formules en namen ziet er nu uit als de andere labs. Met Doe alles voor maakt de app een vraag stap voor stap af, en je krijgt betere feedback bij namen als kooldioxide.",
     "vak": "scheikunde",
@@ -8330,8 +8330,8 @@
       1726,
       1729
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Geslaagde publicatierun 49809174023 (versie 6211e9f956b68c1ccf26206a870cedb00032d7fe) op 16 december 2026; bewijsbestanden op 17 december op beide adressen gelijk aan versie d9c3ee1d13d62584b543df33350ff933dcfd8598.",
     "bewijsbestanden": [
       "scheikunde/formulelab.html"
     ]
@@ -8496,7 +8496,7 @@
   },
   {
     "id": "reactievergelijkingen-labstijl",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-16",
     "titel": "Reactievergelijkingen: nieuwe vormgeving en meer hulp",
     "omschrijving": "Reactievergelijkingen ziet er nu uit als de andere labs. Met Doe alles voor maakt de app een vraag stap voor stap af. In de keuzelijst staat elke reactie nog maar één keer.",
     "vak": "scheikunde",
@@ -8508,15 +8508,15 @@
       1730,
       1737
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Geslaagde publicatierun 49809174023 (versie 6211e9f956b68c1ccf26206a870cedb00032d7fe) op 16 december 2026; bewijsbestanden op 17 december op beide adressen gelijk aan versie d9c3ee1d13d62584b543df33350ff933dcfd8598.",
     "bewijsbestanden": [
       "scheikunde/reactielab.html"
     ]
   },
   {
     "id": "massa-labstijl",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-16",
     "titel": "Massa en massapercentage vernieuwd",
     "omschrijving": "Massa en massapercentage ziet er nu uit als de andere labs. Op een telefoon passen de rekentabellen nu in beeld. Kom je er niet uit? Met Doe alles voor maakt de app de opgave stap voor stap af.",
     "vak": "scheikunde",
@@ -8528,15 +8528,15 @@
       1741,
       1743
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Geslaagde publicatierun 49828045324 (versie cc2bf2fa5b8ffbb4fa9d6978c2d1015dd87afb28) op 16 december 2026; bewijsbestanden op 17 december op beide adressen gelijk aan versie d9c3ee1d13d62584b543df33350ff933dcfd8598.",
     "bewijsbestanden": [
       "scheikunde/massalab.html"
     ]
   },
   {
     "id": "titreren-labstijl",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-16",
     "titel": "Titreren vernieuwd",
     "omschrijving": "Titreren ziet er nu uit als de andere labs. Op een telefoon blijft de buret in beeld terwijl je titreert en past de indicatortabel op het scherm. Je kunt nu ook los oefenen met de buret aflezen, met het verbruik rekenen en met een verdunning rekenen.",
     "vak": "scheikunde",
@@ -8548,15 +8548,15 @@
       1745,
       1747
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Geslaagde publicatierun 49847570987 (versie f05f0ba8ffe37090ac167b1687ed1de1a305774e) op 16 december 2026; bewijsbestanden op 17 december op beide adressen gelijk aan versie d9c3ee1d13d62584b543df33350ff933dcfd8598.",
     "bewijsbestanden": [
       "scheikunde/titreerlab.html"
     ]
   },
   {
     "id": "stoffen-labstijl",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-16",
     "titel": "Stoffen: opgaven laten voordoen en beter op een telefoon",
     "omschrijving": "Bij Stoffen, Scheidingsmethoden, Meten en eenheden, Atomen en ionen, Gassen en druk en Materiaaleigenschappen speel je de uitleg af met een gewone knop. Op een telefoon blijft het beeld zichtbaar tijdens een opgave. Kom je er niet uit? Met Doe alles voor maakt de app de opgave stap voor stap af.",
     "vak": "scheikunde",
@@ -8568,17 +8568,17 @@
       1754,
       1757
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Geslaagde publicatierun 49870954109 (versie 0973e39f769ef2562180091065d686886d0efac2) op 16 december 2026; bewijsbestanden op 17 december op beide adressen gelijk aan versie d9c3ee1d13d62584b543df33350ff933dcfd8598.",
     "bewijsbestanden": [
       "scheikunde/stoffenlab.html"
     ]
   },
   {
     "id": "indicatoren-binas",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-16",
     "titel": "Buffers: bewegende uitleg en beeld bij de vragen",
-    "omschrijving": "De uitleg laat nu met bewegende deeltjes zien wat een buffer doet. Bij de redeneervragen staat een beeld, en de antwoorden staan in willekeurige volgorde. De indicatoren lakmoes en methyloranje veranderen nu bij dezelfde pH van kleur als in Binas.",
+    "omschrijving": "Buffers, Titreren en Buffer in je bloed leggen nu stap voor stap uit, met de proef, bewegende deeltjes of een grafiek ernaast. Bij de vragen staat een beeld, en na een fout krijg je een gerichte aanwijzing. De kleuromslag van de indicatoren komt overeen met Binas.",
     "vak": "scheikunde",
     "lab": "scheikunde/buffers/",
     "onderdeel": null,
@@ -8586,17 +8586,20 @@
     "type": "verbeterd",
     "prs": [
       1752,
-      1763
+      1763,
+      1767
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Geslaagde publicatierun 49919259742 (versie 96263b18def3fdfb8d796d478d27e0039c5b664d) op 16 december 2026; bewijsbestanden op 17 december op beide adressen gelijk aan versie d9c3ee1d13d62584b543df33350ff933dcfd8598.",
     "bewijsbestanden": [
-      "scheikunde/buffers/indicator.js"
+      "scheikunde/buffers/indicator.js",
+      "scheikunde/buffers/titreren.html",
+      "scheikunde/buffers/bloed.html"
     ]
   },
   {
     "id": "binas-redox-zouten",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-16",
     "titel": "Redoxreacties en Zouten: waarden gelijk aan Binas",
     "omschrijving": "Zes standaardpotentialen en zeven plekken in de oplosbaarheidstabel zijn gelijkgemaakt aan Binas. Bij Redoxreacties krijg je na een fout eerst een hint. Bij Zouten lees je wat er gebeurt als een zout niet bestaat.",
     "vak": "scheikunde",
@@ -8607,8 +8610,8 @@
     "prs": [
       1766
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Geslaagde publicatierun 49919259742 (versie 96263b18def3fdfb8d796d478d27e0039c5b664d) op 16 december 2026; bewijsbestanden op 17 december op beide adressen gelijk aan versie d9c3ee1d13d62584b543df33350ff933dcfd8598.",
     "bewijsbestanden": [
       "scheikunde/redox/model.js",
       "scheikunde/zouten/kern.js"
@@ -8748,26 +8751,6 @@
       "natuurkunde/van-atoom-tot-heelal/index.html",
       "natuurkunde/van-atoom-tot-heelal/zoomwereld.js",
       "natuurkunde/van-atoom-tot-heelal/voorwerpen.js"
-    ]
-  },
-  {
-    "id": "buffers-titreren-bloed",
-    "publicatiedatum": null,
-    "titel": "Titreren en Buffer in je bloed: stap voor stap met beeld",
-    "omschrijving": "Beide pagina’s leggen nu stap voor stap uit, met de proef, de deeltjes of een grafiek ernaast. Bij Oefenen staat het beeld naast de vraag. Na een fout krijg je een aanwijzing die bij je fout past.",
-    "vak": "scheikunde",
-    "lab": "scheikunde/buffers/",
-    "onderdeel": null,
-    "url": null,
-    "type": "verbeterd",
-    "prs": [
-      1767
-    ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "scheikunde/buffers/titreren.html",
-      "scheikunde/buffers/bloed.html"
     ]
   },
   {
