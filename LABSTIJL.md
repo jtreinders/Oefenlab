@@ -130,6 +130,7 @@ Regels:
 - Kaarten: wit, rand 1 px `--line`, radius 10 px (`--r`), binnenruimte 16×18 px. (Variant A had 2 px en 14 px.)
 - Knoppen en chips: volledig rond (`border-radius:999px`) voor chips, tabs en segmentknoppen; 10 px voor gewone knoppen.
 - Alles wat je kunt aanklikken is **minstens 44 px hoog**.
+  Uitzondering (besluit JT 17-12-2026, #1727): de stapstipjes (`.wdots`) zijn 28 px. *Vorige* en *Volgende* bieden dezelfde route.
 - Focus: 3 px omlijning in de inktkleur, 2 px afstand. Nooit wegpoetsen.
 - Geen schaduwen, behalve de dunne lijn onder de gekozen tab en de schaduw onder een plakkend beeld op de telefoon.
 - Scheiding tussen beeld en bijschrift: een **gestippelde** lijn (`2px dashed var(--line)`).
