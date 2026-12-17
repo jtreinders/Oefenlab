@@ -167,11 +167,30 @@ function stoommachineSvg(th){
     o+=wolk(262,84,76,8,5,KL.water,90,2.4);}
   const uitStroomt=(fl==='uitlaat'&&pl>pU+0.05)||(fr==='uitlaat'&&pr>pU+0.05)||beweeg()&&(fl==='uitlaat'||fr==='uitlaat');
   if(uitStroomt&&!A.verberg)o+=stroom(uitPad,8,KL.gebruikt,0.6,3);
-  // ketel en vuur
-  o+=`<g data-deel="ketel"><rect x="15" y="22" width="140" height="80" rx="34" fill="#eef4fa" stroke="${ink}" stroke-width="2.5"/>`+
-     `<path d="M17 62 H153 V70 Q153 100 121 100 H49 Q17 100 17 70 Z" fill="#cfe3f7"/><line x1="18" y1="62" x2="152" y2="62" stroke="${KL.water}" stroke-width="2"/></g>`;
-  o+=wolk(30,66,110,30,12,KL.water,0,2.6)+wolk(36,32,100,26,9,KL.vers,20,2.6);
-  o+=tekst(85,94,`${komma(pk)} bar · ${Math.round(K.kookpunt(pk))} °C`,{a:'middle',s:12,b:true});
+  // Keteldoorsnede: de stalen wand omlijst de stoomruimte en het water.
+  o+=`<defs>
+    <linearGradient id="ketelstaal" x2="0" y2="100%">
+      <stop stop-color="#657582"/><stop offset=".3" stop-color="#e4ebef"/><stop offset="1" stop-color="#536576"/>
+    </linearGradient>
+    <linearGradient id="ketelwater" x2="0" y2="100%">
+      <stop stop-color="#deedf9"/><stop offset="1" stop-color="#a8ccea"/>
+    </linearGradient>
+    <clipPath id="ketelruimte"><rect x="20" y="27" width="130" height="70" rx="29"/></clipPath>
+  </defs>`;
+  o+=`<g data-deel="ketel">
+    <rect x="15" y="22" width="140" height="80" rx="34" fill="url(#ketelstaal)" stroke="${ink}" stroke-width="2.5"/>
+    <g clip-path="url(#ketelruimte)">
+      <rect x="20" y="27" width="130" height="70" fill="#f3f8fc"/>
+      <rect x="20" y="62" width="130" height="35" fill="url(#ketelwater)"/>
+      <path d="M20 62 H150" stroke="${KL.water}" stroke-width="2"/>
+      ${wolk(30,65,110,15,12,KL.water,0,2.6)}${wolk(36,32,100,26,9,KL.vers,20,2.6)}
+    </g>
+    <rect x="20" y="27" width="130" height="70" rx="29" fill="none" stroke="#526778"/>
+  </g>`;
+  o+=`<g>
+    <rect x="24" y="81" width="122" height="22" rx="5" fill="#fff" stroke="#526778"/>
+    ${tekst(85,97,`${komma(pk)} bar · ${Math.round(K.kookpunt(pk))} °C`,{a:'middle',s:14,b:true})}
+  </g>`;
   // veiligheidsklep met gewicht aan een hefboom, en een manometer op de stoomleiding
   o+=`<g data-deel="veiligheidsklep"><rect x="36" y="14" width="10" height="10" fill="${metaal2}" stroke="${ink}" stroke-width="1.5"/><line x1="30" y1="12" x2="78" y2="12" stroke="${ink}" stroke-width="3"/><circle cx="30" cy="12" r="2.5" fill="${ink}"/><rect x="72" y="8" width="12" height="12" rx="2" fill="#5b6470" stroke="${ink}"/></g>`;
   o+=`<g data-deel="manometer"><line x1="168" y1="38" x2="168" y2="30" stroke="${ink}" stroke-width="3"/><circle cx="168" cy="21" r="10" fill="#fff" stroke="${ink}" stroke-width="2"/><line x1="168" y1="21" x2="${168-7*Math.cos(Math.PI*pk/14)}" y2="${21-7*Math.sin(Math.PI*pk/14)}" stroke="#b3261e" stroke-width="2"/></g>`;
