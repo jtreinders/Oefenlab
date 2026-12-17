@@ -34,7 +34,7 @@ const klem = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 const glad = (a, b, x) => { const t = klem((x - a) / (b - a)); return t * t * (3 - 2 * t); };
 
 export function branderToestand(lucht = .5, gas = 1) {
-  if (gas <= .02) return {soort: 'uit', kort: 'geen vlam', uitleg: 'De gaskraan is dicht. Er stroomt geen gas, dus er is geen vlam.'};
+  if (gas <= .02) return {soort: 'uit', kort: 'geen vlam', uitleg: 'De gasregelknop is dicht. Er stroomt geen gas, dus er is geen vlam.'};
   if (lucht < .25) return {soort: 'geel', kort: 'gele vlam', uitleg: 'De luchtschijf is dicht. Er komt te weinig zuurstof bij het gas. De verbranding is onvolledig: in de gele vlam gloeien roetdeeltjes.'};
   if (lucht < .7) return {soort: 'blauw', kort: 'blauwe vlam', uitleg: 'De luchtschijf is half open. Er komt genoeg zuurstof bij het gas. De verbranding is volledig: een rustige blauwe vlam.'};
   return {soort: 'ruisend', kort: 'ruisende blauwe vlam', uitleg: 'De luchtschijf is ver open. Er komt veel zuurstof bij het gas. Je hoort de vlam ruisen. Dit is de heetste vlam.'};
@@ -90,7 +90,7 @@ function lijfSVG(id, lucht, gas, labels) {
   return tecluLijf({lucht,gas}) + (labels
     ? lbl(113,153,141,148,'brandermond') + lbl(109,196,143,194,'schoorsteen')
       + lbl(122,257,156,246,'schouw') + lbl(98,282,56,266,'luchtinlaat','end')
-      + lbl(68,289,46,285,'luchtregelring','end') + lbl(69,308,46,311,'gasregelaar','end')
+      + lbl(68,289,46,285,'luchtschijf','end') + lbl(69,308,46,311,'gasregelknop','end')
       + lbl(144,305,156,289,'gasinlaat') + lbl(181,320,191,341,'gasslang')
       + lbl(49,340,36,340,'voet','end')
     : '');

@@ -101,9 +101,9 @@ export const OPSTELLINGEN=[
 /* ---------- 5. Brander ---------- volgorde = de nummers in de tekening */
 export const BRANDERDELEN=[
   {id:'schoorsteen',naam:'Schoorsteen',functie:'Hier mengen gas en lucht.',plek:'de hoge metalen buis'},
-  {id:'luchtregelring',naam:'Luchtregelring',functie:'Regelt hoeveel lucht erbij komt.',plek:'de brede ring onder de buis'},
-  {id:'gasregelaar',naam:'Gasregelaar',functie:'Regelt hoeveel gas er stroomt.',plek:'de zwarte draaiknop'},
-  {id:'gasslang',naam:'Gasslang',functie:'Brengt het gas van de gaskraan op tafel naar de brander.',plek:'de rode slang'},
+  {id:'luchtschijf',naam:'Luchtschijf',functie:'Regelt hoeveel lucht erbij komt.',plek:'de brede ring onder de buis'},
+  {id:'gasregelknop',naam:'Gasregelknop',functie:'Regelt hoeveel gas er stroomt.',plek:'de zwarte draaiknop'},
+  {id:'gasslang',naam:'Gasslang',functie:'Brengt het gas van de gele gaskraan op de tafel naar de brander.',plek:'de rode slang'},
   {id:'voet',naam:'Voet',functie:'Laat de brander stevig staan.',plek:'de ronde onderkant'},
 ];
 export const VLAMMEN={
@@ -116,14 +116,14 @@ export const VLAMMEN={
 export const vlamSoort=(lucht,gas)=>gas<=.02?'uit':lucht<.25?'geel':lucht<.7?'blauw':'ruisend';
 export const INSTELLEN=[
   {doel:'geel',vraag:'Je moet even wachten op je groepje. Stel de pauzevlam in.',hint:'De pauzevlam moet goed zichtbaar zijn. Hoeveel lucht hoort daarbij?'},
-  {doel:'blauw',vraag:'Verwarm water rustig. Stel de goede vlam in.',hint:'Zet de luchtregelring ongeveer half open.'},
+  {doel:'blauw',vraag:'Verwarm water rustig. Stel de goede vlam in.',hint:'Zet de luchtschijf ongeveer half open.'},
   {doel:'ruisend',vraag:'Verhit een stof heel sterk. Stel de heetste vlam in.',hint:'Meer lucht geeft een hetere vlam.'},
   {doel:'uit',vraag:'De proef is klaar. Zorg dat er geen vlam meer is.',hint:'Zonder gas is er geen vlam.'},
 ];
 export const VOORSPEL=[
-  {van:[.05,.6],naar:[.9,.6],vraag:'Het gas blijft gelijk. Je draait de luchtregelring van dicht naar ver open. Wat gebeurt er?',opties:['De gele vlam wordt blauw en gaat ruisen','De vlam gaat uit','De vlam blijft geel en wordt groter'],waarom:'Er komt meer zuurstof bij het gas. Het gas verbrandt beter en de vlam wordt heter.',hint:'Wat doet extra zuurstof met een vlam?'},
+  {van:[.05,.6],naar:[.9,.6],vraag:'Het gas blijft gelijk. Je draait de luchtschijf van dicht naar ver open. Wat gebeurt er?',opties:['De gele vlam wordt blauw en gaat ruisen','De vlam gaat uit','De vlam blijft geel en wordt groter'],waarom:'Er komt meer zuurstof bij het gas. Het gas verbrandt beter en de vlam wordt heter.',hint:'Wat doet extra zuurstof met een vlam?'},
   {van:[.5,.3],naar:[.5,1],vraag:'De lucht blijft gelijk. Je draait het gas verder open. Wat gebeurt er?',opties:['De blauwe vlam wordt groter','De vlam wordt geel','De vlam gaat uit'],waarom:'Er stroomt meer gas. Er is dus meer brandstof.',hint:'Je verandert alleen de hoeveelheid gas.'},
-  {van:[.9,.7],naar:[.05,.7],vraag:'Het gas blijft gelijk. Je draait de luchtregelring dicht. Wat gebeurt er?',opties:['De blauwe vlam wordt geel','De vlam wordt heter','De vlam gaat uit'],waarom:'Er komt minder zuurstof bij het gas. In de gele vlam gloeien kleine roetdeeltjes.',hint:'Er komt nu minder zuurstof bij.'},
+  {van:[.9,.7],naar:[.05,.7],vraag:'Het gas blijft gelijk. Je draait de luchtschijf dicht. Wat gebeurt er?',opties:['De blauwe vlam wordt geel','De vlam wordt heter','De vlam gaat uit'],waarom:'Er komt minder zuurstof bij het gas. In de gele vlam gloeien kleine roetdeeltjes.',hint:'Er komt nu minder zuurstof bij.'},
 ];
 
 /* ---------- vragen maken ---------- */
@@ -162,10 +162,12 @@ export function vragenVoor(ond,r=Math.random){
       {soort:'keuze',titel:'Kies het nummer',goed:i,opties:BRANDERDELEN.map((_,j)=>({v:j,t:String(j+1)})),hint:`Zoek ${d.plek}.`,waarom:`De ${d.naam.toLowerCase()} is ${d.plek}.`,tip:'Dat is een ander onderdeel.'},
       keuze('Wat doet het?',[d.functie,...schud(BRANDERDELEN.filter(x=>x!==d),r).slice(0,2).map(x=>x.functie)],'De naam van het onderdeel helpt je.',d.functie,'Dat doet een ander onderdeel.',r)]})),
     ...[['geel',.05,.6],['blauw',.5,.7],['ruisend',.95,.8]].map(([v,l,g])=>({id:'w-'+v,ond,label:'vlam herkennen',vraag:'Kijk naar de vlam.',groot:'Welke vlam is dit?',beeld:{k:'brander',lucht:l,gas:g,geheim:true},kort:`${VLAMMEN[v].naam}: ${VLAMMEN[v].gebruik}`,stappen:[
-      keuze('Kies de vlam',[v,...['geel','blauw','ruisend'].filter(x=>x!==v)].map(x=>VLAMMEN[x].naam),'Let op de kleur en op hoe ver de luchtregelring open staat.',VLAMMEN[v].naam+'.','Kijk naar de kleur en naar de opening boven de luchtregelring.',r),
+      keuze('Kies de vlam',[v,...['geel','blauw','ruisend'].filter(x=>x!==v)].map(x=>VLAMMEN[x].naam),'Let op de kleur en op hoe ver de luchtschijf open staat.',VLAMMEN[v].naam+'.','Kijk naar de kleur en naar de opening boven de luchtschijf.',r),
       keuze('Waarvoor gebruik je hem?',[v,...['geel','blauw','ruisend'].filter(x=>x!==v)].map(x=>VLAMMEN[x].gebruik),'Blauw is heet. Geel zie je goed.',VLAMMEN[v].gebruik,'Dat hoort bij een andere vlam.',r)]})),
     ...INSTELLEN.map(s=>({id:'s-'+s.doel,ond,label:'instellen',vraag:'Stel de brander in.',groot:s.vraag,beeld:{k:'brander',lucht:s.doel==='blauw'?.05:.5,gas:.5,geheim:true},kort:`${s.vraag} → ${VLAMMEN[s.doel].naam}`,stappen:[
-      {soort:'instellen',titel:'Draai aan de gasregelaar en de luchtregelring',goed:s.doel,start:[s.doel==='blauw'?.05:.5,.5],hint:s.hint,waarom:`${VLAMMEN[s.doel].naam}. ${VLAMMEN[s.doel].gebruik}`,tip:'Dit is nog niet de goede vlam.'}]})),
+      {soort:'instellen',titel:'Draai aan de gasregelknop en de luchtschijf',goed:s.doel,start:[s.doel==='blauw'?.05:.5,.5],hint:s.hint,waarom:`${VLAMMEN[s.doel].naam}. ${VLAMMEN[s.doel].gebruik}`,tip:'Dit is nog niet de goede vlam.'}]})),
+    {id:'g-kraan',ond,label:'gaskraan of knop',vraag:'Je bent klaar met de brander.',groot:'De gasregelknop op de brander is dicht. Wat doe je daarna?',beeld:{k:'brander',lucht:.5,gas:0,geheim:true},kort:'Klaar? Ook de gele gaskraan op de tafel dicht.',stappen:[
+      keuze('Kies wat je doet',['De gele gaskraan op de tafel dichtdraaien','De luchtschijf ver opendraaien','De gasslang lostrekken'],'Waar komt het gas vandaan?','Zo staat er geen gas meer op de slang.','Dan staat er nog steeds gas op de slang.',r)]},
     ...VOORSPEL.map((s,i)=>({id:'p-'+i,ond,label:'voorspellen',vraag:'Voorspel wat er gebeurt.',groot:s.vraag,beeld:{k:'brander',lucht:s.van[0],gas:s.van[1],geheim:true},na:{k:'brander',lucht:s.naar[0],gas:s.naar[1]},kort:s.opties[0],stappen:[
       keuze('Wat gebeurt er?',s.opties,s.hint,s.waarom,'Denk aan wat je verandert: gas of lucht.',r)]}))];
   return [];
@@ -217,10 +219,11 @@ export const UITLEG={
     {h:'Een kolf vastzetten',p:'Een kookkolf is bol en valt om. De <b>klem van het statief</b> houdt de hals vast.',b:{k:'opstelling',id:'kolf',gekozen:['statief','kookkolf','brander']}},
   ],
   brander:[
-    {h:'De onderdelen',p:'Gas komt binnen door de <b>gasslang</b> (4). Met de <b>gasregelaar</b> (3) kies je hoeveel gas. Met de <b>luchtregelring</b> (2) kies je hoeveel lucht. In de <b>schoorsteen</b> (1) mengen ze.',b:{k:'nummers'}},
-    {h:'Gele vlam: pauze',p:'De luchtregelring is <b>dicht</b>. Er komt weinig zuurstof bij. De vlam is geel en goed zichtbaar. Gebruik hem als je even niet verwarmt. Hij maakt glas zwart van het roet.',b:{k:'brander',lucht:.05,gas:.6}},
-    {h:'Blauwe vlam: rustig verwarmen',p:'De luchtregelring is <b>half open</b>. Er is genoeg zuurstof. De vlam is blauw en heet. Let op: je ziet hem slecht.',b:{k:'brander',lucht:.5,gas:.7}},
-    {h:'Ruisende vlam: sterk verwarmen',p:'De luchtregelring is <b>ver open</b>. Je hoort de vlam ruisen. Dit is de <b>heetste</b> vlam.',b:{k:'brander',lucht:.95,gas:.8}},
+    {h:'De onderdelen',p:'Op de tafel zit de <b>gele gaskraan</b>. Van daar stroomt het gas door de <b>gasslang</b> (4) naar de brander. Met de <b>gasregelknop</b> (3) kies je hoeveel gas. Met de <b>luchtschijf</b> (2) kies je hoeveel lucht. In de <b>schoorsteen</b> (1) mengen ze.',b:{k:'nummers'}},
+    {h:'Gele vlam: pauze',p:'De luchtschijf is <b>dicht</b>. Er komt weinig zuurstof bij. De vlam is geel en goed zichtbaar. Gebruik hem als je even niet verwarmt. Hij maakt glas zwart van het roet.',b:{k:'brander',lucht:.05,gas:.6}},
+    {h:'Blauwe vlam: rustig verwarmen',p:'De luchtschijf is <b>half open</b>. Er is genoeg zuurstof. De vlam is blauw en heet. Let op: je ziet hem slecht.',b:{k:'brander',lucht:.5,gas:.7}},
+    {h:'Ruisende vlam: sterk verwarmen',p:'De luchtschijf is <b>ver open</b>. Je hoort de vlam ruisen. Dit is de <b>heetste</b> vlam.',b:{k:'brander',lucht:.95,gas:.8}},
     {h:'Gas en lucht doen iets anders',p:'Meer <b>gas</b> maakt de vlam groter. Meer <b>lucht</b> maakt de vlam blauwer en heter. Een echte brander steek je alleen aan zoals je docent het voordoet.',b:{k:'brander',lucht:.5,gas:1}},
+    {h:'Klaar? Twee knoppen dicht',p:'Draai de <b>gasregelknop</b> op de brander dicht. De vlam gaat uit. Draai daarna ook de <b>gele gaskraan op de tafel</b> dicht. Zo staat er geen gas meer op de slang.',b:{k:'brander',lucht:.5,gas:0}},
   ],
 };
