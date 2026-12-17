@@ -118,7 +118,7 @@ export const INSTELLEN=[
   {doel:'geel',vraag:'Je moet even wachten op je groepje. Stel de pauzevlam in.',hint:'De pauzevlam moet goed zichtbaar zijn. Hoeveel lucht hoort daarbij?'},
   {doel:'blauw',vraag:'Verwarm water rustig. Stel de goede vlam in.',hint:'Zet de luchtschijf ongeveer half open.'},
   {doel:'ruisend',vraag:'Verhit een stof heel sterk. Stel de heetste vlam in.',hint:'Meer lucht geeft een hetere vlam.'},
-  {doel:'uit',vraag:'De proef is klaar. Zorg dat er geen vlam meer is.',hint:'Zonder gas is er geen vlam.'},
+  {doel:'uit',vraag:'Zorg dat er geen gas door de brander stroomt.',hint:'Zonder gas is er geen vlam.'},
 ];
 export const VOORSPEL=[
   {van:[.05,.6],naar:[.9,.6],vraag:'Het gas blijft gelijk. Je draait de luchtschijf van dicht naar ver open. Wat gebeurt er?',opties:['De gele vlam wordt blauw en gaat ruisen','De vlam gaat uit','De vlam blijft geel en wordt groter'],waarom:'Er komt meer zuurstof bij het gas. Het gas verbrandt beter en de vlam wordt heter.',hint:'Wat doet extra zuurstof met een vlam?'},
@@ -166,8 +166,9 @@ export function vragenVoor(ond,r=Math.random){
       keuze('Waarvoor gebruik je hem?',[v,...['geel','blauw','ruisend'].filter(x=>x!==v)].map(x=>VLAMMEN[x].gebruik),'Blauw is heet. Geel zie je goed.',VLAMMEN[v].gebruik,'Dat hoort bij een andere vlam.',r)]})),
     ...INSTELLEN.map(s=>({id:'s-'+s.doel,ond,label:'instellen',vraag:'Stel de brander in.',groot:s.vraag,beeld:{k:'brander',lucht:s.doel==='blauw'?.05:.5,gas:.5,geheim:true},kort:`${s.vraag} → ${VLAMMEN[s.doel].naam}`,stappen:[
       {soort:'instellen',titel:'Draai aan de gasregelknop en de luchtschijf',goed:s.doel,start:[s.doel==='blauw'?.05:.5,.5],hint:s.hint,waarom:`${VLAMMEN[s.doel].naam}. ${VLAMMEN[s.doel].gebruik}`,tip:'Dit is nog niet de goede vlam.'}]})),
-    {id:'g-kraan',ond,label:'gaskraan of knop',vraag:'Je bent klaar met de brander.',groot:'De gasregelknop op de brander is dicht. Wat doe je daarna?',beeld:{k:'brander',lucht:.5,gas:0,geheim:true},kort:'Klaar? Ook de gele gaskraan op de tafel dicht.',stappen:[
-      keuze('Kies wat je doet',['De gele gaskraan op de tafel dichtdraaien','De luchtschijf ver opendraaien','De gasslang lostrekken'],'Waar komt het gas vandaan?','Zo staat er geen gas meer op de slang.','Dan staat er nog steeds gas op de slang.',r)]},
+    {id:'g-kraan',ond,label:'gaskraan of knop',vraag:'De brander brandt nog.',groot:'Je bent klaar met verwarmen. In welke volgorde sluit je af?',beeld:{k:'brander',lucht:.5,gas:.6,geheim:true},na:{k:'brander',lucht:.5,gas:0},kort:'Afsluiten: eerst de gaskraan op de tafel, dan de gasregelknop.',stappen:[
+      keuze('Wat doe je eerst?',['De gele gaskraan op de tafel dichtdraaien','De gasregelknop op de brander dichtdraaien','De luchtschijf ver opendraaien'],'Begin waar het gas vandaan komt.','Er komt geen gas meer in de slang. De vlam gaat uit.','Dat is niet de eerste stap.',r),
+      keuze('Wat doe je daarna?',['De gasregelknop op de brander dichtdraaien','De gasslang lostrekken','De gaskraan weer opendraaien'],'De brander moet klaarstaan voor de volgende keer.','Zo staat de brander dicht als iemand de gaskraan weer opendraait.','Zo sluit je niet veilig af.',r)]},
     ...VOORSPEL.map((s,i)=>({id:'p-'+i,ond,label:'voorspellen',vraag:'Voorspel wat er gebeurt.',groot:s.vraag,beeld:{k:'brander',lucht:s.van[0],gas:s.van[1],geheim:true},na:{k:'brander',lucht:s.naar[0],gas:s.naar[1]},kort:s.opties[0],stappen:[
       keuze('Wat gebeurt er?',s.opties,s.hint,s.waarom,'Denk aan wat je verandert: gas of lucht.',r)]}))];
   return [];
@@ -224,6 +225,6 @@ export const UITLEG={
     {h:'Blauwe vlam: rustig verwarmen',p:'De luchtschijf is <b>half open</b>. Er is genoeg zuurstof. De vlam is blauw en heet. Let op: je ziet hem slecht.',b:{k:'brander',lucht:.5,gas:.7}},
     {h:'Ruisende vlam: sterk verwarmen',p:'De luchtschijf is <b>ver open</b>. Je hoort de vlam ruisen. Dit is de <b>heetste</b> vlam.',b:{k:'brander',lucht:.95,gas:.8}},
     {h:'Gas en lucht doen iets anders',p:'Meer <b>gas</b> maakt de vlam groter. Meer <b>lucht</b> maakt de vlam blauwer en heter. Een echte brander steek je alleen aan zoals je docent het voordoet.',b:{k:'brander',lucht:.5,gas:1}},
-    {h:'Klaar? Twee knoppen dicht',p:'Draai de <b>gasregelknop</b> op de brander dicht. De vlam gaat uit. Draai daarna ook de <b>gele gaskraan op de tafel</b> dicht. Zo staat er geen gas meer op de slang.',b:{k:'brander',lucht:.5,gas:0}},
+    {h:'Klaar? Eerst de gaskraan',p:'Draai eerst de <b>gele gaskraan op de tafel</b> dicht. Er komt geen gas meer in de slang en de vlam gaat uit. Draai daarna de <b>gasregelknop</b> op de brander dicht.',b:{k:'brander',lucht:.5,gas:0}},
   ],
 };
