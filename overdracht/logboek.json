@@ -8934,5 +8934,27 @@
       "natuurkunde/nask-startlab/kern.js",
       "toetslab/banken/nask-start.vragen.js"
     ]
+  },
+  {
+    "id": "digitale-techniek-karnaugh-leesbaarheid",
+    "publicatiedatum": null,
+    "titel": "Lees het Karnaugh-diagram makkelijker af",
+    "omschrijving": "Vergelijk de rijen en kolommen ook op een telefoon. Het diagram gebruikt meer ruimte en de legenda staat onder de vakken.",
+    "vak": "hoger-onderwijs",
+    "lab": "techniek/logische-schakelingen/index.html?niveau=3",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1801
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/logische-schakelingen/index.html",
+      "techniek/logische-schakelingen/beeld.js",
+      "onderdelen.js",
+      "img/digitale-techniek.jpg"
+    ]
   }
 ]
