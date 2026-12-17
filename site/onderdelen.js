@@ -1233,6 +1233,12 @@ window.ONDERDELEN = [
     tekst: "Reken met machten en wortels en schrijf grote en kleine getallen. Verdien munten voor je Rekenhuis.", zoektekst: "Reken met machten en wortels en schrijf grote en kleine getallen. De uitleg laat elke stap zien met een bewegende tekening. Tien opgaven af? Dan verdien je munten voor je Rekenhuis.",
     plaatje: "img/rekenen-machten-wortels.jpg", bestand: "rekenen/machten-wortels.html"
   },
+  {
+    vak: "rekenen", onderwerp: "getallen",
+    titel: "Machten van 10", soort: "Lab", schooltype: "beide", bouw: "beide",
+    tekst: "Zoom van atoom tot heelal en oefen met machten van 10 en de wetenschappelijke notatie.", zoektekst: "Zoom van de plancklengte via atomen, cellen, mensen en planeten tot het waarneembare heelal en oefen met machten van 10. Zoek 336 maten met hun bron op, vergelijk twee maten en gebruik de wetenschappelijke notatie. Machten van tien, tienmachten, schaal, maten van atoom tot heelal.",
+    plaatje: "img/schaallab.jpg", bestand: "natuurkunde/schaallab/index.html"
+  },
 
   {
     vak: "rekenen", onderwerp: "getallen",
@@ -1941,15 +1947,6 @@ window.ONDERDELEN = [
     tekst: "Zoom vloeiend van quark tot heelal, langs mijten, dino’s, torens, planeten en nevels.", zoektekst: "Zoom schermvullend en vloeiend van de plancklengte tot het waarneembare heelal. Vergelijk ruim driehonderd voorwerpen op ware schaal: moleculen, virussen, huisstofmijt, dieren, dinosauriërs, Martinitoren, Euromast, piramides, werelddelen, planeten, sterren, Voyager, nevels en sterrenstelsels. Scale of the Universe.",
     plaatje: "img/van-atoom-tot-heelal.jpg",
     bestand: "natuurkunde/van-atoom-tot-heelal/index.html"
-  },
-  {
-    vak: "natuurkunde", onderwerp: "heelal",
-    titel: "Maten van atoom tot heelal",
-    schooltype: "beide", bouw: "beide",
-    soort: "Lab",
-    tekst: "Zoek 336 maten met hun bron op, vergelijk ze en oefen met machten van tien.", zoektekst: "Zoom op één liniaal met machten van tien van de plancklengte via atoomkernen, atomen, cellen, mensen en planeten tot het waarneembare heelal. Met meer dan driehonderd maten met bron, wetenschappelijke notatie en schaalroutes.",
-    plaatje: "img/schaallab.jpg",
-    bestand: "natuurkunde/schaallab/index.html"
   },
   {
     vak: "natuurkunde", onderwerp: "heelal",
