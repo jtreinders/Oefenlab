@@ -1720,7 +1720,7 @@ window.ONDERDELEN = [
   {
     vak: "natuurkunde", onderwerp: "basis",
     titel: "Rekenen met formules",
-    schooltype: "beide", bouw: "beide",
+    schooltype: "beide", bouw: "bovenbouw",
     soort: "Lab",
     tekst: "Oefen de vijf stappen: gegeven, gevraagd, formule, berekening en antwoord.", zoektekst: "Oefen de vijf stappen: gegeven, gevraagd, formule, berekening en antwoord. Van snelheid en kracht tot schakelingen, warmte, lenzen en golven, met de Binas van jouw niveau.",
     plaatje: "img/rekenen-met-formules.jpg",
@@ -1729,7 +1729,7 @@ window.ONDERDELEN = [
   {
     vak: "natuurkunde", onderwerp: "basis",
     titel: "Oefenen in Binas",
-    schooltype: "beide", bouw: "beide",
+    schooltype: "beide", bouw: "bovenbouw",
     soort: "Lab",
     tekst: "Zoek snel de goede tabel in je eigen Binas. Oefen met eenheden, constanten en formules.", zoektekst: "Zoek snel de goede tabel in je eigen Binas. Oefen met grootheden en eenheden, voorvoegsels, constanten, stofgegevens en formules.",
     plaatje: "img/oefenen-in-binas.jpg",
