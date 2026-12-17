@@ -135,6 +135,76 @@ GEBIED_FEIT = {
 GEBIED_ALIAS = {'De Biesbosch': ['Biesbosch', 'Biesbos', 'Nationaal Park De Biesbosch'], 'Veluwe': ['De Veluwe'],
                 'Randstad': ['De Randstad'], 'Rijnmond': ['Stadsregio Rotterdam'], 'Afsluitdijk': ['De Afsluitdijk']}
 
+# ---------- Caribisch deel van het Koninkrijk ----------
+# Geen provincies: Bonaire, Sint Eustatius en Saba zijn bijzondere gemeenten van Nederland (sinds 2010);
+# Aruba, Curaçao en Sint Maarten zijn landen binnen het Koninkrijk.
+# Plek: (naam, soort, lengte, breedte, feitje). Ligging uit GeoNames, behalve waar 'eigen' staat.
+EILANDEN = {
+    'Aruba': ('Land binnen het Koninkrijk der Nederlanden.', [
+        ('Oranjestad', 'hoofd', -70.0270, 12.5240, 'Hoofdstad van Aruba.'),
+        ('San Nicolas', 'plaats', -69.9071, 12.4362, 'Stad in het zuidoosten van Aruba.'),
+        ('Noord', 'plaats', -70.0320, 12.5660, 'Plaats in het noordwesten, bij de grote hotels aan het strand.'),
+        ('Santa Cruz', 'plaats', -69.9809, 12.5095, 'Plaats midden op Aruba.'),
+        ('Savaneta', 'plaats', -69.9381, 12.4503, 'Plaats aan de zuidkust van Aruba.'),
+        ('Paradera', 'plaats', -70.0069, 12.5351, 'Plaats ten oosten van Oranjestad.'),
+        ('Hooiberg', 'berg', -69.9951, 12.5173, 'Bekende heuvel midden op Aruba.'),
+        ('Jamanota', 'berg', -69.9406, 12.4871, 'Hoogste punt van Aruba: 188 meter.'),
+    ]),
+    'Bonaire': ('Bijzondere gemeente van Nederland.', [
+        ('Kralendijk', 'hoofd', -68.2757, 12.1500, 'Hoofdplaats van Bonaire.'),  # eigen: GeoNames is hier afgerond
+        ('Rincon', 'plaats', -68.3306, 12.2376, 'Oudste dorp van Bonaire.'),
+        ('Antriol', 'plaats', -68.2704, 12.1663, 'Plaats ten noorden van Kralendijk.'),
+        ('Nikiboko', 'plaats', -68.2612, 12.1444, 'Plaats ten oosten van Kralendijk.'),
+        ('Klein Bonaire', 'plek', -68.3084, 12.1585, 'Onbewoond eilandje voor de kust van Kralendijk.'),
+        ('Lac Bay', 'plek', -68.2310, 12.1047, 'Ondiepe baai met mangrovebossen.'),
+        ('Washington Slagbaai', 'plek', -68.3786, 12.2581, 'Nationaal park in het noordwesten van Bonaire.'),
+        ('Brandaris', 'berg', -68.3995, 12.2738, 'Hoogste punt van Bonaire: ongeveer 240 meter.'),
+    ]),
+    'Curaçao': ('Land binnen het Koninkrijk der Nederlanden.', [
+        ('Willemstad', 'hoofd', -68.9330, 12.1060, 'Hoofdstad van Curaçao. De oude binnenstad is werelderfgoed.'),  # Punda
+        ('Sint Michiel', 'plaats', -68.9833, 12.1500, 'Plaats aan de kust, ten westen van Willemstad.'),
+        ('Tera Korá', 'plaats', -69.0287, 12.2237, 'Plaats midden op Curaçao.'),
+        ('Sint Willibrordus', 'plaats', -69.0625, 12.2154, 'Dorp bij oude zoutpannen.'),
+        ('Barber', 'plaats', -69.0739, 12.2901, 'Dorp in het noordwesten van Curaçao.'),
+        ('Soto', 'plaats', -69.1125, 12.2775, 'Dorp in het westen van Curaçao.'),
+        ('Westpunt', 'plaats', -69.1541, 12.3705, 'Dorp in het uiterste noordwesten.'),
+        ('Christoffelberg', 'berg', -69.1230, 12.3372, 'Hoogste punt van Curaçao: 372 meter.'),
+        ('Klein Curaçao', 'plek', -68.6431, 11.9912, 'Onbewoond eilandje ten zuidoosten van Curaçao.'),
+    ]),
+    'Sint Maarten': ('Land binnen het Koninkrijk. Het noorden van het eiland hoort bij Frankrijk.', [
+        ('Philipsburg', 'hoofd', -63.0458, 18.0260, 'Hoofdstad van Sint Maarten.'),
+        ('Simpson Bay', 'plaats', -63.1019, 18.0385, 'Plaats aan de lagune, vlak bij het vliegveld.'),
+        ('Cole Bay', 'plaats', -63.0840, 18.0405, 'Plaats tussen Simpson Bay en Philipsburg.'),
+        ('Cul de Sac', 'plaats', -63.0651, 18.0485, 'Plaats in een dal ten noordwesten van Philipsburg.'),
+        ("Lower Prince's Quarter", 'plaats', -63.0459, 18.0498, 'Wijk ten noorden van Philipsburg.'),
+        ("Upper Prince's Quarter", 'plaats', -63.0305, 18.0346, 'Wijk in het oosten van Sint Maarten.'),
+    ]),
+    'Saba': ('Bijzondere gemeente van Nederland.', [
+        ('The Bottom', 'hoofd', -63.2497, 17.6265, 'Hoofdplaats van Saba.'),
+        ('Windwardside', 'plaats', -63.2314, 17.6286, 'Dorp op een bergkam in het oosten van Saba.'),
+        ("Zion's Hill", 'plaats', -63.2299, 17.6397, "Dorp in het noordoosten. Het heette vroeger Hell's Gate."),
+        ('St. Johns', 'plaats', -63.2434, 17.6206, 'Dorp tussen The Bottom en Windwardside.'),
+        ('Mount Scenery', 'berg', -63.2377, 17.6348, 'Vulkaan. Het hoogste punt van het hele Koninkrijk: bijna 900 meter.'),
+    ]),
+    'Sint Eustatius': ('Bijzondere gemeente van Nederland. Het eiland heet ook wel Statia.', [
+        ('Oranjestad', 'hoofd', -62.9864, 17.4830, 'Hoofdplaats van Sint Eustatius.'),
+        ('Golden Rock', 'plaats', -62.9812, 17.4914, 'Plaats bij het vliegveld.'),
+        ('Zeelandia', 'plek', -62.9806, 17.5081, 'Baai aan de oostkust.'),
+        ('The Quill', 'berg', -62.9638, 17.4780, 'Slapende vulkaan van ongeveer 600 meter hoog.'),
+    ]),
+}
+EILAND_ALIAS = {'Sint Eustatius': ['Statia', 'St. Eustatius'], 'Sint Maarten': ['St. Maarten']}
+EILANDPLEK_ALIAS = {
+    'The Quill': ['Quill'], 'St. Johns': ["St. John's", 'Sint Johns'], "Zion's Hill": ["Hell's Gate"],
+    'Lac Bay': ['Lac', 'Lac Baai'], 'Sint Willibrordus': ['Sint Willebrordus', 'St. Willibrordus'],
+    'Washington Slagbaai': ['Nationaal park Washington Slagbaai'], 'Windwardside': ['Windward Side'],
+    'Cul de Sac': ['Cul-de-Sac'], 'Christoffelberg': ['Sint Christoffelberg'], 'San Nicolas': ['Sint Nicolaas'],
+    'Jamanota': ['Seru Jamanota'],
+}
+# Namen voor houvast op de overzichtskaart; hier wordt niet naar gevraagd.
+CARIB_BIJSCHRIFT = [('Caribische Zee', -66.4, 14.6), ('Atlantische Oceaan', -65.2, 18.6), ('Venezuela', -67.6, 10.75),
+                    ('Puerto Rico', -66.4, 18.2), ('Saint-Martin (Frans)', -63.053, 18.085)]
+
 # ---------- Europa ----------
 # Landen: Natural Earth 1:50m (ADM0_A3). Dwergstaten (Andorra, Liechtenstein, Monaco, San Marino,
 # Vaticaanstad) zijn te klein om aan te wijzen en blijven weg. Kosovo wordt door Nederland erkend.

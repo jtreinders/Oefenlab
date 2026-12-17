@@ -98,6 +98,7 @@ function relief(bestand, klaar) {
 }
 
 function tekenRelief(ctx, p, data, klaar) {
+  if (!data.gebied.relief) return;
   const beeld = relief(data.gebied.relief.bestand,klaar);
   if (!beeld) return;
   const [w,s,e,n] = data.gebied.relief.bereik;
@@ -124,6 +125,13 @@ function tekst(ctx, t, x, y, {grootte, kleur:k = kleur.inkt, cursief = false, ge
   ctx.strokeText(t,x,y);
   ctx.fillStyle = k;
   ctx.fillText(t,x,y);
+}
+
+// Is een vlak op deze kaart smaller dan zoveel punten?
+function kleinVlak(item, p, grens) {
+  let links = Infinity, rechts = -Infinity;
+  for (const polygoon of item.geo) for (const [lon] of polygoon[0]) { links = Math.min(links,lon); rechts = Math.max(rechts,lon); }
+  return p([rechts,item.anker[1]])[0]-p([links,item.anker[1]])[0] < grens;
 }
 
 const zichtbaarItem = (item, lagen) => lagenVan(item).some(l => lagen.has(l));
@@ -178,6 +186,12 @@ export function teken(ctx, data, bereik, opties, opnieuw) {
     ctx.strokeStyle = kleur.provincie;
     ctx.lineWidth = 1.3*dpr;
     ctx.stroke();
+    // een eilandje dat op de overzichtskaart bijna niet te zien is, krijgt een ring
+    if (kleinVlak(i,p,16*dpr)) {
+      ctx.beginPath();
+      ctx.arc(...p(i.anker),9*dpr,0,Math.PI*2);
+      ctx.stroke();
+    }
   }
   // rivieren
   ctx.lineJoin = 'round';
@@ -202,9 +216,7 @@ export function teken(ctx, data, bereik, opties, opnieuw) {
       ctx.stroke();
       // klein vlak: ook een ring om het midden, zodat je het ziet
       const [x,y] = p(i.anker);
-      const groot = i.geo.flat().flat().map(p);
-      const bx = Math.max(...groot.map(q => q[0]))-Math.min(...groot.map(q => q[0]));
-      if (bx < 24*dpr) { ctx.beginPath(); ctx.arc(x,y,14*dpr,0,Math.PI*2); ctx.stroke(); }
+      if (kleinVlak(i,p,24*dpr)) { ctx.beginPath(); ctx.arc(x,y,14*dpr,0,Math.PI*2); ctx.stroke(); }
     } else if (i.vorm === 'lijn') {
       lijnPad(ctx,i.geo,p);
       ctx.lineWidth = 6*dpr;
@@ -282,8 +294,13 @@ export function teken(ctx, data, bereik, opties, opnieuw) {
       for (const i of zicht.filter(i => i.laag === laag && !gemarkeerd.has(i.id))) {
         const [x,y] = p(i.anker);
         if (x < 0 || y < 0 || x > B || y > H) continue;
-        label(i.naam,x,y,stijl[laag],false,i.vorm === 'punt');
+        label(i.naam,x,y,stijl[laag],false,i.vorm === 'punt' || (i.laag === 'provincies' && kleinVlak(i,p,60*dpr)));
       }
+    }
+    // namen voor houvast, waar niet naar gevraagd wordt
+    for (const b of data.bijschriften ?? []) {
+      const [x,y] = p(b.anker);
+      if (x > 0 && y > 0 && x < B && y < H) label(b.naam,x,y,{grootte:g*.95,gewicht:400,kleur:'#4f6270',cursief:true});
     }
   }
 
@@ -319,8 +336,8 @@ export function teken(ctx, data, bereik, opties, opnieuw) {
 function schaalstok(ctx, p, B, H, dpr) {
   const kmPerPunt = p.graadPerPunt*111.32;
   const doel = 110*dpr*kmPerPunt;
-  const stappen = [1,2,5,10,20,25,50,100,200,250,500,1000,2000,2500,5000];
-  const km = stappen.filter(s => s <= doel).at(-1) ?? 1;
+  const stappen = [.5,1,2,5,10,20,25,50,100,200,250,500,1000,2000,2500,5000];
+  const km = stappen.filter(s => s <= doel).at(-1) ?? .5;
   const lengte = km/kmPerPunt;
   const x = 12*dpr, y = H-14*dpr;
   ctx.fillStyle = 'rgba(255,255,255,.85)';
