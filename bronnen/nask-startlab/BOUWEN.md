@@ -45,4 +45,4 @@ Pas `src/` aan en bouw daarna opnieuw. Bewerk de kopieën in `site/natuurkunde/n
 
 De eigen workflow `.github/workflows/nask-startlab.yml` voert de dekking-, bron/site- en browsertests uit voor wijzigingen aan deze app. De algemene siteworkflow blijft ongewijzigd.
 
-**17-12-2026:** practicum, veiligheid, de gasbrander, ruiken en proeven zijn verhuisd naar `site/natuurkunde/veilig-werken/`. Module C bestaat hier niet meer. De tekenfuncties voor materiaal en brander in `view2d.js` en `view3d.js` zijn blijven staan; ze vervallen als Meten en Onderzoeken ook een eigen lab hebben.
+**17-12-2026:** practicum, veiligheid, de gasbrander, ruiken en proeven zijn verhuisd naar `site/natuurkunde/veilig-werken/`. Meten is verhuisd naar `site/natuurkunde/meetinstrumenten/`. De modules C en D bestaan hier niet meer. De tekenfuncties voor materiaal, brander en meetinstrumenten in `view2d.js` en `view3d.js` zijn blijven staan; ze vervallen als Onderzoeken ook een eigen lab heeft.

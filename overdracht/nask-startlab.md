@@ -1,6 +1,6 @@
 # Overdracht NaSk Startlab
 
-> **17-12-2026 (besluit JT):** dit lab wordt gesplitst. Practicum, ruiken en proeven staan nu in het lab *Veilig werken en practicummateriaal* (`site/natuurkunde/veilig-werken/`). Over zijn 10 leerdoelen: 1.1.1–1.1.3, 1.2.1, 1.2.4 en 1.4.1–1.4.5. Daarna volgen *Meetinstrumenten aflezen* en *Onderzoeken*. De tekst hieronder beschrijft de versie van oktober 2026.
+> **17-12-2026 (besluit JT):** dit lab wordt gesplitst. Practicum, ruiken en proeven staan nu in het lab *Veilig werken en practicummateriaal* (`site/natuurkunde/veilig-werken/`). Meten staat in *Meetinstrumenten aflezen* (`site/natuurkunde/meetinstrumenten/`). Over zijn 5 leerdoelen: 1.1.1–1.1.3, 1.2.1 en 1.2.4. Daarna volgt *Onderzoeken*. De tekst hieronder beschrijft de versie van oktober 2026.
 
 ## Doel, doelgroep en versie
 

@@ -13,7 +13,7 @@ with sync_playwright() as pw:
    page.goto(a.url+'/natuurkunde/nask-startlab/index.html')
    assert page.locator('#tab-uitleg').get_attribute('aria-selected')=='true'
    page.locator('#tab-oefen').click()
-   for m in 'ABDE':
+   for m in 'ABE':
     page.locator(f'[data-module="{m}"]').click();page.locator('#start-round').click()
     qid=page.locator('#content').get_attribute('data-question')
     if page.locator('#numeric').count():page.locator('#numeric').fill('1,')

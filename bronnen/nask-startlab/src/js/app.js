@@ -4,7 +4,6 @@ import { exercise } from "./oefenen.js";
 import { explanation } from "./uitleg.js";
 import { veranderlab } from "./veranderlab.js";
 import { onderzoekslab } from "./onderzoekslab.js";
-import { meten } from "./meten.js";
 import { hoofdkeuzes } from "../../../gedeeld/hoofdkeuze.js";
 let tab = load("tab", "uitleg"),
   module = load("module", "A"),
@@ -89,16 +88,14 @@ function render() {
       activity =
         module === "A"
           ? "veranderlab"
-          : module === "B"
-            ? "onderzoek"
-            : "aflezen";
+          : "onderzoek";
     content.innerHTML = `<section class="ol-card"><label>Stap 1 – Kies een activiteit<select id="activity-select" data-hoofdkeuze="kaarten" data-keuzelabel="Activiteit kiezen">${activities.map((a) => `<option value="${a.id}" ${a.id === activity ? "selected" : ""}>${names[a.id]}</option>`).join("")}</select></label></section><div id="activity-host" style="margin-top:16px"></div>`;
     $("#activity-select").onchange = (e) => {
       activity = e.target.value;
       render();
     };
     hoofdkeuzes(content);
-    const f = { A: veranderlab, B: onderzoekslab, D: meten }[
+    const f = { A: veranderlab, B: onderzoekslab }[
       module
     ];
     active = f($("#activity-host"), activity);

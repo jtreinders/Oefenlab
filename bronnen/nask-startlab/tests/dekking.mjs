@@ -6,12 +6,11 @@ import {
   ACTIVITIES,
 } from "../src/js/learning-goals.js";
 import { QUESTIONS, makeRound, correct } from "../src/js/questions.js";
-import { MATERIALS, CONVERSIONS } from "../src/js/data.js";
+import { MATERIALS } from "../src/js/data.js";
 const expected = [
   ...Array.from({ length: 3 }, (_, i) => `1.1.${i + 1}`),
   "1.2.1",
   "1.2.4",
-  ...Array.from({ length: 5 }, (_, i) => `1.4.${i + 1}`),
 ];
 assert.deepEqual(Object.keys(LEARNING_GOALS), expected);
 assert.equal(new Set(QUESTIONS.map((q) => q.id)).size, QUESTIONS.length);
@@ -47,19 +46,18 @@ for (const q of QUESTIONS) {
   if (q.type === "number") assert(!correct(q, ""), q.id + " leeg getal");
 }
 for (let n = 0; n < 100; n++)
-  for (const m of ["A", "B", "D", "E"]) {
+  for (const m of ["A", "B", "E"]) {
     const round = makeRound(m);
     assert.equal(round.length, m === "E" ? 10 : 6);
     assert.equal(new Set(round.map((q) => q.id)).size, round.length);
-    if (m === "E") assert.equal(new Set(round.map((q) => q.module)).size, 3);
+    if (m === "E") assert.equal(new Set(round.map((q) => q.module)).size, 2);
     else
       for (const g of expected.filter((id) => LEARNING_GOALS[id].module === m))
         assert(round.some((q) => q.goals.includes(g)));
   }
 assert.equal(MATERIALS.length, 12);
-assert.equal(CONVERSIONS.length, 10);
 console.log(
-  `PASS: alle ${expected.length} leerdoelen met uitleg, activiteit en ≥3 vraagvarianten; ${QUESTIONS.length} vragen; 400 geldige rondes.`,
+  `PASS: alle ${expected.length} leerdoelen met uitleg, activiteit en ≥3 vraagvarianten; ${QUESTIONS.length} vragen; 300 geldige rondes.`,
 );
 
 // De goedgekeurde ronde-1-uitbreiding blijft onderdeel van de bestaande bouwcontrole.
