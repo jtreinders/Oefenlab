@@ -8934,5 +8934,26 @@
       "natuurkunde/nask-startlab/kern.js",
       "toetslab/banken/nask-start.vragen.js"
     ]
+  },
+  {
+    "id": "cellen-microscoopfoto-maagslijmvlies",
+    "publicatiedatum": null,
+    "titel": "Bekijk echt maagslijmvlies",
+    "omschrijving": "Zoom in op de maag. Vergelijk een echte microscoopfoto met de tekening en herken de kuiltjes en celkernen.",
+    "vak": "biologie",
+    "lab": "biologie/cellen/cellenlab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1799
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/cellen/cellenlab.html",
+      "biologie/cellen/cellen-tekeningen.js",
+      "biologie/cellen/beelden/zoom-maagslijmvlies.webp"
+    ]
   }
 ]
