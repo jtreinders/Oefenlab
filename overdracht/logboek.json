@@ -8772,5 +8772,47 @@
       "aardrijkskunde/topografie/app.js",
       "aardrijkskunde/topografie/data-caribisch.js"
     ]
+  },
+  {
+    "id": "talen-per-onderwerp",
+    "publicatiedatum": null,
+    "titel": "Talen: sneller het goede onderdeel vinden",
+    "omschrijving": "De onderwerpen van grammatica, spelling en stijl staan nu bij elkaar op aparte overzichtspagina’s. Zo vind je ook de andere onderdelen van de talen sneller. Zoeken vindt nog steeds elk onderwerp.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Talen",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1778
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "engels/overzicht/grammatica.html",
+      "nederlands/overzicht/zinsbouw.html",
+      "homepage.js"
+    ]
+  },
+  {
+    "id": "terug-naar-dezelfde-plek",
+    "publicatiedatum": null,
+    "titel": "Terug naar dezelfde plek",
+    "omschrijving": "Ga je terug uit een onderdeel, dan kom je weer bij dezelfde tegel. Ook je zoekwoord en filters blijven staan.",
+    "vak": null,
+    "lab": null,
+    "onderdeel": "Homepage",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1778
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "gedeeld/plek.js",
+      "terug.js",
+      "homepage.js"
+    ]
   }
 ]

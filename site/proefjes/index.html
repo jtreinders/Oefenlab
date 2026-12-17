@@ -235,7 +235,13 @@ details.dieper summary{cursor:pointer;font-weight:700;min-height:44px;display:fl
     const upd=()=>{filter={q:$('#q').value,vak:$('#fv').value,label:$('#fl').value};bewaar('filter',filter);tegels();};
     $('#q').oninput=upd;$('#fv').onchange=upd;$('#fl').onchange=upd;
     tegels();
+    /* Terug uit een proefje: dezelfde tegel weer op dezelfde plek. */
+    const kaart=laatste&&[...document.querySelectorAll('.ptegel')].find(a=>a.hash==='#'+laatste.id);
+    if(kaart)window.scrollTo(0,window.scrollY+kaart.getBoundingClientRect().top-laatste.top);
+    laatste=null;
   }
+  let laatste=null;
+  document.addEventListener('click',e=>{const a=e.target.closest('.ptegel');if(a)laatste={id:a.hash.slice(1),top:a.getBoundingClientRect().top};});
   function tegels(){
     const q=filter.q.trim().toLowerCase();
     const lijst=P.filter(p=>(!filter.vak||p.vak===filter.vak)&&(!filter.label||p.label===filter.label)&&
