@@ -1703,9 +1703,9 @@ window.ONDERDELEN = [
   {
     vak: "natuurkunde", onderwerp: "basis",
     titel: "Starten met NaSk",
-    schooltype: "vmbo", bouw: "onderbouw",
+    schooltype: "vmbo", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
     soort: "Lab",
-    tekst: "Ontdek wat natuurkunde en scheikunde zijn en doe je eerste onderzoek.", zoektekst: "Ontdek wat natuurkunde en scheikunde zijn, leer het verschil tussen stof en materiaal en doe je eerste onderzoek.",
+    tekst: "Wat is NaSk? Ontdek de vakken, kies materialen en zie wanneer er een nieuwe stof ontstaat.", zoektekst: "Begin hier met NaSk. Ontdek wat natuurkunde, scheikunde en biologie onderzoeken, leer het verschil tussen voorwerp, stof en materiaal en zie het verschil tussen een natuurkundige en een scheikundige verandering: smelten, verdampen, oplossen, verbranden en roesten. Met de route naar veilig werken, meten, onderzoeken en een oefentoets.",
     plaatje: "img/nask-startlab.jpg",
     bestand: "natuurkunde/nask-startlab/index.html"
   },

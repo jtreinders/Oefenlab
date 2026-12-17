@@ -196,9 +196,7 @@
     "geschikte_labs": [
       "nask-startlab"
     ],
-    "gebruikt_in": [
-      "nask-startlab"
-    ],
+    "gebruikt_in": [],
     "onderwijsniveau": [
       "vmbo",
       "havo",
@@ -638,9 +636,7 @@
     "geschikte_labs": [
       "nask-startlab"
     ],
-    "gebruikt_in": [
-      "nask-startlab"
-    ],
+    "gebruikt_in": [],
     "onderwijsniveau": [
       "vmbo",
       "havo",
@@ -712,7 +708,9 @@
     "geschikte_labs": [
       "nask-startlab"
     ],
-    "gebruikt_in": [],
+    "gebruikt_in": [
+      "nask-startlab"
+    ],
     "onderwijsniveau": [
       "vmbo"
     ],
@@ -895,9 +893,7 @@
     "geschikte_labs": [
       "nask-startlab"
     ],
-    "gebruikt_in": [
-      "nask-startlab"
-    ],
+    "gebruikt_in": [],
     "onderwijsniveau": [
       "vmbo",
       "havo",
@@ -1776,9 +1772,7 @@
     "geschikte_labs": [
       "nask-startlab"
     ],
-    "gebruikt_in": [
-      "nask-startlab"
-    ],
+    "gebruikt_in": [],
     "onderwijsniveau": [
       "vmbo",
       "havo",
@@ -2105,9 +2099,7 @@
     "geschikte_labs": [
       "nask-startlab"
     ],
-    "gebruikt_in": [
-      "nask-startlab"
-    ],
+    "gebruikt_in": [],
     "onderwijsniveau": [
       "vmbo",
       "havo",
@@ -2143,7 +2135,9 @@
     "geschikte_labs": [
       "nask-startlab"
     ],
-    "gebruikt_in": [],
+    "gebruikt_in": [
+      "nask-startlab"
+    ],
     "onderwijsniveau": [
       "vmbo"
     ],
@@ -2402,9 +2396,7 @@
     "geschikte_labs": [
       "nask-startlab"
     ],
-    "gebruikt_in": [
-      "nask-startlab"
-    ],
+    "gebruikt_in": [],
     "onderwijsniveau": [
       "vmbo",
       "havo",
@@ -2584,9 +2576,7 @@
     "geschikte_labs": [
       "nask-startlab"
     ],
-    "gebruikt_in": [
-      "nask-startlab"
-    ],
+    "gebruikt_in": [],
     "onderwijsniveau": [
       "vmbo",
       "havo",
@@ -2692,9 +2682,7 @@
     "geschikte_labs": [
       "nask-startlab"
     ],
-    "gebruikt_in": [
-      "nask-startlab"
-    ],
+    "gebruikt_in": [],
     "onderwijsniveau": [
       "vmbo",
       "havo",
@@ -2841,7 +2829,9 @@
     "geschikte_labs": [
       "nask-startlab"
     ],
-    "gebruikt_in": [],
+    "gebruikt_in": [
+      "nask-startlab"
+    ],
     "onderwijsniveau": [
       "vmbo"
     ],
@@ -2876,9 +2866,7 @@
     "geschikte_labs": [
       "nask-startlab"
     ],
-    "gebruikt_in": [
-      "nask-startlab"
-    ],
+    "gebruikt_in": [],
     "onderwijsniveau": [
       "vmbo",
       "havo",
@@ -3992,7 +3980,9 @@
     "beschrijving": "Een auto-uitlaat met een zichtbare witte pluim bij het wegdek.",
     "bijschrift": "Een auto-uitlaat met een zichtbare witte pluim bij het wegdek. De witte pluim kan bestaan uit condensdruppeltjes/aerosolen. CO2 en veel andere uitlaatgassen zijn onzichtbaar; niet beweren dat de witte pluim CO2 is.",
     "geschikte_labs": [],
-    "gebruikt_in": [],
+    "gebruikt_in": [
+      "nask-startlab"
+    ],
     "onderwijsniveau": [
       "vmbo",
       "havo",
@@ -4030,7 +4020,9 @@
     "beschrijving": "Een metalen bel met klepel en getekende boogjes rondom de bel.",
     "bijschrift": "Een metalen bel met klepel en getekende boogjes rondom de bel. Trillings-/geluidssuggestie; een stilstaand beeld bewijst niet dat de bel rinkelt. Boogjes zijn illustratief, geen zichtbare golven of meetbare golflengte.",
     "geschikte_labs": [],
-    "gebruikt_in": [],
+    "gebruikt_in": [
+      "nask-startlab"
+    ],
     "onderwijsniveau": [
       "vmbo",
       "havo",
@@ -4106,7 +4098,9 @@
     "beschrijving": "Een brandende lamp in een houder, met rode en zwarte draden aan een batterij.",
     "bijschrift": "Een brandende lamp in een houder, met rode en zwarte draden aan een batterij. Beide polen zijn met afzonderlijke houdercontacten verbonden. Geschiktheid van batterijspanning, lamp en verborgen contacten niet vast te stellen; geen bouw- of veiligheidsinstructie.",
     "geschikte_labs": [],
-    "gebruikt_in": [],
+    "gebruikt_in": [
+      "nask-startlab"
+    ],
     "onderwijsniveau": [
       "vmbo",
       "havo",
@@ -4410,7 +4404,9 @@
     "beschrijving": "Een gebogen onderarm houdt een halter vast; de elleboog rust op het bovenbeen.",
     "bijschrift": "Een gebogen onderarm houdt een halter vast; de elleboog rust op het bovenbeen. Elleboog is anatomisch draaipunt, spieraanhechting en werklijn niet zichtbaar. Steun op het been levert mogelijk extra kracht. Geen bicepskracht, exacte arm of geïsoleerde derde-soorthefboom uit dit beeld bepalen.",
     "geschikte_labs": [],
-    "gebruikt_in": [],
+    "gebruikt_in": [
+      "nask-startlab"
+    ],
     "onderwijsniveau": [
       "vmbo",
       "havo",
@@ -4600,7 +4596,9 @@
     "beschrijving": "Een hond met open bek en uitgestoken tong bij het water.",
     "bijschrift": "Een hond met open bek en uitgestoken tong bij het water. Het beeld toont hijgen. Geen longwerking, gaswisseling of ademfrequentie zichtbaar; niet als anatomisch ademhalingsmodel gebruiken.",
     "geschikte_labs": [],
-    "gebruikt_in": [],
+    "gebruikt_in": [
+      "nask-startlab"
+    ],
     "onderwijsniveau": [
       "vmbo",
       "havo",
@@ -5018,7 +5016,9 @@
     "beschrijving": "Een kamerplant met stengels en bladeren gericht naar een raam.",
     "bijschrift": "Een kamerplant met stengels en bladeren gericht naar een raam. Herkenningscontext voor fototropisme. Eén stilstaand beeld bewijst geen groeirichting door de tijd en is geen verklaring van het groeimechanisme.",
     "geschikte_labs": [],
-    "gebruikt_in": [],
+    "gebruikt_in": [
+      "nask-startlab"
+    ],
     "onderwijsniveau": [
       "vmbo",
       "havo",
@@ -5056,7 +5056,9 @@
     "beschrijving": "Een regenboog boven een groen landschap met water.",
     "bijschrift": "Een regenboog boven een groen landschap met water. Herkenning van een regenboog. Ontstaat door breking, dispersie en interne reflectie in druppels; geen stralengang of exact kleur-/hoekmodel uit dit beeld afleiden.",
     "geschikte_labs": [],
-    "gebruikt_in": [],
+    "gebruikt_in": [
+      "nask-startlab"
+    ],
     "onderwijsniveau": [
       "vmbo",
       "havo",
@@ -5094,7 +5096,9 @@
     "beschrijving": "Een fietsketting met roodbruine aanslag op een fiets.",
     "bijschrift": "Een fietsketting met roodbruine aanslag op een fiets. Herkenningscontext voor roestvorming. Zuurstof, water en de chemische reactie zijn niet rechtstreeks zichtbaar; geen chemische samenstelling uit kleur alleen afleiden.",
     "geschikte_labs": [],
-    "gebruikt_in": [],
+    "gebruikt_in": [
+      "nask-startlab"
+    ],
     "onderwijsniveau": [
       "vmbo",
       "havo",

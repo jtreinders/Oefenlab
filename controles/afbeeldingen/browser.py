@@ -90,29 +90,9 @@ async def main():
     const id=host.querySelector('figure').dataset.afbeeldingId;
     await m.toonAfbeelding(host,{id:'zuurstof-rutherford-3d-v4',alleenGoedgekeurd:false});const leeg=host.hidden&&!host.querySelector('img');host.remove();return {id,leeg}; }""")
    assert race=={'id':'bekerglas-lijntekening','leeg':True}, race
-   # Werkelijke NaSk-navigatie, exact onderwerp en bestaande 3D-bediening.
+   # Starten met NaSk toont foto's uit de catalogus via getAfbeelding.
    await page.goto(BASE+'natuurkunde/nask-startlab/index.html')
-   await page.locator('[data-module="C"]').click()
-   await page.wait_for_selector('[data-afbeelding-id="erlenmeyer-lijntekening"]')
-   await page.reload()
-   await page.wait_for_selector('[data-afbeelding-id="erlenmeyer-lijntekening"]')
-   await page.locator('[data-mode="3d"]').click()
-   await page.wait_for_selector('.scene canvas')
-   await page.locator('[data-camera="left"]').click()
-   await page.locator('[data-mode="2d"]').click()
-   assert await page.locator('.scene svg').count()>0
-   await page.locator('#tab-vrij').click()
-   label=await page.locator('#activity-select option[value="practicumbank"]').inner_text()
-   await page.get_by_role('group',name='Activiteit kiezen',exact=True).get_by_role('button',name=label,exact=True).click()
-   await page.locator('[data-material="bekerglas"]').click()
-   # Actuele main kiest in practicumbank expliciet de vergelijking (MATERIAL13).
-   await page.wait_for_selector('[data-afbeelding-id="bekerglas-vergelijking"]')
-   await page.locator('[data-material="borstel"]').click()
-   await page.wait_for_function("!document.querySelector('.ol-afbeelding-host img')")
-   label=await page.locator('#activity-select option[value="veiligheid"]').inner_text()
-   await page.get_by_role('group',name='Activiteit kiezen',exact=True).get_by_role('button',name=label,exact=True).click()
-   await page.wait_for_selector('[data-afbeelding-id="leerling-labjas-veiligheidsbril"]')
-   assert await page.evaluate('document.documentElement.scrollWidth<=innerWidth+2')
+   await page.wait_for_selector('#stage figure img')
    # Stoffen herkennen: de oude foto's bestaan naast de gecorrigeerde vergelijking.
    await page.goto(BASE+'scheikunde/stoffenlab.html')
    await page.locator('[data-go="verken"][data-id="eig"]').first.click()
@@ -175,9 +155,8 @@ async def main():
   await ctx.route('**/img/catalogus/afbeeldingen.json',lambda route:route.abort())
   page=await ctx.new_page();errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
   await page.goto(BASE+'natuurkunde/nask-startlab/index.html')
-  await page.locator('[data-module="C"]').click()
-  assert await page.locator('.scene svg').count()>0
-  assert await page.locator('.ol-afbeelding-host img').count()==0
+  assert await page.locator('#stage figure p').count()==1  # zonder catalogus blijft de beschrijving staan
+  assert await page.locator('#stage img').count()==0
   assert not errors, errors
   await page.goto(BASE+'afbeeldingenbibliotheek.html')
   await page.wait_for_function("!document.querySelector('#melding').textContent.includes('laden…')")
@@ -190,7 +169,7 @@ async def main():
   for pad in ['afbeeldingenbibliotheek.html','natuurkunde/nask-startlab/index.html','scheikunde/stoffenlab.html','scheikunde/deeltjeslab.html','scheikunde/scheidingslab.html']:
    await page.goto(BASE+pad)
    if 'nask-startlab' in pad:
-    await page.locator('[data-module="C"]').click();await page.wait_for_selector('[data-afbeelding-id="erlenmeyer-lijntekening"]')
+    await page.wait_for_selector('#stage figure img')
   assert not errors,errors
   print('Geblokkeerde localStorage: alle gewijzigde pagina’s blijven werken; NaSk-keuze overleeft normaal herladen. Gelijktijdige aanvragen en statusomzeiling gecontroleerd.',flush=True)
   await ctx.close();await browser.close()

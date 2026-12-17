@@ -1,54 +1,279 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="nl">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta
-      name="description"
-      content="Ontdek wat natuurkunde en scheikunde zijn, doe eenvoudige onderzoeken en leer wat het verschil is tussen stof en materiaal."
-    />
-    <link rel="icon" href="data:," />
-    <title>Starten met NaSk | Oefenlab</title>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Starten met NaSk – natuurkunde, scheikunde en materialen | Oefenlab</title>
 <link rel="canonical" href="https://jtreinders.nl/natuurkunde/nask-startlab/index.html">
-    <link rel="stylesheet" href="../../gedeeld/oefenlab.css" />
-    <link rel="stylesheet" href="css/app.css" />
-    <script type="importmap">
-      {
-        "imports": {
-          "three": "../../gedeeld/three/three.module.min.js",
-          "three/addons/": "../../gedeeld/three/addons/"
-        }
-      }
-    </script>
-  <link rel="stylesheet" href="../../afbeeldingen/bibliotheek.css">
-  <script src="../../gedeeld/onderwijsvisie.js" defer></script>
+<meta name="description" content="Begin met NaSk: ontdek wat natuurkunde en scheikunde zijn, kies het beste materiaal en zie wanneer er een nieuwe stof ontstaat.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="icon" href="data:,">
+<style>
+/* Alleen opmaak die bij dit lab hoort. */
+.stage{background:#fff;padding:8px;touch-action:auto;display:grid;place-items:center}
+.stage>*{max-width:100%;max-height:100%}
+.stage>svg{width:100%;height:100%}
+.stage figure{margin:0;width:100%;height:100%;display:grid;place-items:center}
+.stage{position:relative}
+.stage figure img{position:absolute;inset:8px;width:calc(100% - 16px);height:calc(100% - 16px);max-width:none;max-height:none;object-fit:contain}
+.route{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;list-style:none;margin:0 0 14px;padding:0}
+.route a,.route .hier{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 8px;align-items:center;align-content:center;min-height:44px;height:100%;padding:8px 10px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);text-decoration:none;font-weight:700;line-height:1.25;font-size:.95rem}
+.route a:hover{border-color:var(--vak)}
+.route .hier{border-color:var(--vak);background:var(--wash)}
+.route small{grid-column:2;font-weight:400;font-size:.82rem;color:var(--muted)}
+.route i{font-style:normal;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--vak);color:#fff;font-size:.9rem}
+body:not(.vrij-actief) nav.routenav{display:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.vraagrij{display:grid;gap:8px;border-top:1px solid var(--line);padding:10px 0}
+.vraagrij p{margin:0}
+.eig{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.eig .nee{color:var(--bad)}.eig .ja{color:var(--good)}
+.schuif{display:grid;gap:2px}
+.schuif input{min-height:44px}
+.schuif b{font-variant-numeric:tabular-nums}
+@media (max-width:400px){.telling td,.telling th{padding:6px 3px;font-size:.85rem;letter-spacing:0}}
+.prompt .big{font-size:clamp(1.2rem,3vw,1.6rem)}
+.reslist li{flex-wrap:nowrap}
+.docent table{border-collapse:collapse;font-size:.92rem}.docent td,.docent th{border-bottom:1px solid var(--line);padding:4px 8px;text-align:left}
+.inrow .eenh{align-self:center;font-weight:700;font-size:1.15rem}.inrow input{max-width:12em}
+@media (max-width:880px){
+  .route{grid-template-columns:1fr 1fr}
+  .route small{display:none}
+  .stage{height:auto;min-height:0;aspect-ratio:1.45}
+  body.vraag-actief .stage{height:230px;aspect-ratio:auto}
+  body.vrij-actief .viewer-card{position:sticky;top:0;z-index:6;box-shadow:0 4px 10px rgba(0,0,0,.08)}
+  body.vrij-actief .caption{font-size:.85rem;min-height:0;padding:6px 12px 8px}
+  body.vrij-actief .caption .f{font-size:1rem}
+  body.vrij-actief .vbar{padding:4px 8px}
+}
+</style>
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
 </head>
-  <body data-vak="natuurkunde">
-    <main class="ol-wrap" id="main">
-      <header class="ol-head">
-        <div>
-          <p class="eyebrow">Natuurkunde · NaSk basis · vmbo-KGT</p>
-          <h1 class="ol-title">Starten met NaSk</h1><oefenlab-visie></oefenlab-visie>
-          <p class="ol-lead">
-            Kijk goed. Stel een vraag. Ontdek hoe het werkt.
-          </p>
-        </div>
-        <span class="badge">Onderzoeken</span>
-      </header>
-      <nav class="ol-tabs" aria-label="Werkvorm" role="tablist" id="tabs"></nav>
-      <div class="ol-card"><p>Ga je een practicum doen? Oefen eerst <a href="../veilig-werken/index.html">Veilig werken en practicummateriaal</a>: gevaren, glaswerk en de gasbrander.</p><p>Meten? Ga naar <a href="../meetinstrumenten/index.html">Meetinstrumenten aflezen</a>.</p><p>Zelf een heel onderzoek doen? Ga naar <a href="../onderzoeken/index.html">Onderzoeken</a>.</p></div>
-      <nav id="modules" class="module-grid" aria-label="Modules"></nav>
-      <div id="content" role="tabpanel" tabindex="-1"></div>
-      <footer class="ol-row footer">
-        <span id="back"></span
-        ><a href="../../scheikunde/stoffenlab.html">Verder met Stoffen →</a
-        ><span class="ol-muted"
-          >Je voortgang blijft alleen op dit apparaat.</span
-        >
-      </footer>
-    </main>
-    <script type="module" src="js/app.js"></script>
-    <script>/* Begin op Vrij proberen (afspraak JT, 31-10-2026), tenzij de link zelf een tabblad of onderdeel kiest. Niet bij geautomatiseerde tests (navigator.webdriver): die gaan uit van de oude beginstand. */(function(){var zelf=false,n=0;function stop(){zelf=true}addEventListener("pointerdown",stop,true);addEventListener("keydown",stop,true);function k(){if(zelf||navigator.webdriver)return;try{var u=new URLSearchParams(location.search);if(u.has("tab")||u.has("onderdeel")||u.has("modus")||location.hash.length>1)return;var b=[].slice.call(document.querySelectorAll("[role=tab],nav button,.tabs button")).filter(function(x){return x.textContent.trim()==="Vrij proberen"})[0];if(b&&b.getAttribute("aria-selected")!=="true"&&b.getAttribute("aria-pressed")!=="true")b.click();if(++n<15)setTimeout(k,150)}catch(e){}}if(document.readyState==="complete")k();else addEventListener("load",k)})();</script>
+<body data-vak="natuurkunde">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Starten met NaSk <small>natuurkunde en scheikunde</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite"></span>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false" tabindex="-1">Uitleg</button>
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false" tabindex="-1">Oefenen</button>
+    </nav>
+  </header>
+  <nav class="routenav" aria-label="Jouw route in NaSk"><ol class="route" id="route"></ol></nav>
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="Beeld">
+      <div class="stage" id="stage"></div>
+      <div class="vbar" id="vbar"></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+  <details class="card docent uitklap">
+    <summary>Voor de docent: inhoud, modellen en links</summary>
+    <p><b>Inhoud.</b> De eerste les NaSk: wat onderzoekt natuurkunde, scheikunde en biologie, wat is een voorwerp, stof en materiaal, en wanneer ontstaat er een nieuwe stof. Daarna wijst de route naar drie eigen labs: veilig werken, meten en onderzoeken. De oefentoets gaat over alle vier.</p>
+    <p><b>Vakken.</b> Sommige vragen passen in het echt bij meer vakken. Hier telt wat de vraag centraal stelt.</p>
+    <p><b>Materialen.</b> De eigenschappen gelden voor gewone soorten. Er bestaat ook hittebestendig glas en dun, buigzaam staaldraad. Een materiaal hoeft geen zuivere stof te zijn: staal en hout zijn mengsels.</p>
+    <p><b>Deeltjesmodel.</b> De deeltjes zijn sterk vergroot en de kleuren zijn gekozen. Bij verbranden toont het model alleen koolstof en zuurstof, bij roesten is het water weggelaten, en een houtdeeltje is een vereenvoudiging. Het model laat niet zien dat ijs een kleinere dichtheid heeft dan water.</p>
+    <p><b>Oplossen</b> telt hier als natuurkundige verandering: suiker en water blijven dezelfde stoffen.</p>
+    <p><b>Nakijken.</b> Een ronde heeft 6 vragen; 5 foutloos is beheerst. <i>Doe alles voor</i> telt niet als foutloos. De voortgang staat alleen op dit apparaat.</p>
+    <p><b>Beeld.</b> Eigen tekeningen. De foto's komen uit de afbeeldingenbank van Oefenlab.</p>
+    <p><b>Rechtstreeks linken.</b> Zet achter het adres bijvoorbeeld <code>?onderdeel=verandering&amp;tab=oefen</code> of <code>?verandering=roesten</code>. Onderdelen: vak, materiaal, verandering.</p>
+  </details>
+</div>
+
+
+
+<script type="module">
+import {getAfbeelding} from '../../afbeeldingen/bibliotheek.js';
+import {vakken,woorden,product,veranderbeeld} from './beeld.js';
+import {ONDERDELEN,ROUTE,VAKKEN,FOTOS,EIGENSCHAPPEN,MATERIALEN,ONDERDEEL,VERANDERINGEN,JA_NEE,UITLEG,vaknaam,foto,materiaal,deel,past,passend,som,watGaatMis,verandering,maakRonde,klopt,ROUND_LEN,MASTER} from './kern.js';
+
+/* ---------- hulpjes ---------- */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const APP='starten-met-nask';
+const lees=(k,f)=>{try{return JSON.parse(localStorage.getItem(APP+'-'+k)||'null')??f;}catch(e){return f;}};
+const bewaar=(k,v)=>{try{localStorage.setItem(APP+'-'+k,JSON.stringify(v));}catch(e){}};
+const ond=id=>ONDERDELEN.find(o=>o.id===id);
+const minder=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){return false;}};
+
+/* ---------- het beeld ---------- één functie voor alle werkvormen */
+function caption(f,t=''){const c=$('#caption'),h=`<div class="f">${f}</div><div class="hand">${t}</div>`;if(c.innerHTML!==h)c.innerHTML=h;}
+let loopt=0,BEELDNR=0;
+function toon(b,bar=''){
+  cancelAnimationFrame(loopt);const nr=++BEELDNR,st=$('#stage');
+  if(b.k==='foto'){
+    const f=foto(b.id);
+    if(st.querySelector('figure')?.dataset.foto!==f.id){
+      st.innerHTML=`<figure data-foto="${f.id}"><p>${f.alt}</p></figure>`; // zonder foto blijft de beschrijving staan
+      getAfbeelding({id:f.foto}).then(a=>{if(a&&nr===BEELDNR||a&&st.querySelector('figure')?.dataset.foto===f.id)st.querySelector('figure').innerHTML=`<img src="${a.url}" alt="${f.alt}" width="${a.breedte}" height="${a.hoogte}">`;}).catch(()=>{});
+    }
+  }else st.innerHTML={vakken,woorden,product:()=>product(b.d,b.m),verandering:()=>veranderbeeld(b.id,b.p)}[b.k]();
+  const vb=$('#vbar');vb.innerHTML=bar;vb.hidden=!bar;
+}
+
+/* laat een proef lopen: maak(p) geeft het beeld; klaar() komt aan het eind, ook zonder beweging */
+function speelProef(ms,maak,klaar){
+  cancelAnimationFrame(loopt);if(minder()){$('#stage').innerHTML=maak(1);klaar();return;}
+  /* pauzeknop staat er alleen tijdens het lopen */
+  let p=0,vorig=null,stil=false;const vb=$('#vbar'),was=vb.innerHTML,wasH=vb.hidden;
+  vb.hidden=false;vb.innerHTML='<button type="button" class="btn sec" id="pauze">❚❚ Pauze</button>';
+  const stap=t=>{if(!vb.querySelector('#pauze'))return;if(vorig===null)vorig=t;p=Math.min(1,p+Math.max(0,t-vorig)/ms);vorig=t;$('#stage').innerHTML=maak(p);if(p<1)loopt=requestAnimationFrame(stap);else{vb.innerHTML=was;vb.hidden=wasH;klaar();}};
+  $('#pauze').onclick=e=>{stil=!stil;e.currentTarget.textContent=stil?'▶ Verder':'❚❚ Pauze';if(stil)cancelAnimationFrame(loopt);else{vorig=null;loopt=requestAnimationFrame(stap);}};
+  loopt=requestAnimationFrame(stap);
+}
+
+/* ---------- tabbladen ---------- */
+let TAB='vrij';
+const TABS=['vrij','uitleg','oefen'];
+function kiesTab(t,focus){TAB=t;$$('nav.tabs button').forEach(x=>{const a=x.dataset.tab===t;x.setAttribute('aria-selected',String(a));x.tabIndex=a?0:-1;if(a&&focus)x.focus();});render();}
+$$('nav.tabs button').forEach(b=>{b.onclick=()=>kiesTab(b.dataset.tab);b.onkeydown=e=>{const i=TABS.indexOf(TAB),n={ArrowRight:(i+1)%3,ArrowLeft:(i+2)%3,Home:0,End:2}[e.key];if(n===undefined)return;e.preventDefault();e.stopPropagation();kiesTab(TABS[n],true);};});
+function render(){stopSpeel();cancelAnimationFrame(loopt);renderRoute();document.body.classList.toggle('vraag-actief',TAB==='oefen'&&!!Q);document.body.classList.toggle('vrij-actief',TAB==='vrij');$('#score').hidden=!(TAB==='oefen'&&R);({oefen:renderOefen,vrij:renderVrij,uitleg:renderUitleg})[TAB]();}
+const kiezer=(id,label)=>`<div class="pick"><label class="picklabel" for="ondkies">${label} <span>(${ONDERDELEN.length} onderdelen)</span></label><div class="pickrow"><button type="button" class="btn sec" id="ovor" aria-label="Vorig onderdeel">←</button><select id="ondkies">${ONDERDELEN.map((o,i)=>`<option value="${o.id}" ${o.id===id?'selected':''}>${i+1}. ${o.titel}</option>`).join('')}</select><button type="button" class="btn sec" id="ovol" aria-label="Volgend onderdeel">→</button></div></div>`;
+function koppelKiezer(fn){const s=$('#ondkies'),stap=d=>{const i=ONDERDELEN.findIndex(o=>o.id===s.value);fn(ONDERDELEN[(i+d+3)%3].id);$(d<0?'#ovor':'#ovol').focus();};s.onchange=()=>{fn(s.value);$('#ondkies').focus();};$('#ovor').onclick=()=>stap(-1);$('#ovol').onclick=()=>stap(1);}
+const verder=(a,b)=>`<div class="onderdeelnav">${a?`<button type="button" class="btn sec" id="naarA">${a}</button>`:''}<button type="button" class="btn sec" id="naarB">${b}</button></div>`;
+
+/* ---------- de route ---------- leest alleen de voortgang die de andere labs zelf op dit apparaat bewaren */
+function renderRoute(){
+  const klaar=k=>{try{return Object.values(JSON.parse(localStorage.getItem(k)||'{}')).filter(x=>x?.mastered).length;}catch(e){return 0;}};
+  $('#route').innerHTML=`<li><span class="hier" aria-current="page"><i aria-hidden="true">1</i>Starten met NaSk<small>Je bent hier</small></span></li>${ROUTE.map((x,i)=>{const n=klaar(x.opslag);return `<li><a href="${x.pad}"><i aria-hidden="true">${i+2}</i>${x.titel}<small>${n?`✓ ${n} ${n===1?'onderdeel':'onderdelen'} beheerst`:x.tekst}</small></a></li>`;}).join('')}<li><a href="../../toetslab/toetslab.html?toets=nask-start"><i aria-hidden="true">5</i>Oefentoets<small>Weet je alles nog?</small></a></li>`;
+}
+
+/* ---------- Vrij proberen ---------- alles blijft staan als je van tabblad wisselt */
+const DOEN=[['vak','Eén foto, drie vakken'],['materiaal','Kies het beste materiaal'],['verandering','Verander een stof']];
+const V={doe:'vak',foto:0,gok:{},d:'bodem',m:{},id:'smelten',p:{},voor:{}};
+const fbHTML=f=>f?`<div class="fb ${f[0]}">${f[1]}</div>`:'';
+function renderVrij(){
+  const zin={vak:'Kijk naar de foto. Bij welk vak hoort elke vraag?',materiaal:'Probeer een materiaal uit. Kijk wat er gebeurt.',verandering:'Voorspel eerst. Speel daarna af.'}[V.doe];
+  $('#left').innerHTML=`<section class="card"><h2>Vrij proberen</h2><p>Hier zijn geen opgaven en geen score. ${zin}</p><div class="pick"><label class="picklabel" for="doe">Wat ga je doen? <span>(${DOEN.length} keuzes)</span></label><select id="doe">${DOEN.map(([id,t])=>`<option value="${id}" ${id===V.doe?'selected':''}>${t}</option>`).join('')}</select></div></section><div id="vrij" style="display:grid;gap:14px;min-width:0"></div>${verder('Uitleg hierbij','Oefenen →')}`;
+  $('#doe').onchange=e=>{V.doe=e.target.value;renderVrij();$('#doe').focus();};
+  $('#naarA').onclick=()=>{U.ond=V.doe;U.i=0;kiesTab('uitleg');};
+  $('#naarB').onclick=()=>kiesTab('oefen');
+  ({vak:vrijVak,materiaal:vrijMateriaal,verandering:vrijVerander})[V.doe]();
+}
+function vrijVak(){
+  const f=FOTOS[V.foto],her=foc=>{vrijVak();$(foc)?.focus({preventScroll:true});};
+  toon({k:'foto',id:f.id});caption(f.titel,'Kijk naar de vraag, niet alleen naar de foto.');
+  $('#vrij').innerHTML=`<section class="card"><div class="pickrow"><button type="button" class="btn sec" id="fvor" aria-label="Vorige foto">←</button><select id="fk" aria-label="Kies een foto">${FOTOS.map((x,i)=>`<option value="${i}" ${i===V.foto?'selected':''}>${x.titel}</option>`).join('')}</select><button type="button" class="btn sec" id="fvol" aria-label="Volgende foto">→</button></div>
+    ${f.vragen.map(([v,t,w],i)=>{const k=f.id+i,a=V.gok[k];return `<div class="vraagrij"><p id="vq${i}"><b>${t}</b></p><div class="chips" role="group" aria-labelledby="vq${i}">${VAKKEN.map(([id,n])=>`<button type="button" class="chipbtn" data-q="${i}" data-a="${id}" aria-pressed="${a===id}">${n}</button>`).join('')}</div><div aria-live="polite">${a?fbHTML(a===v?['good',`<b>Goed!</b> ${w}`]:['bad',`<b>Niet goed.</b> ${vaknaam(a)} gaat over ${VAKKEN.find(x=>x[0]===a)[2]}. Kijk nog eens naar de vraag.`]):''}</div></div>`;}).join('')}</section>`;
+  const ga=(i,foc)=>{V.foto=(i+FOTOS.length)%FOTOS.length;her(foc);};
+  $('#fk').onchange=e=>ga(+e.target.value,'#fk');$('#fvor').onclick=()=>ga(V.foto-1,'#fvor');$('#fvol').onclick=()=>ga(V.foto+1,'#fvol');
+  $$('#vrij [data-q]').forEach(b=>b.onclick=()=>{V.gok[f.id+b.dataset.q]=b.dataset.a;her(`#vrij [data-q="${b.dataset.q}"][data-a="${b.dataset.a}"]`);});
+}
+function vrijMateriaal(){
+  const d=deel(V.d),m=V.m[V.d],M=m&&materiaal(m),ok=m&&past(V.d,m),her=foc=>{vrijMateriaal();$(foc)?.focus({preventScroll:true});};
+  toon({k:'product',d:V.d,m});caption(`${d.naam[0].toUpperCase()+d.naam.slice(1)}${m?` van ${M.naam}`:''}`,m?(ok?'Dit werkt!':watGaatMis(V.d,m)):'Kies een materiaal.');
+  $('#vrij').innerHTML=`<section class="card"><label for="dk"><b>Wat maak je?</b></label><select id="dk">${ONDERDEEL.map(x=>`<option value="${x.id}" ${x===d?'selected':''}>${x.naam[0].toUpperCase()+x.naam.slice(1)}</option>`).join('')}</select><p id="mk"><b>Welk materiaal kies je?</b></p><div class="chips" role="group" aria-labelledby="mk">${MATERIALEN.map(x=>`<button type="button" class="chipbtn" data-m="${x.id}" aria-pressed="${x.id===m}">${x.naam}</button>`).join('')}</div>
+    <div aria-live="polite">${m?`<p><b>Wat moet het kunnen?</b></p><ul class="eig">${d.nodig.map(e=>{const j=M.e.includes(e);return `<li><b class="${j?'ja':'nee'}">${j?'✓ ja':'✗ nee'}</b> ${EIGENSCHAPPEN[e]}</li>`;}).join('')}</ul>${fbHTML(ok?['good',`<b>Dit past.</b> Ook goed te gebruiken: ${som(passend(V.d).filter(x=>x!==M.naam))||'geen van de andere vijf'}.`]:['bad',`<b>Dit past niet.</b> ${watGaatMis(V.d,m)} Probeer een ander materiaal.`])}`:''}</div></section>`;
+  $('#dk').onchange=e=>{V.d=e.target.value;her('#dk');};
+  $$('#vrij [data-m]').forEach(b=>b.onclick=()=>{V.m[V.d]=b.dataset.m;her(`#vrij [data-m="${b.dataset.m}"]`);});
+}
+function vrijVerander(){
+  const v=verandering(V.id),p=V.p[v.id]||0,a=V.voor[v.id],klaar=V.p[v.id]!==undefined,goed=v.nieuw?'nieuw':'zelfde',her=foc=>{vrijVerander();$(foc)?.focus({preventScroll:true});};
+  const cap=p=>caption(v.naam,p<=0?`Begin: ${v.begin}.`:p>=1?`Eind: ${v.eind}.`:'Bezig …');
+  toon({k:'verandering',id:v.id,p});cap(p);
+  $('#vrij').innerHTML=`<section class="card"><label for="vk"><b>Kies een verandering</b></label><select id="vk">${VERANDERINGEN.map(x=>`<option value="${x.id}" ${x===v?'selected':''}>${x.naam}</option>`).join('')}</select><p id="vv"><b>Voorspel:</b> wat gebeurt er met de stof?</p><div class="choices" role="group" aria-labelledby="vv">${JA_NEE.map(([id,t])=>`<button type="button" class="chipbtn" data-j="${id}" aria-pressed="${a===id}">${t}</button>`).join('')}</div>
+    <div class="actions"><button type="button" class="btn" id="vspeel">▶ Speel af</button></div>
+    ${klaar?`<label class="schuif">Schuif zelf van begin naar eind<input type="range" id="vp" min="0" max="100" value="${Math.round(p*100)}" aria-valuetext="${Math.round(p*100)} procent"></label>`:''}
+    <div aria-live="polite">${klaar?fbHTML([a?(a===goed?'good':'bad'):'info',`${a?(a===goed?'<b>Goed voorspeld!</b> ':'<b>Niet goed voorspeld.</b> '):''}${v.waarom} Dit is een <b>${v.nieuw?'scheikundige':'natuurkundige'} verandering</b>.`]):''}</div></section>
+    <section class="card"><h3>Dit zie je in de cirkel</h3><p>Een model van de deeltjes. Ze zijn heel veel groter getekend. De kleuren zijn niet echt. ${klaar?(v.nieuw?'Aan het eind zitten de deeltjes in <b>andere groepjes</b> aan elkaar: een nieuwe stof.':'Aan het eind zijn het <b>dezelfde deeltjes</b>. Ze zitten alleen anders.'):'Let op: blijven het dezelfde deeltjes?'}</p></section>`;
+  $('#vk').onchange=e=>{V.id=e.target.value;her('#vk');};
+  $$('#vrij [data-j]').forEach(b=>b.onclick=()=>{V.voor[v.id]=b.dataset.j;her(`#vrij [data-j="${b.dataset.j}"]`);});
+  $('#vspeel').onclick=()=>{$('#vspeel').disabled=true;caption(v.naam,'Bezig …');speelProef(3500,q=>veranderbeeld(v.id,q),()=>{V.p[v.id]=1;if(TAB==='vrij'&&V.doe==='verandering'&&V.id===v.id)her('#vspeel');});};
+  if($('#vp'))$('#vp').oninput=e=>{cancelAnimationFrame(loopt);const q=V.p[v.id]=e.target.value/100;e.target.setAttribute('aria-valuetext',`${e.target.value} procent`);toon({k:'verandering',id:v.id,p:q});cap(q);};
+}
+
+/* ---------- Uitleg ---------- */
+const U={ond:'vak',i:0};let speel=null;
+function stopSpeel(){if(speel){clearInterval(speel);speel=null;const b=$('#wspeel');if(b)b.textContent='▶ Speel alles af';}}
+function renderUitleg(){
+  const L=UITLEG[U.ond],w=L[U.i],loopt=!!speel;
+  $('#left').innerHTML=`<section class="card"><h2>Uitleg</h2>${kiezer(U.ond,'Kies een onderdeel')}</section><section class="card walk"><div class="wprog"><span>Stap ${U.i+1} van ${L.length}</span><span class="wdots">${L.map((x,i)=>`<button type="button" aria-label="Stap ${i+1}: ${x.h}" ${i===U.i?'aria-current="step"':''} class="${i<U.i?'done':''} ${i===U.i?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
+    <div class="wstep" aria-live="polite"><h3><span class="num">${U.i+1}</span>${w.h}</h3><p>${w.p}</p></div>
+    <div class="actions"><button type="button" class="btn sec" id="wvor" ${U.i===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${U.i===L.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">${loopt?'■ Stop':'▶ Speel alles af'}</button></div></section>${verder('Zelf proberen','Oefenen met dit onderdeel →')}`;
+  toon(w.b);caption(w.h,'');
+  koppelKiezer(id=>{stopSpeel();U.ond=id;U.i=0;renderUitleg();});
+  const ga=(i,f)=>{U.i=i;renderUitleg();const b=f&&$(f);if(b)(b.disabled?$(f==='#wvol'?'#wvor':'#wvol'):b).focus({preventScroll:true});};
+  $('#wvor').onclick=()=>{stopSpeel();ga(U.i-1,'#wvor');};$('#wvol').onclick=()=>{stopSpeel();ga(U.i+1,'#wvol');};
+  $$('[data-w]').forEach(b=>b.onclick=()=>{stopSpeel();ga(+b.dataset.w);$(`[data-w="${U.i}"]`).focus();});
+  $('#wspeel').onclick=()=>{if(speel){stopSpeel();return;}speel=setInterval(()=>{if(U.i>=UITLEG[U.ond].length-1)stopSpeel();else ga(U.i+1);},7000);ga(0,'#wspeel');};
+  $('#naarA').onclick=()=>{V.doe=U.ond;kiesTab('vrij');};$('#naarB').onclick=()=>{kiesTab('oefen');if(!Q)startRonde(U.ond);};
+}
+document.addEventListener('keydown',e=>{if(TAB!=='uitleg'||e.altKey||e.ctrlKey||e.metaKey||e.target.closest('input,select,textarea,nav'))return;if(e.key==='ArrowRight')$('#wvol')?.click();if(e.key==='ArrowLeft')$('#wvor')?.click();});
+
+/* ---------- Oefenen ---------- */
+const SUPPORT=['full','medium','none'],SUP={full:'Met hulp',medium:'Minder hulp',none:'Zelfstandig'};
+const NIVEAUS=[...ONDERDELEN,{id:'mix',titel:'Alles door elkaar',desc:'Vragen uit alle drie onderdelen.',ex:'vakken, materialen en stoffen'}];
+let PROG=lees('voortgang',{}),R=null,Q=null;
+function renderOefen(){
+  if(R?.klaar)return renderResultaat();if(Q)return renderVraag();
+  const next=NIVEAUS.find(l=>!PROG[l.id]?.mastered);
+  toon({k:'vakken'});caption('NaSk = natuurkunde en scheikunde','Kies een onderdeel.');
+  $('#left').innerHTML=`<section class="card"><h2>Leerpad</h2><p class="hand">Werk van boven naar beneden. Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder. Maak je een fout, dan krijg je weer meer hulp.</p><ol class="path">${NIVEAUS.map((l,i)=>{const p=PROG[l.id]||{};return `<li class="${p.mastered?'mastered':''} ${l===next?'next':''}"><span class="lvnum">${p.mastered?'✓':i+1}</span><div class="lvtxt"><strong>${l.titel}</strong><span class="small">${l.desc}</span><span class="ex">${l.ex}</span></div><div class="lvact"><button type="button" class="btn sec" data-start="${l.id}" aria-label="Start ${l.titel}">Start</button><span class="small">${p.mastered?'beheerst':p.best!==undefined?`beste: ${p.best} van ${ROUND_LEN}`:'nog niet gedaan'}</span></div></li>`;}).join('')}</ol><p class="small">Je voortgang blijft bewaard in deze browser.</p></section>`;
+  $$('[data-start]').forEach(b=>b.onclick=()=>startRonde(b.dataset.start));
+}
+function startRonde(id){R={id,i:0,goed:0,fout:0,hints:0,support:'full',streak:0,res:[],vragen:maakRonde(id)};nieuweVraag();}
+function nieuweVraag(){const q=R.vragen[R.i];Q={q,stap:0,pogingen:0,fout:false,voor:false,antw:[],melding:'',fb:[],hint:[]};$('#score').textContent=`${R.goed} foutloos`;render();$('#qtitel')?.focus({preventScroll:true});window.scrollTo({top:0});}
+const supDots=()=>{const i=SUPPORT.indexOf(R.support);return `<span class="sup">${[0,1,2].map(k=>`<i class="${k<=2-i?'on':''}"></i>`).join('')} ${SUP[R.support]}</span>`;};
+const af=()=>Q.stap>=Q.q.stappen.length;
+function beeldVraag(){
+  const {q}=Q;let b=q.beeld;if(af())b=q.na||b;
+  toon(b);caption(af()?q.kort:'Kijk goed naar het beeld.','');
+}
+function stapHTML(s,i){
+  const klaar=Q.stap>i,h=klaar?'':R.support==='full'||Q.hint[i]?`<p class="hand">${s.hint}</p>`:R.support==='medium'?'<div><button type="button" class="link hintbtn" id="hint">Hint</button></div>':'';
+  let lijf='';const fouten=Q.antw[i+'f']||[];
+  if(s.soort==='keuze')lijf=`<div class="choices">${s.opties.map(o=>`<button type="button" class="choice ${klaar&&o.v===s.goed?'ok':''} ${fouten.includes(o.v)?'no':''}" data-v="${o.v}" ${klaar||fouten.includes(o.v)?'disabled':''}>${o.t}</button>`).join('')}</div>`;
+  return `<section class="card step ${klaar?'done':''}" data-stap="${i}"><h3><span class="num">${i+1}</span>${s.titel}</h3>${h}${lijf}<div class="fbvak" aria-live="polite">${fbHTML(Q.fb[i])}</div></section>`;
+}
+function renderVraag(){
+  const {q}=Q,l=NIVEAUS.find(x=>x.id===R.id),klaar=af();
+  $('#left').innerHTML=`<div class="qhead"><span>${NIVEAUS.indexOf(l)+1}. ${l.titel} · vraag ${R.i+1} van ${ROUND_LEN}</span><span class="tag">${q.tag}</span>${supDots()}<span class="grow"></span><button type="button" class="link" id="stop">Stoppen</button></div>
+    <div class="prompt" id="qtitel" tabindex="-1"><div class="ask">${q.vraag}</div><div class="big">${q.groot}</div></div>${q.stappen.slice(0,Q.stap+1).map(stapHTML).join('')}
+    ${klaar?`<div id="nextwrap">${Q.melding}<div class="actions" style="margin-top:10px"><button type="button" class="btn" id="verder">${R.i===ROUND_LEN-1?'Bekijk je resultaat':'Volgende vraag →'}</button></div></div>`:'<div class="actions"><button type="button" class="btn sec" id="voor">Doe alles voor</button></div>'}`;
+  beeldVraag();
+  $('#stop').onclick=()=>{R=Q=null;render();};
+  if($('#hint'))$('#hint').onclick=()=>{Q.hint[Q.stap]=true;R.hints++;renderVraag();$(`[data-stap="${Q.stap}"] button`)?.focus({preventScroll:true});};
+  $$('#left [data-v]:not(:disabled)').forEach(b=>b.onclick=()=>{const s=q.stappen[Q.stap];antwoord(+b.dataset.v);});
+  if($('#voor'))$('#voor').onclick=()=>{Q.voor=true;while(!af())stapKlaar(['info',`<b>Voorgedaan.</b> ${antwoordTekst(q.stappen[Q.stap])}`]);rondVraagAf();};
+  if($('#verder'))$('#verder').onclick=()=>{R.i++;if(R.i>=ROUND_LEN){R.klaar=true;Q=null;const p=PROG[R.id]||{};p.best=Math.max(p.best||0,R.goed);if(R.goed>=MASTER)p.mastered=true;PROG[R.id]=p;bewaar('voortgang',PROG);render();}else nieuweVraag();};
+}
+function antwoordTekst(s){
+  const a=s.opties.find(o=>o.v===s.goed).t;
+  const w=s.waarom,kaal=t=>t.replace(/[.\s]+$/,'').toLowerCase();return kaal(w).startsWith(kaal(a))?w:`${a.replace(/\.$/,'')}. ${w}`;
+}
+function stapKlaar(fb){const s=Q.q.stappen[Q.stap];Q.fb[Q.stap]=fb;
+  Q.stap++;Q.pogingen=0;}
+function antwoord(v){
+  const i=Q.stap,s=Q.q.stappen[i];
+  if(klopt(s,v)){stapKlaar(['good',`<b>Goed!</b> ${s.waarom}`]);}
+  else{Q.fout=true;Q.pogingen++;(Q.antw[i+'f']||=[]).push(v);
+    if(Q.pogingen>=2)stapKlaar(['bad',`<b>Niet goed.</b> Het goede antwoord: ${antwoordTekst(s)}`]);
+    else{Q.fb[i]=['bad',`<b>Niet goed.</b> ${s.tip} ${s.hint}`];renderVraag();$(`[data-stap="${i}"] input,[data-stap="${i}"] button:not(:disabled)`)?.focus({preventScroll:true});return;}}
+  if(af())rondVraagAf();else{renderVraag();const el=$(`[data-stap="${Q.stap}"]`);(s2=>s2&&s2.focus({preventScroll:true}))(el.querySelector('input,button:not(.link)'));el.scrollIntoView({block:'nearest'});}
+}
+function rondVraagAf(){
+  const schoon=!Q.fout&&!Q.voor,i=SUPPORT.indexOf(R.support);R.res.push({ok:schoon,voor:Q.voor,t:Q.q.kort});schoon?R.goed++:R.fout++;
+  if(schoon){R.streak++;if(i<2&&R.streak>=(i?3:2)){R.support=SUPPORT[i+1];R.streak=0;Q.melding=`<div class="fb good">Goed bezig! Bij de volgende vraag krijg je minder hulp: <b>${SUP[R.support]}</b>.</div>`;}}
+  else{R.streak=0;if(i>0){R.support=SUPPORT[i-1];Q.melding=`<div class="fb info">Bij de volgende vraag krijg je weer meer hulp: <b>${SUP[R.support]}</b>.</div>`;}}
+  if(R.i===ROUND_LEN-1)Q.melding='';
+  $('#score').textContent=`${R.goed} van ${R.i+1} foutloos`;renderVraag();$('#verder').focus({preventScroll:true});$('#verder').scrollIntoView({block:'nearest'});
+}
+function renderResultaat(){
+  const l=NIVEAUS.find(x=>x.id===R.id);$('#score').textContent='';
+  toon({k:'vakken'});caption('Ronde klaar',`${R.goed} van ${ROUND_LEN} foutloos.`);
+  $('#left').innerHTML=`<section class="card"><h2 tabindex="-1" id="rtitel">Resultaat: ${l.titel}</h2><div class="sumgrid"><div><b>${R.goed}</b>foutloos</div><div><b>${R.fout}</b>niet foutloos</div><div><b>${R.hints}</b>hints</div></div>${R.goed>=MASTER?'<div class="fb good"><b>Onderdeel beheerst.</b> Ga verder met het volgende onderdeel.</div>':`<div class="fb bad"><b>Nog niet gehaald.</b> Je hebt ${MASTER} van de ${ROUND_LEN} vragen foutloos nodig. Oefen dit onderdeel nog een keer.</div>`}<ul class="reslist">${R.res.map(r=>`<li><span class="mk ${r.ok?'ok':'no'}">${r.ok?'✓':'✗'}</span><span>${r.t}${r.voor?' (voorgedaan)':''}</span></li>`).join('')}</ul><div class="actions"><button type="button" class="btn" id="terug">Naar het leerpad</button><button type="button" class="btn sec" id="nog">Nog een ronde</button></div></section>`;
+  $('#terug').onclick=()=>{R=null;render();};$('#nog').onclick=()=>startRonde(R.id);$('#rtitel').focus({preventScroll:true});
+}
+
+/* ---------- start ---------- */
+const par=new URLSearchParams(location.search),o0=ond(par.get('onderdeel'))?.id;
+if(o0){V.doe=o0;U.ond=o0;}
+if(verandering(par.get('verandering'))){V.doe='verandering';V.id=par.get('verandering');}
+const t0=TABS.includes(par.get('tab'))?par.get('tab'):'vrij';
+kiesTab(t0);if(t0==='oefen'&&o0)startRonde(o0);
+</script>
 <script src="../../terug.js" defer></script>
-  </body>
+</body>
 </html>
