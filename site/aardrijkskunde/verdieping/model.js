@@ -63,6 +63,14 @@ export function weer({ front, rv, druk, passage }) {
     rain: cloud > 250 ? (front === 'koud' ? 'Buiig' : 'Geleidelijk') : 'Geen neerslag in dit schema' };
 }
 
+// Wind nabij het oppervlak op het noordelijk halfrond, links van de drukkern.
+export function windpad({ low, wind }, cx, cy) {
+  if (wind === 0) return [];
+  const dy = low ? 31 : -31;
+  const dx = 31 + 16 * wind;
+  return [[cx - dx, cy - dy], [cx - dx, cy], [cx - dx * (low ? .8 : 1.2), cy + dy]];
+}
+
 export function klimaat({ jaar, co2, reflectie, terugkoppeling }) {
   const lambda = 3.2 - terugkoppeling;
   let temp = 0;

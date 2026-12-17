@@ -51,7 +51,7 @@ const viewInfo = {
   weer: ['Doorsnede bij de waarnemer. De inzet toont hoge of lage druk op het noordelijk halfrond.', r => [
     ['Dauwpunt', withUnit(r.dew, '°C')], ['Condensatiehoogte (indicatie)', withUnit(Math.round(r.cloudBase), 'm')],
     ['Stijging luchtpakket (schema)', withUnit(Math.round(r.airLift), 'm')], ['Wolken', r.cloud ? 'Vorming bij het front' : 'Geen vorming door stijging'],
-    ['Neerslagtype', r.rain], ['Druk bij de kern', r.low ? 'Laag' : 'Hoog']
+    ['Neerslagtype', r.rain], ['Druk bij de kern', r.wind === 0 ? 'Geen drukverschil' : r.low ? 'Laag' : 'Hoog']
   ]],
   klimaat: ['Tijdlijnen van temperatuurverandering en het mondiale zeeniveau. Onder de cijfers staat de stralingsbalans.', r => [
     ['CO₂', withUnit(r.now.co2, 'ppm')], ['Temperatuurverandering', withUnit(r.now.temp, '°C')], ['Forcering', withUnit(r.now.forcing, 'W/m²')],
@@ -59,7 +59,7 @@ const viewInfo = {
     ['Bijdrage landijs', withUnit(r.now.ice, 'mm')], ['Totale zeespiegelbijdrage', withUnit(r.now.thermal + r.now.ice, 'mm')]
   ]],
   rivier: ['Bovenaanzicht van het gekozen rivierdeel. De bewegende punten tonen de stroomrichting van het water.', r => [
-    ['Rivierdeel', r.name], ['Stroomvermogen', withUnit(r.power, 'W/m²')], ['Transportcapaciteit', withUnit(r.capacity, 'index')],
+    ['Rivierdeel', r.name], ['Stroomvermogen per bodemoppervlak', withUnit(r.power, 'W/m²')], ['Transportcapaciteit', withUnit(r.capacity, 'index')],
     ['Meegevoerd sediment', withUnit(r.carried, 'index')], ['Afzetting', withUnit(r.deposited, 'index')],
     ['Mogelijke beddingserosie', withUnit(r.erosion, 'index')], ['Uiterwaarden', r.flood ? 'Overstroomd in deze proef' : 'Geen overstroming in dit beeld']
   ]],

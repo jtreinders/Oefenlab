@@ -1,3 +1,4 @@
+import { windpad } from './model.js';
 import { WERELDDATA } from '../weerlab/beeld/werelddata.js';
 
 const W = 720;
@@ -263,14 +264,17 @@ function weather(ctx, r, input, time) {
   const cx = 625, cy = 74;
   ctx.beginPath(); ctx.roundRect(547, 13, 158, 125, 10);
   ctx.fillStyle = '#f5fbfff2'; ctx.fill();
-  for (let i = 0; i < 3; i++) {
+  for (let i = 0; r.wind > 0 && i < 3; i++) {
     ctx.beginPath();
     ctx.ellipse(cx, cy, 27 + i * 12, 24 + i * 11, 0, 0, Math.PI * 2);
     ctx.strokeStyle = '#507889'; ctx.lineWidth = 1.4; ctx.stroke();
   }
-  text(ctx, r.low ? 'L' : 'H', cx, cy, { center: true, size: 26 });
-  const dy = r.low ? -31 : 31, dx = 31 + 16 * r.wind;
-  arrow(ctx, [[cx - dx, cy - dy], [cx - dx + 4, cy], [cx - dx * .8, cy + dy]], BLUE, 3 + r.wind * 2, time);
+  if (r.wind === 0) {
+    text(ctx, 'Geen drukverschil', cx, cy, { center: true, size: 14 });
+  } else {
+    text(ctx, r.low ? 'L' : 'H', cx, cy, { center: true, size: 26 });
+    arrow(ctx, windpad(r, cx, cy), BLUE, 3 + r.wind * 2, time);
+  }
 }
 
 function klimaat(ctx, r, input) {

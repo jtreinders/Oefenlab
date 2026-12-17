@@ -175,3 +175,24 @@ test('Alle presets en voorbeelden hebben geldige waarden en leveren eindige mode
     }
   }
 });
+
+test('drukkaart: laag draait linksom naar binnen, hoog rechtsom naar buiten', () => {
+  for (const front of ['koud', 'warm', 'hoog']) {
+    assert.deepEqual(model.windpad(run('weer', { front, druk: 0 }), 100, 100), []);
+    for (const druk of [1, 25]) {
+      const [[xStart, yStart], , [xEnd, yEnd]] = model.windpad(run('weer', { front, druk }), 100, 100);
+      assert.ok(xStart < 100 && xEnd < 100, 'pijl ligt ten westen van de kern');
+      assert.equal(yEnd > yStart, front !== 'hoog', 'ten westen beweegt lucht rond een laag naar het zuiden');
+      assert.equal(xEnd > xStart, front !== 'hoog', 'wind kruist aan de grond isobaren naar lagere druk');
+    }
+  }
+});
+
+test('rivier: 100 m³/s, verval 12 m/km en breedte 35 m geven 336,34 W/m²', () => {
+  const rivier = run('rivier', { zone: 'boven', debiet: 100, helling: 100 });
+  assert.equal(rivier.power.toFixed(2), '336.34');
+  const stil = run('rivier', { zone: 'boven', debiet: 0, helling: 100, sediment: 28 });
+  assert.equal(stil.capacity, 0);
+  assert.equal(stil.deposited, 28);
+  assert.equal(stil.erosion, 0);
+});
