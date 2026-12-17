@@ -4,6 +4,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import * as M from '../../../site/aardrijkskunde/topografie/model.js';
 import * as NL from '../../../site/aardrijkskunde/topografie/data-nederland.js';
+import * as CA from '../../../site/aardrijkskunde/topografie/data-caribisch.js';
 import * as EU from '../../../site/aardrijkskunde/topografie/data-europa.js';
 import * as WO from '../../../site/aardrijkskunde/topografie/data-wereld.js';
 import {projectie} from '../../../site/aardrijkskunde/topografie/kaart.js';
@@ -229,6 +230,23 @@ test('basislijst: 60 plaatsen, 12 provincies, eilanden, gebieden en wateren', ()
   assert.equal(b.filter(i => i.id.startsWith('st-')).length,60);
   for (const n of ['Randstad','Rijnmond','Schiphol','Twente','Veluwe','De Biesbosch','Zeeuws-Vlaanderen','Haarlemmermeer','Afsluitdijk',
     'Vaalserberg','Amsterdam-Rijnkanaal','Noordzeekanaal','Nieuwe Waterweg','IJsselmeer','Texel']) assert.ok(b.some(i => i.naam === n),n);
+});
+
+test('Caribisch deel: zes eilanden, elk met een hoofdplaats, en elke plek is apart aan te wijzen', () => {
+  const eilanden = CA.items.filter(i => i.laag === 'provincies');
+  assert.deepEqual(eilanden.map(i => i.naam).sort((a,b) => a.localeCompare(b,'nl')),['Aruba','Bonaire','Curaçao','Saba','Sint Eustatius','Sint Maarten']);
+  assert.equal(CA.koppels[0].paren.length,6);
+  assert.equal(new Set(CA.items.map(i => i.id)).size,CA.items.length);
+  for (const l of CA.lijsten.filter(x => x.provincie)) {
+    assert.ok(l.items.length >= 4,l.naam);
+    const p = projectie(780,520,l.bereik,12), punten = l.items.map(id => CA.items.find(i => i.id === id));
+    for (const i of punten) {
+      assert.equal(i.prov,l.provincie);
+      assert.ok(i.feit,i.naam);
+      assert.equal(M.aangewezen(i.anker,punten,p,26),i);
+    }
+  }
+  for (const l of CA.lijsten) for (const id of l.items) assert.ok(CA.items.some(i => i.id === id),id);
 });
 
 // ---------- volledigheid ----------

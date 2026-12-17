@@ -22,7 +22,25 @@
 .velden { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr)); gap:10px 14px; }
 .vinkje { display:flex; gap:10px; align-items:center; min-height:44px; font-weight:400; }
 .vinkje input { width:22px; height:22px; accent-color:var(--vak); flex:none; }
-.inzoom { margin-top:12px; }
+#deelkeus p { margin:6px 0 0; }
+.deelknop { margin-top:8px; }
+/* Volledig scherm: links de vragen, rechts de kaart zo groot mogelijk. Op een telefoon de kaart boven. */
+.layout.vol {
+  position:fixed; inset:0; z-index:50; width:auto; height:100%; max-width:none; margin:0; padding:10px; gap:10px; box-sizing:border-box;
+  background:var(--paper); grid-template-columns:minmax(0,370px) minmax(0,1fr); grid-template-rows:minmax(0,1fr); align-items:stretch;
+}
+.layout.vol > div:first-child { overflow:auto; min-height:0; }
+.layout.vol > #viewer { position:relative; top:0; display:flex; flex-direction:column; min-height:0; }
+.layout.vol #stage { flex:1 1 0; height:auto; min-height:0; }
+.layout.vol .vbar, .layout.vol .caption { flex:none; }
+@media (max-width:880px) and (orientation:portrait) {
+  .layout.vol { grid-template-columns:minmax(0,1fr); grid-template-rows:minmax(0,1.25fr) minmax(0,1fr); }
+}
+@media (max-width:880px) and (orientation:landscape) {
+  .layout.vol { grid-template-columns:minmax(0,2fr) minmax(0,3fr); }
+  .layout.vol > #viewer { order:0; }
+}
+@media (max-width:880px), (max-height:560px) { .layout.vol .caption { max-height:5.5em; overflow:auto; padding-top:6px; padding-bottom:6px; } }
 /* Uitklaplijst: aanvinken welke plekken meedoen */
 .keuze { border:2px solid var(--ol-veldrand); border-radius:10px; background:var(--card); margin-top:12px; }
 .keuze > summary { min-height:44px; padding:8px 12px; cursor:pointer; font-weight:700; border-radius:8px; }
