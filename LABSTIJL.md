@@ -5,12 +5,13 @@
 
 *Vastgesteld door JT op 28 oktober 2026. Gebaseerd op de labs die JT het prettigst vindt:
 **Formulelab, Reactielab, Stoffenlab, Titreerlab en Buffers**. Meetlab, Deeltjeslab en Scheidingslab
-zijn uit dezelfde familie. Dit document is leidend voor Codex, Claude en andere assistenten
+zijn uit dezelfde familie. De geldende lijst met referentielabs, en waarvoor elk lab een voorbeeld is,
+staat in AGENTS.md §6. Dit document is leidend voor Codex, Claude en andere assistenten
 (AGENTS.md §6 verwijst ernaar).*
 
 **Snel beginnen:** kopieer `bronnen/lab-sjabloon/index.html` (zie de README daar), laad
 `gedeeld/oefenlab.css` + `gedeeld/lab.css`, en gebruik voor bewegende deeltjes `gedeeld/deeltjes.js`.
-Bij twijfel: open een referentielab of het sjabloon en doe het net zo.
+Bij twijfel over **stijl**: open het sjabloon of Buffers. Bij twijfel over **didactiek**: open Formules en namen, Reactievergelijkingen of Stoffen.
 
 **De vier keuzes van JT (28-10-2026)**
 1. Actiekleur = **vakkleur** (variant B).
@@ -43,21 +44,15 @@ Bij twijfel: open een referentielab of het sjabloon en doe het net zo.
 
 ## 1. Kleur: vakkleur (besluit JT, 28-10-2026)
 
-De labs gebruiken nu dezelfde opbouw, maar twee kleurvarianten:
+Alle labs gebruiken de **vakkleur** als actiekleur: `--vak` en `--vak-soft` (scheikunde `#6d28d9`).
 
-| | **A. Labgroen** | **B. Vakkleur** |
-|---|---|---|
-| Labs | Formulelab, Reactielab (en tot 28-10 het Titreerlab) | Stoffenlab, Meetlab, Deeltjeslab, Scheidingslab, Buffers, Titreerlab |
-| Actiekleur | groen `#17703f`, wash `#e3f0dd` | `--vak` (scheikunde `#6d28d9`), `--vak-soft` |
-| Achtergrond | gebroken wit `#fbfcf8` | `--ol-bg` `#f3f6fb` (koel lichtgrijs) |
-| Hoofdknop | zwart (`--ink`) | vakkleur |
-| Tabbladen | één pil met lichtgroene achtergrond; gekozen tab wit | losse pillen; gekozen tab vol vakkleur |
-| Kaartrand | 2 px, radius 14 | 1 px, radius 10 |
-| Koppen h2/h3 | Atkinson (na de audit van oktober) | Kalam in Stoffenlab, Atkinson in Buffers |
+- Achtergrond `--ol-bg` `#f3f6fb`, witte kaarten met een rand van 1 px en radius 10.
+- Hoofdknop en gekozen tab: gevuld met de vakkleur. Tabs zijn losse pillen.
+- Koppen h2 en h3 in Kalam.
+- Weinig lijnen, één actiekleur.
 
-**Besluit:** variant B, de **vakkleur**, voor alle labs. Uit variant A nemen we de rust over: witte kaarten,
-weinig lijnen, één actiekleur. Variant A (labgroen) gebruik je niet meer voor nieuw werk. Formulelab, Reactielab
-en Massalab worden omgezet als er toch aan gewerkt wordt.
+De oude groene variant (labgroen `#17703f`, zwarte hoofdknop) bestaat niet meer in de referentielabs. Gebruik hem niet.
+Kom je hem nog in een ander lab tegen, zet dat lab dan om als je er toch aan werkt.
 
 In dit document staan kleuren als variabelen (`--green`, `--wash`), zoals in de bestaande code.
 `gedeeld/lab.css` koppelt die aan `--vak` en `--vak-soft`, dus `--green` *is* de vakkleur.
@@ -69,7 +64,7 @@ In dit document staan kleuren als variabelen (`--green`, `--wash`), zoals in de 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ ← Terug naar Scheikunde                                     (terug.js)       │
-│ Formulelab  zouten & moleculen     [score]  [niveau]  (Oefenen|Vrij|Uitleg) [Zo leer je dit] │
+│ Formulelab  zouten & moleculen     [score]  [niveau]  (Vrij|Uitleg|Oefenen) [Zo leer je dit] │
 ├───────────────────────────────────────┬──────────────────────────────────────┤
 │ .left  (werkblad, kaarten onder elkaar)│ .viewer-card  (sticky)               │
 │ ┌───────────────────────────────────┐ │ ┌──────────────────────────────────┐ │
@@ -303,19 +298,21 @@ Regels:
 - `localStorage` per lab met een eigen voorvoegsel, altijd in `try{}catch{}`; de app werkt ook zonder.
 - Niets van buiten laden. Lettertypen via `oefenlab.css`; three.js uit `gedeeld/three/`.
 
-## 12. Huidige stand per lab (28 oktober 2026)
+## 12. Stand van de referentielabs (16 december 2026)
 
-| Lab | Variant | Koppen | Pauzebalk | Donker | Zo leer je dit |
-|---|---|---|---|---|---|
-| Formulelab | A (groen) | Atkinson | ja | nee | ja |
-| Reactielab | A (groen) | Atkinson | ja | nee | ja |
-| Stoffenlab | B | Kalam | ja | nee | ja |
-| Deeltjeslab, Scheidingslab | B | Kalam | ja | nee | ja |
-| Meetlab | B | Kalam | ja | nee | **nee** |
-| Titreerlab | A-kleuren, sinds 28-10 altijd licht | Atkinson | ja | nee | **nee** |
-| Massalab | A | Atkinson | ja | **ja** | ja |
-| Buffers (index, Titreren, Bloed) | B — **eerste lab op `lab.css` + `deeltjes.js`** | Kalam | eigen pauzeknop | nee | **nee** |
-| Gaslab, Materialenlab (natuurkunde) | B | Kalam | ja | nee | **nee** |
+Alle referentielabs (lijst in AGENTS.md §6) zijn omgezet: `lab.css`, vakkleur, Kalam in de koppen, ?-knopjes, *Voor de docent*,
+*Doe alles voor*, *Speel alles af* en rechtstreeks starten op Vrij proberen, zonder klikscript.
+Het sjabloon zelf heeft nog geen *Doe alles voor*; kijk daarvoor in Formules en namen.
+
+**Geleerd bij het omzetten**
+- Zet antwoorden van meerkeuzevragen altijd in willekeurige volgorde. In Buffers stond het goede antwoord overal bovenaan.
+- Gebruik geen hoofdletteropmaak bij formules, eenheden en pH: PbO wordt anders PBO en mL wordt ML.
+- Eerste fout: een aanwijzing die bij de fout past. Tweede fout: het antwoord met uitleg.
+- *Doe alles voor* telt niet mee als foutloos.
+- Begin bij elke vraag en elke uitlegstap met een schoon beeld. Anders loopt de vorige reactie nog door.
+- Het eigen werk bij Vrij proberen blijft staan als Oefenen of Uitleg hetzelfde beeld gebruikt.
+- Waterstof in water is wit.
+- Controleer getallen in de uitleg met een test tegen het rekenmodel, en constanten met Binas.
 
 ## 13. Checklist voor een nieuw of vernieuwd lab
 

@@ -4,17 +4,15 @@ Vastgelegd op 18 oktober 2026. Deze afspraken gelden voor alle toekomstige analy
 
 ## 1. Referentielabs: behouden en als voorbeeld gebruiken
 
-De eigenaar is het meest tevreden over:
-- **Animatie Straling** (`site/natuurkunde/straling/`)
-- **Stoffenlab** (`site/scheikunde/stoffenlab.html`)
-- **Formulelab** (`site/scheikunde/formulelab.html`)
-- **Reactielab** (`site/scheikunde/reactielab.html`)
+**De geldende lijst staat in [AGENTS.md](../AGENTS.md) §6** (bijgewerkt 16 december 2026). Daar staat per lab waarvoor het een voorbeeld is. Houd hier geen tweede lijst bij.
 
-Deze vier zijn **referentie-apps**, niet de eerste kandidaten voor herontwerp. Gebruik hun sterke punten als voorbeeld voor andere labs: didactische presentatie, interactie, uitstraling en bruikbaarheid. Kopieer niet blindelings vakspecifieke inhoud of bediening; beoordeel per lab welke patronen geschikt zijn.
+In december 2026 heeft JT de bescherming tijdelijk losgelaten om deze labs aan alle afspraken aan te passen. Dat is klaar; de bescherming geldt weer. De animatie Straling is beschermd, maar geen stijlvoorbeeld.
+
+De referentielabs zijn niet de eerste kandidaten voor herontwerp. Gebruik hun sterke punten als voorbeeld voor andere labs: didactische presentatie, interactie, uitstraling en bruikbaarheid. Kopieer niet blindelings vakspecifieke inhoud of bediening; beoordeel per lab welke patronen geschikt zijn.
 
 **Niet zonder afzonderlijke, expliciete toestemming de referentielabs ingrijpend wijzigen, vereenvoudigen, restylen of vervangen.** Inhoudelijke fouten, toegankelijkheidsproblemen en beveiligingsproblemen mogen wel worden gemeld en als afzonderlijk voorstel voorgelegd, maar niet stilzwijgend aangepast.
 
-Eerdere algemene aanbevelingen om deze vier labs te 'updaten' zijn **geen opdracht tot uitvoering** en hebben een lagere prioriteit dan verbetering van andere labs.
+Eerdere algemene aanbevelingen om deze labs te 'updaten' zijn **geen opdracht tot uitvoering** en hebben een lagere prioriteit dan verbetering van andere labs.
 
 ## 2. Toetslab: afbeeldingen lage prioriteit
 
@@ -42,7 +40,7 @@ Een praktijk- of leerlingtest is **geen verplichte voorwaarde** voor merge of pu
 
 Leg nog uit te voeren praktijkvalidatie vast als niet-blokkerend vervolgwerk. Verwerk bevindingen na publicatie via issues en afzonderlijke PR's. Bekende kritieke inhoudelijke fouten, ernstige regressies en veiligheids- of beveiligingsproblemen blijven blokkades. Deze afspraak vervangt geen expliciet voorbehouden inhoudelijke of visuele goedkeuring.
 
-**Actualisatie publicatiebeleid:** de verwijzing naar automatische nachtpublicatie in stap 6 hierboven is achterhaald. Sinds 11 november 2026 is publicatie uitsluitend handmatig en alleen op uitdrukkelijk verzoek van JT, zoals vastgelegd in `AGENTS.md`. Mergen start geen publicatie.
+**Actualisatie publicatiebeleid:** sinds 6 december 2026 publiceert elke merge naar `main` vanzelf, en is er elke nacht een grondige upload. Zie het publicatiebesluit in `AGENTS.md`. Een agent start zelf geen publicatieworkflow.
 
 ## Ontwikkellogboek
 
@@ -52,7 +50,7 @@ Beoordeel bij iedere PR of de wijziging voor leerlingen of docenten merkbaar is.
 
 - **Eerst:** NaSk Startlab; eerst analyse en voorstel, niet implementeren.
 - **Daarna:** overige labs één voor één, in overleg met de eigenaar.
-- **Referentielabs:** Straling, Stoffenlab, Formulelab en Reactielab behouden als voorbeeld; alleen gericht aanpassen na afzonderlijke goedkeuring.
+- **Referentielabs** (lijst in AGENTS.md §6) **en Straling** behouden; alleen gericht aanpassen na afzonderlijke goedkeuring.
 - **Toetslab-afbeeldingen:** uitstellen; lage prioriteit.
 
 Gebruik per lab een afzonderlijke GitHub Issue of vergelijkbare werkkaart met status: `Nog te beoordelen → Voorstel klaar → Goedgekeurd → In uitvoering → Ter controle → Afgerond`.

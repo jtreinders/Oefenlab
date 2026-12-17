@@ -150,9 +150,23 @@ Begin van elk html-bestand (één map diep; in een submap wordt `../` → `../..
 
 - **Labs** (apps met de tabbladen Vrij proberen · Uitleg · Oefenen en een beeld ernaast) volgen **`LABSTIJL.md`** in de root.
   Laad `gedeeld/oefenlab.css` én `gedeeld/lab.css`, gebruik voor bewegende deeltjes `gedeeld/deeltjes.js`
-  en begin vanuit het werkende voorbeeld in `bronnen/lab-sjabloon/`. Referentielabs voor opbouw en didactiek: `scheikunde/formulelab.html`,
-  `scheikunde/reactielab.html`, `scheikunde/stoffenlab.html` en `scheikunde/buffers/` (kleur: altijd de vakkleur).
-  Besluit van JT (28-10-2026): actiekleur = vakkleur, Kalam ook in de kopjes, tabbladen als losse knoppen,
+  en begin vanuit het werkende voorbeeld in `bronnen/lab-sjabloon/`.
+- **Referentielabs (bijgewerkt 16-12-2026; dit is de enige geldende lijst):**
+
+  | Lab | Bestand | Voorbeeld voor |
+  |---|---|---|
+  | Lab-sjabloon | `bronnen/lab-sjabloon/` | stijl en opbouw; begin hier |
+  | Buffers (met Titreren en Bloed) | `scheikunde/buffers/` | stijl, gedeelde opmaak, beeld naast elke werkvorm |
+  | Formules en namen | `scheikunde/formulelab.html` | didactiek: leerpad, vraag in stappen, aflopende hulp |
+  | Reactievergelijkingen | `scheikunde/reactielab.html` | didactiek: zelf bouwen, voorspellen, reactie afspelen |
+  | Stoffen | `scheikunde/stoffenlab.html` | didactiek: meerdere onderdelen en niveaus in één lab |
+  | Massa en massapercentage | `scheikunde/massalab.html` | rekenen in stappen |
+  | Titreren | `scheikunde/titreerlab.html` | meten, aflezen en rekenen bij een proef |
+
+  **Bescherming:** wijzig deze labs alleen met afzonderlijk akkoord van JT, ook voor de merge. Meld een fout als issue en stel een oplossing voor.
+  Uitzondering: een sitebreed besluit van JT (zoals de knopvolgorde) geldt ook hier. **Straling** (`natuurkunde/straling/`) is geen stijlvoorbeeld, maar blijft beschermd (zie §8).
+- **Besluit van JT (28-10-2026) voor alle labs:**
+  actiekleur = vakkleur, Kalam ook in de kopjes, tabbladen als losse knoppen,
   extra uitleg achter ?-knopjes en een ingeklapt blok *Voor de docent*. Bestaande labs zet je om als je er toch aan werkt.
 - Gebruik de variabelen en klassen uit `oefenlab.css` (`--ol-ink`, `--ol-soft`, `--ol-bg`, `--ol-line`, `--ol-good`, `--ol-bad`,
   `--ol-hint`, `--vak`, `--vak-soft`, `.ol-wrap`, `.ol-card`, enzovoort). Overschrijf ze niet.

@@ -1,8 +1,8 @@
 # Referentiebeelden bij LABSTIJL.md
 
-Schermafbeeldingen van 28 oktober 2026. Ze laten de **opbouw** zien. Let op de kleur:
-Formulelab en Reactielab zijn nog groen (variant A). Nieuwe labs gebruiken de **vakkleur** (zoals Stoffenlab, Buffers en het sjabloon).
+Schermafbeeldingen van 16 december 2026, na het omzetten van de referentielabs. Ze laten de opbouw en de stijl zien.
+De lijst met referentielabs staat in AGENTS.md §6.
 
-1. Formulelab – leerpad · 2. Formulelab – vraag in stappen · 3. Formulelab – Stap voor stap
-4. Reactielab – Vrij proberen met keuzelijst en telling · 5. Stoffenlab – leerpad in vakkleur
-6. Buffers – deeltjesvat · 7. Sjabloon – vraag na een goed antwoord · 8. Sjabloon – Uitleg op de telefoon
+1. Formules en namen – leerpad · 2. Formules en namen – vraag in stappen · 3. Formules en namen – Stap voor stap
+4. Reactievergelijkingen – Vrij proberen met keuzelijst en telling · 5. Stoffen – Oefenen
+6. Buffers – Uitleg met deeltjesvat · 7. Sjabloon – vraag met hulp · 8. Sjabloon – Uitleg op de telefoon
