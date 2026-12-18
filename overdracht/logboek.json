@@ -9318,5 +9318,28 @@
     "bewijsbestanden": [
       "aardrijkskunde/bevolkingslab/start.js"
     ]
+  },
+  {
+    "id": "ecosystemen-voedselketen-in-drie-beelden",
+    "publicatiedatum": null,
+    "titel": "Volg de voedselketen in het bos",
+    "omschrijving": "Bekijk in drie stappen hoe energie van de eik via de rups naar de koolmees gaat.",
+    "vak": "biologie",
+    "lab": "biologie/ecosysteemlab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1827
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/ecosysteemlab.html",
+      "biologie/ecosysteemlab-beeld/bos.webp",
+      "biologie/ecosysteemlab-beeld/eik.webp",
+      "biologie/ecosysteemlab-beeld/rups.webp",
+      "biologie/ecosysteemlab-beeld/mees.webp"
+    ]
   }
 ]
