@@ -138,7 +138,7 @@ function vraagKracht(rnd) {
     return {niveau: 3, tag: 'F = p · A', vraag: `Een cilinder heeft een zuigerdiameter van ${D} mm. De druk is ${p} bar.`, groot: 'Hoe groot is de kracht van de cilinder?',
       beeld: {inst: 'hef', wachten: true},
       stappen: [getal('Oppervlakte van de zuiger', A, {eenheid: 'cm²', tussen: true, tol: 0.02, hint: `A = ¼ · π · d². Reken d eerst om: ${D} mm = ${komma(D / 10)} cm.`}),
-        getal('Kracht', kracht(p, A) / 1000, {eenheid: 'kN', tol: 0.02, hint: `1 bar = 10 N/cm². F = ${p} × 10 × ${komma(A, 1)} N.`})],
+        getal('Kracht', kracht(p, A) / 1000, {eenheid: 'kN', tol: 0.02, denkfouten: [[p, 'Dit getal geeft de druk. Gebruik ook het zuigeroppervlak om de kracht te vinden.']], hint: `1 bar = 10 N/cm². F = ${p} × 10 × ${komma(A, 1)} N.`})],
       uitleg: `A = ¼ · π · ${komma(D / 10)}² = ${komma(A, 1)} cm². F = ${p} × 10 × ${komma(A, 1)} = ${komma(kracht(p, A), 0)} N = ${komma(kracht(p, A) / 1000)} kN.`, kort: `F = ${komma(kracht(p, A) / 1000)} kN`};
   }
   if (soort === 'p') {
@@ -165,7 +165,7 @@ function vraagPascal(rnd) {
     const F1 = kies(rnd, [100, 150, 200, 250, 300]);
     return {niveau: 4, tag: 'Pascal', vraag: `Een krik heeft een kleine zuiger van ${d1} mm en een grote zuiger van ${d2} mm. Je duwt met ${F1} N op de kleine zuiger.`, groot: 'Hoe groot is de kracht op de grote zuiger?', beeld,
       stappen: [getal('Hoeveel keer groter is A₂ dan A₁?', fac, {tussen: true, tol: 0.02, hint: `Bij cirkels: (d₂ : d₁)² = (${d2} : ${d1})²`}),
-        getal('Kracht op de grote zuiger', F1 * fac, {eenheid: 'N', tol: 0.02, hint: 'De druk is overal gelijk (Pascal). F₂ = F₁ × A₂ : A₁.'})],
+        getal('Kracht op de grote zuiger', F1 * fac, {eenheid: 'N', tol: 0.02, denkfouten: [[F1 / fac, 'Controleer de volgorde van de oppervlakken. Welk oppervlak hoort bij de gevraagde kracht?']], hint: 'De druk is overal gelijk (Pascal). F₂ = F₁ × A₂ : A₁.'})],
       uitleg: `A₂ : A₁ = (${d2} : ${d1})² = ${komma(fac, 2)}. F₂ = ${F1} × ${komma(fac, 2)} = ${komma(F1 * fac, 0)} N.`, kort: `F₂ = ${komma(F1 * fac, 0)} N`};
   }
   if (soort === 'F1') {
@@ -232,7 +232,7 @@ function vraagBegrip(rnd) {
 const MAKERS = {1: vraagOnderdeel, 2: vraagGebeurt, 3: vraagKracht, 4: vraagPascal, 5: vraagSnelheid, 6: vraagVermogen, 7: vraagBegrip};
 export function maakVraag(niveau, rnd = Math.random) { const n = niveau === 8 ? 1 + Math.floor(rnd() * 7) : niveau; return MAKERS[n](rnd); }
 // Getalcontrole: gedeeld met de andere techniek-labs (afrondingsbewust, kelvin met 273 of 273,15).
-export {getalGoed} from '../oefenen/getal.js';
+export {getalGoed, getalDenkfout, getalMetEenheid} from '../oefenen/getal.js';
 export function leesGetal(t) {
   let s = String(t).trim().replace(/\s/g, '').replace(/^≈/, '');
   if (/e/i.test(s)) { const x = Number(s.replace(',', '.')); return Number.isFinite(x) ? x : NaN; }
