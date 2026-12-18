@@ -1,6 +1,6 @@
 // Van atoom tot heelal: elk voorwerp heeft een vaste plek; alleen de zoom (één getal, e) verandert.
 // Voorwerpen staan in voorwerpen.js, beelden in beelden/<id>.webp, tekeningen in code in TEK hieronder.
-import { voorwerpen as ALLE } from './voorwerpen.js';
+import { standaardVoorwerpen, voorwerpen as ALLE } from './voorwerpen.js';
 let ITEMS=ALLE;
 const $=s=>document.getElementById(s),cv=$('c'),x=cv.getContext('2d'),app=$('app'),T=Math.PI*2,MIN=-35.2,MAX=27.3;
 let W=1,H=1,M=1,dpr=1,e=.75,doel=.75,sel=null,speelt=false,aan=false,vorig=0,nacht=0,asp=0;
@@ -154,10 +154,10 @@ function lijst(){$('kies').length=1;for(const o of[...ITEMS].sort((a,b)=>a.n.loc
 /* Standaard = de vaste set; Alle = ook de nieuwste voorwerpen; Andere = een willekeurige set (per halve tienmacht ongeveer 60 procent). Vaste voorwerpen blijven altijd. */
 const VAST=new Set('uraan water corona rode-bloedcel mens aarde zon melkweg heelal planck waterstof maan school euroborg groningen nederland martinitoren'.split());
 let keuze=inLab?'alle':'standaard';
-function kiesDeel(){if(keuze==='alle')ITEMS=ALLE;else if(keuze==='standaard')ITEMS=ALLE.filter(o=>!o.x);else{const bak={};for(const o of ALLE){const k=Math.floor(Math.log10(o.s)*2);(bak[k]=bak[k]||[]).push(o)}const uit=new Set();for(const q of Object.values(bak)){const vrij=q.filter(o=>!VAST.has(o.id));for(let i=vrij.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[vrij[i],vrij[j]]=[vrij[j],vrij[i]]}const weg=Math.max(0,Math.min(vrij.length,q.length-Math.max(3,Math.ceil(q.length*.6))));for(const o of vrij.slice(0,weg))uit.add(o)}ITEMS=ALLE.filter(o=>!uit.has(o))}
+function kiesDeel(){if(keuze==='alle')ITEMS=ALLE;else if(keuze==='standaard')ITEMS=standaardVoorwerpen(ALLE);else{const bak={};for(const o of ALLE){const k=Math.floor(Math.log10(o.s)*2);(bak[k]=bak[k]||[]).push(o)}const uit=new Set();for(const q of Object.values(bak)){const vrij=q.filter(o=>!VAST.has(o.id));for(let i=vrij.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[vrij[i],vrij[j]]=[vrij[j],vrij[i]]}const weg=Math.max(0,Math.min(vrij.length,q.length-Math.max(3,Math.ceil(q.length*.6))));for(const o of vrij.slice(0,weg))uit.add(o)}ITEMS=ALLE.filter(o=>!uit.has(o))}
  if(sel&&!ITEMS.includes(sel))kies(null);if(asp)plaats(asp);lijst();for(const b of document.querySelectorAll('#sprong [data-set]'))b.setAttribute('aria-pressed',b.dataset.set===keuze);start()}
 {const s=document.createElement('span');s.className='scheid';s.setAttribute('aria-hidden','true');$('sprong').append(s);
- for(const[k,n,t]of[['standaard','Standaard','De vaste set van '+ALLE.filter(o=>!o.x).length+' voorwerpen'],['alle','Alle','Alle '+ALLE.length+' voorwerpen'],['andere','Andere','Een willekeurige set; elke klik een nieuwe']]){const b=document.createElement('button');b.textContent=n;b.title=t;b.dataset.set=k;b.onclick=()=>{keuze=k;kiesDeel()};$('sprong').append(b)}}
+ for(const[k,n,t]of[['standaard','Standaard','De vaste set van '+standaardVoorwerpen(ALLE).length+' voorwerpen'],['alle','Alle','Alle '+ALLE.length+' voorwerpen'],['andere','Andere','Een willekeurige set; elke klik een nieuwe']]){const b=document.createElement('button');b.textContent=n;b.title=t;b.dataset.set=k;b.onclick=()=>{keuze=k;kiesDeel()};$('sprong').append(b)}}
 kiesDeel();$('kies').onchange=v=>{if(v.target.value)kies(byId[v.target.value],true);v.target.value=''};
 $('vol').onclick=async()=>{try{document.fullscreenElement?await document.exitFullscreen():await app.requestFullscreen()}catch{$('hint').textContent='Schermvullend wordt hier geblokkeerd. Open de pagina in een eigen tabblad.';$('hint').style.opacity=1}};
 document.addEventListener('fullscreenchange',()=>{const a=!!document.fullscreenElement;$('vol').setAttribute('aria-pressed',a);$('vol').innerHTML=a?'✕ <span>Sluit</span>':'⛶ <span>Schermvullend</span>'});

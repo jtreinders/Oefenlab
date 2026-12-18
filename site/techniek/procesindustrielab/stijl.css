@@ -156,3 +156,8 @@
 }
 .process #cut-ranges table { font-size: .82rem; }
 .process #cut-ranges td, .process #cut-ranges th { padding: .3rem; }
+
+.procesfoto { margin:10px 0 0; }
+.procesfoto img { display:block; width:auto; height:auto; max-width:100%; max-height:350px; border-radius:6px; }
+.procesfoto figcaption { margin-top:8px; }
+.procesfoto small { display:block; margin-top:4px; }

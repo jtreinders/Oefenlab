@@ -9,6 +9,14 @@ const hoek = t => model.radialen((t % 8) * 45);
 const hoeken = functie => Array.from({length:73},(_,i)=>[i*5,functie(model.radialen(i*5))]);
 const toerental = (std,min,max) => r('rpm','Ingaand toerental','omw/min',std,min,max,50);
 const grafieken = ['Doorsnede','Grafiek'];
+function praktijkfoto({file, width, height, alt, caption, author, source, license, licenseUrl}) {
+  return `<span class="mechanisme-foto">
+    <img src="beelden/${file}" width="${width}" height="${height}" alt="${alt}" decoding="async">
+    <span>${caption}<br><small><a href="${source}">${author}</a> ·
+      <a href="${licenseUrl}">${license}</a> · verkleind.</small></span>
+  </span>`;
+}
+
 const modules = [
   les({
     id:'lager',title:'Kogellager en smering',
@@ -24,7 +32,17 @@ const modules = [
     metrics:s=>[m('Relatieve smeerfilm',s.film,'',2),m('Relatief trillingssignaal',s.signaal,'',2),m('Kogelpassage buitenring',s.passageHz,'Hz')],
     draw:beeld.lagerBeeld,
     steps:[
-      ['As en ringen','De binnenring draait mee met de as. De buitenring zit in de behuizing. De kooi houdt ruimte tussen de kogels.',0],
+      ['As en ringen','De binnenring draait mee met de as. De buitenring zit in de behuizing. De kooi houdt ruimte tussen de kogels. ' + praktijkfoto({
+          "file": "open-kogellager.webp",
+          "width": 900,
+          "height": 879,
+          "alt": "Open stalen kogellager. Tussen de binnenring en buitenring zijn de kogels te zien.",
+          "caption": "De buitenring en de binnenring omsluiten de rij stalen kogels. De kooi houdt ze uit elkaar.",
+          "author": "Solaris2006",
+          "source": "https://commons.wikimedia.org/wiki/File:Ball_bearing.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+      }),0],
       ['Smeerfilm','De olie vormt een dunne film tussen kogel en loopbaan. Onderzoek hoe de film verandert bij hogere viscositeit.',0.06],
       ['Put in de loopbaan','Elke kogel die de put passeert, geeft een korte impuls. Meet de tijd tussen twee pieken en vergelijk met de passagefrequentie.',0.12,'Grafiek',{loopbaan:'Put in de buitenring'}],
     ]
@@ -133,7 +151,17 @@ Hoe ver liggen krukpen en uitgaand vast draaipunt uit elkaar als een kruk van 50
       m('Uitgaande hoek',(model.graden(s.uit)+360)%360,'°',0)],
     draw:beeld.cardanBeeld,
     steps:[
-      ['Vorken en kruisstuk','Twee vorken scharnieren op het kruisstuk. Daardoor kan de uitgaande as onder een hoek staan.',1],
+      ['Vorken en kruisstuk','Twee vorken scharnieren op het kruisstuk. Daardoor kan de uitgaande as onder een hoek staan. ' + praktijkfoto({
+          "file": "cardan-vrachtwagen.webp",
+          "width": 900,
+          "height": 600,
+          "alt": "Afgewinkelde cardankoppeling tussen twee assen van een vrachtwagen. De uiteinden van het kruisstuk zitten in de vorken.",
+          "caption": "In de aandrijfas van deze vrachtwagen zit een cardankoppeling. Zoek de twee vorken en het kruisstuk ertussen.",
+          "author": "Acroterion",
+          "source": "https://commons.wikimedia.org/wiki/File:Universal_joint_MD1.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+      }),1],
       ['Twee versnellingen per ronde','Bij een knik verandert de uitgaande snelheid tweemaal per omwenteling, ook bij een vaste ingangssnelheid.',3,'Grafiek'],
       ['Onderzoek uitlijnfout','Vergelijk 0°, 15° en 40° knik. Bij welke instelling hebben de assen op elk moment hetzelfde toerental?',0,'Grafiek',{knik:40}],
     ]

@@ -2516,6 +2516,47 @@
     ]
   },
   {
+    "id": "audit-krachtenschalen",
+    "publicatiedatum": null,
+    "titel": "Bekijk de krachtenschaal in de tekening",
+    "omschrijving": "Bij het tekenen en samenstellen staat een maatstreep in de tekening. In andere labs staat bij het beeld of je de lengte van krachtpijlen kunt vergelijken.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/krachten/krachten-tekenen.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "opgelost",
+    "prs": [
+      1809
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/krachten/krachten-tekenen.html",
+      "natuurkunde/krachten/krachten-samenstellen.html",
+      "natuurkunde/drijvenlab/index.html"
+    ]
+  },
+  {
+    "id": "audit-schaalmaten",
+    "publicatiedatum": null,
+    "titel": "Lees wat er bij een maat is gemeten",
+    "omschrijving": "Bij de zon, planeten en andere voorwerpen staat duidelijker welke maat je vergelijkt. In de zoekopgaven sluit het antwoord aan op de grenzen in de vraag.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/van-atoom-tot-heelal/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "opgelost",
+    "prs": [
+      1809
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/van-atoom-tot-heelal/voorwerpen.js",
+      "natuurkunde/schaallab/werkvormen.js"
+    ]
+  },
+  {
     "id": "krachten-tabwissel",
     "publicatiedatum": "2026-12-06",
     "titel": "Krachten tekenen: tekening blijft staan op je telefoon",
@@ -4558,6 +4599,45 @@
     "bewijsbestanden": []
   },
   {
+    "id": "audit-osmose",
+    "publicatiedatum": null,
+    "titel": "Volg osmose tot het evenwicht",
+    "omschrijving": "De pijlen en het celvolume komen tegelijk tot evenwicht. Als een cel barst, toont de membraanweergave de gebarsten cel.",
+    "vak": "biologie",
+    "lab": "biologie/osmose/osmoselab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "opgelost",
+    "prs": [
+      1807
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/osmose/model.js",
+      "biologie/osmose/beeld.js"
+    ]
+  },
+  {
+    "id": "audit-fotosynthese",
+    "publicatiedatum": null,
+    "titel": "Vergelijk gaswisseling bij genoeg en weinig licht",
+    "omschrijving": "De uitleg en de vragen laten zien dat een blad bij genoeg licht netto zuurstof afgeeft. Bij weinig licht kan het blad juist netto zuurstof opnemen.",
+    "vak": "biologie",
+    "lab": "biologie/fotosynthese/fotosyntheselab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "opgelost",
+    "prs": [
+      1807
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/fotosynthese/fotosynthese.js"
+    ]
+  },
+  {
     "id": "osmoselab-nieuw",
     "publicatiedatum": "2026-12-13",
     "titel": "Onderzoek osmose in cellen",
@@ -5258,6 +5338,26 @@
     "status": "gepubliceerd",
     "publicatiebewijs": "SFTP-run 49165005411 (dd41d25f96d032b390f94960bdb0473d9aa9d1d1). Live bestandsinhoud op beide hostnamen geverifieerd met commit eb8cc98fca87e2a988423abd00cb0b85c06571e3.",
     "bewijsbestanden": []
+  },
+  {
+    "id": "audit-windrichting",
+    "publicatiedatum": null,
+    "titel": "Volg wind rond een drukgebied",
+    "omschrijving": "Op de weerkaart draait de wind linksom rond lage druk en rechtsom rond hoge druk. Zet het drukverschil op nul en de pijl verdwijnt.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/verdieping/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "opgelost",
+    "prs": [
+      1806
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/verdieping/beeld.js",
+      "aardrijkskunde/verdieping/model.js"
+    ]
   },
   {
     "id": "aardrijkskunde-onderzoeken",
@@ -7414,6 +7514,46 @@
     ]
   },
   {
+    "id": "audit-reactiemechanismen",
+    "publicatiedatum": null,
+    "titel": "Volg hoe groepen aan een alkeen hechten",
+    "omschrijving": "Bij hydroborering zie je waarom boor bij een asymmetrisch alkeen aan één kant hecht en hoe daar later OH komt. In Substitutie en eliminatie lees je wat een grote base verandert.",
+    "vak": "hoger-onderwijs",
+    "lab": "hoger-onderwijs/additie/",
+    "onderdeel": null,
+    "url": null,
+    "type": "opgelost",
+    "prs": [
+      1808
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "hoger-onderwijs/additie/kern.js",
+      "hoger-onderwijs/reactiemechanismen/kern.js"
+    ]
+  },
+  {
+    "id": "audit-broeikaseffect",
+    "publicatiedatum": null,
+    "titel": "Hoe waterdamp opwarming versterkt",
+    "omschrijving": "Bij het broeikaseffect oefen je hoe extra waterdamp na opwarming de temperatuur verder kan laten stijgen.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/broeikaseffect/",
+    "onderdeel": null,
+    "url": null,
+    "type": "opgelost",
+    "prs": [
+      1808
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/broeikaseffect/kern.js",
+      "scheikunde/broeikaseffect/index.html"
+    ]
+  },
+  {
     "id": "binas-redox-zouten",
     "publicatiedatum": "2026-12-16",
     "titel": "Redoxreacties en Zouten: waarden gelijk aan Binas",
@@ -9192,7 +9332,7 @@
   },
   {
     "id": "cellen-microscoopfoto-maagslijmvlies",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-18",
     "titel": "Bekijk echt maagslijmvlies",
     "omschrijving": "Zoom in op de maag. Vergelijk een echte microscoopfoto met de tekening en herken de kuiltjes en celkernen.",
     "vak": "biologie",
@@ -9203,17 +9343,13 @@
     "prs": [
       1799
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "biologie/cellen/cellenlab.html",
-      "biologie/cellen/cellen-tekeningen.js",
-      "biologie/cellen/beelden/zoom-maagslijmvlies.webp"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie b0994aaafde5d62789f29dfbe68649d13da1f42c, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "plaatgrenzen-in-het-landschap",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-18",
     "titel": "Herken plaatgrenzen in het landschap",
     "omschrijving": "Bekijk de rotswand bij Þingvellir en volg de San Andreasbreuk op een luchtfoto. Op je telefoon zoomt de kaart in op het gebied dat je kiest.",
     "vak": "aardrijkskunde",
@@ -9224,21 +9360,13 @@
     "prs": [
       1800
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "aardrijkskunde/platentektonieklab/app.js",
-      "aardrijkskunde/platentektonieklab/beeld.js",
-      "aardrijkskunde/platentektonieklab/index.html",
-      "aardrijkskunde/platentektonieklab/inhoud.js",
-      "aardrijkskunde/platentektonieklab/stijl.css",
-      "aardrijkskunde/platentektonieklab/beelden/almannagja.webp",
-      "aardrijkskunde/platentektonieklab/beelden/san-andreas-carrizo.webp"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie b0994aaafde5d62789f29dfbe68649d13da1f42c, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "digitale-techniek-karnaugh-leesbaarheid",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-18",
     "titel": "Lees het Karnaugh-diagram makkelijker af",
     "omschrijving": "Vergelijk de rijen en kolommen ook op een telefoon. Het diagram gebruikt meer ruimte en de legenda staat onder de vakken.",
     "vak": "hoger-onderwijs",
@@ -9249,18 +9377,13 @@
     "prs": [
       1801
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "techniek/logische-schakelingen/index.html",
-      "techniek/logische-schakelingen/beeld.js",
-      "onderdelen.js",
-      "img/digitale-techniek.jpg"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie b0994aaafde5d62789f29dfbe68649d13da1f42c, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "stoomketel-leesbare-meting",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-18",
     "titel": "Lees druk en temperatuur af bij de stoomketel",
     "omschrijving": "Bekijk de wand, het water en de stoomruimte. Druk en kooktemperatuur staan samen op een duidelijk afleesbaar vlak.",
     "vak": "techniek",
@@ -9271,15 +9394,13 @@
     "prs": [
       1802
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "techniek/stoomlab/index.html"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie b0994aaafde5d62789f29dfbe68649d13da1f42c, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "lassen-vier-praktijkfotos",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-18",
     "titel": "Bekijk vier lasmethodes in de werkplaats",
     "omschrijving": "Herken de lastoorts, lasstaaf, beklede elektrode en puntlasmachine op echte foto’s bij de uitleg.",
     "vak": "techniek",
@@ -9290,15 +9411,9 @@
     "prs": [
       1804
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "techniek/laslab/index.html",
-      "techniek/laslab/beelden/mig-mag-werkplaats.webp",
-      "techniek/laslab/beelden/tig-toorts-en-lasstaaf.webp",
-      "techniek/laslab/beelden/beklede-elektrode-bij-buis.webp",
-      "techniek/laslab/beelden/puntlasmachine-werkplaats.webp"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie b0994aaafde5d62789f29dfbe68649d13da1f42c, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "bevolking-vaknavigatie",
@@ -9336,6 +9451,192 @@
     "publicatiebewijs": null,
     "bewijsbestanden": [
       "natuurkunde/dichtheid/index.html"
+    ]
+  },
+  {
+    "id": "periodiek-systeem-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Periodiek systeem, ontstaan en grenzen",
+    "omschrijving": "Hoe Mendelejev lege vakjes voorspelde, waarom kernen na lood radioactief zijn en hoe onderzoekers naar element 119 zoeken. Bekijk elk element van stof tot atoomkern en laat instabiele kernen vervallen.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/periodiek-systeem/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1829
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/periodiek-systeem/index.html",
+      "gedeeld/kernbeeld.js"
+    ]
+  },
+  {
+    "id": "radioactief-verval-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Radioactief verval",
+    "omschrijving": "Laat kernen vervallen en volg een vervalreeks tot een stabiele kern. Oefen vervalvergelijkingen, halveringstijd, activiteit, halveringsdikte en dosis, en op vwo de energie bij verval.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/radioactief-verval/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1830
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/radioactief-verval/index.html"
+    ]
+  },
+  {
+    "id": "radioactief-verval-vmbo-toepassingen",
+    "publicatiedatum": null,
+    "titel": "Radioactief verval: vmbo, toepassingen en een GM-teller",
+    "omschrijving": "Radioactief verval heeft nu ook een vmbo-niveau. Nieuw voor alle niveaus: bestraling en besmetting, jezelf beschermen, straling om je heen, toepassingen in het ziekenhuis, koolstofdatering, de rookmelder en meten met een GM-teller.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/radioactief-verval/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1835
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/radioactief-verval/index.html"
+    ]
+  },
+  {
+    "id": "periodiek-systeem-isotopen-trends",
+    "publicatiedatum": null,
+    "titel": "Periodiek systeem: isotopen en trends",
+    "omschrijving": "Twee nieuwe onderdelen: isotopen en de gemiddelde atoommassa (met een massaspectrum), en trends in atoomstraal, ionisatie-energie en elektronegativiteit. Kleur het systeem naar een eigenschap en vergelijk.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/periodiek-systeem/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1836
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/periodiek-systeem/index.html",
+      "gedeeld/eigenschappen.js"
+    ]
+  },
+  {
+    "id": "kernsplijting-kernfusie-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Kernsplijting en kernfusie",
+    "omschrijving": "Start een kettingreactie en regel hem met regelstaven. Ontdek hoe een kerncentrale werkt, waar kernafval blijft en waarom de zon schijnt. Op havo en vwo met bindingsenergie, op vwo met E = Δm·c².",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/kernsplijting-kernfusie/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1837
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/kernsplijting-kernfusie/index.html"
+    ]
+  },
+  {
+    "id": "oefentoetsen-kernen",
+    "publicatiedatum": null,
+    "titel": "Oefentoetsen bij Periodiek systeem, Radioactief verval en Kernsplijting",
+    "omschrijving": "Drie nieuwe oefentoetsen met leerdoelen, en bij elk lab de knop Zo leer je dit om je leren te plannen.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/radioactief-verval/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1838
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "toetslab/banken/periodiek-systeem.vragen.js",
+      "toetslab/banken/radioactief-verval.vragen.js",
+      "toetslab/banken/kernsplijting.vragen.js",
+      "leren/labs.js"
+    ]
+  },
+  {
+    "id": "ecosystemen-voedselketen-in-drie-beelden",
+    "publicatiedatum": null,
+    "titel": "Volg de voedselketen in het bos",
+    "omschrijving": "Bekijk in drie stappen hoe energie van de eik via de rups naar de koolmees gaat.",
+    "vak": "biologie",
+    "lab": "biologie/ecosysteemlab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1827
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/ecosysteemlab.html",
+      "biologie/ecosysteemlab-beeld/bos.webp",
+      "biologie/ecosysteemlab-beeld/eik.webp",
+      "biologie/ecosysteemlab-beeld/rups.webp",
+      "biologie/ecosysteemlab-beeld/mees.webp"
+    ]
+  },
+  {
+    "id": "mechanismen-lager-en-cardan-in-de-praktijk",
+    "publicatiedatum": null,
+    "titel": "Bekijk een kogellager en een cardankoppeling",
+    "omschrijving": "Zoek de ringen, kogels en vorken op echte foto’s bij de bewegende doorsneden.",
+    "vak": "techniek",
+    "lab": "techniek/mechanismenlab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1812
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/mechanismenlab/index.html",
+      "techniek/mechanismenlab/modules.js",
+      "techniek/mechanismenlab/beelden/open-kogellager.webp",
+      "techniek/mechanismenlab/beelden/cardan-vrachtwagen.webp"
+    ]
+  },
+  {
+    "id": "proceskolom-in-de-praktijk",
+    "publicatiedatum": null,
+    "titel": "Bekijk echte destillatiekolommen",
+    "omschrijving": "Vergelijk een praktijkfoto met de modeldoorsnede en herken de kolommen, kijkvensters en leidingen.",
+    "vak": "techniek",
+    "lab": "techniek/procesindustrielab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1812
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/procesindustrielab/app.js",
+      "techniek/procesindustrielab/inhoud.js",
+      "techniek/procesindustrielab/stijl.css",
+      "techniek/procesindustrielab/beelden/destillatiekolommen.webp"
     ]
   },
   {

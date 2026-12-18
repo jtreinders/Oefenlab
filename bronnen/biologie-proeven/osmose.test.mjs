@@ -2,8 +2,8 @@
 // Draai met: node --test bronnen/biologie-proeven/osmose.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { baden, celToestand, eindVolume, richting, waterpotentiaal } from '../../site/biologie/osmose/model.mjs';
-import { badPaneel, dierGeometrie, plantGeometrie } from '../../site/biologie/osmose/beeld.mjs';
+import { baden, celToestand, eindVolume, osmoseStap, richting, waterpotentiaal } from '../../site/biologie/osmose/model.mjs';
+import { badPaneel, dierGeometrie, membraan, plantGeometrie } from '../../site/biologie/osmose/beeld.mjs';
 import { niveaus, voorspelVraag } from '../../site/biologie/osmose/vragen.mjs';
 import { trekRonde, getalGoed } from '../../site/aardrijkskunde/oefenmotor.mjs';
 
@@ -133,4 +133,22 @@ test('niveaus: vmbo zonder mOsm of waterpotentiaal, havo/vwo met', () => {
   const hv = JSON.stringify(niveaus.hv.levels.map(l => l.vragen().map(q => q.v)));
   assert.match(hv, /mOsm/);
   assert.match(hv, /ψ/);
+});
+
+test('klein concentratieverschil geeft nog netto stroming totdat het volume stilstaat', () => {
+  assert.equal(richting(false, 1, 299), 'in');
+  assert.ok(osmoseStap(false, 1, 299) > 1);
+  for (const plant of [true, false]) {
+    for (const bad of [0, 20, 200, 290, 300, 310, 600]) {
+      const volume = eindVolume(plant, bad);
+      assert.equal(osmoseStap(plant, volume, bad), volume);
+      assert.equal(richting(plant, volume, bad), 'geen');
+    }
+  }
+});
+
+test('na barsten toont de membraanweergave geen intact kanaal of osmosepijlen', () => {
+  assert.match(membraan(false, 1.5, 0), /gebarsten/);
+  assert.doesNotMatch(membraan(false, 1.5, 0), /Membraan met een waterkanaal|stroke="#1e526e"/);
+  assert.match(membraan(false, 1.4, 0), /Membraan met een waterkanaal/);
 });
