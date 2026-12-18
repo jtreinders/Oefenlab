@@ -8934,5 +8934,28 @@
       "natuurkunde/nask-startlab/kern.js",
       "toetslab/banken/nask-start.vragen.js"
     ]
+  },
+  {
+    "id": "lassen-vier-praktijkfotos",
+    "publicatiedatum": null,
+    "titel": "Bekijk vier lasmethodes in de werkplaats",
+    "omschrijving": "Herken de lastoorts, lasstaaf, beklede elektrode en puntlasmachine op echte foto’s bij de uitleg.",
+    "vak": "techniek",
+    "lab": "techniek/laslab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1804
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/laslab/index.html",
+      "techniek/laslab/beelden/mig-mag-werkplaats.webp",
+      "techniek/laslab/beelden/tig-toorts-en-lasstaaf.webp",
+      "techniek/laslab/beelden/beklede-elektrode-bij-buis.webp",
+      "techniek/laslab/beelden/puntlasmachine-werkplaats.webp"
+    ]
   }
 ]
