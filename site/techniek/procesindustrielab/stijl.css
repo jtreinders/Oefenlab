@@ -156,3 +156,8 @@
 }
 .process #cut-ranges table { font-size: .82rem; }
 .process #cut-ranges td, .process #cut-ranges th { padding: .3rem; }
+
+#filter-hypothese { display: block; box-sizing: border-box; width: 100%; margin-block: .35rem; font: inherit; border: 1px solid var(--ol-veldrand); }
+#werkblad fieldset { min-width: 0; border: 0; padding: 0; margin: 0 0 .5rem; }
+#onderdelen-doorsnede summary { display: list-item; min-height: 44px; align-content: center; cursor: pointer; }
+#doorsnede-labels { margin-block: 0 .45rem; }

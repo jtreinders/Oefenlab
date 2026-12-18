@@ -4,12 +4,15 @@ import { draw } from './beeld.js';
 import { plotsOf, paintGraph, colors } from './grafiek.js';
 import { application } from './verdieping.js';
 import { operatorronde, voorspel } from './oefenmodel.js';
+import { proefstand, toonFilterdiagnose } from './filterdiagnose.js';
 
 const $ = id => document.getElementById(id);
 const tabs = [...document.querySelectorAll('[role=tab]')];
 const names = ['Vmbo', 'Mbo', 'Hbo'];
 const modes = ['vrij', 'uitleg', 'oefenen'];
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const compacteDoorsnede = matchMedia('(max-width: 530px)');
+let vorigeLabels = '';
 const fmt = new Intl.NumberFormat('nl-NL', { maximumFractionDigits: 2 });
 const valueText = (value, unit = '') => Number.isFinite(value) ? `${fmt.format(value)}${unit ? ` ${unit}` : ''}` : '—';
 const escape = text => String(text).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
@@ -323,6 +326,15 @@ function renderPractice() {
   queueMicrotask(() => { if (mode === 'oefenen') refresh(); });
   const state = stateFor(module);
   const round = state.practice[level];
+  const diagnose = level > 0 && state.diagnose;
+  if (diagnose) {
+    toonFilterdiagnose($('werkblad'), diagnose, () => {
+      state.diagnose = null;
+      renderPractice();
+      $('filterdiagnose').focus();
+    }, refresh);
+    return;
+  }
   if (!round || round.difficulty !== level) {
     const best = state.rounds[level] ?? 0;
     $('werkblad').innerHTML = `<article class="card">
@@ -332,7 +344,14 @@ function renderPractice() {
       <p>Je maakt zes vragen. Vijf vragen in één keer goed betekent dat je deze ronde beheerst.</p>
       ${best ? `<p>Beste resultaat op dit niveau: <strong>${best} van 6</strong>.</p>` : ''}
       ${btn('start', 'Start oefenronde', false)}
+      ${module.id === 'filtratie' && level > 0 ? btn('filterdiagnose', 'Los een filterstoring op') : ''}
     </article>`;
+    const filterdiagnose = $('filterdiagnose');
+    if (filterdiagnose) filterdiagnose.onclick = () => {
+      state.diagnose = { index: 0, log: [] };
+      renderPractice();
+      $('werkblad').querySelector('h2').focus();
+    };
     $('start').onclick = () => {
       state.practice[level] = { difficulty: level, questions: makeQuestions(module, level), index: 0, score: 0,
         wrong: false, help: 0, streak: 0, checked: false, answer: '', feedback: '' };
@@ -577,7 +596,9 @@ function refresh(automatic = false, updateOptions = false) {
   // Oefenen: het beeld toont de situatie van de vraag; na het antwoord de situatie na de verandering.
   const ronde = mode === 'oefenen' ? state.practice[level] : null;
   const vraag = ronde?.questions?.[ronde.index];
-  const beeld = vraag ? (ronde.checked && vraag.na) || vraag.view : null;
+  const diagnose = mode === 'oefenen' && level > 0 && state.diagnose;
+  const beeld = diagnose ? { ...proefstand, fault: diagnose.index >= 6 ? '' : proefstand.fault }
+    : vraag ? (ronde.checked && vraag.na) || vraag.view : null;
   const p = mode === 'vrij' ? activeParameters() : beeld?.params ?? parameters(module);
   model = simulate(module.id, p, mode === 'vrij' ? state.fault : beeld?.fault ?? '',
     mode === 'vrij' ? state.time : beeld ? (module.id === 'batchreactor' ? 24 + p.hold : 60) : exampleTime(module, state.step));
@@ -600,7 +621,18 @@ function refresh(automatic = false, updateOptions = false) {
 
 function repaint() {
   const focus = mode === 'uitleg' ? stateFor(module).step : -1;
-  draw($('stage'), module.id, model, phase, focus);
+  const labels = compacteDoorsnede.matches ? [] : undefined;
+  draw($('stage'), module.id, model, phase, focus, labels);
+  $('onderdelen-doorsnede').hidden = !labels?.length;
+  const lijst = labels?.join('\n') ?? '';
+  if (lijst !== vorigeLabels) {
+    vorigeLabels = lijst;
+    $('doorsnede-labels').replaceChildren(...(labels ?? []).map(naam => {
+      const item = document.createElement('li');
+      item.textContent = naam;
+      return item;
+    }));
+  }
   if ($('zoom-dialog').open) draw($('zoom-stage'), module.id, model, phase, focus);
 }
 
@@ -747,4 +779,5 @@ level = [0, 1, 2].includes(rawSaved.level) ? rawSaved.level : 0;
 const route = readRoute();
 go(route.index, route.mode, false);
 document.fonts.ready.then(repaint);
+compacteDoorsnede.addEventListener('change', repaint);
 requestAnimationFrame(animate);
