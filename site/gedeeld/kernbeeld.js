@@ -166,6 +166,13 @@ export function maakKernbeeld(canvas, opties = {}) {
         atoom: { x: W * 0.47, y: H * 0.5 },
         stof: { x: W * 0.11, y: H * 0.66, r: Math.min(W * 0.085, H * 0.2) },
         kern: { x: W * 0.84, y: H * 0.47, r: Math.min(W * 0.12, H * 0.27) } };
+    } else if (H / W <= 1.3) {
+      // compact: naast een werkblad of op een telefoon in een lage strook
+      const m = Math.min(W, H), R = Math.min(W * 0.27, H * 0.3);
+      lay = { breed, compact: true, R,
+        atoom: { x: W * 0.37, y: H * 0.5 },
+        stof: { x: m * 0.1 + 10, y: m * 0.1 + 18, r: m * 0.085 },
+        kern: { x: W * 0.8, y: H * 0.6, r: Math.min(W * 0.16, H * 0.19) } };
     } else {
       const R = Math.min(W * 0.3, H * 0.2);
       lay = { breed, R,
@@ -507,18 +514,28 @@ export function maakKernbeeld(canvas, opties = {}) {
       aanwijzer(stof.x - stof.r * 0.5, stof.y - stof.r * 0.87, stof.x - stof.r * 0.9, stof.y - stof.r - 40,
         'Stof', [stofNaam], 'left');
       aanwijzer(atoom.x + R * 0.62, atoom.y - R * 0.78, atoom.x + R * 1.05, atoom.y - R * 1.12,
-        'Elektronenwolk', [`${el.Z} elektron${el.Z === 1 ? '' : 'en'} (−)`], 'left');
+        'Elektronenwolk', [el.verberg ? '? elektronen (−)' : `${el.Z} elektron${el.Z === 1 ? '' : 'en'} (−)`], 'left');
       aanwijzer(atoom.x - kr * 0.7, atoom.y - kr * 0.7, atoom.x - R * 1.15, atoom.y - R * 0.95,
         'Atoomkern', ['sterk vergroot'], 'right');
       aanwijzer(kern.x, kern.y + kR * 0.95, kern.x - kern.r * 0.2, kern.y + kern.r + 46,
-        `Kern van ${el.naam}-${A}`, [`${el.Z} proton${el.Z === 1 ? '' : 'en'} (+) · ${el.N} neutron${el.N === 1 ? '' : 'en'}`, el.info || 'alle kernen op dezelfde schaal'], 'left');
+        `Kern van ${el.naam}-${A}`, [el.verberg ? '? protonen (+) · ? neutronen' : `${el.Z} proton${el.Z === 1 ? '' : 'en'} (+) · ${el.N} neutron${el.N === 1 ? '' : 'en'}`, el.info || 'alle kernen op dezelfde schaal'], 'left');
+    } else if (lay.compact) {
+      const kl = W < 440 ? 12 : 13;
+      tekst('Stof', stof.x + stof.r + 8, stof.y - 3, { vet: true, maat: kl });
+      tekst(stofNaam, stof.x + stof.r + 8, stof.y + 13, { maat: kl - 1 });
+      tekst('Elektronenwolk', atoom.x + R * 0.72, atoom.y - R * 1.08, { vet: true, maat: kl });
+      tekst(el.verberg ? '? elektronen (−)' : `${el.Z} elektron${el.Z === 1 ? '' : 'en'} (−)`, atoom.x + R * 0.72, atoom.y - R * 1.08 + 16, { maat: kl - 1 });
+      const ky = Math.min(kern.y + kern.r + 20, H - 70);
+      tekst(`Kern van ${el.naam}-${A}`, W - 8, ky, { vet: true, maat: kl, uitlijn: 'right' });
+      tekst(el.verberg ? '? p⁺ · ? n' : `${el.Z} p⁺ · ${el.N} n`, W - 8, ky + 16, { maat: kl - 1, uitlijn: 'right' });
+      if (el.info) tekst(el.info, W - 8, ky + 32, { maat: kl - 1, kleur: ZACHT, uitlijn: 'right' });
     } else {
       tekst('Stof', stof.x + stof.r + 10, stof.y - 4, { vet: true, maat: mz });
       tekst(stofNaam, stof.x + stof.r + 10, stof.y + 14, { maat: mz - 1 });
       tekst('Elektronenwolk', 10, atoom.y + R * 1.32 + 6, { vet: true, maat: mz });
-      tekst(`${el.Z} elektron${el.Z === 1 ? '' : 'en'} (−)`, 10, atoom.y + R * 1.32 + 23, { maat: mz - 1 });
+      tekst(el.verberg ? '? elektronen (−)' : `${el.Z} elektron${el.Z === 1 ? '' : 'en'} (−)`, 10, atoom.y + R * 1.32 + 23, { maat: mz - 1 });
       tekst(`Kern ${el.naam}-${A}`, 10, kern.y - 8, { vet: true, maat: mz });
-      tekst(`${el.Z} p⁺ · ${el.N} n`, 10, kern.y + 10, { maat: mz - 1 });
+      tekst(el.verberg ? '? p⁺ · ? n' : `${el.Z} p⁺ · ${el.N} n`, 10, kern.y + 10, { maat: mz - 1 });
       if (el.info) tekst(el.info, 10, kern.y + 28, { maat: mz - 2, kleur: ZACHT });
     }
     // legenda en modelgrens onderaan
@@ -532,7 +549,7 @@ export function maakKernbeeld(canvas, opties = {}) {
       x += rl * 2 + 14 + ctx.measureText(naam).width;
     }
     if (breed) tekst('Niet op schaal: een atoom is ongeveer 100 000 keer zo groot als zijn kern.', W - 16, ly, { maat: mz - 2, kleur: ZACHT, uitlijn: 'right' });
-    else tekst('Niet op schaal: het atoom is ~100 000 × zo groot als de kern.', lx, ly - 20, { maat: mz - 2, kleur: ZACHT });
+    else tekst('Niet op schaal: het atoom is ~100 000 × zo groot als de kern.', lx, ly - 18, { maat: mz - 2, kleur: ZACHT });
   }
 
   function lus() {
@@ -557,8 +574,9 @@ export function maakKernbeeld(canvas, opties = {}) {
     const A = el.Z + el.N;
     canvas.setAttribute('role', 'img');
     canvas.setAttribute('aria-label',
+      el.verberg ? `Van stof naar atoomkern: ${el.naam}-${A}. De aantallen staan er pas na je antwoord bij.` :
       `Van stof naar atoomkern: ${el.naam}. Het atoom heeft ${el.Z} elektronen in een wolk om de kern. ` +
-      `De kern van ${el.naam}-${A} heeft ${el.Z} protonen en ${el.N} neutronen. Niet op schaal.`);
+      `De kern van ${el.naam}-${A} heeft ${el.Z} protonen en ${el.N} neutronen. ${el.info ? el.info + '. ' : ''}Niet op schaal.`);
   }
 
   const ro = new ResizeObserver(() => { maat(); teken(); });

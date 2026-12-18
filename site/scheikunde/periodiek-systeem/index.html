@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Periodiek systeem – ontstaan, atoomkern en grenzen | Oefenlab</title>
+<meta name="description" content="Van Mendelejevs lege vakjes tot element 119: hoe het periodiek systeem is opgebouwd, waarom kernen vervallen en hoeveel elementen kunnen bestaan.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="icon" href="data:,">
+<style>
+.ps-stage{height:min(64vh,540px);min-height:300px}
+@media (max-width:880px){.ps-stage{height:420px}}
+body.vraag-actief .ps-stage{height:min(52vh,460px)}
+@media (max-width:880px){body.vraag-actief .ps-stage{height:230px}body.vraag-actief .caption{display:none}}
+.ps-stage>canvas{position:absolute;inset:0}
+.plaat{position:absolute;inset:0;background:#fff;display:grid;place-items:center;padding:8px}
+.plaat[hidden],.vbar[hidden]{display:none}
+.plaat svg{width:100%;height:100%}
+.vbar label.vink{display:inline-flex;align-items:center;gap:6px;min-height:44px;cursor:pointer}
+.vbar label.vink input{width:20px;height:20px;accent-color:var(--vak)}
+/* het periodiek systeem als knoppen */
+.pt-wrap{overflow-x:auto;padding-bottom:4px}
+.pt{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));gap:2px}
+.pt button{font:inherit;padding:2px 0;min-height:34px;border:1px solid var(--line);border-radius:5px;cursor:pointer;line-height:1.05;color:var(--ink);display:grid;place-items:center}
+.pt button b{font-size:.84rem}
+.pt button small{font-size:.58rem;color:#3d4a60}
+.pt button[aria-pressed="true"]{outline:3px solid var(--vak);outline-offset:-1px;position:relative;z-index:1}
+.pt button:focus-visible{outline:3px solid var(--ink);outline-offset:1px;position:relative;z-index:2}
+.pt .leeg{border:1px dashed var(--vak);background:#fff;color:var(--vak);font-weight:700;font-size:.66rem;display:grid;place-items:center;border-radius:5px;min-height:34px}
+.pt .ruimte{grid-column:1/-1;height:6px}
+.pt .verwijs{border:1px dashed var(--line);border-radius:5px;font-size:.55rem;color:#55647e;display:grid;place-items:center;text-align:center}
+.pt .g8{grid-column:3/-1;border:1px dashed var(--vak);border-radius:5px;background:#efe0ff;color:#4c1d95;font-size:.72rem;font-weight:700;display:grid;place-items:center;text-align:center;padding:2px 4px}
+@media (max-width:520px){.pt{gap:1px}.pt button small{display:none}.pt button{min-height:26px;border-radius:3px}.pt button b{font-size:.62rem}.pt .leeg,.pt .verwijs{min-height:26px;font-size:.5rem}.pt .g8{font-size:.6rem}}
+.pt-legenda{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:8px;font-size:.85rem;color:var(--muted)}
+.pt-legenda i{display:inline-block;width:12px;height:12px;border:1px solid var(--line);border-radius:2px;vertical-align:-1px;margin-right:4px}
+.info-el{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:8px 0}
+.info-el dt{color:var(--muted)}
+.info-el dd{margin:0;font-weight:700}
+.reeks{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:4px}
+.reeks li{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:4px 8px;border-radius:8px;background:#f7f9fc}
+.nucl{display:inline-flex;align-items:center;font-weight:700;vertical-align:middle}
+.nucl-az{display:inline-grid;grid-template-rows:auto auto;line-height:1.05;text-align:right;margin-right:2px;font-size:.62em;font-weight:400}
+.teller{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.teller .tel{border:1px solid var(--line);border-radius:10px;padding:10px;display:grid;gap:6px;justify-items:start}
+.teller .tel b{font-size:1.6rem}
+.teller .rij{display:flex;gap:8px}
+.status{border-radius:10px;padding:10px 12px;margin-top:10px;background:#f7f9fc;border:1px solid var(--line)}
+</style>
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+<script src="../../gedeeld/animatie-bediening.js" data-animatie-anchor="#stage"></script>
+</head>
+<body data-vak="scheikunde">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Periodiek systeem <small>ontstaan, kern en grenzen</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite"></span>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+    </nav>
+  </header>
+
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="Beeld: van stof naar atoomkern">
+      <div class="stage ps-stage" id="stage">
+        <canvas id="kernbeeld"></canvas>
+        <div class="plaat" id="plaat" hidden></div>
+      </div>
+      <div class="vbar" id="vbar">
+        <span class="seg" role="group" aria-label="Weergave van de elektronen"><button type="button" data-w="schillen" aria-pressed="true">Schillen</button><button type="button" data-w="wolk" aria-pressed="false">Wolk</button></span>
+        <label class="vink"><input type="checkbox" id="lijnen" checked> Blauwe lijnen</label>
+        <span class="grow"></span>
+        <button type="button" class="chipbtn" id="verval" disabled>Laat vervallen</button>
+      </div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: model, gegevens en bronnen</summary>
+    <p><b>Wat het beeld laat zien.</b> De kern heeft het echte aantal protonen en neutronen. Alle kernen staan op dezelfde schaal (straal ∝ A<sup>⅓</sup>). Het atoom is niet op schaal: in werkelijkheid is het ongeveer 100 000 keer zo groot als de kern. De elektronen staan in schillen van 2, 8, 8, 18, 18, 32 en 32, net zo lang als de perioden. <i>Wolk</i> toont per schil een kansverdeling; de echte orbitaalvormen staan in het lab Orbitalen. Na een verval tekent het beeld het nieuwe element als neutraal atoom.</p>
+    <p><b>Indeling.</b> La–Lu en Ac–Lr staan in de f-rijen, met een verwijzing in groep 3, zoals in Binas. Over de plaats van La/Lu en Ac/Lr in groep 3 bestaat discussie.</p>
+    <p><b>Gegevens.</b> Halveringstijden en vervalwijzen: ICRP Publication 107 (2008); atoommassa's van kernen: AME2020; stabiele kernen: NUBASE2020 (via het pakket radioactivedecay). Standaard-atoommassa's: IUPAC (via het pakket periodictable). Superzware kernen (Z ≥ 100 buiten ICRP-107) zijn afgeronde waarden uit de publicaties van de ontdekkers, gemeten aan enkele atomen. Kleine verschillen met Binas zijn mogelijk door afronding.</p>
+    <p><b>Inhoud.</b> De opbouw volgt drie video's over de vraag hoeveel elementen er kunnen bestaan: <a href="https://youtu.be/ztxJKDOMpr4">video 1</a>, <a href="https://youtu.be/gMTl9gLQ0So">video 2</a>, <a href="https://youtu.be/rreynjqfDnY">video 3</a>. De teksten zijn eigen werk. Waar de video's verschillen, is de voorzichtigste versie gekozen (grens van de theorie rond 170–173; het eiland als vaag gebied).</p>
+    <p><b>Stand van element 119 en 120 (18 december 2026).</b> Het JINR in Dubna is in 2026 begonnen met titanium-50 op berkelium-249; RIKEN zocht met vanadium-51 op curium-248 en pauzeerde zonder resultaat; Berkeley bereidt titanium-50 op californium-249 voor. Er is nog geen ontdekking gemeld. Deze regel verandert: er zijn geen oefenvragen over.</p>
+    <p><b>Verder.</b> Rekenen aan verval, halveringstijd en dosis staat in het lab <a href="../../natuurkunde/radioactief-verval/index.html">Radioactief verval</a>.</p>
+  </details>
+</div>
+<script type="module" src="app.js"></script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>
