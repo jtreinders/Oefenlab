@@ -1,0 +1,9 @@
+#onderzoek label { display: block; font-weight: 700; }
+#onderzoek canvas, #onderzoek svg { display: block; width: 100%; height: auto; margin-block: .5rem; }
+#onderzoek figure { margin: .5rem 0; }
+#onderzoek textarea { box-sizing: border-box; width: 100%; resize: vertical; }
+#onderzoek textarea, #onderzoek input { border: 1px solid var(--ol-veldrand); font: inherit; }
+.onderzoek-tabel { width: 100%; table-layout: fixed; }
+.onderzoek-tabel th { text-align: left; }
+.onderzoek-tabel input { box-sizing: border-box; width: 100%; min-height: 44px; }
+.onderzoek-tabel input[aria-invalid=true] { border-color: var(--ol-bad); }

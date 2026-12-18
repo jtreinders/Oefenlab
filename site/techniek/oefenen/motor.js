@@ -2,7 +2,7 @@
 // Maakt vragen uit het model van een proef (module), kijkt antwoorden na,
 // houdt rondes bij en past de hulp aan. Zie LEESMIJ.md in deze map.
 
-import {afgerondGoed} from './getal.js';
+import {afgerondGoed, getalDenkfout, getalMetEenheid} from './getal.js';
 
 export const HULP = ['Zelfstandig', 'Minder hulp', 'Met hulp'];
 export const RONDE = {kort: {lengte: 6, beheerst: 5}, lang: {lengte: 10, beheerst: 8}};
@@ -494,22 +494,15 @@ export function controleer(stap, antwoord) {
     return antwoord === stap.doel ? {goed: true, tekst: stap.goedTekst} : {goed: false, tekst: stap.fout(antwoord)};
   }
   if (stap.soort === 'getal') {
-    const x = leesGetal(antwoord);
+    const {getal: x, feedback: eenheidtip} = getalMetEenheid(antwoord, stap.eenheid, leesGetal);
+    if (eenheidtip) return {goed: false, tekst: eenheidtip};
     if (!Number.isFinite(x)) return {goed: false, leeg: true, tekst: 'Typ een getal. Gebruik een komma voor decimalen.'};
     if (Math.abs(x - stap.antwoord) <= stap.tol || afgerondGoed(stap.antwoord, x)) return {goed: true, tekst: stap.goedTekst ?? ''};
     for (const f of stap.fouten ?? []) {
       if (Number.isFinite(f.waarde) && Math.abs(x - f.waarde) <= Math.max(stap.tol, Math.abs(f.waarde) * 0.02)) return {goed: false, tekst: f.tekst};
     }
-    if (stap.antwoord) {
-      for (const factor of [1000, 3600, 60, 100, 10]) {
-        for (const [k, woord] of [[factor, 'groot'], [1 / factor, 'klein']]) {
-          if (Math.abs(x - stap.antwoord * k) <= Math.abs(stap.antwoord * k) * 0.03) {
-            return {goed: false, tekst: `Je antwoord is precies ${factor} keer te ${woord}. Controleer de eenheden: zet alles eerst om naar de goede eenheid.`};
-          }
-        }
-      }
-      if (Math.abs(x + stap.antwoord) <= stap.tol) return {goed: false, tekst: 'Je hebt het goede getal, maar met het verkeerde teken. Trek je in de goede volgorde af?'};
-    }
+    const diagnose = getalDenkfout(stap, x);
+    if (diagnose) return {goed: false, tekst: diagnose};
     return {goed: false, tekst: x > stap.antwoord ? 'Je antwoord is te groot. Kijk welke waarde je invult en of je vermenigvuldigt of deelt.' : 'Je antwoord is te klein. Kijk welke waarde je invult en of je vermenigvuldigt of deelt.'};
   }
   if (stap.soort === 'schuif') {

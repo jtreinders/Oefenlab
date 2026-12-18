@@ -1,6 +1,7 @@
 import {defs} from './beeld.js';
 import {komma} from '../motorenlab/kern.js';
 import {maakOefenen} from '../oefenen/oefenen.js';
+import {startMeetonderzoek} from '../oefenen/meetonderzoek.js';
 
 const $ = (selector, root = document) => root.querySelector(selector);
 const fields = ['Basis','Gevorderd','Verdieping'];
@@ -19,6 +20,7 @@ export function start(modules) {
   try {saved=JSON.parse(localStorage.getItem(key))||{};} catch {}
   const progress=saved.progress&&typeof saved.progress==='object'?saved.progress:{};
   const states=new Map();
+  const onderzoekWerk=saved.onderzoek??{};
   let active, state, builder, time=0, previous=0, lastDraw=0, measureKey;
   let playing=!motion.matches, slow=false;
   const view={zoom:false};
@@ -30,7 +32,7 @@ export function start(modules) {
   let tab=route().tab;
   let level=Number.isInteger(saved.level)&&saved.level>=0&&saved.level<fields.length?saved.level:0;
   const save=()=>{
-    try {localStorage.setItem(key,JSON.stringify({module:active.id,level,progress,inputs:{...saved.inputs,...Object.fromEntries([...states].map(([id,s])=>[id,s.params]))}}));} catch {}
+    try {localStorage.setItem(key,JSON.stringify({module:active.id,level,progress,onderzoek:onderzoekWerk,inputs:{...saved.inputs,...Object.fromEntries([...states].map(([id,s])=>[id,s.params]))}}));} catch {}
   };
   select.innerHTML=modules.map(m=>`<option value="${m.id}">${m.title}</option>`).join('');
   $('#level').innerHTML=fields.map((name,i)=>`<option value="${i}">${name}</option>`).join('');
@@ -159,9 +161,46 @@ export function start(modules) {
         if(field.values)return `<label class="machine-field" for="p-${field.id}">${field.name}<select id="p-${field.id}" data-param="${field.id}">${(active.options?.(field,state.params)??field.values).map(value=>`<option ${current===value?'selected':''}>${value}</option>`).join('')}</select></label>`;
         return `<div class="machine-field"><div class="machine-readout"><label for="p-${field.id}">${field.name}</label><output id="o-${field.id}" for="p-${field.id}">${fmt(current,3)} ${field.unit}</output></div><input id="p-${field.id}" type="range" min="${field.min}" max="${field.max}" step="${field.step}" value="${current}" data-param="${field.id}" aria-valuetext="${fmt(current,3)} ${field.unit}"></div>`;
       }).join('')}</div></section>`;
+    toonOnderzoek(active);
     panel.addEventListener('input',updateInput);
     panel.addEventListener('change',updateInput);
   }
+  function toonOnderzoek(module) {
+    const proef = module.onderzoek;
+    if (!proef) return;
+    const detail = document.createElement('details');
+    detail.className = 'card uitklap';
+    detail.innerHTML = '<summary>Open het onderzoek</summary><div id="onderzoek"></div>';
+    panel.append(detail);
+    detail.addEventListener('toggle', () => {
+      if (!detail.open) return;
+      const root = $('#onderzoek', detail);
+      if (root.hasChildNodes()) return;
+      const veld = module.inputs.find(invoer => invoer.id === proef.invoer);
+      const vasteStand = {...defaults(module), ...proef.vast};
+      const modeltijd = proef.tijd ?? 0;
+      const metrics = params => module.metrics(module.model(params, modeltijd), params);
+      const meting = metrics(vasteStand).find(item => item.name === proef.uitvoer);
+      const metEenheid = (naam, unit) => unit ? naam + ' (' + unit + ')' : naam;
+      const model = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      model.setAttribute('viewBox', '0 0 640 362');
+      model.setAttribute('role', 'img');
+      model.setAttribute('aria-label', 'Doorsnede bij de meetproef: ' + module.title);
+      startMeetonderzoek(root, {...proef, xLabel: metEenheid(veld.name, veld.unit),
+        yLabel: metEenheid(meting.name, meting.unit), digits: meting.digits ?? 2}, onderzoekWerk[module.id] ??= {}, {
+        model, bewaar: save,
+        meet(waarde, gemeten) {
+          const params = {...vasteStand, [proef.invoer]: waarde};
+          const result = module.model(params, modeltijd);
+          const meetwaarde = module.metrics(result, params).find(item => item.name === proef.uitvoer);
+          model.innerHTML = gemeten ? (module.draw(params, result, modeltijd, {overlay: proef.weergave ?? module.overlays[0], labels: true, flow: true}) ?? '') : '';
+          model.style.display = gemeten ? '' : 'none';
+          return meetwaarde.value;
+        }
+      });
+    });
+  }
+
   function updateInput(event) {
     const input=event.target;
     const id=input.dataset.param;

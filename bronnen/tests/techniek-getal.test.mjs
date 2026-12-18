@@ -66,3 +66,28 @@ test('de oefenmotor rekent een netjes afgerond antwoord goed', () => {
   assert.equal(controleer(stap, '0,11').goed, true);
   assert.equal(controleer(stap, '0,12').goed, false);
 });
+
+test('alle zeven kernen geven aanwijzingen voor teken en schaalfactoren', async () => {
+  for (const lab of LABS) {
+    const {getalDenkfout} = await import(`../../site/techniek/${lab}/kern.js`);
+    for (const factor of [10, 100, 1000, 60, 3600]) {
+      const stap = {antwoord: 24, eenheid: 'W'};
+      assert.match(getalDenkfout(stap, 24 * factor), new RegExp(`${factor} keer te groot`), lab);
+      assert.match(getalDenkfout(stap, 24 / factor), new RegExp(`${factor} keer te klein`), lab);
+    }
+    assert.match(getalDenkfout({antwoord: -13}, 13), /teken/);
+    assert.match(getalDenkfout({antwoord: 303.15, eenheid: 'K'}, 30), /kelvin/);
+    assert.equal(getalDenkfout({antwoord: 0}, 6), '');
+  }
+});
+
+test('eenheidsinvoer kan een verwisseling van grootheden herkennen', () => {
+  const stap = {soort: 'getal', antwoord: 24, eenheid: 'kW', tol: 0.01};
+  assert.equal(controleer(stap, '24 kW').goed, true);
+  assert.match(controleer(stap, '24 kWh').tekst, /energie per tijd/);
+  assert.match(controleer({...stap, eenheid:'kN'}, '24 bar').tekst, /kracht per oppervlakte/);
+  assert.match(controleer({...stap, eenheid:'V'}, '24 A').tekst, /stroomsterkte/);
+  assert.match(controleer({...stap, eenheid:'mm'}, '24 cm').tekst, /in mm/);
+  assert.equal(controleer(stap, '24,0').goed, true);
+  assert.equal(controleer(stap, '2e-2').goed, false);
+});
