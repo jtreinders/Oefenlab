@@ -9318,5 +9318,25 @@
     "bewijsbestanden": [
       "aardrijkskunde/bevolkingslab/start.js"
     ]
+  },
+  {
+    "id": "techniek2-robotica",
+    "publicatiedatum": null,
+    "titel": "Robotarm bedienen op Basis",
+    "omschrijving": "Oefen met draaien op hoogte en met gecontroleerd neerzetten. De meetwaarden bij Robotarm bedienen passen bij het gekozen niveau.",
+    "vak": "techniek",
+    "lab": "techniek/roboticalab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1821
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/roboticalab/app.js",
+      "techniek/roboticalab/oefenvragen.js"
+    ]
   }
 ]
