@@ -10,6 +10,17 @@ export const groups = [
 export const modules = [
   {
     id: 'destillatie', group: 0, name: 'Destillatiekolom',
+    photo: {
+        "file": "destillatiekolommen.webp",
+        "width": 675,
+        "height": 900,
+        "alt": "Twee hoge, koperen destillatiekolommen met ronde kijkvensters in een distilleerderij.",
+        "caption": "Aan de buitenkant zie je de hoge kolommen, ronde kijkvensters en leidingen. In de doorsnede ernaast zie je wat de damp en vloeistof binnenin doen.",
+        "author": "Thomas Quine",
+        "source": "https://commons.wikimedia.org/wiki/File:Distillation_columns.jpg",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+    },
     intro: 'Volg opstijgende damp en teruglopende vloeistof, van de ketel onderaan tot de condensor bovenaan.',
     controls: [range('trays', 'Aantal schotels', '', 3, 12, 1, 8), range('reflux', 'Refluxverhouding', '', 0, 5, 0.25, 2),
       range('light', 'Lichte stof in voeding', '%', 15, 85, 1, 45, 1), feed(60, 220, 5, 140, 1),

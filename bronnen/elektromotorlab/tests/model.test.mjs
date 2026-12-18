@@ -103,3 +103,12 @@ test('polen heten N en Z (zoals in Magnetisme), niet S', async () => {
     assert.doesNotMatch(src, /'S'|>S<|N naar S|KLEUR\.S\b/, f);
   }
 });
+
+test('de gelijkstroomproef meet meer gemiddelde stroom bij meer last', async () => {
+  const {dcBelastingsproef} = await import('../../../site/techniek/elektromotorlab/model.js');
+  const licht = dcBelastingsproef(6, .003).stand;
+  const zwaar = dcBelastingsproef(6, .012).stand;
+  assert.ok(zwaar.Igem > licht.Igem);
+  assert.ok(Math.abs(zwaar.wgem) < Math.abs(licht.wgem));
+  assert.deepEqual(dcBelastingsproef(6, .012).stand, zwaar);
+});

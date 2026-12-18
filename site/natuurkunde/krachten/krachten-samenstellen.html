@@ -218,6 +218,10 @@ body.leerpad-actief #opties,body.leerpad-actief .gereedschap,body.leerpad-actief
         <rect class="tray" x="-600" y="0" width="2100" height="62"/>
         <text class="traytekst" id="traytekst" x="470" y="38"></text>
         <g id="scene"></g>
+        <g id="krachtenschaal" transform="translate(318 573)" pointer-events="none" style="fill:var(--ink);font:700 14px var(--body)" hidden>
+          <path id="schaallijn" fill="none" stroke="currentColor" stroke-width="2"/>
+          <text id="schaaltekst" x="42" y="5" paint-order="stroke" stroke="var(--canvas)" stroke-width="4"></text>
+        </g>
         <g id="richt"></g>
         <g id="lijnen"></g>
         <g id="vast"></g>
@@ -983,7 +987,13 @@ function parkeer(){
   G.x=126;G.y=330;G.r=0;tekenGeo();
 }
 function zetBeeld(){
-  var gev=metLijnen()&&S.hulp==='geo',k=$('geoknop');
+  var gev=metLijnen()&&S.hulp==='geo',k=$('geoknop'),t=S.taak;
+  var schaalBekend=t&&!t.schaalVraag&&!zonderTekening(t);
+  $('krachtenschaal').toggleAttribute('hidden',!schaalBekend);
+  if(schaalBekend){
+    $('schaallijn').setAttribute('d','M0 -4v8m0 -4h'+U+'m0 -4v8');
+    $('schaaltekst').textContent='1 cm ≙ '+(S.sec==='examen'?getalTekst(t.schaal):nl(t.schaal))+' '+eh(t);
+  }
   zetVB(volleBox());
   $('geo').toggleAttribute('hidden',!metGeo());
   k.hidden=gev||S.sec==='gewicht';$('lensknop').hidden=S.sec==='gewicht';k.setAttribute('aria-pressed',String(S.geoAan));k.textContent=S.geoAan?'Geodriehoek verbergen':'Geodriehoek tonen';

@@ -38,3 +38,9 @@ test('3000 gemaakte vragen: geldig en het antwoord is te halen',()=>{
       else{assert.ok(Number.isFinite(s.antwoord));const d=s.tol===0?0:Math.abs(s.antwoord)<1?4:1;assert.ok(K.getalGoed(s,K.leesGetal(K.komma(s.antwoord,d))),`${q.tag} ${s.titel} ${s.antwoord}`);}}
     if(q.beeld.markeer)assert.ok(K.DELEN.includes(q.beeld.markeer));}
 });
+
+test('bij gelijk verwarmingswater stijgt de ideale COP met de buitentemperatuur', () => {
+  const warmtepomp = K.toestel('warmtepomp');
+  const reeks = [-15, -5, 0, 5, 15].map(buiten => K.cop(warmtepomp, buiten, 35));
+  assert.ok(reeks.every((waarde, i) => i === 0 || waarde > reeks[i - 1]));
+});

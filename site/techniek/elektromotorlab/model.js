@@ -56,6 +56,23 @@ export function dcStap(s, p, dt) {
   s.a = ((s.a + s.w * dt) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI);
   return s;
 }
+// Zelfde stappen als in het scherm. Meet het gemiddelde over de laatste 0,10 s.
+export function dcBelastingsproef(spanning, last) {
+  const params = {U: spanning, pol: 1, mag: 1, last, commutator: true, contact: 1};
+  const stand = {a: .5, w: 0, I: 0};
+  const dt = 0.000025;
+  const meetstappen = 4000;
+  let stroom = 0, snelheid = 0;
+  for (let i = 0; i < 24000; i++) {
+    dcStap(stand, params, dt);
+    if (i >= 24000 - meetstappen) {
+      stroom += stand.I;
+      snelheid += stand.w;
+    }
+  }
+  return {params, stand: {...stand, Igem: stroom / meetstappen, wgem: snelheid / meetstappen}};
+}
+
 /** Droge wrijving en belasting werken tegen de beweging in; stilstaand houden ze de as vast tot hun maximum. */
 function wrijving(s, tau, rem, J, dt) {
   if (Math.abs(s.w) < 1e-6) {

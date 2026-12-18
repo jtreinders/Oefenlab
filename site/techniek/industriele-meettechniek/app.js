@@ -5,6 +5,7 @@ import {
 } from './model.js';
 import { bySensor, modules, plantFields, sensorFields, settings } from './lessen.js';
 import { draw, vibrateSamples } from './beeld.js';
+import { onderzoek } from './onderzoek.js';
 import { roundFor } from './oefeningen.js';
 
 const $ = selector => document.querySelector(selector);
@@ -51,6 +52,7 @@ const progress = read('voortgang', {});
 const process = { ...defaults };
 const states = new Map();
 const rounds = new Map();
+const onderzoekWerk = read('onderzoek', {});
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 let time = 0, opening = process.valve, angle = 0, visibleAngle = 0, paused = reduced.matches;
 let currentProcess = plant(process);
@@ -235,11 +237,17 @@ function renderFree() {
       </div>
       <p id="meetbericht" role="status"></p><div id="log"></div>
     </section>
-    <section class="card"><h3>Onderzoek</h3><p>${module.task}</p>
+    <section class="card" id="onderzoek"><h3>Onderzoek</h3><p>${module.task}</p>
       <details class="uitklap"><summary>? Verband en formule</summary><p>${module.formula}</p></details>
     </section>`;
   renderSymbol();
   renderLog();
+  const proefModule = module;
+  onderzoek($('#onderzoek'), proefModule, onderzoekWerk[proefModule.id] ??= {}, {
+    meet: (sensor, p, k) => measures(sensor, p, k, st, proefModule),
+    teken: draw,
+    bewaar: () => write('onderzoek', onderzoekWerk)
+  });
 }
 
 function renderSymbol() {
