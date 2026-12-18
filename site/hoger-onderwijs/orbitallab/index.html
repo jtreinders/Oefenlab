@@ -160,13 +160,14 @@ function teken(opt=BEELD){
   document.body.classList.toggle('drie',is3d);svg.style.display=is3d?'none':'block';
   if(is3d&&!drie)drie=new Drie($('#stage'));
   if(drie)drie.zichtbaar(is3d);
-  if(is3d){drie.toon(opt);legenda('3d');return;}
+  if(is3d){zetWeergaveKnoppen('3d');drie.toon(opt);legenda('3d');return;}
   if(opt.verberg||(!opt.c&&!opt.leeg)){
     svg.setAttribute('viewBox','0 0 400 260');
     svg.innerHTML=`<text x="200" y="125" text-anchor="middle" font-size="90" font-weight="700" fill="#d9dde6">?</text><text x="200" y="175" text-anchor="middle" font-size="17" fill="#5b6558" font-family="Atkinson Hyperlegible, system-ui, sans-serif">${esc(opt.msg||'Hier verschijnt het atoom')}</text>`;
     svg.setAttribute('aria-label',opt.msg||'Nog geen beeld');legenda(null);return;
   }
   const w=opt.leeg?'orbitalen':B.weergave;
+  zetWeergaveKnoppen(w);
   if(w==='orbitalen')tekenOrbitalen(svg,opt);else if(w==='schillen')tekenSchillen(svg,opt);else tekenPS(svg,opt);
   legenda(w);
 }
@@ -359,7 +360,7 @@ $('#cDraai').onclick=()=>{D3.pauze=!D3.pauze;$('#cDraai').setAttribute('aria-pre
 function caption(f,t){$('#caption').innerHTML=`<div class="f">${f}</div><div class="hand">${t}</div>`;}
 
 document.querySelectorAll('.vseg [data-w]').forEach(b=>b.onclick=()=>{B.weergave=b.dataset.w;bewaar('weergave',B.weergave);zetWeergaveKnoppen();teken();});
-function zetWeergaveKnoppen(){document.querySelectorAll('.vseg [data-w]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.w===B.weergave)));}
+function zetWeergaveKnoppen(weergave=B.weergave){document.querySelectorAll('.vseg [data-w]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.w===weergave)));}
 $('#cKern').onclick=()=>{B.inklap=!B.inklap;bewaar('inklap',B.inklap);$('#cKern').setAttribute('aria-pressed',String(B.inklap));teken();};
 $('#beeld').addEventListener('click',e=>{
   const z=e.target.closest('[data-z]'),el=e.target.closest('[data-e]');
