@@ -9415,5 +9415,24 @@
       "scheikunde/periodiek-systeem/index.html",
       "gedeeld/eigenschappen.js"
     ]
+  },
+  {
+    "id": "kernsplijting-kernfusie-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Kernsplijting en kernfusie",
+    "omschrijving": "Start een kettingreactie en regel hem met regelstaven. Ontdek hoe een kerncentrale werkt, waar kernafval blijft en waarom de zon schijnt. Op havo en vwo met bindingsenergie, op vwo met E = Δm·c².",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/kernsplijting-kernfusie/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1837
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/kernsplijting-kernfusie/index.html"
+    ]
   }
 ]
