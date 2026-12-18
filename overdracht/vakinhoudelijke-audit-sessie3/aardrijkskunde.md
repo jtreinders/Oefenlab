@@ -1,6 +1,6 @@
 # Vakinhoudelijke audit aardrijkskunde · sessie 3
 
-Basis: `main` op `0ffae7616`. Herstel en testcode staan in [PR #1806](https://github.com/jtreinders/Oefenlab/pull/1806). Gebruikt bij de inventarisatie: overdracht Aardrijkskunde sessie 23, Weerlab, Bevolkingslab en het Wereldcijferslab-bronnenregister, de decemberaudit en de open branches voor beeldkwaliteit en de inmiddels gemergde laadreparatie van Wereld in cijfers.
+Startbasis: `main` op `0ffae7616`. Getest na integratie met `ebb771e99`. Herstel en testcode staan in [PR #1806](https://github.com/jtreinders/Oefenlab/pull/1806). Gebruikt bij de inventarisatie: overdracht Aardrijkskunde sessie 23, Weerlab, Bevolkingslab en het Wereldcijferslab-bronnenregister, de decemberaudit en de open branches voor beeldkwaliteit en de inmiddels gemergde laadreparatie van Wereld in cijfers.
 
 ## Bevindingen en herstel
 
@@ -8,6 +8,8 @@ Basis: `main` op `0ffae7616`. Herstel en testcode staan in [PR #1806](https://gi
 | --- | --- | --- | --- |
 | P1 | Aardrijkskunde onderzoeken, Weersystemen. Windkaart nabij de grond op het noordelijk halfrond. | De pijl draaide rechtsom rond een laag en linksom rond een hoog. In het hoge-drukbeeld boog hij naar de kern. Bij nul drukverschil bleef een pijl in beeld. | Rond een laag gaat de pijl linksom en naar binnen, rond een hoog rechtsom en naar buiten. Bij nul krijgt de inzet een melding zonder windpijl en isobaren. De modeltest rekent vanuit het punt ten westen van de kern en controleert alle drie gekozen weersituaties en de uiteinden van de drukschuif. [Met Office, High and low pressure](https://weather.metoffice.gov.uk/learn-about/weather/how-weather-works/high-and-low-pressure) |
 | P2 | Aardrijkskunde onderzoeken, Rivieren. Stroomvermogen. | De uitlezing zei alleen stroomvermogen met W/m². | De tekst noemt stroomvermogen per bodemoppervlak. Met ρg = 9810 N/m³, Q = 100 m³/s, S = 0,012 en breedte 35 m volgt 336,34 W/m². Bij Q = 0 zijn de capaciteit en erosie nul in dit model. |
+
+**Testresultaat.** 183 lokale tests geslaagd. `python3 tools/controleer.py` geeft nul fouten en dezelfde melding over het ontbrekende Uitleg-tabblad in Topografie als op de basis.
 
 ## Model- en niveaucontrole
 
