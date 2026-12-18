@@ -1,11 +1,161 @@
 [
   {
+    "id": "techniek2-elektronica",
+    "publicatiedatum": "2026-12-18",
+    "vak": "techniek",
+    "type": "verbeterd",
+    "titel": "Onderzoek spanning en rimpel",
+    "omschrijving": "Meet de invloed van een condensator, pulsduur en schakelfrequentie. Zet je metingen in een tabel en vergelijk de grafieken.",
+    "onderdeel": "Gelijkrichten, PWM en omvormers",
+    "url": "techniek/vermogenselektronicalab/"
+  },
+  {
+    "id": "techniek2-productie",
+    "publicatiedatum": "2026-12-18",
+    "vak": "techniek",
+    "type": "verbeterd",
+    "titel": "Meet wat een sneller station oplevert",
+    "omschrijving": "Vergelijk aantallen goede producten na dezelfde meettijd. Zoek wanneer het volgende station sneller maken geen extra producten oplevert.",
+    "onderdeel": "Productielijn en kwaliteit",
+    "url": "techniek/productielab/"
+  },
+  {
+    "id": "techniek2-fabricage",
+    "publicatiedatum": "2026-12-18",
+    "vak": "techniek",
+    "type": "verbeterd",
+    "titel": "Meet het materiaalverbruik bij 3D-printen",
+    "omschrijving": "Verander de binnenvulling en vergelijk het materiaalvolume voor hetzelfde onderdeel.",
+    "onderdeel": "Gieten, vormen en 3D-printen",
+    "url": "techniek/fabricagelab/"
+  },
+  {
+    "id": "techniek2-verspaning",
+    "publicatiedatum": "2026-12-18",
+    "vak": "techniek",
+    "type": "verbeterd",
+    "titel": "Onderzoek draaien en frezen",
+    "omschrijving": "Meet de invloed van diameter op snijsnelheid en van het aantal freestanden op voedingssnelheid.",
+    "onderdeel": "Draaien, frezen en CNC",
+    "url": "techniek/verspaningslab/"
+  },
+  {
+    "id": "techniek2-warmtepomp",
+    "publicatiedatum": "2026-12-18",
+    "vak": "techniek",
+    "type": "verbeterd",
+    "titel": "Onderzoek de invloed van de buitentemperatuur",
+    "omschrijving": "Houd de temperatuur van het verwarmingswater gelijk en meet wat er met de ideale COP gebeurt.",
+    "onderdeel": "Warmtepomp en koelkast",
+    "url": "techniek/warmtepomplab/"
+  },
+  {
+    "id": "techniek2-hydrauliek",
+    "publicatiedatum": "2026-12-18",
+    "vak": "techniek",
+    "type": "verbeterd",
+    "titel": "Onderzoek het overdrukventiel",
+    "omschrijving": "Vergelijk de druk bij vijf lasten aan een hefplatform en ontdek wanneer het overdrukventiel de druk begrenst.",
+    "onderdeel": "Hydrauliek",
+    "url": "techniek/hydraulieklab/"
+  },
+  {
+    "id": "techniek2-turbines",
+    "publicatiedatum": "2026-12-18",
+    "vak": "techniek",
+    "type": "verbeterd",
+    "titel": "Elektrisch vermogen en warmte meten",
+    "omschrijving": "Onderzoek hoe stoommassastroom het vermogen beïnvloedt en waar de warmtewisselaar zijn grens bereikt.",
+    "onderdeel": "Turbines en centrales",
+    "url": "techniek/turbinelab/"
+  },
+  {
+    "id": "techniek2-perslucht",
+    "publicatiedatum": "2026-12-18",
+    "vak": "techniek",
+    "type": "verbeterd",
+    "titel": "Meten aan perslucht",
+    "omschrijving": "Bekijk hoeveel lucht de compressor aanzuigt bij verschillende toerentallen en meet hoeveel kracht een cilinder levert bij verschillende drukken.",
+    "onderdeel": "Perslucht en pneumatiek",
+    "url": "techniek/pneumatieklab/"
+  },
+  {
+    "id": "techniek2-stroming",
+    "publicatiedatum": "2026-12-18",
+    "vak": "techniek",
+    "type": "verbeterd",
+    "titel": "Meten aan een pomp",
+    "omschrijving": "Onderzoek de invloed van toerental, leidingweerstand en watertemperatuur. Gebruik je meetreeks om het werkpunt en de kans op dampvorming te verklaren.",
+    "onderdeel": "Pompen",
+    "url": "techniek/pompenlab/"
+  },
+  {
+    "id": "techniek2-elektromotor",
+    "publicatiedatum": "2026-12-18",
+    "vak": "techniek",
+    "type": "verbeterd",
+    "titel": "Meet de stroom bij een zwaardere motorlast",
+    "omschrijving": "Verander de belasting op de as en meet de stroom bij dezelfde voedingsspanning.",
+    "onderdeel": "Elektromotoren",
+    "url": "techniek/elektromotorlab/"
+  },
+  {
+    "id": "techniek2-mechanismen",
+    "publicatiedatum": "2026-12-18",
+    "vak": "techniek",
+    "type": "verbeterd",
+    "titel": "Meet aan een lager en een vliegwiel",
+    "omschrijving": "Onderzoek smeerfilm en toerentalvariatie. Reken aan de afgebeelde mechanismen en diagnoseer een lager aan de hand van trillingspieken.",
+    "onderdeel": "Lagers, koppelingen en mechanismen",
+    "url": "techniek/mechanismenlab/"
+  },
+  {
+    "id": "techniek2-sensoren",
+    "publicatiedatum": "2026-12-18",
+    "vak": "techniek",
+    "type": "verbeterd",
+    "titel": "Meten en vergelijken met sensoren",
+    "omschrijving": "Onderzoek acht verbanden, bijvoorbeeld tussen pomptoerental en persdruk. Vul je eigen meettabel in en gebruik de grafiek voor je conclusie.",
+    "onderdeel": "Sensoren en meettechniek",
+    "url": "techniek/industriele-meettechniek/"
+  },
+  {
+    "id": "techniek2-robotica",
+    "publicatiedatum": "2026-12-18",
+    "vak": "techniek",
+    "type": "verbeterd",
+    "titel": "Robotarm bedienen op Basis",
+    "omschrijving": "Oefen met draaien op hoogte en met gecontroleerd neerzetten. De meetwaarden bij Robotarm bedienen passen bij het gekozen niveau.",
+    "onderdeel": "Robotica",
+    "url": "techniek/roboticalab/"
+  },
+  {
+    "id": "techniek2-procesindustrie",
+    "publicatiedatum": "2026-12-18",
+    "vak": "techniek",
+    "type": "verbeterd",
+    "titel": "Vind de storing in een filterpers",
+    "omschrijving": "Kies een meting, herstel de filterpers en controleer het debiet. Op je telefoon staan de namen van de onderdelen bij de nummers uit de tekening.",
+    "onderdeel": "Procestechniek",
+    "url": "techniek/procesindustrielab/"
+  },
+  {
+    "id": "techniek2-integratie",
+    "publicatiedatum": "2026-12-18",
+    "vak": "techniek",
+    "type": "verbeterd",
+    "titel": "Gerichte feedback bij rekenen in Techniek",
+    "omschrijving": "Krijg een aanwijzing als je eenheden verwisselt, een omrekenfactor mist of een verkeerd teken gebruikt.",
+    "onderdeel": "Techniek",
+    "url": null
+  },
+  {
     "id": "lassen-vier-praktijkfotos",
     "publicatiedatum": "2026-12-18",
     "vak": "techniek",
     "type": "verbeterd",
-    "titel": "Bekijk vier lasmethodes in de werkplaats",
-    "omschrijving": "Herken de lastoorts, lasstaaf, beklede elektrode en puntlasmachine op echte foto’s bij de uitleg.",
+    "titel": "Bekijk lasmethodes en onderzoek lasfouten",
+    "omschrijving": "Herken de lastoorts, lasstaaf, beklede elektrode en puntlasmachine op echte foto’s bij de uitleg. Bij Minder hulp geeft een hint richting bij het onderzoeken van een fout in de lasnaad.",
     "onderdeel": "Lassen",
     "url": "techniek/laslab/"
   },
