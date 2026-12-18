@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kernsplijting en kernfusie – kettingreactie en bindingsenergie | Oefenlab</title>
+<link rel="canonical" href="https://jtreinders.nl/natuurkunde/kernsplijting-kernfusie/index.html">
+<meta name="description" content="Splijt uraan, regel een kettingreactie met regelstaven en ontdek waarom splijting en fusie energie geven. Met kerncentrale, zon en (vwo) E = Δm·c².">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="icon" href="data:,">
+<style>
+.ps-stage{height:min(64vh,540px);min-height:300px}
+@media (max-width:880px){.ps-stage{height:420px}}
+body.vraag-actief .ps-stage{height:min(52vh,460px)}
+@media (max-width:880px){body.vraag-actief .ps-stage{height:230px}body.vraag-actief .caption{display:none}}
+.ps-stage>canvas{position:absolute;inset:0}
+.plaat{position:absolute;inset:0;background:#fff;display:grid;place-items:center;padding:8px}
+.plaat[hidden],.vbar[hidden]{display:none}
+.plaat svg{width:100%;height:100%}
+.vbar label.vink{display:inline-flex;align-items:center;gap:6px;min-height:44px;cursor:pointer}
+.vbar label.vink input{width:20px;height:20px;accent-color:var(--vak)}
+.reeks{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:4px}
+.reeks li{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:4px 8px;border-radius:8px;background:#f7f9fc}
+.nucl{display:inline-flex;align-items:center;font-weight:700;vertical-align:middle}
+.nucl-az{display:inline-grid;grid-template-rows:auto auto;line-height:1.05;text-align:right;margin-right:2px;font-size:.62em;font-weight:400}
+.teller{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.teller .tel{border:1px solid var(--line);border-radius:10px;padding:10px;display:grid;gap:6px;justify-items:start}
+.teller .tel b{font-size:1.6rem}
+.teller .rij{display:flex;gap:8px}
+.status{border-radius:10px;padding:10px 12px;margin-top:10px;background:#f7f9fc;border:1px solid var(--line)}
+
+.niveau{display:inline-flex;gap:4px;align-items:center}
+.niveau .lbl{font-size:.9rem;color:var(--muted)}
+input[type=range]{width:100%;accent-color:var(--vak);min-height:44px}
+.reeks li .small{margin-left:auto}
+</style>
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+<script src="../../gedeeld/animatie-bediening.js" data-animatie-anchor="#stage"></script>
+</head>
+<body data-vak="natuurkunde">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Kernsplijting en kernfusie <small>kettingreactie, kerncentrale en zon</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite"></span>
+    <span class="niveau"><span class="lbl" id="nivlbl">Niveau</span><span class="seg" role="group" aria-labelledby="nivlbl"><button type="button" data-niveau="vmbo" aria-pressed="false">Vmbo</button><button type="button" data-niveau="havo" aria-pressed="true">Havo</button><button type="button" data-niveau="vwo" aria-pressed="false">Vwo</button></span></span>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+    </nav>
+  </header>
+
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="Beeld: atoom en kern">
+      <div class="stage ps-stage" id="stage">
+        <canvas id="kernbeeld"></canvas>
+        <div class="plaat" id="plaat" hidden></div>
+      </div>
+      <div class="vbar" id="vbar">
+        <span class="seg" role="group" aria-label="Weergave van de elektronen"><button type="button" data-w="schillen" aria-pressed="true">Schillen</button><button type="button" data-w="wolk" aria-pressed="false">Wolk</button></span>
+        <label class="vink"><input type="checkbox" id="lijnen" checked> Blauwe lijnen</label>
+        <span class="grow"></span>
+        <button type="button" class="chipbtn" id="verval">Laat splijten</button>
+      </div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: model, gegevens en bronnen</summary>
+    <p><b>Niveaus.</b> Vmbo: splijting en fusie herkennen, kettingreactie, kerncentrale, kernafval, de zon, vermogen en rendement. Havo: daarnaast bindingsenergie en behoud bij splijting. Vwo: daarnaast energie uit massa's met E = Δm · c².</p>
+    <p><b>Kettingreactie.</b> Een eenvoudige simulatie, geen reactormodel: groen = uraan-235, grijs = uraan-238 (vangt soms een neutron), elke splijting geeft 2 of 3 neutronen, regelstaven vangen elk neutron dat ze raken. Er is geen moderator; de verrijking is daarom ruimer dan in een echte centrale (4 %).</p>
+    <p><b>Gegevens.</b> Bindingsenergie per kerndeeltje berekend uit de atoommassa's van AME2020 (gedeeld/nucliden.js), per massagetal de stabielste kern. Massa's van Kr-92, Xe-140 en Sr-94: AME2020. Een gangbare splijting levert ongeveer 200 MeV inclusief het verval van de brokstukken; de berekening uit massa's geeft ongeveer 170–175 MeV direct.</p>
+    <p><b>Verder.</b> <a href="../radioactief-verval/index.html">Radioactief verval</a> · <a href="../../scheikunde/periodiek-systeem/index.html">Periodiek systeem</a>.</p>
+  </details>
+</div>
+
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>Kernsplijting van uraan-235, kettingreactie met regelstaven, kerncentrale Borssele, kernafval, fusie in de zon en in ITER, bindingsenergie per kerndeeltje en (vwo) energie uit massa met E = Δm·c². Vmbo, havo en vwo.</p>
+<p>Natuurkunde · Straling · beide</p>
+<p>Verwante onderdelen:</p>
+<ul><li><a href="../../natuurkunde/straling/index.html">Straling</a></li><li><a href="../../natuurkunde/radioactief-verval/index.html">Radioactief verval</a></li></ul>
+</details>
+<!-- /over-dit-onderdeel -->
+<script type="module" src="app.js"></script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>
