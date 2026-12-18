@@ -4,7 +4,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { pixels, begrens, pinchExponent, si, categorieen, statussen, alsDiameter } from '../../../site/natuurkunde/schaallab/metingen.mjs';
 import { bekend, oefening, oefenvoorwerpen, maakVraag, leesGetal } from '../../../site/natuurkunde/schaallab/werkvormen.mjs';
 import { koppeling } from '../../../site/natuurkunde/schaallab/koppeling.js';
-import { voorwerpen } from '../../../site/natuurkunde/van-atoom-tot-heelal/voorwerpen.js';
+import { standaardVoorwerpen, voorwerpen } from '../../../site/natuurkunde/van-atoom-tot-heelal/voorwerpen.js';
 import { beelden } from '../../../site/natuurkunde/schaallab/beelden.mjs';
 import { berekenBanen, berekenGetijden } from '../../../site/natuurkunde/schaal-universum/banen.mjs';
 import { kosmologie } from '../../../site/natuurkunde/schaal-universum/kosmologie.mjs';
@@ -165,4 +165,11 @@ test('alle zoomobjecten hebben een eindige lengte en een tekenas', () => {
   assert.match(lookup.get('aardemaan').t, /middelpunt.*middelpunt/);
   assert.ok(Math.abs(lookup.get('proton').m / (2 * 8.4075e-16) - 1) < .02);
   assert.equal(lookup.get('zon').m, 2 * 695700e3);
+});
+
+test('de standaardset houdt dezelfde objecten voor en na toewijzing van beeldposities', () => {
+  const standaard = standaardVoorwerpen(voorwerpen).map(o => o.id);
+  const metPositie = voorwerpen.map((o, index) => ({ ...o, x: index + 1, y: -index }));
+  assert.ok(standaard.length > 0 && standaard.length < voorwerpen.length);
+  assert.deepEqual(standaardVoorwerpen(metPositie).map(o => o.id), standaard);
 });
