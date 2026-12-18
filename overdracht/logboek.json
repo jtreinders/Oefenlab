@@ -9318,5 +9318,103 @@
     "bewijsbestanden": [
       "aardrijkskunde/bevolkingslab/start.js"
     ]
+  },
+  {
+    "id": "techniek2-integratie",
+    "publicatiedatum": null,
+    "titel": "Gerichte feedback bij rekenen in Techniek",
+    "omschrijving": "Krijg een aanwijzing als je eenheden verwisselt, een omrekenfactor mist of een verkeerd teken gebruikt.",
+    "vak": "techniek",
+    "lab": null,
+    "onderdeel": "Techniek",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1818
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/oefenen/getal.js",
+      "techniek/oefenen/motor.js",
+      "techniek/hydraulieklab/index.html"
+    ]
+  },
+  {
+    "id": "techniek2-lashint",
+    "publicatiedatum": null,
+    "titel": "Hint bij lasfouten",
+    "omschrijving": "Bij Minder hulp helpt de hint je gericht naar de lasnaad te kijken en zelf te bedenken waar het misging.",
+    "vak": "techniek",
+    "lab": "techniek/laslab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1818
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/laslab/index.html",
+      "techniek/laslab/kern.js"
+    ]
+  },
+  {
+    "id": "techniek2-stroming",
+    "publicatiedatum": null,
+    "titel": "Meten aan een pomp",
+    "omschrijving": "Onderzoek de invloed van toerental, leidingweerstand en watertemperatuur. Gebruik je meetreeks om het werkpunt en de kans op dampvorming te verklaren.",
+    "vak": "techniek",
+    "lab": "techniek/pompenlab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1823
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/pompenlab/modules.js"
+    ]
+  },
+  {
+    "id": "techniek2-perslucht",
+    "publicatiedatum": null,
+    "titel": "Meten aan perslucht",
+    "omschrijving": "Bekijk hoeveel lucht de compressor aanzuigt bij verschillende toerentallen en meet hoeveel kracht een cilinder levert bij verschillende drukken.",
+    "vak": "techniek",
+    "lab": "techniek/pneumatieklab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1823
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/pneumatieklab/modules.js"
+    ]
+  },
+  {
+    "id": "techniek2-turbines",
+    "publicatiedatum": null,
+    "titel": "Elektrisch vermogen en warmte meten",
+    "omschrijving": "Onderzoek hoe stoommassastroom het vermogen beïnvloedt en waar de warmtewisselaar zijn grens bereikt.",
+    "vak": "techniek",
+    "lab": "techniek/turbinelab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1823
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/turbinelab/modules.js"
+    ]
   }
 ]
