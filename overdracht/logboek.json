@@ -8955,5 +8955,49 @@
       "aardrijkskunde/wereldcijferslab/start.js",
       "aardrijkskunde/wereldcijferslab/app.js"
     ]
+  },
+  {
+    "id": "mechanismen-lager-en-cardan-in-de-praktijk",
+    "publicatiedatum": null,
+    "titel": "Bekijk een kogellager en een cardankoppeling",
+    "omschrijving": "Zoek de ringen, kogels en vorken op echte foto’s bij de bewegende doorsneden.",
+    "vak": "techniek",
+    "lab": "techniek/mechanismenlab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1812
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/mechanismenlab/index.html",
+      "techniek/mechanismenlab/modules.js",
+      "techniek/mechanismenlab/beelden/open-kogellager.webp",
+      "techniek/mechanismenlab/beelden/cardan-vrachtwagen.webp"
+    ]
+  },
+  {
+    "id": "proceskolom-in-de-praktijk",
+    "publicatiedatum": null,
+    "titel": "Bekijk echte destillatiekolommen",
+    "omschrijving": "Vergelijk een praktijkfoto met de modeldoorsnede en herken de kolommen, kijkvensters en leidingen.",
+    "vak": "techniek",
+    "lab": "techniek/procesindustrielab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1812
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/procesindustrielab/app.js",
+      "techniek/procesindustrielab/inhoud.js",
+      "techniek/procesindustrielab/stijl.css",
+      "techniek/procesindustrielab/beelden/destillatiekolommen.webp"
+    ]
   }
 ]
