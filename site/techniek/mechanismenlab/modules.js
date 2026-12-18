@@ -4,6 +4,7 @@ import * as beeld from './beeld.js';
 import {vermoeiingModule} from './vermoeiing.js';
 import {conditieModule} from './conditie.js';
 import {actuatorModule} from './actuator.js';
+import {oefenvragen} from './oefenvragen.js';
 
 const hoek = t => model.radialen((t % 8) * 45);
 const hoeken = functie => Array.from({length:73},(_,i)=>[i*5,functie(model.radialen(i*5))]);
@@ -150,4 +151,25 @@ Bereken het minimum bij 400 omw/min en 30° knik. Gebruik nₘᵢₙ = nᵢₙ �
   conditieModule,
   vermoeiingModule,
 ];
+for (const module of modules) {
+  if (oefenvragen[module.id]) module.oefenen = oefenvragen[module.id];
+}
 export {modules};
+
+const onderzoek = {
+  "lager": {
+    vraag: "Hoe verandert de relatieve smeerfilm als je olie met een andere viscositeit gebruikt?",
+    invoer: "olie", uitvoer: "Relatieve smeerfilm", punten: [12, 24, 36, 48, 72],
+    constant: "De as draait 900 omw/min, de lagerbelasting is 1200 N en de loopbaan is onbeschadigd.",
+    tijd: 0.06, weergave: "Doorsnede"
+  },
+  "vliegwiel": {
+    vraag: "Wat doet meer traagheid met het verschil tussen het hoogste en laagste toerental?",
+    invoer: "traagheid", uitvoer: "Verschil piek–dal", punten: [0.15, 0.25, 0.4, 0.6, 0.8],
+    constant: "Dezelfde aandrijving met gelijk gemiddeld toerental en gelijk wisselkoppel.",
+    tijd: 2.6, weergave: "Grafiek"
+  }
+};
+for (const module of modules) {
+  if (onderzoek[module.id]) module.onderzoek = onderzoek[module.id];
+}
