@@ -10,7 +10,7 @@ export const BROEIKASGASSEN=[
   {id:'ch4',naam:'methaan',f:'CH₄',bron:'de landbouw: verteringsprocessen, vooral bij koeien'},
   {id:'n2o',naam:'lachgas',f:'N₂O',bron:'de landbouw, onder andere door kunstmest'},
 ];
-/* waterdamp is ook een broeikasgas, maar komt vooral uit de natuur (verdamping); de methode noemt de drie gassen hierboven */
+/* Waterdamp versterkt opwarming vooral als terugkoppeling. De drie gassen hierboven staan centraal als menselijke uitstoot. */
 export const WATERDAMP={id:'h2o',naam:'waterdamp',f:'H₂O',bron:'verdamping van water uit zee, meren en planten (natuurlijk)'};
 /* hints bij 'waar komt het vandaan?': een aanwijzing, niet het antwoord */
 const BRONHINT={co2:'Dit gas ontstaat bij elke verbranding van een stof met koolstof erin.',ch4:'Dit gas ontstaat als bacteriën voedsel afbreken zonder zuurstof, bijvoorbeeld in een maag.',n2o:'Dit gas bevat stikstof. Waar strooien mensen stoffen met stikstof uit om planten beter te laten groeien?'};
@@ -26,7 +26,7 @@ export const GEVOLGEN=[
   {t:'De temperatuur op aarde stijgt.',uitleg:'Meer broeikasgassen houden meer warmte vast.'},
   {t:'IJs op land en zee smelt.',uitleg:'Smeltend zee-ijs versterkt de opwarming: open water neemt meer zonlicht op dan wit ijs.'},
   {t:'De zeespiegel stijgt.',uitleg:'Warm water zet uit en smeltend landijs komt in zee.'},
-  {t:'Er is vaker langdurige droogte.',uitleg:'Er valt weinig regen en er verdampt meer water door de hogere temperatuur.'},
+  {t:'In sommige gebieden neemt langdurige droogte toe.',uitleg:'Bij meer verdamping en te weinig neerslag kan droogte toenemen. De verandering verschilt per gebied.'},
 ];
 export const GEEN_GEVOLG=['Er ontstaat een gat in de ozonlaag.','Het regent overal meer zure regen.','De zon gaat feller schijnen.','De aarde gaat sneller draaien.'];
 export const MAATREGELEN=[
@@ -117,8 +117,8 @@ function l1(){
     stappen:[keuze('Kies de naam.',g.naam,[...BROEIKASGASSEN.map(x=>x.naam),'zuurstof'],{kern:true,hint:'Kijk welke atomen erin zitten: C is koolstof, H is waterstof, N is stikstof en O is zuurstof.'})]};
   if(v==='niet'){const n=kies(GEEN_BROEIKASGAS);return {tag:'broeikasgas',ask:'De lucht bestaat uit veel verschillende gassen.',big:'Welk gas is géén broeikasgas?',beeld:{modus:'model',co2:1},
     stappen:[keuze('Kies het gas dat géén broeikasgas is.',n,BROEIKASGASSEN.map(x=>x.naam),{kern:true,hint:'Een broeikasgas houdt warmte vast. Drie van deze gassen komen extra in de lucht door verbranden en landbouw.'})]};}
-  if(v==='waterdamp')return {tag:'waterdamp',ask:'Waterdamp is ook een broeikasgas.',big:'Waarom noem je waterdamp meestal niet bij het versterkte broeikaseffect?',beeld:{modus:'model',co2:1},
-    stappen:[keuze('Kies de uitleg.','Waterdamp komt vooral uit de natuur: water verdampt uit zee, meren en planten.',['Waterdamp neemt geen warmte op.','Er zit geen waterdamp in de lucht.','Waterdamp maakt de ozonlaag dunner.'],{kern:true,hint:'Het versterkte broeikaseffect gaat over gassen die de mens extra uitstoot.'})]};
+  if(v==='waterdamp')return {tag:'waterdamp',ask:'Waterdamp is ook een broeikasgas.',big:'Hoe kan waterdamp de opwarming versterken?',beeld:{modus:'model',co2:1},
+    stappen:[keuze('Kies de uitleg.','Door opwarming komt er gemiddeld meer waterdamp in de lucht. Die versterkt het broeikaseffect.',['Waterdamp neemt geen warmte op.','Er zit geen waterdamp in de lucht.','Waterdamp maakt de ozonlaag dunner.'],{kern:true,hint:'Denk aan wat er met de hoeveelheid waterdamp gebeurt als de lucht opwarmt.'})]};
   if(v==='welk')return {tag:'broeikasgas',ask:'De dampkring bevat veel verschillende gassen.',big:'Welk gas is een broeikasgas?',beeld:{modus:'model',co2:1},
     stappen:[keuze('Kies het broeikasgas.',g.naam,hussel(GEEN_BROEIKASGAS).slice(0,3),{kern:true,hint:'Denk aan de gassen die vrijkomen als je aardgas of benzine verbrandt, of die uit de landbouw komen.'}),
       keuze('Wat doet een broeikasgas?','Het absorbeert warmte die de aarde uitstraalt.',['Het absorbeert warmte die de aarde uitstraalt.','Het houdt het zonlicht tegen.','Het maakt de ozonlaag dunner.'],{hint:'Kijk in het beeld wat er met de rode golfjes (warmte) gebeurt.'})]};
@@ -161,7 +161,7 @@ function l3(){
     stappen:[keuze('Kies het antwoord.','Nee. Het gat in de ozonlaag is een ander milieuprobleem. Het broeikaseffect komt door broeikasgassen.',['Ja. Door het gat komt meer warmte binnen.','Ja. Ozon is het enige broeikasgas.','Nee. Er bestaat geen gat in de ozonlaag.'],{kern:true,hint:'De ozonlaag houdt uv-straling tegen. Broeikasgassen houden warmte (infrarood) vast.'})]};
   if(v==='oorzaak')return {tag:'gevolg',ask:'De gemiddelde temperatuur op aarde is sinds 1850 ruim 1 °C gestegen.',big:'Wat is de belangrijkste oorzaak?',beeld:{modus:'model',co2:2,stap:4},
     stappen:[keuze('Kies de oorzaak.','Er zitten meer broeikasgassen in de lucht, vooral CO₂.',['Het gat in de ozonlaag.','De aarde staat dichter bij de zon.','Er zijn meer vulkaanuitbarstingen.'],{kern:true,hint:'Sinds 1850 verbranden mensen steeds meer fossiele brandstoffen.'})]};
-  if(v==='droogte')return {tag:'gevolg',ask:'Door het versterkte broeikaseffect is er vaker langdurige droogte.',big:'Hoe komt dat?',beeld:{modus:'model',co2:2,stap:2},
+  if(v==='droogte')return {tag:'gevolg',ask:'In een gebied wordt het warmer terwijl de neerslag gelijk blijft. Droogte kan er toenemen.',big:'Hoe komt dat?',beeld:{modus:'model',co2:2,stap:2},
     stappen:[keuze('Kies de uitleg.','Door de hogere temperatuur verdampt er meer water.',['Er is minder water op aarde.','Broeikasgassen nemen het water op.','De zon schijnt minder vaak.'],{kern:true,hint:'Wat gebeurt er met water als het warmer is?'})]};
   if(v==='ijs')return {tag:'ijs',ask:'Zee-ijs op de noordpool is wit. Als het smelt, komt er donker zeewater voor in de plaats.',big:'Wat is het gevolg?',beeld:{modus:'ijs',stap:1},
     stappen:[keuze('Kies het gevolg.','Het water neemt meer zonlicht op, dus het wordt nog warmer.',['Het water neemt meer zonlicht op, dus het wordt nog warmer.','Het water weerkaatst meer zonlicht, dus het wordt kouder.','Er verandert niets.'],{kern:true,hint:'Denk aan een wit en een zwart T-shirt in de zon. Welke wordt het warmst?',na:{stap:3}})]};
