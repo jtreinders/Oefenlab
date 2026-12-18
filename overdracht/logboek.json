@@ -5108,6 +5108,26 @@
     "bewijsbestanden": []
   },
   {
+    "id": "audit-windrichting",
+    "publicatiedatum": null,
+    "titel": "Volg wind rond een drukgebied",
+    "omschrijving": "Op de weerkaart draait de wind linksom rond lage druk en rechtsom rond hoge druk. Zet het drukverschil op nul en de pijl verdwijnt.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/verdieping/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "opgelost",
+    "prs": [
+      1806
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/verdieping/beeld.js",
+      "aardrijkskunde/verdieping/model.js"
+    ]
+  },
+  {
     "id": "aardrijkskunde-onderzoeken",
     "publicatiedatum": "2026-12-13",
     "titel": "Negen aardrijkskundeproeven",
