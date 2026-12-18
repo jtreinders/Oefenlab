@@ -9477,18 +9477,19 @@
   {
     "id": "lassen-vier-praktijkfotos",
     "publicatiedatum": "2026-12-18",
-    "titel": "Bekijk vier lasmethodes in de werkplaats",
-    "omschrijving": "Herken de lastoorts, lasstaaf, beklede elektrode en puntlasmachine op echte foto’s bij de uitleg.",
+    "titel": "Bekijk lasmethodes en onderzoek lasfouten",
+    "omschrijving": "Herken de lastoorts, lasstaaf, beklede elektrode en puntlasmachine op echte foto’s bij de uitleg. Bij Minder hulp geeft een hint richting bij het onderzoeken van een fout in de lasnaad.",
     "vak": "techniek",
     "lab": "techniek/laslab/",
     "onderdeel": null,
     "url": null,
     "type": "verbeterd",
     "prs": [
-      1804
+      1804,
+      1818
     ],
     "status": "gepubliceerd",
-    "publicatiebewijs": "Git-versie b0994aaafde5d62789f29dfbe68649d13da1f42c, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "publicatiebewijs": "Git-versie b0994aaafde5d62789f29dfbe68649d13da1f42c, live manifest en bestandsinhoud op beide adressen gecontroleerd. Aanvulling lasfouten: Git-versie ed0e89422efb770913c8a9cf81d73fd15314e10e, live manifest en bestandsinhoud op beide adressen gecontroleerd. Automatische publicatie 50367812970.",
     "bewijsbestanden": []
   },
   {
@@ -9717,7 +9718,7 @@
   },
   {
     "id": "techniek2-integratie",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-18",
     "titel": "Gerichte feedback bij rekenen in Techniek",
     "omschrijving": "Krijg een aanwijzing als je eenheden verwisselt, een omrekenfactor mist of een verkeerd teken gebruikt.",
     "vak": "techniek",
@@ -9728,37 +9729,13 @@
     "prs": [
       1818
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "techniek/oefenen/getal.js",
-      "techniek/oefenen/motor.js",
-      "techniek/hydraulieklab/index.html"
-    ]
-  },
-  {
-    "id": "techniek2-lashint",
-    "publicatiedatum": null,
-    "titel": "Hint bij lasfouten",
-    "omschrijving": "Bij Minder hulp helpt de hint je gericht naar de lasnaad te kijken en zelf te bedenken waar het misging.",
-    "vak": "techniek",
-    "lab": "techniek/laslab/",
-    "onderdeel": null,
-    "url": null,
-    "type": "verbeterd",
-    "prs": [
-      1818
-    ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "techniek/laslab/index.html",
-      "techniek/laslab/kern.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie ed0e89422efb770913c8a9cf81d73fd15314e10e, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "techniek2-procesindustrie",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-18",
     "titel": "Vind de storing in een filterpers",
     "omschrijving": "Kies een meting, herstel de filterpers en controleer het debiet. Op je telefoon staan de namen van de onderdelen bij de nummers uit de tekening.",
     "vak": "techniek",
@@ -9769,17 +9746,13 @@
     "prs": [
       1820
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "techniek/procesindustrielab/index.html",
-      "techniek/procesindustrielab/filterdiagnose.js",
-      "techniek/procesindustrielab/beeld.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie ed0e89422efb770913c8a9cf81d73fd15314e10e, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "techniek2-robotica",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-18",
     "titel": "Robotarm bedienen op Basis",
     "omschrijving": "Oefen met draaien op hoogte en met gecontroleerd neerzetten. De meetwaarden bij Robotarm bedienen passen bij het gekozen niveau.",
     "vak": "techniek",
@@ -9790,16 +9763,13 @@
     "prs": [
       1821
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "techniek/roboticalab/app.js",
-      "techniek/roboticalab/oefenvragen.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie ed0e89422efb770913c8a9cf81d73fd15314e10e, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "techniek2-sensoren",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-18",
     "titel": "Meten en vergelijken met sensoren",
     "omschrijving": "Onderzoek acht verbanden, bijvoorbeeld tussen pomptoerental en persdruk. Vul je eigen meettabel in en gebruik de grafiek voor je conclusie.",
     "vak": "techniek",
@@ -9810,16 +9780,13 @@
     "prs": [
       1819
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "techniek/industriele-meettechniek/index.html",
-      "techniek/industriele-meettechniek/onderzoek.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie ed0e89422efb770913c8a9cf81d73fd15314e10e, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "techniek2-mechanismen",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-18",
     "titel": "Meet aan een lager en een vliegwiel",
     "omschrijving": "Onderzoek smeerfilm en toerentalvariatie. Reken aan de afgebeelde mechanismen en diagnoseer een lager aan de hand van trillingspieken.",
     "vak": "techniek",
@@ -9830,16 +9797,13 @@
     "prs": [
       1822
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "techniek/mechanismenlab/modules.js",
-      "techniek/mechanismenlab/oefenvragen.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie ed0e89422efb770913c8a9cf81d73fd15314e10e, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "techniek2-elektromotor",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-18",
     "titel": "Meet de stroom bij een zwaardere motorlast",
     "omschrijving": "Verander de belasting op de as en meet de stroom bij dezelfde voedingsspanning.",
     "vak": "techniek",
@@ -9850,16 +9814,13 @@
     "prs": [
       1822
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "techniek/elektromotorlab/model.js",
-      "techniek/elektromotorlab/app.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie ed0e89422efb770913c8a9cf81d73fd15314e10e, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "techniek2-stroming",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-18",
     "titel": "Meten aan een pomp",
     "omschrijving": "Onderzoek de invloed van toerental, leidingweerstand en watertemperatuur. Gebruik je meetreeks om het werkpunt en de kans op dampvorming te verklaren.",
     "vak": "techniek",
@@ -9870,15 +9831,13 @@
     "prs": [
       1823
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "techniek/pompenlab/modules.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie ed0e89422efb770913c8a9cf81d73fd15314e10e, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "techniek2-perslucht",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-18",
     "titel": "Meten aan perslucht",
     "omschrijving": "Bekijk hoeveel lucht de compressor aanzuigt bij verschillende toerentallen en meet hoeveel kracht een cilinder levert bij verschillende drukken.",
     "vak": "techniek",
@@ -9889,15 +9848,13 @@
     "prs": [
       1823
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "techniek/pneumatieklab/modules.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie ed0e89422efb770913c8a9cf81d73fd15314e10e, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "techniek2-turbines",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-18",
     "titel": "Elektrisch vermogen en warmte meten",
     "omschrijving": "Onderzoek hoe stoommassastroom het vermogen beïnvloedt en waar de warmtewisselaar zijn grens bereikt.",
     "vak": "techniek",
@@ -9908,15 +9865,13 @@
     "prs": [
       1823
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "techniek/turbinelab/modules.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie ed0e89422efb770913c8a9cf81d73fd15314e10e, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "techniek2-hydrauliek",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-18",
     "titel": "Onderzoek het overdrukventiel",
     "omschrijving": "Vergelijk de druk bij vijf lasten aan een hefplatform en ontdek wanneer het overdrukventiel de druk begrenst.",
     "vak": "techniek",
@@ -9927,15 +9882,13 @@
     "prs": [
       1823
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "techniek/hydraulieklab/index.html"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie ed0e89422efb770913c8a9cf81d73fd15314e10e, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "techniek2-warmtepomp",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-18",
     "titel": "Onderzoek de invloed van de buitentemperatuur",
     "omschrijving": "Houd de temperatuur van het verwarmingswater gelijk en meet wat er met de ideale COP gebeurt.",
     "vak": "techniek",
@@ -9946,15 +9899,13 @@
     "prs": [
       1823
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "techniek/warmtepomplab/index.html"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie ed0e89422efb770913c8a9cf81d73fd15314e10e, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "techniek2-verspaning",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-18",
     "titel": "Onderzoek draaien en frezen",
     "omschrijving": "Meet de invloed van diameter op snijsnelheid en van het aantal freestanden op voedingssnelheid.",
     "vak": "techniek",
@@ -9965,15 +9916,13 @@
     "prs": [
       1824
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "techniek/verspaningslab/modules.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie ed0e89422efb770913c8a9cf81d73fd15314e10e, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "techniek2-fabricage",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-18",
     "titel": "Meet het materiaalverbruik bij 3D-printen",
     "omschrijving": "Verander de binnenvulling en vergelijk het materiaalvolume voor hetzelfde onderdeel.",
     "vak": "techniek",
@@ -9984,15 +9933,13 @@
     "prs": [
       1824
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "techniek/fabricagelab/modules.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie ed0e89422efb770913c8a9cf81d73fd15314e10e, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "techniek2-productie",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-18",
     "titel": "Meet wat een sneller station oplevert",
     "omschrijving": "Vergelijk aantallen goede producten na dezelfde meettijd. Zoek wanneer het volgende station sneller maken geen extra producten oplevert.",
     "vak": "techniek",
@@ -10003,15 +9950,13 @@
     "prs": [
       1824
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "techniek/productielab/modules.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie ed0e89422efb770913c8a9cf81d73fd15314e10e, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "techniek2-elektronica",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-18",
     "titel": "Onderzoek spanning en rimpel",
     "omschrijving": "Meet de invloed van een condensator, pulsduur en schakelfrequentie. Zet je metingen in een tabel en vergelijk de grafieken.",
     "vak": "techniek",
@@ -10022,11 +9967,8 @@
     "prs": [
       1825
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "techniek/vermogenselektronicalab/lessen.js",
-      "techniek/vermogenselektronicalab/app.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie ed0e89422efb770913c8a9cf81d73fd15314e10e, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   }
 ]
