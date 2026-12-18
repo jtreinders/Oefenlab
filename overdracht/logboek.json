@@ -4421,6 +4421,45 @@
     "bewijsbestanden": []
   },
   {
+    "id": "audit-osmose",
+    "publicatiedatum": null,
+    "titel": "Volg osmose tot het evenwicht",
+    "omschrijving": "De pijlen en het celvolume komen tegelijk tot evenwicht. Als een cel barst, toont de membraanweergave de gebarsten cel.",
+    "vak": "biologie",
+    "lab": "biologie/osmose/osmoselab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "opgelost",
+    "prs": [
+      1807
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/osmose/model.js",
+      "biologie/osmose/beeld.js"
+    ]
+  },
+  {
+    "id": "audit-fotosynthese",
+    "publicatiedatum": null,
+    "titel": "Vergelijk gaswisseling bij genoeg en weinig licht",
+    "omschrijving": "De uitleg en de vragen laten zien dat een blad bij genoeg licht netto zuurstof afgeeft. Bij weinig licht kan het blad juist netto zuurstof opnemen.",
+    "vak": "biologie",
+    "lab": "biologie/fotosynthese/fotosyntheselab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "opgelost",
+    "prs": [
+      1807
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "biologie/fotosynthese/fotosynthese.js"
+    ]
+  },
+  {
     "id": "osmoselab-nieuw",
     "publicatiedatum": "2026-12-13",
     "titel": "Onderzoek osmose in cellen",
