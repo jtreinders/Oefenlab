@@ -247,7 +247,11 @@ function lab(module,{controls,stage,meter,status,actions,plots}){
     celInBeeld=Boolean(s.cell);
     paint();
     status.textContent='';
-    oefenReadings(meter,module.model?metricEntries(module,ov.params,ov.t):[],ov.dek,ov.markeer);
+    let metingen = module.model ? metricEntries(module, ov.params, ov.t) : [];
+    if (basis && module.id === 'bedienen') {
+      metingen = metingen.filter(([naam]) => !['X-positie', 'Y-positie'].includes(naam));
+    }
+    oefenReadings(meter, metingen, ov.dek, ov.markeer);
   }
   let mode='vrij';
   if(module.id==='programmeren'){

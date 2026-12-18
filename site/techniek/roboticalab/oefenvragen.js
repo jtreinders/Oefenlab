@@ -140,6 +140,37 @@ const pakVolgorde = {
   })
 };
 
+const draaiOpHoogte = {
+  id: 'draai-op-hoogte', stap: 'voorspel', niveau: 0,
+  maak: () => {
+    const voor = missie(-35, 60, true), na = missie(15, 60, true);
+    const hoogte = cm(tcpBij(voor.base, voor.shoulder)[2]);
+    return {
+      vraag: 'De grijper houdt een blokje vast. Je draait alleen de voet van de robot. De schouder en elleboog blijven staan.',
+      groot: 'Wat gebeurt er met de hoogte van het blokje?',
+      params: voor, dek: ['Hoogte grijper'],
+      na: {params: na, tekst: `De grijper staat nog op ${f(hoogte, 0)} cm boven de vloer.`, markeer: 'Hoogte grijper'},
+      stappen: [keuzeStap('Voorspel de hoogte', 'Kijk om welke as de voet draait.', 'De hoogte blijft gelijk', [
+        ['Het blokje gaat omhoog', 'De voet draait om een verticale as. Zoek een gewricht waarmee de arm ook kan kantelen.'],
+        ['Het blokje gaat omlaag', 'De schouder en elleboog houden dezelfde hoek. Kijk wat de voet wel verplaatst.']
+      ], {hint: 'Vergelijk deze beweging met draaien op een draaistoel.'})]
+    };
+  }
+};
+const handLos = {
+  id: 'grijper-loslaten', stap: 'kijk', niveau: 0,
+  maak: () => ({
+    vraag: 'De robot heeft het onderdeel naar de andere kant gebracht. In het beeld hangt de gesloten grijper nog hoog boven de afleverplek.',
+    groot: 'Hoe leg je het onderdeel neer?',
+    params: missie(BAND_BASIS, 65, true),
+    stappen: [keuzeStap('Kies de handeling', 'Leg het onderdeel neer zonder het te laten vallen.',
+      'Laat de grijper zakken en open hem pas bij de tafel', [
+        ['Doe de grijper direct open', 'Er is nog ruimte tussen het onderdeel en de tafel. Het onderdeel zou vallen.'],
+        ['Draai de basis verder en open de grijper', 'De basis verandert de horizontale plek. Kijk waar de afleverplek ligt.']
+      ], {hint: 'Zoek de afstand tussen het blokje en het vlak waarop het moet komen.'})]
+  })
+};
+
 // ---------- inverse kinematica ----------
 const doelpunt = [range('x', 'Doel X', 'cm', 81, 30, 100, 2), range('y', 'Doel Y', 'cm', -22, -60, 60, 2), range('z', 'Doel Z', 'cm', 68, 20, 120, 2)];
 const inversModel = p => ({p, res: inverse([p.x / 100, p.y / 100, p.z / 100])});
@@ -481,7 +512,7 @@ const programmaVragen = [
 export const oefenvragen = {
   typen: {inputs: [choice('type', 'Robottype', TYPEN, types.six.name)], model: typeModel, metrics: typeMeting,
     cfg: {vragen: [...Object.keys(types).map(herkenType), ...Object.keys(types).map(telAssen)]}},
-  bedienen: {inputs: gewrichten, model: armModel, metrics: armMeting, cfg: {uitsluiten: ['Hoek onderarm'], reken: [rekenHoek], vragen: [welkGewricht, pakMissie, pakBotsing, pakVolgorde]}},
+  bedienen: {inputs: gewrichten, model: armModel, metrics: armMeting, cfg: {uitsluiten: ['Hoek onderarm', 'X-positie', 'Y-positie'], reken: [rekenHoek], vragen: [welkGewricht, pakMissie, pakBotsing, pakVolgorde, draaiOpHoogte, handLos]}},
   direct: {inputs: gewrichten, model: armModel, metrics: armMeting, cfg: {reken: [rekenHoek, rekenReik, rekenHoogte]}},
   inverse: {inputs: doelpunt, model: inversModel, metrics: inversMeting, cfg: {reken: [{
     id: 'horizontaal', niveau: 1, doel: 'Horizontale afstand', eenheid: 'cm', digits: 0, gegeven: ['x', 'y'],
