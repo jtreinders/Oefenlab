@@ -9318,5 +9318,66 @@
     "bewijsbestanden": [
       "aardrijkskunde/bevolkingslab/start.js"
     ]
+  },
+  {
+    "id": "techniek2-integratie",
+    "publicatiedatum": null,
+    "titel": "Gerichte feedback bij rekenen in Techniek",
+    "omschrijving": "Krijg een aanwijzing als je eenheden verwisselt, een omrekenfactor mist of een verkeerd teken gebruikt.",
+    "vak": "techniek",
+    "lab": null,
+    "onderdeel": "Techniek",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1818
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/oefenen/getal.js",
+      "techniek/oefenen/motor.js",
+      "techniek/hydraulieklab/index.html"
+    ]
+  },
+  {
+    "id": "techniek2-lashint",
+    "publicatiedatum": null,
+    "titel": "Hint bij lasfouten",
+    "omschrijving": "Bij Minder hulp helpt de hint je gericht naar de lasnaad te kijken en zelf te bedenken waar het misging.",
+    "vak": "techniek",
+    "lab": "techniek/laslab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1818
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/laslab/index.html",
+      "techniek/laslab/kern.js"
+    ]
+  },
+  {
+    "id": "techniek2-elektronica",
+    "publicatiedatum": null,
+    "titel": "Onderzoek spanning en rimpel",
+    "omschrijving": "Meet de invloed van een condensator, pulsduur en schakelfrequentie. Zet je metingen in een tabel en vergelijk de grafieken.",
+    "vak": "techniek",
+    "lab": "techniek/vermogenselektronicalab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1825
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/vermogenselektronicalab/lessen.js",
+      "techniek/vermogenselektronicalab/app.js"
+    ]
   }
 ]
