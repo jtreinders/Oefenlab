@@ -160,3 +160,16 @@ test('Vermoeiing: buigspanning volgt d⁻³ en een kerf verkort de levensduur bi
   nabij(gekerfd.amplitude,1.6*s.amplitude);
   assert.ok(s.geldig && gekerfd.geldig && gekerfd.logN<s.logN);
 });
+
+test('nieuwe mechanismeberekeningen komen overeen met de meetwaarden in het model', async () => {
+  const {modules} = await import('../../site/techniek/mechanismenlab/modules.js');
+  const {maakVraag, maakRng, sjablonen, metingen} = await import('../../site/techniek/oefenen/motor.js');
+  for (const module of modules.filter(m => m.oefenen?.reken?.length)) {
+    for (const template of sjablonen(module).filter(s => s.soort === 'reken')) {
+      const vraag = maakVraag(module, template.id, 0, maakRng(84));
+      const stap = vraag.stappen.at(-1);
+      const meting = metingen(module, vraag.params, vraag.t).get(vraag.na.markeer);
+      assert.ok(Math.abs(stap.antwoord - meting.value) < 1e-8, template.id);
+    }
+  }
+});

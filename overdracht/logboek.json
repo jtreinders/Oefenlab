@@ -9797,5 +9797,45 @@
       "techniek/industriele-meettechniek/index.html",
       "techniek/industriele-meettechniek/onderzoek.js"
     ]
+  },
+  {
+    "id": "techniek2-mechanismen",
+    "publicatiedatum": null,
+    "titel": "Meet aan een lager en een vliegwiel",
+    "omschrijving": "Onderzoek smeerfilm en toerentalvariatie. Reken aan de afgebeelde mechanismen en diagnoseer een lager aan de hand van trillingspieken.",
+    "vak": "techniek",
+    "lab": "techniek/mechanismenlab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1822
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/mechanismenlab/modules.js",
+      "techniek/mechanismenlab/oefenvragen.js"
+    ]
+  },
+  {
+    "id": "techniek2-elektromotor",
+    "publicatiedatum": null,
+    "titel": "Meet de stroom bij een zwaardere motorlast",
+    "omschrijving": "Verander de belasting op de as en meet de stroom bij dezelfde voedingsspanning.",
+    "vak": "techniek",
+    "lab": "techniek/elektromotorlab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1822
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/elektromotorlab/model.js",
+      "techniek/elektromotorlab/app.js"
+    ]
   }
 ]
