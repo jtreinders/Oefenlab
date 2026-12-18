@@ -91,6 +91,7 @@ export const oefenvragen = {
   'module-id': {
     tijd: 7,                    // modeltijd waarop vragen gesteld worden (standaard: laatste uitlegstap)
     uitsluiten: ['Modeltijd'],  // meetwaarden of schuiven die niet in vragen mogen ("Fase" valt altijd weg)
+    meetniveaus: {'X-positie': 1}, // optioneel: vanaf welk onderwijsniveau een gegenereerde vraag over deze meting meedoet
     metingen: ['Debiet', 'Opvoerhoogte'], // optioneel: alleen deze meetwaarden (scheelt rekentijd bij zware modellen)
     vast: ['aanvoer'],          // schuiven die niet willekeurig mogen variëren
     waarom: {'n:Debiet': 'Uitleg na een goede voorspelling.'},   // veld-id:meetwaarde

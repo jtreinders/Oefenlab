@@ -36,8 +36,8 @@ export function getalGoed(stap, waarde) {
 }
 
 // Roep dit na het nakijken aan. De tekst beschrijft het patroon in het antwoord.
-export function getalDenkfout({antwoord, eenheid, kelvin, denkfouten}, waarde) {
-  if (!Number.isFinite(waarde) || !Number.isFinite(antwoord) || antwoord === 0 || waarde === 0) return '';
+export function getalDenkfout({antwoord, eenheid, kelvin, denkfouten, digits = 2}, waarde) {
+  if (!Number.isFinite(waarde) || !Number.isFinite(antwoord) || antwoord === 0) return '';
   const nabij = doel => Math.abs(waarde - doel) <= Math.abs(doel) * 0.02;
   const fout = denkfouten?.find(([doel]) => Number.isFinite(doel) && nabij(doel));
   if (fout) return fout[1];
@@ -53,6 +53,9 @@ export function getalDenkfout({antwoord, eenheid, kelvin, denkfouten}, waarde) {
         : eenheid ? `Controleer of je naar ${eenheid} hebt omgerekend.` : 'Controleer de eenheden en schaalfactoren.';
       return `Je antwoord is ongeveer ${factor} keer te ${richting}. ${omzetting}`;
     }
+  }
+  for (let d = 0; d < Math.min(6, digits); d++) {
+    if (Number(antwoord.toFixed(d)) === waarde) return 'Je hebt te grof afgerond. Houd meer cijfers aan tot het einde van de berekening.';
   }
   return '';
 }
