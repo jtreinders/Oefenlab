@@ -23,6 +23,10 @@
 .status td:first-child{color:var(--muted);width:45%}
 .status td{font-variant-numeric:tabular-nums}
 .fasenaam{font-weight:700;color:var(--vak)}
+.laspraktijk{margin:12px 0 0}
+.laspraktijk img{display:block;width:auto;height:auto;max-width:100%;max-height:360px;border-radius:6px}
+.laspraktijk figcaption{margin-top:8px;line-height:1.4}
+.laspraktijk small{display:block;margin-top:4px}
 .uitleg-opg{margin-top:10px}
 .mtxt{font-family:'Atkinson Hyperlegible',sans-serif}
 .tabelvak{overflow-x:auto;max-width:100%}
@@ -298,25 +302,70 @@ function renderVrij(){
 const WALK=[
   {t:'1. Wat is lassen?',m:'mag',p:'Bij <b>lassen</b> maak je twee stukken metaal op de naad zo heet dat ze smelten en samenvloeien. Na het stollen zijn ze één geheel. Vaak voeg je extra metaal toe: het <b>toevoegmateriaal</b>. Het gesmolten metaal heet het <b>smeltbad</b>, de gestolde las de <b>lasrups</b>.'},
   {t:'2. De stroomkring',m:'mag',namen:true,p:'Bij <b>booglassen</b> loopt een grote stroom van het lasapparaat via de toorts, door een <b>lasboog</b> naar het werkstuk, en via de <b>massaklem</b> terug. De boog is duizenden graden heet. Hij geeft fel licht en <b>uv-straling</b>.'},
-  {t:'3. MIG/MAG-lassen',m:'mag',namen:true,p:'Een <b>draad</b> komt automatisch uit de toorts en smelt af. Een <b>beschermgas</b> uit een gasfles houdt de lucht weg. MAG gebruikt een actief gas (met CO₂) voor staal, MIG een inert gas (argon) voor bijvoorbeeld aluminium. Snel en veel gebruikt in de werkplaats.'},
-  {t:'4. TIG-lassen',m:'tig',namen:true,p:'Een <b>wolfraamelektrode</b> smelt niet af. Met de andere hand voeg je een <b>lasstaaf</b> toe. <b>Argon</b> beschermt het smeltbad. Langzaam, maar heel netjes en precies: voor rvs, aluminium en dunne plaat.'},
-  {t:'5. Elektrodelassen (BMBE)',m:'bmbe',namen:true,p:'BMBE betekent: booglassen met beklede elektrode. De <b>bekleding</b> verbrandt en maakt gas en <b>slak</b>. Die beschermen de las. Geen gasfles nodig, dus ook buiten goed te gebruiken. Na het lassen tik je de slak eraf.'},
+  {t:'3. MIG/MAG-lassen',m:'mag',namen:true,p:'Een <b>draad</b> komt automatisch uit de toorts en smelt af. Een <b>beschermgas</b> uit een gasfles houdt de lucht weg. MAG gebruikt een actief gas (met CO₂) voor staal, MIG een inert gas (argon) voor bijvoorbeeld aluminium. Snel en veel gebruikt in de werkplaats.',foto:{
+      "file": "mig-mag-werkplaats.webp",
+      "width": 640,
+      "height": 960,
+      "alt": "Een lasser met helm houdt een toorts tegen een uitlaat. Bij de toorts zie je vonken.",
+      "caption": "De lasser gebruikt één toorts bij de uitlaat. De draad komt uit de toorts.",
+      "author": "Weldscientist",
+      "source": "https://commons.wikimedia.org/wiki/File:Gas_Metal_Arc_Welding_(Mig).jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  }},
+  {t:'4. TIG-lassen',m:'tig',namen:true,p:'Een <b>wolfraamelektrode</b> smelt niet af. Met de andere hand voeg je een <b>lasstaaf</b> toe. <b>Argon</b> beschermt het smeltbad. Langzaam, maar heel netjes en precies: voor rvs, aluminium en dunne plaat.',foto:{
+      "file": "tig-toorts-en-lasstaaf.webp",
+      "width": 960,
+      "height": 676,
+      "alt": "Een lasser houdt de toorts met één hand vast; de andere hand voert een dunne lasstaaf naar de naad.",
+      "caption": "Zie je de twee handen? De lasser houdt de TIG-toorts vast en stuurt de dunne lasstaaf met de andere hand.",
+      "author": "Stephanie Serrano, U.S. Air Force",
+      "source": "https://commons.wikimedia.org/wiki/File:Aircraft_metals_technology_151119-F-EX759-054.jpg",
+      "license": "Publiek domein",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  }},
+  {t:'5. Elektrodelassen (BMBE)',m:'bmbe',namen:true,p:'BMBE betekent: booglassen met beklede elektrode. De <b>bekleding</b> verbrandt en maakt gas en <b>slak</b>. Die beschermen de las. Geen gasfles nodig, dus ook buiten goed te gebruiken. Na het lassen tik je de slak eraf.',foto:{
+      "file": "beklede-elektrode-bij-buis.webp",
+      "width": 614,
+      "height": 495,
+      "alt": "Een lasser houdt een lange elektrode in een houder. De heldere boog zit aan het uiteinde van de elektrode bij de buis.",
+      "caption": "Volg de lange elektrode van de houder tot aan de boog op de buis. De elektrode wordt tijdens het lassen korter.",
+      "author": "Mgschuler",
+      "source": "https://commons.wikimedia.org/wiki/File:SMAW.jpg",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+  }},
   {t:'6. Plus of min?',m:'tig',namen:true,p:'Het lasapparaat heeft een <b>+</b> en een <b>−</b> aansluiting. Bij <b>MAG</b> zit de toorts aan de +: de draad smelt dan goed af. Bij <b>TIG</b> zit de toorts aan de −: zo blijft de wolfraamelektrode koel en wordt het werkstuk heet. Bij <b>BMBE</b> staat op de doos van de elektroden welke pool je gebruikt; basische elektroden las je meestal aan de +. Aluminium TIG-las je met <b>wisselstroom</b>: die breekt de oxidehuid open.'},
   {t:'7. Welk gas?',m:'mag',namen:true,p:'Het <b>beschermgas</b> hangt af van het metaal. Staal: <b>menggas</b> (argon met 18% CO₂) of zuiver CO₂: dat is MAG. Roestvast staal: argon met een beetje CO₂ of zuurstof. Aluminium: zuiver <b>argon</b>, dat is MIG. Bij TIG gebruik je altijd argon. Op de fles zit een <b>drukregelaar</b>: daarmee stel je de gasstroom in. Vuistregel bij MAG: 8 tot 10 liter per minuut bij een korte boog (kortsluitboog), 14 tot 16 liter per minuut bij een lange, open boog.'},
   {t:'8. Lasnaden en posities',m:'mag',namen:true,p:'Platen kun je op verschillende manieren verbinden. <b>Stompe naad</b>: kant tegen kant. Bij dikke plaat slijp je eerst een <b>V-naad</b> zodat je tot onderin kunt lassen. <b>Hoeknaad</b>: twee platen haaks op elkaar. <b>Overlapnaad</b>: platen over elkaar. Lassen <b>onder de hand</b> (plaat plat, PA) is het makkelijkst. Verticaal (PF omhoog) en <b>boven het hoofd</b> (PE) zijn moeilijker: het smeltbad wil naar beneden lopen.'},
   {t:'9. Duwend of trekkend',m:'mag',p:'Je kunt de toorts iets schuin houden. <b>Stekend</b> of duwend (de toorts wijst in de lasrichting): een vlakke, brede rups met weinig inbranding. Goed voor dunne plaat. <b>Trekkend</b> (de toorts wijst naar de rups): diepere inbranding en een hogere rups. Bij BMBE las je trekkend, zodat de slak niet voor het smeltbad uit loopt.'},
   {t:'10. De warmte-inbreng',m:'mag',p:'Hoeveel warmte komt er per millimeter las? <span class="formule">Q = k · U · I : v</span>. U is de spanning, I de stroom, v de lassnelheid en k het <b>thermisch rendement</b> (0,8 bij MAG en BMBE, 0,6 bij TIG). Te weinig warmte: geen binding. Te veel: doorbranden en vervormen. Probeer het in Vrij proberen.'},
-  {t:'11. Puntlassen',m:'punt',namen:true,p:'Bij <b>puntlassen</b> knijpen twee <b>koperen elektroden</b> twee platen samen. Een heel grote stroom loopt een fractie van een seconde. Door de weerstand tussen de platen ontstaat warmte: <span class="formule">Q = I² · R · t</span>. Er ontstaat een <b>lasklont</b>. Autofabrieken gebruiken dit met robots.'},
+  {t:'11. Puntlassen',m:'punt',namen:true,p:'Bij <b>puntlassen</b> knijpen twee <b>koperen elektroden</b> twee platen samen. Een heel grote stroom loopt een fractie van een seconde. Door de weerstand tussen de platen ontstaat warmte: <span class="formule">Q = I² · R · t</span>. Er ontstaat een <b>lasklont</b>. Autofabrieken gebruiken dit met robots.',foto:{
+      "file": "puntlasmachine-werkplaats.webp",
+      "width": 721,
+      "height": 960,
+      "alt": "Een oranje puntlasmachine met twee armen boven elkaar. Aan de uiteinden zitten de elektroden.",
+      "caption": "De twee armen brengen de elektroden naar elkaar toe. Het metaal komt tussen de punten.",
+      "author": "S.J. de Waard",
+      "source": "https://commons.wikimedia.org/wiki/File:ONC_Zoetermeer_Puntlasmachine.jpg",
+      "license": "CC BY-SA 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/"
+  }},
   {t:'12. Veilig lassen',m:'mag',p:'Draag een <b>lashelm</b> met een donker filter en bedek je huid: uv-straling verbrandt ogen en huid. Zuig de <b>lasrook</b> af. Haal alles weg wat kan branden en zet een blusmiddel klaar. Zet de <b>massaklem</b> goed vast, dicht bij de las. Zet <b>gasflessen</b> rechtop vast met een ketting.'},
 ];
 let W=0,walkTimer=null;
 function zetWalkBeeld(){const w=WALK[W];A.m=w.m;A.inst=std();A.namen=!!w.namen;A.waarden=true;A.markeer=w.markeer||null;A.verberg=false;zetSpelen(!MINDER);
   caption(w.t.replace(/^\d+\.\s*/,''),w.p.replace(/<[^>]+>/g,'').split('. ')[0]+'.');syncChips();legenda();}
 function renderUitleg(){
-  const w=WALK[W];
+  const w=WALK[W], foto=w.foto;
+  const praktijk=foto ? `<figure class="laspraktijk">
+    <img src="beelden/${foto.file}" width="${foto.width}" height="${foto.height}" alt="${foto.alt}" decoding="async">
+    <figcaption>${foto.caption}<small><a href="${foto.source}">${foto.author}</a>
+    · <a href="${foto.licenseUrl}">${foto.license}</a> · verkleind.</small></figcaption>
+  </figure>` : '';
   $('#left').innerHTML=`<section class="card walk"><h2>Stap voor stap</h2>
     <div class="wprog">Stap ${W+1} van ${WALK.length}<span class="wdots">${WALK.map((_,i)=>`<button type="button" aria-label="Stap ${i+1}" class="${i<W?'done':''} ${i===W?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
-    <div class="wstep"><h3>${w.t}</h3><p>${w.p}</p></div>
+    <div class="wstep"><h3>${w.t}</h3><p>${w.p}</p>${praktijk}</div>
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${W===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W===WALK.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">▶ Speel alles af</button></div></section>
     <section class="card"><h2>Samengevat</h2>
       <table class="telling"><thead><tr><th>Wat</th><th>Formule</th></tr></thead><tbody>
