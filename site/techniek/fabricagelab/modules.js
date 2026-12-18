@@ -93,3 +93,15 @@ export const modules=definitie.map(item=>les(item,vragen[item.id]));
 modules.splice(modules.findIndex(module=>module.id==='fdm'),0,straalmodule,verbindingModule);
 // Oefenen op het model (zie ../oefenen/LEESMIJ.md).
 modules.forEach(module=>{module.oefenen=oefenvragen[module.id]??module.oefenen;});
+
+const onderzoek = {
+  "fdm": {
+    vraag: "Wat doet het percentage invulling met de hoeveelheid printmateriaal?",
+    invoer: "infill", uitvoer: "Materiaalvolume", punten: [0, 20, 40, 60, 80],
+    constant: "Print hetzelfde liggende onderdeel met dezelfde laagdikte, buitenwand en nozzle.",
+    tijd: 6, weergave: "Infill"
+  }
+};
+for (const module of modules) {
+  if (onderzoek[module.id]) module.onderzoek = onderzoek[module.id];
+}
