@@ -49,6 +49,10 @@ h2[tabindex="-1"]:focus-visible { outline-offset: 4px; }
   #meting { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 .kaartpaneel { padding: 8px 12px 0; background: #f5faf9; }
+.kaartkop { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 8px; margin-bottom: 6px; }
+.kaartkop h2 { margin: 0; }
+#kaartzoom { min-height: 44px; }
+#kaartzoom[hidden], .kaartpunt[hidden] { display: none; }
 .kaartvak { position: relative; }
 #kaart { display: block; width: 100%; }
 .kaartlabels text { paint-order: stroke; stroke: #f4f4e8; stroke-width: 2.8px; stroke-linejoin: round; }
@@ -101,3 +105,8 @@ h2[tabindex="-1"]:focus-visible { outline-offset: 4px; }
 @media (max-width: 520px) {
   .kaartlabels { display: none; }
 }
+
+.praktijkfoto{margin:12px 0 0}
+.praktijkfoto img{display:block;width:100%;height:auto;max-height:360px;object-fit:contain;object-position:left;border-radius:6px}
+.praktijkfoto figcaption{margin-top:8px;line-height:1.4}
+.praktijkfoto small{display:block;margin-top:4px}
