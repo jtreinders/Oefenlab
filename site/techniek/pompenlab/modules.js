@@ -100,3 +100,27 @@ export const modules = [
   }
 ];
 modules.forEach((module,index)=>{module.questions=questions[index];module.calculate=pumpCalculations[module.id];module.oefenen=oefenvragen[module.id];});
+
+const onderzoek = {
+  "centrifugaalpomp": {
+    vraag: "Wat doet het debiet als de waaier sneller draait?",
+    invoer: "n", uitvoer: "Debiet", punten: [700, 1000, 1300, 1600, 1900],
+    constant: "De pomp, de waaierdiameter, de vloeistof en de leidingweerstand blijven gelijk.",
+    tijd: 0.45, weergave: "Snelheid"
+  },
+  "cavitatie": {
+    vraag: "Wat doet verwarmen van het water met de beschikbare zuighoogte boven de dampdruk?",
+    invoer: "temp", uitvoer: "NPSH beschikbaar", punten: [10, 25, 40, 55, 70],
+    constant: "Houd het toerental, de zuigdruk van 105 kPa absoluut en de zuigleiding gelijk. Vergelijk je meetreeks met de dampvorming in de doorsnede.",
+    tijd: 0.8, weergave: "Druk", vast: {suction: 105}
+  },
+  "pompkarakteristieken": {
+    vraag: "Hoe verandert het werkpunt als de weerstand van de leiding groter wordt?",
+    invoer: "k", uitvoer: "Debiet", punten: [0.01, 0.02, 0.04, 0.06, 0.09],
+    constant: "Gebruik één pomp op hetzelfde toerental. De pomp zelf blijft gelijk.",
+    tijd: 0.5, weergave: "Opvoerhoogte"
+  }
+};
+for (const module of modules) {
+  if (onderzoek[module.id]) module.onderzoek = onderzoek[module.id];
+}

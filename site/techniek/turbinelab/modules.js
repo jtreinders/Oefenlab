@@ -111,3 +111,21 @@ export const modules = [
 modules.forEach((module,index)=>{module.questions=questions[index];module.calculate=turbineCalculations[module.id];module.oefenen=oefenvragen[module.id];});
 
 modules.push(wkkModule);
+
+const onderzoek = {
+  "stoomturbine": {
+    vraag: "Hoe verandert het elektrisch vermogen als er per seconde meer stoom door de turbine gaat?",
+    invoer: "flow", uitvoer: "Elektrisch vermogen", punten: [6, 12, 18, 24, 30],
+    constant: "Houd de inlaatdruk, uitlaatdruk en inlaattemperatuur gelijk.",
+    tijd: 0.4
+  },
+  "wkk": {
+    vraag: "Reageert de afgegeven warmte steeds even sterk als de warmtevraag groter wordt?",
+    invoer: "vraag", uitvoer: "Afgenomen warmte", punten: [4, 12, 24, 40, 60],
+    constant: "Gebruik dezelfde turbinebelasting en een schone warmtewisselaar. Houd de retourtemperatuur gelijk.",
+    tijd: 0.8, weergave: "Doorsnede"
+  }
+};
+for (const module of modules) {
+  if (onderzoek[module.id]) module.onderzoek = onderzoek[module.id];
+}
