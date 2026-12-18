@@ -378,6 +378,27 @@ dialog#uitleg::backdrop{background:rgba(22,35,59,.45)}
     </section>
     <section>
       <h3>Het voedselweb lezen</h3>
+      <div id="bosketen" class="bosketen">
+        <h4>Stap voor stap · Een voedselketen in het bos</h4>
+        <img class="keten-bos" src="ecosysteemlab-beeld/bos.webp" width="1400" height="343"
+          alt="Een open plek tussen loofbomen in het bos." loading="lazy">
+        <div class="keten-beeld" aria-label="Voedselketen: eik, rups en koolmees">
+          <figure class="aan"><img src="ecosysteemlab-beeld/eik.webp" width="300" height="247" alt="" loading="lazy"><figcaption>Eik</figcaption></figure>
+          <span class="keten-pijl" aria-hidden="true">→</span>
+          <figure><img src="ecosysteemlab-beeld/rups.webp" width="286" height="94" alt="" loading="lazy"><figcaption>Rups</figcaption></figure>
+          <span class="keten-pijl" aria-hidden="true">→</span>
+          <figure><img src="ecosysteemlab-beeld/mees.webp" width="297" height="221" alt="" loading="lazy"><figcaption>Koolmees</figcaption></figure>
+        </div>
+        <p id="keten-tekst" role="status">1 van 3. De eik maakt met zonlicht zelf glucose. De eik is een producent.</p>
+        <div class="keten-bediening" role="group" aria-label="Stappen in de voedselketen">
+          <button type="button" class="btn-ghost" id="keten-vorige" disabled>← Vorige</button>
+          <button type="button" class="btn-ghost" data-ketenstap="0" aria-label="Stap 1: eik" aria-current="step">1</button>
+          <button type="button" class="btn-ghost" data-ketenstap="1" aria-label="Stap 2: rups">2</button>
+          <button type="button" class="btn-ghost" data-ketenstap="2" aria-label="Stap 3: koolmees">3</button>
+          <button type="button" class="btn-ghost" id="keten-volgende">Volgende →</button>
+        </div>
+        <p class="small">De afbeeldingen komen uit het spel. De soorten zijn uitvergroot of verkleind.</p>
+      </div>
       <p>De soorten staan in overzichtelijke groepen. Alleseters kunnen op meer dan één voedselniveau eten: onderaan de <b>producenten</b> (planten en algen), daarboven de <b>herbivoren</b> (planteneters), dan de <b>kleine carnivoren en alleseters</b> en bovenaan de <b>toppredatoren</b>. In de complexe spelvorm staan de <b>reducenten</b> eronder.</p>
       <p>Een pijl wijst van het voedsel naar wie het eet. Zo zie je welke kant de energie op stroomt. Soms slaat een pijl een rij over: de vos eet ook bosbessen, de koolmees ook zaden van de eik.</p>
     </section>
@@ -442,6 +463,19 @@ details.docent.uitklap{max-width:1000px;margin:24px 0}details.docent.uitklap .th
 
 .eco-hab-preview{display:block;width:100%;aspect-ratio:8/3;object-fit:cover;border-radius:6px;pointer-events:none}
 #scene .scene-species:is(:hover,:focus-visible)>rect{fill:#fff;fill-opacity:.16;stroke:#fff;stroke-width:2;paint-order:stroke;filter:drop-shadow(0 0 2px #172b24)}
+
+.bosketen {margin:10px 0 16px;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+.bosketen h4 {margin:0 0 8px}
+.keten-bos {display:block;width:100%;height:auto;border-radius:4px}
+.keten-beeld {display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:4px;margin:12px 0}
+.keten-beeld figure {margin:0;text-align:center;font-weight:700}
+.keten-beeld figure img {display:block;width:100%;height:clamp(54px,16vw,96px);object-fit:contain}
+.keten-beeld figure:not(.aan) img {opacity:.4}
+.keten-pijl {color:var(--acc-ink);font-size:1.35rem;font-weight:700;visibility:hidden}
+.keten-pijl.aan {visibility:visible}
+.keten-bediening {display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px}
+.keten-bediening button {min-width:44px;min-height:44px;padding-inline:8px}
+.keten-bediening [aria-current=step] {background:var(--acc-soft);border-color:var(--acc)}
 </style>
 <!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
 <details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
@@ -1920,6 +1954,39 @@ const initial=active;active='uitleg';tab(initial);menu();
 }
 window.ECO_APP={tab,get previous(){return previous;},changed(){if(!busy){scene();persist();}},clearFree(){free=null;U.G.st=null;persist();},missions,begin,get state(){return {active,free,pr,done};}};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+
+(function voedselketen() {
+  const box = document.getElementById('bosketen');
+  const keuzes = [...box.querySelectorAll('[data-ketenstap]')];
+  const beelden = [...box.querySelectorAll('figure')];
+  const pijlen = [...box.querySelectorAll('.keten-pijl')];
+  const tekst = document.getElementById('keten-tekst');
+  const vorige = document.getElementById('keten-vorige');
+  const volgende = document.getElementById('keten-volgende');
+  const lessen = [
+    tekst.textContent,
+    '2 van 3. De rups eet eikenbladeren. De pijl loopt van de eik naar de rups.',
+    '3 van 3. De koolmees eet de rups. De pijlen volgen de energie van het voedsel naar de eter.'
+  ];
+  let stap = 0;
+  function toon(i) {
+    stap = i;
+    tekst.textContent = lessen[i];
+    beelden.forEach((beeld, n) => beeld.classList.toggle('aan', n <= i));
+    pijlen.forEach((pijl, n) => pijl.classList.toggle('aan', n < i));
+    keuzes.forEach((knop, n) => {
+      if (n === i) knop.setAttribute('aria-current', 'step');
+      else knop.removeAttribute('aria-current');
+    });
+    const focus = document.activeElement;
+    vorige.disabled = i === 0;
+    volgende.disabled = i === lessen.length - 1;
+    if ((focus === vorige && vorige.disabled) || (focus === volgende && volgende.disabled)) keuzes[i].focus();
+  }
+  keuzes.forEach((knop, i) => knop.addEventListener('click', () => toon(i)));
+  vorige.addEventListener('click', () => toon(stap - 1));
+  volgende.addEventListener('click', () => toon(stap + 1));
 })();
 
 </script>
