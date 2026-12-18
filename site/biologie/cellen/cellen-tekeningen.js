@@ -222,7 +222,7 @@ var NIVEAUS = {
     {id: 'organisme', naam: 'Organisme', tekst: 'Een mens is een organisme: een levend wezen. Je lichaam bestaat uit heel veel delen die samenwerken.'},
     {id: 'stelsel', naam: 'Orgaanstelsel', tekst: 'Organen die samenwerken, vormen een orgaanstelsel. Hier zie je het verteringsstelsel: mond, slokdarm, maag, lever en darmen.'},
     {id: 'orgaan', naam: 'Orgaan', tekst: 'Een orgaan is een deel van je lichaam met een eigen taak. De maag is een orgaan: hij kneedt en verteert je voedsel.'},
-    {id: 'weefsel', naam: 'Weefsel', tekst: 'Een orgaan bestaat uit weefsels. Een weefsel is een groep cellen met dezelfde bouw en dezelfde taak. Hier zie je de lagen van de maagwand en een vergrote schematische cellaag. De cellen liggen dicht tegen elkaar.'},
+    {id: 'weefsel', naam: 'Weefsel', tekst: 'Een orgaan bestaat uit weefsels. Een weefsel is een groep cellen met dezelfde bouw en dezelfde taak. Vergelijk de tekening van de maagwand met de microscoopfoto van het maagslijmvlies. Dat is de laag aan de binnenkant van de maag.'},
     {id: 'cel', naam: 'Cel', tekst: 'De cel is het kleinste levende deeltje van je lichaam. Je lichaam bestaat uit miljarden cellen.'}
   ],
   plant: [
@@ -239,7 +239,7 @@ var ZOOMBEELDEN = {
     ['zoom-mens.webp','Illustratie van een rechtopstaande volwassene','Een mens als organisme. Het kader wijst de romp aan.',12,20,76,29,146,496],
     ['zoom-verteringsstelsel.webp','Anatomische atlasplaat van het menselijke verteringsstelsel','Van de mond tot de darmen. De maag staat in het kader.',53,53,22,15,424,800],
     ['zoom-maag.webp','Anatomische tekening van een geopende maag met plooien in de wand','De maag is een orgaan. Het kader wijst de geplooide binnenwand aan.',51,30,23,30,300,326],
-    ['zoom-maagweefsel.webp','Anatomische illustratie van de lagen en klieren van de maagwand','De binnenzijde van de maagwand bestaat uit verschillende weefsels. Bekijk ook de sterk vergrote cellaag hieronder.',29,13,30,29,330,278]
+    ['zoom-maagweefsel.webp','Anatomische illustratie van de lagen en klieren van de maagwand','Doorsnede van de maagwand. Het kader wijst het slijmvlies aan.',29,13,30,29,330,278]
   ],
   plant: [
     ['zoom-waterpest.webp','Botanische atlasplaat van waterpest met stengels, bladeren en wortels','Een atlasplaat van waterpest. Het kader wijst bladeren aan.',57,27,22,17,438,745],
@@ -258,6 +258,12 @@ function inzoom(soort, n, o) {
   if (!b) return '';
   var s=zoomFoto(b,false);
   if (soort === 'mens' && n === 3) {
+    s = '<div class="zoom-vergelijking">' + s +
+      '<figure class="zoom-illustratie"><div class="zoom-beeld" style="--zoom-breedte:200px">' +
+      '<img src="beelden/zoom-maagslijmvlies.webp" alt="Gekleurde microscoopfoto van gezond maagslijmvlies. De bovenrand maakt kuiltjes in het roze weefsel." width="720" height="1080"></div>' +
+      '<figcaption>Op de microscoopfoto zie je bovenaan de kuiltjes in het slijmvlies. De paarse puntjes zijn celkernen. De kleuren komen door een kleurstof. ' +
+      '<a href="https://commons.wikimedia.org/wiki/File:Normal_gastric_mucosa_intermed_mag.jpg">Nephron</a> · ' +
+      '<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a> · verkleind.</figcaption></figure></div>';
     s += zoomFoto(['zoom-epitheel.webp','Rij aaneengesloten cilindervormige cellen van het dekweefsel','Sterk vergrote schematische cellaag: de donkere ovalen zijn celkernen. Het kader wijst één cel aan.',48,25,12,65,120,67],true);
   }
   return s;
