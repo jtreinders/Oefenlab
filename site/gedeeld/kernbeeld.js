@@ -115,6 +115,7 @@ export function maakKernbeeld(canvas, opties = {}) {
   let el = opties.element, toonBanen = opties.banen !== false, weergave = opties.weergave || 'schillen', anim = null, wolkDoek = null, wolkSleutel = '', W = 0, H = 0, dpr = 1, lay = null, frameId = null, levend = true;
   let elektronen = [], banen = [], stofAtomen = [];
   const t0 = klok();
+  const extra = { a: 0, b: 0 };   // zelf draaien met muis of vinger
 
   function bouw() {
     const r = rng(el.Z * 31 + 5);
@@ -253,7 +254,7 @@ export function maakKernbeeld(canvas, opties = {}) {
 
   function tekenAtoom(t) {
     const { x: cx, y: cy } = lay.atoom, R = lay.R;
-    const a = t * 0.00012, b = -0.38;
+    const a = t * 0.00012 + extra.a, b = -0.38 + extra.b;
     // zachte donkere schaduw rond de wolk
     const rh = Math.min(R * 1.5, cy - 2, H - cy - 2, lay.breed ? 9e9 : W / 2 + R * 0.2);
     let g = ctx.createRadialGradient(cx, cy, R * 0.35, cx, cy, rh);
@@ -308,7 +309,7 @@ export function maakKernbeeld(canvas, opties = {}) {
     } else { trek(false); tekenE(false); }
     // kern in het midden (sterk vergroot)
     const A = el.Z + el.N, kr = R * Math.min(0.26, 0.04 * Math.cbrt(A) + 0.02);
-    tekenKern(cx, cy, kr, t * 0.0003, -0.3, false);
+    tekenKern(cx, cy, kr, t * 0.0003 + extra.a, -0.3 + extra.b, false);
     if (weergave !== 'wolk') { trek(true); tekenE(true); }
     // rand
     ctx.strokeStyle = 'rgba(120,215,230,0.55)'; ctx.lineWidth = 1.2;
@@ -504,7 +505,7 @@ export function maakKernbeeld(canvas, opties = {}) {
       }
     }
     if (anim) tekenVerval(kern.x, kern.y, kern.r, t);
-    else tekenKern(kern.x, kern.y, kern.r, t * 0.00022 + 0.6, -0.35, true, true);
+    else tekenKern(kern.x, kern.y, kern.r, t * 0.00022 + 0.6 + extra.a, -0.35 + extra.b, true, true);
     if (anim && klok() - anim.start >= anim.duur) { const k = anim; anim = null; if (k.klaar) k.klaar(); }
 
     // 5. aanwijzers en kopjes (niet bij opties.kaal, bijvoorbeeld voor een kaartplaatje)
@@ -580,6 +581,19 @@ export function maakKernbeeld(canvas, opties = {}) {
       `De kern van ${el.naam}-${A} heeft ${el.Z} protonen en ${el.N} neutronen. ${el.info ? el.info + '. ' : ''}Niet op schaal.`);
   }
 
+  /* slepen: horizontaal draaien (ook met een vinger), verticaal kantelen (alleen met de muis) */
+  let sleep = null;
+  canvas.style.touchAction = 'pan-y';
+  canvas.addEventListener('pointerdown', e => { sleep = { x: e.clientX, y: e.clientY, muis: e.pointerType === 'mouse' }; });
+  window.addEventListener('pointermove', e => {
+    if (!sleep || anim) return;
+    extra.a += (e.clientX - sleep.x) * 0.012;
+    if (sleep.muis) extra.b = Math.max(-1.1, Math.min(1.1, extra.b + (e.clientY - sleep.y) * 0.01));
+    sleep.x = e.clientX; sleep.y = e.clientY;
+    teken();
+  });
+  window.addEventListener('pointerup', () => { sleep = null; });
+  window.addEventListener('pointercancel', () => { sleep = null; });
   const ro = new ResizeObserver(() => { maat(); teken(); });
   ro.observe(canvas);
   const zichtbaar = new IntersectionObserver(([e]) => { if (e.isIntersecting) start(); else onderbreek(); });
@@ -597,7 +611,7 @@ export function maakKernbeeld(canvas, opties = {}) {
     /* Laat de kern vervallen. soort: 'a' | 'b-' | 'b+' | 'ec' | 'it' | 'sf'. klaar() wordt aan het eind aangeroepen. */
     verval(soort, klaar, { gamma = false } = {}) {
       if (minderBeweging()) { if (klaar) klaar(); return; }
-      const tNu = minderBeweging() ? 0 : klok() - t0, a = tNu * 0.00022 + 0.6, b = -0.35;
+      const tNu = minderBeweging() ? 0 : klok() - t0, a = tNu * 0.00022 + 0.6 + extra.a, b = -0.35 + extra.b;
       const k = pakKern(el.Z, el.N);
       anim = { soort, Z: el.Z, N: el.N, a, b, gamma, start: klok(), duur: 2800, keuze: kiesUitgezonden(k, soort, a, b), klaar };
       start();
