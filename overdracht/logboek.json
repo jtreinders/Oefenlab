@@ -9320,6 +9320,25 @@
     ]
   },
   {
+    "id": "dichtheid-smal-scherm",
+    "publicatiedatum": null,
+    "titel": "Dichtheid op een smal scherm",
+    "omschrijving": "Op een smalle telefoon blijven de meettabel, materiaalkeuze en oefenstappen binnen beeld.",
+    "vak": "scheikunde",
+    "lab": "natuurkunde/dichtheid/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "opgelost",
+    "prs": [
+      1811
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/dichtheid/index.html"
+    ]
+  },
+  {
     "id": "techniek2-procesindustrie",
     "publicatiedatum": null,
     "titel": "Vind de storing in een filterpers",
