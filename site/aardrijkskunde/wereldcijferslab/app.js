@@ -286,14 +286,8 @@ function start(data) {
   showTab('cijfers');
   showHash();
   window.addEventListener('hashchange', showHash);
-  $('#laden').hidden = true;
 }
 
-try {
+export async function initialize() {
   start(await loadData());
-} catch (error) {
-  console.error(error);
-  $('#laden').replaceChildren(
-    element('p', {}, 'De gegevens zijn tijdelijk onbereikbaar. Laad de pagina opnieuw om het nog eens te proberen.'),
-    button('Opnieuw laden', () => location.reload()));
 }
