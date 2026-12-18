@@ -437,6 +437,7 @@ function vraagInBeeld(){
   if(d<0)window.scrollBy(0,d);
 }
 function supportDots(){const i=SUPPORT.indexOf(R.support);return `<span class="sup" title="Hoeveel hulp je krijgt">${[0,1,2].map(k=>`<i class="${k<=2-i?'on':''}"></i>`).join('')} ${SUP_LABEL[R.support]}</span>`;}
+function staphint(s){return R.support==='medium'?(s.hintKort??s.hint):s.hint;}
 function hint(t){
   if(!t||R.support==='none')return '';
   if(R.support==='medium')return `<div><button class="link hintbtn" type="button" data-hint>Hint</button><p class="hand" hidden>${fx(t)}</p></div>`;
@@ -451,7 +452,7 @@ function stapHtml(s,i){
   else inv=`<form class="inrow" data-f="${i}"><label class="small" for="in${i}" style="width:100%">${fx(s.titel)}${s.eenheid?` (in ${esc(s.eenheid)})`:''}</label>
       <input id="in${i}" inputmode="decimal" autocomplete="off" ${klaar?`disabled value="${fmt(s,s.antwoord)}"`:''}><button class="btn" ${klaar?'disabled':''}>Controleer</button></form>`;
   return `<section class="card step ${klaar?'done':''}"><h3><span class="num">${klaar?'✓':nr}</span>${fx(s.titel)}</h3>
-    ${!klaar?hint(s.hint):''}${inv}<div class="fb" id="fb${i}" aria-live="polite"></div></section>`;
+    ${!klaar?hint(staphint(s)):''}${inv}<div class="fb" id="fb${i}" aria-live="polite"></div></section>`;
 }
 function renderVraag(){
   const L=K.NIVEAUS.find(l=>l.id===R.level);
@@ -464,17 +465,16 @@ function renderVraag(){
   $('#left').querySelectorAll('.choice:not([disabled])').forEach(b=>b.onclick=()=>{
     const i=+b.dataset.s,s=Q.stappen[i],k=+b.dataset.k;
     if(k===s.goed)return stapGoed(i);
-    b.classList.add('no');b.disabled=true;Q.fout=true;const fb=$('#fb'+i);fb.className='fb bad';fb.innerHTML=`<b>Niet goed.</b> ${fx(s.opties[k])} klopt niet. ${R.support!=='none'&&s.hint?fx(s.hint):'Kijk nog eens goed en kies opnieuw.'}`;
+    b.classList.add('no');b.disabled=true;Q.fout=true;const fb=$('#fb'+i);fb.className='fb bad';fb.innerHTML=`<b>Niet goed.</b> ${fx(s.opties[k])} klopt niet. ${R.support!=='none'&&staphint(s)?fx(staphint(s)):'Kijk nog eens goed en kies opnieuw.'}`;
   });
   $('#left').querySelectorAll('form[data-f]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();
-    const i=+f.dataset.f,s=Q.stappen[i],inp=$('#in'+i),fb=$('#fb'+i),v=K.leesGetal(inp.value);
+    const i=+f.dataset.f,s=Q.stappen[i],inp=$('#in'+i),fb=$('#fb'+i),{getal:v,feedback:eenheidtip}=K.getalMetEenheid(inp.value,s.eenheid,K.leesGetal);
+    if(eenheidtip){Q.fout=true;fb.className='fb bad';fb.textContent=eenheidtip;return;}
     if(inp.value.trim()===''||Number.isNaN(v)){fb.className='fb hint';fb.textContent='Vul een getal in. Gebruik een komma voor decimalen.';return;}
     if(K.getalGoed(s,v))return stapGoed(i);
     Q.fout=true;fb.className='fb bad';
-    const a=s.antwoord,r=v/a;
-    const tip=a&&Math.abs(r-100)<1?' Je antwoord is 100 keer te groot. Moest het een kommagetal zijn in plaats van procent?':a&&Math.abs(r-0.01)<1e-4?' Je antwoord is 100 keer te klein. Reken om naar procent.':
-      a&&(Math.abs(r-1000)<10||Math.abs(r-0.001)<1e-5)?' Let op de eenheid: je zit er een factor 1000 naast.':s.eenheid==='K'&&Math.abs(v-(a-273))<0.5?' Je hebt de temperatuur in °C gelaten. Tel er 273 bij op.':'';
-    fb.innerHTML=`<b>Niet goed.</b> ${esc(komma(v,4))} klopt niet.${tip} ${R.support!=='none'&&s.hint?fx(s.hint):'Probeer het nog eens.'}`;
+    const tip=K.getalDenkfout(s,v);
+    fb.innerHTML=`<b>Niet goed.</b> ${esc(komma(v,4))} klopt niet. ${esc(tip)} ${R.support!=='none'&&s.hint?fx(s.hint):'Probeer het nog eens.'}`;
   }));
   if(Q.klaar)toonAfsluiting();
 }

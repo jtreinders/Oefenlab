@@ -2,7 +2,7 @@
 // Maakt vragen uit het model van een proef (module), kijkt antwoorden na,
 // houdt rondes bij en past de hulp aan. Zie LEESMIJ.md in deze map.
 
-import {afgerondGoed} from './getal.js';
+import {afgerondGoed, getalDenkfout, getalMetEenheid} from './getal.js';
 
 export const HULP = ['Zelfstandig', 'Minder hulp', 'Met hulp'];
 export const RONDE = {kort: {lengte: 6, beheerst: 5}, lang: {lengte: 10, beheerst: 8}};
@@ -187,6 +187,7 @@ function alleSjablonen(module) {
   const cfg = module.oefenen ?? {};
   const lijst = [];
   const veldVan = id => module.inputs.find(f => f.id === id);
+  const meetniveau = naam => cfg.meetniveaus?.[naam] ?? 0;
   if (a.labels.length >= 3) {
     for (const l of a.labels) lijst.push({id: `wijs:${l.naam}`, soort: 'wijs', stap: 'kijk', model: true, maak: (rng, h) => maakWijs(module, l.naam, rng, h)});
   }
@@ -198,13 +199,13 @@ function alleSjablonen(module) {
       if (geen >= 2 || !a.relaties.some(x => x.veld === r.veld && ['stijgt', 'daalt'].includes(x.soort))) continue;
       geen++;
     }
-    lijst.push({id: `voorspel:${r.veld}:${r.meting}`, soort: 'voorspel', stap: 'voorspel', model: true, maak: (rng, h) => maakVoorspel(module, veldVan(r.veld), r.meting, rng, h)});
+    lijst.push({id: `voorspel:${r.veld}:${r.meting}`, soort: 'voorspel', stap: 'voorspel', niveau: meetniveau(r.meting), model: true, maak: (rng, h) => maakVoorspel(module, veldVan(r.veld), r.meting, rng, h)});
     if (['stijgt', 'daalt'].includes(r.soort) && !r.keuze) {
-      lijst.push({id: `stel:${r.veld}:${r.meting}`, soort: 'stel', stap: 'stel', model: true, maak: (rng, h) => maakStel(module, veldVan(r.veld), r.meting, r.soort, rng, h)});
+      lijst.push({id: `stel:${r.veld}:${r.meting}`, soort: 'stel', stap: 'stel', niveau: meetniveau(r.meting), model: true, maak: (rng, h) => maakStel(module, veldVan(r.veld), r.meting, r.soort, rng, h)});
     }
   }
   for (const c of a.categorieen) {
-    lijst.push({id: `categorie:${c.veld}:${c.meting}`, soort: 'categorie', stap: 'voorspel', model: true, maak: (rng, h) => maakCategorie(module, veldVan(c.veld), c.meting, rng, h)});
+    lijst.push({id: `categorie:${c.veld}:${c.meting}`, soort: 'categorie', stap: 'voorspel', niveau: meetniveau(c.meting), model: true, maak: (rng, h) => maakCategorie(module, veldVan(c.veld), c.meting, rng, h)});
   }
   for (const r of cfg.reken ?? []) {
     lijst.push({id: `reken:${r.id}`, soort: 'reken', stap: 'reken', niveau: r.niveau ?? 0, model: true, maak: (rng, h) => maakReken(module, r, rng, h)});
@@ -494,22 +495,15 @@ export function controleer(stap, antwoord) {
     return antwoord === stap.doel ? {goed: true, tekst: stap.goedTekst} : {goed: false, tekst: stap.fout(antwoord)};
   }
   if (stap.soort === 'getal') {
-    const x = leesGetal(antwoord);
+    const {getal: x, feedback: eenheidtip} = getalMetEenheid(antwoord, stap.eenheid, leesGetal);
+    if (eenheidtip) return {goed: false, tekst: eenheidtip};
     if (!Number.isFinite(x)) return {goed: false, leeg: true, tekst: 'Typ een getal. Gebruik een komma voor decimalen.'};
     if (Math.abs(x - stap.antwoord) <= stap.tol || afgerondGoed(stap.antwoord, x)) return {goed: true, tekst: stap.goedTekst ?? ''};
     for (const f of stap.fouten ?? []) {
       if (Number.isFinite(f.waarde) && Math.abs(x - f.waarde) <= Math.max(stap.tol, Math.abs(f.waarde) * 0.02)) return {goed: false, tekst: f.tekst};
     }
-    if (stap.antwoord) {
-      for (const factor of [1000, 3600, 60, 100, 10]) {
-        for (const [k, woord] of [[factor, 'groot'], [1 / factor, 'klein']]) {
-          if (Math.abs(x - stap.antwoord * k) <= Math.abs(stap.antwoord * k) * 0.03) {
-            return {goed: false, tekst: `Je antwoord is precies ${factor} keer te ${woord}. Controleer de eenheden: zet alles eerst om naar de goede eenheid.`};
-          }
-        }
-      }
-      if (Math.abs(x + stap.antwoord) <= stap.tol) return {goed: false, tekst: 'Je hebt het goede getal, maar met het verkeerde teken. Trek je in de goede volgorde af?'};
-    }
+    const diagnose = getalDenkfout(stap, x);
+    if (diagnose) return {goed: false, tekst: diagnose};
     return {goed: false, tekst: x > stap.antwoord ? 'Je antwoord is te groot. Kijk welke waarde je invult en of je vermenigvuldigt of deelt.' : 'Je antwoord is te klein. Kijk welke waarde je invult en of je vermenigvuldigt of deelt.'};
   }
   if (stap.soort === 'schuif') {
@@ -552,11 +546,11 @@ export function voorbeeldVoor(module, stapId) {
   const veld = id => (module?.inputs ?? []).find(f => f.id === id);
   if (a && stapId === 'kijk' && a.labels.length >= 3) return `Waar zit ${aanhaling(a.labels[0].naam)} in de tekening?`;
   if (a && stapId === 'voorspel') {
-    const r = a.relaties.find(x => ['stijgt', 'daalt'].includes(x.soort) && !x.keuze && veld(x.veld));
+    const r = a.relaties.find(x => ['stijgt', 'daalt'].includes(x.soort) && !x.keuze && veld(x.veld) && !module.oefenen?.meetniveaus?.[x.meting]);
     if (r) return `Je zet ${aanhaling(veld(r.veld).name)} hoger. Wat doet ${aanhaling(r.meting)}?`;
   }
   if (a && stapId === 'stel') {
-    const r = a.relaties.find(x => ['stijgt', 'daalt'].includes(x.soort) && !x.keuze && veld(x.veld));
+    const r = a.relaties.find(x => ['stijgt', 'daalt'].includes(x.soort) && !x.keuze && veld(x.veld) && !module.oefenen?.meetniveaus?.[x.meting]);
     if (r) return `Zet ${aanhaling(veld(r.veld).name)} zo dat ${aanhaling(r.meting)} op het doel komt.`;
   }
   if (stapId === 'reken') {
