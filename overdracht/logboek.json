@@ -8598,6 +8598,46 @@
     ]
   },
   {
+    "id": "audit-reactiemechanismen",
+    "publicatiedatum": null,
+    "titel": "Volg hoe groepen aan een alkeen hechten",
+    "omschrijving": "Bij hydroborering zie je waarom boor bij een asymmetrisch alkeen aan één kant hecht en hoe daar later OH komt. In Substitutie en eliminatie lees je wat een grote base verandert.",
+    "vak": "hoger-onderwijs",
+    "lab": "hoger-onderwijs/additie/",
+    "onderdeel": null,
+    "url": null,
+    "type": "opgelost",
+    "prs": [
+      1808
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "hoger-onderwijs/additie/kern.js",
+      "hoger-onderwijs/reactiemechanismen/kern.js"
+    ]
+  },
+  {
+    "id": "audit-broeikaseffect",
+    "publicatiedatum": null,
+    "titel": "Hoe waterdamp opwarming versterkt",
+    "omschrijving": "Bij het broeikaseffect oefen je hoe extra waterdamp na opwarming de temperatuur verder kan laten stijgen.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/broeikaseffect/",
+    "onderdeel": null,
+    "url": null,
+    "type": "opgelost",
+    "prs": [
+      1808
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/broeikaseffect/kern.js",
+      "scheikunde/broeikaseffect/index.html"
+    ]
+  },
+  {
     "id": "binas-redox-zouten",
     "publicatiedatum": "2026-12-16",
     "titel": "Redoxreacties en Zouten: waarden gelijk aan Binas",
