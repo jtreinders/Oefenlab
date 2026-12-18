@@ -1946,6 +1946,15 @@ window.ONDERDELEN = [
     plaatje: "img/radioactief-verval.jpg",
     bestand: "natuurkunde/radioactief-verval/index.html"
   },
+  {
+    vak: "natuurkunde", onderwerp: "straling",
+    titel: "Kernsplijting en kernfusie",
+    schooltype: "beide", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Start een kettingreactie, regel hem met regelstaven en ontdek waarom splijting en fusie energie geven.", zoektekst: "Kernsplijting van uraan-235, kettingreactie met regelstaven, kerncentrale Borssele, kernafval, fusie in de zon en in ITER, bindingsenergie per kerndeeltje en (vwo) energie uit massa met E = Δm·c². Vmbo, havo en vwo.",
+    plaatje: "img/kernsplijting-kernfusie.jpg",
+    bestand: "natuurkunde/kernsplijting-kernfusie/index.html"
+  },
 
   {
     vak: "natuurkunde", onderwerp: "materie",
