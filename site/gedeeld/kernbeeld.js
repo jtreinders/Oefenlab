@@ -507,7 +507,8 @@ export function maakKernbeeld(canvas, opties = {}) {
     else tekenKern(kern.x, kern.y, kern.r, t * 0.00022 + 0.6, -0.35, true, true);
     if (anim && klok() - anim.start >= anim.duur) { const k = anim; anim = null; if (k.klaar) k.klaar(); }
 
-    // 5. aanwijzers en kopjes
+    // 5. aanwijzers en kopjes (niet bij opties.kaal, bijvoorbeeld voor een kaartplaatje)
+    if (opties.kaal) return;
     const mz = breed ? 15 : 13;
     const stofNaam = el.stof === 'geen' ? `${el.naam}: één atoom` : (el.stofNaam || el.naam);
     if (breed) {

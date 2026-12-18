@@ -2058,6 +2058,15 @@ window.ONDERDELEN = [
   },
   {
     vak: "scheikunde", onderwerp: "stoffen",
+    titel: "Periodiek systeem: ontstaan en grenzen",
+    schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Waarom staat elk element waar het staat? Van Mendelejevs lege vakjes tot element 119.", zoektekst: "Hoe Mendelejev het periodiek systeem bouwde en lege vakjes voorspelde, wat het atoomnummer is, perioden, groepen en blokken, waarom kernen na lood radioactief zijn, hoe nieuwe elementen worden gemaakt, het eiland van stabiliteit en waarom goud geel is. Bekijk elk element van stof tot atoomkern en laat instabiele kernen vervallen.",
+    plaatje: "img/periodiek-systeem.jpg",
+    bestand: "scheikunde/periodiek-systeem/index.html"
+  },
+  {
+    vak: "scheikunde", onderwerp: "stoffen",
     titel: "Bindingen en roosters",
     schooltype: "havo/vwo", hogeronderwijs: true, bouw: "bovenbouw",
     soort: "Lab",
