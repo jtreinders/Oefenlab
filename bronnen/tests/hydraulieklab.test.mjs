@@ -38,3 +38,10 @@ test('3000 gemaakte vragen: geldig en het antwoord is te halen',()=>{
     if(q.beeld.markeer)assert.ok(K.ONDERDELEN[q.beeld.inst][q.beeld.markeer]);}
 });
 test('getallen lezen',()=>{assert.equal(K.leesGetal('1,67e-4'),1.67e-4);assert.equal(K.leesGetal('12,5'),12.5);assert.ok(Number.isNaN(K.leesGetal('x')));});
+
+test('hefplatformproef: last verhoogt de persdruk tot de ingestelde begrenzing', () => {
+  const meet = F => K.hef({D:63,Q:20,pmax:160,F}, 'uit', .3);
+  assert.ok(meet(5).p < meet(35).p);
+  assert.equal(meet(65).p, 160);
+  assert.equal(meet(65).beweegt, false);
+});

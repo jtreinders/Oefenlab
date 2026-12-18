@@ -9554,5 +9554,43 @@
     "bewijsbestanden": [
       "techniek/turbinelab/modules.js"
     ]
+  },
+  {
+    "id": "techniek2-hydrauliek",
+    "publicatiedatum": null,
+    "titel": "Onderzoek het overdrukventiel",
+    "omschrijving": "Vergelijk de druk bij vijf lasten aan een hefplatform en ontdek wanneer het overdrukventiel de druk begrenst.",
+    "vak": "techniek",
+    "lab": "techniek/hydraulieklab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1823
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/hydraulieklab/index.html"
+    ]
+  },
+  {
+    "id": "techniek2-warmtepomp",
+    "publicatiedatum": null,
+    "titel": "Onderzoek de invloed van de buitentemperatuur",
+    "omschrijving": "Houd de temperatuur van het verwarmingswater gelijk en meet wat er met de ideale COP gebeurt.",
+    "vak": "techniek",
+    "lab": "techniek/warmtepomplab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1823
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/warmtepomplab/index.html"
+    ]
   }
 ]
