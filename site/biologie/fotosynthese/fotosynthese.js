@@ -165,7 +165,7 @@ function bladBeeld(s) {
       ${huid(20,5)}${huid(200,5)}
       ${sluitcel}${gassen}
       <circle cx="30" cy="30" r="10" fill="${dag ? '#f5c542' : '#55647e'}" stroke="#16233b" stroke-width="2"/>
-      <text x="48" y="36" font-weight="700">${dag ? 'Overdag: licht' : '’s Nachts: donker'}</text>
+      <text x="48" y="36" font-weight="700">${dag ? 'Overdag: genoeg licht' : '’s Nachts: donker'}</text>
       <g font-size="15">
         ${L('A', 362, 86, 'Opperhuid', 'M342 81H358')}
         ${L('B', 362, 136, 'Palissadecellen', 'M332 131H358')}
@@ -176,7 +176,7 @@ function bladBeeld(s) {
     tekst: !open
       ? 'De sluitcellen hebben het huidmondje dichtgedaan. Er gaat bijna geen gas meer in of uit, en er verdampt minder water.'
       : dag
-        ? 'Overdag gaat CO₂ via het open huidmondje het blad in. De zuurstof van de fotosynthese gaat eruit. Water komt via de nerf.'
+        ? 'Bij genoeg licht neemt het blad netto CO₂ op en geeft het netto zuurstof af. De celademhaling gaat door. Water komt via de nerf.'
         : '’s Nachts is er geen fotosynthese. De cellen verbranden glucose: zuurstof gaat erin en CO₂ gaat eruit.'
   };
 }
@@ -220,10 +220,10 @@ function vergelijkBeeld(s) {
   const dag = s.dag === 'dag';
   const uit = '#55647e';
   return {
-    beeld: svg(`Fotosynthese en verbranding naast elkaar, ${dag ? 'overdag' : '’s nachts'}. ${dag ? 'Beide processen lopen; fotosynthese gaat sneller.' : 'Alleen verbranding loopt.'}`, `
+    beeld: svg(`Fotosynthese en verbranding naast elkaar, ${dag ? 'overdag bij genoeg licht' : '’s nachts'}. ${dag ? 'Beide processen lopen; fotosynthese gaat sneller.' : 'Alleen verbranding loopt.'}`, `
       <rect width="560" height="340" rx="12" fill="#f1f5f8"/>
       <g font-size="16">
-        <text x="20" y="34" font-weight="700">${dag ? 'Overdag (licht)' : '’s Nachts (donker)'}</text>
+        <text x="20" y="34" font-weight="700">${dag ? 'Overdag (genoeg licht)' : '’s Nachts (donker)'}</text>
         <rect x="14" y="52" width="532" height="112" rx="12" fill="${dag ? '#e4f3ea' : '#ffffff'}" stroke="${dag ? '#17703f' : uit}" stroke-width="2" ${dag ? '' : 'stroke-dasharray="7 6"'}/>
         <g transform="translate(513 77)" fill="none" stroke="${dag ? '#176650' : uit}" stroke-width="2"><circle r="9"/><path d="${dag ? 'M-4 0l3 3 6-7' : 'M-3 -3l6 6m0-6l-6 6'}"/></g>
         <text x="28" y="78" font-weight="700" ${dag ? '' : `fill="${uit}"`}>Fotosynthese ${dag ? '· loopt, alleen in licht' : '· staat stil: geen licht'}</text>
@@ -237,7 +237,7 @@ function vergelijkBeeld(s) {
         <text x="20" y="320" font-weight="700">${dag ? 'Netto: de plant neemt CO₂ op en geeft zuurstof af.' : 'Netto: de plant neemt zuurstof op en geeft CO₂ af.'}</text>
       </g>`, 560, 340),
     tekst: dag
-      ? 'Overdag lopen beide processen. De fotosynthese gaat sneller dan de verbranding, dus er komt netto zuurstof vrij.'
+      ? 'Overdag lopen beide processen. Bij genoeg licht gaat de fotosynthese sneller dan de celademhaling. Bij weinig licht kan het blad juist netto zuurstof opnemen.'
       : '’s Nachts is er geen licht. De plant verbrandt glucose voor energie, net als een dier.'
   };
 }
@@ -406,10 +406,10 @@ const routeBlad = [
     ['B','C','A'],0,
     'Zoek de laag met de meeste groene stipjes, vlak onder de bovenkant.','B zijn de palissadecellen. Ze liggen dicht bij het licht en zitten vol bladgroenkorrels.',{zicht:'blad',letters:true},
     {feedback:[null,'C is het sponsachtige weefsel. Daar zitten minder bladgroenkorrels en veel lucht.','A is de opperhuid. Die is doorzichtig, zodat het licht erdoor kan.'],vooraf:true}],
-  ['Gassen overdag','Het is overdag en het huidmondje is open. Welke gassen gaan erin en eruit?',
+  ['Gassen overdag','Het blad krijgt genoeg licht en het huidmondje is open. Welke gassen gaan netto erin en eruit?',
     ['CO₂ gaat erin, zuurstof gaat eruit','Zuurstof gaat erin, CO₂ gaat eruit','Water gaat erin, glucose gaat eruit'],0,
-    'Welk gas heeft de plant nodig voor fotosynthese?','Overdag is CO₂ nodig voor fotosynthese. De zuurstof die ontstaat, gaat eruit.',{zicht:'blad',dag:'dag'},
-    {feedback:[null,'Dat gebeurt ’s nachts, als er alleen verbranding is.','Water komt via de wortels en de houtvaten. Glucose blijft in de plant.']}],
+    'Welk gas heeft de plant nodig voor fotosynthese?','Bij genoeg licht gebruikt het blad meer CO₂ voor fotosynthese dan de celademhaling afgeeft. Er ontstaat dan netto zuurstof.',{zicht:'blad',dag:'dag'},
+    {feedback:[null,'Dat gebeurt bij te weinig licht om de celademhaling te compenseren, bijvoorbeeld ’s nachts.','Water komt via de wortels en de houtvaten. Glucose blijft in de plant.']}],
   ['Water in het blad','Hoe komt water in de cellen van het blad?',
     ['Via de wortels en de houtvaten in de nerven','Via de huidmondjes uit de lucht','De bladgroenkorrels maken water'],0,
     'Water komt uit de bodem.','De wortels nemen water op. Houtvaten brengen het via de stengel en de nerven naar het blad.',{zicht:'blad'},
@@ -549,7 +549,7 @@ startProef({
     {naam:'Wat heeft een plant nodig?',stappen:[
       ['Een plant maakt zelf voedsel','<p>Een plant eet niet. Hij maakt zelf voedsel in zijn bladeren. Dat heet <strong>fotosynthese</strong>.</p><p>De reactie in woorden: <strong>koolstofdioxide + water → glucose + zuurstof</strong>. Daarvoor zijn licht en bladgroen nodig.</p>',{zicht:'reactie'}],
       ['Waar komen de stoffen vandaan?','<p>Koolstofdioxide (CO₂) komt uit de lucht. Water komt uit de bodem, via de wortels en de <strong>houtvaten</strong> in de nerven.</p><p>Licht komt van de zon. <strong>Bladgroen</strong> zit in de bladgroenkorrels en vangt het licht op.</p>',{zicht:'blad'}],
-      ['Huidmondjes','<p>Aan de onderkant van een blad zitten kleine openingen: <strong>huidmondjes</strong>. Twee sluitcellen maken ze open of dicht.</p><p>Door een open huidmondje gaat CO₂ erin en zuurstof eruit. Er verdampt ook water.</p>',{zicht:'blad',dag:'dag'}],
+      ['Huidmondjes','<p>Aan de onderkant van een blad zitten kleine openingen: <strong>huidmondjes</strong>. Twee sluitcellen maken ze open of dicht.</p><p>Bij genoeg licht gaat er netto CO₂ naar binnen en zuurstof naar buiten. Er verdampt ook water door open huidmondjes.</p>',{zicht:'blad',dag:'dag'}],
       ['Dicht bij droogte','<p>Is het heet en droog? Dan doet de plant zijn huidmondjes dicht. Zo verdampt er minder water.</p><p>Maar dan komt er ook minder CO₂ in. De fotosynthese gaat dus langzamer.</p>',{zicht:'blad',huidmondje:'dicht'}],
       ['Wat doet de plant met glucose?','<p>Glucose is een suiker. De plant haalt er <strong>energie</strong> uit, maakt er <strong>bouwstoffen</strong> van, zoals celwanden, en slaat het op als <strong>zetmeel</strong>.</p><p>Van kleine stoffen grotere stoffen maken heet <strong>assimilatie</strong>. Fotosynthese is daar een voorbeeld van.</p>',{zicht:'reactie'}]
     ]},
@@ -562,7 +562,7 @@ startProef({
     ]},
     {naam:'Fotosynthese en verbranding',stappen:[
       ['Verbranding','<p>Elke levende cel heeft energie nodig. Die haalt de cel uit glucose. Dat heet <strong>verbranding</strong> of <strong>dissimilatie</strong>: grote stoffen worden afgebroken.</p><p><strong>glucose + zuurstof → koolstofdioxide + water + energie</strong></p>',{zicht:'vergelijk',dag:'dag'}],
-      ['Overdag','<p>Overdag lopen beide processen. De fotosynthese gaat sneller dan de verbranding.</p><p>Daarom neemt een plant overdag netto CO₂ op en geeft hij zuurstof af.</p>',{zicht:'blad',dag:'dag'}],
+      ['Overdag','<p>Overdag lopen beide processen. Bij genoeg licht gaat de fotosynthese sneller dan de celademhaling.</p><p>Dan neemt het blad netto CO₂ op en geeft het zuurstof af. Bij zwak licht kan de richting omkeren.</p>',{zicht:'blad',dag:'dag'}],
       ['’s Nachts','<p>’s Nachts is er geen licht en dus geen fotosynthese. De verbranding gaat door.</p><p>Dan neemt de plant zuurstof op en geeft hij CO₂ af, net als een dier.</p>',{zicht:'vergelijk',dag:'nacht'}]
     ]},
     {naam:'Verdieping (havo/vwo): licht vangen',stappen:[
