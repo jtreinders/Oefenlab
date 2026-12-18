@@ -3,6 +3,7 @@
    Gebruik: import { maakKernbeeld } from '../gedeeld/kernbeeld.js';
             const beeld = maakKernbeeld(canvas, { element: { Z:79, N:118, sym:'Au', naam:'goud', stof:'metaal', kleur:'#d4a72c' } });
             beeld.zet(anderElement);  beeld.stop();
+   opties.banen: false = zonder blauwe stippellijnen (wisselen met beeld.banen(true/false)).
    stof: 'metaal' | 'twee' (twee-atomige moleculen) | 'los' (losse atomen) | 'rooster' (atoomrooster) | 'geen'
    Pauze en opnieuw: via gedeeld/animatie-bediening.js (OefenlabAnimatie), als die geladen is. */
 
@@ -111,7 +112,7 @@ function draai(p, a, b) {
 
 export function maakKernbeeld(canvas, opties = {}) {
   const ctx = canvas.getContext('2d');
-  let el = opties.element, W = 0, H = 0, dpr = 1, lay = null, frameId = null, levend = true;
+  let el = opties.element, toonBanen = opties.banen !== false, W = 0, H = 0, dpr = 1, lay = null, frameId = null, levend = true;
   let elektronen = [], banen = [], stofAtomen = [];
   const t0 = klok();
 
@@ -256,8 +257,9 @@ export function maakKernbeeld(canvas, opties = {}) {
     g.addColorStop(0, 'rgba(150,225,235,0.20)'); g.addColorStop(0.8, 'rgba(90,180,200,0.10)'); g.addColorStop(1, 'rgba(120,215,230,0.35)');
     ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.fill();
 
-    const lijnen = banen.map(bn => cirkelPunten(bn, a, b));
+    const lijnen = toonBanen ? banen.map(bn => cirkelPunten(bn, a, b)) : [];
     const trek = (voor) => {
+      if (!lijnen.length) return;
       ctx.setLineDash([4, 4]);
       ctx.lineWidth = voor ? 1.3 : 1;
       ctx.strokeStyle = voor ? 'rgba(120,215,230,0.85)' : 'rgba(120,215,230,0.32)';
@@ -463,6 +465,8 @@ export function maakKernbeeld(canvas, opties = {}) {
 
   return {
     zet(nieuw) { el = nieuw; bouw(); beschrijf(); teken(); start(); },
+    /* de blauwe stippellijnen (banen) aan of uit */
+    banen(aan) { toonBanen = !!aan; teken(); },
     stop() { levend = false; onderbreek(); ro.disconnect(); zichtbaar.disconnect(); },
     teken
   };
