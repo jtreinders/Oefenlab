@@ -9434,5 +9434,27 @@
     "bewijsbestanden": [
       "natuurkunde/kernsplijting-kernfusie/index.html"
     ]
+  },
+  {
+    "id": "oefentoetsen-kernen",
+    "publicatiedatum": null,
+    "titel": "Oefentoetsen bij Periodiek systeem, Radioactief verval en Kernsplijting",
+    "omschrijving": "Drie nieuwe oefentoetsen met leerdoelen, en bij elk lab de knop Zo leer je dit om je leren te plannen.",
+    "vak": "natuurkunde",
+    "lab": "toetslab/toetslab.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1838
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "toetslab/banken/periodiek-systeem.vragen.js",
+      "toetslab/banken/radioactief-verval.vragen.js",
+      "toetslab/banken/kernsplijting.vragen.js",
+      "leren/labs.js"
+    ]
   }
 ]
