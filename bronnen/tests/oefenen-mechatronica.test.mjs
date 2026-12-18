@@ -100,3 +100,10 @@ test('storingzoeken: elke casus is met de getoonde metingen eenduidig op te loss
   const titels = STAPPEN.map(s => s.titel);
   assert.ok(titels.includes('Casussen oplossen'), 'stappen hernoemd op de pagina Storingzoeken');
 });
+
+test('coördinaten bij Robotarm bedienen worden pas vanaf Gevorderd bevraagd', () => {
+  const {module} = alle.find(m => m.lab === 'robotica' && m.module.id === 'bedienen');
+  const coordinaten = sjablonen(module).filter(s => /[XY]-positie/.test(s.id));
+  assert.ok(coordinaten.length > 0);
+  assert.ok(coordinaten.every(s => s.niveau === 1));
+});

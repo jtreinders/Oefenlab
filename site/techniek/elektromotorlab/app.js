@@ -1,8 +1,9 @@
 /* Elektromotorlab — schermen, beeld en animatie. De natuurkunde staat in model.js. */
 import {
-  DC, BL, RICHTING_TEKST, TEGEN, lorentz, stroomZijdeA, dcStap, warmte, omwPerMin, bldcStap,
+  DC, BL, RICHTING_TEKST, TEGEN, lorentz, stroomZijdeA, dcStap, dcBelastingsproef, warmte, omwPerMin, bldcStap,
   dsStap, dsStroom, nSync, wikkelSpanning, juisteSchakeling, leesGetal, nl, klopt, maakVraag, LEVELS,
 } from './model.js';
+import { startMeetonderzoek } from '../oefenen/meetonderzoek.js';
 
 /* ---------- hulpjes ---------- */
 const $ = s => document.querySelector(s);
@@ -10,6 +11,7 @@ const esc = t => String(t).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', 
 const APP = 'elektromotorlab';
 const lees = (k, f) => { try { return JSON.parse(localStorage.getItem(APP + '-' + k) || 'null') ?? f; } catch (e) { return f; } };
 const bewaar = (k, v) => { try { localStorage.setItem(APP + '-' + k, JSON.stringify(v)); } catch (e) {} };
+const meetblad = lees('onderzoek', {});
 const RUSTIG = (() => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } })();
 const TRAAG = 40;                                   // het beeld draait 40 keer vertraagd
 const VAK = (getComputedStyle(document.body).getPropertyValue('--vak') || '#c2410c').trim() || '#c2410c';
@@ -464,6 +466,31 @@ let storingOnthuld = false;
 function schuif(id, label, min, max, stap, waarde, eenheid, fmt = v => nl(v, 1)) {
   return `<div class="schuif"><label for="${id}"><span>${label}</span><span class="waarde" id="${id}w">${fmt(waarde)} ${eenheid}</span></label><input type="range" id="${id}" min="${min}" max="${max}" step="${stap}" value="${waarde}"></div>`;
 }
+function onderzoekDC() {
+  const detail = document.createElement('details');
+  detail.className = 'card uitklap';
+  detail.innerHTML = '<summary>Open het onderzoek</summary><div id="onderzoek"></div>';
+  $('#left').append(detail);
+  const model = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  model.setAttribute('viewBox', '0 0 640 540');
+  model.setAttribute('role', 'img');
+  model.setAttribute('aria-label', 'Gelijkstroommotor bij de gekozen asbelasting');
+  startMeetonderzoek($('#onderzoek'), {
+    vraag: 'Hoe verandert de gemiddelde motorstroom als de as meer koppel moet leveren?',
+    xLabel: 'Tegenwerkend koppel (mNm)', punten: [0, 3, 6, 9, 12], yLabel: 'Gemiddelde stroom (A)', digits: 2,
+    constant: 'De bron blijft 6 V. De motor start steeds vanuit dezelfde stand met werkende commutator. De meter neemt het gemiddelde van 0,50 tot 0,60 s na het starten.'
+  }, meetblad, {
+    model, bewaar: () => bewaar('onderzoek', meetblad),
+    meet(last, gemeten) {
+      model.style.display = gemeten ? '' : 'none';
+      if (!gemeten) return null;
+      const {stand, params} = dcBelastingsproef(6, last / 1000);
+      model.innerHTML = tekenDC({...stand, T: 20}, params, {meters: false});
+      return stand.Igem;
+    }
+  });
+}
+
 function renderVrij() {
   const m = B.soort;
   let html = `<section class="card"><div class="kop"><h2>Vrij proberen</h2>
@@ -495,6 +522,7 @@ function renderVrij() {
     <select id="vSt" aria-label="Kies een storing"><option value="">Geen storing: de motor is in orde</option>${lijst.map(x => `<option value="${x.id}" ${storing === x.id ? 'selected' : ''}>${x.naam}</option>`).join('')}</select>
     <div id="vStTekst"></div></div></section>`;
   $('#left').innerHTML = html;
+  if (m === 'dc') onderzoekDC();
   const k = id => $('#' + id);
   if (m === 'dc') {
     k('vU').oninput = e => { DCP.U = +e.target.value; k('vUw').textContent = nl(DCP.U, 1) + ' V'; };

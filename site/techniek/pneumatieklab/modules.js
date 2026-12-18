@@ -154,3 +154,21 @@ export const modules = [
   }
 ];
 modules.forEach((module,index)=>{module.questions=questions[index];module.calculate=airCalculations[module.id];module.oefenen=oefenvragen[module.id];});
+
+const onderzoek = {
+  "compressor": {
+    vraag: "Hoe verandert het aangezogen luchtdebiet als de compressor sneller draait?",
+    invoer: "n", uitvoer: "Aangezogen vrije lucht", punten: [400, 800, 1200, 1600, 2000],
+    constant: "Dezelfde zuigercompressor met dezelfde persdruk en inlaattemperatuur.",
+    tijd: 0.72, weergave: "Temperatuur"
+  },
+  "cilinders": {
+    vraag: "Hoe beïnvloedt luchtdruk de kracht tijdens het uitschuiven?",
+    invoer: "pressure", uitvoer: "Beschikbare kracht", punten: [1, 2, 4, 6, 8],
+    constant: "Gebruik dezelfde cilinder, diameter, belasting en volumestroom. Meet steeds aan het begin van dezelfde slag.",
+    tijd: 0.2, weergave: "Druk", vast: {type: "Dubbelwerkend"}
+  }
+};
+for (const module of modules) {
+  if (onderzoek[module.id]) module.onderzoek = onderzoek[module.id];
+}

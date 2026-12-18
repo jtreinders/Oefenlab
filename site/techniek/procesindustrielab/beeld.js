@@ -14,10 +14,11 @@ const heatColor = temperature => {
 const tr = (point, scale, dx, dy) => [dx + point[0] * scale, dy + point[1] * scale];
 
 class Drawing {
-  constructor(canvas, phase) {
+  constructor(canvas, phase, labels) {
     this.ctx = canvas.getContext('2d');
     this.ctx.setTransform(canvas.width / WIDTH, 0, 0, canvas.height / HEIGHT, 0, 0);
     this.phase = phase;
+    this.labels = labels;
   }
 
   surface() {
@@ -69,12 +70,18 @@ class Drawing {
   label(text, x, y, options = {}) {
     const { color = C.ink, size = 17, align = 'left', strong = false } = options;
     const g = this.ctx;
-    g.font = `${strong ? 700 : 400} ${size}px "Atkinson Hyperlegible", sans-serif`;
+    if (this.labels && !options.instrument) {
+      this.labels.push(text);
+      text = String(this.labels.length);
+      g.font = '700 30px "Atkinson Hyperlegible", sans-serif';
+    } else {
+      g.font = `${strong ? 700 : 400} ${size}px "Atkinson Hyperlegible", sans-serif`;
+    }
     g.textAlign = align;
     g.textBaseline = 'middle';
     g.lineJoin = 'round';
     g.strokeStyle = C.paper;
-    g.lineWidth = 5;
+    g.lineWidth = this.labels ? 8 : 5;
     g.strokeText(text, x, y);
     g.fillStyle = color;
     g.fillText(text, x, y);
@@ -82,7 +89,7 @@ class Drawing {
 
   code(text, x, y) {
     this.rect(x - 19, y - 11, 38, 22, '#fff', C.signal, 6);
-    this.label(text, x, y, { align: 'center', size: 13, strong: true, color: C.signal });
+    this.label(text, x, y, { align: 'center', size: 13, strong: true, color: C.signal, instrument: true });
   }
 
   tag(text, x, y, point, align = 'left') {
@@ -638,8 +645,8 @@ const layouts = {
   extractie: extraction, fabriek: factory, appelsap: food
 };
 
-export function draw(canvas, id, result, phase, focus = -1) {
-  const d = new Drawing(canvas, phase);
+export function draw(canvas, id, result, phase, focus = -1, labels) {
+  const d = new Drawing(canvas, phase, labels);
   d.surface();
   const bounds = layouts[id](d, result.view);
   if (bounds[focus]) d.highlight(bounds[focus]);
