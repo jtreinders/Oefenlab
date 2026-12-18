@@ -1937,6 +1937,24 @@ window.ONDERDELEN = [
     bestand: "natuurkunde/straling/index.html",
     slot: true
   },
+  {
+    vak: "natuurkunde", onderwerp: "straling",
+    titel: "Radioactief verval",
+    schooltype: "beide", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Laat kernen vervallen, stel vervalvergelijkingen op en reken met halveringstijd en dosis.", zoektekst: "Alfa-, bèta- en gammastraling, vervalvergelijkingen en vervalreeksen, halveringstijd en activiteit, halveringsdikte, geabsorbeerde en equivalente dosis en (vwo) energie bij verval met E = mc². Met vmbo-niveau (NaSk1), bestraling en besmetting, beschermen, toepassingen in het ziekenhuis, koolstofdatering, een GM-teller en een simulatie van 400 kernen.",
+    plaatje: "img/radioactief-verval.jpg",
+    bestand: "natuurkunde/radioactief-verval/index.html"
+  },
+  {
+    vak: "natuurkunde", onderwerp: "straling",
+    titel: "Kernsplijting en kernfusie",
+    schooltype: "beide", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Start een kettingreactie, regel hem met regelstaven en ontdek waarom splijting en fusie energie geven.", zoektekst: "Kernsplijting van uraan-235, kettingreactie met regelstaven, kerncentrale Borssele, kernafval, fusie in de zon en in ITER, bindingsenergie per kerndeeltje en (vwo) energie uit massa met E = Δm·c². Vmbo, havo en vwo.",
+    plaatje: "img/kernsplijting-kernfusie.jpg",
+    bestand: "natuurkunde/kernsplijting-kernfusie/index.html"
+  },
 
   {
     vak: "natuurkunde", onderwerp: "materie",
@@ -2055,6 +2073,15 @@ window.ONDERDELEN = [
     tekst: "Het periodiek systeem, de bouw van een atoom en hoe ionen ontstaan.", zoektekst: "Het periodiek systeem, de bouw van een atoom en hoe ionen ontstaan. Is een stof een metaal, een moleculaire stof of een zout?",
     plaatje: "img/deeltjeslab.jpg",
     bestand: "scheikunde/deeltjeslab.html"
+  },
+  {
+    vak: "scheikunde", onderwerp: "stoffen",
+    titel: "Periodiek systeem: ontstaan en grenzen",
+    schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Waarom staat elk element waar het staat? Van Mendelejevs lege vakjes tot element 119.", zoektekst: "Hoe Mendelejev het periodiek systeem bouwde en lege vakjes voorspelde, wat het atoomnummer is, perioden, groepen en blokken, waarom kernen na lood radioactief zijn, hoe nieuwe elementen worden gemaakt, het eiland van stabiliteit en waarom goud geel is. Bekijk elk element van stof tot atoomkern en laat instabiele kernen vervallen.",
+    plaatje: "img/periodiek-systeem.jpg",
+    bestand: "scheikunde/periodiek-systeem/index.html"
   },
   {
     vak: "scheikunde", onderwerp: "stoffen",

@@ -187,6 +187,7 @@ function alleSjablonen(module) {
   const cfg = module.oefenen ?? {};
   const lijst = [];
   const veldVan = id => module.inputs.find(f => f.id === id);
+  const meetniveau = naam => cfg.meetniveaus?.[naam] ?? 0;
   if (a.labels.length >= 3) {
     for (const l of a.labels) lijst.push({id: `wijs:${l.naam}`, soort: 'wijs', stap: 'kijk', model: true, maak: (rng, h) => maakWijs(module, l.naam, rng, h)});
   }
@@ -198,13 +199,13 @@ function alleSjablonen(module) {
       if (geen >= 2 || !a.relaties.some(x => x.veld === r.veld && ['stijgt', 'daalt'].includes(x.soort))) continue;
       geen++;
     }
-    lijst.push({id: `voorspel:${r.veld}:${r.meting}`, soort: 'voorspel', stap: 'voorspel', model: true, maak: (rng, h) => maakVoorspel(module, veldVan(r.veld), r.meting, rng, h)});
+    lijst.push({id: `voorspel:${r.veld}:${r.meting}`, soort: 'voorspel', stap: 'voorspel', niveau: meetniveau(r.meting), model: true, maak: (rng, h) => maakVoorspel(module, veldVan(r.veld), r.meting, rng, h)});
     if (['stijgt', 'daalt'].includes(r.soort) && !r.keuze) {
-      lijst.push({id: `stel:${r.veld}:${r.meting}`, soort: 'stel', stap: 'stel', model: true, maak: (rng, h) => maakStel(module, veldVan(r.veld), r.meting, r.soort, rng, h)});
+      lijst.push({id: `stel:${r.veld}:${r.meting}`, soort: 'stel', stap: 'stel', niveau: meetniveau(r.meting), model: true, maak: (rng, h) => maakStel(module, veldVan(r.veld), r.meting, r.soort, rng, h)});
     }
   }
   for (const c of a.categorieen) {
-    lijst.push({id: `categorie:${c.veld}:${c.meting}`, soort: 'categorie', stap: 'voorspel', model: true, maak: (rng, h) => maakCategorie(module, veldVan(c.veld), c.meting, rng, h)});
+    lijst.push({id: `categorie:${c.veld}:${c.meting}`, soort: 'categorie', stap: 'voorspel', niveau: meetniveau(c.meting), model: true, maak: (rng, h) => maakCategorie(module, veldVan(c.veld), c.meting, rng, h)});
   }
   for (const r of cfg.reken ?? []) {
     lijst.push({id: `reken:${r.id}`, soort: 'reken', stap: 'reken', niveau: r.niveau ?? 0, model: true, maak: (rng, h) => maakReken(module, r, rng, h)});
@@ -545,11 +546,11 @@ export function voorbeeldVoor(module, stapId) {
   const veld = id => (module?.inputs ?? []).find(f => f.id === id);
   if (a && stapId === 'kijk' && a.labels.length >= 3) return `Waar zit ${aanhaling(a.labels[0].naam)} in de tekening?`;
   if (a && stapId === 'voorspel') {
-    const r = a.relaties.find(x => ['stijgt', 'daalt'].includes(x.soort) && !x.keuze && veld(x.veld));
+    const r = a.relaties.find(x => ['stijgt', 'daalt'].includes(x.soort) && !x.keuze && veld(x.veld) && !module.oefenen?.meetniveaus?.[x.meting]);
     if (r) return `Je zet ${aanhaling(veld(r.veld).name)} hoger. Wat doet ${aanhaling(r.meting)}?`;
   }
   if (a && stapId === 'stel') {
-    const r = a.relaties.find(x => ['stijgt', 'daalt'].includes(x.soort) && !x.keuze && veld(x.veld));
+    const r = a.relaties.find(x => ['stijgt', 'daalt'].includes(x.soort) && !x.keuze && veld(x.veld) && !module.oefenen?.meetniveaus?.[x.meting]);
     if (r) return `Zet ${aanhaling(veld(r.veld).name)} zo dat ${aanhaling(r.meting)} op het doel komt.`;
   }
   if (stapId === 'reken') {
