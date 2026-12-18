@@ -9517,5 +9517,25 @@
       "techniek/mechanismenlab/modules.js",
       "techniek/mechanismenlab/oefenvragen.js"
     ]
+  },
+  {
+    "id": "techniek2-elektromotor",
+    "publicatiedatum": null,
+    "titel": "Meet de stroom bij een zwaardere motorlast",
+    "omschrijving": "Verander de belasting op de as en meet de stroom bij dezelfde voedingsspanning.",
+    "vak": "techniek",
+    "lab": "techniek/elektromotorlab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1822
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/elektromotorlab/model.js",
+      "techniek/elektromotorlab/app.js"
+    ]
   }
 ]
