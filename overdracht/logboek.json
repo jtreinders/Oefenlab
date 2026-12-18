@@ -2593,7 +2593,7 @@
   },
   {
     "id": "audit-krachtenschalen",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-18",
     "titel": "Bekijk de krachtenschaal in de tekening",
     "omschrijving": "Bij het tekenen en samenstellen staat een maatstreep in de tekening. In andere labs staat bij het beeld of je de lengte van krachtpijlen kunt vergelijken.",
     "vak": "natuurkunde",
@@ -2604,17 +2604,13 @@
     "prs": [
       1809
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "natuurkunde/krachten/krachten-tekenen.html",
-      "natuurkunde/krachten/krachten-samenstellen.html",
-      "natuurkunde/drijvenlab/index.html"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Geslaagde automatische publicatierun 50352438209 op 18 december 2026, inclusief alle vier audit-PR’s. Git-versie bf3c57f5d53975884f5f714fed910d4faf3da720, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "audit-schaalmaten",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-18",
     "titel": "Lees wat er bij een maat is gemeten",
     "omschrijving": "Bij de zon, planeten en andere voorwerpen staat duidelijker welke maat je vergelijkt. In de zoekopgaven sluit het antwoord aan op de grenzen in de vraag.",
     "vak": "natuurkunde",
@@ -2625,12 +2621,9 @@
     "prs": [
       1809
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "natuurkunde/van-atoom-tot-heelal/voorwerpen.js",
-      "natuurkunde/schaallab/werkvormen.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Geslaagde automatische publicatierun 50352438209 op 18 december 2026, inclusief alle vier audit-PR’s. Git-versie bf3c57f5d53975884f5f714fed910d4faf3da720, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "krachten-tabwissel",
@@ -4676,7 +4669,7 @@
   },
   {
     "id": "audit-osmose",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-18",
     "titel": "Volg osmose tot het evenwicht",
     "omschrijving": "De pijlen en het celvolume komen tegelijk tot evenwicht. Als een cel barst, toont de membraanweergave de gebarsten cel.",
     "vak": "biologie",
@@ -4687,16 +4680,13 @@
     "prs": [
       1807
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "biologie/osmose/model.js",
-      "biologie/osmose/beeld.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Geslaagde automatische publicatierun 50352438209 op 18 december 2026, inclusief alle vier audit-PR’s. Git-versie bf3c57f5d53975884f5f714fed910d4faf3da720, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "audit-fotosynthese",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-18",
     "titel": "Vergelijk gaswisseling bij genoeg en weinig licht",
     "omschrijving": "De uitleg en de vragen laten zien dat een blad bij genoeg licht netto zuurstof afgeeft. Bij weinig licht kan het blad juist netto zuurstof opnemen.",
     "vak": "biologie",
@@ -4707,11 +4697,9 @@
     "prs": [
       1807
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "biologie/fotosynthese/fotosynthese.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Geslaagde automatische publicatierun 50352438209 op 18 december 2026, inclusief alle vier audit-PR’s. Git-versie bf3c57f5d53975884f5f714fed910d4faf3da720, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "osmoselab-nieuw",
@@ -5417,7 +5405,7 @@
   },
   {
     "id": "audit-windrichting",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-18",
     "titel": "Volg wind rond een drukgebied",
     "omschrijving": "Op de weerkaart draait de wind linksom rond lage druk en rechtsom rond hoge druk. Zet het drukverschil op nul en de pijl verdwijnt.",
     "vak": "aardrijkskunde",
@@ -5428,12 +5416,9 @@
     "prs": [
       1806
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "aardrijkskunde/verdieping/beeld.js",
-      "aardrijkskunde/verdieping/model.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Geslaagde automatische publicatierun 50352438209 op 18 december 2026, inclusief alle vier audit-PR’s. Git-versie bf3c57f5d53975884f5f714fed910d4faf3da720, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "aardrijkskunde-onderzoeken",
@@ -7591,7 +7576,7 @@
   },
   {
     "id": "audit-reactiemechanismen",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-18",
     "titel": "Volg hoe groepen aan een alkeen hechten",
     "omschrijving": "Bij hydroborering zie je waarom boor bij een asymmetrisch alkeen aan één kant hecht en hoe daar later OH komt. In Substitutie en eliminatie lees je wat een grote base verandert.",
     "vak": "hoger-onderwijs",
@@ -7602,16 +7587,13 @@
     "prs": [
       1808
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "hoger-onderwijs/additie/kern.js",
-      "hoger-onderwijs/reactiemechanismen/kern.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Geslaagde automatische publicatierun 50352438209 op 18 december 2026, inclusief alle vier audit-PR’s. Git-versie bf3c57f5d53975884f5f714fed910d4faf3da720, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "audit-broeikaseffect",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-18",
     "titel": "Hoe waterdamp opwarming versterkt",
     "omschrijving": "Bij het broeikaseffect oefen je hoe extra waterdamp na opwarming de temperatuur verder kan laten stijgen.",
     "vak": "scheikunde",
@@ -7622,12 +7604,9 @@
     "prs": [
       1808
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "scheikunde/broeikaseffect/kern.js",
-      "scheikunde/broeikaseffect/index.html"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Geslaagde automatische publicatierun 50352438209 op 18 december 2026, inclusief alle vier audit-PR’s. Git-versie bf3c57f5d53975884f5f714fed910d4faf3da720, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "binas-redox-zouten",
