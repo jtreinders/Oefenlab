@@ -1937,6 +1937,15 @@ window.ONDERDELEN = [
     bestand: "natuurkunde/straling/index.html",
     slot: true
   },
+  {
+    vak: "natuurkunde", onderwerp: "straling",
+    titel: "Radioactief verval",
+    schooltype: "havo/vwo", bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Laat kernen vervallen, stel vervalvergelijkingen op en reken met halveringstijd en dosis.", zoektekst: "Alfa-, bèta- en gammastraling, vervalvergelijkingen en vervalreeksen, halveringstijd en activiteit, halveringsdikte, geabsorbeerde en equivalente dosis en (vwo) energie bij verval met E = mc². Met een simulatie van 400 kernen en opgaven met Binas.",
+    plaatje: "img/radioactief-verval.jpg",
+    bestand: "natuurkunde/radioactief-verval/index.html"
+  },
 
   {
     vak: "natuurkunde", onderwerp: "materie",

@@ -9357,5 +9357,24 @@
       "scheikunde/periodiek-systeem/index.html",
       "gedeeld/kernbeeld.js"
     ]
+  },
+  {
+    "id": "radioactief-verval-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Radioactief verval",
+    "omschrijving": "Laat kernen vervallen en volg een vervalreeks tot een stabiele kern. Oefen vervalvergelijkingen, halveringstijd, activiteit, halveringsdikte en dosis, en op vwo de energie bij verval.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/radioactief-verval/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1830
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/radioactief-verval/index.html"
+    ]
   }
 ]
