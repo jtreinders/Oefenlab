@@ -8955,5 +8955,26 @@
       "aardrijkskunde/wereldcijferslab/start.js",
       "aardrijkskunde/wereldcijferslab/app.js"
     ]
+  },
+  {
+    "id": "bronnen-reclame-oefenadvertentie",
+    "publicatiedatum": null,
+    "titel": "Bekijk een reclame met een feit en een claim",
+    "omschrijving": "Op de verzonnen Zoemr-advertentie zie je welke informatie je kunt nameten en welke zin vooral wil overtuigen.",
+    "vak": "nederlands",
+    "lab": "nederlands/spelling/bronnen-en-reclame.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1826
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/spelling/bronnen-en-reclame.js",
+      "nederlands/spelling/beelden/bronnen-en-reclame/zoemr-productbeeld.webp",
+      "img/nederlands-bronnen-en-reclame.jpg"
+    ]
   }
 ]
