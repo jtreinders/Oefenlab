@@ -1,7 +1,7 @@
 // Van atoom tot heelal: elk voorwerp heeft een vaste plek; alleen de zoom (één getal, e) verandert.
 // Voorwerpen staan in voorwerpen.js, beelden in beelden/<id>.webp, tekeningen in code in TEK hieronder.
-import { voorwerpen as ITEMS } from './voorwerpen.js';
-
+import { voorwerpen as ALLE } from './voorwerpen.js';
+let ITEMS=ALLE;
 const $=s=>document.getElementById(s),cv=$('c'),x=cv.getContext('2d'),app=$('app'),T=Math.PI*2,MIN=-35.2,MAX=27.3;
 let W=1,H=1,M=1,dpr=1,e=.75,doel=.75,sel=null,speelt=false,aan=false,vorig=0,nacht=0,asp=0;
 const inLab=new URLSearchParams(location.search).has('lab'),haak={};let geheim=false,streep=null;document.documentElement.classList.toggle('lab',inLab);
@@ -67,9 +67,9 @@ const GLOED=new Set(['proximaster','sirius','pollux','arcturus','rigel','betelge
 function schaduw(b){const k=150/Math.max(b.width,b.height),w=b.width*k|0||1,h=b.height*k|0||1;return doek(w+30,h+30,g=>{g.filter='blur(3px)';g.drawImage(b,15,15,w,h);g.filter='none';g.globalCompositeOperation='source-in';g.fillStyle='#22303c';g.fillRect(0,0,w+30,h+30)})}
 /* beelden blijven in het geheugen, in vier formaten, zodat zoomen niet hapert */
 function formaten(b){const a=[b];let w=b.width,h=b.height;while(Math.max(w,h)>70){w=Math.max(1,w>>1);h=Math.max(1,h>>1);const v=a[a.length-1];a.push(doek(w,h,g=>{g.imageSmoothingQuality='high';g.drawImage(v,0,0,w,h)}))}return a}
-for(const o of ITEMS){byId[o.id]=o;const t=o.v?0:TEK[o.id];if(t){const c=t();o.f=formaten(c);if(o.m<1.2e4&&!/^(planck|quark|gamma|rontgen|violet|rood|infrarood|magnetron|fm|waterstof|koolstof|cesium)$/.test(o.id))o.sch=schaduw(c);o.g=GLOED.has(o.id)?620/440:1;o.v=o.g>1?1:c.width/c.height}
+for(const o of ALLE){byId[o.id]=o;const t=o.v?0:TEK[o.id];if(t){const c=t();o.f=formaten(c);if(o.m<1.2e4&&!/^(planck|quark|gamma|rontgen|violet|rood|infrarood|magnetron|fm|waterstof|koolstof|cesium)$/.test(o.id))o.sch=schaduw(c);o.g=GLOED.has(o.id)?620/440:1;o.v=o.g>1?1:c.width/c.height}
  const tm=o.tw||o.m;o.w=o.as==='h'?tm*o.v:tm;o.h=o.as==='h'?tm:tm/o.v;o.s=Math.max(o.w,o.h);o.a=0;o.r=regels(o.n)}
-ITEMS.sort((a,b)=>a.s-b.s);
+ALLE.sort((a,b)=>a.s-b.s);
 function regels(n){const r=[''];for(const w of n.split(' ')){const l=r.length-1;if(r[l]&&(r[l]+' '+w).length>14)r.push(w);else r[l]+=(r[l]?' ':'')+w}return r}
 /* vaste plekken: van klein naar groot, steeds zo dicht mogelijk bij het midden zonder overlap */
 function plaats(a){asp=a;const P=[];let h=1;for(const o of ITEMS){const tw=Math.max(...o.r.map(r=>r.length))*.062*o.s,bw=Math.max(o.w*(o.g||1),tw)/2+o.s*.045,bt=o.h*(o.g||1)/2+o.s*.04,bb=o.h/2+o.s*(.06+.125*o.r.length+.075);
@@ -137,7 +137,7 @@ function naar(v){doel=Math.max(MIN,Math.min(MAX,v));$('hint').style.opacity=0;st
 function knopR(){$('speel').innerHTML=speelt?'❚❚ <span>Pauze</span>':'▶ <span>Rondreis</span>';$('speel').setAttribute('aria-label',speelt?'Pauze':'Rondreis')}
 function speel(b){speelt=b;knopR();$('speel').setAttribute('aria-pressed',b);if(b&&doel>=MAX-.5)e=doel=MIN;if(b){$('hint').style.opacity=0;start()}}
 function focus(o){if(o.id==='heelal')return naar(Math.log10(o.s*1.25));const b=Math.max((Math.abs(o.x)+o.w*.62)*2*M/W,(Math.abs(o.y)+o.h*.62+o.s*.18)*2*M/(H*(inLab?.5:.74)));speel(false);naar(Math.log10(b))}
-function kies(o,z){sel=o;if(o)streep=null;haak.kies?.(o,!!z);$('kaart').hidden=!o;if(o){$('kaart').classList.toggle('anders',W>640?o.x>0&&o.id!=='heelal':o.y>0);$('kn').textContent=o.n;$('km').textContent=o.mt||[mens(o.m),wet(o.m)].filter(Boolean).join(' · ');$('kt').textContent=o.t;const f=o.m/1.75;$('kv').textContent=o.id==='mens'||o.m<1e-18||o.m>1e15||o.mt?'':f>=1?`Ongeveer ${groot(f)} keer zo groot als een mens.`:`Een mens is ongeveer ${groot(1/f)} keer zo groot.`;$('kc').textContent=o.c||'Tekening van Oefenlab.';if(o.mb){const a=document.createElement('a');a.href=o.mb;a.target='_blank';a.rel='noopener';a.textContent='Meer over de maat'+(/en\.wikipedia/.test(o.mb)?' (Engels)':'');$('kc').prepend(a,document.createElement('br'))}if(o.l){const a=document.createElement('a');a.href=o.l;a.target='_blank';a.rel='noopener';a.textContent='Bron';$('kc').append(' ',a)};if(z)focus(o);else doe(o)}start()}
+function kies(o,z){if(o&&!ITEMS.includes(o)){ITEMS=ALLE.filter(q=>q===o||ITEMS.includes(q));plaats(asp);lijst()}sel=o;if(o)streep=null;haak.kies?.(o,!!z);$('kaart').hidden=!o;if(o){$('kaart').classList.toggle('anders',W>640?o.x>0&&o.id!=='heelal':o.y>0);$('kn').textContent=o.n;$('km').textContent=o.mt||[mens(o.m),wet(o.m)].filter(Boolean).join(' · ');$('kt').textContent=o.t;const f=o.m/1.75;$('kv').textContent=o.id==='mens'||o.m<1e-18||o.m>1e15||o.mt?'':f>=1?`Ongeveer ${groot(f)} keer zo groot als een mens.`:`Een mens is ongeveer ${groot(1/f)} keer zo groot.`;$('kc').textContent=o.c||'Tekening van Oefenlab.';if(o.mb){const a=document.createElement('a');a.href=o.mb;a.target='_blank';a.rel='noopener';a.textContent='Meer over de maat'+(/en\.wikipedia/.test(o.mb)?' (Engels)':'');$('kc').prepend(a,document.createElement('br'))}if(o.l){const a=document.createElement('a');a.href=o.l;a.target='_blank';a.rel='noopener';a.textContent='Bron';$('kc').append(' ',a)};if(z)focus(o);else doe(o)}start()}
 function raak(X,Y){let b=null;for(const o of ITEMS){const p=o.p;if(!p||o.id==='heelal'&&p.s>M)continue;const r=Math.max(0,16-p.s/2);if(Math.abs(X-p.x)<p.w/2+r&&Y>p.y-p.h/2-r&&Y<p.y+p.h/2+r+(p.s>30?p.s*.2:0)&&(!b||Math.hypot(X-p.x,Y-p.y)/p.s<Math.hypot(X-b.p.x,Y-b.p.y)/b.p.s))b=o}return b}
 /* bediening */
 cv.addEventListener('wheel',v=>{v.preventDefault();speel(false);naar(doel+Math.max(-.5,Math.min(.5,v.deltaY*(v.deltaMode?.04:.0016)*(v.ctrlKey?4:1))))},{passive:false});
@@ -150,7 +150,15 @@ if(inLab){$('start').hidden=true}
 $('schuif').oninput=v=>{sleept=true;speel(false);naar(+v.target.value)};$('schuif').onchange=()=>sleept=false;
 $('min').onclick=()=>{speel(false);naar(doel-.5)};$('plus').onclick=()=>{speel(false);naar(doel+.5)};$('speel').onclick=()=>speel(!speelt);$('dicht').onclick=()=>{kies(null);cv.focus()};$('kz').onclick=()=>sel&&focus(sel);
 for(const[n,i]of[['Atoomkern','uraan'],['Atoom','water'],['Virus','corona'],['Cel','rode-bloedcel'],['Mens','mens'],['Aarde','aarde'],['Zon','zon'],['Melkweg','melkweg'],['Heelal','heelal']]){const b=document.createElement('button');b.textContent=n;b.onclick=()=>focus(byId[i]);$('sprong').append(b)}
-for(const o of[...ITEMS].sort((a,b)=>a.n.localeCompare(b.n,'nl')))$('kies').append(new Option(o.n,o.id));$('kies').onchange=v=>{if(v.target.value)kies(byId[v.target.value],true);v.target.value=''};
+function lijst(){$('kies').length=1;for(const o of[...ITEMS].sort((a,b)=>a.n.localeCompare(b.n,'nl')))$('kies').append(new Option(o.n,o.id))}
+/* alle voorwerpen of een willekeurig deel: per halve tienmacht blijft ongeveer de helft over; vaste voorwerpen blijven altijd */
+const VAST=new Set('uraan water corona rode-bloedcel mens aarde zon melkweg heelal planck waterstof maan school euroborg groningen nederland martinitoren'.split());
+let alles=inLab;try{if(!inLab)alles=localStorage.getItem('schaal_alles')==='1'}catch{}
+function kiesDeel(){if(alles){ITEMS=ALLE}else{const bak={};for(const o of ALLE){const k=Math.floor(Math.log10(o.s)*2);(bak[k]=bak[k]||[]).push(o)}const uit=new Set();for(const q of Object.values(bak)){const vrij=q.filter(o=>!VAST.has(o.id));for(let i=vrij.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[vrij[i],vrij[j]]=[vrij[j],vrij[i]]}const weg=Math.max(0,Math.min(vrij.length,q.length-Math.max(3,Math.ceil(q.length*.55))));for(const o of vrij.slice(0,weg))uit.add(o)}ITEMS=ALLE.filter(o=>!uit.has(o))}
+ if(sel&&!ITEMS.includes(sel))kies(null);if(asp)plaats(asp);lijst();knopA();start()}
+function knopA(){$('alles').setAttribute('aria-pressed',alles);$('alles').textContent=alles?'Alle voorwerpen':'Een deel';$('alles').title=alles?'Je ziet alle '+ALLE.length+' voorwerpen. Klik voor een willekeurig deel.':'Je ziet '+ITEMS.length+' van de '+ALLE.length+' voorwerpen. Klik voor alles.'}
+$('alles').onclick=()=>{alles=!alles;try{localStorage.setItem('schaal_alles',alles?1:0)}catch{}kiesDeel()};
+kiesDeel();$('kies').onchange=v=>{if(v.target.value)kies(byId[v.target.value],true);v.target.value=''};
 $('vol').onclick=async()=>{try{document.fullscreenElement?await document.exitFullscreen():await app.requestFullscreen()}catch{$('hint').textContent='Schermvullend wordt hier geblokkeerd. Open de pagina in een eigen tabblad.';$('hint').style.opacity=1}};
 document.addEventListener('fullscreenchange',()=>{const a=!!document.fullscreenElement;$('vol').setAttribute('aria-pressed',a);$('vol').innerHTML=a?'✕ <span>Sluit</span>':'⛶ <span>Schermvullend</span>'});
 let sn=true;try{sn=localStorage.getItem('schaal_snelkeuze')!=='0'}catch{}function knopS(){$('sprong').hidden=!sn;$('snel').setAttribute('aria-expanded',sn);$('snel').innerHTML='<span>Snelkeuze </span>'+(sn?'▾':'▴');$('snel').setAttribute('aria-label',sn?'Verberg snelkeuzebalk':'Toon snelkeuzebalk')}knopS();knopR();$('snel').onclick=()=>{sn=!sn;knopS();try{localStorage.setItem('schaal_snelkeuze',sn?1:0)}catch{}};
@@ -158,7 +166,7 @@ setInterval(()=>{if(beweging&&!aan&&!document.hidden){volgende-=1;if(volgende<0)
 $('bew').onclick=()=>{beweging=!beweging;stunt=null;knopB();try{localStorage.setItem('schaal_beweging',beweging?1:0)}catch{}start()};function knopB(){$('bew').setAttribute('aria-pressed',beweging);$('bew').textContent=beweging?'Beweging aan':'Beweging uit'}knopB();
 new ResizeObserver(maat).observe(app);maat();
 /* beelden laden: wat dicht bij de huidige schaal ligt eerst; daarna blijft alles in het geheugen */
-const rij=ITEMS.filter(o=>!o.f),totaal=rij.length;let klaar=0,mis=0;
+const rij=ALLE.filter(o=>!o.f),totaal=rij.length;let klaar=0,mis=0;
 function voortgang(){$('balkje').value=(klaar+mis)/totaal;$('laadt').textContent=klaar+mis<totaal?`Beelden laden: ${klaar} van ${totaal}. Je kunt al beginnen.`:mis?`Klaar, maar ${mis} beelden ontbreken. Laad de pagina opnieuw.`:'Alle beelden zijn geladen.'}
 async function laad(){while(rij.length){rij.sort((p,q)=>Math.abs(Math.log10(p.s)+.3-doel)-Math.abs(Math.log10(q.s)+.3-doel));const o=rij.shift();let ok=false;
  for(let p=0;p<3&&!ok;p++)try{const i=new Image;i.src='beelden/'+o.id+'.webp'+(p?'?poging='+p:'');await i.decode();o.f=formaten(i);if(o.m<1.2e4)o.sch=schaduw(o.f[1]||o.f[0]);ok=true}catch(f){await new Promise(r=>setTimeout(r,500))}
@@ -166,4 +174,4 @@ async function laad(){while(rij.length){rij.sort((p,q)=>Math.abs(Math.log10(p.s)
 voortgang();$('begin').onclick=()=>{$('start').hidden=true;$('boven').inert=$('onder').inert=false;cv.focus();start()};$('over').onclick=()=>{$('start').hidden=false;$('boven').inert=$('onder').inert=true;speel(false);$('begin').focus()};if(!inLab)$('boven').inert=$('onder').inert=true;
 addEventListener('keydown',v=>{if(v.key==='Escape'&&!$('start').hidden)$('begin').click()});
 for(let i=0;i<6;i++)laad();
-document.fonts?.ready.then(start);window.zoomwereld={ITEMS,haak,mens,wet,breedte,maatstreep,toets(b){geheim=b;lm='';start()},plaats,doe,naar,kies,byId,get e(){return e},get doel(){return doel},set(v){e=doel=v;teken()}};
+document.fonts?.ready.then(start);window.zoomwereld={ITEMS:ALLE,get zichtbaar(){return ITEMS},haak,mens,wet,breedte,maatstreep,toets(b){geheim=b;lm='';start()},plaats,doe,naar,kies,byId,get e(){return e},get doel(){return doel},set(v){e=doel=v;teken()}};
