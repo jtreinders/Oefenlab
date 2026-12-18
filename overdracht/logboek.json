@@ -9720,5 +9720,25 @@
       "techniek/roboticalab/app.js",
       "techniek/roboticalab/oefenvragen.js"
     ]
+  },
+  {
+    "id": "techniek2-sensoren",
+    "publicatiedatum": null,
+    "titel": "Meten en vergelijken met sensoren",
+    "omschrijving": "Onderzoek acht verbanden, bijvoorbeeld tussen pomptoerental en persdruk. Vul je eigen meettabel in en gebruik de grafiek voor je conclusie.",
+    "vak": "techniek",
+    "lab": "techniek/industriele-meettechniek/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1819
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/industriele-meettechniek/index.html",
+      "techniek/industriele-meettechniek/onderzoek.js"
+    ]
   }
 ]
