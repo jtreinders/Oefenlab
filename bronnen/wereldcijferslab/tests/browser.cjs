@@ -266,19 +266,22 @@ async function checkTouch(browser) {
 async function checkFailures(browser) {
   const context = await browser.newContext();
   const page = await context.newPage();
-  await page.route('**/momentopname.json', route => route.fulfill({status:503, body:'Tijdelijk onbereikbaar'}));
-  await page.goto(new URL(path, base).href);
-  await page.getByRole('button', {name:'Opnieuw laden'}).waitFor();
-  assert.match(await page.locator('#laden').innerText(), /tijdelijk onbereikbaar/);
-  assert.equal(await page.locator('#cijfers').isHidden(), true);
-  await page.unroute('**/momentopname.json');
   await page.addInitScript(() => {
     Object.defineProperty(window, 'localStorage', {get() { throw new Error('Opslag geweigerd'); }});
   });
-  await page.getByRole('button', {name:'Opnieuw laden'}).click();
-  await page.locator('#laden').waitFor({state:'hidden'});
-  await page.getByRole('tab', {name:'Oefenen'}).click();
-  assert.match(await page.locator('.exercise-prompt').innerText(), /voorraad/);
+  for (const resource of ['momentopname.json', 'grafieken.js']) {
+    await page.route('**/' + resource, route => route.fulfill({status:503, body:'Tijdelijk onbereikbaar'}));
+    await page.goto(new URL(path, base).href);
+    const retry = page.getByRole('button', {name:'Opnieuw laden'});
+    await retry.waitFor();
+    assert.match(await page.locator('#laden').innerText(), /tijdelijk onbereikbaar/);
+    assert.equal(await page.locator('#cijfers').isHidden(), true);
+    assert.equal(await page.getByRole('tablist').count(), 0);
+    await page.unroute('**/' + resource);
+    await retry.press('Enter');
+    await page.getByRole('tab', {name:'Oefenen'}).click();
+    assert.match(await page.locator('.exercise-prompt').innerText(), /voorraad/);
+  }
   await context.close();
 }
 
