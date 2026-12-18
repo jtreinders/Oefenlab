@@ -512,7 +512,7 @@ const programmaVragen = [
 export const oefenvragen = {
   typen: {inputs: [choice('type', 'Robottype', TYPEN, types.six.name)], model: typeModel, metrics: typeMeting,
     cfg: {vragen: [...Object.keys(types).map(herkenType), ...Object.keys(types).map(telAssen)]}},
-  bedienen: {inputs: gewrichten, model: armModel, metrics: armMeting, cfg: {uitsluiten: ['Hoek onderarm', 'X-positie', 'Y-positie'], reken: [rekenHoek], vragen: [welkGewricht, pakMissie, pakBotsing, pakVolgorde, draaiOpHoogte, handLos]}},
+  bedienen: {inputs: gewrichten, model: armModel, metrics: armMeting, cfg: {uitsluiten: ['Hoek onderarm'], meetniveaus: {'X-positie': 1, 'Y-positie': 1}, reken: [rekenHoek], vragen: [welkGewricht, pakMissie, pakBotsing, pakVolgorde, draaiOpHoogte, handLos]}},
   direct: {inputs: gewrichten, model: armModel, metrics: armMeting, cfg: {reken: [rekenHoek, rekenReik, rekenHoogte]}},
   inverse: {inputs: doelpunt, model: inversModel, metrics: inversMeting, cfg: {reken: [{
     id: 'horizontaal', niveau: 1, doel: 'Horizontale afstand', eenheid: 'cm', digits: 0, gegeven: ['x', 'y'],
