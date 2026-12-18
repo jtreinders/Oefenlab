@@ -35,10 +35,19 @@ test('beeldbank: oorspronkelijke schaalmaten en lokale beeldbestanden blijven co
   assert.equal(hash(detailAtlas.bestand),detailAtlas.sha256);
 });
 
-test('de detailbank is niet de schaalbeeldentabel',()=>{
+test('de detailbank is niet de schaalbeeldentabel',async()=>{
+  // Sinds #1717 staat deze logica in aanvullende-beelden.js; daarom test dit het gedrag en niet de broncode.
+  const { schaalIllustratieVoor } = await import('../../../site/natuurkunde/schaallab/aanvullende-beelden.js');
+  let illustraties=0;
+  for (const [id,asset] of Object.entries(beelden)) {
+    const schaal=schaalIllustratieVoor({id},asset);
+    if (asset.foto) assert.equal(schaal,null,id);   // een foto wordt geen illustratie
+    else { illustraties++; assert.equal(schaal.bestand,asset.src,id); }
+    for (const d of detailbeeldenVoor(id)) assert.notEqual(d.bestand,asset.src,id);   // detailbank staat los van de schaalbeelden
+  }
+  assert.ok(illustraties>0);
+  assert.equal(schaalIllustratieVoor({id:'x'},null),null);
   const script=readFileSync(new URL('schaallab.js',root),'utf8');
-  assert.match(script,/if\(!asset \|\| asset\.foto\)return null/);
-  assert.match(script,/const asset=Object\.hasOwn\(beelden,o\.id\)\?beelden\[o\.id\]:null/);
   assert.match(script,/const extra = detailbeeldenVoor\(o\.id\)/);
   assert.match(script,/niet op schaal/);
 });
