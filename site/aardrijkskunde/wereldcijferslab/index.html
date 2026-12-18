@@ -19,14 +19,17 @@
       <h1 class="ol-title"><span>Wereld in cijfers</span></h1>
       <p class="ol-lead">Bekijk, vergelijk en onderzoek cijfers over Nederland, de EU-27 en de wereld.</p>
     </div>
-    <nav class="ol-tabs" role="tablist" aria-label="Werkvorm">
+    <nav class="ol-tabs" role="tablist" aria-label="Werkvorm" hidden>
       <button class="ol-tab" type="button" role="tab" id="tab-cijfers" aria-controls="cijfers" aria-selected="true">Vrij proberen</button>
       <button class="ol-tab" type="button" role="tab" id="tab-uitleg" aria-controls="uitleg" aria-selected="false" tabindex="-1">Uitleg</button>
       <button class="ol-tab" type="button" role="tab" id="tab-onderzoek" aria-controls="onderzoek" aria-selected="false" tabindex="-1">Oefenen</button>
     </nav>
   </header>
 
-  <p id="laden" class="ol-card" role="status">De gegevens worden geladen…</p>
+  <div id="laden" class="ol-card" hidden>
+    <p id="laadmelding" role="status">De gegevens worden geladen…</p>
+    <button id="opnieuw-laden" class="ol-btn-ghost" type="button" hidden>Opnieuw laden</button>
+  </div>
   <noscript><p>Schakel JavaScript in om de cijfers en opdrachten te gebruiken.</p></noscript>
 
   <section id="cijfers" class="workspace" role="tabpanel" aria-labelledby="tab-cijfers" tabindex="0" hidden>
@@ -111,9 +114,8 @@
     <p>De rekenklok gebruikt kalenderjaren in UTC. Alleen recente jaartotalen (maximaal drie jaar oud) dienen als basis voor de demografische schattingen. De schattingen lopen gelijkmatig door het jaar. Elk informatiepaneel bevat de methode, de bron en de beperkingen.</p>
     <p id="bronversie"></p>
   </details>
+  <p><a href="../verdieping/?proef=handel">Onderzoek grondstoffen en wereldhandel</a></p>
 </main>
-
-<p class="ol-wrap"><a href="../verdieping/?proef=handel">Onderzoek grondstoffen en wereldhandel</a></p>
 <!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
 <details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
 <summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
@@ -123,7 +125,7 @@
 <ul><li><a href="../../aardrijkskunde/bevolkingslab/index.html">Bevolking</a></li></ul>
 </details>
 <!-- /over-dit-onderdeel -->
-<script type="module" src="app.js"></script>
+<script src="start.js" defer></script>
 <script src="../../terug.js" defer></script>
 </body>
 </html>
