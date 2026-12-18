@@ -1,5 +1,55 @@
 [
   {
+    "id": "lassen-vier-praktijkfotos",
+    "publicatiedatum": "2026-12-18",
+    "vak": "techniek",
+    "type": "verbeterd",
+    "titel": "Bekijk vier lasmethodes in de werkplaats",
+    "omschrijving": "Herken de lastoorts, lasstaaf, beklede elektrode en puntlasmachine op echte foto’s bij de uitleg.",
+    "onderdeel": "Lassen",
+    "url": "techniek/laslab/"
+  },
+  {
+    "id": "stoomketel-leesbare-meting",
+    "publicatiedatum": "2026-12-18",
+    "vak": "techniek",
+    "type": "verbeterd",
+    "titel": "Lees druk en temperatuur af bij de stoomketel",
+    "omschrijving": "Bekijk de wand, het water en de stoomruimte. Druk en kooktemperatuur staan samen op een duidelijk afleesbaar vlak.",
+    "onderdeel": "Stoom en warmte",
+    "url": "techniek/stoomlab/"
+  },
+  {
+    "id": "digitale-techniek-karnaugh-leesbaarheid",
+    "publicatiedatum": "2026-12-18",
+    "vak": "hoger-onderwijs",
+    "type": "verbeterd",
+    "titel": "Lees het Karnaugh-diagram makkelijker af",
+    "omschrijving": "Vergelijk de rijen en kolommen ook op een telefoon. Het diagram gebruikt meer ruimte en de legenda staat onder de vakken.",
+    "onderdeel": "Digitale techniek",
+    "url": "techniek/logische-schakelingen/index.html?niveau=3"
+  },
+  {
+    "id": "plaatgrenzen-in-het-landschap",
+    "publicatiedatum": "2026-12-18",
+    "vak": "aardrijkskunde",
+    "type": "verbeterd",
+    "titel": "Herken plaatgrenzen in het landschap",
+    "omschrijving": "Bekijk de rotswand bij Þingvellir en volg de San Andreasbreuk op een luchtfoto. Op je telefoon zoomt de kaart in op het gebied dat je kiest.",
+    "onderdeel": "Platentektoniek en aardbevingen",
+    "url": "aardrijkskunde/platentektonieklab/index.html"
+  },
+  {
+    "id": "cellen-microscoopfoto-maagslijmvlies",
+    "publicatiedatum": "2026-12-18",
+    "vak": "biologie",
+    "type": "verbeterd",
+    "titel": "Bekijk echt maagslijmvlies",
+    "omschrijving": "Zoom in op de maag. Vergelijk een echte microscoopfoto met de tekening en herken de kuiltjes en celkernen.",
+    "onderdeel": "Cellen",
+    "url": "biologie/cellen/cellenlab.html"
+  },
+  {
     "id": "wereldcijferslab-laadherstel",
     "publicatiedatum": "2026-12-18",
     "vak": "aardrijkskunde",

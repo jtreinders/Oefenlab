@@ -16,3 +16,16 @@ details.docent.uitklap{max-width:1000px;margin:24px 0}details.docent.uitklap .th
 
 .eco-hab-preview{display:block;width:100%;aspect-ratio:8/3;object-fit:cover;border-radius:6px;pointer-events:none}
 #scene .scene-species:is(:hover,:focus-visible)>rect{fill:#fff;fill-opacity:.16;stroke:#fff;stroke-width:2;paint-order:stroke;filter:drop-shadow(0 0 2px #172b24)}
+
+.bosketen {margin:10px 0 16px;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+.bosketen h4 {margin:0 0 8px}
+.keten-bos {display:block;width:100%;height:auto;border-radius:4px}
+.keten-beeld {display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:4px;margin:12px 0}
+.keten-beeld figure {margin:0;text-align:center;font-weight:700}
+.keten-beeld figure img {display:block;width:100%;height:clamp(54px,16vw,96px);object-fit:contain}
+.keten-beeld figure:not(.aan) img {opacity:.4}
+.keten-pijl {color:var(--acc-ink);font-size:1.35rem;font-weight:700;visibility:hidden}
+.keten-pijl.aan {visibility:visible}
+.keten-bediening {display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px}
+.keten-bediening button {min-width:44px;min-height:44px;padding-inline:8px}
+.keten-bediening [aria-current=step] {background:var(--acc-soft);border-color:var(--acc)}
