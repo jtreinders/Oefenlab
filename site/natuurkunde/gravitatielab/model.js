@@ -301,15 +301,23 @@ function gGDichtheid() {
 }
 
 /* ===== 3. Krachtenparen (derde wet van Newton) ===== */
+// Getekende x-richtingen en versnellingslengten, relatief aan de lichtste massa.
+export function pijlenPaar(m1, m2, duwt = false) {
+  const links = duwt ? -1 : 1;
+  const rechts = -links;
+  const lichtste = Math.min(m1, m2);
+  return { links, rechts, aLinks: links * lichtste / m1, aRechts: rechts * lichtste / m2 };
+}
+
 const PAREN = [
   { a: 'De aarde trekt aan de maan.', r: 'De maan trekt aan de aarde.', f: ['De maan trekt aan de zon.', 'De middelpuntzoekende kracht op de maan.', 'De zwaartekracht op de maan.'], l: ['aarde', 'maan'], ongelijk: true },
-  { a: 'Je hand duwt tegen de tafel.', r: 'De tafel duwt tegen je hand.', f: ['De zwaartekracht op de tafel.', 'De normaalkracht van de vloer op de tafel.', 'De wrijvingskracht op je hand.'], l: ['hand', 'tafel'] },
-  { a: 'De raket duwt de verbrandingsgassen naar achteren.', r: 'De gassen duwen de raket naar voren.', f: ['De gassen duwen tegen de lucht.', 'De zwaartekracht op de raket.', 'De luchtweerstand op de raket.'], l: ['raket', 'gas'], ongelijk: true },
+  { a: 'Je hand duwt tegen de tafel.', r: 'De tafel duwt tegen je hand.', f: ['De zwaartekracht op de tafel.', 'De normaalkracht van de vloer op de tafel.', 'De wrijvingskracht op je hand.'], l: ['hand', 'tafel'], duwt: true },
+  { a: 'De raket duwt de verbrandingsgassen naar achteren.', r: 'De gassen duwen de raket naar voren.', f: ['De gassen duwen tegen de lucht.', 'De zwaartekracht op de raket.', 'De luchtweerstand op de raket.'], l: ['raket', 'gas'], duwt: true, ongelijk: true },
   { a: 'De aarde trekt aan een appel.', r: 'De appel trekt aan de aarde.', f: ['De steel houdt de appel vast.', 'De normaalkracht op de appel.', 'De luchtweerstand op de appel.'], l: ['aarde', 'appel'], ongelijk: true },
-  { a: 'Een boek drukt op de tafel (het gewicht van het boek).', r: 'De tafel duwt omhoog tegen het boek (normaalkracht).', f: ['De aarde trekt aan het boek (zwaartekracht).', 'De vloer duwt tegen de tafel.', 'Het boek trekt aan de aarde.'], l: ['boek', 'tafel'],
+  { a: 'Een boek drukt op de tafel (het gewicht van het boek).', r: 'De tafel duwt omhoog tegen het boek (normaalkracht).', f: ['De aarde trekt aan het boek (zwaartekracht).', 'De vloer duwt tegen de tafel.', 'Het boek trekt aan de aarde.'], l: ['boek', 'tafel'], duwt: true,
     extra: 'De zwaartekracht op het boek is ook even groot, maar die hoort bij een ander paar: aarde en boek.' },
   { a: 'De zon trekt aan Jupiter.', r: 'Jupiter trekt aan de zon.', f: ['Jupiter trekt aan zijn manen.', 'De middelpuntzoekende kracht op Jupiter.', 'De zon trekt aan de aarde.'], l: ['zon', 'Jupiter'], ongelijk: true },
-  { a: 'Een zwemmer duwt met zijn voeten tegen de kant van het bad.', r: 'De kant duwt tegen de voeten van de zwemmer.', f: ['Het water remt de zwemmer af.', 'De zwaartekracht op de zwemmer.', 'De opwaartse kracht op de zwemmer.'], l: ['zwemmer', 'kant'] }
+  { a: 'Een zwemmer duwt met zijn voeten tegen de kant van het bad.', r: 'De kant duwt tegen de voeten van de zwemmer.', f: ['Het water remt de zwemmer af.', 'De zwaartekracht op de zwemmer.', 'De opwaartse kracht op de zwemmer.'], l: ['zwemmer', 'kant'], duwt: true }
 ];
 function gNPaar() {
   const p = kies(PAREN);
@@ -323,7 +331,7 @@ function gNPaar() {
     ...opties('Nee, ze werken op verschillende voorwerpen', ['Ja, ze zijn even groot en tegengesteld', 'Ja, daarom beweegt er niets'], { 'Ja, ze zijn even groot en tegengesteld': 'Krachten heffen elkaar alleen op als ze op hetzelfde voorwerp werken.', 'Ja, daarom beweegt er niets': 'Of iets beweegt, hangt af van alle krachten op <b>dat ene</b> voorwerp.' }),
     uitw: 'Nee. Actie werkt op het ene voorwerp, reactie op het andere.' });
   return { tag: 'derde wet', ask: p.a, big: 'Welke kracht hoort hierbij volgens de derde wet van Newton?', steps,
-    scene: { type: 'twee', m1: p.ongelijk ? 6 : 1, m2: 1, l1: p.l[0], l2: p.l[1], half: true }, naScene: { type: 'twee', m1: p.ongelijk ? 6 : 1, m2: 1, l1: p.l[0], l2: p.l[1], paar: true }, res: p.r };
+    scene: { type: 'twee', m1: p.ongelijk ? 6 : 1, m2: 1, l1: p.l[0], l2: p.l[1], duwt: p.duwt, half: true }, naScene: { type: 'twee', m1: p.ongelijk ? 6 : 1, m2: 1, l1: p.l[0], l2: p.l[1], duwt: p.duwt, paar: true }, res: p.r };
 }
 function gNStoelen() {
   const m1 = tussen(45, 80, 5), m2 = tussen(45, 95, 5), a1 = tussen(0.8, 3.0, 0.1), Fk = m1 * a1, a2 = Fk / m2;
@@ -335,7 +343,7 @@ function gNStoelen() {
       { t: 'num', kern: true, titel: 'Bereken de versnelling van B', hint: 'a = F / m', label: 'a<sub>B</sub> =', eenheid: 'm/s²', ans: a2,
         diag: [[a1, 'De krachten zijn gelijk, niet de versnellingen. Gebruik a = F/m.'], [a1 * m2 / m1, 'Je hebt de massa’s omgedraaid. a<sub>B</sub> = a<sub>A</sub> · m<sub>A</sub>/m<sub>B</sub>.']],
         uitw: `a<sub>B</sub> = ${fmt(Fk, 3)} / ${m2} = ${fmt(a2, 2)} m/s²` }],
-    scene: { type: 'twee', m1, m2, l1: 'A', l2: 'B', half: true }, naScene: { type: 'twee', m1, m2, l1: 'A', l2: 'B', paar: true, versnelling: true }, res: `a_B = ${fmt(a2, 2)} m/s²` };
+    scene: { type: 'twee', m1, m2, l1: 'A', l2: 'B', half: true, duwt: true }, naScene: { type: 'twee', m1, m2, l1: 'A', l2: 'B', paar: true, versnelling: true, duwt: true }, res: `a_B = ${fmt(a2, 2)} m/s²` };
 }
 function gNLancering() {
   const m = tussen(50, 150, 10), M = tussen(1000, 3000, 100), dv = tussen(0.5, 2.0, 0.1), dt = tussen(0.2, 1.0, 0.1), Fk = m * dv / dt, dV = Fk * dt / M;
@@ -346,7 +354,7 @@ function gNLancering() {
       { t: 'choice', titel: 'Welke kracht werkt er op de sonde?', hint: 'Derde wet.', ...opties('Een even grote kracht, de andere kant op', ['Geen kracht: de sonde duwt alleen', 'Een kleinere kracht, want de sonde is zwaarder']), uitw: `${fmt(Fk, 3)} N, tegengesteld.` },
       { t: 'num', kern: true, titel: 'Bereken de snelheidsverandering van de sonde', hint: 'Δv = F·Δt / M', label: 'Δv<sub>sonde</sub> =', eenheid: 'm/s', ans: dV,
         diag: [[dv, 'De snelheden zijn niet gelijk: de sonde is veel zwaarder.']], uitw: `Δv = ${fmt(Fk, 3)} · ${fmt(dt, 2)} / ${M} = ${F(dV, 'm/s')}. Let op: m·Δv is voor beide gelijk (impulsbehoud).` }],
-    scene: { type: 'twee', m1: M, m2: m, l1: 'sonde', l2: 'lander', half: true }, naScene: { type: 'twee', m1: M, m2: m, l1: 'sonde', l2: 'lander', paar: true, versnelling: true }, res: `Δv sonde = ${F(dV, 'm/s')}` };
+    scene: { type: 'twee', m1: M, m2: m, l1: 'sonde', l2: 'lander', half: true, duwt: true }, naScene: { type: 'twee', m1: M, m2: m, l1: 'sonde', l2: 'lander', paar: true, versnelling: true, duwt: true }, res: `Δv sonde = ${F(dV, 'm/s')}` };
 }
 
 /* ===== 4. Gravitatie-energie en ontsnappen ===== */
@@ -721,7 +729,7 @@ function gNGewicht() {
       { t: 'choice', titel: 'Wat is gewicht?', hint: 'Gewicht en zwaartekracht werken op verschillende voorwerpen.', ...opties('De kracht van jou op de vloer (of weegschaal)', ['De kracht van de aarde op jou', 'Je massa in kg', 'De kracht van de vloer op jou'], { 'De kracht van de aarde op jou': 'Dat is de zwaartekracht. Gewicht is de kracht op je <b>ondersteuning</b>.', 'Je massa in kg': 'Gewicht is een kracht, in newton.', 'De kracht van de vloer op jou': 'Dat is de normaalkracht. Gewicht is zijn reactiekracht (derde wet).' }), uitw: 'Gewicht = kracht op de ondersteuning. Volgens de derde wet even groot als de normaalkracht op jou.' },
       { t: 'num', kern: true, titel: 'Bereken de normaalkracht op jou en dus je gewicht', hint: `Tweede wet: F<sub>n</sub> − F<sub>z</sub> = m·a (omhoog positief). ${op ? 'a wijst omhoog.' : 'a wijst omlaag: neem a negatief.'}`, label: 'gewicht =', eenheid: 'N', ans: Fn,
         diag: [[m * g, 'Dat is je gewicht in een stilstaande lift. De lift versnelt.'], [m * (op ? g - a : g + a), 'Let op de richting van de versnelling.']], uitw: `F<sub>n</sub> = m·(g ${op ? '+' : '−'} a) = ${m} · (9,81 ${op ? '+' : '−'} ${fmt(a, 2)}) = ${fmt(Fn, 3)} N` }],
-    scene: { type: 'twee', m1: 6, m2: 1, l1: 'vloer', l2: 'jij', half: true }, naScene: { type: 'twee', m1: 6, m2: 1, l1: 'vloer', l2: 'jij', paar: true }, res: `gewicht in lift = ${fmt(Fn, 3)} N` };
+    scene: { type: 'twee', m1: 6, m2: 1, l1: 'vloer', l2: 'jij', half: true, duwt: true }, naScene: { type: 'twee', m1: 6, m2: 1, l1: 'vloer', l2: 'jij', paar: true, duwt: true }, res: `gewicht in lift = ${fmt(Fn, 3)} N` };
 }
 function gCZweef() {
   const r = tussen(4, 9, 0.5), T = tussen(4, 9, 0.5), g = 9.81, v = 2 * Math.PI * r / T, tan = v * v / (r * g), alfa = Math.atan(tan) * 180 / Math.PI;

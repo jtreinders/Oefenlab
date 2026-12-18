@@ -357,11 +357,18 @@ function tekenTwee() {
     if (rij.kop) tekst(rij.kop, 10, y - 30, { grootte: 13, kleur: K.soft });
     let Lf = basisL * rij.f; if (Lf > W * 0.3) { Lf = W * 0.3; afgekapt = true; } if (Lf < 8) { Lf = 8; afgekapt = true; }
     if (PIJLEN) {
-      pijl(x2 - r2, y, x2 - r2 - Lf, y, K.vak, '');
-      tekst(S.paar || S.vergelijk ? 'F' : `F<sub>${S.l1} op ${S.l2}</sub>`, x2 - r2 - Lf / 2, y - 14, { kleur: K.vak, uitlijn: 'center', grootte: 13, achter: true });
-      if (S.paar || S.vergelijk) { pijl(x1 + r1, y, x1 + r1 + Lf, y, K.vak, ''); tekst('F', x1 + r1 + Lf / 2, y - 14, { kleur: K.vak, uitlijn: 'center', grootte: 13, achter: true }); }
-      else if (S.half) tekst('?', x1 + r1 + 16, y - 12, { grootte: 20, kleur: K.vak });
-      if (S.versnelling) { const amax = 1 / Math.min(rij.m1, rij.m2); pijl(x1, y - r1 - 10, x1 - basisL * (1 / rij.m1) / amax, y - r1 - 10, K.v, 'a', 2.5); pijl(x2, y - r2 - 10, x2 + basisL * (1 / rij.m2) / amax, y - r2 - 10, K.v, 'a', 2.5); }
+      const { links, rechts, aLinks, aRechts } = M.pijlenPaar(rij.m1, rij.m2, S.duwt);
+      const start1 = x1 + r1 * links, start2 = x2 + r2 * rechts;
+      pijl(start2, y, start2 + Lf * rechts, y, K.vak, '');
+      tekst(S.paar || S.vergelijk ? 'F' : `F<sub>${S.l1} op ${S.l2}</sub>`, start2 + Lf * rechts / 2, y - 14, { kleur: K.vak, uitlijn: 'center', grootte: 13, achter: true });
+      if (S.paar || S.vergelijk) {
+        pijl(start1, y, start1 + Lf * links, y, K.vak, '');
+        tekst('F', start1 + Lf * links / 2, y - 14, { kleur: K.vak, uitlijn: 'center', grootte: 13, achter: true });
+      } else if (S.half) tekst('?', start1 + 16 * links, y - 12, { grootte: 20, kleur: K.vak });
+      if (S.versnelling) {
+        pijl(x1, y - r1 - 10, x1 + basisL * aLinks, y - r1 - 10, K.v, 'a', 2.5);
+        pijl(x2, y - r2 - 10, x2 + basisL * aRechts, y - r2 - 10, K.v, 'a', 2.5);
+      }
     }
   }
   if (S.toonF) tekst(`F = ${S.toonF}`, W / 2, H - 14, { uitlijn: 'center', kleur: K.vak, achter: true });
