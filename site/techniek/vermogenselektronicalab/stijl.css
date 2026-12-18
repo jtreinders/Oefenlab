@@ -37,8 +37,8 @@
   height: auto;
   min-height: 0;
 }
-#circuit { display: block; width: 100%; max-height: 242px; }
-#circuit text {
+:is(#circuit, .proefcircuit) { display: block; width: 100%; max-height: 242px; }
+:is(#circuit, .proefcircuit) text {
   fill: #182841;
   font: 700 16px "Atkinson Hyperlegible", sans-serif;
   text-anchor: middle;
@@ -47,26 +47,26 @@
   stroke-width: 2px;
   stroke-linejoin: round;
 }
-#circuit .wire, #circuit .coil, #circuit .symbol {
+:is(#circuit, .proefcircuit) .wire, :is(#circuit, .proefcircuit) .coil, :is(#circuit, .proefcircuit) .symbol {
   stroke: #283e57;
   stroke-width: 2.4;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-#circuit .wire, #circuit .coil { fill: none; }
-#circuit .symbol { fill: #fff; }
-#circuit .node { fill: #283e57; }
-#circuit .frame { fill: url(#frame); stroke: #637b97; stroke-width: 2; }
-#circuit .metal { fill: #aec4d7; stroke: #46627c; }
-#circuit .copper { fill: url(#copper); stroke: #9c5129; }
-#circuit .p-type { fill: #f3c4b8; stroke: #b15d4e; }
-#circuit .n-type { fill: #add5e8; stroke: #477a95; }
-#circuit .depletion { fill: #f5f0ff; stroke: #746296; stroke-dasharray: 4 3; opacity: .8; }
-#circuit .insulator { fill: #ece5f6; stroke: #82749a; }
-#circuit .paper, #circuit .rotor-gap { fill: #f8fbff; stroke: #57718e; }
-#circuit .channel { fill: #317b99; stroke: #163f60; }
-#circuit .flux, #circuit .field-arrow { stroke: #17668c; stroke-width: 4; fill: none; }
-#circuit .flow {
+:is(#circuit, .proefcircuit) .wire, :is(#circuit, .proefcircuit) .coil { fill: none; }
+:is(#circuit, .proefcircuit) .symbol { fill: #fff; }
+:is(#circuit, .proefcircuit) .node { fill: #283e57; }
+:is(#circuit, .proefcircuit) .frame { fill: url(#frame); stroke: #637b97; stroke-width: 2; }
+:is(#circuit, .proefcircuit) .metal { fill: #aec4d7; stroke: #46627c; }
+:is(#circuit, .proefcircuit) .copper { fill: url(#copper); stroke: #9c5129; }
+:is(#circuit, .proefcircuit) .p-type { fill: #f3c4b8; stroke: #b15d4e; }
+:is(#circuit, .proefcircuit) .n-type { fill: #add5e8; stroke: #477a95; }
+:is(#circuit, .proefcircuit) .depletion { fill: #f5f0ff; stroke: #746296; stroke-dasharray: 4 3; opacity: .8; }
+:is(#circuit, .proefcircuit) .insulator { fill: #ece5f6; stroke: #82749a; }
+:is(#circuit, .proefcircuit) .paper, :is(#circuit, .proefcircuit) .rotor-gap { fill: #f8fbff; stroke: #57718e; }
+:is(#circuit, .proefcircuit) .channel { fill: #317b99; stroke: #163f60; }
+:is(#circuit, .proefcircuit) .flux, :is(#circuit, .proefcircuit) .field-arrow { stroke: #17668c; stroke-width: 4; fill: none; }
+:is(#circuit, .proefcircuit) .flow {
   stroke: #bb4613;
   stroke-width: 3.2;
   stroke-linecap: round;
@@ -75,10 +75,10 @@
   pointer-events: none;
   stroke-dashoffset: var(--flow-offset, 0);
 }
-#circuit .flow.reverse { stroke-dashoffset: calc(-1 * var(--flow-offset, 0)); }
-#circuit .flow.secondary { stroke: #15699e; }
-#circuit .flow-arrow { fill: #bb4613; pointer-events: none; }
-#circuit .flow-arrow.secondary { fill: #15699e; }
+:is(#circuit, .proefcircuit) .flow.reverse { stroke-dashoffset: calc(-1 * var(--flow-offset, 0)); }
+:is(#circuit, .proefcircuit) .flow.secondary { stroke: #15699e; }
+:is(#circuit, .proefcircuit) .flow-arrow { fill: #bb4613; pointer-events: none; }
+:is(#circuit, .proefcircuit) .flow-arrow.secondary { fill: #15699e; }
 .circuit-legend { margin: 5px 0; color: var(--ol-soft); font-size: .86rem; }
 .phase-picker { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 8px; }
 .phase-picker select { flex: 1 1 220px; min-width: 0; }
@@ -144,6 +144,6 @@
 .powerlab .feedback[data-state="bad"] { border-color: var(--ol-bad); background: var(--ol-bad-bg); }
 .powerlab .feedback[data-state="hint"] { border-color: var(--ol-hint); background: var(--ol-hint-bg); }
 @media (max-width: 520px) {
-  #circuit text { font-size: 19px; }
+  :is(#circuit, .proefcircuit) text { font-size: 19px; }
   .scope-plot text { font-size: 21px; }
 }

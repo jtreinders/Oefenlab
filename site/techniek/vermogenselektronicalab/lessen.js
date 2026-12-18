@@ -236,3 +236,25 @@ export const modules = [
     ]
   }
 ];
+
+const onderzoek = {
+  brug: {
+    vraag: 'Hoe beïnvloedt de afvlakcondensator de spanningsrimpel bij dezelfde belasting?',
+    invoer: 'capacitance', uitvoer: 1, punten: [0, 100, 220, 470, 1000, 2200],
+    constant: 'De bron blijft 16 V piek bij 50 Hz. Dezelfde belasting van 100 Ω blijft aangesloten.'
+  },
+  pwm: {
+    vraag: 'Hoe verandert de gemiddelde spanning van de PWM-puls als die langer aan staat?',
+    invoer: 'duty', uitvoer: 0, punten: [10, 25, 40, 60, 80],
+    constant: 'Voedingsspanning 12 V. Schakelfrequentie, motor en belasting blijven gelijk.'
+  },
+  converters: {
+    vraag: 'Hoe beïnvloedt de schakelfrequentie de stroomrimpel van de spoel in de buckconverter?',
+    invoer: 'frequency', uitvoer: 2, punten: [500, 1000, 1750, 2500, 4000],
+    constant: 'Houd de buckschakeling, voedingsspanning, dutycycle, spoel, condensator en belasting gelijk.',
+    digits: 3
+  }
+};
+for (const module of modules) {
+  if (onderzoek[module.id]) module.onderzoek = onderzoek[module.id];
+}
