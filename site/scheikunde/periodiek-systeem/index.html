@@ -38,6 +38,10 @@ body.vraag-actief .ps-stage{height:min(52vh,460px)}
 .info-el{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:8px 0}
 .info-el dt{color:var(--muted)}
 .info-el dd{margin:0;font-weight:700}
+@media (max-width:380px){
+  .info-el{grid-template-columns:minmax(0,1fr);overflow-wrap:anywhere}
+  .info-el dd+dt{margin-top:4px}
+}
 .reeks{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:4px}
 .reeks li{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:4px 8px;border-radius:8px;background:#f7f9fc}
 .nucl{display:inline-flex;align-items:center;font-weight:700;vertical-align:middle}
