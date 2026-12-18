@@ -1,6 +1,6 @@
 # Vakinhoudelijke audit scheikunde · sessie 3
 
-Basis: `main` op `0ffae7616`. Herstel en testcode staan in [PR #1808](https://github.com/jtreinders/Oefenlab/pull/1808). Geraadpleegd bij de inventarisatie: overdracht Scheikunde-inhoudelijke-verdieping, Amfolyten, Buffers, Titreerlab en Elektrochemie, de decemberaudit en [#1606](https://github.com/jtreinders/Oefenlab/pull/1606), [#1752](https://github.com/jtreinders/Oefenlab/pull/1752), [#1766](https://github.com/jtreinders/Oefenlab/pull/1766) en [#1780](https://github.com/jtreinders/Oefenlab/pull/1780). BINAS was in deze sessie niet beschikbaar. De eerdere herstel-PR’s beschrijven hun eigen tabelcontroles.
+Startbasis: `main` op `0ffae7616`. Getest na integratie met `ebb771e99`. Herstel en testcode staan in [PR #1808](https://github.com/jtreinders/Oefenlab/pull/1808). Geraadpleegd bij de inventarisatie: overdracht Scheikunde-inhoudelijke-verdieping, Amfolyten, Buffers, Titreerlab en Elektrochemie, de decemberaudit en [#1606](https://github.com/jtreinders/Oefenlab/pull/1606), [#1752](https://github.com/jtreinders/Oefenlab/pull/1752), [#1766](https://github.com/jtreinders/Oefenlab/pull/1766) en [#1780](https://github.com/jtreinders/Oefenlab/pull/1780). BINAS was in deze sessie niet beschikbaar. De eerdere herstel-PR’s beschrijven hun eigen tabelcontroles.
 
 ## Bevindingen en herstel
 
@@ -14,6 +14,8 @@ Basis: `main` op `0ffae7616`. Herstel en testcode staan in [PR #1808](https://gi
 | P2 | Orbitalen | De weergave van de eerste uitlegstap en de ingedrukte knop konden verschillen. | De knopselectie volgt de daadwerkelijk getekende weergave. Bij Vrij proberen blijft de opgeslagen keuze beschikbaar. De schoolboekconventie La in groep 3 en het IUPAC-projectalternatief Lu stonden al in het docentblok. [IUPAC-project groep 3](https://iupac.org/project/2015-039-2-200/) |
 | P3 | Stereochemie | Oefenen wisselde de termen chiraal centrum en stereocentrum af. | Het lab gebruikt voor de getoonde C-atomen stereocentrum en benoemt chiraliteitscentrum als type. Een meso-molecuul heeft stereocentra en is als geheel achiraal. [IUPAC Gold Book stereo-isomerism](https://goldbook.iupac.org/terms/view/S05983) |
 
+**Testresultaat.** 579 lokale tests geslaagd. `python3 tools/controleer.py` geeft nul fouten en dezelfde melding over het ontbrekende Uitleg-tabblad in Topografie als op de basis.
+
 ## Modellen en toetsbewijs
 
 - **Additie.** Een nieuwe test telt C, H, Br en O in alle 48 getoonde productformules. De referentie komt uit de uitgangsformule plus de netto toegevoegde groepen. Bij propeen en hydroborering–oxidatie is dat C₃H₆ + H₂O aan netto atomen, dus C₃H₈O. Deze test dekt de organische producten. Reactieve tussenstappen en nevenproducten worden schematisch weergegeven. De bestaande tests controleren de pijlankers, labels, stereochemie en unieke antwoorden.
@@ -23,7 +25,7 @@ Basis: `main` op `0ffae7616`. Herstel en testcode staan in [PR #1808](https://gi
 ## Genoemde issues en vragen voor JT
 
 - [#549](https://github.com/jtreinders/Oefenlab/issues/549) is gesloten en gaat over Tatoeba-zinnen in Taallabs. Voor Amfolyten is [#982](https://github.com/jtreinders/Oefenlab/issues/982) inhoudelijk relevant. Op main staan al een leerpad, casussen en onafhankelijke rekencontroles. Resterend is het docentbesluit over uitbreiding, bronwaarden en vrijgave. De berekening gebruikt een ideaal oplossingsmodel. Hoge concentraties verdienen aparte activiteitencorrecties als JT die verdieping wil aanbieden.
-- [#1608](https://github.com/jtreinders/Oefenlab/issues/1608). Kies welke extra isomeren in de spectrumopgaven horen en welke onder dezelfde meetcondities gemeten referenties gebruikt worden.
+- [#1608](https://github.com/jtreinders/Oefenlab/issues/1608). Het issue staat administratief open. [PR #1615](https://github.com/jtreinders/Oefenlab/pull/1615) heeft op main al 17 isomeren toegevoegd en de formule hersteld. De regressie bevestigt dat de afleiders dezelfde formule hebben. De spectra zijn gesimuleerd en de controle op experimentele pieken per stof resteert.
 - [#1609](https://github.com/jtreinders/Oefenlab/issues/1609). Methylbenzoaat blijft kwalitatief meta-richtend. Voor getallen zijn een controleerbare tabel of primaire publicatie én de reactiecondities nodig.
 - [#1610](https://github.com/jtreinders/Oefenlab/issues/1610) en [#1614](https://github.com/jtreinders/Oefenlab/issues/1614). De tekstpunten zijn hersteld. De resterende pijl-overlap bij SN2 en atoomoverlap in het A/B-beeld horen bij visuele controle.
 - [#1611](https://github.com/jtreinders/Oefenlab/issues/1611), [#1612](https://github.com/jtreinders/Oefenlab/issues/1612) en [#1613](https://github.com/jtreinders/Oefenlab/issues/1613). De bronkoppen, uitleg bij hydroborering en knopselectie zijn aangepakt. De IUPAC-passage stond al in main.
