@@ -8939,7 +8939,7 @@
     "id": "plaatgrenzen-in-het-landschap",
     "publicatiedatum": null,
     "titel": "Herken plaatgrenzen in het landschap",
-    "omschrijving": "Bekijk de rotswand bij Þingvellir en volg de San Andreasbreuk op een luchtfoto. Vergelijk beide voorbeelden met de kaart en de bewegende doorsnede.",
+    "omschrijving": "Bekijk de rotswand bij Þingvellir en volg de San Andreasbreuk op een luchtfoto. Op je telefoon zoomt de kaart in op het gebied dat je kiest.",
     "vak": "aardrijkskunde",
     "lab": "aardrijkskunde/platentektonieklab/index.html",
     "onderdeel": null,
@@ -8952,6 +8952,8 @@
     "publicatiebewijs": null,
     "bewijsbestanden": [
       "aardrijkskunde/platentektonieklab/app.js",
+      "aardrijkskunde/platentektonieklab/beeld.js",
+      "aardrijkskunde/platentektonieklab/index.html",
       "aardrijkskunde/platentektonieklab/inhoud.js",
       "aardrijkskunde/platentektonieklab/stijl.css",
       "aardrijkskunde/platentektonieklab/beelden/almannagja.webp",

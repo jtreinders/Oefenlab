@@ -16,6 +16,46 @@ const labels = [
   [400, 333, 'Antarctische'], [478, 135, 'Arabische'],
 ];
 
+const wereld = { x: 0, y: 0, breedte: 720, hoogte: 360 };
+const mobiel = matchMedia('(max-width: 520px)');
+let gekozenPlek = null;
+let toonWereld = false;
+
+function pasKaartAan() {
+  const kaart = document.querySelector('#kaart');
+  const knop = document.querySelector('#kaartzoom');
+  const kanZoomen = mobiel.matches && gekozenPlek !== null;
+  const ingezoomd = kanZoomen && !toonWereld;
+  const naam = gekozenPlek?.[3];
+  const breedte = 216;
+  const hoogte = 108;
+  const gebied = ingezoomd ? {
+    x: Math.max(0, Math.min(wereld.breedte - breedte, gekozenPlek[1] / 100 * wereld.breedte - breedte / 2)),
+    y: Math.max(0, Math.min(wereld.hoogte - hoogte, gekozenPlek[2] / 100 * wereld.hoogte - hoogte / 2)),
+    breedte, hoogte,
+  } : wereld;
+
+  kaart.setAttribute('viewBox', `${gebied.x} ${gebied.y} ${gebied.breedte} ${gebied.hoogte}`);
+  kaart.setAttribute('aria-label', ingezoomd ? `Kaart rond ${naam}. Donkere lijnen geven plaatgrenzen aan.` :
+    'Wereldkaart van tektonische platen. Donkere lijnen geven plaatgrenzen aan.');
+  document.querySelector('#kaarttitel').textContent = ingezoomd ? `Kaart rond ${naam}` : 'Wereldkaart';
+  knop.hidden = !kanZoomen;
+  knop.textContent = ingezoomd ? 'Toon wereldkaart' : `Zoom in op ${naam}`;
+
+  sites.forEach(([id, x, y]) => {
+    const punt = document.querySelector(`#kaartkeuzes [data-site="${id}"]`);
+    punt.hidden = ingezoomd && id !== gekozenPlek[0];
+    punt.style.left = `${(x * wereld.breedte / 100 - gebied.x) / gebied.breedte * 100}%`;
+    punt.style.top = `${(y * wereld.hoogte / 100 - gebied.y) / gebied.hoogte * 100}%`;
+  });
+}
+
+export function kaartGebied(id) {
+  gekozenPlek = sites.find(([site]) => site === id) || null;
+  toonWereld = false;
+  pasKaartAan();
+}
+
 export function drawMap() {
   const svg = document.querySelector('#kaart');
   if (svg.hasChildNodes()) return;
@@ -27,6 +67,11 @@ export function drawMap() {
   document.querySelector('#kaartkeuzes').innerHTML = sites.map(([id,x,y,name,symbol]) =>
     `<button type="button" class="kaartpunt" data-site="${id}" style="left:${x}%;top:${y}%" aria-label="${name} op de kaart" title="${name}"><span aria-hidden="true">${symbol}</span></button>`
   ).join('');
+  document.querySelector('#kaartzoom').onclick = () => {
+    toonWereld = !toonWereld;
+    pasKaartAan();
+  };
+  mobiel.addEventListener('change', pasKaartAan);
 }
 
 export function mapContext(p, mode, navigate, active, modules) {
@@ -44,6 +89,7 @@ export function mapContext(p, mode, navigate, active, modules) {
   if (panel.dataset.site === current && panel.dataset.mode === mode) return;
   panel.dataset.site = current;
   panel.dataset.mode = mode;
+  kaartGebied(current);
   for (const button of panel.querySelectorAll('[data-site]')) {
     button.setAttribute('aria-pressed', String(button.dataset.site === current));
     button.onclick = () => navigate(mode, modules.find(m => m.id === button.dataset.site));

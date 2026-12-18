@@ -1,5 +1,5 @@
 import { modules, levels } from './inhoud.js';
-import { mapContext, drawMap, sites } from './beeld.js';
+import { mapContext, drawMap, kaartGebied, sites } from './beeld.js';
 import { maakOefenen } from '../oefenmotor.js';
 
 const $ = selector => document.querySelector(selector);
@@ -321,6 +321,7 @@ function questionPicture(vraag, kies, q) {
   if (map) {
     drawMap();
     panel.dataset.mode = 'oefen-kaart';
+    kaartGebied(null);
     $('#kaartstatus').textContent = 'Kies een plek op de kaart';
     for (const button of panel.querySelectorAll('[data-site]')) {
       const name = sites.find(([id]) => id === button.dataset.site)[3];
