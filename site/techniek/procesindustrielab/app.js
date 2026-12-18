@@ -195,6 +195,12 @@ function faultStatus() {
 function renderLesson() {
   const state = stateFor(module);
   const focus = state.step;
+  const photo = focus === 0 ? module.photo : null;
+  const photoHtml = photo ? `<figure class="procesfoto">
+    <img src="beelden/${photo.file}" width="${photo.width}" height="${photo.height}" alt="${photo.alt}" decoding="async">
+    <figcaption>${photo.caption}<small><a href="${photo.source}">${photo.author}</a> ·
+      <a href="${photo.licenseUrl}">${photo.license}</a> · verkleind.</small></figcaption>
+  </figure>` : '';
   $('werkblad').innerHTML = `<article class="card walk">
     <h2>${module.name}</h2>
     <p class="lead">${module.intro}</p>
@@ -202,7 +208,7 @@ function renderLesson() {
     <div class="step-dots" role="group" aria-label="Uitlegstappen">${module.steps.map((_, i) =>
       btn(`step-${i}`, i + 1, true, `aria-label="Stap ${i + 1}: ${module.parts[i]}"${i === focus ? ' aria-current="step"' : ''}`)).join('')}</div>
     <div class="walk-step" aria-live="polite">
-      <h3>${module.parts[focus]}</h3><p>${module.steps[focus]}</p>
+      <h3>${module.parts[focus]}</h3><p>${module.steps[focus]}</p>${photoHtml}
     </div>
     <div class="work-actions">
       ${btn('lesson-back', '← Vorige', true, focus === 0 ? 'disabled' : '')}
