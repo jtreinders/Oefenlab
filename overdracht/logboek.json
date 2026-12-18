@@ -9318,5 +9318,66 @@
     "bewijsbestanden": [
       "aardrijkskunde/bevolkingslab/start.js"
     ]
+  },
+  {
+    "id": "techniek2-integratie",
+    "publicatiedatum": null,
+    "titel": "Gerichte feedback bij rekenen in Techniek",
+    "omschrijving": "Krijg een aanwijzing als je eenheden verwisselt, een omrekenfactor mist of een verkeerd teken gebruikt.",
+    "vak": "techniek",
+    "lab": null,
+    "onderdeel": "Techniek",
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1818
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/oefenen/getal.js",
+      "techniek/oefenen/motor.js",
+      "techniek/hydraulieklab/index.html"
+    ]
+  },
+  {
+    "id": "techniek2-lashint",
+    "publicatiedatum": null,
+    "titel": "Hint bij lasfouten",
+    "omschrijving": "Bij Minder hulp helpt de hint je gericht naar de lasnaad te kijken en zelf te bedenken waar het misging.",
+    "vak": "techniek",
+    "lab": "techniek/laslab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1818
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/laslab/index.html",
+      "techniek/laslab/kern.js"
+    ]
+  },
+  {
+    "id": "techniek2-mechanismen",
+    "publicatiedatum": null,
+    "titel": "Meet aan een lager en een vliegwiel",
+    "omschrijving": "Onderzoek smeerfilm en toerentalvariatie. Reken aan de afgebeelde mechanismen en diagnoseer een lager aan de hand van trillingspieken.",
+    "vak": "techniek",
+    "lab": "techniek/mechanismenlab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1822
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/mechanismenlab/modules.js",
+      "techniek/mechanismenlab/oefenvragen.js"
+    ]
   }
 ]
