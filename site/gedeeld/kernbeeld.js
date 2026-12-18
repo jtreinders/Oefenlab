@@ -112,7 +112,7 @@ function draai(p, a, b) {
 
 export function maakKernbeeld(canvas, opties = {}) {
   const ctx = canvas.getContext('2d');
-  let el = opties.element, toonBanen = opties.banen !== false, W = 0, H = 0, dpr = 1, lay = null, frameId = null, levend = true;
+  let el = opties.element, toonBanen = opties.banen !== false, weergave = opties.weergave || 'schillen', anim = null, wolkDoek = null, wolkSleutel = '', W = 0, H = 0, dpr = 1, lay = null, frameId = null, levend = true;
   let elektronen = [], banen = [], stofAtomen = [];
   const t0 = klok();
 
@@ -294,15 +294,120 @@ export function maakKernbeeld(canvas, opties = {}) {
       }
       ctx.globalAlpha = 1;
     };
-    trek(false); tekenE(false);
+    if (weergave === 'wolk') {
+      const w = wolk(R);
+      ctx.save(); ctx.globalCompositeOperation = 'lighter';
+      ctx.drawImage(w, cx - R * 1.1, cy - R * 1.1, R * 2.2, R * 2.2); ctx.restore();
+    } else { trek(false); tekenE(false); }
     // kern in het midden (sterk vergroot)
     const A = el.Z + el.N, kr = R * Math.min(0.26, 0.04 * Math.cbrt(A) + 0.02);
     tekenKern(cx, cy, kr, t * 0.0003, -0.3, false);
-    trek(true); tekenE(true);
+    if (weergave !== 'wolk') { trek(true); tekenE(true); }
     // rand
     ctx.strokeStyle = 'rgba(120,215,230,0.55)'; ctx.lineWidth = 1.2;
     ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke();
     return kr;
+  }
+
+  /* Wolk: per schil een kansverdeling, als vaste puntenwolk (bolsymmetrisch, dus draaien hoeft niet). */
+  function wolk(R) {
+    const key = el.Z + '/' + Math.round(R) + '/' + dpr;
+    if (wolkDoek && wolkSleutel === key) return wolkDoek;
+    const S = Math.ceil(R * 2.2 * dpr), c = document.createElement('canvas'); c.width = c.height = S;
+    const g = c.getContext('2d'), m = S / 2, schaal = R * dpr, r = rng(el.Z * 97 + 3);
+    const sch = schillen(el.Z), n = sch.length;
+    const gauss = () => { let u = 0, v = 0; while (u === 0) u = r(); v = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
+    sch.forEach((aantal, k) => {
+      const straal = n === 1 ? 0.62 : 0.32 + 0.6 * (k / (n - 1));
+      const punten = Math.min(2200, 180 + aantal * 55);
+      for (let i = 0; i < punten; i++) {
+        // richting uniform op de bol; afstand rond de schilstraal (buitenste schil breder)
+        const zz = 2 * r() - 1, th = 2 * Math.PI * r(), rr = Math.sqrt(1 - zz * zz);
+        const d = Math.max(0.02, straal * (1 + (0.16 + 0.1 * (k === n - 1)) * gauss()));
+        const x = m + Math.cos(th) * rr * d * schaal, y = m + zz * d * schaal;
+        const diep = Math.sin(th) * rr; // voorkant iets lichter
+        g.fillStyle = diep > 0 ? 'rgba(120,240,140,0.55)' : 'rgba(80,200,110,0.35)';
+        g.beginPath(); g.arc(x, y, (1.1 + 0.7 * r()) * dpr, 0, Math.PI * 2); g.fill();
+      }
+    });
+    wolkDoek = c; wolkSleutel = key;
+    return c;
+  }
+
+  /* ---------- verval: alfa, bèta, gamma, elektronvangst, splijting ---------- */
+  const DX = -0.42, DY = -0.91; // richting waarin straling de kern verlaat (schuin omhoog)
+  const VERVAL_NAAM = { a: 'alfaverval', 'b-': 'bèta-min-verval', 'b+': 'bèta-plus-verval', ec: 'elektronvangst', it: 'gammastraling', g: 'gammastraling', sf: 'spontane splijting' };
+  function kiesUitgezonden(k, soort, a, b) {
+    // werk met de stand van de kern op het moment van verval
+    const pos = k.pts.map(p => draai(p, a, b));
+    const idx = pos.map((q, i) => i);
+    const rechtsboven = i => pos[i][0] * DX + pos[i][1] * DY + pos[i][2] * 0.3;
+    idx.sort((i, j) => rechtsboven(j) - rechtsboven(i));
+    if (soort === 'a') {
+      const p = idx.filter(i => k.soort[i] === 'p').slice(0, 2), n = idx.filter(i => k.soort[i] === 'n').slice(0, 2);
+      return { weg: [...p, ...n], om: [] };
+    }
+    if (soort === 'b-') return { weg: [], om: [idx.find(i => k.soort[i] === 'n')] };
+    if (soort === 'b+' || soort === 'ec') return { weg: [], om: [idx.find(i => k.soort[i] === 'p')] };
+    return { weg: [], om: [] };
+  }
+  function tekenVerval(cx, cy, Rpx, t) {
+    const k = pakKern(anim.Z, anim.N);
+    const schaal = Rpx / pakKern(118, 176).straal;
+    const f = Math.min(1, (klok() - anim.start) / anim.duur);           // 0..1
+    const vlieg = Math.max(0, (f - 0.25) / 0.75);                      // na een kwart begint het wegschieten
+    const e = 1 - Math.pow(1 - vlieg, 2);
+    const spr = { p: bolSprite(PROTON), n: bolSprite(NEUTRON) };
+    const lijst = k.pts.map((p, i) => {
+      const q = draai(p, anim.a, anim.b);
+      let x = q[0], y = q[1], z = q[2], soort = k.soort[i], alpha = 1;
+      if (anim.keuze.weg.includes(i)) {         // alfadeeltje
+        const ci = anim.keuze.weg.indexOf(i), off = [[-.45, -.3], [.45, -.3], [-.3, .4], [.3, .4]][ci];
+        const sx = DX * (k.straal + 0.6), sy = DY * (k.straal + 0.6), weg = e * (k.straal * 0.8 + 1.5);
+        x = x + (sx + off[0] - x) * Math.min(1, f * 4) + DX * weg; y = y + (sy + off[1] - y) * Math.min(1, f * 4) + DY * weg; z = k.straal + 1;
+      }
+      if (anim.keuze.om.includes(i) && f > 0.3) soort = soort === 'n' ? 'p' : 'n';
+      if (anim.soort === 'sf') { const kant = Math.sign(q[0] || 1); x += kant * e * k.straal * 0.55; y += (kant > 0 ? -1 : 1) * e * k.straal * 0.35; }
+      return { x, y, z, s: soort, flits: anim.keuze.om.includes(i) && f > 0.22 && f < 0.42 };
+    }).sort((u, v) => u.z - v.z);
+    for (const d of lijst) {
+      const rr = schaal * 0.52, x = cx + d.x * schaal, y = cy + d.y * schaal;
+      if (d.flits) { const gg = ctx.createRadialGradient(x, y, 0, x, y, rr * 3); gg.addColorStop(0, 'rgba(255,230,90,0.9)'); gg.addColorStop(1, 'rgba(255,230,90,0)'); ctx.fillStyle = gg; ctx.beginPath(); ctx.arc(x, y, rr * 3, 0, Math.PI * 2); ctx.fill(); }
+      ctx.drawImage(spr[d.s], x - rr, y - rr, rr * 2, rr * 2);
+    }
+    const kr = k.straal * schaal, ux = DX, uy = DY;
+    const label = (txt, x, y) => tekst(txt, x, y, { vet: true, maat: lay.breed ? 14 : 12, kleur: INKT, uitlijn: 'center' });
+    if (anim.soort === 'a' && vlieg > 0.15) {
+      const weg = DX * (k.straal + 0.6 + e * (k.straal * 0.8 + 1.5)), wegy = DY * (k.straal + 0.6 + e * (k.straal * 0.8 + 1.5));
+      tekst('α-deeltje (2 p + 2 n)', cx + weg * schaal + schaal * 1.6, cy + wegy * schaal + 5, { vet: true, maat: lay.breed ? 14 : 12 });
+    }
+    if (anim.soort === 'b-' || anim.soort === 'b+') {
+      if (f > 0.3) {
+        const d = kr + (f - 0.3) / 0.7 * Rpx * 1.5, x = cx + ux * d, y = cy + uy * d, rr = Math.max(4, schaal * 0.28);
+        ctx.drawImage(bolSprite(anim.soort === 'b-' ? ELEKTRON : '#e0559a'), x - rr, y - rr, rr * 2, rr * 2);
+        label(anim.soort === 'b-' ? 'e⁻ (bètadeeltje)' : 'e⁺ (positron)', x, y - rr - 8);
+        // neutrino: gestippeld spoor de andere kant op
+        ctx.setLineDash([3, 5]); ctx.strokeStyle = 'rgba(85,100,126,0.7)'; ctx.lineWidth = 1.5;
+        const nx = cx - kr * 0.9 - (f - 0.3) * Rpx * 0.9, ny = cy + kr * 0.5 + (f - 0.3) * Rpx * 0.5;
+        ctx.beginPath(); ctx.moveTo(cx - kr * 0.9, cy + kr * 0.5); ctx.lineTo(nx, ny); ctx.stroke(); ctx.setLineDash([]);
+        if (f > 0.6) tekst(anim.soort === 'b-' ? 'antineutrino' : 'neutrino', nx, ny + 16, { maat: 12, kleur: ZACHT, uitlijn: 'center' });
+      }
+    }
+    if (anim.soort === 'ec' && f < 0.35) {
+      const d = kr + (1 - f / 0.35) * Rpx * 1.4, x = cx - d * 0.9, y = cy + d * 0.45, rr = Math.max(4, schaal * 0.28);
+      ctx.drawImage(bolSprite(ELEKTRON), x - rr, y - rr, rr * 2, rr * 2);
+      label('elektron uit de binnenste schil', x, y + rr + 16);
+    }
+    if (anim.soort === 'it' || anim.soort === 'g' || ((anim.soort === 'a' || anim.soort === 'b-') && anim.gamma)) {
+      if (f > 0.35) {
+        const lang = (f - 0.35) / 0.65 * Rpx * 1.5, x0 = cx + ux * kr, y0 = cy + uy * kr;
+        ctx.strokeStyle = '#d99a00'; ctx.lineWidth = 3; ctx.beginPath();
+        for (let s = 0; s <= lang; s += 3) { const w = Math.sin(s * 0.35) * 6; ctx.lineTo(x0 + ux * s - uy * w, y0 + uy * s + ux * w); }
+        ctx.stroke();
+        label('γ-straling (een foton)', x0 + ux * lang, y0 + uy * lang - 12);
+      }
+    }
+    if (anim.soort === 'sf' && vlieg > 0.2) label('de kern splijt in twee stukken (+ losse neutronen)', cx - kr * 0.3, cy - kr - 22);
   }
 
   function tekenStof() {
@@ -391,7 +496,9 @@ export function maakKernbeeld(canvas, opties = {}) {
         stippellijn(atoom.x + Math.cos(hoek) * kr, atoom.y + Math.sin(hoek) * kr, p[0], p[1]);
       }
     }
-    tekenKern(kern.x, kern.y, kern.r, t * 0.00022 + 0.6, -0.35, true, true);
+    if (anim) tekenVerval(kern.x, kern.y, kern.r, t);
+    else tekenKern(kern.x, kern.y, kern.r, t * 0.00022 + 0.6, -0.35, true, true);
+    if (anim && klok() - anim.start >= anim.duur) { const k = anim; anim = null; if (k.klaar) k.klaar(); }
 
     // 5. aanwijzers en kopjes
     const mz = breed ? 15 : 13;
@@ -404,7 +511,7 @@ export function maakKernbeeld(canvas, opties = {}) {
       aanwijzer(atoom.x - kr * 0.7, atoom.y - kr * 0.7, atoom.x - R * 1.15, atoom.y - R * 0.95,
         'Atoomkern', ['sterk vergroot'], 'right');
       aanwijzer(kern.x, kern.y + kR * 0.95, kern.x - kern.r * 0.2, kern.y + kern.r + 46,
-        `Kern van ${el.naam}-${A}`, [`${el.Z} proton${el.Z === 1 ? '' : 'en'} (+) · ${el.N} neutron${el.N === 1 ? '' : 'en'}`, 'alle kernen op dezelfde schaal'], 'left');
+        `Kern van ${el.naam}-${A}`, [`${el.Z} proton${el.Z === 1 ? '' : 'en'} (+) · ${el.N} neutron${el.N === 1 ? '' : 'en'}`, el.info || 'alle kernen op dezelfde schaal'], 'left');
     } else {
       tekst('Stof', stof.x + stof.r + 10, stof.y - 4, { vet: true, maat: mz });
       tekst(stofNaam, stof.x + stof.r + 10, stof.y + 14, { maat: mz - 1 });
@@ -412,6 +519,7 @@ export function maakKernbeeld(canvas, opties = {}) {
       tekst(`${el.Z} elektron${el.Z === 1 ? '' : 'en'} (−)`, 10, atoom.y + R * 1.32 + 23, { maat: mz - 1 });
       tekst(`Kern ${el.naam}-${A}`, 10, kern.y - 8, { vet: true, maat: mz });
       tekst(`${el.Z} p⁺ · ${el.N} n`, 10, kern.y + 10, { maat: mz - 1 });
+      if (el.info) tekst(el.info, 10, kern.y + 28, { maat: mz - 2, kleur: ZACHT });
     }
     // legenda en modelgrens onderaan
     const ly = H - (breed ? 16 : 12), lx = breed ? 16 : 10, rl = breed ? 7 : 6;
@@ -465,6 +573,17 @@ export function maakKernbeeld(canvas, opties = {}) {
 
   return {
     zet(nieuw) { el = nieuw; bouw(); beschrijf(); teken(); start(); },
+    /* 'schillen' (bolletjes) of 'wolk' (kansverdeling) */
+    weergave(w) { weergave = w === 'wolk' ? 'wolk' : 'schillen'; teken(); },
+    /* Laat de kern vervallen. soort: 'a' | 'b-' | 'b+' | 'ec' | 'it' | 'sf'. klaar() wordt aan het eind aangeroepen. */
+    verval(soort, klaar, { gamma = false } = {}) {
+      if (minderBeweging()) { if (klaar) klaar(); return; }
+      const tNu = minderBeweging() ? 0 : klok() - t0, a = tNu * 0.00022 + 0.6, b = -0.35;
+      const k = pakKern(el.Z, el.N);
+      anim = { soort, Z: el.Z, N: el.N, a, b, gamma, start: klok(), duur: 2800, keuze: kiesUitgezonden(k, soort, a, b), klaar };
+      start();
+    },
+    bezig() { return !!anim; },
     /* de blauwe stippellijnen (banen) aan of uit */
     banen(aan) { toonBanen = !!aan; teken(); },
     stop() { levend = false; onderbreek(); ro.disconnect(); zichtbaar.disconnect(); },
