@@ -43,7 +43,7 @@ input[type=range]{width:100%;accent-color:var(--vak);min-height:44px}
   <header class="top">
     <div style="min-width:0"><h1 class="logo">Radioactief verval <small>straling, halveringstijd en dosis</small></h1><oefenlab-visie></oefenlab-visie></div>
     <span class="score" id="score" aria-live="polite"></span>
-    <span class="niveau"><span class="lbl" id="nivlbl">Niveau</span><span class="seg" role="group" aria-labelledby="nivlbl"><button type="button" data-niveau="havo" aria-pressed="true">Havo</button><button type="button" data-niveau="vwo" aria-pressed="false">Vwo</button></span></span>
+    <span class="niveau"><span class="lbl" id="nivlbl">Niveau</span><span class="seg" role="group" aria-labelledby="nivlbl"><button type="button" data-niveau="vmbo" aria-pressed="false">Vmbo</button><button type="button" data-niveau="havo" aria-pressed="true">Havo</button><button type="button" data-niveau="vwo" aria-pressed="false">Vwo</button></span></span>
     <nav class="tabs" role="tablist" aria-label="Werkvorm">
       <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
       <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
@@ -70,9 +70,9 @@ input[type=range]{width:100%;accent-color:var(--vak);min-height:44px}
 
   <details class="card docent uitklap">
     <summary>Voor de docent: model, gegevens en bronnen</summary>
-    <p><b>Niveaus.</b> Havo: α, β⁻, γ, vervalvergelijkingen, vervalreeksen, halveringstijd, activiteit, halveringsdikte en dosis. Vwo: daarnaast β⁺ en elektronvangst, A = (ln 2 / t½) · N en energie bij verval met E = Δm · c². Een vmbo-niveau volgt later.</p>
+    <p><b>Niveaus.</b> Havo: α, β⁻, γ, vervalvergelijkingen, vervalreeksen, halveringstijd, activiteit, halveringsdikte en dosis. Vwo: daarnaast β⁺ en elektronvangst, A = (ln 2 / t½) · N en energie bij verval met E = Δm · c². Vmbo (NaSk1): isotopen, soorten straling, doordringend vermogen, halveringstijd en activiteit in stappen (Binas vmbo-kgt tabel 22 en 32). Alle niveaus: bestraling en besmetting, beschermen, straling om je heen, toepassingen en meten met een GM-teller.</p>
     <p><b>Het beeld.</b> De kern heeft het echte aantal protonen en neutronen; het atoom is niet op schaal. Bij β⁻ wordt een neutron een proton en schiet er een elektron en een antineutrino uit; bij β⁺ een positron en een neutrino. Na een verval tekent het beeld het nieuwe element als neutraal atoom.</p>
-    <p><b>Gegevens.</b> Halveringstijden en vervalwijzen: ICRP Publication 107 (2008); atoommassa's: AME2020 (via het pakket radioactivedecay). De reeksen volgen telkens de belangrijkste tak. Binas kan op de laatste decimaal afwijken. De energie bij verval is berekend uit atoommassa's (bij β⁺ min twee elektronmassa's). Weegfactoren: α 20, β en γ 1 (ICRP 103).</p>
+    <p><b>Gegevens.</b> Halveringstijden en vervalwijzen: ICRP Publication 107 (2008); atoommassa's: AME2020 (via het pakket radioactivedecay). De reeksen volgen telkens de belangrijkste tak. Binas kan op de laatste decimaal afwijken. De energie bij verval is berekend uit atoommassa's (bij β⁺ min twee elektronmassa's). Weegfactoren: α 20, β en γ 1 (ICRP 103). Doses om je heen: RIVM (2024): gemiddeld 2,8 mSv per jaar, longfoto 0,04 mSv, werknemer maximaal 20 mSv per jaar. De GM-teller is een simulatie met barium-137m (t½ 153 s), een achtergrond van 0,4 tik per seconde en toevalsspreiding (Poisson).</p>
     <p><b>Binas (havo/vwo, 7e editie).</b> Formules: tabel 35E3. Vervalwijze en halveringstijd: de nuclidentabel. Controleer de tabelnummers in uw eigen druk.</p>
     <p><b>Verder.</b> Waarom kernen na lood instabiel zijn en hoe nieuwe elementen worden gemaakt: het lab <a href="../../scheikunde/periodiek-systeem/index.html">Periodiek systeem</a>.</p>
   </details>
@@ -81,8 +81,8 @@ input[type=range]{width:100%;accent-color:var(--vak);min-height:44px}
 <!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
 <details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
 <summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
-<p>Alfa-, bèta- en gammastraling, vervalvergelijkingen en vervalreeksen, halveringstijd en activiteit, halveringsdikte, geabsorbeerde en equivalente dosis en (vwo) energie bij verval met E = mc². Met een simulatie van 400 kernen en opgaven met Binas.</p>
-<p>Natuurkunde · Straling · havo/vwo</p>
+<p>Alfa-, bèta- en gammastraling, vervalvergelijkingen en vervalreeksen, halveringstijd en activiteit, halveringsdikte, geabsorbeerde en equivalente dosis en (vwo) energie bij verval met E = mc². Met vmbo-niveau (NaSk1), bestraling en besmetting, beschermen, toepassingen in het ziekenhuis, koolstofdatering, een GM-teller en een simulatie van 400 kernen.</p>
+<p>Natuurkunde · Straling · beide</p>
 <p>Verwante onderdelen:</p>
 <ul><li><a href="../../natuurkunde/straling/index.html">Straling</a></li></ul>
 </details>

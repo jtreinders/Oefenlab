@@ -9376,5 +9376,24 @@
     "bewijsbestanden": [
       "natuurkunde/radioactief-verval/index.html"
     ]
+  },
+  {
+    "id": "radioactief-verval-vmbo-toepassingen",
+    "publicatiedatum": null,
+    "titel": "Radioactief verval: vmbo, toepassingen en een GM-teller",
+    "omschrijving": "Radioactief verval heeft nu ook een vmbo-niveau. Nieuw voor alle niveaus: bestraling en besmetting, jezelf beschermen, straling om je heen, toepassingen in het ziekenhuis, koolstofdatering, de rookmelder en meten met een GM-teller.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/radioactief-verval/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1835
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/radioactief-verval/index.html"
+    ]
   }
 ]
