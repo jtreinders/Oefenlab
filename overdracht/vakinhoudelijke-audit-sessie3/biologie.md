@@ -1,6 +1,6 @@
 # Vakinhoudelijke audit biologie · sessie 3
 
-Basis: `main` op `0ffae7616`. Herstel en testcode staan in [PR #1807](https://github.com/jtreinders/Oefenlab/pull/1807). Gebruikt bij de inventarisatie: overdracht Biologie-uitbreidingsronde, Bloedsomloop, Spijsverteringslab, Fotosynthese-beeldronde, de recente beeld-PR’s #1750 en #1751 en het bestaande testpakket Biologieproeven.
+Startbasis: `main` op `0ffae7616`. Getest na integratie met `ebb771e99`. Herstel en testcode staan in [PR #1807](https://github.com/jtreinders/Oefenlab/pull/1807). Gebruikt bij de inventarisatie: overdracht Biologie-uitbreidingsronde, Bloedsomloop, Spijsverteringslab, Fotosynthese-beeldronde, de recente beeld-PR’s #1750 en #1751 en het bestaande testpakket Biologieproeven.
 
 ## Bevindingen en herstel
 
@@ -9,6 +9,8 @@ Basis: `main` op `0ffae7616`. Herstel en testcode staan in [PR #1807](https://gi
 | P1 | Osmose, dierlijke cel na lysis | De membraanstand bleef een intact selectief membraan met waterkanaal en twee stromingen tonen. | De stand toont de gebarsten cel zonder osmosepijlen. Een test opent de beeldfunctie direct bij volumes net onder en op de zwelgrens. |
 | P2 | Osmose, richting en evenwicht | De animatie, uitlezing en het rekenmodel gebruikten verschillende grenzen. Uitleg over concentratieverschil liet het effect van tegendruk impliciet. | Model en beeld hanteren dezelfde marge van 0,1 mOsm/L. De animatie eindigt bij een stationaire stap. Bij gelijke druk geldt de concentratieregel. Bij een plant kan turgor de netto waterstroom compenseren. |
 | P1 | Fotosynthese, blad en dag/nachtvergelijking | Alleen daglicht werd als voorwaarde gegeven voor netto CO₂-opname. Het grafiekmodel liet bij zwak licht al het omgekeerde zien. | Tekst, figuurbijschrift en opgave noemen voldoende licht. De regressietest controleert aan beide kanten van het compensatiepunt dat de plant fotosynthetiseert en in één geval toch netto CO₂ afgeeft. |
+
+**Testresultaat.** 62 lokale tests geslaagd. `python3 tools/controleer.py` geeft nul fouten en dezelfde melding over het ontbrekende Uitleg-tabblad in Topografie als op de basis.
 
 ## Modellen en bronnen
 
