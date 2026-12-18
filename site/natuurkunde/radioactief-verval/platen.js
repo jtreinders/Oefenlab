@@ -161,3 +161,75 @@ export function massadefect({ voor = [['Po-210', 209.982874]], na = [['Pb-206', 
   s += txt(16, 318, 'Atoommassa\'s (inclusief elektronen) uit AME2020; Binas gebruikt dezelfde soort waarden.', { maat: 11, kleur: ZACHT });
   return svg(620, 330, verborgen ? 'Massa voor en na verval; het massaverschil reken je zelf uit' : `Massa voor en na verval; het massaverschil is ${dm.toFixed(5)} u`, s);
 }
+
+/* ---------- bestraling en besmetting ---------- */
+export function besmetting() {
+  const mens = (x, kleur) => `<circle cx="${x}" cy="110" r="22" fill="${kleur}" stroke="#55647e"/><rect x="${x - 26}" y="136" width="52" height="110" rx="20" fill="${kleur}" stroke="#55647e"/>`;
+  const bron = (x, y) => `<circle cx="${x}" cy="${y}" r="9" fill="#f2c94c" stroke="#8a5a00" stroke-width="2"/><text x="${x}" y="${y + 4}" font-size="10" text-anchor="middle" fill="#5a3b00">☢</text>`;
+  let s = `<defs>${pijlDef('pz', KL.g)}</defs>` + txt(16, 24, 'Bestraling of besmetting?', { maat: 15, vet: true });
+  s += txt(150, 56, 'Bestraling', { maat: 14, vet: true, anker: 'middle' }) + mens(200, '#e8eef6') + bron(60, 180);
+  for (const dy of [-30, 0, 30]) s += `<line x1="72" y1="${180 + dy / 3}" x2="168" y2="${180 + dy}" stroke="${KL.g}" stroke-width="2" marker-end="url(#pz)"/>`;
+  s += txt(150, 280, 'Straling van buitenaf.', { maat: 12, anker: 'middle' }) + txt(150, 298, 'Weg bij de bron = geen straling meer.', { maat: 12, kleur: ZACHT, anker: 'middle' });
+  s += `<line x1="310" y1="44" x2="310" y2="300" stroke="${LIJN}"/>`;
+  s += txt(465, 56, 'Besmetting', { maat: 14, vet: true, anker: 'middle' }) + mens(465, '#e8eef6') + bron(455, 104) + bron(478, 180) + bron(450, 215);
+  s += txt(465, 280, 'Radioactieve stof óp of ín je lichaam.', { maat: 12, anker: 'middle' }) + txt(465, 298, 'Je wordt bestraald tot de stof weg is.', { maat: 12, kleur: ZACHT, anker: 'middle' });
+  return svg(620, 312, 'Bestraling: straling van buitenaf. Besmetting: radioactieve stof op of in het lichaam', s);
+}
+
+/* ---------- beschermen: afstand, tijd, afscherming ---------- */
+export function bescherming() {
+  let s = txt(16, 24, 'Jezelf beschermen tegen straling', { maat: 15, vet: true });
+  const kaart = (x, titel, regel1, regel2, teken) => `<rect x="${x}" y="44" width="184" height="236" rx="12" fill="#f7f9fc" stroke="${LIJN}"/>${teken}` +
+    txt(x + 92, 214, titel, { maat: 15, vet: true, anker: 'middle' }) + txt(x + 92, 238, regel1, { maat: 12, kleur: ZACHT, anker: 'middle' }) + txt(x + 92, 256, regel2, { maat: 12, kleur: ZACHT, anker: 'middle' });
+  s += kaart(16, 'Afstand', 'Hoe verder weg,', 'hoe minder straling.', `<circle cx="50" cy="120" r="10" fill="#f2c94c" stroke="#8a5a00"/><circle cx="160" cy="120" r="16" fill="#e8eef6" stroke="#55647e"/><line x1="64" y1="150" x2="146" y2="150" stroke="${INKT}" stroke-width="2" marker-end="url(#pk)"/><defs>${pijlDef('pk', INKT)}</defs>`);
+  s += kaart(218, 'Tijd', 'Hoe korter je erbij bent,', 'hoe kleiner de dosis.', `<circle cx="310" cy="120" r="40" fill="white" stroke="${INKT}" stroke-width="2"/><line x1="310" y1="120" x2="310" y2="92" stroke="${INKT}" stroke-width="3"/><line x1="310" y1="120" x2="332" y2="128" stroke="${INKT}" stroke-width="3"/>`);
+  s += kaart(420, 'Afscherming', 'Zet iets tussen jou', 'en de bron: lood, beton.', `<circle cx="450" cy="120" r="10" fill="#f2c94c" stroke="#8a5a00"/><rect x="490" y="80" width="22" height="80" fill="#7d8794"/><circle cx="560" cy="120" r="16" fill="#e8eef6" stroke="#55647e"/>`);
+  return svg(620, 292, 'Drie manieren om je te beschermen: afstand, tijd en afscherming', s);
+}
+
+/* ---------- straling om je heen (RIVM) ---------- */
+export function achtergrond() {
+  const rij = [['Gemiddeld per jaar in Nederland', 2.8], ['Kosmische straling (per jaar)', 0.3], ['Radon uit de bodem (per jaar)', 0.2], ['Kalium-40 in je eigen lichaam (per jaar)', 0.16], ['Vlucht naar Amerika', 0.05], ['Longfoto', 0.04]];
+  let s = txt(16, 24, 'Straling om je heen (equivalente dosis in mSv)', { maat: 15, vet: true });
+  rij.forEach(([t, v], i) => {
+    const y = 48 + i * 40, w = Math.max(3, v / 2.8 * 300);
+    s += txt(16, y + 18, t, { maat: 12 }) + `<rect x="290" y="${y + 4}" width="${w}" height="20" rx="4" fill="${i ? '#6fa8dc' : VAK}"/>` + txt(296 + w, y + 19, komma(v) + ' mSv', { maat: 12, vet: true });
+  });
+  s += txt(16, 312, 'Maximaal voor iemand die met straling werkt: 20 mSv per jaar. Bron: RIVM (2024).', { maat: 12, kleur: ZACHT });
+  return svg(620, 326, 'Staafjes: gemiddeld 2,8 mSv per jaar in Nederland, een longfoto 0,04 mSv', s);
+}
+const komma = x => String(x).replace('.', ',');
+
+/* ---------- toepassingen ---------- */
+export function toepassingen() {
+  const rij = [['Tc-99m', 'scan in het ziekenhuis', 'γ · 6 uur', 'γ komt het lichaam uit; na een dag is bijna alles weg'],
+    ['F-18', 'PET-scan', 'β⁺ · 110 minuten', 'positron geeft γ-straling die de scanner meet'],
+    ['I-131', 'schildklier behandelen', 'β⁻ · 8 dagen', 'schildklier neemt jood op; β doodt de cellen'],
+    ['Co-60', 'bestraling van tumoren', 'γ · 5,3 jaar', 'sterke γ-bron van buitenaf'],
+    ['C-14', 'ouderdom bepalen', 'β⁻ · 5700 jaar', 'hoe minder C-14, hoe ouder het hout of bot'],
+    ['Am-241', 'rookmelder', 'α · 430 jaar', 'α maakt lucht geleidend; rook stopt de stroom']];
+  let s = txt(16, 24, 'Toepassingen van radioactieve stoffen', { maat: 15, vet: true });
+  rij.forEach(([k, t, v, w], i) => {
+    const y = 42 + i * 48;
+    s += `<rect x="16" y="${y}" width="588" height="42" rx="8" fill="#f7f9fc" stroke="${LIJN}"/>`;
+    s += txt(28, y + 26, k.replace('-', '‑'), { maat: 14, vet: true, kleur: VAK }) + txt(100, y + 18, t, { maat: 13, vet: true }) + txt(100, y + 35, w, { maat: 11, kleur: ZACHT }) + txt(594, y + 26, v, { maat: 12, anker: 'end' });
+  });
+  return svg(620, 336, 'Toepassingen: technetium-99m, fluor-18, jood-131, kobalt-60, koolstof-14 en americium-241', s);
+}
+
+/* ---------- GM-teller: metingen ---------- */
+export function gmMeting({ punten = [], achter = 0, th = 153, verborgen = false } = {}) {
+  const W = 620, H = 380, X0 = 70, Y0 = 320, B = 520, Hh = 260;
+  const tmax = Math.max(600, ...punten.map(p => p[0] + 10)), nmax = Math.max(50, ...punten.map(p => p[1])) * 1.1;
+  const X = t => X0 + t / tmax * B, Y = n => Y0 - n / nmax * Hh;
+  let s = txt(16, 24, 'Metingen met de GM-teller (tellingen per 10 s)', { maat: 15, vet: true });
+  for (let t = 0; t <= tmax; t += 60) s += `<line x1="${X(t)}" y1="${Y0}" x2="${X(t)}" y2="${Y0 + 5}" stroke="${INKT}"/>` + txt(X(t), Y0 + 18, t, { maat: 10, kleur: ZACHT, anker: 'middle' });
+  const stap = Math.max(10, Math.round(nmax / 6 / 10) * 10);
+  for (let n = 0; n <= nmax; n += stap) s += `<line x1="${X0}" y1="${Y(n)}" x2="${X0 + B}" y2="${Y(n)}" stroke="${LIJN}"/>` + txt(X0 - 6, Y(n) + 4, n, { maat: 10, kleur: ZACHT, anker: 'end' });
+  if (achter) s += `<line x1="${X0}" y1="${Y(achter)}" x2="${X0 + B}" y2="${Y(achter)}" stroke="#8a5a00" stroke-dasharray="5 4"/>` + txt(X0 + B, Y(achter) - 5, 'achtergrond', { maat: 10, kleur: '#8a5a00', anker: 'end' });
+  for (const [t, n, bron] of punten) s += `<circle cx="${X(t)}" cy="${Y(n)}" r="4" fill="${bron ? '#2f86d6' : '#8a5a00'}"/>`;
+  s += `<line x1="${X0}" y1="${Y0}" x2="${X0 + B}" y2="${Y0}" stroke="${INKT}"/><line x1="${X0}" y1="${Y0}" x2="${X0}" y2="40" stroke="${INKT}"/>`;
+  s += txt(X0 + B / 2, Y0 + 38, 'tijd (s)', { maat: 12, anker: 'middle' });
+  s += txt(16, H - 4, 'Blauw: met bron. Bruin: zonder bron (achtergrond). Elke telling verschilt een beetje: verval is toeval.', { maat: 11, kleur: ZACHT });
+  return svg(W, H, 'Grafiek van gemeten tellingen per 10 seconden tegen de tijd', s);
+}

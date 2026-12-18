@@ -2,7 +2,7 @@
 import { maakKernbeeld } from '../../gedeeld/kernbeeld.js';
 import { BIJ_Z, BIJ_SYM, NUCLIDEN, VERVAL, atoomVoor, vervalInfo, hoofdVerval, naamVan, vergelijking, tijd, getal, macht } from '../../gedeeld/kernhulp.js';
 import * as P from './platen.js';
-import { STAPPEN, LEVELS, MEV_PER_U, ME, tijdIn } from './inhoud.js';
+import { STAPPEN, LEVELS, VOLGORDE, MEV_PER_U, ME, tijdIn } from './inhoud.js';
 
 const $ = s => document.querySelector(s);
 const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -101,11 +101,11 @@ function renderVrij() {
       <details class="info"><summary aria-label="Wat doe je hier?"><span aria-hidden="true">?</span></summary><div><p>Laat een kern vervallen en volg de reeks. Of kijk hoe een grote groep kernen vervalt, of hoe een scherm straling tegenhoudt.</p></div></details></div>
     <p>Hier zijn geen opgaven en geen score.</p>
     <div class="pick"><div class="picklabel">Wat wil je doen?</div><div class="pickrow"><select id="vmodus" aria-label="Wat wil je doen?">
-      <option value="verval">Laat een kern vervallen</option><option value="sim">Halveringstijd: veel kernen tegelijk</option><option value="scherm">Afschermen: straling tegenhouden</option></select></div></div>
+      <option value="verval">Laat een kern vervallen</option><option value="sim">Halveringstijd: veel kernen tegelijk</option><option value="scherm">Afschermen: straling tegenhouden</option><option value="gm">Meten met een GM-teller</option></select></div></div>
     <div id="vinhoud"></div></section>`;
   $('#vmodus').value = V.modus;
   $('#vmodus').onchange = e => { stopSim(); V.modus = e.target.value; bewaarV(); renderVrij(); };
-  ({ verval: vrijVerval, sim: vrijSim, scherm: vrijScherm })[V.modus]();
+  ({ verval: vrijVerval, sim: vrijSim, scherm: vrijScherm, gm: vrijGM })[V.modus] ? ({ verval: vrijVerval, sim: vrijSim, scherm: vrijScherm, gm: vrijGM })[V.modus]() : (V.modus = 'verval', vrijVerval());
 }
 function vrijVerval() {
   $('#vinhoud').innerHTML = `<label class="small" for="vkern">Kies een kern</label>
@@ -190,9 +190,48 @@ function vrijScherm() {
   upd();
 }
 
+/* --- GM-teller: barium-137m (t½ ≈ 2,6 min), achtergrond ≈ 0,4 tik per seconde --- */
+const GM_TH = 153.1, GM_ACHTER = 0.4, GM_START = 25;   // tikken per seconde van de bron bij t = 0
+function poisson(l) {
+  if (l > 40) { let u = 0, v = 0; while (!u) u = Math.random(); v = Math.random(); return Math.max(0, Math.round(l + Math.sqrt(l) * Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v))); }
+  let L = Math.exp(-l), k = 0, p = 1; do { k++; p *= Math.random(); } while (p > L); return k - 1;
+}
+let GM = null;
+function vrijGM() {
+  if (!GM) GM = { t: 0, bron: false, start: null, rijen: [] };
+  $('#vinhoud').innerHTML = `<p class="small">Een school-GM-teller en een bron met barium-137m. Meet eerst zonder bron (achtergrond). Zet dan de bron neer en meet steeds 10 seconden.</p>
+    <div class="actions"><button type="button" class="btn sec" id="gbron">${GM.bron ? 'Haal de bron weg' : 'Zet de bron neer'}</button><button type="button" class="btn" id="gmeet">Meet 10 s</button><button type="button" class="btn sec" id="gwacht">Wacht 1 minuut</button><button type="button" class="btn sec" id="greset">Opnieuw</button></div>
+    <table class="telling"><thead><tr><th>Tijd (s)</th><th>Bron?</th><th>Tikken in 10 s</th></tr></thead><tbody id="gtab"></tbody></table>
+    <form class="inrow" id="gschat"><label class="small" for="gth" style="width:100%">Jouw schatting van de halveringstijd (s)</label><input id="gth" inputmode="decimal" autocomplete="off"><button class="btn">Controleer</button></form>
+    <div class="fb" id="gfb" aria-live="polite"></div>`;
+  const teken = () => {
+    $('#gtab').innerHTML = GM.rijen.map(([t, b, n]) => `<tr><td>${t}</td><td>${b ? 'ja' : 'nee'}</td><td>${n}</td></tr>`).join('') || '<tr><td colspan="3">Nog geen metingen.</td></tr>';
+    const achter = GM.rijen.filter(r => !r[1]);
+    toonPlaat({ plaat: 'gmMeting', punten: GM.rijen.map(([t, b, n]) => [t, n, b]), achter: achter.length ? achter.reduce((s, r) => s + r[2], 0) / achter.length : 0 });
+    caption('GM-teller', GM.bron ? `Bron staat er sinds t = ${GM.start} s.` : 'Geen bron: je meet de achtergrond.');
+  };
+  $('#gbron').onclick = () => { GM.bron = !GM.bron; if (GM.bron && GM.start === null) GM.start = GM.t; vrijGM(); };
+  $('#gmeet').onclick = () => {
+    const bronDeel = GM.bron && GM.start !== null ? GM_START * GM_TH / Math.LN2 * (0.5 ** ((GM.t - GM.start) / GM_TH) - 0.5 ** ((GM.t + 10 - GM.start) / GM_TH)) : 0;
+    GM.rijen.push([GM.t, GM.bron, poisson(GM_ACHTER * 10 + bronDeel)]); GM.t += 10; teken();
+  };
+  $('#gwacht').onclick = () => { GM.t += 60; teken(); };
+  $('#greset').onclick = () => { GM = null; vrijGM(); };
+  $('#gschat').addEventListener('submit', e => {
+    e.preventDefault();
+    const v = Number($('#gth').value.replace(',', '.')), fb = $('#gfb');
+    if (!Number.isFinite(v) || v <= 0) { fb.className = 'fb hint'; fb.innerHTML = '<b>! Vul een getal in.</b>'; return; }
+    const af = Math.abs(v - GM_TH) / GM_TH;
+    fb.className = af <= 0.2 ? 'fb good' : 'fb bad';
+    fb.innerHTML = af <= 0.2 ? `<b>✓ Goed geschat.</b> De echte halveringstijd van barium-137m is ${komma(GM_TH)} s (ongeveer 2,6 minuten).` : `<b>✗ Nog niet goed.</b> Trek de achtergrond af en zoek wanneer de telling van de bron de helft is geworden.`;
+  });
+  naVerval = null;
+  teken();
+}
+
 /* =================== Uitleg =================== */
 let U = lees('uitleg', 0), speel = null;
-function stappen() { return STAPPEN.filter(s => vwo() || !s.vwo); }
+function stappen() { return STAPPEN.filter(s => (s.niv || ['havo', 'vwo']).includes(NIVEAU) && (!s.vwo || vwo())); }
 function renderUitleg() {
   const L = stappen(); if (U >= L.length) U = 0;
   const w = L[U];
@@ -200,10 +239,10 @@ function renderUitleg() {
     <div class="wprog">Stap ${U + 1} van ${L.length}<span class="wdots">${L.map((_, i) => `<button type="button" aria-label="Stap ${i + 1}" class="${i < U ? 'done' : ''} ${i === U ? 'on' : ''}" data-w="${i}"></button>`).join('')}</span></div>
     <div class="wstep"><h3>${w.t}${w.vwo ? ' <span class="tag">vwo</span>' : ''}</h3><p>${w.p}</p></div>
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${U === 0 ? 'disabled' : ''}>← Vorige</button><button type="button" class="btn" id="wvol" ${U === L.length - 1 ? 'disabled' : ''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">▶ Speel alles af</button></div></section>
-    <section class="card"><h2>Formules (Binas)</h2><div class="decide">
+    ${NIVEAU === 'vmbo' ? `<section class="card"><h2>In Binas (vmbo-kgt)</h2><p>Tabel 22: doordringend vermogen van straling. Tabel 32: isotopen. Halveringstijd: halveer steeds, één keer per halveringstijd.</p></section>` : `<section class="card"><h2>Formules (Binas)</h2><div class="decide">
       <div class="a"><b>Halveringstijd</b><br>N = N₀ · (½)ⁿ, n = t / t½<br>A = A₀ · (½)ⁿ${vwo() ? '<br>A = (ln 2 / t½) · N' : ''}</div>
       <div class="b"><b>Afschermen en dosis</b><br>I = I₀ · (½)ⁿ, n = d / d½<br>D = E / m · H = w_R · D${vwo() ? '<br>E = Δm · c²' : ''}</div></div>
-      <p class="small">In Binas (havo/vwo) staan deze formules bij kernfysica en radioactiviteit (tabel 35E3). Vervalwijze en halveringstijd van een kern zoek je op in de nuclidentabel.</p></section>`;
+      <p class="small">In Binas (havo/vwo) staan deze formules bij kernfysica en radioactiviteit (tabel 35E3). Vervalwijze en halveringstijd van een kern zoek je op in de nuclidentabel.</p></section>`}`;
   const ga = i => { U = i; bewaar('uitleg', U); renderUitleg(); };
   $('#wvor').onclick = () => { stopLater(speel); ga(U - 1); };
   $('#wvol').onclick = () => { stopLater(speel); ga(U + 1); };
@@ -222,7 +261,7 @@ document.addEventListener('keydown', e => {
 const ROUND_LEN = 6, MASTER = 5, SUPPORT = ['full', 'medium', 'none'], SUP_LABEL = { full: 'Met hulp', medium: 'Minder hulp', none: 'Zelfstandig' };
 let PROG = lees('voortgang', {}), R = null, Q = null;
 const sleutel = id => `${NIVEAU}-${id}`;
-const levels = () => LEVELS.filter(l => vwo() || !l.vwo);
+const levels = () => VOLGORDE.map(id => LEVELS.find(l => l.id === id)).filter(l => l.niv.includes(NIVEAU));
 function renderOefen() {
   if (R && R.klaar) return renderResultaat();
   if (Q) return renderVraag();
@@ -231,9 +270,9 @@ function renderOefen() {
   toonPlaat({ plaat: 'soorten' });
   caption('Leerpad', `Niveau ${NIVEAU}. Kies een onderdeel.`);
   $('#left').innerHTML = `<section class="card"><h2>Leerpad <span class="tag">${NIVEAU}</span></h2>
-    <p class="hand">Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder. Getallen mag je typen als 1,2e-3 of 1,2·10^-3.</p>
-    <ol class="path">${L.map(l => { const p = PROG[sleutel(l.id)] || {}; return `<li class="${p.mastered ? 'mastered' : ''} ${l === next ? 'next' : ''}">
-      <span class="lvnum">${p.mastered ? '✓' : l.id}</span>
+    <p class="hand">Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder.${NIVEAU === 'vmbo' ? '' : ' Getallen mag je typen als 1,2e-3 of 1,2·10^-3.'}</p>
+    <ol class="path">${L.map((l, nr) => { const p = PROG[sleutel(l.id)] || {}; return `<li class="${p.mastered ? 'mastered' : ''} ${l === next ? 'next' : ''}">
+      <span class="lvnum">${p.mastered ? '✓' : nr + 1}</span>
       <div class="lvtxt"><strong>${l.titel}</strong><span class="small">${l.desc}</span><span class="ex">${l.ex}</span></div>
       <div class="lvact"><button type="button" class="btn sec" data-start="${l.id}">Start</button><span class="small">${p.mastered ? 'beheerst' : p.best ? `beste: ${p.best} van ${ROUND_LEN}` : 'nog niet gedaan'}</span></div></li>`; }).join('')}</ol>
     <p class="small">Je voortgang blijft bewaard in deze browser.</p></section>`;
@@ -243,7 +282,7 @@ function startRonde(id) { R = { level: id, i: 0, goed: 0, fout: 0, hints: 0, sup
 function nieuweVraag() {
   const L = LEVELS.find(l => l.id === R.level);
   let q = null, i, poging = 0;
-  while (!q && poging < 40) { i = Math.floor(Math.random() * L.maak.length); poging++; if (i === R.vorige && L.maak.length > 1) continue; q = L.maak[i](vwo()); }
+  while (!q && poging < 40) { i = Math.floor(Math.random() * L.maak.length); poging++; if (i === R.vorige && L.maak.length > 1) continue; q = L.maak[i](vwo(), NIVEAU); }
   R.vorige = i;
   Q = { ...q, stap: 0, fout: false };
   verberg = true;
@@ -276,7 +315,7 @@ function renderVraag() {
         <input id="in${i}" inputmode="decimal" autocomplete="off" ${klaar ? `disabled value="${toonGetal(s.goed)}"` : ''}><button class="btn" ${klaar ? 'disabled' : ''}>Controleer</button></form>`;
     return `<section class="card step ${klaar ? 'done' : ''}"><h3>${num}${s.vraag}</h3>${!klaar ? hint(s.hint) : ''}${inhoud}<div class="fb" id="fb${i}" aria-live="polite"></div></section>`;
   }).join('');
-  $('#left').innerHTML = `<div class="qhead"><span>${L.id}. ${L.titel} · vraag ${R.i + 1} van ${ROUND_LEN}</span>${supportDots()}<span class="grow"></span><button type="button" class="link" id="stop">Stoppen</button></div>
+  $('#left').innerHTML = `<div class="qhead"><span>${levels().indexOf(L) + 1}. ${L.titel} · vraag ${R.i + 1} van ${ROUND_LEN}</span>${supportDots()}<span class="grow"></span><button type="button" class="link" id="stop">Stoppen</button></div>
     <div class="prompt"><div class="big">${Q.vraag}</div></div>${st}<div id="nextwrap"></div>`;
   $('#stop').onclick = () => { R = null; Q = null; verberg = false; render(); };
   $('#left').querySelectorAll('[data-hint]').forEach(b => b.onclick = () => { b.nextElementSibling.hidden = false; b.remove(); R.hints++; });
