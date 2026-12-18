@@ -9949,5 +9949,24 @@
     "status": "gepubliceerd",
     "publicatiebewijs": "Git-versie ed0e89422efb770913c8a9cf81d73fd15314e10e, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
     "bewijsbestanden": []
+  },
+  {
+    "id": "rekenen-opmaak-bij-start",
+    "publicatiedatum": null,
+    "titel": "Rekenwerkblad opent met de juiste opmaak",
+    "omschrijving": "Op een trage verbinding verschijnt het rekenwerkblad pas zodra de opmaak klaar is. Als de opmaak niet kan laden, kun je het opnieuw proberen.",
+    "vak": "rekenen",
+    "lab": "rekenen/machten-wortels.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "opgelost",
+    "prs": [
+      1850
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/rekenlab/browser/onderdeel.js"
+    ]
   }
 ]
