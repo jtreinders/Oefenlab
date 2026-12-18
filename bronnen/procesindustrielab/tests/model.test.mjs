@@ -176,3 +176,13 @@ test('Hbo-opgaven hebben voor iedere module een eindig antwoord met eenheid', as
     assert.ok(question.unit && question.hint && question.feedback);
   }
 });
+
+test('filtercasus: gelijke druk bij lager debiet, schoon filter herstelt het debiet', async () => {
+  const {filtermeting} = await import('../../../site/techniek/procesindustrielab/filterdiagnose.js');
+  const druk = filtermeting('Drukverschil');
+  const defect = filtermeting('Actueel filtraatdebiet');
+  const herstel = filtermeting('Actueel filtraatdebiet', true);
+  assert.equal(druk.waarde.value, druk.referentie.value);
+  assert.ok(defect.waarde.value < defect.referentie.value);
+  assert.equal(herstel.waarde.value, defect.referentie.value);
+});
