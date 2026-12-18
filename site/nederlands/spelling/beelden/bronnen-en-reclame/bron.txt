@@ -1,0 +1,5 @@
+zoemr-productbeeld.webp
+Productbeeld in opdracht van Oefenlab, gegenereerd met OpenAI ImageGen. Het blik en het merk zijn fictief.
+Originele generatie: exec-6a3300ca-bf4d-4187-bc34-f2d9108ad44a.png (1536 × 1024 px).
+Bewerking: verkleind naar 1050 × 700 px en omgezet naar WebP, zonder uitsnede.
+Zoemr, slogan en inhoudsmaat staan als bewerkbare HTML-tekst op het beeld en zijn voor de les geschreven.
