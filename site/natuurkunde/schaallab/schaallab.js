@@ -2,7 +2,7 @@ import { categorieen, statussen, si, getal, macht, wetenschappelijk, alsDiameter
 import { detailbeeldenVoor, detailAtlas } from './detailbeelden.js';
 import { alleDetailbeeldenVoor, heeftDetailtype } from './objectbeelden.js';
 import { maakWerkvormen, bekend } from './werkvormen.js';
-import { toonCatalogusmaat } from './koppeling.js';
+import { koppeling } from './koppeling.js';
 
 const $ = selector => document.querySelector(selector);
 const detail = $('#detail');
@@ -30,7 +30,9 @@ const rangeLabel = o => o.bereik || 'Afgeronde referentiewaarde';
 
 // Een maat uit de catalogus in beeld: het voorwerp zelf als de zoomapp dat heeft, anders een maatstreep.
 function focusObject(o) {
-  toonCatalogusmaat(zoomapp, o);
+  const voorwerp = zoomapp.byId[koppeling[o.id]];
+  if (voorwerp) zoomapp.kies(voorwerp,true);
+  else zoomapp.maatstreep({n:o.naam,m:o.meter});
 }
 
 /* ---------- macht van 10: de knoppen en het zoombeeld lopen gelijk ---------- */

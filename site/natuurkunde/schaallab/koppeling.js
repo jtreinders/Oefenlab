@@ -17,9 +17,3 @@ export const koppeling = {
  'maan-607':'hyperion', 'maan-608':'iapetus', 'maan-609':'phoebe', 'maan-610':'janus', 'maan-611':'epimetheus', 'maan-618':'pan',
  'maan-705':'miranda', 'maan-801':'triton', 'maan-901':'charon', 'sb-1':'ceres', 'sb-4':'vesta',
 };
-
-export function toonCatalogusmaat(zoomapp, o) {
-  const voorwerp = zoomapp.byId[koppeling[o.id]];
-  if (voorwerp) zoomapp.kies(voorwerp, true);
-  else zoomapp.maatstreep({ n: o.naam, m: o.meter });
-}
