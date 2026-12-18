@@ -9951,6 +9951,25 @@
     "bewijsbestanden": []
   },
   {
+    "id": "verkiezingen-partijkaarten",
+    "publicatiedatum": null,
+    "titel": "Partijkaarten blijven leesbaar op een tablet",
+    "omschrijving": "Lange partijnamen passen binnen de kaart als je de verkiezingssimulatie op een tablet opent.",
+    "vak": "maatschappijleer",
+    "lab": "maatschappijleer/verkiezingen/",
+    "onderdeel": null,
+    "url": null,
+    "type": "opgelost",
+    "prs": [
+      1828
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "maatschappijleer/verkiezingen/index.html"
+    ]
+  },
+  {
     "id": "rekenen-opmaak-bij-start",
     "publicatiedatum": null,
     "titel": "Rekenwerkblad opent met de juiste opmaak",
