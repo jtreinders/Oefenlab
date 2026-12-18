@@ -12,6 +12,7 @@ const STIJL = `<style>
 .d{fill:none;stroke-linejoin:round;stroke-linecap:round}
 .d.h{stroke:var(--vak,#c2410c);stroke-width:4}.d.l{stroke:#8792a2;stroke-width:2.2}.d.o{stroke:#16233b;stroke-width:2;stroke-dasharray:5 4}.d.a{stroke:#16233b;stroke-width:2}
 .t{font:600 13px 'Atkinson Hyperlegible',sans-serif;fill:#16233b}.t.s{font-size:11.5px;font-weight:400;fill:#4b5563}.t.b{font-size:15px;font-weight:700}
+.t.kt{font-size:17px}.t.ks{font-size:13px;font-weight:400;fill:#4b5563}
 .t.w{font:700 12px 'Atkinson Hyperlegible',sans-serif}.t.w.h{fill:var(--vak,#c2410c)}.t.w.l{fill:#4b5563}.t.w.o{fill:#16233b}
 .blok{fill:#fff;stroke:#16233b;stroke-width:1.6}.mod{fill:#eef2f7;stroke:#16233b;stroke-width:1.4}
 .kol{font:700 11px 'Atkinson Hyperlegible',sans-serif;fill:#4b5563;letter-spacing:.08em}
@@ -201,29 +202,37 @@ export function kmapGroepen(n, imp) {
 }
 const GROEPKLEUR = ['var(--vak,#c2410c)', '#1d4fd8', '#15803d', '#7c3aed', '#b45309', '#0f766e'];
 function kmap(spec) {
-  const n = spec.n, vars = spec.vars, k = K.karnaugh(n), cel = 56, x0 = 150, y0 = 64;
+  const n = spec.n, vars = spec.vars, k = K.karnaugh(n), cel = 56, x0 = 72, y0 = 52;
   const rv = vars.slice(0, k.rb).join(''), cv = vars.slice(k.rb).join('');
-  let o = `<line x1="${x0 - 50}" y1="${y0 - 40}" x2="${x0}" y2="${y0}" stroke="#16233b"/>` + tekst(x0 - 40, y0 - 6, rv, 't b', 'start') + tekst(x0 - 6, y0 - 28, cv, 't b', 'end');
-  k.kols.forEach((c, j) => { o += tekst(x0 + j * cel + cel / 2, y0 - 10, c, 't'); });
+  let o = `<line x1="${x0 - 50}" y1="${y0 - 40}" x2="${x0}" y2="${y0}" stroke="#16233b"/>` + tekst(x0 - 40, y0 - 6, rv, 't b kt', 'start') + tekst(x0 - 6, y0 - 28, cv, 't b kt', 'end');
+  k.kols.forEach((c, j) => { o += tekst(x0 + j * cel + cel / 2, y0 - 10, c, 't kt'); });
   k.rijen.forEach((r, i) => {
-    o += tekst(x0 - 12, y0 + i * cel + cel / 2 + 5, r, 't', 'end');
+    o += tekst(x0 - 12, y0 + i * cel + cel / 2 + 5, r, 't kt', 'end');
     k.kols.forEach((_, j) => {
       const m = k.vak(i, j), w = spec.cellen ? spec.cellen[m] : 0;
       const zicht = !spec.verberg;
       o += `<rect class="vak${zicht && w === 1 ? ' een' : ''}" x="${x0 + j * cel}" y="${y0 + i * cel}" width="${cel}" height="${cel}"/>`;
-      o += tekst(x0 + j * cel + cel / 2, y0 + i * cel + cel / 2 + 7, zicht ? (w === 'x' ? 'x' : String(w ? 1 : 0)) : '', 't b');
-      o += tekst(x0 + j * cel + cel - 5, y0 + i * cel + 13, m, 't s', 'end');
+      o += tekst(x0 + j * cel + cel / 2, y0 + i * cel + cel / 2 + 7, zicht ? (w === 'x' ? 'x' : String(w ? 1 : 0)) : '', 't b kt');
+      o += tekst(x0 + j * cel + cel - 5, y0 + i * cel + 13, m, 't ks', 'end');
     });
   });
-  if (spec.groepen && spec.groepen.length) {
-    kmapGroepen(n, spec.groepen).forEach(g => {
+  const onder = y0 + k.rijen.length * cel;
+  const groepen = spec.groepen || [];
+  if (groepen.length) {
+    kmapGroepen(n, groepen).forEach(g => {
       const ins = 4 + (g.gi % 3) * 3;
       o += `<rect class="grp" style="stroke:${GROEPKLEUR[g.gi % GROEPKLEUR.length]}" stroke-dasharray="${g.gi % 2 ? '7 4' : 'none'}" x="${x0 + g.c0 * cel + ins}" y="${y0 + g.r0 * cel + ins}" width="${(g.c1 - g.c0 + 1) * cel - 2 * ins}" height="${(g.r1 - g.r0 + 1) * cel - 2 * ins}" rx="16"/>`;
     });
-    spec.groepen.forEach((p, i) => { o += `<rect x="${x0 + 4 * cel + 30}" y="${y0 + i * 26 - 2}" width="18" height="12" rx="6" fill="none" stroke="${GROEPKLEUR[i % GROEPKLEUR.length]}" stroke-width="2.6" ${i % 2 ? 'stroke-dasharray="5 3"' : ''}/>` + tekst(x0 + 4 * cel + 54, y0 + i * 26 + 9, K.termTekst(p, vars), 't', 'start'); });
+    groepen.forEach((p, i) => {
+      const x = 14 + (i % 2) * 148;
+      const y = onder + 24 + Math.floor(i / 2) * 24;
+      o += `<rect x="${x}" y="${y - 11}" width="18" height="12" rx="6" fill="none"
+        stroke="${GROEPKLEUR[i % GROEPKLEUR.length]}" stroke-width="2.6"
+        stroke-dasharray="${i % 2 ? '5 3' : 'none'}"/>` + tekst(x + 25, y, K.termTekst(p, vars), 't ks', 'start');
+    });
   }
-  const h = y0 + k.rijen.length * cel + 22;
-  return svg(Math.max(h, 200), o, `Karnaugh-diagram met ${n} variabelen${spec.verberg ? ', nog leeg' : ''}.`);
+  const h = onder + 12 + Math.ceil(groepen.length / 2) * 24;
+  return svg(h, o, `Karnaugh-diagram met ${n} variabelen${spec.verberg ? ', nog leeg' : ''}.`, 310);
 }
 
 /* ---------- flipflop ---------- */
