@@ -419,6 +419,6 @@ function renderResultaat() {
 }
 
 /* start op Vrij proberen; een link met #uitleg of #oefenen opent die werkvorm */
-const start = { '#uitleg': 'uitleg', '#oefenen': 'oefen' }[location.hash];
+const start = { '#uitleg': 'uitleg', '#oefenen': 'oefen', '#oefen': 'oefen' }[location.hash];
 if (start) { TAB = start; document.querySelectorAll('nav.tabs button').forEach(x => x.setAttribute('aria-selected', String(x.dataset.tab === start))); }
 render();
