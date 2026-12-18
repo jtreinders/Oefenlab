@@ -9299,5 +9299,24 @@
       "techniek/laslab/beelden/beklede-elektrode-bij-buis.webp",
       "techniek/laslab/beelden/puntlasmachine-werkplaats.webp"
     ]
+  },
+  {
+    "id": "bevolking-vaknavigatie",
+    "publicatiedatum": null,
+    "titel": "Terug naar Aardrijkskunde met een schermlezer",
+    "omschrijving": "In Bevolking kun je de teruglink nu vinden in de vaknavigatie van je schermlezer.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/bevolkingslab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "opgelost",
+    "prs": [
+      1805
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/bevolkingslab/start.js"
+    ]
   }
 ]
