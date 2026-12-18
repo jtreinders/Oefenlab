@@ -124,7 +124,7 @@ function vraagVerhouding(rnd) {
   const [z1, z2] = kies(rnd, ZPAREN), i = z2 / z1, soort = kies(rnd, ['z', 'z', 'n']);
   if (soort === 'z') return {niveau: 3, tag: 'i = z₂ : z₁', vraag: `Het drijvende tandwiel heeft ${z1} tanden. Het gedreven tandwiel heeft ${z2} tanden.`, groot: 'Bereken de overbrengingsverhouding i.',
     beeld: {inst: 'paar', z1, z2},
-    stappen: [getal('i', i, {tol: 0.01, hint: 'i = z₂ : z₁ (gedreven : drijvend)'}), keuze(rnd, 'Is dit een vertraging of een versnelling?', i > 1 ? 'vertraging: de uitgaande as draait langzamer' : 'versnelling: de uitgaande as draait sneller', [i > 1 ? 'versnelling: de uitgaande as draait sneller' : 'vertraging: de uitgaande as draait langzamer'], {hint: 'i groter dan 1: langzamer. i kleiner dan 1: sneller.'})],
+    stappen: [getal('i', i, {tol: 0.01, denkfouten: [[1 / i, 'De verhouding lijkt omgekeerd. Zet het tandwiel dat wordt aangedreven boven de deelstreep.']], hint: 'i = z₂ : z₁ (gedreven : drijvend)'}), keuze(rnd, 'Is dit een vertraging of een versnelling?', i > 1 ? 'vertraging: de uitgaande as draait langzamer' : 'versnelling: de uitgaande as draait sneller', [i > 1 ? 'versnelling: de uitgaande as draait sneller' : 'vertraging: de uitgaande as draait langzamer'], {hint: 'i groter dan 1: langzamer. i kleiner dan 1: sneller.'})],
     uitleg: `i = ${z2} : ${z1} = ${komma(i, 2)}. ${i > 1 ? 'Groter dan 1: een vertraging.' : 'Kleiner dan 1: een versnelling.'}`, kort: `i = ${komma(i, 2)}`};
   const n1 = kies(rnd, [600, 900, 1200, 1500, 3000]), n2 = n1 / i;
   return {niveau: 3, tag: 'i = n₁ : n₂', vraag: `De ingaande as draait ${n1} omw/min. De uitgaande as draait ${komma(n2, 0)} omw/min.`, groot: 'Bereken de overbrengingsverhouding i.',
@@ -203,7 +203,7 @@ function vraagDiff(rnd) {
 const MAKERS = {1: vraagOnderdeel, 2: vraagRichting, 3: vraagVerhouding, 4: vraagToerental, 5: vraagKoppel, 6: vraagBak, 7: vraagDiff};
 export function maakVraag(niveau, rnd = Math.random) { const n = niveau === 8 ? 1 + Math.floor(rnd() * 7) : niveau; return MAKERS[n](rnd); }
 // Getalcontrole: gedeeld met de andere techniek-labs (afrondingsbewust, kelvin met 273 of 273,15).
-export {getalGoed} from '../oefenen/getal.js';
+export {getalGoed, getalDenkfout, getalMetEenheid} from '../oefenen/getal.js';
 export function leesGetal(t) {
   let s = String(t).trim().replace(/\s/g, '').replace(/^≈/, '');
   if (s.includes('.') && s.includes(',')) s = s.replace(/\./g, '');
