@@ -14,6 +14,9 @@
 .stage{background:#fff;padding:8px;touch-action:auto;display:grid;place-items:center}
 .stage>*{max-width:100%;max-height:100%}
 .stage>svg{width:100%;height:100%}
+.echtfoto{margin:0;height:100%;display:grid;grid-template-rows:minmax(0,1fr) auto;place-items:center;gap:4px}
+.echtfoto img{max-width:100%;max-height:100%;width:auto;height:auto;border-radius:10px;object-fit:contain}
+.echtfoto figcaption{font-size:.85rem;color:var(--muted)}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;height:100%}
 .duo figure{margin:0;display:grid;grid-template-rows:minmax(0,1fr) auto;min-height:0;border:1px solid var(--line);border-radius:10px;padding:4px}
 .duo svg{width:100%;height:100%}
@@ -87,6 +90,7 @@ textarea{width:100%;min-height:15em;font:inherit;font-size:.92rem;border:2px sol
     <p><b>Inhoud.</b> Vijf onderdelen voor de onderbouw: waarnemen, een onderzoeksvraag maken, eerlijk onderzoeken, meten met een tabel, en grafiek met conclusie. In Vrij proberen staan vier meetproeven, zes ballonproeven en twee proefjes over zintuigen.</p>
     <p><b>De meetproeven zijn modellen.</b> Elke meting krijgt een kleine toevallige fout, zodat herhalen zin heeft. De slinger volgt de slingerformule. Bij de stuiterbal is de veerkracht per bal een vaste, gekozen waarde. De oplostijden zijn voorbeeldwaarden: ze laten de richting zien, niet wat jouw suiker precies doet.</p>
     <p><b>Heliumballon.</b> Het model rekent met 1,02 g draagkracht per liter helium, een ballon van 3 g, een lint van 0,5 g, een bakje van 1 g en 0,022 g per rijstkorrel. Jouw ballon en rijst wijken daarvan af. Weeg 100 korrels om het na te rekenen.</p>
+    <p><b>Foto.</b> De foto van het zwevende bakje komt uit een les van JT. Er staan geen leerlingen op.</p>
     <p><b>Twee ballonnen.</b> Meestal blaast de kleine ballon de grote op. Zit de grote ballon bijna op springen, of is de kleine nog bijna niet uitgerekt, dan kan het anders lopen.</p>
     <p><b>Zelf doen.</b> Adem geen helium in. Satéprikkers zijn scherp en een knal is hard: draag een bril. Let op leerlingen met een latexallergie.</p>
     <p><b>Nakijken.</b> Een ronde heeft 6 vragen; 5 foutloos is beheerst. <i>Doe alles voor</i> telt niet als foutloos. De verslaghulp maakt tekst om te kopiëren; er wordt niets verstuurd.</p>
@@ -123,6 +127,7 @@ let loopt=0;
 function toon(b,bar=''){
   cancelAnimationFrame(loopt);
   $('#stage').innerHTML={
+    foto:()=>`<figure class="echtfoto"><img src="foto-zwevend-bakje.jpg" alt="Een bakje van een waxinelichtje hangt aan drie draadjes onder een heliumballon. Het zweeft boven de vloer." width="360" height="360"><figcaption>Zo zag het eruit in de klas</figcaption></figure>`,
     proef:()=>proefBeeld(b.id,b.c,b.p,b.w),ballon:()=>ballonBeeld(b.id,b.keus,b.p,`${ballon(b.id).titel}: ${ballon(b.id).keuzes.find(k=>k[0]===b.keus)[1]}. ${b.p>=1?'Na de proef.':'Voor de proef.'}`),
     lijnen:()=>lijnen(b.liniaal),handen:()=>handen(b.fase),woorden:()=>woorden(),stappen:()=>stappen(),
     grafiek:()=>grafiek(b.id,b.fid,b.c,b.punten,{lijn:b.lijn!==false,los:b.los,raar:b.raar}),
@@ -158,7 +163,7 @@ const verder=(a,b)=>`<div class="onderdeelnav">${a?`<button type="button" class=
 const DOEN=[['proef','Een proef uitvoeren'],['ballon','Ballonproeven'],['zintuig','Fop je zintuigen']];
 const NAAR={waarnemen:'zintuig',vraag:'ballon',eerlijk:'proef',meten:'proef',grafiek:'proef'},TERUG={zintuig:'waarnemen',ballon:'vraag',proef:'eerlijk'};
 const nieuw=(id,fid)=>{const p=proef(id);return {fid:fid||p.factoren[0].id,c:beginstand(p),basis:null,m:[],voor:'',concl:'',fb:null,open:false};};
-const V={doe:'proef',id:'stuiterbal',P:{},toonG:false,bezig:false,b:'fles',bk:{},bv:{},bk_klaar:{},z:'lijn',lin:false,fase:1};
+const V={schat:null,doe:'proef',id:'stuiterbal',P:{},toonG:false,bezig:false,b:'fles',bk:{},bv:{},bk_klaar:{},z:'lijn',lin:false,fase:1};
 const st=()=>V.P[V.id]||=nieuw(V.id);
 const fbHTML=f=>f?`<div class="fb ${f[0]}">${f[1]}</div>`:'';
 function renderVrij(){
@@ -216,6 +221,12 @@ function vrijBallon(){
   $('#vrij').innerHTML=`<section class="card"><label for="bk"><b>Kies een vraag</b></label><select id="bk">${BALLONNEN.map(x=>`<option value="${x.id}" ${x===b?'selected':''}>${x.vraag}</option>`).join('')}</select><h3>${b.vraag}</h3><div class="choices" role="group" aria-label="Hoe doe je de proef?">${b.keuzes.map(([id,t])=>`<button type="button" class="chipbtn" data-k="${id}" aria-pressed="${id===k}">${t}</button>`).join('')}</div>
     <label for="bv">Voorspel: lukt het zo?</label><select id="bv"><option value="">Kies (mag je ook overslaan)</option><option value="ja" ${V.bv[b.id]==='ja'?'selected':''}>Ja, dat lukt</option><option value="nee" ${V.bv[b.id]==='nee'?'selected':''}>Nee, dat lukt niet</option></select><div class="actions"><button type="button" class="btn" id="bdoe">▶ ${b.knoppen?.[k]||b.knop}</button></div><div id="bfb" aria-live="polite">${klaar?fbHTML(['info',`<b>${b.lukt[k]?'Het lukt.':'Het lukt niet.'}</b> ${b.waarom[k]}${V.bv[b.id]?(V.bv[b.id]==='ja')===b.lukt[k]?' Je voorspelling klopt.':' Je voorspelling klopte niet.':''}`]):''}</div></section>
     <details class="card uitklap"><summary>Maak er een echt onderzoek van</summary><p>“Kan het?” geeft alleen ja of nee. Met deze vraag kun je <b>meten</b>:</p><div class="fb info"><b>${o.vraag}</b></div><table class="telling"><tbody><tr><td><b>Verander</b></td><td>${o.verander}</td></tr><tr><td><b>Meet</b></td><td>${o.meet}</td></tr><tr><td><b>Houd gelijk</b></td><td>${o.gelijk}</td></tr></tbody></table>${b.meetproef?'<div class="actions"><button type="button" class="btn sec" id="bmeet">Doe dit onderzoek hier →</button></div>':'<p>Dit kun je in de klas echt doen. Overleg eerst met je docent.</p>'}</details>`;
+  if(b.id==='rijst'){const s=V.schat;$('#vrij > section').insertAdjacentHTML('afterend',`<section class="card"><h3>Schat eerst</h3><p>Een heliumballon van 28 cm draagt een bakje van een waxinelichtje. Hoeveel rijstkorrels kan hij laten zweven?</p><div class="actions"><label for="sg">Jouw schatting:</label><input id="sg" inputmode="numeric" size="6" style="min-height:44px;font:inherit;padding:0 8px;border:2px solid var(--ol-veldrand,#7d8ca6);border-radius:10px;width:6em" value="${s?.g??''}" aria-describedby="sfb"> <span>korrels</span><button type="button" class="btn" id="sc">Controleer</button><button type="button" class="btn sec" id="sf">Bekijk de echte proef</button></div><div id="sfb" aria-live="polite">${s?.fb||''}</div></section>`);
+    $('#sc').onclick=()=>{const g=Math.round(Number(($('#sg').value||'').replace(',','.')));if(!(g>=0)||$('#sg').value.trim()===''){$('#sfb').innerHTML=fbHTML(['hint','<b>Vul een getal in.</b> Bijvoorbeeld 50.']);return;}
+      const m=Math.round(proef('rijst').model({diameter:28,bakjes:'1'})),d=(g-m)/m,uit=' Een rijstkorrel weegt ongeveer 0,02 gram. De ballon kan ongeveer 7 gram dragen.';
+      V.schat={g,fb:fbHTML(Math.abs(d)<=.3?['good',`<b>Goed geschat!</b> Het model komt op ongeveer ${m} korrels.`]:['info',`<b>Je schatting is te ${d>0?'hoog':'laag'}.</b> Het model komt op ongeveer ${m} korrels.${uit}`])+'<p class="small">Wil je het zeker weten? Doe de proef en tel de korrels.</p>'};$('#sfb').innerHTML=V.schat.fb;};
+    $('#sg').onkeydown=e=>{if(e.key==='Enter')$('#sc').click();};
+    $('#sf').onclick=()=>{toon({k:'foto'});caption('Echte proef','Een bakje rijst zweeft aan een heliumballon.');};}
   const her=foc=>{vrijBallon();$(foc)?.focus({preventScroll:true});};
   $('#bk').onchange=e=>{V.b=e.target.value;her('#bk');};
   $$('#vrij [data-k]').forEach(x=>x.onclick=()=>{V.bk[b.id]=x.dataset.k;V.bk_klaar[b.id]='';V.bv[b.id]='';her(`#vrij [data-k="${x.dataset.k}"]`);});

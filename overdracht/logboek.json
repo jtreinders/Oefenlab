@@ -7750,5 +7750,25 @@
       "aardrijkskunde/wereldcijferslab/start.js",
       "aardrijkskunde/wereldcijferslab/app.js"
     ]
+  },
+  {
+    "id": "onderzoeken-schatten",
+    "publicatiedatum": null,
+    "titel": "Onderzoeken: schat eerst",
+    "omschrijving": "Hoeveel rijstkorrels kan een heliumballon laten zweven? Schat het eerst en vergelijk je schatting. Bekijk daarna een foto van de echte proef in de klas.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/onderzoeken/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1813
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/onderzoeken/index.html",
+      "natuurkunde/onderzoeken/foto-zwevend-bakje.jpg"
+    ]
   }
 ]
