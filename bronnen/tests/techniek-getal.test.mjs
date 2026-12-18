@@ -91,3 +91,10 @@ test('eenheidsinvoer kan een verwisseling van grootheden herkennen', () => {
   assert.equal(controleer(stap, '24,0').goed, true);
   assert.equal(controleer(stap, '2e-2').goed, false);
 });
+
+test('een te grof afgeronde waarde krijgt feedback zonder het antwoord te tonen', () => {
+  const stap = {soort:'getal', antwoord:0.006, tol:0.0001, digits:3};
+  assert.match(controleer(stap, '0,01').tekst, /te grof afgerond/);
+  assert.match(controleer(stap, '0').tekst, /te grof afgerond/);
+  assert.equal(controleer(stap, '0,006').goed, true);
+});
