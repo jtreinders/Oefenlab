@@ -387,6 +387,7 @@ function stapGoed(st) {
   const melding = adapt(schoon);
   verberg = false;
   if (Q.beeld && Q.beeld.kern) toonKern(Q.beeld.kern, Q.beeld);
+  else if (Q.beeld && Q.beeld.verborgen) toonPlaat({ ...Q.beeld, verborgen: false });
   renderVraag();
   const fb = $(fbId); fb.className = 'fb good'; fb.innerHTML = `<b>✓ Goed!</b> ${st.uitleg || ''}`;
   const laatste = R.i === ROUND_LEN - 1;

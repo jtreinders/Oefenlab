@@ -111,7 +111,7 @@ const MEND = [
   [['Cu', 63], ['Zn', 65], ['?', 68], ['?', 72], ['As', 75], ['Se', 78], ['Br', 80]],
   [['Rb', 85], ['Sr', 87], ['Y', 88], ['Zr', 90], ['Nb', 94], ['Mo', 96], ['?', 100]]
 ];
-export function mendelejev({ kolom = null, gaten = false, nadruk = [] } = {}) {
+export function mendelejev({ kolom = null, gaten = false, nadruk = [], verborgen = false } = {}) {
   const C = 62, X0 = 70, Y0 = 46;
   let s = txt(X0, 24, 'Mendelejev, 1871 (vereenvoudigd): gerangschikt op atoommassa', { maat: 14, vet: true });
   ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'].forEach((g, i) => { s += txt(X0 + i * C + C / 2, Y0 - 6, g, { maat: 12, vet: true, kleur: ZACHT, anker: 'middle' }); });
@@ -122,7 +122,7 @@ export function mendelejev({ kolom = null, gaten = false, nadruk = [] } = {}) {
       const licht = (kolom !== null && k === kolom) || nadruk.includes(sym + m);
       s += `<rect x="${x + 2}" y="${y + 2}" width="${C - 4}" height="${C - 4}" rx="6" fill="${gat ? (gaten ? '#efe0ff' : 'white') : licht ? '#fff1b8' : '#f7f9fc'}" stroke="${gat && gaten ? VAK : licht ? '#b08900' : LIJN}" stroke-width="${(gat && gaten) || licht ? 2.5 : 1}" ${gat ? 'stroke-dasharray="5 3"' : ''}/>`;
       s += txt(x + C / 2, y + 30, gat ? '?' : sym, { maat: 20, vet: true, kleur: gat ? VAK : INKT, anker: 'middle' });
-      s += txt(x + C / 2, y + 48, `${String(m).replace('.', ',')}`, { maat: 11, kleur: ZACHT, anker: 'middle' });
+      s += txt(x + C / 2, y + 48, gat && verborgen ? '…' : `${String(m).replace('.', ',')}`, { maat: 11, kleur: ZACHT, anker: 'middle' });
     });
   });
   s += txt(X0, Y0 + 6 * C + 22, gaten ? 'Paars: lege vakjes. Mendelejev voorspelde de elementen die daar horen.' : 'Onder elk symbool: de atoommassa die Mendelejev gebruikte.', { maat: 12, kleur: ZACHT });

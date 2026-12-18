@@ -72,7 +72,7 @@ export const LEVELS = [
       return { vraag: `${nm(a)} en ${nm(b)} lijken op elkaar. Welk element hoort in dezelfde groep, één periode lager?`, beeld: { plaat: 'tabel', modus: 'soort', licht: [BIJ_SYM[a].Z, BIJ_SYM[b].Z] }, stappen: [
         keuze('Kies het element.', [nm(c), ...f.map(nm)], { hint: 'Zoek de kolom van de twee elementen. Ga één vakje omlaag.', uitleg: `${nm(c)} staat onder ${nm(b)} in dezelfde groep.` })] }; },
     () => { const [tekst, goed] = kies([['In rij 4 staat een leeg vakje tussen calcium (40) en titaan (48).', 44], ['In rij 5 staan twee lege vakjes tussen zink (65) en arseen (75). Neem het eerste vakje.', 68], ['In rij 5 staan twee lege vakjes tussen zink (65) en arseen (75). Neem het tweede vakje.', 72]]);
-      return { vraag: `${tekst} Schat de atoommassa van het ontbrekende element, zoals Mendelejev deed.`, beeld: { plaat: 'mendelejev', gaten: true }, stappen: [
+      return { vraag: `${tekst} Schat de atoommassa van het ontbrekende element, zoals Mendelejev deed.`, beeld: { plaat: 'mendelejev', gaten: true, verborgen: true }, stappen: [
         getalStap('Atoommassa (u)', goed, { marge: 2, eenheid: 'u', hint: 'Verdeel het verschil tussen de buren eerlijk over de stappen.', uitleg: `Mendelejev schatte ongeveer ${goed}.` })] }; },
     () => ({ vraag: 'Mendelejev voorspelde voor eka-aluminium een dichtheid van 5,9 g/cm³. De eerste meting aan gallium gaf 4,7 g/cm³.', beeld: { plaat: 'gallium' }, stappen: [
       keuze('Wat was er aan de hand?', ['Het gallium was nog niet zuiver', 'Mendelejev had een rekenfout gemaakt', 'Gallium hoort niet in dat vakje', 'Dichtheid hangt af van de kleur'], { uitleg: 'Na zuiveren werd het 5,9 g/cm³, precies zoals voorspeld.' })] }),
