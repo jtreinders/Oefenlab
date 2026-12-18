@@ -12,6 +12,7 @@
 <style>
 /* Alleen opmaak die bij dit lab hoort. */
 .stage{background:#fff;padding:6px}
+#ketelmeting{display:none}
 .paneel{border-top:2px dashed var(--line);padding:6px 8px}
 .paneel svg{display:block;width:100%;height:auto}
 .paneel .ptitel{font-size:.85rem;color:var(--muted);font-weight:700;margin:0 0 2px}
@@ -30,6 +31,8 @@
 .card h3{margin-top:6px}
 .formule{font-weight:700;font-variant-numeric:tabular-nums}
 @media (max-width:880px){
+  #ketelmeting:not([hidden]){display:flex;flex-wrap:wrap;justify-content:center;gap:4px 10px;margin:0;padding:4px 8px;color:var(--ink);font-variant-numeric:tabular-nums}
+  .viewer-card:has(#ketelmeting:not([hidden])) .ketel-label{display:none}
   /* Tijdens een vraag: beeld 150 px (LABSTIJL, zoals #1565); alleen de pauzeknop blijft, klein in de hoek. */
   body.vraag-actief .viewer-card .vbar{position:absolute;top:4px;right:4px;padding:0;border:0;z-index:1}
   body.vraag-actief .viewer-card .vbar>:not(#speel){display:none}
@@ -59,6 +62,7 @@
     <main class="left" id="left"></main>
     <aside class="viewer-card" aria-label="Beeld van de machine">
       <div class="stage" id="stage"><svg id="beeld" viewBox="0 0 460 380" role="img" aria-label="Beeld van de machine"></svg></div>
+      <p class="small" id="ketelmeting" hidden><strong>Ketel</strong><span></span></p>
       <div class="vbar">
         <button type="button" class="chipbtn" id="speel" aria-pressed="false">Pauzeren</button>
         <span class="grow"></span>
@@ -145,6 +149,7 @@ const tekst=(x,y,t,o={})=>`<text x="${x}" y="${y}" font-size="${o.s||12}" ${o.a?
 
 /* ================= STOOMMACHINE ================= */
 const SM={c:104,b0:50,b1:158,px:16,slag:80,dood:6.4,YC:245,XC:375,r:40,L:160,k:8,ytop:219,ybot:271};
+const ketelWaarden=druk=>`${komma(druk)} bar · ${Math.round(K.kookpunt(druk))} °C`;
 function faseKleur(f){return f==='stoom'||f==='expansie'?KL.vers:KL.gebruikt;}
 function stoommachineSvg(th){
   const s=sch(),pk=A.pk,pU=pu(),con=A.uitlaat==='condensor';
@@ -187,9 +192,9 @@ function stoommachineSvg(th){
     </g>
     <rect x="20" y="27" width="130" height="70" rx="29" fill="none" stroke="#526778"/>
   </g>`;
-  o+=`<g>
+  o+=`<g class="ketel-label">
     <rect x="24" y="81" width="122" height="22" rx="5" fill="#fff" stroke="#526778"/>
-    ${tekst(85,97,`${komma(pk)} bar · ${Math.round(K.kookpunt(pk))} °C`,{a:'middle',s:14,b:true})}
+    ${tekst(85,97,ketelWaarden(pk),{a:'middle',s:14,b:true})}
   </g>`;
   // veiligheidsklep met gewicht aan een hefboom, en een manometer op de stoomleiding
   o+=`<g data-deel="veiligheidsklep"><rect x="36" y="14" width="10" height="10" fill="${metaal2}" stroke="${ink}" stroke-width="1.5"/><line x1="30" y1="12" x2="78" y2="12" stroke="${ink}" stroke-width="3"/><circle cx="30" cy="12" r="2.5" fill="${ink}"/><rect x="72" y="8" width="12" height="12" rx="2" fill="#5b6470" stroke="${ink}"/></g>`;
@@ -352,6 +357,14 @@ function tekenBeeld(){
     const x0=an==='start'?x:an==='end'?x-w:x-w/2,d=typeof doel==='function'?doel():doel,cx=d?d[0]:b.x+b.width/2,cy=d?d[1]:b.y+b.height/2,ax=cx<x0?x0:cx>x0+w?x0+w:cx,ay=cy<y-11?y-11:cy>y+9?y+9:y;
     o+=`<line x1="${ax}" y1="${ay}" x2="${cx}" y2="${cy}" stroke="${ink}" stroke-width="1.2"/><circle cx="${cx}" cy="${cy}" r="2.5" fill="${ink}"/><rect x="${x0}" y="${y-11}" width="${w}" height="20" rx="4" fill="#fff" stroke="${ink}"/><text x="${x0+w/2}" y="${y+4}" font-size="12" text-anchor="middle" fill="${ink}" class="mtxt">${esc(nm)}</text>`;}
   svg.querySelector('#overlay').innerHTML=o;
+  const aflezing=$('#ketelmeting');
+  aflezing.hidden = m !== 'stoommachine' || TAB === 'oefen';
+  if (!aflezing.hidden) {
+    const waarden = ketelWaarden(A.pk);
+    const waardeveld = aflezing.querySelector('span');
+    if (waardeveld.textContent !== waarden) waardeveld.textContent = waarden;
+  }
+
   svg.setAttribute('aria-label',`${K.machine(m).naam}. ${m!=='centrale'?`Krukhoek ${Math.round(th)} graden. `:''}${faseTekst()[0]}.`);
 }
 
@@ -491,7 +504,7 @@ function renderVrij(){
   if(m==='stoommachine'){const W=K.arbeidStoom(A.vulling,A.pk,pu()).totaal,g=K.stoomPerOmw(A.vulling,A.pk,pu());
     extra=`<section class="card"><div class="kop"><h2>Stoom en schuif</h2>
       <details class="info"><summary aria-label="Wat is de vulling?"><span aria-hidden="true">?</span></summary><div><p>De <b>vulling</b> is het deel van de slag dat er verse stoom binnenkomt. Daarna sluit de schuif af en zet de stoom uit. In het pV-diagram is de oppervlakte de arbeid.</p></div></details></div>
-      <div class="schuif"><label for="vpk">Ketelruk <span class="waarde" id="vpkw">${komma(A.pk)} bar</span></label><input type="range" id="vpk" min="${K.KETEL_MIN}" max="${K.KETEL_MAX}" step="1" value="${A.pk}"></div>
+      <div class="schuif"><label for="vpk">Keteldruk <span class="waarde" id="vpkw">${komma(A.pk)} bar</span></label><input type="range" id="vpk" min="${K.KETEL_MIN}" max="${K.KETEL_MAX}" step="1" value="${A.pk}"></div>
       <div class="schuif"><label for="vvul">Vulling <span class="waarde" id="vvulw">${Math.round(A.vulling*100)}% van de slag</span></label><input type="range" id="vvul" min="15" max="80" step="5" value="${Math.round(A.vulling*100)}"></div>
       <label class="small" for="vuit">Uitlaat</label><select id="vuit">${Object.values(K.UITLATEN).map(x=>`<option value="${x.id}" ${x.id===A.uitlaat?'selected':''}>${x.naam}</option>`).join('')}</select>
       <table class="telling status" style="margin-top:10px"><tbody>
@@ -676,14 +689,13 @@ function renderVraag(){
     b.classList.add('no');b.disabled=true;Q.fout=true;const fb=$('#fb'+i);fb.className='fb bad';fb.innerHTML=`<b>Niet goed.</b> ${fx(s.opties[k])} klopt niet. ${R.support!=='none'&&s.hint?fx(s.hint):'Kijk nog eens goed en kies opnieuw.'}`;
   });
   $('#left').querySelectorAll('form[data-f]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();
-    const i=+f.dataset.f,s=Q.stappen[i],inp=$('#in'+i),fb=$('#fb'+i),v=K.leesGetal(inp.value);
+    const i=+f.dataset.f,s=Q.stappen[i],inp=$('#in'+i),fb=$('#fb'+i),{getal:v,feedback:eenheidtip}=K.getalMetEenheid(inp.value,s.eenheid,K.leesGetal);
+    if(eenheidtip){Q.fout=true;fb.className='fb bad';fb.textContent=eenheidtip;return;}
     if(inp.value.trim()===''||Number.isNaN(v)){fb.className='fb hint';fb.textContent='Vul een getal in. Gebruik een komma voor decimalen.';return;}
     if(K.getalGoed(s,v))return stapGoed(i);
     Q.fout=true;fb.className='fb bad';
-    const a=s.antwoord,r=v/a;
-    const tip=a&&Math.abs(r-100)<1?' Je antwoord is 100 keer te groot. Moest het een kommagetal zijn in plaats van procent?':a&&Math.abs(r-0.01)<1e-4?' Je antwoord is 100 keer te klein. Reken om naar procent.':
-      a&&(Math.abs(r-1000)<10||Math.abs(r-0.001)<1e-5)?' Let op de eenheid: je zit er een factor 1000 naast.':s.eenheid==='K'&&Math.abs(v-(a-273))<0.5?' Je hebt de temperatuur in °C gelaten. Tel er 273 bij op.':'';
-    fb.innerHTML=`<b>Niet goed.</b> ${esc(komma(v,4))} klopt niet.${tip} ${R.support!=='none'&&s.hint?fx(s.hint):'Probeer het nog eens.'}`;
+    const tip=K.getalDenkfout(s,v);
+    fb.innerHTML=`<b>Niet goed.</b> ${esc(komma(v,4))} klopt niet. ${esc(tip)} ${R.support!=='none'&&s.hint?fx(s.hint):'Probeer het nog eens.'}`;
   }));
   if(Q.klaar)toonAfsluiting();
 }

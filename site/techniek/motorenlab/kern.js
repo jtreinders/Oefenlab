@@ -512,7 +512,7 @@ export function maakVraag(niveau, rnd = Math.random) {
   return MAKERS[n](rnd);
 }
 // Getalcontrole: gedeeld met de andere techniek-labs (afrondingsbewust, kelvin met 273 of 273,15).
-export {getalGoed} from '../oefenen/getal.js';
+export {getalGoed, getalDenkfout, getalMetEenheid} from '../oefenen/getal.js';
 /** Lees een getal zoals een leerling het typt: komma of punt, spaties. */
 export function leesGetal(t) {
   let s = String(t).trim().replace(/\s/g, '').replace(/^≈/, '');

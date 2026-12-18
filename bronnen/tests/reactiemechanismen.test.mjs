@@ -71,3 +71,18 @@ test('animatie: beelden kloppen voor SN2, SN1, E1 en E2',async()=>{
   const n=AN.frames('SN1','H₂O');assert.equal(n[1].atomen.C.q,'+');assert.ok(n[2].atomen.Nu&&n[3].atomen.Nu2);
   assert.deepEqual(AN.deeltje('I⁻'),{t:'I',r:'I',q:'-'});assert.deepEqual(AN.deeltje('H₂O'),{t:'H₂O',r:'OH₂'});assert.equal(AN.deeltje('CH₃CH₂O⁻').t,'EtO');
 });
+
+test('SN2: de pijl vanaf het vrije elektronenpaar loopt vrij van R³', async () => {
+  const { frames } = await import('../../site/hoger-onderwijs/reactiemechanismen/animaties.js');
+  const { pijlPad } = await import('../../site/hoger-onderwijs/additie/animatie.js');
+  const { atomen, pijlen } = frames('SN2', 'I⁻')[0];
+  const aanval = pijlen.find(p => p.van[0] === 'a' && p.van[1] === 'Nu');
+  assert.deepEqual(aanval.naar, ['a', 'C']);
+  const pad = pijlPad({ ...atomen.Nu, atoom: true }, { ...atomen.C, atoom: true }, aanval.bocht);
+  for (let stap = 0; stap <= 100; stap++) {
+    const t = stap / 100, u = 1 - t;
+    const x = u ** 2 * pad.x1 + 2 * u * t * pad.cx + t ** 2 * pad.x2;
+    const y = u ** 2 * pad.y1 + 2 * u * t * pad.cy + t ** 2 * pad.y2;
+    assert.ok(Math.hypot(x - atomen.R3.x, y - atomen.R3.y) > 18, 'ruimte rond het label');
+  }
+});

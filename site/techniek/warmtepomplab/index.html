@@ -8,6 +8,7 @@
 <meta name="description" content="Volg het koudemiddel door een warmtepomp, een koelkast en een airco. Ontdek hoe warmte van koud naar warm wordt gepompt en reken met de energiebalans en de COP.">
 <link rel="stylesheet" href="../../gedeeld/oefenlab.css">
 <link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="stylesheet" href="../oefenen/meetonderzoek.css">
 <link rel="icon" href="data:,">
 <style>
 /* Alleen opmaak die bij dit lab hoort. */
@@ -118,6 +119,7 @@
 <!-- /over-dit-onderdeel -->
 <script type="module">
 import * as K from './kern.js';
+import {startMeetonderzoek} from '../oefenen/meetonderzoek.js';
 
 /* ---------- hulpjes ---------- */
 const $=s=>document.querySelector(s);
@@ -189,8 +191,8 @@ function deeltjes(){
            :`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.3" fill="${c}" stroke="${ink}" stroke-width="1"/>`;}
   return o;
 }
-function kringloopSvg(){
-  const t=T(),k=tK(),w=tW(),tv=K.tVerdamper(k),tc=K.tCondensor(w),warmNuttig=t.nuttig==='warm';
+function kringloopSvg(t=T(),k=tK(),w=tW(),dynamisch=true){
+  const tv=K.tVerdamper(k),tc=K.tCondensor(w),warmNuttig=t.nuttig==='warm';
   let o='';
   // warme en koude kant
   const badge=(x,y)=>`<rect x="${x}" y="${y-13}" width="46" height="18" rx="9" fill="#17703f"/>${tekst(x+23,y,'nuttig',{a:'middle',s:11,b:true,k:'#fff'})}`;
@@ -198,7 +200,7 @@ function kringloopSvg(){
   o+=`<g data-deel="koud"><rect x="20" y="320" width="420" height="52" rx="10" fill="#e6f1fb" stroke="#2b6ca3" stroke-width="1.5"/></g>`+tekst(34,342,`Koude kant: ${t.koud.naam}`,{s:13,b:true,k:'#1e4e8c'})+tekst(34,360,`${k} °C`,{s:13,k:'#1e4e8c'});
   o+=warmNuttig?badge(380,28):badge(380,342);
   // wat er aan beide kanten gebeurt: ventilator voor lucht, cv-pomp voor water
-  const draai=tijd*8*(beweeg()?1:0);
+  const draai=tijd*8*(dynamisch&&beweeg()?1:0);
   const fan=(d,x,y)=>`<g data-deel="${d}"><rect x="${x-18}" y="${y-18}" width="36" height="36" rx="6" fill="#cad4d8" stroke="#40576c"/>${[-1,1].flatMap(a=>[-1,1].map(b=>`<circle cx="${x+a*14}" cy="${y+b*14}" r="1.5" fill="#4a606a"/>`)).join()}<circle cx="${x}" cy="${y}" r="15" fill="#dce4e4" stroke="${ink}" stroke-width="1.5"/>${[0,1,2].map(i=>{const b=draai+i*2.094;return `<path d="M${x} ${y} Q${x+12*Math.cos(b-0.5)} ${y+12*Math.sin(b-0.5)} ${x+13*Math.cos(b)} ${y+13*Math.sin(b)}" fill="none" stroke="#263b4e" stroke-width="5" stroke-linecap="round"/>`;}).join('')}<circle cx="${x}" cy="${y}" r="3" fill="${ink}"/></g>`;
   const cvpomp=(x,y)=>`<g data-deel="cvpomp"><circle cx="${x}" cy="${y}" r="14" fill="#fff" stroke="${ink}" stroke-width="2"/><path d="M${x-6} ${y+7} L${x} ${y-8} L${x+6} ${y+7} Z" fill="${ink}"/></g>`;
   const lucht=n=>/lucht|kamer/.test(n);
@@ -228,7 +230,7 @@ function kringloopSvg(){
   // waarden
   o+=tekst(230,140,`${tc} °C · ${komma(K.druk(tc))} bar`,{a:'middle',s:12,b:true,k:'#9a3412'})+tekst(230,250,`${tv} °C · ${komma(K.druk(tv))} bar`,{a:'middle',s:12,b:true,k:'#1e4e8c'});
   o+=tekst(388,138,'hoge druk',{a:'end',s:11,k:'#55647e'})+tekst(388,244,'lage druk',{a:'end',s:11,k:'#55647e'});
-  if(!A.verberg)o+=deeltjes();
+  if(dynamisch&&!A.verberg)o+=deeltjes();
   return o;
 }
 const NAMEN={links:['expansieventiel','condensor'],rechts:['compressor','verdamper']};
@@ -349,7 +351,8 @@ function renderVrij(){
     <table class="telling status"><tbody id="vstatus"></tbody></table>
     <p class="small">De COP is die van een ideaal toestel. Een echt toestel haalt minder.</p>
   </section>
-  <section class="card"><h2>Drie toestellen, één kringloop</h2>${TOESTELTABEL}</section>`;
+  <section class="card"><h2>Drie toestellen, één kringloop</h2>${TOESTELTABEL}</section>
+  ${t.id==='warmtepomp'?'<details class="card uitklap"><summary>Open het onderzoek</summary><div id="onderzoek"></div></details>':''}`;
   const kies=id=>{A.toestel=id;STAPDEEL=-1;bewaarInst();renderVrij();tekenAlles();};
   $('#vkies').onchange=e=>kies(e.target.value);
   const i=opties.findIndex(o=>o[0]===t.id);$('#vvor').onclick=()=>kies(opties[(i+opties.length-1)%opties.length][0]);$('#vvol').onclick=()=>kies(opties[(i+1)%opties.length][0]);
@@ -357,7 +360,29 @@ function renderVrij(){
   $('#vvolg').onclick=()=>{STAPDEEL=(STAPDEEL+1)%K.DELEN.length;A.markeer=K.DELEN[STAPDEEL];tekenAlles();};
   const tempBij=()=>{const k=+$('#vk').value,w=+$('#vw').value;zetTemp(k,w);$('#vkw').textContent=`${k} °C`;$('#vww').textContent=`${w} °C`;bewaarInst();tekenAlles();};
   $('#vk').oninput=tempBij;$('#vw').oninput=tempBij;
+  if ($('#onderzoek')) onderzoekWarmtepomp(t);
   statusBij();
+}
+
+const meetblad = lees('onderzoek', {});
+function onderzoekWarmtepomp(t) {
+  const kring = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  kring.setAttribute('viewBox', '0 0 460 380');
+  kring.setAttribute('role', 'img');
+  kring.setAttribute('aria-label', 'Koelkring van de warmtepomp bij de gekozen proefstand');
+  const warm = 35;
+  startMeetonderzoek($('#onderzoek'), {
+    vraag: 'Wat doet de ideale COP voor verwarmen als de buitentemperatuur stijgt?',
+    xLabel: 'Buitentemperatuur (°C)', punten: [-15, -5, 0, 5, 15], yLabel: 'Ideale COP', digits: 2,
+    constant: 'Het verwarmingswater blijft 35 °C. De warmtepomp en de temperatuurverschillen over de warmtewisselaars blijven gelijk.'
+  }, meetblad, {
+    model: kring, bewaar: () => bewaar('onderzoek', meetblad),
+    meet(koud, gemeten) {
+      kring.style.display = gemeten ? '' : 'none';
+      kring.innerHTML = gemeten ? kringloopSvg(t, koud, warm, false) : '';
+      return K.cop(t, koud, warm);
+    }
+  });
 }
 
 /* ---------- Uitleg: stap voor stap ---------- */
@@ -479,14 +504,13 @@ function renderVraag(){
     b.classList.add('no');b.disabled=true;Q.fout=true;const fb=$('#fb'+i);fb.className='fb bad';fb.innerHTML=`<b>Niet goed.</b> ${fx(s.opties[k])} klopt niet. ${R.support!=='none'&&s.hint?fx(s.hint):'Kijk nog eens goed en kies opnieuw.'}`;
   });
   $('#left').querySelectorAll('form[data-f]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();
-    const i=+f.dataset.f,s=Q.stappen[i],inp=$('#in'+i),fb=$('#fb'+i),v=K.leesGetal(inp.value);
+    const i=+f.dataset.f,s=Q.stappen[i],inp=$('#in'+i),fb=$('#fb'+i),{getal:v,feedback:eenheidtip}=K.getalMetEenheid(inp.value,s.eenheid,K.leesGetal);
+    if(eenheidtip){Q.fout=true;fb.className='fb bad';fb.textContent=eenheidtip;return;}
     if(inp.value.trim()===''||Number.isNaN(v)){fb.className='fb hint';fb.textContent='Vul een getal in. Gebruik een komma voor decimalen.';return;}
     if(K.getalGoed(s,v))return stapGoed(i);
     Q.fout=true;fb.className='fb bad';
-    const a=s.antwoord,r=v/a;
-    const tip=a&&Math.abs(r-100)<1?' Je antwoord is 100 keer te groot. Moest het een kommagetal zijn in plaats van procent?':a&&Math.abs(r-0.01)<1e-4?' Je antwoord is 100 keer te klein. Reken om naar procent.':
-      a&&(Math.abs(r-1000)<10||Math.abs(r-0.001)<1e-5)?' Let op de eenheid: je zit er een factor 1000 naast.':s.eenheid==='K'&&Math.abs(v-(a-273))<0.5?' Je hebt de temperatuur in °C gelaten. Tel er 273 bij op.':'';
-    fb.innerHTML=`<b>Niet goed.</b> ${esc(komma(v,4))} klopt niet.${tip} ${R.support!=='none'&&s.hint?fx(s.hint):'Probeer het nog eens.'}`;
+    const tip=K.getalDenkfout(s,v);
+    fb.innerHTML=`<b>Niet goed.</b> ${esc(komma(v,4))} klopt niet. ${esc(tip)} ${R.support!=='none'&&s.hint?fx(s.hint):'Probeer het nog eens.'}`;
   }));
   if(Q.klaar)toonAfsluiting();
 }

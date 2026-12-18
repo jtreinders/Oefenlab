@@ -35,7 +35,11 @@
   body.vrij-actief .stage{height:230px;min-height:0}
   body.vrij-actief .caption,body.vrij-actief .legend{display:none}
 }
-@media (max-width:420px){.kant{grid-template-columns:1fr}}
+@media (max-width:420px){
+  #paneel,.kant,.step{grid-template-columns:minmax(0,1fr)}
+  .telling th,.telling td{padding-inline:4px;overflow-wrap:anywhere}
+  .telling th{letter-spacing:normal}
+}
 </style>
 <script src="../../gedeeld/onderwijsvisie.js" defer></script>
 </head>

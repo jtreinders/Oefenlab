@@ -111,6 +111,10 @@
 
   footer { max-width: 1240px; margin: 0 auto; padding: 10px 16px 30px; color: var(--zacht); font-size: 14px; }
   footer p { max-width: 80ch; }
+  /* Paaseitje in het paaseitje: een klein grijs olifantje, bewust onopvallend. */
+  .olifant { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px;
+             opacity: .55; text-decoration: none; }
+  .olifant:hover, .olifant:focus-visible { opacity: 1; }
 
   @media (prefers-reduced-motion: reduce) { .start { animation: none; } }
   @media (max-width: 420px) { body { font-size: 17px; } .hal { grid-template-columns: minmax(0, 1fr); } }
@@ -138,6 +142,18 @@
 <footer>
   <p>Vertel het niet verder… of juist wel. Er staat niets van jou op een server: records en sterren staan alleen in deze browser.</p>
   <p>Lettertype: Press Start 2P (SIL Open Font License).</p>
+  <a class="olifant" href="firepower/index.html" aria-label="Geheim spel: Firepower" title="?">
+    <svg width="34" height="26" viewBox="0 0 34 26" aria-hidden="true" focusable="false">
+      <ellipse cx="17" cy="13" rx="11" ry="8" fill="#8a8f99"/>
+      <circle cx="27" cy="10" r="6" fill="#8a8f99"/>
+      <ellipse cx="24" cy="9" rx="4" ry="5" fill="#a3a8b1"/>
+      <path d="M32 11 q3 6 -1 11" stroke="#8a8f99" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <rect x="9" y="18" width="4" height="7" rx="1.5" fill="#8a8f99"/>
+      <rect x="20" y="18" width="4" height="7" rx="1.5" fill="#8a8f99"/>
+      <circle cx="29" cy="8" r="1" fill="#07060f"/>
+      <path d="M6 12 q-4 2 -3 6" stroke="#8a8f99" stroke-width="1.5" fill="none"/>
+    </svg>
+  </a>
 </footer>
 
 <script src="speelhal.js"></script>
