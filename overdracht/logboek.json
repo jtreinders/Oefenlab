@@ -9339,6 +9339,125 @@
     ]
   },
   {
+    "id": "periodiek-systeem-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Periodiek systeem, ontstaan en grenzen",
+    "omschrijving": "Hoe Mendelejev lege vakjes voorspelde, waarom kernen na lood radioactief zijn en hoe onderzoekers naar element 119 zoeken. Bekijk elk element van stof tot atoomkern en laat instabiele kernen vervallen.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/periodiek-systeem/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1829
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/periodiek-systeem/index.html",
+      "gedeeld/kernbeeld.js"
+    ]
+  },
+  {
+    "id": "radioactief-verval-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Radioactief verval",
+    "omschrijving": "Laat kernen vervallen en volg een vervalreeks tot een stabiele kern. Oefen vervalvergelijkingen, halveringstijd, activiteit, halveringsdikte en dosis, en op vwo de energie bij verval.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/radioactief-verval/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1830
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/radioactief-verval/index.html"
+    ]
+  },
+  {
+    "id": "radioactief-verval-vmbo-toepassingen",
+    "publicatiedatum": null,
+    "titel": "Radioactief verval: vmbo, toepassingen en een GM-teller",
+    "omschrijving": "Radioactief verval heeft nu ook een vmbo-niveau. Nieuw voor alle niveaus: bestraling en besmetting, jezelf beschermen, straling om je heen, toepassingen in het ziekenhuis, koolstofdatering, de rookmelder en meten met een GM-teller.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/radioactief-verval/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1835
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/radioactief-verval/index.html"
+    ]
+  },
+  {
+    "id": "periodiek-systeem-isotopen-trends",
+    "publicatiedatum": null,
+    "titel": "Periodiek systeem: isotopen en trends",
+    "omschrijving": "Twee nieuwe onderdelen: isotopen en de gemiddelde atoommassa (met een massaspectrum), en trends in atoomstraal, ionisatie-energie en elektronegativiteit. Kleur het systeem naar een eigenschap en vergelijk.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/periodiek-systeem/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1836
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/periodiek-systeem/index.html",
+      "gedeeld/eigenschappen.js"
+    ]
+  },
+  {
+    "id": "kernsplijting-kernfusie-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Kernsplijting en kernfusie",
+    "omschrijving": "Start een kettingreactie en regel hem met regelstaven. Ontdek hoe een kerncentrale werkt, waar kernafval blijft en waarom de zon schijnt. Op havo en vwo met bindingsenergie, op vwo met E = Δm·c².",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/kernsplijting-kernfusie/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1837
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/kernsplijting-kernfusie/index.html"
+    ]
+  },
+  {
+    "id": "oefentoetsen-kernen",
+    "publicatiedatum": null,
+    "titel": "Oefentoetsen bij Periodiek systeem, Radioactief verval en Kernsplijting",
+    "omschrijving": "Drie nieuwe oefentoetsen met leerdoelen, en bij elk lab de knop Zo leer je dit om je leren te plannen.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/radioactief-verval/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1838
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "toetslab/banken/periodiek-systeem.vragen.js",
+      "toetslab/banken/radioactief-verval.vragen.js",
+      "toetslab/banken/kernsplijting.vragen.js",
+      "leren/labs.js"
+    ]
+  },
+  {
     "id": "techniek2-integratie",
     "publicatiedatum": null,
     "titel": "Gerichte feedback bij rekenen in Techniek",
