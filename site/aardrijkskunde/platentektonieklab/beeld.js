@@ -17,7 +17,7 @@ const labels = [
 ];
 
 const wereld = { x: 0, y: 0, breedte: 720, hoogte: 360 };
-const mobiel = matchMedia('(max-width: 520px)');
+let mobiel;
 let gekozenPlek = null;
 let toonWereld = false;
 
@@ -59,6 +59,7 @@ export function kaartGebied(id) {
 export function drawMap() {
   const svg = document.querySelector('#kaart');
   if (svg.hasChildNodes()) return;
+  mobiel = matchMedia('(max-width: 520px)');
   svg.innerHTML = `<rect width="720" height="360" fill="#dbeaf2"/>
     <g fill-rule="evenodd">${plates}</g>
     <path d="${land}" fill="#f3f1df" fill-opacity=".72" stroke="#688586" stroke-width=".75"/>
