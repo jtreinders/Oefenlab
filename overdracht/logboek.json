@@ -9968,5 +9968,24 @@
     "bewijsbestanden": [
       "maatschappijleer/verkiezingen/index.html"
     ]
+  },
+  {
+    "id": "rekenen-opmaak-bij-start",
+    "publicatiedatum": null,
+    "titel": "Rekenwerkblad opent met de juiste opmaak",
+    "omschrijving": "Op een trage verbinding verschijnt het rekenwerkblad pas zodra de opmaak klaar is. Als de opmaak niet kan laden, kun je het opnieuw proberen.",
+    "vak": "rekenen",
+    "lab": "rekenen/machten-wortels.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "opgelost",
+    "prs": [
+      1850
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/rekenlab/browser/onderdeel.js"
+    ]
   }
 ]
