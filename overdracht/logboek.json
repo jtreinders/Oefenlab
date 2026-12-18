@@ -9376,5 +9376,25 @@
     "bewijsbestanden": [
       "natuurkunde/radioactief-verval/index.html"
     ]
+  },
+  {
+    "id": "periodiek-systeem-isotopen-trends",
+    "publicatiedatum": null,
+    "titel": "Periodiek systeem: isotopen en trends",
+    "omschrijving": "Twee nieuwe onderdelen: isotopen en de gemiddelde atoommassa (met een massaspectrum), en trends in atoomstraal, ionisatie-energie en elektronegativiteit. Kleur het systeem naar een eigenschap en vergelijk.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/periodiek-systeem/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1836
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/periodiek-systeem/index.html",
+      "gedeeld/eigenschappen.js"
+    ]
   }
 ]
