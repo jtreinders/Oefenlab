@@ -49,7 +49,7 @@ function vraagWijze(r){
     opties:uniek(r,opt(re.regel,true,'Klopt.'),['Markovnikov','anti-Markovnikov'].filter(x=>x!==re.regel).map(x=>opt(x,false,`${re.naam}: ${re.regel}.`)))});
   st.push({id:'kant',vraag:`Hoe komen de twee groepen erbij bij ${re.naam}?`,hint:'Carbokation: vlak, dus van beide kanten. Bromoniumion: de bovenkant is bezet, dus anti. Metaaloppervlak en BH₃: alles van één kant, dus syn.',
     opties:uniek(r,opt(K.WIJZE_TEKST[re.wijze],true,'Klopt.'),Object.entries(K.WIJZE_TEKST).filter(([k])=>k!==re.wijze).map(([k,t])=>opt(t,false,`${re.naam} verloopt via ${re.via}: ${K.WIJZE_TEKST[re.wijze]}.`)))});
-  return {niveau:'wijze',a:c.a,r:c.r,titel:kop(c),stappen:st,uitleg:`${re.naam}: via ${re.via}. ${regel?re.regel+', ':''}${K.WIJZE_TEKST[re.wijze]}.`};
+  return {niveau:'wijze',a:c.a,r:c.r,titel:kop(c),stappen:st,uitleg:`${re.naam} verloopt via ${re.via}. ${regel?re.regel+'. ':''}${K.WIJZE_TEKST[re.wijze][0].toUpperCase()+K.WIJZE_TEKST[re.wijze].slice(1)}.`};
 }
 function vraagStereo(r){
   const zwaar=COMBI.filter(c=>K.PRODUCT[c.a][c.r].st!=='geen'),licht=COMBI.filter(c=>K.PRODUCT[c.a][c.r].st==='geen');

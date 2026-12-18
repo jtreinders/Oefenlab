@@ -24,7 +24,7 @@ function sn2(nu){
   const R=[['C','R1',1],['C','R2',1],['C','R3',1]];
   return [
     {atomen:{C:A('C',300,160),...links,X:A('Br',395,160),Nu:A(N.t,150,160,{q:N.q,anker:'eind'})},bindingen:[...R,['C','X',1]],
-      pijlen:[{van:['a','Nu'],naar:['a','C'],bocht:.22},{van:['b','C','X'],naar:['a','X'],bocht:-1.3}],
+      pijlen:[{van:['a','Nu'],naar:['a','C'],bocht:-.25},{van:['b','C','X'],naar:['a','X'],bocht:-1.3}],
       tekst:`Stap 1. Het nucleofiel (${N.t}${N.q?'⁻':''}) valt het C-atoom aan van de achterkant, precies tegenover Br. De binding C–Br begint te breken.`},
     {atomen:{C:A('C',300,160),...midden,X:A('Br',405,160),Nu:A(N.t,195,160,{anker:'eind'})},bindingen:[...R,['C','X',1,'stip'],['C','Nu',1,'stip']],
       tekst:'Stap 2. Overgangstoestand: de nieuwe binding vormt zich terwijl C–Br breekt. De drie groepen liggen even in één vlak. Er is maar één stap.'},
