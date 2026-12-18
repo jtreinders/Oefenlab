@@ -1217,7 +1217,7 @@ function buildMenuTanks(a0,a1){
     const row=$('tank'+p);
     row.innerHTML=TYPES.map((ty,i)=>{
       const f=FR[(p===0?'bigr_':'bigg_')+i];const c=mk(f[2],f[3]);c.getContext('2d').drawImage(a0,f[0],f[1],f[2],f[3],0,0,f[2],f[3]);
-      return `<div class="opt${i===cfg.tank[p]?' sel':''}" data-v="${i}"><img src="${c.toDataURL()}">${ty.name}<small>pantser ${ty.armor} · brandstof ${ty.fuel}<br>mijnen ${ty.mines} · soldaten ${ty.men}</small></div>`;}).join('');
+      return `<div class="opt${i===cfg.tank[p]?' sel':''}" data-v="${i}"><img src="${c.toDataURL()}" alt="">${ty.name}<small>pantser ${ty.armor} · brandstof ${ty.fuel}<br>mijnen ${ty.mines} · soldaten ${ty.men}</small></div>`;}).join('');
     bindOpts('tank'+p,v=>cfg.tank[p]=+v);
   }
 }
