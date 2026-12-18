@@ -1,5 +1,6 @@
 import { $, esc, lab, kieslijst, niveaus, knop, acties, info, feedback, audioPlus, norm, schud } from '../taal.js';
 import { lessen } from './lessen.js';
+import { begrippen, beginKoppelen, tekenKoppelen } from './vakwoorden-koppelen.js';
 import arabisch from './arabisch.js';
 import syrisch from './syrisch.js';
 import oekraiens from './oekraiens.js';
@@ -15,12 +16,12 @@ try { const t = localStorage.getItem(STEUN_SLEUTEL); if (t === '' || steuntalen[
 const RONDE = 6;
 const s = {
   niveau: 'pre-A1', les: 'alfabet', steun: bewaardeSteun,
-  vrij: {}, bouw: {}, uitleg: {}, oefenen: {}, gezien: {}
+  vrij: {}, bouw: {}, uitleg: {}, oefenen: {}, gezien: {}, vormen: {}, koppelen: {}
 };
 const selecties = kaarten => kaarten.map((k, i) => [String(i), k.beeld && k.id.startsWith('alfabet-') ? `${k.beeld} · ${k.voorbeeld}` : k.voorbeeld]);
 const vraagStaat = kaart => ({
   kaart, opties: schud(kaart.opties),
-  pool: kaart.blokken ? schud(kaart.blokken) : [], zin: [], resultaat: null, fout: false
+  pool: kaart.blokken ? schud(kaart.blokken) : [], zin: [], tekst: '', resultaat: null, fout: false
 });
 const steunBlok = (steun, tekst) => steun && tekst ? `<div class="taal-vertaling"><p lang="${steun.lang}" dir="${steun.dir}">${esc(tekst)}</p></div>` : '';
 const positie = (zin, blok) => ` ${zin.replace(/\.$/,'')} `.indexOf(` ${blok} `);
@@ -34,11 +35,21 @@ const getLes = () => lessen.find(l => l.id === s.les);
 // Naast de ERK-niveaus: vakwoorden voor de profielen in vmbo 3 en 4.
 const groepen = [...niveaus.map(n => [n,n]), ['vak','Vakwoorden vmbo 3–4']];
 
+function leesKoppels(ronde) {
+  const keuzes = [...document.querySelectorAll('[data-koppel]')];
+  if (ronde && keuzes.length) ronde.keuzes = keuzes.map(select => select.value);
+}
+
 lab({
-  docent: `<p>De ERK-indeling is een didactische ordening. Taalsteun is er in Arabisch (Modern Standaardarabisch), Syrisch Arabisch (Levantijnse spreektaal in Arabisch schrift), Oekraïens, Russisch, Engels en Spaans. De keuze blijft bewaard op het apparaat. Status: menselijke controle nodig. Een moedertaalspreker moet de vertalingen nog nakijken; leerlingen zien deze melding niet. De audio is lokaal beschikbare, synthetische Nederlandse spraak. De letter- en klanklessen zijn een eerste selectie. De opdrachten gebruiken alleen geredigeerde keuzemogelijkheden en zinsblokken.</p>
+  docent: `<p>De ERK-indeling is een didactische ordening. Taalsteun is er in Arabisch (Modern Standaardarabisch), Syrisch Arabisch (Levantijnse spreektaal in Arabisch schrift), Oekraïens, Russisch, Engels en Spaans. De keuze blijft bewaard op het apparaat. Status: menselijke controle nodig. Een moedertaalspreker moet de vertalingen nog nakijken; ook voor de vakwoorden. De audio is lokaal beschikbare, synthetische Nederlandse spraak. De letter- en klanklessen zijn een eerste selectie. De opdrachten gebruiken geredigeerde keuzemogelijkheden en zinsblokken. Bij vakzinnen is ook een dictee mogelijk met dezelfde Nederlandse opnames.</p>
+  <p>Bij woordlessen kan de leerling ook woorden aan hun betekenis koppelen en daarna zelf een zin maken.</p>
   <p><b>Vakwoorden vmbo 3–4</b> (Zorg en welzijn, Economie en ondernemen, Media en ICT) is gebaseerd op <i>NT2 Taalspellen</i> van collega Herman Boerma (hbdocent), met toestemming. De woorden en zinnen zijn nagelezen en waar nodig herschreven.</p>
   <ul><li><a href="https://www.coe.int/en/web/common-european-framework-reference-languages">Raad van Europa · ERK</a></li><li><a href="https://e-ans.ivdnt.org/">e-ANS · Nederlandse grammatica</a></li><li><a href="https://espeak-ng.github.io/espeak-ng/">eSpeak NG · voorbeeldspraak</a></li><li><a href="https://github.com/rhasspy/piper">Piper · Nederlandse stemmen Pim, Ronnie en Nathalie (open stemdata, CC0)</a></li></ul>`,
+  tabwissel(van, naar) {
+    if (van === 'oefen' && s.vormen[s.les] === 'koppel') leesKoppels(s.koppelen[s.les]);
+  },
   kies(id, waarde) {
+    if (s.vormen[s.les] === 'koppel') leesKoppels(s.koppelen[s.les]);
     if (id === 'niveau') {
       s.niveau = waarde;
       s.les = lessen.find(l => l.niveau === waarde).id;
@@ -48,29 +59,41 @@ lab({
       s.steun = waarde;
       try { localStorage.setItem(STEUN_SLEUTEL, waarde); } catch { /* zonder opslag werkt het ook */ }
     }
+    if (id === 'oefenvorm') s.vormen[s.les] = waarde;
     if (id === 'kaart') s.vrij[s.les] = Number(waarde);
   },
   teken(ctx) {
     const les = getLes(), steun = steuntalen[s.steun], vert = steun?.lessen[les.id];
-    const ronde = s.oefenen[les.id];
+    const vorm = s.vormen[les.id] || les.soort;
+    const dictee = vorm === 'dictee';
+    const ronde = s.oefenen[`${les.id}:${vorm}`];
     const stap = s.uitleg[les.id] || 0;
     const voorbeelden = [0,Math.floor(les.kaarten.length/2),les.kaarten.length-1];
     const index = ctx.tab === 'uitleg' ? voorbeelden[stap] : s.vrij[les.id] || 0;
     const kaart = ctx.tab === 'oefen' ? ronde?.vragen[ronde.i]?.kaart : les.kaarten[index];
     const opgelost = ronde?.vragen[ronde.i]?.resultaat === true;
     const tonen = ctx.tab !== 'oefen' || opgelost || ronde?.vragen[ronde.i]?.resultaat === false;
+    const oefenvormen = begrippen[les.id] ? [['kies','Keuzevragen'], ['koppel','Woorden koppelen']]
+      : les.niveau === 'vak' && les.soort === 'bouw' ? [['bouw','Zinnen bouwen'], ['dictee','Dictee']] : null;
     const instellingen = kieslijst('niveau', 'Niveau', groepen, s.niveau)
       + kieslijst('les', 'Kies een les', lessen.filter(l => l.niveau === s.niveau).map(l => [l.id,l.titel]), les.id)
       + kieslijst('steun','Taalsteun',[['','Alleen Nederlands'], ...Object.entries(steuntalen).map(([id,t]) => [id, t.naam])],s.steun)
+      + (ctx.tab === 'oefen' && oefenvormen
+        ? kieslijst('oefenvorm', 'Oefenvorm', oefenvormen, vorm) : '')
       + (ctx.tab === 'vrij' ? kieslijst('kaart','Voorbeeld',selecties(les.kaarten),String(index)) : '');
+    if (ctx.tab === 'oefen' && vorm === 'koppel') {
+      return { instellingen, werkblad: tekenKoppelen(s.koppelen[les.id], les.titel) };
+    }
     let beeld = '';
     if (kaart) {
       const nr = les.kaarten.indexOf(kaart);
-      const poster = les.soort === 'bouw' && tonen
+      const poster = dictee && ctx.tab === 'oefen'
+        ? `<strong>${tonen ? esc(kaart.voorbeeld) : 'Luister naar de opname'}</strong>`
+        : les.soort === 'bouw' && tonen
         ? `<div class="taal-stroken">${kaart.blokken.slice().sort((a,b) => positie(kaart.antwoord,a) - positie(kaart.antwoord,b)).map(w => `<span class="taal-strook">${esc(w)}</span>`).join('')}</div>`
         : `<strong class="${kaart.beeld && les.soort === 'luister' ? 'letter' : ''}">${esc(tonen ? kaart.beeld || kaart.voorbeeld : les.soort === 'lees' ? kaart.voorbeeld : les.soort === 'luister' ? 'Luister naar de opname' : kaart.vraag)}</strong>`;
       beeld = `<div class="taal-paneel"><div class="taal-poster">${poster}${tonen && kaart.beeld ? `<p class="klankwoord">${markeerKlank(kaart)}</p>` : ''}</div>
-        ${(tonen || ['lees','luister'].includes(les.soort)) ? audioPlus(kaart.id) : ''}
+        ${(tonen || ['lees','luister','dictee'].includes(vorm)) ? audioPlus(kaart.id) : ''}
         ${tonen ? steunBlok(steun,vert?.[nr + 2]) : ''}</div>`;
     }
     let werkblad;
@@ -88,27 +111,66 @@ lab({
         ${acties(knop('vorige','← Vorige'),knop('volgende','Volgende →',true),knop('naar-oefenen','Naar oefenen'))}</section>`;
     } else if (!ronde) {
       werkblad = `<section class="card"><h2 tabindex="-1">Leerpad · ${les.titel}</h2><p>Oefen zes voorbeelden. De volgende ronde begint met de vragen die je moeilijk vond.</p>
-        ${steunBlok(steun,steun?.instructie[les.soort])}${acties(knop('start','Start',true))}</section>`;
+        ${dictee ? '<p>Luister naar de zin. Typ de woorden die je hoort. Hoofdletters en een punt aan het einde tellen niet mee.</p>' : steunBlok(steun,steun?.instructie[vorm])}
+        ${acties(knop('start','Start',true))}</section>`;
     } else if (!kaart) {
       const foutloos = ronde.vragen.filter(q => !q.fout && q.resultaat).length;
       werkblad = `<section class="card"><h2 tabindex="-1">Resultaat</h2><p><b>${foutloos} van ${ronde.vragen.length}</b> zonder fout. ${foutloos >= 5 ? 'Je hebt deze les gehaald.' : 'Bekijk de uitleg en probeer de moeilijke vragen opnieuw.'}</p>
         ${acties(knop('start','Nog een ronde',true),knop('stop','Naar het leerpad'))}</section>`;
     } else {
       const q = ronde.vragen[ronde.i], klaar = q.resultaat !== null;
-      const invoer = les.soort === 'bouw'
+      const invoer = dictee
+        ? `<div class="inrow"><label for="dictee-zin">Typ de zin die je hoort</label>
+           <input id="dictee-zin" type="text" value="${esc(q.tekst)}" autocomplete="off" autocapitalize="off" spellcheck="false" ${klaar ? 'disabled' : ''}>
+           ${klaar ? '' : knop('controle','Controleer',true)}</div>`
+        : vorm === 'bouw'
         ? `<p class="taal-stroken" aria-label="Jouw zin">${q.zin.map(i => `<span class="taal-strook">${esc(q.pool[i])}</span>`).join('') || 'Kies het eerste zinsdeel.'}</p>
            ${klaar ? '' : acties(...q.pool.map((w,i) => q.zin.includes(i) ? '' : knop(`blok:${i}`,w)),knop('wis','Opnieuw'),knop('controle','Controleer',true))}`
         : `<div class="taal-keuzes">${q.opties.map((o,i) => klaar ? `<p class="taal-strook">${o === kaart.antwoord ? '✓ ' : ''}${esc(o)}</p>` : knop(`keuze:${i}`,o)).join('')}</div>`;
       werkblad = `<section class="card"><div class="pinhead"><b>Vraag ${ronde.i + 1} van ${ronde.vragen.length}</b>${knop('stop','Stoppen')}</div>
-        <h2 tabindex="-1">${esc(kaart.vraag)}</h2>${steunBlok(steun,steun?.instructie[les.soort])}
+        <h2 tabindex="-1">${dictee ? 'Luister en typ' : esc(kaart.vraag)}</h2>${dictee ? '' : steunBlok(steun,steun?.instructie[vorm])}
         ${invoer}
-        ${q.resultaat === true ? feedback('good',`<b>Goed!</b> ${esc(kaart.voorbeeld)} ${les.tip}`) : q.resultaat === false ? feedback('bad',`<b>Niet goed.</b> Goed is: ${esc(kaart.antwoord)} ${les.tip}`) : q.bericht || ''}
+        ${q.resultaat === true ? feedback('good',`<b>Goed!</b> ${esc(kaart.voorbeeld)} ${dictee ? '' : les.tip}`) : q.resultaat === false ? feedback('bad',`<b>Niet goed.</b> Goed is: ${esc(kaart.antwoord)} ${dictee ? 'Vergelijk deze zin woord voor woord met jouw zin.' : les.tip}`) : q.bericht || ''}
         ${klaar ? acties(knop('verder',ronde.i === ronde.vragen.length - 1 ? 'Bekijk je resultaat' : 'Volgende vraag →',true)) : acties(knop('hint','Hint'))}</section>`;
     }
     return { instellingen, werkblad, beeld, stappen: { index: stap, aantal: voorbeelden.length } };
   },
+  naTekenen() {
+    const invoer = $('#dictee-zin');
+    if (!invoer) return;
+    const vraag = s.oefenen[`${s.les}:dictee`];
+    invoer.addEventListener('input', () => { vraag.vragen[vraag.i].tekst = invoer.value; });
+    invoer.addEventListener('keydown', gebeurtenis => {
+      if (gebeurtenis.key === 'Enter' && !gebeurtenis.isComposing) {
+        gebeurtenis.preventDefault();
+        $('[data-actie="controle"]')?.click();
+      }
+    });
+  },
   actie(actie, ctx) {
-    const les = getLes(), ronde = s.oefenen[les.id];
+    const les = getLes();
+    const vorm = s.vormen[les.id] || les.soort;
+    const dictee = vorm === 'dictee';
+    if (ctx.tab === 'oefen' && vorm === 'koppel') {
+      const koppels = s.koppelen[les.id];
+      if (actie === 'start') {
+        s.koppelen[les.id] = beginKoppelen(les.id);
+        return ctx.teken('koppel-0');
+      }
+      if (actie === 'stop') {
+        delete s.koppelen[les.id];
+        return ctx.teken('start');
+      }
+      if (actie === 'controle') {
+        leesKoppels(koppels);
+        koppels.gecontroleerd = koppels.keuzes.every(k => k !== '');
+        koppels.melding = koppels.gecontroleerd ? '' : 'Kies voor elk woord een betekenis.';
+        ctx.meld(koppels.melding || `${koppels.keuzes.filter((k, i) => k === String(i)).length} goed.`);
+        return ctx.teken('controle');
+      }
+    }
+    const sleutel = `${les.id}:${vorm}`;
+    const ronde = s.oefenen[sleutel];
     if (actie.startsWith('uitleg-stap:')) {
       ctx.stopAudio();
       s.uitleg[les.id] = Number(actie.split(':')[1]);
@@ -134,37 +196,46 @@ lab({
     if (actie === 'naar-oefenen') return ctx.zetTab('oefen');
     if (actie === 'start') {
       const moeilijk = new Set((ronde?.vragen || []).filter(q => q.fout).map(q => q.kaart.id));
-      const gezien = new Set(s.gezien[les.id] || []);
+      const gezien = new Set(s.gezien[sleutel] || []);
       if (gezien.size === les.kaarten.length) gezien.clear();
       // Hoogstens drie herhaalvragen. De andere plaatsen blijven beschikbaar voor nieuwe voorbeelden.
       const moeilijkste = schud(les.kaarten.filter(k => moeilijk.has(k.id))).slice(0,3);
       const nieuw = schud(les.kaarten.filter(k => !moeilijkste.includes(k)))
         .sort((a,b) => Number(gezien.has(a.id)) - Number(gezien.has(b.id)));
       const kaarten = [...moeilijkste,...nieuw].slice(0,RONDE);
-      s.gezien[les.id] = [...new Set([...gezien,...kaarten.map(k => k.id)])];
-      s.oefenen[les.id] = { i: 0, vragen: kaarten.map(vraagStaat) };
+      s.gezien[sleutel] = [...new Set([...gezien,...kaarten.map(k => k.id)])];
+      s.oefenen[sleutel] = { i: 0, vragen: kaarten.map(vraagStaat) };
     }
-    if (actie === 'stop') delete s.oefenen[les.id];
+    if (actie === 'stop') delete s.oefenen[sleutel];
     if (actie === 'verder') { ronde.i++; ctx.stopAudio(); }
     const q = ronde?.vragen[ronde.i];
     if (q && q.resultaat === null) {
       if (actie.startsWith('blok:')) q.zin.push(Number(actie.split(':')[1]));
       if (actie === 'wis') q.zin = [];
-      if (actie === 'hint') { q.bericht = feedback('hint',les.tip); ctx.meld(les.tip); }
+      const tip = dictee ? 'Luister nog eens langzaam. Controleer of je alle woorden hebt getypt.' : les.tip;
+      if (actie === 'hint') { q.bericht = feedback('hint',tip); ctx.meld(tip); }
       if (actie.startsWith('keuze:') || actie === 'controle') {
-        if (actie === 'controle' && q.zin.length < q.pool.length) {
+        if (dictee && !norm(q.tekst)) {
+          q.bericht = feedback('info','Typ eerst de zin die je hoort.');
+          ctx.meld('Typ eerst de zin die je hoort.');
+          return ctx.teken('dictee-zin');
+        }
+        if (actie === 'controle' && q.zin.length < q.pool.length && !dictee) {
           q.bericht = feedback('info','Gebruik alle zinsdelen.');
           ctx.meld('Gebruik alle zinsdelen.');
         } else {
-          const antwoord = actie === 'controle' ? q.zin.map(i => q.pool[i]).join(' ') : q.opties[Number(actie.split(':')[1])];
+          const antwoord = dictee ? q.tekst
+            : actie === 'controle' ? q.zin.map(i => q.pool[i]).join(' ') : q.opties[Number(actie.split(':')[1])];
           const goed = norm(q.kaart.antwoord) === norm(antwoord);
           q.resultaat = goed || q.fout ? goed : null;
-          if (!goed) { q.fout = true; q.bericht = feedback('bad',`<b>Niet goed.</b> ${les.tip} Probeer opnieuw.`); }
-          ctx.meld(goed ? 'Goed!' : `Niet goed. ${les.tip}`);
+          if (!goed) { q.fout = true; q.bericht = feedback('bad',`<b>Niet goed.</b> ${tip} Probeer opnieuw.`); }
+          ctx.meld(goed ? 'Goed!' : `Niet goed. ${tip}`);
         }
       }
     }
-    const focus = q?.resultaat !== null && ['controle','keuze:0','keuze:1','keuze:2'].includes(actie) ? 'verder' : actie;
+    const focus = q && (actie === 'controle' || actie.startsWith('keuze:'))
+      ? q.resultaat !== null ? 'verder' : dictee ? 'dictee-zin' : actie
+      : actie;
     ctx.teken(actie.startsWith('blok:') ? q.pool.length === q.zin.length ? 'controle' : `blok:${q.pool.findIndex((_,i) => !q.zin.includes(i))}` : focus);
   }
 });

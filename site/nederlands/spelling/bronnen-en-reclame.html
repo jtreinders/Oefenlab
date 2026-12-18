@@ -10,25 +10,27 @@
 <link rel="stylesheet" href="../../gedeeld/oefenlab.css">
 <link rel="stylesheet" href="../../gedeeld/lab.css">
 <link rel="stylesheet" href="../../gedeeld/taallab.css">
+<link rel="stylesheet" href="bronkaarten/bronnen-en-reclame-kaarten.css">
 <link rel="icon" href="data:,">
 <script src="../../gedeeld/onderwijsvisie.js" defer></script>
 </head>
 <body data-vak="nederlands" data-lab="bronnen-en-reclame" data-taal="nl">
 <div class="wrap">
   <header class="top">
-    <div style="min-width:0"><h1 class="logo">Bronnen en reclame <small>Spelling, grammatica en stijl · betrouwbare bron, reclametruc, feit of claim</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <div style="min-width:0"><h1 class="logo">Bronnen en reclame <small>Lezen en media · betrouwbare bron, reclametruc, feit of claim</small></h1><oefenlab-visie></oefenlab-visie></div>
     <span class="score" id="score" aria-live="polite"></span>
     <nav class="tabs" role="tablist" aria-label="Werkvorm">
       <button type="button" role="tab" id="tab-vrij" data-tab="vrij" aria-selected="true">Vrij proberen</button>
       <button type="button" role="tab" id="tab-uitleg" data-tab="uitleg" aria-selected="false">Uitleg</button>
       <button type="button" role="tab" id="tab-oefen" data-tab="oefen" aria-selected="false">Oefenen</button>
     </nav>
+    <a class="leren-link" href="../../leren/index.html?lab=bronnen-en-reclame">Zo leer je dit</a>
   </header>
 
   <div class="layout">
     <main class="left" id="left"><section class="card"><p>Het lab laadt…</p></section></main>
-    <aside class="viewer-card" aria-label="De zin">
-      <div class="stage zinvak" id="stage"><div class="stage-msg"><span><b>?</b>Hier verschijnt de zin.</span></div></div>
+    <aside class="viewer-card" aria-label="Bronkaart">
+      <div class="stage" id="stage"></div>
       <div class="caption" id="caption"></div>
     </aside>
   </div>
@@ -42,12 +44,9 @@
 
   <details class="card docent uitklap">
     <summary>Voor de docent: aanpak, zinnen en grenzen</summary>
-    <p><b>Opbouw.</b> Eén onderdeel van spelling, grammatica en stijl, voor de onderbouw. Uitleg geeft de regel met voorbeelden. Oefenen heeft drie stappen, alle drie met keuzevragen. De leerling typt hier zelf geen antwoord. Een ronde is tien zinnen; acht zonder fout is <i>gehaald</i>. Na een fout krijgt de leerling een hint en één nieuwe poging (niet bij een keuze uit twee). Vrij proberen mengt de stappen, zonder beoordeling.</p>
-    <p><b>Zinnen.</b> De zinnen zijn voor Oefenlab geschreven met een AI-assistent (Claude) en nog niet door een docent Nederlands nagekeken. Aantal zinnen: <span id="docent-aantal"></span>. Ziet u een fout? Geef die door aan de maker van de site.</p>
-    <p><b>Voorlezen.</b> Na het antwoord kan de leerling de goede zin beluisteren. Ook de voorbeelden in Uitleg hebben een luisterknop. De stem is <a href="https://github.com/rhasspy/piper">Piper</a> · Pim (CC0): een computerstem, vooraf opgenomen. Er wordt niets verstuurd.</p>
-    <p><b>Privacy.</b> De voortgang staat alleen in deze browser (localStorage). Er wordt niets verstuurd.</p>
-    <div class="actions"><button type="button" class="btn sec" id="wis-voortgang">Wis mijn voortgang</button></div>
-    <p class="small" id="docent-status" role="status"></p>
+    <p><b>Opbouw.</b> Voor leerjaar 1 en 2. De leerling wijst een aanwijzing in een bron aan en onderbouwt daarna een oordeel. Oefenen heeft een ronde met zes verschillende bronnen. Laat op het bord zien hoe dezelfde datum voor twee onderzoeksvragen iets anders kan betekenen. Laat leerlingen daarna een eigen bericht controleren.</p>
+    <p><b>Voorbeelden.</b> Alle bronnen, personen, organisaties, producten en data op de kaarten zijn voor deze oefening verzonnen. De kaarten vormen geen bewijs over echte producten of gebeurtenissen.</p>
+    <p><b>Privacy.</b> Er wordt niets verstuurd of opgeslagen.</p>
   </details>
 </div>
 
@@ -56,11 +55,13 @@
 <summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
 <p>Mediawijsheid: beoordeel of een bron betrouwbaar is (schrijver, deskundig, actueel, belang, controleren), herken reclametrucs als schaarste, een bekend gezicht of een witte jas, en onderscheid feit, reclameclaim, gesponsorde content en advertorial. Leerjaar 1 en 2.</p>
 <p>Nederlands · Lezen · beide</p>
+<p>Wat je hier leert:</p>
+<ul><li>Je kunt beoordelen of een bron betrouwbaar is, reclametrucs herkennen en een feit onderscheiden van een reclameclaim.</li></ul>
 <p>Verwante onderdelen:</p>
 <ul><li><a href="../../nederlands/tekstenbank/index.html">Tekstenbank</a></li><li><a href="../../nederlands/lezen/index.html">Teksten lezen</a></li><li><a href="../../nederlands/taal-herkennen/index.html">Taal herkennen</a></li><li><a href="../../nederlands/tekstverbanden/index.html">Tekstverbanden</a></li><li><a href="../../nederlands/verhalen-lezen/index.html">Verhalen lezen</a></li></ul>
 </details>
 <!-- /over-dit-onderdeel -->
 <script src="../../terug.js" defer></script>
-<script type="module" src="../../gedeeld/taallab.js"></script>
+<script type="module" src="bronkaarten/bronnen-en-reclame-kaarten.js"></script>
 </body>
 </html>

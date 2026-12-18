@@ -479,6 +479,9 @@ window.LEREN_LABS = [
   { id: 'nederlands-spelling', titel: 'Spelling, grammatica en stijl: alles', vak: 'nederlands', bestand: '../nederlands/spelling/index.html', oefen: 'tab',
     banken: [{ bank: 'nederlands-spelling', ld: ['pv-tt', 'sterk-zwak', 'vt-zwak', 'vt-sterk', 'onregelmatig', 'vd', 'd-t', 'meervoud', 'verkleinwoord', 'bn', 'hoofdletters', 'de-het', 'verwijs', 'vergelijking', 'volledig', 'zinsopbouw', 'formuleren', 'email'] }, { bank: 'nederlands-grammatica', ld: ['soortww', 'ng', 'bijzin', 'betr'] }, { bank: 'nederlands-grammatica-2', ld: ['aanwvr', 'bijvbep', 'zdzin', 'bijvbijzin'] }, { bank: 'nederlands-woordenschat', ld: ['schooltaal'] }, { bank: 'nederlands-stijl', ld: ['woordvorming', 'beeldspraak', 'stijlfiguren', 'stijlfouten', 'taalvarianten'] }, { bank: 'nederlands-spelling-2', ld: ['pv-bijzin', 'gw', 'engels', 'tijden', 'homofoon', 'leestekens', 'leenwoorden', 'koppelteken', 'tussenletters', 'aaneen'] }, { bank: 'nederlands-lezen', ld: ['media'] }] },
 
+  { id: 'bronnen-en-reclame', titel: 'Bronnen en reclame', vak: 'nederlands', bestand: '../nederlands/spelling/bronnen-en-reclame.html', oefen: 'tab',
+    banken: [{ bank: 'nederlands-lezen', ld: ['media'] }] },
+
   { id: 'nederlands-lezen', titel: 'Teksten lezen', vak: 'nederlands', bestand: '../nederlands/lezen/index.html', oefen: 'tab',
     banken: [{ bank: 'nederlands-lezen', ld: ['woordraden', 'tekstdoel', 'stappenplan', 'kernzin'] }] },
 
