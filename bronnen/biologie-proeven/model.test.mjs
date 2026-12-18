@@ -128,3 +128,11 @@ test('Hb: P50, Bohr-effect en onderscheid tussen verzadiging en inhoud', () => {
   assert.ok(verzadiging(5.3,4.3) < verzadiging(5.3));
   assert.ok(zuurstofinhoud(13,3.5,8) < zuurstofinhoud(13,3.5,15));
 });
+
+test('netto CO₂-uitwisseling keert ook bij licht om rond het compensatiepunt', () => {
+  const onder = foto(10, 420, 20);
+  const boven = foto(40, 420, 20);
+  assert.ok(onder.bruto > 0 && onder.netto < 0);
+  assert.ok(boven.netto > 0);
+  bijna(boven.ademhaling, onder.ademhaling);
+});

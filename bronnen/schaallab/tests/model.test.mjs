@@ -4,7 +4,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { pixels, begrens, pinchExponent, si, categorieen, statussen, alsDiameter } from '../../../site/natuurkunde/schaallab/metingen.mjs';
 import { bekend, oefening, oefenvoorwerpen, maakVraag, leesGetal } from '../../../site/natuurkunde/schaallab/werkvormen.mjs';
 import { koppeling } from '../../../site/natuurkunde/schaallab/koppeling.js';
-import { voorwerpen } from '../../../site/natuurkunde/van-atoom-tot-heelal/voorwerpen.js';
+import { standaardVoorwerpen, voorwerpen } from '../../../site/natuurkunde/van-atoom-tot-heelal/voorwerpen.js';
 import { beelden } from '../../../site/natuurkunde/schaallab/beelden.mjs';
 import { berekenBanen, berekenGetijden } from '../../../site/natuurkunde/schaal-universum/banen.mjs';
 import { kosmologie } from '../../../site/natuurkunde/schaal-universum/kosmologie.mjs';
@@ -139,4 +139,37 @@ test('oefenvragen komen uit de zoomapp en zijn juist',()=>{
    const [c,d]=v.ids.map(id=>ids.get(id));
    assert.ok(Math.abs(Math.log10(d.meter/c.meter)-v.goed)<0.25);
  }
+});
+
+test('zoekvraag accepteert de onderste schaalgrens, de bovenste hoort bij de volgende tienmacht', () => {
+  const meter = 0.01;
+  const rond = new Map([['kubus', { id: 'kubus', naam: 'Kubus', meter }]]);
+  const vraag = maakVraag('zoek', rond);
+  assert.equal(vraag.e, -2);
+  assert.ok(vraag.check(meter));
+  assert.ok(vraag.check(0.099));
+  assert.ok(!vraag.check(0.00999));
+  assert.ok(!vraag.check(0.1));
+});
+
+test('alle zoomobjecten hebben een eindige lengte en een tekenas', () => {
+  assert.equal(new Set(voorwerpen.map(o => o.id)).size, voorwerpen.length);
+  for (const o of voorwerpen) {
+    assert.ok(Number.isFinite(o.m) && o.m > 0, o.id);
+    assert.ok(['b', 'h'].includes(o.as), o.id);
+    if (o.tw !== undefined) assert.ok(Number.isFinite(o.tw) && o.tw > 0, o.id);
+    if (o.mb) assert.equal(new URL(o.mb).protocol, 'https:', o.id);
+  }
+  const lookup = new Map(voorwerpen.map(o => [o.id, o]));
+  assert.equal(lookup.get('aardemaan').m, 384400e3);
+  assert.match(lookup.get('aardemaan').t, /middelpunt.*middelpunt/);
+  assert.ok(Math.abs(lookup.get('proton').m / (2 * 8.4075e-16) - 1) < .02);
+  assert.equal(lookup.get('zon').m, 2 * 695700e3);
+});
+
+test('de standaardset houdt dezelfde objecten voor en na toewijzing van beeldposities', () => {
+  const standaard = standaardVoorwerpen(voorwerpen).map(o => o.id);
+  const metPositie = voorwerpen.map((o, index) => ({ ...o, x: index + 1, y: -index }));
+  assert.ok(standaard.length > 0 && standaard.length < voorwerpen.length);
+  assert.deepEqual(standaardVoorwerpen(metPositie).map(o => o.id), standaard);
 });
