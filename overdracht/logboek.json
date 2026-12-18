@@ -2478,6 +2478,47 @@
     "bewijsbestanden": []
   },
   {
+    "id": "audit-krachtenschalen",
+    "publicatiedatum": null,
+    "titel": "Bekijk de krachtenschaal in de tekening",
+    "omschrijving": "Bij het tekenen en samenstellen staat een maatstreep in de tekening. In andere labs staat bij het beeld of je de lengte van krachtpijlen kunt vergelijken.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/krachten/krachten-tekenen.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "opgelost",
+    "prs": [
+      1809
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/krachten/krachten-tekenen.html",
+      "natuurkunde/krachten/krachten-samenstellen.html",
+      "natuurkunde/drijvenlab/index.html"
+    ]
+  },
+  {
+    "id": "audit-schaalmaten",
+    "publicatiedatum": null,
+    "titel": "Lees wat er bij een maat is gemeten",
+    "omschrijving": "Bij de zon, planeten en andere voorwerpen staat duidelijker welke maat je vergelijkt. In de zoekopgaven sluit het antwoord aan op de grenzen in de vraag.",
+    "vak": "natuurkunde",
+    "lab": "natuurkunde/van-atoom-tot-heelal/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "opgelost",
+    "prs": [
+      1809
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "natuurkunde/van-atoom-tot-heelal/voorwerpen.js",
+      "natuurkunde/schaallab/werkvormen.js"
+    ]
+  },
+  {
     "id": "krachten-tabwissel",
     "publicatiedatum": "2026-12-06",
     "titel": "Krachten tekenen: tekening blijft staan op je telefoon",
