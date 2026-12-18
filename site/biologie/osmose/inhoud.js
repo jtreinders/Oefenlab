@@ -9,7 +9,7 @@ const plantInstap = {
   stappen: [
     ['Een plantencel', '<p>Een plantencel heeft een stevige <strong>celwand</strong>. Daarbinnen zit de celinhoud, met het <strong>celmembraan</strong> eromheen. In het midden zit een grote <strong>vacuole</strong> met celvocht.</p>',
       { soort: 'dichtbij', paneel: paneel(true, 'gelijk', 'start', { pijlen: false }) }],
-    ['Water gaat door het membraan', '<p>Water kan door het celmembraan. De opgeloste stof (de paarse blokjes) niet. Water gaat <strong>netto naar de kant met de meeste opgeloste stof</strong>.</p>',
+    ['Water gaat door het membraan', '<p>Water kan door het celmembraan. De opgeloste stof (de paarse blokjes) niet. Als de druk aan beide kanten gelijk is, gaat er <strong>netto water naar de kant met de meeste opgeloste stof</strong>.</p>',
       { soort: 'membraan', plant: true, volume: 1, bad: 600 }],
     ['Drie baden', '<p>We zetten dezelfde cel in drie baden: zoet water, water dat even zout is als de cel, en zout water. Bij de start zien de cellen er hetzelfde uit.</p>',
       { soort: 'baden', panelen: drie(true, 'start', { pijlen: false }) }],
@@ -40,7 +40,7 @@ const begrippenLes = {
   stappen: [
     ['Semipermeabel membraan', '<p>Het celmembraan is <strong>semipermeabel</strong> (selectief doorlaatbaar). Water kan erdoor, de opgeloste stof niet.</p>',
       { soort: 'membraan', plant: true, volume: 1, bad: 300 }],
-    ['Osmose', '<p><strong>Osmose</strong> is de netto beweging van water door een semipermeabel membraan, naar de kant met de hoogste concentratie opgeloste stof.</p>',
+    ['Osmose', '<p><strong>Osmose</strong> is de netto beweging van water door een semipermeabel membraan. Bij gelijke druk gaat water netto naar de kant met de hoogste concentratie opgeloste stof.</p>',
       { soort: 'membraan', plant: true, volume: 1, bad: 600 }],
     ['Turgor', '<p>In zoet water neemt de vacuole water op. De celinhoud drukt tegen de celwand. Die druk heet <strong>turgor</strong>. Door turgor staat een plant stevig.</p>',
       { soort: 'dichtbij', paneel: paneel(true, 'zoet') }],

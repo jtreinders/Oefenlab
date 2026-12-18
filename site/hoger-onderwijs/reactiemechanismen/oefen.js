@@ -51,7 +51,7 @@ function vraagMech(r){
   const W={SN2:s.klasse==='tertiair'?'Een tertiair C-atoom is te gehinderd voor SN2.':g.soort==='gehinderd'&&s.klasse!=='methyl'?'Een gehinderde base kan slecht bij het C-atoom komen: eliminatie wint.':g.soort==='neutraal'?'Water en ethanol zijn zwakke nucleofielen; SN2 is dan heel traag.':'Kijk ook naar de basesterkte van het reagens.',
     SN1:s.klasse==='primair'||s.klasse==='methyl'?'Een primair of methylkation is te instabiel: geen SN1.':g.opl==='aprotisch'?'SN1 heeft een protisch oplosmiddel nodig om het kation te stabiliseren.':'Met een sterke base of goed nucleofiel gaat het bimoleculair (SN2 of E2).',
     E2:s.klasse==='methyl'?'Methyl heeft geen β-H: eliminatie kan niet.':g.soort==='neutraal'?'Voor E2 is een sterke base nodig.':g.soort==='nucleofiel'?'Dit reagens is een zwakke base: substitutie wint.':'Kijk nog eens naar het substraat.',
-    E1:'E1 gaat altijd samen met SN1, via hetzelfde carbokation. Kies dan "SN1 en E1 samen".',
+    E1:'E1 kan concurreren met SN1 via hetzelfde carbokation. Dit lab groepeert die concurrerende routes als "SN1 en E1 samen".',
     'SN1 en E1 samen':s.klasse==='primair'||s.klasse==='methyl'?'Een primair of methylkation is te instabiel.':g.soort==='neutraal'?'Kijk nog eens naar het substraat.':'Met een sterke base of goed nucleofiel gaat het niet via een carbokation.'};
   return {niveau:'mech',s,g,v,stappen:[
     {id:'klasse',hulp:[0],vraag:`Wat voor alkylhalogenide is ${naamVan(s)}?`,hint:'Tel de C-atomen aan het C-atoom met Br.',
