@@ -16,6 +16,8 @@ Startbasis: `main` op `0ffae7616`. Bijgewerkt met `ebb771e99`, inclusief [#1814]
 | P1 | Van atoom tot heelal, keuze Standaard | Na het tekenen konden de posities ervoor zorgen dat de standaardset vrijwel leeg werd of nieuwe voorwerpen toonde. | De selectie leest een apart gegevensveld. Een regressietest vergelijkt de hele standaardset vóór en na toewijzing van beeldposities. |
 | P2 | Schaallab, tests | De tests uit #1771 zochten naar verwijderde tekenlogica. Beide suites faalden al op de basiscommit. | De parallelle herstel-PR #1816 heeft dit opgelost en is overgenomen via actuele main. De test onderscheidt illustraties en foto’s. De bestaande tests controleren detailbeelden op herkomst, bestand en hash. |
 
+**Testresultaat.** 199 lokale tests geslaagd. `python3 tools/controleer.py` geeft nul fouten en dezelfde melding over het ontbrekende Uitleg-tabblad in Topografie als op de basis.
+
 ## Model- en niveaucontrole
 
 - In Krachten gebruikt één digitale cm dezelfde SVG-lengte voor pijl, meetinstrument en streep. De richting, werklijn en grootte blijven aparte eigenschappen. De CvTE-syllabus vwo vereist zowel vectortekeningen als berekeningen. De digitale geodriehoek is een didactische afspraak. [CvTE Natuurkunde vwo 2027](https://www.examenblad.nl/2027/vwo/documenten/syllabus-natuurkunde-vwo-2027) · [OpenStax Forces](https://openstax.org/books/college-physics-2e/pages/4-5-normal-tension-and-other-examples-of-forces)
