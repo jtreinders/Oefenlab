@@ -9318,5 +9318,26 @@
     "bewijsbestanden": [
       "aardrijkskunde/bevolkingslab/start.js"
     ]
+  },
+  {
+    "id": "techniek2-procesindustrie",
+    "publicatiedatum": null,
+    "titel": "Vind de storing in een filterpers",
+    "omschrijving": "Kies een meting, herstel de filterpers en controleer het debiet. Op je telefoon staan de namen van de onderdelen bij de nummers uit de tekening.",
+    "vak": "techniek",
+    "lab": "techniek/procesindustrielab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1820
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/procesindustrielab/index.html",
+      "techniek/procesindustrielab/filterdiagnose.js",
+      "techniek/procesindustrielab/beeld.js"
+    ]
   }
 ]
