@@ -9932,5 +9932,62 @@
     "bewijsbestanden": [
       "techniek/warmtepomplab/index.html"
     ]
+  },
+  {
+    "id": "techniek2-verspaning",
+    "publicatiedatum": null,
+    "titel": "Onderzoek draaien en frezen",
+    "omschrijving": "Meet de invloed van diameter op snijsnelheid en van het aantal freestanden op voedingssnelheid.",
+    "vak": "techniek",
+    "lab": "techniek/verspaningslab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1824
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/verspaningslab/modules.js"
+    ]
+  },
+  {
+    "id": "techniek2-fabricage",
+    "publicatiedatum": null,
+    "titel": "Meet het materiaalverbruik bij 3D-printen",
+    "omschrijving": "Verander de binnenvulling en vergelijk het materiaalvolume voor hetzelfde onderdeel.",
+    "vak": "techniek",
+    "lab": "techniek/fabricagelab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1824
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/fabricagelab/modules.js"
+    ]
+  },
+  {
+    "id": "techniek2-productie",
+    "publicatiedatum": null,
+    "titel": "Meet wat een sneller station oplevert",
+    "omschrijving": "Vergelijk aantallen goede producten na dezelfde meettijd. Zoek wanneer het volgende station sneller maken geen extra producten oplevert.",
+    "vak": "techniek",
+    "lab": "techniek/productielab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1824
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/productielab/modules.js"
+    ]
   }
 ]
