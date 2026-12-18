@@ -1,6 +1,7 @@
 /* Inhoud van het lab Periodiek systeem: de uitleg (7 onderdelen) en de oefenvragen.
    Eigen teksten. De lijn volgt drie video's over de vraag "hoeveel elementen kunnen er bestaan?" (zie Voor de docent). */
 import { ELEMENTEN, BIJ_Z, BIJ_SYM, NUCLIDEN } from '../../gedeeld/kernhulp.js';
+import { EIG_Z } from '../../gedeeld/eigenschappen.js';
 
 /* beeld: { kern: 'Au-197', wolk?, verval? } of { plaat: 'naam', ...opties } */
 export const ONDERDELEN = [
@@ -18,11 +19,24 @@ export const ONDERDELEN = [
     { t: 'Een gat bij 43', p: 'Element 42 (molybdeen) en 44 (ruthenium) waren bekend, dus 43 ontbrak. In 1925 meldde een Duits team "masurium", maar niemand kon dat herhalen. In 1937 vonden Carlo Perrier en Emilio Segrè in Palermo element 43 in een strip molybdeen. Die strip was maanden beschoten in een deeltjesversneller in Berkeley.', beeld: { plaat: 'tabel', modus: 'soort', licht: [42, 43, 44] } },
     { t: 'Technetium: het eerste gemaakte element', p: 'Sommige molybdeenkernen kregen één proton erbij: element 43. In 1947 kreeg het de naam technetium, naar het Griekse woord voor kunstmatig. Alle vormen van technetium zijn radioactief. Daarom is het op aarde bijna niet te vinden. Kies <b>Laat vervallen</b> om te zien wat er gebeurt.', beeld: { kern: 'Tc-99', verval: true } }
   ] },
+  { id: 8, titel: 'Isotopen en atoommassa', kort: 'Waarom chloor 35,5 u is', stappen: [
+    { t: 'Isotopen', p: 'Atomen van één element hebben altijd evenveel protonen, maar niet altijd evenveel neutronen. Koolstof-12 heeft 6 neutronen, koolstof-13 heeft er 7. Zulke vormen heten <b>isotopen</b>. Chemisch gedragen ze zich bijna hetzelfde.', beeld: { kern: 'C-13' } },
+    { t: 'Een gemiddelde massa', p: 'In de natuur is chloor een mengsel: ongeveer 76 % chloor-35 en 24 % chloor-37. De atoommassa in het periodiek systeem is het gewogen gemiddelde: 0,76 × 35 + 0,24 × 37 ≈ 35,5 u. Daarom staat er geen heel getal.', beeld: { plaat: 'isotopen', Z: 17 } },
+    { t: 'Meten met een massaspectrometer', p: 'Een massaspectrometer sorteert atomen op massa. Elke isotoop geeft een eigen piek; de hoogte zegt hoeveel ervan voorkomt. Kijk naar koper: twee pieken, bij 63 en 65.', beeld: { plaat: 'isotopen', Z: 29 } },
+    { t: 'Eén isotoop of veel', p: 'Fluor, natrium en goud hebben maar één stabiele isotoop: hun atoommassa is bijna een heel getal. Tin heeft er tien, meer dan elk ander element.', beeld: { plaat: 'isotopen', Z: 50 } }
+  ] },
   { id: 3, titel: 'De bouw van het systeem', kort: 'Perioden, groepen, blokken en de actiniden', stappen: [
     { t: 'Perioden en groepen', p: 'Een rij heet een <b>periode</b>, een kolom een <b>groep</b>. Elementen in dezelfde groep hebben dezelfde buitenste elektronen. Daarom reageren ze op een vergelijkbare manier.', beeld: { plaat: 'tabel', modus: 'soort' } },
     { t: 'Blokken', p: 'Het systeem bestaat uit blokken van 2, 6, 10 en 14 kolommen breed: het s-, p-, d- en f-blok. Elke breedte is het aantal elektronen dat in één soort orbitalen past. Daarom zijn de perioden 2, 8, 8, 18, 18, 32 en 32 elementen lang.', beeld: { plaat: 'tabel', modus: 'blok' } },
     { t: 'Seaborg verschuift de zware elementen', p: 'In 1944 zocht Glenn Seaborg naar de elementen 95 en 96. Uraan stond toen nog in de hoofdtabel, onder wolfraam. Zijn voorspellingen klopten niet. Hij zette actinium en alles daarna in een eigen rij onder de tabel, net als de lanthaniden. Collega\'s waarschuwden dat dit zijn naam zou kosten. Met de nieuwe indeling vond hij americium en curium.', beeld: { plaat: 'tabel', modus: 'soort', licht: [89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103] } },
     { t: 'Schillen en wolk', p: 'In het beeld zie je de elektronen in schillen van 2, 8, 8, 18, 18, 32 en 32: net zo lang als de perioden. Kies <b>Wolk</b>: elektronen draaien niet in banen, er is alleen een kans om ze ergens te vinden. Wil je de vormen van de orbitalen zien, open dan het lab Orbitalen.', beeld: { kern: 'Na-23', wolk: true } }
+  ] },
+  { id: 9, titel: 'Trends in het systeem', kort: 'Atoomstraal, ionisatie-energie en elektronegativiteit', stappen: [
+    { t: 'Atoomstraal', p: 'In een groep worden atomen naar beneden <b>groter</b>: er komt steeds een schil bij. In een periode worden ze naar rechts <b>kleiner</b>: de kern krijgt meer protonen en trekt de elektronen in dezelfde schil dichterbij.', beeld: { plaat: 'tabel', modus: 'r' } },
+    { t: 'Het patroon in een grafiek', p: 'Zet je de atoomstraal uit tegen het atoomnummer, dan zie je zaagtanden. Elke periode begint met een groot alkalimetaal en eindigt klein.', beeld: { plaat: 'trend', eig: 'r' } },
+    { t: 'Ionisatie-energie', p: 'De <b>ionisatie-energie</b> is de energie die nodig is om één elektron uit een atoom te halen. Bij alkalimetalen is die laag: ze geven makkelijk een elektron af. Bij edelgassen is ze het hoogst.', beeld: { plaat: 'trend', eig: 'ie', licht: [2, 10, 18] } },
+    { t: 'Elektronegativiteit', p: 'De <b>elektronegativiteit</b> zegt hoe hard een atoom in een binding aan de gedeelde elektronen trekt. Fluor trekt het hardst (3,98), francium en cesium het minst. Naar rechts en naar boven wordt de elektronegativiteit groter.', beeld: { plaat: 'tabel', modus: 'en' } },
+    { t: 'Metalen en niet-metalen', p: 'Links en onderaan staan metalen: grote atomen die elektronen makkelijk afstaan. Rechtsboven staan niet-metalen: kleine atomen die elektronen aantrekken. Daartussen liggen de halfmetalen. Edelgassen hebben geen elektronegativiteit in deze tabel: ze gaan (bijna) geen bindingen aan.', beeld: { plaat: 'tabel', modus: 'soort' } }
   ] },
   { id: 4, titel: 'De kern: trekken en duwen', kort: 'Sterke kracht, afstoting en het einde van stabiel', stappen: [
     { t: 'Twee krachten', p: 'De <b>sterke kracht</b> trekt protonen en neutronen naar elkaar toe. Dichtbij is dat de sterkste kracht die we kennen, maar hij reikt alleen tot de buren. Protonen zijn positief en <b>duwen</b> elkaar af. Die elektrische kracht is zwakker, maar werkt door de hele kern.', beeld: { plaat: 'krachten' } },
@@ -63,6 +77,21 @@ function keuze(vraag, opties, { hint = '', uitleg = '' } = {}) {
 const getalStap = (vraag, goed, { marge = 0, eenheid = '', hint = '', uitleg = '' } = {}) => ({ soort: 'getal', vraag, goed, marge, eenheid, hint, uitleg });
 const nm = sym => BIJ_SYM[sym].naam;
 const N = k => NUCLIDEN[k].A - NUCLIDEN[k].Z;
+const hoofd = t => t.charAt(0).toUpperCase() + t.slice(1);
+const naamK = k => `${nm(k.split('-')[0])}-${k.split('-')[1]}`;
+/* twee of drie elementen uit dezelfde groep of periode, met een duidelijk verschil */
+function groterVraag(eig, vraag, hint) {
+  for (let poging = 0; poging < 200; poging++) {
+    const a = kies(ELEMENTEN.filter(e => e.Z <= 56 && e.blok !== 'd' && e.blok !== 'f' && EIG_Z[e.Z][eig] != null));
+    const zelfde = ELEMENTEN.filter(e => e !== a && e.Z <= 56 && e.blok !== 'd' && e.blok !== 'f' && EIG_Z[e.Z][eig] != null && (e.g === a.g || e.p === a.p));
+    const b = kies(zelfde); if (!b) continue;
+    const va = EIG_Z[a.Z][eig], vb = EIG_Z[b.Z][eig];
+    if (Math.abs(va - vb) / Math.max(va, vb) < 0.15) continue;
+    const [hoog, laag] = va > vb ? [a, b] : [b, a];
+    return { vraag: `${vraag} ${hoofd(a.naam)} (${a.sym}) of ${b.naam} (${b.sym})?`, beeld: { plaat: 'tabel', modus: 'soort', licht: [a.Z, b.Z] }, stappen: [
+      keuze('Kies.', [hoog.naam, laag.naam], { hint, uitleg: `${hoofd(hoog.naam)}: ${String(EIG_Z[hoog.Z][eig]).replace('.', ',')}; ${laag.naam}: ${String(EIG_Z[laag.Z][eig]).replace('.', ',')}${eig === 'r' ? ' pm' : eig === 'ie' ? ' kJ/mol' : ''}.` })] };
+  }
+}
 
 export const LEVELS = [
   { id: 1, titel: 'Ordenen als Mendelejev', ex: 'Li · Na · K', desc: 'Patronen, lege vakjes en voorspellingen.', maak: [
@@ -100,6 +129,18 @@ export const LEVELS = [
     () => ({ vraag: 'Wat zegt het atoomnummer van een element?', beeld: { kern: 'Au-197' }, stappen: [
       keuze('Kies.', ['Het aantal protonen in de kern', 'Het aantal neutronen in de kern', 'De massa van het atoom', 'Het aantal schillen'], {})] })
   ] },
+  { id: 8, titel: 'Isotopen en atoommassa', ex: '0,76 × 35 + 0,24 × 37', desc: 'Isotopen en de gemiddelde atoommassa.', maak: [
+    () => { const Z = kies([17, 29, 5, 35, 3, 31, 47, 37]); const iso = EIG_Z[Z].iso.filter(i => i[1] > 1); const gem = iso.reduce((t, [A, p]) => t + A * p, 0) / 100;
+      return { vraag: `${hoofd(BIJ_Z[Z].naam)} bestaat uit ${iso.map(([A, p]) => `${String(p.toFixed(1)).replace('.', ',')} % ${BIJ_Z[Z].naam}-${A}`).join(' en ')}. Reken met de massagetallen.`, beeld: { plaat: 'isotopen', Z, verborgen: true }, stappen: [
+        getalStap('Gemiddelde atoommassa (u, op 1 decimaal)', Math.round(gem * 10) / 10, { marge: 0.1, eenheid: 'u', hint: `Gewogen gemiddelde: ${iso.map(([A, p]) => `${String((p / 100).toFixed(3)).replace('.', ',')} × ${A}`).join(' + ')}`, uitleg: `Ongeveer ${String(gem.toFixed(2)).replace('.', ',')} u.` })] }; },
+    () => { const [Z, goed, fout] = kies([[17, 35, 37], [29, 63, 65], [5, 11, 10], [3, 7, 6], [35, 79, 81]]); const m = BIJ_Z[Z].massa;
+      return { vraag: `De atoommassa van ${BIJ_Z[Z].naam} is ${String(m).replace('.', ',')} u. Er zijn vooral twee isotopen: ${BIJ_Z[Z].naam}-${Math.min(goed, fout)} en ${BIJ_Z[Z].naam}-${Math.max(goed, fout)}.`, beeld: { plaat: 'tabel', modus: 'soort', licht: [Z] }, stappen: [
+        keuze('Welke isotoop komt het meest voor?', [`${BIJ_Z[Z].naam}-${goed}`, `${BIJ_Z[Z].naam}-${fout}`], { hint: 'Het gemiddelde ligt dicht bij de isotoop die het meest voorkomt.' })] }; },
+    () => { const [a, b] = kies([['C-12', 'C-13'], ['Cl-35', 'Cl-37'], ['U-235', 'U-238'], ['H-1', 'H-2']]);
+      return { vraag: `${naamK(a)} en ${naamK(b)} zijn isotopen.`, beeld: { kern: b }, stappen: [
+        keuze('Wat is hetzelfde?', ['Het aantal protonen', 'Het aantal neutronen', 'Het massagetal', 'De massa'], {}),
+        getalStap('Hoeveel neutronen verschillen ze?', Math.abs(NUCLIDEN[b].A - NUCLIDEN[a].A), {})] }; }
+  ] },
   { id: 3, titel: 'De bouw van het systeem', ex: 's · p · d · f', desc: 'Groepen, perioden en blokken.', maak: [
     () => { const e = kies(ELEMENTEN.filter(x => x.Z <= 56 && x.blok !== 'f')); const anderen = schud(ELEMENTEN.filter(x => x.Z <= 56 && x !== e && (x.g === e.g || x.p === e.p))).slice(0, 3);
       return { vraag: `Welk element staat in groep ${e.g}, periode ${e.p}?`, beeld: { plaat: 'tabel', modus: 'soort' }, stappen: [
@@ -117,6 +158,13 @@ export const LEVELS = [
       keuze('Kies.', ['Hij zette actinium en de elementen erna in een eigen rij onder de tabel', 'Hij voegde de edelgassen toe', 'Hij ordende de elementen op atoommassa', 'Hij schrapte de lanthaniden'], { uitleg: 'Met die indeling vond hij americium (95) en curium (96).' })] }),
     () => ({ vraag: 'Waarom reageren elementen uit dezelfde groep op elkaar lijkende manieren?', beeld: { kern: 'Na-23' }, stappen: [
       keuze('Kies.', ['Ze hebben dezelfde buitenste elektronen', 'Ze hebben evenveel neutronen', 'Ze zijn even zwaar', 'Ze zijn in hetzelfde jaar ontdekt'], {})] })
+  ] },
+  { id: 9, titel: 'Trends in het systeem', ex: 'groter · kleiner', desc: 'Atoomstraal, ionisatie-energie en elektronegativiteit vergelijken.', maak: [
+    () => groterVraag('r', 'Welk atoom is het grootst?', 'Naar beneden groter (extra schil); naar rechts kleiner (meer protonen trekken harder).'),
+    () => groterVraag('ie', 'Welk atoom heeft de hoogste ionisatie-energie?', 'Naar rechts en naar boven hoger: de elektronen zitten dichter bij de kern of worden harder vastgehouden.'),
+    () => groterVraag('en', 'Welk atoom heeft de hoogste elektronegativiteit?', 'Fluor is het hoogst; naar rechtsboven groter.'),
+    () => ({ vraag: 'In een periode, van links naar rechts:', beeld: { plaat: 'tabel', modus: 'r' }, stappen: [keuze('Wat gebeurt er met de atoomstraal?', ['Die wordt kleiner', 'Die wordt groter', 'Die blijft gelijk'], { uitleg: 'Meer protonen trekken de elektronen in dezelfde schil dichterbij.' })] }),
+    () => ({ vraag: 'Natrium geeft in een reactie makkelijk een elektron af, chloor neemt er makkelijk een op.', beeld: { plaat: 'trend', eig: 'ie', licht: [11, 17] }, stappen: [keuze('Wat past daarbij?', ['Natrium heeft een lage ionisatie-energie en chloor een hoge elektronegativiteit', 'Natrium heeft een hoge ionisatie-energie', 'Chloor is een metaal', 'Natrium is kleiner dan chloor'], {})] })
   ] },
   { id: 4, titel: 'De kern: trekken en duwen', ex: 'Pb 82 · Bi 83', desc: 'Krachten in de kern en de grens van stabiel.', maak: [
     () => ({ vraag: 'Welke kracht werkt door de hele kern heen?', beeld: { plaat: 'krachten' }, stappen: [
