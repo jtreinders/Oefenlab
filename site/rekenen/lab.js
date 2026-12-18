@@ -1,5 +1,5 @@
 // Bouwt een rekenlab "Rekenen, …": Rekenlab-onderdeel plus voorkennis en vervolg.
-// Gebruik in rekenen/<id>.html:  import {startRekenLab} from './lab.js'; startRekenLab('<id>');
+// Wordt geladen door start-lab.js.
 import {labPerId, leerlijn} from './labs.js';
 
 const REKENLAB = '../wiskunde/rekenlab/';
@@ -29,7 +29,6 @@ function rij(kop, items, leeg = 'Je kunt hier meteen beginnen.'){
 
 export async function startRekenLab(labId){
  const root = document.getElementById('rekenen');
- const status = root.querySelector('[role="status"]');
  try {
   const lab = labPerId.get(labId);
   if(!lab) throw new Error('Onbekend lab');
@@ -67,6 +66,6 @@ export async function startRekenLab(labId){
    const {laadVersOpnieuw} = await import(`${REKENLAB}browser/vers-laden.js`);
    if(await laadVersOpnieuw(fout, ['../../../rekenen/lab.js', '../../../rekenen/labs.js'])) return;
   } catch {}
-  if(status) status.textContent = 'Dit rekenlab kon niet laden. Vernieuw de pagina.';
+  throw fout;
  }
 }

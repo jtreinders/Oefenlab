@@ -9323,7 +9323,7 @@
     "id": "rekenen-mobiele-viewport",
     "publicatiedatum": null,
     "titel": "Rekenpagina’s passen beter op je telefoon",
-    "omschrijving": "Op 37 rekenpagina’s past de opmaak zich weer aan de breedte van je scherm aan.",
+    "omschrijving": "Op 37 rekenpagina’s past de opmaak zich weer aan de breedte van je scherm aan. Als een rekenlab niet start, kun je het opnieuw laden.",
     "vak": "rekenen",
     "lab": "rekenen/hele-getallen.html",
     "onderdeel": null,
@@ -9371,7 +9371,9 @@
       "rekenen/tafels.html",
       "rekenen/tijd.html",
       "rekenen/vergelijkingen.html",
-      "rekenen/verhoudingen.html"
+      "rekenen/verhoudingen.html",
+      "rekenen/start-lab.js",
+      "rekenen/lab.js"
     ]
   }
 ]
