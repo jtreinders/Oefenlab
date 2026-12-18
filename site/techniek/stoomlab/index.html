@@ -167,11 +167,30 @@ function stoommachineSvg(th){
     o+=wolk(262,84,76,8,5,KL.water,90,2.4);}
   const uitStroomt=(fl==='uitlaat'&&pl>pU+0.05)||(fr==='uitlaat'&&pr>pU+0.05)||beweeg()&&(fl==='uitlaat'||fr==='uitlaat');
   if(uitStroomt&&!A.verberg)o+=stroom(uitPad,8,KL.gebruikt,0.6,3);
-  // ketel en vuur
-  o+=`<g data-deel="ketel"><rect x="15" y="22" width="140" height="80" rx="34" fill="#eef4fa" stroke="${ink}" stroke-width="2.5"/>`+
-     `<path d="M17 62 H153 V70 Q153 100 121 100 H49 Q17 100 17 70 Z" fill="#cfe3f7"/><line x1="18" y1="62" x2="152" y2="62" stroke="${KL.water}" stroke-width="2"/></g>`;
-  o+=wolk(30,66,110,30,12,KL.water,0,2.6)+wolk(36,32,100,26,9,KL.vers,20,2.6);
-  o+=tekst(85,94,`${komma(pk)} bar · ${Math.round(K.kookpunt(pk))} °C`,{a:'middle',s:12,b:true});
+  // Keteldoorsnede: de stalen wand omlijst de stoomruimte en het water.
+  o+=`<defs>
+    <linearGradient id="ketelstaal" x2="0" y2="100%">
+      <stop stop-color="#657582"/><stop offset=".3" stop-color="#e4ebef"/><stop offset="1" stop-color="#536576"/>
+    </linearGradient>
+    <linearGradient id="ketelwater" x2="0" y2="100%">
+      <stop stop-color="#deedf9"/><stop offset="1" stop-color="#a8ccea"/>
+    </linearGradient>
+    <clipPath id="ketelruimte"><rect x="20" y="27" width="130" height="70" rx="29"/></clipPath>
+  </defs>`;
+  o+=`<g data-deel="ketel">
+    <rect x="15" y="22" width="140" height="80" rx="34" fill="url(#ketelstaal)" stroke="${ink}" stroke-width="2.5"/>
+    <g clip-path="url(#ketelruimte)">
+      <rect x="20" y="27" width="130" height="70" fill="#f3f8fc"/>
+      <rect x="20" y="62" width="130" height="35" fill="url(#ketelwater)"/>
+      <path d="M20 62 H150" stroke="${KL.water}" stroke-width="2"/>
+      ${wolk(30,65,110,15,12,KL.water,0,2.6)}${wolk(36,32,100,26,9,KL.vers,20,2.6)}
+    </g>
+    <rect x="20" y="27" width="130" height="70" rx="29" fill="none" stroke="#526778"/>
+  </g>`;
+  o+=`<g>
+    <rect x="24" y="81" width="122" height="22" rx="5" fill="#fff" stroke="#526778"/>
+    ${tekst(85,97,`${komma(pk)} bar · ${Math.round(K.kookpunt(pk))} °C`,{a:'middle',s:14,b:true})}
+  </g>`;
   // veiligheidsklep met gewicht aan een hefboom, en een manometer op de stoomleiding
   o+=`<g data-deel="veiligheidsklep"><rect x="36" y="14" width="10" height="10" fill="${metaal2}" stroke="${ink}" stroke-width="1.5"/><line x1="30" y1="12" x2="78" y2="12" stroke="${ink}" stroke-width="3"/><circle cx="30" cy="12" r="2.5" fill="${ink}"/><rect x="72" y="8" width="12" height="12" rx="2" fill="#5b6470" stroke="${ink}"/></g>`;
   o+=`<g data-deel="manometer"><line x1="168" y1="38" x2="168" y2="30" stroke="${ink}" stroke-width="3"/><circle cx="168" cy="21" r="10" fill="#fff" stroke="${ink}" stroke-width="2"/><line x1="168" y1="21" x2="${168-7*Math.cos(Math.PI*pk/14)}" y2="${21-7*Math.sin(Math.PI*pk/14)}" stroke="#b3261e" stroke-width="2"/></g>`;
@@ -531,7 +550,7 @@ function stirRijen(k){const r=(a,b)=>`<tr><td>${a}</td><td>${b}</td></tr>`;
 const WALK=[
   {t:'1. Warmte wordt arbeid',m:'centrale',lus:[0,3600],energie:true,p:'Een <b>warmtemotor</b> krijgt warmte van iets heets, bijvoorbeeld een vuur. Een deel van die warmte wordt <b>arbeid</b>: beweging. De rest gaat als warmte naar iets kouds, bijvoorbeeld koelwater of de buitenlucht. Energie gaat niet verloren: <span class="formule">Q<sub>in</sub> = W + Q<sub>uit</sub></span>.'},
   {t:'2. Water wordt stoom',m:'stoommachine',hoek:60,namen:true,p:'In de <b>ketel</b> kookt water. 1 g water wordt bij 1 bar ongeveer 1,67 L stoom: <b>1700 keer zo veel ruimte</b>. In een dichte ketel stijgt daardoor de druk. Bij 8 bar kookt water pas bij ongeveer 170 °C.'},
-  {t:'3. Druk en kookpunt',m:'stoommachine',hoek:60,markeer:'veiligheidsklep',p:'Hoe hoger de druk boven het water, hoe hoger het <b>kookpunt</b>. Bij 1 bar kookt water bij 100 °C, bij 8 bar pas bij ongeveer 170 °C. Op de <b>manometer</b> lees je de druk af. Wordt de druk te hoog, dan gaat de <b>veiligheidsklep</b> open: een gewicht aan een hefboom houdt hem dicht tot de stoom hard genoeg duwt. Zo kan de ketel niet ontploffen.'},
+  {t:'3. Druk en kookpunt',m:'stoommachine',hoek:60,markeer:'veiligheidsklep',p:'Hoe hoger de druk boven het water, hoe hoger het <b>kookpunt</b>. Bij 1 bar kookt water bij 100 °C, bij 8 bar pas bij ongeveer 170 °C. Op de <b>manometer</b> lees je de druk af. Wordt de druk te hoog, dan gaat de <b>veiligheidsklep</b> open: een gewicht aan een hefboom houdt hem dicht tot de stoom hard genoeg duwt. De klep helpt voorkomen dat de druk te hoog oploopt.'},
   {t:'4. De stoommachine',m:'stoommachine',lus:[0,360],namen:true,p:'De stoom gaat van de ketel naar de <b>schuifkast</b>. De <b>schuif</b> stuurt hem naar één kant van de <b>zuiger</b>. De zuigerstang, het <b>kruishoofd</b> en de <b>drijfstang</b> laten de krukas draaien. Het zware <b>vliegwiel</b> houdt de beweging gelijkmatig.'},
   {t:'5. Dubbelwerkend',m:'stoommachine',lus:[0,360],pv:false,p:'De stoom duwt eerst van links: de zuiger gaat naar rechts. Dan duwt de stoom van rechts. Aan de andere kant stroomt de gebruikte stoom steeds weg. Zo levert de machine <b>twee arbeidsslagen per omwenteling</b>.'},
   {t:'6. Vier fasen per kant',m:'stoommachine',lus:[0,360],pv:true,vulling:0.3,p:'Elke kant van de zuiger doorloopt steeds vier fasen. 1. <b>Inlaat</b>: verse stoom stroomt binnen. 2. <b>Expansie</b>: de schuif is dicht en de stoom zet uit. 3. <b>Uitlaat</b>: de gebruikte stoom gaat weg via de holte in de schuif. 4. <b>Compressie</b>: de schuif sluit vóór het eind, zodat de laatste stoom wordt samengeperst. Dat vangt de zuiger zacht op. In het pV-diagram zie je de vier fasen als vier stukken van de lus.'},
