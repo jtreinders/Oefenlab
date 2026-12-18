@@ -9337,5 +9337,25 @@
     "bewijsbestanden": [
       "natuurkunde/dichtheid/index.html"
     ]
+  },
+  {
+    "id": "periodiek-systeem-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Periodiek systeem, ontstaan en grenzen",
+    "omschrijving": "Hoe Mendelejev lege vakjes voorspelde, waarom kernen na lood radioactief zijn en hoe onderzoekers naar element 119 zoeken. Bekijk elk element van stof tot atoomkern en laat instabiele kernen vervallen.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/periodiek-systeem/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1829
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/periodiek-systeem/index.html",
+      "gedeeld/kernbeeld.js"
+    ]
   }
 ]
