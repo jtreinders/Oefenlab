@@ -2,6 +2,7 @@
 import { maakKernbeeld } from '../../gedeeld/kernbeeld.js';
 import { ELEMENTEN, BIJ_Z, BIJ_SYM, NUCLIDEN, SOORT_NAAM, VERVAL, atoomVoor, vervalInfo, hoofdVerval, isotopen, naamVan, notatieVan, vergelijking, tijd } from '../../gedeeld/kernhulp.js';
 import * as P from './platen.js';
+import { EIG_Z } from '../../gedeeld/eigenschappen.js';
 import { ONDERDELEN, LEVELS } from './inhoud.js';
 
 /* ---------- hulpjes ---------- */
@@ -172,7 +173,11 @@ function detail() {
       <dt>Atoommassa</dt><dd>${el.massa ? String(el.massa).replace('.', ',') + ' u' : 'geen vaste waarde (alleen radioactieve kernen)'}</dd>
       <dt>Plaats</dt><dd>periode ${el.p}, ${el.blok === 'f' ? 'f-rij (groep 3)' : 'groep ' + el.g}, ${el.blok}-blok</dd>
       <dt>Soort</dt><dd>${SOORT_NAAM[el.soort]}</dd>
-      <dt>Geschiedenis</dt><dd>${el.kunst ? 'eerst door mensen gemaakt' : el.k1869 ? 'rond 1869 al bekend' : 'na 1869 ontdekt'}</dd></dl>
+      <dt>Geschiedenis</dt><dd>${el.kunst ? 'eerst door mensen gemaakt' : el.k1869 ? 'rond 1869 al bekend' : 'na 1869 ontdekt'}</dd>
+      ${EIG_Z[el.Z]?.r ? `<dt>Atoomstraal</dt><dd>${EIG_Z[el.Z].r} pm</dd>` : ''}
+      ${EIG_Z[el.Z]?.ie ? `<dt>Ionisatie-energie</dt><dd>${EIG_Z[el.Z].ie} kJ/mol</dd>` : ''}
+      ${EIG_Z[el.Z]?.en ? `<dt>Elektronegativiteit</dt><dd>${String(EIG_Z[el.Z].en).replace('.', ',')}</dd>` : ''}
+      ${EIG_Z[el.Z]?.iso?.length ? `<dt>Isotopen in de natuur</dt><dd>${EIG_Z[el.Z].iso.filter(i => i[1] >= 0.1).map(([A, p]) => `${A} (${String(p >= 10 ? p.toFixed(1) : p.toFixed(2)).replace('.', ',')} %)`).join(', ')}</dd>` : ''}</dl>
     ${iso.length > 1 ? `<label class="small" for="viso">Kies een kern (isotoop) van ${el.naam}</label><select id="viso">${opties}</select>` : ''}
     <div class="actions"><button type="button" class="btn sec" id="dverval" ${hoofdVerval(V.naam) ? '' : 'disabled'}>Laat vervallen</button>
       <button type="button" class="btn sec" id="dreeks" ${hoofdVerval(V.naam) ? '' : 'disabled'}>Speel de hele reeks af</button></div>
@@ -273,9 +278,9 @@ function renderUitleg() {
   const O = ONDERDELEN[U.o], w = O.stappen[U.s];
   $('#left').innerHTML = `<section class="card walk"><div class="pick"><div class="picklabel">Kies een onderdeel <span>(${ONDERDELEN.length} onderdelen)</span></div>
       <div class="pickrow"><button type="button" class="btn sec" id="uvor" aria-label="Vorig onderdeel">←</button>
-      <select id="ukies" aria-label="Onderdeel">${ONDERDELEN.map((o, i) => `<option value="${i}" ${i === U.o ? 'selected' : ''}>${o.id}. ${o.titel}</option>`).join('')}</select>
+      <select id="ukies" aria-label="Onderdeel">${ONDERDELEN.map((o, i) => `<option value="${i}" ${i === U.o ? 'selected' : ''}>${i + 1}. ${o.titel}</option>`).join('')}</select>
       <button type="button" class="btn sec" id="uvol" aria-label="Volgend onderdeel">→</button></div></div>
-    <h2>${O.id}. ${O.titel}</h2><p class="small">${O.kort}</p>
+    <h2>${U.o + 1}. ${O.titel}</h2><p class="small">${O.kort}</p>
     <div class="wprog">Stap ${U.s + 1} van ${O.stappen.length}<span class="wdots">${O.stappen.map((_, i) => `<button type="button" aria-label="Stap ${i + 1}" class="${i < U.s ? 'done' : ''} ${i === U.s ? 'on' : ''}" data-w="${i}"></button>`).join('')}</span></div>
     <div class="wstep"><h3>${w.t}</h3><p>${w.p}</p></div>
     <div class="actions"><button type="button" class="btn sec" id="wvor" ${U.s === 0 ? 'disabled' : ''}>← Vorige</button><button type="button" class="btn" id="wvol" ${U.s === O.stappen.length - 1 ? 'disabled' : ''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">▶ Speel alles af</button></div></section>
@@ -314,8 +319,8 @@ function renderOefen() {
   caption('Leerpad', 'Kies een onderdeel. Bij elke vraag past het beeld zich aan.');
   $('#left').innerHTML = `<section class="card"><h2>Leerpad</h2>
     <p class="hand">De onderdelen volgen de Uitleg. Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder. Maak je een fout, dan krijg je weer meer hulp.</p>
-    <ol class="path">${LEVELS.map(l => { const p = PROG[l.id] || {}; return `<li class="${p.mastered ? 'mastered' : ''} ${l === next ? 'next' : ''}">
-      <span class="lvnum">${p.mastered ? '✓' : l.id}</span>
+    <ol class="path">${LEVELS.map((l, nr) => { const p = PROG[l.id] || {}; return `<li class="${p.mastered ? 'mastered' : ''} ${l === next ? 'next' : ''}">
+      <span class="lvnum">${p.mastered ? '✓' : nr + 1}</span>
       <div class="lvtxt"><strong>${l.titel}</strong><span class="small">${l.desc}</span><span class="ex">${l.ex}</span></div>
       <div class="lvact"><button type="button" class="btn sec" data-start="${l.id}">Start</button><span class="small">${p.mastered ? 'beheerst' : p.best ? `beste: ${p.best} van ${ROUND_LEN}` : 'nog niet gedaan'}</span></div></li>`; }).join('')}</ol>
     <p class="small">Je voortgang blijft bewaard in deze browser.</p></section>`;
@@ -350,7 +355,7 @@ function renderVraag() {
         <input id="in${i}" inputmode="decimal" autocomplete="off" ${klaar ? `disabled value="${String(st.goed).replace('.', ',')}"` : ''}><button class="btn" ${klaar ? 'disabled' : ''}>Controleer</button></form>`;
     return `<section class="card step ${klaar ? 'done' : ''}"><h3>${num}${st.vraag}</h3>${!klaar ? hint(st.hint) : ''}${inhoud}<div class="fb" id="fb${i}" aria-live="polite"></div></section>`;
   }).join('');
-  $('#left').innerHTML = `<div class="qhead"><span>${L.id}. ${L.titel} · vraag ${R.i + 1} van ${ROUND_LEN}</span>${supportDots()}<span class="grow"></span><button type="button" class="link" id="stop">Stoppen</button></div>
+  $('#left').innerHTML = `<div class="qhead"><span>${LEVELS.indexOf(L) + 1}. ${L.titel} · vraag ${R.i + 1} van ${ROUND_LEN}</span>${supportDots()}<span class="grow"></span><button type="button" class="link" id="stop">Stoppen</button></div>
     <div class="prompt"><div class="big">${Q.vraag}</div></div>${stappen}<div id="nextwrap"></div>`;
   $('#stop').onclick = () => { R = null; Q = null; verberg = false; render(); };
   $('#left').querySelectorAll('[data-hint]').forEach(b => b.onclick = () => { b.nextElementSibling.hidden = false; b.remove(); R.hints++; });

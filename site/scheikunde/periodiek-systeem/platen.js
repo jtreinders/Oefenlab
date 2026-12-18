@@ -2,6 +2,7 @@
    Alle getallen komen uit gedeeld/elementen.js en gedeeld/nucliden.js, behalve waar het
    om historische waarden gaat (Mendelejev 1871, gallium 1875). */
 import { ELEMENTEN, BIJ_Z, NUCLIDEN, SOORT_KLEUR, BLOK_KLEUR, hoofdVerval } from '../../gedeeld/kernhulp.js';
+import { EIG_Z } from '../../gedeeld/eigenschappen.js';
 
 const INKT = '#16233b', ZACHT = '#55647e', LIJN = '#c9d4e5', VAK = '#6d28d9';
 const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -17,8 +18,18 @@ export const KLEURMODI = {
   k1869: { naam: 'Bekend rond 1869' },
   stabiel: { naam: 'Stabiel of radioactief' },
   kunst: { naam: 'Gemaakt door mensen' },
-  lab: { naam: 'Welk lab maakte het?' }
+  lab: { naam: 'Welk lab maakte het?' },
+  r: { naam: 'Atoomstraal' },
+  ie: { naam: 'Ionisatie-energie' },
+  en: { naam: 'Elektronegativiteit' }
 };
+const TREND = { r: [25, 260, 'pm'], ie: [350, 2400, 'kJ/mol'], en: [0.7, 4.0, ''] };
+const SCHAAL = ['#f7fbff', '#deebf7', '#c6dbef', '#9ecae1', '#7fb3dc', '#6aa3d6'];
+function schaalKleur(v, [a, b]) {
+  if (v == null) return '#ffffff';
+  const f = Math.max(0, Math.min(0.999, (v - a) / (b - a)));
+  return SCHAAL[Math.floor(f * SCHAAL.length)];
+}
 function labVan(Z) {
   if (Z >= 107 && Z <= 112) return ['Darmstadt (Duitsland)', '#ffe4c7'];
   if (Z === 113) return ['RIKEN (Japan)', '#ffd6d6'];
@@ -27,6 +38,7 @@ function labVan(Z) {
   return null;
 }
 export function kleurVan(el, modus) {
+  if (TREND[modus]) return schaalKleur(EIG_Z[el.Z]?.[modus], TREND[modus]);
   if (modus === 'blok') return BLOK_KLEUR[el.blok];
   if (modus === 'k1869') return el.k1869 ? '#fff1b8' : '#f4f6f9';
   if (modus === 'stabiel') return el.stabiel ? '#d4f2e4' : '#ffd6d6';
@@ -35,6 +47,7 @@ export function kleurVan(el, modus) {
   return SOORT_KLEUR[el.soort];
 }
 export function legendaVan(modus) {
+  if (TREND[modus]) { const [a, b, e] = TREND[modus]; return [[`laag (${String(a).replace('.', ',')}${e ? ' ' + e : ''})`, SCHAAL[0]], ['', SCHAAL[2]], ['', SCHAAL[4]], [`hoog (${String(b).replace('.', ',')}${e ? ' ' + e : ''})`, SCHAAL[5]], ['geen gegevens', '#ffffff']]; }
   if (modus === 'blok') return [['s-blok', BLOK_KLEUR.s], ['p-blok', BLOK_KLEUR.p], ['d-blok', BLOK_KLEUR.d], ['f-blok', BLOK_KLEUR.f]];
   if (modus === 'k1869') return [['rond 1869 bekend', '#fff1b8'], ['later ontdekt of gemaakt', '#f4f6f9']];
   if (modus === 'stabiel') return [['heeft een stabiele kern', '#d4f2e4'], ['alleen radioactieve kernen', '#ffd6d6']];
@@ -301,4 +314,41 @@ export function fusie({ bundel = ['Ca', 20, 48], doel = ['Cf', 98, 249], uitkoms
   s += txt(20, 286, 'biljoenen kernen per seconde op de trefplaat voor één nieuw atoom.', { maat: 12, kleur: ZACHT });
   if (noot) s += txt(20, 312, noot, { maat: 12, vet: true, kleur: VAK });
   return svg(620, 326, `Fusie: ${bundel[0]} met ${bundel[1]} protonen op ${doel[0]} met ${doel[1]} protonen geeft ${bundel[1] + doel[1]} protonen`, s);
+}
+
+/* ---------- isotopen: een eenvoudig massaspectrum ---------- */
+export function isotopen({ Z = 17, verborgen = false } = {}) {
+  const e = EIG_Z[Z], el = BIJ_Z[Z], iso = e?.iso || [];
+  const W = 620, H = 360, X0 = 70, Y0 = 290, B = 500;
+  const a0 = Math.min(...iso.map(i => i[0])) - 2, a1 = Math.max(...iso.map(i => i[0])) + 2;
+  const X = A => X0 + (A - a0) / (a1 - a0) * B, Y = p => Y0 - p / 100 * 230;
+  let s = txt(16, 24, `Isotopen van ${el.naam}: hoeveel komt er van elk voor?`, { maat: 15, vet: true });
+  for (let p = 0; p <= 100; p += 25) s += `<line x1="${X0}" y1="${Y(p)}" x2="${X0 + B}" y2="${Y(p)}" stroke="${LIJN}"/>` + txt(X0 - 6, Y(p) + 4, p + ' %', { maat: 10, kleur: ZACHT, anker: 'end' });
+  for (const [A, pr] of iso) {
+    s += `<rect x="${X(A) - 9}" y="${Y(pr)}" width="18" height="${Y0 - Y(pr)}" fill="${VAK}" opacity=".8"/>`;
+    s += txt(X(A), Y0 + 16, A, { maat: 11, anker: 'middle' });
+    if (pr >= 1) s += txt(X(A), Y(pr) - 6, String(pr.toFixed(pr >= 10 ? 1 : 2)).replace('.', ',') + ' %', { maat: 11, vet: true, anker: 'middle' });
+  }
+  s += `<line x1="${X0}" y1="${Y0}" x2="${X0 + B}" y2="${Y0}" stroke="${INKT}"/>` + txt(X0 + B / 2, Y0 + 36, 'massagetal', { maat: 12, anker: 'middle' });
+  const gem = iso.reduce((t, [, pr, m]) => t + pr * m, 0) / 100;
+  s += txt(16, H - 6, verborgen ? 'Gemiddelde atoommassa: reken het zelf uit.' : `Gemiddelde atoommassa: ${String(gem.toFixed(2)).replace('.', ',')} u. Dat getal staat in het periodiek systeem.`, { maat: 13, vet: true });
+  return svg(W, H, `Massaspectrum van ${el.naam}`, s);
+}
+
+/* ---------- trend: een eigenschap tegen het atoomnummer ---------- */
+export function trend({ eig = 'r', tot = 56, licht = [] } = {}) {
+  const [a, b, eenheid] = TREND[eig], namen = { r: 'Atoomstraal (pm)', ie: 'Eerste ionisatie-energie (kJ/mol)', en: 'Elektronegativiteit (Pauling)' };
+  const W = 620, H = 380, X0 = 64, Y0 = 320, B = 530, Hh = 270;
+  const X = z => X0 + (z - 1) / (tot - 1) * B, Y = v => Y0 - (v - a) / (b - a) * Hh;
+  let s = txt(16, 24, namen[eig], { maat: 15, vet: true });
+  for (const z of [2, 10, 18, 36, 54, 86]) if (z <= tot) s += `<line x1="${X(z)}" y1="${Y0}" x2="${X(z)}" y2="40" stroke="${LIJN}" stroke-dasharray="4 4"/>` + txt(X(z), 50, BIJ_Z[z].sym, { maat: 10, kleur: ZACHT, anker: 'middle' });
+  let d = '';
+  for (let z = 1; z <= tot; z++) { const v = EIG_Z[z]?.[eig]; if (v == null) continue; d += (d ? 'L' : 'M') + X(z).toFixed(1) + ',' + Y(v).toFixed(1); }
+  s += `<path d="${d}" fill="none" stroke="${VAK}" stroke-width="2"/>`;
+  for (let z = 1; z <= tot; z++) { const v = EIG_Z[z]?.[eig]; if (v == null) continue; const alk = BIJ_Z[z].soort === 'alkali'; s += `<circle cx="${X(z)}" cy="${Y(v)}" r="${alk || licht.includes(z) ? 5 : 3}" fill="${alk ? '#b3261e' : licht.includes(z) ? '#17703f' : VAK}"/>`; if (alk || licht.includes(z)) s += txt(X(z) + 7, Y(v) - 6, BIJ_Z[z].sym, { maat: 11, vet: true, kleur: alk ? '#b3261e' : '#17703f' }); }
+  s += `<line x1="${X0}" y1="${Y0}" x2="${X0 + B}" y2="${Y0}" stroke="${INKT}"/><line x1="${X0}" y1="${Y0}" x2="${X0}" y2="40" stroke="${INKT}"/>`;
+  for (let z = 10; z <= tot; z += 10) s += txt(X(z), Y0 + 16, z, { maat: 10, kleur: ZACHT, anker: 'middle' });
+  for (const v of [a, (a + b) / 2, b]) s += txt(X0 - 6, Y(v) + 4, String(Math.round(v * 10) / 10).replace('.', ','), { maat: 10, kleur: ZACHT, anker: 'end' });
+  s += txt(X0 + B / 2, Y0 + 34, 'atoomnummer · stippellijnen: edelgassen (einde periode) · rood: alkalimetalen', { maat: 11, kleur: ZACHT, anker: 'middle' });
+  return svg(W, H, `${namen[eig]} tegen het atoomnummer`, s);
 }
