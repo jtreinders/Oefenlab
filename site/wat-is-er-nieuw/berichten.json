@@ -220,6 +220,76 @@
     "url": "natuurkunde/nask-startlab/index.html"
   },
   {
+    "id": "audit-broeikaseffect",
+    "publicatiedatum": "2026-12-18",
+    "vak": "scheikunde",
+    "type": "opgelost",
+    "titel": "Hoe waterdamp opwarming versterkt",
+    "omschrijving": "Bij het broeikaseffect oefen je hoe extra waterdamp na opwarming de temperatuur verder kan laten stijgen.",
+    "onderdeel": "Broeikaseffect",
+    "url": "scheikunde/broeikaseffect/"
+  },
+  {
+    "id": "audit-reactiemechanismen",
+    "publicatiedatum": "2026-12-18",
+    "vak": "hoger-onderwijs",
+    "type": "opgelost",
+    "titel": "Volg hoe groepen aan een alkeen hechten",
+    "omschrijving": "Bij hydroborering zie je waarom boor bij een asymmetrisch alkeen aan één kant hecht en hoe daar later OH komt. In Substitutie en eliminatie lees je wat een grote base verandert.",
+    "onderdeel": "Additie aan alkenen",
+    "url": "hoger-onderwijs/additie/"
+  },
+  {
+    "id": "audit-windrichting",
+    "publicatiedatum": "2026-12-18",
+    "vak": "aardrijkskunde",
+    "type": "opgelost",
+    "titel": "Volg wind rond een drukgebied",
+    "omschrijving": "Op de weerkaart draait de wind linksom rond lage druk en rechtsom rond hoge druk. Zet het drukverschil op nul en de pijl verdwijnt.",
+    "onderdeel": "Aardrijkskunde onderzoeken",
+    "url": "aardrijkskunde/verdieping/index.html"
+  },
+  {
+    "id": "audit-fotosynthese",
+    "publicatiedatum": "2026-12-18",
+    "vak": "biologie",
+    "type": "opgelost",
+    "titel": "Vergelijk gaswisseling bij genoeg en weinig licht",
+    "omschrijving": "De uitleg en de vragen laten zien dat een blad bij genoeg licht netto zuurstof afgeeft. Bij weinig licht kan het blad juist netto zuurstof opnemen.",
+    "onderdeel": "Fotosynthese",
+    "url": "biologie/fotosynthese/fotosyntheselab.html"
+  },
+  {
+    "id": "audit-osmose",
+    "publicatiedatum": "2026-12-18",
+    "vak": "biologie",
+    "type": "opgelost",
+    "titel": "Volg osmose tot het evenwicht",
+    "omschrijving": "De pijlen en het celvolume komen tegelijk tot evenwicht. Als een cel barst, toont de membraanweergave de gebarsten cel.",
+    "onderdeel": "Osmose",
+    "url": "biologie/osmose/osmoselab.html"
+  },
+  {
+    "id": "audit-schaalmaten",
+    "publicatiedatum": "2026-12-18",
+    "vak": "natuurkunde",
+    "type": "opgelost",
+    "titel": "Lees wat er bij een maat is gemeten",
+    "omschrijving": "Bij de zon, planeten en andere voorwerpen staat duidelijker welke maat je vergelijkt. In de zoekopgaven sluit het antwoord aan op de grenzen in de vraag.",
+    "onderdeel": "Van atoom tot heelal",
+    "url": "natuurkunde/van-atoom-tot-heelal/index.html"
+  },
+  {
+    "id": "audit-krachtenschalen",
+    "publicatiedatum": "2026-12-18",
+    "vak": "natuurkunde",
+    "type": "opgelost",
+    "titel": "Bekijk de krachtenschaal in de tekening",
+    "omschrijving": "Bij het tekenen en samenstellen staat een maatstreep in de tekening. In andere labs staat bij het beeld of je de lengte van krachtpijlen kunt vergelijken.",
+    "onderdeel": "Krachten tekenen",
+    "url": "natuurkunde/krachten/krachten-tekenen.html"
+  },
+  {
     "id": "onderzoeken-lab",
     "publicatiedatum": "2026-12-17",
     "vak": "natuurkunde",
