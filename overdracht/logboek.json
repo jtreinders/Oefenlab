@@ -17,6 +17,25 @@
     "bewijsbestanden": []
   },
   {
+    "id": "stoomketel-mobiele-aflezing",
+    "publicatiedatum": null,
+    "titel": "Lees de ketelwaarden op je telefoon",
+    "omschrijving": "De druk en kooktemperatuur staan in gewone tekst onder de stoommachine.",
+    "vak": "techniek",
+    "lab": "techniek/stoomlab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1844
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/stoomlab/index.html"
+    ]
+  },
+  {
     "id": "rekenen-mobiele-viewport",
     "publicatiedatum": null,
     "titel": "Rekenpagina’s passen beter op je telefoon",
