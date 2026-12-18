@@ -8936,6 +8936,27 @@
     ]
   },
   {
+    "id": "wereldcijferslab-laadherstel",
+    "publicatiedatum": null,
+    "titel": "Wereld in cijfers opnieuw laden",
+    "omschrijving": "Als het lab niet kan starten, zie je een melding en kun je het opnieuw laden.",
+    "vak": "aardrijkskunde",
+    "lab": "aardrijkskunde/wereldcijferslab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "opgelost",
+    "prs": [
+      1803
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "aardrijkskunde/wereldcijferslab/index.html",
+      "aardrijkskunde/wereldcijferslab/start.js",
+      "aardrijkskunde/wereldcijferslab/app.js"
+    ]
+  },
+  {
     "id": "plaatgrenzen-in-het-landschap",
     "publicatiedatum": null,
     "titel": "Herken plaatgrenzen in het landschap",
