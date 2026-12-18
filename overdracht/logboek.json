@@ -9987,5 +9987,24 @@
     "bewijsbestanden": [
       "wiskunde/rekenlab/browser/onderdeel.js"
     ]
+  },
+  {
+    "id": "periodiek-systeem-mobiele-waarden",
+    "publicatiedatum": null,
+    "titel": "Elementwaarden leesbaar op een smal scherm",
+    "omschrijving": "Op een smalle telefoon staan de labels en waarden bij een element onder elkaar, zodat je ze binnen het scherm kunt lezen.",
+    "vak": "scheikunde",
+    "lab": "scheikunde/periodiek-systeem/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "opgelost",
+    "prs": [
+      1851
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "scheikunde/periodiek-systeem/index.html"
+    ]
   }
 ]
