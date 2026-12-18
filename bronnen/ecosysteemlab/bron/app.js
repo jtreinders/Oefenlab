@@ -95,7 +95,8 @@ $('simHost').insertAdjacentHTML('beforeend','<p id="saveNote" class="small muted
 $('btnStart').addEventListener('click',()=>{U.G.oldLog=[];free=snapshot();scene();persist();});
 // Keep selection, chart and pending event snapshots current after the original handlers.
 document.addEventListener('click',e=>{if(e.target.closest('.node,[data-sel],[data-chart],.ev')){scene();persist();}});
-if(matchMedia('(max-width:650px)').matches){document.querySelector('.web-details').open=false;$('landscape').open=false;}
+if(matchMedia('(max-width:650px)').matches)document.querySelector('.web-details').open=false;
+$('landscapeJump').onclick=()=>{const landscape=$('landscape');landscape.open=true;landscape.querySelector('summary').focus({preventScroll:true});landscape.scrollIntoView({block:'start'});};
 try{const saved=JSON.parse(localStorage.getItem(storage)||'null');if(saved&&saved.v===2){done=saved.done||{};if(saved.free){saved.free.st=unpack(saved.free.st);if(saved.free.st)free=saved.free;}if(saved.pr&&missions.some(m=>m.id===saved.pr.id)){saved.pr.snap.st=unpack(saved.pr.snap.st);if(saved.pr.reference)saved.pr.reference=unpack(saved.pr.reference);if(saved.pr.snap.st)pr=saved.pr;}if(['oefenen','vrij','uitleg'].includes(saved.active))active=saved.active;}}catch(e){}
 // Deeplink vanuit Zo leer je dit: ?tab=oefen, ?tab=vrij of ?tab=uitleg
 {const u=new URLSearchParams(location.search).get('tab'),m={oefen:'oefenen',oefenen:'oefenen',vrij:'vrij',uitleg:'uitleg'};if(m[u])active=m[u];}
@@ -103,4 +104,37 @@ const initial=active;active='uitleg';tab(initial);menu();
 }
 window.ECO_APP={tab,get previous(){return previous;},changed(){if(!busy){scene();persist();}},clearFree(){free=null;U.G.st=null;persist();},missions,begin,get state(){return {active,free,pr,done};}};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+
+(function voedselketen() {
+  const box = document.getElementById('bosketen');
+  const keuzes = [...box.querySelectorAll('[data-ketenstap]')];
+  const beelden = [...box.querySelectorAll('figure')];
+  const pijlen = [...box.querySelectorAll('.keten-pijl')];
+  const tekst = document.getElementById('keten-tekst');
+  const vorige = document.getElementById('keten-vorige');
+  const volgende = document.getElementById('keten-volgende');
+  const lessen = [
+    tekst.textContent,
+    '2 van 3. De rups eet eikenbladeren. De pijl loopt van de eik naar de rups.',
+    '3 van 3. De koolmees eet de rups. De pijlen volgen de energie van het voedsel naar de eter.'
+  ];
+  let stap = 0;
+  function toon(i) {
+    stap = i;
+    tekst.textContent = lessen[i];
+    beelden.forEach((beeld, n) => beeld.classList.toggle('aan', n <= i));
+    pijlen.forEach((pijl, n) => pijl.classList.toggle('aan', n < i));
+    keuzes.forEach((knop, n) => {
+      if (n === i) knop.setAttribute('aria-current', 'step');
+      else knop.removeAttribute('aria-current');
+    });
+    const focus = document.activeElement;
+    vorige.disabled = i === 0;
+    volgende.disabled = i === lessen.length - 1;
+    if ((focus === vorige && vorige.disabled) || (focus === volgende && volgende.disabled)) keuzes[i].focus();
+  }
+  keuzes.forEach((knop, i) => knop.addEventListener('click', () => toon(i)));
+  vorige.addEventListener('click', () => toon(stap - 1));
+  volgende.addEventListener('click', () => toon(stap + 1));
 })();

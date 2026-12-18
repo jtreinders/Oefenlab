@@ -75,7 +75,8 @@ h1,h2,h3{text-wrap:balance}
 .grid{display:grid;grid-template-columns:290px minmax(0,1fr) 370px;gap:14px;align-items:start}
 .col{display:flex;flex-direction:column;gap:14px;min-width:0}
 @media (max-width:1280px){.grid{grid-template-columns:280px minmax(0,1fr)} .col-right{grid-column:1 / -1;display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}}
-@media (max-width:860px){.grid{grid-template-columns:minmax(0,1fr)} .col-right{display:flex}}
+#landscapeJump{display:none}
+@media (max-width:860px){.grid{grid-template-columns:minmax(0,1fr)} .col-right{display:flex} #landscapeJump{display:inline-flex}}
 
 /* events */
 .events{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:6px}
@@ -271,6 +272,7 @@ dialog#uitleg::backdrop{background:rgba(22,35,59,.45)}
         <button class="btn btn-next" id="btnNext" type="button">Volgende ronde ▶</button>
         <button class="btn-ghost" type="button" data-open-uitleg>Uitleg</button>
         <button class="btn-ghost" type="button" id="btnNew">Nieuw spel</button>
+        <button class="btn-ghost" type="button" id="landscapeJump" aria-controls="landscape">Bekijk leefomgeving</button>
       </div>
     </header>
 
@@ -364,6 +366,27 @@ dialog#uitleg::backdrop{background:rgba(22,35,59,.45)}
     </section>
     <section>
       <h3>Het voedselweb lezen</h3>
+      <div id="bosketen" class="bosketen">
+        <h4>Stap voor stap · Een voedselketen in het bos</h4>
+        <img class="keten-bos" src="ecosysteemlab-beeld/bos.webp" width="1400" height="343"
+          alt="Een open plek tussen loofbomen in het bos." loading="lazy">
+        <div class="keten-beeld" aria-label="Voedselketen: eik, rups en koolmees">
+          <figure class="aan"><img src="ecosysteemlab-beeld/eik.webp" width="300" height="247" alt="" loading="lazy"><figcaption>Eik</figcaption></figure>
+          <span class="keten-pijl" aria-hidden="true">→</span>
+          <figure><img src="ecosysteemlab-beeld/rups.webp" width="286" height="94" alt="" loading="lazy"><figcaption>Rups</figcaption></figure>
+          <span class="keten-pijl" aria-hidden="true">→</span>
+          <figure><img src="ecosysteemlab-beeld/mees.webp" width="297" height="221" alt="" loading="lazy"><figcaption>Koolmees</figcaption></figure>
+        </div>
+        <p id="keten-tekst" role="status">1 van 3. De eik maakt met zonlicht zelf glucose. De eik is een producent.</p>
+        <div class="keten-bediening" role="group" aria-label="Stappen in de voedselketen">
+          <button type="button" class="btn-ghost" id="keten-vorige" disabled>← Vorige</button>
+          <button type="button" class="btn-ghost" data-ketenstap="0" aria-label="Stap 1: eik" aria-current="step">1</button>
+          <button type="button" class="btn-ghost" data-ketenstap="1" aria-label="Stap 2: rups">2</button>
+          <button type="button" class="btn-ghost" data-ketenstap="2" aria-label="Stap 3: koolmees">3</button>
+          <button type="button" class="btn-ghost" id="keten-volgende">Volgende →</button>
+        </div>
+        <p class="small">De afbeeldingen komen uit het spel. De soorten zijn uitvergroot of verkleind.</p>
+      </div>
       <p>De soorten staan in overzichtelijke groepen. Alleseters kunnen op meer dan één voedselniveau eten: onderaan de <b>producenten</b> (planten en algen), daarboven de <b>herbivoren</b> (planteneters), dan de <b>kleine carnivoren en alleseters</b> en bovenaan de <b>toppredatoren</b>. In de complexe spelvorm staan de <b>reducenten</b> eronder.</p>
       <p>Een pijl wijst van het voedsel naar wie het eet. Zo zie je welke kant de energie op stroomt. Soms slaat een pijl een rij over: de vos eet ook bosbessen, de koolmees ook zaden van de eik.</p>
     </section>
