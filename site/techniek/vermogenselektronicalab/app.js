@@ -1,6 +1,7 @@
 import { modules } from './lessen.js';
 import { schematic, crossSection } from './schema.js';
 import { format, prepareScope } from './scope.js';
+import { startMeetonderzoek } from '../oefenen/meetonderzoek.js';
 
 const el = id => document.getElementById(id);
 const tabs = [...document.querySelectorAll('[data-tab]')];
@@ -11,6 +12,7 @@ const frontPhases = {positive: 'Positief diodepaar laadt de tussenkring',
   negative: 'Negatief diodepaar laadt de tussenkring', discharge: 'Brug spert · tussenkring buffert'};
 const settingsKey = 'vermogenselektronicalab-instellingen';
 const progressKey = 'vermogenselektronicalab-voortgang';
+const onderzoekKey = 'vermogenselektronicalab-onderzoek';
 const defaults = m => Object.fromEntries(m.controls.map(control => [control.id, control.value]));
 
 function stored(key) {
@@ -27,6 +29,7 @@ function persist(key, value) {
 
 const saved = stored(settingsKey);
 const progress = stored(progressKey);
+const onderzoekWerk = stored(onderzoekKey);
 const free = Object.fromEntries(modules.map(m => {
   const settings = defaults(m);
   for (const control of m.controls) {
@@ -104,6 +107,37 @@ function updateControls() {
   }).join('');
 }
 
+function toonOnderzoek(work, m) {
+  const proef = m.onderzoek;
+  if (!proef) return;
+  const detail = document.createElement('details');
+  detail.className = 'uitklap';
+  detail.innerHTML = '<summary>Open het onderzoek</summary><div id="onderzoek"></div>';
+  work.append(detail);
+  detail.addEventListener('toggle', () => {
+    const root = detail.querySelector('#onderzoek');
+    if (!detail.open || root.hasChildNodes()) return;
+    const circuit = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    circuit.setAttribute('viewBox', '0 0 500 249');
+    circuit.setAttribute('role', 'img');
+    circuit.setAttribute('aria-label', 'Schakelschema van ' + m.short);
+    circuit.classList.add('proefcircuit');
+    const meting = m.metrics[proef.uitvoer];
+    const veld = m.controls.find(v => v.id === proef.invoer);
+    startMeetonderzoek(root, {...proef, xLabel: `${veld.label} (${veld.unit ?? 'µF'})`, yLabel: `${meting.label} (${meting.unit})`},
+      onderzoekWerk[m.id] ??= {}, {
+        model: circuit, bewaar: () => persist(onderzoekKey, onderzoekWerk),
+        meet(value, toon) {
+          const p = {...defaults(m), [proef.invoer]: value};
+          const result = m.model(p);
+          circuit.style.display = toon ? '' : 'none';
+          circuit.innerHTML = toon ? schematic(m.id, result.frames.at(-1), p, 'front') : '';
+          return result.metrics[proef.uitvoer];
+        }
+      });
+  });
+}
+
 function updateWork() {
   const m = lesson();
   const work = el('opdracht');
@@ -112,6 +146,7 @@ function updateWork() {
       <p>Hier zijn geen opgaven en geen score. ${m.intro}</p>
       <div class="buttons"><button class="btn sec" data-mode="uitleg">Uitleg</button>
       <button class="btn sec" data-mode="oefen">Oefenen</button></div>`;
+    toonOnderzoek(work, m);
     return;
   }
   if (mode === 'uitleg') {

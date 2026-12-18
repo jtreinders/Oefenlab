@@ -9989,5 +9989,25 @@
     "bewijsbestanden": [
       "techniek/productielab/modules.js"
     ]
+  },
+  {
+    "id": "techniek2-elektronica",
+    "publicatiedatum": null,
+    "titel": "Onderzoek spanning en rimpel",
+    "omschrijving": "Meet de invloed van een condensator, pulsduur en schakelfrequentie. Zet je metingen in een tabel en vergelijk de grafieken.",
+    "vak": "techniek",
+    "lab": "techniek/vermogenselektronicalab/",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1825
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "techniek/vermogenselektronicalab/lessen.js",
+      "techniek/vermogenselektronicalab/app.js"
+    ]
   }
 ]
