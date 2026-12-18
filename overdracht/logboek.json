@@ -9192,7 +9192,7 @@
   },
   {
     "id": "cellen-microscoopfoto-maagslijmvlies",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-18",
     "titel": "Bekijk echt maagslijmvlies",
     "omschrijving": "Zoom in op de maag. Vergelijk een echte microscoopfoto met de tekening en herken de kuiltjes en celkernen.",
     "vak": "biologie",
@@ -9203,17 +9203,13 @@
     "prs": [
       1799
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "biologie/cellen/cellenlab.html",
-      "biologie/cellen/cellen-tekeningen.js",
-      "biologie/cellen/beelden/zoom-maagslijmvlies.webp"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie b0994aaafde5d62789f29dfbe68649d13da1f42c, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "plaatgrenzen-in-het-landschap",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-18",
     "titel": "Herken plaatgrenzen in het landschap",
     "omschrijving": "Bekijk de rotswand bij Þingvellir en volg de San Andreasbreuk op een luchtfoto. Op je telefoon zoomt de kaart in op het gebied dat je kiest.",
     "vak": "aardrijkskunde",
@@ -9224,21 +9220,13 @@
     "prs": [
       1800
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "aardrijkskunde/platentektonieklab/app.js",
-      "aardrijkskunde/platentektonieklab/beeld.js",
-      "aardrijkskunde/platentektonieklab/index.html",
-      "aardrijkskunde/platentektonieklab/inhoud.js",
-      "aardrijkskunde/platentektonieklab/stijl.css",
-      "aardrijkskunde/platentektonieklab/beelden/almannagja.webp",
-      "aardrijkskunde/platentektonieklab/beelden/san-andreas-carrizo.webp"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie b0994aaafde5d62789f29dfbe68649d13da1f42c, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "digitale-techniek-karnaugh-leesbaarheid",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-18",
     "titel": "Lees het Karnaugh-diagram makkelijker af",
     "omschrijving": "Vergelijk de rijen en kolommen ook op een telefoon. Het diagram gebruikt meer ruimte en de legenda staat onder de vakken.",
     "vak": "hoger-onderwijs",
@@ -9249,18 +9237,13 @@
     "prs": [
       1801
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "techniek/logische-schakelingen/index.html",
-      "techniek/logische-schakelingen/beeld.js",
-      "onderdelen.js",
-      "img/digitale-techniek.jpg"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie b0994aaafde5d62789f29dfbe68649d13da1f42c, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "stoomketel-leesbare-meting",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-18",
     "titel": "Lees druk en temperatuur af bij de stoomketel",
     "omschrijving": "Bekijk de wand, het water en de stoomruimte. Druk en kooktemperatuur staan samen op een duidelijk afleesbaar vlak.",
     "vak": "techniek",
@@ -9271,15 +9254,13 @@
     "prs": [
       1802
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "techniek/stoomlab/index.html"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie b0994aaafde5d62789f29dfbe68649d13da1f42c, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "lassen-vier-praktijkfotos",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-18",
     "titel": "Bekijk vier lasmethodes in de werkplaats",
     "omschrijving": "Herken de lastoorts, lasstaaf, beklede elektrode en puntlasmachine op echte foto’s bij de uitleg.",
     "vak": "techniek",
@@ -9290,15 +9271,9 @@
     "prs": [
       1804
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "techniek/laslab/index.html",
-      "techniek/laslab/beelden/mig-mag-werkplaats.webp",
-      "techniek/laslab/beelden/tig-toorts-en-lasstaaf.webp",
-      "techniek/laslab/beelden/beklede-elektrode-bij-buis.webp",
-      "techniek/laslab/beelden/puntlasmachine-werkplaats.webp"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie b0994aaafde5d62789f29dfbe68649d13da1f42c, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "bevolking-vaknavigatie",
