@@ -129,7 +129,7 @@ function vraagVermogen(rnd) {
   const m = kies(rnd, METHODEN.filter(x => x.id !== 'punt')), U = kies(rnd, [m.U[0] + 2, Math.round((m.U[0] + m.U[1]) / 2), m.U[1] - 2]), I = kies(rnd, [80, 100, 120, 150, 180]);
   return {niveau: 3, tag: 'P = U · I', vraag: `Bij ${m.naam} is de boogspanning ${U} V en de lasstroom ${I} A.`, groot: 'Hoeveel elektrisch vermogen gaat er in de boog?',
     beeld: {m: m.id, U, I},
-    stappen: [getal('Vermogen', U * I, {eenheid: 'W', hint: 'P = U · I'})],
+    stappen: [getal('Vermogen', U * I, {eenheid: 'W', denkfouten: [[U, 'Dit is de spanning. Voor vermogen heb je ook de stroomsterkte nodig.'], [I, 'Dit is de stroomsterkte. Voor vermogen heb je ook de spanning nodig.'], [U / I, 'Spanning gedeeld door stroomsterkte geeft weerstand. Controleer de formule voor vermogen.']], hint: 'P = U · I'})],
     uitleg: `P = ${U} × ${I} = ${U * I} W = ${komma(U * I / 1000, 2)} kW. Bijna al dit vermogen wordt warmte.`, kort: `P = ${U * I} W`};
 }
 function vraagInbreng(rnd) {
@@ -179,13 +179,18 @@ export const FOUTEN = [
 ];
 function vraagFout(rnd) {
   const f = kies(rnd, FOUTEN);
+  const hints = {
+    koud: 'Kijk in de doorsnede hoe ver de las in de platen komt.',
+    heet: 'Vergelijk de vorm van het smeltbad met de dikte van de plaat.',
+    goed: 'Kijk naar de buitenkant en bedenk wat tijdens het lassen in het smeltbad kon komen.'
+  };
   return {niveau: 7, tag: 'lasfout', vraag: f.merk, groot: 'Wat is de oorzaak?', beeld: {m: f.m, oordeel: f.o, wachten: true},
-    stappen: [keuze(rnd, 'Kies', f.goed, f.fout, {hint: 'Te koud: bol en geen binding. Te heet: gat of groef. Gaatjes: gas weg. Slak: niet schoongemaakt.'})], uitleg: f.w, kort: f.goed.split(':')[0]};
+    stappen: [keuze(rnd, 'Kies', f.goed, f.fout, {hint: hints[f.o], hintKort: 'Kijk waar het defect zit. Welke stap in het proces beïnvloedt die plek?'})], uitleg: f.w, kort: f.goed.split(':')[0]};
 }
 const MAKERS = {1: vraagMethode, 2: vraagOnderdeel, 3: vraagVermogen, 4: vraagInbreng, 5: vraagPunt, 6: vraagVeilig, 7: vraagFout};
 export function maakVraag(niveau, rnd = Math.random) { const n = niveau === 8 ? 1 + Math.floor(rnd() * 7) : niveau; return MAKERS[n](rnd); }
 // Getalcontrole: gedeeld met de andere techniek-labs (afrondingsbewust, kelvin met 273 of 273,15).
-export {getalGoed} from '../oefenen/getal.js';
+export {getalGoed, getalDenkfout, getalMetEenheid} from '../oefenen/getal.js';
 export function leesGetal(t) {
   let s = String(t).trim().replace(/\s/g, '').replace(/^≈/, '');
   if (/e/i.test(s)) { const x = Number(s.replace(',', '.')); return Number.isFinite(x) ? x : NaN; }

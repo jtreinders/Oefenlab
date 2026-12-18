@@ -91,6 +91,7 @@ export const oefenvragen = {
   'module-id': {
     tijd: 7,                    // modeltijd waarop vragen gesteld worden (standaard: laatste uitlegstap)
     uitsluiten: ['Modeltijd'],  // meetwaarden of schuiven die niet in vragen mogen ("Fase" valt altijd weg)
+    meetniveaus: {'X-positie': 1}, // optioneel: vanaf welk onderwijsniveau een gegenereerde vraag over deze meting meedoet
     metingen: ['Debiet', 'Opvoerhoogte'], // optioneel: alleen deze meetwaarden (scheelt rekentijd bij zware modellen)
     vast: ['aanvoer'],          // schuiven die niet willekeurig mogen variëren
     waarom: {'n:Debiet': 'Uitleg na een goede voorspelling.'},   // veld-id:meetwaarde
@@ -157,3 +158,15 @@ startwaarden geen goede vraag geven; de motor probeert het dan opnieuw.
 - Taal B1, je-vorm, korte zinnen. Een denkfout zegt wat er mis is en waarom, niet alleen "fout".
 - Zware modellen (tijdlijnen): gebruik `metingen` en `vast` om het aantal modelberekeningen klein te houden.
   De motor onthoudt uitkomsten per instelling.
+
+## Onderzoek in de machine-labs
+
+Geef een module optioneel een `onderzoek` met `vraag`, `invoer` (veld-ID), `uitvoer`
+(naam van een numerieke meetwaarde), oplopende `punten` voor de instelbare invoer en
+`constant` (de omstandigheden in leerlingtaal). Leg met `vast` eventuele afwijkingen
+van de standaardinstellingen vast. Met `tijd` en `weergave` kies je hoe ver de proef
+gegaan is en wat het model op dat moment laat zien.
+
+De leerling voert een modelmeting uit per gekozen instelling. De grafiek gebruikt
+de cijfers die de leerling zelf invult. Het meetblad bewaart voorspelling, meetreeks
+en conclusie. De instellingen van Vrij proberen hebben hun eigen toestand.

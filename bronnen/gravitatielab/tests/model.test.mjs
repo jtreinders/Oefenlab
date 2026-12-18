@@ -95,3 +95,14 @@ test('modelvraag wisselt tussen Coach en Excel zonder het antwoord te veranderen
     assert.equal(st.opties[goedIndex], M.MODEL.coach[q.code.leeg][1]);
   }
 });
+
+test('krachten en versnellingen wijzen bij aantrekken naar elkaar toe en bij duwen van elkaar af', () => {
+  assert.deepEqual(M.pijlenPaar(6, 1), { links: 1, rechts: -1, aLinks: 1 / 6, aRechts: -1 });
+  assert.deepEqual(M.pijlenPaar(6, 1, true), { links: -1, rechts: 1, aLinks: -1 / 6, aRechts: 1 });
+  for (const naam of ['gNStoelen', 'gNLancering', 'gNGewicht']) {
+    const { scene, naScene } = M.GENERATORS[naam]();
+    assert.equal(scene.duwt, true);
+    assert.equal(naScene.duwt, true);
+  }
+  assert.equal(M.GENERATORS.gFBereken().scene.duwt, undefined);
+});

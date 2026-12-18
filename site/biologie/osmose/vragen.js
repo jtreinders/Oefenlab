@@ -241,7 +241,7 @@ const begrippen = [
     beeld: { soort: 'foto', foto: 'turgor' }
   },
   {
-    id: 'begrip-osmose', v: 'Wat is osmose?', goed: 'Water gaat door een membraan naar de kant met de meeste opgeloste stof',
+    id: 'begrip-osmose', v: 'Wat gebeurt er bij osmose als aan beide kanten de druk gelijk is?', goed: 'Water gaat door een membraan naar de kant met de meeste opgeloste stof',
     fout: [['Opgeloste stof gaat door een membraan naar de kant met het meeste water', 'Bij osmose beweegt juist het water. De opgeloste stof kan niet door het membraan.'],
       ['Water verdampt uit de cel', 'Verdampen is iets anders. Bij osmose gaat vloeibaar water door een membraan.'],
       ['Water gaat naar de kant met de minste opgeloste stof', 'Andersom: water gaat netto naar de kant met de meeste opgeloste stof.']],
