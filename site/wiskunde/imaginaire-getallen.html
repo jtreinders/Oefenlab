@@ -76,7 +76,7 @@
 <p>Wat je hier leert:</p>
 <ul><li>Je kunt vermenigvuldigen met een positief getal zien als rekken of krimpen vanuit 0, en keer −1 als een halve slag om 0.</li><li>Je weet dat vermenigvuldigen met i een kwartslag linksom is, en dat i² = −1.</li><li>Je kunt machten van i uitrekenen met kwartslagen.</li><li>Je kunt een complex getal a + bi als punt in het vlak zetten en aflezen.</li><li>Je kunt een complex getal met i vermenigvuldigen, in het beeld en met i² = −1.</li><li>Je weet dat keer (1 + i) 45° draait en rekt met factor √2 ≈ 1,41, en je kunt ermee rekenen.</li></ul>
 <p>Verwante onderdelen:</p>
-<ul><li><a href="../wiskunde/complexe-getallen.html">Rekenen met complexe getallen</a></li></ul>
+<ul><li><a href="../wiskunde/complexe-getallen.html">Rekenen met complexe getallen</a></li><li><a href="../wiskunde/poolvorm-euler.html">Poolvorm en Euler</a></li></ul>
 </details>
 <!-- /over-dit-onderdeel -->
 <script src="../terug.js" defer></script>
@@ -360,12 +360,13 @@ function vlak(o={}){
   let g=`<defs><marker id="pijl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${AMB}"/></marker>
     <marker id="pijlv" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:${VAK}"/></marker>
     <clipPath id="kader"><rect x="6" y="6" width="548" height="508"/></clipPath></defs><rect x="0" y="0" width="560" height="520" fill="#fff"/>`;
-  const nx=Math.floor(270/u),ny=Math.floor(254/u);
-  for(let k=-nx;k<=nx;k++)g+=`<line x1="${X(k)}" y1="6" x2="${X(k)}" y2="514" stroke="#e5e9f0"/>`;
-  for(let k=-ny;k<=ny;k++)g+=`<line x1="6" y1="${Y(k)}" x2="554" y2="${Y(k)}" stroke="#e5e9f0"/>`;
+  // stapgrootte van het raster: de labels mogen elkaar niet raken
+  const st=[1,2,5,10,20,50,100,200,500].find(k=>u*k>=26)||1000,nx=Math.floor(270/u/st)*st,ny=Math.floor(254/u/st)*st;
+  for(let k=-nx;k<=nx;k+=st)g+=`<line x1="${X(k)}" y1="6" x2="${X(k)}" y2="514" stroke="#e5e9f0"/>`;
+  for(let k=-ny;k<=ny;k+=st)g+=`<line x1="6" y1="${Y(k)}" x2="554" y2="${Y(k)}" stroke="#e5e9f0"/>`;
   g+=`<line x1="8" y1="${OY}" x2="552" y2="${OY}" stroke="#8a94a6" stroke-width="1.6"/><line x1="${OX}" y1="8" x2="${OX}" y2="512" stroke="#8a94a6" stroke-width="1.6"/>`;
-  for(let k=-nx;k<=nx;k++)if(k)g+=`<text x="${X(k)}" y="${OY+19}" font-size="13" text-anchor="middle" fill="${ZACHT}">${nl(k)}</text>`;
-  for(let k=-ny;k<=ny;k++)if(k)g+=`<text x="${OX-7}" y="${Y(k)+4}" font-size="13" text-anchor="end" fill="${ZACHT}">${k===1?'i':k===-1?'−i':nl(k)+'i'}</text>`;
+  for(let k=-nx;k<=nx;k+=st)if(k)g+=`<text x="${X(k)}" y="${OY+19}" font-size="13" text-anchor="middle" fill="${ZACHT}">${nl(k)}</text>`;
+  for(let k=-ny;k<=ny;k+=st)if(k)g+=`<text x="${OX-7}" y="${Y(k)+4}" font-size="13" text-anchor="end" fill="${ZACHT}">${k===1?'i':k===-1?'−i':nl(k)+'i'}</text>`;
   g+=`<text x="550" y="${OY-8}" font-size="13" text-anchor="end" fill="${ZACHT}">reëel</text><text x="${OX+8}" y="${o.kop?76:22}" font-size="13" fill="${ZACHT}">imaginair</text>`;
   g+='<g clip-path="url(#kader)">';
   (o.vlakken||[]).forEach(v=>{g+=`<polygon points="${v.pts.map(z=>`${X(z.re).toFixed(1)},${Y(z.im).toFixed(1)}`).join(' ')}" style="fill:${v.kleur||VAK}" fill-opacity=".1" stroke="${ZACHT}" stroke-dasharray="5 5"/>`;});

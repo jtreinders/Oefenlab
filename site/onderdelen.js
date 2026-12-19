@@ -1585,6 +1585,15 @@ window.ONDERDELEN = [
     bestand: "wiskunde/complexe-getallen.html"
   },
   {
+    vak: "wiskunde", onderwerp: "complex",
+    titel: "Poolvorm en Euler",
+    schooltype: "hoger", bouw: "geen", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Schrijf z als r · e^(iφ). Machten met De Moivre en de n wortels van zⁿ = w.", zoektekst: "Schrijf complexe getallen in poolvorm r · e^(iφ). De formule van Euler en e^(iπ) = −1, vermenigvuldigen en delen in poolvorm, machten met De Moivre en n-de-machtswortels als regelmatige veelhoek.",
+    plaatje: "img/poolvorm-euler.jpg",
+    bestand: "wiskunde/poolvorm-euler.html"
+  },
+  {
     vak: "wiskunde", onderwerp: "driehoeken",
     titel: "Gelijkvormigheid",
     schooltype: "havo/vwo", bouw: "onderbouw",
