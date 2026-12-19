@@ -414,6 +414,9 @@ window.LEREN_LABS = [
   { id: 'verbandenlab', titel: 'Periodieke functies en machten', vak: 'wiskunde', bestand: '../wiskunde/verbandenlab.html',
     banken: [{ bank: 'verbanden', ld: ['per', 'vooruit', 'vorm', 'top', 'vgl'] }] },
 
+  { id: 'imaginaire-getallen', titel: 'Imaginaire getallen', vak: 'wiskunde', bestand: '../wiskunde/imaginaire-getallen.html',
+    banken: [{ bank: 'imaginaire-getallen', ld: ['rek', 'kwart', 'macht', 'vlak', 'keeri', 'eenplusi'] }] },
+
   { id: 'statistieklab', titel: 'Statistiek', vak: 'wiskunde', bestand: '../wiskunde/statistieklab.html',
     banken: [{ bank: 'statistiek', ld: ['aflezen', 'staaf', 'histo', 'steelblad', 'lijn', 'cirkel', 'gemiddelde', 'gewogen', 'medmod', 'kwartiel', 'boxplot', 'klassen'] }] },
 
