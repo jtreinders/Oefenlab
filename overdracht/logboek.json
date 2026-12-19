@@ -37,7 +37,7 @@
   },
   {
     "id": "rekenen-mobiele-viewport",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-18",
     "titel": "Rekenpagina’s passen beter op je telefoon",
     "omschrijving": "Op 37 rekenpagina’s past de opmaak zich weer aan de breedte van je scherm aan. Als een rekenlab niet start, kun je het opnieuw laden.",
     "vak": "rekenen",
@@ -48,49 +48,9 @@
     "prs": [
       1810
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "rekenen/breuk-van-hoeveelheid.html",
-      "rekenen/cirkel.html",
-      "rekenen/delers-veelvouden.html",
-      "rekenen/diagrammen.html",
-      "rekenen/formules.html",
-      "rekenen/geld-budget.html",
-      "rekenen/gemiddelde.html",
-      "rekenen/grafieken.html",
-      "rekenen/groei.html",
-      "rekenen/hele-getallen.html",
-      "rekenen/hoeken-figuren.html",
-      "rekenen/inhoud.html",
-      "rekenen/kans.html",
-      "rekenen/kommagetallen.html",
-      "rekenen/machten-wortels.html",
-      "rekenen/maten-omrekenen.html",
-      "rekenen/meten.html",
-      "rekenen/negatieve-getallen.html",
-      "rekenen/omtrek-oppervlakte.html",
-      "rekenen/optellen-aftrekken.html",
-      "rekenen/patronen.html",
-      "rekenen/plaats-symmetrie.html",
-      "rekenen/procenten.html",
-      "rekenen/procentuele-verandering.html",
-      "rekenen/pythagoras.html",
-      "rekenen/rekenen-met-breuken.html",
-      "rekenen/rekenen-met-kommagetallen.html",
-      "rekenen/rekenregels.html",
-      "rekenen/ruimtefiguren.html",
-      "rekenen/schaal.html",
-      "rekenen/schatten-rekenmachine.html",
-      "rekenen/snelheid-prijs.html",
-      "rekenen/tabellen.html",
-      "rekenen/tafels.html",
-      "rekenen/tijd.html",
-      "rekenen/vergelijkingen.html",
-      "rekenen/verhoudingen.html",
-      "rekenen/start-lab.js",
-      "rekenen/lab.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie debdc7639fec30ecf20215871e837981beb7a3b7, live manifest en bestandsinhoud op beide adressen gecontroleerd. Eerste bevestigde publicatiedag volgens Actions-run 50358350538.",
+    "bewijsbestanden": []
   },
   {
     "id": "verbrandingslab",
@@ -9473,7 +9433,7 @@
   },
   {
     "id": "bevolking-vaknavigatie",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-18",
     "titel": "Terug naar Aardrijkskunde met een schermlezer",
     "omschrijving": "In Bevolking kun je de teruglink nu vinden in de vaknavigatie van je schermlezer.",
     "vak": "aardrijkskunde",
@@ -9484,15 +9444,13 @@
     "prs": [
       1805
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "aardrijkskunde/bevolkingslab/start.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie debdc7639fec30ecf20215871e837981beb7a3b7, live manifest en bestandsinhoud op beide adressen gecontroleerd. Eerste bevestigde publicatiedag volgens Actions-run 50283664268.",
+    "bewijsbestanden": []
   },
   {
     "id": "dichtheid-smal-scherm",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-18",
     "titel": "Dichtheid op een smal scherm",
     "omschrijving": "Op een smalle telefoon blijven de meettabel, materiaalkeuze en oefenstappen binnen beeld.",
     "vak": "scheikunde",
@@ -9503,11 +9461,9 @@
     "prs": [
       1811
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "natuurkunde/dichtheid/index.html"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie debdc7639fec30ecf20215871e837981beb7a3b7, live manifest en bestandsinhoud op beide adressen gecontroleerd. Eerste bevestigde publicatiedag volgens Actions-run 50283664268.",
+    "bewijsbestanden": []
   },
   {
     "id": "periodiek-systeem-nieuw",
@@ -9952,7 +9908,7 @@
   },
   {
     "id": "verkiezingen-partijkaarten",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-19",
     "titel": "Partijkaarten blijven leesbaar op een tablet",
     "omschrijving": "Lange partijnamen passen binnen de kaart als je de verkiezingssimulatie op een tablet opent.",
     "vak": "maatschappijleer",
@@ -9963,15 +9919,13 @@
     "prs": [
       1828
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "maatschappijleer/verkiezingen/index.html"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie debdc7639fec30ecf20215871e837981beb7a3b7, live manifest en bestandsinhoud op beide adressen gecontroleerd. Eerste bevestigde publicatiedag volgens Actions-run 50405923614.",
+    "bewijsbestanden": []
   },
   {
     "id": "rekenen-opmaak-bij-start",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-19",
     "titel": "Rekenwerkblad opent met de juiste opmaak",
     "omschrijving": "Op een trage verbinding verschijnt het rekenwerkblad pas zodra de opmaak klaar is. Als de opmaak niet kan laden, kun je het opnieuw proberen.",
     "vak": "rekenen",
@@ -9982,15 +9936,13 @@
     "prs": [
       1850
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "wiskunde/rekenlab/browser/onderdeel.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie debdc7639fec30ecf20215871e837981beb7a3b7, live manifest en bestandsinhoud op beide adressen gecontroleerd. Eerste bevestigde publicatiedag volgens Actions-run 50405923614.",
+    "bewijsbestanden": []
   },
   {
     "id": "periodiek-systeem-mobiele-waarden",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-19",
     "titel": "Elementwaarden leesbaar op een smal scherm",
     "omschrijving": "Op een smalle telefoon staan de labels en waarden bij een element onder elkaar, zodat je ze binnen het scherm kunt lezen.",
     "vak": "scheikunde",
@@ -10001,10 +9953,8 @@
     "prs": [
       1851
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "scheikunde/periodiek-systeem/index.html"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie debdc7639fec30ecf20215871e837981beb7a3b7, live manifest en bestandsinhoud op beide adressen gecontroleerd. Eerste bevestigde publicatiedag volgens Actions-run 50405923614.",
+    "bewijsbestanden": []
   }
 ]
