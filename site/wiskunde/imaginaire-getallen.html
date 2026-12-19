@@ -65,6 +65,7 @@
     <p>Afspraken in dit lab: <i>linksom</i> betekent tegen de klok in. Uitkomsten worden ingevuld als reëel deel en imaginair deel (het getal voor i), zodat schrijfwijzen als 3i − 2 of −2 + 3i allebei goed gaan. Rekenen met de vorm a + bi (optellen, delen, geconjugeerde, modulus en argument) volgt in een volgend onderdeel; keer (1 + i) staat hier al als voorbeeld van draaien én rekken.</p>
     <p>Oefenen: een ronde heeft 6 vragen, 5 foutloos is beheerst. Vrij proberen laat de hele getallenlijn (en desgewenst het hele vlak) draaien en rekken; de animatie is te pauzeren en staat stil bij <i>minder beweging</i>.</p>
     <p>Bron van het idee: de korte video <i>i × i = −1, but why?</i> van @soya.science (TikTok). Tekeningen, teksten en opgaven in dit lab zijn eigen werk.</p>
+    <p>In Uitleg en na een opgave bij Oefenen speelt het beeld de beweging af: de getallenlijn rekt, krimpt of draait echt, zodat de leerling ziet welke denkstap bij de vermenigvuldiging hoort. Onder het beeld staan <i>Speel opnieuw af</i> en <i>Pauzeren</i>; bij <i>minder beweging</i> staat meteen het eindbeeld.</p>
   </details>
 </div>
 
@@ -408,12 +409,47 @@ function vlak(o={}){
   if(o.kop){const b=Math.min(520,32+o.kop.length*13);g+=`<rect x="14" y="14" width="${b}" height="44" rx="10" fill="#fff" stroke="#d6dde8"/><text x="30" y="45" font-size="24" font-weight="700" fill="${INKT}">${esc(o.kop)}</text>`;}
   return {svg:g,vb:'0 0 560 520',alt:o.alt||'Het complexe vlak',venster:{x0:-5,x1:5,y0:-5,y1:5},omzet:(sx,sy)=>[(sx-OX)/u,(OY-sy)/u]};
 }
+
+/* ---------- beweging: een beeld dat zichzelf afspeelt ----------
+   beweeg(fn, duur) geeft het eerste beeld terug en speelt daarna fn(t) af, van t = 0 tot t = 1.
+   Onder het beeld staan "Speel opnieuw af" en "Pauzeren". Bij minder beweging staat meteen het eindbeeld.
+   deelW(w, t): het deel van "keer w" na tijd t (t = 1 is helemaal): draaien én rekken tegelijk. */
+const BW={id:0,raf:null,pauze:false,t:0,sc:null,fn:null,duur:1800};
+const BW_STIL=(()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){return false;}})();
+const toonKaal=toon;
+toon=function(sc){toonKaal(sc);bwBalk(!!sc.beweeg);};
+function bwBalk(aan){
+  let b=document.getElementById('bwbalk');
+  if(!b){const st=document.getElementById('stage');if(!st)return;b=document.createElement('div');b.id='bwbalk';b.className='vbar';
+    b.innerHTML='<button type="button" class="chipbtn" id="bwopnieuw">▶ Speel opnieuw af</button><button type="button" class="chipbtn" id="bwpauze" aria-pressed="false">Pauzeren</button>';
+    st.after(b);
+    b.querySelector('#bwopnieuw').onclick=()=>{if(BW.fn)bwStart(BW.fn,BW.duur,true);};
+    b.querySelector('#bwpauze').onclick=()=>{BW.pauze=!BW.pauze;bwKnop();};}
+  b.style.display=aan?'':'none';
+}
+function bwKnop(){const p=document.getElementById('bwpauze');if(p){p.setAttribute('aria-pressed',String(BW.pauze));p.textContent=BW.pauze?'Verder':'Pauzeren';}}
+const zacht=t=>t<.5?2*t*t:1-2*(1-t)*(1-t);
+function bwStart(fn,duur,nu){
+  const id=++BW.id;cancelAnimationFrame(BW.raf);BW.fn=fn;BW.duur=duur;BW.t=BW_STIL?1:0;BW.pauze=false;bwKnop();
+  let vorige=null,wacht=BW_STIL?0:600;
+  const teken=()=>{const sc=fn(zacht(BW.t));sc.beweeg=true;BW.sc=sc;return sc;};
+  const stap=ts=>{
+    if(BW.id!==id||SCENE!==BW.sc)return;
+    if(vorige!=null&&!BW.pauze){const dt=ts-vorige;if(wacht>0)wacht-=dt;else BW.t=Math.min(1,BW.t+dt/duur);}
+    vorige=ts;toon(teken());
+    if(BW.t<1)BW.raf=requestAnimationFrame(stap);};
+  const sc=teken();if(nu)toon(sc);
+  if(BW.t<1)BW.raf=requestAnimationFrame(stap);
+  return sc;
+}
+const beweeg=(fn,duur=1800)=>bwStart(fn,duur,false);
+const deelW=(w,t)=>{const r=absC(w),th=argC(w);return C(r**t*Math.cos(th*t),r**t*Math.sin(th*t));};
 /* Imaginaire getallen: vermenigvuldigen is rekken en draaien. i is een kwartslag, dus i · i = −1.
    Idee: de video "i × i = −1, but why?" van @soya.science. Tekeningen en teksten zijn eigen werk. */
 // Vier punten 1, i, −1, −i op een cirkel; rest = aantal kwartslagen dat getoond wordt.
-function machtBeeld(rest,kop){
-  const pts=[[C(1),'1'],[I,'i'],[C(-1),'−1'],[C(0,-1),'−i']].map(([z,t],k)=>({z,t:`i${sup(k)} = ${t}`,kleur:k===rest%4&&rest!=null?VAK:INKT,links:k===2}));
-  const bogen=[];if(rest)for(let k=0;k<rest;k++){const a=[C(1),I,C(-1),C(0,-1)][k%4];bogen.push({a,w:I,tekst:'¼'});}
+function machtBeeld(rest,kop,tijd=1){
+  const pts=[[C(1),'1'],[I,'i'],[C(-1),'−1'],[C(0,-1),'−i']].map(([z,t],k)=>({z,t:`i${sup(k)} = ${t}`,kleur:k===rest%4&&rest!=null&&tijd>=1?VAK:INKT,links:k===2}));
+  const bogen=[];if(rest)for(let k=0;k<rest;k++){const a=[C(1),I,C(-1),C(0,-1)][k%4],t=klem(tijd*rest-k,0,1);if(t>0)bogen.push({a,w:I,t,tekst:'¼'});}
   return vlak({s:3,punten:pts,bogen,kop,alt:`Kwartslagen: 1, i, −1, −i${rest!=null?`; ${rest} kwartslag${rest===1?'':'en'} gedraaid`:''}`});
 }
 
@@ -427,7 +463,7 @@ function vRek(){
   const ander=w>0?`Een halve slag om 0${r===1?'':r>1?` en uitrekken: alles ${nl(r)} keer zo ver van 0`:` en krimpen: alles ${nl(r)} keer zo ver van 0`}`:(r===1?'Niets: alles blijft staan':r>1?`Uitrekken: alles komt ${nl(r)} keer zo ver van 0`:`Krimpen: alles komt ${nl(r)} keer zo ver van 0`);
   const uit=a*w;
   return {tag:'rekken en omdraaien',ask:`Je vermenigvuldigt de hele getallenlijn met ${nl(w)}.`,big:`Waar komt ${nl(a)} terecht?`,cap:[`Keer ${nl(w)}`,'Kijk waar het oranje omcirkelde getal heen gaat.'],
-    scene:fa=>fa>=2?vlak({T:C(w),spook:C(1),bogen:[{a:C(a),w:C(w)}],kop:`${nl(a)} × ${nl(w)} = ${nl(uit)}`,alt:`De getallenlijn na keer ${nl(w)}: ${nl(a)} komt op ${nl(uit)}`})
+    scene:fa=>fa>=2?beweeg(t=>vlak({T:deelW(C(w),t),spook:C(1),bogen:[{a:C(a),w:C(w),t}],kop:t>=1?`${nl(a)} × ${nl(w)} = ${nl(uit)}`:`${nl(a)} × ${nl(w)} = …`,alt:`De getallenlijn na keer ${nl(w)}: ${nl(a)} komt op ${nl(uit)}`}))
       :vlak({T:C(1),punten:[{z:C(a),leeg:true,kleur:AMB}],kop:`${nl(a)} × ${nl(w)} = ?`,alt:`De getallenlijn met ${nl(a)} omcirkeld`}),
     steps:[{t:`Wat doet keer ${nl(w)}?`,tussen:true,type:'keuze',hint:w>0?'Een positief getal draait niets. Groter dan 1 rekt uit, kleiner dan 1 krimpt.':'Een negatief getal draait de lijn een halve slag om 0.',
         opts:hussel([{t:goed,ok:true},{t:ander,f:w>0?'Een positief getal draait de lijn niet.':'Keer een negatief getal draait de lijn een halve slag.'},{t:'Een kwartslag om 0',f:'Een kwartslag krijg je pas bij keer i. Bij gewone getallen blijft de lijn liggen.'}]),uit:goed+'.'},
@@ -438,7 +474,7 @@ function vRek(){
 function vKwart(){
   const k=kies([-4,-3,-2,-1,1,2,3,4]),z=Math.random()<.5?C(k):C(0,k),r=mul(z,I);
   return {tag:'keer i',ask:'Vermenigvuldigen met i is een kwartslag draaien om 0.',big:`${cz(z)} · i = ?`,cap:['Keer i','Het punt draait een kwartslag om 0.'],
-    scene:fa=>vlak({punten:[{z,t:cz(z),kleur:fa>=2?INKT:VAK},...(fa>=2?[{z:r,t:cz(r)}]:[])],bogen:fa>=2?[{a:z,w:I,tekst:'¼'}]:[],alt:fa>=2?`${cz(z)} draait naar ${cz(r)}`:`Het punt ${cz(z)}`}),
+    scene:fa=>fa>=2?beweeg(t=>vlak({punten:[{z,t:cz(z),kleur:INKT},{z:mul(z,deelW(I,t)),t:t>=1?cz(r):''}],bogen:[{a:z,w:I,t,tekst:'¼'}],alt:`${cz(z)} draait naar ${cz(r)}`})):vlak({punten:[{z,t:cz(z)}],alt:`Het punt ${cz(z)}`}),
     steps:[{t:'Welke kant draait keer i op?',tussen:true,type:'keuze',hint:'Denk aan 1 · i = i: de 1 gaat van rechts naar boven.',
         opts:hussel([{t:'Een kwartslag linksom (tegen de klok in)',ok:true},{t:'Een kwartslag rechtsom (met de klok mee)',f:'Dat is keer −i. Bij keer i gaat 1 naar boven, naar i.'},{t:'Een halve slag',f:'Een halve slag is keer −1, dus twee keer keer i.'}]),uit:'Keer i draait een kwartslag linksom.'},
       {t:'Waar komt het punt terecht?',type:'getal',hint:ZET,velden:VELDEN(r),
@@ -450,7 +486,7 @@ const MACHT=[['1',C(1)],['i',I],['−1',C(-1)],['−i',C(0,-1)]];
 function vMacht(){
   const n=rnd(2,23),hr=Math.floor(n/4),rest=n%4;
   return {tag:'machten van i',ask:`i${sup(n)} betekent ${n} keer vermenigvuldigen met i: ${n} kwartslagen.`,big:`Hoeveel is i${sup(n)}?`,cap:['Machten van i','Vier kwartslagen is een heel rondje.'],
-    scene:fa=>machtBeeld(fa>=2?rest:null,fa>=2?`i${sup(n)} = ${MACHT[rest][0]}`:`i${sup(n)} = ?`),
+    scene:fa=>fa>=2&&rest>0?beweeg(t=>machtBeeld(rest,t>=1?`i${sup(n)} = ${MACHT[rest][0]}`:`i${sup(n)} = …`,t),900*rest):machtBeeld(fa>=2?rest:null,fa>=2?`i${sup(n)} = ${MACHT[rest][0]}`:`i${sup(n)} = ?`),
     steps:[{t:'Hoeveel kwartslagen blijven er over?',tussen:true,type:'getal',hint:`Vier kwartslagen is een heel rondje. Deel ${n} door 4. De rest telt.`,velden:[{l:'rest',a:rest}],
         diag:hr!==rest?[[hr,'Dat is het aantal hele rondjes. Hoeveel kwartslagen blijven er daarna over?']]:[],tip:`${n} : 4 = ${hr} rest ${rest}`,uit:`${n} = ${hr} × 4 + ${rest}. Er blijven ${rest} kwartslagen over.`},
       {t:`Kies de uitkomst van i${sup(n)}`,type:'keuze',hint:'0 kwartslagen: 1. 1 kwartslag: i. 2 kwartslagen: −1. 3 kwartslagen: −i.',
@@ -473,7 +509,7 @@ function vVlak(){
 function vKeerI(){
   const a=kies([-3,-2,-1,1,2,3]),b=kies([-3,-2,-1,1,2,3]),z=C(a,b),r=mul(z,I);
   return {tag:'keer i in het vlak',ask:`Vermenigvuldig ${cz(z)} met i.`,big:`${haak(z)} · i = ?`,cap:['Keer i','Elk punt draait een kwartslag linksom.'],
-    scene:fa=>vlak({punten:[{z,t:cz(z),kleur:fa>=1?INKT:VAK},...(fa>=1?[{z:r,t:fa>=2?cz(r):'?'}]:[])],bogen:fa>=1?[{a:z,w:I,tekst:'¼'}]:[],alt:fa>=2?`${cz(z)} draait naar ${cz(r)}`:`Het punt ${cz(z)}`}),
+    scene:fa=>fa>=2?beweeg(t=>vlak({punten:[{z,t:cz(z),kleur:INKT},{z:mul(z,deelW(I,t)),t:t>=1?cz(r):''}],pijlen:[{z:mul(z,deelW(I,t))}],bogen:[{a:z,w:I,t,tekst:'¼'}],alt:`${cz(z)} draait naar ${cz(r)}`})):vlak({punten:[{z,t:cz(z),kleur:fa>=1?INKT:VAK},...(fa>=1?[{z:r,t:'?'}]:[])],bogen:fa>=1?[{a:z,w:I,tekst:'¼'}]:[],alt:`Het punt ${cz(z)}`}),
     steps:[{t:'Draai het punt een kwartslag linksom',tussen:true,type:'teken',hint:'Sleep het punt. Kijk naar de lijn van 0 naar het punt: die draait een kwartslag tegen de klok in.',
         tk:{start:[a,b],doel:[r.re,r.im]},beeld:([x,y])=>vlak({punten:[{z,t:cz(z),kleur:INKT}],handle:[x,y],alt:`Draai ${cz(z)} een kwartslag linksom`}),
         fout:([x,y])=>x===b&&y===-a?'Dat is rechtsom. Keer i draait tegen de klok in.':x===-a&&y===-b?'Dat is een halve slag. Keer i is maar een kwartslag.':'Het punt blijft even ver van 0. De lijn van 0 naar het punt draait 90°.',uit:`Na een kwartslag ligt het punt op ${cz(r)}.`},
@@ -487,7 +523,7 @@ function vEenPlusI(){
   let a=rnd(-2,2),b=rnd(-2,2);if(!a&&!b)a=1;if(Math.random()<.2){a=1;b=1;}
   const z=C(a,b),iz=mul(z,I),r=mul(z,EPI);
   return {tag:'keer 1 + i',ask:'Vermenigvuldigen met 1 + i draait én rekt.',big:`${haak(z)} · (1 + i) = ?`,cap:['Keer 1 + i','Draaien en rekken tegelijk.'],
-    scene:fa=>vlak({punten:[{z,t:cz(z),kleur:fa>=2?INKT:VAK},...(fa>=2?[{z:r,t:cz(r)}]:[])],bogen:fa>=2?[{a:z,w:EPI,tekst:'45°'}]:[],alt:fa>=2?`${cz(z)} draait 45° en rekt naar ${cz(r)}`:`Het punt ${cz(z)}`}),
+    scene:fa=>fa>=2?beweeg(t=>vlak({punten:[{z,t:cz(z),kleur:INKT},{z:mul(z,deelW(EPI,t)),t:t>=1?cz(r):''}],pijlen:[{z:mul(z,deelW(EPI,t))}],bogen:[{a:z,w:EPI,t,tekst:'45°'}],alt:`${cz(z)} draait 45° en rekt naar ${cz(r)}`})):vlak({punten:[{z,t:cz(z)}],alt:`Het punt ${cz(z)}`}),
     steps:[{t:'Wat doet keer (1 + i)?',tussen:true,type:'keuze',hint:'Het punt 1 + i ligt 45° boven de reële as, op afstand √2 ≈ 1,41 van 0.',
         opts:hussel([{t:'Draaien over 45° en rekken met factor 1,41',ok:true},{t:'Een kwartslag draaien',f:'Een kwartslag is keer i. 1 + i ligt maar half zo hoog gedraaid.'},{t:'Rekken met factor 2, zonder draaien',f:'1 + i ligt niet op de reële as, dus het draait wel.'},{t:'Draaien over 45°, zonder rekken',f:'1 + i ligt verder dan 1 van 0: √(1² + 1²) ≈ 1,41.'}]),uit:'Keer (1 + i) draait 45° linksom en rekt met factor √2 ≈ 1,41.'},
       {t:'Reken de uitkomst uit',type:'getal',hint:`(1 + i) · z = z + i · z. Je weet: i · ${haak(z)} = ${cz(iz)}. Tel ${haak(z)} en ${haak(iz)} op.`,velden:VELDEN(r),
@@ -574,22 +610,22 @@ function vermenigvuldig(){
 /* ---------- Uitleg ---------- */
 const WALKS=[
   {n:'Wat is i?',s:[
-    {t:'Keer 2',p:'Vermenigvuldig je alle getallen met 2, dan komt elk getal <b>twee keer zo ver</b> van 0. 1 gaat naar 2 en −2 gaat naar −4. <b>0 blijft staan.</b> De getallenlijn rekt uit.',sc:()=>vlak({T:C(2),spook:C(1),bogen:[{a:C(1),w:C(2)}],kop:'1 × 2 = 2',alt:'De getallenlijn rekt uit: 1 gaat naar 2'})},
-    {t:'Keer ½',p:'Keer ½ werkt andersom: elk getal komt <b>half zo ver</b> van 0. De getallenlijn krimpt. 0 blijft weer staan.',sc:()=>vlak({T:C(.5),spook:C(1),bogen:[{a:C(4),w:C(.5)}],kop:'4 × ½ = 2',alt:'De getallenlijn krimpt: 4 gaat naar 2'})},
-    {t:'Keer −1',p:'Keer −1 maakt van 1 het getal −1, en van 3 het getal −3. Je kunt dat zien als een <b>halve slag</b> om 0: de hele lijn draait om. De afstand tot 0 blijft gelijk.',sc:()=>vlak({T:C(-1),spook:C(1),bogen:[{a:C(1),w:C(-1)},{a:C(3),w:C(-1),tekst:'½ slag'}],kop:'1 × (−1) = −1',alt:'De getallenlijn draait een halve slag: 1 gaat naar −1'})},
+    {t:'Keer 2',p:'Vermenigvuldig je alle getallen met 2, dan komt elk getal <b>twee keer zo ver</b> van 0. 1 gaat naar 2 en −2 gaat naar −4. <b>0 blijft staan.</b> De getallenlijn rekt uit.',sc:()=>beweeg(t=>vlak({T:deelW(C(2),t),spook:C(1),bogen:[{a:C(1),w:C(2),t}],kop:'1 × 2 = 2',alt:'De getallenlijn rekt uit: 1 gaat naar 2'}))},
+    {t:'Keer ½',p:'Keer ½ werkt andersom: elk getal komt <b>half zo ver</b> van 0. De getallenlijn krimpt. 0 blijft weer staan.',sc:()=>beweeg(t=>vlak({T:deelW(C(.5),t),spook:C(1),bogen:[{a:C(4),w:C(.5),t}],kop:'4 × ½ = 2',alt:'De getallenlijn krimpt: 4 gaat naar 2'}))},
+    {t:'Keer −1',p:'Keer −1 maakt van 1 het getal −1, en van 3 het getal −3. Je kunt dat zien als een <b>halve slag</b> om 0: de hele lijn draait om. De afstand tot 0 blijft gelijk.',sc:()=>beweeg(t=>vlak({T:deelW(C(-1),t),spook:C(1),bogen:[{a:C(1),w:C(-1),t},{a:C(3),w:C(-1),t,tekst:'½ slag'}],kop:'1 × (−1) = −1',alt:'De getallenlijn draait een halve slag: 1 gaat naar −1'}),2200)},
     {t:'Wat keer zichzelf is −1?',p:'We zoeken een getal dat je <b>twee keer</b> doet en dat dan een halve slag geeft. Twee keer hetzelfde, samen een halve slag. Dat is twee keer een <b>kwartslag</b>!',sc:()=>vlak({T:C(1),bogen:[{a:C(1),w:I,stippel:true,tekst:'¼'},{a:I,w:I,stippel:true,tekst:'¼'}],kop:'? × ? = −1',alt:'Twee kwartslagen van 1 via boven naar −1'})},
-    {t:'Een kwartslag: i',p:'Draai de getallenlijn een <b>kwartslag linksom</b> (tegen de klok in). De 1 komt recht boven 0. Dat punt heet <b>i</b>. Vermenigvuldigen met i is dus een kwartslag draaien.',sc:()=>vlak({T:I,spook:C(1),bogen:[{a:C(1),w:I},{a:C(3),w:I,tekst:'¼ slag'}],kop:'1 × i = i',alt:'De getallenlijn draait een kwartslag: 1 gaat naar i'})},
-    {t:'i × i = −1',p:'Doe het nog een keer. Na twee kwartslagen ligt de 1 op −1. Dus <b>i × i = −1</b>, ofwel <b>i² = −1</b>. Het getal i heet het <b>imaginaire</b> getal: het denkbeeldige getal.',sc:()=>vlak({T:C(-1),spook:I,bogen:[{a:C(1),w:I,tekst:'¼'},{a:I,w:I,tekst:'¼'}],kop:'i × i = −1',alt:'Twee kwartslagen: 1 gaat via i naar −1'})}]},
+    {t:'Een kwartslag: i',p:'Draai de getallenlijn een <b>kwartslag linksom</b> (tegen de klok in). De 1 komt recht boven 0. Dat punt heet <b>i</b>. Vermenigvuldigen met i is dus een kwartslag draaien.',sc:()=>beweeg(t=>vlak({T:deelW(I,t),spook:C(1),bogen:[{a:C(1),w:I,t},{a:C(3),w:I,t,tekst:'¼ slag'}],kop:'1 × i = i',alt:'De getallenlijn draait een kwartslag: 1 gaat naar i'}))},
+    {t:'i × i = −1',p:'Doe het nog een keer. Na twee kwartslagen ligt de 1 op −1. Dus <b>i × i = −1</b>, ofwel <b>i² = −1</b>. Het getal i heet het <b>imaginaire</b> getal: het denkbeeldige getal.',sc:()=>beweeg(t=>vlak({T:mul(I,deelW(I,t)),spook:I,bogen:[{a:C(1),w:I,tekst:'¼'},{a:I,w:I,t,tekst:'¼'}],kop:'i × i = −1',alt:'Twee kwartslagen: 1 gaat via i naar −1'}))}]},
   {n:'Het complexe vlak',s:[
     {t:'Elk punt is een getal',p:'De getallenlijn kan nu draaien. Daarom gebruiken we het <b>hele vlak</b>. Naar rechts staan de gewone getallen: de <b>reële</b> getallen. Omhoog staan i, 2i, 3i: de <b>imaginaire</b> getallen.',sc:()=>vlak({raster:C(1),punten:[{z:C(1),t:'1'},{z:I,t:'i'},{z:C(0,2),t:'2i'},{z:C(3),t:'3'}],alt:'Het vlak met de punten 1, 3, i en 2i'})},
     {t:'Het getal a + bi',p:'Het punt 3 + 2i ligt 3 naar rechts en 2 omhoog. 3 is het <b>reële deel</b>. 2 is het <b>imaginaire deel</b>. Zo\'n getal heet een <b>complex getal</b>.',sc:()=>vlak({punten:[{z:C(3,2),t:'3 + 2i',hulp:true},{z:C(-2,-1),t:'−2 − i',hulp:true,links:true}],alt:'De punten 3 + 2i en −2 − i'})},
-    {t:'Keer i draait elk punt',p:'(3 + 2i) · i = 3i + 2i². Omdat i² = −1 is dat 3i − 2 = <b>−2 + 3i</b>. In het beeld zie je hetzelfde: het punt draait een <b>kwartslag</b> om 0.',sc:()=>vlak({punten:[{z:C(3,2),t:'3 + 2i',kleur:INKT},{z:C(-2,3),t:'−2 + 3i',links:true}],bogen:[{a:C(3,2),w:I,tekst:'¼'}],alt:'3 + 2i draait een kwartslag naar −2 + 3i'})},
-    {t:'Keer 1 + i',p:'Keer 1 + i draait elk punt <b>45°</b> en zet het <b>1,41 keer</b> zo ver van 0. Waarom 1,41? Het punt 1 + i ligt op afstand √(1² + 1²) = √2 ≈ 1,41 van 0.',sc:()=>vlak({T:EPI,spook:C(1),bogen:[{a:C(1),w:EPI,tekst:'45°'}],kop:'1 × (1 + i) = 1 + i',alt:'De getallenlijn draait 45° en rekt: 1 gaat naar 1 + i'})},
-    {t:'Nog een keer keer 1 + i',p:'(1 + i)(1 + i) = 1 + i + i + i² = 1 + 2i − 1 = <b>2i</b>. Klopt dat met het beeld? Twee keer 45° is 90°, en 1,41 × 1,41 = 2. Ja: de 1 ligt nu op 2i.',sc:()=>vlak({T:C(0,2),spook:EPI,bogen:[{a:EPI,w:EPI,tekst:'45°'}],kop:'(1 + i) × (1 + i) = 2i',alt:'Nog een keer 45° en rekken: 1 + i gaat naar 2i'})},
-    {t:'Rekken en draaien',p:'Een positief getal <b>rekt</b> of krimpt. −1 draait een <b>halve slag</b>. i draait een <b>kwartslag</b>. Elk ander complex getal doet allebei: <b>draaien én rekken</b>.',sc:()=>vlak({raster:EPI,T:EPI,alt:'Het hele vlak gedraaid over 45° en uitgerekt'})}]},
+    {t:'Keer i draait elk punt',p:'(3 + 2i) · i = 3i + 2i². Omdat i² = −1 is dat 3i − 2 = <b>−2 + 3i</b>. In het beeld zie je hetzelfde: het punt draait een <b>kwartslag</b> om 0.',sc:()=>beweeg(t=>vlak({punten:[{z:C(3,2),t:'3 + 2i',kleur:INKT},{z:mul(C(3,2),deelW(I,t)),t:t>=1?'−2 + 3i':'',links:true}],pijlen:[{z:mul(C(3,2),deelW(I,t))}],bogen:[{a:C(3,2),w:I,t,tekst:'¼'}],alt:'3 + 2i draait een kwartslag naar −2 + 3i'}))},
+    {t:'Keer 1 + i',p:'Keer 1 + i draait elk punt <b>45°</b> en zet het <b>1,41 keer</b> zo ver van 0. Waarom 1,41? Het punt 1 + i ligt op afstand √(1² + 1²) = √2 ≈ 1,41 van 0.',sc:()=>beweeg(t=>vlak({T:deelW(EPI,t),spook:C(1),bogen:[{a:C(1),w:EPI,t,tekst:'45°'}],kop:'1 × (1 + i) = 1 + i',alt:'De getallenlijn draait 45° en rekt: 1 gaat naar 1 + i'}))},
+    {t:'Nog een keer keer 1 + i',p:'(1 + i)(1 + i) = 1 + i + i + i² = 1 + 2i − 1 = <b>2i</b>. Klopt dat met het beeld? Twee keer 45° is 90°, en 1,41 × 1,41 = 2. Ja: de 1 ligt nu op 2i.',sc:()=>beweeg(t=>vlak({T:mul(EPI,deelW(EPI,t)),spook:EPI,bogen:[{a:EPI,w:EPI,t,tekst:'45°'}],kop:'(1 + i) × (1 + i) = 2i',alt:'Nog een keer 45° en rekken: 1 + i gaat naar 2i'}))},
+    {t:'Rekken en draaien',p:'Een positief getal <b>rekt</b> of krimpt. −1 draait een <b>halve slag</b>. i draait een <b>kwartslag</b>. Elk ander complex getal doet allebei: <b>draaien én rekken</b>.',sc:()=>beweeg(t=>vlak({raster:deelW(EPI,t),T:deelW(EPI,t),alt:'Het hele vlak draait 45° en rekt uit'}),2400)}]},
   {n:'Machten van i',s:[
-    {t:'Vier kwartslagen',p:'i¹ = i, i² = −1, i³ = −i en i⁴ = 1. Na <b>vier kwartslagen</b> ben je weer rond. i⁰ = 1: nul keer draaien.',sc:()=>machtBeeld(4,'i⁴ = 1')},
-    {t:'Een grote macht',p:'Voorbeeld: i¹⁰. Deel 10 door 4: dat is 2 hele rondjes, <b>rest 2</b>. Hele rondjes doen niets. Dus i¹⁰ = i² = <b>−1</b>.',sc:()=>machtBeeld(2,'i¹⁰ = i² = −1')}]}
+    {t:'Vier kwartslagen',p:'i¹ = i, i² = −1, i³ = −i en i⁴ = 1. Na <b>vier kwartslagen</b> ben je weer rond. i⁰ = 1: nul keer draaien.',sc:()=>beweeg(t=>machtBeeld(4,'i⁴ = 1',t),3600)},
+    {t:'Een grote macht',p:'Voorbeeld: i¹⁰. Deel 10 door 4: dat is 2 hele rondjes, <b>rest 2</b>. Hele rondjes doen niets. Dus i¹⁰ = i² = <b>−1</b>.',sc:()=>beweeg(t=>machtBeeld(2,'i¹⁰ = i² = −1',t),1800)}]}
 ];
 
 const LAB={id:'imaginaire-getallen',titel:'Imaginaire getallen',LEVELS,startBeeld,startCap:'Imaginaire getallen',WALKS,renderVrij,
