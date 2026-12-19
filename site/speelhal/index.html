@@ -72,6 +72,11 @@
   @keyframes knipper { 50% { opacity: .25; } }
 
   main { max-width: 1240px; margin: 0 auto; padding: 18px 16px 40px; }
+  .filter { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0 0 22px; }
+  .filter button { font: 400 10px/1.4 var(--pixel); color: var(--tekst); background: transparent; border: 2px solid #3a3160;
+                   border-radius: 999px; min-height: 44px; padding: 8px 14px; cursor: pointer; }
+  .filter button[aria-pressed="true"] { border-color: var(--geel); color: var(--geel); box-shadow: 0 0 10px rgba(255,225,77,.35); }
+  .filter button:hover { border-color: var(--cyaan); }
   .hal { list-style: none; margin: 0; padding: 0; display: grid; gap: 26px;
          grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr)); }
 
@@ -81,6 +86,7 @@
           border-radius: 18px 18px 8px 8px; padding: 0 14px 16px;
           box-shadow: 0 0 14px color-mix(in srgb, var(--neon) 55%, transparent), inset 0 0 22px rgba(0,0,0,.6); }
   .kast.binnenkort { --neon: #5b6480; box-shadow: none; }
+  .kast[hidden] { display: none; }
   .marquee { margin: 0 -14px; padding: 14px 10px; border-bottom: 3px solid var(--neon); border-radius: 14px 14px 0 0;
              background: linear-gradient(180deg, color-mix(in srgb, var(--neon) 30%, #000), #120d26); text-align: center; }
   .marquee h2 { margin: 0; font: 400 15px/1.5 var(--pixel); color: #fff;
@@ -95,6 +101,12 @@
                    font: 400 11px/1.4 var(--pixel); color: var(--geel); }
   .vak { font-size: 15px; color: var(--zacht); margin: 2px 4px 6px; }
   .uitleg { margin: 0 4px 10px; font-size: 16px; }
+  .leer { margin: 0 4px 12px; padding: 8px 10px; border-radius: 8px; background: rgba(62,232,255,.07); border-left: 3px solid var(--neon); }
+  .leer span { display: block; font: 400 9px/1.6 var(--pixel); color: var(--zacht); margin-bottom: 2px; }
+  .leer ul { list-style: none; margin: 0; padding: 0; }
+  .leer a { display: inline-flex; align-items: center; min-height: 32px; color: #fff; font-size: 15px; text-decoration-color: var(--neon); text-underline-offset: 3px; }
+  .leer a::before { content: '▸'; color: var(--neon); margin-right: 6px; }
+  .leer a:hover { color: var(--geel); }
   .score { margin: 0 4px 10px; font-size: 15px; color: var(--groen); min-height: 1.5em; }
   .paneel { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: auto;
             padding: 10px 8px 0; border-top: 2px dashed #3a3160; }
@@ -136,6 +148,7 @@
 </header>
 
 <main>
+  <div class="filter" id="filter" role="group" aria-label="Kies een vak"></div>
   <ul class="hal" id="hal"></ul>
 </main>
 
@@ -164,37 +177,37 @@
 
   /* De kasten. Een spel zonder 'pad' staat er als "binnenkort". */
   const KASTEN = [
-    { id: 'outlabrun', titel: 'OUTLABRUN', vak: 'Racespel · alle NaSk', neon: 'var(--oranje)', pad: 'outlabrun/',
+    { id: 'outlabrun', leer: [['Oefentoetsen NaSk', 'toetslab/']], titel: 'OUTLABRUN', vak: 'Racespel · alle NaSk', neon: 'var(--oranje)', pad: 'outlabrun/',
       uitleg: 'Scheur in je rode cabrio door 15 etappes. Kies je route en stuur door de poort met het goede antwoord.', demo: 'weg' },
-    { id: 'deeltjesstorm', titel: 'DEELTJESSTORM', vak: 'Scheikunde · schietspel', neon: 'var(--cyaan)', pad: '../deeltjesstorm/',
+    { id: 'deeltjesstorm', leer: [['Atomen en ionen', 'scheikunde/deeltjeslab.html'], ['Zouten', 'scheikunde/zouten/']], titel: 'DEELTJESSTORM', vak: 'Scheikunde · schietspel', neon: 'var(--cyaan)', pad: '../deeltjesstorm/',
       uitleg: 'Jij bent een atoom tussen moleculen en ionen. Wissel van lading en overleef negen werelden.', demo: 'storm' },
-    { id: 'elementenbreker', titel: 'ELEMENTENBREKER', vak: 'Scheikunde · periodiek systeem', neon: 'var(--geel)', pad: 'elementenbreker/',
+    { id: 'elementenbreker', leer: [['Periodiek systeem', 'scheikunde/periodiek-systeem/index.html'], ['Atomen en ionen', 'scheikunde/deeltjeslab.html']], titel: 'ELEMENTENBREKER', vak: 'Scheikunde · periodiek systeem', neon: 'var(--geel)', pad: 'elementenbreker/',
       uitleg: 'Breek het periodiek systeem af, element voor element. Edelgassen zijn taai. Pak de power-ups!', icoon: 'breker', demo: 'breker' },
-    { id: 'doorgeslikt', titel: 'DOORGESLIKT', vak: 'Biologie · spijsvertering', neon: 'var(--groen)', pad: 'doorgeslikt/',
+    { id: 'doorgeslikt', leer: [['Spijsvertering', 'biologie/spijsvertering/spijsverteringslab.html']], titel: 'DOORGESLIKT', vak: 'Biologie · spijsvertering', neon: 'var(--groen)', pad: 'doorgeslikt/',
       uitleg: 'Kom heel door het spijsverteringskanaal. Bescherm je koolhydraten, eiwitten en vetten op de juiste plek.', icoon: 'darm', demo: 'darm' },
-    { id: 'brug-onder-vuur', titel: 'BRUG ONDER VUUR', vak: 'Natuurkunde · constructies', neon: 'var(--oranje)', pad: 'brug-onder-vuur/',
+    { id: 'brug-onder-vuur', leer: [['Bruggen en constructies', 'natuurkunde/constructielab/']], titel: 'BRUG ONDER VUUR', vak: 'Natuurkunde · constructies', neon: 'var(--oranje)', pad: 'brug-onder-vuur/',
       uitleg: 'Houd je brug overeind terwijl het verkeer steeds zwaarder wordt. Trek en druk beslissen.', icoon: 'brug', demo: 'brug' },
-    { id: 'kwantumsprong', titel: 'KWANTUMSPRONG', vak: 'Natuurkunde · quantumwereld', neon: 'var(--paars)', pad: 'kwantumsprong/',
+    { id: 'kwantumsprong', leer: [['Spectrum van waterstof', 'natuurkunde/spectrumlab/'], ['Quantummechanica', 'natuurkunde/quantummechanicalab.html']], titel: 'KWANTUMSPRONG', vak: 'Natuurkunde · quantumwereld', neon: 'var(--paars)', pad: 'kwantumsprong/',
       uitleg: 'Jij bent een elektron. Vang alleen fotonen met precies de juiste energie.', icoon: 'niveaus', demo: 'niveaus' },
-    { id: 'zoutentetris', titel: 'ZOUTENTETRIS', vak: 'Scheikunde · zouten', neon: 'var(--paars)', pad: 'zoutentetris/',
+    { id: 'zoutentetris', leer: [['Zouten', 'scheikunde/zouten/'], ['Formules en namen', 'scheikunde/formulelab.html']], titel: 'ZOUTENTETRIS', vak: 'Scheikunde · zouten', neon: 'var(--paars)', pad: 'zoutentetris/',
       uitleg: 'Stapel ionen tot neutrale zouten. Leer ionnamen, ladingen en verhoudingsformules.', icoon: 'tetris', demo: 'tetris' },
-    { id: 'bloedbaan-pac', titel: 'BLOEDBAAN-PAC', vak: 'Biologie · bloedsomloop', neon: 'var(--roze)', pad: 'bloedbaan-pac/',
+    { id: 'bloedbaan-pac', leer: [['Hart en bloedsomloop', 'biologie/bloedsomloop/bloedsomlooplab.html']], titel: 'BLOEDBAAN-PAC', vak: 'Biologie · bloedsomloop', neon: 'var(--roze)', pad: 'bloedbaan-pac/',
       uitleg: 'Breng als rode bloedcel zuurstof van de longen naar de organen. Ontwijk de bacteriën!', icoon: 'pac', demo: 'pac' },
-    { id: 'lichtpong', titel: 'LICHTPONG', vak: 'Natuurkunde · licht', neon: 'var(--cyaan)', pad: 'lichtpong/',
+    { id: 'lichtpong', leer: [['Reflections', 'natuurkunde/reflections.html'], ['Lenzen', 'natuurkunde/lenzenlab/index.html']], titel: 'LICHTPONG', vak: 'Natuurkunde · licht', neon: 'var(--cyaan)', pad: 'lichtpong/',
       uitleg: 'Pong met een lichtstraal. Kantel je spiegel: hoek van inval = hoek van terugkaatsing.', icoon: 'pong', demo: 'pong' },
-    { id: 'grafiekpiloot', titel: 'GRAFIEKPILOOT', vak: 'Wiskunde · functies', neon: 'var(--cyaan)', pad: 'grafiekpiloot/',
+    { id: 'grafiekpiloot', leer: [['Formules en lineaire verbanden', 'rekenen/formules.html'], ['Parabolen', 'wiskunde/parabolenlab.html']], titel: 'GRAFIEKPILOOT', vak: 'Wiskunde · functies', neon: 'var(--cyaan)', pad: 'grafiekpiloot/',
       uitleg: 'Je vliegroute is je grafiek. Stel de formule in en vlieg door alle poorten.', icoon: 'parabool', demo: 'parabool' },
-    { id: 'de-grote-race', titel: 'DE GROTE RACE', vak: 'Biologie · voortplanting', neon: 'var(--roze)', pad: 'de-grote-race/',
+    { id: 'de-grote-race', leer: [['Voortplanting', 'biologie/voortplanting/voortplantingslab.html']], titel: 'DE GROTE RACE', vak: 'Biologie · voortplanting', neon: 'var(--roze)', pad: 'de-grote-race/',
       uitleg: 'Een race naar de eicel. Zoek de juiste eileider, en wie weet is er niet eens een eicel.', icoon: 'race', demo: 'race' },
-    { id: 'reactie-rush', titel: 'REACTIE RUSH', vak: 'Scheikunde · reactievergelijkingen', neon: 'var(--oranje)', pad: 'reactie-rush/',
+    { id: 'reactie-rush', leer: [['Reactievergelijkingen', 'scheikunde/reactielab.html']], titel: 'REACTIE RUSH', vak: 'Scheikunde · reactievergelijkingen', neon: 'var(--oranje)', pad: 'reactie-rush/',
       uitleg: 'Vang moleculen en maak de reactie kloppend. Geen atoom mag verdwijnen!', icoon: 'reactie', demo: 'reactie' },
-    { id: 'breukenbouwer', titel: 'BREUKENBOUWER', vak: 'Rekenen · breuken', neon: 'var(--groen)', pad: 'breukenbouwer/',
+    { id: 'breukenbouwer', leer: [['Breuken', 'rekenen/breuken.html'], ['Rekenen met breuken', 'rekenen/rekenen-met-breuken.html']], titel: 'BREUKENBOUWER', vak: 'Rekenen · breuken', neon: 'var(--groen)', pad: 'breukenbouwer/',
       uitleg: 'Vallende breukblokken verdwijnen als ze samen precies één geheel vormen. Ook met kommagetallen en procenten.', icoon: 'breuk', demo: 'breuk' },
-    { id: 'schakelpuzzel', titel: 'SCHAKELPUZZEL', vak: 'Natuurkunde · schakelingen', neon: 'var(--geel)', pad: 'schakelpuzzel/',
+    { id: 'schakelpuzzel', leer: [['Schakelingen bouwen', 'natuurkunde/schakelingenlab/schakelingenlab.html']], titel: 'SCHAKELPUZZEL', vak: 'Natuurkunde · schakelingen', neon: 'var(--geel)', pad: 'schakelpuzzel/',
       uitleg: 'Puzzelkamers vol draden, schakelaars en lampjes. Sluit de kring en de deur gaat open.', icoon: 'schakel', demo: 'schakel' },
-    { id: 'scheidingsfabriek', titel: 'SCHEIDINGSFABRIEK', vak: 'Scheikunde · scheidingsmethoden', neon: 'var(--cyaan)', pad: 'scheidingsfabriek/',
+    { id: 'scheidingsfabriek', leer: [['Scheidingsmethoden', 'scheikunde/scheidingslab.html']], titel: 'SCHEIDINGSFABRIEK', vak: 'Scheikunde · scheidingsmethoden', neon: 'var(--cyaan)', pad: 'scheidingsfabriek/',
       uitleg: 'Mengsels op de lopende band. Filtreren, indampen of destilleren? Stuur elk mengsel naar de juiste machine.', icoon: 'fabriek', demo: 'fabriek' },
-    { id: 'vervoegingsinvasie', titel: 'VERVOEGINGSINVASIE', vak: 'Frans · Duits · Engels', neon: 'var(--roze)', pad: 'vervoegingsinvasie/',
+    { id: 'vervoegingsinvasie', leer: [['Frans: werkwoorden op -er', 'frans/grammatica/werkwoorden-er.html'], ['Duits: Präsens', 'duits/grammatica/praesens.html'], ['Engels: past simple', 'engels/grammatica/past-simple-onregelmatig.html']], titel: 'VERVOEGINGSINVASIE', vak: 'Frans · Duits · Engels', neon: 'var(--roze)', pad: 'vervoegingsinvasie/',
       uitleg: 'Werkwoorden vallen aan! Typ of kies de juiste vorm en schiet ze neer. Être, haben, went …', icoon: 'invasie', demo: 'invasie' }
   ];
 
@@ -244,9 +257,32 @@
       <div class="scherm">${scherm}</div>
       <p class="vak">${k.vak}</p>
       <p class="uitleg">${k.uitleg}</p>
+      ${k.leer ? `<div class="leer"><span>Leer het in Oefenlab</span><ul>${k.leer.map(([t, u]) => `<li><a href="../${u}">${t}</a></li>`).join('')}</ul></div>` : ''}
       <p class="score">${scoreRegel(k)}</p>
       <div class="paneel"><span class="stuur" aria-hidden="true"><b></b><i></i><i></i></span>${knop}</div>`;
+    li.dataset.cat = categorie(k.vak);
     hal.appendChild(li);
+  });
+
+  /* ---------- Filter per vak ---------- */
+  function categorie(vak) {
+    const v = vak.toLowerCase();
+    if (v.startsWith('scheikunde')) return 'scheikunde';
+    if (v.startsWith('natuurkunde')) return 'natuurkunde';
+    if (v.startsWith('biologie')) return 'biologie';
+    if (v.startsWith('wiskunde') || v.startsWith('rekenen')) return 'rekenen';
+    if (/frans|duits|engels|nederlands/.test(v)) return 'talen';
+    return 'mix';
+  }
+  const CATS = [['alles', 'Alles'], ['scheikunde', 'Scheikunde'], ['natuurkunde', 'Natuurkunde'], ['biologie', 'Biologie'], ['rekenen', 'Rekenen en wiskunde'], ['talen', 'Talen']];
+  const filter = document.getElementById('filter');
+  CATS.filter(([c]) => c === 'alles' || KASTEN.some(k => categorie(k.vak) === c)).forEach(([c, naam]) => {
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = naam; b.dataset.cat = c; b.setAttribute('aria-pressed', String(c === 'alles'));
+    b.onclick = () => {
+      filter.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+      hal.querySelectorAll('.kast').forEach(li => { li.hidden = !(c === 'alles' || li.dataset.cat === c || li.dataset.cat === 'mix'); });
+    };
+    filter.appendChild(b);
   });
 
   /* ---------- Demo op het scherm (attract mode) ---------- */
