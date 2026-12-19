@@ -191,24 +191,139 @@
   const RICHT = MD.RICHT;
   const isRetro = () => M.isRetro();
 
+  /* ---------- Modern met beelden (goedgekeurde beeldronde #1901) ----------
+     Vloer, muur, batterij, lamp met fitting, schroefblokjes, monteur en rolluik komen uit beelden/.
+     Draden (koper), stroom, open uiteinden, schakelaarstand, lamp aan/uit, deur open/dicht en tekst tekent het spel.
+     Ontbreekt een beeld of staat Retro aan, dan tekent het spel alles zoals eerder. */
+  const SPB = window.SP_BEELDEN || null, spCache = {};
+  const BEELDEN = ['vloer', 'muur', 'batterij', 'lamp', 'blok', 'monteur', 'rolluik'];
+  function spBeeld(b) {
+    if (!spCache[b]) { const im = new Image(); im.onerror = () => { im.fout = true; }; im.src = 'beelden/' + b + '.webp'; spCache[b] = im; }
+    const im = spCache[b]; return im.complete && !im.fout && im.naturalWidth > 0 ? im : null;
+  }
+  if (SPB) BEELDEN.forEach(spBeeld);
+  const metBeelden = () => !!SPB && !isRetro() && BEELDEN.every(spBeeld);
+  const TEGEN = { N: 'S', S: 'N', E: 'W', W: 'E' }, HOEK = { E: 0, S: Math.PI / 2, W: Math.PI, N: -Math.PI / 2 };
+  function koper(x1, y1, x2, y2, kl) {
+    const aan = kl !== '#56608a';
+    g.lineCap = 'round';
+    if (aan) { g.save(); g.globalAlpha = 0.5; g.strokeStyle = kl; g.lineWidth = T * 0.3; g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke(); g.restore(); }
+    g.strokeStyle = '#1a0f0a'; g.lineWidth = T * 0.19; g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke();
+    g.strokeStyle = kl === '#ff4a4a' ? '#d8443a' : '#c8743a'; g.lineWidth = T * 0.12; g.stroke();
+    const dx = x2 - x1, dy = y2 - y1, l = Math.hypot(dx, dy) || 1, nx = -dy / l * T * 0.025, ny = dx / l * T * 0.025;
+    g.strokeStyle = '#f6c08a'; g.lineWidth = Math.max(1, T * 0.03); g.beginPath(); g.moveTo(x1 - nx, y1 - ny); g.lineTo(x2 - nx, y2 - ny); g.stroke();
+  }
+  function verbonden(o, a) {
+    const [dx, dy] = RICHT[a], n = S.st.comps.find(c => c !== o && c.x === o.x + dx && c.y === o.y + dy);
+    return !!(n && n.arms.includes(TEGEN[a]));
+  }
+  function openEind(x, y, a) {   // open uiteinde: koperen dop en gele haken eromheen (vorm én kleur)
+    M.bol(g, x, y, T * 0.08, '#e08a48');
+    const r = T * 0.2, l = T * 0.08; g.strokeStyle = '#ffe14d'; g.lineWidth = Math.max(2, T * 0.035); g.lineCap = 'butt'; g.beginPath();
+    [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sy]) => { g.moveTo(x + sx * r, y + sy * (r - l)); g.lineTo(x + sx * r, y + sy * r); g.lineTo(x + sx * (r - l), y + sy * r); });
+    g.stroke();
+  }
+  function blokje(x, y, z) { const im = spBeeld('blok'), s = T * (z || 0.3); g.drawImage(im, x - s / 2, y - s / 2 * im.height / im.width, s, s * im.height / im.width); }
+  function onderdeelBeeld(o) {
+    const px = OX + o.vx * T, py = OY + o.vy * T, cx = px + T / 2, cy = py + T / 2;
+    const rust = o.x === o.vx && o.y === o.vy;
+    if (o.los) {   // duwbaar draadstuk: verhoogde plaat met schaduw, koper op schroefblokjes
+      g.fillStyle = 'rgba(0,0,0,.45)'; g.fillRect(px + T * 0.1, py + T * 0.14, T * 0.86, T * 0.86);
+      g.drawImage(spBeeld('vloer'), px + T * 0.04, py + T * 0.02, T * 0.9, T * 0.9);
+      g.fillStyle = 'rgba(255,255,255,.12)'; g.fillRect(px + T * 0.04, py + T * 0.02, T * 0.9, T * 0.9);
+      g.strokeStyle = '#ffe14d'; g.lineWidth = Math.max(2, T * 0.03); g.setLineDash([T * 0.1, T * 0.07]); g.strokeRect(px + T * 0.06, py + T * 0.04, T * 0.86, T * 0.86); g.setLineDash([]);
+    }
+    const body = { draad: 0, bat: 0.42, lamp: 0, sch: 0.28, in: 0.3, poort: 0.3 }[o.t] * T;
+    o.arms.forEach(a => {
+      const [dx, dy] = RICHT[a], kl = armKleur(o, a);
+      let van = body;
+      if (o.t === 'lamp') van = SPB.lamp.aansluiting / SPB.lamp.h * T * 0.92;
+      koper(cx + dx * van, cy + dy * van, cx + dx * T / 2, cy + dy * T / 2, kl);
+      if (o.los && o.t === 'draad') blokje(cx + dx * T * 0.3, cy + dy * T * 0.3, 0.26);
+      stippen(o, a, cx, cy, body);
+      if (rust && !verbonden(o, a)) openEind(cx + dx * T * 0.44, cy + dy * T * 0.44, a);
+    });
+    if (o.t === 'draad') M.bol(g, cx, cy, Math.max(3, T * 0.085), '#c8743a');
+    if (o.t === 'bat') {
+      const im = spBeeld('batterij'), w = T * 0.86, h = w * im.height / im.width;
+      g.save(); g.translate(cx, cy); g.rotate(HOEK[o.plus]); g.drawImage(im, -w / 2, -h / 2, w, h); g.restore();
+      const [mx, my] = RICHT[TEGEN[o.plus]];
+      g.font = `700 ${Math.round(T * 0.26)}px "Atkinson Hyperlegible", sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.fillStyle = '#fff'; g.fillText('−', cx + mx * w * 0.2, cy + my * w * 0.2); g.textBaseline = 'alphabetic';
+    }
+    if (o.t === 'lamp') lampBeeld(o, cx, cy);
+    if (o.t === 'sch') {
+      const lig = o.arms.includes('E'), [ax, ay] = lig ? [1, 0] : [0, 1], s = T * 0.28;
+      const x1 = cx - ax * s, y1 = cy - ay * s, x2 = cx + ax * s, y2 = cy + ay * s, kl = o.dicht && o.I > 0.01 ? '#7df9ff' : '#56608a';
+      if (o.dicht) koper(x1, y1, x2, y2, kl);
+      else { const h = 0.6, ex = x1 + (ax * Math.cos(h) + ay * Math.sin(h)) * 2 * s, ey = y1 + (ay * Math.cos(h) - ax * Math.sin(h)) * 2 * s; koper(x1, y1, ex, ey, kl); }
+      blokje(x1, y1); blokje(x2, y2);
+      g.fillStyle = o.dicht ? '#5dff8f' : '#ffb35a'; g.font = `700 ${Math.round(T * 0.19)}px "Atkinson Hyperlegible", sans-serif`; g.textAlign = 'center';
+      g.lineWidth = 3; g.strokeStyle = 'rgba(7,6,15,.9)'; g.strokeText(o.dicht ? 'DICHT' : 'OPEN', cx, cy + T * 0.46); g.fillText(o.dicht ? 'DICHT' : 'OPEN', cx, cy + T * 0.46);
+    }
+    if (o.t === 'in') ingang(o, cx, cy);
+    if (o.t === 'poort') poort(o, cx, cy);
+  }
+  function lampBeeld(o, cx, cy) {
+    const L = SPB.lamp, im = spBeeld('lamp'), k = T * 0.92 / L.h, aan = o.I >= MD.AAN, b = Math.min(1, o.I);
+    const fx = (L.fitting[0] - L.x) * k, fy = (L.fitting[1] - L.y) * k, bolY = (336 - L.fitting[1]) * k, r = 45 * k;
+    g.save(); g.translate(cx, cy); if (o.arms.includes('N')) g.rotate(Math.PI / 2);
+    if (o.doel) { g.strokeStyle = S.st.open ? '#5dff8f' : '#ffe14d'; g.lineWidth = 2; g.setLineDash([4, 3]); g.beginPath(); g.arc(0, bolY, r + T * 0.08, 0, 7); g.stroke(); g.setLineDash([]); }
+    if (aan) M.gloed(g, 0, bolY, T * (0.6 + 0.9 * b), '#ffd84a', 0.35 + 0.5 * b);
+    g.drawImage(im, -fx, -fy, L.w * k, L.h * k);
+    // twee aansluitingen op de fitting (links en rechts), niet door de bol
+    [-1, 1].forEach(z => M.bol(g, z * L.aansluiting * k, 0, Math.max(2.5, T * 0.05), '#d9b35a'));
+    if (aan) { g.fillStyle = `rgba(255,${b >= MD.FEL ? 230 : 200},90,${0.35 + 0.4 * b})`; g.beginPath(); g.ellipse(0, bolY, r * 0.92, r * 0.92, 0, 0, 7); g.fill(); }
+    if (o.kapot) { g.strokeStyle = '#ff8a8a'; g.lineWidth = Math.max(2, T * 0.03); g.beginPath(); g.moveTo(-r * 0.5, bolY - r * 0.4); g.lineTo(-r * 0.1, bolY); g.lineTo(-r * 0.35, bolY + r * 0.15); g.lineTo(r * 0.1, bolY + r * 0.5); g.stroke(); }
+    g.restore();
+    if (o.kapot) { g.fillStyle = '#ff8a8a'; g.font = `700 ${Math.round(T * 0.2)}px "Atkinson Hyperlegible", sans-serif`; g.textAlign = 'center'; g.lineWidth = 3; g.strokeStyle = 'rgba(7,6,15,.9)'; g.strokeText('KAPOT', cx, cy + T * 0.45); g.fillText('KAPOT', cx, cy + T * 0.45); }
+  }
+  function deurBeeld(x, y) {
+    const px = OX + x * T, py = OY + y * T, [cx, cy] = midden(x, y), open = S.st.open, im = spBeeld('rolluik');
+    g.drawImage(spBeeld('muur'), px, py, T, T);
+    const ix = px + T * 0.12, iy = py + T * 0.08, iw = T * 0.76, ih = T * 0.84;
+    g.fillStyle = '#05040f'; g.fillRect(ix, iy, iw, ih);
+    if (open) {   // rolluik opgerold: alleen een strook bovenin, daaronder de doorgang
+      M.gloed(g, cx, cy, T * 1.1, '#5dff8f', 0.45); g.fillStyle = '#0d3a22'; g.fillRect(ix, iy + ih * 0.2, iw, ih * 0.8);
+      g.drawImage(im, 0, im.height * 0.8, im.width, im.height * 0.2, ix, iy, iw, ih * 0.2);
+      g.fillStyle = '#5dff8f'; g.font = `700 ${Math.round(T * 0.4)}px "Atkinson Hyperlegible", sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('➜', cx, cy + T * 0.08); g.textBaseline = 'alphabetic';
+    } else {
+      g.drawImage(im, ix, iy, iw, ih);
+      g.fillStyle = '#1a1d2e'; g.fillRect(cx - T * 0.1, iy + ih * 0.78, T * 0.2, T * 0.06);   // handgreep
+    }
+    g.strokeStyle = open ? '#5dff8f' : '#ff6b6b'; g.lineWidth = 3; g.strokeRect(ix, iy, iw, ih);
+  }
+  function spelerBeeld() {
+    const [cx, cy] = midden(S.pv.x, S.pv.y), M2 = SPB.monteur, im = spBeeld('monteur'), k = T * 1.02 / M2.h;
+    const fx = (M2.voeten[0] - M2.x) * k, fy = (M2.voeten[1] - M2.y) * k, voet = cy + T * 0.36;
+    g.fillStyle = 'rgba(0,0,0,.35)'; g.beginPath(); g.ellipse(cx, voet, T * 0.24, T * 0.07, 0, 0, 7); g.fill();
+    g.drawImage(im, cx - fx, voet - fy, M2.w * k, M2.h * k);
+    // kijkrichting: een pijltje bij de voeten (het ontwerp heeft alleen een achteraanzicht)
+    const [kx, ky] = RICHT[S.kijk], ax = cx + kx * T * 0.34, ay = voet - T * 0.04 + ky * T * 0.14;
+    g.fillStyle = '#ffe14d'; g.strokeStyle = '#07060f'; g.lineWidth = 2; g.beginPath();
+    g.moveTo(ax + kx * T * 0.09, ay + ky * T * 0.09); g.lineTo(ax - ky * T * 0.07 - kx * T * 0.03, ay + kx * T * 0.07 - ky * T * 0.03); g.lineTo(ax + ky * T * 0.07 - kx * T * 0.03, ay - kx * T * 0.07 - ky * T * 0.03); g.closePath(); g.stroke(); g.fill();
+  }
+
   function teken(dt) {
     g.setTransform(1, 0, 0, 1, 0, 0);
     g.save(); schud.toepassen(g, dt || 0);
     M.achtergrond(g, W, H, S.t, '#0b0a24', '#05030f', '#3ee8ff');
     maat();
-    const st = S.st;
+    const st = S.st, beeld = metBeelden();
     // vloer en muren
     for (let y = 0; y < st.h; y++) for (let x = 0; x < st.w; x++) {
       const i = y * st.w + x, px = OX + x * T, py = OY + y * T;
       if (st.leeg[i]) continue;
+      if (beeld) { g.drawImage(spBeeld(st.muur[i] ? 'muur' : 'vloer'), px, py, T, T); continue; }
       if (st.muur[i]) { M.blok(g, px + 1, py + 1, T - 2, T - 2, '#2c2360', 5); continue; }
       g.fillStyle = (x + y) % 2 ? '#141133' : '#17143b'; g.fillRect(px, py, T, T);
     }
-    if (st.deur) deur(st.deur.x, st.deur.y);
+    if (st.deur) (beeld ? deurBeeld : deur)(st.deur.x, st.deur.y);
     // onderdelen: eerst vaste, dan losse (die liggen op een tegel)
-    st.comps.filter(o => !o.los).forEach(onderdeel);
-    st.comps.filter(o => o.los).forEach(onderdeel);
-    speler();
+    const teken1 = beeld ? onderdeelBeeld : onderdeel;
+    st.comps.filter(o => !o.los).forEach(teken1);
+    st.comps.filter(o => o.los).forEach(teken1);
+    (beeld ? spelerBeeld : speler)();
     deel.teken(g);
     for (const tx of S.tekst) { g.globalAlpha = Math.min(1, tx.t * 1.5); tekst(tx.tekst, tx.x, tx.y, tx.kleur, 18); }
     g.globalAlpha = 1;
@@ -399,7 +514,7 @@
     g.fillText(st.open ? 'DEUR OPEN ▶' : 'DEUR DICHT', x + 14, y + 8); y += 34;
     g.font = '15px "Atkinson Hyperlegible", sans-serif'; g.fillStyle = '#b9c3dd';
     g.fillText(`Weinig zetten: ${weinig(k)} of minder`, x + 14, y); y += 20;
-    g.fillText('Tegel met stipjes = duwbaar', x + 14, y); y += 20;
+    g.fillText(metBeelden() ? 'Gele stippelrand = duwbaar' : 'Tegel met stipjes = duwbaar', x + 14, y); y += 20;
     g.fillText('Z = terug · R = opnieuw', x + 14, y); y += 20;
     g.fillText('H = hint · P = pauze', x + 14, y);
   }
