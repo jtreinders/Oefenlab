@@ -403,10 +403,179 @@
         break;
       }
     }
-    if (m.prod && !m.goed && m.toon > 0) {   // vervuild-teken (geen kleur alleen: ook een kruis en tekst)
-      g.strokeStyle = '#ff6b6b'; g.lineWidth = 6; g.beginPath(); g.moveTo(cx - 22, ay + s * 0.3); g.lineTo(cx + 22, ay + s * 0.3 + 44); g.moveTo(cx + 22, ay + s * 0.3); g.lineTo(cx - 22, ay + s * 0.3 + 44); g.stroke();
-    }
     g.restore();
+  }
+  /* ---------- Modern met beelden (goedgekeurde beeldronde #1901) ----------
+     Losse onderdelen uit de ontwerpplaten (beelden/). Het glas is binnenin doorzichtig; elk vat heeft een masker.
+     Het spel tekent vloeistof, lagen, korrels, vlam, druppels, rotor en papier zelf, in het masker of erbovenop.
+     Ontbreekt een beeld (of staat Retro aan), dan tekent apparaat() alles zoals eerder. */
+  const SB = window.SF_BEELDEN || null, beeldCache = {};
+  function beeldVan(b) {
+    if (!beeldCache[b]) { const im = new Image(); im.onerror = () => { im.fout = true; }; im.src = 'beelden/' + b + '.webp'; beeldCache[b] = im; }
+    const im = beeldCache[b];
+    return im.complete && !im.fout && im.naturalWidth > 0 ? im : null;
+  }
+  if (SB) Object.values(SB).forEach(st => { st.delen.forEach(d => beeldVan(d.b)); Object.values(st.vaten || {}).forEach(v => beeldVan(v.b)); });
+  const werk = document.createElement('canvas'), wg = werk.getContext('2d');
+  function beeldApparaat(m, cx, ay, s, p, bw) {
+    const st = SB && SB[m.id];
+    if (!st || M.isRetro()) return false;
+    const vaten = st.vaten || {};
+    if (st.delen.some(d => !beeldVan(d.b)) || Object.values(vaten).some(v => !beeldVan(v.b))) return false;
+    const [vx, vy, vw, vh] = st.vak, k = Math.min(bw / vw, s / vh), ox = cx - vw * k / 2, oy = ay + s - vh * k;
+    const X = px => ox + (px - vx) * k, Y = py => oy + (py - vy) * k, P = st.punten;
+    const deel = b => { const d = st.delen.find(x => x.b === b); g.drawImage(beeldVan(d.b), X(d.x), Y(d.y), d.w * k, d.h * k); };
+    // teken(c, v) tekent in plaatpixels; het resultaat komt alleen binnen het masker van het vat
+    const inVat = (naam, teken) => {
+      const v = vaten[naam], w = Math.ceil(v.w * k), h = Math.ceil(v.h * k);
+      if (w < 1 || h < 1) return;
+      if (werk.width < w || werk.height < h) { werk.width = Math.max(werk.width, w); werk.height = Math.max(werk.height, h); }
+      wg.setTransform(1, 0, 0, 1, 0, 0); wg.globalCompositeOperation = 'source-over'; wg.clearRect(0, 0, werk.width, werk.height);
+      wg.setTransform(k, 0, 0, k, -v.x * k, -v.y * k); teken(wg, v);
+      wg.setTransform(1, 0, 0, 1, 0, 0); wg.globalCompositeOperation = 'destination-in'; wg.drawImage(beeldVan(v.b), 0, 0, v.w * k, v.h * k);
+      wg.globalCompositeOperation = 'source-over';
+      g.drawImage(werk, 0, 0, w, h, X(v.x), Y(v.y), w, h);
+    };
+    const vul = (c, v, frac, kleur, a) => { if (frac <= 0) return; const hh = (v.bodem - v.top) * Math.min(1, frac); c.fillStyle = alfa(kleur, a == null ? 0.8 : a); c.fillRect(v.links - 4, v.bodem - hh, v.rechts - v.links + 8, hh + 4); };
+    const korrels = (c, v, n, kleur, zaad, zak, r) => { for (let j = 0; j < n; j++) { const x = v.links + 8 + rnd(zaad, j) * (v.rechts - v.links - 16), y0 = v.top + (v.bodem - v.top) * (0.35 + rnd(zaad + 1, j) * 0.5); c.fillStyle = kleur; c.beginPath(); c.arc(x, y0 + (v.bodem - (r || 9) - y0) * (zak || 0), r || 9, 0, 7); c.fill(); } };
+    const druppel = (x0, y0, y1, kleur) => { for (let j = 0; j < 2; j++) { const t = (S.t * 2 + j * 0.5) % 1; g.fillStyle = kleur; g.beginPath(); g.arc(X(x0), Y(y0 + (y1 - y0) * t), Math.max(2, 9 * k), 0, 7); g.fill(); } };
+    const kl = m.kl || ['#8fc7ff', '#8fc7ff'], bezig = m.anim > 0, eind = m.prod ? Math.min(1, p) : 0, goed = m.goed;
+    const mengKl = m.mg ? (MENGSELS[m.mg].teken.vl || (MENGSELS[m.mg].teken.lagen || ['#8fc7ff'])[1]) : '#8fc7ff', vuil = '#7a6a55';
+    switch (m.id) {
+      case 'filter': {
+        if (m.prod) inVat('kolf', (c, v) => vul(c, v, 0.55 * eind, goed ? kl[1] : vuil, 0.75));
+        deel('filter');
+        if (m.prod) inVat('papier', (c, v) => {
+          const hh = (v.bodem - v.top) * 0.45 * eind; c.fillStyle = goed ? kl[0] : vuil; c.fillRect(v.links, v.bodem - hh, v.rechts - v.links, hh);
+          if (bezig && p < 0.4) { c.fillStyle = alfa(mengKl, 0.7); c.fillRect(v.links, v.top, v.rechts - v.links, (v.bodem - v.top) * 0.22); }
+        });
+        if (bezig && p < 0.85) druppel(P.tip[0], P.tip[1] + 6, P.kolfmond[1] + 30, goed ? kl[1] : vuil);
+        break;
+      }
+      case 'indamp': {
+        deel('indamp');
+        if (m.prod) inVat('schaal', (c, v) => {
+          const nog = goed ? 1 - eind : 0.6, mx = (v.links + v.rechts) / 2, my = (v.top + v.bodem) / 2;
+          if (nog > 0.02) { c.fillStyle = alfa(goed ? mengKl : vuil, 0.8); c.beginPath(); c.ellipse(mx, my, (v.rechts - v.links) / 2 * (0.45 + nog / 2), (v.bodem - v.top) / 2 * (0.5 + nog / 2), 0, 0, 7); c.fill(); }
+          if (goed && eind > 0.35) for (let j = 0; j < 18; j++) if (rnd(3, j) < (eind - 0.35) * 1.6) { c.fillStyle = kl[1]; c.fillRect(mx + (rnd(7, j) - 0.5) * (v.rechts - v.links) * 0.7, my + (rnd(9, j) - 0.5) * (v.bodem - v.top) * 0.6, 12, 12); }
+        });
+        vlam(X(P.vlam[0]), Y(P.vlam[1]), s * 0.18, bezig && goed);
+        break;
+      }
+      case 'bezink': {
+        const kant = m.prod && p > 0.5 ? Math.min(1, (p - 0.5) * 3) : 0, zak = Math.min(1, p * 2.2);
+        g.save(); g.translate(X(P.tuit[0]), Y(P.tuit[1])); g.rotate(kant * 0.9); g.translate(-X(P.tuit[0]), -Y(P.tuit[1]));
+        if (m.prod) inVat('groot', (c, v) => { vul(c, v, 0.75 - 0.5 * kant, goed ? kl[1] : vuil, 0.6); korrels(c, v, 18, kl[0], 5, zak, 10); });
+        deel('bezink-groot');
+        g.restore();
+        if (kant > 0.3 && kant < 1 && bezig) { g.strokeStyle = alfa(kl[1], 0.8); g.lineWidth = 3; g.beginPath(); g.moveTo(X(P.tuit[0]) + 2, Y(P.tuit[1])); g.quadraticCurveTo(X(P.kleinmond[0]) - 6, Y(P.tuit[1]), X(P.kleinmond[0]), Y(P.kleinmond[1]) + 10); g.stroke(); }
+        if (m.prod && goed) inVat('klein', (c, v) => vul(c, v, 0.55 * kant, kl[1], 0.8));
+        deel('bezink-klein');
+        break;
+      }
+      case 'destil': {
+        const aan = bezig && goed;
+        if (aan) { M.gloed(g, X(P.plaat[0]), Y(P.plaat[1]), 60 * k * 3, '#ff6a2a', 0.5); }
+        inVat('kolf', (c, v) => {
+          vul(c, v, m.prod ? 0.62 - 0.42 * eind : 0.45, m.prod ? (goed ? (eind > 0.8 ? kl[1] : mengKl) : vuil) : '#8fc7ff', m.prod ? 0.75 : 0.25);
+          if (aan) for (let j = 0; j < 6; j++) { c.fillStyle = 'rgba(255,255,255,.75)'; c.beginPath(); c.arc(v.links + 15 + rnd(2, j) * (v.rechts - v.links - 30), v.bodem - 10 - ((S.t * 1.5 + rnd(6, j)) % 1) * (v.bodem - v.top) * 0.45, 7, 0, 7); c.fill(); }
+        });
+        if (m.prod && goed) inVat('ontvanger', (c, v) => vul(c, v, 0.6 * eind, kl[0], 0.8));
+        deel('destil');
+        if (aan) { M.gloed(g, X(P.lampje[0]), Y(P.lampje[1]), 30 * k * 3, '#ffb347', 0.9); druppel(P.koeleruit[0], P.koeleruit[1], P.koeleruit[1] + 90, kl[0]); }
+        break;
+      }
+      case 'centri': {
+        const draait = bezig && p < 0.8, sp = draait ? Math.pow(Math.max(0, 1 - p), 1.5) : 0;
+        m.hoek = (m.hoek || 0) + sp * 0.5;
+        if (!draait) deel('centri-deksel');
+        if (m.prod) inVat('buis', (c, v) => {
+          if (p < 0.8) vul(c, v, 0.85, goed ? mengKl : vuil, 0.85);
+          else { vul(c, v, 0.85, goed ? kl[1] : vuil, 0.85); vul(c, v, 0.4, goed ? kl[0] : vuil, 1); }
+        });
+        deel('centri');
+        if (draait) {   // deksel dicht tijdens het draaien; door het venster zie je de rotor
+          const [ex, ey, erx, ery] = P.opening, x = X(ex), y = Y(ey), rx = erx * k, ry = ery * k;
+          const gr = g.createLinearGradient(0, y - ry, 0, y + ry); gr.addColorStop(0, '#e4e8f0'); gr.addColorStop(1, '#9aa1b2');
+          g.fillStyle = gr; g.beginPath(); g.ellipse(x, y, rx, ry, 0, 0, 7); g.fill();
+          g.strokeStyle = '#1a1d2e'; g.lineWidth = 2; g.stroke();
+          g.fillStyle = '#2a3150'; g.beginPath(); g.ellipse(x, y, rx * 0.42, ry * 0.42, 0, 0, 7); g.fill();
+          g.save(); g.beginPath(); g.ellipse(x, y, rx * 0.42, ry * 0.42, 0, 0, 7); g.clip();
+          for (let j = 0; j < 4; j++) { const a = m.hoek + j * Math.PI / 2; g.fillStyle = '#3a7bd5'; g.beginPath(); g.ellipse(x + Math.cos(a) * rx * 0.26, y + Math.sin(a) * ry * 0.26, 4, 3, 0, 0, 7); g.fill(); }
+          g.restore();
+          g.strokeStyle = 'rgba(255,255,255,.5)'; g.lineWidth = 2; g.beginPath(); g.ellipse(x, y, rx * 0.42, ry * 0.42, 0, Math.PI, Math.PI * 1.6); g.stroke();
+          M.gloed(g, X(P.lampje[0]), Y(P.lampje[1]), 30 * k * 3, '#5dff8f', 0.8);
+        }
+        break;
+      }
+      case 'magneet': {
+        deel('magneet');
+        const [r0x, ry0, r1x] = P.rand;
+        inVat('bak', (c, v) => {
+          vul(c, v, 0.55, m.prod ? (goed ? kl[1] : vuil) : '#e0b25e', 0.95);
+          korrels(c, v, 30, m.prod && goed ? '#c79a4a' : '#b8893e', 2, 0.8, 7);
+        });
+        deel('magneet-bak');
+        g.strokeStyle = '#cfefff'; g.lineWidth = Math.max(2, 9 * k); g.beginPath(); g.moveTo(X(r0x), Y(ry0)); g.lineTo(X(r1x), Y(ry0)); g.stroke();
+        if (m.prod) for (let j = 0; j < 16; j++) {   // ijzervijlsel: uit de bak naar de polen
+          const pool = j % 2 ? P.pool2 : P.pool1, x0 = r0x + 60 + rnd(8, j) * (r1x - r0x - 120), y0 = ry0 + 40 + rnd(9, j) * 60;
+          const tt = goed ? Math.min(1, eind * 1.5 + rnd(4, j) * 0.2) : 0, x1 = pool[0] + (rnd(5, j) - 0.5) * 50, y1 = pool[1] + 8 + rnd(6, j) * 20;
+          const xx = X(x0 + (x1 - x0) * tt), yy = Y(y0 + (y1 - y0) * tt);
+          g.strokeStyle = goed ? kl[0] : '#4a4f5a'; g.lineWidth = 2.5; g.beginPath(); g.moveTo(xx - 3, yy); g.lineTo(xx + 2, yy - 4); g.stroke();
+        }
+        break;
+      }
+      case 'kool': {
+        if (m.prod && (p < 0.6 || !goed)) inVat('kolom', (c, v) => vul(c, v, goed ? 1 - p / 0.6 : 1, goed ? mengKl : vuil, 0.85));
+        if (m.prod) inVat('beker', (c, v) => vul(c, v, 0.7 * eind, goed ? kl[1] : vuil, 0.8));
+        deel('kool');
+        if (bezig && p < 0.9) druppel(P.tip[0], P.tip[1] + 4, P.tip[1] + 45, goed ? kl[1] : vuil);
+        break;
+      }
+      case 'extract': {
+        if (m.prod) inVat('beker', (c, v) => {
+          vul(c, v, 0.82, '#f2dca0', 0.3); vul(c, v, 0.82, goed ? kl[0] : vuil, 0.85 * eind);
+          if (bezig && goed) for (let j = 0; j < 4; j++) { const t = (S.t * 0.6 + j / 4) % 1; c.strokeStyle = alfa(kl[0], 0.8 * (1 - t)); c.lineWidth = 10; c.beginPath(); c.arc(P.ei[0] + (j - 1.5) * 40, P.ei[1] + 60 + t * 80, 12 + t * 20, 0, 7); c.stroke(); }
+        });
+        deel('extract');
+        if (m.prod) deel('extract-ei');
+        break;
+      }
+      case 'trechter': {
+        if (m.prod) inVat('trechter', (c, v) => {
+          const H2 = v.bodem - v.top, onder = goed ? 1 - eind : 1, grens = v.bodem - H2 * 0.62 * onder;
+          c.fillStyle = alfa(goed ? kl[1] : vuil, 0.85); c.fillRect(v.links - 4, grens - H2 * 0.3, v.rechts - v.links + 8, H2 * 0.3);
+          c.fillStyle = alfa(goed ? kl[0] : vuil, 0.75); c.fillRect(v.links - 4, grens, v.rechts - v.links + 8, v.bodem - grens + 4);
+        });
+        if (m.prod && goed) inVat('beker', (c, v) => vul(c, v, 0.7 * eind, kl[0], 0.8));
+        deel('trechter');
+        if (bezig && goed && p < 0.9) druppel(P.tip[0], P.tip[1] + 4, P.tip[1] + 60, kl[0]);
+        break;
+      }
+      case 'chroma': {
+        const [px0, py0, px1] = P.papier;
+        inVat('pot', (c, v) => {
+          const vloei = v.bodem - (v.bodem - v.top) * 0.1, py1 = v.bodem - 8, start = vloei - 22;
+          c.fillStyle = alfa('#8fc7ff', 0.55); c.fillRect(v.links - 4, vloei, v.rechts - v.links + 8, v.bodem - vloei + 4);
+          c.fillStyle = '#f4f1e8'; c.fillRect(px0, py0, px1 - px0, py1 - py0);
+          const front = m.prod ? start - (start - py0 - 20) * eind : start;
+          if (m.prod) { c.fillStyle = 'rgba(143,199,255,.4)'; c.fillRect(px0, front, px1 - px0, py1 - front); }
+          c.fillStyle = 'rgba(60,60,60,.7)'; c.fillRect(px0 - 4, start + 12, px1 - px0 + 8, 3);   // startlijn, boven het oplosmiddel
+          const mx = (px0 + px1) / 2;
+          if (m.prod && goed) [[kl[0], 0.45], [kl[1], 0.7], ['#ffd23f', 0.95]].forEach(([kk, f]) => { c.fillStyle = kk; c.beginPath(); c.ellipse(mx, start - (start - py0 - 20) * f * eind * 0.95, 14, 10, 0, 0, 7); c.fill(); });
+          else { c.fillStyle = m.prod ? '#3a3a3a' : '#1d2440'; c.beginPath(); c.arc(mx, start, 12, 0, 7); c.fill(); }
+        });
+        deel('chroma');
+        break;
+      }
+      default: return false;
+    }
+    return true;
+  }
+  function vervuildTeken(m, cx, ay, s) {
+    if (m.prod && !m.goed && m.toon > 0) {   // vervuild-teken (geen kleur alleen: ook een kruis en tekst)
+      g.strokeStyle = '#ff6b6b'; g.lineWidth = 6; g.lineCap = 'round'; g.beginPath(); g.moveTo(cx - 22, ay + s * 0.3); g.lineTo(cx + 22, ay + s * 0.3 + 44); g.moveTo(cx + 22, ay + s * 0.3); g.lineTo(cx - 22, ay + s * 0.3 + 44); g.stroke();
+    }
   }
   function pasTekst(t, max, px, gewicht) {
     let p = px; g.font = gewicht + ' ' + p + 'px ' + FONT;
@@ -419,6 +588,12 @@
     g.fillStyle = 'rgba(7,8,22,.78)'; g.beginPath(); g.roundRect(m.x + 3, MY + 3, m.w - 6, 50, 10); g.fill();
     const rand = new Path2D(); rand.roundRect(m.x + 1, MY + 1, m.w - 2, MH - 2, 12);
     g.globalAlpha = actief ? 1 : 0.55; M.neon(g, rand, mach.kleur, actief ? 3 : 2); g.globalAlpha = 1;
+    if (actief) {   // gekozen station: witte hoekhaken (herkenbaar zonder kleur)
+      const L = 18, x0 = m.x - 3, y0 = MY - 3, x1 = m.x + m.w + 3, y1 = MY + MH + 3;
+      g.strokeStyle = '#ffffff'; g.lineWidth = 4; g.lineCap = 'square'; g.beginPath();
+      [[x0, y0, 1, 1], [x1, y0, -1, 1], [x0, y1, 1, -1], [x1, y1, -1, -1]].forEach(([x, y, a, b]) => { g.moveTo(x + a * L, y); g.lineTo(x, y); g.lineTo(x, y + b * L); });
+      g.stroke(); g.lineCap = 'round';
+    }
     // inloop vanaf de band
     g.fillStyle = '#2c3456'; g.fillRect(cx - 16, BAND_Y + 22, 32, MY - BAND_Y - 22);
     // nummer + naam
@@ -428,7 +603,10 @@
     g.fillStyle = '#ffffff'; pasTekst(mach.naam, m.w - 44, 16, '700'); g.textAlign = 'left'; g.fillText(mach.naam, m.x + 38, MY + 22);
     g.fillStyle = '#c3cbe2'; pasTekst(mach.wat, m.w - 16, 13, '400'); g.textAlign = 'center'; g.fillText(mach.wat, cx, MY + 44);
     const s = Math.min(m.w - 24, 130), p = m.prod ? 1 - m.anim / 1.8 : 0;
-    apparaat(m, cx, MY + 54, s, p);
+    g.save(); g.lineCap = 'round'; g.lineJoin = 'round';
+    if (!beeldApparaat(m, cx, MY + 54, s, p, Math.min(m.w - 16, s * 1.3))) apparaat(m, cx, MY + 54, s, p);
+    vervuildTeken(m, cx, MY + 54, s);
+    g.restore();
     // producten
     if (m.prod && m.toon > 0) {
       g.globalAlpha = Math.min(1, m.toon);
