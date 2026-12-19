@@ -100,6 +100,7 @@ window.VAKKEN = [
     { id: "lichamelijke-opvoeding", naam: "Bewegen, tactiek en trainen", icoon: "pijl" }
   ]},
   { id: "techniek", naam: "Techniek", kleur: "#475569", onderwerpen: [
+    { id: "basis", naam: "Basis techniek", icoon: "hoek" },
     { id: "motoren", naam: "Motoren en aandrijving", icoon: "bliksem" },
     { id: "mobiliteit", naam: "Voertuigen en mobiliteit", icoon: "pijl" },
     { id: "bouwtechniek", naam: "Bouwen en hijsen", icoon: "hoek" },
@@ -2470,6 +2471,69 @@ window.ONDERDELEN = [
     tekst: "Bekijk MIG/MAG-, TIG-, elektrode- en puntlassen. Leer veilig lassen.", zoektekst: "Bekijk MIG/MAG-lassen, TIG-lassen, elektrodelassen en puntlassen. Herken de methodes, reken met de warmte-inbreng en leer veilig lassen en lasfouten herkennen.",
     plaatje: "img/laslab.jpg",
     bestand: "techniek/laslab/"
+  },
+  {
+    vak: "techniek", onderwerp: "basis",
+    titel: "Gereedschap en machines", soort: "Lab",
+    schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Herken en kies gereedschap, zet de werkvolgorde goed en werk veilig aan de machines.",
+    zoektekst: "Gereedschap herkennen en kiezen: duimstok, rolmaat, schuifmaat, winkelhaak, kraspen, centerpons, lijmklem, bankschroef, fijnzaag, ijzerzaag, figuurzaag, vijl, rasp, schroevendraaier, klauwhamer, combinatietang en accuboormachine. Werkvolgorde van een klus. Machines in het technieklokaal: kolomboormachine, lintzaag, figuurzaagmachine, schuurmachine, bankslijpmachine, draaibank en soldeerstation. Veilig werken in de werkplaats met gebodsborden en noodstop.",
+    plaatje: "img/gereedschap.jpg",
+    bestand: "techniek/gereedschap/index.html"
+  },
+  {
+    vak: "techniek", onderwerp: "basis",
+    titel: "Veilig werken en practicummateriaal",
+    schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Zoek de gevaren in het lokaal, leer de namen van glaswerk en stel de gasbrander in.", zoektekst: "Zoek de gevaren in het practicumlokaal, leer de veiligheidsmiddelen en de namen van glaswerk: maatcilinder, bekerglas, erlenmeyer, kookkolf, reageerbuis, statief en driepoot. Bouw opstellingen en stel de gasbrander in: gele pauzevlam, blauwe vlam en ruisende vlam.",
+    plaatje: "img/veilig-werken.jpg",
+    bestand: "natuurkunde/veilig-werken/index.html?vak=techniek"
+  },
+  {
+    vak: "techniek", onderwerp: "basis",
+    titel: "Schakelingen bouwen",
+    schooltype: "beide", bouw: "beide", mobiel: false,
+    soort: "Simulatie",
+    tekst: "Bouw een schakeling met batterijen, lampjes, weerstanden en meters. Zie de stroom lopen.", zoektekst: "Bouw je eigen schakeling met batterijen, lampjes, weerstanden, sensoren en meters. Je ziet de elektronen stromen.",
+    plaatje: "img/schakelingenlab.jpg",
+    bestand: "natuurkunde/schakelingenlab/schakelingenlab.html?vak=techniek"
+  },
+  {
+    vak: "techniek", onderwerp: "basis",
+    titel: "Practicum elektriciteit",
+    schooltype: "vmbo", bouw: "beide", mobiel: false,
+    soort: "Oefenen",
+    tekst: "Opdrachten bij Schakelingen bouwen: bouw na, ontwerp zelf en meet spanning en stroom.", zoektekst: "Opdrachten bij Schakelingen bouwen: bouw na volgens een schema, ontwerp zelf een schakeling en meet spanning en stroom.",
+    plaatje: "img/practicum.jpg",
+    bestand: "natuurkunde/schakelingenlab/practicum.html?vak=techniek"
+  },
+  {
+    vak: "techniek", onderwerp: "basis",
+    titel: "Materiaaleigenschappen",
+    schooltype: "beide", bouw: "beide",
+    soort: "Lab",
+    tekst: "Cohesie, adhesie en capillaire werking. Voor havo/vwo ook rek, spanning en elasticiteitsmodulus.",
+    plaatje: "img/materialenlab.jpg",
+    bestand: "natuurkunde/materialenlab.html?vak=techniek"
+  },
+  {
+    vak: "techniek", onderwerp: "bouwtechniek",
+    titel: "Bruggen en constructies",
+    schooltype: "vmbo", bouw: "bovenbouw",
+    soort: "Lab",
+    tekst: "Bouw een brug of balk. Zie welke delen op trek en op druk worden belast.", zoektekst: "Bouw een vakwerkbrug, een tuibrug of een balk. Zie welke delen op trek en op druk worden belast, ontdek waarom driehoeken stevig zijn en kies het juiste materiaal.",
+    plaatje: "img/constructielab.jpg",
+    bestand: "natuurkunde/constructielab/?vak=techniek"
+  },
+  {
+    vak: "techniek", onderwerp: "bouwtechniek",
+    titel: "Hefbomen en katrollen",
+    schooltype: "vmbo", bouw: "bovenbouw",
+    soort: "Lab",
+    tekst: "Verplaats een grote last met een kleine kracht. Oefen met momenten, hefbomen en katrollen.", zoektekst: "Onderzoek hoe je met een kleine kracht een grote last verplaatst. Oefen met momenten, zwaartepunten, hefbomen en katrollen.",
+    plaatje: "img/hefbomen-katrollen.jpg",
+    bestand: "natuurkunde/hefbomen-katrollen.html?vak=techniek"
   },
   {
     vak: "hoger-onderwijs", onderwerp: "organische-chemie",
