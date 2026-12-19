@@ -10085,5 +10085,27 @@
       "leren/labs.js",
       "onderdelen.js"
     ]
+  },
+  {
+    "id": "complexe-getallen-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Rekenen met complexe getallen",
+    "omschrijving": "Optellen, vermenigvuldigen en delen met a + bi, en de modulus en het argument. Zie in het vlak dat vermenigvuldigen hoeken optelt.",
+    "vak": "wiskunde",
+    "lab": "wiskunde/complexe-getallen.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1869
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/complexe-getallen.html",
+      "toetslab/banken/complexe-getallen.vragen.js",
+      "leren/labs.js",
+      "onderdelen.js"
+    ]
   }
 ]
