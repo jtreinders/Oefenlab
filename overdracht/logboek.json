@@ -10151,5 +10151,28 @@
       "leren/labs.js",
       "onderdelen.js"
     ]
+  },
+  {
+    "id": "presentaties-complexe-getallen",
+    "publicatiedatum": null,
+    "titel": "Presentaties over complexe getallen",
+    "omschrijving": "Vier nieuwe presentaties voor de klas: van i × i = −1 tot de abc-formule met complexe oplossingen, met klasvragen en tekeningen.",
+    "vak": "wiskunde",
+    "lab": "presentatielab/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1872
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "presentatielab/dias/imaginaire-getallen.dias.js",
+      "presentatielab/dias/complexe-getallen.dias.js",
+      "presentatielab/dias/poolvorm-euler.dias.js",
+      "presentatielab/dias/complexe-vergelijkingen.dias.js",
+      "presentatielab/index.html"
+    ]
   }
 ]
