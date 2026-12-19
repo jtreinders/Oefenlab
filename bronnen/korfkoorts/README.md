@@ -2,7 +2,7 @@
 
 Verborgen arcadekorfbalspel in de Speelhal (`site/speelhal/korfkoorts/`), twee tegen twee per vak. Het is een eigen spel: de teams (Rode Flitsen en Zeeleeuwen), de spelers, de tekeningen en de geluiden zijn zelf gemaakt.
 
-- `site/speelhal/sport/motor.js`: de gedeelde sportmotor (camera, spelers, bal, besturing, geluid). Die is bedoeld om later ook te gebruiken voor handbal, basketbal en voetbal.
+- `site/speelhal/sport/motor.js`: de gedeelde sportmotor (camera die meebeweegt, grote pixelspelers, bal, besturing, geluid). Ook gebruikt door Cirkelduik en Paraboolpunt.
 - `site/speelhal/korfkoorts/data.js`: de teams en de *Fluit jij?*-vragen.
 - `site/speelhal/korfkoorts/spel.js`: de spelregels en de spellogica.
 
