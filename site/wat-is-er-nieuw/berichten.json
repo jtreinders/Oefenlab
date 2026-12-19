@@ -1,5 +1,55 @@
 [
   {
+    "id": "zetels-verdelen-voorkeursdrempel",
+    "publicatiedatum": "2026-12-19",
+    "vak": "maatschappijleer",
+    "type": "opgelost",
+    "titel": "Wanneer haal je de voorkeursdrempel?",
+    "omschrijving": "Precies een kwart van de kiesdeler telt mee. Oefen deze grens in Zetels verdelen en de oefentoets.",
+    "onderdeel": "Zetels verdelen",
+    "url": "maatschappijleer/zetels-verdelen/"
+  },
+  {
+    "id": "nt2-vakwoorden-koppelen-dictee",
+    "publicatiedatum": "2026-12-19",
+    "vak": "nederlands",
+    "type": "verbeterd",
+    "titel": "Koppel vakwoorden en maak een dictee",
+    "omschrijving": "Koppel woorden uit je profiel aan hun betekenis. Luister bij vakzinnen naar de opname en typ wat je hoort.",
+    "onderdeel": "Nederlands leren (NT2)",
+    "url": "nederlands/taallabs/nt2/index.html"
+  },
+  {
+    "id": "schooltaalwoorden-verklaren",
+    "publicatiedatum": "2026-12-19",
+    "vak": "nederlands",
+    "type": "verbeterd",
+    "titel": "Herken wat een antwoord verklaart",
+    "omschrijving": "Vergelijk bij drie toetsvragen welk antwoord een oorzaak geeft.",
+    "onderdeel": "Schooltaalwoorden",
+    "url": "nederlands/spelling/schooltaalwoorden.html"
+  },
+  {
+    "id": "zakelijke-email-ordenen",
+    "publicatiedatum": "2026-12-19",
+    "vak": "nederlands",
+    "type": "verbeterd",
+    "titel": "Een zakelijke e-mail opbouwen",
+    "omschrijving": "Zet de delen van een e-mail in de goede volgorde en probeer zelf een informele zin netjes te formuleren.",
+    "onderdeel": "Zakelijke e-mail",
+    "url": "nederlands/spelling/zakelijke-email.html"
+  },
+  {
+    "id": "bronnen-reclame-bronkaarten",
+    "publicatiedatum": "2026-12-19",
+    "vak": "nederlands",
+    "type": "verbeterd",
+    "titel": "Bronnen en reclame onderzoeken",
+    "omschrijving": "Kies een bronkaart, wijs een aanwijzing aan en leg uit hoe je het bericht kunt controleren.",
+    "onderdeel": "Bronnen en reclame",
+    "url": "nederlands/spelling/bronnen-en-reclame.html"
+  },
+  {
     "id": "periodiek-systeem-mobiele-waarden",
     "publicatiedatum": "2026-12-19",
     "vak": "scheikunde",

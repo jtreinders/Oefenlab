@@ -9959,7 +9959,7 @@
   },
   {
     "id": "bronnen-reclame-bronkaarten",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-19",
     "titel": "Bronnen en reclame onderzoeken",
     "omschrijving": "Kies een bronkaart, wijs een aanwijzing aan en leg uit hoe je het bericht kunt controleren.",
     "vak": "nederlands",
@@ -9970,17 +9970,13 @@
     "prs": [
       1817
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "nederlands/spelling/bronkaarten/bronnen-en-reclame-bronnen.js",
-      "toetslab/banken/nederlands-lezen.vragen.js",
-      "nederlands/spelling/bronnen-en-reclame.html"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie e80dd646c1d4c98ff48b972faa8d601a4adb6e82, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "zakelijke-email-ordenen",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-19",
     "titel": "Een zakelijke e-mail opbouwen",
     "omschrijving": "Zet de delen van een e-mail in de goede volgorde en probeer zelf een informele zin netjes te formuleren.",
     "vak": "nederlands",
@@ -9991,17 +9987,13 @@
     "prs": [
       1817
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "nederlands/spelling/zakelijke-email.js",
-      "nederlands/spelling/audio/zakelijke-email.js",
-      "nederlands/spelling/zakelijke-email.html"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie e80dd646c1d4c98ff48b972faa8d601a4adb6e82, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "schooltaalwoorden-verklaren",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-19",
     "titel": "Herken wat een antwoord verklaart",
     "omschrijving": "Vergelijk bij drie toetsvragen welk antwoord een oorzaak geeft.",
     "vak": "nederlands",
@@ -10012,16 +10004,13 @@
     "prs": [
       1817
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "nederlands/spelling/schooltaalwoorden.js",
-      "nederlands/spelling/schooltaalwoorden.html"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie e80dd646c1d4c98ff48b972faa8d601a4adb6e82, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "nt2-vakwoorden-koppelen-dictee",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-19",
     "titel": "Koppel vakwoorden en maak een dictee",
     "omschrijving": "Koppel woorden uit je profiel aan hun betekenis. Luister bij vakzinnen naar de opname en typ wat je hoort.",
     "vak": "nederlands",
@@ -10032,17 +10021,13 @@
     "prs": [
       1817
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "nederlands/taallabs/nt2/app.js",
-      "nederlands/taallabs/nt2/vakwoorden-koppelen.js",
-      "nederlands/taallabs/nt2/index.html"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie e80dd646c1d4c98ff48b972faa8d601a4adb6e82, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   },
   {
     "id": "zetels-verdelen-voorkeursdrempel",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-19",
     "titel": "Wanneer haal je de voorkeursdrempel?",
     "omschrijving": "Precies een kwart van de kiesdeler telt mee. Oefen deze grens in Zetels verdelen en de oefentoets.",
     "vak": "maatschappijleer",
@@ -10053,12 +10038,8 @@
     "prs": [
       1817
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "maatschappijleer/zetels-verdelen/index.html",
-      "maatschappijleer/zetels-verdelen/zetels.js",
-      "toetslab/banken/politiek-en-democratie.vragen.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie e80dd646c1d4c98ff48b972faa8d601a4adb6e82, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   }
 ]
