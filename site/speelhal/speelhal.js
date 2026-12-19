@@ -146,5 +146,38 @@
 
   const minderBeweging = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
 
-  window.Speelhal = { staand: false, lees, bewaar, instellingen, zet, ranglijst, isRecord, voegToe, minderBeweging, draaiScherm, draaiActief, groot, pasAan };
+  /* Korte arcadeklanken, in code gemaakt (niets van buiten). Alleen als geluid aan staat; standaard uit.
+     soort: tik (invoer), raak (treffer; n = toonhoogte in halve tonen, bv. de combo), goed, bijna, fout, start, record. */
+  let ac = null, meester = null;
+  function klank(soort, n) {
+    if (!instellingen.geluid) return;
+    try {
+      if (!ac) { ac = new (window.AudioContext || window.webkitAudioContext)(); meester = ac.createGain(); meester.gain.value = 0.16; meester.connect(ac.destination); }
+      if (ac.state === 'suspended') ac.resume();
+    } catch (e) { return; }
+    const t0 = ac.currentTime;
+    const toon = (f, d, type, vol, f2, na) => {
+      const o = ac.createOscillator(), gn = ac.createGain(), t = t0 + (na || 0);
+      o.type = type || 'square'; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + d);
+      gn.gain.setValueAtTime(vol || 0.5, t); gn.gain.exponentialRampToValueAtTime(0.001, t + d);
+      o.connect(gn); gn.connect(meester); o.start(t); o.stop(t + d + 0.02);
+    };
+    const k = Math.max(0, Math.min(24, n || 0));
+    if (soort === 'tik') toon(880, 0.04, 'square', 0.25);
+    else if (soort === 'raak') toon(392 * Math.pow(2, k / 12), 0.09, 'square', 0.4);
+    else if (soort === 'goed') { toon(523, 0.08, 'square', 0.4); toon(784, 0.14, 'square', 0.4, null, 0.08); }
+    else if (soort === 'bijna') toon(330, 0.16, 'triangle', 0.5, 280);
+    else if (soort === 'fout') toon(196, 0.3, 'sawtooth', 0.35, 98);
+    else if (soort === 'start') { [392, 523, 659].forEach((f, i) => toon(f, 0.08, 'square', 0.35, null, i * 0.07)); }
+    else if (soort === 'record') { [523, 659, 784, 1047].forEach((f, i) => toon(f, 0.1, 'square', 0.35, null, i * 0.09)); }
+  }
+  /* Knop "Geluid: uit/aan" (geldt voor de hele speelhal). */
+  function geluidKnop(knop) {
+    if (!knop) return;
+    const zetTekst = () => { knop.setAttribute('aria-pressed', String(!!instellingen.geluid)); knop.textContent = instellingen.geluid ? 'Geluid: aan' : 'Geluid: uit'; };
+    knop.addEventListener('click', () => { zet('geluid', !instellingen.geluid); zetTekst(); klank('tik'); });
+    zetTekst();
+  }
+
+  window.Speelhal = { staand: false, lees, bewaar, instellingen, zet, ranglijst, isRecord, voegToe, minderBeweging, draaiScherm, draaiActief, groot, pasAan, klank, geluidKnop };
 })();
