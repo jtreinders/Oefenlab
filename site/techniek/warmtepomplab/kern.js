@@ -181,7 +181,7 @@ function vraagKosten(rnd) {
     const P = kies(rnd, [1, 1.5, 2, 2.5]), h = kies(rnd, [4, 6, 8, 10, 12]), c = kies(rnd, [3, 3.5, 4, 5]);
     return {niveau: 6, tag: 'energie per dag', vraag: `Een warmtepomp gebruikt ${komma(P)} kW en draait ${h} uur per dag. De COP is ${komma(c)}.`, groot: 'Hoeveel warmte krijgt het huis per dag?',
       beeld: {toestel: 'warmtepomp'},
-      stappen: [getal('Elektrische energie per dag', P * h, {eenheid: 'kWh', tussen: true, hint: 'E = P · t'}), getal('Warmte per dag', P * h * c, {eenheid: 'kWh', hint: 'Warmte = COP × elektrische energie'})],
+      stappen: [getal('Elektrische energie per dag', P * h, {eenheid: 'kWh', tussen: true, denkfouten: [[P, 'Dit is het vermogen. Gebruik ook de tijd om de energie te bepalen.']], hint: 'E = P · t'}), getal('Warmte per dag', P * h * c, {eenheid: 'kWh', hint: 'Warmte = COP × elektrische energie'})],
       uitleg: `E = ${komma(P)} × ${h} = ${komma(P * h)} kWh stroom. Warmte = ${komma(c)} × ${komma(P * h)} = ${komma(P * h * c)} kWh.`, kort: `${komma(P * h * c)} kWh warmte`};
   }
   if (soort === 'kosten') {
@@ -222,7 +222,7 @@ function vraagBegrip(rnd) {
 const MAKERS = {1: vraagOnderdeel, 2: vraagGebeurt, 3: vraagBalans, 4: vraagCop, 5: vraagCarnot, 6: vraagKosten, 7: vraagBegrip};
 export function maakVraag(niveau, rnd = Math.random) { const n = niveau === 8 ? 1 + Math.floor(rnd() * 7) : niveau; return MAKERS[n](rnd); }
 // Getalcontrole: gedeeld met de andere techniek-labs (afrondingsbewust, kelvin met 273 of 273,15).
-export {getalGoed} from '../oefenen/getal.js';
+export {getalGoed, getalDenkfout, getalMetEenheid} from '../oefenen/getal.js';
 export function leesGetal(t) {
   let s = String(t).trim().replace(/\s/g, '').replace(/^≈/, '').replace(/^€/, '').replace(/%$/, '');
   if (s.includes('.') && s.includes(',')) s = s.replace(/\./g, '');

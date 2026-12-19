@@ -667,12 +667,13 @@ function renderVraag(){
     b.classList.add('no');b.disabled=true;Q.fout=true;const fb=$('#fb'+i);fb.className='fb bad';fb.innerHTML=`<b>Niet goed.</b> ${esc(s.opties[k])} klopt niet. ${R.support!=='none'&&s.hint?esc(s.hint):'Kijk nog eens goed en kies opnieuw.'}`;
   });
   $('#left').querySelectorAll('form[data-f]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();
-    const i=+f.dataset.f,s=Q.stappen[i],inp=$('#in'+i),fb=$('#fb'+i),v=K.leesGetal(inp.value);
+    const i=+f.dataset.f,s=Q.stappen[i],inp=$('#in'+i),fb=$('#fb'+i),{getal:v,feedback:eenheidtip}=K.getalMetEenheid(inp.value,s.eenheid,K.leesGetal);
+    if(eenheidtip){Q.fout=true;fb.className='fb bad';fb.textContent=eenheidtip;return;}
     if(inp.value.trim()===''||Number.isNaN(v)){fb.className='fb hint';fb.textContent='Vul een getal in. Gebruik een komma voor decimalen.';return;}
     if(K.getalGoed(s,v))return stapGoed(i);
     Q.fout=true;fb.className='fb bad';
-    const tip=Math.abs(v-s.antwoord*1000)<s.antwoord*10?' Let op de eenheid: reken mm om naar cm.':Math.abs(v*2-s.antwoord)<1e-6||Math.abs(v-s.antwoord*2)<1e-6?' Je zit er een factor 2 naast.':'';
-    fb.innerHTML=`<b>Niet goed.</b> ${esc(komma(v,2))} klopt niet.${tip} ${R.support!=='none'&&s.hint?esc(s.hint):'Probeer het nog eens.'}`;
+    const tip=K.getalDenkfout(s,v) || (s.antwoord!==0&&(Math.abs(v*2-s.antwoord)<1e-6||Math.abs(v-s.antwoord*2)<1e-6)?'Je zit er een factor 2 naast. Controleer wat je verdubbelt of halveert.':'');
+    fb.innerHTML=`<b>Niet goed.</b> ${esc(komma(v,2))} klopt niet. ${esc(tip)} ${R.support!=='none'&&s.hint?esc(s.hint):'Probeer het nog eens.'}`;
   }));
   if(Q.klaar)toonAfsluiting();
 }

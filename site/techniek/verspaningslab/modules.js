@@ -77,3 +77,21 @@ const definities = [
 export const modules = definities.map(definitie=>les(definitie,vragen[definitie.id]));
 // Oefenen op het model (zie ../oefenen/LEESMIJ.md).
 modules.forEach(module=>{module.oefenen=oefenvragen[module.id];});
+
+const onderzoek = {
+  "draaibank": {
+    vraag: "Hoe verandert de snijsnelheid bij een groter werkstuk als de hoofdas even snel blijft draaien?",
+    invoer: "diameter", uitvoer: "Snijsnelheid", punten: [25, 40, 55, 70, 85],
+    constant: "Dezelfde bewerking, hetzelfde toerental en dezelfde radiale snedediepte.",
+    tijd: 3
+  },
+  "freesmachine": {
+    vraag: "Welke invloed heeft het aantal snijkanten op de voedingssnelheid?",
+    invoer: "snijkanten", uitvoer: "Voedingssnelheid", punten: [2, 3, 4, 6, 8],
+    constant: "Houd toerental, voeding per tand en freesdiameter gelijk.",
+    tijd: 3
+  }
+};
+for (const module of modules) {
+  if (onderzoek[module.id]) module.onderzoek = onderzoek[module.id];
+}
