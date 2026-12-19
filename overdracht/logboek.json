@@ -10107,5 +10107,27 @@
       "leren/labs.js",
       "onderdelen.js"
     ]
+  },
+  {
+    "id": "poolvorm-euler-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Poolvorm en Euler",
+    "omschrijving": "Schrijf complexe getallen als r · e^(iφ), ontdek waarom e^(iπ) = −1 en vind alle wortels van zⁿ = w als regelmatige veelhoek.",
+    "vak": "wiskunde",
+    "lab": "wiskunde/poolvorm-euler.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1870
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/poolvorm-euler.html",
+      "toetslab/banken/poolvorm-euler.vragen.js",
+      "leren/labs.js",
+      "onderdelen.js"
+    ]
   }
 ]
