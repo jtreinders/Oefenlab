@@ -407,6 +407,41 @@ function vlak(o={}){
   if(o.kop){const b=Math.min(520,32+o.kop.length*13);g+=`<rect x="14" y="14" width="${b}" height="44" rx="10" fill="#fff" stroke="#d6dde8"/><text x="30" y="45" font-size="24" font-weight="700" fill="${INKT}">${esc(o.kop)}</text>`;}
   return {svg:g,vb:'0 0 560 520',alt:o.alt||'Het complexe vlak',venster:{x0:-5,x1:5,y0:-5,y1:5},omzet:(sx,sy)=>[(sx-OX)/u,(OY-sy)/u]};
 }
+
+/* ---------- beweging: een beeld dat zichzelf afspeelt ----------
+   beweeg(fn, duur) geeft het eerste beeld terug en speelt daarna fn(t) af, van t = 0 tot t = 1.
+   Onder het beeld staan "Speel opnieuw af" en "Pauzeren". Bij minder beweging staat meteen het eindbeeld.
+   deelW(w, t): het deel van "keer w" na tijd t (t = 1 is helemaal): draaien én rekken tegelijk. */
+const BW={id:0,raf:null,pauze:false,t:0,sc:null,fn:null,duur:1800};
+const BW_STIL=(()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){return false;}})();
+const toonKaal=toon;
+toon=function(sc){toonKaal(sc);bwBalk(!!sc.beweeg);};
+function bwBalk(aan){
+  let b=document.getElementById('bwbalk');
+  if(!b){const st=document.getElementById('stage');if(!st)return;b=document.createElement('div');b.id='bwbalk';b.className='vbar';
+    b.innerHTML='<button type="button" class="chipbtn" id="bwopnieuw">▶ Speel opnieuw af</button><button type="button" class="chipbtn" id="bwpauze" aria-pressed="false">Pauzeren</button>';
+    st.after(b);
+    b.querySelector('#bwopnieuw').onclick=()=>{if(BW.fn)bwStart(BW.fn,BW.duur,true);};
+    b.querySelector('#bwpauze').onclick=()=>{BW.pauze=!BW.pauze;bwKnop();};}
+  b.style.display=aan?'':'none';
+}
+function bwKnop(){const p=document.getElementById('bwpauze');if(p){p.setAttribute('aria-pressed',String(BW.pauze));p.textContent=BW.pauze?'Verder':'Pauzeren';}}
+const zacht=t=>t<.5?2*t*t:1-2*(1-t)*(1-t);
+function bwStart(fn,duur,nu){
+  const id=++BW.id;cancelAnimationFrame(BW.raf);BW.fn=fn;BW.duur=duur;BW.t=BW_STIL?1:0;BW.pauze=false;bwKnop();
+  let vorige=null,wacht=BW_STIL?0:600;
+  const teken=()=>{const sc=fn(zacht(BW.t));sc.beweeg=true;BW.sc=sc;return sc;};
+  const stap=ts=>{
+    if(BW.id!==id||SCENE!==BW.sc)return;
+    if(vorige!=null&&!BW.pauze){const dt=ts-vorige;if(wacht>0)wacht-=dt;else BW.t=Math.min(1,BW.t+dt/duur);}
+    vorige=ts;toon(teken());
+    if(BW.t<1)BW.raf=requestAnimationFrame(stap);};
+  const sc=teken();if(nu)toon(sc);
+  if(BW.t<1)BW.raf=requestAnimationFrame(stap);
+  return sc;
+}
+const beweeg=(fn,duur=1800)=>bwStart(fn,duur,false);
+const deelW=(w,t)=>{const r=absC(w),th=argC(w);return C(r**t*Math.cos(th*t),r**t*Math.sin(th*t));};
 /* Vergelijkingen met complexe oplossingen: z² = −k, discriminant, abc-formule, kwadraat afsplitsen,
    geconjugeerde paren en de koppeling met de grafiek van een parabool. Gebruikt delen/complexvlak.js. */
 const past=(...ps)=>Math.min(1,4.6/Math.max(1,...ps.flatMap(p=>[Math.abs(p.re),Math.abs(p.im)])));

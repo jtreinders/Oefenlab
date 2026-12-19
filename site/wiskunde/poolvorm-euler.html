@@ -64,6 +64,7 @@
     <p>Derde onderdeel over complexe getallen, op hoger-onderwijsniveau (en als verdieping voor vwo wiskunde D). Voorkennis: <a href="complexe-getallen.html">Rekenen met complexe getallen</a> (modulus en argument). De leerdoelen staan op het tabblad Uitleg onder <i>Dit leer je</i>.</p>
     <p>Afspraken: hoeken staan in de opgaven als veelvoud van π als dat netjes kan (stappen van 15°), maar de leerling vult argumenten in <b>graden</b> in. Een argument telt goed op een veelvoud van 360° na, op 0,1° nauwkeurig; bij wortels telt elke wortel goed. Moduli en a, b op twee decimalen.</p>
     <p>De formule van Euler wordt hier gebruikt, niet afgeleid (de reeksontwikkeling valt buiten dit lab). Oefenen: een ronde heeft 6 vragen, 5 foutloos is beheerst. Vrij proberen toont machten als spiraal, wortels als regelmatige veelhoek en e^(iφ) op de eenheidscirkel.</p>
+    <p>De machten (De Moivre) verschijnen in Uitleg en na een opgave één voor één, met <i>Speel opnieuw af</i> en <i>Pauzeren</i> onder het beeld.</p>
   </details>
 </div>
 
@@ -407,6 +408,41 @@ function vlak(o={}){
   if(o.kop){const b=Math.min(520,32+o.kop.length*13);g+=`<rect x="14" y="14" width="${b}" height="44" rx="10" fill="#fff" stroke="#d6dde8"/><text x="30" y="45" font-size="24" font-weight="700" fill="${INKT}">${esc(o.kop)}</text>`;}
   return {svg:g,vb:'0 0 560 520',alt:o.alt||'Het complexe vlak',venster:{x0:-5,x1:5,y0:-5,y1:5},omzet:(sx,sy)=>[(sx-OX)/u,(OY-sy)/u]};
 }
+
+/* ---------- beweging: een beeld dat zichzelf afspeelt ----------
+   beweeg(fn, duur) geeft het eerste beeld terug en speelt daarna fn(t) af, van t = 0 tot t = 1.
+   Onder het beeld staan "Speel opnieuw af" en "Pauzeren". Bij minder beweging staat meteen het eindbeeld.
+   deelW(w, t): het deel van "keer w" na tijd t (t = 1 is helemaal): draaien én rekken tegelijk. */
+const BW={id:0,raf:null,pauze:false,t:0,sc:null,fn:null,duur:1800};
+const BW_STIL=(()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){return false;}})();
+const toonKaal=toon;
+toon=function(sc){toonKaal(sc);bwBalk(!!sc.beweeg);};
+function bwBalk(aan){
+  let b=document.getElementById('bwbalk');
+  if(!b){const st=document.getElementById('stage');if(!st)return;b=document.createElement('div');b.id='bwbalk';b.className='vbar';
+    b.innerHTML='<button type="button" class="chipbtn" id="bwopnieuw">▶ Speel opnieuw af</button><button type="button" class="chipbtn" id="bwpauze" aria-pressed="false">Pauzeren</button>';
+    st.after(b);
+    b.querySelector('#bwopnieuw').onclick=()=>{if(BW.fn)bwStart(BW.fn,BW.duur,true);};
+    b.querySelector('#bwpauze').onclick=()=>{BW.pauze=!BW.pauze;bwKnop();};}
+  b.style.display=aan?'':'none';
+}
+function bwKnop(){const p=document.getElementById('bwpauze');if(p){p.setAttribute('aria-pressed',String(BW.pauze));p.textContent=BW.pauze?'Verder':'Pauzeren';}}
+const zacht=t=>t<.5?2*t*t:1-2*(1-t)*(1-t);
+function bwStart(fn,duur,nu){
+  const id=++BW.id;cancelAnimationFrame(BW.raf);BW.fn=fn;BW.duur=duur;BW.t=BW_STIL?1:0;BW.pauze=false;bwKnop();
+  let vorige=null,wacht=BW_STIL?0:600;
+  const teken=()=>{const sc=fn(zacht(BW.t));sc.beweeg=true;BW.sc=sc;return sc;};
+  const stap=ts=>{
+    if(BW.id!==id||SCENE!==BW.sc)return;
+    if(vorige!=null&&!BW.pauze){const dt=ts-vorige;if(wacht>0)wacht-=dt;else BW.t=Math.min(1,BW.t+dt/duur);}
+    vorige=ts;toon(teken());
+    if(BW.t<1)BW.raf=requestAnimationFrame(stap);};
+  const sc=teken();if(nu)toon(sc);
+  if(BW.t<1)BW.raf=requestAnimationFrame(stap);
+  return sc;
+}
+const beweeg=(fn,duur=1800)=>bwStart(fn,duur,false);
+const deelW=(w,t)=>{const r=absC(w),th=argC(w);return C(r**t*Math.cos(th*t),r**t*Math.sin(th*t));};
 /* Poolvorm en Euler: z = r · e^(iφ), de formule van Euler, rekenen in poolvorm, De Moivre en n-de-machtswortels.
    Gebruikt delen/complexvlak.js. Vervolg op Rekenen met complexe getallen. */
 const RAD=Math.PI/180;
@@ -473,8 +509,9 @@ function vMacht(){
   stappen.push({t:`Bereken de modulus en het argument van de ${n}e macht`,type:'getal',hint:`Modulus: ${rS.startsWith("√")?"("+rS+")":rS}${sup(n)}. Argument: ${n} × ${hoek(g)}, eventueel min een veelvoud van 360°.`,velden:[{l:'modulus',a:R,tol:Math.max(.006,R*1e-6),toon:nl(r2(R))},hoekVeld('argument (in graden)',G)],
     diagFn:v=>Math.abs(v[0]-r*n)<.01&&Math.abs(r*n-R)>.01?'Neem de modulus tot de macht, niet keer n.':'',tip:`${rS.startsWith("√")?"("+rS+")":rS}${sup(n)} ≈ ${nl(r2(R))} en ${n} × ${hoek(g)} = ${hoek(n*g)}`,uit:`${label}${sup(n)} = ${pool(R,G)}${heel?` = ${cz(C(Math.round(u.re),Math.round(u.im)))}`:''}`});
   return {tag:'machten (De Moivre)',ask:'De Moivre: (r · e^(iφ))ⁿ = rⁿ · e^(inφ). De modulus tot de macht, het argument keer n.',big:`Bereken ${label}${sup(n)} in poolvorm.`,cap:['Machten','Elke keer vermenigvuldigen: weer draaien en rekken.'],
-    scene:fa=>{const klaar=fa>=(cart?2:1),pts=[];for(let k=1;k<=(klaar?n:1);k++)pts.push(P(r**k,norm(k*g)));const s=past(...pts,C(1));
-      return vlak({s,pijlen:pts.map((p,i)=>({z:p,kleur:i===pts.length-1&&klaar?INKT:VAK,stippel:i>0&&i<pts.length-1})),punten:klaar?[{z:u,t:`${label}${sup(n)}`,kleur:INKT,links:u.re<0}]:[{z,t:label}],alt:klaar?`${label} tot de ${n}e: modulus ${nl(r2(R))}, argument ${hoek(G)}`:`Het punt ${label}`});},
+    scene:fa=>{const klaar=fa>=(cart?2:1),alle=[];for(let k=1;k<=n;k++)alle.push(P(r**k,norm(k*g)));const s=past(...alle,C(1));
+      const beeld=t=>{const m=klaar?Math.max(1,Math.min(n,1+Math.floor(t*(n-1)+1e-9))):1,pts=alle.slice(0,m);return vlak({s,pijlen:pts.map((p,i)=>({z:p,kleur:i===pts.length-1&&klaar?INKT:VAK,stippel:i>0&&i<pts.length-1})),punten:klaar&&m===n?[{z:u,t:`${label}${sup(n)}`,kleur:INKT,links:u.re<0}]:[{z,t:label}],alt:klaar?`${label} tot de ${n}e: modulus ${nl(r2(R))}, argument ${hoek(G)}`:`Het punt ${label}`});};
+      return klaar?beweeg(beeld,500*n):beeld(0);},
     steps:stappen,res:`${label}${sup(n)} = ${pool(R,G)}`};
 }
 function vWortel(){
@@ -545,7 +582,7 @@ const WALKS=[
     {t:'Poolvorm',p:'Zo wordt elk complex getal <b>z = r · e^(iφ)</b>. Voorbeeld: 1 + i = √2 · e^(i·π/4). Met e-machten wordt vermenigvuldigen heel eenvoudig.',sc:()=>vlak({s:1.8,pijlen:[{z:C(1,1)}],hoeken:[{z:C(1,1),r:.5,tekst:'π/4'}],punten:[{z:C(1,1),t:'√2 · e^(i·π/4)'}],alt:'1 + i in poolvorm'})}]},
   {n:'Rekenen in poolvorm',s:[
     {t:'Vermenigvuldigen',p:'Met de rekenregels voor machten: r₁e^(ia) · r₂e^(ib) = <b>r₁r₂ · e^(i(a + b))</b>. Moduli keer, argumenten plus. Dat is het draaien en rekken van het begin.',sc:()=>{const z=P(2,30),w=P(1.5,45),u=mul(z,w);return vlak({pijlen:[{z},{z:w,kleur:AMB},{z:u,kleur:INKT}],hoeken:[{z,r:.6,tekst:'30°'},{z:w,r:1,kleur:AMB,tekst:'45°'},{z:u,r:1.5,kleur:INKT,tekst:'75°'}],alt:'2e^(i30°) keer 1,5e^(i45°) is 3e^(i75°)'});}},
-    {t:'De Moivre',p:'Machten worden dan makkelijk: (r · e^(iφ))ⁿ = <b>rⁿ · e^(inφ)</b>. Voorbeeld: (1 + i)⁸ = (√2)⁸ · e^(i·8·π/4) = 16 · e^(i·2π) = <b>16</b>.',sc:()=>{const pts=[1,2,3,4,5,6,7,8].map(k=>P(Math.SQRT2**k,45*k));return vlak({s:.27,pijlen:pts.map((p,i)=>({z:p,kleur:i===7?INKT:VAK,stippel:i<7})),punten:[{z:pts[7],t:'(1 + i)⁸ = 16',kleur:INKT,links:true}],alt:'De machten van 1 + i draaien steeds 45° en rekken met √2'});}}]},
+    {t:'De Moivre',p:'Machten worden dan makkelijk: (r · e^(iφ))ⁿ = <b>rⁿ · e^(inφ)</b>. Voorbeeld: (1 + i)⁸ = (√2)⁸ · e^(i·8·π/4) = 16 · e^(i·2π) = <b>16</b>.',sc:()=>{const alle=[1,2,3,4,5,6,7,8].map(k=>P(Math.SQRT2**k,45*k));return beweeg(t=>{const m=1+Math.floor(t*7+1e-9),pts=alle.slice(0,m);return vlak({s:.27,pijlen:pts.map((p,i)=>({z:p,kleur:i===7?INKT:VAK,stippel:i<m-1})),punten:m===8?[{z:pts[7],t:'(1 + i)⁸ = 16',kleur:INKT,links:true}]:[],alt:'De machten van 1 + i draaien steeds 45° en rekken met √2'});},4000);}}]},
   {n:'Wortels',s:[
     {t:'Drie wortels',p:'Los op: z³ = 8. Eén oplossing ken je: 2. Maar 8 = 8 · e^(i·2π) = 8 · e^(i·4π) ook. Delen door 3 geeft drie hoeken: <b>0, 2π/3 en 4π/3</b>.',sc:()=>{const ws=[0,120,240].map(g=>P(2,g));return vlak({s:1.3,vlakken:[{pts:ws}],pijlen:ws.map(z=>({z})),punten:ws.map((z,k)=>({z,t:['2','2e^(i·2π/3)','2e^(i·4π/3)'][k],links:k===2})),alt:'De drie oplossingen van z³ = 8 vormen een gelijkzijdige driehoek'});}},
     {t:'Een regelmatige n-hoek',p:'zⁿ = w heeft altijd <b>n oplossingen</b>. Ze liggen allemaal op afstand ⁿ√|w| van 0 en <b>360° : n</b> uit elkaar: de hoekpunten van een regelmatige n-hoek.',sc:()=>startBeeld()},

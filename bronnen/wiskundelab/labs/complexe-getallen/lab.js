@@ -20,9 +20,13 @@ const kies2=()=>[C(nz(-3,3),nz(-3,3)),C(nz(-3,3),nz(-3,3))];
 function vOptel(){
   const [z,w]=kies2(),plus=Math.random()<.6,r=plus?som(z,w):min(z,w),op=plus?'+':'−';
   return {tag:plus?'optellen':'aftrekken',ask:plus?'Optellen is verschuiven: tel de reële delen op en de imaginaire delen.':'Aftrekken: trek de reële delen af en de imaginaire delen.',big:`${haak(z)} ${op} ${haak(w)} = ?`,cap:[plus?'Optellen':'Aftrekken',plus?'z + w: schuif z op met w.':'z − w: de pijl van w naar z.'],
-    scene:fa=>{const klaar=fa>=2;return vlak({s:past(z,w,r),pijlen:[{z},{z:w,kleur:AMB},...(klaar?(plus?[{van:z,z:r,kleur:AMB,stippel:true}]:[{van:w,z,kleur:INKT,stippel:true}]):[])],
-      vlakken:klaar&&plus?[{pts:[C(0),z,r,w]}]:[],punten:[{z,t:`z = ${cz(z)}`,links:z.re<0},{z:w,t:`w = ${cz(w)}`,kleur:AMB,links:w.re<0},...(klaar?[{z:r,t:cz(r),kleur:INKT,links:r.re<0}]:[])],
-      alt:klaar?`z ${op} w = ${cz(r)}`:`z = ${cz(z)} en w = ${cz(w)}`});},
+    scene:fa=>{const klaar=fa>=2,s=past(z,w,r),beeld=t=>{
+      // optellen: w schuift naar de punt van z; aftrekken: de pijl van w naar z schuift naar 0
+      const v=plus?C(z.re*t,z.im*t):C(w.re*(1-t),w.im*(1-t)),e=plus?som(v,w):som(v,min(z,w)),af=klaar&&t>=1;
+      return vlak({s,pijlen:[{z},{z:w,kleur:AMB},...(klaar?[{van:v,z:e,kleur:plus?AMB:INKT,stippel:!af}]:[])],
+      vlakken:af&&plus?[{pts:[C(0),z,r,w]}]:[],punten:[{z,t:`z = ${cz(z)}`,links:z.re<0},{z:w,t:`w = ${cz(w)}`,kleur:AMB,links:w.re<0},...(af?[{z:r,t:cz(r),kleur:INKT,links:r.re<0}]:[])],
+      alt:klaar?`z ${op} w = ${cz(r)}`:`z = ${cz(z)} en w = ${cz(w)}`});};
+      return klaar?beweeg(beeld,2000):beeld(0);},
     steps:[{t:'Reken het reële deel uit',tussen:true,type:'getal',hint:`De reële delen zijn ${nl(z.re)} en ${nl(w.re)}.`,velden:[{l:'reëel deel',a:r.re}],tip:`${nl(z.re)} ${op} ${haak(C(w.re))}`,uit:`Reëel deel: ${nl(r.re)}`},
       {t:'Schrijf de uitkomst op',type:'getal',hint:ZET,velden:VELDEN(r),
         diagFn:w2=>!plus&&w2[0]===r.re&&w2[1]===z.im+w.im?'Let op: je moet ook de imaginaire delen aftrekken.':'',tip:`(${nl(z.re)} ${op} ${haak(C(w.re))}) + (${nl(z.im)} ${op} ${haak(C(w.im))})i`,uit:`${haak(z)} ${op} ${haak(w)} = ${cz(r)}`}],
@@ -31,8 +35,9 @@ function vOptel(){
 function vMaal(){
   const [z,w]=kies2(),r=mul(z,w),t2=-z.im*w.im;
   return {tag:'vermenigvuldigen',ask:'Werk de haakjes uit, net als bij (a + b)(c + d). Gebruik i² = −1.',big:`${haak(z)} · ${haak(w)} = ?`,cap:['Vermenigvuldigen','De afstanden worden vermenigvuldigd, de hoeken opgeteld.'],
-    scene:fa=>{const klaar=fa>=2;return vlak({s:past(z,w,r),pijlen:[{z},{z:w,kleur:AMB},...(klaar?[{z:r,kleur:INKT}]:[])],hoeken:klaar?[{z,r:.7},{z:r,r:1.1,kleur:INKT}]:[],
-      punten:[{z,t:`z = ${cz(z)}`,links:z.re<0},{z:w,t:`w = ${cz(w)}`,kleur:AMB,links:w.re<0},...(klaar?[{z:r,t:cz(r),kleur:INKT,links:r.re<0}]:[])],alt:klaar?`z · w = ${cz(r)}`:`z = ${cz(z)} en w = ${cz(w)}`});},
+    scene:fa=>{const klaar=fa>=2,s=past(z,w,r),beeld=t=>{const u=mul(z,deelW(w,t));return vlak({s,pijlen:[{z},{z:w,kleur:AMB},...(klaar?[{z:u,kleur:INKT}]:[])],hoeken:klaar?[{z,r:.7},{z:u,r:1.1,kleur:INKT}]:[],
+      punten:[{z,t:`z = ${cz(z)}`,links:z.re<0},{z:w,t:`w = ${cz(w)}`,kleur:AMB,links:w.re<0},...(klaar?[{z:u,t:t>=1?cz(r):'',kleur:INKT,links:r.re<0}]:[])],alt:klaar?`z · w = ${cz(r)}`:`z = ${cz(z)} en w = ${cz(w)}`});};
+      return klaar?beweeg(beeld,2200):beeld(0);},
     steps:[{t:'Welk getal geeft de term met i²?',tussen:true,type:'getal',hint:`De term met i² is ${nl(z.im)}i · ${haak(C(0,w.im))} = ${nl(z.im*w.im)}i². Vervang i² door −1.`,velden:[{l:'term met i²',a:t2}],
         diag:t2?[[-t2,'Vergeet niet: i² = −1. Het teken draait om.']]:[],tip:`${nl(z.im*w.im)} · −1`,uit:`${nl(z.im*w.im)}i² = ${nl(t2)}`},
       {t:'Schrijf de uitkomst op',type:'getal',hint:`Vier termen: ${nl(z.re)} · ${haak(C(w.re))}, ${nl(z.re)} · ${haak(C(0,w.im))}, ${cz(C(0,z.im))} · ${haak(C(w.re))} en de term met i². Tel de gewone getallen bij elkaar en de termen met i.`,velden:VELDEN(r),
@@ -146,11 +151,11 @@ function renderVrij(){
 const z0=C(2,1),w0=C(1,3);
 const WALKS=[
   {n:'Optellen',s:[
-    {t:'Optellen is verschuiven',p:'(2 + i) + (1 + 3i): tel de reële delen op (2 + 1 = 3) en de imaginaire delen (1 + 3 = 4). De uitkomst is <b>3 + 4i</b>. In het beeld schuif je de pijl van z op met w.',sc:()=>vlak({pijlen:[{z:z0},{z:w0,kleur:AMB},{van:z0,z:som(z0,w0),kleur:AMB,stippel:true}],vlakken:[{pts:[C(0),z0,som(z0,w0),w0]}],punten:[{z:z0,t:'2 + i'},{z:w0,t:'1 + 3i',kleur:AMB},{z:som(z0,w0),t:'3 + 4i',kleur:INKT}],alt:'2 + i plus 1 + 3i is 3 + 4i, een parallellogram'})},
+    {t:'Optellen is verschuiven',p:'(2 + i) + (1 + 3i): tel de reële delen op (2 + 1 = 3) en de imaginaire delen (1 + 3 = 4). De uitkomst is <b>3 + 4i</b>. In het beeld schuif je de pijl van z op met w.',sc:()=>beweeg(t=>{const v=C(z0.re*t,z0.im*t);return vlak({pijlen:[{z:z0},{z:w0,kleur:AMB},{van:v,z:som(v,w0),kleur:AMB,stippel:true}],vlakken:t>=1?[{pts:[C(0),z0,som(z0,w0),w0]}]:[],punten:[{z:z0,t:'2 + i'},{z:w0,t:'1 + 3i',kleur:AMB},...(t>=1?[{z:som(z0,w0),t:'3 + 4i',kleur:INKT}]:[])],alt:'2 + i plus 1 + 3i is 3 + 4i, een parallellogram'});},2000)},
     {t:'Aftrekken',p:'(3 + 2i) − (1 + 3i) = (3 − 1) + (2 − 3)i = <b>2 − i</b>. Trek ook de imaginaire delen af. In het beeld is z − w de pijl van w naar z.',sc:()=>vlak({pijlen:[{z:C(3,2)},{z:w0,kleur:AMB},{van:w0,z:C(3,2),kleur:INKT,stippel:true},{z:C(2,-1),kleur:INKT}],punten:[{z:C(3,2),t:'3 + 2i'},{z:w0,t:'1 + 3i',kleur:AMB},{z:C(2,-1),t:'2 − i',kleur:INKT}],alt:'3 + 2i min 1 + 3i is 2 − i'})}]},
   {n:'Vermenigvuldigen',s:[
     {t:'Haakjes uitwerken',p:'(2 + i)(1 + 3i) = 2 + 6i + i + 3i². Omdat i² = −1 wordt 3i² gelijk aan −3. Samen: 2 − 3 + 7i = <b>−1 + 7i</b>.',sc:()=>vlak({s:.6,pijlen:[{z:z0},{z:w0,kleur:AMB},{z:mul(z0,w0),kleur:INKT}],punten:[{z:z0,t:'2 + i'},{z:w0,t:'1 + 3i',kleur:AMB},{z:mul(z0,w0),t:'−1 + 7i',kleur:INKT,links:true}],alt:'2 + i keer 1 + 3i is −1 + 7i'})},
-    {t:'Hoeken optellen',p:'Kijk naar de hoeken. 2 + i maakt 26,6° met de reële as, 1 + 3i maakt 71,6°. Het product maakt 26,6° + 71,6° = <b>98,1°</b>. Vermenigvuldigen <b>telt de hoeken op</b>.',sc:()=>vlak({s:.6,pijlen:[{z:z0},{z:w0,kleur:AMB},{z:mul(z0,w0),kleur:INKT}],hoeken:[{z:z0,r:1.2,tekst:'26,6°'},{z:w0,r:2.1,kleur:AMB,tekst:'71,6°'},{z:mul(z0,w0),r:3.2,kleur:INKT,tekst:'98,1°'}],alt:'De hoeken 26,6° en 71,6° tellen op tot 98,1°'})},
+    {t:'Hoeken optellen',p:'Kijk naar de hoeken. 2 + i maakt 26,6° met de reële as, 1 + 3i maakt 71,6°. Het product maakt 26,6° + 71,6° = <b>98,1°</b>. Vermenigvuldigen <b>telt de hoeken op</b>.',sc:()=>beweeg(t=>{const u=mul(z0,deelW(w0,t));return vlak({s:.6,pijlen:[{z:z0},{z:w0,kleur:AMB},{z:u,kleur:INKT}],hoeken:[{z:z0,r:1.2,tekst:'26,6°'},{z:w0,r:2.1,kleur:AMB,tekst:'71,6°'},{z:u,r:3.2,kleur:INKT,tekst:t>=1?'98,1°':''}],alt:'z draait 71,6° verder en rekt: de hoeken tellen op tot 98,1°'});},2400)},
     {t:'Afstanden vermenigvuldigen',p:'De afstanden tot 0 zijn √5 ≈ 2,24 en √10 ≈ 3,16. Het product ligt op √50 ≈ 7,07 = 2,24 × 3,16. Vermenigvuldigen <b>vermenigvuldigt de afstanden</b>. Dat is precies het draaien en rekken uit Imaginaire getallen.',sc:()=>vlak({s:.6,pijlen:[{z:z0},{z:w0,kleur:AMB},{z:mul(z0,w0),kleur:INKT}],punten:[{z:z0,t:'2,24'},{z:w0,t:'3,16',kleur:AMB},{z:mul(z0,w0),t:'7,07',kleur:INKT,links:true}],alt:'De afstanden 2,24 en 3,16 geven samen 7,07'})}]},
   {n:'Geconjugeerde en modulus',s:[
     {t:'Spiegelen',p:'De <b>geconjugeerde</b> van z = 3 + 2i is z̄ = <b>3 − 2i</b>. Het reële deel blijft gelijk, het teken van het imaginaire deel draait om. In het vlak: spiegelen in de reële as.',sc:()=>vlak({punten:[{z:C(3,2),t:'z = 3 + 2i'},{z:C(3,-2),t:'z̄ = 3 − 2i',kleur:AMB}],vlakken:[{pts:[C(3,2),C(3,-2)]}],alt:'3 + 2i en 3 − 2i, gespiegeld in de reële as'})},

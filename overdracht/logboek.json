@@ -10174,5 +10174,26 @@
       "presentatielab/dias/complexe-vergelijkingen.dias.js",
       "presentatielab/index.html"
     ]
+  },
+  {
+    "id": "complexe-getallen-animaties",
+    "publicatiedatum": null,
+    "titel": "Zie de getallenlijn rekken en draaien",
+    "omschrijving": "In Imaginaire getallen en de andere labs over complexe getallen beweegt het beeld nu: je ziet de lijn rekken, krimpen en draaien.",
+    "vak": "wiskunde",
+    "lab": "wiskunde/imaginaire-getallen.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1873
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/imaginaire-getallen.html",
+      "wiskunde/complexe-getallen.html",
+      "wiskunde/poolvorm-euler.html"
+    ]
   }
 ]
