@@ -1,4 +1,15 @@
 // Lab "Bronnen en reclame" (leerjaar 1 en 2, mediawijsheid): betrouwbare bronnen, reclametrucs, feit of reclameclaim. Eigen zinnen (geschreven voor Oefenlab, 2026). Alle merknamen zijn verzonnen. Zie taallab.js voor de notatie.
+const zoemrAffiche = `<span id="zoemr-affiche" style="display:block;position:relative;max-width:620px;margin:12px 0 6px;border-radius:8px;overflow:hidden;color:#16233b">
+  <img src="beelden/bronnen-en-reclame/zoemr-productbeeld.webp" width="1050" height="700"
+    alt="Een smal turquoise drankblik op een gele achtergrond." style="display:block;width:100%;height:auto">
+  <span style="display:block;position:absolute;left:5%;top:24%;width:43%;line-height:1.15">
+    <strong style="font-size:clamp(1.35rem,5vw,2.4rem);display:block;margin-bottom:.3em">Zoemr</strong>
+    <strong style="font-size:clamp(1rem,3.8vw,1.5rem)">De beste start van je dag!</strong>
+  </span>
+  <span style="position:absolute;left:62.5%;bottom:18%;transform:translateX(-50%);white-space:nowrap;
+    background:#fff;color:#16233b;border-radius:3px;padding:2px 6px;font-size:.95rem;font-weight:700">250 ml</span>
+</span>`;
+
 export default {
   titel: 'Bronnen en reclame',
   regels: {
@@ -21,7 +32,8 @@ export default {
     advertorial: 'Dit is een <b>advertorial</b>: het ziet eruit als een gewoon artikel, maar het is reclame. Een bedrijf heeft ervoor betaald.'
   },
   uitleg: {
-    wat: '<b>Leerjaar 1 en 2.</b> Een <b>bron</b> is de plek waar informatie vandaan komt: een website, een boek, een filmpje of een bericht. Niet elke bron is <b>betrouwbaar</b>. Controleer daarom wie de schrijver is en waarom hij schrijft. <b>Reclame</b> wil dat je iets koopt of doet. Reclame werkt omdat de maker op je <b>gevoel</b> speelt: je wilt erbij horen, je wilt niets missen en je vertrouwt bekende mensen en experts. Dan beslis je snel, zonder goed na te denken. Daarvoor gebruikt de maker <b>reclametrucs</b>. In de tabel zie je de trucs, met een voorbeeld en waarom de truc werkt.',
+    wat: '<b>Leerjaar 1 en 2.</b> Een <b>bron</b> is de plek waar informatie vandaan komt: een website, een boek, een filmpje of een bericht. Niet elke bron is <b>betrouwbaar</b>. Controleer daarom wie de schrijver is en waarom hij schrijft. <b>Reclame</b> wil dat je iets koopt of doet. Reclame werkt omdat de maker op je <b>gevoel</b> speelt: je wilt erbij horen, je wilt niets missen en je vertrouwt bekende mensen en experts. Dan beslis je snel, zonder goed na te denken. Daarvoor gebruikt de maker <b>reclametrucs</b>. Kijk naar het oefenvoorbeeld hieronder.' + zoemrAffiche +
+      'De <b>250 ml</b> op het blikje kun je nameten. <b>De beste start van je dag</b> is een reclameclaim. Het merk is verzonnen en het productbeeld is gemaakt met AI. In de tabel zie je meer reclametrucs.',
     tabel: [
       ['bekend gezicht', '<i>Een bekende voetballer drinkt Zoemr.</i><br>Je wilt lijken op iemand die je leuk vindt.'],
       ['schaarste of tijdsdruk', '<i>Nog maar 3! Alleen vandaag!</i><br>Je bent bang dat je iets mist.'],
