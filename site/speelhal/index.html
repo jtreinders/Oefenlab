@@ -185,6 +185,8 @@
       uitleg: 'Jij bent een atoom tussen moleculen en ionen. Wissel van lading en overleef negen werelden.', demo: 'storm' },
     { id: 'elementenbreker', leer: [['Periodiek systeem', 'scheikunde/periodiek-systeem/index.html'], ['Atomen en ionen', 'scheikunde/deeltjeslab.html'], ['Orbitalen (hoger onderwijs)', 'hoger-onderwijs/orbitallab/']], titel: 'ELEMENTENBREKER', vak: 'Scheikunde · periodiek systeem', neon: 'var(--geel)', pad: 'elementenbreker/',
       uitleg: 'Breek het periodiek systeem af, element voor element. Edelgassen zijn taai. Pak de power-ups!', icoon: 'breker', demo: 'breker' },
+    { id: 'korfkoorts', nieuw: '2026-12-19', leer: [['Korfbal', 'lo/korfbal/'], ['Tactiek bij teamsporten', 'natuurkunde/tactieklab/'], ['Parabolen', 'wiskunde/parabolenlab.html']], titel: 'KORFKOORTS', vak: 'Sport · korfbal', neon: 'var(--groen)', pad: 'korfkoorts/',
+      uitleg: 'Arcadekorfbal, twee tegen twee. Loop vrij, vraag de bal en schiet alleen als je niet verdedigd staat.', demo: 'korf' },
     { id: 'doorgeslikt', leer: [['Spijsvertering', 'biologie/spijsvertering/spijsverteringslab.html']], titel: 'DOORGESLIKT', vak: 'Biologie · spijsvertering', neon: 'var(--groen)', pad: 'doorgeslikt/',
       uitleg: 'Kom heel door het spijsverteringskanaal. Bescherm je koolhydraten, eiwitten en vetten op de juiste plek.', icoon: 'darm', demo: 'darm' },
     { id: 'brug-onder-vuur', leer: [['Bruggen en constructies', 'natuurkunde/constructielab/']], titel: 'BRUG ONDER VUUR', vak: 'Natuurkunde · constructies', neon: 'var(--oranje)', pad: 'brug-onder-vuur/',
@@ -329,6 +331,19 @@
   const bol = (g, x, y, r, kl) => { const gr = g.createRadialGradient(x - r * .4, y - r * .4, r * .1, x, y, r); gr.addColorStop(0, '#fff'); gr.addColorStop(.25, kl); gr.addColorStop(1, '#0008'); g.fillStyle = gr; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); };
   const gloed = (g, x, y, r, kl, a) => { const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, kl); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.globalAlpha = a || .5; g.fillStyle = gr; g.fillRect(x - r, y - r, r * 2, r * 2); g.globalAlpha = 1; };
   const DEMOS = {
+    korf(g, st) { // Korfkoorts: een speler schiet in een boog op de korf
+      const t = st.t % 3;
+      g.fillStyle = '#2a2050'; g.fillRect(0, 0, 320, 70);
+      for (let i = 0; i < 32; i++) { g.fillStyle = ['#e0342a', '#14a3a0', '#ffe14d', '#f4f4f4'][i % 4]; g.fillRect(i * 10 + 2, 40 + (i % 2) * 10, 6, 6); }
+      g.fillStyle = '#c99a55'; g.beginPath(); g.moveTo(30, 90); g.lineTo(290, 90); g.lineTo(320, 240); g.lineTo(0, 240); g.fill();
+      g.strokeStyle = '#fff'; g.lineWidth = 2; g.beginPath(); g.ellipse(200, 190, 50, 18, 0, 0, 7); g.stroke();
+      g.fillStyle = '#d8dde6'; g.fillRect(238, 100, 4, 90); g.fillStyle = '#ffd23f'; g.fillRect(232, 92, 16, 10);
+      const sx = 90, sy = 200; g.fillStyle = '#e0342a'; g.fillRect(sx - 7, sy - 40, 14, 18); g.fillStyle = '#e8b48c'; g.fillRect(sx - 5, sy - 52, 10, 10); g.fillRect(sx - 6, sy - 22, 4, 20); g.fillRect(sx + 2, sy - 22, 4, 20);
+      g.fillStyle = '#f2cc5c'; g.fillRect(sx - 6, sy - 55, 12, 4);
+      const p = Math.min(1, t / 1.4), bx = sx + (240 - sx) * p, by = (sy - 56) + (95 - (sy - 56)) * p - Math.sin(p * Math.PI) * 70;
+      g.fillStyle = '#ffd23f'; g.beginPath(); g.arc(bx, by, 5, 0, 7); g.fill();
+      if (t > 1.4 && t < 2.4) { g.font = '12px "Press Start 2P", monospace'; g.fillStyle = '#5dff8f'; g.textAlign = 'center'; g.fillText('RAAK!', 240, 80); }
+    },
     weg(g, st) { // Outlabrun: weg naar de zonsondergang
       const t = st.t, hor = 110, lucht = g.createLinearGradient(0, 0, 0, hor); lucht.addColorStop(0, '#2a1660'); lucht.addColorStop(0.7, '#ff6a7a'); lucht.addColorStop(1, '#ffc05a');
       g.fillStyle = lucht; g.fillRect(0, 0, 320, hor); g.fillStyle = '#fff3b0'; g.beginPath(); g.arc(160, hor, 26, Math.PI, 0); g.fill();
