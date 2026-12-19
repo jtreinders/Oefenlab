@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cirkelduik – Speelhal</title>
+<meta name="description" content="Verborgen arcadehandbalspel: drie tegen drie plus keeper. Stuit, pass en duik met een sprongworp over de cirkel.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="../../gedeeld/lettertypen.css">
+<style>
+  /* Speelhal-uitzondering (AGENTS.md §10): eigen arcadestijl, donker. Gelijk aan Outlabrun en Korfkoorts. */
+  /* Speelhal-uitzondering (AGENTS.md §10): eigen arcadestijl, donker. */
+  @font-face { font-family: 'Press Start 2P'; font-style: normal; font-weight: 400; font-display: swap;
+    src: url(../lettertypen/press-start-2p-latin-400-normal.woff2) format('woff2'); }
+  :root { --tekst: #ecf3ff; --zacht: #b9c3dd; --geel: #ffe14d; --roze: #ff4fd8; --groen: #5dff8f; --cyaan: #3ee8ff; --rood: #ff5a3c;
+          --pixel: 'Press Start 2P', 'Share Tech Mono', monospace; --mono: 'Share Tech Mono', ui-monospace, monospace; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #07060f; color: var(--tekst); font: 18px/1.5 var(--mono); }
+  body { display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden;
+         -webkit-user-select: none; user-select: none; }
+  #veld { position: relative; }
+  canvas { display: block; touch-action: none; background: #000; border-radius: 6px; outline: none; }
+  :focus-visible { outline: 3px solid var(--geel); outline-offset: 2px; }
+  canvas:focus-visible { outline: 2px solid rgba(62,232,255,.55); outline-offset: 2px; }
+  .bediening { display: flex; gap: 8px; align-items: center; justify-content: center; flex-wrap: wrap; padding: 8px; }
+  button, .knop { font: inherit; color: var(--tekst); background: rgba(62,232,255,.08); border: 2px solid var(--cyaan);
+         border-radius: 6px; min-height: 44px; min-width: 44px; padding: 6px 14px; cursor: pointer; text-decoration: none;
+         display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+  button:hover, .knop:hover { background: rgba(62,232,255,.2); }
+  button:disabled { opacity: .55; cursor: default; }
+  .bediening button.in { background: #fff; color: #111; }
+  .bediening .gas { border-color: var(--groen); color: var(--groen); min-width: 76px; }
+  .bediening .rem { border-color: var(--rood); color: var(--rood); min-width: 76px; }
+
+  .scherm { position: fixed; inset: 0; z-index: 5; display: flex; align-items: center; justify-content: center; padding: 12px;
+            background: rgba(7, 6, 15, .78); overflow: auto; }
+  .scherm[hidden] { display: none; }
+  .paneel { max-width: 640px; width: 100%; text-align: center; }
+  h1 { font: 400 clamp(22px, 5.2vw, 46px)/1.2 var(--pixel); margin: 0 0 6px; font-style: italic;
+       background: linear-gradient(#fff6c8 0%, #ffe14d 45%, #ff7a2a 55%, #ff3a6a 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
+       filter: drop-shadow(3px 3px 0 #2a0a3a); letter-spacing: 2px; }
+  .onder { font: 400 12px var(--pixel); color: var(--cyaan); margin: 0 0 14px; }
+  h2 { font: 400 clamp(14px, 2.6vw, 20px)/1.4 var(--pixel); margin: 0 0 12px; color: var(--geel); }
+  .paneel p { margin: 8px auto; max-width: 60ch; }
+  .rij { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin: 12px 0; }
+  .keuze[aria-pressed="true"] { background: var(--cyaan); color: #07060f; }
+  .groot { font-family: var(--pixel); font-size: 14px; border-color: var(--geel); color: var(--geel); background: rgba(255,225,77,.08); }
+  .klein { font-size: 15px; color: var(--zacht); }
+  #zenders .keuze { flex-direction: column; min-width: 170px; padding: 10px 14px; }
+  #zenders .titel { font: 400 12px var(--pixel); }
+  #zenders small { font-size: 14px; }
+  .radio { font: 400 11px var(--pixel); color: var(--groen); letter-spacing: 1px; }
+  .records { margin: 6px auto; border-collapse: collapse; font-size: 16px; }
+  .records caption { color: var(--zacht); font-size: 14px; white-space: nowrap; }
+  .records td { padding: 2px 10px; }
+  .antwoorden { display: grid; gap: 8px; margin: 12px 0; }
+  .antwoorden button { justify-content: flex-start; text-align: left; }
+  .goed { color: var(--groen); } .fout { color: #ff8a8a; }
+  #eindFout { text-align: left; font-size: 15px; } #eindFout ul { margin: 4px 0; padding-left: 20px; } #eindFout i { color: var(--groen); font-style: normal; }
+  input.letters { font: 400 20px var(--pixel); width: 5.5em; text-align: center; text-transform: uppercase;
+                  background: #000; color: var(--geel); border: 2px solid var(--geel); border-radius: 6px; padding: 8px; }
+  #info { width: 100%; max-width: 960px; padding: 6px 12px; font-size: 15px; line-height: 1.45; border-bottom: 1px solid #3a3160; text-align: center; }
+  #info b { font: 400 11px var(--pixel); color: var(--geel); margin-right: 8px; }
+  @media (max-height: 500px) {
+    body { display: block; }
+    #veld { position: fixed; left: 0; top: var(--veldtop, 0); }
+    #info { position: fixed; top: 0; right: 0; bottom: 0; left: auto; width: var(--zij, 170px); max-width: none; z-index: 3;
+            background: #07060f; border: 0; border-left: 1px solid #3a3160; font-size: 13px; line-height: 1.35; padding: 8px 10px; overflow-y: auto; text-align: left; }
+    #info b { display: block; margin: 0 0 4px; }
+    .bediening { position: fixed; bottom: 0; left: 0; right: var(--zij, 170px); z-index: 3; padding: 4px; pointer-events: none; justify-content: space-between; }
+    .bediening button { min-width: 56px; pointer-events: auto; background: rgba(7,6,15,.55); }
+  }
+  .bediening .actie { border-color: var(--groen); color: var(--groen); min-width: 84px; font-family: var(--pixel); font-size: 12px; }
+  .bediening .schiet { border-color: var(--geel); color: var(--geel); min-width: 84px; font-family: var(--pixel); font-size: 12px; }
+  .bediening .turbo { border-color: var(--cyaan); font-family: var(--pixel); font-size: 11px; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+</style>
+
+</head>
+<body>
+<h1 class="sr">Cirkelduik</h1>
+<p id="melding" class="sr" aria-live="polite"></p>
+<div id="veld">
+  <canvas id="c" width="960" height="672" tabindex="0"
+    aria-label="Cirkelduik, het speelveld. Pijltjes of slepen: je speler. Spatie: passen of blokken. X: sprongworp, ingedrukt houden en loslaten als het richtkruis goed staat. Shift: turbo. P: pauze."></canvas>
+
+  <section class="scherm" id="menu" aria-labelledby="menuTitel">
+    <div class="paneel">
+      <h2 class="sr">Menu</h2>
+      <h1 id="menuTitel">CIRKELDUIK</h1>
+      <p class="onder">ARCADEHANDBAL · 3 TEGEN 3 + KEEPER</p>
+      <p>Jouw <b>Blauwe Valken</b> spelen tegen de <b>Gele Wespen</b>. Je bestuurt de speler met de bal. Lopen = stuiten, dat mag. Sta je stil met de bal, dan heb je <b>hooguit 3 seconden</b>.</p>
+      <p>Druk op SCHIET voor een <b>sprongworp</b>: houd vast, een richtkruis zwaait over het doel en je laat los als het in een hoek staat, ver van de keeper. Met de bal in het <b>doelgebied</b> (6 meter) staan mag niet, er overheen springen wel.</p>
+      <div class="rij" role="group" aria-label="Uiterlijk"><button class="keuze" data-look="retro">Retro (arcade)</button><button class="keuze" data-look="modern">Modern</button></div>
+      <div class="rij" role="group" aria-label="Niveau">
+        <button class="keuze" data-niveau="makkelijk" aria-pressed="false">Makkelijk</button>
+        <button class="keuze" data-niveau="normaal" aria-pressed="true">Normaal</button>
+        <button class="keuze" data-niveau="moeilijk" aria-pressed="false">Moeilijk</button></div>
+      <div class="rij"><button class="keuze" id="leren" aria-pressed="true">Fluit jij? (spelregelvragen)</button></div>
+      <div class="rij"><button class="groot" id="start">INSERT COIN ▶</button></div>
+      <p class="klein">← ↑ → ↓ of slepen: je speler · spatie: PASS (aanval) of BLOK (verdediging) · X: SPRONGWORP · shift: TURBO · P: pauze.</p>
+      <table class="records" id="records"></table>
+      <div class="rij"><a class="knop" href="../">← Terug naar de speelhal</a></div>
+    </div>
+  </section>
+
+  <section class="scherm" id="pauze" hidden aria-labelledby="pauzeTitel">
+    <div class="paneel">
+      <h2 id="pauzeTitel">PAUZE</h2>
+      <div class="rij"><button class="groot" id="verder">VERDER ▶</button><button id="stoppen">Stoppen</button></div>
+    </div>
+  </section>
+
+  <section class="scherm" id="vraagScherm" hidden aria-labelledby="vraagTitel">
+    <div class="paneel">
+      <h2 id="vraagTitel">FLUIT JIJ?</h2>
+      <p id="vraagTekst"></p>
+      <div class="antwoorden" id="vraagOpties"></div>
+      <p id="vraagUitleg" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="scherm" id="eind" hidden aria-labelledby="eindTitel">
+    <div class="paneel">
+      <h2 id="eindTitel"></h2>
+      <p id="eindStand"></p>
+      <p id="eindScore"></p>
+      <div id="eindRecord" hidden>
+        <p><b>Nieuw record!</b> Typ drie letters.</p>
+        <div class="rij"><input class="letters" id="letters" maxlength="3" aria-label="Drie letters voor de ranglijst" autocomplete="off"><button id="bewaar">Bewaar</button></div>
+      </div>
+      <div class="rij"><button class="groot" id="opnieuw">OPNIEUW ▶</button><button id="naarMenu">Menu</button></div>
+      <p class="klein"><a class="knop" href="../../lo/handbal/">Leer de spelregels in Handbal</a></p>
+    </div>
+  </section>
+</div>
+
+<div id="info" aria-hidden="true"><b>CIRKELDUIK</b>Stuit en pass. SCHIET = sprongworp: laat los als het richtkruis in een hoek staat.</div>
+<div class="bediening" id="bediening">
+  <button class="turbo" data-knop="turbo" aria-label="Turbo: sneller lopen">TURBO</button>
+  <button class="actie" data-knop="actie" aria-label="Passen, of in de verdediging blokken">PASS</button>
+  <button class="schiet" data-knop="schiet" aria-label="Sprongworp: ingedrukt houden en loslaten om te gooien">SCHIET</button>
+  <button data-knop="pauze" aria-label="Pauze">II</button>
+</div>
+
+<script src="../speelhal.js"></script>
+<script src="../sport/motor.js"></script>
+<script src="data.js"></script>
+<script src="spel.js"></script>
+</body>
+</html>

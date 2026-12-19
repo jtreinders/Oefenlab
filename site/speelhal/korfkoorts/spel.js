@@ -14,7 +14,8 @@ const geluid = S.geluid(SH);
 
 /* ---------- veld: één vak van 20 × 20 meter, de paal op 1/6 van de veldlengte van de achterlijn ---------- */
 const VAK = 20, PAAL = { x: VAK - 40 / 6, z: 10 }, KORF = 3.5, RING = 0.2, ARM = 1.1;
-const cam = S.camera({ lengte: VAK, breedte: VAK, midx: 10, cx: W / 2, y0: 82, px: 19.6, pz: 8.3, ph: 26 });   // ingezoomd: het vak vult het scherm
+// Ingezoomd met grote spelers; de camera schuift mee met de bal over de lengte van het vak.
+const cam = S.camera({ lengte: VAK, breedte: VAK, midx: 10, cx: W / 2, y0: 150, px: 38, pz: 5.2, ph: 36, zoom: 1.35, volgAs: 'x', volgMin: 6.2, volgMax: 14 });
 const NIVEAU = { makkelijk: { snel: 4.5, traag: 0.5, hulp: 0.35, ai: 0.7 }, normaal: { snel: 5.4, traag: 0.32, hulp: 0.55, ai: 1 }, moeilijk: { snel: 6.1, traag: 0.2, hulp: 0.8, ai: 1.25 } };
 
 let schaal = 3;
@@ -201,6 +202,7 @@ function naarDoel(p, x, z, vmax, dt) { const dx = x - p.x, dz = z - p.z, l = Mat
 let turbo = 1;
 function update(dt) {
   T += dt;
+  cam.volg((bal.x + PAAL.x) / 2, dt);   // bal én korf in beeld
   berichten.forEach(b => b.d -= dt); berichten = berichten.filter(b => b.d > 0);
   if (!wed || (scherm !== 'spel' && scherm !== 'demo')) return;
   if (wed.banner) { wed.banner.t -= dt; if (wed.banner.t <= 0) wed.banner = null; }
@@ -402,24 +404,23 @@ function toonEind() {
 
 /* ================= TEKENEN ================= */
 function tekenZaal(g) {
-  const retro = isRetro();
-  // tribune met publiek (smalle strook bovenin)
-  if (retro) { g.fillStyle = '#2a2050'; g.fillRect(0, 0, W, 64); } else { const gr = g.createLinearGradient(0, 0, 0, 64); gr.addColorStop(0, '#120c2a'); gr.addColorStop(1, '#3a2a6a'); g.fillStyle = gr; g.fillRect(0, 0, W, 64); }
-  for (let rij = 0; rij < 4; rij++) for (let i = 0; i < 48; i++) {
-    const x = i * 10 + (rij % 2) * 5 + 2, y = 30 + rij * 9, spring = wed && wed.na && !zacht() ? Math.max(0, Math.sin(T * 14 + i)) * 2 : 0;
-    g.fillStyle = ['#e0342a', '#14a3a0', '#ffe14d', '#f4f4f4', '#7a5aff'][(i * 7 + rij * 3) % 5]; g.fillRect(x, y - spring, 6, 6);
-    g.fillStyle = ['#e8b48c', '#8a5a3a', '#f2cc9c', '#5a3a2a'][(i + rij) % 4]; g.fillRect(x + 1, y - 4 - spring, 4, 4);
+  const retro = isRetro(), off = -cam.focus * 18;   // de tribune schuift langzamer mee (diepte)
+  if (retro) { g.fillStyle = '#2a2050'; g.fillRect(0, 0, W, 80); } else { const gr = g.createLinearGradient(0, 0, 0, 80); gr.addColorStop(0, '#120c2a'); gr.addColorStop(1, '#3a2a6a'); g.fillStyle = gr; g.fillRect(0, 0, W, 80); }
+  for (let rij = 0; rij < 5; rij++) for (let i = -2; i < 34; i++) {
+    const x = ((i * 16 + (rij % 2) * 8 + off) % 560 + 560) % 560 - 40, y = 20 + rij * 12, spring = wed && wed.na && !zacht() ? Math.max(0, Math.sin(T * 14 + i)) * 2 : 0, n = ((i % 7) + 7) % 7;
+    g.fillStyle = ['#e0342a', '#14a3a0', '#f4f4f4', '#ffe14d', '#7a5aff', '#e0342a', '#14a3a0'][(n + rij * 3) % 7]; g.fillRect(x, y - spring, 10, 9);
+    g.fillStyle = ['#e8b48c', '#8a5a3a', '#f2cc9c', '#5a3a2a'][(n + rij) % 4]; g.fillRect(x + 2, y - 7 - spring, 6, 6);
+    if ((n + rij) % 3 === 0 && wed && wed.na && !zacht()) { g.fillRect(x - 2, y - 10 - spring, 2, 6); g.fillRect(x + 10, y - 10 - spring, 2, 6); }
   }
-  // reclameborden met de spelregels van korfbal
   const borden = ['KORF 3,5 M', 'DAME VERDEDIGT DAME', 'SCHOTKLOK 25 S', 'NA 2 DOELPUNTEN: WISSEL'], bw = W / borden.length;
-  borden.forEach((t, i) => { g.fillStyle = ['#1d4fd8', '#c2410c', '#15803d', '#6d28d9'][i]; g.fillRect(i * bw, 64, bw, 13); S.tekst(g, t, i * bw + bw / 2, 70.8, 7, '#fff'); });
+  borden.forEach((t, i) => { const bx = ((i * bw + off * 1.4) % W + W) % W; [bx, bx - W].forEach(xx => { g.fillStyle = ['#1d4fd8', '#c2410c', '#15803d', '#6d28d9'][i]; g.fillRect(xx, 80, bw, 14); S.tekst(g, t, xx + bw / 2, 87, 8, '#fff'); }); });
   // vloer
   const a = cam.punt(-0.6, 0), b = cam.punt(VAK + 0.6, 0), c = cam.punt(VAK + 0.6, VAK), d = cam.punt(-0.6, VAK);
-  g.fillStyle = retro ? '#2a6a3a' : '#215a32'; g.fillRect(0, 77, W, H - 77);
+  g.fillStyle = retro ? '#2a6a3a' : '#215a32'; g.fillRect(0, 94, W, H - 94);
   g.fillStyle = retro ? '#d8a860' : '#c99a55';
   g.beginPath(); g.moveTo(a.x, a.y); g.lineTo(b.x, b.y); g.lineTo(c.x, c.y); g.lineTo(d.x, d.y); g.closePath(); g.fill();
   g.strokeStyle = retro ? 'rgba(150,100,40,.35)' : 'rgba(120,80,30,.25)'; g.lineWidth = 1;
-  for (let z = 0; z <= VAK; z += 0.8) { const p1 = cam.punt(-0.6, z), p2 = cam.punt(VAK + 0.6, z); g.beginPath(); g.moveTo(p1.x, Math.round(p1.y) + 0.5); g.lineTo(p2.x, Math.round(p2.y) + 0.5); g.stroke(); }
+  for (let z = 0; z <= VAK; z += 0.6) { const p1 = cam.punt(-0.6, z), p2 = cam.punt(VAK + 0.6, z); g.beginPath(); g.moveTo(p1.x, Math.round(p1.y) + 0.5); g.lineTo(p2.x, Math.round(p2.y) + 0.5); g.stroke(); }
   // lijnen
   const lijn = (x1, z1, x2, z2) => { const p = cam.punt(x1, z1), q = cam.punt(x2, z2); g.beginPath(); g.moveTo(p.x, p.y); g.lineTo(q.x, q.y); g.stroke(); };
   g.strokeStyle = '#ffffff'; g.lineWidth = 2;
@@ -432,9 +433,9 @@ function tekenZaal(g) {
 function tekenPaal(g, voor) {
   const v = cam.punt(PAAL.x, PAAL.z, 0), t = cam.punt(PAAL.x, PAAL.z, KORF);
   if (!voor) { g.fillStyle = 'rgba(0,0,0,.25)'; g.beginPath(); g.ellipse(v.x, v.y, 3, 1.2, 0, 0, 7); g.fill(); }
-  g.fillStyle = isRetro() ? '#c8ccd4' : '#d8dde6'; g.fillRect(v.x - 1.5, t.y, 3, v.y - t.y); g.fillStyle = '#9aa0a8'; g.fillRect(v.x + 0.5, t.y, 1, v.y - t.y);
+  g.fillStyle = isRetro() ? '#c8ccd4' : '#d8dde6'; g.fillRect(v.x - 2.5, t.y, 5, v.y - t.y); g.fillStyle = '#9aa0a8'; g.fillRect(v.x + 1, t.y, 1.5, v.y - t.y);
   // de korf: geel, cilindervormig, zonder bord
-  const r = RING * cam.px * t.s * 1.5, hh = 9 * t.s;   // iets groter getekend, zodat je de korf goed ziet
+  const r = RING * cam.px * t.s * 1.3, hh = 0.3 * cam.ph * t.s;   // de korf: 40 cm doorsnede, iets groter getekend
   g.fillStyle = '#ffd23f'; g.fillRect(t.x - r + r, t.y - hh, r * 2, hh);
   g.strokeStyle = '#e0a800'; g.lineWidth = 2; g.beginPath(); g.ellipse(t.x + r, t.y - hh, r, r * 0.35, 0, 0, 7); g.stroke();
   g.fillStyle = '#c89a1a'; g.fillRect(t.x, t.y - hh * 0.55, r * 2, 1.5); g.fillStyle = '#b8860b'; g.fillRect(t.x - 2, t.y - hh * 0.5, 4, 2.5);
@@ -484,11 +485,11 @@ function tekenHUD(g) {
   const h = bal.houder;
   if (h && h.rol === 'aanval' && !wed.na && !demo) {
     const q = cam.punt(h.x, h.z, 0), vd = verdedigdDoor(h);
-    g.fillStyle = vd ? '#b3261e' : '#17703f'; g.fillRect(q.x - 34, q.y + 6, 68, 14);
-    S.tekst(g, vd ? '✗ VERDEDIGD' : '✓ VRIJ', q.x, q.y + 13.5, 9, '#fff');
+    g.fillStyle = vd ? '#b3261e' : '#17703f'; g.fillRect(q.x - 34, q.y + 9, 68, 14);
+    S.tekst(g, vd ? '✗ VERDEDIGD' : '✓ VRIJ', q.x, q.y + 16.5, 9, '#fff');
     if (laad && ikVal()) { // krachtmeter
       const k = 1 - Math.abs(1 - ((laad.t / 0.85) % 2)), d = dPaal(h), th = d < 3 ? 1.15 : 0.98, ideaal = (S.worpSnelheid(d, KORF + 0.05 - 2.3, th) || 8) / 13.5;
-      const bx = q.x - 31, by = q.y - 6, bh = 54, zone = 0.05 / NIVEAU[wed.niveau].hulp * (wed.heet ? 2 : 1);
+      const bx = q.x - 40, by = q.y - 10, bh = 70, zone = 0.05 / NIVEAU[wed.niveau].hulp * (wed.heet ? 2 : 1);
       g.fillStyle = 'rgba(8,10,24,.85)'; g.fillRect(bx, by - bh, 9, bh);
       g.fillStyle = '#17703f'; g.fillRect(bx, by - bh * Math.min(1, ideaal + zone), 9, bh * zone * 2);
       g.fillStyle = '#ffe14d'; g.fillRect(bx - 2, by - bh * k - 1.5, 13, 3);

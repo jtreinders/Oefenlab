@@ -6,14 +6,21 @@ window.Sport = (() => {
   const W = 480, H = 270, G = 9.81;   // meer pixels dan de oudere speelhalspellen: ruimte voor detail, nog steeds pixelstijl
 
   /* ---------- camera: een vak van L × B meter, schuin van opzij gezien ---------- */
-  function camera(c) { // c: {lengte, breedte, midx, cx, y0, px, pz, ph}
-    return {
-      ...c,
-      punt(x, z, h) {
-        const s = 0.84 + 0.32 * (z / c.breedte);           // dichterbij = groter
-        return { x: c.cx + (x - c.midx) * c.px * s, y: c.y0 + z * c.pz - (h || 0) * c.ph * s, s };
-      }
+  function camera(c) {
+    // c: {lengte, breedte, midx, cx, y0, px, pz, ph, zoom, zij, volgAs, volgMin, volgMax}
+    // Gewone stand: schuin van achteren (x = breedte, z = diepte). volgAs 'x' of 'z': de camera schuift mee in die richting.
+    // Zijstand (zij: true): van opzij gezien; z loopt naar rechts (naar het doel of de basket), x is de diepte.
+    const cam = { ...c, zoom: c.zoom || 1, focus: c.zij ? (c.volgMin + c.volgMax) / 2 : (c.volgAs ? c.volgMin : 0) };
+    cam.punt = (x, z, h) => {
+      if (c.zij) { const s = 0.86 + 0.28 * (x / c.breedte); return { x: c.cx + (c.lengte - z - cam.focus) * c.px * s, y: c.y0 + x * c.pz - (h || 0) * c.ph * s, s }; }
+      const s = 0.84 + 0.32 * (z / c.breedte), mx = c.volgAs === 'x' ? cam.focus : c.midx, zz = c.volgAs === 'z' ? z - cam.focus : z;
+      return { x: c.cx + (x - mx) * c.px * s, y: c.y0 + zz * c.pz - (h || 0) * c.ph * s, s };
     };
+    // van het scherm naar het veld (voor de joystick)
+    cam.richting = (sx, sy) => c.zij ? { dx: sy, dz: -sx } : { dx: sx, dz: sy };
+    // de camera schuift rustig mee met een punt in het veld (v = x of z, afhankelijk van de stand)
+    cam.volg = (v, dt) => { if (!c.zij && !c.volgAs) return; const doel = Math.max(c.volgMin, Math.min(c.volgMax, c.zij ? c.lengte - v : v)); cam.focus += (doel - cam.focus) * Math.min(1, dt * 3.2); };
+    return cam;
   }
 
   /* ---------- bal ---------- */
@@ -35,42 +42,50 @@ window.Sport = (() => {
   }
 
   /* ---------- spelers tekenen ---------- */
-  function tekenSpeler(g, p, cam, o) { // o: {shirt, broek, huid, haar, staart, armOp, nr, label, rand, nrKleur, labelKleur}
-    const q = cam.punt(p.x, p.z, 0), s = q.s, R = v => Math.round(v);
-    const u = 2.1 * s;                                   // één "pixel" van de figuur
-    const loop = Math.hypot(p.vx || 0, p.vz || 0) > 0.6, f = loop ? Math.sin((p.stap || 0) * 2) : 0;
-    const x0 = q.x, y0 = q.y, blok = (dx, dy, w, h, k) => { g.fillStyle = k; g.fillRect(R(x0 + dx * u), R(y0 - dy * u), Math.max(1, R(w * u)), Math.max(1, R(h * u))); };
-    const donker = k => { const n = parseInt(k.slice(1), 16); return '#' + [n >> 16, (n >> 8) & 255, n & 255].map(v => Math.round(v * 0.72).toString(16).padStart(2, '0')).join(''); };
+  function tekenSpeler(g, p, cam, o) { // o: {shirt, broek, huid, haar, staart, kapsel, armOp, nr, label, rand, nrKleur, labelKleur, schoen}
+    const q = cam.punt(p.x, p.z, 0), s = q.s, R = v => Math.round(v), zoom = cam.zoom || 1;
+    const u = 2.1 * s * zoom;                            // één "pixel" van de figuur
+    const v2 = Math.hypot(p.vx || 0, p.vz || 0), loop = v2 > 0.6, f = loop ? Math.sin((p.stap || 0) * 2) : 0;
+    const zij = cam.zij ? -(p.vz || 0) : (p.vx || 0), spiegel = (zij < -0.3 || (Math.abs(zij) <= 0.3 && (cam.zij ? -(p.kijkZ || 0) : (p.kijkX || 0)) < 0)) ? -1 : 1;
+    const x0 = q.x, y0 = q.y, blok = (dx, dy, w, h, k) => { g.fillStyle = k; const xx = spiegel > 0 ? dx : -dx - w; g.fillRect(R(x0 + xx * u), R(y0 - dy * u), Math.max(1, R(w * u)), Math.max(1, R(h * u))); };
+    const tint = (k, f2) => { const n = parseInt(k.slice(1), 16); return '#' + [n >> 16, (n >> 8) & 255, n & 255].map(v => Math.max(0, Math.min(255, Math.round(v * f2)))).map(v => v.toString(16).padStart(2, '0')).join(''); };
+    const donker = k => tint(k, 0.72), licht = k => tint(k, 1.18);
     // schaduw en markering
     g.fillStyle = 'rgba(0,0,0,.3)'; g.beginPath(); g.ellipse(x0, y0, 6.5 * u, 2.2 * u, 0, 0, 7); g.fill();
-    if (o.rand) { g.strokeStyle = o.rand; g.lineWidth = Math.max(1.5, u * 0.7); g.beginPath(); g.ellipse(x0, y0, 8 * u, 3 * u, 0, 0, 7); g.stroke(); }
-    // schoenen en benen
-    const l1 = f * 1.5, l2 = -f * 1.5;
-    blok(-3 + l1, 1, 2.6, 1, '#f4f4f4'); blok(0.6 + l2, 1, 2.6, 1, '#f4f4f4');
-    blok(-2.6 + l1, 2, 2, 1, '#ffffff'); blok(0.8 + l2, 2, 2, 1, '#ffffff');           // sokken
-    blok(-2.6 + l1, 8, 2, 6, o.huid); blok(0.8 + l2, 8, 2, 6, o.huid);
-    blok(-2.6 + l1, 8, 0.6, 6, donker(o.huid)); blok(0.8 + l2, 8, 0.6, 6, donker(o.huid));
-    // broek of rokje
-    blok(-3.6, 11, 7.2, 3, o.broek); blok(-3.6, 11, 7.2, 0.8, donker(o.broek));
-    // shirt met zijbanen
-    blok(-3.8, 18.5, 7.6, 7.5, o.shirt); blok(-3.8, 18.5, 1.2, 7.5, donker(o.shirt)); blok(2.6, 18.5, 1.2, 7.5, donker(o.shirt));
-    blok(-1, 18.5, 2, 1, '#ffffff');                                                      // kraag
-    // armen
-    if (o.armOp) { blok(-5.4, 24.5, 1.8, 7, o.huid); blok(3.6, 24.5, 1.8, 7, o.huid); blok(-5.4, 19, 1.8, 1.5, o.shirt); blok(3.6, 19, 1.8, 1.5, o.shirt); }
-    else { blok(-5.4, 18.2 - f * 0.6, 1.8, 2.2, o.shirt); blok(3.6, 18.2 + f * 0.6, 1.8, 2.2, o.shirt); blok(-5.4, 16 - f * 0.6, 1.8, 4.6, o.huid); blok(3.6, 16 + f * 0.6, 1.8, 4.6, o.huid); }
-    // hoofd, gezicht en haar
-    blok(-2.4, 23.5, 4.8, 5, o.huid); blok(-2.4, 23.5, 0.8, 5, donker(o.huid));
-    const kx = p.kijkX || 0; blok(-1.3 + kx, 21.6, 0.8, 0.8, '#1a1a22'); blok(0.6 + kx, 21.6, 0.8, 0.8, '#1a1a22');
-    blok(-2.6, 24.4, 5.2, 1.6, o.haar); blok(-2.6, 23.2, 1, 1.6, o.haar); blok(1.6, 23.2, 1, 1.6, o.haar);
-    if (o.staart) { const z = kx < 0 ? 2.4 : -3.6; blok(z, 23.4, 1.3, 4.6, o.haar); blok(z, 23.6, 1.3, 0.6, '#ff4fd8'); }
+    if (o.rand) { g.strokeStyle = o.rand; g.lineWidth = Math.max(1.5, u * 0.6); g.beginPath(); g.ellipse(x0, y0, 8.5 * u, 3 * u, 0, 0, 7); g.stroke(); }
+    const lucht = (p.h || 0) > 0.05, knie = lucht ? 1.2 : 0;
+    // benen: dij en scheen met knie, schoenen
+    const l1 = lucht ? 1 : f * 1.7, l2 = lucht ? -0.6 : -f * 1.7, schoen = o.schoen || '#f4f4f4';
+    blok(-3.1 + l1, 1.1, 3, 1.1, schoen); blok(0.4 + l2, 1.1 + knie, 3, 1.1, schoen);
+    blok(-3.1 + l1, 1.1, 3, 0.4, donker(schoen)); blok(0.4 + l2, 1.1 + knie, 3, 0.4, donker(schoen));
+    blok(-2.6 + l1, 2.4, 2, 1.3, '#ffffff'); blok(0.8 + l2, 2.4 + knie, 2, 1.3, '#ffffff');
+    blok(-2.6 + l1 * 0.6, 8, 2, 5.6, o.huid); blok(0.8 + l2 * 0.6, 8 + knie, 2, 5.6 - knie, o.huid);
+    blok(-2.6 + l1 * 0.6, 8, 0.6, 5.6, donker(o.huid)); blok(0.8 + l2 * 0.6, 8 + knie, 0.6, 5.6 - knie, donker(o.huid));
+    // broek met bies
+    blok(-3.8, 11.5, 7.6, 3.6, o.broek); blok(-3.8, 11.5, 7.6, 0.8, donker(o.broek)); blok(-3.8, 9.3, 0.8, 1.4, licht(o.broek)); blok(3, 9.3, 0.8, 1.4, licht(o.broek));
+    // shirt: schouders, zijbanen, glans
+    blok(-4, 19, 8, 8, o.shirt); blok(-4, 19, 1.3, 8, donker(o.shirt)); blok(2.7, 19, 1.3, 8, donker(o.shirt)); blok(-2.4, 18.4, 1, 5, licht(o.shirt));
+    blok(-1.2, 19, 2.4, 1, '#ffffff');
+    // armen met handen
+    if (o.armOp) { blok(-5.6, 26, 1.8, 7.5, o.huid); blok(3.8, 26, 1.8, 7.5, o.huid); blok(-5.8, 26.8, 2.2, 1.2, licht(o.huid)); blok(3.6, 26.8, 2.2, 1.2, licht(o.huid)); blok(-5.6, 19.4, 1.8, 1.8, o.shirt); blok(3.8, 19.4, 1.8, 1.8, o.shirt); }
+    else { const a1 = f * 0.9; blok(-5.6, 18.8 - a1, 1.8, 2.4, o.shirt); blok(3.8, 18.8 + a1, 1.8, 2.4, o.shirt); blok(-5.6, 16.4 - a1, 1.8, 4.6, o.huid); blok(3.8, 16.4 + a1, 1.8, 4.6, o.huid); blok(-5.8, 12.2 - a1, 2.2, 1.6, donker(o.huid)); blok(3.6, 12.2 + a1, 2.2, 1.6, donker(o.huid)); }
+    // nek, hoofd, oor, gezicht
+    blok(-1, 20, 2, 1, o.huid);
+    blok(-2.6, 25, 5.2, 5.2, o.huid); blok(-2.6, 25, 0.8, 5.2, donker(o.huid)); blok(-3.2, 22.6, 0.7, 1.4, donker(o.huid));
+    blok(0.4, 23.1, 0.9, 0.9, '#1a1a22'); blok(1.8, 23.1, 0.9, 0.9, '#1a1a22'); blok(0.9, 21, 1.6, 0.5, donker(o.huid));
+    // haar
+    const kap = o.kapsel || (o.staart ? 'staart' : 'kort');
+    if (kap === 'afro') { blok(-3.4, 27.6, 6.8, 3.4, o.haar); blok(-3.4, 25, 1.4, 2.8, o.haar); }
+    else if (kap === 'knot') { blok(-2.8, 26, 5.6, 1.8, o.haar); blok(-2.8, 24.6, 1.4, 1.8, o.haar); blok(-1, 28, 2.4, 2, o.haar); }
+    else { blok(-2.8, 26, 5.6, 1.8, o.haar); blok(-2.8, 24.6, 1.2, 1.8, o.haar); }
+    if (kap === 'staart') { blok(-4.2, 25.4, 1.5, 4.8, o.haar); blok(-4.2, 25.6, 1.5, 0.7, '#ff4fd8'); }
     // rugnummer
-    if (o.nr) { g.font = '700 ' + R(4.4 * u) + 'px "Atkinson Hyperlegible", sans-serif'; g.fillStyle = o.nrKleur || '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(o.nr, x0, y0 - 14.6 * u); }
-    // label (D of H) boven het hoofd
-    if (o.label) { const ly = y0 - 28.5 * u; g.fillStyle = 'rgba(8,10,24,.78)'; g.fillRect(R(x0 - 5), R(ly - 5), 10, 10); g.font = '700 8px "Atkinson Hyperlegible", sans-serif'; g.fillStyle = o.labelKleur || '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(o.label, x0, ly + 0.5); }
-    return { x: q.x, y: q.y, s, u, top: y0 - 26 * u };
+    if (o.nr) { g.font = '700 ' + R(4.6 * u) + 'px "Atkinson Hyperlegible", sans-serif'; g.fillStyle = o.nrKleur || '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(o.nr, x0, y0 - 15 * u); }
+    if (o.label) { const ly = y0 - 31 * u; g.fillStyle = 'rgba(8,10,24,.78)'; g.fillRect(R(x0 - 5), R(ly - 5), 10, 10); g.font = '700 8px "Atkinson Hyperlegible", sans-serif'; g.fillStyle = o.labelKleur || '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(o.label, x0, ly + 0.5); }
+    return { x: q.x, y: q.y, s, u, top: y0 - 28 * u };
   }
   function tekenBal(g, b, cam, retro) {
-    const grond = cam.punt(b.x, b.z, 0), q = cam.punt(b.x, b.z, b.h), r = 3.6 * q.s;
+    const grond = cam.punt(b.x, b.z, 0), q = cam.punt(b.x, b.z, b.h), r = 3.6 * q.s * (cam.zoom || 1);
     g.fillStyle = 'rgba(0,0,0,.25)'; g.beginPath(); g.ellipse(grond.x, grond.y, r * 1.2, r * 0.45, 0, 0, 7); g.fill();
     if (retro) { g.fillStyle = '#ffd23f'; g.fillRect(Math.round(q.x - r), Math.round(q.y - r), Math.round(r * 2), Math.round(r * 2)); }
     else { const gr = g.createRadialGradient(q.x - r * 0.4, q.y - r * 0.4, 0.3, q.x, q.y, r); gr.addColorStop(0, '#fff6b0'); gr.addColorStop(1, '#e0a800'); g.fillStyle = gr; g.beginPath(); g.arc(q.x, q.y, r, 0, 7); g.fill(); g.strokeStyle = 'rgba(120,70,0,.6)'; g.lineWidth = 0.5; g.beginPath(); g.moveTo(q.x - r, q.y); g.lineTo(q.x + r, q.y); g.stroke(); }
