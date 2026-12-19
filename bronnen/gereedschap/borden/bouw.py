@@ -2,8 +2,7 @@
 """Maakt site/techniek/gereedschap/borden.js uit de ISO 7010-borden in deze map.
 
 Bron: Wikimedia Commons, bestanden "ISO 7010 Mxxx.svg", daar gemarkeerd als publiek domein
-(zie LEESMIJ.md). Het verbodsbord "geen handschoenen" (P028) is hier opgebouwd uit het
-pictogram van M009, zwart op wit, met de rode rand en schuine balk van een verbodsbord.
+(zie LEESMIJ.md). Het verbodsbord "geen handschoenen" is ISO 7010 P028.
 
 Gebruik:  python3 bronnen/gereedschap/borden/bouw.py [--check]
 """
@@ -21,13 +20,10 @@ def binnen(code):
 
 def maak():
     uit = {k: binnen(c) for k, c in BORDEN.items()}
-    # P028: pictogram van M009 (alles behalve de blauwe cirkel), zwart, iets kleiner, met verbodsrand
-    m9 = binnen('M009')
-    picto = re.sub(r'<path [^>]*fill="#005387"/>', '', m9, count=1).replace('fill="#fff"', 'fill="#000"')
-    uit['geenhandschoen'] = ('<circle cx="132.5" cy="132.5" r="132.5" fill="#fff"/>'
-        f'<g transform="translate(132.5 132.5) scale(.78) translate(-132.5 -132.5)">{picto}</g>'
-        '<circle cx="132.5" cy="132.5" r="117" fill="none" stroke="#b71f2e" stroke-width="27"/>'
-        '<path d="M49.8 49.8L215.2 215.2" stroke="#b71f2e" stroke-width="27"/>')
+    # P028 "geen handschoenen": het echte bord; het clipPath krijgt een eigen id
+    p28 = binnen('P028').replace('id="A"', 'id="iso-p028-a"').replace('url(#A)', 'url(#iso-p028-a)')
+    assert 'id="A"' not in p28 and 'url(#A)' not in p28
+    uit['geenhandschoen'] = p28
     kop = ('/* borden.js – GEMAAKT door bronnen/gereedschap/borden/bouw.py; niet met de hand wijzigen.\n'
            '   ISO 7010-borden van Wikimedia Commons (publiek domein). Tekenvlak 265 x 265. */\n')
     return kop + 'export const BORDSVG=' + json.dumps(uit, ensure_ascii=False, indent=1) + ';\n'
