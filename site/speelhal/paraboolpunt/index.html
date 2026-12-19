@@ -35,8 +35,9 @@
   .scherm { position: fixed; inset: 0; z-index: 5; display: flex; align-items: center; justify-content: center; padding: 12px;
             background: rgba(7, 6, 15, .78); overflow: auto; }
   .scherm[hidden] { display: none; }
+  [hidden] { display: none !important; }
   .paneel { max-width: 640px; width: 100%; text-align: center; }
-  h1 { font: 400 clamp(22px, 5.2vw, 46px)/1.2 var(--pixel); margin: 0 0 6px; font-style: italic;
+  h1 { font: 400 clamp(20px, 4.4vw, 46px)/1.2 var(--pixel); margin: 0 0 6px; font-style: italic;
        background: linear-gradient(#fff6c8 0%, #ffe14d 45%, #ff7a2a 55%, #ff3a6a 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
        filter: drop-shadow(3px 3px 0 #2a0a3a); letter-spacing: 2px; }
   .onder { font: 400 12px var(--pixel); color: var(--cyaan); margin: 0 0 14px; }
@@ -73,6 +74,17 @@
   .bediening .actie { border-color: var(--groen); color: var(--groen); min-width: 84px; font-family: var(--pixel); font-size: 12px; }
   .bediening .schiet { border-color: var(--geel); color: var(--geel); min-width: 84px; font-family: var(--pixel); font-size: 12px; }
   .bediening .turbo { border-color: var(--cyaan); font-family: var(--pixel); font-size: 11px; }
+  body:not(.speelt) .bediening { visibility: hidden; }
+  body.proef .bediening .turbo { display: none; }
+  .bediening .opnieuw, .bediening .opnieuw-menu { display: none; }
+  .bediening .opnieuw { border-color: var(--geel); background: var(--geel); color: #1a0a24; font-family: var(--pixel); font-size: 12px; min-width: 110px; }
+  body.klaar .bediening .opnieuw, body.klaar .bediening .opnieuw-menu { display: inline-flex; }
+  body.klaar .bediening .actie, body.klaar .bediening .schiet { display: none; }
+  .speel { font-size: 20px; padding: 14px 34px; min-height: 60px; background: var(--geel); color: #1a0a24; box-shadow: 0 0 16px rgba(255,225,77,.5); }
+  .speel:hover { background: #fff07a; }
+  details.meer { margin: 14px auto; max-width: 600px; text-align: center; border-top: 1px dashed #3a3160; padding-top: 6px; }
+  details.meer summary { display: inline-flex; align-items: center; min-height: 44px; cursor: pointer; color: var(--zacht); padding: 0 10px; }
+  details.meer summary:hover { color: var(--tekst); }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 </style>
 
@@ -89,17 +101,24 @@
       <h2 class="sr">Menu</h2>
       <h1 id="menuTitel">PARABOOLPUNT</h1>
       <p class="onder">ARCADEBASKETBAL · 2 TEGEN 2</p>
-      <p>Jouw <b>Groene Raketten</b> spelen tegen de <b>Paarse Pumas</b>. Dribbel, pass en schiet. Houd SCHIET vast: je ziet de <b>baan van de bal als parabool</b>, met de formule in topvorm <b>h = a(x − p)² + q</b>. Laat los als de baan door de ring gaat.</p>
-      <p>Achter de driepuntslijn telt een schot <b>3 punten</b>, daarbinnen 2. Je hebt <b>24 seconden</b> om te schieten en mag hooguit <b>3 seconden</b> in de bucket staan.</p>
-      <div class="rij" role="group" aria-label="Uiterlijk"><button class="keuze" data-look="retro">Retro (arcade)</button><button class="keuze" data-look="modern">Modern</button></div>
-      <div class="rij" role="group" aria-label="Niveau">
-        <button class="keuze" data-niveau="makkelijk" aria-pressed="false">Makkelijk</button>
-        <button class="keuze" data-niveau="normaal" aria-pressed="true">Normaal</button>
-        <button class="keuze" data-niveau="moeilijk" aria-pressed="false">Moeilijk</button></div>
-      <div class="rij"><button class="keuze" id="leren" aria-pressed="true">Leervragen (spelregels en parabolen)</button></div>
-      <div class="rij"><button class="groot" id="start">INSERT COIN ▶</button></div>
-      <p class="klein">← ↑ → ↓ of slepen: je speler · spatie: PASS (aanval) of BLOK (verdediging) · X: SCHIET · shift: TURBO · P: pauze.</p>
-      <table class="records" id="records"></table>
+      <div class="rij"><button class="groot speel" id="speel">SPEEL ▶</button></div>
+      <p class="klein">Eén aanval: vang de pass, dribbel of pass, en schiet. Houd SCHIET (X) vast en laat los als de stippellijn door de ring gaat.</p>
+      <table class="records" id="recordsProef"></table>
+      <details class="meer">
+        <summary>Wedstrijd en instellingen</summary>
+        <p>In de wedstrijd spelen jouw <b>Groene Raketten</b> twee tegen twee tegen de <b>Paarse Pumas</b>. Dribbel, pass en schiet. Bij het mikken zie je de <b>baan van de bal als parabool</b>, met de formule in topvorm <b>h = a(x − p)² + q</b>.</p>
+        <p>Achter de driepuntslijn telt een schot <b>3 punten</b>, daarbinnen 2. Je hebt <b>24 seconden</b> om te schieten en mag hooguit <b>3 seconden</b> in de bucket staan.</p>
+        <div class="rij" role="group" aria-label="Uiterlijk"><button class="keuze" data-look="retro">Retro (arcade)</button><button class="keuze" data-look="modern">Modern</button></div>
+        <div class="rij" role="group" aria-label="Niveau">
+          <button class="keuze" data-niveau="makkelijk" aria-pressed="false">Makkelijk</button>
+          <button class="keuze" data-niveau="normaal" aria-pressed="true">Normaal</button>
+          <button class="keuze" data-niveau="moeilijk" aria-pressed="false">Moeilijk</button></div>
+        <div class="rij"><button class="keuze" id="geluid" aria-pressed="false">Geluid: uit</button></div>
+        <div class="rij"><button class="keuze" id="leren" aria-pressed="true">Leervragen in de wedstrijd (spelregels en parabolen)</button></div>
+        <div class="rij"><button class="groot" id="start">WEDSTRIJD 2 TEGEN 2 ▶</button></div>
+        <p class="klein">← ↑ → ↓ of slepen: je speler · spatie: PASS (aanval) of BLOK (verdediging) · X: SCHIET · shift: TURBO · P: pauze.</p>
+        <table class="records" id="records"></table>
+      </details>
       <div class="rij"><a class="knop" href="../">← Terug naar de speelhal</a></div>
     </div>
   </section>
@@ -140,6 +159,8 @@
   <button class="turbo" data-knop="turbo" aria-label="Turbo: sneller lopen">TURBO</button>
   <button class="actie" data-knop="actie" aria-label="Passen, of in de verdediging blokken">PASS</button>
   <button class="schiet" data-knop="schiet" aria-label="Schieten: ingedrukt houden en loslaten als de baan door de ring gaat">SCHIET</button>
+  <button class="opnieuw" id="knopOpnieuw" aria-label="Opnieuw: dezelfde aanval nog een keer">OPNIEUW</button>
+  <button class="opnieuw-menu" id="knopMenu" aria-label="Naar het menu">MENU</button>
   <button data-knop="pauze" aria-label="Pauze">II</button>
 </div>
 
