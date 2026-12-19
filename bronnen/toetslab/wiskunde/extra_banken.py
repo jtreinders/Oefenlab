@@ -614,4 +614,96 @@ OPP = dict(
     fams=[op_rechthoek, op_rechthoek_zijde, op_driehoek, op_stomp, op_par, op_trap, op_ruit, op_vlieger, op_verdeel, op_inlijst, op_omtrek, op_cirkelopp,
           op_balk, op_kubus, op_prisma, op_piramide, op_cilinder, op_bol, op_kegel, op_hectare, op_prijs, op_raam])
 
-EXTRA = [STAT, PROC, KANS, KWAD, RUIM, EENH, OPP]
+# =============================== IMAGINAIRE GETALLEN ===============================
+# Bij het lab Imaginaire getallen: vermenigvuldigen is rekken en draaien, i is een kwartslag.
+SUPC = '⁰¹²³⁴⁵⁶⁷⁸⁹'
+def ig_sup(n): return ''.join(SUPC[int(c)] for c in str(n))
+def ig_cz(a, b):
+    """Complex getal als tekst: 3 + 2i, −2 − i, i, 0."""
+    im = lambda k: ('' if abs(k) == 1 else nl(abs(k))) + 'i'
+    if b == 0: return nl(a)
+    if a == 0: return ('−' if b < 0 else '') + im(b)
+    return f'{nl(a)} {"−" if b < 0 else "+"} {im(b)}'
+def ig_haak(a, b): return f'({ig_cz(a, b)})' if (a and b) or a < 0 or b < 0 else ig_cz(a, b)
+def ig_mc(R, ld, q, goed, fout, uitleg, rtti='T1'):
+    opts = [goed] + fout; R.shuffle(opts)
+    return mc(ld, q, opts, opts.index(goed), uitleg, rtti)
+def ig_doet(a, b):
+    r = math.hypot(a, b); g = round(math.degrees(math.atan2(b, a)))
+    rek = '' if abs(r - 1) < 1e-9 else f'{"rekken" if r > 1 else "krimpen"} met factor {nl(r, 2)}'
+    if g == 0: return (rek[0].upper() + rek[1:]) if rek else 'Niets: alles blijft staan'
+    draai = 'een halve slag' if abs(g) == 180 else f'een kwartslag {"linksom" if g > 0 else "rechtsom"}' if abs(g) == 90 else f'{abs(g)}° {"linksom" if g > 0 else "rechtsom"} draaien'
+    draai = draai[0].upper() + draai[1:]
+    return f'{draai} en {rek}' if rek else draai
+def ig_rek(R):
+    w = R.choice([2, 3, -1, -2, -3]); a = R.choice([x for x in (-4, -3, -2, -1, 2, 3, 4) if abs(x * w) <= 12])
+    return gt('rek', f'Je vermenigvuldigt de hele getallenlijn met {nl(w)}. Waar komt {nl(a)} terecht?', a * w,
+              f'{nl(a)} × {nl(w)} = {nl(a*w)}.' + (' Keer een negatief getal draait de lijn een halve slag.' if w < 0 else ' De lijn rekt uit.'), tol=0.005, rtti='T1', fouten=[[-a*w, 'Let op het teken: keer een negatief getal draait de lijn een halve slag.']])
+def ig_rek_mc(R):
+    w = R.choice([2, 3, 4, 0.5, -1, -2, -3])
+    goed = ig_doet(w, 0)
+    fout = [ig_doet(-w, 0), 'Een kwartslag linksom' + ('' if abs(w) == 1 else f' en {"rekken" if abs(w) > 1 else "krimpen"} met factor {nl(abs(w))}')]
+    return ig_mc(R, 'rek', f'Wat doet vermenigvuldigen met {nl(w)} met de getallenlijn?', goed, fout,
+                 'Een positief getal rekt of krimpt. Een negatief getal draait ook een halve slag om 0.', 'R')
+def ig_kwart(R):
+    k = R.choice([-4, -3, -2, -1, 1, 2, 3, 4]); reel = R.random() < 0.5
+    a, b = (k, 0) if reel else (0, k)
+    ia, ib = -b, a
+    return ig_mc(R, 'kwart', f'Waar komt {ig_cz(a, b)} terecht als je vermenigvuldigt met i?', ig_cz(ia, ib), [ig_cz(-ia, -ib), ig_cz(-a, -b)],
+                 f'Keer i is een kwartslag linksom. {ig_haak(a, b)} · i = {ig_cz(ia, ib)}.', 'T1')
+def ig_ii(R):
+    k = R.choice([2, 3, 4, 5, 6, 7, -2, -3, -5])
+    return gt('kwart', f'Bereken i · i · {ig_haak(k, 0)}.', -k, f'i · i = −1 (twee kwartslagen). −1 · {nl(k)} = {nl(-k)}.', tol=0.005, rtti='T1', fouten=[[k, 'i · i is −1, niet 1.']])
+def ig_macht(R):
+    n = R.randint(3, 30)
+    return mc('macht', f'Hoeveel is i{ig_sup(n)}?', ['1', 'i', '−1', '−i'], n % 4,
+              f'{n} = {n//4} × 4 + {n%4}. Vier kwartslagen is een heel rondje. Dus i{ig_sup(n)} = i{ig_sup(n%4)} = {["1","i","−1","−i"][n%4]}.', 'T1')
+def ig_macht_som(R):
+    p, q = R.sample([2, 4, 6, 8, 10, 12, 14], 2)
+    w = (1 if p % 4 == 0 else -1) + (1 if q % 4 == 0 else -1)
+    return gt('macht', f'Bereken i{ig_sup(p)} + i{ig_sup(q)}.', w, f'i{ig_sup(p)} = {nl(1 if p%4==0 else -1)} en i{ig_sup(q)} = {nl(1 if q%4==0 else -1)}. Samen {nl(w)}.', tol=0.005, rtti='T2')
+def ig_vlak(R):
+    a = R.choice([-4, -3, -2, -1, 1, 2, 3, 4]); b = R.choice([x for x in (-4, -3, -2, -1, 1, 2, 3, 4) if abs(x) != abs(a)])
+    zin = f'{nl(abs(a))} naar {"links" if a < 0 else "rechts"} en {nl(abs(b))} naar {"beneden" if b < 0 else "boven"}'
+    return ig_mc(R, 'vlak', f'Een punt ligt {zin} vanaf 0. Welk getal is dat?', ig_cz(a, b), [ig_cz(b, a), ig_cz(a, -b)],
+                 f'Opzij is het reële deel ({nl(a)}), omhoog of omlaag het imaginaire deel ({nl(b)}).', 'R')
+def ig_imdeel(R):
+    a = R.choice([-5, -3, -2, 2, 3, 4, 6]); b = R.choice([x for x in (-4, -3, -2, 2, 3, 5) if x != a])
+    return gt('vlak', f'Wat is het imaginaire deel van {ig_cz(a, b)}?', b, f'Het imaginaire deel is het getal voor i: {nl(b)}.', tol=0.005, rtti='R', fouten=[[a, 'Dat is het reële deel. Het imaginaire deel staat voor i.']])
+def ig_keeri(R):
+    a = R.choice([-3, -2, -1, 1, 2, 3, 4]); b = R.choice([x for x in (-3, -2, -1, 1, 2, 3, 4) if abs(x) != abs(a)])
+    return ig_mc(R, 'keeri', f'Bereken i · {ig_haak(a, b)}.', ig_cz(-b, a), [ig_cz(b, -a), ig_cz(b, a), ig_cz(-a, -b)],
+                 f'i · {ig_haak(a, b)} = {nl(a)}i {"−" if b < 0 else "+"} {nl(abs(b))}i². Omdat i² = −1 is dat {ig_cz(-b, a)}.', 'T1')
+def ig_keeri_re(R):
+    a = R.choice([-3, -2, 1, 2, 3, 5]); b = R.choice([x for x in (-4, -3, -2, 2, 3, 4) if abs(x) != abs(a)])
+    return gt('keeri', f'Bereken i · {ig_haak(a, b)}. Wat is het reële deel van de uitkomst?', -b,
+              f'i · {ig_haak(a, b)} = {ig_cz(-b, a)}. Het reële deel is {nl(-b)}.', tol=0.005, rtti='T1', fouten=[[b, 'Vergeet niet dat i² = −1.'], [a, 'Dat is het imaginaire deel van de uitkomst.']])
+def ig_draai_mc(R):
+    a, b = R.choice([(1, 1), (1, -1), (-1, 1), (0, 2), (0, -1), (-2, 0)])
+    goed = ig_doet(a, b)
+    kand = [ig_doet(*w) for w in [(1, 1), (1, -1), (-1, 1), (0, 1), (0, -1), (0, 2), (2, 0), (-1, 0), (-2, 0), (1, 0.5)]]
+    fout = [t for t in dict.fromkeys(kand) if t != goed]
+    fout = R.sample(fout, 3)
+    return ig_mc(R, 'eenplusi', f'Wat doet vermenigvuldigen met {ig_cz(a, b)} met de punten van het vlak?', goed, fout,
+                 f'Het punt {ig_cz(a, b)} ligt op afstand {nl(math.hypot(a, b), 2)} van 0, onder een hoek van {round(math.degrees(math.atan2(b, a)))}°. Zo ver draait en rekt het.', 'T2')
+def ig_eenplusi(R):
+    a, b = R.choice([(1, 1), (2, 1), (1, 2), (3, 1), (2, -1), (-1, 2), (3, 2), (1, -3)])
+    re, im = a - b, a + b
+    deel = R.choice(['re', 'im'])
+    return gt('eenplusi', f'Bereken (1 + i) · {ig_haak(a, b)}. Wat is het {"reële" if deel == "re" else "imaginaire"} deel van de uitkomst?', re if deel == 're' else im,
+              f'(1 + i) · {ig_haak(a, b)} = {ig_haak(a, b)} + i · {ig_haak(a, b)} = {ig_haak(a, b)} + {ig_haak(-b, a)} = {ig_cz(re, im)}.', tol=0.005, rtti='T2',
+              fouten=[[im if deel == 're' else re, 'Dat is het andere deel van de uitkomst.'], [a + b if deel == 're' else a - b, 'Let op: i² = −1.']])
+
+IMAG = dict(
+    bid='imaginaire-getallen', titel='Imaginaire getallen', pad='../wiskunde/imaginaire-getallen.html', naam='Imaginaire getallen', oefen='?tab=oefen',
+    jaren=[3, 4, 5, 6], niveaus=['vmbo-gt', 'havo', 'vwo'], doelgroep='instap complexe getallen',
+    oms='Vermenigvuldigen als rekken en draaien, i als kwartslag en i² = −1, machten van i, punten a + bi in het vlak, keer i en keer 1 + i.',
+    lds=[('rek', 'Je kunt vermenigvuldigen met een positief getal zien als rekken of krimpen vanuit 0, en keer −1 als een halve slag om 0.'),
+         ('kwart', 'Je weet dat vermenigvuldigen met i een kwartslag linksom is, en dat i² = −1.'),
+         ('macht', 'Je kunt machten van i uitrekenen met kwartslagen.'),
+         ('vlak', 'Je kunt een complex getal a + bi als punt in het vlak zetten en aflezen.'),
+         ('keeri', 'Je kunt een complex getal met i vermenigvuldigen, in het beeld en met i² = −1.'),
+         ('eenplusi', 'Je weet dat keer (1 + i) 45° draait en rekt met factor √2 ≈ 1,41, en je kunt ermee rekenen.')],
+    fams=[ig_rek, ig_rek_mc, ig_kwart, ig_ii, ig_macht, ig_macht_som, ig_vlak, ig_imdeel, ig_keeri, ig_keeri_re, ig_draai_mc, ig_eenplusi])
+
+EXTRA = [STAT, PROC, KANS, KWAD, RUIM, EENH, OPP, IMAG]

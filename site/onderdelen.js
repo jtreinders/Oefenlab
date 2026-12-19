@@ -41,7 +41,8 @@ window.VAKKEN = [
     { id: "functies",       naam: "Functies en grafieken", icoon: "grafiek" },
     { id: "driehoeken", naam: "Rekenen in driehoeken", icoon: "hoek" },
     { id: "ruimte",         naam: "Ruimtemeetkunde", icoon: "hoek" },
-    { id: "eenheden",       naam: "Getallen en eenheden", icoon: "rekenmachine" }
+    { id: "eenheden",       naam: "Getallen en eenheden", icoon: "rekenmachine" },
+    { id: "complex",        naam: "Complexe getallen", icoon: "grafiek" }
   ]},
   { id: "rekenen", naam: "Rekenen", kleur: "#0e7490", onderwerpen: [
     { id: "rekenen", naam: "Start", icoon: "rekenmachine" },
@@ -1564,6 +1565,15 @@ window.ONDERDELEN = [
     tekst: "Lees periode, evenwichtsstand en amplitude af en werk met machtsfuncties.", zoektekst: "Lees periode, evenwichtsstand en amplitude af, herken machtsfuncties met hun top of symmetriepunt en los vergelijkingen als x⁴ = 81 op.",
     plaatje: "img/verbandenlab.jpg",
     bestand: "wiskunde/verbandenlab.html"
+  },
+  {
+    vak: "wiskunde", onderwerp: "complex",
+    titel: "Imaginaire getallen",
+    schooltype: "beide", hogeronderwijs: true, bouw: "geen", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Ontdek waarom i × i = −1: vermenigvuldigen is rekken en draaien, en i is een kwartslag.", zoektekst: "Ontdek waarom i × i = −1. Vermenigvuldigen is rekken en draaien: keer −1 is een halve slag, keer i een kwartslag. Machten van i, punten a + bi in het complexe vlak, keer i en keer 1 + i.",
+    plaatje: "img/imaginaire-getallen.jpg",
+    bestand: "wiskunde/imaginaire-getallen.html"
   },
   {
     vak: "wiskunde", onderwerp: "driehoeken",
