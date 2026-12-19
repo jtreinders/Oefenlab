@@ -1,5 +1,7 @@
 # Ideeënregister Techniek — animatiegerichte labs
 
+De [beoordeling van sessie 5](KWALITEITSRAPPORT-SESSIE-5.md) legt voor #1290 vast waar bediening, aflezen met het beeld en vakinhoudelijke toetsing nog tekortschieten. De tweede techniekronde is meegenomen in het advies. Bestaande werkissues houden het vervolg bij, waaronder [#1398](https://github.com/jtreinders/Oefenlab/issues/1398) voor Pompen en [#1406](https://github.com/jtreinders/Oefenlab/issues/1406) voor overlap tussen installaties, warmtepompen en transformatoren.
+
 Datum: 2026-11-22. Status: **ideeën, geen bouwopdrachten**. Doelgroepen: vmbo, mbo en hbo (per module nader bepalen). Dit register is aanvullend op `overdracht/ideeenregister-nieuwe-labs.md`. Bestaande labs en open PR's moeten vóór uitvoering op overlap worden gecontroleerd.
 
 Bijgewerkt voor [werkplan #1290](https://github.com/jtreinders/Oefenlab/issues/1290).

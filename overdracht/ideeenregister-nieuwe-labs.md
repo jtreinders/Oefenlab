@@ -1,5 +1,7 @@
 # Ideeënregister nieuwe en uit te breiden Oefenlabs
 
+De [beoordeling van sessie 5](KWALITEITSRAPPORT-SESSIE-5.md) werkt voor #1290 de overlap uit bij schaal en sterrenkunde (I-006), historische routes (I-015–I-017) en NT2 (I-025). Bij I-025 bevatten de bestaande profielroutes drie woordkoppeloefeningen en een dicteestand voor vakzinnen in [#1817](https://github.com/jtreinders/Oefenlab/pull/1817). Steuntalen wachten op moedertaalcontrole volgens [#1655](https://github.com/jtreinders/Oefenlab/issues/1655). De uitbreiding naar meer profielen blijft een voorstel in [#1678](https://github.com/jtreinders/Oefenlab/issues/1678).
+
 Laatst bijgewerkt: 2026-11-03. Status: **ideeën, geen bouwopdrachten**.
 
 ## Doel en werkwijze
