@@ -164,8 +164,12 @@
 
   /* De kasten. Een spel zonder 'pad' staat er als "binnenkort". */
   const KASTEN = [
+    { id: 'outlabrun', titel: 'OUTLABRUN', vak: 'Racespel · alle NaSk', neon: 'var(--oranje)', pad: 'outlabrun/',
+      uitleg: 'Scheur in je rode cabrio door 15 etappes. Kies je route en stuur door de poort met het goede antwoord.', demo: 'weg' },
     { id: 'deeltjesstorm', titel: 'DEELTJESSTORM', vak: 'Scheikunde · schietspel', neon: 'var(--cyaan)', pad: '../deeltjesstorm/',
       uitleg: 'Jij bent een atoom tussen moleculen en ionen. Wissel van lading en overleef negen werelden.', demo: 'storm' },
+    { id: 'elementenbreker', titel: 'ELEMENTENBREKER', vak: 'Scheikunde · periodiek systeem', neon: 'var(--geel)', pad: 'elementenbreker/',
+      uitleg: 'Breek het periodiek systeem af, element voor element. Edelgassen zijn taai. Pak de power-ups!', icoon: 'breker', demo: 'breker' },
     { id: 'doorgeslikt', titel: 'DOORGESLIKT', vak: 'Biologie · spijsvertering', neon: 'var(--groen)', pad: 'doorgeslikt/',
       uitleg: 'Kom heel door het spijsverteringskanaal. Bescherm je koolhydraten, eiwitten en vetten op de juiste plek.', icoon: 'darm', demo: 'darm' },
     { id: 'brug-onder-vuur', titel: 'BRUG ONDER VUUR', vak: 'Natuurkunde · constructies', neon: 'var(--oranje)', pad: 'brug-onder-vuur/',
@@ -182,8 +186,6 @@
       uitleg: 'Je vliegroute is je grafiek. Stel de formule in en vlieg door alle poorten.', icoon: 'parabool', demo: 'parabool' },
     { id: 'de-grote-race', titel: 'DE GROTE RACE', vak: 'Biologie · voortplanting', neon: 'var(--roze)', pad: 'de-grote-race/',
       uitleg: 'Een race naar de eicel. Zoek de juiste eileider, en wie weet is er niet eens een eicel.', icoon: 'race', demo: 'race' },
-    { id: 'elementenbreker', titel: 'ELEMENTENBREKER', vak: 'Scheikunde · periodiek systeem', neon: 'var(--geel)', pad: 'elementenbreker/',
-      uitleg: 'Breek het periodiek systeem af, element voor element. Edelgassen zijn taai. Pak de power-ups!', icoon: 'breker', demo: 'breker' },
     { id: 'reactie-rush', titel: 'REACTIE RUSH', vak: 'Scheikunde · reactievergelijkingen', neon: 'var(--oranje)', pad: 'reactie-rush/',
       uitleg: 'Vang moleculen en maak de reactie kloppend. Geen atoom mag verdwijnen!', icoon: 'reactie', demo: 'reactie' },
     { id: 'breukenbouwer', titel: 'BREUKENBOUWER', vak: 'Rekenen · breuken', neon: 'var(--groen)', pad: 'breukenbouwer/',
@@ -286,6 +288,24 @@
   const bol = (g, x, y, r, kl) => { const gr = g.createRadialGradient(x - r * .4, y - r * .4, r * .1, x, y, r); gr.addColorStop(0, '#fff'); gr.addColorStop(.25, kl); gr.addColorStop(1, '#0008'); g.fillStyle = gr; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); };
   const gloed = (g, x, y, r, kl, a) => { const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, kl); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.globalAlpha = a || .5; g.fillStyle = gr; g.fillRect(x - r, y - r, r * 2, r * 2); g.globalAlpha = 1; };
   const DEMOS = {
+    weg(g, st) { // Outlabrun: weg naar de zonsondergang
+      const t = st.t, hor = 110, lucht = g.createLinearGradient(0, 0, 0, hor); lucht.addColorStop(0, '#2a1660'); lucht.addColorStop(0.7, '#ff6a7a'); lucht.addColorStop(1, '#ffc05a');
+      g.fillStyle = lucht; g.fillRect(0, 0, 320, hor); g.fillStyle = '#fff3b0'; g.beginPath(); g.arc(160, hor, 26, Math.PI, 0); g.fill();
+      g.fillStyle = '#3a2a6a'; g.beginPath(); g.moveTo(0, hor); for (let x = 0; x <= 320; x += 20) g.lineTo(x, hor - 8 - Math.abs(Math.sin(x * 0.03)) * 14); g.lineTo(320, hor); g.fill();
+      const bocht = Math.sin(t * 0.6) * 60;
+      for (let y = hor; y < 240; y += 2) {
+        const p = (y - hor) / (240 - hor), w = 10 + p * 190, cx = 160 + bocht * (1 - p) * (1 - p), streep = Math.floor((1 / (p + 0.05)) * 3 + t * 14) % 2;
+        g.fillStyle = streep ? '#e8c88a' : '#dcb878'; g.fillRect(0, y, 320, 2);
+        g.fillStyle = streep ? '#e02a2a' : '#f4f4f0'; g.fillRect(cx - w * 1.12, y, w * 2.24, 2);
+        g.fillStyle = streep ? '#5e5e66' : '#56565e'; g.fillRect(cx - w, y, w * 2, 2);
+        if (streep) { g.fillStyle = '#f4f4f0'; g.fillRect(cx - w / 3 - p * 2, y, p * 4 + 1, 2); g.fillRect(cx + w / 3 - p * 2, y, p * 4 + 1, 2); }
+      }
+      for (let i = 0; i < 4; i++) { const p = ((t * 0.8 + i / 4) % 1), y = hor + p * p * 130, s = 0.2 + p * 1.4, cx = 160 + bocht * (1 - p) * (1 - p);
+        [-1, 1].forEach(k => { const x = cx + k * (10 + p * 190) * 1.5; g.fillStyle = '#6a4420'; g.fillRect(x - 2 * s, y - 40 * s, 4 * s, 40 * s); g.fillStyle = '#2f9a3a'; g.beginPath(); g.ellipse(x, y - 40 * s, 18 * s, 7 * s, 0, 0, 7); g.fill(); }); }
+      const ax = 160 + Math.sin(t * 0.6) * 10; g.fillStyle = '#a80d12'; g.fillRect(ax - 34, 206, 68, 20); g.fillStyle = '#e3191b'; g.fillRect(ax - 32, 200, 64, 16);
+      g.fillStyle = '#ff2a1a'; g.fillRect(ax - 28, 206, 16, 5); g.fillRect(ax + 12, 206, 16, 5); g.fillStyle = '#121214'; g.fillRect(ax - 34, 224, 12, 8); g.fillRect(ax + 22, 224, 12, 8);
+      g.fillStyle = '#3a2416'; g.fillRect(ax - 16, 190, 9, 10); g.fillStyle = '#f2cc5c'; g.fillRect(ax + 7, 190, 9, 10);
+    },
     storm: (g, st, dt) => tekenStorm(g.canvas, st, dt),
     darm(g, st) {
       const t = st.t; g.fillStyle = '#2a0710'; g.fillRect(0, 0, 320, 240);
