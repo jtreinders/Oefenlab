@@ -2474,6 +2474,15 @@ window.ONDERDELEN = [
   },
   {
     vak: "techniek", onderwerp: "basis",
+    titel: "Gereedschap en machines", soort: "Lab",
+    schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
+    tekst: "Herken en kies gereedschap, zet de werkvolgorde goed en werk veilig aan de machines.",
+    zoektekst: "Gereedschap herkennen en kiezen: duimstok, rolmaat, schuifmaat, winkelhaak, kraspen, centerpons, lijmklem, bankschroef, fijnzaag, ijzerzaag, figuurzaag, vijl, rasp, schroevendraaier, klauwhamer, combinatietang en accuboormachine. Werkvolgorde van een klus. Machines in het technieklokaal: kolomboormachine, lintzaag, figuurzaagmachine, schuurmachine, bankslijpmachine, draaibank en soldeerstation. Veilig werken in de werkplaats met gebodsborden en noodstop.",
+    plaatje: "img/gereedschap.jpg",
+    bestand: "techniek/gereedschap/index.html"
+  },
+  {
+    vak: "techniek", onderwerp: "basis",
     titel: "Veilig werken en practicummateriaal",
     schooltype: "beide", bouw: "onderbouw", kwaliteitsstatus: "ontwikkeling",
     soort: "Lab",

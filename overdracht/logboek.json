@@ -10060,5 +10060,27 @@
       "maatschappijleer/zetels-verdelen/zetels.js",
       "toetslab/banken/politiek-en-democratie.vragen.js"
     ]
+  },
+  {
+    "bewijsbestanden": [
+      "techniek/gereedschap/index.html",
+      "techniek/gereedschap/kern.js",
+      "techniek/gereedschap/beeld.js",
+      "toetslab/banken/gereedschap.vragen.js"
+    ],
+    "id": "gereedschap-en-machines-nieuw",
+    "lab": "techniek/gereedschap/index.html",
+    "omschrijving": "Nieuw lab voor de onderbouw: herken en kies gereedschap, zet de werkvolgorde goed en zoek de gevaren in de werkplaats. Met zeven machines uit het technieklokaal en een oefentoets.",
+    "onderdeel": null,
+    "prs": [
+      1862
+    ],
+    "publicatiebewijs": null,
+    "publicatiedatum": null,
+    "status": "concept",
+    "titel": "Gereedschap en machines",
+    "type": "nieuw",
+    "url": null,
+    "vak": "techniek"
   }
 ]
