@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vergelijkingen met complexe oplossingen – abc-formule met D &lt; 0 | Oefenlab</title>
+<link rel="canonical" href="https://jtreinders.nl/wiskunde/complexe-vergelijkingen.html">
+<meta name="description" content="Los kwadratische vergelijkingen op met een negatieve discriminant. Zie waar de complexe oplossingen liggen ten opzichte van de top van de parabool.">
+<!-- Gebouwd uit bronnen/wiskundelab/labs/complexe-vergelijkingen/ met bouw.py. Pas de bron aan, niet dit bestand. -->
+<link rel="stylesheet" href="../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../gedeeld/lab.css">
+<link rel="icon" href="data:,">
+<script src="../gedeeld/onderwijsvisie.js" defer></script>
+<script src="../gedeeld/grafiek.js"></script>
+<style>
+/* Alleen opmaak die bij de wiskundelabs hoort. De rest staat in gedeeld/lab.css. */
+.stage{background:var(--card,#fff)}
+.stage svg text{font-family:inherit}
+.handle{fill:var(--green);stroke:#fff;stroke-width:3;cursor:grab;touch-action:none}
+.handle:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.velden{display:grid;gap:8px;margin:8px 0}
+.veld{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.veld>span:first-child{flex:1 1 7em;min-width:0}
+.veld input{width:6.5em;min-height:44px;font-size:1.15rem;padding:4px 8px;border:2px solid var(--line);border-radius:10px;background:var(--paper,#fff);font-variant-numeric:tabular-nums}
+.veld input:focus{border-color:var(--green)}
+.veld .eenh{min-width:2em}
+.toetsen{margin:4px 0}
+.formule{font-size:1.35rem;font-weight:700;margin:6px 0;overflow-wrap:anywhere}
+.schuif{display:grid;grid-template-columns:2.6em minmax(0,1fr) 3.4em;gap:8px;align-items:center;margin:6px 0}
+.schuif b{font-size:1.1rem;font-style:italic}
+.schuif output{font-variant-numeric:tabular-nums;font-weight:700;text-align:right}
+.schuif input{min-height:44px}
+.telling td:last-child{font-variant-numeric:tabular-nums}
+.doelen li{margin:.25em 0}
+@media (max-width:880px){body.vraag-actief .stage{height:280px}}
+
+.vtabel{border-collapse:collapse;margin:.6em 0 0;font-variant-numeric:tabular-nums;width:100%;max-width:30em;table-layout:fixed}.vtabel th,.vtabel td{border:1px solid var(--line);padding:.25em .1em;text-align:center}.vtabel th{background:var(--wash)}
+.niv-keuze{display:flex;align-items:center;gap:.6em;flex-wrap:wrap;margin:0 0 .6em}
+</style>
+</head>
+<body data-vak="wiskunde">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Vergelijkingen met complexe oplossingen <small>als D negatief is</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite"></span>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false">Uitleg</button>
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false">Oefenen</button>
+    </nav>
+    <a class="leren-link" href="../leren/index.html?lab=complexe-vergelijkingen">Zo leer je dit</a>
+  </header>
+
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="Parabool en oplossingen in het complexe vlak">
+      <div class="stage" id="stage"><svg id="beeld" role="img" aria-label="Parabool en oplossingen in het complexe vlak" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 520"></svg></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+
+  <details class="card docent uitklap">
+    <summary>Voor de docent: leerdoelen en keuzes</summary>
+    <p>Vierde onderdeel over complexe getallen, voor vwo (wiskunde D) en hoger onderwijs. Voorkennis: <a href="imaginaire-getallen.html">Imaginaire getallen</a> en de abc-formule (<a href="kwadratische-vergelijkingen/index.html">Kwadratische vergelijkingen</a>). De leerdoelen staan op het tabblad Uitleg onder <i>Dit leer je</i>.</p>
+    <p>In het beeld staan de parabool y = ax² + bx + c en het complexe vlak in één assenstelsel: de reële as is de x-as. Bij a = 1 liggen de complexe oplossingen p ± qi recht boven en onder de top (p, q²). Bij a ≠ 1 is de getekende kromme gedeeld door a (dus altijd een dalparabool met top (p, q²)); dat staat er niet bij voor leerlingen.</p>
+    <p>Afspraken: de leerling vult het reële deel in en het imaginaire deel van de oplossing met de plus, op twee decimalen. De opgaven hebben hele coëfficiënten en oplossingen met hele delen, behalve bij z² = −k. Oefenen: een ronde heeft 6 vragen, 5 foutloos is beheerst.</p>
+  </details>
+</div>
+
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>Los kwadratische vergelijkingen op met een negatieve discriminant: z² = −k, de abc-formule en kwadraat afsplitsen met complexe uitkomsten. Geconjugeerde paren, een vergelijking opstellen en de koppeling met de top van de parabool.</p>
+<p>Wiskunde · Complexe getallen · vwo</p>
+<p>Wat je hier leert:</p>
+<ul><li>Je kunt z² = −k oplossen met i.</li><li>Je kunt met de discriminant bepalen of de oplossingen reëel of complex zijn.</li><li>Je kunt de abc-formule gebruiken als D negatief is.</li><li>Je kunt kwadraat afsplitsen met een complexe uitkomst.</li><li>Je weet dat complexe oplossingen in geconjugeerde paren komen en je kunt de vergelijking opstellen.</li><li>Je kunt de oplossingen koppelen aan de top van de parabool.</li></ul>
+<p>Verwante onderdelen:</p>
+<ul><li><a href="../wiskunde/imaginaire-getallen.html">Imaginaire getallen</a></li><li><a href="../wiskunde/complexe-getallen.html">Rekenen met complexe getallen</a></li><li><a href="../wiskunde/poolvorm-euler.html">Poolvorm en Euler</a></li></ul>
+</details>
+<!-- /over-dit-onderdeel -->
+<script src="../terug.js" defer></script>
+<script>
+const LAB_ID='complexe-vergelijkingen';
+/* ---------- motor van de wiskundelabs (bronnen/wiskundelab) ----------
+   Gedeeld door alle labs die met bouw.py worden gebouwd. Het lab zelf (labs/<id>/lab.js)
+   maakt een object LAB met: id, LEVELS, startBeeld(), startCap, leerpadNoot, WALKS,
+   doelen, opRij, uitlegInfo, renderVrij(). Zie README.md. */
+'use strict';
+/* ---------- hulpjes ---------- */
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const lees=(k,f)=>{try{return JSON.parse(localStorage.getItem(LAB_ID+'-'+k)||'null')??f;}catch(e){return f;}};
+const bewaar=(k,v)=>{try{localStorage.setItem(LAB_ID+'-'+k,JSON.stringify(v));}catch(e){}};
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const kies=a=>a[rnd(0,a.length-1)];
+const hussel=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(0,i);[a[i],a[j]]=[a[j],a[i]];}return a;};
+const nl=n=>{const r=Math.round(n*1000)/1000;return (Object.is(r,-0)?'0':String(r)).replace('.',',').replace('-','−');};
+const klem=(x,a,b)=>Math.max(a,Math.min(b,x));
+const r1=x=>Math.round(x*10)/10;
+const r2=x=>Math.round(x*100)/100;
+const pt=(x,y)=>`(${nl(x)}, ${nl(y)})`;
+const ggd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b];}return a;};
+// Invoer lezen: 1,5 · 1.5 · 3/2 · −3/2 · ½ · "x = 4" mag allemaal.
+function getal(s){
+  s=String(s).replace(/\s/g,'').replace(/[−–]/g,'-').replace(/^[a-z]*=/i,'').replace('½','.5').replace(/^(-?)\.5$/,'$10.5').replace(/(°|%|cm|m|km)$/i,'');
+  if(s==='')return null;
+  let m=s.match(/^(-?\d+(?:[.,]\d+)?)\/(-?\d+(?:[.,]\d+)?)$/);if(m){const t=+m[1].replace(',','.'),n=+m[2].replace(',','.');return n?t/n:null;}
+  if(/^-?\d*[.,]?\d+$/.test(s))return Number(s.replace(',','.'));
+  return null;
+}
+
+/* ---------- het beeld ---------- */
+const svg=$('#beeld');
+let SCENE=null;
+function toon(sc){SCENE=sc;svg.setAttribute('viewBox',sc.vb||LAB.vb||'0 0 560 520');svg.innerHTML=sc.svg;svg.setAttribute('aria-label',sc.alt||'Beeld');}
+/* Beeld voor een veelgemaakte fout: links de fout, rechts de goede aanpak. Nooit alleen kleur: ✗ en ✓ staan erbij. */
+function foutBeeld(fout,goed){
+  const e=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;'),r=(y,c,kop,tekst)=>`<rect x="30" y="${y}" width="500" height="200" rx="14" fill="#fff" stroke="${c}" stroke-width="4"/><text x="56" y="${y+44}" font-size="26" font-weight="700" fill="${c}">${kop}</text>`+
+    String(tekst).split('\n').map((t,i)=>`<text x="280" y="${y+100+i*40}" font-size="30" text-anchor="middle" fill="currentColor">${e(t)}</text>`).join('');
+  return {svg:r(40,'#b3261e','✗ Fout',fout)+r(280,'#17703f','✓ Goed',goed),vb:'0 0 560 520',alt:`Fout: ${String(fout).replace(/\n/g,'; ')}. Goed: ${String(goed).replace(/\n/g,'; ')}.`};
+}
+function caption(f,t){$('#caption').innerHTML=`<div class="f">${f}</div><div class="hand">${t}</div>`;}
+const leegBeeld=(v,titel)=>OefenGrafiek.grafiek({v,titel,leeg:'De grafiek verschijnt als je klaar bent.',alt:'Leeg assenstelsel'});
+
+/* ---------- slepen of pijltjes ----------
+   TK = {get(k)→[x,y], zet(k,x,y), stap: 1, alleenX:{k:true}, alleenY:{k:true}}
+   De scène moet omzet(sx,sy)→[x,y] hebben (OefenGrafiek doet dat al). */
+let TK=null,sleepK=null;
+function verplaats(k,x,y){
+  const s=TK.stap||1,v=SCENE&&SCENE.venster;x=Math.round(x/s)*s;y=Math.round(y/s)*s;
+  if(v){x=klem(x,Math.ceil(v.x0/s)*s,Math.floor(v.x1/s)*s);y=klem(y,Math.ceil(v.y0/s)*s,Math.floor(v.y1/s)*s);}
+  if(TK.alleenX&&TK.alleenX[k])y=TK.get(k)[1];if(TK.alleenY&&TK.alleenY[k])x=TK.get(k)[0];
+  const [ox,oy]=TK.get(k);if(Math.abs(ox-x)<1e-9&&Math.abs(oy-y)<1e-9)return;
+  TK.zet(k,x,y);
+}
+function puntIn(e){const m=svg.getScreenCTM();if(!m||!SCENE||!SCENE.omzet)return null;return SCENE.omzet((e.clientX-m.e)/m.a,(e.clientY-m.f)/m.d);}
+svg.addEventListener('pointerdown',e=>{const h=e.target.closest('.handle');if(!h||!TK)return;sleepK=h.dataset.k;svg.setPointerCapture(e.pointerId);e.preventDefault();});
+svg.addEventListener('pointermove',e=>{if(sleepK==null||!TK)return;const p=puntIn(e);if(p)verplaats(sleepK,p[0],p[1]);});
+const losLaten=()=>{sleepK=null;};svg.addEventListener('pointerup',losLaten);svg.addEventListener('pointercancel',losLaten);
+svg.addEventListener('keydown',e=>{const h=e.target.closest('.handle');if(!h||!TK)return;
+  const d={ArrowUp:[0,1],ArrowDown:[0,-1],ArrowRight:[1,0],ArrowLeft:[-1,0]}[e.key];if(!d)return;e.preventDefault();
+  const k=h.dataset.k,[x,y]=TK.get(k),s=TK.stap||1;verplaats(k,x+d[0]*s,y+d[1]*s);svg.querySelector(`.handle[data-k="${k}"]`)?.focus();});
+
+/* ---------- tabbladen ---------- */
+let TAB=(new URLSearchParams(location.search).get('tab')||'').replace('oefenen','oefen');
+if(!['oefen','vrij','uitleg'].includes(TAB))TAB='vrij';
+const tabs=[...document.querySelectorAll('nav.tabs button')];
+function zetTab(t){TAB=t;stopSpeel();TK=null;tabs.forEach(x=>x.setAttribute('aria-selected',String(x.dataset.tab===t)));render();}
+tabs.forEach((b,i)=>{b.onclick=()=>zetTab(b.dataset.tab);
+  b.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];n.focus();n.click();}};});
+function render(){document.body.classList.toggle('vraag-actief',TAB==='oefen'&&!!Q);$('#score').hidden=!(TAB==='oefen'&&Q);
+  ({oefen:renderOefen,vrij:()=>{TK=null;LAB.renderVrij();},uitleg:renderUitleg})[TAB]();}
+
+/* ---------- Oefenen ----------
+   Een vraag: {tag, ask, big, cap:[kop,zin], scene(fase), steps:[...], res}
+   Een stap:  {t, hint, tussen, type:'getal'|'keuze'|'teken', ...}
+     getal: velden:[{l,a,tol}], diag:[[waarde,melding,tol]], diagFn(w)→melding, paar, tip, uit
+     keuze: opts:[{t,ok,f}]
+     teken: tk:{start:[x,y],doel:[x,y]}, beeld([x,y])→scène met handle, fout([x,y])→melding, uit */
+const SUPPORT=['full','medium','none'],SUP_LABEL={full:'Met hulp',medium:'Minder hulp',none:'Zelfstandig'};
+let PROG,R=null,Q=null,NIV=null;
+/* Niveaus (optioneel): LAB.NIVEAUS=[[sleutel,knoptekst],…], LAB.standaardNiveau, en per onderdeel niv:[sleutels].
+   Een onderdeel zonder niv hoort bij elk niveau. Kies met de knop of met ?niveau=… in de link. */
+const zichtbaar=()=>LAB.NIVEAUS?LAB.LEVELS.filter(l=>!l.niv||l.niv.includes(NIV)):LAB.LEVELS;
+const RL=()=>LAB.ROUND_LEN||6,MS=()=>LAB.MASTER||5;
+function renderOefen(){
+  TK=null;
+  if(R&&R.klaar)return renderResultaat();
+  if(Q)return renderVraag();
+  const L=zichtbaar(),next=L.find(l=>!PROG[l.id]?.mastered)||L.at(-1);
+  toon(LAB.startBeeld());caption(LAB.startCap||LAB.titel,'Kies een onderdeel in het leerpad.');
+  const nivKeuze=LAB.NIVEAUS?`<div class="niv-keuze"><span class="small" id="niv-lbl">Niveau</span> <div class="seg" role="group" aria-labelledby="niv-lbl">${LAB.NIVEAUS.map(([k,t])=>`<button type="button" data-niv="${k}" aria-pressed="${k===NIV}">${esc(t)}</button>`).join('')}</div></div>`:'';
+  $('#left').innerHTML=`<section class="card"><h2>Leerpad</h2>${nivKeuze}
+    <p class="hand">Werk van boven naar beneden. Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder. Maak je een fout, dan krijg je weer meer hulp.</p>
+    <ol class="path">${L.map(l=>{const p=PROG[l.id]||{};return `<li class="${p.mastered?'mastered':''} ${l===next?'next':''}">
+      <span class="lvnum">${p.mastered?'✓':L.indexOf(l)+1}</span>
+      <div class="lvtxt"><strong>${esc(l.title)}</strong><span class="small">${esc(l.desc)}</span><span class="ex">${esc(l.ex)}</span></div>
+      <div class="lvact"><button type="button" class="btn sec" data-start="${l.id}" aria-label="Start ${esc(l.title)}">Start</button><span class="small">${p.mastered?'beheerst':p.best?`beste: ${p.best} van ${RL()}`:'nog niet gedaan'}</span></div></li>`;}).join('')}</ol>
+    <p class="small">${LAB.leerpadNoot||''} Je voortgang blijft bewaard in deze browser.</p></section>`;
+  $('#left').querySelectorAll('[data-niv]').forEach(b=>b.onclick=()=>{NIV=b.dataset.niv;bewaar('niveau',NIV);renderOefen();$(`[data-niv="${NIV}"]`)?.focus();});
+  $('#left').querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>{R={level:+b.dataset.start,i:0,goed:0,fout:0,hints:0,support:'full',streak:0,res:[]};nieuweVraag();});
+}
+function nieuweVraag(){
+  const L=LAB.LEVELS.find(l=>l.id===R.level),v=L.maak();
+  v.steps.forEach((s,i)=>s.idx=i);
+  Q={...v,steps:R.support==='none'?v.steps.filter(s=>!s.tussen):v.steps,stap:0,fout:false,inv:{},fbs:{},klaar:false,melding:'',tk:null};
+  render();
+}
+// Optionele tabel bij een vraag: {rijen:[[kop, cel, cel…], …]}; lege cel = null (toont '…').
+function vraagTabel(t){return `<table class="vtabel">${t.rijen.map(r=>`<tr><th scope="row">${esc(r[0])}</th>${r.slice(1).map(c=>`<td>${c==null?'…':esc(typeof c==='number'?nl(c):c)}</td>`).join('')}</tr>`).join('')}</table>`;}
+const fase=()=>Q.stap===0?0:Q.steps[Q.stap-1].idx+1;
+function supportDots(){const i=SUPPORT.indexOf(R.support);return `<span class="sup" title="Hoeveel hulp je krijgt">${[0,1,2].map(k=>`<i class="${k<=2-i?'on':''}"></i>`).join('')} ${SUP_LABEL[R.support]}</span>`;}
+function hint(tekst){
+  if(R.support==='none')return '';
+  if(R.support==='medium')return `<div><button class="link hintbtn" type="button" data-hint>Hint</button><p class="hand" hidden>${tekst}</p></div>`;
+  return `<p class="hand">${tekst}</p>`;
+}
+function stapHTML(s,i){
+  const done=i<Q.stap,fb=Q.fbs[i]||{c:'fb',h:''};
+  let h=`<section class="card step ${done?'done':''}"><h3><span class="num">${i+1}</span>${esc(s.t)}</h3>${done?'':hint(esc(s.hint))}`;
+  if(s.type==='keuze')h+=`<div class="choices">${s.opts.map((o,k)=>`<button type="button" class="choice ${done&&o.ok?'ok':''}" data-stap="${i}" data-k="${k}" ${done?'disabled':''}>${esc(o.t)}</button>`).join('')}</div>`;
+  else if(s.type==='teken')h+=`<div class="actions"><button type="button" class="btn" data-tc="${i}" ${done?'disabled':''}>Controleer</button><button type="button" class="btn sec" data-tv="${i}" ${done?'disabled':''}>Doe voor</button></div>`;
+  else h+=`<form data-f="${i}" novalidate><div class="velden">${s.velden.map((v,k)=>`<label class="veld"><span>${esc(v.l)}</span><input id="in${i}_${k}" ${v.tekst?'':'inputmode="decimal"'} autocomplete="off" spellcheck="false" value="${esc(Q.inv[i]?.[k]??'')}" ${done?'disabled':''}>${v.e?`<span class="eenh">${esc(v.e)}</span>`:''}</label>`).join('')}</div>
+      ${s.knoppen&&!done?`<div class="actions toetsen">${s.knoppen.map(t=>`<button type="button" class="chipbtn" data-ins="${esc(t)}" data-stapk="${i}">${esc(t)}</button>`).join('')}</div>`:''}
+      <div class="actions"><button class="btn" ${done?'disabled':''}>Controleer</button><button type="button" class="btn sec" data-voor="${i}" ${done?'disabled':''}>Doe voor</button></div></form>`;
+  h+=`<div class="${fb.c}" id="fb${i}" aria-live="polite">${fb.h}</div>`;
+  if(Q.klaar&&i===Q.steps.length-1)h+=`<div id="nextwrap">${Q.melding}<div class="actions" style="margin-top:10px"><button class="btn" id="verder">${R.i===RL()-1?'Bekijk je resultaat':'Volgende vraag →'}</button></div></div>`;
+  return h+'</section>';
+}
+// Een veld met eigen controle (v.check) leest de tekst zelf; anders verwachten we een getal.
+const pastVeld=(v,inv,w)=>v.check?v.check(inv):(w!=null&&Math.abs(w-v.a)<=(v.tol??0.005));
+function beeldVraag(){
+  const s=Q.steps[Q.stap];
+  if(s&&s.type==='teken'&&!Q.klaar){if(!Q.tk)Q.tk=s.tk.start.slice();TK={get:()=>Q.tk,zet:(k,x,y)=>{Q.tk=[x,y];toon(s.beeld(Q.tk));},stap:s.tk.stap||1};toon(s.beeld(Q.tk));}
+  else{TK=null;toon(Q.scene(fase()));}
+}
+let laatsteVeld=null;
+function renderVraag(focus){
+  const L=LAB.LEVELS.find(l=>l.id===R.level);
+  $('#left').innerHTML=`<div class="qhead"><span>${(zichtbaar().indexOf(L)+1)||LAB.LEVELS.indexOf(L)+1}. ${esc(L.title)} · vraag ${R.i+1} van ${RL()}</span><span class="tag">${esc(Q.tag)}</span>${supportDots()}<span class="grow"></span><button type="button" class="link" id="stop">Stoppen</button></div>
+    <div class="prompt"><div class="ask">${esc(Q.ask)}</div><div class="big">${esc(Q.big)}</div>${Q.tabel?vraagTabel(Q.tabel):''}</div>${Q.steps.map((s,i)=>i<=Q.stap?stapHTML(s,i):'').join('')}`;
+  beeldVraag();caption(esc(Q.cap[0]),esc(Q.cap[1]));
+  $('#score').textContent=R.i||Q.klaar?`${R.goed} van ${R.i+(Q.klaar?1:0)} foutloos`:'';
+  $('#stop').onclick=()=>{R=null;Q=null;TK=null;render();};
+  $('#left').querySelectorAll('[data-hint]').forEach(b=>b.onclick=()=>{b.nextElementSibling.hidden=false;b.remove();R.hints++;});
+  $('#left').querySelectorAll('input').forEach(el=>el.addEventListener('focus',()=>laatsteVeld=el));
+  $('#left').querySelectorAll('[data-ins]').forEach(b=>b.onclick=()=>{const i=b.dataset.stapk,el=(laatsteVeld&&laatsteVeld.id.startsWith('in'+i+'_'))?laatsteVeld:$(`#in${i}_0`);
+    const p=el.selectionStart??el.value.length;el.value=el.value.slice(0,p)+b.dataset.ins+el.value.slice(el.selectionEnd??p);el.focus();el.setSelectionRange(p+b.dataset.ins.length,p+b.dataset.ins.length);});
+  $('#left').querySelectorAll('.choice').forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.stap,o=Q.steps[i].opts[+b.dataset.k];
+    if(o.ok){Q.fbs[i]={c:'fb good',h:`<b>Goed!</b> ${esc(Q.steps[i].uit||o.t)}`};verder(i);}
+    else{b.classList.add('no');b.disabled=true;Q.fout=true;const fb=$('#fb'+i);fb.className='fb bad';fb.innerHTML=`<b>Niet goed.</b> ${esc(o.f||'')} Kies opnieuw.`;}
+  });
+  $('#left').querySelectorAll('form[data-f]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();
+    const i=+f.dataset.f,s=Q.steps[i],fb=$('#fb'+i),inv=s.velden.map((_,k)=>$(`#in${i}_${k}`).value),w=inv.map(getal);
+    Q.inv[i]=inv;
+    if(s.velden.some((v,k)=>v.check?!inv[k].trim():w[k]==null)){fb.className='fb hint';fb.textContent=s.velden.some(v=>v.check)?'Vul overal iets in.':(s.velden.length>1?'Vul overal een getal in.':'Vul een getal in.');return;}
+    let mis;
+    if(s.paar){const a=s.velden.map(v=>v.a).sort((x,y)=>x-y),b=w.slice().sort((x,y)=>x-y);mis=a.every((x,k)=>Math.abs(b[k]-x)<=(s.velden[k].tol??0.005))?-1:0;}
+    else mis=s.velden.findIndex((v,k)=>!pastVeld(v,inv[k],w[k]));
+    if(mis<0){Q.fbs[i]={c:'fb good',h:`<b>Goed!</b> ${esc(s.uit)}`};verder(i);return;}
+    Q.fout=true;
+    const d=(s.diagFn&&s.diagFn(w,inv))||(s.velden.length===1&&w[0]!=null&&((s.diag||[]).find(x=>Math.abs(w[0]-x[0])<=(x[2]??0.005))||[])[1]);
+    fb.className='fb bad';fb.innerHTML=`<b>Niet goed.</b> ${esc(d||((s.velden.length>1&&!s.paar?`Kijk nog eens naar: ${s.velden[mis].l}. `:'')+s.tip))} Probeer het nog eens.`;
+    $(`#in${i}_${mis}`).focus();
+  }));
+  $('#left').querySelectorAll('[data-voor]').forEach(b=>b.onclick=()=>{const i=+b.dataset.voor,s=Q.steps[i];
+    Q.fout=true;Q.inv[i]=s.velden.map(v=>v.toon??nl(v.a));Q.fbs[i]={c:'fb info',h:`<b>Zo doe je het.</b> ${esc(s.uit)}`};verder(i);});
+  $('#left').querySelectorAll('[data-tc]').forEach(b=>b.onclick=()=>{const i=+b.dataset.tc,s=Q.steps[i],fb=$('#fb'+i);
+    if(Math.abs(Q.tk[0]-s.tk.doel[0])<1e-9&&Math.abs(Q.tk[1]-s.tk.doel[1])<1e-9){Q.fbs[i]={c:'fb good',h:`<b>Goed!</b> ${esc(s.uit)}`};verder(i);return;}
+    Q.fout=true;fb.className='fb bad';fb.innerHTML=`<b>Niet goed.</b> ${esc(s.fout(Q.tk))} Probeer het nog eens.`;});
+  $('#left').querySelectorAll('[data-tv]').forEach(b=>b.onclick=()=>{const i=+b.dataset.tv,s=Q.steps[i];
+    Q.fout=true;Q.tk=s.tk.doel.slice();Q.fbs[i]={c:'fb info',h:`<b>Zo doe je het.</b> ${esc(s.uit)}`};verder(i);});
+  if($('#verder')){$('#verder').onclick=()=>{R.i++;if(R.i>=RL()){R.klaar=true;Q=null;TK=null;bewaarRonde();render();}else nieuweVraag();};}
+  if(focus){const el=Q.klaar?$('#verder'):$('#left').querySelector('section.step:not(.done) input, section.step:not(.done) .choice, section.step:not(.done) [data-tc]');el?.focus();}
+}
+function verder(i){
+  Q.stap=i+1;
+  if(Q.stap>=Q.steps.length){Q.klaar=true;const schoon=!Q.fout;R.res.push({ok:schoon,t:Q.res});schoon?R.goed++:R.fout++;Q.melding=adapt(schoon);}
+  renderVraag(true);
+}
+function adapt(schoon){
+  const i=SUPPORT.indexOf(R.support);
+  if(schoon){R.streak++;const nodig=R.support==='full'?2:3;if(i<2&&R.streak>=nodig){R.support=SUPPORT[i+1];R.streak=0;return `<div class="fb good">Goed bezig! Bij de volgende vraag krijg je minder hulp: <b>${SUP_LABEL[R.support]}</b>.</div>`;}}
+  else{R.streak=0;if(i>0){R.support=SUPPORT[i-1];return `<div class="fb info">Bij de volgende vraag krijg je weer meer hulp: <b>${SUP_LABEL[R.support]}</b>.</div>`;}}
+  return '';
+}
+function bewaarRonde(){const p=PROG[R.level]||{};p.best=Math.max(p.best||0,R.goed);if(R.goed>=MS())p.mastered=true;PROG[R.level]=p;bewaar('voortgang',PROG);}
+function renderResultaat(){
+  $('#score').textContent='';
+  toon(LAB.startBeeld());caption('Klaar met deze ronde','Bekijk links je resultaat.');
+  $('#left').innerHTML=`<section class="card"><h2>Resultaat</h2>
+    <div class="sumgrid"><div><b>${R.goed}</b>goed</div><div><b>${R.fout}</b>met een fout</div><div><b>${R.hints}</b>hints</div></div>
+    ${R.goed>=MS()?`<div class="fb good"><b>Onderdeel beheerst.</b> Ga verder met het volgende onderdeel.</div>`:`<div class="fb bad"><b>Nog niet gehaald:</b> je hebt ${MS()} van de ${RL()} vragen foutloos nodig. Oefen dit onderdeel nog een keer.</div>`}
+    <ul class="reslist">${R.res.map(r=>`<li><span class="mk ${r.ok?'ok':'no'}">${r.ok?'✓':'✗'}</span>${esc(r.t)}</li>`).join('')}</ul>
+    <div class="actions"><button class="btn" id="terug">Naar het leerpad</button></div></section>`;
+  $('#terug').onclick=()=>{R=null;render();};
+}
+
+/* ---------- Vrij proberen: hulpjes voor het lab ---------- */
+function schuif(k,naam,min,max,stap,w){return `<label class="schuif"><b>${naam}</b><input type="range" id="s_${k}" min="${min}" max="${max}" step="${stap}" value="${w}" aria-label="${esc(naam)}"><output id="o_${k}">${nl(w)}</output></label>`;}
+function vrijKop(info,zin){return `<div class="kop"><h2>Vrij proberen</h2><details class="info"><summary aria-label="Hoe werkt het?"><span aria-hidden="true">?</span></summary><div>${info}</div></details></div>
+    <p>Hier zijn geen opgaven en geen score. ${zin}</p>`;}
+
+/* ---------- Uitleg: stap voor stap ---------- */
+let WI=0,W=0,speel=null;
+function stopSpeel(){if(speel){clearTimeout(speel);speel=null;}}
+function renderUitleg(){
+  TK=null;
+  const WALKS=LAB.WALKS,wk=WALKS[WI],w=wk.s[W];
+  toon(w.sc());caption(`${wk.n}: ${w.t}`,'Het beeld loopt mee met de stappen.');
+  $('#left').innerHTML=`<section class="card walk"><h2>Stap voor stap</h2>
+    <div class="wex" role="group" aria-label="Kies een onderwerp">${WALKS.map((x,i)=>`<button type="button" class="chipbtn" data-wi="${i}" aria-pressed="${i===WI}">${x.n}</button>`).join('')}</div>
+    <div class="wprog">Stap ${W+1} van ${wk.s.length}<span class="wdots">${wk.s.map((_,i)=>`<button type="button" aria-label="Stap ${i+1}" class="${i<W?'done':''} ${i===W?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
+    <div class="wstep" aria-live="polite"><h3>${W+1}. ${w.t}</h3><p>${w.p}</p></div>
+    <div class="actions"><button type="button" class="btn sec" id="wvor" ${W===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${W===wk.s.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">${speel?'Pauzeren':'▶ Speel alles af'}</button></div></section>
+    <section class="card uitleg"><div class="kop"><h2>Dit leer je</h2>
+      <details class="info"><summary aria-label="${esc(LAB.uitlegInfo[0])}"><span aria-hidden="true">?</span></summary><div><p>${LAB.uitlegInfo[1]}</p></div></details></div>
+      <ul class="doelen">${LAB.doelen.map(d=>`<li>${d}</li>`).join('')}</ul></section>
+    <section class="card uitleg"><h2>Op een rij</h2>${LAB.opRij}</section>`;
+  const ga=i=>{stopSpeel();W=i;renderUitleg();};
+  $('#wvor').onclick=()=>ga(W-1);$('#wvol').onclick=()=>ga(W+1);
+  $('#left').querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>ga(+b.dataset.w));
+  $('#left').querySelectorAll('[data-wi]').forEach(b=>b.onclick=()=>{stopSpeel();WI=+b.dataset.wi;W=0;renderUitleg();});
+  $('#wspeel').onclick=()=>{
+    if(speel){stopSpeel();renderUitleg();$('#wspeel').focus();return;}
+    if(W===wk.s.length-1)W=0;
+    const door=()=>{speel=setTimeout(()=>{if(W<LAB.WALKS[WI].s.length-1){W++;door();renderUitleg();}else{speel=null;renderUitleg();}},5000);};
+    door();renderUitleg();$('#wspeel').focus();};
+}
+document.addEventListener('keydown',e=>{if(TAB!=='uitleg'||e.target.closest('input,select,textarea,nav.tabs'))return;
+  if(e.key==='ArrowRight'&&W<LAB.WALKS[WI].s.length-1){$('#wvol').click();$('#wvol').focus();}
+  if(e.key==='ArrowLeft'&&W>0){$('#wvor').click();$('#wvor').focus();}});
+
+function start(){PROG=lees('voortgang',{});
+  if(LAB.NIVEAUS){const ks=LAB.NIVEAUS.map(n=>n[0]),u=new URLSearchParams(location.search).get('niveau');
+    NIV=ks.includes(u)?u:ks.includes(lees('niveau'))?lees('niveau'):(LAB.standaardNiveau||ks[0]);}
+  zetTab(TAB);}
+/* ---------- Vergelijkingen met complexe oplossingen ---------- */
+/* Gedeeld deel van de labs over complexe getallen: rekenen met C(re, im) en het complexe vlak tekenen (SVG).
+   Gebruikt door Imaginaire getallen en Rekenen met complexe getallen. */
+const U=46,OX=280,OY=260,VAK='var(--green)',AMB='#b45309',INKT='#16233b',ZACHT='#5b6478';
+const C=(re,im=0)=>({re,im});
+const mul=(a,b)=>C(a.re*b.re-a.im*b.im,a.re*b.im+a.im*b.re);
+const absC=z=>Math.hypot(z.re,z.im);
+const argC=z=>Math.atan2(z.im,z.re);
+const gelijk=(a,b)=>Math.abs(a.re-b.re)<1e-9&&Math.abs(a.im-b.im)<1e-9;
+const I=C(0,1);
+const SUP='⁰¹²³⁴⁵⁶⁷⁸⁹';
+const sup=n=>String(n).split('').map(c=>SUP[+c]).join('');
+// Een complex getal als tekst: 3 + 2i · −2 − i · i · 0
+function cz(z){
+  let a=r2(z.re),b=r2(z.im);if(Math.abs(a)<1e-9)a=0;if(Math.abs(b)<1e-9)b=0;
+  const im=k=>(Math.abs(k)===1?'':nl(Math.abs(k)))+'i';
+  if(b===0)return nl(a);
+  if(a===0)return (b<0?'−':'')+im(b);
+  return `${nl(a)} ${b<0?'−':'+'} ${im(b)}`;
+}
+const haak=z=>(z.re!==0&&z.im!==0)||z.re<0||z.im<0?`(${cz(z)})`:cz(z);
+const graad=g=>`${nl(Math.round(g))}°`;
+// Wat doet vermenigvuldigen met w? In woorden.
+function doet(w){
+  const r=absC(w),g=argC(w)*180/Math.PI,rek=Math.abs(r-1)<1e-9?'':r>1?`rekt uit met factor ${nl(r2(r))}`:`krimpt met factor ${nl(r2(r))}`;
+  if(r<1e-9)return 'maakt alles 0';
+  if(Math.abs(g)<1e-9)return rek||'verandert niets';
+  const draai=Math.abs(Math.abs(g)-180)<1e-9?'draait een halve slag':Math.abs(Math.abs(g)-90)<1e-9?`draait een kwartslag ${g>0?'linksom':'rechtsom'}`:`draait ${graad(Math.abs(g))} ${g>0?'linksom':'rechtsom'}`;
+  return rek?`${draai} en ${rek}`:draai;
+}
+
+/* ---------- het beeld: het complexe vlak ----------
+   o.s     schaal (1 = 46 px per eenheid)
+   o.T     de getallenlijn na vermenigvuldigen met T (null = geen getallenlijn)
+   o.spook de getallenlijn vóór de laatste stap (licht)
+   o.raster het hele vlak na vermenigvuldigen met deze T
+   o.bogen [{a, w, t, tekst, stippel}] de baan van punt a bij vermenigvuldigen met w (t = deel van de baan)
+   o.punten [{z, t, kleur, hulp}]  o.kop  tekst bovenin  o.handle [x,y] */
+function vlak(o={}){
+  const s=o.s||1,u=U*s,X=x=>OX+u*x,Y=y=>OY-u*y;
+  let g=`<defs><marker id="pijl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${AMB}"/></marker>
+    <marker id="pijlv" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:${VAK}"/></marker>
+    <clipPath id="kader"><rect x="6" y="6" width="548" height="508"/></clipPath></defs><rect x="0" y="0" width="560" height="520" fill="#fff"/>`;
+  // stapgrootte van het raster: de labels mogen elkaar niet raken
+  const st=[1,2,5,10,20,50,100,200,500].find(k=>u*k>=26)||1000,nx=Math.floor(270/u/st)*st,ny=Math.floor(254/u/st)*st;
+  for(let k=-nx;k<=nx;k+=st)g+=`<line x1="${X(k)}" y1="6" x2="${X(k)}" y2="514" stroke="#e5e9f0"/>`;
+  for(let k=-ny;k<=ny;k+=st)g+=`<line x1="6" y1="${Y(k)}" x2="554" y2="${Y(k)}" stroke="#e5e9f0"/>`;
+  g+=`<line x1="8" y1="${OY}" x2="552" y2="${OY}" stroke="#8a94a6" stroke-width="1.6"/><line x1="${OX}" y1="8" x2="${OX}" y2="512" stroke="#8a94a6" stroke-width="1.6"/>`;
+  for(let k=-nx;k<=nx;k+=st)if(k)g+=`<text x="${X(k)}" y="${OY+19}" font-size="13" text-anchor="middle" fill="${ZACHT}">${nl(k)}</text>`;
+  for(let k=-ny;k<=ny;k+=st)if(k)g+=`<text x="${OX-7}" y="${Y(k)+4}" font-size="13" text-anchor="end" fill="${ZACHT}">${k===1?'i':k===-1?'−i':nl(k)+'i'}</text>`;
+  g+=`<text x="550" y="${OY-8}" font-size="13" text-anchor="end" fill="${ZACHT}">reëel</text><text x="${OX+8}" y="${o.kop?76:22}" font-size="13" fill="${ZACHT}">imaginair</text>`;
+  g+='<g clip-path="url(#kader)">';
+  // o.kromme: grafiek y = f(x) in hetzelfde assenstelsel (reële as = x-as), bijvoorbeeld een parabool
+  if(o.kromme){const pts=[];for(let i=0;i<=200;i++){const x=-6/s+i*12/s/200,y=o.kromme(x);if(Number.isFinite(y)&&Math.abs(y)<40/s)pts.push(`${X(x).toFixed(1)},${Y(y).toFixed(1)}`);}
+    g+=`<polyline points="${pts.join(' ')}" fill="none" stroke="${AMB}" stroke-width="2.5"/>`;}
+  (o.vlakken||[]).forEach(v=>{g+=`<polygon points="${v.pts.map(z=>`${X(z.re).toFixed(1)},${Y(z.im).toFixed(1)}`).join(' ')}" style="fill:${v.kleur||VAK}" fill-opacity=".1" stroke="${ZACHT}" stroke-dasharray="5 5"/>`;});
+  (o.hoeken||[]).forEach(h=>{const r=(h.r||.9)*u,a=argC(h.z),n=30,pts=[];
+    for(let i=0;i<=n;i++){const q=a*i/n;pts.push(`${(OX+r*Math.cos(q)).toFixed(1)},${(OY-r*Math.sin(q)).toFixed(1)}`);}
+    g+=`<polyline points="${pts.join(' ')}" fill="none" stroke="${h.kleur||AMB}" stroke-width="2.5"/>`;
+    if(h.tekst){const q=a/2,rr=r+18;g+=`<text x="${(OX+rr*Math.cos(q)).toFixed(1)}" y="${(OY-rr*Math.sin(q)+5).toFixed(1)}" font-size="15" font-weight="700" text-anchor="middle" fill="${h.kleur||AMB}" paint-order="stroke" stroke="#fff" stroke-width="4">${esc(h.tekst)}</text>`;}});
+  (o.pijlen||[]).forEach(p=>{const v=p.van||C(0),d=Math.hypot((p.z.re-v.re)*u,(p.z.im-v.im)*u),k=d>16?(d-10)/d:1,e=C(v.re+(p.z.re-v.re)*k,v.im+(p.z.im-v.im)*k);
+    g+=`<line x1="${X(v.re)}" y1="${Y(v.im)}" x2="${X(e.re).toFixed(1)}" y2="${Y(e.im).toFixed(1)}" style="stroke:${p.kleur||VAK}" stroke-width="2.5" ${p.stippel?'stroke-dasharray="6 5"':''} marker-end="url(#pijl${p.kleur===AMB?'':'v'})"/>`;});
+  if(o.raster){const T=o.raster,m=8;
+    for(let k=-m;k<=m;k++){const a=mul(T,C(k,-m)),b=mul(T,C(k,m)),c=mul(T,C(-m,k)),d=mul(T,C(m,k));
+      g+=`<line x1="${X(a.re)}" y1="${Y(a.im)}" x2="${X(b.re)}" y2="${Y(b.im)}" style="stroke:${VAK}" stroke-opacity="${k?.22:.45}"/><line x1="${X(c.re)}" y1="${Y(c.im)}" x2="${X(d.re)}" y2="${Y(d.im)}" style="stroke:${VAK}" stroke-opacity="${k?.22:.45}"/>`;}}
+  const lijn=(T,licht)=>{const a=mul(T,C(-9)),b=mul(T,C(9));let h=`<line x1="${X(a.re)}" y1="${Y(a.im)}" x2="${X(b.re)}" y2="${Y(b.im)}" stroke="${INKT}" stroke-width="2.4" ${licht?'stroke-opacity=".18"':''}/>`;
+    const r=klem(.42*u*absC(T),4,12);
+    for(let k=-4;k<=4;k++){const z=mul(T,C(k)),kl=k===1;
+      h+=licht?`<circle cx="${X(z.re)}" cy="${Y(z.im)}" r="${r}" fill="${INKT}" fill-opacity=".14"/>`
+        :`<circle cx="${X(z.re)}" cy="${Y(z.im)}" r="${r}" ${kl?`style="fill:${VAK}"`:`fill="${INKT}"`} stroke="#fff" stroke-width="1.5"/>`+(r>=9||k===0||kl?`<text x="${X(z.re)}" y="${Y(z.im)+4.5}" font-size="${r>=9?13:11}" font-weight="700" text-anchor="middle" fill="#fff">${nl(k)}</text>`:'');}
+    return h;};
+  if(o.spook)g+=lijn(o.spook,true);
+  if(o.T)g+=lijn(o.T,false);
+  (o.bogen||[]).forEach(b=>{const r=absC(b.w),th=argC(b.w),t=b.t??1,n=40,pts=[];
+    for(let i=0;i<=n;i++){const q=t*i/n,f=C(r**q*Math.cos(th*q),r**q*Math.sin(th*q)),z=mul(b.a,f);pts.push([X(z.re),Y(z.im)]);}
+    // de pijlpunt stopt net voor het bolletje, zodat het getal leesbaar blijft
+    const eind=pts.at(-1);while(pts.length>2&&Math.hypot(pts.at(-1)[0]-eind[0],pts.at(-1)[1]-eind[1])<14)pts.pop();
+    if(t>0&&pts.length>1)g+=`<polyline points="${pts.map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join(' ')}" fill="none" stroke="${AMB}" stroke-width="3" ${b.stippel?'stroke-dasharray="7 6"':''} marker-end="url(#pijl)"/>`;
+    if(b.tekst&&t>=1){const q=.5,f=C(r**q*Math.cos(th*q)*1.18,r**q*Math.sin(th*q)*1.18),m=mul(b.a,f);
+      g+=`<text x="${X(m.re)}" y="${Y(m.im)+5}" font-size="16" font-weight="700" text-anchor="middle" fill="${AMB}" paint-order="stroke" stroke="#fff" stroke-width="4">${b.tekst}</text>`;}});
+  (o.punten||[]).forEach(p=>{const kl=p.kleur||VAK;
+    if(p.hulp)g+=`<polyline points="${X(0)},${Y(p.z.im)} ${X(p.z.re)},${Y(p.z.im)} ${X(p.z.re)},${Y(0)}" fill="none" stroke="${ZACHT}" stroke-dasharray="5 5"/>`;
+    g+=`<circle cx="${X(p.z.re)}" cy="${Y(p.z.im)}" r="${p.leeg?9:8}" ${p.leeg?`fill="#fff" stroke-width="3" style="stroke:${kl}"`:`style="fill:${kl}"`}/>`;
+    if(p.t){const bw=p.t.length*9.5,x0=X(p.z.re);let links=!!p.links;if(links&&x0-12-bw<8)links=false;if(!links&&x0+12+bw>552)links=true;const dx=links?-12:12;g+=`<text x="${x0+dx}" y="${Y(p.z.im)-12}" font-size="17" font-weight="700" text-anchor="${links?'end':'start'}" style="fill:${kl}" paint-order="stroke" stroke="#fff" stroke-width="4">${esc(p.t)}</text>`;}});
+  g+='</g>';
+  const hs=(o.handles||[]).concat(o.handle?[{k:'p',z:C(o.handle[0],o.handle[1]),naam:'Punt'}]:[]);
+  hs.forEach(h=>{const pt=cz(h.z);g+=`<circle class="handle" data-k="${h.k}" cx="${X(h.z.re)}" cy="${Y(h.z.im)}" r="13" tabindex="0" role="slider" aria-roledescription="verplaatsbaar punt" aria-valuenow="${h.z.re}" aria-valuetext="${esc(h.naam)} ${pt}" aria-label="${esc(h.naam)}, nu op ${pt}. Verplaats met de pijltjes."/>`;
+    if(h.t)g+=`<text x="${X(h.z.re)+16}" y="${Y(h.z.im)-14}" font-size="17" font-weight="700" style="fill:${VAK}" paint-order="stroke" stroke="#fff" stroke-width="4">${esc(h.t)}</text>`;});
+  if(o.kop){const b=Math.min(520,32+o.kop.length*13);g+=`<rect x="14" y="14" width="${b}" height="44" rx="10" fill="#fff" stroke="#d6dde8"/><text x="30" y="45" font-size="24" font-weight="700" fill="${INKT}">${esc(o.kop)}</text>`;}
+  return {svg:g,vb:'0 0 560 520',alt:o.alt||'Het complexe vlak',venster:{x0:-5,x1:5,y0:-5,y1:5},omzet:(sx,sy)=>[(sx-OX)/u,(OY-sy)/u]};
+}
+/* Vergelijkingen met complexe oplossingen: z² = −k, discriminant, abc-formule, kwadraat afsplitsen,
+   geconjugeerde paren en de koppeling met de grafiek van een parabool. Gebruikt delen/complexvlak.js. */
+const past=(...ps)=>Math.min(1,4.6/Math.max(1,...ps.flatMap(p=>[Math.abs(p.re),Math.abs(p.im)])));
+// Een kwadratische vorm z² + bz + c als tekst; a ≠ 1 mag ook.
+function term(k,t,eerste){if(!k)return '';const a=Math.abs(k),kern=(a===1&&t?'':nl(a))+t;return eerste?(k<0?'−':'')+kern:(k<0?' − ':' + ')+kern;}
+const kv=(a,b,c,x='z')=>`${term(a,x+'²',true)}${term(b,x,false)}${term(c,'',false)} = 0`;
+const wortels=(a,b,c)=>{const D=b*b-4*a*c;if(D>=0){const r=Math.sqrt(D);return [C((-b+r)/(2*a)),C((-b-r)/(2*a))];}const q=Math.sqrt(-D)/(2*Math.abs(a));return [C(-b/(2*a),q),C(-b/(2*a),-q)];};
+const pm=(p,q)=>`${nl(r2(p))===`0`?'':nl(r2(p))+' '}± ${q===1?'':nl(r2(q))}i`.replace(/^± /,'±');
+const VELD2=(p,q)=>[{l:'reëel deel',a:p,tol:.006,toon:nl(r2(p))},{l:'imaginair deel (positief)',a:q,tol:.006,toon:nl(r2(q))}];
+const ZET2='Vul het reële deel in en het imaginaire deel van de oplossing met de plus. De andere oplossing heeft −.';
+// Een vergelijking met oplossingen p ± qi en hele coëfficiënten.
+function maakPaar(metA){
+  const p=rnd(-3,3),q=kies([1,2,3,1,2]),a=metA?kies([2,3,-1]):1;
+  return {p,q,a,b:-2*p*a,c:(p*p+q*q)*a};
+}
+function beeldWortels(p,q,a,b,c,toon){
+  const w=[C(p,q),C(p,-q)],s=past(...w,C(p,(p*p+q*q)));
+  return vlak({s,kromme:x=>(a*x*x+b*x+c)/a,punten:toon?w.map((z,k)=>({z,t:cz(z),links:p<0})):[],vlakken:toon?[{pts:w}]:[],alt:toon?`De parabool raakt de reële as niet; de oplossingen ${cz(w[0])} en ${cz(w[1])} liggen recht boven en onder de top`:'De parabool raakt de reële as niet'});
+}
+
+/* ---------- Oefenen ---------- */
+function vNeg(){
+  const k=kies([4,9,16,25,36,49,2,3,5,7,12]),q=Math.sqrt(k),heel=Number.isInteger(q);
+  return {tag:'wortel uit een negatief getal',ask:'Omdat i² = −1 is (qi)² = −q². Daarom heeft z² = −k twee oplossingen: qi en −qi.',big:`Los op: z² = −${k}.${heel?'':' Rond af op twee decimalen.'}`,cap:['z² is negatief','De oplossingen liggen op de imaginaire as.'],
+    scene:fa=>vlak({s:past(C(0,q)),punten:fa>=1?[{z:C(0,q),t:`${heel?nl(q):'√'+k}i`},{z:C(0,-q),t:`−${heel?nl(q):'√'+k}i`}]:[],kromme:x=>x*x,alt:fa>=1?`z = ±${nl(r2(q))}i`:'De parabool y = x² komt nooit onder 0'}),
+    steps:[{t:'Bereken de oplossing met de plus',type:'getal',hint:`Zoek het getal q met q² = ${k}. Dan is z = qi of z = −qi.`,velden:[{l:'z = … · i (het getal voor i)',a:q,tol:.006,toon:nl(r2(q))}],
+      diag:[[k,'Neem nog de wortel.'],[-q,'Vul de oplossing met de plus in.']].filter(d=>Math.abs(d[0]-q)>.01),tip:`√${k}`,uit:`z = ${heel?nl(q):'√'+k + ' ≈ '+nl(r2(q))}i of z = −${heel?nl(q):nl(r2(q))}i. Controle: (${heel?nl(q):'√'+k}i)² = ${k} · i² = −${k}.`}],
+    res:`z² = −${k}: z = ±${heel?nl(q):'√'+k}i`};
+}
+function vDisc(){
+  const soort=kies(['neg','neg','pos','nul']);let a=1,b,c;
+  if(soort==='neg'){const t=maakPaar(false);b=t.b;c=t.c;}else if(soort==='nul'){const p=rnd(-3,3);b=-2*p;c=p*p;}else{const x1=rnd(-4,3),x2=x1+rnd(1,4);b=-(x1+x2);c=x1*x2;}
+  const D=b*b-4*a*c,uit=D>0?'twee reële oplossingen':D===0?'één oplossing':'twee complexe oplossingen';
+  return {tag:'discriminant',ask:'De discriminant D = b² − 4ac vertelt wat voor oplossingen er zijn.',big:`Hoeveel en wat voor oplossingen heeft ${kv(a,b,c)}?`,cap:['Discriminant','D < 0: geen snijpunten met de x-as, wel twee complexe oplossingen.'],
+    scene:fa=>{const w=wortels(a,b,c);return vlak({s:past(...w,C(-b/2,D<0?-D/4:0)),kromme:x=>x*x+b*x+c,punten:fa>=2?w.map(z=>({z,t:cz(z),links:z.re<0})):[],alt:'De parabool y = '+kv(a,b,c,'x').replace(' = 0','')});},
+    steps:[{t:'Bereken D',tussen:true,type:'getal',hint:'D = b² − 4ac. Hier is a = 1.',velden:[{l:'D',a:D}],diag:[[b*b+4*c,'Het is min 4ac.'],[-b*b-4*c,'b² is altijd positief: (−3)² = 9.']].filter(d=>d[0]!==D),tip:`${b<0?'('+nl(b)+')':nl(b)}² − 4 · 1 · ${c<0?'('+nl(c)+')':nl(c)}`,uit:`D = ${nl(D)}`},
+      {t:'Wat voor oplossingen?',type:'keuze',hint:'D > 0: twee reële. D = 0: één. D < 0: twee complexe.',opts:hussel(['twee reële oplossingen','één oplossing','twee complexe oplossingen'].map(t=>({t,ok:t===uit,f:`D = ${nl(D)}. Kijk naar het teken van D.`}))),uit:`D = ${nl(D)}: ${uit}.`}],
+    res:`${kv(a,b,c)}: ${uit}`};
+}
+function vAbc(){
+  const t=maakPaar(Math.random()<.35),{p,q,a,b,c}=t,D=b*b-4*a*c;
+  return {tag:'abc-formule',ask:'z = (−b ± √D) / 2a. Bij D < 0 is √D = √|D| · i.',big:`Los op: ${kv(a,b,c)}.`,cap:['abc-formule','De oplossingen zijn elkaars geconjugeerde.'],
+    scene:fa=>beeldWortels(p,q,a,b,c,fa>=2),
+    steps:[{t:'Bereken D',tussen:true,type:'getal',hint:'D = b² − 4ac.',velden:[{l:'D',a:D}],diag:[[b*b+4*a*c,'Het is min 4ac.']].filter(d=>d[0]!==D),tip:`${b<0?'('+nl(b)+')':nl(b)}² − 4 · ${a<0?'('+a+')':a} · ${nl(c)}`,uit:`D = ${nl(D)}, dus √D = ${nl(Math.sqrt(-D))}i`},
+      {t:'Schrijf de oplossingen op',type:'getal',hint:`z = (${nl(-b)} ± ${nl(Math.sqrt(-D))}i) / ${nl(2*a)}. Deel het reële en het imaginaire deel door ${nl(2*a)}.`,velden:VELD2(p,q),
+        diagFn:v=>Math.abs(v[0]+p)<.01&&p!==0?'Let op het teken: het reële deel is −b / 2a.':Math.abs(v[1]-Math.sqrt(-D))<.01&&Math.abs(2*a)!==1?`Deel ook het imaginaire deel door 2a = ${nl(2*a)}.`:Math.abs(v[1]+q)<.01?'Vul het imaginaire deel van de oplossing met de plus in.':'',
+        tip:`${nl(-b)} : ${nl(2*a)} en ${nl(Math.sqrt(-D))} : ${nl(Math.abs(2*a))}`,uit:`z = ${cz(C(p,q))} of z = ${cz(C(p,-q))}`}],
+    res:`${kv(a,b,c)}: z = ${cz(C(p,q))} of ${cz(C(p,-q))}`};
+}
+function vAfsplits(){
+  const {p,q,b,c}=maakPaar(false),haakje=p===0?'z²':`(z ${p>0?'−':'+'} ${nl(Math.abs(p))})²`;
+  return {tag:'kwadraat afsplitsen',ask:`Schrijf de vergelijking als (z − p)² = getal. Dan neem je de wortel.`,big:`Los op: ${kv(1,b,c)}.`,cap:['Kwadraat afsplitsen','(z − p)² negatief: dan ± i keer de wortel.'],
+    scene:fa=>beeldWortels(p,q,1,b,c,fa>=2),
+    steps:[{t:`Schrijf als ${haakje} = …`,tussen:true,type:'getal',hint:`${haakje} = ${kv(1,b,p*p).replace(' = 0','')}. Dus ${haakje} = ${nl(p*p)} − ${nl(c)}.`,velden:[{l:`${haakje} =`,a:-q*q}],diag:[[q*q,`Reken uit: ${nl(p*p)} − ${nl(c)}.`]],tip:`${nl(p*p)} − ${nl(c)}`,uit:`${haakje} = ${nl(-q*q)}`},
+      {t:'Schrijf de oplossingen op',type:'getal',hint:ZET2,velden:VELD2(p,q),diagFn:v=>Math.abs(v[0]+p)<.01&&p!==0?`Let op het teken: z ${p>0?'−':'+'} ${nl(Math.abs(p))} = ±${nl(q)}i, dus z = ${nl(p)} ± ${nl(q)}i.`:'',tip:`z ${p>0?'−':'+'} ${nl(Math.abs(p))} = ±${q===1?'':nl(q)}i`,uit:`z = ${cz(C(p,q))} of z = ${cz(C(p,-q))}`}],
+    res:`${kv(1,b,c)}: z = ${pm(p,q)}`};
+}
+function vPaar(){
+  const {p,q,b,c}=maakPaar(false),z=C(p,q),z2=C(p,-q);
+  const gezien=new Set(),opts=[[z2,true],[C(-p,q),false],[C(-p,-q),false],[C(q,p),false]].filter(([o])=>{const t=cz(o);if(gezien.has(t))return false;gezien.add(t);return true;});
+  return {tag:'geconjugeerd paar',ask:'Heeft een vergelijking alleen gewone (reële) getallen als coëfficiënten, dan komen complexe oplossingen in paren: z en z̄.',big:`z² + bz + c = 0 heeft de oplossing ${cz(z)}. Wat is de andere oplossing, en wat zijn b en c?`,cap:['Paren','Samen: (z − z₁)(z − z₂) = 0.'],
+    scene:fa=>vlak({s:past(z,z2),punten:[{z,t:cz(z),links:p<0},...(fa>=1?[{z:z2,t:cz(z2),kleur:AMB,links:p<0}]:[])],vlakken:fa>=1?[{pts:[z,z2]}]:[],alt:fa>=1?`${cz(z)} en ${cz(z2)}`:`De oplossing ${cz(z)}`}),
+    steps:[{t:'De andere oplossing',tussen:true,type:'keuze',hint:'Spiegel in de reële as: de geconjugeerde.',opts:hussel(opts.map(([o,ok])=>({t:cz(o),ok,f:'De andere oplossing is de geconjugeerde: zelfde reële deel, imaginair deel met het andere teken.'}))),uit:`De andere oplossing is ${cz(z2)}.`},
+      {t:'Bereken b en c',type:'getal',hint:`b = −(z₁ + z₂) en c = z₁ · z₂ = ${nl(p)}² + ${nl(q)}².`,velden:[{l:'b',a:b},{l:'c',a:c}],diagFn:v=>v[0]===-b?'Let op het teken: b = −(z₁ + z₂).':v[1]===p*p-q*q?'z₁ · z₂ = p² + q², want −q²i² = + q².':'',tip:`b = −(${nl(p)} + ${nl(p)}) en c = ${nl(p*p)} + ${nl(q*q)}`,uit:`${kv(1,b,c)}`}],
+    res:`${cz(z)} en ${cz(z2)}: ${kv(1,b,c)}`};
+}
+function vGrafiek(){
+  const {p,q,b,c}=maakPaar(false),top=C(p,q*q);
+  return {tag:'grafiek en oplossingen',ask:`De parabool y = ${kv(1,b,c,'x').replace(' = 0','')} heeft top (${nl(p)}, ${nl(q*q)}). Hij raakt de x-as niet.`,big:`Wat zijn de oplossingen van ${kv(1,b,c)}?`,cap:['Grafiek','Het reële deel is de x van de top. Het imaginaire deel is √(y van de top).'],
+    scene:fa=>{const w=[C(p,q),C(p,-q)];return vlak({s:past(...w,top),kromme:x=>x*x+b*x+c,punten:[{z:top,t:`top (${nl(p)}, ${nl(q*q)})`,kleur:AMB,links:p<0},...(fa>=1?w.map(z=>({z,t:cz(z),links:p>=0})):[])],alt:fa>=1?`Oplossingen ${cz(w[0])} en ${cz(w[1])}`:`Parabool met top (${nl(p)}, ${nl(q*q)})`});},
+    steps:[{t:'Lees de oplossingen af',type:'getal',hint:`Bij a = 1: z = x_top ± √(y_top) · i. Hier: ${nl(p)} ± √${nl(q*q)} · i.`,velden:VELD2(p,q),diagFn:v=>Math.abs(v[1]-q*q)<.01&&q!==1?'Neem de wortel van de y van de top.':'',tip:`${nl(p)} ± √${nl(q*q)} · i`,uit:`z = ${cz(C(p,q))} of z = ${cz(C(p,-q))}. Ze liggen recht boven en onder de top.`}],
+    res:`top (${nl(p)}, ${nl(q*q)}): z = ${pm(p,q)}`};
+}
+const LEVELS=[
+  {id:1,title:'Wortel uit een negatief getal',desc:'z² = −k heeft de oplossingen ±√k · i.',ex:'z² = −9: z = ±3i',maak:vNeg},
+  {id:2,title:'Discriminant',desc:'D = b² − 4ac: reëel, één of complex?',ex:'z² + 2z + 5: D = −16',maak:vDisc},
+  {id:3,title:'abc-formule',desc:'Met D < 0 wordt √D een imaginair getal.',ex:'z² + 2z + 5 = 0: z = −1 ± 2i',maak:vAbc},
+  {id:4,title:'Kwadraat afsplitsen',desc:'(z − p)² = −q² geeft z = p ± qi.',ex:'(z + 1)² = −4',maak:vAfsplits},
+  {id:5,title:'Geconjugeerde paren',desc:'De andere oplossing is z̄. Stel de vergelijking op.',ex:'2 + i en 2 − i: z² − 4z + 5 = 0',maak:vPaar},
+  {id:6,title:'Grafiek en oplossingen',desc:'Lees de oplossingen af uit de top van de parabool.',ex:'top (−1, 4): z = −1 ± 2i',maak:vGrafiek},
+  {id:7,title:'Alles door elkaar',desc:'Kies zelf de goede aanpak.',ex:'mix',maak:()=>kies([vNeg,vDisc,vAbc,vAfsplits,vPaar,vGrafiek])()},
+];
+const startBeeld=()=>vlak({s:.8,kromme:x=>x*x+2*x+5,punten:[{z:C(-1,4),t:'top',kleur:AMB,links:true},{z:C(-1,2),t:'−1 + 2i',links:true},{z:C(-1,-2),t:'−1 − 2i',links:true}],vlakken:[{pts:[C(-1,2),C(-1,-2)]}],alt:'De parabool y = x² + 2x + 5 met top (−1, 4) en de oplossingen −1 ± 2i'});
+
+/* ---------- Vrij proberen ---------- */
+let V=(()=>{const v=lees('vrij',null);return v&&Number.isFinite(v.b)&&Number.isFinite(v.c)?v:{b:2,c:5};})();
+function vrijBeeld(){
+  bewaar('vrij',V);const {b,c}=V,D=b*b-4*c,w=wortels(1,b,c),top=C(-b/2,c-b*b/4),rw=(x,y)=>`<tr><td>${x}</td><td>${esc(y)}</td></tr>`;
+  toon(vlak({s:Math.max(.3,past(...w,top)),kromme:x=>x*x+b*x+c,punten:[...w.map((z,k)=>({z,t:k&&gelijk(w[0],w[1])?'':cz(C(r2(z.re),r2(z.im))),links:k===1&&D>=0})),{z:top,t:'top',kleur:AMB,links:true}],vlakken:D<0?[{pts:w}]:[],
+    alt:`Parabool y = ${kv(1,b,c,'x').replace(' = 0','')}. Oplossingen: ${w.map(z=>cz(C(r2(z.re),r2(z.im)))).join(' en ')}`}));
+  caption(esc(kv(1,b,c)),D>0?'D > 0: twee snijpunten met de reële as, twee reële oplossingen.':D===0?'D = 0: de top raakt de reële as, één oplossing.':'D < 0: geen snijpunten, maar twee complexe oplossingen boven en onder de top.');
+  $('#vtab').innerHTML=rw('D = b² − 4c',nl(r2(D)))+rw('top',`(${nl(r2(top.re))}, ${nl(r2(top.im))})`)+rw('oplossingen',gelijk(w[0],w[1])?cz(C(r2(w[0].re),0)):w.map(z=>cz(C(r2(z.re),r2(z.im)))).join(' en '));
+}
+function renderVrij(){
+  $('#left').innerHTML=`<section class="card">${vrijKop('<p>Verander b en c in z² + bz + c = 0. De oranje parabool is y = x² + bx + c. De blauwe punten zijn de oplossingen. Kijk wat er gebeurt als de parabool de reële as loslaat.</p>','Verander b en c en kijk waar de oplossingen heen gaan.')}
+    <div class="pick"><h3>z² + bz + c = 0</h3>${schuif('b','b',-6,6,.5,V.b)}${schuif('c','c',-6,10,.5,V.c)}</div>
+    <div class="actions"><button type="button" class="btn sec" id="vreset">Opnieuw</button></div>
+    <table class="telling"><tbody id="vtab"></tbody></table></section>`;
+  $('#left').querySelectorAll('input[type=range]').forEach(s=>s.oninput=()=>{const k=s.id.slice(2);V[k]=+s.value;$('#o_'+k).textContent=nl(+s.value);vrijBeeld();});
+  $('#vreset').onclick=()=>{V={b:2,c:5};renderVrij();};
+  vrijBeeld();
+}
+
+/* ---------- Uitleg ---------- */
+const WALKS=[
+  {n:'Negatieve wortel',s:[
+    {t:'Geen reële oplossing',p:'z² = −9 heeft geen gewone oplossing: een kwadraat is nooit negatief. De parabool y = x² komt niet onder 0.',sc:()=>vlak({kromme:x=>x*x,alt:'De parabool y = x²'})},
+    {t:'Wel met i',p:'Met i lukt het wel: (3i)² = 9 · i² = −9 en (−3i)² = −9. Dus <b>z = 3i of z = −3i</b>, kort: z = ±3i.',sc:()=>vlak({kromme:x=>x*x,punten:[{z:C(0,3),t:'3i'},{z:C(0,-3),t:'−3i'}],alt:'De oplossingen 3i en −3i op de imaginaire as'})}]},
+  {n:'abc-formule',s:[
+    {t:'De discriminant',p:'Los op: z² + 2z + 5 = 0. D = b² − 4ac = 4 − 20 = <b>−16</b>. D is negatief: geen reële oplossingen.',sc:()=>beeldWortels(-1,2,1,2,5,false)},
+    {t:'Wortel van D',p:'√−16 = √16 · √−1 = <b>4i</b>. Vul in: z = (−2 ± 4i) / 2 = <b>−1 ± 2i</b>.',sc:()=>beeldWortels(-1,2,1,2,5,true)},
+    {t:'Controle',p:'Vul z = −1 + 2i in: (−1 + 2i)² + 2(−1 + 2i) + 5 = (1 − 4i − 4) + (−2 + 4i) + 5 = <b>0</b>. Klopt!',sc:()=>beeldWortels(-1,2,1,2,5,true)}]},
+  {n:'Kwadraat afsplitsen',s:[
+    {t:'Afsplitsen',p:'z² + 2z + 5 = 0 wordt (z + 1)² − 1 + 5 = 0, dus <b>(z + 1)² = −4</b>.',sc:()=>beeldWortels(-1,2,1,2,5,false)},
+    {t:'Wortel nemen',p:'z + 1 = ±2i, dus <b>z = −1 ± 2i</b>. Zelfde antwoord als met de abc-formule.',sc:()=>beeldWortels(-1,2,1,2,5,true)}]},
+  {n:'De grafiek',s:[
+    {t:'Geen snijpunten',p:'De parabool y = x² + 2x + 5 heeft top (−1, 4) en raakt de x-as niet. Toch zijn er twee oplossingen: <b>−1 + 2i en −1 − 2i</b>.',sc:()=>beeldWortels(-1,2,1,2,5,true)},
+    {t:'Boven en onder de top',p:'Bij z² + bz + c liggen de complexe oplossingen <b>recht boven en onder de top</b>. Het reële deel is de x van de top, het imaginaire deel is ±√(y van de top): √4 = 2.',sc:()=>vlak({kromme:x=>x*x+2*x+5,punten:[{z:C(-1,4),t:'top (−1, 4)',kleur:AMB,links:true},{z:C(-1,2),t:'−1 + 2i'},{z:C(-1,-2),t:'−1 − 2i'}],vlakken:[{pts:[C(-1,2),C(-1,-2)]}],alt:'De top (−1, 4) en de oplossingen −1 ± 2i'})},
+    {t:'Probeer het zelf',p:'Ga naar <b>Vrij proberen</b> en verander c. Zolang de parabool de x-as snijdt, liggen de oplossingen op de reële as. Laat hij los, dan splitsen ze <b>omhoog en omlaag</b>.',sc:()=>beeldWortels(0,1,1,0,1,true)}]},
+  {n:'Paren en meer',s:[
+    {t:'Geconjugeerde paren',p:'Zijn a, b en c gewone getallen, dan zijn de complexe oplossingen altijd elkaars <b>geconjugeerde</b>: z en z̄. Ken je er één, dan ken je de ander.',sc:()=>vlak({punten:[{z:C(2,1),t:'2 + i'},{z:C(2,-1),t:'2 − i',kleur:AMB}],vlakken:[{pts:[C(2,1),C(2,-1)]}],alt:'2 + i en 2 − i'})},
+    {t:'Vergelijking opstellen',p:'Met oplossingen 2 + i en 2 − i: (z − (2 + i))(z − (2 − i)) = z² − 4z + 5. Dus b = −(z₁ + z₂) = −4 en c = z₁ · z₂ = 4 + 1 = 5.',sc:()=>beeldWortels(2,1,1,-4,5,true)},
+    {t:'Hoofdstelling van de algebra',p:'Een vergelijking van graad n heeft precies <b>n oplossingen</b> in de complexe getallen (dubbele meegeteld). z³ = 1 heeft er dus drie: 1 en −½ ± ½√3 · i.',sc:()=>{const ws=[0,120,240].map(g=>C(Math.cos(g*Math.PI/180),Math.sin(g*Math.PI/180)));return vlak({s:2.6,punten:ws.map((z,k)=>({z,t:['1','−½ + ½√3 i','−½ − ½√3 i'][k],links:k>0})),vlakken:[{pts:ws}],alt:'De drie oplossingen van z³ = 1'});}}]}
+];
+
+const LAB={id:'complexe-vergelijkingen',titel:'Vergelijkingen met complexe oplossingen',LEVELS,startBeeld,startCap:'Vergelijkingen met complexe oplossingen',WALKS,renderVrij,
+  leerpadNoot:'De abc-formule zonder complexe getallen oefen je bij <a href="kwadratische-vergelijkingen/index.html">Kwadratische vergelijkingen</a>.',
+  uitlegInfo:['Waarom complexe oplossingen?','Met complexe getallen heeft elke kwadratische vergelijking oplossingen, ook als de parabool de x-as niet snijdt. Zo zijn complexe getallen ooit ontdekt: bij het oplossen van vergelijkingen.'],
+  doelen:['Je kunt z² = −k oplossen met i.','Je kunt met de discriminant bepalen of de oplossingen reëel of complex zijn.','Je kunt de abc-formule gebruiken als D negatief is.','Je kunt kwadraat afsplitsen met een complexe uitkomst.','Je weet dat complexe oplossingen in geconjugeerde paren komen en je kunt de vergelijking opstellen.','Je kunt de oplossingen koppelen aan de top van de parabool.'],
+  opRij:`<table><thead><tr><th>Wat</th><th>Regel</th></tr></thead><tbody>
+    <tr><td>z² = −k</td><td>z = ±√k · i</td></tr>
+    <tr><td>discriminant</td><td>D = b² − 4ac; D &lt; 0: twee complexe oplossingen</td></tr>
+    <tr><td>abc-formule</td><td>z = (−b ± √|D| · i) / 2a</td></tr>
+    <tr><td>paren</td><td>z₁ = p + qi en z₂ = p − qi</td></tr>
+    <tr><td>opstellen</td><td>z² − (z₁ + z₂)z + z₁z₂ = 0</td></tr></tbody></table>
+    <p class="hand">Bij z² + bz + c: oplossingen recht boven en onder de top van de parabool.</p>`};
+start();
+</script>
+</body>
+</html>

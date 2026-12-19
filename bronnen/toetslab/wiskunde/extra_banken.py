@@ -828,4 +828,55 @@ POOL = dict(
          ('wortel', 'Je kunt de n oplossingen van zⁿ = w vinden.')],
     fams=[pe_r, pe_phi, pe_a, pe_euler, pe_euler_cos, pe_maal, pe_macht, pe_macht_arg, pe_wortel, pe_wortel_hoek])
 
-EXTRA = [STAT, PROC, KANS, KWAD, RUIM, EENH, OPP, IMAG, CREK, POOL]
+# =============================== VERGELIJKINGEN MET COMPLEXE OPLOSSINGEN ===============================
+def cv_kv(a, b, c, x='z'):
+    t = lambda k, s, e: '' if not k else (('−' if k < 0 else '') if e else (' − ' if k < 0 else ' + ')) + ('' if abs(k) == 1 and s else nl(abs(k))) + s
+    return t(a, x + '²', True) + t(b, x, False) + t(c, '', False) + ' = 0'
+def cv_paar(R, metA=False):
+    p, q = R.randint(-3, 3), R.choice([1, 2, 3]); a = R.choice([2, -1, 3]) if metA else 1
+    return p, q, a, -2 * p * a, (p * p + q * q) * a
+def cv_neg(R):
+    k = R.choice([4, 9, 16, 25, 36, 49, 64, 81, 100, 121])
+    return gt('neg', f'Los op: z² = −{k}. Geef het getal voor i bij de oplossing met de plus.', math.isqrt(k), f'(±{math.isqrt(k)}i)² = {k} · i² = −{k}. Dus z = ±{math.isqrt(k)}i.', tol=0.005, rtti='R', fouten=[[k, 'Neem nog de wortel.']])
+def cv_disc(R):
+    p, q, a, b, c = cv_paar(R, R.random() < 0.3)
+    return gt('disc', f'Bereken de discriminant van {cv_kv(a, b, c)}.', b * b - 4 * a * c, f'D = b² − 4ac = {nl(b * b)} − {nl(4 * a * c)} = {nl(b * b - 4 * a * c)}.', tol=0.005, rtti='T1', fouten=[[b * b + 4 * a * c, 'Het is min 4ac.']])
+def cv_disc_mc(R):
+    soort = R.choice(['neg', 'pos', 'nul'])
+    if soort == 'neg': p, q, a, b, c = cv_paar(R)
+    elif soort == 'nul': p = R.choice([-3, -2, -1, 1, 2, 3]); b, c = -2 * p, p * p
+    else: x1 = R.randint(-4, 3); x2 = x1 + R.randint(1, 4); b, c = -(x1 + x2), x1 * x2
+    D = b * b - 4 * c; opts = ['twee reële oplossingen', 'één oplossing', 'twee complexe oplossingen']
+    return mc('disc', f'Wat voor oplossingen heeft {cv_kv(1, b, c)}?', opts, 0 if D > 0 else 1 if D == 0 else 2, f'D = {nl(D)}. {"Positief" if D > 0 else "Nul" if D == 0 else "Negatief"}: {opts[0 if D > 0 else 1 if D == 0 else 2]}.', 'T1')
+def cv_abc(R):
+    p, q, a, b, c = cv_paar(R, R.random() < 0.35); deel = R.choice(['re', 'im'])
+    return gt('abc', f'Los op: {cv_kv(a, b, c)}. Geef ' + ('het reële deel van de oplossingen.' if deel == 're' else 'het imaginaire deel van de oplossing met de plus.'), p if deel == 're' else q,
+              f'D = {nl(b * b - 4 * a * c)}, √D = {nl(math.sqrt(4 * a * a * q * q))}i. z = ({nl(-b)} ± {nl(math.sqrt(4 * a * a * q * q))}i) / {nl(2 * a)} = {ig_cz(p, q)} of {ig_cz(p, -q)}.', tol=0.005, rtti='T2',
+              fouten=[[-p, 'Let op het teken: het reële deel is −b / 2a.']] if deel == 're' and p else ([[2 * abs(a) * q, 'Deel het imaginaire deel ook door 2a.']] if deel == 'im' and abs(a) != 0.5 else None))
+def cv_afsplits(R):
+    p, q, a, b, c = cv_paar(R)
+    h = 'z²' if p == 0 else f'(z {"−" if p > 0 else "+"} {nl(abs(p))})²'
+    return gt('afsplits', f'Schrijf {cv_kv(1, b, c)} als {h} = getal. Welk getal?', -q * q, f'{h} = z² {"−" if p > 0 else "+"} {nl(abs(2 * p))}z + {nl(p * p)}, dus {h} = {nl(p * p)} − {nl(c)} = {nl(-q * q)}.', tol=0.005, rtti='T1', fouten=[[q * q, 'Het is p² − c, en dat is hier negatief.']])
+def cv_paar_mc(R):
+    p, q, a, b, c = cv_paar(R)
+    return ig_mc(R, 'paar', f'{cv_kv(1, b, c)} heeft de oplossing {ig_cz(p, q)}. Wat is de andere oplossing?', ig_cz(p, -q), [ig_cz(-p, q) if p else ig_cz(q, 0), ig_cz(-p, -q) if p else ig_cz(-q, 0)],
+                 'Bij reële coëfficiënten is de andere oplossing de geconjugeerde.', 'R')
+def cv_opstel(R):
+    p, q = R.choice([-3, -2, -1, 1, 2, 3]), R.choice([1, 2, 3, 4])
+    return gt('paar', f'z² + bz + c = 0 heeft de oplossingen {ig_cz(p, q)} en {ig_cz(p, -q)}. Bereken c.', p * p + q * q, f'c = z₁ · z₂ = {nl(p)}² + {nl(q)}² = {nl(p * p + q * q)}.', tol=0.005, rtti='T2', fouten=[[p * p - q * q, 'Gebruik i² = −1: het wordt p² + q².'], [-2 * p, 'Dat is b.']])
+def cv_grafiek(R):
+    p, q = R.choice([-3, -2, -1, 1, 2, 3]), R.choice([2, 3, 4])
+    return gt('grafiek', f'De parabool y = x² + bx + c heeft top ({nl(p)}, {nl(q * q)}). Wat is het imaginaire deel van de oplossing met de plus van x² + bx + c = 0?', q, f'De oplossingen liggen recht boven en onder de top: {nl(p)} ± √{nl(q * q)} · i = {ig_cz(p, q)} en {ig_cz(p, -q)}.', tol=0.005, rtti='I', fouten=[[q * q, 'Neem de wortel van de y van de top.'], [p, 'Dat is het reële deel.']])
+CVGL = dict(
+    bid='complexe-vergelijkingen', titel='Vergelijkingen met complexe oplossingen', pad='../wiskunde/complexe-vergelijkingen.html', naam='Vergelijkingen met complexe oplossingen', oefen='?tab=oefen',
+    jaren=[4, 5, 6], niveaus=['vwo'], doelgroep='vwo wiskunde D en hoger onderwijs',
+    oms='z² = −k, discriminant, abc-formule en kwadraat afsplitsen met complexe uitkomsten, geconjugeerde paren en de koppeling met de parabool.',
+    lds=[('neg', 'Je kunt z² = −k oplossen met i.'),
+         ('disc', 'Je kunt met de discriminant bepalen of de oplossingen reëel of complex zijn.'),
+         ('abc', 'Je kunt de abc-formule gebruiken als D negatief is.'),
+         ('afsplits', 'Je kunt kwadraat afsplitsen met een complexe uitkomst.'),
+         ('paar', 'Je weet dat complexe oplossingen in geconjugeerde paren komen en je kunt de vergelijking opstellen.'),
+         ('grafiek', 'Je kunt de oplossingen koppelen aan de top van de parabool.')],
+    fams=[cv_neg, cv_disc, cv_disc_mc, cv_abc, cv_afsplits, cv_paar_mc, cv_opstel, cv_grafiek])
+
+EXTRA = [STAT, PROC, KANS, KWAD, RUIM, EENH, OPP, IMAG, CREK, POOL, CVGL]

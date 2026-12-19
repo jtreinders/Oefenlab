@@ -75,7 +75,7 @@
 <p>Wat je hier leert:</p>
 <ul><li>Je kunt complexe getallen optellen en aftrekken, en dat in het vlak zien als verschuiven.</li><li>Je kunt complexe getallen vermenigvuldigen met i² = −1.</li><li>Je kunt de geconjugeerde bepalen en z · z̄ berekenen.</li><li>Je kunt de modulus berekenen.</li><li>Je kunt het argument berekenen, ook links van de imaginaire as.</li><li>Je kunt delen door een complex getal.</li><li>Je weet dat vermenigvuldigen de moduli vermenigvuldigt en de argumenten optelt.</li></ul>
 <p>Verwante onderdelen:</p>
-<ul><li><a href="../wiskunde/imaginaire-getallen.html">Imaginaire getallen</a></li><li><a href="../wiskunde/poolvorm-euler.html">Poolvorm en Euler</a></li></ul>
+<ul><li><a href="../wiskunde/imaginaire-getallen.html">Imaginaire getallen</a></li><li><a href="../wiskunde/poolvorm-euler.html">Poolvorm en Euler</a></li><li><a href="../wiskunde/complexe-vergelijkingen.html">Vergelijkingen met complexe oplossingen</a></li></ul>
 </details>
 <!-- /over-dit-onderdeel -->
 <script src="../terug.js" defer></script>
@@ -368,6 +368,9 @@ function vlak(o={}){
   for(let k=-ny;k<=ny;k+=st)if(k)g+=`<text x="${OX-7}" y="${Y(k)+4}" font-size="13" text-anchor="end" fill="${ZACHT}">${k===1?'i':k===-1?'−i':nl(k)+'i'}</text>`;
   g+=`<text x="550" y="${OY-8}" font-size="13" text-anchor="end" fill="${ZACHT}">reëel</text><text x="${OX+8}" y="${o.kop?76:22}" font-size="13" fill="${ZACHT}">imaginair</text>`;
   g+='<g clip-path="url(#kader)">';
+  // o.kromme: grafiek y = f(x) in hetzelfde assenstelsel (reële as = x-as), bijvoorbeeld een parabool
+  if(o.kromme){const pts=[];for(let i=0;i<=200;i++){const x=-6/s+i*12/s/200,y=o.kromme(x);if(Number.isFinite(y)&&Math.abs(y)<40/s)pts.push(`${X(x).toFixed(1)},${Y(y).toFixed(1)}`);}
+    g+=`<polyline points="${pts.join(' ')}" fill="none" stroke="${AMB}" stroke-width="2.5"/>`;}
   (o.vlakken||[]).forEach(v=>{g+=`<polygon points="${v.pts.map(z=>`${X(z.re).toFixed(1)},${Y(z.im).toFixed(1)}`).join(' ')}" style="fill:${v.kleur||VAK}" fill-opacity=".1" stroke="${ZACHT}" stroke-dasharray="5 5"/>`;});
   (o.hoeken||[]).forEach(h=>{const r=(h.r||.9)*u,a=argC(h.z),n=30,pts=[];
     for(let i=0;i<=n;i++){const q=a*i/n;pts.push(`${(OX+r*Math.cos(q)).toFixed(1)},${(OY-r*Math.sin(q)).toFixed(1)}`);}

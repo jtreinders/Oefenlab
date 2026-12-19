@@ -10129,5 +10129,27 @@
       "leren/labs.js",
       "onderdelen.js"
     ]
+  },
+  {
+    "id": "complexe-vergelijkingen-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Vergelijkingen met complexe oplossingen",
+    "omschrijving": "De abc-formule als de discriminant negatief is. Zie hoe de oplossingen boven en onder de top van de parabool verschijnen.",
+    "vak": "wiskunde",
+    "lab": "wiskunde/complexe-vergelijkingen.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1871
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/complexe-vergelijkingen.html",
+      "toetslab/banken/complexe-vergelijkingen.vragen.js",
+      "leren/labs.js",
+      "onderdelen.js"
+    ]
   }
 ]

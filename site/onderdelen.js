@@ -1594,6 +1594,15 @@ window.ONDERDELEN = [
     bestand: "wiskunde/poolvorm-euler.html"
   },
   {
+    vak: "wiskunde", onderwerp: "complex",
+    titel: "Vergelijkingen met complexe oplossingen",
+    schooltype: "vwo", hogeronderwijs: true, bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Los z² + bz + c = 0 op als D negatief is, en zie de oplossingen boven en onder de top.", zoektekst: "Los kwadratische vergelijkingen op met een negatieve discriminant: z² = −k, de abc-formule en kwadraat afsplitsen met complexe uitkomsten. Geconjugeerde paren, een vergelijking opstellen en de koppeling met de top van de parabool.",
+    plaatje: "img/complexe-vergelijkingen.jpg",
+    bestand: "wiskunde/complexe-vergelijkingen.html"
+  },
+  {
     vak: "wiskunde", onderwerp: "driehoeken",
     titel: "Gelijkvormigheid",
     schooltype: "havo/vwo", bouw: "onderbouw",
