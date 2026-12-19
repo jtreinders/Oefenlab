@@ -9956,5 +9956,109 @@
     "status": "gepubliceerd",
     "publicatiebewijs": "Git-versie debdc7639fec30ecf20215871e837981beb7a3b7, live manifest en bestandsinhoud op beide adressen gecontroleerd. Eerste bevestigde publicatiedag volgens Actions-run 50405923614.",
     "bewijsbestanden": []
+  },
+  {
+    "id": "bronnen-reclame-bronkaarten",
+    "publicatiedatum": null,
+    "titel": "Bronnen en reclame onderzoeken",
+    "omschrijving": "Kies een bronkaart, wijs een aanwijzing aan en leg uit hoe je het bericht kunt controleren.",
+    "vak": "nederlands",
+    "lab": "nederlands/spelling/bronnen-en-reclame.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1817
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/spelling/bronkaarten/bronnen-en-reclame-bronnen.js",
+      "toetslab/banken/nederlands-lezen.vragen.js",
+      "nederlands/spelling/bronnen-en-reclame.html"
+    ]
+  },
+  {
+    "id": "zakelijke-email-ordenen",
+    "publicatiedatum": null,
+    "titel": "Een zakelijke e-mail opbouwen",
+    "omschrijving": "Zet de delen van een e-mail in de goede volgorde en probeer zelf een informele zin netjes te formuleren.",
+    "vak": "nederlands",
+    "lab": "nederlands/spelling/zakelijke-email.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1817
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/spelling/zakelijke-email.js",
+      "nederlands/spelling/audio/zakelijke-email.js",
+      "nederlands/spelling/zakelijke-email.html"
+    ]
+  },
+  {
+    "id": "schooltaalwoorden-verklaren",
+    "publicatiedatum": null,
+    "titel": "Herken wat een antwoord verklaart",
+    "omschrijving": "Vergelijk bij drie toetsvragen welk antwoord een oorzaak geeft.",
+    "vak": "nederlands",
+    "lab": "nederlands/spelling/schooltaalwoorden.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1817
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/spelling/schooltaalwoorden.js",
+      "nederlands/spelling/schooltaalwoorden.html"
+    ]
+  },
+  {
+    "id": "nt2-vakwoorden-koppelen-dictee",
+    "publicatiedatum": null,
+    "titel": "Koppel vakwoorden en maak een dictee",
+    "omschrijving": "Koppel woorden uit je profiel aan hun betekenis. Luister bij vakzinnen naar de opname en typ wat je hoort.",
+    "vak": "nederlands",
+    "lab": "nederlands/taallabs/nt2/index.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "verbeterd",
+    "prs": [
+      1817
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "nederlands/taallabs/nt2/app.js",
+      "nederlands/taallabs/nt2/vakwoorden-koppelen.js",
+      "nederlands/taallabs/nt2/index.html"
+    ]
+  },
+  {
+    "id": "zetels-verdelen-voorkeursdrempel",
+    "publicatiedatum": null,
+    "titel": "Wanneer haal je de voorkeursdrempel?",
+    "omschrijving": "Precies een kwart van de kiesdeler telt mee. Oefen deze grens in Zetels verdelen en de oefentoets.",
+    "vak": "maatschappijleer",
+    "lab": "maatschappijleer/zetels-verdelen/",
+    "onderdeel": null,
+    "url": null,
+    "type": "opgelost",
+    "prs": [
+      1817
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "maatschappijleer/zetels-verdelen/index.html",
+      "maatschappijleer/zetels-verdelen/zetels.js",
+      "toetslab/banken/politiek-en-democratie.vragen.js"
+    ]
   }
 ]

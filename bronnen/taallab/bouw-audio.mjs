@@ -22,7 +22,7 @@ const VAKKEN = { engels: ['grammatica', 'en'], frans: ['grammatica', 'fr'], duit
 
 // De labs staan in LABS in bouw.py: ('vak', 'lab', ...).
 function labs() {
-  const bron = readFileSync(join(HIER, 'bouw.py'), 'utf8');
+  const bron = readFileSync(join(HIER, 'bouw.py'), 'utf8').split('LABS = [')[1].split('\n]')[0];
   return [...bron.matchAll(/^\s*\('(engels|frans|duits|nederlands)', '([^']+)'/gm)].map(m => [m[1], m[2]]);
 }
 
@@ -45,10 +45,17 @@ export async function zinnen(vak, lab) {
 
 const check = process.argv.includes('--check');
 // --taal=en,fr: alleen deze talen maken (handig om twee processen naast elkaar te draaien).
+// Een gerichte herbouw laat audiobestanden van andere labs ongemoeid.
+const alleenLab = process.argv.find(a => a.startsWith('--lab='))?.slice(6);
+const selectie = labs().filter(([vak, lab]) => !alleenLab || alleenLab === `${vak}/${lab}`);
+if (!selectie.length) {
+  console.error(`Onbekend lab: ${alleenLab}`);
+  process.exit(1);
+}
 const alleenTalen = process.argv.find(a => a.startsWith('--taal='))?.slice(7).split(',');
 const fouten = [], taken = {};
 let totaal = 0;
-for (const [vak, lab] of labs()) {
+for (const [vak, lab] of selectie) {
   const [mapnaam, taal] = VAKKEN[vak];
   const audio = join(SITE, vak, mapnaam, 'audio'), labmap = join(audio, lab);
   const lijst = (await zinnen(vak, lab)).map(t => [t, zinSleutel(t)]);

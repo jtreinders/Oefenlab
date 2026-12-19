@@ -53,8 +53,10 @@ test('net onder de kiesdeler: geen zetel, ook geen restzetel', () => {
 
 test('kiesdeler met decimalen, voorkeur en meerderheid', () => {
   assert.equal(kiesdeler(10000001).toFixed(2), '66666.67');
+  assert.equal(gekozenMetVoorkeur(12499, 50000), false);
+  assert.equal(gekozenMetVoorkeur(12500, 50000.1), false);
   assert.equal(gekozenMetVoorkeur(12501, 50000), true);
-  assert.equal(gekozenMetVoorkeur(12500, 50000), false);
+  assert.equal(gekozenMetVoorkeur(12500, 50000), true);
   assert.equal(heeftMeerderheid(76), true);
   assert.equal(heeftMeerderheid(75), false);
 });

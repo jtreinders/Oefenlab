@@ -47,18 +47,26 @@ TALEN = {
 
 # Onderdelen die geen spelling of grammatica zijn en alleen keuzevragen hebben (kwaliteitsronde r4, 14-12-2026):
 # een eigen onderwerp in de kop en een docenttekst die beschrijft wat er echt in zit.
-# Bronnen en reclame hoort hier later ook bij; dat onderdeel wordt omgebouwd.
 EIGEN = {
+    ('nederlands', 'bronnen-en-reclame'): {
+        'sub': 'Lezen en media',
+        'opbouw': 'Voor leerjaar 1 en 2. De leerling wijst een aanwijzing in een bron aan en onderbouwt daarna een oordeel. '
+                  'Oefenen heeft een ronde met zes verschillende bronnen. Laat op het bord zien hoe dezelfde datum voor twee '
+                  'onderzoeksvragen iets anders kan betekenen. Laat leerlingen daarna een eigen bericht controleren.',
+        'bronkaarten': True,
+        'css': 'bronkaarten/bronnen-en-reclame-kaarten.css',
+    },
     ('nederlands', 'zakelijke-email'): {
         'sub': 'Schrijven',
+        'css': 'zakelijke-email.css',
         'opbouw': 'Eén onderdeel over schrijven, voor leerjaar 1. Uitleg geeft de onderdelen van een zakelijke e-mail en een stappenplan. '
-                  'Oefenen heeft drie stappen, alle drie met keuzevragen: aanhef en afsluiting, onderdelen en volgorde, en formeel of informeel. '
-                  'De leerling schrijft of ordent hier zelf nog geen e-mail. Een ronde is tien zinnen; acht zonder fout is <i>gehaald</i>. '
+                  'Oefenen heeft drie keuzerondes en een korte ronde waarin de leerling tekstblokken tot een mail ordent. '
+                  'In Uitleg kan de leerling ook één informele zin zelf herschrijven en met een voorbeeld vergelijken. '
                   'Na een fout krijgt de leerling een hint en één nieuwe poging (niet bij een keuze uit twee). Vrij proberen geeft dezelfde soort vragen, zonder beoordeling.'},
     ('nederlands', 'schooltaalwoorden'): {
         'sub': 'Woordenschat en schooltaal',
         'opbouw': 'Eén onderdeel over schooltaal, voor leerjaar 1. Uitleg geeft de opdrachtwoorden en begrippen met voorbeelden. '
-                  'Oefenen heeft drie stappen, alle drie met keuzevragen: wat betekent het woord, wat vraagt de toetsvraag, en welk woord past. '
+                  'Oefenen heeft drie stappen, alle drie met keuzevragen: wat betekent het woord, wat vraagt de toetsvraag, en welk woord past. In stap 2 kiest de leerling ook welk antwoord een oorzaak geeft. '
                   'Een ronde is tien zinnen; acht zonder fout is <i>gehaald</i>. '
                   'Na een fout krijgt de leerling een hint en één nieuwe poging (niet bij een keuze uit twee). Vrij proberen geeft dezelfde soort vragen, zonder beoordeling.'},
 }
@@ -218,6 +226,23 @@ def pagina(vak, lab, kop, onder, beschrijving):
     vv = vormen(vak, lab)
     opbouw = eigen['opbouw'] if eigen else opbouw_tekst(t, vv)
     invullen = '' if eigen or 'vul' not in vv else f"\n    <p><b>Invullen.</b> {t['invullen']}</p>"
+    bronkaarten = bool(eigen and eigen.get('bronkaarten'))
+    eigen_css = f'<link rel="stylesheet" href="{eigen['css']}">\n' if eigen and 'css' in eigen else ''
+    beeld = 'Bronkaart' if bronkaarten else 'De zin'
+    beeldklasse = '' if bronkaarten else ' zinvak'
+    motor = 'bronkaarten/bronnen-en-reclame-kaarten.js' if bronkaarten else '../../gedeeld/taallab.js'
+    docentzinnen = ('<p><b>Voorbeelden.</b> Alle bronnen, personen, organisaties, producten en data op de kaarten zijn '
+                    'voor deze oefening verzonnen. De kaarten vormen geen bewijs over echte producten of gebeurtenissen.</p>'
+                    if bronkaarten else
+                    f'<p><b>Zinnen.</b> De zinnen zijn voor Oefenlab geschreven met een AI-assistent (Claude) en nog niet door een docent {t["naam"]} '
+                    f'nagekeken. Aantal zinnen: <span id="docent-aantal"></span>. Ziet u een fout? Geef die door aan de maker van de site.</p>{invullen}{voorlezen(t)}')
+    docentknoppen = ('' if bronkaarten else
+                     '<div class="actions"><button type="button" class="btn sec" id="wis-voortgang">Wis mijn voortgang</button></div>'
+                     '\n    <p class="small" id="docent-status" role="status"></p>')
+    leren = ('<a class="leren-link" href="../../leren/index.html?lab=bronnen-en-reclame">Zo leer je dit</a>'
+             if bronkaarten else '')
+    privacy = ('Er wordt niets verstuurd of opgeslagen.' if bronkaarten else
+               'De voortgang staat alleen in deze browser (localStorage). Er wordt niets verstuurd.')
     extra = ' data-extra="tatoeba"' if heeft_tatoeba(vak, lab) else ''
     delen = []
     for groep in GROEPEN:
@@ -237,7 +262,7 @@ def pagina(vak, lab, kop, onder, beschrijving):
 <link rel="stylesheet" href="../../gedeeld/oefenlab.css">
 <link rel="stylesheet" href="../../gedeeld/lab.css">
 <link rel="stylesheet" href="../../gedeeld/taallab.css">
-<link rel="icon" href="data:,">
+{eigen_css}<link rel="icon" href="data:,">
 <script src="../../gedeeld/onderwijsvisie.js" defer></script>
 </head>
 <body data-vak="{vak}" data-lab="{lab}" data-taal="{t['taal']}"{extra}>
@@ -250,12 +275,12 @@ def pagina(vak, lab, kop, onder, beschrijving):
       <button type="button" role="tab" id="tab-uitleg" data-tab="uitleg" aria-selected="false">Uitleg</button>
       <button type="button" role="tab" id="tab-oefen" data-tab="oefen" aria-selected="false">Oefenen</button>
     </nav>
-  </header>
+{"    " + leren + chr(10) if leren else ""}  </header>
 
   <div class="layout">
     <main class="left" id="left"><section class="card"><p>Het lab laadt…</p></section></main>
-    <aside class="viewer-card" aria-label="De zin">
-      <div class="stage zinvak" id="stage"><div class="stage-msg"><span><b>?</b>Hier verschijnt de zin.</span></div></div>
+    <aside class="viewer-card" aria-label="{beeld}">
+      <div class="stage{beeldklasse}" id="stage">{'' if bronkaarten else '<div class="stage-msg"><span><b>?</b>Hier verschijnt de zin.</span></div>'}</div>
       <div class="caption" id="caption"></div>
     </aside>
   </div>
@@ -270,14 +295,12 @@ def pagina(vak, lab, kop, onder, beschrijving):
   <details class="card docent uitklap">
     <summary>Voor de docent: aanpak, zinnen en grenzen</summary>
     <p><b>Opbouw.</b> {opbouw}</p>
-    <p><b>Zinnen.</b> De zinnen zijn voor Oefenlab geschreven met een AI-assistent (Claude) en nog niet door een docent {t['naam']} nagekeken. Aantal zinnen: <span id="docent-aantal"></span>. Ziet u een fout? Geef die door aan de maker van de site.</p>{invullen}{voorlezen(t)}
-    <p><b>Privacy.</b> De voortgang staat alleen in deze browser (localStorage). Er wordt niets verstuurd.</p>
-    <div class="actions"><button type="button" class="btn sec" id="wis-voortgang">Wis mijn voortgang</button></div>
-    <p class="small" id="docent-status" role="status"></p>
-  </details>
+    {docentzinnen}
+    <p><b>Privacy.</b> {privacy}</p>
+{"    " + docentknoppen + chr(10) if docentknoppen else ""}  </details>
 </div>
 <script src="../../terug.js" defer></script>
-<script type="module" src="../../gedeeld/taallab.js"></script>
+<script type="module" src="{motor}"></script>
 </body>
 </html>
 '''

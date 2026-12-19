@@ -1,5 +1,7 @@
 # Kwaliteitsstatus van Oefenlab-onderdelen
 
+Het [kwaliteitsrapport van sessie 5](KWALITEITSRAPPORT-SESSIE-5.md) beoordeelt de huidige catalogus en geeft per route een vrijgaveadvies met bewijs.
+
 Het [centrale kwaliteitsregister](KWALITEITSREGISTER.md) bevat per onderdeel het actuele advies, de beoordelingsgrond en de eerstvolgende actie. De [JSON-versie](kwaliteitsregister.json) is de bron voor de Markdown-weergave. GitHub Issues blijft de werkvoorraad. Het register legt kwaliteitsbevindingen en verwijzingen naar dat werk vast.
 
 ## Twee statussen op de tegel (besluit JT 10-12-2026)

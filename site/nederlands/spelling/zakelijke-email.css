@@ -1,0 +1,9 @@
+.layout:has(.blokjes) .zin:before {
+  content: "Bericht";
+  display: block;
+  width: 100%;
+  color: var(--vak);
+  font-weight: 700;
+}
+.layout:has(.blokjes) .zin { display: grid; width: 100%; gap: 6px; justify-items: start; }
+.layout:has(.blokjes) .zin .tok { border-radius: 8px; text-align: left; }
