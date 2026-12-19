@@ -417,6 +417,9 @@ window.LEREN_LABS = [
   { id: 'imaginaire-getallen', titel: 'Imaginaire getallen', vak: 'wiskunde', bestand: '../wiskunde/imaginaire-getallen.html',
     banken: [{ bank: 'imaginaire-getallen', ld: ['rek', 'kwart', 'macht', 'vlak', 'keeri', 'eenplusi'] }] },
 
+  { id: 'complexe-getallen', titel: 'Rekenen met complexe getallen', vak: 'wiskunde', bestand: '../wiskunde/complexe-getallen.html',
+    banken: [{ bank: 'complexe-getallen', ld: ['optel', 'maal', 'conj', 'mod', 'arg', 'deel', 'pool'] }] },
+
   { id: 'statistieklab', titel: 'Statistiek', vak: 'wiskunde', bestand: '../wiskunde/statistieklab.html',
     banken: [{ bank: 'statistiek', ld: ['aflezen', 'staaf', 'histo', 'steelblad', 'lijn', 'cirkel', 'gemiddelde', 'gewogen', 'medmod', 'kwartiel', 'boxplot', 'klassen'] }] },
 

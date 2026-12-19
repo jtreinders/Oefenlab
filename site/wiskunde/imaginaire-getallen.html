@@ -75,6 +75,8 @@
 <p>Wiskunde · Complexe getallen · beide</p>
 <p>Wat je hier leert:</p>
 <ul><li>Je kunt vermenigvuldigen met een positief getal zien als rekken of krimpen vanuit 0, en keer −1 als een halve slag om 0.</li><li>Je weet dat vermenigvuldigen met i een kwartslag linksom is, en dat i² = −1.</li><li>Je kunt machten van i uitrekenen met kwartslagen.</li><li>Je kunt een complex getal a + bi als punt in het vlak zetten en aflezen.</li><li>Je kunt een complex getal met i vermenigvuldigen, in het beeld en met i² = −1.</li><li>Je weet dat keer (1 + i) 45° draait en rekt met factor √2 ≈ 1,41, en je kunt ermee rekenen.</li></ul>
+<p>Verwante onderdelen:</p>
+<ul><li><a href="../wiskunde/complexe-getallen.html">Rekenen met complexe getallen</a></li></ul>
 </details>
 <!-- /over-dit-onderdeel -->
 <script src="../terug.js" defer></script>
@@ -316,8 +318,8 @@ function start(){PROG=lees('voortgang',{});
     NIV=ks.includes(u)?u:ks.includes(lees('niveau'))?lees('niveau'):(LAB.standaardNiveau||ks[0]);}
   zetTab(TAB);}
 /* ---------- Imaginaire getallen ---------- */
-/* Imaginaire getallen: vermenigvuldigen is rekken en draaien. i is een kwartslag, dus i · i = −1.
-   Idee: de video "i × i = −1, but why?" van @soya.science. Tekeningen en teksten zijn eigen werk. */
+/* Gedeeld deel van de labs over complexe getallen: rekenen met C(re, im) en het complexe vlak tekenen (SVG).
+   Gebruikt door Imaginaire getallen en Rekenen met complexe getallen. */
 const U=46,OX=280,OY=260,VAK='var(--green)',AMB='#b45309',INKT='#16233b',ZACHT='#5b6478';
 const C=(re,im=0)=>({re,im});
 const mul=(a,b)=>C(a.re*b.re-a.im*b.im,a.re*b.im+a.im*b.re);
@@ -356,6 +358,7 @@ function doet(w){
 function vlak(o={}){
   const s=o.s||1,u=U*s,X=x=>OX+u*x,Y=y=>OY-u*y;
   let g=`<defs><marker id="pijl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${AMB}"/></marker>
+    <marker id="pijlv" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:${VAK}"/></marker>
     <clipPath id="kader"><rect x="6" y="6" width="548" height="508"/></clipPath></defs><rect x="0" y="0" width="560" height="520" fill="#fff"/>`;
   const nx=Math.floor(270/u),ny=Math.floor(254/u);
   for(let k=-nx;k<=nx;k++)g+=`<line x1="${X(k)}" y1="6" x2="${X(k)}" y2="514" stroke="#e5e9f0"/>`;
@@ -365,6 +368,13 @@ function vlak(o={}){
   for(let k=-ny;k<=ny;k++)if(k)g+=`<text x="${OX-7}" y="${Y(k)+4}" font-size="13" text-anchor="end" fill="${ZACHT}">${k===1?'i':k===-1?'−i':nl(k)+'i'}</text>`;
   g+=`<text x="550" y="${OY-8}" font-size="13" text-anchor="end" fill="${ZACHT}">reëel</text><text x="${OX+8}" y="${o.kop?76:22}" font-size="13" fill="${ZACHT}">imaginair</text>`;
   g+='<g clip-path="url(#kader)">';
+  (o.vlakken||[]).forEach(v=>{g+=`<polygon points="${v.pts.map(z=>`${X(z.re).toFixed(1)},${Y(z.im).toFixed(1)}`).join(' ')}" style="fill:${v.kleur||VAK}" fill-opacity=".1" stroke="${ZACHT}" stroke-dasharray="5 5"/>`;});
+  (o.hoeken||[]).forEach(h=>{const r=(h.r||.9)*u,a=argC(h.z),n=30,pts=[];
+    for(let i=0;i<=n;i++){const q=a*i/n;pts.push(`${(OX+r*Math.cos(q)).toFixed(1)},${(OY-r*Math.sin(q)).toFixed(1)}`);}
+    g+=`<polyline points="${pts.join(' ')}" fill="none" stroke="${h.kleur||AMB}" stroke-width="2.5"/>`;
+    if(h.tekst){const q=a/2,rr=r+18;g+=`<text x="${(OX+rr*Math.cos(q)).toFixed(1)}" y="${(OY-rr*Math.sin(q)+5).toFixed(1)}" font-size="15" font-weight="700" text-anchor="middle" fill="${h.kleur||AMB}" paint-order="stroke" stroke="#fff" stroke-width="4">${esc(h.tekst)}</text>`;}});
+  (o.pijlen||[]).forEach(p=>{const v=p.van||C(0),d=Math.hypot((p.z.re-v.re)*u,(p.z.im-v.im)*u),k=d>16?(d-10)/d:1,e=C(v.re+(p.z.re-v.re)*k,v.im+(p.z.im-v.im)*k);
+    g+=`<line x1="${X(v.re)}" y1="${Y(v.im)}" x2="${X(e.re).toFixed(1)}" y2="${Y(e.im).toFixed(1)}" style="stroke:${p.kleur||VAK}" stroke-width="2.5" ${p.stippel?'stroke-dasharray="6 5"':''} marker-end="url(#pijl${p.kleur===AMB?'':'v'})"/>`;});
   if(o.raster){const T=o.raster,m=8;
     for(let k=-m;k<=m;k++){const a=mul(T,C(k,-m)),b=mul(T,C(k,m)),c=mul(T,C(-m,k)),d=mul(T,C(m,k));
       g+=`<line x1="${X(a.re)}" y1="${Y(a.im)}" x2="${X(b.re)}" y2="${Y(b.im)}" style="stroke:${VAK}" stroke-opacity="${k?.22:.45}"/><line x1="${X(c.re)}" y1="${Y(c.im)}" x2="${X(d.re)}" y2="${Y(d.im)}" style="stroke:${VAK}" stroke-opacity="${k?.22:.45}"/>`;}}
@@ -386,12 +396,16 @@ function vlak(o={}){
   (o.punten||[]).forEach(p=>{const kl=p.kleur||VAK;
     if(p.hulp)g+=`<polyline points="${X(0)},${Y(p.z.im)} ${X(p.z.re)},${Y(p.z.im)} ${X(p.z.re)},${Y(0)}" fill="none" stroke="${ZACHT}" stroke-dasharray="5 5"/>`;
     g+=`<circle cx="${X(p.z.re)}" cy="${Y(p.z.im)}" r="${p.leeg?9:8}" ${p.leeg?`fill="#fff" stroke-width="3" style="stroke:${kl}"`:`style="fill:${kl}"`}/>`;
-    if(p.t){const dx=p.links?-12:12;g+=`<text x="${X(p.z.re)+dx}" y="${Y(p.z.im)-12}" font-size="17" font-weight="700" text-anchor="${p.links?'end':'start'}" style="fill:${kl}" paint-order="stroke" stroke="#fff" stroke-width="4">${esc(p.t)}</text>`;}});
+    if(p.t){const bw=p.t.length*9.5,x0=X(p.z.re);let links=!!p.links;if(links&&x0-12-bw<8)links=false;if(!links&&x0+12+bw>552)links=true;const dx=links?-12:12;g+=`<text x="${x0+dx}" y="${Y(p.z.im)-12}" font-size="17" font-weight="700" text-anchor="${links?'end':'start'}" style="fill:${kl}" paint-order="stroke" stroke="#fff" stroke-width="4">${esc(p.t)}</text>`;}});
   g+='</g>';
-  if(o.handle){const [x,y]=o.handle,pt=cz(C(x,y));g+=`<circle class="handle" data-k="p" cx="${X(x)}" cy="${Y(y)}" r="13" tabindex="0" role="slider" aria-roledescription="verplaatsbaar punt" aria-valuenow="${x}" aria-valuetext="punt ${pt}" aria-label="Punt, nu op ${pt}. Verplaats met de pijltjes."/>`;}
+  const hs=(o.handles||[]).concat(o.handle?[{k:'p',z:C(o.handle[0],o.handle[1]),naam:'Punt'}]:[]);
+  hs.forEach(h=>{const pt=cz(h.z);g+=`<circle class="handle" data-k="${h.k}" cx="${X(h.z.re)}" cy="${Y(h.z.im)}" r="13" tabindex="0" role="slider" aria-roledescription="verplaatsbaar punt" aria-valuenow="${h.z.re}" aria-valuetext="${esc(h.naam)} ${pt}" aria-label="${esc(h.naam)}, nu op ${pt}. Verplaats met de pijltjes."/>`;
+    if(h.t)g+=`<text x="${X(h.z.re)+16}" y="${Y(h.z.im)-14}" font-size="17" font-weight="700" style="fill:${VAK}" paint-order="stroke" stroke="#fff" stroke-width="4">${esc(h.t)}</text>`;});
   if(o.kop){const b=Math.min(520,32+o.kop.length*13);g+=`<rect x="14" y="14" width="${b}" height="44" rx="10" fill="#fff" stroke="#d6dde8"/><text x="30" y="45" font-size="24" font-weight="700" fill="${INKT}">${esc(o.kop)}</text>`;}
   return {svg:g,vb:'0 0 560 520',alt:o.alt||'Het complexe vlak',venster:{x0:-5,x1:5,y0:-5,y1:5},omzet:(sx,sy)=>[(sx-OX)/u,(OY-sy)/u]};
 }
+/* Imaginaire getallen: vermenigvuldigen is rekken en draaien. i is een kwartslag, dus i · i = −1.
+   Idee: de video "i × i = −1, but why?" van @soya.science. Tekeningen en teksten zijn eigen werk. */
 // Vier punten 1, i, −1, −i op een cirkel; rest = aantal kwartslagen dat getoond wordt.
 function machtBeeld(rest,kop){
   const pts=[[C(1),'1'],[I,'i'],[C(-1),'−1'],[C(0,-1),'−i']].map(([z,t],k)=>({z,t:`i${sup(k)} = ${t}`,kleur:k===rest%4&&rest!=null?VAK:INKT,links:k===2}));

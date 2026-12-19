@@ -706,4 +706,62 @@ IMAG = dict(
          ('eenplusi', 'Je weet dat keer (1 + i) 45° draait en rekt met factor √2 ≈ 1,41, en je kunt ermee rekenen.')],
     fams=[ig_rek, ig_rek_mc, ig_kwart, ig_ii, ig_macht, ig_macht_som, ig_vlak, ig_imdeel, ig_keeri, ig_keeri_re, ig_draai_mc, ig_eenplusi])
 
-EXTRA = [STAT, PROC, KANS, KWAD, RUIM, EENH, OPP, IMAG]
+# =============================== REKENEN MET COMPLEXE GETALLEN ===============================
+def cg_nz(R, lo=-4, hi=4): return R.choice([k for k in range(lo, hi + 1) if k])
+def cg_optel(R):
+    a, b, c, d = (cg_nz(R) for _ in range(4)); plus = R.random() < 0.6; op = '+' if plus else '−'
+    re, im = (a + c, b + d) if plus else (a - c, b - d); deel = R.choice(['reële', 'imaginaire'])
+    return gt('optel', f'Bereken {ig_haak(a, b)} {op} {ig_haak(c, d)}. Wat is het {deel} deel van de uitkomst?', re if deel == 'reële' else im,
+              f'{ig_haak(a, b)} {op} {ig_haak(c, d)} = {ig_cz(re, im)}.', tol=0.005, rtti='T1',
+              fouten=[[(b + d) if deel == 'imaginaire' and not plus else (a + c), 'Let op: trek ook de imaginaire delen af.']] if not plus else None)
+def cg_maal(R):
+    a, b, c, d = (cg_nz(R, -3, 3) for _ in range(4)); re, im = a*c - b*d, a*d + b*c
+    return ig_mc(R, 'maal', f'Bereken {ig_haak(a, b)} · {ig_haak(c, d)}.', ig_cz(re, im), [ig_cz(a*c + b*d, im), ig_cz(a*c, b*d), ig_cz(re, a*d - b*c)],
+                 f'Uitwerken: {nl(a*c)} + {ig_cz(0, a*d)} + {ig_cz(0, b*c)} + {nl(b*d)}i². Met i² = −1 wordt dat {ig_cz(re, im)}.', 'T1')
+def cg_maal_re(R):
+    a, b, c, d = (cg_nz(R, -4, 4) for _ in range(4)); re = a*c - b*d
+    return gt('maal', f'Bereken {ig_haak(a, b)} · {ig_haak(c, d)}. Wat is het reële deel van de uitkomst?', re,
+              f'Het reële deel is {nl(a)} · {ig_haak(c, 0)} + {nl(b)}i · {ig_cz(0, d)} = {nl(a*c)} + {nl(b*d)}i² = {nl(re)}.', tol=0.005, rtti='T1', fouten=[[a*c + b*d, 'Gebruik i² = −1.']])
+def cg_conj(R):
+    a, b = cg_nz(R), cg_nz(R)
+    return ig_mc(R, 'conj', f'Wat is de geconjugeerde van {ig_cz(a, b)}?', ig_cz(a, -b), [ig_cz(-a, b), ig_cz(-a, -b), ig_cz(b, a)] if abs(a) != abs(b) else [ig_cz(-a, b), ig_cz(-a, -b)],
+                 'Bij de geconjugeerde blijft het reële deel gelijk en draait het teken van het imaginaire deel om.', 'R')
+def cg_zz(R):
+    a, b = cg_nz(R, -6, 6), cg_nz(R, -6, 6)
+    return gt('conj', f'z = {ig_cz(a, b)}. Bereken z · z̄.', a*a + b*b, f'z · z̄ = {nl(a)}² + {ig_haak(b, 0)}² = {nl(a*a + b*b)}.', tol=0.005, rtti='T1', fouten=[[a*a - b*b, 'Gebruik i² = −1: het wordt a² + b².']])
+def cg_mod(R):
+    x, y = R.choice([(3, 4), (6, 8), (5, 12), (8, 15), (1, 2), (2, 3), (1, 4), (3, 5), (2, 5)])
+    if R.random() < 0.5: x, y = y, x
+    a, b = x * R.choice([1, -1]), y * R.choice([1, -1]); m = math.hypot(a, b); heel = abs(m - round(m)) < 1e-9
+    return gt('mod', f'Bereken |{ig_cz(a, b)}|.' + ('' if heel else ' Rond af op twee decimalen.'), round(m, 2) if not heel else round(m),
+              f'|{ig_cz(a, b)}| = √({nl(a)}² + {ig_haak(b, 0)}²) = √{nl(a*a + b*b)}' + (f' = {nl(round(m))}.' if heel else f' ≈ {nl(m, 2)}.'), tol=0.006, rtti='T1', fouten=[[abs(a) + abs(b), 'Gebruik Pythagoras: kwadrateren, optellen en de wortel nemen.']])
+def cg_arg(R):
+    a, b = cg_nz(R), cg_nz(R); g = math.degrees(math.atan2(b, a)); ruw = math.degrees(math.atan(b / a))
+    return gt('arg', f'Bereken arg({ig_cz(a, b)}) in graden, tussen −180° en 180°. Rond af op één decimaal.', round(g, 1),
+              f'tan⁻¹({nl(b)} / {ig_haak(a, 0)}) ≈ {nl(ruw, 1)}°' + (f'. Het punt ligt links van de imaginaire as, dus {"+" if b > 0 else "−"} 180°: {nl(g, 1)}°.' if a < 0 else '.'), tol=0.06, eenheid='°', rtti='T2',
+              fouten=[[round(ruw, 1), 'Kijk naar het kwadrant: links van de imaginaire as moet er 180° bij of af.']] if a < 0 else None)
+def cg_deel(R):
+    e, f = cg_nz(R, -3, 3), R.randint(-3, 3); c, d = cg_nz(R, -2, 2), cg_nz(R, -2, 2)
+    zr, zi = e*c - f*d, e*d + f*c
+    return ig_mc(R, 'deel', f'Bereken {ig_haak(zr, zi)} : {ig_haak(c, d)}.', ig_cz(e, f), [ig_cz(-e, f), ig_cz(e, -f), ig_cz(zr*c + zi*d, zi*c - zr*d)] if f else [ig_cz(-e, 0), ig_cz(0, e), ig_cz(zr*c + zi*d, zi*c - zr*d)],
+                 f'Vermenigvuldig teller en noemer met {ig_haak(c, -d)}. De noemer wordt {nl(c*c + d*d)}. Uitkomst: {ig_cz(e, f)}. Controle: {ig_haak(e, f)} · {ig_haak(c, d)} = {ig_cz(zr, zi)}.', 'T2')
+def cg_pool(R):
+    r1, r2 = R.choice([2, 3, 1.5, 4]), R.choice([2, 2.5, 3, 0.5]); g1, g2 = R.choice([20, 30, 45, 60, 100]), R.choice([15, 30, 40, 50, 70])
+    if R.random() < 0.5:
+        return gt('pool', f'|z| = {nl(r1)} en arg(z) = {g1}°. |w| = {nl(r2)} en arg(w) = {g2}°. Bereken |z · w|.', r1*r2, f'Moduli vermenigvuldigen: {nl(r1)} × {nl(r2)} = {nl(r1*r2)}.', tol=0.005, rtti='T1', fouten=[[r1 + r2, 'De moduli vermenigvuldig je, niet optellen.']])
+    return gt('pool', f'|z| = {nl(r1)} en arg(z) = {g1}°. |w| = {nl(r2)} en arg(w) = {g2}°. Bereken arg(z · w).', g1 + g2, f'Argumenten optellen: {g1}° + {g2}° = {g1 + g2}°.', tol=0.05, eenheid='°', rtti='T1', fouten=[[g1 * g2, 'De argumenten tel je op.']])
+
+CREK = dict(
+    bid='complexe-getallen', titel='Rekenen met complexe getallen', pad='../wiskunde/complexe-getallen.html', naam='Rekenen met complexe getallen', oefen='?tab=oefen',
+    jaren=[4, 5, 6], niveaus=['vwo'], doelgroep='vwo wiskunde D',
+    oms='Optellen, vermenigvuldigen en delen van complexe getallen, geconjugeerde, modulus en argument, en vermenigvuldigen in het vlak.',
+    lds=[('optel', 'Je kunt complexe getallen optellen en aftrekken, en dat in het vlak zien als verschuiven.'),
+         ('maal', 'Je kunt complexe getallen vermenigvuldigen met i² = −1.'),
+         ('conj', 'Je kunt de geconjugeerde bepalen en z · z̄ berekenen.'),
+         ('mod', 'Je kunt de modulus berekenen.'),
+         ('arg', 'Je kunt het argument berekenen, ook links van de imaginaire as.'),
+         ('deel', 'Je kunt delen door een complex getal.'),
+         ('pool', 'Je weet dat vermenigvuldigen de moduli vermenigvuldigt en de argumenten optelt.')],
+    fams=[cg_optel, cg_maal, cg_maal_re, cg_conj, cg_zz, cg_mod, cg_arg, cg_deel, cg_pool])
+
+EXTRA = [STAT, PROC, KANS, KWAD, RUIM, EENH, OPP, IMAG, CREK]
