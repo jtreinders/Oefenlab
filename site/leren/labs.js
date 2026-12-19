@@ -423,6 +423,9 @@ window.LEREN_LABS = [
   { id: 'poolvorm-euler', titel: 'Poolvorm en Euler', vak: 'wiskunde', bestand: '../wiskunde/poolvorm-euler.html',
     banken: [{ bank: 'poolvorm-euler', ld: ['pool', 'euler', 'maal', 'macht', 'wortel'] }] },
 
+  { id: 'complexe-vergelijkingen', titel: 'Vergelijkingen met complexe oplossingen', vak: 'wiskunde', bestand: '../wiskunde/complexe-vergelijkingen.html',
+    banken: [{ bank: 'complexe-vergelijkingen', ld: ['neg', 'disc', 'abc', 'afsplits', 'paar', 'grafiek'] }] },
+
   { id: 'statistieklab', titel: 'Statistiek', vak: 'wiskunde', bestand: '../wiskunde/statistieklab.html',
     banken: [{ bank: 'statistiek', ld: ['aflezen', 'staaf', 'histo', 'steelblad', 'lijn', 'cirkel', 'gemiddelde', 'gewogen', 'medmod', 'kwartiel', 'boxplot', 'klassen'] }] },
 
