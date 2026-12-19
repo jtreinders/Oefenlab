@@ -1576,6 +1576,15 @@ window.ONDERDELEN = [
     bestand: "wiskunde/imaginaire-getallen.html"
   },
   {
+    vak: "wiskunde", onderwerp: "complex",
+    titel: "Rekenen met complexe getallen",
+    schooltype: "vwo", hogeronderwijs: true, bouw: "bovenbouw", kwaliteitsstatus: "ontwikkeling",
+    soort: "Lab",
+    tekst: "Optellen, vermenigvuldigen en delen met a + bi. Bereken de modulus en het argument.", zoektekst: "Tel complexe getallen op, vermenigvuldig en deel ze. Bereken de geconjugeerde, de modulus en het argument. Zie in het complexe vlak dat vermenigvuldigen de moduli vermenigvuldigt en de argumenten optelt.",
+    plaatje: "img/complexe-getallen.jpg",
+    bestand: "wiskunde/complexe-getallen.html"
+  },
+  {
     vak: "wiskunde", onderwerp: "driehoeken",
     titel: "Gelijkvormigheid",
     schooltype: "havo/vwo", bouw: "onderbouw",
