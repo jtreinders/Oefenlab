@@ -64,6 +64,35 @@ function nieuweAanval(team, reden) {
   wed.banner = { tekst: team === 'thuis' ? 'JIJ VALT AAN' : CD.TEAMS[team].naam.toUpperCase() + ' VALLEN AAN', sub: reden || '', t: 1.3 };
   meld(team === 'thuis' ? 'Jij valt aan. Stuit de bal, pass en gooi met een sprongworp. Blijf met de bal uit het doelgebied.' : `De ${CD.TEAMS[team].naam} vallen aan. Je bestuurt de verdediger bij de bal. Houd BLOK ingedrukt om je armen op te steken.`);
 }
+/* ---------- één sprongworp: de standaardstart (#1901). Jij en de keeper; geen klok, geen vragen.
+   De eerste worp zonder haast. Vanaf de tweede worp komt er een verdediger bij en telt de 3-secondenregel. ---------- */
+const serieOpslag = () => (SH.lees ? SH.lees('cirkelduik_worp', null) : null) || { beste: 0 };
+const hoekNaam = (x, h) => (h > 1.6 ? 'hoog ' : h < 0.8 ? 'laag ' : '') + (x < MIDX - 0.8 ? 'links' : x > MIDX + 0.8 ? 'rechts' : 'midden');
+function nieuweAanvalProef(serie) {
+  demo = false; richt = null;
+  const sr = serie || { worpen: 0, raak: 0, reeks: 0, beste: serieOpslag().beste || 0, score: 0 };
+  wed = { thuis: 0, gast: 0, helft: 1, klok: 999, aanval: 'thuis', score: sr.score || 0, reeks: 0, heet: false,
+    niveau: keuze('niveau') || 'normaal', leren: false, st: { schoten: 0, raak: 0, vragen: 0, goed: 0 }, banner: null, proef: { serie: sr, einde: null, mik: null } };
+  maakSpelers('thuis');
+  const ik = spelers[0], kp = spelers.find(p => p.rol === 'keeper'), metVerdediger = sr.worpen >= 1;
+  ik.x = 10 + (Math.random() - 0.5) * 3; ik.z = 10.5;
+  spelers = metVerdediger ? [ik, spelers.find(p => p.rol === 'verdediging' && p.man === ik), kp] : [ik, kp];
+  if (metVerdediger) { const v = spelers[1]; v.x = ik.x; v.z = 7.4; v.tx = v.x; v.tz = v.z; }
+  geefBal(ik); wed.pauze = 0.9; wed.aanvalT = 0;
+  wed.banner = metVerdediger ? { tekst: 'NU MET VERDEDIGER', sub: 'Blijf in beweging: stilstaan met de bal mag hooguit 3 seconden.', t: 1.4 }
+    : { tekst: 'JOUW SPRONGWORP', sub: 'Houd SCHIET vast, laat los als het kruis in een hoek staat.', t: 1.6 };
+  meld(metVerdediger ? 'Er staat nu een verdediger. Stilstaan met de bal mag hooguit 3 seconden. Spring vóór de lijn van het doelgebied.' : 'Eén sprongworp, zonder haast. Houd SCHIET vast: het kruis zwaait over het doel. Laat los als het in een hoek staat, ver van de keeper.');
+}
+function eindAanval(soort, tekst) {
+  const P = wed.proef; if (P.einde) return;
+  const sr = P.serie; sr.worpen++;
+  if (soort === 'raak') { sr.raak++; sr.reeks++; if (sr.reeks > sr.beste) { sr.beste = sr.reeks; try { SH.bewaar('cirkelduik_worp', { beste: sr.beste }); } catch (e) {} } } else sr.reeks = 0;
+  sr.score = wed.score; P.einde = { soort, tekst, t: 0 }; richt = null; inv.leeg(); document.body.classList.add('klaar');
+  meld(`${tekst}. ${sr.raak} van ${sr.worpen} worpen raak. Druk op Opnieuw, spatie of X voor een nieuwe worp.`);
+}
+function keeperTekst() { const P = wed.proef, k = keeper(); if (!P.mik || k.doelX == null) return ''; const goed = Math.abs(k.doelX - P.mik.x) < 0.05; return goed ? 'de keeper koos dezelfde kant' : 'de keeper koos de andere kant'; }
+function opnieuwAanval() { const sr = wed && wed.proef ? wed.proef.serie : null; document.body.classList.remove('klaar'); nieuweAanvalProef(sr); inv.leeg(); cv.focus(); }
+
 function geefBal(p) { bal.houder = p; bal.schot = null; bal.doel = null; p.vasthoud = 0; p.vx *= 0.4; p.vz *= 0.4; }
 const aanvallers = () => spelers.filter(p => p.rol === 'aanval');
 const verdedigers = () => spelers.filter(p => p.rol === 'verdediging');
@@ -100,13 +129,18 @@ function update(dt) {
   if (!wed || (scherm !== 'spel' && scherm !== 'demo')) return;
   if (wed.banner) { wed.banner.t -= dt; if (wed.banner.t <= 0) wed.banner = null; }
   spelers.forEach(springStap.bind(null, dt));
+  if (wed.proef && wed.proef.einde) {
+    const E = wed.proef.einde; E.t += dt; spelers.forEach(p => { if (p.rol === 'keeper') { p.duik = 0; } else beweeg(p, 0, 0, 0, dt, 6); }); if (!bal.houder) S.balStap(bal, dt, null);
+    if (E.t > 0.35 && (inv.isIn('schiet') || inv.isIn('actie'))) opnieuwAanval();
+    return;
+  }
   if (wed.na) { wed.na.t -= dt; balStap(dt); if (wed.na.t <= 0) { const f = wed.na.doe; wed.na = null; f(); } return; }
   if (wed.pauze > 0) { wed.pauze -= dt; inv.isIn('actie'); inv.isIn('schiet'); return; }
   if (scherm === 'spel') {
-    wed.klok -= dt; wed.aanvalT += dt;
+    if (!wed.proef) wed.klok -= dt; wed.aanvalT += dt;
     if (wed.klok <= 0) { wed.klok = 0; return eindeHelft(); }
     // passief spel: na 20 seconden zonder schot steekt de scheidsrechter zijn arm op
-    if (!wed.passief && wed.aanvalT > 20) { wed.passief = { passes: 0 }; toon('PASSIEF? NOG 4 PASSES', '#ffe14d', 2.5, 1); meld('De scheidsrechter steekt zijn arm op: passief spel dreigt. Je hebt nog hooguit 4 passes.'); }
+    if (!wed.proef && !wed.passief && wed.aanvalT > 20) { wed.passief = { passes: 0 }; toon('PASSIEF? NOG 4 PASSES', '#ffe14d', 2.5, 1); meld('De scheidsrechter steekt zijn arm op: passief spel dreigt. Je hebt nog hooguit 4 passes.'); }
   }
   const N = NIVEAU[wed.niveau], ik = demo ? null : bestuurd();
   const wilTurbo = inv.knop.turbo && ik;
@@ -128,13 +162,13 @@ function update(dt) {
   if (h && h.rol === 'aanval') {
     const loopt = Math.hypot(h.vx, h.vz) > 0.6;
     h.vasthoud = loopt || h.h > 0 ? 0 : h.vasthoud + dt;  // lopen = stuiten (mag); stilstaan met de bal: hooguit 3 seconden
-    if (h.vasthoud > 3) return fluit('Langer dan 3 seconden de bal vasthouden is een overtreding: vrije worp voor de tegenstander.', 'drie', '3 SECONDEN!');
+    if (h.vasthoud > 3 && !(wed.proef && wed.proef.serie.worpen === 0)) return fluit('Langer dan 3 seconden de bal vasthouden is een overtreding: vrije worp voor de tegenstander.', 'drie', '3 SECONDEN!');
     if (h.h <= 0 && inGebied(h)) return fluit('Met de bal in het doelgebied staan mag niet: alleen de keeper mag daar staan. Uitworp voor de keeper.', 'doelgebied', 'DOELGEBIED!');
   }
   if (!demo && ikVal() && h && h.rol === 'aanval') {
-    if (inv.isIn('actie') && !richt) passeer(h, besteMaat(h));
+    if (inv.isIn('actie') && !richt && aanvallers().length > 1) passeer(h, besteMaat(h));
     if (inv.isIn('schiet') && h.h <= 0) { spring(h); richt = { t: 0 }; }
-    if (richt) { richt.t += dt; if (!inv.knop.schiet || h.h <= 0.02 && richt.t > 0.2) { const r = richtPunt(richt.t); richt = null; gooi(h, r.x, r.h, false); } }
+    if (richt) { richt.t += dt; if (!inv.knop.schiet || h.h <= 0.02 && richt.t > 0.2) { const r = richtPunt(richt.t); richt = null; if (wed.proef) wed.proef.mik = { x: r.x, h: r.h }; gooi(h, r.x, r.h, false); } }
   } else if (!demo) { inv.isIn('actie'); inv.isIn('schiet'); if (!(h && h.rol === 'aanval')) richt = null; }
   if (demo || !ikVal()) aiBalbezitter(dt, N);
   balStap(dt);
@@ -192,7 +226,7 @@ function balStap(dt) {
   if (vz > 0 && bal.z <= 0) {
     if (bal.x > DOEL.x1 && bal.x < DOEL.x2 && bal.h < DOEL.h) {
       if (bal.schot) return doelpunt();
-    } else if (bal.h < DOEL.h + 0.2 && (Math.abs(bal.x - DOEL.x1) < 0.12 || Math.abs(bal.x - DOEL.x2) < 0.12)) { bal.vz = -bal.vz * 0.5; bal.z = 0.05; geluid.rand(); toon('PAAL!', '#ffe14d', 0.7); return; }
+    } else if (bal.h < DOEL.h + 0.2 && (Math.abs(bal.x - DOEL.x1) < 0.12 || Math.abs(bal.x - DOEL.x2) < 0.12)) { bal.vz = -bal.vz * 0.5; bal.z = 0.05; geluid.rand(); toon('PAAL!', '#ffe14d', 0.7); if (wed.proef) { bal.schot = null; return eindAanval('mis', 'Op de paal: net iets meer naar binnen'); } return; }
     // naast of over: uitworp voor de keeper
     return wissel('Naast of over het doel: uitworp voor de keeper.', null, 'NAAST!');
   }
@@ -204,12 +238,13 @@ function balStap(dt) {
   }
   // blok door een verdediger met de armen omhoog
   if (bal.schot) for (const v of verdedigers()) {
-    if (v.armOp && S.afstand(v, bal) < 0.55 && bal.h < 2.5 + v.h && bal.h > 1.2) { bal.vz = -bal.vz * 0.35; bal.vx = (Math.random() - 0.5) * 4; bal.vh = 2; bal.schot = null; geluid.stuit(1); toon('GEBLOKT!', '#3ee8ff', 1); if (v.team === 'thuis') wed.score += 300; break; }
+    if (v.armOp && S.afstand(v, bal) < 0.55 && bal.h < 2.5 + v.h && bal.h > 1.2) { bal.vz = -bal.vz * 0.35; bal.vx = (Math.random() - 0.5) * 4; bal.vh = 2; bal.schot = null; geluid.stuit(1); toon('GEBLOKT!', '#3ee8ff', 1); if (v.team === 'thuis') wed.score += 300; if (wed.proef) return eindAanval('mis', 'Geblokt: spring verder weg van de verdediger of gooi langs zijn armen'); break; }
   }
   // de keeper houdt de bal tegen
   const k = keeper();
   if (bal.schot && bal.z < 0.9 && bal.z > 0 && Math.abs(bal.x - k.x) < 0.5 + (k.duik || 0) && bal.h < 2.2 + k.h) {
     bal.schot = null; geluid.stuit(1); toon('REDDING!', k.team === 'thuis' ? '#5dff8f' : '#ff8a8a', 1.2);
+    if (wed.proef) { geefBal(k); const P = wed.proef; return eindAanval('mis', 'Redding: je mikte ' + hoekNaam(P.mik.x, P.mik.h) + ' en ' + keeperTekst()); }
     if (k.team === 'thuis') wed.score += 400;
     geefBal(k); wed.na = { t: 0.9, doe: () => nieuweAanval(k.team, 'redding van de keeper') }; return;
   }
@@ -231,6 +266,8 @@ function balStap(dt) {
 }
 function doelpunt() {
   const sch = bal.schot, team = sch.team; bal.schot = null; bal.vz *= 0.1; bal.vx *= 0.1;
+  if (wed.proef) { wed[team]++; geluid.net(); const pt = sch.afstand > 9 ? 1500 : 1000; wed.score += pt; toon('DOELPUNT! +' + pt, '#5dff8f', 1.6);
+    const P = wed.proef; return eindAanval('raak', 'Raak ' + hoekNaam(P.mik.x, P.mik.h) + ' — ' + keeperTekst()); }
   wed[team]++; geluid.net(); setTimeout(() => geluid.juich(), 120);
   if (team === 'thuis') {
     wed.st.raak++; wed.reeks++;
@@ -243,6 +280,12 @@ function doelpunt() {
   wed.na = { t: 1.8, doe: () => nieuweAanval(team === 'thuis' ? 'gast' : 'thuis', 'beginworp na het doelpunt') };
 }
 function wissel(reden, soortVraag, kort) {
+  if (wed.proef) {
+    bal.schot = null; richt = null; if (wed.proef.einde) return;
+    const t = { 'NAAST!': 'Naast of over het doel', '3 SECONDEN!': 'Te lang stil met de bal: hooguit 3 seconden', 'DOELGEBIED!': 'Met de bal in het doelgebied: spring vóór de lijn', 'UIT!': 'Uitbal' }[kort] || reden;
+    const k = kort === 'NAAST!' && wed.proef.mik ? ' (je mikte ' + hoekNaam(wed.proef.mik.x, wed.proef.mik.h) + ', te dicht bij de paal)' : '';
+    return eindAanval(kort === 'NAAST!' ? 'mis' : 'kwijt', t + k);
+  }
   const naarT = wed.aanval === 'thuis' ? 'gast' : 'thuis';
   if (wed.aanval === 'thuis') { wed.reeks = 0; wed.heet = false; }
   toon(kort, '#ffe14d', 1.4); meld(reden); bal.schot = null; richt = null;
@@ -364,6 +407,7 @@ function tekenZaal(g) {
     g.fillStyle = ['#e8b48c', '#8a5a3a', '#f2cc9c', '#5a3a2a'][(n + rij + 8) % 4]; g.fillRect(x + 2, y - 7 - spring, 6, 6);
     if ((n + rij + 9) % 3 === 0 && wed && wed.na && !zacht()) { g.fillRect(x - 2, y - 10 - spring, 2, 6); g.fillRect(x + 10, y - 10 - spring, 2, 6); }
   }
+  g.fillStyle = 'rgba(8,10,24,.5)'; g.fillRect(0, -70, W, 150);   // rustiger tribune: het spel staat op de voorgrond
   const borden = ['DOELGEBIED 6 M', 'HOOGUIT 3 PASSEN', 'HOOGUIT 3 SECONDEN', '7-METERWORP'], bw = W / borden.length;
   borden.forEach((t, i) => { g.fillStyle = ['#1d4fd8', '#c2410c', '#15803d', '#6d28d9'][i]; g.fillRect(i * bw, 80, bw, 14); S.tekst(g, t, i * bw + bw / 2, 87, 8, '#fff'); });
   g.fillStyle = retro ? '#3a5aa0' : '#2f4f90'; g.fillRect(0, 94, W, H);
@@ -398,6 +442,9 @@ function tekenWereld(g) {
   const items = spelers.map(p => ({ z: p.z, f: () => tekenSpelerVan(g, p) }));
   items.push({ z: bal.houder ? bal.houder.z + 0.01 : bal.z, f: () => S.tekenBal(g, { ...bal, h: bal.h }, cam, isRetro()) });
   items.sort((a, b) => a.z - b.z).forEach(i => i.f());
+  if (wed && wed.proef && wed.proef.mik) { const m = wed.proef.mik, p = cam.punt(m.x, 0, m.h); g.strokeStyle = '#ffe14d'; g.lineWidth = 2; g.setLineDash([3, 2]); g.beginPath(); g.arc(p.x, p.y, 8, 0, 7); g.stroke(); g.setLineDash([]); }
+  if (wed && wed.proef && !wed.proef.einde && !richt && bal.houder && bal.houder.team === 'thuis') {   // hint: de vier hoeken van het doel
+    g.strokeStyle = 'rgba(255,225,77,.55)'; g.lineWidth = 1.5; [[DOEL.x1 + 0.35, 0.4], [DOEL.x2 - 0.35, 0.4], [DOEL.x1 + 0.35, 2.0], [DOEL.x2 - 0.35, 2.0]].forEach(([x, hh]) => { const p = cam.punt(x, 0, hh); g.strokeRect(p.x - 5, p.y - 5, 10, 10); }); }
   if (richt && bal.houder) { const r = richtPunt(richt.t), p = cam.punt(r.x, 0, r.h); g.strokeStyle = '#ffe14d'; g.lineWidth = 2; g.beginPath(); g.arc(p.x, p.y, 6, 0, 7); g.moveTo(p.x - 9, p.y); g.lineTo(p.x + 9, p.y); g.moveTo(p.x, p.y - 9); g.lineTo(p.x, p.y + 9); g.stroke(); }
 }
 function tekenSpelerVan(g, p) {
@@ -410,7 +457,29 @@ function tekenSpelerVan(g, p) {
   if (ik) { g.fillStyle = '#ffe14d'; g.beginPath(); g.moveTo(q.x, q.top - 8); g.lineTo(q.x - 5, q.top - 16); g.lineTo(q.x + 5, q.top - 16); g.fill(); }
   if (p.h > 0) { const sch = cam.punt(p.x, p.z, 0); g.fillStyle = 'rgba(0,0,0,.25)'; g.beginPath(); g.ellipse(sch.x, sch.y, 10 * sch.s, 3 * sch.s, 0, 0, 7); g.fill(); }
 }
+function tekenHUDProef(g) {
+  const P = wed.proef, sr = P.serie, M = W / 2, h = bal.houder;
+  g.fillStyle = 'rgba(8,10,24,.82)'; g.fillRect(M - 128, 3, 256, 30);
+  S.pix(g, 'WORP ' + (sr.worpen + (P.einde ? 0 : 1)) + ' · RAAK ' + sr.raak, M, 12, 7, '#ffe14d');
+  S.pix(g, sr.reeks >= 2 ? sr.reeks + ' OP RIJ · BESTE ' + sr.beste : 'BESTE REEKS ' + sr.beste, M, 25, 6, '#ecf3ff');
+  g.fillStyle = 'rgba(8,10,24,.82)'; g.fillRect(4, 3, 70, 30);
+  if (sr.worpen === 0) { S.pix(g, 'GEEN', 39, 12, 6, '#b9c3dd'); S.pix(g, 'HAAST', 39, 24, 6, '#5dff8f'); }
+  else if (h && h.rol === 'aanval') { const v = Math.max(0, 3 - h.vasthoud); S.pix(g, 'VASTHOUDEN', 39, 11, 4.5, '#b9c3dd'); S.pix(g, h.vasthoud > 0.05 ? v.toFixed(1) : 'STUIT', 39, 24, 7, v < 1.2 && h.vasthoud > 0.05 ? '#ff5a3c' : '#5dff8f'); }
+  else S.pix(g, 'WORP', 39, 18, 6, '#b9c3dd');
+  g.fillStyle = 'rgba(8,10,24,.82)'; g.fillRect(W - 74, 3, 70, 30); S.pix(g, 'PUNTEN', W - 39, 11, 6, '#b9c3dd'); S.pix(g, String(wed.score), W - 39, 24, 7, '#fff');
+  if (h && h.rol === 'aanval' && !P.einde && dDoel(h) < 7) { const q = cam.punt(h.x, h.z, 0); g.fillStyle = '#8a5a00'; g.fillRect(q.x - 44, q.y + 6, 88, 14); S.tekst(g, '! SPRING VOOR DE LIJN', q.x, q.y + 13.5, 8, '#fff'); }
+  berichten.forEach(b => S.pix(g, b.t, M, b.rij ? 112 : 98, b.rij ? 9 : 13, b.k));
+  if (wed.banner && !P.einde) { g.fillStyle = 'rgba(8,10,24,.85)'; g.fillRect(M - 170, 116, 340, 42); S.pix(g, wed.banner.tekst, M, 130, 11, '#ffe14d'); if (wed.banner.sub) S.tekst(g, wed.banner.sub, M, 147, 10, '#ecf3ff'); }
+  if (P.einde) {
+    const kl = P.einde.soort === 'raak' ? '#5dff8f' : P.einde.soort === 'mis' ? '#ffe14d' : '#ff8a8a';
+    g.fillStyle = 'rgba(8,10,24,.9)'; g.fillRect(M - 150, 36, 300, 44);
+    S.pix(g, P.einde.soort === 'raak' ? 'RAAK!' : P.einde.soort === 'mis' ? 'MIS' : 'BAL KWIJT', M, 46, 9, kl);
+    S.tekst(g, P.einde.tekst, M, 59, 8, '#ecf3ff'); S.pix(g, 'OPNIEUW: SPATIE · X · TIK', M, 72, 5, '#b9c3dd');
+  }
+  S.tekenStick(g, inv);
+}
 function tekenHUD(g) {
+  if (wed.proef) return tekenHUDProef(g);
   const T1 = CD.TEAMS.thuis, T2 = CD.TEAMS.gast, M = W / 2;
   g.fillStyle = 'rgba(8,10,24,.82)'; g.fillRect(M - 128, 3, 256, 30);
   g.fillStyle = T1.shirt; g.fillRect(M - 126, 5, 70, 26); g.fillStyle = T2.shirt; g.fillRect(M + 56, 5, 70, 26);
@@ -452,9 +521,11 @@ function render() {
 
 /* ================= MENU'S ================= */
 function schermen(id) { ['menu', 'pauze', 'vraagScherm', 'eind'].forEach(x => { const el = $(x); if (el) el.hidden = x !== id; }); }
-function toonMenu() { nieuweWedstrijd(true); scherm = 'demo'; inv.actief = false; schermen('menu'); document.body.classList.remove('speelt'); vulRecords(); setTimeout(() => $('start').focus(), 50); }
-function vulRecords() { const t = $('records'), r = SH.ranglijst('cirkelduik'); t.innerHTML = r.length ? '<caption>Records op dit apparaat</caption>' + r.slice(0, 5).map((x, i) => `<tr><td>${i + 1}.</td><td>${x.naam}</td><td>${x.score}</td></tr>`).join('') : '<caption>Nog geen records</caption>'; }
-function start() { schermen(null); nieuweWedstrijd(false); scherm = 'spel'; inv.actief = true; inv.leeg(); document.body.classList.add('speelt'); SH.groot(); geluid.fluit(true); cv.focus(); }
+function toonMenu() { nieuweWedstrijd(true); scherm = 'demo'; inv.actief = false; schermen('menu'); document.body.classList.remove('speelt', 'proef', 'klaar'); vulRecords(); setTimeout(() => $('speel').focus(), 50); }
+const INFO_WEDSTRIJD = '<b>CIRKELDUIK</b>Stuit en pass. SCHIET = sprongworp: laat los als het richtkruis in een hoek staat.';
+function startProef() { schermen(null); $('info').innerHTML = '<b>CIRKELDUIK</b>Eén sprongworp. Joystick: je speler. SCHIET vasthouden: het kruis zwaait over het doel. Loslaten = gooien.'; document.body.classList.remove('klaar'); nieuweAanvalProef(null); scherm = 'spel'; inv.actief = true; inv.leeg(); document.body.classList.add('speelt', 'proef'); SH.groot(); geluid.fluit(true); cv.focus(); }
+function vulRecords() { const b = serieOpslag().beste || 0; $('recordsProef').innerHTML = b ? `<caption>Op dit apparaat</caption><tr><td>Langste reeks raak op rij</td><td>${b}</td></tr>` : ''; const t = $('records'), r = SH.ranglijst('cirkelduik'); t.innerHTML = r.length ? '<caption>Records op dit apparaat</caption>' + r.slice(0, 5).map((x, i) => `<tr><td>${i + 1}.</td><td>${x.naam}</td><td>${x.score}</td></tr>`).join('') : '<caption>Nog geen records</caption>'; }
+function start() { schermen(null); $('info').innerHTML = INFO_WEDSTRIJD; document.body.classList.remove('proef', 'klaar'); nieuweWedstrijd(false); scherm = 'spel'; inv.actief = true; inv.leeg(); document.body.classList.add('speelt'); SH.groot(); geluid.fluit(true); cv.focus(); }
 function pauze(aan) {
   if (aan && scherm === 'spel') { scherm = 'pauze'; inv.actief = false; schermen('pauze'); setTimeout(() => $('verder').focus(), 30); }
   else if (!aan && scherm === 'pauze') { schermen(null); scherm = 'spel'; inv.actief = true; inv.leeg(); cv.focus(); }
@@ -468,7 +539,11 @@ const zetNiveau = n => document.querySelectorAll('[data-niveau]').forEach(b => b
 document.querySelectorAll('[data-niveau]').forEach(b => { b.onclick = () => { zetNiveau(b.dataset.niveau); bewaarOpties(); }; });
 $('leren').onclick = () => { const b = $('leren'); b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true')); bewaarOpties(); };
 document.querySelectorAll('[data-look]').forEach(b => { const zet = () => document.querySelectorAll('[data-look]').forEach(x => x.setAttribute('aria-pressed', String((x.dataset.look === 'retro') === isRetro()))); b.onclick = () => { SH.zet('look', b.dataset.look); zet(); }; zet(); });
-(() => { const o = SH.lees ? SH.lees('cirkelduik_opties', null) : null; zetNiveau(o && o.niveau ? o.niveau : 'normaal'); $('leren').setAttribute('aria-pressed', String(o ? o.leren !== false : true)); })();
+(() => { const o = SH.lees ? SH.lees('cirkelduik_opties', null) : null; zetNiveau(o && o.niveau ? o.niveau : 'normaal'); $('leren').setAttribute('aria-pressed', String(o ? o.leren !== false : false)); })();
+$('speel').onclick = startProef;
+$('knopOpnieuw').addEventListener('click', () => { if (wed && wed.proef && wed.proef.einde) opnieuwAanval(); });
+$('knopMenu').addEventListener('click', () => toonMenu());
+cv.addEventListener('pointerdown', () => { if (scherm === 'spel' && wed && wed.proef && wed.proef.einde && wed.proef.einde.t > 0.35) opnieuwAanval(); });
 $('start').onclick = start; $('verder').onclick = () => pauze(false); $('stoppen').onclick = toonMenu; $('opnieuw').onclick = start; $('naarMenu').onclick = toonMenu;
 $('bewaar').onclick = () => { SH.voegToe('cirkelduik', $('letters').value, wed.score); $('eindRecord').hidden = true; vulRecords(); $('opnieuw').focus(); };
 $('letters').addEventListener('keydown', e => { if (e.key === 'Enter') $('bewaar').click(); });
@@ -476,5 +551,5 @@ $('letters').addEventListener('keydown', e => { if (e.key === 'Enter') $('bewaar
 function begin() { maat(); SH.draaiScherm(); toonMenu(); requestAnimationFrame(frame); }
 if (document.fonts && document.fonts.load) Promise.all([document.fonts.load('16px "Press Start 2P"'), document.fonts.load('700 16px "Atkinson Hyperlegible"')]).catch(() => {}).finally(begin); else begin();
 
-window.__cd = { get wed() { return wed; }, get scherm() { return scherm; }, set scherm(v) { scherm = v; }, get spelers() { return spelers; }, bal: () => bal, inv, update, render, start, bestuurd, richtPunt, DOEL };
+window.__cd = { startProef, opnieuwAanval, eindAanval, get richt() { return richt; }, get wed() { return wed; }, get scherm() { return scherm; }, set scherm(v) { scherm = v; }, get spelers() { return spelers; }, bal: () => bal, inv, update, render, start, bestuurd, richtPunt, DOEL };
 })();
