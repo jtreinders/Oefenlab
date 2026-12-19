@@ -1,5 +1,35 @@
 [
   {
+    "id": "periodiek-systeem-mobiele-waarden",
+    "publicatiedatum": "2026-12-19",
+    "vak": "scheikunde",
+    "type": "opgelost",
+    "titel": "Elementwaarden leesbaar op een smal scherm",
+    "omschrijving": "Op een smalle telefoon staan de labels en waarden bij een element onder elkaar, zodat je ze binnen het scherm kunt lezen.",
+    "onderdeel": "Periodiek systeem: ontstaan en grenzen",
+    "url": "scheikunde/periodiek-systeem/index.html"
+  },
+  {
+    "id": "rekenen-opmaak-bij-start",
+    "publicatiedatum": "2026-12-19",
+    "vak": "rekenen",
+    "type": "opgelost",
+    "titel": "Rekenwerkblad opent met de juiste opmaak",
+    "omschrijving": "Op een trage verbinding verschijnt het rekenwerkblad pas zodra de opmaak klaar is. Als de opmaak niet kan laden, kun je het opnieuw proberen.",
+    "onderdeel": "Machten, wortels en grote getallen",
+    "url": "rekenen/machten-wortels.html"
+  },
+  {
+    "id": "verkiezingen-partijkaarten",
+    "publicatiedatum": "2026-12-19",
+    "vak": "maatschappijleer",
+    "type": "opgelost",
+    "titel": "Partijkaarten blijven leesbaar op een tablet",
+    "omschrijving": "Lange partijnamen passen binnen de kaart als je de verkiezingssimulatie op een tablet opent.",
+    "onderdeel": "Verkiezingen en coalitie",
+    "url": "maatschappijleer/verkiezingen/"
+  },
+  {
     "id": "techniek2-elektronica",
     "publicatiedatum": "2026-12-18",
     "vak": "techniek",
@@ -150,6 +180,26 @@
     "url": null
   },
   {
+    "id": "dichtheid-smal-scherm",
+    "publicatiedatum": "2026-12-18",
+    "vak": "scheikunde",
+    "type": "opgelost",
+    "titel": "Dichtheid op een smal scherm",
+    "omschrijving": "Op een smalle telefoon blijven de meettabel, materiaalkeuze en oefenstappen binnen beeld.",
+    "onderdeel": "Dichtheid",
+    "url": "natuurkunde/dichtheid/index.html"
+  },
+  {
+    "id": "bevolking-vaknavigatie",
+    "publicatiedatum": "2026-12-18",
+    "vak": "aardrijkskunde",
+    "type": "opgelost",
+    "titel": "Terug naar Aardrijkskunde met een schermlezer",
+    "omschrijving": "In Bevolking kun je de teruglink nu vinden in de vaknavigatie van je schermlezer.",
+    "onderdeel": "Bevolking",
+    "url": "aardrijkskunde/bevolkingslab/index.html"
+  },
+  {
     "id": "lassen-vier-praktijkfotos",
     "publicatiedatum": "2026-12-18",
     "vak": "techniek",
@@ -288,6 +338,16 @@
     "omschrijving": "Bij het tekenen en samenstellen staat een maatstreep in de tekening. In andere labs staat bij het beeld of je de lengte van krachtpijlen kunt vergelijken.",
     "onderdeel": "Krachten tekenen",
     "url": "natuurkunde/krachten/krachten-tekenen.html"
+  },
+  {
+    "id": "rekenen-mobiele-viewport",
+    "publicatiedatum": "2026-12-18",
+    "vak": "rekenen",
+    "type": "opgelost",
+    "titel": "Rekenpagina’s passen beter op je telefoon",
+    "omschrijving": "Op 37 rekenpagina’s past de opmaak zich weer aan de breedte van je scherm aan. Als een rekenlab niet start, kun je het opnieuw laden.",
+    "onderdeel": "Hele getallen",
+    "url": "rekenen/hele-getallen.html"
   },
   {
     "id": "onderzoeken-lab",
