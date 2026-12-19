@@ -10072,7 +10072,9 @@
     "lab": "techniek/gereedschap/index.html",
     "omschrijving": "Nieuw lab voor de onderbouw: herken en kies gereedschap, zet de werkvolgorde goed en zoek de gevaren in de werkplaats. Met zeven machines uit het technieklokaal en een oefentoets.",
     "onderdeel": null,
-    "prs": [],
+    "prs": [
+      1862
+    ],
     "publicatiebewijs": null,
     "publicatiedatum": null,
     "status": "concept",
