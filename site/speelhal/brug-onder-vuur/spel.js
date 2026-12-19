@@ -5,12 +5,16 @@
 (function () {
   'use strict';
   const D = window.BR, F = window.BrugFysica, SH = window.Speelhal, M = window.Mooi, VRAGEN = window.BR_VRAGEN || [];
+  const TEST = location.hash === '#test';
   const W = 960, H = 540, RASTER = 40, WATER = 470;
   const c = document.getElementById('c'), g = c.getContext('2d');
   const $ = id => document.getElementById(id);
   const RUSTIG_BEELD = SH.minderBeweging();
   const OPSLAG = 'brugondervuur_voortgang';
-  const vg = Object.assign({ stand: 'normaal', level: 0, open: 1, sterren: {} }, SH.lees(OPSLAG, {}));
+  const oud = SH.lees(OPSLAG, null);
+  // nieuwe spelers beginnen met de proefklus (level -1); bestaande voortgang blijft zoals hij was
+  const vg = Object.assign({ stand: 'normaal', level: oud ? 0 : -1, open: 1, sterren: {}, vragen: false }, oud || {});
+  const lvl = i => (i < 0 ? D.proef : D.levels[i]);
   const bewaarVg = () => SH.bewaar(OPSLAG, vg);
 
   let S = null, fase = 'menu';
@@ -57,14 +61,14 @@
 
   /* ---------- level opzetten ---------- */
   function nieuwLevel(i) {
-    const L = D.levels[i], W0 = F.nieuw(), r = rustig();
+    const L = lvl(i), W0 = F.nieuw(), r = rustig();
     // rustig: lichtste voertuigen eerst (stabiel gesorteerd), zodat het verkeer stap voor stap zwaarder wordt
     const golf = r ? L.golf.map((v, k) => [v, k]).sort((a, b) => D.voertuigen[a[0]].last - D.voertuigen[b[0]].last || a[1] - b[1]).map(x => x[0]) : L.golf.slice();
     const budget = r ? Math.round(L.budget * RUSTIG.budget / 10) * 10 : L.budget;
     S = { i, L, w: W0, fase: 'bouw', t: 0, bouwklok: r ? Infinity : L.bouwtijd, geld: budget, budget, rustig: r,
       wacht: L.wacht * (r ? RUSTIG.wacht : 1),
-      levens: 3, verloren: 0, over: 0, golf, spawnKlok: 1, auto: [], tekst: [],
-      geschiedenis: [], herkansing: false, ingestort: false };
+      levens: 3, verloren: 0, over: 0, golf, golfStart: golf.slice(), spawnKlok: 1, auto: [], tekst: [],
+      geschiedenis: [], herkansing: false, ingestort: false, klokLoopt: false, snap: null, eersteBreuk: null, markeer: null, pogingen: 1 };
     deel.l.length = 0; ringen.length = 0; banier = 2.6;
     zegHulp('hulp-wijst', L.uitleg.split('. ')[0] + '.', 6);
     S.ankers = L.ankers.map(([x, y]) => F.knoop(W0, x, y, true));
@@ -98,6 +102,8 @@
     const st = F.staaf(S.w, van, naar, mat);
     S.geld -= kost;
     S.geschiedenis.push({ st, kost, nieuweKnoop: nieuweKnoop ? naar : null });
+    if (!S.klokLoopt && S.fase === 'bouw') { S.klokLoopt = true; if (isFinite(S.bouwklok)) zweef('De bouwklok loopt!', 480, 90, '#3ee8ff'); }
+    SH.klank('tik');
     meld(F.MAT[mat].naam + ' gelegd, € ' + kost + '. Nog € ' + S.geld + '.');
   }
   function sloopBij(x, y) {
@@ -108,7 +114,7 @@
     }
     if (!best) return;
     const terug = S.fase === 'bouw' ? prijs(best.mat, best.L0) : Math.floor(prijs(best.mat, best.L0) / 2);
-    F.weg(S.w, best); S.geld += terug; opruimen();
+    F.weg(S.w, best); S.geld += terug; opruimen(); SH.klank('tik');
     meld('Staaf gesloopt, € ' + terug + ' terug.');
   }
   function ongedaan() {
@@ -130,11 +136,38 @@
   /* ---------- verkeer ---------- */
   function startVerkeer() {
     if (!S || S.fase !== 'bouw') return;
-    S.fase = 'verkeer'; S.spawnKlok = 1.5;
+    S.fase = 'verkeer'; S.spawnKlok = 1.5; S.snap = momentopname(); S.eersteBreuk = null; S.markeer = null; SH.klank('start');
     zweef('Daar komt het verkeer!', 480, 120, '#ffe14d');
     zegHulp('hulp-duim', 'Daar komt het verkeer! Let op de kleuren: blauw = trek, rood = druk.', 4);
     meld('Het verkeer start. Je kunt nog bijbouwen met het geld dat je verdient.');
   }
+  /* ---------- Pas je brug aan: terug naar het ontwerp van vlak vóór het verkeer ---------- */
+  function momentopname() {
+    const knopen = S.w.knopen.filter(n => !n.kapotWeg);
+    const idx = new Map(knopen.map((n, k) => [n, k]));
+    const staven = S.w.staven.filter(st => !st.kapot);
+    staven.forEach((st, k) => { st.snapIdx = k; });
+    return { knopen: knopen.map(n => ({ x: n.x, y: n.y, vast: n.vast, anker: S.ankers.includes(n) })),
+      staven: staven.map(st => ({ a: idx.get(st.a), b: idx.get(st.b), mat: st.mat })), geld: S.geld };
+  }
+  function pasAan() {
+    if (!S || !S.snap) return;
+    const sn = S.snap, W0 = F.nieuw();
+    const kn = sn.knopen.map(k => F.knoop(W0, k.x, k.y, k.vast));
+    S.ankers = kn.filter((n, k) => sn.knopen[k].anker);
+    const staven = sn.staven.map(st => F.staaf(W0, kn[st.a], kn[st.b], st.mat));
+    S.w = W0; S.geld = sn.geld; S.fase = 'bouw'; S.auto = []; S.golf = S.golfStart.slice(); S.levens = 3; S.verloren = 0; S.over = 0;
+    S.spawnKlok = 1; S.geschiedenis = []; S.herkansing = false; S.klokLoopt = false; S.pogingen++;
+    S.bouwklok = S.rustig ? Infinity : S.L.bouwtijd;
+    const eb = S.eersteBreuk;
+    S.markeer = eb && staven[eb.idx] ? { staaf: staven[eb.idx], trek: eb.trek } : null;
+    deel.l.length = 0; ringen.length = 0; S.tekst = []; matGezien = null;
+    const zin = S.markeer ? (S.markeer.trek ? 'De gemarkeerde balk brak als eerste: te veel trek. Maak hem sterker of geef hem steun.' : 'De gemarkeerde balk knikte als eerste: te veel druk. Maak hem korter, sterker of zet er een schoor bij.')
+      : 'Je brug staat er weer, met je geld. Waar viel het verkeer in het water? Maak daar het wegdek heel of steviger.';
+    zegHulp('hulp-wijst', zin, 6); meld('Pas je brug aan. ' + zin);
+    toon('spel'); toonMat();
+  }
+
   /* Hoogte van de weg op plek x, en welke staaf (met welk deel) het voertuig draagt. */
   function wegOp(x) {
     const L = S.L;
@@ -180,7 +213,7 @@
     if (!S.golf.length && !S.auto.length && S.fase === 'verkeer') klaar(true);
   }
   function plons(a) {
-    S.levens--; S.verloren++;
+    S.levens--; S.verloren++; SH.klank('bijna');
     zweef('Plons! ' + a.V.naam + ' in het water', a.x, WATER - 30, '#ff8a8a');
     spat(a.x, a.V.last);
     if (S.levens <= 0) gameOver();
@@ -210,7 +243,7 @@
     banier = Math.max(0, banier - dt);
     S.t += dt;
     if (S.fase === 'bouw') {
-      S.bouwklok -= dt;
+      if (S.klokLoopt) S.bouwklok -= dt;
       if (S.bouwklok <= 0) startVerkeer();
     } else if (S.fase === 'verkeer') {
       const sub = 10, h = dt / sub;
@@ -221,6 +254,8 @@
         const gebroken = F.stap(S.w, h);
         for (const s of gebroken) {
           const mx = (s.a.x + s.b.x) / 2, my = (s.a.y + s.b.y) / 2;
+          if (!S.eersteBreuk && s.snapIdx != null) S.eersteBreuk = { idx: s.snapIdx, trek: s.F > 0 };
+          SH.klank('fout');
           zweef(s.F > 0 ? 'Gebroken op trek!' : 'Geknikt op druk!', mx, my - 10, s.F > 0 ? '#60a5fa' : '#ff6b6b');
           breuk(s, mx, my);
           zegHulp('hulp-schrik', s.F > 0 ? 'Die staaf is uitgerekt tot hij brak: te veel trek!' : 'Die staaf is geknikt: te veel druk!', 3);
@@ -272,7 +307,7 @@
     // gloed onder staven die bijna breken (blauw = trek, rood = druk)
     // De gloed volgt de belasting met wat vertraging, zodat een trillende brug niet gaat flikkeren.
     for (const s of S.w.staven) {
-      const doel = S.fase === 'bouw' || s.kapot ? 0 : Math.max(0, Math.min(1, ((s.belast || 0) - 0.6) / 0.4));
+      const doel = S.fase !== 'verkeer' || s.kapot ? 0 : Math.max(0, Math.min(1, ((s.belast || 0) - 0.6) / 0.4));
       const v = s.gloedV || 0; s.gloedV = v + (doel - v) * Math.min(1, (dt || 0) * (doel > v ? 5 : 1.2));
       if (doel > 0) s.gloedTeken = s.F > 0 ? '#3c8cff' : '#ff4646';
     }
@@ -299,10 +334,25 @@
         g.fillText((s.F > 0 ? 'T ' : 'D ') + Math.round(s.belast * 100) + '%', (s.a.x + s.b.x) / 2, (s.a.y + s.b.y) / 2 - 6);
       }
     }
+    // de balk die bij de vorige poging als eerste brak
+    if (S.markeer && S.w.staven.includes(S.markeer.staaf) && S.fase === 'bouw') {
+      const st = S.markeer.staaf, kl = S.markeer.trek ? '#60a5fa' : '#ff6b6b', mx = (st.a.x + st.b.x) / 2, my = (st.a.y + st.b.y) / 2;
+      const puls = SH.minderBeweging() ? 1 : 0.75 + 0.25 * Math.sin(S.t * 5);
+      g.save(); g.globalAlpha = puls; g.strokeStyle = kl; g.lineWidth = F.MAT[st.mat].dik + 10; g.lineCap = 'round'; g.setLineDash([10, 8]);
+      g.beginPath(); g.moveTo(st.a.x, st.a.y); g.lineTo(st.b.x, st.b.y); g.stroke(); g.restore();
+      g.font = '700 15px "Atkinson Hyperlegible", sans-serif'; g.textAlign = 'center'; g.lineWidth = 4; g.strokeStyle = 'rgba(7,6,15,.9)';
+      const t = S.markeer.trek ? 'brak hier: te veel trek' : 'knikte hier: te veel druk';
+      g.strokeText(t, mx, my - 16); g.fillStyle = kl; g.fillText(t, mx, my - 16);
+    }
     // knopen
     for (const n of S.w.knopen) {
       if (modern) {
-        if (n.vast && S.ankers.includes(n)) { M.blok(g, n.x - 9, n.y - 9, 18, 18, '#8d97a8', 3); M.bol(g, n.x, n.y, 4, '#dfe5ee'); }
+        if (n.vast && S.ankers.includes(n)) {
+          const los = S.fase === 'bouw' && !S.w.staven.some(st => st.a === n || st.b === n);
+          if (los) { const a = SH.minderBeweging() ? 0.6 : 0.45 + 0.25 * Math.sin(S.t * 3); M.gloed(g, n.x, n.y, 26, '#ffe14d', a); }
+          g.fillStyle = '#07060f'; g.fillRect(n.x - 11, n.y - 11, 22, 22);
+          M.blok(g, n.x - 9, n.y - 9, 18, 18, '#ffd23f', 3); M.bol(g, n.x, n.y, 4, '#5a4300');
+        }
         else { g.fillStyle = '#2a0d0d'; g.beginPath(); g.arc(n.x, n.y, 7, 0, 7); g.fill(); M.bol(g, n.x, n.y, 5.5, '#e2332f'); }
         continue;
       }
@@ -430,9 +480,9 @@
     for (let x = -40; x < W + 40; x += 28) { g.fillStyle = '#ffd23f'; g.beginPath(); g.moveTo(x, y + h); g.lineTo(x + 14, y + h); g.lineTo(x + 14 + h, y); g.lineTo(x + h, y); g.fill(); }
     g.restore();
     g.textAlign = 'center'; g.fillStyle = '#ffd23f'; g.font = '22px "Press Start 2P", monospace';
-    g.fillText('LEVEL ' + (S.i + 1) + ': ' + S.L.naam.toUpperCase(), W / 2, y + 52);
+    g.fillText((S.i < 0 ? 'PROEFKLUS' : 'LEVEL ' + (S.i + 1)) + ': ' + S.L.naam.toUpperCase(), W / 2, y + 52);
     g.font = '700 16px "Atkinson Hyperlegible", sans-serif'; g.fillStyle = '#ecf3ff';
-    g.fillText('Budget € ' + S.geld + (isFinite(S.bouwklok) ? ' · bouwtijd ' + Math.ceil(S.bouwklok) + ' s' : ''), W / 2, y + 76);
+    g.fillText('Budget € ' + S.geld + (isFinite(S.bouwklok) ? ' · bouwtijd ' + Math.ceil(S.bouwklok) + ' s, start bij je eerste balk' : ' · geen klok'), W / 2, y + 76);
     g.restore();
   }
   function tekenWater() {
@@ -479,8 +529,15 @@
   function tekenVoorbeeld(van, x, y) {
     let naar = knoopBij(x, y); const nx = naar ? naar.x : snap(x), ny = naar ? naar.y : snap(y);
     const L = Math.hypot(nx - van.x, ny - van.y), ok = L <= F.MAT[mat].max + 0.5;
-    g.strokeStyle = ok ? 'rgba(255,255,255,.8)' : 'rgba(255,90,90,.9)'; g.lineWidth = F.MAT[mat].dik; g.setLineDash([8, 6]);
+    // donkere rand onder de stippellijn: leesbaar op elk decor
+    g.strokeStyle = 'rgba(7,6,15,.85)'; g.lineWidth = F.MAT[mat].dik + 4; g.lineCap = 'round';
+    g.beginPath(); g.moveTo(van.x, van.y); g.lineTo(nx, ny); g.stroke();
+    g.strokeStyle = ok ? '#ffffff' : '#ff6b6b'; g.lineWidth = F.MAT[mat].dik; g.setLineDash([8, 6]);
     g.beginPath(); g.moveTo(van.x, van.y); g.lineTo(nx, ny); g.stroke(); g.setLineDash([]);
+    g.fillStyle = '#07060f'; g.beginPath(); g.arc(nx, ny, 8, 0, 7); g.fill();
+    g.strokeStyle = ok ? '#ffe14d' : '#ff6b6b'; g.lineWidth = 3; g.beginPath(); g.arc(nx, ny, 7, 0, 7); g.stroke();
+    g.font = '700 14px "Share Tech Mono", monospace'; g.textAlign = 'center'; g.lineWidth = 4; g.strokeStyle = 'rgba(7,6,15,.9)';
+    g.strokeText(ok ? '€ ' + prijs(mat, L) : 'te lang', nx, ny - 14);
     g.font = '700 14px "Share Tech Mono", monospace'; g.textAlign = 'center'; g.fillStyle = ok ? '#ffe14d' : '#ff8a8a';
     g.fillText(ok ? '€ ' + prijs(mat, L) : 'te lang', nx, ny - 14);
   }
@@ -531,7 +588,7 @@
     g.textAlign = 'right';
     if (S.fase === 'bouw') {
       g.fillStyle = '#3ee8ff';
-      g.fillText(isFinite(S.bouwklok) ? 'BOUWEN ' + Math.ceil(S.bouwklok) + ' s' : 'BOUWEN', W - 12, 26);
+      g.fillText(isFinite(S.bouwklok) ? 'BOUWEN ' + Math.ceil(S.bouwklok) + ' s' + (S.klokLoopt ? '' : ' ⏸') : 'BOUWEN', W - 12, 26);
     } else { g.fillStyle = '#ff9b3d'; g.fillText('VERKEER', W - 12, 26); }
   }
 
@@ -541,26 +598,32 @@
     S.fase = 'einde';
     const gehaald = S.levens > 0;
     const sterren = !gehaald ? 0 : S.rustig ? 1 : 1 + (S.verloren === 0 ? 1 : 0) + (S.geld >= S.L.budget * 0.3 ? 1 : 0);
-    if (gehaald) {
+    if (gehaald && S.i < 0) { vg.proefKlaar = true; if (vg.level < 0) vg.level = 0; bewaarVg(); }
+    else if (gehaald) {
       vg.sterren[S.i] = Math.max(vg.sterren[S.i] || 0, sterren);
       vg.open = Math.max(vg.open, Math.min(D.levels.length, S.i + 2)); bewaarVg();
     }
     // het extra startgeld van de rustige stand telt niet mee voor de score
     const score = gehaald ? S.over * 100 + Math.max(0, S.geld - (S.budget - S.L.budget)) + sterren * 500 : 0;
     $('eindTitel').textContent = gehaald ? 'DE BRUG HOUDT!' : 'INGESTORT';
-    $('eindSterren').textContent = '★'.repeat(sterren) + '☆'.repeat(3 - sterren);
+    $('eindSterren').textContent = S.i < 0 ? '' : '★'.repeat(sterren) + '☆'.repeat(3 - sterren);
+    const eb = S.eersteBreuk;
     $('eindTekst').textContent = gehaald
-      ? `${S.over} voertuigen kwamen over, ${S.verloren} in het water. Je houdt € ${S.geld} over. Score: ${score}.`
-      : `Drie voertuigen in het water. Kijk welke staven rood (druk) of blauw (trek) kleurden, en versterk ze.`;
-    $('eindOpname').textContent = S.rustig ? 'Rustige stand: maximaal 1 ster. Kies Normaal voor 3 sterren.' : 'Sterren: level gehaald · niemand in het water · minstens 30 % van het budget over.';
+      ? `${S.over} voertuigen kwamen over, ${S.verloren} in het water. Je houdt € ${S.geld} over.` + (S.i < 0 ? ` Gelukt${S.pogingen > 1 ? ' in ' + S.pogingen + ' pogingen' : ' in één keer'}!` : ` Score: ${score}.`)
+      : `Drie voertuigen in het water.` + (eb ? (eb.trek ? ' Eén balk brak als eerste op trek.' : ' Eén balk knikte als eerste op druk.') : '') + ' Je brug staat nog klaar: pas hem aan en test opnieuw.';
+    $('eindOpname').textContent = S.i < 0 ? 'Tip: een driehoek kan niet scheef worden geduwd. Daarom zijn schoren zo sterk.'
+      : S.rustig ? 'Rustige stand: maximaal 1 ster. Kies Normaal voor 3 sterren.' : 'Sterren: level gehaald · niemand in het water · minstens 30 % van het budget over.';
     $('volgende').hidden = !(gehaald && S.i + 1 < D.levels.length);
+    $('aanpassen').hidden = !(S.snap && (!gehaald || S.verloren > 0));
+    $('aanpassen').classList.toggle('groot', !gehaald);
     S.eindScore = score;
-    $('eindRecord').hidden = !(gehaald && SH.isRecord('brug-onder-vuur', score));
+    $('eindRecord').hidden = !(gehaald && S.i >= 0 && SH.isRecord('brug-onder-vuur', score));
+    SH.klank(gehaald ? 'goed' : 'fout');
     $('bewaar').disabled = false; $('letters').value = '';
     toon('eind'); meld($('eindTitel').textContent + '. ' + $('eindTekst').textContent);
   }
   function gameOver() {
-    if (!S.herkansing && VRAGEN.length) return stelVraag();
+    if (!S.herkansing && vg.vragen && VRAGEN.length) return stelVraag();
     klaar();
   }
   function stelVraag() {
@@ -600,7 +663,10 @@
   function vulMenu() {
     M.lookKnoppen();
     const box = $('levelknoppen');
-    box.innerHTML = D.levels.map((L, i) => `<button class="keuze" data-level="${i}" aria-pressed="${i === vg.level}" ${i >= vg.open ? 'disabled' : ''}>${i + 1}. ${L.naam} ${'★'.repeat(vg.sterren[i] || 0)}${i >= vg.open ? ' 🔒' : ''}</button>`).join('');
+    box.innerHTML = `<button class="keuze" data-level="-1" aria-pressed="${vg.level < 0}">Proefklus: ${D.proef.naam}${vg.proefKlaar ? ' ✓' : ''}</button>` +
+      D.levels.map((L, i) => `<button class="keuze" data-level="${i}" aria-pressed="${i === vg.level}" ${i >= vg.open ? 'disabled' : ''}>${i + 1}. ${L.naam} ${'★'.repeat(vg.sterren[i] || 0)}${i >= vg.open ? ' 🔒' : ''}</button>`).join('');
+    $('speelWat').textContent = vg.level < 0 ? 'Proefklus: één kleine brug, zonder klok.' : 'Level ' + (vg.level + 1) + ': ' + lvl(vg.level).naam + '.';
+    $('vragenAan').setAttribute('aria-pressed', String(vg.vragen));
     box.querySelectorAll('[data-level]').forEach(b => b.onclick = () => { vg.level = +b.dataset.level; bewaarVg(); vulMenu(); });
     document.querySelectorAll('[data-stand]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.stand === vg.stand)));
     const r = SH.ranglijst('brug-onder-vuur');
@@ -613,6 +679,7 @@
     document.querySelectorAll('.mat').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mat === mat)));
     $('knopSloop').setAttribute('aria-pressed', String(sloop)); $('knopKracht').setAttribute('aria-pressed', String(krachten));
     $('knopStart').disabled = !S || S.fase !== 'bouw'; $('knopTerug').disabled = !S || S.fase !== 'bouw';
+    $('knopStart').hidden = !!(S && S.fase === 'verkeer' && S.snap); $('knopAanpassen').hidden = !(S && S.fase === 'verkeer' && S.snap);
   }
 
   /* ---------- invoer ---------- */
@@ -643,6 +710,7 @@
       if (k === 'Delete' || k === 'Backspace') sloopBij(cursor.x, cursor.y);
       if ('1234'.includes(k) && k.length === 1) { mat = ['weg', 'hout', 'staal', 'kabel'][+k - 1]; sloop = false; toonMat(); }
       if (k === ' ') { e.preventDefault(); startVerkeer(); toonMat(); }
+      if ((k === 'z' || k === 'Z') && !e.altKey) { e.preventDefault(); ongedaan(); }
     }
     if (k === 'p' || k === 'P') pauze();
   });
@@ -653,6 +721,11 @@
   $('knopKracht').onclick = () => { krachten = !krachten; toonMat(); };
   $('knopTerug').onclick = () => { ongedaan(); };
   $('knopStart').onclick = () => { startVerkeer(); toonMat(); };
+  $('knopAanpassen').onclick = pasAan;
+  $('aanpassen').onclick = pasAan;
+  $('vragenAan').onclick = () => { vg.vragen = !vg.vragen; bewaarVg(); vulMenu(); };
+  SH.geluidKnop($('geluid'));
+  $('speel').onclick = () => start(vg.level);
   $('knopPauze').onclick = pauze;
   $('verder').onclick = pauze;
   $('stoppen').onclick = () => { S = null; vulMenu(); toon('menu'); };
@@ -679,4 +752,5 @@
   SH.draaiScherm();
   pas(); vulMenu(); toon('menu');
   requestAnimationFrame(lus);
+  if (TEST) window.__BR = { S: () => S, leg: (a, x, y, m) => { mat = m || mat; leg(a, x, y); }, startVerkeer, pasAan, start, vg };
 })();

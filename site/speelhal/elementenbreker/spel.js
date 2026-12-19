@@ -9,7 +9,7 @@
   const c = document.getElementById('c'), g = c.getContext('2d');
   const $ = id => document.getElementById(id);
   const OPSLAG = 'elementenbreker_voortgang';
-  const vg = Object.assign({ level: 0, open: 1, sterren: {}, rustig: false }, SH.lees(OPSLAG, {}));
+  const vg = Object.assign({ level: 0, open: 1, sterren: {}, rustig: false, vragen: false }, SH.lees(OPSLAG, {}));
   const bewaarVg = () => SH.bewaar(OPSLAG, vg);
   const TEST = location.hash === '#test';
   const zacht = () => SH.minderBeweging();
@@ -63,7 +63,16 @@
     g.font = '700 9px ' + LETTER; g.textAlign = 'left';
     g.fillText(st.e.z, st.x + 3, st.y + 7); g.textAlign = 'center';
     if (st.max > 1) for (let k = 0; k < st.hp; k++) g.fillRect(st.x + st.w - 6 - k * 5, st.y + 4, 3, 3);
+    if (st.max > 1 && st.hp < st.max) barst(st);
     g.globalAlpha = 1;
+  }
+  /* Barsten: hoe vaker geraakt, hoe meer scheuren (ook zonder kleur te zien). */
+  function barst(st) {
+    const n = st.max - st.hp, x = st.x, y = st.y, w = st.w, h = st.h;
+    g.save(); g.strokeStyle = 'rgba(11,10,30,.85)'; g.lineWidth = 2; g.lineJoin = 'bevel';
+    g.beginPath(); g.moveTo(x + w * 0.5, y); g.lineTo(x + w * 0.42, y + h * 0.4); g.lineTo(x + w * 0.58, y + h * 0.62); g.lineTo(x + w * 0.48, y + h); g.stroke();
+    if (n > 1) { g.beginPath(); g.moveTo(x, y + h * 0.3); g.lineTo(x + w * 0.42, y + h * 0.4); g.lineTo(x + w * 0.2, y + h * 0.85); g.stroke(); g.beginPath(); g.moveTo(x + w, y + h * 0.55); g.lineTo(x + w * 0.58, y + h * 0.62); g.stroke(); }
+    g.restore();
   }
   function elementKaartje() {   // kaartje van het laatst gebroken element (in het lege vak van periode 1)
     if (!S.laatste) return;
@@ -88,13 +97,13 @@
   /* ---------- 1. Periodiek systeem ---------- */
   const L_PS = {
     naam: 'Periodiek systeem', snel: 360, tijd: 180, raster: true,
-    uitleg: 'Breek alle elementen van periode 1 tot en met 5 weg. Kleur = soort element. Edelgassen zijn hard: drie keer raken.',
-    regel: ['Edelgassen zijn hard', 'Edelgassen reageren bijna nergens mee. Raak ze drie keer.'],
+    uitleg: 'Breek alle elementen van periode 1 tot en met 5 weg. Kleur = soort element. Spelregel: een edelgasblok kost drie treffers.',
+    regel: ['Spelregel: edelgasblokken', 'Een edelgasblok kost drie treffers. Zo laat het spel zien dat edelgassen bijna nergens mee reageren.'],
     bouw: () => EL.map(e => elementSteen(e, e.soort === 'edelgas' ? 3 : 1)),
     tekenSteen: st => tekenElement(st, false),
     deuk(st) {
-      zweef(`${st.e.sym}: edelgas, reageert bijna niet (${st.hp})`, st.x + st.w / 2, st.y + st.h + 14, SOORT.edelgas.kleur, 14);
-      kaart('edelgas', 'Edelgas', 'Edelgassen hebben een volle buitenste schil. Ze reageren bijna niet. Nog ' + st.hp + ' keer raken.', SOORT.edelgas.kleur);
+      zweef(`${st.e.sym}: edelgasblok, nog ${st.hp}`, st.x + st.w / 2, st.y + st.h + 14, SOORT.edelgas.kleur, 14);
+      kaart('edelgas', 'Edelgasblok', 'Spelregel: een edelgasblok kost meer treffers. Edelgassen hebben een volle buitenste schil en reageren bijna niet. Nog ' + st.hp + ' keer raken.', SOORT.edelgas.kleur);
     },
     weg(st) {
       const e = st.e, so = SOORT[e.soort];
@@ -590,29 +599,79 @@
 
   const LEVELS = [L_PS, L_ATOOM, L_ION, L_MOL, L_GROEP, L_METAAL, L_KOLF];
 
+  /* ================= ARCADE: korte velden achter elkaar =================
+     SPEEL start hier. Score en levens lopen door, er komt geen uitlegkaart en geen vraag tussendoor.
+     Veld 1 is klein en vergevingsgezind; veld 2 vraagt een andere route (een schild dat heen en weer schuift).
+     Daarna begint het opnieuw, steeds iets sneller. */
+  const edelgasWeg = st => zweef(`${st.e.sym} · ${st.e.naam}`, st.x + st.w / 2, st.y + st.h / 2, st.kleur, 15);
+  const A_KLEIN = {
+    naam: 'Periode 1 t/m 3', snel: 290,
+    uitleg: 'Breek alle blokken. Raak je meerdere blokken zonder dat de bal je batje raakt? Dan stijgt je combo.',
+    tip: 'Spelregel: een roze edelgasblok kost twee treffers.',
+    bouw: () => EL.filter(e => e.z <= 18).map(e => { const st = elementSteen(e, e.soort === 'edelgas' ? 2 : 1); st.y += 76; return st; }),
+    tekenSteen: st => tekenElement(st, false),
+    deuk: st => zweef(`${st.e.sym}: edelgasblok, nog ${st.hp}`, st.x + st.w / 2, st.y + st.h + 14, SOORT.edelgas.kleur, 14),
+    weg: edelgasWeg, kapKans: 0.16, kansen: { D: 0, L: 1 }
+  };
+  const A_SCHILD = {
+    naam: 'Periode 4 + schild', snel: 310,
+    uitleg: 'Het grijze schild schuift heen en weer en breekt niet. Kaats de bal er langs, door het gat.',
+    tip: 'Mik met de rand van je batje: daar kaatst de bal schuiner.',
+    bouw: () => {
+      const rij = EL.filter(e => e.z >= 19 && e.z <= 36).map(e => { const st = elementSteen(e, e.soort === 'edelgas' ? 2 : 1); st.y = 120; return st; });
+      const boven = EL.filter(e => e.z >= 3 && e.z <= 10).map(e => { const st = elementSteen(e, e.soort === 'edelgas' ? 2 : 1); st.y = 86; return st; });
+      const schild = steen({ soort: 'schild', telt: false, hp: 1e9, x: VX + 330, y: 280, w: 240, h: 18, kleur: '#7c86a3', tekst: 'SCHILD', px: 12, tekstKleur: '#0b0a1e' });
+      return rij.concat(boven, [schild]);
+    },
+    tekenSteen: st => (st.soort === 'element' ? tekenElement(st, false) : false),
+    raak: st => st.soort !== 'schild',
+    deuk: st => { if (st.soort === 'element') zweef(`${st.e.sym}: edelgasblok, nog ${st.hp}`, st.x + st.w / 2, st.y + st.h + 14, SOORT.edelgas.kleur, 14); },
+    weg: edelgasWeg,
+    update(dt) {
+      const sch = S.stenen.find(s => s.soort === 'schild'); if (!sch) return;
+      const v = 90 * S.tempo, links = VX + 20, rechts = VX + 900 - 20 - sch.w;
+      sch.x += (sch.richting || 1) * v * dt;
+      if (sch.x < links) { sch.x = links; sch.richting = 1; } if (sch.x > rechts) { sch.x = rechts; sch.richting = -1; }
+    },
+    kapKans: 0.2, kansen: { D: 0 }
+  };
+  const ARCADE = [A_KLEIN, A_SCHILD];
+
   let S = null, fase = 'menu';
   const deel = new M.Deeltjes(), schud = new M.Schud();
 
-  function nieuwLevel(i) {
-    const L = LEVELS[i];
-    S = { i, L, t: 0, score: 0, levens: 3, stenen: [], ballen: [], caps: [], lasers: [], tekst: [], x: {}, bat: { x: W / 2, w: vg.rustig ? 150 : 110, doel: W / 2 },
+  function nieuwLevel(i, run) {
+    const L = run ? ARCADE[i % ARCADE.length] : LEVELS[i];
+    S = { i, L, t: 0, score: run ? run.score : 0, levens: run ? run.levens : 3, arcade: !!run, ronde: run ? run.ronde : 1, velden: run ? run.velden : 0,
+      tempo: run ? 1 + 0.12 * (run.ronde - 1) : 1, beste: run ? run.beste || 0 : 0, ringen: [], stenen: [], ballen: [], caps: [], lasers: [], tekst: [], x: {}, bat: { x: W / 2, w: vg.rustig ? 150 : 110, doel: W / 2 },
       macht: { plak: 0, laser: 0, breed: 0, koel: 0 }, groepKlaar: new Set(), klaar: false, verloren: false, herkansing: false,
       laatste: null, doorbraak: false, kogelKlok: 0, combo: 0, kaart: null, kaartGezien: {} };
     S.stenen = L.bouw();
     S.totaal = over();
     nieuweBal(true);
-    info(L.naam, L.uitleg, L.tip || 'Spatie of LANCEER om de bal weg te schieten. Mik met de plek waar de bal je batje raakt.');
+    info(run ? 'Veld ' + (S.velden + 1) + ': ' + L.naam : L.naam, L.uitleg, L.tip || 'Spatie of LANCEER om de bal weg te schieten. Mik met de plek waar de bal je batje raakt.');
     if (L.start) L.start();
     if (L.regel) kaart('regel', L.regel[0], L.regel[1], '#ffe14d');
+  }
+  function startArcade() {
+    SH.groot(); nieuwLevel(0, { score: 0, levens: 3, ronde: 1, velden: 0 }); toon('spel'); SH.klank('start');
+  }
+  function volgendVeld() {
+    if (!S || !S.arcade) return;
+    if (fase !== 'spel') { setTimeout(volgendVeld, 300); return; }
+    const velden = S.velden + 1, i = S.i + 1, ronde = 1 + Math.floor(i / ARCADE.length);
+    nieuwLevel(i, { score: S.score, levens: S.levens, ronde, velden, beste: S.beste });
+    if (ronde > 1 && i % ARCADE.length === 0) zweef('RONDE ' + ronde + ': SNELLER!', W / 2, 330, '#ffe14d', 26);
   }
   function nieuweBal(vast) {
     S.ballen = [{ x: S.bat.x, y: 488, vx: 0, vy: 0, vast: vast ? 0 : null, spoor: [] }];
   }
-  const snelheid = () => (vg.rustig ? 260 : S.L.snel + Math.min(140, S.t * 1.2)) * (S.macht.koel > 0 ? 0.65 : 1);
+  const snelheid = () => (vg.rustig ? 260 : S.L.snel + Math.min(140, S.t * 1.2)) * (S.tempo || 1) * (S.macht.koel > 0 ? 0.65 : 1);
   const over = () => S.stenen.filter(s => !s.weg && s.telt).length;
 
   /* ---------- uitlegkaartje bij een speciale gebeurtenis ---------- */
   function kaart(sleutel, titel, tekstK, kleur, slot) {
+    if (S.arcade) { $('melding').textContent = titel + '. ' + tekstK; return; }
     const nu = S.t, vorige = S.kaartGezien[sleutel];
     if (vorige != null && nu - vorige < 8) return;
     S.kaartGezien[sleutel] = nu;
@@ -644,7 +703,7 @@
   function actie() {
     if (!S || fase !== 'spel') return;
     const vast = S.ballen.filter(b => b.vast != null);
-    if (vast.length) { vast.forEach(b => { const a = -Math.PI / 2 + b.vast / (S.bat.w / 2) * 0.9 + (b.vast === 0 ? 0.25 : 0); b.vx = Math.cos(a); b.vy = Math.sin(a); b.vast = null; }); return; }
+    if (vast.length) { SH.klank('tik'); vast.forEach(b => { const a = -Math.PI / 2 + b.vast / (S.bat.w / 2) * 0.9 + (b.vast === 0 ? 0.25 : 0); b.vx = Math.cos(a); b.vy = Math.sin(a); b.vast = null; }); return; }
     if (S.macht.laser > 0 && S.kogelKlok <= 0) {
       S.lasers.push({ x: S.bat.x - S.bat.w / 2 + 10, y: 492 }, { x: S.bat.x + S.bat.w / 2 - 10, y: 492 }); S.kogelKlok = 0.28;
     }
@@ -692,17 +751,22 @@
   /* ---------- botsen ---------- */
   function raak(st, b, laser) {
     const L = S.L;
+    const mx = st.x + st.w / 2, my = st.y + st.h / 2;
     if (L.raak && L.raak(st, !!laser, b) === false) {
-      st.flits = 0.12; deel.knal(st.x + st.w / 2, st.y + st.h / 2, '#ffffff', 4, 70, 0.25, 2); return;
+      st.flits = 0.12; deel.knal(mx, my, '#ffffff', 4, 70, 0.25, 2); SH.klank('bijna'); return;
     }
     st.hp--; st.flits = 0.25;
+    S.ringen.push({ x: mx, y: my, r: 6, t: 0.35, kleur: st.hp > 0 ? '#ffffff' : st.kleur });
     if (st.hp > 0) {
       if (L.deuk) L.deuk(st);
-      deel.knal(st.x + st.w / 2, st.y + st.h / 2, '#ffffff', 6, 90, 0.3, 2);
+      deel.knal(mx, my, '#ffffff', 6, 90, 0.3, 2); SH.klank('raak', 0);
       S.score += 20; return;
     }
     st.weg = true; S.combo++;
+    S.beste = Math.max(S.beste, S.combo);
     S.score = Math.max(0, S.score + 50 + 10 * Math.min(10, S.combo) + (st.bonus || 0));
+    SH.klank('raak', Math.min(12, S.combo) * 2);
+    if (S.combo >= 2) zweef('COMBO ×' + S.combo, mx, my - 22, S.combo >= 5 ? '#ffe14d' : '#5dff8f', S.combo >= 5 ? 20 : 17);
     deel.knal(st.x + st.w / 2, st.y + st.h / 2, st.kleur, 18, 200, 0.7, 3, 120);
     schud.start(3, 0.12);
     if (st.naam && st.soort !== 'element') zweef(st.naam, st.x + st.w / 2, st.y + st.h / 2, st.kleur, 15);
@@ -760,7 +824,7 @@
         if (b.vy > 0 && b.y + r >= 492 && b.y + r <= 506 && Math.abs(b.x - bat.x) <= bat.w / 2 + r) {
           const rel = Math.max(-1, Math.min(1, (b.x - bat.x) / (bat.w / 2)));
           const a = -Math.PI / 2 + rel * 1.05;
-          b.vx = Math.cos(a); b.vy = Math.sin(a); b.y = 492 - r; S.combo = 0;
+          b.vx = Math.cos(a); b.vy = Math.sin(a); b.y = 492 - r; S.combo = 0; SH.klank('tik');
           deel.knal(b.x, 494, '#ecf3ff', 5, 80, 0.3, 2);
           if (S.macht.plak > 0) { b.vast = b.x - bat.x; break; }
         }
@@ -794,11 +858,12 @@
     S.lasers = S.lasers.filter(l => !l.weg && l.y > 40);
     for (const s of S.stenen) { s.flits = Math.max(0, s.flits - dt); s.groei = Math.max(0, s.groei - dt); }
     if (S.laatste) { S.laatste.t -= dt; if (S.laatste.t <= 0) S.laatste = null; }
+    S.ringen.forEach(rg => { rg.t -= dt; rg.r += 160 * dt; }); S.ringen = S.ringen.filter(rg => rg.t > 0);
     if (S.kaart) { S.kaart.t -= dt; if (S.kaart.t <= 0) S.kaart = null; }
     S.tekst.forEach(t => { t.t -= dt; t.y -= 18 * dt; }); S.tekst = S.tekst.filter(t => t.t > 0);
   }
   function balKwijt() {
-    S.levens--; schud.start(8, 0.35);
+    S.levens--; schud.start(8, 0.35); SH.klank('fout'); S.combo = 0;
     deel.knal(S.bat.x, 500, '#ff5a6e', 30, 220, 0.8, 3);
     S.macht = { plak: 0, laser: 0, breed: 0, koel: 0 }; S.caps = []; S.lasers = [];
     if (S.levens <= 0) return gameOver();
@@ -867,6 +932,14 @@
       M.bol(g, b.x, b.y, 8, '#e9f6ff');
     }
     deel.teken(g);
+    // trefferring: laat zien wáár je raakte (ook zonder geluid of kleur)
+    for (const rg of S.ringen) { g.globalAlpha = Math.max(0, rg.t / 0.35); g.strokeStyle = rg.kleur; g.lineWidth = 3; g.beginPath(); g.arc(rg.x, rg.y, rg.r, 0, 7); g.stroke(); }
+    g.globalAlpha = 1;
+    // eerste actie: zeg wat je moet doen zolang de bal op het batje ligt
+    if (S.ballen.some(b => b.vast != null) && !S.macht.plak) {
+      const a = zacht() ? 1 : 0.7 + 0.3 * Math.sin(S.t * 4);
+      g.globalAlpha = a; tekst('TIK OF SPATIE: LANCEER', S.bat.x, 468, '#ffe14d', 16); g.globalAlpha = 1;
+    }
     // zwevende teksten
     for (const t of S.tekst) { g.globalAlpha = Math.min(1, t.t * 1.5); tekst(t.tekst, Math.max(120, Math.min(W - 120, t.x)), t.y, t.kleur, t.px); }
     g.globalAlpha = 1;
@@ -875,8 +948,10 @@
     g.restore();
     // balk bovenin
     g.fillStyle = 'rgba(7,6,15,.92)'; g.fillRect(0, 0, W, 40);
-    g.textAlign = 'left'; g.font = '12px "Press Start 2P", monospace'; g.fillStyle = '#ffe14d'; g.fillText((S.i + 1) + '. ' + S.L.naam.toUpperCase().replace('EINDBAAS: ', ''), 12, 26);
+    g.textAlign = 'left'; g.font = '12px "Press Start 2P", monospace'; g.fillStyle = '#ffe14d';
+    g.fillText(S.arcade ? 'VELD ' + (S.velden + 1) + ' ' + S.L.naam.toUpperCase() : (S.i + 1) + '. ' + S.L.naam.toUpperCase().replace('EINDBAAS: ', ''), 12, 26);
     g.fillStyle = '#ecf3ff'; g.fillText(String(S.score).padStart(6, '0'), 360, 26);
+    if (S.combo >= 2) { g.fillStyle = '#5dff8f'; g.fillText('×' + S.combo, 440, 26); }
     g.fillStyle = '#ff6b9a'; g.fillText('♥ ' + S.levens, 500, 26);
     const actief = [['U', 'breed'], ['P', 'plak'], ['L', 'laser'], ['A', 'koel']].filter(([, k]) => S.macht[k] > 0).map(([l, k]) => l + Math.ceil(S.macht[k]));
     g.textAlign = 'right'; g.fillStyle = '#5dff8f'; g.font = '700 16px ' + LETTER;
@@ -892,6 +967,14 @@
   function levelKlaar(viaDeur) {
     if (S.klaar) return;
     S.klaar = true;
+    if (S.arcade) {
+      const bonus = 500 + 100 * S.levens; S.score += bonus; SH.klank('goed');
+      zweef('VELD GEHAALD! +' + bonus, W / 2, 300, '#5dff8f', 26);
+      deel.knal(W / 2, 300, '#5dff8f', 50, 320, 1.2, 4);
+      $('melding').textContent = 'Veld gehaald. Bonus ' + bonus + '. Score ' + S.score + '.';
+      const dit = S; setTimeout(() => { if (S === dit) volgendVeld(); }, 1400);
+      return;
+    }
     const L = S.L, sterren = vg.rustig ? 1 : 1 + (S.levens >= 3 ? 1 : 0) + (S.t < L.tijd ? 1 : 0);
     vg.sterren[S.i] = Math.max(vg.sterren[S.i] || 0, sterren); vg.open = Math.max(vg.open, Math.min(LEVELS.length, S.i + 2)); bewaarVg();
     const laatste = S.i + 1 >= LEVELS.length;
@@ -899,17 +982,25 @@
       `Klaar in ${Math.round(S.t)} s. Score: ${S.score}. ` + (L.eind && !viaDeur ? L.eind() : '') + (laatste ? ' Je hebt alle levels gehaald!' : ''), sterren, true);
   }
   function gameOver() {
-    if (!S.herkansing && VRAGEN.length) return stelVraag();
+    if (S.arcade) {
+      S.klaar = true; const vorige = SH.ranglijst('elementenbreker')[0];
+      const beter = !vorige || S.score > vorige.score;
+      return eind('GAME OVER', `Je haalde ${S.velden} ${S.velden === 1 ? 'veld' : 'velden'}. Score: ${S.score}. Langste combo: ${S.beste}.` +
+        (vorige ? (beter ? ' Dat is je beste score op dit apparaat!' : ` Beste op dit apparaat: ${vorige.score}.`) : ''), 0, false);
+    }
+    if (!S.herkansing && vg.vragen && VRAGEN.length) return stelVraag();
     S.klaar = true; eind('GAME OVER', `${S.L.rest ? S.L.rest() : 'Nog ' + over() + ' stenen over.'} Score: ${S.score}.`, 0, false);
   }
   function eind(titel, tekstE, sterren, gehaald) {
     $('eindTitel').textContent = titel; $('eindTekst').textContent = tekstE;
-    $('eindSterren').textContent = '★'.repeat(sterren) + '☆'.repeat(3 - sterren);
-    $('eindOpname').textContent = `Sterren: gehaald · nog minstens 3 levens · binnen ${minuten(S.L.tijd)}.` + (vg.rustig ? ' Rustige instap: maximaal 1 ster.' : '');
+    $('eindSterren').textContent = S.arcade ? '' : '★'.repeat(sterren) + '☆'.repeat(3 - sterren);
+    $('eindOpname').textContent = S.arcade ? 'Tip: raak blokken achter elkaar zonder dat de bal je batje raakt. Zo groeit je combo, en je score.'
+      : `Sterren: gehaald · nog minstens 3 levens · binnen ${minuten(S.L.tijd)}.` + (vg.rustig ? ' Rustige instap: maximaal 1 ster.' : '');
     $('volgende').hidden = !(gehaald && S.i + 1 < LEVELS.length);
     S.eindScore = S.score; $('eindRecord').hidden = !(S.score > 0 && SH.isRecord('elementenbreker', S.score));
     $('bewaar').disabled = false; $('letters').value = '';
     toon('eind'); $('melding').textContent = titel + '. ' + tekstE;
+    if (!$('eindRecord').hidden) SH.klank('record');
   }
   function stelVraag() {
     S.herkansing = true;
@@ -945,7 +1036,7 @@
     $('melding').textContent = kop + '. ' + tekstI; pas();
   }
   function vulMenu() {
-    $('rustig').setAttribute('aria-pressed', String(vg.rustig));
+    $('rustig').setAttribute('aria-pressed', String(vg.rustig)); $('vragenAan').setAttribute('aria-pressed', String(vg.vragen));
     vg.level = Math.min(vg.level, vg.open - 1, LEVELS.length - 1);
     const box = $('levelknoppen');
     box.innerHTML = LEVELS.map((L, i) => `<button class="keuze" data-level="${i}" aria-pressed="${i === vg.level}" ${i >= vg.open ? 'disabled' : ''}>${i + 1}. ${L.naam} ${'★'.repeat(vg.sterren[i] || 0)}${i >= vg.open ? ' (op slot)' : ''}</button>`).join('');
@@ -966,6 +1057,7 @@
       if (e.key === 'ArrowRight' || e.key === 'd') { toets.r = true; e.preventDefault(); }
     }
     if (e.key === 'p' || e.key === 'P') pauze();
+    if ((e.key === 'r' || e.key === 'R') && fase === 'eind') $('opnieuw').click();
   });
   addEventListener('keyup', e => {
     if (e.key === 'ArrowLeft' || e.key === 'a') toets.l = false;
@@ -989,8 +1081,11 @@
   $('knopPauze').onclick = pauze; $('verder').onclick = pauze;
   $('stoppen').onclick = () => { S = null; vulMenu(); toon('menu'); };
   $('rustig').onclick = () => { vg.rustig = !vg.rustig; bewaarVg(); vulMenu(); };
+  $('vragenAan').onclick = () => { vg.vragen = !vg.vragen; bewaarVg(); vulMenu(); };
+  SH.geluidKnop($('geluid'));
+  $('speel').onclick = startArcade;
   $('start').onclick = () => start(vg.level);
-  $('opnieuw').onclick = () => start(S.i);
+  $('opnieuw').onclick = () => (S && S.arcade ? startArcade() : start(S.i));
   $('volgende').onclick = () => start(S.i + 1);
   $('naarMenu').onclick = () => { S = null; vulMenu(); toon('menu'); };
   $('bewaar').onclick = () => { SH.voegToe('elementenbreker', $('letters').value || 'AAA', S.eindScore); $('bewaar').disabled = true; $('eindRecord').hidden = true; };
@@ -1026,6 +1121,6 @@
   requestAnimationFrame(lus);
   if (TEST) {
     window.__EB = () => S;
-    window.__EBtest = { T, start, levels: LEVELS.length, geef: k => pakCapsule(CAPS.find(cp => cp.k === k)), vg };
+    window.__EBtest = { T, start, startArcade, levels: LEVELS.length, geef: k => pakCapsule(CAPS.find(cp => cp.k === k)), vg };
   }
 })();
