@@ -74,7 +74,13 @@
       'body.vol #veld{position:fixed!important;left:50%!important;top:50%!important;right:auto!important;transform:translate(-50%,-50%)!important;margin:0!important}' +
       'body.vol .bediening{position:fixed!important;left:0!important;right:0!important;bottom:0!important;z-index:5;padding:4px!important;pointer-events:none;background:none!important}' +
       'body.vol .bediening button,body.vol .bediening input,body.vol .bediening label{pointer-events:auto}' +
-      'body.vol .bediening button{background:rgba(7,6,15,.6)}';
+      'body.vol .bediening button{background:rgba(7,6,15,.6)}' +
+      /* liggend, volledig scherm: knoppen in de zwarte stroken links en rechts van het veld, niet erover */
+      'body.vol.zijknop .bediening{top:0!important;display:grid!important;grid-template-columns:var(--zijB) 1fr var(--zijB);grid-auto-flow:row dense;' +
+      'align-content:center;gap:8px 0;padding:6px 4px!important}' +
+      'body.vol.zijknop .bediening>*{width:calc(var(--zijB) - 10px);min-width:0!important;margin:0 auto!important;white-space:normal;line-height:1.1}' +
+      'body.vol.zijknop .bediening>.kant-l{grid-column:1}body.vol.zijknop .bediening>.kant-r{grid-column:3}' +
+      'body.vol.zijknop .bediening button{font-size:min(10px,3vh)!important;letter-spacing:0;padding-left:2px;padding-right:2px}';
     document.head.appendChild(st);
     const k = document.createElement('button');
     k.id = 'volKnop'; k.type = 'button';
@@ -96,15 +102,35 @@
     tekst();
   }
 
+  /* Verdeelt de knoppen over twee stroken: pijltjes (en data-kant="links") links, de rest rechts.
+     Past het niet in de hoogte, dan blijven de knoppen gewoon onderin liggen. */
+  const PIJL = /^[\s◀▶▲▼⟲⟳←→↑↓]+$/;
+  function zijKnoppen(bed, vh) {
+    let l = 0, r = 0;
+    [...bed.children].forEach(el => {
+      const links = el.dataset.kant ? el.dataset.kant === 'links' : (el.tagName === 'BUTTON' && el.id !== 'volKnop' && PIJL.test(el.textContent));
+      el.classList.toggle('kant-l', links); el.classList.toggle('kant-r', !links);
+      if (!el.hidden) { if (links) l++; else r++; }
+    });
+    return Math.max(l, r) * 52 + 12 <= vh;
+  }
+
   /* Grootte van het speelveld. Liggend op een telefoon (lage hoogte): veld links zo groot mogelijk,
      uitleg in een kolom rechts (breedte --zij), knoppen over de onderkant van het veld. */
   function pasAan(c, W, H, info, bed) {
     laatste = [c, W, H, info, bed]; volKnop(bed);
     const de = document.documentElement, vw = de.clientWidth || innerWidth, vh = de.clientHeight || innerHeight;
     let cw, ch;
+    document.body.classList.remove('zijknop');
     if (document.body.classList.contains('vol')) {
       de.style.setProperty('--zij', '0px'); de.style.setProperty('--veldtop', '0px');
       const s = Math.min(vw / W, vh / H); cw = W * s; ch = H * s;
+      if (bed && vw > vh && zijKnoppen(bed, vh)) {
+        // houd links en rechts minstens 76 px vrij voor de knoppen; het veld wordt zo nodig iets kleiner
+        const vrij = Math.max(76, (vw - cw) / 2);
+        if ((vw - cw) / 2 < 76) { cw = vw - 152; ch = cw * H / W; }
+        de.style.setProperty('--zijB', Math.floor(vrij) + 'px'); document.body.classList.add('zijknop');
+      }
     } else if (window.matchMedia && matchMedia('(max-height: 500px)').matches) {
       ch = vh; cw = ch * W / H; let zij = vw - cw;
       if (zij < 170) { zij = 170; cw = vw - zij; ch = cw * H / W; }
