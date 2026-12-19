@@ -35,21 +35,12 @@ const getLes = () => lessen.find(l => l.id === s.les);
 // Naast de ERK-niveaus: vakwoorden voor de profielen in vmbo 3 en 4.
 const groepen = [...niveaus.map(n => [n,n]), ['vak','Vakwoorden vmbo 3–4']];
 
-function leesKoppels(ronde) {
-  const keuzes = [...document.querySelectorAll('[data-koppel]')];
-  if (ronde && keuzes.length) ronde.keuzes = keuzes.map(select => select.value);
-}
-
 lab({
   docent: `<p>De ERK-indeling is een didactische ordening. Taalsteun is er in Arabisch (Modern Standaardarabisch), Syrisch Arabisch (Levantijnse spreektaal in Arabisch schrift), Oekraïens, Russisch, Engels en Spaans. De keuze blijft bewaard op het apparaat. Status: menselijke controle nodig. Een moedertaalspreker moet de vertalingen nog nakijken; ook voor de vakwoorden. De audio is lokaal beschikbare, synthetische Nederlandse spraak. De letter- en klanklessen zijn een eerste selectie. De opdrachten gebruiken geredigeerde keuzemogelijkheden en zinsblokken. Bij vakzinnen is ook een dictee mogelijk met dezelfde Nederlandse opnames.</p>
   <p>Bij woordlessen kan de leerling ook woorden aan hun betekenis koppelen en daarna zelf een zin maken.</p>
   <p><b>Vakwoorden vmbo 3–4</b> (Zorg en welzijn, Economie en ondernemen, Media en ICT) is gebaseerd op <i>NT2 Taalspellen</i> van collega Herman Boerma (hbdocent), met toestemming. De woorden en zinnen zijn nagelezen en waar nodig herschreven.</p>
   <ul><li><a href="https://www.coe.int/en/web/common-european-framework-reference-languages">Raad van Europa · ERK</a></li><li><a href="https://e-ans.ivdnt.org/">e-ANS · Nederlandse grammatica</a></li><li><a href="https://espeak-ng.github.io/espeak-ng/">eSpeak NG · voorbeeldspraak</a></li><li><a href="https://github.com/rhasspy/piper">Piper · Nederlandse stemmen Pim, Ronnie en Nathalie (open stemdata, CC0)</a></li></ul>`,
-  tabwissel(van, naar) {
-    if (van === 'oefen' && s.vormen[s.les] === 'koppel') leesKoppels(s.koppelen[s.les]);
-  },
   kies(id, waarde) {
-    if (s.vormen[s.les] === 'koppel') leesKoppels(s.koppelen[s.les]);
     if (id === 'niveau') {
       s.niveau = waarde;
       s.les = lessen.find(l => l.niveau === waarde).id;
@@ -136,6 +127,10 @@ lab({
     return { instellingen, werkblad, beeld, stappen: { index: stap, aantal: voorbeelden.length } };
   },
   naTekenen() {
+    const koppels = s.koppelen[s.les];
+    for (const select of document.querySelectorAll('[data-koppel]')) {
+      select.addEventListener('change', () => { koppels.keuzes[Number(select.dataset.koppel)] = select.value; });
+    }
     const invoer = $('#dictee-zin');
     if (!invoer) return;
     const vraag = s.oefenen[`${s.les}:dictee`];
@@ -162,7 +157,6 @@ lab({
         return ctx.teken('start');
       }
       if (actie === 'controle') {
-        leesKoppels(koppels);
         koppels.gecontroleerd = koppels.keuzes.every(k => k !== '');
         koppels.melding = koppels.gecontroleerd ? '' : 'Kies voor elk woord een betekenis.';
         ctx.meld(koppels.melding || `${koppels.keuzes.filter((k, i) => k === String(i)).length} goed.`);
