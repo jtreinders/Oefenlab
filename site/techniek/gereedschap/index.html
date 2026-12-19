@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gereedschap en machines – kiezen en veilig werken | Oefenlab</title>
+<link rel="canonical" href="https://jtreinders.nl/techniek/gereedschap/index.html">
+<meta name="description" content="Herken gereedschap, kies het juiste gereedschap bij een klus, zet de werkvolgorde goed en werk veilig aan de machines in het technieklokaal.">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<link rel="stylesheet" href="../../gedeeld/lab.css">
+<link rel="icon" href="data:,">
+<style>
+/* Alleen opmaak die bij dit lab hoort. */
+.stage{background:#fff;padding:8px;touch-action:auto;display:grid;place-items:center}
+.stage>*{max-width:100%;max-height:100%}
+.stage>svg{width:100%;height:100%}
+.raster{position:absolute;inset:8px;display:grid;grid-template-columns:1fr 1fr;gap:8px;grid-auto-rows:minmax(0,1fr)}
+.raster.drie{grid-template-columns:repeat(3,1fr)}
+.raster figure{margin:0;display:grid;grid-template-rows:minmax(0,1fr) auto;text-align:center;font-size:.9rem;font-weight:700;border:1px solid var(--line);border-radius:10px;padding:4px;min-height:0}
+.raster svg{width:100%;height:100%}
+.raster .nee{outline:3px solid var(--bad);outline-offset:-3px}
+.hot{cursor:pointer}
+.hot:focus{outline:none}
+.hot:hover rect{fill:rgba(71,85,105,.08)}
+.hot:focus-visible rect{stroke:var(--ink);stroke-width:6}
+.plaatkeuze{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media (max-width:520px){.plaatkeuze{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.plaat{border:2px solid var(--line);background:var(--card);border-radius:12px;padding:6px;cursor:pointer;font-weight:700;display:grid;gap:2px;justify-items:center;min-height:44px;font-size:.9rem;grid-template-columns:minmax(0,1fr);overflow-wrap:break-word;hyphens:manual}
+.plaat span{max-width:100%}
+.plaat svg{width:100%;height:84px}
+.plaat:hover:not(:disabled){border-color:var(--vak)}
+.plaat[aria-pressed="true"]{border-color:var(--vak);background:var(--wash)}
+.plaat.ok{border-color:var(--good);background:var(--ol-good-bg)}
+.plaat.no{border-color:var(--bad);background:var(--badwash)}
+.plaat:disabled{cursor:default}
+.volg{display:grid;gap:8px}
+.volg .choice{display:flex;gap:10px;align-items:center;text-align:left}
+.volg .nr{flex:0 0 auto;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;border:2px solid var(--line);font-weight:700;font-variant-numeric:tabular-nums}
+.volg .choice[aria-pressed="true"] .nr{background:var(--vak);border-color:var(--vak);color:#fff}
+.prompt .big{font-size:clamp(1.1rem,3vw,1.45rem);line-height:1.4}
+.reslist li{flex-wrap:nowrap}
+.info dt{font-weight:700;margin-top:6px}.info dd{margin:0 0 4px}
+.bordrij{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}.bordrij>span{display:inline-flex;align-items:center;gap:6px}.bordrij svg{width:52px;height:52px;flex:0 0 auto}
+.docent table{border-collapse:collapse;font-size:.92rem}.docent td,.docent th{border-bottom:1px solid var(--line);padding:4px 8px;text-align:left}
+@media (max-width:880px){
+  .raster{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .raster figcaption{font-size:.75rem;overflow-wrap:anywhere}
+  .stage{height:auto;min-height:0;aspect-ratio:1.45}
+  body.vraag-actief .stage{height:190px;aspect-ratio:auto}
+  body.vrij-actief .viewer-card{position:sticky;top:0;z-index:6;box-shadow:0 4px 10px rgba(0,0,0,.08)}
+  body.vrij-actief .caption{font-size:.85rem;min-height:0;padding:6px 12px 8px}
+  body.vrij-actief .caption .f{font-size:1rem}
+  body.vrij-actief .vbar{padding:4px 8px}
+}
+</style>
+<script src="../../gedeeld/onderwijsvisie.js" defer></script>
+</head>
+<body data-vak="techniek">
+<div class="wrap">
+  <header class="top">
+    <div style="min-width:0"><h1 class="logo">Gereedschap <small>en machines</small></h1><oefenlab-visie></oefenlab-visie></div>
+    <span class="score" id="score" aria-live="polite"></span>
+    <nav class="tabs" role="tablist" aria-label="Werkvorm">
+      <button type="button" role="tab" data-tab="vrij" aria-selected="true">Vrij proberen</button>
+      <button type="button" role="tab" data-tab="uitleg" aria-selected="false" tabindex="-1">Uitleg</button>
+      <button type="button" role="tab" data-tab="oefen" aria-selected="false" tabindex="-1">Oefenen</button>
+    </nav>
+    <a class="leren-link" href="../../leren/index.html?lab=gereedschap">Zo leer je dit</a>
+  </header>
+  <div class="layout">
+    <main class="left" id="left"></main>
+    <aside class="viewer-card" aria-label="Beeld">
+      <div class="stage" id="stage"></div>
+      <div class="vbar" id="vbar"></div>
+      <div class="caption" id="caption" aria-live="polite"></div>
+    </aside>
+  </div>
+  <details class="card docent uitklap">
+    <summary>Voor de docent: inhoud, grenzen en links</summary>
+    <p><b>Inhoud.</b> Vijf onderdelen voor de onderbouw: 19 soorten handgereedschap herkennen, gereedschap kiezen bij 17 klussen, de werkvolgorde van 5 klussen, 7 machines uit een technieklokaal (kolomboormachine, lintzaag, figuurzaagmachine, schuurmachine, bankslijpmachine, draaibank, soldeerstation) en veilig werken in de werkplaats met de gebodsborden.</p>
+    <p><b>Geen machine-instructie.</b> Het lab oefent herkennen, kiezen en de belangrijkste regels. Het vervangt de instructie aan de machine niet. Leerlingen gebruiken een machine pas na uw uitleg en met uw toestemming. De regels van uw school gaan voor.</p>
+    <p><b>Keuzes in de leerstof.</b> Bij draaiende machines (kolomboor, draaibank) geen handschoenen. Gehoorbescherming staat er alleen als algemene regel in ("je docent zegt wanneer"), omdat het geluidsniveau per machine verschilt. De temperatuur van de soldeerbout is een richtwaarde (ongeveer 350 °C).</p>
+    <p><b>Borden.</b> De gebodsborden zijn de echte ISO 7010-borden (M004 oogbescherming, M003 gehoorbescherming, M016 mondmasker, M009 handschoenen, M008 veiligheidsschoenen), van Wikimedia Commons, publiek domein. Het bord <i>geen handschoenen</i> is opgebouwd uit het pictogram van M009 in de vorm van een verbodsbord (zoals P028).</p>
+    <p><b>Nakijken.</b> Een ronde heeft 6 vragen; 5 foutloos is beheerst. Na de eerste fout volgt een aanwijzing, na de tweede het antwoord met uitleg. <i>Doe alles voor</i> telt niet als foutloos. Voortgang blijft op het apparaat van de leerling.</p>
+    <p><b>Rechtstreeks linken.</b> Zet achter het adres bijvoorbeeld <code>?onderdeel=machines</code> of <code>?onderdeel=volgorde&amp;tab=oefen</code>. Onderdelen: herkennen, kiezen, volgorde, machines, veilig. Werkvormen: vrij, uitleg, oefen.</p>
+    <p><b>Beeld.</b> Gereedschap, machines en werkplaats zijn eigen tekeningen. Foto's uit het eigen technieklokaal volgen later.</p>
+    <p><b>Verder.</b> Veiligheid in het practicumlokaal (glaswerk, brander) staat bij <a href="../../natuurkunde/veilig-werken/index.html">Veilig werken en practicummateriaal</a>. Lassen heeft een <a href="../laslab/">eigen lab</a>.</p>
+  </details>
+</div>
+
+
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>Gereedschap herkennen en kiezen: duimstok, rolmaat, schuifmaat, winkelhaak, kraspen, centerpons, lijmklem, bankschroef, fijnzaag, ijzerzaag, figuurzaag, vijl, rasp, schroevendraaier, klauwhamer, combinatietang en accuboormachine. Werkvolgorde van een klus. Machines in het technieklokaal: kolomboormachine, lintzaag, figuurzaagmachine, schuurmachine, bankslijpmachine, draaibank en soldeerstation. Veilig werken in de werkplaats met gebodsborden en noodstop.</p>
+<p>Techniek · Basis techniek · beide</p>
+<p>Wat je hier leert:</p>
+<ul><li>Je kunt gereedschap herkennen en zeggen waarvoor je het gebruikt.</li><li>Je kunt bij een klus en een materiaal het juiste gereedschap kiezen.</li><li>Je kunt de stappen van een klus in de goede volgorde zetten.</li><li>Je kunt de machines in een technieklokaal herkennen en hun belangrijkste gevaar en regel noemen.</li><li>Je kunt een onveilige situatie in de werkplaats herkennen en de gebodsborden lezen.</li></ul>
+<p>Verwante onderdelen:</p>
+<ul><li><a href="../../natuurkunde/veilig-werken/index.html">Veilig werken en practicummateriaal</a></li><li><a href="../../natuurkunde/schakelingenlab/schakelingenlab.html">Schakelingen bouwen</a></li><li><a href="../../natuurkunde/schakelingenlab/practicum.html">Practicum elektriciteit</a></li><li><a href="../../natuurkunde/materialenlab.html">Materiaaleigenschappen</a></li></ul>
+</details>
+<!-- /over-dit-onderdeel -->
+<script type="module">
+import {dingTekening,bordTekening,noodstop,werkplaats,tekening,PLEKKEN} from './beeld.js';
+import {ONDERDELEN,GROEPEN,GEREEDSCHAP,KLUSSEN,VOLGORDES,MACHINES,PBM,SITUATIES,UITLEG,ding,pbm,schud,maakRonde,klopt,goedTot,ROUND_LEN,MASTER} from './kern.js';
+
+/* ---------- hulpjes ---------- */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const APP='gereedschap';
+const lees=(k,f)=>{try{return JSON.parse(localStorage.getItem(APP+'-'+k)||'null')??f;}catch(e){return f;}};
+const bewaar=(k,v)=>{try{localStorage.setItem(APP+'-'+k,JSON.stringify(v));}catch(e){}};
+const ond=id=>ONDERDELEN.find(o=>o.id===id);
+const kl=t=>t[0].toLowerCase()+t.slice(1);
+const breekbaar=t=>t.replace(/^(Schroeven)(draaier)/,'$1\u00AD$2').replace(/^(Combinatie)(tang)/,'$1\u00AD$2').replace(/^(Timmermans)(potlood)/,'$1\u00AD$2').replace(/^(Accu)(boormachine)/,'$1\u00AD$2').replace(/^(Kolomboor)(machine)/,'$1\u00AD$2');
+const zonder=s=>s.replace(/^<ellipse[^>]*shadow[^>]*>/,'');
+const klein=id=>tekening(zonder(dingTekening(id)),'').replace('role="img" aria-label=""','aria-hidden="true"');
+const kleinBord=(id,nee=false)=>tekening(bordTekening(id,{nee}),'','0 0 120 120').replace('role="img" aria-label=""','aria-hidden="true"');
+const naam=(id,bord)=>bord?pbm(id).naam:ding(id).naam;
+
+/* ---------- het beeld ---------- */
+function caption(f,t=''){const c=$('#caption'),h=`<div class="f">${f}</div><div class="hand">${t}</div>`;if(c.innerHTML!==h)c.innerHTML=h;}
+function toon(b,bar=''){
+  const st=$('#stage');
+  if(b.k==='werkplaats')st.innerHTML=werkplaats({...b,zoom:b.zoom?PLEKKEN[b.zoom].zoom:null,gekozen:b.nadruk||'',label:b.label||(b.zoom?SITUATIES.find(s=>s.plek===b.zoom).tekst:'')});
+  else if(b.k==='ding'){const d=ding(b.id);st.innerHTML=tekening(dingTekening(b.id),b.geheim?d.herken:`${d.naam}. ${d.herken}`);}
+  else if(b.k==='raster')st.innerHTML=`<div class="raster ${b.ids.length===3?'drie':''}">${b.ids.map(id=>`<figure>${b.namen?klein(id):tekening(zonder(dingTekening(id)),ding(id).herken)}${b.namen?`<figcaption>${ding(id).naam}</figcaption>`:''}</figure>`).join('')}</div>`;
+  else if(b.k==='bord')st.innerHTML=tekening(bordTekening(b.id),pbm(b.id).bord,'-10 -10 140 140');
+  else if(b.k==='borden')st.innerHTML=`<div class="raster ${b.ids.length===3?'drie':''}">${b.ids.map(id=>`<figure class="${id===b.nee?'nee':''}">${kleinBord(id,id===b.nee)}<figcaption>${id===b.nee?'Niet: ':''}${pbm(id).naam}</figcaption></figure>`).join('')}</div>`;
+  else if(b.k==='noodstop')st.innerHTML=tekening(noodstop(),'Gele kast met een grote rode noodstopknop','0 0 240 240');
+  const vb=$('#vbar');vb.innerHTML=bar;vb.hidden=!vb.innerHTML;
+  return st;
+}
+function klikken(fn){$$('#stage .hot').forEach(g=>{g.onclick=()=>fn(g.dataset.plek);g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fn(g.dataset.plek);}};});}
+
+/* ---------- tabbladen ---------- */
+let TAB='vrij';
+const TABS=['vrij','uitleg','oefen'];
+function kiesTab(t,focus){TAB=t;$$('nav.tabs button').forEach(x=>{const a=x.dataset.tab===t;x.setAttribute('aria-selected',String(a));x.tabIndex=a?0:-1;if(a&&focus)x.focus();});render();}
+$$('nav.tabs button').forEach(b=>{b.onclick=()=>kiesTab(b.dataset.tab);b.onkeydown=e=>{const i=TABS.indexOf(TAB),n={ArrowRight:(i+1)%3,ArrowLeft:(i+2)%3,Home:0,End:2}[e.key];if(n===undefined)return;e.preventDefault();e.stopPropagation();kiesTab(TABS[n],true);};});
+function render(){stopSpeel();document.body.classList.toggle('vraag-actief',TAB==='oefen'&&!!Q);document.body.classList.toggle('vrij-actief',TAB==='vrij');$('#score').hidden=!(TAB==='oefen'&&R);({oefen:renderOefen,vrij:renderVrij,uitleg:renderUitleg})[TAB]();}
+const N=ONDERDELEN.length;
+const kiezer=(id,label)=>`<div class="pick"><label class="picklabel" for="ondkies">${label} <span>(${N} onderdelen)</span></label><div class="pickrow"><button type="button" class="btn sec" id="ovor" aria-label="Vorig onderdeel">←</button><select id="ondkies">${ONDERDELEN.map((o,i)=>`<option value="${o.id}" ${o.id===id?'selected':''}>${i+1}. ${o.titel}</option>`).join('')}</select><button type="button" class="btn sec" id="ovol" aria-label="Volgend onderdeel">→</button></div></div>`;
+function koppelKiezer(fn){const s=$('#ondkies'),stap=d=>{const i=ONDERDELEN.findIndex(o=>o.id===s.value);fn(ONDERDELEN[(i+d+N)%N].id);$(d<0?'#ovor':'#ovol').focus();};s.onchange=()=>{fn(s.value);$('#ondkies').focus();};$('#ovor').onclick=()=>stap(-1);$('#ovol').onclick=()=>stap(1);}
+const verder=(a,b)=>`<div class="onderdeelnav">${a?`<button type="button" class="btn sec" id="naarA">${a}</button>`:''}<button type="button" class="btn sec" id="naarB">${b}</button></div>`;
+const fbHTML=f=>f?`<div class="fb ${f[0]}">${f[1]}</div>`:'';
+
+/* ---------- Vrij proberen ---------- alles blijft staan als je van tabblad wisselt */
+const V={ond:'herkennen',groep:'alle',ding:'duimstok',klus:0,gekozen:{},kfb:null,volg:0,rij:{},vfb:null,machine:'kolomboor',klaar:[],plek:'',stap:0,opties:null,fb:null,hulp:false,zoom:false};
+function renderVrij(){
+  const zin={herkennen:'Bekijk het gereedschap. Kies een groep of klik op een plaatje.',kiezen:'Kies een klus en pak het gereedschap dat het beste past.',volgorde:'Kies een klus en zet de stappen in de goede volgorde.',machines:'Bekijk de machines uit een technieklokaal. Wat doen ze en waar let je op?',veilig:'In deze werkplaats gaan acht dingen mis. Zoek ze in het beeld en los ze op.'}[V.ond];
+  $('#left').innerHTML=`<section class="card"><h2>Vrij proberen</h2><p>Hier zijn geen opgaven en geen score. ${zin}</p>${kiezer(V.ond,'Kies een onderdeel')}</section><div id="vrij" style="display:grid;gap:14px"></div>${verder('Uitleg bij dit onderdeel','Oefenen met dit onderdeel →')}`;
+  koppelKiezer(id=>{V.ond=id;renderVrij();});
+  $('#naarA').onclick=()=>{U.ond=V.ond;U.i=0;kiesTab('uitleg');};
+  $('#naarB').onclick=()=>{kiesTab('oefen');if(!Q)startRonde(V.ond);};
+  ({herkennen:vrijHerkennen,kiezen:vrijKiezen,volgorde:vrijVolgorde,machines:vrijMachines,veilig:vrijVeilig})[V.ond]();
+}
+function vrijHerkennen(){
+  const d=ding(V.ding),lijst=GEREEDSCHAP.filter(x=>V.groep==='alle'||x.groep===V.groep);
+  toon({k:'ding',id:d.id});caption(d.naam,d.gebruik);
+  $('#vrij').innerHTML=`<section class="card"><h2 id="vtitel" tabindex="-1">${d.naam}</h2><p>${d.herken}</p><p><b>Gebruik:</b> ${kl(d.gebruik)}</p><p class="small">Groep: ${GROEPEN[d.groep]}</p>
+    <label class="small" for="groep">Laat zien</label><select id="groep"><option value="alle">Al het gereedschap (${GEREEDSCHAP.length})</option>${Object.entries(GROEPEN).map(([k,t])=>`<option value="${k}" ${k===V.groep?'selected':''}>${t}</option>`).join('')}</select>
+    <div class="plaatkeuze" style="margin-top:10px">${lijst.map(x=>`<button type="button" class="plaat" data-d="${x.id}" aria-pressed="${x.id===V.ding}">${klein(x.id)}<span>${breekbaar(x.naam)}</span></button>`).join('')}</div></section>`;
+  $('#groep').onchange=e=>{V.groep=e.target.value;vrijHerkennen();$('#groep').focus();};
+  $$('#vrij [data-d]').forEach(b=>b.onclick=()=>{V.ding=b.dataset.d;vrijHerkennen();$(`#vrij [data-d="${V.ding}"]`).focus({preventScroll:true});});
+}
+function vrijKiezen(){
+  const k=KLUSSEN[V.klus],gekozen=V.gekozen[V.klus];
+  toon(gekozen?{k:'ding',id:gekozen}:{k:'raster',ids:k.opties,namen:true});
+  caption(gekozen?ding(gekozen).naam:'Welke past?',gekozen?ding(gekozen).gebruik:k.vraag);
+  $('#vrij').innerHTML=`<section class="card"><label class="small" for="klus">Kies een klus (${KLUSSEN.length} klussen)</label><select id="klus">${KLUSSEN.map((x,i)=>`<option value="${i}" ${i===V.klus?'selected':''}>${i+1}. ${x.vraag}</option>`).join('')}</select>
+    <h3 style="margin-top:10px">${k.vraag}</h3><div class="plaatkeuze">${k.opties.map(id=>`<button type="button" class="plaat ${gekozen===id?(id===k.opties[0]?'ok':'no'):''}" data-d="${id}" aria-pressed="${gekozen===id}">${klein(id)}<span>${breekbaar(ding(id).naam)}</span></button>`).join('')}</div>
+    <div class="actions"><button type="button" class="btn sec" id="ktip">Hint</button><button type="button" class="btn sec" id="kvolg">Volgende klus →</button></div><div id="kfb" aria-live="polite">${fbHTML(V.kfb)}</div></section>`;
+  $('#klus').onchange=e=>{V.klus=+e.target.value;V.kfb=null;vrijKiezen();$('#klus').focus();};
+  $$('#vrij [data-d]').forEach(b=>b.onclick=()=>{const id=b.dataset.d;V.gekozen[V.klus]=id;V.kfb=id===k.opties[0]?['good',`<b>Goed!</b> ${ding(id).naam}: ${kl(k.reden[0])}.`]:['bad',`<b>Dat past minder goed.</b> ${ding(id).naam}: ${kl(ding(id).gebruik)} ${k.hint}`];vrijKiezen();$(`#vrij [data-d="${id}"]`).focus({preventScroll:true});});
+  $('#ktip').onclick=()=>{V.kfb=['hint',k.hint];$('#kfb').innerHTML=fbHTML(V.kfb);};
+  $('#kvolg').onclick=()=>{V.klus=(V.klus+1)%KLUSSEN.length;V.kfb=null;vrijKiezen();$('#kvolg').focus();};
+}
+function volgLijst(opties,rij,klaar,attr){
+  return `<div class="volg">${opties.map(o=>{const n=rij.indexOf(o.v);return `<button type="button" class="choice ${klaar?'ok':''}" ${attr}="${o.v}" aria-pressed="${n>=0}" ${klaar?'disabled':''}><span class="nr" aria-hidden="true">${n>=0?n+1:''}</span><span>${o.t}</span>${n>=0?`<span class="ol-sr">, stap ${n+1}</span>`:''}</button>`;}).join('')}</div>`;
+}
+let VOLGOPT={};
+function vrijVolgorde(){
+  const v=VOLGORDES[V.volg],rij=V.rij[v.id]||=[],opt=VOLGOPT[v.id]||=schud(v.stappen.map((t,i)=>({v:i,t})));
+  toon({k:'ding',id:v.ding});caption(v.titel,rij.length?`${rij.length} van ${v.stappen.length} stappen gekozen.`:'Klik de eerste stap aan.');
+  $('#vrij').innerHTML=`<section class="card"><label class="small" for="volg">Kies een klus</label><select id="volg">${VOLGORDES.map((x,i)=>`<option value="${i}" ${i===V.volg?'selected':''}>${x.titel}</option>`).join('')}</select>
+    <p>Klik de stappen aan in de volgorde waarin je ze doet. Klik nog eens om een stap weg te halen.</p>${volgLijst(opt,rij,false,'data-s')}
+    <div class="actions"><button type="button" class="btn" id="vkijk">Controleer</button><button type="button" class="btn sec" id="vtip">Hint</button><button type="button" class="btn sec" id="vleeg">Opnieuw</button></div><div id="vfb" aria-live="polite">${fbHTML(V.vfb)}</div></section>`;
+  $('#volg').onchange=e=>{V.volg=+e.target.value;V.vfb=null;vrijVolgorde();$('#volg').focus();};
+  $$('#vrij [data-s]').forEach(b=>b.onclick=()=>{const s=+b.dataset.s,i=rij.indexOf(s);i<0?rij.push(s):rij.splice(i,1);V.vfb=null;vrijVolgorde();$(`#vrij [data-s="${s}"]`).focus({preventScroll:true});});
+  const meld=f=>{V.vfb=f;$('#vfb').innerHTML=fbHTML(f);};
+  $('#vkijk').onclick=()=>{if(rij.length<v.stappen.length)return meld(['hint',`Kies eerst alle ${v.stappen.length} stappen.`]);const t=goedTot({goed:v.stappen.map((_,i)=>i)},rij);
+    meld(t===rij.length?['good',`<b>Goed!</b> ${v.waarom}`]:['bad',`<b>Nog niet goed.</b> ${t?`De eerste ${t===1?'stap klopt':t+' stappen kloppen'}. `:''}Stap ${t+1} klopt niet. Wat moet daarvóór al klaar zijn?`]);};
+  $('#vtip').onclick=()=>meld(['hint',`De eerste stap is: <b>${kl(v.stappen[0])}</b>.`]);
+  $('#vleeg').onclick=()=>{V.rij[v.id]=[];V.vfb=null;vrijVolgorde();$('#vleeg').focus();};
+}
+function vrijMachines(){
+  const m=MACHINES.find(x=>x.id===V.machine);
+  toon({k:'ding',id:m.id});caption(m.naam,m.gebruik);
+  $('#vrij').innerHTML=`<section class="card"><h2 id="vtitel" tabindex="-1">${m.naam}</h2><p>${m.herken}</p><dl class="info"><dt>Gebruik</dt><dd>${m.gebruik}</dd><dt>Gevaar</dt><dd>${m.gevaar[0]}.</dd><dt>Regel</dt><dd>${m.regels[0]}.</dd><dt>Bescherming</dt><dd><span class="bordrij">${m.pbm.map(id=>`<span>${kleinBord(id)}${pbm(id).naam}</span>`).join('')}${m.draaiend?`<span>${kleinBord('handschoen',true)}Geen handschoenen</span>`:''}</span></dd></dl>
+    <div class="plaatkeuze">${MACHINES.map(x=>`<button type="button" class="plaat" data-m="${x.id}" aria-pressed="${x.id===V.machine}">${klein(x.id)}<span>${breekbaar(x.naam)}</span></button>`).join('')}</div><p class="hand">Gebruik een machine pas na uitleg en met toestemming van je docent.</p></section>`;
+  $$('#vrij [data-m]').forEach(b=>b.onclick=()=>{V.machine=b.dataset.m;vrijMachines();$(`#vrij [data-m="${V.machine}"]`).focus({preventScroll:true});});
+}
+function vrijVeilig(){
+  const n=V.klaar.length,s=SITUATIES.find(x=>x.plek===V.plek),opgelost=s&&V.klaar.includes(s.id),open=SITUATIES.filter(x=>!V.klaar.includes(x.id)).map(x=>x.plek);
+  toon({k:'werkplaats',open,klaar:V.klaar.map(id=>SITUATIES.find(x=>x.id===id).plek),nadruk:V.plek,klikbaar:true,hulp:V.hulp,zoom:V.zoom&&V.plek?V.plek:null,label:`Werkplaats. ${n} van 8 gevaren opgelost.`},
+    (V.plek?`<button type="button" class="chipbtn" id="vzoom" aria-pressed="${!!V.zoom}">Dichtbij</button>`:'')+`<button type="button" class="chipbtn" id="vhulp" aria-pressed="${V.hulp}">Toon de plekken</button><span class="grow"></span><button type="button" class="chipbtn" id="vopnieuw">Opnieuw</button>`);
+  caption(`${n} van 8 opgelost`,n===8?'Nu kan iedereen veilig werken.':V.plek?(opgelost?'Dit is nu veilig.':s.tekst):'Klik op iets dat niet veilig is.');
+  const kies=id=>{V.plek=id;V.stap=0;V.fb=null;V.opties=null;vrijVeilig();$('#vtitel')?.focus({preventScroll:true});};
+  klikken(kies);
+  $('#vhulp').onclick=()=>{V.hulp=!V.hulp;vrijVeilig();$('#vhulp').focus();};
+  if($('#vzoom'))$('#vzoom').onclick=()=>{V.zoom=!V.zoom;vrijVeilig();$('#vzoom').focus();};
+  $('#vopnieuw').onclick=()=>{Object.assign(V,{klaar:[],plek:'',stap:0,opties:null,fb:null,hulp:false,zoom:false});vrijVeilig();};
+  if(s&&!V.opties)V.opties=[schud(s.gevaar.map((t,v)=>({t,v}))),schud(s.doe.map((t,v)=>({t,v})))];
+  const keus=i=>`<h3><span class="num">${i+1}</span>${i?'Wat doe je?':'Wat is het gevaar?'}</h3><div class="choices">${V.opties[i].map(o=>`<button type="button" class="choice ${V.stap>i&&o.v===0?'ok':''}" data-i="${i}" data-v="${o.v}" ${V.stap>i?'disabled':''}>${o.t}</button>`).join('')}</div>`;
+  $('#vrij').innerHTML=`<section class="card">${s?`<h2 id="vtitel" tabindex="-1">${s.tekst}</h2>${opgelost?`<div class="fb good"><b>Opgelost.</b> ${s.doe[0]}. ${s.waarom}</div>`:keus(0)+(V.stap>0?keus(1):'')+fbHTML(V.fb)}`:`<h2 id="vtitel" tabindex="-1">${n===8?'De werkplaats is veilig':'Zoek de gevaren'}</h2><p>${n===8?'Je hebt alle acht gevaren opgelost.':'Klik in het beeld. Lukt het niet? Gebruik <b>Toon de plekken</b> of kies hieronder een plek.'}</p>`}
+    <label class="small" for="plek">Kijk bij een plek in de werkplaats</label><select id="plek"><option value="">Kies een plek…</option>${SITUATIES.map(x=>`<option value="${x.plek}" ${x.plek===V.plek?'selected':''}>${PLEKKEN[x.plek].wie}${V.klaar.includes(x.id)?' ✓':''}</option>`).join('')}</select></section>
+    <section class="card"><h3>Borden in de werkplaats</h3><p>Een blauw rond bord is een gebod: dit moet je doen.</p><div class="bordrij">${PBM.map(b=>`<span>${kleinBord(b.id)}${b.naam}</span>`).join('')}</div></section>`;
+  $('#plek').onchange=e=>{if(e.target.value)kies(e.target.value);};
+  $$('#vrij .choice').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,goed=+b.dataset.v===0;
+    if(!goed){b.classList.add('no');V.fb=['bad',`<b>Niet goed.</b> ${i?'Dan blijft het gevaar bestaan.':s.hint} Kies opnieuw.`];const f=$('#vrij .fb');if(f)f.outerHTML=fbHTML(V.fb);else b.closest('.choices').insertAdjacentHTML('afterend',fbHTML(V.fb));return;}
+    V.fb=null;V.stap=i+1;if(i===1)V.klaar.push(s.id);vrijVeilig();(i?$('#vtitel'):$('#vrij .choice:not(:disabled)')).focus({preventScroll:true});});
+}
+
+/* ---------- Uitleg ---------- */
+const U={ond:'herkennen',i:0};let speel=null;
+function stopSpeel(){if(speel){clearInterval(speel);speel=null;const b=$('#wspeel');if(b)b.textContent='▶ Speel alles af';}}
+function renderUitleg(){
+  const L=UITLEG[U.ond],w=L[U.i],loopt=!!speel;
+  $('#left').innerHTML=`<section class="card"><h2>Uitleg</h2>${kiezer(U.ond,'Kies een onderdeel')}</section><section class="card walk"><div class="wprog"><span>Stap ${U.i+1} van ${L.length}</span><span class="wdots">${L.map((x,i)=>`<button type="button" aria-label="Stap ${i+1}: ${x.h}" ${i===U.i?'aria-current="step"':''} class="${i<U.i?'done':''} ${i===U.i?'on':''}" data-w="${i}"></button>`).join('')}</span></div>
+    <div class="wstep" aria-live="polite"><h3><span class="num">${U.i+1}</span>${w.h}</h3><p>${w.p}</p></div>
+    <div class="actions"><button type="button" class="btn sec" id="wvor" ${U.i===0?'disabled':''}>← Vorige</button><button type="button" class="btn" id="wvol" ${U.i===L.length-1?'disabled':''}>Volgende →</button><button type="button" class="btn sec" id="wspeel">${loopt?'■ Stop':'▶ Speel alles af'}</button></div></section>${U.ond==='machines'?`<section class="card"><p>In het practicumlokaal gelden andere regels. Die oefen je bij <a href="../../natuurkunde/veilig-werken/index.html">Veilig werken en practicummateriaal</a>.</p></section>`:''}${verder('Zelf proberen','Oefenen met dit onderdeel →')}`;
+  toon(w.b);caption(w.h,'');
+  koppelKiezer(id=>{stopSpeel();U.ond=id;U.i=0;renderUitleg();});
+  const ga=(i,f)=>{U.i=i;renderUitleg();const b=f&&$(f);if(b)(b.disabled?$(f==='#wvol'?'#wvor':'#wvol'):b).focus({preventScroll:true});};
+  $('#wvor').onclick=()=>{stopSpeel();ga(U.i-1,'#wvor');};$('#wvol').onclick=()=>{stopSpeel();ga(U.i+1,'#wvol');};
+  $$('[data-w]').forEach(b=>b.onclick=()=>{stopSpeel();ga(+b.dataset.w);$(`[data-w="${U.i}"]`).focus();});
+  $('#wspeel').onclick=()=>{if(speel){stopSpeel();return;}speel=setInterval(()=>{if(U.i>=UITLEG[U.ond].length-1)stopSpeel();else ga(U.i+1);},7000);ga(0,'#wspeel');};
+  $('#naarA').onclick=()=>{V.ond=U.ond;kiesTab('vrij');};$('#naarB').onclick=()=>{kiesTab('oefen');if(!Q)startRonde(U.ond);};
+}
+document.addEventListener('keydown',e=>{if(TAB!=='uitleg'||e.altKey||e.ctrlKey||e.metaKey||e.target.closest('input,select,textarea,nav'))return;if(e.key==='ArrowRight')$('#wvol')?.click();if(e.key==='ArrowLeft')$('#wvor')?.click();});
+
+/* ---------- Oefenen ---------- */
+const SUPPORT=['full','medium','none'],SUP={full:'Met hulp',medium:'Minder hulp',none:'Zelfstandig'};
+const NIVEAUS=[...ONDERDELEN,{id:'mix',titel:'Alles door elkaar',desc:'Vragen uit alle vijf onderdelen.',ex:'klaar voor de werkplaats?'}];
+let PROG=lees('voortgang',{}),R=null,Q=null;
+function renderOefen(){
+  if(R?.klaar)return renderResultaat();if(Q)return renderVraag();
+  const next=NIVEAUS.find(l=>!PROG[l.id]?.mastered);
+  toon({k:'werkplaats',open:[]});caption('Klaar voor de werkplaats?','Kies links een onderdeel.');
+  $('#left').innerHTML=`<section class="card"><h2>Leerpad</h2><p class="hand">Werk van boven naar beneden. Je begint met veel hulp. Gaat het goed, dan wordt de hulp minder. Maak je een fout, dan krijg je weer meer hulp.</p><ol class="path">${NIVEAUS.map((l,i)=>{const p=PROG[l.id]||{};return `<li class="${p.mastered?'mastered':''} ${l===next?'next':''}"><span class="lvnum">${p.mastered?'✓':i+1}</span><div class="lvtxt"><strong>${l.titel}</strong><span class="small">${l.desc}</span><span class="ex">${l.ex}</span></div><div class="lvact"><button type="button" class="btn sec" data-start="${l.id}" aria-label="Start ${l.titel}">Start</button><span class="small">${p.mastered?'beheerst':p.best!==undefined?`beste: ${p.best} van ${ROUND_LEN}`:'nog niet gedaan'}</span></div></li>`;}).join('')}</ol><p class="small">Je voortgang blijft bewaard in deze browser.</p></section>`;
+  $$('[data-start]').forEach(b=>b.onclick=()=>startRonde(b.dataset.start));
+}
+function startRonde(id){R={id,i:0,goed:0,fout:0,hints:0,support:'full',streak:0,res:[],vragen:maakRonde(id)};nieuweVraag();}
+function nieuweVraag(){const q=R.vragen[R.i];Q={q,stap:0,pogingen:0,fout:false,voor:false,antw:[],melding:'',fb:[],hint:[]};$('#score').textContent=`${R.goed} foutloos`;render();$('#qtitel')?.focus({preventScroll:true});window.scrollTo({top:0});}
+const supDots=()=>{const i=SUPPORT.indexOf(R.support);return `<span class="sup">${[0,1,2].map(k=>`<i class="${k<=2-i?'on':''}"></i>`).join('')} ${SUP[R.support]}</span>`;};
+const af=()=>Q.stap>=Q.q.stappen.length;
+function beeldVraag(){
+  const {q}=Q;let b=q.beeld;
+  if(af())b=q.na||q.beeld;
+  if(b.k==='raster'&&Q.stap===1&&q.na)b=q.na; // het ding staat al vast
+  toon(b);caption(af()?q.kort:'Kijk goed naar het beeld.','');
+}
+function stapHTML(s,i){
+  const klaar=Q.stap>i,h=klaar?'':R.support==='full'||Q.hint[i]?`<p class="hand">${s.hint}</p>`:R.support==='medium'?'<div><button type="button" class="link hintbtn" id="hint">Hint</button></div>':'';
+  let lijf='';const fouten=Q.antw[i+'f']||[];
+  if(s.soort==='keuze')lijf=`<div class="choices">${s.opties.map(o=>`<button type="button" class="choice ${klaar&&o.v===s.goed?'ok':''} ${fouten.includes(o.v)?'no':''}" data-v="${o.v}" ${klaar||fouten.includes(o.v)?'disabled':''}>${o.t}</button>`).join('')}</div>`;
+  if(s.soort==='plaatje'){const ids=s.ids||Q.q.beeld.ids;lijf=`<div class="plaatkeuze">${ids.map(id=>`<button type="button" class="plaat ${klaar&&id===s.goed?'ok':''} ${fouten.includes(id)?'no':''}" data-v="${id}" ${klaar||fouten.includes(id)?'disabled':''} ${s.namen?'':`aria-label="${ding(id).herken}"`}>${s.bord?kleinBord(id):klein(id)}${s.namen?`<span>${breekbaar(naam(id,s.bord))}</span>`:''}</button>`).join('')}</div>`;}
+  if(s.soort==='meer')lijf=`<div class="plaatkeuze">${s.opties.map(o=>`<button type="button" class="plaat ${klaar&&s.goed.includes(o.v)?'ok':''}" data-meer="${o.v}" aria-pressed="${(Q.antw[i]||[]).includes(o.v)}" ${klaar?'disabled':''}>${kleinBord(o.v)}<span>${o.t}</span></button>`).join('')}</div>${klaar?'':'<div class="actions"><button type="button" class="btn" id="kijk">Controleer</button></div>'}`;
+  if(s.soort==='volgorde'){const rij=klaar?s.goed:(Q.antw[i]||[]);lijf=volgLijst(klaar?s.goed.map(v=>s.opties.find(o=>o.v===v)):s.opties,rij,klaar,'data-volg')+(klaar?'':'<div class="actions"><button type="button" class="btn" id="kijk">Controleer</button><button type="button" class="btn sec" id="wis">Opnieuw</button></div>');}
+  return `<section class="card step ${klaar?'done':''}" data-stap="${i}"><h3><span class="num">${i+1}</span>${s.titel}</h3>${h}${lijf}<div class="fbvak" aria-live="polite">${fbHTML(Q.fb[i])}</div></section>`;
+}
+function renderVraag(){
+  const {q}=Q,l=NIVEAUS.find(x=>x.id===R.id),klaar=af();
+  $('#left').innerHTML=`<div class="qhead"><span>${NIVEAUS.indexOf(l)+1}. ${l.titel} · vraag ${R.i+1} van ${ROUND_LEN}</span><span class="tag">${q.label}</span>${supDots()}<span class="grow"></span><button type="button" class="link" id="stop">Stoppen</button></div>
+    <div class="prompt" id="qtitel" tabindex="-1"><div class="ask">${q.vraag}</div><div class="big">${q.groot}</div></div>${q.stappen.slice(0,Q.stap+1).map(stapHTML).join('')}
+    ${klaar?`<div id="nextwrap">${Q.melding}<div class="actions" style="margin-top:10px"><button type="button" class="btn" id="verder">${R.i===ROUND_LEN-1?'Bekijk je resultaat':'Volgende vraag →'}</button></div></div>`:'<div class="actions"><button type="button" class="btn sec" id="voor">Doe alles voor</button></div>'}`;
+  beeldVraag();
+  $('#stop').onclick=()=>{R=Q=null;render();};
+  if($('#hint'))$('#hint').onclick=()=>{Q.hint[Q.stap]=true;R.hints++;renderVraag();$(`[data-stap="${Q.stap}"] button`)?.focus({preventScroll:true});};
+  $$('#left [data-v]:not(:disabled)').forEach(b=>b.onclick=()=>{const s=q.stappen[Q.stap];antwoord(typeof s.goed==='number'?+b.dataset.v:b.dataset.v);});
+  $$('[data-meer]:not(:disabled)').forEach(b=>b.onclick=()=>{const a=Q.antw[Q.stap]||=[],i=a.indexOf(b.dataset.meer);i<0?a.push(b.dataset.meer):a.splice(i,1);b.setAttribute('aria-pressed',String(i<0));});
+  $$('[data-volg]:not(:disabled)').forEach(b=>b.onclick=()=>{const a=Q.antw[Q.stap]||=[],v=+b.dataset.volg,i=a.indexOf(v);i<0?a.push(v):a.splice(i,1);renderVraag();$(`[data-volg="${v}"]`).focus({preventScroll:true});});
+  if($('#wis'))$('#wis').onclick=()=>{Q.antw[Q.stap]=[];renderVraag();$('#wis').focus();};
+  if($('#kijk'))$('#kijk').onclick=()=>antwoord(Q.antw[Q.stap]||[]);
+  if($('#voor'))$('#voor').onclick=()=>{Q.voor=true;while(!af())stapKlaar(['info',`<b>Voorgedaan.</b> ${antwoordTekst(q.stappen[Q.stap])}`]);rondVraagAf();};
+  if($('#verder'))$('#verder').onclick=()=>{R.i++;if(R.i>=ROUND_LEN){R.klaar=true;Q=null;const p=PROG[R.id]||{};p.best=Math.max(p.best||0,R.goed);if(R.goed>=MASTER)p.mastered=true;PROG[R.id]=p;bewaar('voortgang',PROG);render();}else nieuweVraag();};
+}
+function antwoordTekst(s){
+  const a=s.soort==='keuze'?s.opties.find(o=>o.v===s.goed).t:s.soort==='plaatje'?naam(s.goed,s.bord):s.soort==='meer'?s.goed.map(x=>kl(pbm(x).naam)).join(' en '):s.goed.map(v=>kl(s.opties.find(o=>o.v===v).t)).join(' → ');
+  const w=s.waarom,kaal=t=>t.replace(/[.\s]+$/,'').toLowerCase();return kaal(w).startsWith(kaal(a))?w:`${a.replace(/\.$/,'')}. ${w}`;
+}
+function stapKlaar(fb){Q.fb[Q.stap]=fb;Q.stap++;Q.pogingen=0;}
+function antwoord(v){
+  const i=Q.stap,s=Q.q.stappen[i];
+  if((s.soort==='meer'||s.soort==='volgorde')&&v.length<(s.soort==='volgorde'?s.goed.length:1)){Q.fb[i]=['hint',s.soort==='volgorde'?`Klik eerst alle ${s.goed.length} stappen aan.`:'Kies eerst een bord.'];renderVraag();return;}
+  if(klopt(s,v)){stapKlaar(['good',`<b>Goed!</b> ${s.waarom}`]);}
+  else{Q.fout=true;Q.pogingen++;if(s.soort!=='meer'&&s.soort!=='volgorde')(Q.antw[i+'f']||=[]).push(v);
+    if(Q.pogingen>=2)stapKlaar(['bad',`<b>Niet goed.</b> Het goede antwoord: ${antwoordTekst(s)}`]);
+    else{const extra=s.soort==='volgorde'?(t=>`${t?`De eerste ${t===1?'stap klopt':t+' stappen kloppen'}. `:''}Stap ${t+1} klopt niet.`)(goedTot(s,v)):'';
+      if(s.soort==='volgorde')Q.antw[i]=v.slice(0,goedTot(s,v));
+      Q.fb[i]=['bad',`<b>Niet goed.</b> ${extra||s.tip} ${s.hint}`];renderVraag();$(`[data-stap="${i}"] button:not(:disabled)`)?.focus({preventScroll:true});return;}}
+  if(af())rondVraagAf();else{renderVraag();const el=$(`[data-stap="${Q.stap}"]`);el.querySelector('button:not(.link)')?.focus({preventScroll:true});el.scrollIntoView({block:'nearest'});}
+}
+function rondVraagAf(){
+  const schoon=!Q.fout&&!Q.voor,i=SUPPORT.indexOf(R.support);R.res.push({ok:schoon,voor:Q.voor,t:Q.q.kort});schoon?R.goed++:R.fout++;
+  if(schoon){R.streak++;if(i<2&&R.streak>=(i?3:2)){R.support=SUPPORT[i+1];R.streak=0;Q.melding=`<div class="fb good">Goed bezig! Bij de volgende vraag krijg je minder hulp: <b>${SUP[R.support]}</b>.</div>`;}}
+  else{R.streak=0;if(i>0){R.support=SUPPORT[i-1];Q.melding=`<div class="fb info">Bij de volgende vraag krijg je weer meer hulp: <b>${SUP[R.support]}</b>.</div>`;}}
+  if(R.i===ROUND_LEN-1)Q.melding='';
+  $('#score').textContent=`${R.goed} van ${R.i+1} foutloos`;renderVraag();$('#verder').focus({preventScroll:true});$('#verder').scrollIntoView({block:'nearest'});
+}
+function renderResultaat(){
+  const l=NIVEAUS.find(x=>x.id===R.id);$('#score').textContent='';
+  toon({k:'werkplaats',open:[]});caption('Ronde klaar',`${R.goed} van ${ROUND_LEN} foutloos.`);
+  $('#left').innerHTML=`<section class="card"><h2 tabindex="-1" id="rtitel">Resultaat: ${l.titel}</h2><div class="sumgrid"><div><b>${R.goed}</b>foutloos</div><div><b>${R.fout}</b>niet foutloos</div><div><b>${R.hints}</b>hints</div></div>${R.goed>=MASTER?'<div class="fb good"><b>Onderdeel beheerst.</b> Ga verder met het volgende onderdeel.</div>':`<div class="fb bad"><b>Nog niet gehaald.</b> Je hebt ${MASTER} van de ${ROUND_LEN} vragen foutloos nodig. Oefen dit onderdeel nog een keer.</div>`}<ul class="reslist">${R.res.map(r=>`<li><span class="mk ${r.ok?'ok':'no'}">${r.ok?'✓':'✗'}</span><span>${r.t}${r.voor?' (voorgedaan)':''}</span></li>`).join('')}</ul><div class="actions"><button type="button" class="btn" id="terug">Naar het leerpad</button><button type="button" class="btn sec" id="nog">Nog een ronde</button></div></section>`;
+  $('#terug').onclick=()=>{R=null;render();};$('#nog').onclick=()=>startRonde(R.id);$('#rtitel').focus({preventScroll:true});
+}
+
+/* ---------- start ---------- */
+const par=new URLSearchParams(location.search),o0=ond(par.get('onderdeel'))?.id;
+if(o0){V.ond=o0;U.ond=o0;}
+const t0=TABS.includes(par.get('tab'))?par.get('tab'):'vrij';
+kiesTab(t0);if(t0==='oefen'&&o0)startRonde(o0);
+</script>
+<script src="../../terug.js" defer></script>
+</body>
+</html>

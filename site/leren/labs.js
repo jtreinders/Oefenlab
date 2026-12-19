@@ -229,6 +229,8 @@ window.LEREN_LABS = [
     banken: [{ bank: 'plc', ld: ['io', 'contact', 'logica', 'zelfhouding', 'timer', 'lezen', 'storing'] }] },
   { id: 'laslab', titel: 'Lassen', vak: 'techniek', bestand: '../techniek/laslab/', oefen: 'hash',
     banken: [{ bank: 'lassen', ld: ['methode', 'onderdelen', 'vermogen', 'inbreng', 'punt', 'veilig', 'fouten'] }] },
+  { id: 'gereedschap', titel: 'Gereedschap en machines', vak: 'techniek', bestand: '../techniek/gereedschap/index.html', oefen: 'tab',
+    banken: [{ bank: 'gereedschap', ld: ['herkennen', 'kiezen', 'volgorde', 'machines', 'veilig'] }] },
 
   /* ---------- hoger onderwijs ---------- */
   { id: 'orbitallab', titel: 'Orbitalen en elektronenconfiguratie', vak: 'hoger-onderwijs', bestand: '../hoger-onderwijs/orbitallab/index.html', oefen: 'tab',
