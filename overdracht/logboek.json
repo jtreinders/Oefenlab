@@ -10063,5 +10063,27 @@
     "type": "nieuw",
     "url": null,
     "vak": "techniek"
+  },
+  {
+    "id": "imaginaire-getallen-nieuw",
+    "publicatiedatum": null,
+    "titel": "Nieuw: Imaginaire getallen",
+    "omschrijving": "Waarom is i × i = −1? Zie hoe vermenigvuldigen de getallenlijn rekt en draait, en reken met punten a + bi.",
+    "vak": "wiskunde",
+    "lab": "wiskunde/imaginaire-getallen.html",
+    "onderdeel": null,
+    "url": null,
+    "type": "nieuw",
+    "prs": [
+      1865
+    ],
+    "status": "concept",
+    "publicatiebewijs": null,
+    "bewijsbestanden": [
+      "wiskunde/imaginaire-getallen.html",
+      "toetslab/banken/imaginaire-getallen.vragen.js",
+      "leren/labs.js",
+      "onderdelen.js"
+    ]
   }
 ]
