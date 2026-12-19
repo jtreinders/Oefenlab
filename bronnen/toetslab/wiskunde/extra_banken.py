@@ -764,4 +764,68 @@ CREK = dict(
          ('pool', 'Je weet dat vermenigvuldigen de moduli vermenigvuldigt en de argumenten optelt.')],
     fams=[cg_optel, cg_maal, cg_maal_re, cg_conj, cg_zz, cg_mod, cg_arg, cg_deel, cg_pool])
 
-EXTRA = [STAT, PROC, KANS, KWAD, RUIM, EENH, OPP, IMAG, CREK]
+# =============================== POOLVORM EN EULER ===============================
+def pe_pi(g):
+    """Hoek als veelvoud van π (stappen van 15°), anders in graden."""
+    if g == 0: return '0'
+    if g % 15: return f'{nl(g)}°'
+    t = g // 15; k = math.gcd(abs(t), 12); a, n = t // k, 12 // k
+    return f'{"−" if a < 0 else ""}{"" if abs(a) == 1 else abs(a)}π{"" if n == 1 else "/" + str(n)}'
+def pe_pool(r, g): return f'{"" if r == 1 else nl(r) + " · "}e^({"−" if g < 0 else ""}i·{pe_pi(abs(g))})'
+def pe_norm(g):
+    h = g % 360
+    return h - 360 if h > 180 else h
+def pe_r(R):
+    a, b = R.choice([(3, 4), (-3, 4), (5, -12), (-6, -8), (1, 1), (-2, 2), (2, -3), (-1, 3)])
+    m = math.hypot(a, b); heel = abs(m - round(m)) < 1e-9
+    return gt('pool', f'Schrijf {ig_cz(a, b)} als r · e^(iφ). Bereken r' + ('.' if heel else ' op twee decimalen.'), round(m) if heel else round(m, 2), f'r = √({nl(a)}² + {ig_haak(b, 0)}²) {"=" if heel else "≈"} {nl(m, 2)}.', tol=0.006, rtti='T1', fouten=[[abs(a) + abs(b), 'Gebruik Pythagoras.']])
+def pe_phi(R):
+    a, b = R.choice([(1, 1), (-1, 1), (-2, -2), (3, -3), (1, 2), (-3, 1), (-2, -5), (4, -1)])
+    g = math.degrees(math.atan2(b, a)); ruw = math.degrees(math.atan(b / a))
+    return gt('pool', f'Schrijf {ig_cz(a, b)} als r · e^(iφ). Bereken φ in graden, tussen −180° en 180°, op één decimaal.', round(g, 1), f'φ = arg({ig_cz(a, b)}) ≈ {nl(g, 1)}°.', tol=0.06, eenheid='°', rtti='T2',
+              fouten=[[round(ruw, 1), 'Links van de imaginaire as moet er 180° bij of af.']] if a < 0 else None)
+def pe_a(R):
+    r, g = R.choice([2, 3, 4]), R.choice([30, 60, 120, 135, 150, -30, -60, -135])
+    deel = R.choice(['reële', 'imaginaire']); w = r * (math.cos(math.radians(g)) if deel == 'reële' else math.sin(math.radians(g)))
+    return gt('pool', f'Schrijf {pe_pool(r, g)} als a + bi. Wat is het {deel} deel? Rond af op twee decimalen.', round(w, 2), f'{"a = r · cos φ" if deel == "reële" else "b = r · sin φ"} = {nl(r)} · {"cos" if deel == "reële" else "sin"} {nl(g)}° ≈ {nl(w, 2)}.', tol=0.006, rtti='T1')
+def pe_euler(R):
+    k = R.choice([1, 2, 3, 4, 5, 6, -1, -2])
+    return mc('euler', f'Hoeveel is e^({"−" if k < 0 else ""}i·{pe_pi(abs(k) * 90)})?', ['1', 'i', '−1', '−i'], (k % 4),
+              f'e^(iφ) = cos φ + i · sin φ. {pe_pi(k * 90)} is {nl(k * 90)}°: {["1", "i", "−1", "−i"][k % 4]}.', 'T1')
+def pe_euler_cos(R):
+    g = R.choice([30, 45, 60, 120, 135, 150, 210, 300])
+    return gt('euler', f'e^(i·{pe_pi(g)}) = a + bi. Bereken a op twee decimalen.', round(math.cos(math.radians(g)), 2), f'a = cos {pe_pi(g)} = cos {g}° ≈ {nl(math.cos(math.radians(g)), 2)}.', tol=0.006, rtti='T1',
+              fouten=[[round(math.sin(math.radians(g)), 2), 'Dat is sin φ, het imaginaire deel.']])
+def pe_maal(R):
+    r1, r2, g1, g2 = R.choice([2, 3, 4, 6]), R.choice([2, 3, 0.5]), R.choice([30, 45, 60, 120]), R.choice([15, 30, 45, 90])
+    maal = R.random() < 0.5
+    if R.random() < 0.5:
+        return gt('maal', f'Bereken de modulus van {pe_pool(r1, g1)} {"·" if maal else ":"} {pe_pool(r2, g2)}.', r1 * r2 if maal else r1 / r2, f'Moduli {"vermenigvuldigen" if maal else "delen"}: {nl(r1)} {"×" if maal else ":"} {nl(r2)} = {nl(r1 * r2 if maal else r1 / r2, 3)}.', tol=0.006, rtti='T1',
+                  fouten=[[r1 + r2 if maal else r1 * r2, 'Vermenigvuldigen: moduli keer. Delen: moduli delen.']])
+    g = g1 + g2 if maal else g1 - g2
+    return gt('maal', f'Bereken het argument (in graden) van {pe_pool(r1, g1)} {"·" if maal else ":"} {pe_pool(r2, g2)}.', g, f'Argumenten {"optellen" if maal else "aftrekken"}: {g1}° {"+" if maal else "−"} {g2}° = {g}°.', tol=0.05, eenheid='°', rtti='T1',
+              fouten=[[g1 - g2 if maal else g1 + g2, 'Vermenigvuldigen: argumenten optellen. Delen: aftrekken.']])
+def pe_macht(R):
+    n = R.randint(3, 10)
+    return gt('macht', f'Bereken de modulus van (1 + i){ig_sup(n)}. Rond af op twee decimalen.', round(2 ** (n / 2), 2), f'|1 + i| = √2, dus de modulus is (√2){ig_sup(n)} ≈ {nl(2 ** (n / 2), 2)}.', tol=0.006, rtti='T1', fouten=[[round(n * math.sqrt(2), 2), 'Neem de modulus tot de macht, niet keer n.']])
+def pe_macht_arg(R):
+    r, g, n = R.choice([2, 1, 3]), R.choice([30, 40, 45, 50, 60, 75]), R.randint(3, 9)
+    return gt('macht', f'Bereken het argument van ({pe_pool(r, g)}){ig_sup(n)} in graden, tussen −180° en 180°.', pe_norm(n * g), f'De Moivre: {n} × {g}° = {n * g}°. Tussen −180° en 180° is dat {nl(pe_norm(n * g))}°.', tol=0.05, eenheid='°', rtti='T2')
+def pe_wortel(R):
+    n, ri, g = R.choice([2, 3, 4, 5]), R.choice([2, 3]), R.choice([0, 60, 90, 180])
+    return gt('wortel', f'Los op: z{ig_sup(n)} = {pe_pool(ri ** n, g)}. Wat is de modulus van de oplossingen?', ri, f'De modulus is de {n}e-machtswortel van {nl(ri ** n)}: {nl(ri)}.', tol=0.006, rtti='T1', fouten=[[ri ** n / n, f'Neem de {n}e-machtswortel, niet delen door {n}.']])
+def pe_wortel_hoek(R):
+    n = R.choice([3, 4, 5, 6, 8, 10]); w = R.choice(['1', '−1', 'i', '8', '16i'])
+    return gt('wortel', f'De oplossingen van z{ig_sup(n)} = {w} liggen op een cirkel. Hoeveel graden liggen twee buren uit elkaar?', 360 / n, f'Er zijn {n} oplossingen, gelijk verdeeld over 360°: 360° : {n} = {nl(360 / n, 1)}°.', tol=0.06, eenheid='°', rtti='T1', fouten=[[n, f'Deel 360° door {n}.']])
+POOL = dict(
+    bid='poolvorm-euler', titel='Poolvorm en Euler', pad='../wiskunde/poolvorm-euler.html', naam='Poolvorm en Euler', oefen='?tab=oefen',
+    jaren=[5, 6], niveaus=['vwo'], doelgroep='vwo wiskunde D en hoger onderwijs',
+    oms='Poolvorm r · e^(iφ), de formule van Euler, vermenigvuldigen en delen in poolvorm, De Moivre en n-de-machtswortels.',
+    lds=[('pool', 'Je kunt een complex getal omzetten naar poolvorm r · e^(iφ) en terug naar a + bi.'),
+         ('euler', 'Je kent de formule van Euler, e^(iφ) = cos φ + i · sin φ, en je weet dat e^(iπ) = −1.'),
+         ('maal', 'Je kunt in poolvorm vermenigvuldigen en delen.'),
+         ('macht', 'Je kunt machten berekenen met De Moivre.'),
+         ('wortel', 'Je kunt de n oplossingen van zⁿ = w vinden.')],
+    fams=[pe_r, pe_phi, pe_a, pe_euler, pe_euler_cos, pe_maal, pe_macht, pe_macht_arg, pe_wortel, pe_wortel_hoek])
+
+EXTRA = [STAT, PROC, KANS, KWAD, RUIM, EENH, OPP, IMAG, CREK, POOL]
