@@ -3,7 +3,7 @@
    grafiekpunten binnen het assenstelsel, registratie en lokale links. */
 const fs = require('node:fs'), vm = require('node:vm'), assert = require('node:assert/strict'), path = require('node:path');
 const root = path.resolve(__dirname, '../../..');
-const ids = ['parabolen','pythagoras','goniometrie','gelijkvormigheid','herleiden','ongelijkheden','lijnen','groei','verbanden','statistiek','procenten','kans','kwadratische-vergelijkingen'];
+const ids = ['parabolen','pythagoras','goniometrie','gelijkvormigheid','herleiden','ongelijkheden','lijnen','groei','verbanden','statistiek','procenten','kans','kwadratische-vergelijkingen','imaginaire-getallen','complexe-getallen','poolvorm-euler','complexe-vergelijkingen'];
 const index = fs.readFileSync(path.join(root, 'site/presentatielab/index.html'), 'utf8');
 let n = 0;
 for (const id of ids) {
