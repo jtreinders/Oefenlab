@@ -320,15 +320,363 @@
     if (S.banner) tekenBanner();
   }
 
+  // Alleen beeld: de binnenrand komt uit dezelfde punten als de bestaande
+  // buis. Textuur zit uitsluitend buiten de botsingsgrens en schuift mee in wereldcoördinaten.
+  function tekenSlokdarmwand(punten) {
+    const z = ZONES.find(z => z.id === 'slokdarm');
+    if (!z || S.cam >= z.eind || S.cam + W <= z.begin + 75) return;
+    const klem = n => Math.max(0, Math.min(1, n));
+    const glooi = n => { n=klem(n); return n*n*(3-2*n); };
+    const dek = wx => glooi((wx-z.begin-75)/220) * glooi((z.eind-wx)/185);
+    const knijp = w => klem((1-w/z.breed)/.44);
+    const diepte = (w,wx) => dek(wx)*(50+13*knijp(w));
+    for (const kant of [-1,1]) {
+      const curve = (x,m,w,f) => m+kant*(w+f*diepte(w,S.cam+x));
+      g.save();
+      g.beginPath();
+      punten.forEach(([x,m,w],i)=>{if(i) g.lineTo(x,curve(x,m,w,0)); else g.moveTo(x,curve(x,m,w,0));});
+      for (let i=punten.length-1;i>=0;i--) {
+        const [x,m,w]=punten[i]; g.lineTo(x,curve(x,m,w,1.8));
+      }
+      g.closePath(); g.clip();
+      const kleuren=['#41132c','#4f1733','#60233e','#79304b','#833651','#943a53','#a0465f','#b5536d','#cd6078','#ec8294'];
+      for (let j=0;j<kleuren.length;j++) {
+        const f=1.8*(1-j/kleuren.length);
+        g.beginPath();
+        punten.forEach(([x,m,w],i)=>{if(i) g.lineTo(x,curve(x,m,w,0)); else g.moveTo(x,curve(x,m,w,0));});
+        for (let i=punten.length-1;i>=0;i--) {
+          const [x,m,w]=punten[i]; g.lineTo(x,curve(x,m,w,f));
+        }
+        g.closePath(); g.fillStyle=kleuren[j]; g.fill();
+      }
+      // Repeterende vezels bewegen met de buis; geen valse obstakels in de holte.
+      for (let n=Math.floor(S.cam/12)-2;n*12<S.cam+W+45;n++) {
+        const wx=n*12+hash(n+63)*4, x=wx-S.cam, a=dek(wx);
+        if (a<.01) continue;
+        const {m,w}=buis(wx,S.t), q=knijp(w), d=diepte(w,wx);
+        for (let j=0;j<2;j++) {
+          const shift=j*2.7;
+          g.beginPath();
+          g.moveTo(x+shift, m+kant*(w+3));
+          g.bezierCurveTo(x-3+shift,m+kant*(w+d*.32), x+21+shift,m+kant*(w+d*.68), x+12+shift,m+kant*(w+d*1.35));
+          g.lineWidth=j?1.2:3.2;
+          g.strokeStyle=j?'rgba(255,168,173,'+((.14+q*.17)*a)+')':'rgba(44,7,30,'+((.20+q*.37)*a)+')';
+          g.stroke();
+        }
+      }
+      g.restore();
+    }
+  }
+
+  // Maagplooien: breed, golvend en pruimpaars, anders dan de roze-rode slokdarm.
+  // Volgt dezelfde wanden als het spel; verandert geen enkele botsing.
+  function tekenMaagwand(punten) {
+    const z=ZONES.find(zone=>zone.id==='maag');
+    if (!z || S.cam+W+8<=z.begin || S.cam-8>=z.eind) return;
+    const clamp=n=>Math.max(0,Math.min(1,n));
+    const diepte=(w,wx)=> (34+24*clamp((1-w/z.breed)/.16)) *
+      Math.min(clamp((wx-z.begin)/320),clamp((z.eind-wx)/190));
+    const palet=['#65417c','#55346d','#472b62','#402451','#4b2a62','#60377b','#774a91','#8d5ba9','#a875bf','#c798d8'];
+    for (const kant of [-1,1]) {
+      const curve=(x,m,w,f)=>m+kant*(w+diepte(w,S.cam+x)*f);
+      const zoomBand=f=>{
+        g.beginPath();
+        punten.forEach(([x,m,w],i)=>{if(i)g.lineTo(x,curve(x,m,w,0));else g.moveTo(x,curve(x,m,w,0));});
+        for(let i=punten.length-1;i>=0;i--){
+          const [x,m,w]=punten[i];g.lineTo(x,curve(x,m,w,f));
+        }
+        g.closePath();
+      };
+      g.save(); zoomBand(1.7); g.clip();
+      for(let j=0;j<palet.length;j++){
+        zoomBand(1.7*(1-j/palet.length));g.fillStyle=palet[j];g.fill();
+      }
+      // Bij het kneden worden de plooien dieper als de wand meer samenknijpt.
+      for(let n=Math.floor((S.cam-90)/51);n*51<S.cam+W+90;n++){
+        const wx=n*51+hash(n+279)*13, x=wx-S.cam;
+        const {m,w}=buis(wx,S.t),d=diepte(w,wx);
+        if(d<3)continue;
+        const q=clamp((1-w/z.breed)/.16), y=m+kant*w, richting=kant;
+        const uit=(9+hash(n+22)*7+q*3)*richting;
+        const lengte=d*(.87+.22*hash(n+42));
+        const boog=(delta,stroke,breed)=>{
+          g.beginPath();g.moveTo(x+delta,y+kant*2);
+          g.bezierCurveTo(x-uit*.33+delta,y+kant*lengte*.22,
+                          x+uit*1.1+delta,y+kant*lengte*.56,
+                          x+uit*.88+delta,y+kant*lengte);
+          g.lineWidth=breed;g.lineCap='round';g.strokeStyle=stroke;g.stroke();
+        };
+        boog(0,'rgba(32,13,57,.67)',10+q*9);
+        boog(5,'rgba(201,157,228,.55)',4+q*2);
+        boog(8,'rgba(232,193,248,.26)',1.3);
+      }
+      g.restore();
+    }
+  }
+
+  function tekenDarmvlok(x,m,w,k,golf) {
+    // Dezelfde voet, top en lengte als de originele lijn. Het kanaal blijft vrij.
+    const y=m+k*w, top=y-k*20, tx=x-k*golf;
+    g.save();
+    g.beginPath();
+    g.moveTo(x-7,y);
+    g.bezierCurveTo(x-5,y-k*6,tx-6,top-k*1,tx,top-k*1.5);
+    g.bezierCurveTo(tx+6,top-k*1, x+5,y-k*6,x+7,y);
+    g.closePath();
+    const gl=g.createLinearGradient(x-7,y,tx+4,top);
+    gl.addColorStop(0,'#547ca2');gl.addColorStop(.52,'#d58d79');gl.addColorStop(1,'#ffb998');
+    g.fillStyle=gl;g.fill();g.clip();g.lineCap='round';
+    g.strokeStyle='#8c344c';g.lineWidth=1.6;
+    g.beginPath();g.moveTo(x-2.6,y);g.quadraticCurveTo(tx-3,y-k*12,tx-2,top+k*4);
+    g.quadraticCurveTo(tx+3,top+k*1,tx+2,top+k*8);g.lineTo(x+2.7,y);g.stroke();
+    g.strokeStyle='#d5fff1';g.lineWidth=1.6;
+    g.beginPath();g.moveTo(x,y);g.quadraticCurveTo(tx+.7,y-k*9,tx+.3,top+k*7);g.stroke();
+    g.restore();
+  }
+
+  function tekenDarmwand(punten) {
+    // De dunne lijnen in de wand zijn een schematische weergave van bloed en lymfe.
+    g.save();
+    for(const kant of [-1,1]) {
+      for(const [afstand,dikte,kleur] of [[12,13,'rgba(9,43,59,.38)'],[10,2.4,'rgba(255,144,148,.33)'],[22,2,'rgba(167,237,221,.25)']]) {
+        g.beginPath();let teken=false;
+        for(const [x,m,w,z] of punten){
+          if(!ZONES[z].vlokken){teken=false;continue;}
+          const boog=3*Math.sin((x+S.cam)*.048);
+          const y=m+kant*(w+afstand+boog);
+          if(teken)g.lineTo(x,y);else g.moveTo(x,y);
+          teken=true;
+        }
+        g.strokeStyle=kleur;g.lineWidth=dikte;g.stroke();
+      }
+    }
+    g.restore();
+  }
+
+  function tekenDikkeDarmwand(punten) {
+    // Brede buitenplooien. Anders dan bij de dunne darm steekt er niets in het speelveld.
+    const z=ZONES.find(zone=>zone.id==='dikkedarm');
+    if (!z || S.cam+W+8<=z.begin || S.cam-8>=z.eind) return;
+    const clamp=n=>Math.min(1,Math.max(0,n));
+    const diep=x=>{
+      const w=S.cam+x, f=clamp((w-z.begin)/230)*clamp((z.eind+120-w)/140);
+      return f*(25+30*Math.pow(.5+.5*Math.cos((w-z.begin)*Math.PI*2/128),.72));
+    };
+    for(const kant of [-1,1]) {
+      const band=f=>{
+        g.beginPath();
+        punten.forEach(([x,m,w],i)=>{if(i)g.lineTo(x,m+kant*w);else g.moveTo(x,m+kant*w);});
+        for(let i=punten.length-1;i>=0;i--){
+          const [x,m,w]=punten[i];g.lineTo(x,m+kant*(w+f*diep(x)));
+        }
+        g.closePath();
+      };
+      g.save();band(1.45);g.clip();
+      const p=['#765039','#533321','#64402a','#825334','#986441','#ac774f','#c08a60','#d7a47a'];
+      p.forEach((kl,i)=>{band(1.45*(1-i/p.length));g.fillStyle=kl;g.fill();});
+      for(let n=Math.floor((S.cam-z.begin)/128)-1;z.begin+(n+.5)*128<S.cam+W+75;n++){
+        const wx=z.begin+(n+.5)*128,x=wx-S.cam,d=diep(x);
+        if(d<5)continue;
+        const {m,w}=buis(wx,S.t),y=m+kant*w;
+        for(const [j,l,kleur] of [[0,7,'rgba(73,35,20,.60)'],[5,2,'rgba(243,182,129,.45)']]){
+          g.beginPath();g.moveTo(x+j,y+kant*2);
+          g.quadraticCurveTo(x+j+9,y+kant*d*.46,x+j+5,y+kant*d*1.35);
+          g.lineWidth=l;g.strokeStyle=kleur;g.stroke();
+        }
+      }
+      g.restore();
+    }
+  }
+
+  function tekenWaterDikkeDarm(x,y) {
+    g.save();
+    const gl=g.createLinearGradient(x-7,y-14,x+7,y+11);
+    gl.addColorStop(0,'#e1fcff');gl.addColorStop(.38,'#56e0fd');gl.addColorStop(1,'#2979e2');
+    g.fillStyle=gl;druppel(x,y,11);
+    g.strokeStyle='#c1f5ff';g.lineWidth=1.35;g.stroke();
+    g.beginPath();g.ellipse(x-4,y-2,1.9,4,-.17,0,Math.PI*2);
+    g.fillStyle='#edfeff';g.fill();g.restore();
+  }
+
+  function tekenDarmbacterie(x,y,t) {
+    g.save();g.translate(x,y);g.rotate(Math.sin(t)*.5);
+    const gl=g.createLinearGradient(-7,-8,7,8);
+    gl.addColorStop(0,'#ffe3ad');gl.addColorStop(.4,'#e9ad61');gl.addColorStop(1,'#b55b31');
+    g.beginPath();g.ellipse(0,0,14,7,0,0,Math.PI*2);
+    g.fillStyle=gl;g.fill();g.lineWidth=1.3;g.strokeStyle='#ffe0a2';g.stroke();
+    g.beginPath(); g.moveTo(-8,-1);g.bezierCurveTo(-3,-6,1,6,7,1);
+    g.strokeStyle='#903e28';g.lineWidth=1.55;g.stroke();
+    g.fillStyle='#fff0c1';
+    for (const [px,py] of [[-8,2],[-2,-3],[6,-2],[9,1]]) {
+      g.beginPath();g.arc(px,py,1,0,Math.PI*2);g.fill();
+    }
+    g.restore();
+  }
+
+  function tekenMondwand(punten) {
+    for(const kant of [-1,1]){
+      g.save();
+      for(const [a,d,kl] of [[17,22,'rgba(100,27,62,.27)'],[9,17,'rgba(255,131,150,.22)'],[3,5,'rgba(255,179,187,.20)']]){
+        g.beginPath(); let bezig=false;
+        for(const [x,m,w,z] of punten){
+          if(ZONES[z].id!=='mond'){bezig=false;continue;}
+          const y=m+kant*(w+a);
+          if(bezig)g.lineTo(x,y);else g.moveTo(x,y);
+          bezig=true;
+        }
+        g.strokeStyle=kl;g.lineWidth=d;g.stroke();
+      }
+      g.restore();
+    }
+  }
+
+  function tekenKiezen(x,b,w,l) {
+    // De volledige oorspronkelijke omtrek blijft de buitenkant van elke kies,
+    // inclusief de vlakke rand op de werkelijke grens van de kauwbeweging.
+    for(const k of [1,-1]){
+      const basis=b.m-k*b.w;
+      g.save();g.translate(x,basis);g.scale(1,k);
+      g.beginPath();g.roundRect(-w/2,-20,w,l+20,[0,0,14,14]);g.clip();
+      const email=g.createLinearGradient(-w/2,0,w/2,0);
+      [[0,'#a69b98'],[.16,'#e1d4ba'],[.43,'#fff9e6'],[.62,'#f8ecd0'],[.83,'#d7c6a9'],[1,'#a99787']].forEach(([f,c])=>email.addColorStop(f,c));
+      g.fillStyle=email;g.fillRect(-w/2,-20,w,l+20);
+      // Bij ver uitschuiven lijkt alleen het uiteinde op glazuur; daarboven
+      // blijft de gum zichtbaar als één bewegend obstakel met dezelfde omvang.
+      if(l>20){
+        const hals=Math.max(-7,l-37);
+        const gum=g.createLinearGradient(-w/2,0,w/2,0);
+        gum.addColorStop(0,'#982e50');gum.addColorStop(.38,'#d2657e');gum.addColorStop(.73,'#af375b');gum.addColorStop(1,'#812444');
+        g.fillStyle=gum;
+        g.beginPath();g.moveTo(-w/2,-20);g.lineTo(w/2,-20);g.lineTo(w/2,hals+5);
+        g.bezierCurveTo(w*.18,hals-3,-w*.22,hals-7,-w/2,hals+4);
+        g.closePath();g.fill();
+        g.strokeStyle='rgba(255,172,168,.62)';g.lineWidth=1.5;
+        g.beginPath();g.moveTo(-w/2,hals+4);g.bezierCurveTo(-w*.22,hals-7,w*.18,hals-3,w/2,hals+5);g.stroke();
+      }
+      // Drie kauwknobbels en de donkerdere groeven lezen ook op een kleine telefoon.
+      const kuil=Math.min(13,(l+20)*.4);
+      const diepte=g.createLinearGradient(0,l-kuil*1.6,0,l);
+      diepte.addColorStop(0,'rgba(101,77,66,0)');diepte.addColorStop(1,'rgba(101,77,66,.46)');
+      g.fillStyle=diepte;g.fillRect(-w/2,l-kuil*1.6,w,kuil*1.6);
+      g.beginPath();g.moveTo(-w*.36,l-4);
+      g.bezierCurveTo(-w*.28,l-2,-w*.22,l-2,-w*.16,l-kuil*.8);
+      g.bezierCurveTo(-w*.09,l-3,w*.06,l-2,w*.12,l-kuil*.9);
+      g.bezierCurveTo(w*.18,l-2,w*.31,l-2,w*.36,l-5);
+      g.strokeStyle='#ae9279';g.lineWidth=1.6;g.stroke();
+      g.beginPath();g.ellipse(-w*.17,l-kuil*1.52,5,Math.min(11,kuil*.64),-.08,0,7);
+      g.fillStyle='rgba(255,255,255,.62)';g.fill();
+      g.beginPath();g.moveTo(-w/2,-9);
+      g.bezierCurveTo(-w*.25,0,w*.13,2,w/2,-8);
+      g.lineTo(w/2,-21);g.lineTo(-w/2,-21);g.closePath();
+      const tandvlees=g.createLinearGradient(0,-20,0,1);
+      tandvlees.addColorStop(0,'#a94e71');tandvlees.addColorStop(1,'#d57f92');
+      g.fillStyle=tandvlees;g.fill();
+      g.restore();
+      g.save();g.translate(x,basis);g.scale(1,k);
+      const rand=g.createLinearGradient(0,-7,0,Math.max(1,l));
+      rand.addColorStop(0,'rgba(223,131,150,0)');
+      rand.addColorStop(Math.max(.02,1-Math.min(.85,34/(l+7))),'#d9829a');
+      rand.addColorStop(1,'#e7d9bb');
+      g.beginPath();g.roundRect(-w/2,-20,w,l+20,[0,0,14,14]);g.lineWidth=2;g.strokeStyle=rand;g.stroke();g.restore();
+    }
+    // Zelfde canvasstatus als bij de oorspronkelijke tandtekening.
+    g.fillStyle='#f6f1e4';g.strokeStyle='#bdb39c';g.lineWidth=2;
+  }
+
+  function tekenTwaalfwand(punten) {
+    const z=ZONES.find(zone=>zone.id==='twaalfvinger');
+    if(!z || S.cam+W+8<=z.begin || S.cam-8>=z.eind) return;
+    const clamp=n=>Math.min(1,Math.max(0,n));
+    const breedte=x=>{
+      const wx=S.cam+x, f=clamp((wx-z.begin)/150)*clamp((z.eind-wx)/150);
+      return (34+6*Math.cos(wx*.073)+3*Math.cos(wx*.15))*f;
+    };
+    for(const kant of [-1,1]){
+      const band=f=>{
+        g.beginPath();
+        punten.forEach(([x,m,w],i)=>{if(i)g.lineTo(x,m+kant*w);else g.moveTo(x,m+kant*w);});
+        for(let i=punten.length-1;i>=0;i--){
+          const [x,m,w]=punten[i];g.lineTo(x,m+kant*(w+f*breedte(x)));
+        }
+        g.closePath();
+      };
+      g.save();band(1.35);g.clip();
+      const p=['#a56146','#93513a','#a75239','#bc6040','#ca7049','#d88254','#ec9b6b','#ffc086'];
+      p.forEach((kl,i)=>{band(1.35*(1-i/p.length));g.fillStyle=kl;g.fill();});
+      for(let n=Math.floor(S.cam/45)-2;n*45<S.cam+W+55;n++){
+        const wx=n*45+hash(n+435)*12,x=wx-S.cam,d=breedte(x);
+        if(d<5)continue;
+        const {m,w}=buis(wx,S.t),y=m+kant*w;
+        for(const [j,l,kleur] of [[0,5,'rgba(118,48,37,.45)'],[3.5,1.8,'rgba(255,209,161,.45)']]){
+          g.beginPath();g.moveTo(x+j,y+kant*1);
+          g.bezierCurveTo(x+j-6,y+kant*d*.36,x+j+12,y+kant*d*.64,x+j+3,y+kant*d*1.17);
+          g.lineWidth=l;g.strokeStyle=kleur;g.stroke();
+        }
+      }
+      g.restore();
+    }
+  }
+
+  function tekenGalDruppel(x,y) {
+    g.save();
+    const gl=g.createLinearGradient(x-6,y-12,x+6,y+9);
+    gl.addColorStop(0,'#e1ffbf');gl.addColorStop(.4,'#a8e949');gl.addColorStop(1,'#426d23');
+    g.fillStyle=gl;druppel(x,y,9);
+    g.strokeStyle='#c9f49c';g.lineWidth=1.35;g.stroke();
+    g.beginPath();g.ellipse(x-3,y-1,1.7,3.4,.15,0,Math.PI*2);
+    g.fillStyle='#f0ffd7';g.fill();g.restore();
+  }
+
+  function tekenEnzymMarkering(x,y,doel){
+    if(!DELEN.includes(doel))return;
+    g.save();g.fillStyle='#141020';g.strokeStyle='#141020';g.lineWidth=1.4;g.lineCap='round';
+    g.translate(x+5,y+3);
+    if(doel==='K'){
+      g.beginPath();
+      for(let i=0;i<6;i++)g.lineTo(3.2*Math.cos(i*Math.PI/3),3.2*Math.sin(i*Math.PI/3));
+      g.closePath();g.stroke();
+    }else if(doel==='E'){
+      for(const [u,v] of [[0,-2],[-2,1.5],[2,1.5]]){g.beginPath();g.arc(u,v,1.15,0,Math.PI*2);g.fill();}
+    }else{
+      g.beginPath();g.moveTo(-2,-2.5);g.lineTo(-2,2.5);g.moveTo(2,-2.5);g.lineTo(2,2.5);g.stroke();
+    }
+    g.restore();
+  }
+
+  function tekenTwaalfNamen(items) {
+    const vakken=[];
+    g.save();
+    for(const {e,sx} of items.sort((a,b)=>b.e.y-a.e.y || a.sx-b.sx)){
+      if(sx<0 || sx>W)continue;
+      const naam=naamEnzym(e.enz), half=g.measureText(naam).width/2+4;
+      const x=Math.max(half,Math.min(W-half,sx)), basis=Math.max(61,e.y-21);
+      const vrij=y=>vakken.every(k=>Math.abs(k.y-y)>=15 || Math.abs(k.x-x)>=k.half+half);
+      const boven=[basis,basis-15,basis-30,basis-45].filter(y=>y>=61);
+      const onder=[e.y+24,e.y+39,e.y+54].filter(y=>y<=H-9);
+      const y=[...boven,...onder].find(vrij);
+      if(y===undefined)continue; // De kleur en het symbool blijven zichtbaar als het te druk wordt.
+      vakken.push({x,y,half});
+      if(Math.abs(y-(e.y-21))>8){
+        g.strokeStyle='rgba(255,235,219,.6)';g.lineWidth=1;
+        g.beginPath();g.moveTo(x,y+(y<e.y?3:-12));g.lineTo(sx,e.y+(y<e.y?-14:15));g.stroke();
+      }
+      g.strokeStyle='#251322';g.lineWidth=3;g.strokeText(naam,x,y);
+      g.fillStyle='#fff';g.fillText(naam,x,y);
+    }
+    g.restore();
+  }
+
   function tekenWereld(r) {
     g.fillStyle = '#12040a'; g.fillRect(-10, -10, W + 20, H + 20);
     const stap = 8, punten = [];
     for (let sx = -stap; sx <= W + stap; sx += stap) { const b = buis(S.cam + sx, S.t); punten.push([sx, b.m, b.w, zoneVan(S.cam + sx)]); }
     for (let i = 0; i < punten.length - 1; i++) {
       const [x, m, w, z] = punten[i], [x2, m2, w2] = punten[i + 1], zo = ZONES[z];
-      g.fillStyle = zo.kleur;
+      const paarseMaag = !r && zo.id === 'maag';
+      const blauweDarm = !r && zo.id === 'dunnedarm';
+      g.fillStyle = paarseMaag ? '#302043' : blauweDarm ? '#133847' : !r && zo.id === 'dikkedarm' ? '#422b24' : !r && zo.id === 'twaalfvinger' ? '#572a28' : zo.kleur;
       g.beginPath(); g.moveTo(x, m - w); g.lineTo(x2 + 3, m2 - w2); g.lineTo(x2 + 3, m2 + w2); g.lineTo(x, m + w); g.fill();
-      g.fillStyle = zo.wand;
+      g.fillStyle = paarseMaag ? '#65417c' : blauweDarm ? '#426d80' : !r && zo.id === 'dikkedarm' ? '#765039' : !r && zo.id === 'twaalfvinger' ? '#a56146' : zo.wand;
       g.fillRect(x, -10, stap + 3, m - w + 10);
       g.fillRect(x, m + w, stap + 3, H - (m + w) + 10);
     }
@@ -347,6 +695,7 @@
         const x = n * 50 - S.cam * 0.6, bb = buis(S.cam + x, S.t);
         g.beginPath(); g.arc(x, bb.m + (hash(n + 11) - 0.5) * bb.w * 1.6, 2 + hash(n + 5) * 3, 0, 7); g.fill();
       }
+      tekenMondwand(punten); tekenSlokdarmwand(punten); tekenMaagwand(punten); tekenTwaalfwand(punten); tekenDarmwand(punten); tekenDikkeDarmwand(punten);
       // binnenrand: glans
       g.strokeStyle = 'rgba(255,255,255,.10)'; g.lineWidth = 14;
       ['-', '+'].forEach(k => { g.beginPath(); punten.forEach(([x, m, w], i) => { const y = k === '-' ? m - w : m + w; i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.stroke(); });
@@ -357,6 +706,12 @@
     punten.forEach(([x, m, w, z], i) => {
       if (!ZONES[z].vlokken || i % 3) return;
       const golf = Math.sin(S.t * 2 + x * 0.05) * 3;
+      if (!r) {
+        tekenDarmvlok(x,m,w,-1,golf);
+        tekenDarmvlok(x,m,w,1,golf);
+        g.lineCap = "round"; g.lineWidth = 2; g.strokeStyle = "#c0182b";
+        return;
+      }
       g.strokeStyle = '#f39aac'; g.lineWidth = 7; g.lineCap = 'round';
       g.beginPath(); g.moveTo(x, m - w); g.lineTo(x + golf, m - w + 20); g.stroke();
       g.beginPath(); g.moveTo(x, m + w); g.lineTo(x - golf, m + w - 20); g.stroke();
@@ -370,10 +725,10 @@
       if (e.soort === 'tanden') tekenTanden(e, sx);
       else if (e.soort === 'enzym') tekenEnzym(e, sx, r);
       else if (e.soort === 'zuur') { g.fillStyle = '#d6ff3f'; druppel(sx, e.y, 8); }
-      else if (e.soort === 'gal') { g.fillStyle = '#7bc043'; druppel(sx, e.y, 9); }
+      else if (e.soort === 'gal') { if (!r) tekenGalDruppel(sx,e.y); else { g.fillStyle = '#7bc043'; druppel(sx, e.y, 9); } }
       else if (e.soort === 'slijm') { g.fillStyle = 'rgba(157,255,157,.85)'; g.beginPath(); g.arc(sx, e.y, 13, 0, 7); g.fill(); }
-      else if (e.soort === 'water') { g.fillStyle = '#8fd3ff'; druppel(sx, e.y, 11); }
-      else if (e.soort === 'bacterie') { g.fillStyle = '#c9a46b'; g.beginPath(); g.ellipse(sx, e.y, 14, 7, Math.sin(e.t) * 0.5, 0, 7); g.fill(); }
+      else if (e.soort === 'water') { if (!r) tekenWaterDikkeDarm(sx,e.y); else { g.fillStyle = '#8fd3ff'; druppel(sx, e.y, 11); } }
+      else if (e.soort === 'bacterie') { if (!r) { tekenDarmbacterie(sx,e.y,e.t); continue; } g.fillStyle = '#c9a46b'; g.beginPath(); g.ellipse(sx, e.y, 14, 7, Math.sin(e.t) * 0.5, 0, 7); g.fill(); }
     }
     for (const k of S.bits) {
       g.fillStyle = D.delen[k.deel].kleur;
@@ -386,14 +741,17 @@
 
   /* Alle tekst scherp op het grote doek. */
   function tekenLabels(r) {
+    const twaalfNamen = [];
     g.textAlign = 'center';
     g.font = r ? '8px "Press Start 2P", monospace' : '700 13px "Atkinson Hyperlegible", sans-serif';
     for (const e of S.ent) {
       const sx = e.x - S.cam; if (sx > W + 60 || sx < -40) continue;
-      if (e.soort === 'enzym') { g.fillStyle = '#fff'; g.fillText(naamEnzym(e.enz), sx, e.y - 21); }
+      if (e.soort === 'enzym' && !r && ZONES[zoneVan(e.x)].id === 'twaalfvinger') twaalfNamen.push({e,sx});
+      else if (e.soort === 'enzym') { g.fillStyle = '#fff'; g.fillText(naamEnzym(e.enz), sx, e.y - 21); }
       else if (e.soort === 'slijm') { g.fillStyle = '#12040a'; g.fillText('slijm', sx, e.y + 4); }
       else if (e.soort === 'zuur') { g.fillStyle = '#12040a'; g.fillText('H⁺', sx, e.y + 6); }
     }
+    if (twaalfNamen.length) tekenTwaalfNamen(twaalfNamen);
     const p = S.p, hoek = { K: -Math.PI / 2, E: Math.PI * 5 / 6, V: Math.PI / 6 };
     g.font = r ? '9px "Press Start 2P", monospace' : '700 12px "Atkinson Hyperlegible", sans-serif';
     if (stelsel()) tekenBrokLabels(r);
@@ -413,6 +771,7 @@
 
   function tekenTanden(e, sx) {
     const bb = buis(e.x, S.t), l = e.lang || 0;
+    if (!retro()) { tekenKiezen(sx,bb,e.breed,l); return; }
     g.fillStyle = '#f6f1e4'; g.strokeStyle = '#bdb39c'; g.lineWidth = 2;
     const bovenY = bb.m - bb.w, onderY = bb.m + bb.w;
     g.beginPath(); g.roundRect(sx - e.breed / 2, bovenY - 20, e.breed, l + 20, [0, 0, 14, 14]); g.fill(); g.stroke();
@@ -431,6 +790,7 @@
     }
     g.beginPath(); g.moveTo(sx, e.y); g.arc(sx, e.y, 14, Math.PI + bek, Math.PI - bek + 2 * Math.PI, false); g.closePath(); g.fill();
     g.fillStyle = '#12040a'; g.beginPath(); g.arc(sx + 3, e.y - 7, 2.2, 0, 7); g.fill();
+    if (!r && ZONES[zoneVan(e.x)].id === 'twaalfvinger') tekenEnzymMarkering(sx,e.y,doel);
   }
 
   function tekenSpeler(r) {
