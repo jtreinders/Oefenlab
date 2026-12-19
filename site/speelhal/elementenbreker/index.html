@@ -43,6 +43,11 @@
   .keuze[aria-pressed="true"] { background: var(--cyaan); color: #07060f; }
   .groot { font-family: var(--pixel); font-size: 14px; border-color: var(--geel); color: var(--geel); background: rgba(255,225,77,.08); }
   .klein { font-size: 15px; color: var(--zacht); }
+  .speel { font-size: 20px; padding: 14px 34px; min-height: 60px; background: var(--geel); color: #1a0a24; box-shadow: 0 0 16px rgba(255,225,77,.5); }
+  .speel:hover { background: #fff07a; }
+  details.meer { margin: 14px auto; max-width: 600px; text-align: center; border-top: 1px dashed #3a3160; padding-top: 6px; }
+  details.meer summary { display: inline-flex; align-items: center; min-height: 44px; cursor: pointer; color: var(--zacht); padding: 0 10px; }
+  details.meer summary:hover { color: var(--tekst); }
   .sterren { font-size: 34px; letter-spacing: 6px; color: var(--geel); }
   .records { margin: 6px auto; border-collapse: collapse; font-size: 16px; }
   .records td { padding: 2px 10px; }
@@ -78,14 +83,18 @@
   <section class="scherm" id="menu" aria-labelledby="menuTitel">
     <div class="paneel">
       <h1 id="menuTitel">ELEMENTENBREKER</h1>
-      <p>Kaats de bal terug en breek de muur af. Zeven levels, elk met een eigen regel uit de scheikunde: periodiek systeem, atoombouw, ionrooster, moleculen, groepen, metaalrooster en als eindbaas het reactievat.</p>
-      <p>Haal je een level, dan gaat het volgende open. Elk level begint met een korte uitleg bovenaan.</p>
-      <div class="rij" role="group" aria-label="Kies een level" id="levelknoppen"></div>
-      <div class="rij"><button class="keuze" id="rustig" aria-pressed="false">Rustige instap (trage bal, breed batje, max. 1 ster)</button></div>
-      <div class="rij"><button class="groot" id="start">START ▶</button></div>
-      <p class="klein">Muis, vinger of ← → : batje · Spatie: lanceren of laser · P: pauze.</p>
-      <p class="klein">Power-ups: <b>U</b> uitzetten (breed batje) · <b>P</b> plakken · <b>L</b> laser · <b>S</b> splijting (3 ballen) · <b>A</b> afkoelen (trager) · <b>+</b> extra leven · <b>D</b> doorbraak.</p>
+      <div class="rij"><button class="groot speel" id="speel">SPEEL ▶</button></div>
+      <p class="klein">Muis, vinger of ← → beweegt het batje. Tik of spatie lanceert de bal.</p>
       <table class="records" id="records" aria-label="Records op dit apparaat"></table>
+      <details class="meer">
+        <summary>Levels en instellingen</summary>
+        <p>Zeven levels, elk met een eigen regel uit de scheikunde: periodiek systeem, atoombouw, ionrooster, moleculen, groepen, metaalrooster en als eindbaas het reactievat. Haal je een level, dan gaat het volgende open.</p>
+        <div class="rij" role="group" aria-label="Kies een level" id="levelknoppen"></div>
+        <div class="rij"><button class="keuze" id="rustig" aria-pressed="false">Rustige instap (trage bal, breed batje, max. 1 ster)</button></div>
+        <div class="rij"><button class="keuze" id="vragenAan" aria-pressed="false">Herkansingsvraag bij game over (in de levels)</button><button class="keuze" id="geluid" aria-pressed="false">Geluid: uit</button></div>
+        <div class="rij"><button class="groot" id="start">START LEVEL ▶</button></div>
+        <p class="klein">Power-ups: <b>U</b> uitzetten (breed batje) · <b>P</b> plakken · <b>L</b> laser · <b>S</b> splijting (3 ballen) · <b>A</b> afkoelen (trager) · <b>+</b> extra leven · <b>D</b> doorbraak.</p>
+      </details>
       <div class="rij"><a class="knop" href="../">← Terug naar de speelhal</a></div>
     </div>
   </section>
@@ -118,7 +127,7 @@
         <p><b>Nieuw record!</b> Typ drie letters.</p>
         <div class="rij"><input class="letters" id="letters" maxlength="3" aria-label="Drie letters voor de ranglijst" autocomplete="off"><button id="bewaar">Bewaar</button></div>
       </div>
-      <div class="rij"><button class="groot" id="volgende" hidden>VOLGENDE LEVEL ▶</button><button id="opnieuw">Opnieuw</button><button id="naarMenu">Menu</button></div>
+      <div class="rij"><button class="groot" id="volgende" hidden>VOLGENDE LEVEL ▶</button><button class="groot" id="opnieuw">OPNIEUW ▶</button><button id="naarMenu">Menu</button></div>
       <p class="klein"><a class="knop" href="../../toetslab/toetslab.html?toets=atoombouw">Oefen met atoombouw</a></p>
     </div>
   </section>
