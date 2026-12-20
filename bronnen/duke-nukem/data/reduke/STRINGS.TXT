@@ -1,0 +1,851 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% String Definitions File for ReDuke - Extension ".DN1" (original Episode 1)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% IMPORTANT NOTE:
+% ---------------
+%
+% As of ReDuke Beta 2, this file should be considered deprecated. That means
+% the strings in this file will not be updated as new versions of ReDuke are
+% released. Please use the /export parameter to export the strings stored in
+% ReDuke.exe and use the exported file as a basis for your modifications.
+%
+% This version of the file is only included because it contains additional
+% annotations that are not included in the string files that ReDuke exports.
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% While it would have been possible to make ReDuke extract the strings from the
+% original executables of the Duke Nukem game, it would have meant that ReDuke
+% could only support version 2.0 of the game.
+%
+% To support all three episodes of the first Duke Nukem game in ReDuke, most of
+% the strings are stored in these text files instead of being hard-coded. This
+% method also allows modders to modify any message ever shown in the game and
+% change the number of levels and the names of the level and backdrop files.
+%
+% The strings are stored in a very simple text format: Each section begins with
+% a line containting the number of text lines to follow and the name of the 
+% string section.
+%
+% Lines starting with a "%" are treated as a comment, as long as they are not
+% part of an actual string section. (In fact, any line that doesn't start with
+% a number greater than 0 will be skipped, but "%" is the official comment
+% character.)
+%
+% There must be at least one space or a tab between the number of lines and the
+% name of the section. Everything after the number and the first space will be
+% recognized as the name of the section. ReDuke uses only section names that
+% contain no spaces.
+%
+% A simple string section would look like this:
+%
+% 3 MyThreeLines
+% The first line.
+% The second line.
+% The third and last line.
+%
+% Usually, each string section is converted into a single string (containing
+% the spaces, tabs and line breaks defined in this file). The file names for 
+% the levels and backdrops, however, will be treated as an array of strings 
+% (each line in this file becomes a string in the array) and the demo text will
+% be read as a single string without any line breaks (the line breaks in this
+% file are only used to show the "stop" points of the string; each line must be
+% exacly 26 characters long).
+%
+% Note: The strings in this file should use the spelling "Nukum" instead of
+% "Nukem", as that spelling is also used in the title screen of Version 2.0.
+% ReDuke will automatically convert the spelling and change the title screen to
+% "Nukem" if the /patch parameter is used.
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  Common Strings (All Episodes)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+2 LOADING
+   Loading Duke Nukum,
+      please wait...
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+12 VERSION
+
+     APOGEE SOFTWARE    
+       PRODUCTIONS      
+          - - -         
+
+        A game by       
+      Todd Replogle     
+
+       Version 2.0      
+
+   Copyright  (c) 1991  
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+2 QUIT
+Are you sure you want to
+         quit?          
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+21 DEMOTEXT
+                          
+ DUKE NUKUM is one of the 
+best, feature-packed games
+ ever made for an IBM PC! 
+It beats Nintendo easily! 
+   DUKE NUKUM features:   
+  Incredible animation,   
+One megabyte of graphics, 
+dual scrolling playfields,
+  arcade sound effects,   
+  and much, much more...! 
+A built in Hint Mode makes
+ learning the game easy!  
+  Supports joystick, too. 
+  You'll find dozens of   
+ secret rooms with prizes.
+ Duke can somersault and  
+ cling onto ceilings with 
+    his special hooks.    
+   GET DUKE NUKUM NOW!    
+                          
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+16 MAIN_MENU
+
+     DUKE MAIN MENU
+     --------------
+
+  S)tart a new game
+  R)estore an old game
+  I)nstructions
+  O)rdering information
+  G)ame setup
+  H)igh scores
+  P)reviews/Main Demo!
+  V)iew user demo
+  T)itle screen
+  C)redits
+  Q)uit to DOS
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+8 GAME_SETUP
+
+        GAME SETUP
+
+      J)oystick mode
+      K)eyboard mode
+      S)ound toggle
+      H)int toggle
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+14 KEYBOARD_MODE
+     KEYBOARD MODE
+                        
+  1.  Up     :
+  2.  Down   :
+  3.  Left   :
+  4.  Right  :
+  5.  Fire   :
+  6.  Jump   :
+Modify which action?
+choose(1-6):
+
+
+
+  Press 'ESC' to exit.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+2 MOD_KEY1
+Modifying UP.          
+  Hit new key:            
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+2 MOD_KEY2
+Modifying DOWN.          
+  Hit new key:            
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+2 MOD_KEY3
+Modifying LEFT.          
+  Hit new key:            
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+2 MOD_KEY4
+Modifying RIGHT.          
+  hit new key:            
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+2 MOD_KEY5
+Modifying FIRE.          
+  Hit new key:            
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+2 MOD_KEY6
+Modifying JUMP.          
+  Hit new key:            
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+4 RESTORE
+      Restore a game.   
+    Which game number   
+  do you want to load?  
+      Choose (1-9):     
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+2 NOT_FOUND
+     Game not found!!
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+4 SAVE
+      Save a game.      
+    Which game number   
+  do you want to save?  
+      Choose (1-9):     
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+2 SAVED
+   Your game is SAVED.  
+      Press ENTER:      
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+4 NOT_SAVED
+   Incorrect number.    
+Your game was NOT saved.
+                        
+      Press ENTER:      
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+4 CANNOT_SAVE
+
+You can only save a game
+ in the main hallways.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+4 NO_DEMO
+This option will be     
+available after you play
+the first level.        
+      Press ENTER:      
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+2 RESTART
+Are you sure you want to
+RESTART the level(Y/N)? 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+2 PAUSED
+       Game PAUSED. 
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+4 SOUND_ON
+       Sound toggle
+
+     The sound is ON
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+4 SOUND_OFF
+       Sound toggle
+
+     The sound is OFF
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+4 HINT_ON
+       Hint toggle 
+
+     Hint mode is ON
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+4 HINT_OFF
+       Hint toggle 
+
+     Hint mode is OFF
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+10 HELP_MENU
+
+      DUKE HELP MENU
+      --------------
+
+      S)ave a game
+      I)nstructions
+      G)ame Setup
+      H)igh scores
+    F10) Restart Level
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+18 INSTRUCTIONS
+       Instructions 
+Important Keys:         
+  CTRL - Jump           
+  ALT  - Fire           
+  Cursor Keys - Move Man
+  Up Cursor - Action Key
+                        
+Change keys by choosing 
+option "K" in HELP MENU.
+                        
+  "S" - Toggle Sound    
+  "H" - Toggle Hint Mode
+  F10 - Restart Level   
+  ESC - Quit Game       
+  "<" - Decrease Speed  
+  ">" - Increase Speed  
+                        
+     Press any key.     
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+10 HIGH_SCORE
+       High Score       
+------------------------
+                        
+Enter your name into the
+Duke Nukum Hame of FAME.
+
+
+
+ Press ENTER when done. 
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+1 HIGH_SCORES
+  --- HIGH  SCORES ---  
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+25 STORY1
+                THE STORY               
+
+The year is 1997.  Doctor Proton and his
+ army of Techbots have taken control of 
+Earth's largest city.   Once a respected
+    genius and scientist, Dr. Proton    
+ (he changed his name from Blunderwitz  
+ early in his career) decided he could  
+   rule Earth with a new world order.   
+                                        
+After a terrible radiation accident that
+ altered his brain,  Dr. Proton took to 
+  the underworld and developed an army  
+ of advanced robots -- called Techbots. 
+  The Techbots are extremely dangerous, 
+ and guard Dr. Proton's secret hideout. 
+    Every attempt by the military to    
+ overcome Dr. Proton ended in disaster. 
+   It seems Dr. Proton's plan to rule   
+        Earth is well underway...       
+
+
+
+
+             Press any key.             
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+25 KEYBOARD1
+           KEYBOARD CONTROLS            
+                                        
+ The following keys control Duke:       
+   LEFT ARROW  - Move Left              
+   RIGHT ARROW - Move Right             
+   CTRL        - Jump Upward            
+   ALT         - Fire Nuclear Pistol    
+                                        
+ The UP ARROW is the ACTION KEY, which  
+ will enable Duke to:                   
+                                        
+   1) Activate elevators, teleporters,  
+      and time machines.                
+   2) Read notes or monitors.           
+   3) Open doors.                       
+   4) Insert access cards, keys, and    
+      other useful objects.             
+                                        
+ Note: When Duke has the grappling      
+ hooks the UP ARROW will swing him      
+ above a ledge if there is room.        
+                                        
+ Keyboard controls can be altered       
+ within the "Game Setup" menu option.   
+             Press any key.             
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+25 INFO1
+         IMPORTANT INFORMATION          
+
+Duke Nukum needs food and soft drinks   
+to keep him healthy!  Grab all the food 
+and drinks you can find (sometimes      
+hidden in boxes).                       
+
+Duke is armed with a CIA prototype      
+Nuclear Pistol, which has proved to be  
+extremely powerful in field tests. Let's
+hope it works in an actual mission!     
+
+Dr. Proton has built several nuclear    
+reactors to provide power for all of    
+his Techbots and traps.  Duke should    
+consider destroying these reactors a    
+high priority.                          
+
+It's possible that Duke will find many  
+useful objects.  For example, keys can  
+open doors, boots can help Duke jump    
+higher, and extra pistols will increase 
+Duke's firepower. 
+
+             Press any key.             
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+25 INFO2
+         IMPORTANT INFORMATION          
+
+Duke has unlimited chances (lives) to   
+complete his mission, but every time    
+Duke dies he will have to restart the   
+current level from the beginning.  Duke 
+should consume drinks and food to keep  
+his health high.                        
+
+Each level Duke completes will bring    
+him closer to finding Dr. Proton.  But  
+Dr. Proton will watch Duke's every move 
+with an advanced security system (notice
+the video cameras that follow your every
+move!).  Destroying every camera on a   
+level will earn you a secret bonus.     
+There are several other secret bonuses  
+you might discover.                     
+
+You can only save and restore Duke's    
+progress in the small hallways between  
+levels.  Hint:  You should save after   
+each level you complete.                
+
+             Press any key.             
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+25 ORDER1
+          ORDERING INFORMATION          
+
+      Duke Nukum consists of three      
+    unique and challenging episodes!    
+                                        
+ Episode ONE:    Shrapnel City          
+ Episode TWO:    Mission: Moonbase      
+ Episode THREE:  Trapped in the Future! 
+                                        
+  You can order each episode for $15.   
+  Or for only $30, you'll receive all   
+     three episodes, and also get:      
+                                        
+ 1) The "Secret Hints and Tips" sheet!  
+ 2) A "Cheat Mode" password that will   
+    give you FULL FIREPOWER and ALL THE 
+    KEYS to each level!                 
+ 3) Several HOT new bonus games!        
+                                        
+   Each episode is set in an entirely   
+ new location, with exciting challenges 
+ and of course, more adventure than any 
+       human can possibly handle!       
+
+  Press any key for more information... 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+25 ORDER2
+          ORDERING INFORMATION          
+
+  Order NOW by sending a check or money 
+   order for $30 (add $3 shipping) to:  
+                                        
+            Apogee Software             
+            P.O. Box 476389             
+         Garland, TX  75047  (USA)      
+                                        
+  Order NOW toll free:  1-800-852-5659  
+    (Visa and MasterCard accepted!)     
+                                        
+   Specify disk size:  5.25" or 3.5".   
+                                        
+  Foreign orders: Please read the file  
+    FOREIGN.DOC to place your order.    
+                                        
+ Order today and continue your exciting 
+ adventures as Duke Nukum.  Once again, 
+  for $33 (including shipping) you'll   
+  get all three updated episodes, the   
+     cheat mode, and the hints and      
+       tricks sheet.  Thank you!        
+
+             Press any key.             
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+4 CHEAT
+You are now cheating.
+You have full fire power
+and all the keys.
+Have Fun!
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+4 DIED
+     You have died.
+Bringing you back to the
+   last main hallway.
+      Press ENTER:
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+1 ANY_KEY
+     Press any key.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+2 GOING_IN
+     Get ready Duke,    
+    you're going in!!
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+1 PRESS_ENTER
+      Press ENTER:      
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+3 HINT_0
+Secret Tip: Find the key
+that goes here and press
+the UP ARROW.           
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+2 HINT_1
+Secret Tip: Press the UP
+ARROW to read the notes.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+2 HINT_2
+Secret Tip: Drink soda  
+to increase your health!
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+2 HINT_3
+Secret Tip: Eat turkey  
+to increase your health!
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+3 HINT_4
+Secret Tip: The nuclear 
+molecule increases your 
+health to maximum!      
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+2 HINT_5
+Secret Tip: Press the UP
+ARROW to open the DOOR. 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+3 HINT_6
+Secret Tip: Press the UP
+ARROW to activate the   
+ELEVATORS.              
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+3 HINT_7
+Secret Tip: Press the UP
+ARROW to activate the   
+TRANSPORTER.            
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+3 HINT_8
+Secret Tip: Press the UP
+ARROW here after you    
+have found the ROBOHAND.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+3 HINT_9
+Secret Tip: Find the    
+ACCESS CARD and press   
+the UP ARROW here.      
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+3 HINT_10
+Secret Tip: Find the    
+ACCESS CARD first and   
+then insert it in here. 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+3 HINT_11
+Secret Tip: You need the
+correct key before      
+you can use this lock.  
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  Episode-Specific Strings for ".DN1"
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Name of this Episode (ReDuke only)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+1 GAME_TITLE
+Episode One: "Shrapnel City"
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Level files (including extension)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+21 LEVELS
+worldal1.dn1
+worldal2.dn1
+worldal3.dn1
+worldal2.dn1
+worldal4.dn1
+worldal2.dn1
+worldal5.dn1
+worldal2.dn1
+worldal6.dn1
+worldal2.dn1
+worldal7.dn1
+worldal2.dn1
+worldal8.dn1
+worldal2.dn1
+worldal9.dn1
+worldal2.dn1
+worldala.dn1
+worldal2.dn1
+worldalb.dn1
+worldal2.dn1
+worldalc.dn1
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Backdrop files (including extension)
+%
+% Note: The number of backdrops must be
+% an even number and must not be smaller
+% than the number of levels.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+22 BACKDROPS
+drop0.dn1
+drop3.dn1
+drop0.dn1
+drop3.dn1
+drop7.dn1
+drop3.dn1
+drop3.dn1
+drop5.dn1
+drop7.dn1
+drop7.dn1
+drop2.dn1
+drop2.dn1
+drop1.dn1
+drop2.dn1
+drop3.dn1
+drop3.dn1
+drop5.dn1
+drop2.dn1
+drop0.dn1
+drop11.dn1
+drop13.dn1
+drop9.dn1
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+25 STORY2
+                THE STORY
+
+   Self-proclaimed hero Duke Nukum is
+   Earth's final chance. Hired by the
+    CIA, Duke has orders to stop Dr.
+    Proton and rid the world of this
+  latest madman.  Armed only with his
+  pistol and his can-do attitude, Duke
+  is the one person who might stand a
+            chance of success.
+
+
+      EPISODE ONE:  SHRAPNEL CITY
+
+  Your mission as Duke Nukum:  A plane
+ will fly over Dr. Proton's sieged city
+   and drop Duke on a huge skyscraper.
+ Duke must proceed to Dr. Proton's well
+ guarded hideout believed to be hidden
+  deep underground. Dr. Proton must be
+    stopped or the world is doomed!
+
+
+
+             Press any key.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+4 INTRO1
+So you're the pitiful
+hero they sent to stop
+me.  I, Dr. Proton, will
+soon rule the world!
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+4 INTRO2
+You're wrong, Proton
+breath.  I'll be done
+with you and still have
+time to watch Oprah!
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Extro (Dr. Proton escapes)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+4 EXTRO1
+You may have defeated me
+on Earth, but on the
+Moon I can make plans
+for my ultimate attack!
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+4 EXTRO2
+Proton, you coward!  You
+can run but you can't
+hide!
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+4 EXTRO3
+Once my forces are
+together, I'll be back
+to rule Earth.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+4 EXTRO4
+Not if I can stop you
+first...
+
+     Here I come!
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Extro (Dr. Proton explodes)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+4 EXTRO
+I won it all!!!!!!!
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Finale (used for both endings)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+14 FINALE
+     TO BE CONTINUED
+------------------------
+
+In episode two, Duke
+rockets to the moon to
+infiltrate Dr. Proton's
+massive lunar fortress.
+
+Continue your adventure
+in "Mission: Moonbase",
+where you'll encounter:
+New levels, new puzzles,
+new graphics, and more
+non-stop action.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Level Messages (one per level allowed)
+%
+% Notes: 
+%
+% * These messages will be used by the
+%   notes and/or Dr. Proton's monitor.
+%
+% * The level number is a 0-based index,
+%   so the message for the first level
+%   is MESSAGE_0, not MESSAGE_1.
+%
+% * Each message should contain no more 
+%   than 5 lines of text.
+%   ReDuke automatically appends line
+%   breaks and the "Press ENTER:" text
+%   at the end of each message.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+4 MESSAGE_0
+
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+4 MESSAGE_1
+You are entering the    
+next level.  Now is a   
+good time to SAVE your  
+game.                   
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+4 MESSAGE_2
+Surprise Duke, I'll be  
+tracking your every move
+with my security camera 
+system!                 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+4 MESSAGE_3
+On the next level you'll
+need to find a special  
+access card that looks  
+like a computer board.  
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+4 MESSAGE_4
+
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+4 MESSAGE_5
+If you find the boots on
+the next level you'll be
+able to jump higher!    
+SAVE your game now.     
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+4 MESSAGE_6
+I see you're still      
+trying Duke. Never mind,
+my robot drones will    
+soon be the end of you! 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+4 MESSAGE_7
+The next level is very  
+tough--but there's also 
+a secret shortcut!      
+Don't forget to SAVE.   
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+4 MESSAGE_8
+Hmmm...  I see you've   
+survived my Maze of     
+Madness.  I might have  
+underestimated you.     
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+4 MESSAGE_9
+You are doing quite well
+so far...let's see if   
+you can keep it up. Also
+remember to SAVE.       
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+4 MESSAGE_10
+Duke, in spite of your  
+persistance, my plan to 
+rule Earth will not be  
+stopped.  Ah, ha, ha!   
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+4 MESSAGE_11
+Find the GRAPPLING HOOKS
+to beat the next level. 
+Use them to grab on to  
+special grated ceilings.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+4 MESSAGE_12
+Why bother Duke?  Not   
+even Commander Keen     
+could survive the perils
+of my Mercury Mines!    
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+4 MESSAGE_13
+There are several secret
+bonuses you can earn on 
+each level!  Register to
+get the complete list.  
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+4 MESSAGE_14
+I hate heroes! Your luck
+is about to run out.    
+Perhaps now would be a  
+good time to flee, Duke!
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+4 MESSAGE_15
+Secret Bonus Hint:      
+Collect the letters     
+D, U, K, E in order to  
+earn bonus number five. 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+4 MESSAGE_16
+Duke, join me now and   
+live, or continue this  
+foolishness and I'll    
+squash you myself!      
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+4 MESSAGE_17
+You are about to enter  
+the secret Bubble City  
+fortress of Dr. Proton. 
+There's no turning back!
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+3 MESSAGE_18
+I'm coming down to crush
+you, Duke.  It's just   
+you and me now.         
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% These are joke messages (ReDuke only!)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+2 MESSAGE_19
+CHEATER!!! You are about
+to enter the demo level.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+4 MESSAGE_20
+HEY! You were supposed  
+to come and face me on  
+the previous level.     
+YOU COWARD!             
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% END OF FILE
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

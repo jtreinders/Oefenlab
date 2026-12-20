@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Duke Nukem (1991) – Speelhal</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+html,body{margin:0;height:100%;background:#000!important;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none}
+body{display:flex;align-items:center;justify-content:center}
+#scherm:focus-visible{outline:none}
+#scherm{image-rendering:pixelated;image-rendering:crisp-edges;display:block;outline:none}
+#touch{display:none;position:fixed;inset:0;pointer-events:none;font-family:system-ui,sans-serif}
+#touch.aan{display:block}
+#touch button{pointer-events:auto;position:absolute;width:64px;height:64px;border-radius:50%;border:2px solid rgba(255,204,51,.7);
+ background:rgba(40,25,5,.45);color:#fc3;font-size:22px;font-weight:700;touch-action:none}
+#touch button.in{background:rgba(255,204,51,.45)}
+#touch [data-k=left]{left:14px;bottom:24px}#touch [data-k=right]{left:150px;bottom:24px}
+#touch [data-k=up]{left:82px;bottom:92px}#touch [data-k=down]{left:82px;bottom:10px;width:56px;height:56px}
+#touch [data-k=jump]{right:24px;bottom:24px;width:76px;height:76px}#touch [data-k=fire]{right:112px;bottom:52px;width:76px;height:76px}
+#touch [data-k=menu]{right:14px;top:14px;width:48px;height:48px;font-size:16px}
+.terug{position:fixed;left:8px;top:8px;z-index:3;display:inline-flex;align-items:center;min-height:44px;padding:0 10px;
+ font:bold 14px system-ui,sans-serif;color:#fc3;background:rgba(0,0,0,.6);border:1px solid #5a4a1a;border-radius:4px;text-decoration:none;opacity:.6}
+.terug:hover,.terug:focus-visible{opacity:1}.terug:focus-visible{outline:3px solid #fc3;outline-offset:2px}
+</style>
+</head>
+<body>
+<a class="terug" href="../index.html">← Speelhal</a>
+<canvas id="scherm" tabindex="0"></canvas>
+<div id="touch">
+ <button data-k="left">◀</button><button data-k="right">▶</button><button data-k="up">▲</button><button data-k="down">▼</button>
+ <button data-k="jump">SPR</button><button data-k="fire">VUUR</button><button data-k="menu">☰</button>
+</div>
+<script>/*DATA*/</script>
+<script>/*GAME*/</script>
+</body>
+</html>
