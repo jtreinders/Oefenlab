@@ -44,6 +44,11 @@
   .rij { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin: 12px 0; }
   .keuze[aria-pressed="true"] { background: var(--cyaan); color: #07060f; }
   .groot { font-family: var(--pixel); font-size: 14px; border-color: var(--geel); color: var(--geel); background: rgba(255,225,77,.08); }
+  .groot.speel { font-size: 20px; padding: 14px 34px; min-height: 60px; background: var(--geel); color: #1a0a24; box-shadow: 0 0 16px rgba(255,225,77,.5); }
+  .groot.speel:hover { background: #fff07a; }
+  details.meer { margin: 14px auto; max-width: 600px; text-align: center; border-top: 1px dashed #3a3160; padding-top: 6px; }
+  details.meer summary { display: inline-flex; align-items: center; min-height: 44px; cursor: pointer; color: var(--zacht); padding: 0 10px; }
+  details.meer summary:hover { color: var(--tekst); }
   .klein { font-size: 15px; color: var(--zacht); }
   #zenders .keuze { flex-direction: column; min-width: 170px; padding: 10px 14px; }
   #zenders .titel { font: 400 12px var(--pixel); }
@@ -87,6 +92,11 @@
       <h2 class="sr">Menu</h2>
       <h1 id="menuTitel">OUTLABRUN</h1>
       <p class="onder">EEN VERBORGEN SPEL VAN OEFENLAB</p>
+      <div class="rij"><button class="groot speel" id="speel">SPEEL ▶</button></div>
+      <p class="klein">Tijdrit: één etappe, zonder vragen. Rijd zo snel mogelijk naar de finish en verbeter je eigen tijd.</p>
+      <table class="records" id="recordTijdrit"></table>
+      <details class="meer">
+        <summary>Volledige rit en instellingen</summary>
       <p>Rijd in je rode cabrio door 15 etappes vol leerstof. Onderweg hangen <b>poorten</b> over de weg: stuur door de baan met het goede antwoord. Goed = extra tijd.</p>
       <p>Bij elke splitsing kies je zelf: <b>links</b> is makkelijker, <b>rechts</b> moeilijker. Haal je een checkpoint, dan krijg je extra tijd. Vijf finishes, vijf eindes.</p>
       <div class="rij" role="group" aria-label="Uiterlijk"><button class="keuze" data-look="retro">Retro (arcade)</button><button class="keuze" data-look="modern">Modern</button></div>
@@ -98,10 +108,11 @@
         <button class="keuze" id="leren" aria-pressed="true">Leervragen</button>
         <button class="keuze" id="vinger" aria-pressed="false">Sturen met je vinger</button>
         <button class="keuze" id="autogas" aria-pressed="false">Automatisch gas</button></div>
-      <p class="klein">Zet je <b>Leervragen</b> uit, dan race je zonder vragen en poorten.</p>
-      <div class="rij"><button class="groot" id="start">INSERT COIN ▶</button></div>
+      <p class="klein">Met <b>Leervragen</b> aan hangen er in de volledige rit vraagpoorten boven de weg. De tijdrit heeft nooit vragen.</p>
+      <div class="rij"><button class="groot" id="start">VOLLEDIGE RIT ▶</button></div>
       <p class="klein">← → sturen · ↑ gas · ↓ remmen · spatie LOW/HIGH · P pauze.<br>Sturen met je vinger: houd vast voor gas en schuif naar links of rechts.</p>
       <table class="records" id="records"></table>
+      </details>
       <div class="rij"><a class="knop" href="../">← Terug naar de speelhal</a></div>
     </div>
   </section>

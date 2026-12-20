@@ -49,11 +49,12 @@ const ETAPPE_LEN = 4000, OVERGANG = 360;   // ongeveer 75–95 seconden per etap
 function bouwEtappe(nr, metSplitsing) {
   const E = D.ETAPPES[nr], R = rng(nr * 977 + 13), start = segs.length;
   // checkpoint of start
-  stuk(0, 30, 0, 0, 0, nr);
+  stuk(0, nr === 1 ? 110 : 30, 0, 0, 0, nr);   // etappe 1: eerst een lang recht stuk om te wennen
   segs[start + 6].boog = nr === 1 ? 'start' : 'checkpoint';
   while (segs.length - start < ETAPPE_LEN) {
     const k = R(), b = E.bochten, h = E.heuvels, len = 40 + Math.floor(R() * 60);
-    const curve = (R() < 0.5 ? -1 : 1) * (1.5 + R() * 4.5) * b;
+    const mild = nr === 1 && segs.length - start < 900 ? 0.45 : 1;   // de eerste bochten zijn flauw
+    const curve = (R() < 0.5 ? -1 : 1) * (1.5 + R() * 4.5) * b * mild;
     const heuvel = (R() - 0.45) * 75 * h;
     if (k < 0.2) stuk(20, len, 20, 0, heuvel * 0.5, nr);
     else if (k < 0.75) stuk(25, len, 25, curve, heuvel, nr);
@@ -126,10 +127,12 @@ function niveauKeuze() { const b = document.querySelector('[data-niveau][aria-pr
 const NIVEAU = { makkelijk: { tijd: 1.3, verkeer: 0.8 }, normaal: { tijd: 1, verkeer: 1 }, moeilijk: { tijd: 1, verkeer: 1.5 } };
 function optie(id) { const b = $(id); return !!(b && b.getAttribute('aria-pressed') === 'true'); }
 function autogas() { const b = $('autogas'); return !!(b && b.getAttribute('aria-pressed') === 'true'); }
-function nieuweRun(isDemo) {
+function nieuweRun(isDemo, tijdrit) {
   segs = []; verkeer = []; demo = !!isDemo;
   run = leegRun(); if (demo) { run.niveau = 'normaal'; run.autogas = true; run.leren = false; }
-  bouwEtappe(1, true);
+  if (tijdrit) { run.tijdrit = true; run.leren = false; run.tijd = 999; }
+  run.genade = 8;   // de eerste seconden: van de weg raken remt minder en decor laat je niet crashen
+  bouwEtappe(1, !tijdrit);
   pos = 0; speed = 0; playerX = 0; stuurStand = 0; crash = null; berichten = []; deeltjes = []; eind = null;
   run.kleur = kleurenVan(1);
 }
@@ -661,7 +664,7 @@ function tekenBoog(g, seg, soort) {
   if (soort === 'start' && bh > 4) { g.fillStyle = '#e02a2a'; g.fillRect(x - w * 0.4, s.y - hoog + bh, w * 0.8, bh * 0.8); g.font = '700 ' + Math.floor(bh * 0.6) + 'px "Atkinson Hyperlegible", sans-serif'; g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('START', x, s.y - hoog + bh * 1.4); }
   if (soort === 'finish' && bh > 4) { g.fillStyle = '#e02a2a'; g.fillRect(x - w * 0.4, s.y - hoog + bh, w * 0.8, bh * 0.8); g.font = '700 ' + Math.floor(bh * 0.6) + 'px "Atkinson Hyperlegible", sans-serif'; g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('FINISH', x, s.y - hoog + bh * 1.4); }
 }
-const LETTERS = ['A', 'B', 'C'], PANEELKLEUR = ['#e02a2a', '#2a8a3a', '#2a6ae0'];
+const LETTERS = ['A', 'B', 'C'], PANEELKLEUR = ['#2f3d7a', '#2f3d7a', '#2f3d7a'];   // alle banen even opvallend: de kleur verraadt niets
 function tekenPoort(g, seg) {
   if (!run.leren) return;
   const s = seg.p1.screen, w = s.w, hoog = 2300 * s.scale * H / 2, x = s.x;
@@ -675,6 +678,11 @@ function tekenPoort(g, seg) {
     g.fillRect(px + lane * 0.04, s.y - hoog, lane * 0.92, ph);
     g.strokeStyle = '#ffffff'; g.lineWidth = Math.max(0.5, ph * 0.05); g.strokeRect(px + lane * 0.04, s.y - hoog, lane * 0.92, ph);
     if (ph > 4) { g.font = '700 ' + Math.floor(ph * 0.7) + 'px "Atkinson Hyperlegible", sans-serif'; g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(LETTERS[i], px + lane / 2, s.y - hoog + ph / 2); }
+  }
+  if (v && v.uitslag == null) {   // jouw baan: dikke gele rand en een pijl eronder
+    const x2 = relX(), baan = x2 < -1 / 3 ? 0 : x2 > 1 / 3 ? 2 : 1, bx = x - w + baan * lane;
+    g.strokeStyle = '#ffe14d'; g.lineWidth = Math.max(1, ph * 0.14); g.strokeRect(bx + lane * 0.04, s.y - hoog, lane * 0.92, ph);
+    g.fillStyle = '#ffe14d'; g.beginPath(); g.moveTo(bx + lane / 2, s.y - hoog + ph * 1.5); g.lineTo(bx + lane / 2 - ph * 0.3, s.y - hoog + ph * 1.1); g.lineTo(bx + lane / 2 + ph * 0.3, s.y - hoog + ph * 1.1); g.fill();
   }
 }
 function tekenSplitsbord(g, seg) {
@@ -779,7 +787,7 @@ function update(dt) {
     else if (rem) speed -= MAXV * 0.9 * dt;
     else speed -= MAXV / 5 * dt;
     if (offroad()) {
-      if (speed > MAXV / 4) speed -= MAXV / 1.6 * dt;
+      if (speed > MAXV / 4) speed -= MAXV / (run.genade > 0 ? 3.2 : 1.6) * dt;
       if (speed > MAXV * 0.15 && Math.random() < 0.6) stof(W / 2 + (Math.random() - 0.5) * 90, H - 8, kleur('grond', 1));
       // botsing met decor
       const vooruit = vindSeg(pos + PLAYERZ);
@@ -808,7 +816,7 @@ function update(dt) {
   for (let i = oudSeg + 1; i <= nieuwSeg; i++) gebeurtenissen(segs[i]);
   if (scherm === 'demo') { if (pos > (segs.length - 600) * SEG) nieuweRun(true), scherm = 'demo'; return; }
   // tijd en score
-  if (!run.finish) { run.tijd -= dt; run.lap += dt; }
+  if (!run.finish) { if (!run.tijdrit) run.tijd -= dt; run.lap += dt; run.genade = Math.max(0, (run.genade || 0) - dt); }
   run.score += Math.round(speed * dt * 0.025);
   if (run.vraag && run.vraag.uitslag != null) { run.vraag.na -= dt; if (run.vraag.na <= 0) run.vraag = null; }
   if (run.finish) toon('TIJDBONUS +' + Math.round(run.bonusTel || 0), '#5dff8f', 0.2, 1);
@@ -824,7 +832,7 @@ function update(dt) {
 }
 function botsDecor() {
   if (crash) return;
-  if (speed > MAXV * 0.3) { crash = { t: 0, duur: 2.2, kant: playerX < 0 ? 1 : -1 }; sfx.crash(); meld('Gecrasht! Even opnieuw starten.'); if (!zacht()) schud = 0.5; }
+  if (speed > MAXV * 0.3 && !(run.genade > 0)) { crash = { t: 0, duur: 2.2, kant: playerX < 0 ? 1 : -1 }; sfx.crash(); meld('Gecrasht! Even opnieuw starten.'); if (!zacht()) schud = 0.5; }
   else { speed = 0; playerX -= Math.sign(relX()) * 0.08; sfx.bots(); } // langzaam tegen iets aan: duw terug naar de weg
 }
 let schud = 0;
@@ -853,6 +861,7 @@ function gebeurtenissen(seg) {
   if (seg.poort && seg.poort.vraag && seg.poort.vraag.uitslag == null && scherm === 'spel') beantwoord(seg.poort);
   if (seg.boog === 'checkpoint' && scherm === 'spel') checkpoint(seg.et);
   if (seg.beslis && !run.beslist) beslis();
+  if (seg.finish && scherm === 'spel' && !run.finish && run.tijdrit) return tijdritKlaar();
   if (seg.finish && scherm === 'spel' && !run.finish) { run.finish = true; run.doel = D.ETAPPES[run.etappe].doel; run.laps.push(run.lap); toon('FINISH!', '#ffe14d', 3); sfx.finish(); meld('Finish! Je hebt doel ' + run.doel + ' bereikt.'); }
 }
 function stelVraag(poortIdx) {
@@ -908,6 +917,21 @@ function tijdOp() {
   gameOver();
 }
 function gameOver() { scherm = 'over'; sfx.over(); stopMuziek(); toonEind(false); }
+const tijdTekst = t => { const m = Math.floor(t / 60), s = t % 60; return `${m}:${s.toFixed(2).padStart(5, '0').replace('.', ',')}`; };
+const besteTijd = () => { const b = SH.lees ? SH.lees('outlabrun_tijdrit', null) : null; return b && b.beste ? b.beste : null; };
+function tijdritKlaar() {
+  run.finish = true; sfx.finish(); stopMuziek();
+  const t = run.lap, oud = besteTijd(), nieuw = !oud || t < oud;
+  if (nieuw && SH.bewaar) SH.bewaar('outlabrun_tijdrit', { beste: Math.round(t * 100) / 100 });
+  scherm = 'over'; schermen('eind'); document.body.classList.remove('speelt');
+  $('eindTitel').textContent = nieuw ? 'NIEUW RECORD!' : 'FINISH!';
+  $('eindTekst').textContent = `Je tijd: ${tijdTekst(t)}.` + (oud ? (nieuw ? ` Je vorige beste was ${tijdTekst(oud)}.` : ` Je beste: ${tijdTekst(oud)} (nog ${(t - oud).toFixed(2).replace('.', ',')} s sneller).`) : ' Dit is je eerste tijd op dit apparaat.');
+  $('eindRoute').textContent = 'Tijdrit: ' + D.ETAPPES[1].naam + ' (altijd dezelfde weg, zodat je eerlijk kunt vergelijken).';
+  $('eindScore').textContent = 'Tip: rem vóór de bocht, niet erin. Te hard de bocht in = glijden.';
+  $('eindFout').innerHTML = ''; $('eindRecord').hidden = true;
+  setTimeout(() => $('opnieuw').focus(), 40);
+  meld($('eindTitel').textContent + ' ' + $('eindTekst').textContent);
+}
 function startEinde() { if (scherm !== 'spel') return; scherm = 'eindscene'; eind = { doel: run.doel, t: 0 }; meld('Gefeliciteerd! ' + D.DOELEN[run.doel].titel + '. ' + D.DOELEN[run.doel].tekst); }
 
 /* ---------- berichten in beeld ---------- */
@@ -921,8 +945,13 @@ function tekenHUD(g) {
   const retro = isRetro();
   const schaduw = (t, x, y, px, k, al) => { pix(g, t, x + 0.8, y + 0.8, px, '#000', al); pix(g, t, x, y, px, k, al); };
   // tijd
+  if (run.tijdrit) {
+    schaduw('TIJDRIT', 10, 9, 6, '#ff5a3c', 'left'); schaduw(tijdTekst(run.lap), 10, 22, 11, '#ffe14d', 'left');
+    const b = besteTijd(); if (b) schaduw('BESTE ' + tijdTekst(b), 10, 36, 5, '#b9c3dd', 'left');
+  } else {
   schaduw('TIME', 10, 9, 6, '#ff5a3c', 'left');
   schaduw(String(Math.ceil(run.tijd)), 10, 24, 15, run.tijd < 10 ? '#ff5a3c' : '#ffe14d', 'left');
+  }
   // score
   schaduw('SCORE', W / 2 - 30, 9, 6, '#7fe3ff', 'left'); schaduw(String(run.score).padStart(8, '0'), W / 2 - 30, 19, 7, '#ffffff', 'left');
   // lap
@@ -1225,8 +1254,9 @@ function stopMuziek() { if (muziek) { clearInterval(muziek.timer); muziek = null
 
 /* ================= MENU'S EN INVOER ================= */
 function schermen(id) { ['menu', 'radio', 'pauze', 'herkansingScherm', 'eind'].forEach(x => { const el = $(x); if (el) el.hidden = x !== id; }); }
-function toonMenu() { scherm = 'demo'; nieuweRun(true); scherm = 'demo'; schermen('menu'); document.body.classList.remove('speelt'); vulRecords(); setTimeout(() => $('start') && $('start').focus(), 50); }
+function toonMenu() { scherm = 'demo'; nieuweRun(true); scherm = 'demo'; schermen('menu'); document.body.classList.remove('speelt'); vulRecords(); setTimeout(() => $('speel') && $('speel').focus(), 50); }
 function vulRecords() {
+  const rt = $('recordTijdrit'), b = besteTijd(); if (rt) rt.innerHTML = b ? `<caption>Op dit apparaat</caption><tr><td>Beste tijdrit</td><td>${tijdTekst(b)}</td></tr>` : '';
   const t = $('records'); if (!t) return;
   const r = SH.ranglijst('outlabrun');
   t.innerHTML = r.length ? '<caption>Records op dit apparaat</caption>' + r.slice(0, 5).map((x, i) => `<tr><td>${i + 1}.</td><td>${x.naam}</td><td>${x.score}</td></tr>`).join('') : '<caption>Nog geen records</caption>';
@@ -1246,16 +1276,17 @@ function toonRadio() {
   setTimeout(() => rij.querySelector('[aria-pressed="true"]').focus(), 50);
 }
 function zetGeluidKnop() { const b = $('geluid'); if (b) { b.setAttribute('aria-pressed', String(!!SH.instellingen.geluid)); b.textContent = SH.instellingen.geluid ? 'Geluid: aan' : 'Geluid: uit'; } }
-function startRace() {
-  schermen(null); nieuweRun(false);
+function startRace(tijdrit) {
+  schermen(null); nieuweRun(false, tijdrit === true);
   if (!SH.instellingen.geluid) stopMuziek(); else if (!muziek) speelMuziek(gekozenZender);
   segs[3].sprites.push({ naam: 'vlagman', off: -1.4 });
-  scherm = 'aftellen'; run.aftel = 3.2; document.body.classList.add('speelt'); SH.groot();
-  [3, 2, 1].forEach((n, i) => setTimeout(() => { if (scherm === 'aftellen') sfx.piep(false); }, i * 1000 + 200));
-  setTimeout(() => { if (scherm === 'spel') sfx.piep(true); }, 3250);
+  scherm = 'aftellen'; run.aftel = run.tijdrit ? 1.6 : 3.2; document.body.classList.add('speelt'); SH.groot();
+  const stap = run.tijdrit ? 500 : 1000;
+  [3, 2, 1].forEach((n, i) => setTimeout(() => { if (scherm === 'aftellen') sfx.piep(false); }, i * stap + 200));
+  setTimeout(() => { if (scherm === 'spel') sfx.piep(true); }, stap * 3 + 250);
   meld(run.vinger ? 'Drie, twee, één... Houd je vinger op het scherm voor gas en schuif naar links of rechts om te sturen.' : 'Drie, twee, één... Stuur met de pijltjes. Pijltje omhoog is gas, omlaag is remmen. Spatie schakelt tussen LOW en HIGH.');
   const vk = document.querySelector('[data-knop=versnelling]'); if (vk) vk.textContent = 'HI';
-  $('info').innerHTML = run.leren ? '<b>OUTLABRUN</b>Stuur door de baan met het goede antwoord. Links afslaan = makkelijker, rechts = moeilijker.' : '<b>OUTLABRUN</b>Vrij racen, zonder vragen. Links afslaan = rustiger, rechts = pittiger.';
+  $('info').innerHTML = run.tijdrit ? '<b>TIJDRIT</b>Rijd zo snel mogelijk naar de finish. Na de start eerst een lang recht stuk.' : run.leren ? '<b>OUTLABRUN</b>Stuur door de baan met het goede antwoord. Links afslaan = makkelijker, rechts = moeilijker.' : '<b>OUTLABRUN</b>Vrij racen, zonder vragen. Links afslaan = rustiger, rechts = pittiger.';
   cv.focus();
 }
 function pauze(aan) {
@@ -1327,18 +1358,20 @@ const zetNiveau = n => document.querySelectorAll('[data-niveau]').forEach(b => b
 document.querySelectorAll('[data-niveau]').forEach(b => { b.onclick = () => { zetNiveau(b.dataset.niveau); bewaarOpties(); }; }); wissel('autogas', v => SH.bewaar && SH.bewaar('outlabrun_autogas', v)); wissel('leren', bewaarOpties); wissel('vinger', v => { document.body.classList.toggle('vinger', v); bewaarOpties(); });
 (function () { const o = SH.lees ? SH.lees('outlabrun_opties', null) : null; const touch = window.matchMedia && matchMedia('(pointer: coarse)').matches;
   const zet = (id, v) => { const b = $(id); if (b) b.setAttribute('aria-pressed', String(v)); };
-  zet('leren', o ? o.leren !== false : true); zet('vinger', o ? !!o.vinger : touch); zetNiveau(o && o.niveau ? o.niveau : 'normaal');
+  zet('leren', o ? o.leren !== false : false); zet('vinger', o ? !!o.vinger : touch); zetNiveau(o && o.niveau ? o.niveau : 'normaal');
   document.body.classList.toggle('vinger', optie('vinger')); })();
 document.querySelectorAll('[data-look]').forEach(b => {
   const zet = () => document.querySelectorAll('[data-look]').forEach(x => x.setAttribute('aria-pressed', String((x.dataset.look === 'retro') === isRetro())));
   b.onclick = () => { SH.zet('look', b.dataset.look); zet(); }; zet();
 });
 $('start').onclick = () => { audio(); toonRadio(); };
-$('rijden').onclick = startRace;
+$('speel').onclick = () => { audio(); startRace(true); };
+$('rijden').onclick = () => startRace(false);
 $('geluid').onclick = () => { SH.zet('geluid', !SH.instellingen.geluid); zetGeluidKnop(); if (SH.instellingen.geluid) speelMuziek(gekozenZender); else stopMuziek(); };
 $('verder').onclick = () => pauze(false);
 $('stoppen').onclick = () => { stopMuziek(); toonMenu(); };
-$('opnieuw').onclick = () => { schermen(null); toonRadio(); };
+$('opnieuw').onclick = () => { if (run && run.tijdrit) { startRace(true); return; } schermen(null); toonRadio(); };
+window.addEventListener('keydown', e => { if ((e.key === 'r' || e.key === 'R') && scherm === 'over' && document.activeElement !== $('letters')) $('opnieuw').click(); });
 $('naarMenu').onclick = toonMenu;
 $('bewaar').onclick = () => { SH.voegToe('outlabrun', $('letters').value, run.score); $('eindRecord').hidden = true; vulRecords(); $('opnieuw').focus(); };
 $('letters').addEventListener('keydown', e => { if (e.key === 'Enter') $('bewaar').click(); });
