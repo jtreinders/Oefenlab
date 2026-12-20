@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simmier – leid je eigen mierenkolonie | Oefenlab</title>
+<meta name="description" content="Leid een mierenkolonie. Verzamel voedsel, graaf gangen en sticht nieuwe kolonies in huis en tuin.">
+<link rel="canonical" href="https://jtreinders.nl/biologie/simmier/index.html">
+<link rel="stylesheet" href="../../gedeeld/oefenlab.css">
+<style>
+:root{--aarde:#6b4a2b;--papier:#fbf6ea;--inkt:#2a1c0f;--groen:#3f7a2a;--rood:#b0261b;--geel:#ffd21f;--lijn:#d8c7a3}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:#2b2015!important;color:var(--inkt);font:15px/1.4 "Atkinson Hyperlegible",system-ui,"Segoe UI",sans-serif;display:flex;flex-direction:column}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:6px 10px;background:#1d160e;color:#f3e7cc;border-bottom:3px solid #7a5a12}
+header h1{margin:0 8px 0 0;font:800 22px/1 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:.02em}
+header h1 span{color:var(--geel)}
+#terugNaarHal{color:#f3e7cc;white-space:nowrap}
+.via-speelhal > a[aria-label="Terug naar Biologie"]{display:none}
+.groep{display:flex;gap:4px;align-items:center;flex-wrap:wrap;min-width:0}
+[hidden]{display:none!important}
+button{font:inherit;cursor:pointer;min-height:36px;padding:4px 10px;border-radius:8px;border:2px solid #7a5a12;background:#f4e8c8;color:var(--inkt);font-weight:700}
+button:hover{background:#fff3d2}
+button[aria-pressed=true],button.aan{background:var(--geel);border-color:#a07a00}
+header button{background:#3a2c1b;color:#f3e7cc;border-color:#6b5230}
+header button:hover{background:#4a3824}
+header button[aria-pressed=true]{background:var(--geel);color:#2a1c0f;border-color:#a07a00}
+#tijd{font:700 15px ui-monospace,Consolas,monospace;color:#f3e7cc;padding:0 6px}
+main{flex:1;display:flex;gap:10px;padding:10px;min-height:0}
+#spel{flex:1;display:flex;align-items:center;justify-content:center;min-width:0;position:relative}
+#veld{width:100%;height:clamp(370px,63vh,660px);background:#000;border:3px solid #7a5a12;border-radius:8px;touch-action:none;display:block}
+#melding{position:absolute;top:14px;left:50%;transform:translateX(-50%);padding:8px 14px;border-radius:10px;font-weight:700;opacity:0;transition:opacity .3s;pointer-events:none;max-width:80%;text-align:center}
+#melding.toon{opacity:1}#melding.slecht{background:#fbe1dd;color:#8c1d14;border:2px solid #b3261e}#melding.goed{background:#e1f3e4;color:#14562b;border:2px solid #17703f}
+aside{width:310px;flex:none;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
+.kaart{background:var(--papier);border:2px solid var(--lijn);border-radius:10px;padding:10px 12px}
+.kaart h2{margin:0 0 6px;font:800 16px/1.2 "Bricolage Grotesque",system-ui,sans-serif;display:flex;align-items:center;gap:6px}
+.dot{width:12px;height:12px;border-radius:50%;display:inline-block}
+.knoppen{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.knoppen button{font-size:14px;min-height:40px}
+.knoppen .breed{grid-column:1/-1}
+kbd{font:600 11px ui-monospace,monospace;background:#fff;border:1px solid #bba77c;border-radius:4px;padding:0 4px;margin-left:4px;color:#5a4527}
+.cijfers{display:grid;grid-template-columns:1fr auto;gap:1px 10px;font-variant-numeric:tabular-nums}
+.cijfers b{text-align:right}
+.meter{height:9px;background:#e7dcc2;border-radius:5px;overflow:hidden;margin:3px 0 6px}
+.meter i{display:block;height:100%;background:#c99a00;width:100%}
+#gHp{background:#3a9a43}
+label.schuif{display:grid;grid-template-columns:70px 1fr 42px;align-items:center;gap:6px;font-size:14px}
+input[type=range]{width:100%;accent-color:#7a5a12}
+#nieuws{list-style:none;margin:0;padding:0;max-height:180px;overflow-y:auto;font-size:13.5px}
+#nieuws li{padding:3px 0;border-bottom:1px dashed #e2d4b4}
+#nieuws li.slecht{color:#9b2018}#nieuws li.goed{color:#1d6b33}
+.pijlen{display:none;grid-template-columns:repeat(3,48px);gap:4px;justify-content:center;margin-top:6px}
+.pijlen button{min-height:44px;font-size:18px}
+@media (pointer:coarse){.pijlen{display:grid}}
+@media (max-width:900px){main{flex-direction:column}aside{width:auto}#veld{height:clamp(310px,49vh,495px)}}
+dialog{border:3px solid #7a5a12;border-radius:14px;background:var(--papier);color:var(--inkt);max-width:min(720px,94vw);padding:20px 24px}
+dialog::backdrop{background:rgba(20,12,4,.7)}
+dialog h2{margin:0 0 6px;font:800 30px/1.1 "Bricolage Grotesque",system-ui,sans-serif}
+dialog h3{margin:14px 0 4px;font-size:17px}
+dialog p,dialog li{max-width:68ch}
+.niveaus{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.niveaus button{min-height:48px;padding:6px 16px;font-size:16px}
+.niveaus .hoofd{background:var(--geel)}
+.tabs{display:flex;gap:6px;margin:10px 0}
+.tabs button[aria-selected=true]{background:#7a5a12;color:#fff}
+.tabblad{max-height:58vh;overflow-y:auto;padding-right:6px}
+table.stat{border-collapse:collapse;margin:8px 0}
+table.stat td,table.stat th{padding:4px 12px;border-bottom:1px solid var(--lijn);text-align:right}
+table.stat td:first-child{text-align:left}
+.klein{font-size:13px;color:#6b5636}
+:focus-visible{outline:3px solid #1d4fd8;outline-offset:2px}
+
+#spel{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;min-width:0}
+#kaarten{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:8px 0}
+#mini{width:128px;height:68px;border:2px solid #6b5230;border-radius:6px;touch-action:none;cursor:crosshair}
+#routeVakken{display:flex;gap:4px;list-style:none;padding:0;flex-wrap:wrap}
+#routeVakken li{background:#e5d7b8;border-radius:5px;padding:4px 8px;font-size:13px}
+#routeVakken .bezocht{background:#dae4b9}#routeVakken .hier{background:#ffe27f;font-weight:800}
+#bDoorgang{background:#e3ed97}
+@media (max-width:640px){header button{min-height:44px}.pijlen button{min-height:44px}.kaart button{min-height:44px}.knoppen{gap:7px}.groep{max-width:100%}}
+
+#wereldKaart{width:min(770px,96vw);max-height:92dvh;overflow:auto;background:#20291f;color:#fff4d9;border:2px solid #879352}
+#wereldKaart button{color:#211b13}#wereldKaart button:disabled{opacity:.55}
+#wereldGrid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:2px;margin:6px 0 9px;width:100%;padding:5px;border:1px solid #869365;border-radius:8px;background:#1a3b2e}
+#wereldGrid button{min-width:0;min-height:22px;height:clamp(22px,3.0vh,28px);padding:0;border:1px solid #aeb77a55;border-radius:3px;color:#fff7d9;font-size:12px}
+#wereldGrid .huis{background:#61534f}#wereldGrid .tuin{background:#3d5c29}#wereldGrid .zwart{background:#172129}#wereldGrid .rood{background:#843c32}#wereldGrid .strijd{background:repeating-linear-gradient(45deg,#923c2b,#923c2b 4px,#172129 4px,#172129 8px)}
+#wereldGrid .actief{color:#fff46c;box-shadow:inset 0 0 0 1px #fff46c}#wereldGrid .gekozen{outline:2px solid #fff3a6;z-index:1}
+#wereldKaart .legenda{color:#dfdeb8;font-size:13px;margin:5px 0}
+#wereldKaart .niveaus{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;align-items:stretch}#wereldKaart .niveaus button{min-height:48px;min-width:0;white-space:normal;overflow-wrap:anywhere;line-height:1.2}#wereldKweekInfo{min-height:2em}#wereldMelding{min-height:2.5em}#wereldKaart h2{margin:0 0 5px}#wereldStat,#wereldKeuze,#wereldBron{margin:5px 0}#wereldResultaat{color:#ffea81}
+.eetMeter{position:relative;overflow:visible}.eetMeter i{border-radius:8px}#eetMark{position:absolute;top:-3px;height:15px;width:2px;background:#563b24;box-shadow:0 0 0 1px #fff2c8}
+#eetDrempel{width:100%;accent-color:#88601f}
+#werkbank{background:#e8dfc8}
+@media(max-width:600px){html,body{overflow-x:clip}#wereldKaart{position:fixed;inset:8px 8px auto;width:auto;max-width:none;margin:0;max-height:calc(100dvh - 16px);padding:10px;overflow-x:hidden}#wereldGrid button{height:22px;min-height:20px}}
+
+#duel{position:absolute;z-index:2;top:72px;left:50%;transform:translateX(-50%);width:min(310px,87%);background:rgba(28,27,22,.95);border:1px solid #947747;border-radius:8px;
+color:#fff3d4;padding:7px 10px;display:grid;grid-template-columns:1fr 1fr;gap:4px 8px;pointer-events:none}
+#duel strong{grid-column:1/-1;text-align:center;font-size:13px;color:#ffdf80}
+.duelPart{display:grid;grid-template-columns:auto 1fr;column-gap:4px;align-items:center;font-size:11px}
+.duelPart img{width:44px;height:44px;image-rendering:pixelated;transition:transform .19s ease-out}
+.duelPart:last-child img{scale:-1 1}.duelPart small{font-size:10px}
+.duelPart .meter{height:5px;margin:2px 0}.duelPart:first-of-type .meter i{background:#e8bd4d}.duelPart:last-child .meter i{background:#ee765f}
+#duel[data-klap=geel] .duelPart:first-of-type img{transform:translateX(12px) rotate(8deg)}
+#duel[data-klap=rood] .duelPart:last-child img{transform:translateX(12px) rotate(-8deg)}
+@media(prefers-reduced-motion:reduce){.duelPart img{transition:none}}
+#bRand{display:none}@media(any-hover:hover) and (any-pointer:fine){#bRand{display:inline-block}}
+html:fullscreen,html:-webkit-full-screen,html.spelvullend{background:#2b2015}
+@media(min-width:901px){
+  html:fullscreen #veld,html:-webkit-full-screen #veld,html.spelvullend #veld{height:max(370px,calc(100dvh - 180px))}
+}
+html.spelvullend body{position:fixed;inset:0;overflow:auto}
+
+#start{width:min(650px,95vw);max-height:92dvh;overflow-y:auto}
+.starttip{margin:.35rem 0;color:#6b5636}
+#spelstanden{margin:10px 0 0;padding:0;border:0}
+#spelstanden legend,.startniveau{font-weight:750;margin:0 0 6px}
+.startniveau span{font-size:.85em;font-weight:450;color:#6b5636}
+.spelstandraster{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.spelstandraster label{display:flex;align-items:flex-start;gap:6px;min-width:0;padding:8px 7px;background:#fff9e8;border:1px solid #d5bd85;border-radius:8px;cursor:pointer}
+.spelstandraster label:has(input:checked){border-color:#a47e23;background:#fbe7a9;box-shadow:inset 0 0 0 1px #e1bb50}
+.spelstandraster input{margin:5px 1px 0 0;accent-color:#927028;flex:none}
+.spelstandraster small{display:block;color:#594c33;font-size:12px;line-height:1.28}
+.startniveau{margin-top:11px}
+#wereldMaquette{display:block;width:100%;aspect-ratio:720/396;height:auto;border-radius:8px;cursor:pointer;touch-action:manipulation}
+#wereldMaquette:focus-visible{outline:2px solid #f4dc87;outline-offset:1px}
+.wereldweergave{display:flex;gap:7px;margin:6px 0}
+.wereldweergave button{min-height:36px;font-size:13px}
+@media(max-width:600px){#start{padding:10px 11px}#start>p:not(.starttip):not(.startniveau){margin:5px 0}}
+
+#wereldVoortplanting{margin:8px 0;padding:9px 10px;border:1px solid #788151;border-radius:8px}
+#wereldVoortplanting legend{padding:0 6px;font-weight:700;color:#ede8bc}
+#wereldPct,#zBroedPct{width:100%;accent-color:#c49c2b}
+#wereldBroed,#zVerdeling{margin:.25rem 0}.paarBediening{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.paarBediening label{font-size:13px}.paarBediening select{max-width:100%;font:inherit;min-height:36px;border-radius:5px}
+#wereldMelding:not(:empty){border-left:3px solid #dfbe59;padding:3px 7px;background:#1a3b2e}
+</style>
+</head>
+<body data-vak="biologie">
+<header>
+ <h1>Sim<span>mier</span></h1>
+ <a id="terugNaarHal" href="../../speelhal/#kast-simmier" hidden>← Speelhal</a>
+ <div class="groep" role="group" aria-label="Weergave">
+  <button data-view="tuin" aria-pressed="true" title="Boven (1)">Boven</button>
+  <button data-view="zwart" title="Zwart nest (2)">Zwart nest</button>
+  <button data-view="rood" title="Rood nest (3)">Rood nest</button>
+  <button id="bVolg" title="Volg de gele mier (F)">Volg geel</button>
+ </div>
+ <div class="groep" role="group" aria-label="Snelheid">
+  <button id="bPauze" title="Pauze (P)">▶</button>
+  <button data-snel="0.1" title="Heel langzaam">0,1×</button><button data-snel="0.5" title="Langzaam">0,5×</button><button data-snel="1" title="Normaal">1×</button><button data-snel="2" title="Snel">2×</button><button data-snel="4" title="Heel snel">4×</button>
+  <span id="tijd">0:00</span>
+ </div>
+ <div class="groep">
+  <button id="bGeur" aria-pressed="false" title="Geursporen tonen (G)">Geur</button>
+  <button id="bGeluid" aria-pressed="true" title="Geluid">🔊</button>
+  <button id="bUitleg">Uitleg</button>
+  <button id="bOpslaan">Opslaan</button>
+  <button id="bWereld" title="Wereldkaart (M)" hidden>Wereldkaart</button><button id="bWerkbank" hidden>Werkbank</button><button id="bVolledig" aria-pressed="false">Volledig scherm</button><button id="bMenu" title="Kies een andere spelstand of laad een spel">Menu</button>
+ </div>
+</header>
+<main>
+ <div id="spel"><canvas id="veld" aria-label="Speelveld: de tuin of een mierennest"></canvas><div id="melding" role="status"></div>
+ <div id="duel" hidden><strong id="duelKop">Mierenduel</strong><div class="duelPart"><img data-duelafbeelding="speler-goud" alt=""><div>Jouw mier <div class="meter"><i id="duelGeel"></i></div><small id="duelGWaarde"></small></div></div><div class="duelPart"><img data-duelafbeelding="soldaat-rood" alt=""><div><span id="duelRNaam">Rode mier</span><div class="meter"><i id="duelRood"></i></div><small id="duelRWaarde"></small></div></div></div>
+ <div id="kaarten" aria-label="Camera"><canvas id="mini" width="160" height="82" aria-label="Minikaart"></canvas>
+ <button data-camera="-1,0" aria-label="Camera links">←</button><button data-camera="0,-1" aria-label="Camera omhoog">↑</button><button data-camera="0,1" aria-label="Camera omlaag">↓</button><button data-camera="1,0" aria-label="Camera rechts">→</button><button id="bZoom" aria-pressed="false">Dichterbij</button><button id="bTuinstijl" aria-pressed="false">Tuin: Modern</button><button id="bRand" title="Scroll wanneer de muis aan de rand van het speelveld staat" aria-pressed="true">Randscrollen</button><button id="bKaartSimpel" aria-pressed="false">Eenvoudig kaartje</button><span id="kaartLegende" hidden style="font-size:12px;color:#fff4d9">Lichtblauw: voedsel · ringen: uitgangen · ×: spin · ◆: mierenleeuw</span>
+ <button id="bDoorgang" hidden>Doorgang</button></div>
+ <section class="kaart" id="graafGereedschap" hidden><h2>Graven in je eigen nest</h2><div class="knoppen"><button data-graaf="lopen" aria-pressed="true">Lopen</button><button data-graaf="gang" aria-pressed="false">Gang graven</button><button data-graaf="kamer" aria-pressed="false">Kamer graven</button></div><p class="klein">Kies Gang graven en tik in de aarde. Maak een zijtak of verbind twee gangen. Tik bij de bovenrand om omhoog te graven naar een nieuwe uitgang.</p></section>
+ <section class="kaart" id="werkbank" hidden><h2>Godmodus · Werkbank</h2><p>Kies een gereedschap en tik in de kaart. Regen start meteen. Dit experiment verandert je saves niet.</p>
+<div class="knoppen"><button data-werkbank="lopen" aria-pressed="true">Lopen</button><button data-werkbank="voer">Voedsel</button><button data-werkbank="zwart">Zwarte mier</button><button data-werkbank="rood">Rode mier</button><button data-werkbank="steen">Steen</button><button data-werkbank="wissen">Wissen</button><button data-werkbank="insecticide">Insecticide (spel)</button><button data-werkbank="regen">Zware regen</button></div></section>
+<section class="kaart" id="route" hidden><h2 id="routeTitel">Expeditie</h2><ol id="routeVakken"><li>Tuin</li><li>Tapijt</li><li>Keukenvloer</li><li>Spoelbak</li></ol><p id="routeHint"></p><button id="bNaarTerug" hidden>Loop naar vorige doorgang</button><button id="bNaarVoort" hidden>Loop naar volgende doorgang</button></section>
+ </div>
+ <aside>
+  <section class="kaart">
+   <h2><span class="dot" style="background:var(--geel);border:1px solid #a07a00"></span>Gele mier (jij)</h2>
+   <div class="meter eetMeter"><i id="gHp"></i><b id="eetMark" aria-hidden="true"></b></div><label class="klein" for="eetDrempel">Automatisch eten onder <output id="eetWaarde">35%</output> gezondheid</label><input id="eetDrempel" type="range" min="0" max="100" step="5" value="35">
+   <div class="klein">Rol: <b id="gRol">—</b> · Waar: <b id="gWaar">—</b> · volgers: <b id="gVolg">0</b></div>
+   <div class="knoppen" style="margin-top:8px">
+    <button data-actie="pak">Pak / leg neer<kbd>spatie</kbd></button>
+    <button data-actie="spoor" id="bSpoor">Geurspoor<kbd>T</kbd></button>
+    <button data-actie="rekruteer5">Roep 5 mieren<kbd>R</kbd></button>
+    <button data-actie="rekruteeralle">Roep alle<kbd>⇧R</kbd></button>
+    <button id="bDier">Val dier aan (J)</button>
+    <button data-actie="ontsla">Laat ze gaan<kbd>X</kbd></button>
+    <button data-actie="nest">Nest in / uit<kbd>Enter</kbd></button>
+   </div>
+   <div class="pijlen"><span></span><button data-pijl="o" aria-label="Omhoog">▲</button><span></span><button data-pijl="l" aria-label="Links">◀</button><button data-pijl="n" aria-label="Omlaag">▼</button><button data-pijl="r" aria-label="Rechts">▶</button></div>
+   <p class="klein" style="margin:6px 0 0">Lopen: pijltjes/WASD of tik in het veld. Bij de groene stippen: spatie pakt voedsel. Loop een nestingang in om van stand te wisselen.</p>
+  </section>
+  <section class="kaart">
+   <h2><span class="dot" style="background:#161616"></span>Zwarte kolonie</h2>
+   <div class="cijfers">
+    <span>Werksters</span><b id="zW">0</b><span>Soldaten</span><b id="zS">0</b>
+    <span>Eieren · larven · poppen</span><b><span id="zE">0</span> · <span id="zL">0</span> · <span id="zP">0</span></b>
+    <span>Voedselvoorraad</span><b id="zV">0</b><span>Ruimte in het nest</span><b id="zC">0</b>
+   </div>
+   <div class="klein" style="margin-top:6px">Koningin</div><div class="meter"><i id="zQ"></i></div>
+   <h2 style="font-size:14px;margin-top:8px">Wie wordt er geboren?</h2>
+   <label class="schuif"><span>Kaste</span><input type="range" id="zKaste" min="0" max="70" step="5"><span></span></label>
+   <div id="zBroedInstelling" hidden><label class="klein" for="zBroedPct">Voortplanters: <output id="zBroedWaarde">0%</output></label><input id="zBroedPct" type="range" min="0" max="100" step="5" value="0"><p class="klein" id="zVerdeling"></p></div>
+   <div class="klein" id="zKasteW" style="text-align:right">20% soldaten</div>
+   <h2 style="font-size:14px;margin-top:8px">Wat doen de werksters?</h2>
+   <label class="schuif"><span>Zoeken</span><input type="range" id="g_zoek" min="0" max="100"><b id="w_zoek"></b></label>
+   <label class="schuif"><span>Graven</span><input type="range" id="g_graaf" min="0" max="100"><b id="w_graaf"></b></label>
+   <label class="schuif"><span>Zorgen</span><input type="range" id="g_zorg" min="0" max="100"><b id="w_zorg"></b></label>
+   <div class="knoppen" style="margin-top:8px"><button data-actie="aanval">⚔ Aanvallen</button><button data-actie="terug">↩ Terugtrekken</button></div>
+  </section>
+  <section class="kaart">
+   <h2><span class="dot" style="background:var(--rood)"></span>Rode kolonie</h2>
+   <div class="cijfers"><span>Mieren</span><b id="rT">0</b><span>waarvan soldaten</span><b id="rS">0</b></div>
+   <div class="klein" style="margin-top:6px">Rode koningin</div><div class="meter"><i id="rQ" style="background:#b0261b"></i></div>
+  </section>
+  <section class="kaart">
+   <h2>Mierennieuws</h2>
+   <ul id="nieuws" aria-live="polite"></ul>
+  </section>
+ </aside>
+</main>
+
+<dialog id="start">
+ <h2>Sim<span style="color:#c99a00">mier</span></h2>
+ <p class="starttip" id="starttip">Kies eerst je spelstand. Kies daarna een niveau om te starten.</p>
+ <p>Achter in de tuin wonen twee mierenkolonies: zwart en rood. Er is maar plek voor één. Jij bent de <b>gele mier</b> van de zwarte kolonie. Zoek voedsel, laat je kolonie groeien en versla de rode koningin.</p>
+ <p class="klein">Pas op voor de spin, de kuilen van de mierenleeuw, regen, de grasmaaier en mensenvoeten.</p>
+ <fieldset id="spelstanden"><legend>1. Spelstand</legend>
+  <div class="spelstandraster">
+   <label><input type="radio" name="modus" value="volledig"><span><b>Volledig spel</b><small>Wereldkaart en koninginnenvluchten</small></span></label>
+   <label><input type="radio" name="modus" value="snel" checked><span><b>Snelle start</b><small>Volledig spel met bestaande kolonies</small></span></label>
+   <label><input type="radio" name="modus" value="expeditie"><span><b>Expeditie</b><small>Van tuin naar keuken en spoelbak</small></span></label>
+   <label><input type="radio" name="modus" value="kort"><span><b>Kort spel</b><small>Eén tuinvak, twee kolonies</small></span></label>
+   <label><input type="radio" name="modus" value="god"><span><b>Godmodus</b><small>Voedsel, dieren en regen uitproberen</small></span></label>
+  </div>
+ </fieldset>
+ <p class="startniveau"><b>2. Niveau</b> <span>Start de gekozen spelstand</span></p>
+ <div class="niveaus">
+  <button data-niveau="0">Makkelijk</button><button class="hoofd" data-niveau="1">Normaal</button><button data-niveau="2">Moeilijk</button>
+ </div>
+ <div class="niveaus"><button id="bVerder">Verder spelen</button><button id="bLaad">Opgeslagen spel laden</button><button id="bLaadWereld" hidden>Volledig spel laden</button></div><p id="laadFout" role="status"></p>
+ <p class="klein">Geïnspireerd op SimAnt (Maxis, 1991). Opnieuw gemaakt door Jan Tiemen Reinders.</p>
+</dialog>
+
+<dialog id="wereldKaart" aria-labelledby="wereldTitel"><h2 id="wereldTitel">Wereldkaart · huis en tuin</h2>
+<p id="wereldStat"></p><p id="wereldResultaat" role="status"></p>
+<p class="legenda">Links: huis · rechts: tuin · ● zwart · ◆ rood · ⚔ betwist · ⊙ jij. Dubbelklik op een zwart vak of selecteer het en druk op <b>Speel dit vak</b>.</p>
+<div class="wereldweergave" role="group" aria-label="Weergave van de wereldkaart"><button id="kaartRuimtelijk" aria-pressed="true">3D-kaart</button><button id="kaartPlat" aria-pressed="false">Plat raster</button></div>
+<canvas id="wereldMaquette" tabindex="0" aria-label="Isometrische kaart. Kies met de pijltjestoetsen, open met Enter."></canvas>
+<div id="wereldGrid" aria-label="192 vakken van het huis en de tuin" hidden></div>
+<p id="wereldKeuze"></p><p id="wereldMelding" role="status"></p>
+<fieldset id="wereldVoortplanting"><legend>Voortplanting in het gekozen vak</legend>
+ <label for="wereldPct">Voortplanters bij nieuwe geboortes: <output id="wereldPctWaarde">0%</output></label>
+ <input id="wereldPct" type="range" min="0" max="100" step="5" value="0">
+ <p id="wereldBroed"></p><p id="wereldKweekInfo" class="legenda"></p>
+ <div class="paarBediening"><label for="paarMethode">Na de paring</label><select id="paarMethode"><option value="handmatig">Zelf een vak kiezen</option><option value="automatisch">Automatisch uitzenden</option></select><button id="wereldParen">Start paringsvlucht</button><button id="wereldKweek" type="button" aria-pressed="false">Start kweek (40%)</button></div>
+</fieldset><p id="wereldBron" class="legenda"></p>
+<div class="niveaus"><button id="wereldOpen">Speel dit vak</button><button id="wereldBronKies" aria-pressed="false">Kies dit vertrekvak</button><button id="wereldStuur">Stuur koningin</button><button id="wereldAnderSpel">Andere spelstand</button><button class="sluit">Sluit kaart</button></div></dialog>
+<dialog id="einde">
+ <h2 id="eTitel">Gewonnen!</h2>
+ <p id="eTekst"></p>
+ <table class="stat" id="eStat"></table>
+ <p class="klein" id="eTijd"></p>
+ <button id="bOpnieuw">Nieuw spel</button>
+</dialog>
+
+<dialog id="uitleg">
+ <h2>Uitleg</h2>
+ <div class="tabs"><button data-tab="tSpelen" aria-selected="true">Zo speel je</button><button data-tab="tMieren" aria-selected="false">Echte mieren</button></div>
+ <div class="tabblad" id="tSpelen">
+  <h3>Doel</h3>
+  <p>Versla de rode kolonie. In Expeditie verken je vier werelden: lever in elk nieuw vak twee stukjes voedsel af om verder te kunnen, en versla de rode koningin bij de spoelbak. Bij een doorgang druk je op E of tik je op de knop. Je kunt terug naar een eerder vak; de kolonie wacht daar op je.</p>
+  <h3>Volledig spel</h3><p>Kies Snelle start om met bestaande kolonies te beginnen. Beweeg de muis naar de rand om de kaart te verschuiven; kies Volg geel om je mier opnieuw te volgen. Volledig scherm staat bovenaan.</p><p>Andere vakken spelen op de achtergrond. Stel het percentage voortplanters in voor een zwart vak. Tussen de gewone geboortes verschijnen mannetjes en jonge koninginnen. Start een paringsvlucht zodra je beide hebt. Stuur daarna een bevruchte koningin naar een leeg of rood vak op hoogstens drie stappen afstand, of laat de computer dat doen. Zodra ze geland is, kun je daar zelf spelen. Neem minimaal 70% van het huis over en versla rood.</p>
+ <p>Met <b>Tuin: Modern/Retro</b> wissel je tussen de gedetailleerde tuin en een rustigere, ruimere spelweergave. De botsingen, dieren en ingangen blijven hetzelfde.</p>
+ <h3>Andere dieren</h3><p>Roep zwarte mieren en gebruik <b>J</b> bij een dier, of klik met Shift op het dier. Je groep kan een spin, rups, bladluis of mierenleeuw verslaan. De mierenleeuw wordt vanaf de rand aangevallen. De groep laat het voedsel liggen zodat je het kunt ophalen.</p>
+ <h3>Regen en eten</h3><p>Bij zware regen kunnen de diepste gangen vollopen. Ga naar een hogere gang. Kies onder Gele mier de gezondheidsgrens voor automatisch eten. Op 0% staat het uit. Boven de grens kun je voedsel oppakken en naar het nest dragen.</p>
+ <h3>De gele mier</h3>
+  <ul>
+   <li><b>Lopen</b>: pijltjes of WASD, of klik waar je heen wilt.</li>
+   <li><b>Spatie</b>: voedsel oppakken of neerleggen. Breng het naar de ingang van je nest.</li>
+   <li><b>T</b>: geurspoor leggen. Zoekende werksters volgen het spoor naar het voedsel.</li>
+   <li><b>R</b> roept 5 mieren, <b>Shift+R</b> roept alle mieren in de buurt. Ze lopen achter je aan. <b>X</b> laat ze weer gaan.</li>
+   <li>Loop een ingang in om automatisch naar het nest te gaan. <b>Enter</b> bij de uitgang brengt je weer boven. In je eigen nest graaf je met de pijltjes tegen de grond, of kies je Gang graven en tik je waar de gang heen moet. Richt omhoog om een extra uitgang te maken.</li>
+   <li>Loop met je volgers het <b>rode nest</b> in en vecht je naar de koningin. Of stuur al je soldaten met <b>Aanvallen</b>.</li>
+   <li>Dubbelklik of dubbeltik op een zwarte mier om te wisselen. Ga je dood? Dan krijg je, als er nog een zwarte mier is, meteen een nieuwe. Die neemt je oude loopdoel niet over.</li>
+  </ul>
+  <h3>Je kolonie</h3>
+  <ul>
+   <li>De koningin legt eieren als er voedsel en ruimte is. Uit eieren komen larven, dan poppen, dan mieren.</li>
+   <li><b>Kaste</b>: hoeveel van de nieuwe mieren soldaat worden. Soldaten vechten beter maar kosten meer voedsel.</li>
+   <li><b>Zoeken</b> haalt voedsel, <b>graven</b> maakt ruimte voor meer mieren, <b>zorgen</b> laat het broed sneller groeien.</li>
+  </ul>
+  <h3>Toetsen</h3>
+  <p>P pauze · 1/2/3 tuin, zwart nest, rood nest · F volg de gele mier · G geursporen tonen.</p>
+ </div>
+ <div class="tabblad" id="tMieren" hidden>
+  <h3>Een kolonie is één superorganisme</h3>
+  <p>Een mierenkolonie werkt als één groot lichaam. De koningin legt alle eieren. De werksters zijn haar dochters en planten zich zelf niet voort. Zo kan een kolonie van een paar mieren uitgroeien tot tienduizenden.</p>
+  <h3>Volledige gedaanteverwisseling</h3>
+  <p>Mieren doorlopen vier stadia: <b>ei → larve → pop → volwassen mier</b>. Alleen de larven groeien; zij worden door werksters gevoerd. In de pop wordt het lichaam helemaal omgebouwd.</p>
+  <h3>Kasten en taakverdeling</h3>
+  <p>Bij veel soorten zijn er kleine werksters en grotere soldaten met een dikke kop en sterke kaken. Werksters wisselen van taak: jonge werksters zorgen voor het broed binnen, oudere gaan naar buiten om voedsel te zoeken.</p>
+  <h3>Praten met geur</h3>
+  <p>Mieren communiceren met geurstoffen: <b>feromonen</b>. Een mier die voedsel vindt, legt op de terugweg een geurspoor. Andere mieren volgen dat spoor, en hoe meer mieren voedsel vinden, hoe sterker het spoor. Zo ontstaat vanzelf een mierenstraat naar de beste voedselbron. Een spoor dat niet meer gebruikt wordt, verdampt. Bij gevaar maken mieren een <b>alarmgeur</b> die soldaten erop af laat komen. In het spel zie je dat met de knop <b>Geur</b>.</p>
+  <h3>Vijanden</h3>
+  <p>De <b>mierenleeuw</b> is de larve van een insect dat op een kleine libel lijkt (familie van de mierenleeuwen, verwant aan de gaasvliegen). Hij graaft een trechter in zand en wacht onderin tot een mier naar beneden glijdt. Ook spinnen, vogels en andere mierenkolonies zijn gevaarlijk. Regen spoelt geursporen weg.</p>
+  <h3>Mieren in Nederland</h3>
+  <p>In Nederland leven ruim 60 soorten mieren. De bekendste in tuinen is de <b>wegmier</b> (zwart-bruin). De <b>rode bosmier</b> bouwt grote hopen van naalden in het bos.</p>
+ </div>
+<!-- over-dit-onderdeel: gemaakt door tools/over_onderdeel.py -->
+<details class="over-onderdeel" style="max-width:68ch;margin:32px auto 16px;padding:0 16px;font-size:15px;line-height:1.5;color:#4a5568">
+<summary style="cursor:pointer;padding:12px 0">Over dit onderdeel</summary>
+<p>Mieren, ecologie, sociale insecten, werksters, soldaten, koningin, voedsel, voortplanting, paringsvlucht, tuin en nest.</p>
+<p>Biologie · Ecologie · beide</p>
+<p>Verwante onderdelen:</p>
+<ul><li><a href="../../biologie/ecosysteemlab.html">Ecosystemen</a></li></ul>
+</details>
+<!-- /over-dit-onderdeel -->
+ <p style="margin-top:12px"><button class="sluit">Sluiten</button></p>
+</dialog>
+<script>/*GEBIEDEN*/</script>
+<script>/*WERELD*/</script>
+<script>/*DIEREN*/</script>
+<script>/*WERELDBEELD*/</script>
+<script>/*RETRO*/</script>
+<script>/*SIM*/</script>
+<script>/*UI*/</script>
+<script src="../../terug.js" data-plek="linksonder" defer></script>
+</body>
+</html>
