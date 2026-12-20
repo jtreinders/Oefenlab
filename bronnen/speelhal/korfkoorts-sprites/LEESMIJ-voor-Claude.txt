@@ -1,0 +1,8 @@
+KORFKOORTS • Modern sprites
+Twee teams met één dame en één heer per team. Korfbal: afstandsschot uit stand, geen sprongschot afgebeeld.
+Elke PNG is 160×160, alpha, zonder bal of schaduw. Voetanker is het wereldpunt van de speler, balhand het visuele anker. Beide in pixels vanaf linksboven.
+Spiegel alleen rond het voetanker, nooit rond de hand. Voeg de spelbal alleen toe vanuit de bestaande engine. Als niet alles geladen is, toon voor de hele sessie de oorspronkelijke figuren; wissel niet heen en weer per pose.
+Behoud spelcamera, botsingen, posities, spronghoogte en score. Gebruik de hoogte van de huidige speler voor het schalen. Een sprite in de lucht niet nog eens visueel omhoog schuiven, de motor regelt spronghoogte.
+Animeer lopen/vrijlopen cyclisch (ca. 105–130 ms per beeld). Kies werp/passfase naar de werkelijke actie, niet met een losse klok. Houd Retro exact zoals het is.
+Test in de echte kast: links en rechts, bal in de hand/lucht, score, noodweergave en liggende weergave.
+Dit is een assetoverdracht. Nog niet in een kast geïntegreerd, gemerged of gepubliceerd.

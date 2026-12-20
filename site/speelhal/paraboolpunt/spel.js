@@ -374,10 +374,19 @@ function toonEind() {
 }
 
 /* ================= TEKENEN ================= */
+/* Tribune in Modern: de goedgekeurde strook van ChatGPT, herhaald over de breedte. Niet geladen of Retro: de blokjestribune. */
+const TRIBUNE = new Image(); TRIBUNE.src = 'spelers/tribune.webp';
+function tekenTribune(g, off) {
+  if (!TRIBUNE.complete || !TRIBUNE.naturalWidth) return false;
+  const h = 80, w = TRIBUNE.naturalWidth * h / TRIBUNE.naturalHeight, x0 = ((off % w) + w) % w - w;
+  g.save(); g.imageSmoothingEnabled = false; for (let x = x0; x < W; x += w) g.drawImage(TRIBUNE, Math.round(x), 0, Math.ceil(w) + 1, h); g.restore();
+  return true;
+}
 function tekenZaal(g) {
   const retro = isRetro(), off = -cam.focus * 18;   // de tribune schuift langzamer mee (diepte)
-  if (retro) { g.fillStyle = '#2a2050'; g.fillRect(0, 0, W, 80); } else { const gr = g.createLinearGradient(0, 0, 0, 80); gr.addColorStop(0, '#120c2a'); gr.addColorStop(1, '#3a2a6a'); g.fillStyle = gr; g.fillRect(0, 0, W, 80); }
-  for (let rij = 0; rij < 5; rij++) for (let i = -2; i < 34; i++) {
+  if (!retro && wed && wed.sprites && tekenTribune(g, off)) { /* strook getekend */ }
+  else if (retro) { g.fillStyle = '#2a2050'; g.fillRect(0, 0, W, 80); } else { const gr = g.createLinearGradient(0, 0, 0, 80); gr.addColorStop(0, '#120c2a'); gr.addColorStop(1, '#3a2a6a'); g.fillStyle = gr; g.fillRect(0, 0, W, 80); }
+  if (retro || !(wed && wed.sprites) || !TRIBUNE.naturalWidth) for (let rij = 0; rij < 5; rij++) for (let i = -2; i < 34; i++) {
     const x = ((i * 16 + (rij % 2) * 8 + off) % 560 + 560) % 560 - 40, y = 20 + rij * 12, spring = wed && wed.na && !zacht() ? Math.max(0, Math.sin(T * 14 + i)) * 2 : 0, n = ((i % 7) + 7) % 7;
     g.fillStyle = ['#1f9d4a', '#7a3ad8', '#f4f4f4', '#ffe14d', '#3ee8ff', '#e0342a', '#1f9d4a'][(n + rij * 3) % 7]; g.fillRect(x, y - spring, 10, 9);
     g.fillStyle = ['#e8b48c', '#8a5a3a', '#f2cc9c', '#5a3a2a'][(n + rij) % 4]; g.fillRect(x + 2, y - 7 - spring, 6, 6);
