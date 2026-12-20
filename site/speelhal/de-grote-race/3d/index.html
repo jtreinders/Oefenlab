@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>De Grote Race 3D | Oefenlab</title>
+  <meta name="description" content="Stuur een zaadcel door een fictieve microwereld in een korte 3D-arcaderace.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="stylesheet" href="../../../gedeeld/lettertypen.css">
+  <link rel="stylesheet" href="race.css">
+</head>
+<body>
+  <main>
+    <div class="top">
+      <a href="../">‹ De Grote Race</a>
+      <h1>De Grote Race <span>3D</span></h1>
+    </div>
+    <div class="stage">
+      <canvas id="baan" tabindex="0" aria-label="3D-race. Stuur met de pijltjestoetsen, boost met spatie en pauzeer met P." aria-describedby="hint"></canvas>
+      <div class="hud" id="hud" hidden>
+        <div><span>PLAATS</span><strong id="plaats">4 / 4</strong></div>
+        <div class="distance"><label for="afstand">NAAR DE EICEL</label><progress id="afstand" max="100" value="0">0%</progress></div>
+        <div><span>TIJD</span><strong id="tijd">0,0 s</strong></div>
+        <div class="energy"><label for="energie">BOOST</label><progress id="energie" max="100" value="63">63%</progress></div>
+      </div>
+      <p class="feedback" id="melding" aria-live="polite"></p>
+      <section id="kaart" class="overlay" aria-labelledby="kop">
+        <p class="kicker" id="label">MICROWERELD // ARCADE</p>
+        <h2 id="kop">Race naar de eicel</h2>
+        <p id="tekst">Stuur door de bochten, pak de cyaanringen voor boost en ontwijk de amberkleurige gel.</p>
+        <button id="actie" type="button" disabled>3D laden…</button>
+        <button id="nieuw" type="button" hidden>Opnieuw</button>
+      </section>
+    </div>
+    <div class="controls" id="bediening" hidden aria-label="Racebesturing" role="group">
+      <button id="links" type="button" aria-label="Naar links">◀</button>
+      <button id="boost" type="button">Boost</button>
+      <button id="rechts" type="button" aria-label="Naar rechts">▶</button>
+      <button id="pauze" type="button">Pauze</button>
+    </div>
+    <p id="hint">← → sturen · spatie voor boost · P pauzeert. Op mobiel gebruik je de knoppen.</p>
+    <p class="note">Arcadespel, geen weergave van echte bevruchting. De baan, obstakels en boosters zijn verzonnen.</p>
+    <noscript><p>JavaScript is nodig voor de 3D-race. <a href="../">Terug naar De Grote Race</a>.</p></noscript>
+  </main>
+  <script type="module" src="baan.js"></script>
+</body>
+</html>
