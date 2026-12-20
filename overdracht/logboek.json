@@ -10198,7 +10198,7 @@
   },
   {
     "id": "simmier-bij-biologie",
-    "publicatiedatum": null,
+    "publicatiedatum": "2026-12-20",
     "titel": "Leid je eigen mierenkolonie in Simmier",
     "omschrijving": "Verzamel voedsel, graaf gangen en sticht nieuwe kolonies in huis en tuin. Met Snelle start heb je meteen een paar kolonies.",
     "vak": "biologie",
@@ -10209,12 +10209,8 @@
     "prs": [
       1927
     ],
-    "status": "concept",
-    "publicatiebewijs": null,
-    "bewijsbestanden": [
-      "biologie/simmier/index.html",
-      "img/simmier.jpg",
-      "onderdelen.js"
-    ]
+    "status": "gepubliceerd",
+    "publicatiebewijs": "Git-versie 738b8479d321777bb5a91f7ad007e9fdf7be48fb, live manifest en bestandsinhoud op beide adressen gecontroleerd.",
+    "bewijsbestanden": []
   }
 ]
