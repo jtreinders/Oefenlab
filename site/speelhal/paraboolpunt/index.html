@@ -32,7 +32,7 @@
   .bediening .gas { border-color: var(--groen); color: var(--groen); min-width: 76px; }
   .bediening .rem { border-color: var(--rood); color: var(--rood); min-width: 76px; }
 
-  .scherm { position: fixed; inset: 0; z-index: 5; display: flex; align-items: center; justify-content: center; padding: 12px;
+  .scherm { position: fixed; inset: 0; z-index: 5; display: flex; align-items: safe center; justify-content: center; padding: 12px;
             background: rgba(7, 6, 15, .78); overflow: auto; }
   .scherm[hidden] { display: none; }
   [hidden] { display: none !important; }
@@ -81,6 +81,12 @@
   body.klaar .bediening .opnieuw, body.klaar .bediening .opnieuw-menu { display: inline-flex; }
   body.klaar .bediening .actie, body.klaar .bediening .schiet { display: none; }
   .speel { font-size: 20px; padding: 14px 34px; min-height: 60px; background: var(--geel); color: #1a0a24; box-shadow: 0 0 16px rgba(255,225,77,.5); }
+  .spelen { gap: 12px; }
+  .spelen button { font-size: clamp(11px, 3.2vw, 16px); min-height: 56px; padding: 12px 20px; }
+  #wedstrijdKeuze .toetsen { margin: 14px auto; }
+  .toetsen { display: flex; justify-content: center; flex-wrap: wrap; gap: .45rem 1.2rem; }
+  .toetsen .p1 { color: #ffe14d; } .toetsen .p2 { color: #83faff; }
+  body.twee .bediening [data-knop]:not([data-knop=pauze]) { display: none; }
   .speel:hover { background: #fff07a; }
   details.meer { margin: 14px auto; max-width: 600px; text-align: center; border-top: 1px dashed #3a3160; padding-top: 6px; }
   details.meer summary { display: inline-flex; align-items: center; min-height: 44px; cursor: pointer; color: var(--zacht); padding: 0 10px; }
@@ -101,11 +107,11 @@
       <h2 class="sr">Menu</h2>
       <h1 id="menuTitel">PARABOOLPUNT</h1>
       <p class="onder">ARCADEBASKETBAL · 2 TEGEN 2</p>
-      <div class="rij"><button class="groot speel" id="speel">SPEEL ▶</button></div>
+      <div class="rij spelen"><button class="groot speel" id="speel">TRAINING ▶</button><button class="groot" id="wedstrijd" aria-controls="wedstrijdKeuze" aria-expanded="false">WEDSTRIJD ▶</button></div>
       <p class="klein">Eén aanval: vang de pass, dribbel of pass, en schiet. Houd SCHIET (X) vast en laat los als de stippellijn door de ring gaat.</p>
       <table class="records" id="recordsProef"></table>
       <details class="meer">
-        <summary>Wedstrijd en instellingen</summary>
+        <summary>Spelregels en instellingen</summary>
         <p>In de wedstrijd spelen jouw <b>Groene Raketten</b> twee tegen twee tegen de <b>Paarse Pumas</b>. Dribbel, pass en schiet. Bij het mikken zie je de <b>baan van de bal als parabool</b>, met de formule in topvorm <b>h = a(x − p)² + q</b>.</p>
         <p>Achter de driepuntslijn telt een schot <b>3 punten</b>, daarbinnen 2. Je hebt <b>24 seconden</b> om te schieten en mag hooguit <b>3 seconden</b> in de bucket staan.</p>
         <div class="rij" role="group" aria-label="Uiterlijk"><button class="keuze" data-look="retro">Retro (arcade)</button><button class="keuze" data-look="modern">Modern</button></div>
@@ -114,12 +120,31 @@
           <button class="keuze" data-niveau="normaal" aria-pressed="true">Normaal</button>
           <button class="keuze" data-niveau="moeilijk" aria-pressed="false">Moeilijk</button></div>
         <div class="rij"><button class="keuze" id="geluid" aria-pressed="false">Geluid: uit</button></div>
-        <div class="rij"><button class="keuze" id="leren" aria-pressed="true">Leervragen in de wedstrijd (spelregels en parabolen)</button></div>
-        <div class="rij"><button class="groot" id="start">WEDSTRIJD 2 TEGEN 2 ▶</button></div>
+        <div class="rij"><button class="keuze" id="leren" aria-pressed="false">Leervragen in solowedstrijd (spelregels en parabolen)</button></div>
         <p class="klein">← ↑ → ↓ of slepen: je speler · spatie: PASS (aanval) of BLOK (verdediging) · X: SCHIET · shift: TURBO · P: pauze.</p>
         <table class="records" id="records"></table>
       </details>
       <div class="rij"><a class="knop" href="../">← Terug naar de speelhal</a></div>
+    </div>
+  </section>
+
+  <section class="scherm" id="wedstrijdKeuze" hidden aria-labelledby="wedstrijdTitel">
+    <div class="paneel">
+      <h2 id="wedstrijdTitel">WEDSTRIJD 2 TEGEN 2</h2>
+      <p>Twee helften van 90 seconden. Dribbel, pass, schiet en verdedig om te winnen.</p>
+      <div class="rij">
+        <button class="groot" id="start">SOLO ▶</button>
+        <button class="groot" id="startTwee" aria-describedby="toetsenTwee">2 SPELERS ▶</button>
+      </div>
+      <div id="toetsenTwee" class="klein">
+        <p>Op één toetsenbord, ieder een eigen team met een computergestuurde medespeler.</p>
+        <div class="toetsen">
+          <span class="p1"><b>Speler 1 · Raketten</b><br>WASD · F pass/blok · G schiet</span>
+          <span class="p2"><b>Speler 2 · Pumas</b><br>Pijltjes · K pass/blok · L schiet</span>
+        </div>
+        <p id="toetsenBeperkt" hidden>Voor twee spelers heb je een toetsenbord nodig. Solo werkt ook met aanraken.</p>
+      </div>
+      <div class="rij"><button id="wedstrijdTerug">← Terug naar menu</button></div>
     </div>
   </section>
 
