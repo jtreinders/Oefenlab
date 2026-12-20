@@ -8,7 +8,7 @@ const S = window.Sport, KK = window.KK, { W, H } = S;
 const $ = id => document.getElementById(id);
 const cv = $('c'), ctx = cv.getContext('2d');
 const laag = document.createElement('canvas'); laag.width = W; laag.height = H; const lctx = laag.getContext('2d');
-const isRetro = () => (SH.instellingen.look || 'retro') === 'retro';
+const isRetro = () => (SH.instellingen.look || 'modern') === 'retro';   // zelfde standaard als de hal (Modern); een eigen keuze blijft gelden
 const zacht = () => SH.minderBeweging();
 const geluid = S.geluid(SH);
 
@@ -36,7 +36,7 @@ const optie = id => { const b = $(id); return !!(b && b.getAttribute('aria-press
 
 function nieuweWedstrijd(isDemo) {
   demo = !!isDemo;
-  wed = { thuis: 0, gast: 0, helft: 1, klok: 90, schotklok: 25, aanval: 'thuis', score: 0, reeks: 0, heet: false, doelpunten: 0,
+  wed = { thuis: 0, gast: 0, helft: 1, sprites: BEELD.ok, klok: 90, schotklok: 25, aanval: 'thuis', score: 0, reeks: 0, heet: false, doelpunten: 0,
     niveau: isDemo ? 'normaal' : (keuze('niveau') || 'normaal'), leren: !isDemo && optie('leren'), wissel: 0, statistiek: { schoten: 0, raak: 0, vragen: 0, goed: 0 }, banner: null };
   nieuweAanval('thuis', 'aftrap');
 }
@@ -68,7 +68,7 @@ const PROEF_KLOK = 15;
 const serieOpslag = () => (SH.lees ? SH.lees('korfkoorts_aanval', null) : null) || { beste: 0 };
 function nieuweAanvalProef(serie) {
   demo = false;
-  wed = { thuis: 0, gast: 0, helft: 1, klok: 999, schotklok: PROEF_KLOK, aanval: 'thuis', score: serie ? serie.score || 0 : 0, reeks: 0, heet: false, doelpunten: 0,
+  wed = { thuis: 0, gast: 0, helft: 1, sprites: BEELD.ok, klok: 999, schotklok: PROEF_KLOK, aanval: 'thuis', score: serie ? serie.score || 0 : 0, reeks: 0, heet: false, doelpunten: 0,
     niveau: keuze('niveau') || 'normaal', leren: false, wissel: 0, statistiek: { schoten: 0, raak: 0, vragen: 0, goed: 0 }, banner: null,
     proef: { serie: serie || { aanvallen: 0, raak: 0, reeks: 0, beste: serieOpslag().beste || 0, score: 0 }, einde: null } };
   nieuweAanval('thuis', 'één aanval');
@@ -127,7 +127,7 @@ function schiet(p, kracht, auto) {
   const dx = (PAAL.x - p.x) / (d || 1), dz = (PAAL.z - p.z) / (d || 1);
   bal.houder = null; bal.los = true; bal.x = p.x + dx * 0.3; bal.z = p.z + dz * 0.3; bal.h = h0;
   bal.vx = dx * v * Math.cos(theta); bal.vz = dz * v * Math.cos(theta); bal.vh = v * Math.sin(theta);
-  bal.schot = { door: p, team: p.team, afstand: d, v0: v, theta, h0, t: 0, x0: p.x, z0: p.z }; bal.doel = null; bal.t = 0; bal.laatst = p;
+  bal.schot = { door: p, team: p.team, afstand: d, v0: v, theta, h0, t: 0, x0: p.x, z0: p.z }; bal.doel = null; bal.t = 0; bal.laatst = p; p.schotT = T;
   p.armOp = true; p.armT = 0.4;
   if (p.team === 'thuis') wed.statistiek.schoten++;
   geluid.pass();
@@ -347,7 +347,7 @@ function passeer(van, naar) {
   bal.houder = null; bal.los = true; bal.h = 1.8; bal.x = van.x; bal.z = van.z;
   bal.vx = (ax - van.x) / t; bal.vz = (az - van.z) / t; bal.vh = 9.81 * t / 2;
   bal.doel = naar; bal.t = 0; bal.laatst = van; bal.schot = null;
-  geluid.pass();
+  geluid.pass(); van.passT = T; naar.vraagT = T;
 }
 function schotPoging(p, kracht) {
   const v = verdedigdDoor(p);
@@ -489,7 +489,7 @@ function tekenWereld(g) {
   // alles van achter naar voren
   const items = spelers.map(p => ({ z: p.z, f: () => tekenSpelerVan(g, p) }));
   items.push({ z: PAAL.z, f: () => tekenPaal(g) });
-  items.push({ z: bal.houder ? bal.houder.z + 0.01 : bal.z, f: () => S.tekenBal(g, bal, cam, isRetro()) });
+  items.push({ z: bal.houder ? bal.houder.z + 0.01 : bal.z, f: () => { const h = bal.houder; if (h && h.beeld && beeldAan()) SportBeelden.balInHand(g, S, cam, h.beeld); else S.tekenBal(g, bal, cam, isRetro()); } });
   items.sort((a, b) => a.z - b.z).forEach(i => i.f());
   if (wed && wed.cue) { const q = cam.punt(wed.cue.x, wed.cue.z, 0), a = Math.min(1, wed.cue.t * 2);
     g.globalAlpha = a; g.strokeStyle = wed.cue.kleur; g.lineWidth = 2; g.beginPath(); g.ellipse(q.x, q.y, 14, 5, 0, 0, 7); g.stroke();
@@ -497,10 +497,41 @@ function tekenWereld(g) {
   // baan van het schot als je heet bent (de parabool)
   if (wed && wed.heet && bal.schot && bal.schot.team === 'thuis') tekenBaan(g);
 }
+/* ---------- spelerbeelden (Modern) ----------
+   Vier personages: per ploeg een dame en een heer. Korfbal: afstandsschot uit stand, geen sprongschot.
+   Ontbreekt er een beeld, dan de hele wedstrijd de getekende figuren; Retro altijd de getekende figuren. */
+const BEELD = window.SportBeelden ? SportBeelden.laad(window.KK_SPRITES, 'spelers/') : { ok: false };
+const beeldAan = () => !!(wed && wed.sprites && !isRetro());
+function kkPose(p) {
+  const A = KK_SPRITES.actiesVeldspeler, D = KK_SPRITES.duurPerFrameMs, F = SportBeelden.frame, heeft = bal.houder === p, v = Math.hypot(p.vx || 0, p.vz || 0);
+  if (bal.schot && bal.schot.door === p && p.schotT != null && T - p.schotT < 0.45) return 'afstandsschot-02';
+  if (heeft && laad && p === bestuurd()) return 'afstandsschot-01';
+  if (p.passT != null && T - p.passT < 0.32) return F(A.pass, T - p.passT, D.pass, true);
+  if (!heeft && p.vraagT != null && T - p.vraagT < 0.55 && p.rol === 'aanval') return 'vraag-01';
+  if (p.rol === 'verdediging') return p.armOp ? 'verdedigen-01' : v > 0.6 ? F(A.vrijlopen, T + p.nr * 0.11, D.vrijlopen) : 'verdedigen-02';
+  if (v > 0.6) return F(A.vrijlopen, T + p.nr * 0.11, D.vrijlopen);
+  if (heeft) return 'pass-01';   // bal vast voor de borst
+  return 'klaar-01';
+}
 function tekenSpelerVan(g, p) {
   const T2 = KK.TEAMS[p.team], ik = !demo && p === bestuurd();
+  if (beeldAan()) {
+    const pers = (p.team === 'thuis' ? 'thuis' : 'uit') + '-' + (p.gesl === 'D' ? 'dame' : 'heer');
+    const info = BEELD.teken(g, cam, p, pers, kkPose(p), SportBeelden.richting(p, cam), { rand: ik ? '#ffe14d' : null });
+    if (info) {
+      p.beeld = info;
+      // D of H blijft zichtbaar: dame verdedigt dame is een spelregel
+      g.fillStyle = 'rgba(8,10,24,.78)'; g.fillRect(Math.round(info.x - 5), Math.round(info.top - 9), 10, 10);
+      g.font = '700 8px "Atkinson Hyperlegible", sans-serif'; g.fillStyle = p.gesl === 'D' ? '#ff9ad8' : '#9ad8ff'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(p.gesl, info.x, info.top - 4);
+      return kkMarkeringen(g, p, { x: info.x, top: info.top - 10 }, ik);
+    }
+  }
+  p.beeld = null;
   const q = S.tekenSpeler(g, p, cam, { shirt: T2.shirt, broek: T2.broek, nrKleur: T2.nrKleur, huid: p.gesl === 'D' ? (p.team === 'thuis' ? '#e8b48c' : '#8a5a3a') : (p.team === 'thuis' ? '#c88a5a' : '#f2cc9c'), haar: p.gesl === 'D' ? (p.team === 'thuis' ? '#f2cc5c' : '#1a1a1a') : (p.team === 'thuis' ? '#3a2416' : '#7a4a1a'), staart: p.gesl === 'D',
     armOp: p.armOp || bal.houder === p, nr: p.nr, label: p.gesl, labelKleur: p.gesl === 'D' ? '#ff9ad8' : '#9ad8ff', rand: ik ? '#ffe14d' : null });
+  kkMarkeringen(g, p, q, ik);
+}
+function kkMarkeringen(g, p, q, ik) {
   if (ik) { g.fillStyle = '#ffe14d'; g.beginPath(); g.moveTo(q.x, q.top - 14); g.lineTo(q.x - 5, q.top - 22); g.lineTo(q.x + 5, q.top - 22); g.fill(); }
   if (bal.houder === p && !demo) {   // balbezit: een bal-icoon (andere vorm dan het gele pijltje van jouw speler)
     const y = q.top - (ik ? 30 : 16); g.fillStyle = '#1a0a24'; g.beginPath(); g.arc(q.x, y, 6, 0, 7); g.fill(); g.fillStyle = '#ffd23f'; g.beginPath(); g.arc(q.x, y, 4.5, 0, 7); g.fill();
@@ -643,5 +674,5 @@ function begin() { maat(); SH.draaiScherm(); toonMenu(); requestAnimationFrame(f
 if (document.fonts && document.fonts.load) Promise.all([document.fonts.load('16px "Press Start 2P"'), document.fonts.load('700 16px "Atkinson Hyperlegible"')]).catch(() => {}).finally(begin); else begin();
 
 // testhaak (alleen voor geautomatiseerde controles)
-window.__kk = { startProef, opnieuwAanval, eindAanval, schotPoging, passeer, get wed() { return wed; }, get scherm() { return scherm; }, set scherm(v) { scherm = v; }, get spelers() { return spelers; }, bal: () => bal, inv, update, render, start, verdedigdDoor, bestuurd, schiet, passeer, PAAL };
+window.__kk = { BEELD, startProef, opnieuwAanval, eindAanval, schotPoging, passeer, get wed() { return wed; }, get scherm() { return scherm; }, set scherm(v) { scherm = v; }, get spelers() { return spelers; }, bal: () => bal, inv, update, render, start, verdedigdDoor, bestuurd, schiet, passeer, PAAL };
 })();
