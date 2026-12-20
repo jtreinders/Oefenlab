@@ -17,9 +17,9 @@
       <h1>De Grote Race <span>3D</span></h1>
     </div>
     <div class="stage">
-      <canvas id="baan" tabindex="0" aria-label="3D-race. Stuur met de pijltjestoetsen, boost met spatie en pauzeer met P." aria-describedby="hint"></canvas>
+      <canvas id="baan" tabindex="0" aria-label="3D-race. Stuur met de pijltjestoetsen, boost met spatie, gebruik een power-up met Q en pauzeer met P." aria-describedby="hint"></canvas>
       <div class="hud" id="hud" hidden>
-        <div><span>PLAATS</span><strong id="plaats">4 / 4</strong></div>
+        <div><span>PLAATS</span><strong id="plaats">1 / 7</strong></div>
         <div class="distance"><label for="afstand" id="doel">ZAADLOZING</label><progress id="afstand" max="100" value="0">0%</progress></div>
         <div><span>TIJD</span><strong id="tijd">0,0 s</strong></div>
         <div class="energy"><label for="energie">BOOST</label><progress id="energie" max="100" value="63">63%</progress></div>
@@ -36,8 +36,13 @@
       <section id="kaart" class="overlay" aria-labelledby="kop">
         <p class="kicker" id="label">MICROWERELD // ARCADE</p>
         <h2 id="kop">Race in twee delen</h2>
-        <p id="tekst">Begin bij de zaadballen en race tot vlak vóór de zaadlozing. Kies in deel 2 een eileider. Pak cyaanringen voor boost en ontwijk amberkleurige gel en witte bloedcellen.</p>
-        <fieldset id="keuze-condoom" hidden>
+        <p id="tekst">Begin bij de zaadballen en race tot vlak vóór de zaadlozing. Kies in deel 2 een eileider. Pak cyaanringen voor boost en ontwijk amberkleurige gel en witte bloedcellen. Verzamel power-ups en gebruik ze met de knop of Q.</p>
+        <fieldset id="moeilijkheid" class="keuzes">
+          <legend>Moeilijkheid</legend>
+          <label><input type="radio" name="niveau" value="normal" checked> Normaal</label>
+          <label><input type="radio" name="niveau" value="hard"> Moeilijk</label>
+        </fieldset>
+        <fieldset class="keuzes" id="keuze-condoom" hidden>
           <legend>Kies voor deel 2</legend>
           <label><input type="radio" name="condoom" value="nee" checked> Zonder condoom</label>
           <label><input type="radio" name="condoom" value="ja"> Met condoom</label>
@@ -53,10 +58,11 @@
     <div class="controls" id="bediening" hidden aria-label="Racebesturing" role="group">
       <button id="links" type="button" aria-label="Naar links">◀</button>
       <button id="boost" type="button">Boost</button>
+      <button id="power" type="button" disabled><span id="power-naam">Power-up</span><small id="power-aantal">0 beschikbaar</small></button>
       <button id="rechts" type="button" aria-label="Naar rechts">▶</button>
       <button id="pauze" type="button">Pauze</button>
     </div>
-    <p id="hint">← → sturen · spatie voor boost · P pauzeert. Op mobiel gebruik je de knoppen.</p>
+    <p id="hint">← → sturen · spatie voor boost · Q voor een power-up · P pauzeert. Op mobiel gebruik je de knoppen.</p>
     <p class="note" id="plekuitleg" hidden></p>
     <p class="note">Een arcadespel, geen weergave van echte bevruchting. Afstanden, tijden, obstakels en boosts zijn verzonnen. Met een condoom stopt deze spelroute altijd; in het echt is bescherming niet 100%. Andere anticonceptiemiddelen en de cycluskeuzes zitten in de oorspronkelijke race.</p>
     <noscript><p>JavaScript is nodig voor de 3D-race. <a href="../">Terug naar De Grote Race</a>.</p></noscript>
