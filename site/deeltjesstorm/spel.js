@@ -374,9 +374,14 @@ function badge(g, x, y, pol, r) {
   r = r || 6;
   if (retro) { g.fillStyle = '#000000'; g.fillRect(x - r, y - r, r * 2, r * 2); g.fillStyle = c; }
   else { g.fillStyle = 'rgba(5,10,24,0.85)'; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); g.strokeStyle = c; g.lineWidth = 1.5; g.stroke(); g.fillStyle = c; }
-  const k = r * 0.55;
-  g.fillRect(x - k, y - 1, k * 2, 2);
-  if (pol > 0) g.fillRect(x - 1, y - k, 2, k * 2);
+  vorm(g, x, y, r * 0.6, pol);
+}
+/* Spelkleur: driehoek (rood) of ruit (blauw). Bewust geen + of −: dat is de schrijfwijze van echte ionlading. */
+function vorm(g, x, y, k, pol) {
+  g.beginPath();
+  if (pol > 0) { g.moveTo(x, y - k); g.lineTo(x + k, y + k * 0.8); g.lineTo(x - k, y + k * 0.8); }
+  else { g.moveTo(x, y - k); g.lineTo(x + k, y); g.lineTo(x, y + k); g.lineTo(x - k, y); }
+  g.closePath(); g.fill();
 }
 function playerAtom(g, x, y, t, pol, blink, roll) {
   if (blink && !reduce) g.globalAlpha = 0.55 + 0.3 * Math.sin(t * Math.PI * 4);
@@ -516,6 +521,7 @@ function ladingVan(type, l, i, R) {
 }
 function expand(t, pat, o, R) {
   const q = run.q, add = (tt, f) => q.push({ t: tt, f });
+  aankondig(t, pat, o);
   const typ = i => Array.isArray(o.type) ? o.type[Math.floor(R() * o.type.length)] : o.type;
   if (pat === 'tekst') add(t, () => { msg = { text: o.t, t: o.d || 3 }; });
   else if (pat === 'tegel') add(t, () => items.push({ soort: o.soort, x: o.x, y: -20, t: 0 }));
@@ -543,6 +549,20 @@ function expand(t, pat, o, R) {
     for (let i = 0; i < o.n; i++) { const ty = typ(i), p = ladingVan(ty, o.lading, i, R), x = 30 + R() * (W - 60);
       add(t + i * (o.gat || 0.4), () => spawn(ty, x, -30, o.pad || 'recht', p)); }
   }
+}
+/* Aankondiging: een seconde voor een golf zie je wat er komt en waar. Daarna: ontwijken en raken. */
+function aankondig(t, pat, o) {
+  if (!['rij', 'kolom', 'v', 'zwaai', 'willekeurig'].includes(pat) || !o || !o.type) return;
+  const typen = [].concat(o.type), naam = typen.map(ty => { const b = BOEK.find(x => x.id === ((ENEMY[ty] && ENEMY[ty].boek) || ty)); return b ? b.formule : ty; }).filter((v, i, a) => a.indexOf(v) === i).join(' / ');
+  run.q.push({ t: Math.max(0, t - 1.1), f: () => {
+    if (run.t - (run.laatsteAank || -9) < 2.5) return;
+    run.laatsteAank = run.t; run.golfNr = (run.golfNr || 0) + 1;
+    run.aank = { tekst: 'GOLF ' + run.golfNr + ' · ' + naam + ' ×' + o.n, t: 1.8 };
+    const leeg = () => {};
+    if (pat === 'rij') { const x0 = o.x0 == null ? 40 : o.x0, x1 = o.x1 == null ? W - 40 : o.x1; for (let i = 0; i < o.n; i++) waarschuw(1.1, 'boven', o.n === 1 ? (x0 + x1) / 2 : x0 + (x1 - x0) * i / (o.n - 1), leeg); }
+    else if (pat === 'kolom' || pat === 'v') waarschuw(1.1, 'boven', o.x, leeg);
+    else if (pat === 'zwaai') waarschuw(1.1, o.kant, o.y, leeg);
+  } });
 }
 function waarschuw(tijd, kant, x, f, pol) { run.wacht.push({ t: run.t + tijd, kant, x, f, pol: pol || 0 }); }
 function terugkeer(e) {
@@ -727,13 +747,14 @@ function kill(e) {
   if (!e.frag) {
     s.gedood++; s.typen[e.type] = (s.typen[e.type] || 0) + 1;
     run.combo++; run.comboT = 2.2; s.maxCombo = Math.max(s.maxCombo, run.combo);
+    if ([5, 10, 20, 30, 40].includes(run.combo)) { const kb = Math.round(run.combo * 40 * st.score); s.score += kb; float(e.x, e.y - 30, 'KETEN ×' + run.combo + '! +' + kb, '#ffd84a'); rings.push({ x: P.x, y: P.y, t: 0, max: 40, c: '#ffd84a' }); sfx.ster(); }
     const b = BOEK.find(x => x.id === (e.d.boek || e.type));
     if (b && !save.boek[b.id]) { save.boek[b.id] = 1; float(e.x, e.y - 26, 'Nieuw in je molecuulboek!', '#9dffb0'); }
     float(e.x, e.y, '+' + pts + ' ' + (b ? b.formule : ''), '#ffffff');
     if (e.d.ion) zoutCheck(e);
     else if (e.pol && e.pol === -run.lastPol && run.t - run.lastKillT < 1.3) {
       s.neutraal++; const bonus = Math.round(150 * st.score); s.score += bonus;
-      float(e.x, e.y - 14, 'Neutraal! +' + bonus, '#9dffb0'); rings.push({ x: e.x, y: e.y, t: 0, max: 50, c: '#9dffb0' });
+      float(e.x, e.y - 14, 'Kleurduo! +' + bonus, '#9dffb0'); rings.push({ x: e.x, y: e.y, t: 0, max: 50, c: '#9dffb0' });
     }
     if (e.pol) { run.lastPol = e.pol; run.lastKillT = run.t; }
     const n = Math.ceil(e.d.pts / 60);
@@ -843,6 +864,7 @@ function update(dt) {
   r.wacht = r.wacht.filter(w => { if (r.t >= w.t) { w.f(); return false; } return true; });
   if (r.dood == null && r.eind == null) druk(dt);
   if (msg) { meld(msg.text); msg.t -= dt; if (msg.t <= 0) msg = null; }
+  if (run.aank) { if (!msg) meld(run.aank.tekst); run.aank.t -= dt; if (run.aank.t <= 0) run.aank = null; }
   shake = Math.max(0, shake - dt); flashBom = Math.max(0, flashBom - dt);
   if (r.comboT > 0) { r.comboT -= dt; if (r.comboT <= 0) r.combo = 0; }
 
@@ -1618,7 +1640,7 @@ function schermMelding() {
   const m = {
     titel: 'Deeltjesstorm. Kies Spelen, de uitdaging van de dag, de werkplaats of het molecuulboek.',
     kaart: 'Kies een level.', werkplaats: 'Werkplaats. Koop upgrades met elektronen.', boek: 'Molecuulboek.',
-    pauze: 'Pauze.', spel: 'Het spel loopt. Pijltjes om te bewegen, spatie wisselt van lading, P is pauze.'
+    pauze: 'Pauze.', spel: 'Het spel loopt. Pijltjes om te bewegen, spatie wisselt van spelkleur, P is pauze.'
   }[scherm];
   if (scherm === 'uitslag' && uitslag) meld(`${uitslag.gewonnen ? 'Level gehaald' : 'Atoom vervallen'}. Score ${uitslag.s.score}. ${uitslag.stars.filter(Boolean).length} sterren.`);
   else if (scherm === 'vraag' && vraag) meld('Herkansing. ' + vraag.q.q);
@@ -1908,7 +1930,8 @@ function hudSpel(g) {
 
   if (touchUI) {
     const pc = polCol(P.pol);
-    roundBtn(g, W - 52, H - 160, 28, P.pol > 0 ? '+' : '−', pc, wisselLading);
+    roundBtn(g, W - 52, H - 160, 28, ' ', pc, wisselLading, false, 'Spelkleur wisselen');
+    g.fillStyle = pc; vorm(g, W - 52, H - 160, 12, P.pol);
     roundBtn(g, W - 52, H - 92, 26, String(P.bombs), P.bombs ? (retro ? '#00e436' : '#c6ff4f') : '#5f574f', bom);
     roundBtn(g, W - 116, H - 92, 24, '', vol ? '#ffffff' : '#5f574f', stoot, vol);
   }
@@ -1921,6 +1944,12 @@ function hudSpel(g) {
     lines.forEach((l, i) => label(g, l, W / 2, y0 + 19 + i * 22, 15, '#ffe9a8', 'center', 700));
     g.globalAlpha = 1;
   }
+  if (run.aank && !boss) {
+    g.globalAlpha = Math.min(1, run.aank.t * 2);
+    g.fillStyle = retro ? '#000000' : 'rgba(5,10,24,0.78)'; const bw = textW(g, run.aank.tekst, 13, 800) + 24;
+    if (retro) g.fillRect(W / 2 - bw / 2, 52, bw, 22); else { g.beginPath(); g.roundRect(W / 2 - bw / 2, 52, bw, 22, 8); g.fill(); }
+    label(g, run.aank.tekst, W / 2, 64, 13, '#ffd84a', 'center', 800); g.globalAlpha = 1;
+  }
   if (boss && !boss.dood && boss.y > -40) {
     const w = W - 40, k = Math.max(0, boss.hp / boss.max);
     label(g, `${boss.naam || boss.def.naam}  ${boss.def.formule}`.trim(), W / 2, 62, 12, '#ffd0dc', 'center', 700);
@@ -1928,11 +1957,12 @@ function hudSpel(g) {
     g.fillStyle = retro ? '#ff004d' : '#ff4f7a'; g.fillRect(20, 72, w * k, 6);
   }
 }
-function roundBtn(g, x, y, r, text, col, fn, gloei) {
+function roundBtn(g, x, y, r, text, col, fn, gloei, naam) {
   if (gloei) glow(g, x, y, r * 2, '#ffffff', 0.5);
   g.fillStyle = retro ? '#000000' : 'rgba(10,18,36,0.7)'; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill();
   g.strokeStyle = col; g.lineWidth = 2.5; g.stroke();
-  if (text) label(g, text, x, y + 1, 20, col, 'center', 700);
+  if (text && text.trim()) label(g, text, x, y + 1, 20, col, 'center', 700);
+  else if (text) { /* vorm wordt door de aanroeper getekend */ }
   else { g.strokeStyle = col; g.lineWidth = 2; g.beginPath(); for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3; g.moveTo(x, y); g.lineTo(x + Math.cos(a) * r * 0.55, y + Math.sin(a) * r * 0.55); } g.stroke(); }
   hits.push({ x: x - r, y: y - r, w: r * 2, h: r * 2, fn, stil: true });
 }
@@ -1943,9 +1973,11 @@ function schermTitel(g) {
   playerAtom(g, W / 2, 140, T, 0, false, 0);
   label(g, 'DEELTJESSTORM', W / 2, 204, 32, '#7fe3ff');
   label(g, retro ? 'Verborgen in Oefenlab' : 'Een verborgen spel van Oefenlab', W / 2, 232, 12, '#b9c6e4', 'center', 500);
-  btn(g, 50, 262, 260, 52, 'Spelen', () => { scherm = 'kaart'; }, { hoofd: true, sz: 20 });
+  const eerstOpen = LEVEL.findIndex((L, i) => (i === 0 || save.klaar[LEVEL[i - 1].id]) && !save.klaar[L.id]), speel = () => startLevel(eerstOpen >= 0 ? eerstOpen : 0);
+  btn(g, 50, 262, 260, 52, 'SPEEL', speel, { hoofd: true, sz: 20, naam: 'Speel: start meteen het volgende level' });
   const dagRec = save.dag.datum === vandaag() ? save.dag.record : 0;
-  btn(g, 50, 324, 260, 46, 'Uitdaging van de dag', () => startLevel(-1), { kleur: '#ffd84a', sz: 15 });
+  btn(g, 50, 324, 127, 46, 'Levelkaart', () => { scherm = 'kaart'; }, { sz: 14 });
+  btn(g, 183, 324, 127, 46, 'Dagrecord', () => startLevel(-1), { kleur: '#ffd84a', sz: 14, naam: 'Uitdaging van de dag' });
   if (dagRec) label(g, 'Record vandaag: ' + dagRec.toLocaleString('nl-NL'), W / 2, 382, 11, '#ffd84a', 'center', 600);
   btn(g, 50, 394, 127, 44, 'Werkplaats', () => { scherm = 'werkplaats'; }, { sz: 14 });
   btn(g, 183, 394, 127, 44, 'Molecuulboek', () => { scherm = 'boek'; boekKeuze = null; }, { sz: 14 });
@@ -1959,9 +1991,9 @@ function schermTitel(g) {
   para(g, A.naam + ': ' + A.uitleg, W / 2, 508, W - 50, 11, '#bfe8ff', 15);
   if (volgendAtoom) label(g, `${volgendAtoom.naam} speel je vrij met ${volgendAtoom.sterren} sterren (jij: ${totaalSterren()})`, W / 2, 544, 10, '#8fa0c4', 'center', 500);
   munten(g, W / 2 - 20, 570);
-  const hulp = touchUI ? 'Sleep om te bewegen. Dubbeltik = ontwijken.' : 'Pijltjes · spatie = lading · Q = bom · E = stoot · Shift = rol';
+  const hulp = touchUI ? 'Sleep om te bewegen. Dubbeltik = ontwijken.' : 'Pijltjes · spatie = spelkleur · Q = bom · E = stoot · Shift = rol';
   para(g, hulp, W / 2, 604, W - 40, 11, '#8fa0c4', 16);
-  primary = () => { scherm = 'kaart'; }; back = null;
+  primary = speel; back = null;
 }
 function schermKaart(g) {
   dim(g, 0.55);
@@ -2126,7 +2158,7 @@ function schermUitslag(g) {
   });
   const y2 = 360;
   label(g, `Vernietigd: ${u.pct}%   Max. combo: ${u.s.maxCombo}`, W / 2, y2, 12, '#b9c6e4', 'center', 500);
-  label(g, `Ionen gevangen: ${u.s.gevangen}   Neutraal: ${u.s.neutraal}`, W / 2, y2 + 20, 12, '#b9c6e4', 'center', 500);
+  label(g, `Ionen gevangen: ${u.s.gevangen}   Kleurduo's: ${u.s.neutraal}`, W / 2, y2 + 20, 12, '#b9c6e4', 'center', 500);
   coinIcon(g, W / 2 - 70, y2 + 48);
   label(g, `+${u.s.munten}` + (u.bonus ? ` en +${u.bonus} sterbonus` : ''), W / 2 - 58, y2 + 49, 13, '#bff3ff', 'left', 700);
   const volgende = u.i >= 0 && u.i + 1 < LEVEL.length && save.klaar[u.L.id] ? u.i + 1 : -1;
@@ -2142,10 +2174,10 @@ function schermPauze(g) {
   btn(g, 60, 250, 240, 50, 'Verder', () => { scherm = 'spel'; }, { hoofd: true, sz: 18 });
   btn(g, 60, 312, 240, 44, 'Opnieuw', () => startLevel(run.i));
   btn(g, 60, 366, 240, 44, 'Stoppen', () => { scherm = 'kaart'; run = null; P = null; });
-  para(g, touchUI ? 'Sleep = bewegen · ± = lading wisselen · rond knopje = bom · ster = ionenstoot · dubbeltik = rol'
-                  : 'Pijltjes of WASD = bewegen · spatie = lading wisselen · Q = kernreactie · E = ionenstoot · Shift = rol · P = pauze',
-       W / 2, 450, W - 50, 12, '#9fb0d0', 18);
-  para(g, 'Let op: dat je ionen met dezelfde lading opvangt, is een spelregel. In het echt stoten gelijke ladingen elkaar af.', W / 2, 520, W - 50, 12, '#ffd84a', 18);
+  para(g, touchUI ? 'Sleep = bewegen · kleurknop = wisselen · rond knopje = bom · ster = ionenstoot · dubbeltik = rol'
+                  : 'Pijltjes of WASD = bewegen · spatie = spelkleur wisselen · Q = kernreactie · E = ionenstoot · Shift = rol · P = pauze',
+       W / 2, 434, W - 50, 12, '#9fb0d0', 18);
+  para(g, 'Let op: de spelkleur is een spelregel, geen echte lading. Echte lading staat in de formule, zoals Na⁺.', W / 2, 540, W - 50, 12, '#ffd84a', 18);
   iconBtns(g);
 }
 
