@@ -9,7 +9,7 @@
   const c = document.getElementById('c'), g = c.getContext('2d');
   const $ = id => document.getElementById(id);
   const OPSLAG = 'lichtpong_voortgang';
-  const vg = Object.assign({ level: 0, open: 1, sterren: {}, modus: 1, rustig: false }, SH.lees(OPSLAG, {}));
+  const vg = Object.assign({ level: 0, open: 1, sterren: {}, modus: 1, rustig: false, besteRally: 0 }, SH.lees(OPSLAG, {}));
   const bewaarVg = () => SH.bewaar(OPSLAG, vg);
   const graden = r => Math.round(r * 180 / Math.PI);
 
@@ -26,7 +26,7 @@
 
   function nieuwLevel(i) {
     S = { i, L: LEVELS[i], t: 0, links: spiegel(70, 1), rechts: spiegel(W - 70, -1), punten: [0, 0], straal: null, inslag: [], spoor: [],
-      wissels: 0, klaar: false, draai: 0, wacht: 1.2 };
+      wissels: 0, klaar: false, draai: 0, wacht: 1.2, rally: 0, langste: 0, bijna: null, net: null };
     nieuweStraal(Math.random() < 0.5 ? 1 : -1);
     info(S.L.naam, S.L.uitleg, 'De stippellijn is de normaal: loodrecht op de spiegel.');
   }
@@ -85,6 +85,8 @@
     stuurSpiegel(S.links, dt, links());
     if (vg.modus === 2) stuurSpiegel(S.rechts, dt, rechts()); else computer(dt);
     if (S.L.draai) S.draai += dt * 0.8;
+    if (S.net) { S.net.t -= dt; if (S.net.t <= 0) S.net = null; }
+    if (S.rallyFlits) S.rallyFlits = Math.max(0, S.rallyFlits - dt);
     S.inslag.forEach(x => x.t -= dt); S.inslag = S.inslag.filter(x => x.t > 0);
     if (S.wacht > 0) { S.wacht -= dt; return; }
     const st = S.straal, sub = 4;
@@ -98,6 +100,9 @@
           const tx = Math.sin(m.a), ty = Math.cos(m.a);
           kaats(st, ty, -tx, hit.x, hit.y); st.x = hit.x + st.dx; st.y = hit.y + st.dy;
           st.v = Math.min(vg.rustig ? 420 : 900, st.v * (vg.rustig ? 1.02 : 1.05)); S.wissels++;
+          S.bijna = null; S.rally++; S.langste = Math.max(S.langste, S.rally); SH.klank('raak', Math.min(12, S.rally));
+          if (S.wissels <= 2) S.inslag[S.inslag.length - 1].t = 2.8;   // eerste kaatsen: normaal en hoeken langer in beeld
+          if (S.rally >= 4 && S.rally % 2 === 0) S.rallyFlits = 1;
           return;
         }
       }
@@ -123,6 +128,10 @@
           }
         }
       }
+      for (const m of [S.links, S.rechts]) if ((p[0] - m.x) * m.kant >= 0 && (q[0] - m.x) * m.kant < 0) {
+        const [a, b] = uiteinden(m), d = Math.min(Math.abs(q[1] - a[1]), Math.abs(q[1] - b[1]));
+        S.bijna = { m, d, y: q[1] };
+      }
       st.x = q[0]; st.y = q[1];
       if (st.y < BOVEN) { st.y = BOVEN; kaats(st, 0, 1, st.x, BOVEN); }
       if (st.y > ONDER) { st.y = ONDER; kaats(st, 0, -1, st.x, ONDER); }
@@ -131,7 +140,10 @@
     if (st.x < 0) punt(1); else if (st.x > W) punt(0);
   }
   function punt(wie) {
-    S.punten[wie]++;
+    S.punten[wie]++; S.rally = 0;
+    const mis = wie === 1 ? S.links : S.rechts, b = S.bijna && S.bijna.m === mis ? S.bijna : null;
+    S.net = b ? { x: mis.x, y: Math.max(BOVEN + 20, Math.min(ONDER - 10, b.y)), t: 1.4, tekst: b.d < 28 ? 'NET MIS' : 'MIS', kant: mis.kant } : null;
+    SH.klank(b && b.d < 28 ? 'bijna' : (vg.modus === 1 && wie === 0) ? 'goed' : 'fout'); S.bijna = null;
     schud.start(9, 0.35); deel.knal(wie === 1 ? 8 : W - 8, Math.max(BOVEN, Math.min(ONDER, S.straal.y)), wie === 1 ? '#ff4fd8' : '#3ee8ff', 40, 300, 0.9, 3.5);
     if (S.punten[wie] >= WINST) return einde();
     nieuweStraal(wie === 0 ? 1 : -1);
@@ -179,6 +191,7 @@
       M.neon(g, pad, '#dfe7f5', 6); M.gloed(g, W / 2, (BOVEN + ONDER) / 2, 18, '#ffe14d', 0.6);
     }
     for (const m of [S.links, S.rechts]) tekenSpiegel(m);
+    tekenVoorspelling();
     // lichtstraal met spoor
     const st = S.straal, pts = S.spoor.concat([{ x: st.x, y: st.y }]);
     g.lineCap = 'round';
@@ -204,9 +217,29 @@
     g.textAlign = 'left'; g.fillText(vg.modus === 2 ? 'SPELER 1' : 'JIJ', 20, 40);
     g.textAlign = 'right'; g.fillText(vg.modus === 2 ? 'SPELER 2' : 'COMPUTER', W - 20, 40);
     if (S.wacht > 0) tekst('KLAAR?', W / 2, H / 2 - 40, '#ffe14d', 22);
+    if (S.rally >= 3) { g.globalAlpha = 0.6 + 0.4 * (S.rallyFlits || 0); g.textAlign = 'center'; g.font = '12px "Press Start 2P", monospace'; g.fillStyle = '#ffe14d'; g.fillText('RALLY ' + S.rally, W / 2, BOVEN + 22); g.globalAlpha = 1; }
+    if (S.net) { g.globalAlpha = Math.min(1, S.net.t * 2); tekst(S.net.tekst, S.net.x + S.net.kant * 70, S.net.y, S.net.tekst === 'NET MIS' ? '#ffe14d' : '#ff8a8a', 18); g.globalAlpha = 1; }
     M.vignet(g, W, H, 0.45);
     g.restore();
     M.naTeken(c);
+  }
+  /* Bij de eerste twee kaatsen tegen jouw spiegel: de normaal en een kort stukje van de teruggekaatste straal.
+     Zo zie je vóór de treffer wat kantelen doet. Daarna niet meer: dan moet je het zelf voorspellen. */
+  function tekenVoorspelling() {
+    const st = S.straal; if (!st || S.wissels > 1 || S.L.glas) return;
+    const mijn = [S.links].concat(vg.modus === 2 ? [S.rechts] : []);
+    for (const m of mijn) {
+      if (st.dx * m.kant >= 0) continue;
+      const [a, b] = uiteinden(m), hit = snijpunt([st.x, st.y], [st.x + st.dx * 2000, st.y + st.dy * 2000], a, b);
+      if (!hit) continue;
+      const tx = Math.sin(m.a), ty = Math.cos(m.a); let nx = ty, ny = -tx; const dn = st.dx * nx + st.dy * ny; if (dn > 0) { nx = -nx; ny = -ny; }
+      const d2 = st.dx * nx + st.dy * ny, ux = st.dx - 2 * d2 * nx, uy = st.dy - 2 * d2 * ny;
+      g.save(); g.globalAlpha = 0.85;
+      g.strokeStyle = '#ffe14d'; g.setLineDash([5, 5]); g.lineWidth = 1.5; g.beginPath(); g.moveTo(hit.x - nx * 40, hit.y - ny * 40); g.lineTo(hit.x + nx * 40, hit.y + ny * 40); g.stroke();
+      g.strokeStyle = '#ff8a7a'; g.setLineDash([3, 7]); g.lineWidth = 3; g.beginPath(); g.moveTo(hit.x, hit.y); g.lineTo(hit.x + ux * 190, hit.y + uy * 190); g.stroke(); g.setLineDash([]);
+      g.restore();
+      tekst('kantel = andere richting', hit.x + ux * 120, hit.y + uy * 120 - 14, '#ffd0c8', 13);
+    }
   }
   function tekenSpiegel(m) {
     const [a, b] = uiteinden(m), tx = Math.sin(m.a), ty = Math.cos(m.a);
@@ -231,7 +264,8 @@
   /* ---------- einde ---------- */
   function einde() {
     S.klaar = true;
-    const [a, b] = S.punten, jijWint = a > b;
+    const [a, b] = S.punten, jijWint = a > b, rallyRecord = S.langste >= 3 && S.langste > (vg.besteRally || 0);
+    if (rallyRecord) { vg.besteRally = S.langste; bewaarVg(); }
     let titel, tekstE, sterren = 0, score = 0;
     if (vg.modus === 2) { titel = (jijWint ? 'SPELER 1' : 'SPELER 2') + ' WINT!'; tekstE = `Eindstand ${a} – ${b}. De straal kaatste ${S.wissels} keer tegen een spiegel.`; }
     else if (jijWint) {
@@ -239,6 +273,8 @@
       vg.sterren[S.i] = Math.max(vg.sterren[S.i] || 0, sterren); vg.open = Math.max(vg.open, Math.min(LEVELS.length, S.i + 2)); bewaarVg();
       titel = 'GEWONNEN!'; tekstE = `Eindstand ${a} – ${b}. De straal kaatste ${S.wissels} keer tegen een spiegel. Score: ${score}.`;
     } else { titel = 'VERLOREN'; tekstE = `Eindstand ${a} – ${b}. Tip: kantel je spiegel om de straal schuin weg te sturen.`; }
+    tekstE += ` Langste rally: ${S.langste}${rallyRecord ? ' (nieuw record!)' : ' (record ' + (vg.besteRally || 0) + ')'}.`;
+    $('opnieuw').textContent = vg.modus === 2 ? 'REMATCH ▶' : 'OPNIEUW ▶'; SH.klank(rallyRecord || (vg.modus === 1 && jijWint) ? 'record' : 'fout');
     $('eindTitel').textContent = titel; $('eindTekst').textContent = tekstE;
     $('eindSterren').textContent = '★'.repeat(sterren) + '☆'.repeat(3 - sterren);
     $('eindOpname').textContent = vg.modus === 1 ? 'Sterren: gewonnen · tegenstander hooguit 2 punten · tegenstander 0 punten.' : '';
@@ -256,7 +292,7 @@
     schermen.forEach(s => { $(s).hidden = s !== naam; });
     $('bediening').style.visibility = naam === 'spel' || naam === 'pauze' ? 'visible' : 'hidden';
     if (naam === 'spel') c.focus();
-    else { const f = $(naam).querySelector('.groot:not([hidden]), button:not([disabled]), input, a'); if (f) setTimeout(() => f.focus(), 30); }
+    else { const f = naam === 'menu' ? $('start') : naam === 'eind' && $('volgende').hidden ? $('opnieuw') : $(naam).querySelector('.groot:not([hidden]), button:not([disabled]), input, a'); if (f) setTimeout(() => f.focus(), 30); }
   }
   function info(kop, tekstI, tip) {
     $('info').innerHTML = '<b>' + kop.toUpperCase() + '</b>' + tekstI + (tip ? '<span class="tip">▶ ' + tip + '</span>' : '');
@@ -265,16 +301,16 @@
   function vulMenu() {
     $('rustig').setAttribute('aria-pressed', String(vg.rustig));
     const box = $('levelknoppen');
-    box.innerHTML = LEVELS.map((L, i) => `<button class="keuze" data-level="${i}" aria-pressed="${i === vg.level}" ${i >= vg.open && vg.modus === 1 ? 'disabled' : ''}>${i + 1}. ${L.naam} ${'★'.repeat(vg.sterren[i] || 0)}${i >= vg.open && vg.modus === 1 ? ' (op slot)' : ''}</button>`).join('');
+    box.innerHTML = LEVELS.map((L, i) => `<button class="keuze" data-level="${i}" aria-pressed="${i === vg.level}">${i + 1}. ${L.naam} ${'★'.repeat(vg.sterren[i] || 0)}${i >= vg.open ? ' (op slot; met 2 spelers wel open)' : ''}</button>`).join('');
     box.querySelectorAll('[data-level]').forEach(b => b.onclick = () => { vg.level = +b.dataset.level; bewaarVg(); vulMenu(); });
     document.querySelectorAll('[data-modus]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.modus === vg.modus)));
     document.querySelectorAll('.p2').forEach(b => { b.hidden = vg.modus !== 2; });
     const r = SH.ranglijst('lichtpong');
-    $('records').innerHTML = r.length ? '<caption class="klein">Records op dit apparaat</caption>' +
-      r.slice(0, 5).map((x, i) => `<tr><td>${i + 1}.</td><td>${x.naam}</td><td>${x.score}</td></tr>`).join('') : '';
+    $('records').innerHTML = (r.length || vg.besteRally) ? '<caption class="klein">Records op dit apparaat</caption>' +
+      (vg.besteRally ? `<tr><td colspan="2">Langste rally</td><td>${vg.besteRally}</td></tr>` : '') + r.slice(0, 5).map((x, i) => `<tr><td>${i + 1}.</td><td>${x.naam}</td><td>${x.score}</td></tr>`).join('') : '';
     M.lookKnoppen();
   }
-  function start(i) { SH.groot(); vg.level = i; bewaarVg(); nieuwLevel(i); toon('spel'); }
+  function start(i) { SH.groot(); vg.level = i; bewaarVg(); nieuwLevel(i); toon('spel'); SH.klank('start'); }
   function pauze() { if (fase === 'spel') toon('pauze'); else if (fase === 'pauze') toon('spel'); }
   addEventListener('keydown', e => {
     if (e.target === $('letters')) return;
@@ -282,6 +318,7 @@
     if (fase === 'spel' && ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', ' '].includes(k)) e.preventDefault();
     toets[k] = true;
     if (k === 'p') pauze();
+    if (k === 'r' && fase === 'eind' && S) start(S.i);
   });
   addEventListener('keyup', e => { const k = e.key.length === 1 ? e.key.toLowerCase() : e.key; toets[k] = false; });
   addEventListener('blur', () => { Object.keys(toets).forEach(k => toets[k] = false); if (fase === 'spel') pauze(); });
@@ -304,7 +341,9 @@
   $('knopPauze').onclick = pauze; $('verder').onclick = pauze;
   $('stoppen').onclick = () => { S = null; vulMenu(); toon('menu'); };
   $('rustig').onclick = () => { vg.rustig = !vg.rustig; bewaarVg(); vulMenu(); };
-  $('start').onclick = () => start(vg.level);
+  $('start').onclick = () => { vg.modus = 1; bewaarVg(); vulMenu(); start(Math.min(vg.level, vg.open - 1)); };
+  $('start2').onclick = () => { vg.modus = 2; bewaarVg(); vulMenu(); start(vg.level); };
+  SH.geluidKnop($('geluid'));
   $('opnieuw').onclick = () => start(S.i);
   $('volgende').onclick = () => start(S.i + 1);
   $('naarMenu').onclick = () => { S = null; vulMenu(); toon('menu'); };
@@ -321,5 +360,6 @@
   addEventListener('resize', pas); addEventListener('load', pas); addEventListener('orientationchange', () => setTimeout(pas, 200));
   SH.draaiScherm();
   pas(); vulMenu(); toon('menu');
+  if (location.hash === '#test') window.__lp = { get S() { return S; }, get fase() { return fase; }, vg, start, punt: w => punt(w) };
   requestAnimationFrame(lus);
 })();
