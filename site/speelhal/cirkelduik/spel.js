@@ -9,7 +9,7 @@ const S = window.Sport, CD = window.CD, { W, H } = S;
 const $ = id => document.getElementById(id);
 const cv = $('c'), ctx = cv.getContext('2d');
 const laag = document.createElement('canvas'); laag.width = W; laag.height = H; const lctx = laag.getContext('2d');
-const isRetro = () => (SH.instellingen.look || 'retro') === 'retro';
+const isRetro = () => (SH.instellingen.look || 'modern') === 'retro';   // zelfde standaard als de hal (Modern); een eigen keuze blijft gelden
 const zacht = () => SH.minderBeweging();
 const geluid = S.geluid(SH);
 
@@ -41,7 +41,7 @@ const optie = id => { const b = $(id); return !!(b && b.getAttribute('aria-press
 
 function nieuweWedstrijd(isDemo) {
   demo = !!isDemo;
-  wed = { thuis: 0, gast: 0, helft: 1, klok: 90, aanval: 'thuis', score: 0, reeks: 0, heet: false,
+  wed = { thuis: 0, gast: 0, helft: 1, sprites: BEELD.ok, klok: 90, aanval: 'thuis', score: 0, reeks: 0, heet: false,
     niveau: isDemo ? 'normaal' : (keuze('niveau') || 'normaal'), leren: !isDemo && optie('leren'), st: { schoten: 0, raak: 0, vragen: 0, goed: 0 }, banner: null };
   nieuweAanval('thuis', 'beginworp');
 }
@@ -71,7 +71,7 @@ const hoekNaam = (x, h) => (h > 1.6 ? 'hoog ' : h < 0.8 ? 'laag ' : '') + (x < M
 function nieuweAanvalProef(serie) {
   demo = false; richt = null;
   const sr = serie || { worpen: 0, raak: 0, reeks: 0, beste: serieOpslag().beste || 0, score: 0 };
-  wed = { thuis: 0, gast: 0, helft: 1, klok: 999, aanval: 'thuis', score: sr.score || 0, reeks: 0, heet: false,
+  wed = { thuis: 0, gast: 0, helft: 1, sprites: BEELD.ok, klok: 999, aanval: 'thuis', score: sr.score || 0, reeks: 0, heet: false,
     niveau: keuze('niveau') || 'normaal', leren: false, st: { schoten: 0, raak: 0, vragen: 0, goed: 0 }, banner: null, proef: { serie: sr, einde: null, mik: null } };
   maakSpelers('thuis');
   const ik = spelers[0], kp = spelers.find(p => p.rol === 'keeper'), metVerdediger = sr.worpen >= 1;
@@ -196,7 +196,7 @@ function passeer(van, naarP) {
   const ax = naarP.x + naarP.vx * t * 0.8, az = naarP.z + naarP.vz * t * 0.8;
   bal.houder = null; bal.h = 1.5 + van.h; bal.x = van.x; bal.z = van.z;
   bal.vx = (ax - van.x) / t; bal.vz = (az - van.z) / t; bal.vh = 9.81 * t / 2;
-  bal.doel = naarP; bal.t = 0; bal.laatst = van; bal.schot = null; geluid.pass();
+  bal.doel = naarP; bal.t = 0; bal.laatst = van; bal.schot = null; geluid.pass(); van.passT = T;
 }
 // gooien naar een punt op het doel (x op de doellijn, hoogte h)
 function gooi(p, tx, th, ai) {
@@ -205,7 +205,7 @@ function gooi(p, tx, th, ai) {
   bal.houder = null; bal.x = p.x; bal.z = p.z - 0.2; bal.h = h0;
   bal.vx = (tx - p.x) / t; bal.vz = (0 - p.z) / t; bal.vh = (th - h0 + 4.905 * t * t) / t;
   bal.schot = { door: p, team: p.team, tx, th, t: 0, afstand: d, uitLucht: p.h > 0.05, inGebiedLanding: false };
-  bal.doel = null; bal.t = 0; bal.laatst = p; p.armT = 0.4;
+  bal.doel = null; bal.t = 0; bal.laatst = p; p.armT = 0.4; p.schotT = T;
   if (p.team === 'thuis') wed.st.schoten++; else wed.st.tegen = (wed.st.tegen || 0) + 1;
   wed.aanvalT = 0; wed.passief = null;
   // de keeper reageert
@@ -440,15 +440,46 @@ function tekenWereld(g) {
   tekenZaal(g);
   tekenDoel(g);
   const items = spelers.map(p => ({ z: p.z, f: () => tekenSpelerVan(g, p) }));
-  items.push({ z: bal.houder ? bal.houder.z + 0.01 : bal.z, f: () => S.tekenBal(g, { ...bal, h: bal.h }, cam, isRetro()) });
+  items.push({ z: bal.houder ? bal.houder.z + 0.01 : bal.z, f: () => { const h = bal.houder; if (h && h.beeld && beeldAan()) SportBeelden.balInHand(g, S, cam, h.beeld, h.beeldDribbel ? Math.abs(Math.sin(T * 8)) : null); else S.tekenBal(g, { ...bal, h: bal.h }, cam, isRetro()); } });
   items.sort((a, b) => a.z - b.z).forEach(i => i.f());
   if (wed && wed.proef && wed.proef.mik) { const m = wed.proef.mik, p = cam.punt(m.x, 0, m.h); g.strokeStyle = '#ffe14d'; g.lineWidth = 2; g.setLineDash([3, 2]); g.beginPath(); g.arc(p.x, p.y, 8, 0, 7); g.stroke(); g.setLineDash([]); }
   if (wed && wed.proef && !wed.proef.einde && !richt && bal.houder && bal.houder.team === 'thuis') {   // hint: de vier hoeken van het doel
     g.strokeStyle = 'rgba(255,225,77,.55)'; g.lineWidth = 1.5; [[DOEL.x1 + 0.35, 0.4], [DOEL.x2 - 0.35, 0.4], [DOEL.x1 + 0.35, 2.0], [DOEL.x2 - 0.35, 2.0]].forEach(([x, hh]) => { const p = cam.punt(x, 0, hh); g.strokeRect(p.x - 5, p.y - 5, 10, 10); }); }
   if (richt && bal.houder) { const r = richtPunt(richt.t), p = cam.punt(r.x, 0, r.h); g.strokeStyle = '#ffe14d'; g.lineWidth = 2; g.beginPath(); g.arc(p.x, p.y, 6, 0, 7); g.moveTo(p.x - 9, p.y); g.lineTo(p.x + 9, p.y); g.moveTo(p.x, p.y - 9); g.lineTo(p.x, p.y + 9); g.stroke(); }
 }
+/* ---------- spelerbeelden (Modern) ----------
+   Per ploeg een veldspeler en een eigen keeper. De keeper staat bijna frontaal: uitval links/rechts is de kant die je
+   op het scherm ziet. Ontbreekt er een beeld, dan de hele wedstrijd de getekende figuren; Retro altijd de getekende figuren. */
+const BEELD = window.SportBeelden ? SportBeelden.laad(window.CD_SPRITES, 'spelers/') : { ok: false };
+const beeldAan = () => !!(wed && wed.sprites && !isRetro());
+function cdPose(p) {
+  const A = CD_SPRITES.actiesVeldspeler, D = CD_SPRITES.duurPerFrameMs, F = SportBeelden.frame, heeft = bal.houder === p, v = Math.hypot(p.vx || 0, p.vz || 0);
+  if (p.rol === 'keeper') {
+    if ((p.h || 0) > 0.05 || (p.duik && p.doelH > 1.3)) return 'hoog-01';
+    if (p.duik && p.doelX != null && Math.abs(p.doelX - MIDX) > 0.3) return p.doelX < MIDX ? 'uitval-links-01' : 'uitval-rechts-01';
+    if (p.duik) return 'hoog-01';
+    return 'klaar-01';
+  }
+  if (bal.schot && bal.schot.door === p && p.schotT != null && T - p.schotT < 0.4) return 'sprongworp-03';
+  if (heeft && (p.h || 0) > 0.05) return richt ? 'sprongworp-02' : 'sprongworp-01';
+  if (heeft && richt) return 'sprongworp-01';
+  if (p.passT != null && T - p.passT < 0.3) return 'pass-01';
+  if (p.rol === 'verdediging' && p.armOp) return 'verdedigen-01';
+  if (v > 0.6) return heeft ? F(A.dribbel, T + p.nr * 0.1, D.dribbel) : F(A.lopen, T + p.nr * 0.1, D.lopen);
+  return 'klaar-01';
+}
 function tekenSpelerVan(g, p) {
   const T2 = CD.TEAMS[p.team], ik = !demo && p === bestuurd();
+  if (beeldAan()) {
+    const kant = p.team === 'thuis' ? 'thuis' : 'uit', pers = kant + (p.rol === 'keeper' ? '-keeper' : '-speler'), pose = cdPose(p);
+    const info = BEELD.teken(g, cam, p, pers, pose, p.rol === 'keeper' ? 1 : SportBeelden.richting(p, cam), { rand: ik ? '#ffe14d' : null });
+    if (info) {
+      p.beeld = info; p.beeldDribbel = pose.startsWith('dribbel');
+      if (ik) { g.fillStyle = '#ffe14d'; g.beginPath(); g.moveTo(info.x, info.top - 8); g.lineTo(info.x - 5, info.top - 16); g.lineTo(info.x + 5, info.top - 16); g.fill(); }
+      return;
+    }
+  }
+  p.beeld = null;
   const huid = ['#e8b48c', '#8a5a3a', '#c88a5a', '#f2cc9c'][(p.nr * 3 + (p.team === 'thuis' ? 0 : 1)) % 4];
   const haar = ['#3a2416', '#1a1a1a', '#f2cc5c', '#7a4a1a'][(p.nr + (p.team === 'thuis' ? 1 : 2)) % 4];
   const hp = { ...p, z: p.z };
@@ -551,5 +582,5 @@ $('letters').addEventListener('keydown', e => { if (e.key === 'Enter') $('bewaar
 function begin() { maat(); SH.draaiScherm(); toonMenu(); requestAnimationFrame(frame); }
 if (document.fonts && document.fonts.load) Promise.all([document.fonts.load('16px "Press Start 2P"'), document.fonts.load('700 16px "Atkinson Hyperlegible"')]).catch(() => {}).finally(begin); else begin();
 
-window.__cd = { startProef, opnieuwAanval, eindAanval, get richt() { return richt; }, get wed() { return wed; }, get scherm() { return scherm; }, set scherm(v) { scherm = v; }, get spelers() { return spelers; }, bal: () => bal, inv, update, render, start, bestuurd, richtPunt, DOEL };
+window.__cd = { BEELD, startProef, opnieuwAanval, eindAanval, get richt() { return richt; }, get wed() { return wed; }, get scherm() { return scherm; }, set scherm(v) { scherm = v; }, get spelers() { return spelers; }, bal: () => bal, inv, update, render, start, bestuurd, richtPunt, DOEL };
 })();

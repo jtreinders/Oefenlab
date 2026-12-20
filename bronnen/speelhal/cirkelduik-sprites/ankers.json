@@ -1,0 +1,426 @@
+{
+  "sport": "cirkelduik",
+  "cel": [
+    160,
+    160
+  ],
+  "origin": "linksboven",
+  "richting": "rechts behalve keeper nabij frontaal",
+  "voetanker": [
+    80,
+    136
+  ],
+  "actiesVeldspeler": {
+    "klaar": [
+      "klaar-01"
+    ],
+    "lopen": [
+      "lopen-01",
+      "lopen-02",
+      "lopen-03",
+      "lopen-04"
+    ],
+    "dribbel": [
+      "dribbel-01",
+      "dribbel-02"
+    ],
+    "pass": [
+      "pass-01"
+    ],
+    "sprongworp": [
+      "sprongworp-01",
+      "sprongworp-02",
+      "sprongworp-03"
+    ],
+    "verdedigen": [
+      "verdedigen-01"
+    ]
+  },
+  "duurPerFrameMs": {
+    "klaar": 400,
+    "lopen": 115,
+    "vrijlopen": 115,
+    "dribbel": 140,
+    "vraag": 250,
+    "pass": 150,
+    "afstandsschot": 180,
+    "sprongworp": 170,
+    "verdedigen": 260
+  },
+  "frames": {
+    "thuis-keeper": {
+      "klaar-01": {
+        "png": "thuis-keeper/klaar-01.png",
+        "voet": [
+          80,
+          136
+        ],
+        "balhand": [
+          110,
+          81
+        ]
+      },
+      "uitval-links-01": {
+        "png": "thuis-keeper/uitval-links-01.png",
+        "voet": [
+          80,
+          136
+        ],
+        "balhand": [
+          33,
+          63
+        ]
+      },
+      "uitval-rechts-01": {
+        "png": "thuis-keeper/uitval-rechts-01.png",
+        "voet": [
+          80,
+          136
+        ],
+        "balhand": [
+          131,
+          61
+        ]
+      },
+      "hoog-01": {
+        "png": "thuis-keeper/hoog-01.png",
+        "voet": [
+          80,
+          136
+        ],
+        "balhand": [
+          109,
+          24
+        ]
+      }
+    },
+    "uit-keeper": {
+      "klaar-01": {
+        "png": "uit-keeper/klaar-01.png",
+        "voet": [
+          80,
+          136
+        ],
+        "balhand": [
+          110,
+          83
+        ]
+      },
+      "uitval-links-01": {
+        "png": "uit-keeper/uitval-links-01.png",
+        "voet": [
+          80,
+          136
+        ],
+        "balhand": [
+          33,
+          62
+        ]
+      },
+      "uitval-rechts-01": {
+        "png": "uit-keeper/uitval-rechts-01.png",
+        "voet": [
+          80,
+          136
+        ],
+        "balhand": [
+          131,
+          61
+        ]
+      },
+      "hoog-01": {
+        "png": "uit-keeper/hoog-01.png",
+        "voet": [
+          80,
+          136
+        ],
+        "balhand": [
+          108,
+          21
+        ]
+      }
+    },
+    "thuis-speler": {
+      "klaar-01": {
+        "png": "thuis-speler/klaar-01.png",
+        "voet": [
+          80,
+          136
+        ],
+        "balhand": [
+          114,
+          82
+        ]
+      },
+      "lopen-01": {
+        "png": "thuis-speler/lopen-01.png",
+        "voet": [
+          80,
+          136
+        ],
+        "balhand": [
+          118,
+          90
+        ]
+      },
+      "lopen-02": {
+        "png": "thuis-speler/lopen-02.png",
+        "voet": [
+          80,
+          136
+        ],
+        "balhand": [
+          110,
+          71
+        ]
+      },
+      "lopen-03": {
+        "png": "thuis-speler/lopen-03.png",
+        "voet": [
+          80,
+          136
+        ],
+        "balhand": [
+          116,
+          65
+        ]
+      },
+      "lopen-04": {
+        "png": "thuis-speler/lopen-04.png",
+        "voet": [
+          80,
+          136
+        ],
+        "balhand": [
+          115,
+          70
+        ]
+      },
+      "dribbel-01": {
+        "png": "thuis-speler/dribbel-01.png",
+        "voet": [
+          80,
+          136
+        ],
+        "balhand": [
+          131,
+          105
+        ]
+      },
+      "dribbel-02": {
+        "png": "thuis-speler/dribbel-02.png",
+        "voet": [
+          80,
+          136
+        ],
+        "balhand": [
+          121,
+          74
+        ]
+      },
+      "pass-01": {
+        "png": "thuis-speler/pass-01.png",
+        "voet": [
+          80,
+          136
+        ],
+        "balhand": [
+          130,
+          40
+        ]
+      },
+      "sprongworp-01": {
+        "png": "thuis-speler/sprongworp-01.png",
+        "voet": [
+          80,
+          136
+        ],
+        "balhand": [
+          65,
+          36
+        ]
+      },
+      "sprongworp-02": {
+        "png": "thuis-speler/sprongworp-02.png",
+        "voet": [
+          80,
+          136
+        ],
+        "balhand": [
+          53,
+          35
+        ]
+      },
+      "sprongworp-03": {
+        "png": "thuis-speler/sprongworp-03.png",
+        "voet": [
+          80,
+          136
+        ],
+        "balhand": [
+          133,
+          46
+        ]
+      },
+      "verdedigen-01": {
+        "png": "thuis-speler/verdedigen-01.png",
+        "voet": [
+          80,
+          136
+        ],
+        "balhand": [
+          102,
+          22
+        ]
+      }
+    },
+    "uit-speler": {
+      "klaar-01": {
+        "png": "uit-speler/klaar-01.png",
+        "voet": [
+          80,
+          136
+        ],
+        "balhand": [
+          111,
+          82
+        ]
+      },
+      "lopen-01": {
+        "png": "uit-speler/lopen-01.png",
+        "voet": [
+          80,
+          136
+        ],
+        "balhand": [
+          120,
+          81
+        ]
+      },
+      "lopen-02": {
+        "png": "uit-speler/lopen-02.png",
+        "voet": [
+          80,
+          136
+        ],
+        "balhand": [
+          111,
+          67
+        ]
+      },
+      "lopen-03": {
+        "png": "uit-speler/lopen-03.png",
+        "voet": [
+          80,
+          136
+        ],
+        "balhand": [
+          118,
+          67
+        ]
+      },
+      "lopen-04": {
+        "png": "uit-speler/lopen-04.png",
+        "voet": [
+          80,
+          136
+        ],
+        "balhand": [
+          115,
+          64
+        ]
+      },
+      "dribbel-01": {
+        "png": "uit-speler/dribbel-01.png",
+        "voet": [
+          80,
+          136
+        ],
+        "balhand": [
+          126,
+          102
+        ]
+      },
+      "dribbel-02": {
+        "png": "uit-speler/dribbel-02.png",
+        "voet": [
+          80,
+          136
+        ],
+        "balhand": [
+          118,
+          77
+        ]
+      },
+      "pass-01": {
+        "png": "uit-speler/pass-01.png",
+        "voet": [
+          80,
+          136
+        ],
+        "balhand": [
+          127,
+          44
+        ]
+      },
+      "sprongworp-01": {
+        "png": "uit-speler/sprongworp-01.png",
+        "voet": [
+          80,
+          136
+        ],
+        "balhand": [
+          65,
+          45
+        ]
+      },
+      "sprongworp-02": {
+        "png": "uit-speler/sprongworp-02.png",
+        "voet": [
+          80,
+          136
+        ],
+        "balhand": [
+          59,
+          44
+        ]
+      },
+      "sprongworp-03": {
+        "png": "uit-speler/sprongworp-03.png",
+        "voet": [
+          80,
+          136
+        ],
+        "balhand": [
+          125,
+          54
+        ]
+      },
+      "verdedigen-01": {
+        "png": "uit-speler/verdedigen-01.png",
+        "voet": [
+          80,
+          136
+        ],
+        "balhand": [
+          104,
+          34
+        ]
+      }
+    }
+  },
+  "actiesKeeper": {
+    "klaar": [
+      "klaar-01"
+    ],
+    "uitval-links": [
+      "uitval-links-01"
+    ],
+    "uitval-rechts": [
+      "uitval-rechts-01"
+    ],
+    "hoog": [
+      "hoog-01"
+    ]
+  }
+}
