@@ -164,18 +164,87 @@
     m.a += ((Math.sin(S.t * 0.7) * 0.25) - m.a) * dt;
   }
 
+  // Modern materials only. Collision tests continue to use uiteinden(), GLAS, BOVEN and ONDER.
+  function optiekNieuw() { return !M.isRetro(); }
+  function lpLijn(x1,y1,x2,y2,kl,w) {
+    g.strokeStyle=kl;g.lineWidth=w;g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke();
+  }
+  function lpHal() {
+    const bg=g.createLinearGradient(0,0,0,H);
+    bg.addColorStop(0,'#090d1c');bg.addColorStop(.47,'#181d35');bg.addColorStop(1,'#080d1a');
+    g.fillStyle=bg;g.fillRect(0,0,W,H);
+    for(const [x,kl] of [[0,'#3ee8ff'],[W,'#ff4fd8']]) M.gloed(g,x,290,300,kl,.13);
+    g.save();
+    g.beginPath();g.rect(0,BOVEN,W,ONDER-BOVEN);g.clip();
+    for(let x=0;x<=W;x+=40) lpLijn(x,BOVEN,x,ONDER,'#95c5f00d',1);
+    for(let y=BOVEN+20;y<ONDER;y+=40) lpLijn(0,y,W,y,'#95c5f010',1);
+    for(const [x,k] of [[70,1],[W-70,-1]]) {
+      g.fillStyle=k===1?'#41dcff09':'#ff70cd0a';g.fillRect(k===1?0:x,BOVEN,70,ONDER-BOVEN);
+      lpLijn(x,BOVEN,x,ONDER,k===1?'#57e5ff45':'#ff85d94a',1);
+      for(let y=BOVEN+30;y<ONDER;y+=28) lpLijn(x-k*6,y,x-k*14,y,k===1?'#80eaff55':'#f991dc55',1);
+    }
+    const mid=(BOVEN+ONDER)/2;
+    g.strokeStyle='#97c8ea23';g.lineWidth=1;g.beginPath();g.arc(W/2,mid,53,0,Math.PI*2);g.stroke();
+    g.restore();
+    for(const [y,side] of [[BOVEN,-1],[ONDER,1]]) {
+      g.fillStyle='#252f4c';g.fillRect(0, y+(side<0?-13:0),W,13);
+      lpLijn(0,y+side*7,W,y+side*7,'#46536e',2);
+      for(let x=20;x<W;x+=48) lpLijn(x,y+side*7,x+12,y+side*7,'#89a5c467',2);
+      lpLijn(0,y,W,y,'#a5caf0',2);
+    }
+  }
+  function lpBat(ax,ay,bx,by,achter,kl,beide) {
+    const dx=bx-ax,dy=by-ay,L=Math.hypot(dx,dy);
+    g.save();g.translate(ax,ay);
+    // Local y runs along the real reflective segment. The housing casts no new collision.
+    g.transform(dy/L,-dx/L,dx/L,dy/L,0,0);
+    const s=achter, left=beide?-5:Math.min(0,s*13), wide=beide?10:13;
+    let grad=g.createLinearGradient(left,0,left+wide,0);
+    grad.addColorStop(0,'#38445e');grad.addColorStop(.44,'#1a2340');grad.addColorStop(1,'#697d9d');
+    g.fillStyle=grad;g.fillRect(left,0,wide,L);
+    if(!beide) {
+      lpLijn(s*10,3,s*10,L-3,kl,2);
+      for(const y of [6,L-6]) lpLijn(s*5,y,s*9,y,'#eaedf6',2);
+      for(let y=18;y<L-12;y+=18) lpLijn(s*5,y,s*8,y,'#95b0ce',1);
+    } else {
+      lpLijn(-4,1,-4,L-1,'#a5c3df66',1);
+      lpLijn(4,1,4,L-1,'#a5c3df66',1);
+    }
+    // Bright hairline marks the exact plane that reflects the ray.
+    g.lineCap='butt';
+    lpLijn(0,0,0,L,kl,6);
+    grad=g.createLinearGradient(0,0,0,L);
+    grad.addColorStop(0,'#98b7cf');grad.addColorStop(.28,'#fff');grad.addColorStop(.55,'#cee7ff');grad.addColorStop(.85,'#fff');grad.addColorStop(1,'#98b7cf');
+    lpLijn(0,0,0,L,grad,2.4);
+    g.restore();
+  }
+  function lpGlas(gw,gh) {
+    const x=GLAS.x1,y=GLAS.y1;
+    g.save();g.beginPath();g.rect(x,y,gw,gh);g.clip();
+    const gr=g.createLinearGradient(x,y,x+gw,y+gh);
+    gr.addColorStop(0,'#8bdcff40');gr.addColorStop(.52,'#60bad820');gr.addColorStop(1,'#66cfff49');
+    g.fillStyle=gr;g.fillRect(x,y,gw,gh);
+    g.fillStyle='#dbf6ff1b';g.beginPath();g.moveTo(x+gw*.52,y);g.lineTo(x+gw*.64,y);
+    g.lineTo(x+gw*.22,y+gh);g.lineTo(x+gw*.10,y+gh);g.closePath();g.fill();
+    g.strokeStyle='#ddf8ff66';g.lineWidth=2;g.strokeRect(x+6,y+6,gw-12,gh-12);
+    g.restore();
+  }
+
   /* ---------- tekenen ---------- */
   function teken(dt) {
     g.setTransform(1, 0, 0, 1, 0, 0);
     g.save(); schud.toepassen(g, dt || 0);
+    if (optiekNieuw()) lpHal(); else {
     M.achtergrond(g, W, H, S.t, '#08071c', '#020208', '#3ee8ff');
     M.gloed(g, 0, (BOVEN + ONDER) / 2, 220, '#3ee8ff', 0.18); M.gloed(g, W, (BOVEN + ONDER) / 2, 220, '#ff4fd8', 0.18);
     g.strokeStyle = 'rgba(62,232,255,.25)'; g.setLineDash([8, 10]); g.lineWidth = 2;
     g.beginPath(); g.moveTo(W / 2, BOVEN); g.lineTo(W / 2, ONDER); g.stroke(); g.setLineDash([]);
     { const pad = new Path2D(); pad.moveTo(0, BOVEN); pad.lineTo(W, BOVEN); pad.moveTo(0, ONDER); pad.lineTo(W, ONDER); M.neon(g, pad, '#8fa6d8', 3); }
+    }
     if (S.L.glas) {
       const gw = GLAS.x2 - GLAS.x1, gh = GLAS.y2 - GLAS.y1;
-      if (M.isRetro()) { g.fillStyle = 'rgba(140,220,255,.25)'; g.fillRect(GLAS.x1, GLAS.y1, gw, gh); }
+      if (optiekNieuw()) lpGlas(gw, gh);
+      else if (M.isRetro()) { g.fillStyle = 'rgba(140,220,255,.25)'; g.fillRect(GLAS.x1, GLAS.y1, gw, gh); }
       else {
         const gg = g.createLinearGradient(GLAS.x1, GLAS.y1, GLAS.x2, GLAS.y2);
         gg.addColorStop(0, 'rgba(190,240,255,.32)'); gg.addColorStop(0.5, 'rgba(120,200,255,.12)'); gg.addColorStop(1, 'rgba(190,240,255,.26)');
@@ -188,7 +257,9 @@
     if (S.L.draai) {
       const L2 = 140, tx = Math.sin(S.draai), ty = Math.cos(S.draai);
       const pad = new Path2D(); pad.moveTo(W / 2 - tx * L2 / 2, (BOVEN + ONDER) / 2 - ty * L2 / 2); pad.lineTo(W / 2 + tx * L2 / 2, (BOVEN + ONDER) / 2 + ty * L2 / 2);
-      M.neon(g, pad, '#dfe7f5', 6); M.gloed(g, W / 2, (BOVEN + ONDER) / 2, 18, '#ffe14d', 0.6);
+      if (optiekNieuw()) lpBat(W/2-tx*L2/2,(BOVEN+ONDER)/2-ty*L2/2,W/2+tx*L2/2,(BOVEN+ONDER)/2+ty*L2/2,1,'#8bb2dd',true);
+      else M.neon(g, pad, '#dfe7f5', 6);
+      M.gloed(g, W / 2, (BOVEN + ONDER) / 2, 18, '#ffe14d', 0.6);
     }
     for (const m of [S.links, S.rechts]) tekenSpiegel(m);
     tekenVoorspelling();
@@ -197,7 +268,9 @@
     g.lineCap = 'round';
     for (let k = 1; k < pts.length; k++) {
       const a = 0.25 + 0.75 * k / pts.length, pad = new Path2D(); pad.moveTo(pts[k - 1].x, pts[k - 1].y); pad.lineTo(pts[k].x, pts[k].y);
-      g.globalAlpha = a; M.neon(g, pad, '#ff4a3d', 3); g.globalAlpha = 1;
+      g.globalAlpha = a; M.neon(g, pad, '#ff4a3d', 3);
+      if (optiekNieuw()) { g.strokeStyle='#ffe2c9'; g.lineWidth=1.5;g.stroke(pad); }
+      g.globalAlpha = 1;
     }
     deel.teken(g);
     M.gloed(g, st.x, st.y, 34, '#ff4a3d', 0.8); M.bol(g, st.x, st.y, 5, '#ffffff');
@@ -244,6 +317,11 @@
   function tekenSpiegel(m) {
     const [a, b] = uiteinden(m), tx = Math.sin(m.a), ty = Math.cos(m.a);
     const kl = m.kant > 0 ? '#3ee8ff' : '#ff4fd8';
+    if (optiekNieuw()) {
+      lpBat(a[0],a[1],b[0],b[1],-m.kant,kl,false);
+      if (Math.abs(m.a)>0.02) tekst(graden(m.a)+'°',m.x+m.kant*30,m.y-LENGTE/2-8,'#d7e5f7',12);
+      return;
+    }
     M.gloed(g, m.x, m.y, LENGTE * 0.8, kl, 0.25);
     const pad = new Path2D(); pad.moveTo(a[0], a[1]); pad.lineTo(b[0], b[1]);
     M.neon(g, pad, kl, 4);
