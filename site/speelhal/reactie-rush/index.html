@@ -43,6 +43,11 @@
   .keuze[aria-pressed="true"] { background: var(--cyaan); color: #07060f; }
   .groot { font-family: var(--pixel); font-size: 14px; border-color: var(--geel); color: var(--geel); background: rgba(255,225,77,.08); }
   .klein { font-size: 15px; color: var(--zacht); }
+  .groot.speel { font-size: 18px; padding: 12px 28px; min-height: 58px; background: var(--geel); color: #07060f; box-shadow: 0 0 16px rgba(255,225,77,.45); }
+  .groot.speel:hover { background: #fff07a; }
+  details.meer { margin: 12px auto; border-top: 1px dashed #3a3160; padding-top: 4px; }
+  details.meer summary { display: inline-flex; align-items: center; min-height: 44px; cursor: pointer; color: var(--zacht); padding: 0 10px; }
+  details.meer summary:hover { color: var(--tekst); }
   .sterren { font-size: 34px; letter-spacing: 6px; color: var(--geel); }
   .records { margin: 6px auto; border-collapse: collapse; font-size: 16px; }
   .records td { padding: 2px 10px; }
@@ -93,9 +98,14 @@
       <h1 id="menuTitel">REACTIE RUSH</h1>
       <p>Bovenin staat een reactie zonder getallen ervoor. Er vallen steeds <b>drie moleculen</b> tegelijk, in drie banen. Kies de baan met het molecuul dat je nodig hebt. Dan vang je het met je reactievat. Elk gevangen molecuul telt één keer mee. Heb je er geen nodig? Laat ze vallen.</p>
       <p>De <b>weegschaal</b> laat per atoomsoort zien hoeveel atomen links en rechts staan. De reactie gaat af als alle rijen gelijk zijn (✓). Geen atoom mag verdwijnen! Een molecuul dat er niet bij hoort, kost een leven.</p>
-      <div class="rij" role="group" aria-label="Kies een level" id="levelknoppen"></div>
-      <div class="rij"><button class="groot" id="start">START ▶</button></div>
-      <div class="rij"><button class="keuze" id="rustig" aria-pressed="false">Rustige instap (trager, hulp, geen tijdslimiet, max. 1 ster)</button></div>
+      <div class="rij"><button class="groot speel" id="start">SPEEL ▶</button></div>
+      <p class="klein">De eerste golf is een oefengolf: daar kost niets een leven.</p>
+      <details class="meer">
+        <summary>Levels en instellingen</summary>
+        <div class="rij" role="group" aria-label="Kies een level" id="levelknoppen"></div>
+        <div class="rij"><button class="keuze" id="rustig" aria-pressed="false">Rustige instap (trager, hulp, geen tijdslimiet, max. 1 ster)</button></div>
+        <div class="rij"><button class="keuze" id="vragen" aria-pressed="false">Herkansingsvraag als je levens op zijn</button><button id="geluid" aria-pressed="false">Geluid: uit</button></div>
+      </details>
       <p class="klein">Tik op een baan, of 1 2 3 / ← → : baan kiezen · nog eens tikken, ↑ of spatie: sneller vallen · ↓ of Backspace: laatste molecuul eruit (−50) · R: reactie opnieuw (−100) · P: pauze.</p>
       <table class="records" id="records" aria-label="Records op dit apparaat"></table>
       <div class="rij"><a class="knop" href="../">← Terug naar de speelhal</a></div>
@@ -130,7 +140,7 @@
         <p><b>Nieuw record!</b> Typ drie letters.</p>
         <div class="rij"><input class="letters" id="letters" maxlength="3" aria-label="Drie letters voor de ranglijst" autocomplete="off"><button id="bewaar">Bewaar</button></div>
       </div>
-      <div class="rij"><button class="groot" id="volgende" hidden>VOLGENDE LEVEL ▶</button><button id="opnieuw">Opnieuw</button><button id="naarMenu">Menu</button></div>
+      <div class="rij"><button class="groot" id="volgende" hidden>VOLGENDE LEVEL ▶</button><button class="groot" id="opnieuw">OPNIEUW ▶</button><button id="naarMenu">Menu</button></div>
       <p class="klein"><a class="knop" href="../../scheikunde/reactielab.html">Leer meer in het Reactielab</a></p>
     </div>
   </section>
