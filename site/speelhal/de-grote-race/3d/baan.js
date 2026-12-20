@@ -90,7 +90,7 @@ function buildTrack(){
   for(let s=5;s<LENGTH;s+=2.6){p.push(...toWorld(s,-12.15,.12).toArray(),...toWorld(s,12.15,.12).toArray());}
   dot.setAttribute('position',new T.Float32BufferAttribute(p,3));scene.add(new T.Points(dot,m));
   const marker=new T.Shape();
-  marker.moveTo(-2,1.15);marker.lineTo(0,-.78);marker.lineTo(2,1.15);marker.lineTo(1.55,1.9);marker.lineTo(0,.37);marker.lineTo(-1.55,1.9);marker.closePath();
+  marker.moveTo(-2,-1.15);marker.lineTo(0,.78);marker.lineTo(2,-1.15);marker.lineTo(1.55,-1.9);marker.lineTo(0,-.37);marker.lineTo(-1.55,-1.9);marker.closePath();
   const geom=new T.ShapeGeometry(marker), material=signal(0xa6c8e8,.64);
   const arrows=new T.InstancedMesh(geom,material,Math.floor(LENGTH/19)*2);
   for(let i=0;i<arrows.count;i++){
