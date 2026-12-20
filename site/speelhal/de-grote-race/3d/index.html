@@ -42,6 +42,7 @@
           <label><input type="radio" name="niveau" value="normal" checked> Normaal</label>
           <label><input type="radio" name="niveau" value="hard"> Moeilijk</label>
         </fieldset>
+        <label id="soa-keuze" class="soa-keuze"><input id="soa-aan" type="checkbox" checked> <span id="soa-label">Kans op soa</span></label>
         <fieldset class="keuzes" id="keuze-condoom" hidden>
           <legend>Kies voor deel 2</legend>
           <label><input type="radio" name="condoom" value="nee" checked> Zonder condoom</label>
@@ -51,6 +52,10 @@
           <button id="eileider-links" type="button">← Links</button>
           <button id="eileider-rechts" type="button">Rechts →</button>
         </div>
+        <details id="soa-uitslag" class="soa-uitslag" hidden>
+          <summary id="soa-kop"></summary>
+          <div id="soa-tekst"></div>
+        </details>
         <button id="actie" type="button" disabled>3D laden…</button>
         <button id="nieuw" type="button" hidden>Opnieuw</button>
       </section>
@@ -67,6 +72,7 @@
     <p class="note">Een arcadespel, geen weergave van echte bevruchting. Afstanden, tijden, obstakels en boosts zijn verzonnen. Met een condoom stopt deze spelroute altijd; in het echt is bescherming niet 100%. Andere anticonceptiemiddelen en de cycluskeuzes zitten in de oorspronkelijke race.</p>
     <noscript><p>JavaScript is nodig voor de 3D-race. <a href="../">Terug naar De Grote Race</a>.</p></noscript>
   </main>
+  <script src="../data.js"></script>
   <script type="module" src="baan.js"></script>
 </body>
 </html>
