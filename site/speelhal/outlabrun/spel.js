@@ -159,6 +159,117 @@ function verloop(g, x0, y0, x1, y1, stops) { const gr = g.createLinearGradient(x
 function tekst(g, t, x, y, px, kleur, font, align) { g.font = (font || '700 ') + px + 'px ' + (font && font.includes('Press') ? '' : '"Atkinson Hyperlegible", sans-serif'); g.fillStyle = kleur; g.textAlign = align || 'center'; g.textBaseline = 'middle'; g.fillText(t, x, y); }
 function pix(g, t, x, y, px, kleur, align) { g.font = px + 'px "Press Start 2P", monospace'; g.fillStyle = kleur; g.textAlign = align || 'center'; g.textBaseline = 'middle'; g.fillText(t, x, y); }
 
+/* Moderne voertuigen delen het bestaande beeldkader en grondpunt.
+   Deze canvasjes worden één keer getekend; verkeer, camera en botsingen blijven ongewijzigd. */
+const MODERN_AUTO = {};
+function maakModerneVoertuigen() {
+  const sprite = (naam, teken) => {
+    const oud = SPR[naam], c = document.createElement('canvas');
+    c.width = oud.c.width; c.height = oud.c.height;
+    const g = c.getContext('2d');
+    g.scale(c.width / 200, c.height / 150);
+    teken(g);
+    MODERN_AUTO[naam] = { ...oud, c };
+  };
+  const vlak = (g, punten, kleur) => {
+    g.beginPath();
+    punten.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y));
+    g.closePath(); g.fillStyle = kleur; g.fill();
+  };
+  const rect = (g, x, y, w, h, k, r = 0) => {
+    g.fillStyle = k;
+    if (r) { rr(g, x, y, w, h, r); g.fill(); }
+    else g.fillRect(x, y, w, h);
+  };
+  const basis = (g, breed, wielY) => {
+    g.fillStyle = '#0a142d75';
+    g.beginPath(); g.ellipse(100, 146, 97, 3.5, 0, 0, Math.PI * 2); g.fill();
+    for (const x of [100-breed, 100+breed-28]) {
+      rect(g, x, wielY, 28, 148-wielY, '#141827', 5);
+      rect(g, x+5, wielY+5, 4, 140-wielY, '#354050', 1);
+      rect(g, x+20, wielY+9, 3, 134-wielY, '#262d3a', 1);
+    }
+  };
+  const glas = (g, punten, weerkaatsing) => {
+    vlak(g, punten, verloop(g, 0, 20, 0, 78, ['#5498ad','#294864','#192740']));
+    vlak(g, weerkaatsing, '#c5f8ee61');
+  };
+  const lamp = (g, x, y, breed, h) => {
+    rect(g, x, y, breed, h, '#330f27', 2);
+    rect(g, x+2, y+1, breed-4, h-2, '#ff3549', 1);
+    rect(g, x+3, y+2, breed-6, Math.max(2,Math.round(h/3)), '#ffb28b', 1);
+  };
+  const plaat = (g, y, eigen) => {
+    rect(g, 78, y, 44, 13, '#231d31', 2);
+    rect(g, 81, y+2, 38, 9, '#ffe498', 1);
+    if (eigen) {
+      g.fillStyle = '#34202d'; g.font = 'bold 7px monospace';
+      g.textBaseline = 'middle'; g.textAlign = 'center'; g.fillText('LAB-80',100,y+6.6);
+    }
+  };
+  ['recht', 'links', 'rechts'].forEach((stand, i) => sprite('auto_'+stand, g => {
+    const lean = [0,-5,5][i];
+    basis(g, 88, 110);
+    g.save();
+    g.transform(1, 0, -lean/90, 1, lean*1.6, 0);
+    // De ruit zit vóór de twee silhouetten, achterklep en lichten blijven leesbaar van bovenaf.
+    vlak(g, [[18,73],[36,25],[164,25],[182,73]], '#352438');
+    glas(g, [[25,71],[40,29],[160,29],[175,71]], [[43,31],[146,31],[129,39],[39,42]]);
+    for (const [x, haar] of [[68,'#694127'],[132,'#f5c670']]) {
+      rect(g,x-13,41,26,29,'#402638',6);
+      rect(g,x-10,23,20,28,'#774e47',8);
+      rect(g,x-10,19,20,21,haar,7);
+      vlak(g,[[x-15,51],[x+15,51],[x+21,69],[x-21,69]],'#dfefef');
+      rect(g,x-11,49,22,10,'#98a9ba',4);
+    }
+    vlak(g, [[3,116],[11,82],[26,68],[174,68],[189,82],[197,116],[190,132],[10,132]], '#551427');
+    vlak(g, [[6,112],[13,83],[27,71],[173,71],[187,83],[194,112],[185,127],[15,127]], verloop(g,0,71,0,125,['#ff7960','#ed3945','#ab1736']));
+    vlak(g, [[16,83],[27,72],[173,72],[184,83],[165,92],[35,92]], '#ff6551');
+    rect(g,29,75,142,3,'#ffb18b',2);
+    rect(g,31,96,138,20,'#64223a',3);
+    lamp(g,12,95,45,13); lamp(g,143,95,45,13);
+    rect(g,19,119,162,9,'#292035',3);
+    plaat(g,105,true);
+    rect(g,22,124,23,6,'#a6b0bd',2); rect(g,155,124,23,6,'#a6b0bd',2);
+    g.restore();
+  }));
+  // Verkeer verschilt in omtrek en hoogte, niet alleen in kleur.
+  const verkeer = {
+    hatch: { body:[[5,117],[13,75],[37,32],[163,32],[187,75],[195,117],[185,134],[15,134]], raam:[[26,76],[44,41],[156,41],[174,76]], glans:[[46,44],[155,44],[142,50],[41,55]], verf:['#76bdff','#3579db','#243a82'], y:93, lamp:33 },
+    sport: { body:[[4,119],[12,88],[35,80],[55,52],[145,52],[165,80],[188,88],[196,119],[182,135],[18,135]], raam:[[49,80],[60,56],[140,56],[151,80]], glans:[[61,58],[139,58],[124,64],[58,66]], verf:['#f4fcff','#c6d9e8','#7085ab'], y:100, lamp:47 },
+    kever: { body:[[7,116],[10,87],[29,72],[36,49],[62,29],[88,23],[112,23],[138,29],[164,49],[171,72],[190,87],[193,116],[182,135],[18,135]], raam:[[46,72],[57,54],[76,43],[124,43],[143,54],[154,72]], glans:[[64,54],[78,46],[121,46],[110,51],[59,59]], verf:['#ffe382','#ecb84f','#945329'], y:94, lamp:20 },
+    busje: { body:[[9,121],[9,27],[21,13],[179,13],[191,27],[191,121],[182,136],[18,136]], raam:[[22,66],[22,27],[178,27],[178,66]], glans:[[25,29],[175,29],[156,35],[25,44]], verf:['#93eddb','#51b5b1','#20687c'], y:106, lamp:29 },
+    truck: { body:[[6,14],[13,6],[187,6],[194,14],[194,122],[184,135],[16,135],[6,122]], verf:['#e8ebf3','#a0b0c9','#273b57'], y:112, lamp:30 },
+    bus: { body:[[6,112],[6,18],[15,9],[185,9],[194,18],[194,112],[183,135],[17,135]], raam:[[19,23],[181,23],[181,63],[19,63]], glans:[[22,25],[178,25],[154,31],[22,40]], verf:['#ffe187','#ffbc4c','#a35728'], y:106, lamp:26 }
+  };
+  Object.entries(verkeer).forEach(([naam, v]) => sprite(naam,g => {
+    basis(g, 89, naam === 'truck' || naam === 'bus' ? 119 : 111);
+    vlak(g,v.body,verloop(g,0,9,180,132,v.verf));
+    g.strokeStyle = '#1c2745'; g.lineWidth = 3; g.stroke();
+    if (v.raam) glas(g,v.raam,v.glans);
+    if (naam === 'sport') {
+      rect(g, 87,80,26,42,'#328ddb');
+      rect(g, 14,80,172,6,'#253144',2);
+    } else if (naam === 'truck') {
+      rect(g,16,16,80,91,'#b4c3d6',2); rect(g,104,16,80,91,'#9dadc7',2);
+      rect(g,83,27,6,77,'#495d79',1); rect(g,111,27,6,77,'#495d79',1);
+      rect(g,24,21,54,4,'#e7f2fe',1);
+      rect(g,23,98,154,4,'#f6d569',1);
+    } else if (naam === 'busje') {
+      rect(g,99,67,2,47,'#286779'); rect(g,73,81,12,4,'#20667c'); rect(g,115,81,12,4,'#20667c');
+      rect(g,18,73,164,5,'#dcfff0',2);
+    } else if (naam === 'bus') {
+      rect(g,25,72,150,13,'#324251',2);
+      rect(g,35,76,45,3,'#ffdf67',1);
+    } else {
+      rect(g,28,83,144,3,'#fff6d380',2);
+    }
+    rect(g,15,121,170,11,'#293348',3);
+    lamp(g,16,v.y,v.lamp,naam==='kever'?19:10); lamp(g,184-v.lamp,v.y,v.lamp,naam==='kever'?19:10);
+    plaat(g,115,false);
+  }));
+}
+
 function maakSprites() {
   // ---------- de auto: rode cabrio van het (verzonnen) merk Fermi, achteraanzicht ----------
   ['recht', 'links', 'rechts'].forEach((stand, si) => maak('auto_' + stand, 320, 170, 0, (g, w, h) => {
@@ -555,6 +666,7 @@ function project(p, camX, camY, camZ) {
 function poly(g, x1, y1, x2, y2, x3, y3, x4, y4, k) { g.fillStyle = k; g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.lineTo(x3, y3); g.lineTo(x4, y4); g.closePath(); g.fill(); }
 function wegStuk(g, seg, x1, y1, w1, x2, y2, w2) {
   const d = seg.donker ? 1 : 0, r1 = w1 / 6, r2 = w2 / 6;
+  if (!isRetro()) y1 += 1;
   poly(g, x1 - w1 - r1, y1, x1 - w1, y1, x2 - w2, y2, x2 - w2 - r2, y2, kleur('berm', d));
   poly(g, x1 + w1 + r1, y1, x1 + w1, y1, x2 + w2, y2, x2 + w2 + r2, y2, kleur('berm', d));
   poly(g, x1 - w1, y1, x1 + w1, y1, x2 + w2, y2, x2 - w2, y2, kleur('weg', d));
@@ -574,8 +686,8 @@ function lucht(g) {
 }
 function horizon(g, nr, alpha) {
   const A = achtergrond(nr), bw = 640, bh = 90, y0 = HOR - bh + 6 + Math.max(-8, Math.min(8, -playerY / 400));
-  g.globalAlpha = alpha;
-  [[A.ver, achtergrondX * 0.5], [A.dichtbij, achtergrondX]].forEach(([c, off]) => {
+  [[A.ver, achtergrondX * 0.5], [A.dichtbij, achtergrondX]].forEach(([c, off], i) => {
+    g.globalAlpha = alpha * (isRetro() ? 1 : (i === 0 ? 0.66 : 0.88));
     const x = -(((off % bw) + bw) % bw);
     g.drawImage(c, x, y0, bw, bh); g.drawImage(c, x + bw, y0, bw, bh);
   });
@@ -616,9 +728,11 @@ function tekenWereld(g) {
       let off = sp.off * ROADW;
       if (sp.splitKant) off += sp.splitKant * (seg.split + (keuzeOther(seg, sp.splitKant) ? seg.uit : 0));
       off += verschuif;
+      if (!retro) g.globalAlpha = 0.76;
       tekenSprite(g, SPR[sp.naam], s.scale, s.x + s.scale * off * W / 2, s.y, seg.clip);
+      if (!retro) g.globalAlpha = 1;
     });
-    seg.cars.forEach(c => tekenSprite(g, SPR[c.soort], s.scale, s.x + s.scale * (c.off * ROADW + verschuif) * W / 2, s.y, seg.clip));
+    seg.cars.forEach(c => tekenSprite(g, (!retro && MODERN_AUTO[c.soort]) || SPR[c.soort], s.scale, s.x + s.scale * (c.off * ROADW + verschuif) * W / 2, s.y, seg.clip));
     if (seg.tunnel) tekenTunnel(g, seg);
     if (seg.boog) tekenBoog(g, seg, seg.boog);
     if (seg.poort) tekenPoort(g, seg);
@@ -710,7 +824,8 @@ function tekenAuto(g) {
   const stand = stuurStand < -0.3 ? 'links' : stuurStand > 0.3 ? 'rechts' : 'recht';
   if (crash) { const p = crash.t / crash.duur; y -= Math.sin(Math.min(1, p) * Math.PI) * 50; rot = p * Math.PI * 2 * (crash.kant || 1); x += crash.kant * p * 30; }
   else if (speed > 0 && !zacht()) y -= (Math.sin(T * 30) > 0.6 ? 1 : 0) * (offroad() ? 2 : 1);
-  const S = SPR['auto_' + stand];
+  const naam = 'auto_' + stand;
+  const S = isRetro() ? SPR[naam] : MODERN_AUTO[naam];
   if (crash) { // de twee laboranten vliegen met wapperende labjassen uit de cabrio en landen naast de weg
     const p = Math.min(1, crash.t / (crash.duur * 0.8));
     [[-1, '#3a2416', false], [1, '#f2cc5c', true]].forEach(([k, haar, lang]) => {
@@ -1381,7 +1496,7 @@ $('letters').addEventListener('keydown', e => { if (e.key === 'Enter') $('bewaar
 
 /* start */
 function begin() {
-  maakSprites(); maat(); SH.draaiScherm(); toonMenu();
+  maakSprites(); maakModerneVoertuigen(); maat(); SH.draaiScherm(); toonMenu();
   requestAnimationFrame(frame);
 }
 if (document.fonts && document.fonts.load) Promise.all([document.fonts.load('16px "Press Start 2P"'), document.fonts.load('700 16px "Atkinson Hyperlegible"')]).catch(() => {}).finally(begin);
