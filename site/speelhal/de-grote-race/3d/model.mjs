@@ -31,7 +31,7 @@ export const STAGES = [
   ]},
   { start: 1960, end: 4070, title: 'Naar de eicel', zones: [
     { s: 1960, name: 'ZAADLOZING', detail: 'In deze denkbeeldige boosttunnel verlaat sperma het lichaam. De snelheid en helling horen bij het spel.' },
-    { s: LAUNCH_END, name: 'Vóór de baarmoedermond', detail: 'Nu ben je vóór de baarmoedermond, de opening van de baarmoederhals.' },
+    { s: LAUNCH_END, name: 'Uit de urinebuis', detail: 'De zaadcellen zijn uit de penis. Ze zwemmen nu richting de baarmoedermond in de vagina.' },
     { s: CERVIX, name: 'Baarmoederhals', detail: 'De doorgang van de baarmoedermond naar de baarmoeder is smal.' },
     { s: UTERUS, name: 'Baarmoeder', detail: 'De ruimte wordt ruimer. Er zijn twee eileiders. Kies bij de splitsing.' },
     { s: JUNCTION + 1, name: 'Eileider', detail: 'In deze race ligt de eicel aan één kant. Als je verkeerd kiest, zwem je terug naar de splitsing.' }
@@ -72,9 +72,8 @@ export const percent = state => {
   const {start,end}=stageInfo(state);return Math.round(100*(state.s-start)/(end-start));
 };
 export function rank(state) {
-  if(state.stage===0&&state.finishRank)return state.finishRank;
+  if(state.finishRank)return state.finishRank;
   if(state.stage===1&&state.s<LAUNCH_END)return 1;
-  if(state.finished&&state.finishReason==='egg')return 1+state.rivals.filter(r=>r.finishAt<=state.time).length;
   return 1+state.rivals.filter(r=>r.s>state.s+1e-6&&(!state.branch||r.branch===state.branch||r.finishAt<Infinity)).length;
 }
 export function rivalLane(r,t){
@@ -216,16 +215,14 @@ export function step(state,dt,steer,wanted,powerWanted=false) {
   });
   const end=stageInfo(state).end;
   if(state.s>=end){
-    if(state.stage===0){
-      const cross=state.time-dt+dt*(end-previous)/(state.s-previous);
-      state.finishRank=1+state.rivals.filter(r=>r.finishAt<=cross).length;
-    }
+    const crossingTime=state.time-dt+dt*(end-previous)/(state.s-previous);
     state.s=end;
     if(state.stage===1&&state.branch!==state.eggSide){
       state.wrongSide=state.branch;state.direction=-1;state.turnS=end;
       state.message='Geen eicel. Je zwemt terug.';
       return;
     }
+    state.finishRank=1+state.rivals.filter(r=>r.finishAt<=crossingTime).length;
     state.finished=true;state.finishReason=state.stage===0?'stage1':'egg';
   }
 }
