@@ -40,6 +40,11 @@
   .keuze[aria-pressed="true"] { background: var(--cyaan); color: #07060f; }
   .groot { font-family: var(--pixel); font-size: 14px; border-color: var(--geel); color: var(--geel); background: rgba(255,225,77,.08); }
   .klein { font-size: 15px; color: var(--zacht); }
+  .groot.speel { font-size: 18px; padding: 12px 28px; min-height: 58px; background: var(--geel); color: #07060f; box-shadow: 0 0 16px rgba(255,225,77,.45); }
+  .groot.speel:hover { background: #fff07a; }
+  details.meer { margin: 12px auto; border-top: 1px dashed #3a3160; padding-top: 4px; }
+  details.meer summary { display: inline-flex; align-items: center; min-height: 44px; cursor: pointer; color: var(--zacht); padding: 0 10px; }
+  details.meer summary:hover { color: var(--tekst); }
   .sterren { font-size: 34px; letter-spacing: 6px; color: var(--geel); }
   .records { margin: 6px auto; border-collapse: collapse; font-size: 16px; }
   .records td { padding: 2px 10px; }
@@ -83,9 +88,13 @@
       <h1 id="menuTitel">SCHEIDINGS&shy;FABRIEK</h1>
       <p>Over de lopende band komen flessen met een mengsel. Kijk goed: is het helder, troebel, zie je korrels of twee lagen?</p>
       <p>Stuur elk mengsel naar de <b>juiste scheidingsmachine</b>. Goed = een zuiver product en punten. Fout = een vervuild product. Laat geen fles van de band vallen!</p>
-      <div class="rij" role="group" aria-label="Kies een level" id="levelknoppen"></div>
-      <div class="rij"><button class="groot" id="start">START ▶</button></div>
-      <div class="rij"><button class="keuze" id="rustig" aria-pressed="false">Rustige instap (trage band, geen straf, max. 1 ster)</button></div>
+      <div class="rij"><button class="groot speel" id="start">SPEEL ▶</button></div>
+      <details class="meer">
+        <summary>Levels en instellingen</summary>
+        <div class="rij" role="group" aria-label="Kies een level" id="levelknoppen"></div>
+        <div class="rij"><button class="keuze" id="rustig" aria-pressed="false">Rustige instap (trage band, geen straf, max. 1 ster)</button></div>
+        <div class="rij"><button class="keuze" id="vragen" aria-pressed="false">Herkansingsvraag bij game over</button><button id="geluid" aria-pressed="false">Geluid: uit</button></div>
+      </details>
       <p class="klein">Cijfertoets of tik op een machine: stuur de gekozen fles · ← → : andere fles kiezen · sleep een fles naar een machine · P: pauze.</p>
       <table class="records" id="records" aria-label="Records op dit apparaat"></table>
       <div class="rij"><a class="knop" href="../">← Terug naar de speelhal</a></div>
@@ -124,7 +133,7 @@
         <p><b>Nieuw record!</b> Typ drie letters.</p>
         <div class="rij"><input class="letters" id="letters" maxlength="3" aria-label="Drie letters voor de ranglijst" autocomplete="off"><button id="bewaar">Bewaar</button></div>
       </div>
-      <div class="rij"><button class="groot" id="volgende" hidden>VOLGENDE LEVEL ▶</button><button id="opnieuw">Opnieuw</button><button id="naarMenu">Menu</button></div>
+      <div class="rij"><button class="groot" id="volgende" hidden>VOLGENDE LEVEL ▶</button><button class="groot" id="opnieuw">OPNIEUW ▶</button><button id="naarMenu">Menu</button></div>
       <p class="klein"><a class="knop" href="../../scheikunde/scheidingslab.html">Leer meer in het Scheidingslab</a></p>
     </div>
   </section>

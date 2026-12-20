@@ -10,7 +10,10 @@
   const c = document.getElementById('c'), g = c.getContext('2d');
   const $ = id => document.getElementById(id);
   const OPSLAG = 'schakelpuzzel_voortgang';
-  const vg = Object.assign({ kamer: 0, open: 1, sterren: {}, rustig: false }, SH.lees(OPSLAG, {}));
+  const geladen = SH.lees(OPSLAG, null);
+  const vg = Object.assign({ kamer: 0, open: 1, sterren: {}, rustig: false, vragen: false, v: 2 }, geladen || {});
+  // versie 2: kamer 'De hoek' is tussen kamer 1 en 2 gekomen. Schuif opgeslagen kamernummers op, zodat niemand voortgang kwijtraakt.
+  if (geladen && !geladen.v) { if (vg.open >= 2) vg.open++; if (vg.kamer >= 1) vg.kamer++; vg.v = 2; SH.bewaar(OPSLAG, vg); }
   const bewaarVg = () => SH.bewaar(OPSLAG, vg);
   const zacht = () => SH.minderBeweging();
 
@@ -51,6 +54,7 @@
     if (res.actie === 'vast') { $('melding').textContent = 'Dit onderdeel zit vast. Alleen onderdelen op een tegel kun je duwen.'; return; }
     if (res.actie === 'klem') { $('melding').textContent = 'Daar kun je dit onderdeel niet heen duwen.'; return; }
     S.hist.push(f);
+    if (res.actie === 'duw' || res.actie === 'schakel') SH.klank('tik');
     if (res.actie === 'uit') { S.uit = zacht() ? 0.2 : 0.7; return; }
     if (res.actie === 'schakel') {
       const o = res.c, aan = o.t === 'in' ? o.aan : o.dicht;
@@ -69,7 +73,7 @@
     if (nu.open && !oud.open) {
       zinnen.push('De deur is open!');
       deel.knal(...midden(st.deur.x, st.deur.y), '#5dff8f', 30, 200, 0.9, 3);
-      zweef('DEUR OPEN!', st.deur.x, st.deur.y, '#5dff8f');
+      zweef('DEUR OPEN!', st.deur.x, st.deur.y, '#5dff8f'); SH.klank('goed');
     }
     if (!nu.open && oud.open) zinnen.push('De deur is weer dicht.');
     if (zinnen.length) $('melding').textContent = zinnen.join(' ');
@@ -90,7 +94,7 @@
     S.hint = true; toonInfo(); $('melding').textContent = 'Hint: ' + S.k.hint;
   }
   function kortsluiting() {
-    S.alarm = zacht() ? 3 : 2.4; schud.start(9, 0.5);
+    S.alarm = zacht() ? 3 : 2.4; schud.start(9, 0.5); SH.klank('fout');
     if (!vg.rustig) S.levens--;
     toonInfo('Kortsluiting!', 'De stroom gaat van + naar − alleen door draad, zonder lampje. Dan wordt de stroom heel groot en worden de draden heet. Er moet altijd een lampje (of ander apparaat) in de kring zitten.',
       vg.rustig ? 'Je zet wordt zo teruggedraaid.' : 'Je bent een leven kwijt. Je zet wordt zo teruggedraaid.');
@@ -114,7 +118,7 @@
     const k = S.k, z = S.st.zetten;
     const sterren = vg.rustig ? 1 : 1 + (z <= weinig(k) ? 1 : 0) + (S.hint ? 0 : 1);
     const punten = vg.rustig ? 300 : 1000 + Math.max(0, S.limiet - z) * 10 + (S.hint ? 0 : 300);
-    S.score += punten;
+    S.score += punten; SH.klank('record');
     vg.sterren[k.id] = Math.max(vg.sterren[k.id] || 0, sterren);
     vg.open = Math.max(vg.open, Math.min(KAMERS.length, S.i + 2)); vg.kamer = Math.min(KAMERS.length - 1, S.i + 1); bewaarVg();
     const volgende = KAMERS[S.i + 1], wereldKlaar = !volgende || volgende.wereld !== k.wereld;
@@ -122,7 +126,7 @@
       `${k.naam}: ${z} zetten (weinig = ${weinig(k)} of minder). +${punten} punten. Score: ${S.score}.`, sterren, true, wereldKlaar);
   }
   function gameOver() {
-    if (!S.herkansing && VRAGEN.length) return stelVraag();
+    if (vg.vragen && !S.herkansing && VRAGEN.length) return stelVraag();
     S.klaar = true; eind('GAME OVER', `Je kwam tot kamer ${S.i + 1}. Score: ${S.score}.`, 0, false, true);
   }
   function eind(titel, tekstE, sterren, gehaald, runKlaar) {
@@ -541,14 +545,14 @@
     schermen.forEach(s => { $(s).hidden = s !== naam; });
     $('bediening').style.visibility = naam === 'spel' || naam === 'pauze' ? 'visible' : 'hidden';
     if (naam === 'spel') c.focus();
-    else { const f = $(naam).querySelector('.groot:not([hidden]), button:not([disabled]), input, a'); if (f) setTimeout(() => f.focus(), 30); }
+    else { const f = naam === 'menu' ? $('start') : naam === 'eind' ? (!$('eindRecord').hidden ? $('letters') : !$('volgende').hidden ? $('volgende') : $('opnieuw')) : $(naam).querySelector('.groot:not([hidden]), button:not([disabled]), input, a'); if (f) setTimeout(() => f.focus(), 30); }
   }
   function info(kop, tekstI, tip) {
     $('info').innerHTML = '<b>' + kop.toUpperCase() + '</b>' + tekstI + (tip ? '<span class="tip">▶ ' + tip + '</span>' : '');
     $('melding').textContent = kop + '. ' + tekstI.replace(/<[^>]+>/g, ''); pas();
   }
   function vulMenu() {
-    $('rustig').setAttribute('aria-pressed', String(vg.rustig));
+    $('rustig').setAttribute('aria-pressed', String(vg.rustig)); $('vragen').setAttribute('aria-pressed', String(!!vg.vragen));
     vg.kamer = Math.min(vg.kamer, vg.open - 1);
     const box = $('kamerknoppen');
     box.innerHTML = MD.WERELDEN.map((naam, w) => `<p class="wereld">WERELD ${w + 1}: ${naam.toUpperCase()}</p><div class="rij" role="group" aria-label="Wereld ${w + 1}: ${naam}">` +
@@ -559,7 +563,7 @@
       r.slice(0, 5).map((x, i) => `<tr><td>${i + 1}.</td><td>${x.naam}</td><td>${x.score}</td></tr>`).join('') : '';
     M.lookKnoppen();
   }
-  function start(i) { SH.groot(); vg.kamer = Math.max(0, Math.min(i, vg.open - 1, KAMERS.length - 1)); bewaarVg(); nieuweRun(vg.kamer); toon('spel'); }
+  function start(i) { SH.klank('start'); SH.groot(); vg.kamer = Math.max(0, Math.min(i, vg.open - 1, KAMERS.length - 1)); bewaarVg(); nieuweRun(vg.kamer); toon('spel'); }
   function pauze() { if (fase === 'spel') toon('pauze'); else if (fase === 'pauze') toon('spel'); }
   const TOETS = { ArrowUp: 'N', ArrowDown: 'S', ArrowLeft: 'W', ArrowRight: 'E', w: 'N', s: 'S', a: 'W', d: 'E', W: 'N', S: 'S', A: 'W', D: 'E' };
   let laatste = 0;
@@ -589,6 +593,8 @@
   $('knopPauze').onclick = pauze; $('verder').onclick = pauze;
   $('stoppen').onclick = () => { S = null; vulMenu(); toon('menu'); };
   $('rustig').onclick = () => { vg.rustig = !vg.rustig; bewaarVg(); vulMenu(); };
+  $('vragen').onclick = () => { vg.vragen = !vg.vragen; bewaarVg(); vulMenu(); };
+  SH.geluidKnop($('geluid'));
   $('start').onclick = () => start(vg.kamer);
   $('opnieuw').onclick = () => start(S.i);
   $('volgende').onclick = () => {
