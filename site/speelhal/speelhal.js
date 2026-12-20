@@ -126,7 +126,7 @@
     // twee knoppen naast elkaar (smal), zodat er boven de knoppen ruimte blijft voor de uitleg
     [...bed.children].forEach(el => { if (el.tagName !== 'BUTTON') return; el.style.flex = aan ? '1 1 calc(50% - 2px)' : ''; el.style.minWidth = aan ? '0' : ''; el.style.paddingLeft = el.style.paddingRight = aan ? '4px' : ''; el.style.fontSize = '';
       if (aan && el.textContent.trim().length > 5) el.style.fontSize = /Press Start/.test(getComputedStyle(el).fontFamily) ? '9px' : '13px'; });
-    if (info) info.style.paddingBottom = aan ? (bed.offsetHeight + 8) + 'px' : '';
+    if (info && info.style) info.style.paddingBottom = aan ? (bed.offsetHeight + 8) + 'px' : '';
   }
   function pasAan(c, W, H, info, bed) {
     laatste = [c, W, H, info, bed]; volKnop(bed);
