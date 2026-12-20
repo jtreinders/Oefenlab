@@ -9,6 +9,83 @@
   const W = 960, H = 540, VAK = 40, OX = 60, OY = 50;
   const c = document.getElementById('c'), g = c.getContext('2d');
   const $ = id => document.getElementById(id);
+  // Modern-only sprite sheets. The original drawing remains the fallback.
+  const spr = {}, sprData = {"r": ["cel-r.webp", 0, 0, 88, 73], "w": ["cel-w.webp", 0, 0, 88, 88], "b": ["cel-b.webp", 0, 0, 88, 46]};
+  Object.entries(sprData).forEach(([k,[url,...box]])=>{
+    const im=new Image(); spr[k]=[im,...box]; im.src=url;
+  });
+  function tekenCel(k,x,y,mw,mh,opt) {
+    const item=spr[k];
+    if(M.isRetro() || !item || !item[0].naturalWidth) return false;
+    const [im,sx,sy,sw,sh]=item, f=Math.min(mw/sw,mh/sh), w=sw*f,h=sh*f;
+    g.save();
+    if(opt && opt.filter) g.filter=opt.filter;
+    g.drawImage(im,sx,sy,sw,sh,x-w/2,y-h/2,w,h);
+    g.restore();
+    return true;
+  }
+  // Visual only: coordinates, occupied tiles and destination tests are unchanged.
+  const organPaths = {};
+  function orgVorm(d, top, bottom, rand='#341326', width=1.1) {
+    const path = organPaths[d] ||= new Path2D(d);
+    const tint = g.createLinearGradient(-10,-16,11,15);
+    tint.addColorStop(0,top); tint.addColorStop(1,bottom);
+    g.fillStyle=tint; g.fill(path);
+    if(width){ g.lineJoin='round'; g.strokeStyle=rand; g.lineWidth=width; g.stroke(path); }
+  }
+  function orgLijn(d,kleur,w=1.2) {
+    g.strokeStyle=kleur; g.lineWidth=w; g.lineCap='round'; g.lineJoin='round';
+    g.stroke(organPaths[d] ||= new Path2D(d));
+  }
+  function tekenOrgaan(t,x,y) {
+    if(M.isRetro()) return false;
+    g.save(); g.translate(x,y);
+    if(t==='B') {
+      orgVorm('M-3 -13 Q2 -17 7 -13 Q12 -13 13 -8 Q17 -5 15 0 Q16 6 10 8 Q9 12 4 11 L4 14 L0 14 L-2 8 Q-9 12 -13 7 Q-17 4 -14 -1 Q-16 -5 -12 -8 Q-9 -14 -3 -13Z','#ffb9cf','#ae4779');
+      orgLijn('M-10 -6 Q-9 -10 -4 -9 Q0 -8 -2 -5 M3 -10 Q7 -11 9 -7 M-11 0 Q-8 -3 -5 -1 Q-3 1 -4 5 M0 -2 Q4 -7 8 -4 Q12 -3 11 1 M1 5 Q4 2 7 5 M9 7 Q13 5 13 3','#863650',1.45);
+      orgLijn('M-11 -7 Q-8 -11 -5 -10 M3 -12 Q7 -13 9 -10','#ffdce4',1.3);
+    } else if(t==='N') {
+      for(const side of [-1,1]){
+        g.save();g.scale(side,1);
+        orgVorm('M7 -13 C14 -14 17 -8 16 -1 C16 8 11 13 7 11 C3 10 2 6 6 3 C9 1 9 -1 6 -3 C1 -6 3 -12 7 -13Z','#f47d6d','#983242');
+        orgLijn('M11 -10 Q15 -8 14 -3','#ffc4a0',1.35);
+        orgLijn('M6 4 Q3 7 3 11 L3 15','#ffc07d',1.65);
+      g.restore();}
+    } else if(t==='S') {
+      g.rotate(-0.49);
+      orgVorm('M-15 -4 L-9 -4 C-3 -11 4 -11 10 -5 L16 -4 L16 4 L10 5 C4 11 -3 11 -9 4 L-15 4Z','#ffd4ad','#bf6762');
+      orgVorm('M-10 0 C-5 -11 5 -11 11 0 C5 10 -5 10 -10 0Z','#fa897d','#a3284a');
+      orgLijn('M-7 0 Q0 -5 7 -1 M-4 4 Q2 5 6 2 M-4 -5 Q1 -7 5 -4','#ffb8a0',1.25);
+    } else if(t==='D') {
+      orgVorm('M-13 9 L-14 -7 Q-14 -13 -8 -13 L9 -13 Q14 -13 14 -7 L14 4 Q15 10 8 12 L3 16 L0 13 L3 8 Q4 6 9 5 L9 -7 L-9 -7 L-8 9Z','#ffb37d','#b45455');
+      orgLijn('M-6 -4 L4 -4 Q8 -4 6 -1 L-3 -1 Q-7 -1 -6 2 L4 2 Q7 2 5 5 L-3 5 Q-7 5 -5 8 L0 8','#ffd6b1',2.2);
+      orgLijn('M-11 -8 L-10 -4 M-11 0 L-10 4 M-5 -9 L-4 -12 M1 -9 L2 -12 M7 -9 L8 -12 M11 -4 L14 -3 M11 2 L14 3','#a9474d',1.1);
+    }
+    g.restore();return true;
+  }
+  function tekenLongen(x,y) {
+    if(M.isRetro()) return false;
+    for(const side of [-1,1]){
+      g.save();g.translate(x+side*32,y);g.scale(side,1);
+      orgVorm('M-14 -26 C-8 -35 2 -32 10 -20 C17 -9 24 11 24 20 C22 31 0 34 -13 27 Q-22 23 -19 13 L-13 2 Q-13 -2 -18 -6 Q-19 -16 -14 -26Z','#f498a2','#994773','#532641',2);
+      orgLijn('M-19 -7 Q-9 -9 -4 -2 Q5 1 12 13 M-5 -2 Q-3 -10 4 -14 M2 3 Q-3 9 1 18 M8 8 L17 8','#ffd3a6',2.6);
+      orgLijn('M-12 -22 Q-6 -28 0 -21 M-13 22 Q1 26 12 20','#ffb4bc',1.9);
+      g.restore();
+    }
+    return true;
+  }
+  function tekenHartModern(x,y) {
+    if(M.isRetro()) return false;
+    g.save();g.translate(x,y);
+    orgVorm('M-7 -17 Q-13 -29 -6 -32 Q0 -33 2 -24 Q11 -32 17 -26 L15 -18 Q27 -13 27 1 C26 15 16 24 7 30 Q3 32 0 30 C-8 25 -17 17 -22 8 Q-33 -10 -18 -19 Q-11 -23 -7 -17Z','#ff9285','#a52342','#410c2a',2);
+    g.save();g.beginPath();g.rect(-35,-36,35,72);g.clip();
+    orgVorm('M-7 -17 Q-13 -29 -6 -32 Q0 -33 2 -24 Q11 -32 17 -26 L15 -18 Q27 -13 27 1 C26 15 16 24 7 30 Q3 32 0 30 C-8 25 -17 17 -22 8 Q-33 -10 -18 -19 Q-11 -23 -7 -17Z','#c57bc3','#683260','#410c2a',2);
+    g.restore();
+    orgLijn('M0 -21 Q-4 -14 -2 -5 Q1 8 1 26','#58213b',2.1);
+    orgLijn('M-18 -14 Q-11 -19 -8 -13 M-15 -3 Q-12 8 -4 14','#e9a1d6',1.6);
+    orgLijn('M14 -14 Q23 -8 21 -1 M15 -6 Q14 6 10 12 L5 17 M11 9 L17 7','#ffc0a8',1.6);
+    g.restore();return true;
+  }
   const RUSTIG_BEELD = SH.minderBeweging();
   const OPSLAG = 'bloedbaanpac_voortgang';
   const vg = Object.assign({ level: 0, open: 1, sterren: {}, rustig: false }, SH.lees(OPSLAG, {}));
@@ -17,20 +94,51 @@
   /* # wand · . voedingsstof · o witte bloedcel (power-up) · L longen · r rechterhart (start) · l linkerhart
      G huis van de bacteriën · B hersenen · N nieren · S spieren · D darmen.
      Het hart is van voren getekend: het rechterhart staat links in beeld. Het tussenschot (#) scheidt de helften. */
-  const KAART = [
-    '#####################',
-    '#B.......#L#.......N#',
-    '#.##.###.#L#.###.##.#',
-    '#o##.###.....###.##o#',
-    '#....#...###...#....#',
-    '####.#.##GGG##.#.####',
-    '    .............    ',
-    '####.#.#######.#.####',
-    '#........r#l........#',
-    '#o##.###.###.###.##o#',
-    '#S.................D#',
-    '#####################'
+  const KAARTEN = [
+    [
+      '#####################',
+      '#B.......#L#.......N#',
+      '#.###.##.#L#.##.###.#',
+      '#o#...............#o#',
+      '#...#####.#.#####...#',
+      '###.....#GGG#.....###',
+      '#...###.......###...#',
+      '#.###...##.##...###.#',
+      '#........r#l........#',
+      '#o###.###.#.###.###o#',
+      '#S.................D#',
+      '#####################'
+    ],
+    [
+      '#####################',
+      '#B.......#L#.......N#',
+      '#.######.#L#.######.#',
+      '#.###...........###.#',
+      '#.....#########.....#',
+      '#o###.###GGG###.###o#',
+      '#.###...........###.#',
+      '#.....#########.....#',
+      '#.###....r#l....###.#',
+      '#.###.###.#.###.###.#',
+      '#S.................D#',
+      '#####################'
+    ],
+    [
+      '#####################',
+      '#B.......#L#.......N#',
+      '#.####.#.#L#.#.####.#',
+      '#o#....#.....#....#o#',
+      '#...#..##.#.##..#...#',
+      '###.#..##GGG##..#.###',
+      '    #...........#    ',
+      '#.#.#.##.###.##.#.#.#',
+      '#.#......r#l......#.#',
+      '#o###.##.###.##.###o#',
+      '#S.................D#',
+      '#####################'
+    ]
   ];
+  let KAART = KAARTEN[0];
   const KOL = KAART[0].length, RIJ = KAART.length;
   const ORGANEN = {
     B: { naam: 'hersenen', kleur: '#f5a3c7', weetje: 'De hersenen gebruiken veel zuurstof: ongeveer een vijfde van alles wat je inademt.' },
@@ -59,6 +167,7 @@
   let S = null, fase = 'menu';
 
   function nieuwLevel(i) {
+    KAART = KAARTEN[i];
     const L = LEVELS[i], stippen = new Set(), witte = new Set();
     let start = null; const huis = [];
     KAART.forEach((r, y) => [...r].forEach((t, x) => {
@@ -293,16 +402,17 @@
     KAART.forEach((r, y) => [...r].forEach((t, x) => {
       if (t === 'L' && y === 1) {
         M.gloed(g, px(x), py(y) + 18, 70, '#7fb8ff', 0.35);
-        g.fillStyle = M.isRetro() ? '#7fb8ff' : 'rgba(127,184,255,.85)'; g.beginPath(); g.ellipse(px(x) - 34, py(y) + 18, 22, 32, 0.2, 0, 7); g.ellipse(px(x) + 34, py(y) + 18, 22, 32, -0.2, 0, 7); g.fill();
+        if (!tekenLongen(px(x), py(y)+18)) { g.fillStyle = M.isRetro() ? '#7fb8ff' : 'rgba(127,184,255,.85)'; g.beginPath(); g.ellipse(px(x) - 34, py(y) + 18, 22, 32, 0.2, 0, 7); g.ellipse(px(x) + 34, py(y) + 18, 22, 32, -0.2, 0, 7); g.fill(); }
         label('longen', px(x), py(y) - 26, '#bfe0ff');
       }
       if (t === 'L') for (let k = 0; k < 3; k++) M.bol(g, px(x) - 8 + k * 8, py(y) + (RUSTIG_BEELD ? 0 : Math.sin(S.t * 3 + k) * 5), 4, '#a0d2ff');
       if (ORGANEN[t]) {
         const O = ORGANEN[t];
         M.gloed(g, px(x), py(y), 30, O.kleur, 0.4);
-        M.blok(g, px(x) - 17, py(y) - 17, 34, 34, O.kleur, 9);
-        label(O.naam, px(x) + (x < 10 ? 34 : -34), py(y) + (y < 6 ? -24 : 34), '#fff');
-        if (t === S.orgaan) {
+        const nieuwOrgaan = tekenOrgaan(t, px(x), py(y));
+        if (!nieuwOrgaan) M.blok(g, px(x) - 17, py(y) - 17, 34, 34, O.kleur, 9);
+        label(O.naam + (nieuwOrgaan && isDoel(t) ? ' · O₂?' : ''), px(x) + (x < 10 ? 34 : -34), py(y) + (y < 6 ? -24 : 34), '#fff');
+        if (!nieuwOrgaan && t === S.orgaan) {
           const knip = RUSTIG_BEELD ? 1 : 0.7 + 0.3 * Math.sin(S.t * 4);
           g.globalAlpha = knip; g.font = '700 15px "Atkinson Hyperlegible", sans-serif'; g.lineWidth = 4; g.strokeStyle = 'rgba(7,6,15,.9)';
           g.strokeText('O₂?', px(x), py(y) + 5); g.fillStyle = '#ffe14d'; g.fillText('O₂?', px(x), py(y) + 5); g.globalAlpha = 1;
@@ -317,7 +427,8 @@
     for (const b of S.bact) {
       const X = px(b.fx), Y = py(b.fy), kl = S.bang > 0 ? '#4b6bff' : b.kleur;
       M.gloed(g, X, Y, 26, kl, 0.35);
-      M.blok(g, X - 15, Y - 10, 30, 20, kl, 10);
+      const proefB = tekenCel('b', X, Y, 30, 24, S.bang > 0 ? {filter:'grayscale(1) sepia(1) hue-rotate(174deg) saturate(4)'} : null);
+      if (!proefB) M.blok(g, X - 15, Y - 10, 30, 20, kl, 10);
       g.strokeStyle = S.bang > 0 ? '#a9b8ff' : '#2f6b3a'; g.lineWidth = 2;
       for (let k = -1; k <= 1; k++) { g.beginPath(); g.moveTo(X + k * 8, Y + 10); g.lineTo(X + k * 8 + (RUSTIG_BEELD ? 0 : Math.sin(S.t * 8 + k) * 3), Y + 17); g.stroke(); }
       g.fillStyle = '#fff'; g.beginPath(); g.arc(X - 5, Y - 2, 4, 0, 7); g.arc(X + 5, Y - 2, 4, 0, 7); g.fill();
@@ -330,8 +441,10 @@
     const p = S.p, X = px(p.fx), Y = py(p.fy), rijk = S.rijk;
     const kern = rijk ? '#ff2d3d' : '#6b1f4a';
     M.gloed(g, X, Y, 34, kern, rijk ? 0.7 : 0.4);
-    M.bol(g, X, Y, 15, kern);
-    g.fillStyle = rijk ? 'rgba(255,150,155,.75)' : 'rgba(150,70,110,.75)'; g.beginPath(); g.arc(X, Y, 6.5, 0, 7); g.fill();
+    if (!tekenCel('r', X, Y, 30, 27, rijk ? null : {filter:'brightness(.67) saturate(.79) hue-rotate(-16deg)'})) {
+      M.bol(g, X, Y, 15, kern);
+      g.fillStyle = rijk ? 'rgba(255,150,155,.75)' : 'rgba(150,70,110,.75)'; g.beginPath(); g.arc(X, Y, 6.5, 0, 7); g.fill();
+    }
     g.strokeStyle = '#fff'; g.lineWidth = 2; g.beginPath(); g.arc(X, Y, 18, 0, 7); g.stroke();
     if (rijk) for (let k = 0; k < 4; k++) M.bol(g, X - 15 + k * 10, Y - 25, 4, '#bfe0ff');   // vier O₂ per hemoglobine
     // teksten
@@ -354,17 +467,19 @@
   function tekenHart() {
     // Het hart van voren gezien: rechterhart links in beeld (zuurstofarm), linkerhart rechts (zuurstofrijk).
     const x = px(10), y = py(8) + 4, r = 30;
-    for (const [kant, kleur] of [[-1, '#7a2050'], [1, '#d81e3a']]) {
+    if (!tekenHartModern(x,y)) { for (const [kant, kleur] of [[-1, '#7a2050'], [1, '#d81e3a']]) {
       g.save(); g.beginPath(); g.rect(kant < 0 ? x - 60 : x, y - 50, 60, 100); g.clip();
       M.gloed(g, x + kant * 20, y, 50, kleur, 0.4);
       g.fillStyle = kleur; hart(x, y, r);
       g.restore();
     }
     g.strokeStyle = '#1a0710'; g.lineWidth = 4; g.beginPath(); g.moveTo(x, y - r * 0.5); g.lineTo(x, y + r - 2); g.stroke();
+    }
     label('rechterhart', px(9) - 12, py(9) + 6, '#d9a3ff');
     label('linkerhart', px(11) + 12, py(9) + 6, '#ffb3c0');
   }
   function witteCel(X, Y, r) {
+    if (tekenCel('w', X, Y, r*2, r*2)) return;
     M.bol(g, X, Y, r, '#eef0ff');
     g.fillStyle = '#8f84d6'; g.beginPath(); g.arc(X - r * 0.25, Y - r * 0.1, r * 0.35, 0, 7); g.arc(X + r * 0.2, Y + r * 0.15, r * 0.3, 0, 7); g.fill();
   }
