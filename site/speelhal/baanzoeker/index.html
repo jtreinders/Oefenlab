@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b0b1c">
+<title>Baanzoeker | Speelhal</title>
+<link rel="stylesheet" href="stijl.css">
+<script type="module" src="spel.js"></script>
+</head>
+<body>
+<main>
+<a class="hal-link" href="../">← Terug naar de Speelhal</a>
+<header class="kop"><div><p class="eyebrow">Oefenlab / Speelhal</p><h1>Baanzoeker</h1></div><div class="emblem" aria-hidden="true">◈</div></header>
+<p class="intro">Stuur een onderzoekssonde langs planeten. De zwaartekracht doet het bochtenwerk.</p>
+<nav class="levels" aria-label="Spelvorm">
+ <label for="missiekeuze">Kies missie<select id="missiekeuze"></select></label>
+ <button type="button" class="level" id="dag">Dagbaan</button>
+ <button type="button" class="level" id="lot">Willekeurige baan</button>
+ <a class="duellink" href="duel.html">Twee spelers ↗</a>
+</nav>
+<section class="game" aria-labelledby="missie">
+ <div class="balk">
+  <div><p class="eyebrow">Missie <span id="missienr"></span></p><h2 id="missie"></h2></div>
+  <div class="stat"><strong id="scans">0 / 1</strong><span>SCANS</span></div>
+  <div class="stat"><strong id="pogingen">0</strong><span>POGINGEN</span></div>
+ </div>
+ <div class="radar"><canvas id="kaart" width="720" height="440" aria-label="Speelveld met sonde, planeten, scanringen en ruimtestation. Gebruik de koers- en snelheidknoppen onder de kaart als alternatief voor slepen." tabindex="0"></canvas></div>
+ <div class="legenda"><span><i class="ring"></i> Scanring</span><span><i class="doel"></i> Station</span><span><i class="lijn"></i> Verwachte baan</span></div>
+ <div class="paneel">
+  <p id="route"></p>
+  <p id="status" role="status" aria-live="polite"></p>
+  <div class="knoppen">
+    <button id="lanceer" class="primary" type="button">Lanceer</button>
+    <button id="herstart" type="button">Opnieuw richten</button>
+    <button id="beste" type="button" hidden>Bekijk beste vlucht</button>
+    <button id="volgende" class="primary" type="button" hidden>Volgende missie</button>
+  </div>
+  <div class="instellen">
+   <fieldset><legend>Koers</legend><div class="stappen"><button type="button" data-angle="-1" aria-label="Draai één graad tegen de klok in">−</button><output id="hoek">0°</output><button type="button" data-angle="1" aria-label="Draai één graad met de klok mee">+</button></div></fieldset>
+   <fieldset><legend>Startsnelheid</legend><div class="stappen"><button type="button" data-speed="-2" aria-label="Verlaag de startsnelheid">−</button><output id="snelheid">0</output><button type="button" data-speed="2" aria-label="Verhoog de startsnelheid">+</button></div></fieldset>
+  </div>
+  <div class="hulp"><label><input id="voorbeeld" type="checkbox" checked> Baan tonen</label><button id="hint" type="button">Toon voorbeeldkoers</button></div>
+ </div>
+</section>
+<details><summary>Bediening &amp; natuurkunde</summary><p>Sleep vanaf de sonde in de gewenste vliegrichting. Hoe verder je sleept, hoe groter de startsnelheid. Tik daarna op Lanceer. Op de kaart kun je ook de pijltjestoetsen gebruiken: links/rechts verandert de hoek, boven/onder de snelheid. Spatie lanceert, R stopt de poging.</p><p>Het spel berekent de aantrekkingskracht van elke planeet. Dichtbij verandert de koers sterker. De hemellichamen staan stil. Bij gelijke massa en afstand trekt een compacte ster niet sterker dan een planeet. Je kunt er in dit spel dichter langs. Ze veranderen de richting, maar geven geen blijvende extra snelheid. Bij een retourmissie lanceer je na het koppelen opnieuw. Het zwarte gat gebruikt buiten de zwarte schijf hetzelfde vereenvoudigde zwaartekrachtmodel; we tekenen geen relativistische effecten. De afstanden en snelheden zijn spel-eenheden, geen echte kilometers.</p></details>
+</main>
+</body></html>
