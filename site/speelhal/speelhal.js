@@ -117,11 +117,24 @@
 
   /* Grootte van het speelveld. Liggend op een telefoon (lage hoogte): veld links zo groot mogelijk,
      uitleg in een kolom rechts (breedte --zij), knoppen over de onderkant van het veld. */
+  /* Liggend op een telefoon: de knoppen onderin de kolom rechts, onder de uitleg, in plaats van over het speelveld.
+     Zo blijft het hele veld zichtbaar en zit de duim rechts op de knoppen. (Was eerst alleen zo bij Breukenbouwer.) */
+  const KNOP_STIJL = { left: 'auto', right: '0', width: 'var(--zij, 170px)', gap: '4px', padding: '6px', background: '#07060f', borderLeft: '1px solid #3a3160' };
+  function knoppenRechts(bed, info, aan) {
+    if (!bed) return;
+    for (const k in KNOP_STIJL) bed.style[k] = aan ? KNOP_STIJL[k] : '';
+    // twee knoppen naast elkaar (smal), zodat er boven de knoppen ruimte blijft voor de uitleg
+    [...bed.children].forEach(el => { if (el.tagName !== 'BUTTON') return; el.style.flex = aan ? '1 1 calc(50% - 2px)' : ''; el.style.minWidth = aan ? '0' : ''; el.style.paddingLeft = el.style.paddingRight = aan ? '4px' : ''; el.style.fontSize = '';
+      if (aan && el.textContent.trim().length > 5) el.style.fontSize = /Press Start/.test(getComputedStyle(el).fontFamily) ? '9px' : '13px'; });
+    if (info && info.style) info.style.paddingBottom = aan ? (bed.offsetHeight + 8) + 'px' : '';
+  }
   function pasAan(c, W, H, info, bed) {
     laatste = [c, W, H, info, bed]; volKnop(bed);
     const de = document.documentElement, vw = de.clientWidth || innerWidth, vh = de.clientHeight || innerHeight;
     let cw, ch;
     document.body.classList.remove('zijknop');
+    const liggend = !document.body.classList.contains('vol') && !window.Speelhal.staand && window.matchMedia && matchMedia('(max-height: 500px)').matches;
+    knoppenRechts(bed, info, liggend);
     if (document.body.classList.contains('vol')) {
       de.style.setProperty('--zij', '0px'); de.style.setProperty('--veldtop', '0px');
       const s = Math.min(vw / W, vh / H); cw = W * s; ch = H * s;
