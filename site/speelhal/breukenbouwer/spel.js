@@ -228,12 +228,54 @@
     g.fillText(s, cx, cy + 1);
     return g.measureText(s).width;
   }
+  // Render only: dimensions and all group/landing tests remain untouched.
+  function bouwProef() { return !M.isRetro(); }
+  function bouwBlok(b, x,y,w,h,kl) {
+    if (w < 4 || h < 4) return;
+    g.save();
+    const rad=Math.min(4, (w-2)/2, (h-2)/2);
+    const v=g.createLinearGradient(0,y,0,y+h);
+    v.addColorStop(0,M.mix(kl,.24));v.addColorStop(.24,kl);
+    v.addColorStop(.80,M.mix(kl,-.06));v.addColorStop(1,M.mix(kl,-.40));
+    g.fillStyle=v;g.strokeStyle=M.mix(kl,-.52);g.lineWidth=1;
+    g.beginPath();g.roundRect(x+1,y+1,w-2,h-2,rad);g.fill();g.stroke();
+    if(h>=14 && w>=15) {
+      // Highlights are inset. Nothing protrudes beyond the measured block width.
+      g.beginPath();g.moveTo(x+4,y+h-5);g.lineTo(x+4,y+4);g.lineTo(x+w-4,y+4);
+      g.strokeStyle='rgba(255,255,255,.55)';g.lineWidth=1.35;g.stroke();
+      g.beginPath();g.moveTo(x+4,y+h-4);g.lineTo(x+w-4,y+h-4);g.lineTo(x+w-4,y+5);
+      g.strokeStyle='rgba(5,9,24,.29)';g.lineWidth=1.4;g.stroke();
+    }
+    const px=Math.min(21,Math.floor(h*.55),b.vorm==='b'?Math.floor((w-6)*.92):99);
+    if(px>=9) label(b,x+w/2,y+h/2,w-8,px,'#090d24');
+    g.restore();
+  }
+  function bouwBord() {
+    const frame=g.createLinearGradient(0,BY-9,0,BY+BH+10);
+    frame.addColorStop(0,'#506389');frame.addColorStop(.22,'#1c2948');frame.addColorStop(1,'#3b5277');
+    g.fillStyle=frame;g.beginPath();g.roundRect(BX-8,BY-8,BW+16,BH+16,12);g.fill();
+    g.fillStyle='#111f38';g.fillRect(BX,BY,BW,BH);
+    for(let i=0;i<RIJEN;i++){
+      const y=BY+i*RH;
+      g.fillStyle=i%2?'#101e38':'#12223e';g.fillRect(BX,y,BW,RH);
+    }
+    g.fillStyle='#060b1480';g.fillRect(BX,BY,BW,3);g.fillRect(BX,BY,3,BH);
+    g.strokeStyle='#7793bd88';g.lineWidth=1;g.strokeRect(BX-.5,BY-.5,BW+1,BH+1);
+    g.strokeStyle='#a1bedb50';g.beginPath();g.moveTo(BX-5,BY+BH+4);g.lineTo(BX+BW+5,BY+BH+4);g.stroke();
+  }
+  function bouwLiniaal(ly){
+    g.fillStyle='#1b2944';g.beginPath();g.roundRect(BX-7,ly-3,BW+14,31,5);g.fill();
+    g.strokeStyle='#647cab88';g.lineWidth=1;g.stroke();
+  }
+
   function tekenBlok(b, x, y, w, h, extra) {
     const kl = kleur(b);
     if (extra && extra.gloed) M.gloed(g, x + w / 2, y + h / 2, Math.max(w, h) * 0.9, kl, extra.gloed);
-    M.blok(g, x + 1, y + 1, w - 2, h - 2, kl, 7);
-    if (extra && extra.rand) { g.strokeStyle = extra.rand; g.lineWidth = 3; g.beginPath(); g.roundRect(x + 1, y + 1, w - 2, h - 2, 7); g.stroke(); }
-    label(b, x + w / 2, y + h / 2, w - 8, 18, '#0a0820');
+    const bouw=bouwProef();
+    if(bouw) bouwBlok(b,x,y,w,h,kl);
+    else M.blok(g, x + 1, y + 1, w - 2, h - 2, kl, 7);
+    if ((!bouw || (w>=4 && h>=4)) && extra && extra.rand) { g.strokeStyle = extra.rand; g.lineWidth = 3; g.beginPath(); g.roundRect(x + 1, y + 1, w - 2, h - 2, 7); g.stroke(); }
+    if(!bouw) label(b, x + w / 2, y + h / 2, w - 8, 18, '#0a0820');
   }
   /* Som met gestapelde breuken, gecentreerd rond cx. */
   function tekenSom(lijst, cx, cy, px) {
@@ -257,19 +299,23 @@
     g.save(); schud.toepassen(g, dt || 0);
     M.achtergrond(g, W, H, S.t, '#0b0f2a', '#05030f', '#3ee8ff');
     // bord
+    const bouw=bouwProef();
+    if(bouw) bouwBord(); else {
     g.fillStyle = M.isRetro() ? '#1d2b53' : 'rgba(10,12,38,.88)'; g.beginPath(); g.roundRect(BX - 6, BY - 6, BW + 12, BH + 12, 10); g.fill();
     g.strokeStyle = 'rgba(62,232,255,.55)'; g.lineWidth = 2; g.stroke();
-    g.strokeStyle = 'rgba(185,195,221,.08)'; g.lineWidth = 1;
+    }
+    g.strokeStyle = bouw ? '#9eb6df28' : 'rgba(185,195,221,.08)'; g.lineWidth = 1;
     for (let r = 1; r < RIJEN; r++) { g.beginPath(); g.moveTo(BX, BY + r * RH + 0.5); g.lineTo(BX + BW, BY + r * RH + 0.5); g.stroke(); }
     // lijnen bij elke halve en hele
     for (let k = 1; k < 4; k++) {
       const x = BX + k * BW / 4;
-      g.strokeStyle = k === 2 ? 'rgba(255,225,77,.35)' : 'rgba(185,195,221,.14)'; g.setLineDash(k === 2 ? [] : [6, 6]);
+      g.strokeStyle = k === 2 ? (bouw ? '#ffe14d91' : 'rgba(255,225,77,.35)') : 'rgba(185,195,221,.14)'; g.setLineDash(k === 2 ? [] : [6, 6]);
       g.beginPath(); g.moveTo(x + 0.5, BY); g.lineTo(x + 0.5, BY + BH); g.stroke();
     }
     g.setLineDash([]);
     // liniaal
     const ly = BY + BH + 12;
+    if(bouw) bouwLiniaal(ly);
     g.strokeStyle = '#b9c3dd'; g.lineWidth = 2; g.beginPath(); g.moveTo(BX, ly); g.lineTo(BX + BW, ly); g.stroke();
     const stapU = S.u >= 14 ? 1 : 3;   // bij heel smalle eenheden: streepjes per achtste
     for (let k = 0; k <= 2 * S.N; k += stapU) {
@@ -278,7 +324,7 @@
       g.beginPath(); g.moveTo(x, ly); g.lineTo(x, ly + (heel ? 14 : half ? 10 : 5)); g.stroke();
     }
     g.font = `700 15px ${FONT}`; g.fillStyle = '#ecf3ff'; g.textAlign = 'center'; g.textBaseline = 'top';
-    ['0', '1', '2'].forEach((s, k) => g.fillText(s, Math.min(BX + BW - 6, Math.max(BX + 6, BX + k * BW / 2)), ly + 16));
+    ['0', '1', '2'].forEach((s, k) => {if(bouw) g.fillStyle=k===1?'#ffe14d':'#ecf3ff';g.fillText(s, Math.min(BX + BW - 6, Math.max(BX + 6, BX + k * BW / 2)), ly + 16);});
     g.fillStyle = '#b9c3dd'; g.fillText('½', BX + BW / 4, ly + 16); g.fillText('1½', BX + 3 * BW / 4, ly + 16);
     // blokken
     const wis = S.wis, puls = wis ? 0.5 + 0.5 * Math.sin((wis.t0 - wis.t) * 6) : 0;

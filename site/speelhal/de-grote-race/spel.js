@@ -547,7 +547,63 @@
     for (const [x, y] of [[76, 1100], [1034, 1100]]) for (let i = -2; i <= 2; i++) lijn([[x, y], [x + i * 14, y + 45]], 7 * K, '#de8fa0', DX);
   }
 
+  /* Modern: schematische speelmarkeringen met een donkere contour.
+     De orgaantekening en alle afmetingen van de speelroute blijven dezelfde. */
+  function modernEicel(e, puls) {
+    g.save();
+    const kern = g.createRadialGradient(e.x - 12, e.y - 14, 4, e.x, e.y, 36);
+    kern.addColorStop(0, '#fffce4');
+    kern.addColorStop(0.58, '#ffe8aa');
+    kern.addColorStop(1, '#d99b59');
+    M.gloed(g, e.x, e.y, 75, '#ffcb75', 0.22);
+    g.strokeStyle = '#281c30'; g.lineWidth = 6;
+    g.beginPath(); g.arc(e.x, e.y, 44 + puls, 0, Math.PI * 2); g.stroke();
+    g.strokeStyle = '#ffe1a0'; g.lineWidth = 3; g.stroke();
+    g.fillStyle = kern;
+    g.beginPath(); g.arc(e.x, e.y, 36, 0, Math.PI * 2); g.fill();
+    g.strokeStyle = '#9b5b54'; g.lineWidth = 3; g.stroke();
+    g.fillStyle = '#a45b62';
+    g.beginPath(); g.ellipse(e.x + 6, e.y - 4, 10, 9, -0.3, 0, Math.PI * 2); g.fill();
+    g.fillStyle = '#f8ae91';
+    g.beginPath(); g.arc(e.x + 3, e.y - 6, 3, 0, Math.PI * 2); g.fill();
+    g.restore();
+  }
+
+  function modernVoorwerp(x, y, isFructose) {
+    g.save(); g.translate(x, y);
+    const r = isFructose ? 11 : 14;
+    g.beginPath();
+    for (let i = 0; i < (isFructose ? 6 : 4); i++) {
+      const a = i * Math.PI / (isFructose ? 3 : 2) - Math.PI / 2;
+      if (i) g.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+      else g.moveTo(Math.cos(a) * r, Math.sin(a) * r);
+    }
+    g.closePath();
+    g.strokeStyle = '#160f22'; g.lineWidth = 5; g.stroke();
+    g.fillStyle = isFructose ? '#fff29b' : '#1f4d61'; g.fill();
+    g.strokeStyle = isFructose ? '#c58130' : '#96eced'; g.lineWidth = 2; g.stroke();
+    g.font = 'bold 15px "Share Tech Mono", monospace';
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillStyle = isFructose ? '#452a33' : '#e8ffff';
+    g.fillText(isFructose ? 'F' : '?', 0, 0);
+    g.restore();
+  }
+
+  function modernRacer(x, y, hoek, kleur, t, speler) {
+    g.save(); g.translate(x, y); g.rotate(hoek);
+    g.beginPath(); g.moveTo(-8, 0);
+    for (let i = 1; i <= 10; i++) g.lineTo(-8 - i * 4, Math.sin(t - i * 0.8) * (2 + i * 0.6));
+    g.strokeStyle = '#100a1c'; g.lineWidth = 6; g.lineCap = 'round'; g.stroke();
+    g.strokeStyle = kleur; g.lineWidth = speler ? 3 : 2.5; g.stroke();
+    g.beginPath(); g.ellipse(0, 0, 11, 7.5, 0, 0, Math.PI * 2);
+    g.fillStyle = kleur; g.fill(); g.strokeStyle = '#100a1c'; g.lineWidth = 3; g.stroke();
+    g.beginPath(); g.ellipse(3, -2.5, 4, 1.6, 0, 0, Math.PI * 2);
+    g.fillStyle = '#fff9'; g.fill();
+    g.restore();
+  }
+
   function teken(dtTeken) {
+    const modern = !M.isRetro();
     const ik = S.ik;
     let fx = ik.x, fy = ik.y;
     if (S.lozing) { const r = S.racers.filter(q => !q.af).sort((a, b) => a.rang - b.rang)[0] || ik; fx = r.x; fy = r.y; }
@@ -586,14 +642,17 @@
     });
     if (S.eicel && S.eicelPos) {
       const e = S.eicelPos, puls = RUSTIG_BEELD ? 0 : Math.sin(S.t * 2) * 2;
+      if (modern) modernEicel(e, puls); else {
       M.gloed(g, e.x, e.y, 110, '#ffe9b0', 0.35);
       g.fillStyle = 'rgba(255,240,200,.4)'; g.beginPath(); g.arc(e.x, e.y, 46 + puls, 0, 7); g.fill();
       g.fillStyle = '#fff4d6'; g.beginPath(); g.arc(e.x, e.y, 36, 0, 7); g.fill();
       g.fillStyle = '#e8b04a'; g.beginPath(); g.arc(e.x + 6, e.y - 4, 11, 0, 7); g.fill();
+      }
     }
     g.textAlign = 'center';
-    for (const f of S.fructose) if (f.weg <= 0 && zicht(f)) { g.fillStyle = '#ffd23f'; zeshoek(f.x, f.y, 10); g.fillStyle = '#12040a'; g.font = '700 11px "Share Tech Mono", monospace'; g.fillText('F', f.x, f.y + 4); }
+    for (const f of S.fructose) if (f.weg <= 0 && zicht(f)) { if (modern) { modernVoorwerp(f.x, f.y, true); continue; } g.fillStyle = '#ffd23f'; zeshoek(f.x, f.y, 10); g.fillStyle = '#12040a'; g.font = '700 11px "Share Tech Mono", monospace'; g.fillText('F', f.x, f.y + 4); }
     for (const k of S.kistjes) if (k.weg <= 0 && zicht(k)) {
+      if (modern) { modernVoorwerp(k.x, k.y, false); continue; }
       g.fillStyle = 'rgba(255,225,77,.3)'; g.beginPath(); g.arc(k.x, k.y, 16, 0, 7); g.fill();
       g.strokeStyle = '#ffe14d'; g.lineWidth = 2.5; g.stroke();
       g.fillStyle = '#ffe14d'; g.font = '15px "Press Start 2P", monospace'; g.fillText('?', k.x + 1, k.y + 7);
@@ -620,14 +679,24 @@
       for (let i = 0; i <= 12; i++) { const a = i / 12 * Math.PI * 2, rr = 26 + Math.sin(a * 3 + b.t * 3) * 4; i ? g.lineTo(b.x + Math.cos(a) * rr, b.y + Math.sin(a) * rr) : g.moveTo(b.x + rr, b.y); }
       g.fill(); g.fillStyle = '#9a8fd6'; g.beginPath(); g.arc(b.x - 4, b.y - 2, 9, 0, 7); g.fill();
     }
+    const naamPosities = [{ x: ik.x, y: ik.y - 30 }];
+    const naamRuimte = r => {
+      if (!zicht(r) || (Math.abs(r.x - ik.x) < 70 && Math.abs(r.y - ik.y) < 60) || naamPosities.length >= 3 || naamPosities.some(p => Math.abs(r.x - p.x) < 112 && Math.abs(r.y - 23 - p.y) < 24)) return false;
+      naamPosities.push({ x: r.x, y: r.y - 23 });
+      return true;
+    };
     for (const r of S.racers) {
       if (r.af) continue;
       if (r.mens) M.gloed(g, r.x, r.y, inst.stand === 'moeilijk' ? 70 : 46, inst.stand === 'moeilijk' ? '#ffe14d' : '#ffffff', inst.stand === 'moeilijk' ? 0.55 : 0.3);
       if (r.mens && r.onkw > 0 && !RUSTIG_BEELD && ((r.onkw * 8) | 0) % 2) g.globalAlpha = 0.5;
-      tekenZaadcel(r.x, r.y, r.hoek, r.kleur, 1, S.t * (6 + r.v / 30) + r.id, true);
+      const golf = S.t * (6 + r.v / 30) + r.id;
+      if (modern) modernRacer(r.x, r.y, r.hoek, r.kleur, golf, r.mens);
+      else tekenZaadcel(r.x, r.y, r.hoek, r.kleur, 1, golf, true);
       g.globalAlpha = 1;
       if (r.mens) {
-        g.strokeStyle = inst.stand === 'moeilijk' ? '#ffe14d' : '#fff'; g.lineWidth = 2; g.beginPath(); g.arc(r.x, r.y, 26, 0, 7); g.stroke();
+        g.beginPath(); g.arc(r.x, r.y, 26, 0, 7);
+        if (modern) { g.strokeStyle = '#1c1431'; g.lineWidth = 7; g.stroke(); }
+        g.strokeStyle = inst.stand === 'moeilijk' ? '#ffe14d' : '#fff'; g.lineWidth = modern ? 3 : 2; g.stroke();
         if (!S.intro) {   // pijltje boven jouw zaadcel
           const py = r.y - 40 - (RUSTIG_BEELD ? 0 : Math.sin(S.t * 3) * 3);
           g.fillStyle = '#ffe14d'; g.strokeStyle = '#07060f'; g.lineWidth = 2;
@@ -638,7 +707,7 @@
           g.strokeStyle = r.kramp > 0 ? '#ff4a4a' : goed ? '#18c45a' : 'rgba(255,255,255,.4)'; g.lineWidth = 4;
           g.beginPath(); g.arc(r.x, r.y, 32, -Math.PI / 2, -Math.PI / 2 + Math.min(1, dt / 0.62) * Math.PI * 2); g.stroke();
         }
-      } else if (!S.lozing) { g.font = '700 13px "Share Tech Mono", monospace'; g.lineWidth = 4; g.strokeStyle = 'rgba(0,0,0,.6)'; g.strokeText(r.naam, r.x, r.y - 20); g.fillStyle = r.kleur; g.fillText(r.naam, r.x, r.y - 20); }
+      } else if (!S.lozing && (!modern || naamRuimte(r))) { g.font = '700 13px "Share Tech Mono", monospace'; g.lineWidth = 4; g.strokeStyle = 'rgba(0,0,0,.6)'; g.strokeText(r.naam, r.x, r.y - 20); g.fillStyle = r.kleur; g.fillText(r.naam, r.x, r.y - 20); }
     }
     if (S.methode === 'condoom' && S.lozing) tekenCondoom(true);
     if (S.methode === 'vrouwencondoom') tekenVrouwencondoom(true);

@@ -359,8 +359,54 @@
     while (p > 10 && g.measureText(t).width > max) { p--; g.font = `${gewicht} ${p}px ${FONT}`; }
     return p;
   }
+  // De Modern-tekenlaag gebruikt de bestaande spelcoördinaten.
+  function modernInvaller(v, kleur) {
+    const { x, y } = v, { bw, bh } = lay;
+    g.save();
+    g.translate(x, y);
+    const romp = new Path2D();
+    romp.moveTo(6, 1); romp.lineTo(bw - 6, 1); romp.lineTo(bw - 1, 7);
+    romp.lineTo(bw - 1, bh - 8); romp.lineTo(bw - 8, bh - 1);
+    romp.lineTo(8, bh - 1); romp.lineTo(1, bh - 8); romp.lineTo(1, 7); romp.closePath();
+    g.fillStyle = '#090f22'; g.fill(romp);
+    g.strokeStyle = v.doel ? '#fff' : kleur; g.lineWidth = v.doel ? 2.5 : 1.6; g.stroke(romp);
+    g.fillStyle = '#1c2844'; g.fillRect(4, 5, bw - 8, 18);
+    g.fillStyle = '#0c162b'; g.fillRect(4, 24, bw - 8, bh - 29);
+    g.strokeStyle = '#fff2'; g.lineWidth = 1;
+    g.beginPath(); g.moveTo(8, 23.5); g.lineTo(bw - 8, 23.5); g.stroke();
+    // Twee diagonaal geplaatste lichten om het geselecteerde schip zonder kleur te herkennen.
+    g.fillStyle = v.doel ? '#fff' : kleur;
+    for (const z of [8, bw - 15]) {
+      g.fillRect(z, 8, 7, v.doel ? 4 : 2);
+      g.fillRect(z + 2, bh - 6, 3, 2);
+    }
+    g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+    pasTekst(v.it.o, bw - 36, 16, 700); g.fillStyle = '#d9e7ff'; g.fillText(v.it.o, bw / 2, 19);
+    pasTekst(v.it.w, bw - 16, 22, 700); g.fillStyle = '#fff'; g.fillText(v.it.w, bw / 2, 42);
+    g.restore();
+  }
+
+  function modernSector() {
+    const bg = g.createLinearGradient(0, 0, 0, H);
+    bg.addColorStop(0, '#111834'); bg.addColorStop(.56, '#080d1e'); bg.addColorStop(1, '#101e32');
+    g.fillStyle = bg; g.fillRect(0, 0, W, H);
+    g.fillStyle = '#c9e6ff55';
+    for (let i = 0; i < (lay.smal ? 22 : 43); i++) {
+      const px = (271 + i * 143) % W, py = 60 + (i * 43 + i * i * 9) % (H - 136);
+      g.fillRect(px, py, i % 7 === 0 ? 2 : 1, i % 7 === 0 ? 2 : 1);
+    }
+    g.strokeStyle = '#b2bdff35'; g.lineWidth = 1;
+    g.beginPath(); g.moveTo(8, 60.5); g.lineTo(W - 8, 60.5); g.stroke();
+    // De bestaande grens ligt nog steeds op lay.grond, niet op het dek.
+    g.fillStyle = '#1b2941'; g.fillRect(0, lay.grond + 13, W, H - lay.grond - 13);
+    g.fillStyle = '#0d162a'; g.fillRect(0, lay.grond + 18, W, H - lay.grond - 18);
+    g.fillStyle = '#ced9fc29';
+    for (let x = 10; x < W; x += 34) g.fillRect(x, H - 11, 19, 3);
+  }
+
   function invaller(v) {
     const kl = RIJKLEUR[v.r % 4], x = v.x, y = v.y, bw = lay.bw, bh = lay.bh, retro = M.isRetro();
+    if (!retro) return modernInvaller(v, kl);
     M.gloed(g, x + bw / 2, y + bh / 2, bw * 0.62, kl, v.doel ? 0.35 : 0.16);
     // pootjes en voelsprieten (wisselen 2× per seconde, niet bij minder beweging)
     const stand = zacht() ? 0 : Math.floor(S.t * 2) % 2;
@@ -416,18 +462,25 @@
   function teken(dt) {
     g.setTransform(1, 0, 0, 1, 0, 0);
     g.save(); schud.toepassen(g, dt || 0);
-    M.achtergrond(g, W, H, S.t, '#0b0820', '#04030c', '#3ee8ff');
+    const modern = !M.isRetro();
+    if (modern) modernSector();
+    else M.achtergrond(g, W, H, S.t, '#0b0820', '#04030c', '#3ee8ff');
     // grond
     const grond = new Path2D(); grond.moveTo(8, H - 6); grond.lineTo(W - 8, H - 6);
     M.neon(g, grond, '#5dff8f', 2);
     const gl = new Path2D(); gl.moveTo(8, lay.grond); gl.lineTo(W - 8, lay.grond);
-    g.save(); g.setLineDash([6, 10]); g.strokeStyle = 'rgba(255,90,90,.45)'; g.lineWidth = 1; g.stroke(gl); g.restore();
+    g.save(); g.setLineDash([6, 10]); g.strokeStyle = modern ? '#ff8b89' : 'rgba(255,90,90,.45)'; g.lineWidth = modern ? 1.5 : 1; g.stroke(gl); g.restore();
     // schilden
     for (const s of S.schilden) for (let r = 0; r < s.rijen; r++) for (let k = 0; k < s.kol; k++) {
       if (!s.cellen[r * s.kol + k]) continue;
-      g.fillStyle = M.isRetro() ? '#00e436' : '#3fdc7a'; g.fillRect(s.x + k * s.cel, s.y + r * s.cel, s.cel - 1, s.cel - 1);
+      const x = s.x + k * s.cel, y = s.y + r * s.cel, d = s.cel - 1;
+      g.fillStyle = modern ? '#247b64' : '#00e436'; g.fillRect(x, y, d, d);
+      if (modern) {
+        g.fillStyle = '#83e7b5'; g.fillRect(x, y, d, 1);
+        g.fillStyle = '#144437'; g.fillRect(x + d - 1, y + 1, 1, d - 1);
+      }
     }
-    for (const s of S.schilden) M.gloed(g, s.x + s.kol * s.cel / 2, s.y + 16, s.kol * s.cel * 0.6, '#5dff8f', 0.12);
+    for (const s of S.schilden) M.gloed(g, s.x + s.kol * s.cel / 2, s.y + 16, s.kol * s.cel * 0.6, '#5dff8f', modern ? 0.06 : 0.12);
     // invallers
     const lev = levend();
     lev.forEach(invaller);
@@ -458,7 +511,7 @@
       M.gloed(g, W / 2, by - 8, 160, '#ffe14d', 0.18);
       if (S.banner.sub) { const px = pasTekst(S.banner.sub, W - 30, 18, 700); g.strokeText(S.banner.sub, W / 2, by + px + 14); g.fillStyle = '#ecf3ff'; g.fillText(S.banner.sub, W / 2, by + px + 14); }
     }
-    M.vignet(g, W, H, 0.45);
+    M.vignet(g, W, H, modern ? 0.23 : 0.45);
     g.restore();
     if (S.flits > 0) { g.fillStyle = `rgba(255,60,60,${S.flits * 0.5})`; g.fillRect(0, 0, W, H); }
     // balk

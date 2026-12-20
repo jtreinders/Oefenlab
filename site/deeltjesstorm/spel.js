@@ -439,23 +439,29 @@ function tile(g, x, y, soort, t) {
   g.font = `600 7px ${FONT}`; g.textAlign = 'left'; g.fillText(d.nr, -s / 2 + 3, -s / 2 + 6);
   g.restore();
 }
+// These badges distinguish the two game colours, not chemical charges.
+function helderSchot(g,x,y,pol) {
+  const kl=polCol(pol);
+  glow(g,x,y,10,kl,.48);
+  g.save();
+  g.fillStyle='#fff4eb'; vorm(g,x,y,5.4,pol);
+  g.fillStyle=kl; vorm(g,x,y,3.8,pol);
+  g.restore();
+}
 function ion(g, b) {
   if (!b.pol) {
-    glow(g, b.x, b.y, 14, '#d8ff6a', 0.85);
+    glow(g,b.x,b.y,retro ? 14 : 11,'#d8ff6a',retro ? .85 : .56);
     if (retro) { g.fillStyle = RC.geel; g.fillRect(b.x - 3, b.y - 3, 6, 6); g.fillStyle = '#000000'; g.fillRect(b.x - 1, b.y - 1, 2, 2); return; }
     g.fillStyle = '#f6ffd0'; g.beginPath(); g.arc(b.x, b.y, 3.8, 0, 7); g.fill(); g.strokeStyle = '#b8e02a'; g.lineWidth = 1.5; g.stroke();
     return;
   }
+  if (!retro) { helderSchot(g,b.x,b.y,b.pol); return; }
   const c = polCol(b.pol);
   glow(g, b.x, b.y, 14, b.pol > 0 ? POS : NEG, 0.85);
   if (b.pol > 0) {
-    if (retro) { g.fillStyle = c; g.fillRect(b.x - 3, b.y - 3, 6, 6); g.fillStyle = '#fff1e8'; g.fillRect(b.x - 1, b.y - 1, 2, 2); return; }
-    g.fillStyle = '#fff0ea'; g.beginPath(); g.arc(b.x, b.y, 4, 0, 7); g.fill(); g.strokeStyle = c; g.lineWidth = 1.8; g.stroke();
+    g.fillStyle = c; g.fillRect(b.x - 3, b.y - 3, 6, 6); g.fillStyle = '#fff1e8'; g.fillRect(b.x - 1, b.y - 1, 2, 2); return;
   } else {
-    if (retro) { g.fillStyle = c; g.fillRect(b.x - 1, b.y - 4, 2, 8); g.fillRect(b.x - 4, b.y - 1, 8, 2); g.fillRect(b.x - 2, b.y - 2, 4, 4); return; }
-    g.save(); g.translate(b.x, b.y); g.rotate(Math.PI / 4);
-    g.fillStyle = '#eef0ff'; g.fillRect(-3.4, -3.4, 6.8, 6.8); g.strokeStyle = c; g.lineWidth = 1.8; g.strokeRect(-3.4, -3.4, 6.8, 6.8);
-    g.restore();
+    g.fillStyle = c; g.fillRect(b.x - 1, b.y - 4, 2, 8); g.fillRect(b.x - 4, b.y - 1, 8, 2); g.fillRect(b.x - 2, b.y - 2, 4, 4); return;
   }
 }
 
@@ -1732,7 +1738,7 @@ function drawPlayfield(g) {
       g.fillStyle = retro ? '#ffa300' : '#ffd2c0'; g.beginPath(); g.arc(b.x, b.y, 3.2, 0, 7); g.fill(); return;
     }
     const c = b.w === 'na' ? '#ffd27a' : '#e6fbff';
-    glow(g, b.x, b.y, 11, b.w === 'na' ? '#ffb020' : '#38c6ff', 0.75);
+    glow(g, b.x, b.y, 11, b.w === 'na' ? '#ffb020' : '#38c6ff', retro ? .75 : .42);
     if (retro) { g.fillStyle = b.w === 'na' ? '#ffa300' : '#ffec27'; g.fillRect(b.x - 2, b.y - 5, 4, 10); }
     else { g.fillStyle = c; g.beginPath(); g.ellipse(b.x, b.y, 2.4, 6, Math.atan2(b.vy, b.vx) + Math.PI / 2, 0, 7); g.fill(); }
   });
@@ -1743,12 +1749,16 @@ function drawPlayfield(g) {
       g.lineWidth = 2; g.beginPath(); g.arc(P.x, P.y, 30, 0, 7); g.stroke();
     }
     playerAtom(g, P.x, P.y, T, P.pol, P.inv > 0 && P.roll <= 0, P.roll);
+    if (!retro) {
+      g.save(); g.lineWidth=2; g.strokeStyle='#05060e'; g.fillStyle='#fff';
+      g.beginPath(); g.arc(P.x,P.y,3.8,0,Math.PI*2); g.fill(); g.stroke(); g.restore();
+    }
   }
   ebullets.forEach(b => ion(g, b));
   parts.forEach(p => {
     const a = 1 - p.t / p.life;
     if (retro) { g.fillStyle = p.c; const s2 = Math.ceil(p.s * a + 1) * 2; g.fillRect(Math.round(p.x), Math.round(p.y), s2, s2); }
-    else { glow(g, p.x, p.y, p.s * 4, p.c, a * 0.6); g.globalAlpha = a; g.fillStyle = p.c; g.beginPath(); g.arc(p.x, p.y, p.s * a + 0.5, 0, 7); g.fill(); g.globalAlpha = 1; }
+    else { glow(g, p.x, p.y, p.s * 4, p.c, a * (retro ? .60 : .34)); g.globalAlpha = a; g.fillStyle = p.c; g.beginPath(); g.arc(p.x, p.y, p.s * a + 0.5, 0, 7); g.fill(); g.globalAlpha = 1; }
   });
   rings.forEach(r => {
     const k = r.t / 0.45;

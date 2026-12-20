@@ -202,7 +202,56 @@ function update(dt) {
   S.flits.forEach(f => f.t -= dt); S.flits = S.flits.filter(f => f.t > 0);
   deel.update(dt);
 }
+function zoutProef() {return !M.isRetro();}
+function ztShape(x,y,s,k) {
+  const p=new Path2D();
+  p.moveTo(x+k,y);p.lineTo(x+s-k,y);p.lineTo(x+s,y+k);p.lineTo(x+s,y+s-k);
+  p.lineTo(x+s-k,y+s);p.lineTo(x+k,y+s);p.lineTo(x,y+s-k);p.lineTo(x,y+k);p.closePath();return p;
+}
+// Game tokens only: facets distinguish these tiles visually, not scientific ion shapes.
+function ztCrystal(z,px,py,a) {
+  g.save();g.globalAlpha=a;
+  const x=px+2,y=py+2,s=VAK-4, k=z.q>0?5:12, kl=KLEUR[z.soort];
+  const p=ztShape(x,y,s,k),inner=ztShape(x+5,y+5,s-10,Math.max(3,k-3));
+  const grada=g.createLinearGradient(x,y,x+s,y+s);
+  grada.addColorStop(0,M.mix(kl,.66));grada.addColorStop(.24,kl);
+  grada.addColorStop(.66,M.mix(kl,-.42));grada.addColorStop(1,M.mix(kl,-.74));
+  g.fillStyle=grada;g.fill(p);g.strokeStyle=M.mix(kl,-.32);g.lineWidth=1;g.stroke(p);
+  const binnen=g.createLinearGradient(x,y,x,y+s);
+  binnen.addColorStop(0,M.mix(kl,-.40));binnen.addColorStop(1,M.mix(kl,-.57));
+  g.fillStyle=binnen;g.fill(inner);
+  g.strokeStyle=M.mix(kl,.54);g.lineWidth=.9;g.stroke(inner);
+  g.strokeStyle='#ffffffad';g.lineWidth=1.6;
+  g.beginPath();g.moveTo(x+2,y+k);g.lineTo(x+k,y+2);g.lineTo(x+s-k,y+2);g.stroke();
+  const bx=px+VAK/2, by=py+14;
+  g.fillStyle=M.mix(kl,.72);g.strokeStyle='#14142b';g.lineWidth=1;
+  g.beginPath();if(z.q>0)g.roundRect(bx-6,by-5,12,10,2);else{g.moveTo(bx,by-6);g.lineTo(bx+7,by);g.lineTo(bx,by+6);g.lineTo(bx-7,by);g.closePath();}g.fill();g.stroke();
+  g.strokeStyle='#131629';g.lineWidth=1.4;g.beginPath();g.moveTo(bx-3,by);g.lineTo(bx+3,by);if(z.q>0){g.moveTo(bx,by-3);g.lineTo(bx,by+3);}g.stroke();
+  g.textAlign='center';g.fillStyle='#fff';g.font=passend(z.tekst,VAK-14,24,700,13);
+  g.fillText(z.tekst,bx,py+VAK/2+12);
+  g.restore();
+}
+function ztFrame() {
+  const w=KOL*VAK,h=RIJ*VAK,gr=g.createLinearGradient(0,BY,0,BY+h);
+  gr.addColorStop(0,'#6772a4');gr.addColorStop(.38,'#262349');gr.addColorStop(1,'#494066');
+  g.fillStyle=gr;g.beginPath();g.roundRect(BX-8,BY-8,w+16,h+16,10);g.fill();
+  g.fillStyle='#121124';g.fillRect(BX,BY,w,h);
+  for(let j=0;j<RIJ;j++)for(let i=0;i<KOL;i++){
+    const x=BX+i*VAK,y=BY+j*VAK;
+    g.fillStyle=(i+j)%2?'#17152a':'#1b1830';g.fillRect(x+1,y+1,VAK-2,VAK-2);
+  }
+  g.strokeStyle='#ded1fe68';g.lineWidth=1.2;g.strokeRect(BX-.5,BY-.5,w+1,h+1);
+}
+function ztKaarten() {
+  const cards=[[26,112,'#292442'],[150,86,'#39304b'],[247,99,'#292442'],[355,101,'#292442'],[574,316,'#292442']];
+  for(const [top,h,col] of cards) {
+    g.fillStyle=col;g.strokeStyle='#9380bd55';g.lineWidth=1.4;g.beginPath();
+    g.roundRect(ZX-6,top,ZB+12,h,8);g.fill();g.stroke();
+  }
+}
+
 function tekenBlok(z, px, py, alfa) {
+  if(zoutProef()){ztCrystal(z,px,py,alfa||1);return;}
   g.globalAlpha = alfa || 1;
   M.blok(g, px + 2, py + 2, VAK - 4, VAK - 4, KLEUR[z.soort], 7);
   g.globalAlpha = (alfa || 1) * 0.6; g.strokeStyle = '#ffffff'; g.lineWidth = 1.5;
@@ -234,6 +283,7 @@ function teken(dt) {
   g.setTransform(1, 0, 0, 1, 0, 0);
   g.save(); schud.toepassen(g, dt || 0);
   M.achtergrond(g, W, H, S.t, '#120a2e', '#2a0f3e', '#b38cff');
+  if(zoutProef())ztFrame(); else {
   // bord met neonrand
   g.fillStyle = 'rgba(7,6,15,.78)'; g.fillRect(BX - 6, BY - 6, KOL * VAK + 12, RIJ * VAK + 12);
   const rand = new Path2D(); rand.roundRect(BX - 6, BY - 6, KOL * VAK + 12, RIJ * VAK + 12, 6);
@@ -241,6 +291,7 @@ function teken(dt) {
   g.strokeStyle = 'rgba(179,140,255,.12)'; g.lineWidth = 1;
   for (let x = 1; x < KOL; x++) { g.beginPath(); g.moveTo(BX + x * VAK, BY); g.lineTo(BX + x * VAK, BY + RIJ * VAK); g.stroke(); }
   for (let y = 1; y < RIJ; y++) { g.beginPath(); g.moveTo(BX, BY + y * VAK); g.lineTo(BX + KOL * VAK, BY + y * VAK); g.stroke(); }
+  }
   const groepVan = new Map(); (S.groepen || []).forEach(gr => gr.vakken.forEach(([x, y]) => groepVan.set(x + ',' + y, gr)));
   for (let y = 0; y < RIJ; y++) for (let x = 0; x < KOL; x++) {
     const z = S.bord[y][x]; if (!z) continue;
@@ -268,6 +319,7 @@ function teken(dt) {
   deel.teken(g);
   M.vignet(g, W, H, 0.45);
   g.restore();
+  if(zoutProef())ztKaarten();
   if (spook && S.stuk) tekenLading(spook, S.stuk.blok);
   // zijkolom rechts: level, score, opdracht, volgende, legenda en gemaakte zouten
   const L = S.L; g.textAlign = 'left';
@@ -281,7 +333,7 @@ function teken(dt) {
   kop('VOLGENDE', 260);
   S.volgend.forEach((z, k) => tekenBlok(z, ZX + k * VAK, 270));
   g.textAlign = 'left';
-  ['Roze = positief', 'Blauw = negatief', 'Neutraal = zout'].forEach((r, k) => regel(r, 482 + k * 26, '#b9c3dd', 18));
+  (zoutProef() ? ['+  Positief','−  Negatief','0  Neutraal zout'] : ['Roze = positief', 'Blauw = negatief', 'Neutraal = zout']).forEach((r, k) => regel(r, 482 + k * 26, '#b9c3dd', 18));
   kop('GEMAAKT:', 582);
   S.lijst.slice(0, 5).forEach((z, k) => { const kl = k ? '#b9c3dd' : '#5dff8f'; regel(z.f, 612 + k * 54, kl, 20); regel(z.naam, 634 + k * 54, kl, 16); });
   if (S.cue) { g.globalAlpha = Math.min(1, S.cue.t * 2); g.font = '700 22px "Atkinson Hyperlegible", sans-serif'; g.textAlign = 'center';
