@@ -9,7 +9,7 @@ const S = window.Sport, PP = window.PP, { W, H } = S;
 const $ = id => document.getElementById(id);
 const cv = $('c'), ctx = cv.getContext('2d');
 const laag = document.createElement('canvas'); laag.width = W; laag.height = H; const lctx = laag.getContext('2d');
-const isRetro = () => (SH.instellingen.look || 'retro') === 'retro';
+const isRetro = () => (SH.instellingen.look || 'modern') === 'retro';   // zelfde standaard als de hal (Modern); een eigen keuze blijft gelden
 const zacht = () => SH.minderBeweging();
 const geluid = S.geluid(SH);
 
@@ -46,7 +46,7 @@ const optie = id => { const b = $(id); return !!(b && b.getAttribute('aria-press
 function nieuweWedstrijd(isDemo) {
   demo = !!isDemo; cam = camWedstrijd;
   wed = { thuis: 0, gast: 0, helft: 1, klok: 90, aanval: 'thuis', score: 0, reeks: 0, heet: false, schotklok: 24,
-    niveau: isDemo ? 'normaal' : (keuze('niveau') || 'normaal'), leren: !isDemo && optie('leren'), st: { schoten: 0, raak: 0, drie: 0, vragen: 0, goed: 0 }, banner: null, formule: null };
+    niveau: isDemo ? 'normaal' : (keuze('niveau') || 'normaal'), leren: !isDemo && optie('leren'), st: { schoten: 0, raak: 0, drie: 0, vragen: 0, goed: 0 }, banner: null, formule: null, sprites: SPR.ok };
   nieuweAanval('thuis', 'inbrengen');
 }
 /* ---------- één aanval: de standaardstart (overdracht #1901). 2 tegen 2, één bal, één ring, geen klok van 90 s en geen vragen.
@@ -57,7 +57,7 @@ const serieOpslag = () => (SH.lees ? SH.lees('paraboolpunt_aanval', { beste: 0 }
 function nieuweAanvalProef(serie) {
   demo = false;
   wed = { thuis: 0, gast: 0, helft: 1, klok: 999, aanval: 'thuis', score: serie ? serie.score : 0, reeks: 0, heet: false, schotklok: AANVAL_KLOK,
-    niveau: keuze('niveau') || 'normaal', leren: false, st: { schoten: 0, raak: 0, drie: 0, vragen: 0, goed: 0 }, banner: null, formule: null,
+    niveau: keuze('niveau') || 'normaal', leren: false, st: { schoten: 0, raak: 0, drie: 0, vragen: 0, goed: 0 }, banner: null, formule: null, sprites: SPR.ok,
     proef: { serie: serie || { aanvallen: 0, raak: 0, reeks: 0, beste: serieOpslag().beste || 0 }, oordeel: null, spoor: [], einde: null, aanloop: true } };
   wed.score = wed.proef.serie.score || 0;
   cam = camAanval;
@@ -145,7 +145,7 @@ function schiet(p, v, d, h0) {
   const dx = (RING.x - p.x) / (d || 1), dz = (RING.z - p.z) / (d || 1);
   bal.houder = null; bal.x = p.x + dx * 0.2; bal.z = p.z + dz * 0.2; bal.h = h0;
   bal.vx = dx * v * Math.cos(THETA); bal.vz = dz * v * Math.cos(THETA); bal.vh = v * Math.sin(THETA);
-  bal.schot = { door: p, team: p.team, drie: isDrie(p), d, h0, v, t: 0, sx: p.x, sz: p.z }; bal.doel = null;
+  bal.schot = { door: p, team: p.team, drie: isDrie(p), d, h0, v, t: 0, sx: p.x, sz: p.z }; bal.doel = null; p.schotT = T;
   if (wed && wed.proef && p.team === 'thuis') { wed.proef.spoor = []; wed.proef.oordeel = null; wed.proef.schotZ = p.z; } bal.t = 0; bal.laatst = p; p.armT = 0.4;
   if (p.team === 'thuis') { wed.st.schoten++; const f = topvorm(h0, v); wed.formule = { ...f, t: 4 }; }
   // een computerverdediger springt soms mee om te blokken
@@ -219,7 +219,7 @@ function passeer(van, naarP) {
   if (!naarP) return;
   const d = S.afstand(van, naarP), t = Math.max(0.25, d / 13), ax = naarP.x + naarP.vx * t * 0.8, az = naarP.z + naarP.vz * t * 0.8;
   bal.houder = null; bal.h = 1.4; bal.x = van.x; bal.z = van.z; bal.vx = (ax - van.x) / t; bal.vz = (az - van.z) / t; bal.vh = 9.81 * t / 2;
-  bal.doel = naarP; bal.t = 0; bal.laatst = van; bal.schot = null; geluid.pass();
+  bal.doel = naarP; bal.t = 0; bal.laatst = van; bal.schot = null; geluid.pass(); van.passT = T;
 }
 function balStap(dt) {
   if (bal.houder) { const p = bal.houder, dribbel = Math.hypot(p.vx, p.vz) > 0.5 && p.h <= 0 && !laad;
@@ -433,7 +433,7 @@ function tekenWereld(g) {
   // diepte: van opzij gezien is x de diepte (verder weg = eerst tekenen)
   const items = spelers.map(p => ({ z: p.x, f: () => tekenSpelerVan(g, p) }));
   items.push({ z: MIDX - 0.3, f: () => tekenBasket(g) });
-  items.push({ z: bal.houder ? bal.houder.x + 0.01 : bal.x, f: () => S.tekenBal(g, bal, cam, isRetro()) });
+  items.push({ z: bal.houder ? bal.houder.x + 0.01 : bal.x, f: () => { const h = bal.houder; if (h && h.beeld && spritesAan()) tekenBalInHand(g, h.beeld); else S.tekenBal(g, bal, cam, isRetro()); } });
   items.sort((a, b) => a.z - b.z).forEach(i => i.f());
   if (wed.proef) tekenProef(g);
   // de parabool tijdens het mikken
@@ -461,10 +461,70 @@ function tekenProef(g) {
   S.pix(g, o.tekst || '', tx, ty, 7, kl);
   if (o.soort === 'kort' || o.soort === 'lang') S.tekst(g, nl(Math.abs(o.verschil), 1) + ' m ' + (o.soort === 'kort' ? 'voor' : 'achter') + ' de ring', tx, ty + 12, 8, '#ecf3ff');
 }
+/* ---------- spelerbeelden (Modern, #1904) ----------
+   Losse beelden per pose met een voet- en een handanker. Alleen de tekenlaag verandert: positie, sprong, bal,
+   camera en regels komen uit het spel. Retro, of een set die niet compleet laadt: de oude getekende spelers. */
+const SPR = (() => {
+  const A = window.PP_SPRITES; if (!A) return { ok: false };
+  const st = { ok: false, A, img: {}, n: 0, mis: 0, nodig: 0 };
+  const TEAM = { thuis: 'raketten', gast: 'pumas' };
+  for (const t of Object.values(TEAM)) for (const f in A.teams[t]) {
+    st.nodig++;
+    const im = new Image();
+    im.onload = () => { st.n++; if (st.n === st.nodig && !st.mis) st.ok = true; };
+    im.onerror = () => { st.mis++; st.ok = false; };
+    im.src = 'spelers/' + A.teams[t][f].png; st.img[t + '/' + f] = im;
+  }
+  st.team = TEAM;
+  return st;
+})();
+const spritesAan = () => !!(wed && wed.sprites && !isRetro());
+function pose(p) {
+  const heeft = bal.houder === p, v = Math.hypot(p.vx || 0, p.vz || 0), A = SPR.A.acties, D = SPR.A.duurPerFrameMs;
+  const frame = (actie, t, eenmalig) => { const l = A[actie], k = Math.floor(t * 1000 / D[actie]); return { actie, f: l[eenmalig ? Math.min(l.length - 1, k) : k % l.length] }; };
+  if (bal.schot && bal.schot.door === p && p.schotT != null && T - p.schotT < 0.45) return frame('schot', 0.38, true);           // loslaten
+  if (heeft && laad && ikVal() && p === bestuurd()) return frame('schot', 0, true);                                             // inzakken
+  if ((p.h || 0) > 0.05) return frame('schot', heeft ? 0.19 : 0.38, true);                                                     // in de lucht
+  if (p.passT != null && T - p.passT < 0.48) return frame('pass', T - p.passT, true);
+  if (p.armOp) return frame('verdedigen', 0.3, true);
+  if (v > 0.6) return frame(heeft ? 'dribbel' : 'lopen', T + (p.nr || 0) * 0.13);
+  if (p.rol === 'verdediging' && !heeft) return frame('verdedigen', 0, true);
+  return frame('klaar', T + (p.nr || 0) * 0.3);
+}
+/* Tekent de speler als beeld. Geeft {x, y, top, hand} terug, of null als het niet kan. */
+function tekenSpelerBeeld(g, p, rand) {
+  const t = SPR.team[p.team], ps = pose(p), a = SPR.A.teams[t][ps.f], im = SPR.img[t + '/' + ps.f];
+  if (!a || !im || !im.complete || !im.naturalWidth) return null;
+  const grond = cam.punt(p.x, p.z, 0), q = cam.punt(p.x, p.z, p.h || 0), u = 2.1 * q.s * (cam.zoom || 1), sch = 29 * u / 101;
+  // kijkrichting: zoals de getekende spelers (bewegen, anders de kijkrichting)
+  const zij = cam.zij ? -(p.vz || 0) : (p.vx || 0), r = (zij < -0.3 || (Math.abs(zij) <= 0.3 && (cam.zij ? -(p.kijkZ || 0) : (p.kijkX || 0)) < 0)) ? -1 : 1;
+  g.fillStyle = 'rgba(0,0,0,.3)'; g.beginPath(); g.ellipse(grond.x, grond.y, 6.5 * u, 2.2 * u, 0, 0, 7); g.fill();
+  if (rand) { g.strokeStyle = rand; g.lineWidth = Math.max(1.5, u * 0.6); g.beginPath(); g.ellipse(grond.x, grond.y, 8.5 * u, 3 * u, 0, 0, 7); g.stroke(); }
+  const [vx, vy] = a.voet, [hx, hy] = a.balhand;
+  g.save(); g.imageSmoothingEnabled = false; g.translate(Math.round(q.x), Math.round(q.y)); g.scale(r * sch, sch);
+  g.drawImage(im, -vx, -vy); g.restore();
+  return { x: q.x, y: q.y, top: q.y - (vy - 35) * sch, hand: { x: q.x + r * (hx - vx) * sch, y: q.y + (hy - vy) * sch }, dribbel: ps.actie === 'dribbel', grond: grond.y, u };
+}
+/* De bal bij balbezit in de hand (alleen beeld; de spelbal zelf verandert niet). Dribbel: tussen hand en vloer. */
+function tekenBalInHand(g, info) {
+  const r = 3.6 * cam.punt(bal.x, bal.z, 0).s * (cam.zoom || 1);
+  let x = info.hand.x, y = info.hand.y;
+  if (info.dribbel) { const k = Math.abs(Math.sin(T * 8)); y = info.hand.y + (info.grond - r - info.hand.y) * (1 - k); }
+  const nep = { x: 0, z: 0, h: 1 }, camNep = { zoom: cam.zoom, punt: (xx, zz, hh) => hh ? { x, y, s: r / 3.6 / (cam.zoom || 1) } : { x, y: info.grond, s: r / 3.6 / (cam.zoom || 1) } };
+  S.tekenBal(g, nep, camNep, false);
+}
 function tekenSpelerVan(g, p) {
   const T2 = PP.TEAMS[p.team], ik = !demo && p === bestuurd();
+  if (spritesAan()) {
+    const info = tekenSpelerBeeld(g, p, ik && !(wed && wed.proef) ? '#ffe14d' : null);
+    if (info) { p.beeld = info; return markeringen(g, p, info, ik); }
+  }
+  p.beeld = null;
   const huid = ['#e8b48c', '#8a5a3a', '#c88a5a', '#f2cc9c'][(p.nr * 3 + (p.team === 'thuis' ? 0 : 1)) % 4], haar = ['#3a2416', '#1a1a1a', '#f2cc5c', '#7a4a1a'][(p.nr + (p.team === 'thuis' ? 1 : 2)) % 4];
   const q = S.tekenSpeler(g, p, { ...cam, punt: (x, z, hh) => cam.punt(x, z, (hh || 0) + p.h) }, { shirt: T2.shirt, broek: T2.broek, nrKleur: T2.nrKleur, huid, haar, kapsel: ['staart', 'kort', 'afro', 'knot'][(p.nr + (p.team === 'thuis' ? 0 : 2)) % 4], schoen: p.team === 'thuis' ? '#f4f4f4' : '#1a1a22', armOp: p.armOp || (bal.houder === p && (p.h > 0 || laad)), nr: p.nr, rand: ik ? '#ffe14d' : null });
+  markeringen(g, p, q, ik);
+}
+function markeringen(g, p, q, ik) {
   if (ik && wed && wed.proef) {
     // jouw speler: een groene ring onder de voeten (komt uit de goedgekeurde beeldrichting)
     const v = cam.punt(p.x, p.z, 0); g.strokeStyle = '#7dff5a'; g.lineWidth = 2; g.beginPath(); g.ellipse(v.x, v.y, 15 * v.s, 5 * v.s, 0, 0, 7); g.stroke();
@@ -583,5 +643,5 @@ function begin() { maat(); SH.draaiScherm(); toonMenu(); requestAnimationFrame(f
 if (document.fonts && document.fonts.load) Promise.all([document.fonts.load('16px "Press Start 2P"'), document.fonts.load('700 16px "Atkinson Hyperlegible"')]).catch(() => {}).finally(begin); else begin();
 
 cv.addEventListener('pointerdown', () => { if (scherm === 'spel' && wed && wed.proef && wed.proef.einde && wed.proef.einde.t > 0.35) opnieuwAanval(); });
-window.__pp = { startProef, opnieuwAanval, get laad() { return laad; }, get wed() { return wed; }, get scherm() { return scherm; }, set scherm(v) { scherm = v; }, get spelers() { return spelers; }, bal: () => bal, inv, update, render, start, bestuurd, RING, schiet };
+window.__pp = { SPR, get bal() { return bal; }, startProef, opnieuwAanval, get laad() { return laad; }, get wed() { return wed; }, get scherm() { return scherm; }, set scherm(v) { scherm = v; }, get spelers() { return spelers; }, bal: () => bal, inv, update, render, start, bestuurd, RING, schiet };
 })();

@@ -1,0 +1,25 @@
+PARABOOLPUNT • SPRITES VOOR MODERN • #1904
+
+Bestanden: 16 losse 160×160 PNG’s per team, transparant. Rechts gericht.
+Raketten: groen, schuine lichte streep, korte krullen.
+Pumas: paars, horizontale lichte strepen, haar omhoog.
+Geen speelbal of schaduw ingebakken. Het volledige concept is niet het ingame speelveld.
+
+ankers.json gebruikt pixels vanaf linksboven. Voet = het punt dat op cam.punt(p.x,p.z,p.h) komt.
+Balhand = het beoogde visuele aangrijpingspunt bij deze pose. Spiegelen rond het voetanker:
+schermX = footX + richting × (ankerX − voetankerX) × schaal.
+schermY = footY + (ankerY − voetankerY) × schaal.
+Toon de bal bij balbezit op dat visuele anker. Laat loslaten, baan, regels en botsingen uit de bestaande motor komen.
+Gebruik dezelfde grootte als de bestaande speler. Begin bijvoorbeeld rond bodyhoogte 28 × bestaande sprite-eenheid.
+Zet bij een sprong de HELE sprite op de al verhoogde spelpositie; tel spronghoogte niet opnieuw bij de pose op.
+Lopen: 4 frames cyclisch, dribbelen: 3 frames cyclisch; pass en sprongschot eenmalig,
+fase uit huidige game-event; klaarstaan en verdedigen rustig. Pas animatietempo aan aan de bestaande motor.
+Nummer indien gewenst als losse HUD-markering. Teken het niet over gezicht of armdetails.
+
+Verander alleen de tekenlaag van Paraboolpunt in Modern. Laad de set vooraf; als die niet compleet
+is, kies de oude tekenstijl voor het volledige potje zodat er niet per stap van stijl gewisseld wordt.
+Behoud selectiecirkel, balbezit, bal, camera, baan, ring, score en regels. Laat Retro ongemoeid.
+Test het echte begin van een 2-tegen-2-aanval en een volledige wedstrijd met passen/werpen,
+beide teams en richtingen, een ontbrekend asset, desktop en liggende telefoon. Niets is live gezet.
+
+Open animatiecontrole.html in een browser om beide teams, momenten en de ankers te bekijken.
