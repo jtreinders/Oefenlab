@@ -219,6 +219,8 @@
       uitleg: 'Houd je brug overeind terwijl het verkeer steeds zwaarder wordt. Trek en druk beslissen.', icoon: 'brug', demo: 'brug' },
     { id: 'baanzoeker', nieuw: '2026-12-20', titel: 'BAANZOEKER', vak: 'Natuurkunde · zwaartekracht', neon: 'var(--cyaan)', pad: 'baanzoeker/',
       uitleg: 'Buig je sonde langs planeten en zwarte gaten. Vlieg twaalf missies, probeer de dagbaan of daag een tweede speler uit.', icoon: 'parabool', demo: 'parabool' },
+    { id: 'vrachtkapitein', nieuw: '2026-12-20', titel: 'VRACHTKAPITEIN', vak: 'Economie · ruimtehandel', neon: 'var(--oranje)', pad: 'vrachtkapitein/',
+      uitleg: 'Koop vracht op zeven werelden, vervoer passagiers en bouw je rederij uit. Speel solo of om de beurt met z’n tweeën.', icoon: 'parabool', demo: 'parabool' },
     { id: 'kwantumsprong', leer: [['Spectrum van waterstof', 'natuurkunde/spectrumlab/'], ['Quantummechanica', 'natuurkunde/quantummechanicalab.html'], ['Orbitalen (hoger onderwijs)', 'hoger-onderwijs/orbitallab/']], titel: 'KWANTUMSPRONG', vak: 'Natuurkunde · quantumwereld', neon: 'var(--paars)', pad: 'kwantumsprong/',
       uitleg: 'Jij bent een elektron. Vang alleen fotonen met precies de juiste energie.', icoon: 'niveaus', demo: 'niveaus' },
     { id: 'zoutentetris', leer: [['Zouten', 'scheikunde/zouten/'], ['Formules en namen', 'scheikunde/formulelab.html']], titel: 'ZOUTENTETRIS', vak: 'Scheikunde · zouten', neon: 'var(--paars)', pad: 'zoutentetris/',
@@ -278,6 +280,7 @@
      Zie bronnen/speelhal/halbeelden/README.md. Kasten zonder beeld houden de eigen demo. */
   const SPELBEELDEN = { /* inhoudsversies: automatisch gevuld door maak-webp.py */
     'baanzoeker': 'ecaec9a703e4',
+    'vrachtkapitein': '7d6eb6c5964c',
     'bloedbaan-pac': '519fe2047ec1',
     'breukenbouwer': 'a1bff61b12a6',
     'brug-onder-vuur': 'ee00d2dceaa4',
@@ -343,13 +346,14 @@
     if (/kwantum|quantum/.test(v)) return 'kwantum';
     if (v.startsWith('scheikunde')) return 'scheikunde';
     if (v.startsWith('natuurkunde')) return 'natuurkunde';
+    if (v.startsWith('economie')) return 'economie';
     if (v.startsWith('biologie')) return 'biologie';
     if (v.startsWith('wiskunde') || v.startsWith('rekenen')) return 'rekenen';
     if (/frans|duits|engels|nederlands/.test(v)) return 'talen';
     return 'mix';
   }
   const hoortBij = (k, c) => (k.cats || [categorie(k.vak)]).includes(c);
-  const CATS = [['alles', 'Alles'], ['scheikunde', 'Scheikunde'], ['natuurkunde', 'Natuurkunde'], ['biologie', 'Biologie'], ['rekenen', 'Rekenen en wiskunde'], ['talen', 'Talen'], ['sport', 'Sport'], ['kwantum', 'Kwantum']];
+  const CATS = [['alles', 'Alles'], ['scheikunde', 'Scheikunde'], ['natuurkunde', 'Natuurkunde'], ['biologie', 'Biologie'], ['rekenen', 'Rekenen en wiskunde'], ['economie', 'Economie'], ['talen', 'Talen'], ['sport', 'Sport'], ['kwantum', 'Kwantum']];
   const filter = document.getElementById('filter');
   let gekozen = 'alles';
   function kiesFilter(c) {
