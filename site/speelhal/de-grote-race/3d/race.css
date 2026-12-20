@@ -64,3 +64,11 @@ button:focus-visible,a:focus-visible,canvas:focus-visible{outline:2px solid #ffd
 @media(orientation:portrait){
   .overlay{max-height:calc(92% - .8rem);overflow-y:auto;overscroll-behavior:contain}
 }
+
+.soa-keuze{display:flex;align-items:center;justify-content:center;gap:.45rem;min-height:44px;margin:.2rem 0 .4rem}
+.soa-keuze input{accent-color:var(--cyan)}
+.soa-uitslag{background:#25203a;border:1px solid #aa81ac;border-radius:.42rem;text-align:left;margin:.7rem 0;color:#ffedf8}
+.soa-uitslag summary{cursor:pointer;min-height:44px;padding:.65rem .75rem;font-weight:bold}
+.soa-uitslag summary:focus-visible{outline:2px solid #ffdc80;outline-offset:2px}
+#soa-tekst{padding:0 .75rem .4rem;font-size:.93rem;line-height:1.35}
+#soa-tekst p{margin:.5rem 0}
